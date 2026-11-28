@@ -3632,9 +3632,9 @@
   {
     "item_id": "THPT-G12-B11-T02",
     "content_version": "SGK-G12-CHIV-BANK-CANDIDATE-20261127-THPT-G12-B11-T02.DELTA07C",
-    "stem": "Kiểm tra \\((\\ln x)'=1/x\\) trên \\(x>0\\). Có thể dùng \\(\\ln x\\) trên \\(x<0\\) không? Nếu không, tìm nguyên hàm tương ứng. Chọn phương án đúng sau khi tự giải.",
-    "answer_key": "Không. Với \\(x<0\\), \\(\\ln x\\) không xác định trong \\(\\mathbb R\\); họ nguyên hàm là \\(\\ln(-x)+C,\\ C\\in\\mathbb R\\), vì \\((\\ln(-x))'=1/x\\).",
-    "worked_solution": "Khi \\(x>0\\), \\((\\ln x)'=1/x\\). Khi \\(x<0\\), \\(\\ln x\\) không xác định trong tập số thực. Ta có \\(\\ln|x|=\\ln(-x)\\) và đạo hàm bằng \\(\\frac{-1}{-x}=\\frac1x\\). Xét nguyên hàm trên từng khoảng không chứa 0. Trên \\((-\\infty;0)\\), họ nguyên hàm của \\(1/x\\) là \\(\\ln(-x)+C\\), \\(C\\in\\mathbb R\\).",
+    "stem": "Kiểm tra \\((\\ln x)'=\\frac1x\\) trên \\(x>0\\). Có thể dùng \\(\\ln x\\) trên \\(x<0\\) không? Nếu không, tìm nguyên hàm tương ứng. Chọn phương án đúng sau khi tự giải.",
+    "answer_key": "Không. Với \\(x<0\\), \\(\\ln x\\) không xác định trong \\(\\mathbb R\\); họ nguyên hàm là \\(\\ln(-x)+C,\\ C\\in\\mathbb R\\), vì \\((\\ln(-x))'=\\frac1x\\).",
+    "worked_solution": "Khi \\(x>0\\), \\((\\ln x)'=\\frac1x\\). Khi \\(x<0\\), \\(\\ln x\\) không xác định trong tập số thực. Ta có \\(\\ln|x|=\\ln(-x)\\) và đạo hàm bằng \\(\\frac{-1}{-x}=\\frac1x\\). Xét nguyên hàm trên từng khoảng không chứa 0. Trên \\((-\\infty;0)\\), họ nguyên hàm của \\(\\frac1x\\) là \\(\\ln(-x)+C\\), \\(C\\in\\mathbb R\\).",
     "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
     "skill_ids": [
       "G12-CHIV-B11-O04"
@@ -3685,7 +3685,7 @@
       },
       {
         "id": "C",
-        "text": "Không. Với \\(x<0\\), \\(\\ln x\\) không xác định trong \\(\\mathbb R\\); họ nguyên hàm là \\(\\ln(-x)+C,\\ C\\in\\mathbb R\\), vì \\((\\ln(-x))'=1/x\\)."
+        "text": "Không. Với \\(x<0\\), \\(\\ln x\\) không xác định trong \\(\\mathbb R\\); họ nguyên hàm là \\(\\ln(-x)+C,\\ C\\in\\mathbb R\\), vì \\((\\ln(-x))'=\\frac1x\\)."
       },
       {
         "id": "D",
@@ -3697,7 +3697,7 @@
   {
     "item_id": "THPT-G12-B12-T01",
     "content_version": "SGK-G12-CHIV-BANK-CANDIDATE-20261127-THPT-G12-B12-T01",
-    "stem": "Cho f(x)=x trên đoạn [−1;1]. Tích phân có dấu của f trên đoạn này có bằng diện tích hình phẳng giới hạn bởi đồ thị, trục Ox và hai đường x=−1, x=1 không? Chọn phương án đúng sau khi tự giải.",
+    "stem": "Cho \\(f(x)=x\\) trên đoạn \\([-1;1]\\). Tích phân có dấu của f trên đoạn này có bằng diện tích hình phẳng giới hạn bởi đồ thị, trục Ox và hai đường \\(x=-1\\), \\(x=1\\) không? Chọn phương án đúng sau khi tự giải.",
     "answer_key": "Không; tích phân bằng 0, diện tích bằng 1.",
     "worked_solution": "Ta có \\(\\int_{-1}^0 x\\,dx=-\\frac12\\), \\(\\int_0^1 x\\,dx=\\frac12\\). Hai phần triệt tiêu khi tính tích phân nên \\(\\int_{-1}^1 x\\,dx=0\\). Diện tích hình học bằng tổng độ lớn hai phần, tức \\(S=\\frac12+\\frac12=1\\).",
     "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
@@ -3708,7 +3708,7 @@
     "problem_type_id": null,
     "difficulty": "UNDERSTAND",
     "hints": [
-      "Tách đoạn tại x=0 và phân biệt tổng có dấu với tổng diện tích dương."
+      "Tách đoạn tại \\(x=0\\) và phân biệt tổng có dấu với tổng diện tích dương."
     ],
     "rubric": null,
     "interaction": {
@@ -3817,9 +3817,9 @@
   {
     "item_id": "THPT-G12-B13-T01",
     "content_version": "SGK-G12-CHIV-BANK-CANDIDATE-20261127-THPT-G12-B13-T01",
-    "stem": "Hai đồ thị y=x² và y=x trên [0,1]: đồ thị nào ở trên và cần lấy hiệu theo chiều nào? Chọn phương án đúng sau khi tự giải.",
+    "stem": "Hai đồ thị \\(y=x^2\\) và \\(y=x\\) trên \\([0;1]\\): đồ thị nào ở trên và cần lấy hiệu theo chiều nào? Chọn phương án đúng sau khi tự giải.",
     "answer_key": "\\(y=x\\) nằm trên; lấy \\(x-x^2\\), bằng 0 tại hai đầu.",
-    "worked_solution": "Với \\(0\\le x\\le1\\), \\(x-x^2=x(1-x)\\ge0\\). Do đó y=x nằm trên y=x² ở trong khoảng và hai đồ thị trùng tại hai đầu mút. Diện tích lấy hàm trên trừ hàm dưới: \\(\\int_0^1(x-x^2)\\,dx=\\frac12-\\frac13=\\frac16\\).",
+    "worked_solution": "Với \\(0\\le x\\le1\\), \\(x-x^2=x(1-x)\\ge0\\). Do đó \\(y=x\\) nằm trên \\(y=x^2\\) ở trong khoảng và hai đồ thị trùng tại hai đầu mút. Diện tích lấy hàm trên trừ hàm dưới: \\(\\int_0^1(x-x^2)\\,dx=\\frac12-\\frac13=\\frac16\\).",
     "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
     "skill_ids": [
       "G12-CHIV-B13-O04"
@@ -3828,7 +3828,7 @@
     "problem_type_id": null,
     "difficulty": "UNDERSTAND",
     "hints": [
-      "Xét dấu của hiệu x−x² trên đoạn."
+      "Xét dấu của hiệu \\(x-x^2\\) trên đoạn."
     ],
     "rubric": null,
     "interaction": {
@@ -3869,7 +3869,7 @@
       },
       {
         "id": "C",
-        "text": "Hai đồ thị đổi thứ tự tại \\(x=1/2\\)."
+        "text": "Hai đồ thị đổi thứ tự tại \\(x=\\frac12\\)."
       },
       {
         "id": "D",
@@ -3881,9 +3881,9 @@
   {
     "item_id": "THPT-G12-B13-T02",
     "content_version": "SGK-G12-CHIV-BANK-CANDIDATE-20261127-THPT-G12-B13-T02",
-    "stem": "Quay miền phẳng giới hạn bởi y=x, trục Ox và x=2 (0≤x≤2) quanh Ox. Lát cắt vuông góc với Ox tại hoành độ x có bán kính và diện tích bao nhiêu? Chọn phương án đúng sau khi tự giải.",
+    "stem": "Quay miền phẳng giới hạn bởi \\(y=x\\), trục Ox và \\(x=2\\) (\\(0\\le x\\le2\\)) quanh Ox. Lát cắt vuông góc với Ox tại hoành độ x có bán kính và diện tích bao nhiêu? Chọn phương án đúng sau khi tự giải.",
     "answer_key": "\\(r=x,\\ S(x)=\\pi x^2\\).",
-    "worked_solution": "Đoạn từ (x;0) đến (x;x) quay quanh Ox tạo đĩa bán kính \\(r=x\\) vì \\(x\\ge0\\). Diện tích đĩa \\(S(x)=\\pi x^2\\). Tích phân thể tích nếu tính tiếp là \\(\\int_0^2\\pi x^2\\,dx=\\frac{8\\pi}{3}\\).",
+    "worked_solution": "Đoạn từ \\((x;0)\\) đến \\((x;x)\\) quay quanh Ox tạo đĩa bán kính \\(r=x\\) vì \\(x\\ge0\\). Diện tích đĩa \\(S(x)=\\pi x^2\\). Tích phân thể tích nếu tính tiếp là \\(\\int_0^2\\pi x^2\\,dx=\\frac{8\\pi}{3}\\).",
     "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
     "skill_ids": [
       "G12-CHIV-B13-O08"
