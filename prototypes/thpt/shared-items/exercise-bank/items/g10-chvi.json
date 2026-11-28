@@ -1984,7 +1984,7 @@
     "content_version": "SGK-G10-CHVI-BANK-CANDIDATE-20261127-THPT-G10-CHVI-TRY07",
     "stem": "Cho \\(f(x)=(x-2)^2-3\\). Đỉnh I, trục đối xứng và hướng mở của parabol là gì? Chọn phương án đúng; tự giải thích trước khi đối chiếu.",
     "answer_key": "I(2;−3); trục x=2; mở lên.",
-    "worked_solution": "Đáp án: Đỉnh \\(I(2;-3)\\), trục \\(x=2\\), parabol mở lên.\n\nVì sao: Vì hệ số của bình phương là 1>0 và \\((x-2)^2\\ge0\\), giá trị nhỏ nhất −3 nhận tại \\(x=2\\).",
+    "worked_solution": "Đáp án: Đỉnh \\(I(2;-3)\\), trục \\(x=2\\), parabol mở lên.\n\nVì sao: Vì hệ số của bình phương là \\(1>0\\) và \\((x-2)^2\\ge0\\), giá trị nhỏ nhất −3 nhận tại \\(x=2\\).",
     "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
     "skill_ids": [
       "B16_OUT_02"
@@ -2391,7 +2391,7 @@
     "content_version": "SGK-G10-CHVI-BANK-CANDIDATE-20261127-THPT-G10-CHVI-TRY15",
     "stem": "Có 20 m lưới rào ba cạnh hình chữ nhật sát tường. Gọi x (m) là chiều rộng vuông góc tường. Muốn diện tích ít nhất \\(48\\,\\mathrm{m}^2\\), x được chọn trong khoảng nào? Chọn phương án đúng; tự giải thích trước khi đối chiếu.",
     "answer_key": "4≤x≤6 m.",
-    "worked_solution": "Đáp án: \\(S=x(20-2x)\\ge48\\Leftrightarrow -2(x-4)(x-6)\\ge0\\Leftrightarrow x\\in[4;6]\\) (m), đã thuộc \\(0<x<10\\).\n\nVì sao: Hai cạnh rộng x sử dụng 2x m lưới, cạnh còn lại \\(20-2x\\); dấu ≥ lấy hai đầu \\(x=4,6\\) đều cho \\(48\\,\\mathrm{m}^2\\).",
+    "worked_solution": "Đáp án: \\(S=x(20-2x)\\ge48\\Leftrightarrow -2(x-4)(x-6)\\ge0\\Leftrightarrow x\\in[4;6]\\) (m), đã thuộc \\(0<x<10\\).\n\nVì sao: Hai cạnh rộng x sử dụng \\(2x\\) m lưới, cạnh còn lại \\(20-2x\\); dấu ≥ lấy hai đầu \\(x=4,6\\) đều cho \\(48\\,\\mathrm{m}^2\\).",
     "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
     "skill_ids": [
       "QUAD_MODELING"
@@ -2449,7 +2449,7 @@
     "content_version": "SGK-G10-CHVI-BANK-CANDIDATE-20261127-THPT-G10-CHVI-TRY14",
     "stem": "Tìm mọi \\(m\\in\\mathbb R\\) để \\(x^2+2mx+4>0\\) với mọi \\(x\\in\\mathbb R\\). Chọn phương án đúng; tự giải thích trước khi đối chiếu.",
     "answer_key": "−2<m<2.",
-    "worked_solution": "Đáp án: Vì \\(a=1>0\\), yêu cầu tương đương \\(\\Delta=(2m)^2-4\\cdot1\\cdot4=4m^2-16<0\\), nên \\(-2<m<2\\).\n\nVì sao: Điều kiện tương đương \\(m^2<4\\). Nếu \\(m=\\pm2\\) thì \\(\\Delta =0\\), tam thức chạm Ox và bằng 0 tại một x nên không thỏa dấu nghiêm ngặt >0.",
+    "worked_solution": "Đáp án: Vì \\(a=1>0\\), yêu cầu tương đương \\(\\Delta=(2m)^2-4\\cdot1\\cdot4=4m^2-16<0\\), nên \\(-2<m<2\\).\n\nVì sao: Điều kiện tương đương \\(m^2<4\\). Nếu \\(m=\\pm2\\) thì \\(\\Delta =0\\), tam thức chạm Ox và bằng 0 tại một x nên không thỏa dấu nghiêm ngặt \\(>0\\).",
     "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
     "skill_ids": [
       "QUAD_PARAMETER"
