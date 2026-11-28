@@ -7378,8 +7378,11 @@
   {
     "item_id": "THPT-G12-YE-W02",
     "source": {
-      "blob": "7274cb3a6c35627f0e23574709cf5cdc355ab46a",
-      "heading_id": "THPT-G12-YE-W02"
+      "blob": "de9abaf608cbd6fd136d79d50de5ac090f8fdcfd",
+      "heading_id": "THPT-G12-YE-W02",
+      "path": "prototypes/thpt/shared-items/exercise-bank/written/SGK-G12-YE-XG5-WRITTEN.md",
+      "previous_source_blob": "7274cb3a6c35627f0e23574709cf5cdc355ab46a",
+      "revision_scope": "XG5_08_3_CANONICAL_BANK_CORRECTION_HISTORICAL_PROJECTION_PRESERVED"
     },
     "existing_library_projection": {
       "path": "docs/assets/data/thpt-g12-yearend-public-r00.json",
@@ -7393,14 +7396,17 @@
     "skill_ids": [
       "G12-SGK-YE-O01"
     ],
-    "content_version": "G12-YE-XG6-WRITTEN-REF-20261127-W02",
+    "content_version": "G12-YE-XG6-WRITTEN-REF-20261127-W02.XG5",
     "status": "AUTHOR_WRITTEN_CANDIDATE_SOURCE_REVIEWED"
   },
   {
     "item_id": "THPT-G12-YE-W03",
     "source": {
-      "blob": "7274cb3a6c35627f0e23574709cf5cdc355ab46a",
-      "heading_id": "THPT-G12-YE-W03"
+      "blob": "de9abaf608cbd6fd136d79d50de5ac090f8fdcfd",
+      "heading_id": "THPT-G12-YE-W03",
+      "path": "prototypes/thpt/shared-items/exercise-bank/written/SGK-G12-YE-XG5-WRITTEN.md",
+      "previous_source_blob": "7274cb3a6c35627f0e23574709cf5cdc355ab46a",
+      "revision_scope": "XG5_08_3_CANONICAL_BANK_CORRECTION_HISTORICAL_PROJECTION_PRESERVED"
     },
     "existing_library_projection": {
       "path": "docs/assets/data/thpt-g12-yearend-public-r00.json",
@@ -7414,14 +7420,17 @@
     "skill_ids": [
       "G12-SGK-YE-O02"
     ],
-    "content_version": "G12-YE-XG6-WRITTEN-REF-20261127-W03",
+    "content_version": "G12-YE-XG6-WRITTEN-REF-20261127-W03.XG5",
     "status": "AUTHOR_WRITTEN_CANDIDATE_SOURCE_REVIEWED"
   },
   {
     "item_id": "THPT-G12-YE-W04",
     "source": {
-      "blob": "7274cb3a6c35627f0e23574709cf5cdc355ab46a",
-      "heading_id": "THPT-G12-YE-W04"
+      "blob": "de9abaf608cbd6fd136d79d50de5ac090f8fdcfd",
+      "heading_id": "THPT-G12-YE-W04",
+      "path": "prototypes/thpt/shared-items/exercise-bank/written/SGK-G12-YE-XG5-WRITTEN.md",
+      "previous_source_blob": "7274cb3a6c35627f0e23574709cf5cdc355ab46a",
+      "revision_scope": "XG5_08_3_CANONICAL_BANK_CORRECTION_HISTORICAL_PROJECTION_PRESERVED"
     },
     "existing_library_projection": {
       "path": "docs/assets/data/thpt-g12-yearend-public-r00.json",
@@ -7435,14 +7444,17 @@
     "skill_ids": [
       "G12-SGK-YE-O02"
     ],
-    "content_version": "G12-YE-XG6-WRITTEN-REF-20261127-W04",
+    "content_version": "G12-YE-XG6-WRITTEN-REF-20261127-W04.XG5",
     "status": "AUTHOR_WRITTEN_CANDIDATE_SOURCE_REVIEWED"
   },
   {
     "item_id": "THPT-G12-YE-W05",
     "source": {
-      "blob": "7274cb3a6c35627f0e23574709cf5cdc355ab46a",
-      "heading_id": "THPT-G12-YE-W05"
+      "blob": "de9abaf608cbd6fd136d79d50de5ac090f8fdcfd",
+      "heading_id": "THPT-G12-YE-W05",
+      "path": "prototypes/thpt/shared-items/exercise-bank/written/SGK-G12-YE-XG5-WRITTEN.md",
+      "previous_source_blob": "7274cb3a6c35627f0e23574709cf5cdc355ab46a",
+      "revision_scope": "XG5_08_3_CANONICAL_BANK_CORRECTION_HISTORICAL_PROJECTION_PRESERVED"
     },
     "existing_library_projection": {
       "path": "docs/assets/data/thpt-g12-yearend-public-r00.json",
@@ -7456,7 +7468,7 @@
     "skill_ids": [
       "G12-SGK-YE-O03"
     ],
-    "content_version": "G12-YE-XG6-WRITTEN-REF-20261127-W05",
+    "content_version": "G12-YE-XG6-WRITTEN-REF-20261127-W05.XG5",
     "status": "AUTHOR_WRITTEN_CANDIDATE_SOURCE_REVIEWED"
   },
   {
@@ -7487,8 +7499,11 @@
   {
     "item_id": "THPT-G12-YE-W07",
     "source": {
-      "blob": "7274cb3a6c35627f0e23574709cf5cdc355ab46a",
-      "heading_id": "THPT-G12-YE-W07"
+      "blob": "de9abaf608cbd6fd136d79d50de5ac090f8fdcfd",
+      "heading_id": "THPT-G12-YE-W07",
+      "path": "prototypes/thpt/shared-items/exercise-bank/written/SGK-G12-YE-XG5-WRITTEN.md",
+      "previous_source_blob": "7274cb3a6c35627f0e23574709cf5cdc355ab46a",
+      "revision_scope": "XG5_08_3_CANONICAL_BANK_CORRECTION_HISTORICAL_PROJECTION_PRESERVED"
     },
     "existing_library_projection": {
       "path": "docs/assets/data/thpt-g12-yearend-public-r00.json",
@@ -7502,7 +7517,7 @@
     "skill_ids": [
       "G12-SGK-YE-O03"
     ],
-    "content_version": "G12-YE-XG6-WRITTEN-REF-20261127-W07",
+    "content_version": "G12-YE-XG6-WRITTEN-REF-20261127-W07.XG5",
     "status": "AUTHOR_WRITTEN_CANDIDATE_SOURCE_REVIEWED"
   },
   {
@@ -7533,8 +7548,11 @@
   {
     "item_id": "THPT-G12-YE-W09",
     "source": {
-      "blob": "7274cb3a6c35627f0e23574709cf5cdc355ab46a",
-      "heading_id": "THPT-G12-YE-W09"
+      "blob": "de9abaf608cbd6fd136d79d50de5ac090f8fdcfd",
+      "heading_id": "THPT-G12-YE-W09",
+      "path": "prototypes/thpt/shared-items/exercise-bank/written/SGK-G12-YE-XG5-WRITTEN.md",
+      "previous_source_blob": "7274cb3a6c35627f0e23574709cf5cdc355ab46a",
+      "revision_scope": "XG5_08_3_CANONICAL_BANK_CORRECTION_HISTORICAL_PROJECTION_PRESERVED"
     },
     "existing_library_projection": {
       "path": "docs/assets/data/thpt-g12-yearend-public-r00.json",
@@ -7548,14 +7566,17 @@
     "skill_ids": [
       "G12-SGK-YE-O04"
     ],
-    "content_version": "G12-YE-XG6-WRITTEN-REF-20261127-W09",
+    "content_version": "G12-YE-XG6-WRITTEN-REF-20261127-W09.XG5",
     "status": "AUTHOR_WRITTEN_CANDIDATE_SOURCE_REVIEWED"
   },
   {
     "item_id": "THPT-G12-YE-W10",
     "source": {
-      "blob": "7274cb3a6c35627f0e23574709cf5cdc355ab46a",
-      "heading_id": "THPT-G12-YE-W10"
+      "blob": "de9abaf608cbd6fd136d79d50de5ac090f8fdcfd",
+      "heading_id": "THPT-G12-YE-W10",
+      "path": "prototypes/thpt/shared-items/exercise-bank/written/SGK-G12-YE-XG5-WRITTEN.md",
+      "previous_source_blob": "7274cb3a6c35627f0e23574709cf5cdc355ab46a",
+      "revision_scope": "XG5_08_3_CANONICAL_BANK_CORRECTION_HISTORICAL_PROJECTION_PRESERVED"
     },
     "existing_library_projection": {
       "path": "docs/assets/data/thpt-g12-yearend-public-r00.json",
@@ -7569,14 +7590,17 @@
     "skill_ids": [
       "G12-SGK-YE-O04"
     ],
-    "content_version": "G12-YE-XG6-WRITTEN-REF-20261127-W10",
+    "content_version": "G12-YE-XG6-WRITTEN-REF-20261127-W10.XG5",
     "status": "AUTHOR_WRITTEN_CANDIDATE_SOURCE_REVIEWED"
   },
   {
     "item_id": "THPT-G12-YE-W11",
     "source": {
-      "blob": "7274cb3a6c35627f0e23574709cf5cdc355ab46a",
-      "heading_id": "THPT-G12-YE-W11"
+      "blob": "de9abaf608cbd6fd136d79d50de5ac090f8fdcfd",
+      "heading_id": "THPT-G12-YE-W11",
+      "path": "prototypes/thpt/shared-items/exercise-bank/written/SGK-G12-YE-XG5-WRITTEN.md",
+      "previous_source_blob": "7274cb3a6c35627f0e23574709cf5cdc355ab46a",
+      "revision_scope": "XG5_08_3_CANONICAL_BANK_CORRECTION_HISTORICAL_PROJECTION_PRESERVED"
     },
     "existing_library_projection": {
       "path": "docs/assets/data/thpt-g12-yearend-public-r00.json",
@@ -7590,14 +7614,17 @@
     "skill_ids": [
       "G12-SGK-YE-O04"
     ],
-    "content_version": "G12-YE-XG6-WRITTEN-REF-20261127-W11",
+    "content_version": "G12-YE-XG6-WRITTEN-REF-20261127-W11.XG5",
     "status": "AUTHOR_WRITTEN_CANDIDATE_SOURCE_REVIEWED"
   },
   {
     "item_id": "THPT-G12-YE-W12",
     "source": {
-      "blob": "7274cb3a6c35627f0e23574709cf5cdc355ab46a",
-      "heading_id": "THPT-G12-YE-W12"
+      "blob": "de9abaf608cbd6fd136d79d50de5ac090f8fdcfd",
+      "heading_id": "THPT-G12-YE-W12",
+      "path": "prototypes/thpt/shared-items/exercise-bank/written/SGK-G12-YE-XG5-WRITTEN.md",
+      "previous_source_blob": "7274cb3a6c35627f0e23574709cf5cdc355ab46a",
+      "revision_scope": "XG5_08_3_CANONICAL_BANK_CORRECTION_HISTORICAL_PROJECTION_PRESERVED"
     },
     "existing_library_projection": {
       "path": "docs/assets/data/thpt-g12-yearend-public-r00.json",
@@ -7611,14 +7638,17 @@
     "skill_ids": [
       "G12-SGK-YE-O04"
     ],
-    "content_version": "G12-YE-XG6-WRITTEN-REF-20261127-W12",
+    "content_version": "G12-YE-XG6-WRITTEN-REF-20261127-W12.XG5",
     "status": "AUTHOR_WRITTEN_CANDIDATE_SOURCE_REVIEWED"
   },
   {
     "item_id": "THPT-G12-YE-W13",
     "source": {
-      "blob": "7274cb3a6c35627f0e23574709cf5cdc355ab46a",
-      "heading_id": "THPT-G12-YE-W13"
+      "blob": "de9abaf608cbd6fd136d79d50de5ac090f8fdcfd",
+      "heading_id": "THPT-G12-YE-W13",
+      "path": "prototypes/thpt/shared-items/exercise-bank/written/SGK-G12-YE-XG5-WRITTEN.md",
+      "previous_source_blob": "7274cb3a6c35627f0e23574709cf5cdc355ab46a",
+      "revision_scope": "XG5_08_3_CANONICAL_BANK_CORRECTION_HISTORICAL_PROJECTION_PRESERVED"
     },
     "existing_library_projection": {
       "path": "docs/assets/data/thpt-g12-yearend-public-r00.json",
@@ -7632,7 +7662,7 @@
     "skill_ids": [
       "G12-SGK-YE-O04"
     ],
-    "content_version": "G12-YE-XG6-WRITTEN-REF-20261127-W13",
+    "content_version": "G12-YE-XG6-WRITTEN-REF-20261127-W13.XG5",
     "status": "AUTHOR_WRITTEN_CANDIDATE_SOURCE_REVIEWED"
   },
   {
@@ -7665,8 +7695,11 @@
   {
     "item_id": "THPT-G12-YE-W15",
     "source": {
-      "blob": "7274cb3a6c35627f0e23574709cf5cdc355ab46a",
-      "heading_id": "THPT-G12-YE-W15"
+      "blob": "de9abaf608cbd6fd136d79d50de5ac090f8fdcfd",
+      "heading_id": "THPT-G12-YE-W15",
+      "path": "prototypes/thpt/shared-items/exercise-bank/written/SGK-G12-YE-XG5-WRITTEN.md",
+      "previous_source_blob": "7274cb3a6c35627f0e23574709cf5cdc355ab46a",
+      "revision_scope": "XG5_08_3_CANONICAL_BANK_CORRECTION_HISTORICAL_PROJECTION_PRESERVED"
     },
     "existing_library_projection": {
       "path": "docs/assets/data/thpt-g12-yearend-public-r00.json",
@@ -7680,7 +7713,7 @@
     "skill_ids": [
       "G12-SGK-YE-O06"
     ],
-    "content_version": "G12-YE-XG6-WRITTEN-REF-20261127-W15",
+    "content_version": "G12-YE-XG6-WRITTEN-REF-20261127-W15.XG5",
     "status": "AUTHOR_WRITTEN_CANDIDATE_SOURCE_REVIEWED"
   },
   {
