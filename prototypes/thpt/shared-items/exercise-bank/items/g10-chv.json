@@ -1384,7 +1384,7 @@
   {
     "item_id": "THPT-G10-CHV-TRY01",
     "content_version": "SGK-G10-CHV-BANK-CANDIDATE-20261127-THPT-G10-CHV-TRY01",
-    "stem": "Cho số đúng \\(\\bar a=1/3\\), dùng số gần đúng \\(a=0{,}33\\). Em viết quan hệ bằng kí hiệu nào, và vì sao không viết dấu bằng? Chọn phương án đúng; tự giải thích trước khi đối chiếu.",
+    "stem": "Cho số đúng \\(\\bar a=\\frac13\\), dùng số gần đúng \\(a=0{,}33\\). Em viết quan hệ bằng kí hiệu nào, và vì sao không viết dấu bằng? Chọn phương án đúng; tự giải thích trước khi đối chiếu.",
     "answer_key": "0,33≈1/3; không bằng nhau.",
     "worked_solution": "<div class=\"thpt-r4-first-try-answer\">\n<p><strong>Đối chiếu kết quả:</strong> \\(a=0{,}33\\) là số gần đúng; \\(\\bar a=1/3\\) là số đúng; viết \\(0{,}33\\approx1/3\\), không viết bằng.</p>\n<p><strong>Giải thích vì sao:</strong> \\(0{,}33=33/100\\ne1/3\\). Việc cắt độ chính xác biểu diễn tạo ra số gần đúng dù cách tính là hợp lệ.</p>\n<p><strong>Nếu chưa làm được:</strong> Đọc lại giải thích số đúng và số gần đúng trong §1.2, rồi <a href=\"../luyen-tap/?item=THPT-G10-B12-P04\">thử câu cùng kiến thức trong Core/Luyện tập</a>.</p>\n</div>",
     "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
@@ -1609,7 +1609,7 @@
   {
     "item_id": "THPT-G10-CHV-TRY-CALC-R01",
     "content_version": "SGK-G10-CHV-BANK-CANDIDATE-20261127-THPT-G10-CHV-TRY-CALC-R01",
-    "stem": "Tự thao tác trên máy tính cầm tay để tính \\(\\sqrt[3]{11}\\), ghi số gần đúng đến hàng phần nghìn sao cho sai số không vượt quá \\(0{,}0005\\). Mô tả cách nhập và vì sao không dùng \\(11/3\\). Chọn phương án đúng sau khi đã thực hành và tự kiểm.",
+    "stem": "Tự thao tác trên máy tính cầm tay để tính \\(\\sqrt[3]{11}\\), ghi số gần đúng đến hàng phần nghìn sao cho sai số không vượt quá \\(0{,}0005\\). Mô tả cách nhập và vì sao không dùng \\(\\frac{11}{3}\\). Chọn phương án đúng sau khi đã thực hành và tự kiểm.",
     "answer_key": "∛11≈2,224; sai số khoảng 0,00001991<0,0005. Nhập căn bậc ba hoặc 11^(1/3), không chia 11 cho 3.",
     "worked_solution": "**Kết quả:** \\(\\sqrt[3]{11}\\approx2{,}223980090\\ldots\\), làm tròn được \\(2{,}224\\). Sai số khoảng \\(0{,}00001991<0{,}0005\\); có thể chứng minh bằng \\(2{,}2235^3<11<2{,}2245^3\\).\n\n**Vì sao:** Căn bậc ba là lũy thừa mũ \\(1/3\\), không phải phép chia cho 3. Chỉ có thể ghi đã thực hành máy khi đã thật sự nhập, đọc và quy tròn.\n\n**Nếu nhầm:** Tự mở khung Kiểm lỗi ngay bên dưới, rồi chọn bộ số mới trong Luyện tập; không dùng kết quả vừa xem làm chứng cứ độc lập.",
     "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
@@ -1657,7 +1657,7 @@
       },
       {
         "id": "C",
-        "text": "\\(3{,}667\\); dùng \\(11/3\\)."
+        "text": "\\(3{,}667\\); dùng \\(\\frac{11}{3}\\)."
       },
       {
         "id": "D",
@@ -1961,7 +1961,7 @@
     "problem_type_id": null,
     "difficulty": "APPLY",
     "hints": [
-      "Lấy max trừ min và Q3 trừ Q1."
+      "Lấy max trừ min và \\(Q_3\\) trừ \\(Q_1\\)."
     ],
     "rubric": null,
     "interaction": {
