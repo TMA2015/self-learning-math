@@ -2110,17 +2110,17 @@ AB=(2,−3,6), nên khoảng cách √(4+9+36)=7.
 </details>
 
 <!-- CANONICAL_ITEM_ID: THPT-TOP18-W01; PRIMARY_OUTCOME: TOP18-O15; ROLE: TOPIC_WRITTEN; RUBRIC_ORIGINAL_UNCHANGED -->
-**Tự luận 1.** Cho A=(1,2,3), B=(4,6,3). Hãy tìm vectơ $\overrightarrow{AB}$, độ dài AB và trung điểm I của AB, giải thích vì sao không lấy khoảng cách bằng tổng ba biến thiên tọa độ.
+**Tự luận 1.** Cho \(A=(1;2;3), B=(4;6;3)\). Hãy tìm vectơ \(\overrightarrow{AB}\), độ dài AB và trung điểm I của AB, giải thích vì sao không lấy khoảng cách bằng tổng ba biến thiên tọa độ.
 
 <details markdown="1"><summary>Lời giải và tự đối chiếu</summary>
 
-$\overrightarrow{AB}=(4-1;6-2;3-3)=(3;4;0)$. Bởi ba trục vuông góc, AB=√(3²+4²+0²)=5. Trung điểm I=((1+4)/2,(2+6)/2,(3+3)/2)=(5/2,4,3), Khoảng cách AB=5 không phải tổng 3+4+0=7, vì AB là độ dài đoạn thẳng, không phải quãng đường đi theo từng trục.
+\(\overrightarrow{AB}=(4-1;6-2;3-3)=(3;4;0)\). Bởi ba trục vuông góc, \(AB=\sqrt{3^2+4^2+0^2}=5\). Trung điểm \(I=\left(\frac{1+4}2;\frac{2+6}2;\frac{3+3}2\right)=\left(\frac52;4;3\right)\), Khoảng cách \(AB=5\) không phải tổng \(3+4+0=7\), vì AB là độ dài đoạn thẳng, không phải quãng đường đi theo từng trục.
 
 **Rubric 4 điểm (mỗi tiêu chí 1 điểm):**
-- Tính đúng ba tọa độ vectơ AB=(3,4,0) — **1 điểm**.
+- Tính đúng ba tọa độ vectơ \(\overrightarrow{AB}=(3;4;0)\) — **1 điểm**.
 - Giải thích và dùng Pitago ba chiều — **1 điểm**.
-- Kết luận đúng độ dài AB=5 — **1 điểm**.
-- Tính trung điểm I=(5/2,4,3) và loại ngộ nhận cộng tọa độ — **1 điểm**.
+- Kết luận đúng độ dài \(AB=5\) — **1 điểm**.
+- Tính trung điểm \(I=\left(\frac52;4;3\right)\) và loại ngộ nhận cộng tọa độ — **1 điểm**.
 
 </details>
 
@@ -2347,16 +2347,16 @@ AB=(1,0,1),AC=(0,1,1), n=(−1,−1,1) nên mặt phẳng −x−y+z=0, hoặc z
 </details>
 
 <!-- CANONICAL_ITEM_ID: THPT-TOP18-W02; PRIMARY_OUTCOME: TOP18-O19; ROLE: TOPIC_WRITTEN; RUBRIC_UPDATED_SAME_TOTAL -->
-**Tự luận 2.** Trong Oxyz, cho A=(2;0;0), B=(0;3;0), C=(0;0;6). Chứng minh ba điểm không thẳng hàng, lập phương trình mặt phẳng (ABC) và kiểm lại cả ba điểm.
+**Tự luận 2.** Trong Oxyz, cho \(A=(2;0;0), B=(0;3;0), C=(0;0;6)\). Chứng minh ba điểm không thẳng hàng, lập phương trình mặt phẳng (ABC) và kiểm lại cả ba điểm.
 
 <details markdown="1"><summary>Lời giải và tự đối chiếu</summary>
 
-$\overrightarrow{AB}=(-2;3;0)$, $\overrightarrow{AC}=(-2;0;6)$ không cùng phương vì thành phần y khác nhau trong khi thành phần x đều −2. Pháp tuyến n=(3;2;1) khác 0, vuông góc cả hai vì −6+6=0. Qua A: 3(x−2)+2y+z=0, tức 3x+2y+z=6. Thay từng điểm A,B,C đều thu vế trái bằng 6.
+\(\overrightarrow{AB}=(-2;3;0)\), \(\overrightarrow{AC}=(-2;0;6)\) không cùng phương vì thành phần y khác nhau trong khi thành phần x đều −2. Pháp tuyến \(\vec n=(3;2;1)\) khác 0, vuông góc cả hai vì \(-6+6=0\). Qua A: \(3(x-2)+2y+z=0\), tức \(3x+2y+z=6\). Thay từng điểm A,B,C đều thu vế trái bằng 6.
 
 **Rubric 4 điểm (mỗi tiêu chí 1 điểm):**
-- Tính đúng AB,AC và chứng minh chúng không cùng phương — **1 điểm**.
+- Tính đúng \(\overrightarrow{AB},\overrightarrow{AC}\) và chứng minh chúng không cùng phương — **1 điểm**.
 - Dựng một pháp tuyến khác không của (ABC) — **1 điểm**.
-- Viết đúng 3x+2y+z=6 — **1 điểm**.
+- Viết đúng \(3x+2y+z=6\) — **1 điểm**.
 - Thử lại cả A,B,C và giải thích điều kiện qua ba điểm — **1 điểm**.
 
 </details>
@@ -2527,16 +2527,16 @@ Thay M: 2−1+2−6=−3, |−3|=3, |n|=√(4+1+4)=3 nên d=1.
 </details>
 
 <!-- CANONICAL_ITEM_ID: THPT-TOP18-W06; PRIMARY_OUTCOME: TOP18-O22; ROLE: TOPIC_WRITTEN; RUBRIC_ORIGINAL_UNCHANGED -->
-**Tự luận 3.** Một đường bay được mô tả bởi d(t)=(2+t,−1,t), t thực; nó cắt mặt phẳng P:x+y+z=3. Tìm giao điểm và tính khoảng cách từ gốc O=(0;0;0) đến P.
+**Tự luận 3.** Một đường bay được mô tả bởi \(d(t)=(2+t;-1;t)\), t thực; nó cắt mặt phẳng \((P):x+y+z=3\). Tìm giao điểm và tính khoảng cách từ gốc \(O=(0;0;0)\) đến P.
 
 <details markdown="1"><summary>Lời giải và tự đối chiếu</summary>
 
-Thay d(t) vào P: (2+t)−1+t=1+2t=3 ⇒ t=1, giao điểm (3;−1;1), kiểm 3−1+1=3. Pháp tuyến P là (1,1,1), khoảng cách từ O đến P bằng |−3|/√3=√3; đây là khoảng cách vuông góc, không phải khoảng cách O đến giao điểm.
+Thay d(t) vào P: \((2+t)-1+t=1+2t=3\Rightarrow t=1\), giao điểm \((3;-1;1)\), kiểm \(3-1+1=3\). Pháp tuyến P là \((1;1;1)\), khoảng cách từ O đến P bằng \(\frac{|-3|}{\sqrt3}=\sqrt3\); đây là khoảng cách vuông góc, không phải khoảng cách O đến giao điểm.
 
 **Rubric 4 điểm (mỗi tiêu chí 1 điểm):**
-- Thế đúng d vào P và giải t=1 — **1 điểm**.
-- Kết luận giao điểm (3,−1,1), kiểm thuộc P — **1 điểm**.
-- Xác định pháp tuyến (1,1,1) và tính d(O,P)=√3 — **1 điểm**.
+- Thế đúng d vào P và giải \(t=1\) — **1 điểm**.
+- Kết luận giao điểm \((3;-1;1)\), kiểm thuộc P — **1 điểm**.
+- Xác định pháp tuyến \((1;1;1)\) và tính \(d(O,(P))=\sqrt3\) — **1 điểm**.
 - Phân biệt khoảng cách O–mặt với đoạn nối O–giao điểm — **1 điểm**.
 
 </details>
@@ -2929,16 +2929,16 @@ Thay: (2+t)−1+t=3 → 2t=2 → t=1, điểm (3,−1,1).
 </details>
 
 <!-- CANONICAL_ITEM_ID: THPT-TOP18-W03; PRIMARY_OUTCOME: TOP18-O30; ROLE: TOPIC_WRITTEN; RUBRIC_ORIGINAL_UNCHANGED -->
-**Tự luận 4.** Máy bay đi theo đường d(t)=(1+t,2−t,t), t đo bằng giờ kể từ khi bắt đầu chuyển động, t≥0. Nó đi qua mặt phẳng P:x+y+z=4 tại thời điểm nào và tọa độ nào? Tại sao phải dùng chung một t?
+**Tự luận 4.** Máy bay đi theo đường \(d(t)=(1+t;2-t;t)\), t đo bằng giờ kể từ khi bắt đầu chuyển động, \(t\ge0\). Nó đi qua mặt phẳng \((P):x+y+z=4\) tại thời điểm nào và tọa độ nào? Tại sao phải dùng chung một t?
 
 <details markdown="1"><summary>Lời giải và tự đối chiếu</summary>
 
-Thay tọa độ vào P: (1+t)+(2−t)+t=3+t=4 ⇒ t=1 thỏa t≥0. Khi ấy M(1)=(2,1,1); kiểm 2+1+1=4. Nếu mỗi tọa độ một tham số, đó không còn là cùng một điểm trên quỹ đạo.
+Thay tọa độ vào P: \((1+t)+(2-t)+t=3+t=4\Rightarrow t=1\) thỏa \(t\ge0\). Khi ấy \(M(1)=(2;1;1)\); kiểm \(2+1+1=4\). Nếu mỗi tọa độ một tham số, đó không còn là cùng một điểm trên quỹ đạo.
 
 **Rubric 4 điểm (mỗi tiêu chí 1 điểm):**
-- Viết đúng điều kiện 3+t=4 khi thế d vào mặt — **1 điểm**.
-- Giải đúng t=1 giờ — **1 điểm**.
-- Tính tọa độ (2,1,1) và thế kiểm lại P — **1 điểm**.
+- Viết đúng điều kiện \(3+t=4\) khi thế d vào mặt — **1 điểm**.
+- Giải đúng \(t=1\) giờ — **1 điểm**.
+- Tính tọa độ \((2;1;1)\) và thế kiểm lại P — **1 điểm**.
 - Giải thích cùng một t trong ba tọa độ và đơn vị thời gian — **1 điểm**.
 
 </details>
@@ -3056,16 +3056,16 @@ Tích vô hướng 0, nên góc 90°. Hai hướng đều khác không.
 </details>
 
 <!-- CANONICAL_ITEM_ID: THPT-TOP18-W04; PRIMARY_OUTCOME: TOP18-O32; ROLE: TOPIC_WRITTEN; RUBRIC_ORIGINAL_UNCHANGED -->
-**Tự luận 5.** Một đường d có vectơ chỉ phương u=(1,0,√3); mặt phẳng P:z=0. Tính góc giữa d và P. So sánh với góc giữa u và pháp tuyến n=(0,0,1), giải thích vì sao hai góc phụ nhau. Nêu điều kiện sử dụng công thức và trường hợp góc bằng 0° hoặc 90°.
+**Tự luận 5.** Một đường d có vectơ chỉ phương \(\vec u=(1;0;\sqrt3)\); mặt phẳng \((P):z=0\). Tính góc giữa d và P. So sánh với góc giữa u và pháp tuyến \(\vec n=(0;0;1)\), giải thích vì sao hai góc phụ nhau. Nêu điều kiện sử dụng công thức và trường hợp góc bằng 0° hoặc 90°.
 
 <details markdown="1"><summary>Lời giải và tự đối chiếu</summary>
 
-u·n=√3, |u|=2, |n|=1 ⇒ sinθ=√3/2, nên góc đường–mặt θ=60°. Góc nhọn giữa u và pháp tuyến là arccos(√3/2)=30°, tức hai góc phụ nhau. Nếu dùng cos của u,n để gọi trực tiếp góc đường–mặt thì sai. Công thức cần chỉ phương và pháp tuyến đều khác 0; góc đường–mặt thuộc [0°;90°]. Khi u vuông góc n, góc bằng 0°; khi u cùng phương n, góc bằng 90°.
+\(\vec u\cdot\vec n=\sqrt3,\ \lVert\vec u\rVert=2,\ \lVert\vec n\rVert=1\Rightarrow\sin\theta=\frac{\sqrt3}{2}\), nên góc đường–mặt \(\theta=60^\circ\). Góc nhọn giữa u và pháp tuyến là \(\arccos\frac{\sqrt3}{2}=30^\circ\), tức hai góc phụ nhau. Nếu dùng cos của u,n để gọi trực tiếp góc đường–mặt thì sai. Công thức cần chỉ phương và pháp tuyến đều khác 0; góc đường–mặt thuộc \([0^\circ;90^\circ]\). Khi u vuông góc n, góc bằng 0°; khi u cùng phương n, góc bằng 90°.
 
 **Rubric 4 điểm (mỗi tiêu chí 1 điểm):**
-- Nhận diện pháp tuyến n=(0,0,1) và hướng u khác không — **1 điểm**.
-- Viết đúng sinθ=|u·n|/(|u||n|) — **1 điểm**.
-- Tính được θ=60° và góc với pháp tuyến 30° — **1 điểm**.
+- Nhận diện pháp tuyến \(\vec n=(0;0;1)\) và hướng u khác không — **1 điểm**.
+- Viết đúng \(\sin\theta=\frac{|\vec u\cdot\vec n|}{\lVert\vec u\rVert\lVert\vec n\rVert}\) — **1 điểm**.
+- Tính được \(\theta=60^\circ\) và góc với pháp tuyến 30° — **1 điểm**.
 - Giải thích vì sao dùng sin/hình chiếu và nêu giới hạn công thức — **1 điểm**.
 
 </details>
@@ -3458,16 +3458,16 @@ Tâm C=(0,2,3), AB=6, R=3, phương trình x²+(y−2)²+(z−3)²=9.
 </details>
 
 <!-- CANONICAL_ITEM_ID: THPT-TOP18-W05; PRIMARY_OUTCOME: TOP18-O39; ROLE: TOPIC_WRITTEN; RUBRIC_ORIGINAL_UNCHANGED -->
-**Tự luận 6.** Mặt cầu có đường kính AB với A=(0,0,0), B=(2,4,0). Tìm tâm, bán kính và phương trình; tính bán kính đường tròn khi mặt phẳng z=1 cắt mặt cầu.
+**Tự luận 6.** Mặt cầu có đường kính AB với \(A=(0;0;0), B=(2;4;0)\). Tìm tâm, bán kính và phương trình; tính bán kính đường tròn khi mặt phẳng \(z=1\) cắt mặt cầu.
 
 <details markdown="1"><summary>Lời giải và tự đối chiếu</summary>
 
-Tâm C=(1,2,0), AB=√(4+16)=2√5, R=√5. Phương trình (x−1)²+(y−2)²+z²=5. Mặt z=1 cách tâm d=1<R, nên tiết diện có bán kính √(5−1)=2.
+Tâm \(C=(1;2;0)\), \(AB=\sqrt{4+16}=2\sqrt5,\ R=\sqrt5\). Phương trình \((x-1)^2+(y-2)^2+z^2=5\). Mặt \(z=1\) cách tâm \(d=1<R\), nên tiết diện có bán kính \(\sqrt{5-1}=2\).
 
 **Rubric 4 điểm (mỗi tiêu chí 1 điểm):**
-- Tính đúng tâm C=(1,2,0) — **1 điểm**.
-- Tính đúng bán kính R=√5 và phương trình mặt cầu — **1 điểm**.
-- Xác định d=1 đến mặt phẳng z=1, kiểm d<R — **1 điểm**.
+- Tính đúng tâm \(C=(1;2;0)\) — **1 điểm**.
+- Tính đúng bán kính \(R=\sqrt5\) và phương trình mặt cầu — **1 điểm**.
+- Xác định \(d=1\) đến mặt phẳng \(z=1\), kiểm \(d<R\) — **1 điểm**.
 - Tính đúng bán kính tiết diện 2 và phân biệt với R — **1 điểm**.
 
 </details>
@@ -3538,22 +3538,22 @@ Khoảng cách d=|4−1|=3, r=√(25−9)=4; hình tròn có tâm (0,0,4).
 **Bối cảnh liên thông.** Một radar đặt tại O=(0;0;0), vùng phủ bán kính 5 km. Máy bay tại A=(6;4;0) km và bay theo hướng u=(−1;0;0) km/giờ, chỉ xét thời gian t≥0. Ta muốn biết **nó có đi vào vùng phủ hay không, và vào–ra lúc nào**. Đây là câu chuyện vận dụng nối tọa độ, phương trình tham số và mặt cầu, được biên tập lại từ ý tưởng tình huống radar trong tài liệu NotebookLM, không sao chép một ID câu NotebookLM cũ.
 
 <!-- CANONICAL_ITEM_ID: THPT-TOP18-W07; PRIMARY_OUTCOME: TOP18-O38; ROLE: TOPIC_WRITTEN; APPLICATION_ONLY_AFTER_B17; ORIGINAL_R03_RUBRIC_UNCHANGED -->
-**Tự luận 7.** Radar tâm O=(0;0;0), vùng phủ là khối cầu bán kính 5 km. Máy bay xuất phát tại A=(6;4;0) km, chuyển động đều với vectơ vận tốc u=(−1;0;0) km/giờ; t≥0 tính bằng giờ. (a) Viết M(t) của máy bay. (b) Tính khoảng cách ngắn nhất từ radar đến đường bay trong khoảng t≥0. (c) Tìm những thời điểm máy bay nằm đúng biên vùng phủ sóng và kết luận khoảng thời gian máy bay nằm bên trong vùng.
+**Tự luận 7.** Radar tâm \(O=(0;0;0)\), vùng phủ là khối cầu bán kính 5 km. Máy bay xuất phát tại \(A=(6;4;0)\) km, chuyển động đều với vectơ vận tốc \(\vec u=(-1;0;0)\) km/giờ; \(t\ge0\) tính bằng giờ. (a) Viết M(t) của máy bay. (b) Tính khoảng cách ngắn nhất từ radar đến đường bay trong khoảng \(t\ge0\). (c) Tìm những thời điểm máy bay nằm đúng biên vùng phủ sóng và kết luận khoảng thời gian máy bay nằm bên trong vùng.
 
 <details markdown="1"><summary>Lời giải và tự đối chiếu</summary>
 
-**Bước 1 – biểu diễn hành trình:** M(t)=A+t u=(6−t;4;0), t≥0. Ta không dùng một tham số riêng cho mỗi tọa độ.
+**Bước 1 – biểu diễn hành trình:** \(\overrightarrow{OM(t)}=\overrightarrow{OA}+t\vec u=(6-t;4;0)\), \(t\ge0\). Ta không dùng một tham số riêng cho mỗi tọa độ.
 
-**Bước 2 – xác định điểm gần nhất:** OM(t)²=(6−t)²+4²+0²=(t−6)²+16. Vì (t−6)²≥0 và t=6 thỏa t≥0, khoảng cách nhỏ nhất bằng **4 km**, đạt khi M(6)=(0;4;0). Khoảng cách 4<5 nên máy bay có đi vào vùng phủ.
+**Bước 2 – xác định điểm gần nhất:** \(OM(t)^2=(6-t)^2+4^2+0^2=(t-6)^2+16\). Vì \((t-6)^2\ge0\) và \(t=6\) thỏa \(t\ge0\), khoảng cách nhỏ nhất bằng **4 km**, đạt khi \(M(6)=(0;4;0)\). Khoảng cách \(4<5\) nên máy bay có đi vào vùng phủ.
 
-**Bước 3 – tìm hai thời điểm qua biên:** Biên cầu thỏa OM(t)²=5² nên (t−6)²+16=25, tức (t−6)²=9. Suy ra **t=3 giờ** và **t=9 giờ**, lần lượt tại M(3)=(3;4;0) và M(9)=(−3;4;0). Kiểm cả hai điểm: 3²+4²=5².
+**Bước 3 – tìm hai thời điểm qua biên:** Biên cầu thỏa \(OM(t)^2=5^2\) nên \((t-6)^2+16=25\), tức \((t-6)^2=9\). Suy ra **\(t=3\) giờ** và **\(t=9\) giờ**, lần lượt tại \(M(3)=(3;4;0)\) và \(M(9)=(-3;4;0)\). Kiểm cả hai điểm: \(3^2+4^2=5^2\).
 
-**Bước 4 – kết luận có điều kiện:** Với **3<t<9**, OM(t)<5, máy bay ở trong vùng cầu; t=3 hoặc t=9 ở đúng biên; 0≤t<3 hay t>9 ngoài vùng. Nếu tính cả biên, máy bay được phủ sóng trong khoảng [3;9] giờ. Bài giả định máy bay đi đều với đơn vị km/giờ và radar có vùng phủ hình cầu cố định.
+**Bước 4 – kết luận có điều kiện:** Với **\(3<t<9\)**, \(OM(t)<5\), máy bay ở trong vùng cầu; \(t=3\) hoặc \(t=9\) ở đúng biên; \(0\le t<3\) hay \(t>9\) ngoài vùng. Nếu tính cả biên, máy bay được phủ sóng trong khoảng \([3;9]\) giờ. Bài giả định máy bay đi đều với đơn vị km/giờ và radar có vùng phủ hình cầu cố định.
 
 **Rubric 4 điểm, mỗi tiêu chí 1 điểm:**
-- Viết đúng M(t)=(6−t;4;0), nêu t≥0 — **1 điểm**.
-- Lập OM(t)²=(t−6)²+16 và tìm đúng khoảng cách nhỏ nhất 4 km tại t=6 — **1 điểm**.
-- Giải đúng phương trình giao biên t=3 và t=9, kiểm lại tọa độ — **1 điểm**.
+- Viết đúng \(M(t)=(6-t;4;0)\), nêu \(t\ge0\) — **1 điểm**.
+- Lập \(OM(t)^2=(t-6)^2+16\) và tìm đúng khoảng cách nhỏ nhất 4 km tại \(t=6\) — **1 điểm**.
+- Giải đúng phương trình giao biên \(t=3\) và \(t=9\), kiểm lại tọa độ — **1 điểm**.
 - Phân loại trong/ngoài/biên theo t, nêu rõ điều kiện thời gian và đơn vị — **1 điểm**.
 
 </details>
