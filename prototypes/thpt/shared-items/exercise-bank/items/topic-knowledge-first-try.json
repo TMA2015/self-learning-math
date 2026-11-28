@@ -3583,7 +3583,7 @@
     "item_id": "THPT-TOP16-T14",
     "content_version": "CD16-BANK-PARTIAL-20261127-THPT-TOP16-T14-D6-20261128",
     "stem": "Đoạn dốc thẳng cao 3 m, hình chiếu ngang dài 4 m. Tính độ dài đoạn dốc. Gọi \\(\\theta\\) là góc giữa đoạn dốc và mặt nền ngang; hãy xác định cạnh đối, cạnh kề và tính \\(\\tan\\theta\\).",
-    "answer_key": "5 m; đối 3 m, kề 4 m; \\(\\tan\\theta=3/4\\).",
+    "answer_key": "5 m; đối 3 m, kề 4 m; \\(\\tan\\theta=\\frac{3}{4}\\).",
     "worked_solution": "Độ dài dốc là \\(\\sqrt{3^2+4^2}=5\\) m, không phải 7 m. Góc dốc \\(\\theta\\) nằm giữa cạnh huyền và đoạn ngang; cạnh đối dài 3 m, cạnh kề dài 4 m. Vì vậy \\(\\tan\\theta=\\frac34\\). Nếu dùng \\(\\frac35\\), em đã tính sin thay cho tang.\n\n**Kiểm lỗi**\n\nNếu cộng 3 và 4 để tính chiều dài dốc hoặc dùng nhầm tan với sin, đọc **Kiến thức 3.5**: dựng tam giác vuông giữa chiều cao, chiều ngang và đoạn xiên. Thử **Bài luyện 38** và **Bài luyện 42**.",
     "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
     "skill_ids": [
@@ -3623,19 +3623,19 @@
     "options": [
       {
         "id": "A",
-        "text": "7 m; đối 3 m, kề 4 m; \\(\\tan\\theta=3/4\\)."
+        "text": "7 m; đối 3 m, kề 4 m; \\(\\tan\\theta=\\frac{3}{4}\\)."
       },
       {
         "id": "B",
-        "text": "5 m; đối 3 m, kề 4 m; \\(\\tan\\theta=3/4\\)."
+        "text": "5 m; đối 3 m, kề 4 m; \\(\\tan\\theta=\\frac{3}{4}\\)."
       },
       {
         "id": "C",
-        "text": "5 m; đối 4 m, kề 3 m; \\(\\tan\\theta=4/3\\)."
+        "text": "5 m; đối 4 m, kề 3 m; \\(\\tan\\theta=\\frac{4}{3}\\)."
       },
       {
         "id": "D",
-        "text": "5 m; đối 3 m, kề 4 m; \\(\\tan\\theta=3/5\\)."
+        "text": "5 m; đối 3 m, kề 4 m; \\(\\tan\\theta=\\frac{3}{5}\\)."
       }
     ],
     "exercise_type": "INTERACTIVE",
