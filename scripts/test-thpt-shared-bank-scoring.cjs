@@ -18,6 +18,8 @@ const practice={mode:"practice",submissionId:"thpt-practice-000001",items:[a],re
 assert.equal(g.submitTopicChoices(practice).correct,0);
 assert.equal(g.submitTopicChoices(practice).duplicate,true);
 assert.equal(w.load().questions[a.item_id].attempted,1);
+assert.equal(g.submitTopicChoices({...practice,responses:{[a.item_id]:["C"]}}).save_error,"SUBMISSION_ID_CONFLICT");
+assert.equal(w.load().questions[a.item_id].attempted,1);
 const retry={...practice,submissionId:"thpt-practice-000002",responses:{[a.item_id]:["A"]},assistance:{[a.item_id]:{hintsUsed:1,fullSolutionViewed:true}}};
 assert.equal(g.submitTopicChoices(retry).correct,1);
 assert.equal(w.load().questions[a.item_id].correct_after_full_solution,1);
@@ -36,6 +38,11 @@ assert.equal(w.load().questions[b.item_id].attempted,1);
 assert.equal(w.load().tags["SKILL-X"].attempted,4);
 assert.equal(w.load().questions.OLD.correct,3);
 assert.equal(w.load().thpt_submission_receipts[end.submissionId].items[1].version,"v1");
+// A stale ordinary session must not erase the just-written Topic counts.
+w.recordAnswer({question:{id:"OLD",tags:{skill:"OLD"}},correct:true,stats:{questions:{OLD:{attempted:5,correct:3}},tags:{OLD:{attempted:5,correct:3}}}});
+assert.equal(w.load().questions.OLD.attempted,6);
+assert.equal(w.load().questions[a.item_id].attempted,3);
+assert.equal(w.load().thpt_submission_receipts[end.submissionId].items.length,2);
 location.pathname="/self-learning-math/thpt-preview/sgk/lop-12/chuong-i/tu-kiem-tra-chuong/";
 assert.throws(()=>g.submitTopicChoices(end));
 assert.throws(()=>g.publicOnly());

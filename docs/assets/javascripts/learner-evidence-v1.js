@@ -97,7 +97,7 @@
     let data = entry.stats ? normalize(entry.stats) : load();
     // Preserve current batch receipts if an older practice session saves its counters.
     const latest = load();
-    if(latest.thpt_submission_receipts && Object.keys(latest.thpt_submission_receipts).some(id=>!Object.prototype.hasOwnProperty.call(data.thpt_submission_receipts||{},id))) data=latest;
+    if(latest.thpt_submission_receipts) data=latest;
     const signal = accumulateAnswer(data, entry);
     const persistence = save(data);
     return { stats: data, signal, saved: persistence.ok, save_error: persistence.reason };
@@ -121,9 +121,13 @@
       if(!parsed || typeof parsed!=="object" || Array.isArray(parsed)) return fail("CORRUPT_PREVIOUS_DATA");
       const data=normalize(parsed);
       const receipts=data.thpt_submission_receipts||{};
-      if(Object.prototype.hasOwnProperty.call(receipts,submissionId)) return {saved:true,duplicate:true,stats:data};
+      const receiptItems=entries.map(e=>({id:e.question.id,version:e.question.content_version,correct:e.correct,assisted:!!(e.hintsUsed||e.fullSolutionViewed),selected:[...(e.selected||[])].sort()}));
+      if(Object.prototype.hasOwnProperty.call(receipts,submissionId)) {
+        if(JSON.stringify(receipts[submissionId].items)!==JSON.stringify(receiptItems)) return fail("SUBMISSION_ID_CONFLICT");
+        return {saved:true,duplicate:true,stats:data};
+      }
       for(const entry of entries) accumulateAnswer(data,entry);
-      receipts[submissionId]={submitted_at:new Date().toISOString(),items:entries.map(e=>({id:e.question.id,version:e.question.content_version,correct:e.correct,assisted:!!(e.hintsUsed||e.fullSolutionViewed)}))};
+      receipts[submissionId]={submitted_at:new Date().toISOString(),items:receiptItems};
       data.thpt_submission_receipts=receipts;
       const persistence=save(data);
       return {saved:persistence.ok,save_error:persistence.reason,stats:data,duplicate:false};

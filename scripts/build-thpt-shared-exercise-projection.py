@@ -155,6 +155,28 @@ def main():
             totals.update({"live":len(live),"candidate":len(planned),"same":len(a&b),"candidate_only":len(b-a),"live_only":len(a-b),"live_delta":len(changed)})
         audit["topics"][cd]=topics
         print(cd, " ".join(f"{k}:live={v['live_count']} bank={v['candidate_count']} new={len(v['candidate_only'])} missing={len(v['live_only'])} live_delta={len(v['live_delta_since_import'])}" for k,v in topics.items()))
+    written_formats=Counter()
+    written_unresolved=[]
+    written_current_paths=Counter()
+    for ref in audit["written_refs"]:
+        try:
+            raw=git("cat-file","blob",ref["blob"])
+        except subprocess.CalledProcessError:
+            written_unresolved.append({"id":ref["id"],"reason":"BLOB_NOT_IN_CHECKOUT","blob":ref["blob"]})
+            continue
+        matching=[line for line in raw.splitlines() if re.match(r"^#{1,6}\s",line) and ref["id"] in line]
+        path=ref["path"]
+        if path:
+            written_current_paths["exact" if blob_at("HEAD",path)==ref["blob"] else "different_or_missing"]+=1
+        else:
+            written_current_paths["no_path"]+=1
+        if len(matching)==1:
+            written_formats["one_exact_id_heading"]+=1
+        else:
+            written_formats["other_format"]+=1
+            written_unresolved.append({"id":ref["id"],"reason":"HEADING_FORMAT_NEEDS_RESOLUTION","heading_matches":len(matching),"path":path})
+    audit["written_source_inventory"]={"formats":dict(written_formats),"paths":dict(written_current_paths),"unresolved":written_unresolved}
+    print("WRITTEN_INVENTORY",json.dumps({"total":len(audit["written_refs"]),"formats":dict(written_formats),"paths":dict(written_current_paths),"unresolved":len(written_unresolved),"examples":written_unresolved[:12]},ensure_ascii=False))
     audit["source_paths_changed"]=source_changes
     audit["totals"]=dict(totals)
     # Full exact canonical field payload for selected Topic IDs only, references

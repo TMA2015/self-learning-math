@@ -90,7 +90,7 @@
   const entries=items.map(item=>{
    const selected=responses[item.item_id],correct=scoreChoice(item,selected);
    const assist=assistance[item.item_id]||{};
-   return {question:{id:item.item_id,content_version:item.content_version,tags:{skill:[...new Set(item.skill_ids||[])]}},correct,hintsUsed:Number(assist.hintsUsed||0),fullSolutionViewed:!!assist.fullSolutionViewed};
+   return {question:{id:item.item_id,content_version:item.content_version,tags:{skill:[...new Set(item.skill_ids||[])]}},correct,selected:[...selected],hintsUsed:Number(assist.hintsUsed||0),fullSolutionViewed:!!assist.fullSolutionViewed};
   });
   const writer=window.RoadmapLearnerEvidence?.recordTHPTSubmission;
   if(!writer)fail("existing learner evidence writer unavailable");
