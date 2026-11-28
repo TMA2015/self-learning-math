@@ -1996,11 +1996,11 @@
       },
       {
         "id": "C",
-        "text": "\\(u_4=-1\\); thay n=0."
+        "text": "\\(u_4=-1\\); thay \\(n=0\\)."
       },
       {
         "id": "D",
-        "text": "\\(u_4=8\\); thay n=4 vào 2n."
+        "text": "\\(u_4=8\\); thay \\(n=4\\) vào \\(2n\\)."
       }
     ],
     "exercise_type": "INTERACTIVE"
