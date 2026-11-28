@@ -58,7 +58,7 @@
     "note": "Complete original JSON preserved byte-for-byte in Git at this commit/blob, including every nested field, import/source/projection map, flag, review, ID, receipt and checkpoint. Retrieve by exact commit/path or blob SHA; select required JSON key programmatically. No history rewrite, no separate archive file."
   },
   "current_progress": {
-    "as_of_commit": "9e8f8345005c6a593fe6f3e416a82df848a3e396",
+    "as_of_commit": "31946b0d107f33100b0a00ecf9f7284395d40b25",
     "latest_issue_checkpoint": "https://github.com/TMA2015/self-learning-math/issues/1090",
     "completed_candidate_topics": 22,
     "total_topics": 22,
@@ -67,7 +67,7 @@
     "completed_interactive": 2237,
     "completed_written": 325,
     "partial_topic": null,
-    "next": "08.2: 644/910 (585 interactive +59 Written), CD01–15 complete; next CD16 onward 266 remaining. 08.1 immutable 975/975; no CONTENT_READY.",
+    "next": "08.2: 716/910 (651 interactive +65 Written), CD01–17 complete; next CD18 onward 194 remaining. 08.1 immutable 975/975; no CONTENT_READY.",
     "status": "CHECKLIST_08_XG5_BATCH_2_IN_PROGRESS",
     "completed_candidate_sgk_chapters": 24,
     "total_sgk_chapters": 24,
@@ -9251,12 +9251,423 @@
                     ]
                   ],
                   "findings": "Five stale source bindings c1be91f... corrected to existing sole canonical R04 on Draft #846. Read old and current five complete marker-to-details blocks; inherit equivalent notation fixes already present at 2a39bf158d4a645888af00904095350020cc90df (blob 11d2106...). W04 clarified direction notation in solution/rubric, preserving 4 one-point criteria; scoped canonical source commit 62454d0819f51b8bcfd3958f094d0087b60fb699, no other source text changed. Exact binding readback 9e8f8345005c6a593fe6f3e416a82df848a3e396. Historical receipt remains snapshot-scoped; no new release permission."
+                },
+                {
+                  "shard": "items/cd16.json",
+                  "blob": "030f3a011aade0a6e76819b30789fb8f889a302c",
+                  "baseline_commit": "23e0b6e5cd214301b34bf538c42390afb8650fd6",
+                  "baseline_blob": "aaee09312f8b6383e3015cfc475a7949a5ada816",
+                  "evidence_cp": "CP81–90",
+                  "records": [
+                    [
+                      "THPT-TOP16-P01",
+                      89,
+                      6
+                    ],
+                    [
+                      "THPT-TOP16-P02",
+                      89,
+                      6
+                    ],
+                    [
+                      "THPT-TOP16-P03",
+                      89,
+                      6
+                    ],
+                    [
+                      "THPT-TOP16-P04",
+                      93,
+                      2
+                    ],
+                    [
+                      "THPT-TOP16-P05",
+                      93,
+                      2
+                    ],
+                    [
+                      "THPT-TOP16-P06",
+                      89,
+                      6
+                    ],
+                    [
+                      "THPT-TOP16-P07",
+                      93,
+                      2
+                    ],
+                    [
+                      "THPT-TOP16-P08",
+                      89,
+                      6
+                    ],
+                    [
+                      "THPT-TOP16-P09",
+                      89,
+                      6
+                    ],
+                    [
+                      "THPT-TOP16-P10",
+                      93,
+                      2
+                    ],
+                    [
+                      "THPT-TOP16-P11",
+                      93,
+                      2
+                    ],
+                    [
+                      "THPT-TOP16-P12",
+                      93,
+                      2
+                    ],
+                    [
+                      "THPT-TOP16-P13",
+                      93,
+                      2
+                    ],
+                    [
+                      "THPT-TOP16-P14",
+                      93,
+                      2
+                    ],
+                    [
+                      "THPT-TOP16-P15",
+                      93,
+                      2
+                    ],
+                    [
+                      "THPT-TOP16-P16",
+                      93,
+                      2
+                    ],
+                    [
+                      "THPT-TOP16-P17",
+                      89,
+                      6
+                    ],
+                    [
+                      "THPT-TOP16-P18",
+                      93,
+                      2
+                    ],
+                    [
+                      "THPT-TOP16-P19",
+                      93,
+                      2
+                    ],
+                    [
+                      "THPT-TOP16-P20",
+                      89,
+                      6
+                    ],
+                    [
+                      "THPT-TOP16-P21",
+                      93,
+                      2
+                    ]
+                  ],
+                  "findings": "Read 21 option sets and changed keys; identical previously audited fields inherited. P13/P14 normalized fractions/trigonometric notation, exact readback 628bb1f1ec5096156f5b5be852c4f003f1105cad."
+                },
+                {
+                  "shard": "items/topic-knowledge-first-try.json",
+                  "blob": "3aba4d98d05ce8c95fbeba7cde7ffb71c48488c2",
+                  "evidence_cp": "08.2-CD16-KFT",
+                  "records": [
+                    [
+                      "THPT-TOP16-T01",
+                      0,
+                      95
+                    ],
+                    [
+                      "THPT-TOP16-T02",
+                      0,
+                      95
+                    ],
+                    [
+                      "THPT-TOP16-T03",
+                      0,
+                      95
+                    ],
+                    [
+                      "THPT-TOP16-T04",
+                      0,
+                      95
+                    ],
+                    [
+                      "THPT-TOP16-T05",
+                      0,
+                      95
+                    ],
+                    [
+                      "THPT-TOP16-T06",
+                      0,
+                      95
+                    ],
+                    [
+                      "THPT-TOP16-T07",
+                      0,
+                      95
+                    ],
+                    [
+                      "THPT-TOP16-T08",
+                      0,
+                      95
+                    ],
+                    [
+                      "THPT-TOP16-T09",
+                      0,
+                      95
+                    ],
+                    [
+                      "THPT-TOP16-T10",
+                      0,
+                      95
+                    ],
+                    [
+                      "THPT-TOP16-T11",
+                      0,
+                      95
+                    ],
+                    [
+                      "THPT-TOP16-T12",
+                      0,
+                      95
+                    ],
+                    [
+                      "THPT-TOP16-T13",
+                      0,
+                      95
+                    ],
+                    [
+                      "THPT-TOP16-T14",
+                      0,
+                      95
+                    ],
+                    [
+                      "THPT-TOP16-T15",
+                      0,
+                      95
+                    ],
+                    [
+                      "THPT-TOP16-T16",
+                      0,
+                      95
+                    ],
+                    [
+                      "THPT-TOP16-T17",
+                      0,
+                      95
+                    ],
+                    [
+                      "THPT-TOP16-T18",
+                      0,
+                      95
+                    ],
+                    [
+                      "THPT-TOP16-T19",
+                      0,
+                      95
+                    ],
+                    [
+                      "THPT-TOP16-T20",
+                      0,
+                      95
+                    ],
+                    [
+                      "THPT-TOP16-T21",
+                      0,
+                      95
+                    ]
+                  ],
+                  "findings": "Read all 21 learner records; T14 fractions normalized, same correct choice; exact readback 204817036fd2fd50b0a1a7d433154e2f55c7b803."
+                },
+                {
+                  "shard": "written-references.json",
+                  "blob": "467b0d0f8216dd2f899d8f04edc0cfe0fd927414",
+                  "source_path": "prototypes/thpt/content-drafts/topic16-perpendicularity/Temp_TOPIC16_PERPENDICULARITY_R03_LEARNER_FIRST_20261116.md",
+                  "source_commit": "4607740d76e635a7a76dffda013ae788bdc3ff46",
+                  "source_blob": "3e6f97091a814d7cee7096fd92cd448dd8900435",
+                  "evidence_cp": "08.2-CD16-Written",
+                  "records": [
+                    [
+                      "THPT-TOP16-W01",
+                      "DIRECT_SOURCE_BLOCK_ALL_LEARNER_FIELDS"
+                    ],
+                    [
+                      "THPT-TOP16-W02",
+                      "DIRECT_SOURCE_BLOCK_ALL_LEARNER_FIELDS"
+                    ],
+                    [
+                      "THPT-TOP16-W03",
+                      "DIRECT_SOURCE_BLOCK_ALL_LEARNER_FIELDS"
+                    ]
+                  ],
+                  "findings": "Read old and current canonical W01–03; current #848 notation normalized without rubric change. Updated 3 stale bindings to exact existing source; no new canonical."
+                },
+                {
+                  "shard": "items/cd17.json",
+                  "blob": "521aa5f25b45da9a0265b29a3dbe3171fcb6ff32",
+                  "baseline_commit": "23e0b6e5cd214301b34bf538c42390afb8650fd6",
+                  "baseline_blob": "04121b489b35665741971b14943c0de5bb6c5813",
+                  "evidence_cp": "CP81–90",
+                  "records": [
+                    [
+                      "THPT-TOP17-P01",
+                      93,
+                      2
+                    ],
+                    [
+                      "THPT-TOP17-P02",
+                      93,
+                      2
+                    ],
+                    [
+                      "THPT-TOP17-P03",
+                      93,
+                      2
+                    ],
+                    [
+                      "THPT-TOP17-P04",
+                      93,
+                      2
+                    ],
+                    [
+                      "THPT-TOP17-P05",
+                      93,
+                      2
+                    ],
+                    [
+                      "THPT-TOP17-P06",
+                      93,
+                      2
+                    ],
+                    [
+                      "THPT-TOP17-P07",
+                      93,
+                      2
+                    ],
+                    [
+                      "THPT-TOP17-P08",
+                      93,
+                      2
+                    ],
+                    [
+                      "THPT-TOP17-P09",
+                      93,
+                      2
+                    ],
+                    [
+                      "THPT-TOP17-P10",
+                      93,
+                      2
+                    ],
+                    [
+                      "THPT-TOP17-P11",
+                      93,
+                      2
+                    ],
+                    [
+                      "THPT-TOP17-P12",
+                      93,
+                      2
+                    ]
+                  ],
+                  "findings": "Read 12 option sets; inherited identical previously audited fields. No further notation changes."
+                },
+                {
+                  "shard": "items/topic-knowledge-first-try.json",
+                  "blob": "3aba4d98d05ce8c95fbeba7cde7ffb71c48488c2",
+                  "evidence_cp": "08.2-CD17-KFT",
+                  "records": [
+                    [
+                      "THPT-TOP17-T01",
+                      0,
+                      95
+                    ],
+                    [
+                      "THPT-TOP17-T02",
+                      0,
+                      95
+                    ],
+                    [
+                      "THPT-TOP17-T03",
+                      0,
+                      95
+                    ],
+                    [
+                      "THPT-TOP17-T04",
+                      0,
+                      95
+                    ],
+                    [
+                      "THPT-TOP17-T05",
+                      0,
+                      95
+                    ],
+                    [
+                      "THPT-TOP17-T06",
+                      0,
+                      95
+                    ],
+                    [
+                      "THPT-TOP17-T07",
+                      0,
+                      95
+                    ],
+                    [
+                      "THPT-TOP17-T08",
+                      0,
+                      95
+                    ],
+                    [
+                      "THPT-TOP17-T09",
+                      0,
+                      95
+                    ],
+                    [
+                      "THPT-TOP17-T10",
+                      0,
+                      95
+                    ],
+                    [
+                      "THPT-TOP17-T11",
+                      0,
+                      95
+                    ],
+                    [
+                      "THPT-TOP17-T12",
+                      0,
+                      95
+                    ]
+                  ],
+                  "findings": "Read all 12 learner records, notation conformant; historical text-only key variants not changed."
+                },
+                {
+                  "shard": "written-references.json",
+                  "blob": "467b0d0f8216dd2f899d8f04edc0cfe0fd927414",
+                  "source_path": "prototypes/thpt/content-drafts/topic17-spatial-distance-volume/Temp_TOPIC17_DISTANCE_VOLUME_R02_LEARNER_FIRST_20261116.md",
+                  "source_blob": "9562830ec226b5612309bdd97197e97fa726d88d",
+                  "evidence_cp": "08.2-CD17-Written",
+                  "records": [
+                    [
+                      "THPT-TOP17-W01",
+                      "DIRECT_SOURCE_BLOCK_ALL_LEARNER_FIELDS"
+                    ],
+                    [
+                      "THPT-TOP17-W02",
+                      "DIRECT_SOURCE_BLOCK_ALL_LEARNER_FIELDS"
+                    ],
+                    [
+                      "THPT-TOP17-W03",
+                      "DIRECT_SOURCE_BLOCK_ALL_LEARNER_FIELDS"
+                    ]
+                  ],
+                  "findings": "Read all three canonical blocks; notation conformant, source binding verified."
                 }
               ],
-              "completed_interactive": 585,
-              "completed_written": 59,
-              "remaining_interactive": 244,
-              "remaining_written": 22,
+              "completed_interactive": 651,
+              "completed_written": 65,
+              "remaining_interactive": 178,
+              "remaining_written": 16,
               "counts": {
                 "CD01": {
                   "interactive": 15,
@@ -9332,16 +9743,26 @@
                   "interactive": 48,
                   "written": 5,
                   "state": "COMPLETE"
+                },
+                "CD16": {
+                  "interactive": 42,
+                  "written": 3,
+                  "state": "COMPLETE"
+                },
+                "CD17": {
+                  "interactive": 24,
+                  "written": 3,
+                  "state": "COMPLETE"
                 }
               },
-              "next": "CD16 onward; exclude 975 shared and 644 completed Topic-only IDs",
+              "next": "CD18 onward; exclude 975 shared and 716 completed Topic-only IDs",
               "reconciliation": {
-                "expected_cd01_15": 644,
-                "completed_cd01_15": 644,
+                "expected_cd01_17": 716,
+                "completed_cd01_17": 716,
                 "duplicate_ids": 0,
                 "overlap_08_1": 0,
                 "overlap_08_3": 0,
-                "scope": "Notation only; exact CD15 partition membership and prior evidence retained."
+                "scope": "Exact CD16–17 partition membership, notation only."
               }
             }
           },
