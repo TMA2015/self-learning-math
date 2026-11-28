@@ -2332,7 +2332,7 @@
     "item_id": "THPT-G11-CHI-TRY02",
     "content_version": "SGK-G11-CHI-BANK-CANDIDATE-20261127-THPT-G11-CHI-TRY02",
     "stem": "Hai góc \\(-150^\\circ\\) và \\(210^\\circ\\) có cùng tia đầu Ox. Chúng có cùng tia cuối không? Viết các số đo cùng tia cuối với \\(210^\\circ\\). Chọn phương án đúng sau khi tự giải.",
-    "answer_key": "Có; các số đo là 210°+k·360°, k∈ℤ.",
+    "answer_key": "Có; các số đo là \\(210^\\circ+k\\cdot360^\\circ\\), \\(k\\in\\mathbb Z\\).",
     "worked_solution": "Đáp án và lập luận: Có, vì \\(210^\\circ-(-150^\\circ)=360^\\circ\\). Các góc cùng tia cuối có số đo \\(210^\\circ+k\\cdot360^\\circ\\), \\(k\\in\\mathbb Z\\).",
     "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
     "skill_ids": [
@@ -2451,7 +2451,7 @@
     "item_id": "THPT-G11-CHI-TRY04",
     "content_version": "SGK-G11-CHI-BANK-CANDIDATE-20261127-THPT-G11-CHI-TRY04",
     "stem": "Tính \\(\\sin(\\frac{7\\pi}{6})\\), \\(\\cos(\\frac{7\\pi}{6})\\) và \\(\\tan(\\frac{7\\pi}{6})\\). Chọn phương án đúng sau khi tự giải.",
-    "answer_key": "sin=−1/2; cos=−√3/2; tan=√3/3.",
+    "answer_key": "\\(\\sin(\\frac{7\\pi}{6})=-\\frac12\\); \\(\\cos(\\frac{7\\pi}{6})=-\\frac{\\sqrt3}{2}\\); \\(\\tan(\\frac{7\\pi}{6})=\\frac{\\sqrt3}{3}\\).",
     "worked_solution": "Đáp án và lập luận: Góc \\(\\frac{7\\pi}{6}\\) thuộc góc phần tư III, có góc tham chiếu \\(\\frac{\\pi}{6}\\). Do đó \\(\\sin(\\frac{7\\pi}{6})=-\\frac12\\), \\(\\cos(\\frac{7\\pi}{6})=-\\frac{\\sqrt3}{2}\\), \\(\\tan(\\frac{7\\pi}{6})=\\frac{\\sqrt3}{3}\\).",
     "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
     "skill_ids": [
@@ -2510,7 +2510,7 @@
     "item_id": "THPT-G11-CHI-TRY05",
     "content_version": "SGK-G11-CHI-BANK-CANDIDATE-20261127-THPT-G11-CHI-TRY05",
     "stem": "Với \\(\\alpha=\\frac{3\\pi}{2}\\), xác định \\(\\sin\\alpha,\\cos\\alpha\\); xét sự tồn tại của \\(\\tan\\alpha,\\cot\\alpha\\). Chọn phương án đúng sau khi tự giải.",
-    "answer_key": "sinα=−1; cosα=0; tanα không xác định; cotα=0.",
+    "answer_key": "\\(\\sin\\alpha=-1\\); \\(\\cos\\alpha=0\\); \\(\\tan\\alpha\\) không xác định; \\(\\cot\\alpha=0\\).",
     "worked_solution": "Đáp án và lập luận: Điểm cuối \\((0;-1)\\) nên \\(\\sin\\alpha=-1\\), \\(\\cos\\alpha=0\\). Tang không xác định vì mẫu cos bằng 0; côtang bằng \\(\\frac0{-1}=0\\).",
     "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
     "skill_ids": [
@@ -2569,7 +2569,7 @@
     "item_id": "THPT-G11-CHI-TRY06",
     "content_version": "SGK-G11-CHI-BANK-CANDIDATE-20261127-THPT-G11-CHI-TRY06",
     "stem": "Tính \\(\\sin(-\\frac{\\pi}{6})\\) và \\(\\cos(\\pi-\\frac{\\pi}{6})\\) dựa vào góc chuẩn \\(\\frac{\\pi}{6}\\). Chọn phương án đúng sau khi tự giải.",
-    "answer_key": "sin(−π/6)=−1/2; cos(5π/6)=−√3/2.",
+    "answer_key": "\\(\\sin(-\\frac{\\pi}{6})=-\\frac12\\); \\(\\cos(\\frac{5\\pi}{6})=-\\frac{\\sqrt3}{2}\\).",
     "worked_solution": "Đáp án và lập luận: Với góc đối: \\(\\sin(-\\frac{\\pi}{6})=-\\sin(\\frac{\\pi}{6})=-\\frac12\\). Với góc bù: \\(\\cos(\\pi-\\frac{\\pi}{6})=-\\cos(\\frac{\\pi}{6})=-\\frac{\\sqrt3}{2}\\).",
     "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
     "skill_ids": [
@@ -2628,7 +2628,7 @@
     "item_id": "THPT-G11-B02-KFT02",
     "content_version": "SGK-G11-CHI-BANK-CANDIDATE-20261127-THPT-G11-B02-KFT02",
     "stem": "Biết \\(\\cos a=-\\dfrac5{13}\\) và \\(\\dfrac{\\pi}{2}<a<\\pi\\). Tìm \\(\\sin2a\\) và \\(\\cos2a\\). Chọn phương án đúng sau khi tự giải.",
-    "answer_key": "sin 2a=−120/169; cos 2a=−119/169.",
+    "answer_key": "\\(\\sin2a=-\\frac{120}{169}\\); \\(\\cos2a=-\\frac{119}{169}\\).",
     "worked_solution": "**Lời giải:** Vì \\(a\\) ở góc phần tư II nên \\(\\sin a>0\\). Từ hệ thức cơ bản, \\(\\sin a=\\sqrt{1-\\frac{25}{169}}=\\frac{12}{13}\\). Do đó\n\n\\[\n\\sin2a=2\\cdot\\frac{12}{13}\\cdot\\left(-\\frac5{13}\\right)=-\\frac{120}{169},\n\\qquad\n\\cos2a=2\\left(-\\frac5{13}\\right)^2-1=-\\frac{119}{169}.\n\\]\n\n**Kiểm lại:** \\(\\dfrac{120^2+119^2}{169^2}=1\\), phù hợp hệ thức \\(\\sin^22a+\\cos^22a=1\\).",
     "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
     "skill_ids": [
@@ -2688,7 +2688,7 @@
     "item_id": "THPT-G11-B02-KFT03",
     "content_version": "SGK-G11-CHI-BANK-CANDIDATE-20261127-THPT-G11-B02-KFT03",
     "stem": "Không dùng máy tính, tính \\(2\\cos75^\\circ\\cos45^\\circ\\). Chọn phương án đúng sau khi tự giải.",
-    "answer_key": "(√3−1)/2.",
+    "answer_key": "\\(\\frac{\\sqrt3-1}{2}\\).",
     "worked_solution": "**Lời giải:** Từ công thức \\(2\\cos a\\cos b=\\cos(a-b)+\\cos(a+b)\\), ta có\n\n\\[\n2\\cos75^\\circ\\cos45^\\circ\n=\\cos30^\\circ+\\cos120^\\circ\n=\\frac{\\sqrt3}{2}-\\frac12\n=\\frac{\\sqrt3-1}{2}.\n\\]\n\n**Kiểm lại:** Cả \\(\\cos75^\\circ\\) và \\(\\cos45^\\circ\\) đều dương nên tích phải dương, đúng với kết quả.",
     "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
     "skill_ids": [
@@ -2748,7 +2748,7 @@
     "item_id": "THPT-G11-B02-KFT04",
     "content_version": "SGK-G11-CHI-BANK-CANDIDATE-20261127-THPT-G11-B02-KFT04",
     "stem": "Không dùng máy tính, tính \\(\\sin75^\\circ-\\sin15^\\circ\\). Chọn phương án đúng sau khi tự giải.",
-    "answer_key": "√2/2.",
+    "answer_key": "\\(\\frac{\\sqrt2}{2}\\).",
     "worked_solution": "**Lời giải:** Dùng \\(\\sin u-\\sin v=2\\cos\\dfrac{u+v}{2}\\sin\\dfrac{u-v}{2}\\):\n\n\\[\n\\sin75^\\circ-\\sin15^\\circ\n=2\\cos45^\\circ\\sin30^\\circ\n=\\frac{\\sqrt2}{2}.\n\\]\n\n**Kiểm lại:** \\(\\sin75^\\circ>\\sin15^\\circ\\), nên hiệu phải dương. Nửa tổng bằng \\(45^\\circ\\), nửa hiệu bằng \\(30^\\circ\\), không phải \\(90^\\circ\\) và \\(60^\\circ\\).",
     "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
     "skill_ids": [
@@ -2808,8 +2808,8 @@
     "item_id": "THPT-G11-B02-KFT05",
     "content_version": "SGK-G11-CHI-BANK-CANDIDATE-20261127-THPT-G11-B02-KFT05",
     "stem": "Hai tín hiệu được mô tả bởi \\(y_1(t)=\\sin(800\\pi t)\\) và \\(y_2(t)=\\sin(880\\pi t)\\), trong đó \\(t\\) tính bằng giây. Viết \\(y(t)=y_1(t)+y_2(t)\\) thành một tích, rồi cho biết vì sao chưa thể coi đó là một sóng sin duy nhất có biên độ không đổi. Chọn phương án đúng sau khi tự giải.",
-    "answer_key": "y(t)=2sin(840πt)cos(40πt); hệ số điều biến thay đổi theo t, không phải biên độ cố định.",
-    "worked_solution": "**Lời giải:** Lấy \\(u=800\\pi t\\), \\(v=880\\pi t\\). Khi đó \\((u+v)/2=840\\pi t\\), \\((u-v)/2=-40\\pi t\\). Vì cos là hàm chẵn,\n\n\\[\ny(t)=2\\sin(840\\pi t)\\cos(40\\pi t).\n\\]\n\nHệ số \\(2\\cos(40\\pi t)\\) thay đổi theo thời gian. Độ lớn của hệ số này, \\(2|\\cos(40\\pi t)|\\), biến thiên từ 0 đến 2: tại \\(t=0\\) bằng 2, tại \\(t=1/80\\) bằng 0. Vì vậy không thể đơn giản coi biểu thức này là một dao động sin ở tần số trung bình với biên độ cố định. Hai cách viết vẫn mô tả cùng tín hiệu tổng hợp.",
+    "answer_key": "\\(y(t)=2\\sin(840\\pi t)\\cos(40\\pi t)\\); hệ số điều biến thay đổi theo t, không phải biên độ cố định.",
+    "worked_solution": "**Lời giải:** Lấy \\(u=800\\pi t\\), \\(v=880\\pi t\\). Khi đó \\(\\frac{u+v}{2}=840\\pi t\\), \\(\\frac{u-v}{2}=-40\\pi t\\). Vì cos là hàm chẵn,\n\n\\[\ny(t)=2\\sin(840\\pi t)\\cos(40\\pi t).\n\\]\n\nHệ số \\(2\\cos(40\\pi t)\\) thay đổi theo thời gian. Độ lớn của hệ số này, \\(2|\\cos(40\\pi t)|\\), biến thiên từ 0 đến 2: tại \\(t=0\\) bằng 2, tại \\(t=\\frac1{80}\\) bằng 0. Vì vậy không thể đơn giản coi biểu thức này là một dao động sin ở tần số trung bình với biên độ cố định. Hai cách viết vẫn mô tả cùng tín hiệu tổng hợp.",
     "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
     "skill_ids": [
       "G11-B02-SUM_TO_PRODUCT"
@@ -2868,8 +2868,8 @@
     "item_id": "THPT-G11-B03-KFT01",
     "content_version": "SGK-G11-CHI-BANK-CANDIDATE-20261127-THPT-G11-B03-KFT01",
     "stem": "Tại \\(x=0\\) và \\(x=\\frac{\\pi}{2}\\), hãy xác định những hàm nào trong sin, cos, tan, cot có giá trị; nếu có thì giá trị bằng bao nhiêu? Chọn phương án đúng sau khi tự giải.",
-    "answer_key": "x=0: sin=0, cos=1, tan=0, cot không xác định. x=π/2: sin=1, cos=0, tan không xác định, cot=0.",
-    "worked_solution": "**Lời giải:** Với \\(x=0\\): \\(\\sin0=0,\\ \\cos0=1,\\ \\tan0=0\\), còn \\(\\cot0\\) không xác định vì mẫu \\(\\sin0=0\\). Với \\(x=\\pi/2\\): \\(\\sin(\\pi/2)=1,\\ \\cos(\\pi/2)=0,\\ \\cot(\\pi/2)=0\\), còn \\(\\tan(\\pi/2)\\) không xác định vì mẫu \\(\\cos(\\pi/2)=0\\).",
+    "answer_key": "\\(x=0\\): \\(\\sin x=0,\\cos x=1,\\tan x=0\\), cot không xác định. \\(x=\\frac{\\pi}{2}\\): \\(\\sin x=1,\\cos x=0\\), tan không xác định, \\(\\cot x=0\\).",
+    "worked_solution": "**Lời giải:** Với \\(x=0\\): \\(\\sin0=0,\\ \\cos0=1,\\ \\tan0=0\\), còn \\(\\cot0\\) không xác định vì mẫu \\(\\sin0=0\\). Với \\(x=\\frac{\\pi}{2}\\): \\(\\sin(\\frac{\\pi}{2})=1,\\ \\cos(\\frac{\\pi}{2})=0,\\ \\cot(\\frac{\\pi}{2})=0\\), còn \\(\\tan(\\frac{\\pi}{2})\\) không xác định vì mẫu \\(\\cos(\\frac{\\pi}{2})=0\\).",
     "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
     "skill_ids": [
       "G11-B03-DOMAIN_RANGE"
@@ -2929,7 +2929,7 @@
     "content_version": "SGK-G11-CHI-BANK-CANDIDATE-20261127-THPT-G11-B03-KFT02",
     "stem": "Xét \\(f(x)=x\\sin x\\) trên \\(\\mathbb R\\): hàm chẵn hay lẻ? Hàm hằng \\(g(x)=2\\) trên \\(\\mathbb R\\) có chu kì dương nhỏ nhất không? Chọn phương án đúng sau khi tự giải.",
     "answer_key": "f chẵn; g tuần hoàn nhưng không có chu kì dương nhỏ nhất.",
-    "worked_solution": "**Lời giải:** \\(f\\) xác định trên \\(\\mathbb R\\), là tập đối xứng qua 0. \\(f(-x)=(-x)\\sin(-x)=x\\sin x=f(x)\\), nên \\(f\\) chẵn. Với \\(g(x)=2\\), mọi \\(T>0\\) đều thỏa \\(g(x+T)=g(x)\\). Nhưng nếu T thỏa thì T/2 cũng thỏa và nhỏ hơn T. Do đó không tồn tại số dương nhỏ nhất; hàm vẫn tuần hoàn nhưng không có chu kì nhỏ nhất theo cách định nghĩa trong bài.",
+    "worked_solution": "**Lời giải:** \\(f\\) xác định trên \\(\\mathbb R\\), là tập đối xứng qua 0. \\(f(-x)=(-x)\\sin(-x)=x\\sin x=f(x)\\), nên \\(f\\) chẵn. Với \\(g(x)=2\\), mọi \\(T>0\\) đều thỏa \\(g(x+T)=g(x)\\). Nhưng nếu T thỏa thì \\(\\frac T2\\) cũng thỏa và nhỏ hơn T. Do đó không tồn tại số dương nhỏ nhất; hàm vẫn tuần hoàn nhưng không có chu kì nhỏ nhất theo cách định nghĩa trong bài.",
     "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
     "skill_ids": [
       "G11-B03-PARITY",
@@ -2989,8 +2989,8 @@
     "item_id": "THPT-G11-B03-KFT04",
     "content_version": "SGK-G11-CHI-BANK-CANDIDATE-20261127-THPT-G11-B03-KFT04",
     "stem": "Trên \\([0;2\\pi]\\), tìm các \\(x\\) sao cho \\(\\cos x<0\\). Chọn phương án đúng sau khi tự giải.",
-    "answer_key": "x∈(π/2;3π/2).",
-    "worked_solution": "**Lời giải:** Trên đường tròn lượng giác, \\(\\cos x\\) là hoành độ của điểm biểu diễn góc x. Trong một vòng từ 0 đến \\(2\\pi\\), hoành độ âm ở góc phần tư II và III, tương ứng \\(x\\in(\\pi/2;3\\pi/2)\\). Không lấy hai đầu mút vì tại đó cos bằng 0. Trên đồ thị, đây chính là đoạn đường cong nằm dưới trục hoành.",
+    "answer_key": "\\(x\\in(\\frac{\\pi}{2};\\frac{3\\pi}{2})\\).",
+    "worked_solution": "**Lời giải:** Trên đường tròn lượng giác, \\(\\cos x\\) là hoành độ của điểm biểu diễn góc x. Trong một vòng từ 0 đến \\(2\\pi\\), hoành độ âm ở góc phần tư II và III, tương ứng \\(x\\in(\\frac{\\pi}{2};\\frac{3\\pi}{2})\\). Không lấy hai đầu mút vì tại đó cos bằng 0. Trên đồ thị, đây chính là đoạn đường cong nằm dưới trục hoành.",
     "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
     "skill_ids": [
       "G11-B03-COS_GRAPH"
@@ -3049,7 +3049,7 @@
     "item_id": "THPT-G11-B03-KFT05",
     "content_version": "SGK-G11-CHI-BANK-CANDIDATE-20261127-THPT-G11-B03-KFT05",
     "stem": "Trên \\((-\\frac{\\pi}{2};\\frac{\\pi}{2})\\), tìm tập nghiệm \\(\\tan x\\ge0\\). Chọn phương án đúng sau khi tự giải.",
-    "answer_key": "x∈[0;π/2).",
+    "answer_key": "\\(x\\in[0;\\frac{\\pi}{2})\\).",
     "worked_solution": "Trên \\((-\\frac{\\pi}{2};\\frac{\\pi}{2})\\), \\(\\cos x>0\\). Vì \\(\\tan x=\\frac{\\sin x}{\\cos x}\\), tang cùng dấu với sin: âm khi \\(x<0\\), bằng 0 tại \\(x=0\\), dương khi \\(x>0\\). Vậy tập nghiệm là \\([0;\\frac{\\pi}{2})\\). Không lấy \\(\\frac{\\pi}{2}\\) vì tại đó tang không xác định.",
     "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
     "skill_ids": [
@@ -3109,8 +3109,8 @@
     "item_id": "THPT-G11-B03-KFT06",
     "content_version": "SGK-G11-CHI-BANK-CANDIDATE-20261127-THPT-G11-B03-KFT06",
     "stem": "Trên \\((0;\\pi)\\), khi nào \\(\\cot x<0\\)? Chọn phương án đúng sau khi tự giải.",
-    "answer_key": "x∈(π/2;π).",
-    "worked_solution": "**Lời giải:** Trên \\((0;\\pi/2)\\), \\(\\sin x,\\cos x\\) đều dương, nên cot dương. Trên \\((\\pi/2;\\pi)\\), sin dương, cos âm, nên cot âm. Tập cần tìm là \\((\\pi/2;\\pi)\\).",
+    "answer_key": "\\(x\\in(\\frac{\\pi}{2};\\pi)\\).",
+    "worked_solution": "**Lời giải:** Trên \\((0;\\frac{\\pi}{2})\\), \\(\\sin x,\\cos x\\) đều dương, nên cot dương. Trên \\((\\frac{\\pi}{2};\\pi)\\), sin dương, cos âm, nên cot âm. Tập cần tìm là \\((\\frac{\\pi}{2};\\pi)\\).",
     "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
     "skill_ids": [
       "G11-B03-COT_GRAPH"
@@ -3169,7 +3169,7 @@
     "item_id": "THPT-G11-B04-KFT01",
     "content_version": "SGK-G11-CHI-BANK-CANDIDATE-20261127-THPT-G11-B04-KFT01",
     "stem": "Hai phương trình \\(x-3=0\\) và \\((x-3)^2=0\\) có tương đương không? Còn hai phương trình \\(\\dfrac{x-1}{x+1}=0\\) và \\(x^2-1=0\\)? Chọn phương án đúng sau khi tự giải.",
-    "answer_key": "Cặp thứ nhất tương đương, cùng tập nghiệm {3}; cặp thứ hai không tương đương, tập nghiệm {1} và {−1;1}.",
+    "answer_key": "Cặp thứ nhất tương đương, cùng tập nghiệm \\(\\{3\\}\\); cặp thứ hai không tương đương, tập nghiệm \\(\\{1\\}\\) và \\(\\{-1;1\\}\\).",
     "worked_solution": "**Lời giải:** Hai phương trình thứ nhất đều có tập nghiệm \\(\\{3\\}\\), nên tương đương. Phương trình phân thức có điều kiện \\(x\\ne-1\\) và nghiệm \\(x=1\\), còn \\(x^2-1=0\\) có nghiệm \\(x=\\pm1\\); hai phương trình sau không tương đương.",
     "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
     "skill_ids": [
@@ -3229,8 +3229,8 @@
     "item_id": "THPT-G11-B04-KFT04",
     "content_version": "SGK-G11-CHI-BANK-CANDIDATE-20261127-THPT-G11-B04-KFT04",
     "stem": "Giải \\(\\tan(2x)=1\\) trên \\(\\mathbb R\\). Chọn phương án đúng sau khi tự giải.",
-    "answer_key": "x=π/8+kπ/2, k∈ℤ.",
-    "worked_solution": "**Lời giải:** Điều kiện \\(\\cos(2x)\\ne0\\), tức \\(2x\\ne\\pi/2+k\\pi\\), \\(k\\in\\mathbb Z\\). Vì \\(\\tan(2x)=\\tan(\\pi/4)\\), ta có \\(2x=\\pi/4+k\\pi\\). Suy ra \\(x=\\pi/8+k\\pi/2\\), \\(k\\in\\mathbb Z\\). Mọi nghiệm này thỏa điều kiện vì \\(\\cos(\\pi/4+k\\pi)=(-1)^k\\sqrt2/2\\ne0\\).",
+    "answer_key": "\\(x=\\frac{\\pi}{8}+k\\frac{\\pi}{2},\\ k\\in\\mathbb Z\\).",
+    "worked_solution": "**Lời giải:** Điều kiện \\(\\cos(2x)\\ne0\\), tức \\(2x\\ne\\frac{\\pi}{2}+k\\pi\\), \\(k\\in\\mathbb Z\\). Vì \\(\\tan(2x)=\\tan(\\frac{\\pi}{4})\\), ta có \\(2x=\\frac{\\pi}{4}+k\\pi\\). Suy ra \\(x=\\frac{\\pi}{8}+k\\frac{\\pi}{2}\\), \\(k\\in\\mathbb Z\\). Mọi nghiệm này thỏa điều kiện vì \\(\\cos(\\frac{\\pi}{4}+k\\pi)=(-1)^k\\frac{\\sqrt2}{2}\\ne0\\).",
     "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
     "skill_ids": [
       "G11-B04-TAN_EQ",
@@ -3290,8 +3290,8 @@
     "item_id": "THPT-G11-B04-KFT05",
     "content_version": "SGK-G11-CHI-BANK-CANDIDATE-20261127-THPT-G11-B04-KFT05",
     "stem": "Giải \\(\\cot x=-1\\). Chọn phương án đúng sau khi tự giải.",
-    "answer_key": "x=3π/4+kπ, k∈ℤ.",
-    "worked_solution": "**Lời giải:** Vì \\(\\cot(3\\pi/4)=-1\\), nghiệm là \\(x=3\\pi/4+k\\pi\\), \\(k\\in\\mathbb Z\\).",
+    "answer_key": "\\(x=\\frac{3\\pi}{4}+k\\pi,\\ k\\in\\mathbb Z\\).",
+    "worked_solution": "**Lời giải:** Vì \\(\\cot(\\frac{3\\pi}{4})=-1\\), nghiệm là \\(x=\\frac{3\\pi}{4}+k\\pi\\), \\(k\\in\\mathbb Z\\).",
     "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
     "skill_ids": [
       "G11-B04-COT_EQ"
@@ -3350,8 +3350,8 @@
     "item_id": "THPT-G11-B04-KFT06",
     "content_version": "SGK-G11-CHI-BANK-CANDIDATE-20261127-THPT-G11-B04-KFT06",
     "stem": "Dùng chế độ RAD hoặc phép tính gần đúng, xác định một góc \\(\\alpha\\in[-\\frac{\\pi}{2};\\frac{\\pi}{2}]\\) thỏa \\(\\sin\\alpha=0{,}5\\). Nếu đang ở DEG, máy sẽ hiện số gần bằng bao nhiêu? Chọn phương án đúng sau khi tự giải.",
-    "answer_key": "α=π/6≈0,5236 rad; DEG: 30°.",
-    "worked_solution": "**Lời giải:** \\(\\alpha=\\pi/6\\approx0{,}5236\\) rad. Ở chế độ DEG, máy hiển thị \\(30^\\circ\\). Một kết quả khác đơn vị **không phải** một góc khác; \\(\\pi/6\\) rad chính là \\(30^\\circ\\).",
+    "answer_key": "\\(\\alpha=\\frac{\\pi}{6}\\approx0{,}5236\\) rad; DEG: 30°.",
+    "worked_solution": "**Lời giải:** \\(\\alpha=\\frac{\\pi}{6}\\approx0{,}5236\\) rad. Ở chế độ DEG, máy hiển thị \\(30^\\circ\\). Một kết quả khác đơn vị **không phải** một góc khác; \\(\\frac{\\pi}{6}\\) rad chính là \\(30^\\circ\\).",
     "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
     "skill_ids": [
       "G11-B04-SIN_EQ"
@@ -3410,8 +3410,8 @@
     "item_id": "THPT-G11-B02-KFT01",
     "content_version": "SGK-G11-CHI-BANK-CANDIDATE-20261127-THPT-G11-B02-KFT01",
     "stem": "Không dùng máy tính, tính \\(\\cos15^\\circ\\) bằng cách viết \\(15^\\circ=45^\\circ-30^\\circ\\). Chọn phương án đúng sau khi tự giải.",
-    "answer_key": "(√6+√2)/4.",
-    "worked_solution": "**Lời giải:** \\(\\cos15^\\circ=\\cos45^\\circ\\cos30^\\circ+\\sin45^\\circ\\sin30^\\circ=\\dfrac{\\sqrt2}{2}\\cdot\\dfrac{\\sqrt3}{2}+\\dfrac{\\sqrt2}{2}\\cdot\\dfrac12=\\dfrac{\\sqrt6+\\sqrt2}{4}\\).\n\n**Kiểm lại:** \\(15^\\circ\\) thuộc góc phần tư I, nên kết quả phải dương và nhỏ hơn \\(1\\); \\((\\sqrt6+\\sqrt2)/4\\approx0{,}966\\) thỏa điều đó.",
+    "answer_key": "\\(\\frac{\\sqrt6+\\sqrt2}{4}\\).",
+    "worked_solution": "**Lời giải:** \\(\\cos15^\\circ=\\cos45^\\circ\\cos30^\\circ+\\sin45^\\circ\\sin30^\\circ=\\dfrac{\\sqrt2}{2}\\cdot\\dfrac{\\sqrt3}{2}+\\dfrac{\\sqrt2}{2}\\cdot\\dfrac12=\\dfrac{\\sqrt6+\\sqrt2}{4}\\).\n\n**Kiểm lại:** \\(15^\\circ\\) thuộc góc phần tư I, nên kết quả phải dương và nhỏ hơn \\(1\\); \\(\\frac{\\sqrt6+\\sqrt2}{4}\\approx0{,}966\\) thỏa điều đó.",
     "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
     "skill_ids": [
       "G11-B02-SUM_DIFFERENCE"
@@ -3474,8 +3474,8 @@
     "item_id": "THPT-G11-B03-KFT03",
     "content_version": "SGK-G11-CHI-BANK-CANDIDATE-20261127-THPT-G11-B03-KFT03",
     "stem": "Trên một vòng \\(0\\le x\\le2\\pi\\), hàm \\(\\sin x\\) dương khi nào? Đạt giá trị lớn nhất và nhỏ nhất ở đâu? Chọn phương án đúng sau khi tự giải.",
-    "answer_key": "sin x>0 khi x∈(0;π); GTLN 1 tại π/2; GTNN −1 tại 3π/2.",
-    "worked_solution": "**Lời giải:** \\(\\sin x>0\\) khi \\(x\\in(0;\\pi)\\). Giá trị lớn nhất \\(1\\) tại \\(x=\\pi/2\\), nhỏ nhất \\(-1\\) tại \\(x=3\\pi/2\\).",
+    "answer_key": "\\(\\sin x>0\\) khi \\(x\\in(0;\\pi)\\); GTLN 1 tại \\(\\frac{\\pi}{2}\\); GTNN −1 tại \\(\\frac{3\\pi}{2}\\).",
+    "worked_solution": "**Lời giải:** \\(\\sin x>0\\) khi \\(x\\in(0;\\pi)\\). Giá trị lớn nhất \\(1\\) tại \\(x=\\frac{\\pi}{2}\\), nhỏ nhất \\(-1\\) tại \\(x=\\frac{3\\pi}{2}\\).",
     "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
     "skill_ids": [
       "G11-B03-SIN_GRAPH"
@@ -3538,8 +3538,8 @@
     "item_id": "THPT-G11-B04-KFT02",
     "content_version": "SGK-G11-CHI-BANK-CANDIDATE-20261127-THPT-G11-B04-KFT02",
     "stem": "Tìm tất cả \\(x\\in\\mathbb R\\) sao cho \\(\\sin x=-\\frac12\\), rồi tìm các nghiệm trong \\([0;2\\pi)\\). Trong các họ nghiệm, k là số nguyên. Chọn phương án đúng sau khi tự giải.",
-    "answer_key": "x=−π/6+2kπ hoặc x=7π/6+2kπ, k∈ℤ; trong [0;2π): 7π/6 và 11π/6.",
-    "worked_solution": "**Lời giải:** Chọn \\(\\alpha=-\\pi/6\\). Hai họ là \\(x=-\\pi/6+2k\\pi\\) hoặc \\(x=7\\pi/6+2k\\pi\\), \\(k\\in\\mathbb Z\\). Trong \\([0;2\\pi)\\), hai nghiệm là \\(7\\pi/6\\) và \\(11\\pi/6\\) (từ họ thứ nhất với \\(k=1\\)).",
+    "answer_key": "\\(x=-\\frac{\\pi}{6}+2k\\pi\\) hoặc \\(x=\\frac{7\\pi}{6}+2k\\pi\\), \\(k\\in\\mathbb Z\\); trong \\([0;2\\pi)\\): \\(\\frac{7\\pi}{6}\\) và \\(\\frac{11\\pi}{6}\\).",
+    "worked_solution": "**Lời giải:** Chọn \\(\\alpha=-\\frac{\\pi}{6}\\). Hai họ là \\(x=-\\frac{\\pi}{6}+2k\\pi\\) hoặc \\(x=\\frac{7\\pi}{6}+2k\\pi\\), \\(k\\in\\mathbb Z\\). Trong \\([0;2\\pi)\\), hai nghiệm là \\(\\frac{7\\pi}{6}\\) và \\(\\frac{11\\pi}{6}\\) (từ họ thứ nhất với \\(k=1\\)).",
     "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
     "skill_ids": [
       "G11-B04-SIN_EQ",
@@ -3603,8 +3603,8 @@
     "item_id": "THPT-G11-B04-KFT03",
     "content_version": "SGK-G11-CHI-BANK-CANDIDATE-20261127-THPT-G11-B04-KFT03",
     "stem": "Giải \\(\\cos x=0\\) trên \\(\\mathbb R\\), rồi nêu nghiệm thuộc \\([0;2\\pi)\\). Chọn phương án đúng sau khi tự giải.",
-    "answer_key": "x=π/2+kπ, k∈ℤ; trong [0;2π): π/2 và 3π/2.",
-    "worked_solution": "**Lời giải:** \\(\\cos x=0\\) khi \\(x=\\pi/2+k\\pi\\), \\(k\\in\\mathbb Z\\). Trong \\([0;2\\pi)\\) có \\(x=\\pi/2\\) và \\(x=3\\pi/2\\).",
+    "answer_key": "\\(x=\\frac{\\pi}{2}+k\\pi,\\ k\\in\\mathbb Z\\); trong \\([0;2\\pi)\\): \\(\\frac{\\pi}{2}\\) và \\(\\frac{3\\pi}{2}\\).",
+    "worked_solution": "**Lời giải:** \\(\\cos x=0\\) khi \\(x=\\frac{\\pi}{2}+k\\pi\\), \\(k\\in\\mathbb Z\\). Trong \\([0;2\\pi)\\) có \\(x=\\frac{\\pi}{2}\\) và \\(x=\\frac{3\\pi}{2}\\).",
     "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
     "skill_ids": [
       "G11-B04-COS_EQ",
