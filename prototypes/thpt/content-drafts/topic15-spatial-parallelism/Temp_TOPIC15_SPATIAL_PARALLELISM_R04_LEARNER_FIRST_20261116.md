@@ -1239,9 +1239,9 @@ Giao tuyến đi qua S và song song \(AB\parallel CD\). Không thể là AB vì
 
 
 
-d qua S song song \(AB\parallel CD; e\) qua S song song \(AD\parallel BC\). Hai hướng AB và AD không cùng phương vì đáy là hình bình hành không suy biến. Do đó d và e là hai đường phân biệt cắt tại S.
+Đường d qua S và song song với AB, CD (\(AB\parallel CD\)); đường e qua S và song song với AD, BC (\(AD\parallel BC\)). Hai hướng AB và AD không cùng phương vì đáy là hình bình hành không suy biến. Do đó d và e là hai đường phân biệt cắt tại S.
 
-**Rubric:** (1) Xác định d đi qua S — 1 điểm; (2) Nêu đúng phương d là AB/CD — 1 điểm; (3) Xác định e qua S theo AD/BC — 1 điểm; (4) Giải thích \(d\ne e\) do hai phương đáy không trùng — 1 điểm.
+**Rubric:** (1) Xác định d đi qua S — 1 điểm; (2) Nêu đúng phương d là phương của AB và CD — 1 điểm; (3) Xác định e qua S theo phương của AD và BC — 1 điểm; (4) Giải thích \(d\ne e\) do hai phương đáy không trùng — 1 điểm.
 
 
 
