@@ -67,7 +67,7 @@
     "completed_interactive": 2237,
     "completed_written": 325,
     "partial_topic": null,
-    "next": "08.3 IN PROGRESS: 651/677. No CONTENT_READY.",
+    "next": "08.3 IN PROGRESS: 661/677. No CONTENT_READY.",
     "status": "CHECKLIST_08_XG5_BATCH_3_IN_PROGRESS",
     "completed_candidate_sgk_chapters": 24,
     "total_sgk_chapters": 24,
@@ -17091,17 +17091,90 @@
                   ],
                   "findings": "Ten exact source sections reviewed; structured notation already conforms.",
                   "blob": "6253a72b65d009081e69c6d62002521f51481ba5"
+                },
+                {
+                  "shard": "written-references.json",
+                  "source_path": "prototypes/thpt/shared-items/exercise-bank/written/SGK-G12-EXP-XG5-WRITTEN.md",
+                  "source_blob": "9082487093651dc81cbc8686c01af253d597901e",
+                  "source_kind": "WRITTEN_REFERENCE_ONLY",
+                  "evidence_cp": "08.3 direct scoped canonical correction",
+                  "records": [
+                    [
+                      "THPT-G12-EXP01-W01",
+                      0,
+                      209
+                    ],
+                    [
+                      "THPT-G12-EXP01-W02",
+                      0,
+                      209
+                    ],
+                    [
+                      "THPT-G12-EXP01-W03",
+                      0,
+                      209
+                    ],
+                    [
+                      "THPT-G12-EXP02-W01",
+                      0,
+                      209
+                    ],
+                    [
+                      "THPT-G12-EXP02-W03",
+                      0,
+                      209
+                    ]
+                  ],
+                  "data_commit": "e4d16590bfe3de1649ef462785b5484fbc41ebaa",
+                  "findings": "Five exact experience blocks normalized; stable rubric/D6.",
+                  "blob": "1fa1d09ed5dfab79dadf6c7b62540100a163a98f"
+                },
+                {
+                  "shard": "written-references.json",
+                  "source_path": "prototypes/thpt/content-drafts/G12_SGK_XP_TWO_EXPERIENCES_R01_CANONICAL_20261103.md",
+                  "source_blob": "075af6b435194302eba6b7c7813172b245d0967e",
+                  "source_kind": "WRITTEN_REFERENCE_ONLY",
+                  "evidence_cp": "08.3 direct scoped source review",
+                  "records": [
+                    [
+                      "THPT-G12-EXP01-W04",
+                      0,
+                      209
+                    ],
+                    [
+                      "THPT-G12-EXP01-W05",
+                      0,
+                      209
+                    ],
+                    [
+                      "THPT-G12-EXP02-W02",
+                      0,
+                      209
+                    ],
+                    [
+                      "THPT-G12-EXP02-W04",
+                      0,
+                      209
+                    ],
+                    [
+                      "THPT-G12-EXP02-W05",
+                      0,
+                      209
+                    ]
+                  ],
+                  "findings": "Five exact source blocks reviewed; structured notation already conforms.",
+                  "blob": "1fa1d09ed5dfab79dadf6c7b62540100a163a98f"
                 }
               ],
               "completed_interactive": 593,
-              "completed_written": 58,
+              "completed_written": 68,
               "remaining_interactive": 0,
-              "remaining_written": 26,
+              "remaining_written": 16,
               "counts": {
-                "completed": 651,
+                "completed": 661,
                 "total": 677
               },
-              "next": "Review 26 remaining G12 experience and year-end Written."
+              "next": "Review 16 remaining G12 year-end Written."
             }
           }
         ],
