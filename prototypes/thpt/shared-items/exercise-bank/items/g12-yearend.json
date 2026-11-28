@@ -227,7 +227,7 @@
     "problem_type_id": null,
     "difficulty": "UNDERSTAND",
     "hints": [
-      "Nhớ nguyên hàm của 1/x trên miền dương; kiểm lại dấu của hệ số."
+      "Nhớ nguyên hàm của \\(\\frac1x\\) trên miền dương; kiểm lại dấu của hệ số."
     ],
     "rubric": null,
     "interaction": {
@@ -760,7 +760,7 @@
     "content_version": "G12-YE-XG6-20261127-M15",
     "stem": "Chọn hộp \\(A\\) với xác suất \\(\\frac25\\), hộp \\(B\\) với xác suất \\(\\frac35\\). Xác suất lấy bi đỏ tương ứng là \\(\\frac34\\) từ A và \\(\\frac12\\) từ B. Biết đã lấy bi đỏ, tính xác suất hộp được chọn là A.",
     "answer_key": "\\(\\frac12\\)",
-    "worked_solution": "Gọi R là biến cố lấy bi đỏ. Ta có \\(P(A\\cap R)=\\frac25\\cdot\\frac34=\\frac3{10}\\), \\(P(B\\cap R)=\\frac35\\cdot\\frac12=\\frac3{10}\\). Hai hộp tạo phân hoạch, nên \\(P(R)=\\frac6{10}\\). Suy ra \\(P(A\\mid R)=\\frac{3/10}{6/10}=\\frac12\\).",
+    "worked_solution": "Gọi R là biến cố lấy bi đỏ. Ta có \\(P(A\\cap R)=\\frac25\\cdot\\frac34=\\frac3{10}\\), \\(P(B\\cap R)=\\frac35\\cdot\\frac12=\\frac3{10}\\). Hai hộp tạo phân hoạch, nên \\(P(R)=\\frac6{10}\\). Suy ra \\(P(A\\mid R)=\\frac{\\frac3{10}}{\\frac6{10}}=\\frac12\\).",
     "skill_ids": [
       "G12-SGK-YE-O06"
     ],
