@@ -688,15 +688,15 @@
       },
       {
         "id": "B",
-        "text": "\\(\\sin\\theta=4/5,\\cos\\theta=3/5\\)"
+        "text": "\\(\\sin\\theta=\\frac{4}{5},\\cos\\theta=\\frac{3}{5}\\)"
       },
       {
         "id": "C",
-        "text": "\\(\\sin\\theta=6/8,\\cos\\theta=8/6\\)"
+        "text": "\\(\\sin\\theta=\\frac{6}{8},\\cos\\theta=\\frac{8}{6}\\)"
       },
       {
         "id": "D",
-        "text": "\\(\\sin\\theta=3/5,\\cos\\theta=3/5\\)"
+        "text": "\\(\\sin\\theta=\\frac{3}{5},\\cos\\theta=\\frac{3}{5}\\)"
       }
     ],
     "exercise_type": "INTERACTIVE"
@@ -738,7 +738,7 @@
     "options": [
       {
         "id": "A",
-        "text": "17 m; tan = 5/12."
+        "text": "17 m; \\(\\tan\\theta=\\frac{5}{12}\\)."
       },
       {
         "id": "B",
@@ -746,11 +746,11 @@
       },
       {
         "id": "C",
-        "text": "13 m; tan = 12/5."
+        "text": "13 m; \\(\\tan\\theta=\\frac{12}{5}\\)."
       },
       {
         "id": "D",
-        "text": "13 m; tan = 5/13."
+        "text": "13 m; \\(\\tan\\theta=\\frac{5}{13}\\)."
       }
     ],
     "exercise_type": "INTERACTIVE"
