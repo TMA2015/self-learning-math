@@ -2881,8 +2881,8 @@
   {
     "item_id": "THPT-G10-CHVII-TRY-ELLIPSE-TR01",
     "content_version": "SGK-G10-CHVII-BANK-CANDIDATE-20261127-THPT-G10-CHVII-TRY-ELLIPSE-TR01",
-    "stem": "Mái nửa elip rộng **12 m**, cao **4 m** tại tâm. Đặt O ở giữa nền, Ox dọc nền, Oy hướng thẳng đứng lên trên. (a) Viết phương trình elip đầy đủ và điều kiện miền mái. (b) Tại x=3 m, mái cao bao nhiêu? Chọn phương án đúng sau khi tự tính.",
-    "answer_key": "\\(\\frac{x^2}{36}+\\frac{y^2}{16}=1,\\ y\\ge0,\\ |x|\\le6\\); tại x=3, \\(y=2\\sqrt3\\) m.",
+    "stem": "Mái nửa elip rộng **12 m**, cao **4 m** tại tâm. Đặt O ở giữa nền, Ox dọc nền, Oy hướng thẳng đứng lên trên. (a) Viết phương trình elip đầy đủ và điều kiện miền mái. (b) Tại \\(x=3\\,\\mathrm m\\), mái cao bao nhiêu? Chọn phương án đúng sau khi tự tính.",
+    "answer_key": "\\(\\frac{x^2}{36}+\\frac{y^2}{16}=1,\\ y\\ge0,\\ |x|\\le6\\); tại \\(x=3\\), \\(y=2\\sqrt3\\) m.",
     "worked_solution": "Bán trục ngang \\(a=6\\), bán trục đứng \\(b=4\\). Mái thỏa \\(\\frac{x^2}{36}+\\frac{y^2}{16}=1,\\ y\\ge0,\\ |x|\\le6\\). Tại \\(x=3\\), \\(y=4\\sqrt{1-\\frac9{36}}=2\\sqrt3\\approx3{,}464\\) m. Không lấy nghiệm âm vì mái nằm phía trên nền.",
     "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
     "skill_ids": [
@@ -2920,11 +2920,11 @@
     "options": [
       {
         "id": "A",
-        "text": "\\(\\frac{x^2}{144}+\\frac{y^2}{16}=1\\); tại x=3, \\(y=\\sqrt{15}\\) m."
+        "text": "\\(\\frac{x^2}{144}+\\frac{y^2}{16}=1\\); tại \\(x=3\\), \\(y=\\sqrt{15}\\) m."
       },
       {
         "id": "B",
-        "text": "\\(\\frac{x^2}{36}+\\frac{y^2}{16}=1,\\ y\\ge0,\\ |x|\\le6\\); tại x=3, \\(y=2\\sqrt3\\) m."
+        "text": "\\(\\frac{x^2}{36}+\\frac{y^2}{16}=1,\\ y\\ge0,\\ |x|\\le6\\); tại \\(x=3\\), \\(y=2\\sqrt3\\) m."
       },
       {
         "id": "C",
@@ -2932,7 +2932,7 @@
       },
       {
         "id": "D",
-        "text": "\\(\\frac{x^2}{16}+\\frac{y^2}{36}=1\\); tại x=3, \\(y=\\frac{3\\sqrt7}{2}\\) m."
+        "text": "\\(\\frac{x^2}{16}+\\frac{y^2}{36}=1\\); tại \\(x=3\\), \\(y=\\frac{3\\sqrt7}{2}\\) m."
       }
     ],
     "exercise_type": "INTERACTIVE"
@@ -2940,7 +2940,7 @@
   {
     "item_id": "THPT-G10-CHVII-TRY-HYPERBOLA-TR01",
     "content_version": "SGK-G10-CHVII-BANK-CANDIDATE-20261127-THPT-G10-CHVII-TRY-HYPERBOLA-TR01",
-    "stem": "Hai trạm A và B cách nhau **60 km**, phát tín hiệu đồng thời với cùng tốc độ **100.000 km/s**. Tại máy thu P, độ lớn chênh lệch thời gian nhận hai tín hiệu là **0,0002 s**. Hãy tính 2a, c, b² và kiểm điều kiện có hypebol không suy biến. Chưa biết tín hiệu của trạm nào đến P trước: có thể chọn nhánh không? Chọn phương án đúng sau khi tự tính.",
+    "stem": "Hai trạm A và B cách nhau **60 km**, phát tín hiệu đồng thời với cùng tốc độ **100.000 km/s**. Tại máy thu P, độ lớn chênh lệch thời gian nhận hai tín hiệu là **0,0002 s**. Hãy tính \\(2a,c,b^2\\) và kiểm điều kiện có hypebol không suy biến. Chưa biết tín hiệu của trạm nào đến P trước: có thể chọn nhánh không? Chọn phương án đúng sau khi tự tính.",
     "answer_key": "\\(2a=20\\,\\mathrm{km},c=30\\,\\mathrm{km},b^2=800\\,\\mathrm{km}^2\\); không suy biến, chưa chọn được nhánh.",
     "worked_solution": "Hai tín hiệu phát đồng thời, cùng tốc độ nên \\(|PA-PB|=100000\\cdot0{,}0002=20\\) km. Do đó \\(2a=20,\\ a=10,\\ 2c=60,\\ c=30\\) (km) và \\(b^2=c^2-a^2=900-100=800\\,\\mathrm{km}^2\\). Vì \\(0<20<60\\), hypebol không suy biến. Chỉ biết độ lớn hiệu khoảng cách nên chưa xác định nhánh; tín hiệu của trạm nào đến trước thì P gần trạm đó hơn.",
     "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
