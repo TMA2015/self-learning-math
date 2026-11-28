@@ -382,7 +382,7 @@
     "item_id": "THPT-TOP15-P12",
     "content_version": "CD15-BANK-PARTIAL-20261127-THPT-TOP15-P12",
     "stem": "Trong tam giác SAB, \\(M\\in SA,\\ N\\in SB\\) với \\(SM:MA=2:3\\) và \\(SN:NB=2:3\\). Chứng minh \\(MN\\parallel AB\\).",
-    "answer_key": "\\(MN\\parallel AB\\) vì \\(SM/SA=SN/SB=2/5\\).",
+    "answer_key": "\\(MN\\parallel AB\\) vì \\(\\frac{SM}{SA}=\\frac{SN}{SB}=\\frac25\\).",
     "worked_solution": "\\(\\frac{SM}{SA}=\\frac25\\) và \\(\\frac{SN}{SB}=\\frac25\\); hai điểm trên hai cạnh có cùng tỉ số tính từ S, nên \\(MN\\parallel AB\\) theo định lí Thalès đảo.",
     "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
     "skill_ids": [
@@ -423,11 +423,11 @@
       },
       {
         "id": "C",
-        "text": "\\(MN\\parallel AB\\) vì \\(SM/SA=SN/SB=2/5\\)."
+        "text": "\\(MN\\parallel AB\\) vì \\(\\frac{SM}{SA}=\\frac{SN}{SB}=\\frac25\\)."
       },
       {
         "id": "D",
-        "text": "MN không song song AB vì SM:MA khác 1:1."
+        "text": "MN không song song AB vì \\(SM:MA\\) khác \\(1:1\\)."
       }
     ],
     "exercise_type": "INTERACTIVE"
@@ -687,15 +687,15 @@
     "options": [
       {
         "id": "A",
-        "text": "\\(SN/SB=SK/SC=3/4\\); thiết diện tam giác."
+        "text": "\\(\\frac{SN}{SB}=\\frac{SK}{SC}=\\frac34\\); thiết diện tam giác."
       },
       {
         "id": "B",
-        "text": "\\(SN/SB=1/4,\\ SK/SC=3/4\\); thiết diện tam giác."
+        "text": "\\(\\frac{SN}{SB}=\\frac14,\\ \\frac{SK}{SC}=\\frac34\\); thiết diện tam giác."
       },
       {
         "id": "C",
-        "text": "Ba tỉ số bằng \\(1/4\\); thiết diện tứ giác."
+        "text": "Ba tỉ số bằng \\(\\frac14\\); thiết diện tứ giác."
       },
       {
         "id": "D",
@@ -762,7 +762,7 @@
     "item_id": "THPT-TOP15-P04",
     "content_version": "CD15-BANK-PARTIAL-20261127-THPT-TOP15-P04",
     "stem": "Trong tứ diện \\(S.ABC\\), M,N,K lần lượt thuộc phần trong các cạnh SA,SB,SC và \\((MNK)\\parallel(ABC)\\). Biết \\(\\frac{SM}{SA}=\\frac35\\), chu vi ABC là 30 cm và diện tích ABC là \\(75\\,\\mathrm{cm}^2\\). Tính chu vi và diện tích MNK. Giải thích vì sao hai phép tính dùng lũy thừa khác nhau.",
-    "answer_key": "Chu vi 18 cm; diện tích \\(27\\,\\mathrm{cm}^2\\), vì chu vi tỉ lệ với \\(3/5\\), diện tích tỉ lệ với \\((3/5)^2\\).",
+    "answer_key": "Chu vi 18 cm; diện tích \\(27\\,\\mathrm{cm}^2\\), vì chu vi tỉ lệ với \\(\\frac35\\), diện tích tỉ lệ với \\((\\frac35)^2\\).",
     "worked_solution": "Vì hai mặt phẳng song song, các giao tuyến tương ứng \\(MN\\parallel AB,\\ NK\\parallel BC,\\ MK\\parallel AC\\). Tam giác MNK đồng dạng ABC với tỉ số cạnh \\(t=\\frac35\\). Chu vi là tổng các độ dài nên bằng \\(\\frac35\\cdot30=18\\,\\mathrm{cm}\\). Diện tích tỉ lệ với bình phương tỉ số đồng dạng, bằng \\((\\frac35)^2\\cdot75=27\\,\\mathrm{cm}^2\\).",
     "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
     "skill_ids": [
@@ -799,7 +799,7 @@
       },
       {
         "id": "B",
-        "text": "Chu vi 18 cm; diện tích \\(27\\,\\mathrm{cm}^2\\), vì chu vi tỉ lệ với \\(3/5\\), diện tích tỉ lệ với \\((3/5)^2\\)."
+        "text": "Chu vi 18 cm; diện tích \\(27\\,\\mathrm{cm}^2\\), vì chu vi tỉ lệ với \\(\\frac35\\), diện tích tỉ lệ với \\((\\frac35)^2\\)."
       },
       {
         "id": "C",
@@ -1251,7 +1251,7 @@
     "item_id": "THPT-TOP15-P24",
     "content_version": "CD15-BANK-NEW-20261127-THPT-TOP15-P24.DELTA06",
     "stem": "Trong tứ diện \\(S.ABC\\), M,N,K lần lượt thuộc phần trong của SA,SB,SC. Biết \\(MN\\parallel AB\\), \\(NK\\parallel BC\\), \\(MN=6\\,\\mathrm{cm}\\) và \\(AB=10\\,\\mathrm{cm}\\). Chọn kết luận về hai mặt \\((MNK),(ABC)\\) và tỉ số \\(SK:KC\\), kèm lập luận đúng.",
-    "answer_key": "\\((MNK)\\parallel(ABC)\\) vì hai đường cắt nhau MN,NK cùng song song mặt đáy; \\(SK:KC=3:2\\) vì \\(SK/SC=3/5\\).",
+    "answer_key": "\\((MNK)\\parallel(ABC)\\) vì hai đường cắt nhau MN,NK cùng song song mặt đáy; \\(SK:KC=3:2\\) vì \\(\\frac{SK}{SC}=\\frac35\\).",
     "worked_solution": "Vì \\(MN\\parallel AB\\) và \\(AB\\subset(ABC)\\), mà M ở trong SA nên M không thuộc đáy, suy ra \\(MN\\parallel(ABC)\\). Tương tự, \\(NK\\parallel BC\\), N ngoài đáy nên \\(NK\\parallel(ABC)\\). Hai đường MN,NK cắt nhau tại N, do đó \\((MNK)\\parallel(ABC)\\). Tam giác SMN đồng dạng SAB, nên \\(\\frac{SN}{SB}=\\frac{MN}{AB}=\\frac35\\). Tam giác SNK đồng dạng SBC, nên \\(\\frac{SK}{SC}=\\frac{SN}{SB}=\\frac35\\). Vì K thuộc phần trong SC, \\(\\frac{KC}{SC}=1-\\frac35=\\frac25\\). Vậy \\(SK:KC=3:2\\). Kiểm lại: ba phần SK cộng hai phần KC bằng năm phần SC.",
     "skill_ids": [
       "G11-B13-PRISM_RATIO",
@@ -1265,7 +1265,7 @@
     "hints": [
       "Kiểm MN và NK có song song với mặt đáy hay không; sau đó xét hai tam giác đồng dạng có cạnh chung SB."
     ],
-    "remediation": "Nếu viết SK:KC bằng SK:SC, vẽ cạnh SC thành 5 phần và thử THPT-TOP15-P16.",
+    "remediation": "Nếu viết \\(SK:KC\\) bằng \\(SK:SC\\), vẽ cạnh SC thành 5 phần và thử THPT-TOP15-P16.",
     "rubric": null,
     "exercise_type": "INTERACTIVE",
     "options": [
@@ -1279,11 +1279,11 @@
       },
       {
         "id": "C",
-        "text": "\\((MNK)\\parallel(ABC)\\); \\(SK:KC=3:5\\), vì \\(SK/SC=3/5\\)."
+        "text": "\\((MNK)\\parallel(ABC)\\); \\(SK:KC=3:5\\), vì \\(\\frac{SK}{SC}=\\frac35\\)."
       },
       {
         "id": "D",
-        "text": "\\((MNK)\\parallel(ABC)\\) vì hai đường cắt nhau MN,NK cùng song song mặt đáy; \\(SK:KC=3:2\\) vì \\(SK/SC=3/5\\)."
+        "text": "\\((MNK)\\parallel(ABC)\\) vì hai đường cắt nhau MN,NK cùng song song mặt đáy; \\(SK:KC=3:2\\) vì \\(\\frac{SK}{SC}=\\frac35\\)."
       }
     ],
     "interaction": {
