@@ -67,7 +67,7 @@
     "completed_interactive": 2237,
     "completed_written": 325,
     "partial_topic": null,
-    "next": "08.3 IN PROGRESS: 608/677. No CONTENT_READY.",
+    "next": "08.3 IN PROGRESS: 621/677. No CONTENT_READY.",
     "status": "CHECKLIST_08_XG5_BATCH_3_IN_PROGRESS",
     "completed_candidate_sgk_chapters": 24,
     "total_sgk_chapters": 24,
@@ -16726,17 +16726,175 @@
                   ],
                   "findings": "Read exact historical source sections; accepted equivalent existing math notation and rubrics, no change.",
                   "blob": "3f21901e6ddb4f902726a9eba2241e76dbb3ad47"
+                },
+                {
+                  "shard": "written-references.json",
+                  "source_path": "prototypes/thpt/shared-items/exercise-bank/written/THPT-G11-CHVIII-B28-W02-ANCHOR.md",
+                  "source_blob": "b1e5004e99402b0c953c254965cc4eab00c7010d",
+                  "source_kind": "WRITTEN_REFERENCE_ONLY",
+                  "evidence_cp": "08.3 direct scoped canonical correction",
+                  "records": [
+                    [
+                      "THPT-G11-CHVIII-B28-W02-ANCHOR",
+                      0,
+                      145
+                    ]
+                  ],
+                  "data_commit": "540dbde400ae13b19f9eea923a1c7769d34ab19f",
+                  "findings": "Directly reviewed historical source; normalized notation and explicit probability symbols; preserve scoring and math.",
+                  "blob": "223561624229dfe97cebdc816ec0cdb422bc7de8"
+                },
+                {
+                  "shard": "written-references.json",
+                  "source_path": "prototypes/thpt/shared-items/exercise-bank/written/THPT-G11-CHVIII-B29-W02-ANCHOR.md",
+                  "source_blob": "0332e5b37a4f74a4172db36545b834cbb6cbb45d",
+                  "source_kind": "WRITTEN_REFERENCE_ONLY",
+                  "evidence_cp": "08.3 direct scoped canonical correction",
+                  "records": [
+                    [
+                      "THPT-G11-CHVIII-B29-W02-ANCHOR",
+                      0,
+                      145
+                    ]
+                  ],
+                  "data_commit": "b2458a26b4684f33657ba59c00f682be1b5b2f4e",
+                  "findings": "Directly reviewed historical source; normalized notation and explicit probability symbols; preserve scoring and math.",
+                  "blob": "223561624229dfe97cebdc816ec0cdb422bc7de8"
+                },
+                {
+                  "shard": "written-references.json",
+                  "source_path": "prototypes/thpt/shared-items/exercise-bank/written/THPT-G11-CHVIII-B30-W01.md",
+                  "source_blob": "cb1c8007915d7b731a14be8645c3b6a2b87b2aaf",
+                  "source_kind": "WRITTEN_REFERENCE_ONLY",
+                  "evidence_cp": "08.3 direct scoped canonical correction",
+                  "records": [
+                    [
+                      "THPT-G11-CHVIII-B30-W01",
+                      0,
+                      145
+                    ]
+                  ],
+                  "data_commit": "2fa3d356cb95beed6c20e1c24e5c318663078c23",
+                  "findings": "Directly reviewed historical source; normalized notation and explicit probability symbols; preserve scoring and math.",
+                  "blob": "223561624229dfe97cebdc816ec0cdb422bc7de8"
+                },
+                {
+                  "shard": "written-references.json",
+                  "source_path": "prototypes/thpt/shared-items/exercise-bank/written/THPT-G11-CHVIII-B30-W02-ANCHOR.md",
+                  "source_blob": "91c32d22ffeebd0b47899080101f6e72c299da1f",
+                  "source_kind": "WRITTEN_REFERENCE_ONLY",
+                  "evidence_cp": "08.3 direct scoped canonical correction",
+                  "records": [
+                    [
+                      "THPT-G11-CHVIII-B30-W02-ANCHOR",
+                      0,
+                      145
+                    ]
+                  ],
+                  "data_commit": "d759ae26ed54877741a44c46f4ecc22de9c8c345",
+                  "findings": "Directly reviewed historical source; normalized notation and explicit probability symbols; preserve scoring and math.",
+                  "blob": "223561624229dfe97cebdc816ec0cdb422bc7de8"
+                },
+                {
+                  "shard": "written-references.json",
+                  "source_path": "prototypes/thpt/shared-items/exercise-bank/written/THPT-G11-CHVIII-CHVIII-W01-ANCHOR.md",
+                  "source_blob": "757d1159f3ddf8e9bac54e0fd6fbeadfef1b0431",
+                  "source_kind": "WRITTEN_REFERENCE_ONLY",
+                  "evidence_cp": "08.3 direct scoped canonical correction",
+                  "records": [
+                    [
+                      "THPT-G11-CHVIII-CHVIII-W01-ANCHOR",
+                      0,
+                      145
+                    ]
+                  ],
+                  "data_commit": "b6436538e35058333720bdd4eed5b09dea19d372",
+                  "findings": "Directly reviewed historical source; normalized notation and explicit probability symbols; preserve scoring and math.",
+                  "blob": "223561624229dfe97cebdc816ec0cdb422bc7de8"
+                },
+                {
+                  "shard": "written-references.json",
+                  "source_blob": "42071d49bd1009136fcf1f5bbf59e70be6807d4a",
+                  "source_path": "prototypes/thpt/content-drafts/transfer-written-r00-20261106/Temp_G10_CHIV_FULL_R04_WITH_TRANSFER_DELTA_C_20261107.md",
+                  "source_kind": "WRITTEN_REFERENCE_ONLY",
+                  "evidence_cp": "08.3 direct scoped source review",
+                  "records": [
+                    [
+                      "THPT-G10-CHIV-W08-FORCE-TR01",
+                      0,
+                      217
+                    ],
+                    [
+                      "THPT-G10-CHIV-W09",
+                      0,
+                      153
+                    ],
+                    [
+                      "THPT-G10-CHIV-W10",
+                      0,
+                      153
+                    ],
+                    [
+                      "THPT-G10-CHIV-W11-ANCHOR",
+                      0,
+                      153
+                    ]
+                  ],
+                  "findings": "Read exact canonical source section, structured math uses TeX; simple short inline labels/prose remain acceptable; no content change.",
+                  "blob": "223561624229dfe97cebdc816ec0cdb422bc7de8"
+                },
+                {
+                  "shard": "written-references.json",
+                  "source_blob": "efe4521854ede2a43628f058f81ce4566ce80049",
+                  "source_path": "prototypes/thpt/shared-items/exercise-bank/written/THPT-G10-CHIX-W26-01.md",
+                  "source_kind": "WRITTEN_REFERENCE_ONLY",
+                  "evidence_cp": "08.3 direct scoped source review",
+                  "records": [
+                    [
+                      "THPT-G10-CHIX-W26-01",
+                      0,
+                      209
+                    ]
+                  ],
+                  "findings": "Read exact canonical source section, structured math uses TeX; simple short inline labels/prose remain acceptable; no content change.",
+                  "blob": "223561624229dfe97cebdc816ec0cdb422bc7de8"
+                },
+                {
+                  "shard": "written-references.json",
+                  "source_blob": "6637d7661bcc2ac982c19e352d7acc3ba11748c9",
+                  "source_path": "prototypes/thpt/review-packets/Temp_THPT_G11_CHVIII_B28_B30_PUBLIC_D1_D6_AUTHOR_REVIEW_R00_20261101.md",
+                  "source_kind": "WRITTEN_REFERENCE_ONLY",
+                  "evidence_cp": "08.3 direct scoped source review",
+                  "records": [
+                    [
+                      "THPT-G11-CHVIII-B28-W01",
+                      0,
+                      145
+                    ],
+                    [
+                      "THPT-G11-CHVIII-B29-W01",
+                      0,
+                      145
+                    ],
+                    [
+                      "THPT-G11-CHVIII-B29-W03",
+                      0,
+                      145
+                    ]
+                  ],
+                  "findings": "Read exact canonical source section, structured math uses TeX; simple short inline labels/prose remain acceptable; no content change.",
+                  "blob": "223561624229dfe97cebdc816ec0cdb422bc7de8"
                 }
               ],
               "completed_interactive": 593,
-              "completed_written": 15,
+              "completed_written": 28,
               "remaining_interactive": 0,
-              "remaining_written": 69,
+              "remaining_written": 56,
               "counts": {
-                "completed": 608,
+                "completed": 621,
                 "total": 677
               },
-              "next": "Complete remaining 69 canonical Written."
+              "next": "Complete remaining 56 canonical Written."
             }
           }
         ],
