@@ -1,0 +1,19 @@
+name: THPT Shared Bank Topic Intake (no deploy)
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'prototypes/thpt/shared-items/exercise-bank/**'
+      - 'scripts/build-thpt-shared-exercise-projection.py'
+      - '.github/workflows/thpt-shared-bank-topic-intake.yml'
+permissions:
+  contents: read
+jobs:
+  intake:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Validate canonical joins and compare actual Topic source snapshots
+        run: python3 scripts/build-thpt-shared-exercise-projection.py --output "$RUNNER_TEMP/thpt-shared-bank-topic-intake"
