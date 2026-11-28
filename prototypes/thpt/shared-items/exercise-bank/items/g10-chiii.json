@@ -1469,19 +1469,19 @@
     "options": [
       {
         "id": "A",
-        "text": "\\(S=6,r=2\\); (2;3;6) không tạo thành tam giác."
+        "text": "\\(S=6,r=2\\); \\((2;3;6)\\) không tạo thành tam giác."
       },
       {
         "id": "B",
-        "text": "\\(S=12,r=2\\); (2;3;6) tạo thành tam giác."
+        "text": "\\(S=12,r=2\\); \\((2;3;6)\\) tạo thành tam giác."
       },
       {
         "id": "C",
-        "text": "\\(S=6,r=1\\); (2;3;6) không tạo thành tam giác."
+        "text": "\\(S=6,r=1\\); \\((2;3;6)\\) không tạo thành tam giác."
       },
       {
         "id": "D",
-        "text": "\\(S=6,r=1\\); (2;3;6) tạo thành tam giác."
+        "text": "\\(S=6,r=1\\); \\((2;3;6)\\) tạo thành tam giác."
       }
     ]
   },
