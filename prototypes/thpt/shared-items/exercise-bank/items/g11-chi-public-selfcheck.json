@@ -3,7 +3,7 @@
     "item_id": "THPT-G11-CHI-RD1-01",
     "content_version": "SGK-G11-CHI-PUBLIC-BANK-CANDIDATE-20261127-THPT-G11-CHI-RD1-01",
     "stem": "Đổi góc \\(-225^\\circ\\) sang radian. Tìm góc trong \\([0;2\\pi)\\) có cùng tia cuối và xác định góc phần tư của tia cuối. Chọn phương án đúng sau khi tự giải; tự giải thích trước khi nộp toàn bài.",
-    "answer_key": "\\(-5\\pi/4;\\ 3\\pi/4;\\) phần tư II.",
+    "answer_key": "\\(-\\frac{5\\pi}{4};\\ \\frac{3\\pi}{4};\\) phần tư II.",
     "worked_solution": "Ta có \\(-225^\\circ\\cdot\\frac{\\pi}{180^\\circ}=-\\frac{5\\pi}{4}\\). Cộng \\(2\\pi\\) được \\(\\frac{3\\pi}{4}\\in[0;2\\pi)\\). Vì \\(\\frac\\pi2<\\frac{3\\pi}{4}<\\pi\\), tia cuối thuộc góc phần tư II.",
     "skill_ids": [
       "G11-B01-DEG_RAD"
@@ -14,7 +14,7 @@
     "hints": [
       "Đổi độ sang radian, cộng một vòng để đưa về khoảng yêu cầu."
     ],
-    "rubric": "- Đổi -225° thành -5π/4 đúng (1đ).\n- Hiểu tia cuối giữ nguyên khi cộng 2kπ (1đ).\n- Rút gọn về 3π/4 (1đ).\n- Xác định đúng góc phần tư II (1đ).",
+    "rubric": "- Đổi -225° thành -\\(\\frac{5\\pi}{4}\\) đúng (1đ).\n- Hiểu tia cuối giữ nguyên khi cộng \\(2k\\pi\\) (1đ).\n- Rút gọn về \\(\\frac{3\\pi}{4}\\) (1đ).\n- Xác định đúng góc phần tư II (1đ).",
     "interaction": {
       "type": "SINGLE_CHOICE",
       "correct_option_ids": [
@@ -49,19 +49,19 @@
     "options": [
       {
         "id": "A",
-        "text": "\\(-5\\pi/4;\\ 5\\pi/4;\\) phần tư III."
+        "text": "\\(-\\frac{5\\pi}{4};\\ \\frac{5\\pi}{4};\\) phần tư III."
       },
       {
         "id": "B",
-        "text": "\\(-5\\pi/4;\\ 3\\pi/4;\\) phần tư II."
+        "text": "\\(-\\frac{5\\pi}{4};\\ \\frac{3\\pi}{4};\\) phần tư II."
       },
       {
         "id": "C",
-        "text": "\\(-3\\pi/4;\\ 5\\pi/4;\\) phần tư III."
+        "text": "\\(-\\frac{3\\pi}{4};\\ \\frac{5\\pi}{4};\\) phần tư III."
       },
       {
         "id": "D",
-        "text": "\\(-5\\pi/4;\\ 3\\pi/4;\\) phần tư I."
+        "text": "\\(-\\frac{5\\pi}{4};\\ \\frac{3\\pi}{4};\\) phần tư I."
       }
     ],
     "exercise_type": "INTERACTIVE"
@@ -71,7 +71,7 @@
     "content_version": "SGK-G11-CHI-PUBLIC-BANK-CANDIDATE-20261127-THPT-G11-CHI-RD1-02",
     "stem": "Biết \\(\\sin\\alpha=-\\frac5{13}\\) và \\(\\frac{3\\pi}{2}<\\alpha<2\\pi\\). Tính \\(\\cos\\alpha,\\tan\\alpha\\). Chọn phương án đúng sau khi tự giải; tự giải thích trước khi nộp toàn bài.",
     "answer_key": "\\(\\cos\\alpha=\\frac{12}{13},\\ \\tan\\alpha=-\\frac5{12}\\)",
-    "worked_solution": "Từ \\(\\cos^2\\alpha=1-\\frac{25}{169}=\\frac{144}{169}\\) và cos dương ở phần tư IV, suy ra \\(\\cos\\alpha=\\frac{12}{13}\\). Vậy \\(\\tan\\alpha=\\frac{-5/13}{12/13}=-\\frac5{12}\\).",
+    "worked_solution": "Từ \\(\\cos^2\\alpha=1-\\frac{25}{169}=\\frac{144}{169}\\) và cos dương ở phần tư IV, suy ra \\(\\cos\\alpha=\\frac{12}{13}\\). Vậy \\(\\tan\\alpha=\\frac{-\\frac{5}{13}}{12/13}=-\\frac5{12}\\).",
     "skill_ids": [
       "G11-B01-TRIG_IDENTITIES"
     ],
@@ -81,7 +81,7 @@
     "hints": [
       "Dùng hệ thức bình phương và dấu cos ở phần tư IV."
     ],
-    "rubric": "- Dùng sin²+cos²=1 đúng (1đ).\n- Tính cos²=144/169 (1đ).\n- Chọn dấu cos dương do góc IV (1đ).\n- Tính tan=-5/12 (1đ).",
+    "rubric": "- Dùng \\(\\sin^2\\alpha+\\cos^2\\alpha=1\\) đúng (1đ).\n- Tính \\(\\cos^2\\alpha=\\frac{144}{169}\\) (1đ).\n- Chọn dấu cos dương do góc IV (1đ).\n- Tính \\(\\tan\\alpha=-\\frac5{12}\\) (1đ).",
     "interaction": {
       "type": "SINGLE_CHOICE",
       "correct_option_ids": [
@@ -137,7 +137,7 @@
     "item_id": "THPT-G11-CHI-RD1-03",
     "content_version": "SGK-G11-CHI-PUBLIC-BANK-CANDIDATE-20261127-THPT-G11-CHI-RD1-03",
     "stem": "Một bánh xe bán kính 9 cm quay quanh trục cố định theo một chiều với góc quay \\( \\frac{7\\pi}{3}\\) rad. Tính quãng đường một điểm trên vành đi được và góc biểu diễn tia cuối trong \\([0;2\\pi)\\). Chọn phương án đúng sau khi tự giải; tự giải thích trước khi nộp toàn bài.",
-    "answer_key": "\\(21\\pi\\) cm; \\(\\pi/3\\).",
+    "answer_key": "\\(21\\pi\\) cm; \\(\\frac{\\pi}{3}\\).",
     "worked_solution": "Quãng đường \\(s=9\\cdot\\frac{7\\pi}{3}=21\\pi\\) cm. Tia cuối có góc biểu diễn \\(\\frac{7\\pi}{3}-2\\pi=\\frac\\pi3\\). Không dùng góc đã quy về để tính quãng đường.",
     "skill_ids": [
       "G11-B01-ARC_LENGTH"
@@ -148,7 +148,7 @@
     "hints": [
       "Dùng góc quay thực để tính quãng đường, sau đó quy về một vòng."
     ],
-    "rubric": "- Dùng góc quay thực và công thức s=R|α| (1đ).\n- Thế bán kính 9 cm (1đ).\n- Tính s=21π cm với đơn vị (1đ).\n- Phân biệt tia cuối π/3 với góc quay 7π/3 (1đ).",
+    "rubric": "- Dùng góc quay thực và công thức \\(s=R|\\alpha|\\) (1đ).\n- Thế bán kính 9 cm (1đ).\n- Tính \\(s=21\\pi\\) cm với đơn vị (1đ).\n- Phân biệt tia cuối \\(\\frac{\\pi}{3}\\) với góc quay \\(\\frac{7\\pi}{3}\\) (1đ).",
     "interaction": {
       "type": "SINGLE_CHOICE",
       "correct_option_ids": [
@@ -183,19 +183,19 @@
     "options": [
       {
         "id": "A",
-        "text": "\\(3\\pi\\) cm; \\(\\pi/3\\)."
+        "text": "\\(3\\pi\\) cm; \\(\\frac{\\pi}{3}\\)."
       },
       {
         "id": "B",
-        "text": "\\(21\\pi\\) cm; \\(7\\pi/3\\)."
+        "text": "\\(21\\pi\\) cm; \\(\\frac{7\\pi}{3}\\)."
       },
       {
         "id": "C",
-        "text": "\\(7\\pi/3\\) cm; \\(\\pi/3\\)."
+        "text": "\\(\\frac{7\\pi}{3}\\) cm; \\(\\frac{\\pi}{3}\\)."
       },
       {
         "id": "D",
-        "text": "\\(21\\pi\\) cm; \\(\\pi/3\\)."
+        "text": "\\(21\\pi\\) cm; \\(\\frac{\\pi}{3}\\)."
       }
     ],
     "exercise_type": "INTERACTIVE"
@@ -204,8 +204,8 @@
     "item_id": "THPT-G11-CHI-RD1-04",
     "content_version": "SGK-G11-CHI-PUBLIC-BANK-CANDIDATE-20261127-THPT-G11-CHI-RD1-04",
     "stem": "Cho \\(\\beta=-\\frac{7\\pi}{6}\\). Tính \\(\\sin\\beta,\\cos\\beta\\) và chứng minh \\(\\beta\\) có cùng tia cuối với \\(\\frac{5\\pi}{6}\\). Chọn phương án đúng sau khi tự giải; tự giải thích trước khi nộp toàn bài.",
-    "answer_key": "\\(\\sin\\beta=\\frac12,\\ \\cos\\beta=-\\frac{\\sqrt3}{2};\\ \\beta+2\\pi=5\\pi/6\\).",
-    "worked_solution": "\\(-\\frac{7\\pi}{6}+2\\pi=\\frac{5\\pi}{6}\\), hai góc cùng tia cuối. Góc ở phần tư II có góc tham chiếu \\(\\pi/6\\), nên sin bằng \\(\\frac12\\), cos bằng \\(-\\frac{\\sqrt3}{2}\\).",
+    "answer_key": "\\(\\sin\\beta=\\frac12,\\ \\cos\\beta=-\\frac{\\sqrt3}{2};\\ \\beta+2\\pi=\\frac{5\\pi}{6}\\).",
+    "worked_solution": "\\(-\\frac{7\\pi}{6}+2\\pi=\\frac{5\\pi}{6}\\), hai góc cùng tia cuối. Góc ở phần tư II có góc tham chiếu \\(\\frac{\\pi}{6}\\), nên sin bằng \\(\\frac12\\), cos bằng \\(-\\frac{\\sqrt3}{2}\\).",
     "skill_ids": [
       "G11-B01-RELATED_ANGLES"
     ],
@@ -213,9 +213,9 @@
     "problem_type_id": null,
     "difficulty": "APPLY",
     "hints": [
-      "Cộng 2π rồi xét dấu tại phần tư tương ứng."
+      "Cộng \\(2\\pi\\) rồi xét dấu tại phần tư tương ứng."
     ],
-    "rubric": "- Quy đổi β+2π=5π/6 (1đ).\n- Nhận diện góc phần tư II (1đ).\n- Tính sinβ=1/2 (1đ).\n- Tính cosβ=-√3/2 (1đ).",
+    "rubric": "- Quy đổi \\(\\beta+2\\pi=\\frac{5\\pi}6\\) (1đ).\n- Nhận diện góc phần tư II (1đ).\n- Tính \\(\\sin\\beta=\\frac12\\) (1đ).\n- Tính \\(\\cos\\beta=-\\frac{\\sqrt3}2\\) (1đ).",
     "interaction": {
       "type": "SINGLE_CHOICE",
       "correct_option_ids": [
@@ -250,7 +250,7 @@
     "options": [
       {
         "id": "A",
-        "text": "\\(\\sin\\beta=\\frac12,\\ \\cos\\beta=-\\frac{\\sqrt3}{2};\\ \\beta+2\\pi=5\\pi/6\\)."
+        "text": "\\(\\sin\\beta=\\frac12,\\ \\cos\\beta=-\\frac{\\sqrt3}{2};\\ \\beta+2\\pi=\\frac{5\\pi}{6}\\)."
       },
       {
         "id": "B",
@@ -280,9 +280,9 @@
     "problem_type_id": null,
     "difficulty": "APPLY",
     "hints": [
-      "Viết 15°=45°−30° rồi áp dụng công thức sin và cos của hiệu."
+      "Viết \\(15^\\circ=45^\\circ-30^\\circ\\) rồi áp dụng công thức sin và cos của hiệu."
     ],
-    "rubric": "- Tách 15°=45°−30° (1đ).\n- Dùng công thức sin hiệu đúng dấu (1đ).\n- Tính sin15° chính xác (1đ).\n- Dùng cos hiệu và tính cos15° đúng (1đ).",
+    "rubric": "- Tách \\(15^\\circ=45^\\circ-30^\\circ\\) (1đ).\n- Dùng công thức sin hiệu đúng dấu (1đ).\n- Tính \\(\\sin15^\\circ\\) chính xác (1đ).\n- Dùng cos hiệu và tính \\(\\cos15^\\circ\\) đúng (1đ).",
     "interaction": {
       "type": "SINGLE_CHOICE",
       "correct_option_ids": [
@@ -338,8 +338,8 @@
     "item_id": "THPT-G11-CHI-RD1-06",
     "content_version": "SGK-G11-CHI-PUBLIC-BANK-CANDIDATE-20261127-THPT-G11-CHI-RD1-06",
     "stem": "Biết \\(\\tan\\alpha=2,\\ \\tan\\beta=-\\frac13\\), cả hai xác định. Tính \\(\\tan(\\alpha+\\beta)\\) và kiểm tra mẫu của công thức. Chọn phương án đúng sau khi tự giải; tự giải thích trước khi nộp toàn bài.",
-    "answer_key": "1; mẫu bằng \\(5/3\\ne0\\).",
-    "worked_solution": "Mẫu \\(1-\\tan\\alpha\\tan\\beta=1-2(-1/3)=5/3\\ne0\\), tử \\(2-1/3=5/3\\). Vì hai tang ban đầu xác định và mẫu khác 0, tang tổng xác định và bằng 1.",
+    "answer_key": "1; mẫu bằng \\(\\frac{5}{3}\\ne0\\).",
+    "worked_solution": "Mẫu \\(1-\\tan\\alpha\\tan\\beta=1-2(-\\frac{1}{3})=\\frac{5}{3}\\ne0\\), tử \\(2-\\frac{1}{3}=\\frac{5}{3}\\). Vì hai tang ban đầu xác định và mẫu khác 0, tang tổng xác định và bằng 1.",
     "skill_ids": [
       "G11-B02-SUM_DIFFERENCE"
     ],
@@ -349,7 +349,7 @@
     "hints": [
       "Tính cả tử và mẫu trong công thức tang tổng."
     ],
-    "rubric": "- Nêu điều kiện tanα và tanβ xác định (1đ).\n- Viết công thức tan tổng đúng dấu (1đ).\n- Tính mẫu 5/3 khác 0 (1đ).\n- Kết luận tan tổng=1 (1đ).",
+    "rubric": "- Nêu điều kiện \\(\\tan\\alpha\\) và \\(\\tan\\beta\\) xác định (1đ).\n- Viết công thức tan tổng đúng dấu (1đ).\n- Tính mẫu \\(\\frac53\\) khác 0 (1đ).\n- Kết luận tan tổng=1 (1đ).",
     "interaction": {
       "type": "SINGLE_CHOICE",
       "correct_option_ids": [
@@ -384,15 +384,15 @@
     "options": [
       {
         "id": "A",
-        "text": "5; mẫu bằng \\(1/3\\ne0\\)."
+        "text": "5; mẫu bằng \\(\\frac{1}{3}\\ne0\\)."
       },
       {
         "id": "B",
-        "text": "\\(5/3\\); mẫu bằng 1."
+        "text": "\\(\\frac{5}{3}\\); mẫu bằng 1."
       },
       {
         "id": "C",
-        "text": "1; mẫu bằng \\(5/3\\ne0\\)."
+        "text": "1; mẫu bằng \\(\\frac{5}{3}\\ne0\\)."
       },
       {
         "id": "D",
@@ -416,7 +416,7 @@
     "hints": [
       "Dùng công thức góc đôi và kiểm hệ thức cơ bản."
     ],
-    "rubric": "- Nêu hai công thức nhân đôi (1đ).\n- Tính sin2u=120/169 (1đ).\n- Tính cos2u=119/169 (1đ).\n- Kiểm tra tổng bình phương bằng 1 (1đ).",
+    "rubric": "- Nêu hai công thức nhân đôi (1đ).\n- Tính \\(\\sin2u=\\frac{120}{169}\\) (1đ).\n- Tính \\(\\cos2u=\\frac{119}{169}\\) (1đ).\n- Kiểm tra tổng bình phương bằng 1 (1đ).",
     "interaction": {
       "type": "SINGLE_CHOICE",
       "correct_option_ids": [
@@ -483,7 +483,7 @@
     "hints": [
       "Nửa tổng là 60°, nửa hiệu là 45°."
     ],
-    "rubric": "- Viết công thức tổng thành tích đúng (1đ).\n- Tính nửa tổng 60° (1đ).\n- Tính nửa hiệu 45° (1đ).\n- Kết luận √2/2 (1đ).",
+    "rubric": "- Viết công thức tổng thành tích đúng (1đ).\n- Tính nửa tổng 60° (1đ).\n- Tính nửa hiệu 45° (1đ).\n- Kết luận \\(\\frac{\\sqrt2}2\\) (1đ).",
     "interaction": {
       "type": "SINGLE_CHOICE",
       "correct_option_ids": [
@@ -539,8 +539,8 @@
     "item_id": "THPT-G11-CHI-RD1-09",
     "content_version": "SGK-G11-CHI-PUBLIC-BANK-CANDIDATE-20261127-THPT-G11-CHI-RD1-09",
     "stem": "Tìm tập xác định và chu kì cơ bản của \\(f(x)=\\tan(3x+\\frac\\pi6)\\). Chọn phương án đúng sau khi tự giải; tự giải thích trước khi nộp toàn bài.",
-    "answer_key": "\\(D=\\mathbb R\\setminus\\{\\pi/9+k\\pi/3:k\\in\\mathbb Z\\};\\ T=\\pi/3\\).",
-    "worked_solution": "\\(\\cos(3x+\\pi/6)\\ne0\\) khi \\(3x+\\pi/6\\ne\\pi/2+k\\pi\\), tức \\(x\\ne\\pi/9+k\\pi/3\\). Chu kì dương nhỏ nhất là \\(\\pi/3\\) vì tan có chu kì cơ bản \\(\\pi\\) và đối số tăng 3 lần mức tăng của x.",
+    "answer_key": "\\(D=\\mathbb R\\setminus\\{\\frac{\\pi}{9}+\\frac{k\\pi}{3}:k\\in\\mathbb Z\\};\\ T=\\frac{\\pi}{3}\\).",
+    "worked_solution": "\\(\\cos(3x+\\frac{\\pi}{6})\\ne0\\) khi \\(3x+\\frac{\\pi}{6}\\ne\\frac{\\pi}{2}+k\\pi\\), tức \\(x\\ne\\frac{\\pi}{9}+\\frac{k\\pi}{3}\\). Chu kì dương nhỏ nhất là \\(\\frac{\\pi}{3}\\) vì tan có chu kì cơ bản \\(\\pi\\) và đối số tăng 3 lần mức tăng của x.",
     "skill_ids": [
       "G11-B03-DOMAIN_RANGE"
     ],
@@ -550,7 +550,7 @@
     "hints": [
       "Giải điều kiện cos của đối số khác 0; chia chu kì π cho hệ số 3."
     ],
-    "rubric": "- Nhận diện điều kiện cos đối số khác 0 (1đ).\n- Giải x loại π/9+kπ/3 (1đ).\n- Nhận diện chu kỳ tan là π (1đ).\n- Kết luận T=π/3 (1đ).",
+    "rubric": "- Nhận diện điều kiện cos đối số khác 0 (1đ).\n- Giải x loại \\(\\frac\\pi9+\\frac{k\\pi}3\\) (1đ).\n- Nhận diện chu kỳ tan là π (1đ).\n- Kết luận \\(T=\\frac\\pi3\\) (1đ).",
     "interaction": {
       "type": "SINGLE_CHOICE",
       "correct_option_ids": [
@@ -585,19 +585,19 @@
     "options": [
       {
         "id": "A",
-        "text": "\\(D=\\mathbb R;\\ T=\\pi/3\\)."
+        "text": "\\(D=\\mathbb R;\\ T=\\frac{\\pi}{3}\\)."
       },
       {
         "id": "B",
-        "text": "\\(D=\\mathbb R\\setminus\\{\\pi/9+k\\pi/3:k\\in\\mathbb Z\\};\\ T=\\pi/3\\)."
+        "text": "\\(D=\\mathbb R\\setminus\\{\\frac{\\pi}{9}+\\frac{k\\pi}{3}:k\\in\\mathbb Z\\};\\ T=\\frac{\\pi}{3}\\)."
       },
       {
         "id": "C",
-        "text": "\\(D=\\mathbb R\\setminus\\{\\pi/18+k\\pi/3:k\\in\\mathbb Z\\};\\ T=\\pi/3\\)."
+        "text": "\\(D=\\mathbb R\\setminus\\{\\frac{\\pi}{18}+\\frac{k\\pi}{3}:k\\in\\mathbb Z\\};\\ T=\\frac{\\pi}{3}\\)."
       },
       {
         "id": "D",
-        "text": "\\(D=\\mathbb R\\setminus\\{\\pi/9+k\\pi/3:k\\in\\mathbb Z\\};\\ T=3\\pi\\)."
+        "text": "\\(D=\\mathbb R\\setminus\\{\\frac{\\pi}{9}+\\frac{k\\pi}{3}:k\\in\\mathbb Z\\};\\ T=3\\pi\\)."
       }
     ],
     "exercise_type": "INTERACTIVE"
@@ -606,7 +606,7 @@
     "item_id": "THPT-G11-CHI-RD1-10",
     "content_version": "SGK-G11-CHI-PUBLIC-BANK-CANDIDATE-20261127-THPT-G11-CHI-RD1-10",
     "stem": "Với \\(f(x)=1-4\\cos(2x)\\), tìm tập giá trị, chu kì cơ bản và tất cả \\(x\\) đạt giá trị lớn nhất. Trong các họ nghiệm, \\(k\\in\\mathbb Z\\). Chọn phương án đúng sau khi tự giải; tự giải thích trước khi nộp toàn bài.",
-    "answer_key": "\\([-3;5]\\); \\(T=\\pi\\); GTLN 5 tại \\(x=\\pi/2+k\\pi\\).",
+    "answer_key": "\\([-3;5]\\); \\(T=\\pi\\); GTLN 5 tại \\(x=\\frac{\\pi}{2}+k\\pi\\).",
     "worked_solution": "Vì \\(-1\\le\\cos2x\\le1\\), nên \\(-3\\le f(x)\\le5\\), và mọi giá trị trong đoạn đều đạt được. Chu kì cơ bản là \\(\\pi\\). Giá trị lớn nhất 5 đạt khi \\(\\cos2x=-1\\), tức \\(2x=\\pi+2k\\pi\\), hay \\(x=\\frac\\pi2+k\\pi,\\ k\\in\\mathbb Z\\).",
     "skill_ids": [
       "G11-B03-COS_GRAPH",
@@ -619,7 +619,7 @@
     "hints": [
       "Cos nằm giữa −1 và 1; hệ số −4 đảo thứ tự cực trị."
     ],
-    "rubric": "- Tính TGT đúng [-3,5] (1đ).\n- Xác định chu kỳ π (1đ).\n- Đặt điều kiện cos2x=-1 (1đ).\n- Giải tất cả x=π/2+kπ (1đ).",
+    "rubric": "- Tính TGT đúng \\([-3;5]\\) (1đ).\n- Xác định chu kỳ π (1đ).\n- Đặt điều kiện \\(\\cos2x=-1\\) (1đ).\n- Giải tất cả \\(x=\\frac\\pi2+k\\pi\\) (1đ).",
     "interaction": {
       "type": "SINGLE_CHOICE",
       "correct_option_ids": [
@@ -662,7 +662,7 @@
       },
       {
         "id": "C",
-        "text": "\\([-3;5]\\); \\(T=\\pi\\); GTLN 5 tại \\(x=\\pi/2+k\\pi\\)."
+        "text": "\\([-3;5]\\); \\(T=\\pi\\); GTLN 5 tại \\(x=\\frac{\\pi}{2}+k\\pi\\)."
       },
       {
         "id": "D",
@@ -685,9 +685,9 @@
     "problem_type_id": null,
     "difficulty": "APPLY",
     "hints": [
-      "Xét g(−x) và dùng công thức góc đôi."
+      "Xét \\(g(-x)\\) và dùng công thức góc đôi."
     ],
-    "rubric": "- Kiểm tra miền xác định đối xứng (1đ).\n- Tính g(-x)=-g(x) (1đ).\n- Dùng nhân đôi g=sin2x/2 (1đ).\n- Chỉ ra chu kỳ cơ bản π (1đ).",
+    "rubric": "- Kiểm tra miền xác định đối xứng (1đ).\n- Tính \\(g(-x)=-g(x)\\) (1đ).\n- Dùng nhân đôi \\(g=\\frac{\\sin2x}2\\) (1đ).\n- Chỉ ra chu kỳ cơ bản π (1đ).",
     "interaction": {
       "type": "SINGLE_CHOICE",
       "correct_option_ids": [
@@ -743,7 +743,7 @@
     "item_id": "THPT-G11-CHI-RD1-12",
     "content_version": "SGK-G11-CHI-PUBLIC-BANK-CANDIDATE-20261127-THPT-G11-CHI-RD1-12",
     "stem": "Tìm tập xác định, chu kì cơ bản và tính đơn điệu trên từng nhánh của \\(y=\\cot(3x-\\frac\\pi6)\\). Chọn phương án đúng sau khi tự giải; tự giải thích trước khi nộp toàn bài.",
-    "answer_key": "\\(D=\\mathbb R\\setminus\\{\\pi/18+k\\pi/3:k\\in\\mathbb Z\\};\\ T=\\pi/3\\); nghịch biến từng nhánh.",
+    "answer_key": "\\(D=\\mathbb R\\setminus\\{\\frac{\\pi}{18}+\\frac{k\\pi}{3}:k\\in\\mathbb Z\\};\\ T=\\frac{\\pi}{3}\\); nghịch biến từng nhánh.",
     "worked_solution": "Điều kiện \\(\\sin(3x-\\frac\\pi6)\\ne0\\) tương đương \\(x\\ne\\frac\\pi{18}+\\frac{k\\pi}{3}\\), \\(k\\in\\mathbb Z\\). Chu kì cơ bản \\(\\frac\\pi3\\). Trên mỗi khoảng \\((\\frac\\pi{18}+\\frac{k\\pi}3;\\frac\\pi{18}+\\frac{(k+1)\\pi}3)\\), đối số tăng theo \\(x\\), còn cotang nghịch biến trên từng nhánh của nó; vì vậy hàm nghịch biến trên mỗi khoảng này.",
     "skill_ids": [
       "G11-B03-COT_GRAPH"
@@ -754,7 +754,7 @@
     "hints": [
       "Mẫu sin khác 0, cot giảm trên từng khoảng giữa hai điểm không xác định."
     ],
-    "rubric": "- Nêu điều kiện sin đối số≠0 (1đ).\n- Giải x loại π/18+kπ/3 (1đ).\n- Tính chu kỳ π/3 (1đ).\n- Mô tả đúng nghịch biến từng nhánh (1đ).",
+    "rubric": "- Nêu điều kiện sin đối số≠0 (1đ).\n- Giải x loại \\(\\frac\\pi{18}+\\frac{k\\pi}3\\) (1đ).\n- Tính chu kỳ \\(\\frac{\\pi}{3}\\) (1đ).\n- Mô tả đúng nghịch biến từng nhánh (1đ).",
     "interaction": {
       "type": "SINGLE_CHOICE",
       "correct_option_ids": [
@@ -789,7 +789,7 @@
     "options": [
       {
         "id": "A",
-        "text": "\\(D=\\mathbb R\\setminus\\{\\pi/18+k\\pi/3:k\\in\\mathbb Z\\};\\ T=\\pi/3\\); nghịch biến từng nhánh."
+        "text": "\\(D=\\mathbb R\\setminus\\{\\frac{\\pi}{18}+\\frac{k\\pi}{3}:k\\in\\mathbb Z\\};\\ T=\\frac{\\pi}{3}\\); nghịch biến từng nhánh."
       },
       {
         "id": "B",
@@ -797,11 +797,11 @@
       },
       {
         "id": "C",
-        "text": "\\(D=\\mathbb R;\\ T=\\pi/3\\); nghịch biến trên toàn R."
+        "text": "\\(D=\\mathbb R;\\ T=\\frac{\\pi}{3}\\); nghịch biến trên toàn R."
       },
       {
         "id": "D",
-        "text": "\\(D=\\mathbb R\\setminus\\{\\pi/9+k\\pi/3:k\\in\\mathbb Z\\};\\ T=\\pi\\); nghịch biến từng nhánh."
+        "text": "\\(D=\\mathbb R\\setminus\\{\\frac{\\pi}{9}+\\frac{k\\pi}{3}:k\\in\\mathbb Z\\};\\ T=\\pi\\); nghịch biến từng nhánh."
       }
     ],
     "exercise_type": "INTERACTIVE"
@@ -810,8 +810,8 @@
     "item_id": "THPT-G11-CHI-RD1-13",
     "content_version": "SGK-G11-CHI-PUBLIC-BANK-CANDIDATE-20261127-THPT-G11-CHI-RD1-13",
     "stem": "Cho mô hình nhiệt độ \\(M(t)=25+2\\sin(\\frac{\\pi t}{4})\\), trong đó \\(t\\) tính bằng giờ, \\(M(t)\\) tính bằng độ C, \\(0\\le t\\le8\\). Tìm chu kì của hàm tuần hoàn dùng trong mô hình, thời điểm và giá trị nhiệt độ cao nhất, thấp nhất trên miền đã cho. Chọn phương án đúng sau khi tự giải; tự giải thích trước khi nộp toàn bài.",
-    "answer_key": "8 giờ; 27°C lúc t=2; 23°C lúc t=6.",
-    "worked_solution": "Chu kì của hàm tuần hoàn dùng trong mô hình là \\(T=2\\pi/(\\pi/4)=8\\) giờ. Trên miền \\(0\\le t\\le8\\), sin bằng 1 tại \\(t=2\\), bằng −1 tại \\(t=6\\). Nhiệt độ lớn nhất 27°C, nhỏ nhất 23°C.",
+    "answer_key": "8 giờ; 27°C lúc \\(t=2\\); 23°C lúc \\(t=6\\).",
+    "worked_solution": "Chu kì của hàm tuần hoàn dùng trong mô hình là \\(T=\\frac{2\\pi}{\\frac\\pi4}=8\\) giờ. Trên miền \\(0\\le t\\le8\\), sin bằng 1 tại \\(t=2\\), bằng −1 tại \\(t=6\\). Nhiệt độ lớn nhất 27°C, nhỏ nhất 23°C.",
     "skill_ids": [
       "G11-B03-MODELING"
     ],
@@ -821,7 +821,7 @@
     "hints": [
       "Tìm chu kì từ hệ số đối số; sin đạt ±1 tại các góc nào?"
     ],
-    "rubric": "- Xác định biên độ 2 và đường giữa 25 (1đ).\n- Tính chu kỳ 8 giờ (1đ).\n- Tính max 27 tại t=2 (1đ).\n- Tính min 23 tại t=6 (1đ).",
+    "rubric": "- Xác định biên độ 2 và đường giữa 25 (1đ).\n- Tính chu kỳ 8 giờ (1đ).\n- Tính max 27 tại \\(t=2\\) (1đ).\n- Tính min 23 tại \\(t=6\\) (1đ).",
     "interaction": {
       "type": "SINGLE_CHOICE",
       "correct_option_ids": [
@@ -856,19 +856,19 @@
     "options": [
       {
         "id": "A",
-        "text": "4 giờ; 27°C lúc t=2; 23°C lúc t=6."
+        "text": "4 giờ; 27°C lúc \\(t=2\\); 23°C lúc \\(t=6\\)."
       },
       {
         "id": "B",
-        "text": "8 giờ; 27°C lúc t=2; 23°C lúc t=6."
+        "text": "8 giờ; 27°C lúc \\(t=2\\); 23°C lúc \\(t=6\\)."
       },
       {
         "id": "C",
-        "text": "8 giờ; 27°C lúc t=6; 23°C lúc t=2."
+        "text": "8 giờ; 27°C lúc \\(t=6\\); 23°C lúc \\(t=2\\)."
       },
       {
         "id": "D",
-        "text": "8 giờ; 25°C lúc t=0; 23°C lúc t=4."
+        "text": "8 giờ; 25°C lúc \\(t=0\\); 23°C lúc \\(t=4\\)."
       }
     ],
     "exercise_type": "INTERACTIVE"
@@ -877,8 +877,8 @@
     "item_id": "THPT-G11-CHI-RD1-14",
     "content_version": "SGK-G11-CHI-PUBLIC-BANK-CANDIDATE-20261127-THPT-G11-CHI-RD1-14",
     "stem": "Trên đoạn \\([-\\pi;\\pi]\\), đồ thị \\(y=\\cos x\\) cắt \\(Ox\\) tại đâu, đạt giá trị lớn nhất và nhỏ nhất ở đâu? Chọn phương án đúng sau khi tự giải; tự giải thích trước khi nộp toàn bài.",
-    "answer_key": "Cắt Ox tại \\(x=\\pm\\pi/2\\); max 1 tại 0, min −1 tại \\(x=\\pm\\pi\\).",
-    "worked_solution": "\\(\\cos x=0\\) tại \\(x=\\pi/2+k\\pi\\), nên trên đoạn có \\(-\\pi/2,\\pi/2\\). Cos đạt 1 tại 0 và −1 tại cả hai đầu \\(-\\pi,\\pi\\).",
+    "answer_key": "Cắt Ox tại \\(x=\\pm\\frac{\\pi}{2}\\); max 1 tại 0, min −1 tại \\(x=\\pm\\pi\\).",
+    "worked_solution": "\\(\\cos x=0\\) tại \\(x=\\frac{\\pi}{2}+k\\pi\\), nên trên đoạn có \\(-\\frac{\\pi}{2},\\frac{\\pi}{2}\\). Cos đạt 1 tại 0 và −1 tại cả hai đầu \\(-\\pi,\\pi\\).",
     "skill_ids": [
       "G11-B03-COS_GRAPH"
     ],
@@ -888,7 +888,7 @@
     "hints": [
       "Đọc các hoành độ cos bằng 0, 1, −1 trong đoạn."
     ],
-    "rubric": "- Giải đúng hai giao điểm Ox (1đ).\n- Nêu max=1 (1đ).\n- Nêu vị trí max x=0 (1đ).\n- Nêu min=-1 tại hai đầu ±π (1đ).",
+    "rubric": "- Giải đúng hai giao điểm Ox (1đ).\n- Nêu max=1 (1đ).\n- Nêu vị trí max \\(x=0\\) (1đ).\n- Nêu min=-1 tại hai đầu ±π (1đ).",
     "interaction": {
       "type": "SINGLE_CHOICE",
       "correct_option_ids": [
@@ -923,15 +923,15 @@
     "options": [
       {
         "id": "A",
-        "text": "Cắt Ox tại 0; max 1 tại \\(\\pm\\pi/2\\)."
+        "text": "Cắt Ox tại 0; max 1 tại \\(\\pm\\frac{\\pi}{2}\\)."
       },
       {
         "id": "B",
-        "text": "Cắt Ox tại \\(x=\\pm\\pi/2\\); max 1 tại \\(\\pm\\pi\\), min −1 tại 0."
+        "text": "Cắt Ox tại \\(x=\\pm\\frac{\\pi}{2}\\); max 1 tại \\(\\pm\\pi\\), min −1 tại 0."
       },
       {
         "id": "C",
-        "text": "Cắt Ox tại \\(x=\\pm\\pi/2\\); max 1 tại 0, min −1 tại \\(x=\\pm\\pi\\)."
+        "text": "Cắt Ox tại \\(x=\\pm\\frac{\\pi}{2}\\); max 1 tại 0, min −1 tại \\(x=\\pm\\pi\\)."
       },
       {
         "id": "D",
@@ -944,8 +944,8 @@
     "item_id": "THPT-G11-CHI-RD1-15",
     "content_version": "SGK-G11-CHI-PUBLIC-BANK-CANDIDATE-20261127-THPT-G11-CHI-RD1-15",
     "stem": "Giải \\(\\sin(2x-\\frac\\pi3)=-\\frac{\\sqrt3}{2}\\) trên \\(\\mathbb R\\). Trong các họ nghiệm, \\(k\\in\\mathbb Z\\). Chọn phương án đúng sau khi tự giải; tự giải thích trước khi nộp toàn bài.",
-    "answer_key": "\\(x=k\\pi\\) hoặc \\(x=5\\pi/6+k\\pi\\)",
-    "worked_solution": "Đặt \\(t=2x-\\pi/3\\). Từ \\(\\sin t=-\\frac{\\sqrt3}{2}\\) suy ra \\(t=-\\pi/3+2k\\pi\\) hoặc \\(t=4\\pi/3+2k\\pi\\). Giải ra \\(x=k\\pi\\) hoặc \\(x=5\\pi/6+k\\pi\\), \\(k\\in\\mathbb Z\\).",
+    "answer_key": "\\(x=k\\pi\\) hoặc \\(x=\\frac{5\\pi}{6}+k\\pi\\)",
+    "worked_solution": "Đặt \\(t=2x-\\frac{\\pi}{3}\\). Từ \\(\\sin t=-\\frac{\\sqrt3}{2}\\) suy ra \\(t=-\\frac{\\pi}{3}+2k\\pi\\) hoặc \\(t=\\frac{4\\pi}{3}+2k\\pi\\). Giải ra \\(x=k\\pi\\) hoặc \\(x=\\frac{5\\pi}{6}+k\\pi\\), \\(k\\in\\mathbb Z\\).",
     "skill_ids": [
       "G11-B04-SIN_EQ"
     ],
@@ -953,9 +953,9 @@
     "problem_type_id": null,
     "difficulty": "APPLY",
     "hints": [
-      "Đặt t=2x−π/3; tìm đủ hai họ nghiệm."
+      "Đặt \\(t=2x-\\frac\\pi3\\); tìm đủ hai họ nghiệm."
     ],
-    "rubric": "- Giải hai họ nghiệm của sin t (1đ).\n- Viết t=2x−π/3 (1đ).\n- Giải đúng x=kπ (1đ).\n- Giải đúng x=5π/6+kπ (1đ).",
+    "rubric": "- Giải hai họ nghiệm của sin t (1đ).\n- Viết \\(t=2x-\\frac\\pi3\\) (1đ).\n- Giải đúng \\(x=k\\pi\\) (1đ).\n- Giải đúng \\(x=\\frac{5\\pi}6+k\\pi\\) (1đ).",
     "interaction": {
       "type": "SINGLE_CHOICE",
       "correct_option_ids": [
@@ -990,7 +990,7 @@
     "options": [
       {
         "id": "A",
-        "text": "\\(x=k\\pi\\) hoặc \\(x=\\pi/6+k\\pi\\)"
+        "text": "\\(x=k\\pi\\) hoặc \\(x=\\frac{\\pi}{6}+k\\pi\\)"
       },
       {
         "id": "B",
@@ -998,11 +998,11 @@
       },
       {
         "id": "C",
-        "text": "\\(x=5\\pi/6+2k\\pi\\)"
+        "text": "\\(x=\\frac{5\\pi}{6}+2k\\pi\\)"
       },
       {
         "id": "D",
-        "text": "\\(x=k\\pi\\) hoặc \\(x=5\\pi/6+k\\pi\\)"
+        "text": "\\(x=k\\pi\\) hoặc \\(x=\\frac{5\\pi}{6}+k\\pi\\)"
       }
     ],
     "exercise_type": "INTERACTIVE"
@@ -1011,8 +1011,8 @@
     "item_id": "THPT-G11-CHI-RD1-16",
     "content_version": "SGK-G11-CHI-PUBLIC-BANK-CANDIDATE-20261127-THPT-G11-CHI-RD1-16",
     "stem": "Giải \\(\\cos(x+\\frac\\pi4)=0\\) trên \\(\\mathbb R\\). Trong các họ nghiệm, \\(k\\in\\mathbb Z\\). Chọn phương án đúng sau khi tự giải; tự giải thích trước khi nộp toàn bài.",
-    "answer_key": "\\(x=\\pi/4+k\\pi\\)",
-    "worked_solution": "\\(x+\\pi/4=\\pi/2+k\\pi\\), nên \\(x=\\pi/4+k\\pi,\\ k\\in\\mathbb Z\\).",
+    "answer_key": "\\(x=\\frac{\\pi}{4}+k\\pi\\)",
+    "worked_solution": "\\(x+\\frac{\\pi}{4}=\\frac{\\pi}{2}+k\\pi\\), nên \\(x=\\frac{\\pi}{4}+k\\pi,\\ k\\in\\mathbb Z\\).",
     "skill_ids": [
       "G11-B04-COS_EQ"
     ],
@@ -1020,9 +1020,9 @@
     "problem_type_id": null,
     "difficulty": "APPLY",
     "hints": [
-      "Cos bằng 0 khi đối số bằng π/2 cộng bội nguyên của π."
+      "Cos bằng 0 khi đối số bằng \\(\\frac{\\pi}{2}\\) cộng bội nguyên của π."
     ],
-    "rubric": "- Nhận dạng cos t=0 (1đ).\n- Viết họ t=π/2+kπ (1đ).\n- Trừ π/4 đúng (1đ).\n- Kết luận đầy đủ k∈ℤ (1đ).",
+    "rubric": "- Nhận dạng \\(\\cos t=0\\) (1đ).\n- Viết họ \\(t=\\frac\\pi2+k\\pi\\) (1đ).\n- Trừ \\(\\frac{\\pi}{4}\\) đúng (1đ).\n- Kết luận đầy đủ \\(k\\in\\mathbb Z\\) (1đ).",
     "interaction": {
       "type": "SINGLE_CHOICE",
       "correct_option_ids": [
@@ -1057,19 +1057,19 @@
     "options": [
       {
         "id": "A",
-        "text": "\\(x=\\pi/4+k\\pi\\)"
+        "text": "\\(x=\\frac{\\pi}{4}+k\\pi\\)"
       },
       {
         "id": "B",
-        "text": "\\(x=\\pi/2+k\\pi\\)"
+        "text": "\\(x=\\frac{\\pi}{2}+k\\pi\\)"
       },
       {
         "id": "C",
-        "text": "\\(x=-\\pi/4+k\\pi\\)"
+        "text": "\\(x=-\\frac{\\pi}{4}+k\\pi\\)"
       },
       {
         "id": "D",
-        "text": "\\(x=\\pi/4+2k\\pi\\)"
+        "text": "\\(x=\\frac{\\pi}{4}+2k\\pi\\)"
       }
     ],
     "exercise_type": "INTERACTIVE"
@@ -1078,8 +1078,8 @@
     "item_id": "THPT-G11-CHI-RD1-17",
     "content_version": "SGK-G11-CHI-PUBLIC-BANK-CANDIDATE-20261127-THPT-G11-CHI-RD1-17",
     "stem": "Giải \\(\\tan(2x)=\\frac1{\\sqrt3}\\) trên \\(\\mathbb R\\). Trong các họ nghiệm, \\(k\\in\\mathbb Z\\). Chọn phương án đúng sau khi tự giải; tự giải thích trước khi nộp toàn bài.",
-    "answer_key": "\\(x=\\pi/12+k\\pi/2\\)",
-    "worked_solution": "Điều kiện \\(\\cos2x\\ne0\\) cho \\(x\\ne\\pi/4+k\\pi/2\\). Từ \\(\\tan2x=\\tan(\\pi/6)\\), suy ra \\(2x=\\pi/6+k\\pi\\), nên \\(x=\\pi/12+k\\pi/2\\). Các nghiệm thỏa điều kiện.",
+    "answer_key": "\\(x=\\frac{\\pi}{12}+\\frac{k\\pi}{2}\\)",
+    "worked_solution": "Điều kiện \\(\\cos2x\\ne0\\) cho \\(x\\ne\\frac{\\pi}{4}+\\frac{k\\pi}{2}\\). Từ \\(\\tan2x=\\tan(\\frac{\\pi}{6})\\), suy ra \\(2x=\\frac{\\pi}{6}+k\\pi\\), nên \\(x=\\frac{\\pi}{12}+\\frac{k\\pi}{2}\\). Các nghiệm thỏa điều kiện.",
     "skill_ids": [
       "G11-B04-TAN_EQ"
     ],
@@ -1089,7 +1089,7 @@
     "hints": [
       "Giải theo 2x; chia cả số hạng góc và chu kì cho 2."
     ],
-    "rubric": "- Nêu TXĐ tan(2x) (1đ).\n- Lấy nghiệm tan t=π/6+kπ (1đ).\n- Chia đôi đối số đúng (1đ).\n- Kết luận họ nghiệm hợp lệ (1đ).",
+    "rubric": "- Nêu TXĐ \\(\\tan(2x)\\) (1đ).\n- Lấy nghiệm \\(t=\\frac\\pi6+k\\pi\\) (1đ).\n- Chia đôi đối số đúng (1đ).\n- Kết luận họ nghiệm hợp lệ (1đ).",
     "interaction": {
       "type": "SINGLE_CHOICE",
       "correct_option_ids": [
@@ -1124,19 +1124,19 @@
     "options": [
       {
         "id": "A",
-        "text": "\\(x=\\pi/6+k\\pi\\)"
+        "text": "\\(x=\\frac{\\pi}{6}+k\\pi\\)"
       },
       {
         "id": "B",
-        "text": "\\(x=\\pi/12+k\\pi/2\\)"
+        "text": "\\(x=\\frac{\\pi}{12}+\\frac{k\\pi}{2}\\)"
       },
       {
         "id": "C",
-        "text": "\\(x=\\pi/12+k\\pi\\)"
+        "text": "\\(x=\\frac{\\pi}{12}+k\\pi\\)"
       },
       {
         "id": "D",
-        "text": "\\(x=-\\pi/12+k\\pi/2\\)"
+        "text": "\\(x=-\\frac{\\pi}{12}+\\frac{k\\pi}{2}\\)"
       }
     ],
     "exercise_type": "INTERACTIVE"
@@ -1145,8 +1145,8 @@
     "item_id": "THPT-G11-CHI-RD1-18",
     "content_version": "SGK-G11-CHI-PUBLIC-BANK-CANDIDATE-20261127-THPT-G11-CHI-RD1-18",
     "stem": "Giải \\(\\cot(3x)=0\\) trên \\(\\mathbb R\\). Trong các họ nghiệm, \\(k\\in\\mathbb Z\\). Chọn phương án đúng sau khi tự giải; tự giải thích trước khi nộp toàn bài.",
-    "answer_key": "\\(x=\\pi/6+k\\pi/3\\)",
-    "worked_solution": "\\(\\cot3x=0\\) khi \\(3x=\\pi/2+k\\pi\\), khi đó sin đối số khác 0. Suy ra \\(x=\\pi/6+k\\pi/3,\\ k\\in\\mathbb Z\\).",
+    "answer_key": "\\(x=\\frac{\\pi}{6}+\\frac{k\\pi}{3}\\)",
+    "worked_solution": "\\(\\cot3x=0\\) khi \\(3x=\\frac{\\pi}{2}+k\\pi\\), khi đó sin đối số khác 0. Suy ra \\(x=\\frac{\\pi}{6}+\\frac{k\\pi}{3},\\ k\\in\\mathbb Z\\).",
     "skill_ids": [
       "G11-B04-COT_EQ"
     ],
@@ -1156,7 +1156,7 @@
     "hints": [
       "Cot bằng 0 khi cos đối số bằng 0, sin khác 0."
     ],
-    "rubric": "- Giải thích cot t=0 (1đ).\n- Đảm bảo sin t≠0 (1đ).\n- Dùng 3x=π/2+kπ (1đ).\n- Kết luận x=π/6+kπ/3 (1đ).",
+    "rubric": "- Giải thích \\(\\cot t=0\\) (1đ).\n- Đảm bảo \\(\\sin t\\ne0\\) (1đ).\n- Dùng \\(3x=\\frac\\pi2+k\\pi\\) (1đ).\n- Kết luận \\(x=\\frac\\pi6+\\frac{k\\pi}3\\) (1đ).",
     "interaction": {
       "type": "SINGLE_CHOICE",
       "correct_option_ids": [
@@ -1191,19 +1191,19 @@
     "options": [
       {
         "id": "A",
-        "text": "\\(x=k\\pi/3\\)"
+        "text": "\\(x=\\frac{k\\pi}{3}\\)"
       },
       {
         "id": "B",
-        "text": "\\(x=\\pi/2+k\\pi\\)"
+        "text": "\\(x=\\frac{\\pi}{2}+k\\pi\\)"
       },
       {
         "id": "C",
-        "text": "\\(x=\\pi/6+k\\pi/3\\)"
+        "text": "\\(x=\\frac{\\pi}{6}+\\frac{k\\pi}{3}\\)"
       },
       {
         "id": "D",
-        "text": "\\(x=\\pi/6+k\\pi\\)"
+        "text": "\\(x=\\frac{\\pi}{6}+k\\pi\\)"
       }
     ],
     "exercise_type": "INTERACTIVE"
@@ -1212,8 +1212,8 @@
     "item_id": "THPT-G11-CHI-RD1-19",
     "content_version": "SGK-G11-CHI-PUBLIC-BANK-CANDIDATE-20261127-THPT-G11-CHI-RD1-19",
     "stem": "Giải \\(\\cos(2x)=\\sin(2x)\\) trên \\(\\mathbb R\\); giải thích vì sao có thể chia cho \\(\\cos(2x)\\). Trong các họ nghiệm, \\(k\\in\\mathbb Z\\). Chọn phương án đúng sau khi tự giải; tự giải thích trước khi nộp toàn bài.",
-    "answer_key": "\\(x=\\pi/8+k\\pi/2\\); nếu cos2x=0 thì sin2x=±1 nên không là nghiệm.",
-    "worked_solution": "Nếu \\(\\cos2x=0\\) thì \\(\\sin2x=\\pm1\\), không thỏa phương trình. Do đó trên tập nghiệm ta có \\(\\cos2x\\ne0\\). Chia hai vế được \\(\\tan2x=1\\), suy ra \\(x=\\pi/8+k\\pi/2\\).",
+    "answer_key": "\\(x=\\frac{\\pi}{8}+\\frac{k\\pi}{2}\\); nếu \\(\\cos2x=0\\) thì sin2x=±1 nên không là nghiệm.",
+    "worked_solution": "Nếu \\(\\cos2x=0\\) thì \\(\\sin2x=\\pm1\\), không thỏa phương trình. Do đó trên tập nghiệm ta có \\(\\cos2x\\ne0\\). Chia hai vế được \\(\\tan2x=1\\), suy ra \\(x=\\frac{\\pi}{8}+\\frac{k\\pi}{2}\\).",
     "skill_ids": [
       "G11-B04-EXTRANEOUS"
     ],
@@ -1223,7 +1223,7 @@
     "hints": [
       "Kiểm trường hợp cos bằng 0 trước khi chia."
     ],
-    "rubric": "- Xét trường hợp cos2x=0 (1đ).\n- Biến đổi hợp lệ sang tan2x=1 (1đ).\n- Giải 2x=π/4+kπ (1đ).\n- Kết luận x=π/8+kπ/2 (1đ).",
+    "rubric": "- Xét trường hợp \\(\\cos2x=0\\) (1đ).\n- Biến đổi hợp lệ sang \\(\\tan2x=1\\) (1đ).\n- Giải \\(2x=\\frac\\pi4+k\\pi\\) (1đ).\n- Kết luận \\(x=\\frac\\pi8+\\frac{k\\pi}2\\) (1đ).",
     "interaction": {
       "type": "SINGLE_CHOICE",
       "correct_option_ids": [
@@ -1258,19 +1258,19 @@
     "options": [
       {
         "id": "A",
-        "text": "\\(x=\\pi/8+k\\pi/2\\); chia được vì cos2x luôn khác 0."
+        "text": "\\(x=\\frac{\\pi}{8}+\\frac{k\\pi}{2}\\); chia được vì cos2x luôn khác 0."
       },
       {
         "id": "B",
-        "text": "\\(x=\\pi/4+k\\pi\\); chia được vì hai vế bằng nhau."
+        "text": "\\(x=\\frac{\\pi}{4}+k\\pi\\); chia được vì hai vế bằng nhau."
       },
       {
         "id": "C",
-        "text": "\\(x=k\\pi/2\\); cos2x=0 cũng là nghiệm."
+        "text": "\\(x=\\frac{k\\pi}{2}\\); \\(\\cos2x=0\\) cũng là nghiệm."
       },
       {
         "id": "D",
-        "text": "\\(x=\\pi/8+k\\pi/2\\); nếu cos2x=0 thì sin2x=±1 nên không là nghiệm."
+        "text": "\\(x=\\frac{\\pi}{8}+\\frac{k\\pi}{2}\\); nếu \\(\\cos2x=0\\) thì sin2x=±1 nên không là nghiệm."
       }
     ],
     "exercise_type": "INTERACTIVE"
@@ -1288,9 +1288,9 @@
     "problem_type_id": null,
     "difficulty": "SYNTHESIS",
     "hints": [
-      "Đếm giao điểm của đường ngang y=m với đồ thị sin trên đúng một chu kì nửa mở."
+      "Đếm giao điểm của đường ngang \\(y=m\\) với đồ thị sin trên đúng một chu kì nửa mở."
     ],
-    "rubric": "- Xét |m|>1 vô nghiệm (1đ).\n- Xét |m|=1 một nghiệm (1đ).\n- Xét -1<m<1 hai nghiệm (1đ).\n- Giải thích riêng m=0 không đếm x=2π (1đ).",
+    "rubric": "- Xét \\(|m|>1\\) vô nghiệm (1đ).\n- Xét \\(|m|=1\\) một nghiệm (1đ).\n- Xét \\(-1<m<1\\) hai nghiệm (1đ).\n- Giải thích riêng \\(m=0\\) không đếm \\(x=2\\pi\\) (1đ).",
     "interaction": {
       "type": "SINGLE_CHOICE",
       "correct_option_ids": [
@@ -1337,7 +1337,7 @@
       },
       {
         "id": "D",
-        "text": "0 nếu \\(|m|>1\\); 1 nếu m=0; 2 nếu các m còn lại trong [-1;1]."
+        "text": "0 nếu \\(|m|>1\\); 1 nếu \\(m=0\\); 2 nếu các m còn lại trong \\([-1;1]\\)."
       }
     ],
     "exercise_type": "INTERACTIVE"
