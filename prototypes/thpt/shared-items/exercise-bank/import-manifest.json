@@ -67,7 +67,7 @@
     "completed_interactive": 2237,
     "completed_written": 325,
     "partial_topic": null,
-    "next": "08.3 IN PROGRESS: 211/677 (211 interactive, 0 Written), next g11-chvi; 08.1 and 08.2 remain COMPLETE. No CONTENT_READY.",
+    "next": "08.3 IN PROGRESS: 258/677 (258 interactive, 0 Written), next g12-chi; 08.1 and 08.2 remain COMPLETE. No CONTENT_READY.",
     "status": "CHECKLIST_08_XG5_BATCH_3_IN_PROGRESS",
     "completed_candidate_sgk_chapters": 24,
     "total_sgk_chapters": 24,
@@ -12819,17 +12819,388 @@
                   ],
                   "data_commit": "fb03be81dad988e31232996ca92e87ebc178df18",
                   "findings": "Read changed/unverified fields; retain exact CP fields except directly evidenced inherited notation defects in G11 ChI answer keys and solutions, which were corrected and reclassified direct. Equivalent fractions, trig operators, geometry and function notation; exact readback and protected record checks; no scoring or placement change."
+                },
+                {
+                  "shard": "items/g11-chvi.json",
+                  "blob": "0acb62678f14b02d58a2ee0a1c7482f4f8d30777",
+                  "baseline_commit": "4bfaff16b0b9d983842e125cf6562ffb45fd7de2",
+                  "baseline_blob": "b0ebc95dab7730b97dd043b7b6a1393573ad1f06",
+                  "evidence_cp": "CP101",
+                  "records": [
+                    [
+                      "THPT-G11-B18-KFT01",
+                      0,
+                      31
+                    ],
+                    [
+                      "THPT-G11-B19-KFT01",
+                      0,
+                      31
+                    ],
+                    [
+                      "THPT-G11-B20-KFT01",
+                      0,
+                      31
+                    ],
+                    [
+                      "THPT-G11-B21-KFT01",
+                      0,
+                      31
+                    ]
+                  ],
+                  "changed_fields": [
+                    [
+                      "THPT-G11-B18-KFT01",
+                      "worked_solution"
+                    ],
+                    [
+                      "THPT-G11-B20-KFT01",
+                      "stem"
+                    ],
+                    [
+                      "THPT-G11-B20-KFT01",
+                      "answer_key"
+                    ],
+                    [
+                      "THPT-G11-B20-KFT01",
+                      "worked_solution"
+                    ],
+                    [
+                      "THPT-G11-B21-KFT01",
+                      "stem"
+                    ],
+                    [
+                      "THPT-G11-B21-KFT01",
+                      "answer_key"
+                    ],
+                    [
+                      "THPT-G11-B21-KFT01",
+                      "worked_solution"
+                    ]
+                  ],
+                  "data_commit": "aba95dc90ea458b045630bf0d46b77d717bdd91a",
+                  "findings": "Read changed/unverified learner fields, inspect inherited when needed; equivalent fractions, coordinate, exponent, geometry and units. Exact readback and protected record checks."
+                },
+                {
+                  "shard": "items/g11-chvii.json",
+                  "blob": "e6814b22f64005d6a89d80ccfb391d62281aae4a",
+                  "baseline_commit": "cde055b8986609196da387fdcff2c2738897e72d",
+                  "baseline_blob": "32085fcde3427816a9fdb0a1807c342d7b5d1ae5",
+                  "evidence_cp": "CP102",
+                  "records": [
+                    [
+                      "THPT-G11-B22-KFT01",
+                      0,
+                      31
+                    ],
+                    [
+                      "THPT-G11-B26-KFT01",
+                      0,
+                      31
+                    ],
+                    [
+                      "THPT-G11-B27-L1-01",
+                      0,
+                      95
+                    ],
+                    [
+                      "THPT-G11-B24-KFT01",
+                      0,
+                      95
+                    ],
+                    [
+                      "THPT-G11-B25-KFT01",
+                      0,
+                      95
+                    ],
+                    [
+                      "THPT-G11-B27-KFT01",
+                      0,
+                      95
+                    ]
+                  ],
+                  "changed_fields": [
+                    [
+                      "THPT-G11-B22-KFT01",
+                      "answer_key"
+                    ],
+                    [
+                      "THPT-G11-B22-KFT01",
+                      "worked_solution"
+                    ],
+                    [
+                      "THPT-G11-B22-KFT01",
+                      "hints"
+                    ],
+                    [
+                      "THPT-G11-B22-KFT01",
+                      "options"
+                    ],
+                    [
+                      "THPT-G11-B26-KFT01",
+                      "stem"
+                    ]
+                  ],
+                  "data_commit": "54802a66ab4e39fa59610177d9426c0f71164ace",
+                  "findings": "Read changed/unverified learner fields, inspect inherited when needed; equivalent fractions, coordinate, exponent, geometry and units. Exact readback and protected record checks."
+                },
+                {
+                  "shard": "items/g11-chviii.json",
+                  "blob": "5dc47c430473d8e555c41327f59ad9b63e541a90",
+                  "baseline_commit": "cde055b8986609196da387fdcff2c2738897e72d",
+                  "baseline_blob": "b075c4d98ca1c01de6a515d60b19589857a59ce6",
+                  "evidence_cp": "CP102",
+                  "records": [
+                    [
+                      "THPT-G11-CHVIII-B28-C01",
+                      80,
+                      15
+                    ],
+                    [
+                      "THPT-G11-CHVIII-B28-C03",
+                      80,
+                      15
+                    ],
+                    [
+                      "THPT-G11-CHVIII-B28-C04",
+                      80,
+                      15
+                    ],
+                    [
+                      "THPT-G11-CHVIII-B28-C05",
+                      80,
+                      15
+                    ],
+                    [
+                      "THPT-G11-CHVIII-B28-C06",
+                      80,
+                      15
+                    ],
+                    [
+                      "THPT-G11-CHVIII-B28-C07",
+                      80,
+                      15
+                    ],
+                    [
+                      "THPT-G11-CHVIII-B28-P02",
+                      80,
+                      15
+                    ],
+                    [
+                      "THPT-G11-CHVIII-B28-P03",
+                      80,
+                      15
+                    ],
+                    [
+                      "THPT-G11-CHVIII-B28-P05",
+                      80,
+                      15
+                    ],
+                    [
+                      "THPT-G11-CHVIII-B28-P06",
+                      84,
+                      11
+                    ],
+                    [
+                      "THPT-G11-CHVIII-B29-C01",
+                      80,
+                      15
+                    ],
+                    [
+                      "THPT-G11-CHVIII-B29-C02",
+                      80,
+                      15
+                    ],
+                    [
+                      "THPT-G11-CHVIII-B29-C03",
+                      80,
+                      15
+                    ],
+                    [
+                      "THPT-G11-CHVIII-B29-C04",
+                      80,
+                      15
+                    ],
+                    [
+                      "THPT-G11-CHVIII-B29-C05",
+                      88,
+                      7
+                    ],
+                    [
+                      "THPT-G11-CHVIII-B29-C06",
+                      80,
+                      15
+                    ],
+                    [
+                      "THPT-G11-CHVIII-B29-P01",
+                      80,
+                      15
+                    ],
+                    [
+                      "THPT-G11-CHVIII-B29-P03",
+                      80,
+                      15
+                    ],
+                    [
+                      "THPT-G11-CHVIII-B29-P05",
+                      0,
+                      95
+                    ],
+                    [
+                      "THPT-G11-CHVIII-B29-P06",
+                      80,
+                      15
+                    ],
+                    [
+                      "THPT-G11-CHVIII-B30-C02",
+                      80,
+                      15
+                    ],
+                    [
+                      "THPT-G11-CHVIII-B30-C03",
+                      80,
+                      15
+                    ],
+                    [
+                      "THPT-G11-CHVIII-B30-C04",
+                      80,
+                      15
+                    ],
+                    [
+                      "THPT-G11-CHVIII-B30-C05",
+                      80,
+                      15
+                    ],
+                    [
+                      "THPT-G11-CHVIII-B30-C06",
+                      80,
+                      15
+                    ],
+                    [
+                      "THPT-G11-CHVIII-B30-P01",
+                      0,
+                      95
+                    ],
+                    [
+                      "THPT-G11-CHVIII-B30-P02",
+                      80,
+                      15
+                    ],
+                    [
+                      "THPT-G11-CHVIII-B30-P03",
+                      80,
+                      15
+                    ],
+                    [
+                      "THPT-G11-CHVIII-B30-P04",
+                      80,
+                      15
+                    ],
+                    [
+                      "THPT-G11-CHVIII-B30-P05",
+                      88,
+                      7
+                    ],
+                    [
+                      "THPT-G11-CHVIII-B30-P06",
+                      0,
+                      95
+                    ],
+                    [
+                      "THPT-G11-B28-KFT01",
+                      0,
+                      31
+                    ],
+                    [
+                      "THPT-G11-B29-KFT01",
+                      0,
+                      31
+                    ],
+                    [
+                      "THPT-G11-B30-KFT01",
+                      0,
+                      31
+                    ]
+                  ],
+                  "changed_fields": [
+                    [
+                      "THPT-G11-CHVIII-B29-C05",
+                      "answer_key"
+                    ],
+                    [
+                      "THPT-G11-CHVIII-B29-P05",
+                      "answer_key"
+                    ],
+                    [
+                      "THPT-G11-CHVIII-B29-P05",
+                      "options"
+                    ]
+                  ],
+                  "data_commit": "613aad339ac9d3006fc37614aa7b43b5d135dbfe",
+                  "findings": "Read changed/unverified learner fields, inspect inherited when needed; equivalent fractions, coordinate, exponent, geometry and units. Exact readback and protected record checks."
+                },
+                {
+                  "shard": "items/g11-chix.json",
+                  "blob": "c8f62b1511ab8511c979fb401ea26bae3ba070bf",
+                  "baseline_commit": "cde055b8986609196da387fdcff2c2738897e72d",
+                  "baseline_blob": "03c9c5b9345a6064033d1dc6c1312a5dacd773bc",
+                  "evidence_cp": "CP102",
+                  "records": [
+                    [
+                      "THPT-G11-B31-KFT01",
+                      0,
+                      31
+                    ],
+                    [
+                      "THPT-G11-B32-KFT01",
+                      0,
+                      31
+                    ],
+                    [
+                      "THPT-G11-B33-KFT01",
+                      0,
+                      31
+                    ]
+                  ],
+                  "changed_fields": [
+                    [
+                      "THPT-G11-B31-KFT01",
+                      "worked_solution"
+                    ],
+                    [
+                      "THPT-G11-B31-KFT01",
+                      "hints"
+                    ],
+                    [
+                      "THPT-G11-B31-KFT01",
+                      "options"
+                    ],
+                    [
+                      "THPT-G11-B33-KFT01",
+                      "answer_key"
+                    ],
+                    [
+                      "THPT-G11-B33-KFT01",
+                      "worked_solution"
+                    ],
+                    [
+                      "THPT-G11-B33-KFT01",
+                      "options"
+                    ]
+                  ],
+                  "data_commit": "3b56a1a93378b632d0f451f8514c679117a24482",
+                  "findings": "Read changed/unverified learner fields, inspect inherited when needed; equivalent fractions, coordinate, exponent, geometry and units. Exact readback and protected record checks."
                 }
               ],
-              "completed_interactive": 211,
+              "completed_interactive": 258,
               "completed_written": 0,
-              "remaining_interactive": 382,
+              "remaining_interactive": 335,
               "remaining_written": 84,
               "counts": {
-                "completed": 211,
+                "completed": 258,
                 "total": 677
               },
-              "next": "Continue SGK-only g11-chvi and subsequent shards; public selfcheck, supplements and canonical Written pending."
+              "next": "Continue SGK-only g12-chi and subsequent shards; public selfcheck, supplements and canonical Written pending."
             }
           }
         ],
