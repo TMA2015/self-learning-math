@@ -921,7 +921,7 @@
     "item_id": "THPT-G11-CHVIII-B29-C05",
     "content_version": "SGK-G11-CHVIII-BANK-CANDIDATE-20261127-THPT-G11-CHVIII-B29-C05",
     "stem": "Nếu \\(P(A)=0{,}3\\) mà \\(P(A\\cap B)=0{,}4\\), dữ liệu có thể đúng không? Chọn phương án đúng sau khi tự giải.",
-    "answer_key": "Không; \\(P(A\\cap B)\\le P(A)\\) nhưng 0,4 > 0,3.",
+    "answer_key": "Không; \\(P(A\\cap B)\\le P(A)\\) nhưng \\(0{,}4>0{,}3\\).",
     "worked_solution": "Mọi kết quả thuộc giao cũng thuộc A, tức \\(A\\cap B\\subset A\\). Do đó \\(P(A\\cap B)\\le P(A)=0{,}3\\). Giá trị 0,4 lớn hơn 0,3, nên dữ liệu mâu thuẫn.",
     "skill_ids": [
       "G11-B29-PROBABILITY_BOUNDS"
@@ -1245,7 +1245,7 @@
     "item_id": "THPT-G11-CHVIII-B29-P05",
     "content_version": "SGK-G11-CHVIII-BANK-CANDIDATE-20261127-THPT-G11-CHVIII-B29-P05",
     "stem": "Trong một lớp 10 bạn, có 8 bạn tham gia câu lạc bộ A và 5 bạn tham gia câu lạc bộ B. (a) Có thể chỉ có 2 bạn tham gia cả hai không? (b) Tìm số bạn ít nhất và nhiều nhất có thể tham gia cả hai; mô tả cách phân nhóm đạt mỗi giới hạn. (c) Nếu chọn đều một bạn trong lớp, xác suất bạn đó tham gia cả hai thuộc khoảng giới hạn nào? Chọn phương án đúng sau khi tự giải.",
-    "answer_key": "Không; k từ 3 đến 5. Bốn miền (chỉ A, chỉ B, cả hai, ngoài cả hai) lần lượt là (5;2;3;0) và (3;0;5;2) ở hai cực trị; xác suất từ \\(\\frac3{10}\\) đến \\(\\frac12\\).",
+    "answer_key": "Không; k từ 3 đến 5. Bốn miền (chỉ A, chỉ B, cả hai, ngoài cả hai) lần lượt là \\((5;2;3;0)\\) và \\((3;0;5;2)\\) ở hai cực trị; xác suất từ \\(\\frac3{10}\\) đến \\(\\frac12\\).",
     "worked_solution": "Gọi \\(k\\) là số bạn tham gia cả hai. Số bạn tham gia ít nhất một câu lạc bộ là \\(8+5-k=13-k\\). (a) Nếu \\(k=2\\), số này bằng 11, vượt sĩ số 10. (b) Từ \\(13-k\\le 10\\) suy ra \\(k\\ge 3\\); nhóm tham gia cả hai nằm trong nhóm B nên \\(k\\le 5\\). Với \\(k=3\\), số bạn chỉ A, chỉ B, cả hai, không nhóm nào lần lượt là 5, 2, 3, 0; với \\(k=5\\), các số đó là 3, 0, 5, 2. Mỗi cách chia đều có tổng 10 và đúng số lượng của A, B. Vậy hai giới hạn đều đạt được. (c) Chọn đều một bạn nên \\(P(A\\cap B)=\\frac{k}{10}\\). Từ \\(3\\le k\\le5\\), suy ra \\(\\frac{3}{10}\\le P(A\\cap B)\\le\\frac12\\). Trong lớp 10 bạn, xác suất giao chỉ có thể là \\(\\frac{3}{10},\\frac{4}{10},\\frac{5}{10}\\).",
     "skill_ids": [
       "G11-B29-PROBABILITY_BOUNDS"
@@ -1286,7 +1286,7 @@
       },
       {
         "id": "C",
-        "text": "Không; k từ 3 đến 5. Bốn miền (chỉ A, chỉ B, cả hai, ngoài cả hai) lần lượt là (5;2;3;0) và (3;0;5;2) ở hai cực trị; xác suất từ \\(\\frac3{10}\\) đến \\(\\frac12\\)."
+        "text": "Không; k từ 3 đến 5. Bốn miền (chỉ A, chỉ B, cả hai, ngoài cả hai) lần lượt là \\((5;2;3;0)\\) và \\((3;0;5;2)\\) ở hai cực trị; xác suất từ \\(\\frac3{10}\\) đến \\(\\frac12\\)."
       },
       {
         "id": "D",
