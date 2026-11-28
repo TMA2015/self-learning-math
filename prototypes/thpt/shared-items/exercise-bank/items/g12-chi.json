@@ -3215,8 +3215,8 @@
   {
     "item_id": "THPT-G12-B02-KFT01",
     "content_version": "SGK-G12-CHI-BANK-CANDIDATE-20261127-THPT-G12-B02-KFT01",
-    "stem": "Hàm có cực đại tại x=2 nhưng liên tục trên [0,5], giá trị ở x=5 cao hơn: GTLN ở đâu? Nêu lý do. Chọn phương án đúng sau khi tự giải.",
-    "answer_key": "Chưa đủ dữ kiện xác định nơi đạt GTLN; x=2 không thể đạt GTLN.",
+    "stem": "Hàm có cực đại tại \\(x=2\\) nhưng liên tục trên \\([0;5]\\), giá trị ở \\(x=5\\) cao hơn: GTLN ở đâu? Nêu lý do. Chọn phương án đúng sau khi tự giải.",
+    "answer_key": "Chưa đủ dữ kiện xác định nơi đạt GTLN; \\(x=2\\) không thể đạt GTLN.",
     "worked_solution": "Hàm liên tục trên \\([0;5]\\) nên có GTLN. Vì \\(f(5)>f(2)\\), điểm \\(x=2\\) không thể đạt GTLN. Tuy nhiên còn có thể có một điểm khác với giá trị lớn hơn \\(f(5)\\). Cần so sánh giá trị tại các điểm biên và mọi điểm có khả năng đạt GTLN.",
     "answer_representation": "SEPARATE_AUTHORING_DRAFT",
     "skill_ids": [
@@ -3257,15 +3257,15 @@
     "options": [
       {
         "id": "A",
-        "text": "Chắc chắn đạt GTLN tại x=2 vì đó là cực đại."
+        "text": "Chắc chắn đạt GTLN tại \\(x=2\\) vì đó là cực đại."
       },
       {
         "id": "B",
-        "text": "Chắc chắn đạt GTLN tại x=5 vì f(5)>f(2)."
+        "text": "Chắc chắn đạt GTLN tại \\(x=5\\) vì \\(f(5)>f(2)\\)."
       },
       {
         "id": "C",
-        "text": "Chưa đủ dữ kiện xác định nơi đạt GTLN; x=2 không thể đạt GTLN."
+        "text": "Chưa đủ dữ kiện xác định nơi đạt GTLN; \\(x=2\\) không thể đạt GTLN."
       },
       {
         "id": "D",
@@ -3277,7 +3277,7 @@
   {
     "item_id": "THPT-G12-B02-KFT03",
     "content_version": "SGK-G12-CHI-BANK-CANDIDATE-20261127-THPT-G12-B02-KFT03",
-    "stem": "Một khu vườn hình chữ nhật có chu vi 24 m, chiều rộng x m và chiều dài 12−x m. Khi tối ưu diện tích, vì sao phải đặt điều kiện 0<x<12 trước khi đạo hàm? Chọn phương án đúng sau khi tự giải.",
+    "stem": "Một khu vườn hình chữ nhật có chu vi 24 m, chiều rộng x m và chiều dài \\(12-x\\) m. Khi tối ưu diện tích, vì sao phải đặt điều kiện \\(0<x<12\\) trước khi đạo hàm? Chọn phương án đúng sau khi tự giải.",
     "answer_key": "Cả hai kích thước phải dương: \\(x>0,\\ 12-x>0\\), tức \\(0<x<12\\).",
     "worked_solution": "Hai kích thước là \\(x\\) và \\(12-x\\). Điều kiện hình chữ nhật không suy biến là \\(x>0,\\ 12-x>0\\), tức \\(0<x<12\\). Chỉ xét nghiệm đạo hàm trong miền này và giới hạn khi tiến đến biên; hai đầu mút tạo hình suy biến.",
     "answer_representation": "SEPARATE_AUTHORING_DRAFT",
@@ -3470,7 +3470,7 @@
     "item_id": "THPT-G12-B04-KFT01",
     "content_version": "SGK-G12-CHI-BANK-CANDIDATE-20261127-THPT-G12-B04-KFT01",
     "stem": "Xét \\(g(x)=\\frac{x+2}{x-1}\\) với \\(x\\ne1\\), có \\(g'(x)=-\\frac3{(x-1)^2}\\). Có thể vẽ một nét giảm liên tục qua \\(x=1\\) không? Vì sao? Chọn phương án đúng sau khi tự giải.",
-    "answer_key": "Không; hàm giảm trên từng khoảng xác định nhưng x=1 không thuộc miền xác định và là tiệm cận đứng.",
+    "answer_key": "Không; hàm giảm trên từng khoảng xác định nhưng \\(x=1\\) không thuộc miền xác định và là tiệm cận đứng.",
     "worked_solution": "Viết \\(g(x)=1+\\frac3{x-1}\\). Đạo hàm âm trên mỗi khoảng \\((-\\infty;1)\\), \\((1;+\\infty)\\), nên hai nhánh giảm riêng. Khi \\(x\\to1^-\\), \\(g(x)\\to-\\infty\\); khi \\(x\\to1^+\\), \\(g(x)\\to+\\infty\\). Vì \\(x=1\\) không thuộc miền xác định và là tiệm cận đứng, không được nối hai nhánh qua đó.",
     "answer_representation": "SEPARATE_AUTHORING_DRAFT",
     "skill_ids": [
@@ -3481,7 +3481,7 @@
     "problem_type_id": null,
     "difficulty": "UNDERSTAND",
     "hints": [
-      "Tách miền xác định thành hai khoảng và xét giới hạn tại x=1."
+      "Tách miền xác định thành hai khoảng và xét giới hạn tại \\(x=1\\)."
     ],
     "rubric": null,
     "interaction": {
@@ -3516,7 +3516,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Có; đạo hàm âm tại mọi điểm xác định nên vẽ một nét giảm qua x=1."
+        "text": "Có; đạo hàm âm tại mọi điểm xác định nên vẽ một nét giảm qua \\(x=1\\)."
       },
       {
         "id": "B",
@@ -3524,11 +3524,11 @@
       },
       {
         "id": "C",
-        "text": "Không; hàm giảm trên từng khoảng xác định nhưng x=1 không thuộc miền xác định và là tiệm cận đứng."
+        "text": "Không; hàm giảm trên từng khoảng xác định nhưng \\(x=1\\) không thuộc miền xác định và là tiệm cận đứng."
       },
       {
         "id": "D",
-        "text": "Có; chỉ cần nối hai nhánh tại điểm (1;0)."
+        "text": "Có; chỉ cần nối hai nhánh tại điểm \\((1;0)\\)."
       }
     ],
     "exercise_type": "INTERACTIVE"
@@ -3537,8 +3537,8 @@
     "item_id": "THPT-G12-B04-KFT02",
     "content_version": "SGK-G12-CHI-BANK-CANDIDATE-20261127-THPT-G12-B04-KFT02",
     "stem": "Nghiệm bội hai \\(x=0\\) của \\(y=x^3-3x^2\\) khiến đồ thị tiếp xúc hay cắt xuyên qua trục Ox? Chọn phương án đúng sau khi tự giải.",
-    "answer_key": "Tiếp xúc trục Ox tại (0;0), không đổi dấu qua điểm đó.",
-    "worked_solution": "Ta có \\(y=x^2(x-3)\\). Khi x đủ gần 0 nhưng khác 0, \\(x^2>0\\), \\(x-3<0\\), nên y âm ở cả hai phía. Vì \\(y(0)=0\\) và \\(y'(0)=0\\), đồ thị tiếp xúc trục Ox tại (0;0) mà không đổi dấu qua nghiệm này.",
+    "answer_key": "Tiếp xúc trục Ox tại \\((0;0)\\), không đổi dấu qua điểm đó.",
+    "worked_solution": "Ta có \\(y=x^2(x-3)\\). Khi x đủ gần 0 nhưng khác 0, \\(x^2>0\\), \\(x-3<0\\), nên y âm ở cả hai phía. Vì \\(y(0)=0\\) và \\(y'(0)=0\\), đồ thị tiếp xúc trục Ox tại \\((0;0)\\) mà không đổi dấu qua nghiệm này.",
     "answer_representation": "SEPARATE_AUTHORING_DRAFT",
     "skill_ids": [
       "G12-B04-INTERCEPTS_LIMITS"
@@ -3547,7 +3547,7 @@
     "problem_type_id": null,
     "difficulty": "UNDERSTAND",
     "hints": [
-      "Phân tích nhân tử x²(x−3) rồi xét dấu hai phía của 0."
+      "Phân tích nhân tử \\(x^2(x-3)\\) rồi xét dấu hai phía của 0."
     ],
     "rubric": null,
     "interaction": {
@@ -3581,19 +3581,19 @@
     "options": [
       {
         "id": "A",
-        "text": "Cắt xuyên qua Ox tại (0;0), đổi dấu."
+        "text": "Cắt xuyên qua Ox tại \\((0;0)\\), đổi dấu."
       },
       {
         "id": "B",
-        "text": "Không có giao điểm với Ox tại x=0."
+        "text": "Không có giao điểm với Ox tại \\(x=0\\)."
       },
       {
         "id": "C",
-        "text": "Tiếp xúc tại (3;0), không tiếp xúc tại (0;0)."
+        "text": "Tiếp xúc tại \\((3;0)\\), không tiếp xúc tại \\((0;0)\\)."
       },
       {
         "id": "D",
-        "text": "Tiếp xúc trục Ox tại (0;0), không đổi dấu qua điểm đó."
+        "text": "Tiếp xúc trục Ox tại \\((0;0)\\), không đổi dấu qua điểm đó."
       }
     ],
     "exercise_type": "INTERACTIVE"
@@ -3602,7 +3602,7 @@
     "item_id": "THPT-G12-B04-KFT03",
     "content_version": "SGK-G12-CHI-BANK-CANDIDATE-20261127-THPT-G12-B04-KFT03",
     "stem": "Cho \\(g(x)=2+\\frac{11}{x-3}\\). Xác định tâm đối xứng của đồ thị. Chọn phương án đúng sau khi tự giải.",
-    "answer_key": "I(3;2)",
+    "answer_key": "\\(I(3;2)\\)",
     "worked_solution": "Hai tiệm cận là \\(x=3,\\ y=2\\). Với \\(h\\ne0\\), \\(g(3+h)-2=\\frac{11}{h}\\) và \\(g(3-h)-2=-\\frac{11}{h}\\). Hai điểm tương ứng đối xứng qua \\(I(3;2)\\), nên đây là tâm đối xứng.",
     "answer_representation": "SEPARATE_AUTHORING_DRAFT",
     "skill_ids": [
@@ -3612,7 +3612,7 @@
     "problem_type_id": null,
     "difficulty": "UNDERSTAND",
     "hints": [
-      "Tìm giao điểm hai tiệm cận hoặc so các giá trị cách đều x=3."
+      "Tìm giao điểm hai tiệm cận hoặc so các giá trị cách đều \\(x=3\\)."
     ],
     "rubric": null,
     "interaction": {
@@ -3642,19 +3642,19 @@
     "options": [
       {
         "id": "A",
-        "text": "I(3;2)"
+        "text": "\\(I(3;2)\\)"
       },
       {
         "id": "B",
-        "text": "I(2;3)"
+        "text": "\\(I(2;3)\\)"
       },
       {
         "id": "C",
-        "text": "I(−3;2)"
+        "text": "\\(I(-3;2)\\)"
       },
       {
         "id": "D",
-        "text": "I(3;11)"
+        "text": "\\(I(3;11)\\)"
       }
     ],
     "exercise_type": "INTERACTIVE"
@@ -3715,7 +3715,7 @@
       },
       {
         "id": "D",
-        "text": "Đứng yên vì vị trí tại t=1 dương."
+        "text": "Đứng yên vì vị trí tại \\(t=1\\) dương."
       }
     ],
     "exercise_type": "INTERACTIVE"
@@ -3723,7 +3723,7 @@
   {
     "item_id": "THPT-G12-B05-KFT02",
     "content_version": "SGK-G12-CHI-BANK-CANDIDATE-20261127-THPT-G12-B05-KFT02",
-    "stem": "Chi phí C(q) có đơn vị triệu đồng, q sản phẩm. Đơn vị C'(q) là gì? Chọn phương án đúng sau khi tự giải.",
+    "stem": "Chi phí \\(C(q)\\) có đơn vị triệu đồng, q sản phẩm. Đơn vị \\(C'(q)\\) là gì? Chọn phương án đúng sau khi tự giải.",
     "answer_key": "Triệu đồng/sản phẩm.",
     "worked_solution": "\\(C'(q)\\) là tốc độ biến đổi chi phí theo sản lượng. Chi phí đo bằng triệu đồng và sản lượng đo bằng sản phẩm, nên đơn vị của đạo hàm là triệu đồng/sản phẩm.",
     "answer_representation": "SEPARATE_AUTHORING_DRAFT",
@@ -3850,9 +3850,9 @@
   {
     "item_id": "THPT-G12-B05-KFT04",
     "content_version": "SGK-G12-CHI-BANK-CANDIDATE-20261127-THPT-G12-B05-KFT04",
-    "stem": "Từ tấm bìa hình chữ nhật 30 cm × 20 cm, cắt ở mỗi góc một hình vuông cạnh x cm rồi gấp thành hộp không nắp. Vì sao x=12 cm không hợp lệ? Chọn phương án đúng sau khi tự giải.",
+    "stem": "Từ tấm bìa hình chữ nhật \\(30\\,\\mathrm{cm}\\times20\\,\\mathrm{cm}\\), cắt ở mỗi góc một hình vuông cạnh x cm rồi gấp thành hộp không nắp. Vì sao \\(x=12\\) cm không hợp lệ? Chọn phương án đúng sau khi tự giải.",
     "answer_key": "Không; \\(20-2\\cdot12=-4<0\\); miền hợp lệ là \\(0<x<10\\).",
-    "worked_solution": "Đáy hộp có hai kích thước \\(30-2x,\\ 20-2x\\), chiều cao x. Để hộp không suy biến, cả ba đều dương, nên \\(0<x<10\\). Với x=12, kích thước thứ hai bằng \\(-4\\) cm, không có ý nghĩa hình học.",
+    "worked_solution": "Đáy hộp có hai kích thước \\(30-2x,\\ 20-2x\\), chiều cao x. Để hộp không suy biến, cả ba đều dương, nên \\(0<x<10\\). Với \\(x=12\\), kích thước thứ hai bằng \\(-4\\) cm, không có ý nghĩa hình học.",
     "answer_representation": "SEPARATE_AUTHORING_DRAFT",
     "skill_ids": [
       "G12-B05-BOUNDARY_FEASIBILITY",
