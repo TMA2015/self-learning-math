@@ -211,6 +211,11 @@ async function execute(){
   const browser=await (engine==="webkit"?webkit:chromium).launch(engine==="webkit"?{headless:true}:{headless:true,args:["--no-sandbox"]});
   try{await g11Batch.browserQA(browser,base,engine,widths)}finally{await browser.close()}return;
  }
+ const g12Batch=require("./thpt-1132-g12-knowledge-delta.cjs");
+ if(g12Batch.matchesRoutes(lessons)){
+  const browser=await (engine==="webkit"?webkit:chromium).launch(engine==="webkit"?{headless:true}:{headless:true,args:["--no-sandbox"]});
+  try{await g12Batch.browserQA(browser,base,engine,widths)}finally{await browser.close()}return;
+ }
  const batch=require("./thpt-1132-g10-knowledge-delta.cjs");
  if(batch.matchesRoutes(lessons)){
   const browser=await (engine==="webkit"?webkit:chromium).launch(engine==="webkit"?{headless:true}:{headless:true,args:["--no-sandbox"]});
