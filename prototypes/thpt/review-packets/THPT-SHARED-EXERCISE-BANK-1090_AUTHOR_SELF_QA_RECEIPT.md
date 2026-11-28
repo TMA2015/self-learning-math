@@ -6,10 +6,10 @@ STANDARD_BLOB: dec6908a3488a5013849e9b768dac55911552bed
 Q18_VERIFICATION_MODE: AUTHOR_SELF_VERIFIED
 AUTHOR_SIGNED: ChatGPT — AUTHORING, 2026-11-28
 AUTHOR_SCOPE: public shared THPT exercise bank migration and affected content/placements only
-SOURCE_COMMIT: 873bd9c8225e976b5f72262b2ca21193e5dfc946
+SOURCE_COMMIT: 5c3fa9cf36a4450a24f96beb37248e2d219b4829
 ACADEMIC_SOURCE_PATH: prototypes/thpt/shared-items/exercise-bank/import-manifest.json
-ACADEMIC_SOURCE_BLOB: 0f48aa5a250e7bec93c2ae66cbd6f756ce6ee931
-BANK_DATA_COMMIT: db393c796c9a0ee83aca34ff720893f98cdad994
+ACADEMIC_SOURCE_BLOB: 8fd80076d21db58739c59021a0ff8a0479bb55f9
+BANK_DATA_COMMIT: 47cf562434d0174d508528ee8224750fd516dff2
 P0: 0
 P1: 0
 ACADEMIC_VERDICT: PASS_ON_LOCKED_SNAPSHOT
@@ -27,6 +27,8 @@ The signature is an author self-verification of the applicable public exercise-b
 - Item 09 direct math and PED: cb8af27682f350d92acd805ac52f7ca17deaa20c / c7219f3ad8aa7c8a1af646b96cab99d32fb2f2cb, key checklist09_targeted_math_and_ped_20261128. All 23 new SGK and 9 affected CĐ22 IDs inspected; unique choice key, proof and placement. New SGK proofs include cosine/area, radical equivalence, finite equiprobable sample space, limits and continuity, G11 B24 height 6 m and sin 3/5, B25 plane (SAB) perpendicular to base, B27 volumes 90,30,28, FTC, absolute gap/cross-section integrals, line and sphere. CĐ22 calculations include T01 rounding 9.7 and relative error 0.206%; T02 means 4,8 and median 4; T05 variances 2/3,6; T06 frequency 1,2,2 and 40%; T07 mean 17.5; T09 mode 16 under equal widths; T10 grouped range 30→50 with explicit empty group [40;50); T12 variance 50 and sd 5√2; T13 variances 100/3,200/3 with no superiority claim. T10/T13 corrected in place; 391/393 unchanged in affected shard; 13/13 CĐ22 and 206 checked SGK_FIRST_TRY references resolve. Earlier 231 broader Vận dụng evidence is preserved, not conflated with 206.
 - B06 source reconciliation: accepted G10-SGK-CHIII manifest (blob ae31884e93048281bdb1e481b2d7c8306247086f), source 6320aeaa89bd51c514b07461e01fad5e3aca833f, receipt 3fb823c4353d368ae5a9c14f03c7309933d47e6f. SGK B05 pp33–37 and B06 pp38–43 independently verified in original packet; historical pending note in v0.1 is superseded. B06 new recognition task self-verified against accepted cosine/area definitions. No fresh direct SGK PDF read claimed in this final pass.
 - Final whole-bank exact ID join at cb8af276 and data-only delta db393c796c9a0ee83aca34ff720893f98cdad994: 60 interactive shards (groups 243+589+508+482+415=2237), 325 Written references, 26 placement shards, union 2562 distinct source IDs and exactly equal placement-ID set (830+2252−520). Lossless prefix/number bitset unpack and exact set join, no duplicate source ID, unresolved reference or orphan. All item groups nonempty stem/key/solution/source and no auto-grade activation. Candidate public selfcheck rows checked after-whole-submit reveal/no pre-submit hints, no mastery=true and no Written in selfcheck by actual role/ID checks. Found one duplicate collection-item occurrence G10 B22 P01; retained order 3 with legacy alias, removed duplicate order 4, renumbered subsequent entries and verified affected D6 targets (placement blob ec7e909d387b133a85a9db34bcddcaeca6387244). Final 4309 placements, 2562 IDs unchanged. No other duplicate collection-order or collection-item pair found in scanned scope. No item body changed in this last delta.
+
+- X-G.5 closure: exact checkpoint 47cf562434d0174d508528ee8224750fd516dff2 / 389c57745f3fc66cd02b3ff1002fd4f5f9bbe785. Three disjoint scoped batches: 975 shared (815 interactive, 160 Written), 910 Topic-only (829 interactive, 81 Written), 677 SGK-only (593 interactive, 84 Written). Actual learner-facing changed/unverified fields reviewed, source bindings updated where necessary, unchanged evidence inherited. Exact union 2562, missing/extra/overlap 0; 4309 placements unchanged. 44 SGK-only Written canonical source binding deltas across 19 files verified by exact path/blob/heading; other reference fields unchanged. Display answer labels aligned to unchanged grading keys. All 325 Written references remain no-auto-grade. No private RD1, runtime or docs changes in X-G.5 delta. Prior source lock withdrawn; this receipt supersedes it only for affected authoring scope.
 
 ## QUALITY_Q01_Q18_EVIDENCE — applicable scope, one standard
 | Q | Source-locked author disposition |
@@ -48,6 +50,6 @@ The signature is an author self-verification of the applicable public exercise-b
 | Q15 | Exact 2562-ID/4309-placement set reconciliation; unique source ID, no orphan, B22 repeated placement removed, legacy alias retained. |
 | Q16 | Public client selfcheck only, no mastery, after-whole-submit/no pre-submit hint metadata; protected RD1 not imported, no code activation. |
 | Q17 | Both existing journeys remain independent, 22 Topic/24 SGK chapters/3 supplements, role-specific collections and matching practice paths; no third journey. |
-| Q18 | Scoped author self-verification, exact immutable source/index and evidence above, P0/P1=0 in applicable authoring scope; no new independent reviewer verdict. |
+| Q18 | Scoped author self-verification, exact immutable source/index and evidence above, including complete X-G.5 partition, P0/P1=0 in applicable authoring scope; no new independent reviewer verdict. |
 
 Not applicable for this delta: authoring a new theory chapter, new figures outside affected bank, independent private Readiness authoring. Their existing accepted records and protections are not changed or declared re-reviewed. Runtime/production projection, actual rendering, interaction/scoring/reveal, Golden/AP/R, CI and owner authorization remain separate RELEASE work. Signed: ChatGPT, AUTHORING, 28/11/2026.
