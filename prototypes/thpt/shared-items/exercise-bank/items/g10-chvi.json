@@ -38,7 +38,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Không, x=2 có hai đầu ra khác nhau."
+        "text": "Không, \\(x=2\\) có hai đầu ra khác nhau."
       },
       {
         "id": "B",
@@ -50,7 +50,7 @@
       },
       {
         "id": "D",
-        "text": "Không, vì x=1 chỉ xuất hiện một lần."
+        "text": "Không, vì \\(x=1\\) chỉ xuất hiện một lần."
       }
     ]
   },
@@ -112,9 +112,9 @@
   {
     "item_id": "THPT-G10-B15-P01",
     "content_version": "SGK-G10-CHVI-BANK-CANDIDATE-20261127-THPT-G10-B15-P01",
-    "stem": "Cho \\(f(x)=\\frac{x^2-9}{x-3}\\) và \\(g(x)=x+3\\), xét trên tập số thực. (a) Tìm tập xác định của từng hàm số. (b) Rút gọn biểu thức f(x) trên tập xác định của nó. (c) Hai hàm số có hoàn toàn giống nhau không? Hãy xét riêng \\(x=3\\). Chọn phương án đúng; tự giải thích trước khi đối chiếu.",
+    "stem": "Cho \\(f(x)=\\frac{x^2-9}{x-3}\\) và \\(g(x)=x+3\\), xét trên tập số thực. (a) Tìm tập xác định của từng hàm số. (b) Rút gọn biểu thức \\(f(x)\\) trên tập xác định của nó. (c) Hai hàm số có hoàn toàn giống nhau không? Hãy xét riêng \\(x=3\\). Chọn phương án đúng; tự giải thích trước khi đối chiếu.",
     "answer_key": "\\(D_f=\\mathbb R\\setminus\\{3\\}\\), \\(D_g=\\mathbb R\\). Với \\(x\\ne3\\), \\(f(x)=g(x)=x+3\\). Hai hàm không giống nhau trên toàn bộ tập số thực: f không xác định tại 3, còn \\(g(3)=6\\).",
-    "worked_solution": "Trước khi rút gọn, mẫu số của f phải khác 0, tức \\(x\\ne3\\); g là đa thức nên xác định với mọi số thực. Với \\(x\\ne3\\), phân tích tử số thành tích: \\(f(x)=\\frac{(x-3)(x+3)}{x-3}=x+3\\). Phép khử nhân tử \\(x-3\\) chỉ hợp lệ vì đã có điều kiện \\(x\\ne3\\). Tại \\(x=3\\), biểu thức ban đầu của f có mẫu bằng 0 nên không xác định, còn \\(g(3)=6\\). Vì vậy hai hàm trùng giá trị trên tập xác định của f nhưng không có cùng tập xác định. Không được thêm điểm x=3 vào tập xác định chỉ vì biểu thức sau rút gọn tính được tại đó.",
+    "worked_solution": "Trước khi rút gọn, mẫu số của f phải khác 0, tức \\(x\\ne3\\); g là đa thức nên xác định với mọi số thực. Với \\(x\\ne3\\), phân tích tử số thành tích: \\(f(x)=\\frac{(x-3)(x+3)}{x-3}=x+3\\). Phép khử nhân tử \\(x-3\\) chỉ hợp lệ vì đã có điều kiện \\(x\\ne3\\). Tại \\(x=3\\), biểu thức ban đầu của f có mẫu bằng 0 nên không xác định, còn \\(g(3)=6\\). Vì vậy hai hàm trùng giá trị trên tập xác định của f nhưng không có cùng tập xác định. Không được thêm điểm \\(x=3\\) vào tập xác định chỉ vì biểu thức sau rút gọn tính được tại đó.",
     "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
     "skill_ids": [
       "FUNCTION_DOMAIN"
@@ -123,7 +123,7 @@
     "difficulty": "UNDERSTAND",
     "hints": [
       "Tìm điều kiện của biểu thức ban đầu trước khi khử nhân tử.",
-      "So sánh tập xác định và giá trị tại x=3."
+      "So sánh tập xác định và giá trị tại \\(x=3\\)."
     ],
     "rubric": null,
     "interaction": {
@@ -149,26 +149,26 @@
     "options": [
       {
         "id": "A",
-        "text": "\\(D_f=D_g=\\mathbb R\\); f=g với mọi x."
+        "text": "\\(D_f=D_g=\\mathbb R\\); \\(f=g\\) với mọi x."
       },
       {
         "id": "B",
-        "text": "\\(D_f=D_g=\\mathbb R\\setminus\\{3\\}\\); f=g."
+        "text": "\\(D_f=D_g=\\mathbb R\\setminus\\{3\\}\\); \\(f=g\\)."
       },
       {
         "id": "C",
-        "text": "\\(D_f=\\mathbb R\\setminus\\{3\\},D_g=\\mathbb R\\); f=g khi \\(x\\ne3\\), g(3)=6 còn f không xác định."
+        "text": "\\(D_f=\\mathbb R\\setminus\\{3\\},D_g=\\mathbb R\\); \\(f=g\\) khi \\(x\\ne3\\), \\(g(3)=6\\) còn f không xác định."
       },
       {
         "id": "D",
-        "text": "\\(D_f=\\mathbb R\\setminus\\{3\\}\\); f=g trừ tại x=−3."
+        "text": "\\(D_f=\\mathbb R\\setminus\\{3\\}\\); \\(f=g\\) trừ tại \\(x=-3\\)."
       }
     ]
   },
   {
     "item_id": "THPT-G10-B15-P02",
     "content_version": "SGK-G10-CHVI-BANK-CANDIDATE-20261127-THPT-G10-B15-P02",
-    "stem": "Một dịch vụ giao hàng thu 18 nghìn đồng cho quãng đường \\(0\\le x\\le3\\) km, và \\(18+5(x-3)\\) nghìn đồng nếu \\(x>3\\). Gọi C(x) là phí giao hàng (nghìn đồng). Tính \\(C(3),C(5)\\), nêu tập xác định của C và giải thích vì sao không dùng \\(5x\\) cho nhánh thứ hai. Chọn phương án đúng; tự giải thích trước khi đối chiếu.",
+    "stem": "Một dịch vụ giao hàng thu 18 nghìn đồng cho quãng đường \\(0\\le x\\le3\\) km, và \\(18+5(x-3)\\) nghìn đồng nếu \\(x>3\\). Gọi \\(C(x)\\) là phí giao hàng (nghìn đồng). Tính \\(C(3),C(5)\\), nêu tập xác định của C và giải thích vì sao không dùng \\(5x\\) cho nhánh thứ hai. Chọn phương án đúng; tự giải thích trước khi đối chiếu.",
     "answer_key": "\\(D=[0;+\\infty)\\); \\(C(3)=18,\\ C(5)=28\\) (nghìn đồng). Phí thêm chỉ tính phần vượt 3 km.",
     "worked_solution": "Quãng đường không âm nên \\(D=[0;+\\infty)\\). Tại \\(x=3\\), dùng nhánh đầu: \\(C(3)=18\\). Tại \\(x=5>3\\), \\(C(5)=18+5(5-3)=28\\). Phí nền là 18 nghìn đồng cho quãng đường không quá 3 km; chỉ số km vượt 3 mới tính thêm 5 nghìn đồng mỗi km. Công thức \\(5x\\) sẽ cho 25 nghìn đồng tại 5 km, sai mô hình.",
     "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
@@ -208,7 +208,7 @@
       },
       {
         "id": "B",
-        "text": "\\(D=(3;+\\infty),C(5)=28\\); C(3) không xác định."
+        "text": "\\(D=(3;+\\infty),C(5)=28\\); \\(C(3)\\) không xác định."
       },
       {
         "id": "C",
@@ -223,7 +223,7 @@
   {
     "item_id": "THPT-G10-B15-P03",
     "content_version": "SGK-G10-CHVI-BANK-CANDIDATE-20261127-THPT-G10-B15-P03",
-    "stem": "Hàm số \\(f(x)=|x+2|\\) đồng biến, nghịch biến trên những khoảng nào? Chọn phương án đúng; tự giải thích trước khi đối chiếu.",
+    "stem": "Hàm số \\(f(x)=\\lvert x+2\\rvert\\) đồng biến, nghịch biến trên những khoảng nào? Chọn phương án đúng; tự giải thích trước khi đối chiếu.",
     "answer_key": "Nghịch biến trên \\((-\\infty;-2)\\), đồng biến trên \\((-2;+\\infty)\\).",
     "worked_solution": "Khi \\(x\\le-2\\), \\(f(x)=-(x+2)=-x-2\\), hàm giảm vì hệ số của x âm. Khi \\(x\\ge-2\\), \\(f(x)=x+2\\), hàm tăng vì hệ số của x dương. Vậy hàm nghịch biến trên \\((-\\infty;-2)\\), đồng biến trên \\((-2;+\\infty)\\). Tại \\(x=-2\\), \\(f(-2)=0\\) là giá trị nhỏ nhất, nơi hai nhánh gặp nhau.",
     "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
@@ -373,7 +373,7 @@
       },
       {
         "id": "B",
-        "text": "\\(f(x)\\ge0\\), bằng 0 tại x=2."
+        "text": "\\(f(x)\\ge0\\), bằng 0 tại \\(x=2\\)."
       },
       {
         "id": "C",
@@ -381,7 +381,7 @@
       },
       {
         "id": "D",
-        "text": "\\(f(x)>0\\) chỉ khi x>2."
+        "text": "\\(f(x)>0\\) chỉ khi \\(x>2\\)."
       }
     ]
   },
@@ -1078,19 +1078,19 @@
     "options": [
       {
         "id": "A",
-        "text": "\\(m=2\\); khi m=2 là hàm bậc hai."
+        "text": "\\(m=2\\); khi \\(m=2\\) là hàm bậc hai."
       },
       {
         "id": "B",
-        "text": "\\(m\\ne2\\); khi m=2 là hàm bậc nhất."
+        "text": "\\(m\\ne2\\); khi \\(m=2\\) là hàm bậc nhất."
       },
       {
         "id": "C",
-        "text": "Mọi m; khi m=2 vẫn là hàm bậc hai."
+        "text": "Mọi m; khi \\(m=2\\) vẫn là hàm bậc hai."
       },
       {
         "id": "D",
-        "text": "\\(m\\ne2\\); khi m=2 là hàm hằng."
+        "text": "\\(m\\ne2\\); khi \\(m=2\\) là hàm hằng."
       }
     ]
   },
@@ -1132,7 +1132,7 @@
     "options": [
       {
         "id": "A",
-        "text": "\\(g(2)=g(4)=-3\\), đối xứng qua x=0."
+        "text": "\\(g(2)=g(4)=-3\\), đối xứng qua \\(x=0\\)."
       },
       {
         "id": "B",
@@ -1140,11 +1140,11 @@
       },
       {
         "id": "C",
-        "text": "\\(g(2)=g(4)=-3\\), đối xứng qua x=3."
+        "text": "\\(g(2)=g(4)=-3\\), đối xứng qua \\(x=3\\)."
       },
       {
         "id": "D",
-        "text": "\\(g(2)=g(4)=3\\), đối xứng qua x=3."
+        "text": "\\(g(2)=g(4)=3\\), đối xứng qua \\(x=3\\)."
       }
     ]
   },
@@ -1186,19 +1186,19 @@
     "options": [
       {
         "id": "A",
-        "text": "GTLN −3 tại x=4; \\(T=(-\\infty;-3]\\); tăng trước 4, giảm sau 4."
+        "text": "GTLN −3 tại \\(x=4\\); \\(T=(-\\infty;-3]\\); tăng trước 4, giảm sau 4."
       },
       {
         "id": "B",
-        "text": "GTNN −3 tại x=−4; \\(T=[-3;+\\infty)\\); giảm trước −4, tăng sau −4."
+        "text": "GTNN −3 tại \\(x=-4\\); \\(T=[-3;+\\infty)\\); giảm trước −4, tăng sau −4."
       },
       {
         "id": "C",
-        "text": "GTNN 0 tại x=4; \\(T=[0;+\\infty)\\)."
+        "text": "GTNN 0 tại \\(x=4\\); \\(T=[0;+\\infty)\\)."
       },
       {
         "id": "D",
-        "text": "GTNN −3 tại x=4; \\(T=[-3;+\\infty)\\); giảm trước 4, tăng sau 4."
+        "text": "GTNN −3 tại \\(x=4\\); \\(T=[-3;+\\infty)\\); giảm trước 4, tăng sau 4."
       }
     ]
   },
@@ -1240,19 +1240,19 @@
     "options": [
       {
         "id": "A",
-        "text": "18 m tại 3 s; h(0)=h(6)=0."
+        "text": "18 m tại 3 s; \\(h(0)=h(6)=0\\)."
       },
       {
         "id": "B",
-        "text": "18 m tại 6 s; h(0)=0."
+        "text": "18 m tại 6 s; \\(h(0)=0\\)."
       },
       {
         "id": "C",
-        "text": "0 m tại 3 s; h(0)=h(6)=18."
+        "text": "0 m tại 3 s; \\(h(0)=h(6)=18\\)."
       },
       {
         "id": "D",
-        "text": "36 m tại 3 s; h(0)=h(6)=0."
+        "text": "36 m tại 3 s; \\(h(0)=h(6)=0\\)."
       }
     ]
   },
@@ -1294,19 +1294,19 @@
     "options": [
       {
         "id": "A",
-        "text": "\\(y=(x-3)^2-4\\); I(3;-4), trục x=3, mở lên."
+        "text": "\\(y=(x-3)^2-4\\); \\(I(3;-4)\\), trục \\(x=3\\), mở lên."
       },
       {
         "id": "B",
-        "text": "\\(y=(x+3)^2-4\\); I(-3;-4), trục x=−3, mở lên."
+        "text": "\\(y=(x+3)^2-4\\); \\(I(-3;-4)\\), trục \\(x=-3\\), mở lên."
       },
       {
         "id": "C",
-        "text": "\\(y=(x+3)^2+5\\); I(-3;5), trục x=−3, mở lên."
+        "text": "\\(y=(x+3)^2+5\\); \\(I(-3;5)\\), trục \\(x=-3\\), mở lên."
       },
       {
         "id": "D",
-        "text": "\\(y=(x+3)^2-4\\); I(-3;-4), mở xuống."
+        "text": "\\(y=(x+3)^2-4\\); \\(I(-3;-4)\\), mở xuống."
       }
     ]
   },
@@ -1452,19 +1452,19 @@
     "options": [
       {
         "id": "A",
-        "text": "I(2;3), trục x=2, GTLN 3; nghiệm 1 và 3."
+        "text": "\\(I(2;3)\\), trục \\(x=2\\), GTLN 3; nghiệm 1 và 3."
       },
       {
         "id": "B",
-        "text": "I(-2;3), trục x=−2, GTLN 3; nghiệm −1 và −3."
+        "text": "\\(I(-2;3)\\), trục \\(x=-2\\), GTLN 3; nghiệm −1 và −3."
       },
       {
         "id": "C",
-        "text": "I(2;-3), trục x=2, GTNN −3; nghiệm 1 và 3."
+        "text": "\\(I(2;-3)\\), trục \\(x=2\\), GTNN −3; nghiệm 1 và 3."
       },
       {
         "id": "D",
-        "text": "I(2;3), trục x=2, GTLN 3; chỉ nghiệm 2."
+        "text": "\\(I(2;3)\\), trục \\(x=2\\), GTLN 3; chỉ nghiệm 2."
       }
     ]
   },
@@ -1506,19 +1506,19 @@
     "options": [
       {
         "id": "A",
-        "text": "I(1;-9), trục x=1; Ox: (-4;0),(2;0), Oy: (0;-8); cặp (-3;-5),(1;-5)."
+        "text": "\\(I(1;-9)\\), trục \\(x=1\\); Ox: \\((-4;0)\\),\\((2;0)\\), Oy: \\((0;-8)\\); cặp \\((-3;-5)\\),\\((1;-5)\\)."
       },
       {
         "id": "B",
-        "text": "I(-1;-9), trục x=−1; Ox: (-4;0),(2;0), Oy: (0;-8); cặp (-3;-5),(1;-5)."
+        "text": "\\(I(-1;-9)\\), trục \\(x=-1\\); Ox: \\((-4;0)\\),\\((2;0)\\), Oy: \\((0;-8)\\); cặp \\((-3;-5)\\),\\((1;-5)\\)."
       },
       {
         "id": "C",
-        "text": "I(-1;-9), trục x=−1; Ox: (-2;0),(4;0), Oy: (0;-8); cặp (-3;-5),(1;-5)."
+        "text": "\\(I(-1;-9)\\), trục \\(x=-1\\); Ox: \\((-2;0)\\),\\((4;0)\\), Oy: \\((0;-8)\\); cặp \\((-3;-5)\\),\\((1;-5)\\)."
       },
       {
         "id": "D",
-        "text": "I(-1;-9), trục x=−1; Ox: (-4;0),(2;0), Oy: (0;-8); cặp (-3;5),(1;5)."
+        "text": "\\(I(-1;-9)\\), trục \\(x=-1\\); Ox: \\((-4;0)\\),\\((2;0)\\), Oy: \\((0;-8)\\); cặp \\((-3;5)\\),\\((1;5)\\)."
       }
     ]
   },
@@ -1560,19 +1560,19 @@
     "options": [
       {
         "id": "A",
-        "text": "GTLN 7 tại x=2, GTNN −2 tại x=5; \\(T=[-2;7]\\)."
+        "text": "GTLN 7 tại \\(x=2\\), GTNN −2 tại \\(x=5\\); \\(T=[-2;7]\\)."
       },
       {
         "id": "B",
-        "text": "GTLN −2 tại x=5, GTNN 6 tại x=3."
+        "text": "GTLN −2 tại \\(x=5\\), GTNN 6 tại \\(x=3\\)."
       },
       {
         "id": "C",
-        "text": "GTLN 6 tại x=3, GTNN −2 tại x=5; \\(T=[-2;6]\\)."
+        "text": "GTLN 6 tại \\(x=3\\), GTNN −2 tại \\(x=5\\); \\(T=[-2;6]\\)."
       },
       {
         "id": "D",
-        "text": "GTLN 6 tại x=3, GTNN −2 tại x=5; \\(T=(-\\infty;6]\\)."
+        "text": "GTLN 6 tại \\(x=3\\), GTNN −2 tại \\(x=5\\); \\(T=(-\\infty;6]\\)."
       }
     ]
   },
@@ -1622,11 +1622,11 @@
       },
       {
         "id": "C",
-        "text": "\\(0<x<18\\); diện tích \\(162\\,\\mathrm m^2\\), kích thước 18 m và 9 m với x=18."
+        "text": "\\(0<x<18\\); diện tích \\(162\\,\\mathrm m^2\\), kích thước 18 m và 9 m với \\(x=18\\)."
       },
       {
         "id": "D",
-        "text": "\\(0<x<18\\); diện tích \\(162\\,\\mathrm{m}^2\\), đạt tại chiều rộng x=9 m, chiều dài 18 m."
+        "text": "\\(0<x<18\\); diện tích \\(162\\,\\mathrm{m}^2\\), đạt tại chiều rộng \\(x=9\\) m, chiều dài 18 m."
       }
     ]
   },
@@ -1672,7 +1672,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Chỉ A là hàm số, \\(D=\\{1,3\\}\\); B có hai đầu ra khác nhau tại x=3."
+        "text": "Chỉ A là hàm số, \\(D=\\{1,3\\}\\); B có hai đầu ra khác nhau tại \\(x=3\\)."
       },
       {
         "id": "B",
@@ -1684,7 +1684,7 @@
       },
       {
         "id": "D",
-        "text": "Cả hai không là hàm số vì x=3 lặp lại."
+        "text": "Cả hai không là hàm số vì \\(x=3\\) lặp lại."
       }
     ]
   },
@@ -1693,7 +1693,7 @@
     "content_version": "SGK-G10-CHVI-BANK-CANDIDATE-20261127-THPT-G10-CHVI-TRY02",
     "stem": "Với \\(f(x)=\\sqrt{x-2}\\), hãy tìm tập xác định \\(D\\) và tập giá trị \\(T\\). Chọn phương án đúng; tự giải thích trước khi đối chiếu.",
     "answer_key": "D=[2;+∞); T=[0;+∞).",
-    "worked_solution": "Đáp án: \\(D=[2;+\\infty)\\), còn \\(T=[0;+\\infty)\\).\n\nVì sao: \\(x-2\\ge0\\Rightarrow x\\ge2\\). Căn luôn không âm, bằng 0 khi x=2; với mọi y≥0, lấy x=y²+2 được f(x)=y.",
+    "worked_solution": "Đáp án: \\(D=[2;+\\infty)\\), còn \\(T=[0;+\\infty)\\).\n\nVì sao: \\(x-2\\ge0\\Rightarrow x\\ge2\\). Căn luôn không âm, bằng 0 khi \\(x=2\\); với mọi \\(y\\ge 0\\), lấy \\(x=y^2+2\\) được \\(f(x)=y\\).",
     "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
     "skill_ids": [
       "FUNCTION_DOMAIN"
@@ -1789,19 +1789,19 @@
     "options": [
       {
         "id": "A",
-        "text": "Cả A và B thuộc vì f(−2)=f(2)."
+        "text": "Cả A và B thuộc vì \\(f(-2)=f(2)\\)."
       },
       {
         "id": "B",
-        "text": "Chỉ B thuộc vì f(2)=5."
+        "text": "Chỉ B thuộc vì \\(f(2)=5\\)."
       },
       {
         "id": "C",
-        "text": "Chỉ A thuộc vì f(−2)=3, f(2)=3 khác 5."
+        "text": "Chỉ A thuộc vì \\(f(-2)=3\\), \\(f(2)=3\\) khác 5."
       },
       {
         "id": "D",
-        "text": "Không điểm nào thuộc vì f(−2)=−5."
+        "text": "Không điểm nào thuộc vì \\(f(-2)=-5\\)."
       }
     ]
   },
@@ -1810,7 +1810,7 @@
     "content_version": "SGK-G10-CHVI-BANK-CANDIDATE-20261127-THPT-G10-CHVI-TRY05",
     "stem": "Một dịch vụ tính phí \\(C(x)=12\\) (nghìn đồng) nếu \\(0\\le x\\le3\\), và \\(C(x)=12+4(x-3)\\) nếu \\(x>3\\), với x là quãng đường tính bằng km. Tính \\(C(3)\\) và \\(C(5)\\) (nghìn đồng). Chọn phương án đúng; tự giải thích trước khi đối chiếu.",
     "answer_key": "C(3)=12; C(5)=20 nghìn đồng.",
-    "worked_solution": "Đáp án: \\(C(3)=12\\); \\(C(5)=12+4(5-3)=20\\) (nghìn đồng).\n\nVì sao: x=3 dùng nhánh thứ nhất vì có dấu bằng. x=5 dùng nhánh thứ hai, quãng đường vượt 3 km là 2 km.",
+    "worked_solution": "Đáp án: \\(C(3)=12\\); \\(C(5)=12+4(5-3)=20\\) (nghìn đồng).\n\nVì sao: \\(x=3\\) dùng nhánh thứ nhất vì có dấu bằng. \\(x=5\\) dùng nhánh thứ hai, quãng đường vượt 3 km là 2 km.",
     "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
     "skill_ids": [
       "FUNCTION_PIECEWISE"
@@ -1879,7 +1879,7 @@
     "problem_type_id": null,
     "difficulty": "UNDERSTAND",
     "hints": [
-      "Tính hiệu f(x2)−f(x1) và xét dấu."
+      "Tính hiệu \\(f(x_2)-f(x_1)\\) và xét dấu."
     ],
     "rubric": null,
     "interaction": {
@@ -1926,7 +1926,7 @@
     "content_version": "SGK-G10-CHVI-BANK-CANDIDATE-20261127-THPT-G10-CHVI-TRY06",
     "stem": "Trong \\(f(x)=0x^2+2x+1\\) và \\(g(x)=-x^2+2x+1\\), hàm nào là hàm số bậc hai? Chọn phương án đúng; tự giải thích trước khi đối chiếu.",
     "answer_key": "Chỉ g(x) là hàm bậc hai; f(x)=2x+1 là bậc nhất.",
-    "worked_solution": "Đáp án: Chỉ \\(g(x)\\) là bậc hai (a=−1); \\(f(x)=2x+1\\) là bậc nhất.\n\nVì sao: Hệ số x² của f bằng 0 nên hạng tử bậc hai biến mất; của g bằng −1 khác 0.",
+    "worked_solution": "Đáp án: Chỉ \\(g(x)\\) là bậc hai (\\(a=-1\\)); \\(f(x)=2x+1\\) là bậc nhất.\n\nVì sao: Hệ số \\(x^2\\) của f bằng 0 nên hạng tử bậc hai biến mất; của g bằng −1 khác 0.",
     "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
     "skill_ids": [
       "B16_OUT_01"
@@ -1963,7 +1963,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Cả f và g vì đều có hạng tử x²."
+        "text": "Cả f và g vì đều có hạng tử \\(x^2\\)."
       },
       {
         "id": "B",
@@ -1971,7 +1971,7 @@
       },
       {
         "id": "C",
-        "text": "Chỉ f vì hệ số của x² bằng 0."
+        "text": "Chỉ f vì hệ số của \\(x^2\\) bằng 0."
       },
       {
         "id": "D",
@@ -1984,7 +1984,7 @@
     "content_version": "SGK-G10-CHVI-BANK-CANDIDATE-20261127-THPT-G10-CHVI-TRY07",
     "stem": "Cho \\(f(x)=(x-2)^2-3\\). Đỉnh I, trục đối xứng và hướng mở của parabol là gì? Chọn phương án đúng; tự giải thích trước khi đối chiếu.",
     "answer_key": "I(2;−3); trục x=2; mở lên.",
-    "worked_solution": "Đáp án: Đỉnh \\(I(2;-3)\\), trục \\(x=2\\), parabol mở lên.\n\nVì sao: Vì hệ số của bình phương là 1>0 và \\((x-2)^2\\ge0\\), giá trị nhỏ nhất −3 nhận tại x=2.",
+    "worked_solution": "Đáp án: Đỉnh \\(I(2;-3)\\), trục \\(x=2\\), parabol mở lên.\n\nVì sao: Vì hệ số của bình phương là 1>0 và \\((x-2)^2\\ge0\\), giá trị nhỏ nhất −3 nhận tại \\(x=2\\).",
     "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
     "skill_ids": [
       "B16_OUT_02"
@@ -2021,19 +2021,19 @@
     "options": [
       {
         "id": "A",
-        "text": "I(-2;-3), trục x=−2, mở lên."
+        "text": "\\(I(-2;-3)\\), trục \\(x=-2\\), mở lên."
       },
       {
         "id": "B",
-        "text": "I(2;3), trục x=2, mở xuống."
+        "text": "\\(I(2;3)\\), trục \\(x=2\\), mở xuống."
       },
       {
         "id": "C",
-        "text": "I(2;-3), trục x=2, mở lên."
+        "text": "\\(I(2;-3)\\), trục \\(x=2\\), mở lên."
       },
       {
         "id": "D",
-        "text": "I(2;-3), trục x=−3, mở lên."
+        "text": "\\(I(2;-3)\\), trục \\(x=-3\\), mở lên."
       }
     ]
   },
@@ -2079,19 +2079,19 @@
     "options": [
       {
         "id": "A",
-        "text": "GTNN 8 tại x=−1; \\(T=[8;+\\infty)\\); giảm trước −1, tăng sau −1."
+        "text": "GTNN 8 tại \\(x=-1\\); \\(T=[8;+\\infty)\\); giảm trước −1, tăng sau −1."
       },
       {
         "id": "B",
-        "text": "GTLN 8 tại x=1; \\(T=(-\\infty;8]\\); tăng trước 1, giảm sau 1."
+        "text": "GTLN 8 tại \\(x=1\\); \\(T=(-\\infty;8]\\); tăng trước 1, giảm sau 1."
       },
       {
         "id": "C",
-        "text": "GTLN 8 tại x=−1; \\(T=[0;8]\\)."
+        "text": "GTLN 8 tại \\(x=-1\\); \\(T=[0;8]\\)."
       },
       {
         "id": "D",
-        "text": "GTLN 8 tại x=−1; \\(T=(-\\infty;8]\\); tăng trước −1, giảm sau −1."
+        "text": "GTLN 8 tại \\(x=-1\\); \\(T=(-\\infty;8]\\); tăng trước −1, giảm sau −1."
       }
     ]
   },
@@ -2100,7 +2100,7 @@
     "content_version": "SGK-G10-CHVI-BANK-CANDIDATE-20261127-THPT-G10-CHVI-TRY08",
     "stem": "Cho \\(f(x)=(x-1)^2-4\\). Hãy nêu đỉnh, trục đối xứng, hướng mở và các giao điểm với hai trục tọa độ rồi tự phác đồ thị. Chọn phương án đúng; tự giải thích trước khi đối chiếu.",
     "answer_key": "I(1;−4); trục x=1; mở lên; giao Ox (−1;0),(3;0); giao Oy (0;−3).",
-    "worked_solution": "Đáp án: Đỉnh \\(I(1;-4)\\), trục \\(x=1\\); giao Ox tại \\((-1;0)\\) và \\((3;0)\\); giao Oy \\((0;-3)\\). Mở lên.\n\nVì sao: Cho y=0: \\((x-1)^2=4\\Rightarrow x=1\\pm2=-1,3\\). Thay x=0 được y=1−4=−3. Hai giao Ox đối xứng quanh x=1.",
+    "worked_solution": "Đáp án: Đỉnh \\(I(1;-4)\\), trục \\(x=1\\); giao Ox tại \\((-1;0)\\) và \\((3;0)\\); giao Oy \\((0;-3)\\). Mở lên.\n\nVì sao: Cho \\(y=0\\): \\((x-1)^2=4\\Rightarrow x=1\\pm2=-1,3\\). Thay \\(x=0\\) được \\(y=1-4=-3\\). Hai giao Ox đối xứng quanh \\(x=1\\).",
     "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
     "skill_ids": [
       "B16_OUT_03"
@@ -2111,7 +2111,7 @@
     "problem_type_id": null,
     "difficulty": "UNDERSTAND",
     "hints": [
-      "Đọc đỉnh, cho y=0 và x=0; tự phác đường cong."
+      "Đọc đỉnh, cho \\(y=0\\) và \\(x=0\\); tự phác đường cong."
     ],
     "rubric": null,
     "interaction": {
@@ -2137,19 +2137,19 @@
     "options": [
       {
         "id": "A",
-        "text": "I(1;-4), trục x=1, mở lên; Ox: (-1;0),(3;0); Oy: (0;-3)."
+        "text": "\\(I(1;-4)\\), trục \\(x=1\\), mở lên; Ox: \\((-1;0)\\),\\((3;0)\\); Oy: \\((0;-3)\\)."
       },
       {
         "id": "B",
-        "text": "I(-1;-4), trục x=−1, mở lên; Ox: (-1;0),(3;0); Oy: (0;-3)."
+        "text": "\\(I(-1;-4)\\), trục \\(x=-1\\), mở lên; Ox: \\((-1;0)\\),\\((3;0)\\); Oy: \\((0;-3)\\)."
       },
       {
         "id": "C",
-        "text": "I(1;-4), trục x=1, mở xuống; Ox: (-1;0),(3;0); Oy: (0;-3)."
+        "text": "\\(I(1;-4)\\), trục \\(x=1\\), mở xuống; Ox: \\((-1;0)\\),\\((3;0)\\); Oy: \\((0;-3)\\)."
       },
       {
         "id": "D",
-        "text": "I(1;-4), trục x=1, mở lên; Ox: (1;0),(3;0); Oy: (0;-4)."
+        "text": "\\(I(1;-4)\\), trục \\(x=1\\), mở lên; Ox: \\((1;0)\\),\\((3;0)\\); Oy: \\((0;-4)\\)."
       }
     ]
   },
@@ -2158,7 +2158,7 @@
     "content_version": "SGK-G10-CHVI-BANK-CANDIDATE-20261127-THPT-G10-CHVI-TRY10",
     "stem": "Một mô hình độ cao giả định \\(h(t)=-5(t-2)^2+20\\) (m) trong khoảng \\(0\\le t\\le4\\) (giây). Độ cao lớn nhất và thời điểm đạt được là bao nhiêu? Kiểm tra \\(h(0)\\) và \\(h(4)\\). Chọn phương án đúng; tự giải thích trước khi đối chiếu.",
     "answer_key": "GTLN 20 m tại t=2 s; h(0)=h(4)=0 m.",
-    "worked_solution": "Đáp án: \\(h(t)=-5(t-2)^2+20\\), đạt lớn nhất \\(20\\,\\mathrm{m}\\) tại \\(t=2\\,\\mathrm{s}\\).\n\nVì sao: Vì \\(-(t-2)^2\\le0\\) và 2∈[0;4]. Hai đầu t=0,4 có h=0; đây là mô hình giả định với thời gian không âm.",
+    "worked_solution": "Đáp án: \\(h(t)=-5(t-2)^2+20\\), đạt lớn nhất \\(20\\,\\mathrm{m}\\) tại \\(t=2\\,\\mathrm{s}\\).\n\nVì sao: Vì \\(-(t-2)^2\\le0\\) và \\(2\\in [0;4]\\). Hai đầu \\(t=0,4\\) có \\(h=0\\); đây là mô hình giả định với thời gian không âm.",
     "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
     "skill_ids": [
       "B16_OUT_05"
@@ -2195,28 +2195,28 @@
     "options": [
       {
         "id": "A",
-        "text": "20 m tại 4 s; h(0)=0."
+        "text": "20 m tại 4 s; \\(h(0)=0\\)."
       },
       {
         "id": "B",
-        "text": "20 m tại 2 s; h(0)=h(4)=0."
+        "text": "20 m tại 2 s; \\(h(0)=h(4)=0\\)."
       },
       {
         "id": "C",
-        "text": "0 m tại 2 s; h(0)=h(4)=20."
+        "text": "0 m tại 2 s; \\(h(0)=h(4)=20\\)."
       },
       {
         "id": "D",
-        "text": "40 m tại 2 s; h(0)=h(4)=0."
+        "text": "40 m tại 2 s; \\(h(0)=h(4)=0\\)."
       }
     ]
   },
   {
     "item_id": "THPT-G10-CHVI-TRY11",
     "content_version": "SGK-G10-CHVI-BANK-CANDIDATE-20261127-THPT-G10-CHVI-TRY11",
-    "stem": "Với \\(f(x)=x^2+2x+5\\), tính \\(\\Delta\\), xác định số nghiệm thực và dấu f(x) trên \\(\\mathbb R\\). Chọn phương án đúng; tự giải thích trước khi đối chiếu.",
+    "stem": "Với \\(f(x)=x^2+2x+5\\), tính \\(\\Delta\\), xác định số nghiệm thực và dấu \\(f(x)\\) trên \\(\\mathbb R\\). Chọn phương án đúng; tự giải thích trước khi đối chiếu.",
     "answer_key": "Δ=−16; không có nghiệm thực; f(x)>0 với mọi x∈ℝ.",
-    "worked_solution": "Đáp án: \\(\\Delta=2^2-4\\cdot1\\cdot5=-16<0\\). Không có nghiệm thực, và \\(f(x)>0\\) với mọi x.\n\nVì sao: a=1>0 nên parabol mở lên; không cắt Ox khi Δ<0. Đồng thời \\(f(x)=(x+1)^2+4>0\\) kiểm chứng trực tiếp.",
+    "worked_solution": "Đáp án: \\(\\Delta=2^2-4\\cdot1\\cdot5=-16<0\\). Không có nghiệm thực, và \\(f(x)>0\\) với mọi x.\n\nVì sao: \\(a=1>0\\) nên parabol mở lên; không cắt Ox khi \\(\\Delta <0\\). Đồng thời \\(f(x)=(x+1)^2+4>0\\) kiểm chứng trực tiếp.",
     "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
     "skill_ids": [
       "QUAD_SIGN"
@@ -2274,7 +2274,7 @@
     "content_version": "SGK-G10-CHVI-BANK-CANDIDATE-20261127-THPT-G10-CHVI-TRY12",
     "stem": "Với \\(f(x)=-3(x-2)^2\\), tìm tập nghiệm của \\(f(x)<0\\) và của \\(f(x)\\le0\\). Chọn phương án đúng; tự giải thích trước khi đối chiếu.",
     "answer_key": "f(x)<0: ℝ\\{2}; f(x)≤0: ℝ.",
-    "worked_solution": "Đáp án: \\(f(x)<0\\) khi \\(x\\ne2\\); \\(f(x)\\le0\\) với mọi \\(x\\in\\mathbb R\\).\n\nVì sao: Do −3 nhân bình phương luôn ≤0, chỉ bằng 0 khi x=2; khi x≠2 tích âm.",
+    "worked_solution": "Đáp án: \\(f(x)<0\\) khi \\(x\\ne2\\); \\(f(x)\\le0\\) với mọi \\(x\\in\\mathbb R\\).\n\nVì sao: Do −3 nhân bình phương luôn ≤0, chỉ bằng 0 khi \\(x=2\\); khi \\(x\\ne 2\\) tích âm.",
     "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
     "skill_ids": [
       "QUAD_DOUBLE_ROOT_SIGN",
@@ -2391,7 +2391,7 @@
     "content_version": "SGK-G10-CHVI-BANK-CANDIDATE-20261127-THPT-G10-CHVI-TRY15",
     "stem": "Có 20 m lưới rào ba cạnh hình chữ nhật sát tường. Gọi x (m) là chiều rộng vuông góc tường. Muốn diện tích ít nhất \\(48\\,\\mathrm{m}^2\\), x được chọn trong khoảng nào? Chọn phương án đúng; tự giải thích trước khi đối chiếu.",
     "answer_key": "4≤x≤6 m.",
-    "worked_solution": "Đáp án: \\(S=x(20-2x)\\ge48\\Leftrightarrow -2(x-4)(x-6)\\ge0\\Leftrightarrow x\\in[4;6]\\) (m), đã thuộc \\(0<x<10\\).\n\nVì sao: Hai cạnh rộng x sử dụng 2x m lưới, cạnh còn lại 20−2x; dấu ≥ lấy hai đầu x=4,6 đều cho 48 m².",
+    "worked_solution": "Đáp án: \\(S=x(20-2x)\\ge48\\Leftrightarrow -2(x-4)(x-6)\\ge0\\Leftrightarrow x\\in[4;6]\\) (m), đã thuộc \\(0<x<10\\).\n\nVì sao: Hai cạnh rộng x sử dụng 2x m lưới, cạnh còn lại \\(20-2x\\); dấu ≥ lấy hai đầu \\(x=4,6\\) đều cho \\(48\\,\\mathrm{m}^2\\).",
     "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
     "skill_ids": [
       "QUAD_MODELING"
@@ -2402,7 +2402,7 @@
     "problem_type_id": null,
     "difficulty": "APPLY",
     "hints": [
-      "Lập diện tích x(20−2x) và giải điều kiện diện tích."
+      "Lập diện tích \\(x(20-2x)\\) và giải điều kiện diện tích."
     ],
     "rubric": null,
     "interaction": {
@@ -2449,7 +2449,7 @@
     "content_version": "SGK-G10-CHVI-BANK-CANDIDATE-20261127-THPT-G10-CHVI-TRY14",
     "stem": "Tìm mọi \\(m\\in\\mathbb R\\) để \\(x^2+2mx+4>0\\) với mọi \\(x\\in\\mathbb R\\). Chọn phương án đúng; tự giải thích trước khi đối chiếu.",
     "answer_key": "−2<m<2.",
-    "worked_solution": "Đáp án: Vì a=1>0, yêu cầu tương đương \\(\\Delta=(2m)^2-4\\cdot1\\cdot4=4m^2-16<0\\), nên \\(-2<m<2\\).\n\nVì sao: Điều kiện tương đương m²<4. Nếu m=±2 thì Δ=0, tam thức chạm Ox và bằng 0 tại một x nên không thỏa dấu nghiêm ngặt >0.",
+    "worked_solution": "Đáp án: Vì \\(a=1>0\\), yêu cầu tương đương \\(\\Delta=(2m)^2-4\\cdot1\\cdot4=4m^2-16<0\\), nên \\(-2<m<2\\).\n\nVì sao: Điều kiện tương đương \\(m^2<4\\). Nếu \\(m=\\pm2\\) thì \\(\\Delta =0\\), tam thức chạm Ox và bằng 0 tại một x nên không thỏa dấu nghiêm ngặt >0.",
     "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
     "skill_ids": [
       "QUAD_PARAMETER"
@@ -2507,7 +2507,7 @@
     "content_version": "SGK-G10-CHVI-BANK-CANDIDATE-20261127-THPT-G10-CHVI-TRY16",
     "stem": "Giải \\(\\sqrt{x+1}=\\sqrt{2x-2}\\) trong \\(\\mathbb R\\). Trước khi tính, hãy ghi hai điều kiện dưới căn rồi mới tìm nghiệm. Chọn phương án đúng; tự giải thích trước khi đối chiếu.",
     "answer_key": "Điều kiện x≥1; S={3}.",
-    "worked_solution": "Đáp án: Điều kiện \\(x+1\\ge0,\\,2x-2\\ge0\\Rightarrow x\\ge1\\). Bình phương: \\(x+1=2x-2\\Rightarrow x=3\\). Thử: hai vế đều bằng 2. Nghiệm duy nhất x=3.\n\nVì sao: x=3 hợp miền x≥1, biểu thức dưới căn đều bằng 4; không có nghiệm nào khác vì phương trình tuyến tính A=B chỉ cho x=3.",
+    "worked_solution": "Đáp án: Điều kiện \\(x+1\\ge0,\\,2x-2\\ge0\\Rightarrow x\\ge1\\). Bình phương: \\(x+1=2x-2\\Rightarrow x=3\\). Thử: hai vế đều bằng 2. Nghiệm duy nhất \\(x=3\\).\n\nVì sao: \\(x=3\\) hợp miền \\(x\\ge 1\\), biểu thức dưới căn đều bằng 4; không có nghiệm nào khác vì phương trình tuyến tính \\(A=B\\) chỉ cho \\(x=3\\).",
     "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
     "skill_ids": [
       "RADICAL_TWO_SIDES",
@@ -2566,7 +2566,7 @@
     "content_version": "SGK-G10-CHVI-BANK-CANDIDATE-20261127-THPT-G10-CHVI-TRY18",
     "stem": "Giải \\(\\sqrt{2x+3}=x\\). Vì vế phải là \\(x\\), hãy kiểm dấu của nó trước khi bình phương; giải thích vì sao một nghiệm ứng viên phải bị loại. Chọn phương án đúng; tự giải thích trước khi đối chiếu.",
     "answer_key": "Điều kiện x≥0; S={3}; loại x=−1 do vế phải âm.",
-    "worked_solution": "Đáp án: Điều kiện \\(x\\ge0\\) đã bảo đảm \\(2x+3\\ge0\\) và vế phải không âm. Trên miền này, bình phương hai vế là tương đương:\n\\[\n2x+3=x^2\\iff(x-3)(x+1)=0.\n\\]\nPhương trình bậc hai có hai nghiệm ứng viên \\(x=3\\) và \\(x=-1\\). Chỉ 3 thỏa điều kiện; thay vào phương trình gốc được \\(\\sqrt9=3\\). Vậy \\(S=\\{3\\}\\).\n\nVì sao: Nếu bỏ điều kiện dấu, phương trình sau bình phương còn nhận −1 vì bình phương xóa mất dấu âm; ở phương trình gốc, \\(\\sqrt1=1\\ne-1\\).",
+    "worked_solution": "Đáp án: Điều kiện \\(x\\ge0\\) đã bảo đảm \\(2x+3\\ge0\\) và vế phải không âm. Trên miền này, bình phương hai vế là tương đương:\n\n\\[\n2x+3=x^2\\iff(x-3)(x+1)=0.\n\\]\n\nPhương trình bậc hai có hai nghiệm ứng viên \\(x=3\\) và \\(x=-1\\). Chỉ 3 thỏa điều kiện; thay vào phương trình gốc được \\(\\sqrt9=3\\). Vậy \\(S=\\{3\\}\\).\n\nVì sao: Nếu bỏ điều kiện dấu, phương trình sau bình phương còn nhận −1 vì bình phương xóa mất dấu âm; ở phương trình gốc, \\(\\sqrt1=1\\ne-1\\).",
     "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
     "skill_ids": [
       "RADICAL_CONDITION",
@@ -2623,9 +2623,9 @@
   {
     "item_id": "THPT-G10-CHVI-TRY19",
     "content_version": "SGK-G10-CHVI-BANK-CANDIDATE-20261127-THPT-G10-CHVI-TRY19",
-    "stem": "Một thang dài 13 m dựa vào bức tường thẳng đứng, mặt đất nằm ngang, chân thang cách tường 5 m. Đặt h>0 là độ cao đầu thang trên tường. Lập phương trình chứa căn và tính h. Hãy ghi đúng cạnh huyền, đơn vị và điều kiện trước khi xem lời giải. Chọn phương án đúng; tự giải thích trước khi đối chiếu.",
+    "stem": "Một thang dài 13 m dựa vào bức tường thẳng đứng, mặt đất nằm ngang, chân thang cách tường 5 m. Đặt \\(h>0\\) là độ cao đầu thang trên tường. Lập phương trình chứa căn và tính h. Hãy ghi đúng cạnh huyền, đơn vị và điều kiện trước khi xem lời giải. Chọn phương án đúng; tự giải thích trước khi đối chiếu.",
     "answer_key": "√(h²+25)=13, h>0; h=12 m.",
-    "worked_solution": "Đáp án: \\(\\sqrt{h^2+5^2}=13\\Rightarrow h^2=169-25=144\\). Vì h>0 nên h=12 m; thử \\(\\sqrt{12^2+5^2}=13\\).\n\nVì sao: Nghiệm h=−12 bị loại do không biểu diễn độ dài. Tam giác 5–12–13 kiểm chính xác và đơn vị là mét.",
+    "worked_solution": "Đáp án: \\(\\sqrt{h^2+5^2}=13\\Rightarrow h^2=169-25=144\\). Vì \\(h>0\\) nên \\(h=12\\) m; thử \\(\\sqrt{12^2+5^2}=13\\).\n\nVì sao: Nghiệm \\(h=-12\\) bị loại do không biểu diễn độ dài. Tam giác 5–12–13 kiểm chính xác và đơn vị là mét.",
     "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
     "skill_ids": [
       "RADICAL_MODELING"
