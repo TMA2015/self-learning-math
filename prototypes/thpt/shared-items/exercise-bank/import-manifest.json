@@ -67,7 +67,7 @@
     "completed_interactive": 2237,
     "completed_written": 325,
     "partial_topic": null,
-    "next": "10 — record exact candidate HEAD and handoff in #1090/#1091; RELEASE gates remain pending.",
+    "next": "AUTHORING complete; exact public shared-bank handoff to RELEASE via #1091. No merge/deploy; all RELEASE/AP/R/P gates and owner authorization remain pending.",
     "status": "CONTENT_READY",
     "completed_candidate_sgk_chapters": 24,
     "total_sgk_chapters": 24,
@@ -110,7 +110,8 @@
     "supplement_remaining_unique_ids": 0,
     "supplement_remaining_interactive": 0,
     "supplement_remaining_written": 0,
-    "placements": 4309
+    "placements": 4309,
+    "authoring_checklist": "10/10; handoff recorded in #1090 and #1091 at final candidate HEAD."
   },
   "global_reconciliation": {
     "current_checkpoint_key": "checklist09_final_reconciliation_20261128",
