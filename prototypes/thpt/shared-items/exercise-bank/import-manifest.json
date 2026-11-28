@@ -58,7 +58,7 @@
     "note": "Complete original JSON preserved byte-for-byte in Git at this commit/blob, including every nested field, import/source/projection map, flag, review, ID, receipt and checkpoint. Retrieve by exact commit/path or blob SHA; select required JSON key programmatically. No history rewrite, no separate archive file."
   },
   "current_progress": {
-    "as_of_commit": "31946b0d107f33100b0a00ecf9f7284395d40b25",
+    "as_of_commit": "16137b98372cea89f9f596f2fdb0edc715b8e9e2",
     "latest_issue_checkpoint": "https://github.com/TMA2015/self-learning-math/issues/1090",
     "completed_candidate_topics": 22,
     "total_topics": 22,
@@ -67,7 +67,7 @@
     "completed_interactive": 2237,
     "completed_written": 325,
     "partial_topic": null,
-    "next": "08.2: 716/910 (651 interactive +65 Written), CD01–17 complete; next CD18 onward 194 remaining. 08.1 immutable 975/975; no CONTENT_READY.",
+    "next": "08.2: 803/910 (731 interactive +72 Written), CD01–18 complete; next CD19 onward 107 remaining. 08.1 immutable 975/975; no CONTENT_READY.",
     "status": "CHECKLIST_08_XG5_BATCH_2_IN_PROGRESS",
     "completed_candidate_sgk_chapters": 24,
     "total_sgk_chapters": 24,
@@ -9662,12 +9662,468 @@
                     ]
                   ],
                   "findings": "Read all three canonical blocks; notation conformant, source binding verified."
+                },
+                {
+                  "shard": "items/cd18.json",
+                  "blob": "dcc02870de4f552e21b8c86c8bbd16151fb605bb",
+                  "baseline_commit": "23e0b6e5cd214301b34bf538c42390afb8650fd6",
+                  "baseline_blob": "63c2ccf8bf93613ef2bc5ec18d9154a759d50f28",
+                  "evidence_cp": "CP81–90",
+                  "records": [
+                    [
+                      "THPT-TOP18-P01",
+                      93,
+                      2
+                    ],
+                    [
+                      "THPT-TOP18-P02",
+                      93,
+                      2
+                    ],
+                    [
+                      "THPT-TOP18-P03",
+                      93,
+                      2
+                    ],
+                    [
+                      "THPT-TOP18-P04",
+                      93,
+                      2
+                    ],
+                    [
+                      "THPT-TOP18-P05",
+                      93,
+                      2
+                    ],
+                    [
+                      "THPT-TOP18-P06",
+                      93,
+                      2
+                    ],
+                    [
+                      "THPT-TOP18-P07",
+                      93,
+                      2
+                    ],
+                    [
+                      "THPT-TOP18-P08",
+                      93,
+                      2
+                    ],
+                    [
+                      "THPT-TOP18-P09",
+                      93,
+                      2
+                    ],
+                    [
+                      "THPT-TOP18-P10",
+                      93,
+                      2
+                    ],
+                    [
+                      "THPT-TOP18-P11",
+                      93,
+                      2
+                    ],
+                    [
+                      "THPT-TOP18-P12",
+                      93,
+                      2
+                    ],
+                    [
+                      "THPT-TOP18-P13",
+                      93,
+                      2
+                    ],
+                    [
+                      "THPT-TOP18-P14",
+                      93,
+                      2
+                    ],
+                    [
+                      "THPT-TOP18-P15",
+                      93,
+                      2
+                    ],
+                    [
+                      "THPT-TOP18-P16",
+                      93,
+                      2
+                    ],
+                    [
+                      "THPT-TOP18-P17",
+                      93,
+                      2
+                    ],
+                    [
+                      "THPT-TOP18-P18",
+                      93,
+                      2
+                    ],
+                    [
+                      "THPT-TOP18-P19",
+                      93,
+                      2
+                    ],
+                    [
+                      "THPT-TOP18-P20",
+                      93,
+                      2
+                    ],
+                    [
+                      "THPT-TOP18-P21",
+                      93,
+                      2
+                    ],
+                    [
+                      "THPT-TOP18-P22",
+                      93,
+                      2
+                    ],
+                    [
+                      "THPT-TOP18-P24",
+                      93,
+                      2
+                    ],
+                    [
+                      "THPT-TOP18-P25",
+                      93,
+                      2
+                    ],
+                    [
+                      "THPT-TOP18-P26",
+                      93,
+                      2
+                    ],
+                    [
+                      "THPT-TOP18-P27",
+                      93,
+                      2
+                    ],
+                    [
+                      "THPT-TOP18-P28",
+                      93,
+                      2
+                    ],
+                    [
+                      "THPT-TOP18-P29",
+                      93,
+                      2
+                    ],
+                    [
+                      "THPT-TOP18-P30",
+                      93,
+                      2
+                    ],
+                    [
+                      "THPT-TOP18-P31",
+                      93,
+                      2
+                    ],
+                    [
+                      "THPT-TOP18-P32",
+                      93,
+                      2
+                    ],
+                    [
+                      "THPT-TOP18-P33",
+                      72,
+                      23
+                    ],
+                    [
+                      "THPT-TOP18-P34",
+                      93,
+                      2
+                    ],
+                    [
+                      "THPT-TOP18-P35",
+                      93,
+                      2
+                    ],
+                    [
+                      "THPT-TOP18-P36",
+                      93,
+                      2
+                    ],
+                    [
+                      "THPT-TOP18-P37",
+                      93,
+                      2
+                    ],
+                    [
+                      "THPT-TOP18-P38",
+                      93,
+                      2
+                    ],
+                    [
+                      "THPT-TOP18-P39",
+                      93,
+                      2
+                    ],
+                    [
+                      "THPT-TOP18-P40",
+                      93,
+                      2
+                    ],
+                    [
+                      "THPT-TOP18-P23",
+                      93,
+                      2
+                    ]
+                  ],
+                  "findings": "Read 40 Topic-only P options and changed P33 fields, inherit identical prior notation-reviewed fields. P21/P27/P37/P40 equation formatting, exact readback ffa66efff9078aa7421114e86b3d29a6a51118a5."
+                },
+                {
+                  "shard": "items/topic-knowledge-first-try.json",
+                  "blob": "2a48e9a58301252b09c50ba90047749f578d9301",
+                  "evidence_cp": "08.2-CD18-KFT",
+                  "records": [
+                    [
+                      "THPT-TOP18-T01",
+                      0,
+                      95
+                    ],
+                    [
+                      "THPT-TOP18-T02",
+                      0,
+                      95
+                    ],
+                    [
+                      "THPT-TOP18-T03",
+                      0,
+                      95
+                    ],
+                    [
+                      "THPT-TOP18-T04",
+                      0,
+                      95
+                    ],
+                    [
+                      "THPT-TOP18-T05",
+                      0,
+                      95
+                    ],
+                    [
+                      "THPT-TOP18-T06",
+                      0,
+                      95
+                    ],
+                    [
+                      "THPT-TOP18-T07",
+                      0,
+                      95
+                    ],
+                    [
+                      "THPT-TOP18-T08",
+                      0,
+                      95
+                    ],
+                    [
+                      "THPT-TOP18-T09",
+                      0,
+                      95
+                    ],
+                    [
+                      "THPT-TOP18-T10",
+                      0,
+                      95
+                    ],
+                    [
+                      "THPT-TOP18-T11",
+                      0,
+                      95
+                    ],
+                    [
+                      "THPT-TOP18-T12",
+                      0,
+                      95
+                    ],
+                    [
+                      "THPT-TOP18-T13",
+                      0,
+                      95
+                    ],
+                    [
+                      "THPT-TOP18-T14",
+                      0,
+                      95
+                    ],
+                    [
+                      "THPT-TOP18-T15",
+                      0,
+                      95
+                    ],
+                    [
+                      "THPT-TOP18-T16",
+                      0,
+                      95
+                    ],
+                    [
+                      "THPT-TOP18-T17",
+                      0,
+                      95
+                    ],
+                    [
+                      "THPT-TOP18-T18",
+                      0,
+                      95
+                    ],
+                    [
+                      "THPT-TOP18-T19",
+                      0,
+                      95
+                    ],
+                    [
+                      "THPT-TOP18-T20",
+                      0,
+                      95
+                    ],
+                    [
+                      "THPT-TOP18-T21",
+                      0,
+                      95
+                    ],
+                    [
+                      "THPT-TOP18-T22",
+                      0,
+                      95
+                    ],
+                    [
+                      "THPT-TOP18-T24",
+                      0,
+                      95
+                    ],
+                    [
+                      "THPT-TOP18-T25",
+                      0,
+                      95
+                    ],
+                    [
+                      "THPT-TOP18-T26",
+                      0,
+                      95
+                    ],
+                    [
+                      "THPT-TOP18-T27",
+                      0,
+                      95
+                    ],
+                    [
+                      "THPT-TOP18-T28",
+                      0,
+                      95
+                    ],
+                    [
+                      "THPT-TOP18-T29",
+                      0,
+                      95
+                    ],
+                    [
+                      "THPT-TOP18-T30",
+                      0,
+                      95
+                    ],
+                    [
+                      "THPT-TOP18-T31",
+                      0,
+                      95
+                    ],
+                    [
+                      "THPT-TOP18-T32",
+                      0,
+                      95
+                    ],
+                    [
+                      "THPT-TOP18-T33",
+                      0,
+                      95
+                    ],
+                    [
+                      "THPT-TOP18-T34",
+                      0,
+                      95
+                    ],
+                    [
+                      "THPT-TOP18-T35",
+                      0,
+                      95
+                    ],
+                    [
+                      "THPT-TOP18-T36",
+                      0,
+                      95
+                    ],
+                    [
+                      "THPT-TOP18-T37",
+                      0,
+                      95
+                    ],
+                    [
+                      "THPT-TOP18-T38",
+                      0,
+                      95
+                    ],
+                    [
+                      "THPT-TOP18-T39",
+                      0,
+                      95
+                    ],
+                    [
+                      "THPT-TOP18-T40",
+                      0,
+                      95
+                    ],
+                    [
+                      "THPT-TOP18-T23",
+                      0,
+                      95
+                    ]
+                  ],
+                  "findings": "Read all 40 FirstTry records, T16/T17/T25/T27/T37 normalize vector/equation notation, preserve keys/meaning. Exact readback 79661eeef3c895915f9cf80d2e1f0784f54c8d24."
+                },
+                {
+                  "shard": "written-references.json",
+                  "blob": "a4dd69af12237ef48ade805320171a3a0b895665",
+                  "source_path": "prototypes/thpt/content-drafts/topic18-oxyz/Temp_TOPIC18_OXYZ_R04_LEARNER_FIRST_20261116.md",
+                  "source_blob": "636a5e8e5015c00496b5182c646533c5670d4a00",
+                  "evidence_cp": "08.2-CD18-Written",
+                  "records": [
+                    [
+                      "THPT-TOP18-W01",
+                      "DIRECT_SOURCE_BLOCK_ALL_LEARNER_FIELDS"
+                    ],
+                    [
+                      "THPT-TOP18-W02",
+                      "DIRECT_SOURCE_BLOCK_ALL_LEARNER_FIELDS"
+                    ],
+                    [
+                      "THPT-TOP18-W06",
+                      "DIRECT_SOURCE_BLOCK_ALL_LEARNER_FIELDS"
+                    ],
+                    [
+                      "THPT-TOP18-W03",
+                      "DIRECT_SOURCE_BLOCK_ALL_LEARNER_FIELDS"
+                    ],
+                    [
+                      "THPT-TOP18-W04",
+                      "DIRECT_SOURCE_BLOCK_ALL_LEARNER_FIELDS"
+                    ],
+                    [
+                      "THPT-TOP18-W05",
+                      "DIRECT_SOURCE_BLOCK_ALL_LEARNER_FIELDS"
+                    ],
+                    [
+                      "THPT-TOP18-W07",
+                      "DIRECT_SOURCE_BLOCK_ALL_LEARNER_FIELDS"
+                    ]
+                  ],
+                  "findings": "Read 7 exact bank canonical blocks and donor #855, retain bank W02 changed variant and W03/W04/W06/W07 conditions and checks. Normalize all seven blocks locally, including coordinates, vectors, fraction, radical, inequalities and rubric notation. Same four 1-point criteria each, no math answer change. Source exact readback 60eb6a901e6cea5ca5561229491416322ffe8894 and seven binding readback 16137b98372cea89f9f596f2fdb0edc715b8e9e2."
                 }
               ],
-              "completed_interactive": 651,
-              "completed_written": 65,
-              "remaining_interactive": 178,
-              "remaining_written": 16,
+              "completed_interactive": 731,
+              "completed_written": 72,
+              "remaining_interactive": 98,
+              "remaining_written": 9,
               "counts": {
                 "CD01": {
                   "interactive": 15,
@@ -9753,16 +10209,21 @@
                   "interactive": 24,
                   "written": 3,
                   "state": "COMPLETE"
+                },
+                "CD18": {
+                  "interactive": 80,
+                  "written": 7,
+                  "state": "COMPLETE"
                 }
               },
-              "next": "CD18 onward; exclude 975 shared and 716 completed Topic-only IDs",
+              "next": "CD19 onward; exclude 975 shared and 803 completed Topic-only IDs",
               "reconciliation": {
-                "expected_cd01_17": 716,
-                "completed_cd01_17": 716,
+                "expected_cd01_18": 803,
+                "completed_cd01_18": 803,
                 "duplicate_ids": 0,
                 "overlap_08_1": 0,
                 "overlap_08_3": 0,
-                "scope": "Exact CD16–17 partition membership, notation only."
+                "scope": "Exact CD18 partition membership; notation only."
               }
             }
           },
