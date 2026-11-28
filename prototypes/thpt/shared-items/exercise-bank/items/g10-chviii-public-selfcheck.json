@@ -83,7 +83,7 @@
     "hints": [
       "Đếm toàn bộ cặp mẫu–màu rồi loại hai cặp cấm khác nhau."
     ],
-    "rubric": "1 điểm cho 4×3=12; 1 điểm cho loại đúng hai cặp, không trừ trùng; kết quả 10.",
+    "rubric": "1 điểm cho \\(4\\times3=12\\); 1 điểm cho loại đúng hai cặp, không trừ trùng; kết quả 10.",
     "interaction": {
       "type": "SINGLE_CHOICE",
       "correct_option_ids": [
@@ -141,7 +141,7 @@
     "content_version": "SGK-G10-CHVIII-PUBLIC-BANK-CANDIDATE-20261127-THPT-G10-CHVIII-RD1-03.DELTA08",
     "stem": "Từ các chữ số \\(0,1,2,3,4\\), lập các số tự nhiên **có đúng ba chữ số đôi một khác nhau và lớn hơn \\(320\\)**. Tính số cách lập, nêu rõ các trường hợp và chứng minh không đếm trùng. Chọn kết quả kèm cách chia trường hợp đúng, không đếm trùng.",
     "answer_key": "17, vì hàng trăm 4 cho 12 số; hàng trăm 3 cho \\(3+2\\) số (hàng chục 4 hoặc 2, loại 320); hai trường hợp rời nhau.",
-    "worked_solution": "- Chữ số hàng trăm là 4: hàng chục có 4 lựa chọn trong \\(\\{0,1,2,3\\}\\), hàng đơn vị còn 3 lựa chọn: \\(4\\cdot3=12\\) số.\n- Chữ số hàng trăm là 3: để số lớn hơn 320, hàng chục chỉ có thể là 4 (hàng đơn vị \\(0,1,2\\): 3 số) hoặc là 2 (hàng đơn vị \\(1,4\\): 2 số; 320 bị loại vì không lớn hơn 320). Có \\(3+2=5\\) số.\n- Các trường hợp hàng trăm 4 hoặc 3 rời nhau; các hàng trăm nhỏ hơn 3 không thể vượt 320. Tổng \\(12+5=17\\).",
+    "worked_solution": "- Chữ số hàng trăm là 4: hàng chục có 4 lựa chọn trong \\(\\{0;1;2;3\\}\\), hàng đơn vị còn 3 lựa chọn: \\(4\\cdot3=12\\) số.\n- Chữ số hàng trăm là 3: để số lớn hơn 320, hàng chục chỉ có thể là 4 (hàng đơn vị \\(0,1,2\\): 3 số) hoặc là 2 (hàng đơn vị \\(1,4\\): 2 số; 320 bị loại vì không lớn hơn 320). Có \\(3+2=5\\) số.\n- Các trường hợp hàng trăm 4 hoặc 3 rời nhau; các hàng trăm nhỏ hơn 3 không thể vượt 320. Tổng \\(12+5=17\\).",
     "skill_ids": [
       "COUNT_CASES_NO_REPEAT",
       "COUNT_MIXED_SUM_PRODUCT"
@@ -208,7 +208,7 @@
   {
     "item_id": "THPT-G10-CHVIII-RD1-04",
     "content_version": "SGK-G10-CHVIII-PUBLIC-BANK-CANDIDATE-20261127-THPT-G10-CHVIII-RD1-04.DELTA08",
-    "stem": "Xét tập ký tự \\(\\{0,1,2\\}\\). Chọn tất cả phát biểu đúng; xét từng phát biểu độc lập.",
+    "stem": "Xét tập ký tự \\(\\{0;1;2\\}\\). Chọn tất cả phát biểu đúng; xét từng phát biểu độc lập.",
     "answer_key": "A: Số **mã** dài đúng 3 ký tự, được lặp và cho phép ký tự đầu là 0, bằng 27. | C: Số **mã** dài đúng 3 ký tự, các ký tự không lặp, bằng 6.",
     "worked_solution": "A. \\(3^3=27\\); B. chữ số đầu chỉ có 2 cách (1 hoặc 2), hai vị trí sau 3 cách mỗi vị trí nên \\(2\\cdot3\\cdot3=18\\); C. \\(3!=6\\); D. chữ số đầu 2 cách, chữ số thứ hai 2 cách, cuối 1 cách nên \\(2\\cdot2\\cdot1=4\\).",
     "skill_ids": [
@@ -290,7 +290,7 @@
     "hints": [
       "Hai đầu có hai thứ tự; bốn tấm còn lại hoán vị ở giữa."
     ],
-    "rubric": "Chọn C. Tự đối chiếu: cố định hai vị trí đầu/cuối và nhân 2!×4!.",
+    "rubric": "Chọn C. Tự đối chiếu: cố định hai vị trí đầu/cuối và nhân \\(2!\\times4!\\).",
     "interaction": {
       "type": "SINGLE_CHOICE",
       "correct_option_ids": [
@@ -358,7 +358,7 @@
     "hints": [
       "Chọn lớp trưởng rồi chọn hai lớp phó không phân biệt thứ tự."
     ],
-    "rubric": "3 điểm: phân biệt đúng hai lớp phó bình đẳng (1); đếm 8×C(7,2) (1); kết quả 168 và giải thích không dùng A(8,3) (1).",
+    "rubric": "3 điểm: phân biệt đúng hai lớp phó bình đẳng (1); đếm \\(8\\binom72\\) (1); kết quả 168 và giải thích không dùng \\(A_8^3\\) (1).",
     "interaction": {
       "type": "SINGLE_CHOICE",
       "correct_option_ids": [
@@ -699,7 +699,7 @@
     "problem_type_id": null,
     "difficulty": "UNDERSTAND",
     "hints": [
-      "Hệ số x³ bằng 4t."
+      "Hệ số \\(x^3\\) bằng \\(4t\\)."
     ],
     "rubric": "Chọn B. Tự đối chiếu: từ hệ số đã biết lập phương trình tìm tham số.",
     "interaction": {
@@ -905,9 +905,9 @@
     "problem_type_id": null,
     "difficulty": "SYNTHESIS",
     "hints": [
-      "Cộng hệ số bậc 0,2,4 rồi đặt u=m² không âm."
+      "Cộng hệ số bậc 0,2,4 rồi đặt \\(u=m^2\\) không âm."
     ],
-    "rubric": "Tự chọn 4 điểm tách riêng, KHÔNG cộng vào CORE: lập biểu thức tổng chẵn (2); đặt u và lọc u≥0 (1); m=±2 (1).",
+    "rubric": "Tự chọn 4 điểm tách riêng, KHÔNG cộng vào CORE: lập biểu thức tổng chẵn (2); đặt u và lọc \\(u\\ge0\\) (1); \\(m=\\pm2\\) (1).",
     "interaction": {
       "type": "SINGLE_CHOICE",
       "correct_option_ids": [
