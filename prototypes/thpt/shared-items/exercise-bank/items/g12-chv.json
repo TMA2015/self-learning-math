@@ -4033,7 +4033,7 @@
     "problem_type_id": null,
     "difficulty": "RECOGNIZE",
     "hints": [
-      "Thay t=0 vào biểu thức vectơ vị trí."
+      "Thay \\(t=0\\) vào biểu thức vectơ vị trí."
     ],
     "rubric": null,
     "interaction": {
