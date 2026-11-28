@@ -67,8 +67,8 @@
     "completed_interactive": 2237,
     "completed_written": 325,
     "partial_topic": null,
-    "next": "08.2 COMPLETE: 910/910 (829 interactive +81 Written); 08.1 COMPLETE: 975/975. Next 08.3 SGK-only 677 IDs (593 interactive +84 Written). No CONTENT_READY until 08.3 and checklist 09.",
-    "status": "CHECKLIST_08_XG5_BATCH_2_COMPLETE_BATCH_3_PENDING",
+    "next": "08.3 IN PROGRESS: 31/677 (31 interactive, 0 Written), next g10-chiv; 08.1 and 08.2 remain COMPLETE. No CONTENT_READY.",
+    "status": "CHECKLIST_08_XG5_BATCH_3_IN_PROGRESS",
     "completed_candidate_sgk_chapters": 24,
     "total_sgk_chapters": 24,
     "completed_sgk_chapter_ids": [
@@ -10889,11 +10889,289 @@
           {
             "id": "08.3",
             "scope": "SGK \\ Topic by placements, inclusive of Written and supplements",
-            "state": "PENDING",
+            "state": "IN_PROGRESS",
             "inventory": {
               "total": 677,
               "written": 84,
               "interactive": 593
+            },
+            "progress": {
+              "fields": [
+                "stem",
+                "options",
+                "answer_key",
+                "hints",
+                "worked_solution",
+                "check_again",
+                "remediation",
+                "rubric"
+              ],
+              "record_encoding": "[item_id, inherited_field_bitmask, directly_checked_field_bitmask], bits correspond to fields index; absent fields excluded. Scope is X-G.5 learner-visible content only.",
+              "completed_shards": [
+                {
+                  "shard": "items/g10-chi.json",
+                  "blob": "7df120d6767ad5da9752ebb4e19a30b1544777d4",
+                  "baseline_commit": "2fbb06ebc6c2d03dfa7becedcc75b94f10bdfe25",
+                  "baseline_blob": "3351c54dfc1e01fdee7a193f6326aca33491adf6",
+                  "evidence_cp": "CP91",
+                  "records": [
+                    [
+                      "THPT-G10-CHI-TRY01",
+                      20,
+                      11
+                    ],
+                    [
+                      "THPT-G10-CHI-TRY02",
+                      4,
+                      27
+                    ],
+                    [
+                      "THPT-G10-CHI-TRY04",
+                      4,
+                      27
+                    ],
+                    [
+                      "THPT-G10-CHI-TRY05",
+                      20,
+                      11
+                    ],
+                    [
+                      "THPT-G10-CHI-TRY10",
+                      20,
+                      11
+                    ],
+                    [
+                      "THPT-G10-CHI-TRY07",
+                      20,
+                      11
+                    ],
+                    [
+                      "THPT-G10-CHI-TRY08",
+                      20,
+                      11
+                    ],
+                    [
+                      "THPT-G10-CHI-TRY09",
+                      20,
+                      11
+                    ],
+                    [
+                      "THPT-G10-CHI-TRY11",
+                      20,
+                      11
+                    ]
+                  ],
+                  "changed_fields": [
+                    [
+                      "THPT-G10-CHI-TRY04",
+                      "options"
+                    ]
+                  ],
+                  "data_commit": "2f65e7c5472054d8b8b64dc89bc2d976f890e816",
+                  "findings": "Read every changed/unverified learner-visible field of SGK-only records listed; inherit exact unchanged CP fields, no repeat academic/PED audit. Normalize only explicit equivalent notation (coordinates, fraction, n+2, product, tuple) in listed fields; exact readback, keys/interaction/IDs unchanged."
+                },
+                {
+                  "shard": "items/g10-chii.json",
+                  "blob": "d60d504bf6f6dd7d81886bb3bfd40be3994739ae",
+                  "baseline_commit": "00e3cfab191fa939916d78076ea36e0c1e7f6bdf",
+                  "baseline_blob": "14c0d0a60e94eb22e213ca49d111f0b3593136dd",
+                  "evidence_cp": "CP92",
+                  "records": [
+                    [
+                      "THPT-G10-CHII-TRY01",
+                      20,
+                      11
+                    ],
+                    [
+                      "THPT-G10-CHII-TRY02",
+                      20,
+                      11
+                    ],
+                    [
+                      "THPT-G10-CHII-TRY03",
+                      20,
+                      11
+                    ],
+                    [
+                      "THPT-G10-CHII-TRY04",
+                      20,
+                      11
+                    ],
+                    [
+                      "THPT-G10-CHII-TRY05",
+                      20,
+                      11
+                    ],
+                    [
+                      "THPT-G10-CHII-TRY06",
+                      20,
+                      11
+                    ],
+                    [
+                      "THPT-G10-CHII-TRY07",
+                      4,
+                      27
+                    ],
+                    [
+                      "THPT-G10-CHII-TRY08",
+                      20,
+                      11
+                    ],
+                    [
+                      "THPT-G10-CHII-TRY09",
+                      4,
+                      27
+                    ],
+                    [
+                      "THPT-G10-CHII-TRY10",
+                      20,
+                      11
+                    ]
+                  ],
+                  "changed_fields": [
+                    [
+                      "THPT-G10-CHII-TRY01",
+                      "options"
+                    ],
+                    [
+                      "THPT-G10-CHII-TRY02",
+                      "stem"
+                    ],
+                    [
+                      "THPT-G10-CHII-TRY03",
+                      "stem"
+                    ],
+                    [
+                      "THPT-G10-CHII-TRY03",
+                      "options"
+                    ],
+                    [
+                      "THPT-G10-CHII-TRY04",
+                      "stem"
+                    ],
+                    [
+                      "THPT-G10-CHII-TRY05",
+                      "options"
+                    ],
+                    [
+                      "THPT-G10-CHII-TRY06",
+                      "stem"
+                    ],
+                    [
+                      "THPT-G10-CHII-TRY06",
+                      "options"
+                    ],
+                    [
+                      "THPT-G10-CHII-TRY07",
+                      "options"
+                    ],
+                    [
+                      "THPT-G10-CHII-TRY08",
+                      "options"
+                    ],
+                    [
+                      "THPT-G10-CHII-TRY09",
+                      "options"
+                    ],
+                    [
+                      "THPT-G10-CHII-TRY10",
+                      "stem"
+                    ],
+                    [
+                      "THPT-G10-CHII-TRY10",
+                      "options"
+                    ]
+                  ],
+                  "data_commit": "efdeae118818f95da048cbbc468f08c4dc0958eb",
+                  "findings": "Read every changed/unverified learner-visible field of SGK-only records listed; inherit exact unchanged CP fields, no repeat academic/PED audit. Normalize only explicit equivalent notation (coordinates, fraction, n+2, product, tuple) in listed fields; exact readback, keys/interaction/IDs unchanged."
+                },
+                {
+                  "shard": "items/g10-chiii.json",
+                  "blob": "7bdaa327c3d72b1a14e7544b40ad4a253c3b4869",
+                  "baseline_commit": "f48296c32993d9eeaa7bc77ec91c9e781aad4339",
+                  "baseline_blob": "ef1930097bca13b7ef8045fd09513c87c672d65d",
+                  "evidence_cp": "CP93",
+                  "records": [
+                    [
+                      "THPT-G10-CHIII-TRY01",
+                      4,
+                      27
+                    ],
+                    [
+                      "THPT-G10-CHIII-TRY02",
+                      20,
+                      11
+                    ],
+                    [
+                      "THPT-G10-CHIII-TRY03",
+                      20,
+                      11
+                    ],
+                    [
+                      "THPT-G10-CHIII-TRY04",
+                      20,
+                      11
+                    ],
+                    [
+                      "THPT-G10-CHIII-TRY05",
+                      20,
+                      11
+                    ],
+                    [
+                      "THPT-G10-CHIII-TRY11",
+                      20,
+                      11
+                    ],
+                    [
+                      "THPT-G10-CHIII-TRY06",
+                      20,
+                      11
+                    ],
+                    [
+                      "THPT-G10-CHIII-TRY07",
+                      20,
+                      11
+                    ],
+                    [
+                      "THPT-G10-CHIII-TRY10",
+                      20,
+                      11
+                    ],
+                    [
+                      "THPT-G10-CHIII-TRY08",
+                      20,
+                      11
+                    ],
+                    [
+                      "THPT-G10-CHIII-TRY09",
+                      20,
+                      11
+                    ],
+                    [
+                      "THPT-G10-B06-L1-01",
+                      0,
+                      95
+                    ]
+                  ],
+                  "changed_fields": [
+                    [
+                      "THPT-G10-CHIII-TRY09",
+                      "options"
+                    ]
+                  ],
+                  "data_commit": "5f62860e55e57d2cda04c43ed233740fd75345c8",
+                  "findings": "Read every changed/unverified learner-visible field of SGK-only records listed; inherit exact unchanged CP fields, no repeat academic/PED audit. Normalize only explicit equivalent notation (coordinates, fraction, n+2, product, tuple) in listed fields; exact readback, keys/interaction/IDs unchanged."
+                }
+              ],
+              "completed_interactive": 31,
+              "completed_written": 0,
+              "remaining_interactive": 562,
+              "remaining_written": 84,
+              "counts": {
+                "completed": 31,
+                "total": 677
+              },
+              "next": "Continue SGK-only g10-chiv and subsequent shards; also public selfcheck, supplements and canonical Written. Preserve 08.1/08.2."
             }
           }
         ],
