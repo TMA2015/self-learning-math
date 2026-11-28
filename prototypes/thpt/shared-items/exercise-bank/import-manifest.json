@@ -1,6 +1,6 @@
 {
   "manifest_version": "2.0-compact",
-  "status": "AUTHOR_SELF_VERIFIED_SOURCE_LOCKED",
+  "status": "CONTENT_READY",
   "base_commit": "a8f2d63e52335c1c686a567334b4f26d43bac0d3",
   "scope": "Public shared THPT exercise bank: CD01–22, all 24 SGK chapters G10–G12, and 3 supplementary groups; 79 SGK lessons. Scoped migration only, not a new verdict on unchanged Knowledge or independent assessment.",
   "counts": {
@@ -67,8 +67,8 @@
     "completed_interactive": 2237,
     "completed_written": 325,
     "partial_topic": null,
-    "next": "Re-sign single Q18 receipt and V2/ready/REGISTER; no RELEASE authorization.",
-    "status": "AUTHOR_SELF_VERIFIED_SOURCE_LOCKED",
+    "next": "10 — record exact candidate HEAD and handoff in #1090/#1091; RELEASE gates remain pending.",
+    "status": "CONTENT_READY",
     "completed_candidate_sgk_chapters": 24,
     "total_sgk_chapters": 24,
     "completed_sgk_chapter_ids": [
@@ -175,28 +175,25 @@
       "handoff": "prototypes/thpt/release-handoffs/THPT-SHARED-EXERCISE-BANK-1090_HANDOFF_V2.md",
       "ready": "prototypes/thpt/release-queue/ready/THPT-SHARED-EXERCISE-BANK-1090.md",
       "handoff_completion": {
-        "state": "SUPERSEDED_PENDING_RE_SIGN",
-        "source_commit": "873bd9c8225e976b5f72262b2ca21193e5dfc946",
-        "source_index_blob": "0f48aa5a250e7bec93c2ae66cbd6f756ce6ee931",
-        "receipt_blob": "e6d506e8038951765e9171a6aabf6f5081643fe4",
-        "handoff_blob": "6ef96d029bd0ce72862c102de6c89c8a8d55c45b",
-        "ready_blob": "46d1314978e25c8df18247b5c524031328cacf22",
-        "register_blob": "556e1efe338dcf84d0165692f4dc67fb614c232c",
-        "package_commit": "b447f210d729e417b90183548e87ae9348d3ff1f",
+        "state": "CONTENT_READY",
+        "source_commit": "5c3fa9cf36a4450a24f96beb37248e2d219b4829",
+        "source_index_blob": "8fd80076d21db58739c59021a0ff8a0479bb55f9",
+        "receipt_blob": "30cccd931748e1ef2653c84d3b35472208116ffe",
+        "handoff_blob": "cc6120460a9e810ee7d529ccd278e3321fe1ad7e",
+        "ready_blob": "f55564e8c74cc9d51122d554b9cfd76e4ad70ad2",
+        "register_blob": "d2c2962c73ee2c542803b646e29373783b18bc13",
+        "package_commit": "8d22b3e61bf91811300f4d21724a0d2ea55d0b78",
         "checks": {
           "index": true,
           "receipt": true,
           "handoff": true,
-          "source": true,
-          "state": true,
+          "ready": true,
           "register": true,
-          "validator": true,
           "author_gates": true,
           "release_gates_open": true
         },
-        "withdrawn_snapshot": "10549617b20a9790fa2e142f3446f0f23bd6cdba",
-        "reason": "Premature acceptance; item08 did not establish X-G.5 conformance across all student-visible fields. Confirmed THPT-TOP14-T20 raw ±b/a in hint; corrected using equivalent LaTeX.",
-        "note": "Historical package is not current intake; restored only with new exact signed package."
+        "prior_validator_contract": "Existing one-bank queue validator unchanged; package field/blob/gate contract rechecked, not a claim of new full CI.",
+        "release_authorization": false
       },
       "xg5_remaining_execution": {
         "owner_decision": "Three mutually exclusive execution batches within existing 08, not a new quality standard",
