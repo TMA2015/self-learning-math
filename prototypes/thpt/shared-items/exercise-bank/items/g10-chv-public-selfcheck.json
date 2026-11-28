@@ -3,7 +3,7 @@
     "item_id": "THPT-G10-CHV-RD1-01",
     "content_version": "SGK-G10-CHV-PUBLIC-BANK-CANDIDATE-20261127-THPT-G10-CHV-RD1-01",
     "stem": "Một phép đo được ghi bằng số gần đúng \\(a=80\\) (đơn vị thích hợp) với độ chính xác \\(d=2\\); chưa biết số đúng \\(\\bar a\\). Kết luận nào chắc chắn đúng? Chọn phương án đúng; tự làm và giải thích trước khi nộp toàn bài.",
-    "answer_key": "B.",
+    "answer_key": "A.",
     "worked_solution": "Theo định nghĩa, \\(\\Delta_a=|\\bar a-a|\\le d=2\\), nên \\(78\\le\\bar a\\le82\\). Vì \\(a=80\\ne0\\), sai số tương đối \\(\\delta_a=\\frac{\\Delta_a}{|a|}\\le\\frac2{80}=2{,}5\\%\\). Chưa biết sai số thực nên không được khẳng định dấu bằng.",
     "skill_ids": [
       "G10-B12-APPROX_CONCEPT",
@@ -16,7 +16,7 @@
     "hints": [
       "Dùng độ chính xác làm cận trên, không thay sai số thực bằng cận."
     ],
-    "rubric": "1 điểm MCQ; chỉ chọn B.",
+    "rubric": "1 điểm MCQ; chỉ chọn A.",
     "interaction": {
       "type": "SINGLE_CHOICE",
       "correct_option_ids": [
@@ -71,7 +71,7 @@
     "item_id": "THPT-G10-CHV-RD1-02",
     "content_version": "SGK-G10-CHV-PUBLIC-BANK-CANDIDATE-20261127-THPT-G10-CHV-RD1-02",
     "stem": "Hai thiết bị cùng đo một chiều dài chưa biết \\(\\bar a\\). Thiết bị I ghi \\(40{,}0\\pm0{,}3\\) cm; thiết bị II ghi \\(40{,}5\\pm0{,}4\\) cm. Hai kết quả có thể cùng đúng về số thật hay không? Xác định toàn bộ đoạn giá trị thỏa cả hai phép đo. Chọn phương án đúng; tự làm và giải thích trước khi nộp toàn bài.",
-    "answer_key": "Có thể; `\\bar a∈[40,1;40,3] cm`.",
+    "answer_key": "Có thể; \\(\\bar a\\in[40{,}1;40{,}3]\\) cm.",
     "worked_solution": "Thiết bị I cho đoạn \\([39{,}7;40{,}3]\\) cm; thiết bị II cho đoạn \\([40{,}1;40{,}9]\\) cm. Giao của hai đoạn là \\([40{,}1;40{,}3]\\) cm, không rỗng. Vì vậy có thể tồn tại một độ dài thật phù hợp với cả hai kết quả.",
     "skill_ids": [
       "G10-B12-APPROX_CONCEPT",
@@ -138,7 +138,7 @@
     "item_id": "THPT-G10-CHV-RD1-03",
     "content_version": "SGK-G10-CHV-PUBLIC-BANK-CANDIDATE-20261127-THPT-G10-CHV-RD1-03",
     "stem": "Hai phép đo chiều dài của cùng một vật cho \\(a_1=50{,}3\\) cm, \\(d_1=0{,}2\\) cm và \\(a_2=50{,}1\\) cm, \\(d_2=0{,}15\\) cm. (a) Tìm đoạn chung chứa số đúng. (b) So sánh cận trên sai số tương đối \\(\\frac{d_i}{|a_i|}\\); giải thích vì sao chỉ biết \\(d_i\\) chưa thể xác định sai số tương đối thực. Chọn phương án đúng; tự làm và giải thích trước khi nộp toàn bài.",
-    "answer_key": "(a) `[50,1;50,25] cm`. (b) Phép II: `0,15/50,1 < 0,2/50,3`; thực tế chỉ có cận.",
+    "answer_key": "(a) \\([50{,}1;50{,}25]\\) cm. (b) Phép II: \\(\\frac{0{,}15}{50{,}1}<\\frac{0{,}2}{50{,}3}\\); thực tế chỉ có cận.",
     "worked_solution": "Đoạn thứ nhất là \\([50{,}1;50{,}5]\\) cm, đoạn thứ hai là \\([49{,}95;50{,}25]\\) cm; giao là \\([50{,}1;50{,}25]\\) cm. Hai mẫu số đều dương. Vì \\(0{,}15\\cdot50{,}3=7{,}545<10{,}02=0{,}2\\cdot50{,}1\\), nên \\(\\frac{0{,}15}{50{,}1}<\\frac{0{,}2}{50{,}3}\\). Phép II có cận nhỏ hơn, nhưng \\(\\Delta_{a_i}\\le d_i\\) không cho biết sai số thực, cũng không bảo đảm sai số thực của II nhỏ hơn I.",
     "skill_ids": [
       "G10-B12-ABS_ERROR",
@@ -275,7 +275,7 @@
     "item_id": "THPT-G10-CHV-RD1-05",
     "content_version": "SGK-G10-CHV-PUBLIC-BANK-CANDIDATE-20261127-THPT-G10-CHV-RD1-05",
     "stem": "Một số gần đúng \\(a=240\\) khác 0. Cần bảo đảm cận sai số tương đối \\(\\frac d{|a|}\\) không vượt quá \\(0{,}5\\%\\). Tìm điều kiện của độ chính xác \\(d\\) và giá trị lớn nhất có thể chọn. Chọn phương án đúng; tự làm và giải thích trước khi nộp toàn bài.",
-    "answer_key": "`0≤d≤1,2`; tối đa `d=1,2`.",
+    "answer_key": "\\(0\\le d\\le1{,}2\\); tối đa \\(d=1{,}2\\).",
     "worked_solution": "Độ chính xác \\(d\\ge0\\). Vì \\(0{,}5\\%=0{,}005\\), điều kiện là \\(\\frac d{240}\\le0{,}005\\), tức \\(0\\le d\\le1{,}2\\). Giá trị lớn nhất là \\(1{,}2\\); đây là cận, không phải khẳng định sai số thực bằng \\(1{,}2\\).",
     "skill_ids": [
       "G10-B12-REL_ERROR"
@@ -341,7 +341,7 @@
     "item_id": "THPT-G10-CHV-RD1-06",
     "content_version": "SGK-G10-CHV-PUBLIC-BANK-CANDIDATE-20261127-THPT-G10-CHV-RD1-06",
     "stem": "Hai phép đo có cùng đơn vị: I \\(a_1=50,d_1=0{,}2\\); II \\(a_2=75,d_2=0{,}25\\). Phép đo nào có cận sai số tương đối nhỏ hơn? Chọn phương án đúng; tự làm và giải thích trước khi nộp toàn bài.",
-    "answer_key": "C.",
+    "answer_key": "B.",
     "worked_solution": "Cận của I là \\(\\frac{0{,}2}{50}=0{,}4\\%\\); của II là \\(\\frac{0{,}25}{75}=\\frac1{300}\\approx0{,}3333\\%\\). Phép II có cận nhỏ hơn dù \\(d_2>d_1\\). So sánh được hai cận mà không cần biết số đúng.",
     "skill_ids": [
       "G10-B12-REL_ERROR"
@@ -352,7 +352,7 @@
     "hints": [
       "So hai tỉ số, không chỉ so tử số."
     ],
-    "rubric": "MCQ 1đ, chọn C.",
+    "rubric": "MCQ 1đ, chọn B.",
     "interaction": {
       "type": "SINGLE_CHOICE",
       "correct_option_ids": [
@@ -473,7 +473,7 @@
     "item_id": "THPT-G10-CHV-RD1-08",
     "content_version": "SGK-G10-CHV-PUBLIC-BANK-CANDIDATE-20261127-THPT-G10-CHV-RD1-08",
     "stem": "Bảng tần số ghi giá trị 2 xuất hiện 3 lần, giá trị 4 xuất hiện 2 lần và giá trị 8 xuất hiện 1 lần. Tìm số trung bình, trung vị \\(Q_2\\), \\(Q_1,Q_3\\) theo cách chia nửa của KNTT và mốt. Chọn phương án đúng; tự làm và giải thích trước khi nộp toàn bài.",
-    "answer_key": "Số trung bình `11/3`, `Q_2=3`, `Q_1=2`, `Q_3=4`, mốt `2`.",
+    "answer_key": "Số trung bình \\(\\frac{11}3\\), \\(Q_2=3\\), \\(Q_1=2\\), \\(Q_3=4\\), mốt 2.",
     "worked_solution": "Dãy tăng là \\(2,2,2,4,4,8\\), gồm 6 quan sát, tổng 22. Số trung bình \\(\\bar x=\\frac{22}{6}=\\frac{11}{3}\\). Trung vị \\(Q_2=\\frac{2+4}{2}=3\\). Nửa dưới \\(2,2,2\\) có trung vị \\(Q_1=2\\); nửa trên \\(4,4,8\\) có trung vị \\(Q_3=4\\). Giá trị 2 xuất hiện nhiều nhất (3 lần), nên mốt là 2.",
     "skill_ids": [
       "G10-B13-MEAN",
@@ -542,7 +542,7 @@
     "item_id": "THPT-G10-CHV-RD1-09",
     "content_version": "SGK-G10-CHV-PUBLIC-BANK-CANDIDATE-20261127-THPT-G10-CHV-RD1-09",
     "stem": "Với mẫu đã sắp \\(1,2,4,6,8,10,12\\), thay duy nhất số 6 ở chính giữa bằng số 7. So sánh \\(Q_1,Q_2,Q_3\\) trước và sau theo quy tắc KNTT; giải thích vì sao không phải cả ba đều đổi. Chọn phương án đúng; tự làm và giải thích trước khi nộp toàn bài.",
-    "answer_key": "Ban đầu `(Q1,Q2,Q3)=(2,6,10)`; sau `(2,7,10)`.",
+    "answer_key": "Ban đầu \\((Q_1;Q_2;Q_3)=(2;6;10)\\); sau \\((2;7;10)\\).",
     "worked_solution": "Mẫu có 7 quan sát; bỏ giá trị chính giữa khi chia nửa. Nửa dưới \\(1,2,4\\) và nửa trên \\(8,10,12\\) không đổi, nên \\(Q_1=2,Q_3=10\\) giữ nguyên. Quan sát thứ tư từ 6 thành 7, do đó \\(Q_2\\) từ 6 thành 7.",
     "skill_ids": [
       "G10-B13-MEDIAN",
@@ -680,7 +680,7 @@
     "item_id": "THPT-G10-CHV-RD1-11",
     "content_version": "SGK-G10-CHV-PUBLIC-BANK-CANDIDATE-20261127-THPT-G10-CHV-RD1-11",
     "stem": "Trong bảng tần số, giá trị 1 xuất hiện 2 lần, giá trị 3 xuất hiện \\(k\\) lần và giá trị 5 xuất hiện 4 lần. Tổng số quan sát bằng 11. Tìm \\(k\\), mốt duy nhất và số trung bình. Chọn phương án đúng; tự làm và giải thích trước khi nộp toàn bài.",
-    "answer_key": "`k=5`, mốt `3`, số trung bình `37/11`.",
+    "answer_key": "\\(k=5\\), mốt 3, số trung bình \\(\\frac{37}{11}\\).",
     "worked_solution": "Tổng tần số \\(2+k+4=11\\), nên \\(k=5\\). Giá trị 3 có tần số 5, lớn hơn 2 và 4, nên là mốt duy nhất. Tổng có trọng số bằng \\(1\\cdot2+3\\cdot5+5\\cdot4=37\\), số trung bình bằng \\(\\frac{37}{11}\\).",
     "skill_ids": [
       "G10-B13-MEAN",
@@ -747,7 +747,7 @@
     "item_id": "THPT-G10-CHV-RD1-12",
     "content_version": "SGK-G10-CHV-PUBLIC-BANK-CANDIDATE-20261127-THPT-G10-CHV-RD1-12",
     "stem": "Mẫu A đã sắp \\(2,4,6,8,10,12,14\\); mẫu B thay duy nhất giá trị lớn nhất 14 bằng 70. So sánh số trung bình, trung vị, \\(Q_1,Q_3\\) của hai mẫu và giải thích sự khác nhau. Chọn phương án đúng; tự làm và giải thích trước khi nộp toàn bài.",
-    "answer_key": "Số trung bình A: 8; B: 16; cả hai có Q1=4, Q2=8, Q3=12.",
+    "answer_key": "Số trung bình A: 8; B: 16; cả hai có \\(Q_1=4,\\ Q_2=8,\\ Q_3=12\\).",
     "worked_solution": "Tổng A bằng 56; tổng B bằng \\(56-14+70=112\\). Trung bình lần lượt là \\(\\frac{56}{7}=8,\\frac{112}{7}=16\\). Cả hai mẫu có quan sát giữa bằng 8; nửa dưới \\(2,4,6\\) và hai nửa trên \\(10,12,14\\), \\(10,12,70\\) có trung vị lần lượt 4 và 12. Do đó \\(Q_1=4,Q_2=8,Q_3=12\\) không đổi. Trung bình dùng toàn bộ giá trị nên nhạy với giá trị lớn bất thường; các tứ phân vị ở đây phụ thuộc các vị trí không bị thay đổi.",
     "skill_ids": [
       "G10-B13-MEAN",
@@ -761,7 +761,7 @@
     "hints": [
       "Xem tổng thay đổi bao nhiêu và các vị trí trung vị có thay đổi không."
     ],
-    "rubric": "4đ: hai số trung bình (1); trung vị (1); Q1/Q3 (1); giải thích (1).",
+    "rubric": "4đ: hai số trung bình (1); trung vị (1); \\(Q_1,Q_3\\) (1); giải thích (1).",
     "interaction": {
       "type": "SINGLE_CHOICE",
       "correct_option_ids": [
@@ -799,15 +799,15 @@
       },
       {
         "id": "B",
-        "text": "Trung bình cả hai bằng 8; Q3 của B là 70."
+        "text": "Trung bình cả hai bằng 8; \\(Q_3\\) của B là 70."
       },
       {
         "id": "C",
-        "text": "Trung bình 8 và 14; cả hai có Q1=4, Q2=8, Q3=12."
+        "text": "Trung bình 8 và 14; cả hai có \\(Q_1=4\\), \\(Q_2=8\\), \\(Q_3=12\\)."
       },
       {
         "id": "D",
-        "text": "Trung bình 8 và 16; cả hai có Q1=4, Q2=8, Q3=12."
+        "text": "Trung bình 8 và 16; cả hai có \\(Q_1=4\\), \\(Q_2=8\\), \\(Q_3=12\\)."
       }
     ],
     "exercise_type": "INTERACTIVE"
@@ -816,7 +816,7 @@
     "item_id": "THPT-G10-CHV-RD1-13",
     "content_version": "SGK-G10-CHV-PUBLIC-BANK-CANDIDATE-20261127-THPT-G10-CHV-RD1-13",
     "stem": "Với \\(t\\ge0\\), mẫu gồm ba số \\(5-t,5,5+t\\) có phương sai (chia cho số quan sát theo SGK) bằng 6. Tìm \\(t\\). Chọn phương án đúng; tự làm và giải thích trước khi nộp toàn bài.",
-    "answer_key": "C.",
+    "answer_key": "A.",
     "worked_solution": "Số trung bình là 5. Phương sai bằng \\(\\frac{(-t)^2+0^2+t^2}{3}=\\frac{2t^2}{3}=6\\), nên \\(t^2=9\\). Vì \\(t\\ge0\\), suy ra \\(t=3\\).",
     "skill_ids": [
       "G10-B14-VARIANCE"
@@ -882,7 +882,7 @@
     "item_id": "THPT-G10-CHV-RD1-14",
     "content_version": "SGK-G10-CHV-PUBLIC-BANK-CANDIDATE-20261127-THPT-G10-CHV-RD1-14",
     "stem": "Mẫu A (cm) gồm \\(1,3,5,7\\); mẫu B được tạo bằng cách cộng 3 cm vào từng giá trị. Tìm số trung bình, khoảng biến thiên, khoảng tứ phân vị (IQR), phương sai và độ lệch chuẩn của hai mẫu; chỉ ra các đại lượng không đổi. Chọn phương án đúng; tự làm và giải thích trước khi nộp toàn bài.",
-    "answer_key": "Số trung bình A: 4 cm, B: 7 cm; cả hai có khoảng biến thiên 6 cm, khoảng tứ phân vị 4 cm, phương sai 5 cm², độ lệch chuẩn `√5 cm`.",
+    "answer_key": "Số trung bình A: 4 cm, B: 7 cm; cả hai có khoảng biến thiên 6 cm, khoảng tứ phân vị 4 cm, phương sai \\(5\\,\\mathrm{cm}^2\\), độ lệch chuẩn \\(\\sqrt5\\,\\mathrm{cm}\\).",
     "worked_solution": "B gồm \\(4,6,8,10\\). Trung bình của A và B lần lượt là 4 cm và 7 cm. Cả hai có khoảng biến thiên 6 cm. A có \\(Q_1=2,Q_3=6\\); B có \\(Q_1=5,Q_3=9\\), nên khoảng tứ phân vị đều 4 cm. Các độ lệch khỏi trung bình của cả hai mẫu là \\(-3,-1,1,3\\) cm; phương sai \\(\\frac{9+1+1+9}{4}=5\\,\\mathrm{cm}^2\\), độ lệch chuẩn \\(\\sqrt5\\,\\mathrm{cm}\\). Cộng cùng hằng số vào mọi quan sát làm trung bình dịch chuyển nhưng không thay đổi khoảng cách và độ lệch khỏi trung bình.",
     "skill_ids": [
       "G10-B14-RANGE_IQR",
@@ -951,7 +951,7 @@
     "item_id": "THPT-G10-CHV-RD1-15",
     "content_version": "SGK-G10-CHV-PUBLIC-BANK-CANDIDATE-20261127-THPT-G10-CHV-RD1-15",
     "stem": "Với mẫu tham chiếu cố định \\(2,4,4,6,6,8,8,10\\), tính \\(Q_1,Q_3\\), khoảng tứ phân vị (IQR) và hai ngưỡng theo quy tắc \\(1{,}5\\) lần IQR. Đánh giá bốn giá trị mới \\(14,15,-2,-3\\) theo ngưỡng của mẫu tham chiếu, không bổ sung vào mẫu để tính lại. Giá trị nào bất thường? Giải thích trường hợp bằng ngưỡng. Chọn phương án đúng; tự làm và giải thích trước khi nộp toàn bài.",
-    "answer_key": "Q1=4, Q3=8, IQR=4, hai ngưỡng `−2` và `14`; bất thường `15,−3`, không bất thường `14,−2`.",
+    "answer_key": "\\(Q_1=4,\\ Q_3=8,\\ \\mathrm{IQR}=4\\), hai ngưỡng −2 và 14; bất thường 15, −3, không bất thường 14, −2.",
     "worked_solution": "Nửa dưới \\(2,4,4,6\\) cho \\(Q_1=4\\), nửa trên \\(6,8,8,10\\) cho \\(Q_3=8\\). Khoảng tứ phân vị \\(\\Delta_Q=8-4=4\\). Ngưỡng dưới \\(4-1{,}5\\cdot4=-2\\), ngưỡng trên \\(8+1{,}5\\cdot4=14\\). Giá trị bất thường phải nằm ngoài hai ngưỡng, tức \\(x<-2\\) hoặc \\(x>14\\); chỉ \\(-3,15\\) thỏa. Giá trị \\(-2,14\\) bằng ngưỡng nên không được phân loại bất thường.",
     "skill_ids": [
       "G10-B14-RANGE_IQR",
@@ -963,7 +963,7 @@
     "hints": [
       "Giữ nguyên mẫu tham chiếu; giá trị đúng bằng hàng rào không nằm ngoài hàng rào."
     ],
-    "rubric": "4đ: Q1/Q3 (1); IQR/ngưỡng (1); phân loại 4 giá trị (1); giải thích dấu nghiêm ngặt (1).",
+    "rubric": "4đ: \\(Q_1,Q_3\\) (1); IQR/ngưỡng (1); phân loại 4 giá trị (1); giải thích dấu nghiêm ngặt (1).",
     "interaction": {
       "type": "SINGLE_CHOICE",
       "correct_option_ids": [
@@ -997,19 +997,19 @@
     "options": [
       {
         "id": "A",
-        "text": "Q1=4, Q3=8, IQR=4; hàng rào −2,14; cả bốn bất thường."
+        "text": "\\(Q_1=4\\), \\(Q_3=8\\), \\(\\mathrm{IQR}=4\\); hàng rào −2,14; cả bốn bất thường."
       },
       {
         "id": "B",
-        "text": "Q1=4, Q3=8, IQR=4; hàng rào 4,8; cả bốn bất thường."
+        "text": "\\(Q_1=4\\), \\(Q_3=8\\), \\(\\mathrm{IQR}=4\\); hàng rào 4,8; cả bốn bất thường."
       },
       {
         "id": "C",
-        "text": "Q1=4, Q3=8, IQR=4; hàng rào −2,14; chỉ 15 và −3 bất thường."
+        "text": "\\(Q_1=4\\), \\(Q_3=8\\), \\(\\mathrm{IQR}=4\\); hàng rào −2,14; chỉ 15 và −3 bất thường."
       },
       {
         "id": "D",
-        "text": "Q1=4, Q3=8, IQR=4; hàng rào −4,16; không có giá trị bất thường."
+        "text": "\\(Q_1=4\\), \\(Q_3=8\\), \\(\\mathrm{IQR}=4\\); hàng rào −4,16; không có giá trị bất thường."
       }
     ],
     "exercise_type": "INTERACTIVE"
@@ -1086,9 +1086,9 @@
   {
     "item_id": "THPT-G10-CHV-RD1-17",
     "content_version": "SGK-G10-CHV-PUBLIC-BANK-CANDIDATE-20261127-THPT-G10-CHV-RD1-17",
-    "stem": "Cho mẫu A gồm \\(4,6,8,10,12\\) (cm); tạo mẫu B theo quy tắc \\(b_i=8+2(a_i-8)\\). Tìm mẫu B, số trung bình và phương sai của cả hai, tỉ số độ lệch chuẩn \\(s_B/s_A\\) và tỉ số khoảng biến thiên \\(R_B/R_A\\); giải thích. Chọn phương án đúng; tự làm và giải thích trước khi nộp toàn bài.",
-    "answer_key": "B=`0,4,8,12,16`; cả hai có số trung bình 8 cm; s²_A=8 cm², s²_B=32 cm²; s_B/s_A=2, R_B/R_A=2.",
-    "worked_solution": "Trung bình A là 8 cm, các độ lệch là \\(-4,-2,0,2,4\\) cm; phương sai \\(s_A^2=\\frac{16+4+0+4+16}{5}=8\\,\\mathrm{cm}^2\\). Quy tắc tạo B cho \\(0,4,8,12,16\\) cm, trung bình vẫn là 8 cm. Độ lệch gấp đôi nên \\(s_B^2=4s_A^2=32\\,\\mathrm{cm}^2\\), \\(s_B/s_A=2\\). Khoảng biến thiên A là 8 cm, B là 16 cm, do đó \\(R_B/R_A=2\\).",
+    "stem": "Cho mẫu A gồm \\(4,6,8,10,12\\) (cm); tạo mẫu B theo quy tắc \\(b_i=8+2(a_i-8)\\). Tìm mẫu B, số trung bình và phương sai của cả hai, tỉ số độ lệch chuẩn \\(\\frac{s_B}{s_A}\\) và tỉ số khoảng biến thiên \\(\\frac{R_B}{R_A}\\); giải thích. Chọn phương án đúng; tự làm và giải thích trước khi nộp toàn bài.",
+    "answer_key": "B gồm \\(0,4,8,12,16\\); cả hai có số trung bình 8 cm; \\(s_A^2=8\\,\\mathrm{cm}^2,\\ s_B^2=32\\,\\mathrm{cm}^2\\); \\(\\frac{s_B}{s_A}=2,\\ \\frac{R_B}{R_A}=2\\).",
+    "worked_solution": "Trung bình A là 8 cm, các độ lệch là \\(-4,-2,0,2,4\\) cm; phương sai \\(s_A^2=\\frac{16+4+0+4+16}{5}=8\\,\\mathrm{cm}^2\\). Quy tắc tạo B cho \\(0,4,8,12,16\\) cm, trung bình vẫn là 8 cm. Độ lệch gấp đôi nên \\(s_B^2=4s_A^2=32\\,\\mathrm{cm}^2\\), \\(\\frac{s_B}{s_A}=2\\). Khoảng biến thiên A là 8 cm, B là 16 cm, do đó \\(\\frac{R_B}{R_A}=2\\).",
     "skill_ids": [
       "G10-B14-RANGE_IQR",
       "G10-B14-VARIANCE",
@@ -1156,7 +1156,7 @@
     "item_id": "THPT-G10-CHV-RD1-18",
     "content_version": "SGK-G10-CHV-PUBLIC-BANK-CANDIDATE-20261127-THPT-G10-CHV-RD1-18",
     "stem": "Mẫu A gồm \\(1,3,5\\) có trung bình bằng 3. Thêm một quan sát bằng đúng trung bình là 3 để nhận mẫu B có 4 số. Tính phương sai theo SGK của hai mẫu và giải thích vì sao phương sai giảm. Chọn phương án đúng; tự làm và giải thích trước khi nộp toàn bài.",
-    "answer_key": "`s²_A=8/3`, `s²_B=2`.",
+    "answer_key": "\\(s_A^2=\\frac83\\), \\(s_B^2=2\\).",
     "worked_solution": "Hai mẫu cùng có trung bình 3. Tổng bình phương độ lệch khỏi trung bình bằng \\(4+0+4=8\\) và không đổi khi thêm quan sát có độ lệch bằng 0. Số quan sát tăng từ 3 lên 4, nên \\(s_A^2=\\frac83,\\ s_B^2=\\frac84=2\\). Theo SGK, phương sai chia cho số quan sát \\(n\\), không phải \\(n-1\\).",
     "skill_ids": [
       "G10-B14-VARIANCE"
@@ -1167,7 +1167,7 @@
     "hints": [
       "Trung bình không đổi; quan sát thêm có độ lệch bằng 0."
     ],
-    "rubric": "3đ: số trung bình của hai mẫu và tổng bình phương độ lệch (1); s²_A (1); s²_B và giải thích số quan sát tăng (1).",
+    "rubric": "3đ: số trung bình của hai mẫu và tổng bình phương độ lệch (1); \\(s_A^2\\) (1); \\(s_B^2\\) và giải thích số quan sát tăng (1).",
     "interaction": {
       "type": "SINGLE_CHOICE",
       "correct_option_ids": [
