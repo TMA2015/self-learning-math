@@ -7,12 +7,12 @@ HANDOFF_PROTOCOL: THPT-TWO-LANE-V2
 LEARNING_PATH: SHARED_EXERCISE_BANK
 RELEASE_SCOPE: PUBLIC_SHARED_EXERCISE_BANK
 Q18_VERIFICATION_MODE: AUTHOR_SELF_VERIFIED
-SOURCE_COMMIT: 873bd9c8225e976b5f72262b2ca21193e5dfc946
+SOURCE_COMMIT: 5c3fa9cf36a4450a24f96beb37248e2d219b4829
 ACADEMIC_SOURCE_PATH: prototypes/thpt/shared-items/exercise-bank/import-manifest.json
-ACADEMIC_SOURCE_BLOB: 0f48aa5a250e7bec93c2ae66cbd6f756ce6ee931
-BANK_DATA_COMMIT: db393c796c9a0ee83aca34ff720893f98cdad994
+ACADEMIC_SOURCE_BLOB: 8fd80076d21db58739c59021a0ff8a0479bb55f9
+BANK_DATA_COMMIT: 47cf562434d0174d508528ee8224750fd516dff2
 REVIEW_RECEIPT_PATH: prototypes/thpt/review-packets/THPT-SHARED-EXERCISE-BANK-1090_AUTHOR_SELF_QA_RECEIPT.md
-REVIEW_RECEIPT_BLOB: e6d506e8038951765e9171a6aabf6f5081643fe4
+REVIEW_RECEIPT_BLOB: 30cccd931748e1ef2653c84d3b35472208116ffe
 AUTHOR_PR: 1091
 ACADEMIC_VERDICT: PASS_ON_LOCKED_SNAPSHOT
 PEDAGOGICAL_VERDICT: PASS_ON_LOCKED_SNAPSHOT
@@ -32,6 +32,8 @@ Scope is the owner-approved #1090 public common exercise-bank handoff, not a new
 - A5: public exercise scope D3/D4/D6/PED and applicable D1/D2/D5 dependencies checked per 06–09; prior accepted unaffected Knowledge preserved.
 - A6: 1239 affected-field changes closed in 07; role/coverage/D6 changes in 08; 23 new SGK, nine affected CD22 and B22 placement delta in 09; no unresolved authoring P0/P1.
 - A7: no private RD1, mastery, Firebase, scoring or assessment activation; public client selfcheck only.
+
+X-G.5 closure: 975 + 910 + 677 = 2562 distinct IDs; all three batches complete. Use updated canonical Written source path/blob/heading bindings from locked index, not stale historical projection. Prior withdrawn intake is superseded by this source lock.
 
 ## RELEASE intake boundary
 1. Verify source/receipt/index exact SHA and generate SGK Core/Luyện tập/Vận dụng/Tự kiểm tra and Topic Luyện tập/Vận dụng/Tự kiểm tra projections from the one bank, plus shared Written library and embedded references. Do not duplicate canonical stems/keys/rubrics; preserve existing Knowledge examples, curriculum and stable IDs.
