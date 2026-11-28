@@ -1692,7 +1692,7 @@
   {
     "item_id": "THPT-G11-B12-KFT01",
     "content_version": "SGK-G11-CHIV-BANK-CANDIDATE-20261127-THPT-G11-B12-KFT01",
-    "stem": "Cho hình bình hành ABCD nằm trong mặt phẳng đáy (P). Biết AB∥CD và CD⊂(P), có thể kết luận AB song song với (P) không? Chọn phương án đúng sau khi tự giải thích.",
+    "stem": "Cho hình bình hành ABCD nằm trong mặt phẳng đáy (P). Biết \\(AB\\parallel CD\\) và \\(CD\\subset(P)\\), có thể kết luận AB song song với (P) không? Chọn phương án đúng sau khi tự giải thích.",
     "answer_key": "Không; \\(AB\\subset(P)\\), nên AB có điểm chung với (P).",
     "worked_solution": "A và B thuộc mặt phẳng đáy, nên \\(AB\\subset(P)\\). Theo định nghĩa, một đường thẳng song song với mặt phẳng khi chúng không có điểm chung. Dấu hiệu dùng đường thẳng song song với một đường nằm trong mặt phẳng còn đòi hỏi đường đang xét không nằm trong mặt phẳng ấy. Do đó không thể kết luận \\(AB\\parallel(P)\\).",
     "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
@@ -1818,9 +1818,9 @@
   {
     "item_id": "THPT-G11-B14-KFT01",
     "content_version": "SGK-G11-CHIV-BANK-CANDIDATE-20261127-THPT-G11-B14-KFT01",
-    "stem": "Chiếu cạnh AA' của lăng trụ lên mặt đáy (ABC) theo phương AA': ảnh là đoạn hay điểm? Chọn phương án đúng sau khi tự giải thích.",
+    "stem": "Chiếu cạnh \\(AA'\\) của lăng trụ lên mặt đáy (ABC) theo phương \\(AA'\\): ảnh là đoạn hay điểm? Chọn phương án đúng sau khi tự giải thích.",
     "answer_key": "Điểm A.",
-    "worked_solution": "Qua mọi điểm X trên AA′, đường chiếu theo phương AA′ chính là đường thẳng AA′. Đường thẳng này cắt mặt phẳng đáy (ABC) tại A. Vậy mọi điểm X đều có ảnh là A; ảnh của đoạn AA′ là một điểm.",
+    "worked_solution": "Qua mọi điểm X trên \\(AA'\\), đường chiếu theo phương \\(AA'\\) chính là đường thẳng \\(AA'\\). Đường thẳng này cắt mặt phẳng đáy (ABC) tại A. Vậy mọi điểm X đều có ảnh là A; ảnh của đoạn \\(AA'\\) là một điểm.",
     "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
     "skill_ids": [
       "G11-B14-DEGENERACY"
@@ -1829,7 +1829,7 @@
     "problem_type_id": null,
     "difficulty": "UNDERSTAND",
     "hints": [
-      "Xét đường chiếu qua một điểm bất kỳ trên AA′ theo chính phương AA′."
+      "Xét đường chiếu qua một điểm bất kỳ trên \\(AA'\\) theo chính phương \\(AA'\\)."
     ],
     "rubric": null,
     "interaction": {
@@ -1863,19 +1863,19 @@
     "options": [
       {
         "id": "A",
-        "text": "Điểm A, vì mọi điểm của cạnh AA′ có cùng đường chiếu AA′."
+        "text": "Điểm A, vì mọi điểm của cạnh \\(AA'\\) có cùng đường chiếu \\(AA'\\)."
       },
       {
         "id": "B",
-        "text": "Đoạn AA′ có độ dài không đổi."
+        "text": "Đoạn \\(AA'\\) có độ dài không đổi."
       },
       {
         "id": "C",
-        "text": "Điểm A′."
+        "text": "Điểm \\(A'\\)."
       },
       {
         "id": "D",
-        "text": "Một đoạn thẳng trên đáy có độ dài bằng AA′."
+        "text": "Một đoạn thẳng trên đáy có độ dài bằng \\(AA'\\)."
       }
     ],
     "exercise_type": "INTERACTIVE"
