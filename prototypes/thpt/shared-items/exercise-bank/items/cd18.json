@@ -1116,11 +1116,11 @@
     "options": [
       {
         "id": "A",
-        "text": "m=0: trùng; m=3: song song phân biệt; R vuông góc P."
+        "text": "\\(m=0\\): trùng; \\(m=3\\): song song phân biệt; R vuông góc P."
       },
       {
         "id": "B",
-        "text": "m=0: song song phân biệt; m=3: trùng; R vuông góc P."
+        "text": "\\(m=0\\): song song phân biệt; \\(m=3\\): trùng; R vuông góc P."
       },
       {
         "id": "C",
@@ -1128,7 +1128,7 @@
       },
       {
         "id": "D",
-        "text": "m=0: trùng; m=3: cắt nhau; R không vuông góc P."
+        "text": "\\(m=0\\): trùng; \\(m=3\\): cắt nhau; R không vuông góc P."
       }
     ],
     "exercise_type": "INTERACTIVE"
@@ -1386,19 +1386,19 @@
     "options": [
       {
         "id": "A",
-        "text": "Có, ứng với t=1."
+        "text": "Có, ứng với \\(t=1\\)."
       },
       {
         "id": "B",
-        "text": "Có, ứng với t=0."
+        "text": "Có, ứng với \\(t=0\\)."
       },
       {
         "id": "C",
-        "text": "Không, từ x=2 suy ra t=1 nhưng hai tọa độ còn lại không thỏa."
+        "text": "Không, từ \\(x=2\\) suy ra \\(t=1\\) nhưng hai tọa độ còn lại không thỏa."
       },
       {
         "id": "D",
-        "text": "Có, ứng với t=2."
+        "text": "Có, ứng với \\(t=2\\)."
       }
     ],
     "exercise_type": "INTERACTIVE"
@@ -1926,15 +1926,15 @@
     "options": [
       {
         "id": "A",
-        "text": "\\(k=4\\): tâm \\((-1;2;0)\\), R=1; k=5: một điểm; k=6: vô nghiệm thực."
+        "text": "\\(k=4\\): tâm \\((-1;2;0)\\), \\(R=1\\); \\(k=5\\): một điểm; \\(k=6\\): vô nghiệm thực."
       },
       {
         "id": "B",
-        "text": "\\(k=4\\): vô nghiệm; k=5: một điểm; k=6: mặt cầu."
+        "text": "\\(k=4\\): vô nghiệm; \\(k=5\\): một điểm; \\(k=6\\): mặt cầu."
       },
       {
         "id": "C",
-        "text": "\\(k=4\\): tâm \\((1;-2;0)\\), R=1; k=5: một điểm; k=6: vô nghiệm."
+        "text": "\\(k=4\\): tâm \\((1;-2;0)\\), \\(R=1\\); \\(k=5\\): một điểm; \\(k=6\\): vô nghiệm."
       },
       {
         "id": "D",
@@ -2088,19 +2088,19 @@
     "options": [
       {
         "id": "A",
-        "text": "m=4: đường tròn tâm \\((0;0;4)\\), r=3; m=6: tiếp điểm; m=7: không giao."
+        "text": "\\(m=4\\): đường tròn tâm \\((0;0;4)\\), \\(r=3\\); \\(m=6\\): tiếp điểm; \\(m=7\\): không giao."
       },
       {
         "id": "B",
-        "text": "m=4: đường tròn tâm \\((0;0;4)\\), r=4; m=6: tiếp điểm \\((0;0;6)\\); m=7: không giao."
+        "text": "\\(m=4\\): đường tròn tâm \\((0;0;4)\\), \\(r=4\\); \\(m=6\\): tiếp điểm \\((0;0;6)\\); \\(m=7\\): không giao."
       },
       {
         "id": "C",
-        "text": "m=4: đường tròn tâm \\((0;0;1)\\), r=4; m=6: đường tròn; m=7: không giao."
+        "text": "\\(m=4\\): đường tròn tâm \\((0;0;1)\\), \\(r=4\\); \\(m=6\\): đường tròn; \\(m=7\\): không giao."
       },
       {
         "id": "D",
-        "text": "m=4: tiếp xúc; m=6 và m=7: không giao."
+        "text": "\\(m=4\\): tiếp xúc; \\(m=6\\) và \\(m=7\\): không giao."
       }
     ],
     "exercise_type": "INTERACTIVE"
