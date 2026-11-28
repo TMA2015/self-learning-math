@@ -58,7 +58,7 @@
     "note": "Complete original JSON preserved byte-for-byte in Git at this commit/blob, including every nested field, import/source/projection map, flag, review, ID, receipt and checkpoint. Retrieve by exact commit/path or blob SHA; select required JSON key programmatically. No history rewrite, no separate archive file."
   },
   "current_progress": {
-    "as_of_commit": "c7b56f0aed785e4fcde99fa0945f771cce3cf114",
+    "as_of_commit": "9e8f8345005c6a593fe6f3e416a82df848a3e396",
     "latest_issue_checkpoint": "https://github.com/TMA2015/self-learning-math/issues/1090",
     "completed_candidate_topics": 22,
     "total_topics": 22,
@@ -67,7 +67,7 @@
     "completed_interactive": 2237,
     "completed_written": 325,
     "partial_topic": null,
-    "next": "08.2: 591/910 (537 interactive +54 Written), CD01–14 complete; next CD15 onward 319 remaining. 08.1 immutable 975/975; no CONTENT_READY.",
+    "next": "08.2: 644/910 (585 interactive +59 Written), CD01–15 complete; next CD16 onward 266 remaining. 08.1 immutable 975/975; no CONTENT_READY.",
     "status": "CHECKLIST_08_XG5_BATCH_2_IN_PROGRESS",
     "completed_candidate_sgk_chapters": 24,
     "total_sgk_chapters": 24,
@@ -8962,12 +8962,301 @@
                     ]
                   ],
                   "findings": "Read all five complete canonical Written marker-to-details blocks (stem, solution, rubric, D6); notation conformant, no changes, bindings match source."
+                },
+                {
+                  "shard": "items/cd15.json",
+                  "blob": "3e185598716f43d185ec70ec7705cc8de64a9c5a",
+                  "baseline_commit": "23e0b6e5cd214301b34bf538c42390afb8650fd6",
+                  "baseline_blob": "6f89aa2d3f63956d94d873a01b9a360a75c26a76",
+                  "evidence_cp": "CP81–90",
+                  "records": [
+                    [
+                      "THPT-TOP15-P06",
+                      93,
+                      2
+                    ],
+                    [
+                      "THPT-TOP15-P07",
+                      93,
+                      2
+                    ],
+                    [
+                      "THPT-TOP15-P08",
+                      93,
+                      2
+                    ],
+                    [
+                      "THPT-TOP15-P09",
+                      89,
+                      6
+                    ],
+                    [
+                      "THPT-TOP15-P10",
+                      89,
+                      6
+                    ],
+                    [
+                      "THPT-TOP15-P02",
+                      89,
+                      6
+                    ],
+                    [
+                      "THPT-TOP15-P11",
+                      89,
+                      6
+                    ],
+                    [
+                      "THPT-TOP15-P12",
+                      89,
+                      6
+                    ],
+                    [
+                      "THPT-TOP15-P13",
+                      93,
+                      2
+                    ],
+                    [
+                      "THPT-TOP15-P03",
+                      93,
+                      2
+                    ],
+                    [
+                      "THPT-TOP15-P14",
+                      89,
+                      6
+                    ],
+                    [
+                      "THPT-TOP15-P15",
+                      89,
+                      6
+                    ],
+                    [
+                      "THPT-TOP15-P16",
+                      93,
+                      2
+                    ],
+                    [
+                      "THPT-TOP15-P01",
+                      93,
+                      2
+                    ],
+                    [
+                      "THPT-TOP15-P04",
+                      89,
+                      6
+                    ],
+                    [
+                      "THPT-TOP15-P17",
+                      93,
+                      2
+                    ],
+                    [
+                      "THPT-TOP15-P18",
+                      89,
+                      6
+                    ],
+                    [
+                      "THPT-TOP15-P19",
+                      89,
+                      6
+                    ],
+                    [
+                      "THPT-TOP15-P05",
+                      93,
+                      2
+                    ],
+                    [
+                      "THPT-TOP15-P20",
+                      93,
+                      2
+                    ],
+                    [
+                      "THPT-TOP15-P21",
+                      89,
+                      6
+                    ],
+                    [
+                      "THPT-TOP15-P22",
+                      93,
+                      2
+                    ],
+                    [
+                      "THPT-TOP15-P23",
+                      0,
+                      95
+                    ],
+                    [
+                      "THPT-TOP15-P24",
+                      0,
+                      95
+                    ],
+                    [
+                      "THPT-TOP15-P25",
+                      0,
+                      95
+                    ],
+                    [
+                      "THPT-TOP15-P26",
+                      0,
+                      95
+                    ]
+                  ],
+                  "findings": "Read changed/new fields of 26 Topic-only records, inherit identical five prior notation-reviewed fields. P04/P12/P16/P24 fractions and ratio remediation normalized; exact readback 8846cdcef1ba992c01eafc89cc7640595a7e6a7d; option IDs and meaning unchanged."
+                },
+                {
+                  "shard": "items/topic-knowledge-first-try.json",
+                  "blob": "5dbc4abe38c503b01eed4387e590aec813a687ef",
+                  "evidence_cp": "08.2-CD15-KFT",
+                  "records": [
+                    [
+                      "THPT-TOP15-T01",
+                      0,
+                      95
+                    ],
+                    [
+                      "THPT-TOP15-T02",
+                      0,
+                      95
+                    ],
+                    [
+                      "THPT-TOP15-T03",
+                      0,
+                      95
+                    ],
+                    [
+                      "THPT-TOP15-T04",
+                      0,
+                      95
+                    ],
+                    [
+                      "THPT-TOP15-T05",
+                      0,
+                      95
+                    ],
+                    [
+                      "THPT-TOP15-T06",
+                      0,
+                      95
+                    ],
+                    [
+                      "THPT-TOP15-T07",
+                      0,
+                      95
+                    ],
+                    [
+                      "THPT-TOP15-T08",
+                      0,
+                      95
+                    ],
+                    [
+                      "THPT-TOP15-T09",
+                      0,
+                      95
+                    ],
+                    [
+                      "THPT-TOP15-T10",
+                      0,
+                      95
+                    ],
+                    [
+                      "THPT-TOP15-T11",
+                      0,
+                      95
+                    ],
+                    [
+                      "THPT-TOP15-T12",
+                      0,
+                      95
+                    ],
+                    [
+                      "THPT-TOP15-T13",
+                      0,
+                      95
+                    ],
+                    [
+                      "THPT-TOP15-T14",
+                      0,
+                      95
+                    ],
+                    [
+                      "THPT-TOP15-T15",
+                      0,
+                      95
+                    ],
+                    [
+                      "THPT-TOP15-T16",
+                      0,
+                      95
+                    ],
+                    [
+                      "THPT-TOP15-T17",
+                      0,
+                      95
+                    ],
+                    [
+                      "THPT-TOP15-T18",
+                      0,
+                      95
+                    ],
+                    [
+                      "THPT-TOP15-T19",
+                      0,
+                      95
+                    ],
+                    [
+                      "THPT-TOP15-T20",
+                      0,
+                      95
+                    ],
+                    [
+                      "THPT-TOP15-T21",
+                      0,
+                      95
+                    ],
+                    [
+                      "THPT-TOP15-T22",
+                      0,
+                      95
+                    ]
+                  ],
+                  "findings": "Read all 22 Topic-only FirstTry records; T13 fractions normalized consistently in options and display key, correct choice unchanged. Readback 57481f8aec95d737951b7d358620f64e370e61b4."
+                },
+                {
+                  "shard": "written-references.json",
+                  "blob": "4fa0a1a4c115af4c721adbf92dcbaa654810c34d",
+                  "source_path": "prototypes/thpt/content-drafts/topic15-spatial-parallelism/Temp_TOPIC15_SPATIAL_PARALLELISM_R04_LEARNER_FIRST_20261116.md",
+                  "source_commit": "62454d0819f51b8bcfd3958f094d0087b60fb699",
+                  "source_blob": "d395a704fae878e0e333dcf1ce0efdef5be64a04",
+                  "evidence_cp": "08.2-CD15-Written",
+                  "records": [
+                    [
+                      "THPT-TOP15-W03",
+                      "DIRECT_SOURCE_BLOCK_ALL_LEARNER_FIELDS"
+                    ],
+                    [
+                      "THPT-TOP15-W04",
+                      "DIRECT_SOURCE_BLOCK_ALL_LEARNER_FIELDS"
+                    ],
+                    [
+                      "THPT-TOP15-W01",
+                      "DIRECT_SOURCE_BLOCK_ALL_LEARNER_FIELDS"
+                    ],
+                    [
+                      "THPT-TOP15-W02",
+                      "DIRECT_SOURCE_BLOCK_ALL_LEARNER_FIELDS"
+                    ],
+                    [
+                      "THPT-TOP15-W05",
+                      "DIRECT_SOURCE_BLOCK_ALL_LEARNER_FIELDS"
+                    ]
+                  ],
+                  "findings": "Five stale source bindings c1be91f... corrected to existing sole canonical R04 on Draft #846. Read old and current five complete marker-to-details blocks; inherit equivalent notation fixes already present at 2a39bf158d4a645888af00904095350020cc90df (blob 11d2106...). W04 clarified direction notation in solution/rubric, preserving 4 one-point criteria; scoped canonical source commit 62454d0819f51b8bcfd3958f094d0087b60fb699, no other source text changed. Exact binding readback 9e8f8345005c6a593fe6f3e416a82df848a3e396. Historical receipt remains snapshot-scoped; no new release permission."
                 }
               ],
-              "completed_interactive": 537,
-              "completed_written": 54,
-              "remaining_interactive": 292,
-              "remaining_written": 27,
+              "completed_interactive": 585,
+              "completed_written": 59,
+              "remaining_interactive": 244,
+              "remaining_written": 22,
               "counts": {
                 "CD01": {
                   "interactive": 15,
@@ -9038,16 +9327,21 @@
                   "interactive": 44,
                   "written": 5,
                   "state": "COMPLETE"
+                },
+                "CD15": {
+                  "interactive": 48,
+                  "written": 5,
+                  "state": "COMPLETE"
                 }
               },
-              "next": "CD15 onward; exclude 975 shared and 591 completed Topic-only IDs",
+              "next": "CD16 onward; exclude 975 shared and 644 completed Topic-only IDs",
               "reconciliation": {
-                "expected_cd01_14": 591,
-                "completed_cd01_14": 591,
+                "expected_cd01_15": 644,
+                "completed_cd01_15": 644,
                 "duplicate_ids": 0,
                 "overlap_08_1": 0,
                 "overlap_08_3": 0,
-                "scope": "Notation only; exact CD14 partition membership and prior evidence retained."
+                "scope": "Notation only; exact CD15 partition membership and prior evidence retained."
               }
             }
           },
