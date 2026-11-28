@@ -67,7 +67,7 @@
     "completed_interactive": 2237,
     "completed_written": 325,
     "partial_topic": null,
-    "next": "08.3 IN PROGRESS: 621/677. No CONTENT_READY.",
+    "next": "08.3 IN PROGRESS: 635/677. No CONTENT_READY.",
     "status": "CHECKLIST_08_XG5_BATCH_3_IN_PROGRESS",
     "completed_candidate_sgk_chapters": 24,
     "total_sgk_chapters": 24,
@@ -16884,17 +16884,121 @@
                   ],
                   "findings": "Read exact canonical source section, structured math uses TeX; simple short inline labels/prose remain acceptable; no content change.",
                   "blob": "223561624229dfe97cebdc816ec0cdb422bc7de8"
+                },
+                {
+                  "shard": "written-references.json",
+                  "source_path": "prototypes/thpt/shared-items/exercise-bank/written/SGK-G12-B18-B19-XG5-WRITTEN.md",
+                  "source_blob": "10fa040e44930d37886284b024d52b2dbab357b9",
+                  "source_kind": "WRITTEN_REFERENCE_ONLY",
+                  "evidence_cp": "08.3 direct scoped canonical correction",
+                  "records": [
+                    [
+                      "THPT-G12-B18-W02",
+                      0,
+                      213
+                    ],
+                    [
+                      "THPT-G12-B18-W04",
+                      0,
+                      213
+                    ],
+                    [
+                      "THPT-G12-B18-W06",
+                      0,
+                      213
+                    ],
+                    [
+                      "THPT-G12-B19-W01",
+                      0,
+                      213
+                    ],
+                    [
+                      "THPT-G12-B19-W02",
+                      0,
+                      213
+                    ],
+                    [
+                      "THPT-G12-B19-W06",
+                      0,
+                      213
+                    ],
+                    [
+                      "THPT-G12-B19-W07",
+                      0,
+                      213
+                    ]
+                  ],
+                  "data_commit": "95e5c89871988a1731a75a7500dbb6c00ffe8a90",
+                  "findings": "Seven scoped Written source blocks normalized; exact readback and stable rubric/D6.",
+                  "blob": "1b282d614419d3805ea329c7540dba9194476992"
+                },
+                {
+                  "shard": "written-references.json",
+                  "source_blob": "416059c96e7dc1bd57b09e7a31094eb1441403f9",
+                  "source_path": "prototypes/thpt/content-drafts/G12_SGK_CHVI_B18_B19_END_PUBLIC_CANONICAL_R00_SOURCE_LOCK.md",
+                  "source_kind": "WRITTEN_REFERENCE_ONLY",
+                  "evidence_cp": "08.3 direct scoped source review",
+                  "records": [
+                    [
+                      "THPT-G12-B18-W01",
+                      0,
+                      213
+                    ],
+                    [
+                      "THPT-G12-B18-W07",
+                      0,
+                      213
+                    ],
+                    [
+                      "THPT-G12-B19-W03",
+                      0,
+                      213
+                    ]
+                  ],
+                  "findings": "Exact source read; structured notation already conforms.",
+                  "blob": "1b282d614419d3805ea329c7540dba9194476992"
+                },
+                {
+                  "shard": "written-references.json",
+                  "source_blob": "3e827236f0aade2567c5b07c9e9647a9a10f0372",
+                  "source_path": "prototypes/thpt/content-drafts/G12_SGK_CHVI_B18_B19_END_PUBLIC_CANONICAL_R00_SOURCE_LOCK.md",
+                  "source_kind": "WRITTEN_REFERENCE_ONLY",
+                  "evidence_cp": "08.3 direct scoped source review",
+                  "records": [
+                    [
+                      "THPT-G12-B18-W03",
+                      0,
+                      213
+                    ],
+                    [
+                      "THPT-G12-B18-W05",
+                      0,
+                      213
+                    ],
+                    [
+                      "THPT-G12-B19-W04",
+                      0,
+                      213
+                    ],
+                    [
+                      "THPT-G12-B19-W05",
+                      0,
+                      213
+                    ]
+                  ],
+                  "findings": "Exact source read; structured notation already conforms.",
+                  "blob": "1b282d614419d3805ea329c7540dba9194476992"
                 }
               ],
               "completed_interactive": 593,
-              "completed_written": 28,
+              "completed_written": 42,
               "remaining_interactive": 0,
-              "remaining_written": 56,
+              "remaining_written": 42,
               "counts": {
-                "completed": 621,
+                "completed": 635,
                 "total": 677
               },
-              "next": "Complete remaining 56 canonical Written."
+              "next": "Review 42 remaining supplement, experience and year-end Written items."
             }
           }
         ],
