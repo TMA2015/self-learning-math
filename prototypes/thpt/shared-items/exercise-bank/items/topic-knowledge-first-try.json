@@ -5767,7 +5767,7 @@
     "problem_type_id": null,
     "difficulty": "UNDERSTAND",
     "hints": [
-      "Thay t=2 vào vị trí ban đầu cộng độ dời."
+      "Thay \\(t=2\\) vào vị trí ban đầu cộng độ dời."
     ],
     "rubric": null,
     "interaction": {
@@ -5818,7 +5818,7 @@
     "content_version": "CD18-BANK-PARTIAL-20261127-THPT-TOP18-T17-D6-20261128",
     "stem": "Một mặt phẳng có hai vectơ chỉ phương \\(\\vec u=(1;0;0),\\ \\vec v=(0;1;0)\\). Nêu một vectơ pháp tuyến khác không.",
     "answer_key": "Một pháp tuyến là \\((0;0;1)\\).",
-    "worked_solution": "\\(\\vec n=(0;0;1)\\), vì vuông góc cả u lẫn v.\n\n**Kiểm lỗi**\n\nNếu hai hướng trong mặt cùng phương thì tích có hướng bằng 0, **không** được chọn vectơ đó làm pháp tuyến. Quay về **Kiến thức 4.1**, sau đó tự giải **Bài luyện 83** và **Bài luyện 100** trong Luyện tập.",
+    "worked_solution": "\\(\\vec n=(0;0;1)\\), vì vuông góc cả \\(\\vec u\\) lẫn \\(\\vec v\\).\n\n**Kiểm lỗi**\n\nNếu hai hướng trong mặt cùng phương thì tích có hướng bằng 0, **không** được chọn vectơ đó làm pháp tuyến. Quay về **Kiến thức 4.1**, sau đó tự giải **Bài luyện 83** và **Bài luyện 100** trong Luyện tập.",
     "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
     "skill_ids": [
       "G12-CHV-B14-O01"
@@ -6263,7 +6263,7 @@
     "problem_type_id": null,
     "difficulty": "UNDERSTAND",
     "hints": [
-      "Tính vectơ AB và kiểm hai điểm thuộc đường."
+      "Tính vectơ \\(\\overrightarrow{AB}\\) và kiểm hai điểm thuộc đường."
     ],
     "rubric": null,
     "interaction": {
@@ -6415,7 +6415,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Có, ứng với t=2."
+        "text": "Có, ứng với \\(t=2\\)."
       },
       {
         "id": "B",
@@ -6427,7 +6427,7 @@
       },
       {
         "id": "D",
-        "text": "Có, ứng với t=0."
+        "text": "Có, ứng với \\(t=0\\)."
       }
     ],
     "exercise_type": "INTERACTIVE",
@@ -7035,19 +7035,19 @@
     "options": [
       {
         "id": "A",
-        "text": "Tâm \\((-2;0;0)\\), R=2."
+        "text": "Tâm \\((-2;0;0)\\), \\(R=2\\)."
       },
       {
         "id": "B",
-        "text": "Tâm \\((2;0;0)\\), R=2."
+        "text": "Tâm \\((2;0;0)\\), \\(R=2\\)."
       },
       {
         "id": "C",
-        "text": "Tâm \\((2;0;0)\\), R=4."
+        "text": "Tâm \\((2;0;0)\\), \\(R=4\\)."
       },
       {
         "id": "D",
-        "text": "Tâm \\((4;0;0)\\), R=2."
+        "text": "Tâm \\((4;0;0)\\), \\(R=2\\)."
       }
     ],
     "exercise_type": "INTERACTIVE",
