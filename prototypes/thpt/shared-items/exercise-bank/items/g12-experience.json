@@ -58,7 +58,7 @@
     "content_version": "G12-EXP-XG6-20261127-01-P01",
     "stem": "Trên \\(\\mathbb R\\), CAS cho một nguyên hàm \\(F(x)=x^3-2x^2+5x\\) của \\(f(x)=3x^2-4x+5\\). Vì sao cần thêm C khi viết họ nguyên hàm?",
     "answer_key": "Mọi hàm \\(F(x)+C,\\ C\\in\\mathbb R\\) đều có đạo hàm f; mọi nguyên hàm trên miền này khác F một hằng số.",
-    "worked_solution": "Vì \\((F+C)'=F'=f\\), mọi F+C là nguyên hàm. Ngược lại, hiệu hai nguyên hàm trên \\(\\mathbb R\\) có đạo hàm bằng 0 nên là hằng số.",
+    "worked_solution": "Vì \\((F+C)'=F'=f\\), mọi \\(F+C\\) là nguyên hàm. Ngược lại, hiệu hai nguyên hàm trên \\(\\mathbb R\\) có đạo hàm bằng 0 nên là hằng số.",
     "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
     "skill_ids": [
       "G12-SGK-EXP01-O01"
@@ -66,7 +66,7 @@
     "problem_type_id": null,
     "difficulty": "UNDERSTAND",
     "hints": [
-      "Xét đạo hàm của F+C khi C là hằng số."
+      "Xét đạo hàm của \\(F+C\\) khi C là hằng số."
     ],
     "rubric": null,
     "interaction": {
@@ -112,7 +112,7 @@
     "content_version": "G12-EXP-XG6-20261127-01-A01",
     "stem": "Tìm họ nguyên hàm của \\(2\\cos(2x)+6x\\) trên \\(\\mathbb R\\).",
     "answer_key": "\\(\\sin(2x)+3x^2+C,\\ C\\in\\mathbb R\\)",
-    "worked_solution": "Đạo hàm của \\(\\sin(2x)\\) là \\(2\\cos(2x)\\), của \\(3x^2\\) là 6x. Vậy họ nguyên hàm là \\(\\sin(2x)+3x^2+C,\\ C\\in\\mathbb R\\).",
+    "worked_solution": "Đạo hàm của \\(\\sin(2x)\\) là \\(2\\cos(2x)\\), của \\(3x^2\\) là \\(6x\\). Vậy họ nguyên hàm là \\(\\sin(2x)+3x^2+C,\\ C\\in\\mathbb R\\).",
     "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
     "skill_ids": [
       "G12-SGK-EXP01-O01"
@@ -120,7 +120,7 @@
     "problem_type_id": null,
     "difficulty": "APPLY",
     "hints": [
-      "Kiểm hệ số khi lấy đạo hàm của sin(2x)."
+      "Kiểm hệ số khi lấy đạo hàm của \\(\\sin(2x)\\)."
     ],
     "rubric": null,
     "interaction": {
@@ -265,7 +265,7 @@
       },
       {
         "id": "D",
-        "text": "Đạo hàm của 2x đổi dấu khi đổi cận."
+        "text": "Đạo hàm của \\(2x\\) đổi dấu khi đổi cận."
       }
     ]
   },
@@ -274,7 +274,7 @@
     "content_version": "G12-EXP-XG6-20261127-01-A02",
     "stem": "Tính \\(\\int_{-1}^1 x^3\\,\\mathrm dx\\) và chọn lý do đúng.",
     "answer_key": "0, vì hàm lẻ trên đoạn đối xứng qua 0.",
-    "worked_solution": "Hàm \\(f(x)=x^3\\) lẻ vì \\(f(-x)=-f(x)\\). Hai phần tích phân trên [−1;0] và [0;1] triệt tiêu, nên tích phân bằng 0.",
+    "worked_solution": "Hàm \\(f(x)=x^3\\) lẻ vì \\(f(-x)=-f(x)\\). Hai phần tích phân trên \\([-1;0]\\) và \\([0;1]\\) triệt tiêu, nên tích phân bằng 0.",
     "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
     "skill_ids": [
       "G12-SGK-EXP01-O02"
@@ -315,11 +315,11 @@
       },
       {
         "id": "C",
-        "text": "1/2, vì cộng độ lớn diện tích hai phía."
+        "text": "\\(\\frac12\\), vì cộng độ lớn diện tích hai phía."
       },
       {
         "id": "D",
-        "text": "1/4, vì chỉ tính tích phân từ 0 đến 1."
+        "text": "\\(\\frac14\\), vì chỉ tính tích phân từ 0 đến 1."
       }
     ]
   },
@@ -328,7 +328,7 @@
     "content_version": "G12-EXP-XG6-20261127-01-C03",
     "stem": "Dùng quy tắc hình thang ghép với hai khoảng đều để xấp xỉ \\(\\int_0^2 x\\,\\mathrm dx\\). Tìm \\(T_2\\).",
     "answer_key": "2.",
-    "worked_solution": "Bước h=1; các giá trị hàm là 0, 1, 2. \\(T_2=1\\left(\\frac02+1+\\frac22\\right)=2\\). Đồ thị là đường thẳng nên xấp xỉ bằng đúng tích phân.",
+    "worked_solution": "Bước \\(h=1\\); các giá trị hàm là 0, 1, 2. \\(T_2=1\\left(\\frac02+1+\\frac22\\right)=2\\). Đồ thị là đường thẳng nên xấp xỉ bằng đúng tích phân.",
     "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
     "skill_ids": [
       "G12-SGK-EXP01-O03"
@@ -380,7 +380,7 @@
   {
     "item_id": "THPT-G12-EXP01-P03",
     "content_version": "G12-EXP-XG6-20261127-01-P03",
-    "stem": "Trong quy tắc hình thang ghép trên [a;b] chia đều, vì sao f(a), f(b) có trọng số \\(\\frac12\\), còn các nút giữa có trọng số 1?",
+    "stem": "Trong quy tắc hình thang ghép trên \\([a;b]\\) chia đều, vì sao \\(f(a)\\), \\(f(b)\\) có trọng số \\(\\frac12\\), còn các nút giữa có trọng số 1?",
     "answer_key": "Mỗi nút đầu/cuối chỉ thuộc một hình thang; mỗi nút giữa thuộc hai hình thang.",
     "worked_solution": "Trong mỗi hình thang, hai đầu đều có trọng số một nửa. Khi cộng, mỗi nút trong xuất hiện hai lần, thành trọng số 1; mỗi nút ngoài chỉ xuất hiện một lần.",
     "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
@@ -436,7 +436,7 @@
     "content_version": "G12-EXP-XG6-20261127-01-A03",
     "stem": "Dùng quy tắc hình thang ghép với hai khoảng đều để xấp xỉ \\(\\int_0^1 x^2\\,\\mathrm dx\\).",
     "answer_key": "\\(T_2=\\frac38\\)",
-    "worked_solution": "\\(h=\\frac12,\\ f(0)=0,\\ f(1/2)=\\frac14,\\ f(1)=1\\). Vậy \\(T_2=\\frac12\\left(0+\\frac14+\\frac12\\right)=\\frac38\\).",
+    "worked_solution": "\\(h=\\frac12,\\ f(0)=0,\\ f(\\frac12)=\\frac14,\\ f(1)=1\\). Vậy \\(T_2=\\frac12\\left(0+\\frac14+\\frac12\\right)=\\frac38\\).",
     "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
     "skill_ids": [
       "G12-SGK-EXP01-O03"
@@ -444,7 +444,7 @@
     "problem_type_id": null,
     "difficulty": "APPLY",
     "hints": [
-      "Tính giá trị hàm tại 0, 1/2 và 1."
+      "Tính giá trị hàm tại 0, \\(\\frac12\\) và 1."
     ],
     "rubric": null,
     "interaction": {
@@ -488,7 +488,7 @@
   {
     "item_id": "THPT-G12-EXP01-C04",
     "content_version": "G12-EXP-XG6-20261127-01-C04",
-    "stem": "Cho f có đạo hàm cấp hai liên tục trên [a;b], \\(|f''(x)|\\le M=2\\), b−a=1. Với n=5 khoảng đều, tính cận trên sai số \\(\\frac{M(b-a)^3}{12n^2}\\).",
+    "stem": "Cho f có đạo hàm cấp hai liên tục trên \\([a;b]\\), \\(|f''(x)|\\le M=2\\), \\(b-a=1\\). Với \\(n=5\\) khoảng đều, tính cận trên sai số \\(\\frac{M(b-a)^3}{12n^2}\\).",
     "answer_key": "\\(\\frac1{150}\\approx0{,}0066667\\)",
     "worked_solution": "\\(|I-T_5|\\le\\frac{2\\cdot1^3}{12\\cdot5^2}=\\frac1{150}\\approx0{,}0066667\\). Đây là cận trên, không khẳng định sai số thực bằng cận.",
     "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
@@ -498,7 +498,7 @@
     "problem_type_id": null,
     "difficulty": "UNDERSTAND",
     "hints": [
-      "Thay đúng n² vào mẫu số."
+      "Thay đúng \\(n^2\\) vào mẫu số."
     ],
     "rubric": null,
     "interaction": {
@@ -596,7 +596,7 @@
   {
     "item_id": "THPT-G12-EXP01-A04",
     "content_version": "G12-EXP-XG6-20261127-01-A04",
-    "stem": "Cho f có đạo hàm cấp hai liên tục trên [0;1] và \\(|f''(x)|\\le2\\). Chọn n nguyên dương nhỏ nhất để cận sai số hình thang ghép \\(\\frac{M(b-a)^3}{12n^2}\\) nhỏ hơn 0,01.",
+    "stem": "Cho f có đạo hàm cấp hai liên tục trên \\([0;1]\\) và \\(|f''(x)|\\le2\\). Chọn n nguyên dương nhỏ nhất để cận sai số hình thang ghép \\(\\frac{M(b-a)^3}{12n^2}\\) nhỏ hơn 0,01.",
     "answer_key": "5.",
     "worked_solution": "\\(\\frac1{6n^2}<0{,}01\\iff n^2>\\frac{100}{6}\\). Vì \\(4^2<\\frac{100}{6}<5^2\\), n nhỏ nhất là 5.",
     "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
@@ -606,7 +606,7 @@
     "problem_type_id": null,
     "difficulty": "APPLY",
     "hints": [
-      "Giải bất đẳng thức theo n² rồi kiểm hai số nguyên gần ngưỡng."
+      "Giải bất đẳng thức theo \\(n^2\\) rồi kiểm hai số nguyên gần ngưỡng."
     ],
     "rubric": null,
     "interaction": {
@@ -650,7 +650,7 @@
   {
     "item_id": "THPT-G12-EXP01-C05",
     "content_version": "G12-EXP-XG6-20261127-01-C05",
-    "stem": "Vận tốc tại t=0, 1, 2 giây lần lượt là 1, 3, 5 m/s. Dùng quy tắc hình thang ghép với hai khoảng để xấp xỉ độ dời.",
+    "stem": "Vận tốc tại \\(t=0\\), 1, 2 giây lần lượt là 1, 3, 5 m/s. Dùng quy tắc hình thang ghép với hai khoảng để xấp xỉ độ dời.",
     "answer_key": "6 m.",
     "worked_solution": "\\(T_2=1\\left(\\frac12+3+\\frac52\\right)=6\\) m. Đây là xấp xỉ độ dời từ dữ liệu, không khẳng định giá trị đúng nếu chưa biết vận tốc giữa các nút.",
     "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
@@ -758,7 +758,7 @@
   {
     "item_id": "THPT-G12-EXP01-A05",
     "content_version": "G12-EXP-XG6-20261127-01-A05",
-    "stem": "Diện tích mặt cắt tại x=0, 1, 3 cm lần lượt là 2, 4, 5 cm². Dùng quy tắc hình thang trên từng khoảng để xấp xỉ thể tích.",
+    "stem": "Diện tích mặt cắt tại \\(x=0\\), 1, 3 cm lần lượt là 2, 4, 5 cm². Dùng quy tắc hình thang trên từng khoảng để xấp xỉ thể tích.",
     "answer_key": "12 cm³.",
     "worked_solution": "\\(V\\approx1\\cdot\\frac{2+4}{2}+2\\cdot\\frac{4+5}{2}=3+9=12\\) cm³. Không dùng bước h chung khi các khoảng không đều.",
     "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
@@ -814,7 +814,7 @@
     "content_version": "G12-EXP-XG6-20261127-02-C01",
     "stem": "Hai điểm \\(P(1;2;0),\\ Q(1;2;3)\\) có hình chiếu vuông góc lên Oxy như thế nào?",
     "answer_key": "Cùng là \\((1;2;0)\\).",
-    "worked_solution": "Phép chiếu vuông góc lên Oxy giữ x, y và đặt z=0. Cả hai điểm đều chiếu thành \\((1;2;0)\\).",
+    "worked_solution": "Phép chiếu vuông góc lên Oxy giữ x, y và đặt \\(z=0\\). Cả hai điểm đều chiếu thành \\((1;2;0)\\).",
     "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
     "skill_ids": [
       "G12-SGK-EXP02-O01"
@@ -1082,7 +1082,7 @@
   {
     "item_id": "THPT-G12-EXP02-A02",
     "content_version": "G12-EXP-XG6-20261127-02-A02",
-    "stem": "Lăng trụ đứng có đáy tam giác \\(A(0;0;0),\\ B(2;0;0),\\ C(0;2;0)\\) và chiều cao h=4. Tính thể tích.",
+    "stem": "Lăng trụ đứng có đáy tam giác \\(A(0;0;0),\\ B(2;0;0),\\ C(0;2;0)\\) và chiều cao \\(h=4\\). Tính thể tích.",
     "answer_key": "8 đơn vị khối.",
     "worked_solution": "\\(AB=AC=2,\\ AB\\perp AC\\), nên \\(S_{ABC}=\\frac12\\cdot2\\cdot2=2\\). Vậy \\(V=2\\cdot4=8\\) đơn vị khối.",
     "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
@@ -1129,7 +1129,7 @@
       },
       {
         "id": "D",
-        "text": "8/3 đơn vị khối."
+        "text": "\\(\\frac83\\) đơn vị khối."
       }
     ]
   },
@@ -1300,7 +1300,7 @@
     "content_version": "G12-EXP-XG6-20261127-02-C04",
     "stem": "Cho dải Möbius \\(M(u,v)=\\left(\\left(1+\\frac v2\\cos\\frac u2\\right)\\cos u;\\left(1+\\frac v2\\cos\\frac u2\\right)\\sin u;\\frac v2\\sin\\frac u2\\right)\\), với \\(0\\le u\\le2\\pi,\\ -1\\le v\\le1\\). Tính \\(M(0,0)\\).",
     "answer_key": "\\((1;0;0)\\)",
-    "worked_solution": "Thay u=0, v=0 vào ba tọa độ: \\(M(0,0)=(1;0;0)\\).",
+    "worked_solution": "Thay \\(u=0\\), \\(v=0\\) vào ba tọa độ: \\(M(0,0)=(1;0;0)\\).",
     "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
     "skill_ids": [
       "G12-SGK-EXP02-O04"
@@ -1308,7 +1308,7 @@
     "problem_type_id": null,
     "difficulty": "UNDERSTAND",
     "hints": [
-      "Thay u=0, v=0; dùng cos 0=1 và sin 0=0."
+      "Thay \\(u=0\\), \\(v=0\\); dùng \\(\\cos0=1\\) và \\(\\sin0=0\\)."
     ],
     "rubric": null,
     "interaction": {
@@ -1354,7 +1354,7 @@
     "content_version": "G12-EXP-XG6-20261127-02-P04",
     "stem": "Cho dải Möbius \\(M(u,v)=\\left(\\left(1+\\frac v2\\cos\\frac u2\\right)\\cos u;\\left(1+\\frac v2\\cos\\frac u2\\right)\\sin u;\\frac v2\\sin\\frac u2\\right)\\), với \\(0\\le u\\le2\\pi,\\ -1\\le v\\le1\\). Chọn phép tính giải thích đúng quy tắc ghép hai đầu dải.",
     "answer_key": "\\(M(0,v)=M(2\\pi,-v)=\\left(1+\\frac v2;0;0\\right)\\)",
-    "worked_solution": "Tại u=0, \\(M(0,v)=(1+v/2;0;0)\\). Tại u=2π, \\(\\cos\\pi=-1,\\ \\sin\\pi=0\\), nên \\(M(2\\pi,-v)=(1+v/2;0;0)\\). Hai đầu ghép với tham số ngang đảo dấu.",
+    "worked_solution": "Tại \\(u=0\\), \\(M(0,v)=(1+\\frac v2;0;0)\\). Tại \\(u=2\\pi\\), \\(\\cos\\pi=-1,\\ \\sin\\pi=0\\), nên \\(M(2\\pi,-v)=(1+\\frac v2;0;0)\\). Hai đầu ghép với tham số ngang đảo dấu.",
     "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
     "skill_ids": [
       "G12-SGK-EXP02-O04"
@@ -1362,7 +1362,7 @@
     "problem_type_id": null,
     "difficulty": "APPLY",
     "hints": [
-      "Tại u=2π, cos(u/2) bằng −1; hãy thay tham số −v."
+      "Tại \\(u=2\\pi\\), \\(\\cos\\frac u2\\) bằng −1; hãy thay tham số −v."
     ],
     "rubric": null,
     "interaction": {
@@ -1408,7 +1408,7 @@
     "content_version": "G12-EXP-XG6-20261127-02-A04",
     "stem": "Cho dải Möbius \\(M(u,v)=\\left(\\left(1+\\frac v2\\cos\\frac u2\\right)\\cos u;\\left(1+\\frac v2\\cos\\frac u2\\right)\\sin u;\\frac v2\\sin\\frac u2\\right)\\), với \\(0\\le u\\le2\\pi,\\ -1\\le v\\le1\\). Tính \\(M(0,-1)\\) và \\(M(2\\pi,1)\\).",
     "answer_key": "\\(M(0,-1)=M(2\\pi,1)=\\left(\\frac12;0;0\\right)\\)",
-    "worked_solution": "Tại u=0, v=−1, tọa độ thứ nhất bằng \\(1-\\frac12=\\frac12\\); hai tọa độ còn lại bằng 0. Tại u=2π, v=1, \\(\\cos\\pi=-1\\), nên cũng nhận \\((\\frac12;0;0)\\). Hai đầu ghép tại cùng điểm.",
+    "worked_solution": "Tại \\(u=0\\), \\(v=-1\\), tọa độ thứ nhất bằng \\(1-\\frac12=\\frac12\\); hai tọa độ còn lại bằng 0. Tại \\(u=2\\pi\\), \\(v=1\\), \\(\\cos\\pi=-1\\), nên cũng nhận \\((\\frac12;0;0)\\). Hai đầu ghép tại cùng điểm.",
     "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
     "skill_ids": [
       "G12-SGK-EXP02-O04"
@@ -1416,7 +1416,7 @@
     "problem_type_id": null,
     "difficulty": "APPLY",
     "hints": [
-      "Tính riêng các giá trị cos và sin tại u=0 và u=2π."
+      "Tính riêng các giá trị cos và sin tại \\(u=0\\) và \\(u=2\\pi\\)."
     ],
     "rubric": null,
     "interaction": {
