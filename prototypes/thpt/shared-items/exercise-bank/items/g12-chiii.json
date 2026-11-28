@@ -2078,9 +2078,9 @@
   {
     "item_id": "THPT-G12-B09-T02",
     "content_version": "SGK-G12-CHIII-BANK-CANDIDATE-20261127-THPT-G12-B09-T02",
-    "stem": "Bốn lớp liên tiếp có tần số lần lượt 6, 14, 12, 8. Tính tổng tần số n và xác định lớp chứa mỗi mốc \\(n/4,\\ 3n/4\\). Chọn phương án đúng sau khi tự giải.",
-    "answer_key": "n=40; mốc n/4 ở lớp 2; mốc 3n/4 ở lớp 3.",
-    "worked_solution": "Tổng \\(n=6+14+12+8=40\\). Tần số tích lũy lần lượt là 6, 20, 32, 40. Vì \\(6<10\\le20\\), mốc \\(n/4=10\\) thuộc lớp 2. Vì \\(20<30\\le32\\), mốc \\(3n/4=30\\) thuộc lớp 3. Chưa có cận lớp nên chưa tính được giá trị cụ thể của \\(Q_1,Q_3\\).",
+    "stem": "Bốn lớp liên tiếp có tần số lần lượt 6, 14, 12, 8. Tính tổng tần số n và xác định lớp chứa mỗi mốc \\(\\frac n4,\\ \\frac{3n}{4}\\). Chọn phương án đúng sau khi tự giải.",
+    "answer_key": "\\(n=40\\); mốc \\(\\frac n4\\) ở lớp 2; mốc \\(\\frac{3n}{4}\\) ở lớp 3.",
+    "worked_solution": "Tổng \\(n=6+14+12+8=40\\). Tần số tích lũy lần lượt là 6, 20, 32, 40. Vì \\(6<10\\le20\\), mốc \\(\\frac n4=10\\) thuộc lớp 2. Vì \\(20<30\\le32\\), mốc \\(\\frac{3n}{4}=30\\) thuộc lớp 3. Chưa có cận lớp nên chưa tính được giá trị cụ thể của \\(Q_1,Q_3\\).",
     "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
     "skill_ids": [
       "G12-CHIII-B09-O04"
@@ -2123,19 +2123,19 @@
     "options": [
       {
         "id": "A",
-        "text": "n=40; cả hai mốc ở lớp 2."
+        "text": "\\(n=40\\); cả hai mốc ở lớp 2."
       },
       {
         "id": "B",
-        "text": "n=40; mốc n/4 ở lớp 1; mốc 3n/4 ở lớp 4."
+        "text": "\\(n=40\\); mốc \\(\\frac n4\\) ở lớp 1; mốc \\(\\frac{3n}{4}\\) ở lớp 4."
       },
       {
         "id": "C",
-        "text": "n=40; mốc n/4 ở lớp 2; mốc 3n/4 ở lớp 3."
+        "text": "\\(n=40\\); mốc \\(\\frac n4\\) ở lớp 2; mốc \\(\\frac{3n}{4}\\) ở lớp 3."
       },
       {
         "id": "D",
-        "text": "n=32; mốc n/4 ở lớp 2; mốc 3n/4 ở lớp 3."
+        "text": "\\(n=32\\); mốc \\(\\frac n4\\) ở lớp 2; mốc \\(\\frac{3n}{4}\\) ở lớp 3."
       }
     ],
     "exercise_type": "INTERACTIVE"
@@ -2145,7 +2145,7 @@
     "content_version": "SGK-G12-CHIII-BANK-CANDIDATE-20261127-THPT-G12-B10-T01",
     "stem": "Hai quan sát có độ lệch so với trung bình lần lượt −3 và +3. Tổng độ lệch có phản ánh mức phân tán không? Tính tổng bình phương độ lệch. Chọn phương án đúng sau khi tự giải.",
     "answer_key": "Không; tổng độ lệch bằng 0 nhưng tổng bình phương độ lệch bằng 18.",
-    "worked_solution": "Hai độ lệch \\(-3\\) và \\(+3\\) có tổng bằng 0, dù mỗi số cách trung bình 3 đơn vị. Tổng bình phương độ lệch là \\((-3)^2+3^2=18\\). Đây là tổng bình phương, chưa phải phương sai. Nếu mẫu chỉ có hai quan sát này thì phương sai bằng \\(18/2=9\\).",
+    "worked_solution": "Hai độ lệch \\(-3\\) và \\(+3\\) có tổng bằng 0, dù mỗi số cách trung bình 3 đơn vị. Tổng bình phương độ lệch là \\((-3)^2+3^2=18\\). Đây là tổng bình phương, chưa phải phương sai. Nếu mẫu chỉ có hai quan sát này thì phương sai bằng \\(\\frac{18}{2}=9\\).",
     "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
     "skill_ids": [
       "G12-CHIII-B10-O02"
