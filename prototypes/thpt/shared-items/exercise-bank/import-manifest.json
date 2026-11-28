@@ -67,7 +67,7 @@
     "completed_interactive": 2237,
     "completed_written": 325,
     "partial_topic": null,
-    "next": "08.3 IN PROGRESS: 593/677; interactive complete; canonical Written pending. No CONTENT_READY.",
+    "next": "08.3 IN PROGRESS: 597/677. No CONTENT_READY.",
     "status": "CHECKLIST_08_XG5_BATCH_3_IN_PROGRESS",
     "completed_candidate_sgk_chapters": 24,
     "total_sgk_chapters": 24,
@@ -16511,17 +16511,85 @@
                   ],
                   "data_commit": "df3073fbefc3fa238037965d883003018d182be2",
                   "findings": "Direct review of SGK-only supplemental learner fields; normalized fractions and mathematical notation; unchanged item identity and scoring."
+                },
+                {
+                  "shard": "written-references.json",
+                  "source_path": "prototypes/thpt/shared-items/exercise-bank/written/HPT-G10-CHVI-WRI-15-01.md",
+                  "source_blob": "cee758ce7b948faef5dd7f90fd35f80849371f42",
+                  "source_kind": "WRITTEN_REFERENCE_ONLY",
+                  "evidence_cp": "08.3 direct scoped canonical correction",
+                  "records": [
+                    [
+                      "HPT-G10-CHVI-WRI-15-01",
+                      0,
+                      153
+                    ]
+                  ],
+                  "data_commit": "c6345ebc6f23ae3bef64a8160cc376854493a327",
+                  "findings": "Directly compared historical stem/hint/solution/rubric, normalized notation; exact readback.",
+                  "blob": "26490622af4c994c4ed10832f7f6730f3fbe207f"
+                },
+                {
+                  "shard": "written-references.json",
+                  "source_path": "prototypes/thpt/shared-items/exercise-bank/written/HPT-G10-CHVI-WRI-15-02.md",
+                  "source_blob": "6b0ec066a520da884edd6602a0c38784f321faf6",
+                  "source_kind": "WRITTEN_REFERENCE_ONLY",
+                  "evidence_cp": "08.3 direct scoped canonical correction",
+                  "records": [
+                    [
+                      "HPT-G10-CHVI-WRI-15-02",
+                      0,
+                      153
+                    ]
+                  ],
+                  "data_commit": "72aeb94df9a169cff1b8e6d8fe01deded6e512a7",
+                  "findings": "Directly compared historical stem/hint/solution/rubric, normalized notation; exact readback.",
+                  "blob": "26490622af4c994c4ed10832f7f6730f3fbe207f"
+                },
+                {
+                  "shard": "written-references.json",
+                  "source_path": "prototypes/thpt/shared-items/exercise-bank/written/HPT-G10-CHVI-WRI-17-01.md",
+                  "source_blob": "7bf90bb1dadbca4c76b2cdb06c143e8f9709fc96",
+                  "source_kind": "WRITTEN_REFERENCE_ONLY",
+                  "evidence_cp": "08.3 direct scoped canonical correction",
+                  "records": [
+                    [
+                      "HPT-G10-CHVI-WRI-17-01",
+                      0,
+                      153
+                    ]
+                  ],
+                  "data_commit": "a0d8b1534fb527a0f95cb2d67354d2974683200c",
+                  "findings": "Directly compared historical stem/hint/solution/rubric, normalized notation; exact readback.",
+                  "blob": "26490622af4c994c4ed10832f7f6730f3fbe207f"
+                },
+                {
+                  "shard": "written-references.json",
+                  "source_path": "prototypes/thpt/shared-items/exercise-bank/written/HPT-G10-CHVI-WRI-17-02.md",
+                  "source_blob": "d4cb71f4962ac10f58f43ffaaee406b08d513b50",
+                  "source_kind": "WRITTEN_REFERENCE_ONLY",
+                  "evidence_cp": "08.3 direct scoped canonical correction",
+                  "records": [
+                    [
+                      "HPT-G10-CHVI-WRI-17-02",
+                      0,
+                      153
+                    ]
+                  ],
+                  "data_commit": "97667a750430f2f741e5a5f3f765ed3f4388a2d6",
+                  "findings": "Directly compared historical stem/hint/solution/rubric, normalized notation; exact readback.",
+                  "blob": "26490622af4c994c4ed10832f7f6730f3fbe207f"
                 }
               ],
               "completed_interactive": 593,
-              "completed_written": 0,
+              "completed_written": 4,
               "remaining_interactive": 0,
-              "remaining_written": 84,
+              "remaining_written": 80,
               "counts": {
-                "completed": 593,
+                "completed": 597,
                 "total": 677
               },
-              "next": "Complete 84 SGK-only canonical Written records."
+              "next": "Complete remaining 80 canonical Written."
             }
           }
         ],
