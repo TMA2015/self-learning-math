@@ -26,22 +26,26 @@ for(const file of files){
  let section=null,next=0;
  for(const [idx,line] of c.split("\n").entries()){
   const where=rel+":"+(idx+1);
-  if(/^#{2,3}\s/.test(line)){
-   if(/\b(?:WHY|WHAT|HOW|FORMAL|DEEPENING|PED[1-6]|D[1-6])\b|VD-G11-B\d+|§\d+/u.test(line))
+  // Current Golden lessons use four MkDocs content tabs with indented H3s.
+  const tab=/^=== "(Khám phá kiến thức|Kiến thức SGK|Ví dụ|Lỗi thường gặp)"\s*$/.exec(line);
+  if(tab){section=["Khám phá kiến thức","Kiến thức SGK","Ví dụ","Lỗi thường gặp"].indexOf(tab[1])+1;next=0;continue;}
+  const heading=line.trimStart();
+  if(/^#{2,3}\s/.test(heading)){
+   if(/\b(?:WHY|WHAT|HOW|FORMAL|DEEPENING|PED[1-6]|D[1-6])\b|VD-G11-B\d+|§\d+/u.test(heading))
     problems.push(where+" internal QA label visible: "+line);
-   if(/^### (?:\d+[A-Z]|§\d+)/u.test(line))
+   if(/^### (?:\d+[A-Z]|§\d+)/u.test(heading))
     problems.push(where+" orphan/lettered numbered section: "+line);
   }
-  const main=/^## (\d+)\.\s/.exec(line);
+  const main=/^## (\d+)\.\s/.exec(heading);
   if(main){section=Number(main[1]);next=0;continue;}
-  if(/^##\s/.test(line)){section=null;next=0;continue;}
-  const sub=/^### (\d+)\.(\d+)\.\s/.exec(line);
+  if(/^##\s/.test(heading)){section=null;next=0;continue;}
+  const sub=/^### (\d+)\.(\d+)\.\s/.exec(heading);
   if(sub){
    headings++;
    if(section===null||Number(sub[1])!==section||Number(sub[2])!==next+1)
     problems.push(where+" broken hierarchy, expected "+section+"."+(next+1)+" but got "+line);
    next=Number(sub[2]);
-  }else if(/^### \d+\.\s/.test(line))problems.push(where+" orphan numeric H3: "+line);
+  }else if(/^### \d+\.\s/.test(heading))problems.push(where+" orphan numeric H3: "+line);
  }
  rawPowers+=(c.match(/\^[A-Za-z0-9({\-+]/g)||[]).length;
  inlineMath+=(c.match(/\x60[^\x60]*\^[^\x60]*\x60/g)||[]).length;

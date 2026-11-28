@@ -70,6 +70,8 @@ def parse_blueprint():
 
 def markdown_link_targets(text):
     """Lấy target của link Markdown thường, bỏ qua ảnh Markdown."""
+    # TeX uses bracket-parenthesis combinations, e.g. [-sin(u)](-2), not links.
+    text = re.sub(r"\\\(.*?\\\)|\\\[.*?\\\]", "", strip_fenced_code(text), flags=re.DOTALL)
     pattern = re.compile(r"(?<!!)\[[^\]]*\]\(([^)\n]+)\)")
 
     for raw in pattern.findall(text):
@@ -108,6 +110,10 @@ def split_internal_target(source, target):
         candidate = ROOT / path_part.lstrip("/")
     else:
         candidate = source.parent / path_part
+        # MkDocs directory URLs on non-index pages are relative to /page/.
+        # Keep ordinary source-relative Markdown paths unchanged.
+        if path_part.endswith('/') and source.name != 'index.md' and not candidate.exists():
+            candidate = source.with_suffix('') / path_part
 
     return candidate.resolve(), fragment
 
@@ -156,11 +162,29 @@ def markdown_anchors(path):
 
     # Explicit stable anchors are allowed in Markdown source too.
     # This supports editorial IDs that survive changes to translated headings.
-    for explicit in re.finditer(r"""<a\s+[^>]*?id=['"]([^'"]+)['"][^>]*>""", text, re.IGNORECASE):
+    for explicit in re.finditer(r"""<[A-Za-z][\w:-]*\b[^>]*?\s+id\s*=\s*['"]([^'"]+)['"][^>]*>""", text, re.IGNORECASE):
         anchors.add(explicit.group(1))
     for explicit in re.finditer(r"\{#([A-Za-z][A-Za-z0-9_.:-]*)\}", text):
         anchors.add(explicit.group(1))
 
+    # Grade 12 Golden hubs generate lesson-group anchors from the public bank.
+    # Require the real hub marker, exact existing loader/bank pair, and CORE item.
+    rel = path.relative_to(ROOT.resolve()).as_posix()
+    hub = re.fullmatch(r"thpt-preview/sgk/lop-12/chuong-(i|ii|iii|iv|v|vi)/luyen-tap\.md", rel)
+    if hub:
+        chapter = hub.group(1)
+        loaders = sorted((ROOT / "assets/javascripts").glob(f"thpt-g12-ch{chapter}-b*-r*.js"))
+        if f"data-g12-ch{chapter}-hub" in text and len(loaders) == 1:
+            loader = loaders[0].read_text(encoding="utf-8")
+            bank_ref = re.search(r'new URL\("\.\./data/([^"]+\.json)"', loader)
+            if bank_ref and re.search(r'lesson\.toLowerCase\(\)\s*\+\s*(?:"-"\+)?\(practice\?"-?practice":"-?core"\)', loader):
+                bank = ROOT / "assets/data" / bank_ref.group(1)
+                if bank.is_file():
+                    data = json.loads(bank.read_text(encoding="utf-8"))
+                    for item in data.get("items", []):
+                        lesson = item.get("lesson_id", "")
+                        if re.fullmatch(r"B\d{2}", lesson) and item.get("role") in {"CORE", "SGK_CORE"} and not item.get("optional_after_b17"):
+                            anchors.add(lesson.lower() + "-core")
     return anchors
 
 
@@ -264,6 +288,8 @@ for source in sorted(ROOT.rglob("*.md")):
             continue
 
         target_file = target / "index.md" if target.is_dir() else target
+        if not target_file.exists() and target.suffix == "" and target.with_suffix(".md").is_file():
+            target_file = target.with_suffix(".md")
 
         if not target_file.exists():
             issues.append(f"{source.as_posix()}: link nội bộ hỏng -> {raw_target}")

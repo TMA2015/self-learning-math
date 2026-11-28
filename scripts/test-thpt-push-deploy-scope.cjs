@@ -28,6 +28,8 @@ function isNonSiteFile(p) {
    "prototypes/thpt/THPT_UNIFIED_LEARNING_CONTENT_STANDARD_v1.0_20261102.md",
    "prototypes/thpt/SGK_11_12_AUTHORING_CHECKLIST_OWNER_RESET_20261122.md", // existing authoring-only checklist, never published
    "prototypes/thpt/THPT_TWO_LANE_SOURCE_LOCKED_HANDOFF_CONTRACT_v2_20261102.md",
+   "prototypes/thpt/THPT_TOPIC_AUTHORING_CHECKLIST.md", // non-site governance checklist
+   "check_roadmap_dependencies.py", // read-only QA, never website code
    "AGENTS.md"
  ];
  return p.startsWith(".github/")||
@@ -52,7 +54,8 @@ function selfTest(){
    "prototypes/thpt/content-drafts/topic-functions/R18.md",
    "prototypes/thpt/release-queue/REGISTER.md","AGENTS.md","scripts/test-thpt-knowledge-model-v3.cjs",
    "scripts/audit-thpt-sgk-79-editorial.cjs",
-   "prototypes/thpt/SGK_11_12_AUTHORING_CHECKLIST_OWNER_RESET_20261122.md"];
+   "prototypes/thpt/SGK_11_12_AUTHORING_CHECKLIST_OWNER_RESET_20261122.md",
+   "prototypes/thpt/THPT_TOPIC_AUTHORING_CHECKLIST.md","check_roadmap_dependencies.py"];
  assert.equal(decide(safe).deploy,false,"Known non-site QA/governance changes must not auto-deploy");
  for(const p of ["docs/thpt-preview/sgk/chuong-vi/bai-18.md","docs/thpt-preview/chuyen-de/ham-so/kien-thuc.md",
    "docs/assets/javascripts/firebase-gemini-v1.js","docs/assets/data/thpt-g10-readiness/CHVI.json",
