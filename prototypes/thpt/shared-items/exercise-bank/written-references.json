@@ -2886,9 +2886,11 @@
   {
     "item_id": "THPT-G10-CHIV-W07",
     "source": {
-      "blob": "18c29d7f60448a0a52d5b9f5aa5002e0f331defd",
+      "blob": "a22c0778390186589a64eb6602f6efaf0ddf1c6b",
       "heading_id": "THPT-G10-CHIV-W07",
-      "revision_scope": "HISTORICAL_CANONICAL_PRESERVED_MATH_RUBRIC_REVIEWED_NOTATION_AND_CUTOVER_PENDING"
+      "revision_scope": "XG5_08_3_CANONICAL_BANK_CORRECTION_HISTORICAL_PROJECTION_PRESERVED",
+      "path": "prototypes/thpt/shared-items/exercise-bank/written/THPT-G10-CHIV-W07.md",
+      "previous_source_blob": "18c29d7f60448a0a52d5b9f5aa5002e0f331defd"
     },
     "existing_library_projection": {
       "path": "docs/thpt-preview/thu-vien/tu-luan-chuong-iv-b07-b08.md",
@@ -2904,15 +2906,17 @@
       "G10-B07-DIRECTION",
       "G10-B07-LENGTH"
     ],
-    "content_version": "SGK-G10-BANK-WRITTEN-CANDIDATE-20261127-THPT-G10-CHIV-W07",
+    "content_version": "SGK-G10-BANK-WRITTEN-CANDIDATE-20261127-THPT-G10-CHIV-W07.XG5",
     "status": "AUTHOR_WRITTEN_CANDIDATE_SOURCE_REVIEWED"
   },
   {
     "item_id": "THPT-G10-CHIV-W08-ANCHOR",
     "source": {
-      "blob": "18c29d7f60448a0a52d5b9f5aa5002e0f331defd",
+      "blob": "0a20c610d1e3743f39c8c7d64a735b7879a77bb3",
       "heading_id": "THPT-G10-CHIV-W08-ANCHOR",
-      "revision_scope": "HISTORICAL_CANONICAL_PRESERVED_MATH_RUBRIC_REVIEWED_NOTATION_AND_CUTOVER_PENDING"
+      "revision_scope": "XG5_08_3_CANONICAL_BANK_CORRECTION_HISTORICAL_PROJECTION_PRESERVED",
+      "path": "prototypes/thpt/shared-items/exercise-bank/written/THPT-G10-CHIV-W08-ANCHOR.md",
+      "previous_source_blob": "18c29d7f60448a0a52d5b9f5aa5002e0f331defd"
     },
     "existing_library_projection": {
       "path": "docs/thpt-preview/thu-vien/tu-luan-chuong-iv-b07-b08.md",
@@ -2928,7 +2932,7 @@
       "G10-B08-CENTROID",
       "G10-B08-TRIANGLE"
     ],
-    "content_version": "SGK-G10-BANK-WRITTEN-CANDIDATE-20261127-THPT-G10-CHIV-W08-ANCHOR",
+    "content_version": "SGK-G10-BANK-WRITTEN-CANDIDATE-20261127-THPT-G10-CHIV-W08-ANCHOR.XG5",
     "status": "AUTHOR_WRITTEN_CANDIDATE_SOURCE_REVIEWED"
   },
   {
@@ -3049,9 +3053,11 @@
   {
     "item_id": "THPT-G10-CHIV-W10-RIVER-TR01",
     "source": {
-      "blob": "cedf2a952624095d9135e04a84dc469e22ec53e5",
+      "blob": "6bb2f55667cb395ccda4b62c08611d88e4d8d9de",
       "heading_id": "THPT-G10-CHIV-W10-RIVER-TR01",
-      "revision_scope": "HISTORICAL_CANONICAL_PRESERVED_MATH_RUBRIC_REVIEWED_NOTATION_AND_CUTOVER_PENDING"
+      "revision_scope": "XG5_08_3_CANONICAL_BANK_CORRECTION_HISTORICAL_PROJECTION_PRESERVED",
+      "path": "prototypes/thpt/shared-items/exercise-bank/written/THPT-G10-CHIV-W10-RIVER-TR01.md",
+      "previous_source_blob": "cedf2a952624095d9135e04a84dc469e22ec53e5"
     },
     "existing_library_projection": {
       "path": "docs/thpt-preview/thu-vien/tu-luan-chuong-iv-b09-b11.md",
@@ -3066,7 +3072,7 @@
       "G10-B10-OPERATIONS",
       "G10-B10-NORM_DISTANCE"
     ],
-    "content_version": "SGK-G10-BANK-WRITTEN-CANDIDATE-20261127-THPT-G10-CHIV-W10-RIVER-TR01",
+    "content_version": "SGK-G10-BANK-WRITTEN-CANDIDATE-20261127-THPT-G10-CHIV-W10-RIVER-TR01.XG5",
     "status": "AUTHOR_WRITTEN_CANDIDATE_SOURCE_REVIEWED"
   },
   {
@@ -3631,9 +3637,11 @@
   {
     "item_id": "THPT-G10-CHVII-W22-ELLIPSE-TR01",
     "source": {
-      "blob": "ccad1c7885094ebccf29236d6a89aa7c86c1f5ea",
+      "blob": "266f47e90efa1051c4e6e44e5bff53ae90fb16cc",
       "heading_id": "THPT-G10-CHVII-W22-ELLIPSE-TR01",
-      "revision_scope": "HISTORICAL_CANONICAL_PRESERVED_MATH_RUBRIC_REVIEWED_NOTATION_AND_CUTOVER_PENDING"
+      "revision_scope": "XG5_08_3_CANONICAL_BANK_CORRECTION_HISTORICAL_PROJECTION_PRESERVED",
+      "path": "prototypes/thpt/shared-items/exercise-bank/written/THPT-G10-CHVII-W22-ELLIPSE-TR01.md",
+      "previous_source_blob": "ccad1c7885094ebccf29236d6a89aa7c86c1f5ea"
     },
     "existing_library_projection": {
       "path": "docs/thpt-preview/thu-vien/tu-luan-chuong-vii.md",
@@ -3648,15 +3656,17 @@
       "G10-B22-ELLIPSE_PARAMETERS",
       "G10-B22-CONIC_MODEL"
     ],
-    "content_version": "SGK-G10-BANK-WRITTEN-CANDIDATE-20261127-THPT-G10-CHVII-W22-ELLIPSE-TR01",
+    "content_version": "SGK-G10-BANK-WRITTEN-CANDIDATE-20261127-THPT-G10-CHVII-W22-ELLIPSE-TR01.XG5",
     "status": "AUTHOR_WRITTEN_CANDIDATE_SOURCE_REVIEWED"
   },
   {
     "item_id": "THPT-G10-CHVII-W22-HYPERBOLA-TR01",
     "source": {
-      "blob": "ccad1c7885094ebccf29236d6a89aa7c86c1f5ea",
+      "blob": "973544c629a23577e09eacac55edd9bf496c1b4e",
       "heading_id": "THPT-G10-CHVII-W22-HYPERBOLA-TR01",
-      "revision_scope": "HISTORICAL_CANONICAL_PRESERVED_MATH_RUBRIC_REVIEWED_NOTATION_AND_CUTOVER_PENDING"
+      "revision_scope": "XG5_08_3_CANONICAL_BANK_CORRECTION_HISTORICAL_PROJECTION_PRESERVED",
+      "path": "prototypes/thpt/shared-items/exercise-bank/written/THPT-G10-CHVII-W22-HYPERBOLA-TR01.md",
+      "previous_source_blob": "ccad1c7885094ebccf29236d6a89aa7c86c1f5ea"
     },
     "existing_library_projection": {
       "path": "docs/thpt-preview/thu-vien/tu-luan-chuong-vii.md",
@@ -3671,7 +3681,7 @@
       "G10-B22-HYPERBOLA_PARAMETERS",
       "G10-B22-CONIC_MODEL"
     ],
-    "content_version": "SGK-G10-BANK-WRITTEN-CANDIDATE-20261127-THPT-G10-CHVII-W22-HYPERBOLA-TR01",
+    "content_version": "SGK-G10-BANK-WRITTEN-CANDIDATE-20261127-THPT-G10-CHVII-W22-HYPERBOLA-TR01.XG5",
     "status": "AUTHOR_WRITTEN_CANDIDATE_SOURCE_REVIEWED"
   },
   {
@@ -5500,9 +5510,11 @@
   {
     "item_id": "THPT-G10-CHIX-W27-ANCHOR-01",
     "source": {
-      "blob": "fe0c6486eef27392d116c076d848c372c95ec881",
+      "blob": "0887458e484079492ad73ce4d0fee1d81b024c3c",
       "heading_id": "THPT-G10-CHIX-W27-ANCHOR-01",
-      "revision_scope": "HISTORICAL_CANONICAL_PRESERVED_MATH_RUBRIC_REVIEWED_NOTATION_AND_CUTOVER_PENDING"
+      "revision_scope": "XG5_08_3_CANONICAL_BANK_CORRECTION_HISTORICAL_PROJECTION_PRESERVED",
+      "path": "prototypes/thpt/shared-items/exercise-bank/written/THPT-G10-CHIX-W27-ANCHOR-01.md",
+      "previous_source_blob": "fe0c6486eef27392d116c076d848c372c95ec881"
     },
     "existing_library_projection": {
       "path": "docs/thpt-preview/thu-vien/tu-luan-chuong-ix.md",
@@ -5517,7 +5529,7 @@
       "G10-B27-COUNTING_OUTCOMES",
       "G10-B27-COMPLEMENT_PROBABILITY"
     ],
-    "content_version": "SGK-G10-BANK-WRITTEN-CANDIDATE-20261127-THPT-G10-CHIX-W27-ANCHOR-01",
+    "content_version": "SGK-G10-BANK-WRITTEN-CANDIDATE-20261127-THPT-G10-CHIX-W27-ANCHOR-01.XG5",
     "status": "AUTHOR_WRITTEN_CANDIDATE_SOURCE_REVIEWED"
   },
   {
