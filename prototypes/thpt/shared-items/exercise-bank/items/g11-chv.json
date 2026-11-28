@@ -1624,7 +1624,7 @@
     "item_id": "THPT-G11-B15-KFT01",
     "content_version": "SGK-G11-CHV-BANK-CANDIDATE-20261127-THPT-G11-B15-KFT01",
     "stem": "Dãy \\(2+\\frac1n\\), với n nguyên dương, tiến gần số nào? Tại sao không cần có số hạng nào đúng bằng số đó? Chọn phương án đúng sau khi tự giải thích.",
-    "answer_key": "Giới hạn bằng 2; mọi số hạng lớn hơn 2 nhưng khoảng cách \\(1/n\\) tiến về 0.",
+    "answer_key": "Giới hạn bằng 2; mọi số hạng lớn hơn 2 nhưng khoảng cách \\(\\frac1n\\) tiến về 0.",
     "worked_solution": "Với n nguyên dương, khi n tăng không giới hạn thì \\(\\frac1n\\to0\\). Do đó \\(2+\\frac1n\\to2\\). Mỗi số hạng lớn hơn 2, nhưng khoảng cách \\(\\frac1n\\) có thể nhỏ tùy ý khi n đủ lớn. Giới hạn không đòi hỏi có số hạng bằng giá trị giới hạn.",
     "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
     "skill_ids": [
@@ -1667,7 +1667,7 @@
       },
       {
         "id": "B",
-        "text": "Giới hạn bằng 2; mọi số hạng lớn hơn 2 nhưng khoảng cách \\(1/n\\) tiến về 0."
+        "text": "Giới hạn bằng 2; mọi số hạng lớn hơn 2 nhưng khoảng cách \\(\\frac1n\\) tiến về 0."
       },
       {
         "id": "C",
@@ -1675,7 +1675,7 @@
       },
       {
         "id": "D",
-        "text": "Giới hạn bằng 0 vì \\(1/n\\) tiến về 0."
+        "text": "Giới hạn bằng 0 vì \\(\\frac1n\\) tiến về 0."
       }
     ],
     "exercise_type": "INTERACTIVE"
@@ -1685,7 +1685,7 @@
     "content_version": "SGK-G11-CHV-BANK-CANDIDATE-20261127-THPT-G11-B17-KFT01",
     "stem": "Giả sử \\(\\lim_{x\\to a}f(x)=3\\) nhưng \\(f(a)=5\\). Hàm có liên tục tại a không? Vì sao? Chọn phương án đúng sau khi tự giải thích.",
     "answer_key": "Không; \\(\\lim_{x\\to a}f(x)=3\\ne f(a)=5\\).",
-    "worked_solution": "Hàm liên tục tại a nếu f(a) xác định, giới hạn tại a tồn tại và \\(\\lim_{x\\to a}f(x)=f(a)\\). Ở đây giới hạn bằng 3 còn giá trị tại a bằng 5. Vì \\(3\\ne5\\), hàm không liên tục tại a.",
+    "worked_solution": "Hàm liên tục tại a nếu \\(f(a)\\) xác định, giới hạn tại a tồn tại và \\(\\lim_{x\\to a}f(x)=f(a)\\). Ở đây giới hạn bằng 3 còn giá trị tại a bằng 5. Vì \\(3\\ne5\\), hàm không liên tục tại a.",
     "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
     "skill_ids": [
       "G11-B17-CONTINUITY_POINT"
@@ -1727,7 +1727,7 @@
       },
       {
         "id": "B",
-        "text": "Có, vì f(a) xác định."
+        "text": "Có, vì \\(f(a)\\) xác định."
       },
       {
         "id": "C",
