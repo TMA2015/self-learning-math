@@ -1,6 +1,6 @@
 {
   "manifest_version": "2.0-compact",
-  "status": "Q18_CONTENT_CHECK_PENDING",
+  "status": "AUTHOR_SELF_VERIFIED_SOURCE_LOCKED",
   "base_commit": "a8f2d63e52335c1c686a567334b4f26d43bac0d3",
   "scope": "Public shared THPT exercise bank: CD01–22, all 24 SGK chapters G10–G12, and 3 supplementary groups; 79 SGK lessons. Scoped migration only, not a new verdict on unchanged Knowledge or independent assessment.",
   "counts": {
@@ -19,7 +19,7 @@
     "authoring_answer_draft_items": 18
   },
   "counts_scope": "Historical import inventory retained verbatim from pre-compaction snapshot; not live authoring completion totals. Recompute from relevant item/placement shards for current inventory when needed.",
-  "academic_audit": "X_G5_SOURCE_NOTATION_COMPLETE_Q18_RECONCILIATION_PENDING",
+  "academic_audit": "Q18_AUTHOR_SELF_VERIFIED_APPLICABLE_EXERCISE_BANK_SCOPE",
   "interaction_conversion": "Candidate authoring and scoped review complete; source locked; RELEASE projection and runtime integration not performed.",
   "release_authorization": false,
   "public_legacy_selfcheck_note": "163 already-public historical G10/G11 client items under #662 plus 10 G12 ChI public self-check; no private RD1, independent credit or Mastery.",
@@ -58,7 +58,7 @@
     "note": "Complete original JSON preserved byte-for-byte in Git at this commit/blob, including every nested field, import/source/projection map, flag, review, ID, receipt and checkpoint. Retrieve by exact commit/path or blob SHA; select required JSON key programmatically. No history rewrite, no separate archive file."
   },
   "current_progress": {
-    "as_of_commit": "040a704a0e204e0dc3e1cc627c56e173fa0c2f3b",
+    "as_of_commit": "47cf562434d0174d508528ee8224750fd516dff2",
     "latest_issue_checkpoint": "https://github.com/TMA2015/self-learning-math/issues/1090",
     "completed_candidate_topics": 22,
     "total_topics": 22,
@@ -67,8 +67,8 @@
     "completed_interactive": 2237,
     "completed_written": 325,
     "partial_topic": null,
-    "next": "09 — re-sign exact Q18 scope and restore single V2/ready/REGISTER; then 10 release intake handoff.",
-    "status": "CHECKLIST_08_XG5_COMPLETE_CHECKLIST09_PENDING",
+    "next": "Re-sign single Q18 receipt and V2/ready/REGISTER; no RELEASE authorization.",
+    "status": "AUTHOR_SELF_VERIFIED_SOURCE_LOCKED",
     "completed_candidate_sgk_chapters": 24,
     "total_sgk_chapters": 24,
     "completed_sgk_chapter_ids": [
@@ -115,8 +115,8 @@
   "global_reconciliation": {
     "current_checkpoint_key": "checklist09_final_reconciliation_20261128",
     "checklist09_final_reconciliation_20261128": {
-      "data_commit": "db393c796c9a0ee83aca34ff720893f98cdad994",
-      "previous_data_commit": "cb8af27682f350d92acd805ac52f7ca17deaa20c",
+      "data_commit": "47cf562434d0174d508528ee8224750fd516dff2",
+      "previous_data_commit": "db393c796c9a0ee83aca34ff720893f98cdad994",
       "inventory": {
         "interactive": 2237,
         "written_references": 325,
@@ -175,7 +175,7 @@
       "handoff": "prototypes/thpt/release-handoffs/THPT-SHARED-EXERCISE-BANK-1090_HANDOFF_V2.md",
       "ready": "prototypes/thpt/release-queue/ready/THPT-SHARED-EXERCISE-BANK-1090.md",
       "handoff_completion": {
-        "state": "WITHDRAWN_XG5_INCOMPLETE",
+        "state": "SUPERSEDED_PENDING_RE_SIGN",
         "source_commit": "873bd9c8225e976b5f72262b2ca21193e5dfc946",
         "source_index_blob": "0f48aa5a250e7bec93c2ae66cbd6f756ce6ee931",
         "receipt_blob": "e6d506e8038951765e9171a6aabf6f5081643fe4",
@@ -195,7 +195,8 @@
           "release_gates_open": true
         },
         "withdrawn_snapshot": "10549617b20a9790fa2e142f3446f0f23bd6cdba",
-        "reason": "Premature acceptance; item08 did not establish X-G.5 conformance across all student-visible fields. Confirmed THPT-TOP14-T20 raw ±b/a in hint; corrected using equivalent LaTeX."
+        "reason": "Premature acceptance; item08 did not establish X-G.5 conformance across all student-visible fields. Confirmed THPT-TOP14-T20 raw ±b/a in hint; corrected using equivalent LaTeX.",
+        "note": "Historical package is not current intake; restored only with new exact signed package."
       },
       "xg5_remaining_execution": {
         "owner_decision": "Three mutually exclusive execution batches within existing 08, not a new quality standard",
@@ -18133,6 +18134,32 @@
           },
           "invariant": "Three disjoint groups cover 2562 unique IDs / 2237 interactive / 325 Written; membership determined by collection prefix of all 26 actual placement shards. No academic fields audited by this step."
         }
+      },
+      "xg5_closure": {
+        "state": "COMPLETE",
+        "data_commit": "47cf562434d0174d508528ee8224750fd516dff2",
+        "checkpoint_blob": "389c57745f3fc66cd02b3ff1002fd4f5f9bbe785",
+        "partition": {
+          "shared": 975,
+          "topic_only": 910,
+          "sgk_only": 677,
+          "total": 2562,
+          "interactive": 2237,
+          "written": 325,
+          "placements": 4309,
+          "missing": 0,
+          "duplicate": 0,
+          "overlap": 0
+        },
+        "written_delta": {
+          "changed_08_3_refs": 44,
+          "canonical_source_files": 19,
+          "all_44_source_blob_heading_bindings_verified": true,
+          "all_other_ref_fields_preserved": true,
+          "auto_grade_activated": 0
+        },
+        "scope": "Q01–Q18 prior accepted evidence retained; affected notation direct source checks recorded by ID and field or exact Written source block. Display label corrections align with unchanged keys. No new independent review or runtime verdict.",
+        "release_authorization": false
       }
     },
     "previous_manifest": {
@@ -18142,7 +18169,7 @@
     }
   },
   "pending_review": {
-    "scope_warning": "08 complete, Q18 source lock/receipt re-signing pending; not yet CONTENT_READY.",
+    "scope_warning": "Affected authoring scope verified, including X-G.5 three exact disjoint partitions; prior PASS retained. No authoring P0/P1 open in scoped evidence. Runtime and release still separately gated.",
     "projection_flags": {
       "status": "ALL_80_TRIAGED_35_CUTOVER_BINDINGS_SPECIFIED",
       "total_flags": 80,
