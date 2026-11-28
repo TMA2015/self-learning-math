@@ -67,7 +67,7 @@
     "completed_interactive": 2237,
     "completed_written": 325,
     "partial_topic": null,
-    "next": "08.3 IN PROGRESS: 597/677. No CONTENT_READY.",
+    "next": "08.3 IN PROGRESS: 608/677. No CONTENT_READY.",
     "status": "CHECKLIST_08_XG5_BATCH_3_IN_PROGRESS",
     "completed_candidate_sgk_chapters": 24,
     "total_sgk_chapters": 24,
@@ -16579,17 +16579,164 @@
                   "data_commit": "97667a750430f2f741e5a5f3f765ed3f4388a2d6",
                   "findings": "Directly compared historical stem/hint/solution/rubric, normalized notation; exact readback.",
                   "blob": "26490622af4c994c4ed10832f7f6730f3fbe207f"
+                },
+                {
+                  "shard": "written-references.json",
+                  "source_path": "prototypes/thpt/shared-items/exercise-bank/written/THPT-G10-CHIV-W07.md",
+                  "source_blob": "a22c0778390186589a64eb6602f6efaf0ddf1c6b",
+                  "source_kind": "WRITTEN_REFERENCE_ONLY",
+                  "evidence_cp": "08.3 direct scoped canonical correction",
+                  "records": [
+                    [
+                      "THPT-G10-CHIV-W07",
+                      0,
+                      145
+                    ]
+                  ],
+                  "data_commit": "8b520e894abffb42c2e0547e858a7ea0bb5148f0",
+                  "findings": "Directly reviewed source and normalized mathematical notation; preserve content, rubric, role; exact readback.",
+                  "blob": "3f21901e6ddb4f902726a9eba2241e76dbb3ad47"
+                },
+                {
+                  "shard": "written-references.json",
+                  "source_path": "prototypes/thpt/shared-items/exercise-bank/written/THPT-G10-CHIV-W08-ANCHOR.md",
+                  "source_blob": "0a20c610d1e3743f39c8c7d64a735b7879a77bb3",
+                  "source_kind": "WRITTEN_REFERENCE_ONLY",
+                  "evidence_cp": "08.3 direct scoped canonical correction",
+                  "records": [
+                    [
+                      "THPT-G10-CHIV-W08-ANCHOR",
+                      0,
+                      145
+                    ]
+                  ],
+                  "data_commit": "c0eb264d1ac6f64d9885ed4e5f15cee127a82cb7",
+                  "findings": "Directly reviewed source and normalized mathematical notation; preserve content, rubric, role; exact readback.",
+                  "blob": "3f21901e6ddb4f902726a9eba2241e76dbb3ad47"
+                },
+                {
+                  "shard": "written-references.json",
+                  "source_path": "prototypes/thpt/shared-items/exercise-bank/written/THPT-G10-CHIV-W10-RIVER-TR01.md",
+                  "source_blob": "6bb2f55667cb395ccda4b62c08611d88e4d8d9de",
+                  "source_kind": "WRITTEN_REFERENCE_ONLY",
+                  "evidence_cp": "08.3 direct scoped canonical correction",
+                  "records": [
+                    [
+                      "THPT-G10-CHIV-W10-RIVER-TR01",
+                      0,
+                      217
+                    ]
+                  ],
+                  "data_commit": "e00abc9735b6eecaa15887d1e5ba965959f1390f",
+                  "findings": "Directly reviewed source and normalized mathematical notation; preserve content, rubric, role; exact readback.",
+                  "blob": "3f21901e6ddb4f902726a9eba2241e76dbb3ad47"
+                },
+                {
+                  "shard": "written-references.json",
+                  "source_path": "prototypes/thpt/shared-items/exercise-bank/written/THPT-G10-CHVII-W22-ELLIPSE-TR01.md",
+                  "source_blob": "266f47e90efa1051c4e6e44e5bff53ae90fb16cc",
+                  "source_kind": "WRITTEN_REFERENCE_ONLY",
+                  "evidence_cp": "08.3 direct scoped canonical correction",
+                  "records": [
+                    [
+                      "THPT-G10-CHVII-W22-ELLIPSE-TR01",
+                      0,
+                      217
+                    ]
+                  ],
+                  "data_commit": "770f974e7f84b4394a651c94fa292e0d715b22e7",
+                  "findings": "Directly reviewed source and normalized mathematical notation; preserve content, rubric, role; exact readback.",
+                  "blob": "3f21901e6ddb4f902726a9eba2241e76dbb3ad47"
+                },
+                {
+                  "shard": "written-references.json",
+                  "source_path": "prototypes/thpt/shared-items/exercise-bank/written/THPT-G10-CHVII-W22-HYPERBOLA-TR01.md",
+                  "source_blob": "973544c629a23577e09eacac55edd9bf496c1b4e",
+                  "source_kind": "WRITTEN_REFERENCE_ONLY",
+                  "evidence_cp": "08.3 direct scoped canonical correction",
+                  "records": [
+                    [
+                      "THPT-G10-CHVII-W22-HYPERBOLA-TR01",
+                      0,
+                      217
+                    ]
+                  ],
+                  "data_commit": "813ba799c71027b8c769bde540a289bd843460ab",
+                  "findings": "Directly reviewed source and normalized mathematical notation; preserve content, rubric, role; exact readback.",
+                  "blob": "3f21901e6ddb4f902726a9eba2241e76dbb3ad47"
+                },
+                {
+                  "shard": "written-references.json",
+                  "source_path": "prototypes/thpt/shared-items/exercise-bank/written/THPT-G10-CHIX-W27-ANCHOR-01.md",
+                  "source_blob": "0887458e484079492ad73ce4d0fee1d81b024c3c",
+                  "source_kind": "WRITTEN_REFERENCE_ONLY",
+                  "evidence_cp": "08.3 direct scoped canonical correction",
+                  "records": [
+                    [
+                      "THPT-G10-CHIX-W27-ANCHOR-01",
+                      0,
+                      153
+                    ]
+                  ],
+                  "data_commit": "788c360f5e1021eb966e0e8dd774ac4153b0b9db",
+                  "findings": "Directly reviewed source and normalized mathematical notation; preserve content, rubric, role; exact readback.",
+                  "blob": "3f21901e6ddb4f902726a9eba2241e76dbb3ad47"
+                },
+                {
+                  "shard": "written-references.json",
+                  "source_blob": "d96deee9b440076954d6f44b3007ea083fdd6eb0",
+                  "source_kind": "WRITTEN_REFERENCE_ONLY",
+                  "evidence_cp": "08.3 direct scoped source review",
+                  "records": [
+                    [
+                      "HPT-G10-CHVI-WRI-16-01",
+                      0,
+                      153
+                    ],
+                    [
+                      "HPT-G10-CHVI-WRI-16-02",
+                      0,
+                      153
+                    ]
+                  ],
+                  "findings": "Read exact historical source sections; accepted equivalent existing math notation and rubrics, no change.",
+                  "blob": "3f21901e6ddb4f902726a9eba2241e76dbb3ad47"
+                },
+                {
+                  "shard": "written-references.json",
+                  "source_blob": "e78c43ab7b2f6d3ab1b135d1ad09c7030df2c44e",
+                  "source_kind": "WRITTEN_REFERENCE_ONLY",
+                  "evidence_cp": "08.3 direct scoped source review",
+                  "records": [
+                    [
+                      "THPT-G10-CHVIII-W23-01",
+                      0,
+                      145
+                    ],
+                    [
+                      "THPT-G10-CHVIII-W24-ANCHOR-01",
+                      0,
+                      145
+                    ],
+                    [
+                      "THPT-G10-CHVIII-W25-01",
+                      0,
+                      145
+                    ]
+                  ],
+                  "findings": "Read exact historical source sections; accepted equivalent existing math notation and rubrics, no change.",
+                  "blob": "3f21901e6ddb4f902726a9eba2241e76dbb3ad47"
                 }
               ],
               "completed_interactive": 593,
-              "completed_written": 4,
+              "completed_written": 15,
               "remaining_interactive": 0,
-              "remaining_written": 80,
+              "remaining_written": 69,
               "counts": {
-                "completed": 597,
+                "completed": 608,
                 "total": 677
               },
-              "next": "Complete remaining 80 canonical Written."
+              "next": "Complete remaining 69 canonical Written."
             }
           }
         ],
