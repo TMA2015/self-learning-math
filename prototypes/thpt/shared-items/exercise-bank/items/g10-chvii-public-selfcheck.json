@@ -148,7 +148,7 @@
     "problem_type_id": null,
     "difficulty": "APPLY",
     "hints": [
-      "Lấy P làm điểm gốc và vectơ PQ làm chỉ phương."
+      "Lấy P làm điểm gốc và vectơ \\(\\overrightarrow{PQ}\\) làm chỉ phương."
     ],
     "rubric": "- 1đ vectơ và dạng tham số; 1đ tham số ứng với Q",
     "interaction": {
@@ -555,7 +555,7 @@
     "problem_type_id": null,
     "difficulty": "APPLY",
     "hints": [
-      "Đặt M(0;t); giải cả hai trường hợp dấu của biểu thức trong trị tuyệt đối."
+      "Đặt \\(M(0;t)\\); giải cả hai trường hợp dấu của biểu thức trong trị tuyệt đối."
     ],
     "rubric": "- 1đ lập đúng phương trình khoảng cách có trị tuyệt đối;\n- 1đ xét đủ hai trường hợp và kiểm tra hai điểm.",
     "interaction": {
@@ -680,8 +680,8 @@
     "item_id": "THPT-G10-CHVII-RD1-11",
     "content_version": "SGK-G10-CHVII-PUBLIC-BANK-CANDIDATE-20261127-THPT-G10-CHVII-RD1-11",
     "stem": "Xét \\(d_m:(m-1)x+6y-2=0\\) và \\(d:2x-3y+5=0\\). (a) Tìm \\(m\\) để hai đường song song. (b) Chứng minh chúng phân biệt khi tìm được \\(m\\). (c) Tính khoảng cách giữa hai đường khi đó. Chọn phương án đúng; tự giải thích trước khi nộp toàn bài.",
-    "answer_key": "\\(m=-3\\); hai đường phân biệt; khoảng cách bằng \\(8/\\sqrt{52}=4/\\sqrt{13}\\).",
-    "worked_solution": "Hai pháp tuyến cùng phương: \\((m-1,6)=\\lambda(2,-3)\\). Từ \\(6=-3\\lambda\\) có \\(\\lambda=-2\\), nên \\(m-1=-4\\), \\(m=-3\\). Với \\(m=-3\\), \\(d_m:-4x+6y-2=0\\), còn \\(-2d:-4x+6y-10=0\\) nên khác nhau. Đổi \\(d_m\\) về \\(2x-3y+1=0\\); khoảng cách giữa \\(2x-3y+1=0\\) và \\(2x-3y+5=0\\) là \\(|5-1|/\\sqrt{2^2+(-3)^2}=4/\\sqrt{13}\\).",
+    "answer_key": "\\(m=-3\\); hai đường phân biệt; khoảng cách bằng \\(\\frac8{\\sqrt{52}}=\\frac4{\\sqrt{13}}\\).",
+    "worked_solution": "Hai pháp tuyến cùng phương: \\((m-1;6)=\\lambda(2;-3)\\). Từ \\(6=-3\\lambda\\) có \\(\\lambda=-2\\), nên \\(m-1=-4\\), \\(m=-3\\). Với \\(m=-3\\), \\(d_m:-4x+6y-2=0\\), còn \\(-2d:-4x+6y-10=0\\) nên khác nhau. Đổi \\(d_m\\) về \\(2x-3y+1=0\\); khoảng cách giữa \\(2x-3y+1=0\\) và \\(2x-3y+5=0\\) là \\(\\frac{|5-1|}{\\sqrt{2^2+(-3)^2}}=\\frac4{\\sqrt{13}}\\).",
     "skill_ids": [
       "G10-B20-RELATIVE_POSITION",
       "G10-B20-DISTANCE"
@@ -883,7 +883,7 @@
     "content_version": "SGK-G10-CHVII-PUBLIC-BANK-CANDIDATE-20261127-THPT-G10-CHVII-RD1-14",
     "stem": "Cho đường tròn \\((C):x^2+y^2=9\\) và điểm \\(A(5;0)\\). (a) Chứng minh \\(A\\) nằm ngoài \\((C)\\). (b) Tìm **tất cả** các tiếp tuyến của \\((C)\\) đi qua \\(A\\). (c) Kiểm chứng các đường vừa tìm là tiếp tuyến bằng khoảng cách từ tâm đường tròn đến mỗi đường. Chọn phương án đúng; tự giải thích trước khi nộp toàn bài.",
     "answer_key": "\\(A\\) nằm ngoài \\((C)\\); hai tiếp tuyến \\(3x+4y-15=0\\) và \\(3x-4y-15=0\\).",
-    "worked_solution": "Tâm \\(O(0;0)\\), bán kính \\(R=3\\) và \\(OA=5>3\\). Mọi đường thẳng không thẳng đứng qua \\(A\\) viết \\(y=m(x-5)\\), hay \\(mx-y-5m=0\\). Điều kiện tiếp xúc \\(d(O,\\ell)=R\\) tương đương \\(\\dfrac{|5m|}{\\sqrt{m^2+1}}=3\\). Bình phương được \\(25m^2=9(m^2+1)\\), do đó \\(m=\\pm3/4\\). Suy ra hai đường \\(3x-4y-15=0\\), \\(3x+4y-15=0\\). Đường thẳng đứng \\(x=5\\) cách \\(O\\) một khoảng \\(5\\ne3\\), không phải tiếp tuyến. Với mỗi tiếp tuyến tìm được, khoảng cách từ \\(O\\) bằng \\(15/5=3\\), nên kết quả đúng và đủ.",
+    "worked_solution": "Tâm \\(O(0;0)\\), bán kính \\(R=3\\) và \\(OA=5>3\\). Mọi đường thẳng không thẳng đứng qua \\(A\\) viết \\(y=m(x-5)\\), hay \\(mx-y-5m=0\\). Điều kiện tiếp xúc \\(d(O,\\ell)=R\\) tương đương \\(\\dfrac{|5m|}{\\sqrt{m^2+1}}=3\\). Bình phương được \\(25m^2=9(m^2+1)\\), do đó \\(m=\\pm\\frac34\\). Suy ra hai đường \\(3x-4y-15=0\\), \\(3x+4y-15=0\\). Đường thẳng đứng \\(x=5\\) cách \\(O\\) một khoảng \\(5\\ne3\\), không phải tiếp tuyến. Với mỗi tiếp tuyến tìm được, khoảng cách từ \\(O\\) bằng \\(\\frac{15}5=3\\), nên kết quả đúng và đủ.",
     "skill_ids": [
       "G10-B21-CIRCLE_TANGENT",
       "G10-B20-DISTANCE"
@@ -1094,7 +1094,7 @@
     "problem_type_id": null,
     "difficulty": "UNDERSTAND",
     "hints": [
-      "Dùng a=6, thế tọa độ M để tìm bình phương bán trục nhỏ."
+      "Dùng \\(a=6\\), thế tọa độ M để tìm bình phương bán trục nhỏ."
     ],
     "rubric": null,
     "interaction": {
@@ -1161,7 +1161,7 @@
     "problem_type_id": null,
     "difficulty": "APPLY",
     "hints": [
-      "Trục thực dài 2a, thế M để tìm b bình phương."
+      "Trục thực dài \\(2a\\), thế M để tìm b bình phương."
     ],
     "rubric": "- 1đ xác định \\(a\\) và \\(b^2\\) từ điều kiện điểm thuộc hypebol;\n- 1đ lập phương trình, suy ra độ dài trục ảo.",
     "interaction": {
@@ -1228,7 +1228,7 @@
     "problem_type_id": null,
     "difficulty": "SYNTHESIS",
     "hints": [
-      "So quy ước tiêu điểm (p/2;0) và đường chuẩn x=−p/2."
+      "So quy ước tiêu điểm \\((\\frac p2;0)\\) và đường chuẩn \\(x=-\\frac p2\\)."
     ],
     "rubric": "- 1đ xác định p\n- 1đ phương trình\n- 1đ chứng minh M thuộc parabol\n- 1đ hai khoảng cách bằng nhau",
     "interaction": {
@@ -1354,7 +1354,7 @@
     "content_version": "SGK-G10-CHVII-PUBLIC-BANK-CANDIDATE-20261127-THPT-G10-CHVII-RD1-21",
     "stem": "Mặt cắt lý tưởng của một chảo phản xạ được mô hình bởi \\(y^2=16x\\) (cm). (a) Tìm tiêu điểm và đường chuẩn. (b) Tại độ sâu \\(x=9\\) cm, xác định **chiều rộng toàn phần** giữa hai mép của mặt cắt. (c) Giải thích vì sao chiều rộng không bằng \\(|y|\\). Chọn phương án đúng; tự giải thích trước khi nộp toàn bài.",
     "answer_key": "\\(F(4;0)\\), đường chuẩn \\(x=-4\\); tại \\(x=9\\), \\(y=\\pm12\\), chiều rộng toàn phần \\(24\\) cm.",
-    "worked_solution": "So \\(y^2=2px\\) suy ra \\(p=8\\), nên \\(F(p/2,0)=(4,0)\\) và đường chuẩn \\(x=-p/2=-4\\). Tại \\(x=9\\), \\(y^2=144\\), có hai mép \\(y=12\\) và \\(y=-12\\) nên khoảng cách giữa chúng theo phương \\(Oy\\) là 24 cm. \\(|y|=12\\) chỉ là nửa chiều rộng.",
+    "worked_solution": "So \\(y^2=2px\\) suy ra \\(p=8\\), nên \\(F(\\frac p2;0)=(4;0)\\) và đường chuẩn \\(x=-\\frac p2=-4\\). Tại \\(x=9\\), \\(y^2=144\\), có hai mép \\(y=12\\) và \\(y=-12\\) nên khoảng cách giữa chúng theo phương \\(Oy\\) là 24 cm. \\(|y|=12\\) chỉ là nửa chiều rộng.",
     "skill_ids": [
       "G10-B22-PARABOLA_FOCUS",
       "G10-B22-CONIC_MODEL"
@@ -1430,7 +1430,7 @@
     "problem_type_id": null,
     "difficulty": "UNDERSTAND",
     "hints": [
-      "Đọc a,b từ mẫu số và dùng hệ số góc b/a."
+      "Đọc a,b từ mẫu số và dùng hệ số góc \\(\\frac ba\\)."
     ],
     "rubric": null,
     "interaction": {
