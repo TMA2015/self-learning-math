@@ -2392,7 +2392,7 @@
     "content_version": "SGK-G11-CHI-BANK-CANDIDATE-20261127-THPT-G11-CHI-TRY03",
     "stem": "Cho quỹ đạo tròn bán kính 6800 km. Tính độ dài cung chắn góc \\(45^\\circ\\), làm tròn đến kilômét. Chọn phương án đúng sau khi tự giải.",
     "answer_key": "1700π km ≈ 5341 km.",
-    "worked_solution": "Đáp án và lập luận: Đổi \\(45^\\circ=\\pi/4\\) rad. Khi đó \\(s=6800\\cdot\\pi/4=1700\\pi\\approx5341\\) km. Đây là độ dài cung, không phải dây cung.",
+    "worked_solution": "Đáp án và lập luận: Đổi \\(45^\\circ=\\frac{\\pi}{4}\\) rad. Khi đó \\(s=6800\\cdot\\frac{\\pi}{4}=1700\\pi\\approx5341\\) km. Đây là độ dài cung, không phải dây cung.",
     "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
     "skill_ids": [
       "G11-B01-ARC_LENGTH",
@@ -2450,9 +2450,9 @@
   {
     "item_id": "THPT-G11-CHI-TRY04",
     "content_version": "SGK-G11-CHI-BANK-CANDIDATE-20261127-THPT-G11-CHI-TRY04",
-    "stem": "Tính \\(\\sin(7\\pi/6)\\), \\(\\cos(7\\pi/6)\\) và \\(\\tan(7\\pi/6)\\). Chọn phương án đúng sau khi tự giải.",
+    "stem": "Tính \\(\\sin(\\frac{7\\pi}{6})\\), \\(\\cos(\\frac{7\\pi}{6})\\) và \\(\\tan(\\frac{7\\pi}{6})\\). Chọn phương án đúng sau khi tự giải.",
     "answer_key": "sin=−1/2; cos=−√3/2; tan=√3/3.",
-    "worked_solution": "Đáp án và lập luận: Góc \\(7\\pi/6\\) thuộc góc phần tư III, có góc tham chiếu \\(\\pi/6\\). Do đó \\(\\sin(7\\pi/6)=-1/2\\), \\(\\cos(7\\pi/6)=-\\sqrt3/2\\), \\(\\tan(7\\pi/6)=\\sqrt3/3\\).",
+    "worked_solution": "Đáp án và lập luận: Góc \\(\\frac{7\\pi}{6}\\) thuộc góc phần tư III, có góc tham chiếu \\(\\frac{\\pi}{6}\\). Do đó \\(\\sin(\\frac{7\\pi}{6})=-\\frac12\\), \\(\\cos(\\frac{7\\pi}{6})=-\\frac{\\sqrt3}{2}\\), \\(\\tan(\\frac{7\\pi}{6})=\\frac{\\sqrt3}{3}\\).",
     "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
     "skill_ids": [
       "G11-B01-TRIG_UNIT_CIRCLE"
@@ -2463,7 +2463,7 @@
     "problem_type_id": null,
     "difficulty": "UNDERSTAND",
     "hints": [
-      "Góc thuộc phần tư III, góc tham chiếu bằng π/6."
+      "Góc thuộc phần tư III, góc tham chiếu bằng \\(\\frac{\\pi}{6}\\)."
     ],
     "rubric": null,
     "interaction": {
@@ -2509,9 +2509,9 @@
   {
     "item_id": "THPT-G11-CHI-TRY05",
     "content_version": "SGK-G11-CHI-BANK-CANDIDATE-20261127-THPT-G11-CHI-TRY05",
-    "stem": "Với \\(\\alpha=3\\pi/2\\), xác định \\(\\sin\\alpha,\\cos\\alpha\\); xét sự tồn tại của \\(\\tan\\alpha,\\cot\\alpha\\). Chọn phương án đúng sau khi tự giải.",
+    "stem": "Với \\(\\alpha=\\frac{3\\pi}{2}\\), xác định \\(\\sin\\alpha,\\cos\\alpha\\); xét sự tồn tại của \\(\\tan\\alpha,\\cot\\alpha\\). Chọn phương án đúng sau khi tự giải.",
     "answer_key": "sinα=−1; cosα=0; tanα không xác định; cotα=0.",
-    "worked_solution": "Đáp án và lập luận: Điểm cuối \\((0;-1)\\) nên \\(\\sin\\alpha=-1\\), \\(\\cos\\alpha=0\\). Tang không xác định vì mẫu cos bằng 0; côtang bằng \\(0/(-1)=0\\).",
+    "worked_solution": "Đáp án và lập luận: Điểm cuối \\((0;-1)\\) nên \\(\\sin\\alpha=-1\\), \\(\\cos\\alpha=0\\). Tang không xác định vì mẫu cos bằng 0; côtang bằng \\(\\frac0{-1}=0\\).",
     "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
     "skill_ids": [
       "G11-B01-TRIG_UNIT_CIRCLE"
@@ -2548,19 +2548,19 @@
     "options": [
       {
         "id": "A",
-        "text": "Sin = −1, cos = 0, tan không xác định, cot = 0."
+        "text": "\\(\\sin\\alpha=-1\\), \\(\\cos\\alpha=0\\), tan không xác định, \\(\\cot\\alpha=0\\)."
       },
       {
         "id": "B",
-        "text": "Sin = −1, cos = 0, tan = 0, cot không xác định."
+        "text": "\\(\\sin\\alpha=-1\\), \\(\\cos\\alpha=0\\), \\(\\tan\\alpha=0\\), cot không xác định."
       },
       {
         "id": "C",
-        "text": "Sin = 0, cos = −1, tan = 0, cot không xác định."
+        "text": "\\(\\sin\\alpha=0\\), \\(\\cos\\alpha=-1\\), \\(\\tan\\alpha=0\\), cot không xác định."
       },
       {
         "id": "D",
-        "text": "Sin = 1, cos = 0, tan không xác định, cot = 0."
+        "text": "\\(\\sin\\alpha=1\\), \\(\\cos\\alpha=0\\), tan không xác định, \\(\\cot\\alpha=0\\)."
       }
     ],
     "exercise_type": "INTERACTIVE"
@@ -2568,9 +2568,9 @@
   {
     "item_id": "THPT-G11-CHI-TRY06",
     "content_version": "SGK-G11-CHI-BANK-CANDIDATE-20261127-THPT-G11-CHI-TRY06",
-    "stem": "Tính \\(\\sin(-\\pi/6)\\) và \\(\\cos(\\pi-\\pi/6)\\) dựa vào góc chuẩn \\(\\pi/6\\). Chọn phương án đúng sau khi tự giải.",
+    "stem": "Tính \\(\\sin(-\\frac{\\pi}{6})\\) và \\(\\cos(\\pi-\\frac{\\pi}{6})\\) dựa vào góc chuẩn \\(\\frac{\\pi}{6}\\). Chọn phương án đúng sau khi tự giải.",
     "answer_key": "sin(−π/6)=−1/2; cos(5π/6)=−√3/2.",
-    "worked_solution": "Đáp án và lập luận: Với góc đối: \\(\\sin(-\\pi/6)=-\\sin(\\pi/6)=-1/2\\). Với góc bù: \\(\\cos(\\pi-\\pi/6)=-\\cos(\\pi/6)=-\\sqrt3/2\\).",
+    "worked_solution": "Đáp án và lập luận: Với góc đối: \\(\\sin(-\\frac{\\pi}{6})=-\\sin(\\frac{\\pi}{6})=-\\frac12\\). Với góc bù: \\(\\cos(\\pi-\\frac{\\pi}{6})=-\\cos(\\frac{\\pi}{6})=-\\frac{\\sqrt3}{2}\\).",
     "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
     "skill_ids": [
       "G11-B01-RELATED_ANGLES"
@@ -2638,7 +2638,7 @@
     "problem_type_id": null,
     "difficulty": "APPLY",
     "hints": [
-      "Tìm sin a dương rồi dùng công thức góc đôi."
+      "Tìm \\(\\sin a\\) dương rồi dùng công thức góc đôi."
     ],
     "rubric": null,
     "interaction": {
@@ -2867,7 +2867,7 @@
   {
     "item_id": "THPT-G11-B03-KFT01",
     "content_version": "SGK-G11-CHI-BANK-CANDIDATE-20261127-THPT-G11-B03-KFT01",
-    "stem": "Tại \\(x=0\\) và \\(x=\\pi/2\\), hãy xác định những hàm nào trong sin, cos, tan, cot có giá trị; nếu có thì giá trị bằng bao nhiêu? Chọn phương án đúng sau khi tự giải.",
+    "stem": "Tại \\(x=0\\) và \\(x=\\frac{\\pi}{2}\\), hãy xác định những hàm nào trong sin, cos, tan, cot có giá trị; nếu có thì giá trị bằng bao nhiêu? Chọn phương án đúng sau khi tự giải.",
     "answer_key": "x=0: sin=0, cos=1, tan=0, cot không xác định. x=π/2: sin=1, cos=0, tan không xác định, cot=0.",
     "worked_solution": "**Lời giải:** Với \\(x=0\\): \\(\\sin0=0,\\ \\cos0=1,\\ \\tan0=0\\), còn \\(\\cot0\\) không xác định vì mẫu \\(\\sin0=0\\). Với \\(x=\\pi/2\\): \\(\\sin(\\pi/2)=1,\\ \\cos(\\pi/2)=0,\\ \\cot(\\pi/2)=0\\), còn \\(\\tan(\\pi/2)\\) không xác định vì mẫu \\(\\cos(\\pi/2)=0\\).",
     "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
@@ -2907,7 +2907,7 @@
     "options": [
       {
         "id": "A",
-        "text": "Tại \\(0\\): sin = 0, cos = 1, tan không xác định, cot = 0. Tại \\(\\frac{\\pi}{2}\\): sin = 1, cos = 0, tan = 0, cot không xác định."
+        "text": "Tại \\(0\\): \\(\\sin x=0\\), \\(\\cos x=1\\), tan không xác định, \\(\\cot x=0\\). Tại \\(\\frac{\\pi}{2}\\): \\(\\sin x=1\\), \\(\\cos x=0\\), \\(\\tan x=0\\), cot không xác định."
       },
       {
         "id": "B",
@@ -2915,7 +2915,7 @@
       },
       {
         "id": "C",
-        "text": "Tại \\(0\\): sin = 0, cos = 1, tan = 0, cot không xác định. Tại \\(\\frac{\\pi}{2}\\): sin = 1, cos = 0, tan không xác định, cot = 0."
+        "text": "Tại \\(0\\): \\(\\sin x=0\\), \\(\\cos x=1\\), \\(\\tan x=0\\), cot không xác định. Tại \\(\\frac{\\pi}{2}\\): \\(\\sin x=1\\), \\(\\cos x=0\\), tan không xác định, \\(\\cot x=0\\)."
       },
       {
         "id": "D",
@@ -2939,7 +2939,7 @@
     "problem_type_id": null,
     "difficulty": "APPLY",
     "hints": [
-      "Tính f(−x); nếu T là chu kì của hàm hằng thì T/2 cũng vậy."
+      "Tính \\(f(-x)\\); nếu T là chu kì của hàm hằng thì \\(\\frac T2\\) cũng vậy."
     ],
     "rubric": null,
     "interaction": {
@@ -3028,11 +3028,11 @@
     "options": [
       {
         "id": "A",
-        "text": "\\((\\pi/2;3\\pi/2)\\)"
+        "text": "\\((\\frac{\\pi}{2};\\frac{3\\pi}{2})\\)"
       },
       {
         "id": "B",
-        "text": "\\([\\pi/2;3\\pi/2]\\)"
+        "text": "\\([\\frac{\\pi}{2};\\frac{3\\pi}{2}]\\)"
       },
       {
         "id": "C",
@@ -3048,7 +3048,7 @@
   {
     "item_id": "THPT-G11-B03-KFT05",
     "content_version": "SGK-G11-CHI-BANK-CANDIDATE-20261127-THPT-G11-B03-KFT05",
-    "stem": "Trên \\((-\\pi/2;\\pi/2)\\), tìm tập nghiệm \\(\\tan x\\ge0\\). Chọn phương án đúng sau khi tự giải.",
+    "stem": "Trên \\((-\\frac{\\pi}{2};\\frac{\\pi}{2})\\), tìm tập nghiệm \\(\\tan x\\ge0\\). Chọn phương án đúng sau khi tự giải.",
     "answer_key": "x∈[0;π/2).",
     "worked_solution": "Trên \\((-\\frac{\\pi}{2};\\frac{\\pi}{2})\\), \\(\\cos x>0\\). Vì \\(\\tan x=\\frac{\\sin x}{\\cos x}\\), tang cùng dấu với sin: âm khi \\(x<0\\), bằng 0 tại \\(x=0\\), dương khi \\(x>0\\). Vậy tập nghiệm là \\([0;\\frac{\\pi}{2})\\). Không lấy \\(\\frac{\\pi}{2}\\) vì tại đó tang không xác định.",
     "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
@@ -3059,7 +3059,7 @@
     "problem_type_id": null,
     "difficulty": "UNDERSTAND",
     "hints": [
-      "Tang có dấu của x trên nhánh qua O, không xác định tại π/2."
+      "Tang có dấu của x trên nhánh qua O, không xác định tại \\(\\frac{\\pi}{2}\\)."
     ],
     "rubric": null,
     "interaction": {
@@ -3088,19 +3088,19 @@
     "options": [
       {
         "id": "A",
-        "text": "\\((0;\\pi/2]\\)"
+        "text": "\\((0;\\frac{\\pi}{2}]\\)"
       },
       {
         "id": "B",
-        "text": "\\([0;\\pi/2)\\)"
+        "text": "\\([0;\\frac{\\pi}{2})\\)"
       },
       {
         "id": "C",
-        "text": "\\((-\\pi/2;0]\\)"
+        "text": "\\((-\\frac{\\pi}{2};0]\\)"
       },
       {
         "id": "D",
-        "text": "\\([0;\\pi/2]\\)"
+        "text": "\\([0;\\frac{\\pi}{2}]\\)"
       }
     ],
     "exercise_type": "INTERACTIVE"
@@ -3148,19 +3148,19 @@
     "options": [
       {
         "id": "A",
-        "text": "\\([\\pi/2;\\pi)\\)"
+        "text": "\\([\\frac{\\pi}{2};\\pi)\\)"
       },
       {
         "id": "B",
-        "text": "\\((0;\\pi/2)\\)"
+        "text": "\\((0;\\frac{\\pi}{2})\\)"
       },
       {
         "id": "C",
-        "text": "\\((\\pi/2;\\pi)\\)"
+        "text": "\\((\\frac{\\pi}{2};\\pi)\\)"
       },
       {
         "id": "D",
-        "text": "\\((\\pi/2;\\pi]\\)"
+        "text": "\\((\\frac{\\pi}{2};\\pi]\\)"
       }
     ],
     "exercise_type": "INTERACTIVE"
@@ -3240,7 +3240,7 @@
     "problem_type_id": null,
     "difficulty": "APPLY",
     "hints": [
-      "Giải theo 2x trước rồi chia cả hai vế cho 2."
+      "Giải theo \\(2x\\) trước rồi chia cả hai vế cho 2."
     ],
     "rubric": null,
     "interaction": {
@@ -3349,7 +3349,7 @@
   {
     "item_id": "THPT-G11-B04-KFT06",
     "content_version": "SGK-G11-CHI-BANK-CANDIDATE-20261127-THPT-G11-B04-KFT06",
-    "stem": "Dùng chế độ RAD hoặc phép tính gần đúng, xác định một góc \\(\\alpha\\in[-\\pi/2;\\pi/2]\\) thỏa \\(\\sin\\alpha=0{,}5\\). Nếu đang ở DEG, máy sẽ hiện số gần bằng bao nhiêu? Chọn phương án đúng sau khi tự giải.",
+    "stem": "Dùng chế độ RAD hoặc phép tính gần đúng, xác định một góc \\(\\alpha\\in[-\\frac{\\pi}{2};\\frac{\\pi}{2}]\\) thỏa \\(\\sin\\alpha=0{,}5\\). Nếu đang ở DEG, máy sẽ hiện số gần bằng bao nhiêu? Chọn phương án đúng sau khi tự giải.",
     "answer_key": "α=π/6≈0,5236 rad; DEG: 30°.",
     "worked_solution": "**Lời giải:** \\(\\alpha=\\pi/6\\approx0{,}5236\\) rad. Ở chế độ DEG, máy hiển thị \\(30^\\circ\\). Một kết quả khác đơn vị **không phải** một góc khác; \\(\\pi/6\\) rad chính là \\(30^\\circ\\).",
     "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
@@ -3389,7 +3389,7 @@
     "options": [
       {
         "id": "A",
-        "text": "\\(\\alpha=\\pi/3\\approx1{,}0472\\) rad; DEG: 60°."
+        "text": "\\(\\alpha=\\frac{\\pi}{3}\\approx1{,}0472\\) rad; DEG: 60°."
       },
       {
         "id": "B",
@@ -3397,11 +3397,11 @@
       },
       {
         "id": "C",
-        "text": "\\(\\alpha=\\pi/6\\approx0{,}5236\\) rad; DEG: 30°."
+        "text": "\\(\\alpha=\\frac{\\pi}{6}\\approx0{,}5236\\) rad; DEG: 30°."
       },
       {
         "id": "D",
-        "text": "\\(\\alpha=\\pi/6\\) rad; DEG: 0,5236°."
+        "text": "\\(\\alpha=\\frac{\\pi}{6}\\) rad; DEG: 0,5236°."
       }
     ],
     "exercise_type": "INTERACTIVE"
@@ -3582,19 +3582,19 @@
     "options": [
       {
         "id": "A",
-        "text": "\\(x=-\\pi/6+2k\\pi\\); trong khoảng: \\(11\\pi/6\\)."
+        "text": "\\(x=-\\frac{\\pi}{6}+2k\\pi\\); trong khoảng: \\(\\frac{11\\pi}{6}\\)."
       },
       {
         "id": "B",
-        "text": "\\(x=-\\pi/6+2k\\pi\\) hoặc \\(x=7\\pi/6+2k\\pi\\); trong khoảng: \\(7\\pi/6,11\\pi/6\\)."
+        "text": "\\(x=-\\frac{\\pi}{6}+2k\\pi\\) hoặc \\(x=\\frac{7\\pi}{6}+2k\\pi\\); trong khoảng: \\(\\frac{7\\pi}{6},\\frac{11\\pi}{6}\\)."
       },
       {
         "id": "C",
-        "text": "\\(x=\\pi/6+2k\\pi\\) hoặc \\(x=5\\pi/6+2k\\pi\\); trong khoảng: \\(\\pi/6,5\\pi/6\\)."
+        "text": "\\(x=\\frac{\\pi}{6}+2k\\pi\\) hoặc \\(x=\\frac{5\\pi}{6}+2k\\pi\\); trong khoảng: \\(\\frac{\\pi}{6},\\frac{5\\pi}{6}\\)."
       },
       {
         "id": "D",
-        "text": "\\(x=-\\pi/6+k\\pi\\); trong khoảng: \\(5\\pi/6,11\\pi/6\\)."
+        "text": "\\(x=-\\frac{\\pi}{6}+k\\pi\\); trong khoảng: \\(\\frac{5\\pi}{6},\\frac{11\\pi}{6}\\)."
       }
     ],
     "exercise_type": "INTERACTIVE"
