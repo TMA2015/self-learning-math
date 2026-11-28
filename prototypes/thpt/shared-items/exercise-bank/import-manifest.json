@@ -67,7 +67,7 @@
     "completed_interactive": 2237,
     "completed_written": 325,
     "partial_topic": null,
-    "next": "08.3 IN PROGRESS: 258/677 (258 interactive, 0 Written), next g12-chi; 08.1 and 08.2 remain COMPLETE. No CONTENT_READY.",
+    "next": "08.3 IN PROGRESS: 276/677 (276 interactive, 0 Written), next g12-chiv; 08.1 and 08.2 remain COMPLETE. No CONTENT_READY.",
     "status": "CHECKLIST_08_XG5_BATCH_3_IN_PROGRESS",
     "completed_candidate_sgk_chapters": 24,
     "total_sgk_chapters": 24,
@@ -13190,17 +13190,237 @@
                   ],
                   "data_commit": "3b56a1a93378b632d0f451f8514c679117a24482",
                   "findings": "Read changed/unverified learner fields, inspect inherited when needed; equivalent fractions, coordinate, exponent, geometry and units. Exact readback and protected record checks."
+                },
+                {
+                  "shard": "items/g12-chi.json",
+                  "blob": "be62c9a2d9683dbc7e97d101cffd7954bf3bcd1c",
+                  "baseline_commit": "3555335f22e0997bb9636b4c803bf6396dfdd1a3",
+                  "baseline_blob": "427b15912f7447d625a4e72e7bffc28871ccd627",
+                  "evidence_cp": "CP103",
+                  "records": [
+                    [
+                      "THPT-G12-B01-KFT01",
+                      0,
+                      31
+                    ],
+                    [
+                      "THPT-G12-B02-KFT01",
+                      0,
+                      31
+                    ],
+                    [
+                      "THPT-G12-B02-KFT03",
+                      0,
+                      31
+                    ],
+                    [
+                      "THPT-G12-B03-KFT01",
+                      0,
+                      31
+                    ],
+                    [
+                      "THPT-G12-B03-KFT03",
+                      0,
+                      31
+                    ],
+                    [
+                      "THPT-G12-B04-KFT01",
+                      0,
+                      31
+                    ],
+                    [
+                      "THPT-G12-B04-KFT02",
+                      0,
+                      31
+                    ],
+                    [
+                      "THPT-G12-B04-KFT03",
+                      0,
+                      31
+                    ],
+                    [
+                      "THPT-G12-B05-KFT01",
+                      0,
+                      31
+                    ],
+                    [
+                      "THPT-G12-B05-KFT02",
+                      4,
+                      27
+                    ],
+                    [
+                      "THPT-G12-B05-KFT03",
+                      0,
+                      31
+                    ],
+                    [
+                      "THPT-G12-B05-KFT04",
+                      0,
+                      31
+                    ]
+                  ],
+                  "changed_fields": [
+                    [
+                      "THPT-G12-B02-KFT01",
+                      "stem"
+                    ],
+                    [
+                      "THPT-G12-B02-KFT01",
+                      "answer_key"
+                    ],
+                    [
+                      "THPT-G12-B02-KFT01",
+                      "options"
+                    ],
+                    [
+                      "THPT-G12-B02-KFT03",
+                      "stem"
+                    ],
+                    [
+                      "THPT-G12-B04-KFT01",
+                      "answer_key"
+                    ],
+                    [
+                      "THPT-G12-B04-KFT01",
+                      "hints"
+                    ],
+                    [
+                      "THPT-G12-B04-KFT01",
+                      "options"
+                    ],
+                    [
+                      "THPT-G12-B04-KFT02",
+                      "answer_key"
+                    ],
+                    [
+                      "THPT-G12-B04-KFT02",
+                      "worked_solution"
+                    ],
+                    [
+                      "THPT-G12-B04-KFT02",
+                      "hints"
+                    ],
+                    [
+                      "THPT-G12-B04-KFT02",
+                      "options"
+                    ],
+                    [
+                      "THPT-G12-B04-KFT03",
+                      "answer_key"
+                    ],
+                    [
+                      "THPT-G12-B04-KFT03",
+                      "hints"
+                    ],
+                    [
+                      "THPT-G12-B04-KFT03",
+                      "options"
+                    ],
+                    [
+                      "THPT-G12-B05-KFT01",
+                      "options"
+                    ],
+                    [
+                      "THPT-G12-B05-KFT02",
+                      "stem"
+                    ],
+                    [
+                      "THPT-G12-B05-KFT04",
+                      "stem"
+                    ],
+                    [
+                      "THPT-G12-B05-KFT04",
+                      "worked_solution"
+                    ]
+                  ],
+                  "data_commit": "874e7bfe337f239c2e32d5f7d00fa862d95ed12e",
+                  "findings": "Read SGK-only fields; equivalent fractions, coordinate and interval notation. Exact readback and protected record checks."
+                },
+                {
+                  "shard": "items/g12-chii.json",
+                  "blob": "a51739afe3db703bd77f1181855523b176a4315e",
+                  "baseline_commit": "3555335f22e0997bb9636b4c803bf6396dfdd1a3",
+                  "baseline_blob": "b895384e5a9a6de40704e1876dbebe71c5ceaa53",
+                  "evidence_cp": "CP103",
+                  "records": [
+                    [
+                      "THPT-G12-B06-T01",
+                      0,
+                      31
+                    ],
+                    [
+                      "THPT-G12-B07-T01",
+                      0,
+                      31
+                    ],
+                    [
+                      "THPT-G12-B08-T01",
+                      0,
+                      31
+                    ]
+                  ],
+                  "changed_fields": [],
+                  "data_commit": null,
+                  "findings": "Read SGK-only fields; equivalent fractions, coordinate and interval notation. Exact readback and protected record checks."
+                },
+                {
+                  "shard": "items/g12-chiii.json",
+                  "blob": "cf44295075801ffdd103731ee823cfb63ddfe40b",
+                  "baseline_commit": "3555335f22e0997bb9636b4c803bf6396dfdd1a3",
+                  "baseline_blob": "cba0277dd31610a747dcc3b86d120c998103ce65",
+                  "evidence_cp": "CP103",
+                  "records": [
+                    [
+                      "THPT-G12-B09-T01",
+                      0,
+                      31
+                    ],
+                    [
+                      "THPT-G12-B09-T02",
+                      0,
+                      31
+                    ],
+                    [
+                      "THPT-G12-B10-T01",
+                      0,
+                      31
+                    ]
+                  ],
+                  "changed_fields": [
+                    [
+                      "THPT-G12-B09-T02",
+                      "stem"
+                    ],
+                    [
+                      "THPT-G12-B09-T02",
+                      "answer_key"
+                    ],
+                    [
+                      "THPT-G12-B09-T02",
+                      "worked_solution"
+                    ],
+                    [
+                      "THPT-G12-B09-T02",
+                      "options"
+                    ],
+                    [
+                      "THPT-G12-B10-T01",
+                      "worked_solution"
+                    ]
+                  ],
+                  "data_commit": "b5724d79786e0a7a92bae7c844f441b9e3ef8ee7",
+                  "findings": "Read SGK-only fields; equivalent fractions, coordinate and interval notation. Exact readback and protected record checks."
                 }
               ],
-              "completed_interactive": 258,
+              "completed_interactive": 276,
               "completed_written": 0,
-              "remaining_interactive": 335,
+              "remaining_interactive": 317,
               "remaining_written": 84,
               "counts": {
-                "completed": 258,
+                "completed": 276,
                 "total": 677
               },
-              "next": "Continue SGK-only g12-chi and subsequent shards; public selfcheck, supplements and canonical Written pending."
+              "next": "Continue SGK-only g12-chiv and subsequent shards; public selfcheck, supplements and canonical Written pending."
             }
           }
         ],
