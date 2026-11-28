@@ -2812,8 +2812,8 @@
     "item_id": "THPT-G11-B22-KFT01",
     "content_version": "SGK-G11-CHVII-BANK-CANDIDATE-20261127-THPT-G11-B22-KFT01",
     "stem": "Trong hình hộp chữ nhật \\(ABCD.A'B'C'D'\\), hai đường \\(AB\\) và \\(CC'\\) không cắt nhau. Xác định góc giữa chúng và giải thích cách xác định góc dù hai đường không gặp nhau. Chọn phương án đúng sau khi tự giải thích.",
-    "answer_key": "Góc giữa hai đường thẳng được xác định theo phương; qua A dựng AA′ song song CC′ rồi xét góc giữa AB và AA′.",
-    "worked_solution": "Qua A, đường thẳng song song CC′ là AA′. Vì hình hộp chữ nhật có \\(AB\\perp AA'\\), góc giữa AB và CC′ bằng góc giữa AB và AA′, tức \\(90^\\circ\\). Định nghĩa góc giữa hai đường thẳng không gian dựa vào phương, nên hai đường chéo nhau vẫn có thể vuông góc.",
+    "answer_key": "Góc giữa hai đường thẳng được xác định theo phương; qua A dựng \\(AA'\\) song song \\(CC'\\) rồi xét góc giữa AB và \\(AA'\\).",
+    "worked_solution": "Qua A, đường thẳng song song \\(CC'\\) là \\(AA'\\). Vì hình hộp chữ nhật có \\(AB\\perp AA'\\), góc giữa AB và \\(CC'\\) bằng góc giữa AB và \\(AA'\\), tức \\(90^\\circ\\). Định nghĩa góc giữa hai đường thẳng không gian dựa vào phương, nên hai đường chéo nhau vẫn có thể vuông góc.",
     "answer_representation": "SEPARATE_AUTHORING_DRAFT",
     "skill_ids": [
       "G11-B22-ANGLE_LINES",
@@ -2823,7 +2823,7 @@
     "problem_type_id": null,
     "difficulty": "UNDERSTAND",
     "hints": [
-      "Dựng qua A một đường song song CC′."
+      "Dựng qua A một đường song song \\(CC'\\)."
     ],
     "rubric": null,
     "interaction": {
@@ -2868,7 +2868,7 @@
       },
       {
         "id": "C",
-        "text": "Góc bằng 0°, vì AB và CC′ không cắt nhau."
+        "text": "Góc bằng 0°, vì AB và \\(CC'\\) không cắt nhau."
       },
       {
         "id": "D",
@@ -2880,7 +2880,7 @@
   {
     "item_id": "THPT-G11-B26-KFT01",
     "content_version": "SGK-G11-CHVII-BANK-CANDIDATE-20261127-THPT-G11-B26-KFT01",
-    "stem": "Cho hình chóp có SA=5, H là hình chiếu vuông góc của S trên mặt phẳng đáy, AH=4. Tính chiều cao của chóp và giải thích vì sao không lấy SA làm chiều cao. Chọn phương án đúng sau khi tự giải thích.",
+    "stem": "Cho hình chóp có \\(SA=5\\), H là hình chiếu vuông góc của S trên mặt phẳng đáy, \\(AH=4\\). Tính chiều cao của chóp và giải thích vì sao không lấy SA làm chiều cao. Chọn phương án đúng sau khi tự giải thích.",
     "answer_key": "\\(SH=3\\); SH vuông góc với đáy.",
     "worked_solution": "H là hình chiếu vuông góc của S trên đáy nên \\(SH\\perp AH\\). Trong tam giác vuông SAH, \\(SH=\\sqrt{SA^2-AH^2}=\\sqrt{25-16}=3\\). Chiều cao là khoảng cách vuông góc từ S tới đáy, không phải cạnh xiên SA.",
     "answer_representation": "SEPARATE_AUTHORING_DRAFT",
