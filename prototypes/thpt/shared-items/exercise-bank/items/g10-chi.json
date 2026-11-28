@@ -1072,11 +1072,11 @@
     "options": [
       {
         "id": "A",
-        "text": "Chỉ chiều từ n chẵn sang n+2 chẵn đúng."
+        "text": "Chỉ chiều từ n chẵn sang \\(n+2\\) chẵn đúng."
       },
       {
         "id": "B",
-        "text": "Chỉ chiều từ n+2 chẵn sang n chẵn đúng."
+        "text": "Chỉ chiều từ \\(n+2\\) chẵn sang n chẵn đúng."
       },
       {
         "id": "C",
