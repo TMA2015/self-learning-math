@@ -916,12 +916,16 @@ function proveTopicDisclosures(){
 }
 // Exact governance-only files: other learner/runtime changes remain FULL.
 const MATH_NOTATION_GOVERNANCE=new Set(["AGENTS.md","prototypes/thpt/THPT_UNIFIED_LEARNING_CONTENT_STANDARD_v1.0_20261102.md","prototypes/thpt/SGK_11_12_AUTHORING_CHECKLIST_OWNER_RESET_20261122.md","scripts/test-thpt-push-deploy-scope.cjs","scripts/test-thpt-release-impact.cjs",".github/workflows/thpt-topic-rw1-math-qa.yml"]);
+// Exact governance consolidation; only policy and QA files, no learner or runtime paths.
+const GOVERNANCE_20261128=new Set(["AGENTS.md","prototypes/thpt/THPT_UNIFIED_LEARNING_CONTENT_STANDARD_v1.0_20261102.md","prototypes/thpt/SGK_11_12_AUTHORING_CHECKLIST_OWNER_RESET_20261122.md","prototypes/thpt/THPT_TOPIC_AUTHORING_CHECKLIST.md","prototypes/thpt/THPT_TWO_LANE_SOURCE_LOCKED_HANDOFF_CONTRACT_v2_20261102.md","check_roadmap_dependencies.py","scripts/test-thpt-g11-learner-presentation-source.cjs","scripts/test-thpt-release-impact.cjs","scripts/test-thpt-push-deploy-scope.cjs",".github/workflows/qa-pr.yml"]);
 function classify(paths,{manual=false,base=""}={}){
  const files=paths.map(s=>s.trim()).filter(Boolean);
  if(manual)return {impact:"FULL",full_suite:"true",changed_lessons:"",reason:"MANUAL_FULL_REQUEST"};
  if(!files.length)return {impact:"FULL",full_suite:"true",changed_lessons:"",reason:"EMPTY_DIFF"};
  if(files.some(x=>x.includes("..")||x.includes("\\")||x.startsWith("/")))
   return {impact:"FULL",full_suite:"true",changed_lessons:"",reason:"UNSAFE_PATH"};
+ if(files.length===GOVERNANCE_20261128.size&&new Set(files).size===files.length&&files.every(p=>GOVERNANCE_20261128.has(p)))
+  return {impact:"METADATA",full_suite:"false",changed_lessons:"",reason:"EXACT_OWNER_GOVERNANCE_CONSOLIDATION_20261128"};
  if(files.length===MATH_NOTATION_GOVERNANCE.size&&new Set(files).size===files.length&&files.every(p=>MATH_NOTATION_GOVERNANCE.has(p)))
   return {impact:"METADATA",full_suite:"false",changed_lessons:"",reason:"EXACT_MATH_NOTATION_GOVERNANCE_ONLY"};
  if(isExactW1Recovery(files,base))return {impact:"SCOPED_TOPIC_SHARED_MATH",full_suite:"false",changed_lessons:"",reason:"OWNER_W1_DEPLOY_RECOVERY_EXACT"};
@@ -1140,6 +1144,11 @@ function isSgkSourceOnlyQA(files,result){
  ].includes(p));
 }
 function selfTest(){
+ const gov=[...GOVERNANCE_20261128];
+ assert.equal(classify(gov).reason,"EXACT_OWNER_GOVERNANCE_CONSOLIDATION_20261128");
+ assert.equal(classify(gov,{manual:true}).impact,"FULL");
+ for(const p of ["docs/thpt-preview/sgk/lop-12/chuong-i/bai-1.md","docs/assets/javascripts/practice-engine-v2.js","docs/assets/javascripts/firebase-gemini-v1.js","mkdocs.yml","prototypes/thpt/unknown-runtime.js"])assert.equal(classify([...gov,p]).impact,"FULL");
+ assert.notEqual(classify(gov.slice(1)).reason,"EXACT_OWNER_GOVERNANCE_CONSOLIDATION_20261128");
  const g11Batch=require("./thpt-1132-g11-knowledge-delta.cjs");assert.equal(classify(g11Batch.files).reason,g11Batch.reason);assert(isSgkSourceOnlyQA(g11Batch.files,classify(g11Batch.files)));assert.equal(classify([...g11Batch.files,"docs/assets/javascripts/thpt-r4-preview.js"]).impact,"FULL");assert.notEqual(classify(g11Batch.files.slice(1)).reason,g11Batch.reason);
  const g12Batch=require("./thpt-1132-g12-knowledge-delta.cjs");assert.equal(classify(g12Batch.files).reason,g12Batch.reason);assert(isSgkSourceOnlyQA(g12Batch.files,classify(g12Batch.files)));assert.equal(classify([...g12Batch.files,"docs/assets/javascripts/thpt-r4-preview.js"]).impact,"FULL");assert.notEqual(classify(g12Batch.files.slice(1)).reason,g12Batch.reason);
  const batch=require("./thpt-1132-g10-knowledge-delta.cjs");assert.equal(classify(batch.files).reason,batch.reason);assert(isSgkSourceOnlyQA(batch.files,classify(batch.files)));assert.equal(classify([...batch.files,"docs/assets/javascripts/thpt-r4-preview.js"]).impact,"FULL");assert.notEqual(classify(batch.files.slice(1)).reason,batch.reason);
