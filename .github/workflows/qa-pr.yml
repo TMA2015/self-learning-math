@@ -52,6 +52,16 @@ jobs:
         run: |
           node scripts/test-thpt-release-impact.cjs --self-test
           node scripts/test-thpt-release-impact.cjs "$RUNNER_TEMP/math-pr-changed-paths.txt" >> "$GITHUB_OUTPUT"
+      - name: Validate exact governance-only consolidation and affected QA readers
+        if: steps.impact.outputs.reason == 'EXACT_OWNER_GOVERNANCE_CONSOLIDATION_20261128'
+        run: |
+          node scripts/test-thpt-unified-content-standard.cjs --self-test
+          node scripts/test-thpt-unified-content-standard.cjs
+          node scripts/test-thpt-push-deploy-scope.cjs --self-test
+          node scripts/test-math-actions-isolation-r1.js
+          python3 check_roadmap_dependencies.py
+          node scripts/test-thpt-g11-learner-presentation-source.cjs
+          echo "Governance and changed read-only validators PASS; no learner/runtime diff. Historical G12 source assertions remain unchanged."
 
   verify:
     needs: scope
