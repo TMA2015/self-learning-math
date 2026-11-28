@@ -142,7 +142,7 @@
     "item_id": "THPT-G10-CHIV-RD1-03",
     "content_version": "SGK-G10-CHIV-PUBLIC-BANK-CANDIDATE-20261127-THPT-G10-CHIV-RD1-03",
     "stem": "Trên một đường thẳng, \\(A,C,B\\) nằm theo thứ tự đó với \\(AB=8\\) cm, \\(AC=3\\) cm. \\(D\\) nằm trên tia đối của tia \\(AB\\) với \\(AD=5\\) cm. (a) Xác định vectơ cùng hướng với \\(\\overrightarrow{AB}\\) trong tập \\(\\overrightarrow{AC},\\overrightarrow{DA},\\overrightarrow{CD}\\). (b) Tìm cặp vectơ đối nhau trong tập \\(\\overrightarrow{AB},\\overrightarrow{AC},\\overrightarrow{DA},\\overrightarrow{CD}\\). (c) Tính \\(\\lvert\\overrightarrow{BD}\\rvert\\). Tự làm và giải thích trước khi nộp toàn bài.",
-    "answer_key": "(a) AC và DA; (b) AB=-CD (vectơ); (c) BD=13 cm.",
+    "answer_key": "(a) \\(\\overrightarrow{AC}\\) và \\(\\overrightarrow{DA}\\); (b) \\(\\overrightarrow{AB}=-\\overrightarrow{CD}\\); (c) \\(BD=13\\) cm.",
     "worked_solution": "Chọn trục trên đường thẳng, gốc \\(A\\), chiều dương từ \\(A\\) đến \\(B\\), đơn vị cm. Tọa độ của \\(A,C,B,D\\) lần lượt là \\(0,3,8,-5\\). Các vectơ \\(\\overrightarrow{AB},\\overrightarrow{AC},\\overrightarrow{DA},\\overrightarrow{CD}\\) có tọa độ lần lượt \\(8,3,5,-8\\). Vì vậy \\(\\overrightarrow{AC},\\overrightarrow{DA}\\) cùng hướng với \\(\\overrightarrow{AB}\\); \\(\\overrightarrow{AB}=-\\overrightarrow{CD}\\). Độ dài \\(\\lvert\\overrightarrow{BD}\\rvert=|-5-8|=13\\) cm.",
     "skill_ids": [
       "G10-B07-EQUALITY",
@@ -210,7 +210,7 @@
     "item_id": "THPT-G10-CHIV-RD1-04",
     "content_version": "SGK-G10-CHIV-PUBLIC-BANK-CANDIDATE-20261127-THPT-G10-CHIV-RD1-04",
     "stem": "Với bốn điểm \\(A,B,C,D\\) bất kỳ, rút gọn \\(\\vec T=\\overrightarrow{AB}+\\overrightarrow{BC}-\\overrightarrow{DC}\\) thành một vectơ có điểm đầu \\(A\\). Tự làm và giải thích trước khi nộp toàn bài.",
-    "answer_key": "\\overrightarrow{AD}",
+    "answer_key": "\\(\\overrightarrow{AD}\\)",
     "worked_solution": "Theo quy tắc ba điểm, \\(\\overrightarrow{AB}+\\overrightarrow{BC}=\\overrightarrow{AC}\\). Vì \\(-\\overrightarrow{DC}=\\overrightarrow{CD}\\), nên \\(\\vec T=\\overrightarrow{AC}+\\overrightarrow{CD}=\\overrightarrow{AD}\\).",
     "skill_ids": [
       "G10-B08-TRIANGLE",
@@ -220,7 +220,7 @@
     "problem_type_id": null,
     "difficulty": "APPLY",
     "hints": [
-      "Đổi dấu vectơ DC rồi ghép quy tắc ba điểm."
+      "Đổi dấu vectơ \\(\\overrightarrow{DC}\\) rồi ghép quy tắc ba điểm."
     ],
     "rubric": "2đ: hai lần áp dụng quy tắc ba điểm.",
     "interaction": {
@@ -344,7 +344,7 @@
     "item_id": "THPT-G10-CHIV-RD1-06",
     "content_version": "SGK-G10-CHIV-PUBLIC-BANK-CANDIDATE-20261127-THPT-G10-CHIV-RD1-06",
     "stem": "Cho tam giác \\(ABC\\), \\(M\\) là trung điểm \\(BC\\), \\(G\\) là trọng tâm. (a) Dùng quy tắc vectơ chứng minh \\(\\overrightarrow{AB}+\\overrightarrow{AC}=2\\overrightarrow{AM}\\). (b) Suy ra \\(\\overrightarrow{AG}=\\frac13(\\overrightarrow{AB}+\\overrightarrow{AC})\\) và \\(\\overrightarrow{GM}=\\frac13\\overrightarrow{AM}\\). Tự làm và giải thích trước khi nộp toàn bài.",
-    "answer_key": "AB+AC=2AM; AG=(AB+AC)/3; GM=AM/3 (vectơ).",
+    "answer_key": "\\(\\overrightarrow{AB}+\\overrightarrow{AC}=2\\overrightarrow{AM}\\); \\(\\overrightarrow{AG}=\\frac13(\\overrightarrow{AB}+\\overrightarrow{AC})\\); \\(\\overrightarrow{GM}=\\frac13\\overrightarrow{AM}\\).",
     "worked_solution": "Theo quy tắc ba điểm, \\(\\overrightarrow{AB}=\\overrightarrow{AM}+\\overrightarrow{MB}\\) và \\(\\overrightarrow{AC}=\\overrightarrow{AM}+\\overrightarrow{MC}\\). Vì \\(M\\) là trung điểm, \\(\\overrightarrow{MB}+\\overrightarrow{MC}=\\vec0\\), nên cộng hai đẳng thức được \\(\\overrightarrow{AB}+\\overrightarrow{AC}=2\\overrightarrow{AM}\\). Trọng tâm chia trung tuyến theo tỉ số \\(AG:GM=2:1\\) và nằm giữa \\(A,M\\). Do đó \\(\\overrightarrow{AG}=\\frac23\\overrightarrow{AM}=\\frac13(\\overrightarrow{AB}+\\overrightarrow{AC})\\), \\(\\overrightarrow{GM}=\\frac13\\overrightarrow{AM}\\).",
     "skill_ids": [
       "G10-B08-MIDPOINT",
@@ -553,7 +553,7 @@
     "item_id": "THPT-G10-CHIV-RD1-09",
     "content_version": "SGK-G10-CHIV-PUBLIC-BANK-CANDIDATE-20261127-THPT-G10-CHIV-RD1-09",
     "stem": "Ba điểm \\(A,M,B\\) thẳng hàng theo thứ tự đó, \\(AM:MB=2:3\\). Viết \\(\\overrightarrow{AM},\\overrightarrow{BM}\\) theo \\(\\overrightarrow{AB}\\) và rút gọn \\(2\\overrightarrow{AM}-\\overrightarrow{MB}\\). Tự làm và giải thích trước khi nộp toàn bài.",
-    "answer_key": "AM=(2/5)AB; BM=-(3/5)AB; 2AM-MB=(1/5)AB (vectơ).",
+    "answer_key": "\\(\\overrightarrow{AM}=\\frac25\\overrightarrow{AB}\\); \\(\\overrightarrow{BM}=-\\frac35\\overrightarrow{AB}\\); \\(2\\overrightarrow{AM}-\\overrightarrow{MB}=\\frac15\\overrightarrow{AB}\\).",
     "worked_solution": "Vì \\(AM:MB=2:3\\), \\(AM=\\frac25 AB\\) và \\(MB=\\frac35 AB\\). Vectơ \\(\\overrightarrow{AM},\\overrightarrow{MB}\\) cùng hướng với \\(\\overrightarrow{AB}\\), còn \\(\\overrightarrow{BM}\\) ngược hướng. Vậy \\(\\overrightarrow{AM}=\\frac25\\overrightarrow{AB},\\overrightarrow{BM}=-\\frac35\\overrightarrow{AB}\\). Tổ hợp \\(2\\overrightarrow{AM}-\\overrightarrow{MB}=(\\frac45-\\frac35)\\overrightarrow{AB}=\\frac15\\overrightarrow{AB}\\).",
     "skill_ids": [
       "G10-B09-COLLINEAR",
@@ -621,7 +621,7 @@
     "item_id": "THPT-G10-CHIV-RD1-10",
     "content_version": "SGK-G10-CHIV-PUBLIC-BANK-CANDIDATE-20261127-THPT-G10-CHIV-RD1-10",
     "stem": "Cho tam giác \\(ABC\\) có trọng tâm \\(G\\). Điểm \\(P\\) được xác định bởi \\(\\overrightarrow{GP}=-2\\overrightarrow{GA}\\). (a) Biểu diễn \\(\\overrightarrow{AP}\\) qua \\(\\overrightarrow{AB},\\overrightarrow{AC}\\). (b) Suy ra \\(\\overrightarrow{BP}=\\overrightarrow{AC}\\). (c) Nêu kết luận về tứ giác \\(ABPC\\). Tự làm và giải thích trước khi nộp toàn bài.",
-    "answer_key": "(a) AP=AB+AC; (b) BP=AC (vectơ); (c) ABPC là hình bình hành.",
+    "answer_key": "(a) \\(\\overrightarrow{AP}=\\overrightarrow{AB}+\\overrightarrow{AC}\\); (b) \\(\\overrightarrow{BP}=\\overrightarrow{AC}\\); (c) ABPC là hình bình hành.",
     "worked_solution": "Vì \\(\\overrightarrow{GA}=-\\overrightarrow{AG}\\), có \\(\\overrightarrow{GP}=2\\overrightarrow{AG}\\). Quy tắc ba điểm cho \\(\\overrightarrow{AP}=3\\overrightarrow{AG}=\\overrightarrow{AB}+\\overrightarrow{AC}\\) theo hệ thức trọng tâm. Suy ra \\(\\overrightarrow{BP}=-\\overrightarrow{AB}+\\overrightarrow{AP}=\\overrightarrow{AC}\\). Hai cạnh đối \\(BP,AC\\) song song và bằng nhau; tam giác \\(ABC\\) không suy biến nên \\(ABPC\\) là hình bình hành.",
     "skill_ids": [
       "G10-B09-MIDPOINT_CENTROID",
@@ -632,7 +632,7 @@
     "problem_type_id": null,
     "difficulty": "SYNTHESIS",
     "hints": [
-      "Dùng tính chất trọng tâm và GP=-2GA để biểu diễn AP."
+      "Dùng tính chất trọng tâm và \\(\\overrightarrow{GP}=-2\\overrightarrow{GA}\\) để biểu diễn \\(\\overrightarrow{AP}\\)."
     ],
     "rubric": "4đ: GP/AG (1); AP (1); BP (1); kết luận (1).",
     "interaction": {
@@ -700,7 +700,7 @@
     "problem_type_id": null,
     "difficulty": "APPLY",
     "hints": [
-      "Thay v bằng −2u, xét hướng và độ dài."
+      "Thay \\(\\vec v\\) bằng \\(-2\\vec u\\), xét hướng và độ dài."
     ],
     "rubric": "4 ý × 1đ.",
     "interaction": {
@@ -827,7 +827,7 @@
     "item_id": "THPT-G10-CHIV-RD1-13",
     "content_version": "SGK-G10-CHIV-PUBLIC-BANK-CANDIDATE-20261127-THPT-G10-CHIV-RD1-13",
     "stem": "Cho \\(P(-2;1),Q(4;t)\\). Tìm \\(t\\) sao cho \\(\\overrightarrow{PQ}\\) cùng phương với \\(\\vec v=(3;-2)\\), và tìm \\(k\\) trong \\(\\overrightarrow{PQ}=k\\vec v\\). Tự làm và giải thích trước khi nộp toàn bài.",
-    "answer_key": "t=-3, k=2.",
+    "answer_key": "\\(t=-3,\\ k=2\\).",
     "worked_solution": "Ta có \\(\\overrightarrow{PQ}=(6;t-1)\\). Vì \\(\\vec v\\ne\\vec0\\), điều kiện cùng phương tương đương \\((6;t-1)=k(3;-2)\\). Hoành độ cho \\(6=3k\\), nên \\(k=2\\); tung độ cho \\(t-1=-4\\), nên \\(t=-3\\).",
     "skill_ids": [
       "G10-B10-COLLINEAR_COORDS",
@@ -894,7 +894,7 @@
     "item_id": "THPT-G10-CHIV-RD1-14",
     "content_version": "SGK-G10-CHIV-PUBLIC-BANK-CANDIDATE-20261127-THPT-G10-CHIV-RD1-14",
     "stem": "Cho tam giác \\(ABC\\) có \\(A(-2;1),B(4;1)\\), trọng tâm \\(G(1;3)\\). (a) Tìm tọa độ \\(C\\). (b) Tìm trung điểm \\(M\\) của \\(AB\\) và chứng minh \\(C,G,M\\) thẳng hàng với \\(CG=2GM\\). (c) Tính chu vi tam giác. Tự làm và giải thích trước khi nộp toàn bài.",
-    "answer_key": "C(1;7); M(1;1); C,G,M thẳng hàng với CG=4, GM=2; chu vi 6+6√5.",
+    "answer_key": "\\(C(1;7)\\); \\(M(1;1)\\); C,G,M thẳng hàng với \\(CG=4,\\ GM=2\\); chu vi \\(6+6\\sqrt5\\).",
     "worked_solution": "Công thức trọng tâm cho \\(x_C=3\\cdot1-(-2)-4=1,\\ y_C=3\\cdot3-1-1=7\\), nên \\(C(1;7)\\). Trung điểm \\(M\\) có tọa độ \\((\\frac{-2+4}{2};\\frac{1+1}{2})=(1;1)\\). Ba điểm \\(C,G,M\\) cùng hoành độ 1, nên thẳng hàng; \\(CG=7-3=4,\\ GM=3-1=2\\), đúng tỉ số 2:1. \\(AB=6,\\ AC=BC=\\sqrt{3^2+6^2}=3\\sqrt5\\). Chu vi \\(6+6\\sqrt5\\).",
     "skill_ids": [
       "G10-B10-MIDPOINT_CENTROID",
@@ -941,19 +941,19 @@
     "options": [
       {
         "id": "A",
-        "text": "C(1;7), M(1;1); CG=2, GM=4; chu vi \\(6+6\\sqrt5\\)."
+        "text": "\\(C(1;7)\\), \\(M(1;1)\\); \\(CG=2\\), \\(GM=4\\); chu vi \\(6+6\\sqrt5\\)."
       },
       {
         "id": "B",
-        "text": "C(1;7), M(1;1); CG=4, GM=2; chu vi \\(6+6\\sqrt5\\)."
+        "text": "\\(C(1;7)\\), \\(M(1;1)\\); \\(CG=4\\), \\(GM=2\\); chu vi \\(6+6\\sqrt5\\)."
       },
       {
         "id": "C",
-        "text": "C(1;3), M(1;1); chu vi \\(6+2\\sqrt{13}\\)."
+        "text": "\\(C(1;3)\\), \\(M(1;1)\\); chu vi \\(6+2\\sqrt{13}\\)."
       },
       {
         "id": "D",
-        "text": "C(1;7), M(1;1); chu vi 18."
+        "text": "\\(C(1;7)\\), \\(M(1;1)\\); chu vi 18."
       }
     ],
     "exercise_type": "INTERACTIVE"
@@ -1030,7 +1030,7 @@
     "item_id": "THPT-G10-CHIV-RD1-16",
     "content_version": "SGK-G10-CHIV-PUBLIC-BANK-CANDIDATE-20261127-THPT-G10-CHIV-RD1-16",
     "stem": "Hình bình hành \\(ABCD\\) có \\(A(0;1),B(4;2),D(-1;5)\\). Tìm \\(C\\) và độ dài đường chéo \\(AC\\). Tự làm và giải thích trước khi nộp toàn bài.",
-    "answer_key": "C(3;6); AC=√34.",
+    "answer_key": "\\(C(3;6)\\); \\(AC=\\sqrt{34}\\).",
     "worked_solution": "Trong hình bình hành, \\(\\overrightarrow{AC}=\\overrightarrow{AB}+\\overrightarrow{AD}\\). Hai vectơ vế phải lần lượt là \\((4;1)\\) và \\((-1;4)\\), nên \\(\\overrightarrow{AC}=(3;5)\\). Từ \\(A(0;1)\\) suy ra \\(C(3;6)\\), và \\(AC=\\sqrt{3^2+5^2}=\\sqrt{34}\\).",
     "skill_ids": [
       "G10-B10-VECTOR_COORDS",
@@ -1041,7 +1041,7 @@
     "problem_type_id": null,
     "difficulty": "APPLY",
     "hints": [
-      "C=A+AB+AD theo tọa độ; tính AC bằng hiệu tọa độ."
+      "Tọa độ C bằng tọa độ A cộng tọa độ hai vectơ \\(\\overrightarrow{AB},\\overrightarrow{AD}\\); tính AC bằng hiệu tọa độ."
     ],
     "rubric": "2đ: điểm C (1), độ dài AC (1).",
     "interaction": {
@@ -1077,19 +1077,19 @@
     "options": [
       {
         "id": "A",
-        "text": "C(3;6), \\(AC=\\sqrt{45}\\)"
+        "text": "\\(C(3;6)\\), \\(AC=\\sqrt{45}\\)"
       },
       {
         "id": "B",
-        "text": "C(5;-2), \\(AC=\\sqrt{34}\\)"
+        "text": "\\(C(5;-2)\\), \\(AC=\\sqrt{34}\\)"
       },
       {
         "id": "C",
-        "text": "C(-5;4), AC=5"
+        "text": "\\(C(-5;4)\\), \\(AC=5\\)"
       },
       {
         "id": "D",
-        "text": "C(3;6), \\(AC=\\sqrt{34}\\)"
+        "text": "\\(C(3;6)\\), \\(AC=\\sqrt{34}\\)"
       }
     ],
     "exercise_type": "INTERACTIVE"
@@ -1098,7 +1098,7 @@
     "item_id": "THPT-G10-CHIV-RD1-17",
     "content_version": "SGK-G10-CHIV-PUBLIC-BANK-CANDIDATE-20261127-THPT-G10-CHIV-RD1-17",
     "stem": "Biết \\(A(1;2),B(4;3),C(t;5)\\). Tìm \\(t\\) để tam giác \\(ABC\\) vuông tại \\(B\\) (ba đỉnh phân biệt). Tự làm và giải thích trước khi nộp toàn bài.",
-    "answer_key": "t=10/3.",
+    "answer_key": "\\(t=\\frac{10}3\\).",
     "worked_solution": "Hai vectơ \\(\\overrightarrow{BA}=(-3;-1)\\), \\(\\overrightarrow{BC}=(t-4;2)\\) đều khác vectơ-không. Vuông tại \\(B\\) tương đương \\(\\overrightarrow{BA}\\cdot\\overrightarrow{BC}=-3(t-4)-2=0\\). Giải được \\(t=\\frac{10}{3}\\). Khi đó hai vectơ vuông góc và khác vectơ-không, nên tam giác hợp lệ.",
     "skill_ids": [
       "G10-B11-PERPENDICULAR",
@@ -1108,7 +1108,7 @@
     "problem_type_id": null,
     "difficulty": "APPLY",
     "hints": [
-      "Tích vô hướng BA và BC bằng 0."
+      "Tích vô hướng \\(\\overrightarrow{BA}\\) và \\(\\overrightarrow{BC}\\) bằng 0."
     ],
     "rubric": "3đ: hai vectơ (1), tích bằng 0 (1), t và điều kiện không suy biến (1).",
     "interaction": {
@@ -1231,7 +1231,7 @@
     "item_id": "THPT-G10-CHIV-RD1-19",
     "content_version": "SGK-G10-CHIV-PUBLIC-BANK-CANDIDATE-20261127-THPT-G10-CHIV-RD1-19",
     "stem": "Cho \\(A(1;1),B(5;2),C(0;5)\\). Chứng minh tam giác \\(ABC\\) vuông cân tại \\(A\\), rồi tính diện tích. Tự làm và giải thích trước khi nộp toàn bài.",
-    "answer_key": "AB·AC=0; AB=AC=√17; diện tích S=17/2.",
+    "answer_key": "\\(\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=0\\); \\(AB=AC=\\sqrt{17}\\); diện tích \\(S=\\frac{17}2\\).",
     "worked_solution": "Ta có \\(\\overrightarrow{AB}=(4;1),\\overrightarrow{AC}=(-1;4)\\). Tích vô hướng bằng \\(4(-1)+1\\cdot4=0\\), hai vectơ khác vectơ-không nên vuông góc. \\(AB^2=AC^2=17\\), nên tam giác vuông cân tại \\(A\\). Diện tích \\(S=\\frac12 AB\\cdot AC=\\frac{17}{2}\\).",
     "skill_ids": [
       "G10-B11-COORDINATE_DOT",
@@ -1290,7 +1290,7 @@
       },
       {
         "id": "D",
-        "text": "Không vuông, vì AB=AC."
+        "text": "Không vuông, vì \\(AB=AC\\)."
       }
     ],
     "exercise_type": "INTERACTIVE"
@@ -1310,7 +1310,7 @@
     "problem_type_id": null,
     "difficulty": "APPLY",
     "hints": [
-      "Dùng w=−2u, tính độ dài và tích vô hướng."
+      "Dùng \\(\\vec w=-2\\vec u\\), tính độ dài và tích vô hướng."
     ],
     "rubric": "4 ý × 1đ.",
     "interaction": {
@@ -1369,7 +1369,7 @@
     "item_id": "THPT-G10-CHIV-RD1-21",
     "content_version": "SGK-G10-CHIV-PUBLIC-BANK-CANDIDATE-20261127-THPT-G10-CHIV-RD1-21",
     "stem": "Một vật dịch chuyển theo \\(\\vec s=(4;3)\\) m. Hai lực (đơn vị N) được xét riêng: \\(\\vec F_1=(5;2),\\vec F_2=(-3;4)\\). (a) Tính công mỗi lực theo \\(W=\\vec F\\cdot\\vec s\\). (b) Tính cosin góc giữa \\(\\vec F_1\\) và \\(\\vec s\\); giải thích vì sao công của lực thứ hai bằng 0. Tự làm và giải thích trước khi nộp toàn bài.",
-    "answer_key": "W1=26 J, W2=0 J; cos(F1,s)=26/(5√29); F2 vuông góc s.",
+    "answer_key": "\\(W_1=26\\,\\mathrm J,\\ W_2=0\\,\\mathrm J\\); \\(\\cos(\\vec F_1,\\vec s)=\\frac{26}{5\\sqrt{29}}\\); \\(\\vec F_2\\) vuông góc \\(\\vec s\\).",
     "worked_solution": "\\(W_1=5\\cdot4+2\\cdot3=26\\) J; \\(W_2=(-3)\\cdot4+4\\cdot3=0\\) J. Độ dài \\(\\lvert\\vec F_1\\rvert=\\sqrt{29}\\), \\(\\lvert\\vec s\\rvert=5\\), nên \\(\\cos(\\vec F_1,\\vec s)=\\frac{26}{5\\sqrt{29}}\\). Hai vectơ \\(\\vec F_2,\\vec s\\) khác vectơ-không và tích vô hướng bằng 0, nên lực thứ hai vuông góc độ dời và không sinh công.",
     "skill_ids": [
       "G10-B11-APPLICATION",
@@ -1383,7 +1383,7 @@
     "hints": [
       "Tính hai tích vô hướng, sau đó chia tích thứ nhất cho tích độ dài."
     ],
-    "rubric": "4đ: W1 (1), W2 (1), cos (1), lý giải vuông góc (1).",
+    "rubric": "4đ: \\(W_1\\) (1), \\(W_2\\) (1), cos (1), lý giải vuông góc (1).",
     "interaction": {
       "type": "SINGLE_CHOICE",
       "correct_option_ids": [
