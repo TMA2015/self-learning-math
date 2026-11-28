@@ -67,7 +67,7 @@
     "completed_interactive": 2237,
     "completed_written": 325,
     "partial_topic": null,
-    "next": "08.3 IN PROGRESS: 661/677. No CONTENT_READY.",
+    "next": "08.3 REVIEWED: 677/677. Reconciliation pending. No CONTENT_READY.",
     "status": "CHECKLIST_08_XG5_BATCH_3_IN_PROGRESS",
     "completed_candidate_sgk_chapters": 24,
     "total_sgk_chapters": 24,
@@ -17164,17 +17164,120 @@
                   ],
                   "findings": "Five exact source blocks reviewed; structured notation already conforms.",
                   "blob": "1fa1d09ed5dfab79dadf6c7b62540100a163a98f"
+                },
+                {
+                  "shard": "written-references.json",
+                  "source_path": "prototypes/thpt/shared-items/exercise-bank/written/SGK-G12-YE-XG5-WRITTEN.md",
+                  "source_blob": "de9abaf608cbd6fd136d79d50de5ac090f8fdcfd",
+                  "source_kind": "WRITTEN_REFERENCE_ONLY",
+                  "evidence_cp": "08.3 direct scoped canonical correction",
+                  "records": [
+                    [
+                      "THPT-G12-YE-W02",
+                      0,
+                      145
+                    ],
+                    [
+                      "THPT-G12-YE-W03",
+                      0,
+                      145
+                    ],
+                    [
+                      "THPT-G12-YE-W04",
+                      0,
+                      145
+                    ],
+                    [
+                      "THPT-G12-YE-W05",
+                      0,
+                      145
+                    ],
+                    [
+                      "THPT-G12-YE-W07",
+                      0,
+                      145
+                    ],
+                    [
+                      "THPT-G12-YE-W09",
+                      0,
+                      145
+                    ],
+                    [
+                      "THPT-G12-YE-W10",
+                      0,
+                      145
+                    ],
+                    [
+                      "THPT-G12-YE-W11",
+                      0,
+                      145
+                    ],
+                    [
+                      "THPT-G12-YE-W12",
+                      0,
+                      145
+                    ],
+                    [
+                      "THPT-G12-YE-W13",
+                      0,
+                      145
+                    ],
+                    [
+                      "THPT-G12-YE-W15",
+                      0,
+                      145
+                    ]
+                  ],
+                  "data_commit": "bf5ae8f0f594bd66fd849867294901ef949dc79a",
+                  "findings": "Eleven exact blocks normalized; same values and rubric; vector and length notation clarified.",
+                  "blob": "5479cce7c08406b2ee081726e2d6bc5e9793c588"
+                },
+                {
+                  "shard": "written-references.json",
+                  "source_path": "prototypes/thpt/content-drafts/G12_SGK_YEAREND_R00_SOURCE/Temp_G12_SGK_YEAREND_R00_LEARNING_20261104.md",
+                  "source_blob": "0c56221669c632c5d1c80a9782eced156c585b5f",
+                  "source_kind": "WRITTEN_REFERENCE_ONLY",
+                  "evidence_cp": "08.3 direct scoped source review",
+                  "records": [
+                    [
+                      "THPT-G12-YE-W01",
+                      0,
+                      145
+                    ],
+                    [
+                      "THPT-G12-YE-W06",
+                      0,
+                      145
+                    ],
+                    [
+                      "THPT-G12-YE-W08",
+                      0,
+                      145
+                    ],
+                    [
+                      "THPT-G12-YE-W14",
+                      0,
+                      145
+                    ],
+                    [
+                      "THPT-G12-YE-W16",
+                      0,
+                      145
+                    ]
+                  ],
+                  "findings": "Five exact source blocks reviewed; structured notation already conforms.",
+                  "blob": "5479cce7c08406b2ee081726e2d6bc5e9793c588"
                 }
               ],
               "completed_interactive": 593,
-              "completed_written": 68,
+              "completed_written": 84,
               "remaining_interactive": 0,
-              "remaining_written": 16,
+              "remaining_written": 0,
               "counts": {
-                "completed": 661,
+                "completed": 677,
                 "total": 677
               },
-              "next": "Review 16 remaining G12 year-end Written."
+              "next": "Exact scope reconciliation and final checks before tick 08.3/08."
             }
           }
         ],
