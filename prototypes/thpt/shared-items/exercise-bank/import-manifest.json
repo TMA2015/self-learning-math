@@ -67,7 +67,7 @@
     "completed_interactive": 2237,
     "completed_written": 325,
     "partial_topic": null,
-    "next": "08.3 IN PROGRESS: 176/677 (176 interactive, 0 Written), next g11-chi; 08.1 and 08.2 remain COMPLETE. No CONTENT_READY.",
+    "next": "08.3 IN PROGRESS: 211/677 (211 interactive, 0 Written), next g11-chvi; 08.1 and 08.2 remain COMPLETE. No CONTENT_READY.",
     "status": "CHECKLIST_08_XG5_BATCH_3_IN_PROGRESS",
     "completed_candidate_sgk_chapters": 24,
     "total_sgk_chapters": 24,
@@ -12324,17 +12324,512 @@
                   ],
                   "data_commit": "261c8d7e2265078a2508c0d64ebe00bb26401a73",
                   "findings": "Read remaining changed/unverified fields; inherit identical CP fields. Equivalent probability/fraction, coordinate, index and algebra notation correction; exact readback; no interaction/key/rubric/placement change."
+                },
+                {
+                  "shard": "items/g11-chi.json",
+                  "blob": "853fc43550c31d43ba553c0dea00c60479baabfd",
+                  "baseline_commit": "623959fb94a5b88a11f90240e3b49508269c5f3c",
+                  "baseline_blob": "01a2968659616ae9928e80188f9f33d2eee7a1c3",
+                  "evidence_cp": "CP100",
+                  "records": [
+                    [
+                      "THPT-G11-CHI-TRY01",
+                      4,
+                      27
+                    ],
+                    [
+                      "THPT-G11-CHI-TRY02",
+                      0,
+                      31
+                    ],
+                    [
+                      "THPT-G11-CHI-TRY03",
+                      4,
+                      27
+                    ],
+                    [
+                      "THPT-G11-CHI-TRY04",
+                      0,
+                      31
+                    ],
+                    [
+                      "THPT-G11-CHI-TRY05",
+                      0,
+                      31
+                    ],
+                    [
+                      "THPT-G11-CHI-TRY06",
+                      0,
+                      31
+                    ],
+                    [
+                      "THPT-G11-B02-KFT02",
+                      16,
+                      15
+                    ],
+                    [
+                      "THPT-G11-B02-KFT03",
+                      16,
+                      15
+                    ],
+                    [
+                      "THPT-G11-B02-KFT04",
+                      16,
+                      15
+                    ],
+                    [
+                      "THPT-G11-B02-KFT05",
+                      0,
+                      31
+                    ],
+                    [
+                      "THPT-G11-B03-KFT01",
+                      0,
+                      31
+                    ],
+                    [
+                      "THPT-G11-B03-KFT02",
+                      4,
+                      27
+                    ],
+                    [
+                      "THPT-G11-B03-KFT04",
+                      0,
+                      31
+                    ],
+                    [
+                      "THPT-G11-B03-KFT05",
+                      0,
+                      31
+                    ],
+                    [
+                      "THPT-G11-B03-KFT06",
+                      0,
+                      31
+                    ],
+                    [
+                      "THPT-G11-B04-KFT01",
+                      16,
+                      15
+                    ],
+                    [
+                      "THPT-G11-B04-KFT04",
+                      0,
+                      31
+                    ],
+                    [
+                      "THPT-G11-B04-KFT05",
+                      0,
+                      31
+                    ],
+                    [
+                      "THPT-G11-B04-KFT06",
+                      0,
+                      31
+                    ],
+                    [
+                      "THPT-G11-B02-KFT01",
+                      0,
+                      31
+                    ],
+                    [
+                      "THPT-G11-B03-KFT03",
+                      0,
+                      31
+                    ],
+                    [
+                      "THPT-G11-B04-KFT02",
+                      0,
+                      31
+                    ],
+                    [
+                      "THPT-G11-B04-KFT03",
+                      0,
+                      31
+                    ]
+                  ],
+                  "changed_fields": [
+                    [
+                      "THPT-G11-CHI-TRY02",
+                      "answer_key"
+                    ],
+                    [
+                      "THPT-G11-CHI-TRY03",
+                      "worked_solution"
+                    ],
+                    [
+                      "THPT-G11-CHI-TRY04",
+                      "stem"
+                    ],
+                    [
+                      "THPT-G11-CHI-TRY04",
+                      "answer_key"
+                    ],
+                    [
+                      "THPT-G11-CHI-TRY04",
+                      "worked_solution"
+                    ],
+                    [
+                      "THPT-G11-CHI-TRY04",
+                      "hints"
+                    ],
+                    [
+                      "THPT-G11-CHI-TRY05",
+                      "stem"
+                    ],
+                    [
+                      "THPT-G11-CHI-TRY05",
+                      "answer_key"
+                    ],
+                    [
+                      "THPT-G11-CHI-TRY05",
+                      "worked_solution"
+                    ],
+                    [
+                      "THPT-G11-CHI-TRY05",
+                      "options"
+                    ],
+                    [
+                      "THPT-G11-CHI-TRY06",
+                      "stem"
+                    ],
+                    [
+                      "THPT-G11-CHI-TRY06",
+                      "answer_key"
+                    ],
+                    [
+                      "THPT-G11-CHI-TRY06",
+                      "worked_solution"
+                    ],
+                    [
+                      "THPT-G11-B02-KFT02",
+                      "answer_key"
+                    ],
+                    [
+                      "THPT-G11-B02-KFT02",
+                      "hints"
+                    ],
+                    [
+                      "THPT-G11-B02-KFT03",
+                      "answer_key"
+                    ],
+                    [
+                      "THPT-G11-B02-KFT04",
+                      "answer_key"
+                    ],
+                    [
+                      "THPT-G11-B02-KFT05",
+                      "answer_key"
+                    ],
+                    [
+                      "THPT-G11-B02-KFT05",
+                      "worked_solution"
+                    ],
+                    [
+                      "THPT-G11-B03-KFT01",
+                      "stem"
+                    ],
+                    [
+                      "THPT-G11-B03-KFT01",
+                      "answer_key"
+                    ],
+                    [
+                      "THPT-G11-B03-KFT01",
+                      "worked_solution"
+                    ],
+                    [
+                      "THPT-G11-B03-KFT01",
+                      "options"
+                    ],
+                    [
+                      "THPT-G11-B03-KFT02",
+                      "worked_solution"
+                    ],
+                    [
+                      "THPT-G11-B03-KFT02",
+                      "hints"
+                    ],
+                    [
+                      "THPT-G11-B03-KFT04",
+                      "answer_key"
+                    ],
+                    [
+                      "THPT-G11-B03-KFT04",
+                      "worked_solution"
+                    ],
+                    [
+                      "THPT-G11-B03-KFT04",
+                      "options"
+                    ],
+                    [
+                      "THPT-G11-B03-KFT05",
+                      "stem"
+                    ],
+                    [
+                      "THPT-G11-B03-KFT05",
+                      "answer_key"
+                    ],
+                    [
+                      "THPT-G11-B03-KFT05",
+                      "hints"
+                    ],
+                    [
+                      "THPT-G11-B03-KFT05",
+                      "options"
+                    ],
+                    [
+                      "THPT-G11-B03-KFT06",
+                      "answer_key"
+                    ],
+                    [
+                      "THPT-G11-B03-KFT06",
+                      "worked_solution"
+                    ],
+                    [
+                      "THPT-G11-B03-KFT06",
+                      "options"
+                    ],
+                    [
+                      "THPT-G11-B04-KFT01",
+                      "answer_key"
+                    ],
+                    [
+                      "THPT-G11-B04-KFT04",
+                      "answer_key"
+                    ],
+                    [
+                      "THPT-G11-B04-KFT04",
+                      "worked_solution"
+                    ],
+                    [
+                      "THPT-G11-B04-KFT04",
+                      "hints"
+                    ],
+                    [
+                      "THPT-G11-B04-KFT05",
+                      "answer_key"
+                    ],
+                    [
+                      "THPT-G11-B04-KFT05",
+                      "worked_solution"
+                    ],
+                    [
+                      "THPT-G11-B04-KFT06",
+                      "stem"
+                    ],
+                    [
+                      "THPT-G11-B04-KFT06",
+                      "answer_key"
+                    ],
+                    [
+                      "THPT-G11-B04-KFT06",
+                      "worked_solution"
+                    ],
+                    [
+                      "THPT-G11-B04-KFT06",
+                      "options"
+                    ],
+                    [
+                      "THPT-G11-B02-KFT01",
+                      "answer_key"
+                    ],
+                    [
+                      "THPT-G11-B02-KFT01",
+                      "worked_solution"
+                    ],
+                    [
+                      "THPT-G11-B03-KFT03",
+                      "answer_key"
+                    ],
+                    [
+                      "THPT-G11-B03-KFT03",
+                      "worked_solution"
+                    ],
+                    [
+                      "THPT-G11-B04-KFT02",
+                      "answer_key"
+                    ],
+                    [
+                      "THPT-G11-B04-KFT02",
+                      "worked_solution"
+                    ],
+                    [
+                      "THPT-G11-B04-KFT02",
+                      "options"
+                    ],
+                    [
+                      "THPT-G11-B04-KFT03",
+                      "answer_key"
+                    ],
+                    [
+                      "THPT-G11-B04-KFT03",
+                      "worked_solution"
+                    ]
+                  ],
+                  "data_commit": "867791fad596118afa4d439c9f0718c23bcef72a",
+                  "findings": "Read changed/unverified fields; retain exact CP fields except directly evidenced inherited notation defects in G11 ChI answer keys and solutions, which were corrected and reclassified direct. Equivalent fractions, trig operators, geometry and function notation; exact readback and protected record checks; no scoring or placement change."
+                },
+                {
+                  "shard": "items/g11-chii.json",
+                  "blob": "9653369659ab3df2f0f6649ab404186b184e79b9",
+                  "baseline_commit": "623959fb94a5b88a11f90240e3b49508269c5f3c",
+                  "baseline_blob": "5e44b1249c2fb02e628155de79cc28ef1933644d",
+                  "evidence_cp": "CP100",
+                  "records": [
+                    [
+                      "THPT-G11-B05-KFT01",
+                      0,
+                      31
+                    ],
+                    [
+                      "THPT-G11-B06-KFT01",
+                      0,
+                      31
+                    ],
+                    [
+                      "THPT-G11-B07-KFT01",
+                      0,
+                      31
+                    ]
+                  ],
+                  "changed_fields": [
+                    [
+                      "THPT-G11-B05-KFT01",
+                      "options"
+                    ]
+                  ],
+                  "data_commit": "f1a0632f88b57256cfd6ef763de251856a803ec7",
+                  "findings": "Read changed/unverified fields; retain exact CP fields except directly evidenced inherited notation defects in G11 ChI answer keys and solutions, which were corrected and reclassified direct. Equivalent fractions, trig operators, geometry and function notation; exact readback and protected record checks; no scoring or placement change."
+                },
+                {
+                  "shard": "items/g11-chiii.json",
+                  "blob": "9e50eb26b0191954a3f5a28a0d07a43e344aec55",
+                  "baseline_commit": "623959fb94a5b88a11f90240e3b49508269c5f3c",
+                  "baseline_blob": "a33cdd2e47a7cf7c1790da398cd015b0082db336",
+                  "evidence_cp": "CP100",
+                  "records": [
+                    [
+                      "THPT-G11-B09-KFT01",
+                      0,
+                      31
+                    ]
+                  ],
+                  "changed_fields": [],
+                  "data_commit": null,
+                  "findings": "Read changed/unverified fields; retain exact CP fields except directly evidenced inherited notation defects in G11 ChI answer keys and solutions, which were corrected and reclassified direct. Equivalent fractions, trig operators, geometry and function notation; exact readback and protected record checks; no scoring or placement change."
+                },
+                {
+                  "shard": "items/g11-chiv.json",
+                  "blob": "385d796083e974b2cb93d6ed7dfe3e0c994a91dd",
+                  "baseline_commit": "4bfaff16b0b9d983842e125cf6562ffb45fd7de2",
+                  "baseline_blob": "92a416321ce5f2df225b606c5a388d391ae2c612",
+                  "evidence_cp": "CP101",
+                  "records": [
+                    [
+                      "THPT-G11-B10-KFT01",
+                      0,
+                      31
+                    ],
+                    [
+                      "THPT-G11-B12-KFT01",
+                      0,
+                      31
+                    ],
+                    [
+                      "THPT-G11-B13-KFT01",
+                      0,
+                      31
+                    ],
+                    [
+                      "THPT-G11-B14-KFT01",
+                      0,
+                      31
+                    ]
+                  ],
+                  "changed_fields": [
+                    [
+                      "THPT-G11-B12-KFT01",
+                      "stem"
+                    ],
+                    [
+                      "THPT-G11-B14-KFT01",
+                      "stem"
+                    ],
+                    [
+                      "THPT-G11-B14-KFT01",
+                      "worked_solution"
+                    ],
+                    [
+                      "THPT-G11-B14-KFT01",
+                      "hints"
+                    ],
+                    [
+                      "THPT-G11-B14-KFT01",
+                      "options"
+                    ]
+                  ],
+                  "data_commit": "2f1b88d9e7b2304aa23cb3f9284351d5f92e958e",
+                  "findings": "Read changed/unverified fields; retain exact CP fields except directly evidenced inherited notation defects in G11 ChI answer keys and solutions, which were corrected and reclassified direct. Equivalent fractions, trig operators, geometry and function notation; exact readback and protected record checks; no scoring or placement change."
+                },
+                {
+                  "shard": "items/g11-chv.json",
+                  "blob": "79fe864004201d92a4b057d759ab9e3211a7ea96",
+                  "baseline_commit": "4bfaff16b0b9d983842e125cf6562ffb45fd7de2",
+                  "baseline_blob": "29ae455210886539dffbd8773f04388d8d8183c2",
+                  "evidence_cp": "CP101",
+                  "records": [
+                    [
+                      "THPT-G11-B15-KFT01",
+                      0,
+                      31
+                    ],
+                    [
+                      "THPT-G11-B17-KFT01",
+                      0,
+                      31
+                    ],
+                    [
+                      "THPT-G11-B16-L1-01",
+                      0,
+                      95
+                    ],
+                    [
+                      "THPT-G11-B17-L1-01",
+                      0,
+                      95
+                    ]
+                  ],
+                  "changed_fields": [
+                    [
+                      "THPT-G11-B15-KFT01",
+                      "answer_key"
+                    ],
+                    [
+                      "THPT-G11-B15-KFT01",
+                      "options"
+                    ],
+                    [
+                      "THPT-G11-B17-KFT01",
+                      "worked_solution"
+                    ],
+                    [
+                      "THPT-G11-B17-KFT01",
+                      "options"
+                    ]
+                  ],
+                  "data_commit": "fb03be81dad988e31232996ca92e87ebc178df18",
+                  "findings": "Read changed/unverified fields; retain exact CP fields except directly evidenced inherited notation defects in G11 ChI answer keys and solutions, which were corrected and reclassified direct. Equivalent fractions, trig operators, geometry and function notation; exact readback and protected record checks; no scoring or placement change."
                 }
               ],
-              "completed_interactive": 176,
+              "completed_interactive": 211,
               "completed_written": 0,
-              "remaining_interactive": 417,
+              "remaining_interactive": 382,
               "remaining_written": 84,
               "counts": {
-                "completed": 176,
+                "completed": 211,
                 "total": 677
               },
-              "next": "Continue SGK-only g11-chi and subsequent shards; public selfcheck, supplements and canonical Written pending."
+              "next": "Continue SGK-only g11-chvi and subsequent shards; public selfcheck, supplements and canonical Written pending."
             }
           }
         ],
