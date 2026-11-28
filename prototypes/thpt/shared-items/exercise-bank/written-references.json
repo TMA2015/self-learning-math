@@ -4428,8 +4428,12 @@
   {
     "item_id": "THPT-TOP16-W01",
     "source": {
-      "blob": "1d45c826ca9fc2aa9fc9ef65797620c97d8f8f84",
-      "heading_id": "THPT-TOP16-W01"
+      "blob": "3e6f97091a814d7cee7096fd92cd448dd8900435",
+      "heading_id": "THPT-TOP16-W01",
+      "previous_source_blob": "1d45c826ca9fc2aa9fc9ef65797620c97d8f8f84",
+      "path": "prototypes/thpt/content-drafts/topic16-perpendicularity/Temp_TOPIC16_PERPENDICULARITY_R03_LEARNER_FIRST_20261116.md",
+      "commit": "4607740d76e635a7a76dffda013ae788bdc3ff46",
+      "revision_scope": "XG5_CURRENT_CANONICAL_WRITTEN_NOTATION_CHECKED"
     },
     "existing_library_projection": null,
     "kind": "WRITTEN_REFERENCE_ONLY",
@@ -4446,8 +4450,12 @@
   {
     "item_id": "THPT-TOP16-W02",
     "source": {
-      "blob": "1d45c826ca9fc2aa9fc9ef65797620c97d8f8f84",
-      "heading_id": "THPT-TOP16-W02"
+      "blob": "3e6f97091a814d7cee7096fd92cd448dd8900435",
+      "heading_id": "THPT-TOP16-W02",
+      "previous_source_blob": "1d45c826ca9fc2aa9fc9ef65797620c97d8f8f84",
+      "path": "prototypes/thpt/content-drafts/topic16-perpendicularity/Temp_TOPIC16_PERPENDICULARITY_R03_LEARNER_FIRST_20261116.md",
+      "commit": "4607740d76e635a7a76dffda013ae788bdc3ff46",
+      "revision_scope": "XG5_CURRENT_CANONICAL_WRITTEN_NOTATION_CHECKED"
     },
     "existing_library_projection": null,
     "kind": "WRITTEN_REFERENCE_ONLY",
@@ -4463,8 +4471,12 @@
   {
     "item_id": "THPT-TOP16-W03",
     "source": {
-      "blob": "1d45c826ca9fc2aa9fc9ef65797620c97d8f8f84",
-      "heading_id": "THPT-TOP16-W03"
+      "blob": "3e6f97091a814d7cee7096fd92cd448dd8900435",
+      "heading_id": "THPT-TOP16-W03",
+      "previous_source_blob": "1d45c826ca9fc2aa9fc9ef65797620c97d8f8f84",
+      "path": "prototypes/thpt/content-drafts/topic16-perpendicularity/Temp_TOPIC16_PERPENDICULARITY_R03_LEARNER_FIRST_20261116.md",
+      "commit": "4607740d76e635a7a76dffda013ae788bdc3ff46",
+      "revision_scope": "XG5_CURRENT_CANONICAL_WRITTEN_NOTATION_CHECKED"
     },
     "existing_library_projection": null,
     "kind": "WRITTEN_REFERENCE_ONLY",
