@@ -67,7 +67,7 @@
     "completed_interactive": 2237,
     "completed_written": 325,
     "partial_topic": null,
-    "next": "08.3 IN PROGRESS: 333/677 (333 interactive, 0 Written), next public selfcheck and supplements; 08.1 and 08.2 remain COMPLETE. No CONTENT_READY.",
+    "next": "08.3 IN PROGRESS: 375/677 (375 interactive, 0 Written), next G10 ChIV public selfcheck; 08.1 and 08.2 remain COMPLETE. No CONTENT_READY.",
     "status": "CHECKLIST_08_XG5_BATCH_3_IN_PROGRESS",
     "completed_candidate_sgk_chapters": 24,
     "total_sgk_chapters": 24,
@@ -13830,17 +13830,426 @@
                   ],
                   "data_commit": "b035a40742e99cc498df13ee127f08d83b16a0a7",
                   "findings": "Read SGK-only learner fields; equivalent fractions, integrals, coordinate, probability notation; exact readback and protected record checks."
+                },
+                {
+                  "shard": "items/g10-chi-public-selfcheck.json",
+                  "blob": "e7a6d63c55ab15adf98103a428d6ec6122ec4ebc",
+                  "baseline_commit": null,
+                  "baseline_blob": null,
+                  "evidence_cp": "direct",
+                  "records": [
+                    [
+                      "THPT-G10-CHI-RD1-01",
+                      0,
+                      159
+                    ],
+                    [
+                      "THPT-G10-CHI-RD1-02",
+                      0,
+                      159
+                    ],
+                    [
+                      "THPT-G10-CHI-RD1-03",
+                      0,
+                      159
+                    ],
+                    [
+                      "THPT-G10-CHI-RD1-04",
+                      0,
+                      159
+                    ],
+                    [
+                      "THPT-G10-CHI-RD1-05",
+                      0,
+                      159
+                    ],
+                    [
+                      "THPT-G10-CHI-RD1-06",
+                      0,
+                      159
+                    ],
+                    [
+                      "THPT-G10-CHI-RD1-07",
+                      0,
+                      159
+                    ],
+                    [
+                      "THPT-G10-CHI-RD1-08",
+                      0,
+                      159
+                    ],
+                    [
+                      "THPT-G10-CHI-RD1-09",
+                      0,
+                      159
+                    ],
+                    [
+                      "THPT-G10-CHI-RD1-10",
+                      0,
+                      159
+                    ],
+                    [
+                      "THPT-G10-CHI-RD1-11",
+                      0,
+                      159
+                    ],
+                    [
+                      "THPT-G10-CHI-RD1-12",
+                      0,
+                      159
+                    ],
+                    [
+                      "THPT-G10-CHI-RD1-13",
+                      0,
+                      159
+                    ],
+                    [
+                      "THPT-G10-CHI-RD1-14",
+                      0,
+                      159
+                    ]
+                  ],
+                  "changed_fields": [
+                    [
+                      "THPT-G10-CHI-RD1-03",
+                      "answer_key"
+                    ],
+                    [
+                      "THPT-G10-CHI-RD1-03",
+                      "rubric"
+                    ],
+                    [
+                      "THPT-G10-CHI-RD1-04",
+                      "answer_key"
+                    ],
+                    [
+                      "THPT-G10-CHI-RD1-06",
+                      "stem"
+                    ],
+                    [
+                      "THPT-G10-CHI-RD1-06",
+                      "answer_key"
+                    ],
+                    [
+                      "THPT-G10-CHI-RD1-06",
+                      "worked_solution"
+                    ],
+                    [
+                      "THPT-G10-CHI-RD1-06",
+                      "options"
+                    ],
+                    [
+                      "THPT-G10-CHI-RD1-08",
+                      "stem"
+                    ],
+                    [
+                      "THPT-G10-CHI-RD1-08",
+                      "worked_solution"
+                    ],
+                    [
+                      "THPT-G10-CHI-RD1-09",
+                      "answer_key"
+                    ],
+                    [
+                      "THPT-G10-CHI-RD1-12",
+                      "answer_key"
+                    ],
+                    [
+                      "THPT-G10-CHI-RD1-12",
+                      "worked_solution"
+                    ],
+                    [
+                      "THPT-G10-CHI-RD1-12",
+                      "options"
+                    ],
+                    [
+                      "THPT-G10-CHI-RD1-13",
+                      "stem"
+                    ],
+                    [
+                      "THPT-G10-CHI-RD1-13",
+                      "worked_solution"
+                    ],
+                    [
+                      "THPT-G10-CHI-RD1-13",
+                      "options"
+                    ],
+                    [
+                      "THPT-G10-CHI-RD1-14",
+                      "answer_key"
+                    ]
+                  ],
+                  "data_commit": "84921bff8434ec346259121d18b5a40970fbdc40",
+                  "findings": "Public legacy selfcheck only; directly read scoped learner fields. Notation equivalent, scoring/ID/interaction and private RD1 untouched; exact readback."
+                },
+                {
+                  "shard": "items/g10-chii-public-selfcheck.json",
+                  "blob": "216a5f4414c89851be934b25fc66598610378cbf",
+                  "baseline_commit": null,
+                  "baseline_blob": null,
+                  "evidence_cp": "direct",
+                  "records": [
+                    [
+                      "THPT-G10-CHII-RD1-01",
+                      0,
+                      159
+                    ],
+                    [
+                      "THPT-G10-CHII-RD1-02",
+                      0,
+                      159
+                    ],
+                    [
+                      "THPT-G10-CHII-RD1-03",
+                      0,
+                      159
+                    ],
+                    [
+                      "THPT-G10-CHII-RD1-04",
+                      0,
+                      159
+                    ],
+                    [
+                      "THPT-G10-CHII-RD1-05",
+                      0,
+                      159
+                    ],
+                    [
+                      "THPT-G10-CHII-RD1-06",
+                      0,
+                      159
+                    ],
+                    [
+                      "THPT-G10-CHII-RD1-07",
+                      0,
+                      159
+                    ],
+                    [
+                      "THPT-G10-CHII-RD1-08",
+                      0,
+                      159
+                    ],
+                    [
+                      "THPT-G10-CHII-RD1-09",
+                      0,
+                      159
+                    ],
+                    [
+                      "THPT-G10-CHII-RD1-10",
+                      0,
+                      159
+                    ],
+                    [
+                      "THPT-G10-CHII-RD1-11",
+                      0,
+                      159
+                    ],
+                    [
+                      "THPT-G10-CHII-RD1-12",
+                      0,
+                      159
+                    ],
+                    [
+                      "THPT-G10-CHII-RD1-13",
+                      0,
+                      159
+                    ],
+                    [
+                      "THPT-G10-CHII-RD1-14",
+                      0,
+                      159
+                    ]
+                  ],
+                  "changed_fields": [
+                    [
+                      "THPT-G10-CHII-RD1-03",
+                      "answer_key"
+                    ],
+                    [
+                      "THPT-G10-CHII-RD1-04",
+                      "answer_key"
+                    ],
+                    [
+                      "THPT-G10-CHII-RD1-05",
+                      "answer_key"
+                    ],
+                    [
+                      "THPT-G10-CHII-RD1-05",
+                      "hints"
+                    ],
+                    [
+                      "THPT-G10-CHII-RD1-06",
+                      "answer_key"
+                    ],
+                    [
+                      "THPT-G10-CHII-RD1-07",
+                      "rubric"
+                    ],
+                    [
+                      "THPT-G10-CHII-RD1-09",
+                      "answer_key"
+                    ],
+                    [
+                      "THPT-G10-CHII-RD1-09",
+                      "options"
+                    ],
+                    [
+                      "THPT-G10-CHII-RD1-11",
+                      "answer_key"
+                    ],
+                    [
+                      "THPT-G10-CHII-RD1-11",
+                      "rubric"
+                    ],
+                    [
+                      "THPT-G10-CHII-RD1-12",
+                      "answer_key"
+                    ],
+                    [
+                      "THPT-G10-CHII-RD1-14",
+                      "answer_key"
+                    ],
+                    [
+                      "THPT-G10-CHII-RD1-14",
+                      "hints"
+                    ]
+                  ],
+                  "data_commit": "dc339eff7aa16fa4387cf78384da1ec38bda847e",
+                  "findings": "Public legacy selfcheck only; directly read scoped learner fields. Notation equivalent, scoring/ID/interaction and private RD1 untouched; exact readback."
+                },
+                {
+                  "shard": "items/g10-chiii-public-selfcheck.json",
+                  "blob": "15375ce94097c83d1fdd0e8b49d272bccf9a2519",
+                  "baseline_commit": null,
+                  "baseline_blob": null,
+                  "evidence_cp": "direct",
+                  "records": [
+                    [
+                      "THPT-G10-CHIII-RD1-01",
+                      0,
+                      159
+                    ],
+                    [
+                      "THPT-G10-CHIII-RD1-02",
+                      0,
+                      159
+                    ],
+                    [
+                      "THPT-G10-CHIII-RD1-03",
+                      0,
+                      159
+                    ],
+                    [
+                      "THPT-G10-CHIII-RD1-04",
+                      0,
+                      159
+                    ],
+                    [
+                      "THPT-G10-CHIII-RD1-05",
+                      0,
+                      159
+                    ],
+                    [
+                      "THPT-G10-CHIII-RD1-06",
+                      0,
+                      159
+                    ],
+                    [
+                      "THPT-G10-CHIII-RD1-07",
+                      0,
+                      159
+                    ],
+                    [
+                      "THPT-G10-CHIII-RD1-08",
+                      0,
+                      159
+                    ],
+                    [
+                      "THPT-G10-CHIII-RD1-09",
+                      0,
+                      159
+                    ],
+                    [
+                      "THPT-G10-CHIII-RD1-10",
+                      0,
+                      159
+                    ],
+                    [
+                      "THPT-G10-CHIII-RD1-11",
+                      0,
+                      159
+                    ],
+                    [
+                      "THPT-G10-CHIII-RD1-12",
+                      0,
+                      159
+                    ],
+                    [
+                      "THPT-G10-CHIII-RD1-13",
+                      0,
+                      159
+                    ],
+                    [
+                      "THPT-G10-CHIII-RD1-14",
+                      0,
+                      159
+                    ]
+                  ],
+                  "changed_fields": [
+                    [
+                      "THPT-G10-CHIII-RD1-03",
+                      "answer_key"
+                    ],
+                    [
+                      "THPT-G10-CHIII-RD1-05",
+                      "answer_key"
+                    ],
+                    [
+                      "THPT-G10-CHIII-RD1-07",
+                      "answer_key"
+                    ],
+                    [
+                      "THPT-G10-CHIII-RD1-09",
+                      "answer_key"
+                    ],
+                    [
+                      "THPT-G10-CHIII-RD1-09",
+                      "worked_solution"
+                    ],
+                    [
+                      "THPT-G10-CHIII-RD1-10",
+                      "answer_key"
+                    ],
+                    [
+                      "THPT-G10-CHIII-RD1-12",
+                      "answer_key"
+                    ],
+                    [
+                      "THPT-G10-CHIII-RD1-12",
+                      "rubric"
+                    ],
+                    [
+                      "THPT-G10-CHIII-RD1-13",
+                      "rubric"
+                    ],
+                    [
+                      "THPT-G10-CHIII-RD1-14",
+                      "answer_key"
+                    ]
+                  ],
+                  "data_commit": "7f1aaad129553538a973eb3366a829d60a55bcba",
+                  "findings": "Public legacy selfcheck only; directly read scoped learner fields. Notation equivalent, scoring/ID/interaction and private RD1 untouched; exact readback."
                 }
               ],
-              "completed_interactive": 333,
+              "completed_interactive": 375,
               "completed_written": 0,
-              "remaining_interactive": 260,
+              "remaining_interactive": 218,
               "remaining_written": 84,
               "counts": {
-                "completed": 333,
+                "completed": 375,
                 "total": 677
               },
-              "next": "Continue SGK-only public selfcheck and supplements; canonical Written pending."
+              "next": "Continue public legacy selfcheck G10 ChIV onward, supplements and canonical Written."
             }
           }
         ],
