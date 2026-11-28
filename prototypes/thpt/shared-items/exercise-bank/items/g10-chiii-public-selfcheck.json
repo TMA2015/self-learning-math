@@ -141,7 +141,7 @@
     "item_id": "THPT-G10-CHIII-RD1-03",
     "content_version": "SGK-G10-CHIII-PUBLIC-BANK-CANDIDATE-20261127-THPT-G10-CHIII-RD1-03",
     "stem": "Biết \\(\\alpha\\) là góc tù và \\(\\cos\\alpha=-\\frac5{13}\\). Tìm \\(\\sin\\alpha,\\tan\\alpha\\) và giải thích cách chọn dấu. Tự làm và giải thích trước khi nộp toàn bài.",
-    "answer_key": "sin α=12/13; tan α=−12/5",
+    "answer_key": "\\(\\sin\\alpha=\\frac{12}{13}\\); \\(\\tan\\alpha=-\\frac{12}5\\)",
     "worked_solution": "Từ \\(\\sin^2\\alpha+\\cos^2\\alpha=1\\), suy ra \\(\\sin^2\\alpha=1-\\frac{25}{169}=\\frac{144}{169}\\). Góc tù có sin dương, nên \\(\\sin\\alpha=\\frac{12}{13}\\). Vì \\(\\cos\\alpha\\ne0\\), \\(\\tan\\alpha=\\frac{\\sin\\alpha}{\\cos\\alpha}=-\\frac{12}{5}\\).",
     "skill_ids": [
       "G10-B05-IDENTITIES",
@@ -277,7 +277,7 @@
     "item_id": "THPT-G10-CHIII-RD1-05",
     "content_version": "SGK-G10-CHIII-PUBLIC-BANK-CANDIDATE-20261127-THPT-G10-CHIII-RD1-05",
     "stem": "Biết \\(\\alpha\\) là góc tù và \\(\\sin\\alpha=\\frac5{13}\\). a) Xác định \\(\\cos\\alpha,\\tan\\alpha,\\cot\\alpha\\). b) Với \\(\\beta=180^\\circ-\\alpha\\), tìm \\(\\sin\\beta,\\cos\\beta\\). Chọn bộ năm kết quả theo thứ tự trên. Tự làm và giải thích trước khi nộp toàn bài.",
-    "answer_key": "cos α=−12/13, tan α=−5/12, cot α=−12/5; sin β=5/13, cos β=12/13",
+    "answer_key": "\\(\\cos\\alpha=-\\frac{12}{13},\\ \\tan\\alpha=-\\frac5{12},\\ \\cot\\alpha=-\\frac{12}5\\); \\(\\sin\\beta=\\frac5{13},\\ \\cos\\beta=\\frac{12}{13}\\)",
     "worked_solution": "Từ \\(\\cos^2\\alpha=1-\\frac{25}{169}=\\frac{144}{169}\\) và \\(\\alpha\\) tù, chọn \\(\\cos\\alpha=-\\frac{12}{13}\\). Hai tỉ số đều xác định: \\(\\tan\\alpha=\\frac{\\sin\\alpha}{\\cos\\alpha}=-\\frac5{12}\\), \\(\\cot\\alpha=\\frac{\\cos\\alpha}{\\sin\\alpha}=-\\frac{12}{5}\\). Hai góc bù có sin bằng nhau và cos đối nhau, nên \\(\\sin\\beta=\\frac5{13},\\cos\\beta=\\frac{12}{13}\\).",
     "skill_ids": [
       "G10-B05-IDENTITIES",
@@ -412,7 +412,7 @@
     "item_id": "THPT-G10-CHIII-RD1-07",
     "content_version": "SGK-G10-CHIII-PUBLIC-BANK-CANDIDATE-20261127-THPT-G10-CHIII-RD1-07",
     "stem": "Với \\(\\alpha\\in(90^\\circ;180^\\circ)\\) và \\(\\cot\\alpha=-\\frac34\\), tìm \\(\\sin\\alpha,\\cos\\alpha,\\tan\\alpha\\). Nêu điều kiện để \\(\\cot\\alpha\\) xác định. Tự làm và giải thích trước khi nộp toàn bài.",
-    "answer_key": "sin α=4/5; cos α=−3/5; tan α=−4/3; sin α≠0",
+    "answer_key": "\\(\\sin\\alpha=\\frac45\\); \\(\\cos\\alpha=-\\frac35\\); \\(\\tan\\alpha=-\\frac43\\); \\(\\sin\\alpha\\ne0\\)",
     "worked_solution": "Vì \\(\\alpha\\) tù nên \\(\\cos\\alpha<0,\\sin\\alpha>0\\). Từ \\(\\cot\\alpha=\\frac{\\cos\\alpha}{\\sin\\alpha}=-\\frac34\\), đặt \\(\\cos\\alpha=-3k,\\sin\\alpha=4k\\), \\(k>0\\). Hệ thức \\(\\sin^2\\alpha+\\cos^2\\alpha=1\\) cho \\(25k^2=1\\), tức \\(k=\\frac15\\). Do đó \\(\\sin\\alpha=\\frac45,\\cos\\alpha=-\\frac35,\\tan\\alpha=-\\frac43\\). Cotang xác định khi \\(\\sin\\alpha\\ne0\\).",
     "skill_ids": [
       "G10-B05-SIGN_DOMAIN",
@@ -547,8 +547,8 @@
     "item_id": "THPT-G10-CHIII-RD1-09",
     "content_version": "SGK-G10-CHIII-PUBLIC-BANK-CANDIDATE-20261127-THPT-G10-CHIII-RD1-09",
     "stem": "Cho tam giác \\(ABC\\) có \\(\\widehat A=30^\\circ,\\widehat B=45^\\circ,BC=a=6\\). Tìm \\(\\widehat C\\), độ dài \\(AC=b\\) và bán kính đường tròn ngoại tiếp \\(R\\). Tự làm và giải thích trước khi nộp toàn bài.",
-    "answer_key": "C=105°; b=6√2; R=6",
-    "worked_solution": "Tổng ba góc bằng \\(180^\\circ\\), nên \\(\\widehat C=105^\\circ\\). Theo định lí sin, \\(\\frac ba=\\frac{\\sin45^\\circ}{\\sin30^\\circ}=\\sqrt2\\), suy ra \\(b=6\\sqrt2\\). Lại có \\(2R=\\frac a{\\sin30^\\circ}=\\frac6{1/2}=12\\), nên \\(R=6\\).",
+    "answer_key": "\\(\\widehat C=105^\\circ\\); \\(b=6\\sqrt2\\); \\(R=6\\)",
+    "worked_solution": "Tổng ba góc bằng \\(180^\\circ\\), nên \\(\\widehat C=105^\\circ\\). Theo định lí sin, \\(\\frac ba=\\frac{\\sin45^\\circ}{\\sin30^\\circ}=\\sqrt2\\), suy ra \\(b=6\\sqrt2\\). Lại có \\(2R=\\frac a{\\sin30^\\circ}=\\frac6{\\frac12}=12\\), nên \\(R=6\\).",
     "skill_ids": [
       "G10-B06-SINE_RULE"
     ],
@@ -614,7 +614,7 @@
     "item_id": "THPT-G10-CHIII-RD1-10",
     "content_version": "SGK-G10-CHIII-PUBLIC-BANK-CANDIDATE-20261127-THPT-G10-CHIII-RD1-10",
     "stem": "Tam giác có độ dài ba cạnh 10, 10, 12. Tính nửa chu vi, diện tích bằng công thức Heron, bán kính đường tròn nội tiếp và chiều cao ứng với cạnh 12. Tự làm và giải thích trước khi nộp toàn bài.",
-    "answer_key": "p=16; S=48; r=3; h=8",
+    "answer_key": "\\(p=16;\\ S=48;\\ r=3;\\ h=8\\)",
     "worked_solution": "Nửa chu vi \\(p=\\frac{10+10+12}{2}=16\\). Theo công thức Heron, \\(S=\\sqrt{16(16-10)(16-10)(16-12)}=\\sqrt{16\\cdot6\\cdot6\\cdot4}=48\\). Từ \\(S=pr\\), có \\(r=\\frac{48}{16}=3\\). Từ \\(S=\\frac12\\cdot12h\\), có \\(h=\\frac{2\\cdot48}{12}=8\\).",
     "skill_ids": [
       "G10-B06-HERON",
@@ -749,7 +749,7 @@
     "item_id": "THPT-G10-CHIII-RD1-12",
     "content_version": "SGK-G10-CHIII-PUBLIC-BANK-CANDIDATE-20261127-THPT-G10-CHIII-RD1-12",
     "stem": "Tam giác có cạnh \\(a=7\\) đối diện góc \\(A\\), hai cạnh kề góc \\(A\\) là \\(b=5,c=8\\). Tìm \\(\\cos A\\) và suy ra góc \\(A\\). Tự làm và giải thích trước khi nộp toàn bài.",
-    "answer_key": "cos A=1/2; A=60°",
+    "answer_key": "\\(\\cos A=\\frac12\\); \\(\\widehat A=60^\\circ\\)",
     "worked_solution": "Theo định lí côsin, \\(\\cos A=\\frac{b^2+c^2-a^2}{2bc}=\\frac{25+64-49}{80}=\\frac12\\). Vì \\(0^\\circ<A<180^\\circ\\) và cosin giảm nghiêm ngặt trên khoảng này, \\(A=60^\\circ\\) là nghiệm duy nhất.",
     "skill_ids": [
       "G10-B06-COSINE_RULE"
@@ -760,7 +760,7 @@
     "hints": [
       "Giải định lý cosin theo cos A rồi chọn góc trong tam giác."
     ],
-    "rubric": "1đ áp dụng quy tắc; 1đ tính 1/2; 1đ suy góc.",
+    "rubric": "1đ áp dụng quy tắc; 1đ tính \\(\\frac12\\); 1đ suy góc.",
     "interaction": {
       "type": "SINGLE_CHOICE",
       "correct_option_ids": [
@@ -829,7 +829,7 @@
     "hints": [
       "Kiểm định lý Pythagore, diện tích, bán kính nội tiếp và ngoại tiếp."
     ],
-    "rubric": "4 ý 1đ/ý; có thể suy bằng công thức S=abc/(4R) hoặc định lý sin.",
+    "rubric": "4 ý 1đ/ý; có thể suy bằng công thức \\(S=\\frac{abc}{4R}\\) hoặc định lý sin.",
     "interaction": {
       "type": "MULTIPLE_CHOICE",
       "correct_option_ids": [
@@ -887,7 +887,7 @@
     "item_id": "THPT-G10-CHIII-RD1-14",
     "content_version": "SGK-G10-CHIII-PUBLIC-BANK-CANDIDATE-20261127-THPT-G10-CHIII-RD1-14",
     "stem": "Trong tam giác \\(ABC\\), \\(AB=7,AC=5,\\widehat{BAC}=60^\\circ\\). Tính \\(BC\\), diện tích \\(S\\) và bán kính ngoại tiếp \\(R\\). Tự làm và giải thích trước khi nộp toàn bài.",
-    "answer_key": "BC=√39; S=35√3/4; R=√13",
+    "answer_key": "\\(BC=\\sqrt{39}\\); \\(S=\\frac{35\\sqrt3}4\\); \\(R=\\sqrt{13}\\)",
     "worked_solution": "Định lí côsin cho \\(BC^2=7^2+5^2-2\\cdot7\\cdot5\\cos60^\\circ=39\\), nên \\(BC=\\sqrt{39}\\). Diện tích \\(S=\\frac12\\cdot7\\cdot5\\sin60^\\circ=\\frac{35\\sqrt3}{4}\\). Định lí sin cho \\(2R=\\frac{BC}{\\sin60^\\circ}\\), suy ra \\(R=\\frac{\\sqrt{39}}{\\sqrt3}=\\sqrt{13}\\).",
     "skill_ids": [
       "G10-B06-COSINE_RULE",
