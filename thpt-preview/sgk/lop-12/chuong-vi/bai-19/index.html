@@ -11822,10 +11822,11 @@ P(B)=\sum_{i=1}^{k}P(A_i)P(B\mid A_i).
 <p>Tỉ lệ nguồn phải cộng thành 1, còn tỉ lệ kết quả chung là trung bình có trọng số của tỉ lệ từng nhóm. Nếu nhóm có xác suất 0, bỏ nhóm đó khi tính tổng.</p>
 <h3 id="22-cong-thuc-bayes">2.2. Công thức Bayes</h3>
 <p><div class="thpt-r4-key-formula" role="note"><strong>Công thức — Bayes.</strong><p>Với <span class="arithmatex">\(P(B)\gt 0\)</span>, <span class="arithmatex">\(0\lt P(A)\lt 1\)</span>,</p><div class="arithmatex"><span class="arithmatex">\(\displaystyle P(A\mid B)=\frac{P(A)P(B\mid A)}{P(A)P(B\mid A)+P(\overline A)P(B\mid\overline A)}.\)</span></div><p>Tử là xác suất giao AB; mẫu là xác suất B tính bằng toàn phần. Nếu <span class="arithmatex">\(P(A)=0\)</span>, kết quả bằng 0; nếu <span class="arithmatex">\(P(A)=1\)</span>, kết quả bằng 1, với điều kiện <span class="arithmatex">\(P(B)\gt 0\)</span>.</p></div></p>
-<p>Khi có nhiều nguồn <span class="arithmatex">\(A_i\)</span> như trên, xác suất nguồn <span class="arithmatex">\(A_j\)</span> sau khi biết B là</p>
+<p>Khi có nhiều nguồn <span class="arithmatex">\(A_i\)</span> đôi một xung khắc, phủ hết không gian mẫu và có xác suất dương, xác suất nguồn <span class="arithmatex">\(A_j\)</span> sau khi biết B là</p>
 <div class="arithmatex">\[
 P(A_j\mid B)=\frac{P(A_j)P(B\mid A_j)}{\sum_{i=1}^{k}P(A_i)P(B\mid A_i)},\quad P(B)&gt;0.
 \]</div>
+<p>Nếu một nhóm <span class="arithmatex">\(A_j\)</span> có xác suất bằng 0 và <span class="arithmatex">\(P(B)&gt;0\)</span>, thì <span class="arithmatex">\(P(A_j\mid B)=0\)</span>. Không tính <span class="arithmatex">\(P(B\mid A_j)\)</span> cho nhóm đó; chỉ cộng các nhóm có xác suất dương trong mẫu số.</p>
 <p><div class="thpt-r4-knowledge-conclusion" role="note"><strong>Kiến thức cần nhớ — Phân biệt câu hỏi.</strong><p>Hỏi xác suất của kết quả B từ các tỉ lệ theo nguồn: tính toàn phần. Hỏi xác suất nguồn A khi đã biết B: lấy xác suất giao chia xác suất toàn phần (Bayes). Nếu có bảng đếm đồng khả năng, có thể lấy số đối tượng thuộc giao chia tổng nhóm điều kiện; đó là cùng một lập luận.</p></div></p>
 <p>Quy trình giải: đặt tên biến cố bằng lời; xác định các nhóm không trùng, phủ hết; ghi xác suất nguồn và xác suất theo nhóm; nhân dọc nhánh; cộng những lá tương ứng với B; nếu hỏi điều kiện ngược, chia giao cho <span class="arithmatex">\(P(B)\)</span>. Kiểm kết quả thuộc <span class="arithmatex">\([0;1]\)</span>; khi tính cả các xác suất nguồn có điều kiện, tổng phải bằng 1.</p>
 </div>
@@ -11847,7 +11848,7 @@ P(A_j\mid B)=\frac{P(A_j)P(B\mid A_j)}{\sum_{i=1}^{k}P(A_i)P(B\mid A_i)},\quad P
 <p><strong>Kiểm lại:</strong> Xác suất không hoạt động ngày sau bằng <span class="arithmatex">\(0{,}8\cdot0{,}1+0{,}2\cdot0{,}4=0{,}16\)</span>. Tổng bằng 1.</p>
 <h3 id="33-toan-phan-va-bayes-voi-ba-nhom">3.3. Toàn phần và Bayes với ba nhóm</h3>
 <p><!-- EX-G12-B19-O06 -->
-<strong>Đề bài.</strong> Ba nhóm A, B, C chiếm lần lượt 50%, 30%, 20% lượt gửi hàng. Tỉ lệ giao muộn tương ứng là 2%, 3%, 6%. Tính tỉ lệ giao muộn chung và xác suất một lượt giao muộn thuộc C.</p>
+<strong>Đề bài.</strong> Chọn đều một lượt gửi hàng trong tập đang xét. Ba nhóm A, B, C phân hoạch tập này và chiếm lần lượt 50%, 30%, 20% lượt gửi hàng. Tỉ lệ giao muộn tương ứng là 2%, 3%, 6%. Tính tỉ lệ giao muộn chung và xác suất một lượt giao muộn thuộc C.</p>
 <p><strong>Phân tích:</strong> Có ba nguồn, nên phải cộng đủ ba giao ở mẫu số.</p>
 <p><div class="thpt-g10-example-solution" role="group" aria-label="Lời giải ví dụ 3.3"><p><strong>Lời giải.</strong> Gọi M là giao muộn. Ba giao có xác suất <span class="arithmatex">\(0{,}5\cdot0{,}02=0{,}010\)</span>, <span class="arithmatex">\(0{,}3\cdot0{,}03=0{,}009\)</span>, <span class="arithmatex">\(0{,}2\cdot0{,}06=0{,}012\)</span>. Vậy <span class="arithmatex">\(P(M)=0{,}031\)</span> (3,1%). <span class="arithmatex">\(P(C\mid M)=0{,}012/0{,}031=12/31\approx38{,}71\%\)</span>.</p></div></p>
 <p><strong>Kiểm lại:</strong> Ba xác suất nguồn có điều kiện lần lượt là <span class="arithmatex">\(10/31,9/31,12/31\)</span>, tổng bằng 1.</p>
@@ -11864,10 +11865,10 @@ P(A_j\mid B)=\frac{P(A_j)P(B\mid A_j)}{\sum_{i=1}^{k}P(A_i)P(B\mid A_i)},\quad P
 <p><div class="thpt-g10-example-solution" role="group" aria-label="Lời giải ví dụ 3.5"><p><strong>Lời giải.</strong> Gọi A là chọn X, B là hoàn thành. <span class="arithmatex">\(P(\overline B\mid A)=0{,}1,\ P(\overline B\mid\overline A)=0{,}3\)</span>. Vậy <span class="arithmatex">\(P(\overline B)=0{,}6\cdot0{,}1+0{,}4\cdot0{,}3=0{,}18\)</span>. <span class="arithmatex">\(P(A\mid\overline B)=0{,}06/0{,}18=1/3\)</span>.</p></div></p>
 <p><strong>Kiểm lại:</strong> <span class="arithmatex">\(P(B)=0{,}82\)</span>, nên <span class="arithmatex">\(P(\overline B)=1-0{,}82=0{,}18\)</span>. Không suy <span class="arithmatex">\(P(A\mid\overline B)=1-P(A\mid B)\)</span>.</p>
 <h3 id="36-van-dung-xac-suat-toan-phan-ket-hop-oc-lap">3.6. Vận dụng xác suất toàn phần kết hợp độc lập</h3>
-<p><strong>Đề bài.</strong> Trong mô hình di truyền đơn giản, bố và mẹ được chọn độc lập từ một quần thể có 30% cá thể kiểu gene bb và 70% kiểu Bb. Mỗi cá thể truyền ngẫu nhiên một trong hai gene, hai lần truyền độc lập. Tính xác suất con nhận hai gene b.</p>
-<p><strong>Phân tích:</strong> Với một cá thể, gene b được truyền chắc chắn nếu kiểu bb, và với xác suất <span class="arithmatex">\(1/2\)</span> nếu kiểu Bb. Tính toàn phần trước, sau đó dùng độc lập theo giả thiết.</p>
-<p><div class="thpt-g10-example-solution" role="group" aria-label="Lời giải ví dụ 3.6"><p><strong>Lời giải.</strong> Xác suất nhận b từ bố là <span class="arithmatex">\(0{,}3\cdot1+0{,}7\cdot1/2=0{,}65\)</span>. Tương tự từ mẹ là 0,65. Hai lần độc lập theo mô hình, nên xác suất nhận hai gene b bằng <span class="arithmatex">\(0{,}65^2=0{,}4225\)</span> (42,25%).</p></div></p>
-<p><strong>Kiểm lại:</strong> Xác suất nhận b ở một lần nằm giữa <span class="arithmatex">\(1/2\)</span> và 1. Nếu việc chọn hai cá thể hoặc truyền gene không độc lập, không tự nhân hai xác suất biên.</p>
+<p><strong>Đề bài.</strong> Trong mô hình di truyền đơn giản, tại một gen đang xét có hai alen B và b. Bố và mẹ được chọn độc lập từ một quần thể có 30% cá thể kiểu bb và 70% kiểu Bb. Mỗi bố hoặc mẹ truyền một trong hai alen của mình với xác suất bằng nhau; hai lần truyền độc lập theo giả thiết. Tính xác suất con nhận hai alen b.</p>
+<p><strong>Phân tích:</strong> Với một cá thể, alen b được truyền chắc chắn nếu kiểu bb, và với xác suất <span class="arithmatex">\(1/2\)</span> nếu kiểu Bb. Tính toàn phần trước, sau đó dùng độc lập theo giả thiết.</p>
+<p><div class="thpt-g10-example-solution" role="group" aria-label="Lời giải ví dụ 3.6"><p><strong>Lời giải.</strong> Xác suất nhận b từ bố là <span class="arithmatex">\(0{,}3\cdot1+0{,}7\cdot1/2=0{,}65\)</span>. Tương tự từ mẹ là 0,65. Hai lần độc lập theo mô hình, nên xác suất nhận hai alen b bằng <span class="arithmatex">\(0{,}65^2=0{,}4225\)</span> (42,25%).</p></div></p>
+<p><strong>Kiểm lại:</strong> Xác suất nhận b ở một lần nằm giữa <span class="arithmatex">\(1/2\)</span> và 1. Nếu việc chọn hai cá thể hoặc truyền alen không độc lập, không tự nhân hai xác suất biên.</p>
 </div>
 <div class="tabbed-block">
 <h2 class="thpt-g10-section-heading">4. Lỗi thường gặp và cách tự khắc phục</h2>
