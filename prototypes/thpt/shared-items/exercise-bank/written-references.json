@@ -944,9 +944,11 @@
   {
     "item_id": "HPT-G10-CHVI-WRI-15-01",
     "source": {
-      "blob": "4da918f36d30c9b7110099e81fc88943e5b7705b",
+      "blob": "cee758ce7b948faef5dd7f90fd35f80849371f42",
       "heading_id": "HPT-G10-CHVI-WRI-15-01",
-      "revision_scope": "HISTORICAL_CANONICAL_PRESERVED_MATH_RUBRIC_REVIEWED_NOTATION_AND_CUTOVER_PENDING"
+      "revision_scope": "XG5_08_3_CANONICAL_BANK_CORRECTION_HISTORICAL_PROJECTION_PRESERVED",
+      "path": "prototypes/thpt/shared-items/exercise-bank/written/HPT-G10-CHVI-WRI-15-01.md",
+      "previous_source_blob": "4da918f36d30c9b7110099e81fc88943e5b7705b"
     },
     "existing_library_projection": {
       "path": "docs/thpt-preview/thu-vien/tu-luan.md",
@@ -962,16 +964,18 @@
       "FUNCTION_DOMAIN",
       "FUNCTION_GRAPH_MEMBERSHIP"
     ],
-    "content_version": "SGK-G10-BANK-WRITTEN-CANDIDATE-20261127-HPT-G10-CHVI-WRI-15-01",
+    "content_version": "SGK-G10-BANK-WRITTEN-CANDIDATE-20261127-HPT-G10-CHVI-WRI-15-01.XG5",
     "status": "AUTHOR_WRITTEN_CANDIDATE_SOURCE_REVIEWED",
     "skill_mapping_status": "SOURCE_EQUIVALENT_CANONICAL_SKILL_VERIFIED"
   },
   {
     "item_id": "HPT-G10-CHVI-WRI-15-02",
     "source": {
-      "blob": "4da918f36d30c9b7110099e81fc88943e5b7705b",
+      "blob": "6b0ec066a520da884edd6602a0c38784f321faf6",
       "heading_id": "HPT-G10-CHVI-WRI-15-02",
-      "revision_scope": "HISTORICAL_CANONICAL_PRESERVED_MATH_RUBRIC_REVIEWED_NOTATION_AND_CUTOVER_PENDING"
+      "revision_scope": "XG5_08_3_CANONICAL_BANK_CORRECTION_HISTORICAL_PROJECTION_PRESERVED",
+      "path": "prototypes/thpt/shared-items/exercise-bank/written/HPT-G10-CHVI-WRI-15-02.md",
+      "previous_source_blob": "4da918f36d30c9b7110099e81fc88943e5b7705b"
     },
     "existing_library_projection": {
       "path": "docs/thpt-preview/thu-vien/tu-luan.md",
@@ -986,7 +990,7 @@
       "FUNCTION_PIECEWISE",
       "FUNCTION_MODELING"
     ],
-    "content_version": "SGK-G10-BANK-WRITTEN-CANDIDATE-20261127-HPT-G10-CHVI-WRI-15-02",
+    "content_version": "SGK-G10-BANK-WRITTEN-CANDIDATE-20261127-HPT-G10-CHVI-WRI-15-02.XG5",
     "status": "AUTHOR_WRITTEN_CANDIDATE_SOURCE_REVIEWED"
   },
   {
@@ -1038,9 +1042,11 @@
   {
     "item_id": "HPT-G10-CHVI-WRI-17-01",
     "source": {
-      "blob": "4da918f36d30c9b7110099e81fc88943e5b7705b",
+      "blob": "7bf90bb1dadbca4c76b2cdb06c143e8f9709fc96",
       "heading_id": "HPT-G10-CHVI-WRI-17-01",
-      "revision_scope": "HISTORICAL_CANONICAL_PRESERVED_MATH_RUBRIC_REVIEWED_NOTATION_AND_CUTOVER_PENDING"
+      "revision_scope": "XG5_08_3_CANONICAL_BANK_CORRECTION_HISTORICAL_PROJECTION_PRESERVED",
+      "path": "prototypes/thpt/shared-items/exercise-bank/written/HPT-G10-CHVI-WRI-17-01.md",
+      "previous_source_blob": "4da918f36d30c9b7110099e81fc88943e5b7705b"
     },
     "existing_library_projection": {
       "path": "docs/thpt-preview/thu-vien/tu-luan.md",
@@ -1055,15 +1061,17 @@
       "QUAD_SIGN",
       "QUAD_INEQUALITY"
     ],
-    "content_version": "SGK-G10-BANK-WRITTEN-CANDIDATE-20261127-HPT-G10-CHVI-WRI-17-01",
+    "content_version": "SGK-G10-BANK-WRITTEN-CANDIDATE-20261127-HPT-G10-CHVI-WRI-17-01.XG5",
     "status": "AUTHOR_WRITTEN_CANDIDATE_SOURCE_REVIEWED"
   },
   {
     "item_id": "HPT-G10-CHVI-WRI-17-02",
     "source": {
-      "blob": "4da918f36d30c9b7110099e81fc88943e5b7705b",
+      "blob": "d4cb71f4962ac10f58f43ffaaee406b08d513b50",
       "heading_id": "HPT-G10-CHVI-WRI-17-02",
-      "revision_scope": "HISTORICAL_CANONICAL_PRESERVED_MATH_RUBRIC_REVIEWED_NOTATION_AND_CUTOVER_PENDING"
+      "revision_scope": "XG5_08_3_CANONICAL_BANK_CORRECTION_HISTORICAL_PROJECTION_PRESERVED",
+      "path": "prototypes/thpt/shared-items/exercise-bank/written/HPT-G10-CHVI-WRI-17-02.md",
+      "previous_source_blob": "4da918f36d30c9b7110099e81fc88943e5b7705b"
     },
     "existing_library_projection": {
       "path": "docs/thpt-preview/thu-vien/tu-luan.md",
@@ -1078,7 +1086,7 @@
       "QUAD_MODELING",
       "QUAD_INEQUALITY"
     ],
-    "content_version": "SGK-G10-BANK-WRITTEN-CANDIDATE-20261127-HPT-G10-CHVI-WRI-17-02",
+    "content_version": "SGK-G10-BANK-WRITTEN-CANDIDATE-20261127-HPT-G10-CHVI-WRI-17-02.XG5",
     "status": "AUTHOR_WRITTEN_CANDIDATE_SOURCE_REVIEWED"
   },
   {
