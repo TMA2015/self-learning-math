@@ -1,0 +1,321 @@
+[
+  {
+    "collection": "TOPIC:CD21:PRACTICE",
+    "role": "TOPIC_PRACTICE",
+    "order": 1,
+    "item_id": "THPT-TOP21-P01",
+    "outcome_id": "TOP21-O01",
+    "candidate_use": {
+      "mode": "INTERACTIVE_PRACTICE",
+      "reveal": "AFTER_EACH_ANSWER",
+      "hints": true
+    }
+  },
+  {
+    "collection": "TOPIC:CD21:PRACTICE",
+    "role": "TOPIC_PRACTICE",
+    "order": 2,
+    "item_id": "THPT-TOP21-P02",
+    "outcome_id": "TOP21-O02",
+    "candidate_use": {
+      "mode": "INTERACTIVE_PRACTICE",
+      "reveal": "AFTER_EACH_ANSWER",
+      "hints": true
+    }
+  },
+  {
+    "collection": "TOPIC:CD21:PRACTICE",
+    "role": "TOPIC_PRACTICE",
+    "order": 3,
+    "item_id": "THPT-TOP21-P03",
+    "outcome_id": "TOP21-O03",
+    "candidate_use": {
+      "mode": "INTERACTIVE_PRACTICE",
+      "reveal": "AFTER_EACH_ANSWER",
+      "hints": true
+    }
+  },
+  {
+    "collection": "TOPIC:CD21:PRACTICE",
+    "role": "TOPIC_PRACTICE",
+    "order": 4,
+    "item_id": "THPT-TOP21-P04",
+    "outcome_id": "TOP21-O04",
+    "candidate_use": {
+      "mode": "INTERACTIVE_PRACTICE",
+      "reveal": "AFTER_EACH_ANSWER",
+      "hints": true
+    }
+  },
+  {
+    "collection": "TOPIC:CD21:PRACTICE",
+    "role": "TOPIC_PRACTICE",
+    "order": 5,
+    "item_id": "THPT-TOP21-P05",
+    "outcome_id": "TOP21-O05",
+    "candidate_use": {
+      "mode": "INTERACTIVE_PRACTICE",
+      "reveal": "AFTER_EACH_ANSWER",
+      "hints": true
+    }
+  },
+  {
+    "collection": "TOPIC:CD21:PRACTICE",
+    "role": "TOPIC_PRACTICE",
+    "order": 6,
+    "item_id": "THPT-TOP21-P06",
+    "outcome_id": "TOP21-O06",
+    "candidate_use": {
+      "mode": "INTERACTIVE_PRACTICE",
+      "reveal": "AFTER_EACH_ANSWER",
+      "hints": true
+    }
+  },
+  {
+    "collection": "TOPIC:CD21:PRACTICE",
+    "role": "TOPIC_PRACTICE",
+    "order": 7,
+    "item_id": "THPT-TOP21-P07",
+    "outcome_id": "TOP21-O07",
+    "candidate_use": {
+      "mode": "INTERACTIVE_PRACTICE",
+      "reveal": "AFTER_EACH_ANSWER",
+      "hints": true
+    }
+  },
+  {
+    "collection": "TOPIC:CD21:PRACTICE",
+    "role": "TOPIC_PRACTICE",
+    "order": 8,
+    "item_id": "THPT-TOP21-P08",
+    "outcome_id": "TOP21-O08",
+    "candidate_use": {
+      "mode": "INTERACTIVE_PRACTICE",
+      "reveal": "AFTER_EACH_ANSWER",
+      "hints": true
+    }
+  },
+  {
+    "collection": "TOPIC:CD21:PRACTICE",
+    "role": "TOPIC_WRITTEN",
+    "order": 9,
+    "item_id": "THPT-TOP21-W01",
+    "outcome_id": "TOP21-O02",
+    "secondary_outcome_id": "TOP21-O01"
+  },
+  {
+    "collection": "TOPIC:CD21:PRACTICE",
+    "role": "TOPIC_WRITTEN",
+    "order": 10,
+    "item_id": "THPT-TOP21-W02",
+    "outcome_id": "TOP21-O06",
+    "secondary_outcome_id": "TOP21-O05,TOP21-O07"
+  },
+  {
+    "collection": "TOPIC:CD21:PRACTICE",
+    "role": "TOPIC_WRITTEN",
+    "order": 11,
+    "item_id": "THPT-TOP21-W03",
+    "outcome_id": "TOP21-O08",
+    "secondary_outcome_id": "TOP21-O06"
+  },
+  {
+    "collection": "TOPIC:CD21:SELF_CHECK",
+    "role": "PUBLIC_REPLAY_ONLY",
+    "order": 1,
+    "item_id": "THPT-TOP21-P01",
+    "outcome_id": "TOP21-O01",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false,
+      "score_rule": "COUNT_CORRECT_ITEMS",
+      "score_per_correct": 1,
+      "mastery": false
+    }
+  },
+  {
+    "collection": "TOPIC:CD21:SELF_CHECK",
+    "role": "PUBLIC_REPLAY_ONLY",
+    "order": 2,
+    "item_id": "THPT-TOP21-P02",
+    "outcome_id": "TOP21-O02",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false,
+      "score_rule": "COUNT_CORRECT_ITEMS",
+      "score_per_correct": 1,
+      "mastery": false
+    }
+  },
+  {
+    "collection": "TOPIC:CD21:SELF_CHECK",
+    "role": "PUBLIC_REPLAY_ONLY",
+    "order": 3,
+    "item_id": "THPT-TOP21-P03",
+    "outcome_id": "TOP21-O03",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false,
+      "score_rule": "COUNT_CORRECT_ITEMS",
+      "score_per_correct": 1,
+      "mastery": false
+    }
+  },
+  {
+    "collection": "TOPIC:CD21:SELF_CHECK",
+    "role": "PUBLIC_REPLAY_ONLY",
+    "order": 4,
+    "item_id": "THPT-TOP21-P04",
+    "outcome_id": "TOP21-O04",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false,
+      "score_rule": "COUNT_CORRECT_ITEMS",
+      "score_per_correct": 1,
+      "mastery": false
+    }
+  },
+  {
+    "collection": "TOPIC:CD21:SELF_CHECK",
+    "role": "PUBLIC_REPLAY_ONLY",
+    "order": 5,
+    "item_id": "THPT-TOP21-P05",
+    "outcome_id": "TOP21-O05",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false,
+      "score_rule": "COUNT_CORRECT_ITEMS",
+      "score_per_correct": 1,
+      "mastery": false
+    }
+  },
+  {
+    "collection": "TOPIC:CD21:SELF_CHECK",
+    "role": "PUBLIC_REPLAY_ONLY",
+    "order": 6,
+    "item_id": "THPT-TOP21-P06",
+    "outcome_id": "TOP21-O06",
+    "migration_note": "Historical replay uses different parameters; candidate uses canonical practice stem/key only. Preserve historical snapshot; verify at cutover.",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false,
+      "score_rule": "COUNT_CORRECT_ITEMS",
+      "score_per_correct": 1,
+      "mastery": false
+    }
+  },
+  {
+    "collection": "TOPIC:CD21:SELF_CHECK",
+    "role": "PUBLIC_REPLAY_ONLY",
+    "order": 7,
+    "item_id": "THPT-TOP21-P07",
+    "outcome_id": "TOP21-O07",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false,
+      "score_rule": "COUNT_CORRECT_ITEMS",
+      "score_per_correct": 1,
+      "mastery": false
+    }
+  },
+  {
+    "collection": "TOPIC:CD21:SELF_CHECK",
+    "role": "PUBLIC_REPLAY_ONLY",
+    "order": 8,
+    "item_id": "THPT-TOP21-P08",
+    "outcome_id": "TOP21-O08",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false,
+      "score_rule": "COUNT_CORRECT_ITEMS",
+      "score_per_correct": 1,
+      "mastery": false
+    }
+  },
+  {
+    "collection": "TOPIC:CD21:PRACTICE",
+    "role": "TOPIC_PRACTICE",
+    "order": 12,
+    "item_id": "THPT-G12-B18-P05",
+    "outcome_id": "TOP21-O02",
+    "optional": true,
+    "candidate_use": {
+      "mode": "INTERACTIVE_PRACTICE",
+      "reveal": "AFTER_EACH_ANSWER",
+      "hints": true
+    }
+  },
+  {
+    "collection": "TOPIC:CD21:PRACTICE",
+    "role": "TOPIC_PRACTICE",
+    "order": 13,
+    "item_id": "THPT-G12-B18-C06",
+    "outcome_id": "TOP21-O03",
+    "optional": true,
+    "candidate_use": {
+      "mode": "INTERACTIVE_PRACTICE",
+      "reveal": "AFTER_EACH_ANSWER",
+      "hints": true
+    }
+  },
+  {
+    "collection": "TOPIC:CD21:PRACTICE",
+    "role": "TOPIC_PRACTICE",
+    "order": 14,
+    "item_id": "THPT-G12-B18-P04",
+    "outcome_id": "TOP21-O04",
+    "optional": true,
+    "candidate_use": {
+      "mode": "INTERACTIVE_PRACTICE",
+      "reveal": "AFTER_EACH_ANSWER",
+      "hints": true
+    }
+  },
+  {
+    "collection": "TOPIC:CD21:PRACTICE",
+    "role": "TOPIC_PRACTICE",
+    "order": 15,
+    "item_id": "THPT-G12-B19-A01",
+    "outcome_id": "TOP21-O05",
+    "optional": true,
+    "candidate_use": {
+      "mode": "INTERACTIVE_PRACTICE",
+      "reveal": "AFTER_EACH_ANSWER",
+      "hints": true
+    }
+  },
+  {
+    "collection": "TOPIC:CD21:PRACTICE",
+    "role": "TOPIC_PRACTICE",
+    "order": 16,
+    "item_id": "THPT-G12-B19-P06",
+    "outcome_id": "TOP21-O05",
+    "optional": true,
+    "candidate_use": {
+      "mode": "INTERACTIVE_PRACTICE",
+      "reveal": "AFTER_EACH_ANSWER",
+      "hints": true
+    }
+  },
+  {
+    "collection": "TOPIC:CD21:PRACTICE",
+    "role": "TOPIC_PRACTICE",
+    "order": 17,
+    "item_id": "THPT-G12-B19-A07",
+    "outcome_id": "TOP21-O06",
+    "optional": true,
+    "candidate_use": {
+      "mode": "INTERACTIVE_PRACTICE",
+      "reveal": "AFTER_EACH_ANSWER",
+      "hints": true
+    }
+  }
+]

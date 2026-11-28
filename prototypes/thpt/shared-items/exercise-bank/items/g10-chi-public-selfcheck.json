@@ -1,0 +1,957 @@
+[
+  {
+    "item_id": "THPT-G10-CHI-RD1-01",
+    "content_version": "SGK-G10-CHI-PUBLIC-BANK-CANDIDATE-20261127-THPT-G10-CHI-RD1-01",
+    "stem": "Cho \\(P(n)\\): “\\(n(n+1)\\) chẵn”, với \\(n\\) là số nguyên. Phát biểu nào là mệnh đề đúng? Tự làm và giải thích trước khi nộp toàn bài.",
+    "answer_key": "A",
+    "worked_solution": "Trong hai số nguyên liên tiếp \\(n,n+1\\) luôn có một số chẵn, nên \\(n(n+1)\\) chẵn với mọi \\(n\\in\\mathbb Z\\). B sai vì không có phản ví dụ; C sai khi \\(n=2\\); D sai khi \\(n=0\\).",
+    "skill_ids": [
+      "G10-B01-PROPOSITION",
+      "G10-B01-QUANTIFIERS"
+    ],
+    "original_outcome_text": "G10-B01-PROPOSITION, G10-B01-QUANTIFIERS.",
+    "problem_type_id": null,
+    "difficulty": "UNDERSTAND",
+    "hints": [
+      "Xét tính chẵn lẻ của hai số nguyên liên tiếp."
+    ],
+    "rubric": "1đ chọn A. Tự đối chiếu: nhận diện mệnh đề có lượng từ, không tính điểm giải thích riêng.",
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false,
+      "original_type": "MCQ_SINGLE"
+    },
+    "source": {
+      "blob": "bef97279707fa1bdfc00db4e0421cee6df0572a9",
+      "public_projection": {
+        "path": "docs/assets/data/thpt-g10-readiness/CHI.json",
+        "blob": "bef97279707fa1bdfc00db4e0421cee6df0572a9",
+        "commit": "a8f2d63e52335c1c686a567334b4f26d43bac0d3"
+      },
+      "public_page": {
+        "path": "docs/thpt-preview/sgk/chuong-i/tu-kiem-tra-chuong.md",
+        "blob": "f6ec58276b1a151aa5434a9017a28b00feb6f5a5",
+        "commit": "a8f2d63e52335c1c686a567334b4f26d43bac0d3"
+      },
+      "runtime": {
+        "path": "docs/assets/javascripts/thpt-g10-reviewed-selfcheck-v1.js",
+        "blob": "84ac8f852d2c0b960528ffb037c1fdffb0596b3a",
+        "commit": "a8f2d63e52335c1c686a567334b4f26d43bac0d3"
+      },
+      "owner_public_policy": 662,
+      "legacy_scope_label": "SGK_CHAPTER_READINESS"
+    },
+    "exposure": "PUBLIC_CLIENT_SELF_CHECK_NO_MASTERY",
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "exercise_type": "INTERACTIVE",
+    "options": [
+      {
+        "id": "A",
+        "text": "Với mọi \\(n\\in\\mathbb Z,\\ P(n)\\)."
+      },
+      {
+        "id": "B",
+        "text": "Tồn tại \\(n\\in\\mathbb Z\\) sao cho \\(\\neg P(n)\\)."
+      },
+      {
+        "id": "C",
+        "text": "Với mọi \\(n\\in\\mathbb Z,\\ n^2\\) lẻ."
+      },
+      {
+        "id": "D",
+        "text": "Với mọi \\(n\\in\\mathbb Z,\\ n>0\\)."
+      }
+    ]
+  },
+  {
+    "item_id": "THPT-G10-CHI-RD1-02",
+    "content_version": "SGK-G10-CHI-PUBLIC-BANK-CANDIDATE-20261127-THPT-G10-CHI-RD1-02",
+    "stem": "Cho \\(n\\in\\mathbb Z\\), xét \\(A\\): “\\(n\\) chia hết cho 12”, \\(B\\): “\\(n\\) chia hết cho 4”, \\(C\\): “\\(n\\) chia hết cho 3”. Chọn tất cả mệnh đề đúng với mọi \\(n\\); xét từng mệnh đề độc lập.",
+    "answer_key": "(Đ, Đ, S, Đ)",
+    "worked_solution": "A và B đúng vì 12 là bội của cả 4 và 3. C sai: \\(n=4\\) chia hết cho 4 nhưng không chia hết cho 12. D đúng vì 3 và 4 nguyên tố cùng nhau, bội chung nhỏ nhất là 12.",
+    "skill_ids": [
+      "G10-B01-IMPLICATION"
+    ],
+    "original_outcome_text": "G10-B01-IMPLICATION.",
+    "problem_type_id": null,
+    "difficulty": "APPLY",
+    "hints": [
+      "Kiểm quan hệ chia hết và bội chung nhỏ nhất của 3, 4."
+    ],
+    "rubric": "Mỗi ý đúng/sai đúng 1đ (tối đa 4đ). Tự đối chiếu: phản ví dụ cho (c) và điều kiện kết hợp ở (d); không tính điểm giải thích riêng.",
+    "interaction": {
+      "type": "MULTIPLE_CHOICE",
+      "correct_option_ids": [
+        "A",
+        "B",
+        "D"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false,
+      "original_type": "TRUE_FALSE_GROUP"
+    },
+    "source": {
+      "blob": "bef97279707fa1bdfc00db4e0421cee6df0572a9",
+      "public_projection": {
+        "path": "docs/assets/data/thpt-g10-readiness/CHI.json",
+        "blob": "bef97279707fa1bdfc00db4e0421cee6df0572a9",
+        "commit": "a8f2d63e52335c1c686a567334b4f26d43bac0d3"
+      },
+      "public_page": {
+        "path": "docs/thpt-preview/sgk/chuong-i/tu-kiem-tra-chuong.md",
+        "blob": "f6ec58276b1a151aa5434a9017a28b00feb6f5a5",
+        "commit": "a8f2d63e52335c1c686a567334b4f26d43bac0d3"
+      },
+      "runtime": {
+        "path": "docs/assets/javascripts/thpt-g10-reviewed-selfcheck-v1.js",
+        "blob": "84ac8f852d2c0b960528ffb037c1fdffb0596b3a",
+        "commit": "a8f2d63e52335c1c686a567334b4f26d43bac0d3"
+      },
+      "owner_public_policy": 662,
+      "legacy_scope_label": "SGK_CHAPTER_READINESS"
+    },
+    "exposure": "PUBLIC_CLIENT_SELF_CHECK_NO_MASTERY",
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "exercise_type": "INTERACTIVE",
+    "options": [
+      {
+        "id": "A",
+        "text": "\\(A\\Rightarrow B\\)."
+      },
+      {
+        "id": "B",
+        "text": "\\(A\\Rightarrow C\\)."
+      },
+      {
+        "id": "C",
+        "text": "\\(B\\Rightarrow A\\)."
+      },
+      {
+        "id": "D",
+        "text": "\\((B\\text{ và }C)\\Rightarrow A\\)."
+      }
+    ]
+  },
+  {
+    "item_id": "THPT-G10-CHI-RD1-03",
+    "content_version": "SGK-G10-CHI-PUBLIC-BANK-CANDIDATE-20261127-THPT-G10-CHI-RD1-03",
+    "stem": "Với \\(D=[-1;2]\\), hãy viết phủ định của mệnh đề “\\(\\forall x\\in D,\\ x^2-x\\ge0\\)” rồi xác định tính đúng/sai của mệnh đề ban đầu bằng một giá trị \\(x\\) cụ thể. Chọn phương án đúng. Tự làm và giải thích trước khi nộp toàn bài.",
+    "answer_key": "Phủ định: \\(\\exists x\\in D:\\ x^2-x<0\\); câu ban đầu sai.",
+    "worked_solution": "Phủ định của lượng từ \\(\\forall\\) là \\(\\exists\\); phủ định của \\(x^2-x\\ge0\\) là \\(x^2-x<0\\). Do đó mệnh đề phủ định là \\(\\exists x\\in D:\\ x^2-x<0\\). Chọn \\(x=\\frac12\\in D\\), khi đó \\(x^2-x=\\frac14-\\frac12=-\\frac14<0\\). Mệnh đề ban đầu sai.",
+    "skill_ids": [
+      "G10-B01-NEGATION",
+      "G10-B01-QUANTIFIERS"
+    ],
+    "original_outcome_text": "G10-B01-NEGATION, G10-B01-QUANTIFIERS.",
+    "problem_type_id": null,
+    "difficulty": "APPLY",
+    "hints": [
+      "Đổi lượng từ và phủ định dấu không âm; thử một số giữa 0 và 1."
+    ],
+    "rubric": "3đ: phủ định \\(\\forall\\leftrightarrow\\exists\\) 1đ; đảo \\(\\ge\\) thành \\(<\\) 1đ; phản ví dụ đúng 1đ.",
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false,
+      "original_type": "SHORT_EXPLANATION"
+    },
+    "source": {
+      "blob": "bef97279707fa1bdfc00db4e0421cee6df0572a9",
+      "public_projection": {
+        "path": "docs/assets/data/thpt-g10-readiness/CHI.json",
+        "blob": "bef97279707fa1bdfc00db4e0421cee6df0572a9",
+        "commit": "a8f2d63e52335c1c686a567334b4f26d43bac0d3"
+      },
+      "public_page": {
+        "path": "docs/thpt-preview/sgk/chuong-i/tu-kiem-tra-chuong.md",
+        "blob": "f6ec58276b1a151aa5434a9017a28b00feb6f5a5",
+        "commit": "a8f2d63e52335c1c686a567334b4f26d43bac0d3"
+      },
+      "runtime": {
+        "path": "docs/assets/javascripts/thpt-g10-reviewed-selfcheck-v1.js",
+        "blob": "84ac8f852d2c0b960528ffb037c1fdffb0596b3a",
+        "commit": "a8f2d63e52335c1c686a567334b4f26d43bac0d3"
+      },
+      "owner_public_policy": 662,
+      "legacy_scope_label": "SGK_CHAPTER_READINESS"
+    },
+    "exposure": "PUBLIC_CLIENT_SELF_CHECK_NO_MASTERY",
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "exercise_type": "INTERACTIVE",
+    "options": [
+      {
+        "id": "A",
+        "text": "\\(\\exists x\\in D:x^2-x\\le0\\); câu ban đầu sai, \\(x=0\\)."
+      },
+      {
+        "id": "B",
+        "text": "\\(\\forall x\\in D:x^2-x<0\\); câu ban đầu sai."
+      },
+      {
+        "id": "C",
+        "text": "\\(\\exists x\\in D:x^2-x<0\\); câu ban đầu sai, \\(x=\\frac12\\) là phản ví dụ."
+      },
+      {
+        "id": "D",
+        "text": "\\(\\exists x\\in D:x^2-x<0\\); câu ban đầu đúng."
+      }
+    ]
+  },
+  {
+    "item_id": "THPT-G10-CHI-RD1-04",
+    "content_version": "SGK-G10-CHI-PUBLIC-BANK-CANDIDATE-20261127-THPT-G10-CHI-RD1-04",
+    "stem": "Với \\(n\\in\\mathbb Z\\), chứng minh \\(n\\) chia hết cho 6 khi và chỉ khi \\(n\\) chia hết cho cả 2 và 3. Chọn lập luận đúng cho cả hai chiều. Tự làm và giải thích trước khi nộp toàn bài.",
+    "answer_key": "n chia hết cho 6 \\(\\Leftrightarrow\\) (\\(2\\mid n\\) và \\(3\\mid n\\)).",
+    "worked_solution": "Chiều thuận: nếu \\(n=6k\\) với \\(k\\in\\mathbb Z\\), thì \\(n=2(3k)=3(2k)\\), nên chia hết cho cả 2 và 3. Chiều đảo: nếu \\(n\\) chia hết cho cả 2 và 3, thì \\(n\\) chia hết cho bội chung nhỏ nhất của 2 và 3, tức 6. Hai chiều đều đúng.",
+    "skill_ids": [
+      "G10-B01-IMPLICATION",
+      "G10-B01-EQUIVALENCE"
+    ],
+    "original_outcome_text": "G10-B01-IMPLICATION, G10-B01-EQUIVALENCE.",
+    "problem_type_id": null,
+    "difficulty": "APPLY",
+    "hints": [
+      "Chứng minh riêng hai chiều; xét bội chung nhỏ nhất."
+    ],
+    "rubric": "4đ: phát biểu hai chiều 1đ; chiều thuận 1đ; chứng minh chiều đảo 2đ.",
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "D"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false,
+      "original_type": "WRITTEN_RUBRIC"
+    },
+    "source": {
+      "blob": "bef97279707fa1bdfc00db4e0421cee6df0572a9",
+      "public_projection": {
+        "path": "docs/assets/data/thpt-g10-readiness/CHI.json",
+        "blob": "bef97279707fa1bdfc00db4e0421cee6df0572a9",
+        "commit": "a8f2d63e52335c1c686a567334b4f26d43bac0d3"
+      },
+      "public_page": {
+        "path": "docs/thpt-preview/sgk/chuong-i/tu-kiem-tra-chuong.md",
+        "blob": "f6ec58276b1a151aa5434a9017a28b00feb6f5a5",
+        "commit": "a8f2d63e52335c1c686a567334b4f26d43bac0d3"
+      },
+      "runtime": {
+        "path": "docs/assets/javascripts/thpt-g10-reviewed-selfcheck-v1.js",
+        "blob": "84ac8f852d2c0b960528ffb037c1fdffb0596b3a",
+        "commit": "a8f2d63e52335c1c686a567334b4f26d43bac0d3"
+      },
+      "owner_public_policy": 662,
+      "legacy_scope_label": "SGK_CHAPTER_READINESS"
+    },
+    "exposure": "PUBLIC_CLIENT_SELF_CHECK_NO_MASTERY",
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "exercise_type": "INTERACTIVE",
+    "options": [
+      {
+        "id": "A",
+        "text": "Thuận đúng; đảo sai vì số chia hết cho 2 chưa chắc chia hết cho 6."
+      },
+      {
+        "id": "B",
+        "text": "Cả hai chiều đúng vì mọi số chia hết cho 2 đều chia hết cho 3."
+      },
+      {
+        "id": "C",
+        "text": "Đảo đúng vì số chia hết cho 2 hoặc 3 đều chia hết cho 6."
+      },
+      {
+        "id": "D",
+        "text": "Thuận: 6 chia hết cho 2 và 3. Đảo: \\(\\operatorname{BCNN}(2,3)=6\\), nên số chia hết cho cả hai thì chia hết cho 6."
+      }
+    ]
+  },
+  {
+    "item_id": "THPT-G10-CHI-RD1-05",
+    "content_version": "SGK-G10-CHI-PUBLIC-BANK-CANDIDATE-20261127-THPT-G10-CHI-RD1-05",
+    "stem": "Xét phương trình \\(x^2-5x+6=0\\) trên \\(\\mathbb R\\). Phát biểu nào đúng? Tự làm và giải thích trước khi nộp toàn bài.",
+    "answer_key": "B",
+    "worked_solution": "\\(x^2-5x+6=(x-2)(x-3)\\), nên có hai nghiệm thực \\(x=2\\) và \\(x=3\\). Mệnh đề tồn tại nghiệm đúng, nhưng không phải mọi số thực hay mọi số nguyên đều là nghiệm (chẳng hạn \\(x=0\\)).",
+    "skill_ids": [
+      "G10-B01-QUANTIFIERS"
+    ],
+    "original_outcome_text": "G10-B01-QUANTIFIERS.",
+    "problem_type_id": null,
+    "difficulty": "UNDERSTAND",
+    "hints": [
+      "Phân tích đa thức thành nhân tử và kiểm lượng từ."
+    ],
+    "rubric": "1đ chọn B.",
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false,
+      "original_type": "MCQ_SINGLE"
+    },
+    "source": {
+      "blob": "bef97279707fa1bdfc00db4e0421cee6df0572a9",
+      "public_projection": {
+        "path": "docs/assets/data/thpt-g10-readiness/CHI.json",
+        "blob": "bef97279707fa1bdfc00db4e0421cee6df0572a9",
+        "commit": "a8f2d63e52335c1c686a567334b4f26d43bac0d3"
+      },
+      "public_page": {
+        "path": "docs/thpt-preview/sgk/chuong-i/tu-kiem-tra-chuong.md",
+        "blob": "f6ec58276b1a151aa5434a9017a28b00feb6f5a5",
+        "commit": "a8f2d63e52335c1c686a567334b4f26d43bac0d3"
+      },
+      "runtime": {
+        "path": "docs/assets/javascripts/thpt-g10-reviewed-selfcheck-v1.js",
+        "blob": "84ac8f852d2c0b960528ffb037c1fdffb0596b3a",
+        "commit": "a8f2d63e52335c1c686a567334b4f26d43bac0d3"
+      },
+      "owner_public_policy": 662,
+      "legacy_scope_label": "SGK_CHAPTER_READINESS"
+    },
+    "exposure": "PUBLIC_CLIENT_SELF_CHECK_NO_MASTERY",
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "exercise_type": "INTERACTIVE",
+    "options": [
+      {
+        "id": "A",
+        "text": "Mọi x thực đều là nghiệm."
+      },
+      {
+        "id": "B",
+        "text": "Tồn tại ít nhất một x thực thỏa phương trình."
+      },
+      {
+        "id": "C",
+        "text": "Không tồn tại nghiệm thực."
+      },
+      {
+        "id": "D",
+        "text": "Mọi số nguyên x đều là nghiệm."
+      }
+    ]
+  },
+  {
+    "item_id": "THPT-G10-CHI-RD1-06",
+    "content_version": "SGK-G10-CHI-PUBLIC-BANK-CANDIDATE-20261127-THPT-G10-CHI-RD1-06",
+    "stem": "Cho \\(n\\in D=\\{0;1;2;3;4;5\\}\\). Xét \\(P(n)\\): “\\(n^2\\le9\\)”. \\(P(n)\\) có phải một mệnh đề hoàn chỉnh khi chưa gán \\(n\\) không? Tìm tập các \\(n\\) làm \\(P(n)\\) đúng và phát biểu một mệnh đề có lượng từ tồn tại đúng. Chọn phương án đúng. Tự làm và giải thích trước khi nộp toàn bài.",
+    "answer_key": "\\(P(n)\\) là mệnh đề chứa biến; tập nghiệm \\(\\{0;1;2;3\\}\\); ví dụ \\(\\exists n\\in D:\\ n^2\\le9\\) đúng.",
+    "worked_solution": "Chưa gán \\(n\\), \\(P(n)\\) là mệnh đề chứa biến. Trong \\(D\\), điều kiện \\(n^2\\le9\\) tương đương \\(n\\le3\\), nên tập các giá trị đúng là \\(\\{0;1;2;3\\}\\). Mệnh đề \\(\\exists n\\in D:\\ n^2\\le9\\) đúng, chẳng hạn \\(n=0\\).",
+    "skill_ids": [
+      "G10-B01-PROPOSITION",
+      "G10-B01-QUANTIFIERS"
+    ],
+    "original_outcome_text": "G10-B01-PROPOSITION, G10-B01-QUANTIFIERS.",
+    "problem_type_id": null,
+    "difficulty": "APPLY",
+    "hints": [
+      "Thử từng số trong D; lưu ý trường hợp bằng 9."
+    ],
+    "rubric": "3đ: nhận biết mệnh đề chứa biến 1đ; tập đúng 1đ; lượng từ đúng 1đ.",
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false,
+      "original_type": "SHORT_EXPLANATION"
+    },
+    "source": {
+      "blob": "bef97279707fa1bdfc00db4e0421cee6df0572a9",
+      "public_projection": {
+        "path": "docs/assets/data/thpt-g10-readiness/CHI.json",
+        "blob": "bef97279707fa1bdfc00db4e0421cee6df0572a9",
+        "commit": "a8f2d63e52335c1c686a567334b4f26d43bac0d3"
+      },
+      "public_page": {
+        "path": "docs/thpt-preview/sgk/chuong-i/tu-kiem-tra-chuong.md",
+        "blob": "f6ec58276b1a151aa5434a9017a28b00feb6f5a5",
+        "commit": "a8f2d63e52335c1c686a567334b4f26d43bac0d3"
+      },
+      "runtime": {
+        "path": "docs/assets/javascripts/thpt-g10-reviewed-selfcheck-v1.js",
+        "blob": "84ac8f852d2c0b960528ffb037c1fdffb0596b3a",
+        "commit": "a8f2d63e52335c1c686a567334b4f26d43bac0d3"
+      },
+      "owner_public_policy": 662,
+      "legacy_scope_label": "SGK_CHAPTER_READINESS"
+    },
+    "exposure": "PUBLIC_CLIENT_SELF_CHECK_NO_MASTERY",
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "exercise_type": "INTERACTIVE",
+    "options": [
+      {
+        "id": "A",
+        "text": "Mệnh đề đúng; tập nghiệm \\(\\{0;1;2;3\\}\\)."
+      },
+      {
+        "id": "B",
+        "text": "Chứa biến; \\(\\{0;1;2;3\\}\\); \\(\\exists n\\in D:n^2\\le9\\) đúng."
+      },
+      {
+        "id": "C",
+        "text": "Chứa biến; tập nghiệm \\(\\{0;1;2\\}\\)."
+      },
+      {
+        "id": "D",
+        "text": "Chứa biến; \\(\\{0;1;2;3;4;5\\}\\)."
+      }
+    ]
+  },
+  {
+    "item_id": "THPT-G10-CHI-RD1-07",
+    "content_version": "SGK-G10-CHI-PUBLIC-BANK-CANDIDATE-20261127-THPT-G10-CHI-RD1-07",
+    "stem": "Cho \\(P\\): “9 chia hết cho 3” và \\(Q\\): “9 chia hết cho 2”. Chọn tất cả mệnh đề đúng; xét từng mệnh đề độc lập.",
+    "answer_key": "(S, Đ, S, S)",
+    "worked_solution": "\\(P\\) đúng, \\(Q\\) sai. A sai vì tiền đề đúng và kết luận sai. B đúng vì phép kéo theo có tiền đề sai là đúng. C sai vì hai mệnh đề khác giá trị chân lý. D sai vì \\(P\\) hoặc \\(Q\\) đúng, nên phủ định sai.",
+    "skill_ids": [
+      "G10-B01-NEGATION",
+      "G10-B01-IMPLICATION",
+      "G10-B01-EQUIVALENCE"
+    ],
+    "original_outcome_text": "G10-B01-NEGATION, G10-B01-IMPLICATION, G10-B01-EQUIVALENCE.",
+    "problem_type_id": null,
+    "difficulty": "UNDERSTAND",
+    "hints": [
+      "Xác định giá trị chân lý P,Q rồi dùng quy tắc kéo theo, tương đương, phủ định."
+    ],
+    "rubric": "Mỗi ý đúng/sai đúng 1đ (tối đa 4đ). Tự đối chiếu: phép kéo theo chỉ sai khi tiền đề đúng và kết luận sai; không tính điểm giải thích riêng.",
+    "interaction": {
+      "type": "MULTIPLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false,
+      "original_type": "TRUE_FALSE_GROUP"
+    },
+    "source": {
+      "blob": "bef97279707fa1bdfc00db4e0421cee6df0572a9",
+      "public_projection": {
+        "path": "docs/assets/data/thpt-g10-readiness/CHI.json",
+        "blob": "bef97279707fa1bdfc00db4e0421cee6df0572a9",
+        "commit": "a8f2d63e52335c1c686a567334b4f26d43bac0d3"
+      },
+      "public_page": {
+        "path": "docs/thpt-preview/sgk/chuong-i/tu-kiem-tra-chuong.md",
+        "blob": "f6ec58276b1a151aa5434a9017a28b00feb6f5a5",
+        "commit": "a8f2d63e52335c1c686a567334b4f26d43bac0d3"
+      },
+      "runtime": {
+        "path": "docs/assets/javascripts/thpt-g10-reviewed-selfcheck-v1.js",
+        "blob": "84ac8f852d2c0b960528ffb037c1fdffb0596b3a",
+        "commit": "a8f2d63e52335c1c686a567334b4f26d43bac0d3"
+      },
+      "owner_public_policy": 662,
+      "legacy_scope_label": "SGK_CHAPTER_READINESS"
+    },
+    "exposure": "PUBLIC_CLIENT_SELF_CHECK_NO_MASTERY",
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "exercise_type": "INTERACTIVE",
+    "options": [
+      {
+        "id": "A",
+        "text": "\\(P\\Rightarrow Q\\)."
+      },
+      {
+        "id": "B",
+        "text": "\\(Q\\Rightarrow P\\)."
+      },
+      {
+        "id": "C",
+        "text": "\\(P\\Leftrightarrow Q\\)."
+      },
+      {
+        "id": "D",
+        "text": "\\(\\neg(P\\text{ hoặc }Q)\\)."
+      }
+    ]
+  },
+  {
+    "item_id": "THPT-G10-CHI-RD1-08",
+    "content_version": "SGK-G10-CHI-PUBLIC-BANK-CANDIDATE-20261127-THPT-G10-CHI-RD1-08",
+    "stem": "Cho \\(A=\\{-2;0;2\\}\\) và \\(B=\\{x\\in\\mathbb Z\\mid x^2=4\\}\\). Phát biểu nào đúng? Tự làm và giải thích trước khi nộp toàn bài.",
+    "answer_key": "A",
+    "worked_solution": "\\(x^2=4\\) có hai nghiệm nguyên \\(-2,2\\), nên \\(B=\\{-2;2\\}\\). Mọi phần tử của \\(B\\) thuộc \\(A\\), nhưng \\(0\\in A\\) và \\(0\\notin B\\); do đó \\(B\\subseteq A,\\ B\\ne A\\).",
+    "skill_ids": [
+      "G10-B02-MEMBERSHIP_SUBSET"
+    ],
+    "original_outcome_text": "G10-B02-MEMBERSHIP_SUBSET.",
+    "problem_type_id": null,
+    "difficulty": "UNDERSTAND",
+    "hints": [
+      "Liệt kê nghiệm nguyên của bình phương bằng 4."
+    ],
+    "rubric": "1đ chọn A. Tự đối chiếu: phân biệt tập con thực sự và hai tập bằng nhau; không tính điểm giải thích riêng.",
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false,
+      "original_type": "MCQ_SINGLE"
+    },
+    "source": {
+      "blob": "bef97279707fa1bdfc00db4e0421cee6df0572a9",
+      "public_projection": {
+        "path": "docs/assets/data/thpt-g10-readiness/CHI.json",
+        "blob": "bef97279707fa1bdfc00db4e0421cee6df0572a9",
+        "commit": "a8f2d63e52335c1c686a567334b4f26d43bac0d3"
+      },
+      "public_page": {
+        "path": "docs/thpt-preview/sgk/chuong-i/tu-kiem-tra-chuong.md",
+        "blob": "f6ec58276b1a151aa5434a9017a28b00feb6f5a5",
+        "commit": "a8f2d63e52335c1c686a567334b4f26d43bac0d3"
+      },
+      "runtime": {
+        "path": "docs/assets/javascripts/thpt-g10-reviewed-selfcheck-v1.js",
+        "blob": "84ac8f852d2c0b960528ffb037c1fdffb0596b3a",
+        "commit": "a8f2d63e52335c1c686a567334b4f26d43bac0d3"
+      },
+      "owner_public_policy": 662,
+      "legacy_scope_label": "SGK_CHAPTER_READINESS"
+    },
+    "exposure": "PUBLIC_CLIENT_SELF_CHECK_NO_MASTERY",
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "exercise_type": "INTERACTIVE",
+    "options": [
+      {
+        "id": "A",
+        "text": "\\(B\\subseteq A,\\ B\\ne A\\)."
+      },
+      {
+        "id": "B",
+        "text": "\\(A\\subseteq B\\)."
+      },
+      {
+        "id": "C",
+        "text": "\\(0\\in B\\)."
+      },
+      {
+        "id": "D",
+        "text": "\\(B=A\\)."
+      }
+    ]
+  },
+  {
+    "item_id": "THPT-G10-CHI-RD1-09",
+    "content_version": "SGK-G10-CHI-PUBLIC-BANK-CANDIDATE-20261127-THPT-G10-CHI-RD1-09",
+    "stem": "Cho \\(X=(-\\infty;2]\\) và \\(Y=[-1;5)\\). Tìm \\(X\\cap Y,\\ X\\cup Y,\\ X\\setminus Y\\) theo thứ tự và giải thích các đầu mút \\(-1,2\\). Chọn phương án đúng. Tự làm và giải thích trước khi nộp toàn bài.",
+    "answer_key": "\\(X\\cap Y=[-1;2]\\); \\(X\\cup Y=(-\\infty;5)\\); \\(X\\setminus Y=(-\\infty;-1)\\).",
+    "worked_solution": "Các số thuộc cả hai tập thỏa \\(-1\\le x\\le2\\), nên \\(X\\cap Y=[-1;2]\\); cả hai đầu mút đều thuộc hai tập. Hai khoảng giao nhau và phủ mọi \\(x<5\\), nên \\(X\\cup Y=(-\\infty;5)\\). Bỏ khỏi \\(X\\) mọi số thuộc \\(Y\\), còn các số \\(x<-1\\): \\(X\\setminus Y=(-\\infty;-1)\\).",
+    "skill_ids": [
+      "G10-B02-INTERVALS",
+      "G10-B02-UNION_INTERSECTION",
+      "G10-B02-DIFFERENCE"
+    ],
+    "original_outcome_text": "G10-B02-INTERVALS, G10-B02-UNION_INTERSECTION, G10-B02-DIFFERENCE.",
+    "problem_type_id": null,
+    "difficulty": "APPLY",
+    "hints": [
+      "Vẽ hai khoảng trên trục số, xét giao, hợp và hiệu theo thứ tự."
+    ],
+    "rubric": "4đ: mỗi tập 1đ, giải thích ngoặc 1đ.",
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false,
+      "original_type": "SHORT_EXPLANATION"
+    },
+    "source": {
+      "blob": "bef97279707fa1bdfc00db4e0421cee6df0572a9",
+      "public_projection": {
+        "path": "docs/assets/data/thpt-g10-readiness/CHI.json",
+        "blob": "bef97279707fa1bdfc00db4e0421cee6df0572a9",
+        "commit": "a8f2d63e52335c1c686a567334b4f26d43bac0d3"
+      },
+      "public_page": {
+        "path": "docs/thpt-preview/sgk/chuong-i/tu-kiem-tra-chuong.md",
+        "blob": "f6ec58276b1a151aa5434a9017a28b00feb6f5a5",
+        "commit": "a8f2d63e52335c1c686a567334b4f26d43bac0d3"
+      },
+      "runtime": {
+        "path": "docs/assets/javascripts/thpt-g10-reviewed-selfcheck-v1.js",
+        "blob": "84ac8f852d2c0b960528ffb037c1fdffb0596b3a",
+        "commit": "a8f2d63e52335c1c686a567334b4f26d43bac0d3"
+      },
+      "owner_public_policy": 662,
+      "legacy_scope_label": "SGK_CHAPTER_READINESS"
+    },
+    "exposure": "PUBLIC_CLIENT_SELF_CHECK_NO_MASTERY",
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "exercise_type": "INTERACTIVE",
+    "options": [
+      {
+        "id": "A",
+        "text": "\\([-1;2]\\); \\((-\\infty;5)\\); \\((-\\infty;-1)\\)."
+      },
+      {
+        "id": "B",
+        "text": "\\((-1;2)\\); \\((-\\infty;5]\\); \\((-\\infty;-1]\\)."
+      },
+      {
+        "id": "C",
+        "text": "\\([-1;2]\\); \\((-\\infty;5)\\); \\((-\\infty;2]\\)."
+      },
+      {
+        "id": "D",
+        "text": "\\((-\\infty;5)\\); \\([-1;2]\\); \\((-\\infty;-1)\\)."
+      }
+    ]
+  },
+  {
+    "item_id": "THPT-G10-CHI-RD1-10",
+    "content_version": "SGK-G10-CHI-PUBLIC-BANK-CANDIDATE-20261127-THPT-G10-CHI-RD1-10",
+    "stem": "Lớp có 38 học sinh; 22 em tham gia bơi, 19 em tham gia cầu lông, 6 em không tham gia môn nào trong hai môn. Tìm số em tham gia cả hai, chỉ bơi, chỉ cầu lông, rồi kiểm tra tổng bốn vùng sơ đồ Venn. Chọn phương án đúng; tự làm và giải thích trước khi nộp toàn bài.",
+    "answer_key": "Cả hai 9; chỉ bơi 13; chỉ cầu lông 10; ngoài hai 6.",
+    "worked_solution": "Gọi \\(A\\) là tập học sinh tham gia bơi, \\(B\\) là tập học sinh tham gia cầu lông; \\(n(A),n(B)\\) là số phần tử tương ứng. Có \\(n(A\\cup B)=38-6=32\\). Khi cộng \\(22+19\\), học sinh tham gia cả hai bị đếm hai lần, nên \\(n(A\\cap B)=22+19-32=9\\). Chỉ bơi: \\(22-9=13\\); chỉ cầu lông: \\(19-9=10\\). Kiểm tra bốn vùng: \\(9+13+10+6=38\\).",
+    "skill_ids": [
+      "G10-B02-VENN_MODEL",
+      "G10-B02-UNION_INTERSECTION"
+    ],
+    "original_outcome_text": "G10-B02-VENN_MODEL, G10-B02-UNION_INTERSECTION.",
+    "problem_type_id": null,
+    "difficulty": "APPLY",
+    "hints": [
+      "Số tham gia ít nhất một môn là tổng lớp trừ số ngoài hai môn."
+    ],
+    "rubric": "4đ: tính hợp 1đ; giao 1đ; hai vùng chỉ 1đ; kiểm tra tổng 1đ.",
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false,
+      "original_type": "WRITTEN_RUBRIC"
+    },
+    "source": {
+      "blob": "bef97279707fa1bdfc00db4e0421cee6df0572a9",
+      "public_projection": {
+        "path": "docs/assets/data/thpt-g10-readiness/CHI.json",
+        "blob": "bef97279707fa1bdfc00db4e0421cee6df0572a9",
+        "commit": "a8f2d63e52335c1c686a567334b4f26d43bac0d3"
+      },
+      "public_page": {
+        "path": "docs/thpt-preview/sgk/chuong-i/tu-kiem-tra-chuong.md",
+        "blob": "f6ec58276b1a151aa5434a9017a28b00feb6f5a5",
+        "commit": "a8f2d63e52335c1c686a567334b4f26d43bac0d3"
+      },
+      "runtime": {
+        "path": "docs/assets/javascripts/thpt-g10-reviewed-selfcheck-v1.js",
+        "blob": "84ac8f852d2c0b960528ffb037c1fdffb0596b3a",
+        "commit": "a8f2d63e52335c1c686a567334b4f26d43bac0d3"
+      },
+      "owner_public_policy": 662,
+      "legacy_scope_label": "SGK_CHAPTER_READINESS"
+    },
+    "exposure": "PUBLIC_CLIENT_SELF_CHECK_NO_MASTERY",
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "exercise_type": "INTERACTIVE",
+    "options": [
+      {
+        "id": "A",
+        "text": "Cả hai: 3; chỉ bơi: 19; chỉ cầu lông: 16; tổng bốn vùng: 44."
+      },
+      {
+        "id": "B",
+        "text": "Cả hai: 9; chỉ bơi: 13; chỉ cầu lông: 10; tổng bốn vùng: 38."
+      },
+      {
+        "id": "C",
+        "text": "Cả hai: 9; chỉ bơi: 22; chỉ cầu lông: 19; tổng bốn vùng: 56."
+      },
+      {
+        "id": "D",
+        "text": "Cả hai: 15; chỉ bơi: 7; chỉ cầu lông: 4; tổng bốn vùng: 32."
+      }
+    ]
+  },
+  {
+    "item_id": "THPT-G10-CHI-RD1-11",
+    "content_version": "SGK-G10-CHI-PUBLIC-BANK-CANDIDATE-20261127-THPT-G10-CHI-RD1-11",
+    "stem": "Với \\(X=[-2;3)\\) và \\(Y=(1;5]\\), chọn tất cả khẳng định đúng; xét từng khẳng định độc lập.",
+    "answer_key": "(S, Đ, S, Đ)",
+    "worked_solution": "A sai vì \\(X\\) không chứa 3. B đúng vì \\(X\\) chứa đầu mút \\(-2\\). C sai vì \\(Y\\) không chứa 1. D đúng vì \\(5\\in Y\\), nên \\(5\\in X\\cup Y\\).",
+    "skill_ids": [
+      "G10-B02-INTERVALS",
+      "G10-B02-UNION_INTERSECTION"
+    ],
+    "original_outcome_text": "G10-B02-INTERVALS, G10-B02-UNION_INTERSECTION.",
+    "problem_type_id": null,
+    "difficulty": "UNDERSTAND",
+    "hints": [
+      "Kiểm các đầu mút mở/đóng và định nghĩa giao, hợp."
+    ],
+    "rubric": "4 ý, mỗi ý 1đ; dấu ngoặc là căn cứ.",
+    "interaction": {
+      "type": "MULTIPLE_CHOICE",
+      "correct_option_ids": [
+        "B",
+        "D"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false,
+      "original_type": "TRUE_FALSE_GROUP"
+    },
+    "source": {
+      "blob": "bef97279707fa1bdfc00db4e0421cee6df0572a9",
+      "public_projection": {
+        "path": "docs/assets/data/thpt-g10-readiness/CHI.json",
+        "blob": "bef97279707fa1bdfc00db4e0421cee6df0572a9",
+        "commit": "a8f2d63e52335c1c686a567334b4f26d43bac0d3"
+      },
+      "public_page": {
+        "path": "docs/thpt-preview/sgk/chuong-i/tu-kiem-tra-chuong.md",
+        "blob": "f6ec58276b1a151aa5434a9017a28b00feb6f5a5",
+        "commit": "a8f2d63e52335c1c686a567334b4f26d43bac0d3"
+      },
+      "runtime": {
+        "path": "docs/assets/javascripts/thpt-g10-reviewed-selfcheck-v1.js",
+        "blob": "84ac8f852d2c0b960528ffb037c1fdffb0596b3a",
+        "commit": "a8f2d63e52335c1c686a567334b4f26d43bac0d3"
+      },
+      "owner_public_policy": 662,
+      "legacy_scope_label": "SGK_CHAPTER_READINESS"
+    },
+    "exposure": "PUBLIC_CLIENT_SELF_CHECK_NO_MASTERY",
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "exercise_type": "INTERACTIVE",
+    "options": [
+      {
+        "id": "A",
+        "text": "\\(3\\in X\\)."
+      },
+      {
+        "id": "B",
+        "text": "\\(-2\\in X\\)."
+      },
+      {
+        "id": "C",
+        "text": "\\(1\\in X\\cap Y\\)."
+      },
+      {
+        "id": "D",
+        "text": "\\(5\\in X\\cup Y\\)."
+      }
+    ]
+  },
+  {
+    "item_id": "THPT-G10-CHI-RD1-12",
+    "content_version": "SGK-G10-CHI-PUBLIC-BANK-CANDIDATE-20261127-THPT-G10-CHI-RD1-12",
+    "stem": "Cho \\(A=\\{x\\in\\mathbb Z\\mid -2\\le x\\le2\\}\\), \\(B=\\{x\\in\\mathbb Z\\mid x^2\\le1\\}\\). Liệt kê \\(A,B\\), xác định \\(B\\subseteq A\\) có đúng không và tính \\(A\\setminus B\\). Chọn phương án đúng. Tự làm và giải thích trước khi nộp toàn bài.",
+    "answer_key": "\\(A=\\{-2;-1;0;1;2\\},\\ B=\\{-1;0;1\\}\\); \\(B\\subseteq A,\\ A\\setminus B=\\{-2;2\\}\\).",
+    "worked_solution": "Liệt kê \\(A=\\{-2;-1;0;1;2\\}\\). Từ \\(x^2\\le1\\) có \\(-1\\le x\\le1\\); với \\(x\\) nguyên, \\(B=\\{-1;0;1\\}\\). Mọi phần tử của \\(B\\) thuộc \\(A\\), nên \\(B\\subseteq A\\). Bỏ ba phần tử thuộc \\(B\\) khỏi \\(A\\) được \\(A\\setminus B=\\{-2;2\\}\\).",
+    "skill_ids": [
+      "G10-B02-MEMBERSHIP_SUBSET",
+      "G10-B02-DIFFERENCE"
+    ],
+    "original_outcome_text": "G10-B02-MEMBERSHIP_SUBSET, G10-B02-DIFFERENCE.",
+    "problem_type_id": null,
+    "difficulty": "APPLY",
+    "hints": [
+      "Giải điều kiện bình phương, liệt kê các số nguyên rồi loại phần tử chung."
+    ],
+    "rubric": "3đ: liệt kê 1đ; quan hệ tập con 1đ; hiệu 1đ.",
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "D"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false,
+      "original_type": "SHORT_EXPLANATION"
+    },
+    "source": {
+      "blob": "bef97279707fa1bdfc00db4e0421cee6df0572a9",
+      "public_projection": {
+        "path": "docs/assets/data/thpt-g10-readiness/CHI.json",
+        "blob": "bef97279707fa1bdfc00db4e0421cee6df0572a9",
+        "commit": "a8f2d63e52335c1c686a567334b4f26d43bac0d3"
+      },
+      "public_page": {
+        "path": "docs/thpt-preview/sgk/chuong-i/tu-kiem-tra-chuong.md",
+        "blob": "f6ec58276b1a151aa5434a9017a28b00feb6f5a5",
+        "commit": "a8f2d63e52335c1c686a567334b4f26d43bac0d3"
+      },
+      "runtime": {
+        "path": "docs/assets/javascripts/thpt-g10-reviewed-selfcheck-v1.js",
+        "blob": "84ac8f852d2c0b960528ffb037c1fdffb0596b3a",
+        "commit": "a8f2d63e52335c1c686a567334b4f26d43bac0d3"
+      },
+      "owner_public_policy": 662,
+      "legacy_scope_label": "SGK_CHAPTER_READINESS"
+    },
+    "exposure": "PUBLIC_CLIENT_SELF_CHECK_NO_MASTERY",
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "exercise_type": "INTERACTIVE",
+    "options": [
+      {
+        "id": "A",
+        "text": "\\(A=\\{-2;-1;0;1;2\\}, B=\\{-1;1\\}; A\\setminus B=\\{-2;0;2\\}\\)."
+      },
+      {
+        "id": "B",
+        "text": "\\(A=\\{-2;-1;0;1;2\\}, B=\\{-1;0;1\\}; A\\setminus B=\\{-1;0;1\\}\\)."
+      },
+      {
+        "id": "C",
+        "text": "\\(A=\\{-2;0;2\\},B=\\{-1;0;1\\}; B\\not\\subseteq A\\)."
+      },
+      {
+        "id": "D",
+        "text": "\\(A=\\{-2;-1;0;1;2\\},B=\\{-1;0;1\\}; B\\subseteq A,\\ A\\setminus B=\\{-2;2\\}\\)."
+      }
+    ]
+  },
+  {
+    "item_id": "THPT-G10-CHI-RD1-13",
+    "content_version": "SGK-G10-CHI-PUBLIC-BANK-CANDIDATE-20261127-THPT-G10-CHI-RD1-13",
+    "stem": "Với \\(U=\\{-2;-1;0;1;2;3;4;5\\}\\) và \\(A=\\{x\\in U\\mid x\\text{ chẵn}\\}\\), \\(U\\setminus A\\) bằng tập nào? Tự làm và giải thích trước khi nộp toàn bài.",
+    "answer_key": "B",
+    "worked_solution": "\\(A=\\{-2;0;2;4\\}\\). Phần bù của \\(A\\) trong \\(U\\) là các phần tử còn lại: \\(U\\setminus A=\\{-1;1;3;5\\}\\).",
+    "skill_ids": [
+      "G10-B02-COMPLEMENT"
+    ],
+    "original_outcome_text": "G10-B02-COMPLEMENT.",
+    "problem_type_id": null,
+    "difficulty": "UNDERSTAND",
+    "hints": [
+      "Lấy phần tử thuộc U không chẵn; chú ý cả số âm."
+    ],
+    "rubric": "1đ chọn B; lưu ý −1 là phần tử của U.",
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false,
+      "original_type": "MCQ_SINGLE"
+    },
+    "source": {
+      "blob": "bef97279707fa1bdfc00db4e0421cee6df0572a9",
+      "public_projection": {
+        "path": "docs/assets/data/thpt-g10-readiness/CHI.json",
+        "blob": "bef97279707fa1bdfc00db4e0421cee6df0572a9",
+        "commit": "a8f2d63e52335c1c686a567334b4f26d43bac0d3"
+      },
+      "public_page": {
+        "path": "docs/thpt-preview/sgk/chuong-i/tu-kiem-tra-chuong.md",
+        "blob": "f6ec58276b1a151aa5434a9017a28b00feb6f5a5",
+        "commit": "a8f2d63e52335c1c686a567334b4f26d43bac0d3"
+      },
+      "runtime": {
+        "path": "docs/assets/javascripts/thpt-g10-reviewed-selfcheck-v1.js",
+        "blob": "84ac8f852d2c0b960528ffb037c1fdffb0596b3a",
+        "commit": "a8f2d63e52335c1c686a567334b4f26d43bac0d3"
+      },
+      "owner_public_policy": 662,
+      "legacy_scope_label": "SGK_CHAPTER_READINESS"
+    },
+    "exposure": "PUBLIC_CLIENT_SELF_CHECK_NO_MASTERY",
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "exercise_type": "INTERACTIVE",
+    "options": [
+      {
+        "id": "A",
+        "text": "\\(\\{-2;0;2;4\\}\\)"
+      },
+      {
+        "id": "B",
+        "text": "\\(\\{-1;1;3;5\\}\\)"
+      },
+      {
+        "id": "C",
+        "text": "\\(\\{-1;0;1;3;5\\}\\)"
+      },
+      {
+        "id": "D",
+        "text": "\\(\\{1;3;5\\}\\)"
+      }
+    ]
+  },
+  {
+    "item_id": "THPT-G10-CHI-RD1-14",
+    "content_version": "SGK-G10-CHI-PUBLIC-BANK-CANDIDATE-20261127-THPT-G10-CHI-RD1-14",
+    "stem": "Lấy \\(U=\\mathbb R,\\ A=[-1;4],\\ B=(2;6)\\). Xác định \\(A\\cap B,\\ A\\cup B,\\ A\\setminus B\\) và phần bù \\(U\\setminus A\\). Chọn bộ kết quả theo thứ tự đó; tự giải thích vì sao \\(2\\in A\\setminus B\\) và \\(4\\in A\\cap B\\).",
+    "answer_key": "\\(A\\cap B=(2;4]\\); \\(A\\cup B=[-1;6)\\); \\(A\\setminus B=[-1;2]\\); \\(U\\setminus A=(-\\infty;-1)\\cup(4;+\\infty)\\).",
+    "worked_solution": "Giao gồm các số đồng thời thuộc hai tập: \\(A\\cap B=(2;4]\\). Hợp phủ mọi số từ \\(-1\\) đến dưới 6: \\(A\\cup B=[-1;6)\\). Hiệu là \\(A\\setminus B=[-1;2]\\), vì 2 thuộc \\(A\\) nhưng không thuộc \\(B\\). Cả hai tập chứa 4, nên 4 thuộc giao. Phần bù của \\(A\\) trong \\(\\mathbb R\\) gồm các số nhỏ hơn \\(-1\\) hoặc lớn hơn 4: \\(U\\setminus A=(-\\infty;-1)\\cup(4;+\\infty)\\).",
+    "skill_ids": [
+      "G10-B02-INTERVALS",
+      "G10-B02-UNION_INTERSECTION",
+      "G10-B02-DIFFERENCE",
+      "G10-B02-COMPLEMENT"
+    ],
+    "original_outcome_text": "G10-B02-INTERVALS, G10-B02-UNION_INTERSECTION, G10-B02-DIFFERENCE, G10-B02-COMPLEMENT.",
+    "problem_type_id": null,
+    "difficulty": "SYNTHESIS",
+    "hints": [
+      "Vẽ hai khoảng, xét riêng các điểm biên và phần bù trong toàn bộ tập số thực."
+    ],
+    "rubric": "4đ: giao/hợp 1đ mỗi phần; hiệu/phần bù 1đ mỗi phần; điều kiện giải thích dùng chấm theo từng ý.",
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false,
+      "original_type": "WRITTEN_RUBRIC"
+    },
+    "source": {
+      "blob": "bef97279707fa1bdfc00db4e0421cee6df0572a9",
+      "public_projection": {
+        "path": "docs/assets/data/thpt-g10-readiness/CHI.json",
+        "blob": "bef97279707fa1bdfc00db4e0421cee6df0572a9",
+        "commit": "a8f2d63e52335c1c686a567334b4f26d43bac0d3"
+      },
+      "public_page": {
+        "path": "docs/thpt-preview/sgk/chuong-i/tu-kiem-tra-chuong.md",
+        "blob": "f6ec58276b1a151aa5434a9017a28b00feb6f5a5",
+        "commit": "a8f2d63e52335c1c686a567334b4f26d43bac0d3"
+      },
+      "runtime": {
+        "path": "docs/assets/javascripts/thpt-g10-reviewed-selfcheck-v1.js",
+        "blob": "84ac8f852d2c0b960528ffb037c1fdffb0596b3a",
+        "commit": "a8f2d63e52335c1c686a567334b4f26d43bac0d3"
+      },
+      "owner_public_policy": 662,
+      "legacy_scope_label": "SGK_CHAPTER_READINESS"
+    },
+    "exposure": "PUBLIC_CLIENT_SELF_CHECK_NO_MASTERY",
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "exercise_type": "INTERACTIVE",
+    "options": [
+      {
+        "id": "A",
+        "text": "\\([2;4];[-1;6];[-1;2);(-\\infty;-1)\\cup(4;+\\infty)\\)"
+      },
+      {
+        "id": "B",
+        "text": "\\((2;4];[-1;6);[-1;2];(-\\infty;-1)\\cup(4;+\\infty)\\)"
+      },
+      {
+        "id": "C",
+        "text": "\\((2;4);[-1;6);[-1;2];(-\\infty;-1]\\cup[4;+\\infty)\\)"
+      },
+      {
+        "id": "D",
+        "text": "\\((2;4];[-1;6);[-1;4];(2;6)\\)"
+      }
+    ]
+  }
+]

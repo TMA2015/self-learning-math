@@ -1,0 +1,2810 @@
+[
+  {
+    "item_id": "THPT-G11-SUPP-E01-C01",
+    "content_version": "G11-SUPP-XG6-20261127-E01-C01",
+    "stem": "Một mô hình có giá trị ban đầu 200, tăng 5% so với năm trước vào mỗi năm. Giá trị sau hai năm là bao nhiêu?",
+    "answer_key": "\\(220{,}5\\)",
+    "worked_solution": "Mỗi năm nhân với \\(1{,}05\\). Sau hai năm: \\(200\\cdot1{,}05^2=220{,}5\\). Nếu là số cá thể thực, cần quy ước làm tròn và kiểm giả định mô hình.",
+    "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
+    "skill_ids": [
+      "G11-E01-EXPONENTIAL_MODEL"
+    ],
+    "problem_type_id": null,
+    "difficulty": "UNDERSTAND",
+    "hints": [
+      "Mỗi năm nhân với hệ số nào?"
+    ],
+    "rubric": null,
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "source": {
+      "blob": "b848436621c17c89919e3d3f93519d12612fe039",
+      "heading_id": "THPT-G11-SUPP-E01-C01",
+      "public_projection": {
+        "path": "docs/assets/data/thpt-g11-supplement-p99-p109-public-r00.json",
+        "blob": "c3e849345b5880ef021bb851aaa50fedc818e91a",
+        "commit": "a8f2d63e52335c1c686a567334b4f26d43bac0d3"
+      }
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "exercise_type": "INTERACTIVE",
+    "options": [
+      {
+        "id": "A",
+        "text": "\\(220\\)"
+      },
+      {
+        "id": "B",
+        "text": "\\(220{,}5\\)"
+      },
+      {
+        "id": "C",
+        "text": "\\(210\\)"
+      },
+      {
+        "id": "D",
+        "text": "\\(242\\)"
+      }
+    ]
+  },
+  {
+    "item_id": "THPT-G11-SUPP-E01-P01",
+    "content_version": "G11-SUPP-XG6-20261127-E01-P01",
+    "stem": "Với \\(A_0>0,\\ r>-1\\) và \\(t\\ge0\\) là thời gian tính bằng năm, mô hình \\(A_0(1+r)^t\\) có luôn bằng \\(A_0e^{rt}\\) không? Chọn kết luận đúng và hệ số k để \\(A_0e^{kt}\\) khớp mô hình thứ nhất.",
+    "answer_key": "Không luôn bằng nhau; \\(k=\\ln(1+r)\\).",
+    "worked_solution": "Vì \\(1+r>0\\), ta có \\((1+r)^t=e^{t\\ln(1+r)}\\). Chọn \\(k=\\ln(1+r)\\) thì hai biểu thức bằng nhau tại mọi thời điểm được xét, đặc biệt ở các năm nguyên. Khi mô hình thứ nhất chỉ cập nhật theo năm, không tự suy rằng số lượng thực tế biến đổi liên tục giữa hai lần cập nhật. Đặt \\(k=r\\) nói chung không cho cùng kết quả.",
+    "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
+    "skill_ids": [
+      "G11-E01-EXPONENTIAL_MODEL"
+    ],
+    "problem_type_id": null,
+    "difficulty": "APPLY",
+    "hints": [
+      "Viết lũy thừa cơ số \\(1+r\\) dưới dạng hàm mũ cơ số e."
+    ],
+    "rubric": null,
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "source": {
+      "blob": "b848436621c17c89919e3d3f93519d12612fe039",
+      "heading_id": "THPT-G11-SUPP-E01-P01",
+      "public_projection": {
+        "path": "docs/assets/data/thpt-g11-supplement-p99-p109-public-r00.json",
+        "blob": "c3e849345b5880ef021bb851aaa50fedc818e91a",
+        "commit": "a8f2d63e52335c1c686a567334b4f26d43bac0d3"
+      }
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "exercise_type": "INTERACTIVE",
+    "options": [
+      {
+        "id": "A",
+        "text": "Không luôn bằng nhau; \\(k=\\ln(1+r)\\)."
+      },
+      {
+        "id": "B",
+        "text": "Luôn bằng nhau; \\(k=r\\)."
+      },
+      {
+        "id": "C",
+        "text": "Không luôn bằng nhau; \\(k=1+r\\)."
+      },
+      {
+        "id": "D",
+        "text": "Không luôn bằng nhau; \\(k=\\ln r\\)."
+      }
+    ]
+  },
+  {
+    "item_id": "THPT-G11-SUPP-E01-C02",
+    "content_version": "G11-SUPP-XG6-20261127-E01-C02",
+    "stem": "Sau mấy chu kì bán rã, vật còn một phần tám khối lượng ban đầu?",
+    "answer_key": "3 chu kì.",
+    "worked_solution": "Sau n chu kì, tỉ lệ còn lại là \\((\\frac12)^n\\). Vì \\((\\frac12)^3=\\frac{1}{8}\\), cần 3 chu kì.",
+    "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
+    "skill_ids": [
+      "G11-E01-HALF_LIFE"
+    ],
+    "problem_type_id": null,
+    "difficulty": "UNDERSTAND",
+    "hints": [
+      "Mỗi chu kì nhân khối lượng còn lại với một phần hai."
+    ],
+    "rubric": null,
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "D"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "source": {
+      "blob": "b848436621c17c89919e3d3f93519d12612fe039",
+      "heading_id": "THPT-G11-SUPP-E01-C02",
+      "public_projection": {
+        "path": "docs/assets/data/thpt-g11-supplement-p99-p109-public-r00.json",
+        "blob": "c3e849345b5880ef021bb851aaa50fedc818e91a",
+        "commit": "a8f2d63e52335c1c686a567334b4f26d43bac0d3"
+      }
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "exercise_type": "INTERACTIVE",
+    "options": [
+      {
+        "id": "A",
+        "text": "2 chu kì."
+      },
+      {
+        "id": "B",
+        "text": "4 chu kì."
+      },
+      {
+        "id": "C",
+        "text": "8 chu kì."
+      },
+      {
+        "id": "D",
+        "text": "3 chu kì."
+      }
+    ]
+  },
+  {
+    "item_id": "THPT-G11-SUPP-E01-P02",
+    "content_version": "G11-SUPP-XG6-20261127-E01-P02",
+    "stem": "Chu kì bán rã là 10 năm. Sau 15 năm, khối lượng còn lại bằng bao nhiêu phần khối lượng ban đầu?",
+    "answer_key": "\\(\\frac{1}{2\\sqrt2}\\approx0{,}3536\\)",
+    "worked_solution": "Tỉ lệ còn lại theo mô hình là \\(2^{-\\frac tT}\\). Với \\(t=15,\\ T=10\\), được \\(2^{-\\frac32}=\\frac1{2\\sqrt2}\\approx0{,}3536\\) (khoảng 35,36%). Thời gian không nhất thiết là số nguyên chu kì.",
+    "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
+    "skill_ids": [
+      "G11-E01-HALF_LIFE"
+    ],
+    "problem_type_id": null,
+    "difficulty": "APPLY",
+    "hints": [
+      "Thời gian 15 năm tương ứng bao nhiêu chu kì?"
+    ],
+    "rubric": null,
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "source": {
+      "blob": "b848436621c17c89919e3d3f93519d12612fe039",
+      "heading_id": "THPT-G11-SUPP-E01-P02",
+      "public_projection": {
+        "path": "docs/assets/data/thpt-g11-supplement-p99-p109-public-r00.json",
+        "blob": "c3e849345b5880ef021bb851aaa50fedc818e91a",
+        "commit": "a8f2d63e52335c1c686a567334b4f26d43bac0d3"
+      }
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "exercise_type": "INTERACTIVE",
+    "options": [
+      {
+        "id": "A",
+        "text": "\\(\\frac14\\)"
+      },
+      {
+        "id": "B",
+        "text": "\\(\\frac12\\)"
+      },
+      {
+        "id": "C",
+        "text": "\\(\\frac{1}{2\\sqrt2}\\approx0{,}3536\\)"
+      },
+      {
+        "id": "D",
+        "text": "\\(\\frac{1}{\\sqrt2}\\)"
+      }
+    ]
+  },
+  {
+    "item_id": "THPT-G11-SUPP-E01-C03",
+    "content_version": "G11-SUPP-XG6-20261127-E01-C03",
+    "stem": "Nồng độ ion hiđrô \\([\\mathrm H^+]=10^{-6}\\) mol/L. Theo mô hình \\(\\mathrm{pH}=-\\log_{10}[\\mathrm H^+]\\), pH bằng bao nhiêu?",
+    "answer_key": "6.",
+    "worked_solution": "\\(\\mathrm{pH}=-\\log_{10}(10^{-6})=-(-6)=6\\). Nồng độ dương nên logarit xác định.",
+    "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
+    "skill_ids": [
+      "G11-E01-PH_SCALE"
+    ],
+    "problem_type_id": null,
+    "difficulty": "RECOGNIZE",
+    "hints": [
+      "Logarit cơ số 10 của một lũy thừa cơ số 10 bằng số mũ."
+    ],
+    "rubric": null,
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "source": {
+      "blob": "b848436621c17c89919e3d3f93519d12612fe039",
+      "heading_id": "THPT-G11-SUPP-E01-C03",
+      "public_projection": {
+        "path": "docs/assets/data/thpt-g11-supplement-p99-p109-public-r00.json",
+        "blob": "c3e849345b5880ef021bb851aaa50fedc818e91a",
+        "commit": "a8f2d63e52335c1c686a567334b4f26d43bac0d3"
+      }
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "exercise_type": "INTERACTIVE",
+    "options": [
+      {
+        "id": "A",
+        "text": "−6."
+      },
+      {
+        "id": "B",
+        "text": "6."
+      },
+      {
+        "id": "C",
+        "text": "0,6."
+      },
+      {
+        "id": "D",
+        "text": "60."
+      }
+    ]
+  },
+  {
+    "item_id": "THPT-G11-SUPP-E01-P03",
+    "content_version": "G11-SUPP-XG6-20261127-E01-P03",
+    "stem": "Theo mô hình \\(\\mathrm{pH}=-\\log_{10}[\\mathrm H^+]\\) (nồng độ tính bằng mol/L), pH tăng từ 4 lên 6. Nồng độ ion hiđrô thay đổi thế nào?",
+    "answer_key": "Giảm 100 lần.",
+    "worked_solution": "Nồng độ cũ là \\(10^{-4}\\) mol/L, nồng độ mới là \\(10^{-6}\\) mol/L. Tỉ số cũ/mới bằng \\(10^2=100\\). pH tăng thì nồng độ giảm.",
+    "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
+    "skill_ids": [
+      "G11-E01-PH_SCALE"
+    ],
+    "problem_type_id": null,
+    "difficulty": "APPLY",
+    "hints": [
+      "Tính nồng độ tương ứng với mỗi giá trị pH rồi lấy tỉ số."
+    ],
+    "rubric": null,
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "source": {
+      "blob": "b848436621c17c89919e3d3f93519d12612fe039",
+      "heading_id": "THPT-G11-SUPP-E01-P03",
+      "public_projection": {
+        "path": "docs/assets/data/thpt-g11-supplement-p99-p109-public-r00.json",
+        "blob": "c3e849345b5880ef021bb851aaa50fedc818e91a",
+        "commit": "a8f2d63e52335c1c686a567334b4f26d43bac0d3"
+      }
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "exercise_type": "INTERACTIVE",
+    "options": [
+      {
+        "id": "A",
+        "text": "Giảm 100 lần."
+      },
+      {
+        "id": "B",
+        "text": "Tăng 100 lần."
+      },
+      {
+        "id": "C",
+        "text": "Giảm 2 lần."
+      },
+      {
+        "id": "D",
+        "text": "Giảm 10 lần."
+      }
+    ]
+  },
+  {
+    "item_id": "THPT-G11-SUPP-E01-C04",
+    "content_version": "G11-SUPP-XG6-20261127-E01-C04",
+    "stem": "Theo mô hình \\(M=\\log_{10}(\\frac IS)\\), biết \\(\\frac IS=10^5\\). Tìm M.",
+    "answer_key": "5.",
+    "worked_solution": "\\(M=\\log_{10}(10^5)=5\\).",
+    "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
+    "skill_ids": [
+      "G11-E01-RICHTER_SCALE"
+    ],
+    "problem_type_id": null,
+    "difficulty": "RECOGNIZE",
+    "hints": [
+      "Xác định số mũ của 10 trong tỉ số."
+    ],
+    "rubric": null,
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "D"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "source": {
+      "blob": "b848436621c17c89919e3d3f93519d12612fe039",
+      "heading_id": "THPT-G11-SUPP-E01-C04",
+      "public_projection": {
+        "path": "docs/assets/data/thpt-g11-supplement-p99-p109-public-r00.json",
+        "blob": "c3e849345b5880ef021bb851aaa50fedc818e91a",
+        "commit": "a8f2d63e52335c1c686a567334b4f26d43bac0d3"
+      }
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "exercise_type": "INTERACTIVE",
+    "options": [
+      {
+        "id": "A",
+        "text": "50."
+      },
+      {
+        "id": "B",
+        "text": "−5."
+      },
+      {
+        "id": "C",
+        "text": "100 000."
+      },
+      {
+        "id": "D",
+        "text": "5."
+      }
+    ]
+  },
+  {
+    "item_id": "THPT-G11-SUPP-E01-P04",
+    "content_version": "G11-SUPP-XG6-20261127-E01-P04",
+    "stem": "Theo mô hình \\(M=\\log_{10}(\\frac IS)\\), hai biên độ dương \\(I_1,I_2\\) được so với cùng chuẩn \\(S>0\\). Biết \\(\\frac{I_2}{I_1}=10^{0{,}7}\\). Tính \\(M_2-M_1\\).",
+    "answer_key": "0,7.",
+    "worked_solution": "\\(M_2-M_1=\\log_{10}(\\frac{I_2}S)-\\log_{10}(\\frac{I_1}S)=\\log_{10}(\\frac{I_2}{I_1})=0{,}7\\). Đây là chênh lệch theo mô hình biên độ, không suy trực tiếp tỉ số năng lượng.",
+    "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
+    "skill_ids": [
+      "G11-E01-RICHTER_SCALE"
+    ],
+    "problem_type_id": null,
+    "difficulty": "APPLY",
+    "hints": [
+      "Hiệu hai logarit cùng cơ số là logarit của tỉ số."
+    ],
+    "rubric": null,
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "source": {
+      "blob": "b848436621c17c89919e3d3f93519d12612fe039",
+      "heading_id": "THPT-G11-SUPP-E01-P04",
+      "public_projection": {
+        "path": "docs/assets/data/thpt-g11-supplement-p99-p109-public-r00.json",
+        "blob": "c3e849345b5880ef021bb851aaa50fedc818e91a",
+        "commit": "a8f2d63e52335c1c686a567334b4f26d43bac0d3"
+      }
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "exercise_type": "INTERACTIVE",
+    "options": [
+      {
+        "id": "A",
+        "text": "7."
+      },
+      {
+        "id": "B",
+        "text": "−0,7."
+      },
+      {
+        "id": "C",
+        "text": "0,7."
+      },
+      {
+        "id": "D",
+        "text": "0,07."
+      }
+    ]
+  },
+  {
+    "item_id": "THPT-G11-SUPP-E01-C05",
+    "content_version": "G11-SUPP-XG6-20261127-E01-C05",
+    "stem": "Theo mô hình \\(L=10\\log_{10}(\\frac I{I_0})\\), biết \\(\\frac I{I_0}=100\\). Mức âm L bằng bao nhiêu?",
+    "answer_key": "20 dB.",
+    "worked_solution": "\\(L=10\\log_{10}100=10\\cdot2=20\\) dB.",
+    "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
+    "skill_ids": [
+      "G11-E01-DECIBEL_SCALE"
+    ],
+    "problem_type_id": null,
+    "difficulty": "RECOGNIZE",
+    "hints": [
+      "Viết 100 thành lũy thừa của 10 và chú ý hệ số ngoài logarit."
+    ],
+    "rubric": null,
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "source": {
+      "blob": "b848436621c17c89919e3d3f93519d12612fe039",
+      "heading_id": "THPT-G11-SUPP-E01-C05",
+      "public_projection": {
+        "path": "docs/assets/data/thpt-g11-supplement-p99-p109-public-r00.json",
+        "blob": "c3e849345b5880ef021bb851aaa50fedc818e91a",
+        "commit": "a8f2d63e52335c1c686a567334b4f26d43bac0d3"
+      }
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "exercise_type": "INTERACTIVE",
+    "options": [
+      {
+        "id": "A",
+        "text": "2 dB."
+      },
+      {
+        "id": "B",
+        "text": "20 dB."
+      },
+      {
+        "id": "C",
+        "text": "100 dB."
+      },
+      {
+        "id": "D",
+        "text": "10 dB."
+      }
+    ]
+  },
+  {
+    "item_id": "THPT-G11-SUPP-E01-P05",
+    "content_version": "G11-SUPP-XG6-20261127-E01-P05",
+    "stem": "Theo mô hình \\(L=10\\log_{10}(\\frac I{I_0})\\) với cùng cường độ chuẩn \\(I_0>0\\), mức âm tăng 30 dB. Tỉ số cường độ mới/cũ bằng bao nhiêu?",
+    "answer_key": "1000.",
+    "worked_solution": "\\(L_2-L_1=10\\log_{10}(\\frac{I_2}{I_1})=30\\). Suy ra \\(\\log_{10}(\\frac{I_2}{I_1})=3\\) và \\(\\frac{I_2}{I_1}=10^3=1000\\).",
+    "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
+    "skill_ids": [
+      "G11-E01-DECIBEL_SCALE"
+    ],
+    "problem_type_id": null,
+    "difficulty": "APPLY",
+    "hints": [
+      "Lấy hiệu hai mức âm rồi cô lập logarit của tỉ số."
+    ],
+    "rubric": null,
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "source": {
+      "blob": "b848436621c17c89919e3d3f93519d12612fe039",
+      "heading_id": "THPT-G11-SUPP-E01-P05",
+      "public_projection": {
+        "path": "docs/assets/data/thpt-g11-supplement-p99-p109-public-r00.json",
+        "blob": "c3e849345b5880ef021bb851aaa50fedc818e91a",
+        "commit": "a8f2d63e52335c1c686a567334b4f26d43bac0d3"
+      }
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "exercise_type": "INTERACTIVE",
+    "options": [
+      {
+        "id": "A",
+        "text": "1000."
+      },
+      {
+        "id": "B",
+        "text": "30."
+      },
+      {
+        "id": "C",
+        "text": "3."
+      },
+      {
+        "id": "D",
+        "text": "100."
+      }
+    ]
+  },
+  {
+    "item_id": "THPT-G11-SUPP-E01-P06",
+    "content_version": "G11-SUPP-XG6-20261127-E01-P06",
+    "stem": "Một mô hình ngoại suy quần thể tăng 2% mỗi năm suốt 100 năm. Cặp giả định nào cần kiểm tra để đánh giá tính phù hợp của mô hình?",
+    "answer_key": "Tỉ lệ tăng ổn định; nguồn lực và môi trường cho phép xu hướng tăng tiếp tục.",
+    "worked_solution": "Công thức lặp nhân giả định tỉ lệ tăng ổn định. Trong 100 năm, nguồn lực, môi trường, di cư hoặc dịch bệnh có thể làm thay đổi tỉ lệ đó. Vì vậy phép tính đúng chưa đủ để bảo đảm dự báo phù hợp.",
+    "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
+    "skill_ids": [
+      "G11-E01-MODEL_ASSUMPTIONS"
+    ],
+    "problem_type_id": null,
+    "difficulty": "SYNTHESIS",
+    "hints": [
+      "Mô hình tăng theo tỉ lệ không đổi có thể sai khi điều kiện thực tế thay đổi như thế nào?"
+    ],
+    "rubric": null,
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "D"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "source": {
+      "blob": "b848436621c17c89919e3d3f93519d12612fe039",
+      "heading_id": "THPT-G11-SUPP-E01-P06",
+      "public_projection": {
+        "path": "docs/assets/data/thpt-g11-supplement-p99-p109-public-r00.json",
+        "blob": "c3e849345b5880ef021bb851aaa50fedc818e91a",
+        "commit": "a8f2d63e52335c1c686a567334b4f26d43bac0d3"
+      }
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "exercise_type": "INTERACTIVE",
+    "options": [
+      {
+        "id": "A",
+        "text": "Số lượng tăng thêm hằng năm luôn bằng nhau; tỉ lệ tăng không cần kiểm."
+      },
+      {
+        "id": "B",
+        "text": "Chỉ cần số lượng ban đầu dương và thời gian đủ dài."
+      },
+      {
+        "id": "C",
+        "text": "Chỉ cần phép tính đúng; nguồn lực và môi trường không ảnh hưởng."
+      },
+      {
+        "id": "D",
+        "text": "Tỉ lệ tăng ổn định; nguồn lực và môi trường cho phép xu hướng tăng tiếp tục."
+      }
+    ]
+  },
+  {
+    "item_id": "THPT-G11-SUPP-E02-C01",
+    "content_version": "G11-SUPP-XG6-20261127-E02-C01",
+    "stem": "Lăng trụ tam giác có bao nhiêu mặt đáy và bao nhiêu mặt bên?",
+    "answer_key": "2 mặt đáy tam giác và 3 mặt bên.",
+    "worked_solution": "Hai đáy là hai tam giác bằng nhau nằm trên hai mặt phẳng song song. Mỗi cạnh đáy ứng với một mặt bên hình bình hành, nên có 3 mặt bên.",
+    "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
+    "skill_ids": [
+      "G11-E02-NET_CONSTRUCTION"
+    ],
+    "problem_type_id": null,
+    "difficulty": "RECOGNIZE",
+    "hints": [
+      "Đếm hai tam giác song song và số cạnh của mỗi tam giác."
+    ],
+    "rubric": null,
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "source": {
+      "blob": "b848436621c17c89919e3d3f93519d12612fe039",
+      "heading_id": "THPT-G11-SUPP-E02-C01",
+      "public_projection": {
+        "path": "docs/assets/data/thpt-g11-supplement-p99-p109-public-r00.json",
+        "blob": "c3e849345b5880ef021bb851aaa50fedc818e91a",
+        "commit": "a8f2d63e52335c1c686a567334b4f26d43bac0d3"
+      }
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "exercise_type": "INTERACTIVE",
+    "options": [
+      {
+        "id": "A",
+        "text": "1 mặt đáy và 3 mặt bên."
+      },
+      {
+        "id": "B",
+        "text": "2 mặt đáy và 4 mặt bên."
+      },
+      {
+        "id": "C",
+        "text": "2 mặt đáy tam giác và 3 mặt bên."
+      },
+      {
+        "id": "D",
+        "text": "3 mặt đáy và 2 mặt bên."
+      }
+    ]
+  },
+  {
+    "item_id": "THPT-G11-SUPP-E02-P01",
+    "content_version": "G11-SUPP-XG6-20261127-E02-P01",
+    "stem": "Trước khi cắt và dán bìa làm một chiếc thùng không nắp, cách kiểm tra nào đầy đủ nhất?",
+    "answer_key": "Bỏ mặt nắp, đối chiếu chiều dài và vị trí các cạnh ghép, kiểm tra các mặt gấp không chồng lên nhau.",
+    "worked_solution": "Bản khai triển phải có đủ các mặt của thùng, trừ mặt nắp. Kiểm tra từng cặp cạnh sẽ ghép: chiều dài phải bằng nhau và vị trí phải phù hợp. Thử hình dung hoặc gấp thử để các mặt tạo đúng hình dạng thùng, không chồng lên nhau ngoài phần mép dán dự kiến. Tổng diện tích đúng chưa bảo đảm gấp được.",
+    "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
+    "skill_ids": [
+      "G11-E02-NET_CONSTRUCTION"
+    ],
+    "problem_type_id": null,
+    "difficulty": "APPLY",
+    "hints": [
+      "Hình khai triển phải gấp được thành đúng chiếc thùng, không chỉ đủ diện tích."
+    ],
+    "rubric": null,
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "source": {
+      "blob": "b848436621c17c89919e3d3f93519d12612fe039",
+      "heading_id": "THPT-G11-SUPP-E02-P01",
+      "public_projection": {
+        "path": "docs/assets/data/thpt-g11-supplement-p99-p109-public-r00.json",
+        "blob": "c3e849345b5880ef021bb851aaa50fedc818e91a",
+        "commit": "a8f2d63e52335c1c686a567334b4f26d43bac0d3"
+      }
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "exercise_type": "INTERACTIVE",
+    "options": [
+      {
+        "id": "A",
+        "text": "Chỉ cần bỏ mặt nắp; các cạnh ghép có thể có chiều dài tùy ý."
+      },
+      {
+        "id": "B",
+        "text": "Bỏ mặt nắp, đối chiếu chiều dài và vị trí các cạnh ghép, kiểm tra các mặt gấp không chồng lên nhau."
+      },
+      {
+        "id": "C",
+        "text": "Chỉ cần tổng diện tích các mặt đúng, không cần kiểm cách gấp."
+      },
+      {
+        "id": "D",
+        "text": "Giữ cả mặt nắp rồi kiểm chiều dài cạnh ghép."
+      }
+    ]
+  },
+  {
+    "item_id": "THPT-G11-SUPP-E02-C02",
+    "content_version": "G11-SUPP-XG6-20261127-E02-C02",
+    "stem": "Cọc cao 2 m vuông góc nền ngang, bóng dài 2 m. Giả sử tia sáng thẳng, góc giữa tia sáng và nền bằng bao nhiêu?",
+    "answer_key": "\\(45^\\circ\\)",
+    "worked_solution": "Cọc và bóng là hai cạnh góc vuông. Với góc \\(\\theta\\) giữa tia sáng và nền, \\(\\tan\\theta=\\frac{2}{2}=1\\), suy ra \\(\\theta=45^\\circ\\).",
+    "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
+    "skill_ids": [
+      "G11-E02-LINE_PLANE_MEASURE"
+    ],
+    "problem_type_id": null,
+    "difficulty": "UNDERSTAND",
+    "hints": [
+      "Dùng tỉ số giữa chiều cao cọc và chiều dài bóng."
+    ],
+    "rubric": null,
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "source": {
+      "blob": "b848436621c17c89919e3d3f93519d12612fe039",
+      "heading_id": "THPT-G11-SUPP-E02-C02",
+      "public_projection": {
+        "path": "docs/assets/data/thpt-g11-supplement-p99-p109-public-r00.json",
+        "blob": "c3e849345b5880ef021bb851aaa50fedc818e91a",
+        "commit": "a8f2d63e52335c1c686a567334b4f26d43bac0d3"
+      }
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "exercise_type": "INTERACTIVE",
+    "options": [
+      {
+        "id": "A",
+        "text": "\\(45^\\circ\\)"
+      },
+      {
+        "id": "B",
+        "text": "\\(30^\\circ\\)"
+      },
+      {
+        "id": "C",
+        "text": "\\(60^\\circ\\)"
+      },
+      {
+        "id": "D",
+        "text": "\\(90^\\circ\\)"
+      }
+    ]
+  },
+  {
+    "item_id": "THPT-G11-SUPP-E02-P02",
+    "content_version": "G11-SUPP-XG6-20261127-E02-P02",
+    "stem": "Cọc cao 1 m vuông góc nền ngang, bóng dài 3 m. Với \\(\\theta\\) là góc giữa tia sáng và nền, một học sinh viết \\(\\sin\\theta=\\frac{1}{3}\\). Cách sửa nào đúng?",
+    "answer_key": "\\(\\tan\\theta=\\frac13,\\quad\\sin\\theta=\\frac1{\\sqrt{10}}\\)",
+    "worked_solution": "Cạnh đối dài 1 m, cạnh kề dài 3 m, cạnh huyền dài \\(\\sqrt{1^2+3^2}=\\sqrt{10}\\) m. Vì thế \\(\\tan\\theta=\\frac13\\) và \\(\\sin\\theta=\\frac1{\\sqrt{10}}\\). Bạn đã dùng cạnh kề thay cho cạnh huyền.",
+    "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
+    "skill_ids": [
+      "G11-E02-LINE_PLANE_MEASURE"
+    ],
+    "problem_type_id": null,
+    "difficulty": "APPLY",
+    "hints": [
+      "Phân biệt cạnh kề với cạnh huyền trong tam giác vuông."
+    ],
+    "rubric": null,
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "D"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "source": {
+      "blob": "b848436621c17c89919e3d3f93519d12612fe039",
+      "heading_id": "THPT-G11-SUPP-E02-P02",
+      "public_projection": {
+        "path": "docs/assets/data/thpt-g11-supplement-p99-p109-public-r00.json",
+        "blob": "c3e849345b5880ef021bb851aaa50fedc818e91a",
+        "commit": "a8f2d63e52335c1c686a567334b4f26d43bac0d3"
+      }
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "exercise_type": "INTERACTIVE",
+    "options": [
+      {
+        "id": "A",
+        "text": "\\(\\sin\\theta=\\frac13,\\quad\\tan\\theta=\\frac1{\\sqrt{10}}\\)"
+      },
+      {
+        "id": "B",
+        "text": "\\(\\tan\\theta=3,\\quad\\sin\\theta=\\frac3{\\sqrt{10}}\\)"
+      },
+      {
+        "id": "C",
+        "text": "\\(\\sin\\theta=\\tan\\theta=\\frac13\\)"
+      },
+      {
+        "id": "D",
+        "text": "\\(\\tan\\theta=\\frac13,\\quad\\sin\\theta=\\frac1{\\sqrt{10}}\\)"
+      }
+    ]
+  },
+  {
+    "item_id": "THPT-G11-SUPP-E02-C03",
+    "content_version": "G11-SUPP-XG6-20261127-E02-C03",
+    "stem": "Hai tia xác định góc phẳng của nhị diện phải thỏa điều kiện nào đối với cạnh nhị diện d?",
+    "answer_key": "Cùng gốc trên d, thuộc hai nửa mặt phẳng của nhị diện và cùng vuông góc d.",
+    "worked_solution": "Chọn H thuộc d. Dựng trong mỗi nửa mặt phẳng một tia gốc H vuông góc d. Góc giữa hai tia này là góc phẳng nhị diện.",
+    "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
+    "skill_ids": [
+      "G11-E02-DIHEDRAL_MEASURE"
+    ],
+    "problem_type_id": null,
+    "difficulty": "RECOGNIZE",
+    "hints": [
+      "Chọn một điểm trên cạnh nhị diện rồi dựng tia trong từng nửa mặt phẳng."
+    ],
+    "rubric": null,
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "source": {
+      "blob": "b848436621c17c89919e3d3f93519d12612fe039",
+      "heading_id": "THPT-G11-SUPP-E02-C03",
+      "public_projection": {
+        "path": "docs/assets/data/thpt-g11-supplement-p99-p109-public-r00.json",
+        "blob": "c3e849345b5880ef021bb851aaa50fedc818e91a",
+        "commit": "a8f2d63e52335c1c686a567334b4f26d43bac0d3"
+      }
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "exercise_type": "INTERACTIVE",
+    "options": [
+      {
+        "id": "A",
+        "text": "Chỉ cần nằm trong hai nửa mặt phẳng, gốc tùy ý."
+      },
+      {
+        "id": "B",
+        "text": "Cùng gốc trên d, nhưng chỉ một tia cần vuông góc d."
+      },
+      {
+        "id": "C",
+        "text": "Cùng gốc trên d, thuộc hai nửa mặt phẳng của nhị diện và cùng vuông góc d."
+      },
+      {
+        "id": "D",
+        "text": "Hai tia song song d, mỗi tia thuộc một nửa mặt phẳng."
+      }
+    ]
+  },
+  {
+    "item_id": "THPT-G11-SUPP-E02-P03",
+    "content_version": "G11-SUPP-XG6-20261127-E02-P03",
+    "stem": "Có thể luôn lấy góc giữa hai đường chéo nhìn thấy trên hình phối cảnh làm góc phẳng nhị diện không?",
+    "answer_key": "Không; phải chọn hai tia đúng điều kiện xác định góc phẳng nhị diện.",
+    "worked_solution": "Không. Các đường chéo có thể không cùng vuông góc cạnh nhị diện; ngoài ra góc biểu kiến trên hình phối cảnh không nhất thiết bằng góc thật. Phải dùng định nghĩa góc phẳng nhị diện.",
+    "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
+    "skill_ids": [
+      "G11-E02-DIHEDRAL_MEASURE"
+    ],
+    "problem_type_id": null,
+    "difficulty": "UNDERSTAND",
+    "hints": [
+      "Một hình phối cảnh có bảo toàn góc thật không?"
+    ],
+    "rubric": null,
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "source": {
+      "blob": "b848436621c17c89919e3d3f93519d12612fe039",
+      "heading_id": "THPT-G11-SUPP-E02-P03",
+      "public_projection": {
+        "path": "docs/assets/data/thpt-g11-supplement-p99-p109-public-r00.json",
+        "blob": "c3e849345b5880ef021bb851aaa50fedc818e91a",
+        "commit": "a8f2d63e52335c1c686a567334b4f26d43bac0d3"
+      }
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "exercise_type": "INTERACTIVE",
+    "options": [
+      {
+        "id": "A",
+        "text": "Có, vì hình phối cảnh luôn bảo toàn góc."
+      },
+      {
+        "id": "B",
+        "text": "Không; cần hai tia cùng gốc trên cạnh nhị diện, mỗi tia thuộc một nửa mặt phẳng và vuông góc cạnh đó."
+      },
+      {
+        "id": "C",
+        "text": "Có, nếu hai đường chéo có cùng độ dài."
+      },
+      {
+        "id": "D",
+        "text": "Có, miễn hai đường chéo gặp nhau tại một điểm."
+      }
+    ]
+  },
+  {
+    "item_id": "THPT-G11-SUPP-E02-C04",
+    "content_version": "G11-SUPP-XG6-20261127-E02-C04",
+    "stem": "Hình chóp có diện tích đáy 18 cm² và chiều cao 4 cm. Tính thể tích.",
+    "answer_key": "24 cm³.",
+    "worked_solution": "\\(V=\\frac13 S_{\\text{đáy}}h=\\frac13\\cdot18\\cdot4=24\\) cm³.",
+    "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
+    "skill_ids": [
+      "G11-E02-VOLUME_MODEL"
+    ],
+    "problem_type_id": null,
+    "difficulty": "UNDERSTAND",
+    "hints": [
+      "Nhớ hệ số trong công thức thể tích hình chóp."
+    ],
+    "rubric": null,
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "source": {
+      "blob": "b848436621c17c89919e3d3f93519d12612fe039",
+      "heading_id": "THPT-G11-SUPP-E02-C04",
+      "public_projection": {
+        "path": "docs/assets/data/thpt-g11-supplement-p99-p109-public-r00.json",
+        "blob": "c3e849345b5880ef021bb851aaa50fedc818e91a",
+        "commit": "a8f2d63e52335c1c686a567334b4f26d43bac0d3"
+      }
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "exercise_type": "INTERACTIVE",
+    "options": [
+      {
+        "id": "A",
+        "text": "24 cm³."
+      },
+      {
+        "id": "B",
+        "text": "72 cm³."
+      },
+      {
+        "id": "C",
+        "text": "36 cm³."
+      },
+      {
+        "id": "D",
+        "text": "12 cm³."
+      }
+    ]
+  },
+  {
+    "item_id": "THPT-G11-SUPP-E02-P04",
+    "content_version": "G11-SUPP-XG6-20261127-E02-P04",
+    "stem": "Lăng trụ có diện tích đáy 12 cm², thể tích 60 cm³. Chiều cao bằng bao nhiêu?",
+    "answer_key": "5 cm.",
+    "worked_solution": "\\(V=S_{\\text{đáy}}h\\) nên \\(h=\\frac{60}{12}=5\\) cm. Không dùng hệ số một phần ba của hình chóp.",
+    "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
+    "skill_ids": [
+      "G11-E02-VOLUME_MODEL"
+    ],
+    "problem_type_id": null,
+    "difficulty": "UNDERSTAND",
+    "hints": [
+      "Tách chiều cao từ công thức thể tích lăng trụ."
+    ],
+    "rubric": null,
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "D"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "source": {
+      "blob": "b848436621c17c89919e3d3f93519d12612fe039",
+      "heading_id": "THPT-G11-SUPP-E02-P04",
+      "public_projection": {
+        "path": "docs/assets/data/thpt-g11-supplement-p99-p109-public-r00.json",
+        "blob": "c3e849345b5880ef021bb851aaa50fedc818e91a",
+        "commit": "a8f2d63e52335c1c686a567334b4f26d43bac0d3"
+      }
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "exercise_type": "INTERACTIVE",
+    "options": [
+      {
+        "id": "A",
+        "text": "15 cm."
+      },
+      {
+        "id": "B",
+        "text": "0,2 cm."
+      },
+      {
+        "id": "C",
+        "text": "48 cm."
+      },
+      {
+        "id": "D",
+        "text": "5 cm."
+      }
+    ]
+  },
+  {
+    "item_id": "THPT-G11-SUPP-E02-C05",
+    "content_version": "G11-SUPP-XG6-20261127-E02-C05",
+    "stem": "Vì sao nối A với A′, B với B′, C với C′ khi dựng lăng trụ \\(ABC.A'B'C'\\)?",
+    "answer_key": "Đó là các cặp đỉnh tương ứng, tạo ba cạnh bên song song và bằng nhau.",
+    "worked_solution": "Nối các đỉnh tương ứng của hai đáy tạo các cạnh bên song song và bằng nhau. Cạnh bên chỉ vuông góc đáy nếu là lăng trụ đứng.",
+    "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
+    "skill_ids": [
+      "G11-E02-GEOGEBRA_REPRESENTATION"
+    ],
+    "problem_type_id": null,
+    "difficulty": "UNDERSTAND",
+    "hints": [
+      "Hai đáy của lăng trụ tương ứng qua một phép tịnh tiến."
+    ],
+    "rubric": null,
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "source": {
+      "blob": "b848436621c17c89919e3d3f93519d12612fe039",
+      "heading_id": "THPT-G11-SUPP-E02-C05",
+      "public_projection": {
+        "path": "docs/assets/data/thpt-g11-supplement-p99-p109-public-r00.json",
+        "blob": "c3e849345b5880ef021bb851aaa50fedc818e91a",
+        "commit": "a8f2d63e52335c1c686a567334b4f26d43bac0d3"
+      }
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "exercise_type": "INTERACTIVE",
+    "options": [
+      {
+        "id": "A",
+        "text": "Để tất cả cạnh bên vuông góc đáy trong mọi lăng trụ."
+      },
+      {
+        "id": "B",
+        "text": "Để các cạnh bên đôi một cắt nhau."
+      },
+      {
+        "id": "C",
+        "text": "Đó là các cặp đỉnh tương ứng, tạo ba cạnh bên song song và bằng nhau."
+      },
+      {
+        "id": "D",
+        "text": "Để tạo ba đường chéo của đáy."
+      }
+    ]
+  },
+  {
+    "item_id": "THPT-G11-SUPP-E02-P05",
+    "content_version": "G11-SUPP-XG6-20261127-E02-P05",
+    "stem": "Khi vẽ lăng trụ trên giấy, cạnh bị che khuất thường được biểu diễn bằng nét nào?",
+    "answer_key": "Nét đứt.",
+    "worked_solution": "Dùng nét đứt cho cạnh khuất, nét liền cho cạnh thấy và ghi nhãn đỉnh rõ. Không suy ra quan hệ vuông góc chỉ từ hình phối cảnh.",
+    "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
+    "skill_ids": [
+      "G11-E02-GEOGEBRA_REPRESENTATION"
+    ],
+    "problem_type_id": null,
+    "difficulty": "RECOGNIZE",
+    "hints": [
+      "Cần phân biệt cạnh thấy và cạnh bị che khuất."
+    ],
+    "rubric": null,
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "source": {
+      "blob": "b848436621c17c89919e3d3f93519d12612fe039",
+      "heading_id": "THPT-G11-SUPP-E02-P05",
+      "public_projection": {
+        "path": "docs/assets/data/thpt-g11-supplement-p99-p109-public-r00.json",
+        "blob": "c3e849345b5880ef021bb851aaa50fedc818e91a",
+        "commit": "a8f2d63e52335c1c686a567334b4f26d43bac0d3"
+      }
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "exercise_type": "INTERACTIVE",
+    "options": [
+      {
+        "id": "A",
+        "text": "Nét liền đậm như cạnh thấy."
+      },
+      {
+        "id": "B",
+        "text": "Nét đứt."
+      },
+      {
+        "id": "C",
+        "text": "Nét cong tùy ý."
+      },
+      {
+        "id": "D",
+        "text": "Không vẽ cạnh khuất trong mọi trường hợp."
+      }
+    ]
+  },
+  {
+    "item_id": "THPT-G11-YR-TRIG-C01",
+    "content_version": "G11-YR-XG6-20261127-TRIG-C01",
+    "stem": "Công thức nào đúng cho \\(\\cos(a+b)\\)?",
+    "answer_key": "\\(\\cos a\\cos b-\\sin a\\sin b\\)",
+    "worked_solution": "Công thức cộng là \\(\\cos(a+b)=\\cos a\\cos b-\\sin a\\sin b\\). Dấu cộng giữa hai tích xuất hiện trong công thức cos của hiệu.",
+    "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
+    "skill_ids": [
+      "G11-YR-TRIG_IDENTITY"
+    ],
+    "problem_type_id": null,
+    "difficulty": "RECOGNIZE",
+    "hints": [
+      "Phân biệt công thức cos của tổng với cos của hiệu."
+    ],
+    "rubric": null,
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "source": {
+      "blob": "b848436621c17c89919e3d3f93519d12612fe039",
+      "heading_id": "THPT-G11-YR-TRIG-C01",
+      "public_projection": {
+        "path": "docs/assets/data/thpt-g11-supplement-p99-p109-public-r00.json",
+        "blob": "c3e849345b5880ef021bb851aaa50fedc818e91a",
+        "commit": "a8f2d63e52335c1c686a567334b4f26d43bac0d3"
+      }
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "exercise_type": "INTERACTIVE",
+    "options": [
+      {
+        "id": "A",
+        "text": "\\(\\cos a\\cos b-\\sin a\\sin b\\)"
+      },
+      {
+        "id": "B",
+        "text": "\\(\\cos a\\cos b+\\sin a\\sin b\\)"
+      },
+      {
+        "id": "C",
+        "text": "\\(\\sin a\\cos b+\\cos a\\sin b\\)"
+      },
+      {
+        "id": "D",
+        "text": "\\(\\cos a+\\cos b\\)"
+      }
+    ]
+  },
+  {
+    "item_id": "THPT-G11-YR-TRIG-P01",
+    "content_version": "G11-YR-XG6-20261127-TRIG-P01",
+    "stem": "Chu kì cơ bản của hàm số \\(y=\\sin(3x)\\) bằng bao nhiêu?",
+    "answer_key": "\\(\\frac{2\\pi}{3}\\)",
+    "worked_solution": "Để \\(T>0\\) là chu kì của hàm, phải có \\(\\sin(3x+3T)=\\sin(3x)\\) với mọi x thực. Hàm sin có chu kì dương nhỏ nhất \\(2\\pi\\), nên độ dịch \\(3T\\) nhỏ nhất là \\(2\\pi\\). Suy ra \\(T=\\frac{2\\pi}{3}\\).",
+    "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
+    "skill_ids": [
+      "G11-YR-TRIG_IDENTITY"
+    ],
+    "problem_type_id": null,
+    "difficulty": "UNDERSTAND",
+    "hints": [
+      "Đối số \\(3x\\) phải tăng bao nhiêu để sin lặp lại?"
+    ],
+    "rubric": null,
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "D"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "source": {
+      "blob": "b848436621c17c89919e3d3f93519d12612fe039",
+      "heading_id": "THPT-G11-YR-TRIG-P01",
+      "public_projection": {
+        "path": "docs/assets/data/thpt-g11-supplement-p99-p109-public-r00.json",
+        "blob": "c3e849345b5880ef021bb851aaa50fedc818e91a",
+        "commit": "a8f2d63e52335c1c686a567334b4f26d43bac0d3"
+      }
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "exercise_type": "INTERACTIVE",
+    "options": [
+      {
+        "id": "A",
+        "text": "\\(2\\pi\\)"
+      },
+      {
+        "id": "B",
+        "text": "\\(6\\pi\\)"
+      },
+      {
+        "id": "C",
+        "text": "\\(\\frac{\\pi}{3}\\)"
+      },
+      {
+        "id": "D",
+        "text": "\\(\\frac{2\\pi}{3}\\)"
+      }
+    ]
+  },
+  {
+    "item_id": "THPT-G11-YR-TRIG-P02",
+    "content_version": "G11-YR-XG6-20261127-TRIG-P02",
+    "stem": "Giải \\(\\sin x=0\\) với \\(x\\in[0;2\\pi]\\).",
+    "answer_key": "\\(x\\in\\{0;\\pi;2\\pi\\}\\)",
+    "worked_solution": "\\(\\sin x=0\\iff x=k\\pi,\\ k\\in\\mathbb Z\\). Trong đoạn đã cho, k nhận 0, 1, 2. Vậy \\(x\\in\\{0;\\pi;2\\pi\\}\\).",
+    "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
+    "skill_ids": [
+      "G11-YR-TRIG_IDENTITY"
+    ],
+    "problem_type_id": null,
+    "difficulty": "UNDERSTAND",
+    "hints": [
+      "Nhớ nghiệm tổng quát và kiểm cả hai đầu mút."
+    ],
+    "rubric": null,
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "source": {
+      "blob": "b848436621c17c89919e3d3f93519d12612fe039",
+      "heading_id": "THPT-G11-YR-TRIG-P02",
+      "public_projection": {
+        "path": "docs/assets/data/thpt-g11-supplement-p99-p109-public-r00.json",
+        "blob": "c3e849345b5880ef021bb851aaa50fedc818e91a",
+        "commit": "a8f2d63e52335c1c686a567334b4f26d43bac0d3"
+      }
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "exercise_type": "INTERACTIVE",
+    "options": [
+      {
+        "id": "A",
+        "text": "\\(x\\in\\{0;\\pi\\}\\)"
+      },
+      {
+        "id": "B",
+        "text": "\\(x\\in\\{\\pi;2\\pi\\}\\)"
+      },
+      {
+        "id": "C",
+        "text": "\\(x\\in\\{0;\\pi;2\\pi\\}\\)"
+      },
+      {
+        "id": "D",
+        "text": "\\(x\\in\\{\\frac\\pi2;\\frac{3\\pi}2\\}\\)"
+      }
+    ]
+  },
+  {
+    "item_id": "THPT-G11-YR-SEQ-C01",
+    "content_version": "G11-YR-XG6-20261127-SEQ-C01",
+    "stem": "Một cấp số cộng có \\(u_1=5,\\ d=2\\). Tìm \\(u_6\\).",
+    "answer_key": "15.",
+    "worked_solution": "\\(u_6=u_1+5d=5+5\\cdot2=15\\).",
+    "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
+    "skill_ids": [
+      "G11-YR-SEQUENCE_MODEL"
+    ],
+    "problem_type_id": null,
+    "difficulty": "RECOGNIZE",
+    "hints": [
+      "Từ số hạng thứ nhất đến thứ sáu có bao nhiêu lần cộng công sai?"
+    ],
+    "rubric": null,
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "source": {
+      "blob": "b848436621c17c89919e3d3f93519d12612fe039",
+      "heading_id": "THPT-G11-YR-SEQ-C01",
+      "public_projection": {
+        "path": "docs/assets/data/thpt-g11-supplement-p99-p109-public-r00.json",
+        "blob": "c3e849345b5880ef021bb851aaa50fedc818e91a",
+        "commit": "a8f2d63e52335c1c686a567334b4f26d43bac0d3"
+      }
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "exercise_type": "INTERACTIVE",
+    "options": [
+      {
+        "id": "A",
+        "text": "17."
+      },
+      {
+        "id": "B",
+        "text": "15."
+      },
+      {
+        "id": "C",
+        "text": "12."
+      },
+      {
+        "id": "D",
+        "text": "25."
+      }
+    ]
+  },
+  {
+    "item_id": "THPT-G11-YR-SEQ-P01",
+    "content_version": "G11-YR-XG6-20261127-SEQ-P01",
+    "stem": "Một cấp số nhân có \\(v_1=3,\\ q=2\\). Tổng bốn số hạng đầu bằng bao nhiêu?",
+    "answer_key": "45.",
+    "worked_solution": "Bốn số hạng là 3, 6, 12, 24. Tổng \\(S_4=3+6+12+24=45\\).",
+    "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
+    "skill_ids": [
+      "G11-YR-SEQUENCE_MODEL"
+    ],
+    "problem_type_id": null,
+    "difficulty": "UNDERSTAND",
+    "hints": [
+      "Liệt kê đúng bốn số hạng đầu hoặc dùng công thức tổng."
+    ],
+    "rubric": null,
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "source": {
+      "blob": "b848436621c17c89919e3d3f93519d12612fe039",
+      "heading_id": "THPT-G11-YR-SEQ-P01",
+      "public_projection": {
+        "path": "docs/assets/data/thpt-g11-supplement-p99-p109-public-r00.json",
+        "blob": "c3e849345b5880ef021bb851aaa50fedc818e91a",
+        "commit": "a8f2d63e52335c1c686a567334b4f26d43bac0d3"
+      }
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "exercise_type": "INTERACTIVE",
+    "options": [
+      {
+        "id": "A",
+        "text": "45."
+      },
+      {
+        "id": "B",
+        "text": "24."
+      },
+      {
+        "id": "C",
+        "text": "48."
+      },
+      {
+        "id": "D",
+        "text": "93."
+      }
+    ]
+  },
+  {
+    "item_id": "THPT-G11-YR-SEQ-P02",
+    "content_version": "G11-YR-XG6-20261127-SEQ-P02",
+    "stem": "Tiền công năm đầu là 50 triệu đồng; mỗi năm sau tăng thêm đúng 5 triệu đồng so với năm trước. Tính tổng tiền công trong ba năm.",
+    "answer_key": "165 triệu đồng.",
+    "worked_solution": "Tiền công tạo cấp số cộng với số hạng đầu 50 và công sai 5 (triệu đồng). Ba năm lần lượt nhận 50, 55, 60 triệu đồng, tổng là 165 triệu đồng.",
+    "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
+    "skill_ids": [
+      "G11-YR-SEQUENCE_MODEL"
+    ],
+    "problem_type_id": null,
+    "difficulty": "APPLY",
+    "hints": [
+      "Viết tiền công của từng năm, sau đó cộng lại."
+    ],
+    "rubric": null,
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "D"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "source": {
+      "blob": "b848436621c17c89919e3d3f93519d12612fe039",
+      "heading_id": "THPT-G11-YR-SEQ-P02",
+      "public_projection": {
+        "path": "docs/assets/data/thpt-g11-supplement-p99-p109-public-r00.json",
+        "blob": "c3e849345b5880ef021bb851aaa50fedc818e91a",
+        "commit": "a8f2d63e52335c1c686a567334b4f26d43bac0d3"
+      }
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "exercise_type": "INTERACTIVE",
+    "options": [
+      {
+        "id": "A",
+        "text": "150 triệu đồng."
+      },
+      {
+        "id": "B",
+        "text": "180 triệu đồng."
+      },
+      {
+        "id": "C",
+        "text": "60 triệu đồng."
+      },
+      {
+        "id": "D",
+        "text": "165 triệu đồng."
+      }
+    ]
+  },
+  {
+    "item_id": "THPT-G11-YR-LIMIT-C01",
+    "content_version": "G11-YR-XG6-20261127-LIMIT-C01",
+    "stem": "Tính \\(\\lim_{x\\to2}\\frac{x^2-4}{x-2}\\).",
+    "answer_key": "4.",
+    "worked_solution": "Với \\(x\\ne2\\), \\(\\frac{x^2-4}{x-2}=x+2\\). Vì vậy giới hạn bằng 4. Không thay \\(x=2\\) trực tiếp vào phân thức ban đầu.",
+    "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
+    "skill_ids": [
+      "G11-YR-LIMIT_CONTINUITY"
+    ],
+    "problem_type_id": null,
+    "difficulty": "UNDERSTAND",
+    "hints": [
+      "Phân tích tử thành tích rồi rút gọn khi x khác 2."
+    ],
+    "rubric": null,
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "source": {
+      "blob": "b848436621c17c89919e3d3f93519d12612fe039",
+      "heading_id": "THPT-G11-YR-LIMIT-C01",
+      "public_projection": {
+        "path": "docs/assets/data/thpt-g11-supplement-p99-p109-public-r00.json",
+        "blob": "c3e849345b5880ef021bb851aaa50fedc818e91a",
+        "commit": "a8f2d63e52335c1c686a567334b4f26d43bac0d3"
+      }
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "exercise_type": "INTERACTIVE",
+    "options": [
+      {
+        "id": "A",
+        "text": "0."
+      },
+      {
+        "id": "B",
+        "text": "2."
+      },
+      {
+        "id": "C",
+        "text": "4."
+      },
+      {
+        "id": "D",
+        "text": "Không tồn tại."
+      }
+    ]
+  },
+  {
+    "item_id": "THPT-G11-YR-LIMIT-P01",
+    "content_version": "G11-YR-XG6-20261127-LIMIT-P01",
+    "stem": "Cho \\(f(x)=\\begin{cases}x+2&x\\ne1\\\\a&x=1\\end{cases}\\). Tìm a để f liên tục tại 1.",
+    "answer_key": "\\(a=3\\)",
+    "worked_solution": "\\(\\lim_{x\\to1}f(x)=\\lim_{x\\to1}(x+2)=3\\). Điều kiện liên tục là \\(f(1)=3\\), tức \\(a=3\\).",
+    "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
+    "skill_ids": [
+      "G11-YR-LIMIT_CONTINUITY"
+    ],
+    "problem_type_id": null,
+    "difficulty": "UNDERSTAND",
+    "hints": [
+      "Giá trị hàm tại 1 phải bằng giới hạn tại 1."
+    ],
+    "rubric": null,
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "source": {
+      "blob": "b848436621c17c89919e3d3f93519d12612fe039",
+      "heading_id": "THPT-G11-YR-LIMIT-P01",
+      "public_projection": {
+        "path": "docs/assets/data/thpt-g11-supplement-p99-p109-public-r00.json",
+        "blob": "c3e849345b5880ef021bb851aaa50fedc818e91a",
+        "commit": "a8f2d63e52335c1c686a567334b4f26d43bac0d3"
+      }
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "exercise_type": "INTERACTIVE",
+    "options": [
+      {
+        "id": "A",
+        "text": "\\(a=1\\)"
+      },
+      {
+        "id": "B",
+        "text": "\\(a=3\\)"
+      },
+      {
+        "id": "C",
+        "text": "\\(a=2\\)"
+      },
+      {
+        "id": "D",
+        "text": "\\(a=0\\)"
+      }
+    ]
+  },
+  {
+    "item_id": "THPT-G11-YR-LIMIT-P02",
+    "content_version": "G11-YR-XG6-20261127-LIMIT-P02",
+    "stem": "Tính \\(\\lim_{x\\to+\\infty}\\frac{3x^2+2}{x^2-1}\\).",
+    "answer_key": "3.",
+    "worked_solution": "\\(\\frac{3x^2+2}{x^2-1}=\\frac{3+\\frac2{x^2}}{1-\\frac1{x^2}}\\). Khi x tiến đến dương vô cực, các số hạng chứa \\(\\frac1{x^2}\\) tiến đến 0. Giới hạn là 3.",
+    "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
+    "skill_ids": [
+      "G11-YR-LIMIT_CONTINUITY"
+    ],
+    "problem_type_id": null,
+    "difficulty": "UNDERSTAND",
+    "hints": [
+      "Chia cả tử và mẫu cho lũy thừa bậc cao nhất của x."
+    ],
+    "rubric": null,
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "source": {
+      "blob": "b848436621c17c89919e3d3f93519d12612fe039",
+      "heading_id": "THPT-G11-YR-LIMIT-P02",
+      "public_projection": {
+        "path": "docs/assets/data/thpt-g11-supplement-p99-p109-public-r00.json",
+        "blob": "c3e849345b5880ef021bb851aaa50fedc818e91a",
+        "commit": "a8f2d63e52335c1c686a567334b4f26d43bac0d3"
+      }
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "exercise_type": "INTERACTIVE",
+    "options": [
+      {
+        "id": "A",
+        "text": "3."
+      },
+      {
+        "id": "B",
+        "text": "0."
+      },
+      {
+        "id": "C",
+        "text": "1."
+      },
+      {
+        "id": "D",
+        "text": "5."
+      }
+    ]
+  },
+  {
+    "item_id": "THPT-G11-YR-EXPL-C01",
+    "content_version": "G11-YR-XG6-20261127-EXPL-C01",
+    "stem": "Giải \\(\\log_2(x-1)=3\\) và xác định điều kiện.",
+    "answer_key": "Điều kiện \\(x>1\\); nghiệm \\(x=9\\).",
+    "worked_solution": "Điều kiện \\(x-1>0\\iff x>1\\). Ta có \\(x-1=2^3=8\\) nên \\(x=9\\), thỏa điều kiện.",
+    "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
+    "skill_ids": [
+      "G11-YR-EXP_LOG_DOMAIN"
+    ],
+    "problem_type_id": null,
+    "difficulty": "UNDERSTAND",
+    "hints": [
+      "Đối số phải dương; đổi phương trình logarit về lũy thừa."
+    ],
+    "rubric": null,
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "D"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "source": {
+      "blob": "b848436621c17c89919e3d3f93519d12612fe039",
+      "heading_id": "THPT-G11-YR-EXPL-C01",
+      "public_projection": {
+        "path": "docs/assets/data/thpt-g11-supplement-p99-p109-public-r00.json",
+        "blob": "c3e849345b5880ef021bb851aaa50fedc818e91a",
+        "commit": "a8f2d63e52335c1c686a567334b4f26d43bac0d3"
+      }
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "exercise_type": "INTERACTIVE",
+    "options": [
+      {
+        "id": "A",
+        "text": "Điều kiện \\(x>0\\); nghiệm \\(x=9\\)."
+      },
+      {
+        "id": "B",
+        "text": "Điều kiện \\(x>1\\); nghiệm \\(x=7\\)."
+      },
+      {
+        "id": "C",
+        "text": "Điều kiện \\(x>1\\); nghiệm \\(x=8\\)."
+      },
+      {
+        "id": "D",
+        "text": "Điều kiện \\(x>1\\); nghiệm \\(x=9\\)."
+      }
+    ]
+  },
+  {
+    "item_id": "THPT-G11-YR-EXPL-P01",
+    "content_version": "G11-YR-XG6-20261127-EXPL-P01",
+    "stem": "Giải \\(3^{x-2}=27\\).",
+    "answer_key": "\\(x=5\\)",
+    "worked_solution": "\\(27=3^3\\). Hàm mũ cơ số 3 đồng biến, nên \\(x-2=3\\iff x=5\\).",
+    "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
+    "skill_ids": [
+      "G11-YR-EXP_LOG_DOMAIN"
+    ],
+    "problem_type_id": null,
+    "difficulty": "UNDERSTAND",
+    "hints": [
+      "Viết 27 thành lũy thừa của 3."
+    ],
+    "rubric": null,
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "source": {
+      "blob": "b848436621c17c89919e3d3f93519d12612fe039",
+      "heading_id": "THPT-G11-YR-EXPL-P01",
+      "public_projection": {
+        "path": "docs/assets/data/thpt-g11-supplement-p99-p109-public-r00.json",
+        "blob": "c3e849345b5880ef021bb851aaa50fedc818e91a",
+        "commit": "a8f2d63e52335c1c686a567334b4f26d43bac0d3"
+      }
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "exercise_type": "INTERACTIVE",
+    "options": [
+      {
+        "id": "A",
+        "text": "\\(x=3\\)"
+      },
+      {
+        "id": "B",
+        "text": "\\(x=1\\)"
+      },
+      {
+        "id": "C",
+        "text": "\\(x=5\\)"
+      },
+      {
+        "id": "D",
+        "text": "\\(x=9\\)"
+      }
+    ]
+  },
+  {
+    "item_id": "THPT-G11-YR-EXPL-P02",
+    "content_version": "G11-YR-XG6-20261127-EXPL-P02",
+    "stem": "Giải bất phương trình \\((\\frac12)^x\\ge(\\frac12)^3\\).",
+    "answer_key": "\\(x\\le3\\)",
+    "worked_solution": "Vì \\(0<\\frac{1}{2}<1\\), hàm mũ nghịch biến. Do đó \\((\\frac12)^x\\ge(\\frac12)^3\\iff x\\le3\\).",
+    "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
+    "skill_ids": [
+      "G11-YR-EXP_LOG_DOMAIN"
+    ],
+    "problem_type_id": null,
+    "difficulty": "UNDERSTAND",
+    "hints": [
+      "Hàm mũ có cơ số nằm giữa 0 và 1 là đồng biến hay nghịch biến?"
+    ],
+    "rubric": null,
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "source": {
+      "blob": "b848436621c17c89919e3d3f93519d12612fe039",
+      "heading_id": "THPT-G11-YR-EXPL-P02",
+      "public_projection": {
+        "path": "docs/assets/data/thpt-g11-supplement-p99-p109-public-r00.json",
+        "blob": "c3e849345b5880ef021bb851aaa50fedc818e91a",
+        "commit": "a8f2d63e52335c1c686a567334b4f26d43bac0d3"
+      }
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "exercise_type": "INTERACTIVE",
+    "options": [
+      {
+        "id": "A",
+        "text": "\\(x\\ge3\\)"
+      },
+      {
+        "id": "B",
+        "text": "\\(x\\le3\\)"
+      },
+      {
+        "id": "C",
+        "text": "\\(x<3\\)"
+      },
+      {
+        "id": "D",
+        "text": "\\(x=3\\)"
+      }
+    ]
+  },
+  {
+    "item_id": "THPT-G11-YR-DERIV-C01",
+    "content_version": "G11-YR-XG6-20261127-DERIV-C01",
+    "stem": "Cho \\(f(x)=x^3-2x\\). Tính \\(f'(1)\\).",
+    "answer_key": "1.",
+    "worked_solution": "\\(f'(x)=3x^2-2\\). Vậy \\(f'(1)=3-2=1\\).",
+    "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
+    "skill_ids": [
+      "G11-YR-DERIVATIVE_RATE"
+    ],
+    "problem_type_id": null,
+    "difficulty": "UNDERSTAND",
+    "hints": [
+      "Tính hàm đạo hàm trước rồi thay \\(x=1\\)."
+    ],
+    "rubric": null,
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "source": {
+      "blob": "b848436621c17c89919e3d3f93519d12612fe039",
+      "heading_id": "THPT-G11-YR-DERIV-C01",
+      "public_projection": {
+        "path": "docs/assets/data/thpt-g11-supplement-p99-p109-public-r00.json",
+        "blob": "c3e849345b5880ef021bb851aaa50fedc818e91a",
+        "commit": "a8f2d63e52335c1c686a567334b4f26d43bac0d3"
+      }
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "exercise_type": "INTERACTIVE",
+    "options": [
+      {
+        "id": "A",
+        "text": "1."
+      },
+      {
+        "id": "B",
+        "text": "−1."
+      },
+      {
+        "id": "C",
+        "text": "3."
+      },
+      {
+        "id": "D",
+        "text": "5."
+      }
+    ]
+  },
+  {
+    "item_id": "THPT-G11-YR-DERIV-P01",
+    "content_version": "G11-YR-XG6-20261127-DERIV-P01",
+    "stem": "Tính đạo hàm của \\((x^2+1)\\sin x\\), với x đo bằng radian.",
+    "answer_key": "\\(2x\\sin x+(x^2+1)\\cos x\\)",
+    "worked_solution": "\\((uv)'=u'v+uv'\\). Với \\(u=x^2+1,\\ v=\\sin x\\), ta có \\(u'=2x,\\ v'=\\cos x\\); kết quả là \\(2x\\sin x+(x^2+1)\\cos x\\).",
+    "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
+    "skill_ids": [
+      "G11-YR-DERIVATIVE_RATE"
+    ],
+    "problem_type_id": null,
+    "difficulty": "UNDERSTAND",
+    "hints": [
+      "Dùng quy tắc đạo hàm của tích hai hàm."
+    ],
+    "rubric": null,
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "D"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "source": {
+      "blob": "b848436621c17c89919e3d3f93519d12612fe039",
+      "heading_id": "THPT-G11-YR-DERIV-P01",
+      "public_projection": {
+        "path": "docs/assets/data/thpt-g11-supplement-p99-p109-public-r00.json",
+        "blob": "c3e849345b5880ef021bb851aaa50fedc818e91a",
+        "commit": "a8f2d63e52335c1c686a567334b4f26d43bac0d3"
+      }
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "exercise_type": "INTERACTIVE",
+    "options": [
+      {
+        "id": "A",
+        "text": "\\(2x\\cos x\\)"
+      },
+      {
+        "id": "B",
+        "text": "\\(2x\\sin x-(x^2+1)\\cos x\\)"
+      },
+      {
+        "id": "C",
+        "text": "\\((x^2+1)\\cos x\\)"
+      },
+      {
+        "id": "D",
+        "text": "\\(2x\\sin x+(x^2+1)\\cos x\\)"
+      }
+    ]
+  },
+  {
+    "item_id": "THPT-G11-YR-DERIV-P02",
+    "content_version": "G11-YR-XG6-20261127-DERIV-P02",
+    "stem": "Vật chuyển động trên một trục có tọa độ \\(s(t)=t^2-4t\\) (m), với t tính bằng giây và \\(t\\ge0\\). Tại \\(t=1\\), tính vận tốc, tốc độ và xác định chiều chuyển động.",
+    "answer_key": "Chiều âm; vận tốc −2 m/s, tốc độ 2 m/s.",
+    "worked_solution": "Vận tốc là \\(v(t)=s'(t)=2t-4\\) (m/s). Tại \\(t=1\\), \\(v(1)=-2\\,\\mathrm{m/s}\\). Dấu âm cho biết vật chuyển động theo chiều âm của trục. Tốc độ là độ lớn vận tốc, bằng \\(|v(1)|=2\\,\\mathrm{m/s}\\). Không suy chiều chuyển động chỉ từ dấu tọa độ.",
+    "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
+    "skill_ids": [
+      "G11-YR-DERIVATIVE_RATE"
+    ],
+    "problem_type_id": null,
+    "difficulty": "APPLY",
+    "hints": [
+      "Lấy đạo hàm tọa độ; dấu của vận tốc cho biết chiều chuyển động."
+    ],
+    "rubric": null,
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "source": {
+      "blob": "b848436621c17c89919e3d3f93519d12612fe039",
+      "heading_id": "THPT-G11-YR-DERIV-P02",
+      "public_projection": {
+        "path": "docs/assets/data/thpt-g11-supplement-p99-p109-public-r00.json",
+        "blob": "c3e849345b5880ef021bb851aaa50fedc818e91a",
+        "commit": "a8f2d63e52335c1c686a567334b4f26d43bac0d3"
+      }
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "exercise_type": "INTERACTIVE",
+    "options": [
+      {
+        "id": "A",
+        "text": "Chiều dương; vận tốc 2 m/s, tốc độ 2 m/s."
+      },
+      {
+        "id": "B",
+        "text": "Chiều âm; vận tốc −3 m/s, tốc độ 3 m/s."
+      },
+      {
+        "id": "C",
+        "text": "Chiều âm; vận tốc −2 m/s, tốc độ 2 m/s."
+      },
+      {
+        "id": "D",
+        "text": "Đứng yên vì tọa độ âm."
+      }
+    ]
+  },
+  {
+    "item_id": "THPT-G11-YR-SPACE-C01",
+    "content_version": "G11-YR-XG6-20261127-SPACE-C01",
+    "stem": "Đường thẳng d vuông góc với hai đường thẳng a, b cắt nhau và cùng nằm trong mặt phẳng (P). Kết luận nào đúng?",
+    "answer_key": "\\(d\\perp(P)\\)",
+    "worked_solution": "Nếu d vuông góc với hai đường thẳng cắt nhau nằm trong (P), thì \\(d\\perp(P)\\). Điều kiện a, b cắt nhau là thiết yếu.",
+    "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
+    "skill_ids": [
+      "G11-YR-SPACE_PERP_DISTANCE"
+    ],
+    "problem_type_id": null,
+    "difficulty": "RECOGNIZE",
+    "hints": [
+      "Nhớ tiêu chuẩn đường thẳng vuông góc mặt phẳng."
+    ],
+    "rubric": null,
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "source": {
+      "blob": "b848436621c17c89919e3d3f93519d12612fe039",
+      "heading_id": "THPT-G11-YR-SPACE-C01",
+      "public_projection": {
+        "path": "docs/assets/data/thpt-g11-supplement-p99-p109-public-r00.json",
+        "blob": "c3e849345b5880ef021bb851aaa50fedc818e91a",
+        "commit": "a8f2d63e52335c1c686a567334b4f26d43bac0d3"
+      }
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "exercise_type": "INTERACTIVE",
+    "options": [
+      {
+        "id": "A",
+        "text": "\\(d\\parallel(P)\\)"
+      },
+      {
+        "id": "B",
+        "text": "\\(d\\perp(P)\\)"
+      },
+      {
+        "id": "C",
+        "text": "d nằm trong (P)."
+      },
+      {
+        "id": "D",
+        "text": "Chưa đủ điều kiện kết luận."
+      }
+    ]
+  },
+  {
+    "item_id": "THPT-G11-YR-SPACE-P01",
+    "content_version": "G11-YR-XG6-20261127-SPACE-P01",
+    "stem": "Cọc cao 1 m vuông góc nền ngang, bóng dài 2 m. Gọi \\(\\theta\\) là góc giữa tia sáng và nền. Tính \\(\\tan\\theta\\).",
+    "answer_key": "\\(\\frac12\\)",
+    "worked_solution": "Cạnh đối là chiều cao cọc (1 m), cạnh kề là bóng (2 m). Do đó \\(\\tan\\theta=\\frac12\\).",
+    "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
+    "skill_ids": [
+      "G11-YR-SPACE_PERP_DISTANCE"
+    ],
+    "problem_type_id": null,
+    "difficulty": "APPLY",
+    "hints": [
+      "Xác định cạnh đối và cạnh kề của góc trong tam giác vuông."
+    ],
+    "rubric": null,
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "source": {
+      "blob": "b848436621c17c89919e3d3f93519d12612fe039",
+      "heading_id": "THPT-G11-YR-SPACE-P01",
+      "public_projection": {
+        "path": "docs/assets/data/thpt-g11-supplement-p99-p109-public-r00.json",
+        "blob": "c3e849345b5880ef021bb851aaa50fedc818e91a",
+        "commit": "a8f2d63e52335c1c686a567334b4f26d43bac0d3"
+      }
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "exercise_type": "INTERACTIVE",
+    "options": [
+      {
+        "id": "A",
+        "text": "\\(\\frac12\\)"
+      },
+      {
+        "id": "B",
+        "text": "\\(2\\)"
+      },
+      {
+        "id": "C",
+        "text": "\\(\\frac1{\\sqrt5}\\)"
+      },
+      {
+        "id": "D",
+        "text": "\\(\\frac2{\\sqrt5}\\)"
+      }
+    ]
+  },
+  {
+    "item_id": "THPT-G11-YR-SPACE-P02",
+    "content_version": "G11-YR-XG6-20261127-SPACE-P02",
+    "stem": "Trong hình lập phương \\(ABCD.A'B'C'D'\\) cạnh \\(a>0\\), chọn đoạn vuông góc chung của AB và CC′ và khoảng cách tương ứng.",
+    "answer_key": "BC; khoảng cách a.",
+    "worked_solution": "B thuộc AB, C thuộc CC′. Vì đáy là hình vuông, \\(BC\\perp AB\\); vì CC′ vuông góc đáy, \\(BC\\perp CC'\\). Hai đường chéo nhau nên BC là đoạn vuông góc chung, khoảng cách bằng \\(BC=a\\).",
+    "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
+    "skill_ids": [
+      "G11-YR-SPACE_PERP_DISTANCE"
+    ],
+    "problem_type_id": null,
+    "difficulty": "APPLY",
+    "hints": [
+      "Tìm đoạn có hai đầu trên hai đường đã cho và vuông góc với cả hai."
+    ],
+    "rubric": null,
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "D"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "source": {
+      "blob": "b848436621c17c89919e3d3f93519d12612fe039",
+      "heading_id": "THPT-G11-YR-SPACE-P02",
+      "public_projection": {
+        "path": "docs/assets/data/thpt-g11-supplement-p99-p109-public-r00.json",
+        "blob": "c3e849345b5880ef021bb851aaa50fedc818e91a",
+        "commit": "a8f2d63e52335c1c686a567334b4f26d43bac0d3"
+      }
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "exercise_type": "INTERACTIVE",
+    "options": [
+      {
+        "id": "A",
+        "text": "AC; khoảng cách \\(a\\sqrt2\\)."
+      },
+      {
+        "id": "B",
+        "text": "BB′; khoảng cách \\(a\\)."
+      },
+      {
+        "id": "C",
+        "text": "AB; khoảng cách \\(a\\)."
+      },
+      {
+        "id": "D",
+        "text": "BC; khoảng cách \\(a\\)."
+      }
+    ]
+  },
+  {
+    "item_id": "THPT-G11-YR-VOL-C01",
+    "content_version": "G11-YR-XG6-20261127-VOL-C01",
+    "stem": "Hình chóp có diện tích đáy 12 cm² và chiều cao 6 cm. Thể tích bằng bao nhiêu?",
+    "answer_key": "24 cm³.",
+    "worked_solution": "\\(V=\\frac13\\cdot12\\cdot6=24\\) cm³.",
+    "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
+    "skill_ids": [
+      "G11-YR-SPACE_VOLUME"
+    ],
+    "problem_type_id": null,
+    "difficulty": "RECOGNIZE",
+    "hints": [
+      "Hình chóp có hệ số nào trong công thức thể tích?"
+    ],
+    "rubric": null,
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "source": {
+      "blob": "b848436621c17c89919e3d3f93519d12612fe039",
+      "heading_id": "THPT-G11-YR-VOL-C01",
+      "public_projection": {
+        "path": "docs/assets/data/thpt-g11-supplement-p99-p109-public-r00.json",
+        "blob": "c3e849345b5880ef021bb851aaa50fedc818e91a",
+        "commit": "a8f2d63e52335c1c686a567334b4f26d43bac0d3"
+      }
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "exercise_type": "INTERACTIVE",
+    "options": [
+      {
+        "id": "A",
+        "text": "72 cm³."
+      },
+      {
+        "id": "B",
+        "text": "36 cm³."
+      },
+      {
+        "id": "C",
+        "text": "24 cm³."
+      },
+      {
+        "id": "D",
+        "text": "18 cm³."
+      }
+    ]
+  },
+  {
+    "item_id": "THPT-G11-YR-VOL-P01",
+    "content_version": "G11-YR-XG6-20261127-VOL-P01",
+    "stem": "Lăng trụ có đáy là tam giác vuông với hai cạnh góc vuông 6 cm và 8 cm, chiều cao lăng trụ 3 cm. Tính thể tích.",
+    "answer_key": "72 cm³.",
+    "worked_solution": "Diện tích đáy là \\(\\frac{6\\cdot8}{2}=24\\) cm². Thể tích \\(V=24\\cdot3=72\\) cm³.",
+    "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
+    "skill_ids": [
+      "G11-YR-SPACE_VOLUME"
+    ],
+    "problem_type_id": null,
+    "difficulty": "APPLY",
+    "hints": [
+      "Tính diện tích đáy tam giác vuông rồi nhân chiều cao lăng trụ."
+    ],
+    "rubric": null,
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "source": {
+      "blob": "b848436621c17c89919e3d3f93519d12612fe039",
+      "heading_id": "THPT-G11-YR-VOL-P01",
+      "public_projection": {
+        "path": "docs/assets/data/thpt-g11-supplement-p99-p109-public-r00.json",
+        "blob": "c3e849345b5880ef021bb851aaa50fedc818e91a",
+        "commit": "a8f2d63e52335c1c686a567334b4f26d43bac0d3"
+      }
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "exercise_type": "INTERACTIVE",
+    "options": [
+      {
+        "id": "A",
+        "text": "144 cm³."
+      },
+      {
+        "id": "B",
+        "text": "72 cm³."
+      },
+      {
+        "id": "C",
+        "text": "24 cm³."
+      },
+      {
+        "id": "D",
+        "text": "42 cm³."
+      }
+    ]
+  },
+  {
+    "item_id": "THPT-G11-YR-VOL-P02",
+    "content_version": "G11-YR-XG6-20261127-VOL-P02",
+    "stem": "Hình chóp và lăng trụ có cùng diện tích đáy và chiều cao. Nếu thể tích chóp là 15 cm³ thì thể tích lăng trụ bằng bao nhiêu?",
+    "answer_key": "45 cm³.",
+    "worked_solution": "Thể tích hình chóp bằng một phần ba thể tích lăng trụ cùng diện tích đáy và chiều cao. Vậy thể tích lăng trụ là \\(3\\times15=45\\) cm³.",
+    "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
+    "skill_ids": [
+      "G11-YR-SPACE_VOLUME"
+    ],
+    "problem_type_id": null,
+    "difficulty": "UNDERSTAND",
+    "hints": [
+      "So sánh hai công thức thể tích khi diện tích đáy và chiều cao giống nhau."
+    ],
+    "rubric": null,
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "source": {
+      "blob": "b848436621c17c89919e3d3f93519d12612fe039",
+      "heading_id": "THPT-G11-YR-VOL-P02",
+      "public_projection": {
+        "path": "docs/assets/data/thpt-g11-supplement-p99-p109-public-r00.json",
+        "blob": "c3e849345b5880ef021bb851aaa50fedc818e91a",
+        "commit": "a8f2d63e52335c1c686a567334b4f26d43bac0d3"
+      }
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "exercise_type": "INTERACTIVE",
+    "options": [
+      {
+        "id": "A",
+        "text": "45 cm³."
+      },
+      {
+        "id": "B",
+        "text": "5 cm³."
+      },
+      {
+        "id": "C",
+        "text": "15 cm³."
+      },
+      {
+        "id": "D",
+        "text": "30 cm³."
+      }
+    ]
+  },
+  {
+    "item_id": "THPT-G11-YR-STAT-C01",
+    "content_version": "G11-YR-XG6-20261127-STAT-C01",
+    "stem": "Mẫu số liệu ghép nhóm có tần số: \\([0;10):2,\\ [10;20):5,\\ [20;30):3\\). Nhóm nào chứa trung vị?",
+    "answer_key": "\\([10;20)\\)",
+    "worked_solution": "Cỡ mẫu \\(n=2+5+3=10\\). Tần số tích lũy lần lượt là 2, 7, 10. Sau khi sắp xếp, cả quan sát thứ 5 và thứ 6 đều thuộc nhóm \\([10;20)\\), nên trung vị của mẫu gốc cũng nằm trong nhóm này. Khi tính trung vị của mẫu ghép nhóm, dùng chính nhóm đó để nội suy; không thể biết chính xác trung vị mẫu gốc chỉ từ bảng.",
+    "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
+    "skill_ids": [
+      "G11-YR-GROUPED_STATS"
+    ],
+    "problem_type_id": null,
+    "difficulty": "UNDERSTAND",
+    "hints": [
+      "Tính tần số tích lũy và xác định vị trí ở giữa mẫu."
+    ],
+    "rubric": null,
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "D"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "source": {
+      "blob": "b848436621c17c89919e3d3f93519d12612fe039",
+      "heading_id": "THPT-G11-YR-STAT-C01",
+      "public_projection": {
+        "path": "docs/assets/data/thpt-g11-supplement-p99-p109-public-r00.json",
+        "blob": "c3e849345b5880ef021bb851aaa50fedc818e91a",
+        "commit": "a8f2d63e52335c1c686a567334b4f26d43bac0d3"
+      }
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "exercise_type": "INTERACTIVE",
+    "options": [
+      {
+        "id": "A",
+        "text": "\\([0;10)\\)"
+      },
+      {
+        "id": "B",
+        "text": "\\([20;30)\\)"
+      },
+      {
+        "id": "C",
+        "text": "Không xác định được nhóm."
+      },
+      {
+        "id": "D",
+        "text": "\\([10;20)\\)"
+      }
+    ]
+  },
+  {
+    "item_id": "THPT-G11-YR-STAT-P01",
+    "content_version": "G11-YR-XG6-20261127-STAT-P01",
+    "stem": "Mẫu số liệu ghép nhóm có tần số: \\([0;10):2,\\ [10;20):5,\\ [20;30):3\\). Nhóm nào có tần số lớn nhất?",
+    "answer_key": "\\([10;20)\\) với tần số 5.",
+    "worked_solution": "Tần số lớn nhất là 5, thuộc nhóm \\([10;20)\\). Vì các nhóm có độ dài bằng nhau, đây là nhóm chứa mốt theo bảng ghép nhóm. Không khẳng định mốt của dữ liệu gốc bằng trung điểm 15.",
+    "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
+    "skill_ids": [
+      "G11-YR-GROUPED_STATS"
+    ],
+    "problem_type_id": null,
+    "difficulty": "RECOGNIZE",
+    "hints": [
+      "So sánh ba tần số, không so sánh giá trị đầu mút."
+    ],
+    "rubric": null,
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "source": {
+      "blob": "b848436621c17c89919e3d3f93519d12612fe039",
+      "heading_id": "THPT-G11-YR-STAT-P01",
+      "public_projection": {
+        "path": "docs/assets/data/thpt-g11-supplement-p99-p109-public-r00.json",
+        "blob": "c3e849345b5880ef021bb851aaa50fedc818e91a",
+        "commit": "a8f2d63e52335c1c686a567334b4f26d43bac0d3"
+      }
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "exercise_type": "INTERACTIVE",
+    "options": [
+      {
+        "id": "A",
+        "text": "\\([0;10)\\) với tần số 2."
+      },
+      {
+        "id": "B",
+        "text": "\\([20;30)\\) với tần số 3."
+      },
+      {
+        "id": "C",
+        "text": "\\([10;20)\\) với tần số 5."
+      },
+      {
+        "id": "D",
+        "text": "Cả ba nhóm có tần số bằng nhau."
+      }
+    ]
+  },
+  {
+    "item_id": "THPT-G11-YR-STAT-P02",
+    "content_version": "G11-YR-XG6-20261127-STAT-P02",
+    "stem": "Bảng ghép nhóm có tần số \\([0;10):4,\\ [10;20):8,\\ [20;30):8\\) (\\(n=20\\)). Ước lượng \\(Q_1,Q_3\\) bằng nội suy. Chọn cả kết quả và cách diễn giải đúng.",
+    "answer_key": "\\(Q_1\\approx11{,}25,\\ Q_3\\approx23{,}75\\); giả định số liệu phân bố đều trong mỗi nhóm.",
+    "worked_solution": "Tần số tích lũy là 4, 12, 20. Vị trí \\(\\frac n4=5\\) thuộc nhóm \\([10;20)\\), nên \\(Q_1=10+\\frac{5-4}{8}\\cdot10=11{,}25\\) theo công thức tứ phân vị mẫu ghép nhóm. Vị trí \\(\\frac{3n}{4}=15\\) thuộc nhóm \\([20;30)\\), nên \\(Q_3=20+\\frac{15-12}{8}\\cdot10=23{,}75\\). Nội suy tương ứng với giả thiết phân bố đều trong nhóm. Các kết quả là ước lượng tứ phân vị của dữ liệu gốc, không khẳng định bằng giá trị tính từ từng quan sát ban đầu.",
+    "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
+    "skill_ids": [
+      "G11-YR-GROUPED_STATS"
+    ],
+    "problem_type_id": null,
+    "difficulty": "APPLY",
+    "hints": [
+      "Xác định nhóm chứa vị trí \\(\\frac n4\\) và \\(\\frac{3n}4\\) bằng tần số tích lũy."
+    ],
+    "rubric": null,
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "source": {
+      "blob": "b848436621c17c89919e3d3f93519d12612fe039",
+      "heading_id": "THPT-G11-YR-STAT-P02",
+      "public_projection": {
+        "path": "docs/assets/data/thpt-g11-supplement-p99-p109-public-r00.json",
+        "blob": "c3e849345b5880ef021bb851aaa50fedc818e91a",
+        "commit": "a8f2d63e52335c1c686a567334b4f26d43bac0d3"
+      }
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "exercise_type": "INTERACTIVE",
+    "options": [
+      {
+        "id": "A",
+        "text": "\\(Q_1=10,\\ Q_3=20\\); đó là các giá trị chính xác."
+      },
+      {
+        "id": "B",
+        "text": "\\(Q_1\\approx11{,}25,\\ Q_3\\approx23{,}75\\); giả định số liệu phân bố đều trong mỗi nhóm."
+      },
+      {
+        "id": "C",
+        "text": "\\(Q_1\\approx12{,}5,\\ Q_3\\approx25\\); lấy trung điểm các nhóm."
+      },
+      {
+        "id": "D",
+        "text": "\\(Q_1\\approx11{,}25,\\ Q_3\\approx23{,}75\\); chắc chắn bằng tứ phân vị dữ liệu gốc."
+      }
+    ]
+  },
+  {
+    "item_id": "THPT-G11-YR-PROB-C01",
+    "content_version": "G11-YR-XG6-20261127-PROB-C01",
+    "stem": "Biết \\(P(A)=0{,}6,\\ P(B)=0{,}5,\\ P(A\\cap B)=0{,}3\\). Tính \\(P(A\\cup B)\\).",
+    "answer_key": "0,8.",
+    "worked_solution": "\\(P(A\\cup B)=P(A)+P(B)-P(A\\cap B)=0{,}6+0{,}5-0{,}3=0{,}8\\).",
+    "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
+    "skill_ids": [
+      "G11-YR-PROBABILITY_COMBINE"
+    ],
+    "problem_type_id": null,
+    "difficulty": "UNDERSTAND",
+    "hints": [
+      "Khi cộng hai xác suất, phần giao đã bị tính hai lần."
+    ],
+    "rubric": null,
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "source": {
+      "blob": "b848436621c17c89919e3d3f93519d12612fe039",
+      "heading_id": "THPT-G11-YR-PROB-C01",
+      "public_projection": {
+        "path": "docs/assets/data/thpt-g11-supplement-p99-p109-public-r00.json",
+        "blob": "c3e849345b5880ef021bb851aaa50fedc818e91a",
+        "commit": "a8f2d63e52335c1c686a567334b4f26d43bac0d3"
+      }
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "exercise_type": "INTERACTIVE",
+    "options": [
+      {
+        "id": "A",
+        "text": "0,8."
+      },
+      {
+        "id": "B",
+        "text": "1,1."
+      },
+      {
+        "id": "C",
+        "text": "0,3."
+      },
+      {
+        "id": "D",
+        "text": "0,2."
+      }
+    ]
+  },
+  {
+    "item_id": "THPT-G11-YR-PROB-P01",
+    "content_version": "G11-YR-XG6-20261127-PROB-P01",
+    "stem": "Hai biến cố A, B xung khắc, có xác suất lần lượt là 0,2 và 0,4. Tính \\(P(A\\cup B)\\).",
+    "answer_key": "0,6.",
+    "worked_solution": "\\(A\\cap B=\\varnothing\\), nên \\(P(A\\cup B)=0{,}2+0{,}4=0{,}6\\).",
+    "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
+    "skill_ids": [
+      "G11-YR-PROBABILITY_COMBINE"
+    ],
+    "problem_type_id": null,
+    "difficulty": "UNDERSTAND",
+    "hints": [
+      "Hai biến cố xung khắc có phần giao rỗng."
+    ],
+    "rubric": null,
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "D"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "source": {
+      "blob": "b848436621c17c89919e3d3f93519d12612fe039",
+      "heading_id": "THPT-G11-YR-PROB-P01",
+      "public_projection": {
+        "path": "docs/assets/data/thpt-g11-supplement-p99-p109-public-r00.json",
+        "blob": "c3e849345b5880ef021bb851aaa50fedc818e91a",
+        "commit": "a8f2d63e52335c1c686a567334b4f26d43bac0d3"
+      }
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "exercise_type": "INTERACTIVE",
+    "options": [
+      {
+        "id": "A",
+        "text": "0,08."
+      },
+      {
+        "id": "B",
+        "text": "0,2."
+      },
+      {
+        "id": "C",
+        "text": "0,4."
+      },
+      {
+        "id": "D",
+        "text": "0,6."
+      }
+    ]
+  },
+  {
+    "item_id": "THPT-G11-YR-PROB-P02",
+    "content_version": "G11-YR-XG6-20261127-PROB-P02-XG6-20261128",
+    "stem": "Biết \\(P(A)=0{,}7\\). Tính xác suất biến cố đối của A.",
+    "answer_key": "0,3.",
+    "worked_solution": "\\(P(\\overline A)=1-P(A)=1-0{,}7=0{,}3\\).",
+    "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
+    "skill_ids": [
+      "G11-YR-PROBABILITY_COMBINE"
+    ],
+    "problem_type_id": null,
+    "difficulty": "UNDERSTAND",
+    "hints": [
+      "Một biến cố và biến cố đối có tổng xác suất bằng 1."
+    ],
+    "rubric": null,
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "source": {
+      "blob": "b848436621c17c89919e3d3f93519d12612fe039",
+      "heading_id": "THPT-G11-YR-PROB-P02",
+      "public_projection": {
+        "path": "docs/assets/data/thpt-g11-supplement-p99-p109-public-r00.json",
+        "blob": "c3e849345b5880ef021bb851aaa50fedc818e91a",
+        "commit": "a8f2d63e52335c1c686a567334b4f26d43bac0d3"
+      }
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "exercise_type": "INTERACTIVE",
+    "options": [
+      {
+        "id": "A",
+        "text": "0,7."
+      },
+      {
+        "id": "B",
+        "text": "1,7."
+      },
+      {
+        "id": "C",
+        "text": "0,3."
+      },
+      {
+        "id": "D",
+        "text": "0,49."
+      }
+    ]
+  },
+  {
+    "item_id": "THPT-G11-YR-IND-C01",
+    "content_version": "G11-YR-XG6-20261127-IND-C01",
+    "stem": "Hai biến cố A, B độc lập, \\(P(A)=0{,}2,\\ P(B)=0{,}3\\). Tính \\(P(A\\cap B)\\).",
+    "answer_key": "0,06.",
+    "worked_solution": "\\(P(A\\cap B)=P(A)P(B)=0{,}2\\cdot0{,}3=0{,}06\\).",
+    "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
+    "skill_ids": [
+      "G11-YR-PROBABILITY_INDEP"
+    ],
+    "problem_type_id": null,
+    "difficulty": "RECOGNIZE",
+    "hints": [
+      "Độc lập cho phép nhân hai xác suất."
+    ],
+    "rubric": null,
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "source": {
+      "blob": "b848436621c17c89919e3d3f93519d12612fe039",
+      "heading_id": "THPT-G11-YR-IND-C01",
+      "public_projection": {
+        "path": "docs/assets/data/thpt-g11-supplement-p99-p109-public-r00.json",
+        "blob": "c3e849345b5880ef021bb851aaa50fedc818e91a",
+        "commit": "a8f2d63e52335c1c686a567334b4f26d43bac0d3"
+      }
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "exercise_type": "INTERACTIVE",
+    "options": [
+      {
+        "id": "A",
+        "text": "0,5."
+      },
+      {
+        "id": "B",
+        "text": "0,06."
+      },
+      {
+        "id": "C",
+        "text": "0,1."
+      },
+      {
+        "id": "D",
+        "text": "0,6."
+      }
+    ]
+  },
+  {
+    "item_id": "THPT-G11-YR-IND-P01",
+    "content_version": "G11-YR-XG6-20261127-IND-P01",
+    "stem": "Hai phép thử độc lập, xác suất thành công mỗi lần là 0,2. Xác suất có ít nhất một lần thành công bằng bao nhiêu?",
+    "answer_key": "0,36.",
+    "worked_solution": "Xác suất cả hai lần thất bại là \\(0{,}8^2=0{,}64\\), nhờ tính độc lập. Xác suất ít nhất một thành công là \\(1-0{,}64=0{,}36\\).",
+    "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
+    "skill_ids": [
+      "G11-YR-PROBABILITY_INDEP"
+    ],
+    "problem_type_id": null,
+    "difficulty": "APPLY",
+    "hints": [
+      "Xét biến cố đối: cả hai lần đều không thành công."
+    ],
+    "rubric": null,
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "source": {
+      "blob": "b848436621c17c89919e3d3f93519d12612fe039",
+      "heading_id": "THPT-G11-YR-IND-P01",
+      "public_projection": {
+        "path": "docs/assets/data/thpt-g11-supplement-p99-p109-public-r00.json",
+        "blob": "c3e849345b5880ef021bb851aaa50fedc818e91a",
+        "commit": "a8f2d63e52335c1c686a567334b4f26d43bac0d3"
+      }
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "exercise_type": "INTERACTIVE",
+    "options": [
+      {
+        "id": "A",
+        "text": "0,36."
+      },
+      {
+        "id": "B",
+        "text": "0,04."
+      },
+      {
+        "id": "C",
+        "text": "0,32."
+      },
+      {
+        "id": "D",
+        "text": "0,64."
+      }
+    ]
+  },
+  {
+    "item_id": "THPT-G11-YR-IND-P02",
+    "content_version": "G11-YR-XG6-20261127-IND-P02",
+    "stem": "Hai biến cố A, B có \\(P(A)=\\frac12,\\ P(B)=\\frac13,\\ P(A\\cap B)=\\frac15\\). Chúng có độc lập không?",
+    "answer_key": "Không, vì \\(P(A)P(B)=\\frac16\\ne\\frac15\\).",
+    "worked_solution": "Tích xác suất riêng bằng \\(\\frac12\\cdot\\frac13=\\frac16\\) khác \\(\\frac15\\). Vậy hai biến cố không độc lập.",
+    "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
+    "skill_ids": [
+      "G11-YR-PROBABILITY_INDEP"
+    ],
+    "problem_type_id": null,
+    "difficulty": "UNDERSTAND",
+    "hints": [
+      "Đối chiếu xác suất giao với tích hai xác suất riêng."
+    ],
+    "rubric": null,
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "D"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "source": {
+      "blob": "b848436621c17c89919e3d3f93519d12612fe039",
+      "heading_id": "THPT-G11-YR-IND-P02",
+      "public_projection": {
+        "path": "docs/assets/data/thpt-g11-supplement-p99-p109-public-r00.json",
+        "blob": "c3e849345b5880ef021bb851aaa50fedc818e91a",
+        "commit": "a8f2d63e52335c1c686a567334b4f26d43bac0d3"
+      }
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "exercise_type": "INTERACTIVE",
+    "options": [
+      {
+        "id": "A",
+        "text": "Có, vì \\(P(A\\cap B)>0\\)."
+      },
+      {
+        "id": "B",
+        "text": "Có, vì A và B có xác suất khác nhau."
+      },
+      {
+        "id": "C",
+        "text": "Không, vì hai biến cố độc lập phải xung khắc."
+      },
+      {
+        "id": "D",
+        "text": "Không, vì \\(P(A)P(B)=\\frac16\\ne\\frac15\\)."
+      }
+    ]
+  },
+  {
+    "item_id": "THPT-G11-YR-INT-P01",
+    "content_version": "G11-YR-XG6-20261127-INT-P01",
+    "stem": "Một bạn kết luận giới hạn dạng \\(\\frac{0}{0}\\) bằng 0; bạn khác giải phương trình logarit nhưng bỏ điều kiện đối số dương. Nên hướng dẫn mỗi bạn ôn lại nội dung nào?",
+    "answer_key": "Bạn thứ nhất: xử lý dạng vô định của giới hạn; bạn thứ hai: điều kiện xác định logarit.",
+    "worked_solution": "Dạng \\(\\frac{0}{0}\\) là dạng vô định, không tự xác định giới hạn bằng 0; cần biến đổi hoặc phương pháp phù hợp. Logarit \\(\\log_a x\\) xác định khi \\(x>0\\) với \\(a>0\\), \\(a\\ne1\\). Hai lỗi thuộc hai kỹ năng khác nhau, nên cần hai hướng ôn riêng.",
+    "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
+    "skill_ids": [
+      "G11-YR_CROSS_CHAPTER_REMEDIATION"
+    ],
+    "problem_type_id": null,
+    "difficulty": "SYNTHESIS",
+    "hints": [
+      "Xác định riêng điều kiện hoặc bước suy luận sai của mỗi bạn."
+    ],
+    "rubric": null,
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "source": {
+      "blob": "b848436621c17c89919e3d3f93519d12612fe039",
+      "heading_id": "THPT-G11-YR-INT-P01",
+      "public_projection": {
+        "path": "docs/assets/data/thpt-g11-supplement-p99-p109-public-r00.json",
+        "blob": "c3e849345b5880ef021bb851aaa50fedc818e91a",
+        "commit": "a8f2d63e52335c1c686a567334b4f26d43bac0d3"
+      }
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "exercise_type": "INTERACTIVE",
+    "options": [
+      {
+        "id": "A",
+        "text": "Cả hai chỉ cần luyện tính đạo hàm."
+      },
+      {
+        "id": "B",
+        "text": "Bạn thứ nhất: điều kiện logarit; bạn thứ hai: cấp số cộng."
+      },
+      {
+        "id": "C",
+        "text": "Bạn thứ nhất: xử lý dạng vô định của giới hạn; bạn thứ hai: điều kiện xác định logarit."
+      },
+      {
+        "id": "D",
+        "text": "Cả hai chỉ cần luyện thay số trực tiếp."
+      }
+    ]
+  }
+]
