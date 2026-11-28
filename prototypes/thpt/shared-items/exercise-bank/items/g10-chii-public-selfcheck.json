@@ -142,7 +142,7 @@
     "item_id": "THPT-G10-CHII-RD1-03",
     "content_version": "SGK-G10-CHII-PUBLIC-BANK-CANDIDATE-20261127-THPT-G10-CHII-RD1-03",
     "stem": "Một nửa mặt phẳng có đường biên đi qua \\(A(6;0),B(0;3)\\), chứa \\(O(0;0)\\) nhưng không chứa đường biên. Chọn bất phương trình biểu diễn nửa mặt phẳng này và lý do đúng. Tự làm và giải thích trước khi nộp toàn bài.",
-    "answer_key": "x+2y<6",
+    "answer_key": "\\(x+2y<6\\)",
     "worked_solution": "Đường thẳng \\(AB\\) có phương trình \\(x+2y=6\\): cả \\(A\\) và \\(B\\) thỏa. Thử \\(O(0;0)\\) được \\(0<6\\), nên chọn phía \\(x+2y<6\\). Dấu nghiêm ngặt loại đường biên.",
     "skill_ids": [
       "G10-B03-BOUNDARY",
@@ -210,7 +210,7 @@
     "item_id": "THPT-G10-CHII-RD1-04",
     "content_version": "SGK-G10-CHII-PUBLIC-BANK-CANDIDATE-20261127-THPT-G10-CHII-RD1-04",
     "stem": "Xe tải chở tối đa 1 200 kg, trong đó khung giá đỡ chiếm 200 kg. Mỗi kiện A nặng 40 kg, mỗi kiện B nặng 60 kg. Gọi \\(x,y\\) lần lượt là số kiện A, B. Viết ràng buộc đầy đủ và xét \\((x;y)=(10;10)\\) có hợp lệ không. Chọn phương án đúng. Tự làm và giải thích trước khi nộp toàn bài.",
-    "answer_key": "2x+3y≤50; x,y∈Z≥0; (10,10) hợp lệ",
+    "answer_key": "\\(2x+3y\\le50\\); \\(x,y\\in\\mathbb Z_{\\ge0}\\); \\((10;10)\\) hợp lệ",
     "worked_solution": "Tổng khối lượng là \\(200+40x+60y\\) (kg), không vượt quá 1 200 kg. Suy ra \\(40x+60y\\le1000\\), hay \\(2x+3y\\le50\\), với \\(x,y\\) nguyên không âm. Tại \\((10;10)\\), vế trái bằng 50, nên hợp lệ, tổng tải đúng 1 200 kg.",
     "skill_ids": [
       "G10-B03-MODELING",
@@ -278,7 +278,7 @@
     "item_id": "THPT-G10-CHII-RD1-05",
     "content_version": "SGK-G10-CHII-PUBLIC-BANK-CANDIDATE-20261127-THPT-G10-CHII-RD1-05",
     "stem": "Cho miền nghiệm \\(K\\) của bất phương trình \\(x-3y\\ge-6\\) và các điểm \\(A(0;2), B(-3;0), C(0;3)\\). Xác định điểm thuộc \\(K\\), điểm nằm trên biên, rồi viết bất phương trình dưới dạng \\(y\\le f(x)\\) và giải thích vì sao dấu đổi chiều. Chọn phương án đúng. Tự làm và giải thích trước khi nộp toàn bài.",
-    "answer_key": "A,B∈K; A trên biên; C∉K; y≤(x+6)/3",
+    "answer_key": "\\(A,B\\in K\\); A trên biên; \\(C\\notin K\\); \\(y\\le\\frac{x+6}{3}\\)",
     "worked_solution": "Tại \\(A\\), \\(x-3y=-6\\), nên \\(A\\) thuộc \\(K\\) và nằm trên biên. Tại \\(B\\), giá trị \\(-3>-6\\), nên \\(B\\) thuộc miền và không nằm trên biên. Tại \\(C\\), \\(-9<-6\\), nên \\(C\\) không thuộc miền. Từ \\(x-3y\\ge-6\\) suy ra \\(-3y\\ge-x-6\\); chia cho số âm \\(-3\\) đổi chiều, được \\(y\\le\\frac{x+6}{3}\\).",
     "skill_ids": [
       "G10-B03-HALFPLANE",
@@ -289,7 +289,7 @@
     "problem_type_id": null,
     "difficulty": "APPLY",
     "hints": [
-      "Tính x−3y tại từng điểm rồi giải bất đẳng thức theo y."
+      "Tính \\(x-3y\\) tại từng điểm rồi giải bất đẳng thức theo y."
     ],
     "rubric": "4đ: A 1đ; B và C 1đ; biểu thức 1đ; lý do đổi dấu 1đ.",
     "interaction": {
@@ -347,7 +347,7 @@
     "item_id": "THPT-G10-CHII-RD1-06",
     "content_version": "SGK-G10-CHII-PUBLIC-BANK-CANDIDATE-20261127-THPT-G10-CHII-RD1-06",
     "stem": "Điểm \\(M(t;2t-1)\\) phụ thuộc \\(t\\in\\mathbb R\\). Xác định \\(t\\) để \\(M\\) thuộc miền nghiệm \\(3x-2y\\le5\\). Tìm riêng \\(t\\) khi \\(M\\) nằm trên biên. Chọn phương án đúng. Tự làm và giải thích trước khi nộp toàn bài.",
-    "answer_key": "t≥−3; t=−3 trên biên",
+    "answer_key": "\\(t\\ge-3\\); \\(t=-3\\) trên biên",
     "worked_solution": "Thay tọa độ \\(M\\): \\(3t-2(2t-1)=2-t\\). Điều kiện \\(2-t\\le5\\) tương đương \\(-t\\le3\\), hay \\(t\\ge-3\\). Điểm nằm trên biên khi dấu bằng xảy ra, tức \\(t=-3\\).",
     "skill_ids": [
       "G10-B03-POINT_TEST",
@@ -426,7 +426,7 @@
     "hints": [
       "Hai hệ số không được đồng thời bằng 0."
     ],
-    "rubric": "1đ chọn A. Tự đối chiếu: (a,b)≠(0,0) là điều kiện của bất phương trình bậc nhất hai ẩn; không tính điểm giải thích riêng.",
+    "rubric": "1đ chọn A. Tự đối chiếu: \\((a;b)\\ne(0;0)\\) là điều kiện của bất phương trình bậc nhất hai ẩn; không tính điểm giải thích riêng.",
     "interaction": {
       "type": "SINGLE_CHOICE",
       "correct_option_ids": [
@@ -550,7 +550,7 @@
     "item_id": "THPT-G10-CHII-RD1-09",
     "content_version": "SGK-G10-CHII-PUBLIC-BANK-CANDIDATE-20261127-THPT-G10-CHII-RD1-09",
     "stem": "Trên miền \\(x\\ge0,\\ y\\ge0,\\ x+y\\le5,\\ y\\le2\\), tìm giá trị lớn nhất của \\(F=3x+2y\\) và mọi đỉnh đạt giá trị đó. Chọn phương án đúng. Tự làm và giải thích trước khi nộp toàn bài.",
-    "answer_key": "Fmax=15 tại (5;0)",
+    "answer_key": "\\(F_{\\max}=15\\) tại \\((5;0)\\)",
     "worked_solution": "Bốn đỉnh là \\((0;0),(5;0),(3;2),(0;2)\\). Giá trị \\(F\\) tương ứng là \\(0,15,13,4\\). Hàm mục tiêu tuyến tính đạt cực đại tại ít nhất một đỉnh của đa giác; chỉ \\((5;0)\\) có giá trị 15. Vậy giá trị lớn nhất là 15, đạt tại đỉnh \\((5;0)\\).",
     "skill_ids": [
       "G10-B04-LINEAR_OBJECTIVE",
@@ -598,19 +598,19 @@
     "options": [
       {
         "id": "A",
-        "text": "15 tại (5;0) duy nhất."
+        "text": "15 tại \\((5;0)\\) duy nhất."
       },
       {
         "id": "B",
-        "text": "13 tại (3;2) duy nhất."
+        "text": "13 tại \\((3;2)\\) duy nhất."
       },
       {
         "id": "C",
-        "text": "19 tại (5;2) duy nhất."
+        "text": "19 tại \\((5;2)\\) duy nhất."
       },
       {
         "id": "D",
-        "text": "15 tại cả (5;0) và (3;2)."
+        "text": "15 tại cả \\((5;0)\\) và \\((3;2)\\)."
       }
     ]
   },
@@ -687,7 +687,7 @@
     "item_id": "THPT-G10-CHII-RD1-11",
     "content_version": "SGK-G10-CHII-PUBLIC-BANK-CANDIDATE-20261127-THPT-G10-CHII-RD1-11",
     "stem": "Một xưởng làm \\(x\\) sản phẩm A và \\(y\\) sản phẩm B, với \\(x,y\\) nguyên không âm. Mỗi A dùng 1 đơn vị vật liệu thứ nhất và 2 đơn vị vật liệu thứ hai; mỗi B dùng tương ứng 2 và 1. Mỗi vật liệu có tối đa 8 đơn vị. Lợi nhuận mỗi A và B lần lượt là 3 và 5 đơn vị. Chọn hệ ràng buộc, lợi nhuận lớn nhất và lập luận đúng. Tự làm và giải thích trước khi nộp toàn bài.",
-    "answer_key": "x+2y≤8; 2x+y≤8; x,y∈ℤ≥0. F=3x+5y; lợi nhuận lớn nhất 21 tại (x,y)=(2,3).",
+    "answer_key": "\\(x+2y\\le8;\\ 2x+y\\le8;\\ x,y\\in\\mathbb Z_{\\ge0}\\). \\(F=3x+5y\\); lợi nhuận lớn nhất 21 tại \\((x;y)=(2;3)\\).",
     "worked_solution": "Ràng buộc là \\(x+2y\\le8,\\ 2x+y\\le8,\\ x,y\\ge0\\), với \\(x,y\\) nguyên; \\(F=3x+5y\\). Xét miền thực trước, các đỉnh \\((0;0),(4;0),(\\frac83;\\frac83),(0;4)\\) cho giá trị \\(F\\) lần lượt \\(0,12,\\frac{64}{3},20\\). Do đó \\(F\\le\\frac{64}{3}\\). Vì \\(F\\) nguyên nên \\(F\\le21\\). Điểm \\((2;3)\\) thỏa cả hai ràng buộc (8 và 7 không vượt quá 8), cho \\(F=21\\), đạt cận. Không thể làm tròn tùy ý đỉnh thực: \\((3;3)\\) cho 9 ở cả hai ràng buộc, vượt quá 8.",
     "skill_ids": [
       "G10-B04-INTEGER_MODELS",
@@ -700,7 +700,7 @@
     "hints": [
       "Tìm cận trên của hàm mục tiêu trên miền thực, rồi kiểm phương án nguyên đạt cận nguyên."
     ],
-    "rubric": "4đ: lập hệ và miền nguyên 1đ; hàm mục tiêu 1đ; xét miền nghiệm nguyên có lý lẽ đủ 1đ; cực đại 21 và cặp (2,3) 1đ.",
+    "rubric": "4đ: lập hệ và miền nguyên 1đ; hàm mục tiêu 1đ; xét miền nghiệm nguyên có lý lẽ đủ 1đ; cực đại 21 và cặp \\((2;3)\\) 1đ.",
     "interaction": {
       "type": "SINGLE_CHOICE",
       "correct_option_ids": [
@@ -756,7 +756,7 @@
     "item_id": "THPT-G10-CHII-RD1-12",
     "content_version": "SGK-G10-CHII-PUBLIC-BANK-CANDIDATE-20261127-THPT-G10-CHII-RD1-12",
     "stem": "Miền nghiệm \\(x\\ge0,\\ y\\ge0,\\ x+2y\\le10,\\ 2x+y\\le10\\) là một tứ giác. Xác định đủ bốn đỉnh và tính diện tích tứ giác. Chọn phương án đúng. Tự làm và giải thích trước khi nộp toàn bài.",
-    "answer_key": "Đỉnh (0,0),(5,0),(10/3,10/3),(0,5); S=50/3",
+    "answer_key": "Đỉnh \\((0;0),(5;0),(\\frac{10}3;\\frac{10}3),(0;5)\\); \\(S=\\frac{50}3\\)",
     "worked_solution": "Hai đỉnh trên trục là \\(A(5;0),B(0;5)\\). Giải hệ \\(x+2y=10,\\ 2x+y=10\\) được \\(C(\\frac{10}3;\\frac{10}3)\\). Thêm \\(O(0;0)\\). Đường chéo \\(OC\\) chia tứ giác thành hai tam giác \\(OAC\\), \\(OCB\\), mỗi tam giác có đáy 5 trên trục và chiều cao \\(\\frac{10}3\\). Tổng diện tích là \\(2\\cdot\\frac12\\cdot5\\cdot\\frac{10}3=\\frac{50}3\\) đơn vị diện tích.",
     "skill_ids": [
       "G10-B04-REGION_INTERSECTION",
@@ -891,7 +891,7 @@
     "item_id": "THPT-G10-CHII-RD1-14",
     "content_version": "SGK-G10-CHII-PUBLIC-BANK-CANDIDATE-20261127-THPT-G10-CHII-RD1-14",
     "stem": "Tìm tất cả cặp số nguyên không âm \\((x;y)\\) thỏa \\(x+y=5,\\ 2x+y\\le7,\\ x+2y\\le8\\). Chọn phương án đúng. Tự làm và giải thích trước khi nộp toàn bài.",
-    "answer_key": "(x,y)=(2,3) duy nhất",
+    "answer_key": "\\((x;y)=(2;3)\\) duy nhất",
     "worked_solution": "Đặt \\(y=5-x\\). Từ \\(2x+y\\le7\\) suy ra \\(x+5\\le7\\), tức \\(x\\le2\\). Từ \\(x+2y\\le8\\) suy ra \\(10-x\\le8\\), tức \\(x\\ge2\\). Vậy \\(x=2,\\ y=3\\). Cặp này nguyên không âm, cho \\(x+y=5,\\ 2x+y=7,\\ x+2y=8\\), nên là nghiệm duy nhất.",
     "skill_ids": [
       "G10-B04-INTEGER_MODELS",
@@ -901,7 +901,7 @@
     "problem_type_id": null,
     "difficulty": "APPLY",
     "hints": [
-      "Thế y=5−x vào hai bất phương trình để tìm cận trên và dưới của x."
+      "Thế \\(y=5-x\\) vào hai bất phương trình để tìm cận trên và dưới của x."
     ],
     "rubric": "1đ thay y; 1đ nhận cận trên; 1đ nhận cận dưới; 1đ kết luận nghiệm duy nhất.",
     "interaction": {
