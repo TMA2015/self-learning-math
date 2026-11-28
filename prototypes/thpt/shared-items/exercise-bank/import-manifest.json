@@ -67,7 +67,7 @@
     "completed_interactive": 2237,
     "completed_written": 325,
     "partial_topic": null,
-    "next": "08.3 IN PROGRESS: 144/677 (144 interactive, 0 Written), next g10-chviii; 08.1 and 08.2 remain COMPLETE. No CONTENT_READY.",
+    "next": "08.3 IN PROGRESS: 176/677 (176 interactive, 0 Written), next g11-chi; 08.1 and 08.2 remain COMPLETE. No CONTENT_READY.",
     "status": "CHECKLIST_08_XG5_BATCH_3_IN_PROGRESS",
     "completed_candidate_sgk_chapters": 24,
     "total_sgk_chapters": 24,
@@ -12070,17 +12070,271 @@
                   ],
                   "data_commit": "41f3fbee76426774e4741c5bb995fc04cfaf66ac",
                   "findings": "Read changed/unverified fields; inherit identical CP fields. Equivalent scalar, coordinate, function, exponent, parameter and display notation corrections; exact readback and changed delimiter checks, unaffected IDs equal before/after. No ID/interaction/rubric/placement change."
+                },
+                {
+                  "shard": "items/g10-chviii.json",
+                  "blob": "6e72ea8572f1d6c919c041d528c9d29100d53bef",
+                  "baseline_commit": "ecd4543cf0ecf1297a16083cfc75250d4874a318",
+                  "baseline_blob": "9e7c45756814fc766e7860a50810f3b068f65cbb",
+                  "evidence_cp": "CP98",
+                  "records": [
+                    [
+                      "THPT-G10-CHVIII-TRY01",
+                      4,
+                      27
+                    ],
+                    [
+                      "THPT-G10-CHVIII-TRY02",
+                      4,
+                      27
+                    ],
+                    [
+                      "THPT-G10-CHVIII-TRY03",
+                      4,
+                      27
+                    ],
+                    [
+                      "THPT-G10-CHVIII-TRY04",
+                      4,
+                      27
+                    ],
+                    [
+                      "THPT-G10-CHVIII-TRY05",
+                      4,
+                      27
+                    ],
+                    [
+                      "THPT-G10-CHVIII-TRY06",
+                      4,
+                      27
+                    ],
+                    [
+                      "THPT-G10-CHVIII-TRY07",
+                      4,
+                      27
+                    ],
+                    [
+                      "THPT-G10-CHVIII-TRY08",
+                      4,
+                      27
+                    ],
+                    [
+                      "THPT-G10-CHVIII-TRY09",
+                      0,
+                      31
+                    ],
+                    [
+                      "THPT-G10-CHVIII-TRY10",
+                      4,
+                      27
+                    ],
+                    [
+                      "THPT-G10-CHVIII-TRY11",
+                      4,
+                      27
+                    ],
+                    [
+                      "THPT-G10-CHVIII-TRY12",
+                      4,
+                      27
+                    ],
+                    [
+                      "THPT-G10-B23-L1-01",
+                      0,
+                      95
+                    ],
+                    [
+                      "THPT-G10-B24-L1-01",
+                      0,
+                      95
+                    ],
+                    [
+                      "THPT-G10-B25-L1-01",
+                      0,
+                      95
+                    ]
+                  ],
+                  "changed_fields": [
+                    [
+                      "THPT-G10-CHVIII-TRY10",
+                      "hints"
+                    ],
+                    [
+                      "THPT-G10-CHVIII-TRY12",
+                      "hints"
+                    ]
+                  ],
+                  "data_commit": "5eb18042b397dbb1a09ff9052385813f95258b3c",
+                  "findings": "Read remaining changed/unverified fields; inherit identical CP fields. Equivalent probability/fraction, coordinate, index and algebra notation correction; exact readback; no interaction/key/rubric/placement change."
+                },
+                {
+                  "shard": "items/g10-chix.json",
+                  "blob": "20a4441216dc9ddc281ad81ae962d7e60cc67ba2",
+                  "baseline_commit": "437fec4d14af2737f107d8d6515abbd398f0ae79",
+                  "baseline_blob": "951b4797733e09739a74697364909558d3897d15",
+                  "evidence_cp": "CP99",
+                  "records": [
+                    [
+                      "THPT-G10-B26-C02",
+                      84,
+                      11
+                    ],
+                    [
+                      "THPT-G10-B26-P02",
+                      84,
+                      11
+                    ],
+                    [
+                      "THPT-G10-B26-P03",
+                      84,
+                      11
+                    ],
+                    [
+                      "THPT-G10-B27-C02",
+                      84,
+                      11
+                    ],
+                    [
+                      "THPT-G10-B27-P04",
+                      84,
+                      11
+                    ],
+                    [
+                      "THPT-G10-CHIX-TRY01",
+                      4,
+                      27
+                    ],
+                    [
+                      "THPT-G10-CHIX-TRY02",
+                      4,
+                      27
+                    ],
+                    [
+                      "THPT-G10-CHIX-TRY03",
+                      4,
+                      27
+                    ],
+                    [
+                      "THPT-G10-CHIX-TRY04",
+                      4,
+                      27
+                    ],
+                    [
+                      "THPT-G10-CHIX-TRY05",
+                      4,
+                      27
+                    ],
+                    [
+                      "THPT-G10-CHIX-TRY06",
+                      4,
+                      27
+                    ],
+                    [
+                      "THPT-G10-CHIX-TRY07",
+                      4,
+                      27
+                    ],
+                    [
+                      "THPT-G10-CHIX-TRY08",
+                      4,
+                      27
+                    ],
+                    [
+                      "THPT-G10-CHIX-TRY09",
+                      4,
+                      27
+                    ],
+                    [
+                      "THPT-G10-CHIX-TRY10",
+                      4,
+                      27
+                    ],
+                    [
+                      "THPT-G10-B26-L1-01",
+                      0,
+                      95
+                    ],
+                    [
+                      "THPT-G10-B27-L1-01",
+                      0,
+                      95
+                    ]
+                  ],
+                  "changed_fields": [
+                    [
+                      "THPT-G10-CHIX-TRY01",
+                      "stem"
+                    ],
+                    [
+                      "THPT-G10-CHIX-TRY02",
+                      "stem"
+                    ],
+                    [
+                      "THPT-G10-CHIX-TRY02",
+                      "worked_solution"
+                    ],
+                    [
+                      "THPT-G10-CHIX-TRY03",
+                      "stem"
+                    ],
+                    [
+                      "THPT-G10-CHIX-TRY03",
+                      "worked_solution"
+                    ],
+                    [
+                      "THPT-G10-CHIX-TRY04",
+                      "worked_solution"
+                    ],
+                    [
+                      "THPT-G10-CHIX-TRY05",
+                      "stem"
+                    ],
+                    [
+                      "THPT-G10-CHIX-TRY05",
+                      "worked_solution"
+                    ],
+                    [
+                      "THPT-G10-CHIX-TRY06",
+                      "worked_solution"
+                    ],
+                    [
+                      "THPT-G10-CHIX-TRY07",
+                      "stem"
+                    ],
+                    [
+                      "THPT-G10-CHIX-TRY07",
+                      "worked_solution"
+                    ],
+                    [
+                      "THPT-G10-CHIX-TRY08",
+                      "worked_solution"
+                    ],
+                    [
+                      "THPT-G10-CHIX-TRY09",
+                      "worked_solution"
+                    ],
+                    [
+                      "THPT-G10-CHIX-TRY10",
+                      "stem"
+                    ],
+                    [
+                      "THPT-G10-CHIX-TRY10",
+                      "worked_solution"
+                    ]
+                  ],
+                  "data_commit": "261c8d7e2265078a2508c0d64ebe00bb26401a73",
+                  "findings": "Read remaining changed/unverified fields; inherit identical CP fields. Equivalent probability/fraction, coordinate, index and algebra notation correction; exact readback; no interaction/key/rubric/placement change."
                 }
               ],
-              "completed_interactive": 144,
+              "completed_interactive": 176,
               "completed_written": 0,
-              "remaining_interactive": 449,
+              "remaining_interactive": 417,
               "remaining_written": 84,
               "counts": {
-                "completed": 144,
+                "completed": 176,
                 "total": 677
               },
-              "next": "Continue SGK-only g10-chviii and subsequent shards; public selfcheck, supplements and canonical Written pending."
+              "next": "Continue SGK-only g11-chi and subsequent shards; public selfcheck, supplements and canonical Written pending."
             }
           }
         ],
