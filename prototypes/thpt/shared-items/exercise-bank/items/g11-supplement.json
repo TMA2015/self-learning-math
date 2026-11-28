@@ -66,7 +66,7 @@
     "problem_type_id": null,
     "difficulty": "APPLY",
     "hints": [
-      "Viết lũy thừa cơ số 1+r dưới dạng hàm mũ cơ số e."
+      "Viết lũy thừa cơ số \\(1+r\\) dưới dạng hàm mũ cơ số e."
     ],
     "rubric": null,
     "interaction": {
@@ -112,7 +112,7 @@
     "content_version": "G11-SUPP-XG6-20261127-E01-C02",
     "stem": "Sau mấy chu kì bán rã, vật còn một phần tám khối lượng ban đầu?",
     "answer_key": "3 chu kì.",
-    "worked_solution": "Sau n chu kì, tỉ lệ còn lại là \\((1/2)^n\\). Vì \\((1/2)^3=1/8\\), cần 3 chu kì.",
+    "worked_solution": "Sau n chu kì, tỉ lệ còn lại là \\((\\frac12)^n\\). Vì \\((\\frac12)^3=\\frac{1}{8}\\), cần 3 chu kì.",
     "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
     "skill_ids": [
       "G11-E01-HALF_LIFE"
@@ -166,7 +166,7 @@
     "content_version": "G11-SUPP-XG6-20261127-E01-P02",
     "stem": "Chu kì bán rã là 10 năm. Sau 15 năm, khối lượng còn lại bằng bao nhiêu phần khối lượng ban đầu?",
     "answer_key": "\\(\\frac{1}{2\\sqrt2}\\approx0{,}3536\\)",
-    "worked_solution": "Tỉ lệ còn lại theo mô hình là \\(2^{-t/T}\\). Với \\(t=15,\\ T=10\\), được \\(2^{-3/2}=\\frac1{2\\sqrt2}\\approx0{,}3536\\) (khoảng 35,36%). Thời gian không nhất thiết là số nguyên chu kì.",
+    "worked_solution": "Tỉ lệ còn lại theo mô hình là \\(2^{-\\frac tT}\\). Với \\(t=15,\\ T=10\\), được \\(2^{-\\frac32}=\\frac1{2\\sqrt2}\\approx0{,}3536\\) (khoảng 35,36%). Thời gian không nhất thiết là số nguyên chu kì.",
     "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
     "skill_ids": [
       "G11-E01-HALF_LIFE"
@@ -326,7 +326,7 @@
   {
     "item_id": "THPT-G11-SUPP-E01-C04",
     "content_version": "G11-SUPP-XG6-20261127-E01-C04",
-    "stem": "Theo mô hình \\(M=\\log_{10}(I/S)\\), biết \\(I/S=10^5\\). Tìm M.",
+    "stem": "Theo mô hình \\(M=\\log_{10}(\\frac IS)\\), biết \\(\\frac IS=10^5\\). Tìm M.",
     "answer_key": "5.",
     "worked_solution": "\\(M=\\log_{10}(10^5)=5\\).",
     "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
@@ -380,9 +380,9 @@
   {
     "item_id": "THPT-G11-SUPP-E01-P04",
     "content_version": "G11-SUPP-XG6-20261127-E01-P04",
-    "stem": "Theo mô hình \\(M=\\log_{10}(I/S)\\), hai biên độ dương \\(I_1,I_2\\) được so với cùng chuẩn \\(S>0\\). Biết \\(I_2/I_1=10^{0{,}7}\\). Tính \\(M_2-M_1\\).",
+    "stem": "Theo mô hình \\(M=\\log_{10}(\\frac IS)\\), hai biên độ dương \\(I_1,I_2\\) được so với cùng chuẩn \\(S>0\\). Biết \\(\\frac{I_2}{I_1}=10^{0{,}7}\\). Tính \\(M_2-M_1\\).",
     "answer_key": "0,7.",
-    "worked_solution": "\\(M_2-M_1=\\log_{10}(I_2/S)-\\log_{10}(I_1/S)=\\log_{10}(I_2/I_1)=0{,}7\\). Đây là chênh lệch theo mô hình biên độ, không suy trực tiếp tỉ số năng lượng.",
+    "worked_solution": "\\(M_2-M_1=\\log_{10}(\\frac{I_2}S)-\\log_{10}(\\frac{I_1}S)=\\log_{10}(\\frac{I_2}{I_1})=0{,}7\\). Đây là chênh lệch theo mô hình biên độ, không suy trực tiếp tỉ số năng lượng.",
     "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
     "skill_ids": [
       "G11-E01-RICHTER_SCALE"
@@ -434,7 +434,7 @@
   {
     "item_id": "THPT-G11-SUPP-E01-C05",
     "content_version": "G11-SUPP-XG6-20261127-E01-C05",
-    "stem": "Theo mô hình \\(L=10\\log_{10}(I/I_0)\\), biết \\(I/I_0=100\\). Mức âm L bằng bao nhiêu?",
+    "stem": "Theo mô hình \\(L=10\\log_{10}(\\frac I{I_0})\\), biết \\(\\frac I{I_0}=100\\). Mức âm L bằng bao nhiêu?",
     "answer_key": "20 dB.",
     "worked_solution": "\\(L=10\\log_{10}100=10\\cdot2=20\\) dB.",
     "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
@@ -488,9 +488,9 @@
   {
     "item_id": "THPT-G11-SUPP-E01-P05",
     "content_version": "G11-SUPP-XG6-20261127-E01-P05",
-    "stem": "Theo mô hình \\(L=10\\log_{10}(I/I_0)\\) với cùng cường độ chuẩn \\(I_0>0\\), mức âm tăng 30 dB. Tỉ số cường độ mới/cũ bằng bao nhiêu?",
+    "stem": "Theo mô hình \\(L=10\\log_{10}(\\frac I{I_0})\\) với cùng cường độ chuẩn \\(I_0>0\\), mức âm tăng 30 dB. Tỉ số cường độ mới/cũ bằng bao nhiêu?",
     "answer_key": "1000.",
-    "worked_solution": "\\(L_2-L_1=10\\log_{10}(I_2/I_1)=30\\). Suy ra \\(\\log_{10}(I_2/I_1)=3\\) và \\(I_2/I_1=10^3=1000\\).",
+    "worked_solution": "\\(L_2-L_1=10\\log_{10}(\\frac{I_2}{I_1})=30\\). Suy ra \\(\\log_{10}(\\frac{I_2}{I_1})=3\\) và \\(\\frac{I_2}{I_1}=10^3=1000\\).",
     "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
     "skill_ids": [
       "G11-E01-DECIBEL_SCALE"
@@ -706,7 +706,7 @@
     "content_version": "G11-SUPP-XG6-20261127-E02-C02",
     "stem": "Cọc cao 2 m vuông góc nền ngang, bóng dài 2 m. Giả sử tia sáng thẳng, góc giữa tia sáng và nền bằng bao nhiêu?",
     "answer_key": "\\(45^\\circ\\)",
-    "worked_solution": "Cọc và bóng là hai cạnh góc vuông. Với góc \\(\\theta\\) giữa tia sáng và nền, \\(\\tan\\theta=2/2=1\\), suy ra \\(\\theta=45^\\circ\\).",
+    "worked_solution": "Cọc và bóng là hai cạnh góc vuông. Với góc \\(\\theta\\) giữa tia sáng và nền, \\(\\tan\\theta=\\frac{2}{2}=1\\), suy ra \\(\\theta=45^\\circ\\).",
     "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
     "skill_ids": [
       "G11-E02-LINE_PLANE_MEASURE"
@@ -758,7 +758,7 @@
   {
     "item_id": "THPT-G11-SUPP-E02-P02",
     "content_version": "G11-SUPP-XG6-20261127-E02-P02",
-    "stem": "Cọc cao 1 m vuông góc nền ngang, bóng dài 3 m. Với \\(\\theta\\) là góc giữa tia sáng và nền, một học sinh viết \\(\\sin\\theta=1/3\\). Cách sửa nào đúng?",
+    "stem": "Cọc cao 1 m vuông góc nền ngang, bóng dài 3 m. Với \\(\\theta\\) là góc giữa tia sáng và nền, một học sinh viết \\(\\sin\\theta=\\frac{1}{3}\\). Cách sửa nào đúng?",
     "answer_key": "\\(\\tan\\theta=\\frac13,\\quad\\sin\\theta=\\frac1{\\sqrt{10}}\\)",
     "worked_solution": "Cạnh đối dài 1 m, cạnh kề dài 3 m, cạnh huyền dài \\(\\sqrt{1^2+3^2}=\\sqrt{10}\\) m. Vì thế \\(\\tan\\theta=\\frac13\\) và \\(\\sin\\theta=\\frac1{\\sqrt{10}}\\). Bạn đã dùng cạnh kề thay cho cạnh huyền.",
     "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
@@ -976,7 +976,7 @@
     "content_version": "G11-SUPP-XG6-20261127-E02-P04",
     "stem": "Lăng trụ có diện tích đáy 12 cm², thể tích 60 cm³. Chiều cao bằng bao nhiêu?",
     "answer_key": "5 cm.",
-    "worked_solution": "\\(V=S_{\\text{đáy}}h\\) nên \\(h=60/12=5\\) cm. Không dùng hệ số một phần ba của hình chóp.",
+    "worked_solution": "\\(V=S_{\\text{đáy}}h\\) nên \\(h=\\frac{60}{12}=5\\) cm. Không dùng hệ số một phần ba của hình chóp.",
     "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
     "skill_ids": [
       "G11-E02-VOLUME_MODEL"
@@ -1200,7 +1200,7 @@
     "problem_type_id": null,
     "difficulty": "UNDERSTAND",
     "hints": [
-      "Đối số 3x phải tăng bao nhiêu để sin lặp lại?"
+      "Đối số \\(3x\\) phải tăng bao nhiêu để sin lặp lại?"
     ],
     "rubric": null,
     "interaction": {
@@ -1291,7 +1291,7 @@
       },
       {
         "id": "D",
-        "text": "\\(x\\in\\{\\pi/2;3\\pi/2\\}\\)"
+        "text": "\\(x\\in\\{\\frac\\pi2;\\frac{3\\pi}2\\}\\)"
       }
     ]
   },
@@ -1462,7 +1462,7 @@
     "content_version": "G11-YR-XG6-20261127-LIMIT-C01",
     "stem": "Tính \\(\\lim_{x\\to2}\\frac{x^2-4}{x-2}\\).",
     "answer_key": "4.",
-    "worked_solution": "Với \\(x\\ne2\\), \\(\\frac{x^2-4}{x-2}=x+2\\). Vì vậy giới hạn bằng 4. Không thay x=2 trực tiếp vào phân thức ban đầu.",
+    "worked_solution": "Với \\(x\\ne2\\), \\(\\frac{x^2-4}{x-2}=x+2\\). Vì vậy giới hạn bằng 4. Không thay \\(x=2\\) trực tiếp vào phân thức ban đầu.",
     "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
     "skill_ids": [
       "G11-YR-LIMIT_CONTINUITY"
@@ -1516,7 +1516,7 @@
     "content_version": "G11-YR-XG6-20261127-LIMIT-P01",
     "stem": "Cho \\(f(x)=\\begin{cases}x+2&x\\ne1\\\\a&x=1\\end{cases}\\). Tìm a để f liên tục tại 1.",
     "answer_key": "\\(a=3\\)",
-    "worked_solution": "\\(\\lim_{x\\to1}f(x)=\\lim_{x\\to1}(x+2)=3\\). Điều kiện liên tục là \\(f(1)=3\\), tức a=3.",
+    "worked_solution": "\\(\\lim_{x\\to1}f(x)=\\lim_{x\\to1}(x+2)=3\\). Điều kiện liên tục là \\(f(1)=3\\), tức \\(a=3\\).",
     "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
     "skill_ids": [
       "G11-YR-LIMIT_CONTINUITY"
@@ -1570,7 +1570,7 @@
     "content_version": "G11-YR-XG6-20261127-LIMIT-P02",
     "stem": "Tính \\(\\lim_{x\\to+\\infty}\\frac{3x^2+2}{x^2-1}\\).",
     "answer_key": "3.",
-    "worked_solution": "\\(\\frac{3x^2+2}{x^2-1}=\\frac{3+2/x^2}{1-1/x^2}\\). Khi x tiến đến dương vô cực, các số hạng chứa \\(1/x^2\\) tiến đến 0. Giới hạn là 3.",
+    "worked_solution": "\\(\\frac{3x^2+2}{x^2-1}=\\frac{3+\\frac2{x^2}}{1-\\frac1{x^2}}\\). Khi x tiến đến dương vô cực, các số hạng chứa \\(\\frac1{x^2}\\) tiến đến 0. Giới hạn là 3.",
     "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
     "skill_ids": [
       "G11-YR-LIMIT_CONTINUITY"
@@ -1623,8 +1623,8 @@
     "item_id": "THPT-G11-YR-EXPL-C01",
     "content_version": "G11-YR-XG6-20261127-EXPL-C01",
     "stem": "Giải \\(\\log_2(x-1)=3\\) và xác định điều kiện.",
-    "answer_key": "Điều kiện x>1; nghiệm x=9.",
-    "worked_solution": "Điều kiện \\(x-1>0\\iff x>1\\). Ta có \\(x-1=2^3=8\\) nên x=9, thỏa điều kiện.",
+    "answer_key": "Điều kiện \\(x>1\\); nghiệm \\(x=9\\).",
+    "worked_solution": "Điều kiện \\(x-1>0\\iff x>1\\). Ta có \\(x-1=2^3=8\\) nên \\(x=9\\), thỏa điều kiện.",
     "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
     "skill_ids": [
       "G11-YR-EXP_LOG_DOMAIN"
@@ -1657,19 +1657,19 @@
     "options": [
       {
         "id": "A",
-        "text": "Điều kiện x>0; nghiệm x=9."
+        "text": "Điều kiện \\(x>0\\); nghiệm \\(x=9\\)."
       },
       {
         "id": "B",
-        "text": "Điều kiện x>1; nghiệm x=7."
+        "text": "Điều kiện \\(x>1\\); nghiệm \\(x=7\\)."
       },
       {
         "id": "C",
-        "text": "Điều kiện x>1; nghiệm x=8."
+        "text": "Điều kiện \\(x>1\\); nghiệm \\(x=8\\)."
       },
       {
         "id": "D",
-        "text": "Điều kiện x>1; nghiệm x=9."
+        "text": "Điều kiện \\(x>1\\); nghiệm \\(x=9\\)."
       }
     ]
   },
@@ -1730,9 +1730,9 @@
   {
     "item_id": "THPT-G11-YR-EXPL-P02",
     "content_version": "G11-YR-XG6-20261127-EXPL-P02",
-    "stem": "Giải bất phương trình \\((1/2)^x\\ge(1/2)^3\\).",
+    "stem": "Giải bất phương trình \\((\\frac12)^x\\ge(\\frac12)^3\\).",
     "answer_key": "\\(x\\le3\\)",
-    "worked_solution": "Vì \\(0<1/2<1\\), hàm mũ nghịch biến. Do đó \\((1/2)^x\\ge(1/2)^3\\iff x\\le3\\).",
+    "worked_solution": "Vì \\(0<\\frac{1}{2}<1\\), hàm mũ nghịch biến. Do đó \\((\\frac12)^x\\ge(\\frac12)^3\\iff x\\le3\\).",
     "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
     "skill_ids": [
       "G11-YR-EXP_LOG_DOMAIN"
@@ -1794,7 +1794,7 @@
     "problem_type_id": null,
     "difficulty": "UNDERSTAND",
     "hints": [
-      "Tính hàm đạo hàm trước rồi thay x=1."
+      "Tính hàm đạo hàm trước rồi thay \\(x=1\\)."
     ],
     "rubric": null,
     "interaction": {
@@ -2054,9 +2054,9 @@
   {
     "item_id": "THPT-G11-YR-SPACE-P02",
     "content_version": "G11-YR-XG6-20261127-SPACE-P02",
-    "stem": "Trong hình lập phương \\(ABCD.A'B'C'D'\\) cạnh a>0, chọn đoạn vuông góc chung của AB và CC′ và khoảng cách tương ứng.",
+    "stem": "Trong hình lập phương \\(ABCD.A'B'C'D'\\) cạnh \\(a>0\\), chọn đoạn vuông góc chung của AB và CC′ và khoảng cách tương ứng.",
     "answer_key": "BC; khoảng cách a.",
-    "worked_solution": "B thuộc AB, C thuộc CC′. Vì đáy là hình vuông, \\(BC\\perp AB\\); vì CC′ vuông góc đáy, \\(BC\\perp CC'\\). Hai đường chéo nhau nên BC là đoạn vuông góc chung, khoảng cách bằng BC=a.",
+    "worked_solution": "B thuộc AB, C thuộc CC′. Vì đáy là hình vuông, \\(BC\\perp AB\\); vì CC′ vuông góc đáy, \\(BC\\perp CC'\\). Hai đường chéo nhau nên BC là đoạn vuông góc chung, khoảng cách bằng \\(BC=a\\).",
     "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
     "skill_ids": [
       "G11-YR-SPACE_PERP_DISTANCE"
@@ -2218,7 +2218,7 @@
     "content_version": "G11-YR-XG6-20261127-VOL-P02",
     "stem": "Hình chóp và lăng trụ có cùng diện tích đáy và chiều cao. Nếu thể tích chóp là 15 cm³ thì thể tích lăng trụ bằng bao nhiêu?",
     "answer_key": "45 cm³.",
-    "worked_solution": "Thể tích hình chóp bằng một phần ba thể tích lăng trụ cùng diện tích đáy và chiều cao. Vậy thể tích lăng trụ là 3 × 15 = 45 cm³.",
+    "worked_solution": "Thể tích hình chóp bằng một phần ba thể tích lăng trụ cùng diện tích đáy và chiều cao. Vậy thể tích lăng trụ là \\(3\\times15=45\\) cm³.",
     "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
     "skill_ids": [
       "G11-YR-SPACE_VOLUME"
@@ -2378,7 +2378,7 @@
   {
     "item_id": "THPT-G11-YR-STAT-P02",
     "content_version": "G11-YR-XG6-20261127-STAT-P02",
-    "stem": "Bảng ghép nhóm có tần số \\([0;10):4,\\ [10;20):8,\\ [20;30):8\\) (n=20). Ước lượng \\(Q_1,Q_3\\) bằng nội suy. Chọn cả kết quả và cách diễn giải đúng.",
+    "stem": "Bảng ghép nhóm có tần số \\([0;10):4,\\ [10;20):8,\\ [20;30):8\\) (\\(n=20\\)). Ước lượng \\(Q_1,Q_3\\) bằng nội suy. Chọn cả kết quả và cách diễn giải đúng.",
     "answer_key": "\\(Q_1\\approx11{,}25,\\ Q_3\\approx23{,}75\\); giả định số liệu phân bố đều trong mỗi nhóm.",
     "worked_solution": "Tần số tích lũy là 4, 12, 20. Vị trí \\(\\frac n4=5\\) thuộc nhóm \\([10;20)\\), nên \\(Q_1=10+\\frac{5-4}{8}\\cdot10=11{,}25\\) theo công thức tứ phân vị mẫu ghép nhóm. Vị trí \\(\\frac{3n}{4}=15\\) thuộc nhóm \\([20;30)\\), nên \\(Q_3=20+\\frac{15-12}{8}\\cdot10=23{,}75\\). Nội suy tương ứng với giả thiết phân bố đều trong nhóm. Các kết quả là ước lượng tứ phân vị của dữ liệu gốc, không khẳng định bằng giá trị tính từ từng quan sát ban đầu.",
     "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
@@ -2388,7 +2388,7 @@
     "problem_type_id": null,
     "difficulty": "APPLY",
     "hints": [
-      "Xác định nhóm chứa vị trí n/4 và 3n/4 bằng tần số tích lũy."
+      "Xác định nhóm chứa vị trí \\(\\frac n4\\) và \\(\\frac{3n}4\\) bằng tần số tích lũy."
     ],
     "rubric": null,
     "interaction": {
@@ -2756,9 +2756,9 @@
   {
     "item_id": "THPT-G11-YR-INT-P01",
     "content_version": "G11-YR-XG6-20261127-INT-P01",
-    "stem": "Một bạn kết luận giới hạn dạng \\(0/0\\) bằng 0; bạn khác giải phương trình logarit nhưng bỏ điều kiện đối số dương. Nên hướng dẫn mỗi bạn ôn lại nội dung nào?",
+    "stem": "Một bạn kết luận giới hạn dạng \\(\\frac{0}{0}\\) bằng 0; bạn khác giải phương trình logarit nhưng bỏ điều kiện đối số dương. Nên hướng dẫn mỗi bạn ôn lại nội dung nào?",
     "answer_key": "Bạn thứ nhất: xử lý dạng vô định của giới hạn; bạn thứ hai: điều kiện xác định logarit.",
-    "worked_solution": "Dạng \\(0/0\\) là dạng vô định, không tự xác định giới hạn bằng 0; cần biến đổi hoặc phương pháp phù hợp. Logarit \\(\\log_a x\\) xác định khi x>0 với a>0, a≠1. Hai lỗi thuộc hai kỹ năng khác nhau, nên cần hai hướng ôn riêng.",
+    "worked_solution": "Dạng \\(\\frac{0}{0}\\) là dạng vô định, không tự xác định giới hạn bằng 0; cần biến đổi hoặc phương pháp phù hợp. Logarit \\(\\log_a x\\) xác định khi \\(x>0\\) với \\(a>0\\), \\(a\\ne1\\). Hai lỗi thuộc hai kỹ năng khác nhau, nên cần hai hướng ôn riêng.",
     "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
     "skill_ids": [
       "G11-YR_CROSS_CHAPTER_REMEDIATION"
