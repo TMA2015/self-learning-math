@@ -1496,19 +1496,19 @@
     "options": [
       {
         "id": "A",
-        "text": "B(2;4)"
+        "text": "\\(B(2;4)\\)"
       },
       {
         "id": "B",
-        "text": "B(6;2)"
+        "text": "\\(B(6;2)\\)"
       },
       {
         "id": "C",
-        "text": "B(-2;-4)"
+        "text": "\\(B(-2;-4)\\)"
       },
       {
         "id": "D",
-        "text": "B(6;-4)"
+        "text": "\\(B(6;-4)\\)"
       }
     ]
   },
@@ -1569,9 +1569,9 @@
   {
     "item_id": "THPT-G10-B10-P04",
     "content_version": "SGK-G10-CHIV-BANK-CANDIDATE-20261127-THPT-G10-B10-P04",
-    "stem": "Cho \\(A(-2;1)\\), \\(B(4;3)\\) và \\(G(1;2)\\). Tìm tọa độ C sao cho G là trọng tâm của tam giác ABC. Có thực sự tồn tại tam giác không suy biến thỏa mãn không? Nếu thay G bằng \\(G'(1;3)\\), tìm đỉnh C' tương ứng và kiểm tra lại điều kiện tạo thành tam giác. Chọn phương án đúng; tự giải thích trước khi đối chiếu.",
+    "stem": "Cho \\(A(-2;1)\\), \\(B(4;3)\\) và \\(G(1;2)\\). Tìm tọa độ C sao cho G là trọng tâm của tam giác ABC. Có thực sự tồn tại tam giác không suy biến thỏa mãn không? Nếu thay G bằng \\(\\(G'(1;3)\\)\\), tìm đỉnh C' tương ứng và kiểm tra lại điều kiện tạo thành tam giác. Chọn phương án đúng; tự giải thích trước khi đối chiếu.",
     "answer_key": "Trường hợp G: ứng viên \\(C(1;2)\\) nằm trên AB, nên không tồn tại tam giác không suy biến. Trường hợp G': \\(C'(1;5)\\); A,B,C' không thẳng hàng, nên tạo thành tam giác có trọng tâm G'.",
-    "worked_solution": "Nếu ABC là tam giác có trọng tâm G thì \\(x_C=3x_G-x_A-x_B\\), \\(y_C=3y_G-y_A-y_B\\). Với G(1;2), ta được \\(C(3-(-2)-4;6-1-3)=C(1;2)\\). Điểm này đúng bằng trung điểm của AB, vì trung điểm là \\((1;2)\\). Do A,B,C thẳng hàng, không có tam giác không suy biến thỏa mãn. Với G'(1;3), công thức cho \\(C'(1;9-1-3)=C'(1;5)\\). Ta có \\(\\overrightarrow{AB}=(6;2)\\), \\(\\overrightarrow{AC'}=(3;4)\\). Hai vectơ không cùng phương: nếu AC' bằng một nửa AB thì tung độ phải bằng 1, không phải 4. Vậy A,B,C' không thẳng hàng. Kiểm lại trung bình ba hoành độ là 1, ba tung độ là 3, nên trọng tâm đúng là G'. Công thức tọa độ chỉ cho ứng viên; cần kiểm giả thiết tam giác trước khi kết luận.",
+    "worked_solution": "Nếu ABC là tam giác có trọng tâm G thì \\(x_C=3x_G-x_A-x_B\\), \\(y_C=3y_G-y_A-y_B\\). Với \\(G(1;2)\\), ta được \\(C(3-(-2)-4;6-1-3)=C(1;2)\\). Điểm này đúng bằng trung điểm của AB, vì trung điểm là \\((1;2)\\). Do A,B,C thẳng hàng, không có tam giác không suy biến thỏa mãn. Với \\(G'(1;3)\\), công thức cho \\(C'(1;9-1-3)=C'(1;5)\\). Ta có \\(\\overrightarrow{AB}=(6;2)\\), \\(\\overrightarrow{AC'}=(3;4)\\). Hai vectơ không cùng phương: nếu \\(\\overrightarrow{AC'}=\\frac12\\overrightarrow{AB}\\) thì tung độ phải bằng 1, không phải 4. Vậy A,B,C' không thẳng hàng. Kiểm lại trung bình ba hoành độ là 1, ba tung độ là 3, nên trọng tâm đúng là G'. Công thức tọa độ chỉ cho ứng viên; cần kiểm giả thiết tam giác trước khi kết luận.",
     "skill_ids": [
       "G10-B10-MIDPOINT_CENTROID"
     ],
@@ -1579,7 +1579,7 @@
     "difficulty": "APPLY",
     "hints": [
       "Giải ngược công thức tọa độ trọng tâm để tìm C.",
-      "Sau khi tìm điểm, kiểm xem AB và AC có cùng phương hay không."
+      "Sau khi tìm điểm, kiểm xem \\(\\overrightarrow{AB}\\) và \\(\\overrightarrow{AC}\\) có cùng phương hay không."
     ],
     "rubric": null,
     "interaction": {
@@ -1605,19 +1605,19 @@
     "options": [
       {
         "id": "A",
-        "text": "C(1;2), C'(1;5), cả hai đều tạo tam giác."
+        "text": "\\(C(1;2)\\), \\(C'(1;5)\\), cả hai đều tạo tam giác."
       },
       {
         "id": "B",
-        "text": "C(1;2), C'(1;3), chỉ trường hợp đầu tạo tam giác."
+        "text": "\\(C(1;2)\\), \\(C'(1;3)\\), chỉ trường hợp đầu tạo tam giác."
       },
       {
         "id": "C",
-        "text": "C(1;2) nằm trên AB, không có tam giác; C'(1;5) tạo tam giác."
+        "text": "\\(C(1;2)\\) nằm trên AB, không có tam giác; \\(C'(1;5)\\) tạo tam giác."
       },
       {
         "id": "D",
-        "text": "C(-1;-2), C'(-1;1), cả hai tạo tam giác."
+        "text": "\\(C(-1;-2)\\), \\(C'(-1;1)\\), cả hai tạo tam giác."
       }
     ]
   },
@@ -2435,11 +2435,11 @@
     "options": [
       {
         "id": "A",
-        "text": "\\(\\overrightarrow{AB}\\) = \\(\\overrightarrow{DC}\\); \\(\\overrightarrow{CD}\\) ngược hướng \\(\\overrightarrow{AB}\\)."
+        "text": "\\(\\overrightarrow{AB}=\\overrightarrow{DC}\\); \\(\\overrightarrow{CD}\\) ngược hướng \\(\\overrightarrow{AB}\\)."
       },
       {
         "id": "B",
-        "text": "\\(\\overrightarrow{AB}\\) = \\(\\overrightarrow{CD}\\); \\(\\overrightarrow{DC}\\) ngược hướng \\(\\overrightarrow{AB}\\)."
+        "text": "\\(\\overrightarrow{AB}=\\overrightarrow{CD}\\); \\(\\overrightarrow{DC}\\) ngược hướng \\(\\overrightarrow{AB}\\)."
       },
       {
         "id": "C",
@@ -2633,7 +2633,7 @@
     "content_version": "SGK-G10-CHIV-BANK-CANDIDATE-20261127-THPT-G10-CHIV-TRY08",
     "stem": "Cho ba điểm A,B,C bất kỳ. Rút gọn \\(\\overrightarrow{AB}-\\overrightarrow{AC}\\) thành vectơ có hai chữ cái. Chọn phương án đúng; tự giải thích trước khi đối chiếu.",
     "answer_key": "CB⃗.",
-    "worked_solution": "**Kết quả:** \\(\\overrightarrow{CB}\\).\n\n**Vì sao:** Trừ \\(\\overrightarrow{AC}\\) tức là cộng vectơ đối \\(\\overrightarrow{CA}\\). Đổi thứ tự hai số hạng rồi dùng quy tắc ba điểm:\n\\[\n\\overrightarrow{AB}-\\overrightarrow{AC}=\\overrightarrow{CA}+\\overrightarrow{AB}=\\overrightarrow{CB}.\n\\]\nĐừng đảo kết quả thành \\(\\overrightarrow{BC}\\), vì đó là vectơ đối.",
+    "worked_solution": "**Kết quả:** \\(\\overrightarrow{CB}\\).\n\n**Vì sao:** Trừ \\(\\overrightarrow{AC}\\) tức là cộng vectơ đối \\(\\overrightarrow{CA}\\). Đổi thứ tự hai số hạng rồi dùng quy tắc ba điểm:\n\n\\[\n\\overrightarrow{AB}-\\overrightarrow{AC}=\\overrightarrow{CA}+\\overrightarrow{AB}=\\overrightarrow{CB}.\n\\]\n\nĐừng đảo kết quả thành \\(\\overrightarrow{BC}\\), vì đó là vectơ đối.",
     "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
     "skill_ids": [
       "G10-B08-OPPOSITE-SUBTRACTION"
@@ -2690,7 +2690,7 @@
   {
     "item_id": "THPT-G10-CHIV-TRY09",
     "content_version": "SGK-G10-CHIV-BANK-CANDIDATE-20261127-THPT-G10-CHIV-TRY09",
-    "stem": "Trên đường thẳng chọn A=0 m, B=8 m và M là trung điểm. Lấy \\(\\vec e\\) là vectơ đơn vị dài 1 m hướng từ A đến B. Viết hai vectơ \\(\\overrightarrow{MA}\\), \\(\\overrightarrow{MB}\\) theo \\(\\vec e\\) và tính tổng. Chọn phương án đúng; tự giải thích trước khi đối chiếu.",
+    "stem": "Trên đường thẳng chọn \\(A=0\\,\\mathrm m\\), \\(B=8\\,\\mathrm m\\) và M là trung điểm. Lấy \\(\\vec e\\) là vectơ đơn vị dài 1 m hướng từ A đến B. Viết hai vectơ \\(\\overrightarrow{MA}\\), \\(\\overrightarrow{MB}\\) theo \\(\\vec e\\) và tính tổng. Chọn phương án đúng; tự giải thích trước khi đối chiếu.",
     "answer_key": "MA⃗=−4e⃗; MB⃗=4e⃗; tổng bằng 0⃗.",
     "worked_solution": "**Kết quả:** \\(\\overrightarrow{MA}=-4\\vec e\\), \\(\\overrightarrow{MB}=4\\vec e\\), nên tổng bằng \\(\\vec0\\). Mỗi vectơ có độ dài 4 m.\n\n**Vì sao:** Đặt M ở tọa độ 4 m. Hai độ dời là các bội đối nhau của vectơ đơn vị \\(\\vec e\\), do đó tổng triệt tiêu. Không đồng nhất vectơ với một số đo độ dài.",
     "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
@@ -2738,11 +2738,11 @@
       },
       {
         "id": "C",
-        "text": "MA cùng chiều e, MB ngược chiều e; tổng \\(\\vec 0\\)."
+        "text": "\\(\\overrightarrow{MA}\\) cùng chiều \\(\\vec e\\), \\(\\overrightarrow{MB}\\) ngược chiều \\(\\vec e\\); tổng \\(\\vec 0\\)."
       },
       {
         "id": "D",
-        "text": "MA và MB đều bằng \\(-4\\vec e\\)."
+        "text": "\\(\\overrightarrow{MA}\\) và \\(\\overrightarrow{MB}\\) đều bằng \\(-4\\vec e\\)."
       }
     ]
   },
@@ -3044,7 +3044,7 @@
   {
     "item_id": "THPT-G10-CHIV-TRY15",
     "content_version": "SGK-G10-CHIV-BANK-CANDIDATE-20261127-THPT-G10-CHIV-TRY15",
-    "stem": "Trong tam giác ABC, M là trung điểm BC, G là trọng tâm; nếu AM=9 cm thì AG bằng bao nhiêu? Viết \\(\\overrightarrow{AG}\\) theo \\(\\overrightarrow{AM}\\). Chọn phương án đúng; tự giải thích trước khi đối chiếu.",
+    "stem": "Trong tam giác ABC, M là trung điểm BC, G là trọng tâm; nếu \\(AM=9\\,\\mathrm{cm}\\) thì AG bằng bao nhiêu? Viết \\(\\overrightarrow{AG}\\) theo \\(\\overrightarrow{AM}\\). Chọn phương án đúng; tự giải thích trước khi đối chiếu.",
     "answer_key": "AG=6 cm; AG⃗=(2/3)AM⃗.",
     "worked_solution": "**Kết quả:** AG=6 cm và \\(\\overrightarrow{AG}=\\frac23\\overrightarrow{AM}\\).\n\n**Vì sao:** G nằm giữa A và M, AG:GM=2:1 nên AM gồm 3 phần, AG chiếm 2 phần. Hai vectơ A→G, A→M cùng hướng.",
     "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
@@ -3103,7 +3103,7 @@
   {
     "item_id": "THPT-G10-CHIV-TRY16",
     "content_version": "SGK-G10-CHIV-BANK-CANDIDATE-20261127-THPT-G10-CHIV-TRY16",
-    "stem": "Cho A(-3;2), B(2;-1). Tìm tọa độ \\(\\overrightarrow{AB}\\) và \\(\\overrightarrow{BA}\\). Chọn phương án đúng; tự giải thích trước khi đối chiếu.",
+    "stem": "Cho \\(A(-3;2)\\), \\(B(2;-1)\\). Tìm tọa độ \\(\\overrightarrow{AB}\\) và \\(\\overrightarrow{BA}\\). Chọn phương án đúng; tự giải thích trước khi đối chiếu.",
     "answer_key": "AB⃗=(5;−3), BA⃗=(−5;3).",
     "worked_solution": "**Kết quả:** \\(\\overrightarrow{AB}=(5;-3)\\), \\(\\overrightarrow{BA}=(-5;3)\\).\n\n**Vì sao:** 2−(−3)=5 và −1−2=−3. Đảo điểm đầu/cuối làm vectơ đối.",
     "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
@@ -3143,19 +3143,19 @@
     "options": [
       {
         "id": "A",
-        "text": "(5;-3) và (-5;3)."
+        "text": "\\((5;-3)\\) và \\((-5;3)\\)."
       },
       {
         "id": "B",
-        "text": "(-5;3) và (5;-3)."
+        "text": "\\((-5;3)\\) và \\((5;-3)\\)."
       },
       {
         "id": "C",
-        "text": "(-1;1) và (1;-1)."
+        "text": "\\((-1;1)\\) và \\((1;-1)\\)."
       },
       {
         "id": "D",
-        "text": "(5;3) và (-5;-3)."
+        "text": "\\((5;3)\\) và \\((-5;-3)\\)."
       }
     ]
   },
@@ -3202,26 +3202,26 @@
     "options": [
       {
         "id": "A",
-        "text": "(3;1)"
+        "text": "\\((3;1)\\)"
       },
       {
         "id": "B",
-        "text": "(5;-5)"
+        "text": "\\((5;-5)\\)"
       },
       {
         "id": "C",
-        "text": "(5;1)"
+        "text": "\\((5;1)\\)"
       },
       {
         "id": "D",
-        "text": "(3;-5)"
+        "text": "\\((3;-5)\\)"
       }
     ]
   },
   {
     "item_id": "THPT-G10-CHIV-TRY18",
     "content_version": "SGK-G10-CHIV-BANK-CANDIDATE-20261127-THPT-G10-CHIV-TRY18",
-    "stem": "Cho A(1;2), B(4;6). Khoảng cách AB là 7 hay 5 đơn vị? Chọn phương án đúng; tự giải thích trước khi đối chiếu.",
+    "stem": "Cho \\(A(1;2)\\), \\(B(4;6)\\). Khoảng cách AB là 7 hay 5 đơn vị? Chọn phương án đúng; tự giải thích trước khi đối chiếu.",
     "answer_key": "5 đơn vị.",
     "worked_solution": "**Kết quả:** 5 đơn vị.\n\n**Vì sao:** \\(\\overrightarrow{AB}=(3;4)\\), nên \\(AB=|\\overrightarrow{AB}|=\\sqrt{3^2+4^2}=5\\). 7 là tổng độ dài hai chặng theo hai trục, không phải khoảng cách thẳng.",
     "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
@@ -3280,7 +3280,7 @@
   {
     "item_id": "THPT-G10-CHIV-TRY19",
     "content_version": "SGK-G10-CHIV-BANK-CANDIDATE-20261127-THPT-G10-CHIV-TRY19",
-    "stem": "Với \\(\\vec u=(2;1)\\), \\(\\vec v=(6;3)\\), \\(\\vec w=(6;4)\\). Vectơ nào cùng phương với u (biết cả ba đều khác 0)? Chọn phương án đúng; tự giải thích trước khi đối chiếu.",
+    "stem": "Với \\(\\vec u=(2;1)\\), \\(\\vec v=(6;3)\\), \\(\\vec w=(6;4)\\). Vectơ nào cùng phương với \\(\\vec u\\) (biết cả ba đều khác 0)? Chọn phương án đúng; tự giải thích trước khi đối chiếu.",
     "answer_key": "Chỉ v⃗ cùng phương với u⃗ (v⃗=3u⃗).",
     "worked_solution": "**Kết quả:** Chỉ \\(\\vec v\\) cùng phương với \\(\\vec u\\), vì \\(\\vec v=3\\vec u\\); \\(\\vec w\\) không cùng phương.\n\n**Vì sao:** Cặp (6,4) có tỉ số x=3 nhưng y=4, không thể tìm cùng k cho hai tọa độ.",
     "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
@@ -3332,14 +3332,14 @@
       },
       {
         "id": "D",
-        "text": "Chỉ \\(\\vec v\\), vì \\(\\vec v\\) = \\(3\\vec u\\)."
+        "text": "Chỉ \\(\\vec v\\), vì \\(\\vec v=3\\vec u\\)."
       }
     ]
   },
   {
     "item_id": "THPT-G10-CHIV-TRY20",
     "content_version": "SGK-G10-CHIV-BANK-CANDIDATE-20261127-THPT-G10-CHIV-TRY20",
-    "stem": "Cho A(-2;4), B(4;0), C(1;5). Tính trung điểm M của AB và trọng tâm G của ABC. Chọn phương án đúng; tự giải thích trước khi đối chiếu.",
+    "stem": "Cho \\(A(-2;4)\\), \\(B(4;0)\\), \\(C(1;5)\\). Tính trung điểm M của AB và trọng tâm G của ABC. Chọn phương án đúng; tự giải thích trước khi đối chiếu.",
     "answer_key": "M(1;2), G(1;3).",
     "worked_solution": "**Kết quả:** \\(M=(1;2)\\), \\(G=(1;3)\\).\n\n**Vì sao:** M: ((−2+4)/2;(4+0)/2)=(1;2); G: ((−2+4+1)/3;(4+0+5)/3)=(1;3).",
     "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
@@ -3379,19 +3379,19 @@
     "options": [
       {
         "id": "A",
-        "text": "M(1;2), G(1;3)."
+        "text": "\\(M(1;2)\\), \\(G(1;3)\\)."
       },
       {
         "id": "B",
-        "text": "M(1;3), G(1;2)."
+        "text": "\\(M(1;3)\\), \\(G(1;2)\\)."
       },
       {
         "id": "C",
-        "text": "M(2;4), G(3;9)."
+        "text": "\\(M(2;4)\\), \\(G(3;9)\\)."
       },
       {
         "id": "D",
-        "text": "M(1;2), G(1;5)."
+        "text": "\\(M(1;2)\\), \\(G(1;5)\\)."
       }
     ]
   },
@@ -3457,7 +3457,7 @@
   {
     "item_id": "THPT-G10-CHIV-TRY21",
     "content_version": "SGK-G10-CHIV-BANK-CANDIDATE-20261127-THPT-G10-CHIV-TRY21",
-    "stem": "Cho \\(|\\vec u|=2\\), \\(|\\vec v|=3\\), góc giữa hai vectơ là 120°. Tích vô hướng âm hay dương, bằng bao nhiêu? Chọn phương án đúng; tự giải thích trước khi đối chiếu.",
+    "stem": "Cho \\(\\lVert\\vec u\\rVert=2\\), \\(\\lVert\\vec v\\rVert=3\\), góc giữa hai vectơ là 120°. Tích vô hướng âm hay dương, bằng bao nhiêu? Chọn phương án đúng; tự giải thích trước khi đối chiếu.",
     "answer_key": "u⃗·v⃗=−3, tích âm.",
     "worked_solution": "**Kết quả:** \\(\\vec u\\cdot\\vec v=2\\cdot3\\cdot\\cos120^\\circ=-3\\).\n\n**Vì sao:** Khi đưa hai vectơ về chung điểm đầu, góc giữa chúng đã cho là \\(120^\\circ\\), một góc tù, nên côsin âm: \\(\\cos120^\\circ=-\\frac12\\). Không thay góc này bằng góc bù \\(60^\\circ\\), vì sẽ đổi dấu tích vô hướng.",
     "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
@@ -3470,7 +3470,7 @@
     "problem_type_id": null,
     "difficulty": "UNDERSTAND",
     "hints": [
-      "Nhân hai độ dài với cos 120°."
+      "Nhân hai độ dài với \\(\\cos120^\\circ\\)."
     ],
     "rubric": null,
     "interaction": {
@@ -3647,7 +3647,7 @@
     "problem_type_id": null,
     "difficulty": "APPLY",
     "hints": [
-      "Dùng cos 180° và cos 90°."
+      "Dùng \\(\\cos180^\\circ\\) và \\(\\cos90^\\circ\\)."
     ],
     "rubric": null,
     "interaction": {
@@ -3695,7 +3695,7 @@
     "content_version": "SGK-G10-CHIV-BANK-CANDIDATE-20261127-THPT-G10-CHIV-TRY-FORCE-TR01",
     "stem": "Hai lực bằng nhau, mỗi lực \\(4\\,\\mathrm N\\), tạo góc \\(60^\\circ\\). Muốn vòng móc cân bằng, lực thứ ba phải có **độ lớn và chiều** như thế nào? Hãy dự đoán hướng trước khi tính. Chọn phương án đúng; tự giải thích trước khi đối chiếu.",
     "answer_key": "Lực thứ ba có độ lớn 4√3 N, ngược hướng hợp lực F₁+F₂.",
-    "worked_solution": "**Kết quả:** Đặt \\(\\vec R=\\vec F_1+\\vec F_2\\). Theo tính chất tích vô hướng,\n\\[\n\\lVert\\vec R\\rVert^2=4^2+4^2+2\\cdot4\\cdot4\\cos60^\\circ=48.\n\\]\nHai lực có cùng độ lớn nên hợp lực hướng theo tia phân giác trong của góc giữa chúng. Để cân bằng, cần \\(\\vec F_1+\\vec F_2+\\vec F_3=\\vec0\\), tức \\(\\vec F_3=-\\vec R\\). Vậy lực thứ ba có độ lớn \\(4\\sqrt3\\,\\mathrm N\\) và ngược hướng hợp lực.\n\n**Vì sao:** Cần triệt tiêu cả độ lớn lẫn hướng của hợp lực. Không cộng \\(4+4\\) thành độ lớn hợp lực vì hai lực không cùng hướng.",
+    "worked_solution": "**Kết quả:** Đặt \\(\\vec R=\\vec F_1+\\vec F_2\\). Theo tính chất tích vô hướng,\n\n\\[\n\\lVert\\vec R\\rVert^2=4^2+4^2+2\\cdot4\\cdot4\\cos60^\\circ=48.\n\\]\n\nHai lực có cùng độ lớn nên hợp lực hướng theo tia phân giác trong của góc giữa chúng. Để cân bằng, cần \\(\\vec F_1+\\vec F_2+\\vec F_3=\\vec0\\), tức \\(\\vec F_3=-\\vec R\\). Vậy lực thứ ba có độ lớn \\(4\\sqrt3\\,\\mathrm N\\) và ngược hướng hợp lực.\n\n**Vì sao:** Cần triệt tiêu cả độ lớn lẫn hướng của hợp lực. Không cộng \\(4+4\\) thành độ lớn hợp lực vì hai lực không cùng hướng.",
     "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
     "skill_ids": [
       "G10-B11-GEOMETRIC_DOT"
