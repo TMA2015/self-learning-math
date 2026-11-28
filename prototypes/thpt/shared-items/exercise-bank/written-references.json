@@ -5561,9 +5561,11 @@
   {
     "item_id": "THPT-G11-CHVIII-B28-W02-ANCHOR",
     "source": {
-      "blob": "fde4f8be91b5884b4559fef59fde46cf826c2bc9",
+      "blob": "b1e5004e99402b0c953c254965cc4eab00c7010d",
       "heading_id": "THPT-G11-CHVIII-B28-W02-ANCHOR",
-      "revision_scope": "HISTORICAL_CANONICAL_PRESERVED_MATH_RUBRIC_REVIEWED_NOTATION_AND_CUTOVER_PENDING"
+      "revision_scope": "XG5_08_3_CANONICAL_BANK_CORRECTION_HISTORICAL_PROJECTION_PRESERVED",
+      "path": "prototypes/thpt/shared-items/exercise-bank/written/THPT-G11-CHVIII-B28-W02-ANCHOR.md",
+      "previous_source_blob": "fde4f8be91b5884b4559fef59fde46cf826c2bc9"
     },
     "existing_library_projection": {
       "path": "docs/thpt-preview/thu-vien/tu-luan-g11-chuong-viii.md",
@@ -5578,7 +5580,7 @@
       "G11-B28-INDEPENDENCE",
       "G11-B28-DISJOINT"
     ],
-    "content_version": "SGK-G11-CHVIII-WRITTEN-CANDIDATE-20261127-THPT-G11-CHVIII-B28-W02-ANCHOR",
+    "content_version": "SGK-G11-CHVIII-WRITTEN-CANDIDATE-20261127-THPT-G11-CHVIII-B28-W02-ANCHOR.XG5",
     "status": "AUTHOR_WRITTEN_CANDIDATE_SOURCE_REVIEWED"
   },
   {
@@ -5610,9 +5612,11 @@
   {
     "item_id": "THPT-G11-CHVIII-B29-W02-ANCHOR",
     "source": {
-      "blob": "fde4f8be91b5884b4559fef59fde46cf826c2bc9",
+      "blob": "0332e5b37a4f74a4172db36545b834cbb6cbb45d",
       "heading_id": "THPT-G11-CHVIII-B29-W02-ANCHOR",
-      "revision_scope": "HISTORICAL_CANONICAL_PRESERVED_MATH_RUBRIC_REVIEWED_NOTATION_AND_CUTOVER_PENDING"
+      "revision_scope": "XG5_08_3_CANONICAL_BANK_CORRECTION_HISTORICAL_PROJECTION_PRESERVED",
+      "path": "prototypes/thpt/shared-items/exercise-bank/written/THPT-G11-CHVIII-B29-W02-ANCHOR.md",
+      "previous_source_blob": "fde4f8be91b5884b4559fef59fde46cf826c2bc9"
     },
     "existing_library_projection": {
       "path": "docs/thpt-preview/thu-vien/tu-luan-g11-chuong-viii.md",
@@ -5627,7 +5631,7 @@
       "G11-B29-PROBABILITY_BOUNDS",
       "G11-B29-ADDITION_OVERLAP"
     ],
-    "content_version": "SGK-G11-CHVIII-WRITTEN-CANDIDATE-20261127-THPT-G11-CHVIII-B29-W02-ANCHOR",
+    "content_version": "SGK-G11-CHVIII-WRITTEN-CANDIDATE-20261127-THPT-G11-CHVIII-B29-W02-ANCHOR.XG5",
     "status": "AUTHOR_WRITTEN_CANDIDATE_SOURCE_REVIEWED"
   },
   {
@@ -5659,9 +5663,11 @@
   {
     "item_id": "THPT-G11-CHVIII-B30-W01",
     "source": {
-      "blob": "fde4f8be91b5884b4559fef59fde46cf826c2bc9",
+      "blob": "cb1c8007915d7b731a14be8645c3b6a2b87b2aaf",
       "heading_id": "THPT-G11-CHVIII-B30-W01",
-      "revision_scope": "HISTORICAL_CANONICAL_PRESERVED_MATH_RUBRIC_REVIEWED_NOTATION_AND_CUTOVER_PENDING"
+      "revision_scope": "XG5_08_3_CANONICAL_BANK_CORRECTION_HISTORICAL_PROJECTION_PRESERVED",
+      "path": "prototypes/thpt/shared-items/exercise-bank/written/THPT-G11-CHVIII-B30-W01.md",
+      "previous_source_blob": "fde4f8be91b5884b4559fef59fde46cf826c2bc9"
     },
     "existing_library_projection": {
       "path": "docs/thpt-preview/thu-vien/tu-luan-g11-chuong-viii.md",
@@ -5676,15 +5682,17 @@
       "G11-B30-MULTIPLY_INDEPENDENT",
       "G11-B30-REPEATED_TRIALS"
     ],
-    "content_version": "SGK-G11-CHVIII-WRITTEN-CANDIDATE-20261127-THPT-G11-CHVIII-B30-W01",
+    "content_version": "SGK-G11-CHVIII-WRITTEN-CANDIDATE-20261127-THPT-G11-CHVIII-B30-W01.XG5",
     "status": "AUTHOR_WRITTEN_CANDIDATE_SOURCE_REVIEWED"
   },
   {
     "item_id": "THPT-G11-CHVIII-B30-W02-ANCHOR",
     "source": {
-      "blob": "fde4f8be91b5884b4559fef59fde46cf826c2bc9",
+      "blob": "91c32d22ffeebd0b47899080101f6e72c299da1f",
       "heading_id": "THPT-G11-CHVIII-B30-W02-ANCHOR",
-      "revision_scope": "HISTORICAL_CANONICAL_PRESERVED_MATH_RUBRIC_REVIEWED_NOTATION_AND_CUTOVER_PENDING"
+      "revision_scope": "XG5_08_3_CANONICAL_BANK_CORRECTION_HISTORICAL_PROJECTION_PRESERVED",
+      "path": "prototypes/thpt/shared-items/exercise-bank/written/THPT-G11-CHVIII-B30-W02-ANCHOR.md",
+      "previous_source_blob": "fde4f8be91b5884b4559fef59fde46cf826c2bc9"
     },
     "existing_library_projection": {
       "path": "docs/thpt-preview/thu-vien/tu-luan-g11-chuong-viii.md",
@@ -5699,15 +5707,17 @@
       "G11-B30-AT_LEAST_ONE",
       "G11-B30-MULTIPLY_INDEPENDENT"
     ],
-    "content_version": "SGK-G11-CHVIII-WRITTEN-CANDIDATE-20261127-THPT-G11-CHVIII-B30-W02-ANCHOR",
+    "content_version": "SGK-G11-CHVIII-WRITTEN-CANDIDATE-20261127-THPT-G11-CHVIII-B30-W02-ANCHOR.XG5",
     "status": "AUTHOR_WRITTEN_CANDIDATE_SOURCE_REVIEWED"
   },
   {
     "item_id": "THPT-G11-CHVIII-CHVIII-W01-ANCHOR",
     "source": {
-      "blob": "fde4f8be91b5884b4559fef59fde46cf826c2bc9",
+      "blob": "757d1159f3ddf8e9bac54e0fd6fbeadfef1b0431",
       "heading_id": "THPT-G11-CHVIII-CHVIII-W01-ANCHOR",
-      "revision_scope": "HISTORICAL_CANONICAL_PRESERVED_MATH_RUBRIC_REVIEWED_NOTATION_AND_CUTOVER_PENDING"
+      "revision_scope": "XG5_08_3_CANONICAL_BANK_CORRECTION_HISTORICAL_PROJECTION_PRESERVED",
+      "path": "prototypes/thpt/shared-items/exercise-bank/written/THPT-G11-CHVIII-CHVIII-W01-ANCHOR.md",
+      "previous_source_blob": "fde4f8be91b5884b4559fef59fde46cf826c2bc9"
     },
     "existing_library_projection": {
       "path": "docs/thpt-preview/thu-vien/tu-luan-g11-chuong-viii.md",
@@ -5723,7 +5733,7 @@
       "G11-B29-ADDITION_OVERLAP",
       "G11-B29-COMPLEMENT_PROB"
     ],
-    "content_version": "SGK-G11-CHVIII-WRITTEN-CANDIDATE-20261127-THPT-G11-CHVIII-CHVIII-W01-ANCHOR",
+    "content_version": "SGK-G11-CHVIII-WRITTEN-CANDIDATE-20261127-THPT-G11-CHVIII-CHVIII-W01-ANCHOR.XG5",
     "status": "AUTHOR_WRITTEN_CANDIDATE_SOURCE_REVIEWED"
   },
   {
