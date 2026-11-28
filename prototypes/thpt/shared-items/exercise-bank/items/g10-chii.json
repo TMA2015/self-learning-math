@@ -914,7 +914,7 @@
       },
       {
         "id": "C",
-        "text": "(a) và (c), vì không chứa tích xy."
+        "text": "(a) và (c), vì không chứa tích \\(xy\\)."
       },
       {
         "id": "D",
@@ -925,7 +925,7 @@
   {
     "item_id": "THPT-G10-CHII-TRY02",
     "content_version": "SGK-G10-CHII-BANK-CANDIDATE-20261127-THPT-G10-CHII-TRY02",
-    "stem": "Với \\(x+2y\\le6\\), trong \\(A(2,2)\\), \\(B(3,2)\\), \\(C(0,0)\\), những điểm nào là nghiệm? Điểm nào nằm đúng trên đường biên? Chọn phương án đúng; tự giải thích trước khi đối chiếu.",
+    "stem": "Với \\(x+2y\\le6\\), trong \\(A(2;2)\\), \\(B(3;2)\\), \\(C(0;0)\\), những điểm nào là nghiệm? Điểm nào nằm đúng trên đường biên? Chọn phương án đúng; tự giải thích trước khi đối chiếu.",
     "answer_key": "A và C là nghiệm; A nằm trên biên.",
     "worked_solution": "**A và C** là nghiệm. A nằm trên biên vì \\(2+2\\cdot2=6\\); B không là nghiệm vì \\(3+2\\cdot2=7>6\\). C nằm trong miền vì \\(0\\le6\\).",
     "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
@@ -985,7 +985,7 @@
   {
     "item_id": "THPT-G10-CHII-TRY03",
     "content_version": "SGK-G10-CHII-BANK-CANDIDATE-20261127-THPT-G10-CHII-TRY03",
-    "stem": "Với \\(3x+y<6\\), đường biên là gì, vẽ nét liền hay nét đứt? Điểm \\((2,0)\\) có thuộc miền nghiệm không? Chọn phương án đúng; tự giải thích trước khi đối chiếu.",
+    "stem": "Với \\(3x+y<6\\), đường biên là gì, vẽ nét liền hay nét đứt? Điểm \\((2;0)\\) có thuộc miền nghiệm không? Chọn phương án đúng; tự giải thích trước khi đối chiếu.",
     "answer_key": "Biên 3x+y=6, nét đứt; (2,0) không thuộc miền nghiệm.",
     "worked_solution": "Đường biên là \\(3x+y=6\\), phải vẽ **nét đứt**. \\((2,0)\\) cho \\(3\\cdot2+0=6\\), không thỏa \\(<6\\); đó là điểm trên đường biên **không được lấy**.",
     "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
@@ -1025,26 +1025,26 @@
     "options": [
       {
         "id": "A",
-        "text": "\\(3x+y=6\\); nét liền; (2;0) thuộc miền."
+        "text": "\\(3x+y=6\\); nét liền; \\((2;0)\\) thuộc miền."
       },
       {
         "id": "B",
-        "text": "\\(3x+y=0\\); nét đứt; (2;0) không thuộc miền."
+        "text": "\\(3x+y=0\\); nét đứt; \\((2;0)\\) không thuộc miền."
       },
       {
         "id": "C",
-        "text": "\\(3x+y=6\\); nét đứt; (2;0) không thuộc miền."
+        "text": "\\(3x+y=6\\); nét đứt; \\((2;0)\\) không thuộc miền."
       },
       {
         "id": "D",
-        "text": "\\(x+3y=6\\); nét liền; (2;0) không thuộc miền."
+        "text": "\\(x+3y=6\\); nét liền; \\((2;0)\\) không thuộc miền."
       }
     ]
   },
   {
     "item_id": "THPT-G10-CHII-TRY04",
     "content_version": "SGK-G10-CHII-BANK-CANDIDATE-20261127-THPT-G10-CHII-TRY04",
-    "stem": "Biến đổi \\(3x-y<3\\) về điều kiện theo \\(y\\). Biên có được lấy không? Gốc \\(O(0,0)\\) có thuộc miền nghiệm không? Chọn phương án đúng; tự giải thích trước khi đối chiếu.",
+    "stem": "Biến đổi \\(3x-y<3\\) về điều kiện theo \\(y\\). Biên có được lấy không? Gốc \\(O(0;0)\\) có thuộc miền nghiệm không? Chọn phương án đúng; tự giải thích trước khi đối chiếu.",
     "answer_key": "y>3x−3; không lấy biên; O là nghiệm.",
     "worked_solution": "\\(3x-y<3\\iff -y<3-3x\\iff y>3x-3\\). **Không lấy biên** vì dấu nghiêm ngặt. Tại \\(O\\): \\(0<3\\) đúng, nên \\(O\\) là nghiệm.",
     "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
@@ -1144,26 +1144,26 @@
     "options": [
       {
         "id": "A",
-        "text": "\\(4x+6y\\le120\\), x,y nguyên không âm; (10;10) hợp lệ."
+        "text": "\\(4x+6y\\le120\\), x,y nguyên không âm; \\((10;10)\\) hợp lệ."
       },
       {
         "id": "B",
-        "text": "\\(4x+6y\\ge120\\), x,y nguyên không âm; (10;10) không hợp lệ."
+        "text": "\\(4x+6y\\ge120\\), x,y nguyên không âm; \\((10;10)\\) không hợp lệ."
       },
       {
         "id": "C",
-        "text": "\\(6x+4y\\le120\\), x,y nguyên không âm; (10;10) hợp lệ."
+        "text": "\\(6x+4y\\le120\\), x,y nguyên không âm; \\((10;10)\\) hợp lệ."
       },
       {
         "id": "D",
-        "text": "\\(4x+6y\\le120\\), x,y là mọi số thực; (10;10) hợp lệ."
+        "text": "\\(4x+6y\\le120\\), x,y là mọi số thực; \\((10;10)\\) hợp lệ."
       }
     ]
   },
   {
     "item_id": "THPT-G10-CHII-TRY06",
     "content_version": "SGK-G10-CHII-BANK-CANDIDATE-20261127-THPT-G10-CHII-TRY06",
-    "stem": "Xét hệ \\(x\\ge1,\\ y\\ge0,\\ x+y\\le5\\). Hai cặp \\((2,3)\\) và \\((0,4)\\) có là nghiệm hệ không? Vì sao? Chọn phương án đúng; tự giải thích trước khi đối chiếu.",
+    "stem": "Xét hệ \\(x\\ge1,\\ y\\ge0,\\ x+y\\le5\\). Hai cặp \\((2;3)\\) và \\((0;4)\\) có là nghiệm hệ không? Vì sao? Chọn phương án đúng; tự giải thích trước khi đối chiếu.",
     "answer_key": "(2,3) là nghiệm; (0,4) không là nghiệm.",
     "worked_solution": "\\((2,3)\\) **là nghiệm** vì \\(2\\ge1,\\ 3\\ge0,\\ 2+3=5\\le5\\). \\((0,4)\\) **không là nghiệm** vì \\(0\\not\\ge1\\), dù hai điều kiện còn lại đúng.",
     "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
@@ -1207,7 +1207,7 @@
       },
       {
         "id": "B",
-        "text": "(2;3) là nghiệm, (0;4) không là nghiệm vì x chưa đạt 1."
+        "text": "\\((2;3)\\) là nghiệm, \\((0;4)\\) không là nghiệm vì x chưa đạt 1."
       },
       {
         "id": "C",
@@ -1215,7 +1215,7 @@
       },
       {
         "id": "D",
-        "text": "Chỉ (0;4) là nghiệm vì x phải nhỏ hơn 1."
+        "text": "Chỉ \\((0;4)\\) là nghiệm vì x phải nhỏ hơn 1."
       }
     ]
   },
@@ -1262,19 +1262,19 @@
     "options": [
       {
         "id": "A",
-        "text": "(0;0), (3;0), (0;6); lấy cả ba cạnh."
+        "text": "\\((0;0)\\), \\((3;0)\\), \\((0;6)\\); lấy cả ba cạnh."
       },
       {
         "id": "B",
-        "text": "(0;0), (6;0), (0;3); bỏ cạnh xiên."
+        "text": "\\((0;0)\\), \\((6;0)\\), \\((0;3)\\); bỏ cạnh xiên."
       },
       {
         "id": "C",
-        "text": "(0;0), (6;0), (0;3); lấy cả ba cạnh."
+        "text": "\\((0;0)\\), \\((6;0)\\), \\((0;3)\\); lấy cả ba cạnh."
       },
       {
         "id": "D",
-        "text": "(0;0), (6;0), (6;3), (0;3); lấy cả bốn cạnh."
+        "text": "\\((0;0)\\), \\((6;0)\\), \\((6;3)\\), \\((0;3)\\); lấy cả bốn cạnh."
       }
     ]
   },
@@ -1321,15 +1321,15 @@
     "options": [
       {
         "id": "A",
-        "text": "Có nghiệm (3;0) vì \\(x\\ge3\\)."
+        "text": "Có nghiệm \\((3;0)\\) vì \\(x\\ge3\\)."
       },
       {
         "id": "B",
-        "text": "Có nghiệm (2;0) vì tổng bằng 2."
+        "text": "Có nghiệm \\((2;0)\\) vì tổng bằng 2."
       },
       {
         "id": "C",
-        "text": "Có nghiệm (0;2) vì y không âm."
+        "text": "Có nghiệm \\((0;2)\\) vì y không âm."
       },
       {
         "id": "D",
@@ -1380,7 +1380,7 @@
     "options": [
       {
         "id": "A",
-        "text": "0; 3; 12; lớn nhất 12 tại (0;6)."
+        "text": "0; 3; 12; lớn nhất 12 tại \\((0;6)\\)."
       },
       {
         "id": "B",
@@ -1388,18 +1388,18 @@
       },
       {
         "id": "C",
-        "text": "0; 3; 6; lớn nhất 6 tại (0;6)."
+        "text": "0; 3; 6; lớn nhất 6 tại \\((0;6)\\)."
       },
       {
         "id": "D",
-        "text": "0; 6; 12; lớn nhất 12 tại (0;6)."
+        "text": "0; 6; 12; lớn nhất 12 tại \\((0;6)\\)."
       }
     ]
   },
   {
     "item_id": "THPT-G10-CHII-TRY10",
     "content_version": "SGK-G10-CHII-BANK-CANDIDATE-20261127-THPT-G10-CHII-TRY10",
-    "stem": "Với \\(x+2y\\le7,\\ 2x+y\\le7,\\ x,y\\in\\mathbb Z_{\\ge0}\\), xét \\(F=3x+2y\\). Điểm \\((7/3,7/3)\\) có hợp lệ không? So \\(F\\) tại hai điểm \\((2,2)\\) và \\((3,1)\\). **Chỉ so hai điểm, chưa kết luận tối ưu toàn cục.** Chọn phương án đúng; tự giải thích trước khi đối chiếu.",
+    "stem": "Với \\(x+2y\\le7,\\ 2x+y\\le7,\\ x,y\\in\\mathbb Z_{\\ge0}\\), xét \\(F=3x+2y\\). Điểm \\((\\frac73;\\frac73)\\) có hợp lệ không? So \\(F\\) tại hai điểm \\((2;2)\\) và \\((3;1)\\). **Chỉ so hai điểm, chưa kết luận tối ưu toàn cục.** Chọn phương án đúng; tự giải thích trước khi đối chiếu.",
     "answer_key": "(7/3,7/3) không hợp lệ; F(2,2)=10; F(3,1)=11; (3,1) tốt hơn trong hai điểm.",
     "worked_solution": "\\((7/3,7/3)\\) thỏa hai bất phương trình nhưng **không phải phương án nguyên**. \\((2,2)\\) có \\(2+4=6\\le7,\\ 4+2=6\\le7\\), cho \\(F=10\\). \\((3,1)\\) có \\(3+2=5\\le7,\\ 6+1=7\\le7\\), cho \\(F=11\\). Trong **hai điểm được so**, \\((3,1)\\) tốt hơn; bài chưa yêu cầu chứng minh đó là tối ưu toàn cục.",
     "answer_representation": "SEPARATE_AUTHOR_VERIFIED_FROM_LEGACY",
@@ -1443,7 +1443,7 @@
       },
       {
         "id": "B",
-        "text": "Điểm \\((\\frac73;\\frac73)\\) không hợp lệ; 10 và 11; (3;1) tốt hơn trong hai điểm."
+        "text": "Điểm \\((\\frac73;\\frac73)\\) không hợp lệ; 10 và 11; \\((3;1)\\) tốt hơn trong hai điểm."
       },
       {
         "id": "C",
