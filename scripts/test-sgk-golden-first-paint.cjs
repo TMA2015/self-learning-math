@@ -30,7 +30,7 @@ const scoped=mode!=="FULL",w2=mode==="G11_W2",w3=mode==="G11_W3",w4=mode==="G11_
 const sourceOnly=mode==="SGK_SOURCE_ONLY";
 const requestedPaths=(process.env.SCOPED_LESSONS||"").split(",").filter(Boolean);
 // CP14: chapter/practice routes receive their own browser checks, not lesson-only First Paint markup.
-const exactMixed=sourceOnly&&require("./thpt-1132-g11-knowledge-delta.cjs").matchesRoutes(requestedPaths);
+const exactMixed=sourceOnly&&[require("./thpt-1132-g11-knowledge-delta.cjs"),require("./thpt-1132-g12-knowledge-delta.cjs")].some(batch=>batch.matchesRoutes(requestedPaths));
 const requested=(exactMixed?requestedPaths.filter(x=>/\/bai-\d+\.md$/.test(x)):requestedPaths).map(x=>x.slice(5,-3));
 if(sourceOnly)assert(requested.length&&new Set(requested).size===requested.length&&requested.every(x=>rows.some(r=>r.rel===x)),"Exact canonical lesson list required");
 const selected=sourceOnly?rows.filter(x=>requested.includes(x.rel)):w13?rows.filter(x=>x.grade===10&&x.n===10||x.grade===12&&x.n>=17&&x.n<=19):hot?rows.filter(x=>x.grade===10&&x.n===10||x.grade===12&&x.n>=7&&x.n<=13):w12?rows.filter(x=>x.grade===10&&x.n===10||x.grade===12&&x.n>=13&&x.n<=17):w11?rows.filter(x=>x.grade===10&&x.n===10||x.grade===12&&x.n>=10&&x.n<=13):w10?rows.filter(x=>x.grade===10&&x.n===10||x.grade===12&&x.n>=8&&x.n<=10):w9?rows.filter(x=>x.grade===10&&x.n===10||x.grade===12&&x.n>=5&&x.n<=8):scoped?rows.filter(x=>x.grade===10&&x.n===10||w8&&x.grade===12&&x.n<=5||x.grade===11&&(w8?x.n===33:w7?x.n>=27:w6?x.n>=21&&x.n<=27:w5?x.n>=17&&x.n<=21:w4?x.n>=14&&x.n<=17:w3?x.n>=9&&x.n<=14:w2?x.n>=4&&x.n<=9:x.n<=4)):rows;
