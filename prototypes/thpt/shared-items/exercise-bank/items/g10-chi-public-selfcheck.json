@@ -140,7 +140,7 @@
     "item_id": "THPT-G10-CHI-RD1-03",
     "content_version": "SGK-G10-CHI-PUBLIC-BANK-CANDIDATE-20261127-THPT-G10-CHI-RD1-03",
     "stem": "Với \\(D=[-1;2]\\), hãy viết phủ định của mệnh đề “\\(\\forall x\\in D,\\ x^2-x\\ge0\\)” rồi xác định tính đúng/sai của mệnh đề ban đầu bằng một giá trị \\(x\\) cụ thể. Chọn phương án đúng. Tự làm và giải thích trước khi nộp toàn bài.",
-    "answer_key": "Phủ định: ∃x∈D: x²−x<0; câu ban đầu sai.",
+    "answer_key": "Phủ định: \\(\\exists x\\in D:\\ x^2-x<0\\); câu ban đầu sai.",
     "worked_solution": "Phủ định của lượng từ \\(\\forall\\) là \\(\\exists\\); phủ định của \\(x^2-x\\ge0\\) là \\(x^2-x<0\\). Do đó mệnh đề phủ định là \\(\\exists x\\in D:\\ x^2-x<0\\). Chọn \\(x=\\frac12\\in D\\), khi đó \\(x^2-x=\\frac14-\\frac12=-\\frac14<0\\). Mệnh đề ban đầu sai.",
     "skill_ids": [
       "G10-B01-NEGATION",
@@ -152,7 +152,7 @@
     "hints": [
       "Đổi lượng từ và phủ định dấu không âm; thử một số giữa 0 và 1."
     ],
-    "rubric": "3đ: phủ định ∀↔∃ 1đ; đảo ≥ thành < 1đ; phản ví dụ đúng 1đ.",
+    "rubric": "3đ: phủ định \\(\\forall\\leftrightarrow\\exists\\) 1đ; đảo \\(\\ge\\) thành \\(<\\) 1đ; phản ví dụ đúng 1đ.",
     "interaction": {
       "type": "SINGLE_CHOICE",
       "correct_option_ids": [
@@ -208,7 +208,7 @@
     "item_id": "THPT-G10-CHI-RD1-04",
     "content_version": "SGK-G10-CHI-PUBLIC-BANK-CANDIDATE-20261127-THPT-G10-CHI-RD1-04",
     "stem": "Với \\(n\\in\\mathbb Z\\), chứng minh \\(n\\) chia hết cho 6 khi và chỉ khi \\(n\\) chia hết cho cả 2 và 3. Chọn lập luận đúng cho cả hai chiều. Tự làm và giải thích trước khi nộp toàn bài.",
-    "answer_key": "n chia hết cho 6 ⇔ (2|n và 3|n).",
+    "answer_key": "n chia hết cho 6 \\(\\Leftrightarrow\\) (\\(2\\mid n\\) và \\(3\\mid n\\)).",
     "worked_solution": "Chiều thuận: nếu \\(n=6k\\) với \\(k\\in\\mathbb Z\\), thì \\(n=2(3k)=3(2k)\\), nên chia hết cho cả 2 và 3. Chiều đảo: nếu \\(n\\) chia hết cho cả 2 và 3, thì \\(n\\) chia hết cho bội chung nhỏ nhất của 2 và 3, tức 6. Hai chiều đều đúng.",
     "skill_ids": [
       "G10-B01-IMPLICATION",
@@ -342,9 +342,9 @@
   {
     "item_id": "THPT-G10-CHI-RD1-06",
     "content_version": "SGK-G10-CHI-PUBLIC-BANK-CANDIDATE-20261127-THPT-G10-CHI-RD1-06",
-    "stem": "Cho \\(n\\in D=\\{0,1,2,3,4,5\\}\\). Xét \\(P(n)\\): “\\(n^2\\le9\\)”. \\(P(n)\\) có phải một mệnh đề hoàn chỉnh khi chưa gán \\(n\\) không? Tìm tập các \\(n\\) làm \\(P(n)\\) đúng và phát biểu một mệnh đề có lượng từ tồn tại đúng. Chọn phương án đúng. Tự làm và giải thích trước khi nộp toàn bài.",
-    "answer_key": "P(n) là mệnh đề chứa biến; tập nghiệm {0,1,2,3}; ví dụ ∃n∈D: n²≤9 đúng.",
-    "worked_solution": "Chưa gán \\(n\\), \\(P(n)\\) là mệnh đề chứa biến. Trong \\(D\\), điều kiện \\(n^2\\le9\\) tương đương \\(n\\le3\\), nên tập các giá trị đúng là \\(\\{0,1,2,3\\}\\). Mệnh đề \\(\\exists n\\in D:\\ n^2\\le9\\) đúng, chẳng hạn \\(n=0\\).",
+    "stem": "Cho \\(n\\in D=\\{0;1;2;3;4;5\\}\\). Xét \\(P(n)\\): “\\(n^2\\le9\\)”. \\(P(n)\\) có phải một mệnh đề hoàn chỉnh khi chưa gán \\(n\\) không? Tìm tập các \\(n\\) làm \\(P(n)\\) đúng và phát biểu một mệnh đề có lượng từ tồn tại đúng. Chọn phương án đúng. Tự làm và giải thích trước khi nộp toàn bài.",
+    "answer_key": "\\(P(n)\\) là mệnh đề chứa biến; tập nghiệm \\(\\{0;1;2;3\\}\\); ví dụ \\(\\exists n\\in D:\\ n^2\\le9\\) đúng.",
+    "worked_solution": "Chưa gán \\(n\\), \\(P(n)\\) là mệnh đề chứa biến. Trong \\(D\\), điều kiện \\(n^2\\le9\\) tương đương \\(n\\le3\\), nên tập các giá trị đúng là \\(\\{0;1;2;3\\}\\). Mệnh đề \\(\\exists n\\in D:\\ n^2\\le9\\) đúng, chẳng hạn \\(n=0\\).",
     "skill_ids": [
       "G10-B01-PROPOSITION",
       "G10-B01-QUANTIFIERS"
@@ -391,19 +391,19 @@
     "options": [
       {
         "id": "A",
-        "text": "Mệnh đề đúng; tập nghiệm \\(\\{0,1,2,3\\}\\)."
+        "text": "Mệnh đề đúng; tập nghiệm \\(\\{0;1;2;3\\}\\)."
       },
       {
         "id": "B",
-        "text": "Chứa biến; \\(\\{0,1,2,3\\}\\); \\(\\exists n\\in D:n^2\\le9\\) đúng."
+        "text": "Chứa biến; \\(\\{0;1;2;3\\}\\); \\(\\exists n\\in D:n^2\\le9\\) đúng."
       },
       {
         "id": "C",
-        "text": "Chứa biến; tập nghiệm \\(\\{0,1,2\\}\\)."
+        "text": "Chứa biến; tập nghiệm \\(\\{0;1;2\\}\\)."
       },
       {
         "id": "D",
-        "text": "Chứa biến; \\(\\{0,1,2,3,4,5\\}\\)."
+        "text": "Chứa biến; \\(\\{0;1;2;3;4;5\\}\\)."
       }
     ]
   },
@@ -479,9 +479,9 @@
   {
     "item_id": "THPT-G10-CHI-RD1-08",
     "content_version": "SGK-G10-CHI-PUBLIC-BANK-CANDIDATE-20261127-THPT-G10-CHI-RD1-08",
-    "stem": "Cho \\(A=\\{-2,0,2\\}\\) và \\(B=\\{x\\in\\mathbb Z\\mid x^2=4\\}\\). Phát biểu nào đúng? Tự làm và giải thích trước khi nộp toàn bài.",
+    "stem": "Cho \\(A=\\{-2;0;2\\}\\) và \\(B=\\{x\\in\\mathbb Z\\mid x^2=4\\}\\). Phát biểu nào đúng? Tự làm và giải thích trước khi nộp toàn bài.",
     "answer_key": "A",
-    "worked_solution": "\\(x^2=4\\) có hai nghiệm nguyên \\(-2,2\\), nên \\(B=\\{-2,2\\}\\). Mọi phần tử của \\(B\\) thuộc \\(A\\), nhưng \\(0\\in A\\) và \\(0\\notin B\\); do đó \\(B\\subseteq A,\\ B\\ne A\\).",
+    "worked_solution": "\\(x^2=4\\) có hai nghiệm nguyên \\(-2,2\\), nên \\(B=\\{-2;2\\}\\). Mọi phần tử của \\(B\\) thuộc \\(A\\), nhưng \\(0\\in A\\) và \\(0\\notin B\\); do đó \\(B\\subseteq A,\\ B\\ne A\\).",
     "skill_ids": [
       "G10-B02-MEMBERSHIP_SUBSET"
     ],
@@ -547,7 +547,7 @@
     "item_id": "THPT-G10-CHI-RD1-09",
     "content_version": "SGK-G10-CHI-PUBLIC-BANK-CANDIDATE-20261127-THPT-G10-CHI-RD1-09",
     "stem": "Cho \\(X=(-\\infty;2]\\) và \\(Y=[-1;5)\\). Tìm \\(X\\cap Y,\\ X\\cup Y,\\ X\\setminus Y\\) theo thứ tự và giải thích các đầu mút \\(-1,2\\). Chọn phương án đúng. Tự làm và giải thích trước khi nộp toàn bài.",
-    "answer_key": "X∩Y=[−1,2]; X∪Y=(−∞,5); X∖Y=(−∞,−1).",
+    "answer_key": "\\(X\\cap Y=[-1;2]\\); \\(X\\cup Y=(-\\infty;5)\\); \\(X\\setminus Y=(-\\infty;-1)\\).",
     "worked_solution": "Các số thuộc cả hai tập thỏa \\(-1\\le x\\le2\\), nên \\(X\\cap Y=[-1;2]\\); cả hai đầu mút đều thuộc hai tập. Hai khoảng giao nhau và phủ mọi \\(x<5\\), nên \\(X\\cup Y=(-\\infty;5)\\). Bỏ khỏi \\(X\\) mọi số thuộc \\(Y\\), còn các số \\(x<-1\\): \\(X\\setminus Y=(-\\infty;-1)\\).",
     "skill_ids": [
       "G10-B02-INTERVALS",
@@ -753,8 +753,8 @@
     "item_id": "THPT-G10-CHI-RD1-12",
     "content_version": "SGK-G10-CHI-PUBLIC-BANK-CANDIDATE-20261127-THPT-G10-CHI-RD1-12",
     "stem": "Cho \\(A=\\{x\\in\\mathbb Z\\mid -2\\le x\\le2\\}\\), \\(B=\\{x\\in\\mathbb Z\\mid x^2\\le1\\}\\). Liệt kê \\(A,B\\), xác định \\(B\\subseteq A\\) có đúng không và tính \\(A\\setminus B\\). Chọn phương án đúng. Tự làm và giải thích trước khi nộp toàn bài.",
-    "answer_key": "A={−2,−1,0,1,2}, B={−1,0,1}; B⊆A, A∖B={−2,2}.",
-    "worked_solution": "Liệt kê \\(A=\\{-2,-1,0,1,2\\}\\). Từ \\(x^2\\le1\\) có \\(-1\\le x\\le1\\); với \\(x\\) nguyên, \\(B=\\{-1,0,1\\}\\). Mọi phần tử của \\(B\\) thuộc \\(A\\), nên \\(B\\subseteq A\\). Bỏ ba phần tử thuộc \\(B\\) khỏi \\(A\\) được \\(A\\setminus B=\\{-2,2\\}\\).",
+    "answer_key": "\\(A=\\{-2;-1;0;1;2\\},\\ B=\\{-1;0;1\\}\\); \\(B\\subseteq A,\\ A\\setminus B=\\{-2;2\\}\\).",
+    "worked_solution": "Liệt kê \\(A=\\{-2;-1;0;1;2\\}\\). Từ \\(x^2\\le1\\) có \\(-1\\le x\\le1\\); với \\(x\\) nguyên, \\(B=\\{-1;0;1\\}\\). Mọi phần tử của \\(B\\) thuộc \\(A\\), nên \\(B\\subseteq A\\). Bỏ ba phần tử thuộc \\(B\\) khỏi \\(A\\) được \\(A\\setminus B=\\{-2;2\\}\\).",
     "skill_ids": [
       "G10-B02-MEMBERSHIP_SUBSET",
       "G10-B02-DIFFERENCE"
@@ -801,28 +801,28 @@
     "options": [
       {
         "id": "A",
-        "text": "\\(A=\\{-2,-1,0,1,2\\}, B=\\{-1,1\\}; A\\setminus B=\\{-2,0,2\\}\\)."
+        "text": "\\(A=\\{-2;-1;0;1;2\\}, B=\\{-1;1\\}; A\\setminus B=\\{-2;0;2\\}\\)."
       },
       {
         "id": "B",
-        "text": "\\(A=\\{-2,-1,0,1,2\\}, B=\\{-1,0,1\\}; A\\setminus B=\\{-1,0,1\\}\\)."
+        "text": "\\(A=\\{-2;-1;0;1;2\\}, B=\\{-1;0;1\\}; A\\setminus B=\\{-1;0;1\\}\\)."
       },
       {
         "id": "C",
-        "text": "\\(A=\\{-2,0,2\\},B=\\{-1,0,1\\}; B\\not\\subseteq A\\)."
+        "text": "\\(A=\\{-2;0;2\\},B=\\{-1;0;1\\}; B\\not\\subseteq A\\)."
       },
       {
         "id": "D",
-        "text": "\\(A=\\{-2,-1,0,1,2\\},B=\\{-1,0,1\\}; B\\subseteq A,\\ A\\setminus B=\\{-2,2\\}\\)."
+        "text": "\\(A=\\{-2;-1;0;1;2\\},B=\\{-1;0;1\\}; B\\subseteq A,\\ A\\setminus B=\\{-2;2\\}\\)."
       }
     ]
   },
   {
     "item_id": "THPT-G10-CHI-RD1-13",
     "content_version": "SGK-G10-CHI-PUBLIC-BANK-CANDIDATE-20261127-THPT-G10-CHI-RD1-13",
-    "stem": "Với \\(U=\\{-2,-1,0,1,2,3,4,5\\}\\) và \\(A=\\{x\\in U\\mid x\\text{ chẵn}\\}\\), \\(U\\setminus A\\) bằng tập nào? Tự làm và giải thích trước khi nộp toàn bài.",
+    "stem": "Với \\(U=\\{-2;-1;0;1;2;3;4;5\\}\\) và \\(A=\\{x\\in U\\mid x\\text{ chẵn}\\}\\), \\(U\\setminus A\\) bằng tập nào? Tự làm và giải thích trước khi nộp toàn bài.",
     "answer_key": "B",
-    "worked_solution": "\\(A=\\{-2,0,2,4\\}\\). Phần bù của \\(A\\) trong \\(U\\) là các phần tử còn lại: \\(U\\setminus A=\\{-1,1,3,5\\}\\).",
+    "worked_solution": "\\(A=\\{-2;0;2;4\\}\\). Phần bù của \\(A\\) trong \\(U\\) là các phần tử còn lại: \\(U\\setminus A=\\{-1;1;3;5\\}\\).",
     "skill_ids": [
       "G10-B02-COMPLEMENT"
     ],
@@ -868,19 +868,19 @@
     "options": [
       {
         "id": "A",
-        "text": "\\(\\{-2,0,2,4\\}\\)"
+        "text": "\\(\\{-2;0;2;4\\}\\)"
       },
       {
         "id": "B",
-        "text": "\\(\\{-1,1,3,5\\}\\)"
+        "text": "\\(\\{-1;1;3;5\\}\\)"
       },
       {
         "id": "C",
-        "text": "\\(\\{-1,0,1,3,5\\}\\)"
+        "text": "\\(\\{-1;0;1;3;5\\}\\)"
       },
       {
         "id": "D",
-        "text": "\\(\\{1,3,5\\}\\)"
+        "text": "\\(\\{1;3;5\\}\\)"
       }
     ]
   },
@@ -888,7 +888,7 @@
     "item_id": "THPT-G10-CHI-RD1-14",
     "content_version": "SGK-G10-CHI-PUBLIC-BANK-CANDIDATE-20261127-THPT-G10-CHI-RD1-14",
     "stem": "Lấy \\(U=\\mathbb R,\\ A=[-1;4],\\ B=(2;6)\\). Xác định \\(A\\cap B,\\ A\\cup B,\\ A\\setminus B\\) và phần bù \\(U\\setminus A\\). Chọn bộ kết quả theo thứ tự đó; tự giải thích vì sao \\(2\\in A\\setminus B\\) và \\(4\\in A\\cap B\\).",
-    "answer_key": "A∩B=(2,4]; A∪B=[−1,6); A∖B=[−1,2]; U∖A=(−∞,−1)∪(4,+∞).",
+    "answer_key": "\\(A\\cap B=(2;4]\\); \\(A\\cup B=[-1;6)\\); \\(A\\setminus B=[-1;2]\\); \\(U\\setminus A=(-\\infty;-1)\\cup(4;+\\infty)\\).",
     "worked_solution": "Giao gồm các số đồng thời thuộc hai tập: \\(A\\cap B=(2;4]\\). Hợp phủ mọi số từ \\(-1\\) đến dưới 6: \\(A\\cup B=[-1;6)\\). Hiệu là \\(A\\setminus B=[-1;2]\\), vì 2 thuộc \\(A\\) nhưng không thuộc \\(B\\). Cả hai tập chứa 4, nên 4 thuộc giao. Phần bù của \\(A\\) trong \\(\\mathbb R\\) gồm các số nhỏ hơn \\(-1\\) hoặc lớn hơn 4: \\(U\\setminus A=(-\\infty;-1)\\cup(4;+\\infty)\\).",
     "skill_ids": [
       "G10-B02-INTERVALS",
