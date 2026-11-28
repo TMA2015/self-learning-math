@@ -17,3 +17,6 @@ jobs:
           fetch-depth: 0
       - name: Validate canonical joins and compare actual Topic source snapshots
         run: python3 scripts/build-thpt-shared-exercise-projection.py --output "$RUNNER_TEMP/thpt-shared-bank-topic-intake"
+
+      - name: Verify shared Golden scoring with the existing evidence writer
+        run: node scripts/test-thpt-shared-bank-scoring.cjs

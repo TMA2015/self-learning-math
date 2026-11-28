@@ -8,7 +8,8 @@
   const normalize = (data) => ({
     questions: data?.questions && typeof data.questions === "object" ? data.questions : {},
     tags: data?.tags && typeof data.tags === "object" ? data.tags : {},
-    observed_signals: Array.isArray(data?.observed_signals) ? data.observed_signals.slice(-MAX_SIGNAL_EVENTS) : []
+    observed_signals: Array.isArray(data?.observed_signals) ? data.observed_signals.slice(-MAX_SIGNAL_EVENTS) : [],
+    ...(data?.thpt_submission_receipts && typeof data.thpt_submission_receipts === "object" && !Array.isArray(data.thpt_submission_receipts) ? {thpt_submission_receipts:data.thpt_submission_receipts} : {})
   });
 
   const load = () => {
@@ -63,8 +64,8 @@
     };
   };
 
-  const recordAnswer = ({ question, correct, hintsUsed = 0, fullSolutionViewed = false, selectedIndex = null, stats = null }) => {
-    const data = stats ? normalize(stats) : load();
+  // Both individual and whole-submit learning use the SAME existing counters.
+  const accumulateAnswer = (data, { question, correct, hintsUsed = 0, fullSolutionViewed = false, selectedIndex = null }) => {
     const qRecord = data.questions[question.id] || { attempted: 0, correct: 0 };
     recordCounters(qRecord, correct, hintsUsed, fullSolutionViewed);
     data.questions[question.id] = qRecord;
@@ -89,8 +90,44 @@
       data.observed_signals = data.observed_signals.slice(-MAX_SIGNAL_EVENTS);
     }
 
+    return signal;
+  };
+
+  const recordAnswer = (entry) => {
+    let data = entry.stats ? normalize(entry.stats) : load();
+    // Preserve current batch receipts if an older practice session saves its counters.
+    const latest = load();
+    if(latest.thpt_submission_receipts && Object.keys(latest.thpt_submission_receipts).some(id=>!Object.prototype.hasOwnProperty.call(data.thpt_submission_receipts||{},id))) data=latest;
+    const signal = accumulateAnswer(data, entry);
     const persistence = save(data);
     return { stats: data, signal, saved: persistence.ok, save_error: persistence.reason };
+  };
+
+  // One atomic save for a scored THPT attempt. Never score an unopened answer,
+  // Written response, duplicate ID, or unsubmitted set. Receipt is a dedup key,
+  // not a new source of skill totals. A deliberate new attempt uses a new ID.
+  const recordTHPTSubmission = ({ submissionId, entries }) => {
+    const fail = reason => ({saved:false, save_error:reason});
+    if(typeof submissionId!=="string" || !/^thpt-[a-zA-Z0-9-]{12,100}$/.test(submissionId) || !Array.isArray(entries) || !entries.length) return fail("INVALID_SUBMISSION");
+    const ids = new Set();
+    for(const entry of entries) {
+      const q=entry?.question;
+      if(!q || !/^(?:THPT|HPT)-[A-Z0-9-]+$/.test(q.id) || typeof q.content_version!=="string" || !q.content_version || typeof entry.correct!=="boolean" || !questionSkills(q).length || ids.has(q.id)) return fail("INVALID_ENTRY");
+      ids.add(q.id);
+    }
+    try {
+      const raw=localStorage.getItem(STORAGE_KEY);
+      const parsed=raw===null?{}:JSON.parse(raw);
+      if(!parsed || typeof parsed!=="object" || Array.isArray(parsed)) return fail("CORRUPT_PREVIOUS_DATA");
+      const data=normalize(parsed);
+      const receipts=data.thpt_submission_receipts||{};
+      if(Object.prototype.hasOwnProperty.call(receipts,submissionId)) return {saved:true,duplicate:true,stats:data};
+      for(const entry of entries) accumulateAnswer(data,entry);
+      receipts[submissionId]={submitted_at:new Date().toISOString(),items:entries.map(e=>({id:e.question.id,version:e.question.content_version,correct:e.correct,assisted:!!(e.hintsUsed||e.fullSolutionViewed)}))};
+      data.thpt_submission_receipts=receipts;
+      const persistence=save(data);
+      return {saved:persistence.ok,save_error:persistence.reason,stats:data,duplicate:false};
+    } catch(_) {return fail("WRITE_FAILED_OR_CORRUPT_DATA")}
   };
 
   const recentSignalsForSkill = (stats, skill, limit = 5) =>
@@ -103,6 +140,7 @@
     load,
     save,
     recordAnswer,
+    recordTHPTSubmission,
     recentSignalsForSkill
   });
 })();
