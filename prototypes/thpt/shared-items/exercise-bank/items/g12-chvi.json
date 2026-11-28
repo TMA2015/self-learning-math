@@ -112,7 +112,7 @@
     "content_version": "SGK-G12-CHVI-BANK-CANDIDATE-20261127-THPT-G12-B18-A01",
     "stem": "Thư viện có 5 sách khoa học (3 bìa cứng) và 7 sách văn học (2 bìa cứng). Chọn đồng khả năng một cuốn trong nhóm bìa cứng. Tính xác suất đó là sách khoa học. Chọn phương án đúng sau khi tự giải.",
     "answer_key": "\\(\\frac{3}{5}\\)",
-    "worked_solution": "Nhóm bìa cứng gồm 3+2=5 cuốn, trong đó 3 cuốn khoa học. Xác suất là \\(\\frac35\\). Mẫu số là số sách trong nhóm điều kiện, không phải toàn bộ 12 cuốn.",
+    "worked_solution": "Nhóm bìa cứng gồm \\(3+2=5\\) cuốn, trong đó 3 cuốn khoa học. Xác suất là \\(\\frac35\\). Mẫu số là số sách trong nhóm điều kiện, không phải toàn bộ 12 cuốn.",
     "skill_ids": [
       "G12-CHVI-B18-O01"
     ],
@@ -166,7 +166,7 @@
     "content_version": "SGK-G12-CHVI-BANK-CANDIDATE-20261127-THPT-G12-B18-C02",
     "stem": "Cho \\(P(B)=\\frac35\\), \\(P(A\\cap B)=\\frac15\\). Tính \\(P(A\\mid B)\\). Chọn phương án đúng sau khi tự giải.",
     "answer_key": "\\(\\frac{1}{3}\\)",
-    "worked_solution": "Vì P(B)>0, dùng định nghĩa \\(P(A\\mid B)=\\frac{P(A\\cap B)}{P(B)}=\\frac{1/5}{3/5}=\\frac13\\).",
+    "worked_solution": "Vì \\(P(B)>0\\), dùng định nghĩa \\(P(A\\mid B)=\\frac{P(A\\cap B)}{P(B)}=\\frac{\\frac15}{\\frac35}=\\frac13\\).",
     "skill_ids": [
       "G12-CHVI-B18-O02"
     ],
@@ -220,7 +220,7 @@
     "content_version": "SGK-G12-CHVI-BANK-CANDIDATE-20261127-THPT-G12-B18-P02",
     "stem": "Chọn đồng khả năng một thẻ trong 8 thẻ đánh số từ 1 đến 8. B là biến cố thẻ chẵn, A là thẻ chia hết cho 4. Tính \\(P(A\\mid B)\\) bằng công thức. Chọn phương án đúng sau khi tự giải.",
     "answer_key": "\\(\\frac{1}{2}\\)",
-    "worked_solution": "Có 4 thẻ chẵn; giao A và B gồm hai thẻ 4, 8. \\(P(B)=\\frac48\\), \\(P(A\\cap B)=\\frac28\\). Vì P(B)>0, \\(P(A\\mid B)=\\frac{2/8}{4/8}=\\frac12\\).",
+    "worked_solution": "Có 4 thẻ chẵn; giao A và B gồm hai thẻ 4, 8. \\(P(B)=\\frac48\\), \\(P(A\\cap B)=\\frac28\\). Vì \\(P(B)>0\\), \\(P(A\\mid B)=\\frac{\\frac28}{\\frac48}=\\frac12\\).",
     "skill_ids": [
       "G12-CHVI-B18-O02"
     ],
@@ -274,7 +274,7 @@
     "content_version": "SGK-G12-CHVI-BANK-CANDIDATE-20261127-THPT-G12-B18-A02",
     "stem": "Trong 60 thí sinh, 30 người tham gia CLB tiếng Anh, trong đó 18 người đạt điểm giỏi. Chọn đồng khả năng một người. Biết người đó thuộc CLB, tính xác suất đạt giỏi. Chọn phương án đúng sau khi tự giải.",
     "answer_key": "\\(\\frac{3}{5}\\)",
-    "worked_solution": "Gọi B là thuộc CLB, A là đạt giỏi. Nhóm điều kiện có 30 người và giao có 18 người. \\(P(A\\mid B)=\\frac{18/60}{30/60}=\\frac{18}{30}=\\frac35\\).",
+    "worked_solution": "Gọi B là thuộc CLB, A là đạt giỏi. Nhóm điều kiện có 30 người và giao có 18 người. \\(P(A\\mid B)=\\frac{\\frac{18}{60}}{\\frac{30}{60}}=\\frac{18}{30}=\\frac35\\).",
     "skill_ids": [
       "G12-CHVI-B18-O02"
     ],
@@ -599,7 +599,7 @@
     "content_version": "SGK-G12-CHVI-BANK-CANDIDATE-20261127-THPT-G12-B18-A04",
     "stem": "Trong lớp, xác suất chơi cờ là 0,3; chơi nhạc là 0,6; chơi cả hai là 0,18. Tính xác suất chơi cờ khi biết chơi nhạc và xét độc lập. Chọn phương án đúng sau khi tự giải.",
     "answer_key": "0,3; độc lập.",
-    "worked_solution": "Gọi C là chơi cờ, N là chơi nhạc. \\(P(C\\mid N)=\\frac{0{,}18}{0{,}6}=0{,}3=P(C)\\). Vì P(N)>0, đẳng thức này cho biết C và N độc lập theo dữ kiện.",
+    "worked_solution": "Gọi C là chơi cờ, N là chơi nhạc. \\(P(C\\mid N)=\\frac{0{,}18}{0{,}6}=0{,}3=P(C)\\). Vì \\(P(N)>0\\), đẳng thức này cho biết C và N độc lập theo dữ kiện.",
     "skill_ids": [
       "G12-CHVI-B18-O04"
     ],
@@ -653,7 +653,7 @@
     "content_version": "SGK-G12-CHVI-BANK-CANDIDATE-20261127-THPT-G12-B18-C05",
     "stem": "Trong khảo sát, nhóm tham gia CLB có 8 người đạt, 2 chưa đạt; nhóm không tham gia có 12 đạt, 8 chưa đạt. Chọn đồng khả năng một người. Biết thuộc CLB, tính xác suất đạt. Chọn phương án đúng sau khi tự giải.",
     "answer_key": "\\(\\frac{4}{5}\\)",
-    "worked_solution": "Trong nhóm điều kiện CLB có 8+2=10 người, trong đó 8 đạt. Xác suất cần tìm là \\(\\frac8{10}=\\frac45\\).",
+    "worked_solution": "Trong nhóm điều kiện CLB có \\(8+2=10\\) người, trong đó 8 đạt. Xác suất cần tìm là \\(\\frac8{10}=\\frac45\\).",
     "skill_ids": [
       "G12-CHVI-B18-O05"
     ],
@@ -979,7 +979,7 @@
     "content_version": "SGK-G12-CHVI-BANK-CANDIDATE-20261127-THPT-G12-B18-C07",
     "stem": "Túi có 4 bi vàng và 2 bi đen. Rút ngẫu nhiên lần lượt 2 bi, mỗi lần các bi còn lại đồng khả năng, không hoàn lại. Tính xác suất cả hai vàng. Chọn phương án đúng sau khi tự giải.",
     "answer_key": "\\(\\frac{2}{5}\\)",
-    "worked_solution": "Lần đầu vàng có xác suất 4/6. Khi đó còn 3 vàng trong 5 bi, nên lần hai vàng với điều kiện lần đầu vàng có xác suất 3/5. Xác suất giao là \\(\\frac46\\cdot\\frac35=\\frac25\\).",
+    "worked_solution": "Lần đầu vàng có xác suất \\(\\frac46\\). Khi đó còn 3 vàng trong 5 bi, nên lần hai vàng với điều kiện lần đầu vàng có xác suất \\(\\frac35\\). Xác suất giao là \\(\\frac46\\cdot\\frac35=\\frac25\\).",
     "skill_ids": [
       "G12-CHVI-B18-O07"
     ],
@@ -1464,7 +1464,7 @@
   {
     "item_id": "THPT-G12-B19-C03",
     "content_version": "SGK-G12-CHVI-BANK-CANDIDATE-20261127-THPT-G12-B19-C03",
-    "stem": "Cây xác suất có \\(P(A)=0{,}2\\), \\(P(B\\mid A)=0{,}7\\), \\(P(B\\mid\\overline A)=0{,}4\\). Tính P(B). Chọn phương án đúng sau khi tự giải.",
+    "stem": "Cây xác suất có \\(P(A)=0{,}2\\), \\(P(B\\mid A)=0{,}7\\), \\(P(B\\mid\\overline A)=0{,}4\\). Tính \\(P(B)\\). Chọn phương án đúng sau khi tự giải.",
     "answer_key": "\\(\\frac{23}{50}\\)",
     "worked_solution": "Nhánh đối có xác suất 0,8. Nhân dọc từng nhánh kết thúc ở B rồi cộng hai lá: \\(P(B)=0{,}2\\cdot0{,}7+0{,}8\\cdot0{,}4=0{,}14+0{,}32=0{,}46\\).",
     "skill_ids": [
@@ -1518,7 +1518,7 @@
   {
     "item_id": "THPT-G12-B19-P03",
     "content_version": "SGK-G12-CHVI-BANK-CANDIDATE-20261127-THPT-G12-B19-P03",
-    "stem": "Cho \\(P(A)=0{,}7\\), \\(P(E\\mid A)=0{,}2\\), \\(P(E\\mid\\overline A)=0{,}5\\). Tính P(E). Chọn phương án đúng sau khi tự giải.",
+    "stem": "Cho \\(P(A)=0{,}7\\), \\(P(E\\mid A)=0{,}2\\), \\(P(E\\mid\\overline A)=0{,}5\\). Tính \\(P(E)\\). Chọn phương án đúng sau khi tự giải.",
     "answer_key": "\\(\\frac{29}{100}\\)",
     "worked_solution": "Vì \\(P(\\overline A)=0{,}3\\), hai nhánh dẫn đến E có xác suất 0,14 và 0,15. Tổng \\(P(E)=0{,}7\\cdot0{,}2+0{,}3\\cdot0{,}5=0{,}29\\).",
     "skill_ids": [
@@ -1548,7 +1548,7 @@
       }
     },
     "status": "AUTHOR_INTERACTION_CANDIDATE",
-    "remediation": "Không cộng trực tiếp 0,2+0,5. Ôn CĐ21 mục 3.1; luyện THPT-TOP21-P07.",
+    "remediation": "Không cộng trực tiếp \\(0{,}2+0{,}5\\). Ôn CĐ21 mục 3.1; luyện THPT-TOP21-P07.",
     "options": [
       {
         "id": "A",
@@ -1682,7 +1682,7 @@
     "content_version": "SGK-G12-CHVI-BANK-CANDIDATE-20261127-THPT-G12-B19-P04",
     "stem": "Cho \\(P(A)=\\frac14\\), \\(P(B\\mid A)=\\frac45\\), \\(P(B\\mid\\overline A)=\\frac35\\). Tính \\(P(A\\mid B)\\). Chọn phương án đúng sau khi tự giải.",
     "answer_key": "\\(\\frac{4}{13}\\)",
-    "worked_solution": "Tử số \\(P(A\\cap B)=\\frac14\\cdot\\frac45=\\frac15\\). Toàn phần cho \\(P(B)=\\frac15+\\frac34\\cdot\\frac35=\\frac{13}{20}>0\\). Bayes: \\(\\frac{1/5}{13/20}=\\frac4{13}\\).",
+    "worked_solution": "Tử số \\(P(A\\cap B)=\\frac14\\cdot\\frac45=\\frac15\\). Toàn phần cho \\(P(B)=\\frac15+\\frac34\\cdot\\frac35=\\frac{13}{20}>0\\). Bayes: \\(\\frac{\\frac15}{\\frac{13}{20}}=\\frac4{13}\\).",
     "skill_ids": [
       "G12-CHVI-B19-O04"
     ],
