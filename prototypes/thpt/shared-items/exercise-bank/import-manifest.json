@@ -58,7 +58,7 @@
     "note": "Complete original JSON preserved byte-for-byte in Git at this commit/blob, including every nested field, import/source/projection map, flag, review, ID, receipt and checkpoint. Retrieve by exact commit/path or blob SHA; select required JSON key programmatically. No history rewrite, no separate archive file."
   },
   "current_progress": {
-    "as_of_commit": "16137b98372cea89f9f596f2fdb0edc715b8e9e2",
+    "as_of_commit": "040a704a0e204e0dc3e1cc627c56e173fa0c2f3b",
     "latest_issue_checkpoint": "https://github.com/TMA2015/self-learning-math/issues/1090",
     "completed_candidate_topics": 22,
     "total_topics": 22,
@@ -67,8 +67,8 @@
     "completed_interactive": 2237,
     "completed_written": 325,
     "partial_topic": null,
-    "next": "08.2: 803/910 (731 interactive +72 Written), CD01–18 complete; next CD19 onward 107 remaining. 08.1 immutable 975/975; no CONTENT_READY.",
-    "status": "CHECKLIST_08_XG5_BATCH_2_IN_PROGRESS",
+    "next": "08.2 COMPLETE: 910/910 (829 interactive +81 Written); 08.1 COMPLETE: 975/975. Next 08.3 SGK-only 677 IDs (593 interactive +84 Written). No CONTENT_READY until 08.3 and checklist 09.",
+    "status": "CHECKLIST_08_XG5_BATCH_2_COMPLETE_BATCH_3_PENDING",
     "completed_candidate_sgk_chapters": 24,
     "total_sgk_chapters": 24,
     "completed_sgk_chapter_ids": [
@@ -5659,7 +5659,7 @@
           {
             "id": "08.2",
             "scope": "Topic \\ SGK by placements, inclusive of Written",
-            "state": "IN_PROGRESS",
+            "state": "COMPLETE",
             "inventory": {
               "total": 910,
               "written": 81,
@@ -10118,12 +10118,640 @@
                     ]
                   ],
                   "findings": "Read 7 exact bank canonical blocks and donor #855, retain bank W02 changed variant and W03/W04/W06/W07 conditions and checks. Normalize all seven blocks locally, including coordinates, vectors, fraction, radical, inequalities and rubric notation. Same four 1-point criteria each, no math answer change. Source exact readback 60eb6a901e6cea5ca5561229491416322ffe8894 and seven binding readback 16137b98372cea89f9f596f2fdb0edc715b8e9e2."
+                },
+                {
+                  "shard": "items/cd19.json",
+                  "blob": "5988cdeb7796d3fc6e5dcdf577d38243fd0d6841",
+                  "baseline_commit": "23e0b6e5cd214301b34bf538c42390afb8650fd6",
+                  "baseline_blob": "b85c5c3de1b3682b35a2524307cd7f8385257074",
+                  "evidence_cp": "CP81–90",
+                  "records": [
+                    [
+                      "THPT-TOP19-P01",
+                      93,
+                      2
+                    ],
+                    [
+                      "THPT-TOP19-P02",
+                      93,
+                      2
+                    ],
+                    [
+                      "THPT-TOP19-P03",
+                      93,
+                      2
+                    ],
+                    [
+                      "THPT-TOP19-P04",
+                      93,
+                      2
+                    ],
+                    [
+                      "THPT-TOP19-P05",
+                      93,
+                      2
+                    ],
+                    [
+                      "THPT-TOP19-P06",
+                      93,
+                      2
+                    ],
+                    [
+                      "THPT-TOP19-P07",
+                      93,
+                      2
+                    ],
+                    [
+                      "THPT-TOP19-P08",
+                      93,
+                      2
+                    ],
+                    [
+                      "THPT-TOP19-P14",
+                      93,
+                      2
+                    ],
+                    [
+                      "THPT-TOP19-P09",
+                      93,
+                      2
+                    ],
+                    [
+                      "THPT-TOP19-P10",
+                      93,
+                      2
+                    ],
+                    [
+                      "THPT-TOP19-P13",
+                      93,
+                      2
+                    ],
+                    [
+                      "THPT-TOP19-P11",
+                      72,
+                      23
+                    ],
+                    [
+                      "THPT-TOP19-P12",
+                      93,
+                      2
+                    ]
+                  ],
+                  "findings": "Read 14 Topic-only Practice options and changed P11 fields; inherit identical prior notation-reviewed fields. P01 distractor arithmetic normalized; exact readback 638482cff30cff2079c6b88dba0a08f64843a9cf."
+                },
+                {
+                  "shard": "items/topic-knowledge-first-try.json",
+                  "blob": "67da8483fa9f2cb8f60387ee2d3c898e2b4a1fa0",
+                  "evidence_cp": "08.2-CD19-KFT",
+                  "records": [
+                    [
+                      "THPT-TOP19-T01",
+                      0,
+                      95
+                    ],
+                    [
+                      "THPT-TOP19-T02",
+                      0,
+                      95
+                    ],
+                    [
+                      "THPT-TOP19-T03",
+                      0,
+                      95
+                    ],
+                    [
+                      "THPT-TOP19-T04",
+                      0,
+                      95
+                    ],
+                    [
+                      "THPT-TOP19-T05",
+                      0,
+                      95
+                    ],
+                    [
+                      "THPT-TOP19-T06",
+                      0,
+                      95
+                    ],
+                    [
+                      "THPT-TOP19-T07",
+                      0,
+                      95
+                    ],
+                    [
+                      "THPT-TOP19-T08",
+                      0,
+                      95
+                    ],
+                    [
+                      "THPT-TOP19-T14",
+                      0,
+                      95
+                    ],
+                    [
+                      "THPT-TOP19-T09",
+                      0,
+                      95
+                    ],
+                    [
+                      "THPT-TOP19-T10",
+                      0,
+                      95
+                    ],
+                    [
+                      "THPT-TOP19-T13",
+                      0,
+                      95
+                    ],
+                    [
+                      "THPT-TOP19-T11",
+                      0,
+                      95
+                    ],
+                    [
+                      "THPT-TOP19-T12",
+                      0,
+                      95
+                    ]
+                  ],
+                  "findings": "Read all 14 FirstTry records; T12/T13 hints and T14 product notation corrected. Final exact readback fde5088573d88f8ee4184fa7f3a327a96e75c03b."
+                },
+                {
+                  "shard": "written-references.json",
+                  "blob": "b21e4734cef5b1f65a208a1123ee2774011357f7",
+                  "source_path": "prototypes/thpt/content-drafts/topic19-combinatorics-binomial/Temp_PLAN22_19_R10_LANGUAGE_LOCAL_REFERENTS_CANDIDATE_20261117.md",
+                  "source_blob": "6bc1c9faf00f530d60d8e93256e436263898c524",
+                  "evidence_cp": "08.2-CD19-Written",
+                  "records": [
+                    [
+                      "THPT-TOP19-W01",
+                      "DIRECT_SOURCE_BLOCK_ALL_LEARNER_FIELDS"
+                    ],
+                    [
+                      "THPT-TOP19-W02",
+                      "DIRECT_SOURCE_BLOCK_ALL_LEARNER_FIELDS"
+                    ],
+                    [
+                      "THPT-TOP19-W03",
+                      "DIRECT_SOURCE_BLOCK_ALL_LEARNER_FIELDS"
+                    ]
+                  ],
+                  "findings": "Read all three canonical complete Written blocks (stem/solution/rubric/D6), notation conformant; exact binding verified."
+                },
+                {
+                  "shard": "items/cd20.json",
+                  "blob": "c2d9324e79a59b9cc2ac070e34c41afe51b6da7e",
+                  "baseline_commit": "23e0b6e5cd214301b34bf538c42390afb8650fd6",
+                  "baseline_blob": "a18c5d407a8c85597fd10b95a85b4cad40b44901",
+                  "evidence_cp": "CP81–90",
+                  "records": [
+                    [
+                      "THPT-TOP20-P01",
+                      93,
+                      2
+                    ],
+                    [
+                      "THPT-TOP20-P02",
+                      93,
+                      2
+                    ],
+                    [
+                      "THPT-TOP20-P03",
+                      93,
+                      2
+                    ],
+                    [
+                      "THPT-TOP20-P04",
+                      93,
+                      2
+                    ],
+                    [
+                      "THPT-TOP20-P05",
+                      93,
+                      2
+                    ],
+                    [
+                      "THPT-TOP20-P06",
+                      93,
+                      2
+                    ],
+                    [
+                      "THPT-TOP20-P07",
+                      93,
+                      2
+                    ],
+                    [
+                      "THPT-TOP20-P08",
+                      93,
+                      2
+                    ],
+                    [
+                      "THPT-TOP20-P09",
+                      93,
+                      2
+                    ],
+                    [
+                      "THPT-TOP20-P10",
+                      93,
+                      2
+                    ],
+                    [
+                      "THPT-TOP20-P11",
+                      93,
+                      2
+                    ],
+                    [
+                      "THPT-TOP20-P12",
+                      93,
+                      2
+                    ],
+                    [
+                      "THPT-TOP20-P13",
+                      93,
+                      2
+                    ],
+                    [
+                      "THPT-TOP20-P14",
+                      93,
+                      2
+                    ],
+                    [
+                      "THPT-TOP20-P15",
+                      93,
+                      2
+                    ],
+                    [
+                      "THPT-TOP20-P16",
+                      93,
+                      2
+                    ],
+                    [
+                      "THPT-TOP20-P17",
+                      93,
+                      2
+                    ]
+                  ],
+                  "findings": "Read 17 Topic-only Practice option sets; inherited identical earlier notation-reviewed fields. All options conform, no edits."
+                },
+                {
+                  "shard": "items/topic-knowledge-first-try.json",
+                  "blob": "67da8483fa9f2cb8f60387ee2d3c898e2b4a1fa0",
+                  "evidence_cp": "08.2-CD20-KFT",
+                  "records": [
+                    [
+                      "THPT-TOP20-T01",
+                      0,
+                      95
+                    ],
+                    [
+                      "THPT-TOP20-T10",
+                      0,
+                      95
+                    ],
+                    [
+                      "THPT-TOP20-T02",
+                      0,
+                      95
+                    ],
+                    [
+                      "THPT-TOP20-T11",
+                      0,
+                      95
+                    ],
+                    [
+                      "THPT-TOP20-T03",
+                      0,
+                      95
+                    ],
+                    [
+                      "THPT-TOP20-T12",
+                      0,
+                      95
+                    ],
+                    [
+                      "THPT-TOP20-T04",
+                      0,
+                      95
+                    ],
+                    [
+                      "THPT-TOP20-T13",
+                      0,
+                      95
+                    ],
+                    [
+                      "THPT-TOP20-T05",
+                      0,
+                      95
+                    ],
+                    [
+                      "THPT-TOP20-T14",
+                      0,
+                      95
+                    ],
+                    [
+                      "THPT-TOP20-T06",
+                      0,
+                      95
+                    ],
+                    [
+                      "THPT-TOP20-T07",
+                      0,
+                      95
+                    ],
+                    [
+                      "THPT-TOP20-T15",
+                      0,
+                      95
+                    ],
+                    [
+                      "THPT-TOP20-T08",
+                      0,
+                      95
+                    ],
+                    [
+                      "THPT-TOP20-T16",
+                      0,
+                      95
+                    ],
+                    [
+                      "THPT-TOP20-T09",
+                      0,
+                      95
+                    ],
+                    [
+                      "THPT-TOP20-T17",
+                      0,
+                      95
+                    ]
+                  ],
+                  "findings": "Read all 17 FirstTry records; T04/T05/T07 calculation/ordered-pair notation clarified. Final exact readback fde5088573d88f8ee4184fa7f3a327a96e75c03b."
+                },
+                {
+                  "shard": "written-references.json",
+                  "blob": "b21e4734cef5b1f65a208a1123ee2774011357f7",
+                  "source_path": "prototypes/thpt/content-drafts/topic20-classical-probability/Temp_PLAN22_20_R11_LEARNER_PRESENTATION_20261116.md",
+                  "source_commit": "6e6b89ff37f9493bef2fa951ea094110a1c7e28c",
+                  "source_blob": "d6c34cdf81594ec9d3ce3275ac3d736444aa710c",
+                  "evidence_cp": "08.2-CD20-Written",
+                  "records": [
+                    [
+                      "THPT-TOP20-W01",
+                      "DIRECT_SOURCE_BLOCK_ALL_LEARNER_FIELDS"
+                    ],
+                    [
+                      "THPT-TOP20-W02",
+                      "DIRECT_SOURCE_BLOCK_ALL_LEARNER_FIELDS"
+                    ],
+                    [
+                      "THPT-TOP20-W03",
+                      "DIRECT_SOURCE_BLOCK_ALL_LEARNER_FIELDS"
+                    ]
+                  ],
+                  "findings": "Read all three canonical complete Written blocks (stem/solution/rubric/D6), notation conformant; exact binding verified."
+                },
+                {
+                  "shard": "items/cd21.json",
+                  "blob": "5e907cc4907d8161d2782cfe8e830933c629634b",
+                  "baseline_commit": "23e0b6e5cd214301b34bf538c42390afb8650fd6",
+                  "baseline_blob": "a2f860cdc7705fa25cbd06325420e3b4bc608a59",
+                  "evidence_cp": "CP81–90",
+                  "records": [
+                    [
+                      "THPT-TOP21-P01",
+                      93,
+                      2
+                    ],
+                    [
+                      "THPT-TOP21-P02",
+                      92,
+                      3
+                    ],
+                    [
+                      "THPT-TOP21-P03",
+                      92,
+                      3
+                    ],
+                    [
+                      "THPT-TOP21-P04",
+                      92,
+                      3
+                    ],
+                    [
+                      "THPT-TOP21-P05",
+                      92,
+                      3
+                    ],
+                    [
+                      "THPT-TOP21-P06",
+                      92,
+                      3
+                    ],
+                    [
+                      "THPT-TOP21-P07",
+                      92,
+                      3
+                    ],
+                    [
+                      "THPT-TOP21-P08",
+                      92,
+                      3
+                    ]
+                  ],
+                  "findings": "Read 8 Topic-only Practice option sets and changed P02–P08 stems; inherited identical previously reviewed fields. No notation corrections required."
+                },
+                {
+                  "shard": "items/topic-knowledge-first-try.json",
+                  "blob": "67da8483fa9f2cb8f60387ee2d3c898e2b4a1fa0",
+                  "evidence_cp": "08.2-CD21-KFT",
+                  "records": [
+                    [
+                      "THPT-TOP21-T01",
+                      0,
+                      31
+                    ],
+                    [
+                      "THPT-TOP21-T02",
+                      0,
+                      31
+                    ],
+                    [
+                      "THPT-TOP21-T03",
+                      0,
+                      31
+                    ],
+                    [
+                      "THPT-TOP21-T04",
+                      0,
+                      31
+                    ],
+                    [
+                      "THPT-TOP21-T05",
+                      0,
+                      31
+                    ],
+                    [
+                      "THPT-TOP21-T06",
+                      0,
+                      31
+                    ],
+                    [
+                      "THPT-TOP21-T07",
+                      0,
+                      31
+                    ],
+                    [
+                      "THPT-TOP21-T08",
+                      0,
+                      31
+                    ]
+                  ],
+                  "findings": "Read all 8 FirstTry records; notation conformant. Final exact readback fde5088573d88f8ee4184fa7f3a327a96e75c03b."
+                },
+                {
+                  "shard": "written-references.json",
+                  "blob": "b21e4734cef5b1f65a208a1123ee2774011357f7",
+                  "source_path": "prototypes/thpt/content-drafts/topic21-conditional-bayes/Temp_PLAN22_21_R05_LEARNER_PRESENTATION_20261116.md",
+                  "source_commit": "5fef4c1007d8e3d3737a5fa0483b276b2e67f457",
+                  "source_blob": "755472b2c90471f33ebcbe3ce3a55372348546f3",
+                  "evidence_cp": "08.2-CD21-Written",
+                  "records": [
+                    [
+                      "THPT-TOP21-W01",
+                      "DIRECT_SOURCE_BLOCK_ALL_LEARNER_FIELDS"
+                    ],
+                    [
+                      "THPT-TOP21-W02",
+                      "DIRECT_SOURCE_BLOCK_ALL_LEARNER_FIELDS"
+                    ],
+                    [
+                      "THPT-TOP21-W03",
+                      "DIRECT_SOURCE_BLOCK_ALL_LEARNER_FIELDS"
+                    ]
+                  ],
+                  "findings": "Read old solutions and current exact canonical stems/solutions/rubrics at #885; inherit equivalent fraction corrections already made in canonical source, refresh three stale Written references, exact readback 040a704a0e204e0dc3e1cc627c56e173fa0c2f3b. No new source copy or academic change."
+                },
+                {
+                  "shard": "items/cd22.json",
+                  "blob": "fa0378b972f3e34ed67201c7196fdf4dfe3865f5",
+                  "evidence_cp": "08.2-CD22-supplement",
+                  "records": [
+                    [
+                      "THPT-G10-TOPSTAT-ADD01",
+                      0,
+                      223
+                    ],
+                    [
+                      "THPT-G10-TOPSTAT-ADD02",
+                      0,
+                      223
+                    ],
+                    [
+                      "THPT-G10-TOPSTAT-ADD03",
+                      0,
+                      223
+                    ],
+                    [
+                      "THPT-G10-TOPSTAT-ADD04",
+                      0,
+                      223
+                    ],
+                    [
+                      "THPT-G10-TOPSTAT-ADD05",
+                      0,
+                      223
+                    ],
+                    [
+                      "THPT-G11-TOPSTAT-ADD06",
+                      0,
+                      223
+                    ],
+                    [
+                      "THPT-G11-TOPSTAT-ADD07",
+                      0,
+                      223
+                    ]
+                  ],
+                  "findings": "Read all learner-visible fields of seven TOPSTAT-ADD01–07 records (actual Topic-only placements despite SGK prefix), including rubric. All conform; no edit."
+                },
+                {
+                  "shard": "items/topic-knowledge-first-try.json",
+                  "blob": "67da8483fa9f2cb8f60387ee2d3c898e2b4a1fa0",
+                  "evidence_cp": "08.2-CD22-KFT",
+                  "records": [
+                    [
+                      "THPT-TOP22-T01",
+                      0,
+                      31
+                    ],
+                    [
+                      "THPT-TOP22-T02",
+                      0,
+                      31
+                    ],
+                    [
+                      "THPT-TOP22-T03",
+                      0,
+                      31
+                    ],
+                    [
+                      "THPT-TOP22-T04",
+                      0,
+                      31
+                    ],
+                    [
+                      "THPT-TOP22-T05",
+                      0,
+                      31
+                    ],
+                    [
+                      "THPT-TOP22-T06",
+                      0,
+                      31
+                    ],
+                    [
+                      "THPT-TOP22-T07",
+                      0,
+                      31
+                    ],
+                    [
+                      "THPT-TOP22-T08",
+                      0,
+                      31
+                    ],
+                    [
+                      "THPT-TOP22-T09",
+                      0,
+                      31
+                    ],
+                    [
+                      "THPT-TOP22-T10",
+                      0,
+                      31
+                    ],
+                    [
+                      "THPT-TOP22-T11",
+                      0,
+                      31
+                    ],
+                    [
+                      "THPT-TOP22-T12",
+                      0,
+                      31
+                    ],
+                    [
+                      "THPT-TOP22-T13",
+                      0,
+                      31
+                    ]
+                  ],
+                  "findings": "Read all 13 Topic-only FirstTry records; T02/T05/T06/T08/T12 normalized fractions, radical, sample-mean and deviation notation; preserved mathematical meanings and keys. Final exact readback fde5088573d88f8ee4184fa7f3a327a96e75c03b."
                 }
               ],
-              "completed_interactive": 731,
-              "completed_written": 72,
-              "remaining_interactive": 98,
-              "remaining_written": 9,
+              "completed_interactive": 829,
+              "completed_written": 81,
+              "remaining_interactive": 0,
+              "remaining_written": 0,
               "counts": {
                 "CD01": {
                   "interactive": 15,
@@ -10214,16 +10842,47 @@
                   "interactive": 80,
                   "written": 7,
                   "state": "COMPLETE"
+                },
+                "CD19": {
+                  "interactive": 28,
+                  "written": 3,
+                  "state": "COMPLETE"
+                },
+                "CD20": {
+                  "interactive": 34,
+                  "written": 3,
+                  "state": "COMPLETE"
+                },
+                "CD21": {
+                  "interactive": 16,
+                  "written": 3,
+                  "state": "COMPLETE"
+                },
+                "CD22": {
+                  "interactive": 20,
+                  "written": 0,
+                  "state": "COMPLETE"
                 }
               },
-              "next": "CD19 onward; exclude 975 shared and 803 completed Topic-only IDs",
+              "next": "08.2 COMPLETE — 910/910 exact IDs (829 interactive +81 Written), CD01–22 including seven Topic-only TOPSTAT supplements. Proceed 08.3 SGK-only 677 IDs; exclude all 1885 completed IDs.",
               "reconciliation": {
-                "expected_cd01_18": 803,
-                "completed_cd01_18": 803,
+                "expected": 910,
+                "completed": 910,
+                "interactive": 829,
+                "written": 81,
                 "duplicate_ids": 0,
+                "missing_ids": 0,
+                "unexpected_ids": 0,
                 "overlap_08_1": 0,
                 "overlap_08_3": 0,
-                "scope": "Exact CD18 partition membership; notation only."
+                "topic_only_supplement_ids": 7,
+                "full_partition_counts": [
+                  975,
+                  910,
+                  677
+                ],
+                "full_partition_unique": 2562,
+                "scope": "X-G.5 learner-visible fields only; exact partition membership and source-scoped prior evidence retained."
               }
             }
           },
