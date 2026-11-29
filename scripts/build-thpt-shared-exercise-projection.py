@@ -87,6 +87,80 @@ def validate_choice(q):
     assert mode["type"] != "SINGLE_CHOICE" or len(keys) == 1, q["item_id"]
     assert q["skill_ids"], ("missing skill mapping", q["item_id"])
 
+
+def resolve_written_source(raw, item_id):
+    """Bind one exact original Written block, without duplicating its contents."""
+    text = raw
+    id_token = re.compile(r"(?<![A-Z0-9-])" + re.escape(item_id) + r"(?![A-Z0-9-])")
+    candidates = []
+    headings = list(re.finditer(r"(?m)^(#{1,6})[ \t]+([^\n]+)", text))
+    for h in headings:
+        if not id_token.search(h.group(2)):
+            continue
+        end = next((n.start() for n in headings if n.start() > h.start()), len(text))
+        candidates.append(("markdown_heading", h.start(), end, text[h.end():end]))
+    # G12 outcome wrapper: explicit ITEM_ID and Written role.
+    markers = list(re.finditer(r"(?m)^[ \t]*\*\*\x60ITEM_ID=([A-Z0-9-]+)\x60[^\n]*\*\*[ \t]*$", text))
+    for m in markers:
+        if m.group(1) != item_id or not re.search(r"ROLE=(?:SGK_)?(?:WRITTEN|ANCHOR)", m.group()):
+            continue
+        stops = [n.start() for n in markers if n.start() > m.start()]
+        stops += [h.start() for h in headings if h.start() > m.start()]
+        stops += [n.start() for n in re.finditer(r"(?m)^<!-- END EXACT SOURCE COMPONENT", text) if n.start() > m.start()]
+        end = min(stops, default=len(text))
+        candidates.append(("written_item_marker", m.start(), end, text[m.end():end]))
+    # Historical library HTML uses the exact canonical owner ID.
+    sections = re.compile(r"<section\b[^>]*\bdata-thpt-written-canonical\s*=\s*([\"'])([A-Z0-9-]+)\1[^>]*>[\s\S]*?</section\s*>")
+    for m in sections.finditer(text):
+        if m.group(2) == item_id:
+            candidates.append(("written_html_section", m.start(), m.end(), m.group()))
+    # Topic canonical marker (not replay/display pointer), then one disclosure.
+    comments = list(re.finditer(r"<!--\s*(CANONICAL_ITEM_ID|ITEM_ID|DISPLAY_ONLY_CANONICAL|REUSE_PUBLIC|PUBLIC_REPLAY_ONLY|DISPLAY_ONLY)\s*:\s*([A-Z0-9-]+)[\s\S]*?-->", text))
+    for m in comments:
+        if m.group(2) != item_id or m.group(1) not in ("CANONICAL_ITEM_ID","ITEM_ID"):
+            continue
+        if not re.search(r"ROLE\s*:\s*(?:TOPIC_|SGK_)?(?:WRITTEN|ANCHOR)",m.group()):
+            continue
+        stops = [n.start() for n in comments if n.start() > m.start()]
+        stops += [h.start() for h in headings if h.start() > m.start()]
+        end = min(stops, default=len(text))
+        body = text[m.end():end]
+        disclosures = list(re.finditer(r"</details\s*>",body,re.I))
+        if disclosures:
+            end = m.end() + disclosures[-1].end()
+            body = text[m.end():end]
+        candidates.append(("topic_written_marker",m.start(),end,body))
+    def complete(body):
+        # Structural fields only; no independent mathematics/PED claim.
+        return bool(re.search(r"rubric",body,re.I) and re.search(r"lời giải|đáp án|solution",body,re.I) and
+                    re.search(r"đề\b|bài luyện\s+\d+|<p>",body,re.I))
+    valid = [(kind,a,b) for kind,a,b,body in candidates if complete(body)]
+    if len(valid) != 1:
+        return None, {"reason":"WRITTEN_BINDING_AMBIGUOUS" if len(valid)>1 else "WRITTEN_FORMAT_OR_FIELDS_PENDING",
+                      "candidate_formats":[kind for kind,_,_,_ in candidates],"complete_candidates":len(valid)}
+    kind,start,end = valid[0]
+    block=text[start:end]
+    return {"format":kind,"line_start":text.count("\n",0,start)+1,
+            "line_end":text.count("\n",0,end-1)+1,
+            "block_sha256":hashlib.sha256(block.encode("utf-8")).hexdigest()}, None
+
+def test_written_source_resolver():
+    item="THPT-TOP99-W01"
+    body="**Đề bài:** a\n**Lời giải:** b\n**Rubric:** 1 điểm\n"
+    exact="# "+item+" — title\n\n## "+item+"\n\n"+body
+    binding,error=resolve_written_source(exact,item)
+    assert not error and binding["format"]=="markdown_heading" and binding["line_start"]==3
+    html='<section data-thpt-written-canonical="'+item+'"><p>Đề</p><details>Lời giải và Rubric</details></section>'
+    assert resolve_written_source(html,item)[0]["format"]=="written_html_section"
+    marker="**"+chr(96)+"ITEM_ID="+item+chr(96)+" · "+chr(96)+"ROLE=WRITTEN"+chr(96)+"**\n"+body
+    assert resolve_written_source(marker,item)[0]["format"]=="written_item_marker"
+    comment="<!-- CANONICAL_ITEM_ID: "+item+"; ROLE: TOPIC_WRITTEN -->\n**Bài luyện 1.** a\n<details><summary>Lời giải và rubric</summary>b</details>\n"
+    assert resolve_written_source(comment,item)[0]["format"]=="topic_written_marker"
+    assert resolve_written_source(exact+"\n## "+item+"\n"+body,item)[0] is None
+    assert resolve_written_source(exact,item+"-OTHER")[0] is None
+    assert resolve_written_source("## "+item+"\nmetadata only",item)[0] is None
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--output", type=Path, required=True)
@@ -94,6 +168,7 @@ def main():
     # This first R01 stage is deliberately non-public, not a second canonical bank.
     out = args.output.resolve()
     assert not out.is_relative_to(ROOT / "docs"), "R01 intake projection must remain outside public docs"
+    test_written_source_resolver()
     items = record_map()
     places = [p for f in sorted((BANK / "placements").glob("*.json")) for p in load(f)]
     assert len(items) == 2562 and len(places) == 4309, (len(items), len(places))
@@ -158,9 +233,14 @@ def main():
     written_formats=Counter()
     written_unresolved=[]
     written_current_paths=Counter()
+    written_bindings={}
+    newly_bound=Counter()
+    source_cache={}
     for ref in audit["written_refs"]:
         try:
-            raw=git("cat-file","blob",ref["blob"])
+            if ref["blob"] not in source_cache:
+                source_cache[ref["blob"]]=git("cat-file","blob",ref["blob"])
+            raw=source_cache[ref["blob"]]
         except subprocess.CalledProcessError:
             written_unresolved.append({"id":ref["id"],"reason":"BLOB_NOT_IN_CHECKOUT","blob":ref["blob"]})
             continue
@@ -170,12 +250,22 @@ def main():
             written_current_paths["exact" if blob_at("HEAD",path)==ref["blob"] else "different_or_missing"]+=1
         else:
             written_current_paths["no_path"]+=1
-        if len(matching)==1:
-            written_formats["one_exact_id_heading"]+=1
+        binding,error=resolve_written_source(raw,ref["id"])
+        if binding:
+            written_bindings[ref["id"]]={**binding,"blob":ref["blob"],"path":path}
+            written_formats[binding["format"]]+=1
+            if len(matching)!=1:
+                newly_bound[binding["format"]]+=1
+        elif len(matching)==1:
+            # Preserve earlier identity evidence, but do not imply a renderable block.
+            written_formats["previous_heading_identity_only"]+=1
+            written_unresolved.append({"id":ref["id"],**error,"previous_heading_identity":True,"path":path,"blob":ref["blob"]})
         else:
-            written_formats["other_format"]+=1
-            written_unresolved.append({"id":ref["id"],"reason":"HEADING_FORMAT_NEEDS_RESOLUTION","heading_matches":len(matching),"path":path})
-    audit["written_source_inventory"]={"formats":dict(written_formats),"paths":dict(written_current_paths),"unresolved":written_unresolved}
+            written_formats["unresolved"]+=1
+            written_unresolved.append({"id":ref["id"],**error,"previous_heading_identity":False,"path":path,"blob":ref["blob"]})
+    audit["written_source_inventory"]={"formats":dict(written_formats),"paths":dict(written_current_paths),"unresolved":written_unresolved,"bindings":written_bindings,"newly_bound":dict(newly_bound)}
+    assert len(written_bindings)+len(written_unresolved)==len(audit["written_refs"])
+    print("WRITTEN_BINDING_RESULTS",json.dumps({"bound":len(written_bindings),"newly_bound":dict(newly_bound),"remaining":written_unresolved},ensure_ascii=False))
     print("WRITTEN_INVENTORY",json.dumps({"total":len(audit["written_refs"]),"formats":dict(written_formats),"paths":dict(written_current_paths),"unresolved":len(written_unresolved),"examples":written_unresolved[:12]},ensure_ascii=False))
     audit["source_paths_changed"]=source_changes
     audit["totals"]=dict(totals)
