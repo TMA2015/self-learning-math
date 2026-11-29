@@ -419,7 +419,7 @@ function bankOpenKnowledgeOutcome(layout){
  const outer=target.closest(".thpt-r4-knowledge-module-panel"),sub=target.closest(".thpt-r4-knowledge-content-panel");
  for(const panel of [outer,sub])if(panel?.id)[...layout.querySelectorAll("[aria-controls]")].find(b=>b.getAttribute("aria-controls")===panel.id)?.click();
 }
-function bankMountPractice({first,last,nodes}){
+function bankMountPractice({first,last,nodes,renderSourceDisclosure}){
  const golden=window.THPT_GOLDEN_RUNTIME;
  if(!golden?.bindDialog||!golden?.bindPager||!golden?.renderNav||!golden?.publicOnly)throw Error("TOPIC_GOLDEN_RUNTIME_MISSING");
  const ps=bankPlacements("PRACTICE"),groups=[],byGroup=new Map(),state={};
@@ -442,13 +442,16 @@ function bankMountPractice({first,last,nodes}){
   // guidance to the canonical Written solution. Retain that resource, not the
   // duplicate answer. Bind by exact asset and surrounding reviewed labels.
   const asset="FIG-TOP18-RADAR-TRAJECTORY-OXYZ-R00.svg";
-  const candidates=nodes.filter(n=>n.nodeType===1&&n.tagName==="DETAILS"&&[...n.querySelectorAll("img")].some(img=>img.getAttribute("src")?.endsWith("/"+asset)));
-  if(candidates.length!==1)throw Error("TOPIC_RADAR_FIGURE_SOURCE_HOLD");
-  const children=[...candidates[0].children],labels=["Đối chiếu bằng hình sau khi tự giải:","Đọc hình nền trắng:"];
+  const candidates=nodes.filter(n=>n.nodeType===1&&n.tagName==="DETAILS"&&([ ...n.querySelectorAll("img")].some(img=>img.getAttribute("src")?.endsWith("/"+asset))||n.textContent.includes("/"+asset+")")));
+  if(candidates.length!==1||typeof renderSourceDisclosure!=="function")throw Error("TOPIC_RADAR_FIGURE_SOURCE_HOLD "+candidates.length);
+  // The established W4 converter handles Markdown nested in HTML details,
+  // including the exact signed radar SVG. Extract only supplementary material.
+  const converted=renderSourceDisclosure(candidates[0]);
+  const children=[...converted.children],labels=["Đối chiếu bằng hình sau khi tự giải:","Đọc hình nền trắng:"];
   const before=children.filter(n=>n.querySelector(":scope > strong")?.textContent.trim()===labels[0]);
   const figure=children.filter(n=>[...n.querySelectorAll("img")].some(img=>img.getAttribute("src")?.endsWith("/"+asset)));
   const after=children.filter(n=>n.querySelector(":scope > strong")?.textContent.trim()===labels[1]);
-  if(before.length!==1||figure.length!==1||after.length!==1||children.indexOf(before[0])>=children.indexOf(figure[0])||children.indexOf(figure[0])>=children.indexOf(after[0]))throw Error("TOPIC_RADAR_FIGURE_BINDING_HOLD");
+  if(before.length!==1||figure.length!==1||after.length!==1||children.indexOf(before[0])>=children.indexOf(figure[0])||children.indexOf(figure[0])>=children.indexOf(after[0]))throw Error("TOPIC_RADAR_FIGURE_BINDING_HOLD "+JSON.stringify({before:before.length,figure:figure.length,after:after.length}));
   radarReview.push(...[before[0],figure[0],after[0]].map(cloneSource));
  }
  const hub=el("section","topic01-golden-hub topic-w1-practice-hub"),grid=el("div","thpt-r4-practice-sections topic01-golden-grid"),shelf=el("div","topic-w1-source-shelf");

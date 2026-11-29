@@ -252,7 +252,7 @@ try{for(const width of [390,820,1440]){
     const links=await firstReview.locator("[data-cd01-d6-target]").evaluateAll(nodes=>nodes.map(n=>({id:n.dataset.cd01D6Target,href:n.getAttribute("href")})));
     assert.deepEqual(links,firstPlacement.candidate_use.related_practice_item_ids.map(id=>({id,href:"../luyen-tap/?item="+encodeURIComponent(id)})));
     await Promise.all([page.waitForURL(base+route+"luyen-tap/?item="+encodeURIComponent(links[0].id),{waitUntil:"domcontentloaded"}),firstReview.locator("[data-cd01-d6-target]").first().click()]);
-    await page.locator('dialog[open] [data-thpt-canonical-item="'+links[0].id+'"]').waitFor({state:"visible"});
+    try{await page.locator('dialog[open] [data-thpt-canonical-item="'+links[0].id+'"]').waitFor({state:"visible",timeout:12000})}catch(e){console.error("TOPIC_D6_DIAGNOSTIC",topic,JSON.stringify({pageErrors,consoleErrors,url:page.url(),dom:await page.evaluate(()=>({state:document.documentElement.className,root:document.querySelector("[data-slm-topic-bank]")?.outerHTML.slice(0,500),status:document.querySelector(".topic-w1-boot-status")?.textContent}))}));throw e}
     assert.equal(await raw(),afterFirst,"D6 navigation must not write");
     const p=rows("PRACTICE").find(x=>expected.items[x.item_id].exercise_type==="INTERACTIVE"),q=expected.items[p.item_id];
     if(page.url()!==base+route+"luyen-tap/?item="+encodeURIComponent(p.item_id))await go(route+"luyen-tap/?item="+encodeURIComponent(p.item_id));

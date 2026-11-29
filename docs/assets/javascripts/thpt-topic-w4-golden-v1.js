@@ -423,7 +423,7 @@ function practiceBank(){
  return{nodes,headings,groups,items};
 }
 function initPractice(){
- if(window.SLMTopicBank?.active()){window.SLMTopicBank.mountPractice({first,last,nodes:sourceNodes()});ready();return;}
+ if(window.SLMTopicBank?.active()){window.SLMTopicBank.mountPractice({first,last,nodes:sourceNodes(),renderSourceDisclosure:w4PublicSolutionContent});ready();return;}
  const golden=window.THPT_GOLDEN_RUNTIME;
  if(!golden?.bindDialog||!golden?.bindPager||!golden?.renderNav||!golden?.publicOnly)throw Error("Missing SGK Golden runtime");
  const bank=practiceBank();if(w4Public){if(!sharedKnowledgeMath())throw Error("TOPIC_SHARED_MATH_HELPER_MISSING");bank.items.forEach(q=>{q.nodes=q.nodes.map(cloneSource)})}golden.publicOnly();
