@@ -52,6 +52,11 @@ jobs:
              grep -Fxq 'impact=SCOPED_TOPIC_SHARED_MATH' "$GITHUB_OUTPUT"; then
             echo "deploy=true" >> "$GITHUB_OUTPUT"
             echo "Exact #1120 W1 recovery; verify unchanged approved tree, scoped browser PASS and source/build gates" >> "$GITHUB_STEP_SUMMARY"
+          elif [[ "$classification" == "NO_DEPLOY_METADATA_ONLY" && "$BEFORE_SHA" == "e4a24f2891f9286e12a2f02b0c92f6fe5eb38c1e" ]] &&
+             grep -Fxq 'reason=OWNER_1091_BANK_DEPLOY_RECOVERY' "$GITHUB_OUTPUT" &&
+             grep -Fxq 'impact=SCOPED_SHARED_BANK_RELEASE' "$GITHUB_OUTPUT"; then
+            echo "deploy=true" >> "$GITHUB_OUTPUT"
+            echo "Exact CĐ01 deploy recovery: verify same product tree and all approved PR workflow results" >> "$GITHUB_STEP_SUMMARY"
           elif [[ "$classification" == "DEPLOY_REQUIRED" ]]; then
             echo "deploy=true" >> "$GITHUB_OUTPUT"
             echo "Site/runtime or unknown files changed: retain ALL existing deploy gates" >> "$GITHUB_STEP_SUMMARY"
@@ -69,7 +74,7 @@ jobs:
   deploy:
     needs: release-scope
     # The large inherited site-wide regression lane is for shared/unknown changes only.
-    if: ${{ needs.release-scope.outputs.deploy == 'true' && needs.release-scope.outputs.impact != 'SCOPED_LESSON' && needs.release-scope.outputs.impact != 'SCOPED_TOPIC_W3' && needs.release-scope.outputs.impact != 'SCOPED_TOPIC_HOTFIX_W2_W3' && needs.release-scope.outputs.impact != 'SCOPED_TOPIC_W4' && needs.release-scope.outputs.impact != 'SCOPED_TOPIC_W5' && needs.release-scope.outputs.impact != 'SCOPED_TOPIC_W5_P1_HOTFIX' && needs.release-scope.outputs.impact != 'SCOPED_TOPIC_RW1' && needs.release-scope.outputs.impact != 'SCOPED_TOPIC_SHARED_MATH' && needs.release-scope.outputs.impact != 'SCOPED_MATH_LAB_FULLPAGE' }}
+    if: ${{ needs.release-scope.outputs.deploy == 'true' && needs.release-scope.outputs.impact != 'SCOPED_LESSON' && needs.release-scope.outputs.impact != 'SCOPED_TOPIC_W3' && needs.release-scope.outputs.impact != 'SCOPED_TOPIC_HOTFIX_W2_W3' && needs.release-scope.outputs.impact != 'SCOPED_TOPIC_W4' && needs.release-scope.outputs.impact != 'SCOPED_TOPIC_W5' && needs.release-scope.outputs.impact != 'SCOPED_TOPIC_W5_P1_HOTFIX' && needs.release-scope.outputs.impact != 'SCOPED_TOPIC_RW1' && needs.release-scope.outputs.impact != 'SCOPED_TOPIC_SHARED_MATH' && needs.release-scope.outputs.impact != 'SCOPED_MATH_LAB_FULLPAGE' && needs.release-scope.outputs.impact != 'SCOPED_SHARED_BANK_RELEASE' }}
     runs-on: ubuntu-latest
 
     steps:
@@ -979,3 +984,57 @@ jobs:
         run: node scripts/guard-w9-candidate-publication-r1.js --deploy
       - name: Publish exact verified single website to existing GitHub Pages
         run: ghp-import -n -p -f site
+
+  deploy-scoped-shared-bank:
+    name: Publish exact shared-bank release after verified PR QA
+    needs: release-scope
+    if: ${{ needs.release-scope.outputs.deploy == 'true' && needs.release-scope.outputs.impact == 'SCOPED_SHARED_BANK_RELEASE' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Prove exact product snapshot and reuse actual successful PR QA
+        env:
+          BASE_SHA: ${{ github.event.before }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          node scripts/test-thpt-release-impact.cjs --self-test
+          node scripts/test-thpt-release-impact.cjs --prove-bank-release-recovery
+          for run in 46254974767 46254974748 46254974735 46254974780 46254974741 46254974776 46254974742; do
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run" > "$RUNNER_TEMP/approved-bank-run.json"
+            node -e 'const a=require(process.argv[1]),assert=require("node:assert/strict");assert.equal(a.head_sha,"bc6a6d4b3311ba3016ef1c451fdd2c36249c2158");assert.equal(a.event,"pull_request");assert.equal(a.status,"completed");assert.equal(a.conclusion,"success");console.log("Verified approved PR QA "+a.id)' "$RUNNER_TEMP/approved-bank-run.json"
+          done
+      - name: Build and check final public projection before publishing
+        run: |
+          set -euo pipefail
+          python -m pip install --disable-pip-version-check mkdocs-material
+          mkdocs build --strict
+          mkdocs build -f mkdocs.thpt-preview.yml --strict
+          node scripts/test-thpt-topic01-release-intake.cjs --built
+          node scripts/assemble-thpt-site.cjs
+          python scripts/build-thpt-shared-exercise-projection.py --output "$RUNNER_TEMP/bank-release"
+          BANK_EXPECTED="$RUNNER_TEMP/bank-release/cd01-adapter-candidate.json" python - <<'PY'
+          import json, os, re
+          from pathlib import Path
+          expected=json.loads(Path(os.environ["BANK_EXPECTED"]).read_text())
+          for route in ("chuyen-de/cd01/kien-thuc","chuyen-de/cd01/luyen-tap","chuyen-de/cd01/tu-kiem-tra","tien-do"):
+              html=Path("site/thpt-preview",route,"index.html").read_text(encoding="utf-8")
+              matches=re.findall(r'<script type="application/json" id="slm-cd01-public-bank">(.*?)</script>',html,re.S)
+              assert len(matches)==1,route
+              assert json.loads(matches[0])==expected,route
+          print("PASS final assembled public CĐ01 bank matches canonical projection on all four routes")
+          PY
+          node scripts/guard-w9-candidate-publication-r1.js --deploy
+          ghp-import -n -p -f site

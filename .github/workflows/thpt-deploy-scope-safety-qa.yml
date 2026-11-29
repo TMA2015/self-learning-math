@@ -36,7 +36,7 @@ jobs:
           assert(/BEFORE_SHA:\s*\$\{\{\s*github\.event\.before\s*\}\}/.test(w),'Full main push base required');
           assert(/HEAD_SHA:\s*\$\{\{\s*github\.sha\s*\}\}/.test(w),'Full main push head required');
           const expr="$"+"{{";
-          const fullIf="if: "+expr+" needs.release-scope.outputs.deploy == 'true' && needs.release-scope.outputs.impact != 'SCOPED_LESSON' && needs.release-scope.outputs.impact != 'SCOPED_TOPIC_W3' && needs.release-scope.outputs.impact != 'SCOPED_TOPIC_HOTFIX_W2_W3' && needs.release-scope.outputs.impact != 'SCOPED_TOPIC_W4' && needs.release-scope.outputs.impact != 'SCOPED_TOPIC_W5' && needs.release-scope.outputs.impact != 'SCOPED_TOPIC_W5_P1_HOTFIX' && needs.release-scope.outputs.impact != 'SCOPED_TOPIC_RW1' && needs.release-scope.outputs.impact != 'SCOPED_TOPIC_SHARED_MATH' && needs.release-scope.outputs.impact != 'SCOPED_MATH_LAB_FULLPAGE' }}";
+          const fullIf="if: "+expr+" needs.release-scope.outputs.deploy == 'true' && needs.release-scope.outputs.impact != 'SCOPED_LESSON' && needs.release-scope.outputs.impact != 'SCOPED_TOPIC_W3' && needs.release-scope.outputs.impact != 'SCOPED_TOPIC_HOTFIX_W2_W3' && needs.release-scope.outputs.impact != 'SCOPED_TOPIC_W4' && needs.release-scope.outputs.impact != 'SCOPED_TOPIC_W5' && needs.release-scope.outputs.impact != 'SCOPED_TOPIC_W5_P1_HOTFIX' && needs.release-scope.outputs.impact != 'SCOPED_TOPIC_RW1' && needs.release-scope.outputs.impact != 'SCOPED_TOPIC_SHARED_MATH' && needs.release-scope.outputs.impact != 'SCOPED_MATH_LAB_FULLPAGE' && needs.release-scope.outputs.impact != 'SCOPED_SHARED_BANK_RELEASE' }}";
           const rw1If="if: "+expr+" needs.release-scope.outputs.deploy == 'true' && needs.release-scope.outputs.impact == 'SCOPED_TOPIC_RW1' }}";
           assert(w.includes(rw1If),"R-W1 exact scope lane missing");
           const rw1=w.split('\n  deploy-scoped-topic-rw1:\n')[1]?.split('\n  deploy-scoped-math-lab-fullpage:\n')[0];
@@ -77,6 +77,8 @@ jobs:
             assert(lab.includes(req),"Math Lab source/browser/assessment/build guard missing: "+req);
           const scopedIf="if: "+expr+" needs.release-scope.outputs.deploy == 'true' && needs.release-scope.outputs.impact == 'SCOPED_LESSON' && needs.release-scope.outputs.changed_lessons != '' }}";
           assert(w.includes(fullIf),'Original FULL release cannot execute on a scoped lesson');
+          const bank=w.split('\n  deploy-scoped-shared-bank:\n')[1];
+          assert(bank&&bank.includes("impact == 'SCOPED_SHARED_BANK_RELEASE'")&&bank.includes('--prove-bank-release-recovery')&&bank.includes('bc6a6d4b3311ba3016ef1c451fdd2c36249c2158')&&bank.includes('gh api')&&bank.includes('mkdocs build --strict')&&bank.includes('node scripts/assemble-thpt-site.cjs')&&bank.includes('ghp-import -n -p -f site'),"Bank production must reuse exact PR QA and check the final build");
           assert(w.includes(scopedIf),'Scoped release needs explicit single-lesson classified impact');
           const topicIf="if: "+expr+" needs.release-scope.outputs.deploy == 'true' && needs.release-scope.outputs.impact == 'SCOPED_TOPIC_W3' }}";
           assert(w.includes(topicIf),"W3 release must run only for exact signed Topic impact");
@@ -172,6 +174,8 @@ jobs:
           env -u GITHUB_OUTPUT node scripts/test-thpt-release-impact.cjs "$RUNNER_TEMP/safety-pr-paths.txt" > "$RUNNER_TEMP/safety-pr-impact.txt"
           if grep -Fxq 'reason=OWNER_1110_DEPLOY_RECOVERY_EXACT' "$RUNNER_TEMP/safety-pr-impact.txt"; then
             node scripts/test-thpt-release-impact.cjs --prove-shared-recovery
+          elif grep -Fxq 'reason=OWNER_1091_BANK_DEPLOY_RECOVERY' "$RUNNER_TEMP/safety-pr-impact.txt"; then
+            node scripts/test-thpt-release-impact.cjs --prove-bank-release-recovery
           elif grep -Fxq 'reason=OWNER_1055_RW3_TAB_LABELS' "$RUNNER_TEMP/safety-pr-impact.txt"; then
             node scripts/test-thpt-release-impact.cjs --prove-rw3-tabs
           elif grep -Fxq 'reason=OWNER_THPT_MENU_6_PLUS_1' "$RUNNER_TEMP/safety-pr-impact.txt"; then
