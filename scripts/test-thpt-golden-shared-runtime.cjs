@@ -24,7 +24,9 @@ class Dialog extends Element {
 const box={window:{},document:{createElement:tag=>new Element(tag)},location:{pathname:"/thpt-preview/sgk/lop-11/chuong-i/luyen-tap/"},HTMLDialogElement:Dialog};
 vm.runInNewContext(read("docs/assets/javascripts/thpt-golden-runtime-v1.js"),box,{filename:"thpt-golden-runtime-v1.js"});
 const golden=box.window.THPT_GOLDEN_RUNTIME;
-assert.equal(golden.version,"1.0.0");
+assert.equal(golden.version,"1.1.0");
+assert.equal(typeof golden.scoreChoice,"function");
+assert.equal(typeof golden.submitTopicChoices,"function");
 assert.equal(Object.isFrozen(golden),true);
 const dialog=new Dialog(),close=new Element(),trigger=new Element();
 const ctl=golden.bindDialog({dialog,closeButton:close});
@@ -75,4 +77,4 @@ for(const forbidden of ["firebase.","setDoc(","recordMastery","localStorage.","s
  assert(!runtimeCode.includes(forbidden),"Shared display engine may not write student/independent assessment state: "+forbidden);
 for(const source of [core,g12,g11Supplement,exp,year])
  new (require("node:vm").Script)(source);
-console.log("PASS issue #763 shared Golden runtime: G10/G11/G12 six chapters/EXP/YEAR real modal+nav/pager; protected END denial, focus/ESC contract, future Topic API, no Mastery/academic rewrite.");
+console.log("PASS issue #763 shared Golden runtime: G10/G11/G12 six chapters/EXP/YEAR real modal+nav/pager; protected END denial, focus/ESC contract, future Topic API, no direct storage/academic rewrite; public scoring writer tested separately.");

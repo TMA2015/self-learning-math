@@ -918,12 +918,145 @@ function proveTopicDisclosures(){
 const MATH_NOTATION_GOVERNANCE=new Set(["AGENTS.md","prototypes/thpt/THPT_UNIFIED_LEARNING_CONTENT_STANDARD_v1.0_20261102.md","prototypes/thpt/SGK_11_12_AUTHORING_CHECKLIST_OWNER_RESET_20261122.md","scripts/test-thpt-push-deploy-scope.cjs","scripts/test-thpt-release-impact.cjs",".github/workflows/thpt-topic-rw1-math-qa.yml"]);
 // Exact governance consolidation; only policy and QA files, no learner or runtime paths.
 const GOVERNANCE_20261128=new Set(["AGENTS.md","prototypes/thpt/THPT_UNIFIED_LEARNING_CONTENT_STANDARD_v1.0_20261102.md","prototypes/thpt/SGK_11_12_AUTHORING_CHECKLIST_OWNER_RESET_20261122.md","prototypes/thpt/THPT_TOPIC_AUTHORING_CHECKLIST.md","prototypes/thpt/THPT_TWO_LANE_SOURCE_LOCKED_HANDOFF_CONTRACT_v2_20261102.md","check_roadmap_dependencies.py","scripts/test-thpt-g11-learner-presentation-source.cjs","scripts/test-thpt-release-impact.cjs","scripts/test-thpt-push-deploy-scope.cjs",".github/workflows/qa-pr.yml"]);
-function classify(paths,{manual=false,base=""}={}){
+// Owner #1091/#1143: exact pre-cutover PR-only scope. Unknown or additional paths fail closed.
+// This is not a deploy lane or final R01 acceptance; actual route cutover requires new impact proof.
+const BANK_INTAKE_PR_PATHS = new Set([
+ ".github/workflows/qa-pr.yml",
+ ".github/workflows/thpt-r4-preview-quality.yml",
+ ".github/workflows/thpt-scoped-release-qa.yml",
+ ".github/workflows/thpt-shared-bank-topic-intake.yml",
+ "docs/assets/javascripts/learner-evidence-v1.js",
+ "docs/assets/javascripts/thpt-golden-runtime-v1.js",
+ "prototypes/thpt/shared-items/exercise-bank/README.md",
+ "prototypes/thpt/shared-items/exercise-bank/import-manifest.json",
+ "prototypes/thpt/shared-items/exercise-bank/items/cd01.json",
+ "prototypes/thpt/shared-items/exercise-bank/items/cd02.json",
+ "prototypes/thpt/shared-items/exercise-bank/items/cd03.json",
+ "prototypes/thpt/shared-items/exercise-bank/items/cd04.json",
+ "prototypes/thpt/shared-items/exercise-bank/items/cd05.json",
+ "prototypes/thpt/shared-items/exercise-bank/items/cd06.json",
+ "prototypes/thpt/shared-items/exercise-bank/items/cd07.json",
+ "prototypes/thpt/shared-items/exercise-bank/items/cd08.json",
+ "prototypes/thpt/shared-items/exercise-bank/items/cd09.json",
+ "prototypes/thpt/shared-items/exercise-bank/items/cd10.json",
+ "prototypes/thpt/shared-items/exercise-bank/items/cd11.json",
+ "prototypes/thpt/shared-items/exercise-bank/items/cd12.json",
+ "prototypes/thpt/shared-items/exercise-bank/items/cd13.json",
+ "prototypes/thpt/shared-items/exercise-bank/items/cd14.json",
+ "prototypes/thpt/shared-items/exercise-bank/items/cd15.json",
+ "prototypes/thpt/shared-items/exercise-bank/items/cd16.json",
+ "prototypes/thpt/shared-items/exercise-bank/items/cd17.json",
+ "prototypes/thpt/shared-items/exercise-bank/items/cd18.json",
+ "prototypes/thpt/shared-items/exercise-bank/items/cd19.json",
+ "prototypes/thpt/shared-items/exercise-bank/items/cd20.json",
+ "prototypes/thpt/shared-items/exercise-bank/items/cd21.json",
+ "prototypes/thpt/shared-items/exercise-bank/items/cd22.json",
+ "prototypes/thpt/shared-items/exercise-bank/items/g10-chi-public-selfcheck.json",
+ "prototypes/thpt/shared-items/exercise-bank/items/g10-chi.json",
+ "prototypes/thpt/shared-items/exercise-bank/items/g10-chii-public-selfcheck.json",
+ "prototypes/thpt/shared-items/exercise-bank/items/g10-chii.json",
+ "prototypes/thpt/shared-items/exercise-bank/items/g10-chiii-public-selfcheck.json",
+ "prototypes/thpt/shared-items/exercise-bank/items/g10-chiii.json",
+ "prototypes/thpt/shared-items/exercise-bank/items/g10-chiv-public-selfcheck.json",
+ "prototypes/thpt/shared-items/exercise-bank/items/g10-chiv.json",
+ "prototypes/thpt/shared-items/exercise-bank/items/g10-chix-public-selfcheck.json",
+ "prototypes/thpt/shared-items/exercise-bank/items/g10-chix.json",
+ "prototypes/thpt/shared-items/exercise-bank/items/g10-chv-public-selfcheck.json",
+ "prototypes/thpt/shared-items/exercise-bank/items/g10-chv.json",
+ "prototypes/thpt/shared-items/exercise-bank/items/g10-chvi-public-selfcheck.json",
+ "prototypes/thpt/shared-items/exercise-bank/items/g10-chvi.json",
+ "prototypes/thpt/shared-items/exercise-bank/items/g10-chvii-public-selfcheck.json",
+ "prototypes/thpt/shared-items/exercise-bank/items/g10-chvii.json",
+ "prototypes/thpt/shared-items/exercise-bank/items/g10-chviii-public-selfcheck.json",
+ "prototypes/thpt/shared-items/exercise-bank/items/g10-chviii.json",
+ "prototypes/thpt/shared-items/exercise-bank/items/g11-chi-public-selfcheck.json",
+ "prototypes/thpt/shared-items/exercise-bank/items/g11-chi.json",
+ "prototypes/thpt/shared-items/exercise-bank/items/g11-chii.json",
+ "prototypes/thpt/shared-items/exercise-bank/items/g11-chiii.json",
+ "prototypes/thpt/shared-items/exercise-bank/items/g11-chiv.json",
+ "prototypes/thpt/shared-items/exercise-bank/items/g11-chix.json",
+ "prototypes/thpt/shared-items/exercise-bank/items/g11-chv.json",
+ "prototypes/thpt/shared-items/exercise-bank/items/g11-chvi.json",
+ "prototypes/thpt/shared-items/exercise-bank/items/g11-chvii.json",
+ "prototypes/thpt/shared-items/exercise-bank/items/g11-chviii.json",
+ "prototypes/thpt/shared-items/exercise-bank/items/g11-supplement.json",
+ "prototypes/thpt/shared-items/exercise-bank/items/g12-chi-public-selfcheck.json",
+ "prototypes/thpt/shared-items/exercise-bank/items/g12-chi.json",
+ "prototypes/thpt/shared-items/exercise-bank/items/g12-chii.json",
+ "prototypes/thpt/shared-items/exercise-bank/items/g12-chiii.json",
+ "prototypes/thpt/shared-items/exercise-bank/items/g12-chiv.json",
+ "prototypes/thpt/shared-items/exercise-bank/items/g12-chv.json",
+ "prototypes/thpt/shared-items/exercise-bank/items/g12-chvi.json",
+ "prototypes/thpt/shared-items/exercise-bank/items/g12-experience.json",
+ "prototypes/thpt/shared-items/exercise-bank/items/g12-yearend.json",
+ "prototypes/thpt/shared-items/exercise-bank/items/topic-knowledge-first-try.json",
+ "prototypes/thpt/shared-items/exercise-bank/placements/cd01.json",
+ "prototypes/thpt/shared-items/exercise-bank/placements/cd02.json",
+ "prototypes/thpt/shared-items/exercise-bank/placements/cd03.json",
+ "prototypes/thpt/shared-items/exercise-bank/placements/cd04.json",
+ "prototypes/thpt/shared-items/exercise-bank/placements/cd05.json",
+ "prototypes/thpt/shared-items/exercise-bank/placements/cd06.json",
+ "prototypes/thpt/shared-items/exercise-bank/placements/cd07.json",
+ "prototypes/thpt/shared-items/exercise-bank/placements/cd08.json",
+ "prototypes/thpt/shared-items/exercise-bank/placements/cd09.json",
+ "prototypes/thpt/shared-items/exercise-bank/placements/cd10.json",
+ "prototypes/thpt/shared-items/exercise-bank/placements/cd11.json",
+ "prototypes/thpt/shared-items/exercise-bank/placements/cd12.json",
+ "prototypes/thpt/shared-items/exercise-bank/placements/cd13.json",
+ "prototypes/thpt/shared-items/exercise-bank/placements/cd14.json",
+ "prototypes/thpt/shared-items/exercise-bank/placements/cd15.json",
+ "prototypes/thpt/shared-items/exercise-bank/placements/cd16.json",
+ "prototypes/thpt/shared-items/exercise-bank/placements/cd17.json",
+ "prototypes/thpt/shared-items/exercise-bank/placements/cd18.json",
+ "prototypes/thpt/shared-items/exercise-bank/placements/cd19.json",
+ "prototypes/thpt/shared-items/exercise-bank/placements/cd20.json",
+ "prototypes/thpt/shared-items/exercise-bank/placements/cd21.json",
+ "prototypes/thpt/shared-items/exercise-bank/placements/cd22.json",
+ "prototypes/thpt/shared-items/exercise-bank/placements/sgk-g10.json",
+ "prototypes/thpt/shared-items/exercise-bank/placements/sgk-g11.json",
+ "prototypes/thpt/shared-items/exercise-bank/placements/sgk-g12.json",
+ "prototypes/thpt/shared-items/exercise-bank/placements/topic-knowledge-first-try.json",
+ "prototypes/thpt/shared-items/exercise-bank/schema.json",
+ "prototypes/thpt/shared-items/exercise-bank/written-references.json",
+ "prototypes/thpt/shared-items/exercise-bank/written/HPT-G10-CHVI-WRI-15-01.md",
+ "prototypes/thpt/shared-items/exercise-bank/written/HPT-G10-CHVI-WRI-15-02.md",
+ "prototypes/thpt/shared-items/exercise-bank/written/HPT-G10-CHVI-WRI-17-01.md",
+ "prototypes/thpt/shared-items/exercise-bank/written/HPT-G10-CHVI-WRI-17-02.md",
+ "prototypes/thpt/shared-items/exercise-bank/written/HPT-G10-CHVI-WRI-18-01.md",
+ "prototypes/thpt/shared-items/exercise-bank/written/HPT-G10-CHVI-WRI-18-02.md",
+ "prototypes/thpt/shared-items/exercise-bank/written/SGK-G11-YE-XG5-WRITTEN.md",
+ "prototypes/thpt/shared-items/exercise-bank/written/SGK-G12-B18-B19-XG5-WRITTEN.md",
+ "prototypes/thpt/shared-items/exercise-bank/written/SGK-G12-EXP-XG5-WRITTEN.md",
+ "prototypes/thpt/shared-items/exercise-bank/written/SGK-G12-YE-XG5-WRITTEN.md",
+ "prototypes/thpt/shared-items/exercise-bank/written/THPT-G10-CHIV-W07.md",
+ "prototypes/thpt/shared-items/exercise-bank/written/THPT-G10-CHIV-W08-ANCHOR.md",
+ "prototypes/thpt/shared-items/exercise-bank/written/THPT-G10-CHIV-W10-RIVER-TR01.md",
+ "prototypes/thpt/shared-items/exercise-bank/written/THPT-G10-CHIX-W26-01.md",
+ "prototypes/thpt/shared-items/exercise-bank/written/THPT-G10-CHIX-W27-ANCHOR-01.md",
+ "prototypes/thpt/shared-items/exercise-bank/written/THPT-G10-CHVII-W21-ANCHOR-01.md",
+ "prototypes/thpt/shared-items/exercise-bank/written/THPT-G10-CHVII-W22-ELLIPSE-TR01.md",
+ "prototypes/thpt/shared-items/exercise-bank/written/THPT-G10-CHVII-W22-HYPERBOLA-TR01.md",
+ "prototypes/thpt/shared-items/exercise-bank/written/THPT-G11-CHVIII-B28-W02-ANCHOR.md",
+ "prototypes/thpt/shared-items/exercise-bank/written/THPT-G11-CHVIII-B29-W02-ANCHOR.md",
+ "prototypes/thpt/shared-items/exercise-bank/written/THPT-G11-CHVIII-B30-W01.md",
+ "prototypes/thpt/shared-items/exercise-bank/written/THPT-G11-CHVIII-B30-W02-ANCHOR.md",
+ "prototypes/thpt/shared-items/exercise-bank/written/THPT-G11-CHVIII-CHVIII-W01-ANCHOR.md",
+ "prototypes/thpt/shared-items/exercise-bank/written/THPT-G12-CHI-B01-W01.md",
+ "prototypes/thpt/shared-items/exercise-bank/written/THPT-G12-CHI-B01-W02.md",
+ "scripts/build-thpt-shared-exercise-projection.py",
+ "scripts/test-thpt-golden-shared-runtime.cjs",
+ "scripts/test-thpt-release-impact.cjs",
+ "scripts/test-thpt-shared-bank-intake-browser.cjs",
+ "scripts/test-thpt-shared-bank-scoring.cjs"
+]);
+function classify(paths,{manual=false,base="",prIntake=false}={}){
  const files=paths.map(s=>s.trim()).filter(Boolean);
  if(manual)return {impact:"FULL",full_suite:"true",changed_lessons:"",reason:"MANUAL_FULL_REQUEST"};
  if(!files.length)return {impact:"FULL",full_suite:"true",changed_lessons:"",reason:"EMPTY_DIFF"};
  if(files.some(x=>x.includes("..")||x.includes("\\")||x.startsWith("/")))
   return {impact:"FULL",full_suite:"true",changed_lessons:"",reason:"UNSAFE_PATH"};
+ if(prIntake && files.length===BANK_INTAKE_PR_PATHS.size && new Set(files).size===files.length && files.every(p=>BANK_INTAKE_PR_PATHS.has(p)))
+  return {impact:"SCOPED_SHARED_BANK_INTAKE_PR",full_suite:"false",changed_lessons:"",reason:"OWNER_1091_PRE_CUTOVER_QA"};
  if(files.length===GOVERNANCE_20261128.size&&new Set(files).size===files.length&&files.every(p=>GOVERNANCE_20261128.has(p)))
   return {impact:"METADATA",full_suite:"false",changed_lessons:"",reason:"EXACT_OWNER_GOVERNANCE_CONSOLIDATION_20261128"};
  if(files.length===MATH_NOTATION_GOVERNANCE.size&&new Set(files).size===files.length&&files.every(p=>MATH_NOTATION_GOVERNANCE.has(p)))
@@ -1650,6 +1783,12 @@ function selfTest(){
  // lane, never the exceptional single-B16 profile.
  assert.notEqual(classify([B16_LESSON,"docs/thpt-preview/sgk/chuong-vii/bai-19.md"]).impact,
   "SCOPED_G10_B16","multiple lessons cannot claim the B16-only profile");
+ const bankIntake=[...BANK_INTAKE_PR_PATHS];
+ assert.equal(classify(bankIntake,{prIntake:true}).impact,"SCOPED_SHARED_BANK_INTAKE_PR");
+ assert.equal(classify(bankIntake).impact,"FULL","Push/default must retain existing deployment gates");
+ assert.equal(classify(bankIntake,{prIntake:true,manual:true}).impact,"FULL");
+ assert.equal(classify(bankIntake.slice(1),{prIntake:true}).impact,"FULL");
+ for(const extra of ["mkdocs.yml","docs/assets/data/assessment/private.json","docs/thcs/index.md","docs/thpt-preview/chuyen-de/cd01/luyen-tap.md"])assert.equal(classify([...bankIntake,extra],{prIntake:true}).impact,"FULL");
  assert.equal(classify([fixture],{manual:true}).impact,"FULL");
  console.log("PASS scoped CI impact classifier: canonical SGK page/receipt-only fast lanes, global/unknown/assessment full, manual full");
 }
@@ -1673,11 +1812,11 @@ if(require.main===module){
  else{
   assert.equal(process.argv.length,3,"Supply git diff --name-only path file");
   const files=fs.readFileSync(process.argv[2],"utf8").split(/\r?\n/);
-  const out=classify(files,{manual:process.env.RELEASE_QA_FORCE_FULL==="true",base:process.env.BEFORE_SHA||process.env.BASE_SHA||""});
+  const out=classify(files,{manual:process.env.RELEASE_QA_FORCE_FULL==="true",base:process.env.BEFORE_SHA||process.env.BASE_SHA||"",prIntake:process.env.RELEASE_QA_PR_INTAKE==="true"});
   const sgkSourceOnly=isSgkSourceOnlyQA(files.map(x=>x.trim()).filter(Boolean),out);
   // CI migration itself must exercise the new renderer against the most recent
   // owner-P2 accepted Golden baseline (B14), even though its paths are global.
-  const qaSmoke=!["SCOPED_TOPIC_RW1","SCOPED_TOPIC_SHARED_MATH"].includes(out.impact)&&files.some(x=>[
+  const qaSmoke=!["SCOPED_TOPIC_RW1","SCOPED_TOPIC_SHARED_MATH","SCOPED_SHARED_BANK_INTAKE_PR"].includes(out.impact)&&files.some(x=>[
    ".github/workflows/thpt-scoped-release-qa.yml",
    "scripts/test-thpt-scoped-lesson-browser.cjs",
    "scripts/test-thpt-release-impact.cjs"

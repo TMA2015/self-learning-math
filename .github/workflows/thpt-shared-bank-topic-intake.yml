@@ -5,6 +5,11 @@ on:
     paths:
       - 'prototypes/thpt/shared-items/exercise-bank/**'
       - 'scripts/build-thpt-shared-exercise-projection.py'
+      - 'docs/assets/javascripts/learner-evidence-v1.js'
+      - 'docs/assets/javascripts/thpt-golden-runtime-v1.js'
+      - 'scripts/test-thpt-shared-bank-scoring.cjs'
+      - 'scripts/test-thpt-golden-shared-runtime.cjs'
+      - 'scripts/test-thpt-shared-bank-intake-browser.cjs'
       - '.github/workflows/thpt-shared-bank-topic-intake.yml'
 permissions:
   contents: read
@@ -15,6 +20,9 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+      - name: Preserve exact signed authoring bank during pre-cutover intake
+        if: github.event.pull_request.number == 1143
+        run: test "$(git rev-parse HEAD:prototypes/thpt/shared-items/exercise-bank)" = e0d22ef4b0c95050079ed903ff3bc6185c1aaaa9
       - name: Validate canonical joins and compare actual Topic source snapshots
         run: python3 scripts/build-thpt-shared-exercise-projection.py --output "$RUNNER_TEMP/thpt-shared-bank-topic-intake"
 
