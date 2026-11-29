@@ -272,6 +272,18 @@ try{for(const width of [390,820,1440]){
    if(width===820){
     const route="/thpt-preview/chuyen-de/cd01/",rows=mode=>pilot.placements["TOPIC:CD01:"+mode];
     const visited={KNOWLEDGE_FIRST_TRY:0,PRACTICE:0,SELF_CHECK:0};
+    const multipartStems=new Set(["THPT-G10-B01-C01","THPT-G10-B01-P03","THPT-G10-B01-P05","THPT-G10-B02-C01","THPT-G10-B02-P02","THPT-G10-B02-P06","THPT-G10-CHI-TRY06","THPT-TOP01-ADD01"]),multipartSolutions=new Set(["THPT-G10-B02-P06","THPT-G10-CHI-TRY06","THPT-TOP01-ADD01"]);
+    for(const q of Object.values(pilot.items).filter(q=>q.exercise_type==="INTERACTIVE")){
+     for(const [field,ids] of [["stem",multipartStems],["worked_solution",multipartSolutions]]){
+      const layout=writtenLayout(q[field],false,true);assert.equal(layout!==q[field],ids.has(q.item_id),q.item_id+" "+field);
+      assert.equal(noSpace(layout),noSpace(q[field]));assert.deepEqual(writtenMath(layout),writtenMath(q[field]));
+     }
+    }
+    const verifySubparts=async(root,source,id)=>{
+     for(const marker of [...source.matchAll(/\(([a-d])\)/g)].map(m=>m[0])){
+      assert((await root.locator("p").allTextContents()).some(t=>t.trim().startsWith(marker)),id+" separate "+marker);
+     }
+    };
     const verifyCard=async(card,q)=>{
      await card.waitFor({state:"visible"});
      assert.equal(await card.getAttribute("data-cd01-bank-version"),q.content_version,q.item_id);
@@ -285,6 +297,7 @@ try{for(const width of [390,820,1440]){
     };
     const interactive=async(card,q)=>{
      await verifyCard(card,q);await verifyOptions(card,q);
+     if(multipartStems.has(q.item_id))await verifySubparts(card.locator("[data-cd01-exercise-stem]"),q.stem,q.item_id);
      const hint=card.locator('details[data-cd01-disclosure="hint"]'),sol=card.locator('details[data-cd01-disclosure="solution"]');
      assert.equal(await hint.count(),Number(!!q.hints?.length),q.item_id+" hint presence");
      const before=await raw();
@@ -309,6 +322,7 @@ try{for(const width of [390,820,1440]){
      const reviewText=await review.innerText();
      assert(reviewText.includes("Đáp án:")&&reviewText.includes("Lời giải:"),q.item_id);
      await verifyMath(review,q.item_id+" review");
+     if(multipartSolutions.has(q.item_id))await verifySubparts(review.locator("[data-cd01-exercise-solution]"),q.worked_solution,q.item_id);
      await sol.locator("summary").click();await review.waitFor({state:"hidden"});
      assert.equal(await raw(),after,q.item_id+" review no writes");
      return after;
@@ -352,6 +366,7 @@ try{for(const width of [390,820,1440]){
      await sc.locator(".g10sc-jump-button").nth(i).click();
      const card=sc.locator('[data-thpt-canonical-item="'+q.item_id+'"]');
      await verifyCard(card,q);await verifyOptions(card,q);
+     if(multipartStems.has(q.item_id))await verifySubparts(card.locator(".g10sc-rich"),q.stem,q.item_id);
      assert.equal(await card.locator("details").count(),0,q.item_id+" no pre-submit hints");
      for(const id of q.interaction.correct_option_ids)await card.locator('input[value="'+id+'"]').check();
      assert.equal(await raw(),before,q.item_id+" no pre-submit writes");
@@ -367,6 +382,7 @@ try{for(const width of [390,820,1440]){
      await review.waitFor({state:"visible"});
      const t=await review.innerText();assert(t.includes("Đúng!")&&t.includes("Đáp án:")&&t.includes("Lời giải:"),q.item_id);
      await verifyMath(card,q.item_id+" END review");
+     if(multipartSolutions.has(q.item_id))await verifySubparts(review.locator("[data-cd01-exercise-solution]"),q.worked_solution,q.item_id);
      assert.equal(await raw(),after,q.item_id+" END review read only");
      visited.SELF_CHECK++;
     }

@@ -195,13 +195,13 @@ const writtenSections=value=>{
 };
 // Put genuine ordered subparts on separate paragraphs; do not split TeX,
 // references such as "ở (b)", or isolated mathematical point labels.
-const writtenLayout=(value,numeric=false)=>{
+const writtenLayout=(value,numeric=false,afterLabel=false)=>{
  const raw=String(value??""),masked=writtenMask(raw);
  const pattern=numeric?/\(([1-9][0-9]?)\)/g:/\(([a-h])\)|\b([a-h])\)/gi;
  const markers=[...masked.matchAll(pattern)].filter(m=>{
   if(!/^[ \t]+\S/.test(raw.slice(m.index+m[0].length)))return false;
   const before=raw.slice(0,m.index);
-  return !before.trim()||/\n[ \t]*$/.test(before)||/(?:[.!?;:]|\\\))[ \t]+$/.test(before);
+  return !before.trim()||/\n[ \t]*$/.test(before)||/(?:[.!?;:]|\\\))[ \t]+$/.test(before)||(afterLabel&&m[1]?.toLowerCase()==="a"&&/\bPhát biểu[ \t]+$/iu.test(before));
  });
  const starts=[];
  for(let i=0;i<markers.length;i++){
@@ -242,7 +242,11 @@ const bankReview=(root,item,result,placement=null,includeLink=true)=>{
  if(item.exercise_type==="INTERACTIVE")review.append(bankRich(el("div"),"**Đáp án:** "+item.interaction.correct_option_ids.join(", ")));
  if(item.exercise_type==="WRITTEN"){
   for(const part of writtenSections(item.worked_solution))if(part.kind!=="hint"&&(part.label||part.body.trim()))review.append(bankWrittenSection(part));
- }else review.append(bankRich(el("div"),"**Lời giải:**\n"+item.worked_solution));
+ }else{
+  const body=bankTopic==="CD01"?writtenLayout(item.worked_solution,false,true):item.worked_solution;
+  const section=el("div");if(bankTopic==="CD01")section.dataset.cd01ExerciseSolution="1";
+  review.append(bankRich(section,"**Lời giải:**"+(body!==item.worked_solution?"\n\n":"\n")+body));
+ }
  const remediation=placement?.candidate_use?.remediation||item.remediation;
  if(remediation)review.append(bankRich(el("div"),"**Kiểm lỗi:** "+remediation));
  if(placement){const cu=placement.candidate_use,targets=cu?.related_practice_item_ids||[];for(let i=0;i<targets.length;i++){const id=targets[i],a=el("a","thpt-r4-remediation-link","Luyện Bài "+cu.practice_orders[i]);a.href="../luyen-tap/?item="+encodeURIComponent(id);a.dataset.cd01D6Target=id;review.append(a);}}
@@ -265,7 +269,8 @@ const bankDisclosure=(label,kind,onOpen)=>{
 const bankPracticeCard=(card,item,state,rerender,placement=null,reviewExtras=[])=>{
  card.dataset.cd01BankVersion=item.content_version;
  const stem=el("div");if(item.exercise_type==="WRITTEN")stem.dataset.cd01WrittenStem="1";
- card.append(bankRich(stem,item.exercise_type==="WRITTEN"?writtenLayout(item.stem):item.stem));
+ if(bankTopic==="CD01"&&item.exercise_type==="INTERACTIVE")stem.dataset.cd01ExerciseStem="1";
+ card.append(bankRich(stem,item.exercise_type==="WRITTEN"?writtenLayout(item.stem):bankTopic==="CD01"?writtenLayout(item.stem,false,true):item.stem));
  const actions=el("div","thpt-r4-formative-actions");
  if(item.exercise_type==="WRITTEN"){
   const hints=writtenSections(item.worked_solution).filter(p=>p.kind==="hint");
@@ -336,7 +341,7 @@ function bankSelfcheck(root,items,progress,nav,body,controls,prev,next){
  function render(){
   const q=items[cursor];progress.textContent="Câu "+(cursor+1)+" / "+items.length+" · Đã chọn "+Object.values(answers).filter(a=>a.length).length+"/"+items.length;nav.replaceChildren();
   items.forEach((it,j)=>{const b=el("button","g10sc-jump-button"+(j===cursor?" is-current":""),String(j+1));b.type="button";b.setAttribute("aria-label","Đến câu "+(j+1));if(j===cursor)b.setAttribute("aria-current","true");b.dataset.answered=String(!!answers[it.item_id]?.length);b.onclick=()=>{cursor=j;render()};nav.append(b)});
-  clearMath(body);body.replaceChildren(el("h3","","Câu "+(cursor+1)));body.dataset.thptCanonicalItem=q.item_id;body.dataset.cd01BankVersion=q.content_version;body.append(bankRich(el("div","g10sc-rich"),q.stem));
+  clearMath(body);body.replaceChildren(el("h3","","Câu "+(cursor+1)));body.dataset.thptCanonicalItem=q.item_id;body.dataset.cd01BankVersion=q.content_version;body.append(bankRich(el("div","g10sc-rich"),bankTopic==="CD01"?writtenLayout(q.stem,false,true):q.stem));
   bankChoices(body,q,answers[q.item_id]||[],v=>{answers[q.item_id]=v;progress.textContent="Câu "+(cursor+1)+" / "+items.length+" · Đã chọn "+Object.values(answers).filter(a=>a.length).length+"/"+items.length;nav.children[cursor].dataset.answered=String(!!v.length)},!!result);
   if(result)bankReview(body,q,result.results.find(r=>r.item_id===q.item_id).correct);
   prev.disabled=cursor===0;next.disabled=cursor===items.length-1;submit.hidden=!!result;retry.hidden=!result;typeset(body);
