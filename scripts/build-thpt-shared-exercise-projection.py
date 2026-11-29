@@ -166,6 +166,97 @@ def test_written_source_resolver():
 
 
 
+
+def projection_records(raw):
+    """Read JSON objects embedded in known static public JS/JSON banks.
+    Never execute a legacy JS payload. Retain all fields, including unknown ones.
+    """
+    result=defaultdict(list)
+    if raw is None:
+        return result
+    decoder=json.JSONDecoder()
+    # Objects can be nested in JS constants or in JSON arrays; use the strict
+    # JSON decoder at each brace rather than parsing by regex or executing code.
+    pos=0
+    while True:
+        start=raw.find("{",pos)
+        if start<0:
+            break
+        try:
+            obj,used=decoder.raw_decode(raw[start:])
+        except ValueError:
+            pos=start+1
+            continue
+        def visit(value):
+            if isinstance(value,dict):
+                ident=value.get("item_id") or value.get("itemId") or value.get("id")
+                if isinstance(ident,str) and re.fullmatch(r"[A-Z0-9-]+",ident):
+                    result[ident].append(value)
+                for v in value.values():
+                    if isinstance(v,(dict,list)):
+                        visit(v)
+            elif isinstance(value,list):
+                for v in value:
+                    visit(v)
+        visit(obj)
+        pos=start+used
+    return result
+
+def canonical_projection_delta(items,source_changes,links):
+    """Three-way comparison: historical projection, LIVE projection, candidate.
+    Exact unchanged public fields are not re-audited. Changes require a
+    field-specific disposition, not a general claim of mathematical equality.
+    """
+    by_path=defaultdict(list)
+    for ref in links:
+        by_path[ref["path"]].append(ref["id"])
+    details=[]
+    for path,ids in sorted(by_path.items()):
+        info=source_changes[path]
+        old=git("cat-file","blob",info["old_blob"])
+        live=at(LIVE,path)
+        oldmap,livemap=projection_records(old),projection_records(live)
+        for ident in sorted(ids):
+            candidate=items[ident]
+            a,b=oldmap.get(ident,[]),livemap.get(ident,[])
+            if len(a)==len(b)==1:
+                a,b=a[0],b[0]
+                fields=sorted(k for k in set(a)|set(b) if a.get(k)!=b.get(k) or (k in a)!=(k in b))
+                if not fields:
+                    details.append({"id":ident,"path":path,"status":"PUBLIC_RECORD_IDENTICAL"})
+                    continue
+                # Do not conflate text equality with semantic equivalence.
+                # Preserve original field names and before/after values in the audit.
+                changed={k:{"old":a.get(k),"live":b.get(k),"candidate":candidate.get(k)} for k in fields}
+                rec=candidate.get("release_reconciliation",{})
+                details.append({"id":ident,"path":path,"status":"EXISTING_RECONCILIATION" if rec.get("baseline")==LIVE else "PUBLIC_FIELDS_CHANGED",
+                                "fields":changed})
+                continue
+            if candidate["exercise_type"]=="WRITTEN" and live is not None:
+                ab,ae=resolve_written_source(old,ident)
+                bb,be=resolve_written_source(live,ident)
+                if ab and bb:
+                    oldlines=old.splitlines()
+                    livelines=live.splitlines()
+                    aa="\n".join(oldlines[ab["line_start"]-1:ab["line_end"]])
+                    ba="\n".join(livelines[bb["line_start"]-1:bb["line_end"]])
+                    status="PUBLIC_WRITTEN_BLOCK_IDENTICAL" if aa==ba else "PUBLIC_WRITTEN_BLOCK_CHANGED"
+                    details.append({"id":ident,"path":path,"status":status,"old_binding":ab,"live_binding":bb})
+                    continue
+            details.append({"id":ident,"path":path,"status":"PUBLIC_RECORD_FORMAT_PENDING","old_matches":len(a),"live_matches":len(b)})
+    assert len(details)==len(links)
+    return details
+
+def test_projection_records():
+    ident="THPT-QA-C01"
+    obj={"item_id":ident,"stem":"x","options":["A","B"],"answerKey":"B","solution":"y"}
+    raw="const records="+json.dumps([obj])+"; window.data=records;"
+    assert projection_records(raw)[ident]==[obj]
+    assert projection_records(raw.replace('"item_id"','item_id')).get(ident)==None
+    assert len(projection_records(raw+raw)[ident])==2
+    assert projection_records(json.dumps({"records":[obj]}))[ident]==[obj]
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--output", type=Path, required=True)
@@ -174,6 +265,7 @@ def main():
     out = args.output.resolve()
     assert not out.is_relative_to(ROOT / "docs"), "R01 intake projection must remain outside public docs"
     test_written_source_resolver()
+    test_projection_records()
     items = record_map()
     places = [p for f in sorted((BANK / "placements").glob("*.json")) for p in load(f)]
     assert len(items) == 2562 and len(places) == 4309, (len(items), len(places))
@@ -273,6 +365,12 @@ def main():
     print("WRITTEN_BINDING_RESULTS",json.dumps({"bound":len(written_bindings),"newly_bound":dict(newly_bound),"remaining":written_unresolved},ensure_ascii=False))
     print("WRITTEN_INVENTORY",json.dumps({"total":len(audit["written_refs"]),"formats":dict(written_formats),"paths":dict(written_current_paths),"unresolved":len(written_unresolved),"examples":written_unresolved[:12]},ensure_ascii=False))
     audit["source_paths_changed"]=source_changes
+    source_field_delta=canonical_projection_delta(items,source_changes,audit["source_deltas"])
+    audit["source_field_delta"]=source_field_delta
+    print("PUBLIC_FIELD_DELTA_SUMMARY",json.dumps({"total":len(source_field_delta),"status":dict(Counter(d["status"] for d in source_field_delta))},ensure_ascii=False))
+    for path in sorted(source_changes):
+        rows=[d for d in source_field_delta if d["path"]==path]
+        print("PUBLIC_FIELD_DELTA_PATH",path,json.dumps({"status":dict(Counter(d["status"] for d in rows)),"changed":[{"id":d["id"],"status":d["status"],"fields":list(d.get("fields",{}))} for d in rows if not d["status"].endswith("IDENTICAL")]},ensure_ascii=False))
     audit["totals"]=dict(totals)
     # Full exact canonical field payload for selected Topic IDs only, references
     # untouched. Later rendering consumes this map and placement, never copies
