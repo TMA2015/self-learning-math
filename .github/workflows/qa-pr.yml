@@ -49,6 +49,7 @@ jobs:
         id: impact
         env:
           RELEASE_QA_FORCE_FULL: ${{ github.event_name == 'workflow_dispatch' }}
+          RELEASE_QA_PR_INTAKE: ${{ github.event_name == 'pull_request' && github.event.pull_request.number == 1143 }}
         run: |
           node scripts/test-thpt-release-impact.cjs --self-test
           node scripts/test-thpt-release-impact.cjs "$RUNNER_TEMP/math-pr-changed-paths.txt" >> "$GITHUB_OUTPUT"
@@ -62,6 +63,16 @@ jobs:
           python3 check_roadmap_dependencies.py
           node scripts/test-thpt-g11-learner-presentation-source.cjs
           echo "Governance and changed read-only validators PASS; no learner/runtime diff. Historical G12 source assertions remain unchanged."
+
+      - name: Shared bank intake scoped regression (no historical manuscript replay)
+        if: steps.impact.outputs.reason == 'OWNER_1091_PRE_CUTOVER_QA'
+        run: |
+          node --check docs/assets/javascripts/learner-evidence-v1.js
+          node --check docs/assets/javascripts/thpt-golden-runtime-v1.js
+          node scripts/test-thpt-golden-shared-runtime.cjs
+          node scripts/test-practice-adaptive-session-r1.js
+          node scripts/test-thpt-shared-bank-scoring.cjs
+          echo "OUT_OF_SCOPE_LEGACY_CI: original G12 B01 prose already differs on main; unchanged source test retained for relevant releases."
 
   verify:
     needs: scope

@@ -1,0 +1,35 @@
+name: THPT Shared Bank Topic Intake (no deploy)
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'prototypes/thpt/shared-items/exercise-bank/**'
+      - 'scripts/build-thpt-shared-exercise-projection.py'
+      - 'docs/assets/javascripts/learner-evidence-v1.js'
+      - 'docs/assets/javascripts/thpt-golden-runtime-v1.js'
+      - 'docs/assets/javascripts/thpt-topic01-release-tabs-v1.js'
+      - 'scripts/test-thpt-shared-bank-scoring.cjs'
+      - 'scripts/test-thpt-golden-shared-runtime.cjs'
+      - 'scripts/test-thpt-shared-bank-intake-browser.cjs'
+      - '.github/workflows/thpt-shared-bank-topic-intake.yml'
+permissions:
+  contents: read
+jobs:
+  intake:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Lock signed source plus four existing LIVE reconciliation deltas (pre-cutover)
+        if: github.event.pull_request.number == 1143
+        run: |
+          # #1091 signed tree e0d22ef4; current candidate differs only in g10-chiv.json.
+          # Existing R01-LIVE-DELTA01 items B07-C02, B08-C01/P02, B11-C02.
+          test "$(git rev-parse HEAD:prototypes/thpt/shared-items/exercise-bank)" = 2e5b4b0148a24750326dfb4dff58be1fc1a5a8d6
+          test "$(git rev-parse HEAD:prototypes/thpt/shared-items/exercise-bank/items/g10-chiv.json)" = a2ff9ddc507af4ed7e624fce15b3ec200037cdac
+      - name: Validate canonical joins and compare actual Topic source snapshots
+        run: python3 scripts/build-thpt-shared-exercise-projection.py --output "$RUNNER_TEMP/thpt-shared-bank-topic-intake"
+
+      - name: Verify shared Golden scoring with the existing evidence writer
+        run: node scripts/test-thpt-shared-bank-scoring.cjs

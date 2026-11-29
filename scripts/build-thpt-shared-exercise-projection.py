@@ -1,0 +1,505 @@
+#!/usr/bin/env python3
+"""Deterministic shared-bank projection + three-way Topic intake. No runtime writes.
+
+R01 of #1091: actual canonical records, separate placements, immutable LIVE
+baseline and original import snapshot. A projection is not release clearance.
+Run outside docs until field/placement conflicts have been resolved.
+"""
+import argparse
+import hashlib
+import json
+import re
+import subprocess
+from collections import Counter, defaultdict
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+BANK = ROOT / "prototypes/thpt/shared-items/exercise-bank"
+ORIGINAL = "a8f2d63e52335c1c686a567334b4f26d43bac0d3"
+LIVE = "76cddd2ac85e80e432af95867418f84215ff66fd"
+MARKER = re.compile(r"<!--\s*(?:DISPLAY_ONLY_CANONICAL|CANONICAL_ITEM_ID|ITEM_ID|DISPLAY_ONLY|REUSE_PUBLIC|PUBLIC_REPLAY_ONLY)\s*:\s*([A-Z0-9-]+)[\s\S]*?-->")
+TITLE = re.compile(r"\*\*(?:Bài(?:\s+luyện)?|Câu)\s+\d+\.\*\*")
+FIELDS = ("stem", "answer_key", "worked_solution", "options", "hints", "rubric", "interaction", "content_version", "skill_ids", "remediation")
+
+def load(path):
+    return json.loads(path.read_text(encoding="utf-8"))
+
+def git(*args):
+    return subprocess.check_output(["git", "-C", str(ROOT), *args], text=True, encoding="utf-8", stderr=subprocess.DEVNULL)
+
+def at(commit, path):
+    try:
+        return git("show", f"{commit}:{path}")
+    except subprocess.CalledProcessError:
+        return None
+
+def blob_at(commit, path):
+    try:
+        return git("rev-parse", f"{commit}:{path}").strip()
+    except subprocess.CalledProcessError:
+        return None
+
+def digest(value):
+    return hashlib.sha256(json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+
+def normalize(text):
+    # Only whitespace and line-ending normalization; no inferred math equivalence.
+    return re.sub(r"\s+", " ", text or "").strip()
+
+def records(text):
+    """ID-tagged question blocks. Consecutive replay/display markers for one ID
+    are a single placement. Stop before the next item/group/footer."""
+    if text is None:
+        return []
+    matches = list(MARKER.finditer(text))
+    result = []
+    for i, marker in enumerate(matches):
+        end = matches[i+1].start() if i+1 < len(matches) else len(text)
+        body = text[marker.end():end]
+        if not TITLE.search(body):
+            continue
+        body = re.split(r"(?m)^(?:#{1,3}\s|\s*<!--\s*TOPIC\d+_APPROVED_SOURCE_END|\s*<span data-topic)", body, maxsplit=1)[0]
+        result.append((marker.group(1), normalize(body)))
+    return result
+
+def record_map():
+    items = {}
+    for path in sorted((BANK / "items").glob("*.json")):
+        for q in load(path):
+            assert q["item_id"] not in items, ("duplicate item", q["item_id"])
+            items[q["item_id"]] = q
+    for q in load(BANK / "written-references.json"):
+        assert q["item_id"] not in items, ("duplicate Written", q["item_id"])
+        items[q["item_id"]] = q
+    return items
+
+def validate_choice(q):
+    mode = q["interaction"]
+    options = q["options"]
+    ids = [o["id"] for o in options]
+    keys = mode["correct_option_ids"]
+    assert q["stem"] and q["worked_solution"] and q["content_version"], q["item_id"]
+    assert len(ids) >= 2 and len(ids) == len(set(ids)), q["item_id"]
+    assert all(o["text"] for o in options), q["item_id"]
+    assert mode["type"] in ("SINGLE_CHOICE", "MULTIPLE_CHOICE"), q["item_id"]
+    assert mode["scoring_rule"] == "EXACT_OPTION_SET", q["item_id"]
+    assert keys and len(keys) == len(set(keys)) and set(keys) <= set(ids), q["item_id"]
+    assert mode["type"] != "SINGLE_CHOICE" or len(keys) == 1, q["item_id"]
+    assert q["skill_ids"], ("missing skill mapping", q["item_id"])
+
+
+def resolve_written_source(raw, item_id):
+    """Bind one exact original Written block, without duplicating its contents."""
+    text = raw
+    id_token = re.compile(r"(?<![A-Z0-9-])" + re.escape(item_id) + r"(?![A-Z0-9-])")
+    candidates = []
+    headings = list(re.finditer(r"(?m)^(#{1,6})[ \t]+([^\n]+)", text))
+    for h in headings:
+        if not id_token.search(h.group(2)):
+            continue
+        end = next((n.start() for n in headings if n.start() > h.start()), len(text))
+        candidates.append(("markdown_heading", h.start(), end, text[h.end():end]))
+    # G12 outcome wrapper: explicit ITEM_ID and Written role.
+    markers = list(re.finditer(r"(?m)^[ \t]*\*\*\x60ITEM_ID=([A-Z0-9-]+)\x60[^\n]*\*\*[ \t]*$", text))
+    for m in markers:
+        if m.group(1) != item_id or not re.search(r"ROLE=(?:SGK_)?(?:WRITTEN|ANCHOR)", m.group()):
+            continue
+        stops = [n.start() for n in markers if n.start() > m.start()]
+        stops += [h.start() for h in headings if h.start() > m.start()]
+        stops += [n.start() for n in re.finditer(r"(?m)^<!-- END EXACT SOURCE COMPONENT", text) if n.start() > m.start()]
+        end = min(stops, default=len(text))
+        candidates.append(("written_item_marker", m.start(), end, text[m.end():end]))
+    # Historical library HTML uses the exact canonical owner ID.
+    sections = re.compile(r"<section\b[^>]*\bdata-thpt-written-canonical\s*=\s*([\"'])([A-Z0-9-]+)\1[^>]*>[\s\S]*?</section\s*>")
+    for m in sections.finditer(text):
+        if m.group(2) == item_id:
+            candidates.append(("written_html_section", m.start(), m.end(), m.group()))
+    # Topic canonical marker (not replay/display pointer), then one disclosure.
+    comments = list(re.finditer(r"<!--\s*(CANONICAL_ITEM_ID|ITEM_ID|DISPLAY_ONLY_CANONICAL|REUSE_PUBLIC|PUBLIC_REPLAY_ONLY|DISPLAY_ONLY)\s*:\s*([A-Z0-9-]+)[\s\S]*?-->", text))
+    for m in comments:
+        if m.group(2) != item_id or m.group(1) not in ("CANONICAL_ITEM_ID","ITEM_ID"):
+            continue
+        if not re.search(r"ROLE\s*:\s*(?:TOPIC_|SGK_)?(?:WRITTEN|ANCHOR)",m.group()):
+            continue
+        stops = [n.start() for n in comments if n.start() > m.start()]
+        stops += [h.start() for h in headings if h.start() > m.start()]
+        end = min(stops, default=len(text))
+        body = text[m.end():end]
+        disclosures = list(re.finditer(r"</details\s*>",body,re.I))
+        if disclosures:
+            end = m.end() + disclosures[-1].end()
+            body = text[m.end():end]
+        candidates.append(("topic_written_marker",m.start(),end,body))
+    def complete(body):
+        # Structural fields only; no independent mathematics/PED claim.
+        return bool(re.search(r"rubric",body,re.I) and re.search(r"lời giải|bài giải|đáp án|solution|\*\*đối chiếu:\*\*|\*\*Author-key:\*\*",body,re.I) and
+                    re.search(r"đề\b|\*\*stem:\*\*|\*\*câu hỏi tự luận:\*\*|bài luyện\s+\d+|tự luận\s+\d+|<p>",body,re.I))
+    valid = [(kind,a,b) for kind,a,b,body in candidates if complete(body)]
+    if len(valid) != 1:
+        return None, {"reason":"WRITTEN_BINDING_AMBIGUOUS" if len(valid)>1 else "WRITTEN_FORMAT_OR_FIELDS_PENDING",
+                      "candidate_formats":[kind for kind,_,_,_ in candidates],"complete_candidates":len(valid)}
+    kind,start,end = valid[0]
+    block=text[start:end]
+    return {"format":kind,"line_start":text.count("\n",0,start)+1,
+            "line_end":text.count("\n",0,end-1)+1,
+            "block_sha256":hashlib.sha256(block.encode("utf-8")).hexdigest()}, None
+
+def test_written_source_resolver():
+    item="THPT-TOP99-W01"
+    body="**Đề bài:** a\n**Lời giải:** b\n**Rubric:** 1 điểm\n"
+    exact="# "+item+" — title\n\n## "+item+"\n\n"+body
+    binding,error=resolve_written_source(exact,item)
+    assert not error and binding["format"]=="markdown_heading" and binding["line_start"]==3
+    html='<section data-thpt-written-canonical="'+item+'"><p>Đề</p><details>Lời giải và Rubric</details></section>'
+    assert resolve_written_source(html,item)[0]["format"]=="written_html_section"
+    marker="**"+chr(96)+"ITEM_ID="+item+chr(96)+" · "+chr(96)+"ROLE=WRITTEN"+chr(96)+"**\n"+body
+    assert resolve_written_source(marker,item)[0]["format"]=="written_item_marker"
+    comment="<!-- CANONICAL_ITEM_ID: "+item+"; ROLE: TOPIC_WRITTEN -->\n**Bài luyện 1.** a\n<details><summary>Lời giải và rubric</summary>b</details>\n"
+    assert resolve_written_source(comment,item)[0]["format"]=="topic_written_marker"
+    assert resolve_written_source(exact+"\n## "+item+"\n"+body,item)[0] is None
+    assert resolve_written_source(exact,item+"-OTHER")[0] is None
+    assert resolve_written_source("## "+item+"\nmetadata only",item)[0] is None
+    for stem,solution in [("STEM","SOLUTION"),("STEM","LỜI GIẢI"),("Đề","Bài giải tự đối chiếu sau khi tự làm"),("Đề","Đối chiếu"),("Câu hỏi tự luận","Author-key")]:
+        source="## "+item+"\n**"+stem+":** a\n**"+solution+":** b\n**Rubric:** 1 điểm\n"
+        assert resolve_written_source(source,item)[0]["format"]=="markdown_heading"
+    assert resolve_written_source(comment.replace("Bài luyện 1.","Tự luận 1."),item)[0]["format"]=="topic_written_marker"
+
+
+
+
+def projection_records(raw):
+    """Read JSON objects embedded in known static public JS/JSON banks.
+    Never execute a legacy JS payload. Retain all fields, including unknown ones.
+    """
+    result=defaultdict(list)
+    if raw is None:
+        return result
+    decoder=json.JSONDecoder()
+    # Objects can be nested in JS constants or in JSON arrays; use the strict
+    # JSON decoder at each brace rather than parsing by regex or executing code.
+    pos=0
+    while True:
+        start=raw.find("{",pos)
+        if start<0:
+            break
+        try:
+            obj,used=decoder.raw_decode(raw[start:])
+        except ValueError:
+            pos=start+1
+            continue
+        def visit(value):
+            if isinstance(value,dict):
+                ident=value.get("item_id") or value.get("itemId") or value.get("id")
+                if isinstance(ident,str) and re.fullmatch(r"[A-Z0-9-]+",ident) and isinstance(value.get("stem"),str):
+                    result[ident].append(value)
+                for v in value.values():
+                    if isinstance(v,(dict,list)):
+                        visit(v)
+            elif isinstance(value,list):
+                for v in value:
+                    visit(v)
+        visit(obj)
+        pos=start+used
+    return result
+
+
+def first_try_fields(raw,ident):
+    """Exact item marker + associated public stem/disclosure, not surrounding lesson."""
+    if raw is None:
+        return None
+    marker=re.compile(r"<!--\s*(?:CANONICAL_ITEM_ID|ITEM_ID)\s*:\s*"+re.escape(ident)+r"\s*;[^>]*?-->")
+    ms=list(marker.finditer(raw))
+    label=r"\*\*Vận dụng\.?\*\*"
+    if len(ms)==1:
+        m=ms[0]
+        tail=raw[m.end():]
+        close=re.match(r"[\s\S]*?<details\b[^>]*>\s*<summary>Đối chiếu</summary>([\s\S]*?)</details>",tail,re.I)
+        if not close:
+            return None
+        pre=tail[:close.start(1)]
+        lead=pre.split("<details",1)[0]
+        if re.match(r"\s*"+label,lead):
+            stem=re.sub(r"^\s*"+label+r"\s*","",lead)
+        elif not lead.strip():
+            prefix=raw[:m.start()]
+            labels=list(re.finditer(label,prefix))
+            if not labels:
+                return None
+            stem=prefix[labels[-1].end():]
+        else:
+            return None
+        if not stem.strip() or re.search(r"<!--|<details|</details|(?m:^#{1,6}\s)",stem):
+            return None
+        # Split D6 separately while preserving all other text in solution.
+        parts=re.split(r"\*\*Kiểm lỗi\*\*",close.group(1),maxsplit=1)
+        return {"stem":normalize(stem),"solution":normalize(parts[0]),"D6":normalize(parts[1]) if len(parts)>1 else None,
+                "marker":normalize(m.group())}
+    # SGK Model B uses a hidden canonical span after the stem, then an admonition.
+    spans=list(re.finditer(r'<span\b[^>]*data-thpt-first-try-id="'+re.escape(ident)+r'"[^>]*></span>',raw))
+    if len(spans)!=1:
+        return None
+    m=spans[0]
+    prefix=raw[:m.start()]
+    labels=list(re.finditer(label,prefix))
+    if not labels:
+        return None
+    stem=prefix[labels[-1].end():]
+    if not stem.strip() or re.search(r"<!--|<details|</details|(?m:^#{1,6}\s)",stem):
+        return None
+    tail=raw[m.end():]
+    ad=re.match(r'\s*\?\?\? question "[^"\n]+"\s*\n((?:[ \t]*\n|[ \t]{8,}[^\n]*\n?)+)',tail)
+    if not ad or not ad.group(1).strip():
+        return None
+    return {"stem":normalize(stem),"solution":normalize(ad.group(1)),"marker":normalize(m.group())}
+
+
+def canonical_projection_delta(items,source_changes,links):
+    """Three-way comparison: historical projection, LIVE projection, candidate.
+    Exact unchanged public fields are not re-audited. Changes require a
+    field-specific disposition, not a general claim of mathematical equality.
+    """
+    by_path=defaultdict(list)
+    for ref in links:
+        by_path[ref["path"]].append(ref["id"])
+    details=[]
+    for path,ids in sorted(by_path.items()):
+        info=source_changes[path]
+        old=git("cat-file","blob",info["old_blob"])
+        live=at(LIVE,path)
+        oldmap,livemap=projection_records(old),projection_records(live)
+        for ident in sorted(ids):
+            candidate=items[ident]
+            a,b=oldmap.get(ident,[]),livemap.get(ident,[])
+            if len(a)==len(b)==1:
+                a,b=a[0],b[0]
+                fields=sorted(k for k in set(a)|set(b) if a.get(k)!=b.get(k) or (k in a)!=(k in b))
+                if not fields:
+                    details.append({"id":ident,"path":path,"status":"PUBLIC_RECORD_IDENTICAL"})
+                    continue
+                # Do not conflate text equality with semantic equivalence.
+                # Preserve original field names and before/after values in the audit.
+                changed={k:{"old":a.get(k),"live":b.get(k),"candidate":candidate.get(k)} for k in fields}
+                rec=candidate.get("release_reconciliation",{})
+                details.append({"id":ident,"path":path,"status":"EXISTING_RECONCILIATION" if rec.get("baseline")==LIVE else "PUBLIC_FIELDS_CHANGED",
+                                "fields":changed})
+                continue
+            if path.endswith(".md") and candidate["exercise_type"]=="INTERACTIVE":
+                af,bf=first_try_fields(old,ident),first_try_fields(live,ident)
+                if af and bf:
+                    fields={k:{"old":af.get(k),"live":bf.get(k),"candidate":candidate.get(k)}
+                            for k in sorted(set(af)|set(bf)) if af.get(k)!=bf.get(k)}
+                    status="PUBLIC_FIRST_TRY_IDENTICAL" if not fields else "PUBLIC_FIRST_TRY_MARKER_ONLY" if set(fields)=={"marker"} else "PUBLIC_FIRST_TRY_FIELDS_CHANGED"
+                    details.append({"id":ident,"path":path,"status":status,"fields":fields})
+                    continue
+            if candidate["exercise_type"]=="WRITTEN" and live is not None:
+                ab,ae=resolve_written_source(old,ident)
+                bb,be=resolve_written_source(live,ident)
+                if ab and bb:
+                    oldlines=old.splitlines()
+                    livelines=live.splitlines()
+                    aa="\n".join(oldlines[ab["line_start"]-1:ab["line_end"]])
+                    ba="\n".join(livelines[bb["line_start"]-1:bb["line_end"]])
+                    status="PUBLIC_WRITTEN_BLOCK_IDENTICAL" if aa==ba else "PUBLIC_WRITTEN_BLOCK_CHANGED"
+                    details.append({"id":ident,"path":path,"status":status,"old_binding":ab,"live_binding":bb})
+                    continue
+            details.append({"id":ident,"path":path,"status":"PUBLIC_RECORD_FORMAT_PENDING","old_matches":len(a),"live_matches":len(b)})
+    assert len(details)==len(links)
+    return details
+
+def test_projection_records():
+    ident="THPT-QA-C01"
+    obj={"item_id":ident,"stem":"x","options":["A","B"],"answerKey":"B","solution":"y"}
+    raw="const records="+json.dumps([obj])+"; window.data=records;"
+    assert projection_records(raw)[ident]==[obj]
+    assert projection_records(raw.replace('"item_id"','item_id')).get(ident)==None
+    assert len(projection_records(raw+raw)[ident])==2
+    assert projection_records(json.dumps({"records":[obj],"end_references":[{"item_id":ident}]}))[ident]==[obj]
+    prefix="<!-- ITEM_ID: "+ident+"; ROLE: TOPIC_FIRST_TRY -->"
+    disclosure='<details markdown="1"><summary>Đối chiếu</summary>sol\n**Kiểm lỗi**\nD6</details>'
+    assert first_try_fields(prefix+"\n**Vận dụng**\nq\n"+disclosure,ident)["stem"]=="q"
+    assert first_try_fields("**Vận dụng**\nq\n"+prefix+"\n"+disclosure,ident)["solution"]=="sol"
+    sgk='    **Vận dụng.** q\n    <span data-thpt-first-try-id="'+ident+'" hidden></span>\n\n    ??? question "review"\n\n        sol\n\n    ### next'
+    assert first_try_fields(sgk,ident)["solution"]=="sol"
+    assert first_try_fields(prefix+"\n**Vận dụng**\nq\n"+disclosure,ident+"-OTHER") is None
+
+
+def build_cd01_projection():
+    """Build only the public CĐ01 slice from canonical records and exact Written references."""
+    items=record_map()
+    placements=load(BANK/"placements"/"cd01.json")+[p for p in load(BANK/"placements"/"topic-knowledge-first-try.json") if p["collection"]=="TOPIC:CD01:KNOWLEDGE_FIRST_TRY"]
+    pilot_places={k:sorted((p for p in placements if p["collection"]==k),key=lambda p:p["order"]) for k in ("TOPIC:CD01:PRACTICE","TOPIC:CD01:SELF_CHECK","TOPIC:CD01:KNOWLEDGE_FIRST_TRY")}
+    pilot_ids={p["item_id"] for ps in pilot_places.values() for p in ps}
+    pilot_items={}
+    for i in sorted(pilot_ids):
+        q=items[i]
+        if q["exercise_type"]=="INTERACTIVE":
+            pilot_items[i]={k:q[k] for k in ("item_id","content_version","exercise_type","stem","options","interaction","skill_ids","answer_key","worked_solution","hints")}
+            if q.get("remediation"):
+                pilot_items[i]["remediation"]=q["remediation"]
+        else:
+            raw=git("cat-file","blob",q["source"]["blob"])
+            b=resolve_written_source(raw,i)
+            if isinstance(b,tuple):
+                b,error=b
+                assert b is not None,(i,error)
+            assert b and b.get("line_start") and b.get("line_end"),i
+            block="\n".join(raw.splitlines()[b["line_start"]-1:b["line_end"]])
+            # CD01 locked source format: exact stem, entire solution and rubric.
+            m=re.search(r"\*\*Đề bài:\*\*\s*([\s\S]+?)\s*\*\*Lời giải:\*\*\s*([\s\S]+)",block)
+            assert m and "**Rubric" in m.group(2),i
+            pilot_items[i]={"item_id":i,"content_version":q["content_version"],"exercise_type":"WRITTEN",
+                            "stem":m.group(1).strip(),"worked_solution":m.group(2).strip(),"auto_grade":False}
+    assert len(pilot_items)==35 and Counter(q["exercise_type"] for q in pilot_items.values())=={"INTERACTIVE":33,"WRITTEN":2}
+    practice_by_id={p["item_id"]:p["order"] for p in pilot_places["TOPIC:CD01:PRACTICE"]}
+    first_tries=pilot_places["TOPIC:CD01:KNOWLEDGE_FIRST_TRY"]
+    assert len(first_tries)==11
+    for i,p in enumerate(first_tries,1):
+        assert p["outcome_id"]==f"TOP01-O{i:02d}" and p["order"]==i
+        cu=p["candidate_use"]
+        targets=cu["related_practice_item_ids"]
+        assert targets and [practice_by_id[t] for t in targets]==cu["practice_orders"],p["item_id"]
+        assert pilot_items[p["item_id"]]["exercise_type"]=="INTERACTIVE"
+
+    assert len(pilot_places["TOPIC:CD01:SELF_CHECK"])==11 and all(pilot_items[p["item_id"]]["exercise_type"]=="INTERACTIVE" for p in pilot_places["TOPIC:CD01:SELF_CHECK"])
+    pilot={"schema":"slm-thpt-shared-exercise-projection-v1","status":"CD01_PUBLIC_BANK","items":pilot_items,"placements":pilot_places}
+    return pilot
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--output", type=Path, required=True)
+    args = parser.parse_args()
+    # This first R01 stage is deliberately non-public, not a second canonical bank.
+    out = args.output.resolve()
+    assert not out.is_relative_to(ROOT / "docs"), "R01 intake projection must remain outside public docs"
+    test_written_source_resolver()
+    test_projection_records()
+    items = record_map()
+    places = [p for f in sorted((BANK / "placements").glob("*.json")) for p in load(f)]
+    assert len(items) == 2562 and len(places) == 4309, (len(items), len(places))
+    assert set(p["item_id"] for p in places) == set(items), "orphan / missing ID"
+    assert Counter(q["exercise_type"] for q in items.values()) == {"INTERACTIVE":2237, "WRITTEN":325}
+    grouped = defaultdict(list)
+    for p in places:
+        grouped[p["collection"]].append(p)
+    selected = {k: sorted(v, key=lambda p:p["order"]) for k,v in grouped.items() if k.startswith("TOPIC:")}
+    ids = {p["item_id"] for ps in selected.values() for p in ps}
+    invalid = []
+    for i in sorted(ids):
+        q = items[i]
+        if q["exercise_type"] == "INTERACTIVE":
+            try:
+                validate_choice(q)
+            except (AssertionError, KeyError, TypeError) as e:
+                invalid.append({"id":i,"reason":str(e)})
+        else:
+            assert q.get("auto_grade") is False and q.get("source",{}).get("blob"), i
+    audit = {"original":ORIGINAL,"live_source":LIVE,"topics":{},"invalid_choice":invalid,"source_deltas":[],"written_refs":[]}
+    source_changes = {}
+    for i in sorted(ids):
+        q = items[i]
+        src = q.get("source",{})
+        pp = src.get("public_projection") or q.get("existing_library_projection") or {}
+        path = pp.get("path")
+        old_blob = pp.get("blob")
+        if path and old_blob:
+            current = blob_at(LIVE,path)
+            if current != old_blob:
+                source_changes[path] = {"old_blob":old_blob,"live_blob":current}
+                audit["source_deltas"].append({"id":i,"path":path})
+        if q["exercise_type"] == "WRITTEN":
+            audit["written_refs"].append({"id":i,"blob":src.get("blob"),"path":src.get("path"),"heading":src.get("heading_id") or src.get("heading")})
+    totals = Counter()
+    for n in range(1,23):
+        cd = f"CD{n:02d}"
+        topics = {}
+        for name,file in (("PRACTICE","luyen-tap"),("SELF_CHECK","tu-kiem-tra")):
+            key = f"TOPIC:{cd}:{name}"
+            ps = selected[key]
+            assert len(set(p["order"] for p in ps)) == len(ps), key
+            assert len(set(p["item_id"] for p in ps)) == len(ps), key
+            path = f"docs/thpt-preview/chuyen-de/{cd.lower()}/{file}.md"
+            old = records(at(ORIGINAL,path))
+            live = records(at(LIVE,path))
+            assert live, ("failed to parse LIVE source",path)
+            before, current = dict(old), dict(live)
+            planned = [p["item_id"] for p in ps]
+            assert len(current) == len(live), ("duplicate LIVE placement",path)
+            a,b = set(current),set(planned)
+            changed = [i for i in sorted(set(before)&a) if before[i]!=current[i]]
+            meta = {"live_count":len(live),"candidate_count":len(planned),"same_members":len(a&b),
+                    "candidate_only":sorted(b-a),"live_only":sorted(a-b),"live_delta_since_import":changed,
+                    "old_order_matches":list(current)==planned,
+                    "live_block_digests":{i:digest(current[i]) for i in sorted(a&b)}}
+            topics[name]=meta
+            totals.update({"live":len(live),"candidate":len(planned),"same":len(a&b),"candidate_only":len(b-a),"live_only":len(a-b),"live_delta":len(changed)})
+        audit["topics"][cd]=topics
+        print(cd, " ".join(f"{k}:live={v['live_count']} bank={v['candidate_count']} new={len(v['candidate_only'])} missing={len(v['live_only'])} live_delta={len(v['live_delta_since_import'])}" for k,v in topics.items()))
+    written_formats=Counter()
+    written_unresolved=[]
+    written_current_paths=Counter()
+    written_bindings={}
+    newly_bound=Counter()
+    source_cache={}
+    for ref in audit["written_refs"]:
+        try:
+            if ref["blob"] not in source_cache:
+                source_cache[ref["blob"]]=git("cat-file","blob",ref["blob"])
+            raw=source_cache[ref["blob"]]
+        except subprocess.CalledProcessError:
+            written_unresolved.append({"id":ref["id"],"reason":"BLOB_NOT_IN_CHECKOUT","blob":ref["blob"]})
+            continue
+        matching=[line for line in raw.splitlines() if re.match(r"^#{1,6}\s",line) and ref["id"] in line]
+        path=ref["path"]
+        if path:
+            written_current_paths["exact" if blob_at("HEAD",path)==ref["blob"] else "different_or_missing"]+=1
+        else:
+            written_current_paths["no_path"]+=1
+        binding,error=resolve_written_source(raw,ref["id"])
+        if binding:
+            written_bindings[ref["id"]]={**binding,"blob":ref["blob"],"path":path}
+            written_formats[binding["format"]]+=1
+            if len(matching)!=1:
+                newly_bound[binding["format"]]+=1
+        elif len(matching)==1:
+            # Preserve earlier identity evidence, but do not imply a renderable block.
+            written_formats["previous_heading_identity_only"]+=1
+            written_unresolved.append({"id":ref["id"],**error,"previous_heading_identity":True,"path":path,"blob":ref["blob"]})
+        else:
+            written_formats["unresolved"]+=1
+            written_unresolved.append({"id":ref["id"],**error,"previous_heading_identity":False,"path":path,"blob":ref["blob"]})
+    audit["written_source_inventory"]={"formats":dict(written_formats),"paths":dict(written_current_paths),"unresolved":written_unresolved,"bindings":written_bindings,"newly_bound":dict(newly_bound)}
+    assert len(written_bindings)+len(written_unresolved)==len(audit["written_refs"])
+    print("WRITTEN_BINDING_RESULTS",json.dumps({"bound":len(written_bindings),"newly_bound":dict(newly_bound),"remaining":written_unresolved},ensure_ascii=False))
+    print("WRITTEN_INVENTORY",json.dumps({"total":len(audit["written_refs"]),"formats":dict(written_formats),"paths":dict(written_current_paths),"unresolved":len(written_unresolved),"examples":written_unresolved[:12]},ensure_ascii=False))
+    audit["source_paths_changed"]=source_changes
+    source_field_delta=canonical_projection_delta(items,source_changes,audit["source_deltas"])
+    audit["source_field_delta"]=source_field_delta
+    print("PUBLIC_FIELD_DELTA_SUMMARY",json.dumps({"total":len(source_field_delta),"status":dict(Counter(d["status"] for d in source_field_delta))},ensure_ascii=False))
+    for path in sorted(source_changes):
+        rows=[d for d in source_field_delta if d["path"]==path]
+        print("PUBLIC_FIELD_DELTA_PATH",path,json.dumps({"status":dict(Counter(d["status"] for d in rows)),"changed":[{"id":d["id"],"status":d["status"],"fields":list(d.get("fields",{}))} for d in rows if not d["status"].endswith("IDENTICAL")]},ensure_ascii=False))
+    audit["totals"]=dict(totals)
+    pilot=build_cd01_projection()
+    out.mkdir(parents=True,exist_ok=True)
+    (out/"cd01-adapter-candidate.json").write_text(json.dumps(pilot,ensure_ascii=False,sort_keys=True,indent=2)+"\n",encoding="utf-8")
+    print("CD01_ADAPTER_PROJECTION",json.dumps({"items":len(pilot["items"]),"practice":len(pilot["placements"]["TOPIC:CD01:PRACTICE"]),"selfcheck":11,"sha256":digest(pilot)},ensure_ascii=False))
+    # Full exact canonical field payload for selected Topic IDs only, references
+    # untouched. Later rendering consumes this map and placement, never copies
+    # exercise content back into authoring manuscripts.
+    payload={"schema":"slm-thpt-shared-exercise-projection-v1","status":"INTAKE_ONLY_NOT_PUBLIC","items":{i:items[i] for i in sorted(ids)},"placements":dict(sorted(selected.items()))}
+    out.mkdir(parents=True,exist_ok=True)
+    for name,value in (("topic-candidate.json",payload),("topic-intake-audit.json",audit)):
+        (out/name).write_text(json.dumps(value,ensure_ascii=False,sort_keys=True,indent=2)+"\n",encoding="utf-8")
+    print("TOPIC_INTAKE",json.dumps({"unique":len(ids),"types":dict(Counter(items[i]["exercise_type"] for i in ids)),"placements":sum(map(len,selected.values())),"collections":len(selected),"totals":dict(totals),"changed_source_paths":len(source_changes),"changed_source_ids":len(audit["source_deltas"]),"invalid_choice":invalid,"projection_sha256":digest(payload)},ensure_ascii=False))
+    # Emit exact change IDs rather than whole bank; separate source inspection
+    # is required before calling a changed record equivalent or approved.
+    for cd,v in audit["topics"].items():
+        for name,d in v.items():
+            if d["live_only"] or d["candidate_only"] or d["live_delta_since_import"]:
+                print("DELTA",cd,name,json.dumps({k:d[k] for k in ("candidate_only","live_only","live_delta_since_import")},ensure_ascii=False))
+    assert not invalid, "Invalid candidate choice fields; reconcile before runtime"
+    print("INTAKE_STRUCTURE_PASS; field/placement reconciliation and public scoring QA remain OPEN")
+
+if __name__ == "__main__":
+    main()

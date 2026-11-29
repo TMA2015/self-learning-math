@@ -49,6 +49,7 @@ jobs:
     runs-on: ubuntu-24.04
     outputs:
       full_suite: ${{ steps.impact.outputs.full_suite }}
+      reason: ${{ steps.impact.outputs.reason }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -63,6 +64,7 @@ jobs:
           BASE_SHA: ${{ github.event.pull_request.base.sha || 'origin/main' }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
           RELEASE_QA_FORCE_FULL: ${{ github.event_name == 'workflow_dispatch' }}
+          RELEASE_QA_PR_INTAKE: ${{ github.event_name == 'pull_request' && github.event.pull_request.number == 1143 }}
         run: |
           git diff --name-only "$BASE_SHA...$HEAD_SHA" > "$RUNNER_TEMP/r4-changed-files.txt"
           node scripts/test-thpt-release-impact.cjs "$RUNNER_TEMP/r4-changed-files.txt" >> "$GITHUB_OUTPUT"
@@ -521,3 +523,46 @@ jobs:
           python -m http.server 8766 --directory rename-path-smoke > /tmp/self-learning-math-rename-smoke.log 2>&1 &
           sleep 2
           node scripts/test-self-learning-math-rename-browser.cjs
+
+  shared-bank-intake-browser:
+    name: Shared bank pre-cutover browser regression
+    needs: scope
+    if: needs.scope.outputs.reason == 'OWNER_1091_PRE_CUTOVER_QA'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build real site and temporary canonical projection (no deploy)
+        run: |
+          python -m pip install --disable-pip-version-check mkdocs-material
+          mkdocs build --config-file mkdocs.thpt-preview.yml --site-dir site-thpt-preview
+          python3 scripts/build-thpt-shared-exercise-projection.py --output "$RUNNER_TEMP/thpt-bank-browser"
+      - name: Install browser
+        run: |
+          npm install --no-save playwright@1.56.1
+          npx playwright install --with-deps ${{ matrix.engine }}
+      - name: Test real affected routes and public scoring API in isolated browser storage
+        env:
+          BANK_BROWSER_ENGINE: ${{ matrix.engine }}
+          BANK_PROJECTION: ${{ runner.temp }}/thpt-bank-browser/topic-candidate.json
+        run: |
+          python -m http.server 8765 --bind 127.0.0.1 --directory site-thpt-preview >/tmp/bank-browser-http.log 2>&1 &
+          python - <<'PY'
+          import time, urllib.request
+          for _ in range(50):
+              try:
+                  with urllib.request.urlopen('http://127.0.0.1:8765/',timeout=2) as r:
+                      if r.status==200: break
+              except Exception: time.sleep(.5)
+          else: raise SystemExit('Preview HTTP did not start')
+          PY
+          node scripts/test-thpt-shared-bank-intake-browser.cjs

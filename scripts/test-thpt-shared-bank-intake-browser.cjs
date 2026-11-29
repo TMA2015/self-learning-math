@@ -1,0 +1,177 @@
+"use strict";
+/* #1091 R01 pre-cutover: real browser shared runtime and existing consumer regressions.
+ * Candidate data remains outside docs. Calling API on a real Topic page is NOT
+ * a claim that the learner-facing Topic adapter has been integrated or accepted.
+ * No network to Firebase, no production storage, no independent RD1 imported.
+ */
+const assert=require("node:assert/strict"),fs=require("node:fs"),vm=require("node:vm");
+const {chromium,webkit}=require("playwright");
+const engine=process.env.BANK_BROWSER_ENGINE||"chromium";
+assert(["chromium","webkit"].includes(engine));
+const payload=JSON.parse(fs.readFileSync(process.env.BANK_PROJECTION,"utf8"));
+assert.equal(payload.status,"INTAKE_ONLY_NOT_PUBLIC");
+const pilot=JSON.parse(fs.readFileSync(require("node:path").join(require("node:path").dirname(process.env.BANK_PROJECTION),"cd01-adapter-candidate.json"),"utf8"));
+const base="http://127.0.0.1:8765";
+const key="toan-thcs-practice-v1";
+const pick=(collection,n)=>payload.placements[collection].map(p=>payload.items[p.item_id]).filter(q=>q.exercise_type==="INTERACTIVE").slice(0,n);
+const practice=pick("TOPIC:CD01:PRACTICE",1),end=pick("TOPIC:CD01:SELF_CHECK",2);
+assert.equal(practice.length,1);assert.equal(end.length,2);
+const responses=items=>Object.fromEntries(items.map(q=>[q.item_id,q.interaction.correct_option_ids]));
+const bankCtx={window:{}};
+vm.runInNewContext(fs.readFileSync("docs/assets/javascripts/thpt-chii-reviewed-formative-v1.js","utf8"),bankCtx);
+const sgkId="THPT-G10-B03-C01",correct=bankCtx.window.THPT_CHII_REVIEWED_FORMATIVE.records.find(x=>x.item_id===sgkId).answerKey;
+(async()=>{const browser=await ({chromium,webkit}[engine]).launch({headless:true});
+try{for(const width of [390,820,1440]){
+ const context=await browser.newContext({viewport:{width,height:900}});
+ try{
+  await context.route("**/*",r=>new URL(r.request().url()).origin===base?r.continue():r.abort());
+  const page=await context.newPage();
+  const pageErrors=[];page.on("pageerror",e=>pageErrors.push(e.message));
+  const go=async route=>{const res=await page.goto(base+route,{waitUntil:"domcontentloaded"});assert(res?.ok(),route);await page.waitForFunction(()=>!!window.THPT_GOLDEN_RUNTIME&&!!window.RoadmapLearnerEvidence);};
+  const raw=()=>page.evaluate(k=>localStorage.getItem(k),key);
+  await go("/thpt-preview/chuyen-de/cd01/luyen-tap/");
+  await page.evaluate(k=>localStorage.setItem(k,JSON.stringify({questions:{OLD:{attempted:5,correct:3}},tags:{OLD:{attempted:5,correct:3}},observed_signals:[]})),key);
+  const before=await raw();
+  const p={mode:"practice",submissionId:"thpt-browser-practice-001",items:practice,responses:responses(practice)};
+  const result=await page.evaluate(input=>window.THPT_GOLDEN_RUNTIME.submitTopicChoices(input),p);
+  assert.equal(result.correct,1);assert.equal(result.saved,true);assert.notEqual(await raw(),before);
+  const after=await raw();
+  assert.equal((await page.evaluate(input=>window.THPT_GOLDEN_RUNTIME.submitTopicChoices(input),p)).duplicate,true);
+  assert.equal(await raw(),after);
+  await go("/thpt-preview/chuyen-de/cd01/tu-kiem-tra/");
+  const e={mode:"selfcheck",submissionId:"thpt-browser-selfcheck-001",items:end,responses:responses(end)};
+  const beforeEnd=await raw();
+  assert(await page.evaluate(input=>{try{window.THPT_GOLDEN_RUNTIME.submitTopicChoices({...input,responses:{}});return false}catch{return true}},e));
+  assert.equal(await raw(),beforeEnd);
+  assert.equal((await page.evaluate(input=>window.THPT_GOLDEN_RUNTIME.submitTopicChoices(input),e)).correct,2);
+  const endSaved=await raw();
+  assert.equal((await page.evaluate(input=>window.THPT_GOLDEN_RUNTIME.submitTopicChoices(input),e)).duplicate,true);
+  assert.equal(await raw(),endSaved);
+  // Existing public SGK Golden actual learner controls: answer and retry.
+  await go("/thpt-preview/sgk/chuong-ii/luyen-tap/?item="+sgkId);
+  const dlg=page.locator("dialog.thpt-r4-practice-dialog[open]");
+  await dlg.waitFor({state:"visible"});
+  const wrong="ABCD".split("").find(x=>x!==correct);
+  const feedback=dlg.locator(".thpt-r4-formative-feedback");
+  await dlg.locator('.thpt-r4-formative-choice-group input[value="'+wrong+'"]').check();
+  assert.equal(await feedback.innerText(),"");
+  await dlg.locator(".thpt-r4-formative-submit").click();
+  assert((await feedback.innerText()).includes("Chưa đúng"));
+  await dlg.locator('.thpt-r4-formative-choice-group input[value="'+correct+'"]').check();
+  await dlg.locator(".thpt-r4-formative-submit").click();
+  assert((await feedback.innerText()).includes("Đúng!"));
+  await dlg.locator("[data-thpt-modal-close]").click();
+  // Protected SGK END rejects the new Topic writer and retains its own UI.
+  await go("/thpt-preview/sgk/lop-12/chuong-i/tu-kiem-tra-chuong/");
+  await page.locator('[data-g12-chi-selfcheck] .g12-chi-selfcheck-item').first().waitFor({state:"attached"});
+  const protectedBefore=await raw();
+  assert(await page.evaluate(input=>{try{window.THPT_GOLDEN_RUNTIME.submitTopicChoices(input);return false}catch{return true}},e));
+  assert.equal(await raw(),protectedBefore);
+  // Existing THCS real practice control must continue writing via existing storage.
+  await go("/kien-thuc/02-so-va-phep-tinh/bai-tap/");
+  const root=page.locator("[data-practice-bank-v2]");
+  await root.locator(".practice-option").first().waitFor({state:"visible"});
+  const prior=JSON.parse(await raw());
+  await root.locator(".practice-option").first().click();
+  await root.locator(".practice-feedback").waitFor({state:"visible"});
+  const post=JSON.parse(await raw());
+  assert.deepEqual(post.thpt_submission_receipts,prior.thpt_submission_receipts);
+  assert.equal(post.questions.OLD.attempted,5);
+  assert(Object.keys(post.questions).length>Object.keys(prior.questions).length,"THCS real answer must record evidence");
+  // Actual CD01 Golden learner adapter on isolated preview, using generated data.
+  // The actual MkDocs build embeds the generated canonical data; no injection.
+  await go("/thpt-preview/chuyen-de/cd01/luyen-tap/");
+  await page.locator('[data-topic01-practice-card="1"]').click();
+  const card=page.locator('dialog[open] [data-thpt-canonical-item]');
+  assert.deepEqual(await page.locator("#slm-cd01-public-bank").evaluate(n=>JSON.parse(n.textContent)),pilot);
+  const item=pilot.items[pilot.placements["TOPIC:CD01:PRACTICE"][0].item_id];
+  assert.equal(await card.getAttribute("data-cd01-bank-version"),item.content_version);
+  const beforeChoice=await raw();
+  assert.equal(await card.locator("[data-cd01-bank-review]").count(),0);
+  await card.locator(".thpt-r4-formative-submit").click();
+  assert.equal(await raw(),beforeChoice);
+  for(const id of item.interaction.correct_option_ids)await card.locator('input[value="'+id+'"]').check();
+  await card.locator(".thpt-r4-formative-submit").click();
+  await card.locator("[data-cd01-bank-review]").waitFor({state:"visible"});
+  assert((await card.innerText()).includes("Đúng!"));
+  const afterChoice=JSON.parse(await raw());
+  assert.equal(afterChoice.questions[item.item_id].attempted,JSON.parse(beforeChoice).questions[item.item_id].attempted+1);
+  await card.getByRole("button",{name:"Làm lại",exact:true}).click();
+  assert.equal(await card.locator("[data-cd01-bank-review]").count(),0);
+  // Written is self-compare only: no scoring, no write on reveal.
+  await page.locator('dialog[open] .thpt-r4-modal-question-nav button').last().click();
+  assert.equal(await card.getAttribute("data-thpt-canonical-item"),"THPT-G10-CHI-W01");
+  const beforeWritten=await raw();
+  await card.locator("summary").click();
+  await card.locator("[data-cd01-bank-review]").waitFor({state:"visible"});
+  assert((await card.innerText()).includes("Rubric"));
+  assert.equal(await raw(),beforeWritten);
+  await page.locator("dialog[open] [data-thpt-modal-close]").click();
+  await go("/thpt-preview/chuyen-de/cd01/tu-kiem-tra/");
+  const sr=page.locator('[data-cd01-bank-active="selfcheck"]');
+  await sr.waitFor({state:"visible"});
+  const beforeWhole=await raw();
+  assert.equal(await sr.locator("[data-cd01-bank-review]").count(),0);
+  await sr.getByRole("button",{name:"Nộp bài",exact:true}).click();
+  assert.equal(await raw(),beforeWhole);
+  const endRows=pilot.placements["TOPIC:CD01:SELF_CHECK"];
+  for(let i=0;i<endRows.length;i++){
+    await sr.locator(".g10sc-jump-button").nth(i).click();
+    const q=pilot.items[endRows[i].item_id];
+    for(const id of q.interaction.correct_option_ids)await sr.locator('input[value="'+id+'"]').check();
+    assert.equal(await sr.locator("[data-cd01-bank-review]").count(),0);
+  }
+  assert.equal(await raw(),beforeWhole);
+  await sr.getByRole("button",{name:"Nộp bài",exact:true}).click();
+  await sr.locator("[data-cd01-bank-review]").waitFor({state:"visible"});
+  assert((await sr.innerText()).includes("11/11 câu đúng"));
+  const whole=JSON.parse(await raw());
+  assert.equal(Object.keys(whole.thpt_submission_receipts).length,Object.keys(JSON.parse(beforeWhole).thpt_submission_receipts).length+1);
+  assert.equal(await sr.getByRole("button",{name:"Nộp bài",exact:true}).isVisible(),false);
+  await sr.getByRole("button",{name:"Làm lại",exact:true}).click();
+  assert.equal(await sr.locator("[data-cd01-bank-review]").count(),0);
+  assert.equal(await raw(),JSON.stringify(whole));
+  // Vận dụng: exact outcome binding, no score from hint or mere view.
+  await go("/thpt-preview/chuyen-de/cd01/kien-thuc/");
+  const first=page.locator('[data-cd01-first-try="TOP01-O01"]');
+  try{await first.waitFor({state:"visible",timeout:10000})}catch(e){console.error("CD01_FIRST_TRY_DIAGNOSTIC",JSON.stringify({pageErrors,dom:await page.evaluate(()=>({preview:document.getElementById("slm-cd01-public-bank")?.id,panels:[...document.querySelectorAll(".thpt-r4-knowledge-content-panel")].map(p=>({h:p.querySelector("h3")?.textContent,labels:[...p.querySelectorAll("p > strong")].filter(n=>n.textContent.trim()==="Vận dụng").length,disclosures:[...p.querySelectorAll("details > summary")].map(n=>n.textContent.trim())})),ready:document.querySelector("[data-topic01-knowledge-start]")?.dataset.ready}))}));throw e;}
+  assert.equal(await page.locator("[data-cd01-first-try]").count(),11);
+  const firstRows=pilot.placements["TOPIC:CD01:KNOWLEDGE_FIRST_TRY"],fp=firstRows[0],fq=pilot.items[fp.item_id];
+  assert.equal(await first.getAttribute("data-thpt-canonical-item"),fq.item_id);
+  assert.equal(await first.getAttribute("data-cd01-bank-version"),fq.content_version);
+  const beforeFirst=await raw();
+  await first.getByRole("button",{name:"Gợi ý",exact:true}).click();
+  assert.equal(await raw(),beforeFirst);
+  assert.equal(await first.locator("[data-cd01-bank-review]").count(),0);
+  const wrongId=fq.options.find(o=>!fq.interaction.correct_option_ids.includes(o.id)).id;
+  await first.locator('input[value="'+wrongId+'"]').check();
+  await first.locator(".thpt-r4-formative-submit").click();
+  await first.locator("[data-cd01-bank-review]").waitFor({state:"visible"});
+  assert((await first.innerText()).includes("Chưa đúng."));
+  await first.getByRole("button",{name:"Làm lại",exact:true}).click();
+  for(const id of fq.interaction.correct_option_ids)await first.locator('input[value="'+id+'"]').check();
+  await first.locator(".thpt-r4-formative-submit").click();
+  await first.locator("[data-cd01-bank-review]").waitFor({state:"visible"});
+  assert((await first.innerText()).includes("Đúng!"));
+  const afterFirst=JSON.parse(await raw()),priorFirst=JSON.parse(beforeFirst);
+  assert.equal(afterFirst.questions[fq.item_id].attempted,(priorFirst.questions[fq.item_id]?.attempted||0)+2);
+  assert.equal(afterFirst.questions[fq.item_id].correct,(priorFirst.questions[fq.item_id]?.correct||0)+1);
+  assert.equal(afterFirst.questions[fq.item_id].correct_after_full_solution,(priorFirst.questions[fq.item_id]?.correct_after_full_solution||0)+1);
+  for(const skill of fq.skill_ids)assert.equal(afterFirst.tags[skill].attempted,(priorFirst.tags[skill]?.attempted||0)+2);
+  const dest=fp.candidate_use.related_practice_item_ids[0];
+  await first.locator('[data-cd01-d6-target="'+dest+'"]').click();
+  await page.locator('dialog[open] [data-thpt-canonical-item="'+dest+'"]').waitFor({state:"visible"});
+  assert.equal(await raw(),JSON.stringify(afterFirst));
+  await page.locator("dialog[open] [data-thpt-modal-close]").click();
+  await go("/thpt-preview/tien-do/");
+  const progressRoot=page.locator("[data-cd01-progress]");
+  await progressRoot.waitFor({state:"visible"});
+  const unique=Object.values(pilot.items).filter(q=>q.exercise_type==="INTERACTIVE");
+  const totals=unique.reduce((a,q)=>{const r=afterFirst.questions[q.item_id]||{};return {attempted:a.attempted+(r.attempted||0),correct:a.correct+(r.correct||0),unique:a.unique+Number(!!r.attempted)}},{attempted:0,correct:0,unique:0});
+  for(const k of ["attempted","correct"])assert.equal(await progressRoot.locator('[data-cd01-metric="'+k+'"]').getAttribute("data-value"),String(totals[k]));
+  assert.equal(await progressRoot.locator('[data-cd01-metric="unique"]').getAttribute("data-value"),totals.unique+"/"+unique.length);
+  for(const skill of fq.skill_ids){const row=progressRoot.locator('[data-cd01-skill="'+skill+'"]');assert.equal(await row.getAttribute("data-attempted"),String(afterFirst.tags[skill].attempted));assert.equal(await row.getAttribute("data-correct"),String(afterFirst.tags[skill].correct))}
+  assert.equal(await raw(),JSON.stringify(afterFirst),"progress must be read only");
+  console.log("PASS "+engine+" "+width+"px: CD01 preview Practice, Written, whole-submit 11/11, FirstTry 11 bindings, assisted retry/skill evidence, D6 canonical deep-link, read-only progress; protected regression retained");
+ }finally{await context.close()}
+}}finally{await browser.close()}})().catch(e=>{console.error(e.stack||e);process.exitCode=1});

@@ -1,6 +1,6 @@
 /* SLM THPT Golden R4 shared interaction runtime v1.
- * RELEASE UI-only. This module never reads/writes learner answers, assessment
- * secrets, Firebase, localStorage, SessionStorage or canonical academic banks.
+ * Shared public-learning scoring functions use the existing RoadmapLearnerEvidence
+ * writer; no private assessment, Firebase, or direct storage access.
  * Grade/role-specific renderers own content and Submit/Final Submit boundaries.
  */
 (()=>{"use strict";
@@ -70,5 +70,32 @@
   sync();
   return Object.freeze({sync});
  };
- window.THPT_GOLDEN_RUNTIME=Object.freeze({version:"1.0.0",bindDialog,renderNav,bindPager,publicOnly});
+ // Explicit public Topic routes only. Never relax the existing protected route
+ // guard or authorize official RD1/Final Submit through this API.
+ const topicRoute=mode=>{
+  const part=mode==="practice"?"(?:luyen-tap|kien-thuc)":mode==="selfcheck"?"tu-kiem-tra":"(?!)";
+  if(!new RegExp("/thpt-preview/chuyen-de/cd(?:0[1-9]|1[0-9]|2[0-2])/"+part+"/?$").test(location.pathname))fail("not a public Topic learning route");
+ };
+ const scoreChoice=(item,selected)=>{
+  if(item?.exercise_type!=="INTERACTIVE"||!["SINGLE_CHOICE","MULTIPLE_CHOICE"].includes(item.interaction?.type)||item.interaction.scoring_rule!=="EXACT_OPTION_SET")fail("not a scoreable choice");
+  const ids=item.options?.map(o=>o.id)||[],key=item.interaction.correct_option_ids;
+  if(ids.length<2||new Set(ids).size!==ids.length||!Array.isArray(key)||!key.length||new Set(key).size!==key.length||key.some(id=>!ids.includes(id))||(item.interaction.type==="SINGLE_CHOICE"&&key.length!==1))fail("invalid choice definition");
+  if(!Array.isArray(selected)||!selected.length||new Set(selected).size!==selected.length||selected.some(id=>!ids.includes(id))||(item.interaction.type==="SINGLE_CHOICE"&&selected.length!==1))fail("incomplete/invalid choice response");
+  return selected.length===key.length&&selected.every(id=>key.includes(id));
+ };
+ const submitTopicChoices=({mode,submissionId,items,responses,assistance={}})=>{
+  topicRoute(mode);
+  if(!Array.isArray(items)||!items.length||(mode==="practice"&&items.length!==1)||new Set(items.map(q=>q.item_id)).size!==items.length)fail("invalid item set");
+  if(!responses||Object.keys(responses).length!==items.length)fail("complete every interactive question before submitting");
+  const entries=items.map(item=>{
+   const selected=responses[item.item_id],correct=scoreChoice(item,selected);
+   const assist=assistance[item.item_id]||{};
+   return {question:{id:item.item_id,content_version:item.content_version,tags:{skill:[...new Set(item.skill_ids||[])]}},correct,selected:[...selected],hintsUsed:Number(assist.hintsUsed||0),fullSolutionViewed:!!assist.fullSolutionViewed};
+  });
+  const writer=window.RoadmapLearnerEvidence?.recordTHPTSubmission;
+  if(!writer)fail("existing learner evidence writer unavailable");
+  const persistence=writer({submissionId,entries});
+  return {correct:entries.filter(e=>e.correct).length,total:entries.length,results:entries.map(e=>({item_id:e.question.id,correct:e.correct})),saved:persistence.saved,duplicate:!!persistence.duplicate,save_error:persistence.save_error||null};
+ };
+ window.THPT_GOLDEN_RUNTIME=Object.freeze({version:"1.1.0",bindDialog,renderNav,bindPager,publicOnly,scoreChoice,submitTopicChoices});
 })();
