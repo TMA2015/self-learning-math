@@ -524,6 +524,53 @@ def build_topic_projection(topic, items=None, first_tries=None, source_cache=Non
             "items": public, "placements": places}
 
 
+
+def bind_topic_first_try_labels(raw, topic, placements):
+    """Attach exact canonical binding to generated learner markup only.
+
+    Some sources place the explicit ID after the stem; earlier sources use
+    OUTCOME_ID before the concept. Bind by those identities, never panel count
+    or a guessed ordinal. CĐ17's separate model-discovery prompt is retained.
+    """
+    label_pattern = re.compile(r"(?m)^[ \t]*\*\*Vận dụng[:.]?\*\*")
+    reveal_pattern = re.compile(
+        r"<details\b[^>]*>\s*<summary\b[^>]*>Đối chiếu</summary>[\s\S]*?</details\s*>", re.I)
+    labels, disclosures = list(label_pattern.finditer(raw)), list(reveal_pattern.finditer(raw))
+    assert len(labels) == len(disclosures), ("FIRST_TRY_BOUNDARIES", topic)
+    seen, replacements, begin = set(), [], 0
+    for label, disclosure in zip(labels, disclosures):
+        assert begin <= label.start() < disclosure.start(), ("FIRST_TRY_BOUNDARY", topic, label.start())
+        comments = re.findall(r"<!--[\s\S]*?-->", raw[begin:disclosure.start()])
+        explicit = [p for p in placements if any(re.search(
+            r"(?:CANONICAL_ITEM_ID|ITEM_ID):\s*" + re.escape(p["item_id"]) + r"(?![A-Z0-9-])", c)
+            for c in comments)]
+        matches = explicit or [p for p in placements if any(re.search(
+            r"OUTCOME_ID:\s*" + re.escape(p["outcome_id"]) + r"(?![A-Z0-9-])", c)
+            for c in comments)]
+        if not matches and topic == "CD17":
+            next_heading = re.search(r"(?m)^#{2,4}\s", raw[disclosure.end():])
+            tail = raw[disclosure.end():disclosure.end() + next_heading.start()] if next_heading else ""
+            # This reviewed model-discovery exercise has no canonical scored
+            # placement. It stays as an ordinary voluntary self-comparison.
+            if "AUTHOR_ONLY_MODEL_REFERENCE: SLM-TOP17-FRUSTUM-VOLUME-R00" in tail:
+                begin = disclosure.end()
+                continue
+        assert len(matches) == 1, ("FIRST_TRY_IDENTITY", topic, label.start(), matches)
+        p = matches[0]
+        ident = p["item_id"]
+        assert ident not in seen, ("DUPLICATE_FIRST_TRY", topic, ident)
+        seen.add(ident)
+        replacement = (f'<strong data-slm-topic-first-try="{ident}" '
+                       f'data-slm-topic-outcome="{p["outcome_id"]}">Vận dụng</strong>')
+        # Preserve indentation and any inline stem after the label.
+        replacements.append((label.start(), label.end(), replacement))
+        begin = disclosure.end()
+    assert seen == {p["item_id"] for p in placements}, ("FIRST_TRY_MISSING", topic)
+    for start, end, replacement in reversed(replacements):
+        raw = raw[:start] + replacement + raw[end:]
+    return raw
+
+
 def write_topic_release_candidates(topics, out):
     """Generate only the requested learner slices outside docs; exact errors
     are scoped to the affected Topic and no partial output can pass as ready."""
