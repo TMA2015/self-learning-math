@@ -1048,6 +1048,7 @@ jobs:
           node scripts/test-thpt-topic01-release-intake.cjs --built
           node scripts/assemble-thpt-site.cjs
           python scripts/build-thpt-shared-exercise-projection.py --output "$RUNNER_TEMP/bank-release"
+          python scripts/build-thpt-shared-exercise-projection.py --output "$RUNNER_TEMP/bank-release" --topic-release $(printf 'CD%02d ' {2..22})
           BANK_EXPECTED="$RUNNER_TEMP/bank-release/cd01-adapter-candidate.json" python - <<'PY'
           import json, os, re
           from pathlib import Path
@@ -1057,7 +1058,15 @@ jobs:
               matches=re.findall(r'<script type="application/json" id="slm-cd01-public-bank">(.*?)</script>',html,re.S)
               assert len(matches)==1,route
               assert json.loads(matches[0])==expected,route
-          print("PASS final assembled public CĐ01 bank matches canonical projection on all four routes")
+          for n in range(2,23):
+              topic=f"cd{n:02d}"
+              expected=json.loads(Path(os.environ["BANK_EXPECTED"]).parent.joinpath(topic+"-adapter-candidate.json").read_text())
+              for page in ("kien-thuc","luyen-tap","tu-kiem-tra"):
+                  route=f"chuyen-de/{topic}/{page}"
+                  html=Path("site/thpt-preview",route,"index.html").read_text(encoding="utf-8")
+                  matches=re.findall(r'<script type="application/json" id="slm-topic-public-bank">(.*?)</script>',html,re.S)
+                  assert len(matches)==1 and json.loads(matches[0])==expected,route
+          print("PASS final assembled canonical public bank matches all 66 Topic routes and CĐ01 progress")
           PY
           node scripts/guard-w9-candidate-publication-r1.js --deploy
           ghp-import -n -p -f site
