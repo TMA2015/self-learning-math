@@ -263,25 +263,29 @@ def on_page_markdown(markdown, page, config, files):
 
 
 
-def on_page_content(html, page, config, files):
+def on_post_page(output, page, config, **kwargs):
     """Generated public exercise projection, not an editable learner source."""
     from pathlib import Path
     import importlib.util
     import json
-    src = getattr(getattr(page, "file", None), "src_path", "") or ""
+    src = page.file.src_uri
     if src not in {
         "thpt-preview/chuyen-de/cd01/kien-thuc.md",
         "thpt-preview/chuyen-de/cd01/luyen-tap.md",
         "thpt-preview/chuyen-de/cd01/tu-kiem-tra.md",
         "thpt-preview/tien-do.md",
     }:
-        return html
+        return output
     root = Path(__file__).resolve().parents[1]
     if not (root / "prototypes/thpt/shared-items/exercise-bank/import-manifest.json").exists():
-        return html  # historical branches without the canonical bank
+        raise RuntimeError("CĐ01 canonical bank missing during build")
     spec = importlib.util.spec_from_file_location("slm_bank_projection", root / "scripts/build-thpt-shared-exercise-projection.py")
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     payload = json.dumps(module.build_cd01_projection(), ensure_ascii=False, sort_keys=True, separators=(",", ":"))
     payload = payload.replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
-    return html + '\n<script type="application/json" id="slm-cd01-public-bank">' + payload + '</script>\n'
+    # Place data outside the learner article, after other content transforms.
+    # The browser adapter reads this on DOMContentLoaded.
+    if output.count("</body>") != 1 or 'id="slm-cd01-public-bank"' in output:
+        raise RuntimeError("CĐ01 generated page boundary mismatch: " + src)
+    return output.replace("</body>", '\n<script type="application/json" id="slm-cd01-public-bank">' + payload + '</script>\n</body>', 1)
