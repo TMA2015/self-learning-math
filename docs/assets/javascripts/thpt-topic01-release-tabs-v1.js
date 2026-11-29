@@ -119,7 +119,7 @@ const init=()=>{
  note.appendChild(link);note.append(". Em có thể quay lại học tiếp mà không cần đăng nhập hoặc chấm điểm.");
  const firstSub=outerPanels[0].querySelector(".thpt-r4-knowledge-subgroup");
  if(firstSub)outerPanels[0].insertBefore(note,firstSub);
- knowledgeStyle(root);rw1Prepared=true;
+ knowledgeStyle(root);if(bankPreview())bankKnowledge(root);rw1Prepared=true;
  bind(outerButtons,outerPanels);
  rw1Math().typeset(root);
  topic01Ready("knowledge");
@@ -140,15 +140,17 @@ const bankChoices=(root,item,selected,onChange,disabled=false)=>{
  for(const o of item.options){const label=el("label","thpt-r4-formative-choice"),input=el("input");input.type=item.interaction.type==="MULTIPLE_CHOICE"?"checkbox":"radio";input.name="cd01-"+item.item_id;input.value=o.id;input.checked=selected.includes(o.id);input.disabled=disabled;const text=el("span","");bankRich(text,o.id+". "+o.text);label.append(input,text);group.append(label);input.addEventListener("change",()=>onChange([...group.querySelectorAll("input:checked")].map(n=>n.value)))}
  root.append(group);return group;
 };
-const bankReview=(root,item,result)=>{
+const bankReview=(root,item,result,placement=null)=>{
  const review=el("section","thpt-r4-formative-reveal");review.dataset.cd01BankReview="1";
  if(result!==undefined)review.append(el("p","thpt-r4-formative-feedback",result?"Đúng!":"Chưa đúng."));
  if(item.exercise_type==="INTERACTIVE")review.append(bankRich(el("div"),"**Đáp án:** "+item.interaction.correct_option_ids.join(", ")));
  review.append(bankRich(el("div"),"**Lời giải:**\n"+item.worked_solution));
- if(item.remediation)review.append(bankRich(el("div"),"**Kiểm lỗi:** "+item.remediation));
+ const remediation=placement?.candidate_use?.remediation||item.remediation;
+ if(remediation)review.append(bankRich(el("div"),"**Kiểm lỗi:** "+remediation));
+ if(placement){const cu=placement.candidate_use;for(let i=0;i<cu.related_practice_item_ids.length;i++){const id=cu.related_practice_item_ids[i],a=el("a","thpt-r4-remediation-link","Luyện Bài "+cu.practice_orders[i]);a.href="../luyen-tap/?item="+encodeURIComponent(id);a.dataset.cd01D6Target=id;review.append(a);}}
  const link=el("a","thpt-r4-remediation-link","↶ Ôn lại kiến thức");link.href="../kien-thuc/";review.append(link);root.append(review);typeset(review);return review;
 };
-const bankPracticeCard=(card,item,state,rerender)=>{
+const bankPracticeCard=(card,item,state,rerender,placement=null)=>{
  card.dataset.cd01BankVersion=item.content_version;card.append(bankRich(el("div"),item.stem));
  if(item.exercise_type==="WRITTEN"){
   const d=el("details","");d.append(el("summary","","Đối chiếu"));const r=el("div","");d.append(r);d.addEventListener("toggle",()=>{if(d.open&&!r.children.length)bankReview(r,item)});card.append(d);return;
@@ -162,8 +164,28 @@ const bankPracticeCard=(card,item,state,rerender)=>{
  }else{const retry=el("button","","Làm lại");retry.type="button";retry.onclick=()=>{a.done=false;a.result=null;a.selected=[];a.id=bankSubmissionId();rerender()};controls.append(retry);}
  card.append(controls,feedback);
  if(a.hints)card.append(bankRich(el("div"),item.hints.slice(0,a.hints).join("\n")));
- if(a.done)bankReview(card,item,a.result);
+ if(a.done)bankReview(card,item,a.result,placement);
 };
+function bankKnowledge(root){
+ const ps=bankPlacements("KNOWLEDGE_FIRST_TRY"),panels=[...root.querySelectorAll(".thpt-r4-knowledge-content-panel")],state={};
+ if(ps.length!==panels.length)throw Error("CD01_FIRST_TRY_PANEL_COUNT");
+ // Validate every target before altering any panel. Only the FirstTry exercise
+ // changes; explanation, example, figures and tab layout are untouched.
+ const jobs=panels.map((panel,i)=>{
+  const p=ps[i],heading=panel.querySelector("h3");
+  const labels=[...panel.querySelectorAll("p")].filter(n=>n.querySelector(":scope > strong")?.textContent.trim()==="Vận dụng");
+  if(p.outcome_id!=="TOP01-O"+String(i+1).padStart(2,"0")||!heading||labels.length!==1)throw Error("CD01_FIRST_TRY_OUTCOME_HOLD "+p.item_id);
+  const label=labels[0],nodes=[];let n=label.nextSibling;
+  while(n&&!(n.nodeType===1&&n.tagName==="DETAILS")){if(n.nodeType===1&&n.matches("h2,h3,h4"))throw Error("CD01_FIRST_TRY_BOUNDARY_HOLD");nodes.push(n);n=n.nextSibling;}
+  if(!n||n.querySelector("summary")?.textContent.trim()!=="Đối chiếu")throw Error("CD01_FIRST_TRY_DISCLOSURE_HOLD "+p.item_id);
+  return {label,nodes:[...nodes,n],p,item:bankRecord(p.item_id)};
+ });
+ for(const {label,nodes,p,item} of jobs){
+  const card=el("article","thpt-r4-reviewed-formative-card");card.dataset.thptCanonicalItem=item.item_id;card.dataset.cd01FirstTry=p.outcome_id;
+  label.after(card);for(const n of nodes){if(n.nodeType===1)clearMath(n);n.remove();}
+  const render=()=>{clearMath(card);card.replaceChildren();bankPracticeCard(card,item,state,render,p);typeset(card)};render();
+ }
+}
 function bankSelfcheck(root,items,progress,nav,body,controls,prev,next){
  let cursor=0,answers={},submission=bankSubmissionId(),result=null;
  root.dataset.cd01BankActive="selfcheck";
@@ -255,6 +277,7 @@ function initTopic01Practice(){
  };
  pager=golden.bindPager({prev,next,getIndex:()=>cursor,getCount:()=>groups[activeGroup].items.length,go:i=>{cursor=i;render()}});
  cards.forEach((button,i)=>button.addEventListener("click",()=>{activeGroup=i;cursor=0;render();lifecycle.open(button)}));
+ if(preview){const requested=new URLSearchParams(location.search).get("item");if(requested){const gi=groups.findIndex(g=>g.items.some(q=>q.itemId===requested));if(gi>=0){activeGroup=gi;cursor=groups[gi].items.findIndex(q=>q.itemId===requested);render();lifecycle.open(cards[gi]);}}}
  topic01Ready("practice");
 }
 function initTopic01Selfcheck(){

@@ -440,7 +440,7 @@ def main():
     audit["totals"]=dict(totals)
     # First executable adapter candidate: exactly CD01 practice + selfcheck.
     # Built in runner temp only; neither production docs nor a second canonical source.
-    pilot_places={k:v for k,v in selected.items() if k in ("TOPIC:CD01:PRACTICE","TOPIC:CD01:SELF_CHECK")}
+    pilot_places={k:v for k,v in selected.items() if k in ("TOPIC:CD01:PRACTICE","TOPIC:CD01:SELF_CHECK","TOPIC:CD01:KNOWLEDGE_FIRST_TRY")}
     pilot_ids={p["item_id"] for ps in pilot_places.values() for p in ps}
     pilot_items={}
     for i in sorted(pilot_ids):
@@ -456,7 +456,17 @@ def main():
             assert m and "**Rubric" in m.group(2),i
             pilot_items[i]={"item_id":i,"content_version":q["content_version"],"exercise_type":"WRITTEN",
                             "stem":m.group(1).strip(),"worked_solution":m.group(2).strip(),"auto_grade":False}
-    assert len(pilot_items)==24 and Counter(q["exercise_type"] for q in pilot_items.values())=={"INTERACTIVE":22,"WRITTEN":2}
+    assert len(pilot_items)==35 and Counter(q["exercise_type"] for q in pilot_items.values())=={"INTERACTIVE":33,"WRITTEN":2}
+    practice_by_id={p["item_id"]:p["order"] for p in pilot_places["TOPIC:CD01:PRACTICE"]}
+    first_tries=pilot_places["TOPIC:CD01:KNOWLEDGE_FIRST_TRY"]
+    assert len(first_tries)==11
+    for i,p in enumerate(first_tries,1):
+        assert p["outcome_id"]==f"TOP01-O{i:02d}" and p["order"]==i
+        cu=p["candidate_use"]
+        targets=cu["related_practice_item_ids"]
+        assert targets and [practice_by_id[t] for t in targets]==cu["practice_orders"],p["item_id"]
+        assert pilot_items[p["item_id"]]["exercise_type"]=="INTERACTIVE"
+    print("CD01_FIRST_TRY_D6_BINDINGS",json.dumps({"items":len(first_tries),"links":sum(len(p["candidate_use"]["related_practice_item_ids"]) for p in first_tries)},ensure_ascii=False))
     assert len(pilot_places["TOPIC:CD01:SELF_CHECK"])==11 and all(pilot_items[p["item_id"]]["exercise_type"]=="INTERACTIVE" for p in pilot_places["TOPIC:CD01:SELF_CHECK"])
     pilot={"schema":"slm-thpt-shared-exercise-projection-v1","status":"CD01_PREVIEW_ONLY","items":pilot_items,"placements":pilot_places}
     out.mkdir(parents=True,exist_ok=True)

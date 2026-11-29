@@ -78,7 +78,7 @@ try{for(const width of [390,820,1440]){
   assert.equal(post.questions.OLD.attempted,5);
   assert(Object.keys(post.questions).length>Object.keys(prior.questions).length,"THCS real answer must record evidence");
   // Actual CD01 Golden learner adapter on isolated preview, using generated data.
-  await page.addInitScript(p=>{if(/\/thpt-preview\/chuyen-de\/cd01\/(?:luyen-tap|tu-kiem-tra)\/?$/.test(location.pathname))window.SLM_CD01_ADAPTER_PREVIEW=p},pilot);
+  await page.addInitScript(p=>{if(/\/thpt-preview\/chuyen-de\/cd01\/(?:kien-thuc|luyen-tap|tu-kiem-tra)\/?$/.test(location.pathname))window.SLM_CD01_ADAPTER_PREVIEW=p},pilot);
   await go("/thpt-preview/chuyen-de/cd01/luyen-tap/");
   await page.locator('[data-topic01-practice-card="1"]').click();
   const card=page.locator('dialog[open] [data-thpt-canonical-item]');
@@ -129,6 +129,38 @@ try{for(const width of [390,820,1440]){
   await sr.getByRole("button",{name:"Làm lại",exact:true}).click();
   assert.equal(await sr.locator("[data-cd01-bank-review]").count(),0);
   assert.equal(await raw(),JSON.stringify(whole));
-  console.log("PASS "+engine+" "+width+"px: CD01 preview real learner Practice, Written rubric, whole-submit 11/11, no early reveal/writes, retry; SGK/THCS regression and protected route retained");
+  // Vận dụng: exact outcome binding, no score from hint or mere view.
+  await go("/thpt-preview/chuyen-de/cd01/kien-thuc/");
+  const first=page.locator('[data-cd01-first-try="TOP01-O01"]');
+  await first.waitFor({state:"visible"});
+  assert.equal(await page.locator("[data-cd01-first-try]").count(),11);
+  const firstRows=pilot.placements["TOPIC:CD01:KNOWLEDGE_FIRST_TRY"],fp=firstRows[0],fq=pilot.items[fp.item_id];
+  assert.equal(await first.getAttribute("data-thpt-canonical-item"),fq.item_id);
+  assert.equal(await first.getAttribute("data-cd01-bank-version"),fq.content_version);
+  const beforeFirst=await raw();
+  await first.getByRole("button",{name:"Gợi ý",exact:true}).click();
+  assert.equal(await raw(),beforeFirst);
+  assert.equal(await first.locator("[data-cd01-bank-review]").count(),0);
+  const wrongId=fq.options.find(o=>!fq.interaction.correct_option_ids.includes(o.id)).id;
+  await first.locator('input[value="'+wrongId+'"]').check();
+  await first.locator(".thpt-r4-formative-submit").click();
+  await first.locator("[data-cd01-bank-review]").waitFor({state:"visible"});
+  assert((await first.innerText()).includes("Chưa đúng."));
+  await first.getByRole("button",{name:"Làm lại",exact:true}).click();
+  for(const id of fq.interaction.correct_option_ids)await first.locator('input[value="'+id+'"]').check();
+  await first.locator(".thpt-r4-formative-submit").click();
+  await first.locator("[data-cd01-bank-review]").waitFor({state:"visible"});
+  assert((await first.innerText()).includes("Đúng!"));
+  const afterFirst=JSON.parse(await raw()),priorFirst=JSON.parse(beforeFirst);
+  assert.equal(afterFirst.questions[fq.item_id].attempted,(priorFirst.questions[fq.item_id]?.attempted||0)+2);
+  assert.equal(afterFirst.questions[fq.item_id].correct,(priorFirst.questions[fq.item_id]?.correct||0)+1);
+  assert.equal(afterFirst.questions[fq.item_id].correct_after_full_solution,(priorFirst.questions[fq.item_id]?.correct_after_full_solution||0)+1);
+  for(const skill of fq.skill_ids)assert.equal(afterFirst.tags[skill].attempted,(priorFirst.tags[skill]?.attempted||0)+2);
+  const dest=fp.candidate_use.related_practice_item_ids[0];
+  await first.locator('[data-cd01-d6-target="'+dest+'"]').click();
+  await page.locator('dialog[open] [data-thpt-canonical-item="'+dest+'"]').waitFor({state:"visible"});
+  assert.equal(await raw(),JSON.stringify(afterFirst));
+  await page.locator("dialog[open] [data-thpt-modal-close]").click();
+  console.log("PASS "+engine+" "+width+"px: CD01 preview Practice, Written, whole-submit 11/11, FirstTry 11 bindings, assisted retry/skill evidence, D6 canonical deep-link; protected regression retained");
  }finally{await context.close()}
 }}finally{await browser.close()}})().catch(e=>{console.error(e.stack||e);process.exitCode=1});
