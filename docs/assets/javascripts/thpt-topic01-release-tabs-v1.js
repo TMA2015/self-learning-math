@@ -199,11 +199,11 @@ const bankDisclosure=(label,kind,onOpen)=>{
  d.addEventListener("toggle",()=>{if(d.open){onOpen(d);const panel=d.querySelector(".thpt-r4-formative-reveal");if(panel)typeset(panel)}});
  return d;
 };
-const bankPracticeCard=(card,item,state,rerender,placement=null)=>{
+const bankPracticeCard=(card,item,state,rerender,placement=null,reviewExtras=[])=>{
  card.dataset.cd01BankVersion=item.content_version;card.append(bankRich(el("div"),item.stem));
  const actions=el("div","thpt-r4-formative-actions");
  if(item.exercise_type==="WRITTEN"){
-  actions.append(bankDisclosure("📖 Đáp án / Lời giải","solution",d=>{if(!d.querySelector("[data-cd01-bank-review]"))bankReview(d,item,undefined,placement,false)}),bankReviewLink(item,placement));card.append(actions);return;
+  actions.append(bankDisclosure("📖 Đáp án / Lời giải","solution",d=>{if(!d.querySelector("[data-cd01-bank-review]")){const review=bankReview(d,item,undefined,placement,false);for(const node of reviewExtras)review.append(node.cloneNode(true))}}),bankReviewLink(item,placement));card.append(actions);return;
  }
  const a=state[item.item_id]??=({selected:[],hints:0,viewed:false,result:null,id:bankSubmissionId(),done:false});
  const group=bankChoices(card,item,a.selected,v=>{a.selected=v},a.done);
@@ -435,7 +435,22 @@ function bankMountPractice({first,last,nodes}){
  // Keep the original source inert for history/rollback until R04; never read
  // its keys as a fallback for canonical scoring. Keep reviewed radar context.
  const radarContext=bankTopic==="CD18"?nodes.filter(n=>n.nodeType===1&&n.tagName==="P"&&["Vận dụng tổng hợp — radar và hành trình bay","Bối cảnh liên thông."].includes(n.querySelector(":scope > strong")?.textContent.trim())).map(cloneSource):[];
- if(bankTopic==="CD18"&&radarContext.length!==2)throw Error("TOPIC_RADAR_CONTEXT_HOLD");
+ const radarReview=[];
+ if(bankTopic==="CD18"){
+  if(radarContext.length!==2||!ps.some(p=>p.item_id==="THPT-TOP18-W07"))throw Error("TOPIC_RADAR_CONTEXT_HOLD");
+  // The historical LIVE projection adds a reviewed illustration and its reading
+  // guidance to the canonical Written solution. Retain that resource, not the
+  // duplicate answer. Bind by exact asset and surrounding reviewed labels.
+  const asset="FIG-TOP18-RADAR-TRAJECTORY-OXYZ-R00.svg";
+  const candidates=nodes.filter(n=>n.nodeType===1&&n.tagName==="DETAILS"&&[...n.querySelectorAll("img")].some(img=>img.getAttribute("src")?.endsWith("/"+asset)));
+  if(candidates.length!==1)throw Error("TOPIC_RADAR_FIGURE_SOURCE_HOLD");
+  const children=[...candidates[0].children],labels=["Đối chiếu bằng hình sau khi tự giải:","Đọc hình nền trắng:"];
+  const before=children.filter(n=>n.querySelector(":scope > strong")?.textContent.trim()===labels[0]);
+  const figure=children.filter(n=>[...n.querySelectorAll("img")].some(img=>img.getAttribute("src")?.endsWith("/"+asset)));
+  const after=children.filter(n=>n.querySelector(":scope > strong")?.textContent.trim()===labels[1]);
+  if(before.length!==1||figure.length!==1||after.length!==1||children.indexOf(before[0])>=children.indexOf(figure[0])||children.indexOf(figure[0])>=children.indexOf(after[0]))throw Error("TOPIC_RADAR_FIGURE_BINDING_HOLD");
+  radarReview.push(...[before[0],figure[0],after[0]].map(cloneSource));
+ }
  const hub=el("section","topic01-golden-hub topic-w1-practice-hub"),grid=el("div","thpt-r4-practice-sections topic01-golden-grid"),shelf=el("div","topic-w1-source-shelf");
  hub.dataset.topicW1Practice="1";hub.dataset.slmTopicBank="practice";hub.append(el("h1","","Luyện tập"),grid);
  shelf.hidden=true;shelf.setAttribute("aria-hidden","true");last.before(hub,shelf);parkSource(shelf,nodes);
@@ -465,7 +480,7 @@ function bankMountPractice({first,last,nodes}){
   const card=el("article","md-typeset thpt-r4-reviewed-formative-card topic-w1-question-body");card.dataset.topicW1CurrentItem=String(q.placement.order);card.dataset.thptCanonicalItem=q.record.item_id;card.append(el("h3","","Bài "+q.placement.order+"."));
   const label=el("p","topic-w1-stem-label");label.append(el("strong","","Đề bài"));card.append(label);
   if(q.record.item_id==="THPT-TOP18-W07")radarContext.forEach(n=>card.append(n.cloneNode(true)));
-  bankPracticeCard(card,q.record,state,render,q.placement);body.append(card);
+  bankPracticeCard(card,q.record,state,render,q.placement,q.record.item_id==="THPT-TOP18-W07"?radarReview:[]);body.append(card);
   const footer=el("div","thpt-r4-modal-buttons");footer.append(prev,next);body.append(footer);pager?.sync();typeset(card);
  };
  pager=golden.bindPager({prev,next,getIndex:()=>cursor,getCount:()=>groups[group].items.length,go:i=>{cursor=i;render()}});

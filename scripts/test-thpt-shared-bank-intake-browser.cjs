@@ -251,11 +251,12 @@ try{for(const width of [390,820,1440]){
     const firstReview=activeFirst.locator("[data-cd01-bank-review]");await firstReview.waitFor({state:"visible"});await verifyMath(firstReview,topic+" FirstTry review");
     const links=await firstReview.locator("[data-cd01-d6-target]").evaluateAll(nodes=>nodes.map(n=>({id:n.dataset.cd01D6Target,href:n.getAttribute("href")})));
     assert.deepEqual(links,firstPlacement.candidate_use.related_practice_item_ids.map(id=>({id,href:"../luyen-tap/?item="+encodeURIComponent(id)})));
-    await firstReview.locator("[data-cd01-d6-target]").first().click();
+    await Promise.all([page.waitForURL(base+route+"luyen-tap/?item="+encodeURIComponent(links[0].id),{waitUntil:"domcontentloaded"}),firstReview.locator("[data-cd01-d6-target]").first().click()]);
     await page.locator('dialog[open] [data-thpt-canonical-item="'+links[0].id+'"]').waitFor({state:"visible"});
     assert.equal(await raw(),afterFirst,"D6 navigation must not write");
     const p=rows("PRACTICE").find(x=>expected.items[x.item_id].exercise_type==="INTERACTIVE"),q=expected.items[p.item_id];
-    await go(route+"luyen-tap/?item="+encodeURIComponent(p.item_id));await verify();
+    if(page.url()!==base+route+"luyen-tap/?item="+encodeURIComponent(p.item_id))await go(route+"luyen-tap/?item="+encodeURIComponent(p.item_id));
+    await verify();
     const card=page.locator('dialog[open] [data-thpt-canonical-item="'+q.item_id+'"]');
     await card.waitFor({state:"visible"});
     assert.equal(await card.getAttribute("data-cd01-bank-version"),q.content_version);
@@ -278,6 +279,18 @@ try{for(const width of [390,820,1440]){
      const w=page.locator('dialog[open] [data-thpt-canonical-item="'+written.item_id+'"]');
      await w.waitFor({state:"visible"});assert.equal(await w.locator("input,.thpt-r4-formative-submit").count(),0);
      const before=await raw();await w.locator("summary").click();await w.locator("[data-cd01-bank-review]").waitFor({state:"visible"});assert(/rubric/i.test(await w.innerText()));assert.equal(await raw(),before);
+    }
+    if(topic==="CD18"){
+     const radarId="THPT-TOP18-W07";
+     await go(route+"luyen-tap/?item="+radarId);const radar=page.locator('dialog[open] [data-thpt-canonical-item="'+radarId+'"]');
+     await radar.waitFor({state:"visible"});const before=await raw(),image='img[src$="/FIG-TOP18-RADAR-TRAJECTORY-OXYZ-R00.svg"]';
+     assert.equal(await radar.locator(image).count(),0,"Radar figure reveals solution; never show before requested");
+     await radar.locator('details[data-cd01-disclosure="solution"] summary').click();
+     const fig=radar.locator("[data-cd01-bank-review] "+image);await fig.waitFor({state:"visible"});
+     await fig.evaluate(n=>n.decode());assert(await fig.evaluate(n=>n.complete&&n.naturalWidth>0));
+     assert((await radar.locator("[data-cd01-bank-review]").innerText()).includes("Đọc hình nền trắng:"));
+     await verifyMath(radar.locator("[data-cd01-bank-review]"),"CD18 radar review");
+     assert.equal(await raw(),before,"Written figure and rubric viewing must not write");
     }
     await go(route+"tu-kiem-tra/");await verify();
     const sc=page.locator('[data-cd01-bank-active="selfcheck"]');
