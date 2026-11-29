@@ -1089,6 +1089,9 @@ function proveBankReleaseRecovery(){
 // Owner P2 CĐ01: same exact affected scope on PR and main push.
 const BANK_UI_DELTA_FILES=new Set(["docs/assets/javascripts/thpt-topic01-release-tabs-v1.js","docs/assets/stylesheets/thpt-topic01-release-v1.css","scripts/test-thpt-shared-bank-intake-browser.cjs","scripts/test-thpt-release-impact.cjs",".github/workflows/deploy.yml"]);
 function isBankUiDelta(files){return files.length===BANK_UI_DELTA_FILES.size&&new Set(files).size===files.length&&files.every(p=>BANK_UI_DELTA_FILES.has(p));}
+// #1091 Written presentation only: exact shared adapter + its browser QA and scope classifier.
+const BANK_WRITTEN_UI_FILES=new Set(["docs/assets/javascripts/thpt-topic01-release-tabs-v1.js","scripts/test-thpt-shared-bank-intake-browser.cjs","scripts/test-thpt-release-impact.cjs"]);
+function isBankWrittenUi(files){return files.length===BANK_WRITTEN_UI_FILES.size&&new Set(files).size===files.length&&files.every(p=>BANK_WRITTEN_UI_FILES.has(p));}
 // R01 one batch: the scoped lane covers only this exact product and QA diff.
 const TOPIC_BANK_BATCH_FILES=new Set([".github/workflows/deploy.yml",".github/workflows/thpt-r4-preview-quality.yml",".github/workflows/thpt-shared-bank-topic-intake.yml",".github/workflows/thpt-topic-w1-golden-release-qa.yml",".github/workflows/thpt-topic-w2-golden-release-qa.yml",".github/workflows/thpt-topic-w3-golden-release-qa.yml",".github/workflows/thpt-topic-w4-golden-release-qa.yml",".github/workflows/thpt-topic-w5-golden-release-qa.yml","docs/assets/javascripts/thpt-topic-w1-golden-v1.js","docs/assets/javascripts/thpt-topic-w2-golden-v1.js","docs/assets/javascripts/thpt-topic-w3-golden-v1.js","docs/assets/javascripts/thpt-topic-w4-golden-v1.js","docs/assets/javascripts/thpt-topic-w5-golden-v1.js","docs/assets/javascripts/thpt-topic01-release-tabs-v1.js","hooks/topic_markdown_fixes.py","prototypes/thpt/shared-items/exercise-bank/placements/cd21.json","prototypes/thpt/shared-items/exercise-bank/placements/cd22.json","scripts/assemble-thpt-site.cjs","scripts/build-thpt-shared-exercise-projection.py","scripts/test-thpt-release-impact.cjs","scripts/test-thpt-shared-bank-intake-browser.cjs"]);
 function isTopicBankBatch(files){return files.length===TOPIC_BANK_BATCH_FILES.size&&new Set(files).size===files.length&&files.every(p=>TOPIC_BANK_BATCH_FILES.has(p));}
@@ -1100,7 +1103,7 @@ function classify(paths,{manual=false,base="",prIntake=false}={}){
   return {impact:"FULL",full_suite:"true",changed_lessons:"",reason:"UNSAFE_PATH"};
  if(isBankCacheDelta(files,base))return {impact:"SCOPED_SHARED_BANK_RELEASE",full_suite:"false",changed_lessons:"",reason:"OWNER_1091_BANK_DEPLOY_RECOVERY"};
  if(isTopicBankBatch(files))return {impact:"SCOPED_SHARED_BANK_RELEASE",full_suite:"false",changed_lessons:"",reason:"OWNER_1091_PRE_CUTOVER_QA"};
- if(isBankUiDelta(files))return {impact:"SCOPED_SHARED_BANK_RELEASE",full_suite:"false",changed_lessons:"",reason:"OWNER_1091_PRE_CUTOVER_QA"};
+ if(isBankUiDelta(files)||isBankWrittenUi(files))return {impact:"SCOPED_SHARED_BANK_RELEASE",full_suite:"false",changed_lessons:"",reason:"OWNER_1091_PRE_CUTOVER_QA"};
  if(isExactBankReleaseRecovery(files,base))return {impact:"SCOPED_SHARED_BANK_RELEASE",full_suite:"false",changed_lessons:"",reason:"OWNER_1091_BANK_DEPLOY_RECOVERY"};
  if(prIntake && files.length===BANK_INTAKE_PR_PATHS.size && new Set(files).size===files.length && files.every(p=>BANK_INTAKE_PR_PATHS.has(p)))
   return {impact:"SCOPED_SHARED_BANK_INTAKE_PR",full_suite:"false",changed_lessons:"",reason:"OWNER_1091_PRE_CUTOVER_QA"};
@@ -1849,6 +1852,12 @@ function selfTest(){
  assert.deepEqual(classify(bankUi),classify(bankUi,{prIntake:true}));
  assert.equal(classify(bankUi,{manual:true}).impact,"FULL");
  for(const p of ["mkdocs.yml","docs/assets/javascripts/firebase-gemini-v1.js","docs/assets/data/assessment/private.json"])assert.notEqual(classify([...bankUi,p]).impact,"SCOPED_SHARED_BANK_RELEASE");
+ const writtenUi=[...BANK_WRITTEN_UI_FILES];
+ assert.equal(classify(writtenUi).impact,"SCOPED_SHARED_BANK_RELEASE");
+ assert.deepEqual(classify(writtenUi),classify(writtenUi,{prIntake:true}));
+ assert.equal(classify(writtenUi,{manual:true}).impact,"FULL");
+ assert.notEqual(classify(writtenUi.slice(1)).impact,"SCOPED_SHARED_BANK_RELEASE");
+ for(const p of ["mkdocs.yml","docs/assets/javascripts/firebase-gemini-v1.js","docs/assets/data/assessment/private.json","docs/thpt-preview/sgk/chuong-ii/bai-3.md"])assert.notEqual(classify([...writtenUi,p]).impact,"SCOPED_SHARED_BANK_RELEASE");
  const recoveryBank=[...BANK_RELEASE_RECOVERY_FILES];
  assert.equal(classify(recoveryBank,{base:BANK_RELEASE_RECOVERY_BASE}).impact,"SCOPED_SHARED_BANK_RELEASE");
  assert.notEqual(classify(recoveryBank,{base:"0".repeat(40)}).impact,"SCOPED_SHARED_BANK_RELEASE");

@@ -11,6 +11,45 @@ assert(["chromium","webkit"].includes(engine));
 const payload=JSON.parse(fs.readFileSync(process.env.BANK_PROJECTION,"utf8"));
 assert.equal(payload.status,"INTAKE_ONLY_NOT_PUBLIC");
 const pilot=JSON.parse(fs.readFileSync(require("node:path").join(require("node:path").dirname(process.env.BANK_PROJECTION),"cd01-adapter-candidate.json"),"utf8"));
+// Reuse the actual adapter's pure parsing functions; verify the entire generated
+// Written projection independently for source and TeX preservation, then sample
+// every structural presentation family in the actual browser.
+const runtimeSource=fs.readFileSync("docs/assets/javascripts/thpt-topic01-release-tabs-v1.js","utf8");
+const helperStart=runtimeSource.indexOf("const writtenMathPattern"),helperEnd=runtimeSource.indexOf("const bankWrittenSection");
+assert(helperStart>=0&&helperEnd>helperStart);
+const {writtenSections,writtenLayout,writtenMathPattern}=new Function(runtimeSource.slice(helperStart,helperEnd)+"return {writtenSections,writtenLayout,writtenMathPattern};")();
+const writtenMath=s=>[...s.matchAll(writtenMathPattern())].map(m=>m[0]);
+const noSpace=s=>s.replace(/\s/g,"");
+const expectedHint=s=>/^[ \t]*(?:[-*][ \t]+)?\*\*(?:Gợi ý|Hint)/im.test(s);
+const actualParts=q=>writtenSections(q.worked_solution).filter(p=>p.label||p.body.trim());
+const ownerWrittenIds=new Set(["THPT-TOP02-W01","THPT-G10-CHII-W03","THPT-G10-CHII-W04-ANCHOR","HPT-G10-CHVI-WRI-18-01"]);
+const writtenFormat=q=>[actualParts(q).map(p=>p.kind).join(","),/^[ \t]*[-*] \*\*/m.test(q.worked_solution),/<details\b/i.test(q.worked_solution),/\n\n/.test(q.worked_solution),writtenLayout(q.stem)!==q.stem].join("|");
+if(process.env.TOPIC_RELEASE_BATCH==="1"){
+ let count=0,hintCount=0;const ids=new Set(),formats=new Set();
+ for(let n=1;n<=22;n++){
+  const cd="cd"+String(n).padStart(2,"0");
+  const data=JSON.parse(fs.readFileSync(require("node:path").join(require("node:path").dirname(process.env.BANK_PROJECTION),cd+"-adapter-candidate.json"),"utf8"));
+  for(const q of Object.values(data.items).filter(q=>q.exercise_type==="WRITTEN")){
+   count++;ids.add(q.item_id);formats.add(writtenFormat(q));assert.equal(q.auto_grade,false,q.item_id);
+   const parts=writtenSections(q.worked_solution);
+   assert.equal(parts.map(p=>p.raw).join(""),q.worked_solution,q.item_id+" complete source");
+   assert.deepEqual(parts.flatMap(p=>writtenMath(p.label+p.body)),writtenMath(q.worked_solution),q.item_id+" section TeX");
+   const hasHint=parts.some(p=>p.kind==="hint");assert.equal(hasHint,expectedHint(q.worked_solution),q.item_id+" hint");hintCount+=Number(hasHint);
+   assert(parts.some(p=>["rubric","combined"].includes(p.kind)),q.item_id+" rubric");
+   for(const p of parts){
+    const original=p.label?p.raw.replace(/^[ \t]*(?:[-*][ \t]+)?\*\*[^*\n]+\*\*[ \t]*(?::[ \t]*)?/,""):p.raw;
+    assert.equal(p.body,original,q.item_id+" section body retained");
+   }
+   for(const raw of [q.stem,...parts.map(p=>p.body)]){
+    const layout=writtenLayout(raw);
+    assert.equal(noSpace(layout),noSpace(raw),q.item_id+" text");
+    assert.deepEqual(writtenMath(layout),writtenMath(raw),q.item_id+" layout TeX");
+   }
+  }
+ }
+ for(const id of ownerWrittenIds)assert(ids.has(id),id);
+ console.log("PASS Written source/layout preservation: "+count+" records, "+hintCount+" with hint, "+formats.size+" structural formats");
+}
 const base="http://127.0.0.1:8765";
 const key="toan-thcs-practice-v1";
 const pick=(collection,n)=>payload.placements[collection].map(p=>payload.items[p.item_id]).filter(q=>q.exercise_type==="INTERACTIVE").slice(0,n);
@@ -212,7 +251,8 @@ try{for(const width of [390,820,1440]){
   // All three routes of all remaining Topics in both engines at 820px; common
   // controls are also exercised at mobile and desktop on representative Topics.
   if(process.env.TOPIC_RELEASE_BATCH==="1"){
-   const ns=width===820?Array.from({length:21},(_,i)=>i+2):[2,9,17,22];
+   const ns=width===820?Array.from({length:21},(_,i)=>i+2):[2,3,9,17,22];
+   const seenWrittenFormats=new Set();
    const verifyMath=async(root,description)=>{
     const count=await root.locator(".ai-math-inline,.ai-math-display").count();
     if(count){
@@ -226,6 +266,129 @@ try{for(const width of [390,820,1440]){
     }
     assert.equal(await root.locator("mjx-merror,mjx-container mjx-container").count(),0,description);
    };
+   // Owner 29/11: CĐ01 needs complete per-placement learner UI coverage,
+   // not just the formerly accepted first-card sample. At 820px in both engines;
+   // retain the existing 390/1440px representative responsive checks.
+   if(width===820){
+    const route="/thpt-preview/chuyen-de/cd01/",rows=mode=>pilot.placements["TOPIC:CD01:"+mode];
+    const visited={KNOWLEDGE_FIRST_TRY:0,PRACTICE:0,SELF_CHECK:0};
+    const multipartStems=new Set(["THPT-G10-B01-C01","THPT-G10-B01-P03","THPT-G10-B01-P05","THPT-G10-B02-C01","THPT-G10-B02-P02","THPT-G10-B02-P06","THPT-G10-CHI-TRY06","THPT-TOP01-ADD01"]),multipartSolutions=new Set(["THPT-G10-B02-P06","THPT-G10-CHI-TRY06","THPT-TOP01-ADD01"]);
+    for(const q of Object.values(pilot.items).filter(q=>q.exercise_type==="INTERACTIVE")){
+     for(const [field,ids] of [["stem",multipartStems],["worked_solution",multipartSolutions]]){
+      const layout=writtenLayout(q[field],false,true);assert.equal(layout!==q[field],ids.has(q.item_id),q.item_id+" "+field);
+      assert.equal(noSpace(layout),noSpace(q[field]));assert.deepEqual(writtenMath(layout),writtenMath(q[field]));
+     }
+    }
+    const verifySubparts=async(root,source,id)=>{
+     for(const marker of [...source.matchAll(/\(([a-d])\)/g)].map(m=>m[0])){
+      assert((await root.locator("p").allTextContents()).some(t=>t.trim().startsWith(marker)),id+" separate "+marker);
+     }
+    };
+    const verifyCard=async(card,q)=>{
+     await card.waitFor({state:"visible"});
+     assert.equal(await card.getAttribute("data-cd01-bank-version"),q.content_version,q.item_id);
+     await verifyMath(card,q.item_id+" stem/options");
+     assert.equal(await card.locator("[data-cd01-bank-review]").count(),0,q.item_id+" no premature solution");
+     assert.equal(await card.locator("details[open]").count(),0,q.item_id);
+    };
+    const verifyOptions=async(card,q)=>{
+     assert.deepEqual(await card.locator("input").evaluateAll(ns=>ns.map(n=>n.value)),q.options.map(o=>o.id),q.item_id+" options");
+     assert.equal(await card.locator("input:checked").count(),0,q.item_id+" initial selection");
+    };
+    const interactive=async(card,q)=>{
+     await verifyCard(card,q);await verifyOptions(card,q);
+     if(multipartStems.has(q.item_id))await verifySubparts(card.locator("[data-cd01-exercise-stem]"),q.stem,q.item_id);
+     const hint=card.locator('details[data-cd01-disclosure="hint"]'),sol=card.locator('details[data-cd01-disclosure="solution"]');
+     assert.equal(await hint.count(),Number(!!q.hints?.length),q.item_id+" hint presence");
+     const before=await raw();
+     if(q.hints?.length){
+      await hint.locator("summary").click();
+      const panel=hint.locator(".thpt-r4-formative-reveal");await panel.waitFor({state:"visible"});
+      assert((await panel.innerText()).trim(),q.item_id+" hint text");await verifyMath(panel,q.item_id+" hint");
+      assert.equal(await card.locator("[data-cd01-bank-review]").count(),0);
+      await hint.locator("summary").click();await panel.waitFor({state:"hidden"});
+     }
+     assert.equal(await raw(),before,q.item_id+" hint/view no writes");
+     for(const id of q.interaction.correct_option_ids)await card.locator('input[value="'+id+'"]').check();
+     await card.locator(".thpt-r4-formative-submit").click();
+     assert.equal(await card.locator(".cd01-submit-row [role=status]").innerText(),"Đúng!",q.item_id);
+     assert.equal(await card.locator("[data-cd01-bank-review]").count(),0,q.item_id+" no auto reveal");
+     assert.equal(await card.locator("details[open]").count(),0,q.item_id);
+     const after=await raw();
+     assert.equal(JSON.parse(after).questions[q.item_id].attempted,(JSON.parse(before).questions[q.item_id]?.attempted||0)+1,q.item_id);
+     assert.equal(JSON.parse(after).questions[q.item_id].correct,(JSON.parse(before).questions[q.item_id]?.correct||0)+1,q.item_id);
+     await sol.locator("summary").click();
+     const review=sol.locator("[data-cd01-bank-review]");await review.waitFor({state:"visible"});
+     const reviewText=await review.innerText();
+     assert(reviewText.includes("Đáp án:")&&reviewText.includes("Lời giải:"),q.item_id);
+     await verifyMath(review,q.item_id+" review");
+     if(multipartSolutions.has(q.item_id))await verifySubparts(review.locator("[data-cd01-exercise-solution]"),q.worked_solution,q.item_id);
+     await sol.locator("summary").click();await review.waitFor({state:"hidden"});
+     assert.equal(await raw(),after,q.item_id+" review no writes");
+     return after;
+    };
+    for(const p of rows("KNOWLEDGE_FIRST_TRY")){
+     const q=pilot.items[p.item_id];
+     await go(route+"kien-thuc/?outcome="+encodeURIComponent(p.outcome_id));
+     const card=page.locator('[data-cd01-first-try="'+p.outcome_id+'"][data-thpt-canonical-item="'+q.item_id+'"]');
+     await interactive(card,q);
+     assert.deepEqual(await card.locator("[data-cd01-d6-target]").evaluateAll(ns=>ns.map(n=>n.dataset.cd01D6Target)),p.candidate_use.related_practice_item_ids,q.item_id+" D6");
+     visited.KNOWLEDGE_FIRST_TRY++;
+    }
+    for(const p of rows("PRACTICE")){
+     const q=pilot.items[p.item_id];
+     await go(route+"luyen-tap/?item="+encodeURIComponent(q.item_id));
+     const card=page.locator('dialog[open] [data-thpt-canonical-item="'+q.item_id+'"]');
+     if(q.exercise_type==="INTERACTIVE")await interactive(card,q);
+     else{
+      await verifyCard(card,q);
+      assert.equal(await card.locator("input,.thpt-r4-formative-submit").count(),0,q.item_id);
+      const stem=card.locator("[data-cd01-written-stem]"),sol=card.locator('details[data-cd01-disclosure="solution"]');
+      const markers=[...q.stem.matchAll(/\(([a-d])\)/g)].map(m=>m[0]);
+      for(const marker of markers)assert((await stem.locator("p").allTextContents()).some(t=>t.trim().startsWith(marker)),q.item_id+" separate "+marker);
+      assert.equal(await card.locator('details[data-cd01-disclosure="hint"]').count(),Number(expectedHint(q.worked_solution)),q.item_id);
+      const before=await raw();
+      await sol.locator("summary").click();const review=sol.locator("[data-cd01-bank-review]");await review.waitFor({state:"visible"});
+      assert.deepEqual(await review.locator("[data-cd01-written-section]").evaluateAll(ns=>ns.map(n=>n.dataset.cd01WrittenSection)),actualParts(q).filter(p=>p.kind!=="hint").map(p=>p.kind),q.item_id);
+      assert(/rubric/i.test(await review.innerText()),q.item_id+" rubric");
+      await verifyMath(review,q.item_id+" written review");
+      await sol.locator("summary").click();await review.waitFor({state:"hidden"});
+      assert.equal(await raw(),before,q.item_id+" Written no writes");
+     }
+     visited.PRACTICE++;
+    }
+    await go(route+"tu-kiem-tra/");
+    const sc=page.locator('[data-cd01-bank-active="selfcheck"]');await sc.waitFor({state:"visible"});
+    const endRows=rows("SELF_CHECK"),before=await raw();
+    assert.equal(await sc.locator(".g10sc-jump-button").count(),endRows.length);
+    for(let i=0;i<endRows.length;i++){
+     const q=pilot.items[endRows[i].item_id];
+     await sc.locator(".g10sc-jump-button").nth(i).click();
+     const card=sc.locator('[data-thpt-canonical-item="'+q.item_id+'"]');
+     await verifyCard(card,q);await verifyOptions(card,q);
+     if(multipartStems.has(q.item_id))await verifySubparts(card.locator(".g10sc-rich"),q.stem,q.item_id);
+     assert.equal(await card.locator("details").count(),0,q.item_id+" no pre-submit hints");
+     for(const id of q.interaction.correct_option_ids)await card.locator('input[value="'+id+'"]').check();
+     assert.equal(await raw(),before,q.item_id+" no pre-submit writes");
+    }
+    await sc.getByRole("button",{name:"Nộp bài",exact:true}).click();
+    assert((await sc.innerText()).includes(endRows.length+"/"+endRows.length+" câu đúng"));
+    const after=await raw();
+    assert.equal(Object.keys(JSON.parse(after).thpt_submission_receipts).length,Object.keys(JSON.parse(before).thpt_submission_receipts).length+1);
+    for(let i=0;i<endRows.length;i++){
+     const q=pilot.items[endRows[i].item_id];
+     await sc.locator(".g10sc-jump-button").nth(i).click();
+     const card=sc.locator('[data-thpt-canonical-item="'+q.item_id+'"]'),review=card.locator("[data-cd01-bank-review]");
+     await review.waitFor({state:"visible"});
+     const t=await review.innerText();assert(t.includes("Đúng!")&&t.includes("Đáp án:")&&t.includes("Lời giải:"),q.item_id);
+     await verifyMath(card,q.item_id+" END review");
+     if(multipartSolutions.has(q.item_id))await verifySubparts(review.locator("[data-cd01-exercise-solution]"),q.worked_solution,q.item_id);
+     assert.equal(await raw(),after,q.item_id+" END review read only");
+     visited.SELF_CHECK++;
+    }
+    assert.deepEqual(visited,{KNOWLEDGE_FIRST_TRY:11,PRACTICE:24,SELF_CHECK:11});
+    console.log("PASS "+engine+" 820px CD01 ALL 46 placements: "+JSON.stringify(visited));
+   }
    for(const n of ns){
     const t=String(n).padStart(2,"0"),topic="CD"+t,route="/thpt-preview/chuyen-de/cd"+t+"/";
     const expected=JSON.parse(fs.readFileSync(require("node:path").join(require("node:path").dirname(process.env.BANK_PROJECTION),"cd"+t+"-adapter-candidate.json"),"utf8"));
@@ -273,12 +436,45 @@ try{for(const width of [390,820,1440]){
     await card.locator("[data-cd01-bank-review]").waitFor({state:"visible"});
     await verifyMath(card.locator("[data-cd01-bank-review]"),topic+" Practice review");
     assert.equal(await raw(),JSON.stringify(after));
-    const written=rows("PRACTICE").find(x=>expected.items[x.item_id].exercise_type==="WRITTEN");
-    if(written){
+    const writtenRows=rows("PRACTICE").filter(x=>expected.items[x.item_id].exercise_type==="WRITTEN");
+    const samples=writtenRows.filter((x,i)=>{
+     const q=expected.items[x.item_id],format=writtenFormat(q);
+     const fresh=width===820&&!seenWrittenFormats.has(format);if(fresh)seenWrittenFormats.add(format);
+     return i===0||ownerWrittenIds.has(x.item_id)||fresh;
+    });
+    for(const written of samples){
+     const q=expected.items[written.item_id],parts=actualParts(q),hasHint=expectedHint(q.worked_solution);
      await go(route+"luyen-tap/?item="+encodeURIComponent(written.item_id));
      const w=page.locator('dialog[open] [data-thpt-canonical-item="'+written.item_id+'"]');
      await w.waitFor({state:"visible"});assert.equal(await w.locator("input,.thpt-r4-formative-submit").count(),0);
-     const before=await raw();await w.locator("summary").click();await w.locator("[data-cd01-bank-review]").waitFor({state:"visible"});assert(/rubric/i.test(await w.innerText()));assert.equal(await raw(),before);
+     const before=await raw(),hint=w.locator('details[data-cd01-disclosure="hint"]'),solution=w.locator('details[data-cd01-disclosure="solution"]'),stem=w.locator("[data-cd01-written-stem]");
+     assert.equal(await hint.count(),Number(hasHint),q.item_id+" hint button");
+     assert.equal(await solution.count(),1);
+     assert.equal(await w.locator("[data-cd01-written-section]").count(),0,"No hint or solution before opening");
+     await verifyMath(stem,q.item_id+" Written stem");
+     if(ownerWrittenIds.has(q.item_id)&&/\(a\)/.test(q.stem)&&/\(c\)/.test(q.stem)){
+      for(const marker of ["(a)","(b)","(c)"])assert((await stem.locator("p").allTextContents()).some(t=>t.trim().startsWith(marker)),q.item_id+" separate "+marker);
+     }
+     if(hasHint){
+      await hint.locator("summary").click();
+      await hint.locator('[data-cd01-written-section="hint"]').first().waitFor({state:"visible"});
+      assert.equal(await hint.locator('[data-cd01-written-section]').count(),parts.filter(p=>p.kind==="hint").length);
+      assert.equal(await w.locator("[data-cd01-bank-review]").count(),0,"Hint never opens solution");
+      await verifyMath(hint,q.item_id+" hint");
+      await hint.locator("summary").click();
+      assert.equal(await raw(),before,"Hint must not write");
+     }
+     await solution.locator("summary").click();
+     const review=w.locator("[data-cd01-bank-review]");await review.waitFor({state:"visible"});
+     assert.deepEqual(await review.locator("[data-cd01-written-section]").evaluateAll(ns=>ns.map(n=>n.dataset.cd01WrittenSection)),parts.filter(p=>p.kind!=="hint").map(p=>p.kind),q.item_id+" sections");
+     assert.equal(await review.locator('[data-cd01-written-section="hint"]').count(),0);
+     assert(/rubric/i.test(await review.innerText()),q.item_id);
+     assert(!/<\/?(?:details|summary)\b/i.test(await review.innerText()),q.item_id+" no literal markup");
+     await verifyMath(review,q.item_id+" Written review");
+     assert.equal(await raw(),before,"Written must not write");
+     await solution.locator("summary").click();
+     assert(!(await solution.getAttribute("open")!==null),q.item_id+" can close solution");
+     console.log("PASS Written "+engine+" "+width+" "+topic+" "+q.item_id+" "+writtenFormat(q));
     }
     if(topic==="CD18"){
      const radarId="THPT-TOP18-W07";
