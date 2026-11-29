@@ -373,9 +373,9 @@ _PUBLIC_ITEM_FIELDS = ("item_id", "content_version", "exercise_type", "stem",
                        "options", "interaction", "skill_ids", "answer_key",
                        "worked_solution", "hints", "remediation", "check_again")
 _WRITTEN_STEM = re.compile(
-    r"(?im)^\s*\*\*(?:Đề(?: bài)?|STEM|Câu hỏi tự luận)\s*:\*\*\s*")
+    r"(?im)^[ \t]*(?:[-*]\s+)?\*\*(?:Đề(?: bài| duy nhất| mới)?|STEM|Câu hỏi tự luận)\s*:\*\*[ \t]*")
 _WRITTEN_REVIEW = re.compile(
-    r"(?im)^\s*\*\*(?:Gợi ý[^*\n]*|Đáp án[^*\n]*|Lời giải[^*\n]*|Bài giải[^*\n]*|"
+    r"(?im)^[ \t]*(?:[-*]\s+)?\*\*(?:Gợi ý[^*\n]*|Hint[^*\n]*|Đáp án[^*\n]*|Lời giải[^*\n]*|Bài giải[^*\n]*|"
     r"Solution[^*\n]*|Đối chiếu[^*\n]*|Author-key[^*\n]*|Rubric[^*\n]*)\s*:\*\*")
 _WRITTEN_LABEL = re.compile(r"(?im)^\s*\*\*(?:Bài(?:\s+luyện)?|Tự luận)\s+\d+\.\*\*\s*")
 _WRITTEN_DETAILS = re.compile(
@@ -395,9 +395,37 @@ def _written_public_fields(raw, item_id):
     lines = raw.splitlines()
     block = "\n".join(lines[binding["line_start"] - 1:binding["line_end"]])
     if binding["format"] == "written_html_section":
-        # HTML sections have different rich rendering semantics; never strip
-        # tags/figures or pretend that the prose is equivalent.
-        raise ValueError(f"{item_id}: Written HTML requires exact render binding")
+        # The reviewed historical library uses an explicit section, introductory
+        # metadata/link, actual problem paragraphs and one solution disclosure.
+        # Convert only the supported markup, preserving text/TeX/rubric exactly.
+        # Unsupported rich content must fail rather than silently lose a figure.
+        import html
+        m = re.fullmatch(r"\s*<section\b[^>]*>([\s\S]*?)</section\s*>\s*", block)
+        if not m:
+            raise ValueError(f"{item_id}: Written HTML section boundary")
+        content = m.group(1)
+        ds = list(re.finditer(r"<details\b[^>]*>\s*<summary\b[^>]*>([^<]*)</summary>([\s\S]*?)</details\s*>", content, re.I))
+        if len(ds) != 1 or content[ds[0].end():].strip():
+            raise ValueError(f"{item_id}: Written HTML disclosure boundary")
+        d = ds[0]
+        head = content[:d.start()]
+        head = re.sub(r'<p class="thpt-r4-eyebrow">[^<]*</p>\s*', '', head, count=1)
+        head = re.sub(r'<h2>[^<]*</h2>\s*', '', head, count=1)
+        head = re.sub(r'<p>\s*<a class="thpt-r4-remediation-link" href="[^"]+">[^<]*</a>\s*</p>\s*', '', head, count=1)
+        def paragraphs(value):
+            value = re.sub(r'</?span(?:\s+class="arithmatex")?>', '', value)
+            value = re.sub(r'</?(?:strong|b)>', '**', value)
+            value = re.sub(r'</?(?:em|i)>', '*', value)
+            value = re.sub(r'<p>', '', value)
+            value = re.sub(r'</p>', '\n\n', value)
+            value = re.sub(r'<br\s*/?>', '\n', value)
+            if re.search(r'</?[A-Za-z][^>]*>', value):
+                raise ValueError(f"{item_id}: unsupported Written HTML markup")
+            return html.unescape(value).strip()
+        stem, review = paragraphs(head), "**" + html.unescape(d.group(1)).strip() + "**\n\n" + paragraphs(d.group(2))
+        if not stem or not review or not re.search(r"rubric", review, re.I):
+            raise ValueError(f"{item_id}: Written HTML fields missing")
+        return stem, review
     details = list(_WRITTEN_DETAILS.finditer(block))
     if binding["format"] == "topic_written_marker":
         if len(details) != 1:
@@ -415,6 +443,12 @@ def _written_public_fields(raw, item_id):
             if not stem or re.search(r"<!--|</?details\b|(?m:^#{1,6}\s)", stem):
                 raise ValueError(f"{item_id}: preceding Written stem ambiguous")
         review = d.group(1).strip()
+        if not re.search(r"rubric", review, re.I):
+            # Some canonical disclosures label the rubric in their summary only;
+            # point-by-point scoring is already embedded in the original solution.
+            summary = re.search(r"<summary\b[^>]*>([^<]*)</summary>", d.group(), re.I)
+            if summary and re.search(r"rubric", summary.group(1), re.I):
+                review = "**" + summary.group(1).strip() + "**\n\n" + review
     else:
         matches = list(_WRITTEN_STEM.finditer(block))
         if len(matches) != 1:
@@ -426,7 +460,7 @@ def _written_public_fields(raw, item_id):
         stem = block[start:review_marker.start()].strip()
         review = block[review_marker.start():].strip()
         # Internal assessment metadata is not a second answer/rubric.
-        review = re.split(r"(?im)^\s*\*\*Đánh giá:\*\*", review, maxsplit=1)[0].strip()
+        review = re.split(r"(?im)^[ \t]*(?:[-*]\s+)?\*\*(?:Đánh giá|Lưu ý đánh giá):\*\*", review, maxsplit=1)[0].strip()
     if not stem or not review or not re.search(r"rubric", review, re.I):
         raise ValueError(f"{item_id}: Written stem, solution or rubric missing")
     if re.search(r"(?i)<(?:script|iframe|object|embed)\b", stem + review):

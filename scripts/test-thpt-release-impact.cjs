@@ -1838,12 +1838,12 @@ function selfTest(){
  assert.notEqual(classify(cache,{base:"0".repeat(40)}).impact,"SCOPED_SHARED_BANK_RELEASE");
  assert.equal(classify(cache,{manual:true}).impact,"FULL");
  assert.notEqual(classify([...cache,"docs/assets/data/assessment/private.json"]).impact,"SCOPED_SHARED_BANK_RELEASE");
- const batch=[...TOPIC_BANK_BATCH_FILES];
- assert.equal(classify(batch).impact,"SCOPED_SHARED_BANK_RELEASE");
- assert.deepEqual(classify(batch),classify(batch,{prIntake:true}));
- assert.equal(classify(batch,{manual:true}).impact,"FULL");
- assert.notEqual(classify(batch.slice(1)).impact,"SCOPED_SHARED_BANK_RELEASE");
- for(const p of ["mkdocs.yml","docs/assets/javascripts/firebase-gemini-v1.js","docs/assets/data/assessment/private.json","docs/thpt-preview/sgk/chuong-ii/bai-3.md"])assert.notEqual(classify([...batch,p]).impact,"SCOPED_SHARED_BANK_RELEASE");
+ const topicBankBatch=[...TOPIC_BANK_BATCH_FILES];
+ assert.equal(classify(topicBankBatch).impact,"SCOPED_SHARED_BANK_RELEASE");
+ assert.deepEqual(classify(topicBankBatch),classify(topicBankBatch,{prIntake:true}));
+ assert.equal(classify(topicBankBatch,{manual:true}).impact,"FULL");
+ assert.notEqual(classify(topicBankBatch.slice(1)).impact,"SCOPED_SHARED_BANK_RELEASE");
+ for(const p of ["mkdocs.yml","docs/assets/javascripts/firebase-gemini-v1.js","docs/assets/data/assessment/private.json","docs/thpt-preview/sgk/chuong-ii/bai-3.md"])assert.notEqual(classify([...topicBankBatch,p]).impact,"SCOPED_SHARED_BANK_RELEASE");
  const bankUi=[...BANK_UI_DELTA_FILES];
  assert.equal(classify(bankUi).impact,"SCOPED_SHARED_BANK_RELEASE");
  assert.deepEqual(classify(bankUi),classify(bankUi,{prIntake:true}));
