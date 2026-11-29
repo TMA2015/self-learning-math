@@ -446,7 +446,9 @@ def main():
     for i in sorted(pilot_ids):
         q=items[i]
         if q["exercise_type"]=="INTERACTIVE":
-            pilot_items[i]={k:q[k] for k in ("item_id","content_version","exercise_type","stem","options","interaction","skill_ids","answer_key","worked_solution","hints","remediation")}
+            pilot_items[i]={k:q[k] for k in ("item_id","content_version","exercise_type","stem","options","interaction","skill_ids","answer_key","worked_solution","hints")}
+            if q.get("remediation"):
+                pilot_items[i]["remediation"]=q["remediation"]
         else:
             b=written_bindings[i]
             raw=source_cache[b["blob"]]
