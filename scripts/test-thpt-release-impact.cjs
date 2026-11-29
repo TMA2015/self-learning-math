@@ -1071,12 +1071,16 @@ function proveBankReleaseRecovery(){
  assert(isExactBankReleaseRecovery(changed,process.env.BASE_SHA),"Non-QA changes in recovery");
  console.log("PASS exact #1143 product tree and scoped intake; only four routing files differ");
 }
+// Owner P2 CĐ01: same exact affected scope on PR and main push.
+const BANK_UI_DELTA_FILES=new Set(["docs/assets/javascripts/thpt-topic01-release-tabs-v1.js","docs/assets/stylesheets/thpt-topic01-release-v1.css","scripts/test-thpt-shared-bank-intake-browser.cjs","scripts/test-thpt-release-impact.cjs",".github/workflows/deploy.yml"]);
+function isBankUiDelta(files){return files.length===BANK_UI_DELTA_FILES.size&&new Set(files).size===files.length&&files.every(p=>BANK_UI_DELTA_FILES.has(p));}
 function classify(paths,{manual=false,base="",prIntake=false}={}){
  const files=paths.map(s=>s.trim()).filter(Boolean);
  if(manual)return {impact:"FULL",full_suite:"true",changed_lessons:"",reason:"MANUAL_FULL_REQUEST"};
  if(!files.length)return {impact:"FULL",full_suite:"true",changed_lessons:"",reason:"EMPTY_DIFF"};
  if(files.some(x=>x.includes("..")||x.includes("\\")||x.startsWith("/")))
   return {impact:"FULL",full_suite:"true",changed_lessons:"",reason:"UNSAFE_PATH"};
+ if(isBankUiDelta(files))return {impact:"SCOPED_SHARED_BANK_RELEASE",full_suite:"false",changed_lessons:"",reason:"OWNER_1091_PRE_CUTOVER_QA"};
  if(isExactBankReleaseRecovery(files,base))return {impact:"SCOPED_SHARED_BANK_RELEASE",full_suite:"false",changed_lessons:"",reason:"OWNER_1091_BANK_DEPLOY_RECOVERY"};
  if(prIntake && files.length===BANK_INTAKE_PR_PATHS.size && new Set(files).size===files.length && files.every(p=>BANK_INTAKE_PR_PATHS.has(p)))
   return {impact:"SCOPED_SHARED_BANK_INTAKE_PR",full_suite:"false",changed_lessons:"",reason:"OWNER_1091_PRE_CUTOVER_QA"};
@@ -1806,6 +1810,11 @@ function selfTest(){
  // lane, never the exceptional single-B16 profile.
  assert.notEqual(classify([B16_LESSON,"docs/thpt-preview/sgk/chuong-vii/bai-19.md"]).impact,
   "SCOPED_G10_B16","multiple lessons cannot claim the B16-only profile");
+ const bankUi=[...BANK_UI_DELTA_FILES];
+ assert.equal(classify(bankUi).impact,"SCOPED_SHARED_BANK_RELEASE");
+ assert.deepEqual(classify(bankUi),classify(bankUi,{prIntake:true}));
+ assert.equal(classify(bankUi,{manual:true}).impact,"FULL");
+ for(const p of ["mkdocs.yml","docs/assets/javascripts/firebase-gemini-v1.js","docs/assets/data/assessment/private.json"])assert.notEqual(classify([...bankUi,p]).impact,"SCOPED_SHARED_BANK_RELEASE");
  const recoveryBank=[...BANK_RELEASE_RECOVERY_FILES];
  assert.equal(classify(recoveryBank,{base:BANK_RELEASE_RECOVERY_BASE}).impact,"SCOPED_SHARED_BANK_RELEASE");
  assert.notEqual(classify(recoveryBank,{base:"0".repeat(40)}).impact,"SCOPED_SHARED_BANK_RELEASE");

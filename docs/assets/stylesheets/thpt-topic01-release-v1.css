@@ -84,3 +84,26 @@ body.thpt-r4-topic-knowledge .md-typeset.topic01-golden-knowledge .topic01-knowl
 /* Native SGK disclosures only. The wrapper creates no visual box;
  * the existing SGK .tabbed-block rules own both controls and typography. */
 .md-typeset.topic01-golden-knowledge .topic01-knowledge-layout .thpt-r4-knowledge-content-panel .topic-sgk-disclosure-pair.tabbed-block{display:contents!important;line-height:1.6}
+
+/* Owner P2 29/11 — compact canonical choices and the existing SGK Core
+ * disclosure/submit contract. No global CSS or SGK changes. */
+[data-cd01-bank-version] .thpt-r4-formative-choice-group{gap:6px}
+[data-cd01-bank-version] .thpt-r4-formative-choice-group label.thpt-r4-formative-choice{padding:6px 10px;gap:10px;line-height:1.5}
+[data-cd01-bank-version] .cd01-choice-text{flex:1;min-width:0;font:inherit;line-height:inherit;overflow-wrap:anywhere}
+[data-cd01-bank-version] .cd01-choice-text p{margin:0!important;padding:0;line-height:inherit}
+[data-cd01-bank-version] .cd01-submit-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:12px 0 8px}
+[data-cd01-bank-version] .cd01-submit-row .thpt-r4-formative-submit{margin:0;width:auto;min-width:84px}
+[data-cd01-bank-version] .cd01-submit-row .thpt-r4-formative-feedback{margin:0;min-height:0}
+[data-cd01-bank-version] .cd01-submit-row .thpt-r4-formative-feedback[data-result="correct"]{color:#087d69}
+[data-cd01-bank-version] .cd01-submit-row .thpt-r4-formative-feedback[data-result="incorrect"]{color:#b42318}
+body[data-md-color-scheme="slate"] [data-cd01-bank-version] .cd01-submit-row .thpt-r4-formative-feedback[data-result="correct"]{color:#76dfc7}
+body[data-md-color-scheme="slate"] [data-cd01-bank-version] .cd01-submit-row .thpt-r4-formative-feedback[data-result="incorrect"]{color:#ffb4ab}
+[data-cd01-bank-version] .thpt-r4-formative-actions details[data-cd01-disclosure]{box-shadow:none;overflow:visible}
+[data-cd01-bank-version] .thpt-r4-formative-actions details[data-cd01-disclosure]>summary::after{display:none}
+[data-cd01-bank-version] .thpt-r4-formative-actions details[data-cd01-disclosure]>summary::before{position:static;width:auto;height:auto;mask:none;-webkit-mask:none;background:none;transform:none}
+[data-cd01-bank-version] .thpt-r4-formative-actions details[data-cd01-disclosure][open]>summary::before{transform:rotate(90deg)}
+[data-cd01-bank-version] .thpt-r4-formative-actions .thpt-r4-formative-reveal{white-space:normal;box-sizing:border-box;max-width:100%;overflow-x:auto}
+[data-cd01-bank-version] .thpt-r4-formative-reveal p{margin:.35em 0;line-height:1.6}
+[data-cd01-bank-version] .thpt-r4-formative-reveal>div:first-child>p:first-child{margin-top:0}
+[data-cd01-bank-version] .thpt-r4-formative-reveal>div:last-child>p:last-child{margin-bottom:0}
+[data-cd01-bank-active="selfcheck"] .g10sc-body>[data-cd01-bank-review]{margin:8px 0 0;padding:12px 14px;border:1px solid var(--md-default-fg-color--lightest);border-radius:8px;background:var(--md-code-bg-color);overflow-wrap:anywhere}
