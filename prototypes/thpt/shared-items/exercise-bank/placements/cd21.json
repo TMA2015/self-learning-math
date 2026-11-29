@@ -9,7 +9,9 @@
       "mode": "INTERACTIVE_PRACTICE",
       "reveal": "AFTER_EACH_ANSWER",
       "hints": true
-    }
+    },
+    "group_id": "TOP21-G1",
+    "group_title": "Xác suất có điều kiện và quy tắc nhân"
   },
   {
     "collection": "TOPIC:CD21:PRACTICE",
@@ -21,7 +23,9 @@
       "mode": "INTERACTIVE_PRACTICE",
       "reveal": "AFTER_EACH_ANSWER",
       "hints": true
-    }
+    },
+    "group_id": "TOP21-G1",
+    "group_title": "Xác suất có điều kiện và quy tắc nhân"
   },
   {
     "collection": "TOPIC:CD21:PRACTICE",
@@ -33,7 +37,9 @@
       "mode": "INTERACTIVE_PRACTICE",
       "reveal": "AFTER_EACH_ANSWER",
       "hints": true
-    }
+    },
+    "group_id": "TOP21-G1",
+    "group_title": "Xác suất có điều kiện và quy tắc nhân"
   },
   {
     "collection": "TOPIC:CD21:PRACTICE",
@@ -45,7 +51,9 @@
       "mode": "INTERACTIVE_PRACTICE",
       "reveal": "AFTER_EACH_ANSWER",
       "hints": true
-    }
+    },
+    "group_id": "TOP21-G1",
+    "group_title": "Xác suất có điều kiện và quy tắc nhân"
   },
   {
     "collection": "TOPIC:CD21:PRACTICE",
@@ -57,7 +65,9 @@
       "mode": "INTERACTIVE_PRACTICE",
       "reveal": "AFTER_EACH_ANSWER",
       "hints": true
-    }
+    },
+    "group_id": "TOP21-G2",
+    "group_title": "Xác suất toàn phần và Bayes"
   },
   {
     "collection": "TOPIC:CD21:PRACTICE",
@@ -69,7 +79,9 @@
       "mode": "INTERACTIVE_PRACTICE",
       "reveal": "AFTER_EACH_ANSWER",
       "hints": true
-    }
+    },
+    "group_id": "TOP21-G2",
+    "group_title": "Xác suất toàn phần và Bayes"
   },
   {
     "collection": "TOPIC:CD21:PRACTICE",
@@ -81,7 +93,9 @@
       "mode": "INTERACTIVE_PRACTICE",
       "reveal": "AFTER_EACH_ANSWER",
       "hints": true
-    }
+    },
+    "group_id": "TOP21-G3",
+    "group_title": "Sơ đồ cây, tỉ lệ nền và tự luận tổng hợp"
   },
   {
     "collection": "TOPIC:CD21:PRACTICE",
@@ -93,7 +107,9 @@
       "mode": "INTERACTIVE_PRACTICE",
       "reveal": "AFTER_EACH_ANSWER",
       "hints": true
-    }
+    },
+    "group_id": "TOP21-G3",
+    "group_title": "Sơ đồ cây, tỉ lệ nền và tự luận tổng hợp"
   },
   {
     "collection": "TOPIC:CD21:PRACTICE",
@@ -101,7 +117,9 @@
     "order": 9,
     "item_id": "THPT-TOP21-W01",
     "outcome_id": "TOP21-O02",
-    "secondary_outcome_id": "TOP21-O01"
+    "secondary_outcome_id": "TOP21-O01",
+    "group_id": "TOP21-G3",
+    "group_title": "Sơ đồ cây, tỉ lệ nền và tự luận tổng hợp"
   },
   {
     "collection": "TOPIC:CD21:PRACTICE",
@@ -109,7 +127,9 @@
     "order": 10,
     "item_id": "THPT-TOP21-W02",
     "outcome_id": "TOP21-O06",
-    "secondary_outcome_id": "TOP21-O05,TOP21-O07"
+    "secondary_outcome_id": "TOP21-O05,TOP21-O07",
+    "group_id": "TOP21-G3",
+    "group_title": "Sơ đồ cây, tỉ lệ nền và tự luận tổng hợp"
   },
   {
     "collection": "TOPIC:CD21:PRACTICE",
@@ -117,7 +137,9 @@
     "order": 11,
     "item_id": "THPT-TOP21-W03",
     "outcome_id": "TOP21-O08",
-    "secondary_outcome_id": "TOP21-O06"
+    "secondary_outcome_id": "TOP21-O06",
+    "group_id": "TOP21-G3",
+    "group_title": "Sơ đồ cây, tỉ lệ nền và tự luận tổng hợp"
   },
   {
     "collection": "TOPIC:CD21:SELF_CHECK",
@@ -251,7 +273,9 @@
       "mode": "INTERACTIVE_PRACTICE",
       "reveal": "AFTER_EACH_ANSWER",
       "hints": true
-    }
+    },
+    "group_id": "TOP21-G1",
+    "group_title": "Xác suất có điều kiện và quy tắc nhân"
   },
   {
     "collection": "TOPIC:CD21:PRACTICE",
@@ -264,7 +288,9 @@
       "mode": "INTERACTIVE_PRACTICE",
       "reveal": "AFTER_EACH_ANSWER",
       "hints": true
-    }
+    },
+    "group_id": "TOP21-G1",
+    "group_title": "Xác suất có điều kiện và quy tắc nhân"
   },
   {
     "collection": "TOPIC:CD21:PRACTICE",
@@ -277,7 +303,9 @@
       "mode": "INTERACTIVE_PRACTICE",
       "reveal": "AFTER_EACH_ANSWER",
       "hints": true
-    }
+    },
+    "group_id": "TOP21-G1",
+    "group_title": "Xác suất có điều kiện và quy tắc nhân"
   },
   {
     "collection": "TOPIC:CD21:PRACTICE",
@@ -290,7 +318,9 @@
       "mode": "INTERACTIVE_PRACTICE",
       "reveal": "AFTER_EACH_ANSWER",
       "hints": true
-    }
+    },
+    "group_id": "TOP21-G2",
+    "group_title": "Xác suất toàn phần và Bayes"
   },
   {
     "collection": "TOPIC:CD21:PRACTICE",
@@ -303,7 +333,9 @@
       "mode": "INTERACTIVE_PRACTICE",
       "reveal": "AFTER_EACH_ANSWER",
       "hints": true
-    }
+    },
+    "group_id": "TOP21-G2",
+    "group_title": "Xác suất toàn phần và Bayes"
   },
   {
     "collection": "TOPIC:CD21:PRACTICE",
@@ -316,6 +348,8 @@
       "mode": "INTERACTIVE_PRACTICE",
       "reveal": "AFTER_EACH_ANSWER",
       "hints": true
-    }
+    },
+    "group_id": "TOP21-G2",
+    "group_title": "Xác suất toàn phần và Bayes"
   }
 ]

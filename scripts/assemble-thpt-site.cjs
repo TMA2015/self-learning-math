@@ -97,22 +97,25 @@ console.log("PASS WRITTEN LIBRARY UI: "+libPages+" pages, "+libCards+" cards, "+
 // Canonical bank UI must load matching assets after publication, even when
 // the browser still has an earlier version cached. Only active CĐ01 routes.
 const bankAssets=["assets/javascripts/thpt-topic01-release-tabs-v1.js","assets/stylesheets/thpt-topic01-release-v1.css"];
-const bankVersions=bankAssets.map(p=>crypto.createHash("sha256").update(fs.readFileSync(path.join(main,p))).digest("hex").slice(0,16));
-const bankRoutes=["chuyen-de/cd01/kien-thuc","chuyen-de/cd01/luyen-tap","chuyen-de/cd01/tu-kiem-tra","tien-do"];
+const bankRoutes=Array.from({length:22},(_,i)=>String(i+1).padStart(2,"0")).flatMap(n=>["kien-thuc","luyen-tap","tu-kiem-tra"].map(part=>"chuyen-de/cd"+n+"/"+part)).concat("tien-do");
+const assetVersion=p=>crypto.createHash("sha256").update(fs.readFileSync(path.join(main,p))).digest("hex").slice(0,16);
 for(const route of bankRoutes){
  const p=path.join(target,route,"index.html");
  let output=fs.readFileSync(p,"utf8");
- assert(output.includes('id="slm-cd01-public-bank"'),"Missing active canonical bank route "+route);
- for(let i=0;i<bankAssets.length;i++){
-  const asset=bankAssets[i],attr=i===0?"src":"href";
+ const m=route.match(/^chuyen-de\/cd(\d{2})\//),n=m?Number(m[1]):1;
+ assert(output.includes('id="'+(n===1?"slm-cd01-public-bank":"slm-topic-public-bank")+'"'),"Missing active canonical bank route "+route);
+ const wave=n<2?0:n<=5?1:n<=11?2:n<=15?3:n<=18?4:5;
+ const assets=wave?bankAssets.concat("assets/javascripts/thpt-topic-w"+wave+"-golden-v1.js"):bankAssets;
+ for(const asset of assets){
+  const attr=asset.endsWith(".js")?"src":"href",version=assetVersion(asset);
   const rx=new RegExp('('+attr+'="[^"]*'+asset.replaceAll(".","\\.")+')(?:\\?v=[a-f0-9]{16})?"',"g");
   assert.equal([...output.matchAll(rx)].length,1,"Missing or duplicate bank asset "+route+" "+asset);
-  output=output.replace(rx,(_,prefix)=>prefix+'?v='+bankVersions[i]+'"');
-  assert(output.includes(asset+'?v='+bankVersions[i]),"Bank asset version missing "+route);
+  output=output.replace(rx,(_,prefix)=>prefix+'?v='+version+'"');
+  assert(output.includes(asset+'?v='+version),"Bank asset version missing "+route);
  }
  fs.writeFileSync(p,output,"utf8");
 }
-console.log("PASS bank asset cache version: "+bankRoutes.length+" routes; JS/CSS "+bankVersions.join(" "));
+console.log("PASS bank asset cache version: "+bankRoutes.length+" routes");
 for(const p of [
  "thpt-preview/index.html","thpt-preview/home/index.html",
  "thpt-preview/sgk/chuong-vi/bai-15/index.html",

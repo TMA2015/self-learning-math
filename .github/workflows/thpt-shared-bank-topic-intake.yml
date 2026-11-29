@@ -31,5 +31,22 @@ jobs:
       - name: Validate canonical joins and compare actual Topic source snapshots
         run: python3 scripts/build-thpt-shared-exercise-projection.py --output "$RUNNER_TEMP/thpt-shared-bank-topic-intake"
 
+      - name: Prove exact group-only placement delta and all Topic release slices
+        if: github.event.pull_request.base.sha == 'adbc133387097bffe529bed0d9f322c50eafc887'
+        run: |
+          python3 - <<'PY'
+          import json,subprocess
+          from pathlib import Path
+          root=Path("prototypes/thpt/shared-items/exercise-bank")
+          base="adbc133387097bffe529bed0d9f322c50eafc887"
+          changed=subprocess.check_output(["git","diff","--name-only",base,"HEAD","--",str(root)],text=True).splitlines()
+          assert sorted(changed)==[str(root/"placements/cd21.json"),str(root/"placements/cd22.json")],changed
+          for path in changed:
+              old=json.loads(subprocess.check_output(["git","show",base+":"+path],text=True))
+              new=json.loads(Path(path).read_text())
+              strip=lambda rows:[{k:v for k,v in p.items() if k not in ("group_id","group_title")} for p in rows]
+              assert strip(old)==strip(new),path
+          PY
+          python3 scripts/build-thpt-shared-exercise-projection.py --output "$RUNNER_TEMP/thpt-bank-release" --topic-release $(printf 'CD%02d ' {2..22})
       - name: Verify shared Golden scoring with the existing evidence writer
         run: node scripts/test-thpt-shared-bank-scoring.cjs
