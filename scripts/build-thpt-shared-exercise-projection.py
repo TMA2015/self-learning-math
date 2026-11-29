@@ -323,6 +323,48 @@ def test_projection_records():
     assert first_try_fields(prefix+"\n**Vận dụng**\nq\n"+disclosure,ident+"-OTHER") is None
 
 
+def build_cd01_projection():
+    """Build only the public CĐ01 slice from canonical records and exact Written references."""
+    items=record_map()
+    placements=load(BANK/"placements"/"cd01.json")+[p for p in load(BANK/"placements"/"topic-knowledge-first-try.json") if p["collection"]=="TOPIC:CD01:KNOWLEDGE_FIRST_TRY"]
+    pilot_places={k:sorted((p for p in placements if p["collection"]==k),key=lambda p:p["order"]) for k in ("TOPIC:CD01:PRACTICE","TOPIC:CD01:SELF_CHECK","TOPIC:CD01:KNOWLEDGE_FIRST_TRY")}
+    pilot_ids={p["item_id"] for ps in pilot_places.values() for p in ps}
+    pilot_items={}
+    for i in sorted(pilot_ids):
+        q=items[i]
+        if q["exercise_type"]=="INTERACTIVE":
+            pilot_items[i]={k:q[k] for k in ("item_id","content_version","exercise_type","stem","options","interaction","skill_ids","answer_key","worked_solution","hints")}
+            if q.get("remediation"):
+                pilot_items[i]["remediation"]=q["remediation"]
+        else:
+            raw=git("cat-file","blob",q["source"]["blob"])
+            b=resolve_written_source(raw,i)
+            if isinstance(b,tuple):
+                b,error=b
+                assert b is not None,(i,error)
+            assert b and b.get("line_start") and b.get("line_end"),i
+            block="\n".join(raw.splitlines()[b["line_start"]-1:b["line_end"]])
+            # CD01 locked source format: exact stem, entire solution and rubric.
+            m=re.search(r"\*\*Đề bài:\*\*\s*([\s\S]+?)\s*\*\*Lời giải:\*\*\s*([\s\S]+)",block)
+            assert m and "**Rubric" in m.group(2),i
+            pilot_items[i]={"item_id":i,"content_version":q["content_version"],"exercise_type":"WRITTEN",
+                            "stem":m.group(1).strip(),"worked_solution":m.group(2).strip(),"auto_grade":False}
+    assert len(pilot_items)==35 and Counter(q["exercise_type"] for q in pilot_items.values())=={"INTERACTIVE":33,"WRITTEN":2}
+    practice_by_id={p["item_id"]:p["order"] for p in pilot_places["TOPIC:CD01:PRACTICE"]}
+    first_tries=pilot_places["TOPIC:CD01:KNOWLEDGE_FIRST_TRY"]
+    assert len(first_tries)==11
+    for i,p in enumerate(first_tries,1):
+        assert p["outcome_id"]==f"TOP01-O{i:02d}" and p["order"]==i
+        cu=p["candidate_use"]
+        targets=cu["related_practice_item_ids"]
+        assert targets and [practice_by_id[t] for t in targets]==cu["practice_orders"],p["item_id"]
+        assert pilot_items[p["item_id"]]["exercise_type"]=="INTERACTIVE"
+
+    assert len(pilot_places["TOPIC:CD01:SELF_CHECK"])==11 and all(pilot_items[p["item_id"]]["exercise_type"]=="INTERACTIVE" for p in pilot_places["TOPIC:CD01:SELF_CHECK"])
+    pilot={"schema":"slm-thpt-shared-exercise-projection-v1","status":"CD01_PUBLIC_BANK","items":pilot_items,"placements":pilot_places}
+    return pilot
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--output", type=Path, required=True)
@@ -438,42 +480,10 @@ def main():
         rows=[d for d in source_field_delta if d["path"]==path]
         print("PUBLIC_FIELD_DELTA_PATH",path,json.dumps({"status":dict(Counter(d["status"] for d in rows)),"changed":[{"id":d["id"],"status":d["status"],"fields":list(d.get("fields",{}))} for d in rows if not d["status"].endswith("IDENTICAL")]},ensure_ascii=False))
     audit["totals"]=dict(totals)
-    # First executable adapter candidate: exactly CD01 practice + selfcheck.
-    # Built in runner temp only; neither production docs nor a second canonical source.
-    pilot_places={k:v for k,v in selected.items() if k in ("TOPIC:CD01:PRACTICE","TOPIC:CD01:SELF_CHECK","TOPIC:CD01:KNOWLEDGE_FIRST_TRY")}
-    pilot_ids={p["item_id"] for ps in pilot_places.values() for p in ps}
-    pilot_items={}
-    for i in sorted(pilot_ids):
-        q=items[i]
-        if q["exercise_type"]=="INTERACTIVE":
-            pilot_items[i]={k:q[k] for k in ("item_id","content_version","exercise_type","stem","options","interaction","skill_ids","answer_key","worked_solution","hints")}
-            if q.get("remediation"):
-                pilot_items[i]["remediation"]=q["remediation"]
-        else:
-            b=written_bindings[i]
-            raw=source_cache[b["blob"]]
-            block="\n".join(raw.splitlines()[b["line_start"]-1:b["line_end"]])
-            # CD01 locked source format: exact stem, entire solution and rubric.
-            m=re.search(r"\*\*Đề bài:\*\*\s*([\s\S]+?)\s*\*\*Lời giải:\*\*\s*([\s\S]+)",block)
-            assert m and "**Rubric" in m.group(2),i
-            pilot_items[i]={"item_id":i,"content_version":q["content_version"],"exercise_type":"WRITTEN",
-                            "stem":m.group(1).strip(),"worked_solution":m.group(2).strip(),"auto_grade":False}
-    assert len(pilot_items)==35 and Counter(q["exercise_type"] for q in pilot_items.values())=={"INTERACTIVE":33,"WRITTEN":2}
-    practice_by_id={p["item_id"]:p["order"] for p in pilot_places["TOPIC:CD01:PRACTICE"]}
-    first_tries=pilot_places["TOPIC:CD01:KNOWLEDGE_FIRST_TRY"]
-    assert len(first_tries)==11
-    for i,p in enumerate(first_tries,1):
-        assert p["outcome_id"]==f"TOP01-O{i:02d}" and p["order"]==i
-        cu=p["candidate_use"]
-        targets=cu["related_practice_item_ids"]
-        assert targets and [practice_by_id[t] for t in targets]==cu["practice_orders"],p["item_id"]
-        assert pilot_items[p["item_id"]]["exercise_type"]=="INTERACTIVE"
-    print("CD01_FIRST_TRY_D6_BINDINGS",json.dumps({"items":len(first_tries),"links":sum(len(p["candidate_use"]["related_practice_item_ids"]) for p in first_tries)},ensure_ascii=False))
-    assert len(pilot_places["TOPIC:CD01:SELF_CHECK"])==11 and all(pilot_items[p["item_id"]]["exercise_type"]=="INTERACTIVE" for p in pilot_places["TOPIC:CD01:SELF_CHECK"])
-    pilot={"schema":"slm-thpt-shared-exercise-projection-v1","status":"CD01_PREVIEW_ONLY","items":pilot_items,"placements":pilot_places}
+    pilot=build_cd01_projection()
     out.mkdir(parents=True,exist_ok=True)
     (out/"cd01-adapter-candidate.json").write_text(json.dumps(pilot,ensure_ascii=False,sort_keys=True,indent=2)+"\n",encoding="utf-8")
-    print("CD01_ADAPTER_PROJECTION",json.dumps({"items":len(pilot_items),"practice":len(pilot_places["TOPIC:CD01:PRACTICE"]),"selfcheck":11,"sha256":digest(pilot)},ensure_ascii=False))
+    print("CD01_ADAPTER_PROJECTION",json.dumps({"items":len(pilot["items"]),"practice":len(pilot["placements"]["TOPIC:CD01:PRACTICE"]),"selfcheck":11,"sha256":digest(pilot)},ensure_ascii=False))
     # Full exact canonical field payload for selected Topic IDs only, references
     # untouched. Later rendering consumes this map and placement, never copies
     # exercise content back into authoring manuscripts.

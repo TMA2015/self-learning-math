@@ -123,6 +123,7 @@ const init=()=>{
  if(bankPreview())bankKnowledge(root);
  knowledgeStyle(root);rw1Prepared=true;
  bind(outerButtons,outerPanels);
+ if(bankPreview()){const wanted=new URLSearchParams(location.search).get("outcome");const target=root.querySelector('[data-cd01-first-try="'+(wanted&&/^TOP01-O\d{2}$/.test(wanted)?wanted:"none")+'"]');if(target){const outer=target.closest(".thpt-r4-knowledge-module-panel"),sub=target.closest(".thpt-r4-knowledge-content-panel");outerButtons[outerPanels.indexOf(outer)]?.click();root.querySelector('[aria-controls="'+sub.id+'"]')?.click();}}
  rw1Math().typeset(root);
  topic01Ready("knowledge");
 };
@@ -132,10 +133,18 @@ const init=()=>{
 
 // R01 CD01 pre-cutover adapter: enabled only by the generated preview projection.
 // No public route enables this yet. Existing approved DOM stays unchanged otherwise.
-const bankPreview=()=>window.SLM_CD01_ADAPTER_PREVIEW?.status==="CD01_PREVIEW_ONLY" ? window.SLM_CD01_ADAPTER_PREVIEW : null;
+let builtBank;
+const bankPreview=()=>{
+ if(builtBank!==undefined)return builtBank;
+ const source=document.getElementById("slm-cd01-public-bank");
+ if(!source)return null;
+ const p=JSON.parse(source.textContent);
+ if(p.schema!=="slm-thpt-shared-exercise-projection-v1"||p.status!=="CD01_PUBLIC_BANK")throw Error("CD01_BUILD_BANK_HOLD");
+ return builtBank=p;
+};
 const bankRecord=id=>{const q=bankPreview()?.items[id];if(!q||q.item_id!==id||!q.content_version)throw Error("CD01_CANONICAL_BINDING_HOLD "+id);return q};
 const bankPlacements=mode=>{const ps=bankPreview()?.placements["TOPIC:CD01:"+mode];if(!Array.isArray(ps)||ps.some((p,i)=>p.order!==i+1))throw Error("CD01_PLACEMENT_HOLD");return ps};
-const bankRich=(target,value)=>{const r=window.RoadmapRichMath;if(!r)throw Error("CD01_RICH_MATH_HOLD");r.render(String(value??""),target);typeset(target);return target};
+const bankRich=(target,value)=>{const r=window.RoadmapRichMath;if(!r)throw Error("CD01_RICH_MATH_HOLD");r.render(String(value??""),target);for(const n of target.querySelectorAll(".ai-math-inline,.ai-math-display"))n.classList.add("arithmatex");return target};
 const bankSubmissionId=()=>{const bytes=new Uint8Array(16);crypto.getRandomValues(bytes);return "thpt-cd01-"+Array.from(bytes,b=>b.toString(16).padStart(2,"0")).join("")};
 const bankChoices=(root,item,selected,onChange,disabled=false)=>{
  const group=el("fieldset","thpt-r4-formative-choice-group");group.append(el("legend","",item.interaction.type==="MULTIPLE_CHOICE"?"Chọn tất cả đáp án đúng":"Chọn một đáp án"));
@@ -150,7 +159,8 @@ const bankReview=(root,item,result,placement=null)=>{
  const remediation=placement?.candidate_use?.remediation||item.remediation;
  if(remediation)review.append(bankRich(el("div"),"**Kiểm lỗi:** "+remediation));
  if(placement){const cu=placement.candidate_use;for(let i=0;i<cu.related_practice_item_ids.length;i++){const id=cu.related_practice_item_ids[i],a=el("a","thpt-r4-remediation-link","Luyện Bài "+cu.practice_orders[i]);a.href="../luyen-tap/?item="+encodeURIComponent(id);a.dataset.cd01D6Target=id;review.append(a);}}
- const link=el("a","thpt-r4-remediation-link","↶ Ôn lại kiến thức");link.href="../kien-thuc/";review.append(link);root.append(review);typeset(review);return review;
+ const p=placement||bankPlacements("PRACTICE").find(p=>p.item_id===item.item_id);
+ const link=el("a","thpt-r4-remediation-link","↶ Ôn lại kiến thức");link.href="../kien-thuc/"+(p?.outcome_id?"?outcome="+encodeURIComponent(p.outcome_id):"");review.append(link);root.append(review);typeset(review);return review;
 };
 const bankPracticeCard=(card,item,state,rerender,placement=null)=>{
  card.dataset.cd01BankVersion=item.content_version;card.append(bankRich(el("div"),item.stem));

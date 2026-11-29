@@ -79,10 +79,11 @@ try{for(const width of [390,820,1440]){
   assert.equal(post.questions.OLD.attempted,5);
   assert(Object.keys(post.questions).length>Object.keys(prior.questions).length,"THCS real answer must record evidence");
   // Actual CD01 Golden learner adapter on isolated preview, using generated data.
-  await page.addInitScript(p=>{if(/\/thpt-preview\/(?:chuyen-de\/cd01\/(?:kien-thuc|luyen-tap|tu-kiem-tra)|tien-do)\/?$/.test(location.pathname))window.SLM_CD01_ADAPTER_PREVIEW=p},pilot);
+  // The actual MkDocs build embeds the generated canonical data; no injection.
   await go("/thpt-preview/chuyen-de/cd01/luyen-tap/");
   await page.locator('[data-topic01-practice-card="1"]').click();
   const card=page.locator('dialog[open] [data-thpt-canonical-item]');
+  assert.deepEqual(await page.locator("#slm-cd01-public-bank").evaluate(n=>JSON.parse(n.textContent)),pilot);
   const item=pilot.items[pilot.placements["TOPIC:CD01:PRACTICE"][0].item_id];
   assert.equal(await card.getAttribute("data-cd01-bank-version"),item.content_version);
   const beforeChoice=await raw();
@@ -133,7 +134,7 @@ try{for(const width of [390,820,1440]){
   // Vận dụng: exact outcome binding, no score from hint or mere view.
   await go("/thpt-preview/chuyen-de/cd01/kien-thuc/");
   const first=page.locator('[data-cd01-first-try="TOP01-O01"]');
-  try{await first.waitFor({state:"visible",timeout:10000})}catch(e){console.error("CD01_FIRST_TRY_DIAGNOSTIC",JSON.stringify({pageErrors,dom:await page.evaluate(()=>({preview:window.SLM_CD01_ADAPTER_PREVIEW?.status,panels:[...document.querySelectorAll(".thpt-r4-knowledge-content-panel")].map(p=>({h:p.querySelector("h3")?.textContent,labels:[...p.querySelectorAll("p > strong")].filter(n=>n.textContent.trim()==="Vận dụng").length,disclosures:[...p.querySelectorAll("details > summary")].map(n=>n.textContent.trim())})),ready:document.querySelector("[data-topic01-knowledge-start]")?.dataset.ready}))}));throw e;}
+  try{await first.waitFor({state:"visible",timeout:10000})}catch(e){console.error("CD01_FIRST_TRY_DIAGNOSTIC",JSON.stringify({pageErrors,dom:await page.evaluate(()=>({preview:document.getElementById("slm-cd01-public-bank")?.id,panels:[...document.querySelectorAll(".thpt-r4-knowledge-content-panel")].map(p=>({h:p.querySelector("h3")?.textContent,labels:[...p.querySelectorAll("p > strong")].filter(n=>n.textContent.trim()==="Vận dụng").length,disclosures:[...p.querySelectorAll("details > summary")].map(n=>n.textContent.trim())})),ready:document.querySelector("[data-topic01-knowledge-start]")?.dataset.ready}))}));throw e;}
   assert.equal(await page.locator("[data-cd01-first-try]").count(),11);
   const firstRows=pilot.placements["TOPIC:CD01:KNOWLEDGE_FIRST_TRY"],fp=firstRows[0],fq=pilot.items[fp.item_id];
   assert.equal(await first.getAttribute("data-thpt-canonical-item"),fq.item_id);

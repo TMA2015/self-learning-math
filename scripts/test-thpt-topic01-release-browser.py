@@ -76,6 +76,7 @@ with sync_playwright() as pw:
      raise AssertionError(("CD01_HYDRATION_ERROR",engine,width,part,errors,p.evaluate("""() => ({html:document.documentElement.className,ready:document.querySelector('[data-topic01-knowledge-start]')?.dataset.ready,console:document.querySelector('.topic01-boot-status')?.textContent})""")))
     expect(p.locator(".topic01-boot-status")).to_be_hidden()
     assert p.locator(".topic01-boot-status").count()==1
+    canonical=p.locator("#slm-cd01-public-bank").count()==1
     if part=="kien-thuc":
      tabs=p.locator("[data-topic01-module-tab]")
      expect(tabs).to_have_count(3)
@@ -142,6 +143,10 @@ with sync_playwright() as pw:
        expect(modal.locator("[data-topic01-current-item]")).to_have_attribute("data-topic01-current-item",str(first+j))
        expect(modal.locator(".topic01-question-body > .topic01-stem-label strong")).to_have_text("Đề bài")
        expect(modal.locator("details[open]")).to_have_count(0)
+       if canonical:
+        expect(modal.locator("[data-cd01-bank-version]")).to_have_count(1)
+        assert modal.locator("input,.thpt-r4-formative-submit,details").count()>0
+        continue
        expect(modal.locator(".thpt-r4-formative-submit")).to_have_count(0) # no duplicated action
        detail=modal.locator(".thpt-r4-formative-actions details")
        expect(detail).to_have_count(1)
@@ -173,6 +178,10 @@ with sync_playwright() as pw:
       jumps.nth(j).click()
       body=root.locator(".g10sc-body")
       expect(body.locator("h3")).to_have_text("Câu "+str(j+1)) # Câu 11 included
+      if canonical:
+       expect(body.locator("input").first).to_be_visible()
+       expect(body.locator("[data-cd01-bank-review]")).to_have_count(0)
+       continue
       expect(body.locator(":scope > .topic01-stem-label strong")).to_have_text("Đề bài")
       solution=body.locator("#topic01-current-solution")
       expect(solution).to_be_hidden()
@@ -192,7 +201,7 @@ with sync_playwright() as pw:
         body.get_by_role("button",name="Đối chiếu",exact=True).click()
         expect(solution).to_be_visible()
         assert_math(p,"#topic01-current-solution",PRACTICE_MATH[item][1],("Replay reopened",engine,item))
-   if REFRESH:
+   if REFRESH and not canonical:
     print(f"PASS CĐ01 {engine}: ordered MathJax source parity 24 Practice + 11 Replay stems and revealed solutions",flush=True)
    if width==390:
     # Simulate a blocked Topic JS: raw source must recover instead of a blank page.
