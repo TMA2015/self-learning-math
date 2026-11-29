@@ -1011,11 +1011,27 @@ jobs:
         run: |
           set -euo pipefail
           node scripts/test-thpt-release-impact.cjs --self-test
-          node scripts/test-thpt-release-impact.cjs --prove-bank-release-recovery
-          for run in 46254974767 46254974748 46254974735 46254974780 46254974741 46254974776 46254974742; do
-            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run" > "$RUNNER_TEMP/approved-bank-run.json"
-            node -e 'const a=require(process.argv[1]),assert=require("node:assert/strict");assert.equal(a.head_sha,"bc6a6d4b3311ba3016ef1c451fdd2c36249c2158");assert.equal(a.event,"pull_request");assert.equal(a.status,"completed");assert.equal(a.conclusion,"success");console.log("Verified approved PR QA "+a.id)' "$RUNNER_TEMP/approved-bank-run.json"
-          done
+          if [[ "${{ needs.release-scope.outputs.reason }}" == "OWNER_1091_BANK_DEPLOY_RECOVERY" ]]; then
+            node scripts/test-thpt-release-impact.cjs --prove-bank-release-recovery
+            for run in 46254974767 46254974748 46254974735 46254974780 46254974741 46254974776 46254974742; do
+              gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run" > "$RUNNER_TEMP/approved-bank-run.json"
+              node -e 'const a=require(process.argv[1]),assert=require("node:assert/strict");assert.equal(a.head_sha,"bc6a6d4b3311ba3016ef1c451fdd2c36249c2158");assert.equal(a.event,"pull_request");assert.equal(a.status,"completed");assert.equal(a.conclusion,"success");console.log("Verified approved PR QA "+a.id)' "$RUNNER_TEMP/approved-bank-run.json"
+            done
+          else
+            git diff --no-renames --name-only "$BASE_SHA" "$GITHUB_SHA" > "$RUNNER_TEMP/bank-scope.txt"
+            env -u GITHUB_OUTPUT node scripts/test-thpt-release-impact.cjs "$RUNNER_TEMP/bank-scope.txt" | grep -Fx 'impact=SCOPED_SHARED_BANK_RELEASE'
+            gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/pulls" > "$RUNNER_TEMP/bank-prs.json"
+            PR_HEAD=$(node -e 'const a=require(process.argv[1]).filter(p=>p.merged_at&&p.merge_commit_sha===process.env.GITHUB_SHA&&p.base.ref==="main"&&p.head.repo.full_name===process.env.GITHUB_REPOSITORY);require("node:assert/strict").equal(a.length,1);process.stdout.write(a[0].head.sha)' "$RUNNER_TEMP/bank-prs.json")
+            git fetch --no-tags origin "$PR_HEAD"
+            test "$(git rev-parse "$PR_HEAD^{tree}")" = "$(git rev-parse "$GITHUB_SHA^{tree}")"
+            test "$(git merge-base "$BASE_SHA" "$PR_HEAD")" = "$BASE_SHA"
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs?head_sha=$PR_HEAD&event=pull_request&per_page=100" > "$RUNNER_TEMP/bank-runs.json"
+            PR_HEAD="$PR_HEAD" node - "$RUNNER_TEMP/bank-runs.json" <<'NODE'
+          const assert=require("node:assert/strict"),runs=require(process.argv[2]).workflow_runs;
+          const names=["THPT Shared Bank Topic Intake (no deploy)","Roadmap PR Quality","THPT Topic Knowledge shared math and tab QA (no deploy)","THPT Safe Main Push Deploy Scope QA (no deploy)","Scoped SGK Lesson Release QA (no deploy)","THPT R4 MkDocs Preview QA (no deploy)","THPT Topic01 source-locked release QA (NO DEPLOY)"];
+          for(const name of names){const r=runs.filter(r=>r.name===name&&r.head_sha===process.env.PR_HEAD&&r.event==="pull_request").sort((a,b)=>b.id-a.id)[0];assert(r&&r.status==="completed"&&r.conclusion==="success","Required exact PR QA missing: "+name);console.log("Verified "+name+" "+r.id)}
+          NODE
+          fi
       - name: Build and check final public projection before publishing
         run: |
           set -euo pipefail
