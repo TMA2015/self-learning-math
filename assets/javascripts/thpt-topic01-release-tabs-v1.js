@@ -14,7 +14,9 @@ const displayShortTopic01=(button,label,full)=>{
  button.textContent=label;button.title=full;button.setAttribute("aria-label",full);
 };
 const topic01Ready=part=>{document.documentElement.classList.remove("topic01-boot-pending-"+part);document.documentElement.classList.remove("topic01-boot-fallback-"+part);};
-const rw1Math=()=>window.SLMTopicRW1Math;
+const topicRoute=location.pathname.match(/\/thpt-preview\/chuyen-de\/cd(0[1-9]|1[0-9]|2[0-2])\/(?:kien-thuc|luyen-tap|tu-kiem-tra)\/(?:index\.html)?$/);
+const bankTopic=topicRoute?"CD"+topicRoute[1]:"CD01";
+const rw1Math=()=>bankTopic!=="CD01"?(window.SLMTHPTKnowledgeMath||window.SLMTopicRW1Math):window.SLMTopicRW1Math;
 const typeset=n=>{if(rw1Math())return rw1Math().typeset(n);const m=window.MathJax;if(m?.typesetPromise)m.typesetPromise([n]).catch(()=>{});else if(m?.startup?.promise)m.startup.promise.then(()=>m.typesetPromise([n])).catch(()=>{})};
 // CĐ01: keep source inert; never clone rendered MathJax output.
 // If startup won the race, recover only the registered original TeX input.
@@ -136,16 +138,38 @@ const init=()=>{
 let builtBank;
 const bankPreview=()=>{
  if(builtBank!==undefined)return builtBank;
- const source=document.getElementById("slm-cd01-public-bank");
+ const source=document.getElementById(bankTopic==="CD01"?"slm-cd01-public-bank":"slm-topic-public-bank");
  if(!source)return null;
  const p=JSON.parse(source.textContent);
- if(p.schema!=="slm-thpt-shared-exercise-projection-v1"||p.status!=="CD01_PUBLIC_BANK")throw Error("CD01_BUILD_BANK_HOLD");
+ if(p.schema!=="slm-thpt-shared-exercise-projection-v1"||(bankTopic==="CD01"?p.status!=="CD01_PUBLIC_BANK":p.status!=="TOPIC_PUBLIC_BANK"||p.topic!==bankTopic))throw Error("TOPIC_BUILD_BANK_HOLD "+bankTopic);
  return builtBank=p;
 };
 const bankRecord=id=>{const q=bankPreview()?.items[id];if(!q||q.item_id!==id||!q.content_version)throw Error("CD01_CANONICAL_BINDING_HOLD "+id);return q};
-const bankPlacements=mode=>{const ps=bankPreview()?.placements["TOPIC:CD01:"+mode];if(!Array.isArray(ps)||ps.some((p,i)=>p.order!==i+1))throw Error("CD01_PLACEMENT_HOLD");return ps};
-const bankRich=(target,value)=>{const r=window.RoadmapRichMath;if(!r)throw Error("CD01_RICH_MATH_HOLD");r.render(String(value??""),target);for(const n of target.querySelectorAll(".ai-math-inline,.ai-math-display"))n.classList.add("arithmatex");return target};
-const bankSubmissionId=()=>{const bytes=new Uint8Array(16);crypto.getRandomValues(bytes);return "thpt-cd01-"+Array.from(bytes,b=>b.toString(16).padStart(2,"0")).join("")};
+const bankPlacements=mode=>{const ps=bankPreview()?.placements["TOPIC:"+bankTopic+":"+mode];if(!Array.isArray(ps)||ps.some((p,i)=>p.order!==i+1))throw Error("CD01_PLACEMENT_HOLD");return ps};
+const bankRich=(target,value)=>{
+ const r=window.RoadmapRichMath;if(!r)throw Error("CD01_RICH_MATH_HOLD");
+ const raw=String(value??"");
+ // The canonical bank includes Markdown data tables (e.g. TOP22-T07).
+ // Keep the existing safe text/math renderer for cells and all other blocks.
+ const lines=raw.split(/\r?\n/),cells=line=>line.trim().replace(/^\||\|$/g,"").split(/(?<!\\)\|/).map(x=>x.trim()),row=line=>/^\s*\|.*\|\s*$/.test(line),separator=line=>row(line)&&cells(line).every(x=>/^:?-{3,}:?$/.test(x));
+ if(bankTopic==="CD01"||!lines.some((l,i)=>row(l)&&separator(lines[i+1]||"")))r.render(raw,target);
+ else{
+  let pending=[];const flush=()=>{if(pending.length){const div=el("div");r.render(pending.join("\n"),div);target.append(...div.childNodes);pending=[]}};
+  for(let i=0;i<lines.length;i++){
+   if(!row(lines[i])||!separator(lines[i+1]||"")){pending.push(lines[i]);continue}
+   flush();const head=cells(lines[i]),table=el("table"),thead=el("thead"),body=el("tbody"),tr=el("tr");
+   for(const cell of head){const th=el("th");r.render(cell,th);tr.append(th)}
+   thead.append(tr);table.append(thead,body);i+=2;
+   for(;i<lines.length&&row(lines[i]);i++){
+    const values=cells(lines[i]);if(values.length!==head.length)throw Error("TOPIC_TABLE_COLUMN_HOLD");
+    const tr=el("tr");for(const cell of values){const td=el("td");r.render(cell,td);tr.append(td)}body.append(tr)
+   }
+   i--;target.append(table);
+  }flush();
+ }
+ for(const n of target.querySelectorAll(".ai-math-inline,.ai-math-display"))n.classList.add("arithmatex");return target;
+};
+const bankSubmissionId=()=>{const bytes=new Uint8Array(16);crypto.getRandomValues(bytes);return "thpt-"+bankTopic.toLowerCase()+"-"+Array.from(bytes,b=>b.toString(16).padStart(2,"0")).join("")};
 const bankChoices=(root,item,selected,onChange,disabled=false)=>{
  const group=el("fieldset","thpt-r4-formative-choice-group");group.append(el("legend","",item.interaction.type==="MULTIPLE_CHOICE"?"Chọn tất cả đáp án đúng":"Chọn một đáp án"));
  for(const o of item.options){const label=el("label","thpt-r4-formative-choice"),input=el("input");input.type=item.interaction.type==="MULTIPLE_CHOICE"?"checkbox":"radio";input.name="cd01-"+item.item_id;input.value=o.id;input.checked=selected.includes(o.id);input.disabled=disabled;const text=el("div","cd01-choice-text");bankRich(text,o.id+". "+o.text);label.append(input,text);group.append(label);input.addEventListener("change",()=>onChange([...group.querySelectorAll("input:checked")].map(n=>n.value)))}
@@ -155,15 +179,17 @@ const bankReview=(root,item,result,placement=null,includeLink=true)=>{
  const review=el("section","thpt-r4-formative-reveal");review.dataset.cd01BankReview="1";
  if(result!==undefined)review.append(el("p","thpt-r4-formative-feedback",result?"Đúng!":"Chưa đúng."));
  if(item.exercise_type==="INTERACTIVE")review.append(bankRich(el("div"),"**Đáp án:** "+item.interaction.correct_option_ids.join(", ")));
- review.append(bankRich(el("div"),"**Lời giải:**\n"+item.worked_solution));
+ review.append(bankRich(el("div"),(bankTopic!=="CD01"&&item.exercise_type==="WRITTEN"?"":"**Lời giải:**\n")+item.worked_solution));
  const remediation=placement?.candidate_use?.remediation||item.remediation;
  if(remediation)review.append(bankRich(el("div"),"**Kiểm lỗi:** "+remediation));
- if(placement){const cu=placement.candidate_use;for(let i=0;i<cu.related_practice_item_ids.length;i++){const id=cu.related_practice_item_ids[i],a=el("a","thpt-r4-remediation-link","Luyện Bài "+cu.practice_orders[i]);a.href="../luyen-tap/?item="+encodeURIComponent(id);a.dataset.cd01D6Target=id;review.append(a);}}
+ if(placement){const cu=placement.candidate_use,targets=cu?.related_practice_item_ids||[];for(let i=0;i<targets.length;i++){const id=targets[i],a=el("a","thpt-r4-remediation-link","Luyện Bài "+cu.practice_orders[i]);a.href="../luyen-tap/?item="+encodeURIComponent(id);a.dataset.cd01D6Target=id;review.append(a);}}
  if(includeLink)review.append(bankReviewLink(item,placement));root.append(review);typeset(review);return review;
 };
 const bankReviewLink=(item,placement=null)=>{
  const p=placement||bankPlacements("PRACTICE").find(p=>p.item_id===item.item_id);
- const link=el("a","thpt-r4-remediation-link","↶ Ôn lại kiến thức");link.href="../kien-thuc/"+(p?.outcome_id?"?outcome="+encodeURIComponent(p.outcome_id):"");return link;
+ const candidates=bankPlacements("KNOWLEDGE_FIRST_TRY"),exact=candidates.find(x=>x.outcome_id===p?.outcome_id),related=candidates.find(x=>x.candidate_use?.related_practice_item_ids?.includes(item.item_id));
+ const outcome=(exact||related)?.outcome_id;
+ const link=el("a","thpt-r4-remediation-link","↶ Ôn lại kiến thức");link.href="../kien-thuc/"+(outcome?"?outcome="+encodeURIComponent(outcome):"");return link;
 };
 // Reuse the native SGK disclosure contract, including open/close and the
 // shared .thpt-r4-formative-reveal panel. Render only on deliberate opening.
@@ -173,11 +199,11 @@ const bankDisclosure=(label,kind,onOpen)=>{
  d.addEventListener("toggle",()=>{if(d.open){onOpen(d);const panel=d.querySelector(".thpt-r4-formative-reveal");if(panel)typeset(panel)}});
  return d;
 };
-const bankPracticeCard=(card,item,state,rerender,placement=null)=>{
+const bankPracticeCard=(card,item,state,rerender,placement=null,reviewExtras=[])=>{
  card.dataset.cd01BankVersion=item.content_version;card.append(bankRich(el("div"),item.stem));
  const actions=el("div","thpt-r4-formative-actions");
  if(item.exercise_type==="WRITTEN"){
-  actions.append(bankDisclosure("📖 Đáp án / Lời giải","solution",d=>{if(!d.querySelector("[data-cd01-bank-review]"))bankReview(d,item,undefined,placement,false)}),bankReviewLink(item,placement));card.append(actions);return;
+  actions.append(bankDisclosure("📖 Đáp án / Lời giải","solution",d=>{if(!d.querySelector("[data-cd01-bank-review]")){const review=bankReview(d,item,undefined,placement,false);for(const node of reviewExtras)review.append(node.cloneNode(true))}}),bankReviewLink(item,placement));card.append(actions);return;
  }
  const a=state[item.item_id]??=({selected:[],hints:0,viewed:false,result:null,id:bankSubmissionId(),done:false});
  const group=bankChoices(card,item,a.selected,v=>{a.selected=v},a.done);
@@ -362,6 +388,131 @@ function initTopic01Selfcheck(){
  prev.onclick=()=>{if(cursor>0){cursor--;render()}};next.onclick=()=>{if(cursor<items.length-1){cursor++;render()}};render();topic01Ready("selfcheck");
 }
 
+
+// Shared learner controls: all active Topics use the CĐ01 scoring/disclosure
+// functions above. Legacy wave scripts own only approved Knowledge tab layout.
+function bankMountKnowledge(layout){
+ const ps=bankPlacements("KNOWLEDGE_FIRST_TRY"),labels=[...layout.querySelectorAll("strong[data-slm-topic-first-try]")],state={};
+ if(labels.length!==ps.length)throw Error("TOPIC_FIRST_TRY_BINDING_COUNT "+bankTopic);
+ const byId=new Map(ps.map(p=>[p.item_id,p])),seen=new Set();
+ const jobs=labels.map(strong=>{
+  const p=byId.get(strong.dataset.slmTopicFirstTry),label=strong.closest("p");
+  if(!p||seen.has(p.item_id)||strong.dataset.slmTopicOutcome!==p.outcome_id||!label||label.querySelector(":scope > strong")!==strong)throw Error("TOPIC_FIRST_TRY_IDENTITY "+strong.dataset.slmTopicFirstTry);
+  seen.add(p.item_id);
+  const nodes=[];let n=label.nextSibling;
+  while(n&&!(n.nodeType===1&&n.tagName==="DETAILS")){if(n.nodeType===1&&n.matches("h2,h3,h4"))throw Error("TOPIC_FIRST_TRY_BOUNDARY "+p.item_id);nodes.push(n);n=n.nextSibling;}
+  if(!n||n.querySelector("summary")?.textContent.trim()!=="Đối chiếu")throw Error("TOPIC_FIRST_TRY_DISCLOSURE "+p.item_id);
+  return{strong,label,nodes:[...nodes,n],p,item:bankRecord(p.item_id)};
+ });
+ for(const {strong,label,nodes,p,item} of jobs){
+  const card=el("article","thpt-r4-reviewed-formative-card");card.dataset.thptCanonicalItem=item.item_id;card.dataset.cd01FirstTry=p.outcome_id;card.dataset.slmTopicFirstTry=item.item_id;
+  while(strong.nextSibling)strong.nextSibling.remove();
+  label.after(card);for(const n of nodes){if(n.nodeType===1)clearMath(n);n.remove()}
+  const render=()=>{clearMath(card);card.replaceChildren();bankPracticeCard(card,item,state,render,p);typeset(card)};render();
+ }
+}
+function bankOpenKnowledgeOutcome(layout){
+ const wanted=new URLSearchParams(location.search).get("outcome");
+ if(!wanted||!/^[A-Z0-9_-]+$/.test(wanted))return;
+ const target=[...layout.querySelectorAll("[data-cd01-first-try]")].find(n=>n.dataset.cd01FirstTry===wanted);
+ if(!target)return;
+ const outer=target.closest(".thpt-r4-knowledge-module-panel"),sub=target.closest(".thpt-r4-knowledge-content-panel");
+ for(const panel of [outer,sub])if(panel?.id)[...layout.querySelectorAll("[aria-controls]")].find(b=>b.getAttribute("aria-controls")===panel.id)?.click();
+}
+function bankMountPractice({first,last,nodes,renderSourceDisclosure}){
+ const golden=window.THPT_GOLDEN_RUNTIME;
+ if(!golden?.bindDialog||!golden?.bindPager||!golden?.renderNav||!golden?.publicOnly)throw Error("TOPIC_GOLDEN_RUNTIME_MISSING");
+ const ps=bankPlacements("PRACTICE"),groups=[],byGroup=new Map(),state={};
+ for(const p of ps){
+  if(!p.group_id||!p.group_title)throw Error("TOPIC_GROUP_MISSING "+p.item_id);
+  let g=byGroup.get(p.group_id);
+  if(!g){g={title:p.group_title,items:[]};groups.push(g);byGroup.set(p.group_id,g)}
+  if(g.title!==p.group_title)throw Error("TOPIC_GROUP_TITLE "+p.group_id);
+  g.items.push({placement:p,record:bankRecord(p.item_id)});
+ }
+ if(!groups.length||!first||!last)throw Error("TOPIC_PRACTICE_BOUNDARY");
+ golden.publicOnly();
+ // Keep the original source inert for history/rollback until R04; never read
+ // its keys as a fallback for canonical scoring. Keep reviewed radar context.
+ const radarContext=bankTopic==="CD18"?nodes.filter(n=>n.nodeType===1&&n.tagName==="P"&&["Vận dụng tổng hợp — radar và hành trình bay","Bối cảnh liên thông."].includes(n.querySelector(":scope > strong")?.textContent.trim())).map(cloneSource):[];
+ const radarReview=[];
+ if(bankTopic==="CD18"){
+  if(radarContext.length!==2||!ps.some(p=>p.item_id==="THPT-TOP18-W07"))throw Error("TOPIC_RADAR_CONTEXT_HOLD");
+  // The historical LIVE projection adds a reviewed illustration and its reading
+  // guidance to the canonical Written solution. Retain that resource, not the
+  // duplicate answer. Bind by exact asset and surrounding reviewed labels.
+  const asset="FIG-TOP18-RADAR-TRAJECTORY-OXYZ-R00.svg";
+  const candidates=nodes.filter(n=>n.nodeType===1&&n.tagName==="DETAILS"&&([ ...n.querySelectorAll("img")].some(img=>img.getAttribute("src")?.endsWith("/"+asset))||n.textContent.includes("/"+asset+")")));
+  if(candidates.length!==1||typeof renderSourceDisclosure!=="function")throw Error("TOPIC_RADAR_FIGURE_SOURCE_HOLD "+candidates.length);
+  // The established W4 converter handles Markdown nested in HTML details,
+  // including the exact signed radar SVG. Extract only supplementary material.
+  const converted=renderSourceDisclosure(candidates[0]);
+  const children=[...converted.children],labels=["Đối chiếu bằng hình sau khi tự giải:","Đọc hình nền trắng:"];
+  const before=children.filter(n=>n.querySelector(":scope > strong")?.textContent.trim()===labels[0]);
+  const figure=children.filter(n=>[...n.querySelectorAll("img")].some(img=>img.getAttribute("src")?.endsWith("/"+asset)));
+  const after=children.filter(n=>n.querySelector(":scope > strong")?.textContent.trim()===labels[1]);
+  if(before.length!==1||figure.length!==1||after.length!==1||children.indexOf(before[0])>=children.indexOf(figure[0])||children.indexOf(figure[0])>=children.indexOf(after[0]))throw Error("TOPIC_RADAR_FIGURE_BINDING_HOLD "+JSON.stringify({before:before.length,figure:figure.length,after:after.length}));
+  radarReview.push(...[before[0],figure[0],after[0]].map(cloneSource));
+ }
+ const hub=el("section","topic01-golden-hub topic-w1-practice-hub"),grid=el("div","thpt-r4-practice-sections topic01-golden-grid"),shelf=el("div","topic-w1-source-shelf");
+ hub.dataset.topicW1Practice="1";hub.dataset.slmTopicBank="practice";hub.append(el("h1","","Luyện tập"),grid);
+ shelf.hidden=true;shelf.setAttribute("aria-hidden","true");last.before(hub,shelf);parkSource(shelf,nodes);
+ const buttons=groups.map((g,i)=>{
+  const wrap=el("section","thpt-r4-practice-lesson"),header=el("div","thpt-r4-practice-lesson-header"),meta=el("div","");
+  wrap.dataset.thptGrade="10";meta.append(el("p","thpt-r4-practice-class","Chuyên đề "+bankTopic.slice(2)+" · Nhóm "+(i+1)),el("h2","",g.title.replace(/^\d+\.\s*/,"")));
+  header.append(el("span","thpt-r4-lesson-number",String(i+1)),meta);
+  const inner=el("div","thpt-r4-practice-card-grid topic01-single-card"),card=el("section","thpt-r4-practice-card"),desc=el("div","");
+  desc.append(el("p","","Tự làm rồi kiểm tra kết quả và cách giải."),el("p","",g.items.length+" bài luyện tập"));
+  const open=el("button","thpt-r4-practice-open","✎ Luyện tập");open.type="button";open.dataset.topicW1PracticeCard=String(i+1);
+  card.append(desc,open);inner.append(card);wrap.append(header,inner);grid.append(wrap);return open;
+ });
+ const dialog=el("dialog","thpt-r4-practice-dialog topic01-practice-dialog topic-w1-practice-dialog");
+ dialog.dataset.topicW1Dialog="1";dialog.setAttribute("aria-label","Luyện tập Chuyên đề "+bankTopic.slice(2));
+ const bar=el("div","thpt-r4-modal-top"),badge=el("span","thpt-r4-modal-lesson-badge","1"),heading=el("div","thpt-r4-modal-heading"),title=el("h2","");
+ heading.append(el("p","thpt-r4-modal-meta","CĐ"+bankTopic.slice(2)+" · LUYỆN TẬP"),title);
+ const close=el("button","topic-w1-close","Đóng ×");close.type="button";close.dataset.thptModalClose="";close.setAttribute("aria-label","Đóng bài luyện tập");
+ bar.append(badge,heading,close);const body=el("div","thpt-r4-modal-main");dialog.append(bar,body);document.body.append(dialog);
+ let group=0,cursor=0,pager;
+ const lifecycle=golden.bindDialog({dialog,closeButton:close,getReturnFocus:()=>buttons[group]});
+ const prev=el("button","","← Bài trước"),next=el("button","","Bài tiếp →");prev.type=next.type="button";
+ const render=()=>{
+  const g=groups[group],q=g.items[cursor];clearMath(body);body.replaceChildren();
+  badge.textContent=String(group+1);title.textContent=g.title.replace(/^\d+\.\s*/,"");
+  body.append(el("p","thpt-r4-modal-progress","Câu "+(cursor+1)+" / "+g.items.length));
+  const nav=el("div","thpt-r4-modal-question-nav");golden.renderNav({container:nav,count:g.items.length,index:cursor,label:i=>String(i+1),onSelect:i=>{cursor=i;render()}});body.append(nav);
+  const card=el("article","md-typeset thpt-r4-reviewed-formative-card topic-w1-question-body");card.dataset.topicW1CurrentItem=String(q.placement.order);card.dataset.thptCanonicalItem=q.record.item_id;card.append(el("h3","","Bài "+q.placement.order+"."));
+  const label=el("p","topic-w1-stem-label");label.append(el("strong","","Đề bài"));card.append(label);
+  if(q.record.item_id==="THPT-TOP18-W07")radarContext.forEach(n=>card.append(n.cloneNode(true)));
+  bankPracticeCard(card,q.record,state,render,q.placement,q.record.item_id==="THPT-TOP18-W07"?radarReview:[]);body.append(card);
+  const footer=el("div","thpt-r4-modal-buttons");footer.append(prev,next);body.append(footer);pager?.sync();typeset(card);
+ };
+ pager=golden.bindPager({prev,next,getIndex:()=>cursor,getCount:()=>groups[group].items.length,go:i=>{cursor=i;render()}});
+ buttons.forEach((button,i)=>button.addEventListener("click",()=>{group=i;cursor=0;render();lifecycle.open(button)}));
+ const request=new URLSearchParams(location.search).get("item");
+ if(request){const i=groups.findIndex(g=>g.items.some(q=>q.record.item_id===request));if(i>=0){group=i;cursor=groups[i].items.findIndex(q=>q.record.item_id===request);render();lifecycle.open(buttons[i])}}
+}
+function bankMountSelfcheck({first,last,nodes}){
+ const ps=bankPlacements("SELF_CHECK"),items=ps.map(p=>bankRecord(p.item_id));
+ if(!items.length||items.some(q=>q.exercise_type!=="INTERACTIVE")||!first||!last)throw Error("TOPIC_SELF_CHECK_BOUNDARY");
+ // publicOnly() protects formative modals on every self-check route.
+ // Whole-submit uses the existing separately route-locked Topic scoring API,
+ // exactly as CĐ01. Never relax the global assessment/modal guard.
+ const runtime=window.THPT_GOLDEN_RUNTIME;
+ if(!runtime?.submitTopicChoices||!topicRoute||!location.pathname.match(/\/thpt-preview\/chuyen-de\/cd(?:0[2-9]|1[0-9]|2[0-2])\/tu-kiem-tra\/(?:index\.html)?$/)||bankPreview()?.topic!==bankTopic)throw Error("TOPIC_PUBLIC_END_ROUTE_HOLD");
+ const root=el("section","topic-w1-selfcheck");root.dataset.topicW1Selfcheck="1";root.dataset.g10ChapterSelfcheck="TOP"+bankTopic.slice(2);root.dataset.g10scBound="topic-public-bank";root.dataset.slmTopicBank="selfcheck";
+ root.append(el("h2","g10sc-heading","Tự kiểm tra chuyên đề "+bankTopic.slice(2)),el("p","g10sc-notice","Chọn đáp án, có thể sửa trước khi nộp. Sau khi nộp toàn bài, em nhận kết quả và lời giải. Đây là bài học công khai, không phải khảo thí độc lập."));
+ const note=document.querySelector(".topic-w1-assessment-note");if(note)note.textContent="Tự kiểm tra công khai · chấm điểm sau khi nộp toàn bài.";
+ const progress=el("p","g10sc-progress"),nav=el("div","g10sc-jump"),body=el("section","g10sc-body"),controls=el("div","g10sc-controls"),prev=el("button","g10sc-button","Câu trước"),next=el("button","g10sc-button","Câu tiếp");
+ prev.type=next.type="button";controls.append(prev,next);root.append(progress,nav,body,controls,el("p","g10sc-notice","Học liệu được xây dựng dựa trên SGK Toán Kết nối tri thức với cuộc sống."));
+ const shelf=el("div","topic-w1-source-shelf");shelf.hidden=true;shelf.setAttribute("aria-hidden","true");last.before(root,shelf);parkSource(shelf,nodes);
+ bankSelfcheck(root,items,progress,nav,body,controls,prev,next);
+}
+window.SLMTopicBank=Object.freeze({
+ active:()=>bankTopic!=="CD01"&&!!bankPreview(),
+ mountKnowledge:bankMountKnowledge,openKnowledgeOutcome:bankOpenKnowledgeOutcome,
+ mountPractice:bankMountPractice,mountSelfcheck:bankMountSelfcheck
+});
+
 // Preview-only readback of the same existing evidence counters.
  // Canonical IDs are unique across placements; never sum a shared item twice.
  // Skill totals are existing aggregate counters, not a new Mastery algorithm.
@@ -389,6 +540,17 @@ function initTopic01Selfcheck(){
   const intro=h.nextElementSibling;
   if(intro?.tagName==="P"&&intro.textContent.includes("tính năng đánh giá chính thức"))intro.remove();
   h.after(root);
+  const aggregate=document.getElementById("slm-topic-progress-index");
+  if(aggregate){
+   const index=JSON.parse(aggregate.textContent),summary=el("section");summary.dataset.slmTopicProgress="1";
+   summary.append(el("h2","","Tiến độ 22 chuyên đề"),el("p","","Mỗi bài dùng chung chỉ được tính một lần trong tổng kết toàn bộ chuyên đề."));
+   const ids=[...new Set(Object.values(index).flat())],list=el("ul");
+   const metric=group=>group.reduce((a,id)=>{const r=data.questions[id]||{};return [a[0]+Number(num(r.attempted)>0),a[1]+num(r.attempted),a[2]+num(r.correct)]},[0,0,0]);
+   const totals=metric(ids);const all=el("p","","Đã làm "+totals[0]+"/"+ids.length+" bài · "+totals[2]+"/"+totals[1]+" lượt đúng");all.dataset.slmTopicUnique=String(ids.length);summary.append(all);
+   for(const [topic,group] of Object.entries(index)){
+    const [done,attempts,right]=metric(group),li=el("li"),a=el("a","","CĐ"+topic.slice(2));a.href="../chuyen-de/"+topic.toLowerCase()+"/kien-thuc/";li.append(a,document.createTextNode(": "+done+"/"+group.length+" bài · "+right+"/"+attempts+" lượt đúng"));list.append(li);
+   }summary.append(list);root.before(summary);
+  }
  }
  const launch=()=>{initTopic01Selfcheck();initTopic01Practice();init();bankProgress();};
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",launch,{once:true});else launch();
