@@ -190,7 +190,7 @@ def projection_records(raw):
         def visit(value):
             if isinstance(value,dict):
                 ident=value.get("item_id") or value.get("itemId") or value.get("id")
-                if isinstance(ident,str) and re.fullmatch(r"[A-Z0-9-]+",ident):
+                if isinstance(ident,str) and re.fullmatch(r"[A-Z0-9-]+",ident) and isinstance(value.get("stem"),str):
                     result[ident].append(value)
                 for v in value.values():
                     if isinstance(v,(dict,list)):
@@ -201,6 +201,57 @@ def projection_records(raw):
         visit(obj)
         pos=start+used
     return result
+
+
+def first_try_fields(raw,ident):
+    """Exact item marker + associated public stem/disclosure, not surrounding lesson."""
+    if raw is None:
+        return None
+    marker=re.compile(r"<!--\s*(?:CANONICAL_ITEM_ID|ITEM_ID)\s*:\s*"+re.escape(ident)+r"\s*;[^>]*?-->")
+    ms=list(marker.finditer(raw))
+    label=r"\*\*Vận dụng\.?\*\*"
+    if len(ms)==1:
+        m=ms[0]
+        tail=raw[m.end():]
+        close=re.match(r"[\s\S]*?<details\b[^>]*>\s*<summary>Đối chiếu</summary>([\s\S]*?)</details>",tail,re.I)
+        if not close:
+            return None
+        pre=tail[:close.start(1)]
+        lead=pre.split("<details",1)[0]
+        if re.match(r"\s*"+label,lead):
+            stem=re.sub(r"^\s*"+label+r"\s*","",lead)
+        elif not lead.strip():
+            prefix=raw[:m.start()]
+            labels=list(re.finditer(label,prefix))
+            if not labels:
+                return None
+            stem=prefix[labels[-1].end():]
+        else:
+            return None
+        if not stem.strip() or re.search(r"<!--|<details|</details|(?m:^#{1,6}\s)",stem):
+            return None
+        # Split D6 separately while preserving all other text in solution.
+        parts=re.split(r"\*\*Kiểm lỗi\*\*",close.group(1),maxsplit=1)
+        return {"stem":normalize(stem),"solution":normalize(parts[0]),"D6":normalize(parts[1]) if len(parts)>1 else None,
+                "marker":normalize(m.group())}
+    # SGK Model B uses a hidden canonical span after the stem, then an admonition.
+    spans=list(re.finditer(r'<span\b[^>]*data-thpt-first-try-id="'+re.escape(ident)+r'"[^>]*></span>',raw))
+    if len(spans)!=1:
+        return None
+    m=spans[0]
+    prefix=raw[:m.start()]
+    labels=list(re.finditer(label,prefix))
+    if not labels:
+        return None
+    stem=prefix[labels[-1].end():]
+    if not stem.strip() or re.search(r"<!--|<details|</details|(?m:^#{1,6}\s)",stem):
+        return None
+    tail=raw[m.end():]
+    ad=re.match(r'\s*\?\?\? question "[^"\n]+"\s*\n((?:[ \t]*\n|[ \t]{8,}[^\n]*\n?)+)',tail)
+    if not ad or not ad.group(1).strip():
+        return None
+    return {"stem":normalize(stem),"solution":normalize(ad.group(1)),"marker":normalize(m.group())}
+
 
 def canonical_projection_delta(items,source_changes,links):
     """Three-way comparison: historical projection, LIVE projection, candidate.
@@ -232,6 +283,14 @@ def canonical_projection_delta(items,source_changes,links):
                 details.append({"id":ident,"path":path,"status":"EXISTING_RECONCILIATION" if rec.get("baseline")==LIVE else "PUBLIC_FIELDS_CHANGED",
                                 "fields":changed})
                 continue
+            if path.endswith(".md") and candidate["exercise_type"]=="INTERACTIVE":
+                af,bf=first_try_fields(old,ident),first_try_fields(live,ident)
+                if af and bf:
+                    fields={k:{"old":af.get(k),"live":bf.get(k),"candidate":candidate.get(k)}
+                            for k in sorted(set(af)|set(bf)) if af.get(k)!=bf.get(k)}
+                    status="PUBLIC_FIRST_TRY_IDENTICAL" if not fields else "PUBLIC_FIRST_TRY_MARKER_ONLY" if set(fields)=={"marker"} else "PUBLIC_FIRST_TRY_FIELDS_CHANGED"
+                    details.append({"id":ident,"path":path,"status":status,"fields":fields})
+                    continue
             if candidate["exercise_type"]=="WRITTEN" and live is not None:
                 ab,ae=resolve_written_source(old,ident)
                 bb,be=resolve_written_source(live,ident)
@@ -254,7 +313,14 @@ def test_projection_records():
     assert projection_records(raw)[ident]==[obj]
     assert projection_records(raw.replace('"item_id"','item_id')).get(ident)==None
     assert len(projection_records(raw+raw)[ident])==2
-    assert projection_records(json.dumps({"records":[obj]}))[ident]==[obj]
+    assert projection_records(json.dumps({"records":[obj],"end_references":[{"item_id":ident}]}))[ident]==[obj]
+    prefix="<!-- ITEM_ID: "+ident+"; ROLE: TOPIC_FIRST_TRY -->"
+    disclosure='<details markdown="1"><summary>Đối chiếu</summary>sol\n**Kiểm lỗi**\nD6</details>'
+    assert first_try_fields(prefix+"\n**Vận dụng**\nq\n"+disclosure,ident)["stem"]=="q"
+    assert first_try_fields("**Vận dụng**\nq\n"+prefix+"\n"+disclosure,ident)["solution"]=="sol"
+    sgk='    **Vận dụng.** q\n    <span data-thpt-first-try-id="'+ident+'" hidden></span>\n\n    ??? question "review"\n\n        sol\n\n    ### next'
+    assert first_try_fields(sgk,ident)["solution"]=="sol"
+    assert first_try_fields(prefix+"\n**Vận dụng**\nq\n"+disclosure,ident+"-OTHER") is None
 
 
 def main():
