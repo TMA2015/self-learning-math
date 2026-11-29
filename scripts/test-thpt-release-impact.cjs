@@ -1053,12 +1053,31 @@ const BANK_INTAKE_PR_PATHS = new Set([
  "scripts/test-thpt-shared-bank-intake-browser.cjs",
  "scripts/test-thpt-shared-bank-scoring.cjs"
 ]);
+// Exact deploy recovery: only routing metadata may differ from the tested product.
+const BANK_RELEASE_RECOVERY_BASE="e4a24f2891f9286e12a2f02b0c92f6fe5eb38c1e";
+const BANK_RELEASE_APPROVED_HEAD="bc6a6d4b3311ba3016ef1c451fdd2c36249c2158";
+const BANK_RELEASE_ORIGINAL_BASE="a299a0a8756a90bfc8f5112ebc2e302f06dd8db8";
+const BANK_RELEASE_RECOVERY_FILES=new Set(["scripts/test-thpt-release-impact.cjs",".github/workflows/deploy.yml",".github/workflows/thpt-deploy-scope-safety-qa.yml",".github/workflows/thpt-topic-rw1-math-qa.yml"]);
+function isExactBankReleaseRecovery(files,base){
+ return base===BANK_RELEASE_RECOVERY_BASE&&files.length===BANK_RELEASE_RECOVERY_FILES.size&&new Set(files).size===files.length&&files.every(p=>BANK_RELEASE_RECOVERY_FILES.has(p));
+}
+function proveBankReleaseRecovery(){
+ const git=(...args)=>require("node:child_process").execFileSync("git",args,{encoding:"utf8"}).trim();
+ assert.equal(process.env.BASE_SHA,BANK_RELEASE_RECOVERY_BASE,"Exact failed deployment base required");
+ assert.equal(git("rev-parse",BANK_RELEASE_APPROVED_HEAD+"^{tree}"),git("rev-parse",BANK_RELEASE_RECOVERY_BASE+"^{tree}"),"Approved PR and merged product tree differ");
+ const original=git("diff","--no-renames","--name-only",BANK_RELEASE_ORIGINAL_BASE,BANK_RELEASE_APPROVED_HEAD).split("\n").filter(Boolean);
+ assert.equal(classify(original,{prIntake:true}).impact,"SCOPED_SHARED_BANK_INTAKE_PR","Prior PR must have exact bank intake scope");
+ const changed=git("diff","--no-renames","--name-only",BANK_RELEASE_APPROVED_HEAD,"HEAD").split("\n").filter(Boolean);
+ assert(isExactBankReleaseRecovery(changed,process.env.BASE_SHA),"Non-QA changes in recovery");
+ console.log("PASS exact #1143 product tree and scoped intake; only four routing files differ");
+}
 function classify(paths,{manual=false,base="",prIntake=false}={}){
  const files=paths.map(s=>s.trim()).filter(Boolean);
  if(manual)return {impact:"FULL",full_suite:"true",changed_lessons:"",reason:"MANUAL_FULL_REQUEST"};
  if(!files.length)return {impact:"FULL",full_suite:"true",changed_lessons:"",reason:"EMPTY_DIFF"};
  if(files.some(x=>x.includes("..")||x.includes("\\")||x.startsWith("/")))
   return {impact:"FULL",full_suite:"true",changed_lessons:"",reason:"UNSAFE_PATH"};
+ if(isExactBankReleaseRecovery(files,base))return {impact:"SCOPED_SHARED_BANK_RELEASE",full_suite:"false",changed_lessons:"",reason:"OWNER_1091_BANK_DEPLOY_RECOVERY"};
  if(prIntake && files.length===BANK_INTAKE_PR_PATHS.size && new Set(files).size===files.length && files.every(p=>BANK_INTAKE_PR_PATHS.has(p)))
   return {impact:"SCOPED_SHARED_BANK_INTAKE_PR",full_suite:"false",changed_lessons:"",reason:"OWNER_1091_PRE_CUTOVER_QA"};
  if(files.length===GOVERNANCE_20261128.size&&new Set(files).size===files.length&&files.every(p=>GOVERNANCE_20261128.has(p)))
@@ -1787,6 +1806,12 @@ function selfTest(){
  // lane, never the exceptional single-B16 profile.
  assert.notEqual(classify([B16_LESSON,"docs/thpt-preview/sgk/chuong-vii/bai-19.md"]).impact,
   "SCOPED_G10_B16","multiple lessons cannot claim the B16-only profile");
+ const recoveryBank=[...BANK_RELEASE_RECOVERY_FILES];
+ assert.equal(classify(recoveryBank,{base:BANK_RELEASE_RECOVERY_BASE}).impact,"SCOPED_SHARED_BANK_RELEASE");
+ assert.notEqual(classify(recoveryBank,{base:"0".repeat(40)}).impact,"SCOPED_SHARED_BANK_RELEASE");
+ assert.notEqual(classify(recoveryBank.slice(1),{base:BANK_RELEASE_RECOVERY_BASE}).impact,"SCOPED_SHARED_BANK_RELEASE");
+ assert.equal(classify(recoveryBank,{base:BANK_RELEASE_RECOVERY_BASE,manual:true}).impact,"FULL");
+ for(const p of ["docs/assets/javascripts/firebase-gemini-v1.js","docs/assets/data/assessment/private.json","mkdocs.yml"])assert.notEqual(classify([...recoveryBank,p],{base:BANK_RELEASE_RECOVERY_BASE}).impact,"SCOPED_SHARED_BANK_RELEASE");
  const bankIntake=[...BANK_INTAKE_PR_PATHS];
  assert.equal(classify(bankIntake,{prIntake:true}).impact,"SCOPED_SHARED_BANK_INTAKE_PR");
  assert.equal(classify(bankIntake).impact,"FULL","Push/default must retain existing deployment gates");
@@ -1803,6 +1828,7 @@ if(require.main===module){
  else if(process.argv.includes("--prove-w3a-refresh"))proveW3aRefresh();
  else if(process.argv.includes("--prove-w2b-refresh"))proveW2bRefresh();
  else if(process.argv.includes("--prove-w2a-refresh"))proveW2aRefresh();
+ else if(process.argv.includes("--prove-bank-release-recovery"))proveBankReleaseRecovery();
  else if(process.argv.includes("--prove-w1-recovery"))proveW1Recovery();
  else if(process.argv.includes("--prove-topic-w1-refresh"))proveTopicW1Refresh();
  else if(process.argv.includes("--prove-topic01-refresh"))proveTopic01Refresh();
@@ -1820,7 +1846,7 @@ if(require.main===module){
   const sgkSourceOnly=isSgkSourceOnlyQA(files.map(x=>x.trim()).filter(Boolean),out);
   // CI migration itself must exercise the new renderer against the most recent
   // owner-P2 accepted Golden baseline (B14), even though its paths are global.
-  const qaSmoke=!["SCOPED_TOPIC_RW1","SCOPED_TOPIC_SHARED_MATH","SCOPED_SHARED_BANK_INTAKE_PR"].includes(out.impact)&&files.some(x=>[
+  const qaSmoke=!["SCOPED_TOPIC_RW1","SCOPED_TOPIC_SHARED_MATH","SCOPED_SHARED_BANK_INTAKE_PR","SCOPED_SHARED_BANK_RELEASE"].includes(out.impact)&&files.some(x=>[
    ".github/workflows/thpt-scoped-release-qa.yml",
    "scripts/test-thpt-scoped-lesson-browser.cjs",
    "scripts/test-thpt-release-impact.cjs"
