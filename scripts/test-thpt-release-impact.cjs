@@ -1448,7 +1448,9 @@ function selfTest(){
  assert.equal(classify([...refresh01,"mkdocs.yml"]).impact,"FULL");
  assert.equal(classify(refresh01,{manual:true}).impact,"FULL");
  const libraryUI=[...WRITTEN_LIBRARY_UI_FILES];
- if(fs.readFileSync("scripts/assemble-thpt-site.cjs","utf8").includes("BEGIN WRITTEN LIBRARY UI"))assert.equal(classify(libraryUI).reason,"OWNER_WRITTEN_LIBRARY_UI");
+ // Historical exact-blob fixture: a surviving UI marker is not an authorization for a later assembly revision.
+ if(isExactWrittenLibraryUI(libraryUI))assert.equal(classify(libraryUI).reason,"OWNER_WRITTEN_LIBRARY_UI");
+ else assert.equal(classify(libraryUI).impact,"FULL","Historical Written UI fixture must fail closed on a different assembly blob");
  assert.equal(classify([...libraryUI,"mkdocs.yml"]).impact,"FULL");
  assert.equal(classify(libraryUI,{manual:true}).impact,"FULL");
  assert.equal(classify([...backTop,"mkdocs.yml"]).impact,"FULL");
