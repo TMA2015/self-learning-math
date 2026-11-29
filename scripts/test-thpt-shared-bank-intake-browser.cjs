@@ -11,6 +11,45 @@ assert(["chromium","webkit"].includes(engine));
 const payload=JSON.parse(fs.readFileSync(process.env.BANK_PROJECTION,"utf8"));
 assert.equal(payload.status,"INTAKE_ONLY_NOT_PUBLIC");
 const pilot=JSON.parse(fs.readFileSync(require("node:path").join(require("node:path").dirname(process.env.BANK_PROJECTION),"cd01-adapter-candidate.json"),"utf8"));
+// Reuse the actual adapter's pure parsing functions; verify the entire generated
+// Written projection independently for source and TeX preservation, then sample
+// every structural presentation family in the actual browser.
+const runtimeSource=fs.readFileSync("docs/assets/javascripts/thpt-topic01-release-tabs-v1.js","utf8");
+const helperStart=runtimeSource.indexOf("const writtenMathPattern"),helperEnd=runtimeSource.indexOf("const bankWrittenSection");
+assert(helperStart>=0&&helperEnd>helperStart);
+const {writtenSections,writtenLayout,writtenMathPattern}=new Function(runtimeSource.slice(helperStart,helperEnd)+"return {writtenSections,writtenLayout,writtenMathPattern};")();
+const writtenMath=s=>[...s.matchAll(writtenMathPattern())].map(m=>m[0]);
+const noSpace=s=>s.replace(/\s/g,"");
+const expectedHint=s=>/^[ \t]*(?:[-*][ \t]+)?\*\*(?:Gợi ý|Hint)/im.test(s);
+const actualParts=q=>writtenSections(q.worked_solution).filter(p=>p.label||p.body.trim());
+const ownerWrittenIds=new Set(["THPT-TOP02-W01","THPT-G10-CHII-W03","THPT-G10-CHII-W04-ANCHOR","HPT-G10-CHVI-WRI-18-01"]);
+const writtenFormat=q=>[actualParts(q).map(p=>p.kind).join(","),/^[ \t]*[-*] \*\*/m.test(q.worked_solution),/<details\b/i.test(q.worked_solution),/\n\n/.test(q.worked_solution),writtenLayout(q.stem)!==q.stem].join("|");
+if(process.env.TOPIC_RELEASE_BATCH==="1"){
+ let count=0,hintCount=0;const ids=new Set(),formats=new Set();
+ for(let n=1;n<=22;n++){
+  const cd="cd"+String(n).padStart(2,"0");
+  const data=JSON.parse(fs.readFileSync(require("node:path").join(require("node:path").dirname(process.env.BANK_PROJECTION),cd+"-adapter-candidate.json"),"utf8"));
+  for(const q of Object.values(data.items).filter(q=>q.exercise_type==="WRITTEN")){
+   count++;ids.add(q.item_id);formats.add(writtenFormat(q));assert.equal(q.auto_grade,false,q.item_id);
+   const parts=writtenSections(q.worked_solution);
+   assert.equal(parts.map(p=>p.raw).join(""),q.worked_solution,q.item_id+" complete source");
+   assert.deepEqual(parts.flatMap(p=>writtenMath(p.label+p.body)),writtenMath(q.worked_solution),q.item_id+" section TeX");
+   const hasHint=parts.some(p=>p.kind==="hint");assert.equal(hasHint,expectedHint(q.worked_solution),q.item_id+" hint");hintCount+=Number(hasHint);
+   assert(parts.some(p=>["rubric","combined"].includes(p.kind)),q.item_id+" rubric");
+   for(const p of parts){
+    const original=p.label?p.raw.replace(/^[ \t]*(?:[-*][ \t]+)?\*\*[^*\n]+\*\*[ \t]*(?::[ \t]*)?/,""):p.raw;
+    assert.equal(p.body,original,q.item_id+" section body retained");
+   }
+   for(const raw of [q.stem,...parts.map(p=>p.body)]){
+    const layout=writtenLayout(raw);
+    assert.equal(noSpace(layout),noSpace(raw),q.item_id+" text");
+    assert.deepEqual(writtenMath(layout),writtenMath(raw),q.item_id+" layout TeX");
+   }
+  }
+ }
+ for(const id of ownerWrittenIds)assert(ids.has(id),id);
+ console.log("PASS Written source/layout preservation: "+count+" records, "+hintCount+" with hint, "+formats.size+" structural formats");
+}
 const base="http://127.0.0.1:8765";
 const key="toan-thcs-practice-v1";
 const pick=(collection,n)=>payload.placements[collection].map(p=>payload.items[p.item_id]).filter(q=>q.exercise_type==="INTERACTIVE").slice(0,n);
@@ -212,7 +251,8 @@ try{for(const width of [390,820,1440]){
   // All three routes of all remaining Topics in both engines at 820px; common
   // controls are also exercised at mobile and desktop on representative Topics.
   if(process.env.TOPIC_RELEASE_BATCH==="1"){
-   const ns=width===820?Array.from({length:21},(_,i)=>i+2):[2,9,17,22];
+   const ns=width===820?Array.from({length:21},(_,i)=>i+2):[2,3,9,17,22];
+   const seenWrittenFormats=new Set();
    const verifyMath=async(root,description)=>{
     const count=await root.locator(".ai-math-inline,.ai-math-display").count();
     if(count){
@@ -273,12 +313,45 @@ try{for(const width of [390,820,1440]){
     await card.locator("[data-cd01-bank-review]").waitFor({state:"visible"});
     await verifyMath(card.locator("[data-cd01-bank-review]"),topic+" Practice review");
     assert.equal(await raw(),JSON.stringify(after));
-    const written=rows("PRACTICE").find(x=>expected.items[x.item_id].exercise_type==="WRITTEN");
-    if(written){
+    const writtenRows=rows("PRACTICE").filter(x=>expected.items[x.item_id].exercise_type==="WRITTEN");
+    const samples=writtenRows.filter((x,i)=>{
+     const q=expected.items[x.item_id],format=writtenFormat(q);
+     const fresh=width===820&&!seenWrittenFormats.has(format);if(fresh)seenWrittenFormats.add(format);
+     return i===0||ownerWrittenIds.has(x.item_id)||fresh;
+    });
+    for(const written of samples){
+     const q=expected.items[written.item_id],parts=actualParts(q),hasHint=expectedHint(q.worked_solution);
      await go(route+"luyen-tap/?item="+encodeURIComponent(written.item_id));
      const w=page.locator('dialog[open] [data-thpt-canonical-item="'+written.item_id+'"]');
      await w.waitFor({state:"visible"});assert.equal(await w.locator("input,.thpt-r4-formative-submit").count(),0);
-     const before=await raw();await w.locator("summary").click();await w.locator("[data-cd01-bank-review]").waitFor({state:"visible"});assert(/rubric/i.test(await w.innerText()));assert.equal(await raw(),before);
+     const before=await raw(),hint=w.locator('details[data-cd01-disclosure="hint"]'),solution=w.locator('details[data-cd01-disclosure="solution"]'),stem=w.locator("[data-cd01-written-stem]");
+     assert.equal(await hint.count(),Number(hasHint),q.item_id+" hint button");
+     assert.equal(await solution.count(),1);
+     assert.equal(await w.locator("[data-cd01-written-section]").count(),0,"No hint or solution before opening");
+     await verifyMath(stem,q.item_id+" Written stem");
+     if(ownerWrittenIds.has(q.item_id)&&/\(a\)/.test(q.stem)&&/\(c\)/.test(q.stem)){
+      for(const marker of ["(a)","(b)","(c)"])assert((await stem.locator("p").allTextContents()).some(t=>t.trim().startsWith(marker)),q.item_id+" separate "+marker);
+     }
+     if(hasHint){
+      await hint.locator("summary").click();
+      await hint.locator('[data-cd01-written-section="hint"]').first().waitFor({state:"visible"});
+      assert.equal(await hint.locator('[data-cd01-written-section]').count(),parts.filter(p=>p.kind==="hint").length);
+      assert.equal(await w.locator("[data-cd01-bank-review]").count(),0,"Hint never opens solution");
+      await verifyMath(hint,q.item_id+" hint");
+      await hint.locator("summary").click();
+      assert.equal(await raw(),before,"Hint must not write");
+     }
+     await solution.locator("summary").click();
+     const review=w.locator("[data-cd01-bank-review]");await review.waitFor({state:"visible"});
+     assert.deepEqual(await review.locator("[data-cd01-written-section]").evaluateAll(ns=>ns.map(n=>n.dataset.cd01WrittenSection)),parts.filter(p=>p.kind!=="hint").map(p=>p.kind),q.item_id+" sections");
+     assert.equal(await review.locator('[data-cd01-written-section="hint"]').count(),0);
+     assert(/rubric/i.test(await review.innerText()),q.item_id);
+     assert(!/<\/?(?:details|summary)\b/i.test(await review.innerText()),q.item_id+" no literal markup");
+     await verifyMath(review,q.item_id+" Written review");
+     assert.equal(await raw(),before,"Written must not write");
+     await solution.locator("summary").click();
+     assert(!(await solution.getAttribute("open")!==null),q.item_id+" can close solution");
+     console.log("PASS Written "+engine+" "+width+" "+topic+" "+q.item_id+" "+writtenFormat(q));
     }
     if(topic==="CD18"){
      const radarId="THPT-TOP18-W07";

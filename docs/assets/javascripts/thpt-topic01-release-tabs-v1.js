@@ -169,6 +169,67 @@ const bankRich=(target,value)=>{
  }
  for(const n of target.querySelectorAll(".ai-math-inline,.ai-math-display"))n.classList.add("arithmatex");return target;
 };
+// Written display only: keep the canonical payload intact, including TeX and rubric.
+// Split only recognized top-level source labels; never guess a hint from solution prose.
+const writtenMathPattern=()=>/\\\([\s\S]*?\\\)|\\\[[\s\S]*?\\\]|\$\$[\s\S]*?\$\$|\$[^$\n]+?\$/g;
+const writtenMask=raw=>raw.replace(writtenMathPattern(),m=>m.replace(/[^\n]/g," "));
+const writtenSections=value=>{
+ const raw=String(value??""),masked=writtenMask(raw);
+ const pattern=/^[ \t]*(?:[-*][ \t]+)?\*\*((?:Gợi ý|Hint|Đáp án|Answer|Lời giải|Bài giải|Solution|Đối chiếu|Author-key|Rubric|Kiểm lỗi|Kiểm lại|D6|Misconception|Khi làm sai|Các bước cần đối chiếu|Xem lời giải|Điều kiện\/giới hạn|Depth note|Written|Chế độ|Không tự cấp điểm Mastery)[^*\n]*)\*\*[ \t]*(?::[ \t]*)?/gim;
+ const markers=[...raw.matchAll(pattern)].filter(m=>masked.slice(m.index,m.index+m[0].length).includes("**")&&(/:\s*$/.test(m[1])||/:\s*$/.test(m[0])||/^[ \t]*(?:\n|$)/.test(raw.slice(m.index+m[0].length))));
+ const parts=[];
+ if(!markers.length||markers[0].index>0){
+  const end=markers[0]?.index??raw.length,chunk=raw.slice(0,end);
+  if(chunk)parts.push({kind:"solution",label:"",body:chunk,raw:chunk});
+ }
+ for(let i=0;i<markers.length;i++){
+  const m=markers[i],end=markers[i+1]?.index??raw.length;
+  const label=raw.slice(m.index,m.index+m[0].length).match(/\*\*([^*\n]+)\*\*/)[1].trim();
+  const kind=/^(?:Gợi ý|Hint)\b/iu.test(label)||/^Gợi ý(?:[:\s(]|$)/iu.test(label)?"hint":
+   /^Rubric/i.test(label)?"rubric":/^(?:Kiểm lỗi|Kiểm lại|D6|Misconception|Khi làm sai)/i.test(label)?"check":
+   /^(?:Điều kiện\/giới hạn|Depth note|Written|Chế độ|Không tự cấp điểm Mastery)/i.test(label)?"note":
+   /rubric/i.test(label)?"combined":/^(?:Đáp án|Answer|Author-key)/i.test(label)&&!/lời giải/i.test(label)?"answer":"solution";
+  parts.push({kind,label,body:raw.slice(m.index+m[0].length,end),raw:raw.slice(m.index,end)});
+ }
+ return parts;
+};
+// Put genuine ordered subparts on separate paragraphs; do not split TeX,
+// references such as "ở (b)", or isolated mathematical point labels.
+const writtenLayout=(value,numeric=false)=>{
+ const raw=String(value??""),masked=writtenMask(raw);
+ const pattern=numeric?/\(([1-9][0-9]?)\)/g:/\(([a-h])\)|\b([a-h])\)/gi;
+ const markers=[...masked.matchAll(pattern)].filter(m=>{
+  if(!/^[ \t]+\S/.test(raw.slice(m.index+m[0].length)))return false;
+  const before=raw.slice(0,m.index);
+  return !before.trim()||/\n[ \t]*$/.test(before)||/(?:[.!?;:]|\\\))[ \t]+$/.test(before);
+ });
+ const starts=[];
+ for(let i=0;i<markers.length;i++){
+  const first=(markers[i][1]||markers[i][2]).toLowerCase();
+  if(first!==(numeric?"1":"a"))continue;
+  const group=[markers[i]];let next=numeric?2:98;
+  for(let j=i+1;j<markers.length;j++){
+   const key=(markers[j][1]||markers[j][2]).toLowerCase(),n=numeric?Number(key):key.charCodeAt(0);
+   if(n===next){group.push(markers[j]);next++}
+   else if(key===first)break;
+  }
+  if(group.length>1)starts.push(...group.map(m=>m.index));
+ }
+ let out=raw;
+ for(const i of [...new Set(starts)].sort((a,b)=>b-a))if(i>0)out=out.slice(0,i)+"\n\n"+out.slice(i);
+ return out;
+};
+const bankWrittenSection=(part)=>{
+ const node=el("section");node.dataset.cd01WrittenSection=part.kind;
+ if(part.label){const title=el("p");title.append(el("strong","",part.label));node.append(title)}
+ else if(part.kind==="solution"&&part.body.trim()){const title=el("p");title.append(el("strong","","Lời giải:"));node.append(title)}
+ // The eight reviewed CĐ12/13 records contain one nested Markdown disclosure.
+ // Its existing outer Golden solution panel supplies the disclosure; display the
+ // inner summary as a heading, never inject HTML or discard the actual solution.
+ const body=part.body.replace(/^[ \t]*<details markdown="1"><summary>([^<]+)<\/summary>[ \t]*$/gm,"**$1**").replace(/^[ \t]*<\/details>[ \t]*$/gm,"");
+ if(body.trim())node.append(bankRich(el("div"),writtenLayout(body,part.kind==="rubric")));
+ return node;
+};
 const bankSubmissionId=()=>{const bytes=new Uint8Array(16);crypto.getRandomValues(bytes);return "thpt-"+bankTopic.toLowerCase()+"-"+Array.from(bytes,b=>b.toString(16).padStart(2,"0")).join("")};
 const bankChoices=(root,item,selected,onChange,disabled=false)=>{
  const group=el("fieldset","thpt-r4-formative-choice-group");group.append(el("legend","",item.interaction.type==="MULTIPLE_CHOICE"?"Chọn tất cả đáp án đúng":"Chọn một đáp án"));
@@ -179,7 +240,9 @@ const bankReview=(root,item,result,placement=null,includeLink=true)=>{
  const review=el("section","thpt-r4-formative-reveal");review.dataset.cd01BankReview="1";
  if(result!==undefined)review.append(el("p","thpt-r4-formative-feedback",result?"Đúng!":"Chưa đúng."));
  if(item.exercise_type==="INTERACTIVE")review.append(bankRich(el("div"),"**Đáp án:** "+item.interaction.correct_option_ids.join(", ")));
- review.append(bankRich(el("div"),(bankTopic!=="CD01"&&item.exercise_type==="WRITTEN"?"":"**Lời giải:**\n")+item.worked_solution));
+ if(item.exercise_type==="WRITTEN"){
+  for(const part of writtenSections(item.worked_solution))if(part.kind!=="hint"&&(part.label||part.body.trim()))review.append(bankWrittenSection(part));
+ }else review.append(bankRich(el("div"),"**Lời giải:**\n"+item.worked_solution));
  const remediation=placement?.candidate_use?.remediation||item.remediation;
  if(remediation)review.append(bankRich(el("div"),"**Kiểm lỗi:** "+remediation));
  if(placement){const cu=placement.candidate_use,targets=cu?.related_practice_item_ids||[];for(let i=0;i<targets.length;i++){const id=targets[i],a=el("a","thpt-r4-remediation-link","Luyện Bài "+cu.practice_orders[i]);a.href="../luyen-tap/?item="+encodeURIComponent(id);a.dataset.cd01D6Target=id;review.append(a);}}
@@ -200,9 +263,15 @@ const bankDisclosure=(label,kind,onOpen)=>{
  return d;
 };
 const bankPracticeCard=(card,item,state,rerender,placement=null,reviewExtras=[])=>{
- card.dataset.cd01BankVersion=item.content_version;card.append(bankRich(el("div"),item.stem));
+ card.dataset.cd01BankVersion=item.content_version;
+ const stem=el("div");if(item.exercise_type==="WRITTEN")stem.dataset.cd01WrittenStem="1";
+ card.append(bankRich(stem,item.exercise_type==="WRITTEN"?writtenLayout(item.stem):item.stem));
  const actions=el("div","thpt-r4-formative-actions");
  if(item.exercise_type==="WRITTEN"){
+  const hints=writtenSections(item.worked_solution).filter(p=>p.kind==="hint");
+  if(hints.length)actions.append(bankDisclosure("💡 Gợi ý","hint",d=>{
+   if(!d.querySelector(".thpt-r4-formative-reveal")){const panel=el("div","thpt-r4-formative-reveal");for(const part of hints)panel.append(bankWrittenSection(part));d.append(panel)}
+  }));
   actions.append(bankDisclosure("📖 Đáp án / Lời giải","solution",d=>{if(!d.querySelector("[data-cd01-bank-review]")){const review=bankReview(d,item,undefined,placement,false);for(const node of reviewExtras)review.append(node.cloneNode(true))}}),bankReviewLink(item,placement));card.append(actions);return;
  }
  const a=state[item.item_id]??=({selected:[],hints:0,viewed:false,result:null,id:bankSubmissionId(),done:false});
