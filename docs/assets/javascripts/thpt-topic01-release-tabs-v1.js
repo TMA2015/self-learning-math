@@ -476,8 +476,12 @@ function bankMountPractice({first,last,nodes}){
 function bankMountSelfcheck({first,last,nodes}){
  const ps=bankPlacements("SELF_CHECK"),items=ps.map(p=>bankRecord(p.item_id));
  if(!items.length||items.some(q=>q.exercise_type!=="INTERACTIVE")||!first||!last)throw Error("TOPIC_SELF_CHECK_BOUNDARY");
- window.THPT_GOLDEN_RUNTIME.publicOnly();
- const root=el("div","");root.dataset.g10ChapterSelfcheck="TOP"+bankTopic.slice(2);root.dataset.g10scBound="topic-public-bank";root.dataset.slmTopicBank="selfcheck";
+ // publicOnly() protects formative modals on every self-check route.
+ // Whole-submit uses the existing separately route-locked Topic scoring API,
+ // exactly as CĐ01. Never relax the global assessment/modal guard.
+ const runtime=window.THPT_GOLDEN_RUNTIME;
+ if(!runtime?.submitTopicChoices||!topicRoute||!location.pathname.match(/\/thpt-preview\/chuyen-de\/cd(?:0[2-9]|1[0-9]|2[0-2])\/tu-kiem-tra\/(?:index\.html)?$/)||bankPreview()?.topic!==bankTopic)throw Error("TOPIC_PUBLIC_END_ROUTE_HOLD");
+ const root=el("section","topic-w1-selfcheck");root.dataset.topicW1Selfcheck="1";root.dataset.g10ChapterSelfcheck="TOP"+bankTopic.slice(2);root.dataset.g10scBound="topic-public-bank";root.dataset.slmTopicBank="selfcheck";
  root.append(el("h2","g10sc-heading","Tự kiểm tra chuyên đề "+bankTopic.slice(2)),el("p","g10sc-notice","Chọn đáp án, có thể sửa trước khi nộp. Sau khi nộp toàn bài, em nhận kết quả và lời giải. Đây là bài học công khai, không phải khảo thí độc lập."));
  const note=document.querySelector(".topic-w1-assessment-note");if(note)note.textContent="Tự kiểm tra công khai · chấm điểm sau khi nộp toàn bài.";
  const progress=el("p","g10sc-progress"),nav=el("div","g10sc-jump"),body=el("section","g10sc-body"),controls=el("div","g10sc-controls"),prev=el("button","g10sc-button","Câu trước"),next=el("button","g10sc-button","Câu tiếp");

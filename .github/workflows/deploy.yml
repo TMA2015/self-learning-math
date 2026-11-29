@@ -1036,7 +1036,13 @@ jobs:
             PR_HEAD="$PR_HEAD" node - "$RUNNER_TEMP/bank-runs.json" <<'NODE'
           const assert=require("node:assert/strict"),runs=require(process.argv[2]).workflow_runs;
           const names=["THPT Shared Bank Topic Intake (no deploy)","Roadmap PR Quality","THPT Topic Knowledge shared math and tab QA (no deploy)","THPT Safe Main Push Deploy Scope QA (no deploy)","Scoped SGK Lesson Release QA (no deploy)","THPT R4 MkDocs Preview QA (no deploy)","THPT Topic01 source-locked release QA (NO DEPLOY)"];
+          if(process.env.BASE_SHA==="adbc133387097bffe529bed0d9f322c50eafc887"){
+            names.push("THPT Topic W1 CĐ02–05 Golden Release QA (NO DEPLOY)","THPT Topic W2 CĐ06–11 Golden Release QA (NO DEPLOY)","THPT Topic W3 CĐ12–15 Golden Release QA (NO DEPLOY)","THPT Topic W4 CĐ16–18 Golden Release QA (NO DEPLOY)","THPT Topic W5 CĐ19–22 Golden Integration QA (NO DEPLOY)");
+          }
           for(const name of names){const r=runs.filter(r=>r.name===name&&r.head_sha===process.env.PR_HEAD&&r.event==="pull_request").sort((a,b)=>b.id-a.id)[0];assert(r&&r.status==="completed"&&r.conclusion==="success","Required exact PR QA missing: "+name);console.log("Verified "+name+" "+r.id)}
+          const browser=runs.filter(r=>r.name==="THPT R4 MkDocs Preview QA (no deploy)"&&r.head_sha===process.env.PR_HEAD&&r.event==="pull_request").sort((a,b)=>b.id-a.id)[0];
+          const jobs=JSON.parse(require("node:child_process").execFileSync("gh",["api","repos/"+process.env.GITHUB_REPOSITORY+"/actions/runs/"+browser.id+"/jobs?per_page=100"],{encoding:"utf8"})).jobs;
+          for(const engine of ["chromium","webkit"]){const job=jobs.find(j=>j.name==="Shared bank pre-cutover browser regression ("+engine+")");assert(job?.conclusion==="success"&&job.steps.some(s=>s.name==="Test real affected routes and public scoring API in isolated browser storage"&&s.conclusion==="success"),"Actual shared-bank browser gate missing: "+engine)}
           NODE
           fi
       - name: Build and check final public projection before publishing

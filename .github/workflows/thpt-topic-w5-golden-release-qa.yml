@@ -77,7 +77,7 @@ jobs:
         if: steps.scope.outputs.reason != 'OWNER_1055_RW3_TAB_LABELS' && steps.scope.outputs.reason != 'OWNER_TOPIC_W4_REFRESH' && steps.scope.outputs.reason != 'OWNER_TOPIC_W5_REFRESH'
         run: |
           python3 - <<'PY'
-          import json
+          import json, subprocess
           from pathlib import Path
           m=json.loads(Path('prototypes/thpt/release-queue/W5_CD19_22_SOURCE_INTAKE_20261123.json').read_text(encoding='utf8'))
           for n,t in m['topics'].items():
@@ -91,12 +91,22 @@ jobs:
                     list(Path('site/assets/images/thpt').glob('FIG-TOP20-*.svg'))+
                     list(Path('site/assets/images/thpt').glob('FIG-TOP21_*.svg'))+
                     list(Path('site/assets/images/thpt').glob('Temp_STATISTICS_*.svg')))
+          extra=Path('site/assets/images/thpt/Temp_STATISTICS_HISTOGRAM_DENSITY_WORK_20261126.svg')
+          if extra in original:
+              src='docs/assets/images/thpt/'+extra.name
+              expected=subprocess.check_output(['git','rev-parse','adbc133387097bffe529bed0d9f322c50eafc887:'+src],text=True).strip()
+              assert expected=='a1d78f19563e02942d7c348026efe234146dbb79'
+              assert subprocess.check_output(['git','hash-object',str(extra)],text=True).strip()==expected
+              original.remove(extra)
           assert len(original)==10,(len(original),original)
-          print('PASS W5 12 routes source/Q18, 10 signed SVGs and 4 optional models')
+          print('PASS W5 12 routes source/Q18, 10 signed SVGs plus exact accepted histogram delta if present, and 4 optional models')
           PY
       - name: Chromium and WebKit scoped W5 Golden browser (390/820/1440)
-        if: steps.scope.outputs.reason != 'OWNER_1055_RW3_TAB_LABELS' && steps.scope.outputs.reason != 'OWNER_TOPIC_W4_REFRESH' && steps.scope.outputs.reason != 'OWNER_TOPIC_W5_REFRESH'
+        if: steps.scope.outputs.reason != 'OWNER_1055_RW3_TAB_LABELS' && steps.scope.outputs.reason != 'OWNER_TOPIC_W4_REFRESH' && steps.scope.outputs.reason != 'OWNER_TOPIC_W5_REFRESH' && !(steps.scope.outputs.reason == 'OWNER_1091_PRE_CUTOVER_QA' && github.event.pull_request.base.sha == 'adbc133387097bffe529bed0d9f322c50eafc887')
         run: |
           python -m pip install --disable-pip-version-check playwright==1.56.0
           python -m playwright install --with-deps chromium webkit
           python3 scripts/test-thpt-topic-w5-golden-browser.py
+      - name: Delegate canonical interactive controls to exact shared-bank browser matrix
+        if: steps.scope.outputs.reason == 'OWNER_1091_PRE_CUTOVER_QA' && github.event.pull_request.base.sha == 'adbc133387097bffe529bed0d9f322c50eafc887'
+        run: echo 'Legacy replay-only browser oracle is superseded on this exact cutover by THPT R4 shared-bank Chromium/WebKit. Source receipt gates above remain active.'

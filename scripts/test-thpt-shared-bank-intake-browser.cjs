@@ -24,9 +24,21 @@ const sgkId="THPT-G10-B03-C01",correct=bankCtx.window.THPT_CHII_REVIEWED_FORMATI
 try{for(const width of [390,820,1440]){
  const context=await browser.newContext({viewport:{width,height:900}});
  try{
-  await context.route("**/*",r=>new URL(r.request().url()).origin===base?r.continue():r.abort());
+  await context.route("**/*",r=>{
+   const u=new URL(r.request().url());
+   if(u.origin===base)return r.continue();
+   const prefix="/npm/mathjax@3/es5/";
+   if(process.env.TOPIC_RELEASE_BATCH==="1"&&u.origin==="https://cdn.jsdelivr.net"&&u.pathname.startsWith(prefix)){
+    const relative=u.pathname.slice(prefix.length);
+    if(/^[A-Za-z0-9_./-]+$/.test(relative)&&!relative.split("/").includes("..")){
+     const p=require("node:path").resolve("node_modules/mathjax/es5",relative);
+     if(fs.existsSync(p)&&fs.statSync(p).isFile())return r.fulfill({path:p});
+    }
+   }
+   return r.abort();
+  });
   const page=await context.newPage();
-  const pageErrors=[];page.on("pageerror",e=>pageErrors.push(e.message));
+  const pageErrors=[],consoleErrors=[];page.on("pageerror",e=>pageErrors.push(e.message));page.on("console",m=>{if(m.type()==="error"&&/TOPIC_|GOLDEN_RUNTIME|HOLD/.test(m.text()))consoleErrors.push(m.text())});
   const go=async route=>{const res=await page.goto(base+route,{waitUntil:"domcontentloaded"});assert(res?.ok(),route);await page.waitForFunction(()=>!!window.THPT_GOLDEN_RUNTIME&&!!window.RoadmapLearnerEvidence);};
   const raw=()=>page.evaluate(k=>localStorage.getItem(k),key);
   await go("/thpt-preview/chuyen-de/cd01/luyen-tap/");
@@ -201,6 +213,19 @@ try{for(const width of [390,820,1440]){
   // controls are also exercised at mobile and desktop on representative Topics.
   if(process.env.TOPIC_RELEASE_BATCH==="1"){
    const ns=width===820?Array.from({length:21},(_,i)=>i+2):[2,9,17,22];
+   const verifyMath=async(root,description)=>{
+    const count=await root.locator(".ai-math-inline,.ai-math-display").count();
+    if(count){
+     await root.evaluate(n=>{n.dataset.slmQaMath="active"});
+     await page.waitForFunction(()=>{
+      const n=document.querySelector('[data-slm-qa-math="active"]');if(!n)return false;
+      const visible=e=>!e.closest("[hidden],details:not([open])");
+      return [...n.querySelectorAll(".ai-math-inline,.ai-math-display")].filter(visible).every(e=>e.querySelectorAll("mjx-container").length===1);
+     },null,{timeout:20000});
+     await root.evaluate(n=>delete n.dataset.slmQaMath);
+    }
+    assert.equal(await root.locator("mjx-merror,mjx-container mjx-container").count(),0,description);
+   };
    for(const n of ns){
     const t=String(n).padStart(2,"0"),topic="CD"+t,route="/thpt-preview/chuyen-de/cd"+t+"/";
     const expected=JSON.parse(fs.readFileSync(require("node:path").join(require("node:path").dirname(process.env.BANK_PROJECTION),"cd"+t+"-adapter-candidate.json"),"utf8"));
@@ -211,11 +236,30 @@ try{for(const width of [390,820,1440]){
     const first=page.locator("article[data-slm-topic-first-try]");
     await first.first().waitFor({state:"attached"});
     assert.deepEqual((await first.evaluateAll(a=>a.map(x=>x.dataset.thptCanonicalItem))).sort(),rows("KNOWLEDGE_FIRST_TRY").map(x=>x.item_id).sort(),topic+" FirstTry identity");
+    const firstPlacement=rows("KNOWLEDGE_FIRST_TRY")[0],firstItem=expected.items[firstPlacement.item_id];
+    await go(route+"kien-thuc/?outcome="+encodeURIComponent(firstPlacement.outcome_id));
+    const activeFirst=page.locator('article[data-slm-topic-first-try="'+firstItem.item_id+'"]');
+    await activeFirst.waitFor({state:"visible"});await verifyMath(activeFirst,topic+" FirstTry");
+    const beforeFirst=await raw();
+    for(const id of firstItem.interaction.correct_option_ids)await activeFirst.locator('input[value="'+id+'"]').check();
+    await activeFirst.locator(".thpt-r4-formative-submit").click();
+    assert.equal(await activeFirst.locator(".cd01-submit-row [role=status]").innerText(),"Đúng!",topic);
+    assert.equal(await activeFirst.locator("[data-cd01-bank-review]").count(),0);
+    const afterFirst=await raw();
+    assert.equal(JSON.parse(afterFirst).questions[firstItem.item_id].attempted,(JSON.parse(beforeFirst).questions[firstItem.item_id]?.attempted||0)+1);
+    await activeFirst.locator('details[data-cd01-disclosure="solution"] summary').click();
+    const firstReview=activeFirst.locator("[data-cd01-bank-review]");await firstReview.waitFor({state:"visible"});await verifyMath(firstReview,topic+" FirstTry review");
+    const links=await firstReview.locator("[data-cd01-d6-target]").evaluateAll(nodes=>nodes.map(n=>({id:n.dataset.cd01D6Target,href:n.getAttribute("href")})));
+    assert.deepEqual(links,firstPlacement.candidate_use.related_practice_item_ids.map(id=>({id,href:"../luyen-tap/?item="+encodeURIComponent(id)})));
+    await firstReview.locator("[data-cd01-d6-target]").first().click();
+    await page.locator('dialog[open] [data-thpt-canonical-item="'+links[0].id+'"]').waitFor({state:"visible"});
+    assert.equal(await raw(),afterFirst,"D6 navigation must not write");
     const p=rows("PRACTICE").find(x=>expected.items[x.item_id].exercise_type==="INTERACTIVE"),q=expected.items[p.item_id];
     await go(route+"luyen-tap/?item="+encodeURIComponent(p.item_id));await verify();
     const card=page.locator('dialog[open] [data-thpt-canonical-item="'+q.item_id+'"]');
     await card.waitFor({state:"visible"});
     assert.equal(await card.getAttribute("data-cd01-bank-version"),q.content_version);
+    await verifyMath(card,topic+" Practice");
     assert.equal(await page.locator("[data-topic-w1-practice-card]").count(),new Set(rows("PRACTICE").map(x=>x.group_id)).size);
     const before=JSON.parse(await raw());
     for(const id of q.interaction.correct_option_ids)await card.locator('input[value="'+id+'"]').check();
@@ -226,6 +270,7 @@ try{for(const width of [390,820,1440]){
     assert.equal(after.questions[q.item_id].attempted,(before.questions[q.item_id]?.attempted||0)+1);
     await card.locator('details[data-cd01-disclosure="solution"] summary').click();
     await card.locator("[data-cd01-bank-review]").waitFor({state:"visible"});
+    await verifyMath(card.locator("[data-cd01-bank-review]"),topic+" Practice review");
     assert.equal(await raw(),JSON.stringify(after));
     const written=rows("PRACTICE").find(x=>expected.items[x.item_id].exercise_type==="WRITTEN");
     if(written){
@@ -235,7 +280,9 @@ try{for(const width of [390,820,1440]){
      const before=await raw();await w.locator("summary").click();await w.locator("[data-cd01-bank-review]").waitFor({state:"visible"});assert(/rubric/i.test(await w.innerText()));assert.equal(await raw(),before);
     }
     await go(route+"tu-kiem-tra/");await verify();
-    const sc=page.locator('[data-cd01-bank-active="selfcheck"]');await sc.waitFor({state:"visible"});
+    const sc=page.locator('[data-cd01-bank-active="selfcheck"]');
+    try{await sc.waitFor({state:"visible",timeout:12000})}catch(e){console.error("TOPIC_END_DIAGNOSTIC",topic,JSON.stringify({pageErrors,consoleErrors,dom:await page.evaluate(()=>({state:document.documentElement.className,root:document.querySelector("[data-slm-topic-bank]")?.outerHTML.slice(0,500),status:document.querySelector(".topic-w1-boot-status")?.textContent}))}));throw e}
+    await verifyMath(sc,topic+" Selfcheck");
     assert.equal(await sc.locator(".g10sc-jump-button").count(),rows("SELF_CHECK").length);
     const beforeWhole=await raw();await sc.getByRole("button",{name:"Nộp bài",exact:true}).click();assert.equal(await raw(),beforeWhole);
     for(let i=0;i<rows("SELF_CHECK").length;i++){

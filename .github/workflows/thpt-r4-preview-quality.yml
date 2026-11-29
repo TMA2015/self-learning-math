@@ -549,7 +549,7 @@ jobs:
           mkdocs build --strict --config-file mkdocs.thpt-preview.yml --site-dir site-thpt-preview
       - name: Install browser
         run: |
-          npm install --no-save playwright@1.56.1
+          npm install --no-save playwright@1.56.1 mathjax@3.2.2
           npx playwright install --with-deps ${{ matrix.engine }}
       - name: Test real affected routes and public scoring API in isolated browser storage
         env:

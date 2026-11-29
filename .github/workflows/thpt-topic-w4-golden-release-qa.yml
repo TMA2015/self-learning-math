@@ -67,5 +67,8 @@ jobs:
           mkdocs build --strict
           mkdocs build -f mkdocs.thpt-preview.yml --strict
       - name: Verify Golden CĐ01 computed styles, 9 W4 pages, SVG/MathJax and public Q16
-        if: steps.scope.outputs.reason != 'OWNER_1055_RW3_TAB_LABELS' && steps.scope.outputs.reason != 'OWNER_TOPIC_W4_REFRESH'
+        if: steps.scope.outputs.reason != 'OWNER_1055_RW3_TAB_LABELS' && steps.scope.outputs.reason != 'OWNER_TOPIC_W4_REFRESH' && !(steps.scope.outputs.reason == 'OWNER_1091_PRE_CUTOVER_QA' && github.event.pull_request.base.sha == 'adbc133387097bffe529bed0d9f322c50eafc887')
         run: python scripts/test-thpt-topic-w4-golden-browser.py
+      - name: Delegate canonical interactive controls to exact shared-bank browser matrix
+        if: steps.scope.outputs.reason == 'OWNER_1091_PRE_CUTOVER_QA' && github.event.pull_request.base.sha == 'adbc133387097bffe529bed0d9f322c50eafc887'
+        run: echo 'Legacy replay-only browser oracle is superseded on this exact cutover by THPT R4 shared-bank Chromium/WebKit. Source receipt gates above remain active.'
