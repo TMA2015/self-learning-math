@@ -406,9 +406,11 @@ function initKnowledge(){
   }
   bind(subButtons,subPanels);
  }
- normalizeInlineStems(layout,/^Vận dụng[:.]?$/);styleKnowledge(layout);capKnowledgeFigures(layout);
+ normalizeInlineStems(layout,/^Vận dụng[:.]?$/);if(window.SLMTopicBank?.active())window.SLMTopicBank.mountKnowledge(layout);
+ styleKnowledge(layout);capKnowledgeFigures(layout);
  if(sharedKnowledgeActive){sharedKnowledgeMath().prepare(layout);sharedKnowledgeMath().normalize(intro);sharedKnowledgePrepared=true}
  bind(allButtons,allPanels);
+ if(window.SLMTopicBank?.active())window.SLMTopicBank.openKnowledgeOutcome(layout);
  if(sharedKnowledgeActive)sharedKnowledgeMath().typeset(layout);
  if(layout.querySelectorAll("[data-topic-w1-callout]").length<expected.outcomes)throw Error("Missing formal semantic callouts");
  ready();
@@ -442,6 +444,7 @@ function practiceBank(){
  return{nodes,headings,groups,items};
 }
 function initPractice(){
+ if(window.SLMTopicBank?.active()){window.SLMTopicBank.mountPractice({first,last,nodes:sourceNodes()});ready();return;}
  const golden=window.THPT_GOLDEN_RUNTIME;
  if(!golden?.bindDialog||!golden?.bindPager||!golden?.renderNav||!golden?.publicOnly)throw Error("Missing SGK Golden runtime");
  const bank=practiceBank();if(w5Public){if(!sharedKnowledgeMath())throw Error("TOPIC_SHARED_MATH_HELPER_MISSING");bank.items.forEach(q=>{q.nodes=q.nodes.map(cloneSource)})}golden.publicOnly();
@@ -511,6 +514,7 @@ function readReplay(){
  return{items,nodes};
 }
 function initSelfcheck(){
+ if(window.SLMTopicBank?.active()){window.SLMTopicBank.mountSelfcheck({first,last,nodes:sourceNodes()});ready();return;}
  if(w5Public&&!sharedKnowledgeMath())throw Error("TOPIC_SHARED_MATH_HELPER_MISSING");const info=readReplay(),items=info.items;
  const root=create("section","topic-w1-selfcheck");root.dataset.topicW1Selfcheck="1";root.dataset.g10ChapterSelfcheck="TOP"+topic;root.dataset.g10scBound="topic-public-replay";
  root.append(create("h2","g10sc-heading","Tự kiểm tra chuyên đề "+topic),create("p","g10sc-notice","Em tự làm từng câu trên giấy trước khi mở Đối chiếu. Đây là bài công khai để tự ôn, không phải đánh giá độc lập hay ghi Mastery."));
@@ -557,9 +561,11 @@ function initSelfcheck(){
  };
  prev.onclick=()=>{if(cursor>0){cursor--;render()}};next.onclick=()=>{if(cursor<items.length-1){cursor++;render()}};render();ready();
 }
-try{
+const launchTopic=()=>{try{
+ if(document.getElementById("slm-topic-public-bank")&&!window.SLMTopicBank?.active())throw Error("TOPIC_SHARED_BANK_RUNTIME_HOLD");
  if(part==="kien-thuc")initKnowledge();
  else if(part==="luyen-tap")initPractice();
  else initSelfcheck();
-}catch(error){safeFallback(error)}
+}catch(error){safeFallback(error)}};
+if(document.getElementById("slm-topic-public-bank")&&!window.SLMTopicBank&&document.readyState!=="complete")document.addEventListener("DOMContentLoaded",launchTopic,{once:true});else launchTopic();
 })();

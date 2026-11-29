@@ -231,7 +231,15 @@ def _short_thpt_knowledge_labels(markdown: str) -> str:
 def on_page_markdown(markdown, page, config, files):
     src_path = getattr(getattr(page, "file", None), "src_path", "") or ""
     if _is_thpt_knowledge_page(src_path):
-        return _short_thpt_knowledge_labels(markdown)
+        view = _short_thpt_knowledge_labels(markdown)
+        topic_match = re.fullmatch(r"thpt-preview/chuyen-de/(cd(?:0[2-9]|1[0-9]|2[0-2]))/kien-thuc\.md", src_path)
+        if topic_match:
+            module = _topic_bank_module()
+            topic = topic_match.group(1).upper()
+            first_tries = module.load(module.BANK / "placements" / "topic-knowledge-first-try.json")
+            placements = [p for p in first_tries if p["collection"] == f"TOPIC:{topic}:KNOWLEDGE_FIRST_TRY"]
+            return module.bind_topic_first_try_labels(view, topic, placements)
+        return view
     if src_path == "kien-thuc/01-ban-do-chuong-trinh/bai-tap.md":
         return _roadmap_topic_intro()
     if src_path in _PILOT_PRACTICE:
@@ -263,29 +271,44 @@ def on_page_markdown(markdown, page, config, files):
 
 
 
+# One generated projection per topic per build; canonical files remain the
+# authority. Cache only in the build process, never as another editable bank.
+_TOPIC_BANK_MODULE = None
+_TOPIC_BANK_PAYLOADS = {}
+
+
+def _topic_bank_module():
+    global _TOPIC_BANK_MODULE
+    if _TOPIC_BANK_MODULE is None:
+        from pathlib import Path
+        import importlib.util
+        root = Path(__file__).resolve().parents[1]
+        if not (root / "prototypes/thpt/shared-items/exercise-bank/import-manifest.json").exists():
+            raise RuntimeError("Canonical Topic bank missing during build")
+        spec = importlib.util.spec_from_file_location("slm_bank_projection", root / "scripts/build-thpt-shared-exercise-projection.py")
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        _TOPIC_BANK_MODULE = module
+    return _TOPIC_BANK_MODULE
+
+
+def _topic_bank_payload(topic):
+    if topic not in _TOPIC_BANK_PAYLOADS:
+        _TOPIC_BANK_PAYLOADS[topic] = _topic_bank_module().build_topic_projection(topic)
+    return _TOPIC_BANK_PAYLOADS[topic]
+
+
 def on_post_page(output, page, config, **kwargs):
     """Generated public exercise projection, not an editable learner source."""
-    from pathlib import Path
-    import importlib.util
     import json
     src = page.file.src_uri
-    if src not in {
-        "thpt-preview/chuyen-de/cd01/kien-thuc.md",
-        "thpt-preview/chuyen-de/cd01/luyen-tap.md",
-        "thpt-preview/chuyen-de/cd01/tu-kiem-tra.md",
-        "thpt-preview/tien-do.md",
-    }:
+    match = re.fullmatch(r"thpt-preview/chuyen-de/(cd(?:0[1-9]|1[0-9]|2[0-2]))/(?:kien-thuc|luyen-tap|tu-kiem-tra)\.md", src)
+    if not match and src != "thpt-preview/tien-do.md":
         return output
-    root = Path(__file__).resolve().parents[1]
-    if not (root / "prototypes/thpt/shared-items/exercise-bank/import-manifest.json").exists():
-        raise RuntimeError("CĐ01 canonical bank missing during build")
-    spec = importlib.util.spec_from_file_location("slm_bank_projection", root / "scripts/build-thpt-shared-exercise-projection.py")
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    payload = json.dumps(module.build_cd01_projection(), ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+    topic = match.group(1).upper() if match else "CD01"
+    element_id = "slm-cd01-public-bank" if topic == "CD01" else "slm-topic-public-bank"
+    payload = json.dumps(_topic_bank_payload(topic), ensure_ascii=False, sort_keys=True, separators=(",", ":"))
     payload = payload.replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
-    # Place data outside the learner article, after other content transforms.
-    # The browser adapter reads this on DOMContentLoaded.
-    if output.count("</body>") != 1 or 'id="slm-cd01-public-bank"' in output:
-        raise RuntimeError("CĐ01 generated page boundary mismatch: " + src)
-    return output.replace("</body>", '\n<script type="application/json" id="slm-cd01-public-bank">' + payload + '</script>\n</body>', 1)
+    if output.count("</body>") != 1 or f'id="{element_id}"' in output:
+        raise RuntimeError("Generated Topic bank boundary mismatch: " + src)
+    return output.replace("</body>", '\n<script type="application/json" id="' + element_id + '">' + payload + '</script>\n</body>', 1)
