@@ -365,15 +365,200 @@ def build_cd01_projection():
     return pilot
 
 
+
+# CĐ02–22 uses the same reviewed bank and placement contract as CĐ01.
+# Do not expose authoring metadata, private sources, or alternative keys.
+_TOPIC_ID = re.compile(r"CD(?:0[1-9]|1[0-9]|2[0-2])\Z")
+_PUBLIC_ITEM_FIELDS = ("item_id", "content_version", "exercise_type", "stem",
+                       "options", "interaction", "skill_ids", "answer_key",
+                       "worked_solution", "hints", "remediation", "check_again")
+_WRITTEN_STEM = re.compile(
+    r"(?im)^\s*\*\*(?:Đề(?: bài)?|STEM|Câu hỏi tự luận)\s*:\*\*\s*")
+_WRITTEN_REVIEW = re.compile(
+    r"(?im)^\s*\*\*(?:Gợi ý[^*\n]*|Đáp án[^*\n]*|Lời giải[^*\n]*|Bài giải[^*\n]*|"
+    r"Solution[^*\n]*|Đối chiếu[^*\n]*|Author-key[^*\n]*|Rubric[^*\n]*)\s*:\*\*")
+_WRITTEN_LABEL = re.compile(r"(?im)^\s*\*\*(?:Bài(?:\s+luyện)?|Tự luận)\s+\d+\.\*\*\s*")
+_WRITTEN_DETAILS = re.compile(
+    r"<details\b[^>]*>\s*<summary\b[^>]*>[^<]*</summary>([\s\S]*?)</details\s*>", re.I)
+
+
+def _written_public_fields(raw, item_id):
+    """Render only the unique reviewed Written source, never a replay copy.
+
+    Existing resolver establishes exact identity. The marker-after-stem variant
+    must recover the immediately preceding item label, not an arbitrary heading.
+    Unsupported/ambiguous layouts fail with the actual canonical ID.
+    """
+    binding, error = resolve_written_source(raw, item_id)
+    if binding is None:
+        raise ValueError(f"{item_id}: Written source binding {error}")
+    lines = raw.splitlines()
+    block = "\n".join(lines[binding["line_start"] - 1:binding["line_end"]])
+    if binding["format"] == "written_html_section":
+        # HTML sections have different rich rendering semantics; never strip
+        # tags/figures or pretend that the prose is equivalent.
+        raise ValueError(f"{item_id}: Written HTML requires exact render binding")
+    details = list(_WRITTEN_DETAILS.finditer(block))
+    if binding["format"] == "topic_written_marker":
+        if len(details) != 1:
+            raise ValueError(f"{item_id}: expected one Written disclosure")
+        d = details[0]
+        stem = re.sub(r"<!--[\s\S]*?-->", "", block[:d.start()]).strip()
+        stem = _WRITTEN_LABEL.sub("", stem, count=1).strip()
+        if not stem:
+            # Some approved sources place ITEM_ID immediately after the stem.
+            before = "\n".join(lines[:binding["line_start"] - 1])
+            labels = list(_WRITTEN_LABEL.finditer(before))
+            if not labels:
+                raise ValueError(f"{item_id}: preceding Written stem missing")
+            stem = before[labels[-1].end():].strip()
+            if not stem or re.search(r"<!--|</?details\b|(?m:^#{1,6}\s)", stem):
+                raise ValueError(f"{item_id}: preceding Written stem ambiguous")
+        review = d.group(1).strip()
+    else:
+        matches = list(_WRITTEN_STEM.finditer(block))
+        if len(matches) != 1:
+            raise ValueError(f"{item_id}: expected one explicit Written stem")
+        start = matches[0].end()
+        review_marker = _WRITTEN_REVIEW.search(block, start)
+        if review_marker is None:
+            raise ValueError(f"{item_id}: Written review missing")
+        stem = block[start:review_marker.start()].strip()
+        review = block[review_marker.start():].strip()
+        # Internal assessment metadata is not a second answer/rubric.
+        review = re.split(r"(?im)^\s*\*\*Đánh giá:\*\*", review, maxsplit=1)[0].strip()
+    if not stem or not review or not re.search(r"rubric", review, re.I):
+        raise ValueError(f"{item_id}: Written stem, solution or rubric missing")
+    if re.search(r"(?i)<(?:script|iframe|object|embed)\b", stem + review):
+        raise ValueError(f"{item_id}: unsupported active Written markup")
+    return stem, review
+
+
+def _topic_public_placement(p, item, topic):
+    """Interpret reviewed placement, not staging auto_grade/mastery flags."""
+    name = p["collection"].rsplit(":", 1)[-1]
+    assert p["collection"] == f"TOPIC:{topic}:{name}"
+    use = p.get("candidate_use") or {}
+    typ = item["exercise_type"]
+    out = {k: p[k] for k in ("collection", "role", "order", "item_id",
+                             "outcome_id", "group_id", "group_title") if k in p}
+    if name == "PRACTICE":
+        mode = "INTERACTIVE_PRACTICE" if typ == "INTERACTIVE" else "WRITTEN_SELF_COMPARE"
+        assert use.get("mode", mode) == mode, p["item_id"]
+        assert p.get("group_id") and p.get("group_title"), (
+            "PRACTICE_GROUP_BINDING_MISSING", topic, p["item_id"])
+        out["candidate_use"] = {"mode": mode}
+    elif name == "SELF_CHECK":
+        assert typ == "INTERACTIVE" and use.get("mode") == "INTERACTIVE_SELF_CHECK", p["item_id"]
+        assert use.get("reveal") == "AFTER_WHOLE_SUBMISSION", p["item_id"]
+        assert use.get("hints_before_submission") is False, p["item_id"]
+        out["candidate_use"] = {"mode": "INTERACTIVE_SELF_CHECK",
+                                "reveal": "AFTER_WHOLE_SUBMISSION",
+                                "hints_before_submission": False}
+    elif name == "KNOWLEDGE_FIRST_TRY":
+        assert typ == "INTERACTIVE" and use.get("mode") == "INTERACTIVE_PRACTICE", p["item_id"]
+        assert p.get("outcome_id"), p["item_id"]
+        out["candidate_use"] = {k: use[k] for k in (
+            "mode", "related_practice_item_ids", "practice_orders", "remediation") if k in use}
+    else:
+        raise ValueError(f"Unexpected Topic collection {p['collection']}")
+    return out
+
+
+def build_topic_projection(topic, items=None, first_tries=None, source_cache=None):
+    """One Topic slice; no learner source duplication, no private assessment.
+
+    This is the release candidate builder for CĐ02–22. CĐ01's accepted exact
+    payload remains immutable. All counts derive from the actual placements.
+    """
+    if not _TOPIC_ID.fullmatch(topic):
+        raise ValueError(f"Unknown Topic {topic}")
+    if topic == "CD01":
+        return build_cd01_projection()
+    items = record_map() if items is None else items
+    first_tries = load(BANK / "placements" / "topic-knowledge-first-try.json") if first_tries is None else first_tries
+    source_cache = {} if source_cache is None else source_cache
+    source_places = load(BANK / "placements" / (topic.lower() + ".json"))
+    source_places += [p for p in first_tries if p["collection"] == f"TOPIC:{topic}:KNOWLEDGE_FIRST_TRY"]
+    names = ("PRACTICE", "SELF_CHECK", "KNOWLEDGE_FIRST_TRY")
+    places = {}
+    for name in names:
+        key = f"TOPIC:{topic}:{name}"
+        ps = sorted((p for p in source_places if p["collection"] == key), key=lambda p: p["order"])
+        assert ps and [p["order"] for p in ps] == list(range(1, len(ps) + 1)), ("ORDER", key)
+        assert len({p["item_id"] for p in ps}) == len(ps), ("DUPLICATE_PLACEMENT", key)
+        places[key] = [_topic_public_placement(p, items[p["item_id"]], topic) for p in ps]
+    assert sum(map(len, places.values())) == len(source_places), ("UNEXPECTED_COLLECTION", topic)
+    practice = {p["item_id"]: p for p in places[f"TOPIC:{topic}:PRACTICE"]}
+    group_titles = {}
+    for p in practice.values():
+        assert group_titles.setdefault(p["group_id"], p["group_title"]) == p["group_title"], ("GROUP_TITLE", p)
+    first = places[f"TOPIC:{topic}:KNOWLEDGE_FIRST_TRY"]
+    for p in first:
+        use = p["candidate_use"]
+        targets = use.get("related_practice_item_ids")
+        assert targets and len(targets) == len(set(targets)), ("D6_TARGET", p)
+        assert [practice[t]["order"] for t in targets] == use.get("practice_orders"), ("D6_ORDER", p)
+    for p in places[f"TOPIC:{topic}:SELF_CHECK"]:
+        if p["item_id"] in practice and not p.get("outcome_id"):
+            p["outcome_id"] = practice[p["item_id"]].get("outcome_id")
+    ids = {p["item_id"] for ps in places.values() for p in ps}
+    public = {}
+    for ident in sorted(ids):
+        q = items[ident]
+        assert q["item_id"] == ident and q.get("content_version"), ident
+        if q["exercise_type"] == "INTERACTIVE":
+            validate_choice(q)
+            public[ident] = {k: q[k] for k in _PUBLIC_ITEM_FIELDS if k in q}
+        else:
+            assert q["exercise_type"] == "WRITTEN" and q.get("auto_grade") is False, ident
+            blob = q["source"]["blob"]
+            if blob not in source_cache:
+                source_cache[blob] = git("cat-file", "blob", blob)
+            stem, review = _written_public_fields(source_cache[blob], ident)
+            public[ident] = {"item_id": ident, "content_version": q["content_version"],
+                             "exercise_type": "WRITTEN", "stem": stem,
+                             "worked_solution": review, "auto_grade": False}
+    return {"schema": "slm-thpt-shared-exercise-projection-v1",
+            "status": "TOPIC_PUBLIC_BANK", "topic": topic,
+            "items": public, "placements": places}
+
+
+def write_topic_release_candidates(topics, out):
+    """Generate only the requested learner slices outside docs; exact errors
+    are scoped to the affected Topic and no partial output can pass as ready."""
+    items, first_tries, cache = record_map(), load(BANK / "placements" / "topic-knowledge-first-try.json"), {}
+    out.mkdir(parents=True, exist_ok=True)
+    errors = []
+    for topic in topics:
+        try:
+            p = build_topic_projection(topic, items, first_tries, cache)
+        except (ValueError, AssertionError, KeyError, subprocess.CalledProcessError) as e:
+            errors.append({"topic": topic, "reason": str(e)})
+            continue
+        (out / (topic.lower() + "-adapter-candidate.json")).write_text(
+            json.dumps(p, ensure_ascii=False, sort_keys=True, indent=2) + "\n", encoding="utf-8")
+        print("TOPIC_ADAPTER_PROJECTION", topic, json.dumps({
+            "items": len(p["items"]), "placements": {k: len(v) for k, v in p["placements"].items()},
+            "sha256": digest(p)}, ensure_ascii=False))
+    if errors:
+        raise SystemExit("TOPIC_PROJECTION_HOLD " + json.dumps(errors, ensure_ascii=False))
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--topic-release", nargs="+", metavar="CDXX", help="Only generate exact selected Topic release candidate slices")
     args = parser.parse_args()
     # This first R01 stage is deliberately non-public, not a second canonical bank.
     out = args.output.resolve()
     assert not out.is_relative_to(ROOT / "docs"), "R01 intake projection must remain outside public docs"
     test_written_source_resolver()
     test_projection_records()
+    if args.topic_release:
+        assert len(args.topic_release) == len(set(args.topic_release)), "Duplicate selected Topic"
+        write_topic_release_candidates(args.topic_release, out)
+        return
     items = record_map()
     places = [p for f in sorted((BANK / "placements").glob("*.json")) for p in load(f)]
     assert len(items) == 2562 and len(places) == 4309, (len(items), len(places))
