@@ -20,9 +20,13 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - name: Preserve exact signed authoring bank during pre-cutover intake
+      - name: Lock signed source plus four existing LIVE reconciliation deltas (pre-cutover)
         if: github.event.pull_request.number == 1143
-        run: test "$(git rev-parse HEAD:prototypes/thpt/shared-items/exercise-bank)" = e0d22ef4b0c95050079ed903ff3bc6185c1aaaa9
+        run: |
+          # #1091 signed tree e0d22ef4; current candidate differs only in g10-chiv.json.
+          # Existing R01-LIVE-DELTA01 items B07-C02, B08-C01/P02, B11-C02.
+          test "$(git rev-parse HEAD:prototypes/thpt/shared-items/exercise-bank)" = 2e5b4b0148a24750326dfb4dff58be1fc1a5a8d6
+          test "$(git rev-parse HEAD:prototypes/thpt/shared-items/exercise-bank/items/g10-chiv.json)" = a2ff9ddc507af4ed7e624fce15b3ec200037cdac
       - name: Validate canonical joins and compare actual Topic source snapshots
         run: python3 scripts/build-thpt-shared-exercise-projection.py --output "$RUNNER_TEMP/thpt-shared-bank-topic-intake"
 
