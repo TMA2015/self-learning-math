@@ -148,10 +148,10 @@ const bankRich=(target,value)=>{const r=window.RoadmapRichMath;if(!r)throw Error
 const bankSubmissionId=()=>{const bytes=new Uint8Array(16);crypto.getRandomValues(bytes);return "thpt-cd01-"+Array.from(bytes,b=>b.toString(16).padStart(2,"0")).join("")};
 const bankChoices=(root,item,selected,onChange,disabled=false)=>{
  const group=el("fieldset","thpt-r4-formative-choice-group");group.append(el("legend","",item.interaction.type==="MULTIPLE_CHOICE"?"Chọn tất cả đáp án đúng":"Chọn một đáp án"));
- for(const o of item.options){const label=el("label","thpt-r4-formative-choice"),input=el("input");input.type=item.interaction.type==="MULTIPLE_CHOICE"?"checkbox":"radio";input.name="cd01-"+item.item_id;input.value=o.id;input.checked=selected.includes(o.id);input.disabled=disabled;const text=el("span","");bankRich(text,o.id+". "+o.text);label.append(input,text);group.append(label);input.addEventListener("change",()=>onChange([...group.querySelectorAll("input:checked")].map(n=>n.value)))}
+ for(const o of item.options){const label=el("label","thpt-r4-formative-choice"),input=el("input");input.type=item.interaction.type==="MULTIPLE_CHOICE"?"checkbox":"radio";input.name="cd01-"+item.item_id;input.value=o.id;input.checked=selected.includes(o.id);input.disabled=disabled;const text=el("div","cd01-choice-text");bankRich(text,o.id+". "+o.text);label.append(input,text);group.append(label);input.addEventListener("change",()=>onChange([...group.querySelectorAll("input:checked")].map(n=>n.value)))}
  root.append(group);return group;
 };
-const bankReview=(root,item,result,placement=null)=>{
+const bankReview=(root,item,result,placement=null,includeLink=true)=>{
  const review=el("section","thpt-r4-formative-reveal");review.dataset.cd01BankReview="1";
  if(result!==undefined)review.append(el("p","thpt-r4-formative-feedback",result?"Đúng!":"Chưa đúng."));
  if(item.exercise_type==="INTERACTIVE")review.append(bankRich(el("div"),"**Đáp án:** "+item.interaction.correct_option_ids.join(", ")));
@@ -159,25 +159,59 @@ const bankReview=(root,item,result,placement=null)=>{
  const remediation=placement?.candidate_use?.remediation||item.remediation;
  if(remediation)review.append(bankRich(el("div"),"**Kiểm lỗi:** "+remediation));
  if(placement){const cu=placement.candidate_use;for(let i=0;i<cu.related_practice_item_ids.length;i++){const id=cu.related_practice_item_ids[i],a=el("a","thpt-r4-remediation-link","Luyện Bài "+cu.practice_orders[i]);a.href="../luyen-tap/?item="+encodeURIComponent(id);a.dataset.cd01D6Target=id;review.append(a);}}
+ if(includeLink)review.append(bankReviewLink(item,placement));root.append(review);typeset(review);return review;
+};
+const bankReviewLink=(item,placement=null)=>{
  const p=placement||bankPlacements("PRACTICE").find(p=>p.item_id===item.item_id);
- const link=el("a","thpt-r4-remediation-link","↶ Ôn lại kiến thức");link.href="../kien-thuc/"+(p?.outcome_id?"?outcome="+encodeURIComponent(p.outcome_id):"");review.append(link);root.append(review);typeset(review);return review;
+ const link=el("a","thpt-r4-remediation-link","↶ Ôn lại kiến thức");link.href="../kien-thuc/"+(p?.outcome_id?"?outcome="+encodeURIComponent(p.outcome_id):"");return link;
+};
+// Reuse the native SGK disclosure contract, including open/close and the
+// shared .thpt-r4-formative-reveal panel. Render only on deliberate opening.
+const bankDisclosure=(label,kind,onOpen)=>{
+ const d=el("details","");d.dataset.cd01Disclosure=kind;d.dataset.topicRw1Managed="1";
+ d.append(el("summary","",label));
+ d.addEventListener("toggle",()=>{if(d.open){onOpen(d);const panel=d.querySelector(".thpt-r4-formative-reveal");if(panel)typeset(panel)}});
+ return d;
 };
 const bankPracticeCard=(card,item,state,rerender,placement=null)=>{
  card.dataset.cd01BankVersion=item.content_version;card.append(bankRich(el("div"),item.stem));
+ const actions=el("div","thpt-r4-formative-actions");
  if(item.exercise_type==="WRITTEN"){
-  const d=el("details","");d.append(el("summary","","Đối chiếu"));const r=el("div","");d.append(r);d.addEventListener("toggle",()=>{if(d.open&&!r.children.length)bankReview(r,item)});card.append(d);return;
+  actions.append(bankDisclosure("📖 Đáp án / Lời giải","solution",d=>{if(!d.querySelector("[data-cd01-bank-review]"))bankReview(d,item,undefined,placement,false)}),bankReviewLink(item,placement));card.append(actions);return;
  }
- const a=state[item.item_id]??=( {selected:[],hints:0,viewed:false,result:null,id:bankSubmissionId(),done:false});
- bankChoices(card,item,a.selected,v=>{a.selected=v},a.done);
- const controls=el("div","thpt-r4-formative-actions"),feedback=el("p","thpt-r4-formative-feedback");feedback.setAttribute("role","status");
- if(!a.done){
-  if(item.hints?.length){const hint=el("button","","Gợi ý");hint.type="button";hint.onclick=()=>{a.hints=Math.min(a.hints+1,item.hints.length);rerender()};hint.disabled=a.hints>=item.hints.length;controls.append(hint);}
-  const submit=el("button","thpt-r4-formative-submit","Kiểm tra đáp án");submit.type="button";submit.onclick=()=>{if(!a.selected.length){feedback.textContent="Em hãy chọn đáp án.";return}try{const r=window.THPT_GOLDEN_RUNTIME.submitTopicChoices({mode:"practice",submissionId:a.id,items:[item],responses:{[item.item_id]:a.selected},assistance:{[item.item_id]:{hintsUsed:a.hints,fullSolutionViewed:a.viewed}}});if(!r.saved){feedback.textContent="Chưa lưu được kết quả. Em hãy thử lại.";return}a.result=r.correct===1;a.done=true;a.viewed=true;rerender()}catch(e){feedback.textContent="Chưa thể chấm bài. Em hãy kiểm tra lại đáp án."}};controls.append(submit);
- }else{const retry=el("button","","Làm lại");retry.type="button";retry.onclick=()=>{a.done=false;a.result=null;a.selected=[];a.id=bankSubmissionId();rerender()};controls.append(retry);}
- card.append(controls,feedback);
- if(a.hints)card.append(bankRich(el("div"),item.hints.slice(0,a.hints).join("\n")));
- if(a.done)bankReview(card,item,a.result,placement);
+ const a=state[item.item_id]??=({selected:[],hints:0,viewed:false,result:null,id:bankSubmissionId(),done:false});
+ const group=bankChoices(card,item,a.selected,v=>{a.selected=v},a.done);
+ const submitRow=el("div","cd01-submit-row"),submit=el("button","thpt-r4-formative-submit",a.done?"Làm lại":"Nộp"),feedback=el("span","thpt-r4-formative-feedback");
+ submit.type="button";feedback.setAttribute("role","status");
+ const showResult=()=>{feedback.textContent=a.done?(a.result?"Đúng!":"Sai."):"";feedback.dataset.result=a.done?(a.result?"correct":"incorrect"):"";};
+ showResult();
+ submit.onclick=()=>{
+  if(a.done){a.done=false;a.result=null;a.selected=[];a.id=bankSubmissionId();rerender();return}
+  if(!a.selected.length){feedback.textContent="Em hãy chọn đáp án.";return}
+  try{
+   const r=window.THPT_GOLDEN_RUNTIME.submitTopicChoices({mode:"practice",submissionId:a.id,items:[item],responses:{[item.item_id]:a.selected},assistance:{[item.item_id]:{hintsUsed:a.hints,fullSolutionViewed:a.viewed}}});
+   if(!r.saved){feedback.textContent="Chưa lưu được kết quả. Em hãy thử lại.";return}
+   a.result=r.correct===1;a.done=true;
+   for(const input of group.querySelectorAll("input"))input.disabled=true;
+   submit.textContent="Làm lại";showResult();
+  }catch(e){feedback.textContent="Chưa thể chấm bài. Em hãy kiểm tra lại đáp án."}
+ };
+ submitRow.append(submit,feedback);card.append(submitRow);
+ if(item.hints?.length){
+  actions.append(bankDisclosure("💡 Gợi ý","hint",d=>{
+   // All supplied hints are visible in this disclosure; record actual exposure
+   // once, never for a closed panel or solely because the learner submitted.
+   a.hints=item.hints.length;
+   if(!d.querySelector(".thpt-r4-formative-reveal"))d.append(bankRich(el("div","thpt-r4-formative-reveal"),item.hints.join("\n\n")));
+  }));
+ }
+ actions.append(bankDisclosure("📖 Đáp án / Lời giải","solution",d=>{
+  a.viewed=true;
+  if(!d.querySelector("[data-cd01-bank-review]"))bankReview(d,item,undefined,placement,false);
+ }),bankReviewLink(item,placement));
+ card.append(actions);
 };
+
 function bankKnowledge(root){
  const ps=bankPlacements("KNOWLEDGE_FIRST_TRY"),panels=[...root.querySelectorAll(".thpt-r4-knowledge-content-panel")],state={};
  if(ps.length!==panels.length)throw Error("CD01_FIRST_TRY_PANEL_COUNT");
