@@ -438,6 +438,30 @@ def main():
         rows=[d for d in source_field_delta if d["path"]==path]
         print("PUBLIC_FIELD_DELTA_PATH",path,json.dumps({"status":dict(Counter(d["status"] for d in rows)),"changed":[{"id":d["id"],"status":d["status"],"fields":list(d.get("fields",{}))} for d in rows if not d["status"].endswith("IDENTICAL")]},ensure_ascii=False))
     audit["totals"]=dict(totals)
+    # First executable adapter candidate: exactly CD01 practice + selfcheck.
+    # Built in runner temp only; neither production docs nor a second canonical source.
+    pilot_places={k:v for k,v in selected.items() if k in ("TOPIC:CD01:PRACTICE","TOPIC:CD01:SELF_CHECK")}
+    pilot_ids={p["item_id"] for ps in pilot_places.values() for p in ps}
+    pilot_items={}
+    for i in sorted(pilot_ids):
+        q=items[i]
+        if q["exercise_type"]=="INTERACTIVE":
+            pilot_items[i]={k:q[k] for k in ("item_id","content_version","exercise_type","stem","options","interaction","skill_ids","answer_key","worked_solution","hints","remediation")}
+        else:
+            b=written_bindings[i]
+            raw=source_cache[b["blob"]]
+            block="\n".join(raw.splitlines()[b["line_start"]-1:b["line_end"]])
+            # CD01 locked source format: exact stem, entire solution and rubric.
+            m=re.search(r"\*\*Đề bài:\*\*\s*([\s\S]+?)\s*\*\*Lời giải:\*\*\s*([\s\S]+)",block)
+            assert m and "**Rubric" in m.group(2),i
+            pilot_items[i]={"item_id":i,"content_version":q["content_version"],"exercise_type":"WRITTEN",
+                            "stem":m.group(1).strip(),"worked_solution":m.group(2).strip(),"auto_grade":False}
+    assert len(pilot_items)==24 and Counter(q["exercise_type"] for q in pilot_items.values())=={"INTERACTIVE":22,"WRITTEN":2}
+    assert len(pilot_places["TOPIC:CD01:SELF_CHECK"])==11 and all(pilot_items[p["item_id"]]["exercise_type"]=="INTERACTIVE" for p in pilot_places["TOPIC:CD01:SELF_CHECK"])
+    pilot={"schema":"slm-thpt-shared-exercise-projection-v1","status":"CD01_PREVIEW_ONLY","items":pilot_items,"placements":pilot_places}
+    out.mkdir(parents=True,exist_ok=True)
+    (out/"cd01-adapter-candidate.json").write_text(json.dumps(pilot,ensure_ascii=False,sort_keys=True,indent=2)+"\n",encoding="utf-8")
+    print("CD01_ADAPTER_PROJECTION",json.dumps({"items":len(pilot_items),"practice":len(pilot_places["TOPIC:CD01:PRACTICE"]),"selfcheck":11,"sha256":digest(pilot)},ensure_ascii=False))
     # Full exact canonical field payload for selected Topic IDs only, references
     # untouched. Later rendering consumes this map and placement, never copies
     # exercise content back into authoring manuscripts.

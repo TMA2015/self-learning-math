@@ -7,6 +7,7 @@ on:
       - 'scripts/build-thpt-shared-exercise-projection.py'
       - 'docs/assets/javascripts/learner-evidence-v1.js'
       - 'docs/assets/javascripts/thpt-golden-runtime-v1.js'
+      - 'docs/assets/javascripts/thpt-topic01-release-tabs-v1.js'
       - 'scripts/test-thpt-shared-bank-scoring.cjs'
       - 'scripts/test-thpt-golden-shared-runtime.cjs'
       - 'scripts/test-thpt-shared-bank-intake-browser.cjs'

@@ -10,6 +10,7 @@ const engine=process.env.BANK_BROWSER_ENGINE||"chromium";
 assert(["chromium","webkit"].includes(engine));
 const payload=JSON.parse(fs.readFileSync(process.env.BANK_PROJECTION,"utf8"));
 assert.equal(payload.status,"INTAKE_ONLY_NOT_PUBLIC");
+const pilot=JSON.parse(fs.readFileSync(require("node:path").join(require("node:path").dirname(process.env.BANK_PROJECTION),"cd01-adapter-candidate.json"),"utf8"));
 const base="http://127.0.0.1:8765";
 const key="toan-thcs-practice-v1";
 const pick=(collection,n)=>payload.placements[collection].map(p=>payload.items[p.item_id]).filter(q=>q.exercise_type==="INTERACTIVE").slice(0,n);
@@ -76,6 +77,58 @@ try{for(const width of [390,820,1440]){
   assert.deepEqual(post.thpt_submission_receipts,prior.thpt_submission_receipts);
   assert.equal(post.questions.OLD.attempted,5);
   assert(Object.keys(post.questions).length>Object.keys(prior.questions).length,"THCS real answer must record evidence");
-  console.log("PASS "+engine+" "+width+"px: real SGK/THCS controls, protected SGK END, public Topic API with actual canonical records; NOT Topic adapter acceptance");
+  // Actual CD01 Golden learner adapter on isolated preview, using generated data.
+  await page.addInitScript(p=>{if(/\/thpt-preview\/chuyen-de\/cd01\/(?:luyen-tap|tu-kiem-tra)\/?$/.test(location.pathname))window.SLM_CD01_ADAPTER_PREVIEW=p},pilot);
+  await go("/thpt-preview/chuyen-de/cd01/luyen-tap/");
+  await page.locator('[data-topic01-practice-card="1"]').click();
+  const card=page.locator('dialog[open] [data-thpt-canonical-item]');
+  const item=pilot.items[pilot.placements["TOPIC:CD01:PRACTICE"][0].item_id];
+  assert.equal(await card.getAttribute("data-cd01-bank-version"),item.content_version);
+  const beforeChoice=await raw();
+  assert.equal(await card.locator("[data-cd01-bank-review]").count(),0);
+  await card.locator(".thpt-r4-formative-submit").click();
+  assert.equal(await raw(),beforeChoice);
+  for(const id of item.interaction.correct_option_ids)await card.locator('input[value="'+id+'"]').check();
+  await card.locator(".thpt-r4-formative-submit").click();
+  await card.locator("[data-cd01-bank-review]").waitFor({state:"visible"});
+  assert((await card.innerText()).includes("Đúng!"));
+  const afterChoice=JSON.parse(await raw());
+  assert.equal(afterChoice.questions[item.item_id].attempted,JSON.parse(beforeChoice).questions[item.item_id].attempted+1);
+  await card.getByRole("button",{name:"Làm lại",exact:true}).click();
+  assert.equal(await card.locator("[data-cd01-bank-review]").count(),0);
+  // Written is self-compare only: no scoring, no write on reveal.
+  await page.locator('dialog[open] .thpt-r4-modal-question-nav button').last().click();
+  assert.equal(await card.getAttribute("data-thpt-canonical-item"),"THPT-G10-CHI-W01");
+  const beforeWritten=await raw();
+  await card.locator("summary").click();
+  await card.locator("[data-cd01-bank-review]").waitFor({state:"visible"});
+  assert((await card.innerText()).includes("Rubric"));
+  assert.equal(await raw(),beforeWritten);
+  await page.locator("dialog[open] [data-thpt-modal-close]").click();
+  await go("/thpt-preview/chuyen-de/cd01/tu-kiem-tra/");
+  const sr=page.locator('[data-cd01-bank-active="selfcheck"]');
+  await sr.waitFor({state:"visible"});
+  const beforeWhole=await raw();
+  assert.equal(await sr.locator("[data-cd01-bank-review]").count(),0);
+  await sr.getByRole("button",{name:"Nộp bài",exact:true}).click();
+  assert.equal(await raw(),beforeWhole);
+  const endRows=pilot.placements["TOPIC:CD01:SELF_CHECK"];
+  for(let i=0;i<endRows.length;i++){
+    await sr.locator(".g10sc-jump-button").nth(i).click();
+    const q=pilot.items[endRows[i].item_id];
+    for(const id of q.interaction.correct_option_ids)await sr.locator('input[value="'+id+'"]').check();
+    assert.equal(await sr.locator("[data-cd01-bank-review]").count(),0);
+  }
+  assert.equal(await raw(),beforeWhole);
+  await sr.getByRole("button",{name:"Nộp bài",exact:true}).click();
+  await sr.locator("[data-cd01-bank-review]").waitFor({state:"visible"});
+  assert((await sr.innerText()).includes("11/11 câu đúng"));
+  const whole=JSON.parse(await raw());
+  assert.equal(Object.keys(whole.thpt_submission_receipts).length,Object.keys(JSON.parse(beforeWhole).thpt_submission_receipts).length+1);
+  assert.equal(await sr.getByRole("button",{name:"Nộp bài",exact:true}).isVisible(),false);
+  await sr.getByRole("button",{name:"Làm lại",exact:true}).click();
+  assert.equal(await sr.locator("[data-cd01-bank-review]").count(),0);
+  assert.equal(await raw(),JSON.stringify(whole));
+  console.log("PASS "+engine+" "+width+"px: CD01 preview real learner Practice, Written rubric, whole-submit 11/11, no early reveal/writes, retry; SGK/THCS regression and protected route retained");
  }finally{await context.close()}
 }}finally{await browser.close()}})().catch(e=>{console.error(e.stack||e);process.exitCode=1});

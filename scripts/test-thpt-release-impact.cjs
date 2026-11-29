@@ -921,6 +921,7 @@ const GOVERNANCE_20261128=new Set(["AGENTS.md","prototypes/thpt/THPT_UNIFIED_LEA
 // Owner #1091/#1143: exact pre-cutover PR-only scope. Unknown or additional paths fail closed.
 // This is not a deploy lane or final R01 acceptance; actual route cutover requires new impact proof.
 const BANK_INTAKE_PR_PATHS = new Set([
+ "docs/assets/javascripts/thpt-topic01-release-tabs-v1.js",
  ".github/workflows/thpt-topic-rw1-math-qa.yml",
  ".github/workflows/qa-pr.yml",
  ".github/workflows/thpt-r4-preview-quality.yml",
