@@ -132,8 +132,8 @@ def resolve_written_source(raw, item_id):
         candidates.append(("topic_written_marker",m.start(),end,body))
     def complete(body):
         # Structural fields only; no independent mathematics/PED claim.
-        return bool(re.search(r"rubric",body,re.I) and re.search(r"lời giải|bài giải|đáp án|solution|\*\*đối chiếu:\*\*",body,re.I) and
-                    re.search(r"đề\b|\*\*stem:\*\*|bài luyện\s+\d+|tự luận\s+\d+|<p>",body,re.I))
+        return bool(re.search(r"rubric",body,re.I) and re.search(r"lời giải|bài giải|đáp án|solution|\*\*đối chiếu:\*\*|\*\*Author-key:\*\*",body,re.I) and
+                    re.search(r"đề\b|\*\*stem:\*\*|\*\*câu hỏi tự luận:\*\*|bài luyện\s+\d+|tự luận\s+\d+|<p>",body,re.I))
     valid = [(kind,a,b) for kind,a,b,body in candidates if complete(body)]
     if len(valid) != 1:
         return None, {"reason":"WRITTEN_BINDING_AMBIGUOUS" if len(valid)>1 else "WRITTEN_FORMAT_OR_FIELDS_PENDING",
@@ -159,7 +159,7 @@ def test_written_source_resolver():
     assert resolve_written_source(exact+"\n## "+item+"\n"+body,item)[0] is None
     assert resolve_written_source(exact,item+"-OTHER")[0] is None
     assert resolve_written_source("## "+item+"\nmetadata only",item)[0] is None
-    for stem,solution in [("STEM","SOLUTION"),("STEM","LỜI GIẢI"),("Đề","Bài giải tự đối chiếu sau khi tự làm"),("Đề","Đối chiếu")]:
+    for stem,solution in [("STEM","SOLUTION"),("STEM","LỜI GIẢI"),("Đề","Bài giải tự đối chiếu sau khi tự làm"),("Đề","Đối chiếu"),("Câu hỏi tự luận","Author-key")]:
         source="## "+item+"\n**"+stem+":** a\n**"+solution+":** b\n**Rubric:** 1 điểm\n"
         assert resolve_written_source(source,item)[0]["format"]=="markdown_heading"
     assert resolve_written_source(comment.replace("Bài luyện 1.","Tự luận 1."),item)[0]["format"]=="topic_written_marker"
