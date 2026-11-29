@@ -94,6 +94,25 @@ formatWrittenLibrary(path.join(target,"thu-vien"));
 assert(libPages>=15&&libCards>=50&&libControls>=libCards,"Written library scope incomplete");
 console.log("PASS WRITTEN LIBRARY UI: "+libPages+" pages, "+libCards+" cards, "+libControls+" controls; Core button design reused.");
 // END WRITTEN LIBRARY UI
+// Canonical bank UI must load matching assets after publication, even when
+// the browser still has an earlier version cached. Only active CĐ01 routes.
+const bankAssets=["assets/javascripts/thpt-topic01-release-tabs-v1.js","assets/stylesheets/thpt-topic01-release-v1.css"];
+const bankVersions=bankAssets.map(p=>crypto.createHash("sha256").update(fs.readFileSync(path.join(main,p))).digest("hex").slice(0,16));
+const bankRoutes=["chuyen-de/cd01/kien-thuc","chuyen-de/cd01/luyen-tap","chuyen-de/cd01/tu-kiem-tra","tien-do"];
+for(const route of bankRoutes){
+ const p=path.join(target,route,"index.html");
+ let output=fs.readFileSync(p,"utf8");
+ assert(output.includes('id="slm-cd01-public-bank"'),"Missing active canonical bank route "+route);
+ for(let i=0;i<bankAssets.length;i++){
+  const asset=bankAssets[i],attr=i===0?"src":"href";
+  const rx=new RegExp('('+attr+'="[^"]*'+asset.replaceAll(".","\\.")+')(?:\\?v=[a-f0-9]{16})?"',"g");
+  assert.equal([...output.matchAll(rx)].length,1,"Missing or duplicate bank asset "+route+" "+asset);
+  output=output.replace(rx,(_,prefix)=>prefix+'?v='+bankVersions[i]+'"');
+  assert(output.includes(asset+'?v='+bankVersions[i]),"Bank asset version missing "+route);
+ }
+ fs.writeFileSync(p,output,"utf8");
+}
+console.log("PASS bank asset cache version: "+bankRoutes.length+" routes; JS/CSS "+bankVersions.join(" "));
 for(const p of [
  "thpt-preview/index.html","thpt-preview/home/index.html",
  "thpt-preview/sgk/chuong-vi/bai-15/index.html",

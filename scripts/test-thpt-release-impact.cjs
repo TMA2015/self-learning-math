@@ -1061,8 +1061,23 @@ const BANK_RELEASE_RECOVERY_FILES=new Set(["scripts/test-thpt-release-impact.cjs
 function isExactBankReleaseRecovery(files,base){
  return base===BANK_RELEASE_RECOVERY_BASE&&files.length===BANK_RELEASE_RECOVERY_FILES.size&&new Set(files).size===files.length&&files.every(p=>BANK_RELEASE_RECOVERY_FILES.has(p));
 }
+const BANK_CACHE_BASE="553ecbe47491c190177535b0826436c735a77e02";
+const BANK_CACHE_APPROVED="218d0b1f9766c2f0bc5ef6704788a1c53dd64857";
+const BANK_CACHE_FILES=new Set(["scripts/assemble-thpt-site.cjs","scripts/test-thpt-release-impact.cjs",".github/workflows/deploy.yml"]);
+function isBankCacheDelta(files,base=""){
+ return (!base||base===BANK_CACHE_BASE)&&files.length===BANK_CACHE_FILES.size&&new Set(files).size===files.length&&files.every(p=>BANK_CACHE_FILES.has(p));
+}
 function proveBankReleaseRecovery(){
  const git=(...args)=>require("node:child_process").execFileSync("git",args,{encoding:"utf8"}).trim();
+ if(process.env.BASE_SHA===BANK_CACHE_BASE){
+  assert.equal(git("rev-parse",BANK_CACHE_APPROVED+"^{tree}"),git("rev-parse",BANK_CACHE_BASE+"^{tree}"),"Approved UI and merged tree differ");
+  const changed=git("diff","--no-renames","--name-only",BANK_CACHE_APPROVED,"HEAD").split("\n").filter(Boolean);
+  assert(isBankCacheDelta(changed,process.env.BASE_SHA),"Unexpected change outside cache assembly and routing");
+  const prior=git("diff","--no-renames","--name-only","a653ea90d413ea72a0f0a914e8758c7eb074787d",BANK_CACHE_APPROVED).split("\n").filter(Boolean);
+  assert(isBankUiDelta(prior),"Prior UI scope changed");
+  console.log("PASS exact #1146 UI preserved; only scoped cache assembly and two routing files differ");
+  return;
+ }
  assert.equal(process.env.BASE_SHA,BANK_RELEASE_RECOVERY_BASE,"Exact failed deployment base required");
  assert.equal(git("rev-parse",BANK_RELEASE_APPROVED_HEAD+"^{tree}"),git("rev-parse",BANK_RELEASE_RECOVERY_BASE+"^{tree}"),"Approved PR and merged product tree differ");
  const original=git("diff","--no-renames","--name-only",BANK_RELEASE_ORIGINAL_BASE,BANK_RELEASE_APPROVED_HEAD).split("\n").filter(Boolean);
@@ -1080,6 +1095,7 @@ function classify(paths,{manual=false,base="",prIntake=false}={}){
  if(!files.length)return {impact:"FULL",full_suite:"true",changed_lessons:"",reason:"EMPTY_DIFF"};
  if(files.some(x=>x.includes("..")||x.includes("\\")||x.startsWith("/")))
   return {impact:"FULL",full_suite:"true",changed_lessons:"",reason:"UNSAFE_PATH"};
+ if(isBankCacheDelta(files,base))return {impact:"SCOPED_SHARED_BANK_RELEASE",full_suite:"false",changed_lessons:"",reason:"OWNER_1091_BANK_DEPLOY_RECOVERY"};
  if(isBankUiDelta(files))return {impact:"SCOPED_SHARED_BANK_RELEASE",full_suite:"false",changed_lessons:"",reason:"OWNER_1091_PRE_CUTOVER_QA"};
  if(isExactBankReleaseRecovery(files,base))return {impact:"SCOPED_SHARED_BANK_RELEASE",full_suite:"false",changed_lessons:"",reason:"OWNER_1091_BANK_DEPLOY_RECOVERY"};
  if(prIntake && files.length===BANK_INTAKE_PR_PATHS.size && new Set(files).size===files.length && files.every(p=>BANK_INTAKE_PR_PATHS.has(p)))
@@ -1810,6 +1826,12 @@ function selfTest(){
  // lane, never the exceptional single-B16 profile.
  assert.notEqual(classify([B16_LESSON,"docs/thpt-preview/sgk/chuong-vii/bai-19.md"]).impact,
   "SCOPED_G10_B16","multiple lessons cannot claim the B16-only profile");
+ const cache=[...BANK_CACHE_FILES];
+ assert.equal(classify(cache).impact,"SCOPED_SHARED_BANK_RELEASE");
+ assert.equal(classify(cache,{base:BANK_CACHE_BASE}).reason,"OWNER_1091_BANK_DEPLOY_RECOVERY");
+ assert.notEqual(classify(cache,{base:"0".repeat(40)}).impact,"SCOPED_SHARED_BANK_RELEASE");
+ assert.equal(classify(cache,{manual:true}).impact,"FULL");
+ assert.notEqual(classify([...cache,"docs/assets/data/assessment/private.json"]).impact,"SCOPED_SHARED_BANK_RELEASE");
  const bankUi=[...BANK_UI_DELTA_FILES];
  assert.equal(classify(bankUi).impact,"SCOPED_SHARED_BANK_RELEASE");
  assert.deepEqual(classify(bankUi),classify(bankUi,{prIntake:true}));

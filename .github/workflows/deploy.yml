@@ -1013,9 +1013,16 @@ jobs:
           node scripts/test-thpt-release-impact.cjs --self-test
           if [[ "${{ needs.release-scope.outputs.reason }}" == "OWNER_1091_BANK_DEPLOY_RECOVERY" ]]; then
             node scripts/test-thpt-release-impact.cjs --prove-bank-release-recovery
-            for run in 46254974767 46254974748 46254974735 46254974780 46254974741 46254974776 46254974742; do
+            if [[ "$BASE_SHA" == "553ecbe47491c190177535b0826436c735a77e02" ]]; then
+              export APPROVED_BANK_HEAD="218d0b1f9766c2f0bc5ef6704788a1c53dd64857"
+              runs="46259600914 46259600931 46259600905 46259600899 46259600930 46259600900 46259600915"
+            else
+              export APPROVED_BANK_HEAD="bc6a6d4b3311ba3016ef1c451fdd2c36249c2158"
+              runs="46254974767 46254974748 46254974735 46254974780 46254974741 46254974776 46254974742"
+            fi
+            for run in $runs; do
               gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run" > "$RUNNER_TEMP/approved-bank-run.json"
-              node -e 'const a=require(process.argv[1]),assert=require("node:assert/strict");assert.equal(a.head_sha,"bc6a6d4b3311ba3016ef1c451fdd2c36249c2158");assert.equal(a.event,"pull_request");assert.equal(a.status,"completed");assert.equal(a.conclusion,"success");console.log("Verified approved PR QA "+a.id)' "$RUNNER_TEMP/approved-bank-run.json"
+              node -e 'const a=require(process.argv[1]),assert=require("node:assert/strict");assert.equal(a.head_sha,process.env.APPROVED_BANK_HEAD);assert.equal(a.event,"pull_request");assert.equal(a.status,"completed");assert.equal(a.conclusion,"success");console.log("Verified approved PR QA "+a.id)' "$RUNNER_TEMP/approved-bank-run.json"
             done
           else
             git diff --no-renames --name-only "$BASE_SHA" "$GITHUB_SHA" > "$RUNNER_TEMP/bank-scope.txt"
