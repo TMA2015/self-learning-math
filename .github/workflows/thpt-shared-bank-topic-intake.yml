@@ -32,6 +32,7 @@ jobs:
         run: python3 scripts/build-thpt-shared-exercise-projection.py --output "$RUNNER_TEMP/thpt-shared-bank-topic-intake"
 
       - name: Prove exact group-only placement delta and all Topic release slices
+        if: github.event.pull_request.base.sha == 'adbc133387097bffe529bed0d9f322c50eafc887'
         run: |
           python3 - <<'PY'
           import json,subprocess

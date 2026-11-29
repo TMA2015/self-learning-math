@@ -311,4 +311,9 @@ def on_post_page(output, page, config, **kwargs):
     payload = payload.replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
     if output.count("</body>") != 1 or f'id="{element_id}"' in output:
         raise RuntimeError("Generated Topic bank boundary mismatch: " + src)
-    return output.replace("</body>", '\n<script type="application/json" id="' + element_id + '">' + payload + '</script>\n</body>', 1)
+    scripts = '\n<script type="application/json" id="' + element_id + '">' + payload + '</script>\n'
+    if not match:
+        index = {t: sorted(q["item_id"] for q in _topic_bank_payload(t)["items"].values() if q["exercise_type"] == "INTERACTIVE")
+                 for t in (f"CD{n:02d}" for n in range(1, 23))}
+        scripts += '<script type="application/json" id="slm-topic-progress-index">' + json.dumps(index, sort_keys=True) + '</script>\n'
+    return output.replace("</body>", scripts + '</body>', 1)

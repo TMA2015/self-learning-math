@@ -251,6 +251,8 @@ try{for(const width of [390,820,1440]){
     assert.equal(Object.keys(JSON.parse(await raw()).thpt_submission_receipts).length,Object.keys(JSON.parse(beforeWhole).thpt_submission_receipts).length+1);
     console.log("PASS "+engine+" "+width+"px "+topic+" canonical Knowledge, Practice, Written, whole-submit");
    }
+   await go("/thpt-preview/tien-do/");const all=page.locator("[data-slm-topic-progress]");await all.waitFor({state:"visible"});assert.equal(await all.locator("ul li").count(),22);
+   const index=await page.locator("#slm-topic-progress-index").evaluate(x=>JSON.parse(x.textContent));assert.equal(await all.locator("[data-slm-topic-unique]").getAttribute("data-slm-topic-unique"),String(new Set(Object.values(index).flat()).size));
   }
   console.log("PASS "+engine+" "+width+"px: CD01 preview Practice, Written, whole-submit 11/11, FirstTry 11 bindings, assisted retry/skill evidence, D6 canonical deep-link, read-only progress; protected regression retained");
  }finally{await context.close()}
