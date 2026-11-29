@@ -373,7 +373,7 @@ _PUBLIC_ITEM_FIELDS = ("item_id", "content_version", "exercise_type", "stem",
                        "options", "interaction", "skill_ids", "answer_key",
                        "worked_solution", "hints", "remediation", "check_again")
 _WRITTEN_STEM = re.compile(
-    r"(?im)^[ \t]*(?:[-*]\s+)?\*\*(?:Đề(?: bài| duy nhất| mới)?|STEM|Câu hỏi tự luận)\s*:\*\*[ \t]*")
+    r"(?im)^[ \t]*(?:[-*]\s+)?\*\*(?:Đề(?: bài| duy nhất| mới| gốc \(tự viết\))?|STEM|Câu hỏi tự luận)\s*:\*\*[ \t]*")
 _WRITTEN_REVIEW = re.compile(
     r"(?im)^[ \t]*(?:[-*]\s+)?\*\*(?:Gợi ý[^*\n]*|Hint[^*\n]*|Đáp án[^*\n]*|Lời giải[^*\n]*|Bài giải[^*\n]*|"
     r"Solution[^*\n]*|Đối chiếu[^*\n]*|Author-key[^*\n]*|Rubric[^*\n]*)\s*:\*\*")
