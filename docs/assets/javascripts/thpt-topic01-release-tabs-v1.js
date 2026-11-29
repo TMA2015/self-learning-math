@@ -119,7 +119,9 @@ const init=()=>{
  note.appendChild(link);note.append(". Em có thể quay lại học tiếp mà không cần đăng nhập hoặc chấm điểm.");
  const firstSub=outerPanels[0].querySelector(".thpt-r4-knowledge-subgroup");
  if(firstSub)outerPanels[0].insertBefore(note,firstSub);
- knowledgeStyle(root);if(bankPreview())bankKnowledge(root);rw1Prepared=true;
+ // Bind raw FirstTry boundaries before RW1 groups disclosures into SGK pairs.
+ if(bankPreview())bankKnowledge(root);
+ knowledgeStyle(root);rw1Prepared=true;
  bind(outerButtons,outerPanels);
  rw1Math().typeset(root);
  topic01Ready("knowledge");
@@ -316,6 +318,34 @@ function initTopic01Selfcheck(){
  prev.onclick=()=>{if(cursor>0){cursor--;render()}};next.onclick=()=>{if(cursor<items.length-1){cursor++;render()}};render();topic01Ready("selfcheck");
 }
 
-const launch=()=>{initTopic01Selfcheck();initTopic01Practice();init();};
+// Preview-only readback of the same existing evidence counters.
+ // Canonical IDs are unique across placements; never sum a shared item twice.
+ // Skill totals are existing aggregate counters, not a new Mastery algorithm.
+ function bankProgress(){
+  if(!/\/thpt-preview\/tien-do\/?$/.test(location.pathname)||!bankPreview())return;
+  const article=document.querySelector("article.md-typeset");
+  const writer=window.RoadmapLearnerEvidence;
+  if(!article||!writer)throw Error("CD01_PROGRESS_READ_HOLD");
+  const data=writer.load(),items=Object.values(bankPreview().items).filter(q=>q.exercise_type==="INTERACTIVE");
+  const num=v=>Number.isFinite(v)&&v>=0?v:0;
+  const rows=items.map(q=>data.questions[q.item_id]||{});
+  const attempted=rows.reduce((n,q)=>n+num(q.attempted),0),correct=rows.reduce((n,q)=>n+num(q.correct),0);
+  const root=el("section","");root.dataset.cd01Progress="1";
+  root.append(el("h2","","Tiến độ học tập · CĐ01"),el("p","","Kết quả trên thiết bị này, gồm Vận dụng, Luyện tập và Tự kiểm tra. Có tính các lượt làm lại và có trợ giúp."));
+  const stats=el("ul","");
+  for(const [key,label,value] of [["unique","Bài tương tác đã làm",rows.filter(q=>num(q.attempted)>0).length+"/"+items.length],["attempted","Lượt trả lời",attempted],["correct","Lượt đúng",correct],["accuracy","Tỷ lệ đúng",attempted?Math.round(correct*100/attempted)+"%":"—"]]){
+   const li=el("li","",label+": "+value);li.dataset.cd01Metric=key;li.dataset.value=String(value);stats.append(li);
+  }
+  root.append(stats,el("h3","","Kết quả theo kỹ năng"));
+  const skills=[...new Set(items.flatMap(q=>q.skill_ids))].sort(),list=el("ul","");
+  for(const skill of skills){const r=data.tags[skill]||{};if(!num(r.attempted))continue;const li=el("li","",skill+": "+num(r.correct)+"/"+num(r.attempted)+" lượt đúng");li.dataset.cd01Skill=skill;li.dataset.attempted=String(num(r.attempted));li.dataset.correct=String(num(r.correct));list.append(li)}
+  root.append(list,el("p","","Đây là kết quả học tập đã ghi nhận, không phải mức thành thạo được suy ra từ tỷ lệ đúng hay kết quả khảo thí độc lập."));
+  const link=el("a","","Tiếp tục học CĐ01");link.href="../chuyen-de/cd01/kien-thuc/";root.append(link);
+  const h=article.querySelector("h1");if(!h)throw Error("CD01_PROGRESS_HEADING_HOLD");
+  const intro=h.nextElementSibling;
+  if(intro?.tagName==="P"&&intro.textContent.includes("tính năng đánh giá chính thức"))intro.remove();
+  h.after(root);
+ }
+ const launch=()=>{initTopic01Selfcheck();initTopic01Practice();init();bankProgress();};
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",launch,{once:true});else launch();
 })();

@@ -26,6 +26,7 @@ try{for(const width of [390,820,1440]){
  try{
   await context.route("**/*",r=>new URL(r.request().url()).origin===base?r.continue():r.abort());
   const page=await context.newPage();
+  const pageErrors=[];page.on("pageerror",e=>pageErrors.push(e.message));
   const go=async route=>{const res=await page.goto(base+route,{waitUntil:"domcontentloaded"});assert(res?.ok(),route);await page.waitForFunction(()=>!!window.THPT_GOLDEN_RUNTIME&&!!window.RoadmapLearnerEvidence);};
   const raw=()=>page.evaluate(k=>localStorage.getItem(k),key);
   await go("/thpt-preview/chuyen-de/cd01/luyen-tap/");
@@ -78,7 +79,7 @@ try{for(const width of [390,820,1440]){
   assert.equal(post.questions.OLD.attempted,5);
   assert(Object.keys(post.questions).length>Object.keys(prior.questions).length,"THCS real answer must record evidence");
   // Actual CD01 Golden learner adapter on isolated preview, using generated data.
-  await page.addInitScript(p=>{if(/\/thpt-preview\/chuyen-de\/cd01\/(?:kien-thuc|luyen-tap|tu-kiem-tra)\/?$/.test(location.pathname))window.SLM_CD01_ADAPTER_PREVIEW=p},pilot);
+  await page.addInitScript(p=>{if(/\/thpt-preview\/(?:chuyen-de\/cd01\/(?:kien-thuc|luyen-tap|tu-kiem-tra)|tien-do)\/?$/.test(location.pathname))window.SLM_CD01_ADAPTER_PREVIEW=p},pilot);
   await go("/thpt-preview/chuyen-de/cd01/luyen-tap/");
   await page.locator('[data-topic01-practice-card="1"]').click();
   const card=page.locator('dialog[open] [data-thpt-canonical-item]');
@@ -132,7 +133,7 @@ try{for(const width of [390,820,1440]){
   // Vận dụng: exact outcome binding, no score from hint or mere view.
   await go("/thpt-preview/chuyen-de/cd01/kien-thuc/");
   const first=page.locator('[data-cd01-first-try="TOP01-O01"]');
-  await first.waitFor({state:"visible"});
+  try{await first.waitFor({state:"visible",timeout:10000})}catch(e){console.error("CD01_FIRST_TRY_DIAGNOSTIC",JSON.stringify({pageErrors,dom:await page.evaluate(()=>({preview:window.SLM_CD01_ADAPTER_PREVIEW?.status,panels:[...document.querySelectorAll(".thpt-r4-knowledge-content-panel")].map(p=>({h:p.querySelector("h3")?.textContent,labels:[...p.querySelectorAll("p > strong")].filter(n=>n.textContent.trim()==="Vận dụng").length,disclosures:[...p.querySelectorAll("details > summary")].map(n=>n.textContent.trim())})),ready:document.querySelector("[data-topic01-knowledge-start]")?.dataset.ready}))}));throw e;}
   assert.equal(await page.locator("[data-cd01-first-try]").count(),11);
   const firstRows=pilot.placements["TOPIC:CD01:KNOWLEDGE_FIRST_TRY"],fp=firstRows[0],fq=pilot.items[fp.item_id];
   assert.equal(await first.getAttribute("data-thpt-canonical-item"),fq.item_id);
@@ -161,6 +162,15 @@ try{for(const width of [390,820,1440]){
   await page.locator('dialog[open] [data-thpt-canonical-item="'+dest+'"]').waitFor({state:"visible"});
   assert.equal(await raw(),JSON.stringify(afterFirst));
   await page.locator("dialog[open] [data-thpt-modal-close]").click();
-  console.log("PASS "+engine+" "+width+"px: CD01 preview Practice, Written, whole-submit 11/11, FirstTry 11 bindings, assisted retry/skill evidence, D6 canonical deep-link; protected regression retained");
+  await go("/thpt-preview/tien-do/");
+  const progressRoot=page.locator("[data-cd01-progress]");
+  await progressRoot.waitFor({state:"visible"});
+  const unique=Object.values(pilot.items).filter(q=>q.exercise_type==="INTERACTIVE");
+  const totals=unique.reduce((a,q)=>{const r=afterFirst.questions[q.item_id]||{};return {attempted:a.attempted+(r.attempted||0),correct:a.correct+(r.correct||0),unique:a.unique+Number(!!r.attempted)}},{attempted:0,correct:0,unique:0});
+  for(const k of ["attempted","correct"])assert.equal(await progressRoot.locator('[data-cd01-metric="'+k+'"]').getAttribute("data-value"),String(totals[k]));
+  assert.equal(await progressRoot.locator('[data-cd01-metric="unique"]').getAttribute("data-value"),totals.unique+"/"+unique.length);
+  for(const skill of fq.skill_ids){const row=progressRoot.locator('[data-cd01-skill="'+skill+'"]');assert.equal(await row.getAttribute("data-attempted"),String(afterFirst.tags[skill].attempted));assert.equal(await row.getAttribute("data-correct"),String(afterFirst.tags[skill].correct))}
+  assert.equal(await raw(),JSON.stringify(afterFirst),"progress must be read only");
+  console.log("PASS "+engine+" "+width+"px: CD01 preview Practice, Written, whole-submit 11/11, FirstTry 11 bindings, assisted retry/skill evidence, D6 canonical deep-link, read-only progress; protected regression retained");
  }finally{await context.close()}
 }}finally{await browser.close()}})().catch(e=>{console.error(e.stack||e);process.exitCode=1});
