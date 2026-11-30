@@ -79,6 +79,123 @@ def self_test():
     assert field_delta({"a": None}, {}) == ["a"]
     assert field_delta({"stem": "x + 1"}, {"stem": "x - 1"}) == ["stem"]
 
+# R01 SGK batch staging: generate collection-level candidate data with the
+# SAME field projection and Written resolver as the existing release builder.
+# No route is activated by this inventory; missing or ambiguous joins HOLD
+# only the affected collection, never silently substitute a legacy answer.
+def stage_sgk_collections(items, placements, topic_items, blob, out):
+    groups = defaultdict(list)
+    for p in placements:
+        if p["collection"].startswith("SGK:"):
+            groups[p["collection"]].append(p)
+    records, issues, parity = {}, [], []
+    sgk_ids = {p["item_id"] for ps in groups.values() for p in ps}
+    for ident in sorted(sgk_ids):
+        q = items[ident]
+        try:
+            assert q["content_version"], ident
+            if q["exercise_type"] == "INTERACTIVE":
+                bank.validate_choice(q)
+                record = {k: q[k] for k in bank._PUBLIC_ITEM_FIELDS if k in q}
+                if q.get("source", {}).get("owner_public_policy") == 662 and q.get("rubric"):
+                    record["rubric"] = q["rubric"]
+            else:
+                assert q["exercise_type"] == "WRITTEN" and q.get("auto_grade") is False, ident
+                stem, review = bank._written_public_fields(blob(q["source"]["blob"]), ident)
+                record = {"item_id": ident, "content_version": q["content_version"],
+                          "exercise_type": "WRITTEN", "stem": stem,
+                          "worked_solution": review, "auto_grade": False}
+            records[ident] = record
+            for topic, old in topic_items.get(ident, []):
+                fields = field_delta(old, record)
+                if fields:
+                    parity.append({"item_id": ident, "topic": topic, "fields": fields})
+        except (AssertionError, KeyError, ValueError, TypeError) as error:
+            issues.append({"item_id": ident, "kind": "CANONICAL_RECORD_UNRESOLVED", "detail": str(error)})
+    ready = defaultdict(dict)
+    staged_count = 0
+    chapter_summary = {}
+    for collection, ps in sorted(groups.items()):
+        chapter = ":".join(collection.split(":")[:3])
+        meta = chapter_summary.setdefault(chapter, {"placements": 0, "staged_placements": 0, "collections": 0, "staged_collections": 0})
+        meta["placements"] += len(ps)
+        meta["collections"] += 1
+        ps = sorted(ps, key=lambda p: p["order"])
+        local = []
+        projected = []
+        if [p["order"] for p in ps] != list(range(1, len(ps)+1)):
+            local.append({"kind": "COLLECTION_ORDER_UNRESOLVED"})
+        if len({p["item_id"] for p in ps}) != len(ps):
+            local.append({"kind": "DUPLICATE_COLLECTION_ID"})
+        suffix = collection.rsplit(":", 1)[-1]
+        for p in ps:
+            ident = p["item_id"]
+            if ident not in records:
+                local.append({"kind": "MISSING_CANONICAL_RECORD", "item_id": ident})
+                continue
+            typ = items[ident]["exercise_type"]
+            use = p.get("candidate_use") or {}
+            placement = {k: p[k] for k in ("collection", "order", "item_id", "skill_id", "optional") if k in p}
+            if suffix == "SELF_CHECK":
+                if typ != "INTERACTIVE" or use.get("mode") != "INTERACTIVE_SELF_CHECK" or use.get("reveal") != "AFTER_WHOLE_SUBMISSION" or use.get("hints_before_submission") is not False:
+                    local.append({"kind": "END_CONTRACT_UNRESOLVED", "item_id": ident})
+                placement.update(role="SGK_PUBLIC_SELF_CHECK", candidate_use={"mode": "INTERACTIVE_SELF_CHECK",
+                                 "reveal": "AFTER_WHOLE_SUBMISSION", "hints_before_submission": False})
+            elif suffix == "WRITTEN":
+                if typ != "WRITTEN":
+                    local.append({"kind": "WRITTEN_CONTRACT_UNRESOLVED", "item_id": ident})
+                placement.update(role=p["role"], candidate_use={"mode": "WRITTEN_SELF_COMPARE"})
+            elif suffix in ("FIRST_TRY", "KNOWLEDGE_FIRST_TRY"):
+                targets = use.get("related_practice_item_ids") or []
+                keys = use.get("practice_collections") or []
+                orders = use.get("practice_orders") or []
+                valid = (typ == "INTERACTIVE" and use.get("mode") == "INTERACTIVE_PRACTICE" and
+                         targets and len(targets) == len(keys) == len(orders) and
+                         len(set(zip(targets, keys, orders))) == len(targets))
+                if valid:
+                    valid = all(k.startswith(chapter + ":") and k.rsplit(":",1)[-1] in ("CORE", "PRACTICE", "APPLICATION") and
+                                sum(t["item_id"] == i and t["order"] == n for t in groups.get(k, [])) == 1
+                                for i,k,n in zip(targets,keys,orders))
+                if not valid:
+                    local.append({"kind": "D6_JOIN_UNRESOLVED", "item_id": ident})
+                placement.update(role=p["role"], candidate_use={"mode": "INTERACTIVE_PRACTICE",
+                                 "reveal": "AFTER_EACH_ANSWER", "related_practice_item_ids": targets,
+                                 "practice_collections": keys, "practice_orders": orders})
+            elif suffix in ("CORE", "PRACTICE", "APPLICATION"):
+                if typ != "INTERACTIVE" or use.get("mode", "INTERACTIVE_PRACTICE") != "INTERACTIVE_PRACTICE":
+                    local.append({"kind": "PRACTICE_CONTRACT_UNRESOLVED", "item_id": ident})
+                placement.update(role=p["role"], candidate_use={"mode": "INTERACTIVE_PRACTICE"})
+            else:
+                local.append({"kind": "UNRECOGNIZED_COLLECTION_ROLE", "item_id": ident})
+            projected.append(placement)
+        if local:
+            issues.extend({"collection": collection, **problem} for problem in local)
+            continue
+        ready[chapter][collection] = projected
+        meta["staged_placements"] += len(projected)
+        meta["staged_collections"] += 1
+        staged_count += len(projected)
+    # One generated staging product, no handwritten duplicate bank or docs asset.
+    packets = {}
+    for chapter, collections in sorted(ready.items()):
+        ids = {p["item_id"] for ps in collections.values() for p in ps}
+        packets[chapter] = {"items": {i: records[i] for i in sorted(ids)}, "placements": collections}
+    total = sum(len(ps) for ps in groups.values())
+    assert total == 1942 and len(sgk_ids) == 1652
+    assert staged_count == sum(v["staged_placements"] for v in chapter_summary.values())
+    report = {"status": "SGK_COLLECTION_CANDIDATE_NOT_PUBLIC", "records": len(records),
+              "placements": total, "staged_placements": staged_count, "chapters": chapter_summary,
+              "issues": issues, "shared_topic_field_delta": parity}
+    (out / "sgk-collection-candidates.json").write_text(json.dumps(
+        {"status": report["status"], "packets": packets}, ensure_ascii=False, sort_keys=True, indent=2) + "\n", encoding="utf-8")
+    (out / "sgk-collection-stage-inventory.json").write_text(json.dumps(report, ensure_ascii=False, sort_keys=True, indent=2) + "\n", encoding="utf-8")
+    print("R01_SGK_BATCH_STAGE", json.dumps({**{k:v for k,v in report.items() if k not in ("issues","shared_topic_field_delta")},
+          "issue_counts": dict(Counter(x["kind"] for x in issues)),
+          "parity_counts": dict(Counter(k for row in parity for k in row["fields"])),
+          "parity_examples": parity[:12]}, ensure_ascii=False, sort_keys=True))
+    return report
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--live", required=True)
@@ -122,10 +239,13 @@ def main():
 
     topic_results, topic_placements, topic_extras = [], [], []
     topic_seen = set()
+    topic_items = defaultdict(list)
     source_cache = {}
     for n in range(1, 23):
         name = f"CD{n:02d}"
         wanted = bank.build_topic_projection(name, items=items, source_cache=source_cache)
+        for ident, record in wanted["items"].items():
+            topic_items[ident].append((name, record))
         for page, role in (("kien-thuc", "KNOWLEDGE_FIRST_TRY"), ("luyen-tap", "PRACTICE"), ("tu-kiem-tra", "SELF_CHECK")):
             path = f"thpt-preview/chuyen-de/{name.lower()}/{page}/index.html"
             raw = published(path)
@@ -235,6 +355,8 @@ def main():
                "sgk_single_key_label_matches": dict(Counter(str(r["single_key_label_matches"]) for r in sgk_records.values() if r.get("single_key_label_matches") is not None)),
                "id_assignment": dict(assignment), "status": "RECONCILIATION_INVENTORY_NOT_RELEASE_CLEARANCE"}
     args.output.mkdir(parents=True, exist_ok=True)
+    summary["sgk_shared_with_exact_live_topic"] = len(sgk_ids & {r["item_id"] for r in topic_results if r["status"] == "RECORD_EXACT"})
+    stage_sgk_collections(items, placements, topic_items, blob, args.output)
     report = {"summary": summary, "topic_records": topic_results, "topic_placements": topic_placements,
               "topic_live_only": topic_extras, "sgk_records": sgk_records, "sgk_placements": sgk_placements}
     (args.output / "live-delta-inventory.json").write_text(json.dumps(report, ensure_ascii=False, sort_keys=True, indent=2) + "\n", encoding="utf-8")

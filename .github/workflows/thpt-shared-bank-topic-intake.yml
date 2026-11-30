@@ -70,6 +70,9 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: thpt-bank-live-delta
-          path: ${{ runner.temp }}/thpt-bank-live-delta/live-delta-inventory.json
+          path: |
+            ${{ runner.temp }}/thpt-bank-live-delta/live-delta-inventory.json
+            ${{ runner.temp }}/thpt-bank-live-delta/sgk-collection-stage-inventory.json
+            ${{ runner.temp }}/thpt-bank-live-delta/sgk-collection-candidates.json
           if-no-files-found: ignore
           retention-days: 14
