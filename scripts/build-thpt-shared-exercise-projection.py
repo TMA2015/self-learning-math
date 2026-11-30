@@ -1117,6 +1117,67 @@ def build_sgk_g12_end_candidate(chapter, items=None):
     return {"schema":"slm-thpt-shared-exercise-projection-v1","status":"SGK_CANDIDATE_NOT_PUBLIC",
             "grade":12,"chapter":chapter,"source_route":path,"items":records,"placements":{collection:rows}}
 
+# Same Golden practice shell, exact existing public sources. CHVI onward
+# need their own bindings (mixed B16, application collections, optional tasks).
+_SGK_G10_PRACTICE_PROFILES = {
+    "CHIII": ("iii", (5,6), 17, ("thpt-chiii-reviewed-formative-v1.js",)),
+    "CHIV": ("iv", (7,8,9,10,11), 41, ("thpt-chiv-b07-b08-reviewed-formative-v1.js",
+        "thpt-chiv-b09-b11-reviewed-formative-v1.js", "thpt-g10-b09-decomp-r04-formative-extension.js")),
+    "CHV": ("v", (12,13,14), 25, ("thpt-chv-b12-reviewed-formative-r02.js",
+        "thpt-chv-b13-b14-reviewed-formative-v1.js")),
+}
+
+def sgk_g10_practice_route(chapter):
+    return f"docs/thpt-preview/sgk/chuong-{_SGK_G10_PRACTICE_PROFILES[chapter][0]}/luyen-tap.md"
+
+def build_sgk_g10_practice_candidate(chapter, items=None):
+    items = record_map() if items is None else items
+    _, lessons, count, assets = _SGK_G10_PRACTICE_PROFILES[chapter]
+    path = sgk_g10_practice_route(chapter)
+    raw = (ROOT / path).read_text(encoding="utf-8")
+    expected = [f"b{n}-{role}" for n in lessons for role in ("core","practice")]
+    assert re.findall(r'data-thpt-open-quiz="([^"]+)"', raw) == expected, path
+    old = {}
+    for asset in assets:
+        source_path = "docs/assets/javascripts/" + asset
+        for ident, matches in projection_records((ROOT / source_path).read_text(encoding="utf-8")).items():
+            assert len(matches)==1 and ident not in old and matches[0]["exposure"]=="FORMATIVE_ONLY", ident
+            old[ident] = source_path
+    prefix = f"SGK:G10:{chapter}:"
+    keys = [prefix+f"B{n:02d}:{role}" for n in lessons for role in ("CORE","PRACTICE")]
+    groups = defaultdict(list)
+    for p in load(BANK / "placements/sgk-g10.json"):
+        if p["collection"] in keys:
+            groups[p["collection"]].append(p)
+    assert set(groups)==set(keys)
+    records, placements = {}, {}
+    for key in keys:
+        ps = sorted(groups[key], key=lambda p:p["order"])
+        assert [p["order"] for p in ps]==list(range(1,len(ps)+1))
+        role = key.rsplit(":",1)[-1]
+        rows = []
+        for p in ps:
+            ident = p["item_id"]
+            q = items[ident]
+            assert ident not in records and q["exercise_type"]=="INTERACTIVE" and not p.get("optional"), ident
+            assert p["role"]=="SGK_"+role, ident
+            if ident in old:
+                assert q["source"]["public_projection"]["path"]==old[ident], ident
+            else:
+                assert chapter=="CHIII" and ident=="THPT-G10-B06-L1-01" and role=="CORE", ident
+                assert q["source"]["id_assignment"]=="NEW_DISTINCT_RECOGNITION_TASK_FOR_CORE_GAP", ident
+            validate_choice(q)
+            records[ident] = {k:q[k] for k in _PUBLIC_ITEM_FIELDS if k in q}
+            row = {k:p[k] for k in ("collection","order","item_id","skill_id") if k in p}
+            row.update(role=p["role"],candidate_use={"mode":"INTERACTIVE_PRACTICE"})
+            rows.append(row)
+        placements[key]=rows
+    assert len(records)==count
+    assert set(records)-set(old)==({"THPT-G10-B06-L1-01"} if chapter=="CHIII" else set())
+    assert set(old)<=set(records)
+    return {"schema":"slm-thpt-shared-exercise-projection-v1","status":"SGK_CANDIDATE_NOT_PUBLIC",
+            "grade":10,"chapter":chapter,"source_route":path,"items":records,"placements":placements}
+
 def build_sgk_g10_chi_candidate(items=None):
     return build_sgk_g10_candidate("CHI", items)
 
@@ -1143,13 +1204,14 @@ def main():
     parser.add_argument("--sgk-g10-end-batch", action="store_true", help="Stage seven additional G10 public END routes, outside docs")
     parser.add_argument("--sgk-g11-end-batch", action="store_true", help="Stage nine G11 public END routes, outside docs")
     parser.add_argument("--sgk-g12-end-batch", action="store_true")
+    parser.add_argument("--sgk-g10-practice-batch", action="store_true")
     args = parser.parse_args()
     # This first R01 stage is deliberately non-public, not a second canonical bank.
     out = args.output.resolve()
     assert not out.is_relative_to(ROOT / "docs"), "R01 intake projection must remain outside public docs"
     test_written_source_resolver()
     test_projection_records()
-    if args.sgk_g10_chi or args.sgk_g10_chii or args.sgk_g10_end_batch or args.sgk_g11_end_batch or args.sgk_g12_end_batch:
+    if args.sgk_g10_chi or args.sgk_g10_chii or args.sgk_g10_end_batch or args.sgk_g11_end_batch or args.sgk_g12_end_batch or args.sgk_g10_practice_batch:
         assert not args.topic_release, "Select one candidate mode"
         if args.sgk_g10_chi:
             write_sgk_g10_chi_candidate(out)
@@ -1188,6 +1250,17 @@ def main():
                     json.dumps(payload, ensure_ascii=False, sort_keys=True, indent=2) + "\n", encoding="utf-8")
             assert total == 64
             print("SGK_G12_END_BATCH_CANDIDATE_NOT_PUBLIC",total)
+        if args.sgk_g10_practice_batch:
+            out.mkdir(parents=True, exist_ok=True)
+            items = record_map()
+            total = 0
+            for chapter in _SGK_G10_PRACTICE_PROFILES:
+                payload = build_sgk_g10_practice_candidate(chapter,items)
+                total += len(payload["items"])
+                (out / ("sgk-g10-" + chapter.lower() + "-luyen-tap-candidate.json")).write_text(
+                    json.dumps(payload, ensure_ascii=False, sort_keys=True, indent=2) + "\n", encoding="utf-8")
+            assert total == 83
+            print("SGK_G10_PRACTICE_BATCH_CANDIDATE_NOT_PUBLIC",total)
         return
     if args.topic_release:
         assert len(args.topic_release) == len(set(args.topic_release)), "Duplicate selected Topic"

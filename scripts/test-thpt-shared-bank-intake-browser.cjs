@@ -326,8 +326,49 @@ async function sgkPilot(chapter){
     assert.equal(await raw(),before);
    }
    if(chapter==="CHII"){
+    let practiceBatchCount=0;
+    for(const [ch,roman,n] of [["CHIII","iii",17],["CHIV","iv",41],["CHV","v",25]]){
+     const path="/thpt-preview/sgk/chuong-"+roman+"/luyen-tap/";
+     const candidate=JSON.parse(fs.readFileSync(require("node:path").join(dir,"sgk-g10-"+ch.toLowerCase()+"-luyen-tap-candidate.json"),"utf8"));
+     const all=Object.values(candidate.placements).flat();assert.equal(all.length,n);
+     for(const p of width===820?all:all.filter(p=>p.order===1)){
+      const q=candidate.items[p.item_id],lesson=String(Number(p.collection.match(/:B(\d{2}):/)[1])),role=p.collection.endsWith(":CORE")?"core":"practice";
+      await go(path+"?item="+encodeURIComponent(q.item_id));
+      await page.locator('[data-sgk-bank-ready="1"]').waitFor({state:"attached"});
+      assert.deepEqual(await page.locator("#slm-sgk-public-bank").evaluate(e=>JSON.parse(e.textContent)),{...candidate,status:"SGK_PUBLIC_BANK"},ch);
+      const dlg=page.locator("dialog[data-sgk-bank-dialog][open]"),card=dlg.locator('[data-thpt-canonical-item="'+q.item_id+'"]');
+      await dlg.waitFor({state:"visible"});assert.equal(await page.locator("dialog.thpt-r4-practice-dialog").count(),1);
+      assert.deepEqual(await viewStyle(dlg),goldenStyle,ch+" CĐ10 Golden metrics");
+      assert.equal(await dlg.locator(".thpt-r4-modal-question-nav button").count(),candidate.placements[p.collection].length);
+      const review=await submit(card,q,{retry:p.order===1});
+      assert.equal(await card.locator(".thpt-r4-formative-actions > a").getAttribute("href"),"../bai-"+lesson+"/");
+      const stored=await raw();
+      if(p.order===1&&candidate.placements[p.collection].length>1){
+       const next=candidate.placements[p.collection][1].item_id;
+       await dlg.getByRole("button",{name:"Bài tiếp",exact:false}).click();
+       await dlg.locator('[data-thpt-canonical-item="'+next+'"]').waitFor({state:"visible"});
+       await dlg.getByRole("button",{name:"Bài trước",exact:false}).click();
+       await card.waitFor({state:"visible"});
+      }
+      await dlg.locator("[data-thpt-modal-close]").click();await dlg.waitFor({state:"hidden"});
+      await page.waitForFunction(expected=>document.activeElement?.dataset.thptOpenQuiz===expected,"b"+lesson+"-"+role);
+      assert.equal(await raw(),stored,"practice navigation/focus no write");
+      practiceBatchCount++;
+     }
+     console.log("PASS SGK G10 "+ch+" public Practice "+engine+" "+width+"px "+(width===820?n:all.filter(p=>p.order===1).length)+" canonical items and Golden parity");
+    }
+    assert.equal(practiceBatchCount,width===820?83:20);
     let batchCount=0;
-    for(const [grade,ch,roman,n] of [[10,"CHIII","iii",14],[10,"CHIV","iv",21],[10,"CHV","v",18],[10,"CHVI","vi",20],[10,"CHVII","vii",22],[10,"CHVIII","viii",14],[10,"CHIX","ix",6],[11,"CHI","i",20],[11,"CHII","ii",15],[11,"CHIII","iii",12],[11,"CHIV","iv",17],[11,"CHV","v",13],[11,"CHVI","vi",20],[11,"CHVII","vii",18],[11,"CHVIII","viii",20],[11,"CHIX","ix",31],[12,"CHII","ii",16],[12,"CHIII","iii",12],[12,"CHIV","iv",22],[12,"CHVI","vi",14]]){
+    const endCases=[[10,"CHIII","iii",14],[10,"CHIV","iv",21],[10,"CHV","v",18],[10,"CHVI","vi",20],[10,"CHVII","vii",22],[10,"CHVIII","viii",14],[10,"CHIX","ix",6],[11,"CHI","i",20],[11,"CHII","ii",15],[11,"CHIII","iii",12],[11,"CHIV","iv",17],[11,"CHV","v",13],[11,"CHVI","vi",20],[11,"CHVII","vii",18],[11,"CHVIII","viii",20],[11,"CHIX","ix",31],[12,"CHII","ii",16],[12,"CHIII","iii",12],[12,"CHIV","iv",22],[12,"CHVI","vi",14]];
+    // Prior exact-head 4eebddbf (both engines, all widths) covers every END.
+    // This narrow Practice-only extension adds no END implementation changes.
+    // Still recheck G10 affected chapters and G11/G12 shared renderer paths.
+    // Full coverage is default for all unproven snapshots/manual runs.
+    const reuseEnd=process.env.BANK_SGK_REUSE_VERIFIED_END==="true";
+    const activeEndCases=reuseEnd?endCases.filter(([g,c])=>
+     g===10&&["CHIII","CHIV","CHV"].includes(c)||g===11&&c==="CHI"||g===12&&["CHII","CHVI"].includes(c)):endCases;
+    if(reuseEnd)console.log("SGK_END_REGRESSION_REUSE exact 4eebddbf: prior 345 END placements; current 103 across 6 routes; all assembled route payloads checked");
+    for(const [grade,ch,roman,n] of activeEndCases){
      const url="/thpt-preview/sgk/"+(grade>10?"lop-"+grade+"/":"")+"chuong-"+roman+"/tu-kiem-tra-chuong/";
      const candidate=JSON.parse(fs.readFileSync(require("node:path").join(dir,"sgk-g"+grade+"-"+ch.toLowerCase()+"-tu-kiem-tra-chuong-candidate.json"),"utf8"));
      const collection="SGK:G"+grade+":"+ch+":SELF_CHECK",rows=candidate.placements[collection];
@@ -429,7 +470,7 @@ async function sgkPilot(chapter){
      batchCount+=n;
      console.log("PASS SGK G"+grade+" "+ch+" public END "+engine+" "+width+"px "+n+" canonical items, mixed scoring and receipt");
     }
-    assert.equal(batchCount,345);
+    assert.equal(batchCount,reuseEnd?103:345);
    }
    if(width===820)assert.deepEqual(visited,{practice:16,first:config.first.reduce((a,b)=>a+b,0),written:2,end:14});
    assert.deepEqual(errors,[]);

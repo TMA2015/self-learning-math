@@ -312,11 +312,19 @@ def on_post_page(output, page, config, **kwargs):
         pilot = grade == 10 and chapter in ("CHI", "CHII")
         flag = f"SLM_SGK_G10_{chapter}_PREVIEW" if pilot else f"SLM_SGK_G{grade}_END_BATCH_PREVIEW"
         cache_key = (grade,chapter)
-        if os.environ.get(flag) != "1":
+        path = "docs/" + src
+        practice_batch = (grade==10 and chapter in ("CHIII","CHIV","CHV")
+                          and os.environ.get("SLM_SGK_G10_PRACTICE_BATCH_PREVIEW")=="1"
+                          and path==_topic_bank_module().sgk_g10_practice_route(chapter))
+        if not practice_batch and os.environ.get(flag) != "1":
             continue
         module = _topic_bank_module()
-        path = "docs/" + src
-        if pilot:
+        if practice_batch:
+            cache_key = (grade,chapter,"practice")
+            if cache_key not in _SGK_G10_CANDIDATES:
+                _SGK_G10_CANDIDATES[cache_key] = {path:module.build_sgk_g10_practice_candidate(chapter)}
+            payload_record = _SGK_G10_CANDIDATES[cache_key][path]
+        elif pilot:
             if path not in module.sgk_g10_routes(chapter):
                 continue
             if cache_key not in _SGK_G10_CANDIDATES:

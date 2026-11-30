@@ -693,7 +693,7 @@ function initSgkBank(){
  if(part==="luyen-tap"){
   const root=article.querySelector("[data-thpt-practice-hub]"),buttons=[...root.querySelectorAll("[data-thpt-open-quiz]")];
   const groups=collections.map(k=>{
-   const [,lesson,role]=k.match(/:B0([1-9]):(CORE|PRACTICE)$/),trigger=buttons.find(b=>b.dataset.thptOpenQuiz==="b"+lesson+"-"+role.toLowerCase());
+   const [,number,role]=k.match(/:B(\d{2}):(CORE|PRACTICE)$/),lesson=String(Number(number)),trigger=buttons.find(b=>b.dataset.thptOpenQuiz==="b"+lesson+"-"+role.toLowerCase());
    if(!trigger)throw Error("SGK_BANK_CARD_HOLD "+k);
    return {lesson,role,trigger,rows:raw.placements[k]};
   });

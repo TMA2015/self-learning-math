@@ -1148,6 +1148,16 @@ const SGK_G12_END_REVIEWED_BLOBS={...SGK_G11_END_REVIEWED_BLOBS,
  "scripts/audit-thpt-shared-bank-live.py":"6f59a1341420e339ee66044cb4a52cdd0a55b366",
  ".github/workflows/thpt-r4-preview-quality.yml":"85511f09ba425c9c1adb56dd81e0cd29be91a5c1"
 };
+// Scope proof for the reviewed G10 III–V public Practice extension.
+const SGK_G10_PRACTICE_REVIEWED_BLOBS={...SGK_G12_END_REVIEWED_BLOBS,
+ "scripts/build-thpt-shared-exercise-projection.py":"882e1fa5cede519125e4aa9d7b623397b70dd1b7",
+ "hooks/topic_markdown_fixes.py":"d67854bd4d07627271d72198e9707851926bc014",
+ "docs/assets/javascripts/thpt-golden-runtime-v1.js":"56005e13b6483ddf34f730fea54739dc15aabed7",
+ "docs/assets/javascripts/thpt-topic01-release-tabs-v1.js":"ff1b6390e554104bdd2155e03c902ea10d46099e",
+ "docs/assets/javascripts/thpt-r4-preview.js":"daa313c078625b8aa362dc9c7b436d3d9fcb4759",
+ "scripts/test-thpt-shared-bank-intake-browser.cjs":"1e4f31f5408b35513f439ce7cea1505cf2a83d60",
+ ".github/workflows/thpt-r4-preview-quality.yml":"fb99059b9bdd7b6c4b20b3affbc0d060bad0ada3"
+};
 function reuseSgkLegacyEvidence(out,{base,event,ancestor,delta,blobProof=false}){
  return event==="pull_request"&&out.sgk_pilot==="true"&&base===SGK_QA_VERIFIED_BASE&&ancestor===true&&
   (exactPaths(delta,SGK_QA_ROUTING_DELTA)||exactPaths(delta,SGK_QA_LIVE_AUDIT_DELTA)||(blobProof===true&&(exactPaths(delta,SGK_END_BATCH_DELTA)||exactPaths(delta,SGK_G11_END_DELTA))));
@@ -1159,9 +1169,35 @@ function proveSgkLegacyEvidence(out){
  try{
   git("merge-base","--is-ancestor",SGK_QA_VERIFIED_PRODUCT,"HEAD");
   const delta=git("diff","--no-renames","--name-only",SGK_QA_VERIFIED_PRODUCT,"HEAD").split("\n").filter(Boolean);
-  const blobProof=[[SGK_END_BATCH_DELTA,SGK_END_BATCH_REVIEWED_BLOBS],[SGK_G11_END_DELTA,SGK_G11_END_REVIEWED_BLOBS],[SGK_G11_END_DELTA,SGK_G12_END_REVIEWED_BLOBS]].some(([paths,blobs])=>exactPaths(delta,paths)&&Object.entries(blobs).every(([p,sha])=>git("rev-parse","HEAD:"+p)===sha));
+  const blobProof=[[SGK_END_BATCH_DELTA,SGK_END_BATCH_REVIEWED_BLOBS],[SGK_G11_END_DELTA,SGK_G11_END_REVIEWED_BLOBS],[SGK_G11_END_DELTA,SGK_G12_END_REVIEWED_BLOBS],[SGK_G11_END_DELTA,SGK_G10_PRACTICE_REVIEWED_BLOBS]].some(([paths,blobs])=>exactPaths(delta,paths)&&Object.entries(blobs).every(([p,sha])=>git("rev-parse","HEAD:"+p)===sha));
   return reuseSgkLegacyEvidence(out,{base:process.env.BASE_SHA,event:process.env.GITHUB_EVENT_NAME,ancestor:true,delta,blobProof});
  }catch(error){console.warn("SGK_LEGACY_SCOPE_UNPROVEN",error.message);return false}
+}
+// Exact 4eebddbf preview PASS: R4 46456803332, both browser jobs SUCCESS.
+// Practice-only delta adds routes and modal grouping, not existing END logic.
+const SGK_VERIFIED_END_HEAD="4eebddbf8d765797b133ef766f4de2830d3b6b53";
+const SGK_PRACTICE_ONLY_DELTA=new Set([
+ ".github/workflows/thpt-r4-preview-quality.yml",
+ "docs/assets/javascripts/thpt-golden-runtime-v1.js",
+ "docs/assets/javascripts/thpt-r4-preview.js",
+ "docs/assets/javascripts/thpt-topic01-release-tabs-v1.js",
+ "hooks/topic_markdown_fixes.py",
+ "scripts/build-thpt-shared-exercise-projection.py",
+ "scripts/test-thpt-release-impact.cjs",
+ "scripts/test-thpt-shared-bank-intake-browser.cjs"
+]);
+function reuseSgkEndEvidence(out,{base,event,ancestor,delta,blobProof}){
+ return out.sgk_pilot==="true"&&event==="pull_request"&&base===SGK_QA_VERIFIED_BASE&&ancestor===true&&blobProof===true&&exactPaths(delta,SGK_PRACTICE_ONLY_DELTA);
+}
+function proveSgkEndEvidence(out){
+ if(out.sgk_pilot!=="true"||process.env.GITHUB_EVENT_NAME!=="pull_request"||process.env.BASE_SHA!==SGK_QA_VERIFIED_BASE)return false;
+ const cp=require("node:child_process"),git=(...args)=>cp.execFileSync("git",args,{encoding:"utf8"}).trim();
+ try{
+  git("merge-base","--is-ancestor",SGK_VERIFIED_END_HEAD,"HEAD");
+  const delta=git("diff","--no-renames","--name-only",SGK_VERIFIED_END_HEAD,"HEAD").split("\n").filter(Boolean);
+  const blobProof=Object.entries(SGK_G10_PRACTICE_REVIEWED_BLOBS).every(([p,sha])=>git("rev-parse","HEAD:"+p)===sha);
+  return reuseSgkEndEvidence(out,{base:process.env.BASE_SHA,event:process.env.GITHUB_EVENT_NAME,ancestor:true,delta,blobProof});
+ }catch(error){console.warn("SGK_END_SCOPE_UNPROVEN",error.message);return false}
 }
 function classify(paths,{manual=false,base="",prIntake=false,sgkPilot=false}={}){
  const files=paths.map(s=>s.trim()).filter(Boolean);
@@ -1979,6 +2015,11 @@ function selfTest(){
  for(const extra of ["mkdocs.yml","docs/assets/data/assessment/private.json","docs/assets/javascripts/firebase-gemini-v1.js","docs/assets/javascripts/learner-evidence-v1.js","docs/assets/branding/logo.svg","docs/thpt-preview/math-lab/index.md"])
   assert.equal(classify([...repaired,extra],{sgkPilot:true}).impact,"FULL");
  assert.equal(reuseSgkLegacyEvidence(classify(repaired,{sgkPilot:true,manual:true}),proof),false);
+ const practiceProof={base:SGK_QA_VERIFIED_BASE,event:"pull_request",ancestor:true,delta:[...SGK_PRACTICE_ONLY_DELTA],blobProof:true};
+ assert.equal(reuseSgkEndEvidence(g11Scope,practiceProof),true);
+ for(const change of [{blobProof:false},{ancestor:false},{event:"workflow_dispatch"},{base:"unknown"},{delta:[...practiceProof.delta,"mkdocs.yml"]},{delta:practiceProof.delta.slice(1)}]){
+  assert.equal(reuseSgkEndEvidence(g11Scope,{...practiceProof,...change}),false,"END regression scope must fail closed");
+ }
  for(const extra of ["mkdocs.yml","docs/assets/data/assessment/private.json","docs/assets/javascripts/firebase-gemini-v1.js","docs/thcs/index.md"])assert.equal(classify([...sgkPilot,extra],{sgkPilot:true}).impact,"FULL");
  const bankIntake=[...BANK_INTAKE_PR_PATHS];
  assert.equal(classify(bankIntake,{prIntake:true}).impact,"SCOPED_SHARED_BANK_INTAKE_PR");
@@ -2013,6 +2054,8 @@ if(require.main===module){
   const out=classify(files,{manual:process.env.RELEASE_QA_FORCE_FULL==="true",base:process.env.BEFORE_SHA||process.env.BASE_SHA||"",prIntake:process.env.RELEASE_QA_PR_INTAKE==="true",sgkPilot:process.env.GITHUB_EVENT_NAME==="pull_request"});
   const sgkSourceOnly=isSgkSourceOnlyQA(files.map(x=>x.trim()).filter(Boolean),out);
   const sgkLegacyUnchanged=proveSgkLegacyEvidence(out);
+  const sgkReuseVerifiedEnd=proveSgkEndEvidence(out);
+  if(sgkReuseVerifiedEnd)console.error("SGK_END_SCOPE_REUSE: exact prior PASS "+SGK_VERIFIED_END_HEAD);
   if(sgkLegacyUnchanged)console.error("OUT_OF_SCOPE_LEGACY_CI: verified legacy evidence baseline "+SGK_QA_VERIFIED_PRODUCT);
   // CI migration itself must exercise the new renderer against the most recent
   // owner-P2 accepted Golden baseline (B14), even though its paths are global.
@@ -2023,8 +2066,8 @@ if(require.main===module){
   ].includes(x));
   if(process.env.GITHUB_OUTPUT)fs.appendFileSync(process.env.GITHUB_OUTPUT,
    "impact="+out.impact+"\nfull_suite="+out.full_suite+"\nchanged_lessons="+out.changed_lessons+
-   "\nreason="+out.reason+"\nqa_smoke="+qaSmoke+"\nsgk_source_only="+sgkSourceOnly+"\nsgk_pilot="+(out.sgk_pilot||"false")+"\nsgk_legacy_qa_unchanged="+sgkLegacyUnchanged+"\n");
-  else process.stdout.write("impact="+out.impact+"\nfull_suite="+out.full_suite+"\nchanged_lessons="+out.changed_lessons+"\nreason="+out.reason+"\nsgk_source_only="+sgkSourceOnly+"\nsgk_pilot="+(out.sgk_pilot||"false")+"\nsgk_legacy_qa_unchanged="+sgkLegacyUnchanged+"\n");
+   "\nreason="+out.reason+"\nqa_smoke="+qaSmoke+"\nsgk_source_only="+sgkSourceOnly+"\nsgk_pilot="+(out.sgk_pilot||"false")+"\nsgk_legacy_qa_unchanged="+sgkLegacyUnchanged+"\nsgk_reuse_verified_end="+sgkReuseVerifiedEnd+"\n");
+  else process.stdout.write("impact="+out.impact+"\nfull_suite="+out.full_suite+"\nchanged_lessons="+out.changed_lessons+"\nreason="+out.reason+"\nsgk_source_only="+sgkSourceOnly+"\nsgk_pilot="+(out.sgk_pilot||"false")+"\nsgk_legacy_qa_unchanged="+sgkLegacyUnchanged+"\nsgk_reuse_verified_end="+sgkReuseVerifiedEnd+"\n");
   console.error("RELEASE_CI_IMPACT "+JSON.stringify(out));
  }
 }
