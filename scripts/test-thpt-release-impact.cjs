@@ -1609,7 +1609,9 @@ function selfTest(){
  assert.equal(classify([...g11w1,"docs/thpt-preview/sgk/lop-11/chuong-i/luyen-tap.md"]).impact,"FULL","Core/Practice cannot join W1");
  assert.equal(classify(g11w1,{manual:true}).impact,"FULL");
  const inline=[...W5_INLINE_AUDIT_FILES];
- assert.equal(classify(inline).impact,"SCOPED_TOPIC_W5_P1_HOTFIX","W5 inline audit exact 3-file scope");
+ // Historical W5 lanes require the original isolated launcher and source contract.
+ // A later SGK launcher/adapter must fail closed, not inherit the old authorization.
+ assert.equal(classify(inline).impact,isExactW5InlineAudit(inline)?"SCOPED_TOPIC_W5_P1_HOTFIX":"FULL","W5 inline audit is scoped only while its original guard holds");
  assert.equal(classify(inline.slice(1)).impact,"FULL","Partial W5 inline audit must fail closed");
  assert.equal(classify([...inline,"docs/assets/javascripts/thpt-golden-runtime-v1.js"]).impact,"FULL","Shared Golden edits require FULL");
  assert.equal(classify([...inline,"docs/thpt-preview/sgk/chuong-vii/bai-19.md"]).impact,"FULL","SGK canonical changes require FULL");
@@ -1617,7 +1619,7 @@ function selfTest(){
  assert.equal(classify(inline,{manual:true}).impact,"FULL","Manual FULL still available");
 
  const p1=[...W5_P1_FILES];
- assert.equal(classify(p1).impact,"SCOPED_TOPIC_W5_P1_HOTFIX","Exact owner hotfix only");
+ assert.equal(classify(p1).impact,isExactW5P1(p1)?"SCOPED_TOPIC_W5_P1_HOTFIX":"FULL","Historical W5 P1 hotfix must fail closed after launcher/source changes");
  assert.equal(classify(p1.slice(1)).impact,"FULL","Incomplete owner hotfix stays FULL");
  assert.equal(classify([...p1,"docs/assets/javascripts/thpt-golden-runtime-v1.js"]).impact,"FULL","Golden runtime modification not allowed");
  assert.equal(classify([...p1,"docs/thpt-preview/sgk/chuong-vii/bai-19.md"]).impact,"FULL","SGK source modification not allowed");
@@ -1830,9 +1832,15 @@ function selfTest(){
   [fixture,"docs/assets/javascripts/thpt-chv-b13-b14-reviewed-formative-v1.js"],
   [fixture,"docs/assets/images/thpt/unknown.svg"],["docs/thpt-preview/../bad.md"]
  ])assert.equal(classify(unsafe).full_suite,"true","unsafe/mixed path must route FULL: "+unsafe);
- assert.equal(classify([B16_LESSON,"docs/assets/javascripts/thpt-r4-preview.js",
+ const b16RuntimeFixture=[B16_LESSON,"docs/assets/javascripts/thpt-r4-preview.js",
  ".github/workflows/qa-pr.yml",".github/workflows/thpt-r4-preview-quality.yml",
- "scripts/test-thpt-release-impact.cjs"]).impact,"SCOPED_G10_B16");
+ "scripts/test-thpt-release-impact.cjs"];
+ assert.equal(classify(b16RuntimeFixture).impact,b16RuntimeIsIsolated()?"SCOPED_G10_B16":"FULL","Historical B16 runtime exception requires the original normalized launcher blob");
+ // This independently asserts the negative case on the actual SGK pilot launcher.
+ if(fs.readFileSync("docs/assets/javascripts/thpt-r4-preview.js","utf8").includes('document.getElementById("slm-sgk-public-bank")')){
+  assert.equal(b16RuntimeIsIsolated(),false,"SGK bank launcher cannot satisfy the historical B16 isolation proof");
+  for(const historical of [inline,p1,b16RuntimeFixture])assert.equal(classify(historical).impact,"FULL","New SGK bank launcher cannot authorize a historical runtime lane");
+ }
  for(const extra of ["mkdocs.yml","docs/assets/javascripts/firebase-gemini-v1.js",
  "docs/assets/data/assessment/private.json"])
   assert.equal(classify([B16_LESSON,extra]).full_suite,"true","unsafe mixed change must still use FULL");
