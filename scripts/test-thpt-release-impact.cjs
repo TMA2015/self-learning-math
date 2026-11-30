@@ -1097,13 +1097,41 @@ const TOPIC_BANK_BATCH_FILES=new Set([".github/workflows/deploy.yml",".github/wo
 function isTopicBankBatch(files){return files.length===TOPIC_BANK_BATCH_FILES.size&&new Set(files).size===files.length&&files.every(p=>TOPIC_BANK_BATCH_FILES.has(p));}
 // Exact preview-only SGK pilot: never authorizes a main deploy or private data changes.
 const SGK_BANK_PILOT_FILES=new Set(["scripts/build-thpt-shared-exercise-projection.py","docs/assets/javascripts/thpt-golden-runtime-v1.js","scripts/test-thpt-shared-bank-scoring.cjs","docs/assets/javascripts/thpt-topic01-release-tabs-v1.js","hooks/topic_markdown_fixes.py","docs/assets/javascripts/thpt-r4-preview.js","docs/assets/javascripts/thpt-g10-reviewed-selfcheck-v1.js","scripts/test-thpt-shared-bank-intake-browser.cjs","scripts/test-thpt-golden-shared-runtime.cjs",".github/workflows/thpt-r4-preview-quality.yml","scripts/test-thpt-release-impact.cjs",".github/workflows/g-learning-brand-qa.yml",".github/workflows/skill-assessment-pilot-qa.yml"]);
+// Scope-routing repair: preserve the historical exact 13-path profile and
+// allow only the two additional workflow files in this approved QA delta.
+const SGK_BANK_SCOPE_REPAIR_FILES=new Set([...SGK_BANK_PILOT_FILES,
+ ".github/workflows/math-lab-25-release-intake-qa.yml",
+ ".github/workflows/thpt-topic01-source-locked-release-qa.yml"]);
+const exactPaths=(files,allowed)=>files.length===allowed.size&&new Set(files).size===files.length&&files.every(p=>allowed.has(p));
+// The previous exact product tree already passed every legacy suite and both
+// assembled-site browsers. Reuse ONLY that evidence for this QA-only repair.
+// A subsequent product change or base change requires a fresh impact proof.
+const SGK_QA_VERIFIED_PRODUCT="401603b4315b190bb12e082932233b06b4ef7f30";
+const SGK_QA_VERIFIED_BASE="e29ff0e16f18981d7453e12502196054c1ea8197";
+const SGK_QA_ROUTING_DELTA=new Set(["scripts/test-thpt-release-impact.cjs",
+ ".github/workflows/g-learning-brand-qa.yml",".github/workflows/skill-assessment-pilot-qa.yml",
+ ".github/workflows/math-lab-25-release-intake-qa.yml",".github/workflows/thpt-topic01-source-locked-release-qa.yml"]);
+function reuseSgkLegacyEvidence(out,{base,event,ancestor,delta}){
+ return event==="pull_request"&&out.sgk_pilot==="true"&&base===SGK_QA_VERIFIED_BASE&&ancestor===true&&
+  exactPaths(delta,SGK_QA_ROUTING_DELTA);
+}
+function proveSgkLegacyEvidence(out){
+ if(out.sgk_pilot!=="true"||process.env.GITHUB_EVENT_NAME!=="pull_request"||process.env.BASE_SHA!==SGK_QA_VERIFIED_BASE)return false;
+ const cp=require("node:child_process"),git=(...args)=>cp.execFileSync("git",args,{encoding:"utf8"}).trim();
+ // Any absent history, failed command or extra product/test change fails closed.
+ try{
+  git("merge-base","--is-ancestor",SGK_QA_VERIFIED_PRODUCT,"HEAD");
+  const delta=git("diff","--no-renames","--name-only",SGK_QA_VERIFIED_PRODUCT,"HEAD").split("\n").filter(Boolean);
+  return reuseSgkLegacyEvidence(out,{base:process.env.BASE_SHA,event:process.env.GITHUB_EVENT_NAME,ancestor:true,delta});
+ }catch(error){console.warn("SGK_LEGACY_SCOPE_UNPROVEN",error.message);return false}
+}
 function classify(paths,{manual=false,base="",prIntake=false,sgkPilot=false}={}){
  const files=paths.map(s=>s.trim()).filter(Boolean);
  if(manual)return {impact:"FULL",full_suite:"true",changed_lessons:"",reason:"MANUAL_FULL_REQUEST"};
  if(!files.length)return {impact:"FULL",full_suite:"true",changed_lessons:"",reason:"EMPTY_DIFF"};
  if(files.some(x=>x.includes("..")||x.includes("\\")||x.startsWith("/")))
   return {impact:"FULL",full_suite:"true",changed_lessons:"",reason:"UNSAFE_PATH"};
- if(sgkPilot&&files.length===SGK_BANK_PILOT_FILES.size&&new Set(files).size===files.length&&files.every(p=>SGK_BANK_PILOT_FILES.has(p)))
+ if(sgkPilot&&(exactPaths(files,SGK_BANK_PILOT_FILES)||exactPaths(files,SGK_BANK_SCOPE_REPAIR_FILES)))
   return {impact:"SCOPED_SHARED_BANK_INTAKE_PR",full_suite:"false",changed_lessons:"",reason:"OWNER_1091_PRE_CUTOVER_QA",sgk_pilot:"true"};
  if(isBankCacheDelta(files,base))return {impact:"SCOPED_SHARED_BANK_RELEASE",full_suite:"false",changed_lessons:"",reason:"OWNER_1091_BANK_DEPLOY_RECOVERY"};
  if(isTopicBankBatch(files))return {impact:"SCOPED_SHARED_BANK_RELEASE",full_suite:"false",changed_lessons:"",reason:"OWNER_1091_PRE_CUTOVER_QA"};
@@ -1882,6 +1910,18 @@ function selfTest(){
  assert.equal(classify(sgkPilot).impact,"FULL","preview-only scope must not authorize main publish");
  assert.equal(classify(sgkPilot,{sgkPilot:true,manual:true}).impact,"FULL");
  assert.equal(classify(sgkPilot.slice(1),{sgkPilot:true}).impact,"FULL");
+ const repaired=[...SGK_BANK_SCOPE_REPAIR_FILES],scoped=classify(repaired,{sgkPilot:true});
+ assert.equal(scoped.sgk_pilot,"true");
+ assert.equal(classify(repaired).impact,"FULL","QA-only routing cannot grant main publish");
+ assert.equal(classify(repaired,{sgkPilot:true,manual:true}).impact,"FULL");
+ assert.equal(classify(repaired.slice(1),{sgkPilot:true}).impact,"FULL");
+ const proof={base:SGK_QA_VERIFIED_BASE,event:"pull_request",ancestor:true,delta:[...SGK_QA_ROUTING_DELTA]};
+ assert.equal(reuseSgkLegacyEvidence(scoped,proof),true);
+ for(const change of [{event:"workflow_dispatch"},{base:"other"},{ancestor:false},{delta:[]},{delta:[...proof.delta,"docs/assets/javascripts/thpt-r4-preview.js"]},{delta:proof.delta.slice(1)}])
+  assert.equal(reuseSgkLegacyEvidence(scoped,{...proof,...change}),false,"Legacy scope must fail closed");
+ for(const extra of ["mkdocs.yml","docs/assets/data/assessment/private.json","docs/assets/javascripts/firebase-gemini-v1.js","docs/assets/javascripts/learner-evidence-v1.js","docs/assets/branding/logo.svg","docs/thpt-preview/math-lab/index.md"])
+  assert.equal(classify([...repaired,extra],{sgkPilot:true}).impact,"FULL");
+ assert.equal(reuseSgkLegacyEvidence(classify(repaired,{sgkPilot:true,manual:true}),proof),false);
  for(const extra of ["mkdocs.yml","docs/assets/data/assessment/private.json","docs/assets/javascripts/firebase-gemini-v1.js","docs/thcs/index.md"])assert.equal(classify([...sgkPilot,extra],{sgkPilot:true}).impact,"FULL");
  const bankIntake=[...BANK_INTAKE_PR_PATHS];
  assert.equal(classify(bankIntake,{prIntake:true}).impact,"SCOPED_SHARED_BANK_INTAKE_PR");
@@ -1915,6 +1955,8 @@ if(require.main===module){
   const files=fs.readFileSync(process.argv[2],"utf8").split(/\r?\n/);
   const out=classify(files,{manual:process.env.RELEASE_QA_FORCE_FULL==="true",base:process.env.BEFORE_SHA||process.env.BASE_SHA||"",prIntake:process.env.RELEASE_QA_PR_INTAKE==="true",sgkPilot:process.env.GITHUB_EVENT_NAME==="pull_request"});
   const sgkSourceOnly=isSgkSourceOnlyQA(files.map(x=>x.trim()).filter(Boolean),out);
+  const sgkLegacyUnchanged=proveSgkLegacyEvidence(out);
+  if(sgkLegacyUnchanged)console.error("OUT_OF_SCOPE_LEGACY_CI: unchanged verified product "+SGK_QA_VERIFIED_PRODUCT);
   // CI migration itself must exercise the new renderer against the most recent
   // owner-P2 accepted Golden baseline (B14), even though its paths are global.
   const qaSmoke=!["SCOPED_TOPIC_RW1","SCOPED_TOPIC_SHARED_MATH","SCOPED_SHARED_BANK_INTAKE_PR","SCOPED_SHARED_BANK_RELEASE"].includes(out.impact)&&files.some(x=>[
@@ -1924,8 +1966,8 @@ if(require.main===module){
   ].includes(x));
   if(process.env.GITHUB_OUTPUT)fs.appendFileSync(process.env.GITHUB_OUTPUT,
    "impact="+out.impact+"\nfull_suite="+out.full_suite+"\nchanged_lessons="+out.changed_lessons+
-   "\nreason="+out.reason+"\nqa_smoke="+qaSmoke+"\nsgk_source_only="+sgkSourceOnly+"\nsgk_pilot="+(out.sgk_pilot||"false")+"\n");
-  else process.stdout.write("impact="+out.impact+"\nfull_suite="+out.full_suite+"\nchanged_lessons="+out.changed_lessons+"\nreason="+out.reason+"\nsgk_source_only="+sgkSourceOnly+"\nsgk_pilot="+(out.sgk_pilot||"false")+"\n");
+   "\nreason="+out.reason+"\nqa_smoke="+qaSmoke+"\nsgk_source_only="+sgkSourceOnly+"\nsgk_pilot="+(out.sgk_pilot||"false")+"\nsgk_legacy_qa_unchanged="+sgkLegacyUnchanged+"\n");
+  else process.stdout.write("impact="+out.impact+"\nfull_suite="+out.full_suite+"\nchanged_lessons="+out.changed_lessons+"\nreason="+out.reason+"\nsgk_source_only="+sgkSourceOnly+"\nsgk_pilot="+(out.sgk_pilot||"false")+"\nsgk_legacy_qa_unchanged="+sgkLegacyUnchanged+"\n");
   console.error("RELEASE_CI_IMPACT "+JSON.stringify(out));
  }
 }
