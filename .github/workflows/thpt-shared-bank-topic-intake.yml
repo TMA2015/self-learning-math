@@ -5,6 +5,7 @@ on:
     paths:
       - 'prototypes/thpt/shared-items/exercise-bank/**'
       - 'scripts/build-thpt-shared-exercise-projection.py'
+      - 'scripts/audit-thpt-shared-bank-live.py'
       - 'docs/assets/javascripts/learner-evidence-v1.js'
       - 'docs/assets/javascripts/thpt-golden-runtime-v1.js'
       - 'docs/assets/javascripts/thpt-topic01-release-tabs-v1.js'
@@ -50,3 +51,25 @@ jobs:
           python3 scripts/build-thpt-shared-exercise-projection.py --output "$RUNNER_TEMP/thpt-bank-release" --topic-release $(printf 'CD%02d ' {2..22})
       - name: Verify shared Golden scoring with the existing evidence writer
         run: node scripts/test-thpt-shared-bank-scoring.cjs
+
+      # R01 actual published baseline inventory; read-only, not academic PASS.
+      - name: Reconcile all placements against the locked published baseline
+        if: github.event.pull_request.base.sha == 'e29ff0e16f18981d7453e12502196054c1ea8197'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          LIVE_SHA: bc82c7201b0bc91855355d20015475a1fea76369
+        run: |
+          git diff --no-renames --name-only "$BASE_SHA" HEAD > "$RUNNER_TEMP/live-audit-scope.txt"
+          env -u GITHUB_OUTPUT node scripts/test-thpt-release-impact.cjs "$RUNNER_TEMP/live-audit-scope.txt" > "$RUNNER_TEMP/live-audit-scope-result.txt"
+          if grep -Fxq 'sgk_pilot=true' "$RUNNER_TEMP/live-audit-scope-result.txt" && test -f scripts/audit-thpt-shared-bank-live.py; then
+            git cat-file -e "$LIVE_SHA^{commit}" || git fetch --no-tags origin gh-pages
+            python3 scripts/audit-thpt-shared-bank-live.py --live "$LIVE_SHA" --source "$BASE_SHA" --output "$RUNNER_TEMP/thpt-bank-live-delta"
+          fi
+      - name: Retain per-ID LIVE comparison inventory
+        if: github.event.pull_request.base.sha == 'e29ff0e16f18981d7453e12502196054c1ea8197'
+        uses: actions/upload-artifact@v4
+        with:
+          name: thpt-bank-live-delta
+          path: ${{ runner.temp }}/thpt-bank-live-delta/live-delta-inventory.json
+          if-no-files-found: ignore
+          retention-days: 14

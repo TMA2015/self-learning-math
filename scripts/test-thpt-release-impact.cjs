@@ -1102,6 +1102,9 @@ const SGK_BANK_PILOT_FILES=new Set(["scripts/build-thpt-shared-exercise-projecti
 const SGK_BANK_SCOPE_REPAIR_FILES=new Set([...SGK_BANK_PILOT_FILES,
  ".github/workflows/math-lab-25-release-intake-qa.yml",
  ".github/workflows/thpt-topic01-source-locked-release-qa.yml"]);
+// R01 audit-only extension: read published snapshot, no runtime or data edit.
+const SGK_BANK_LIVE_AUDIT_FILES=new Set([...SGK_BANK_SCOPE_REPAIR_FILES,
+ "scripts/audit-thpt-shared-bank-live.py",".github/workflows/thpt-shared-bank-topic-intake.yml"]);
 const exactPaths=(files,allowed)=>files.length===allowed.size&&new Set(files).size===files.length&&files.every(p=>allowed.has(p));
 // The previous exact product tree already passed every legacy suite and both
 // assembled-site browsers. Reuse ONLY that evidence for this QA-only repair.
@@ -1111,9 +1114,11 @@ const SGK_QA_VERIFIED_BASE="e29ff0e16f18981d7453e12502196054c1ea8197";
 const SGK_QA_ROUTING_DELTA=new Set(["scripts/test-thpt-release-impact.cjs",
  ".github/workflows/g-learning-brand-qa.yml",".github/workflows/skill-assessment-pilot-qa.yml",
  ".github/workflows/math-lab-25-release-intake-qa.yml",".github/workflows/thpt-topic01-source-locked-release-qa.yml"]);
+const SGK_QA_LIVE_AUDIT_DELTA=new Set([...SGK_QA_ROUTING_DELTA,
+ "scripts/audit-thpt-shared-bank-live.py",".github/workflows/thpt-shared-bank-topic-intake.yml"]);
 function reuseSgkLegacyEvidence(out,{base,event,ancestor,delta}){
  return event==="pull_request"&&out.sgk_pilot==="true"&&base===SGK_QA_VERIFIED_BASE&&ancestor===true&&
-  exactPaths(delta,SGK_QA_ROUTING_DELTA);
+  (exactPaths(delta,SGK_QA_ROUTING_DELTA)||exactPaths(delta,SGK_QA_LIVE_AUDIT_DELTA));
 }
 function proveSgkLegacyEvidence(out){
  if(out.sgk_pilot!=="true"||process.env.GITHUB_EVENT_NAME!=="pull_request"||process.env.BASE_SHA!==SGK_QA_VERIFIED_BASE)return false;
@@ -1131,7 +1136,7 @@ function classify(paths,{manual=false,base="",prIntake=false,sgkPilot=false}={})
  if(!files.length)return {impact:"FULL",full_suite:"true",changed_lessons:"",reason:"EMPTY_DIFF"};
  if(files.some(x=>x.includes("..")||x.includes("\\")||x.startsWith("/")))
   return {impact:"FULL",full_suite:"true",changed_lessons:"",reason:"UNSAFE_PATH"};
- if(sgkPilot&&(exactPaths(files,SGK_BANK_PILOT_FILES)||exactPaths(files,SGK_BANK_SCOPE_REPAIR_FILES)))
+ if(sgkPilot&&(exactPaths(files,SGK_BANK_PILOT_FILES)||exactPaths(files,SGK_BANK_SCOPE_REPAIR_FILES)||exactPaths(files,SGK_BANK_LIVE_AUDIT_FILES)))
   return {impact:"SCOPED_SHARED_BANK_INTAKE_PR",full_suite:"false",changed_lessons:"",reason:"OWNER_1091_PRE_CUTOVER_QA",sgk_pilot:"true"};
  if(isBankCacheDelta(files,base))return {impact:"SCOPED_SHARED_BANK_RELEASE",full_suite:"false",changed_lessons:"",reason:"OWNER_1091_BANK_DEPLOY_RECOVERY"};
  if(isTopicBankBatch(files))return {impact:"SCOPED_SHARED_BANK_RELEASE",full_suite:"false",changed_lessons:"",reason:"OWNER_1091_PRE_CUTOVER_QA"};
@@ -1917,6 +1922,12 @@ function selfTest(){
  assert.equal(classify(repaired.slice(1),{sgkPilot:true}).impact,"FULL");
  const proof={base:SGK_QA_VERIFIED_BASE,event:"pull_request",ancestor:true,delta:[...SGK_QA_ROUTING_DELTA]};
  assert.equal(reuseSgkLegacyEvidence(scoped,proof),true);
+ const auditPaths=[...SGK_BANK_LIVE_AUDIT_FILES],auditScope=classify(auditPaths,{sgkPilot:true});
+ assert.equal(auditScope.sgk_pilot,"true");
+ assert.equal(classify(auditPaths).impact,"FULL");
+ assert.equal(classify(auditPaths,{sgkPilot:true,manual:true}).impact,"FULL");
+ assert.equal(reuseSgkLegacyEvidence(auditScope,{...proof,delta:[...SGK_QA_LIVE_AUDIT_DELTA]}),true);
+ assert.equal(reuseSgkLegacyEvidence(auditScope,{...proof,delta:[...SGK_QA_LIVE_AUDIT_DELTA,"docs/assets/javascripts/thpt-r4-preview.js"]}),false);
  for(const change of [{event:"workflow_dispatch"},{base:"other"},{ancestor:false},{delta:[]},{delta:[...proof.delta,"docs/assets/javascripts/thpt-r4-preview.js"]},{delta:proof.delta.slice(1)}])
   assert.equal(reuseSgkLegacyEvidence(scoped,{...proof,...change}),false,"Legacy scope must fail closed");
  for(const extra of ["mkdocs.yml","docs/assets/data/assessment/private.json","docs/assets/javascripts/firebase-gemini-v1.js","docs/assets/javascripts/learner-evidence-v1.js","docs/assets/branding/logo.svg","docs/thpt-preview/math-lab/index.md"])
