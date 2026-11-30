@@ -368,7 +368,9 @@ function bankKnowledge(root){
 }
 function bankSelfcheck(root,items,progress,nav,body,controls,prev,next,sgkCollection=null){
  let cursor=0,answers={},submission=bankSubmissionId(),result=null;
- root.dataset.cd01BankActive="selfcheck";
+ // Keep the Topic-only review CSS out of the SGK END shell.
+ if(sgkCollection)root.dataset.sgkBankActive="selfcheck";
+ else root.dataset.cd01BankActive="selfcheck";
  const msg=el("p","g10sc-notice");msg.setAttribute("role","status");
  const submit=el("button","g10sc-button g10sc-final","Nộp bài");submit.type="button";
  const retry=el("button","g10sc-button","Làm lại");retry.type="button";retry.hidden=true;controls.append(submit,retry,msg);
