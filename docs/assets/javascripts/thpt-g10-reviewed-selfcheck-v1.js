@@ -204,6 +204,8 @@
     render();
   }
   async function start(){
+    // Exact opt-in public pilot: leave the existing chapter UI shell to the canonical adapter.
+    if(document.getElementById("slm-sgk-public-bank")&&/\/thpt-preview\/sgk\/chuong-i\/tu-kiem-tra-chuong\/?(?:index\.html)?$/.test(location.pathname))return;
     for(const root of document.querySelectorAll("[data-g10-chapter-selfcheck]")){
       if(root.dataset.g10scBound)return;
       const chapter=root.getAttribute("data-g10-chapter-selfcheck");

@@ -275,6 +275,10 @@ def on_page_markdown(markdown, page, config, files):
 # authority. Cache only in the build process, never as another editable bank.
 _TOPIC_BANK_MODULE = None
 _TOPIC_BANK_PAYLOADS = {}
+_SGK_CHI_CANDIDATES = None
+_SGK_CHI_PREVIEW_ROUTES = frozenset("docs/thpt-preview/" + p for p in (
+    "sgk/chuong-i/bai-1.md", "sgk/chuong-i/bai-2.md", "sgk/chuong-i/luyen-tap.md",
+    "sgk/chuong-i/tu-kiem-tra-chuong.md", "thu-vien/tu-luan-chuong-i.md"))
 
 
 def _topic_bank_module():
@@ -302,6 +306,19 @@ def on_post_page(output, page, config, **kwargs):
     """Generated public exercise projection, not an editable learner source."""
     import json
     src = page.file.src_uri
+    # Isolated SGK pilot build only until exact consumer/QA and publish scope
+    # are approved. Production and other SGK chapters remain unchanged.
+    import os
+    global _SGK_CHI_CANDIDATES
+    if os.environ.get("SLM_SGK_G10_CHI_PREVIEW") == "1" and "docs/" + src in _SGK_CHI_PREVIEW_ROUTES:
+        if _SGK_CHI_CANDIDATES is None:
+            _SGK_CHI_CANDIDATES, _ = _topic_bank_module().build_sgk_g10_chi_candidate()
+        record = dict(_SGK_CHI_CANDIDATES["docs/" + src], status="SGK_PUBLIC_BANK")
+        payload = json.dumps(record, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+        payload = payload.replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
+        if output.count("</body>") != 1 or 'id="slm-sgk-public-bank"' in output:
+            raise RuntimeError("SGK generated bank boundary mismatch: " + src)
+        return output.replace("</body>", '\n<script type="application/json" id="slm-sgk-public-bank">' + payload + '</script>\n</body>', 1)
     match = re.fullmatch(r"thpt-preview/chuyen-de/(cd(?:0[1-9]|1[0-9]|2[0-2]))/(?:kien-thuc|luyen-tap|tu-kiem-tra)\.md", src)
     if not match and src != "thpt-preview/tien-do.md":
         return output

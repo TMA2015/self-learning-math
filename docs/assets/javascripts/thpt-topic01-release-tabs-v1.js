@@ -16,7 +16,9 @@ const displayShortTopic01=(button,label,full)=>{
 const topic01Ready=part=>{document.documentElement.classList.remove("topic01-boot-pending-"+part);document.documentElement.classList.remove("topic01-boot-fallback-"+part);};
 const topicRoute=location.pathname.match(/\/thpt-preview\/chuyen-de\/cd(0[1-9]|1[0-9]|2[0-2])\/(?:kien-thuc|luyen-tap|tu-kiem-tra)\/(?:index\.html)?$/);
 const bankTopic=topicRoute?"CD"+topicRoute[1]:"CD01";
-const rw1Math=()=>bankTopic!=="CD01"?(window.SLMTHPTKnowledgeMath||window.SLMTopicRW1Math):window.SLMTopicRW1Math;
+const sgkRoute=location.pathname.match(/\/thpt-preview\/(?:sgk\/chuong-i\/(bai-1|bai-2|luyen-tap|tu-kiem-tra-chuong)|thu-vien\/(tu-luan-chuong-i))\/?(?:index\.html)?$/);
+const sgkActive=()=>!!sgkRoute&&!!document.getElementById("slm-sgk-public-bank");
+const rw1Math=()=>sgkActive()?null:bankTopic!=="CD01"?(window.SLMTHPTKnowledgeMath||window.SLMTopicRW1Math):window.SLMTopicRW1Math;
 const typeset=n=>{if(rw1Math())return rw1Math().typeset(n);const m=window.MathJax;if(m?.typesetPromise)m.typesetPromise([n]).catch(()=>{});else if(m?.startup?.promise)m.startup.promise.then(()=>m.typesetPromise([n])).catch(()=>{})};
 // CĐ01: keep source inert; never clone rendered MathJax output.
 // If startup won the race, recover only the registered original TeX input.
@@ -152,7 +154,7 @@ const bankRich=(target,value)=>{
  // The canonical bank includes Markdown data tables (e.g. TOP22-T07).
  // Keep the existing safe text/math renderer for cells and all other blocks.
  const lines=raw.split(/\r?\n/),cells=line=>line.trim().replace(/^\||\|$/g,"").split(/(?<!\\)\|/).map(x=>x.trim()),row=line=>/^\s*\|.*\|\s*$/.test(line),separator=line=>row(line)&&cells(line).every(x=>/^:?-{3,}:?$/.test(x));
- if(bankTopic==="CD01"||!lines.some((l,i)=>row(l)&&separator(lines[i+1]||"")))r.render(raw,target);
+ if((bankTopic==="CD01"&&!sgkActive())||!lines.some((l,i)=>row(l)&&separator(lines[i+1]||"")))r.render(raw,target);
  else{
   let pending=[];const flush=()=>{if(pending.length){const div=el("div");r.render(pending.join("\n"),div);target.append(...div.childNodes);pending=[]}};
   for(let i=0;i<lines.length;i++){
@@ -230,7 +232,7 @@ const bankWrittenSection=(part)=>{
  if(body.trim())node.append(bankRich(el("div"),writtenLayout(body,part.kind==="rubric")));
  return node;
 };
-const bankSubmissionId=()=>{const bytes=new Uint8Array(16);crypto.getRandomValues(bytes);return "thpt-"+bankTopic.toLowerCase()+"-"+Array.from(bytes,b=>b.toString(16).padStart(2,"0")).join("")};
+const bankSubmissionId=()=>{const bytes=new Uint8Array(16);crypto.getRandomValues(bytes);return "thpt-"+(sgkActive()?"sgk-g10-chi":bankTopic.toLowerCase())+"-"+Array.from(bytes,b=>b.toString(16).padStart(2,"0")).join("")};
 const bankChoices=(root,item,selected,onChange,disabled=false)=>{
  const group=el("fieldset","thpt-r4-formative-choice-group");group.append(el("legend","",item.interaction.type==="MULTIPLE_CHOICE"?"Chọn tất cả đáp án đúng":"Chọn một đáp án"));
  for(const o of item.options){const label=el("label","thpt-r4-formative-choice"),input=el("input");input.type=item.interaction.type==="MULTIPLE_CHOICE"?"checkbox":"radio";input.name="cd01-"+item.item_id;input.value=o.id;input.checked=selected.includes(o.id);input.disabled=disabled;const text=el("div","cd01-choice-text");bankRich(text,o.id+". "+o.text);label.append(input,text);group.append(label);input.addEventListener("change",()=>onChange([...group.querySelectorAll("input:checked")].map(n=>n.value)))}
@@ -249,10 +251,20 @@ const bankReview=(root,item,result,placement=null,includeLink=true)=>{
  }
  const remediation=placement?.candidate_use?.remediation||item.remediation;
  if(remediation)review.append(bankRich(el("div"),"**Kiểm lỗi:** "+remediation));
- if(placement){const cu=placement.candidate_use,targets=cu?.related_practice_item_ids||[];for(let i=0;i<targets.length;i++){const id=targets[i],a=el("a","thpt-r4-remediation-link","Luyện Bài "+cu.practice_orders[i]);a.href="../luyen-tap/?item="+encodeURIComponent(id);a.dataset.cd01D6Target=id;review.append(a);}}
+ if(sgkActive()&&item.exercise_type==="INTERACTIVE"){
+  if(item.check_again)review.append(bankRich(el("div"),"**Kiểm lại:** "+item.check_again));
+  if(item.rubric)review.append(bankRich(el("div"),"**Rubric tự đối chiếu:** "+item.rubric));
+ }
+ if(placement){const cu=placement.candidate_use,targets=cu?.related_practice_item_ids||[];for(let i=0;i<targets.length;i++){const id=targets[i],a=el("a","thpt-r4-remediation-link",sgkActive()?"Luyện "+(cu.practice_collections[i].endsWith(":CORE")?"Core":"Bài")+" "+cu.practice_orders[i]:"Luyện Bài "+cu.practice_orders[i]);a.href="../luyen-tap/?item="+encodeURIComponent(id);a.dataset.cd01D6Target=id;review.append(a);}}
  if(includeLink)review.append(bankReviewLink(item,placement));root.append(review);typeset(review);return review;
 };
 const bankReviewLink=(item,placement=null)=>{
+ if(sgkActive()){
+  const lessons=[...new Set((item.skill_ids||[]).map(s=>/^G10-B0([12])-/.exec(s)?.[1]).filter(Boolean))];
+  const lesson=/:B0([12]):/.exec(placement?.collection||"")?.[1]||/^THPT-G10-B0([12])-/.exec(item.item_id)?.[1]||(/^THPT-G10-CHI-W0([12])/.exec(item.item_id)?.[1])||(lessons.length===1?lessons[0]:null);
+  const a=el("a","thpt-r4-remediation-link","↶ Ôn lại kiến thức"+(lesson?" Bài "+lesson:""));
+  a.href=(sgkRoute[2]?"../../sgk/chuong-i/":"../")+(lesson?"bai-"+lesson+"/":"");return a;
+ }
  const p=placement||bankPlacements("PRACTICE").find(p=>p.item_id===item.item_id);
  const candidates=bankPlacements("KNOWLEDGE_FIRST_TRY"),exact=candidates.find(x=>x.outcome_id===p?.outcome_id),related=candidates.find(x=>x.candidate_use?.related_practice_item_ids?.includes(item.item_id));
  const outcome=(exact||related)?.outcome_id;
@@ -289,7 +301,8 @@ const bankPracticeCard=(card,item,state,rerender,placement=null,reviewExtras=[])
   if(a.done){a.done=false;a.result=null;a.selected=[];a.id=bankSubmissionId();rerender();return}
   if(!a.selected.length){feedback.textContent="Em hãy chọn đáp án.";return}
   try{
-   const r=window.THPT_GOLDEN_RUNTIME.submitTopicChoices({mode:"practice",submissionId:a.id,items:[item],responses:{[item.item_id]:a.selected},assistance:{[item.item_id]:{hintsUsed:a.hints,fullSolutionViewed:a.viewed}}});
+   const input={mode:"practice",submissionId:a.id,items:[item],responses:{[item.item_id]:a.selected},assistance:{[item.item_id]:{hintsUsed:a.hints,fullSolutionViewed:a.viewed}}};
+   const r=sgkActive()?window.THPT_GOLDEN_RUNTIME.submitSgkChoices({...input,collection:placement.collection}):window.THPT_GOLDEN_RUNTIME.submitTopicChoices(input);
    if(!r.saved){feedback.textContent="Chưa lưu được kết quả. Em hãy thử lại.";return}
    a.result=r.correct===1;a.done=true;
    for(const input of group.querySelectorAll("input"))input.disabled=true;
@@ -332,7 +345,7 @@ function bankKnowledge(root){
   const render=()=>{clearMath(card);card.replaceChildren();bankPracticeCard(card,item,state,render,p);typeset(card)};render();
  }
 }
-function bankSelfcheck(root,items,progress,nav,body,controls,prev,next){
+function bankSelfcheck(root,items,progress,nav,body,controls,prev,next,sgkCollection=null){
  let cursor=0,answers={},submission=bankSubmissionId(),result=null;
  root.dataset.cd01BankActive="selfcheck";
  const msg=el("p","g10sc-notice");msg.setAttribute("role","status");
@@ -348,7 +361,7 @@ function bankSelfcheck(root,items,progress,nav,body,controls,prev,next){
  }
  prev.onclick=()=>{if(cursor>0){cursor--;render()}};next.onclick=()=>{if(cursor<items.length-1){cursor++;render()}};
  submit.onclick=()=>{if(result)return;const missing=items.findIndex(q=>!answers[q.item_id]?.length);if(missing>=0){msg.textContent="Em chưa trả lời đủ. Hãy hoàn thành câu "+(missing+1)+".";cursor=missing;render();return}
-  try{const r=window.THPT_GOLDEN_RUNTIME.submitTopicChoices({mode:"selfcheck",submissionId:submission,items,responses:answers});if(!r.saved){msg.textContent="Chưa lưu được kết quả. Em hãy thử lại.";return}result=r;msg.textContent="Kết quả: "+r.correct+"/"+r.total+" câu đúng ("+Math.round(100*r.correct/r.total)+"%).";render()}catch(e){msg.textContent="Chưa thể nộp bài. Em hãy kiểm tra lại."}};
+  try{const input={mode:"selfcheck",submissionId:submission,items,responses:answers};const r=sgkCollection?window.THPT_GOLDEN_RUNTIME.submitSgkChoices({...input,collection:sgkCollection}):window.THPT_GOLDEN_RUNTIME.submitTopicChoices(input);if(!r.saved){msg.textContent="Chưa lưu được kết quả. Em hãy thử lại.";return}result=r;msg.textContent="Kết quả: "+r.correct+"/"+r.total+" câu đúng ("+Math.round(100*r.correct/r.total)+"%).";render()}catch(e){msg.textContent="Chưa thể nộp bài. Em hãy kiểm tra lại."}};
  retry.onclick=()=>{answers={};submission=bankSubmissionId();result=null;cursor=0;msg.textContent="";render()};render();
 }
 
@@ -626,6 +639,98 @@ window.SLMTopicBank=Object.freeze({
    }summary.append(list);root.before(summary);
   }
  }
- const launch=()=>{initTopic01Selfcheck();initTopic01Practice();init();bankProgress();};
+// R01 SGK exact public route adapter. Shared Topic card/review/layout/scorer;
+// no independent record store, no private assessment activation.
+function initSgkBank(){
+ if(!sgkActive())return;
+ const raw=JSON.parse(document.getElementById("slm-sgk-public-bank").textContent),part=sgkRoute[1]||sgkRoute[2],prefix="SGK:G10:CHI:";
+ const collections={
+  "bai-1":["B01:KNOWLEDGE_FIRST_TRY"],"bai-2":["B02:KNOWLEDGE_FIRST_TRY"],
+  "luyen-tap":["B01:CORE","B01:PRACTICE","B02:CORE","B02:PRACTICE"],
+  "tu-kiem-tra-chuong":["SELF_CHECK"],"tu-luan-chuong-i":["WRITTEN"]
+ }[part].map(k=>prefix+k);
+ const path="docs/thpt-preview/"+(sgkRoute[2]?"thu-vien/":"sgk/chuong-i/")+part+".md";
+ if(raw.status!=="SGK_PUBLIC_BANK"||raw.schema!=="slm-thpt-shared-exercise-projection-v1"||raw.grade!==10||raw.chapter!=="CHI"||raw.source_route!==path||
+    Object.keys(raw.placements).length!==collections.length||!collections.every(k=>Array.isArray(raw.placements[k])&&raw.placements[k].length))throw Error("SGK_BANK_ROUTE_HOLD");
+ const rows=collections.flatMap(k=>raw.placements[k]);
+ if(new Set(rows.map(p=>p.item_id)).size!==rows.length||Object.keys(raw.items).length!==rows.length||
+   collections.some(k=>raw.placements[k].some((p,i)=>p.collection!==k||p.order!==i+1||raw.items[p.item_id]?.item_id!==p.item_id)))throw Error("SGK_BANK_PLACEMENT_HOLD");
+ const record=p=>raw.items[p.item_id],golden=window.THPT_GOLDEN_RUNTIME,state={};
+ if(!golden||!window.RoadmapRichMath)throw Error("SGK_BANK_RENDERER_HOLD");
+ const article=document.querySelector(".md-content__inner.md-typeset");
+ if(!article||article.dataset.sgkBankReady==="1")return;
+ const note=article.querySelector(".thpt-r4-lead");
+ const cardContent=(card,p,again)=>{
+  card.dataset.thptCanonicalItem=p.item_id;card.dataset.sgkBankCollection=p.collection;
+  bankPracticeCard(card,record(p),state,again,p);
+ };
+ if(part==="luyen-tap"){
+  const root=article.querySelector("[data-thpt-practice-hub]"),buttons=[...root.querySelectorAll("[data-thpt-open-quiz]")];
+  const groups=collections.map(k=>{
+   const [,lesson,role]=k.match(/:B0([12]):(CORE|PRACTICE)$/),trigger=buttons.find(b=>b.dataset.thptOpenQuiz==="b"+lesson+"-"+role.toLowerCase());
+   if(!trigger)throw Error("SGK_BANK_CARD_HOLD "+k);
+   return {lesson,role,trigger,rows:raw.placements[k]};
+  });
+  if(buttons.length!==groups.length)throw Error("SGK_BANK_CARD_COUNT_HOLD");
+  if(note)note.textContent=rows.length+" câu Core và Luyện tập/Vận dụng. Em tự làm, nộp bài và mở gợi ý hoặc lời giải khi cần.";
+  for(const g of groups){const small=g.trigger.closest(".thpt-r4-practice-card").querySelector("small");if(small)small.textContent="Luyện tập · Ghi nhận kết quả học tập";}
+  const dialog=el("dialog","thpt-r4-practice-dialog topic01-practice-dialog");dialog.dataset.sgkBankDialog="1";dialog.setAttribute("aria-label","Luyện tập Toán 10 Chương I");
+  const bar=el("div","thpt-r4-modal-top"),badge=el("span","thpt-r4-modal-lesson-badge","1"),heading=el("div","thpt-r4-modal-heading"),title=el("h2");
+  heading.append(el("p","thpt-r4-modal-meta","LỚP 10 · CHƯƠNG I"),title);
+  const close=el("button","topic01-close","Đóng ×");close.type="button";close.dataset.thptModalClose="";close.setAttribute("aria-label","Đóng bài luyện tập");bar.append(badge,heading,close);
+  const body=el("div","thpt-r4-modal-main");dialog.append(bar,body);document.body.append(dialog);
+  let group=groups[0],cursor=0,pager;
+  const lifecycle=golden.bindDialog({dialog,closeButton:close,getReturnFocus:()=>group.trigger});
+  const prev=el("button","","← Bài trước"),next=el("button","","Bài tiếp →");prev.type=next.type="button";
+  const render=()=>{
+   const p=group.rows[cursor];clearMath(body);body.replaceChildren();badge.textContent=group.lesson;
+   title.textContent=(group.role==="CORE"?"Core":"Luyện tập")+" · "+group.trigger.closest(".thpt-r4-practice-lesson").querySelector("h2").textContent;
+   body.append(el("p","thpt-r4-modal-progress","Câu "+(cursor+1)+" / "+group.rows.length));
+   const nav=el("div","thpt-r4-modal-question-nav");golden.renderNav({container:nav,count:group.rows.length,index:cursor,label:i=>String(i+1),onSelect:i=>{cursor=i;render()}});body.append(nav);
+   const card=el("article","md-typeset thpt-r4-reviewed-formative-card topic01-question-body");
+   card.append(el("h3","","Bài "+p.order+"."));
+   const stemLabel=el("p","topic01-stem-label");stemLabel.append(el("strong","","Đề bài"));card.append(stemLabel);
+   cardContent(card,p,render);body.append(card);
+   const paging=el("div","thpt-r4-modal-buttons");paging.append(prev,next);body.append(paging);pager?.sync();typeset(card);
+  };
+  pager=golden.bindPager({prev,next,getIndex:()=>cursor,getCount:()=>group.rows.length,go:i=>{cursor=i;render()}});
+  const open=(g,i=0)=>{group=g;cursor=i;render();lifecycle.open(g.trigger)};
+  groups.forEach(g=>g.trigger.addEventListener("click",()=>open(g)));
+  const requested=new URLSearchParams(location.search).get("item");
+  if(requested){const g=groups.find(g=>g.rows.some(p=>p.item_id===requested));if(g)open(g,g.rows.findIndex(p=>p.item_id===requested))}
+ }else if(part==="tu-kiem-tra-chuong"){
+  const root=article.querySelector('[data-g10-chapter-selfcheck="CHI"]');if(!root)throw Error("SGK_BANK_END_HOLD");
+  if(note)note.textContent="Tự kiểm tra cuối chương. Em có thể chọn, đổi đáp án và chuyển câu; chỉ sau khi nộp toàn bài mới hiện kết quả, đáp án và lời giải.";
+  const progress=el("p","g10sc-progress"),nav=el("div","g10sc-jump"),body=el("section","g10sc-body"),controls=el("div","g10sc-controls");
+  const prev=el("button","g10sc-button","Câu trước"),next=el("button","g10sc-button","Câu tiếp");prev.type=next.type="button";
+  controls.append(prev,next);root.replaceChildren(el("h2","g10sc-heading","Tự kiểm tra cuối chương I"),progress,nav,body,controls);
+  root.dataset.g10scBound="true";bankSelfcheck(root,rows.map(record),progress,nav,body,controls,prev,next,collections[0]);
+ }else if(part==="tu-luan-chuong-i"){
+  const jobs=rows.map(p=>{
+   const card=article.querySelector('[data-thpt-written-canonical="'+p.item_id+'"]'),h=card?.querySelector("h2"),detail=card?.querySelector("details");
+   if(!h||!detail||detail.parentElement!==card)throw Error("SGK_BANK_WRITTEN_HOLD "+p.item_id);
+   return {p,card,h,detail};
+  });
+  for(const {p,card,h,detail} of jobs){
+   for(let n=h.nextSibling;n;){const next=n.nextSibling;if(n.nodeType===1)clearMath(n);n.remove();if(n===detail)break;n=next}
+   const content=el("div","thpt-r4-reviewed-formative-card");card.append(content);cardContent(content,p,()=>{});typeset(content);
+  }
+ }else{
+  const jobs=rows.map(p=>{
+   const mark=article.querySelector('[data-thpt-first-try-id="'+p.item_id+'"]'),host=mark?.closest("p"),stem=host?.previousElementSibling,detail=host?.nextElementSibling;
+   if(!stem?.matches("p")||stem.querySelector(":scope > strong")?.textContent.trim()!=="Vận dụng."||!detail?.matches("details.question")||detail.querySelector("summary")?.textContent.trim()!=="Đối chiếu")throw Error("SGK_BANK_FIRST_TRY_HOLD "+p.item_id);
+   return {p,host,stem,detail};
+  });
+  for(const {p,host,stem,detail} of jobs){
+   const label=el("p");label.append(el("strong","","Vận dụng."));
+   const card=el("article","thpt-r4-reviewed-formative-card");card.dataset.sgkFirstTry=p.item_id;
+   stem.before(label,card);clearMath(stem);clearMath(detail);stem.remove();host.remove();detail.remove();
+   const render=()=>{clearMath(card);card.replaceChildren();cardContent(card,p,render);typeset(card)};render();
+  }
+ }
+ article.dataset.sgkBankReady="1";
+}
+
+ const launch=()=>{if(sgkActive()){initSgkBank();return}initTopic01Selfcheck();initTopic01Practice();init();bankProgress();};
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",launch,{once:true});else launch();
 })();
