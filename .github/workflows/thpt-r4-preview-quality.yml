@@ -548,7 +548,10 @@ jobs:
           python3 scripts/build-thpt-shared-exercise-projection.py --output "$RUNNER_TEMP/thpt-bank-browser"
           if [[ "${{ needs.scope.outputs.sgk_pilot }}" == "true" ]]; then
             python3 scripts/build-thpt-shared-exercise-projection.py --output "$RUNNER_TEMP/thpt-bank-browser" --sgk-g10-chi
+            # Same source tree, legacy SGK renderer with the pilot flag absent.
+            env -u SLM_SGK_G10_CHI_PREVIEW mkdocs build --strict --config-file mkdocs.thpt-preview.yml --site-dir site-sgk-baseline
             SLM_SGK_G10_CHI_PREVIEW=1 mkdocs build --strict --config-file mkdocs.thpt-preview.yml --site-dir site-thpt-preview
+            ln -s "$(realpath site-sgk-baseline)" site-thpt-preview/__sgk-baseline
           else
             python3 scripts/build-thpt-shared-exercise-projection.py --output "$RUNNER_TEMP/thpt-bank-browser" --topic-release $(printf 'CD%02d ' {2..22})
             mkdocs build --strict --config-file mkdocs.thpt-preview.yml --site-dir site-thpt-preview

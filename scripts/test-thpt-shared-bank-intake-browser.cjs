@@ -115,6 +115,38 @@ async function sgkPilot(){
     await root.evaluate(n=>delete n.dataset.slmQaMath);
     assert.equal(await root.locator("mjx-merror,mjx-container mjx-container").count(),0,id);
    };
+   // Geometry of the actual learner card, not a screenshot or a style-class count.
+   // Locally scrollable formula/table containers may overflow their own box;
+   // the outer learner card and page must not overflow.
+   const visual=async(root,id)=>{
+    const issues=await root.evaluate(n=>{
+     const result=[];
+     if(n.scrollWidth>n.clientWidth+3)result.push("card overflow "+n.scrollWidth+"/"+n.clientWidth);
+     if(document.documentElement.scrollWidth>innerWidth+3)result.push("page overflow "+document.documentElement.scrollWidth+"/"+innerWidth);
+     for(const img of n.querySelectorAll("img")){
+      if(img.getClientRects().length&&(!img.complete||!img.naturalWidth))result.push("figure not decoded "+img.getAttribute("src"));
+     }
+     for(const table of n.querySelectorAll("table")){
+      if(table.getClientRects().length&&(!table.rows.length||![...table.rows].every(row=>row.cells.length)))result.push("empty table");
+     }
+     return result;
+    });
+    assert.deepEqual(issues,[],id+" visual "+engine+" "+width);
+   };
+   const endStyle=async(root,review=false)=>root.evaluate((n,review)=>{
+    const read=(sel,props)=>{const e=n.matches(sel)?n:n.querySelector(sel);if(!e)throw Error("Missing SGK END style target "+sel);const s=getComputedStyle(e);return props.map(p=>s[p])};
+    if(review)return {review:read(".g10sc-review",["borderTopWidth","marginTop","paddingTop"]),report:read(".g10sc-report",["borderTopWidth","marginTop","paddingTop"])};
+    return {shell:read("[data-g10-chapter-selfcheck]",["maxWidth","padding","borderRadius","fontSize"]),
+     heading:read(".g10sc-heading",["fontSize","marginBottom"]),
+     notice:read(".g10sc-notice",["fontSize","lineHeight","marginBottom"]),
+     body:read(".g10sc-body",["lineHeight"]),
+     nav:read(".g10sc-jump",["gap","paddingTop","borderBottomWidth"]),
+     jump:read(".g10sc-jump-button",["minWidth","minHeight","fontSize","borderRadius"]),
+     answer:read(".g10sc-answer",["display","gap","marginTop","marginBottom"]),
+     choice:read(".g10sc-choice",["display","gap","padding","borderRadius","minHeight","fontSize"]),
+     controls:read(".g10sc-controls",["display","gap","flexWrap"]),
+     submit:read(".g10sc-final",["fontSize","padding","borderRadius","minHeight","backgroundColor"])};
+   },review);
    const counts=()=>raw().then(x=>JSON.parse(x));
    const verifyCard=async(card,q)=>{
     await card.waitFor({state:"visible"});
@@ -122,7 +154,7 @@ async function sgkPilot(){
     assert.deepEqual(await card.locator("input").evaluateAll(ns=>ns.map(n=>n.value)),q.options.map(o=>o.id));
     assert.equal(await card.locator("input:checked").count(),0);
     assert.equal(await card.locator("[data-cd01-bank-review]").count(),0);
-    await math(card,q.item_id);
+    await math(card,q.item_id);await visual(card,q.item_id);
    };
    const submit=async(card,q,{retry=false}={})=>{
     await verifyCard(card,q);
@@ -166,7 +198,7 @@ async function sgkPilot(){
     await solution.locator("summary").click();const review=solution.locator("[data-cd01-bank-review]");await review.waitFor({state:"visible"});
     assert((await review.innerText()).includes("Đáp án:")&&(await review.innerText()).includes("Lời giải:"));
     if(q.check_again)assert((await review.innerText()).includes("Kiểm lại:"));
-    await math(review,q.item_id+" solution");assert.equal(await raw(),stored);
+    await math(review,q.item_id+" solution");await visual(card,q.item_id+" solution");assert.equal(await raw(),stored);
     return review;
    };
    const viewStyle=async dialog=>dialog.evaluate(n=>{
@@ -242,9 +274,19 @@ async function sgkPilot(){
     const review=sol.locator("[data-cd01-bank-review]");await review.waitFor({state:"visible"});
     assert(/rubric/i.test(await review.innerText()));
     assert.deepEqual(await review.locator("[data-cd01-written-section]").evaluateAll(ns=>ns.map(n=>n.dataset.cd01WrittenSection)),actualParts(q).filter(p=>p.kind!=="hint").map(p=>p.kind));
-    await math(review,q.item_id+" Written");await sol.locator("summary").click();assert.equal(await raw(),before);visited.written++;
+    await math(review,q.item_id+" Written");await visual(card,q.item_id+" Written");await sol.locator("summary").click();assert.equal(await raw(),before);visited.written++;
    }
+   // Compare the same chapter on the actual opt-out build, not another chapter.
+   await go("/__sgk-baseline"+route+"tu-kiem-tra-chuong/");
+   assert.equal(await page.locator("#slm-sgk-public-bank").count(),0);
+   const legacy=page.locator('[data-g10-chapter-selfcheck="CHI"]');
+   await legacy.locator(".g10sc-choice").first().waitFor({state:"visible"});
+   const legacyStyle=await endStyle(legacy);
+   await legacy.locator("[data-g10scFinal]").click();
+   await legacy.locator(".g10sc-review").waitFor({state:"visible"});
+   const legacyReviewStyle=await endStyle(legacy,true);
    const end=await ready("tu-kiem-tra-chuong"),endRows=Object.values(end.placements).flat(),sc=page.locator('[data-g10-chapter-selfcheck="CHI"]');
+   assert.deepEqual(await endStyle(sc),legacyStyle,"SGK END before/after computed UI");
    const beforeEnd=await raw();await sc.getByRole("button",{name:"Nộp bài",exact:true}).click();assert.equal(await raw(),beforeEnd);
    for(let i=0;i<endRows.length;i++){
     const q=end.items[endRows[i].item_id];await sc.locator(".g10sc-jump-button").nth(i).click();
@@ -255,14 +297,20 @@ async function sgkPilot(){
    }
    await sc.getByRole("button",{name:"Nộp bài",exact:true}).click();
    assert((await sc.innerText()).includes("14/14 câu đúng"));
+   await sc.locator(".g10sc-review").waitFor({state:"visible"});
+   assert.deepEqual(await endStyle(sc,true),legacyReviewStyle,"SGK END review/report before/after computed UI");
    const afterEnd=await raw();
    assert.equal(Object.keys(JSON.parse(afterEnd).thpt_submission_receipts).length,Object.keys(JSON.parse(beforeEnd).thpt_submission_receipts).length+1);
    for(let i=0;i<endRows.length;i++){
     const q=end.items[endRows[i].item_id];await sc.locator(".g10sc-jump-button").nth(i).click();
     const review=sc.locator("[data-cd01-bank-review]");await review.waitFor({state:"visible"});
     assert((await review.innerText()).includes("Đúng!"));if(q.rubric)assert((await review.innerText()).includes("Rubric tự đối chiếu:"));
-    await math(review,q.item_id+" END review");assert.equal(await raw(),afterEnd);visited.end++;
+    await math(review,q.item_id+" END review");await visual(sc,q.item_id+" END review");assert.equal(await raw(),afterEnd);visited.end++;
    }
+   await sc.getByRole("button",{name:"Làm lại",exact:true}).click();
+   assert.equal(await sc.locator("input:checked").count(),0);assert.equal(await sc.locator("[data-cd01-bank-review]").count(),0);
+   assert.equal(await raw(),afterEnd,"END retry clears UI without a write");
+   console.log("PASS SGK END exact legacy UI metrics, report and retry "+engine+" "+width);
    // The same canonical ID from SGK and Topic must be recorded in one history.
    await go("/thpt-preview/chuyen-de/cd01/luyen-tap/?item=THPT-G10-B01-C01");
    const same=page.locator('dialog[open] [data-thpt-canonical-item="THPT-G10-B01-C01"]');

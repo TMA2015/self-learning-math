@@ -252,14 +252,16 @@ const bankWrittenSection=(part)=>{
  return node;
 };
 const bankSubmissionId=()=>{const bytes=new Uint8Array(16);crypto.getRandomValues(bytes);return "thpt-"+(sgkActive()?"sgk-g10-chi":bankTopic.toLowerCase())+"-"+Array.from(bytes,b=>b.toString(16).padStart(2,"0")).join("")};
-const bankChoices=(root,item,selected,onChange,disabled=false)=>{
- const group=el("fieldset","thpt-r4-formative-choice-group");group.append(el("legend","",item.interaction.type==="MULTIPLE_CHOICE"?"Chọn tất cả đáp án đúng":"Chọn một đáp án"));
- for(const o of item.options){const label=el("label","thpt-r4-formative-choice"),input=el("input");input.type=item.interaction.type==="MULTIPLE_CHOICE"?"checkbox":"radio";input.name="cd01-"+item.item_id;input.value=o.id;input.checked=selected.includes(o.id);input.disabled=disabled;const text=el("div","cd01-choice-text");bankRich(text,o.id+". "+o.text);label.append(input,text);group.append(label);input.addEventListener("change",()=>onChange([...group.querySelectorAll("input:checked")].map(n=>n.value)))}
+const bankChoices=(root,item,selected,onChange,disabled=false,sgkEnd=false)=>{
+ // The existing SGK END shell uses its own answer and choice styling,
+ // not the Golden Practice modal fieldset. The canonical input and scorer stay shared.
+ const group=el(sgkEnd?"div":"fieldset",sgkEnd?"g10sc-answer":"thpt-r4-formative-choice-group");group.append(el(sgkEnd?"p":"legend","",item.interaction.type==="MULTIPLE_CHOICE"?"Chọn tất cả đáp án đúng":"Chọn một đáp án"));
+ for(const o of item.options){const label=el("label",sgkEnd?"g10sc-choice":"thpt-r4-formative-choice"),input=el("input");input.type=item.interaction.type==="MULTIPLE_CHOICE"?"checkbox":"radio";input.name="cd01-"+item.item_id;input.value=o.id;input.checked=selected.includes(o.id);input.disabled=disabled;const text=el("div","cd01-choice-text");bankRich(text,o.id+". "+o.text);label.append(input,text);group.append(label);input.addEventListener("change",()=>onChange([...group.querySelectorAll("input:checked")].map(n=>n.value)))}
  root.append(group);return group;
 };
-const bankReview=(root,item,result,placement=null,includeLink=true)=>{
- const review=el("section","thpt-r4-formative-reveal");review.dataset.cd01BankReview="1";
- if(result!==undefined)review.append(el("p","thpt-r4-formative-feedback",result?"Đúng!":"Chưa đúng."));
+const bankReview=(root,item,result,placement=null,includeLink=true,sgkEnd=false)=>{
+ const review=el("section",sgkEnd?"g10sc-review":"thpt-r4-formative-reveal");review.dataset.cd01BankReview="1";
+ if(result!==undefined)review.append(el("p",sgkEnd?"g10sc-verdict":"thpt-r4-formative-feedback",result?"Đúng!":"Chưa đúng."));
  if(item.exercise_type==="INTERACTIVE")review.append(bankRich(el("div"),"**Đáp án:** "+item.interaction.correct_option_ids.join(", ")));
  if(item.exercise_type==="WRITTEN"){
   for(const part of writtenSections(item.worked_solution))if(part.kind!=="hint"&&(part.label||part.body.trim()))review.append(bankWrittenSection(part));
@@ -370,18 +372,20 @@ function bankSelfcheck(root,items,progress,nav,body,controls,prev,next,sgkCollec
  const msg=el("p","g10sc-notice");msg.setAttribute("role","status");
  const submit=el("button","g10sc-button g10sc-final","Nộp bài");submit.type="button";
  const retry=el("button","g10sc-button","Làm lại");retry.type="button";retry.hidden=true;controls.append(submit,retry,msg);
+ const report=sgkCollection?el("section","g10sc-report"):null;
+ if(report){report.hidden=true;report.setAttribute("role","status");root.append(report)}
  function render(){
   const q=items[cursor];progress.textContent="Câu "+(cursor+1)+" / "+items.length+" · Đã chọn "+Object.values(answers).filter(a=>a.length).length+"/"+items.length;nav.replaceChildren();
   items.forEach((it,j)=>{const b=el("button","g10sc-jump-button"+(j===cursor?" is-current":""),String(j+1));b.type="button";b.setAttribute("aria-label","Đến câu "+(j+1));if(j===cursor)b.setAttribute("aria-current","true");b.dataset.answered=String(!!answers[it.item_id]?.length);b.onclick=()=>{cursor=j;render()};nav.append(b)});
   clearMath(body);body.replaceChildren(el("h3","","Câu "+(cursor+1)));body.dataset.thptCanonicalItem=q.item_id;body.dataset.cd01BankVersion=q.content_version;body.append(bankRich(el("div","g10sc-rich"),bankTopic==="CD01"?writtenLayout(q.stem,false,true):q.stem));
-  bankChoices(body,q,answers[q.item_id]||[],v=>{answers[q.item_id]=v;progress.textContent="Câu "+(cursor+1)+" / "+items.length+" · Đã chọn "+Object.values(answers).filter(a=>a.length).length+"/"+items.length;nav.children[cursor].dataset.answered=String(!!v.length)},!!result);
-  if(result)bankReview(body,q,result.results.find(r=>r.item_id===q.item_id).correct);
+  bankChoices(body,q,answers[q.item_id]||[],v=>{answers[q.item_id]=v;progress.textContent="Câu "+(cursor+1)+" / "+items.length+" · Đã chọn "+Object.values(answers).filter(a=>a.length).length+"/"+items.length;nav.children[cursor].dataset.answered=String(!!v.length)},!!result,!!sgkCollection);
+  if(result)bankReview(body,q,result.results.find(r=>r.item_id===q.item_id).correct,null,true,!!sgkCollection);
   prev.disabled=cursor===0;next.disabled=cursor===items.length-1;submit.hidden=!!result;retry.hidden=!result;typeset(body);
  }
  prev.onclick=()=>{if(cursor>0){cursor--;render()}};next.onclick=()=>{if(cursor<items.length-1){cursor++;render()}};
  submit.onclick=()=>{if(result)return;const missing=items.findIndex(q=>!answers[q.item_id]?.length);if(missing>=0){msg.textContent="Em chưa trả lời đủ. Hãy hoàn thành câu "+(missing+1)+".";cursor=missing;render();return}
-  try{const input={mode:"selfcheck",submissionId:submission,items,responses:answers};const r=sgkCollection?window.THPT_GOLDEN_RUNTIME.submitSgkChoices({...input,collection:sgkCollection}):window.THPT_GOLDEN_RUNTIME.submitTopicChoices(input);if(!r.saved){msg.textContent="Chưa lưu được kết quả. Em hãy thử lại.";return}result=r;msg.textContent="Kết quả: "+r.correct+"/"+r.total+" câu đúng ("+Math.round(100*r.correct/r.total)+"%).";render()}catch(e){msg.textContent="Chưa thể nộp bài. Em hãy kiểm tra lại."}};
- retry.onclick=()=>{answers={};submission=bankSubmissionId();result=null;cursor=0;msg.textContent="";render()};render();
+  try{const input={mode:"selfcheck",submissionId:submission,items,responses:answers};const r=sgkCollection?window.THPT_GOLDEN_RUNTIME.submitSgkChoices({...input,collection:sgkCollection}):window.THPT_GOLDEN_RUNTIME.submitTopicChoices(input);if(!r.saved){msg.textContent="Chưa lưu được kết quả. Em hãy thử lại.";return}result=r;const summary="Kết quả: "+r.correct+"/"+r.total+" câu đúng ("+Math.round(100*r.correct/r.total)+"%).";if(report){msg.textContent="";report.replaceChildren(el("h3","","Kết quả tự kiểm tra"),el("p","",summary));report.hidden=false}else msg.textContent=summary;render()}catch(e){msg.textContent="Chưa thể nộp bài. Em hãy kiểm tra lại."}};
+ retry.onclick=()=>{answers={};submission=bankSubmissionId();result=null;cursor=0;msg.textContent="";if(report){report.hidden=true;report.replaceChildren()}render()};render();
 }
 
 function initTopic01Practice(){
@@ -722,7 +726,7 @@ function initSgkBank(){
   if(note)note.textContent="Tự kiểm tra cuối chương. Em có thể chọn, đổi đáp án và chuyển câu; chỉ sau khi nộp toàn bài mới hiện kết quả, đáp án và lời giải.";
   const progress=el("p","g10sc-progress"),nav=el("div","g10sc-jump"),body=el("section","g10sc-body"),controls=el("div","g10sc-controls");
   const prev=el("button","g10sc-button","Câu trước"),next=el("button","g10sc-button","Câu tiếp");prev.type=next.type="button";
-  controls.append(prev,next);root.replaceChildren(el("h2","g10sc-heading","Tự kiểm tra cuối chương I"),progress,nav,body,controls);
+  controls.append(prev,next);root.replaceChildren(el("h2","g10sc-heading","Tự kiểm tra cuối chương I"),el("p","g10sc-notice","Chọn đáp án cho các câu; chỉ sau khi nộp toàn bài mới hiện kết quả và lời giải."),progress,nav,body,controls);
   root.dataset.g10scBound="true";bankSelfcheck(root,rows.map(record),progress,nav,body,controls,prev,next,collections[0]);
  }else if(part==="tu-luan-chuong-i"){
   const jobs=rows.map(p=>{
