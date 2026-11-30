@@ -19,7 +19,26 @@ const bankTopic=topicRoute?"CD"+topicRoute[1]:"CD01";
 const sgkRoute=location.pathname.match(/\/thpt-preview\/(?:sgk\/chuong-i\/(bai-1|bai-2|luyen-tap|tu-kiem-tra-chuong)|thu-vien\/(tu-luan-chuong-i))\/?(?:index\.html)?$/);
 const sgkActive=()=>!!sgkRoute&&!!document.getElementById("slm-sgk-public-bank");
 const rw1Math=()=>sgkActive()?null:bankTopic!=="CD01"?(window.SLMTHPTKnowledgeMath||window.SLMTopicRW1Math):window.SLMTopicRW1Math;
-const typeset=n=>{if(rw1Math())return rw1Math().typeset(n);const m=window.MathJax;if(m?.typesetPromise)m.typesetPromise([n]).catch(()=>{});else if(m?.startup?.promise)m.startup.promise.then(()=>{if(n.isConnected)return m.typesetPromise([n])}).catch(()=>{});else if(sgkActive()&&document.readyState!=="complete")window.addEventListener("load",()=>{if(n.isConnected)typeset(n)},{once:true})};
+// SGK pilot: serialize per-wrapper MathJax work as in the Topic renderer.
+// Review creation and disclosure toggle can request the same panel.
+let sgkMathChain=Promise.resolve();
+const sgkTypeset=root=>{
+ sgkMathChain=sgkMathChain.then(async()=>{
+  if(!root.isConnected)return;
+  if(!window.MathJax?.startup?.promise&&!window.MathJax?.typesetPromise&&document.readyState!=="complete")
+   await new Promise(resolve=>window.addEventListener("load",resolve,{once:true}));
+  const m=window.MathJax;
+  if(m?.startup?.promise)await m.startup.promise;
+  if(!root.isConnected)return;
+  const pending=[...root.querySelectorAll(".arithmatex")].filter(n=>n.isConnected&&!n.closest("mjx-container")&&!n.querySelector("mjx-container"));
+  if(pending.length){
+   if(!m?.typesetPromise)throw Error("MathJax unavailable");
+   await m.typesetPromise(pending);
+  }
+ }).catch(error=>console.error("SGK_BANK_MATH_HOLD",error));
+ return sgkMathChain;
+};
+const typeset=n=>{if(sgkActive())return sgkTypeset(n);if(rw1Math())return rw1Math().typeset(n);const m=window.MathJax;if(m?.typesetPromise)m.typesetPromise([n]).catch(()=>{});else if(m?.startup?.promise)m.startup.promise.then(()=>{if(n.isConnected)return m.typesetPromise([n])}).catch(()=>{})};
 // CĐ01: keep source inert; never clone rendered MathJax output.
 // If startup won the race, recover only the registered original TeX input.
 function cloneSource(node){

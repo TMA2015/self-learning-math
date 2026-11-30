@@ -105,10 +105,13 @@ async function sgkPilot(){
    };
    const math=async(root,id)=>{
     await root.evaluate(n=>n.dataset.slmQaMath="active");
-    await page.waitForFunction(()=>{
+    try{await page.waitForFunction(()=>{
      const root=document.querySelector('[data-slm-qa-math="active"]');if(!root)return false;
      return [...root.querySelectorAll(".ai-math-inline,.ai-math-display")].filter(n=>!n.closest("[hidden],details:not([open])")&&n.getClientRects().length).every(n=>n.querySelectorAll("mjx-container").length===1);
-    },null,{timeout:20000});
+    },null,{timeout:20000});}catch(error){
+     const diagnostic=await root.evaluate(n=>({mathReady:!!window.MathJax?.typesetPromise,wrappers:[...n.querySelectorAll(".ai-math-inline,.ai-math-display")].filter(e=>!e.closest("[hidden],details:not([open])")&&e.getClientRects().length).map(e=>({rendered:e.querySelectorAll("mjx-container").length,text:e.textContent.slice(0,140)}))}));
+     throw Error("SGK_MATH_RENDER "+engine+" "+width+" "+id+" "+JSON.stringify(diagnostic)+" errors="+JSON.stringify(errors),{cause:error});
+    }
     await root.evaluate(n=>delete n.dataset.slmQaMath);
     assert.equal(await root.locator("mjx-merror,mjx-container mjx-container").count(),0,id);
    };
@@ -149,6 +152,16 @@ async function sgkPilot(){
     const after=await counts();
     assert.equal(after.questions[q.item_id].attempted,(previous.questions[q.item_id]?.attempted||0)+1,q.item_id);
     assert.equal(after.questions[q.item_id].correct,(previous.questions[q.item_id]?.correct||0)+1,q.item_id);
+    const assisted=!!q.hints?.length;
+    for(const skill of new Set(q.skill_ids)){
+     const prev=previous.tags[skill]||{},now=after.tags[skill];
+     assert.equal(now.attempted,(prev.attempted||0)+1,q.item_id+" skill attempted "+skill);
+     assert.equal(now.correct,(prev.correct||0)+1,q.item_id+" skill correct "+skill);
+     if(assisted)assert.equal(now.correct_with_hint,(prev.correct_with_hint||0)+1,q.item_id+" skill assistance "+skill);
+    }
+    const receipts=Object.keys(after.thpt_submission_receipts).filter(id=>!previous.thpt_submission_receipts?.[id]);
+    assert.equal(receipts.length,1,q.item_id+" receipt");
+    assert.deepEqual(after.thpt_submission_receipts[receipts[0]].items,[{id:q.item_id,version:q.content_version,correct:true,assisted,selected:[...q.interaction.correct_option_ids].sort()}]);
     const stored=await raw();
     await solution.locator("summary").click();const review=solution.locator("[data-cd01-bank-review]");await review.waitFor({state:"visible"});
     assert((await review.innerText()).includes("Đáp án:")&&(await review.innerText()).includes("Lời giải:"));
@@ -184,16 +197,36 @@ async function sgkPilot(){
     assert.equal(await card.locator(".thpt-r4-formative-actions > a").getAttribute("href"),"../bai-"+lesson+"/");
     await review.locator("..").locator("summary").click();await review.waitFor({state:"hidden"});
     const nav=dlg.locator(".thpt-r4-modal-question-nav button");assert.equal(await nav.count(),practice.placements[p.collection].length);
-    const focus=dlg.locator("[data-thpt-modal-close]");await focus.click();await dlg.waitFor({state:"hidden"});visited.practice++;
+    const stored=await raw();
+    if(p.order===1&&practice.placements[p.collection].length>1){
+     const following=practice.placements[p.collection][1].item_id;
+     await dlg.getByRole("button",{name:"Bài tiếp",exact:false}).click();
+     await dlg.locator('[data-thpt-canonical-item="'+following+'"]').waitFor({state:"visible"});
+     await dlg.getByRole("button",{name:"Bài trước",exact:false}).click();
+     await card.waitFor({state:"visible"});
+     assert.equal(await card.locator(".thpt-r4-formative-submit").innerText(),"Làm lại");
+    }
+    const focus=dlg.locator("[data-thpt-modal-close]");await focus.click();await dlg.waitFor({state:"hidden"});
+    const role=p.collection.endsWith(":CORE")?"core":"practice";
+    await page.waitForFunction(expected=>document.activeElement?.dataset.thptOpenQuiz===expected,"b"+lesson+"-"+role);
+    assert.equal(await raw(),stored,q.item_id+" navigation/focus never writes");
+    visited.practice++;
    }
    for(const k of ["bai-1","bai-2"]){
-    const b=await ready(k),rows=Object.values(b.placements).flat();
+    const b=await ready(k),rows=Object.values(b.placements).flat();let followedD6=false;
     for(const p of (width===820?rows:rows.slice(0,1))){
      const q=b.items[p.item_id],card=page.locator('[data-sgk-first-try="'+p.item_id+'"]');
      if(!await card.isVisible())await page.locator(".tabbed-labels label").filter({hasText:/^Kiến thức SGK$/}).first().click();
      const review=await submit(card,q);
      assert.deepEqual(await review.locator("[data-cd01-d6-target]").evaluateAll(ns=>ns.map(n=>n.dataset.cd01D6Target)),p.candidate_use.related_practice_item_ids);
      assert.deepEqual(await review.locator("[data-cd01-d6-target]").evaluateAll(ns=>ns.map(n=>n.getAttribute("href"))),p.candidate_use.related_practice_item_ids.map(id=>"../luyen-tap/?item="+encodeURIComponent(id)));
+     if(!followedD6&&p.candidate_use.related_practice_item_ids.length){
+      const target=p.candidate_use.related_practice_item_ids[0],stored=await raw();
+      await Promise.all([page.waitForURL(u=>u.pathname===route+"luyen-tap/"&&u.searchParams.get("item")===target),review.locator("[data-cd01-d6-target]").first().click()]);
+      await page.locator('dialog[data-sgk-bank-dialog][open] [data-thpt-canonical-item="'+target+'"]').waitFor({state:"visible"});
+      assert.equal(await raw(),stored,q.item_id+" actual D6 navigation never writes");
+      followedD6=true;await ready(k);
+     }
      visited.first++;
     }
    }
