@@ -626,16 +626,189 @@ def write_topic_release_candidates(topics, out):
         raise SystemExit("TOPIC_PROJECTION_HOLD " + json.dumps(errors, ensure_ascii=False))
 
 
+# R01 SGK: the first staged slice has an exact public route contract.
+# Nothing in this candidate is installed into MkDocs or exposed to the browser
+# until the corresponding consumers, scoring boundary and QA are complete.
+_SGK_G10_CHI_PREFIX = "SGK:G10:CHI:"
+_SGK_G10_CHI_ROUTES = {
+    "docs/thpt-preview/sgk/chuong-i/bai-1.md": ("B01:KNOWLEDGE_FIRST_TRY",),
+    "docs/thpt-preview/sgk/chuong-i/bai-2.md": ("B02:KNOWLEDGE_FIRST_TRY",),
+    "docs/thpt-preview/sgk/chuong-i/luyen-tap.md": (
+        "B01:CORE", "B01:PRACTICE", "B02:CORE", "B02:PRACTICE"),
+    "docs/thpt-preview/sgk/chuong-i/tu-kiem-tra-chuong.md": ("SELF_CHECK",),
+    "docs/thpt-preview/thu-vien/tu-luan-chuong-i.md": ("WRITTEN",),
+}
+_SGK_G10_CHI_PUBLIC_END = "docs/assets/data/thpt-g10-readiness/CHI.json"
+_SGK_G10_CHI_LEGACY_PRACTICE = "docs/assets/javascripts/thpt-chi-reviewed-formative-v1.js"
+
+
+def build_sgk_g10_chi_candidate(items=None):
+    """Canonical SGK Chapter I candidate and a separate nonpublic delta audit.
+
+    Historic RD1 names are retained ONLY for the exact owner-authorized,
+    already-public Chapter I client self-check. Do not scan private banks or
+    infer public status from an identifier. D6 joins use collection + order.
+    """
+    items = record_map() if items is None else items
+    prefix = _SGK_G10_CHI_PREFIX
+    source_places = [p for p in load(BANK / "placements/sgk-g10.json")
+                     if p["collection"].startswith(prefix)]
+    route_collections = {path: [prefix + name for name in names]
+                         for path, names in _SGK_G10_CHI_ROUTES.items()}
+    grouped = defaultdict(list)
+    for p in source_places:
+        grouped[p["collection"]].append(p)
+    assert set(grouped) == {k for ks in route_collections.values() for k in ks}
+    legacy_end = load(ROOT / _SGK_G10_CHI_PUBLIC_END)
+    assert legacy_end["chapter"] == "CHI" and legacy_end["scope"] == "SGK_CHAPTER_READINESS"
+    end_ids = [q["item_id"] for q in legacy_end["items"]]
+    assert len(end_ids) == len(set(end_ids)) == 14
+    legacy_practice = projection_records((ROOT / _SGK_G10_CHI_LEGACY_PRACTICE).read_text(encoding="utf-8"))
+    assert len(legacy_practice) == 16 and all(len(v) == 1 for v in legacy_practice.values())
+    topic = build_cd01_projection()["items"]
+    public, placements, parity_delta = {}, {}, []
+    for collection, ps in sorted(grouped.items()):
+        ps = sorted(ps, key=lambda p: p["order"])
+        assert [p["order"] for p in ps] == list(range(1, len(ps) + 1)), collection
+        assert len({p["item_id"] for p in ps}) == len(ps), collection
+        name = collection.rsplit(":", 1)[-1]
+        out = []
+        for p in ps:
+            ident = p["item_id"]
+            q = items[ident]
+            assert q["item_id"] == ident and q["content_version"], ident
+            placement = {k: p[k] for k in ("collection", "order", "item_id", "skill_id", "optional") if k in p}
+            use = p.get("candidate_use") or {}
+            if name == "WRITTEN":
+                assert p["role"] == "SGK_WRITTEN" and q["exercise_type"] == "WRITTEN" and q["auto_grade"] is False, ident
+                # Same exact Written extraction already used by CĐ01; no second source.
+                record = dict(topic[ident])
+                assert record["content_version"] == q["content_version"]
+                placement.update(role="SGK_WRITTEN", candidate_use={"mode": "WRITTEN_SELF_COMPARE"})
+            else:
+                assert q["exercise_type"] == "INTERACTIVE", ident
+                validate_choice(q)
+                record = {k: q[k] for k in _PUBLIC_ITEM_FIELDS if k in q}
+                if name == "SELF_CHECK":
+                    src = q["source"]
+                    assert ident in end_ids and src.get("owner_public_policy") == 662, ident
+                    assert src["public_projection"]["path"] == _SGK_G10_CHI_PUBLIC_END, ident
+                    assert src["public_page"]["path"] == "docs/thpt-preview/sgk/chuong-i/tu-kiem-tra-chuong.md", ident
+                    assert use.get("mode") == "INTERACTIVE_SELF_CHECK" and use.get("reveal") == "AFTER_WHOLE_SUBMISSION" and use.get("hints_before_submission") is False, ident
+                    assert bool(p.get("optional")) == bool(next(x for x in legacy_end["items"] if x["item_id"] == ident).get("optional")), ident
+                    # The canonical public self-check rubric is review content.
+                    if q.get("rubric"):
+                        record["rubric"] = q["rubric"]
+                    placement.update(role="SGK_PUBLIC_SELF_CHECK", candidate_use={
+                        "mode": "INTERACTIVE_SELF_CHECK", "reveal": "AFTER_WHOLE_SUBMISSION",
+                        "hints_before_submission": False})
+                elif name == "KNOWLEDGE_FIRST_TRY":
+                    assert p["role"] == "SGK_FIRST_TRY" and use.get("mode") == "INTERACTIVE_PRACTICE", ident
+                    targets = use["related_practice_item_ids"]
+                    collections = use["practice_collections"]
+                    orders = use["practice_orders"]
+                    assert targets and len(targets) == len(collections) == len(orders), ident
+                    assert len(set(zip(targets, collections, orders))) == len(targets), ident
+                    for target, key, order in zip(targets, collections, orders):
+                        assert key.startswith(prefix) and key.rsplit(":", 1)[-1] in ("CORE", "PRACTICE"), ident
+                        assert sum(x["item_id"] == target and x["order"] == order for x in grouped[key]) == 1, (ident, target, key, order)
+                    placement.update(role="SGK_FIRST_TRY", candidate_use={
+                        "mode": "INTERACTIVE_PRACTICE", "reveal": "AFTER_EACH_ANSWER",
+                        "related_practice_item_ids": targets, "practice_collections": collections,
+                        "practice_orders": orders})
+                else:
+                    assert name in ("CORE", "PRACTICE") and p["role"] == "SGK_" + name, ident
+                    assert ident in legacy_practice, ident
+                    placement.update(role=p["role"], candidate_use={"mode": "INTERACTIVE_PRACTICE"})
+            if ident in topic:
+                changed = sorted(k for k in set(record) | set(topic[ident])
+                                 if record.get(k) != topic[ident].get(k) or (k in record) != (k in topic[ident]))
+                if changed:
+                    parity_delta.append({"item_id": ident, "fields": changed})
+            assert public.setdefault(ident, record) == record, ident
+            out.append(placement)
+        placements[collection] = out
+    assert [p["item_id"] for p in placements[prefix + "SELF_CHECK"]] == end_ids
+    assert {p["item_id"] for k, ps in placements.items() if k.endswith((":CORE", ":PRACTICE")) for p in ps} == set(legacy_practice)
+    assert len(public) == sum(map(len, placements.values())) == 43
+    assert Counter(q["exercise_type"] for q in public.values()) == {"INTERACTIVE": 41, "WRITTEN": 2}
+    assert Counter(q["interaction"]["type"] for q in public.values() if q["exercise_type"] == "INTERACTIVE") == {"SINGLE_CHOICE": 38, "MULTIPLE_CHOICE": 3}
+
+    # Verify actual source bindings by IDs, not a guessed ordinal or UI label.
+    routes = {}
+    for path, keys in route_collections.items():
+        raw = (ROOT / path).read_text(encoding="utf-8")
+        if keys[0].endswith(":KNOWLEDGE_FIRST_TRY"):
+            marker_ids = re.findall(r'data-thpt-first-try-id="([^"]+)"', raw)
+            assert marker_ids == [p["item_id"] for p in placements[keys[0]]], path
+        elif keys[0].endswith(":WRITTEN"):
+            marker_ids = re.findall(r'data-thpt-written-canonical="([^"]+)"', raw)
+            assert marker_ids == [p["item_id"] for p in placements[keys[0]]], path
+        elif keys[0].endswith(":SELF_CHECK"):
+            assert raw.count('data-g10-chapter-selfcheck="CHI"') == 1, path
+        else:
+            expected = [f"b{int(k.split(':')[-2][1:])}-{k.split(':')[-1].lower()}" for k in keys]
+            assert re.findall(r'data-thpt-open-quiz="([^"]+)"', raw) == expected, path
+        route_places = {k: placements[k] for k in keys}
+        route_ids = {p["item_id"] for ps in route_places.values() for p in ps}
+        routes[path] = {"schema": "slm-thpt-shared-exercise-projection-v1",
+                        "status": "SGK_CANDIDATE_NOT_PUBLIC", "grade": 10, "chapter": "CHI",
+                        "source_route": path, "items": {i: public[i] for i in sorted(route_ids)},
+                        "placements": route_places}
+    assert sum(len(p["items"]) for p in routes.values()) == 43
+    legacy = {i: v[0] for i, v in legacy_practice.items()}
+    legacy.update({q["item_id"]: q for q in legacy_end["items"]})
+    # Record literal field deltas, not an unsupported semantic equivalence claim.
+    delta = []
+    for ident, old in sorted(legacy.items()):
+        new = public[ident]
+        pairs = {"stem": (old.get("stem"), new.get("stem")),
+                 "solution": (old.get("solution"), new.get("worked_solution")),
+                 "options": (old.get("options"), new.get("options")),
+                 "answer": (old.get("answerKey", old.get("answer")), new.get("answer_key")),
+                 "hints": (old.get("hint"), new.get("hints")),
+                 "rubric": (old.get("rubric"), new.get("rubric"))}
+        delta.append({"item_id": ident, "fields_changed": [k for k, (a, b) in pairs.items() if a != b]})
+    audit = {"status": "INTAKE_ONLY_NOT_PUBLIC", "chapter": "G10:CHI",
+             "legacy_practice_count": len(legacy_practice), "legacy_public_end_count": len(end_ids),
+             "legacy_delta": delta, "shared_topic_ids": sorted(set(public) & set(topic)),
+             "shared_topic_field_delta": parity_delta,
+             "first_try_d6_joins": sum(len(p["candidate_use"]["related_practice_item_ids"])
+                                      for k, ps in placements.items() if k.endswith(":KNOWLEDGE_FIRST_TRY") for p in ps)}
+    # Current reviewed CD01 special-case projection omits this canonical field.
+    # Report, do not silently drop it in SGK or claim full parity. R02 must resolve.
+    assert parity_delta == [{"item_id": "THPT-G10-B02-P05", "fields": ["check_again"]}], parity_delta
+    return routes, audit
+
+
+def write_sgk_g10_chi_candidate(out):
+    routes, audit = build_sgk_g10_chi_candidate()
+    out.mkdir(parents=True, exist_ok=True)
+    for path, payload in routes.items():
+        name = "sgk-g10-chi-" + Path(path).stem + "-candidate.json"
+        (out / name).write_text(json.dumps(payload, ensure_ascii=False, sort_keys=True, indent=2) + "\n", encoding="utf-8")
+    (out / "sgk-g10-chi-intake-audit.json").write_text(json.dumps(audit, ensure_ascii=False, sort_keys=True, indent=2) + "\n", encoding="utf-8")
+    print("SGK_G10_CHI_CANDIDATE_NOT_PUBLIC", json.dumps({
+        "routes": {p: len(v["items"]) for p, v in routes.items()},
+        "shared_ids": len(audit["shared_topic_ids"]), "parity_delta": audit["shared_topic_field_delta"],
+        "d6_joins": audit["first_try_d6_joins"]}, ensure_ascii=False))
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--topic-release", nargs="+", metavar="CDXX", help="Only generate exact selected Topic release candidate slices")
+    parser.add_argument("--sgk-g10-chi", action="store_true", help="Stage exact SGK G10 Chapter I candidate outside docs; no publication")
     args = parser.parse_args()
     # This first R01 stage is deliberately non-public, not a second canonical bank.
     out = args.output.resolve()
     assert not out.is_relative_to(ROOT / "docs"), "R01 intake projection must remain outside public docs"
     test_written_source_resolver()
     test_projection_records()
+    if args.sgk_g10_chi:
+        assert not args.topic_release, "Select one candidate mode"
+        write_sgk_g10_chi_candidate(out)
+        return
     if args.topic_release:
         assert len(args.topic_release) == len(set(args.topic_release)), "Duplicate selected Topic"
         write_topic_release_candidates(args.topic_release, out)
