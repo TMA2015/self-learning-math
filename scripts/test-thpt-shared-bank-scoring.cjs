@@ -50,4 +50,41 @@ values.set(k,"{broken");
 location.pathname="/self-learning-math/thpt-preview/chuyen-de/cd01/luyen-tap/";
 const broken=g.submitTopicChoices({...practice,submissionId:"thpt-practice-000003"});
 assert.equal(broken.saved,false);assert.equal(values.get(k),"{broken");
-console.log("PASS exact-option scoring, whole submit, retry/assisted evidence, dedup, preserved counters and protected routes");
+// SGK pilot API is gated by the actual route and generated public projection.
+// Staging alone never enables it. Existing Topic and protected guards remain.
+values.set(k,JSON.stringify({questions:{OLD:{attempted:5,correct:3}},tags:{OLD:{attempted:5,correct:3}},observed_signals:[]}));
+const sgkA=item("THPT-G10-B01-C01","SINGLE_CHOICE",["A"]),sgkB=item("THPT-G10-CHI-RD1-02","MULTIPLE_CHOICE",["A","C"]);
+const prefix="SGK:G10:CHI:",core=prefix+"B01:CORE",endCollection=prefix+"SELF_CHECK";
+const place=(q,collection,order,mode)=>({item_id:q.item_id,collection,order,role:mode==="selfcheck"?"SGK_PUBLIC_SELF_CHECK":"SGK_CORE",candidate_use:mode==="selfcheck"?{mode:"INTERACTIVE_SELF_CHECK",reveal:"AFTER_WHOLE_SUBMISSION",hints_before_submission:false}:{mode:"INTERACTIVE_PRACTICE"}});
+let bank={schema:"slm-thpt-shared-exercise-projection-v1",status:"SGK_CANDIDATE_NOT_PUBLIC",grade:10,chapter:"CHI",source_route:"docs/thpt-preview/sgk/chuong-i/luyen-tap.md",items:{[sgkA.item_id]:sgkA},placements:{[core]:[place(sgkA,core,1,"practice")],[prefix+"B01:PRACTICE"]:[],[prefix+"B02:CORE"]:[],[prefix+"B02:PRACTICE"]:[]}};
+ctx.document={getElementById:id=>id==="slm-sgk-public-bank"?{textContent:JSON.stringify(bank)}:null};
+location.pathname="/self-learning-math/thpt-preview/sgk/chuong-i/luyen-tap/";
+const sp={mode:"practice",collection:core,submissionId:"thpt-sgk-practice-00001",responses:{[sgkA.item_id]:["B"]}};
+let beforeSgk=values.get(k);
+assert.throws(()=>g.submitSgkChoices(sp));assert.equal(values.get(k),beforeSgk);
+bank.status="SGK_PUBLIC_BANK";
+assert.throws(()=>g.submitSgkChoices({...sp,collection:prefix+"B01:PRACTICE"}));
+assert.throws(()=>g.submitSgkChoices({...sp,responses:{[sgkB.item_id]:["A","C"]}}));
+assert.equal(values.get(k),beforeSgk);
+assert.equal(g.submitSgkChoices(sp).correct,0);
+assert.equal(g.submitSgkChoices(sp).duplicate,true);
+assert.equal(g.submitSgkChoices({...sp,submissionId:"thpt-sgk-practice-00002",responses:{[sgkA.item_id]:["A"]},assistance:{[sgkA.item_id]:{hintsUsed:1,fullSolutionViewed:true}}}).correct,1);
+assert.equal(w.load().questions[sgkA.item_id].attempted,2);
+assert.equal(w.load().questions[sgkA.item_id].correct_after_full_solution,1);
+const se={mode:"selfcheck",collection:endCollection,submissionId:"thpt-sgk-selfcheck-00001",responses:{[sgkA.item_id]:["A"],[sgkB.item_id]:["C","A"]}};
+bank={...bank,source_route:"docs/thpt-preview/sgk/chuong-i/tu-kiem-tra-chuong.md",items:{[sgkA.item_id]:sgkA,[sgkB.item_id]:sgkB},placements:{[endCollection]:[place(sgkA,endCollection,1,"selfcheck"),place(sgkB,endCollection,2,"selfcheck")]}};
+beforeSgk=values.get(k);
+for(const path of ["/thpt-preview/sgk/lop-12/chuong-i/tu-kiem-tra-chuong/","/thpt-preview/sgk/chuong-ii/tu-kiem-tra-chuong/","/thpt-preview/sgk/chuong-i/final-submit/","/thpt-preview/sgk/chuong-i/readiness/","/thpt-preview/chuyen-de/cd01/tu-kiem-tra/"]){
+ location.pathname=path;assert.throws(()=>g.submitSgkChoices(se));assert.equal(values.get(k),beforeSgk);
+}
+location.pathname="/self-learning-math/thpt-preview/sgk/chuong-i/tu-kiem-tra-chuong/";
+assert.throws(()=>g.publicOnly());assert.throws(()=>g.submitTopicChoices(end));
+assert.throws(()=>g.submitSgkChoices({...se,responses:{[sgkA.item_id]:["A"]}}));
+assert.throws(()=>g.submitSgkChoices({...se,assistance:{[sgkA.item_id]:{hintsUsed:1}}}));
+assert.equal(values.get(k),beforeSgk);
+assert.equal(g.submitSgkChoices(se).correct,2);
+assert.equal(g.submitSgkChoices(se).duplicate,true);
+assert.equal(w.load().questions[sgkA.item_id].attempted,3);
+assert.equal(w.load().questions[sgkB.item_id].attempted,1);
+assert.equal(w.load().questions.OLD.correct,3);
+console.log("PASS exact-option scoring, whole submit, retry/assisted evidence, dedup, preserved counters and protected routes; staged SGK route-bound scorer");

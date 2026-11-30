@@ -83,8 +83,7 @@
   if(!Array.isArray(selected)||!selected.length||new Set(selected).size!==selected.length||selected.some(id=>!ids.includes(id))||(item.interaction.type==="SINGLE_CHOICE"&&selected.length!==1))fail("incomplete/invalid choice response");
   return selected.length===key.length&&selected.every(id=>key.includes(id));
  };
- const submitTopicChoices=({mode,submissionId,items,responses,assistance={}})=>{
-  topicRoute(mode);
+ const persistChoices=({mode,submissionId,items,responses,assistance={}})=>{
   if(!Array.isArray(items)||!items.length||(mode==="practice"&&items.length!==1)||new Set(items.map(q=>q.item_id)).size!==items.length)fail("invalid item set");
   if(!responses||Object.keys(responses).length!==items.length)fail("complete every interactive question before submitting");
   const entries=items.map(item=>{
@@ -97,5 +96,51 @@
   const persistence=writer({submissionId,entries});
   return {correct:entries.filter(e=>e.correct).length,total:entries.length,results:entries.map(e=>({item_id:e.question.id,correct:e.correct})),saved:persistence.saved,duplicate:!!persistence.duplicate,save_error:persistence.save_error||null};
  };
- window.THPT_GOLDEN_RUNTIME=Object.freeze({version:"1.1.0",bindDialog,renderNav,bindPager,publicOnly,scoreChoice,submitTopicChoices});
+ const submitTopicChoices=input=>{topicRoute(input.mode);return persistChoices(input)};
+ // SGK R01 staged pilot: only exact already-public Chapter I routes,
+ // with a generated route-specific projection. Never use caller-supplied
+ // items/keys or relax publicOnly/Topic/protected assessment route guards.
+ const sgkPilotRoutes=Object.freeze({
+  "bai-1":{mode:"practice",collections:["B01:KNOWLEDGE_FIRST_TRY"]},
+  "bai-2":{mode:"practice",collections:["B02:KNOWLEDGE_FIRST_TRY"]},
+  "luyen-tap":{mode:"practice",collections:["B01:CORE","B01:PRACTICE","B02:CORE","B02:PRACTICE"]},
+  "tu-kiem-tra-chuong":{mode:"selfcheck",collections:["SELF_CHECK"]}
+ });
+ const submitSgkChoices=({mode,collection,submissionId,responses,assistance={}})=>{
+  const route=location.pathname.match(/\/thpt-preview\/sgk\/chuong-i\/(bai-1|bai-2|luyen-tap|tu-kiem-tra-chuong)\/?(?:index\.html)?$/);
+  if(!route)fail("not an enabled public SGK learning route");
+  const contract=sgkPilotRoutes[route[1]],prefix="SGK:G10:CHI:";
+  const allowed=contract.collections.map(k=>prefix+k);
+  if(mode!==contract.mode||!allowed.includes(collection))fail("SGK route/collection mismatch");
+  const node=document.getElementById("slm-sgk-public-bank");
+  if(!node)fail("SGK canonical projection unavailable");
+  const bank=JSON.parse(node.textContent);
+  if(bank.schema!=="slm-thpt-shared-exercise-projection-v1"||bank.status!=="SGK_PUBLIC_BANK"||
+     bank.grade!==10||bank.chapter!=="CHI"||bank.source_route!=="docs/thpt-preview/sgk/chuong-i/"+route[1]+".md"||
+     !bank.placements||!bank.items||Object.keys(bank.placements).length!==allowed.length||
+     !allowed.every(k=>Object.prototype.hasOwnProperty.call(bank.placements,k)))fail("SGK public projection mismatch");
+  const rows=bank.placements[collection];
+  if(!Array.isArray(rows)||!rows.length||rows.some((p,i)=>p.collection!==collection||p.order!==i+1)||
+     new Set(rows.map(p=>p.item_id)).size!==rows.length)fail("invalid SGK placements");
+  if(!responses||typeof responses!=="object"||Array.isArray(responses))fail("invalid SGK responses");
+  let selectedRows;
+  if(mode==="selfcheck"){
+   if(rows.some(p=>p.role!=="SGK_PUBLIC_SELF_CHECK"||p.candidate_use?.mode!=="INTERACTIVE_SELF_CHECK"||
+     p.candidate_use?.reveal!=="AFTER_WHOLE_SUBMISSION"||p.candidate_use?.hints_before_submission!==false)||
+     Object.keys(assistance).length)fail("SGK selfcheck boundary");
+   selectedRows=rows;
+  }else{
+   const ids=Object.keys(responses);
+   if(ids.length!==1)fail("SGK formative submission requires one response");
+   selectedRows=rows.filter(p=>p.item_id===ids[0]);
+   if(selectedRows.length!==1||selectedRows[0].candidate_use?.mode!=="INTERACTIVE_PRACTICE")fail("SGK formative placement mismatch");
+  }
+  const items=selectedRows.map(p=>{
+   const item=bank.items[p.item_id];
+   if(!item||item.item_id!==p.item_id||typeof item.content_version!=="string"||!item.content_version||!item.skill_ids?.length)fail("SGK canonical item missing");
+   return item;
+  });
+  return persistChoices({mode,submissionId,items,responses,assistance});
+ };
+ window.THPT_GOLDEN_RUNTIME=Object.freeze({version:"1.2.0",bindDialog,renderNav,bindPager,publicOnly,scoreChoice,submitTopicChoices,submitSgkChoices});
 })();
