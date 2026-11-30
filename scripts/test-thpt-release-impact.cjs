@@ -1096,7 +1096,7 @@ function isBankWrittenUi(files){return files.length===BANK_WRITTEN_UI_FILES.size
 const TOPIC_BANK_BATCH_FILES=new Set([".github/workflows/deploy.yml",".github/workflows/thpt-r4-preview-quality.yml",".github/workflows/thpt-shared-bank-topic-intake.yml",".github/workflows/thpt-topic-w1-golden-release-qa.yml",".github/workflows/thpt-topic-w2-golden-release-qa.yml",".github/workflows/thpt-topic-w3-golden-release-qa.yml",".github/workflows/thpt-topic-w4-golden-release-qa.yml",".github/workflows/thpt-topic-w5-golden-release-qa.yml","docs/assets/javascripts/thpt-topic-w1-golden-v1.js","docs/assets/javascripts/thpt-topic-w2-golden-v1.js","docs/assets/javascripts/thpt-topic-w3-golden-v1.js","docs/assets/javascripts/thpt-topic-w4-golden-v1.js","docs/assets/javascripts/thpt-topic-w5-golden-v1.js","docs/assets/javascripts/thpt-topic01-release-tabs-v1.js","hooks/topic_markdown_fixes.py","prototypes/thpt/shared-items/exercise-bank/placements/cd21.json","prototypes/thpt/shared-items/exercise-bank/placements/cd22.json","scripts/assemble-thpt-site.cjs","scripts/build-thpt-shared-exercise-projection.py","scripts/test-thpt-release-impact.cjs","scripts/test-thpt-shared-bank-intake-browser.cjs"]);
 function isTopicBankBatch(files){return files.length===TOPIC_BANK_BATCH_FILES.size&&new Set(files).size===files.length&&files.every(p=>TOPIC_BANK_BATCH_FILES.has(p));}
 // Exact preview-only SGK pilot: never authorizes a main deploy or private data changes.
-const SGK_BANK_PILOT_FILES=new Set(["scripts/build-thpt-shared-exercise-projection.py","docs/assets/javascripts/thpt-golden-runtime-v1.js","scripts/test-thpt-shared-bank-scoring.cjs","docs/assets/javascripts/thpt-topic01-release-tabs-v1.js","hooks/topic_markdown_fixes.py","docs/assets/javascripts/thpt-r4-preview.js","docs/assets/javascripts/thpt-g10-reviewed-selfcheck-v1.js","scripts/test-thpt-shared-bank-intake-browser.cjs","scripts/test-thpt-golden-shared-runtime.cjs",".github/workflows/thpt-r4-preview-quality.yml","scripts/test-thpt-release-impact.cjs"]);
+const SGK_BANK_PILOT_FILES=new Set(["scripts/build-thpt-shared-exercise-projection.py","docs/assets/javascripts/thpt-golden-runtime-v1.js","scripts/test-thpt-shared-bank-scoring.cjs","docs/assets/javascripts/thpt-topic01-release-tabs-v1.js","hooks/topic_markdown_fixes.py","docs/assets/javascripts/thpt-r4-preview.js","docs/assets/javascripts/thpt-g10-reviewed-selfcheck-v1.js","scripts/test-thpt-shared-bank-intake-browser.cjs","scripts/test-thpt-golden-shared-runtime.cjs",".github/workflows/thpt-r4-preview-quality.yml","scripts/test-thpt-release-impact.cjs",".github/workflows/g-learning-brand-qa.yml",".github/workflows/skill-assessment-pilot-qa.yml"]);
 function classify(paths,{manual=false,base="",prIntake=false,sgkPilot=false}={}){
  const files=paths.map(s=>s.trim()).filter(Boolean);
  if(manual)return {impact:"FULL",full_suite:"true",changed_lessons:"",reason:"MANUAL_FULL_REQUEST"};
@@ -1467,8 +1467,9 @@ function selfTest(){
  assert.equal(classify([...backTop,"mkdocs.yml"]).impact,"FULL");
  assert.equal(classify(backTop,{manual:true}).impact,"FULL");
  const menu6=[...MENU_6_PLUS_1_FILES];
- const currentMenu=fs.readFileSync("docs/assets/javascripts/thpt-r4-preview.js","utf8").includes('title.textContent="Toán THPT 6+1"');
- if(currentMenu)assert.equal(classify(menu6).reason,"OWNER_THPT_MENU_6_PLUS_1");
+ // A surviving UI marker never authorizes a later renderer blob.
+ if(isExactMenu6Plus1(menu6))assert.equal(classify(menu6).reason,"OWNER_THPT_MENU_6_PLUS_1");
+ else assert.equal(classify(menu6).impact,"FULL","Historical menu fixture must fail closed on a different renderer blob");
  assert.equal(classify([...menu6,"mkdocs.yml"]).impact,"FULL");
  assert.equal(classify(menu6,{manual:true}).impact,"FULL");
  const topicDisclosures=[...TOPIC_DISCLOSURE_FILES];

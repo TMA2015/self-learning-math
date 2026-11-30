@@ -33,6 +33,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          # MkDocs public-bank projection resolves exact reviewed historical Git blobs.
+          # A shallow checkout cannot build the canonical Written references.
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
