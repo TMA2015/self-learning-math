@@ -318,6 +318,20 @@ def on_post_page(output, page, config, **kwargs):
         payload = payload.replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
         if output.count("</body>") != 1 or 'id="slm-sgk-public-bank"' in output:
             raise RuntimeError("SGK generated bank boundary mismatch: " + src)
+        # Pin only the changed SGK runtime assets on the five active routes.
+        # The existing assembly pins Topic assets independently; no new bank copy.
+        from pathlib import Path
+        import hashlib
+        root = Path(__file__).resolve().parents[1] / "docs"
+        for asset in ("assets/javascripts/thpt-golden-runtime-v1.js",
+                      "assets/javascripts/thpt-topic01-release-tabs-v1.js",
+                      "assets/javascripts/thpt-r4-preview.js",
+                      "assets/javascripts/thpt-g10-reviewed-selfcheck-v1.js"):
+            version = hashlib.sha256((root / asset).read_bytes()).hexdigest()[:16]
+            pattern = r'(src="[^"]*' + re.escape(asset) + r')(?:\?v=[a-f0-9]{16})?"'
+            output, count = re.subn(pattern, lambda m: m[1] + "?v=" + version + '"', output)
+            if count != 1:
+                raise RuntimeError("SGK runtime cache binding mismatch: " + src + " " + asset)
         return output.replace("</body>", '\n<script type="application/json" id="slm-sgk-public-bank">' + payload + '</script>\n</body>', 1)
     match = re.fullmatch(r"thpt-preview/chuyen-de/(cd(?:0[1-9]|1[0-9]|2[0-2]))/(?:kien-thuc|luyen-tap|tu-kiem-tra)\.md", src)
     if not match and src != "thpt-preview/tien-do.md":

@@ -730,12 +730,18 @@ function initSgkBank(){
   root.dataset.g10scBound="true";bankSelfcheck(root,rows.map(record),progress,nav,body,controls,prev,next,collections[0]);
  }else if(part==="tu-luan-chuong-i"){
   const jobs=rows.map(p=>{
-   const card=article.querySelector('[data-thpt-written-canonical="'+p.item_id+'"]'),h=card?.querySelector("h2"),detail=card?.querySelector("details");
-   if(!h||!detail||detail.parentElement!==card)throw Error("SGK_BANK_WRITTEN_HOLD "+p.item_id);
-   return {p,card,h,detail};
+   const card=article.querySelector('[data-thpt-written-canonical="'+p.item_id+'"]'),h=card?.querySelector("h2");
+   // Production assembly wraps the reviewed disclosures in the existing
+   // Written library UI container. Accept only that exact alternate boundary.
+   const detail=card?.querySelector(":scope > details, :scope > .slm-written-actions > details");
+   const end=detail?.parentElement===card?detail:detail?.parentElement;
+   if(!h||h.parentElement!==card||!detail||!end||end.parentElement!==card||
+      (end!==detail&&!end.classList.contains("slm-written-actions"))||
+      !(h.compareDocumentPosition(end)&Node.DOCUMENT_POSITION_FOLLOWING))throw Error("SGK_BANK_WRITTEN_HOLD "+p.item_id);
+   return {p,card,h,end};
   });
-  for(const {p,card,h,detail} of jobs){
-   for(let n=h.nextSibling;n;){const next=n.nextSibling;if(n.nodeType===1)clearMath(n);n.remove();if(n===detail)break;n=next}
+  for(const {p,card,h,end} of jobs){
+   for(let n=h.nextSibling;n;){const next=n.nextSibling;if(n.nodeType===1)clearMath(n);n.remove();if(n===end)break;n=next}
    const content=el("div","thpt-r4-reviewed-formative-card");card.append(content);cardContent(content,p,()=>{});typeset(content);
   }
  }else{

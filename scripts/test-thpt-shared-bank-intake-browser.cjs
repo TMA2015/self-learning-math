@@ -282,7 +282,7 @@ async function sgkPilot(){
    const legacy=page.locator('[data-g10-chapter-selfcheck="CHI"]');
    await legacy.locator(".g10sc-choice").first().waitFor({state:"visible"});
    const legacyStyle=await endStyle(legacy);
-   await legacy.locator("[data-g10scFinal]").click();
+   await legacy.locator("[data-g10sc-final]").click();
    await legacy.locator(".g10sc-review").waitFor({state:"visible"});
    const legacyReviewStyle=await endStyle(legacy,true);
    const end=await ready("tu-kiem-tra-chuong"),endRows=Object.values(end.placements).flat(),sc=page.locator('[data-g10-chapter-selfcheck="CHI"]');

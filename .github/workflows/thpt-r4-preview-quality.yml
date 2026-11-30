@@ -551,7 +551,44 @@ jobs:
             # Same source tree, legacy SGK renderer with the pilot flag absent.
             env -u SLM_SGK_G10_CHI_PREVIEW mkdocs build --strict --config-file mkdocs.thpt-preview.yml --site-dir site-sgk-baseline
             SLM_SGK_G10_CHI_PREVIEW=1 mkdocs build --strict --config-file mkdocs.thpt-preview.yml --site-dir site-thpt-preview
-            ln -s "$(realpath site-sgk-baseline)" site-thpt-preview/__sgk-baseline
+            # Rehearse the existing production assembly, without publication.
+            # Browser QA below serves the final combined site, not intermediate HTML.
+            env -u SLM_SGK_G10_CHI_PREVIEW mkdocs build --strict
+            node scripts/test-thpt-topic01-release-intake.cjs --built
+            node scripts/assemble-thpt-site.cjs
+            node scripts/guard-w9-candidate-publication-r1.js --release-check
+            python3 - <<'PY'
+          import hashlib, json, os, re
+          from pathlib import Path
+          root = Path("site")
+          candidates = Path(os.environ["RUNNER_TEMP"]) / "thpt-bank-browser"
+          expected = {}
+          for candidate in sorted(candidates.glob("sgk-g10-chi-*-candidate.json")):
+              q = json.loads(candidate.read_text(encoding="utf-8"))
+              route = q["source_route"].removeprefix("docs/").removesuffix(".md")
+              expected[root / route / "index.html"] = dict(q, status="SGK_PUBLIC_BANK")
+          assert len(expected) == 5
+          assets = ["assets/javascripts/" + a for a in (
+              "thpt-golden-runtime-v1.js", "thpt-topic01-release-tabs-v1.js",
+              "thpt-r4-preview.js", "thpt-g10-reviewed-selfcheck-v1.js")]
+          found = set()
+          for path in root.rglob("*.html"):
+              html = path.read_text(encoding="utf-8")
+              records = re.findall(r'<script type="application/json" id="slm-sgk-public-bank">(.*?)</script>', html, re.S)
+              if not records:
+                  continue
+              assert path in expected and len(records) == 1, path
+              assert json.loads(records[0]) == expected[path], path
+              found.add(path)
+              for asset in assets:
+                  version = hashlib.sha256((root / asset).read_bytes()).hexdigest()[:16]
+                  assert html.count(asset + "?v=" + version + '"') == 1, (path, asset)
+          assert found == set(expected), (found, set(expected))
+          assert sum(len(q["items"]) for q in expected.values()) == 43
+          print("PASS final combined SGK projection: exact five routes, 43 items, hashed runtime assets, no additional public bank routes")
+          PY
+            # QA-only reference; never part of the verified publication artifact.
+            ln -s "$(realpath site-sgk-baseline)" site/__sgk-baseline
           else
             python3 scripts/build-thpt-shared-exercise-projection.py --output "$RUNNER_TEMP/thpt-bank-browser" --topic-release $(printf 'CD%02d ' {2..22})
             mkdocs build --strict --config-file mkdocs.thpt-preview.yml --site-dir site-thpt-preview
@@ -567,7 +604,9 @@ jobs:
           BANK_BROWSER_ENGINE: ${{ matrix.engine }}
           BANK_PROJECTION: ${{ runner.temp }}/thpt-bank-browser/topic-candidate.json
         run: |
-          python -m http.server 8765 --bind 127.0.0.1 --directory site-thpt-preview >/tmp/bank-browser-http.log 2>&1 &
+          SITE_DIR=site-thpt-preview
+          if [[ "$SGK_G10_CHI_PILOT" == "1" ]]; then SITE_DIR=site; fi
+          python -m http.server 8765 --bind 127.0.0.1 --directory "$SITE_DIR" >/tmp/bank-browser-http.log 2>&1 &
           python - <<'PY'
           import time, urllib.request
           for _ in range(50):
