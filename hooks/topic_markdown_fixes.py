@@ -307,7 +307,8 @@ def on_post_page(output, page, config, **kwargs):
     # Isolated SGK pilot build only until exact consumer/QA and publish scope
     # are approved. Production and other SGK chapters remain unchanged.
     import os
-    for grade, chapter in [(g,c) for g in (10,11) for c in ("CHI","CHII","CHIII","CHIV","CHV","CHVI","CHVII","CHVIII","CHIX")]:
+    for grade, chapter in ([(g,c) for g in (10,11) for c in ("CHI","CHII","CHIII","CHIV","CHV","CHVI","CHVII","CHVIII","CHIX")] +
+                           [(12,c) for c in ("CHII","CHIII","CHIV","CHVI")]):
         pilot = grade == 10 and chapter in ("CHI", "CHII")
         flag = f"SLM_SGK_G10_{chapter}_PREVIEW" if pilot else f"SLM_SGK_G{grade}_END_BATCH_PREVIEW"
         cache_key = (grade,chapter)
@@ -322,13 +323,20 @@ def on_post_page(output, page, config, **kwargs):
                 _SGK_G10_CANDIDATES[cache_key], _ = module.build_sgk_g10_candidate(chapter)
             payload_record = _SGK_G10_CANDIDATES[cache_key][path]
         else:
-            route = module.sgk_g10_end_route if grade == 10 else module.sgk_g11_end_route
-            builder = module.build_sgk_g10_end_candidate if grade == 10 else module.build_sgk_g11_end_candidate
+            route = {10:module.sgk_g10_end_route,11:module.sgk_g11_end_route,12:module.sgk_g12_end_route}[grade]
+            builder = {10:module.build_sgk_g10_end_candidate,11:module.build_sgk_g11_end_candidate,12:module.build_sgk_g12_end_candidate}[grade]
             if path != route(chapter):
                 continue
             if cache_key not in _SGK_G10_CANDIDATES:
                 _SGK_G10_CANDIDATES[cache_key] = {path: builder(chapter)}
             payload_record = _SGK_G10_CANDIDATES[cache_key][path]
+        if grade == 12:
+            # Keep legacy assets intact on all other routes.
+            asset = module.sgk_g12_end_legacy_script(chapter)
+            pattern = r'<script\b[^>]*\bsrc="[^"]*' + re.escape(asset) + r'(?:\?[^"]*)?"[^>]*>\s*</script>'
+            output, removed = re.subn(pattern, "", output)
+            if removed != 1:
+                raise RuntimeError("SGK G12 legacy renderer boundary mismatch: " + src)
         record = dict(payload_record, status="SGK_PUBLIC_BANK")
         payload = json.dumps(record, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
         payload = payload.replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")

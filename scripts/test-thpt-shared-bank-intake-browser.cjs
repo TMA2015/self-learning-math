@@ -327,16 +327,23 @@ async function sgkPilot(chapter){
    }
    if(chapter==="CHII"){
     let batchCount=0;
-    for(const [grade,ch,roman,n] of [[10,"CHIII","iii",14],[10,"CHIV","iv",21],[10,"CHV","v",18],[10,"CHVI","vi",20],[10,"CHVII","vii",22],[10,"CHVIII","viii",14],[10,"CHIX","ix",6],[11,"CHI","i",20],[11,"CHII","ii",15],[11,"CHIII","iii",12],[11,"CHIV","iv",17],[11,"CHV","v",13],[11,"CHVI","vi",20],[11,"CHVII","vii",18],[11,"CHVIII","viii",20],[11,"CHIX","ix",31]]){
-     const url="/thpt-preview/sgk/"+(grade===11?"lop-11/":"")+"chuong-"+roman+"/tu-kiem-tra-chuong/";
+    for(const [grade,ch,roman,n] of [[10,"CHIII","iii",14],[10,"CHIV","iv",21],[10,"CHV","v",18],[10,"CHVI","vi",20],[10,"CHVII","vii",22],[10,"CHVIII","viii",14],[10,"CHIX","ix",6],[11,"CHI","i",20],[11,"CHII","ii",15],[11,"CHIII","iii",12],[11,"CHIV","iv",17],[11,"CHV","v",13],[11,"CHVI","vi",20],[11,"CHVII","vii",18],[11,"CHVIII","viii",20],[11,"CHIX","ix",31],[12,"CHII","ii",16],[12,"CHIII","iii",12],[12,"CHIV","iv",22],[12,"CHVI","vi",14]]){
+     const url="/thpt-preview/sgk/"+(grade>10?"lop-"+grade+"/":"")+"chuong-"+roman+"/tu-kiem-tra-chuong/";
      const candidate=JSON.parse(fs.readFileSync(require("node:path").join(dir,"sgk-g"+grade+"-"+ch.toLowerCase()+"-tu-kiem-tra-chuong-candidate.json"),"utf8"));
      const collection="SGK:G"+grade+":"+ch+":SELF_CHECK",rows=candidate.placements[collection];
      assert.equal(rows.length,n);
-     const rootSelector='[data-g'+grade+'-chapter-selfcheck="'+ch+'"]';
+     const skin=grade===12?"g12-"+(ch==="CHVI"?"chv":ch.toLowerCase()):null;
+     const rootSelector=skin?'[data-g12-'+ch.toLowerCase()+'-selfcheck="END"]':'[data-g'+grade+'-chapter-selfcheck="'+ch+'"]';
+     const jumpSelector=skin?"."+skin+"-quiz-jump":".g10sc-jump-button",finalSelector=skin?"."+skin+"-final":".g10sc-final";
      // Legacy shell can start with manual or true/false tasks. Compare only
      // common controls; the input contract deliberately changes to choices.
-     const shellStyle=async root=>root.evaluate(n=>{
+     const shellStyle=async root=>root.evaluate((n,skin)=>{
       const get=(selector,props)=>{const e=n.matches(selector)?n:n.querySelector(selector),s=getComputedStyle(e);return props.map(p=>s[p])};
+      if(skin)return {body:get("."+skin+"-selfcheck-item",["padding","borderRadius","borderTopWidth"]),
+       nav:get("."+skin+"-quiz-nav",["gap","paddingTop","borderBottomWidth"]),
+       jump:get("."+skin+"-quiz-jump",["minWidth","minHeight","fontSize","borderRadius"]),
+       controls:get("."+skin+"-quiz-controls",["display","gap","flexWrap"]),
+       final:get("."+skin+"-final",["fontSize","padding","borderRadius","minHeight","backgroundColor"])};
       return {shell:get("[data-g10-chapter-selfcheck],[data-g11-chapter-selfcheck]",["maxWidth","padding","borderRadius","fontSize"]),
        heading:get(".g10sc-heading",["fontSize","marginBottom"]),
        notice:get(".g10sc-notice",["fontSize","lineHeight","marginBottom"]),
@@ -344,10 +351,10 @@ async function sgkPilot(chapter){
        jump:get(".g10sc-jump-button",["minWidth","minHeight","fontSize","borderRadius"]),
        controls:get(".g10sc-controls",["display","gap","flexWrap"]),
        final:get(".g10sc-final",["fontSize","padding","borderRadius","minHeight","backgroundColor"])};
-     });
+     },skin);
      await go("/__sgk-baseline"+url);
      const oldRoot=page.locator(rootSelector);
-     await oldRoot.locator(".g10sc-final").waitFor({state:"visible"});
+     await oldRoot.locator(finalSelector).waitFor({state:"visible"});
      const oldStyle=await shellStyle(oldRoot);
      await go(url);
      await page.locator('[data-sgk-bank-ready="1"]').waitFor({state:"attached"});
@@ -360,7 +367,7 @@ async function sgkPilot(chapter){
      const picks={};let expectedCorrect=0;
      for(let i=0;i<n;i++){
       const q=candidate.items[rows[i].item_id];
-      await root.locator(".g10sc-jump-button").nth(i).click();
+      await root.locator(jumpSelector).nth(i).click();
       const card=root.locator('[data-thpt-canonical-item="'+q.item_id+'"]');
       // Verify all answer controls; full visual QA for all at 820 and
       // representative first/last at the two other breakpoints.
@@ -378,7 +385,7 @@ async function sgkPilot(chapter){
      }
      assert(expectedCorrect<n,ch+" mixed answers");
      await root.getByRole("button",{name:"Nộp bài",exact:true}).click();
-     await root.locator(".g10sc-review").waitFor({state:"visible"});
+     await root.locator("[data-cd01-bank-review]").waitFor({state:"visible"});
      assert((await root.innerText()).includes(expectedCorrect+"/"+n+" câu đúng"),ch);
      const after=await raw(),prior=JSON.parse(before),now=JSON.parse(after);
      const receipts=Object.keys(now.thpt_submission_receipts).filter(k=>!prior.thpt_submission_receipts?.[k]);
@@ -391,19 +398,34 @@ async function sgkPilot(chapter){
       assert.deepEqual(byId[q.item_id],{id:q.item_id,version:q.content_version,correct,assisted:false,selected},q.item_id);
       assert.equal(now.questions[q.item_id].attempted,(prior.questions[q.item_id]?.attempted||0)+1);
       assert.equal(now.questions[q.item_id].correct,(prior.questions[q.item_id]?.correct||0)+Number(correct));
-      await root.locator(".g10sc-jump-button").nth(i).click();
+      await root.locator(jumpSelector).nth(i).click();
       const review=root.locator("[data-cd01-bank-review]");await review.waitFor({state:"visible"});
       assert((await review.innerText()).includes(correct?"Đúng!":"Chưa đúng."),q.item_id);
       if(q.rubric)assert((await review.innerText()).includes("Rubric tự đối chiếu:"),q.item_id);
+      if(skin){
+       const target=rows[i].candidate_use.legacy_d6_return_item,link=review.locator("[data-sgk-legacy-d6-target]");
+       assert.equal(await link.getAttribute("data-sgk-legacy-d6-target"),target);
+       assert.equal(await link.getAttribute("href"),"../luyen-tap/#"+target.toLowerCase());
+      }
       if(width===820||i===0||i===n-1){await math(review,q.item_id+" review");await visual(root,q.item_id+" review")}
       assert.equal(await raw(),after,ch+" review no write");
      }
      await root.getByRole("button",{name:"Làm lại",exact:true}).click();
      assert.equal(await root.locator("input:checked,[data-cd01-bank-review]").count(),0);assert.equal(await raw(),after);
+     if(skin){
+      // Exercise one actual legacy D6 navigation per route; canonical target
+      // identities for every item above were checked against the old bank.
+      // Reopen a full submitted state to test the link before clearing it.
+      const target=rows[0].candidate_use.legacy_d6_return_item;
+      const urlTarget=url.replace("tu-kiem-tra-chuong/","luyen-tap/#"+target.toLowerCase());
+      await go(urlTarget);
+      await page.locator('[id="'+target.toLowerCase()+'"]').waitFor({state:"attached"});
+      assert.equal(await raw(),after,"D6 navigation must not write");
+     }
      batchCount+=n;
      console.log("PASS SGK G"+grade+" "+ch+" public END "+engine+" "+width+"px "+n+" canonical items, mixed scoring and receipt");
     }
-    assert.equal(batchCount,281);
+    assert.equal(batchCount,345);
    }
    if(width===820)assert.deepEqual(visited,{practice:16,first:config.first.reduce((a,b)=>a+b,0),written:2,end:14});
    assert.deepEqual(errors,[]);

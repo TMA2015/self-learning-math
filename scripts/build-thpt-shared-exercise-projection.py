@@ -903,6 +903,65 @@ def build_sgk_g11_end_candidate(chapter, items=None):
     return {"schema":"slm-thpt-shared-exercise-projection-v1","status":"SGK_CANDIDATE_NOT_PUBLIC",
             "grade":11,"chapter":chapter,"source_route":path,"items":records,"placements":{collection:rows}}
 
+# G12 reference-only END. CHI Written and CHV optional contracts are separate.
+_SGK_G12_END_PROFILES = {
+    "CHII": ("ii", 16, "thpt-g12-chii-b06-b08"),
+    "CHIII": ("iii", 12, "thpt-g12-chiii-b09-b10"),
+    "CHIV": ("iv", 22, "thpt-g12-chiv-b11-b13"),
+    "CHVI": ("vi", 14, "thpt-g12-chvi-b18-b19"),
+}
+def sgk_g12_end_route(chapter):
+    return f"docs/thpt-preview/sgk/lop-12/chuong-{_SGK_G12_END_PROFILES[chapter][0]}/tu-kiem-tra-chuong.md"
+
+def sgk_g12_end_legacy_script(chapter):
+    return f"assets/javascripts/{_SGK_G12_END_PROFILES[chapter][2]}-r00.js"
+
+def build_sgk_g12_end_candidate(chapter, items=None):
+    items = record_map() if items is None else items
+    _, count, base = _SGK_G12_END_PROFILES[chapter]
+    path = sgk_g12_end_route(chapter)
+    legacy_path = f"docs/assets/data/{base}-public-r00.json"
+    legacy = load(ROOT / legacy_path)
+    assert legacy["mode"] == "CLIENT_SELF_CHECK_NO_MASTERY"
+    assert (ROOT / path).read_text(encoding="utf-8").count(f'data-g12-{chapter.lower()}-selfcheck="END"') == 1
+    collection = f"SGK:G12:{chapter}:SELF_CHECK"
+    all_places = load(BANK / "placements/sgk-g12.json")
+    ps = sorted((p for p in all_places if p["collection"] == collection), key=lambda p:p["order"])
+    assert len(ps) == count and [p["order"] for p in ps] == list(range(1,count+1))
+    ids = [p["item_id"] for p in ps]
+    refs = legacy["end_references"]
+    assert len(set(ids)) == count and ids == [r["item_id"] for r in refs]
+    old_by_id = {q["item_id"]:q for q in legacy["items"]}
+    assert len(old_by_id) == len(legacy["items"])
+    records, rows = {}, []
+    for p,ref in zip(ps,refs):
+        ident = p["item_id"]
+        q,old = items[ident],old_by_id[ident]
+        use = p.get("candidate_use") or {}
+        assert q["exercise_type"] == "INTERACTIVE" and not p.get("optional"), ident
+        assert q["source"]["public_projection"]["path"] == legacy_path, ident
+        assert old["role"] in ("PRACTICE","SGK_APPLICATION") and old["outcome_id"] == ref["outcome_id"], ident
+        assert any(t["item_id"] == ident and t["collection"].startswith(f"SGK:G12:{chapter}:") and
+                   t["collection"].endswith((":CORE",":PRACTICE",":APPLICATION")) for t in all_places), ident
+        assert use.get("mode") == "INTERACTIVE_SELF_CHECK" and use.get("reveal") == "AFTER_WHOLE_SUBMISSION" and use.get("hints_before_submission") is False, ident
+        help_rows = [h for h in legacy["help"] if h["outcome_id"] == old["outcome_id"]]
+        assert len(help_rows) == 1, ident
+        target = help_rows[0]["return_item"]
+        assert target in old_by_id and old_by_id[target]["role"] == "CORE", (ident,target)
+        assert any(t["item_id"] == target and t["collection"].startswith(f"SGK:G12:{chapter}:") and
+                   t["collection"].endswith((":CORE",":PRACTICE")) for t in all_places), (ident,target)
+        validate_choice(q)
+        record = {k:q[k] for k in _PUBLIC_ITEM_FIELDS if k in q}
+        if q.get("rubric"):
+            record["rubric"] = q["rubric"]
+        records[ident] = record
+        row = {k:p[k] for k in ("collection","order","item_id","skill_id") if k in p}
+        row.update(role="SGK_PUBLIC_SELF_CHECK",candidate_use={"mode":"INTERACTIVE_SELF_CHECK",
+                   "reveal":"AFTER_WHOLE_SUBMISSION","hints_before_submission":False,"legacy_d6_return_item":target})
+        rows.append(row)
+    return {"schema":"slm-thpt-shared-exercise-projection-v1","status":"SGK_CANDIDATE_NOT_PUBLIC",
+            "grade":12,"chapter":chapter,"source_route":path,"items":records,"placements":{collection:rows}}
+
 def build_sgk_g10_chi_candidate(items=None):
     return build_sgk_g10_candidate("CHI", items)
 
@@ -928,13 +987,14 @@ def main():
     parser.add_argument("--sgk-g10-chii", action="store_true", help="Stage exact SGK G10 Chapter II candidate outside docs; no publication")
     parser.add_argument("--sgk-g10-end-batch", action="store_true", help="Stage seven additional G10 public END routes, outside docs")
     parser.add_argument("--sgk-g11-end-batch", action="store_true", help="Stage nine G11 public END routes, outside docs")
+    parser.add_argument("--sgk-g12-end-batch", action="store_true")
     args = parser.parse_args()
     # This first R01 stage is deliberately non-public, not a second canonical bank.
     out = args.output.resolve()
     assert not out.is_relative_to(ROOT / "docs"), "R01 intake projection must remain outside public docs"
     test_written_source_resolver()
     test_projection_records()
-    if args.sgk_g10_chi or args.sgk_g10_chii or args.sgk_g10_end_batch or args.sgk_g11_end_batch:
+    if args.sgk_g10_chi or args.sgk_g10_chii or args.sgk_g10_end_batch or args.sgk_g11_end_batch or args.sgk_g12_end_batch:
         assert not args.topic_release, "Select one candidate mode"
         if args.sgk_g10_chi:
             write_sgk_g10_chi_candidate(out)
@@ -962,6 +1022,17 @@ def main():
                     json.dumps(payload, ensure_ascii=False, sort_keys=True, indent=2) + "\n", encoding="utf-8")
             assert total == 166
             print("SGK_G11_END_BATCH_CANDIDATE_NOT_PUBLIC", total)
+        if args.sgk_g12_end_batch:
+            out.mkdir(parents=True, exist_ok=True)
+            items = record_map()
+            total = 0
+            for chapter in _SGK_G12_END_PROFILES:
+                payload = build_sgk_g12_end_candidate(chapter,items)
+                total += len(payload["items"])
+                (out / ("sgk-g12-" + chapter.lower() + "-tu-kiem-tra-chuong-candidate.json")).write_text(
+                    json.dumps(payload, ensure_ascii=False, sort_keys=True, indent=2) + "\n", encoding="utf-8")
+            assert total == 64
+            print("SGK_G12_END_BATCH_CANDIDATE_NOT_PUBLIC",total)
         return
     if args.topic_release:
         assert len(args.topic_release) == len(set(args.topic_release)), "Duplicate selected Topic"

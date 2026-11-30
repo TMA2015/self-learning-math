@@ -1137,6 +1137,16 @@ const SGK_G11_END_REVIEWED_BLOBS={...SGK_END_BATCH_REVIEWED_BLOBS,
  ".github/workflows/thpt-r4-preview-quality.yml":"bd209069406358d1aac3cf4037857f8beb5522a4"
 };
 const SGK_G11_END_DELTA=new Set([...SGK_QA_LIVE_AUDIT_DELTA,...Object.keys(SGK_G11_END_REVIEWED_BLOBS)]);
+// The G12 reference-only END batch changes only opt-in page projections
+// and the shared public scorer/renderer. Legacy G12 scripts are unchanged.
+const SGK_G12_END_REVIEWED_BLOBS={...SGK_G11_END_REVIEWED_BLOBS,
+ "scripts/build-thpt-shared-exercise-projection.py":"9b165323406e24a6027868d1bad102ae17cb55ca",
+ "hooks/topic_markdown_fixes.py":"7534677de25ad116175f0630d3ab075aead0e06e",
+ "docs/assets/javascripts/thpt-golden-runtime-v1.js":"f17337e20512de745d3272e69ec79d055c58e61a",
+ "docs/assets/javascripts/thpt-topic01-release-tabs-v1.js":"c31ff345c8b3484507f1dbfe32da13b5da6dd0d7",
+ "scripts/test-thpt-shared-bank-intake-browser.cjs":"85b36cfdbb4225d9f0de1a159c68037bf86a26ea",
+ ".github/workflows/thpt-r4-preview-quality.yml":"85511f09ba425c9c1adb56dd81e0cd29be91a5c1"
+};
 function reuseSgkLegacyEvidence(out,{base,event,ancestor,delta,blobProof=false}){
  return event==="pull_request"&&out.sgk_pilot==="true"&&base===SGK_QA_VERIFIED_BASE&&ancestor===true&&
   (exactPaths(delta,SGK_QA_ROUTING_DELTA)||exactPaths(delta,SGK_QA_LIVE_AUDIT_DELTA)||(blobProof===true&&(exactPaths(delta,SGK_END_BATCH_DELTA)||exactPaths(delta,SGK_G11_END_DELTA))));
@@ -1148,7 +1158,7 @@ function proveSgkLegacyEvidence(out){
  try{
   git("merge-base","--is-ancestor",SGK_QA_VERIFIED_PRODUCT,"HEAD");
   const delta=git("diff","--no-renames","--name-only",SGK_QA_VERIFIED_PRODUCT,"HEAD").split("\n").filter(Boolean);
-  const blobProof=[[SGK_END_BATCH_DELTA,SGK_END_BATCH_REVIEWED_BLOBS],[SGK_G11_END_DELTA,SGK_G11_END_REVIEWED_BLOBS]].some(([paths,blobs])=>exactPaths(delta,paths)&&Object.entries(blobs).every(([p,sha])=>git("rev-parse","HEAD:"+p)===sha));
+  const blobProof=[[SGK_END_BATCH_DELTA,SGK_END_BATCH_REVIEWED_BLOBS],[SGK_G11_END_DELTA,SGK_G11_END_REVIEWED_BLOBS],[SGK_G11_END_DELTA,SGK_G12_END_REVIEWED_BLOBS]].some(([paths,blobs])=>exactPaths(delta,paths)&&Object.entries(blobs).every(([p,sha])=>git("rev-parse","HEAD:"+p)===sha));
   return reuseSgkLegacyEvidence(out,{base:process.env.BASE_SHA,event:process.env.GITHUB_EVENT_NAME,ancestor:true,delta,blobProof});
  }catch(error){console.warn("SGK_LEGACY_SCOPE_UNPROVEN",error.message);return false}
 }

@@ -259,8 +259,8 @@ const bankChoices=(root,item,selected,onChange,disabled=false,sgkEnd=false)=>{
  for(const o of item.options){const label=el("label",sgkEnd?"g10sc-choice":"thpt-r4-formative-choice"),input=el("input");input.type=item.interaction.type==="MULTIPLE_CHOICE"?"checkbox":"radio";input.name="cd01-"+item.item_id;input.value=o.id;input.checked=selected.includes(o.id);input.disabled=disabled;const text=el("div","cd01-choice-text");bankRich(text,o.id+". "+o.text);label.append(input,text);group.append(label);input.addEventListener("change",()=>onChange([...group.querySelectorAll("input:checked")].map(n=>n.value)))}
  root.append(group);return group;
 };
-const bankReview=(root,item,result,placement=null,includeLink=true,sgkEnd=false)=>{
- const review=el("section",sgkEnd?"g10sc-review":"thpt-r4-formative-reveal");review.dataset.cd01BankReview="1";
+const bankReview=(root,item,result,placement=null,includeLink=true,sgkEnd=false,skin=null)=>{
+ const review=el("section",skin?skin+"-answer":sgkEnd?"g10sc-review":"thpt-r4-formative-reveal");review.dataset.cd01BankReview="1";
  if(result!==undefined)review.append(el("p",sgkEnd?"g10sc-verdict":"thpt-r4-formative-feedback",result?"Đúng!":"Chưa đúng."));
  if(item.exercise_type==="INTERACTIVE")review.append(bankRich(el("div"),"**Đáp án:** "+item.interaction.correct_option_ids.join(", ")));
  if(item.exercise_type==="WRITTEN"){
@@ -281,6 +281,11 @@ const bankReview=(root,item,result,placement=null,includeLink=true,sgkEnd=false)
 };
 const bankReviewLink=(item,placement=null)=>{
  if(sgkActive()){
+  const target=placement?.candidate_use?.legacy_d6_return_item;
+  if(sgkRoute.grade===12&&target){
+   const a=el("a","thpt-r4-remediation-link","↶ Ôn lại Core và hướng dẫn D6");
+   a.href="../luyen-tap/#"+target.toLowerCase().replace(/[^a-z0-9-]/g,"-");a.dataset.sgkLegacyD6Target=target;return a;
+  }
   const allowed=sgkRoute.lessons.map(String),asLesson=m=>m?String(Number(m[1])):null,lessons=[...new Set((item.skill_ids||[]).map(s=>asLesson(new RegExp("^G"+sgkRoute.grade+"-B(\\d{2})-").exec(s))).filter(s=>allowed.includes(s)))];
   const candidate=asLesson(/:B(\d{2}):/.exec(placement?.collection||""))||asLesson(new RegExp("^THPT-G"+sgkRoute.grade+"-(?:"+sgkRoute.chapter+"-)?B(\\d{2})-").exec(item.item_id))||asLesson(new RegExp("^THPT-G10-"+sgkRoute.chapter+"-W(\\d{2})").exec(item.item_id))||(lessons.length===1?lessons[0]:null);
   const lesson=allowed.includes(candidate)?candidate:null;
@@ -367,22 +372,22 @@ function bankKnowledge(root){
   const render=()=>{clearMath(card);card.replaceChildren();bankPracticeCard(card,item,state,render,p);typeset(card)};render();
  }
 }
-function bankSelfcheck(root,items,progress,nav,body,controls,prev,next,sgkCollection=null){
+function bankSelfcheck(root,items,progress,nav,body,controls,prev,next,sgkCollection=null,skin=null,rows=null){
  let cursor=0,answers={},submission=bankSubmissionId(),result=null;
  // Keep the Topic-only review CSS out of the SGK END shell.
  if(sgkCollection)root.dataset.sgkBankActive="selfcheck";
  else root.dataset.cd01BankActive="selfcheck";
- const msg=el("p","g10sc-notice");msg.setAttribute("role","status");
- const submit=el("button","g10sc-button g10sc-final","Nộp bài");submit.type="button";
- const retry=el("button","g10sc-button","Làm lại");retry.type="button";retry.hidden=true;controls.append(submit,retry,msg);
- const report=sgkCollection?el("section","g10sc-report"):null;
+ const msg=el("p",skin?skin+"-feedback":"g10sc-notice");msg.setAttribute("role","status");
+ const submit=el("button",skin?skin+"-submit "+skin+"-final":"g10sc-button g10sc-final","Nộp bài");submit.type="button";
+ const retry=el("button",skin?skin+"-quiz-step":"g10sc-button","Làm lại");retry.type="button";retry.hidden=true;controls.append(submit,retry,msg);
+ const report=sgkCollection?el("section",skin?skin+"-answer":"g10sc-report"):null;
  if(report){report.hidden=true;report.setAttribute("role","status");root.append(report)}
  function render(){
   const q=items[cursor];progress.textContent="Câu "+(cursor+1)+" / "+items.length+" · Đã chọn "+Object.values(answers).filter(a=>a.length).length+"/"+items.length;nav.replaceChildren();
-  items.forEach((it,j)=>{const b=el("button","g10sc-jump-button"+(j===cursor?" is-current":""),String(j+1));b.type="button";b.setAttribute("aria-label","Đến câu "+(j+1));if(j===cursor)b.setAttribute("aria-current","true");b.dataset.answered=String(!!answers[it.item_id]?.length);b.onclick=()=>{cursor=j;render()};nav.append(b)});
-  clearMath(body);body.replaceChildren(el("h3","","Câu "+(cursor+1)));body.dataset.thptCanonicalItem=q.item_id;body.dataset.cd01BankVersion=q.content_version;body.append(bankRich(el("div","g10sc-rich"),bankTopic==="CD01"?writtenLayout(q.stem,false,true):q.stem));
+  items.forEach((it,j)=>{const b=el("button",(skin?skin+"-quiz-jump":"g10sc-jump-button")+(j===cursor?" is-current":""),String(j+1));b.type="button";b.setAttribute("aria-label","Đến câu "+(j+1));if(j===cursor)b.setAttribute("aria-current","true");b.dataset.answered=String(!!answers[it.item_id]?.length);b.onclick=()=>{cursor=j;render()};nav.append(b)});
+  clearMath(body);body.replaceChildren(el(skin?"h4":"h3","","Câu "+(cursor+1)+(skin?" / "+items.length:"")));body.dataset.thptCanonicalItem=q.item_id;body.dataset.cd01BankVersion=q.content_version;body.append(bankRich(el("div","g10sc-rich"),bankTopic==="CD01"?writtenLayout(q.stem,false,true):q.stem));
   bankChoices(body,q,answers[q.item_id]||[],v=>{answers[q.item_id]=v;progress.textContent="Câu "+(cursor+1)+" / "+items.length+" · Đã chọn "+Object.values(answers).filter(a=>a.length).length+"/"+items.length;nav.children[cursor].dataset.answered=String(!!v.length)},!!result,!!sgkCollection);
-  if(result)bankReview(body,q,result.results.find(r=>r.item_id===q.item_id).correct,null,true,!!sgkCollection);
+  if(result)bankReview(body,q,result.results.find(r=>r.item_id===q.item_id).correct,rows?.[cursor]||null,true,!!sgkCollection,skin);
   prev.disabled=cursor===0;next.disabled=cursor===items.length-1;submit.hidden=!!result;retry.hidden=!result;typeset(body);
  }
  prev.onclick=()=>{if(cursor>0){cursor--;render()}};next.onclick=()=>{if(cursor<items.length-1){cursor++;render()}};
@@ -724,12 +729,13 @@ function initSgkBank(){
   const requested=new URLSearchParams(location.search).get("item");
   if(requested){const g=groups.find(g=>g.rows.some(p=>p.item_id===requested));if(g)open(g,g.rows.findIndex(p=>p.item_id===requested))}
  }else if(part==="tu-kiem-tra-chuong"){
-  const root=article.querySelector('[data-g'+grade+'-chapter-selfcheck="'+chapter+'"]');if(!root)throw Error("SGK_BANK_END_HOLD");
+  const root=article.querySelector(grade===12?'[data-g12-'+chapter.toLowerCase()+'-selfcheck="END"]':'[data-g'+grade+'-chapter-selfcheck="'+chapter+'"]');if(!root)throw Error("SGK_BANK_END_HOLD");
   if(note)note.textContent="Tự kiểm tra cuối chương. Em có thể chọn, đổi đáp án và chuyển câu; chỉ sau khi nộp toàn bài mới hiện kết quả, đáp án và lời giải.";
-  const progress=el("p","g10sc-progress"),nav=el("div","g10sc-jump"),body=el("section","g10sc-body"),controls=el("div","g10sc-controls");
-  const prev=el("button","g10sc-button","Câu trước"),next=el("button","g10sc-button","Câu tiếp");prev.type=next.type="button";
-  controls.append(prev,next);root.replaceChildren(el("h2","g10sc-heading","Tự kiểm tra cuối chương "+label),el("p","g10sc-notice","Chọn đáp án cho các câu; chỉ sau khi nộp toàn bài mới hiện kết quả và lời giải."),progress,nav,body,controls);
-  root.dataset.g10scBound="true";bankSelfcheck(root,rows.map(record),progress,nav,body,controls,prev,next,collections[0]);
+  const skin=grade===12?"g12-"+(chapter==="CHVI"?"chv":chapter.toLowerCase()):null;
+  const progress=el("p",skin?skin+"-quiz-progress":"g10sc-progress"),nav=el(skin?"nav":"div",skin?skin+"-quiz-nav":"g10sc-jump"),body=el("section",skin?skin+"-item "+skin+"-selfcheck-item":"g10sc-body"),controls=el("div",skin?skin+"-quiz-controls":"g10sc-controls");
+  const prev=el("button",skin?skin+"-quiz-step":"g10sc-button","Câu trước"),next=el("button",skin?skin+"-quiz-step":"g10sc-button","Câu tiếp");prev.type=next.type="button";
+  controls.append(prev,next);root.replaceChildren(el(skin?"h3":"h2",skin?"":"g10sc-heading","Tự kiểm tra cuối chương "+label),el("p",skin?"":"g10sc-notice","Chọn đáp án cho các câu; chỉ sau khi nộp toàn bài mới hiện kết quả và lời giải."),progress,nav,body,controls);
+  root.dataset.g10scBound="true";bankSelfcheck(root,rows.map(record),progress,nav,body,controls,prev,next,collections[0],skin,skin?rows:null);
  }else if(written){
   const jobs=rows.map(p=>{
    const card=article.querySelector('[data-thpt-written-canonical="'+p.item_id+'"]'),h=card?.querySelector("h2");

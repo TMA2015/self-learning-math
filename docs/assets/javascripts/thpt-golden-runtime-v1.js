@@ -127,6 +127,13 @@
     return {grade:11,chapter,roman,lessons,part:"tu-kiem-tra-chuong",written:false,prefix,mode:"selfcheck",collections:[prefix+"SELF_CHECK"],path:"docs/thpt-preview/sgk/lop-11/chuong-"+roman+"/tu-kiem-tra-chuong.md"};
    }
   }
+  const g12=[["CHII","ii",[6,7,8]],["CHIII","iii",[9,10]],["CHIV","iv",[11,12,13]],["CHVI","vi",[18,19]]];
+  for(const [chapter,roman,lessons] of g12){
+   if(new RegExp("/thpt-preview/sgk/lop-12/chuong-"+roman+"/tu-kiem-tra-chuong/?(?:index\\.html)?$").test(pathname)){
+    const prefix="SGK:G12:"+chapter+":";
+    return {grade:12,chapter,roman,lessons,part:"tu-kiem-tra-chuong",written:false,prefix,mode:"selfcheck",collections:[prefix+"SELF_CHECK"],path:"docs/thpt-preview/sgk/lop-12/chuong-"+roman+"/tu-kiem-tra-chuong.md"};
+   }
+  }
   return null;
  };
  const submitSgkChoices=({mode,collection,submissionId,responses,assistance={}})=>{
