@@ -101,7 +101,7 @@ def stage_sgk_collections(items, placements, topic_items, blob, out):
                     record["rubric"] = q["rubric"]
             else:
                 assert q["exercise_type"] == "WRITTEN" and q.get("auto_grade") is False, ident
-                stem, review = bank._written_public_fields(blob(q["source"]["blob"]), ident)
+                stem, review = bank.sgk_written_public_fields(blob(q["source"]["blob"]), ident)
                 record = {"item_id": ident, "content_version": q["content_version"],
                           "exercise_type": "WRITTEN", "stem": stem,
                           "worked_solution": review, "auto_grade": False}
@@ -203,6 +203,7 @@ def main():
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     self_test()
+    bank.test_sgk_written_formats()
     for commit in (args.live, args.source):
         assert re.fullmatch("[0-9a-f]{40}", commit), commit
         assert bank.git("rev-parse", commit).strip() == commit
@@ -302,7 +303,7 @@ def main():
                 result.update(legacy_choice_fields(records[0], q))
             else:
                 try:
-                    stem, review = bank._written_public_fields(blob(src["blob"]), ident)
+                    stem, review = bank.sgk_written_public_fields(blob(src["blob"]), ident)
                     result.update(status="LEGACY_WRITTEN_FIELDS", fields_changed=field_delta(
                         {"stem": records[0].get("stem"), "worked_solution": records[0].get("solution")},
                         {"stem": stem, "worked_solution": review}))
@@ -324,8 +325,8 @@ def main():
                     result["status"] = "FIRST_TRY_FORMAT_UNRESOLVED"
             else:
                 try:
-                    old = bank._written_public_fields(source(path) or "", ident)
-                    new = bank._written_public_fields(blob(src["blob"]), ident)
+                    old = bank.sgk_written_public_fields(source(path) or "", ident)
+                    new = bank.sgk_written_public_fields(blob(src["blob"]), ident)
                     result.update(status="SOURCE_WRITTEN_FIELDS", fields_changed=field_delta(
                         dict(zip(("stem", "worked_solution"), old)),
                         dict(zip(("stem", "worked_solution"), new))))

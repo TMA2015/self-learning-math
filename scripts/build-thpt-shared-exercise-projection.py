@@ -468,6 +468,161 @@ def _written_public_fields(raw, item_id):
     return stem, review
 
 
+
+def sgk_written_public_fields(raw, item_id):
+    """Extend the existing Written resolver only for unresolved SGK formats.
+    Keep accepted Topic projections byte-for-byte; never guess a source by order.
+    All text/TeX/rubric comes from the exact referenced blob.
+    """
+    try:
+        return _written_public_fields(raw, item_id)
+    except ValueError as original_error:
+        error = str(original_error)
+    import html
+    def fail(reason):
+        raise ValueError(f"{item_id}: {reason}; previous resolver: {error}")
+    def inline(value):
+        value = re.sub(r'</?span(?:\s+class="arithmatex")?>', '', value)
+        value = re.sub(r'</?(?:strong|b)>', '**', value)
+        value = re.sub(r'</?(?:em|i)>', '*', value)
+        value = re.sub(r'<br\s*/?>', '\n', value)
+        if re.search(r'</?[A-Za-z][^>]*>', value):
+            fail("unsupported inline HTML")
+        return html.unescape(value)
+    def rich(value):
+        # The historical library contains ordinary paragraph, list and table
+        # blocks. Only those exact supported structures are converted.
+        def table(m):
+            content = m[1]
+            content = re.sub(r'</?(?:thead|tbody)\s*>', '', content)
+            rows = list(re.finditer(r'<tr\s*>(.*?)</tr\s*>', content, re.S))
+            if not rows or re.sub(r'<tr\s*>.*?</tr\s*>', '', content, flags=re.S).strip():
+                fail("unsupported table row structure")
+            result = []
+            for i, row in enumerate(rows):
+                tag = "th" if i == 0 else "td"
+                cells = re.findall(fr'<{tag}\s*>(.*?)</{tag}\s*>', row[1], re.S)
+                if not cells or re.sub(fr'<{tag}\s*>.*?</{tag}\s*>', '', row[1], flags=re.S).strip():
+                    fail("unsupported table cell structure")
+                cells = [inline(x).strip() for x in cells]
+                if any("\n" in x or re.search(r"(?<!\\)\|", x) for x in cells):
+                    fail("table cell requires explicit pipe/line preservation")
+                if result and len(cells) != len(result[0]):
+                    fail("ragged table")
+                result.append(cells)
+            def line(cells):
+                return "| " + " | ".join(cells) + " |"
+            return "\n\n" + line(result[0]) + "\n" + line(["---"] * len(result[0])) + "\n" + "\n".join(map(line, result[1:])) + "\n\n"
+        value = re.sub(r'<table\s*>(.*?)</table\s*>', table, value, flags=re.S)
+        def listing(m):
+            tag, content = m[1], m[2]
+            entries = re.findall(r'<li\s*>(.*?)</li\s*>', content, re.S)
+            if not entries or re.sub(r'<li\s*>.*?</li\s*>', '', content, flags=re.S).strip():
+                fail("unsupported list structure")
+            return "\n\n" + "\n".join((f"{i+1}. " if tag=="ol" else "- ") + inline(x).strip() for i,x in enumerate(entries)) + "\n\n"
+        value = re.sub(r'<(ol|ul)\s*>(.*?)</\1\s*>', listing, value, flags=re.S)
+        value = re.sub(r'<p\s*>', '', value)
+        value = re.sub(r'</p\s*>', '\n\n', value)
+        return inline(value).strip()
+    sections = list(re.finditer(r'<section\b[^>]*\bdata-thpt-written-canonical\s*=\s*(["\x27])'+re.escape(item_id)+r'\1[^>]*>(.*?)</section\s*>', raw, re.S))
+    if sections:
+        if len(sections)!=1:
+            fail("ambiguous HTML identity")
+        body = sections[0][2]
+        disclosures = list(re.finditer(r'<details\b[^>]*>\s*<summary\b[^>]*>([^<]*)</summary>(.*?)</details\s*>', body, re.S))
+        if not disclosures or len(disclosures)>2:
+            fail("unsupported HTML disclosure count")
+        head = body[:disclosures[0].start()]
+        head = re.sub(r'<p class="thpt-r4-eyebrow">[^<]*</p>\s*', '', head, count=1)
+        head = re.sub(r'<h2>[^<]*</h2>\s*', '', head, count=1)
+        head = re.sub(r'<p>\s*<a class="thpt-r4-remediation-link" href="[^"]+">[^<]*</a>\s*</p>\s*', '', head, count=1)
+        stem = rich(head)
+        previous, chunks, solutions = disclosures[0].start(), [], 0
+        for d in disclosures:
+            if body[previous:d.start()].strip():
+                fail("content between disclosures")
+            label = html.unescape(d[1]).strip()
+            value = rich(d[2])
+            if not value:
+                fail("empty disclosure")
+            if re.match(r"(?i)gợi ý|hint", label):
+                if chunks:
+                    fail("hint after solution")
+            elif re.search(r"rubric", label, re.I) and re.search(r"lời giải|đối chiếu", label,re.I):
+                solutions += 1
+            else:
+                fail("unrecognized disclosure")
+            chunks.append("**"+label+":**\n\n"+value)
+            previous = d.end()
+        if body[previous:].strip() or not stem or solutions!=1:
+            fail("incomplete HTML Written fields")
+        return stem,"\n\n".join(chunks)
+    # Exact source headings or exact inline Written ID. The inline form is
+    # present inside outcome sections or directly after an exact item heading.
+    heads = list(re.finditer(r"(?m)^#{1,6}[ \t]+[^\n]+", raw))
+    token = re.compile(r"(?<![A-Z0-9-])"+re.escape(item_id)+r"(?![A-Z0-9-])")
+    inlines = list(re.finditer(r"(?m)^[ \t]*\*\*Written \x60"+re.escape(item_id)+r"\x60\*\*[ \t]*[—–-][ \t]*", raw))
+    stem_re = re.compile(r"(?im)^[ \t]*(?:-\s+)?\*\*(?:Đề(?: bài| tự luận(?: mới)?| tự biên soạn| cho học sinh \([^*\n]+\))?|STEM)\s*:\*\*[ \t]*")
+    review_re = re.compile(r"(?im)^[ \t]*(?:-\s+)?(?:\*\*(?:Gợi ý[^*\n]*|Hint[^*\n]*|Đáp án[^*\n]*|Lời giải[^*\n]*|Bài giải[^*\n]*|Giải/Lập luận|Hướng giải[^*\n]*|WORKED_SOLUTION[^*\n]*)\s*:\*\*|\*Lời giải chuẩn tự đối chiếu:\*)[ \t]*")
+    rubric_re = re.compile(r"(?im)^[ \t]*(?:-\s+)?\*\*Rubric[^*\n]*:\*\*")
+    blocks=[]
+    if inlines:
+        if len(inlines)!=1:
+            fail("ambiguous inline Written ID")
+        m=inlines[0]
+        end=next((head.start() for head in heads if head.start()>m.start()),len(raw))
+        blocks=[(raw[m.end():end],0)]
+    else:
+        for head in heads:
+            if not token.search(head.group()):
+                continue
+            end=next((n.start() for n in heads if n.start()>head.start()),len(raw))
+            block=raw[head.end():end]
+            stems=list(stem_re.finditer(block))
+            if len(stems)==1 and review_re.search(block,stems[0].end()) and rubric_re.search(block):
+                blocks.append((block,stems[0].end()))
+    if len(blocks)!=1:
+        fail("ambiguous or unresolved exact Written block")
+    block,start=blocks[0]
+    review_marker=review_re.search(block,start)
+    if not review_marker:
+        fail("missing solution boundary")
+    stem=block[start:review_marker.start()].strip()
+    review=block[review_marker.start():].strip()
+    if not stem or not rubric_re.search(review) or not re.search(r"(?im)(?:lời giải|hướng giải|giải/lập luận|worked_solution|đáp án)", review):
+        fail("missing stem/solution/rubric")
+    # Convert only the exact reviewed hint disclosure to the existing hint
+    # label. Keep its contents separate and do not expose it as a solution.
+    def hint_details(m):
+        return "**Gợi ý từng bước:**\n\n"+rich(m[1])+"\n\n"
+    review=re.sub(r'<details>\s*<summary>Gợi ý từng bước</summary>(.*?)</details\s*>',hint_details,review,flags=re.S)
+    review=re.sub(r"(?im)^\*Lời giải chuẩn tự đối chiếu:\*", "**Lời giải chuẩn tự đối chiếu:**", review)
+    review=re.sub(r"(?im)^\*\*WORKED_SOLUTION \(SELF_REVEAL_AFTER_ATTEMPT\):\*\*", "**Lời giải:**", review)
+    review=re.sub(r"(?im)^[ \t]*-\s+\*\*Giải/Lập luận:\*\*", "**Lời giải/Lập luận:**",review)
+    review=re.sub(r"(?im)^\*\*Hướng giải tự đối chiếu SAU KHI tự làm:\*\*", "**Lời giải tự đối chiếu SAU KHI tự làm:**",review)
+    if re.search(r"<(?:/?[A-Za-z][^>\n]*)>",stem+review):
+        fail("unsupported residual HTML")
+    return stem,review
+
+def test_sgk_written_formats():
+    ident="THPT-G12-EXP01-W01"
+    src=f"## {ident}\n\n**Written \x60{ident}\x60** — Đề x\n\n*Lời giải chuẩn tự đối chiếu:* y\n\n**Rubric /5:** z\n\n**D6 HELP:** t\n\n## Next\nOTHER"
+    stem,review=sgk_written_public_fields(src,ident)
+    assert stem=="Đề x" and "**Lời giải chuẩn tự đối chiếu:** y" in review and "**Rubric /5:** z" in review and "OTHER" not in review
+    src=f"## {ident}\n**Đề tự biên soạn:** x\n- **Đáp án:** a\n- **Giải/Lập luận:** b\n- **Rubric /5:** c\n"
+    stem,review=sgk_written_public_fields(src,ident)
+    assert stem=="x" and "Rubric /5" in review and "b" in review
+    src=f'<section data-thpt-written-canonical="{ident}"><h2>Title</h2><p>x</p><details><summary>Gợi ý (tự chọn)</summary><p>h</p></details><details><summary>Đối chiếu lời giải và rubric</summary><p>y</p><table><thead><tr><th>T</th><th>Điểm</th></tr></thead><tbody><tr><td>Z</td><td>1</td></tr></tbody></table></details></section>'
+    stem,review=sgk_written_public_fields(src,ident)
+    assert stem=="x" and "**Gợi ý (tự chọn):**" in review and "| Z | 1 |" in review
+    for invalid in (src+src, src.replace("<p>y</p>","<img src='x'>"), src.replace("<td>Z</td>","<td>Z|W</td>")):
+        try:
+            sgk_written_public_fields(invalid,ident)
+        except ValueError:
+            pass
+        else:
+            raise AssertionError("unsupported Written format must HOLD")
+
 def _topic_public_placement(p, item, topic):
     """Interpret reviewed placement, not staging auto_grade/mastery flags."""
     name = p["collection"].rsplit(":", 1)[-1]
