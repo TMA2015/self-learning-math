@@ -783,6 +783,60 @@ def build_sgk_g10_candidate(chapter, items=None):
     return routes, audit
 
 
+# All remaining G10 chapters use the exact same public END shell.
+# Keep the other three route families unactivated until their own bindings pass.
+_SGK_G10_END_PROFILES = {
+    "CHIII": ("iii", 14), "CHIV": ("iv", 21), "CHV": ("v", 18),
+    "CHVI": ("vi", 20), "CHVII": ("vii", 22), "CHVIII": ("viii", 14),
+    "CHIX": ("ix", 6),
+}
+
+def sgk_g10_end_route(chapter):
+    roman, _ = _SGK_G10_END_PROFILES[chapter]
+    return f"docs/thpt-preview/sgk/chuong-{roman}/tu-kiem-tra-chuong.md"
+
+def build_sgk_g10_end_candidate(chapter, items=None):
+    items = record_map() if items is None else items
+    _, count = _SGK_G10_END_PROFILES[chapter]
+    path = sgk_g10_end_route(chapter)
+    legacy_path = f"docs/assets/data/thpt-g10-readiness/{chapter}.json"
+    legacy = load(ROOT / legacy_path)
+    assert legacy["chapter"] == chapter and legacy["scope"] == "SGK_CHAPTER_READINESS"
+    assert legacy["mastery_credit"] is False and legacy["persist_results"] is False
+    raw = (ROOT / path).read_text(encoding="utf-8")
+    assert raw.count(f'data-g10-chapter-selfcheck="{chapter}"') == 1
+    collection = f"SGK:G10:{chapter}:SELF_CHECK"
+    ps = sorted((p for p in load(BANK / "placements/sgk-g10.json")
+                 if p["collection"] == collection), key=lambda p: p["order"])
+    assert len(ps) == len(legacy["items"]) == count
+    assert [p["order"] for p in ps] == list(range(1, count + 1))
+    ids = [p["item_id"] for p in ps]
+    assert len(set(ids)) == count
+    legacy_by_id = {q["item_id"]: q for q in legacy["items"]}
+    assert set(ids) == set(legacy_by_id)
+    records, rows = {}, []
+    for p in ps:
+        ident = p["item_id"]
+        q = items[ident]
+        src, use = q["source"], p.get("candidate_use") or {}
+        assert q["exercise_type"] == "INTERACTIVE" and src.get("owner_public_policy") == 662, ident
+        assert src["public_projection"]["path"] == legacy_path and src["public_page"]["path"] == path, ident
+        assert use.get("mode") == "INTERACTIVE_SELF_CHECK" and use.get("reveal") == "AFTER_WHOLE_SUBMISSION" and use.get("hints_before_submission") is False, ident
+        assert bool(p.get("optional")) == bool(legacy_by_id[ident].get("optional")), ident
+        bank_record = {k: q[k] for k in _PUBLIC_ITEM_FIELDS if k in q}
+        validate_choice(q)
+        if q.get("rubric"):
+            bank_record["rubric"] = q["rubric"]
+        records[ident] = bank_record
+        row = {k: p[k] for k in ("collection", "order", "item_id", "skill_id", "optional") if k in p}
+        row.update(role="SGK_PUBLIC_SELF_CHECK", candidate_use={
+            "mode": "INTERACTIVE_SELF_CHECK", "reveal": "AFTER_WHOLE_SUBMISSION",
+            "hints_before_submission": False})
+        rows.append(row)
+    return {"schema": "slm-thpt-shared-exercise-projection-v1",
+            "status": "SGK_CANDIDATE_NOT_PUBLIC", "grade": 10, "chapter": chapter,
+            "source_route": path, "items": records, "placements": {collection: rows}}
+
 def build_sgk_g10_chi_candidate(items=None):
     return build_sgk_g10_candidate("CHI", items)
 
@@ -806,18 +860,30 @@ def main():
     parser.add_argument("--topic-release", nargs="+", metavar="CDXX", help="Only generate exact selected Topic release candidate slices")
     parser.add_argument("--sgk-g10-chi", action="store_true", help="Stage exact SGK G10 Chapter I candidate outside docs; no publication")
     parser.add_argument("--sgk-g10-chii", action="store_true", help="Stage exact SGK G10 Chapter II candidate outside docs; no publication")
+    parser.add_argument("--sgk-g10-end-batch", action="store_true", help="Stage seven additional G10 public END routes, outside docs")
     args = parser.parse_args()
     # This first R01 stage is deliberately non-public, not a second canonical bank.
     out = args.output.resolve()
     assert not out.is_relative_to(ROOT / "docs"), "R01 intake projection must remain outside public docs"
     test_written_source_resolver()
     test_projection_records()
-    if args.sgk_g10_chi or args.sgk_g10_chii:
+    if args.sgk_g10_chi or args.sgk_g10_chii or args.sgk_g10_end_batch:
         assert not args.topic_release, "Select one candidate mode"
         if args.sgk_g10_chi:
             write_sgk_g10_chi_candidate(out)
         if args.sgk_g10_chii:
             write_sgk_g10_chi_candidate(out, "CHII")
+        if args.sgk_g10_end_batch:
+            out.mkdir(parents=True, exist_ok=True)
+            items = record_map()
+            total = 0
+            for chapter in _SGK_G10_END_PROFILES:
+                payload = build_sgk_g10_end_candidate(chapter, items)
+                total += len(payload["items"])
+                (out / ("sgk-g10-" + chapter.lower() + "-tu-kiem-tra-chuong-candidate.json")).write_text(
+                    json.dumps(payload, ensure_ascii=False, sort_keys=True, indent=2) + "\n", encoding="utf-8")
+            assert total == 115
+            print("SGK_G10_END_BATCH_CANDIDATE_NOT_PUBLIC", total)
         return
     if args.topic_release:
         assert len(args.topic_release) == len(set(args.topic_release)), "Duplicate selected Topic"

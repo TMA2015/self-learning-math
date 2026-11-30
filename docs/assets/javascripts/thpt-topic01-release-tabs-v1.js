@@ -281,8 +281,8 @@ const bankReview=(root,item,result,placement=null,includeLink=true,sgkEnd=false)
 };
 const bankReviewLink=(item,placement=null)=>{
  if(sgkActive()){
-  const allowed=sgkRoute.lessons.map(String),lessons=[...new Set((item.skill_ids||[]).map(s=>/^G10-B0([1-9])-/.exec(s)?.[1]).filter(s=>allowed.includes(s)))];
-  const candidate=/:B0([1-9]):/.exec(placement?.collection||"")?.[1]||/^THPT-G10-B0([1-9])-/.exec(item.item_id)?.[1]||new RegExp("^THPT-G10-"+sgkRoute.chapter+"-W0([1-9])").exec(item.item_id)?.[1]||(lessons.length===1?lessons[0]:null);
+  const allowed=sgkRoute.lessons.map(String),asLesson=m=>m?String(Number(m[1])):null,lessons=[...new Set((item.skill_ids||[]).map(s=>asLesson(/^G10-B(\d{2})-/.exec(s))).filter(s=>allowed.includes(s)))];
+  const candidate=asLesson(/:B(\d{2}):/.exec(placement?.collection||""))||asLesson(/^THPT-G10-B(\d{2})-/.exec(item.item_id))||asLesson(new RegExp("^THPT-G10-"+sgkRoute.chapter+"-W(\\d{2})").exec(item.item_id))||(lessons.length===1?lessons[0]:null);
   const lesson=allowed.includes(candidate)?candidate:null;
   const a=el("a","thpt-r4-remediation-link","↶ Ôn lại kiến thức"+(lesson?" Bài "+lesson:""));
   a.href=(sgkRoute.written?"../../sgk/chuong-"+sgkRoute.roman+"/":"../")+(lesson?"bai-"+lesson+"/":"");return a;

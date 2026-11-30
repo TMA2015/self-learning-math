@@ -307,15 +307,26 @@ def on_post_page(output, page, config, **kwargs):
     # Isolated SGK pilot build only until exact consumer/QA and publish scope
     # are approved. Production and other SGK chapters remain unchanged.
     import os
-    for chapter in ("CHI", "CHII"):
-        if os.environ.get(f"SLM_SGK_G10_{chapter}_PREVIEW") != "1":
+    for chapter in ("CHI", "CHII", "CHIII", "CHIV", "CHV", "CHVI", "CHVII", "CHVIII", "CHIX"):
+        pilot = chapter in ("CHI", "CHII")
+        flag = f"SLM_SGK_G10_{chapter}_PREVIEW" if pilot else "SLM_SGK_G10_END_BATCH_PREVIEW"
+        if os.environ.get(flag) != "1":
             continue
         module = _topic_bank_module()
-        if "docs/" + src not in module.sgk_g10_routes(chapter):
-            continue
-        if chapter not in _SGK_G10_CANDIDATES:
-            _SGK_G10_CANDIDATES[chapter], _ = module.build_sgk_g10_candidate(chapter)
-        record = dict(_SGK_G10_CANDIDATES[chapter]["docs/" + src], status="SGK_PUBLIC_BANK")
+        path = "docs/" + src
+        if pilot:
+            if path not in module.sgk_g10_routes(chapter):
+                continue
+            if chapter not in _SGK_G10_CANDIDATES:
+                _SGK_G10_CANDIDATES[chapter], _ = module.build_sgk_g10_candidate(chapter)
+            payload_record = _SGK_G10_CANDIDATES[chapter][path]
+        else:
+            if path != module.sgk_g10_end_route(chapter):
+                continue
+            if chapter not in _SGK_G10_CANDIDATES:
+                _SGK_G10_CANDIDATES[chapter] = {path: module.build_sgk_g10_end_candidate(chapter)}
+            payload_record = _SGK_G10_CANDIDATES[chapter][path]
+        record = dict(payload_record, status="SGK_PUBLIC_BANK")
         payload = json.dumps(record, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
         payload = payload.replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
         if output.count("</body>") != 1 or 'id="slm-sgk-public-bank"' in output:

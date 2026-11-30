@@ -325,6 +325,86 @@ async function sgkPilot(chapter){
     assert(await page.evaluate(()=>{try{window.THPT_GOLDEN_RUNTIME.submitSgkChoices({mode:"selfcheck",collection:"SGK:G10:CHI:SELF_CHECK",submissionId:"thpt-denied-0000001",responses:{}});return false}catch{return true}}));
     assert.equal(await raw(),before);
    }
+   if(chapter==="CHII"){
+    let batchCount=0;
+    for(const [ch,roman,n] of [["CHIII","iii",14],["CHIV","iv",21],["CHV","v",18],["CHVI","vi",20],["CHVII","vii",22],["CHVIII","viii",14],["CHIX","ix",6]]){
+     const url="/thpt-preview/sgk/chuong-"+roman+"/tu-kiem-tra-chuong/";
+     const candidate=JSON.parse(fs.readFileSync(require("node:path").join(dir,"sgk-g10-"+ch.toLowerCase()+"-tu-kiem-tra-chuong-candidate.json"),"utf8"));
+     const collection="SGK:G10:"+ch+":SELF_CHECK",rows=candidate.placements[collection];
+     assert.equal(rows.length,n);
+     const rootSelector='[data-g10-chapter-selfcheck="'+ch+'"]';
+     // Legacy shell can start with manual or true/false tasks. Compare only
+     // common controls; the input contract deliberately changes to choices.
+     const shellStyle=async root=>root.evaluate(n=>{
+      const get=(selector,props)=>{const e=n.matches(selector)?n:n.querySelector(selector),s=getComputedStyle(e);return props.map(p=>s[p])};
+      return {shell:get("[data-g10-chapter-selfcheck]",["maxWidth","padding","borderRadius","fontSize"]),
+       heading:get(".g10sc-heading",["fontSize","marginBottom"]),
+       notice:get(".g10sc-notice",["fontSize","lineHeight","marginBottom"]),
+       nav:get(".g10sc-jump",["gap","paddingTop","borderBottomWidth"]),
+       jump:get(".g10sc-jump-button",["minWidth","minHeight","fontSize","borderRadius"]),
+       controls:get(".g10sc-controls",["display","gap","flexWrap"]),
+       final:get(".g10sc-final",["fontSize","padding","borderRadius","minHeight","backgroundColor"])};
+     });
+     await go("/__sgk-baseline"+url);
+     const oldRoot=page.locator(rootSelector);
+     await oldRoot.locator(".g10sc-final").waitFor({state:"visible"});
+     const oldStyle=await shellStyle(oldRoot);
+     await go(url);
+     await page.locator('[data-sgk-bank-ready="1"]').waitFor({state:"attached"});
+     assert.deepEqual(await page.locator("#slm-sgk-public-bank").evaluate(e=>JSON.parse(e.textContent)),{...candidate,status:"SGK_PUBLIC_BANK"},ch);
+     const root=page.locator(rootSelector);
+     assert.deepEqual(await shellStyle(root),oldStyle,ch+" END shell");
+     const before=await raw();
+     await root.getByRole("button",{name:"Nộp bài",exact:true}).click();
+     assert.equal(await raw(),before,ch+" incomplete no write");
+     const picks={};let expectedCorrect=0;
+     for(let i=0;i<n;i++){
+      const q=candidate.items[rows[i].item_id];
+      await root.locator(".g10sc-jump-button").nth(i).click();
+      const card=root.locator('[data-thpt-canonical-item="'+q.item_id+'"]');
+      // Verify all answer controls; full visual QA for all at 820 and
+      // representative first/last at the two other breakpoints.
+      await card.waitFor({state:"visible"});
+      assert.equal(await card.getAttribute("data-cd01-bank-version"),q.content_version);
+      assert.deepEqual(await card.locator("input").evaluateAll(ns=>ns.map(n=>n.value)),q.options.map(o=>o.id));
+      assert.equal(await card.locator("details,[data-cd01-bank-review]").count(),0);
+      if(width===820||i===0||i===n-1){await math(card,q.item_id);await visual(card,q.item_id)}
+      let chosen=[...q.interaction.correct_option_ids];
+      if(i===0){const wrong=q.options.find(o=>!chosen.includes(o.id));if(wrong)chosen=[wrong.id];else if(chosen.length>1)chosen=chosen.slice(0,1)}
+      if(JSON.stringify([...chosen].sort())===JSON.stringify([...q.interaction.correct_option_ids].sort()))expectedCorrect++;
+      picks[q.item_id]=[...chosen].sort();
+      for(const id of chosen)await card.locator('input[value="'+id+'"]').check();
+      assert.equal(await raw(),before,ch+" selecting no write");
+     }
+     assert(expectedCorrect<n,ch+" mixed answers");
+     await root.getByRole("button",{name:"Nộp bài",exact:true}).click();
+     await root.locator(".g10sc-review").waitFor({state:"visible"});
+     assert((await root.innerText()).includes(expectedCorrect+"/"+n+" câu đúng"),ch);
+     const after=await raw(),prior=JSON.parse(before),now=JSON.parse(after);
+     const receipts=Object.keys(now.thpt_submission_receipts).filter(k=>!prior.thpt_submission_receipts?.[k]);
+     assert.equal(receipts.length,1,ch+" one whole-submit receipt");
+     const actual=now.thpt_submission_receipts[receipts[0]].items;
+     assert.equal(actual.length,n);
+     const byId=Object.fromEntries(actual.map(x=>[x.id,x]));
+     for(let i=0;i<n;i++){
+      const q=candidate.items[rows[i].item_id],selected=picks[q.item_id],correct=JSON.stringify(selected)===JSON.stringify([...q.interaction.correct_option_ids].sort());
+      assert.deepEqual(byId[q.item_id],{id:q.item_id,version:q.content_version,correct,assisted:false,selected},q.item_id);
+      assert.equal(now.questions[q.item_id].attempted,(prior.questions[q.item_id]?.attempted||0)+1);
+      assert.equal(now.questions[q.item_id].correct,(prior.questions[q.item_id]?.correct||0)+Number(correct));
+      await root.locator(".g10sc-jump-button").nth(i).click();
+      const review=root.locator("[data-cd01-bank-review]");await review.waitFor({state:"visible"});
+      assert((await review.innerText()).includes(correct?"Đúng!":"Chưa đúng."),q.item_id);
+      if(q.rubric)assert((await review.innerText()).includes("Rubric tự đối chiếu:"),q.item_id);
+      if(width===820||i===0||i===n-1){await math(review,q.item_id+" review");await visual(root,q.item_id+" review")}
+      assert.equal(await raw(),after,ch+" review no write");
+     }
+     await root.getByRole("button",{name:"Làm lại",exact:true}).click();
+     assert.equal(await root.locator("input:checked,[data-cd01-bank-review]").count(),0);assert.equal(await raw(),after);
+     batchCount+=n;
+     console.log("PASS SGK G10 "+ch+" public END "+engine+" "+width+"px "+n+" canonical items, mixed scoring and receipt");
+    }
+    assert.equal(batchCount,115);
+   }
    if(width===820)assert.deepEqual(visited,{practice:16,first:config.first.reduce((a,b)=>a+b,0),written:2,end:14});
    assert.deepEqual(errors,[]);
    console.log("PASS SGK "+chapter+" pilot "+engine+" "+width+"px "+JSON.stringify(visited)+" exact projection, Golden parity, scoring, D6, Written and protected boundary");
