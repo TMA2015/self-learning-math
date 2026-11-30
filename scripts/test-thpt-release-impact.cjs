@@ -1155,7 +1155,7 @@ const SGK_G10_PRACTICE_REVIEWED_BLOBS={...SGK_G12_END_REVIEWED_BLOBS,
  "docs/assets/javascripts/thpt-golden-runtime-v1.js":"56005e13b6483ddf34f730fea54739dc15aabed7",
  "docs/assets/javascripts/thpt-topic01-release-tabs-v1.js":"ff1b6390e554104bdd2155e03c902ea10d46099e",
  "docs/assets/javascripts/thpt-r4-preview.js":"daa313c078625b8aa362dc9c7b436d3d9fcb4759",
- "scripts/test-thpt-shared-bank-intake-browser.cjs":"1e4f31f5408b35513f439ce7cea1505cf2a83d60",
+ "scripts/test-thpt-shared-bank-intake-browser.cjs":"33b5b02aa9051bff5c71f4be1230cb85052421d4",
  ".github/workflows/thpt-r4-preview-quality.yml":"fb99059b9bdd7b6c4b20b3affbc0d060bad0ada3"
 };
 function reuseSgkLegacyEvidence(out,{base,event,ancestor,delta,blobProof=false}){

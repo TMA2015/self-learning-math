@@ -319,8 +319,8 @@ async function sgkPilot(chapter){
    await same.locator('input[value="'+config.correct+'"]').check();await same.locator(".thpt-r4-formative-submit").click();
    const now=await counts();assert.equal(now.questions[config.shared].attempted,old.questions[config.shared].attempted+1);
    assert.equal(now.questions.OLD.correct,3);
-   // Unchanged SGK ChII and protected official routes cannot use the new writer.
-   for(const path of ["/thpt-preview/sgk/chuong-iii/luyen-tap/","/thpt-preview/sgk/lop-12/chuong-i/tu-kiem-tra-chuong/"]){
+   // G10 CHVI Practice is outside the current III–V batch; G12 CHI END is also not opted in. Verify both deny the writer, and verify CHIII on the opt-out build.
+   for(const path of ["/thpt-preview/sgk/chuong-vi/luyen-tap/","/thpt-preview/sgk/lop-12/chuong-i/tu-kiem-tra-chuong/","/__sgk-baseline/thpt-preview/sgk/chuong-iii/luyen-tap/"]){
     await go(path);assert.equal(await page.locator("#slm-sgk-public-bank").count(),0);const before=await raw();
     assert(await page.evaluate(()=>{try{window.THPT_GOLDEN_RUNTIME.submitSgkChoices({mode:"selfcheck",collection:"SGK:G10:CHI:SELF_CHECK",submissionId:"thpt-denied-0000001",responses:{}});return false}catch{return true}}));
     assert.equal(await raw(),before);
