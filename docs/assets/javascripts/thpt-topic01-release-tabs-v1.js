@@ -19,7 +19,7 @@ const bankTopic=topicRoute?"CD"+topicRoute[1]:"CD01";
 const sgkRoute=location.pathname.match(/\/thpt-preview\/(?:sgk\/chuong-i\/(bai-1|bai-2|luyen-tap|tu-kiem-tra-chuong)|thu-vien\/(tu-luan-chuong-i))\/?(?:index\.html)?$/);
 const sgkActive=()=>!!sgkRoute&&!!document.getElementById("slm-sgk-public-bank");
 const rw1Math=()=>sgkActive()?null:bankTopic!=="CD01"?(window.SLMTHPTKnowledgeMath||window.SLMTopicRW1Math):window.SLMTopicRW1Math;
-const typeset=n=>{if(rw1Math())return rw1Math().typeset(n);const m=window.MathJax;if(m?.typesetPromise)m.typesetPromise([n]).catch(()=>{});else if(m?.startup?.promise)m.startup.promise.then(()=>m.typesetPromise([n])).catch(()=>{})};
+const typeset=n=>{if(rw1Math())return rw1Math().typeset(n);const m=window.MathJax;if(m?.typesetPromise)m.typesetPromise([n]).catch(()=>{});else if(m?.startup?.promise)m.startup.promise.then(()=>{if(n.isConnected)return m.typesetPromise([n])}).catch(()=>{});else if(sgkActive()&&document.readyState!=="complete")window.addEventListener("load",()=>{if(n.isConnected)typeset(n)},{once:true})};
 // CĐ01: keep source inert; never clone rendered MathJax output.
 // If startup won the race, recover only the registered original TeX input.
 function cloneSource(node){
@@ -674,7 +674,7 @@ function initSgkBank(){
   if(buttons.length!==groups.length)throw Error("SGK_BANK_CARD_COUNT_HOLD");
   if(note)note.textContent=rows.length+" câu Core và Luyện tập/Vận dụng. Em tự làm, nộp bài và mở gợi ý hoặc lời giải khi cần.";
   for(const g of groups){const small=g.trigger.closest(".thpt-r4-practice-card").querySelector("small");if(small)small.textContent="Luyện tập · Ghi nhận kết quả học tập";}
-  const dialog=el("dialog","thpt-r4-practice-dialog topic01-practice-dialog");dialog.dataset.sgkBankDialog="1";dialog.setAttribute("aria-label","Luyện tập Toán 10 Chương I");
+  const dialog=el("dialog","thpt-r4-practice-dialog topic01-practice-dialog topic-w1-practice-dialog");dialog.dataset.sgkBankDialog="1";dialog.setAttribute("aria-label","Luyện tập Toán 10 Chương I");
   const bar=el("div","thpt-r4-modal-top"),badge=el("span","thpt-r4-modal-lesson-badge","1"),heading=el("div","thpt-r4-modal-heading"),title=el("h2");
   heading.append(el("p","thpt-r4-modal-meta","LỚP 10 · CHƯƠNG I"),title);
   const close=el("button","topic01-close","Đóng ×");close.type="button";close.dataset.thptModalClose="";close.setAttribute("aria-label","Đóng bài luyện tập");bar.append(badge,heading,close);
@@ -687,9 +687,9 @@ function initSgkBank(){
    title.textContent=(group.role==="CORE"?"Core":"Luyện tập")+" · "+group.trigger.closest(".thpt-r4-practice-lesson").querySelector("h2").textContent;
    body.append(el("p","thpt-r4-modal-progress","Câu "+(cursor+1)+" / "+group.rows.length));
    const nav=el("div","thpt-r4-modal-question-nav");golden.renderNav({container:nav,count:group.rows.length,index:cursor,label:i=>String(i+1),onSelect:i=>{cursor=i;render()}});body.append(nav);
-   const card=el("article","md-typeset thpt-r4-reviewed-formative-card topic01-question-body");
+   const card=el("article","md-typeset thpt-r4-reviewed-formative-card topic-w1-question-body");
    card.append(el("h3","","Bài "+p.order+"."));
-   const stemLabel=el("p","topic01-stem-label");stemLabel.append(el("strong","","Đề bài"));card.append(stemLabel);
+   const stemLabel=el("p","topic-w1-stem-label");stemLabel.append(el("strong","","Đề bài"));card.append(stemLabel);
    cardContent(card,p,render);body.append(card);
    const paging=el("div","thpt-r4-modal-buttons");paging.append(prev,next);body.append(paging);pager?.sync();typeset(card);
   };

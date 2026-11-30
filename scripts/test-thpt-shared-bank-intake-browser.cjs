@@ -59,7 +59,198 @@ const responses=items=>Object.fromEntries(items.map(q=>[q.item_id,q.interaction.
 const bankCtx={window:{}};
 vm.runInNewContext(fs.readFileSync("docs/assets/javascripts/thpt-chii-reviewed-formative-v1.js","utf8"),bankCtx);
 const sgkId="THPT-G10-B03-C01",correct=bankCtx.window.THPT_CHII_REVIEWED_FORMATIVE.records.find(x=>x.item_id===sgkId).answerKey;
-(async()=>{const browser=await ({chromium,webkit}[engine]).launch({headless:true});
+// #1091 SGK pilot: all 43 placements at 820px, representative responsive
+// shapes at 390/1440px, exact public route projection and CĐ10 modal parity.
+// Retain the existing Topic suite for Topic releases; do not rerun all 22 for
+// this staged pilot. No external requests or production storage.
+async function sgkPilot(){
+ const dir=require("node:path").dirname(process.env.BANK_PROJECTION);
+ const route="/thpt-preview/sgk/chuong-i/",prefix="SGK:G10:CHI:";
+ const specs={
+  "bai-1":{url:route+"bai-1/",n:5},"bai-2":{url:route+"bai-2/",n:6},
+  "luyen-tap":{url:route+"luyen-tap/",n:16},"tu-kiem-tra-chuong":{url:route+"tu-kiem-tra-chuong/",n:14},
+  "tu-luan-chuong-i":{url:"/thpt-preview/thu-vien/tu-luan-chuong-i/",n:2}
+ };
+ const candidates=Object.fromEntries(Object.keys(specs).map(k=>[k,JSON.parse(fs.readFileSync(require("node:path").join(dir,"sgk-g10-chi-"+k+"-candidate.json"),"utf8"))]));
+ const allRows=Object.values(candidates).flatMap(x=>Object.values(x.placements).flat());
+ assert.equal(allRows.length,43);assert.equal(new Set(allRows.map(p=>p.item_id)).size,43);
+ const browser=await ({chromium,webkit}[engine]).launch({headless:true});
+ try{for(const width of [390,820,1440]){
+  const context=await browser.newContext({viewport:{width,height:900}});
+  try{
+   await context.route("**/*",r=>{
+    const u=new URL(r.request().url());if(u.origin===base)return r.continue();
+    const pathPrefix="/npm/mathjax@3/es5/";
+    if(u.origin==="https://cdn.jsdelivr.net"&&u.pathname.startsWith(pathPrefix)){
+     const relative=u.pathname.slice(pathPrefix.length);
+     if(/^[A-Za-z0-9_./-]+$/.test(relative)&&!relative.split("/").includes("..")){
+      const p=require("node:path").resolve("node_modules/mathjax/es5",relative);
+      if(fs.existsSync(p)&&fs.statSync(p).isFile())return r.fulfill({path:p});
+     }
+    }
+    return r.abort();
+   });
+   const page=await context.newPage(),errors=[];
+   page.on("pageerror",e=>errors.push(e.message));
+   page.on("console",m=>{if(m.type()==="error"&&/SGK_BANK_|GOLDEN_RUNTIME|TOPIC_.*HOLD/.test(m.text()))errors.push(m.text())});
+   const raw=()=>page.evaluate(k=>localStorage.getItem(k),key);
+   const go=async path=>{const res=await page.goto(base+path,{waitUntil:"domcontentloaded"});assert(res?.ok(),path);await page.waitForFunction(()=>!!window.THPT_GOLDEN_RUNTIME&&!!window.RoadmapLearnerEvidence)};
+   const ready=async(k,path=specs[k].url)=>{
+    await go(path);
+    await page.locator('[data-sgk-bank-ready="1"]').waitFor({state:"attached"});
+    const actual=await page.locator("#slm-sgk-public-bank").evaluate(n=>JSON.parse(n.textContent));
+    assert.deepEqual(actual,{...candidates[k],status:"SGK_PUBLIC_BANK"},k+" exact route projection");
+    assert.equal(Object.keys(actual.items).length,specs[k].n);
+    return actual;
+   };
+   const math=async(root,id)=>{
+    await root.evaluate(n=>n.dataset.slmQaMath="active");
+    await page.waitForFunction(()=>{
+     const root=document.querySelector('[data-slm-qa-math="active"]');if(!root)return false;
+     return [...root.querySelectorAll(".ai-math-inline,.ai-math-display")].filter(n=>!n.closest("[hidden],details:not([open])")&&n.getClientRects().length).every(n=>n.querySelectorAll("mjx-container").length===1);
+    },null,{timeout:20000});
+    await root.evaluate(n=>delete n.dataset.slmQaMath);
+    assert.equal(await root.locator("mjx-merror,mjx-container mjx-container").count(),0,id);
+   };
+   const counts=()=>raw().then(x=>JSON.parse(x));
+   const verifyCard=async(card,q)=>{
+    await card.waitFor({state:"visible"});
+    assert.equal(await card.getAttribute("data-cd01-bank-version"),q.content_version);
+    assert.deepEqual(await card.locator("input").evaluateAll(ns=>ns.map(n=>n.value)),q.options.map(o=>o.id));
+    assert.equal(await card.locator("input:checked").count(),0);
+    assert.equal(await card.locator("[data-cd01-bank-review]").count(),0);
+    await math(card,q.item_id);
+   };
+   const submit=async(card,q,{retry=false}={})=>{
+    await verifyCard(card,q);
+    const hint=card.locator('details[data-cd01-disclosure="hint"]'),solution=card.locator('details[data-cd01-disclosure="solution"]'),button=card.locator(".thpt-r4-formative-submit"),feedback=card.locator(".cd01-submit-row [role=status]");
+    assert.equal(await button.innerText(),"Nộp");
+    assert.equal(await card.locator("details[open]").count(),0);
+    const before=await raw();
+    await button.click();assert.equal(await feedback.innerText(),"Em hãy chọn đáp án.");assert.equal(await raw(),before);
+    if(q.hints?.length){
+     await hint.locator("summary").click();const panel=hint.locator(".thpt-r4-formative-reveal");await panel.waitFor({state:"visible"});await math(panel,q.item_id+" hint");
+     assert.equal(await card.locator("[data-cd01-bank-review]").count(),0);
+     await hint.locator("summary").click();await panel.waitFor({state:"hidden"});assert.equal(await raw(),before);
+    }
+    if(retry){
+     const wrong=q.options.find(o=>!q.interaction.correct_option_ids.includes(o.id))||q.options[0];
+     await card.locator('input[value="'+wrong.id+'"]').check();await button.click();
+     assert.equal(await feedback.innerText(),"Sai.");
+     assert.equal(await card.locator("[data-cd01-bank-review]").count(),0);
+     await button.click();assert.equal(await button.innerText(),"Nộp");
+     assert.equal(await card.locator("input:checked").count(),0);
+    }
+    const previous=await counts();
+    for(const id of q.interaction.correct_option_ids)await card.locator('input[value="'+id+'"]').check();
+    await button.click();assert.equal(await feedback.innerText(),"Đúng!");
+    assert.equal(await card.locator("[data-cd01-bank-review]").count(),0);
+    assert.equal(await card.locator("details[open]").count(),0);
+    const after=await counts();
+    assert.equal(after.questions[q.item_id].attempted,(previous.questions[q.item_id]?.attempted||0)+1,q.item_id);
+    assert.equal(after.questions[q.item_id].correct,(previous.questions[q.item_id]?.correct||0)+1,q.item_id);
+    const stored=await raw();
+    await solution.locator("summary").click();const review=solution.locator("[data-cd01-bank-review]");await review.waitFor({state:"visible"});
+    assert((await review.innerText()).includes("Đáp án:")&&(await review.innerText()).includes("Lời giải:"));
+    if(q.check_again)assert((await review.innerText()).includes("Kiểm lại:"));
+    await math(review,q.item_id+" solution");assert.equal(await raw(),stored);
+    return review;
+   };
+   const viewStyle=async dialog=>dialog.evaluate(n=>{
+    const get=(sel,props)=>{const e=n.querySelector(sel),s=getComputedStyle(e);return props.map(p=>s[p])};
+    return {dialog:[Math.round(n.getBoundingClientRect().width),getComputedStyle(n).fontSize],
+      body:get(".thpt-r4-modal-main",["padding","fontSize"]),
+      nav:get(".thpt-r4-modal-question-nav button",["fontSize","padding","height","borderRadius"]),
+      choices:get(".thpt-r4-formative-choice-group label",["fontSize","padding","lineHeight"]),
+      submit:get(".thpt-r4-formative-submit",["fontSize","padding","minWidth","borderRadius"]),
+      disclosure:get(".thpt-r4-formative-actions summary",["fontSize","padding","borderRadius"])};
+   });
+   await go("/thpt-preview/chuyen-de/cd10/luyen-tap/?item=THPT-G12-CHI-B01-C01");
+   const topic=page.locator("dialog[open]");await topic.waitFor({state:"visible"});
+   const goldenStyle=await viewStyle(topic);
+   await page.evaluate(k=>localStorage.setItem(k,JSON.stringify({questions:{OLD:{attempted:5,correct:3}},tags:{OLD:{attempted:5,correct:3}},observed_signals:[]})),key);
+   const visited={practice:0,first:0,written:0,end:0};
+   const practice=candidates["luyen-tap"],practiceRows=Object.values(practice.placements).flat();
+   for(const p of (width===820?practiceRows:practiceRows.filter(p=>p.order===1))){
+    const q=practice.items[p.item_id];
+    await ready("luyen-tap",route+"luyen-tap/?item="+encodeURIComponent(q.item_id));
+    const dlg=page.locator("dialog[data-sgk-bank-dialog][open]"),card=dlg.locator('[data-thpt-canonical-item="'+q.item_id+'"]');
+    await dlg.waitFor({state:"visible"});assert.equal(await page.locator("dialog.thpt-r4-practice-dialog").count(),1);
+    assert.deepEqual(await viewStyle(dlg),goldenStyle,"SGK uses CĐ10 Golden dialog metrics");
+    assert.equal(await card.locator(".topic-w1-stem-label").innerText(),"Đề bài");
+    assert(!(await dlg.innerText()).includes("không ghi điểm"));
+    const review=await submit(card,q,{retry:p.order===1});
+    const lesson=p.collection.match(/:B0([12]):/)[1];
+    assert.equal(await card.locator(".thpt-r4-formative-actions > a").getAttribute("href"),"../bai-"+lesson+"/");
+    await review.locator("..").locator("summary").click();await review.waitFor({state:"hidden"});
+    const nav=dlg.locator(".thpt-r4-modal-question-nav button");assert.equal(await nav.count(),practice.placements[p.collection].length);
+    const focus=dlg.locator("[data-thpt-modal-close]");await focus.click();await dlg.waitFor({state:"hidden"});visited.practice++;
+   }
+   for(const k of ["bai-1","bai-2"]){
+    const b=await ready(k),rows=Object.values(b.placements).flat();
+    for(const p of (width===820?rows:rows.slice(0,1))){
+     const q=b.items[p.item_id],card=page.locator('[data-sgk-first-try="'+p.item_id+'"]');
+     if(!await card.isVisible())await page.locator(".tabbed-labels label").filter({hasText:/^Kiến thức SGK$/}).first().click();
+     const review=await submit(card,q);
+     assert.deepEqual(await review.locator("[data-cd01-d6-target]").evaluateAll(ns=>ns.map(n=>n.dataset.cd01D6Target)),p.candidate_use.related_practice_item_ids);
+     assert.deepEqual(await review.locator("[data-cd01-d6-target]").evaluateAll(ns=>ns.map(n=>n.getAttribute("href"))),p.candidate_use.related_practice_item_ids.map(id=>"../luyen-tap/?item="+encodeURIComponent(id)));
+     visited.first++;
+    }
+   }
+   const written=await ready("tu-luan-chuong-i");
+   for(const p of Object.values(written.placements).flat()){
+    const q=written.items[p.item_id],card=page.locator('[data-thpt-written-canonical="'+p.item_id+'"] [data-thpt-canonical-item="'+p.item_id+'"]');
+    await card.waitFor({state:"visible"});
+    assert.equal(await card.locator("input,.thpt-r4-formative-submit").count(),0);
+    const stem=card.locator("[data-cd01-written-stem]");
+    for(const marker of [...q.stem.matchAll(/\(([a-d])\)/g)].map(m=>m[0]))assert((await stem.locator("p").allTextContents()).some(t=>t.trim().startsWith(marker)),q.item_id+" subpart");
+    const before=await raw();await math(stem,q.item_id);
+    const sol=card.locator('details[data-cd01-disclosure="solution"]');await sol.locator("summary").click();
+    const review=sol.locator("[data-cd01-bank-review]");await review.waitFor({state:"visible"});
+    assert(/rubric/i.test(await review.innerText()));
+    assert.deepEqual(await review.locator("[data-cd01-written-section]").evaluateAll(ns=>ns.map(n=>n.dataset.cd01WrittenSection)),actualParts(q).filter(p=>p.kind!=="hint").map(p=>p.kind));
+    await math(review,q.item_id+" Written");await sol.locator("summary").click();assert.equal(await raw(),before);visited.written++;
+   }
+   const end=await ready("tu-kiem-tra-chuong"),endRows=Object.values(end.placements).flat(),sc=page.locator('[data-g10-chapter-selfcheck="CHI"]');
+   const beforeEnd=await raw();await sc.getByRole("button",{name:"Nộp bài",exact:true}).click();assert.equal(await raw(),beforeEnd);
+   for(let i=0;i<endRows.length;i++){
+    const q=end.items[endRows[i].item_id];await sc.locator(".g10sc-jump-button").nth(i).click();
+    const card=sc.locator('[data-thpt-canonical-item="'+q.item_id+'"]');await verifyCard(card,q);
+    assert.equal(await card.locator("details,[data-cd01-bank-review]").count(),0);
+    for(const id of q.interaction.correct_option_ids)await card.locator('input[value="'+id+'"]').check();
+    assert.equal(await raw(),beforeEnd);
+   }
+   await sc.getByRole("button",{name:"Nộp bài",exact:true}).click();
+   assert((await sc.innerText()).includes("14/14 câu đúng"));
+   const afterEnd=await raw();
+   assert.equal(Object.keys(JSON.parse(afterEnd).thpt_submission_receipts).length,Object.keys(JSON.parse(beforeEnd).thpt_submission_receipts).length+1);
+   for(let i=0;i<endRows.length;i++){
+    const q=end.items[endRows[i].item_id];await sc.locator(".g10sc-jump-button").nth(i).click();
+    const review=sc.locator("[data-cd01-bank-review]");await review.waitFor({state:"visible"});
+    assert((await review.innerText()).includes("Đúng!"));if(q.rubric)assert((await review.innerText()).includes("Rubric tự đối chiếu:"));
+    await math(review,q.item_id+" END review");assert.equal(await raw(),afterEnd);visited.end++;
+   }
+   // The same canonical ID from SGK and Topic must be recorded in one history.
+   await go("/thpt-preview/chuyen-de/cd01/luyen-tap/?item=THPT-G10-B01-C01");
+   const same=page.locator('dialog[open] [data-thpt-canonical-item="THPT-G10-B01-C01"]');
+   await same.waitFor({state:"visible"});const old=await counts();
+   await same.locator('input[value="A"]').check();await same.locator(".thpt-r4-formative-submit").click();
+   const now=await counts();assert.equal(now.questions["THPT-G10-B01-C01"].attempted,old.questions["THPT-G10-B01-C01"].attempted+1);
+   assert.equal(now.questions.OLD.correct,3);
+   // Unchanged SGK ChII and protected official routes cannot use the new writer.
+   for(const path of ["/thpt-preview/sgk/chuong-ii/luyen-tap/","/thpt-preview/sgk/lop-12/chuong-i/tu-kiem-tra-chuong/"]){
+    await go(path);assert.equal(await page.locator("#slm-sgk-public-bank").count(),0);const before=await raw();
+    assert(await page.evaluate(()=>{try{window.THPT_GOLDEN_RUNTIME.submitSgkChoices({mode:"selfcheck",collection:"SGK:G10:CHI:SELF_CHECK",submissionId:"thpt-denied-0000001",responses:{}});return false}catch{return true}}));
+    assert.equal(await raw(),before);
+   }
+   if(width===820)assert.deepEqual(visited,{practice:16,first:11,written:2,end:14});
+   assert.deepEqual(errors,[]);
+   console.log("PASS SGK pilot "+engine+" "+width+"px "+JSON.stringify(visited)+" exact projection, Golden parity, scoring, D6, Written and protected boundary");
+  }finally{await context.close()}
+ }}finally{await browser.close()}
+}
+if(process.env.SGK_G10_CHI_PILOT==="1")sgkPilot().catch(e=>{console.error(e.stack||e);process.exitCode=1});
+else (async()=>{const browser=await ({chromium,webkit}[engine]).launch({headless:true});
 try{for(const width of [390,820,1440]){
  const context=await browser.newContext({viewport:{width,height:900}});
  try{

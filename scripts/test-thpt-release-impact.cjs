@@ -1095,12 +1095,16 @@ function isBankWrittenUi(files){return files.length===BANK_WRITTEN_UI_FILES.size
 // R01 one batch: the scoped lane covers only this exact product and QA diff.
 const TOPIC_BANK_BATCH_FILES=new Set([".github/workflows/deploy.yml",".github/workflows/thpt-r4-preview-quality.yml",".github/workflows/thpt-shared-bank-topic-intake.yml",".github/workflows/thpt-topic-w1-golden-release-qa.yml",".github/workflows/thpt-topic-w2-golden-release-qa.yml",".github/workflows/thpt-topic-w3-golden-release-qa.yml",".github/workflows/thpt-topic-w4-golden-release-qa.yml",".github/workflows/thpt-topic-w5-golden-release-qa.yml","docs/assets/javascripts/thpt-topic-w1-golden-v1.js","docs/assets/javascripts/thpt-topic-w2-golden-v1.js","docs/assets/javascripts/thpt-topic-w3-golden-v1.js","docs/assets/javascripts/thpt-topic-w4-golden-v1.js","docs/assets/javascripts/thpt-topic-w5-golden-v1.js","docs/assets/javascripts/thpt-topic01-release-tabs-v1.js","hooks/topic_markdown_fixes.py","prototypes/thpt/shared-items/exercise-bank/placements/cd21.json","prototypes/thpt/shared-items/exercise-bank/placements/cd22.json","scripts/assemble-thpt-site.cjs","scripts/build-thpt-shared-exercise-projection.py","scripts/test-thpt-release-impact.cjs","scripts/test-thpt-shared-bank-intake-browser.cjs"]);
 function isTopicBankBatch(files){return files.length===TOPIC_BANK_BATCH_FILES.size&&new Set(files).size===files.length&&files.every(p=>TOPIC_BANK_BATCH_FILES.has(p));}
-function classify(paths,{manual=false,base="",prIntake=false}={}){
+// Exact preview-only SGK pilot: never authorizes a main deploy or private data changes.
+const SGK_BANK_PILOT_FILES=new Set(["scripts/build-thpt-shared-exercise-projection.py","docs/assets/javascripts/thpt-golden-runtime-v1.js","scripts/test-thpt-shared-bank-scoring.cjs","docs/assets/javascripts/thpt-topic01-release-tabs-v1.js","hooks/topic_markdown_fixes.py","docs/assets/javascripts/thpt-r4-preview.js","docs/assets/javascripts/thpt-g10-reviewed-selfcheck-v1.js","scripts/test-thpt-shared-bank-intake-browser.cjs","scripts/test-thpt-golden-shared-runtime.cjs",".github/workflows/thpt-r4-preview-quality.yml","scripts/test-thpt-release-impact.cjs"]);
+function classify(paths,{manual=false,base="",prIntake=false,sgkPilot=false}={}){
  const files=paths.map(s=>s.trim()).filter(Boolean);
  if(manual)return {impact:"FULL",full_suite:"true",changed_lessons:"",reason:"MANUAL_FULL_REQUEST"};
  if(!files.length)return {impact:"FULL",full_suite:"true",changed_lessons:"",reason:"EMPTY_DIFF"};
  if(files.some(x=>x.includes("..")||x.includes("\\")||x.startsWith("/")))
   return {impact:"FULL",full_suite:"true",changed_lessons:"",reason:"UNSAFE_PATH"};
+ if(sgkPilot&&files.length===SGK_BANK_PILOT_FILES.size&&new Set(files).size===files.length&&files.every(p=>SGK_BANK_PILOT_FILES.has(p)))
+  return {impact:"SCOPED_SHARED_BANK_INTAKE_PR",full_suite:"false",changed_lessons:"",reason:"OWNER_1091_PRE_CUTOVER_QA",sgk_pilot:"true"};
  if(isBankCacheDelta(files,base))return {impact:"SCOPED_SHARED_BANK_RELEASE",full_suite:"false",changed_lessons:"",reason:"OWNER_1091_BANK_DEPLOY_RECOVERY"};
  if(isTopicBankBatch(files))return {impact:"SCOPED_SHARED_BANK_RELEASE",full_suite:"false",changed_lessons:"",reason:"OWNER_1091_PRE_CUTOVER_QA"};
  if(isBankUiDelta(files)||isBankWrittenUi(files))return {impact:"SCOPED_SHARED_BANK_RELEASE",full_suite:"false",changed_lessons:"",reason:"OWNER_1091_PRE_CUTOVER_QA"};
@@ -1864,6 +1868,12 @@ function selfTest(){
  assert.notEqual(classify(recoveryBank.slice(1),{base:BANK_RELEASE_RECOVERY_BASE}).impact,"SCOPED_SHARED_BANK_RELEASE");
  assert.equal(classify(recoveryBank,{base:BANK_RELEASE_RECOVERY_BASE,manual:true}).impact,"FULL");
  for(const p of ["docs/assets/javascripts/firebase-gemini-v1.js","docs/assets/data/assessment/private.json","mkdocs.yml"])assert.notEqual(classify([...recoveryBank,p],{base:BANK_RELEASE_RECOVERY_BASE}).impact,"SCOPED_SHARED_BANK_RELEASE");
+ const sgkPilot=[...SGK_BANK_PILOT_FILES];
+ assert.equal(classify(sgkPilot,{sgkPilot:true}).sgk_pilot,"true");
+ assert.equal(classify(sgkPilot).impact,"FULL","preview-only scope must not authorize main publish");
+ assert.equal(classify(sgkPilot,{sgkPilot:true,manual:true}).impact,"FULL");
+ assert.equal(classify(sgkPilot.slice(1),{sgkPilot:true}).impact,"FULL");
+ for(const extra of ["mkdocs.yml","docs/assets/data/assessment/private.json","docs/assets/javascripts/firebase-gemini-v1.js","docs/thcs/index.md"])assert.equal(classify([...sgkPilot,extra],{sgkPilot:true}).impact,"FULL");
  const bankIntake=[...BANK_INTAKE_PR_PATHS];
  assert.equal(classify(bankIntake,{prIntake:true}).impact,"SCOPED_SHARED_BANK_INTAKE_PR");
  assert.equal(classify(bankIntake).impact,"FULL","Push/default must retain existing deployment gates");
@@ -1894,7 +1904,7 @@ if(require.main===module){
  else{
   assert.equal(process.argv.length,3,"Supply git diff --name-only path file");
   const files=fs.readFileSync(process.argv[2],"utf8").split(/\r?\n/);
-  const out=classify(files,{manual:process.env.RELEASE_QA_FORCE_FULL==="true",base:process.env.BEFORE_SHA||process.env.BASE_SHA||"",prIntake:process.env.RELEASE_QA_PR_INTAKE==="true"});
+  const out=classify(files,{manual:process.env.RELEASE_QA_FORCE_FULL==="true",base:process.env.BEFORE_SHA||process.env.BASE_SHA||"",prIntake:process.env.RELEASE_QA_PR_INTAKE==="true",sgkPilot:process.env.GITHUB_EVENT_NAME==="pull_request"});
   const sgkSourceOnly=isSgkSourceOnlyQA(files.map(x=>x.trim()).filter(Boolean),out);
   // CI migration itself must exercise the new renderer against the most recent
   // owner-P2 accepted Golden baseline (B14), even though its paths are global.
@@ -1905,8 +1915,8 @@ if(require.main===module){
   ].includes(x));
   if(process.env.GITHUB_OUTPUT)fs.appendFileSync(process.env.GITHUB_OUTPUT,
    "impact="+out.impact+"\nfull_suite="+out.full_suite+"\nchanged_lessons="+out.changed_lessons+
-   "\nreason="+out.reason+"\nqa_smoke="+qaSmoke+"\nsgk_source_only="+sgkSourceOnly+"\n");
-  else process.stdout.write("impact="+out.impact+"\nfull_suite="+out.full_suite+"\nchanged_lessons="+out.changed_lessons+"\nreason="+out.reason+"\nsgk_source_only="+sgkSourceOnly+"\n");
+   "\nreason="+out.reason+"\nqa_smoke="+qaSmoke+"\nsgk_source_only="+sgkSourceOnly+"\nsgk_pilot="+(out.sgk_pilot||"false")+"\n");
+  else process.stdout.write("impact="+out.impact+"\nfull_suite="+out.full_suite+"\nchanged_lessons="+out.changed_lessons+"\nreason="+out.reason+"\nsgk_source_only="+sgkSourceOnly+"\nsgk_pilot="+(out.sgk_pilot||"false")+"\n");
   console.error("RELEASE_CI_IMPACT "+JSON.stringify(out));
  }
 }

@@ -50,6 +50,7 @@ jobs:
     outputs:
       full_suite: ${{ steps.impact.outputs.full_suite }}
       reason: ${{ steps.impact.outputs.reason }}
+      sgk_pilot: ${{ steps.impact.outputs.sgk_pilot }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -545,15 +546,21 @@ jobs:
         run: |
           python -m pip install --disable-pip-version-check mkdocs-material
           python3 scripts/build-thpt-shared-exercise-projection.py --output "$RUNNER_TEMP/thpt-bank-browser"
-          python3 scripts/build-thpt-shared-exercise-projection.py --output "$RUNNER_TEMP/thpt-bank-browser" --topic-release $(printf 'CD%02d ' {2..22})
-          mkdocs build --strict --config-file mkdocs.thpt-preview.yml --site-dir site-thpt-preview
+          if [[ "${{ needs.scope.outputs.sgk_pilot }}" == "true" ]]; then
+            python3 scripts/build-thpt-shared-exercise-projection.py --output "$RUNNER_TEMP/thpt-bank-browser" --sgk-g10-chi
+            SLM_SGK_G10_CHI_PREVIEW=1 mkdocs build --strict --config-file mkdocs.thpt-preview.yml --site-dir site-thpt-preview
+          else
+            python3 scripts/build-thpt-shared-exercise-projection.py --output "$RUNNER_TEMP/thpt-bank-browser" --topic-release $(printf 'CD%02d ' {2..22})
+            mkdocs build --strict --config-file mkdocs.thpt-preview.yml --site-dir site-thpt-preview
+          fi
       - name: Install browser
         run: |
           npm install --no-save playwright@1.56.1 mathjax@3.2.2
           npx playwright install --with-deps ${{ matrix.engine }}
       - name: Test real affected routes and public scoring API in isolated browser storage
         env:
-          TOPIC_RELEASE_BATCH: "1"
+          TOPIC_RELEASE_BATCH: ${{ needs.scope.outputs.sgk_pilot == 'true' && '0' || '1' }}
+          SGK_G10_CHI_PILOT: ${{ needs.scope.outputs.sgk_pilot == 'true' && '1' || '0' }}
           BANK_BROWSER_ENGINE: ${{ matrix.engine }}
           BANK_PROJECTION: ${{ runner.temp }}/thpt-bank-browser/topic-candidate.json
         run: |

@@ -24,7 +24,8 @@ class Dialog extends Element {
 const box={window:{},document:{createElement:tag=>new Element(tag)},location:{pathname:"/thpt-preview/sgk/lop-11/chuong-i/luyen-tap/"},HTMLDialogElement:Dialog};
 vm.runInNewContext(read("docs/assets/javascripts/thpt-golden-runtime-v1.js"),box,{filename:"thpt-golden-runtime-v1.js"});
 const golden=box.window.THPT_GOLDEN_RUNTIME;
-assert.equal(golden.version,"1.1.0");
+assert.equal(golden.version,"1.2.0");
+assert.equal(typeof golden.submitSgkChoices,"function");
 assert.equal(typeof golden.scoreChoice,"function");
 assert.equal(typeof golden.submitTopicChoices,"function");
 assert.equal(Object.isFrozen(golden),true);
