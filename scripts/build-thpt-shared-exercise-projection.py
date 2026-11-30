@@ -629,43 +629,44 @@ def write_topic_release_candidates(topics, out):
 # R01 SGK: the first staged slice has an exact public route contract.
 # Nothing in this candidate is installed into MkDocs or exposed to the browser
 # until the corresponding consumers, scoring boundary and QA are complete.
-_SGK_G10_CHI_PREFIX = "SGK:G10:CHI:"
-_SGK_G10_CHI_ROUTES = {
-    "docs/thpt-preview/sgk/chuong-i/bai-1.md": ("B01:KNOWLEDGE_FIRST_TRY",),
-    "docs/thpt-preview/sgk/chuong-i/bai-2.md": ("B02:KNOWLEDGE_FIRST_TRY",),
-    "docs/thpt-preview/sgk/chuong-i/luyen-tap.md": (
-        "B01:CORE", "B01:PRACTICE", "B02:CORE", "B02:PRACTICE"),
-    "docs/thpt-preview/sgk/chuong-i/tu-kiem-tra-chuong.md": ("SELF_CHECK",),
-    "docs/thpt-preview/thu-vien/tu-luan-chuong-i.md": ("WRITTEN",),
+# Explicit source-bound profiles. No discovery of private assessment routes.
+_SGK_G10_PROFILES = {
+    "CHI": {"roman": "i", "lessons": (1, 2), "topic": "CD01", "count": 43, "end": 14, "practice": 16},
+    "CHII": {"roman": "ii", "lessons": (3, 4), "topic": "CD02", "count": 42, "end": 14, "practice": 16},
 }
-_SGK_G10_CHI_PUBLIC_END = "docs/assets/data/thpt-g10-readiness/CHI.json"
-_SGK_G10_CHI_LEGACY_PRACTICE = "docs/assets/javascripts/thpt-chi-reviewed-formative-v1.js"
 
+def sgk_g10_routes(chapter):
+    profile = _SGK_G10_PROFILES[chapter]
+    roman, lessons = profile["roman"], profile["lessons"]
+    base = f"docs/thpt-preview/sgk/chuong-{roman}/"
+    routes = {base + f"bai-{n}.md": (f"B{n:02d}:KNOWLEDGE_FIRST_TRY",) for n in lessons}
+    routes[base + "luyen-tap.md"] = tuple(f"B{n:02d}:{role}" for n in lessons for role in ("CORE", "PRACTICE"))
+    routes[base + "tu-kiem-tra-chuong.md"] = ("SELF_CHECK",)
+    routes[f"docs/thpt-preview/thu-vien/tu-luan-chuong-{roman}.md"] = ("WRITTEN",)
+    return routes
 
-def build_sgk_g10_chi_candidate(items=None):
-    """Canonical SGK Chapter I candidate and a separate nonpublic delta audit.
-
-    Historic RD1 names are retained ONLY for the exact owner-authorized,
-    already-public Chapter I client self-check. Do not scan private banks or
-    infer public status from an identifier. D6 joins use collection + order.
-    """
+def build_sgk_g10_candidate(chapter, items=None):
+    """Only already-public source-bound SGK chapters; canonical data outside docs."""
+    profile = _SGK_G10_PROFILES[chapter]
     items = record_map() if items is None else items
-    prefix = _SGK_G10_CHI_PREFIX
+    prefix = f"SGK:G10:{chapter}:"
     source_places = [p for p in load(BANK / "placements/sgk-g10.json")
                      if p["collection"].startswith(prefix)]
     route_collections = {path: [prefix + name for name in names]
-                         for path, names in _SGK_G10_CHI_ROUTES.items()}
+                         for path, names in sgk_g10_routes(chapter).items()}
+    legacy_end_path = f"docs/assets/data/thpt-g10-readiness/{chapter}.json"
+    legacy_practice_path = f"docs/assets/javascripts/thpt-{chapter.lower()}-reviewed-formative-v1.js"
     grouped = defaultdict(list)
     for p in source_places:
         grouped[p["collection"]].append(p)
     assert set(grouped) == {k for ks in route_collections.values() for k in ks}
-    legacy_end = load(ROOT / _SGK_G10_CHI_PUBLIC_END)
-    assert legacy_end["chapter"] == "CHI" and legacy_end["scope"] == "SGK_CHAPTER_READINESS"
+    legacy_end = load(ROOT / legacy_end_path)
+    assert legacy_end["chapter"] == chapter and legacy_end["scope"] == "SGK_CHAPTER_READINESS"
     end_ids = [q["item_id"] for q in legacy_end["items"]]
-    assert len(end_ids) == len(set(end_ids)) == 14
-    legacy_practice = projection_records((ROOT / _SGK_G10_CHI_LEGACY_PRACTICE).read_text(encoding="utf-8"))
-    assert len(legacy_practice) == 16 and all(len(v) == 1 for v in legacy_practice.values())
-    topic = build_cd01_projection()["items"]
+    assert len(end_ids) == len(set(end_ids)) == profile["end"]
+    legacy_practice = projection_records((ROOT / legacy_practice_path).read_text(encoding="utf-8"))
+    assert len(legacy_practice) == profile["practice"] and all(len(v) == 1 for v in legacy_practice.values())
+    topic = build_topic_projection(profile["topic"], items=items)["items"]
     public, placements, parity_delta = {}, {}, []
     for collection, ps in sorted(grouped.items()):
         ps = sorted(ps, key=lambda p: p["order"])
@@ -692,8 +693,8 @@ def build_sgk_g10_chi_candidate(items=None):
                 if name == "SELF_CHECK":
                     src = q["source"]
                     assert ident in end_ids and src.get("owner_public_policy") == 662, ident
-                    assert src["public_projection"]["path"] == _SGK_G10_CHI_PUBLIC_END, ident
-                    assert src["public_page"]["path"] == "docs/thpt-preview/sgk/chuong-i/tu-kiem-tra-chuong.md", ident
+                    assert src["public_projection"]["path"] == legacy_end_path, ident
+                    assert src["public_page"]["path"] == f"docs/thpt-preview/sgk/chuong-{profile['roman']}/tu-kiem-tra-chuong.md", ident
                     assert use.get("mode") == "INTERACTIVE_SELF_CHECK" and use.get("reveal") == "AFTER_WHOLE_SUBMISSION" and use.get("hints_before_submission") is False, ident
                     assert bool(p.get("optional")) == bool(next(x for x in legacy_end["items"] if x["item_id"] == ident).get("optional")), ident
                     # The canonical public self-check rubric is review content.
@@ -730,9 +731,10 @@ def build_sgk_g10_chi_candidate(items=None):
         placements[collection] = out
     assert [p["item_id"] for p in placements[prefix + "SELF_CHECK"]] == end_ids
     assert {p["item_id"] for k, ps in placements.items() if k.endswith((":CORE", ":PRACTICE")) for p in ps} == set(legacy_practice)
-    assert len(public) == sum(map(len, placements.values())) == 43
-    assert Counter(q["exercise_type"] for q in public.values()) == {"INTERACTIVE": 41, "WRITTEN": 2}
-    assert Counter(q["interaction"]["type"] for q in public.values() if q["exercise_type"] == "INTERACTIVE") == {"SINGLE_CHOICE": 38, "MULTIPLE_CHOICE": 3}
+    assert len(public) == sum(map(len, placements.values())) == profile["count"]
+    assert Counter(q["exercise_type"] for q in public.values()) == {"INTERACTIVE": profile["count"] - 2, "WRITTEN": 2}
+    expected_types = {"SINGLE_CHOICE": 38, "MULTIPLE_CHOICE": 3} if chapter == "CHI" else {"SINGLE_CHOICE": 38, "MULTIPLE_CHOICE": 2}
+    assert Counter(q["interaction"]["type"] for q in public.values() if q["exercise_type"] == "INTERACTIVE") == expected_types
 
     # Verify actual source bindings by IDs, not a guessed ordinal or UI label.
     routes = {}
@@ -745,17 +747,17 @@ def build_sgk_g10_chi_candidate(items=None):
             marker_ids = re.findall(r'data-thpt-written-canonical="([^"]+)"', raw)
             assert marker_ids == [p["item_id"] for p in placements[keys[0]]], path
         elif keys[0].endswith(":SELF_CHECK"):
-            assert raw.count('data-g10-chapter-selfcheck="CHI"') == 1, path
+            assert raw.count(f'data-g10-chapter-selfcheck="{chapter}"') == 1, path
         else:
             expected = [f"b{int(k.split(':')[-2][1:])}-{k.split(':')[-1].lower()}" for k in keys]
             assert re.findall(r'data-thpt-open-quiz="([^"]+)"', raw) == expected, path
         route_places = {k: placements[k] for k in keys}
         route_ids = {p["item_id"] for ps in route_places.values() for p in ps}
         routes[path] = {"schema": "slm-thpt-shared-exercise-projection-v1",
-                        "status": "SGK_CANDIDATE_NOT_PUBLIC", "grade": 10, "chapter": "CHI",
+                        "status": "SGK_CANDIDATE_NOT_PUBLIC", "grade": 10, "chapter": chapter,
                         "source_route": path, "items": {i: public[i] for i in sorted(route_ids)},
                         "placements": route_places}
-    assert sum(len(p["items"]) for p in routes.values()) == 43
+    assert sum(len(p["items"]) for p in routes.values()) == profile["count"]
     legacy = {i: v[0] for i, v in legacy_practice.items()}
     legacy.update({q["item_id"]: q for q in legacy_end["items"]})
     # Record literal field deltas, not an unsupported semantic equivalence claim.
@@ -769,7 +771,7 @@ def build_sgk_g10_chi_candidate(items=None):
                  "hints": (old.get("hint"), new.get("hints")),
                  "rubric": (old.get("rubric"), new.get("rubric"))}
         delta.append({"item_id": ident, "fields_changed": [k for k, (a, b) in pairs.items() if a != b]})
-    audit = {"status": "INTAKE_ONLY_NOT_PUBLIC", "chapter": "G10:CHI",
+    audit = {"status": "INTAKE_ONLY_NOT_PUBLIC", "chapter": f"G10:{chapter}",
              "legacy_practice_count": len(legacy_practice), "legacy_public_end_count": len(end_ids),
              "legacy_delta": delta, "shared_topic_ids": sorted(set(public) & set(topic)),
              "shared_topic_field_delta": parity_delta,
@@ -777,18 +779,22 @@ def build_sgk_g10_chi_candidate(items=None):
                                       for k, ps in placements.items() if k.endswith(":KNOWLEDGE_FIRST_TRY") for p in ps)}
     # Current reviewed CD01 special-case projection omits this canonical field.
     # Report, do not silently drop it in SGK or claim full parity. R02 must resolve.
-    assert parity_delta == [{"item_id": "THPT-G10-B02-P05", "fields": ["check_again"]}], parity_delta
+    assert parity_delta == ([{"item_id": "THPT-G10-B02-P05", "fields": ["check_again"]}] if chapter == "CHI" else []), parity_delta
     return routes, audit
 
 
-def write_sgk_g10_chi_candidate(out):
-    routes, audit = build_sgk_g10_chi_candidate()
+def build_sgk_g10_chi_candidate(items=None):
+    return build_sgk_g10_candidate("CHI", items)
+
+
+def write_sgk_g10_chi_candidate(out, chapter="CHI"):
+    routes, audit = build_sgk_g10_candidate(chapter)
     out.mkdir(parents=True, exist_ok=True)
     for path, payload in routes.items():
-        name = "sgk-g10-chi-" + Path(path).stem + "-candidate.json"
+        name = "sgk-g10-" + chapter.lower() + "-" + Path(path).stem + "-candidate.json"
         (out / name).write_text(json.dumps(payload, ensure_ascii=False, sort_keys=True, indent=2) + "\n", encoding="utf-8")
-    (out / "sgk-g10-chi-intake-audit.json").write_text(json.dumps(audit, ensure_ascii=False, sort_keys=True, indent=2) + "\n", encoding="utf-8")
-    print("SGK_G10_CHI_CANDIDATE_NOT_PUBLIC", json.dumps({
+    (out / ("sgk-g10-" + chapter.lower() + "-intake-audit.json")).write_text(json.dumps(audit, ensure_ascii=False, sort_keys=True, indent=2) + "\n", encoding="utf-8")
+    print("SGK_G10_" + chapter + "_CANDIDATE_NOT_PUBLIC", json.dumps({
         "routes": {p: len(v["items"]) for p, v in routes.items()},
         "shared_ids": len(audit["shared_topic_ids"]), "parity_delta": audit["shared_topic_field_delta"],
         "d6_joins": audit["first_try_d6_joins"]}, ensure_ascii=False))
@@ -799,15 +805,19 @@ def main():
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--topic-release", nargs="+", metavar="CDXX", help="Only generate exact selected Topic release candidate slices")
     parser.add_argument("--sgk-g10-chi", action="store_true", help="Stage exact SGK G10 Chapter I candidate outside docs; no publication")
+    parser.add_argument("--sgk-g10-chii", action="store_true", help="Stage exact SGK G10 Chapter II candidate outside docs; no publication")
     args = parser.parse_args()
     # This first R01 stage is deliberately non-public, not a second canonical bank.
     out = args.output.resolve()
     assert not out.is_relative_to(ROOT / "docs"), "R01 intake projection must remain outside public docs"
     test_written_source_resolver()
     test_projection_records()
-    if args.sgk_g10_chi:
+    if args.sgk_g10_chi or args.sgk_g10_chii:
         assert not args.topic_release, "Select one candidate mode"
-        write_sgk_g10_chi_candidate(out)
+        if args.sgk_g10_chi:
+            write_sgk_g10_chi_candidate(out)
+        if args.sgk_g10_chii:
+            write_sgk_g10_chi_candidate(out, "CHII")
         return
     if args.topic_release:
         assert len(args.topic_release) == len(set(args.topic_release)), "Duplicate selected Topic"

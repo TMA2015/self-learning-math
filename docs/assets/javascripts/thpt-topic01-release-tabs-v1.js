@@ -16,7 +16,7 @@ const displayShortTopic01=(button,label,full)=>{
 const topic01Ready=part=>{document.documentElement.classList.remove("topic01-boot-pending-"+part);document.documentElement.classList.remove("topic01-boot-fallback-"+part);};
 const topicRoute=location.pathname.match(/\/thpt-preview\/chuyen-de\/cd(0[1-9]|1[0-9]|2[0-2])\/(?:kien-thuc|luyen-tap|tu-kiem-tra)\/(?:index\.html)?$/);
 const bankTopic=topicRoute?"CD"+topicRoute[1]:"CD01";
-const sgkRoute=location.pathname.match(/\/thpt-preview\/(?:sgk\/chuong-i\/(bai-1|bai-2|luyen-tap|tu-kiem-tra-chuong)|thu-vien\/(tu-luan-chuong-i))\/?(?:index\.html)?$/);
+const sgkRoute=window.THPT_GOLDEN_RUNTIME?.sgkRouteContract?.();
 const sgkActive=()=>!!sgkRoute&&!!document.getElementById("slm-sgk-public-bank");
 const rw1Math=()=>sgkActive()?null:bankTopic!=="CD01"?(window.SLMTHPTKnowledgeMath||window.SLMTopicRW1Math):window.SLMTopicRW1Math;
 // SGK pilot: serialize per-wrapper MathJax work as in the Topic renderer.
@@ -251,7 +251,7 @@ const bankWrittenSection=(part)=>{
  if(body.trim())node.append(bankRich(el("div"),writtenLayout(body,part.kind==="rubric")));
  return node;
 };
-const bankSubmissionId=()=>{const bytes=new Uint8Array(16);crypto.getRandomValues(bytes);return "thpt-"+(sgkActive()?"sgk-g10-chi":bankTopic.toLowerCase())+"-"+Array.from(bytes,b=>b.toString(16).padStart(2,"0")).join("")};
+const bankSubmissionId=()=>{const bytes=new Uint8Array(16);crypto.getRandomValues(bytes);return "thpt-"+(sgkActive()?"sgk-g10-"+sgkRoute.chapter.toLowerCase():bankTopic.toLowerCase())+"-"+Array.from(bytes,b=>b.toString(16).padStart(2,"0")).join("")};
 const bankChoices=(root,item,selected,onChange,disabled=false,sgkEnd=false)=>{
  // The existing SGK END shell uses its own answer and choice styling,
  // not the Golden Practice modal fieldset. The canonical input and scorer stay shared.
@@ -281,10 +281,11 @@ const bankReview=(root,item,result,placement=null,includeLink=true,sgkEnd=false)
 };
 const bankReviewLink=(item,placement=null)=>{
  if(sgkActive()){
-  const lessons=[...new Set((item.skill_ids||[]).map(s=>/^G10-B0([12])-/.exec(s)?.[1]).filter(Boolean))];
-  const lesson=/:B0([12]):/.exec(placement?.collection||"")?.[1]||/^THPT-G10-B0([12])-/.exec(item.item_id)?.[1]||(/^THPT-G10-CHI-W0([12])/.exec(item.item_id)?.[1])||(lessons.length===1?lessons[0]:null);
+  const allowed=sgkRoute.lessons.map(String),lessons=[...new Set((item.skill_ids||[]).map(s=>/^G10-B0([1-9])-/.exec(s)?.[1]).filter(s=>allowed.includes(s)))];
+  const candidate=/:B0([1-9]):/.exec(placement?.collection||"")?.[1]||/^THPT-G10-B0([1-9])-/.exec(item.item_id)?.[1]||new RegExp("^THPT-G10-"+sgkRoute.chapter+"-W0([1-9])").exec(item.item_id)?.[1]||(lessons.length===1?lessons[0]:null);
+  const lesson=allowed.includes(candidate)?candidate:null;
   const a=el("a","thpt-r4-remediation-link","↶ Ôn lại kiến thức"+(lesson?" Bài "+lesson:""));
-  a.href=(sgkRoute[2]?"../../sgk/chuong-i/":"../")+(lesson?"bai-"+lesson+"/":"");return a;
+  a.href=(sgkRoute.written?"../../sgk/chuong-"+sgkRoute.roman+"/":"../")+(lesson?"bai-"+lesson+"/":"");return a;
  }
  const p=placement||bankPlacements("PRACTICE").find(p=>p.item_id===item.item_id);
  const candidates=bankPlacements("KNOWLEDGE_FIRST_TRY"),exact=candidates.find(x=>x.outcome_id===p?.outcome_id),related=candidates.find(x=>x.candidate_use?.related_practice_item_ids?.includes(item.item_id));
@@ -668,14 +669,9 @@ window.SLMTopicBank=Object.freeze({
 // no independent record store, no private assessment activation.
 function initSgkBank(){
  if(!sgkActive())return;
- const raw=JSON.parse(document.getElementById("slm-sgk-public-bank").textContent),part=sgkRoute[1]||sgkRoute[2],prefix="SGK:G10:CHI:";
- const collections={
-  "bai-1":["B01:KNOWLEDGE_FIRST_TRY"],"bai-2":["B02:KNOWLEDGE_FIRST_TRY"],
-  "luyen-tap":["B01:CORE","B01:PRACTICE","B02:CORE","B02:PRACTICE"],
-  "tu-kiem-tra-chuong":["SELF_CHECK"],"tu-luan-chuong-i":["WRITTEN"]
- }[part].map(k=>prefix+k);
- const path="docs/thpt-preview/"+(sgkRoute[2]?"thu-vien/":"sgk/chuong-i/")+part+".md";
- if(raw.status!=="SGK_PUBLIC_BANK"||raw.schema!=="slm-thpt-shared-exercise-projection-v1"||raw.grade!==10||raw.chapter!=="CHI"||raw.source_route!==path||
+ const raw=JSON.parse(document.getElementById("slm-sgk-public-bank").textContent),{part,chapter,collections,path,roman,written}=sgkRoute;
+ const label=roman.toUpperCase();
+ if(raw.status!=="SGK_PUBLIC_BANK"||raw.schema!=="slm-thpt-shared-exercise-projection-v1"||raw.grade!==10||raw.chapter!==chapter||raw.source_route!==path||
     Object.keys(raw.placements).length!==collections.length||!collections.every(k=>Array.isArray(raw.placements[k])&&raw.placements[k].length))throw Error("SGK_BANK_ROUTE_HOLD");
  const rows=collections.flatMap(k=>raw.placements[k]);
  if(new Set(rows.map(p=>p.item_id)).size!==rows.length||Object.keys(raw.items).length!==rows.length||
@@ -692,16 +688,20 @@ function initSgkBank(){
  if(part==="luyen-tap"){
   const root=article.querySelector("[data-thpt-practice-hub]"),buttons=[...root.querySelectorAll("[data-thpt-open-quiz]")];
   const groups=collections.map(k=>{
-   const [,lesson,role]=k.match(/:B0([12]):(CORE|PRACTICE)$/),trigger=buttons.find(b=>b.dataset.thptOpenQuiz==="b"+lesson+"-"+role.toLowerCase());
+   const [,lesson,role]=k.match(/:B0([1-9]):(CORE|PRACTICE)$/),trigger=buttons.find(b=>b.dataset.thptOpenQuiz==="b"+lesson+"-"+role.toLowerCase());
    if(!trigger)throw Error("SGK_BANK_CARD_HOLD "+k);
    return {lesson,role,trigger,rows:raw.placements[k]};
   });
   if(buttons.length!==groups.length)throw Error("SGK_BANK_CARD_COUNT_HOLD");
   if(note)note.textContent=rows.length+" câu Core và Luyện tập/Vận dụng. Em tự làm, nộp bài và mở gợi ý hoặc lời giải khi cần.";
-  for(const g of groups){const small=g.trigger.closest(".thpt-r4-practice-card").querySelector("small");if(small)small.textContent="Luyện tập · Ghi nhận kết quả học tập";}
-  const dialog=el("dialog","thpt-r4-practice-dialog topic01-practice-dialog topic-w1-practice-dialog");dialog.dataset.sgkBankDialog="1";dialog.setAttribute("aria-label","Luyện tập Toán 10 Chương I");
+  for(const g of groups){
+   const shell=g.trigger.closest(".thpt-r4-practice-card"),small=shell.querySelector("small"),count=[...shell.querySelectorAll("p")].find(n=>/^\d+ câu/.test(n.textContent.trim()));
+   if(small)small.textContent="Luyện tập · Ghi nhận kết quả học tập";
+   if(count)count.textContent=g.rows.length+(g.role==="CORE"?" câu cơ bản":" câu luyện tập/vận dụng");
+  }
+  const dialog=el("dialog","thpt-r4-practice-dialog topic01-practice-dialog topic-w1-practice-dialog");dialog.dataset.sgkBankDialog="1";dialog.setAttribute("aria-label","Luyện tập Toán 10 Chương "+label);
   const bar=el("div","thpt-r4-modal-top"),badge=el("span","thpt-r4-modal-lesson-badge","1"),heading=el("div","thpt-r4-modal-heading"),title=el("h2");
-  heading.append(el("p","thpt-r4-modal-meta","LỚP 10 · CHƯƠNG I"),title);
+  heading.append(el("p","thpt-r4-modal-meta","LỚP 10 · CHƯƠNG "+label),title);
   const close=el("button","topic01-close","Đóng ×");close.type="button";close.dataset.thptModalClose="";close.setAttribute("aria-label","Đóng bài luyện tập");bar.append(badge,heading,close);
   const body=el("div","thpt-r4-modal-main");dialog.append(bar,body);document.body.append(dialog);
   let group=groups[0],cursor=0,pager;
@@ -724,13 +724,13 @@ function initSgkBank(){
   const requested=new URLSearchParams(location.search).get("item");
   if(requested){const g=groups.find(g=>g.rows.some(p=>p.item_id===requested));if(g)open(g,g.rows.findIndex(p=>p.item_id===requested))}
  }else if(part==="tu-kiem-tra-chuong"){
-  const root=article.querySelector('[data-g10-chapter-selfcheck="CHI"]');if(!root)throw Error("SGK_BANK_END_HOLD");
+  const root=article.querySelector('[data-g10-chapter-selfcheck="'+chapter+'"]');if(!root)throw Error("SGK_BANK_END_HOLD");
   if(note)note.textContent="Tự kiểm tra cuối chương. Em có thể chọn, đổi đáp án và chuyển câu; chỉ sau khi nộp toàn bài mới hiện kết quả, đáp án và lời giải.";
   const progress=el("p","g10sc-progress"),nav=el("div","g10sc-jump"),body=el("section","g10sc-body"),controls=el("div","g10sc-controls");
   const prev=el("button","g10sc-button","Câu trước"),next=el("button","g10sc-button","Câu tiếp");prev.type=next.type="button";
-  controls.append(prev,next);root.replaceChildren(el("h2","g10sc-heading","Tự kiểm tra cuối chương I"),el("p","g10sc-notice","Chọn đáp án cho các câu; chỉ sau khi nộp toàn bài mới hiện kết quả và lời giải."),progress,nav,body,controls);
+  controls.append(prev,next);root.replaceChildren(el("h2","g10sc-heading","Tự kiểm tra cuối chương "+label),el("p","g10sc-notice","Chọn đáp án cho các câu; chỉ sau khi nộp toàn bài mới hiện kết quả và lời giải."),progress,nav,body,controls);
   root.dataset.g10scBound="true";bankSelfcheck(root,rows.map(record),progress,nav,body,controls,prev,next,collections[0]);
- }else if(part==="tu-luan-chuong-i"){
+ }else if(written){
   const jobs=rows.map(p=>{
    const card=article.querySelector('[data-thpt-written-canonical="'+p.item_id+'"]'),h=card?.querySelector("h2");
    // Production assembly wraps the reviewed disclosures in the existing

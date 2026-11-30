@@ -63,17 +63,18 @@ const sgkId="THPT-G10-B03-C01",correct=bankCtx.window.THPT_CHII_REVIEWED_FORMATI
 // shapes at 390/1440px, exact public route projection and CĐ10 modal parity.
 // Retain the existing Topic suite for Topic releases; do not rerun all 22 for
 // this staged pilot. No external requests or production storage.
-async function sgkPilot(){
+async function sgkPilot(chapter){
  const dir=require("node:path").dirname(process.env.BANK_PROJECTION);
- const route="/thpt-preview/sgk/chuong-i/",prefix="SGK:G10:CHI:";
+ const config={CHI:{roman:"i",lessons:[1,2],first:[5,6],total:43,topic:"cd01",shared:"THPT-G10-B01-C01",correct:"A"},CHII:{roman:"ii",lessons:[3,4],first:[5,5],total:42,topic:"cd02",shared:"THPT-G10-B03-C01",correct:"B"}}[chapter];
+ const route="/thpt-preview/sgk/chuong-"+config.roman+"/",prefix="SGK:G10:"+chapter+":",writtenKey="tu-luan-chuong-"+config.roman;
  const specs={
-  "bai-1":{url:route+"bai-1/",n:5},"bai-2":{url:route+"bai-2/",n:6},
+  ...Object.fromEntries(config.lessons.map((n,i)=>["bai-"+n,{url:route+"bai-"+n+"/",n:config.first[i]}])),
   "luyen-tap":{url:route+"luyen-tap/",n:16},"tu-kiem-tra-chuong":{url:route+"tu-kiem-tra-chuong/",n:14},
-  "tu-luan-chuong-i":{url:"/thpt-preview/thu-vien/tu-luan-chuong-i/",n:2}
+  [writtenKey]:{url:"/thpt-preview/thu-vien/"+writtenKey+"/",n:2}
  };
- const candidates=Object.fromEntries(Object.keys(specs).map(k=>[k,JSON.parse(fs.readFileSync(require("node:path").join(dir,"sgk-g10-chi-"+k+"-candidate.json"),"utf8"))]));
+ const candidates=Object.fromEntries(Object.keys(specs).map(k=>[k,JSON.parse(fs.readFileSync(require("node:path").join(dir,"sgk-g10-"+chapter.toLowerCase()+"-"+k+"-candidate.json"),"utf8"))]));
  const allRows=Object.values(candidates).flatMap(x=>Object.values(x.placements).flat());
- assert.equal(allRows.length,43);assert.equal(new Set(allRows.map(p=>p.item_id)).size,43);
+ assert.equal(allRows.length,config.total);assert.equal(new Set(allRows.map(p=>p.item_id)).size,config.total);
  const browser=await ({chromium,webkit}[engine]).launch({headless:true});
  try{for(const width of [390,820,1440]){
   const context=await browser.newContext({viewport:{width,height:900}});
@@ -225,7 +226,7 @@ async function sgkPilot(){
     assert.equal(await card.locator(".topic-w1-stem-label").innerText(),"Đề bài");
     assert(!(await dlg.innerText()).includes("không ghi điểm"));
     const review=await submit(card,q,{retry:p.order===1});
-    const lesson=p.collection.match(/:B0([12]):/)[1];
+    const lesson=p.collection.match(/:B0([1-9]):/)[1];
     assert.equal(await card.locator(".thpt-r4-formative-actions > a").getAttribute("href"),"../bai-"+lesson+"/");
     await review.locator("..").locator("summary").click();await review.waitFor({state:"hidden"});
     const nav=dlg.locator(".thpt-r4-modal-question-nav button");assert.equal(await nav.count(),practice.placements[p.collection].length);
@@ -244,7 +245,7 @@ async function sgkPilot(){
     assert.equal(await raw(),stored,q.item_id+" navigation/focus never writes");
     visited.practice++;
    }
-   for(const k of ["bai-1","bai-2"]){
+   for(const k of config.lessons.map(n=>"bai-"+n)){
     const b=await ready(k),rows=Object.values(b.placements).flat();let followedD6=false;
     for(const p of (width===820?rows:rows.slice(0,1))){
      const q=b.items[p.item_id],card=page.locator('[data-sgk-first-try="'+p.item_id+'"]');
@@ -262,7 +263,7 @@ async function sgkPilot(){
      visited.first++;
     }
    }
-   const written=await ready("tu-luan-chuong-i");
+   const written=await ready(writtenKey);
    for(const p of Object.values(written.placements).flat()){
     const q=written.items[p.item_id],card=page.locator('[data-thpt-written-canonical="'+p.item_id+'"] [data-thpt-canonical-item="'+p.item_id+'"]');
     await card.waitFor({state:"visible"});
@@ -279,13 +280,13 @@ async function sgkPilot(){
    // Compare the same chapter on the actual opt-out build, not another chapter.
    await go("/__sgk-baseline"+route+"tu-kiem-tra-chuong/");
    assert.equal(await page.locator("#slm-sgk-public-bank").count(),0);
-   const legacy=page.locator('[data-g10-chapter-selfcheck="CHI"]');
+   const legacy=page.locator('[data-g10-chapter-selfcheck="'+chapter+'"]');
    await legacy.locator(".g10sc-choice").first().waitFor({state:"visible"});
    const legacyStyle=await endStyle(legacy);
    await legacy.locator("[data-g10sc-final]").click();
    await legacy.locator(".g10sc-review").waitFor({state:"visible"});
    const legacyReviewStyle=await endStyle(legacy,true);
-   const end=await ready("tu-kiem-tra-chuong"),endRows=Object.values(end.placements).flat(),sc=page.locator('[data-g10-chapter-selfcheck="CHI"]');
+   const end=await ready("tu-kiem-tra-chuong"),endRows=Object.values(end.placements).flat(),sc=page.locator('[data-g10-chapter-selfcheck="'+chapter+'"]');
    assert.deepEqual(await endStyle(sc),legacyStyle,"SGK END before/after computed UI");
    const beforeEnd=await raw();await sc.getByRole("button",{name:"Nộp bài",exact:true}).click();assert.equal(await raw(),beforeEnd);
    for(let i=0;i<endRows.length;i++){
@@ -312,25 +313,25 @@ async function sgkPilot(){
    assert.equal(await raw(),afterEnd,"END retry clears UI without a write");
    console.log("PASS SGK END exact legacy UI metrics, report and retry "+engine+" "+width);
    // The same canonical ID from SGK and Topic must be recorded in one history.
-   await go("/thpt-preview/chuyen-de/cd01/luyen-tap/?item=THPT-G10-B01-C01");
-   const same=page.locator('dialog[open] [data-thpt-canonical-item="THPT-G10-B01-C01"]');
+   await go("/thpt-preview/chuyen-de/"+config.topic+"/luyen-tap/?item="+config.shared);
+   const same=page.locator('dialog[open] [data-thpt-canonical-item="'+config.shared+'"]');
    await same.waitFor({state:"visible"});const old=await counts();
-   await same.locator('input[value="A"]').check();await same.locator(".thpt-r4-formative-submit").click();
-   const now=await counts();assert.equal(now.questions["THPT-G10-B01-C01"].attempted,old.questions["THPT-G10-B01-C01"].attempted+1);
+   await same.locator('input[value="'+config.correct+'"]').check();await same.locator(".thpt-r4-formative-submit").click();
+   const now=await counts();assert.equal(now.questions[config.shared].attempted,old.questions[config.shared].attempted+1);
    assert.equal(now.questions.OLD.correct,3);
    // Unchanged SGK ChII and protected official routes cannot use the new writer.
-   for(const path of ["/thpt-preview/sgk/chuong-ii/luyen-tap/","/thpt-preview/sgk/lop-12/chuong-i/tu-kiem-tra-chuong/"]){
+   for(const path of ["/thpt-preview/sgk/chuong-iii/luyen-tap/","/thpt-preview/sgk/lop-12/chuong-i/tu-kiem-tra-chuong/"]){
     await go(path);assert.equal(await page.locator("#slm-sgk-public-bank").count(),0);const before=await raw();
     assert(await page.evaluate(()=>{try{window.THPT_GOLDEN_RUNTIME.submitSgkChoices({mode:"selfcheck",collection:"SGK:G10:CHI:SELF_CHECK",submissionId:"thpt-denied-0000001",responses:{}});return false}catch{return true}}));
     assert.equal(await raw(),before);
    }
-   if(width===820)assert.deepEqual(visited,{practice:16,first:11,written:2,end:14});
+   if(width===820)assert.deepEqual(visited,{practice:16,first:config.first.reduce((a,b)=>a+b,0),written:2,end:14});
    assert.deepEqual(errors,[]);
-   console.log("PASS SGK pilot "+engine+" "+width+"px "+JSON.stringify(visited)+" exact projection, Golden parity, scoring, D6, Written and protected boundary");
+   console.log("PASS SGK "+chapter+" pilot "+engine+" "+width+"px "+JSON.stringify(visited)+" exact projection, Golden parity, scoring, D6, Written and protected boundary");
   }finally{await context.close()}
  }}finally{await browser.close()}
 }
-if(process.env.SGK_G10_CHI_PILOT==="1")sgkPilot().catch(e=>{console.error(e.stack||e);process.exitCode=1});
+if(process.env.SGK_G10_CHI_PILOT==="1")sgkPilot("CHI").then(()=>sgkPilot("CHII")).catch(e=>{console.error(e.stack||e);process.exitCode=1});
 else (async()=>{const browser=await ({chromium,webkit}[engine]).launch({headless:true});
 try{for(const width of [390,820,1440]){
  const context=await browser.newContext({viewport:{width,height:900}});

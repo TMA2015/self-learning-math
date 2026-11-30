@@ -100,23 +100,29 @@
  // SGK R01 staged pilot: only exact already-public Chapter I routes,
  // with a generated route-specific projection. Never use caller-supplied
  // items/keys or relax publicOnly/Topic/protected assessment route guards.
- const sgkPilotRoutes=Object.freeze({
-  "bai-1":{mode:"practice",collections:["B01:KNOWLEDGE_FIRST_TRY"]},
-  "bai-2":{mode:"practice",collections:["B02:KNOWLEDGE_FIRST_TRY"]},
-  "luyen-tap":{mode:"practice",collections:["B01:CORE","B01:PRACTICE","B02:CORE","B02:PRACTICE"]},
-  "tu-kiem-tra-chuong":{mode:"selfcheck",collections:["SELF_CHECK"]}
- });
+ // Explicit enabled-route whitelist, shared with the renderer.
+ const sgkRouteContract=(pathname=location.pathname)=>{
+  const profiles=[{chapter:"CHI",roman:"i",lessons:[1,2]},{chapter:"CHII",roman:"ii",lessons:[3,4]}];
+  for(const p of profiles){
+   const route=pathname.match(new RegExp("/thpt-preview/(?:sgk/chuong-"+p.roman+"/(bai-(?:"+p.lessons.join("|")+")|luyen-tap|tu-kiem-tra-chuong)|thu-vien/(tu-luan-chuong-"+p.roman+"))/?(?:index\\.html)?$"));
+   if(!route)continue;
+   const part=route[1]||route[2],written=!!route[2],prefix="SGK:G10:"+p.chapter+":";
+   const mode=written?"written":part==="tu-kiem-tra-chuong"?"selfcheck":"practice";
+   const suffixes=written?["WRITTEN"]:mode==="selfcheck"?["SELF_CHECK"]:part==="luyen-tap"?p.lessons.flatMap(n=>["CORE","PRACTICE"].map(role=>"B"+String(n).padStart(2,"0")+":"+role)):["B"+part.slice(4).padStart(2,"0")+":KNOWLEDGE_FIRST_TRY"];
+   return {...p,part,written,prefix,mode,collections:suffixes.map(k=>prefix+k),path:"docs/thpt-preview/"+(written?"thu-vien/":"sgk/chuong-"+p.roman+"/")+part+".md"};
+  }
+  return null;
+ };
  const submitSgkChoices=({mode,collection,submissionId,responses,assistance={}})=>{
-  const route=location.pathname.match(/\/thpt-preview\/sgk\/chuong-i\/(bai-1|bai-2|luyen-tap|tu-kiem-tra-chuong)\/?(?:index\.html)?$/);
-  if(!route)fail("not an enabled public SGK learning route");
-  const contract=sgkPilotRoutes[route[1]],prefix="SGK:G10:CHI:";
-  const allowed=contract.collections.map(k=>prefix+k);
+  const contract=sgkRouteContract();
+  if(!contract||contract.written)fail("not an enabled public SGK learning route");
+  const allowed=contract.collections;
   if(mode!==contract.mode||!allowed.includes(collection))fail("SGK route/collection mismatch");
   const node=document.getElementById("slm-sgk-public-bank");
   if(!node)fail("SGK canonical projection unavailable");
   const bank=JSON.parse(node.textContent);
   if(bank.schema!=="slm-thpt-shared-exercise-projection-v1"||bank.status!=="SGK_PUBLIC_BANK"||
-     bank.grade!==10||bank.chapter!=="CHI"||bank.source_route!=="docs/thpt-preview/sgk/chuong-i/"+route[1]+".md"||
+     bank.grade!==10||bank.chapter!==contract.chapter||bank.source_route!==contract.path||
      !bank.placements||!bank.items||Object.keys(bank.placements).length!==allowed.length||
      !allowed.every(k=>Object.prototype.hasOwnProperty.call(bank.placements,k)))fail("SGK public projection mismatch");
   const rows=bank.placements[collection];
@@ -142,5 +148,5 @@
   });
   return persistChoices({mode,submissionId,items,responses,assistance});
  };
- window.THPT_GOLDEN_RUNTIME=Object.freeze({version:"1.2.0",bindDialog,renderNav,bindPager,publicOnly,scoreChoice,submitTopicChoices,submitSgkChoices});
+ window.THPT_GOLDEN_RUNTIME=Object.freeze({version:"1.2.0",bindDialog,renderNav,bindPager,publicOnly,scoreChoice,submitTopicChoices,submitSgkChoices,sgkRouteContract});
 })();

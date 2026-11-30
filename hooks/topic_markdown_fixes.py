@@ -275,10 +275,8 @@ def on_page_markdown(markdown, page, config, files):
 # authority. Cache only in the build process, never as another editable bank.
 _TOPIC_BANK_MODULE = None
 _TOPIC_BANK_PAYLOADS = {}
-_SGK_CHI_CANDIDATES = None
-_SGK_CHI_PREVIEW_ROUTES = frozenset("docs/thpt-preview/" + p for p in (
-    "sgk/chuong-i/bai-1.md", "sgk/chuong-i/bai-2.md", "sgk/chuong-i/luyen-tap.md",
-    "sgk/chuong-i/tu-kiem-tra-chuong.md", "thu-vien/tu-luan-chuong-i.md"))
+_SGK_G10_CANDIDATES = {}
+
 
 
 def _topic_bank_module():
@@ -309,11 +307,15 @@ def on_post_page(output, page, config, **kwargs):
     # Isolated SGK pilot build only until exact consumer/QA and publish scope
     # are approved. Production and other SGK chapters remain unchanged.
     import os
-    global _SGK_CHI_CANDIDATES
-    if os.environ.get("SLM_SGK_G10_CHI_PREVIEW") == "1" and "docs/" + src in _SGK_CHI_PREVIEW_ROUTES:
-        if _SGK_CHI_CANDIDATES is None:
-            _SGK_CHI_CANDIDATES, _ = _topic_bank_module().build_sgk_g10_chi_candidate()
-        record = dict(_SGK_CHI_CANDIDATES["docs/" + src], status="SGK_PUBLIC_BANK")
+    for chapter in ("CHI", "CHII"):
+        if os.environ.get(f"SLM_SGK_G10_{chapter}_PREVIEW") != "1":
+            continue
+        module = _topic_bank_module()
+        if "docs/" + src not in module.sgk_g10_routes(chapter):
+            continue
+        if chapter not in _SGK_G10_CANDIDATES:
+            _SGK_G10_CANDIDATES[chapter], _ = module.build_sgk_g10_candidate(chapter)
+        record = dict(_SGK_G10_CANDIDATES[chapter]["docs/" + src], status="SGK_PUBLIC_BANK")
         payload = json.dumps(record, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
         payload = payload.replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
         if output.count("</body>") != 1 or 'id="slm-sgk-public-bank"' in output:
