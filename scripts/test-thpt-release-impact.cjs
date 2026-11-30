@@ -1144,7 +1144,8 @@ const SGK_G12_END_REVIEWED_BLOBS={...SGK_G11_END_REVIEWED_BLOBS,
  "hooks/topic_markdown_fixes.py":"7534677de25ad116175f0630d3ab075aead0e06e",
  "docs/assets/javascripts/thpt-golden-runtime-v1.js":"f17337e20512de745d3272e69ec79d055c58e61a",
  "docs/assets/javascripts/thpt-topic01-release-tabs-v1.js":"c31ff345c8b3484507f1dbfe32da13b5da6dd0d7",
- "scripts/test-thpt-shared-bank-intake-browser.cjs":"85b36cfdbb4225d9f0de1a159c68037bf86a26ea",
+ "scripts/test-thpt-shared-bank-intake-browser.cjs":"6ced617dd5fa733043db3f254b7cdeddec7a8f3d",
+ "scripts/audit-thpt-shared-bank-live.py":"bb638e80237de4f0e1117eaa91fb19cbbf7bc9ef",
  ".github/workflows/thpt-r4-preview-quality.yml":"85511f09ba425c9c1adb56dd81e0cd29be91a5c1"
 };
 function reuseSgkLegacyEvidence(out,{base,event,ancestor,delta,blobProof=false}){

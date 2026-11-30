@@ -415,11 +415,15 @@ async function sgkPilot(chapter){
      if(skin){
       // Exercise one actual legacy D6 navigation per route; canonical target
       // identities for every item above were checked against the old bank.
-      // Reopen a full submitted state to test the link before clearing it.
+      // The actual href was checked after submit, before resetting the state.
       const target=rows[0].candidate_use.legacy_d6_return_item;
       const urlTarget=url.replace("tu-kiem-tra-chuong/","luyen-tap/#"+target.toLowerCase());
       await go(urlTarget);
-      await page.locator('[id="'+target.toLowerCase()+'"]').waitFor({state:"attached"});
+      // Golden Hub replaces old card anchors with a modal; the hash
+      // must select the exact canonical item, not just exist in the URL.
+      const modal=page.locator('dialog[open][data-g12-golden-dialog] [data-thpt-canonical-item="'+target+'"]');
+      await modal.waitFor({state:"visible"});
+      assert.equal(await modal.getAttribute("data-thpt-canonical-item"),target);
       assert.equal(await raw(),after,"D6 navigation must not write");
      }
      batchCount+=n;

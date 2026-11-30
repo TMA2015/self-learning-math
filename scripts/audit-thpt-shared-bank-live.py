@@ -153,7 +153,7 @@ def stage_sgk_collections(items, placements, topic_items, blob, out):
                          targets and len(targets) == len(keys) == len(orders) and
                          len(set(zip(targets, keys, orders))) == len(targets))
                 if valid:
-                    valid = all(k.startswith(chapter + ":") and k.rsplit(":",1)[-1] in ("CORE", "PRACTICE", "APPLICATION") and
+                    valid = all(k.startswith(":".join(chapter.split(":")[:2]) + ":") and k.rsplit(":",1)[-1] in ("CORE", "PRACTICE", "APPLICATION") and
                                 sum(t["item_id"] == i and t["order"] == n for t in groups.get(k, [])) == 1
                                 for i,k,n in zip(targets,keys,orders))
                 if not valid:
