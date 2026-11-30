@@ -1105,6 +1105,7 @@ const SGK_BANK_SCOPE_REPAIR_FILES=new Set([...SGK_BANK_PILOT_FILES,
 // R01 audit-only extension: read published snapshot, no runtime or data edit.
 const SGK_BANK_LIVE_AUDIT_FILES=new Set([...SGK_BANK_SCOPE_REPAIR_FILES,
  "scripts/audit-thpt-shared-bank-live.py",".github/workflows/thpt-shared-bank-topic-intake.yml"]);
+const SGK_G11_END_FILES=new Set([...SGK_BANK_LIVE_AUDIT_FILES,"docs/assets/javascripts/thpt-g11-reviewed-selfcheck-v1.js"]);
 const exactPaths=(files,allowed)=>files.length===allowed.size&&new Set(files).size===files.length&&files.every(p=>allowed.has(p));
 // The previous exact product tree already passed every legacy suite and both
 // assembled-site browsers. Reuse ONLY that evidence for this QA-only repair.
@@ -1126,9 +1127,19 @@ const SGK_END_BATCH_REVIEWED_BLOBS={
  ".github/workflows/thpt-r4-preview-quality.yml":"00277d9038e752d95eb15b13c8b917267f193324"
 };
 const SGK_END_BATCH_DELTA=new Set([...SGK_QA_LIVE_AUDIT_DELTA,...Object.keys(SGK_END_BATCH_REVIEWED_BLOBS)]);
+const SGK_G11_END_REVIEWED_BLOBS={...SGK_END_BATCH_REVIEWED_BLOBS,
+ "scripts/build-thpt-shared-exercise-projection.py":"890119defd2df65cb63315d96da9baa0557b7fc0",
+ "hooks/topic_markdown_fixes.py":"2f97387198da5554058a470ec18411d8a7f0fc98",
+ "docs/assets/javascripts/thpt-golden-runtime-v1.js":"4af9a3daa1251e284f71ff945bca63fe26c466fc",
+ "docs/assets/javascripts/thpt-topic01-release-tabs-v1.js":"05a46ccd4b31d4b355ec7518506e39f81a6174e4",
+ "docs/assets/javascripts/thpt-g11-reviewed-selfcheck-v1.js":"5b3a33a77759fd18e131e1cba52572b48203de81",
+ "scripts/test-thpt-shared-bank-intake-browser.cjs":"5b133d7a3055ce5c35b110e5ec119200161e104d",
+ ".github/workflows/thpt-r4-preview-quality.yml":"bd209069406358d1aac3cf4037857f8beb5522a4"
+};
+const SGK_G11_END_DELTA=new Set([...SGK_QA_LIVE_AUDIT_DELTA,...Object.keys(SGK_G11_END_REVIEWED_BLOBS)]);
 function reuseSgkLegacyEvidence(out,{base,event,ancestor,delta,blobProof=false}){
  return event==="pull_request"&&out.sgk_pilot==="true"&&base===SGK_QA_VERIFIED_BASE&&ancestor===true&&
-  (exactPaths(delta,SGK_QA_ROUTING_DELTA)||exactPaths(delta,SGK_QA_LIVE_AUDIT_DELTA)||(blobProof===true&&exactPaths(delta,SGK_END_BATCH_DELTA)));
+  (exactPaths(delta,SGK_QA_ROUTING_DELTA)||exactPaths(delta,SGK_QA_LIVE_AUDIT_DELTA)||(blobProof===true&&(exactPaths(delta,SGK_END_BATCH_DELTA)||exactPaths(delta,SGK_G11_END_DELTA))));
 }
 function proveSgkLegacyEvidence(out){
  if(out.sgk_pilot!=="true"||process.env.GITHUB_EVENT_NAME!=="pull_request"||process.env.BASE_SHA!==SGK_QA_VERIFIED_BASE)return false;
@@ -1137,7 +1148,7 @@ function proveSgkLegacyEvidence(out){
  try{
   git("merge-base","--is-ancestor",SGK_QA_VERIFIED_PRODUCT,"HEAD");
   const delta=git("diff","--no-renames","--name-only",SGK_QA_VERIFIED_PRODUCT,"HEAD").split("\n").filter(Boolean);
-  const blobProof=exactPaths(delta,SGK_END_BATCH_DELTA)&&Object.entries(SGK_END_BATCH_REVIEWED_BLOBS).every(([p,sha])=>git("rev-parse","HEAD:"+p)===sha);
+  const blobProof=[[SGK_END_BATCH_DELTA,SGK_END_BATCH_REVIEWED_BLOBS],[SGK_G11_END_DELTA,SGK_G11_END_REVIEWED_BLOBS]].some(([paths,blobs])=>exactPaths(delta,paths)&&Object.entries(blobs).every(([p,sha])=>git("rev-parse","HEAD:"+p)===sha));
   return reuseSgkLegacyEvidence(out,{base:process.env.BASE_SHA,event:process.env.GITHUB_EVENT_NAME,ancestor:true,delta,blobProof});
  }catch(error){console.warn("SGK_LEGACY_SCOPE_UNPROVEN",error.message);return false}
 }
@@ -1147,7 +1158,7 @@ function classify(paths,{manual=false,base="",prIntake=false,sgkPilot=false}={})
  if(!files.length)return {impact:"FULL",full_suite:"true",changed_lessons:"",reason:"EMPTY_DIFF"};
  if(files.some(x=>x.includes("..")||x.includes("\\")||x.startsWith("/")))
   return {impact:"FULL",full_suite:"true",changed_lessons:"",reason:"UNSAFE_PATH"};
- if(sgkPilot&&(exactPaths(files,SGK_BANK_PILOT_FILES)||exactPaths(files,SGK_BANK_SCOPE_REPAIR_FILES)||exactPaths(files,SGK_BANK_LIVE_AUDIT_FILES)))
+ if(sgkPilot&&(exactPaths(files,SGK_BANK_PILOT_FILES)||exactPaths(files,SGK_BANK_SCOPE_REPAIR_FILES)||exactPaths(files,SGK_BANK_LIVE_AUDIT_FILES)||exactPaths(files,SGK_G11_END_FILES)))
   return {impact:"SCOPED_SHARED_BANK_INTAKE_PR",full_suite:"false",changed_lessons:"",reason:"OWNER_1091_PRE_CUTOVER_QA",sgk_pilot:"true"};
  if(isBankCacheDelta(files,base))return {impact:"SCOPED_SHARED_BANK_RELEASE",full_suite:"false",changed_lessons:"",reason:"OWNER_1091_BANK_DEPLOY_RECOVERY"};
  if(isTopicBankBatch(files))return {impact:"SCOPED_SHARED_BANK_RELEASE",full_suite:"false",changed_lessons:"",reason:"OWNER_1091_PRE_CUTOVER_QA"};
@@ -1940,6 +1951,14 @@ function selfTest(){
  assert.equal(reuseSgkLegacyEvidence(auditScope,{...proof,delta:[...SGK_QA_LIVE_AUDIT_DELTA]}),true);
  const endBatchProof={...proof,delta:[...SGK_END_BATCH_DELTA],blobProof:true};
  assert.equal(reuseSgkLegacyEvidence(auditScope,endBatchProof),true);
+ const g11Files=[...SGK_G11_END_FILES],g11Scope=classify(g11Files,{sgkPilot:true});
+ assert.equal(g11Scope.sgk_pilot,"true");
+ assert.equal(classify(g11Files).impact,"FULL");
+ assert.equal(classify(g11Files,{manual:true,sgkPilot:true}).impact,"FULL");
+ const g11Proof={...proof,delta:[...SGK_G11_END_DELTA],blobProof:true};
+ assert.equal(reuseSgkLegacyEvidence(g11Scope,g11Proof),true);
+ assert.equal(reuseSgkLegacyEvidence(g11Scope,{...g11Proof,blobProof:false}),false);
+ assert.equal(reuseSgkLegacyEvidence(g11Scope,{...g11Proof,delta:[...g11Proof.delta,"mkdocs.yml"]}),false);
  assert.equal(reuseSgkLegacyEvidence(auditScope,{...endBatchProof,blobProof:false}),false);
  assert.equal(reuseSgkLegacyEvidence(auditScope,{...endBatchProof,delta:[...endBatchProof.delta,"mkdocs.yml"]}),false);
  assert.equal(reuseSgkLegacyEvidence(auditScope,{...endBatchProof,event:"workflow_dispatch"}),false);

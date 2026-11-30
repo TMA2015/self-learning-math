@@ -837,6 +837,72 @@ def build_sgk_g10_end_candidate(chapter, items=None):
             "status": "SGK_CANDIDATE_NOT_PUBLIC", "grade": 10, "chapter": chapter,
             "source_route": path, "items": records, "placements": {collection: rows}}
 
+# G11 uses the same public END shell; ChI has an explicitly public #662
+# snapshot, the other eight chapters reference existing public Practice.
+_SGK_G11_END_PROFILES = {
+    "CHI": ("i", 20), "CHII": ("ii", 15), "CHIII": ("iii", 12),
+    "CHIV": ("iv", 17), "CHV": ("v", 13), "CHVI": ("vi", 20),
+    "CHVII": ("vii", 18), "CHVIII": ("viii", 20), "CHIX": ("ix", 31),
+}
+
+def sgk_g11_end_route(chapter):
+    return f"docs/thpt-preview/sgk/lop-11/chuong-{_SGK_G11_END_PROFILES[chapter][0]}/tu-kiem-tra-chuong.md"
+
+def build_sgk_g11_end_candidate(chapter, items=None):
+    items = record_map() if items is None else items
+    _, count = _SGK_G11_END_PROFILES[chapter]
+    path = sgk_g11_end_route(chapter)
+    legacy_path = f"docs/assets/data/thpt-g11-selfcheck/{chapter}.json"
+    legacy = load(ROOT / legacy_path)
+    assert legacy["chapter"] == chapter and legacy["scope"] == "SGK_CHAPTER_SELF_CHECK"
+    assert legacy["mastery_credit"] is False and legacy["persist_results"] is False
+    assert legacy["independent_readiness_credit"] is False and legacy["public_client_answer_keys"] is True
+    raw = (ROOT / path).read_text(encoding="utf-8")
+    assert raw.count(f'data-g11-chapter-selfcheck="{chapter}"') == 1
+    collection = f"SGK:G11:{chapter}:SELF_CHECK"
+    all_places = load(BANK / "placements/sgk-g11.json")
+    ps = sorted((p for p in all_places if p["collection"] == collection), key=lambda p: p["order"])
+    assert len(ps) == count and [p["order"] for p in ps] == list(range(1,count+1))
+    ids = [p["item_id"] for p in ps]
+    assert len(set(ids)) == count
+    if chapter == "CHI":
+        old_ids = [q["item_id"] for q in legacy["items"]]
+    else:
+        assert legacy["mode"] == "PUBLIC_CANONICAL_REFERENCE_ONLY"
+        old_ids = legacy["item_refs"]
+    assert ids == old_ids
+    records, rows, old_banks = {}, [], {}
+    for p in ps:
+        ident = p["item_id"]
+        q = items[ident]
+        src, use = q["source"], p.get("candidate_use") or {}
+        assert q["exercise_type"] == "INTERACTIVE", ident
+        if chapter == "CHI":
+            assert src.get("owner_public_policy") == 662, ident
+            assert src["public_projection"]["path"] == legacy_path and src["public_page"]["path"] == path, ident
+        else:
+            # Both canonical membership and the exact reviewed legacy public
+            # record are required. Never fall back to an independent RD1 item.
+            assert any(t["item_id"] == ident and t["collection"].startswith(f"SGK:G11:{chapter}:") and
+                       t["collection"].endswith((":CORE",":PRACTICE",":APPLICATION")) for t in all_places), ident
+            pp = src["public_projection"]["path"]
+            assert pp.startswith("docs/assets/javascripts/") and pp.endswith(".js"), ident
+            if pp not in old_banks:
+                old_banks[pp] = projection_records((ROOT / pp).read_text(encoding="utf-8"))
+            matches = old_banks[pp].get(ident, [])
+            assert len(matches) == 1 and matches[0].get("exposure") == "FORMATIVE_ONLY", (ident, pp)
+        assert use.get("mode") == "INTERACTIVE_SELF_CHECK" and use.get("reveal") == "AFTER_WHOLE_SUBMISSION" and use.get("hints_before_submission") is False, ident
+        validate_choice(q)
+        record = {k: q[k] for k in _PUBLIC_ITEM_FIELDS if k in q}
+        if q.get("rubric"):
+            record["rubric"] = q["rubric"]
+        records[ident] = record
+        row = {k: p[k] for k in ("collection","order","item_id","skill_id","optional") if k in p}
+        row.update(role="SGK_PUBLIC_SELF_CHECK",candidate_use={"mode":"INTERACTIVE_SELF_CHECK","reveal":"AFTER_WHOLE_SUBMISSION","hints_before_submission":False})
+        rows.append(row)
+    return {"schema":"slm-thpt-shared-exercise-projection-v1","status":"SGK_CANDIDATE_NOT_PUBLIC",
+            "grade":11,"chapter":chapter,"source_route":path,"items":records,"placements":{collection:rows}}
+
 def build_sgk_g10_chi_candidate(items=None):
     return build_sgk_g10_candidate("CHI", items)
 
@@ -861,13 +927,14 @@ def main():
     parser.add_argument("--sgk-g10-chi", action="store_true", help="Stage exact SGK G10 Chapter I candidate outside docs; no publication")
     parser.add_argument("--sgk-g10-chii", action="store_true", help="Stage exact SGK G10 Chapter II candidate outside docs; no publication")
     parser.add_argument("--sgk-g10-end-batch", action="store_true", help="Stage seven additional G10 public END routes, outside docs")
+    parser.add_argument("--sgk-g11-end-batch", action="store_true", help="Stage nine G11 public END routes, outside docs")
     args = parser.parse_args()
     # This first R01 stage is deliberately non-public, not a second canonical bank.
     out = args.output.resolve()
     assert not out.is_relative_to(ROOT / "docs"), "R01 intake projection must remain outside public docs"
     test_written_source_resolver()
     test_projection_records()
-    if args.sgk_g10_chi or args.sgk_g10_chii or args.sgk_g10_end_batch:
+    if args.sgk_g10_chi or args.sgk_g10_chii or args.sgk_g10_end_batch or args.sgk_g11_end_batch:
         assert not args.topic_release, "Select one candidate mode"
         if args.sgk_g10_chi:
             write_sgk_g10_chi_candidate(out)
@@ -884,6 +951,17 @@ def main():
                     json.dumps(payload, ensure_ascii=False, sort_keys=True, indent=2) + "\n", encoding="utf-8")
             assert total == 115
             print("SGK_G10_END_BATCH_CANDIDATE_NOT_PUBLIC", total)
+        if args.sgk_g11_end_batch:
+            out.mkdir(parents=True, exist_ok=True)
+            items = record_map()
+            total = 0
+            for chapter in _SGK_G11_END_PROFILES:
+                payload = build_sgk_g11_end_candidate(chapter, items)
+                total += len(payload["items"])
+                (out / ("sgk-g11-" + chapter.lower() + "-tu-kiem-tra-chuong-candidate.json")).write_text(
+                    json.dumps(payload, ensure_ascii=False, sort_keys=True, indent=2) + "\n", encoding="utf-8")
+            assert total == 166
+            print("SGK_G11_END_BATCH_CANDIDATE_NOT_PUBLIC", total)
         return
     if args.topic_release:
         assert len(args.topic_release) == len(set(args.topic_release)), "Duplicate selected Topic"

@@ -251,7 +251,7 @@ const bankWrittenSection=(part)=>{
  if(body.trim())node.append(bankRich(el("div"),writtenLayout(body,part.kind==="rubric")));
  return node;
 };
-const bankSubmissionId=()=>{const bytes=new Uint8Array(16);crypto.getRandomValues(bytes);return "thpt-"+(sgkActive()?"sgk-g10-"+sgkRoute.chapter.toLowerCase():bankTopic.toLowerCase())+"-"+Array.from(bytes,b=>b.toString(16).padStart(2,"0")).join("")};
+const bankSubmissionId=()=>{const bytes=new Uint8Array(16);crypto.getRandomValues(bytes);return "thpt-"+(sgkActive()?"sgk-g"+sgkRoute.grade+"-"+sgkRoute.chapter.toLowerCase():bankTopic.toLowerCase())+"-"+Array.from(bytes,b=>b.toString(16).padStart(2,"0")).join("")};
 const bankChoices=(root,item,selected,onChange,disabled=false,sgkEnd=false)=>{
  // The existing SGK END shell uses its own answer and choice styling,
  // not the Golden Practice modal fieldset. The canonical input and scorer stay shared.
@@ -281,8 +281,8 @@ const bankReview=(root,item,result,placement=null,includeLink=true,sgkEnd=false)
 };
 const bankReviewLink=(item,placement=null)=>{
  if(sgkActive()){
-  const allowed=sgkRoute.lessons.map(String),asLesson=m=>m?String(Number(m[1])):null,lessons=[...new Set((item.skill_ids||[]).map(s=>asLesson(/^G10-B(\d{2})-/.exec(s))).filter(s=>allowed.includes(s)))];
-  const candidate=asLesson(/:B(\d{2}):/.exec(placement?.collection||""))||asLesson(/^THPT-G10-B(\d{2})-/.exec(item.item_id))||asLesson(new RegExp("^THPT-G10-"+sgkRoute.chapter+"-W(\\d{2})").exec(item.item_id))||(lessons.length===1?lessons[0]:null);
+  const allowed=sgkRoute.lessons.map(String),asLesson=m=>m?String(Number(m[1])):null,lessons=[...new Set((item.skill_ids||[]).map(s=>asLesson(new RegExp("^G"+sgkRoute.grade+"-B(\\d{2})-").exec(s))).filter(s=>allowed.includes(s)))];
+  const candidate=asLesson(/:B(\d{2}):/.exec(placement?.collection||""))||asLesson(new RegExp("^THPT-G"+sgkRoute.grade+"-(?:"+sgkRoute.chapter+"-)?B(\\d{2})-").exec(item.item_id))||asLesson(new RegExp("^THPT-G10-"+sgkRoute.chapter+"-W(\\d{2})").exec(item.item_id))||(lessons.length===1?lessons[0]:null);
   const lesson=allowed.includes(candidate)?candidate:null;
   const a=el("a","thpt-r4-remediation-link","↶ Ôn lại kiến thức"+(lesson?" Bài "+lesson:""));
   a.href=(sgkRoute.written?"../../sgk/chuong-"+sgkRoute.roman+"/":"../")+(lesson?"bai-"+lesson+"/":"");return a;
@@ -669,9 +669,9 @@ window.SLMTopicBank=Object.freeze({
 // no independent record store, no private assessment activation.
 function initSgkBank(){
  if(!sgkActive())return;
- const raw=JSON.parse(document.getElementById("slm-sgk-public-bank").textContent),{part,chapter,collections,path,roman,written}=sgkRoute;
+ const raw=JSON.parse(document.getElementById("slm-sgk-public-bank").textContent),{grade,part,chapter,collections,path,roman,written}=sgkRoute;
  const label=roman.toUpperCase();
- if(raw.status!=="SGK_PUBLIC_BANK"||raw.schema!=="slm-thpt-shared-exercise-projection-v1"||raw.grade!==10||raw.chapter!==chapter||raw.source_route!==path||
+ if(raw.status!=="SGK_PUBLIC_BANK"||raw.schema!=="slm-thpt-shared-exercise-projection-v1"||raw.grade!==grade||raw.chapter!==chapter||raw.source_route!==path||
     Object.keys(raw.placements).length!==collections.length||!collections.every(k=>Array.isArray(raw.placements[k])&&raw.placements[k].length))throw Error("SGK_BANK_ROUTE_HOLD");
  const rows=collections.flatMap(k=>raw.placements[k]);
  if(new Set(rows.map(p=>p.item_id)).size!==rows.length||Object.keys(raw.items).length!==rows.length||
@@ -724,7 +724,7 @@ function initSgkBank(){
   const requested=new URLSearchParams(location.search).get("item");
   if(requested){const g=groups.find(g=>g.rows.some(p=>p.item_id===requested));if(g)open(g,g.rows.findIndex(p=>p.item_id===requested))}
  }else if(part==="tu-kiem-tra-chuong"){
-  const root=article.querySelector('[data-g10-chapter-selfcheck="'+chapter+'"]');if(!root)throw Error("SGK_BANK_END_HOLD");
+  const root=article.querySelector('[data-g'+grade+'-chapter-selfcheck="'+chapter+'"]');if(!root)throw Error("SGK_BANK_END_HOLD");
   if(note)note.textContent="Tự kiểm tra cuối chương. Em có thể chọn, đổi đáp án và chuyển câu; chỉ sau khi nộp toàn bài mới hiện kết quả, đáp án và lời giải.";
   const progress=el("p","g10sc-progress"),nav=el("div","g10sc-jump"),body=el("section","g10sc-body"),controls=el("div","g10sc-controls");
   const prev=el("button","g10sc-button","Câu trước"),next=el("button","g10sc-button","Câu tiếp");prev.type=next.type="button";

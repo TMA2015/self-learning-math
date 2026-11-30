@@ -109,7 +109,7 @@
    const part=route[1]||route[2],written=!!route[2],prefix="SGK:G10:"+p.chapter+":";
    const mode=written?"written":part==="tu-kiem-tra-chuong"?"selfcheck":"practice";
    const suffixes=written?["WRITTEN"]:mode==="selfcheck"?["SELF_CHECK"]:part==="luyen-tap"?p.lessons.flatMap(n=>["CORE","PRACTICE"].map(role=>"B"+String(n).padStart(2,"0")+":"+role)):["B"+part.slice(4).padStart(2,"0")+":KNOWLEDGE_FIRST_TRY"];
-   return {...p,part,written,prefix,mode,collections:suffixes.map(k=>prefix+k),path:"docs/thpt-preview/"+(written?"thu-vien/":"sgk/chuong-"+p.roman+"/")+part+".md"};
+   return {...p,grade:10,part,written,prefix,mode,collections:suffixes.map(k=>prefix+k),path:"docs/thpt-preview/"+(written?"thu-vien/":"sgk/chuong-"+p.roman+"/")+part+".md"};
   }
   // Only public END routes for the additional seven chapters. No implicit
   // authorization of their practice, knowledge, Written, or official assessment.
@@ -117,7 +117,14 @@
   for(const [chapter,roman,lessons] of ends){
    if(new RegExp("/thpt-preview/sgk/chuong-"+roman+"/tu-kiem-tra-chuong/?(?:index\\.html)?$").test(pathname)){
     const prefix="SGK:G10:"+chapter+":";
-    return {chapter,roman,lessons,part:"tu-kiem-tra-chuong",written:false,prefix,mode:"selfcheck",collections:[prefix+"SELF_CHECK"],path:"docs/thpt-preview/sgk/chuong-"+roman+"/tu-kiem-tra-chuong.md"};
+    return {grade:10,chapter,roman,lessons,part:"tu-kiem-tra-chuong",written:false,prefix,mode:"selfcheck",collections:[prefix+"SELF_CHECK"],path:"docs/thpt-preview/sgk/chuong-"+roman+"/tu-kiem-tra-chuong.md"};
+   }
+  }
+  const g11=[["CHI","i",[1,2,3,4]],["CHII","ii",[5,6,7]],["CHIII","iii",[8,9]],["CHIV","iv",[10,11,12,13,14]],["CHV","v",[15,16,17]],["CHVI","vi",[18,19,20,21]],["CHVII","vii",[22,23,24,25,26,27]],["CHVIII","viii",[28,29,30]],["CHIX","ix",[31,32,33]]];
+  for(const [chapter,roman,lessons] of g11){
+   if(new RegExp("/thpt-preview/sgk/lop-11/chuong-"+roman+"/tu-kiem-tra-chuong/?(?:index\\.html)?$").test(pathname)){
+    const prefix="SGK:G11:"+chapter+":";
+    return {grade:11,chapter,roman,lessons,part:"tu-kiem-tra-chuong",written:false,prefix,mode:"selfcheck",collections:[prefix+"SELF_CHECK"],path:"docs/thpt-preview/sgk/lop-11/chuong-"+roman+"/tu-kiem-tra-chuong.md"};
    }
   }
   return null;
@@ -131,7 +138,7 @@
   if(!node)fail("SGK canonical projection unavailable");
   const bank=JSON.parse(node.textContent);
   if(bank.schema!=="slm-thpt-shared-exercise-projection-v1"||bank.status!=="SGK_PUBLIC_BANK"||
-     bank.grade!==10||bank.chapter!==contract.chapter||bank.source_route!==contract.path||
+     bank.grade!==contract.grade||bank.chapter!==contract.chapter||bank.source_route!==contract.path||
      !bank.placements||!bank.items||Object.keys(bank.placements).length!==allowed.length||
      !allowed.every(k=>Object.prototype.hasOwnProperty.call(bank.placements,k)))fail("SGK public projection mismatch");
   const rows=bank.placements[collection];

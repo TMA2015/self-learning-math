@@ -547,13 +547,13 @@ jobs:
           python -m pip install --disable-pip-version-check mkdocs-material
           python3 scripts/build-thpt-shared-exercise-projection.py --output "$RUNNER_TEMP/thpt-bank-browser"
           if [[ "${{ needs.scope.outputs.sgk_pilot }}" == "true" ]]; then
-            python3 scripts/build-thpt-shared-exercise-projection.py --output "$RUNNER_TEMP/thpt-bank-browser" --sgk-g10-chi --sgk-g10-chii --sgk-g10-end-batch
+            python3 scripts/build-thpt-shared-exercise-projection.py --output "$RUNNER_TEMP/thpt-bank-browser" --sgk-g10-chi --sgk-g10-chii --sgk-g10-end-batch --sgk-g11-end-batch
             # Same source tree, legacy SGK renderer with the pilot flag absent.
-            env -u SLM_SGK_G10_CHI_PREVIEW -u SLM_SGK_G10_CHII_PREVIEW -u SLM_SGK_G10_END_BATCH_PREVIEW mkdocs build --strict --config-file mkdocs.thpt-preview.yml --site-dir site-sgk-baseline
-            SLM_SGK_G10_CHI_PREVIEW=1 SLM_SGK_G10_CHII_PREVIEW=1 SLM_SGK_G10_END_BATCH_PREVIEW=1 mkdocs build --strict --config-file mkdocs.thpt-preview.yml --site-dir site-thpt-preview
+            env -u SLM_SGK_G10_CHI_PREVIEW -u SLM_SGK_G10_CHII_PREVIEW -u SLM_SGK_G10_END_BATCH_PREVIEW -u SLM_SGK_G11_END_BATCH_PREVIEW mkdocs build --strict --config-file mkdocs.thpt-preview.yml --site-dir site-sgk-baseline
+            SLM_SGK_G10_CHI_PREVIEW=1 SLM_SGK_G10_CHII_PREVIEW=1 SLM_SGK_G10_END_BATCH_PREVIEW=1 SLM_SGK_G11_END_BATCH_PREVIEW=1 mkdocs build --strict --config-file mkdocs.thpt-preview.yml --site-dir site-thpt-preview
             # Rehearse the existing production assembly, without publication.
             # Browser QA below serves the final combined site, not intermediate HTML.
-            env -u SLM_SGK_G10_CHI_PREVIEW -u SLM_SGK_G10_CHII_PREVIEW -u SLM_SGK_G10_END_BATCH_PREVIEW mkdocs build --strict
+            env -u SLM_SGK_G10_CHI_PREVIEW -u SLM_SGK_G10_CHII_PREVIEW -u SLM_SGK_G10_END_BATCH_PREVIEW -u SLM_SGK_G11_END_BATCH_PREVIEW mkdocs build --strict
             node scripts/test-thpt-topic01-release-intake.cjs --built
             node scripts/assemble-thpt-site.cjs
             node scripts/guard-w9-candidate-publication-r1.js --release-check
@@ -563,14 +563,14 @@ jobs:
           root = Path("site")
           candidates = Path(os.environ["RUNNER_TEMP"]) / "thpt-bank-browser"
           expected = {}
-          for candidate in sorted(candidates.glob("sgk-g10-*-candidate.json")):
+          for candidate in sorted(candidates.glob("sgk-g1[01]-*-candidate.json")):
               q = json.loads(candidate.read_text(encoding="utf-8"))
               route = q["source_route"].removeprefix("docs/").removesuffix(".md")
               expected[root / route / "index.html"] = dict(q, status="SGK_PUBLIC_BANK")
-          assert len(expected) == 17
+          assert len(expected) == 26
           assets = ["assets/javascripts/" + a for a in (
               "thpt-golden-runtime-v1.js", "thpt-topic01-release-tabs-v1.js",
-              "thpt-r4-preview.js", "thpt-g10-reviewed-selfcheck-v1.js")]
+              "thpt-r4-preview.js", "thpt-g10-reviewed-selfcheck-v1.js", "thpt-g11-reviewed-selfcheck-v1.js")]
           found = set()
           for path in root.rglob("*.html"):
               html = path.read_text(encoding="utf-8")
@@ -584,8 +584,8 @@ jobs:
                   version = hashlib.sha256((root / asset).read_bytes()).hexdigest()[:16]
                   assert html.count(asset + "?v=" + version + '"') == 1, (path, asset)
           assert found == set(expected), (found, set(expected))
-          assert sum(len(q["items"]) for q in expected.values()) == 200
-          print("PASS final combined SGK projection: exact 17 routes, 200 items, hashed runtime assets, no additional public bank routes")
+          assert sum(len(q["items"]) for q in expected.values()) == 366
+          print("PASS final combined SGK projection: exact 26 routes, 366 items, hashed runtime assets, no additional public bank routes")
           PY
             # QA-only reference; never part of the verified publication artifact.
             ln -s "$(realpath site-sgk-baseline)" site/__sgk-baseline

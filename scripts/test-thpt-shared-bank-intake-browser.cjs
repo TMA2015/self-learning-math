@@ -327,17 +327,17 @@ async function sgkPilot(chapter){
    }
    if(chapter==="CHII"){
     let batchCount=0;
-    for(const [ch,roman,n] of [["CHIII","iii",14],["CHIV","iv",21],["CHV","v",18],["CHVI","vi",20],["CHVII","vii",22],["CHVIII","viii",14],["CHIX","ix",6]]){
-     const url="/thpt-preview/sgk/chuong-"+roman+"/tu-kiem-tra-chuong/";
-     const candidate=JSON.parse(fs.readFileSync(require("node:path").join(dir,"sgk-g10-"+ch.toLowerCase()+"-tu-kiem-tra-chuong-candidate.json"),"utf8"));
-     const collection="SGK:G10:"+ch+":SELF_CHECK",rows=candidate.placements[collection];
+    for(const [grade,ch,roman,n] of [[10,"CHIII","iii",14],[10,"CHIV","iv",21],[10,"CHV","v",18],[10,"CHVI","vi",20],[10,"CHVII","vii",22],[10,"CHVIII","viii",14],[10,"CHIX","ix",6],[11,"CHI","i",20],[11,"CHII","ii",15],[11,"CHIII","iii",12],[11,"CHIV","iv",17],[11,"CHV","v",13],[11,"CHVI","vi",20],[11,"CHVII","vii",18],[11,"CHVIII","viii",20],[11,"CHIX","ix",31]]){
+     const url="/thpt-preview/sgk/"+(grade===11?"lop-11/":"")+"chuong-"+roman+"/tu-kiem-tra-chuong/";
+     const candidate=JSON.parse(fs.readFileSync(require("node:path").join(dir,"sgk-g"+grade+"-"+ch.toLowerCase()+"-tu-kiem-tra-chuong-candidate.json"),"utf8"));
+     const collection="SGK:G"+grade+":"+ch+":SELF_CHECK",rows=candidate.placements[collection];
      assert.equal(rows.length,n);
-     const rootSelector='[data-g10-chapter-selfcheck="'+ch+'"]';
+     const rootSelector='[data-g'+grade+'-chapter-selfcheck="'+ch+'"]';
      // Legacy shell can start with manual or true/false tasks. Compare only
      // common controls; the input contract deliberately changes to choices.
      const shellStyle=async root=>root.evaluate(n=>{
       const get=(selector,props)=>{const e=n.matches(selector)?n:n.querySelector(selector),s=getComputedStyle(e);return props.map(p=>s[p])};
-      return {shell:get("[data-g10-chapter-selfcheck]",["maxWidth","padding","borderRadius","fontSize"]),
+      return {shell:get("[data-g10-chapter-selfcheck],[data-g11-chapter-selfcheck]",["maxWidth","padding","borderRadius","fontSize"]),
        heading:get(".g10sc-heading",["fontSize","marginBottom"]),
        notice:get(".g10sc-notice",["fontSize","lineHeight","marginBottom"]),
        nav:get(".g10sc-jump",["gap","paddingTop","borderBottomWidth"]),
@@ -401,9 +401,9 @@ async function sgkPilot(chapter){
      await root.getByRole("button",{name:"Làm lại",exact:true}).click();
      assert.equal(await root.locator("input:checked,[data-cd01-bank-review]").count(),0);assert.equal(await raw(),after);
      batchCount+=n;
-     console.log("PASS SGK G10 "+ch+" public END "+engine+" "+width+"px "+n+" canonical items, mixed scoring and receipt");
+     console.log("PASS SGK G"+grade+" "+ch+" public END "+engine+" "+width+"px "+n+" canonical items, mixed scoring and receipt");
     }
-    assert.equal(batchCount,115);
+    assert.equal(batchCount,281);
    }
    if(width===820)assert.deepEqual(visited,{practice:16,first:config.first.reduce((a,b)=>a+b,0),written:2,end:14});
    assert.deepEqual(errors,[]);

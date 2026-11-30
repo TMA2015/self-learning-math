@@ -307,9 +307,10 @@ def on_post_page(output, page, config, **kwargs):
     # Isolated SGK pilot build only until exact consumer/QA and publish scope
     # are approved. Production and other SGK chapters remain unchanged.
     import os
-    for chapter in ("CHI", "CHII", "CHIII", "CHIV", "CHV", "CHVI", "CHVII", "CHVIII", "CHIX"):
-        pilot = chapter in ("CHI", "CHII")
-        flag = f"SLM_SGK_G10_{chapter}_PREVIEW" if pilot else "SLM_SGK_G10_END_BATCH_PREVIEW"
+    for grade, chapter in [(g,c) for g in (10,11) for c in ("CHI","CHII","CHIII","CHIV","CHV","CHVI","CHVII","CHVIII","CHIX")]:
+        pilot = grade == 10 and chapter in ("CHI", "CHII")
+        flag = f"SLM_SGK_G10_{chapter}_PREVIEW" if pilot else f"SLM_SGK_G{grade}_END_BATCH_PREVIEW"
+        cache_key = (grade,chapter)
         if os.environ.get(flag) != "1":
             continue
         module = _topic_bank_module()
@@ -317,15 +318,17 @@ def on_post_page(output, page, config, **kwargs):
         if pilot:
             if path not in module.sgk_g10_routes(chapter):
                 continue
-            if chapter not in _SGK_G10_CANDIDATES:
-                _SGK_G10_CANDIDATES[chapter], _ = module.build_sgk_g10_candidate(chapter)
-            payload_record = _SGK_G10_CANDIDATES[chapter][path]
+            if cache_key not in _SGK_G10_CANDIDATES:
+                _SGK_G10_CANDIDATES[cache_key], _ = module.build_sgk_g10_candidate(chapter)
+            payload_record = _SGK_G10_CANDIDATES[cache_key][path]
         else:
-            if path != module.sgk_g10_end_route(chapter):
+            route = module.sgk_g10_end_route if grade == 10 else module.sgk_g11_end_route
+            builder = module.build_sgk_g10_end_candidate if grade == 10 else module.build_sgk_g11_end_candidate
+            if path != route(chapter):
                 continue
-            if chapter not in _SGK_G10_CANDIDATES:
-                _SGK_G10_CANDIDATES[chapter] = {path: module.build_sgk_g10_end_candidate(chapter)}
-            payload_record = _SGK_G10_CANDIDATES[chapter][path]
+            if cache_key not in _SGK_G10_CANDIDATES:
+                _SGK_G10_CANDIDATES[cache_key] = {path: builder(chapter)}
+            payload_record = _SGK_G10_CANDIDATES[cache_key][path]
         record = dict(payload_record, status="SGK_PUBLIC_BANK")
         payload = json.dumps(record, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
         payload = payload.replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
@@ -339,7 +342,8 @@ def on_post_page(output, page, config, **kwargs):
         for asset in ("assets/javascripts/thpt-golden-runtime-v1.js",
                       "assets/javascripts/thpt-topic01-release-tabs-v1.js",
                       "assets/javascripts/thpt-r4-preview.js",
-                      "assets/javascripts/thpt-g10-reviewed-selfcheck-v1.js"):
+                      "assets/javascripts/thpt-g10-reviewed-selfcheck-v1.js",
+                      "assets/javascripts/thpt-g11-reviewed-selfcheck-v1.js"):
             version = hashlib.sha256((root / asset).read_bytes()).hexdigest()[:16]
             pattern = r'(src="[^"]*' + re.escape(asset) + r')(?:\?v=[a-f0-9]{16})?"'
             output, count = re.subn(pattern, lambda m: m[1] + "?v=" + version + '"', output)
