@@ -703,7 +703,7 @@ function initSgkBank(){
  if(part==="luyen-tap"){
   const root=article.querySelector("[data-thpt-practice-hub]"),buttons=[...root.querySelectorAll("[data-thpt-open-quiz]")];
   const groups=collections.filter(k=>!k.endsWith(":APPLICATION")).map(k=>{
-   const [,number,role]=k.match(/:B(\d{2}):(CORE|PRACTICE)$/),lesson=String(Number(number)),trigger=buttons.find(b=>b.dataset.thptOpenQuiz==="b"+lesson+"-"+role.toLowerCase());
+   const [,number,role]=k.match(/:B(\d{2}):(CORE|PRACTICE)$/),lesson=String(Number(number)),trigger=buttons.find(b=>b.dataset.thptOpenQuiz===(grade===11?"g11-":"")+"b"+lesson+"-"+role.toLowerCase());
    if(!trigger)throw Error("SGK_BANK_CARD_HOLD "+k);
    const application=k.replace(/:PRACTICE$/,":APPLICATION");
    return {lesson,role,trigger,rows:role==="PRACTICE"?[...raw.placements[k],...(application!==k?raw.placements[application]||[]:[])]:raw.placements[k]};
@@ -715,9 +715,9 @@ function initSgkBank(){
    if(small)small.textContent="Luyện tập · Ghi nhận kết quả học tập";
    if(count)count.textContent=g.rows.length+(g.role==="CORE"?" câu cơ bản":" câu luyện tập/vận dụng");
   }
-  const dialog=el("dialog","thpt-r4-practice-dialog topic01-practice-dialog topic-w1-practice-dialog");dialog.dataset.sgkBankDialog="1";dialog.setAttribute("aria-label","Luyện tập Toán 10 Chương "+label);
+  const dialog=el("dialog","thpt-r4-practice-dialog topic01-practice-dialog topic-w1-practice-dialog");dialog.dataset.sgkBankDialog="1";dialog.setAttribute("aria-label","Luyện tập Toán "+grade+" Chương "+label);
   const bar=el("div","thpt-r4-modal-top"),badge=el("span","thpt-r4-modal-lesson-badge","1"),heading=el("div","thpt-r4-modal-heading"),title=el("h2");
-  heading.append(el("p","thpt-r4-modal-meta","LỚP 10 · CHƯƠNG "+label),title);
+  heading.append(el("p","thpt-r4-modal-meta","LỚP "+grade+" · CHƯƠNG "+label),title);
   const close=el("button","topic01-close","Đóng ×");close.type="button";close.dataset.thptModalClose="";close.setAttribute("aria-label","Đóng bài luyện tập");bar.append(badge,heading,close);
   const body=el("div","thpt-r4-modal-main");dialog.append(bar,body);document.body.append(dialog);
   let group=groups[0],cursor=0,pager;
