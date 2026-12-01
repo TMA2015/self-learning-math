@@ -231,6 +231,13 @@ def _short_thpt_knowledge_labels(markdown: str) -> str:
 def on_page_markdown(markdown, page, config, files):
     src_path = getattr(getattr(page, "file", None), "src_path", "") or ""
     if _is_thpt_knowledge_page(src_path):
+        import os
+        if os.environ.get("SLM_SGK_G10_FIRST_TRY_PREVIEW")=="1":
+            module=_topic_bank_module()
+            collection=module.sgk_g10_first_try_collection("docs/"+src_path)
+            if collection:
+                ps=sorted((p for p in module.load(module.BANK/"placements/sgk-g10.json") if p["collection"]==collection),key=lambda p:p["order"])
+                markdown=module.bind_sgk_first_try_labels(markdown,ps)
         view = _short_thpt_knowledge_labels(markdown)
         topic_match = re.fullmatch(r"thpt-preview/chuyen-de/(cd(?:0[2-9]|1[0-9]|2[0-2]))/kien-thuc\.md", src_path)
         if topic_match:
@@ -364,6 +371,28 @@ def on_post_page(output, page, config, **kwargs):
                 if count != 1:
                     raise RuntimeError("SGK supplement cache binding mismatch: " + src + " " + asset)
             return output.replace("</body>", '\n<script type="application/json" id="slm-sgk-public-bank">' + payload + '</script>\n</body>', 1)
+    if os.environ.get("SLM_SGK_G10_FIRST_TRY_PREVIEW")=="1":
+        module=_topic_bank_module()
+        path="docs/"+src
+        if module.sgk_g10_first_try_collection(path):
+            key=("G10_FIRST_TRY",)
+            if key not in _SGK_G10_CANDIDATES:
+                _SGK_G10_CANDIDATES[key]=module.build_sgk_g10_first_try_candidates()
+            record=dict(_SGK_G10_CANDIDATES[key][path],status="SGK_PUBLIC_BANK")
+            payload=json.dumps(record,ensure_ascii=False,sort_keys=True,separators=(",",":")).replace("<","\\u003c").replace(">","\\u003e").replace("&","\\u0026")
+            if output.count("</body>")!=1 or 'id="slm-sgk-public-bank"' in output:
+                raise RuntimeError("SGK FirstTry public boundary: "+src)
+            from pathlib import Path
+            import hashlib
+            root=Path(__file__).resolve().parents[1]/"docs"
+            for name in ("thpt-golden-runtime-v1.js","thpt-topic01-release-tabs-v1.js","thpt-r4-preview.js","thpt-g10-reviewed-selfcheck-v1.js","thpt-g11-reviewed-selfcheck-v1.js"):
+                asset="assets/javascripts/"+name
+                version=hashlib.sha256((root/asset).read_bytes()).hexdigest()[:16]
+                pattern=r'(src="[^"]*'+re.escape(asset)+r')(?:\?v=[a-f0-9]{16})?"'
+                output,count=re.subn(pattern,lambda m:m[1]+"?v="+version+'"',output)
+                if count!=1:
+                    raise RuntimeError("SGK FirstTry cache binding: "+src+" "+asset)
+            return output.replace("</body>",'\n<script type="application/json" id="slm-sgk-public-bank">'+payload+'</script>\n</body>',1)
     for grade, chapter in ([(g,c) for g in (10,11) for c in ("CHI","CHII","CHIII","CHIV","CHV","CHVI","CHVII","CHVIII","CHIX")] +
                            [(12,c) for c in ("CHI","CHII","CHIII","CHIV","CHV","CHVI")]):
         pilot = grade == 10 and chapter in ("CHI", "CHII")

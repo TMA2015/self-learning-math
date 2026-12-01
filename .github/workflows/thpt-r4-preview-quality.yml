@@ -661,7 +661,7 @@ jobs:
         run: |
           mkdir -p "$RUNNER_TEMP/product-candidates" "$RUNNER_TEMP/product-baseline"
           flags=(--sgk-g10-chi --sgk-g10-chii --sgk-g10-end-batch --sgk-g11-end-batch --sgk-g12-end-batch --sgk-g10-practice-batch --sgk-g11-practice-batch --sgk-g12-practice-batch --sgk-g12-supplement-stage)
-          python3 scripts/build-thpt-shared-exercise-projection.py --output "$RUNNER_TEMP/product-candidates" "${flags[@]}" --sgk-g11-supplement-stage
+          python3 scripts/build-thpt-shared-exercise-projection.py --output "$RUNNER_TEMP/product-candidates" "${flags[@]}" --sgk-g11-supplement-stage --sgk-g10-first-try-stage
           python3 scripts/build-thpt-shared-exercise-projection.py --output "$RUNNER_TEMP/product-candidates" --topic-release $(printf 'CD%02d ' {1..22})
           node scripts/qa-thpt-exercise-release.cjs contract "$RUNNER_TEMP/product-candidates"
           baseline=$(node -p 'require("./scripts/qa-thpt-exercise-release.cjs").BASELINE')
@@ -676,7 +676,7 @@ jobs:
         run: |
           python -m pip install --disable-pip-version-check mkdocs-material
           mkdocs build --strict
-          SLM_SGK_G11_SUPPLEMENT_PREVIEW=1 SLM_SGK_G12_SUPPLEMENT_PREVIEW=1 SLM_SGK_G10_CHI_PREVIEW=1 SLM_SGK_G10_CHII_PREVIEW=1 SLM_SGK_G10_END_BATCH_PREVIEW=1 SLM_SGK_G11_END_BATCH_PREVIEW=1 SLM_SGK_G12_END_BATCH_PREVIEW=1 SLM_SGK_G10_PRACTICE_BATCH_PREVIEW=1 SLM_SGK_G11_PRACTICE_BATCH_PREVIEW=1 SLM_SGK_G12_PRACTICE_BATCH_PREVIEW=1 mkdocs build --strict --config-file mkdocs.thpt-preview.yml --site-dir site-thpt-preview
+          SLM_SGK_G10_FIRST_TRY_PREVIEW=1 SLM_SGK_G11_SUPPLEMENT_PREVIEW=1 SLM_SGK_G12_SUPPLEMENT_PREVIEW=1 SLM_SGK_G10_CHI_PREVIEW=1 SLM_SGK_G10_CHII_PREVIEW=1 SLM_SGK_G10_END_BATCH_PREVIEW=1 SLM_SGK_G11_END_BATCH_PREVIEW=1 SLM_SGK_G12_END_BATCH_PREVIEW=1 SLM_SGK_G10_PRACTICE_BATCH_PREVIEW=1 SLM_SGK_G11_PRACTICE_BATCH_PREVIEW=1 SLM_SGK_G12_PRACTICE_BATCH_PREVIEW=1 mkdocs build --strict --config-file mkdocs.thpt-preview.yml --site-dir site-thpt-preview
           node scripts/assemble-thpt-site.cjs
           node scripts/guard-w9-candidate-publication-r1.js --release-check
           node scripts/qa-thpt-exercise-release.cjs assembled "$RUNNER_TEMP/product-candidates" site

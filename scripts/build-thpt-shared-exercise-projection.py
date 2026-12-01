@@ -1512,6 +1512,89 @@ def build_sgk_g11_supplement_candidate(group, mode, items=None):
     return {"schema":"slm-thpt-shared-exercise-projection-v1","status":"SGK_CANDIDATE_NOT_PUBLIC","grade":11,
             "chapter":"SUPPLEMENT_"+group,"source_route":path,"items":records,"placements":placements}
 
+# Bind explicit source IDs to the actual exercise and its disclosure, never
+# the intervening knowledge/example/figure. The source stays untouched.
+_SGK_G10_FIRST_TRY_PROFILES = {
+    "CHIII": ("iii",range(5,7)), "CHIV": ("iv",range(7,12)),
+    "CHV": ("v",range(12,15)), "CHVI": ("vi",range(15,19)),
+    "CHVII": ("vii",range(19,23)), "CHVIII": ("viii",range(23,26)),
+    "CHIX": ("ix",range(26,28)),
+}
+_SGK_FIRST_TRY_PRESERVE = {"THPT-G10-CHVII-TRY-ELLIPSE-TR01","THPT-G10-CHVII-TRY-HYPERBOLA-TR01"}
+def sgk_g10_first_try_collection(src):
+    for chapter,(roman,lessons) in _SGK_G10_FIRST_TRY_PROFILES.items():
+        for lesson in lessons:
+            if src==f"docs/thpt-preview/sgk/chuong-{roman}/bai-{lesson}.md":
+                return f"SGK:G10:{chapter}:B{lesson:02d}:"+("FIRST_TRY" if chapter=="CHVII" else "KNOWLEDGE_FIRST_TRY")
+    return None
+
+def bind_sgk_first_try_labels(raw, placements):
+    marks=list(re.finditer(r'<span\b[^>]*data-thpt-first-try-id="([^"]+)"[^>]*></span>',raw))
+    labels=list(re.finditer(r'(?m)^([ \t]*)\*\*((?:Em )?[Vv]ận dụng[^*\n]*)\*\*',raw))
+    disclosures=list(re.finditer(r'(?m)^([ \t]*)\?\?\? question[ \t]+"[^"\n]+"\s*(?=\n)',raw))
+    assert [m[1] for m in marks]==[p["item_id"] for p in placements]
+    edits=[]
+    used=set()
+    for i,m in enumerate(marks):
+        ident=m[1]
+        prior=marks[i-1].start() if i else -1
+        end=marks[i+1].start() if i+1<len(marks) else len(raw)
+        d=next((d for d in disclosures if m.start()<d.start()<end),None)
+        assert d,ident
+        candidates=[l for l in labels if prior<l.start()<d.start()]
+        assert candidates,ident
+        l=candidates[-1]
+        assert l[1]==d[1] and l.start() not in used,ident
+        used.add(l.start())
+        extra=[line.strip() for line in raw[l.start():d.start()].splitlines()[1:]
+               if line.strip() and not re.fullmatch(r'<span\b[^>]*data-thpt-first-try-id="[^"]+"[^>]*></span>',line.strip())]
+        # Only B26/27 have a separate plain stem paragraph; B22 deliberately
+        # preserves independent figures/illustrations before the old review.
+        if ident not in _SGK_FIRST_TRY_PRESERVE:
+            assert len(extra)<=1 and (not extra or not re.match(r'[#<|*?]',extra[0])),(ident,extra)
+        edits.append((l.end(),f' <span data-sgk-bank-stem-id="{ident}" hidden></span>'))
+        # The marker is the first content line of the existing question details.
+        line_end=raw.index("\n",d.start())
+        edits.append((line_end+1,"\n"+d[1]+"    "+f'<span data-sgk-bank-review-id="{ident}" hidden></span>'+"\n"))
+    for pos,value in sorted(edits,reverse=True):
+        raw=raw[:pos]+value+raw[pos:]
+    return raw
+
+def build_sgk_g10_first_try_candidates(items=None):
+    items=record_map() if items is None else items
+    all_places=load(BANK/"placements/sgk-g10.json")
+    result={}
+    for chapter,(roman,lessons) in _SGK_G10_FIRST_TRY_PROFILES.items():
+        for lesson in lessons:
+            path=f"docs/thpt-preview/sgk/chuong-{roman}/bai-{lesson}.md"
+            collection=sgk_g10_first_try_collection(path)
+            ps=sorted((p for p in all_places if p["collection"]==collection),key=lambda p:p["order"])
+            assert ps and [p["order"] for p in ps]==list(range(1,len(ps)+1)),path
+            bind_sgk_first_try_labels((ROOT/path).read_text(encoding="utf-8"),ps)
+            records,rows={},[]
+            for p in ps:
+                ident=p["item_id"]
+                q=items[ident]
+                assert ident not in records and q["exercise_type"]=="INTERACTIVE",ident
+                validate_choice(q)
+                use=p["candidate_use"]
+                targets,collections,orders=(use[k] for k in ("related_practice_item_ids","practice_collections","practice_orders"))
+                assert targets and len(targets)==len(collections)==len(orders),ident
+                for target,key,order in zip(targets,collections,orders):
+                    assert key.startswith(f"SGK:G10:{chapter}:B{lesson:02d}:") and key.endswith((":CORE",":PRACTICE",":APPLICATION")),ident
+                    assert sum(t["item_id"]==target and t["collection"]==key and t["order"]==order for t in all_places)==1,(ident,target)
+                records[ident]={k:q[k] for k in _PUBLIC_ITEM_FIELDS if k in q}
+                row={k:p[k] for k in ("collection","order","item_id","skill_id","outcome_id","role") if k in p}
+                row["candidate_use"]={"mode":"INTERACTIVE_PRACTICE","reveal":"AFTER_EACH_ANSWER",
+                    "related_practice_item_ids":targets,"practice_collections":collections,"practice_orders":orders}
+                if ident in _SGK_FIRST_TRY_PRESERVE:
+                    row["preserve_intervening_knowledge"]=True
+                rows.append(row)
+            result[path]={"schema":"slm-thpt-shared-exercise-projection-v1","status":"SGK_CANDIDATE_NOT_PUBLIC",
+                "grade":10,"chapter":chapter,"source_route":path,"items":records,"placements":{collection:rows}}
+    assert len(result)==23 and sum(len(x["items"]) for x in result.values())==118
+    return result
+
 def build_sgk_g10_chi_candidate(items=None):
     return build_sgk_g10_candidate("CHI", items)
 
@@ -1543,13 +1626,14 @@ def main():
     parser.add_argument("--sgk-g12-practice-batch", action="store_true")
     parser.add_argument("--sgk-g12-supplement-stage", action="store_true", help="Stage G12 supplement projections outside docs; no route activation")
     parser.add_argument("--sgk-g11-supplement-stage", action="store_true")
+    parser.add_argument("--sgk-g10-first-try-stage", action="store_true")
     args = parser.parse_args()
     # This first R01 stage is deliberately non-public, not a second canonical bank.
     out = args.output.resolve()
     assert not out.is_relative_to(ROOT / "docs"), "R01 intake projection must remain outside public docs"
     test_written_source_resolver()
     test_projection_records()
-    if args.sgk_g10_chi or args.sgk_g10_chii or args.sgk_g10_end_batch or args.sgk_g11_end_batch or args.sgk_g12_end_batch or args.sgk_g10_practice_batch or args.sgk_g11_practice_batch or args.sgk_g12_practice_batch or args.sgk_g12_supplement_stage or args.sgk_g11_supplement_stage:
+    if args.sgk_g10_chi or args.sgk_g10_chii or args.sgk_g10_end_batch or args.sgk_g11_end_batch or args.sgk_g12_end_batch or args.sgk_g10_practice_batch or args.sgk_g11_practice_batch or args.sgk_g12_practice_batch or args.sgk_g12_supplement_stage or args.sgk_g11_supplement_stage or args.sgk_g10_first_try_stage:
         assert not args.topic_release, "Select one candidate mode"
         if args.sgk_g10_chi:
             write_sgk_g10_chi_candidate(out)
@@ -1644,6 +1728,12 @@ def main():
                     (out / ("sgk-g11-supplement-"+group.lower()+"-"+mode+"-candidate.json")).write_text(json.dumps(payload,ensure_ascii=False,sort_keys=True,indent=2)+"\n",encoding="utf-8")
             assert total==74
             print("SGK_G11_SUPPLEMENT_CANDIDATE_NOT_PUBLIC",total)
+        if args.sgk_g10_first_try_stage:
+            out.mkdir(parents=True, exist_ok=True)
+            candidates=build_sgk_g10_first_try_candidates()
+            for path,payload in candidates.items():
+                (out / ("sgk-g10-first-try-"+Path(path).stem+"-candidate.json")).write_text(json.dumps(payload,ensure_ascii=False,sort_keys=True,indent=2)+"\n",encoding="utf-8")
+            print("SGK_G10_FIRST_TRY_CANDIDATE_NOT_PUBLIC",sum(len(x["items"]) for x in candidates.values()))
         return
     if args.topic_release:
         assert len(args.topic_release) == len(set(args.topic_release)), "Duplicate selected Topic"

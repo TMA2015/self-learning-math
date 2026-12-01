@@ -113,6 +113,11 @@
   }
   const practiceProfiles=[["CHIII","iii",[5,6]],["CHIV","iv",[7,8,9,10,11]],["CHV","v",[12,13,14]],["CHVI","vi",[15,16,17,18]],["CHVII","vii",[19,20,21,22]],["CHVIII","viii",[23,24,25]],["CHIX","ix",[26,27]]];
   for(const [chapter,roman,lessons] of practiceProfiles){
+   const knowledge=pathname.match(new RegExp("/thpt-preview/sgk/chuong-"+roman+"/bai-("+lessons.join("|")+")/?(?:index\\.html)?$"));
+   if(knowledge){
+    const part="bai-"+knowledge[1],prefix="SGK:G10:"+chapter+":",collection=prefix+"B"+knowledge[1].padStart(2,"0")+":"+(chapter==="CHVII"?"FIRST_TRY":"KNOWLEDGE_FIRST_TRY");
+    return {grade:10,chapter,roman,lessons,part,written:false,prefix,mode:"practice",collections:[collection],path:"docs/thpt-preview/sgk/chuong-"+roman+"/"+part+".md"};
+   }
    if(new RegExp("/thpt-preview/sgk/chuong-"+roman+"/luyen-tap/?(?:index\\.html)?$").test(pathname)){
     const prefix="SGK:G10:"+chapter+":";
     return {grade:10,chapter,roman,lessons,part:"luyen-tap",written:false,prefix,mode:"practice",

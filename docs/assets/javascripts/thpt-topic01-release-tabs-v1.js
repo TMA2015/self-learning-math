@@ -861,6 +861,22 @@ function initSgkBank(){
    for(let n=h.nextSibling;n;){const next=n.nextSibling;if(n.nodeType===1)clearMath(n);n.remove();if(n===end)break;n=next}
    const content=el("div","thpt-r4-reviewed-formative-card");card.append(content);cardContent(content,p,()=>{});typeset(content);
   }
+ }else if(grade===10&&part.startsWith("bai-")&&!["CHI","CHII"].includes(chapter)){
+  const jobs=rows.map(p=>{
+   const unique=(attr)=>{const ns=article.querySelectorAll('['+attr+'="'+p.item_id+'"]');if(ns.length!==1)throw Error("SGK FirstTry exact marker "+p.item_id+" "+attr);return ns[0]};
+   const old=unique("data-thpt-first-try-id"),stem=unique("data-sgk-bank-stem-id").closest("p"),detail=unique("data-sgk-bank-review-id").closest("details.question");
+   if(!stem||!detail||stem.parentElement!==detail.parentElement||!(stem.compareDocumentPosition(detail)&Node.DOCUMENT_POSITION_FOLLOWING))throw Error("SGK FirstTry boundary "+p.item_id);
+   const removed=[stem];
+   if(!p.preserve_intervening_knowledge){for(let n=stem.nextElementSibling;n&&n!==detail;n=n.nextElementSibling){if(!n.matches("p,span")||n.querySelector("figure,img,table,h2,h3,h4,details"))throw Error("SGK FirstTry knowledge boundary "+p.item_id);removed.push(n)}}
+   return {p,old,stem,detail,removed};
+  });
+  for(const {p,old,stem,detail,removed} of jobs){
+   const label=el("p");label.append(el("strong","","Vận dụng."));
+   const card=el("article","thpt-r4-reviewed-formative-card");card.dataset.sgkFirstTry=p.item_id;stem.before(label,card);
+   if(removed.some(n=>n===old||n.contains(old)))label.prepend(old);
+   for(const n of [...removed,detail]){clearMath(n);n.remove()}
+   const render=()=>{clearMath(card);card.replaceChildren();cardContent(card,p,render);typeset(card)};render();
+  }
  }else{
   const jobs=rows.map(p=>{
    const mark=article.querySelector('[data-thpt-first-try-id="'+p.item_id+'"]'),host=mark?.closest("p"),stem=host?.previousElementSibling,detail=host?.nextElementSibling;
