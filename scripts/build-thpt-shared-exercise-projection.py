@@ -1284,7 +1284,15 @@ _SGK_G12_PRACTICE_PROFILES = {
     "CHI": ("i",(1,2,3,4,5),56,"thpt-g12-chi-b01-b05-public-r00.json"),
     "CHII": ("ii",(6,7,8),48,"thpt-g12-chii-b06-b08-public-r00.json"),
     "CHIII": ("iii",(9,10),36,"thpt-g12-chiii-b09-b10-public-r00.json"),
+    "CHIV": ("iv",(11,12,13),69,"thpt-g12-chiv-b11-b13-public-r00.json"),
+    "CHV": ("v",(14,15,16,17),74,"thpt-g12-chv-b14-b17-public-r01.json"),
+    "CHVI": ("vi",(18,19),42,"thpt-g12-chvi-b18-b19-public-r00.json"),
 }
+_SGK_G12_CORE_ADDITIONS = {
+    "CHIV": {"THPT-G12-B12-L1-01","THPT-G12-B13-L1-01","THPT-G12-B13-L1-02"},
+    "CHV": {"THPT-G12-B15-L1-01","THPT-G12-B17-L1-01"},
+}
+_SGK_G12_OPTIONAL_IDS = {"THPT-G12-B14-C07","THPT-G12-B14-P07","THPT-G12-B14-A07"}
 
 def sgk_g12_practice_route(chapter):
     return f"docs/thpt-preview/sgk/lop-12/chuong-{_SGK_G12_PRACTICE_PROFILES[chapter][0]}/luyen-tap.md"
@@ -1298,7 +1306,8 @@ def build_sgk_g12_practice_candidate(chapter, items=None):
     legacy=load(ROOT / source)
     assert legacy["mode"]=="CLIENT_SELF_CHECK_NO_MASTERY", source
     old={q["item_id"]:q for q in legacy["items"] if q["lesson_id"]!="END" and q["role"] in ("SGK_CORE","SGK_PRACTICE","SGK_APPLICATION","CORE","PRACTICE")}
-    assert len(old)==count
+    additions=_SGK_G12_CORE_ADDITIONS.get(chapter,set())
+    assert len(old)+len(additions)==count and not (set(old)&additions)
     prefix=f"SGK:G12:{chapter}:"
     roles=("CORE","PRACTICE") if chapter=="CHII" else ("CORE","PRACTICE","APPLICATION")
     keys=[prefix+f"B{n:02d}:{role}" for n in lessons for role in roles]
@@ -1316,16 +1325,31 @@ def build_sgk_g12_practice_candidate(chapter, items=None):
         for p in ps:
             ident=p["item_id"]
             q=items[ident]
-            assert ident not in records and ident in old and old[ident]["lesson_id"]==lesson, ident
-            assert q["exercise_type"]=="INTERACTIVE" and not p.get("optional") and p["role"]=="SGK_"+role, ident
-            assert q["source"]["public_projection"]["path"]==source, ident
+            assert ident not in records and q["exercise_type"]=="INTERACTIVE" and p["role"]=="SGK_"+role, ident
+            optional=chapter=="CHV" and ident in _SGK_G12_OPTIONAL_IDS
+            assert bool(p.get("optional"))==optional, ident
+            use={"mode":"INTERACTIVE_PRACTICE"}
+            if ident in old:
+                assert old[ident]["lesson_id"]==lesson and bool(old[ident].get("optional_after_b17"))==optional, ident
+                assert q["source"]["public_projection"]["path"]==source, ident
+            else:
+                assert ident in additions and role=="CORE" and not optional, ident
+                assert q["source"]["id_assignment"]=="NEW_DISTINCT_RECOGNITION_TASK_FOR_CORE_GAP", ident
+                related=q["source"]["related_item_ids"]
+                assert related and all(r in old and old[r]["lesson_id"]==lesson for r in related), ident
+                # Preserve source D6 outcome routing; the new question itself
+                # is read solely from the canonical record, never its exemplar.
+                ref=next(r for r in related if old[r]["outcome_id"]==p["skill_id"])
+                assert any(h["outcome_id"]==old[ref]["outcome_id"] and h["lesson_id"]==lesson for h in legacy["help"]), ident
+                use["legacy_d6_reference_item"]=ref
             validate_choice(q)
             records[ident]={k:q[k] for k in _PUBLIC_ITEM_FIELDS if k in q}
-            row={k:p[k] for k in ("collection","order","item_id","skill_id","legacy_collection","legacy_role","legacy_order","legacy_placement_aliases") if k in p}
-            row.update(role=p["role"],candidate_use={"mode":"INTERACTIVE_PRACTICE"})
+            row={k:p[k] for k in ("collection","order","item_id","skill_id","optional","legacy_collection","legacy_role","legacy_order","legacy_placement_aliases") if k in p}
+            row.update(role=p["role"],candidate_use=use)
             rows.append(row)
         placements[key]=rows
-    assert len(records)==count and set(records)==set(old)
+    assert len(records)==count and set(records)==set(old)|additions
+    assert {p["item_id"] for rows in placements.values() for p in rows if p.get("optional")}==(_SGK_G12_OPTIONAL_IDS if chapter=="CHV" else set())
     return {"schema":"slm-thpt-shared-exercise-projection-v1","status":"SGK_CANDIDATE_NOT_PUBLIC",
             "grade":12,"chapter":chapter,"source_route":path,"items":records,"placements":placements}
 
@@ -1434,7 +1458,7 @@ def main():
                 total+=len(payload["items"])
                 (out / ("sgk-g12-"+chapter.lower()+"-luyen-tap-candidate.json")).write_text(
                     json.dumps(payload,ensure_ascii=False,sort_keys=True,indent=2)+"\n",encoding="utf-8")
-            assert total==140
+            assert total==325
             print("SGK_G12_PRACTICE_BATCH_CANDIDATE_NOT_PUBLIC",total)
         return
     if args.topic_release:
