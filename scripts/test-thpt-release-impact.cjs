@@ -1160,18 +1160,18 @@ const SGK_G10_PRACTICE_REVIEWED_BLOBS={...SGK_G12_END_REVIEWED_BLOBS,
  "scripts/test-thpt-shared-bank-intake-browser.cjs":"a30c8c7c9154f46e02eed2d53e49534a5bf7b5a7",
  ".github/workflows/thpt-r4-preview-quality.yml":"2d5b07baa675aa4bc64a34afdb7b299ec37c74d3"
 };
-// Exact completed G10/G11 preview: b3d96259, R4 46610283159, both engines SUCCESS.
-// G12 mixed adapter requires its own changed/unchanged boundary tests.
-const SGK_VERIFIED_G11_PRACTICE_HEAD="b3d96259ef7e6c799d43d706c9b571a604d8e4ad";
+// Exact completed G12 I–III preview: db66cb85, R4 46616476569, both engines SUCCESS.
+// G12 IV–VI mixed adapter adds new Core and optional routing; keep prior boundary tests.
+const SGK_VERIFIED_G12_PRACTICE_HEAD="db66cb855ef5c9dda82812551662eb7c85c02909";
 const SGK_G12_PRACTICE_DELTA=new Set(["scripts/test-thpt-release-impact.cjs","scripts/build-thpt-shared-exercise-projection.py","hooks/topic_markdown_fixes.py","docs/assets/javascripts/thpt-golden-runtime-v1.js","docs/assets/javascripts/thpt-topic01-release-tabs-v1.js","docs/assets/javascripts/thpt-g12-golden-formative-modal-v1.js","scripts/test-thpt-shared-bank-intake-browser.cjs",".github/workflows/thpt-r4-preview-quality.yml"]);
 const SGK_G12_PRACTICE_REVIEWED_BLOBS={
- "scripts/build-thpt-shared-exercise-projection.py": "ae0e5c27901e1078a7b0790666d702973b6eda60",
- "hooks/topic_markdown_fixes.py": "b53c144e56dc8bc2c56cd6499cfc61684638ffe6",
- "docs/assets/javascripts/thpt-golden-runtime-v1.js": "37b3ca4c4c51fba8f5b9519ef399be33e9664668",
- "docs/assets/javascripts/thpt-topic01-release-tabs-v1.js": "fa12a3696d6e78aea08c6f5351da6900a0782a7f",
- "docs/assets/javascripts/thpt-g12-golden-formative-modal-v1.js": "6337d55f6745a677aeb6245ae03ebf130e5a439b",
- "scripts/test-thpt-shared-bank-intake-browser.cjs": "313cb787d89e12d7ba2d2b3df814348f32265fa5",
- ".github/workflows/thpt-r4-preview-quality.yml": "971bcc6fa184fcc0ddc653eb2baf8b5aae24601b",
+ "scripts/build-thpt-shared-exercise-projection.py": "d1566e84493d3cbd91cd6719afed5a1d025f22e3",
+ "hooks/topic_markdown_fixes.py": "1e61d446b00223772e8991eae418c2282af356f1",
+ "docs/assets/javascripts/thpt-golden-runtime-v1.js": "8e9d39ad0c49eefcb2e80a144d6567a7705f1a81",
+ "docs/assets/javascripts/thpt-topic01-release-tabs-v1.js": "f2a536750fdbc2d2f0c3d21f8d4196b76df04050",
+ "docs/assets/javascripts/thpt-g12-golden-formative-modal-v1.js": "92242face8617bdad70f33d60731317a0a3f7b0e",
+ "scripts/test-thpt-shared-bank-intake-browser.cjs": "af371df11c8292feb95eae8b5ba96fc90ca69f93",
+ ".github/workflows/thpt-r4-preview-quality.yml": "29c054733492ce11f6c6da1a2471018bd073989e",
  "docs/assets/javascripts/thpt-r4-preview.js": "23ea55afa720700a47e285fdb642694635cf1c7f",
  "scripts/audit-thpt-shared-bank-live.py": "6f59a1341420e339ee66044cb4a52cdd0a55b366",
  "docs/assets/javascripts/thpt-g10-reviewed-selfcheck-v1.js": "1abfe7cd9466de5725bbdeda98f0746ab0be4977",
@@ -1183,8 +1183,8 @@ function reuseG12PracticeEvidence(out,{base,event,ancestor,delta,blobProof}){
 function proveG12PracticeEvidence(out,git){
  if(out.sgk_pilot!=="true"||process.env.GITHUB_EVENT_NAME!=="pull_request"||process.env.BASE_SHA!==SGK_QA_VERIFIED_BASE)return false;
  try{
-  git("merge-base","--is-ancestor",SGK_VERIFIED_G11_PRACTICE_HEAD,"HEAD");
-  const delta=git("diff","--no-renames","--name-only",SGK_VERIFIED_G11_PRACTICE_HEAD,"HEAD").split("\n").filter(Boolean);
+  git("merge-base","--is-ancestor",SGK_VERIFIED_G12_PRACTICE_HEAD,"HEAD");
+  const delta=git("diff","--no-renames","--name-only",SGK_VERIFIED_G12_PRACTICE_HEAD,"HEAD").split("\n").filter(Boolean);
   const blobProof=Object.entries(SGK_G12_PRACTICE_REVIEWED_BLOBS).every(([p,sha])=>git("rev-parse","HEAD:"+p)===sha);
   return reuseG12PracticeEvidence(out,{base:process.env.BASE_SHA,event:process.env.GITHUB_EVENT_NAME,ancestor:true,delta,blobProof});
  }catch(error){console.warn("SGK_G12_PRACTICE_SCOPE_UNPROVEN",error.message);return false}
