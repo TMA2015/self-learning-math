@@ -316,8 +316,10 @@ const submitFormative=(card,q,kind)=>{
   if(!input.value.trim()){status.textContent="Hãy viết lời giải hoặc ý tưởng trước khi nộp.";return}
   status.textContent="Đã nộp để tự đối chiếu. Không chấm điểm tự động.";
   input.disabled=true;button.disabled=true;result.hidden=false;
+  const bridge=window.SLMG11SupplementBank;
+  if(kind==="written"&&bridge?.mode==="practice"){result.append(mk("h4","","Rubric tự đối chiếu /4"));bridge.renderWrittenReview(result,q.item_id)}else{
   result.append(mk("h4","","Lời giải để tự đối chiếu"),paragraph(q.answer));
-  if(kind==="written"&&q.rubric){result.append(mk("h4","","Rubric tự đối chiếu /4"),paragraph(q.rubric))}
+  if(kind==="written"&&q.rubric){result.append(mk("h4","","Rubric tự đối chiếu /4"),paragraph(q.rubric))}}
   typeset(result);
  });
  card.append(input,button,status,result);
@@ -330,7 +332,7 @@ const exerciseCard=(q,kind,number=1,help=null)=>{
  card.dataset.exposureRole=q.role;
  card.append(mk("p","thpt-r4-eyebrow",kind==="written"?"BÀI TẬP TỰ LUẬN":
   q.role==="SGK_CORE"?"CORE":q.role==="SGK_APPLICATION"?"VẬN DỤNG":"LUYỆN TẬP"));
- const publicStem=mk("h3","g11-supp-question-stem");addText(publicStem,q.stem);
+ const publicStem=mk("h3","g11-supp-question-stem");const bridge=window.SLMG11SupplementBank;if(kind==="written"&&bridge?.mode==="practice")bridge.renderWrittenStem(publicStem,q.item_id);else addText(publicStem,q.stem);
  card.append(mk("h4","",kind==="written"?"Bài tự luận "+number:"Câu "+number),publicStem);
  submitFormative(card,q,kind);
  if(help){

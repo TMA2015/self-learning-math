@@ -127,7 +127,7 @@ function mount(root,bank,{chapter}={}){
    bridge.render(card,q.item_id,render);
    actions=card.querySelector(".thpt-r4-formative-actions");
   }else{
-  const prompt=el("h3");format(prompt,q.stem);
+  const prompt=el("h3");if(bridge)bridge.renderWrittenStem(prompt,q.item_id);else format(prompt,q.stem);
   const form=el("form","thpt-r4-formative-answer");const label=el("label","thpt-r4-formative-text-label","Nhập câu trả lời hoặc các bước giải của em");
   const area=el("textarea");area.rows=3;area.placeholder="Nhập đáp án hoặc cách làm trước khi đối chiếu";area.setAttribute("aria-label","Lời giải của em");
   state=draft.get(q.item_id);if(!state){state={text:"",submitted:false};draft.set(q.item_id,state)}
@@ -147,10 +147,12 @@ function mount(root,bank,{chapter}={}){
   const result=el("div","thpt-r4-formative-reveal");
   const worked=Boolean(String(q.answer??"").trim()||String(q.solution??"").trim());
   result.append(el("h4","",worked?"Đáp án và lời giải đã duyệt":"Tiêu chí tự đối chiếu đã duyệt (nguồn chưa có lời giải chi tiết)"));
+  if(bridge){bridge.renderWrittenReview(result,q.item_id)}else{
   if(q.answer!==undefined)result.append(para(q.answer));
   if(q.solution!==undefined)result.append(para(q.solution));
   if(q.conditions)result.append(el("h4","","Điều kiện / giới hạn"),para(q.conditions));
   if(q.rubric){result.append(el("h4","","Tiêu chí tự đối chiếu tự luận /"+(chapter==="I"?"4":"5")));for(const r of Array.isArray(q.rubric)?q.rubric:[q.rubric])result.append(para(r))}
+  }
   solution.append(solutionSummary,result);
   solution.addEventListener("toggle",()=>{if(solution.open)math(solution)});
   form.append(label,submit,feedback);

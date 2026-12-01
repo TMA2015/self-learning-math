@@ -1073,6 +1073,29 @@ def sgk_g12_end_route(chapter):
 def sgk_g12_end_legacy_script(chapter):
     return f"assets/javascripts/{_SGK_G12_END_PROFILES[chapter][2]}-r{1 if chapter == 'CHV' else 0:02d}.js"
 
+
+def mixed_written_records(grade, source, ids, items):
+    """Resolve public Written without adding it to choice scoring collections."""
+    ids=set(ids)
+    places=[p for p in load(BANK/f"placements/sgk-g{grade}.json")
+            if p["collection"].endswith(":WRITTEN") and p["item_id"] in ids]
+    assert len(places)==len(ids) and {p["item_id"] for p in places}==ids,source
+    records,cache={},{}
+    for p in places:
+        ident=p["item_id"]
+        q=items[ident]
+        assert q["exercise_type"]=="WRITTEN" and q["auto_grade"] is False and p["role"]=="SGK_WRITTEN",ident
+        assert q["existing_library_projection"]["path"]==source,ident
+        blob=q["source"]["blob"]
+        if blob not in cache:
+            cache[blob]=git("cat-file","blob",blob)
+        stem,review=sgk_written_public_fields(cache[blob],ident)
+        assert stem.strip() and review.strip() and re.search(r"rubric",review,re.I),ident
+        records[ident]={"item_id":ident,"content_version":q["content_version"],"exercise_type":"WRITTEN",
+            "stem":stem,"worked_solution":review,"auto_grade":False,
+            "collection":p["collection"],"order":p["order"]}
+    return records
+
 def build_sgk_g12_end_candidate(chapter, items=None):
     items = record_map() if items is None else items
     _, count, base = _SGK_G12_END_PROFILES[chapter]
@@ -1135,10 +1158,12 @@ def build_sgk_g12_end_candidate(chapter, items=None):
             assert items[ident]["existing_library_projection"]["path"] == legacy_path
             assert any(t["item_id"] == ident and t["collection"] == "SGK:G12:CHI:WRITTEN" for t in all_places)
         result["retained_written"] = []
+        result["written_records"] = mixed_written_records(12,legacy_path,[q["item_id"] for q in written],items)
         for q in written:
             matches = [h for h in legacy["help"] if h["outcome_id"] == q["outcome_id"]]
             assert len(matches) == 1 and matches[0]["return_item"] in ids
-            result["retained_written"].append(dict(q, legacy_end_help=matches[0]["body"], legacy_d6_return_item=matches[0]["return_item"]))
+            canonical=result["written_records"][q["item_id"]]
+            result["retained_written"].append(dict(canonical, legacy_end_help=matches[0]["body"], legacy_d6_return_item=matches[0]["return_item"]))
     if chapter == "CHV":
         assert [r["item_id"] for r in rows if r.get("optional")] == ["THPT-G12-B14-A07"]
     return result
@@ -1376,7 +1401,9 @@ def build_sgk_g12_practice_candidate(chapter, items=None):
         placements[key]=rows
     assert len(records)==count and set(records)==set(old)|additions
     assert {p["item_id"] for rows in placements.values() for p in rows if p.get("optional")}==(_SGK_G12_OPTIONAL_IDS if chapter=="CHV" else set())
-    return {"schema":"slm-thpt-shared-exercise-projection-v1","status":"SGK_CANDIDATE_NOT_PUBLIC",
+    written_ids=[q["item_id"] for q in legacy["items"] if q["lesson_id"]!="END" and q["role"] in ("SGK_WRITTEN","WRITTEN","ANCHOR_TAG")]
+    assert len(written_ids)=={"CHI":10,"CHII":16,"CHIII":12,"CHIV":22,"CHV":24,"CHVI":14}[chapter],chapter
+    return {"written_records":mixed_written_records(12,source,written_ids,items),"schema":"slm-thpt-shared-exercise-projection-v1","status":"SGK_CANDIDATE_NOT_PUBLIC",
             "grade":12,"chapter":chapter,"source_route":path,"items":records,"placements":placements}
 
 # Staging only. Supplement routes have distinct Golden consumers; YEAR END
@@ -1444,8 +1471,11 @@ def build_sgk_g12_supplement_candidate(group, mode, items=None):
     else:
         expected=[r["item_id"] for r in legacy["end_references"]] if group=="EXP" else [q["item_id"] for q in legacy["items"] if q["item_id"] not in written]
         assert list(records)==expected and len(records)==n_end
-    return {"schema":"slm-thpt-shared-exercise-projection-v1","status":"SGK_CANDIDATE_NOT_PUBLIC",
+    result={"schema":"slm-thpt-shared-exercise-projection-v1","status":"SGK_CANDIDATE_NOT_PUBLIC",
             "grade":12,"chapter":"SUPPLEMENT_"+group,"source_route":path,"items":records,"placements":placements}
+    if mode=="practice" or group=="YEAR":
+        result["written_records"]=mixed_written_records(12,source,written,items)
+    return result
 
 _SGK_G11_SUPPLEMENT_PROFILES = {
     "EXP": ("luyen-tap-trai-nghiem","tu-kiem-tra-trai-nghiem","EXP_PRACTICE","SELFCHECK_EXP",21),
@@ -1509,8 +1539,13 @@ def build_sgk_g11_supplement_candidate(group, mode, items=None):
             seen.add(q["outcome_id"])
             expected.append(q["item_id"])
         assert list(records)==expected and len(records)==11
-    return {"schema":"slm-thpt-shared-exercise-projection-v1","status":"SGK_CANDIDATE_NOT_PUBLIC","grade":11,
+    result={"schema":"slm-thpt-shared-exercise-projection-v1","status":"SGK_CANDIDATE_NOT_PUBLIC","grade":11,
             "chapter":"SUPPLEMENT_"+group,"source_route":path,"items":records,"placements":placements}
+    if mode=="practice":
+        ids=[q["item_id"] for q in legacy["written"] if group_of(q)==group]
+        assert len(ids)==(6 if group=="EXP" else 10),group
+        result["written_records"]=mixed_written_records(11,source,ids,items)
+    return result
 
 # Bind explicit source IDs to the actual exercise and its disclosure, never
 # the intervening knowledge/example/figure. The source stays untouched.

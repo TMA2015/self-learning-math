@@ -439,7 +439,7 @@ function bankSelfcheck(root,items,progress,nav,body,controls,prev,next,sgkCollec
   const update=()=>{progress.textContent=progressText();nav.children[cursor].dataset.answered=String(filled(q))};
   if(written(q)){
    const draft=el("textarea",skin+"-input");draft.rows=4;draft.value=drafts[q.item_id]||"";draft.disabled=!!result;draft.setAttribute("aria-label","Lời giải của em");draft.oninput=()=>{drafts[q.item_id]=draft.value;update()};body.append(el("p","","Tự luận · tự đối chiếu, không chấm tự động"),draft);
-   if(result){const panel=el("section",skin+"-answer");panel.dataset.cd01BankReview="1";panel.append(el("h4","","Lời giải"),bankRich(el("div"),q.answer),el("h4","","Tiêu chí tự đối chiếu"),bankRich(el("div"),q.rubric));addEndHelp(panel,q);body.append(panel)}
+   if(result){const panel=el("section",skin+"-answer");panel.dataset.cd01BankReview="1";panel.append(el("h4","","Tiêu chí tự đối chiếu"));if(q.worked_solution){panel.dataset.sgkWrittenVersion=q.content_version;for(const part of writtenSections(q.worked_solution))if(part.label||part.body.trim())panel.append(bankWrittenSection(part))}else panel.append(el("h4","","Lời giải"),bankRich(el("div"),q.answer),bankRich(el("div"),q.rubric));addEndHelp(panel,q);body.append(panel)}
   }else{
    bankChoices(body,q,answers[q.item_id]||[],v=>{answers[q.item_id]=v;update()},!!result,!!sgkCollection);
    if(result){const p=rowById.get(q.item_id)||null,scored=result.results.find(r=>r.item_id===q.item_id);if(!scored&&optional(q))body.append(el("p","","Câu tự chọn chưa làm — không tính điểm."));const panel=bankReview(body,q,scored?.correct,p,!p?.candidate_use?.legacy_end_help,!!sgkCollection,skin);
@@ -744,6 +744,16 @@ function initSgkBank(){
  const article=document.querySelector(".md-content__inner.md-typeset");
  if(!article||article.dataset.sgkBankReady==="1")return;
  const note=article.querySelector(".thpt-r4-lead");
+
+ // Existing mixed-hub forms and whole-submit gates remain in their consumers.
+ // No scoring action is attached to these Written render-only methods.
+ const writtenRecords=raw.written_records||{};
+ const writtenRecord=id=>{const q=writtenRecords[id];if(!q||q.item_id!==id||q.exercise_type!=="WRITTEN"||q.auto_grade!==false||!q.content_version)throw Error("SGK mixed Written source HOLD "+id);return q};
+ const mixedWritten={
+  writtenIds:()=>Object.keys(writtenRecords),
+  renderWrittenStem:(node,id)=>{const q=writtenRecord(id);node.dataset.sgkWrittenVersion=q.content_version;bankRich(node,writtenLayout(q.stem));return node},
+  renderWrittenReview:(node,id)=>{const q=writtenRecord(id);node.dataset.sgkWrittenVersion=q.content_version;for(const part of writtenSections(q.worked_solution))if(part.label||part.body.trim())node.append(bankWrittenSection(part));return node}
+ };
  const cardContent=(card,p,again)=>{
   card.dataset.thptCanonicalItem=p.item_id;card.dataset.sgkBankCollection=p.collection;
   bankPracticeCard(card,record(p),state,again,p);
@@ -752,6 +762,7 @@ function initSgkBank(){
   if(rows.some(p=>record(p).exercise_type!=="INTERACTIVE"||p.candidate_use?.mode!==(sgkRoute.mode==="practice"?"INTERACTIVE_PRACTICE":"INTERACTIVE_SELF_CHECK")))throw Error("SGK G11 supplement item mismatch");
   const byId=new Map(rows.map(p=>[p.item_id,p]));
   window.SLMG11SupplementBank=Object.freeze({
+   ...mixedWritten,
    mode:sgkRoute.mode,ids:()=>[...byId.keys()],collection:(scope,role)=>(raw.placements[sgkRoute.prefix+scope+":"+role]||[]).map(p=>p.item_id),
    render:(card,id,again)=>{if(sgkRoute.mode!=="practice"||!byId.has(id))throw Error("SGK G11 supplement practice boundary");clearMath(card);card.replaceChildren();card.classList.add("thpt-r4-reviewed-formative-card");cardContent(card,byId.get(id),again);const stem=card.querySelector("[data-sgk-supplement-stem]");const title=el("h3","g11-supp-question-stem");title.append(...stem.childNodes);stem.append(title);typeset(card)},
    assist:id=>{if(state[id])state[id].hints=Math.max(1,state[id].hints)},typeset:sgkTypeset,
@@ -764,6 +775,7 @@ function initSgkBank(){
   if(rows.some(p=>record(p).exercise_type!=="INTERACTIVE"||p.candidate_use?.mode!==(sgkRoute.mode==="practice"?"INTERACTIVE_PRACTICE":"INTERACTIVE_SELF_CHECK")))throw Error("SGK_SUPPLEMENT_ITEM_HOLD");
   const byId=new Map(rows.map(p=>[p.item_id,p]));
   window.SLMG12SupplementBank=Object.freeze({
+   ...mixedWritten,
    group:sgkRoute.supplement,mode:sgkRoute.mode,
    ids:()=>rows.map(p=>p.item_id),
    collection:scope=> (raw.placements[sgkRoute.prefix+scope]||[]).map(p=>p.item_id),
@@ -784,6 +796,7 @@ function initSgkBank(){
   if(!root||rows.some(p=>record(p).exercise_type!=="INTERACTIVE"||p.candidate_use?.mode!=="INTERACTIVE_PRACTICE"))throw Error("SGK_BANK_G12_HUB_HOLD");
   const byId=new Map(rows.map(p=>[p.item_id,p]));
   window.SLMG12PracticeBank=Object.freeze({
+   ...mixedWritten,
    chapter:label,
    ids:()=>[...byId.keys()],
    placement:id=>byId.get(id),

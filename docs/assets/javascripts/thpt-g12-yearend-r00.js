@@ -88,7 +88,7 @@ const startPractice=(root,b)=>{
   if(bridge&&role!=="WRITTEN"){
    bridge.renderPractice(card,q.item_id,show);stage.append(card);prev.disabled=current===0;next.disabled=current===group.length-1;return;
   }
-  card.append(rich(make("h3","g12-xp-question-stem"),q.stem));
+  card.append(bridge?bridge.renderWrittenStem(make("h3","g12-xp-question-stem"),q.item_id):rich(make("h3","g12-xp-question-stem"),q.stem));
   let selected=null;
   const inputs=make("div");
   if(q.role==="WRITTEN"){
@@ -111,10 +111,11 @@ const startPractice=(root,b)=>{
   const status=make("p","g12-xp-end-message"),reveal=make("section","g12-xp-reveal");
   const showReveal=()=>{
    reveal.replaceChildren(make("h4","","Đối chiếu sau khi tự làm"));
+   if(bridge){reveal.append(make("h4","","Rubric tự đối chiếu /5"));bridge.renderWrittenReview(reveal,q.item_id)}else{
    if(q.answer)reveal.append(rich(make("p"),"Đáp án: "+q.answer));
    reveal.append(make("h4","","Lời giải mẫu"),paragraphs(make("div"),q.solution));
    if(q.rubric)reveal.append(make("h4","","Rubric tự đối chiếu /5"),paragraphs(make("div"),q.rubric));
-   if(q.trap)reveal.append(make("h4","","Lỗi thường gặp"),rich(make("p"),q.trap));
+   if(q.trap)reveal.append(make("h4","","Lỗi thường gặp"),rich(make("p"),q.trap));}
    submit.disabled=true;submit.textContent="Đã mở đối chiếu";math(reveal);
   };
   submit.addEventListener("click",()=>{
@@ -188,7 +189,7 @@ const run=(root,b)=>{
    bridge.renderEnd(card,q.item_id,drafts.get(q.item_id)||[],v=>{drafts.set(q.item_id,v);nav.children[current].classList.toggle("g12-ye-answered",!!v.length)},submitted,result?.results.find(x=>x.item_id===q.item_id)?.correct);
    prev.disabled=current===0;next.disabled=current===items.length-1;return;
   }
-  card.append(rich(make("h3","g12-xp-question-stem"),q.stem));
+  card.append(bridge?bridge.renderWrittenStem(make("h3","g12-xp-question-stem"),q.item_id):rich(make("h3","g12-xp-question-stem"),q.stem));
   if(q.role==="WRITTEN"){
    const input=make("textarea","g12-xp-end-input");
    input.rows=7;input.setAttribute("aria-label","Lời giải câu "+(current+1));
@@ -208,10 +209,11 @@ const run=(root,b)=>{
   if(submitted){
    const reveal=make("section","g12-xp-end-answer g12-ye-reveal");
    reveal.append(make("h4","","Đối chiếu sau Final Submit"));
+   if(bridge){reveal.append(make("h4","","Rubric tự đối chiếu /5"));bridge.renderWrittenReview(reveal,q.item_id)}else{
    if(q.answer)reveal.append(rich(make("p"),"Đáp án: "+q.answer));
    reveal.append(make("h4","","Lời giải mẫu"),paragraphs(make("div"),q.solution));
    if(q.rubric)reveal.append(make("h4","","Rubric tự đối chiếu /5"),paragraphs(make("div"),q.rubric));
-   if(q.trap)reveal.append(make("h4","","Lỗi dễ gặp"),rich(make("p"),q.trap));
+   if(q.trap)reveal.append(make("h4","","Lỗi dễ gặp"),rich(make("p"),q.trap));}
    const link=make("a","g12-xp-return","Ôn kiến thức và D6 trạm "+Number(q.outcome_id.slice(-2)));
    link.href="../tram-on-tap/#tram-"+q.outcome_id.slice(-2);reveal.append(link);card.append(reveal);
   }

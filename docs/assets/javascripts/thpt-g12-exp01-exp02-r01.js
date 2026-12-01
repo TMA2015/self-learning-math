@@ -85,7 +85,7 @@ const startPractice=(root,b)=>{
    }
    stage.append(card);prev.disabled=current===0;next.disabled=current===group.length-1;bridge.typeset(card);return;
   }
-  const h3=rich(make("h3","g12-xp-question-stem"),q.stem);
+  const h3=bridge?bridge.renderWrittenStem(make("h3","g12-xp-question-stem"),q.item_id):rich(make("h3","g12-xp-question-stem"),q.stem);
   const label=make("label","g12-xp-label","Nhập đáp án hoặc cách giải của em");
   const draft=make("textarea","g12-xp-input");
   draft.rows=5;draft.setAttribute("aria-label","Bài làm "+q.item_id);
@@ -94,8 +94,9 @@ const startPractice=(root,b)=>{
   const submit=make("button","g12-xp-submit","Nộp và đối chiếu lời giải");submit.type="button";
   const answer=make("div","g12-xp-reveal");
   const reveal=()=>{
+   if(bridge){answer.replaceChildren(make("h4","","Tiêu chí tự đối chiếu /5"));bridge.renderWrittenReview(answer,q.item_id)}else{
    answer.replaceChildren(make("h4","","Đối chiếu sau khi tự làm"),para(q.answer));
-   if(q.rubric)answer.append(make("h4","","Tiêu chí tự đối chiếu /5"),para(q.rubric));
+   if(q.rubric)answer.append(make("h4","","Tiêu chí tự đối chiếu /5"),para(q.rubric));}
    submit.disabled=true;submit.textContent="Đã mở đối chiếu";math(answer);
   };
   submit.addEventListener("click",()=>{
