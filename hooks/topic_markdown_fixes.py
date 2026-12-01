@@ -308,7 +308,7 @@ def on_post_page(output, page, config, **kwargs):
     # are approved. Production and other SGK chapters remain unchanged.
     import os
     for grade, chapter in ([(g,c) for g in (10,11) for c in ("CHI","CHII","CHIII","CHIV","CHV","CHVI","CHVII","CHVIII","CHIX")] +
-                           [(12,c) for c in ("CHII","CHIII","CHIV","CHVI")]):
+                           [(12,c) for c in ("CHI","CHII","CHIII","CHIV","CHVI")]):
         pilot = grade == 10 and chapter in ("CHI", "CHII")
         flag = f"SLM_SGK_G10_{chapter}_PREVIEW" if pilot else f"SLM_SGK_G{grade}_END_BATCH_PREVIEW"
         cache_key = (grade,chapter)
@@ -319,13 +319,18 @@ def on_post_page(output, page, config, **kwargs):
         practice_batch = practice_batch or (grade==11 and chapter in ("CHI","CHII","CHIII","CHIV","CHV","CHVI","CHVII","CHVIII","CHIX")
                           and os.environ.get("SLM_SGK_G11_PRACTICE_BATCH_PREVIEW")=="1"
                           and path==_topic_bank_module().sgk_g11_practice_route(chapter))
+        practice_batch = practice_batch or (grade==12 and chapter in ("CHI","CHII","CHIII")
+                          and os.environ.get("SLM_SGK_G12_PRACTICE_BATCH_PREVIEW")=="1"
+                          and path==_topic_bank_module().sgk_g12_practice_route(chapter))
+        if grade==12 and chapter=="CHI" and not practice_batch:
+            continue
         if not practice_batch and os.environ.get(flag) != "1":
             continue
         module = _topic_bank_module()
         if practice_batch:
             cache_key = (grade,chapter,"practice")
             if cache_key not in _SGK_G10_CANDIDATES:
-                builder = module.build_sgk_g10_practice_candidate if grade==10 else module.build_sgk_g11_practice_candidate
+                builder = {10:module.build_sgk_g10_practice_candidate,11:module.build_sgk_g11_practice_candidate,12:module.build_sgk_g12_practice_candidate}[grade]
                 _SGK_G10_CANDIDATES[cache_key] = {path:builder(chapter)}
             payload_record = _SGK_G10_CANDIDATES[cache_key][path]
         elif pilot:
@@ -342,8 +347,8 @@ def on_post_page(output, page, config, **kwargs):
             if cache_key not in _SGK_G10_CANDIDATES:
                 _SGK_G10_CANDIDATES[cache_key] = {path: builder(chapter)}
             payload_record = _SGK_G10_CANDIDATES[cache_key][path]
-        if grade == 12:
-            # Keep legacy assets intact on all other routes.
+        if grade == 12 and not practice_batch:
+            # END only: keep mixed Practice legacy shell/Written/D6 intact.
             asset = module.sgk_g12_end_legacy_script(chapter)
             pattern = r'<script\b[^>]*\bsrc="[^"]*' + re.escape(asset) + r'(?:\?[^"]*)?"[^>]*>\s*</script>'
             output, removed = re.subn(pattern, "", output)
@@ -359,11 +364,12 @@ def on_post_page(output, page, config, **kwargs):
         from pathlib import Path
         import hashlib
         root = Path(__file__).resolve().parents[1] / "docs"
+        extra = ("assets/javascripts/thpt-g12-golden-formative-modal-v1.js",) if grade==12 and practice_batch else ()
         for asset in ("assets/javascripts/thpt-golden-runtime-v1.js",
                       "assets/javascripts/thpt-topic01-release-tabs-v1.js",
                       "assets/javascripts/thpt-r4-preview.js",
                       "assets/javascripts/thpt-g10-reviewed-selfcheck-v1.js",
-                      "assets/javascripts/thpt-g11-reviewed-selfcheck-v1.js"):
+                      "assets/javascripts/thpt-g11-reviewed-selfcheck-v1.js") + extra:
             version = hashlib.sha256((root / asset).read_bytes()).hexdigest()[:16]
             pattern = r'(src="[^"]*' + re.escape(asset) + r')(?:\?v=[a-f0-9]{16})?"'
             output, count = re.subn(pattern, lambda m: m[1] + "?v=" + version + '"', output)

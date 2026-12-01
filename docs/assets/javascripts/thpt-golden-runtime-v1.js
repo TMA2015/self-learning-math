@@ -142,6 +142,15 @@
     return {grade:11,chapter,roman,lessons,part:"tu-kiem-tra-chuong",written:false,prefix,mode:"selfcheck",collections:[prefix+"SELF_CHECK"],path:"docs/thpt-preview/sgk/lop-11/chuong-"+roman+"/tu-kiem-tra-chuong.md"};
    }
   }
+  const g12Practice=[["CHI","i",[1,2,3,4,5]],["CHII","ii",[6,7,8]],["CHIII","iii",[9,10]]];
+  for(const [chapter,roman,lessons] of g12Practice){
+   if(new RegExp("/thpt-preview/sgk/lop-12/chuong-"+roman+"/luyen-tap/?(?:index\\.html)?$").test(pathname)){
+    const prefix="SGK:G12:"+chapter+":";
+    return {grade:12,chapter,roman,lessons,part:"luyen-tap",written:false,prefix,mode:"practice",
+      collections:lessons.flatMap(n=>(chapter==="CHII"?["CORE","PRACTICE"]:["CORE","PRACTICE","APPLICATION"]).map(role=>prefix+"B"+String(n).padStart(2,"0")+":"+role)),
+      path:"docs/thpt-preview/sgk/lop-12/chuong-"+roman+"/luyen-tap.md"};
+   }
+  }
   const g12=[["CHII","ii",[6,7,8]],["CHIII","iii",[9,10]],["CHIV","iv",[11,12,13]],["CHVI","vi",[18,19]]];
   for(const [chapter,roman,lessons] of g12){
    if(new RegExp("/thpt-preview/sgk/lop-12/chuong-"+roman+"/tu-kiem-tra-chuong/?(?:index\\.html)?$").test(pathname)){

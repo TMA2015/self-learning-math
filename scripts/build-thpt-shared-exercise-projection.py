@@ -1277,6 +1277,58 @@ def build_sgk_g11_practice_candidate(chapter, items=None):
     return {"schema":"slm-thpt-shared-exercise-projection-v1","status":"SGK_CANDIDATE_NOT_PUBLIC",
             "grade":11,"chapter":chapter,"source_route":path,"items":records,"placements":placements}
 
+# G12 I–III have JSON-backed mixed hubs. Stage only the exact interactive
+# collections here; the existing Written and D6 source must remain intact
+# until its own cutover. No public route activation by this builder.
+_SGK_G12_PRACTICE_PROFILES = {
+    "CHI": ("i",(1,2,3,4,5),56,"thpt-g12-chi-b01-b05-public-r00.json"),
+    "CHII": ("ii",(6,7,8),48,"thpt-g12-chii-b06-b08-public-r00.json"),
+    "CHIII": ("iii",(9,10),36,"thpt-g12-chiii-b09-b10-public-r00.json"),
+}
+
+def sgk_g12_practice_route(chapter):
+    return f"docs/thpt-preview/sgk/lop-12/chuong-{_SGK_G12_PRACTICE_PROFILES[chapter][0]}/luyen-tap.md"
+
+def build_sgk_g12_practice_candidate(chapter, items=None):
+    items=record_map() if items is None else items
+    _,lessons,count,asset=_SGK_G12_PRACTICE_PROFILES[chapter]
+    path=sgk_g12_practice_route(chapter)
+    assert (ROOT / path).read_text(encoding="utf-8").count(f"data-g12-{chapter.lower()}-hub")==1, path
+    source="docs/assets/data/"+asset
+    legacy=load(ROOT / source)
+    assert legacy["mode"]=="CLIENT_SELF_CHECK_NO_MASTERY", source
+    old={q["item_id"]:q for q in legacy["items"] if q["lesson_id"]!="END" and q["role"] in ("SGK_CORE","SGK_PRACTICE","SGK_APPLICATION","CORE","PRACTICE")}
+    assert len(old)==count
+    prefix=f"SGK:G12:{chapter}:"
+    roles=("CORE","PRACTICE") if chapter=="CHII" else ("CORE","PRACTICE","APPLICATION")
+    keys=[prefix+f"B{n:02d}:{role}" for n in lessons for role in roles]
+    groups=defaultdict(list)
+    for p in load(BANK / "placements/sgk-g12.json"):
+        if p["collection"] in keys:
+            groups[p["collection"]].append(p)
+    assert set(groups)==set(keys)
+    records,placements={},{}
+    for key in keys:
+        ps=sorted(groups[key],key=lambda p:p["order"])
+        assert [p["order"] for p in ps]==list(range(1,len(ps)+1))
+        lesson,role=key.split(":")[-2:]
+        rows=[]
+        for p in ps:
+            ident=p["item_id"]
+            q=items[ident]
+            assert ident not in records and ident in old and old[ident]["lesson_id"]==lesson, ident
+            assert q["exercise_type"]=="INTERACTIVE" and not p.get("optional") and p["role"]=="SGK_"+role, ident
+            assert q["source"]["public_projection"]["path"]==source, ident
+            validate_choice(q)
+            records[ident]={k:q[k] for k in _PUBLIC_ITEM_FIELDS if k in q}
+            row={k:p[k] for k in ("collection","order","item_id","skill_id","legacy_collection","legacy_role","legacy_order","legacy_placement_aliases") if k in p}
+            row.update(role=p["role"],candidate_use={"mode":"INTERACTIVE_PRACTICE"})
+            rows.append(row)
+        placements[key]=rows
+    assert len(records)==count and set(records)==set(old)
+    return {"schema":"slm-thpt-shared-exercise-projection-v1","status":"SGK_CANDIDATE_NOT_PUBLIC",
+            "grade":12,"chapter":chapter,"source_route":path,"items":records,"placements":placements}
+
 def build_sgk_g10_chi_candidate(items=None):
     return build_sgk_g10_candidate("CHI", items)
 
@@ -1305,13 +1357,14 @@ def main():
     parser.add_argument("--sgk-g12-end-batch", action="store_true")
     parser.add_argument("--sgk-g10-practice-batch", action="store_true")
     parser.add_argument("--sgk-g11-practice-batch", action="store_true")
+    parser.add_argument("--sgk-g12-practice-batch", action="store_true")
     args = parser.parse_args()
     # This first R01 stage is deliberately non-public, not a second canonical bank.
     out = args.output.resolve()
     assert not out.is_relative_to(ROOT / "docs"), "R01 intake projection must remain outside public docs"
     test_written_source_resolver()
     test_projection_records()
-    if args.sgk_g10_chi or args.sgk_g10_chii or args.sgk_g10_end_batch or args.sgk_g11_end_batch or args.sgk_g12_end_batch or args.sgk_g10_practice_batch or args.sgk_g11_practice_batch:
+    if args.sgk_g10_chi or args.sgk_g10_chii or args.sgk_g10_end_batch or args.sgk_g11_end_batch or args.sgk_g12_end_batch or args.sgk_g10_practice_batch or args.sgk_g11_practice_batch or args.sgk_g12_practice_batch:
         assert not args.topic_release, "Select one candidate mode"
         if args.sgk_g10_chi:
             write_sgk_g10_chi_candidate(out)
@@ -1372,6 +1425,17 @@ def main():
                     json.dumps(payload,ensure_ascii=False,sort_keys=True,indent=2)+"\n",encoding="utf-8")
             assert total==362
             print("SGK_G11_PRACTICE_BATCH_CANDIDATE_NOT_PUBLIC",total)
+        if args.sgk_g12_practice_batch:
+            out.mkdir(parents=True, exist_ok=True)
+            items=record_map()
+            total=0
+            for chapter in _SGK_G12_PRACTICE_PROFILES:
+                payload=build_sgk_g12_practice_candidate(chapter,items)
+                total+=len(payload["items"])
+                (out / ("sgk-g12-"+chapter.lower()+"-luyen-tap-candidate.json")).write_text(
+                    json.dumps(payload,ensure_ascii=False,sort_keys=True,indent=2)+"\n",encoding="utf-8")
+            assert total==140
+            print("SGK_G12_PRACTICE_BATCH_CANDIDATE_NOT_PUBLIC",total)
         return
     if args.topic_release:
         assert len(args.topic_release) == len(set(args.topic_release)), "Duplicate selected Topic"

@@ -700,6 +700,23 @@ function initSgkBank(){
   card.dataset.thptCanonicalItem=p.item_id;card.dataset.sgkBankCollection=p.collection;
   bankPracticeCard(card,record(p),state,again,p);
  };
+ if(grade===12&&part==="luyen-tap"){
+  // Mixed G12 modal keeps its existing Written and source-locked D6 shell.
+  // Only interactive cards read and score through this exact projection.
+  const root=article.querySelector("[data-g12-"+chapter.toLowerCase()+"-hub]");
+  if(!root||rows.some(p=>record(p).exercise_type!=="INTERACTIVE"||p.candidate_use?.mode!=="INTERACTIVE_PRACTICE"))throw Error("SGK_BANK_G12_HUB_HOLD");
+  const byId=new Map(rows.map(p=>[p.item_id,p]));
+  window.SLMG12PracticeBank=Object.freeze({
+   chapter:label,
+   ids:()=>[...byId.keys()],
+   placement:id=>byId.get(id),
+   group:(lesson,practice)=>[...(raw.placements[sgkRoute.prefix+lesson+":"+(practice?"PRACTICE":"CORE")]||[]),...(practice?raw.placements[sgkRoute.prefix+lesson+":APPLICATION"]||[]:[])].map(p=>p.item_id),
+   render:(card,id,again)=>{const p=byId.get(id);if(!p)throw Error("SGK_BANK_G12_ITEM_HOLD");cardContent(card,p,again);typeset(card)},
+   assist:id=>{if(state[id])state[id].hints=Math.max(state[id].hints,1)},
+   ready:writtenCount=>{if(note)note.textContent=rows.length+" bài Core, Luyện tập và Vận dụng có ghi nhận kết quả; "+writtenCount+" bài tự luận tự đối chiếu, không chấm tự động.";article.dataset.sgkBankReady="1"}
+  });
+  return;
+ }
  if(part==="luyen-tap"){
   const root=article.querySelector("[data-thpt-practice-hub]"),buttons=[...root.querySelectorAll("[data-thpt-open-quiz]")];
   const groups=collections.filter(k=>!k.endsWith(":APPLICATION")).map(k=>{
