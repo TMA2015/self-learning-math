@@ -416,7 +416,7 @@ function bankKnowledge(root){
 function bankSelfcheck(root,items,progress,nav,body,controls,prev,next,sgkCollection=null,skin=null,rows=null,retainedWritten=[]){
  let cursor=0,answers={},drafts={},submission=bankSubmissionId(),result=null;
  const writtenById=new Map(retainedWritten.map(q=>[q.item_id,q])),rowById=new Map((rows||[]).map(p=>[p.item_id,p]));
- const optional=q=>rowById.get(q.item_id)?.optional===true;
+ const optional=q=>sgkCollection==="SGK:G12:CHV:SELF_CHECK"&&rowById.get(q.item_id)?.optional===true;
  const written=q=>writtenById.has(q.item_id);
  const filled=q=>written(q)?!!drafts[q.item_id]?.trim():!!answers[q.item_id]?.length;
  const required=items.filter(q=>!optional(q));
@@ -830,7 +830,7 @@ function initSgkBank(){
   const progress=el("p",skin?skin+"-quiz-progress":"g10sc-progress"),nav=el(skin?"nav":"div",skin?skin+"-quiz-nav":"g10sc-jump"),body=el("section",skin?skin+"-item "+skin+"-selfcheck-item":"g10sc-body"),controls=el("div",skin?skin+"-quiz-controls":"g10sc-controls");
   const prev=el("button",skin?skin+"-quiz-step":"g10sc-button","Câu trước"),next=el("button",skin?skin+"-quiz-step":"g10sc-button","Câu tiếp");prev.type=next.type="button";
   controls.append(prev,next);root.replaceChildren(el(skin?"h3":"h2",skin?"":"g10sc-heading","Tự kiểm tra cuối chương "+label),el("p",skin?"":"g10sc-notice","Chọn đáp án cho các câu; chỉ sau khi nộp toàn bài mới hiện kết quả và lời giải."),progress,nav,body,controls);
-  root.dataset.g10scBound="true";const displayRows=[...rows].sort((a,b)=>Number(!!a.optional)-Number(!!b.optional));const retained=raw.retained_written||[];
+  root.dataset.g10scBound="true";const displayRows=grade===12&&chapter==="CHV"?[...rows].sort((a,b)=>Number(!!a.optional)-Number(!!b.optional)):rows;const retained=raw.retained_written||[];
   bankSelfcheck(root,[...displayRows.map(record),...retained],progress,nav,body,controls,prev,next,collections[0],skin,skin?rows:null,retained);
  }else if(written){
   const jobs=rows.map(p=>{

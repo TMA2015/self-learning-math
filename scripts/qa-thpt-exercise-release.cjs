@@ -101,7 +101,7 @@ function contract(dir){
    const qs=ps.map(p=>b.items[p.item_id]).filter(q=>q.exercise_type==="INTERACTIVE");
    const submit=input=>isSgk?e.g.submitSgkChoices(input):e.g.submitTopicChoices(input);
    const run=(items,responses,expected,extra={})=>{
-    const before=e.w.load(),input={mode,collection,items,responses,submissionId:e.id(),...extra},result=submit(input);
+    const before=e.w.load(),input={mode,collection,items,responses,submissionId:e.id(),...extra};let result;try{result=submit(input)}catch(error){throw Error(route+" "+collection+" "+Object.keys(responses).join(",")+": "+error.message,{cause:error})}
     assert.equal(result.saved,true,route+" "+collection+" "+result.save_error);assert.equal(result.correct,expected);
     const after=e.w.load();
     for(const q of items){assert.equal(after.questions[q.item_id].attempted,(before.questions[q.item_id]?.attempted||0)+1,q.item_id);for(const skill of q.skill_ids)assert(after.tags[skill].attempted>(before.tags[skill]?.attempted||0),skill)}
@@ -116,7 +116,7 @@ function contract(dir){
     assert.throws(()=>submit({mode,collection,items:qs,submissionId:e.id(),responses:partial,...extra}));if(extra.completedWritten)assert.throws(()=>submit({mode,collection,items:qs,submissionId:e.id(),responses}));
     assert.equal(e.values.get(key),old);
     run(qs,{...responses,[qs[0].item_id]:wrong(qs[0])},qs.length-1,extra);run(qs,responses,qs.length,extra);
-    if(isSgk&&ps.some(p=>p.optional)){const required=ps.filter(p=>!p.optional).map(p=>b.items[p.item_id]);const optional=ps.find(p=>p.optional).item_id,before=e.w.load().questions[optional].attempted;run(required,Object.fromEntries(required.map(q=>[q.item_id,q.interaction.correct_option_ids])),required.length,extra);assert.equal(e.w.load().questions[optional].attempted,before,"optional skipped must not write");}
+    if(isSgk&&collection==="SGK:G12:CHV:SELF_CHECK"&&ps.some(p=>p.optional)){const required=ps.filter(p=>!p.optional).map(p=>b.items[p.item_id]);const optional=ps.find(p=>p.optional).item_id,before=e.w.load().questions[optional].attempted;run(required,Object.fromEntries(required.map(q=>[q.item_id,q.interaction.correct_option_ids])),required.length,extra);assert.equal(e.w.load().questions[optional].attempted,before,"optional skipped must not write");}
    }else for(const q of qs){run([q],{[q.item_id]:wrong(q)},0);run([q],{[q.item_id]:q.interaction.correct_option_ids},1,{assistance:{[q.item_id]:{hintsUsed:1,fullSolutionViewed:true}}})}
   }
  }
@@ -198,11 +198,11 @@ async function browser(dir,baselineDir,engine){
    const year=b.chapter==="SUPPLEMENT_YEAR",xp=b.chapter==="SUPPLEMENT_EXP";
    const shell=page.locator(topic?'[data-cd01-bank-active="selfcheck"]':year?"[data-g12-ye-selfcheck]":xp?"[data-g12-xp-selfcheck]":'[data-sgk-bank-active="selfcheck"]');
    await shell.waitFor({state:"visible"});assert.equal(await page.locator("[data-floating-ai]").count(),0,"AI Tutor must not be on self-check");const nav=shell.locator(".g10sc-jump-button,button[class*='-quiz-jump'],.g12-xp-jump-button"),final=shell.getByRole("button",{name:/^(?:Final Submit — )?Nộp bài$/});
-   const chi=!!b.retained_written,optional=ps.find(p=>p.optional),skipOptional=!!optional&&width!==820;
-   const ids=year?read("docs/assets/data/thpt-g12-yearend-public-r00.json").items.map(q=>q.item_id):[...ps].sort((a,b)=>Number(!!a.optional)-Number(!!b.optional)).map(p=>p.item_id).concat((b.retained_written||[]).map(q=>q.item_id));
+   const chi=!!b.retained_written,optional=b.grade===12&&b.chapter==="CHV"?ps.find(p=>p.optional):null,skipOptional=!!optional&&width!==820;
+   const ids=year?read("docs/assets/data/thpt-g12-yearend-public-r00.json").items.map(q=>q.item_id):(optional?[...ps].sort((a,b)=>Number(!!a.optional)-Number(!!b.optional)):ps).map(p=>p.item_id).concat((b.retained_written||[]).map(q=>q.item_id));
    assert.equal(await nav.count(),ids.length,route);const before=await raw();await final.click();assert.equal(await raw(),before);
    const expected=[];
-   for(const p of ps){if(p.optional&&skipOptional)continue;const q=b.items[p.item_id];await nav.nth(ids.indexOf(p.item_id)).click();const card=shell.locator(selector(p.item_id));await verify(card,q);assert.equal(await card.locator("details,[data-cd01-bank-review]").count(),0);const correct=p!==ps[0],answer=correct?q.interaction.correct_option_ids:wrong(q);await choose(card,answer);expected.push({id:q.item_id,version:q.content_version,correct,assisted:false,selected:ordered(answer)});assert.equal(await raw(),before)}
+   for(const p of ps){if(p.item_id===optional?.item_id&&skipOptional)continue;const q=b.items[p.item_id];await nav.nth(ids.indexOf(p.item_id)).click();const card=shell.locator(selector(p.item_id));await verify(card,q);assert.equal(await card.locator("details,[data-cd01-bank-review]").count(),0);const correct=p!==ps[0],answer=correct?q.interaction.correct_option_ids:wrong(q);await choose(card,answer);expected.push({id:q.item_id,version:q.content_version,correct,assisted:false,selected:ordered(answer)});assert.equal(await raw(),before)}
    if(year||chi){await final.click();assert.equal(await raw(),before);for(const id of (chi?b.retained_written.map(q=>q.item_id):ids.filter(id=>id.includes("-W")))){await nav.nth(ids.indexOf(id)).click();const card=shell.locator(chi?selector(id):'[data-g12-ye-item="'+id+'"]');assert.equal(await card.locator("[data-cd01-bank-review],.g12-ye-reveal").count(),0);await card.locator("textarea").fill("Tự giải để đối chiếu.");assert.equal(await raw(),before)}}
    await final.click();await shell.locator("[data-cd01-bank-review]").first().waitFor({state:year?"attached":"visible",timeout:3000}).catch(async()=>{await nav.nth(ids.indexOf(ps[0].item_id)).click();await shell.locator("[data-cd01-bank-review]").waitFor({state:"visible"})});await receipt(before,expected);
    for(const p of [ps[0],ps.at(-1)]){await nav.nth(ids.indexOf(p.item_id)).click();await visible(shell.locator(selector(p.item_id)),p.item_id+" submitted");assert.equal(await shell.locator("[data-cd01-bank-review]").count(),1)}
