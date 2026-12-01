@@ -193,7 +193,7 @@ function mount(root,bank,{chapter}={}){
     links.append(button);
    }
    wrap.append(links);d6.append(d6Summary,wrap);actions.append(d6);
-   if(interactive)d6.addEventListener("toggle",()=>{if(d6.open){bridge.assist(q.item_id);math(d6)}});
+   if(interactive)d6.addEventListener("toggle",()=>{if(d6.open){bridge.assist(q.item_id);wrap.dataset.sgkD6Assistance="1";math(d6)}});
   }
   if(!interactive){
    const back=el("a","thpt-r4-remediation-link","↶ Ôn lại kiến thức Bài "+Number(group.lesson.slice(1)));

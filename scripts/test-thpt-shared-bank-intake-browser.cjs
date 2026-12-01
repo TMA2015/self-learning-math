@@ -157,14 +157,21 @@ async function sgkPilot(chapter){
     assert.equal(await card.locator("[data-cd01-bank-review]").count(),0);
     await math(card,q.item_id);await visual(card,q.item_id);
    };
-   const submit=async(card,q,{retry=false}={})=>{
+   const submit=async(card,q,{retry=false,d6Assist=false}={})=>{
     await verifyCard(card,q);
     const hint=card.locator('details[data-cd01-disclosure="hint"]'),solution=card.locator('details[data-cd01-disclosure="solution"]'),button=card.locator(".thpt-r4-formative-submit"),feedback=card.locator(".cd01-submit-row [role=status]");
     assert.equal(await button.innerText(),"Nộp");
     assert.equal(await card.locator("details[open]").count(),0);
     const before=await raw();
     await button.click();assert.equal(await feedback.innerText(),"Em hãy chọn đáp án.");assert.equal(await raw(),before);
-    if(q.hints?.length){
+    if(d6Assist){
+     const d6=card.locator("details[data-g12-golden-d6-outcome]");
+     await d6.locator("summary").click();
+     await d6.locator('[data-sgk-d6-assistance="1"]').waitFor({state:"visible"});
+     assert.equal(await raw(),before,"opening D6 is not an attempt");
+     await d6.locator("summary").click();
+     await d6.locator('[data-sgk-d6-assistance="1"]').waitFor({state:"hidden"});
+    }else if(q.hints?.length){
      await hint.locator("summary").click();const panel=hint.locator(".thpt-r4-formative-reveal");await panel.waitFor({state:"visible"});await math(panel,q.item_id+" hint");
      assert.equal(await card.locator("[data-cd01-bank-review]").count(),0);
      await hint.locator("summary").click();await panel.waitFor({state:"hidden"});assert.equal(await raw(),before);
@@ -185,7 +192,7 @@ async function sgkPilot(chapter){
     const after=await counts();
     assert.equal(after.questions[q.item_id].attempted,(previous.questions[q.item_id]?.attempted||0)+1,q.item_id);
     assert.equal(after.questions[q.item_id].correct,(previous.questions[q.item_id]?.correct||0)+1,q.item_id);
-    const assisted=!!q.hints?.length;
+    const assisted=d6Assist||!!q.hints?.length;
     for(const skill of new Set(q.skill_ids)){
      const prev=previous.tags[skill]||{},now=after.tags[skill];
      assert.equal(now.attempted,(prev.attempted||0)+1,q.item_id+" skill attempted "+skill);
@@ -385,7 +392,8 @@ async function sgkPilot(chapter){
      assert.equal(all.length,n);assert.equal(written.length,writtenCount);
      const selected=width===820?all:all.filter(p=>p.order===1);
      const readyG12=async(id,baseline=false)=>{
-      await go((baseline?"/__sgk-baseline":"")+path+"#"+id.toLowerCase());
+      // Force a real page load for every record while retaining legacy hash entry.
+      await go((baseline?"/__sgk-baseline":"")+path+"?qa="+encodeURIComponent(id)+"#"+id.toLowerCase());
       const root=page.locator("[data-g12-"+ch.toLowerCase()+"-hub]");
       await root.locator("[data-g12-golden-open]").first().waitFor({state:"visible"});
       assert.equal(await root.getAttribute("data-g12-golden-item-count"),String(n+writtenCount));
@@ -410,7 +418,7 @@ async function sgkPilot(chapter){
       const help=legacy.help.find(h=>h.outcome_id===old.outcome_id&&h.lesson_id===lesson)||legacy.help.find(h=>h.outcome_id===old.outcome_id);
       const d6=card.locator("details[data-g12-golden-d6-outcome]");
       if(help)assert.equal(await d6.getAttribute("data-g12-golden-d6-outcome"),help.outcome_id);
-      await submit(card,q,{retry:p.order===1});
+      await submit(card,q,{retry:p.order===1,d6Assist:p===selected[0]&&!!help});
       assert.equal(await card.locator(".thpt-r4-remediation-link").getAttribute("href"),"../bai-"+Number(lesson.slice(1))+"/");
       const stored=await raw();
       if(help&&p.order===1){
@@ -427,7 +435,16 @@ async function sgkPilot(chapter){
      }
      const writtenSelected=width===820?written:written.filter((q,i)=>written.findIndex(w=>w.lesson_id===q.lesson_id)===i||legacy.targeted_delta?.item_ids?.includes(q.item_id));
      for(const q of writtenSelected){
+      // Compare actual Written prompt, rubric and disclosure with opt-out
+      // baseline, including the owner-approved solution-only gate.
+      const sourceSnapshot=async card=>card.evaluate(n=>({
+       stem:n.querySelector("h3")?.textContent,
+       review:n.querySelector("[data-g12-golden-solution-for] .thpt-r4-formative-reveal")?.textContent,
+       hidden:n.querySelector("[data-g12-golden-solution-for]")?.hidden
+      }));
+      const legacyView=await readyG12(q.item_id,true),legacySnapshot=await sourceSnapshot(legacyView.card);
       const {card}=await readyG12(q.item_id);
+      assert.deepEqual(await sourceSnapshot(card),legacySnapshot,q.item_id+" exact retained Written presentation");
       assert.equal(await card.locator("input").count(),0);assert.equal(await card.getAttribute("data-cd01-bank-version"),null);
       const area=card.locator("textarea"),button=card.locator("button.thpt-r4-formative-submit"),solution=card.locator("[data-g12-golden-solution-for]");
       assert.equal(await solution.getAttribute("data-g12-golden-solution-for"),q.item_id);
