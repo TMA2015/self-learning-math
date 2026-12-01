@@ -326,8 +326,8 @@ async function sgkPilot(chapter){
    await same.locator('input[value="'+config.correct+'"]').check();await same.locator(".thpt-r4-formative-submit").click();
    const now=await counts();assert.equal(now.questions[config.shared].attempted,old.questions[config.shared].attempted+1);
    assert.equal(now.questions.OLD.correct,3);
-   // G12 IV Practice and G12 CHI END remain outside opt-in; check G12 I on actual opt-out build.
-   for(const path of ["/thpt-preview/sgk/lop-12/chuong-iv/luyen-tap/","/thpt-preview/sgk/lop-12/chuong-i/tu-kiem-tra-chuong/","/__sgk-baseline/thpt-preview/sgk/lop-12/chuong-i/luyen-tap/"]){
+   // G12 CHI/CHV END remain outside opt-in; check actual opt-out Practice.
+   for(const path of ["/thpt-preview/sgk/lop-12/chuong-v/tu-kiem-tra-chuong/","/thpt-preview/sgk/lop-12/chuong-i/tu-kiem-tra-chuong/","/__sgk-baseline/thpt-preview/sgk/lop-12/chuong-v/luyen-tap/"]){
     await go(path);assert.equal(await page.locator("#slm-sgk-public-bank").count(),0);const before=await raw();
     assert(await page.evaluate(()=>{try{window.THPT_GOLDEN_RUNTIME.submitSgkChoices({mode:"selfcheck",collection:"SGK:G10:CHI:SELF_CHECK",submissionId:"thpt-denied-0000001",responses:{}});return false}catch{return true}}));
     assert.equal(await raw(),before);
@@ -384,19 +384,25 @@ async function sgkPilot(chapter){
     for(const [ch,roman,n,writtenCount,asset] of [
      ["CHI","i",56,10,"thpt-g12-chi-b01-b05-public-r00.json"],
      ["CHII","ii",48,16,"thpt-g12-chii-b06-b08-public-r00.json"],
-     ["CHIII","iii",36,12,"thpt-g12-chiii-b09-b10-public-r00.json"]]){
+     ["CHIII","iii",36,12,"thpt-g12-chiii-b09-b10-public-r00.json"],
+     ["CHIV","iv",69,22,"thpt-g12-chiv-b11-b13-public-r00.json"],
+     ["CHV","v",74,24,"thpt-g12-chv-b14-b17-public-r01.json"],
+     ["CHVI","vi",42,14,"thpt-g12-chvi-b18-b19-public-r00.json"]]){
      const path="/thpt-preview/sgk/lop-12/chuong-"+roman+"/luyen-tap/";
      const candidate=JSON.parse(fs.readFileSync(require("node:path").join(dir,"sgk-g12-"+ch.toLowerCase()+"-luyen-tap-candidate.json"),"utf8"));
      const legacy=JSON.parse(fs.readFileSync("docs/assets/data/"+asset,"utf8")),original=new Map(legacy.items.map(q=>[q.item_id,q]));
-     const all=Object.values(candidate.placements).flat(),written=legacy.items.filter(q=>q.lesson_id!=="END"&&["WRITTEN","ANCHOR_TAG"].includes(q.role));
+     const all=Object.values(candidate.placements).flat(),written=legacy.items.filter(q=>q.lesson_id!=="END"&&["WRITTEN","ANCHOR_TAG","SGK_WRITTEN"].includes(q.role));
+     const additions=all.filter(p=>!original.has(p.item_id));
+     assert.equal(additions.length,({CHIV:3,CHV:2}[ch]||0));
      assert.equal(all.length,n);assert.equal(written.length,writtenCount);
-     const selected=width===820?all:all.filter(p=>p.order===1);
+     const full=width===820&&(!reusePrior||["CHIV","CHV","CHVI"].includes(ch));
+     const selected=full?all:all.filter(p=>p.order===1||p.optional||!original.has(p.item_id));
      const readyG12=async(id,baseline=false)=>{
       // Force a real page load for every record while retaining legacy hash entry.
       await go((baseline?"/__sgk-baseline":"")+path+"?qa="+encodeURIComponent(id)+"#"+id.toLowerCase());
       const root=page.locator("[data-g12-"+ch.toLowerCase()+"-hub]");
       await root.locator("[data-g12-golden-open]").first().waitFor({state:"visible"});
-      assert.equal(await root.getAttribute("data-g12-golden-item-count"),String(n+writtenCount));
+      assert.equal(await root.getAttribute("data-g12-golden-item-count"),String(n+writtenCount-(baseline?additions.length:0)));
       if(!baseline){
        await page.locator('[data-sgk-bank-ready="1"]').waitFor({state:"attached"});
        assert.deepEqual(await page.locator("#slm-sgk-public-bank").evaluate(e=>JSON.parse(e.textContent)),{...candidate,status:"SGK_PUBLIC_BANK"});
@@ -406,20 +412,24 @@ async function sgkPilot(chapter){
       return {dlg,card};
      };
      for(const p of selected){
-      const q=candidate.items[p.item_id],old=original.get(q.item_id),lesson=old.lesson_id;
+      const q=candidate.items[p.item_id],old=original.get(q.item_id)||original.get(p.candidate_use.legacy_d6_reference_item),lesson=old.lesson_id;
       const {dlg,card}=await readyG12(q.item_id);
       assert.equal(await card.getAttribute("data-sgk-bank-collection"),p.collection);
       assert.equal(await card.locator("textarea").count(),0);
       const core=p.collection.endsWith(":CORE"),prefix="SGK:G12:"+ch+":"+lesson+":";
       const group=core?candidate.placements[prefix+"CORE"]:[...candidate.placements[prefix+"PRACTICE"],...(candidate.placements[prefix+"APPLICATION"]||[])];
-      const groupCount=group.length+(core?0:written.filter(q=>q.lesson_id===lesson).length);
+      const groupCount=group.filter(x=>Boolean(x.optional)===Boolean(p.optional)).length+(core?0:written.filter(q=>q.lesson_id===lesson&&Boolean(q.optional_after_b17)===Boolean(p.optional)).length);
       assert.equal(await dlg.locator(".thpt-r4-modal-question-nav button").count(),groupCount);
-      if(p.collection.endsWith(":APPLICATION"))assert((await card.innerText()).includes("Vận dụng"));
+      if(p.optional){
+       assert((await card.innerText()).includes("Mở rộng tự chọn, không bắt buộc"));
+       assert((await dlg.locator(".thpt-r4-modal-heading h2").innerText()).startsWith("Mở rộng"));
+       assert.equal(await dlg.locator(".thpt-r4-modal-question-nav button").count(),4);
+      }else if(p.collection.endsWith(":APPLICATION"))assert((await card.innerText()).includes("Vận dụng"));
       const help=legacy.help.find(h=>h.outcome_id===old.outcome_id&&h.lesson_id===lesson)||legacy.help.find(h=>h.outcome_id===old.outcome_id);
       const d6=card.locator("details[data-g12-golden-d6-outcome]");
       if(help)assert.equal(await d6.getAttribute("data-g12-golden-d6-outcome"),help.outcome_id);
       await submit(card,q,{retry:p.order===1,d6Assist:p===selected[0]&&!!help});
-      assert.equal(await card.locator(".thpt-r4-remediation-link").getAttribute("href"),"../bai-"+Number(lesson.slice(1))+"/");
+      assert.equal(await card.locator(".thpt-r4-remediation-link").getAttribute("href"),p.optional?"../mo-rong-sau-bai-17/":"../bai-"+Number(lesson.slice(1))+"/");
       const stored=await raw();
       if(help&&p.order===1){
        await d6.locator("summary").click();
@@ -433,7 +443,7 @@ async function sgkPilot(chapter){
       await page.waitForFunction(()=>!!document.activeElement?.dataset.g12GoldenOpen);
       g12Interactive++;
      }
-     const writtenSelected=width===820?written:written.filter((q,i)=>written.findIndex(w=>w.lesson_id===q.lesson_id)===i||legacy.targeted_delta?.item_ids?.includes(q.item_id));
+     const writtenSelected=full?written:written.filter((q,i)=>written.findIndex(w=>w.lesson_id===q.lesson_id)===i||q.optional_after_b17||legacy.targeted_delta?.item_ids?.includes(q.item_id));
      for(const q of writtenSelected){
       // Compare actual Written prompt, rubric and disclosure with opt-out
       // baseline, including the owner-approved solution-only gate.
@@ -459,11 +469,11 @@ async function sgkPilot(chapter){
      }
      console.log("PASS SGK G12 "+ch+" mixed Practice "+engine+" "+width+"px "+selected.length+" interactive and "+writtenSelected.length+" retained Written");
     }
-    assert.equal(g12Interactive,width===820?140:27);
-    if(width===820)assert.equal(g12Written,38);
-    // The common G12 modal has changed; verify its untouched IV–VI fallback.
+    assert.equal(g12Interactive,width===820?(reusePrior?212:325):58);
+    if(width===820&&!reusePrior)assert.equal(g12Written,98);
+    // Verify the unchanged fallback on the real opt-out build.
     for(const [ch,roman,groups,count] of [["CHIV","iv",6,88],["CHV","v",9,96],["CHVI","vi",4,56]]){
-     await go("/thpt-preview/sgk/lop-12/chuong-"+roman+"/luyen-tap/");
+     await go("/__sgk-baseline/thpt-preview/sgk/lop-12/chuong-"+roman+"/luyen-tap/");
      assert.equal(await page.locator("#slm-sgk-public-bank").count(),0);
      const root=page.locator("[data-g12-"+ch.toLowerCase()+"-hub]");
      await page.waitForFunction(selector=>document.querySelector(selector)?.dataset.g12GoldenHubReady==="true","[data-g12-"+ch.toLowerCase()+"-hub]");
