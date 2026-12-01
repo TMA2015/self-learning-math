@@ -35,15 +35,6 @@ const sgkTypeset=root=>{
    if(!m?.typesetPromise)throw Error("MathJax unavailable");
    await m.typesetPromise(pending);
   }
-  // Keep long formulas at their approved size, with local horizontal
-  // scrolling rather than overflowing the entire learner card.
-  const scrollBlocks=[...root.querySelectorAll("[data-sgk-math-scroll]")];
-  if(root.matches?.("[data-sgk-math-scroll]"))scrollBlocks.unshift(root);
-  for(const block of scrollBlocks){
-   if(!block.clientWidth)continue;
-   if(block.scrollWidth>block.clientWidth+3){block.tabIndex=0;block.setAttribute("aria-label","Nội dung toán học — cuộn ngang để đọc hết công thức");}
-   else{block.removeAttribute("tabindex");block.removeAttribute("aria-label");}
-  }
  }).catch(error=>console.error("SGK_BANK_MATH_HOLD",error));
  return sgkMathChain;
 };
@@ -204,6 +195,10 @@ const bankRich=(target,value)=>{
     target.tagName==="DIV"&&target.querySelector(".arithmatex")){
   target.dataset.sgkMathScroll="1";
   Object.assign(target.style,{minWidth:"0",maxWidth:"100%",overflowX:"auto"});
+  // Focusable at creation: layout/MathJax/font changes can create overflow
+  // after typesetting or after a previously hidden solution opens.
+  target.tabIndex=0;
+  target.setAttribute("aria-label","Nội dung toán học — có thể cuộn ngang khi cần");
  }
  return target;
 };

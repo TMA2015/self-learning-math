@@ -1168,7 +1168,7 @@ const SGK_G12_PRACTICE_REVIEWED_BLOBS={
  "scripts/build-thpt-shared-exercise-projection.py": "d1566e84493d3cbd91cd6719afed5a1d025f22e3",
  "hooks/topic_markdown_fixes.py": "1e61d446b00223772e8991eae418c2282af356f1",
  "docs/assets/javascripts/thpt-golden-runtime-v1.js": "8e9d39ad0c49eefcb2e80a144d6567a7705f1a81",
- "docs/assets/javascripts/thpt-topic01-release-tabs-v1.js": "dbf1e25a0ba9bd14b96937b8e72bfe19039625b0",
+ "docs/assets/javascripts/thpt-topic01-release-tabs-v1.js": "a2d0bd88827584bf638655e34451f3b83cfc456e",
  "docs/assets/javascripts/thpt-g12-golden-formative-modal-v1.js": "92242face8617bdad70f33d60731317a0a3f7b0e",
  "scripts/test-thpt-shared-bank-intake-browser.cjs": "f5eae48ab69523eba92b9431b92eb8d14341a535",
  ".github/workflows/thpt-r4-preview-quality.yml": "29c054733492ce11f6c6da1a2471018bd073989e",
