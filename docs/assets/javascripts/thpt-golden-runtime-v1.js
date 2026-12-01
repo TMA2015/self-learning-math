@@ -111,7 +111,7 @@
    const suffixes=written?["WRITTEN"]:mode==="selfcheck"?["SELF_CHECK"]:part==="luyen-tap"?p.lessons.flatMap(n=>["CORE","PRACTICE"].map(role=>"B"+String(n).padStart(2,"0")+":"+role)):["B"+part.slice(4).padStart(2,"0")+":KNOWLEDGE_FIRST_TRY"];
    return {...p,grade:10,part,written,prefix,mode,collections:suffixes.map(k=>prefix+k),path:"docs/thpt-preview/"+(written?"thu-vien/":"sgk/chuong-"+p.roman+"/")+part+".md"};
   }
-  const practiceProfiles=[["CHIII","iii",[5,6]],["CHIV","iv",[7,8,9,10,11]],["CHV","v",[12,13,14]]];
+  const practiceProfiles=[["CHIII","iii",[5,6]],["CHIV","iv",[7,8,9,10,11]],["CHV","v",[12,13,14]],["CHVI","vi",[15,16,17,18]]];
   for(const [chapter,roman,lessons] of practiceProfiles){
    if(new RegExp("/thpt-preview/sgk/chuong-"+roman+"/luyen-tap/?(?:index\\.html)?$").test(pathname)){
     const prefix="SGK:G10:"+chapter+":";

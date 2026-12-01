@@ -313,7 +313,7 @@ def on_post_page(output, page, config, **kwargs):
         flag = f"SLM_SGK_G10_{chapter}_PREVIEW" if pilot else f"SLM_SGK_G{grade}_END_BATCH_PREVIEW"
         cache_key = (grade,chapter)
         path = "docs/" + src
-        practice_batch = (grade==10 and chapter in ("CHIII","CHIV","CHV")
+        practice_batch = (grade==10 and chapter in ("CHIII","CHIV","CHV","CHVI")
                           and os.environ.get("SLM_SGK_G10_PRACTICE_BATCH_PREVIEW")=="1"
                           and path==_topic_bank_module().sgk_g10_practice_route(chapter))
         if not practice_batch and os.environ.get(flag) != "1":
