@@ -1106,6 +1106,8 @@ const SGK_BANK_SCOPE_REPAIR_FILES=new Set([...SGK_BANK_PILOT_FILES,
 const SGK_BANK_LIVE_AUDIT_FILES=new Set([...SGK_BANK_SCOPE_REPAIR_FILES,
  "scripts/audit-thpt-shared-bank-live.py",".github/workflows/thpt-shared-bank-topic-intake.yml"]);
 const SGK_G11_END_FILES=new Set([...SGK_BANK_LIVE_AUDIT_FILES,"docs/assets/javascripts/thpt-g11-reviewed-selfcheck-v1.js"]);
+// Exact G12 mixed practice preview; never a main/deploy authorization.
+const SGK_G12_PRACTICE_FILES=new Set([...SGK_G11_END_FILES,"docs/assets/javascripts/thpt-g12-golden-formative-modal-v1.js"]);
 const exactPaths=(files,allowed)=>files.length===allowed.size&&new Set(files).size===files.length&&files.every(p=>allowed.has(p));
 // The previous exact product tree already passed every legacy suite and both
 // assembled-site browsers. Reuse ONLY that evidence for this QA-only repair.
@@ -1207,7 +1209,7 @@ function classify(paths,{manual=false,base="",prIntake=false,sgkPilot=false}={})
  if(!files.length)return {impact:"FULL",full_suite:"true",changed_lessons:"",reason:"EMPTY_DIFF"};
  if(files.some(x=>x.includes("..")||x.includes("\\")||x.startsWith("/")))
   return {impact:"FULL",full_suite:"true",changed_lessons:"",reason:"UNSAFE_PATH"};
- if(sgkPilot&&(exactPaths(files,SGK_BANK_PILOT_FILES)||exactPaths(files,SGK_BANK_SCOPE_REPAIR_FILES)||exactPaths(files,SGK_BANK_LIVE_AUDIT_FILES)||exactPaths(files,SGK_G11_END_FILES)))
+ if(sgkPilot&&(exactPaths(files,SGK_BANK_PILOT_FILES)||exactPaths(files,SGK_BANK_SCOPE_REPAIR_FILES)||exactPaths(files,SGK_BANK_LIVE_AUDIT_FILES)||exactPaths(files,SGK_G11_END_FILES)||exactPaths(files,SGK_G12_PRACTICE_FILES)))
   return {impact:"SCOPED_SHARED_BANK_INTAKE_PR",full_suite:"false",changed_lessons:"",reason:"OWNER_1091_PRE_CUTOVER_QA",sgk_pilot:"true"};
  if(isBankCacheDelta(files,base))return {impact:"SCOPED_SHARED_BANK_RELEASE",full_suite:"false",changed_lessons:"",reason:"OWNER_1091_BANK_DEPLOY_RECOVERY"};
  if(isTopicBankBatch(files))return {impact:"SCOPED_SHARED_BANK_RELEASE",full_suite:"false",changed_lessons:"",reason:"OWNER_1091_PRE_CUTOVER_QA"};
@@ -2004,6 +2006,14 @@ function selfTest(){
  assert.equal(g11Scope.sgk_pilot,"true");
  assert.equal(classify(g11Files).impact,"FULL");
  assert.equal(classify(g11Files,{manual:true,sgkPilot:true}).impact,"FULL");
+ const g12Files=[...SGK_G12_PRACTICE_FILES],g12Scope=classify(g12Files,{sgkPilot:true});
+ assert.equal(g12Scope.sgk_pilot,"true");
+ assert.equal(classify(g12Files).impact,"FULL");
+ assert.equal(classify(g12Files,{manual:true,sgkPilot:true}).impact,"FULL");
+ assert.equal(classify(g12Files.slice(1),{sgkPilot:true}).impact,"FULL");
+ for(const extra of ["mkdocs.yml","docs/assets/data/assessment/private.json","docs/assets/javascripts/firebase-gemini-v1.js"])assert.equal(classify([...g12Files,extra],{sgkPilot:true}).impact,"FULL");
+ // A changed G12 adapter cannot reuse a historical proof with a missing path/blob.
+ assert.equal(reuseSgkEndEvidence(g12Scope,{base:SGK_QA_VERIFIED_BASE,event:"pull_request",ancestor:true,delta:[...SGK_PRACTICE_ONLY_DELTA,"docs/assets/javascripts/thpt-g12-golden-formative-modal-v1.js"],blobProof:false}),false);
  const g11Proof={...proof,delta:[...SGK_G11_END_DELTA],blobProof:true};
  assert.equal(reuseSgkLegacyEvidence(g11Scope,g11Proof),true);
  assert.equal(reuseSgkLegacyEvidence(g11Scope,{...g11Proof,blobProof:false}),false);
