@@ -158,11 +158,29 @@
     return {grade:12,chapter,roman,lessons,part:"tu-kiem-tra-chuong",written:false,prefix,mode:"selfcheck",collections:[prefix+"SELF_CHECK"],path:"docs/thpt-preview/sgk/lop-12/chuong-"+roman+"/tu-kiem-tra-chuong.md"};
    }
   }
+  const supplements=[
+   ["EXP","bo-sung","luyen-tap-trai-nghiem","tu-kiem-tra-trai-nghiem",["EXP01","EXP02"],["CORE","PRACTICE","APPLICATION"]],
+   ["YEAR","on-tap-cuoi-nam","luyen-tap","tu-kiem-tra",["YEAR"],["PRACTICE","APPLICATION"]]
+  ];
+  for(const [group,folder,practice,end,scopes,roles] of supplements){
+   const match=pathname.match(new RegExp("/thpt-preview/sgk/lop-12/"+folder+"/("+practice+"|"+end+")/?(?:index\\.html)?$"));
+   if(!match)continue;
+   const part=match[1],mode=part===end?"selfcheck":"practice",prefix="SGK:G12:SUPPLEMENT:";
+   return {grade:12,chapter:"SUPPLEMENT_"+group,roman:group.toLowerCase(),lessons:[],part,written:false,prefix,mode,supplement:group,
+    collections:mode==="selfcheck"?[prefix+group+":SELF_CHECK"]:scopes.flatMap(s=>roles.map(role=>prefix+s+":"+role)),
+    path:"docs/thpt-preview/sgk/lop-12/"+folder+"/"+part+".md"};
+  }
   return null;
  };
- const submitSgkChoices=({mode,collection,submissionId,responses,assistance={}})=>{
+ const submitSgkChoices=({mode,collection,submissionId,responses,assistance={},completedWritten=[]})=>{
   const contract=sgkRouteContract();
   if(!contract||contract.written)fail("not an enabled public SGK learning route");
+  // YEAR is a mixed public self-check. Keep its whole 31-response gate;
+  // only completed IDs, never Written drafts or scores, enter the choice API.
+  if(contract.supplement==="YEAR"&&mode==="selfcheck"){
+   const expected=Array.from({length:16},(_,i)=>"THPT-G12-YE-W"+String(i+1).padStart(2,"0"));
+   if(!Array.isArray(completedWritten)||completedWritten.length!==16||new Set(completedWritten).size!==16||expected.some(id=>!completedWritten.includes(id)))fail("complete 16 Written responses before submitting YEAR");
+  }else if(!Array.isArray(completedWritten)||completedWritten.length)fail("unexpected Written completion data");
   const allowed=contract.collections;
   if(mode!==contract.mode||!allowed.includes(collection))fail("SGK route/collection mismatch");
   const node=document.getElementById("slm-sgk-public-bank");

@@ -191,7 +191,7 @@ const bankRich=(target,value)=>{
  for(const n of target.querySelectorAll(".ai-math-inline,.ai-math-display"))n.classList.add("arithmatex");
  // R01 G12 mixed Golden practice only. No global CSS, font scaling,
  // clipping, changes to Written/END/Topic, or opt-out markup.
- if(sgkActive()&&sgkRoute.grade===12&&sgkRoute.mode==="practice"&&sgkRoute.part==="luyen-tap"&&
+ if(sgkActive()&&sgkRoute.grade===12&&(sgkRoute.supplement||sgkRoute.mode==="practice"&&sgkRoute.part==="luyen-tap")&&
     target.tagName==="DIV"&&target.querySelector(".arithmatex")){
   target.dataset.sgkMathScroll="1";
   Object.assign(target.style,{minWidth:"0",maxWidth:"100%",overflowX:"auto"});
@@ -293,6 +293,19 @@ const bankReview=(root,item,result,placement=null,includeLink=true,sgkEnd=false,
 };
 const bankReviewLink=(item,placement=null)=>{
  if(sgkActive()){
+  if(sgkRoute.supplement){
+   const a=el("a","thpt-r4-remediation-link","↶ Ôn lại kiến thức và hướng dẫn D6");
+   if(sgkRoute.supplement==="EXP"){
+    const m=/^THPT-G12-(EXP0[12])-[CPA](0[1-5])$/.exec(item.item_id);
+    if(!m)throw Error("SGK EXP D6 item mismatch");
+    a.href="../luyen-tap-trai-nghiem/#"+m[1].toLowerCase()+"-"+Number(m[2]);
+   }else{
+    const m=/^G12-SGK-YE-O(0[1-6])$/.exec(placement?.legacy_outcome_id||"");
+    if(!m)throw Error("SGK YEAR D6 outcome mismatch");
+    a.href="../tram-on-tap/#tram-"+m[1];
+   }
+   return a;
+  }
   if(sgkRoute.grade===12&&sgkRoute.mode==="practice"&&placement?.optional){
    const a=el("a","thpt-r4-remediation-link","↶ Ôn lại kiến thức mở rộng sau Bài 17");
    a.href="../mo-rong-sau-bai-17/";return a;
@@ -324,6 +337,7 @@ const bankDisclosure=(label,kind,onOpen)=>{
 const bankPracticeCard=(card,item,state,rerender,placement=null,reviewExtras=[])=>{
  card.dataset.cd01BankVersion=item.content_version;
  const stem=el("div");if(item.exercise_type==="WRITTEN")stem.dataset.cd01WrittenStem="1";
+ if(sgkActive()&&sgkRoute.supplement)stem.dataset.sgkSupplementStem="1";
  if(bankTopic==="CD01"&&item.exercise_type==="INTERACTIVE")stem.dataset.cd01ExerciseStem="1";
  card.append(bankRich(stem,item.exercise_type==="WRITTEN"?writtenLayout(item.stem):bankTopic==="CD01"?writtenLayout(item.stem,false,true):item.stem));
  const actions=el("div","thpt-r4-formative-actions");
@@ -716,6 +730,23 @@ function initSgkBank(){
   card.dataset.thptCanonicalItem=p.item_id;card.dataset.sgkBankCollection=p.collection;
   bankPracticeCard(card,record(p),state,again,p);
  };
+ if(sgkRoute.supplement){
+  if(rows.some(p=>record(p).exercise_type!=="INTERACTIVE"||p.candidate_use?.mode!==(sgkRoute.mode==="practice"?"INTERACTIVE_PRACTICE":"INTERACTIVE_SELF_CHECK")))throw Error("SGK_SUPPLEMENT_ITEM_HOLD");
+  const byId=new Map(rows.map(p=>[p.item_id,p]));
+  window.SLMG12SupplementBank=Object.freeze({
+   group:sgkRoute.supplement,mode:sgkRoute.mode,
+   ids:()=>rows.map(p=>p.item_id),
+   collection:scope=> (raw.placements[sgkRoute.prefix+scope]||[]).map(p=>p.item_id),
+   renderPractice:(card,id,again)=>{if(sgkRoute.mode!=="practice")throw Error("SGK supplement formative boundary");const p=byId.get(id);if(!p)throw Error("SGK supplement missing item");clearMath(card);card.replaceChildren();card.classList.add("thpt-r4-reviewed-formative-card");cardContent(card,p,again);const stem=card.querySelector("[data-sgk-supplement-stem]");if(!stem)throw Error("SGK supplement missing stem");const heading=el("h3","g12-xp-question-stem");heading.append(...stem.childNodes);stem.append(heading);typeset(card)},
+   typeset:sgkTypeset,
+   renderEnd:(card,id,selected,onChange,submitted,correct)=>{if(sgkRoute.mode!=="selfcheck")throw Error("SGK supplement END boundary");const p=byId.get(id);if(!p)throw Error("SGK supplement missing END item");const item=record(p);card.dataset.thptCanonicalItem=id;card.dataset.cd01BankVersion=item.content_version;card.append(bankRich(el("div"),item.stem));bankChoices(card,item,selected,onChange,submitted,true);if(submitted)bankReview(card,item,correct,p,true,true);typeset(card)},
+   submitEnd:(responses,submissionId,completedWritten=[])=>{if(sgkRoute.mode!=="selfcheck")throw Error("SGK supplement END boundary");return golden.submitSgkChoices({mode:"selfcheck",collection:collections[0],responses,submissionId,completedWritten})},
+   submissionId:bankSubmissionId,
+   assist:id=>{if(state[id])state[id].hints=Math.max(state[id].hints,1)},
+   ready:()=>{if(note)note.textContent=sgkRoute.mode==="practice"?(sgkRoute.supplement==="EXP"?"30 bài Core, Luyện tập và Vận dụng có ghi nhận kết quả; 10 bài tự luận tự đối chiếu.":"15 bài Luyện tập và Vận dụng có ghi nhận kết quả; 16 bài tự luận tự đối chiếu."):(sgkRoute.supplement==="EXP"?"Trả lời đủ 10 câu rồi nộp bài để xem điểm, lời giải và hướng dẫn D6.":"Hoàn thành đủ 15 câu trắc nghiệm và 16 bài tự luận rồi nộp bài; chỉ chấm trắc nghiệm, tự luận đối chiếu theo rubric.");if(sgkRoute.mode==="selfcheck"){const eyebrow=article.querySelector(".thpt-r4-eyebrow");if(eyebrow)eyebrow.textContent=sgkRoute.supplement==="EXP"?"TỰ KIỂM TRA CÔNG KHAI · 10 CÂU":"15 TRẮC NGHIỆM + 16 TỰ LUẬN · SGK TẬP HAI";}article.dataset.sgkBankReady="1"}
+  });
+  return;
+ }
  if(grade===12&&part==="luyen-tap"){
   // Mixed G12 modal keeps its existing Written and source-locked D6 shell.
   // Only interactive cards read and score through this exact projection.

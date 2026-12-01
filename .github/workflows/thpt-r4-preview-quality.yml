@@ -550,13 +550,13 @@ jobs:
           python -m pip install --disable-pip-version-check mkdocs-material
           python3 scripts/build-thpt-shared-exercise-projection.py --output "$RUNNER_TEMP/thpt-bank-browser"
           if [[ "${{ needs.scope.outputs.sgk_pilot }}" == "true" ]]; then
-            python3 scripts/build-thpt-shared-exercise-projection.py --output "$RUNNER_TEMP/thpt-bank-browser" --sgk-g10-chi --sgk-g10-chii --sgk-g10-end-batch --sgk-g11-end-batch --sgk-g12-end-batch --sgk-g10-practice-batch --sgk-g11-practice-batch --sgk-g12-practice-batch
+            python3 scripts/build-thpt-shared-exercise-projection.py --output "$RUNNER_TEMP/thpt-bank-browser" --sgk-g10-chi --sgk-g10-chii --sgk-g10-end-batch --sgk-g11-end-batch --sgk-g12-end-batch --sgk-g10-practice-batch --sgk-g11-practice-batch --sgk-g12-practice-batch --sgk-g12-supplement-stage
             # Same source tree, legacy SGK renderer with the pilot flag absent.
-            env -u SLM_SGK_G10_CHI_PREVIEW -u SLM_SGK_G10_CHII_PREVIEW -u SLM_SGK_G10_END_BATCH_PREVIEW -u SLM_SGK_G11_END_BATCH_PREVIEW -u SLM_SGK_G12_END_BATCH_PREVIEW -u SLM_SGK_G10_PRACTICE_BATCH_PREVIEW -u SLM_SGK_G11_PRACTICE_BATCH_PREVIEW -u SLM_SGK_G12_PRACTICE_BATCH_PREVIEW mkdocs build --strict --config-file mkdocs.thpt-preview.yml --site-dir site-sgk-baseline
-            SLM_SGK_G10_CHI_PREVIEW=1 SLM_SGK_G10_CHII_PREVIEW=1 SLM_SGK_G10_END_BATCH_PREVIEW=1 SLM_SGK_G11_END_BATCH_PREVIEW=1 SLM_SGK_G12_END_BATCH_PREVIEW=1 SLM_SGK_G10_PRACTICE_BATCH_PREVIEW=1 SLM_SGK_G11_PRACTICE_BATCH_PREVIEW=1 SLM_SGK_G12_PRACTICE_BATCH_PREVIEW=1 mkdocs build --strict --config-file mkdocs.thpt-preview.yml --site-dir site-thpt-preview
+            env -u SLM_SGK_G12_SUPPLEMENT_PREVIEW -u SLM_SGK_G10_CHI_PREVIEW -u SLM_SGK_G10_CHII_PREVIEW -u SLM_SGK_G10_END_BATCH_PREVIEW -u SLM_SGK_G11_END_BATCH_PREVIEW -u SLM_SGK_G12_END_BATCH_PREVIEW -u SLM_SGK_G10_PRACTICE_BATCH_PREVIEW -u SLM_SGK_G11_PRACTICE_BATCH_PREVIEW -u SLM_SGK_G12_PRACTICE_BATCH_PREVIEW mkdocs build --strict --config-file mkdocs.thpt-preview.yml --site-dir site-sgk-baseline
+            SLM_SGK_G12_SUPPLEMENT_PREVIEW=1 SLM_SGK_G10_CHI_PREVIEW=1 SLM_SGK_G10_CHII_PREVIEW=1 SLM_SGK_G10_END_BATCH_PREVIEW=1 SLM_SGK_G11_END_BATCH_PREVIEW=1 SLM_SGK_G12_END_BATCH_PREVIEW=1 SLM_SGK_G10_PRACTICE_BATCH_PREVIEW=1 SLM_SGK_G11_PRACTICE_BATCH_PREVIEW=1 SLM_SGK_G12_PRACTICE_BATCH_PREVIEW=1 mkdocs build --strict --config-file mkdocs.thpt-preview.yml --site-dir site-thpt-preview
             # Rehearse the existing production assembly, without publication.
             # Browser QA below serves the final combined site, not intermediate HTML.
-            env -u SLM_SGK_G10_CHI_PREVIEW -u SLM_SGK_G10_CHII_PREVIEW -u SLM_SGK_G10_END_BATCH_PREVIEW -u SLM_SGK_G11_END_BATCH_PREVIEW -u SLM_SGK_G12_END_BATCH_PREVIEW -u SLM_SGK_G10_PRACTICE_BATCH_PREVIEW -u SLM_SGK_G11_PRACTICE_BATCH_PREVIEW -u SLM_SGK_G12_PRACTICE_BATCH_PREVIEW mkdocs build --strict
+            env -u SLM_SGK_G12_SUPPLEMENT_PREVIEW -u SLM_SGK_G10_CHI_PREVIEW -u SLM_SGK_G10_CHII_PREVIEW -u SLM_SGK_G10_END_BATCH_PREVIEW -u SLM_SGK_G11_END_BATCH_PREVIEW -u SLM_SGK_G12_END_BATCH_PREVIEW -u SLM_SGK_G10_PRACTICE_BATCH_PREVIEW -u SLM_SGK_G11_PRACTICE_BATCH_PREVIEW -u SLM_SGK_G12_PRACTICE_BATCH_PREVIEW mkdocs build --strict
             node scripts/test-thpt-topic01-release-intake.cjs --built
             node scripts/assemble-thpt-site.cjs
             node scripts/guard-w9-candidate-publication-r1.js --release-check
@@ -570,7 +570,7 @@ jobs:
               q = json.loads(candidate.read_text(encoding="utf-8"))
               route = q["source_route"].removeprefix("docs/").removesuffix(".md")
               expected[root / route / "index.html"] = dict(q, status="SGK_PUBLIC_BANK")
-          assert len(expected) == 52
+          assert len(expected) == 56
           assets = ["assets/javascripts/" + a for a in (
               "thpt-golden-runtime-v1.js", "thpt-topic01-release-tabs-v1.js",
               "thpt-r4-preview.js", "thpt-g10-reviewed-selfcheck-v1.js", "thpt-g11-reviewed-selfcheck-v1.js")]
@@ -583,13 +583,17 @@ jobs:
               assert path in expected and len(records) == 1, path
               assert json.loads(records[0]) == expected[path], path
               found.add(path)
-              active_assets = assets + (["assets/javascripts/thpt-g12-golden-formative-modal-v1.js"] if expected[path]["grade"]==12 and expected[path]["source_route"].endswith("/luyen-tap.md") else [])
+              route = expected[path]
+              if route["chapter"].startswith("SUPPLEMENT_"):
+                  active_assets = assets[:2] + ["assets/javascripts/" + ("thpt-g12-exp01-exp02-r01.js" if route["chapter"]=="SUPPLEMENT_EXP" else "thpt-g12-yearend-r00.js")]
+              else:
+                  active_assets = assets + (["assets/javascripts/thpt-g12-golden-formative-modal-v1.js"] if route["grade"]==12 and route["source_route"].endswith("/luyen-tap.md") else [])
               for asset in active_assets:
                   version = hashlib.sha256((root / asset).read_bytes()).hexdigest()[:16]
                   assert html.count(asset + "?v=" + version + '"') == 1, (path, asset)
           assert found == set(expected), (found, set(expected))
-          assert sum(len(q["items"]) for q in expected.values()) == 1314
-          print("PASS final combined SGK projection: exact 52 routes, 1314 items, hashed runtime assets, no additional public bank routes")
+          assert sum(len(q["items"]) for q in expected.values()) == 1384
+          print("PASS final combined SGK projection: exact 56 routes, 1384 items, hashed runtime assets, no additional public bank routes")
           PY
             # QA-only reference; never part of the verified publication artifact.
             ln -s "$(realpath site-sgk-baseline)" site/__sgk-baseline

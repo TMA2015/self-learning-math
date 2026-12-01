@@ -66,10 +66,12 @@ const sgkId="THPT-G10-B03-C01",correct=bankCtx.window.THPT_CHII_REVIEWED_FORMATI
 // Scope is issued only by the fail-closed impact classifier after proof
 // of an exact prior PASS and the current affected delta. No manual scope override.
 const sgkBrowserScope=process.env.BANK_SGK_BROWSER_SCOPE||"FULL";
-assert(["FULL","G12_PRACTICE"].includes(sgkBrowserScope),"unknown SGK browser scope");
-async function sgkPilot(chapter){
- const focused=sgkBrowserScope==="G12_PRACTICE";
+assert(["FULL","G12_PRACTICE","G12_SUPPLEMENT"].includes(sgkBrowserScope),"unknown SGK browser scope");
+async function sgkPilot(chapter,{preflight=false}={}){
+ const supplement=sgkBrowserScope==="G12_SUPPLEMENT",focused=sgkBrowserScope==="G12_PRACTICE"||supplement;
  if(focused&&chapter!=="CHII")throw Error("invalid focused SGK dispatch");
+ assert(!preflight||focused,"preflight requires exact affected scope");
+ const knownDefects={390:["THPT-G12-B13-L1-01","THPT-G12-B17-L1-01"],820:["THPT-G12-B11-C04","THPT-G12-B11-A04"]};
  const dir=require("node:path").dirname(process.env.BANK_PROJECTION);
  const config={CHI:{roman:"i",lessons:[1,2],first:[5,6],total:43,topic:"cd01",shared:"THPT-G10-B01-C01",correct:"A"},CHII:{roman:"ii",lessons:[3,4],first:[5,5],total:42,topic:"cd02",shared:"THPT-G10-B03-C01",correct:"B"}}[chapter];
  const route="/thpt-preview/sgk/chuong-"+config.roman+"/",prefix="SGK:G10:"+chapter+":",writtenKey="tu-luan-chuong-"+config.roman;
@@ -82,7 +84,7 @@ async function sgkPilot(chapter){
  const allRows=Object.values(candidates).flatMap(x=>Object.values(x.placements).flat());
  assert.equal(allRows.length,config.total);assert.equal(new Set(allRows.map(p=>p.item_id)).size,config.total);
  const browser=await ({chromium,webkit}[engine]).launch({headless:true});
- try{for(const width of [390,820,1440]){
+ try{for(const width of preflight?[390,820]:[390,820,1440]){
   const context=await browser.newContext({viewport:{width,height:900}});
   try{
    await context.route("**/*",r=>{
@@ -99,7 +101,7 @@ async function sgkPilot(chapter){
    });
    const page=await context.newPage(),errors=[];
    page.on("pageerror",e=>errors.push(e.message));
-   page.on("console",m=>{if(m.type()==="error"&&/SGK_BANK_|GOLDEN_RUNTIME|TOPIC_.*HOLD/.test(m.text()))errors.push(m.text())});
+   page.on("console",m=>{if(m.type()==="error"&&/SGK_BANK_|GOLDEN_RUNTIME|TOPIC_.*HOLD|G12 EXP RELEASE|G12 YEAR_END RELEASE/.test(m.text()))errors.push(m.text())});
    const raw=()=>page.evaluate(k=>localStorage.getItem(k),key);
    const go=async path=>{const res=await page.goto(base+path,{waitUntil:"domcontentloaded"});assert(res?.ok(),path);await page.waitForFunction(()=>!!window.THPT_GOLDEN_RUNTIME&&!!window.RoadmapLearnerEvidence)};
    const ready=async(k,path=specs[k].url)=>{
@@ -243,6 +245,131 @@ async function sgkPilot(chapter){
       submit:get(".thpt-r4-formative-submit",["fontSize","padding","minWidth","borderRadius"]),
       disclosure:get(".thpt-r4-formative-actions summary",["fontSize","padding","borderRadius"])};
    });
+   if(supplement){
+    // Exact four new routes; existing shared scoring contract remains covered
+    // by the lightweight scorer/assembly gate. Real UI checks by route family.
+    const readCandidate=(group,mode)=>JSON.parse(fs.readFileSync(require("node:path").join(dir,"sgk-g12-supplement-"+group.toLowerCase()+"-"+mode+"-candidate.json"),"utf8"));
+    const seed=async path=>{await go(path);await page.evaluate(k=>{if(!localStorage.getItem(k))localStorage.setItem(k,JSON.stringify({questions:{OLD:{attempted:5,correct:3}},tags:{OLD:{attempted:5,correct:3}},observed_signals:[]}))},key)};
+    const projection=async candidate=>{await page.locator('[data-sgk-bank-ready="1"]').waitFor({state:"attached"});assert.deepEqual(await page.locator("#slm-sgk-public-bank").evaluate(e=>JSON.parse(e.textContent)),{...candidate,status:"SGK_PUBLIC_BANK"})};
+    let practiceCount=0,writtenCount=0,endCount=0;
+    for(const [group,folder,practicePart,endPart,asset,expectedCount,expectedWritten] of [
+     ["EXP","bo-sung","luyen-tap-trai-nghiem","tu-kiem-tra-trai-nghiem","thpt-g12-exp01-exp02-public-r01.json",30,10],
+     ["YEAR","on-tap-cuoi-nam","luyen-tap","tu-kiem-tra","thpt-g12-yearend-public-r00.json",15,16]]){
+     const xp=group==="EXP",path="/thpt-preview/sgk/lop-12/"+folder+"/",legacy=JSON.parse(fs.readFileSync("docs/assets/data/"+asset,"utf8"));
+     const practice=readCandidate(group,"practice"),end=readCandidate(group,"selfcheck");
+     const rootSelector=xp?"[data-g12-xp-practice]":"[data-g12-ye-practice]",endSelector=xp?"[data-g12-xp-selfcheck]":"[data-g12-ye-selfcheck]";
+     const allWritten=legacy.items.filter(q=>["WRITTEN","SGK_WRITTEN"].includes(q.role));
+     assert.equal(allWritten.length,expectedWritten);assert.equal(Object.keys(practice.items).length,expectedCount);
+     const button=(scope,role)=>xp?'[data-g12-xp-open="'+scope+'-'+(role==="CORE"?"CORE":"SGK_"+role)+'"]':'[data-g12-ye-open="'+(role==="WRITTEN"?"WRITTEN":"MCQ_"+role)+'"]';
+     const dlg=page.locator("dialog.g12-xp-dialog[open]");
+     const select=async(i,id)=>{await dlg.locator(".g12-xp-jump-button").nth(i).click();const card=dlg.locator('[data-thpt-canonical-item="'+id+'"]');await card.waitFor({state:"visible"});return card};
+     const close=async()=>{await dlg.locator(".g12-xp-close").click();await dlg.waitFor({state:"hidden"})};
+     // Baseline once per route; verify retained Written stem and reveal text.
+     await seed("/__sgk-baseline"+path+practicePart+"/");
+     assert.equal(await page.locator("#slm-sgk-public-bank").count(),0);
+     const snapshots=new Map();
+     for(const scope of (xp?["EXP01","EXP02"]:["YEAR"])){
+      const rows=allWritten.filter(q=>!xp||q.lesson_id===scope),selected=width===820?rows:rows.slice(0,1);
+      await page.locator(button(scope,"WRITTEN")).click();
+      for(const q of selected){
+       const card=await select(rows.indexOf(q),q.item_id),before=await raw();
+       const stem=await card.locator("h3").textContent();
+       await card.locator("textarea").fill("Tự giải để đối chiếu.");
+       await card.locator("button.g12-xp-submit").click();
+       const reveal=card.locator(".g12-xp-reveal");await reveal.locator("h4").first().waitFor({state:"visible"});
+       snapshots.set(q.item_id,{stem,reveal:await reveal.textContent()});assert.equal(await raw(),before);
+      }
+      await close();
+     }
+     await seed(path+practicePart+"/");await projection(practice);
+     assert.equal(await page.locator(rootSelector+" .thpt-r4-practice-open").count(),xp?8:3);
+     for(const [collection,rows] of Object.entries(practice.placements)){
+      const [,scope,role]=collection.match(/:SUPPLEMENT:([^:]+):([^:]+)$/);
+      await page.locator(button(scope,role)).click();
+      assert.equal(await dlg.locator(".g12-xp-jump-button").count(),rows.length);
+      const selected=width===820?rows:rows.slice(0,1);
+      for(const p of selected){
+       const q=practice.items[p.item_id],card=await select(rows.indexOf(p),p.item_id);
+       assert.equal(await card.getAttribute("data-sgk-bank-collection"),p.collection);
+       assert.equal(await card.locator("textarea").count(),0);
+       assert((await card.locator("h3").first().textContent()).trim().length>0,"active Tutor stem");
+       await submit(card,q,{retry:p.order===1});
+       const stored=await raw(),link=card.locator(".thpt-r4-formative-actions > a");
+       assert((await link.getAttribute("href")).startsWith(xp?"../luyen-tap-trai-nghiem/#exp":"../tram-on-tap/#tram-"));
+       assert.equal(await raw(),stored);
+       practiceCount++;
+      }
+      await close();
+     }
+     for(const scope of (xp?["EXP01","EXP02"]:["YEAR"])){
+      const rows=allWritten.filter(q=>!xp||q.lesson_id===scope),selected=width===820?rows:rows.slice(0,1);
+      await page.locator(button(scope,"WRITTEN")).click();
+      for(const q of selected){
+       const card=await select(rows.indexOf(q),q.item_id),before=await raw();
+       assert.equal(await card.locator("input").count(),0);
+       assert.equal(await card.getAttribute("data-cd01-bank-version"),null);
+       const stem=await card.locator("h3").textContent();
+       await card.locator("button.g12-xp-submit").click();assert.equal(await card.locator(".g12-xp-reveal h4").count(),0);
+       await card.locator("textarea").fill("Tự giải để đối chiếu.");await card.locator("button.g12-xp-submit").click();
+       const reveal=card.locator(".g12-xp-reveal");await reveal.locator("h4").first().waitFor({state:"visible"});
+       assert.deepEqual({stem,reveal:await reveal.textContent()},snapshots.get(q.item_id),q.item_id+" Written source parity");
+       assert.equal(await raw(),before);writtenCount++;
+      }
+      await close();
+     }
+     if(xp){
+      for(const [scope,index] of [["EXP01",3],["EXP02",5]]){
+       await go(path+practicePart+"/?alias="+scope+"#"+scope.toLowerCase()+"-"+index);
+       await dlg.locator('[data-thpt-canonical-item="THPT-G12-'+scope+'-C0'+index+'"]').waitFor({state:"visible"});
+       await close();
+      }
+     }
+     await seed("/__sgk-baseline"+path+endPart+"/");assert.equal(await page.locator("#slm-sgk-public-bank").count(),0);
+     const beforeOpt=await raw();assert(await page.evaluate(()=>{try{window.THPT_GOLDEN_RUNTIME.submitSgkChoices({mode:"selfcheck",collection:"SGK:G12:SUPPLEMENT:EXP:SELF_CHECK",responses:{},submissionId:"denied-supplement-01"});return false}catch{return true}}));assert.equal(await raw(),beforeOpt);
+     await seed(path+endPart+"/");await projection(end);
+     const root=page.locator(endSelector),final=root.locator(xp?"[data-g12-xp-final]":"[data-g12-ye-final]"),rows=Object.values(end.placements).flat(),ids=xp?rows.map(p=>p.item_id):legacy.items.map(q=>q.item_id);
+     assert.equal(ids.length,xp?10:31);assert.equal(await root.locator(".g12-xp-jump-button").count(),ids.length);
+     const before=await raw();await final.click();assert.equal(await raw(),before);
+     const picks={};
+     // Fill choices first, then assert YEAR still refuses submit until Written complete.
+     for(const id of rows.map(p=>p.item_id)){
+      await root.locator(".g12-xp-jump-button").nth(ids.indexOf(id)).click();
+      const card=root.locator('[data-thpt-canonical-item="'+id+'"]'),q=end.items[id];await verifyCard(card,q);
+      assert.equal(await card.locator("details,[data-cd01-bank-review]").count(),0);
+      let chosen=q.interaction.correct_option_ids;
+      if(id===rows[0].item_id){const wrong=q.options.find(o=>!chosen.includes(o.id));if(wrong)chosen=[wrong.id]}
+      picks[id]=[...chosen].sort();
+      for(const key of chosen)await card.locator('input[value="'+key+'"]').check();
+      assert.equal(await raw(),before);
+     }
+     if(!xp){
+      await final.click();assert.equal(await raw(),before,"YEAR choice-only submit forbidden");
+      assert.equal(await root.locator("[data-cd01-bank-review],.g12-ye-reveal").count(),0);
+      assert(await page.evaluate(({collection,responses})=>{try{window.THPT_GOLDEN_RUNTIME.submitSgkChoices({mode:"selfcheck",collection,responses,submissionId:"year-denied-no-written"});return false}catch{return true}},{collection:rows[0].collection,responses:picks}));
+      assert.equal(await raw(),before);
+      for(const q of allWritten){await root.locator(".g12-xp-jump-button").nth(ids.indexOf(q.item_id)).click();const card=root.locator('[data-g12-ye-item="'+q.item_id+'"]');assert.equal(await card.locator(".g12-ye-reveal").count(),0);await card.locator("textarea").fill("Tự giải để đối chiếu.");assert.equal(await raw(),before)}
+     }
+     assert.equal(await root.locator("[data-cd01-bank-review],.g12-ye-reveal").count(),0);
+     await final.click();await root.locator(".g12-xp-end-message").filter({hasText:"câu đúng"}).waitFor({state:"visible"});
+     const after=await raw(),old=JSON.parse(before),now=JSON.parse(after),receipts=Object.keys(now.thpt_submission_receipts).filter(id=>!old.thpt_submission_receipts?.[id]);
+     assert.equal(receipts.length,1);const receipt=now.thpt_submission_receipts[receipts[0]].items;
+     assert.equal(receipt.length,rows.length);
+     for(const p of rows){
+      const q=end.items[p.item_id],selected=picks[p.item_id],correct=JSON.stringify(selected)===JSON.stringify([...q.interaction.correct_option_ids].sort());
+      assert.deepEqual(receipt.find(x=>x.id===p.item_id),{id:p.item_id,version:q.content_version,selected,correct,assisted:false});
+      await root.locator(".g12-xp-jump-button").nth(ids.indexOf(p.item_id)).click();
+      const card=root.locator('[data-thpt-canonical-item="'+p.item_id+'"]'),review=card.locator("[data-cd01-bank-review]");
+      await review.waitFor({state:"visible"});assert((await review.innerText()).includes(correct?"Đúng!":"Chưa đúng."));
+      await math(review,p.item_id+" END");await visual(card,p.item_id+" END");assert.equal(await raw(),after);endCount++;
+     }
+     if(xp){await root.getByRole("button",{name:"Làm lại",exact:true}).click();assert.equal(await root.locator("input:checked,[data-cd01-bank-review]").count(),0);assert.equal(await raw(),after)}
+     else for(const q of allWritten){await root.locator(".g12-xp-jump-button").nth(ids.indexOf(q.item_id)).click();const card=root.locator('[data-g12-ye-item="'+q.item_id+'"]');assert.equal(await card.locator("textarea").isDisabled(),true);assert((await card.locator(".g12-ye-reveal").innerText()).includes("Rubric tự đối chiếu"));assert.equal(now.questions[q.item_id],old.questions[q.item_id]);assert.equal(await raw(),after)}
+     assert.deepEqual(errors,[]);console.log("PASS SGK supplement "+group+" "+engine+" "+width+"px Practice/Written/whole-submit/no early write/D6");
+    }
+    assert.equal(practiceCount,width===820?45:8);assert.equal(writtenCount,width===820?26:3);assert.equal(endCount,25);
+    console.log("PASS G12_SUPPLEMENT "+engine+" "+width+"px "+JSON.stringify({practiceCount,writtenCount,endCount}));
+    continue;
+   }
    const visited={practice:0,first:0,written:0,end:0};
    let goldenStyle;
    if(focused){
@@ -359,7 +486,7 @@ async function sgkPilot(chapter){
    assert.equal(now.questions.OLD.correct,3);
    }else console.log("REUSE exact verified G10 pilot, FirstTry, Written, cross-Topic scoring and END: G12 Practice-only delta");
    // G12 CHI/CHV END remain outside opt-in; check actual opt-out Practice.
-   for(const path of ["/thpt-preview/sgk/lop-12/chuong-v/tu-kiem-tra-chuong/","/thpt-preview/sgk/lop-12/chuong-i/tu-kiem-tra-chuong/","/__sgk-baseline/thpt-preview/sgk/lop-12/chuong-v/luyen-tap/"]){
+   if(!preflight)for(const path of ["/thpt-preview/sgk/lop-12/chuong-v/tu-kiem-tra-chuong/","/thpt-preview/sgk/lop-12/chuong-i/tu-kiem-tra-chuong/","/__sgk-baseline/thpt-preview/sgk/lop-12/chuong-v/luyen-tap/"]){
     await go(path);assert.equal(await page.locator("#slm-sgk-public-bank").count(),0);const before=await raw();
     assert(await page.evaluate(()=>{try{window.THPT_GOLDEN_RUNTIME.submitSgkChoices({mode:"selfcheck",collection:"SGK:G10:CHI:SELF_CHECK",submissionId:"thpt-denied-0000001",responses:{}});return false}catch{return true}}));
     assert.equal(await raw(),before);
@@ -433,16 +560,23 @@ async function sgkPilot(chapter){
      assert.equal(additions.length,({CHIV:3,CHV:2}[ch]||0));
      assert.equal(all.length,n);assert.equal(written.length,writtenCount);
      const full=width===820&&(!reusePrior||["CHIV","CHV","CHVI"].includes(ch));
-     const selected=full?all:all.filter(p=>p.order===1||p.optional||!original.has(p.item_id));
+     const selected=preflight?all.filter(p=>knownDefects[width].includes(p.item_id)):full?all:all.filter(p=>p.order===1||p.optional||!original.has(p.item_id));
+     if(preflight&&!selected.length)continue;
      const readyG12=async(id,baseline=false)=>{
-      // Force a real page load for every record while retaining legacy hash entry.
-      await go((baseline?"/__sgk-baseline":"")+path+"?qa="+encodeURIComponent(id)+"#"+id.toLowerCase());
+      // A cold navigation per route and variant proves real deep-link entry.
+      // Subsequent items use the actual learner hashchange handler rather than
+      // reloading the same HTML, bank, scripts and MathJax for every question.
+      const target=(baseline?"/__sgk-baseline":"")+path,hash="#"+id.toLowerCase();
+      const current=new URL(page.url()),sameRoute=current.origin===base&&current.pathname===target&&current.search==="?qa=bank-sweep";
+      const cold=!sameRoute||current.hash===hash;
+      if(cold)await go(target+"?qa=bank-sweep"+hash);
+      else await page.evaluate(h=>{location.hash=h},hash);
       const root=page.locator("[data-g12-"+ch.toLowerCase()+"-hub]");
       await root.locator("[data-g12-golden-open]").first().waitFor({state:"visible"});
       assert.equal(await root.getAttribute("data-g12-golden-item-count"),String(n+writtenCount-(baseline?additions.length:0)));
       if(!baseline){
        await page.locator('[data-sgk-bank-ready="1"]').waitFor({state:"attached"});
-       assert.deepEqual(await page.locator("#slm-sgk-public-bank").evaluate(e=>JSON.parse(e.textContent)),{...candidate,status:"SGK_PUBLIC_BANK"});
+       if(cold)assert.deepEqual(await page.locator("#slm-sgk-public-bank").evaluate(e=>JSON.parse(e.textContent)),{...candidate,status:"SGK_PUBLIC_BANK"});
       }else assert.equal(await page.locator("#slm-sgk-public-bank").count(),0);
       const dlg=page.locator("dialog[data-g12-golden-dialog][open]"),card=dlg.locator('[data-thpt-canonical-item="'+id+'"]');
       await card.waitFor({state:"visible"});assert.equal(await page.locator("dialog.thpt-r4-practice-dialog").count(),1);
@@ -480,17 +614,22 @@ async function sgkPilot(chapter){
       await page.waitForFunction(()=>!!document.activeElement?.dataset.g12GoldenOpen);
       g12Interactive++;
      }
+     if(preflight){console.log("PASS known regression "+engine+" "+width+" "+selected.map(p=>p.item_id).join(","));continue;}
      const writtenSelected=full?written:written.filter((q,i)=>written.findIndex(w=>w.lesson_id===q.lesson_id)===i||q.optional_after_b17||legacy.targeted_delta?.item_ids?.includes(q.item_id));
+     // Read the same real opt-out page once per chapter, then the canonical
+     // page once, while still comparing every selected Written record.
+     const sourceSnapshot=async card=>card.evaluate(n=>({
+      stem:n.querySelector("h3")?.textContent,
+      review:n.querySelector("[data-g12-golden-solution-for] .thpt-r4-formative-reveal")?.textContent,
+      hidden:n.querySelector("[data-g12-golden-solution-for]")?.hidden
+     }));
+     const legacySnapshots=new Map();
      for(const q of writtenSelected){
-      // Compare actual Written prompt, rubric and disclosure with opt-out
-      // baseline, including the owner-approved solution-only gate.
-      const sourceSnapshot=async card=>card.evaluate(n=>({
-       stem:n.querySelector("h3")?.textContent,
-       review:n.querySelector("[data-g12-golden-solution-for] .thpt-r4-formative-reveal")?.textContent,
-       hidden:n.querySelector("[data-g12-golden-solution-for]")?.hidden
-      }));
-      const legacyView=await readyG12(q.item_id,true),legacySnapshot=await sourceSnapshot(legacyView.card);
-      const {card}=await readyG12(q.item_id);
+      const v=await readyG12(q.item_id,true);legacySnapshots.set(q.item_id,await sourceSnapshot(v.card));
+      await v.dlg.getByRole("button",{name:"Đóng cửa sổ"}).click();await v.dlg.waitFor({state:"hidden"});
+     }
+     for(const q of writtenSelected){
+      const legacySnapshot=legacySnapshots.get(q.item_id),{card,dlg}=await readyG12(q.item_id);
       assert.deepEqual(await sourceSnapshot(card),legacySnapshot,q.item_id+" exact retained Written presentation");
       assert.equal(await card.locator("input").count(),0);assert.equal(await card.getAttribute("data-cd01-bank-version"),null);
       const area=card.locator("textarea"),button=card.locator("button.thpt-r4-formative-submit"),solution=card.locator("[data-g12-golden-solution-for]");
@@ -502,10 +641,12 @@ async function sgkPilot(chapter){
       assert.equal(await solution.evaluate(n=>n.open),true);assert.equal(await solution.isVisible(),true);
       if(q.rubric)assert((await solution.innerText()).includes("Tiêu chí tự đối chiếu tự luận"));
       assert.equal(await raw(),before,"Written must not auto-grade or persist");
+      await dlg.getByRole("button",{name:"Đóng cửa sổ"}).click();await dlg.waitFor({state:"hidden"});
       g12Written++;
      }
      console.log("PASS SGK G12 "+ch+" mixed Practice "+engine+" "+width+"px "+selected.length+" interactive and "+writtenSelected.length+" retained Written");
     }
+    if(preflight){assert.equal(g12Interactive,knownDefects[width].length);assert.deepEqual(errors,[]);continue;}
     assert.equal(g12Interactive,width===820?(reusePrior?212:325):58);
     if(width===820&&!reusePrior)assert.equal(g12Written,98);
     // Verify the unchanged fallback on the real opt-out build.
@@ -670,7 +811,7 @@ async function sgkPilot(chapter){
   }finally{await context.close()}
  }}finally{await browser.close()}
 }
-if(process.env.SGK_G10_CHI_PILOT==="1")(sgkBrowserScope==="G12_PRACTICE"?sgkPilot("CHII"):sgkPilot("CHI").then(()=>sgkPilot("CHII"))).catch(e=>{console.error(e.stack||e);process.exitCode=1});
+if(process.env.SGK_G10_CHI_PILOT==="1")(sgkBrowserScope==="G12_SUPPLEMENT"?sgkPilot("CHII"):sgkBrowserScope==="G12_PRACTICE"?sgkPilot("CHII",{preflight:true}).then(()=>sgkPilot("CHII")):sgkPilot("CHI").then(()=>sgkPilot("CHII"))).catch(e=>{console.error(e.stack||e);process.exitCode=1});
 else (async()=>{const browser=await ({chromium,webkit}[engine]).launch({headless:true});
 try{for(const width of [390,820,1440]){
  const context=await browser.newContext({viewport:{width,height:900}});
