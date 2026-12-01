@@ -111,6 +111,31 @@
    const suffixes=written?["WRITTEN"]:mode==="selfcheck"?["SELF_CHECK"]:part==="luyen-tap"?p.lessons.flatMap(n=>["CORE","PRACTICE"].map(role=>"B"+String(n).padStart(2,"0")+":"+role)):["B"+part.slice(4).padStart(2,"0")+":KNOWLEDGE_FIRST_TRY"];
    return {...p,grade:10,part,written,prefix,mode,collections:suffixes.map(k=>prefix+k),path:"docs/thpt-preview/"+(written?"thu-vien/":"sgk/chuong-"+p.roman+"/")+part+".md"};
   }
+  // Source-locked public Written library only, not an assessment route.
+  const writtenProfiles=[
+   ["tu-luan",10,"CHVI","vi",[15,16,17,18],[1,2,3,4,5,6,7,8]],
+   ["tu-luan-chuong-iii",10,"CHIII","iii",[5,6],[1,2]],
+   ["tu-luan-chuong-iv-b07-b08",10,"CHIV","iv",[7,8],[1,2,3]],
+   ["tu-luan-chuong-iv-b09-b11",10,"CHIV","iv",[9,10,11],[4,5,6,7]],
+   ["tu-luan-chuong-v-b13-b14",10,"CHV","v",[12,13,14],[1,2,3]],
+   ["tu-luan-chuong-vii",10,"CHVII","vii",[19,20,21,22],[1,2,3,4,5,6]],
+   ["tu-luan-chuong-viii",10,"CHVIII","viii",[23,24,25],[1,2,3]],
+   ["tu-luan-chuong-ix",10,"CHIX","ix",[26,27],[1,2]],
+   ["tu-luan-g11-chuong-i-b01-b02",11,"CHI","i",[1,2,3,4],[1,2,3,4]],
+   ["tu-luan-g11-chuong-ii",11,"CHII","ii",[5,6,7],[1,2,3,4,5,6]],
+   ["tu-luan-g11-chuong-iii",11,"CHIII","iii",[8,9],[1,2,3,4]],
+   ["tu-luan-g11-chuong-iv",11,"CHIV","iv",[10,11,12,13,14],[1,2,3,4,5,6,7,8,9,10]],
+   ["tu-luan-g11-chuong-v",11,"CHV","v",[15,16,17],[1,2,3,4,5,6]],
+   ["tu-luan-g11-chuong-vi",11,"CHVI","vi",[18,19,20,21],[1,2,3,4,5,6,7,8]],
+   ["tu-luan-g11-chuong-vii",11,"CHVII","vii",[22,23,24,25,26,27],[1,2,3,4,5,6,7,8,9,10,11,12]],
+   ["tu-luan-g11-chuong-viii",11,"CHVIII","viii",[28,29,30],[1,2,3,4,5,6,7,8]],
+   ["tu-luan-g11-chuong-ix",11,"CHIX","ix",[31,32,33],[1,2,3,4,5,6,7,8,9]]
+  ];
+  for(const [part,grade,chapter,roman,lessons,writtenOrders] of writtenProfiles){
+   if(!new RegExp("/thpt-preview/thu-vien/"+part+"/?(?:index\\.html)?$").test(pathname))continue;
+   const prefix="SGK:G"+grade+":"+chapter+":";
+   return {grade,chapter,roman,lessons,part,written:true,prefix,mode:"written",collections:[prefix+"WRITTEN"],writtenOrders,path:"docs/thpt-preview/thu-vien/"+part+".md"};
+  }
   const practiceProfiles=[["CHIII","iii",[5,6]],["CHIV","iv",[7,8,9,10,11]],["CHV","v",[12,13,14]],["CHVI","vi",[15,16,17,18]],["CHVII","vii",[19,20,21,22]],["CHVIII","viii",[23,24,25]],["CHIX","ix",[26,27]]];
   for(const [chapter,roman,lessons] of practiceProfiles){
    const knowledge=pathname.match(new RegExp("/thpt-preview/sgk/chuong-"+roman+"/bai-("+lessons.join("|")+")/?(?:index\\.html)?$"));

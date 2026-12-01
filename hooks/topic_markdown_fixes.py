@@ -381,15 +381,16 @@ def on_post_page(output, page, config, **kwargs):
                 if count != 1:
                     raise RuntimeError("SGK supplement cache binding mismatch: " + src + " " + asset)
             return output.replace("</body>", '\n<script type="application/json" id="slm-sgk-public-bank">' + payload + '</script>\n</body>', 1)
-    if os.environ.get("SLM_SGK_G10_FIRST_TRY_PREVIEW")=="1" or os.environ.get("SLM_SGK_G11_FIRST_TRY_PREVIEW")=="1":
+    if os.environ.get("SLM_SGK_G10_FIRST_TRY_PREVIEW")=="1" or os.environ.get("SLM_SGK_G11_FIRST_TRY_PREVIEW")=="1" or os.environ.get("SLM_SGK_WRITTEN_LIBRARY_PREVIEW")=="1":
         module=_topic_bank_module()
         path="docs/"+src
         g10=os.environ.get("SLM_SGK_G10_FIRST_TRY_PREVIEW")=="1" and module.sgk_g10_first_try_collection(path)
         g11=os.environ.get("SLM_SGK_G11_FIRST_TRY_PREVIEW")=="1" and module.sgk_g11_first_try_collection(path)
-        if g10 or g11:
-            key=("G10_FIRST_TRY",) if g10 else ("G11_FIRST_TRY",)
+        written=os.environ.get("SLM_SGK_WRITTEN_LIBRARY_PREVIEW")=="1" and module.sgk_written_library_profile(path)
+        if g10 or g11 or written:
+            key=("G10_FIRST_TRY",) if g10 else ("G11_FIRST_TRY",) if g11 else ("WRITTEN_LIBRARY",)
             if key not in _SGK_G10_CANDIDATES:
-                _SGK_G10_CANDIDATES[key]=(module.build_sgk_g10_first_try_candidates() if g10 else module.build_sgk_g11_first_try_candidates())
+                _SGK_G10_CANDIDATES[key]=(module.build_sgk_g10_first_try_candidates() if g10 else module.build_sgk_g11_first_try_candidates() if g11 else module.build_sgk_written_library_candidates())
             record=dict(_SGK_G10_CANDIDATES[key][path],status="SGK_PUBLIC_BANK")
             payload=json.dumps(record,ensure_ascii=False,sort_keys=True,separators=(",",":")).replace("<","\\u003c").replace(">","\\u003e").replace("&","\\u0026")
             if output.count("</body>")!=1 or 'id="slm-sgk-public-bank"' in output:

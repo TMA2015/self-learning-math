@@ -318,10 +318,10 @@ const bankReviewLink=(item,placement=null)=>{
    a.href="../luyen-tap/#"+target.toLowerCase().replace(/[^a-z0-9-]/g,"-");a.dataset.sgkLegacyD6Target=target;return a;
   }
   const allowed=sgkRoute.lessons.map(String),asLesson=m=>m?String(Number(m[1])):null,lessons=[...new Set((item.skill_ids||[]).map(s=>asLesson(new RegExp("^G"+sgkRoute.grade+"-B(\\d{2})-").exec(s))).filter(s=>allowed.includes(s)))];
-  const candidate=asLesson(/:B(\d{2}):/.exec(placement?.collection||""))||asLesson(new RegExp("^THPT-G"+sgkRoute.grade+"-(?:"+sgkRoute.chapter+"-)?B(\\d{2})-").exec(item.item_id))||asLesson(new RegExp("^THPT-G10-"+sgkRoute.chapter+"-W(\\d{2})").exec(item.item_id))||(lessons.length===1?lessons[0]:null);
+  const candidate=placement?.remediation_lesson?String(placement.remediation_lesson):asLesson(/:B(\d{2}):/.exec(placement?.collection||""))||asLesson(new RegExp("^THPT-G"+sgkRoute.grade+"-(?:"+sgkRoute.chapter+"-)?B(\\d{2})-").exec(item.item_id))||asLesson(new RegExp("^THPT-G10-"+sgkRoute.chapter+"-W(\\d{2})").exec(item.item_id))||(lessons.length===1?lessons[0]:null);
   const lesson=allowed.includes(candidate)?candidate:null;
   const a=el("a","thpt-r4-remediation-link","↶ Ôn lại kiến thức"+(lesson?" Bài "+lesson:""));
-  a.href=(sgkRoute.written?"../../sgk/chuong-"+sgkRoute.roman+"/":"../")+(lesson?"bai-"+lesson+"/":"");return a;
+  a.href=(sgkRoute.written?"../../sgk/"+(sgkRoute.grade===11?"lop-11/":"")+"chuong-"+sgkRoute.roman+"/":"../")+(lesson?"bai-"+lesson+"/":"");return a;
  }
  const p=placement||bankPlacements("PRACTICE").find(p=>p.item_id===item.item_id);
  const candidates=bankPlacements("KNOWLEDGE_FIRST_TRY"),exact=candidates.find(x=>x.outcome_id===p?.outcome_id),related=candidates.find(x=>x.candidate_use?.related_practice_item_ids?.includes(item.item_id));
@@ -738,7 +738,7 @@ function initSgkBank(){
     Object.keys(raw.placements).length!==collections.length||!collections.every(k=>Array.isArray(raw.placements[k])&&raw.placements[k].length))throw Error("SGK_BANK_ROUTE_HOLD");
  const rows=collections.flatMap(k=>raw.placements[k]);
  if(new Set(rows.map(p=>p.item_id)).size!==rows.length||Object.keys(raw.items).length!==rows.length||
-   collections.some(k=>(sgkRoute.firstTryOrders&&raw.placements[k].length!==sgkRoute.firstTryOrders.length)||raw.placements[k].some((p,i)=>p.collection!==k||p.order!==(sgkRoute.firstTryOrders?.[i]??i+1)||raw.items[p.item_id]?.item_id!==p.item_id)))throw Error("SGK_BANK_PLACEMENT_HOLD");
+   collections.some(k=>((sgkRoute.writtenOrders||sgkRoute.firstTryOrders)&&raw.placements[k].length!==(sgkRoute.writtenOrders||sgkRoute.firstTryOrders).length)||raw.placements[k].some((p,i)=>p.collection!==k||p.order!==((sgkRoute.writtenOrders||sgkRoute.firstTryOrders)?.[i]??i+1)||raw.items[p.item_id]?.item_id!==p.item_id)))throw Error("SGK_BANK_PLACEMENT_HOLD");
  const record=p=>raw.items[p.item_id],golden=window.THPT_GOLDEN_RUNTIME,state={};
  if(!golden||!window.RoadmapRichMath)throw Error("SGK_BANK_RENDERER_HOLD");
  const article=document.querySelector(".md-content__inner.md-typeset");
@@ -850,7 +850,8 @@ function initSgkBank(){
    const card=article.querySelector('[data-thpt-written-canonical="'+p.item_id+'"]'),h=card?.querySelector("h2");
    // Production assembly wraps the reviewed disclosures in the existing
    // Written library UI container. Accept only that exact alternate boundary.
-   const detail=card?.querySelector(":scope > details, :scope > .slm-written-actions > details");
+   const disclosures=[...card?.querySelectorAll(":scope > details, :scope > .slm-written-actions > details")||[]];
+   const detail=disclosures.at(-1);
    const end=detail?.parentElement===card?detail:detail?.parentElement;
    if(!h||h.parentElement!==card||!detail||!end||end.parentElement!==card||
       (end!==detail&&!end.classList.contains("slm-written-actions"))||
@@ -858,8 +859,9 @@ function initSgkBank(){
    return {p,card,h,end};
   });
   for(const {p,card,h,end} of jobs){
+   const after=end.nextSibling;
    for(let n=h.nextSibling;n;){const next=n.nextSibling;if(n.nodeType===1)clearMath(n);n.remove();if(n===end)break;n=next}
-   const content=el("div","thpt-r4-reviewed-formative-card");card.append(content);cardContent(content,p,()=>{});typeset(content);
+   const content=el("div","thpt-r4-reviewed-formative-card");card.insertBefore(content,after);cardContent(content,p,()=>{});typeset(content);
   }
  }else if(part.startsWith("bai-")&&((grade===10&&!["CHI","CHII"].includes(chapter))||grade===11)){
   const jobs=rows.map(p=>{

@@ -1684,6 +1684,80 @@ def build_sgk_g11_first_try_candidates(items=None):
     return result
 
 
+
+# Existing G10/G11 Written library routes, exact reviewed canonical references.
+# Chapter IV is split across two legacy URLs; original collection orders stay
+# immutable. The general library also contains two pre-existing demo cards,
+# which are deliberately not part of this bank.
+_SGK_WRITTEN_LIBRARY_PROFILES = {
+    "tu-luan": (10, "CHVI", [15,16,17,18], [1,2,3,4,5,6,7,8]),
+    "tu-luan-chuong-iii": (10, "CHIII", [5,6], [1,2]),
+    "tu-luan-chuong-iv-b07-b08": (10, "CHIV", [7,8], [1,2,3]),
+    "tu-luan-chuong-iv-b09-b11": (10, "CHIV", [9,10,11], [4,5,6,7]),
+    "tu-luan-chuong-v-b13-b14": (10, "CHV", [12,13,14], [1,2,3]),
+    "tu-luan-chuong-vii": (10, "CHVII", [19,20,21,22], [1,2,3,4,5,6]),
+    "tu-luan-chuong-viii": (10, "CHVIII", [23,24,25], [1,2,3]),
+    "tu-luan-chuong-ix": (10, "CHIX", [26,27], [1,2]),
+    "tu-luan-g11-chuong-i-b01-b02": (11, "CHI", [1,2,3,4], [1,2,3,4]),
+    "tu-luan-g11-chuong-ii": (11, "CHII", [5,6,7], [1,2,3,4,5,6]),
+    "tu-luan-g11-chuong-iii": (11, "CHIII", [8,9], [1,2,3,4]),
+    "tu-luan-g11-chuong-iv": (11, "CHIV", [10,11,12,13,14], [1,2,3,4,5,6,7,8,9,10]),
+    "tu-luan-g11-chuong-v": (11, "CHV", [15,16,17], [1,2,3,4,5,6]),
+    "tu-luan-g11-chuong-vi": (11, "CHVI", [18,19,20,21], [1,2,3,4,5,6,7,8]),
+    "tu-luan-g11-chuong-vii": (11, "CHVII", [22,23,24,25,26,27], [1,2,3,4,5,6,7,8,9,10,11,12]),
+    "tu-luan-g11-chuong-viii": (11, "CHVIII", [28,29,30], [1,2,3,4,5,6,7,8]),
+    "tu-luan-g11-chuong-ix": (11, "CHIX", [31,32,33], [1,2,3,4,5,6,7,8,9]),
+}
+def sgk_written_library_profile(path):
+    m=re.fullmatch(r"docs/thpt-preview/thu-vien/([^/]+)\.md",path)
+    return _SGK_WRITTEN_LIBRARY_PROFILES.get(m[1]) if m else None
+
+def build_sgk_written_library_candidates(items=None):
+    items=record_map() if items is None else items
+    all_places={g:load(BANK/f"placements/sgk-g{g}.json") for g in (10,11)}
+    cache,result={},{}
+    for part,(grade,chapter,lessons,orders) in _SGK_WRITTEN_LIBRARY_PROFILES.items():
+        path=f"docs/thpt-preview/thu-vien/{part}.md"
+        collection=f"SGK:G{grade}:{chapter}:WRITTEN"
+        ps=sorted((p for p in all_places[grade] if p["collection"]==collection and p["order"] in orders),key=lambda p:p["order"])
+        assert [p["order"] for p in ps]==orders,path
+        raw=(ROOT/path).read_text(encoding="utf-8")
+        markers=re.findall(r'data-thpt-written-canonical="([^"]+)"',raw)
+        expected=[p["item_id"] for p in ps]
+        demos=["HPT-WRI-DEMO-01","HPT-WRI-DEMO-ANCHOR-01"] if part=="tu-luan" else []
+        assert markers==demos+expected,(path,markers,expected)
+        records,rows={},[]
+        for p in ps:
+            ident=p["item_id"]
+            q=items[ident]
+            assert q["exercise_type"]=="WRITTEN" and q["auto_grade"] is False and p["role"]=="SGK_WRITTEN",ident
+            assert q["existing_library_projection"]["path"]==path,ident
+            blob=q["source"]["blob"]
+            if blob not in cache:
+                cache[blob]=git("cat-file","blob",blob)
+            stem,review=sgk_written_public_fields(cache[blob],ident)
+            assert stem.strip() and review.strip() and re.search(r"rubric",review,re.I),ident
+            records[ident]={"item_id":ident,"content_version":q["content_version"],"exercise_type":"WRITTEN",
+                "stem":stem,"worked_solution":review,"auto_grade":False}
+            # Derive the return lesson from the canonical ID or a unique skill
+            # lesson. Multi-lesson anchors return to the chapter, not a guess.
+            matches=re.search(r"(?:-B|-WRI-|-W)(\d{2})(?:-|$)",ident)
+            lesson=int(matches[1]) if matches and int(matches[1]) in lessons else None
+            if lesson is None:
+                skill_lessons={int(m[1]) for skill in q.get("skill_ids",[]) if (m:=re.match(fr"G{grade}-B(\d{{2}})-",skill)) and int(m[1]) in lessons}
+                if len(skill_lessons)==1:
+                    lesson=next(iter(skill_lessons))
+            row={k:p[k] for k in ("collection","order","item_id","role")}
+            row["candidate_use"]={"mode":"WRITTEN_SELF_COMPARE"}
+            if lesson is not None:
+                row["remediation_lesson"]=lesson
+            rows.append(row)
+        result[path]={"schema":"slm-thpt-shared-exercise-projection-v1","status":"SGK_CANDIDATE_NOT_PUBLIC",
+            "grade":grade,"chapter":chapter,"source_route":path,"items":records,"placements":{collection:rows}}
+    assert len(result)==17 and sum(len(x["items"]) for x in result.values())==98
+    return result
+
+
 def build_sgk_g10_chi_candidate(items=None):
     return build_sgk_g10_candidate("CHI", items)
 
@@ -1717,13 +1791,14 @@ def main():
     parser.add_argument("--sgk-g11-supplement-stage", action="store_true")
     parser.add_argument("--sgk-g10-first-try-stage", action="store_true")
     parser.add_argument("--sgk-g11-first-try-stage", action="store_true")
+    parser.add_argument("--sgk-written-library-stage", action="store_true")
     args = parser.parse_args()
     # This first R01 stage is deliberately non-public, not a second canonical bank.
     out = args.output.resolve()
     assert not out.is_relative_to(ROOT / "docs"), "R01 intake projection must remain outside public docs"
     test_written_source_resolver()
     test_projection_records()
-    if args.sgk_g10_chi or args.sgk_g10_chii or args.sgk_g10_end_batch or args.sgk_g11_end_batch or args.sgk_g12_end_batch or args.sgk_g10_practice_batch or args.sgk_g11_practice_batch or args.sgk_g12_practice_batch or args.sgk_g12_supplement_stage or args.sgk_g11_supplement_stage or args.sgk_g10_first_try_stage or args.sgk_g11_first_try_stage:
+    if args.sgk_g10_chi or args.sgk_g10_chii or args.sgk_g10_end_batch or args.sgk_g11_end_batch or args.sgk_g12_end_batch or args.sgk_g10_practice_batch or args.sgk_g11_practice_batch or args.sgk_g12_practice_batch or args.sgk_g12_supplement_stage or args.sgk_g11_supplement_stage or args.sgk_g10_first_try_stage or args.sgk_g11_first_try_stage or args.sgk_written_library_stage:
         assert not args.topic_release, "Select one candidate mode"
         if args.sgk_g10_chi:
             write_sgk_g10_chi_candidate(out)
@@ -1830,6 +1905,12 @@ def main():
             for path,payload in candidates.items():
                 (out / ("sgk-g11-first-try-"+Path(path).stem+"-candidate.json")).write_text(json.dumps(payload,ensure_ascii=False,sort_keys=True,indent=2)+"\n",encoding="utf-8")
             print("SGK_G11_FIRST_TRY_CANDIDATE_NOT_PUBLIC",sum(len(x["items"]) for x in candidates.values()))
+        if args.sgk_written_library_stage:
+            out.mkdir(parents=True, exist_ok=True)
+            candidates=build_sgk_written_library_candidates()
+            for path,payload in candidates.items():
+                (out / ("sgk-g"+str(payload["grade"])+"-written-"+Path(path).stem+"-candidate.json")).write_text(json.dumps(payload,ensure_ascii=False,sort_keys=True,indent=2)+"\n",encoding="utf-8")
+            print("SGK_WRITTEN_LIBRARY_CANDIDATE_NOT_PUBLIC",sum(len(x["items"]) for x in candidates.values()))
         return
     if args.topic_release:
         assert len(args.topic_release) == len(set(args.topic_release)), "Duplicate selected Topic"
