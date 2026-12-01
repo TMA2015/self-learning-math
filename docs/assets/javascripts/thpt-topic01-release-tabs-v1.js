@@ -420,7 +420,9 @@ function bankSelfcheck(root,items,progress,nav,body,controls,prev,next,sgkCollec
  const written=q=>writtenById.has(q.item_id);
  const filled=q=>written(q)?!!drafts[q.item_id]?.trim():!!answers[q.item_id]?.length;
  const required=items.filter(q=>!optional(q));
- const progressText=()=>"Câu "+(cursor+1)+" / "+items.length+" · Đã làm "+required.filter(filled).length+"/"+required.length+(optional(items[cursor])?" · Tự chọn, không bắt buộc":"");
+ const addEndHelp=(panel,helpData)=>{if(!helpData?.legacy_end_help)return;const help=el("details");help.append(el("summary","","Hướng dẫn D6"),bankRich(el("div"),helpData.legacy_end_help));const link=el("button",skin+"-quiz-step","Quay lại câu ôn tập");link.type="button";link.onclick=()=>{cursor=items.findIndex(x=>x.item_id===helpData.legacy_d6_return_item);render()};help.append(link);panel.append(help)};
+ const mixed=retainedWritten.length||items.some(optional);
+ const progressText=()=>"Câu "+(cursor+1)+" / "+items.length+(mixed?" · Đã làm ":" · Đã chọn ")+required.filter(filled).length+"/"+required.length+(optional(items[cursor])?" · Tự chọn, không bắt buộc":"");
  // Keep the Topic-only review CSS out of the SGK END shell.
  if(sgkCollection)root.dataset.sgkBankActive="selfcheck";
  else root.dataset.cd01BankActive="selfcheck";
@@ -432,15 +434,15 @@ function bankSelfcheck(root,items,progress,nav,body,controls,prev,next,sgkCollec
  function render(){
   const q=items[cursor];progress.textContent=progressText();nav.replaceChildren();
   items.forEach((it,j)=>{const b=el("button",(skin?skin+"-quiz-jump":"g10sc-jump-button")+(j===cursor?" is-current":""),String(j+1));b.type="button";b.setAttribute("aria-label","Đến câu "+(j+1));if(j===cursor)b.setAttribute("aria-current","true");b.dataset.answered=String(filled(it));b.onclick=()=>{cursor=j;render()};nav.append(b)});
-  clearMath(body);body.replaceChildren(el(skin?"h4":"h3","","Câu "+(cursor+1)+(skin?" / "+items.length:"")));body.dataset.thptCanonicalItem=q.item_id;body.dataset.cd01BankVersion=q.content_version;body.append(bankRich(el("div","g10sc-rich"),bankTopic==="CD01"?writtenLayout(q.stem,false,true):q.stem));
+  clearMath(body);body.replaceChildren(el(skin?"h4":"h3","","Câu "+(cursor+1)+(skin?" / "+items.length:"")));body.dataset.thptCanonicalItem=q.item_id;if(q.content_version)body.dataset.cd01BankVersion=q.content_version;else delete body.dataset.cd01BankVersion;body.append(bankRich(el("div","g10sc-rich"),bankTopic==="CD01"?writtenLayout(q.stem,false,true):q.stem));
   const update=()=>{progress.textContent=progressText();nav.children[cursor].dataset.answered=String(filled(q))};
   if(written(q)){
    const draft=el("textarea",skin+"-input");draft.rows=4;draft.value=drafts[q.item_id]||"";draft.disabled=!!result;draft.setAttribute("aria-label","Lời giải của em");draft.oninput=()=>{drafts[q.item_id]=draft.value;update()};body.append(el("p","","Tự luận · tự đối chiếu, không chấm tự động"),draft);
-   if(result){const panel=el("section",skin+"-answer");panel.dataset.cd01BankReview="1";panel.append(el("h4","","Lời giải"),bankRich(el("div"),q.answer),el("h4","","Tiêu chí tự đối chiếu"),bankRich(el("div"),q.rubric));body.append(panel)}
+   if(result){const panel=el("section",skin+"-answer");panel.dataset.cd01BankReview="1";panel.append(el("h4","","Lời giải"),bankRich(el("div"),q.answer),el("h4","","Tiêu chí tự đối chiếu"),bankRich(el("div"),q.rubric));addEndHelp(panel,q);body.append(panel)}
   }else{
    bankChoices(body,q,answers[q.item_id]||[],v=>{answers[q.item_id]=v;update()},!!result,!!sgkCollection);
    if(result){const p=rowById.get(q.item_id)||null,scored=result.results.find(r=>r.item_id===q.item_id);if(!scored&&optional(q))body.append(el("p","","Câu tự chọn chưa làm — không tính điểm."));const panel=bankReview(body,q,scored?.correct,p,!p?.candidate_use?.legacy_end_help,!!sgkCollection,skin);
-    if(p?.candidate_use?.legacy_end_help){const help=el("details");help.append(el("summary","","Hướng dẫn D6"),bankRich(el("div"),p.candidate_use.legacy_end_help));const link=el("button",skin+"-quiz-step","Quay lại câu ôn tập");link.type="button";link.onclick=()=>{cursor=items.findIndex(x=>x.item_id===p.candidate_use.legacy_d6_return_item);render()};help.append(link);panel.append(help)}
+    addEndHelp(panel,p?.candidate_use);
    }
   }
   prev.disabled=cursor===0;next.disabled=cursor===items.length-1;submit.hidden=!!result;retry.hidden=!result;typeset(body);

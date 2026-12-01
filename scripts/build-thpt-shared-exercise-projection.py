@@ -1134,7 +1134,11 @@ def build_sgk_g12_end_candidate(chapter, items=None):
             assert q["stem"] and q["answer"] and q["rubric"] and items[ident]["exercise_type"] == "WRITTEN" and items[ident]["auto_grade"] is False
             assert items[ident]["existing_library_projection"]["path"] == legacy_path
             assert any(t["item_id"] == ident and t["collection"] == "SGK:G12:CHI:WRITTEN" for t in all_places)
-        result["retained_written"] = written
+        result["retained_written"] = []
+        for q in written:
+            matches = [h for h in legacy["help"] if h["outcome_id"] == q["outcome_id"]]
+            assert len(matches) == 1 and matches[0]["return_item"] in ids
+            result["retained_written"].append(dict(q, legacy_end_help=matches[0]["body"], legacy_d6_return_item=matches[0]["return_item"]))
     if chapter == "CHV":
         assert [r["item_id"] for r in rows if r.get("optional")] == ["THPT-G12-B14-A07"]
     return result

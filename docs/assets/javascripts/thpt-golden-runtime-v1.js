@@ -179,7 +179,7 @@
   // only completed IDs, never Written drafts or scores, enter the choice API.
   if(mode==="selfcheck"&&(contract.supplement==="YEAR"||contract.grade===12&&contract.chapter==="CHI")){
    const expected=contract.supplement==="YEAR"?Array.from({length:16},(_,i)=>"THPT-G12-YE-W"+String(i+1).padStart(2,"0")):["THPT-G12-CHI-END-W01","THPT-G12-CHI-END-W02"];
-   if(!Array.isArray(completedWritten)||completedWritten.length!==16||new Set(completedWritten).size!==16||expected.some(id=>!completedWritten.includes(id)))fail("complete all required Written responses before submitting");
+   if(!Array.isArray(completedWritten)||completedWritten.length!==expected.length||new Set(completedWritten).size!==expected.length||expected.some(id=>!completedWritten.includes(id)))fail("complete all required Written responses before submitting");
   }else if(!Array.isArray(completedWritten)||completedWritten.length)fail("unexpected Written completion data");
   const allowed=contract.collections;
   if(mode!==contract.mode||!allowed.includes(collection))fail("SGK route/collection mismatch");
