@@ -223,7 +223,7 @@ function mount(root,bank,{chapter}={}){
   const summary=old.querySelector(":scope > summary");
   const card=el("section","thpt-r4-practice-card thpt-g12-golden-card");card.id=old.id;card.dataset.thptGrade="12";card.dataset.g12GoldenGroup=old.id;
   const copy=el("div");
-  copy.append(el("p","thpt-r4-practice-card-kind",summary?.firstElementChild?.textContent||"Core"),el("strong","",summary?.querySelector("strong")?.textContent||"Tự luyện"),el("p","thpt-r4-practice-card-desc",items.length+" câu gốc · Làm từng câu"));
+  copy.append(el("p","thpt-r4-practice-card-kind",summary?.firstElementChild?.textContent||"Core"),el("strong","",summary?.querySelector("strong")?.textContent||"Tự luyện"),el("p","thpt-r4-practice-card-desc",items.length+(bridge?" bài · Làm từng câu":" câu gốc · Làm từng câu")));
   const button=el("button","thpt-r4-practice-open",optional?"✎ Mở rộng tự chọn":practice?"✎ Luyện tập":"✎ Mở Core");
   button.type="button";button.dataset.g12GoldenOpen=old.id;
   const entry={id:old.id,lesson,lessonTitle,practice,optional,items,button};

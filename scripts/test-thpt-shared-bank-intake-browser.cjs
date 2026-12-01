@@ -461,6 +461,31 @@ async function sgkPilot(chapter){
     }
     assert.equal(g12Interactive,width===820?140:27);
     if(width===820)assert.equal(g12Written,38);
+    // The common G12 modal has changed; verify its untouched IV–VI fallback.
+    for(const [ch,roman,groups,count] of [["CHIV","iv",6,88],["CHV","v",9,96],["CHVI","vi",4,56]]){
+     await go("/thpt-preview/sgk/lop-12/chuong-"+roman+"/luyen-tap/");
+     assert.equal(await page.locator("#slm-sgk-public-bank").count(),0);
+     const root=page.locator("[data-g12-"+ch.toLowerCase()+"-hub]");
+     await page.waitForFunction(selector=>document.querySelector(selector)?.dataset.g12GoldenHubReady==="true","[data-g12-"+ch.toLowerCase()+"-hub]");
+     assert.equal(await root.getAttribute("data-g12-golden-item-count"),String(count));
+     const buttons=root.locator("[data-g12-golden-open]");assert.equal(await buttons.count(),groups);
+     const stored=await raw();
+     await buttons.first().click();
+     const dlg=page.locator("dialog[data-g12-golden-dialog][open]");
+     const card=dlg.locator("[data-thpt-canonical-item]");
+     await card.waitFor({state:"visible"});
+     assert.equal(await card.locator("textarea").count(),1);
+     assert.equal(await card.locator("input").count(),0);
+     assert.equal(await card.getAttribute("data-cd01-bank-version"),null);
+     await card.locator("textarea").fill("Tự giải để đối chiếu.");
+     await card.locator("button.thpt-r4-formative-submit").click();
+     assert.equal(await card.locator("textarea").isDisabled(),true);
+     assert.equal(await card.locator("[data-g12-golden-solution-for]").evaluate(n=>n.open),true);
+     assert.equal(await raw(),stored);
+     await dlg.getByRole("button",{name:"Đóng cửa sổ"}).click();
+     await dlg.waitFor({state:"hidden"});
+     console.log("PASS unchanged G12 "+ch+" mixed legacy fallback "+engine+" "+width+"px");
+    }
     let batchCount=0;
     const endCases=[[10,"CHIII","iii",14],[10,"CHIV","iv",21],[10,"CHV","v",18],[10,"CHVI","vi",20],[10,"CHVII","vii",22],[10,"CHVIII","viii",14],[10,"CHIX","ix",6],[11,"CHI","i",20],[11,"CHII","ii",15],[11,"CHIII","iii",12],[11,"CHIV","iv",17],[11,"CHV","v",13],[11,"CHVI","vi",20],[11,"CHVII","vii",18],[11,"CHVIII","viii",20],[11,"CHIX","ix",31],[12,"CHII","ii",16],[12,"CHIII","iii",12],[12,"CHIV","iv",22],[12,"CHVI","vi",14]];
     // Prior exact-head 4eebddbf (both engines, all widths) covers every END.
