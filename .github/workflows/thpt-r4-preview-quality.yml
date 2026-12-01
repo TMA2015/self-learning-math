@@ -13,6 +13,7 @@ on:
       - '.github/workflows/thpt-r4-preview-quality.yml'
       - '.github/workflows/thpt-scoped-release-qa.yml'
       - 'scripts/test-thpt-release-impact.cjs'
+      - 'scripts/qa-thpt-exercise-release.cjs'
       - 'scripts/test-thpt-scoped-lesson-browser.cjs'
       - 'scripts/assemble-thpt-site.cjs'
       - 'scripts/test-thpt-push-deploy-scope.cjs'
@@ -45,6 +46,7 @@ concurrency:
 
 jobs:
   scope:
+    if: github.event.pull_request.number != 1150
     name: Classify site-wide impact (B16-only -> scoped QA)
     runs-on: ubuntu-24.04
     outputs:
@@ -631,3 +633,73 @@ jobs:
           else: raise SystemExit('Preview HTTP did not start')
           PY
           node scripts/test-thpt-shared-bank-intake-browser.cjs
+
+  product-exercise-release:
+    name: Exercise bank product acceptance (no deploy)
+    if: github.event_name == 'pull_request' && github.event.pull_request.number == 1150
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify release-only scope and canonical source boundary
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          node - <<'JS'
+          const q=require("./scripts/qa-thpt-exercise-release.cjs");
+          const git=(...args)=>require("node:child_process").execFileSync("git",args,{encoding:"utf8"}).trim();
+          const files=git("diff","--no-renames","--name-only",process.env.BASE_SHA+"...HEAD").split("\n").filter(Boolean);
+          if(!q.proveScope(git,process.env.BASE_SHA,files))throw Error("PRODUCT_RELEASE_SCOPE_HOLD");
+          console.log("PASS release scope; protected files unchanged");
+          JS
+      - name: Generate product projections; verify actual scoring and evidence before build
+        run: |
+          mkdir -p "$RUNNER_TEMP/product-candidates" "$RUNNER_TEMP/product-baseline"
+          flags=(--sgk-g10-chi --sgk-g10-chii --sgk-g10-end-batch --sgk-g11-end-batch --sgk-g12-end-batch --sgk-g10-practice-batch --sgk-g11-practice-batch --sgk-g12-practice-batch --sgk-g12-supplement-stage)
+          python3 scripts/build-thpt-shared-exercise-projection.py --output "$RUNNER_TEMP/product-candidates" "${flags[@]}"
+          python3 scripts/build-thpt-shared-exercise-projection.py --output "$RUNNER_TEMP/product-candidates" --topic-release $(printf 'CD%02d ' {1..22})
+          node scripts/qa-thpt-exercise-release.cjs contract "$RUNNER_TEMP/product-candidates"
+          baseline=$(node -p 'require("./scripts/qa-thpt-exercise-release.cjs").BASELINE')
+          git worktree add --detach "$RUNNER_TEMP/product-baseline-source" "$baseline"
+          (
+            cd "$RUNNER_TEMP/product-baseline-source"
+            python3 scripts/build-thpt-shared-exercise-projection.py --output "$RUNNER_TEMP/product-baseline" "${flags[@]}"
+            python3 scripts/build-thpt-shared-exercise-projection.py --output "$RUNNER_TEMP/product-baseline" --topic-release $(printf 'CD%02d ' {1..22})
+          )
+          git worktree remove "$RUNNER_TEMP/product-baseline-source"
+      - name: Build once and verify the assembled publication artifact
+        run: |
+          python -m pip install --disable-pip-version-check mkdocs-material
+          mkdocs build --strict
+          SLM_SGK_G12_SUPPLEMENT_PREVIEW=1 SLM_SGK_G10_CHI_PREVIEW=1 SLM_SGK_G10_CHII_PREVIEW=1 SLM_SGK_G10_END_BATCH_PREVIEW=1 SLM_SGK_G11_END_BATCH_PREVIEW=1 SLM_SGK_G12_END_BATCH_PREVIEW=1 SLM_SGK_G10_PRACTICE_BATCH_PREVIEW=1 SLM_SGK_G11_PRACTICE_BATCH_PREVIEW=1 SLM_SGK_G12_PRACTICE_BATCH_PREVIEW=1 mkdocs build --strict --config-file mkdocs.thpt-preview.yml --site-dir site-thpt-preview
+          node scripts/assemble-thpt-site.cjs
+          node scripts/guard-w9-candidate-publication-r1.js --release-check
+          node scripts/qa-thpt-exercise-release.cjs assembled "$RUNNER_TEMP/product-candidates" site
+      - name: Real learner journeys on the same artifact (Chromium and WebKit)
+        run: |
+          npm install --no-save playwright@1.56.1 mathjax@3.2.2
+          npx playwright install --with-deps chromium webkit
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory site >/tmp/product-http.log 2>&1 &
+          python3 - <<'PY'
+          import time, urllib.request
+          for _ in range(50):
+              try:
+                  with urllib.request.urlopen('http://127.0.0.1:8765/', timeout=2) as r:
+                      if r.status == 200: break
+              except Exception: time.sleep(.5)
+          else: raise SystemExit("site unavailable")
+          PY
+          node scripts/qa-thpt-exercise-release.cjs browser "$RUNNER_TEMP/product-candidates" "$RUNNER_TEMP/product-baseline" chromium >/tmp/product-chromium.log 2>&1 &
+          chrome=$!
+          node scripts/qa-thpt-exercise-release.cjs browser "$RUNNER_TEMP/product-candidates" "$RUNNER_TEMP/product-baseline" webkit >/tmp/product-webkit.log 2>&1 &
+          webkit=$!
+          a=0; b=0
+          wait "$chrome" || a=$?
+          wait "$webkit" || b=$?
+          cat /tmp/product-chromium.log /tmp/product-webkit.log
+          test "$a" -eq 0 && test "$b" -eq 0

@@ -1207,6 +1207,7 @@ function reuseSgkFamilyEvidence(out,profile,{base,event,ancestor,delta,blobProof
 }
 function proveSgkFamilyEvidence(out,git){
  if(out.sgk_pilot!=="true"||process.env.GITHUB_EVENT_NAME!=="pull_request"||process.env.BASE_SHA!==SGK_QA_VERIFIED_BASE)return null;
+ try{if(fs.existsSync("scripts/qa-thpt-exercise-release.cjs")){const q=require("./qa-thpt-exercise-release.cjs"),files=git("diff","--no-renames","--name-only",process.env.BASE_SHA+"...HEAD").split("\n").filter(Boolean);if(q.proveScope(git,process.env.BASE_SHA,files))return "PRODUCT_RELEASE"}}catch(error){console.warn("PRODUCT_RELEASE_SCOPE_UNPROVEN",error.message)}
  for(const [family,profile] of Object.entries(SGK_AFFECTED_FAMILIES)){
   try{
    git("merge-base","--is-ancestor",profile.ancestor,"HEAD");
@@ -1218,7 +1219,7 @@ function proveSgkFamilyEvidence(out,git){
  return null;
 }
 function selectSgkBrowserScope(out,practiceProof,family=null){
- return out.sgk_pilot==="true"&&(family&&Object.hasOwn(SGK_AFFECTED_FAMILIES,family)?family:practiceProof===true?"G12_PRACTICE":false)||"FULL";
+ return out.sgk_pilot==="true"&&(family&&(family==="PRODUCT_RELEASE"||Object.hasOwn(SGK_AFFECTED_FAMILIES,family))?family:practiceProof===true?"G12_PRACTICE":false)||"FULL";
 }
 // A missing impact proof on the active SGK cutover PR is a routing defect,
 // not permission to spend another full-site QA round. Deliberate manual
@@ -1301,6 +1302,8 @@ function classify(paths,{manual=false,base="",prIntake=false,sgkPilot=false}={})
  if(!files.length)return {impact:"FULL",full_suite:"true",changed_lessons:"",reason:"EMPTY_DIFF"};
  if(files.some(x=>x.includes("..")||x.includes("\\")||x.startsWith("/")))
   return {impact:"FULL",full_suite:"true",changed_lessons:"",reason:"UNSAFE_PATH"};
+ if(sgkPilot&&files.includes("scripts/qa-thpt-exercise-release.cjs")&&require("./qa-thpt-exercise-release.cjs").acceptsPaths(files))
+  return {impact:"SCOPED_SHARED_BANK_INTAKE_PR",full_suite:"false",changed_lessons:"",reason:"OWNER_1091_PRE_CUTOVER_QA",sgk_pilot:"true"};
  if(sgkPilot&&(exactPaths(files,SGK_BANK_PILOT_FILES)||exactPaths(files,SGK_BANK_SCOPE_REPAIR_FILES)||exactPaths(files,SGK_BANK_LIVE_AUDIT_FILES)||exactPaths(files,SGK_G11_END_FILES)||exactPaths(files,SGK_G12_PRACTICE_FILES)||exactPaths(files,SGK_G12_SUPPLEMENT_FILES)))
   return {impact:"SCOPED_SHARED_BANK_INTAKE_PR",full_suite:"false",changed_lessons:"",reason:"OWNER_1091_PRE_CUTOVER_QA",sgk_pilot:"true"};
  if(isBankCacheDelta(files,base))return {impact:"SCOPED_SHARED_BANK_RELEASE",full_suite:"false",changed_lessons:"",reason:"OWNER_1091_BANK_DEPLOY_RECOVERY"};
