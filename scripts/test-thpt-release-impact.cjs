@@ -1150,13 +1150,13 @@ const SGK_G12_END_REVIEWED_BLOBS={...SGK_G11_END_REVIEWED_BLOBS,
 };
 // Scope proof for the reviewed G10 III–V public Practice extension.
 const SGK_G10_PRACTICE_REVIEWED_BLOBS={...SGK_G12_END_REVIEWED_BLOBS,
- "scripts/build-thpt-shared-exercise-projection.py":"3c6fc75a7a2eca1c019b13927ece91c26c61692b",
- "hooks/topic_markdown_fixes.py":"b2a42ec7030e5098c8417fb518875f8d2c57dc4a",
- "docs/assets/javascripts/thpt-golden-runtime-v1.js":"911ba99620fa604b782d84a3a3b8de4efc446b96",
- "docs/assets/javascripts/thpt-topic01-release-tabs-v1.js":"ff1b6390e554104bdd2155e03c902ea10d46099e",
- "docs/assets/javascripts/thpt-r4-preview.js":"703f97157ef042cf0c43503be2ae1cc117f3986e",
- "scripts/test-thpt-shared-bank-intake-browser.cjs":"4636796a947cfcfa891139b6cf1d3960b06be75c",
- ".github/workflows/thpt-r4-preview-quality.yml":"3af2be115685ec655af8b013a21a84158d879580"
+ "scripts/build-thpt-shared-exercise-projection.py":"f33ff65159bed738b3f7f287ffe24e26848d56f8",
+ "hooks/topic_markdown_fixes.py":"15e0f7e93ca7f0aea5306dd04ebd6fbf7df7c8f1",
+ "docs/assets/javascripts/thpt-golden-runtime-v1.js":"b23bf692c71e6a65a34f5cbd594efeb9394e7b3e",
+ "docs/assets/javascripts/thpt-topic01-release-tabs-v1.js":"502b9c520ab6ae29f934e4f92824033c5296e7f9",
+ "docs/assets/javascripts/thpt-r4-preview.js":"246f4a5bdd2bc904231afa190e79a798ea47f1ee",
+ "scripts/test-thpt-shared-bank-intake-browser.cjs":"3975f961be493174e7cbad91a7d98368dbad0b5d",
+ ".github/workflows/thpt-r4-preview-quality.yml":"0a15d4b25310202181b36b8a7d548054bd5c8f84"
 };
 function reuseSgkLegacyEvidence(out,{base,event,ancestor,delta,blobProof=false}){
  return event==="pull_request"&&out.sgk_pilot==="true"&&base===SGK_QA_VERIFIED_BASE&&ancestor===true&&
@@ -1195,7 +1195,7 @@ function proveSgkEndEvidence(out){
  try{
   git("merge-base","--is-ancestor",SGK_VERIFIED_END_HEAD,"HEAD");
   // Preserve the completed III–V practice evidence only on its actual descendant.
-  git("merge-base","--is-ancestor","9bf526f38738805714d85eee40b3eb06cb70fd8f","HEAD");
+  git("merge-base","--is-ancestor","ed013b73ec4c7bee29e90bc6b13461202437a3ec","HEAD");
   const delta=git("diff","--no-renames","--name-only",SGK_VERIFIED_END_HEAD,"HEAD").split("\n").filter(Boolean);
   const blobProof=Object.entries(SGK_G10_PRACTICE_REVIEWED_BLOBS).every(([p,sha])=>git("rev-parse","HEAD:"+p)===sha);
   return reuseSgkEndEvidence(out,{base:process.env.BASE_SHA,event:process.env.GITHUB_EVENT_NAME,ancestor:true,delta,blobProof});

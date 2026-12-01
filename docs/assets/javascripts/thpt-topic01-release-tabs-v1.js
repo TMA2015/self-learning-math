@@ -347,7 +347,17 @@ const bankPracticeCard=(card,item,state,rerender,placement=null,reviewExtras=[])
  }
  actions.append(bankDisclosure("📖 Đáp án / Lời giải","solution",d=>{
   a.viewed=true;
-  if(!d.querySelector("[data-cd01-bank-review]"))bankReview(d,item,undefined,placement,false);
+  if(!d.querySelector("[data-cd01-bank-review]")){
+   const review=bankReview(d,item,undefined,placement,false);
+   const figure=placement?.candidate_use?.solution_figure;
+   if(sgkActive()&&figure){
+    const match=location.pathname.match(/^(.*?\/)(?:thpt-preview|thpt)\//);
+    if(!match||!/^THPT_G10_[A-Z0-9_]+\.svg$/.test(figure.file)||!figure.alt)throw Error("SGK_BANK_FIGURE_HOLD "+item.item_id);
+    const img=el("img","thpt-r4-reviewed-solution-figure");img.alt=figure.alt;
+    img.src=match[1]+"assets/images/thpt/"+figure.file;img.dataset.thptReviewedFigure=item.item_id;
+    review.append(img,el("p","thpt-r4-reviewed-solution-caption","Hình minh họa lời giải"));
+   }
+  }
  }),bankReviewLink(item,placement));
  card.append(actions);
 };
@@ -692,10 +702,11 @@ function initSgkBank(){
  };
  if(part==="luyen-tap"){
   const root=article.querySelector("[data-thpt-practice-hub]"),buttons=[...root.querySelectorAll("[data-thpt-open-quiz]")];
-  const groups=collections.map(k=>{
+  const groups=collections.filter(k=>!k.endsWith(":APPLICATION")).map(k=>{
    const [,number,role]=k.match(/:B(\d{2}):(CORE|PRACTICE)$/),lesson=String(Number(number)),trigger=buttons.find(b=>b.dataset.thptOpenQuiz==="b"+lesson+"-"+role.toLowerCase());
    if(!trigger)throw Error("SGK_BANK_CARD_HOLD "+k);
-   return {lesson,role,trigger,rows:raw.placements[k]};
+   const application=k.replace(/:PRACTICE$/,":APPLICATION");
+   return {lesson,role,trigger,rows:role==="PRACTICE"?[...raw.placements[k],...(application!==k?raw.placements[application]||[]:[])]:raw.placements[k]};
   });
   if(buttons.length!==groups.length)throw Error("SGK_BANK_CARD_COUNT_HOLD");
   if(note)note.textContent=rows.length+" câu Core và Luyện tập/Vận dụng. Em tự làm, nộp bài và mở gợi ý hoặc lời giải khi cần.";
@@ -718,7 +729,9 @@ function initSgkBank(){
    body.append(el("p","thpt-r4-modal-progress","Câu "+(cursor+1)+" / "+group.rows.length));
    const nav=el("div","thpt-r4-modal-question-nav");golden.renderNav({container:nav,count:group.rows.length,index:cursor,label:i=>String(i+1),onSelect:i=>{cursor=i;render()}});body.append(nav);
    const card=el("article","md-typeset thpt-r4-reviewed-formative-card topic-w1-question-body");
-   card.append(el("h3","","Bài "+p.order+"."));
+   card.append(el("h3","","Bài "+(cursor+1)+"."));
+   if(p.optional)card.append(el("p","",p.role==="SGK_OPTIONAL_SPECIALIZED"?"Nâng cao tự chọn":"Mở rộng tự chọn"));
+   else if(p.collection.endsWith(":APPLICATION"))card.append(el("p","","Vận dụng"));
    const stemLabel=el("p","topic-w1-stem-label");stemLabel.append(el("strong","","Đề bài"));card.append(stemLabel);
    cardContent(card,p,render);body.append(card);
    const paging=el("div","thpt-r4-modal-buttons");paging.append(prev,next);body.append(paging);pager?.sync();typeset(card);

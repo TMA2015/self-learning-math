@@ -228,7 +228,7 @@
  // Other cards use TECHNICAL_DEMO_ONLY prompts, not production item records.
  function initChapterPracticeCards(){
   // The exact generated SGK pilot has one canonical consumer; never bind legacy modal too.
-  if(document.getElementById("slm-sgk-public-bank")&&/\/thpt-preview\/sgk\/chuong-(?:i|ii|iii|iv|v|vi)\/luyen-tap\/?(?:index\.html)?$/.test(location.pathname))return;
+  if(document.getElementById("slm-sgk-public-bank")&&/\/thpt-preview\/sgk\/chuong-(?:i|ii|iii|iv|v|vi|vii|viii|ix)\/luyen-tap\/?(?:index\.html)?$/.test(location.pathname))return;
   const root=document.querySelector("[data-thpt-practice-hub]");
   if(!root||root.dataset.thptModalReady==="1")return;
   const golden=window.THPT_GOLDEN_RUNTIME;if(!golden)throw Error("GOLDEN_RUNTIME_MISSING: SGK G10/G11");

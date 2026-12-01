@@ -199,7 +199,7 @@ async function sgkPilot(chapter){
     await solution.locator("summary").click();const review=solution.locator("[data-cd01-bank-review]");await review.waitFor({state:"visible"});
     assert((await review.innerText()).includes("Đáp án:")&&(await review.innerText()).includes("Lời giải:"));
     if(q.check_again)assert((await review.innerText()).includes("Kiểm lại:"));
-    await math(review,q.item_id+" solution");await visual(card,q.item_id+" solution");assert.equal(await raw(),stored);
+    await math(review,q.item_id+" solution");await review.locator("img").evaluateAll(nodes=>Promise.all(nodes.map(n=>n.decode())));await visual(card,q.item_id+" solution");assert.equal(await raw(),stored);
     return review;
    };
    const viewStyle=async dialog=>dialog.evaluate(n=>{
@@ -319,8 +319,8 @@ async function sgkPilot(chapter){
    await same.locator('input[value="'+config.correct+'"]').check();await same.locator(".thpt-r4-formative-submit").click();
    const now=await counts();assert.equal(now.questions[config.shared].attempted,old.questions[config.shared].attempted+1);
    assert.equal(now.questions.OLD.correct,3);
-   // G10 CHVII Practice and G12 CHI END remain outside the opt-in. Also test the actual opt-out build of the newly bound CHVI.
-   for(const path of ["/thpt-preview/sgk/chuong-vii/luyen-tap/","/thpt-preview/sgk/lop-12/chuong-i/tu-kiem-tra-chuong/","/__sgk-baseline/thpt-preview/sgk/chuong-vi/luyen-tap/"]){
+   // G11 Practice and G12 CHI END remain outside the opt-in. Also test the opt-out build of newly bound CHVII.
+   for(const path of ["/thpt-preview/sgk/lop-11/chuong-i/luyen-tap/","/thpt-preview/sgk/lop-12/chuong-i/tu-kiem-tra-chuong/","/__sgk-baseline/thpt-preview/sgk/chuong-vii/luyen-tap/"]){
     await go(path);assert.equal(await page.locator("#slm-sgk-public-bank").count(),0);const before=await raw();
     assert(await page.evaluate(()=>{try{window.THPT_GOLDEN_RUNTIME.submitSgkChoices({mode:"selfcheck",collection:"SGK:G10:CHI:SELF_CHECK",submissionId:"thpt-denied-0000001",responses:{}});return false}catch{return true}}));
     assert.equal(await raw(),before);
@@ -328,13 +328,13 @@ async function sgkPilot(chapter){
    if(chapter==="CHII"){
     let practiceBatchCount=0;
     const reusePrior=process.env.BANK_SGK_REUSE_VERIFIED_END==="true";
-    for(const [ch,roman,n] of [["CHIII","iii",17],["CHIV","iv",41],["CHV","v",25],["CHVI","vi",32]]){
+    for(const [ch,roman,n] of [["CHIII","iii",17],["CHIV","iv",41],["CHV","v",25],["CHVI","vi",32],["CHVII","vii",38],["CHVIII","viii",28],["CHIX","ix",16]]){
      const path="/thpt-preview/sgk/chuong-"+roman+"/luyen-tap/";
      const candidate=JSON.parse(fs.readFileSync(require("node:path").join(dir,"sgk-g10-"+ch.toLowerCase()+"-luyen-tap-candidate.json"),"utf8"));
      const all=Object.values(candidate.placements).flat();assert.equal(all.length,n);
      // Exact prior 9bf526f browser evidence covers III–V. Recheck each
      // collection boundary and all newly bound CHVI records.
-     const selected=width===820&&(!reusePrior||ch==="CHVI")?all:all.filter(p=>p.order===1);
+     const selected=width===820&&(!reusePrior||["CHVII","CHVIII","CHIX"].includes(ch))?all:all.filter(p=>p.order===1);
      for(const p of selected){
       const q=candidate.items[p.item_id],lesson=String(Number(p.collection.match(/:B(\d{2}):/)[1])),role=p.collection.endsWith(":CORE")?"core":"practice";
       await go(path+"?item="+encodeURIComponent(q.item_id));
@@ -343,12 +343,24 @@ async function sgkPilot(chapter){
       const dlg=page.locator("dialog[data-sgk-bank-dialog][open]"),card=dlg.locator('[data-thpt-canonical-item="'+q.item_id+'"]');
       await dlg.waitFor({state:"visible"});assert.equal(await page.locator("dialog.thpt-r4-practice-dialog").count(),1);
       assert.deepEqual(await viewStyle(dlg),goldenStyle,ch+" CĐ10 Golden metrics");
-      assert.equal(await dlg.locator(".thpt-r4-modal-question-nav button").count(),candidate.placements[p.collection].length);
+      const baseKey=p.collection.replace(/:APPLICATION$/,":PRACTICE");
+      const application=baseKey.replace(/:PRACTICE$/,":APPLICATION");
+      const visibleRows=role==="practice"?[...candidate.placements[baseKey],...(application!==baseKey?candidate.placements[application]||[]:[])]:candidate.placements[baseKey];
+      assert.equal(await dlg.locator(".thpt-r4-modal-question-nav button").count(),visibleRows.length);
+      if(p.optional)assert((await card.innerText()).includes(p.role==="SGK_OPTIONAL_SPECIALIZED"?"Nâng cao tự chọn":"Mở rộng tự chọn"));
+      if(p.collection.endsWith(":APPLICATION"))assert((await card.innerText()).includes("Vận dụng"));
+      assert.equal(await card.locator("[data-thpt-reviewed-figure]").count(),0);
       const review=await submit(card,q,{retry:p.order===1});
+      if(p.candidate_use.solution_figure){
+       const img=review.locator("[data-thpt-reviewed-figure]");
+       assert.equal(await img.getAttribute("data-thpt-reviewed-figure"),q.item_id);
+       assert((await img.getAttribute("src")).endsWith("/assets/images/thpt/"+p.candidate_use.solution_figure.file));
+       await img.evaluate(e=>e.decode());
+      }
       assert.equal(await card.locator(".thpt-r4-formative-actions > a").getAttribute("href"),"../bai-"+lesson+"/");
       const stored=await raw();
-      if(p.order===1&&candidate.placements[p.collection].length>1){
-       const next=candidate.placements[p.collection][1].item_id;
+      if(visibleRows[0].item_id===p.item_id&&visibleRows.length>1){
+       const next=visibleRows[1].item_id;
        await dlg.getByRole("button",{name:"Bài tiếp",exact:false}).click();
        await dlg.locator('[data-thpt-canonical-item="'+next+'"]').waitFor({state:"visible"});
        await dlg.getByRole("button",{name:"Bài trước",exact:false}).click();
@@ -361,7 +373,7 @@ async function sgkPilot(chapter){
      }
      console.log("PASS SGK G10 "+ch+" public Practice "+engine+" "+width+"px "+selected.length+" canonical items and Golden parity");
     }
-    assert.equal(practiceBatchCount,width===820?(reusePrior?52:115):28);
+    assert.equal(practiceBatchCount,width===820?(reusePrior?110:197):55);
     let batchCount=0;
     const endCases=[[10,"CHIII","iii",14],[10,"CHIV","iv",21],[10,"CHV","v",18],[10,"CHVI","vi",20],[10,"CHVII","vii",22],[10,"CHVIII","viii",14],[10,"CHIX","ix",6],[11,"CHI","i",20],[11,"CHII","ii",15],[11,"CHIII","iii",12],[11,"CHIV","iv",17],[11,"CHV","v",13],[11,"CHVI","vi",20],[11,"CHVII","vii",18],[11,"CHVIII","viii",20],[11,"CHIX","ix",31],[12,"CHII","ii",16],[12,"CHIII","iii",12],[12,"CHIV","iv",22],[12,"CHVI","vi",14]];
     // Prior exact-head 4eebddbf (both engines, all widths) covers every END.
@@ -370,8 +382,8 @@ async function sgkPilot(chapter){
     // Full coverage is default for all unproven snapshots/manual runs.
     const reuseEnd=process.env.BANK_SGK_REUSE_VERIFIED_END==="true";
     const activeEndCases=reuseEnd?endCases.filter(([g,c])=>
-     g===10&&["CHIII","CHIV","CHV","CHVI"].includes(c)||g===11&&c==="CHI"||g===12&&["CHII","CHVI"].includes(c)):endCases;
-    if(reuseEnd)console.log("SGK_END_REGRESSION_REUSE exact 4eebddbf: prior 345 END placements; current 123 across 7 routes; all assembled route payloads checked");
+     g===10&&["CHVII","CHVIII","CHIX"].includes(c)||g===11&&c==="CHI"||g===12&&["CHII","CHVI"].includes(c)):endCases;
+    if(reuseEnd)console.log("SGK_END_REGRESSION_REUSE exact 4eebddbf: prior 345 END placements; current 92 across 6 routes; all assembled route payloads checked");
     for(const [grade,ch,roman,n] of activeEndCases){
      const url="/thpt-preview/sgk/"+(grade>10?"lop-"+grade+"/":"")+"chuong-"+roman+"/tu-kiem-tra-chuong/";
      const candidate=JSON.parse(fs.readFileSync(require("node:path").join(dir,"sgk-g"+grade+"-"+ch.toLowerCase()+"-tu-kiem-tra-chuong-candidate.json"),"utf8"));
@@ -474,7 +486,7 @@ async function sgkPilot(chapter){
      batchCount+=n;
      console.log("PASS SGK G"+grade+" "+ch+" public END "+engine+" "+width+"px "+n+" canonical items, mixed scoring and receipt");
     }
-    assert.equal(batchCount,reuseEnd?123:345);
+    assert.equal(batchCount,reuseEnd?92:345);
    }
    if(width===820)assert.deepEqual(visited,{practice:16,first:config.first.reduce((a,b)=>a+b,0),written:2,end:14});
    assert.deepEqual(errors,[]);

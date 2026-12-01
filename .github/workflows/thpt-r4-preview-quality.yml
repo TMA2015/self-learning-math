@@ -568,7 +568,7 @@ jobs:
               q = json.loads(candidate.read_text(encoding="utf-8"))
               route = q["source_route"].removeprefix("docs/").removesuffix(".md")
               expected[root / route / "index.html"] = dict(q, status="SGK_PUBLIC_BANK")
-          assert len(expected) == 34
+          assert len(expected) == 37
           assets = ["assets/javascripts/" + a for a in (
               "thpt-golden-runtime-v1.js", "thpt-topic01-release-tabs-v1.js",
               "thpt-r4-preview.js", "thpt-g10-reviewed-selfcheck-v1.js", "thpt-g11-reviewed-selfcheck-v1.js")]
@@ -585,8 +585,8 @@ jobs:
                   version = hashlib.sha256((root / asset).read_bytes()).hexdigest()[:16]
                   assert html.count(asset + "?v=" + version + '"') == 1, (path, asset)
           assert found == set(expected), (found, set(expected))
-          assert sum(len(q["items"]) for q in expected.values()) == 545
-          print("PASS final combined SGK projection: exact 34 routes, 545 items, hashed runtime assets, no additional public bank routes")
+          assert sum(len(q["items"]) for q in expected.values()) == 627
+          print("PASS final combined SGK projection: exact 37 routes, 627 items, hashed runtime assets, no additional public bank routes")
           PY
             # QA-only reference; never part of the verified publication artifact.
             ln -s "$(realpath site-sgk-baseline)" site/__sgk-baseline

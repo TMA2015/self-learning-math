@@ -1118,7 +1118,7 @@ def build_sgk_g12_end_candidate(chapter, items=None):
             "grade":12,"chapter":chapter,"source_route":path,"items":records,"placements":{collection:rows}}
 
 # Same Golden practice shell, exact existing public sources. CHVI adds
-# B16's reviewed HTML bank and two author-approved variants. VII–IX remain opt-out.
+# B16's reviewed HTML bank and VII–IX application/optional placements.
 _SGK_G10_PRACTICE_PROFILES = {
     "CHIII": ("iii", (5,6), 17, ("thpt-chiii-reviewed-formative-v1.js",)),
     "CHIV": ("iv", (7,8,9,10,11), 41, ("thpt-chiv-b07-b08-reviewed-formative-v1.js",
@@ -1126,6 +1126,9 @@ _SGK_G10_PRACTICE_PROFILES = {
     "CHV": ("v", (12,13,14), 25, ("thpt-chv-b12-reviewed-formative-r02.js",
         "thpt-chv-b13-b14-reviewed-formative-v1.js")),
     "CHVI": ("vi", (15,16,17,18), 32, ("thpt-chvi-reviewed-formative-v1.js",)),
+    "CHVII": ("vii", (19,20,21,22), 38, ("thpt-chvii-reviewed-formative-v1.js",)),
+    "CHVIII": ("viii", (23,24,25), 28, ("thpt-chviii-reviewed-formative-v1.js",)),
+    "CHIX": ("ix", (26,27), 16, ("thpt-chix-reviewed-formative-v1.js",)),
 }
 
 def sgk_g10_practice_route(chapter):
@@ -1153,8 +1156,15 @@ def build_sgk_g10_practice_candidate(chapter, items=None):
         old.update({ident:b16 for ident in ids})
         assert len(old)==30
     additions = {"THPT-G10-B06-L1-01"} if chapter=="CHIII" else {"THPT-G10-B18-L1-01","THPT-G10-B15-D6-01"} if chapter=="CHVI" else set()
+    mixed = chapter in ("CHVII","CHVIII","CHIX")
+    shared = {"THPT-TOP14-P17","THPT-TOP14-P23"} if chapter=="CHVII" else set()
+    if mixed:
+        additions = {f"THPT-G10-B{n:02d}-L1-01" for n in lessons}|shared
+    # Preserve answer-bearing assets from the existing reviewed renderer.
+    legacy = (ROOT / "docs/assets/javascripts/thpt-r4-preview.js").read_text(encoding="utf-8")
+    figures = json.loads(re.search(r"const reviewedFigures=(\{[\s\S]*?\});", legacy).group(1)) if mixed else {}
     prefix = f"SGK:G10:{chapter}:"
-    keys = [prefix+f"B{n:02d}:{role}" for n in lessons for role in ("CORE","PRACTICE")]
+    keys = [prefix+f"B{n:02d}:{role}" for n in lessons for role in (("CORE","PRACTICE","APPLICATION") if mixed else ("CORE","PRACTICE"))]
     groups = defaultdict(list)
     for p in load(BANK / "placements/sgk-g10.json"):
         if p["collection"] in keys:
@@ -1169,8 +1179,10 @@ def build_sgk_g10_practice_candidate(chapter, items=None):
         for p in ps:
             ident = p["item_id"]
             q = items[ident]
-            assert ident not in records and q["exercise_type"]=="INTERACTIVE" and not p.get("optional"), ident
-            assert p["role"]=="SGK_"+role or (chapter=="CHVI" and role=="PRACTICE" and p["role"]=="SGK_APPLICATION"), ident
+            assert ident not in records and q["exercise_type"]=="INTERACTIVE", ident
+            optional = p.get("optional",False)
+            assert not optional or (mixed and role=="PRACTICE" and p["role"] in ("SGK_SUPPORT_EXTENSION","SGK_OPTIONAL_SPECIALIZED")), ident
+            assert p["role"]=="SGK_"+role or (chapter=="CHVI" and role=="PRACTICE" and p["role"]=="SGK_APPLICATION") or optional, ident
             if ident in old:
                 assert q["source"]["public_projection"]["path"]==old[ident], ident
             else:
@@ -1179,12 +1191,21 @@ def build_sgk_g10_practice_candidate(chapter, items=None):
                     src=q["source"]["public_projection"]
                     assert chapter=="CHVI" and key==prefix+"B15:PRACTICE" and q["source"]["origin"]=="AUTHOR_ORIGINAL_PRACTICE_VARIANT", ident
                     assert src["path"]=="docs/thpt-preview/sgk/chuong-vi/bai-15.md" and blob_at(src["commit"],src["path"])==src["blob"], ident
+                elif ident in shared:
+                    assert role=="PRACTICE" and q["source"]["heading_id"]==ident and p["source_context"]=="Shared canonical item; same SGK lesson outcome.", ident
                 else:
                     assert role=="CORE" and q["source"]["id_assignment"]=="NEW_DISTINCT_RECOGNITION_TASK_FOR_CORE_GAP", ident
             validate_choice(q)
             records[ident] = {k:q[k] for k in _PUBLIC_ITEM_FIELDS if k in q}
-            row = {k:p[k] for k in ("collection","order","item_id","skill_id") if k in p}
+            fields = ("collection","order","item_id","skill_id")
+            if mixed:
+                fields += ("optional","legacy_collection","legacy_role","legacy_order","legacy_placement_aliases")
+            row = {k:p[k] for k in fields if k in p}
             row.update(role=p["role"],candidate_use={"mode":"INTERACTIVE_PRACTICE"})
+            if ident in figures:
+                name,alt=figures[ident]
+                assert re.fullmatch(r"THPT_G10_[A-Z0-9_]+\.svg",name) and alt and (ROOT / "docs/assets/images/thpt" / name).is_file(), ident
+                row["candidate_use"]["solution_figure"]={"file":name,"alt":alt}
             rows.append(row)
         placements[key]=rows
     assert len(records)==count
@@ -1274,7 +1295,7 @@ def main():
                 total += len(payload["items"])
                 (out / ("sgk-g10-" + chapter.lower() + "-luyen-tap-candidate.json")).write_text(
                     json.dumps(payload, ensure_ascii=False, sort_keys=True, indent=2) + "\n", encoding="utf-8")
-            assert total == 115
+            assert total == 197
             print("SGK_G10_PRACTICE_BATCH_CANDIDATE_NOT_PUBLIC",total)
         return
     if args.topic_release:
