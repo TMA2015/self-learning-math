@@ -60,6 +60,8 @@ function validateBank(b,canonical,where){
   assert(ps.length,collection);
   for(const [i,p] of ps.entries()){
    assert.equal(p.collection,collection);assert.equal(p.order,i+1);assert(!seen.has(collection+"\0"+p.item_id),p.item_id);seen.add(collection+"\0"+p.item_id);
+   const originalPlacement=canonical.places.get(collection+"\0"+p.item_id);
+   assert(originalPlacement&&originalPlacement.order===p.order,where+" canonical placement "+p.item_id);
    const q=b.items[p.item_id],original=canonical.records.get(p.item_id);
    assert(q&&original&&q.item_id===p.item_id,p.item_id);
    assert.equal(q.content_version,original.content_version,p.item_id);
@@ -120,6 +122,7 @@ function contract(dir){
  e.state.bank=null;const protectedBefore=e.values.get(key);
  for(const p of ["/thpt-preview/sgk/chuong-i/readiness/","/thpt-preview/sgk/chuong-i/final-submit/","/thpt-preview/sgk/lop-12/on-tap-cuoi-nam/tram-on-tap/"]){e.location.pathname=p;assert.throws(()=>e.g.submitSgkChoices({mode:"practice",collection:"invalid",responses:{},submissionId:"thpt-protected-000001"}));assert.throws(()=>e.g.submitTopicChoices({mode:"practice",items:[],responses:{},submissionId:"thpt-protected-000001"}))}
  assert.equal(e.values.get(key),protectedBefore);
+ assert.equal(topicPlacements,[...source.places.values()].filter(p=>p.collection.startsWith("TOPIC:")).length,"all Topic canonical placements");
  console.log("PASS PRODUCT CONTRACT",JSON.stringify({sgkRoutes:inventory.sgk.size,sgkPlacements:placements,topicPlacements,submissions:attempts}));
 }
 function payload(html,id){
@@ -130,7 +133,7 @@ function assemble(dir,site){
  const inv=projections(dir),expected=new Set();
  for(const [route,b] of inv.sgk){const f=path.join(site,route,"index.html"),html=runtime(f,"utf8");assert.deepEqual(payload(html,"slm-sgk-public-bank"),{...b,status:"SGK_PUBLIC_BANK"},route);expected.add(path.resolve(f));
   const assets=["thpt-golden-runtime-v1.js","thpt-topic01-release-tabs-v1.js"];
-  if(b.chapter==="SUPPLEMENT_EXP")assets.push("thpt-g12-exp01-exp02-r01.js");else if(b.chapter==="SUPPLEMENT_YEAR")assets.push("thpt-g12-yearend-r00.js");else if(b.grade===12&&route.endsWith("/luyen-tap/"))assets.push("thpt-g12-golden-formative-modal-v1.js");
+  if(b.chapter==="SUPPLEMENT_EXP")assets.push("thpt-g12-exp01-exp02-r01.js");else if(b.chapter==="SUPPLEMENT_YEAR")assets.push("thpt-g12-yearend-r00.js");else{assets.push("thpt-r4-preview.js","thpt-g10-reviewed-selfcheck-v1.js","thpt-g11-reviewed-selfcheck-v1.js");if(b.grade===12&&route.endsWith("/luyen-tap/"))assets.push("thpt-g12-golden-formative-modal-v1.js")}
   for(const a of assets){const relative="assets/javascripts/"+a,hash=crypto.createHash("sha256").update(fs.readFileSync(path.join(site,relative))).digest("hex").slice(0,16);assert.equal(html.split(relative+"?v="+hash+'"').length-1,1,route+" "+relative)}
  }
  const walk=d=>{for(const f of fs.readdirSync(d,{withFileTypes:true})){const p=path.join(d,f.name);if(f.isDirectory())walk(p);else if(f.isFile()&&f.name.endsWith(".html")&&runtime(p,"utf8").includes('id="slm-sgk-public-bank"'))assert(expected.has(path.resolve(p)),"unexpected public bank "+p)}};
@@ -177,13 +180,14 @@ async function browser(dir,baselineDir,engine){
   const verify=async(card,q)=>{await card.waitFor({state:"visible"});assert.equal(await card.getAttribute("data-cd01-bank-version"),q.content_version,q.item_id);assert.deepEqual(await card.locator("input").evaluateAll(ns=>ns.map(n=>n.value)),q.options.map(o=>o.id),q.item_id);assert.equal(await card.locator("[data-cd01-bank-review]").count(),0);await visible(card,q.item_id)};
   const choose=async(card,ids)=>{for(const id of ids)await card.locator('input[value="'+id+'"]').check()};
   const receipt=async(before,expected)=>{const a=JSON.parse(before),b=JSON.parse(await raw()),added=Object.keys(b.thpt_submission_receipts).filter(id=>!a.thpt_submission_receipts?.[id]);assert.equal(added.length,1);assert.deepEqual(b.thpt_submission_receipts[added[0]].items,expected);assert.equal(b.questions.OLD.correct,3)};
+  const style=async(dialog)=>dialog.evaluate(n=>{const get=(sel,props)=>{const e=n.querySelector(sel);if(!e)throw Error("Missing Golden control "+sel);const s=getComputedStyle(e);return props.map(p=>s[p])};return {dialog:[Math.round(n.getBoundingClientRect().width),getComputedStyle(n).fontSize],body:get(".thpt-r4-modal-main",["padding","fontSize"]),nav:get(".thpt-r4-modal-question-nav button",["fontSize","padding","height","borderRadius"]),choices:get(".thpt-r4-formative-choice-group label",["fontSize","padding","lineHeight"]),submit:get(".thpt-r4-formative-submit",["fontSize","padding","minWidth","borderRadius"]),disclosure:get(".thpt-r4-formative-actions summary",["fontSize","padding","borderRadius"])}});
   const doPractice=async(card,q)=>{
    await verify(card,q);const button=card.locator(".thpt-r4-formative-submit"),feedback=card.locator(".cd01-submit-row [role=status]"),before=await raw();await button.click();assert.equal(await raw(),before);
    await choose(card,wrong(q));await button.click();assert.equal(await feedback.innerText(),"Sai.",q.item_id);
    await button.click();assert.equal(await card.locator("input:checked").count(),0);
    const old=await raw();await choose(card,q.interaction.correct_option_ids);await button.click();assert.equal(await feedback.innerText(),"Đúng!",q.item_id);
    await receipt(old,[{id:q.item_id,version:q.content_version,correct:true,assisted:false,selected:ordered(q.interaction.correct_option_ids)}]);assert.equal(await card.locator("[data-cd01-bank-review]").count(),0);
-   const saved=await raw();await card.locator('details[data-cd01-disclosure="solution"] summary').click();const reveal=card.locator("[data-cd01-bank-review]");await reveal.waitFor({state:"visible"});assert((await reveal.innerText()).includes("Lời giải:"));await visible(card,q.item_id+" solution");assert.equal(await raw(),saved);
+   const saved=await raw();await card.locator('details[data-cd01-disclosure="solution"] summary').click();const reveal=card.locator("[data-cd01-bank-review]");await reveal.waitFor({state:"visible"});assert((await reveal.innerText()).includes("Lời giải:"));if(q.check_again)assert((await reveal.innerText()).includes("Kiểm lại:"));await visible(card,q.item_id+" solution");assert.equal(await raw(),saved);return reveal;
   };
   const doWritten=async(card,q)=>{await card.waitFor({state:"visible"});assert.equal(await card.locator("input,.thpt-r4-formative-submit").count(),0);const before=await raw();await card.locator('details[data-cd01-disclosure="solution"] summary').click();const reveal=card.locator("[data-cd01-bank-review]");await reveal.waitFor({state:"visible"});assert(/rubric/i.test(await reveal.innerText()),q.item_id);await visible(card,q.item_id);assert.equal(await raw(),before)};
   const sgkReady=async(route,b)=>{await go(route);await page.locator('[data-sgk-bank-ready="1"]').waitFor({state:"attached"});assert.deepEqual(await page.locator("#slm-sgk-public-bank").evaluate(n=>JSON.parse(n.textContent)),{...b,status:"SGK_PUBLIC_BANK"})};
@@ -192,7 +196,7 @@ async function browser(dir,baselineDir,engine){
    const ps=topic?b.placements["TOPIC:"+route.split("/")[3].toUpperCase()+":SELF_CHECK"]:rows(b);
    const year=b.chapter==="SUPPLEMENT_YEAR",xp=b.chapter==="SUPPLEMENT_EXP";
    const shell=page.locator(topic?'[data-cd01-bank-active="selfcheck"]':year?"[data-g12-ye-selfcheck]":xp?"[data-g12-xp-selfcheck]":'[data-sgk-bank-active="selfcheck"]');
-   await shell.waitFor({state:"visible"});const nav=shell.locator(".g10sc-jump-button,button[class*='-quiz-jump'],.g12-xp-jump-button"),final=shell.getByRole("button",{name:/^(?:Final Submit — )?Nộp bài$/});
+   await shell.waitFor({state:"visible"});assert.equal(await page.locator("[data-floating-ai]").count(),0,"AI Tutor must not be on self-check");const nav=shell.locator(".g10sc-jump-button,button[class*='-quiz-jump'],.g12-xp-jump-button"),final=shell.getByRole("button",{name:/^(?:Final Submit — )?Nộp bài$/});
    const ids=year?read("docs/assets/data/thpt-g12-yearend-public-r00.json").items.map(q=>q.item_id):ps.map(p=>p.item_id);
    assert.equal(await nav.count(),ids.length,route);const before=await raw();await final.click();assert.equal(await raw(),before);
    const expected=[];
@@ -203,6 +207,7 @@ async function browser(dir,baselineDir,engine){
   };
   // Known-good published Topic controls serve as a real reference, not a
   // separate historical suite. Sample shared formative and whole-submit.
+  await go("/thpt-preview/chuyen-de/cd10/luyen-tap/?item=THPT-G12-CHI-B01-C01");const goldenDialog=page.locator("dialog[open]");await goldenDialog.waitFor({state:"visible"});const goldenStyle=await style(goldenDialog);
   const topic=topics.get("cd01"),tp=topic.placements["TOPIC:CD01:PRACTICE"].find(p=>topic.items[p.item_id].exercise_type==="INTERACTIVE");
   await go("/thpt-preview/chuyen-de/cd01/luyen-tap/?item="+encodeURIComponent(tp.item_id));await doPractice(page.locator('dialog[open] '+selector(tp.item_id)),topic.items[tp.item_id]);
   await end("/thpt-preview/chuyen-de/cd01/tu-kiem-tra/",topic,true);
@@ -224,19 +229,20 @@ async function browser(dir,baselineDir,engine){
    }else if(kind.endsWith(":PRACTICE")){
     await sgkReady(route,b);
     const groups=new Map();
-    for(const p of ps){const g=p.collection.replace(/:APPLICATION$/,":PRACTICE")+(p.optional?":OPTIONAL":"");if(!groups.has(g))groups.set(g,[]);groups.get(g).push(p)}
+    for(const p of ps){const g=p.collection.replace(/:APPLICATION$/,":PRACTICE")+(b.grade===12&&p.optional?":OPTIONAL":"");if(!groups.has(g))groups.set(g,[]);groups.get(g).push(p)}
     for(const [group,items] of groups){
+     items.sort((a,b)=>Number(a.collection.endsWith(":APPLICATION"))-Number(b.collection.endsWith(":APPLICATION"))||a.order-b.order);
      const chosen=items.filter(p=>representatives.includes(p));if(!chosen.length)continue;
      const [,lesson,role]=group.match(/:B(\d{2}):(CORE|PRACTICE)/),grade=b.grade;
      const button=grade===12?'[data-g12-golden-open="b'+lesson+'-'+(group.endsWith(":OPTIONAL")?"optional":role.toLowerCase())+'"]':'[data-thpt-open-quiz="'+(grade===11?"g11-":"")+"b"+Number(lesson)+"-"+role.toLowerCase()+'"]';
-     await page.locator(button).click();const dlg=page.locator("dialog.thpt-r4-practice-dialog[open]"),nav=dlg.locator(".thpt-r4-modal-question-nav button");
+     await page.locator(button).click();const dlg=page.locator("dialog.thpt-r4-practice-dialog[open]"),nav=dlg.locator(".thpt-r4-modal-question-nav button");await dlg.waitFor({state:"visible"});if(grade!==12)assert.deepEqual(await style(dlg),goldenStyle,"same accepted Topic Golden controls");
      // The UI includes retained Written in G12; the canonical interactive order is tested, not a guessed total.
      for(const p of chosen){await nav.nth(items.indexOf(p)).click();const card=dlg.locator(selector(p.item_id));await doPractice(card,b.items[p.item_id]);const saved=await raw();assert((await card.locator(".thpt-r4-remediation-link").first().getAttribute("href")).length);assert.equal(await raw(),saved)}
      const stored=await raw();await page.keyboard.press("Escape");await dlg.waitFor({state:"hidden"});assert.equal(await raw(),stored);
     }
    }else{
     await sgkReady(route,b);
-    for(const p of representatives){const q=b.items[p.item_id],card=page.locator(selector(p.item_id));if(kind.endsWith(":FIRST_TRY")&&!await card.isVisible())await page.locator(".tabbed-labels label").filter({hasText:/^Kiến thức SGK$/}).first().click();if(q.exercise_type==="WRITTEN")await doWritten(card,q);else await doPractice(card,q)}
+    for(const p of representatives){const q=b.items[p.item_id],card=page.locator(selector(p.item_id));if(kind.endsWith(":FIRST_TRY")&&!await card.isVisible())await page.locator(".tabbed-labels label").filter({hasText:/^Kiến thức SGK$/}).first().click();if(q.exercise_type==="WRITTEN")await doWritten(card,q);else{const review=await doPractice(card,q),targets=p.candidate_use?.related_practice_item_ids||[];if(targets.length){assert.deepEqual(await review.locator("[data-cd01-d6-target]").evaluateAll(ns=>ns.map(n=>n.dataset.cd01D6Target)),targets);const before=await raw();await review.locator("[data-cd01-d6-target]").first().click();await page.locator("dialog[open] "+selector(targets[0])).waitFor({state:"visible"});assert.equal(await raw(),before);await sgkReady(route,b)}}}
    }
    assert.deepEqual(errors,[],route);console.log("PASS PRODUCT UI "+engine+" "+width+" "+route);
   }
