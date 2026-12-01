@@ -63,7 +63,13 @@ const sgkId="THPT-G10-B03-C01",correct=bankCtx.window.THPT_CHII_REVIEWED_FORMATI
 // shapes at 390/1440px, exact public route projection and CĐ10 modal parity.
 // Retain the existing Topic suite for Topic releases; do not rerun all 22 for
 // this staged pilot. No external requests or production storage.
+// Scope is issued only by the fail-closed impact classifier after proof
+// of an exact prior PASS and the current affected delta. No manual scope override.
+const sgkBrowserScope=process.env.BANK_SGK_BROWSER_SCOPE||"FULL";
+assert(["FULL","G12_PRACTICE"].includes(sgkBrowserScope),"unknown SGK browser scope");
 async function sgkPilot(chapter){
+ const focused=sgkBrowserScope==="G12_PRACTICE";
+ if(focused&&chapter!=="CHII")throw Error("invalid focused SGK dispatch");
  const dir=require("node:path").dirname(process.env.BANK_PROJECTION);
  const config={CHI:{roman:"i",lessons:[1,2],first:[5,6],total:43,topic:"cd01",shared:"THPT-G10-B01-C01",correct:"A"},CHII:{roman:"ii",lessons:[3,4],first:[5,5],total:42,topic:"cd02",shared:"THPT-G10-B03-C01",correct:"B"}}[chapter];
  const route="/thpt-preview/sgk/chuong-"+config.roman+"/",prefix="SGK:G10:"+chapter+":",writtenKey="tu-luan-chuong-"+config.roman;
@@ -237,11 +243,17 @@ async function sgkPilot(chapter){
       submit:get(".thpt-r4-formative-submit",["fontSize","padding","minWidth","borderRadius"]),
       disclosure:get(".thpt-r4-formative-actions summary",["fontSize","padding","borderRadius"])};
    });
-   await go("/thpt-preview/chuyen-de/cd10/luyen-tap/?item=THPT-G12-CHI-B01-C01");
-   const topic=page.locator("dialog[open]");await topic.waitFor({state:"visible"});
-   const goldenStyle=await viewStyle(topic);
-   await page.evaluate(k=>localStorage.setItem(k,JSON.stringify({questions:{OLD:{attempted:5,correct:3}},tags:{OLD:{attempted:5,correct:3}},observed_signals:[]})),key);
    const visited={practice:0,first:0,written:0,end:0};
+   let goldenStyle;
+   if(focused){
+    await go("/thpt-preview/sgk/lop-12/chuong-iv/luyen-tap/");
+   }else{
+    await go("/thpt-preview/chuyen-de/cd10/luyen-tap/?item=THPT-G12-CHI-B01-C01");
+    const topic=page.locator("dialog[open]");await topic.waitFor({state:"visible"});
+    goldenStyle=await viewStyle(topic);
+   }
+   await page.evaluate(k=>localStorage.setItem(k,JSON.stringify({questions:{OLD:{attempted:5,correct:3}},tags:{OLD:{attempted:5,correct:3}},observed_signals:[]})),key);
+   if(!focused){
    const practice=candidates["luyen-tap"],practiceRows=Object.values(practice.placements).flat();
    for(const p of (width===820?practiceRows:practiceRows.filter(p=>p.order===1))){
     const q=practice.items[p.item_id];
@@ -345,6 +357,7 @@ async function sgkPilot(chapter){
    await same.locator('input[value="'+config.correct+'"]').check();await same.locator(".thpt-r4-formative-submit").click();
    const now=await counts();assert.equal(now.questions[config.shared].attempted,old.questions[config.shared].attempted+1);
    assert.equal(now.questions.OLD.correct,3);
+   }else console.log("REUSE exact verified G10 pilot, FirstTry, Written, cross-Topic scoring and END: G12 Practice-only delta");
    // G12 CHI/CHV END remain outside opt-in; check actual opt-out Practice.
    for(const path of ["/thpt-preview/sgk/lop-12/chuong-v/tu-kiem-tra-chuong/","/thpt-preview/sgk/lop-12/chuong-i/tu-kiem-tra-chuong/","/__sgk-baseline/thpt-preview/sgk/lop-12/chuong-v/luyen-tap/"]){
     await go(path);assert.equal(await page.locator("#slm-sgk-public-bank").count(),0);const before=await raw();
@@ -354,6 +367,7 @@ async function sgkPilot(chapter){
    if(chapter==="CHII"){
     let practiceBatchCount=0;
     const reusePrior=process.env.BANK_SGK_REUSE_VERIFIED_END==="true";
+    if(!focused){
     for(const [grade,ch,roman,n] of [[10,"CHIII","iii",17],[10,"CHIV","iv",41],[10,"CHV","v",25],[10,"CHVI","vi",32],[10,"CHVII","vii",38],[10,"CHVIII","viii",28],[10,"CHIX","ix",16],[11,"CHI","i",42],[11,"CHII","ii",36],[11,"CHIII","iii",28],[11,"CHIV","iv",30],[11,"CHV","v",32],[11,"CHVI","vi",41],[11,"CHVII","vii",52],[11,"CHVIII","viii",39],[11,"CHIX","ix",62]]){
      const path="/thpt-preview/sgk/"+(grade===11?"lop-11/":"")+"chuong-"+roman+"/luyen-tap/";
      const candidate=JSON.parse(fs.readFileSync(require("node:path").join(dir,"sgk-g"+grade+"-"+ch.toLowerCase()+"-luyen-tap-candidate.json"),"utf8"));
@@ -399,6 +413,10 @@ async function sgkPilot(chapter){
      console.log("PASS SGK G"+grade+" "+ch+" public Practice "+engine+" "+width+"px "+selected.length+" canonical items and Golden parity");
     }
     assert.equal(practiceBatchCount,width===820&&!reusePrior?559:125);
+    }else{
+     assert(reusePrior,"focused Practice requires verified prior END/Practice proof");
+     console.log("REUSE exact verified G10/G11 Practice; no affected route in this delta");
+    }
     let g12Interactive=0,g12Written=0;
     for(const [ch,roman,n,writtenCount,asset] of [
      ["CHI","i",56,10,"thpt-g12-chi-b01-b05-public-r00.json"],
@@ -522,6 +540,22 @@ async function sgkPilot(chapter){
     // Still recheck G10 affected chapters and G11/G12 shared renderer paths.
     // Full coverage is default for all unproven snapshots/manual runs.
     const reuseEnd=process.env.BANK_SGK_REUSE_VERIFIED_END==="true";
+    // END scoring/rendering is unchanged by this proven G12 Practice delta.
+    // Recheck the affected destination of each G12 END D6 link, not every END answer.
+    if(focused){
+     for(const [grade,ch,roman,n] of endCases.filter(([g])=>g===12)){
+      const candidate=JSON.parse(fs.readFileSync(require("node:path").join(dir,"sgk-g12-"+ch.toLowerCase()+"-tu-kiem-tra-chuong-candidate.json"),"utf8"));
+      const rows=candidate.placements["SGK:G12:"+ch+":SELF_CHECK"];
+      assert.equal(rows.length,n);
+      const target=rows[0].candidate_use.legacy_d6_return_item;
+      assert(target,"existing reviewed D6 target");
+      const before=await raw();
+      await go("/thpt-preview/sgk/lop-12/chuong-"+roman+"/luyen-tap/#"+target.toLowerCase());
+      await page.locator('dialog[open][data-g12-golden-dialog] [data-thpt-canonical-item="'+target+'"]').waitFor({state:"visible"});
+      assert.equal(await raw(),before,"D6 destination does not write");
+     }
+     console.log("PASS affected G12 END D6 destinations; reuse unchanged END reveal/scoring evidence "+engine+" "+width);
+    }else{
     const activeEndCases=reuseEnd?endCases.filter(([g,c])=>
      g===10&&c==="CHVII"||g===11&&c==="CHI"||g===12):endCases;
     if(reuseEnd)console.log("SGK_END_REGRESSION_REUSE exact 4eebddbf: prior 345 END placements; current 106 across 6 routes; all assembled route payloads checked");
@@ -628,14 +662,15 @@ async function sgkPilot(chapter){
      console.log("PASS SGK G"+grade+" "+ch+" public END "+engine+" "+width+"px "+n+" canonical items, mixed scoring and receipt");
     }
     assert.equal(batchCount,reuseEnd?106:345);
+    }
    }
-   if(width===820)assert.deepEqual(visited,{practice:16,first:config.first.reduce((a,b)=>a+b,0),written:2,end:14});
+   if(!focused&&width===820)assert.deepEqual(visited,{practice:16,first:config.first.reduce((a,b)=>a+b,0),written:2,end:14});
    assert.deepEqual(errors,[]);
-   console.log("PASS SGK "+chapter+" pilot "+engine+" "+width+"px "+JSON.stringify(visited)+" exact projection, Golden parity, scoring, D6, Written and protected boundary");
+   console.log(focused?"PASS SGK G12 Practice affected scope "+engine+" "+width+"px":"PASS SGK "+chapter+" pilot "+engine+" "+width+"px "+JSON.stringify(visited)+" exact projection, Golden parity, scoring, D6, Written and protected boundary");
   }finally{await context.close()}
  }}finally{await browser.close()}
 }
-if(process.env.SGK_G10_CHI_PILOT==="1")sgkPilot("CHI").then(()=>sgkPilot("CHII")).catch(e=>{console.error(e.stack||e);process.exitCode=1});
+if(process.env.SGK_G10_CHI_PILOT==="1")(sgkBrowserScope==="G12_PRACTICE"?sgkPilot("CHII"):sgkPilot("CHI").then(()=>sgkPilot("CHII"))).catch(e=>{console.error(e.stack||e);process.exitCode=1});
 else (async()=>{const browser=await ({chromium,webkit}[engine]).launch({headless:true});
 try{for(const width of [390,820,1440]){
  const context=await browser.newContext({viewport:{width,height:900}});

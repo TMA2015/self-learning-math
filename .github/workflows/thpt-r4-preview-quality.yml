@@ -52,6 +52,7 @@ jobs:
       reason: ${{ steps.impact.outputs.reason }}
       sgk_pilot: ${{ steps.impact.outputs.sgk_pilot }}
       sgk_reuse_verified_end: ${{ steps.impact.outputs.sgk_reuse_verified_end }}
+      sgk_browser_scope: ${{ steps.impact.outputs.sgk_browser_scope }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -605,6 +606,7 @@ jobs:
           TOPIC_RELEASE_BATCH: ${{ needs.scope.outputs.sgk_pilot == 'true' && '0' || '1' }}
           SGK_G10_CHI_PILOT: ${{ needs.scope.outputs.sgk_pilot == 'true' && '1' || '0' }}
           BANK_SGK_REUSE_VERIFIED_END: ${{ needs.scope.outputs.sgk_reuse_verified_end }}
+          BANK_SGK_BROWSER_SCOPE: ${{ needs.scope.outputs.sgk_browser_scope }}
           BANK_BROWSER_ENGINE: ${{ matrix.engine }}
           BANK_PROJECTION: ${{ runner.temp }}/thpt-bank-browser/topic-candidate.json
         run: |
