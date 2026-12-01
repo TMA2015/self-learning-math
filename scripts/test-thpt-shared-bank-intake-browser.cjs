@@ -122,7 +122,17 @@ async function sgkPilot(chapter){
    const visual=async(root,id)=>{
     const issues=await root.evaluate(n=>{
      const result=[];
-     if(n.scrollWidth>n.clientWidth+3)result.push("card overflow "+n.scrollWidth+"/"+n.clientWidth);
+     if(n.scrollWidth>n.clientWidth+3){
+      const offenders=[...n.querySelectorAll("*")].filter(e=>e.getClientRects().length&&e.getBoundingClientRect().right>n.getBoundingClientRect().right+3&&!e.closest("[data-sgk-math-scroll]")).slice(0,8).map(e=>({tag:e.tagName,cls:typeof e.className==="string"?e.className:"",w:Math.round(e.getBoundingClientRect().width),text:e.textContent.slice(0,80)}));
+      result.push("card overflow "+n.scrollWidth+"/"+n.clientWidth+" "+JSON.stringify(offenders));
+     }
+     for(const block of n.querySelectorAll("[data-sgk-math-scroll]")){
+      if(!block.getClientRects().length||!block.clientWidth||block.scrollWidth<=block.clientWidth+3)continue;
+      if(!["auto","scroll"].includes(getComputedStyle(block).overflowX))result.push("wide formula not scrollable");
+      const saved=block.scrollLeft;block.scrollLeft=block.scrollWidth;const moved=block.scrollLeft;block.scrollLeft=saved;
+      if(moved<=0)result.push("wide formula cannot scroll");
+      if(block.tabIndex!==0)result.push("wide formula has no keyboard access");
+     }
      if(document.documentElement.scrollWidth>innerWidth+3)result.push("page overflow "+document.documentElement.scrollWidth+"/"+innerWidth);
      for(const img of n.querySelectorAll("img")){
       if(img.getClientRects().length&&(!img.complete||!img.naturalWidth))result.push("figure not decoded "+img.getAttribute("src"));
@@ -155,7 +165,16 @@ async function sgkPilot(chapter){
     assert.deepEqual(await card.locator("input").evaluateAll(ns=>ns.map(n=>n.value)),q.options.map(o=>o.id));
     assert.equal(await card.locator("input:checked").count(),0);
     assert.equal(await card.locator("[data-cd01-bank-review]").count(),0);
-    await math(card,q.item_id);await visual(card,q.item_id);
+    await math(card,q.item_id);
+    // Explicit regression for both observed mobile failures, without
+    // weakening the original card/page geometry assertions.
+    if(width===390&&["THPT-G12-B13-L1-01","THPT-G12-B17-L1-01"].includes(q.item_id)){
+     const blocks=card.locator("[data-sgk-math-scroll]");assert((await blocks.count())>0,q.item_id+" local formula scroll");
+     await card.evaluate(n=>n.dataset.sgkScrollQa="1");
+     await page.waitForFunction(()=>[...document.querySelectorAll('[data-sgk-scroll-qa="1"] [data-sgk-math-scroll]')].every(b=>!b.clientWidth||b.scrollWidth<=b.clientWidth+3||b.tabIndex===0));
+     await card.evaluate(n=>delete n.dataset.sgkScrollQa);
+    }
+    await visual(card,q.item_id);
    };
    const submit=async(card,q,{retry=false,d6Assist=false}={})=>{
     await verifyCard(card,q);
