@@ -731,7 +731,7 @@ function initSgkBank(){
    const card=el("article","md-typeset thpt-r4-reviewed-formative-card topic-w1-question-body");
    card.append(el("h3","","Bài "+(cursor+1)+"."));
    if(p.optional)card.append(el("p","",p.role==="SGK_OPTIONAL_SPECIALIZED"?"Nâng cao tự chọn":"Mở rộng tự chọn"));
-   else if(p.collection.endsWith(":APPLICATION"))card.append(el("p","","Vận dụng"));
+   else if(p.collection.endsWith(":APPLICATION")||(grade===11&&p.role==="SGK_APPLICATION"))card.append(el("p","","Vận dụng"));
    const stemLabel=el("p","topic-w1-stem-label");stemLabel.append(el("strong","","Đề bài"));card.append(stemLabel);
    cardContent(card,p,render);body.append(card);
    const paging=el("div","thpt-r4-modal-buttons");paging.append(prev,next);body.append(paging);pager?.sync();typeset(card);

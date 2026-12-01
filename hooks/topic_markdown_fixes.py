@@ -316,7 +316,7 @@ def on_post_page(output, page, config, **kwargs):
         practice_batch = (grade==10 and chapter in ("CHIII","CHIV","CHV","CHVI","CHVII","CHVIII","CHIX")
                           and os.environ.get("SLM_SGK_G10_PRACTICE_BATCH_PREVIEW")=="1"
                           and path==_topic_bank_module().sgk_g10_practice_route(chapter))
-        practice_batch = practice_batch or (grade==11 and chapter in ("CHI","CHII","CHIII")
+        practice_batch = practice_batch or (grade==11 and chapter in ("CHI","CHII","CHIII","CHIV","CHV","CHVI","CHVII","CHVIII","CHIX")
                           and os.environ.get("SLM_SGK_G11_PRACTICE_BATCH_PREVIEW")=="1"
                           and path==_topic_bank_module().sgk_g11_practice_route(chapter))
         if not practice_batch and os.environ.get(flag) != "1":

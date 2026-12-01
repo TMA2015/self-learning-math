@@ -1214,12 +1214,18 @@ def build_sgk_g10_practice_candidate(chapter, items=None):
     return {"schema":"slm-thpt-shared-exercise-projection-v1","status":"SGK_CANDIDATE_NOT_PUBLIC",
             "grade":10,"chapter":chapter,"source_route":path,"items":records,"placements":placements}
 
-# G11 I–III use the exact source-locked public formative bank. No new items,
-# optional/application aliases or knowledge/official assessment routes are enabled.
+# G11 I–IX: exact source-locked public formative banks plus three reviewed
+# canonical Core-gap tasks. Keep separate APPLICATION and legacy placement metadata.
 _SGK_G11_PRACTICE_PROFILES = {
     "CHI": ("i",(1,2,3,4),42,("thpt-g11-chi-reviewed-formative-v1.js","thpt-g11-chi-b03-b04-reviewed-formative-r01.js")),
     "CHII": ("ii",(5,6,7),36,("thpt-g11-chii-b05-b07-source-locked-formative-r03.js",)),
     "CHIII": ("iii",(8,9),28,("thpt-g11-chiii-b08-b09-source-locked-formative-r03.js",)),
+    "CHIV": ("iv",(10,11,12,13,14),30,("thpt-g11-chiv-b10-b14-source-locked-formative-r03.js",)),
+    "CHV": ("v",(15,16,17),32,("thpt-g11-chv-b15-b17-source-locked-formative-r03.js",)),
+    "CHVI": ("vi",(18,19,20,21),41,("thpt-g11-chvi-b18-b21-source-locked-formative-r01.js",)),
+    "CHVII": ("vii",(22,23,24,25,26,27),52,("thpt-g11-chvii-b22-b27-source-locked-formative-r01.js",)),
+    "CHVIII": ("viii",(28,29,30),39,("thpt-g11-chviii-b28-b30-source-locked-formative-r00.js",)),
+    "CHIX": ("ix",(31,32,33),62,("thpt-g11-chix-b31-b33-source-locked-formative-r00.js",)),
 }
 
 def sgk_g11_practice_route(chapter):
@@ -1238,7 +1244,9 @@ def build_sgk_g11_practice_candidate(chapter, items=None):
             assert len(matches)==1 and ident not in old and matches[0]["exposure"]=="FORMATIVE_ONLY", ident
             old[ident]=source
     prefix=f"SGK:G11:{chapter}:"
-    keys=[prefix+f"B{n:02d}:{role}" for n in lessons for role in ("CORE","PRACTICE")]
+    roles=("CORE","PRACTICE","APPLICATION") if chapter=="CHVI" else ("CORE","PRACTICE")
+    keys=[prefix+f"B{n:02d}:{role}" for n in lessons for role in roles]
+    additions={"CHV":{"THPT-G11-B16-L1-01","THPT-G11-B17-L1-01"},"CHVII":{"THPT-G11-B27-L1-01"}}.get(chapter,set())
     groups=defaultdict(list)
     for p in load(BANK / "placements/sgk-g11.json"):
         if p["collection"] in keys:
@@ -1253,15 +1261,19 @@ def build_sgk_g11_practice_candidate(chapter, items=None):
         for p in ps:
             ident=p["item_id"]
             q=items[ident]
-            assert ident not in records and q["exercise_type"]=="INTERACTIVE" and not p.get("optional") and p["role"]=="SGK_"+role, ident
-            assert ident in old and q["source"]["public_projection"]["path"]==old[ident], ident
+            assert ident not in records and q["exercise_type"]=="INTERACTIVE" and not p.get("optional"), ident
+            assert p["role"]=="SGK_"+role or (chapter=="CHV" and role=="PRACTICE" and p["role"]=="SGK_APPLICATION") or (chapter=="CHVI" and role=="APPLICATION" and p["role"]=="SGK_PRACTICE"), ident
+            if ident in old:
+                assert q["source"]["public_projection"]["path"]==old[ident], ident
+            else:
+                assert ident in additions and role=="CORE" and q["source"]["id_assignment"]=="NEW_DISTINCT_RECOGNITION_TASK_FOR_CORE_GAP", ident
             validate_choice(q)
             records[ident]={k:q[k] for k in _PUBLIC_ITEM_FIELDS if k in q}
-            row={k:p[k] for k in ("collection","order","item_id","skill_id") if k in p}
+            row={k:p[k] for k in ("collection","order","item_id","skill_id","legacy_collection","legacy_role","legacy_order","legacy_placement_aliases") if k in p}
             row.update(role=p["role"],candidate_use={"mode":"INTERACTIVE_PRACTICE"})
             rows.append(row)
         placements[key]=rows
-    assert len(records)==count and set(records)==set(old)
+    assert len(records)==count and set(records)==set(old)|additions
     return {"schema":"slm-thpt-shared-exercise-projection-v1","status":"SGK_CANDIDATE_NOT_PUBLIC",
             "grade":11,"chapter":chapter,"source_route":path,"items":records,"placements":placements}
 
@@ -1358,7 +1370,7 @@ def main():
                 total+=len(payload["items"])
                 (out / ("sgk-g11-"+chapter.lower()+"-luyen-tap-candidate.json")).write_text(
                     json.dumps(payload,ensure_ascii=False,sort_keys=True,indent=2)+"\n",encoding="utf-8")
-            assert total==106
+            assert total==362
             print("SGK_G11_PRACTICE_BATCH_CANDIDATE_NOT_PUBLIC",total)
         return
     if args.topic_release:
