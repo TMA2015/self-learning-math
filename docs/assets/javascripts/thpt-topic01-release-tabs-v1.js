@@ -263,7 +263,7 @@ const bankWrittenSection=(part)=>{
  if(body.trim())node.append(bankRich(el("div"),writtenLayout(body,part.kind==="rubric")));
  return node;
 };
-const bankSubmissionId=()=>{const bytes=new Uint8Array(16);crypto.getRandomValues(bytes);return "thpt-"+(sgkActive()?"sgk-g"+sgkRoute.grade+"-"+sgkRoute.chapter.toLowerCase():bankTopic.toLowerCase())+"-"+Array.from(bytes,b=>b.toString(16).padStart(2,"0")).join("")};
+const bankSubmissionId=()=>{const bytes=new Uint8Array(16);crypto.getRandomValues(bytes);return "thpt-"+(sgkActive()?"sgk-g"+sgkRoute.grade+"-"+sgkRoute.chapter.toLowerCase().replace(/_/g,"-"):bankTopic.toLowerCase())+"-"+Array.from(bytes,b=>b.toString(16).padStart(2,"0")).join("")};
 const bankChoices=(root,item,selected,onChange,disabled=false,sgkEnd=false)=>{
  // The existing SGK END shell uses its own answer and choice styling,
  // not the Golden Practice modal fieldset. The canonical input and scorer stay shared.

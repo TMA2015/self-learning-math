@@ -551,6 +551,10 @@ jobs:
           python3 scripts/build-thpt-shared-exercise-projection.py --output "$RUNNER_TEMP/thpt-bank-browser"
           if [[ "${{ needs.scope.outputs.sgk_pilot }}" == "true" ]]; then
             python3 scripts/build-thpt-shared-exercise-projection.py --output "$RUNNER_TEMP/thpt-bank-browser" --sgk-g10-chi --sgk-g10-chii --sgk-g10-end-batch --sgk-g11-end-batch --sgk-g12-end-batch --sgk-g10-practice-batch --sgk-g11-practice-batch --sgk-g12-practice-batch --sgk-g12-supplement-stage
+            # Run actual affected candidate records through the existing scorer/writer before browser build/install.
+            if [[ "${{ needs.scope.outputs.sgk_browser_scope }}" == "G12_SUPPLEMENT" ]]; then
+              node scripts/test-thpt-shared-bank-scoring.cjs "$RUNNER_TEMP"/thpt-bank-browser/sgk-g12-supplement-*-candidate.json
+            fi
             # Same source tree, legacy SGK renderer with the pilot flag absent.
             env -u SLM_SGK_G12_SUPPLEMENT_PREVIEW -u SLM_SGK_G10_CHI_PREVIEW -u SLM_SGK_G10_CHII_PREVIEW -u SLM_SGK_G10_END_BATCH_PREVIEW -u SLM_SGK_G11_END_BATCH_PREVIEW -u SLM_SGK_G12_END_BATCH_PREVIEW -u SLM_SGK_G10_PRACTICE_BATCH_PREVIEW -u SLM_SGK_G11_PRACTICE_BATCH_PREVIEW -u SLM_SGK_G12_PRACTICE_BATCH_PREVIEW mkdocs build --strict --config-file mkdocs.thpt-preview.yml --site-dir site-sgk-baseline
             SLM_SGK_G12_SUPPLEMENT_PREVIEW=1 SLM_SGK_G10_CHI_PREVIEW=1 SLM_SGK_G10_CHII_PREVIEW=1 SLM_SGK_G10_END_BATCH_PREVIEW=1 SLM_SGK_G11_END_BATCH_PREVIEW=1 SLM_SGK_G12_END_BATCH_PREVIEW=1 SLM_SGK_G10_PRACTICE_BATCH_PREVIEW=1 SLM_SGK_G11_PRACTICE_BATCH_PREVIEW=1 SLM_SGK_G12_PRACTICE_BATCH_PREVIEW=1 mkdocs build --strict --config-file mkdocs.thpt-preview.yml --site-dir site-thpt-preview

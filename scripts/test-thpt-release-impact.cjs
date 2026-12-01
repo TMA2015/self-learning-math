@@ -1108,7 +1108,7 @@ const SGK_BANK_LIVE_AUDIT_FILES=new Set([...SGK_BANK_SCOPE_REPAIR_FILES,
 const SGK_G11_END_FILES=new Set([...SGK_BANK_LIVE_AUDIT_FILES,"docs/assets/javascripts/thpt-g11-reviewed-selfcheck-v1.js"]);
 // Exact G12 mixed practice preview; never a main/deploy authorization.
 const SGK_G12_PRACTICE_FILES=new Set([...SGK_G11_END_FILES,"docs/assets/javascripts/thpt-g12-golden-formative-modal-v1.js"]);
-const SGK_G12_SUPPLEMENT_FILES=new Set([...SGK_G12_PRACTICE_FILES,"docs/assets/javascripts/thpt-g12-exp01-exp02-r01.js","docs/assets/javascripts/thpt-g12-yearend-r00.js"]);
+const SGK_G12_SUPPLEMENT_FILES=new Set([...SGK_G12_PRACTICE_FILES,"docs/assets/javascripts/thpt-g12-exp01-exp02-r01.js","docs/assets/javascripts/thpt-g12-yearend-r00.js","scripts/test-thpt-shared-bank-scoring.cjs"]);
 const exactPaths=(files,allowed)=>files.length===allowed.size&&new Set(files).size===files.length&&files.every(p=>allowed.has(p));
 // The previous exact product tree already passed every legacy suite and both
 // assembled-site browsers. Reuse ONLY that evidence for this QA-only repair.
@@ -1193,11 +1193,12 @@ const SGK_AFFECTED_FAMILIES={
   "scripts/build-thpt-shared-exercise-projection.py": "55763e038d67c4e8a10882105a2fcd54f3ba86d7",
   "hooks/topic_markdown_fixes.py": "ca7897e0fd56ff110835c90d0728d7b6a3626985",
   "docs/assets/javascripts/thpt-golden-runtime-v1.js": "b31fc20f0a78e92c70c6fd8d6da47393bea7ec87",
-  "docs/assets/javascripts/thpt-topic01-release-tabs-v1.js": "4ddf768bd5e07bbb636cd47b27be857523a342d9",
+  "docs/assets/javascripts/thpt-topic01-release-tabs-v1.js": "04d16332d097b1f77a3bef724035d5543b2b416c",
   "docs/assets/javascripts/thpt-g12-exp01-exp02-r01.js": "1c994b31212434c0e406e091557820475af7032c",
   "docs/assets/javascripts/thpt-g12-yearend-r00.js": "60bfd039b4f7b276590dd81beeb0af6ae89c94ff",
   "scripts/test-thpt-shared-bank-intake-browser.cjs": "4e5114f46479363408452e02039fce6633bdcf7d",
-  ".github/workflows/thpt-r4-preview-quality.yml": "45ba1b1733efea5a50c4e04ff14691ec221a9126"
+  ".github/workflows/thpt-r4-preview-quality.yml": "622d70014fc249d80ddc83bd5d1236671d53cfe5",
+  "scripts/test-thpt-shared-bank-scoring.cjs": "b282870739363308d6033a27c4c11f39c1e2e2a5"
 }
  }
 };
