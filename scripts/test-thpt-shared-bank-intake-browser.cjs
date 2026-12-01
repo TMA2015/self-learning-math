@@ -319,8 +319,8 @@ async function sgkPilot(chapter){
    await same.locator('input[value="'+config.correct+'"]').check();await same.locator(".thpt-r4-formative-submit").click();
    const now=await counts();assert.equal(now.questions[config.shared].attempted,old.questions[config.shared].attempted+1);
    assert.equal(now.questions.OLD.correct,3);
-   // G12 Practice and G12 CHI END remain outside opt-in; check G11 IV on actual opt-out build.
-   for(const path of ["/thpt-preview/sgk/lop-12/chuong-ii/luyen-tap/","/thpt-preview/sgk/lop-12/chuong-i/tu-kiem-tra-chuong/","/__sgk-baseline/thpt-preview/sgk/lop-11/chuong-iv/luyen-tap/"]){
+   // G12 IV Practice and G12 CHI END remain outside opt-in; check G12 I on actual opt-out build.
+   for(const path of ["/thpt-preview/sgk/lop-12/chuong-iv/luyen-tap/","/thpt-preview/sgk/lop-12/chuong-i/tu-kiem-tra-chuong/","/__sgk-baseline/thpt-preview/sgk/lop-12/chuong-i/luyen-tap/"]){
     await go(path);assert.equal(await page.locator("#slm-sgk-public-bank").count(),0);const before=await raw();
     assert(await page.evaluate(()=>{try{window.THPT_GOLDEN_RUNTIME.submitSgkChoices({mode:"selfcheck",collection:"SGK:G10:CHI:SELF_CHECK",submissionId:"thpt-denied-0000001",responses:{}});return false}catch{return true}}));
     assert.equal(await raw(),before);
@@ -332,8 +332,8 @@ async function sgkPilot(chapter){
      const path="/thpt-preview/sgk/"+(grade===11?"lop-11/":"")+"chuong-"+roman+"/luyen-tap/";
      const candidate=JSON.parse(fs.readFileSync(require("node:path").join(dir,"sgk-g"+grade+"-"+ch.toLowerCase()+"-luyen-tap-candidate.json"),"utf8"));
      const all=Object.values(candidate.placements).flat();assert.equal(all.length,n);
-     // Exact prior 20150204 browser evidence covers G10 and G11 I–III.
-     const selected=width===820&&(!reusePrior||grade===11&&!["CHI","CHII","CHIII"].includes(ch))?all:all.filter(p=>p.order===1);
+     // Reuse only when the classifier proves the exact previous G10/G11 product.
+     const selected=width===820&&!reusePrior?all:all.filter(p=>p.order===1);
      for(const p of selected){
       const q=candidate.items[p.item_id],lesson=String(Number(p.collection.match(/:B(\d{2}):/)[1])),role=p.collection.endsWith(":CORE")?"core":"practice";
       await go(path+"?item="+encodeURIComponent(q.item_id));
@@ -372,7 +372,78 @@ async function sgkPilot(chapter){
      }
      console.log("PASS SGK G"+grade+" "+ch+" public Practice "+engine+" "+width+"px "+selected.length+" canonical items and Golden parity");
     }
-    assert.equal(practiceBatchCount,width===820?(reusePrior?329:559):125);
+    assert.equal(practiceBatchCount,width===820&&!reusePrior?559:125);
+    let g12Interactive=0,g12Written=0;
+    for(const [ch,roman,n,writtenCount,asset] of [
+     ["CHI","i",56,10,"thpt-g12-chi-b01-b05-public-r00.json"],
+     ["CHII","ii",48,16,"thpt-g12-chii-b06-b08-public-r00.json"],
+     ["CHIII","iii",36,12,"thpt-g12-chiii-b09-b10-public-r00.json"]]){
+     const path="/thpt-preview/sgk/lop-12/chuong-"+roman+"/luyen-tap/";
+     const candidate=JSON.parse(fs.readFileSync(require("node:path").join(dir,"sgk-g12-"+ch.toLowerCase()+"-luyen-tap-candidate.json"),"utf8"));
+     const legacy=JSON.parse(fs.readFileSync("docs/assets/data/"+asset,"utf8")),original=new Map(legacy.items.map(q=>[q.item_id,q]));
+     const all=Object.values(candidate.placements).flat(),written=legacy.items.filter(q=>q.lesson_id!=="END"&&["WRITTEN","ANCHOR_TAG"].includes(q.role));
+     assert.equal(all.length,n);assert.equal(written.length,writtenCount);
+     const selected=width===820?all:all.filter(p=>p.order===1);
+     const readyG12=async(id,baseline=false)=>{
+      await go((baseline?"/__sgk-baseline":"")+path+"#"+id.toLowerCase());
+      const root=page.locator("[data-g12-"+ch.toLowerCase()+"-hub]");
+      await root.locator("[data-g12-golden-open]").first().waitFor({state:"visible"});
+      assert.equal(await root.getAttribute("data-g12-golden-item-count"),String(n+writtenCount));
+      if(!baseline){
+       await page.locator('[data-sgk-bank-ready="1"]').waitFor({state:"attached"});
+       assert.deepEqual(await page.locator("#slm-sgk-public-bank").evaluate(e=>JSON.parse(e.textContent)),{...candidate,status:"SGK_PUBLIC_BANK"});
+      }else assert.equal(await page.locator("#slm-sgk-public-bank").count(),0);
+      const dlg=page.locator("dialog[data-g12-golden-dialog][open]"),card=dlg.locator('[data-thpt-canonical-item="'+id+'"]');
+      await card.waitFor({state:"visible"});assert.equal(await page.locator("dialog.thpt-r4-practice-dialog").count(),1);
+      return {dlg,card};
+     };
+     for(const p of selected){
+      const q=candidate.items[p.item_id],old=original.get(q.item_id),lesson=old.lesson_id;
+      const {dlg,card}=await readyG12(q.item_id);
+      assert.equal(await card.getAttribute("data-sgk-bank-collection"),p.collection);
+      assert.equal(await card.locator("textarea").count(),0);
+      const core=p.collection.endsWith(":CORE"),prefix="SGK:G12:"+ch+":"+lesson+":";
+      const group=core?candidate.placements[prefix+"CORE"]:[...candidate.placements[prefix+"PRACTICE"],...(candidate.placements[prefix+"APPLICATION"]||[])];
+      const groupCount=group.length+(core?0:written.filter(q=>q.lesson_id===lesson).length);
+      assert.equal(await dlg.locator(".thpt-r4-modal-question-nav button").count(),groupCount);
+      if(p.collection.endsWith(":APPLICATION"))assert((await card.innerText()).includes("Vận dụng"));
+      const help=legacy.help.find(h=>h.outcome_id===old.outcome_id&&h.lesson_id===lesson)||legacy.help.find(h=>h.outcome_id===old.outcome_id);
+      const d6=card.locator("details[data-g12-golden-d6-outcome]");
+      if(help)assert.equal(await d6.getAttribute("data-g12-golden-d6-outcome"),help.outcome_id);
+      await submit(card,q,{retry:p.order===1});
+      assert.equal(await card.locator(".thpt-r4-remediation-link").getAttribute("href"),"../bai-"+Number(lesson.slice(1))+"/");
+      const stored=await raw();
+      if(help&&p.order===1){
+       await d6.locator("summary").click();
+       const links=[help.return_item,help.practice_item].filter(id=>id&&original.has(id));
+       assert.deepEqual(await d6.locator("[data-g12-golden-d6-target]").evaluateAll(ns=>ns.map(n=>n.dataset.g12GoldenD6Target)),links);
+       const target=links.find(id=>id!==q.item_id&&(candidate.items[id]||written.some(w=>w.item_id===id)));
+       if(target){await d6.locator('[data-g12-golden-d6-target="'+target+'"]').first().click();await dlg.locator('[data-thpt-canonical-item="'+target+'"]').waitFor({state:"visible"});}
+       assert.equal(await raw(),stored,"G12 D6 must not write");
+      }
+      await dlg.getByRole("button",{name:"Đóng cửa sổ"}).click();await dlg.waitFor({state:"hidden"});
+      await page.waitForFunction(()=>!!document.activeElement?.dataset.g12GoldenOpen);
+      g12Interactive++;
+     }
+     const writtenSelected=width===820?written:written.filter((q,i)=>written.findIndex(w=>w.lesson_id===q.lesson_id)===i||legacy.targeted_delta?.item_ids?.includes(q.item_id));
+     for(const q of writtenSelected){
+      const {card}=await readyG12(q.item_id);
+      assert.equal(await card.locator("input").count(),0);assert.equal(await card.getAttribute("data-cd01-bank-version"),null);
+      const area=card.locator("textarea"),button=card.locator("button.thpt-r4-formative-submit"),solution=card.locator("[data-g12-golden-solution-for]");
+      assert.equal(await solution.getAttribute("data-g12-golden-solution-for"),q.item_id);
+      const gated=!!(legacy.targeted_delta?.item_ids?.includes(q.item_id)&&q.solution);
+      if(gated)assert.equal(await solution.isVisible(),false);
+      const before=await raw();await button.click();assert.equal(await area.isEnabled(),true);assert.equal(await raw(),before);
+      await area.fill("Tự giải để đối chiếu.");await button.click();assert.equal(await area.isDisabled(),true);
+      assert.equal(await solution.evaluate(n=>n.open),true);assert.equal(await solution.isVisible(),true);
+      if(q.rubric)assert((await solution.innerText()).includes("Tiêu chí tự đối chiếu tự luận"));
+      assert.equal(await raw(),before,"Written must not auto-grade or persist");
+      g12Written++;
+     }
+     console.log("PASS SGK G12 "+ch+" mixed Practice "+engine+" "+width+"px "+selected.length+" interactive and "+writtenSelected.length+" retained Written");
+    }
+    assert.equal(g12Interactive,width===820?140:27);
+    if(width===820)assert.equal(g12Written,38);
     let batchCount=0;
     const endCases=[[10,"CHIII","iii",14],[10,"CHIV","iv",21],[10,"CHV","v",18],[10,"CHVI","vi",20],[10,"CHVII","vii",22],[10,"CHVIII","viii",14],[10,"CHIX","ix",6],[11,"CHI","i",20],[11,"CHII","ii",15],[11,"CHIII","iii",12],[11,"CHIV","iv",17],[11,"CHV","v",13],[11,"CHVI","vi",20],[11,"CHVII","vii",18],[11,"CHVIII","viii",20],[11,"CHIX","ix",31],[12,"CHII","ii",16],[12,"CHIII","iii",12],[12,"CHIV","iv",22],[12,"CHVI","vi",14]];
     // Prior exact-head 4eebddbf (both engines, all widths) covers every END.
@@ -381,8 +452,8 @@ async function sgkPilot(chapter){
     // Full coverage is default for all unproven snapshots/manual runs.
     const reuseEnd=process.env.BANK_SGK_REUSE_VERIFIED_END==="true";
     const activeEndCases=reuseEnd?endCases.filter(([g,c])=>
-     g===10&&c==="CHVII"||g===11&&!["CHI","CHII","CHIII"].includes(c)||g===12&&["CHII","CHVI"].includes(c)):endCases;
-    if(reuseEnd)console.log("SGK_END_REGRESSION_REUSE exact 4eebddbf: prior 345 END placements; current 171 across 9 routes; all assembled route payloads checked");
+     g===10&&c==="CHVII"||g===11&&c==="CHI"||g===12):endCases;
+    if(reuseEnd)console.log("SGK_END_REGRESSION_REUSE exact 4eebddbf: prior 345 END placements; current 106 across 6 routes; all assembled route payloads checked");
     for(const [grade,ch,roman,n] of activeEndCases){
      const url="/thpt-preview/sgk/"+(grade>10?"lop-"+grade+"/":"")+"chuong-"+roman+"/tu-kiem-tra-chuong/";
      const candidate=JSON.parse(fs.readFileSync(require("node:path").join(dir,"sgk-g"+grade+"-"+ch.toLowerCase()+"-tu-kiem-tra-chuong-candidate.json"),"utf8"));
@@ -485,7 +556,7 @@ async function sgkPilot(chapter){
      batchCount+=n;
      console.log("PASS SGK G"+grade+" "+ch+" public END "+engine+" "+width+"px "+n+" canonical items, mixed scoring and receipt");
     }
-    assert.equal(batchCount,reuseEnd?171:345);
+    assert.equal(batchCount,reuseEnd?106:345);
    }
    if(width===820)assert.deepEqual(visited,{practice:16,first:config.first.reduce((a,b)=>a+b,0),written:2,end:14});
    assert.deepEqual(errors,[]);
