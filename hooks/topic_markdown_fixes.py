@@ -238,6 +238,16 @@ def on_page_markdown(markdown, page, config, files):
             if collection:
                 ps=sorted((p for p in module.load(module.BANK/"placements/sgk-g10.json") if p["collection"]==collection),key=lambda p:p["order"])
                 markdown=module.bind_sgk_first_try_labels(markdown,ps)
+        if os.environ.get("SLM_SGK_G11_FIRST_TRY_PREVIEW")=="1":
+            module=_topic_bank_module()
+            path="docs/"+src_path
+            collection=module.sgk_g11_first_try_collection(path)
+            if collection:
+                key=("G11_FIRST_TRY",)
+                if key not in _SGK_G10_CANDIDATES:
+                    _SGK_G10_CANDIDATES[key]=module.build_sgk_g11_first_try_candidates()
+                candidate=_SGK_G10_CANDIDATES[key][path]
+                markdown=module.bind_sgk_g11_first_try_labels(markdown,candidate["placements"][collection],candidate["items"])
         view = _short_thpt_knowledge_labels(markdown)
         topic_match = re.fullmatch(r"thpt-preview/chuyen-de/(cd(?:0[2-9]|1[0-9]|2[0-2]))/kien-thuc\.md", src_path)
         if topic_match:
@@ -371,13 +381,15 @@ def on_post_page(output, page, config, **kwargs):
                 if count != 1:
                     raise RuntimeError("SGK supplement cache binding mismatch: " + src + " " + asset)
             return output.replace("</body>", '\n<script type="application/json" id="slm-sgk-public-bank">' + payload + '</script>\n</body>', 1)
-    if os.environ.get("SLM_SGK_G10_FIRST_TRY_PREVIEW")=="1":
+    if os.environ.get("SLM_SGK_G10_FIRST_TRY_PREVIEW")=="1" or os.environ.get("SLM_SGK_G11_FIRST_TRY_PREVIEW")=="1":
         module=_topic_bank_module()
         path="docs/"+src
-        if module.sgk_g10_first_try_collection(path):
-            key=("G10_FIRST_TRY",)
+        g10=os.environ.get("SLM_SGK_G10_FIRST_TRY_PREVIEW")=="1" and module.sgk_g10_first_try_collection(path)
+        g11=os.environ.get("SLM_SGK_G11_FIRST_TRY_PREVIEW")=="1" and module.sgk_g11_first_try_collection(path)
+        if g10 or g11:
+            key=("G10_FIRST_TRY",) if g10 else ("G11_FIRST_TRY",)
             if key not in _SGK_G10_CANDIDATES:
-                _SGK_G10_CANDIDATES[key]=module.build_sgk_g10_first_try_candidates()
+                _SGK_G10_CANDIDATES[key]=(module.build_sgk_g10_first_try_candidates() if g10 else module.build_sgk_g11_first_try_candidates())
             record=dict(_SGK_G10_CANDIDATES[key][path],status="SGK_PUBLIC_BANK")
             payload=json.dumps(record,ensure_ascii=False,sort_keys=True,separators=(",",":")).replace("<","\\u003c").replace(">","\\u003e").replace("&","\\u0026")
             if output.count("</body>")!=1 or 'id="slm-sgk-public-bank"' in output:

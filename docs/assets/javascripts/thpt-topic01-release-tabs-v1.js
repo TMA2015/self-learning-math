@@ -738,7 +738,7 @@ function initSgkBank(){
     Object.keys(raw.placements).length!==collections.length||!collections.every(k=>Array.isArray(raw.placements[k])&&raw.placements[k].length))throw Error("SGK_BANK_ROUTE_HOLD");
  const rows=collections.flatMap(k=>raw.placements[k]);
  if(new Set(rows.map(p=>p.item_id)).size!==rows.length||Object.keys(raw.items).length!==rows.length||
-   collections.some(k=>raw.placements[k].some((p,i)=>p.collection!==k||p.order!==i+1||raw.items[p.item_id]?.item_id!==p.item_id)))throw Error("SGK_BANK_PLACEMENT_HOLD");
+   collections.some(k=>(sgkRoute.firstTryOrders&&raw.placements[k].length!==sgkRoute.firstTryOrders.length)||raw.placements[k].some((p,i)=>p.collection!==k||p.order!==(sgkRoute.firstTryOrders?.[i]??i+1)||raw.items[p.item_id]?.item_id!==p.item_id)))throw Error("SGK_BANK_PLACEMENT_HOLD");
  const record=p=>raw.items[p.item_id],golden=window.THPT_GOLDEN_RUNTIME,state={};
  if(!golden||!window.RoadmapRichMath)throw Error("SGK_BANK_RENDERER_HOLD");
  const article=document.querySelector(".md-content__inner.md-typeset");
@@ -861,10 +861,10 @@ function initSgkBank(){
    for(let n=h.nextSibling;n;){const next=n.nextSibling;if(n.nodeType===1)clearMath(n);n.remove();if(n===end)break;n=next}
    const content=el("div","thpt-r4-reviewed-formative-card");card.append(content);cardContent(content,p,()=>{});typeset(content);
   }
- }else if(grade===10&&part.startsWith("bai-")&&!["CHI","CHII"].includes(chapter)){
+ }else if(part.startsWith("bai-")&&((grade===10&&!["CHI","CHII"].includes(chapter))||grade===11)){
   const jobs=rows.map(p=>{
    const unique=(attr)=>{const ns=article.querySelectorAll('['+attr+'="'+p.item_id+'"]');if(ns.length!==1)throw Error("SGK FirstTry exact marker "+p.item_id+" "+attr);return ns[0]};
-   const old=unique("data-thpt-first-try-id"),stem=unique("data-sgk-bank-stem-id").closest("p"),detail=unique("data-sgk-bank-review-id").closest("details.question");
+   const old=grade===10||part==="bai-1"?unique("data-thpt-first-try-id"):null,stem=unique("data-sgk-bank-stem-id").closest("p"),detail=unique("data-sgk-bank-review-id").closest("details.question");
    if(!stem||!detail||stem.parentElement!==detail.parentElement||!(stem.compareDocumentPosition(detail)&Node.DOCUMENT_POSITION_FOLLOWING))throw Error("SGK FirstTry boundary "+p.item_id);
    const removed=[stem];
    if(!p.preserve_intervening_knowledge){for(let n=stem.nextElementSibling;n&&n!==detail;n=n.nextElementSibling){if(!n.matches("p,span")||n.querySelector("figure,img,table,h2,h3,h4,details"))throw Error("SGK FirstTry knowledge boundary "+p.item_id);removed.push(n)}}
@@ -873,7 +873,7 @@ function initSgkBank(){
   for(const {p,old,stem,detail,removed} of jobs){
    const label=el("p");label.append(el("strong","","Vận dụng."));
    const card=el("article","thpt-r4-reviewed-formative-card");card.dataset.sgkFirstTry=p.item_id;stem.before(label,card);
-   if(removed.some(n=>n===old||n.contains(old)))label.prepend(old);
+   if(old&&removed.some(n=>n===old||n.contains(old)))label.prepend(old);
    for(const n of [...removed,detail]){clearMath(n);n.remove()}
    const render=()=>{clearMath(card);card.replaceChildren();cardContent(card,p,render);typeset(card)};render();
   }

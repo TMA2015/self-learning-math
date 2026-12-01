@@ -1595,6 +1595,95 @@ def build_sgk_g10_first_try_candidates(items=None):
     assert len(result)==23 and sum(len(x["items"]) for x in result.values())==118
     return result
 
+
+# G11 CHI: only source-equivalent FirstTry tasks. B03 order 1 and B04
+# order 6 have different mathematical data on the current Knowledge pages.
+# Preserve their original disclosures, never match by position or renumber IDs.
+_SGK_G11_FIRST_TRY_ORDERS = {1: (1,2,3,4,5,6), 2: (1,2,3,4,5), 3: (2,3,4,5,6), 4: (1,2,3,4,5)}
+_G11_FIRST_TRY_SUPPORT = "Một vòng ứng với 360° hay 2π rad; radian được giải thích ở mục 1.3."
+
+def sgk_g11_first_try_collection(src):
+    m = re.fullmatch(r"docs/thpt-preview/sgk/lop-11/chuong-i/bai-([1-4])\.md", src)
+    return f"SGK:G11:CHI:B0{m[1]}:KNOWLEDGE_FIRST_TRY" if m else None
+
+def _g11_first_try_stem(text):
+    text = normalize(text).removesuffix(" Chọn phương án đúng sau khi tự giải.")
+    # Only the observed source-equivalent fraction spellings and explicit
+    # integer-parameter clarification in this batch are normalized.
+    text = text.replace(" " + _G11_FIRST_TRY_SUPPORT, "")
+    text = text.removesuffix(" Trong các họ nghiệm, k là số nguyên.")
+    for old,new in ((r"\frac{7\pi}{6}",r"7\pi/6"),(r"\frac{3\pi}{2}",r"3\pi/2"),(r"\frac{\pi}{6}",r"\pi/6"),(r"\frac{\pi}{2}",r"\pi/2")):
+        text = text.replace(old,new)
+    return text
+
+def bind_sgk_g11_first_try_labels(raw, placements, items):
+    labels = list(re.finditer(r"(?m)^([ \t]*)\*\*Vận dụng\.\*\*[ \t]+([^\n]+)$",raw))
+    disclosures = list(re.finditer(r'(?m)^([ \t]*)\?\?\? question[ \t]+"Đối chiếu"[ \t]*$',raw))
+    assert len(labels)==len(disclosures) and len(labels) in (5,6)
+    explicit = list(re.finditer(r'<span\b[^>]*data-thpt-first-try-id="([^"]+)"[^>]*></span>',raw))
+    used, edits = set(), []
+    for p in placements:
+        ident=p["item_id"]
+        stem=_g11_first_try_stem(items[ident]["stem"])
+        matches=[l for l in labels if _g11_first_try_stem(l[2])==stem]
+        assert len(matches)==1,(ident,"G11 first try stem mismatch",stem)
+        l=matches[0]
+        index=labels.index(l)
+        assert index+1==p["order"] and l.start() not in used,ident
+        used.add(l.start())
+        d=disclosures[index]
+        assert l[1]==d[1] and l.end()<d.start()<(labels[index+1].start() if index+1<len(labels) else len(raw)),ident
+        between=raw[l.end():d.start()]
+        if explicit:
+            marks=[m for m in explicit if l.end()<m.start()<d.start()]
+            assert len(marks)==1 and marks[0][1]==ident,ident
+            between=between.replace(marks[0][0],"")
+        assert not between.strip(),(ident,"intervening knowledge")
+        # Retain the B01 teaching cue separately, not inside the replaced stem.
+        if _G11_FIRST_TRY_SUPPORT in l[2]:
+            assert ident=="THPT-G11-CHI-TRY01"
+            edits.append((l.start(),l[1]+_G11_FIRST_TRY_SUPPORT+"\n\n"))
+        edits.append((l.end(),f' <span data-sgk-bank-stem-id="{ident}" hidden></span>'))
+        edits.append((raw.index("\n",d.start())+1,"\n"+d[1]+"    "+f'<span data-sgk-bank-review-id="{ident}" hidden></span>'+"\n"))
+    if explicit:
+        assert [m[1] for m in explicit]==[p["item_id"] for p in placements]
+    for pos,value in sorted(edits,reverse=True):
+        raw=raw[:pos]+value+raw[pos:]
+    return raw
+
+def build_sgk_g11_first_try_candidates(items=None):
+    items=record_map() if items is None else items
+    all_places=load(BANK/"placements/sgk-g11.json")
+    result={}
+    for lesson,orders in _SGK_G11_FIRST_TRY_ORDERS.items():
+        path=f"docs/thpt-preview/sgk/lop-11/chuong-i/bai-{lesson}.md"
+        collection=sgk_g11_first_try_collection(path)
+        ps=sorted((p for p in all_places if p["collection"]==collection and p["order"] in orders),key=lambda p:p["order"])
+        assert tuple(p["order"] for p in ps)==orders,path
+        bind_sgk_g11_first_try_labels((ROOT/path).read_text(encoding="utf-8"),ps,items)
+        records,rows={},[]
+        for p in ps:
+            ident=p["item_id"]
+            q=items[ident]
+            assert ident not in records and q["exercise_type"]=="INTERACTIVE" and p["role"]=="SGK_FIRST_TRY",ident
+            validate_choice(q)
+            use=p["candidate_use"]
+            targets,collections,practice_orders=(use[k] for k in ("related_practice_item_ids","practice_collections","practice_orders"))
+            assert targets and len(targets)==len(collections)==len(practice_orders),ident
+            for target,key,order in zip(targets,collections,practice_orders):
+                assert key.startswith(f"SGK:G11:CHI:B{lesson:02d}:") and key.endswith((":CORE",":PRACTICE")),ident
+                assert sum(t["item_id"]==target and t["collection"]==key and t["order"]==order for t in all_places)==1,(ident,target)
+            records[ident]={k:q[k] for k in _PUBLIC_ITEM_FIELDS if k in q}
+            row={k:p[k] for k in ("collection","order","item_id","skill_id","outcome_id","role") if k in p}
+            row["candidate_use"]={"mode":"INTERACTIVE_PRACTICE","reveal":"AFTER_EACH_ANSWER",
+                "related_practice_item_ids":targets,"practice_collections":collections,"practice_orders":practice_orders}
+            rows.append(row)
+        result[path]={"schema":"slm-thpt-shared-exercise-projection-v1","status":"SGK_CANDIDATE_NOT_PUBLIC",
+            "grade":11,"chapter":"CHI","source_route":path,"items":records,"placements":{collection:rows}}
+    assert len(result)==4 and sum(len(x["items"]) for x in result.values())==21
+    return result
+
+
 def build_sgk_g10_chi_candidate(items=None):
     return build_sgk_g10_candidate("CHI", items)
 
@@ -1627,13 +1716,14 @@ def main():
     parser.add_argument("--sgk-g12-supplement-stage", action="store_true", help="Stage G12 supplement projections outside docs; no route activation")
     parser.add_argument("--sgk-g11-supplement-stage", action="store_true")
     parser.add_argument("--sgk-g10-first-try-stage", action="store_true")
+    parser.add_argument("--sgk-g11-first-try-stage", action="store_true")
     args = parser.parse_args()
     # This first R01 stage is deliberately non-public, not a second canonical bank.
     out = args.output.resolve()
     assert not out.is_relative_to(ROOT / "docs"), "R01 intake projection must remain outside public docs"
     test_written_source_resolver()
     test_projection_records()
-    if args.sgk_g10_chi or args.sgk_g10_chii or args.sgk_g10_end_batch or args.sgk_g11_end_batch or args.sgk_g12_end_batch or args.sgk_g10_practice_batch or args.sgk_g11_practice_batch or args.sgk_g12_practice_batch or args.sgk_g12_supplement_stage or args.sgk_g11_supplement_stage or args.sgk_g10_first_try_stage:
+    if args.sgk_g10_chi or args.sgk_g10_chii or args.sgk_g10_end_batch or args.sgk_g11_end_batch or args.sgk_g12_end_batch or args.sgk_g10_practice_batch or args.sgk_g11_practice_batch or args.sgk_g12_practice_batch or args.sgk_g12_supplement_stage or args.sgk_g11_supplement_stage or args.sgk_g10_first_try_stage or args.sgk_g11_first_try_stage:
         assert not args.topic_release, "Select one candidate mode"
         if args.sgk_g10_chi:
             write_sgk_g10_chi_candidate(out)
@@ -1734,6 +1824,12 @@ def main():
             for path,payload in candidates.items():
                 (out / ("sgk-g10-first-try-"+Path(path).stem+"-candidate.json")).write_text(json.dumps(payload,ensure_ascii=False,sort_keys=True,indent=2)+"\n",encoding="utf-8")
             print("SGK_G10_FIRST_TRY_CANDIDATE_NOT_PUBLIC",sum(len(x["items"]) for x in candidates.values()))
+        if args.sgk_g11_first_try_stage:
+            out.mkdir(parents=True, exist_ok=True)
+            candidates=build_sgk_g11_first_try_candidates()
+            for path,payload in candidates.items():
+                (out / ("sgk-g11-first-try-"+Path(path).stem+"-candidate.json")).write_text(json.dumps(payload,ensure_ascii=False,sort_keys=True,indent=2)+"\n",encoding="utf-8")
+            print("SGK_G11_FIRST_TRY_CANDIDATE_NOT_PUBLIC",sum(len(x["items"]) for x in candidates.values()))
         return
     if args.topic_release:
         assert len(args.topic_release) == len(set(args.topic_release)), "Duplicate selected Topic"

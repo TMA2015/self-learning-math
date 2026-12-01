@@ -136,6 +136,12 @@
   }
   const g11=[["CHI","i",[1,2,3,4]],["CHII","ii",[5,6,7]],["CHIII","iii",[8,9]],["CHIV","iv",[10,11,12,13,14]],["CHV","v",[15,16,17]],["CHVI","vi",[18,19,20,21]],["CHVII","vii",[22,23,24,25,26,27]],["CHVIII","viii",[28,29,30]],["CHIX","ix",[31,32,33]]];
   for(const [chapter,roman,lessons] of g11){
+   const knowledge=chapter==="CHI"&&pathname.match(/\/thpt-preview\/sgk\/lop-11\/chuong-i\/bai-([1-4])\/?(?:index\.html)?$/);
+   if(knowledge){
+    const part="bai-"+knowledge[1],prefix="SGK:G11:CHI:",collection=prefix+"B0"+knowledge[1]+":KNOWLEDGE_FIRST_TRY";
+    const firstTryOrders={1:[1,2,3,4,5,6],2:[1,2,3,4,5],3:[2,3,4,5,6],4:[1,2,3,4,5]}[knowledge[1]];
+    return {grade:11,chapter,roman,lessons,part,written:false,prefix,mode:"practice",collections:[collection],firstTryOrders,path:"docs/thpt-preview/sgk/lop-11/chuong-i/"+part+".md"};
+   }
    if(new RegExp("/thpt-preview/sgk/lop-11/chuong-"+roman+"/luyen-tap/?(?:index\\.html)?$").test(pathname)){
     const prefix="SGK:G11:"+chapter+":";
     return {grade:11,chapter,roman,lessons,part:"luyen-tap",written:false,prefix,mode:"practice",
@@ -202,7 +208,7 @@
      !bank.placements||!bank.items||Object.keys(bank.placements).length!==allowed.length||
      !allowed.every(k=>Object.prototype.hasOwnProperty.call(bank.placements,k)))fail("SGK public projection mismatch");
   const rows=bank.placements[collection];
-  if(!Array.isArray(rows)||!rows.length||rows.some((p,i)=>p.collection!==collection||p.order!==i+1)||
+  if(!Array.isArray(rows)||!rows.length||(contract.firstTryOrders&&rows.length!==contract.firstTryOrders.length)||rows.some((p,i)=>p.collection!==collection||p.order!==(contract.firstTryOrders?.[i]??i+1))||
      new Set(rows.map(p=>p.item_id)).size!==rows.length)fail("invalid SGK placements");
   if(!responses||typeof responses!=="object"||Array.isArray(responses))fail("invalid SGK responses");
   let selectedRows;

@@ -5,7 +5,7 @@
 // exercise real learner controls. The previously verified product is evidence,
 // never a reason to bypass a changed learner or protected boundary.
 const assert=require("node:assert/strict"),fs=require("node:fs"),path=require("node:path"),vm=require("node:vm"),crypto=require("node:crypto");
-const BASELINE="574fe63e9e92fc5d5c30cf8e03383656dd0e0e65"; // product acceptance 46667694573, 10/10 PASS
+const BASELINE="cf79419e29218f7a9f4f8143c3e901d541be7482"; // product acceptance 46675598943, 10/10 PASS
 const BASE="e29ff0e16f18981d7453e12502196054c1ea8197"; // existing published Topic bank
 const QA="scripts/qa-thpt-exercise-release.cjs";
 const QA_PATHS=new Set([QA,".github/workflows/thpt-r4-preview-quality.yml","scripts/test-thpt-release-impact.cjs"]);
@@ -41,8 +41,8 @@ function projections(dir){
   else topics.set(name.slice(0,4),b);
  }
  assert.equal(topics.size,22,"all previously released Topics");
- assert(sgk.size>=62,"must preserve the 62 verified SGK routes");
- assert([...sgk.values()].reduce((n,b)=>n+rows(b).length,0)>=1492,"must preserve 1492 verified placements");
+ assert(sgk.size>=85,"must preserve the 85 verified SGK routes");
+ assert([...sgk.values()].reduce((n,b)=>n+rows(b).length,0)>=1610,"must preserve 1610 verified placements");
  return {sgk,topics};
 }
 function canonical(){
@@ -58,8 +58,11 @@ function validateBank(b,canonical,where){
  const seen=new Set();
  for(const [collection,ps] of Object.entries(b.placements)){
   assert(ps.length,collection);
+  const partial=b.grade===11&&/^SGK:G11:CHI:B0[1-4]:KNOWLEDGE_FIRST_TRY$/.test(collection);
+  const orders=partial?({1:[1,2,3,4,5,6],2:[1,2,3,4,5],3:[2,3,4,5,6],4:[1,2,3,4,5]}[Number(collection.match(/:B0([1-4]):/)[1])]):null;
+  if(orders)assert.equal(ps.length,orders.length,collection);
   for(const [i,p] of ps.entries()){
-   assert.equal(p.collection,collection);assert.equal(p.order,i+1);assert(!seen.has(collection+"\0"+p.item_id),p.item_id);seen.add(collection+"\0"+p.item_id);
+   assert.equal(p.collection,collection);assert.equal(p.order,orders?.[i]??i+1);assert(!seen.has(collection+"\0"+p.item_id),p.item_id);seen.add(collection+"\0"+p.item_id);
    const originalPlacement=canonical.places.get(collection+"\0"+p.item_id);
    assert(originalPlacement&&originalPlacement.order===p.order,where+" canonical placement "+p.item_id);
    const q=b.items[p.item_id],original=canonical.records.get(p.item_id);
