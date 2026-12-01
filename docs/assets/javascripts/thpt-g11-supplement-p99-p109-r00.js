@@ -87,7 +87,7 @@ const paragraph=(text,cls)=>{
  addText(p,text);return p;
 };
 const typeset=root=>{
- if(window.SLMG11SupplementBank){window.SLMG11SupplementBank.typeset(root);return}
+ if(window.SLMG11SupplementBank){for(const n of root.querySelectorAll(".g11-supp-math-inline,.g11-supp-math-display"))n.classList.add("arithmatex");window.SLMG11SupplementBank.typeset(root);return}
  if(window.MathJax&&typeof window.MathJax.typesetPromise==="function")
   window.MathJax.typesetPromise([root]).catch(()=>{});
 };

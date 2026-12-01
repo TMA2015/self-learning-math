@@ -5,7 +5,7 @@
 // exercise real learner controls. The previously verified product is evidence,
 // never a reason to bypass a changed learner or protected boundary.
 const assert=require("node:assert/strict"),fs=require("node:fs"),path=require("node:path"),vm=require("node:vm"),crypto=require("node:crypto");
-const BASELINE="f057c13df5fca0e551d2f6be3133f5ee4bc8853a"; // product acceptance 46661859218, 10/10 PASS
+const BASELINE="5ca16ef82feb7778f5edc55b5da3dec43861afdf"; // product acceptance 46665975076, 10/10 PASS
 const BASE="e29ff0e16f18981d7453e12502196054c1ea8197"; // existing published Topic bank
 const QA="scripts/qa-thpt-exercise-release.cjs";
 const QA_PATHS=new Set([QA,".github/workflows/thpt-r4-preview-quality.yml","scripts/test-thpt-release-impact.cjs"]);
@@ -41,8 +41,8 @@ function projections(dir){
   else topics.set(name.slice(0,4),b);
  }
  assert.equal(topics.size,22,"all previously released Topics");
- assert(sgk.size>=56,"must preserve the 56 verified SGK routes");
- assert([...sgk.values()].reduce((n,b)=>n+rows(b).length,0)>=1384,"must preserve 1384 verified placements");
+ assert(sgk.size>=58,"must preserve the 58 verified SGK routes");
+ assert([...sgk.values()].reduce((n,b)=>n+rows(b).length,0)>=1418,"must preserve 1418 verified placements");
  return {sgk,topics};
 }
 function canonical(){
