@@ -12,7 +12,16 @@ const rich=(root,txt)=>{
   else if(part.startsWith("\x60")&&part.endsWith("\x60"))root.append(make("code","",part.slice(1,-1)));
   else if(part.startsWith("**")&&part.endsWith("**"))root.append(make("strong","",part.slice(2,-2)));
   else root.append(document.createTextNode(part));
- }return root;
+ }
+ // Keep the source-locked Written content and font size. On the activated
+ // public bank, contain an overwide formula in its own paragraph/heading,
+ // with the same keyboard-scroll contract as the shared practice renderer.
+ if(document.getElementById("slm-sgk-public-bank")&&["P","H3"].includes(root.tagName)&&root.querySelector(".arithmatex")){
+  root.dataset.sgkMathScroll="1";
+  Object.assign(root.style,{minWidth:"0",maxWidth:"100%",boxSizing:"border-box",overflowX:"auto"});
+  root.tabIndex=0;root.setAttribute("aria-label","Nội dung toán học — có thể cuộn ngang khi cần");
+ }
+ return root;
 };
 const paragraphs=(root,txt)=>{
  for(const line of String(txt||"").split("\n").map(x=>x.trim()).filter(Boolean)){

@@ -173,7 +173,7 @@ async function browser(dir,baselineDir,engine){
    await card.evaluate(n=>n.dataset.productQa="active");
    try{await page.waitForFunction(()=>{const n=document.querySelector('[data-product-qa="active"]');return n&&[...n.querySelectorAll(".ai-math-inline,.ai-math-display,.arithmatex")].filter(e=>e.getClientRects().length&&!e.closest("details:not([open]),[hidden]")).every(e=>e.querySelector("mjx-container")||e.closest("mjx-container"))},null,{timeout:20000});
     await card.locator("img").evaluateAll(ns=>Promise.all(ns.filter(n=>n.getClientRects().length).map(n=>n.decode())));
-    const bad=await card.evaluate(n=>{const issues=[];if(n.scrollWidth>n.clientWidth+3)issues.push("card overflow "+n.scrollWidth+"/"+n.clientWidth);if(document.documentElement.scrollWidth>innerWidth+3)issues.push("page overflow");if(n.querySelector("mjx-merror,mjx-container mjx-container"))issues.push("MathJax error");for(const e of n.querySelectorAll("[data-sgk-math-scroll]"))if(e.clientWidth&&e.scrollWidth>e.clientWidth+3&&(!["auto","scroll"].includes(getComputedStyle(e).overflowX)||e.tabIndex!==0))issues.push("wide formula inaccessible");return issues});
+    const bad=await card.evaluate(n=>{const issues=[];if(n.scrollWidth>n.clientWidth+3)issues.push("card overflow "+n.scrollWidth+"/"+n.clientWidth);if(document.documentElement.scrollWidth>innerWidth+3)issues.push("page overflow");if(n.querySelector("mjx-merror,mjx-container mjx-container"))issues.push("MathJax error");for(const e of n.querySelectorAll("[data-sgk-math-scroll]"))if(e.clientWidth&&e.scrollWidth>e.clientWidth+3){const old=e.scrollLeft;e.scrollLeft=e.scrollWidth;const moved=e.scrollLeft;e.scrollLeft=old;if(!["auto","scroll"].includes(getComputedStyle(e).overflowX)||e.tabIndex!==0||moved<=0)issues.push("wide formula inaccessible");}return issues});
     assert.deepEqual(bad,[],id+" "+width);
    }finally{await card.evaluate(n=>delete n.dataset.productQa)}
   };
@@ -204,6 +204,7 @@ async function browser(dir,baselineDir,engine){
    if(year){await final.click();assert.equal(await raw(),before);for(const id of ids.filter(id=>id.includes("-W"))){await nav.nth(ids.indexOf(id)).click();await shell.locator('[data-g12-ye-item="'+id+'"] textarea').fill("Tự giải để đối chiếu.");assert.equal(await raw(),before)}}
    await final.click();await shell.locator("[data-cd01-bank-review]").first().waitFor({state:year?"attached":"visible",timeout:3000}).catch(async()=>{await nav.nth(ids.indexOf(ps[0].item_id)).click();await shell.locator("[data-cd01-bank-review]").waitFor({state:"visible"})});await receipt(before,expected);
    for(const p of [ps[0],ps.at(-1)]){await nav.nth(ids.indexOf(p.item_id)).click();await visible(shell.locator(selector(p.item_id)),p.item_id+" submitted");assert.equal(await shell.locator("[data-cd01-bank-review]").count(),1)}
+   if(year){const saved=await raw();for(const id of ids.filter(id=>id.includes("-W"))){await nav.nth(ids.indexOf(id)).click();const card=shell.locator('[data-g12-ye-item="'+id+'"]');assert(await card.locator("textarea").isDisabled());await card.getByRole("heading",{name:"Rubric tự đối chiếu /5",exact:true}).waitFor({state:"visible"});await visible(card,id+" END Written");assert.equal(await raw(),saved)}console.log(new Date().toISOString()+" PASS YEAR END retained Written "+engine+" "+width)}
   };
   // Known-good published Topic controls serve as a real reference, not a
   // separate historical suite. Sample shared formative and whole-submit.
@@ -211,7 +212,8 @@ async function browser(dir,baselineDir,engine){
   const topic=topics.get("cd01"),tp=topic.placements["TOPIC:CD01:PRACTICE"].find(p=>topic.items[p.item_id].exercise_type==="INTERACTIVE");
   await go("/thpt-preview/chuyen-de/cd01/luyen-tap/?item="+encodeURIComponent(tp.item_id));await doPractice(page.locator('dialog[open] '+selector(tp.item_id)),topic.items[tp.item_id]);
   await end("/thpt-preview/chuyen-de/cd01/tu-kiem-tra/",topic,true);
-  for(const [route,{b,affected,known}] of selected){
+  // Run the changed YEAR renderer first, including the 16 retained Written records.
+  for(const [route,{b,affected,known}] of [...selected].sort((a,b)=>Number(b[1].b.chapter==="SUPPLEMENT_YEAR")-Number(a[1].b.chapter==="SUPPLEMENT_YEAR"))){
    const kind=family(b),ps=rows(b),representatives=affected&&width===820?ps:ps.filter((p,i)=>i===0||special.has(p.item_id));
    if(kind.endsWith(":END")){await end(route,b);console.log(new Date().toISOString()+" PASS PRODUCT UI "+engine+" "+width+" "+route);continue}
    if(kind.includes("SUPPLEMENT")){
@@ -227,7 +229,11 @@ async function browser(dir,baselineDir,engine){
     const xp=b.chapter==="SUPPLEMENT_EXP",legacy=read("docs/assets/data/"+(xp?"thpt-g12-exp01-exp02-public-r01.json":"thpt-g12-yearend-public-r00.json"));
     const trigger=xp?'[data-g12-xp-open="EXP01-SGK_WRITTEN"]':'[data-g12-ye-open="WRITTEN"]';
     await page.locator(trigger).click();const dlg=page.locator("dialog.g12-xp-dialog[open]"),card=dlg.locator("[data-thpt-canonical-item]"),before=await raw();
-    const ident=await card.getAttribute("data-thpt-canonical-item"),source=legacy.items.find(q=>q.item_id===ident);
+    const written=legacy.items.filter(q=>xp?q.role==="SGK_WRITTEN"&&q.lesson_id==="EXP01":q.role==="WRITTEN"),nav=dlg.locator(".g12-xp-jump-button");
+    assert.equal(await nav.count(),written.length);
+    for(const source of (xp?written.slice(0,1):written)){
+    await nav.nth(written.indexOf(source)).click();const ident=source.item_id;assert.equal(await card.getAttribute("data-thpt-canonical-item"),ident);
+    await visible(card,ident+" Written stem");
     assert(source?.rubric&&["SGK_WRITTEN","WRITTEN"].includes(source.role),ident+" source rubric");
     await card.locator(".g12-xp-submit").click();assert.equal(await card.locator(".g12-xp-reveal h4").count(),0,ident+" empty draft cannot reveal");assert.equal(await raw(),before);
     await card.locator("textarea").fill("Tự giải để đối chiếu.");await card.locator(".g12-xp-submit").click();
@@ -238,7 +244,10 @@ async function browser(dir,baselineDir,engine){
     const sourceText=source.rubric.split("\n").map(l=>l.trim().replace(/^\d+\.\s*/,"").replace(/^\-\s*/,"")).join(" ").replace(/\$[^$\n]+\$/g,"").replace(/\*\*/g,"").replace(/\x60/g,"").replace(/\s+/g," ").trim();
     const rubric=await heading.evaluate(h=>{const n=h.nextElementSibling;if(!n)throw Error("missing rubric body");const clone=n.cloneNode(true);clone.querySelectorAll(".arithmatex,mjx-container").forEach(e=>e.remove());return (clone.matches("p")?clone.textContent:[...clone.querySelectorAll("p")].map(p=>p.textContent).join(" ")).replace(/\s+/g," ").trim()});
     assert(sourceText.length>0&&rubric===sourceText,ident+" exact rubric text");
-    await visible(reveal,ident+" Written");assert.equal(await raw(),before);await dlg.locator(".g12-xp-close").click();
+    await visible(reveal,ident+" Written");await visible(card,ident+" Written card");assert.equal(await raw(),before);
+    }
+    console.log(new Date().toISOString()+" PASS retained Written "+b.chapter+" "+(xp?1:written.length)+" items "+engine+" "+width);
+    await dlg.locator(".g12-xp-close").click();
    }else if(kind.endsWith(":PRACTICE")){
     await sgkReady(route,b);
     const groups=new Map();
