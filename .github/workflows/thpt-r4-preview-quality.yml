@@ -660,8 +660,8 @@ jobs:
       - name: Generate product projections; verify actual scoring and evidence before build
         run: |
           mkdir -p "$RUNNER_TEMP/product-candidates" "$RUNNER_TEMP/product-baseline"
-          flags=(--sgk-g10-chi --sgk-g10-chii --sgk-g10-end-batch --sgk-g11-end-batch --sgk-g12-end-batch --sgk-g10-practice-batch --sgk-g11-practice-batch --sgk-g12-practice-batch --sgk-g12-supplement-stage)
-          python3 scripts/build-thpt-shared-exercise-projection.py --output "$RUNNER_TEMP/product-candidates" "${flags[@]}" --sgk-g11-supplement-stage --sgk-g10-first-try-stage
+          flags=(--sgk-g10-chi --sgk-g10-chii --sgk-g10-end-batch --sgk-g11-end-batch --sgk-g12-end-batch --sgk-g10-practice-batch --sgk-g11-practice-batch --sgk-g12-practice-batch --sgk-g12-supplement-stage --sgk-g11-supplement-stage)
+          python3 scripts/build-thpt-shared-exercise-projection.py --output "$RUNNER_TEMP/product-candidates" "${flags[@]}" --sgk-g10-first-try-stage
           python3 scripts/build-thpt-shared-exercise-projection.py --output "$RUNNER_TEMP/product-candidates" --topic-release $(printf 'CD%02d ' {1..22})
           node scripts/qa-thpt-exercise-release.cjs contract "$RUNNER_TEMP/product-candidates"
           baseline=$(node -p 'require("./scripts/qa-thpt-exercise-release.cjs").BASELINE')

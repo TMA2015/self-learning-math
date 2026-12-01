@@ -5,7 +5,7 @@
 // exercise real learner controls. The previously verified product is evidence,
 // never a reason to bypass a changed learner or protected boundary.
 const assert=require("node:assert/strict"),fs=require("node:fs"),path=require("node:path"),vm=require("node:vm"),crypto=require("node:crypto");
-const BASELINE="5ca16ef82feb7778f5edc55b5da3dec43861afdf"; // product acceptance 46665975076, 10/10 PASS
+const BASELINE="574fe63e9e92fc5d5c30cf8e03383656dd0e0e65"; // product acceptance 46667694573, 10/10 PASS
 const BASE="e29ff0e16f18981d7453e12502196054c1ea8197"; // existing published Topic bank
 const QA="scripts/qa-thpt-exercise-release.cjs";
 const QA_PATHS=new Set([QA,".github/workflows/thpt-r4-preview-quality.yml","scripts/test-thpt-release-impact.cjs"]);
@@ -41,8 +41,8 @@ function projections(dir){
   else topics.set(name.slice(0,4),b);
  }
  assert.equal(topics.size,22,"all previously released Topics");
- assert(sgk.size>=58,"must preserve the 58 verified SGK routes");
- assert([...sgk.values()].reduce((n,b)=>n+rows(b).length,0)>=1418,"must preserve 1418 verified placements");
+ assert(sgk.size>=62,"must preserve the 62 verified SGK routes");
+ assert([...sgk.values()].reduce((n,b)=>n+rows(b).length,0)>=1492,"must preserve 1492 verified placements");
  return {sgk,topics};
 }
 function canonical(){
@@ -283,7 +283,8 @@ async function browser(dir,baselineDir,engine){
     }
    }else{
     await sgkReady(route,b);
-    for(const p of representatives){const q=b.items[p.item_id],card=page.locator(selector(p.item_id));if(kind.endsWith(":FIRST_TRY")&&!await card.isVisible()){const targets=await card.evaluate(n=>{const result=[];for(let block=n.closest(".tabbed-block");block;block=block.parentElement?.closest(".tabbed-block")){const set=block.parentElement.parentElement,index=[...block.parentElement.children].indexOf(block),labels=set.querySelector(":scope > .tabbed-labels");const label=labels?.children[index];if(!label?.htmlFor)throw Error("Missing knowledge tab boundary");result.unshift(label.htmlFor)}return result});for(const id of targets)await page.locator('label[for="'+id+'"]').click()}if(q.exercise_type==="WRITTEN")await doWritten(card,q);else{const review=await doPractice(card,q),targets=p.candidate_use?.related_practice_item_ids||[];if(targets.length){assert.deepEqual(await review.locator("[data-cd01-d6-target]").evaluateAll(ns=>ns.map(n=>n.dataset.cd01D6Target)),targets);const before=await raw();await review.locator("[data-cd01-d6-target]").first().click();await page.locator("dialog[open] "+selector(targets[0])).waitFor({state:"visible"});assert.equal(await raw(),before);await sgkReady(route,b)}}}
+    if(b.grade===10&&rows(b).some(p=>p.preserve_intervening_knowledge)){for(const file of ["THPT_G10_CHVII_ELLIPSE_TRANSFER_D5_R00.svg","THPT_G10_CHVII_HYPERBOLA_TRANSFER_D5_R00.svg"]){const figure=page.locator('figure img[src$="'+file+'"]');assert.equal(await figure.count(),1,"preserve teaching figure");}const headings=await page.locator(".md-content__inner h4").allTextContents();for(const title of ["Minh họa có lời giải — Tính chiều cao tại vị trí tính từ chân mái","Minh họa có lời giải — Khi biết trạm nào đến trước"])assert(headings.some(h=>h.includes(title)),"preserve independent worked example "+title)}
+    for(const p of representatives){const q=b.items[p.item_id],card=page.locator(selector(p.item_id));if(kind.endsWith(":FIRST_TRY")&&!await card.isVisible()){const targets=await card.evaluate(n=>{const result=[];for(let block=n.closest(".tabbed-block");block;block=block.parentElement?.closest(".tabbed-block")){const set=block.parentElement.parentElement,index=[...block.parentElement.children].indexOf(block),labels=set.querySelector(":scope > .tabbed-labels");const label=labels?.children[index];if(!label?.htmlFor)throw Error("Missing knowledge tab boundary");result.unshift(label.htmlFor)}return result});for(const id of targets)await page.locator('label[for="'+id+'"]').click()}if(q.exercise_type==="WRITTEN")await doWritten(card,q);else{const review=await doPractice(card,q),targets=p.candidate_use?.related_practice_item_ids||[];if(targets.length){assert.deepEqual(await review.locator("[data-cd01-d6-target]").evaluateAll(ns=>ns.map(n=>n.dataset.cd01D6Target)),targets);const links=await review.locator("[data-cd01-d6-target]").evaluateAll(ns=>ns.map(n=>n.getAttribute("href")));assert.deepEqual(links,targets.map(id=>"../luyen-tap/?item="+encodeURIComponent(id)));if(b.grade!==10||["CHI","CHII"].includes(b.chapter)||p===representatives[0]){const before=await raw();await review.locator("[data-cd01-d6-target]").first().click();await page.locator("dialog[open] "+selector(targets[0])).waitFor({state:"visible"});assert.equal(await raw(),before);await sgkReady(route,b)}}}}
    }
    assert.deepEqual(errors,[],route);console.log(new Date().toISOString()+" PASS PRODUCT UI "+engine+" "+width+" "+route);
   }
