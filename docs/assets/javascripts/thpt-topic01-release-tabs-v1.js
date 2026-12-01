@@ -191,7 +191,7 @@ const bankRich=(target,value)=>{
  for(const n of target.querySelectorAll(".ai-math-inline,.ai-math-display"))n.classList.add("arithmatex");
  // R01 G12 mixed Golden practice only. No global CSS, font scaling,
  // clipping, changes to Written/END/Topic, or opt-out markup.
- if(sgkActive()&&sgkRoute.grade===12&&(sgkRoute.supplement||sgkRoute.mode==="practice"&&sgkRoute.part==="luyen-tap"||sgkRoute.mode==="selfcheck"&&["CHI","CHV"].includes(sgkRoute.chapter))&&
+ if(sgkActive()&&(sgkRoute.supplement||sgkRoute.grade===12&&(sgkRoute.mode==="practice"&&sgkRoute.part==="luyen-tap"||sgkRoute.mode==="selfcheck"&&["CHI","CHV"].includes(sgkRoute.chapter)))&&
     target.tagName==="DIV"&&target.querySelector(".arithmatex")){
   target.dataset.sgkMathScroll="1";
   Object.assign(target.style,{minWidth:"0",maxWidth:"100%",overflowX:"auto"});
@@ -293,6 +293,7 @@ const bankReview=(root,item,result,placement=null,includeLink=true,sgkEnd=false,
 };
 const bankReviewLink=(item,placement=null)=>{
  if(sgkActive()){
+  if(sgkRoute.grade===11&&sgkRoute.supplement){const target=placement?.candidate_use?.legacy_d6_return_item;if(!target)throw Error("SGK G11 supplement D6 missing");const a=el("a","thpt-r4-remediation-link","↶ Ôn lại bài và hướng dẫn D6");a.href="../"+(sgkRoute.supplement==="EXP"?"luyen-tap-trai-nghiem":"luyen-tap-on-tap-cuoi-nam")+"/#"+target.toLowerCase();return a;}
   if(sgkRoute.supplement){
    const a=el("a","thpt-r4-remediation-link","↶ Ôn lại kiến thức và hướng dẫn D6");
    if(sgkRoute.supplement==="EXP"){
@@ -747,6 +748,18 @@ function initSgkBank(){
   card.dataset.thptCanonicalItem=p.item_id;card.dataset.sgkBankCollection=p.collection;
   bankPracticeCard(card,record(p),state,again,p);
  };
+ if(grade===11&&sgkRoute.supplement){
+  if(rows.some(p=>record(p).exercise_type!=="INTERACTIVE"||p.candidate_use?.mode!==(sgkRoute.mode==="practice"?"INTERACTIVE_PRACTICE":"INTERACTIVE_SELF_CHECK")))throw Error("SGK G11 supplement item mismatch");
+  const byId=new Map(rows.map(p=>[p.item_id,p]));
+  window.SLMG11SupplementBank=Object.freeze({
+   mode:sgkRoute.mode,ids:()=>[...byId.keys()],collection:(scope,role)=>(raw.placements[sgkRoute.prefix+scope+":"+role]||[]).map(p=>p.item_id),
+   render:(card,id,again)=>{if(sgkRoute.mode!=="practice"||!byId.has(id))throw Error("SGK G11 supplement practice boundary");clearMath(card);card.replaceChildren();card.classList.add("thpt-r4-reviewed-formative-card");cardContent(card,byId.get(id),again);const stem=card.querySelector("[data-sgk-supplement-stem]");const title=el("h3","g11-supp-question-stem");title.append(...stem.childNodes);stem.append(title);typeset(card)},
+   assist:id=>{if(state[id])state[id].hints=Math.max(1,state[id].hints)},typeset:sgkTypeset,
+   mountEnd:root=>{if(sgkRoute.mode!=="selfcheck")throw Error("SGK G11 supplement END boundary");const progress=el("p","g10sc-progress"),nav=el("div","g10sc-jump"),body=el("section","g10sc-body"),controls=el("div","g10sc-controls"),prev=el("button","g10sc-button","Câu trước"),next=el("button","g10sc-button","Câu tiếp");prev.type=next.type="button";controls.append(prev,next);root.append(el("p","","Hoàn thành 11 câu rồi nộp bài để xem điểm, lời giải và D6."),progress,nav,body,controls);bankSelfcheck(root,rows.map(record),progress,nav,body,controls,prev,next,collections[0],null,rows)},
+   ready:()=>{if(note)note.textContent=sgkRoute.mode==="practice"?rows.length+" câu tương tác có chấm và ghi nhận kết quả; tự luận tự đối chiếu.":"Trả lời đủ 11 câu rồi nộp bài để xem điểm và lời giải.";article.dataset.sgkBankReady="1"}
+  });
+  return;
+ }
  if(sgkRoute.supplement){
   if(rows.some(p=>record(p).exercise_type!=="INTERACTIVE"||p.candidate_use?.mode!==(sgkRoute.mode==="practice"?"INTERACTIVE_PRACTICE":"INTERACTIVE_SELF_CHECK")))throw Error("SGK_SUPPLEMENT_ITEM_HOLD");
   const byId=new Map(rows.map(p=>[p.item_id,p]));

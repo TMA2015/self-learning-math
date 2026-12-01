@@ -13,7 +13,7 @@ const EXISTING=new Set([".github/workflows/g-learning-brand-qa.yml",".github/wor
 // For a new public consumer, add its exact file here (not a wildcard). No
 // learner-evidence, Firebase, private assessment, canonical data, or deploy
 // file is authorized by this preview route. Publication is a distinct gate.
-const PRODUCT_PATHS=new Set([...EXISTING].filter(p=>p.startsWith("docs/assets/javascripts/")||p==="hooks/topic_markdown_fixes.py"||p==="scripts/build-thpt-shared-exercise-projection.py"));
+const PRODUCT_PATHS=new Set(["docs/assets/javascripts/thpt-g11-supplement-p99-p109-r00.js",...[...EXISTING].filter(p=>p.startsWith("docs/assets/javascripts/")||p==="hooks/topic_markdown_fixes.py"||p==="scripts/build-thpt-shared-exercise-projection.py")]);
 function acceptsPaths(files){
  const set=new Set(files);
  return set.size===files.length&&set.has(QA)&&[...EXISTING].every(p=>set.has(p))&&files.every(p=>EXISTING.has(p)||QA_PATHS.has(p)||PRODUCT_PATHS.has(p));
@@ -111,7 +111,7 @@ function contract(dir){
    };
    if(mode==="selfcheck"){
     assert.equal(qs.length,ps.length);const responses=Object.fromEntries(qs.map(q=>[q.item_id,q.interaction.correct_option_ids]));
-    const extra=isSgk&&c.supplement==="YEAR"?{completedWritten:read("docs/assets/data/thpt-g12-yearend-public-r00.json").items.filter(q=>q.role==="WRITTEN").map(q=>q.item_id)}:isSgk&&b.retained_written?{completedWritten:b.retained_written.map(q=>q.item_id)}:{};
+    const extra=isSgk&&c.grade===12&&c.supplement==="YEAR"?{completedWritten:read("docs/assets/data/thpt-g12-yearend-public-r00.json").items.filter(q=>q.role==="WRITTEN").map(q=>q.item_id)}:isSgk&&b.retained_written?{completedWritten:b.retained_written.map(q=>q.item_id)}:{};
     const old=e.values.get(key),partial={...responses};delete partial[qs[0].item_id];
     assert.throws(()=>submit({mode,collection,items:qs,submissionId:e.id(),responses:partial,...extra}));if(extra.completedWritten)assert.throws(()=>submit({mode,collection,items:qs,submissionId:e.id(),responses}));
     assert.equal(e.values.get(key),old);
@@ -134,7 +134,7 @@ function assemble(dir,site){
  const inv=projections(dir),expected=new Set();
  for(const [route,b] of inv.sgk){const f=path.join(site,route,"index.html"),html=runtime(f,"utf8");assert.deepEqual(payload(html,"slm-sgk-public-bank"),{...b,status:"SGK_PUBLIC_BANK"},route);expected.add(path.resolve(f));
   const assets=["thpt-golden-runtime-v1.js","thpt-topic01-release-tabs-v1.js"];
-  if(b.chapter==="SUPPLEMENT_EXP")assets.push("thpt-g12-exp01-exp02-r01.js");else if(b.chapter==="SUPPLEMENT_YEAR")assets.push("thpt-g12-yearend-r00.js");else{assets.push("thpt-r4-preview.js","thpt-g10-reviewed-selfcheck-v1.js","thpt-g11-reviewed-selfcheck-v1.js");if(b.grade===12&&route.endsWith("/luyen-tap/"))assets.push("thpt-g12-golden-formative-modal-v1.js")}
+  if(b.grade===11&&b.chapter.startsWith("SUPPLEMENT_"))assets.push("thpt-g11-supplement-p99-p109-r00.js");else if(b.chapter==="SUPPLEMENT_EXP")assets.push("thpt-g12-exp01-exp02-r01.js");else if(b.chapter==="SUPPLEMENT_YEAR")assets.push("thpt-g12-yearend-r00.js");else{assets.push("thpt-r4-preview.js","thpt-g10-reviewed-selfcheck-v1.js","thpt-g11-reviewed-selfcheck-v1.js");if(b.grade===12&&route.endsWith("/luyen-tap/"))assets.push("thpt-g12-golden-formative-modal-v1.js")}
   for(const a of assets){const relative="assets/javascripts/"+a,hash=crypto.createHash("sha256").update(fs.readFileSync(path.join(site,relative))).digest("hex").slice(0,16);assert.equal(html.split(relative+"?v="+hash+'"').length-1,1,route+" "+relative)}
  }
  const walk=d=>{for(const f of fs.readdirSync(d,{withFileTypes:true})){const p=path.join(d,f.name);if(f.isDirectory())walk(p);else if(f.isFile()&&f.name.endsWith(".html")&&runtime(p,"utf8").includes('id="slm-sgk-public-bank"'))assert(expected.has(path.resolve(p)),"unexpected public bank "+p)}};
@@ -144,7 +144,7 @@ function assemble(dir,site){
 }
 const special=new Set(["THPT-G12-B13-L1-01","THPT-G12-B17-L1-01","THPT-G12-B11-C04","THPT-G12-B11-A04"]);
 function family(b){
- const route=slug(b);if(b.chapter.startsWith("SUPPLEMENT_"))return b.chapter+(route.includes("tu-kiem-tra")?":END":":PRACTICE");
+ const route=slug(b);if(b.chapter.startsWith("SUPPLEMENT_"))return "G"+b.grade+":"+b.chapter+(route.includes("tu-kiem-tra")?":END":":PRACTICE");
  if(route.includes("tu-kiem-tra"))return "G"+b.grade+":END";
  if(route.includes("thu-vien"))return "WRITTEN";
  if(route.endsWith("/luyen-tap/"))return "G"+b.grade+":PRACTICE";
@@ -195,7 +195,7 @@ async function browser(dir,baselineDir,engine){
   const end=async(route,b,topic=false)=>{
    if(topic)await go(route);else await sgkReady(route,b);
    const ps=topic?b.placements["TOPIC:"+route.split("/")[3].toUpperCase()+":SELF_CHECK"]:rows(b);
-   const year=b.chapter==="SUPPLEMENT_YEAR",xp=b.chapter==="SUPPLEMENT_EXP";
+   const year=b.grade===12&&b.chapter==="SUPPLEMENT_YEAR",xp=b.grade===12&&b.chapter==="SUPPLEMENT_EXP";
    const shell=page.locator(topic?'[data-cd01-bank-active="selfcheck"]':year?"[data-g12-ye-selfcheck]":xp?"[data-g12-xp-selfcheck]":'[data-sgk-bank-active="selfcheck"]');
    await shell.waitFor({state:"visible"});assert.equal(await page.locator("[data-floating-ai]").count(),0,"AI Tutor must not be on self-check");const nav=shell.locator(".g10sc-jump-button,button[class*='-quiz-jump'],.g12-xp-jump-button"),final=shell.getByRole("button",{name:/^(?:Final Submit — )?Nộp bài$/});
    const chi=!!b.retained_written,optional=b.grade===12&&b.chapter==="CHV"?ps.find(p=>p.optional):null,skipOptional=!!optional&&width!==820;
@@ -220,7 +220,22 @@ async function browser(dir,baselineDir,engine){
   for(const [route,{b,affected,known}] of [...selected].sort((a,b)=>Number(b[1].b.chapter==="SUPPLEMENT_YEAR")-Number(a[1].b.chapter==="SUPPLEMENT_YEAR"))){
    const kind=family(b),ps=rows(b),representatives=affected&&width===820?ps:ps.filter((p,i)=>i===0||special.has(p.item_id));
    if(kind.endsWith(":END")){await end(route,b);console.log(new Date().toISOString()+" PASS PRODUCT UI "+engine+" "+width+" "+route);continue}
-   if(kind.includes("SUPPLEMENT")){
+   if(b.grade===11&&kind.includes("SUPPLEMENT")){
+    await sgkReady(route,b);
+    for(const [collection,group] of Object.entries(b.placements)){
+     const [,scope,role]=collection.match(/:SUPPLEMENT:(?:EXP|YEAR):([^:]+):([^:]+)$/);
+     if(b.chapter==="SUPPLEMENT_YEAR")await page.locator("#g11-supp-topic-button-"+scope.toLowerCase()).click();
+     await page.locator('[data-g11-supp-open="'+scope+'-SGK_'+role+'"]').click();
+     const dlg=page.locator("dialog.g11-supp-dialog[open]"),nav=dlg.locator(".g11-supp-deck-number");assert.equal(await nav.count(),group.length);
+     for(const p of (affected&&width===820?group:group.slice(0,1))){await nav.nth(group.indexOf(p)).click();await doPractice(dlg.locator(selector(p.item_id)),b.items[p.item_id]);const link=dlg.locator(selector(p.item_id)+" > .thpt-r4-formative-actions .thpt-r4-remediation-link");assert((await link.getAttribute("href")).endsWith("#"+p.candidate_use.legacy_d6_return_item.toLowerCase()));}
+     await dlg.locator(".g11-supp-modal-close").click();
+    }
+    const legacy=read("docs/assets/data/thpt-g11-supplement-p99-p109-public-r00.json");
+    const written=legacy.written.filter(q=>b.chapter==="SUPPLEMENT_EXP"?q.item_id.includes("-SUPP-"):q.item_id.includes("-YR-"));
+    const scope=b.chapter==="SUPPLEMENT_EXP"?"E01":"TRIG";
+    if(scope==="TRIG")await page.locator("#g11-supp-topic-button-trig").click();
+    await page.locator('[data-g11-supp-open="'+scope+'-SGK_WRITTEN"]').click();const dlg=page.locator("dialog.g11-supp-dialog[open]"),card=dlg.locator("[data-thpt-canonical-item]:visible"),saved=await raw();assert.equal(await card.getAttribute("data-thpt-canonical-item"),written[0].item_id);await card.locator(".g11-supp-submit").click();assert.equal(await card.locator(".g11-supp-solution h4").count(),0);await card.locator("textarea").fill("Tự giải để đối chiếu.");await card.locator(".g11-supp-submit").click();await card.getByRole("heading",{name:"Rubric tự đối chiếu /4",exact:true}).waitFor({state:"visible"});await visible(card,written[0].item_id+" retained Written");assert.equal(await raw(),saved);await dlg.locator(".g11-supp-modal-close").click();
+   }else if(kind.includes("SUPPLEMENT")){
     await sgkReady(route,b);
     for(const [collection,group] of Object.entries(b.placements)){
      const [,scope,role]=collection.match(/:SUPPLEMENT:([^:]+):([^:]+)$/),xp=b.chapter==="SUPPLEMENT_EXP";

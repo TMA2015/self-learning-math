@@ -1447,6 +1447,71 @@ def build_sgk_g12_supplement_candidate(group, mode, items=None):
     return {"schema":"slm-thpt-shared-exercise-projection-v1","status":"SGK_CANDIDATE_NOT_PUBLIC",
             "grade":12,"chapter":"SUPPLEMENT_"+group,"source_route":path,"items":records,"placements":placements}
 
+_SGK_G11_SUPPLEMENT_PROFILES = {
+    "EXP": ("luyen-tap-trai-nghiem","tu-kiem-tra-trai-nghiem","EXP_PRACTICE","SELFCHECK_EXP",21),
+    "YEAR": ("luyen-tap-on-tap-cuoi-nam","tu-kiem-tra","YEAR_PRACTICE","SELFCHECK",31),
+}
+def build_sgk_g11_supplement_candidate(group, mode, items=None):
+    assert mode in ("practice","selfcheck")
+    items=record_map() if items is None else items
+    practice,end,p_marker,e_marker,count=_SGK_G11_SUPPLEMENT_PROFILES[group]
+    part,marker=(practice,p_marker) if mode=="practice" else (end,e_marker)
+    path=f"docs/thpt-preview/sgk/lop-11/bo-sung/{part}.md"
+    assert (ROOT / path).read_text(encoding="utf-8").count(f'data-g11-supp-view="{marker}"')==1, path
+    source="docs/assets/data/thpt-g11-supplement-p99-p109-public-r00.json"
+    legacy=load(ROOT/source)
+    assert legacy["mode"]=="CLIENT_SELF_CHECK_NO_MASTERY" and len(legacy["items"])==52 and len(legacy["written"])==16
+    old={q["item_id"]:q for q in legacy["items"]}
+    assert len(old)==52
+    def group_of(q):
+        return "EXP" if q["item_id"].startswith(("THPT-G11-SUPP-E01-","THPT-G11-SUPP-E02-")) else "YEAR"
+    prefix="SGK:G11:SUPPLEMENT:"+group+":"
+    all_places=load(BANK/"placements/sgk-g11.json")
+    keys=sorted(set(p["collection"] for p in all_places if p["collection"].startswith(prefix) and p["collection"].endswith((":CORE",":PRACTICE",":APPLICATION")))) if mode=="practice" else [prefix+"SELF_CHECK"]
+    records,placements={},{}
+    for key in keys:
+        rows=[]
+        for p in sorted((p for p in all_places if p["collection"]==key),key=lambda p:p["order"]):
+            ident=p["item_id"]
+            q,prior=items[ident],old[ident]
+            assert ident not in records and group_of(prior)==group and q["exercise_type"]=="INTERACTIVE",ident
+            assert q["source"]["public_projection"]["path"]==source and p["order"]==len(rows)+1,ident
+            validate_choice(q)
+            help_rows=[h for h in legacy["help"] if h["outcome_id"]==prior["outcome_id"]]
+            assert help_rows,ident
+            exact=[h for h in help_rows if h["return_item"]==ident]
+            target=(exact or help_rows)[0]["return_item"]
+            assert target in old and group_of(old[target])==group and old[target]["outcome_id"]==prior["outcome_id"],ident
+            assert any(t["item_id"]==target and t["collection"].startswith(prefix) and t["collection"].endswith((":CORE",":PRACTICE",":APPLICATION")) for t in all_places),ident
+            records[ident]={k:q[k] for k in _PUBLIC_ITEM_FIELDS if k in q}
+            row={k:p[k] for k in ("collection","order","item_id","skill_id","legacy_collection","legacy_role","legacy_order") if k in p}
+            row["legacy_outcome_id"]=prior["outcome_id"]
+            row["candidate_use"]={"mode":"INTERACTIVE_PRACTICE" if mode=="practice" else "INTERACTIVE_SELF_CHECK","legacy_d6_return_item":target}
+            if mode=="practice":
+                assert p["role"]=="SGK_"+key.split(":")[-1],ident
+                row["role"]=p["role"]
+            else:
+                use=p["candidate_use"]
+                assert use["reveal"]=="AFTER_WHOLE_SUBMISSION" and use["hints_before_submission"] is False,ident
+                row["role"]="SGK_PUBLIC_SELF_CHECK"
+                row["candidate_use"].update(reveal="AFTER_WHOLE_SUBMISSION",hints_before_submission=False)
+            rows.append(row)
+        assert rows,key
+        placements[key]=rows
+    if mode=="practice":
+        assert len(records)==count and set(records)=={i for i,q in old.items() if group_of(q)==group}
+    else:
+        seen=set()
+        expected=[]
+        for q in legacy["items"]:
+            if q["role"]=="SGK_CORE" or group_of(q)!=group or q["outcome_id"] in seen:
+                continue
+            seen.add(q["outcome_id"])
+            expected.append(q["item_id"])
+        assert list(records)==expected and len(records)==11
+    return {"schema":"slm-thpt-shared-exercise-projection-v1","status":"SGK_CANDIDATE_NOT_PUBLIC","grade":11,
+            "chapter":"SUPPLEMENT_"+group,"source_route":path,"items":records,"placements":placements}
+
 def build_sgk_g10_chi_candidate(items=None):
     return build_sgk_g10_candidate("CHI", items)
 
@@ -1477,13 +1542,14 @@ def main():
     parser.add_argument("--sgk-g11-practice-batch", action="store_true")
     parser.add_argument("--sgk-g12-practice-batch", action="store_true")
     parser.add_argument("--sgk-g12-supplement-stage", action="store_true", help="Stage G12 supplement projections outside docs; no route activation")
+    parser.add_argument("--sgk-g11-supplement-stage", action="store_true")
     args = parser.parse_args()
     # This first R01 stage is deliberately non-public, not a second canonical bank.
     out = args.output.resolve()
     assert not out.is_relative_to(ROOT / "docs"), "R01 intake projection must remain outside public docs"
     test_written_source_resolver()
     test_projection_records()
-    if args.sgk_g10_chi or args.sgk_g10_chii or args.sgk_g10_end_batch or args.sgk_g11_end_batch or args.sgk_g12_end_batch or args.sgk_g10_practice_batch or args.sgk_g11_practice_batch or args.sgk_g12_practice_batch or args.sgk_g12_supplement_stage:
+    if args.sgk_g10_chi or args.sgk_g10_chii or args.sgk_g10_end_batch or args.sgk_g11_end_batch or args.sgk_g12_end_batch or args.sgk_g10_practice_batch or args.sgk_g11_practice_batch or args.sgk_g12_practice_batch or args.sgk_g12_supplement_stage or args.sgk_g11_supplement_stage:
         assert not args.topic_release, "Select one candidate mode"
         if args.sgk_g10_chi:
             write_sgk_g10_chi_candidate(out)
@@ -1567,6 +1633,17 @@ def main():
                         json.dumps(payload,ensure_ascii=False,sort_keys=True,indent=2)+"\n",encoding="utf-8")
             assert total==70
             print("SGK_G12_SUPPLEMENT_CANDIDATE_NOT_PUBLIC",total)
+        if args.sgk_g11_supplement_stage:
+            out.mkdir(parents=True, exist_ok=True)
+            items=record_map()
+            total=0
+            for group in _SGK_G11_SUPPLEMENT_PROFILES:
+                for mode in ("practice","selfcheck"):
+                    payload=build_sgk_g11_supplement_candidate(group,mode,items)
+                    total+=len(payload["items"])
+                    (out / ("sgk-g11-supplement-"+group.lower()+"-"+mode+"-candidate.json")).write_text(json.dumps(payload,ensure_ascii=False,sort_keys=True,indent=2)+"\n",encoding="utf-8")
+            assert total==74
+            print("SGK_G11_SUPPLEMENT_CANDIDATE_NOT_PUBLIC",total)
         return
     if args.topic_release:
         assert len(args.topic_release) == len(set(args.topic_release)), "Duplicate selected Topic"

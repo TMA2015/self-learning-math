@@ -158,6 +158,12 @@
     return {grade:12,chapter,roman,lessons,part:"tu-kiem-tra-chuong",written:false,prefix,mode:"selfcheck",collections:[prefix+"SELF_CHECK"],path:"docs/thpt-preview/sgk/lop-12/chuong-"+roman+"/tu-kiem-tra-chuong.md"};
    }
   }
+  const g11Supp={"EXP":["E01:APPLICATION","E01:CORE","E01:PRACTICE","E02:CORE","E02:PRACTICE"],"YEAR":["DERIV:APPLICATION","DERIV:PRACTICE","EXPLOG:PRACTICE","INTEGRATE:APPLICATION","LIMIT:PRACTICE","PROB:CORE","PROB:PRACTICE","SEQUENCE:APPLICATION","SEQUENCE:CORE","SEQUENCE:PRACTICE","SPACE:CORE","SPACE:PRACTICE","STAT:CORE","STAT:PRACTICE","TRIG:CORE","TRIG:PRACTICE","VOLUME:CORE","VOLUME:PRACTICE"]};
+  for(const [group,practice,end] of [["EXP","luyen-tap-trai-nghiem","tu-kiem-tra-trai-nghiem"],["YEAR","luyen-tap-on-tap-cuoi-nam","tu-kiem-tra"]]){
+   const match=pathname.match(new RegExp("/thpt-preview/sgk/lop-11/bo-sung/("+practice+"|"+end+")/?(?:index\\.html)?$"));if(!match)continue;
+   const part=match[1],mode=part===end?"selfcheck":"practice",prefix="SGK:G11:SUPPLEMENT:"+group+":";
+   return {grade:11,chapter:"SUPPLEMENT_"+group,roman:group.toLowerCase(),lessons:[],part,written:false,prefix,mode,supplement:group,collections:mode==="selfcheck"?[prefix+"SELF_CHECK"]:g11Supp[group].map(k=>prefix+k),path:"docs/thpt-preview/sgk/lop-11/bo-sung/"+part+".md"};
+  }
   const supplements=[
    ["EXP","bo-sung","luyen-tap-trai-nghiem","tu-kiem-tra-trai-nghiem",["EXP01","EXP02"],["CORE","PRACTICE","APPLICATION"]],
    ["YEAR","on-tap-cuoi-nam","luyen-tap","tu-kiem-tra",["YEAR"],["PRACTICE","APPLICATION"]]
@@ -177,7 +183,7 @@
   if(!contract||contract.written)fail("not an enabled public SGK learning route");
   // YEAR is a mixed public self-check. Keep its whole 31-response gate;
   // only completed IDs, never Written drafts or scores, enter the choice API.
-  if(mode==="selfcheck"&&(contract.supplement==="YEAR"||contract.grade===12&&contract.chapter==="CHI")){
+  if(mode==="selfcheck"&&(contract.grade===12&&(contract.supplement==="YEAR"||contract.chapter==="CHI"))){
    const expected=contract.supplement==="YEAR"?Array.from({length:16},(_,i)=>"THPT-G12-YE-W"+String(i+1).padStart(2,"0")):["THPT-G12-CHI-END-W01","THPT-G12-CHI-END-W02"];
    if(!Array.isArray(completedWritten)||completedWritten.length!==expected.length||new Set(completedWritten).size!==expected.length||expected.some(id=>!completedWritten.includes(id)))fail("complete all required Written responses before submitting");
   }else if(!Array.isArray(completedWritten)||completedWritten.length)fail("unexpected Written completion data");

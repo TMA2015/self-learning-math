@@ -87,6 +87,7 @@ const paragraph=(text,cls)=>{
  addText(p,text);return p;
 };
 const typeset=root=>{
+ if(window.SLMG11SupplementBank){window.SLMG11SupplementBank.typeset(root);return}
  if(window.MathJax&&typeof window.MathJax.typesetPromise==="function")
   window.MathJax.typesetPromise([root]).catch(()=>{});
 };
@@ -361,19 +362,19 @@ const practice=(root,bank,kind)=>{
  * numbered deck per PUBLIC original role. Multiple placements, no new IDs. */
 /* RELEASE Golden fix: native single-question dialog, no inline role panels. */
 const practiceHub=(root,bank,unit)=>{
- const golden=window.THPT_GOLDEN_RUNTIME;if(!golden)throw Error("GOLDEN_RUNTIME_MISSING: G11 supplement");
+ const golden=window.THPT_GOLDEN_RUNTIME,bridge=window.SLMG11SupplementBank;if(!golden)throw Error("GOLDEN_RUNTIME_MISSING: G11 supplement");
  miniNav(root);
  const experience=unit==="EXPERIENCE";
  const topics=experience?["E01","E02"]:bank.year.map(x=>x.id);
  header(root,experience?"SGK TRANG 99–104 · HOẠT ĐỘNG THỰC HÀNH":"SGK TRANG 105–109 · ÔN TẬP CUỐI NĂM",
    experience?"Core, Luyện tập, Vận dụng và Tự luận · Hai hoạt động":"Core, Luyện tập, Vận dụng và Tự luận · Mười chủ điểm");
- root.append(paragraph("Chọn chủ điểm và thẻ Core, Luyện tập, Vận dụng hoặc Tự luận. Mỗi lần một câu trong cửa sổ Golden; tự làm rồi nộp để đối chiếu. Không ghi điểm hoặc Skill Mastery."));
+ root.append(paragraph(bridge?"Chọn chủ điểm và thẻ Core, Luyện tập, Vận dụng hoặc Tự luận. Mỗi lần một câu; bài tương tác được chấm và ghi nhận kết quả, tự luận tự đối chiếu.":"Chọn chủ điểm và thẻ Core, Luyện tập, Vận dụng hoặc Tự luận. Mỗi lần một câu trong cửa sổ Golden; tự làm rồi nộp để đối chiếu. Không ghi điểm hoặc Skill Mastery."));
  const dialog=mk("dialog","thpt-r4-practice-dialog g11-supp-dialog");
  dialog.setAttribute("aria-label","Luyện tập Toán 11");
  const top=mk("header","thpt-r4-modal-top g11-supp-modal-head");
  const heading=mk("div");
  const title=mk("h2","","Core và Luyện tập");
- heading.append(mk("p","thpt-r4-modal-meta","LỚP 11 · TỰ LUYỆN · KHÔNG GHI ĐIỂM"),title);
+ heading.append(mk("p","thpt-r4-modal-meta",bridge?"LỚP 11 · TỰ LUYỆN":"LỚP 11 · TỰ LUYỆN · KHÔNG GHI ĐIỂM"),title);
  const close=mk("button","g11-supp-modal-close","Đóng ×");close.type="button";
  close.setAttribute("aria-label","Đóng cửa sổ bài tập");
  top.append(heading,close);
@@ -408,20 +409,26 @@ const practiceHub=(root,bank,unit)=>{
    ["SGK_APPLICATION","Vận dụng",topicFor(topic,bank).filter(q=>q.role==="SGK_APPLICATION"),"formative"],
    ["SGK_WRITTEN","Tự luận",bank.written.filter(q=>groupOf(q)===topic),"written"]
   ];
-  for(const [role,label,items,itemKind]of roles){
+  for(const [role,label,oldItems,itemKind]of roles){
+   const items=bridge&&itemKind==="formative"?bridge.collection(topic,role.replace(/^SGK_/,"")).map(id=>{const q=bank.items.find(q=>q.item_id===id);if(!q)throw Error("SGK G11 missing legacy identity "+id);return q}):oldItems;
    if(!items.length)continue;
    const card=mk("section","thpt-r4-practice-card");card.dataset.thptGrade="11";
    const copy=mk("div");
    copy.append(mk("p","thpt-r4-practice-card-kind",label),
     mk("strong","",(topicName[topic]||topic)+" · "+label),
-    mk("small","",items.length+" câu · "+(role==="SGK_WRITTEN"?"Rubric /4":"Một câu mỗi lần")+" · Tự đối chiếu"));
+    mk("small","",items.length+" câu · "+(role==="SGK_WRITTEN"?"Rubric /4":"Một câu mỗi lần")+(bridge&&itemKind==="formative"?" · Chấm điểm":" · Tự đối chiếu")));
    const button=mk("button","thpt-r4-practice-open","✎ Mở "+label);
    button.type="button";button.dataset.g11SuppOpen=topic+"-"+role;
    button.setAttribute("aria-haspopup","dialog");button.setAttribute("aria-expanded","false");
    card.append(copy,button);grid.append(card);
    const panel=mk("section","g11-supp-role-panel");
    panel.dataset.g11SuppTopic=topic;panel.dataset.g11SuppRole=role;
-   const questions=items.map((q,n)=>exerciseCard(q,itemKind,n+1,bank.help.find(h=>h.return_item===q.item_id)));
+   const questions=items.map((q,n)=>{
+    if(!bridge||itemKind==="written")return exerciseCard(q,itemKind,n+1,bank.help.find(h=>h.return_item===q.item_id));
+    const card=mk("section","g11-supp-exercise");card.id=idAnchor(q.item_id);card.dataset.canonicalItem=q.item_id;card.dataset.exposureRole=role;
+    const render=()=>{bridge.render(card,q.item_id,render);const h=bank.help.find(h=>h.return_item===q.item_id)||bank.help.find(h=>h.outcome_id===q.outcome_id);if(h){const d=mk("details","g11-supp-help g11-supp-modal-help"),list=mk("ol");d.append(mk("summary","","Khi gặp khó khăn · Hướng dẫn D6"));for(const step of h.steps){const li=mk("li");addText(li,step);list.append(li)}d.append(list);d.addEventListener("toggle",()=>{if(d.open){bridge.assist(q.item_id);typeset(d)}});card.append(d)}};
+    render();return card;
+   });
    questions.forEach(q=>panel.append(q));
    compactDeck(panel,questions,label);
    const entry={topic,label,role,button,panel,questions};
@@ -436,13 +443,14 @@ const practiceHub=(root,bank,unit)=>{
  const restore=()=>{
   const hash=decodeURIComponent(location.hash.replace(/^#/,""));
   const entry=panels.find(p=>p.questions.some(q=>q.id===hash));
-  if(entry)openPanel(entry);
+  if(entry){openPanel(entry);if(bridge){const index=entry.questions.findIndex(q=>q.id===hash);entry.panel.querySelectorAll(".g11-supp-deck-number")[index]?.click()}}
  };
  restore();window.addEventListener("hashchange",restore);
  typeset(root);
 };
 const selfCheck=(root,bank,unit)=>{
  miniNav(root);
+ if(window.SLMG11SupplementBank){header(root,"TOÁN 11 · SGK TẬP HAI","Tự kiểm tra");window.SLMG11SupplementBank.mountEnd(root);return}
  const picked=[];const seen=new Set();
  const isExp=unit==="EXPERIENCE";
  for(const q of bank.items){
@@ -491,6 +499,7 @@ const start=async()=>{
   if(bank.packet_id!=="G11-SGK-SUPPLEMENT-P99-P109-R00"
     ||bank.items.length!==52||bank.written.length!==16||bank.help.length!==23
     ||bank.figures.length!==8||bank.examples.length!==28)throw Error("Snapshot mismatch");
+  if(document.getElementById("slm-sgk-public-bank")&&!window.SLMG11SupplementBank)throw Error("SGK G11 bank bridge missing");
   root.replaceChildren();root.dataset.g11SuppBound="true";
   if(view==="E01"||view==="E02"||view==="YEAR")course(root,bank,view);
   else if(view==="EXP_PRACTICE")practiceHub(root,bank,"EXPERIENCE");
@@ -500,6 +509,7 @@ const start=async()=>{
   else if(view==="SELFCHECK_EXP")selfCheck(root,bank,"EXPERIENCE");
   else if(view==="SELFCHECK")selfCheck(root,bank,"YEAR");
   else throw Error("Unknown learner page");
+  if(window.SLMG11SupplementBank)window.SLMG11SupplementBank.ready();
   const hash=decodeURIComponent(location.hash.slice(1));
   if(hash){const target=document.getElementById(hash);if(target)requestAnimationFrame(()=>target.scrollIntoView({block:"start"}))}
  }catch(err){

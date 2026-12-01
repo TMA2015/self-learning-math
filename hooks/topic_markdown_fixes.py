@@ -336,6 +336,34 @@ def on_post_page(output, page, config, **kwargs):
                 if count != 1:
                     raise RuntimeError("SGK supplement cache binding mismatch: " + src + " " + asset)
             return output.replace("</body>", '\n<script type="application/json" id="slm-sgk-public-bank">' + payload + '</script>\n</body>', 1)
+    if os.environ.get("SLM_SGK_G11_SUPPLEMENT_PREVIEW") == "1":
+        supplement_routes = {
+            "thpt-preview/sgk/lop-11/bo-sung/luyen-tap-trai-nghiem.md": ("EXP", "practice", "thpt-g11-supplement-p99-p109-r00.js"),
+            "thpt-preview/sgk/lop-11/bo-sung/tu-kiem-tra-trai-nghiem.md": ("EXP", "selfcheck", "thpt-g11-supplement-p99-p109-r00.js"),
+            "thpt-preview/sgk/lop-11/bo-sung/luyen-tap-on-tap-cuoi-nam.md": ("YEAR", "practice", "thpt-g11-supplement-p99-p109-r00.js"),
+            "thpt-preview/sgk/lop-11/bo-sung/tu-kiem-tra.md": ("YEAR", "selfcheck", "thpt-g11-supplement-p99-p109-r00.js"),
+        }
+        if src in supplement_routes:
+            group, mode, consumer = supplement_routes[src]
+            cache_key = (11, "SUPPLEMENT_" + group, mode)
+            if cache_key not in _SGK_G10_CANDIDATES:
+                _SGK_G10_CANDIDATES[cache_key] = _topic_bank_module().build_sgk_g11_supplement_candidate(group, mode)
+            record = dict(_SGK_G10_CANDIDATES[cache_key], status="SGK_PUBLIC_BANK")
+            payload = json.dumps(record, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+            payload = payload.replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
+            if output.count("</body>") != 1 or 'id="slm-sgk-public-bank"' in output:
+                raise RuntimeError("SGK supplement projection boundary mismatch: " + src)
+            from pathlib import Path
+            import hashlib
+            root = Path(__file__).resolve().parents[1] / "docs"
+            for name in ("thpt-golden-runtime-v1.js", "thpt-topic01-release-tabs-v1.js", consumer):
+                asset = "assets/javascripts/" + name
+                version = hashlib.sha256((root / asset).read_bytes()).hexdigest()[:16]
+                pattern = r'(src="[^"]*' + re.escape(asset) + r')(?:\?v=[a-f0-9]{16})?"'
+                output, count = re.subn(pattern, lambda m: m[1] + "?v=" + version + '"', output)
+                if count != 1:
+                    raise RuntimeError("SGK supplement cache binding mismatch: " + src + " " + asset)
+            return output.replace("</body>", '\n<script type="application/json" id="slm-sgk-public-bank">' + payload + '</script>\n</body>', 1)
     for grade, chapter in ([(g,c) for g in (10,11) for c in ("CHI","CHII","CHIII","CHIV","CHV","CHVI","CHVII","CHVIII","CHIX")] +
                            [(12,c) for c in ("CHI","CHII","CHIII","CHIV","CHV","CHVI")]):
         pilot = grade == 10 and chapter in ("CHI", "CHII")
