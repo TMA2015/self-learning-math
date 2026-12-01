@@ -308,7 +308,7 @@ def on_post_page(output, page, config, **kwargs):
     # are approved. Production and other SGK chapters remain unchanged.
     import os
     for grade, chapter in ([(g,c) for g in (10,11) for c in ("CHI","CHII","CHIII","CHIV","CHV","CHVI","CHVII","CHVIII","CHIX")] +
-                           [(12,c) for c in ("CHI","CHII","CHIII","CHIV","CHVI")]):
+                           [(12,c) for c in ("CHI","CHII","CHIII","CHIV","CHV","CHVI")]):
         pilot = grade == 10 and chapter in ("CHI", "CHII")
         flag = f"SLM_SGK_G10_{chapter}_PREVIEW" if pilot else f"SLM_SGK_G{grade}_END_BATCH_PREVIEW"
         cache_key = (grade,chapter)
@@ -319,10 +319,10 @@ def on_post_page(output, page, config, **kwargs):
         practice_batch = practice_batch or (grade==11 and chapter in ("CHI","CHII","CHIII","CHIV","CHV","CHVI","CHVII","CHVIII","CHIX")
                           and os.environ.get("SLM_SGK_G11_PRACTICE_BATCH_PREVIEW")=="1"
                           and path==_topic_bank_module().sgk_g11_practice_route(chapter))
-        practice_batch = practice_batch or (grade==12 and chapter in ("CHI","CHII","CHIII")
+        practice_batch = practice_batch or (grade==12 and chapter in ("CHI","CHII","CHIII","CHIV","CHV","CHVI")
                           and os.environ.get("SLM_SGK_G12_PRACTICE_BATCH_PREVIEW")=="1"
                           and path==_topic_bank_module().sgk_g12_practice_route(chapter))
-        if grade==12 and chapter=="CHI" and not practice_batch:
+        if grade==12 and chapter in ("CHI","CHV") and not practice_batch:
             continue
         if not practice_batch and os.environ.get(flag) != "1":
             continue

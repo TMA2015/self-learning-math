@@ -83,12 +83,23 @@ function mount(root,bank,{chapter}={}){
  const bridge=document.getElementById("slm-sgk-public-bank")?window.SLMG12PracticeBank:null;
  if(document.getElementById("slm-sgk-public-bank")&&(!bridge||bridge.chapter!==chapter))throw Error("SGK_BANK_G12_BRIDGE_HOLD");
  const oldGroups=bridge?details.map(old=>({old,ids:[...old.querySelectorAll("[data-canonical-item]")].map(x=>x.dataset.canonicalItem)})):null;
+ let addedCount=0;
  if(bridge){
   const originalIds=oldGroups.flatMap(g=>g.ids),interactive=bridge.ids();
-  const isWritten=q=>["WRITTEN","ANCHOR_TAG"].includes(q?.role);
+  const isWritten=q=>["WRITTEN","ANCHOR_TAG","SGK_WRITTEN"].includes(q?.role);
+  const added=interactive.filter(id=>!originalIds.includes(id));
   if(new Set(originalIds).size!==originalIds.length||originalIds.length!==expected[chapter][1]||
-    interactive.some(id=>!originalIds.includes(id)||isWritten(original.get(id)))||
+    interactive.some(id=>isWritten(original.get(id)))||
     originalIds.some(id=>!interactive.includes(id)&&!isWritten(original.get(id))))throw Error("SGK_BANK_G12_SOURCE_JOIN_HOLD");
+  for(const id of added){
+   const p=bridge.placement(id),ref=p?.candidate_use?.legacy_d6_reference_item,exemplar=original.get(ref);
+   if(original.has(id)||p?.role!=="SGK_CORE"||p.optional||!exemplar||!originalIds.includes(ref)||isWritten(exemplar)||exemplar.outcome_id!==p.skill_id)throw Error("SGK_BANK_G12_ADDITION_HOLD "+id);
+   // Metadata for modal grouping and legacy D6 lookup only. Stem, answer,
+   // hint and solution come exclusively from the new canonical record.
+   original.set(id,{item_id:id,lesson_id:exemplar.lesson_id,outcome_id:exemplar.outcome_id,role:"SGK_CORE"});
+  }
+  addedCount=added.length;
+  if(addedCount!==({IV:3,V:2}[chapter]||0))throw Error("SGK_BANK_G12_ADDITION_COUNT_HOLD");
  }
  const dialog=el("dialog","thpt-r4-practice-dialog thpt-g12-golden-dialog");
  dialog.dataset.g12GoldenDialog=chapter;
@@ -111,7 +122,8 @@ function mount(root,bank,{chapter}={}){
   card.dataset.thptCanonicalItem=q.item_id;card.dataset.thptExposureRole=placement?.role||q.placement||q.role||"";
   let actions,state,solution,feedback;
   if(interactive){
-   if(placement.collection.endsWith(":APPLICATION"))card.append(el("p","","Vận dụng"));
+   if(placement.optional)card.append(el("p","","Mở rộng tự chọn, không bắt buộc"));
+   else if(placement.collection.endsWith(":APPLICATION"))card.append(el("p","","Vận dụng"));
    bridge.render(card,q.item_id,render);
    actions=card.querySelector(".thpt-r4-formative-actions");
   }else{
@@ -215,7 +227,7 @@ function mount(root,bank,{chapter}={}){
   const match=/^b(\d{2})-(core|practice|optional)$/.exec(old.id);if(!match)throw Error("G12 Golden: unexpected group "+old.id);
   const lesson="B"+match[1],practice=match[2]!=="core",optional=match[2]==="optional";
   const legacyIds=[...old.querySelectorAll("[data-canonical-item]")].map(x=>x.dataset.canonicalItem);
-  const ids=bridge?[...bridge.group(lesson,practice),...legacyIds.filter(id=>!bridge.placement(id))]:legacyIds;
+  const ids=bridge?[...bridge.group(lesson,practice,optional),...legacyIds.filter(id=>!bridge.placement(id))]:legacyIds;
   if(!ids.length||new Set(ids).size!==ids.length)throw Error("G12 Golden: missing item placements");
   const items=ids.map(id=>{const q=original.get(id);if(!q||seen.has(id))throw Error("G12 Golden: invalid canonical "+id);seen.add(id);return q});
   if(chapter==="V"&&items.some(q=>Boolean(q.optional_after_b17)!==optional))throw Error("G12 Golden: O07 optional placement");
@@ -236,7 +248,7 @@ function mount(root,bank,{chapter}={}){
  // canonical data in bank.help, but remove duplicated on-page accordion markup.
  // Item-ID deep links continue to resolve through the existing modal mapping.
  for(const panel of root.querySelectorAll('details[class*="-hub-help"]'))panel.remove();
- if(seen.size!==expected[chapter][1])throw Error("G12 Golden: missing source items "+seen.size);
+ if(seen.size!==expected[chapter][1]+addedCount)throw Error("G12 Golden: missing source items "+seen.size);
  if(bridge)bridge.ready(seen.size-bridge.ids().length);
  const follow=()=>{
   const hash=decodeURIComponent(location.hash.slice(1)).toLowerCase();

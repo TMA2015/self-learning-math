@@ -142,7 +142,7 @@
     return {grade:11,chapter,roman,lessons,part:"tu-kiem-tra-chuong",written:false,prefix,mode:"selfcheck",collections:[prefix+"SELF_CHECK"],path:"docs/thpt-preview/sgk/lop-11/chuong-"+roman+"/tu-kiem-tra-chuong.md"};
    }
   }
-  const g12Practice=[["CHI","i",[1,2,3,4,5]],["CHII","ii",[6,7,8]],["CHIII","iii",[9,10]]];
+  const g12Practice=[["CHI","i",[1,2,3,4,5]],["CHII","ii",[6,7,8]],["CHIII","iii",[9,10]],["CHIV","iv",[11,12,13]],["CHV","v",[14,15,16,17]],["CHVI","vi",[18,19]]];
   for(const [chapter,roman,lessons] of g12Practice){
    if(new RegExp("/thpt-preview/sgk/lop-12/chuong-"+roman+"/luyen-tap/?(?:index\\.html)?$").test(pathname)){
     const prefix="SGK:G12:"+chapter+":";

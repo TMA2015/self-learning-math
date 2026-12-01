@@ -281,6 +281,10 @@ const bankReview=(root,item,result,placement=null,includeLink=true,sgkEnd=false,
 };
 const bankReviewLink=(item,placement=null)=>{
  if(sgkActive()){
+  if(sgkRoute.grade===12&&sgkRoute.mode==="practice"&&placement?.optional){
+   const a=el("a","thpt-r4-remediation-link","↶ Ôn lại kiến thức mở rộng sau Bài 17");
+   a.href="../mo-rong-sau-bai-17/";return a;
+  }
   const target=placement?.candidate_use?.legacy_d6_return_item;
   if(sgkRoute.grade===12&&target){
    const a=el("a","thpt-r4-remediation-link","↶ Ôn lại Core và hướng dẫn D6");
@@ -710,10 +714,10 @@ function initSgkBank(){
    chapter:label,
    ids:()=>[...byId.keys()],
    placement:id=>byId.get(id),
-   group:(lesson,practice)=>[...(raw.placements[sgkRoute.prefix+lesson+":"+(practice?"PRACTICE":"CORE")]||[]),...(practice?raw.placements[sgkRoute.prefix+lesson+":APPLICATION"]||[]:[])].map(p=>p.item_id),
+   group:(lesson,practice,optional=false)=>[...(raw.placements[sgkRoute.prefix+lesson+":"+(practice?"PRACTICE":"CORE")]||[]),...(practice?raw.placements[sgkRoute.prefix+lesson+":APPLICATION"]||[]:[])].filter(p=>Boolean(p.optional)===optional).map(p=>p.item_id),
    render:(card,id,again)=>{const p=byId.get(id);if(!p)throw Error("SGK_BANK_G12_ITEM_HOLD");cardContent(card,p,again);typeset(card)},
    assist:id=>{if(state[id])state[id].hints=Math.max(state[id].hints,1)},
-   ready:writtenCount=>{if(note)note.textContent=rows.length+" bài Core, Luyện tập và Vận dụng có ghi nhận kết quả; "+writtenCount+" bài tự luận tự đối chiếu, không chấm tự động.";article.dataset.sgkBankReady="1"}
+   ready:writtenCount=>{if(note)note.textContent=rows.length+" bài Core, Luyện tập và Vận dụng có ghi nhận kết quả"+(chapter==="CHV"?" (gồm 3 bài mở rộng tự chọn sau Bài 17)":"")+"; "+writtenCount+" bài tự luận tự đối chiếu, không chấm tự động.";article.dataset.sgkBankReady="1"}
   });
   return;
  }
