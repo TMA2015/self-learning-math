@@ -5,7 +5,7 @@
 // exercise real learner controls. The previously verified product is evidence,
 // never a reason to bypass a changed learner or protected boundary.
 const assert=require("node:assert/strict"),fs=require("node:fs"),path=require("node:path"),vm=require("node:vm"),crypto=require("node:crypto");
-const BASELINE="c41ba14ac14e9f380f3fad6c77adff2968bc37d6"; // 56 routes / 1384 SGK placements, 10/10 PASS
+const BASELINE="f057c13df5fca0e551d2f6be3133f5ee4bc8853a"; // product acceptance 46661859218, 10/10 PASS
 const BASE="e29ff0e16f18981d7453e12502196054c1ea8197"; // existing published Topic bank
 const QA="scripts/qa-thpt-exercise-release.cjs";
 const QA_PATHS=new Set([QA,".github/workflows/thpt-r4-preview-quality.yml","scripts/test-thpt-release-impact.cjs"]);
@@ -111,11 +111,12 @@ function contract(dir){
    };
    if(mode==="selfcheck"){
     assert.equal(qs.length,ps.length);const responses=Object.fromEntries(qs.map(q=>[q.item_id,q.interaction.correct_option_ids]));
-    const extra=isSgk&&c.supplement==="YEAR"?{completedWritten:read("docs/assets/data/thpt-g12-yearend-public-r00.json").items.filter(q=>q.role==="WRITTEN").map(q=>q.item_id)}:{};
+    const extra=isSgk&&c.supplement==="YEAR"?{completedWritten:read("docs/assets/data/thpt-g12-yearend-public-r00.json").items.filter(q=>q.role==="WRITTEN").map(q=>q.item_id)}:isSgk&&b.retained_written?{completedWritten:b.retained_written.map(q=>q.item_id)}:{};
     const old=e.values.get(key),partial={...responses};delete partial[qs[0].item_id];
     assert.throws(()=>submit({mode,collection,items:qs,submissionId:e.id(),responses:partial,...extra}));if(extra.completedWritten)assert.throws(()=>submit({mode,collection,items:qs,submissionId:e.id(),responses}));
     assert.equal(e.values.get(key),old);
     run(qs,{...responses,[qs[0].item_id]:wrong(qs[0])},qs.length-1,extra);run(qs,responses,qs.length,extra);
+    if(isSgk&&ps.some(p=>p.optional)){const required=ps.filter(p=>!p.optional).map(p=>b.items[p.item_id]);const optional=ps.find(p=>p.optional).item_id,before=e.w.load().questions[optional].attempted;run(required,Object.fromEntries(required.map(q=>[q.item_id,q.interaction.correct_option_ids])),required.length,extra);assert.equal(e.w.load().questions[optional].attempted,before,"optional skipped must not write");}
    }else for(const q of qs){run([q],{[q.item_id]:wrong(q)},0);run([q],{[q.item_id]:q.interaction.correct_option_ids},1,{assistance:{[q.item_id]:{hintsUsed:1,fullSolutionViewed:true}}})}
   }
  }
@@ -197,13 +198,16 @@ async function browser(dir,baselineDir,engine){
    const year=b.chapter==="SUPPLEMENT_YEAR",xp=b.chapter==="SUPPLEMENT_EXP";
    const shell=page.locator(topic?'[data-cd01-bank-active="selfcheck"]':year?"[data-g12-ye-selfcheck]":xp?"[data-g12-xp-selfcheck]":'[data-sgk-bank-active="selfcheck"]');
    await shell.waitFor({state:"visible"});assert.equal(await page.locator("[data-floating-ai]").count(),0,"AI Tutor must not be on self-check");const nav=shell.locator(".g10sc-jump-button,button[class*='-quiz-jump'],.g12-xp-jump-button"),final=shell.getByRole("button",{name:/^(?:Final Submit — )?Nộp bài$/});
-   const ids=year?read("docs/assets/data/thpt-g12-yearend-public-r00.json").items.map(q=>q.item_id):ps.map(p=>p.item_id);
+   const chi=!!b.retained_written,optional=ps.find(p=>p.optional),skipOptional=!!optional&&width!==820;
+   const ids=year?read("docs/assets/data/thpt-g12-yearend-public-r00.json").items.map(q=>q.item_id):[...ps].sort((a,b)=>Number(!!a.optional)-Number(!!b.optional)).map(p=>p.item_id).concat((b.retained_written||[]).map(q=>q.item_id));
    assert.equal(await nav.count(),ids.length,route);const before=await raw();await final.click();assert.equal(await raw(),before);
    const expected=[];
-   for(const p of ps){const q=b.items[p.item_id];await nav.nth(ids.indexOf(p.item_id)).click();const card=shell.locator(selector(p.item_id));await verify(card,q);assert.equal(await card.locator("details,[data-cd01-bank-review]").count(),0);const correct=p!==ps[0],answer=correct?q.interaction.correct_option_ids:wrong(q);await choose(card,answer);expected.push({id:q.item_id,version:q.content_version,correct,assisted:false,selected:ordered(answer)});assert.equal(await raw(),before)}
-   if(year){await final.click();assert.equal(await raw(),before);for(const id of ids.filter(id=>id.includes("-W"))){await nav.nth(ids.indexOf(id)).click();await shell.locator('[data-g12-ye-item="'+id+'"] textarea').fill("Tự giải để đối chiếu.");assert.equal(await raw(),before)}}
+   for(const p of ps){if(p.optional&&skipOptional)continue;const q=b.items[p.item_id];await nav.nth(ids.indexOf(p.item_id)).click();const card=shell.locator(selector(p.item_id));await verify(card,q);assert.equal(await card.locator("details,[data-cd01-bank-review]").count(),0);const correct=p!==ps[0],answer=correct?q.interaction.correct_option_ids:wrong(q);await choose(card,answer);expected.push({id:q.item_id,version:q.content_version,correct,assisted:false,selected:ordered(answer)});assert.equal(await raw(),before)}
+   if(year||chi){await final.click();assert.equal(await raw(),before);for(const id of (chi?b.retained_written.map(q=>q.item_id):ids.filter(id=>id.includes("-W")))){await nav.nth(ids.indexOf(id)).click();const card=shell.locator(chi?selector(id):'[data-g12-ye-item="'+id+'"]');assert.equal(await card.locator("[data-cd01-bank-review],.g12-ye-reveal").count(),0);await card.locator("textarea").fill("Tự giải để đối chiếu.");assert.equal(await raw(),before)}}
    await final.click();await shell.locator("[data-cd01-bank-review]").first().waitFor({state:year?"attached":"visible",timeout:3000}).catch(async()=>{await nav.nth(ids.indexOf(ps[0].item_id)).click();await shell.locator("[data-cd01-bank-review]").waitFor({state:"visible"})});await receipt(before,expected);
    for(const p of [ps[0],ps.at(-1)]){await nav.nth(ids.indexOf(p.item_id)).click();await visible(shell.locator(selector(p.item_id)),p.item_id+" submitted");assert.equal(await shell.locator("[data-cd01-bank-review]").count(),1)}
+   if(chi){const saved=await raw();for(const q of b.retained_written){await nav.nth(ids.indexOf(q.item_id)).click();const card=shell.locator(selector(q.item_id));assert(await card.locator("textarea").isDisabled());assert((await card.locator("[data-cd01-bank-review]").innerText()).includes("Tiêu chí tự đối chiếu"));await visible(card,q.item_id+" retained Written");assert.equal(await raw(),saved)}}
+   if(optional){const saved=await raw();await nav.nth(ids.indexOf(optional.item_id)).click();assert.equal(await shell.locator("[data-cd01-bank-review]").count(),1);if(skipOptional)assert((await shell.innerText()).includes("không tính điểm"));assert.equal(await raw(),saved)}
    if(year){const saved=await raw();for(const id of ids.filter(id=>id.includes("-W"))){await nav.nth(ids.indexOf(id)).click();const card=shell.locator('[data-g12-ye-item="'+id+'"]');assert(await card.locator("textarea").isDisabled());await card.getByRole("heading",{name:"Rubric tự đối chiếu /5",exact:true}).waitFor({state:"visible"});await visible(card,id+" END Written");assert.equal(await raw(),saved)}console.log(new Date().toISOString()+" PASS YEAR END retained Written "+engine+" "+width)}
   };
   // Known-good published Topic controls serve as a real reference, not a

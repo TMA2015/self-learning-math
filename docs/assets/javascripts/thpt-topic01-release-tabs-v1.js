@@ -191,7 +191,7 @@ const bankRich=(target,value)=>{
  for(const n of target.querySelectorAll(".ai-math-inline,.ai-math-display"))n.classList.add("arithmatex");
  // R01 G12 mixed Golden practice only. No global CSS, font scaling,
  // clipping, changes to Written/END/Topic, or opt-out markup.
- if(sgkActive()&&sgkRoute.grade===12&&(sgkRoute.supplement||sgkRoute.mode==="practice"&&sgkRoute.part==="luyen-tap")&&
+ if(sgkActive()&&sgkRoute.grade===12&&(sgkRoute.supplement||sgkRoute.mode==="practice"&&sgkRoute.part==="luyen-tap"||sgkRoute.mode==="selfcheck"&&["CHI","CHV"].includes(sgkRoute.chapter))&&
     target.tagName==="DIV"&&target.querySelector(".arithmatex")){
   target.dataset.sgkMathScroll="1";
   Object.assign(target.style,{minWidth:"0",maxWidth:"100%",overflowX:"auto"});
@@ -310,6 +310,7 @@ const bankReviewLink=(item,placement=null)=>{
    const a=el("a","thpt-r4-remediation-link","↶ Ôn lại kiến thức mở rộng sau Bài 17");
    a.href="../mo-rong-sau-bai-17/";return a;
   }
+  if(sgkRoute.grade===12&&sgkRoute.chapter==="CHV"&&placement?.optional){const a=el("a","thpt-r4-remediation-link","↶ Ôn lại phần mở rộng sau Bài 17");a.href="../luyen-tap/#b14-optional";return a;}
   const target=placement?.candidate_use?.legacy_d6_return_item;
   if(sgkRoute.grade===12&&target){
    const a=el("a","thpt-r4-remediation-link","↶ Ôn lại Core và hướng dẫn D6");
@@ -412,8 +413,14 @@ function bankKnowledge(root){
   const render=()=>{clearMath(card);card.replaceChildren();bankPracticeCard(card,item,state,render,p);typeset(card)};render();
  }
 }
-function bankSelfcheck(root,items,progress,nav,body,controls,prev,next,sgkCollection=null,skin=null,rows=null){
- let cursor=0,answers={},submission=bankSubmissionId(),result=null;
+function bankSelfcheck(root,items,progress,nav,body,controls,prev,next,sgkCollection=null,skin=null,rows=null,retainedWritten=[]){
+ let cursor=0,answers={},drafts={},submission=bankSubmissionId(),result=null;
+ const writtenById=new Map(retainedWritten.map(q=>[q.item_id,q])),rowById=new Map((rows||[]).map(p=>[p.item_id,p]));
+ const optional=q=>rowById.get(q.item_id)?.optional===true;
+ const written=q=>writtenById.has(q.item_id);
+ const filled=q=>written(q)?!!drafts[q.item_id]?.trim():!!answers[q.item_id]?.length;
+ const required=items.filter(q=>!optional(q));
+ const progressText=()=>"Câu "+(cursor+1)+" / "+items.length+" · Đã làm "+required.filter(filled).length+"/"+required.length+(optional(items[cursor])?" · Tự chọn, không bắt buộc":"");
  // Keep the Topic-only review CSS out of the SGK END shell.
  if(sgkCollection)root.dataset.sgkBankActive="selfcheck";
  else root.dataset.cd01BankActive="selfcheck";
@@ -423,17 +430,25 @@ function bankSelfcheck(root,items,progress,nav,body,controls,prev,next,sgkCollec
  const report=sgkCollection?el("section",skin?skin+"-answer":"g10sc-report"):null;
  if(report){report.hidden=true;report.setAttribute("role","status");root.append(report)}
  function render(){
-  const q=items[cursor];progress.textContent="Câu "+(cursor+1)+" / "+items.length+" · Đã chọn "+Object.values(answers).filter(a=>a.length).length+"/"+items.length;nav.replaceChildren();
-  items.forEach((it,j)=>{const b=el("button",(skin?skin+"-quiz-jump":"g10sc-jump-button")+(j===cursor?" is-current":""),String(j+1));b.type="button";b.setAttribute("aria-label","Đến câu "+(j+1));if(j===cursor)b.setAttribute("aria-current","true");b.dataset.answered=String(!!answers[it.item_id]?.length);b.onclick=()=>{cursor=j;render()};nav.append(b)});
+  const q=items[cursor];progress.textContent=progressText();nav.replaceChildren();
+  items.forEach((it,j)=>{const b=el("button",(skin?skin+"-quiz-jump":"g10sc-jump-button")+(j===cursor?" is-current":""),String(j+1));b.type="button";b.setAttribute("aria-label","Đến câu "+(j+1));if(j===cursor)b.setAttribute("aria-current","true");b.dataset.answered=String(filled(it));b.onclick=()=>{cursor=j;render()};nav.append(b)});
   clearMath(body);body.replaceChildren(el(skin?"h4":"h3","","Câu "+(cursor+1)+(skin?" / "+items.length:"")));body.dataset.thptCanonicalItem=q.item_id;body.dataset.cd01BankVersion=q.content_version;body.append(bankRich(el("div","g10sc-rich"),bankTopic==="CD01"?writtenLayout(q.stem,false,true):q.stem));
-  bankChoices(body,q,answers[q.item_id]||[],v=>{answers[q.item_id]=v;progress.textContent="Câu "+(cursor+1)+" / "+items.length+" · Đã chọn "+Object.values(answers).filter(a=>a.length).length+"/"+items.length;nav.children[cursor].dataset.answered=String(!!v.length)},!!result,!!sgkCollection);
-  if(result)bankReview(body,q,result.results.find(r=>r.item_id===q.item_id).correct,rows?.[cursor]||null,true,!!sgkCollection,skin);
+  const update=()=>{progress.textContent=progressText();nav.children[cursor].dataset.answered=String(filled(q))};
+  if(written(q)){
+   const draft=el("textarea",skin+"-input");draft.rows=4;draft.value=drafts[q.item_id]||"";draft.disabled=!!result;draft.setAttribute("aria-label","Lời giải của em");draft.oninput=()=>{drafts[q.item_id]=draft.value;update()};body.append(el("p","","Tự luận · tự đối chiếu, không chấm tự động"),draft);
+   if(result){const panel=el("section",skin+"-answer");panel.dataset.cd01BankReview="1";panel.append(el("h4","","Lời giải"),bankRich(el("div"),q.answer),el("h4","","Tiêu chí tự đối chiếu"),bankRich(el("div"),q.rubric));body.append(panel)}
+  }else{
+   bankChoices(body,q,answers[q.item_id]||[],v=>{answers[q.item_id]=v;update()},!!result,!!sgkCollection);
+   if(result){const p=rowById.get(q.item_id)||null,scored=result.results.find(r=>r.item_id===q.item_id);if(!scored&&optional(q))body.append(el("p","","Câu tự chọn chưa làm — không tính điểm."));const panel=bankReview(body,q,scored?.correct,p,!p?.candidate_use?.legacy_end_help,!!sgkCollection,skin);
+    if(p?.candidate_use?.legacy_end_help){const help=el("details");help.append(el("summary","","Hướng dẫn D6"),bankRich(el("div"),p.candidate_use.legacy_end_help));const link=el("button",skin+"-quiz-step","Quay lại câu ôn tập");link.type="button";link.onclick=()=>{cursor=items.findIndex(x=>x.item_id===p.candidate_use.legacy_d6_return_item);render()};help.append(link);panel.append(help)}
+   }
+  }
   prev.disabled=cursor===0;next.disabled=cursor===items.length-1;submit.hidden=!!result;retry.hidden=!result;typeset(body);
  }
  prev.onclick=()=>{if(cursor>0){cursor--;render()}};next.onclick=()=>{if(cursor<items.length-1){cursor++;render()}};
- submit.onclick=()=>{if(result)return;const missing=items.findIndex(q=>!answers[q.item_id]?.length);if(missing>=0){msg.textContent="Em chưa trả lời đủ. Hãy hoàn thành câu "+(missing+1)+".";cursor=missing;render();return}
-  try{const input={mode:"selfcheck",submissionId:submission,items,responses:answers};const r=sgkCollection?window.THPT_GOLDEN_RUNTIME.submitSgkChoices({...input,collection:sgkCollection}):window.THPT_GOLDEN_RUNTIME.submitTopicChoices(input);if(!r.saved){msg.textContent="Chưa lưu được kết quả. Em hãy thử lại.";return}result=r;const summary="Kết quả: "+r.correct+"/"+r.total+" câu đúng ("+Math.round(100*r.correct/r.total)+"%).";if(report){msg.textContent="";report.replaceChildren(el("h3","","Kết quả tự kiểm tra"),el("p","",summary));report.hidden=false}else msg.textContent=summary;render()}catch(e){msg.textContent="Chưa thể nộp bài. Em hãy kiểm tra lại."}};
- retry.onclick=()=>{answers={};submission=bankSubmissionId();result=null;cursor=0;msg.textContent="";if(report){report.hidden=true;report.replaceChildren()}render()};render();
+ submit.onclick=()=>{if(result)return;const missing=items.findIndex(q=>!optional(q)&&!filled(q));if(missing>=0){msg.textContent="Em chưa trả lời đủ. Hãy hoàn thành câu "+(missing+1)+".";cursor=missing;render();return}
+  try{const input={mode:"selfcheck",submissionId:submission,items:items.filter(q=>!written(q)),responses:answers,...(retainedWritten.length?{completedWritten:retainedWritten.filter(filled).map(q=>q.item_id)}:{})};const r=sgkCollection?window.THPT_GOLDEN_RUNTIME.submitSgkChoices({...input,collection:sgkCollection}):window.THPT_GOLDEN_RUNTIME.submitTopicChoices(input);if(!r.saved){msg.textContent="Chưa lưu được kết quả. Em hãy thử lại.";return}result=r;const summary="Kết quả: "+r.correct+"/"+r.total+" câu đúng ("+Math.round(100*r.correct/r.total)+"%).";if(report){msg.textContent="";report.replaceChildren(el("h3","","Kết quả tự kiểm tra"),el("p","",summary));report.hidden=false}else msg.textContent=summary;render()}catch(e){msg.textContent="Chưa thể nộp bài. Em hãy kiểm tra lại."}};
+ retry.onclick=()=>{answers={};drafts={};submission=bankSubmissionId();result=null;cursor=0;msg.textContent="";if(report){report.hidden=true;report.replaceChildren()}render()};render();
 }
 
 function initTopic01Practice(){
@@ -807,12 +822,14 @@ function initSgkBank(){
   if(requested){const g=groups.find(g=>g.rows.some(p=>p.item_id===requested));if(g)open(g,g.rows.findIndex(p=>p.item_id===requested))}
  }else if(part==="tu-kiem-tra-chuong"){
   const root=article.querySelector(grade===12?'[data-g12-'+chapter.toLowerCase()+'-selfcheck="END"]':'[data-g'+grade+'-chapter-selfcheck="'+chapter+'"]');if(!root)throw Error("SGK_BANK_END_HOLD");
-  if(note)note.textContent="Tự kiểm tra cuối chương. Em có thể chọn, đổi đáp án và chuyển câu; chỉ sau khi nộp toàn bài mới hiện kết quả, đáp án và lời giải.";
+  if(note)note.textContent=grade===12&&chapter==="CHI"?"Hoàn thành 10 câu trắc nghiệm và 2 bài tự luận trước khi nộp. Chỉ chấm trắc nghiệm; tự luận tự đối chiếu theo rubric.":grade===12&&chapter==="CHV"?"Hoàn thành 23 câu chính; câu mở rộng sau Bài 17 là tự chọn. Chỉ sau khi nộp mới hiện điểm, lời giải và D6.":"Tự kiểm tra cuối chương. Em có thể chọn, đổi đáp án và chuyển câu; chỉ sau khi nộp toàn bài mới hiện kết quả, đáp án và lời giải.";
+  if(grade===12&&chapter==="CHI")for(const p of article.querySelectorAll("p"))if(p.textContent.includes("Chỉ ghi dự đoán; không mở đáp án trước lượt nộp cuối."))p.textContent="Chỉ ghi dự đoán; không mở đáp án trước lượt nộp cuối. Sau Final Submit, xem kết quả trắc nghiệm, tự đối chiếu tự luận và ôn D6. Không đưa cùng câu đã xem vào bài RD1 độc lập.";
   const skin=grade===12?"g12-"+(chapter==="CHVI"?"chv":chapter.toLowerCase()):null;
   const progress=el("p",skin?skin+"-quiz-progress":"g10sc-progress"),nav=el(skin?"nav":"div",skin?skin+"-quiz-nav":"g10sc-jump"),body=el("section",skin?skin+"-item "+skin+"-selfcheck-item":"g10sc-body"),controls=el("div",skin?skin+"-quiz-controls":"g10sc-controls");
   const prev=el("button",skin?skin+"-quiz-step":"g10sc-button","Câu trước"),next=el("button",skin?skin+"-quiz-step":"g10sc-button","Câu tiếp");prev.type=next.type="button";
   controls.append(prev,next);root.replaceChildren(el(skin?"h3":"h2",skin?"":"g10sc-heading","Tự kiểm tra cuối chương "+label),el("p",skin?"":"g10sc-notice","Chọn đáp án cho các câu; chỉ sau khi nộp toàn bài mới hiện kết quả và lời giải."),progress,nav,body,controls);
-  root.dataset.g10scBound="true";bankSelfcheck(root,rows.map(record),progress,nav,body,controls,prev,next,collections[0],skin,skin?rows:null);
+  root.dataset.g10scBound="true";const displayRows=[...rows].sort((a,b)=>Number(!!a.optional)-Number(!!b.optional));const retained=raw.retained_written||[];
+  bankSelfcheck(root,[...displayRows.map(record),...retained],progress,nav,body,controls,prev,next,collections[0],skin,skin?rows:null,retained);
  }else if(written){
   const jobs=rows.map(p=>{
    const card=article.querySelector('[data-thpt-written-canonical="'+p.item_id+'"]'),h=card?.querySelector("h2");

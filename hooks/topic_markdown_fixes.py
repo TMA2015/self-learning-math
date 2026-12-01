@@ -351,8 +351,6 @@ def on_post_page(output, page, config, **kwargs):
         practice_batch = practice_batch or (grade==12 and chapter in ("CHI","CHII","CHIII","CHIV","CHV","CHVI")
                           and os.environ.get("SLM_SGK_G12_PRACTICE_BATCH_PREVIEW")=="1"
                           and path==_topic_bank_module().sgk_g12_practice_route(chapter))
-        if grade==12 and chapter in ("CHI","CHV") and not practice_batch:
-            continue
         if not practice_batch and os.environ.get(flag) != "1":
             continue
         module = _topic_bank_module()

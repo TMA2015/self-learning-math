@@ -1060,6 +1060,8 @@ def build_sgk_g11_end_candidate(chapter, items=None):
 
 # G12 reference-only END. CHI Written and CHV optional contracts are separate.
 _SGK_G12_END_PROFILES = {
+    "CHI": ("i", 10, "thpt-g12-chi-b01-b05"),
+    "CHV": ("v", 24, "thpt-g12-chv-b14-b17"),
     "CHII": ("ii", 16, "thpt-g12-chii-b06-b08"),
     "CHIII": ("iii", 12, "thpt-g12-chiii-b09-b10"),
     "CHIV": ("iv", 22, "thpt-g12-chiv-b11-b13"),
@@ -1069,13 +1071,13 @@ def sgk_g12_end_route(chapter):
     return f"docs/thpt-preview/sgk/lop-12/chuong-{_SGK_G12_END_PROFILES[chapter][0]}/tu-kiem-tra-chuong.md"
 
 def sgk_g12_end_legacy_script(chapter):
-    return f"assets/javascripts/{_SGK_G12_END_PROFILES[chapter][2]}-r00.js"
+    return f"assets/javascripts/{_SGK_G12_END_PROFILES[chapter][2]}-r{1 if chapter == 'CHV' else 0:02d}.js"
 
 def build_sgk_g12_end_candidate(chapter, items=None):
     items = record_map() if items is None else items
     _, count, base = _SGK_G12_END_PROFILES[chapter]
     path = sgk_g12_end_route(chapter)
-    legacy_path = f"docs/assets/data/{base}-public-r00.json"
+    legacy_path = f"docs/assets/data/{base}-public-r{1 if chapter == 'CHV' else 0:02d}.json"
     legacy = load(ROOT / legacy_path)
     assert legacy["mode"] == "CLIENT_SELF_CHECK_NO_MASTERY"
     assert (ROOT / path).read_text(encoding="utf-8").count(f'data-g12-{chapter.lower()}-selfcheck="END"') == 1
@@ -1084,7 +1086,7 @@ def build_sgk_g12_end_candidate(chapter, items=None):
     ps = sorted((p for p in all_places if p["collection"] == collection), key=lambda p:p["order"])
     assert len(ps) == count and [p["order"] for p in ps] == list(range(1,count+1))
     ids = [p["item_id"] for p in ps]
-    refs = legacy["end_references"]
+    refs = [q for q in legacy["items"] if q["role"] == "CLIENT_SELF_CHECK"] if chapter == "CHI" else legacy["end_references"]
     assert len(set(ids)) == count and ids == [r["item_id"] for r in refs]
     old_by_id = {q["item_id"]:q for q in legacy["items"]}
     assert len(old_by_id) == len(legacy["items"])
@@ -1093,18 +1095,22 @@ def build_sgk_g12_end_candidate(chapter, items=None):
         ident = p["item_id"]
         q,old = items[ident],old_by_id[ident]
         use = p.get("candidate_use") or {}
-        assert q["exercise_type"] == "INTERACTIVE" and not p.get("optional"), ident
+        assert q["exercise_type"] == "INTERACTIVE" and bool(p.get("optional")) == (chapter == "CHV" and bool(old.get("optional_after_b17"))), ident
         assert q["source"]["public_projection"]["path"] == legacy_path, ident
-        assert old["role"] in ("PRACTICE","SGK_APPLICATION") and old["outcome_id"] == ref["outcome_id"], ident
-        assert any(t["item_id"] == ident and t["collection"].startswith(f"SGK:G12:{chapter}:") and
-                   t["collection"].endswith((":CORE",":PRACTICE",":APPLICATION")) for t in all_places), ident
+        assert old["role"] in (("CLIENT_SELF_CHECK",) if chapter == "CHI" else ("PRACTICE","SGK_APPLICATION")) and old["outcome_id"] == ref["outcome_id"], ident
+        if chapter != "CHI":
+            assert any(t["item_id"] == ident and t["collection"].startswith(f"SGK:G12:{chapter}:") and
+                       t["collection"].endswith((":CORE",":PRACTICE",":APPLICATION")) for t in all_places), ident
         assert use.get("mode") == "INTERACTIVE_SELF_CHECK" and use.get("reveal") == "AFTER_WHOLE_SUBMISSION" and use.get("hints_before_submission") is False, ident
         help_rows = [h for h in legacy["help"] if h["outcome_id"] == old["outcome_id"]]
         assert len(help_rows) == 1, ident
         target = help_rows[0]["return_item"]
-        assert target in old_by_id and old_by_id[target]["role"] == "CORE", (ident,target)
-        assert any(t["item_id"] == target and t["collection"].startswith(f"SGK:G12:{chapter}:") and
-                   t["collection"].endswith((":CORE",":PRACTICE")) for t in all_places), (ident,target)
+        if chapter == "CHI":
+            assert target in ids and old_by_id[target]["role"] == "CLIENT_SELF_CHECK", (ident,target)
+        else:
+            assert target in old_by_id and old_by_id[target]["role"] == "CORE", (ident,target)
+            assert any(t["item_id"] == target and t["collection"].startswith(f"SGK:G12:{chapter}:") and
+                       t["collection"].endswith((":CORE",":PRACTICE")) for t in all_places), (ident,target)
         validate_choice(q)
         record = {k:q[k] for k in _PUBLIC_ITEM_FIELDS if k in q}
         if q.get("rubric"):
@@ -1113,9 +1119,25 @@ def build_sgk_g12_end_candidate(chapter, items=None):
         row = {k:p[k] for k in ("collection","order","item_id","skill_id") if k in p}
         row.update(role="SGK_PUBLIC_SELF_CHECK",candidate_use={"mode":"INTERACTIVE_SELF_CHECK",
                    "reveal":"AFTER_WHOLE_SUBMISSION","hints_before_submission":False,"legacy_d6_return_item":target})
+        if chapter == "CHV" and p.get("optional"):
+            row["optional"] = True
+        if chapter == "CHI":
+            row["candidate_use"]["legacy_end_help"] = help_rows[0]["body"]
         rows.append(row)
-    return {"schema":"slm-thpt-shared-exercise-projection-v1","status":"SGK_CANDIDATE_NOT_PUBLIC",
-            "grade":12,"chapter":chapter,"source_route":path,"items":records,"placements":{collection:rows}}
+    result = {"schema":"slm-thpt-shared-exercise-projection-v1","status":"SGK_CANDIDATE_NOT_PUBLIC",
+              "grade":12,"chapter":chapter,"source_route":path,"items":records,"placements":{collection:rows}}
+    if chapter == "CHI":
+        written = [q for q in legacy["items"] if q["lesson_id"] == "END" and q["role"].startswith("CLIENT_SELF_CHECK_WRITTEN")]
+        assert [q["item_id"] for q in written] == ["THPT-G12-CHI-END-W01","THPT-G12-CHI-END-W02"]
+        for q in written:
+            ident = q["item_id"]
+            assert q["stem"] and q["answer"] and q["rubric"] and items[ident]["exercise_type"] == "WRITTEN" and items[ident]["auto_grade"] is False
+            assert items[ident]["existing_library_projection"]["path"] == legacy_path
+            assert any(t["item_id"] == ident and t["collection"] == "SGK:G12:CHI:WRITTEN" for t in all_places)
+        result["retained_written"] = written
+    if chapter == "CHV":
+        assert [r["item_id"] for r in rows if r.get("optional")] == ["THPT-G12-B14-A07"]
+    return result
 
 # Same Golden practice shell, exact existing public sources. CHVI adds
 # B16's reviewed HTML bank and VII–IX application/optional placements.
@@ -1494,7 +1516,7 @@ def main():
                 total += len(payload["items"])
                 (out / ("sgk-g12-" + chapter.lower() + "-tu-kiem-tra-chuong-candidate.json")).write_text(
                     json.dumps(payload, ensure_ascii=False, sort_keys=True, indent=2) + "\n", encoding="utf-8")
-            assert total == 64
+            assert total == 98
             print("SGK_G12_END_BATCH_CANDIDATE_NOT_PUBLIC",total)
         if args.sgk_g10_practice_batch:
             out.mkdir(parents=True, exist_ok=True)

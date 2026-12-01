@@ -151,7 +151,7 @@
       path:"docs/thpt-preview/sgk/lop-12/chuong-"+roman+"/luyen-tap.md"};
    }
   }
-  const g12=[["CHII","ii",[6,7,8]],["CHIII","iii",[9,10]],["CHIV","iv",[11,12,13]],["CHVI","vi",[18,19]]];
+  const g12=g12Practice;
   for(const [chapter,roman,lessons] of g12){
    if(new RegExp("/thpt-preview/sgk/lop-12/chuong-"+roman+"/tu-kiem-tra-chuong/?(?:index\\.html)?$").test(pathname)){
     const prefix="SGK:G12:"+chapter+":";
@@ -177,9 +177,9 @@
   if(!contract||contract.written)fail("not an enabled public SGK learning route");
   // YEAR is a mixed public self-check. Keep its whole 31-response gate;
   // only completed IDs, never Written drafts or scores, enter the choice API.
-  if(contract.supplement==="YEAR"&&mode==="selfcheck"){
-   const expected=Array.from({length:16},(_,i)=>"THPT-G12-YE-W"+String(i+1).padStart(2,"0"));
-   if(!Array.isArray(completedWritten)||completedWritten.length!==16||new Set(completedWritten).size!==16||expected.some(id=>!completedWritten.includes(id)))fail("complete 16 Written responses before submitting YEAR");
+  if(mode==="selfcheck"&&(contract.supplement==="YEAR"||contract.grade===12&&contract.chapter==="CHI")){
+   const expected=contract.supplement==="YEAR"?Array.from({length:16},(_,i)=>"THPT-G12-YE-W"+String(i+1).padStart(2,"0")):["THPT-G12-CHI-END-W01","THPT-G12-CHI-END-W02"];
+   if(!Array.isArray(completedWritten)||completedWritten.length!==16||new Set(completedWritten).size!==16||expected.some(id=>!completedWritten.includes(id)))fail("complete all required Written responses before submitting");
   }else if(!Array.isArray(completedWritten)||completedWritten.length)fail("unexpected Written completion data");
   const allowed=contract.collections;
   if(mode!==contract.mode||!allowed.includes(collection))fail("SGK route/collection mismatch");
@@ -199,7 +199,10 @@
    if(rows.some(p=>p.role!=="SGK_PUBLIC_SELF_CHECK"||p.candidate_use?.mode!=="INTERACTIVE_SELF_CHECK"||
      p.candidate_use?.reveal!=="AFTER_WHOLE_SUBMISSION"||p.candidate_use?.hints_before_submission!==false)||
      Object.keys(assistance).length)fail("SGK selfcheck boundary");
-   selectedRows=rows;
+   if(contract.grade===12&&contract.chapter==="CHV"){
+    const optional=rows.filter(p=>p.optional===true);if(optional.length!==1||optional[0].item_id!=="THPT-G12-B14-A07")fail("CHV optional placement mismatch");
+    selectedRows=rows.filter(p=>!p.optional||Object.hasOwn(responses,p.item_id));
+   }else selectedRows=rows;
   }else{
    const ids=Object.keys(responses);
    if(ids.length!==1)fail("SGK formative submission requires one response");
