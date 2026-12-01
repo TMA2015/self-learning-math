@@ -213,7 +213,7 @@ async function browser(dir,baselineDir,engine){
   await end("/thpt-preview/chuyen-de/cd01/tu-kiem-tra/",topic,true);
   for(const [route,{b,affected,known}] of selected){
    const kind=family(b),ps=rows(b),representatives=affected&&width===820?ps:ps.filter((p,i)=>i===0||special.has(p.item_id));
-   if(kind.endsWith(":END")){await end(route,b);console.log("PASS PRODUCT UI "+engine+" "+width+" "+route);continue}
+   if(kind.endsWith(":END")){await end(route,b);console.log(new Date().toISOString()+" PASS PRODUCT UI "+engine+" "+width+" "+route);continue}
    if(kind.includes("SUPPLEMENT")){
     await sgkReady(route,b);
     for(const [collection,group] of Object.entries(b.placements)){
@@ -224,8 +224,21 @@ async function browser(dir,baselineDir,engine){
      await dlg.locator(".g12-xp-close").click();
     }
     // Retained Written is still a real task, never a scored choice.
-    const trigger=b.chapter==="SUPPLEMENT_EXP"?'[data-g12-xp-open="EXP01-SGK_WRITTEN"]':'[data-g12-ye-open="WRITTEN"]';
-    await page.locator(trigger).click();const dlg=page.locator("dialog.g12-xp-dialog[open]"),card=dlg.locator("[data-thpt-canonical-item]"),before=await raw();await card.locator("textarea").fill("Tự giải để đối chiếu.");await card.locator(".g12-xp-submit").click();await card.locator(".g12-xp-reveal h4").first().waitFor({state:"visible"});assert(/rubric/i.test(await card.locator(".g12-xp-reveal").innerText()));assert.equal(await raw(),before);await dlg.locator(".g12-xp-close").click();
+    const xp=b.chapter==="SUPPLEMENT_EXP",legacy=read("docs/assets/data/"+(xp?"thpt-g12-exp01-exp02-public-r01.json":"thpt-g12-yearend-public-r00.json"));
+    const trigger=xp?'[data-g12-xp-open="EXP01-SGK_WRITTEN"]':'[data-g12-ye-open="WRITTEN"]';
+    await page.locator(trigger).click();const dlg=page.locator("dialog.g12-xp-dialog[open]"),card=dlg.locator("[data-thpt-canonical-item]"),before=await raw();
+    const ident=await card.getAttribute("data-thpt-canonical-item"),source=legacy.items.find(q=>q.item_id===ident);
+    assert(source?.rubric&&["SGK_WRITTEN","WRITTEN"].includes(source.role),ident+" source rubric");
+    await card.locator(".g12-xp-submit").click();assert.equal(await card.locator(".g12-xp-reveal h4").count(),0,ident+" empty draft cannot reveal");assert.equal(await raw(),before);
+    await card.locator("textarea").fill("Tự giải để đối chiếu.");await card.locator(".g12-xp-submit").click();
+    const reveal=card.locator(".g12-xp-reveal"),heading=reveal.getByRole("heading",{name:xp?"Tiêu chí tự đối chiếu /5":"Rubric tự đối chiếu /5",exact:true});
+    await heading.waitFor({state:"visible"});
+    // Compare the actual rubric text with source. Remove only math spans,
+    // whose presentation is checked separately, and Markdown formatting.
+    const sourceText=source.rubric.split("\n").map(l=>l.trim().replace(/^\d+\.\s*/,"").replace(/^\-\s*/,"")).join(" ").replace(/\$[^$\n]+\$/g,"").replace(/\*\*/g,"").replace(/\x60/g,"").replace(/\s+/g," ").trim();
+    const rubric=await heading.evaluate(h=>{const n=h.nextElementSibling;if(!n)throw Error("missing rubric body");const clone=n.cloneNode(true);clone.querySelectorAll(".arithmatex,mjx-container").forEach(e=>e.remove());return (clone.matches("p")?clone.textContent:[...clone.querySelectorAll("p")].map(p=>p.textContent).join(" ")).replace(/\s+/g," ").trim()});
+    assert(sourceText.length>0&&rubric===sourceText,ident+" exact rubric text");
+    await visible(reveal,ident+" Written");assert.equal(await raw(),before);await dlg.locator(".g12-xp-close").click();
    }else if(kind.endsWith(":PRACTICE")){
     await sgkReady(route,b);
     const groups=new Map();
@@ -244,7 +257,7 @@ async function browser(dir,baselineDir,engine){
     await sgkReady(route,b);
     for(const p of representatives){const q=b.items[p.item_id],card=page.locator(selector(p.item_id));if(kind.endsWith(":FIRST_TRY")&&!await card.isVisible())await page.locator(".tabbed-labels label").filter({hasText:/^Kiến thức SGK$/}).first().click();if(q.exercise_type==="WRITTEN")await doWritten(card,q);else{const review=await doPractice(card,q),targets=p.candidate_use?.related_practice_item_ids||[];if(targets.length){assert.deepEqual(await review.locator("[data-cd01-d6-target]").evaluateAll(ns=>ns.map(n=>n.dataset.cd01D6Target)),targets);const before=await raw();await review.locator("[data-cd01-d6-target]").first().click();await page.locator("dialog[open] "+selector(targets[0])).waitFor({state:"visible"});assert.equal(await raw(),before);await sgkReady(route,b)}}}
    }
-   assert.deepEqual(errors,[],route);console.log("PASS PRODUCT UI "+engine+" "+width+" "+route);
+   assert.deepEqual(errors,[],route);console.log(new Date().toISOString()+" PASS PRODUCT UI "+engine+" "+width+" "+route);
   }
   await ctx.close();
  }
