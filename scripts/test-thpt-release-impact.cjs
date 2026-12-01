@@ -1194,9 +1194,9 @@ const SGK_AFFECTED_FAMILIES={
   "hooks/topic_markdown_fixes.py": "ca7897e0fd56ff110835c90d0728d7b6a3626985",
   "docs/assets/javascripts/thpt-golden-runtime-v1.js": "b31fc20f0a78e92c70c6fd8d6da47393bea7ec87",
   "docs/assets/javascripts/thpt-topic01-release-tabs-v1.js": "4ddf768bd5e07bbb636cd47b27be857523a342d9",
-  "docs/assets/javascripts/thpt-g12-exp01-exp02-r01.js": "8c8a4f25fa2ea3b4c2cb2512b345717a27acb9c1",
+  "docs/assets/javascripts/thpt-g12-exp01-exp02-r01.js": "1c994b31212434c0e406e091557820475af7032c",
   "docs/assets/javascripts/thpt-g12-yearend-r00.js": "60bfd039b4f7b276590dd81beeb0af6ae89c94ff",
-  "scripts/test-thpt-shared-bank-intake-browser.cjs": "66102b59db2dfc9668c5ea159d44733309cf6b76",
+  "scripts/test-thpt-shared-bank-intake-browser.cjs": "4e5114f46479363408452e02039fce6633bdcf7d",
   ".github/workflows/thpt-r4-preview-quality.yml": "45ba1b1733efea5a50c4e04ff14691ec221a9126"
 }
  }

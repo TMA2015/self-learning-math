@@ -81,7 +81,7 @@ const startPractice=(root,b)=>{
    if(help){
     const details=make("details","g12-xp-help");details.append(make("summary","","Khi gặp khó khăn · Hướng dẫn D6"));
     const list=make("ol","g12-xp-help-list");for(const s of help.steps)list.append(rich(make("li"),s.replace(/^\(\d\)\s*/,"").replace(/ Không ghi Mastery\.$/,"")));
-    details.append(list);details.addEventListener("toggle",()=>{if(details.open){bridge.assist(q.item_id);bridge.typeset(details)}});card.append(details);
+    details.append(list);details.addEventListener("toggle",()=>{if(details.open){bridge.assist(q.item_id);list.dataset.sgkD6Assistance="1";bridge.typeset(details)}});card.append(details);
    }
    stage.append(card);prev.disabled=current===0;next.disabled=current===group.length-1;bridge.typeset(card);return;
   }
@@ -138,14 +138,23 @@ const startPractice=(root,b)=>{
   }
   section.append(grid);root.append(section);
  }
- const m=location.hash.match(/^#(exp0[12])-([1-5])$/i);
- if(m){
+ const followAlias=()=>{
+  const m=location.hash.match(/^#(exp0[12])-([1-5])$/i);if(!m)return;
   const exp=m[1].toUpperCase(),id="THPT-G12-"+exp+"-C0"+m[2];
   const role=["CORE","SGK_PRACTICE","SGK_APPLICATION"].find(r=>groupFor(exp,r).some(q=>q.item_id===id));
   if(!role)fail("legacy alias "+id);
-  open(exp,role,groupFor(exp,role).findIndex(q=>q.item_id===id));
+  open(exp,role,groupFor(exp,role).findIndex(q=>q.item_id===id),root.querySelector('[data-g12-xp-open="'+exp+'-'+role+'"]'));
+ };
+ if(bridge){
+  window.addEventListener("hashchange",followAlias);
+  dlg.addEventListener("click",e=>{
+   const link=e.target.closest("a.thpt-r4-remediation-link");if(!link)return;
+   const target=new URL(link.href,location.href);
+   if(target.pathname!==location.pathname||!/^#exp0[12]-[1-5]$/i.test(target.hash))return;
+   e.preventDefault();history.replaceState(null,"",target.hash);followAlias();
+  });
  }
- bridge?.ready();
+ followAlias();bridge?.ready();
 };
 const startEnd=(root,b)=>{
  const bridge=getBridge("selfcheck");
