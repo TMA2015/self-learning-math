@@ -170,14 +170,38 @@ async function browser(dir,baselineDir,engine){
  const {sgk,topics}=projections(dir),previous=projections(baselineDir).sgk,selected=selectedRoutes(sgk,previous),base="http://127.0.0.1:8765",pw=require("playwright"),browser=await pw[engine].launch({headless:true});
  const selector=id=>'[data-thpt-canonical-item="'+id+'"]';
  try{for(const width of [390,820,1440]){
-  const ctx=await browser.newContext({viewport:{width,height:900}}),page=await ctx.newPage(),errors=[];
-  page.on("pageerror",e=>errors.push(e.message));
-  page.on("console",m=>{if(m.type()==="error"&&/HOLD|GOLDEN_RUNTIME|G12 EXP RELEASE|G12 YEAR_END RELEASE/.test(m.text()))errors.push(m.text())});
-  await ctx.route("**/*",r=>{const u=new URL(r.request().url());if(u.origin===base)return r.continue();const pre="/npm/mathjax@3/es5/";if(u.origin==="https://cdn.jsdelivr.net"&&u.pathname.startsWith(pre)){const f=path.resolve("node_modules/mathjax/es5",u.pathname.slice(pre.length));if(f.startsWith(path.resolve("node_modules/mathjax/es5")+path.sep)&&fs.existsSync(f)&&fs.statSync(f).isFile())return r.fulfill({path:f})}return r.abort()});
+  let ctx,page,expectedStorage;const errors=[];
+  const newPage=async()=>{page=await ctx.newPage();page.on("pageerror",e=>errors.push(e.message));page.on("console",m=>{if(m.type()==="error"&&/HOLD|GOLDEN_RUNTIME|G12 EXP RELEASE|G12 YEAR_END RELEASE/.test(m.text()))errors.push(m.text())})};
+  const newContext=async storageState=>{
+   ctx=await browser.newContext({viewport:{width,height:900},...(storageState?{storageState}:{})});
+   await ctx.route("**/*",r=>{const u=new URL(r.request().url());if(u.origin===base)return r.continue();const pre="/npm/mathjax@3/es5/";if(u.origin==="https://cdn.jsdelivr.net"&&u.pathname.startsWith(pre)){const f=path.resolve("node_modules/mathjax/es5",u.pathname.slice(pre.length));if(f.startsWith(path.resolve("node_modules/mathjax/es5")+path.sep)&&fs.existsSync(f)&&fs.statSync(f).isFile())return r.fulfill({path:f})}return r.abort()});
+   await newPage();
+  };
+  await newContext();
   const raw=()=>page.evaluate(k=>localStorage.getItem(k),key);
   // Wait for both existing local taxonomy loads before rapid QA navigation; keep page errors fatal.
   const settleObserver=async()=>{const state=await page.evaluate(async()=>{const observer=window.RoadmapTaxonomyV2Observer;if(!observer)return null;await observer.ready;const d=observer.debugSnapshot();return {ready:d.policy_ready,error:d.policy_error,extension:!!d.ct09_p1c2_extension,extensionError:d.ct09_p1c2_extension_error}});if(state)assert.deepEqual(state,{ready:true,error:null,extension:true,extensionError:null},"local taxonomy assets must load: "+page.url())};
-  const go=async url=>{if(page.url().startsWith(base+"/"))await settleObserver();const response=await page.goto(base+url,{waitUntil:"domcontentloaded"});assert(response?.ok(),url);await page.waitForFunction(()=>!!window.THPT_GOLDEN_RUNTIME&&!!window.RoadmapLearnerEvidence);await settleObserver();await page.evaluate(({k,data})=>{if(localStorage.getItem(k)===null)localStorage.setItem(k,JSON.stringify(data))},{k:key,data:seed()})};
+  // WebKit hit an internal navigation error after many MathJax/D6 journeys
+  // on 95b3a2c. Bound the browser document/context lifetime, not the test
+  // coverage. Preserve exact learner storage and fatal page errors across
+  // boundaries; no ignored navigation failure, retry, or skipped assertion.
+  const recycleWebKit=async()=>{
+   if(engine!=="webkit")return;
+   await settleObserver();assert.deepEqual(errors,[],page.url());
+   expectedStorage=await raw();assert(expectedStorage!==null,"lost learner evidence before context recycle");
+   const snapshot=await ctx.storageState();
+   await ctx.close();await newContext(snapshot);
+  };
+  const go=async url=>{
+   if(page.url().startsWith(base+"/")){
+    await settleObserver();assert.deepEqual(errors,[],page.url());
+    if(engine==="webkit"){expectedStorage=await raw();await page.close();await newPage()}
+   }
+   const response=await page.goto(base+url,{waitUntil:"domcontentloaded"});assert(response?.ok(),url);
+   await page.waitForFunction(()=>!!window.THPT_GOLDEN_RUNTIME&&!!window.RoadmapLearnerEvidence);await settleObserver();
+   if(expectedStorage!==undefined){assert.equal(await raw(),expectedStorage,"learner evidence across WebKit page/context boundary");expectedStorage=undefined}
+   await page.evaluate(({k,data})=>{if(localStorage.getItem(k)===null)localStorage.setItem(k,JSON.stringify(data))},{k:key,data:seed()})
+  };
   const visible=async(card,id)=>{
    await card.waitFor({state:"visible"});
    await card.evaluate(n=>n.dataset.productQa="active");
@@ -227,8 +251,9 @@ async function browser(dir,baselineDir,engine){
   await end("/thpt-preview/chuyen-de/cd01/tu-kiem-tra/",topic,true);
   // Run the changed YEAR renderer first, including the 16 retained Written records.
   for(const [route,{b,affected,known}] of [...selected].sort((a,b)=>Number(b[1].b.chapter==="SUPPLEMENT_YEAR")-Number(a[1].b.chapter==="SUPPLEMENT_YEAR"))){
+   await recycleWebKit();
    const kind=family(b),ps=rows(b),representatives=affected&&width===820?ps:ps.filter((p,i)=>i===0||special.has(p.item_id));
-   if(kind.endsWith(":END")){await end(route,b);console.log(new Date().toISOString()+" PASS PRODUCT UI "+engine+" "+width+" "+route);continue}
+   if(kind.endsWith(":END")){await end(route,b);assert.deepEqual(errors,[],route);console.log(new Date().toISOString()+" PASS PRODUCT UI "+engine+" "+width+" "+route);continue}
    if(b.grade===11&&kind.includes("SUPPLEMENT")){
     await sgkReady(route,b);
     for(const [collection,group] of Object.entries(b.placements)){
@@ -294,7 +319,7 @@ async function browser(dir,baselineDir,engine){
    }
    assert.deepEqual(errors,[],route);console.log(new Date().toISOString()+" PASS PRODUCT UI "+engine+" "+width+" "+route);
   }
-  await ctx.close();
+  assert.deepEqual(errors,[],page.url());await ctx.close();
  }
  }finally{await browser.close()}
  console.log("PASS PRODUCT BROWSER "+engine+" selected="+selected.size+"; all changed projections plus representative existing families and known regressions");

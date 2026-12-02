@@ -638,7 +638,7 @@ jobs:
     name: Exercise bank product acceptance (no deploy)
     if: github.event_name == 'pull_request' && github.event.pull_request.number == 1150
     runs-on: ubuntu-24.04
-    timeout-minutes: 25
+    timeout-minutes: 55
     steps:
       - uses: actions/checkout@v4
         with:
