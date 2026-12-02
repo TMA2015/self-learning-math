@@ -359,6 +359,13 @@ def on_post_page(output, page, config, **kwargs):
                 output, count = re.subn(pattern, lambda m: m[1] + "?v=" + version + '"', output)
                 if count != 1:
                     raise RuntimeError("SGK supplement cache binding mismatch: " + src + " " + asset)
+            if mode == "practice":
+                asset = "assets/stylesheets/thpt-g12-exp01-exp02-r01.css"
+                version = hashlib.sha256((root / asset).read_bytes()).hexdigest()[:16]
+                pattern = r'(href="[^"]*' + re.escape(asset) + r')(?:\?v=[a-f0-9]{16})?"'
+                output, count = re.subn(pattern, lambda m: m[1] + "?v=" + version + '"', output)
+                if count != 1:
+                    raise RuntimeError("SGK supplement CSS cache binding mismatch: " + src)
             return output.replace("</body>", '\n<script type="application/json" id="slm-sgk-public-bank">' + payload + '</script>\n</body>', 1)
     if _sgk_preview_enabled("SLM_SGK_G11_SUPPLEMENT_PREVIEW"):
         supplement_routes = {
@@ -387,6 +394,13 @@ def on_post_page(output, page, config, **kwargs):
                 output, count = re.subn(pattern, lambda m: m[1] + "?v=" + version + '"', output)
                 if count != 1:
                     raise RuntimeError("SGK supplement cache binding mismatch: " + src + " " + asset)
+            if mode == "practice":
+                asset = "assets/stylesheets/thpt-g11-supplement-p99-p109-r00.css"
+                version = hashlib.sha256((root / asset).read_bytes()).hexdigest()[:16]
+                pattern = r'(href="[^"]*' + re.escape(asset) + r')(?:\?v=[a-f0-9]{16})?"'
+                output, count = re.subn(pattern, lambda m: m[1] + "?v=" + version + '"', output)
+                if count != 1:
+                    raise RuntimeError("SGK supplement CSS cache binding mismatch: " + src)
             return output.replace("</body>", '\n<script type="application/json" id="slm-sgk-public-bank">' + payload + '</script>\n</body>', 1)
     if _sgk_preview_enabled("SLM_SGK_G10_FIRST_TRY_PREVIEW") or _sgk_preview_enabled("SLM_SGK_G11_FIRST_TRY_PREVIEW") or _sgk_preview_enabled("SLM_SGK_G12_FIRST_TRY_PREVIEW") or _sgk_preview_enabled("SLM_SGK_WRITTEN_LIBRARY_PREVIEW"):
         module=_topic_bank_module()

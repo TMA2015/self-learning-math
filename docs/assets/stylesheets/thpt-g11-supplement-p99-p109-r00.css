@@ -119,3 +119,24 @@
 .g11-supp-dialog .g11-supp-deck-number,.g11-supp-dialog .g11-supp-deck-step{font-size:15px}
 .g11-supp-dialog .thpt-r4-eyebrow{font-size:13px}
 .g11-supp-dialog .g11-supp-deck-progress,.g11-supp-dialog .g11-supp-feedback{font-size:14px}
+
+/* #1091: canonical INTERACTIVE supplement modals only. Match the accepted
+ * R4 window and numbered navigation. Legacy/Written/END never set this marker.
+ * Keep the supplemental scrolling and D6/AI controls intact. */
+dialog.g11-supp-dialog[data-sgk-supplement-golden]{
+ width:min(860px,calc(100vw - 24px));max-width:860px;max-height:min(91vh,900px);
+ border:1px solid var(--md-default-fg-color--lightest);border-radius:18px;
+ box-shadow:0 20px 70px rgba(3,12,30,.35)
+}
+dialog.g11-supp-dialog[data-sgk-supplement-golden] .g11-supp-deck-jump{
+ display:flex;flex-wrap:wrap;gap:8px;overflow-x:visible
+}
+dialog.g11-supp-dialog[data-sgk-supplement-golden] .g11-supp-deck-number{
+ min-width:0;min-height:38px;padding:5px 12px;border-radius:8px
+}
+dialog.g11-supp-dialog[data-sgk-supplement-golden] .g11-supp-deck-number.is-current{
+ border-color:var(--md-accent-fg-color);font-weight:750;box-shadow:none
+}
+dialog.g11-supp-dialog[data-sgk-supplement-golden] .g11-supp-modal-main{
+ max-height:calc(min(91vh,900px) - 90px)
+}

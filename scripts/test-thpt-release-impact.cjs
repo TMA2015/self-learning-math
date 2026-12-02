@@ -1109,8 +1109,30 @@ function proveSgkDeployRecovery(){
 // #1091: public G12 modal parity only, with dedicated actual browser gate.
 const G12_PARITY_BASE="5de5a2c0667a5fab0e2eead4ca6153d766bb06cc";
 const G12_PARITY_FILES=new Set([".github/workflows/qa-pr.yml",".github/workflows/thpt-shared-bank-topic-intake.yml","scripts/test-thpt-release-impact.cjs",".github/workflows/thpt-r4-preview-quality.yml",".github/workflows/thpt-topic-rw1-math-qa.yml",".github/workflows/deploy.yml","scripts/qa-thpt-exercise-release.cjs","docs/assets/stylesheets/thpt-g12-golden-formative-modal-v1.css","docs/assets/javascripts/thpt-g12-golden-formative-modal-v1.js","hooks/topic_markdown_fixes.py"]);
-function isG12Parity(files,base){return base===G12_PARITY_BASE&&files.length===G12_PARITY_FILES.size&&new Set(files).size===files.length&&files.every(p=>G12_PARITY_FILES.has(p))}
+// Continue the same release lane, on the exact published chapter-modal base.
+const SUPPLEMENT_PARITY_BASE="d8fd64f142b13ebca9023f21a28b9842b17588dd";
+const SUPPLEMENT_PARITY_BLOBS={
+ "docs/assets/javascripts/thpt-g11-supplement-p99-p109-r00.js": "abdc92c7a735faba6fd45b9bb35953a967a74453",
+ "docs/assets/javascripts/thpt-g12-exp01-exp02-r01.js": "39c505667239a0f23cc185ccd597981d1cbc6ff6",
+ "docs/assets/javascripts/thpt-g12-yearend-r00.js": "6717ef2143703ce83d462ab6684649b01042538b",
+ "docs/assets/stylesheets/thpt-g11-supplement-p99-p109-r00.css": "5a40527a55aba2215433381c52eebe022086f064",
+ "docs/assets/stylesheets/thpt-g12-exp01-exp02-r01.css": "b1e5f49ed67270a54cc360e14a18ddfd1da02f5c",
+ "hooks/topic_markdown_fixes.py": "2dafe993b5115472adbfa8cadff7faf5aec0eaa9",
+ "scripts/qa-thpt-exercise-release.cjs": "35fbe3759bb21d0353c8811d913547e2770e8660",
+ ".github/workflows/thpt-r4-preview-quality.yml": "4754e20a19039500599f3d2c20a056df114f95a5"
+};
+const SUPPLEMENT_PARITY_FILES=new Set([...Object.keys(SUPPLEMENT_PARITY_BLOBS),"scripts/test-thpt-release-impact.cjs"]);
+function isG12Parity(files,base){const allowed=base===G12_PARITY_BASE?G12_PARITY_FILES:base===SUPPLEMENT_PARITY_BASE?SUPPLEMENT_PARITY_FILES:null;return !!allowed&&files.length===allowed.size&&new Set(files).size===files.length&&files.every(p=>allowed.has(p))}
+function proveSupplementParity(){
+ const git=(...args)=>require("node:child_process").execFileSync("git",args,{encoding:"utf8"}).trim();
+ assert.equal(process.env.BASE_SHA,SUPPLEMENT_PARITY_BASE);
+ const delta=git("diff","--no-renames","--name-only",SUPPLEMENT_PARITY_BASE,"HEAD").split("\n").filter(Boolean);
+ assert(isG12Parity(delta,process.env.BASE_SHA),"exact supplement modal geometry boundary");
+ for(const [p,sha] of Object.entries(SUPPLEMENT_PARITY_BLOBS))assert.equal(git("rev-parse","HEAD:"+p),sha,p);
+ console.log("PASS exact public supplement geometry scope; END, Written behavior, canonical source, Topic runtime, scorer and protected data unchanged");
+}
 function proveG12Parity(){
+ if(process.env.BASE_SHA===SUPPLEMENT_PARITY_BASE)return proveSupplementParity();
  const git=(...args)=>require("node:child_process").execFileSync("git",args,{encoding:"utf8"}).trim();
  assert.equal(process.env.BASE_SHA,G12_PARITY_BASE);
  const delta=git("diff","--no-renames","--name-only",G12_PARITY_BASE,"HEAD").split("\n").filter(Boolean);
@@ -1576,6 +1598,7 @@ function isSgkSourceOnlyQA(files,result){
 }
 function selfTest(){
  const parity=[...G12_PARITY_FILES];assert.equal(classify(parity,{base:G12_PARITY_BASE}).reason,"OWNER_1091_G12_GOLDEN_PARITY");assert.notEqual(classify(parity.slice(1),{base:G12_PARITY_BASE}).reason,"OWNER_1091_G12_GOLDEN_PARITY");assert.notEqual(classify(parity,{base:"wrong"}).reason,"OWNER_1091_G12_GOLDEN_PARITY");assert.equal(classify(parity,{base:G12_PARITY_BASE,manual:true}).impact,"FULL");for(const p of ["docs/assets/javascripts/learner-evidence-v1.js","docs/assets/data/assessment/private.json","mkdocs.yml"])assert.notEqual(classify([...parity,p],{base:G12_PARITY_BASE}).reason,"OWNER_1091_G12_GOLDEN_PARITY");
+ const supp=[...SUPPLEMENT_PARITY_FILES];assert.equal(classify(supp,{base:SUPPLEMENT_PARITY_BASE}).reason,"OWNER_1091_G12_GOLDEN_PARITY");assert.notEqual(classify(supp.slice(1),{base:SUPPLEMENT_PARITY_BASE}).reason,"OWNER_1091_G12_GOLDEN_PARITY");assert.notEqual(classify(supp,{base:G12_PARITY_BASE}).reason,"OWNER_1091_G12_GOLDEN_PARITY");assert.equal(classify(supp,{base:SUPPLEMENT_PARITY_BASE,manual:true}).impact,"FULL");for(const p of ["docs/assets/javascripts/learner-evidence-v1.js","docs/assets/data/assessment/private.json","mkdocs.yml"])assert.notEqual(classify([...supp,p],{base:SUPPLEMENT_PARITY_BASE}).reason,"OWNER_1091_G12_GOLDEN_PARITY");
  const gov=[...GOVERNANCE_20261128];
  assert.equal(classify(gov).reason,"EXACT_OWNER_GOVERNANCE_CONSOLIDATION_20261128");
  assert.equal(classify(gov,{manual:true}).impact,"FULL");
