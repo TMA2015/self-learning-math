@@ -131,6 +131,7 @@ const startPractice=(root,b)=>{
  const open=(r,trigger=null)=>{
   role=r;group=groupFor(role);
   if(!group.length)fail("Empty formative category "+role);
+  dialog.toggleAttribute("data-sgk-supplement-golden",!!bridge&&r!=="WRITTEN");
   current=0;show();lifecycle.open(trigger);
  };
  root.replaceChildren();root.dataset.g12YePracticeReady="true";

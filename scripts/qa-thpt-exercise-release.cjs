@@ -143,6 +143,7 @@ function assemble(dir,site){
   const assets=["thpt-golden-runtime-v1.js","thpt-topic01-release-tabs-v1.js"];
   if(b.grade===11&&b.chapter.startsWith("SUPPLEMENT_"))assets.push("thpt-g11-supplement-p99-p109-r00.js");else if(b.chapter==="SUPPLEMENT_EXP")assets.push("thpt-g12-exp01-exp02-r01.js");else if(b.chapter==="SUPPLEMENT_YEAR")assets.push("thpt-g12-yearend-r00.js");else{assets.push("thpt-r4-preview.js","thpt-g10-reviewed-selfcheck-v1.js","thpt-g11-reviewed-selfcheck-v1.js");if(b.grade===12&&route.endsWith("/luyen-tap/"))assets.push("thpt-g12-golden-formative-modal-v1.js")}
   for(const a of assets){const relative="assets/javascripts/"+a,hash=crypto.createHash("sha256").update(fs.readFileSync(path.join(site,relative))).digest("hex").slice(0,16);assert.equal(html.split(relative+"?v="+hash+'"').length-1,1,route+" "+relative)}
+  if(b.chapter.startsWith("SUPPLEMENT_")&&family(b).endsWith(":PRACTICE")){const relative="assets/stylesheets/"+(b.grade===11?"thpt-g11-supplement-p99-p109-r00.css":"thpt-g12-exp01-exp02-r01.css"),hash=crypto.createHash("sha256").update(fs.readFileSync(path.join(site,relative))).digest("hex").slice(0,16);assert.equal(html.split(relative+"?v="+hash+'"').length-1,1,route+" "+relative)}
   if(b.grade===12&&family(b)==="G12:PRACTICE"){const relative="assets/stylesheets/thpt-g12-golden-formative-modal-v1.css",hash=crypto.createHash("sha256").update(fs.readFileSync(path.join(site,relative))).digest("hex").slice(0,16);assert.equal(html.split(relative+"?v="+hash+'"').length-1,1,route+" "+relative)}
  }
  const walk=d=>{for(const f of fs.readdirSync(d,{withFileTypes:true})){const p=path.join(d,f.name);if(f.isDirectory())walk(p);else if(f.isFile()&&f.name.endsWith(".html")&&runtime(p,"utf8").includes('id="slm-sgk-public-bank"'))assert(expected.has(path.resolve(p)),"unexpected public bank "+p)}};
@@ -168,8 +169,8 @@ function selectedRoutes(current,previous){
  return result;
 }
 async function browser(dir,baselineDir,engine,parity=false){
- const {sgk,topics}=projections(dir),previous=projections(baselineDir).sgk,selected=parity?new Map([...sgk].filter(([,b])=>family(b)==="G12:PRACTICE").map(([route,b])=>[route,{b,affected:false,known:false}])):selectedRoutes(sgk,previous),base="http://127.0.0.1:8765",pw=require("playwright"),browser=await pw[engine].launch({headless:true});
- if(parity)assert.equal(selected.size,6,"all six G12 chapter practice routes");
+ const {sgk,topics}=projections(dir),previous=projections(baselineDir).sgk,supplement=parity==="supplement",selected=parity?new Map([...sgk].filter(([,b])=>supplement?family(b).includes("SUPPLEMENT")&&family(b).endsWith(":PRACTICE"):family(b)==="G12:PRACTICE").map(([route,b])=>[route,{b,affected:false,known:false}])):selectedRoutes(sgk,previous),base="http://127.0.0.1:8765",pw=require("playwright"),browser=await pw[engine].launch({headless:true});
+ if(parity)assert.equal(selected.size,supplement?4:6,supplement?"all four G11/G12 supplement practice routes":"all six G12 chapter practice routes");
  const selector=id=>'[data-thpt-canonical-item="'+id+'"]';
  try{for(const width of [390,820,1440]){
   let ctx,page,expectedStorage;const errors=[];
@@ -217,6 +218,8 @@ async function browser(dir,baselineDir,engine,parity=false){
   const choose=async(card,ids)=>{for(const id of ids)await card.locator('input[value="'+id+'"]').check()};
   const receipt=async(before,expected)=>{const a=JSON.parse(before),b=JSON.parse(await raw()),added=Object.keys(b.thpt_submission_receipts).filter(id=>!a.thpt_submission_receipts?.[id]);assert.equal(added.length,1);assert.deepEqual(b.thpt_submission_receipts[added[0]].items,expected);assert.equal(b.questions.OLD.correct,3)};
   const style=async(dialog)=>dialog.evaluate(n=>{const get=(sel,props)=>{const e=n.querySelector(sel);if(!e)throw Error("Missing Golden control "+sel);const s=getComputedStyle(e);return props.map(p=>s[p])};return {dialog:[Math.round(n.getBoundingClientRect().width),getComputedStyle(n).fontSize],body:get(".thpt-r4-modal-main",["padding","fontSize"]),nav:get(".thpt-r4-modal-question-nav button",["fontSize","padding","height","borderRadius"]),choices:get(".thpt-r4-formative-choice-group label",["fontSize","padding","lineHeight"]),submit:get(".thpt-r4-formative-submit",["fontSize","padding","minWidth","borderRadius"]),disclosure:get(".thpt-r4-formative-actions summary",["fontSize","padding","borderRadius"])}});
+  const geometry=async(dialog)=>dialog.evaluate(n=>{const nav=n.querySelector(".thpt-r4-modal-question-nav,.g11-supp-deck-jump,.g12-xp-jump"),button=nav?.querySelector("button");if(!button)throw Error("Missing numbered navigation");const s=getComputedStyle(n),ns=getComputedStyle(nav),bs=getComputedStyle(button);return {width:Math.round(n.getBoundingClientRect().width),maxHeight:s.maxHeight,radius:s.borderRadius,navGap:ns.gap,wrap:ns.flexWrap,minHeight:bs.minHeight,buttonRadius:bs.borderRadius}});
+  const supplementGeometry=async(dlg,reference,route)=>{await dlg.waitFor({state:"visible"});assert.equal(await dlg.getAttribute("data-sgk-supplement-golden"),"",route);assert.deepEqual(await geometry(dlg),reference,"same Golden window and numbered navigation "+route+" "+width)};
   const doPractice=async(card,q)=>{
    await verify(card,q);const button=card.locator(".thpt-r4-formative-submit"),feedback=card.locator(".cd01-submit-row [role=status]"),before=await raw();await button.click();assert.equal(await raw(),before);
    await choose(card,wrong(q));await button.click();assert.equal(await feedback.innerText(),"Sai.",q.item_id);
@@ -247,7 +250,7 @@ async function browser(dir,baselineDir,engine,parity=false){
   };
   // Known-good published Topic controls serve as a real reference, not a
   // separate historical suite. Sample shared formative and whole-submit.
-  await go("/thpt-preview/chuyen-de/cd10/luyen-tap/?item=THPT-G12-CHI-B01-C01");const goldenDialog=page.locator("dialog[open]");await goldenDialog.waitFor({state:"visible"});const goldenStyle=await style(goldenDialog);
+  await go("/thpt-preview/chuyen-de/cd10/luyen-tap/?item=THPT-G12-CHI-B01-C01");const goldenDialog=page.locator("dialog[open]");await goldenDialog.waitFor({state:"visible"});const goldenStyle=await style(goldenDialog),goldenGeometry=await geometry(goldenDialog);
   const topic=topics.get("cd01"),tp=topic.placements["TOPIC:CD01:PRACTICE"].find(p=>topic.items[p.item_id].exercise_type==="INTERACTIVE");
   await go("/thpt-preview/chuyen-de/cd01/luyen-tap/?item="+encodeURIComponent(tp.item_id));await doPractice(page.locator('dialog[open] '+selector(tp.item_id)),topic.items[tp.item_id]);
   await end("/thpt-preview/chuyen-de/cd01/tu-kiem-tra/",topic,true);
@@ -262,7 +265,7 @@ async function browser(dir,baselineDir,engine,parity=false){
      const [,scope,role]=collection.match(/:SUPPLEMENT:(?:EXP|YEAR):([^:]+):([^:]+)$/);
      if(b.chapter==="SUPPLEMENT_YEAR")await page.locator("#g11-supp-topic-button-"+scope.toLowerCase()).click();
      await page.locator('[data-g11-supp-open="'+scope+'-SGK_'+role+'"]').click();
-     const dlg=page.locator("dialog.g11-supp-dialog[open]"),nav=dlg.locator(".g11-supp-deck-number");assert.equal(await nav.count(),group.length);
+     const dlg=page.locator("dialog.g11-supp-dialog[open]"),nav=dlg.locator(".g11-supp-deck-number");assert.equal(await nav.count(),group.length);if(supplement)await supplementGeometry(dlg,goldenGeometry,route);
      for(const p of (affected&&width===820?group:group.slice(0,1))){await nav.nth(group.indexOf(p)).click();await doPractice(dlg.locator(selector(p.item_id)),b.items[p.item_id]);const link=dlg.locator(selector(p.item_id)+" > .thpt-r4-formative-actions .thpt-r4-remediation-link");assert((await link.getAttribute("href")).endsWith("#"+p.candidate_use.legacy_d6_return_item.toLowerCase()));}
      await dlg.locator(".g11-supp-modal-close").click();
     }
@@ -270,13 +273,13 @@ async function browser(dir,baselineDir,engine,parity=false){
     const written=legacy.written.filter(q=>b.chapter==="SUPPLEMENT_EXP"?q.item_id.includes("-SUPP-"):q.item_id.includes("-YR-"));
     const scope=b.chapter==="SUPPLEMENT_EXP"?"E01":"TRIG";
     if(scope==="TRIG")await page.locator("#g11-supp-topic-button-trig").click();
-    await page.locator('[data-g11-supp-open="'+scope+'-SGK_WRITTEN"]').click();const dlg=page.locator("dialog.g11-supp-dialog[open]"),card=dlg.locator("[data-thpt-canonical-item]:visible"),saved=await raw();assert.equal(await card.getAttribute("data-thpt-canonical-item"),written[0].item_id);await card.locator(".g11-supp-submit").click();assert.equal(await card.locator(".g11-supp-solution h4").count(),0);await card.locator("textarea").fill("Tự giải để đối chiếu.");await card.locator(".g11-supp-submit").click();await card.getByRole("heading",{name:"Rubric tự đối chiếu /4",exact:true}).waitFor({state:"visible"});assert.equal(await card.locator(".g11-supp-solution").getAttribute("data-sgk-written-version"),b.written_records[written[0].item_id].content_version);await visible(card,written[0].item_id+" canonical Written");assert.equal(await raw(),saved);await dlg.locator(".g11-supp-modal-close").click();
+    await page.locator('[data-g11-supp-open="'+scope+'-SGK_WRITTEN"]').click();const dlg=page.locator("dialog.g11-supp-dialog[open]"),card=dlg.locator("[data-thpt-canonical-item]:visible"),saved=await raw();if(supplement)assert.equal(await dlg.getAttribute("data-sgk-supplement-golden"),null,"Written retains its own modal");assert.equal(await card.getAttribute("data-thpt-canonical-item"),written[0].item_id);await card.locator(".g11-supp-submit").click();assert.equal(await card.locator(".g11-supp-solution h4").count(),0);await card.locator("textarea").fill("Tự giải để đối chiếu.");await card.locator(".g11-supp-submit").click();await card.getByRole("heading",{name:"Rubric tự đối chiếu /4",exact:true}).waitFor({state:"visible"});assert.equal(await card.locator(".g11-supp-solution").getAttribute("data-sgk-written-version"),b.written_records[written[0].item_id].content_version);await visible(card,written[0].item_id+" canonical Written");assert.equal(await raw(),saved);await dlg.locator(".g11-supp-modal-close").click();
    }else if(kind.includes("SUPPLEMENT")){
     await sgkReady(route,b);
     for(const [collection,group] of Object.entries(b.placements)){
      const [,scope,role]=collection.match(/:SUPPLEMENT:([^:]+):([^:]+)$/),xp=b.chapter==="SUPPLEMENT_EXP";
      const trigger=xp?'[data-g12-xp-open="'+scope+'-'+(role==="CORE"?"CORE":"SGK_"+role)+'"]':'[data-g12-ye-open="MCQ_'+role+'"]';
-     await page.locator(trigger).click();const dlg=page.locator("dialog.g12-xp-dialog[open]"),nav=dlg.locator(".g12-xp-jump-button");assert.equal(await nav.count(),group.length);
+     await page.locator(trigger).click();const dlg=page.locator("dialog.g12-xp-dialog[open]"),nav=dlg.locator(".g12-xp-jump-button");assert.equal(await nav.count(),group.length);if(supplement)await supplementGeometry(dlg,goldenGeometry,route);
      for(const p of (affected&&width===820?group:group.slice(0,1))){await nav.nth(group.indexOf(p)).click();await doPractice(dlg.locator(selector(p.item_id)),b.items[p.item_id])}
      await dlg.locator(".g12-xp-close").click();
     }
@@ -284,6 +287,7 @@ async function browser(dir,baselineDir,engine,parity=false){
     const xp=b.chapter==="SUPPLEMENT_EXP",legacy=read("docs/assets/data/"+(xp?"thpt-g12-exp01-exp02-public-r01.json":"thpt-g12-yearend-public-r00.json"));
     const trigger=xp?'[data-g12-xp-open="EXP01-SGK_WRITTEN"]':'[data-g12-ye-open="WRITTEN"]';
     await page.locator(trigger).click();const dlg=page.locator("dialog.g12-xp-dialog[open]"),card=dlg.locator("[data-thpt-canonical-item]"),before=await raw();
+    if(supplement)assert.equal(await dlg.getAttribute("data-sgk-supplement-golden"),null,"Written retains its own modal");
     const written=legacy.items.filter(q=>xp?q.role==="SGK_WRITTEN"&&q.lesson_id==="EXP01":q.role==="WRITTEN"),nav=dlg.locator(".g12-xp-jump-button");
     assert.equal(await nav.count(),written.length);
     for(const source of (xp?written.slice(0,1):written)){
@@ -324,7 +328,7 @@ async function browser(dir,baselineDir,engine,parity=false){
   assert.deepEqual(errors,[],page.url());await ctx.close();
  }
  }finally{await browser.close()}
- console.log(parity?"PASS G12 GOLDEN UI PARITY "+engine+" selected="+selected.size+"; six chapters and shared controls, scoring, Written": "PASS PRODUCT BROWSER "+engine+" selected="+selected.size+"; all changed projections plus representative existing families and known regressions");
+ console.log(supplement?"PASS SGK SUPPLEMENT GOLDEN GEOMETRY "+engine+" selected="+selected.size+"; four supplement practice routes, scoring, Written":parity?"PASS G12 GOLDEN UI PARITY "+engine+" selected="+selected.size+"; six chapters and shared controls, scoring, Written": "PASS PRODUCT BROWSER "+engine+" selected="+selected.size+"; all changed projections plus representative existing families and known regressions");
 }
 
 const SGK_FLAGS=["--sgk-g10-chi","--sgk-g10-chii","--sgk-g10-end-batch","--sgk-g11-end-batch","--sgk-g12-end-batch","--sgk-g10-practice-batch","--sgk-g11-practice-batch","--sgk-g12-practice-batch","--sgk-g12-supplement-stage","--sgk-g11-supplement-stage","--sgk-g10-first-try-stage","--sgk-g11-first-try-stage","--sgk-written-library-stage","--sgk-g12-first-try-stage"];
@@ -351,6 +355,6 @@ if(require.main===module){
  if(mode==="generate"||mode==="build")releaseProfile(mode,dir);
  else if(mode==="contract")contract(dir);
  else if(mode==="assembled")assemble(dir,arg);
- else if(mode==="browser"||mode==="ui-parity")browser(dir,arg,engine,mode==="ui-parity").catch(e=>{console.error(e.stack||e);process.exitCode=1});
+ else if(mode==="browser"||mode==="ui-parity"||mode==="supplement-parity")browser(dir,arg,engine,mode==="supplement-parity"?"supplement":mode==="ui-parity").catch(e=>{console.error(e.stack||e);process.exitCode=1});
  else throw Error("contract | assembled | browser");
 }

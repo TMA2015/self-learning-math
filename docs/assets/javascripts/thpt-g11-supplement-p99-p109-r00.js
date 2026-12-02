@@ -390,6 +390,7 @@ const practiceHub=(root,bank,unit)=>{
   if(tabs)tabs.activate(entry.topic);
   if(current)current.button.setAttribute("aria-expanded","false");
   current=entry;entry.button.setAttribute("aria-expanded","true");
+  dialog.toggleAttribute("data-sgk-supplement-golden",!!bridge&&entry.role!=="SGK_WRITTEN");
   title.textContent=(experience?"Hoạt động thực hành":"Ôn tập cuối năm")+" · "+(topicName[entry.topic]||entry.topic)+" · "+entry.label;
   stage.replaceChildren(entry.panel);
   lifecycle.open(entry.button);

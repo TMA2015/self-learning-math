@@ -115,6 +115,7 @@ const startPractice=(root,b)=>{
  const open=(exp,r,index=0,trigger=null)=>{
   lesson=exp;role=r;group=groupFor(exp,r);
   if(!group.length||index<0||index>=group.length)fail("modal group "+exp+" "+r);
+  dlg.toggleAttribute("data-sgk-supplement-golden",!!bridge&&r!=="SGK_WRITTEN");
   current=index;show();lifecycle.open(trigger);
  };
  // Reuse regular SGK Golden R4 components; only source-locked role grouping changes.

@@ -736,9 +736,9 @@ jobs:
               except Exception: time.sleep(.5)
           else: raise SystemExit("site unavailable")
           PY
-          node scripts/qa-thpt-exercise-release.cjs ui-parity "$RUNNER_TEMP/product-candidates" "$RUNNER_TEMP/product-candidates" chromium >/tmp/product-chromium.log 2>&1 &
+          node scripts/qa-thpt-exercise-release.cjs supplement-parity "$RUNNER_TEMP/product-candidates" "$RUNNER_TEMP/product-candidates" chromium >/tmp/product-chromium.log 2>&1 &
           chrome=$!
-          node scripts/qa-thpt-exercise-release.cjs ui-parity "$RUNNER_TEMP/product-candidates" "$RUNNER_TEMP/product-candidates" webkit >/tmp/product-webkit.log 2>&1 &
+          node scripts/qa-thpt-exercise-release.cjs supplement-parity "$RUNNER_TEMP/product-candidates" "$RUNNER_TEMP/product-candidates" webkit >/tmp/product-webkit.log 2>&1 &
           webkit=$!
           a=0; b=0
           wait "$chrome" || a=$?
