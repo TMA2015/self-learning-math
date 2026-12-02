@@ -48,11 +48,20 @@ jobs:
       - name: Decide whether expensive all-site Roadmap QA is actually relevant
         id: impact
         env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || 'origin/main' }}
           RELEASE_QA_FORCE_FULL: ${{ github.event_name == 'workflow_dispatch' }}
           RELEASE_QA_PR_INTAKE: ${{ github.event_name == 'pull_request' && github.event.pull_request.number == 1143 }}
         run: |
           node scripts/test-thpt-release-impact.cjs --self-test
           node scripts/test-thpt-release-impact.cjs "$RUNNER_TEMP/math-pr-changed-paths.txt" >> "$GITHUB_OUTPUT"
+      - name: Verify G12 Golden parity release scope and Math-only quota isolation
+        if: steps.impact.outputs.reason == 'OWNER_1091_G12_GOLDEN_PARITY'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          node scripts/test-thpt-release-impact.cjs --prove-g12-golden-parity
+          node scripts/test-math-actions-isolation-r1.js
+
       - name: Validate exact governance-only consolidation and affected QA readers
         if: steps.impact.outputs.reason == 'EXACT_OWNER_GOVERNANCE_CONSOLIDATION_20261128'
         run: |

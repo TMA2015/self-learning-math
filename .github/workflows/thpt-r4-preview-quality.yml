@@ -697,3 +697,51 @@ jobs:
           wait "$webkit" || b=$?
           cat /tmp/product-chromium.log /tmp/product-webkit.log
           test "$a" -eq 0 && test "$b" -eq 0
+
+  g12-golden-parity:
+    name: G12 Golden parity on canonical product (no deploy)
+    needs: scope
+    if: needs.scope.outputs.reason == 'OWNER_1091_G12_GOLDEN_PARITY'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify release-only scope and canonical source boundary
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          node scripts/test-thpt-release-impact.cjs --prove-g12-golden-parity
+      - name: Generate product projections; verify actual scoring and evidence before build
+        run: node scripts/qa-thpt-exercise-release.cjs generate "$RUNNER_TEMP/product-candidates"
+      - name: Build once and verify the assembled publication artifact
+        run: |
+          python -m pip install --disable-pip-version-check mkdocs-material
+          node scripts/qa-thpt-exercise-release.cjs build "$RUNNER_TEMP/product-candidates"
+      - name: Real learner journeys on the same artifact (Chromium and WebKit)
+        run: |
+          npm install --no-save playwright@1.56.1 mathjax@3.2.2
+          npx playwright install --with-deps chromium webkit
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory site >/tmp/product-http.log 2>&1 &
+          python3 - <<'PY'
+          import time, urllib.request
+          for _ in range(50):
+              try:
+                  with urllib.request.urlopen('http://127.0.0.1:8765/', timeout=2) as r:
+                      if r.status == 200: break
+              except Exception: time.sleep(.5)
+          else: raise SystemExit("site unavailable")
+          PY
+          node scripts/qa-thpt-exercise-release.cjs ui-parity "$RUNNER_TEMP/product-candidates" "$RUNNER_TEMP/product-candidates" chromium >/tmp/product-chromium.log 2>&1 &
+          chrome=$!
+          node scripts/qa-thpt-exercise-release.cjs ui-parity "$RUNNER_TEMP/product-candidates" "$RUNNER_TEMP/product-candidates" webkit >/tmp/product-webkit.log 2>&1 &
+          webkit=$!
+          a=0; b=0
+          wait "$chrome" || a=$?
+          wait "$webkit" || b=$?
+          cat /tmp/product-chromium.log /tmp/product-webkit.log
+          test "$a" -eq 0 && test "$b" -eq 0

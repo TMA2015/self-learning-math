@@ -103,10 +103,12 @@ function mount(root,bank,{chapter}={}){
  }
  const dialog=el("dialog","thpt-r4-practice-dialog thpt-g12-golden-dialog");
  dialog.dataset.g12GoldenDialog=chapter;
+ if(bridge){dialog.dataset.sgkBankDialog="1";dialog.classList.add("topic01-practice-dialog","topic-w1-practice-dialog");dialog.setAttribute("aria-label","Luyện tập Toán 12 Chương "+chapter)}
  const head=el("div","thpt-r4-modal-top");
  const badge=el("span","thpt-r4-modal-lesson-badge","12"),heading=el("div","thpt-r4-modal-heading");
  const meta=el("p","thpt-r4-modal-meta","LỚP 12 · CHƯƠNG "+chapter),title=el("h2","","Core và Luyện tập");
  const close=el("button","","Đóng ×");close.type="button";close.setAttribute("aria-label","Đóng cửa sổ");
+ if(bridge){close.classList.add("topic-w1-close");close.dataset.thptModalClose="";close.setAttribute("aria-label","Đóng bài luyện tập")}
  heading.append(meta,title);head.append(badge,heading,close);
  const body=el("div","thpt-r4-modal-main");dialog.append(head,body);document.body.append(dialog);
  let group=null,cursor=0,returnFocus=null;
@@ -122,8 +124,11 @@ function mount(root,bank,{chapter}={}){
   card.dataset.thptCanonicalItem=q.item_id;card.dataset.thptExposureRole=placement?.role||q.placement||q.role||"";
   let actions,state,solution,feedback;
   if(interactive){
+   card.classList.add("md-typeset","topic-w1-question-body");
+   card.append(el("h3","","Bài "+(cursor+1)+"."));
    if(placement.optional)card.append(el("p","","Mở rộng tự chọn, không bắt buộc"));
    else if(placement.collection.endsWith(":APPLICATION"))card.append(el("p","","Vận dụng"));
+   const stemLabel=el("p","topic-w1-stem-label");stemLabel.append(el("strong","","Đề bài"));card.append(stemLabel);
    bridge.render(card,q.item_id,render);
    actions=card.querySelector(".thpt-r4-formative-actions");
   }else{
@@ -213,7 +218,7 @@ function mount(root,bank,{chapter}={}){
    const back=el("a","thpt-r4-remediation-link","↶ Ôn lại kiến thức Bài "+Number(group.lesson.slice(1)));
    back.href=group.optional?"../mo-rong-sau-bai-17/":"../bai-"+Number(group.lesson.slice(1))+"/";actions.append(back);
   }
-  const controls=el("div","thpt-r4-modal-buttons"),prev=el("button","","← Câu trước"),next=el("button","","Câu tiếp →");
+  const controls=el("div","thpt-r4-modal-buttons"),prev=el("button","",bridge?"← Bài trước":"← Câu trước"),next=el("button","",bridge?"Bài tiếp →":"Câu tiếp →");
   prev.type=next.type="button";prev.disabled=cursor===0;next.disabled=cursor===records.length-1;
   golden.bindPager({prev,next,getIndex:()=>cursor,getCount:()=>records.length,go:i=>{cursor=i;render()}});
   controls.append(prev,next);body.append(prog,nav,card,controls);

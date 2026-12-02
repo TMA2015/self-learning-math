@@ -469,14 +469,16 @@ def on_post_page(output, page, config, **kwargs):
         from pathlib import Path
         import hashlib
         root = Path(__file__).resolve().parents[1] / "docs"
-        extra = ("assets/javascripts/thpt-g12-golden-formative-modal-v1.js",) if grade==12 and practice_batch else ()
+        extra = ("assets/javascripts/thpt-g12-golden-formative-modal-v1.js",
+                 "assets/stylesheets/thpt-g12-golden-formative-modal-v1.css") if grade==12 and practice_batch else ()
         for asset in ("assets/javascripts/thpt-golden-runtime-v1.js",
                       "assets/javascripts/thpt-topic01-release-tabs-v1.js",
                       "assets/javascripts/thpt-r4-preview.js",
                       "assets/javascripts/thpt-g10-reviewed-selfcheck-v1.js",
                       "assets/javascripts/thpt-g11-reviewed-selfcheck-v1.js") + extra:
             version = hashlib.sha256((root / asset).read_bytes()).hexdigest()[:16]
-            pattern = r'(src="[^"]*' + re.escape(asset) + r')(?:\?v=[a-f0-9]{16})?"'
+            attr = "href" if asset.endswith(".css") else "src"
+            pattern = r'(' + attr + r'="[^"]*' + re.escape(asset) + r')(?:\?v=[a-f0-9]{16})?"'
             output, count = re.subn(pattern, lambda m: m[1] + "?v=" + version + '"', output)
             if count != 1:
                 raise RuntimeError("SGK runtime cache binding mismatch: " + src + " " + asset)

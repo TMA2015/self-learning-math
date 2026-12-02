@@ -26,8 +26,10 @@
 .thpt-g12-golden-dialog .thpt-g12-golden-d6-link:focus-visible{outline:2px solid var(--md-accent-fg-color);outline-offset:2px}
 .thpt-g12-golden-d6-intro{margin:6px 0 12px;font-size:.92rem;line-height:1.5;color:var(--md-default-fg-color--light)}
 
-.thpt-g12-golden-dialog .thpt-r4-modal-question-nav button{min-height:44px}
-@media(max-width:680px){.thpt-g12-golden-dialog{width:calc(100vw - 16px);max-height:95vh}.thpt-g12-golden-dialog .thpt-r4-modal-main{max-height:calc(95vh - 85px)}}
+/* The public canonical bank uses the same accepted Topic/G10/G11 modal geometry.
+   Keep legacy-only preview overrides out of the canonical dialog. */
+.thpt-g12-golden-dialog:not([data-sgk-bank-dialog]) .thpt-r4-modal-question-nav button{min-height:44px}
+@media(max-width:680px){.thpt-g12-golden-dialog:not([data-sgk-bank-dialog]){width:calc(100vw - 16px);max-height:95vh}.thpt-g12-golden-dialog:not([data-sgk-bank-dialog]) .thpt-r4-modal-main{max-height:calc(95vh - 85px)}}
 
 /* AP2 formula parity: reuse reviewed ChIV safe text/math rendering in the modal. */
 .thpt-g12-golden-dialog .thpt-g12-golden-math-display{overflow-x:auto;max-width:100%}
