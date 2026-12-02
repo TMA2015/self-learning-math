@@ -12,7 +12,16 @@ const rich=(root,txt)=>{
   else if(part.startsWith("\x60")&&part.endsWith("\x60"))root.append(make("code","",part.slice(1,-1)));
   else if(part.startsWith("**")&&part.endsWith("**"))root.append(make("strong","",part.slice(2,-2)));
   else root.append(document.createTextNode(part));
- }return root;
+ }
+ // Keep the source-locked Written content and font size. On the activated
+ // public bank, contain an overwide formula in its own paragraph/heading,
+ // with the same keyboard-scroll contract as the shared practice renderer.
+ if(document.getElementById("slm-sgk-public-bank")&&["P","H3"].includes(root.tagName)&&root.querySelector(".arithmatex")){
+  root.dataset.sgkMathScroll="1";
+  Object.assign(root.style,{minWidth:"0",maxWidth:"100%",boxSizing:"border-box",overflowX:"auto"});
+  root.tabIndex=0;root.setAttribute("aria-label","Nội dung toán học — có thể cuộn ngang khi cần");
+ }
+ return root;
 };
 const paragraphs=(root,txt)=>{
  for(const line of String(txt||"").split("\n").map(x=>x.trim()).filter(Boolean)){
@@ -42,11 +51,19 @@ const verify=b=>{
 };
 /* PUBLIC formative bank: same canonical item_id in a different placement.
  * Exactly the same Golden R4 lesson/card/buttons as regular Grade 12 chapters. */
+const getBridge=mode=>{
+ if(!document.getElementById("slm-sgk-public-bank"))return null;
+ const bridge=window.SLMG12SupplementBank;
+ if(!bridge||bridge.group!=="YEAR"||bridge.mode!==mode)fail("canonical bridge unavailable");
+ return bridge;
+};
 const startPractice=(root,b)=>{
+ const bridge=getBridge("practice"),lookup=new Map(b.items.map(q=>[q.item_id,q]));
+ const groupFor=role=>bridge&&role!=="WRITTEN"?bridge.collection("YEAR:"+role.replace(/^MCQ_/,"")).map(id=>{const q=lookup.get(id);if(!q)fail("missing legacy metadata "+id);return q}):b.items.filter(q=>q.role===role);
  const golden=window.THPT_GOLDEN_RUNTIME;if(!golden)throw Error("GOLDEN_RUNTIME_MISSING: G12 YEAR");
  const options=[
   ["MCQ_CORE","Core"],["MCQ_PRACTICE","Luyện tập"],
-  ["MCQ_APPLICATION","Vận dụng"],["WRITTEN","Tự luận"]];
+  ["MCQ_APPLICATION","Vận dụng"],["WRITTEN","Tự luận"]].filter(([role])=>groupFor(role).length);
  const drafts=new Map(),revealed=new Set();
  const dialog=make("dialog","thpt-r4-practice-dialog g12-xp-dialog g12-ye-dialog");
  const head=make("header","thpt-r4-modal-heading g12-xp-modal-head");
@@ -62,13 +79,16 @@ const startPractice=(root,b)=>{
  const show=()=>{
   const q=group[current];
   title.textContent="Ôn tập cuối năm · "+options.find(x=>x[0]===role)[1];
-  counter.textContent="Câu "+(current+1)+" / "+group.length+" · Tự luyện, không ghi điểm";
+  counter.textContent="Câu "+(current+1)+" / "+group.length+" · "+(bridge&&role!=="WRITTEN"?"Ghi nhận kết quả học tập":"Tự đối chiếu");
   golden.renderNav({container:jump,count:group.length,index:current,onSelect:i=>{current=i;show()},
    buttonClass:"g12-xp-jump-button",activeClass:"is-current",label:i=>String(i+1),ariaCurrent:"step",allAriaCurrent:false});
   stage.replaceChildren();
   const card=make("section","g12-xp-modal-question");
   card.dataset.thptCanonicalItem=q.item_id;
-  card.append(rich(make("h3","g12-xp-question-stem"),q.stem));
+  if(bridge&&role!=="WRITTEN"){
+   bridge.renderPractice(card,q.item_id,show);stage.append(card);prev.disabled=current===0;next.disabled=current===group.length-1;return;
+  }
+  card.append(bridge?bridge.renderWrittenStem(make("h3","g12-xp-question-stem"),q.item_id):rich(make("h3","g12-xp-question-stem"),q.stem));
   let selected=null;
   const inputs=make("div");
   if(q.role==="WRITTEN"){
@@ -91,10 +111,11 @@ const startPractice=(root,b)=>{
   const status=make("p","g12-xp-end-message"),reveal=make("section","g12-xp-reveal");
   const showReveal=()=>{
    reveal.replaceChildren(make("h4","","Đối chiếu sau khi tự làm"));
+   if(bridge){reveal.append(make("h4","","Rubric tự đối chiếu /5"));bridge.renderWrittenReview(reveal,q.item_id)}else{
    if(q.answer)reveal.append(rich(make("p"),"Đáp án: "+q.answer));
    reveal.append(make("h4","","Lời giải mẫu"),paragraphs(make("div"),q.solution));
    if(q.rubric)reveal.append(make("h4","","Rubric tự đối chiếu /5"),paragraphs(make("div"),q.rubric));
-   if(q.trap)reveal.append(make("h4","","Lỗi thường gặp"),rich(make("p"),q.trap));
+   if(q.trap)reveal.append(make("h4","","Lỗi thường gặp"),rich(make("p"),q.trap));}
    submit.disabled=true;submit.textContent="Đã mở đối chiếu";math(reveal);
   };
   submit.addEventListener("click",()=>{
@@ -108,7 +129,7 @@ const startPractice=(root,b)=>{
  };
  golden.bindPager({prev,next,getIndex:()=>current,getCount:()=>group.length,go:i=>{current=i;show()}});
  const open=(r,trigger=null)=>{
-  role=r;group=b.items.filter(q=>q.role===role);
+  role=r;group=groupFor(role);
   if(!group.length)fail("Empty formative category "+role);
   current=0;show();lifecycle.open(trigger);
  };
@@ -117,11 +138,11 @@ const startPractice=(root,b)=>{
  lesson.dataset.thptGrade="12";
  const header=make("div","thpt-r4-practice-lesson-header"),copy=make("div");
  copy.append(make("p","thpt-r4-practice-class","Lớp 12 · Bài tập ôn tập cuối năm"),
-             make("h2","","Sáu trạm ôn tập · Core, Luyện tập, Vận dụng và Tự luận"));
+             make("h2","","Sáu trạm ôn tập · "+options.map(x=>x[1]).join(" · ")));
  header.append(make("span","thpt-r4-lesson-number","YE"),copy);lesson.append(header);
  const grid=make("div","thpt-r4-practice-card-grid");
  for(const [name,label]of options){
-  const all=b.items.filter(q=>q.role===name);
+  const all=groupFor(name);
   const card=make("section","thpt-r4-practice-card");card.dataset.thptGrade="12";
   const info=make("div");
   info.append(make("p","thpt-r4-practice-card-kind",label),
@@ -132,10 +153,12 @@ const startPractice=(root,b)=>{
   button.addEventListener("click",()=>open(name,button));
   card.append(info,button);grid.append(card);
  }
- lesson.append(grid);root.append(lesson);
+ lesson.append(grid);root.append(lesson);bridge?.ready();
 };
 const run=(root,b)=>{
- const items=b.items,drafts=new Map();let current=0,submitted=false;
+ const bridge=getBridge("selfcheck"),items=b.items,drafts=new Map();let current=0,submitted=false,result=null,submissionId=bridge?.submissionId();
+ if(bridge&&JSON.stringify(bridge.ids())!==JSON.stringify(items.filter(q=>q.role!=="WRITTEN").map(q=>q.item_id)))fail("END ID/order");
+ const filled=q=>q.role==="WRITTEN"?!!String(drafts.get(q.item_id)||"").trim():bridge?!!drafts.get(q.item_id)?.length:!!String(drafts.get(q.item_id)||"").trim();
  root.replaceChildren();root.dataset.g12YeReady="true";
  const progress=make("p","g12-xp-end-progress"),
        nav=make("nav","g12-xp-end-nav g12-ye-end-nav"),
@@ -143,7 +166,7 @@ const run=(root,b)=>{
        controls=make("div","g12-xp-end-controls"),
        prev=make("button","g12-xp-prev","← Câu trước"),
        next=make("button","g12-xp-next","Câu tiếp →"),
-       submit=make("button","g12-xp-submit","Final Submit — Tự đối chiếu"),
+       submit=make("button","g12-xp-submit",bridge?"Final Submit — Nộp bài":"Final Submit — Tự đối chiếu"),
        message=make("p","g12-xp-end-message");
  nav.setAttribute("aria-label","Chọn một câu ôn tập cuối năm");
  prev.type=next.type=submit.type="button";submit.dataset.g12YeFinal="";
@@ -153,7 +176,7 @@ const run=(root,b)=>{
   const q=items[current];
   progress.textContent="Câu "+(current+1)+" / 31 · "+(q.role==="WRITTEN"?"Tự luận /5":"Trắc nghiệm")+" · "+(submitted?"Đã nộp":"Chưa nộp");
   items.forEach((item,i)=>{
-   const bt=make("button","g12-xp-jump-button"+(i===current?" is-current":"")+(drafts.has(item.item_id)?" g12-ye-answered":""),String(i+1));
+   const bt=make("button","g12-xp-jump-button"+(i===current?" is-current":"")+(filled(item)?" g12-ye-answered":""),String(i+1));
    bt.type="button";bt.setAttribute("aria-label","Chọn câu "+(i+1));
    if(i===current)bt.setAttribute("aria-current","step");
    bt.addEventListener("click",()=>{current=i;render()});nav.append(bt);
@@ -161,7 +184,12 @@ const run=(root,b)=>{
   const card=make("section","g12-xp-end-card g12-ye-question");
   card.dataset.g12YeItem=q.item_id;
   card.append(make("p","g12-xp-question-number","Câu "+(current+1)+" · "+(q.role==="WRITTEN"?"Tự luận":"Trắc nghiệm")));
-  card.append(rich(make("h3","g12-xp-question-stem"),q.stem));
+  if(bridge&&q.role!=="WRITTEN"){
+   stage.append(card);
+   bridge.renderEnd(card,q.item_id,drafts.get(q.item_id)||[],v=>{drafts.set(q.item_id,v);nav.children[current].classList.toggle("g12-ye-answered",!!v.length)},submitted,result?.results.find(x=>x.item_id===q.item_id)?.correct);
+   prev.disabled=current===0;next.disabled=current===items.length-1;return;
+  }
+  card.append(bridge?bridge.renderWrittenStem(make("h3","g12-xp-question-stem"),q.item_id):rich(make("h3","g12-xp-question-stem"),q.stem));
   if(q.role==="WRITTEN"){
    const input=make("textarea","g12-xp-end-input");
    input.rows=7;input.setAttribute("aria-label","Lời giải câu "+(current+1));
@@ -181,10 +209,11 @@ const run=(root,b)=>{
   if(submitted){
    const reveal=make("section","g12-xp-end-answer g12-ye-reveal");
    reveal.append(make("h4","","Đối chiếu sau Final Submit"));
+   if(bridge){reveal.append(make("h4","","Rubric tự đối chiếu /5"));bridge.renderWrittenReview(reveal,q.item_id)}else{
    if(q.answer)reveal.append(rich(make("p"),"Đáp án: "+q.answer));
    reveal.append(make("h4","","Lời giải mẫu"),paragraphs(make("div"),q.solution));
    if(q.rubric)reveal.append(make("h4","","Rubric tự đối chiếu /5"),paragraphs(make("div"),q.rubric));
-   if(q.trap)reveal.append(make("h4","","Lỗi dễ gặp"),rich(make("p"),q.trap));
+   if(q.trap)reveal.append(make("h4","","Lỗi dễ gặp"),rich(make("p"),q.trap));}
    const link=make("a","g12-xp-return","Ôn kiến thức và D6 trạm "+Number(q.outcome_id.slice(-2)));
    link.href="../tram-on-tap/#tram-"+q.outcome_id.slice(-2);reveal.append(link);card.append(reveal);
   }
@@ -194,13 +223,22 @@ const run=(root,b)=>{
  next.addEventListener("click",()=>{if(current<items.length-1){current++;render()}});
  submit.addEventListener("click",()=>{
   if(submitted)return;
-  const missing=items.findIndex(item=>!String(drafts.get(item.item_id)||"").trim());
+  const missing=items.findIndex(item=>!filled(item));
   if(missing>=0){current=missing;message.textContent="Hãy tự làm đủ 31 câu (15 trắc nghiệm, 16 tự luận) trước Final Submit.";render();return}
+  if(bridge){
+   try{
+    const responses=Object.fromEntries(items.filter(q=>q.role!=="WRITTEN").map(q=>[q.item_id,drafts.get(q.item_id)]));
+    const completedWritten=items.filter(q=>q.role==="WRITTEN"&&filled(q)).map(q=>q.item_id);
+    const r=bridge.submitEnd(responses,submissionId,completedWritten);
+    if(!r.saved){message.textContent="Chưa lưu được kết quả. Em hãy thử lại.";return}
+    result=r;
+   }catch(e){message.textContent="Chưa thể chấm bài. Em hãy thử lại.";return}
+  }
   submitted=true;submit.disabled=true;
-  message.textContent="Đã Final Submit · Chỉ tự đối chiếu. Không chấm chính thức hoặc ghi Mastery/tiến độ.";
+  message.textContent=bridge?"Kết quả trắc nghiệm: "+result.correct+"/"+result.total+" câu đúng. 16 bài tự luận tự đối chiếu theo rubric, không chấm tự động.":"Đã Final Submit · Chỉ tự đối chiếu. Không chấm chính thức hoặc ghi Mastery/tiến độ.";
   render();
  });
- render();
+ render();bridge?.ready();
 };
 const start=async()=>{
  const root=document.querySelector("[data-g12-ye-practice],[data-g12-ye-selfcheck]");if(!root)return;
