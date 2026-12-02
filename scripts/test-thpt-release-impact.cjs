@@ -1106,6 +1106,20 @@ function proveSgkDeployRecovery(){
  assert.equal((workflow.match(/mkdocs build -f mkdocs\.thpt-preview\.yml --strict/g)||[]).length,10);
  console.log("PASS exact #1150 product tree preserved; only three deployment/QA routing files changed, THPT flag isolated");
 }
+// #1091: public G12 modal parity only, with dedicated actual browser gate.
+const G12_PARITY_BASE="5de5a2c0667a5fab0e2eead4ca6153d766bb06cc";
+const G12_PARITY_FILES=new Set(["scripts/test-thpt-release-impact.cjs",".github/workflows/thpt-r4-preview-quality.yml",".github/workflows/thpt-topic-rw1-math-qa.yml",".github/workflows/deploy.yml","scripts/qa-thpt-exercise-release.cjs","docs/assets/stylesheets/thpt-g12-golden-formative-modal-v1.css","docs/assets/javascripts/thpt-g12-golden-formative-modal-v1.js","hooks/topic_markdown_fixes.py"]);
+function isG12Parity(files,base){return base===G12_PARITY_BASE&&files.length===G12_PARITY_FILES.size&&new Set(files).size===files.length&&files.every(p=>G12_PARITY_FILES.has(p))}
+function proveG12Parity(){
+ const git=(...args)=>require("node:child_process").execFileSync("git",args,{encoding:"utf8"}).trim();
+ assert.equal(process.env.BASE_SHA,G12_PARITY_BASE);
+ const delta=git("diff","--no-renames","--name-only",G12_PARITY_BASE,"HEAD").split("\n").filter(Boolean);
+ assert(isG12Parity(delta,process.env.BASE_SHA),"G12 parity exact UI/QA file boundary");
+ // The only hook change is to pin the G12 practice CSS, not change content or other route rendering.
+ const before=git("show",G12_PARITY_BASE+":hooks/topic_markdown_fixes.py"),after=git("show","HEAD:hooks/topic_markdown_fixes.py");
+ assert.equal(after,before.replace('extra = ("assets/javascripts/thpt-g12-golden-formative-modal-v1.js",) if grade==12 and practice_batch else ()','extra = ("assets/javascripts/thpt-g12-golden-formative-modal-v1.js",\n                 "assets/stylesheets/thpt-g12-golden-formative-modal-v1.css") if grade==12 and practice_batch else ()').replace('            pattern = r\'(src="[^"]*\' + re.escape(asset) + r\')(?:\\?v=[a-f0-9]{16})?"\'\n            output, count = re.subn(pattern, lambda m: m[1] + "?v=" + version + \'"\', output)\n            if count != 1:\n                raise RuntimeError("SGK runtime cache binding mismatch: " + src + " " + asset)','            attr = "href" if asset.endswith(".css") else "src"\n            pattern = r\'(\' + attr + r\'="[^"]*\' + re.escape(asset) + r\')(?:\\?v=[a-f0-9]{16})?"\'\n            output, count = re.subn(pattern, lambda m: m[1] + "?v=" + version + \'"\', output)\n            if count != 1:\n                raise RuntimeError("SGK runtime cache binding mismatch: " + src + " " + asset)'));
+ console.log("PASS exact G12 public modal scope; source, Topic runtime, scorer, protected data unchanged");
+}
 // Owner P2 CĐ01: same exact affected scope on PR and main push.
 const BANK_UI_DELTA_FILES=new Set(["docs/assets/javascripts/thpt-topic01-release-tabs-v1.js","docs/assets/stylesheets/thpt-topic01-release-v1.css","scripts/test-thpt-shared-bank-intake-browser.cjs","scripts/test-thpt-release-impact.cjs",".github/workflows/deploy.yml"]);
 function isBankUiDelta(files){return files.length===BANK_UI_DELTA_FILES.size&&new Set(files).size===files.length&&files.every(p=>BANK_UI_DELTA_FILES.has(p));}
@@ -1328,6 +1342,7 @@ function classify(paths,{manual=false,base="",prIntake=false,sgkPilot=false,sgkP
   return {impact:"SCOPED_SHARED_BANK_INTAKE_PR",full_suite:"false",changed_lessons:"",reason:"OWNER_1091_PRE_CUTOVER_QA",sgk_pilot:"true"};
  if(sgkPilot&&(exactPaths(files,SGK_BANK_PILOT_FILES)||exactPaths(files,SGK_BANK_SCOPE_REPAIR_FILES)||exactPaths(files,SGK_BANK_LIVE_AUDIT_FILES)||exactPaths(files,SGK_G11_END_FILES)||exactPaths(files,SGK_G12_PRACTICE_FILES)||exactPaths(files,SGK_G12_SUPPLEMENT_FILES)))
   return {impact:"SCOPED_SHARED_BANK_INTAKE_PR",full_suite:"false",changed_lessons:"",reason:"OWNER_1091_PRE_CUTOVER_QA",sgk_pilot:"true"};
+ if(isG12Parity(files,base))return {impact:"SCOPED_SHARED_BANK_RELEASE",full_suite:"false",changed_lessons:"",reason:"OWNER_1091_G12_GOLDEN_PARITY"};
  if(isSgkDeployRecovery(files,base))return {impact:"SCOPED_SHARED_BANK_RELEASE",full_suite:"false",changed_lessons:"",reason:"OWNER_1091_SGK_DEPLOY_RECOVERY"};
  if(isBankCacheDelta(files,base))return {impact:"SCOPED_SHARED_BANK_RELEASE",full_suite:"false",changed_lessons:"",reason:"OWNER_1091_BANK_DEPLOY_RECOVERY"};
  if(isTopicBankBatch(files))return {impact:"SCOPED_SHARED_BANK_RELEASE",full_suite:"false",changed_lessons:"",reason:"OWNER_1091_PRE_CUTOVER_QA"};
@@ -1555,6 +1570,7 @@ function isSgkSourceOnlyQA(files,result){
  ].includes(p));
 }
 function selfTest(){
+ const parity=[...G12_PARITY_FILES];assert.equal(classify(parity,{base:G12_PARITY_BASE}).reason,"OWNER_1091_G12_GOLDEN_PARITY");assert.notEqual(classify(parity.slice(1),{base:G12_PARITY_BASE}).reason,"OWNER_1091_G12_GOLDEN_PARITY");assert.notEqual(classify(parity,{base:"wrong"}).reason,"OWNER_1091_G12_GOLDEN_PARITY");assert.equal(classify(parity,{base:G12_PARITY_BASE,manual:true}).impact,"FULL");for(const p of ["docs/assets/javascripts/learner-evidence-v1.js","docs/assets/data/assessment/private.json","mkdocs.yml"])assert.notEqual(classify([...parity,p],{base:G12_PARITY_BASE}).reason,"OWNER_1091_G12_GOLDEN_PARITY");
  const gov=[...GOVERNANCE_20261128];
  assert.equal(classify(gov).reason,"EXACT_OWNER_GOVERNANCE_CONSOLIDATION_20261128");
  assert.equal(classify(gov,{manual:true}).impact,"FULL");
@@ -2192,6 +2208,7 @@ if(require.main===module){
  else if(process.argv.includes("--prove-w3a-refresh"))proveW3aRefresh();
  else if(process.argv.includes("--prove-w2b-refresh"))proveW2bRefresh();
  else if(process.argv.includes("--prove-w2a-refresh"))proveW2aRefresh();
+ else if(process.argv.includes("--prove-g12-golden-parity"))proveG12Parity();
  else if(process.argv.includes("--prove-sgk-deploy-recovery"))proveSgkDeployRecovery();
  else if(process.argv.includes("--prove-bank-release-recovery"))proveBankReleaseRecovery();
  else if(process.argv.includes("--prove-w1-recovery"))proveW1Recovery();
