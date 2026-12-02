@@ -76,3 +76,23 @@
 .g12-xp-dialog .g12-xp-jump-button{font-size:15px}
 .g12-xp-dialog .g12-xp-submit,.g12-xp-dialog .g12-xp-prev,.g12-xp-dialog .g12-xp-next{font-size:15px}
 .g12-xp-dialog .g12-xp-reveal,.g12-xp-dialog .g12-xp-end-message{font-size:16px}
+
+/* #1091: canonical INTERACTIVE supplement modals only. Match the accepted
+ * R4 window and numbered navigation. Legacy/Written/END never set this marker.
+ * Keep the supplemental scrolling and D6/AI controls intact. */
+dialog.g12-xp-dialog[data-sgk-supplement-golden]{
+ /* Match the Golden native modal viewport cap (10px inherited font),
+  * without changing supplement text size or the desktop 860px width. */
+ width:min(860px,calc(100vw - 24px));max-width:calc(100% - 26px);max-height:min(91vh,900px);
+ border:1px solid var(--md-default-fg-color--lightest);border-radius:18px;
+ box-shadow:0 20px 70px rgba(3,12,30,.35)
+}
+dialog.g12-xp-dialog[data-sgk-supplement-golden] .g12-xp-jump{
+ display:flex;flex-wrap:wrap;gap:8px;overflow-x:visible
+}
+dialog.g12-xp-dialog[data-sgk-supplement-golden] .g12-xp-jump-button{
+ min-width:0;min-height:38px;padding:5px 12px;border-radius:8px
+}
+dialog.g12-xp-dialog[data-sgk-supplement-golden] .g12-xp-jump-button.is-current{
+ border-color:var(--md-accent-fg-color);font-weight:750;box-shadow:none
+}
