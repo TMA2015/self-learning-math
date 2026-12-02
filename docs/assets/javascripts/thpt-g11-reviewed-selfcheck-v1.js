@@ -201,6 +201,7 @@
     render();
   }
   async function start(){
+    if(document.getElementById("slm-sgk-public-bank")&&window.THPT_GOLDEN_RUNTIME?.sgkRouteContract?.()?.grade===11)return;
     for(const root of document.querySelectorAll("[data-g11-chapter-selfcheck]")){
       if(root.dataset.g10scBound)return;
       const chapter=root.getAttribute("data-g11-chapter-selfcheck");

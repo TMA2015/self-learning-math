@@ -80,6 +80,27 @@ function mount(root,bank,{chapter}={}){
  if(details.length!==expected[chapter][0])throw Error("G12 Golden: missing Core/Practice groups");
  const original=new Map(bank.items.map(x=>[x.item_id,x])),seen=new Set(),byGroup=new Map(),byItem=new Map(),draft=new Map();
  if(original.size!==bank.items.length)throw Error("G12 Golden: duplicate source IDs");
+ const bridge=document.getElementById("slm-sgk-public-bank")?window.SLMG12PracticeBank:null;
+ if(document.getElementById("slm-sgk-public-bank")&&(!bridge||bridge.chapter!==chapter))throw Error("SGK_BANK_G12_BRIDGE_HOLD");
+ const oldGroups=bridge?details.map(old=>({old,ids:[...old.querySelectorAll("[data-canonical-item]")].map(x=>x.dataset.canonicalItem)})):null;
+ let addedCount=0;
+ if(bridge){
+  const originalIds=oldGroups.flatMap(g=>g.ids),interactive=bridge.ids();
+  const isWritten=q=>["WRITTEN","ANCHOR_TAG","SGK_WRITTEN"].includes(q?.role);
+  const added=interactive.filter(id=>!originalIds.includes(id));
+  if(new Set(originalIds).size!==originalIds.length||originalIds.length!==expected[chapter][1]||
+    interactive.some(id=>isWritten(original.get(id)))||
+    originalIds.some(id=>!interactive.includes(id)&&!isWritten(original.get(id))))throw Error("SGK_BANK_G12_SOURCE_JOIN_HOLD");
+  for(const id of added){
+   const p=bridge.placement(id),ref=p?.candidate_use?.legacy_d6_reference_item,exemplar=original.get(ref);
+   if(original.has(id)||p?.role!=="SGK_CORE"||p.optional||!exemplar||!originalIds.includes(ref)||isWritten(exemplar)||exemplar.outcome_id!==p.skill_id)throw Error("SGK_BANK_G12_ADDITION_HOLD "+id);
+   // Metadata for modal grouping and legacy D6 lookup only. Stem, answer,
+   // hint and solution come exclusively from the new canonical record.
+   original.set(id,{item_id:id,lesson_id:exemplar.lesson_id,outcome_id:exemplar.outcome_id,role:"SGK_CORE"});
+  }
+  addedCount=added.length;
+  if(addedCount!==({IV:3,V:2}[chapter]||0))throw Error("SGK_BANK_G12_ADDITION_COUNT_HOLD");
+ }
  const dialog=el("dialog","thpt-r4-practice-dialog thpt-g12-golden-dialog");
  dialog.dataset.g12GoldenDialog=chapter;
  const head=el("div","thpt-r4-modal-top");
@@ -93,35 +114,45 @@ function mount(root,bank,{chapter}={}){
  const render=()=>{
   const records=group.items,q=records[cursor];
   window.MathJax?.typesetClear?.([body]);body.replaceChildren();
-  const prog=el("p","thpt-r4-modal-progress","Câu "+(cursor+1)+" / "+records.length+" · Luyện tập tương tác, không ghi điểm");
+  const placement=bridge?.placement(q.item_id),interactive=!!placement;
+  const prog=el("p","thpt-r4-modal-progress","Câu "+(cursor+1)+" / "+records.length+(bridge?(interactive?" · Luyện tập tương tác":" · Tự luận tự đối chiếu"):" · Luyện tập tương tác, không ghi điểm"));
   const nav=el("div","thpt-r4-modal-question-nav");
   golden.renderNav({container:nav,count:records.length,index:cursor,onSelect:i=>{cursor=i;render()}});
   const card=el("article","thpt-r4-reviewed-formative-card thpt-g12-golden-question");
-  card.dataset.thptCanonicalItem=q.item_id;card.dataset.thptExposureRole=q.placement||q.role||"";
-  const prompt=el("h3");format(prompt,q.stem);
+  card.dataset.thptCanonicalItem=q.item_id;card.dataset.thptExposureRole=placement?.role||q.placement||q.role||"";
+  let actions,state,solution,feedback;
+  if(interactive){
+   if(placement.optional)card.append(el("p","","Mở rộng tự chọn, không bắt buộc"));
+   else if(placement.collection.endsWith(":APPLICATION"))card.append(el("p","","Vận dụng"));
+   bridge.render(card,q.item_id,render);
+   actions=card.querySelector(".thpt-r4-formative-actions");
+  }else{
+  const prompt=el("h3");if(bridge)bridge.renderWrittenStem(prompt,q.item_id);else format(prompt,q.stem);
   const form=el("form","thpt-r4-formative-answer");const label=el("label","thpt-r4-formative-text-label","Nhập câu trả lời hoặc các bước giải của em");
   const area=el("textarea");area.rows=3;area.placeholder="Nhập đáp án hoặc cách làm trước khi đối chiếu";area.setAttribute("aria-label","Lời giải của em");
-  let state=draft.get(q.item_id);if(!state){state={text:"",submitted:false};draft.set(q.item_id,state)}
+  state=draft.get(q.item_id);if(!state){state={text:"",submitted:false};draft.set(q.item_id,state)}
   area.value=state.text;area.disabled=state.submitted;
   area.addEventListener("input",()=>{if(!state.submitted)state.text=area.value});
   label.append(area);
   const submit=el("button","thpt-r4-formative-submit","Nộp và đối chiếu lời giải");submit.type="submit";submit.disabled=state.submitted;
-  const feedback=el("p","thpt-r4-formative-feedback");feedback.setAttribute("role","status");
+  feedback=el("p","thpt-r4-formative-feedback");feedback.setAttribute("role","status");
   // The PUBLIC formative answer follows the existing G10/G11 Golden controls:
   // explicit "Đáp án / Lời giải" disclosure, auto-expanded after a self-attempt.
   // This adapter is never mounted on Q16 protected Final Submit routes.
   const postCompareGate=chapter==="I"&&bank.targeted_delta?.item_ids?.includes(q.item_id)&&Boolean(q.solution);
-  const solution=el("details","thpt-g12-golden-solution");
+  solution=el("details","thpt-g12-golden-solution");
   if(postCompareGate&&!state.submitted)solution.hidden=true;
   solution.dataset.g12GoldenSolutionFor=q.item_id;
   const solutionSummary=el("summary","","📖 Đáp án / Lời giải");
   const result=el("div","thpt-r4-formative-reveal");
   const worked=Boolean(String(q.answer??"").trim()||String(q.solution??"").trim());
   result.append(el("h4","",worked?"Đáp án và lời giải đã duyệt":"Tiêu chí tự đối chiếu đã duyệt (nguồn chưa có lời giải chi tiết)"));
+  if(bridge){bridge.renderWrittenReview(result,q.item_id)}else{
   if(q.answer!==undefined)result.append(para(q.answer));
   if(q.solution!==undefined)result.append(para(q.solution));
   if(q.conditions)result.append(el("h4","","Điều kiện / giới hạn"),para(q.conditions));
   if(q.rubric){result.append(el("h4","","Tiêu chí tự đối chiếu tự luận /"+(chapter==="I"?"4":"5")));for(const r of Array.isArray(q.rubric)?q.rubric:[q.rubric])result.append(para(r))}
+  }
   solution.append(solutionSummary,result);
   solution.addEventListener("toggle",()=>{if(solution.open)math(solution)});
   form.append(label,submit,feedback);
@@ -134,17 +165,19 @@ function mount(root,bank,{chapter}={}){
    feedback.textContent="Đã nộp. Tự đối chiếu, không chấm điểm hay ghi Mastery.";
    math(body);
   });
-  const actions=el("div","thpt-r4-formative-actions");
+  actions=el("div","thpt-r4-formative-actions");
+  card.append(prompt,form,actions);
+  }
   const help=bank.help?.find(h=>h.outcome_id===q.outcome_id&&h.lesson_id===q.lesson_id)
     ||bank.help?.find(h=>h.outcome_id===q.outcome_id);
-  if(help){
+  if(help&&!interactive){
    const hintText=help.steps?.[1]||help.steps?.[0]||help.body?.split(/\n/)[0]||help.review_path;
    if(hintText){
     const d=el("details"),s=el("summary","","💡 Gợi ý"),p=el("div","thpt-r4-formative-reveal");
     format(p,hintText);d.append(s,p);actions.append(d);
    }
   }
-  actions.append(solution);
+  if(!interactive)actions.append(solution);
   // D6 remediation is linked to the CURRENT question by outcome_id.
   // Reproduce the locked 5-step source verbatim, do not rewrite math/content.
   if(help){
@@ -174,16 +207,18 @@ function mount(root,bank,{chapter}={}){
     links.append(button);
    }
    wrap.append(links);d6.append(d6Summary,wrap);actions.append(d6);
+   if(interactive)d6.addEventListener("toggle",()=>{if(d6.open){bridge.assist(q.item_id);wrap.dataset.sgkD6Assistance="1";math(d6)}});
   }
-  const back=el("a","thpt-r4-remediation-link","↶ Ôn lại kiến thức Bài "+Number(group.lesson.slice(1)));
-  back.href=group.optional?"../mo-rong-sau-bai-17/":"../bai-"+Number(group.lesson.slice(1))+"/";actions.append(back);
-  card.append(prompt,form,actions);
+  if(!interactive){
+   const back=el("a","thpt-r4-remediation-link","↶ Ôn lại kiến thức Bài "+Number(group.lesson.slice(1)));
+   back.href=group.optional?"../mo-rong-sau-bai-17/":"../bai-"+Number(group.lesson.slice(1))+"/";actions.append(back);
+  }
   const controls=el("div","thpt-r4-modal-buttons"),prev=el("button","","← Câu trước"),next=el("button","","Câu tiếp →");
   prev.type=next.type="button";prev.disabled=cursor===0;next.disabled=cursor===records.length-1;
   golden.bindPager({prev,next,getIndex:()=>cursor,getCount:()=>records.length,go:i=>{cursor=i;render()}});
   controls.append(prev,next);body.append(prog,nav,card,controls);
-  if(state.submitted){solution.open=true;feedback.textContent="Đã nộp. Tự đối chiếu, không chấm điểm hay ghi Mastery."}
-  math(body);
+  if(!interactive&&state.submitted){solution.open=true;feedback.textContent="Đã nộp. Tự đối chiếu, không chấm điểm hay ghi Mastery."}
+  if(!interactive)math(body);
  };
  const open=(entry,i=0)=>{
   group=entry;returnFocus=entry.button;cursor=Math.max(0,Math.min(entry.items.length-1,i));
@@ -193,7 +228,8 @@ function mount(root,bank,{chapter}={}){
  for(const old of details){
   const match=/^b(\d{2})-(core|practice|optional)$/.exec(old.id);if(!match)throw Error("G12 Golden: unexpected group "+old.id);
   const lesson="B"+match[1],practice=match[2]!=="core",optional=match[2]==="optional";
-  const ids=[...old.querySelectorAll("[data-canonical-item]")].map(x=>x.dataset.canonicalItem);
+  const legacyIds=[...old.querySelectorAll("[data-canonical-item]")].map(x=>x.dataset.canonicalItem);
+  const ids=bridge?[...bridge.group(lesson,practice,optional),...legacyIds.filter(id=>!bridge.placement(id))]:legacyIds;
   if(!ids.length||new Set(ids).size!==ids.length)throw Error("G12 Golden: missing item placements");
   const items=ids.map(id=>{const q=original.get(id);if(!q||seen.has(id))throw Error("G12 Golden: invalid canonical "+id);seen.add(id);return q});
   if(chapter==="V"&&items.some(q=>Boolean(q.optional_after_b17)!==optional))throw Error("G12 Golden: O07 optional placement");
@@ -201,7 +237,7 @@ function mount(root,bank,{chapter}={}){
   const summary=old.querySelector(":scope > summary");
   const card=el("section","thpt-r4-practice-card thpt-g12-golden-card");card.id=old.id;card.dataset.thptGrade="12";card.dataset.g12GoldenGroup=old.id;
   const copy=el("div");
-  copy.append(el("p","thpt-r4-practice-card-kind",summary?.firstElementChild?.textContent||"Core"),el("strong","",summary?.querySelector("strong")?.textContent||"Tự luyện"),el("p","thpt-r4-practice-card-desc",items.length+" câu gốc · Làm từng câu"));
+  copy.append(el("p","thpt-r4-practice-card-kind",summary?.firstElementChild?.textContent||"Core"),el("strong","",summary?.querySelector("strong")?.textContent||"Tự luyện"),el("p","thpt-r4-practice-card-desc",items.length+(bridge?" bài · Làm từng câu":" câu gốc · Làm từng câu")));
   const button=el("button","thpt-r4-practice-open",optional?"✎ Mở rộng tự chọn":practice?"✎ Luyện tập":"✎ Mở Core");
   button.type="button";button.dataset.g12GoldenOpen=old.id;
   const entry={id:old.id,lesson,lessonTitle,practice,optional,items,button};
@@ -214,7 +250,8 @@ function mount(root,bank,{chapter}={}){
  // canonical data in bank.help, but remove duplicated on-page accordion markup.
  // Item-ID deep links continue to resolve through the existing modal mapping.
  for(const panel of root.querySelectorAll('details[class*="-hub-help"]'))panel.remove();
- if(seen.size!==expected[chapter][1])throw Error("G12 Golden: missing source items "+seen.size);
+ if(seen.size!==expected[chapter][1]+addedCount)throw Error("G12 Golden: missing source items "+seen.size);
+ if(bridge)bridge.ready(seen.size-bridge.ids().length);
  const follow=()=>{
   const hash=decodeURIComponent(location.hash.slice(1)).toLowerCase();
   if(byItem.has(hash)){const item=byItem.get(hash);open(item.entry,item.i)}
@@ -228,7 +265,9 @@ function mount(root,bank,{chapter}={}){
   if(item)open(item.entry,item.i);else open(target);
   if(location.hash.slice(1).toLowerCase()!==key)history.replaceState(null,"","#"+key);
  },true);
- window.addEventListener("hashchange",follow);follow();
+ window.addEventListener("hashchange",follow);
+ const requested=bridge&&new URLSearchParams(location.search).get("item");
+ if(requested&&byItem.has(anchor(requested))){const target=byItem.get(anchor(requested));open(target.entry,target.i)}else follow();
  root.dataset.g12GoldenHubReady="true";root.dataset.g12GoldenItemCount=String(seen.size);return true;
 }
 window.THPT_G12_GOLDEN_HUB=Object.freeze({mount});

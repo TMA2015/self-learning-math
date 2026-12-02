@@ -33,15 +33,36 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          # MkDocs public-bank projection resolves exact reviewed historical Git blobs.
+          # A shallow checkout cannot build the canonical Written references.
+          fetch-depth: 0
+      - name: Classify verified SGK bank QA-only repair
+        id: scope
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          if [[ -n "$BASE_SHA" ]]; then
+            git diff --no-renames --name-only "$BASE_SHA" HEAD > "$RUNNER_TEMP/legacy-scope.txt"
+            node scripts/test-thpt-release-impact.cjs "$RUNNER_TEMP/legacy-scope.txt"
+          fi
+      - name: Preserve previous exact-product legacy QA evidence
+        if: steps.scope.outputs.sgk_legacy_qa_unchanged == 'true'
+        run: echo 'OUT_OF_SCOPE_LEGACY_CI — verified unchanged product; shared-bank R4 and safety gates remain required.' >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/setup-node@v4
+        if: steps.scope.outputs.sgk_legacy_qa_unchanged != 'true'
         with:
           node-version: '22'
       - name: Validate G Learning assets and Self-Learning Math identity
+        if: steps.scope.outputs.sgk_legacy_qa_unchanged != 'true'
         run: node scripts/test-g-learning-brand.js
       - uses: actions/setup-python@v5
+        if: steps.scope.outputs.sgk_legacy_qa_unchanged != 'true'
         with:
           python-version: '3.13'
       - name: Install MkDocs Material
+        if: steps.scope.outputs.sgk_legacy_qa_unchanged != 'true'
         run: pip install mkdocs-material
       - name: Validate strict static build
+        if: steps.scope.outputs.sgk_legacy_qa_unchanged != 'true'
         run: mkdocs build --strict

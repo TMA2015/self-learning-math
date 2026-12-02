@@ -228,9 +228,33 @@ def _short_thpt_knowledge_labels(markdown: str) -> str:
 
 
 
+def _sgk_preview_enabled(flag: str) -> bool:
+    """Same canonical projection in preview and every production deploy."""
+    import os
+    return os.environ.get("SLM_SGK_PUBLIC_BANK") == "1" or os.environ.get(flag) == "1"
+
+
 def on_page_markdown(markdown, page, config, files):
     src_path = getattr(getattr(page, "file", None), "src_path", "") or ""
     if _is_thpt_knowledge_page(src_path):
+        import os
+        if _sgk_preview_enabled("SLM_SGK_G10_FIRST_TRY_PREVIEW"):
+            module=_topic_bank_module()
+            collection=module.sgk_g10_first_try_collection("docs/"+src_path)
+            if collection:
+                ps=sorted((p for p in module.load(module.BANK/"placements/sgk-g10.json") if p["collection"]==collection),key=lambda p:p["order"])
+                markdown=module.bind_sgk_first_try_labels(markdown,ps)
+        for grade in (11,12):
+            if _sgk_preview_enabled(f"SLM_SGK_G{grade}_FIRST_TRY_PREVIEW"):
+                module=_topic_bank_module()
+                path="docs/"+src_path
+                collection=module.sgk_upper_first_try_collection(path,grade)
+                if collection:
+                    key=(f"G{grade}_FIRST_TRY",)
+                    if key not in _SGK_G10_CANDIDATES:
+                        _SGK_G10_CANDIDATES[key]=module.build_sgk_upper_first_try_candidates(grade)
+                    candidate=_SGK_G10_CANDIDATES[key][path]
+                    markdown=module.bind_upper_first_try_labels(markdown,candidate)
         view = _short_thpt_knowledge_labels(markdown)
         topic_match = re.fullmatch(r"thpt-preview/chuyen-de/(cd(?:0[2-9]|1[0-9]|2[0-2]))/kien-thuc\.md", src_path)
         if topic_match:
@@ -275,6 +299,8 @@ def on_page_markdown(markdown, page, config, files):
 # authority. Cache only in the build process, never as another editable bank.
 _TOPIC_BANK_MODULE = None
 _TOPIC_BANK_PAYLOADS = {}
+_SGK_G10_CANDIDATES = {}
+
 
 
 def _topic_bank_module():
@@ -302,6 +328,159 @@ def on_post_page(output, page, config, **kwargs):
     """Generated public exercise projection, not an editable learner source."""
     import json
     src = page.file.src_uri
+    # Isolated SGK pilot build only until exact consumer/QA and publish scope
+    # are approved. Production and other SGK chapters remain unchanged.
+    import os
+    # Separate opt-in preview for the four supplement consumers; never LIVE by default.
+    if _sgk_preview_enabled("SLM_SGK_G12_SUPPLEMENT_PREVIEW"):
+        supplement_routes = {
+            "thpt-preview/sgk/lop-12/bo-sung/luyen-tap-trai-nghiem.md": ("EXP", "practice", "thpt-g12-exp01-exp02-r01.js"),
+            "thpt-preview/sgk/lop-12/bo-sung/tu-kiem-tra-trai-nghiem.md": ("EXP", "selfcheck", "thpt-g12-exp01-exp02-r01.js"),
+            "thpt-preview/sgk/lop-12/on-tap-cuoi-nam/luyen-tap.md": ("YEAR", "practice", "thpt-g12-yearend-r00.js"),
+            "thpt-preview/sgk/lop-12/on-tap-cuoi-nam/tu-kiem-tra.md": ("YEAR", "selfcheck", "thpt-g12-yearend-r00.js"),
+        }
+        if src in supplement_routes:
+            group, mode, consumer = supplement_routes[src]
+            cache_key = (12, "SUPPLEMENT_" + group, mode)
+            if cache_key not in _SGK_G10_CANDIDATES:
+                _SGK_G10_CANDIDATES[cache_key] = _topic_bank_module().build_sgk_g12_supplement_candidate(group, mode)
+            record = dict(_SGK_G10_CANDIDATES[cache_key], status="SGK_PUBLIC_BANK")
+            payload = json.dumps(record, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+            payload = payload.replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
+            if output.count("</body>") != 1 or 'id="slm-sgk-public-bank"' in output:
+                raise RuntimeError("SGK supplement projection boundary mismatch: " + src)
+            from pathlib import Path
+            import hashlib
+            root = Path(__file__).resolve().parents[1] / "docs"
+            for name in ("thpt-golden-runtime-v1.js", "thpt-topic01-release-tabs-v1.js", consumer):
+                asset = "assets/javascripts/" + name
+                version = hashlib.sha256((root / asset).read_bytes()).hexdigest()[:16]
+                pattern = r'(src="[^"]*' + re.escape(asset) + r')(?:\?v=[a-f0-9]{16})?"'
+                output, count = re.subn(pattern, lambda m: m[1] + "?v=" + version + '"', output)
+                if count != 1:
+                    raise RuntimeError("SGK supplement cache binding mismatch: " + src + " " + asset)
+            return output.replace("</body>", '\n<script type="application/json" id="slm-sgk-public-bank">' + payload + '</script>\n</body>', 1)
+    if _sgk_preview_enabled("SLM_SGK_G11_SUPPLEMENT_PREVIEW"):
+        supplement_routes = {
+            "thpt-preview/sgk/lop-11/bo-sung/luyen-tap-trai-nghiem.md": ("EXP", "practice", "thpt-g11-supplement-p99-p109-r00.js"),
+            "thpt-preview/sgk/lop-11/bo-sung/tu-kiem-tra-trai-nghiem.md": ("EXP", "selfcheck", "thpt-g11-supplement-p99-p109-r00.js"),
+            "thpt-preview/sgk/lop-11/bo-sung/luyen-tap-on-tap-cuoi-nam.md": ("YEAR", "practice", "thpt-g11-supplement-p99-p109-r00.js"),
+            "thpt-preview/sgk/lop-11/bo-sung/tu-kiem-tra.md": ("YEAR", "selfcheck", "thpt-g11-supplement-p99-p109-r00.js"),
+        }
+        if src in supplement_routes:
+            group, mode, consumer = supplement_routes[src]
+            cache_key = (11, "SUPPLEMENT_" + group, mode)
+            if cache_key not in _SGK_G10_CANDIDATES:
+                _SGK_G10_CANDIDATES[cache_key] = _topic_bank_module().build_sgk_g11_supplement_candidate(group, mode)
+            record = dict(_SGK_G10_CANDIDATES[cache_key], status="SGK_PUBLIC_BANK")
+            payload = json.dumps(record, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+            payload = payload.replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
+            if output.count("</body>") != 1 or 'id="slm-sgk-public-bank"' in output:
+                raise RuntimeError("SGK supplement projection boundary mismatch: " + src)
+            from pathlib import Path
+            import hashlib
+            root = Path(__file__).resolve().parents[1] / "docs"
+            for name in ("thpt-golden-runtime-v1.js", "thpt-topic01-release-tabs-v1.js", consumer):
+                asset = "assets/javascripts/" + name
+                version = hashlib.sha256((root / asset).read_bytes()).hexdigest()[:16]
+                pattern = r'(src="[^"]*' + re.escape(asset) + r')(?:\?v=[a-f0-9]{16})?"'
+                output, count = re.subn(pattern, lambda m: m[1] + "?v=" + version + '"', output)
+                if count != 1:
+                    raise RuntimeError("SGK supplement cache binding mismatch: " + src + " " + asset)
+            return output.replace("</body>", '\n<script type="application/json" id="slm-sgk-public-bank">' + payload + '</script>\n</body>', 1)
+    if _sgk_preview_enabled("SLM_SGK_G10_FIRST_TRY_PREVIEW") or _sgk_preview_enabled("SLM_SGK_G11_FIRST_TRY_PREVIEW") or _sgk_preview_enabled("SLM_SGK_G12_FIRST_TRY_PREVIEW") or _sgk_preview_enabled("SLM_SGK_WRITTEN_LIBRARY_PREVIEW"):
+        module=_topic_bank_module()
+        path="docs/"+src
+        g10=_sgk_preview_enabled("SLM_SGK_G10_FIRST_TRY_PREVIEW") and module.sgk_g10_first_try_collection(path)
+        g11=_sgk_preview_enabled("SLM_SGK_G11_FIRST_TRY_PREVIEW") and module.sgk_g11_first_try_collection(path)
+        g12=_sgk_preview_enabled("SLM_SGK_G12_FIRST_TRY_PREVIEW") and module.sgk_g12_first_try_collection(path)
+        written=_sgk_preview_enabled("SLM_SGK_WRITTEN_LIBRARY_PREVIEW") and module.sgk_written_library_profile(path)
+        if g10 or g11 or g12 or written:
+            key=("G10_FIRST_TRY",) if g10 else ("G11_FIRST_TRY",) if g11 else ("G12_FIRST_TRY",) if g12 else ("WRITTEN_LIBRARY",)
+            if key not in _SGK_G10_CANDIDATES:
+                _SGK_G10_CANDIDATES[key]=(module.build_sgk_g10_first_try_candidates() if g10 else module.build_sgk_g11_first_try_candidates() if g11 else module.build_sgk_g12_first_try_candidates() if g12 else module.build_sgk_written_library_candidates())
+            record=dict(_SGK_G10_CANDIDATES[key][path],status="SGK_PUBLIC_BANK")
+            payload=json.dumps(record,ensure_ascii=False,sort_keys=True,separators=(",",":")).replace("<","\\u003c").replace(">","\\u003e").replace("&","\\u0026")
+            if output.count("</body>")!=1 or 'id="slm-sgk-public-bank"' in output:
+                raise RuntimeError("SGK FirstTry public boundary: "+src)
+            from pathlib import Path
+            import hashlib
+            root=Path(__file__).resolve().parents[1]/"docs"
+            for name in ("thpt-golden-runtime-v1.js","thpt-topic01-release-tabs-v1.js","thpt-r4-preview.js","thpt-g10-reviewed-selfcheck-v1.js","thpt-g11-reviewed-selfcheck-v1.js"):
+                asset="assets/javascripts/"+name
+                version=hashlib.sha256((root/asset).read_bytes()).hexdigest()[:16]
+                pattern=r'(src="[^"]*'+re.escape(asset)+r')(?:\?v=[a-f0-9]{16})?"'
+                output,count=re.subn(pattern,lambda m:m[1]+"?v="+version+'"',output)
+                if count!=1:
+                    raise RuntimeError("SGK FirstTry cache binding: "+src+" "+asset)
+            return output.replace("</body>",'\n<script type="application/json" id="slm-sgk-public-bank">'+payload+'</script>\n</body>',1)
+    for grade, chapter in ([(g,c) for g in (10,11) for c in ("CHI","CHII","CHIII","CHIV","CHV","CHVI","CHVII","CHVIII","CHIX")] +
+                           [(12,c) for c in ("CHI","CHII","CHIII","CHIV","CHV","CHVI")]):
+        pilot = grade == 10 and chapter in ("CHI", "CHII")
+        flag = f"SLM_SGK_G10_{chapter}_PREVIEW" if pilot else f"SLM_SGK_G{grade}_END_BATCH_PREVIEW"
+        cache_key = (grade,chapter)
+        path = "docs/" + src
+        practice_batch = (grade==10 and chapter in ("CHIII","CHIV","CHV","CHVI","CHVII","CHVIII","CHIX")
+                          and _sgk_preview_enabled("SLM_SGK_G10_PRACTICE_BATCH_PREVIEW")
+                          and path==_topic_bank_module().sgk_g10_practice_route(chapter))
+        practice_batch = practice_batch or (grade==11 and chapter in ("CHI","CHII","CHIII","CHIV","CHV","CHVI","CHVII","CHVIII","CHIX")
+                          and _sgk_preview_enabled("SLM_SGK_G11_PRACTICE_BATCH_PREVIEW")
+                          and path==_topic_bank_module().sgk_g11_practice_route(chapter))
+        practice_batch = practice_batch or (grade==12 and chapter in ("CHI","CHII","CHIII","CHIV","CHV","CHVI")
+                          and _sgk_preview_enabled("SLM_SGK_G12_PRACTICE_BATCH_PREVIEW")
+                          and path==_topic_bank_module().sgk_g12_practice_route(chapter))
+        if not practice_batch and not _sgk_preview_enabled(flag):
+            continue
+        module = _topic_bank_module()
+        if practice_batch:
+            cache_key = (grade,chapter,"practice")
+            if cache_key not in _SGK_G10_CANDIDATES:
+                builder = {10:module.build_sgk_g10_practice_candidate,11:module.build_sgk_g11_practice_candidate,12:module.build_sgk_g12_practice_candidate}[grade]
+                _SGK_G10_CANDIDATES[cache_key] = {path:builder(chapter)}
+            payload_record = _SGK_G10_CANDIDATES[cache_key][path]
+        elif pilot:
+            if path not in module.sgk_g10_routes(chapter):
+                continue
+            if cache_key not in _SGK_G10_CANDIDATES:
+                _SGK_G10_CANDIDATES[cache_key], _ = module.build_sgk_g10_candidate(chapter)
+            payload_record = _SGK_G10_CANDIDATES[cache_key][path]
+        else:
+            route = {10:module.sgk_g10_end_route,11:module.sgk_g11_end_route,12:module.sgk_g12_end_route}[grade]
+            builder = {10:module.build_sgk_g10_end_candidate,11:module.build_sgk_g11_end_candidate,12:module.build_sgk_g12_end_candidate}[grade]
+            if path != route(chapter):
+                continue
+            if cache_key not in _SGK_G10_CANDIDATES:
+                _SGK_G10_CANDIDATES[cache_key] = {path: builder(chapter)}
+            payload_record = _SGK_G10_CANDIDATES[cache_key][path]
+        if grade == 12 and not practice_batch:
+            # END only: keep mixed Practice legacy shell/Written/D6 intact.
+            asset = module.sgk_g12_end_legacy_script(chapter)
+            pattern = r'<script\b[^>]*\bsrc="[^"]*' + re.escape(asset) + r'(?:\?[^"]*)?"[^>]*>\s*</script>'
+            output, removed = re.subn(pattern, "", output)
+            if removed != 1:
+                raise RuntimeError("SGK G12 legacy renderer boundary mismatch: " + src)
+        record = dict(payload_record, status="SGK_PUBLIC_BANK")
+        payload = json.dumps(record, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+        payload = payload.replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
+        if output.count("</body>") != 1 or 'id="slm-sgk-public-bank"' in output:
+            raise RuntimeError("SGK generated bank boundary mismatch: " + src)
+        # Pin only the changed SGK runtime assets on the five active routes.
+        # The existing assembly pins Topic assets independently; no new bank copy.
+        from pathlib import Path
+        import hashlib
+        root = Path(__file__).resolve().parents[1] / "docs"
+        extra = ("assets/javascripts/thpt-g12-golden-formative-modal-v1.js",) if grade==12 and practice_batch else ()
+        for asset in ("assets/javascripts/thpt-golden-runtime-v1.js",
+                      "assets/javascripts/thpt-topic01-release-tabs-v1.js",
+                      "assets/javascripts/thpt-r4-preview.js",
+                      "assets/javascripts/thpt-g10-reviewed-selfcheck-v1.js",
+                      "assets/javascripts/thpt-g11-reviewed-selfcheck-v1.js") + extra:
+            version = hashlib.sha256((root / asset).read_bytes()).hexdigest()[:16]
+            pattern = r'(src="[^"]*' + re.escape(asset) + r')(?:\?v=[a-f0-9]{16})?"'
+            output, count = re.subn(pattern, lambda m: m[1] + "?v=" + version + '"', output)
+            if count != 1:
+                raise RuntimeError("SGK runtime cache binding mismatch: " + src + " " + asset)
+        return output.replace("</body>", '\n<script type="application/json" id="slm-sgk-public-bank">' + payload + '</script>\n</body>', 1)
     match = re.fullmatch(r"thpt-preview/chuyen-de/(cd(?:0[1-9]|1[0-9]|2[0-2]))/(?:kien-thuc|luyen-tap|tu-kiem-tra)\.md", src)
     if not match and src != "thpt-preview/tien-do.md":
         return output

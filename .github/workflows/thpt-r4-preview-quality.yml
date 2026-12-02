@@ -13,6 +13,7 @@ on:
       - '.github/workflows/thpt-r4-preview-quality.yml'
       - '.github/workflows/thpt-scoped-release-qa.yml'
       - 'scripts/test-thpt-release-impact.cjs'
+      - 'scripts/qa-thpt-exercise-release.cjs'
       - 'scripts/test-thpt-scoped-lesson-browser.cjs'
       - 'scripts/assemble-thpt-site.cjs'
       - 'scripts/test-thpt-push-deploy-scope.cjs'
@@ -45,11 +46,15 @@ concurrency:
 
 jobs:
   scope:
+    if: github.event.pull_request.number != 1150
     name: Classify site-wide impact (B16-only -> scoped QA)
     runs-on: ubuntu-24.04
     outputs:
       full_suite: ${{ steps.impact.outputs.full_suite }}
       reason: ${{ steps.impact.outputs.reason }}
+      sgk_pilot: ${{ steps.impact.outputs.sgk_pilot }}
+      sgk_reuse_verified_end: ${{ steps.impact.outputs.sgk_reuse_verified_end }}
+      sgk_browser_scope: ${{ steps.impact.outputs.sgk_browser_scope }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -529,7 +534,8 @@ jobs:
     needs: scope
     if: needs.scope.outputs.reason == 'OWNER_1091_PRE_CUTOVER_QA'
     runs-on: ubuntu-24.04
-    timeout-minutes: 25
+    # G12 mixed hubs add Written baseline and D6 checks; preserve all assertions.
+    timeout-minutes: 60
     strategy:
       fail-fast: false
       matrix:
@@ -545,19 +551,78 @@ jobs:
         run: |
           python -m pip install --disable-pip-version-check mkdocs-material
           python3 scripts/build-thpt-shared-exercise-projection.py --output "$RUNNER_TEMP/thpt-bank-browser"
-          python3 scripts/build-thpt-shared-exercise-projection.py --output "$RUNNER_TEMP/thpt-bank-browser" --topic-release $(printf 'CD%02d ' {2..22})
-          mkdocs build --strict --config-file mkdocs.thpt-preview.yml --site-dir site-thpt-preview
+          if [[ "${{ needs.scope.outputs.sgk_pilot }}" == "true" ]]; then
+            python3 scripts/build-thpt-shared-exercise-projection.py --output "$RUNNER_TEMP/thpt-bank-browser" --sgk-g10-chi --sgk-g10-chii --sgk-g10-end-batch --sgk-g11-end-batch --sgk-g12-end-batch --sgk-g10-practice-batch --sgk-g11-practice-batch --sgk-g12-practice-batch --sgk-g12-supplement-stage
+            # Run actual affected candidate records through the existing scorer/writer before browser build/install.
+            if [[ "${{ needs.scope.outputs.sgk_browser_scope }}" == "G12_SUPPLEMENT" ]]; then
+              node scripts/test-thpt-shared-bank-scoring.cjs "$RUNNER_TEMP"/thpt-bank-browser/sgk-g12-supplement-*-candidate.json
+            fi
+            # Same source tree, legacy SGK renderer with the pilot flag absent.
+            env -u SLM_SGK_G12_SUPPLEMENT_PREVIEW -u SLM_SGK_G10_CHI_PREVIEW -u SLM_SGK_G10_CHII_PREVIEW -u SLM_SGK_G10_END_BATCH_PREVIEW -u SLM_SGK_G11_END_BATCH_PREVIEW -u SLM_SGK_G12_END_BATCH_PREVIEW -u SLM_SGK_G10_PRACTICE_BATCH_PREVIEW -u SLM_SGK_G11_PRACTICE_BATCH_PREVIEW -u SLM_SGK_G12_PRACTICE_BATCH_PREVIEW mkdocs build --strict --config-file mkdocs.thpt-preview.yml --site-dir site-sgk-baseline
+            SLM_SGK_G12_SUPPLEMENT_PREVIEW=1 SLM_SGK_G10_CHI_PREVIEW=1 SLM_SGK_G10_CHII_PREVIEW=1 SLM_SGK_G10_END_BATCH_PREVIEW=1 SLM_SGK_G11_END_BATCH_PREVIEW=1 SLM_SGK_G12_END_BATCH_PREVIEW=1 SLM_SGK_G10_PRACTICE_BATCH_PREVIEW=1 SLM_SGK_G11_PRACTICE_BATCH_PREVIEW=1 SLM_SGK_G12_PRACTICE_BATCH_PREVIEW=1 mkdocs build --strict --config-file mkdocs.thpt-preview.yml --site-dir site-thpt-preview
+            # Rehearse the existing production assembly, without publication.
+            # Browser QA below serves the final combined site, not intermediate HTML.
+            env -u SLM_SGK_G12_SUPPLEMENT_PREVIEW -u SLM_SGK_G10_CHI_PREVIEW -u SLM_SGK_G10_CHII_PREVIEW -u SLM_SGK_G10_END_BATCH_PREVIEW -u SLM_SGK_G11_END_BATCH_PREVIEW -u SLM_SGK_G12_END_BATCH_PREVIEW -u SLM_SGK_G10_PRACTICE_BATCH_PREVIEW -u SLM_SGK_G11_PRACTICE_BATCH_PREVIEW -u SLM_SGK_G12_PRACTICE_BATCH_PREVIEW mkdocs build --strict
+            node scripts/test-thpt-topic01-release-intake.cjs --built
+            node scripts/assemble-thpt-site.cjs
+            node scripts/guard-w9-candidate-publication-r1.js --release-check
+            python3 - <<'PY'
+          import hashlib, json, os, re
+          from pathlib import Path
+          root = Path("site")
+          candidates = Path(os.environ["RUNNER_TEMP"]) / "thpt-bank-browser"
+          expected = {}
+          for candidate in sorted(candidates.glob("sgk-g1[012]-*-candidate.json")):
+              q = json.loads(candidate.read_text(encoding="utf-8"))
+              route = q["source_route"].removeprefix("docs/").removesuffix(".md")
+              expected[root / route / "index.html"] = dict(q, status="SGK_PUBLIC_BANK")
+          assert len(expected) == 56
+          assets = ["assets/javascripts/" + a for a in (
+              "thpt-golden-runtime-v1.js", "thpt-topic01-release-tabs-v1.js",
+              "thpt-r4-preview.js", "thpt-g10-reviewed-selfcheck-v1.js", "thpt-g11-reviewed-selfcheck-v1.js")]
+          found = set()
+          for path in root.rglob("*.html"):
+              html = path.read_text(encoding="utf-8")
+              records = re.findall(r'<script type="application/json" id="slm-sgk-public-bank">(.*?)</script>', html, re.S)
+              if not records:
+                  continue
+              assert path in expected and len(records) == 1, path
+              assert json.loads(records[0]) == expected[path], path
+              found.add(path)
+              route = expected[path]
+              if route["chapter"].startswith("SUPPLEMENT_"):
+                  active_assets = assets[:2] + ["assets/javascripts/" + ("thpt-g12-exp01-exp02-r01.js" if route["chapter"]=="SUPPLEMENT_EXP" else "thpt-g12-yearend-r00.js")]
+              else:
+                  active_assets = assets + (["assets/javascripts/thpt-g12-golden-formative-modal-v1.js"] if route["grade"]==12 and route["source_route"].endswith("/luyen-tap.md") else [])
+              for asset in active_assets:
+                  version = hashlib.sha256((root / asset).read_bytes()).hexdigest()[:16]
+                  assert html.count(asset + "?v=" + version + '"') == 1, (path, asset)
+          assert found == set(expected), (found, set(expected))
+          assert sum(len(q["items"]) for q in expected.values()) == 1384
+          print("PASS final combined SGK projection: exact 56 routes, 1384 items, hashed runtime assets, no additional public bank routes")
+          PY
+            # QA-only reference; never part of the verified publication artifact.
+            ln -s "$(realpath site-sgk-baseline)" site/__sgk-baseline
+          else
+            python3 scripts/build-thpt-shared-exercise-projection.py --output "$RUNNER_TEMP/thpt-bank-browser" --topic-release $(printf 'CD%02d ' {2..22})
+            mkdocs build --strict --config-file mkdocs.thpt-preview.yml --site-dir site-thpt-preview
+          fi
       - name: Install browser
         run: |
           npm install --no-save playwright@1.56.1 mathjax@3.2.2
           npx playwright install --with-deps ${{ matrix.engine }}
       - name: Test real affected routes and public scoring API in isolated browser storage
         env:
-          TOPIC_RELEASE_BATCH: "1"
+          TOPIC_RELEASE_BATCH: ${{ needs.scope.outputs.sgk_pilot == 'true' && '0' || '1' }}
+          SGK_G10_CHI_PILOT: ${{ needs.scope.outputs.sgk_pilot == 'true' && '1' || '0' }}
+          BANK_SGK_REUSE_VERIFIED_END: ${{ needs.scope.outputs.sgk_reuse_verified_end }}
+          BANK_SGK_BROWSER_SCOPE: ${{ needs.scope.outputs.sgk_browser_scope }}
           BANK_BROWSER_ENGINE: ${{ matrix.engine }}
           BANK_PROJECTION: ${{ runner.temp }}/thpt-bank-browser/topic-candidate.json
         run: |
-          python -m http.server 8765 --bind 127.0.0.1 --directory site-thpt-preview >/tmp/bank-browser-http.log 2>&1 &
+          SITE_DIR=site-thpt-preview
+          if [[ "$SGK_G10_CHI_PILOT" == "1" ]]; then SITE_DIR=site; fi
+          python -m http.server 8765 --bind 127.0.0.1 --directory "$SITE_DIR" >/tmp/bank-browser-http.log 2>&1 &
           python - <<'PY'
           import time, urllib.request
           for _ in range(50):
@@ -568,3 +633,67 @@ jobs:
           else: raise SystemExit('Preview HTTP did not start')
           PY
           node scripts/test-thpt-shared-bank-intake-browser.cjs
+
+  product-exercise-release:
+    name: Exercise bank product acceptance (no deploy)
+    if: github.event_name == 'pull_request' && github.event.pull_request.number == 1150
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify release-only scope and canonical source boundary
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          node - <<'JS'
+          const q=require("./scripts/qa-thpt-exercise-release.cjs");
+          const git=(...args)=>require("node:child_process").execFileSync("git",args,{encoding:"utf8"}).trim();
+          const files=git("diff","--no-renames","--name-only",process.env.BASE_SHA+"...HEAD").split("\n").filter(Boolean);
+          if(!q.proveScope(git,process.env.BASE_SHA,files))throw Error("PRODUCT_RELEASE_SCOPE_HOLD");
+          console.log("PASS release scope; protected files unchanged");
+          JS
+      - name: Generate product projections; verify actual scoring and evidence before build
+        run: |
+          mkdir -p "$RUNNER_TEMP/product-candidates" "$RUNNER_TEMP/product-baseline"
+          flags=(--sgk-g10-chi --sgk-g10-chii --sgk-g10-end-batch --sgk-g11-end-batch --sgk-g12-end-batch --sgk-g10-practice-batch --sgk-g11-practice-batch --sgk-g12-practice-batch --sgk-g12-supplement-stage --sgk-g11-supplement-stage --sgk-g10-first-try-stage --sgk-g11-first-try-stage --sgk-written-library-stage)
+          node scripts/qa-thpt-exercise-release.cjs generate "$RUNNER_TEMP/product-candidates"
+          baseline=$(node -p 'require("./scripts/qa-thpt-exercise-release.cjs").BASELINE')
+          git worktree add --detach "$RUNNER_TEMP/product-baseline-source" "$baseline"
+          (
+            cd "$RUNNER_TEMP/product-baseline-source"
+            python3 scripts/build-thpt-shared-exercise-projection.py --output "$RUNNER_TEMP/product-baseline" "${flags[@]}"
+            python3 scripts/build-thpt-shared-exercise-projection.py --output "$RUNNER_TEMP/product-baseline" --topic-release $(printf 'CD%02d ' {1..22})
+          )
+          git worktree remove "$RUNNER_TEMP/product-baseline-source"
+      - name: Build once and verify the assembled publication artifact
+        run: |
+          python -m pip install --disable-pip-version-check mkdocs-material
+          node scripts/qa-thpt-exercise-release.cjs build "$RUNNER_TEMP/product-candidates"
+      - name: Real learner journeys on the same artifact (Chromium and WebKit)
+        run: |
+          npm install --no-save playwright@1.56.1 mathjax@3.2.2
+          npx playwright install --with-deps chromium webkit
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory site >/tmp/product-http.log 2>&1 &
+          python3 - <<'PY'
+          import time, urllib.request
+          for _ in range(50):
+              try:
+                  with urllib.request.urlopen('http://127.0.0.1:8765/', timeout=2) as r:
+                      if r.status == 200: break
+              except Exception: time.sleep(.5)
+          else: raise SystemExit("site unavailable")
+          PY
+          node scripts/qa-thpt-exercise-release.cjs browser "$RUNNER_TEMP/product-candidates" "$RUNNER_TEMP/product-baseline" chromium >/tmp/product-chromium.log 2>&1 &
+          chrome=$!
+          node scripts/qa-thpt-exercise-release.cjs browser "$RUNNER_TEMP/product-candidates" "$RUNNER_TEMP/product-baseline" webkit >/tmp/product-webkit.log 2>&1 &
+          webkit=$!
+          a=0; b=0
+          wait "$chrome" || a=$?
+          wait "$webkit" || b=$?
+          cat /tmp/product-chromium.log /tmp/product-webkit.log
+          test "$a" -eq 0 && test "$b" -eq 0

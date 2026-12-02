@@ -468,6 +468,161 @@ def _written_public_fields(raw, item_id):
     return stem, review
 
 
+
+def sgk_written_public_fields(raw, item_id):
+    """Extend the existing Written resolver only for unresolved SGK formats.
+    Keep accepted Topic projections byte-for-byte; never guess a source by order.
+    All text/TeX/rubric comes from the exact referenced blob.
+    """
+    try:
+        return _written_public_fields(raw, item_id)
+    except ValueError as original_error:
+        error = str(original_error)
+    import html
+    def fail(reason):
+        raise ValueError(f"{item_id}: {reason}; previous resolver: {error}")
+    def inline(value):
+        value = re.sub(r'</?span(?:\s+class="arithmatex")?>', '', value)
+        value = re.sub(r'</?(?:strong|b)>', '**', value)
+        value = re.sub(r'</?(?:em|i)>', '*', value)
+        value = re.sub(r'<br\s*/?>', '\n', value)
+        if re.search(r'</?[A-Za-z][^>]*>', value):
+            fail("unsupported inline HTML")
+        return html.unescape(value)
+    def rich(value):
+        # The historical library contains ordinary paragraph, list and table
+        # blocks. Only those exact supported structures are converted.
+        def table(m):
+            content = m[1]
+            content = re.sub(r'</?(?:thead|tbody)\s*>', '', content)
+            rows = list(re.finditer(r'<tr\s*>(.*?)</tr\s*>', content, re.S))
+            if not rows or re.sub(r'<tr\s*>.*?</tr\s*>', '', content, flags=re.S).strip():
+                fail("unsupported table row structure")
+            result = []
+            for i, row in enumerate(rows):
+                tag = "th" if i == 0 else "td"
+                cells = re.findall(fr'<{tag}\s*>(.*?)</{tag}\s*>', row[1], re.S)
+                if not cells or re.sub(fr'<{tag}\s*>.*?</{tag}\s*>', '', row[1], flags=re.S).strip():
+                    fail("unsupported table cell structure")
+                cells = [inline(x).strip() for x in cells]
+                if any("\n" in x or re.search(r"(?<!\\)\|", x) for x in cells):
+                    fail("table cell requires explicit pipe/line preservation")
+                if result and len(cells) != len(result[0]):
+                    fail("ragged table")
+                result.append(cells)
+            def line(cells):
+                return "| " + " | ".join(cells) + " |"
+            return "\n\n" + line(result[0]) + "\n" + line(["---"] * len(result[0])) + "\n" + "\n".join(map(line, result[1:])) + "\n\n"
+        value = re.sub(r'<table\s*>(.*?)</table\s*>', table, value, flags=re.S)
+        def listing(m):
+            tag, content = m[1], m[2]
+            entries = re.findall(r'<li\s*>(.*?)</li\s*>', content, re.S)
+            if not entries or re.sub(r'<li\s*>.*?</li\s*>', '', content, flags=re.S).strip():
+                fail("unsupported list structure")
+            return "\n\n" + "\n".join((f"{i+1}. " if tag=="ol" else "- ") + inline(x).strip() for i,x in enumerate(entries)) + "\n\n"
+        value = re.sub(r'<(ol|ul)\s*>(.*?)</\1\s*>', listing, value, flags=re.S)
+        value = re.sub(r'<p\s*>', '', value)
+        value = re.sub(r'</p\s*>', '\n\n', value)
+        return inline(value).strip()
+    sections = list(re.finditer(r'<section\b[^>]*\bdata-thpt-written-canonical\s*=\s*(["\x27])'+re.escape(item_id)+r'\1[^>]*>(.*?)</section\s*>', raw, re.S))
+    if sections:
+        if len(sections)!=1:
+            fail("ambiguous HTML identity")
+        body = sections[0][2]
+        disclosures = list(re.finditer(r'<details\b[^>]*>\s*<summary\b[^>]*>([^<]*)</summary>(.*?)</details\s*>', body, re.S))
+        if not disclosures or len(disclosures)>2:
+            fail("unsupported HTML disclosure count")
+        head = body[:disclosures[0].start()]
+        head = re.sub(r'<p class="thpt-r4-eyebrow">[^<]*</p>\s*', '', head, count=1)
+        head = re.sub(r'<h2>[^<]*</h2>\s*', '', head, count=1)
+        head = re.sub(r'<p>\s*<a class="thpt-r4-remediation-link" href="[^"]+">[^<]*</a>\s*</p>\s*', '', head, count=1)
+        stem = rich(head)
+        previous, chunks, solutions = disclosures[0].start(), [], 0
+        for d in disclosures:
+            if body[previous:d.start()].strip():
+                fail("content between disclosures")
+            label = html.unescape(d[1]).strip()
+            value = rich(d[2])
+            if not value:
+                fail("empty disclosure")
+            if re.match(r"(?i)gợi ý|hint", label):
+                if chunks:
+                    fail("hint after solution")
+            elif re.search(r"rubric", label, re.I) and re.search(r"lời giải|đối chiếu", label,re.I):
+                solutions += 1
+            else:
+                fail("unrecognized disclosure")
+            chunks.append("**"+label+":**\n\n"+value)
+            previous = d.end()
+        if body[previous:].strip() or not stem or solutions!=1:
+            fail("incomplete HTML Written fields")
+        return stem,"\n\n".join(chunks)
+    # Exact source headings or exact inline Written ID. The inline form is
+    # present inside outcome sections or directly after an exact item heading.
+    heads = list(re.finditer(r"(?m)^#{1,6}[ \t]+[^\n]+", raw))
+    token = re.compile(r"(?<![A-Z0-9-])"+re.escape(item_id)+r"(?![A-Z0-9-])")
+    inlines = list(re.finditer(r"(?m)^[ \t]*\*\*Written \x60"+re.escape(item_id)+r"\x60\*\*[ \t]*[—–-][ \t]*", raw))
+    stem_re = re.compile(r"(?im)^[ \t]*(?:-\s+)?\*\*(?:Đề(?: bài| tự luận(?: mới)?| tự biên soạn| cho học sinh \([^*\n]+\))?|STEM)\s*:\*\*[ \t]*")
+    review_re = re.compile(r"(?im)^[ \t]*(?:-\s+)?(?:\*\*(?:Gợi ý[^*\n]*|Hint[^*\n]*|Đáp án[^*\n]*|Lời giải[^*\n]*|Bài giải[^*\n]*|Giải/Lập luận|Hướng giải[^*\n]*|WORKED_SOLUTION[^*\n]*)\s*:\*\*|\*Lời giải chuẩn tự đối chiếu:\*)[ \t]*")
+    rubric_re = re.compile(r"(?im)^[ \t]*(?:-\s+)?\*\*Rubric[^*\n]*:\*\*")
+    blocks=[]
+    if inlines:
+        if len(inlines)!=1:
+            fail("ambiguous inline Written ID")
+        m=inlines[0]
+        end=next((head.start() for head in heads if head.start()>m.start()),len(raw))
+        blocks=[(raw[m.end():end],0)]
+    else:
+        for head in heads:
+            if not token.search(head.group()):
+                continue
+            end=next((n.start() for n in heads if n.start()>head.start()),len(raw))
+            block=raw[head.end():end]
+            stems=list(stem_re.finditer(block))
+            if len(stems)==1 and review_re.search(block,stems[0].end()) and rubric_re.search(block):
+                blocks.append((block,stems[0].end()))
+    if len(blocks)!=1:
+        fail("ambiguous or unresolved exact Written block")
+    block,start=blocks[0]
+    review_marker=review_re.search(block,start)
+    if not review_marker:
+        fail("missing solution boundary")
+    stem=block[start:review_marker.start()].strip()
+    review=block[review_marker.start():].strip()
+    if not stem or not rubric_re.search(review) or not re.search(r"(?im)(?:lời giải|hướng giải|giải/lập luận|worked_solution|đáp án)", review):
+        fail("missing stem/solution/rubric")
+    # Convert only the exact reviewed hint disclosure to the existing hint
+    # label. Keep its contents separate and do not expose it as a solution.
+    def hint_details(m):
+        return "**Gợi ý từng bước:**\n\n"+rich(m[1])+"\n\n"
+    review=re.sub(r'<details>\s*<summary>Gợi ý từng bước</summary>(.*?)</details\s*>',hint_details,review,flags=re.S)
+    review=re.sub(r"(?im)^\*Lời giải chuẩn tự đối chiếu:\*", "**Lời giải chuẩn tự đối chiếu:**", review)
+    review=re.sub(r"(?im)^\*\*WORKED_SOLUTION \(SELF_REVEAL_AFTER_ATTEMPT\):\*\*", "**Lời giải:**", review)
+    review=re.sub(r"(?im)^[ \t]*-\s+\*\*Giải/Lập luận:\*\*", "**Lời giải/Lập luận:**",review)
+    review=re.sub(r"(?im)^\*\*Hướng giải tự đối chiếu SAU KHI tự làm:\*\*", "**Lời giải tự đối chiếu SAU KHI tự làm:**",review)
+    if re.search(r"<(?:/?[A-Za-z][^>\n]*)>",stem+review):
+        fail("unsupported residual HTML")
+    return stem,review
+
+def test_sgk_written_formats():
+    ident="THPT-G12-EXP01-W01"
+    src=f"## {ident}\n\n**Written \x60{ident}\x60** — Đề x\n\n*Lời giải chuẩn tự đối chiếu:* y\n\n**Rubric /5:** z\n\n**D6 HELP:** t\n\n## Next\nOTHER"
+    stem,review=sgk_written_public_fields(src,ident)
+    assert stem=="Đề x" and "**Lời giải chuẩn tự đối chiếu:** y" in review and "**Rubric /5:** z" in review and "OTHER" not in review
+    src=f"## {ident}\n**Đề tự biên soạn:** x\n- **Đáp án:** a\n- **Giải/Lập luận:** b\n- **Rubric /5:** c\n"
+    stem,review=sgk_written_public_fields(src,ident)
+    assert stem=="x" and "Rubric /5" in review and "b" in review
+    src=f'<section data-thpt-written-canonical="{ident}"><h2>Title</h2><p>x</p><details><summary>Gợi ý (tự chọn)</summary><p>h</p></details><details><summary>Đối chiếu lời giải và rubric</summary><p>y</p><table><thead><tr><th>T</th><th>Điểm</th></tr></thead><tbody><tr><td>Z</td><td>1</td></tr></tbody></table></details></section>'
+    stem,review=sgk_written_public_fields(src,ident)
+    assert stem=="x" and "**Gợi ý (tự chọn):**" in review and "| Z | 1 |" in review
+    for invalid in (src+src, src.replace("<p>y</p>","<img src='x'>"), src.replace("<td>Z</td>","<td>Z|W</td>")):
+        try:
+            sgk_written_public_fields(invalid,ident)
+        except ValueError:
+            pass
+        else:
+            raise AssertionError("unsupported Written format must HOLD")
+
 def _topic_public_placement(p, item, topic):
     """Interpret reviewed placement, not staging auto_grade/mastery flags."""
     name = p["collection"].rsplit(":", 1)[-1]
@@ -626,16 +781,1242 @@ def write_topic_release_candidates(topics, out):
         raise SystemExit("TOPIC_PROJECTION_HOLD " + json.dumps(errors, ensure_ascii=False))
 
 
+# R01 SGK: the first staged slice has an exact public route contract.
+# Nothing in this candidate is installed into MkDocs or exposed to the browser
+# until the corresponding consumers, scoring boundary and QA are complete.
+# Explicit source-bound profiles. No discovery of private assessment routes.
+_SGK_G10_PROFILES = {
+    "CHI": {"roman": "i", "lessons": (1, 2), "topic": "CD01", "count": 43, "end": 14, "practice": 16},
+    "CHII": {"roman": "ii", "lessons": (3, 4), "topic": "CD02", "count": 42, "end": 14, "practice": 16},
+}
+
+def sgk_g10_routes(chapter):
+    profile = _SGK_G10_PROFILES[chapter]
+    roman, lessons = profile["roman"], profile["lessons"]
+    base = f"docs/thpt-preview/sgk/chuong-{roman}/"
+    routes = {base + f"bai-{n}.md": (f"B{n:02d}:KNOWLEDGE_FIRST_TRY",) for n in lessons}
+    routes[base + "luyen-tap.md"] = tuple(f"B{n:02d}:{role}" for n in lessons for role in ("CORE", "PRACTICE"))
+    routes[base + "tu-kiem-tra-chuong.md"] = ("SELF_CHECK",)
+    routes[f"docs/thpt-preview/thu-vien/tu-luan-chuong-{roman}.md"] = ("WRITTEN",)
+    return routes
+
+def build_sgk_g10_candidate(chapter, items=None):
+    """Only already-public source-bound SGK chapters; canonical data outside docs."""
+    profile = _SGK_G10_PROFILES[chapter]
+    items = record_map() if items is None else items
+    prefix = f"SGK:G10:{chapter}:"
+    source_places = [p for p in load(BANK / "placements/sgk-g10.json")
+                     if p["collection"].startswith(prefix)]
+    route_collections = {path: [prefix + name for name in names]
+                         for path, names in sgk_g10_routes(chapter).items()}
+    legacy_end_path = f"docs/assets/data/thpt-g10-readiness/{chapter}.json"
+    legacy_practice_path = f"docs/assets/javascripts/thpt-{chapter.lower()}-reviewed-formative-v1.js"
+    grouped = defaultdict(list)
+    for p in source_places:
+        grouped[p["collection"]].append(p)
+    assert set(grouped) == {k for ks in route_collections.values() for k in ks}
+    legacy_end = load(ROOT / legacy_end_path)
+    assert legacy_end["chapter"] == chapter and legacy_end["scope"] == "SGK_CHAPTER_READINESS"
+    end_ids = [q["item_id"] for q in legacy_end["items"]]
+    assert len(end_ids) == len(set(end_ids)) == profile["end"]
+    legacy_practice = projection_records((ROOT / legacy_practice_path).read_text(encoding="utf-8"))
+    assert len(legacy_practice) == profile["practice"] and all(len(v) == 1 for v in legacy_practice.values())
+    topic = build_topic_projection(profile["topic"], items=items)["items"]
+    public, placements, parity_delta = {}, {}, []
+    for collection, ps in sorted(grouped.items()):
+        ps = sorted(ps, key=lambda p: p["order"])
+        assert [p["order"] for p in ps] == list(range(1, len(ps) + 1)), collection
+        assert len({p["item_id"] for p in ps}) == len(ps), collection
+        name = collection.rsplit(":", 1)[-1]
+        out = []
+        for p in ps:
+            ident = p["item_id"]
+            q = items[ident]
+            assert q["item_id"] == ident and q["content_version"], ident
+            placement = {k: p[k] for k in ("collection", "order", "item_id", "skill_id", "optional") if k in p}
+            use = p.get("candidate_use") or {}
+            if name == "WRITTEN":
+                assert p["role"] == "SGK_WRITTEN" and q["exercise_type"] == "WRITTEN" and q["auto_grade"] is False, ident
+                # Same exact Written extraction already used by CĐ01; no second source.
+                record = dict(topic[ident])
+                assert record["content_version"] == q["content_version"]
+                placement.update(role="SGK_WRITTEN", candidate_use={"mode": "WRITTEN_SELF_COMPARE"})
+            else:
+                assert q["exercise_type"] == "INTERACTIVE", ident
+                validate_choice(q)
+                record = {k: q[k] for k in _PUBLIC_ITEM_FIELDS if k in q}
+                if name == "SELF_CHECK":
+                    src = q["source"]
+                    assert ident in end_ids and src.get("owner_public_policy") == 662, ident
+                    assert src["public_projection"]["path"] == legacy_end_path, ident
+                    assert src["public_page"]["path"] == f"docs/thpt-preview/sgk/chuong-{profile['roman']}/tu-kiem-tra-chuong.md", ident
+                    assert use.get("mode") == "INTERACTIVE_SELF_CHECK" and use.get("reveal") == "AFTER_WHOLE_SUBMISSION" and use.get("hints_before_submission") is False, ident
+                    assert bool(p.get("optional")) == bool(next(x for x in legacy_end["items"] if x["item_id"] == ident).get("optional")), ident
+                    # The canonical public self-check rubric is review content.
+                    if q.get("rubric"):
+                        record["rubric"] = q["rubric"]
+                    placement.update(role="SGK_PUBLIC_SELF_CHECK", candidate_use={
+                        "mode": "INTERACTIVE_SELF_CHECK", "reveal": "AFTER_WHOLE_SUBMISSION",
+                        "hints_before_submission": False})
+                elif name == "KNOWLEDGE_FIRST_TRY":
+                    assert p["role"] == "SGK_FIRST_TRY" and use.get("mode") == "INTERACTIVE_PRACTICE", ident
+                    targets = use["related_practice_item_ids"]
+                    collections = use["practice_collections"]
+                    orders = use["practice_orders"]
+                    assert targets and len(targets) == len(collections) == len(orders), ident
+                    assert len(set(zip(targets, collections, orders))) == len(targets), ident
+                    for target, key, order in zip(targets, collections, orders):
+                        assert key.startswith(prefix) and key.rsplit(":", 1)[-1] in ("CORE", "PRACTICE"), ident
+                        assert sum(x["item_id"] == target and x["order"] == order for x in grouped[key]) == 1, (ident, target, key, order)
+                    placement.update(role="SGK_FIRST_TRY", candidate_use={
+                        "mode": "INTERACTIVE_PRACTICE", "reveal": "AFTER_EACH_ANSWER",
+                        "related_practice_item_ids": targets, "practice_collections": collections,
+                        "practice_orders": orders})
+                else:
+                    assert name in ("CORE", "PRACTICE") and p["role"] == "SGK_" + name, ident
+                    assert ident in legacy_practice, ident
+                    placement.update(role=p["role"], candidate_use={"mode": "INTERACTIVE_PRACTICE"})
+            if ident in topic:
+                changed = sorted(k for k in set(record) | set(topic[ident])
+                                 if record.get(k) != topic[ident].get(k) or (k in record) != (k in topic[ident]))
+                if changed:
+                    parity_delta.append({"item_id": ident, "fields": changed})
+            assert public.setdefault(ident, record) == record, ident
+            out.append(placement)
+        placements[collection] = out
+    assert [p["item_id"] for p in placements[prefix + "SELF_CHECK"]] == end_ids
+    assert {p["item_id"] for k, ps in placements.items() if k.endswith((":CORE", ":PRACTICE")) for p in ps} == set(legacy_practice)
+    assert len(public) == sum(map(len, placements.values())) == profile["count"]
+    assert Counter(q["exercise_type"] for q in public.values()) == {"INTERACTIVE": profile["count"] - 2, "WRITTEN": 2}
+    expected_types = {"SINGLE_CHOICE": 38, "MULTIPLE_CHOICE": 3} if chapter == "CHI" else {"SINGLE_CHOICE": 38, "MULTIPLE_CHOICE": 2}
+    assert Counter(q["interaction"]["type"] for q in public.values() if q["exercise_type"] == "INTERACTIVE") == expected_types
+
+    # Verify actual source bindings by IDs, not a guessed ordinal or UI label.
+    routes = {}
+    for path, keys in route_collections.items():
+        raw = (ROOT / path).read_text(encoding="utf-8")
+        if keys[0].endswith(":KNOWLEDGE_FIRST_TRY"):
+            marker_ids = re.findall(r'data-thpt-first-try-id="([^"]+)"', raw)
+            assert marker_ids == [p["item_id"] for p in placements[keys[0]]], path
+        elif keys[0].endswith(":WRITTEN"):
+            marker_ids = re.findall(r'data-thpt-written-canonical="([^"]+)"', raw)
+            assert marker_ids == [p["item_id"] for p in placements[keys[0]]], path
+        elif keys[0].endswith(":SELF_CHECK"):
+            assert raw.count(f'data-g10-chapter-selfcheck="{chapter}"') == 1, path
+        else:
+            expected = [f"b{int(k.split(':')[-2][1:])}-{k.split(':')[-1].lower()}" for k in keys]
+            assert re.findall(r'data-thpt-open-quiz="([^"]+)"', raw) == expected, path
+        route_places = {k: placements[k] for k in keys}
+        route_ids = {p["item_id"] for ps in route_places.values() for p in ps}
+        routes[path] = {"schema": "slm-thpt-shared-exercise-projection-v1",
+                        "status": "SGK_CANDIDATE_NOT_PUBLIC", "grade": 10, "chapter": chapter,
+                        "source_route": path, "items": {i: public[i] for i in sorted(route_ids)},
+                        "placements": route_places}
+    assert sum(len(p["items"]) for p in routes.values()) == profile["count"]
+    legacy = {i: v[0] for i, v in legacy_practice.items()}
+    legacy.update({q["item_id"]: q for q in legacy_end["items"]})
+    # Record literal field deltas, not an unsupported semantic equivalence claim.
+    delta = []
+    for ident, old in sorted(legacy.items()):
+        new = public[ident]
+        pairs = {"stem": (old.get("stem"), new.get("stem")),
+                 "solution": (old.get("solution"), new.get("worked_solution")),
+                 "options": (old.get("options"), new.get("options")),
+                 "answer": (old.get("answerKey", old.get("answer")), new.get("answer_key")),
+                 "hints": (old.get("hint"), new.get("hints")),
+                 "rubric": (old.get("rubric"), new.get("rubric"))}
+        delta.append({"item_id": ident, "fields_changed": [k for k, (a, b) in pairs.items() if a != b]})
+    audit = {"status": "INTAKE_ONLY_NOT_PUBLIC", "chapter": f"G10:{chapter}",
+             "legacy_practice_count": len(legacy_practice), "legacy_public_end_count": len(end_ids),
+             "legacy_delta": delta, "shared_topic_ids": sorted(set(public) & set(topic)),
+             "shared_topic_field_delta": parity_delta,
+             "first_try_d6_joins": sum(len(p["candidate_use"]["related_practice_item_ids"])
+                                      for k, ps in placements.items() if k.endswith(":KNOWLEDGE_FIRST_TRY") for p in ps)}
+    # Current reviewed CD01 special-case projection omits this canonical field.
+    # Report, do not silently drop it in SGK or claim full parity. R02 must resolve.
+    assert parity_delta == ([{"item_id": "THPT-G10-B02-P05", "fields": ["check_again"]}] if chapter == "CHI" else []), parity_delta
+    return routes, audit
+
+
+# All remaining G10 chapters use the exact same public END shell.
+# Keep the other three route families unactivated until their own bindings pass.
+_SGK_G10_END_PROFILES = {
+    "CHIII": ("iii", 14), "CHIV": ("iv", 21), "CHV": ("v", 18),
+    "CHVI": ("vi", 20), "CHVII": ("vii", 22), "CHVIII": ("viii", 14),
+    "CHIX": ("ix", 6),
+}
+
+def sgk_g10_end_route(chapter):
+    roman, _ = _SGK_G10_END_PROFILES[chapter]
+    return f"docs/thpt-preview/sgk/chuong-{roman}/tu-kiem-tra-chuong.md"
+
+def build_sgk_g10_end_candidate(chapter, items=None):
+    items = record_map() if items is None else items
+    _, count = _SGK_G10_END_PROFILES[chapter]
+    path = sgk_g10_end_route(chapter)
+    legacy_path = f"docs/assets/data/thpt-g10-readiness/{chapter}.json"
+    legacy = load(ROOT / legacy_path)
+    assert legacy["chapter"] == chapter and legacy["scope"] == "SGK_CHAPTER_READINESS"
+    assert legacy["mastery_credit"] is False and legacy["persist_results"] is False
+    raw = (ROOT / path).read_text(encoding="utf-8")
+    assert raw.count(f'data-g10-chapter-selfcheck="{chapter}"') == 1
+    collection = f"SGK:G10:{chapter}:SELF_CHECK"
+    ps = sorted((p for p in load(BANK / "placements/sgk-g10.json")
+                 if p["collection"] == collection), key=lambda p: p["order"])
+    assert len(ps) == len(legacy["items"]) == count
+    assert [p["order"] for p in ps] == list(range(1, count + 1))
+    ids = [p["item_id"] for p in ps]
+    assert len(set(ids)) == count
+    legacy_by_id = {q["item_id"]: q for q in legacy["items"]}
+    assert set(ids) == set(legacy_by_id)
+    records, rows = {}, []
+    for p in ps:
+        ident = p["item_id"]
+        q = items[ident]
+        src, use = q["source"], p.get("candidate_use") or {}
+        assert q["exercise_type"] == "INTERACTIVE" and src.get("owner_public_policy") == 662, ident
+        assert src["public_projection"]["path"] == legacy_path and src["public_page"]["path"] == path, ident
+        assert use.get("mode") == "INTERACTIVE_SELF_CHECK" and use.get("reveal") == "AFTER_WHOLE_SUBMISSION" and use.get("hints_before_submission") is False, ident
+        assert bool(p.get("optional")) == bool(legacy_by_id[ident].get("optional")), ident
+        bank_record = {k: q[k] for k in _PUBLIC_ITEM_FIELDS if k in q}
+        validate_choice(q)
+        if q.get("rubric"):
+            bank_record["rubric"] = q["rubric"]
+        records[ident] = bank_record
+        row = {k: p[k] for k in ("collection", "order", "item_id", "skill_id", "optional") if k in p}
+        row.update(role="SGK_PUBLIC_SELF_CHECK", candidate_use={
+            "mode": "INTERACTIVE_SELF_CHECK", "reveal": "AFTER_WHOLE_SUBMISSION",
+            "hints_before_submission": False})
+        rows.append(row)
+    return {"schema": "slm-thpt-shared-exercise-projection-v1",
+            "status": "SGK_CANDIDATE_NOT_PUBLIC", "grade": 10, "chapter": chapter,
+            "source_route": path, "items": records, "placements": {collection: rows}}
+
+# G11 uses the same public END shell; ChI has an explicitly public #662
+# snapshot, the other eight chapters reference existing public Practice.
+_SGK_G11_END_PROFILES = {
+    "CHI": ("i", 20), "CHII": ("ii", 15), "CHIII": ("iii", 12),
+    "CHIV": ("iv", 17), "CHV": ("v", 13), "CHVI": ("vi", 20),
+    "CHVII": ("vii", 18), "CHVIII": ("viii", 20), "CHIX": ("ix", 31),
+}
+
+def sgk_g11_end_route(chapter):
+    return f"docs/thpt-preview/sgk/lop-11/chuong-{_SGK_G11_END_PROFILES[chapter][0]}/tu-kiem-tra-chuong.md"
+
+def build_sgk_g11_end_candidate(chapter, items=None):
+    items = record_map() if items is None else items
+    _, count = _SGK_G11_END_PROFILES[chapter]
+    path = sgk_g11_end_route(chapter)
+    legacy_path = f"docs/assets/data/thpt-g11-selfcheck/{chapter}.json"
+    legacy = load(ROOT / legacy_path)
+    assert legacy["chapter"] == chapter and legacy["scope"] == "SGK_CHAPTER_SELF_CHECK"
+    assert legacy["mastery_credit"] is False and legacy["persist_results"] is False
+    assert legacy["independent_readiness_credit"] is False and legacy["public_client_answer_keys"] is True
+    raw = (ROOT / path).read_text(encoding="utf-8")
+    assert raw.count(f'data-g11-chapter-selfcheck="{chapter}"') == 1
+    collection = f"SGK:G11:{chapter}:SELF_CHECK"
+    all_places = load(BANK / "placements/sgk-g11.json")
+    ps = sorted((p for p in all_places if p["collection"] == collection), key=lambda p: p["order"])
+    assert len(ps) == count and [p["order"] for p in ps] == list(range(1,count+1))
+    ids = [p["item_id"] for p in ps]
+    assert len(set(ids)) == count
+    if chapter == "CHI":
+        old_ids = [q["item_id"] for q in legacy["items"]]
+    else:
+        assert legacy["mode"] == "PUBLIC_CANONICAL_REFERENCE_ONLY"
+        old_ids = legacy["item_refs"]
+    assert ids == old_ids
+    records, rows, old_banks = {}, [], {}
+    for p in ps:
+        ident = p["item_id"]
+        q = items[ident]
+        src, use = q["source"], p.get("candidate_use") or {}
+        assert q["exercise_type"] == "INTERACTIVE", ident
+        if chapter == "CHI":
+            assert src.get("owner_public_policy") == 662, ident
+            assert src["public_projection"]["path"] == legacy_path and src["public_page"]["path"] == path, ident
+        else:
+            # Both canonical membership and the exact reviewed legacy public
+            # record are required. Never fall back to an independent RD1 item.
+            assert any(t["item_id"] == ident and t["collection"].startswith(f"SGK:G11:{chapter}:") and
+                       t["collection"].endswith((":CORE",":PRACTICE",":APPLICATION")) for t in all_places), ident
+            pp = src["public_projection"]["path"]
+            assert pp.startswith("docs/assets/javascripts/") and pp.endswith(".js"), ident
+            if pp not in old_banks:
+                old_banks[pp] = projection_records((ROOT / pp).read_text(encoding="utf-8"))
+            matches = old_banks[pp].get(ident, [])
+            assert len(matches) == 1 and matches[0].get("exposure") == "FORMATIVE_ONLY", (ident, pp)
+        assert use.get("mode") == "INTERACTIVE_SELF_CHECK" and use.get("reveal") == "AFTER_WHOLE_SUBMISSION" and use.get("hints_before_submission") is False, ident
+        validate_choice(q)
+        record = {k: q[k] for k in _PUBLIC_ITEM_FIELDS if k in q}
+        if q.get("rubric"):
+            record["rubric"] = q["rubric"]
+        records[ident] = record
+        row = {k: p[k] for k in ("collection","order","item_id","skill_id","optional") if k in p}
+        row.update(role="SGK_PUBLIC_SELF_CHECK",candidate_use={"mode":"INTERACTIVE_SELF_CHECK","reveal":"AFTER_WHOLE_SUBMISSION","hints_before_submission":False})
+        rows.append(row)
+    return {"schema":"slm-thpt-shared-exercise-projection-v1","status":"SGK_CANDIDATE_NOT_PUBLIC",
+            "grade":11,"chapter":chapter,"source_route":path,"items":records,"placements":{collection:rows}}
+
+# G12 reference-only END. CHI Written and CHV optional contracts are separate.
+_SGK_G12_END_PROFILES = {
+    "CHI": ("i", 10, "thpt-g12-chi-b01-b05"),
+    "CHV": ("v", 24, "thpt-g12-chv-b14-b17"),
+    "CHII": ("ii", 16, "thpt-g12-chii-b06-b08"),
+    "CHIII": ("iii", 12, "thpt-g12-chiii-b09-b10"),
+    "CHIV": ("iv", 22, "thpt-g12-chiv-b11-b13"),
+    "CHVI": ("vi", 14, "thpt-g12-chvi-b18-b19"),
+}
+def sgk_g12_end_route(chapter):
+    return f"docs/thpt-preview/sgk/lop-12/chuong-{_SGK_G12_END_PROFILES[chapter][0]}/tu-kiem-tra-chuong.md"
+
+def sgk_g12_end_legacy_script(chapter):
+    return f"assets/javascripts/{_SGK_G12_END_PROFILES[chapter][2]}-r{1 if chapter == 'CHV' else 0:02d}.js"
+
+
+def mixed_written_records(grade, source, ids, items):
+    """Resolve public Written without adding it to choice scoring collections."""
+    ids=set(ids)
+    places=[p for p in load(BANK/f"placements/sgk-g{grade}.json")
+            if p["collection"].endswith(":WRITTEN") and p["item_id"] in ids]
+    assert len(places)==len(ids) and {p["item_id"] for p in places}==ids,source
+    records,cache={},{}
+    for p in places:
+        ident=p["item_id"]
+        q=items[ident]
+        assert q["exercise_type"]=="WRITTEN" and q["auto_grade"] is False and p["role"]=="SGK_WRITTEN",ident
+        assert q["existing_library_projection"]["path"]==source,ident
+        blob=q["source"]["blob"]
+        if blob not in cache:
+            cache[blob]=git("cat-file","blob",blob)
+        stem,review=sgk_written_public_fields(cache[blob],ident)
+        assert stem.strip() and review.strip() and re.search(r"rubric",review,re.I),ident
+        records[ident]={"item_id":ident,"content_version":q["content_version"],"exercise_type":"WRITTEN",
+            "stem":stem,"worked_solution":review,"auto_grade":False,
+            "collection":p["collection"],"order":p["order"]}
+    return records
+
+def build_sgk_g12_end_candidate(chapter, items=None):
+    items = record_map() if items is None else items
+    _, count, base = _SGK_G12_END_PROFILES[chapter]
+    path = sgk_g12_end_route(chapter)
+    legacy_path = f"docs/assets/data/{base}-public-r{1 if chapter == 'CHV' else 0:02d}.json"
+    legacy = load(ROOT / legacy_path)
+    assert legacy["mode"] == "CLIENT_SELF_CHECK_NO_MASTERY"
+    assert (ROOT / path).read_text(encoding="utf-8").count(f'data-g12-{chapter.lower()}-selfcheck="END"') == 1
+    collection = f"SGK:G12:{chapter}:SELF_CHECK"
+    all_places = load(BANK / "placements/sgk-g12.json")
+    ps = sorted((p for p in all_places if p["collection"] == collection), key=lambda p:p["order"])
+    assert len(ps) == count and [p["order"] for p in ps] == list(range(1,count+1))
+    ids = [p["item_id"] for p in ps]
+    refs = [q for q in legacy["items"] if q["role"] == "CLIENT_SELF_CHECK"] if chapter == "CHI" else legacy["end_references"]
+    assert len(set(ids)) == count and ids == [r["item_id"] for r in refs]
+    old_by_id = {q["item_id"]:q for q in legacy["items"]}
+    assert len(old_by_id) == len(legacy["items"])
+    records, rows = {}, []
+    for p,ref in zip(ps,refs):
+        ident = p["item_id"]
+        q,old = items[ident],old_by_id[ident]
+        use = p.get("candidate_use") or {}
+        assert q["exercise_type"] == "INTERACTIVE" and bool(p.get("optional")) == (chapter == "CHV" and bool(old.get("optional_after_b17"))), ident
+        assert q["source"]["public_projection"]["path"] == legacy_path, ident
+        assert old["role"] in (("CLIENT_SELF_CHECK",) if chapter == "CHI" else ("PRACTICE","SGK_APPLICATION")) and old["outcome_id"] == ref["outcome_id"], ident
+        if chapter != "CHI":
+            assert any(t["item_id"] == ident and t["collection"].startswith(f"SGK:G12:{chapter}:") and
+                       t["collection"].endswith((":CORE",":PRACTICE",":APPLICATION")) for t in all_places), ident
+        assert use.get("mode") == "INTERACTIVE_SELF_CHECK" and use.get("reveal") == "AFTER_WHOLE_SUBMISSION" and use.get("hints_before_submission") is False, ident
+        help_rows = [h for h in legacy["help"] if h["outcome_id"] == old["outcome_id"]]
+        assert len(help_rows) == 1, ident
+        target = help_rows[0]["return_item"]
+        if chapter == "CHI":
+            assert target in ids and old_by_id[target]["role"] == "CLIENT_SELF_CHECK", (ident,target)
+        else:
+            assert target in old_by_id and old_by_id[target]["role"] == "CORE", (ident,target)
+            assert any(t["item_id"] == target and t["collection"].startswith(f"SGK:G12:{chapter}:") and
+                       t["collection"].endswith((":CORE",":PRACTICE")) for t in all_places), (ident,target)
+        validate_choice(q)
+        record = {k:q[k] for k in _PUBLIC_ITEM_FIELDS if k in q}
+        if q.get("rubric"):
+            record["rubric"] = q["rubric"]
+        records[ident] = record
+        row = {k:p[k] for k in ("collection","order","item_id","skill_id") if k in p}
+        row.update(role="SGK_PUBLIC_SELF_CHECK",candidate_use={"mode":"INTERACTIVE_SELF_CHECK",
+                   "reveal":"AFTER_WHOLE_SUBMISSION","hints_before_submission":False,"legacy_d6_return_item":target})
+        if chapter == "CHV" and p.get("optional"):
+            row["optional"] = True
+        if chapter == "CHI":
+            row["candidate_use"]["legacy_end_help"] = help_rows[0]["body"]
+        rows.append(row)
+    result = {"schema":"slm-thpt-shared-exercise-projection-v1","status":"SGK_CANDIDATE_NOT_PUBLIC",
+              "grade":12,"chapter":chapter,"source_route":path,"items":records,"placements":{collection:rows}}
+    if chapter == "CHI":
+        written = [q for q in legacy["items"] if q["lesson_id"] == "END" and q["role"].startswith("CLIENT_SELF_CHECK_WRITTEN")]
+        assert [q["item_id"] for q in written] == ["THPT-G12-CHI-END-W01","THPT-G12-CHI-END-W02"]
+        for q in written:
+            ident = q["item_id"]
+            assert q["stem"] and q["answer"] and q["rubric"] and items[ident]["exercise_type"] == "WRITTEN" and items[ident]["auto_grade"] is False
+            assert items[ident]["existing_library_projection"]["path"] == legacy_path
+            assert any(t["item_id"] == ident and t["collection"] == "SGK:G12:CHI:WRITTEN" for t in all_places)
+        result["retained_written"] = []
+        result["written_records"] = mixed_written_records(12,legacy_path,[q["item_id"] for q in written],items)
+        for q in written:
+            matches = [h for h in legacy["help"] if h["outcome_id"] == q["outcome_id"]]
+            assert len(matches) == 1 and matches[0]["return_item"] in ids
+            canonical=result["written_records"][q["item_id"]]
+            result["retained_written"].append(dict(canonical, legacy_end_help=matches[0]["body"], legacy_d6_return_item=matches[0]["return_item"]))
+    if chapter == "CHV":
+        assert [r["item_id"] for r in rows if r.get("optional")] == ["THPT-G12-B14-A07"]
+    return result
+
+# Same Golden practice shell, exact existing public sources. CHVI adds
+# B16's reviewed HTML bank and VII–IX application/optional placements.
+_SGK_G10_PRACTICE_PROFILES = {
+    "CHIII": ("iii", (5,6), 17, ("thpt-chiii-reviewed-formative-v1.js",)),
+    "CHIV": ("iv", (7,8,9,10,11), 41, ("thpt-chiv-b07-b08-reviewed-formative-v1.js",
+        "thpt-chiv-b09-b11-reviewed-formative-v1.js", "thpt-g10-b09-decomp-r04-formative-extension.js")),
+    "CHV": ("v", (12,13,14), 25, ("thpt-chv-b12-reviewed-formative-r02.js",
+        "thpt-chv-b13-b14-reviewed-formative-v1.js")),
+    "CHVI": ("vi", (15,16,17,18), 32, ("thpt-chvi-reviewed-formative-v1.js",)),
+    "CHVII": ("vii", (19,20,21,22), 38, ("thpt-chvii-reviewed-formative-v1.js",)),
+    "CHVIII": ("viii", (23,24,25), 28, ("thpt-chviii-reviewed-formative-v1.js",)),
+    "CHIX": ("ix", (26,27), 16, ("thpt-chix-reviewed-formative-v1.js",)),
+}
+
+def sgk_g10_practice_route(chapter):
+    return f"docs/thpt-preview/sgk/chuong-{_SGK_G10_PRACTICE_PROFILES[chapter][0]}/luyen-tap.md"
+
+def build_sgk_g10_practice_candidate(chapter, items=None):
+    items = record_map() if items is None else items
+    _, lessons, count, assets = _SGK_G10_PRACTICE_PROFILES[chapter]
+    path = sgk_g10_practice_route(chapter)
+    raw = (ROOT / path).read_text(encoding="utf-8")
+    expected = [f"b{n}-{role}" for n in lessons for role in ("core","practice")]
+    assert re.findall(r'data-thpt-open-quiz="([^"]+)"', raw) == expected, path
+    old = {}
+    for asset in assets:
+        source_path = "docs/assets/javascripts/" + asset
+        for ident, matches in projection_records((ROOT / source_path).read_text(encoding="utf-8")).items():
+            assert len(matches)==1 and ident not in old, ident
+            assert matches[0]["exposure"]=="FORMATIVE_ONLY" or (chapter=="CHVI" and matches[0]["exposure"]=="EXPOSED_IN_KNOWLEDGE"), ident
+            old[ident] = source_path
+    if chapter=="CHVI":
+        b16 = "docs/thpt-preview/sgk/core/ham-so-bac-hai.md"
+        ids = re.findall(r'data-thpt-canonical-item="([^"]+)"', (ROOT / b16).read_text(encoding="utf-8"))
+        assert len(ids)==12 and len(set(ids))==12 and not set(ids)&set(old), b16
+        assert set(ids)=={"THPT-CORE-QF01"}|{f"THPT-G10-B16-C{i:02d}" for i in range(1,6)}|{f"THPT-G10-B16-P{i:02d}" for i in range(6)}, b16
+        old.update({ident:b16 for ident in ids})
+        assert len(old)==30
+    additions = {"THPT-G10-B06-L1-01"} if chapter=="CHIII" else {"THPT-G10-B18-L1-01","THPT-G10-B15-D6-01"} if chapter=="CHVI" else set()
+    mixed = chapter in ("CHVII","CHVIII","CHIX")
+    shared = {"THPT-TOP14-P17","THPT-TOP14-P23"} if chapter=="CHVII" else set()
+    if mixed:
+        additions = {f"THPT-G10-B{n:02d}-L1-01" for n in lessons}|shared
+    # Preserve answer-bearing assets from the existing reviewed renderer.
+    legacy = (ROOT / "docs/assets/javascripts/thpt-r4-preview.js").read_text(encoding="utf-8")
+    figures = json.loads(re.search(r"const reviewedFigures=(\{[\s\S]*?\});", legacy).group(1)) if mixed else {}
+    prefix = f"SGK:G10:{chapter}:"
+    keys = [prefix+f"B{n:02d}:{role}" for n in lessons for role in (("CORE","PRACTICE","APPLICATION") if mixed else ("CORE","PRACTICE"))]
+    groups = defaultdict(list)
+    for p in load(BANK / "placements/sgk-g10.json"):
+        if p["collection"] in keys:
+            groups[p["collection"]].append(p)
+    assert set(groups)==set(keys)
+    records, placements = {}, {}
+    for key in keys:
+        ps = sorted(groups[key], key=lambda p:p["order"])
+        assert [p["order"] for p in ps]==list(range(1,len(ps)+1))
+        role = key.rsplit(":",1)[-1]
+        rows = []
+        for p in ps:
+            ident = p["item_id"]
+            q = items[ident]
+            assert ident not in records and q["exercise_type"]=="INTERACTIVE", ident
+            optional = p.get("optional",False)
+            assert not optional or (mixed and role=="PRACTICE" and p["role"] in ("SGK_SUPPORT_EXTENSION","SGK_OPTIONAL_SPECIALIZED")), ident
+            assert p["role"]=="SGK_"+role or (chapter=="CHVI" and role=="PRACTICE" and p["role"]=="SGK_APPLICATION") or optional, ident
+            if ident in old:
+                assert q["source"]["public_projection"]["path"]==old[ident], ident
+            else:
+                assert ident in additions, ident
+                if ident=="THPT-G10-B15-D6-01":
+                    src=q["source"]["public_projection"]
+                    assert chapter=="CHVI" and key==prefix+"B15:PRACTICE" and q["source"]["origin"]=="AUTHOR_ORIGINAL_PRACTICE_VARIANT", ident
+                    assert src["path"]=="docs/thpt-preview/sgk/chuong-vi/bai-15.md" and blob_at(src["commit"],src["path"])==src["blob"], ident
+                elif ident in shared:
+                    assert role=="PRACTICE" and q["source"]["heading_id"]==ident and p["source_context"]=="Shared canonical item; same SGK lesson outcome.", ident
+                else:
+                    assert role=="CORE" and q["source"]["id_assignment"]=="NEW_DISTINCT_RECOGNITION_TASK_FOR_CORE_GAP", ident
+            validate_choice(q)
+            records[ident] = {k:q[k] for k in _PUBLIC_ITEM_FIELDS if k in q}
+            fields = ("collection","order","item_id","skill_id")
+            if mixed:
+                fields += ("optional","legacy_collection","legacy_role","legacy_order","legacy_placement_aliases")
+            row = {k:p[k] for k in fields if k in p}
+            row.update(role=p["role"],candidate_use={"mode":"INTERACTIVE_PRACTICE"})
+            if ident in figures:
+                name,alt=figures[ident]
+                assert re.fullmatch(r"THPT_G10_[A-Z0-9_]+\.svg",name) and alt and (ROOT / "docs/assets/images/thpt" / name).is_file(), ident
+                row["candidate_use"]["solution_figure"]={"file":name,"alt":alt}
+            rows.append(row)
+        placements[key]=rows
+    assert len(records)==count
+    assert set(records)-set(old)==additions
+    assert set(old)<=set(records)
+    return {"schema":"slm-thpt-shared-exercise-projection-v1","status":"SGK_CANDIDATE_NOT_PUBLIC",
+            "grade":10,"chapter":chapter,"source_route":path,"items":records,"placements":placements}
+
+# G11 I–IX: exact source-locked public formative banks plus three reviewed
+# canonical Core-gap tasks. Keep separate APPLICATION and legacy placement metadata.
+_SGK_G11_PRACTICE_PROFILES = {
+    "CHI": ("i",(1,2,3,4),42,("thpt-g11-chi-reviewed-formative-v1.js","thpt-g11-chi-b03-b04-reviewed-formative-r01.js")),
+    "CHII": ("ii",(5,6,7),36,("thpt-g11-chii-b05-b07-source-locked-formative-r03.js",)),
+    "CHIII": ("iii",(8,9),28,("thpt-g11-chiii-b08-b09-source-locked-formative-r03.js",)),
+    "CHIV": ("iv",(10,11,12,13,14),30,("thpt-g11-chiv-b10-b14-source-locked-formative-r03.js",)),
+    "CHV": ("v",(15,16,17),32,("thpt-g11-chv-b15-b17-source-locked-formative-r03.js",)),
+    "CHVI": ("vi",(18,19,20,21),41,("thpt-g11-chvi-b18-b21-source-locked-formative-r01.js",)),
+    "CHVII": ("vii",(22,23,24,25,26,27),52,("thpt-g11-chvii-b22-b27-source-locked-formative-r01.js",)),
+    "CHVIII": ("viii",(28,29,30),39,("thpt-g11-chviii-b28-b30-source-locked-formative-r00.js",)),
+    "CHIX": ("ix",(31,32,33),62,("thpt-g11-chix-b31-b33-source-locked-formative-r00.js",)),
+}
+
+def sgk_g11_practice_route(chapter):
+    return f"docs/thpt-preview/sgk/lop-11/chuong-{_SGK_G11_PRACTICE_PROFILES[chapter][0]}/luyen-tap.md"
+
+def build_sgk_g11_practice_candidate(chapter, items=None):
+    items = record_map() if items is None else items
+    _, lessons, count, assets = _SGK_G11_PRACTICE_PROFILES[chapter]
+    path = sgk_g11_practice_route(chapter)
+    raw = (ROOT / path).read_text(encoding="utf-8")
+    assert re.findall(r'data-thpt-open-quiz="([^"]+)"',raw)==[f"g11-b{n}-{role}" for n in lessons for role in ("core","practice")], path
+    old = {}
+    for asset in assets:
+        source = "docs/assets/javascripts/" + asset
+        for ident,matches in projection_records((ROOT / source).read_text(encoding="utf-8")).items():
+            assert len(matches)==1 and ident not in old and matches[0]["exposure"]=="FORMATIVE_ONLY", ident
+            old[ident]=source
+    prefix=f"SGK:G11:{chapter}:"
+    roles=("CORE","PRACTICE","APPLICATION") if chapter=="CHVI" else ("CORE","PRACTICE")
+    keys=[prefix+f"B{n:02d}:{role}" for n in lessons for role in roles]
+    additions={"CHV":{"THPT-G11-B16-L1-01","THPT-G11-B17-L1-01"},"CHVII":{"THPT-G11-B27-L1-01"}}.get(chapter,set())
+    groups=defaultdict(list)
+    for p in load(BANK / "placements/sgk-g11.json"):
+        if p["collection"] in keys:
+            groups[p["collection"]].append(p)
+    assert set(groups)==set(keys)
+    records,placements={},{}
+    for key in keys:
+        ps=sorted(groups[key],key=lambda p:p["order"])
+        assert [p["order"] for p in ps]==list(range(1,len(ps)+1))
+        role=key.rsplit(":",1)[-1]
+        rows=[]
+        for p in ps:
+            ident=p["item_id"]
+            q=items[ident]
+            assert ident not in records and q["exercise_type"]=="INTERACTIVE" and not p.get("optional"), ident
+            assert p["role"]=="SGK_"+role or (chapter=="CHV" and role=="PRACTICE" and p["role"]=="SGK_APPLICATION") or (chapter=="CHVI" and role=="APPLICATION" and p["role"]=="SGK_PRACTICE"), ident
+            if ident in old:
+                assert q["source"]["public_projection"]["path"]==old[ident], ident
+            else:
+                assert ident in additions and role=="CORE" and q["source"]["id_assignment"]=="NEW_DISTINCT_RECOGNITION_TASK_FOR_CORE_GAP", ident
+            validate_choice(q)
+            records[ident]={k:q[k] for k in _PUBLIC_ITEM_FIELDS if k in q}
+            row={k:p[k] for k in ("collection","order","item_id","skill_id","legacy_collection","legacy_role","legacy_order","legacy_placement_aliases") if k in p}
+            row.update(role=p["role"],candidate_use={"mode":"INTERACTIVE_PRACTICE"})
+            rows.append(row)
+        placements[key]=rows
+    assert len(records)==count and set(records)==set(old)|additions
+    return {"schema":"slm-thpt-shared-exercise-projection-v1","status":"SGK_CANDIDATE_NOT_PUBLIC",
+            "grade":11,"chapter":chapter,"source_route":path,"items":records,"placements":placements}
+
+# G12 I–III have JSON-backed mixed hubs. Stage only the exact interactive
+# collections here; the existing Written and D6 source must remain intact
+# until its own cutover. No public route activation by this builder.
+_SGK_G12_PRACTICE_PROFILES = {
+    "CHI": ("i",(1,2,3,4,5),56,"thpt-g12-chi-b01-b05-public-r00.json"),
+    "CHII": ("ii",(6,7,8),48,"thpt-g12-chii-b06-b08-public-r00.json"),
+    "CHIII": ("iii",(9,10),36,"thpt-g12-chiii-b09-b10-public-r00.json"),
+    "CHIV": ("iv",(11,12,13),69,"thpt-g12-chiv-b11-b13-public-r00.json"),
+    "CHV": ("v",(14,15,16,17),74,"thpt-g12-chv-b14-b17-public-r01.json"),
+    "CHVI": ("vi",(18,19),42,"thpt-g12-chvi-b18-b19-public-r00.json"),
+}
+_SGK_G12_CORE_ADDITIONS = {
+    "CHIV": {"THPT-G12-B12-L1-01","THPT-G12-B13-L1-01","THPT-G12-B13-L1-02"},
+    "CHV": {"THPT-G12-B15-L1-01","THPT-G12-B17-L1-01"},
+}
+_SGK_G12_OPTIONAL_IDS = {"THPT-G12-B14-C07","THPT-G12-B14-P07","THPT-G12-B14-A07"}
+
+def sgk_g12_practice_route(chapter):
+    return f"docs/thpt-preview/sgk/lop-12/chuong-{_SGK_G12_PRACTICE_PROFILES[chapter][0]}/luyen-tap.md"
+
+def build_sgk_g12_practice_candidate(chapter, items=None):
+    items=record_map() if items is None else items
+    _,lessons,count,asset=_SGK_G12_PRACTICE_PROFILES[chapter]
+    path=sgk_g12_practice_route(chapter)
+    assert (ROOT / path).read_text(encoding="utf-8").count(f"data-g12-{chapter.lower()}-hub")==1, path
+    source="docs/assets/data/"+asset
+    legacy=load(ROOT / source)
+    assert legacy["mode"]=="CLIENT_SELF_CHECK_NO_MASTERY", source
+    old={q["item_id"]:q for q in legacy["items"] if q["lesson_id"]!="END" and q["role"] in ("SGK_CORE","SGK_PRACTICE","SGK_APPLICATION","CORE","PRACTICE")}
+    additions=_SGK_G12_CORE_ADDITIONS.get(chapter,set())
+    assert len(old)+len(additions)==count and not (set(old)&additions)
+    prefix=f"SGK:G12:{chapter}:"
+    roles=("CORE","PRACTICE") if chapter=="CHII" else ("CORE","PRACTICE","APPLICATION")
+    keys=[prefix+f"B{n:02d}:{role}" for n in lessons for role in roles]
+    groups=defaultdict(list)
+    for p in load(BANK / "placements/sgk-g12.json"):
+        if p["collection"] in keys:
+            groups[p["collection"]].append(p)
+    assert set(groups)==set(keys)
+    records,placements={},{}
+    for key in keys:
+        ps=sorted(groups[key],key=lambda p:p["order"])
+        assert [p["order"] for p in ps]==list(range(1,len(ps)+1))
+        lesson,role=key.split(":")[-2:]
+        rows=[]
+        for p in ps:
+            ident=p["item_id"]
+            q=items[ident]
+            assert ident not in records and q["exercise_type"]=="INTERACTIVE" and p["role"]=="SGK_"+role, ident
+            optional=chapter=="CHV" and ident in _SGK_G12_OPTIONAL_IDS
+            assert bool(p.get("optional"))==optional, ident
+            use={"mode":"INTERACTIVE_PRACTICE"}
+            if ident in old:
+                assert old[ident]["lesson_id"]==lesson and bool(old[ident].get("optional_after_b17"))==optional, ident
+                assert q["source"]["public_projection"]["path"]==source, ident
+            else:
+                assert ident in additions and role=="CORE" and not optional, ident
+                assert q["source"]["id_assignment"]=="NEW_DISTINCT_RECOGNITION_TASK_FOR_CORE_GAP", ident
+                related=q["source"]["related_item_ids"]
+                assert related and all(r in old and old[r]["lesson_id"]==lesson for r in related), ident
+                # Preserve source D6 outcome routing; the new question itself
+                # is read solely from the canonical record, never its exemplar.
+                ref=next(r for r in related if old[r]["outcome_id"]==p["skill_id"])
+                assert any(h["outcome_id"]==old[ref]["outcome_id"] and h["lesson_id"]==lesson for h in legacy["help"]), ident
+                use["legacy_d6_reference_item"]=ref
+            validate_choice(q)
+            records[ident]={k:q[k] for k in _PUBLIC_ITEM_FIELDS if k in q}
+            row={k:p[k] for k in ("collection","order","item_id","skill_id","optional","legacy_collection","legacy_role","legacy_order","legacy_placement_aliases") if k in p}
+            row.update(role=p["role"],candidate_use=use)
+            rows.append(row)
+        placements[key]=rows
+    assert len(records)==count and set(records)==set(old)|additions
+    assert {p["item_id"] for rows in placements.values() for p in rows if p.get("optional")}==(_SGK_G12_OPTIONAL_IDS if chapter=="CHV" else set())
+    written_ids=[q["item_id"] for q in legacy["items"] if q["lesson_id"]!="END" and q["role"] in ("SGK_WRITTEN","WRITTEN","ANCHOR_TAG")]
+    assert len(written_ids)=={"CHI":10,"CHII":16,"CHIII":12,"CHIV":22,"CHV":24,"CHVI":14}[chapter],chapter
+    return {"written_records":mixed_written_records(12,source,written_ids,items),"schema":"slm-thpt-shared-exercise-projection-v1","status":"SGK_CANDIDATE_NOT_PUBLIC",
+            "grade":12,"chapter":chapter,"source_route":path,"items":records,"placements":placements}
+
+# Staging only. Supplement routes have distinct Golden consumers; YEAR END
+# additionally has sixteen mandatory Written responses protected by its
+# existing whole-submission gate. This projection does NOT activate a route.
+_SGK_G12_SUPPLEMENT_PROFILES = {
+    "EXP": ("bo-sung","luyen-tap-trai-nghiem","tu-kiem-tra-trai-nghiem",
+            "thpt-g12-exp01-exp02-public-r01.json","g12-xp",30,10,10),
+    "YEAR": ("on-tap-cuoi-nam","luyen-tap","tu-kiem-tra",
+             "thpt-g12-yearend-public-r00.json","g12-ye",15,15,16),
+}
+
+def build_sgk_g12_supplement_candidate(group, mode, items=None):
+    assert mode in ("practice","selfcheck")
+    items=record_map() if items is None else items
+    folder,practice,end,asset,marker,n_practice,n_end,n_written=_SGK_G12_SUPPLEMENT_PROFILES[group]
+    part=practice if mode=="practice" else end
+    path=f"docs/thpt-preview/sgk/lop-12/{folder}/{part}.md"
+    assert (ROOT / path).read_text(encoding="utf-8").count(f"data-{marker}-{mode}")==1, path
+    source="docs/assets/data/"+asset
+    legacy=load(ROOT / source)
+    assert legacy["mode"]=="CLIENT_SELF_CHECK_NO_MASTERY" and legacy["private_rd1_count"]==0
+    old={q["item_id"]:q for q in legacy["items"]}
+    written={i for i,q in old.items() if q["role"] in ("SGK_WRITTEN","WRITTEN")}
+    assert len(old)==len(legacy["items"])==n_practice+n_written and len(written)==n_written
+    prefix="SGK:G12:SUPPLEMENT:"
+    scopes=("EXP01","EXP02") if group=="EXP" else ("YEAR",)
+    roles=("CORE","PRACTICE","APPLICATION") if group=="EXP" else ("PRACTICE","APPLICATION")
+    keys=[prefix+s+":"+r for s in scopes for r in roles] if mode=="practice" else [prefix+group+":SELF_CHECK"]
+    all_places=load(BANK / "placements/sgk-g12.json")
+    groups=defaultdict(list)
+    for p in all_places:
+        if p["collection"] in keys:
+            groups[p["collection"]].append(p)
+    assert set(groups)==set(keys)
+    records,placements={},{}
+    for key in keys:
+        ps=sorted(groups[key],key=lambda p:p["order"])
+        assert [p["order"] for p in ps]==list(range(1,len(ps)+1))
+        rows=[]
+        for p in ps:
+            ident=p["item_id"]
+            q,prior=items[ident],old[ident]
+            assert ident not in records and ident not in written and not p.get("optional"), ident
+            assert q["exercise_type"]=="INTERACTIVE" and q["source"]["public_projection"]["path"]==source, ident
+            assert len([h for h in legacy["help"] if h["outcome_id"]==prior["outcome_id"]])==1, ident
+            if group=="EXP" and mode=="practice":
+                assert prior["lesson_id"]==key.split(":")[-2], ident
+            validate_choice(q)
+            records[ident]={k:q[k] for k in _PUBLIC_ITEM_FIELDS if k in q}
+            row={k:p[k] for k in ("collection","order","item_id","skill_id","legacy_collection","legacy_role","legacy_order","original_role","legacy_placement_aliases") if k in p}
+            row["legacy_outcome_id"]=prior["outcome_id"]
+            if mode=="practice":
+                assert p["role"]=="SGK_"+key.split(":")[-1], ident
+                row.update(role=p["role"],candidate_use={"mode":"INTERACTIVE_PRACTICE"})
+            else:
+                use=p["candidate_use"]
+                assert use["mode"]=="INTERACTIVE_SELF_CHECK" and use["reveal"]=="AFTER_WHOLE_SUBMISSION" and use["hints_before_submission"] is False, ident
+                assert any(t["item_id"]==ident and t["collection"].startswith(prefix) and t["collection"].endswith((":CORE",":PRACTICE",":APPLICATION")) for t in all_places), ident
+                row.update(role="SGK_PUBLIC_SELF_CHECK",candidate_use={"mode":"INTERACTIVE_SELF_CHECK","reveal":"AFTER_WHOLE_SUBMISSION","hints_before_submission":False})
+            rows.append(row)
+        placements[key]=rows
+    if mode=="practice":
+        assert set(records)==set(old)-written and len(records)==n_practice
+    else:
+        expected=[r["item_id"] for r in legacy["end_references"]] if group=="EXP" else [q["item_id"] for q in legacy["items"] if q["item_id"] not in written]
+        assert list(records)==expected and len(records)==n_end
+    result={"schema":"slm-thpt-shared-exercise-projection-v1","status":"SGK_CANDIDATE_NOT_PUBLIC",
+            "grade":12,"chapter":"SUPPLEMENT_"+group,"source_route":path,"items":records,"placements":placements}
+    if mode=="practice" or group=="YEAR":
+        result["written_records"]=mixed_written_records(12,source,written,items)
+    return result
+
+_SGK_G11_SUPPLEMENT_PROFILES = {
+    "EXP": ("luyen-tap-trai-nghiem","tu-kiem-tra-trai-nghiem","EXP_PRACTICE","SELFCHECK_EXP",21),
+    "YEAR": ("luyen-tap-on-tap-cuoi-nam","tu-kiem-tra","YEAR_PRACTICE","SELFCHECK",31),
+}
+def build_sgk_g11_supplement_candidate(group, mode, items=None):
+    assert mode in ("practice","selfcheck")
+    items=record_map() if items is None else items
+    practice,end,p_marker,e_marker,count=_SGK_G11_SUPPLEMENT_PROFILES[group]
+    part,marker=(practice,p_marker) if mode=="practice" else (end,e_marker)
+    path=f"docs/thpt-preview/sgk/lop-11/bo-sung/{part}.md"
+    assert (ROOT / path).read_text(encoding="utf-8").count(f'data-g11-supp-view="{marker}"')==1, path
+    source="docs/assets/data/thpt-g11-supplement-p99-p109-public-r00.json"
+    legacy=load(ROOT/source)
+    assert legacy["mode"]=="CLIENT_SELF_CHECK_NO_MASTERY" and len(legacy["items"])==52 and len(legacy["written"])==16
+    old={q["item_id"]:q for q in legacy["items"]}
+    assert len(old)==52
+    def group_of(q):
+        return "EXP" if q["item_id"].startswith(("THPT-G11-SUPP-E01-","THPT-G11-SUPP-E02-")) else "YEAR"
+    prefix="SGK:G11:SUPPLEMENT:"+group+":"
+    all_places=load(BANK/"placements/sgk-g11.json")
+    keys=sorted(set(p["collection"] for p in all_places if p["collection"].startswith(prefix) and p["collection"].endswith((":CORE",":PRACTICE",":APPLICATION")))) if mode=="practice" else [prefix+"SELF_CHECK"]
+    records,placements={},{}
+    for key in keys:
+        rows=[]
+        for p in sorted((p for p in all_places if p["collection"]==key),key=lambda p:p["order"]):
+            ident=p["item_id"]
+            q,prior=items[ident],old[ident]
+            assert ident not in records and group_of(prior)==group and q["exercise_type"]=="INTERACTIVE",ident
+            assert q["source"]["public_projection"]["path"]==source and p["order"]==len(rows)+1,ident
+            validate_choice(q)
+            help_rows=[h for h in legacy["help"] if h["outcome_id"]==prior["outcome_id"]]
+            assert help_rows,ident
+            exact=[h for h in help_rows if h["return_item"]==ident]
+            target=(exact or help_rows)[0]["return_item"]
+            assert target in old and group_of(old[target])==group and old[target]["outcome_id"]==prior["outcome_id"],ident
+            assert any(t["item_id"]==target and t["collection"].startswith(prefix) and t["collection"].endswith((":CORE",":PRACTICE",":APPLICATION")) for t in all_places),ident
+            records[ident]={k:q[k] for k in _PUBLIC_ITEM_FIELDS if k in q}
+            row={k:p[k] for k in ("collection","order","item_id","skill_id","legacy_collection","legacy_role","legacy_order") if k in p}
+            row["legacy_outcome_id"]=prior["outcome_id"]
+            row["candidate_use"]={"mode":"INTERACTIVE_PRACTICE" if mode=="practice" else "INTERACTIVE_SELF_CHECK","legacy_d6_return_item":target}
+            if mode=="practice":
+                assert p["role"]=="SGK_"+key.split(":")[-1],ident
+                row["role"]=p["role"]
+            else:
+                use=p["candidate_use"]
+                assert use["reveal"]=="AFTER_WHOLE_SUBMISSION" and use["hints_before_submission"] is False,ident
+                row["role"]="SGK_PUBLIC_SELF_CHECK"
+                row["candidate_use"].update(reveal="AFTER_WHOLE_SUBMISSION",hints_before_submission=False)
+            rows.append(row)
+        assert rows,key
+        placements[key]=rows
+    if mode=="practice":
+        assert len(records)==count and set(records)=={i for i,q in old.items() if group_of(q)==group}
+    else:
+        seen=set()
+        expected=[]
+        for q in legacy["items"]:
+            if q["role"]=="SGK_CORE" or group_of(q)!=group or q["outcome_id"] in seen:
+                continue
+            seen.add(q["outcome_id"])
+            expected.append(q["item_id"])
+        assert list(records)==expected and len(records)==11
+    result={"schema":"slm-thpt-shared-exercise-projection-v1","status":"SGK_CANDIDATE_NOT_PUBLIC","grade":11,
+            "chapter":"SUPPLEMENT_"+group,"source_route":path,"items":records,"placements":placements}
+    if mode=="practice":
+        ids=[q["item_id"] for q in legacy["written"] if group_of(q)==group]
+        assert len(ids)==(6 if group=="EXP" else 10),group
+        result["written_records"]=mixed_written_records(11,source,ids,items)
+    return result
+
+# Bind explicit source IDs to the actual exercise and its disclosure, never
+# the intervening knowledge/example/figure. The source stays untouched.
+_SGK_G10_FIRST_TRY_PROFILES = {
+    "CHIII": ("iii",range(5,7)), "CHIV": ("iv",range(7,12)),
+    "CHV": ("v",range(12,15)), "CHVI": ("vi",range(15,19)),
+    "CHVII": ("vii",range(19,23)), "CHVIII": ("viii",range(23,26)),
+    "CHIX": ("ix",range(26,28)),
+}
+_SGK_FIRST_TRY_PRESERVE = {"THPT-G10-CHVII-TRY-ELLIPSE-TR01","THPT-G10-CHVII-TRY-HYPERBOLA-TR01"}
+def sgk_g10_first_try_collection(src):
+    for chapter,(roman,lessons) in _SGK_G10_FIRST_TRY_PROFILES.items():
+        for lesson in lessons:
+            if src==f"docs/thpt-preview/sgk/chuong-{roman}/bai-{lesson}.md":
+                return f"SGK:G10:{chapter}:B{lesson:02d}:"+("FIRST_TRY" if chapter=="CHVII" else "KNOWLEDGE_FIRST_TRY")
+    return None
+
+def bind_sgk_first_try_labels(raw, placements):
+    marks=list(re.finditer(r'<span\b[^>]*data-thpt-first-try-id="([^"]+)"[^>]*></span>',raw))
+    labels=list(re.finditer(r'(?m)^([ \t]*)\*\*((?:Em )?[Vv]ận dụng[^*\n]*)\*\*',raw))
+    disclosures=list(re.finditer(r'(?m)^([ \t]*)\?\?\? question[ \t]+"[^"\n]+"\s*(?=\n)',raw))
+    assert [m[1] for m in marks]==[p["item_id"] for p in placements]
+    edits=[]
+    used=set()
+    for i,m in enumerate(marks):
+        ident=m[1]
+        prior=marks[i-1].start() if i else -1
+        end=marks[i+1].start() if i+1<len(marks) else len(raw)
+        d=next((d for d in disclosures if m.start()<d.start()<end),None)
+        assert d,ident
+        candidates=[l for l in labels if prior<l.start()<d.start()]
+        assert candidates,ident
+        l=candidates[-1]
+        assert l[1]==d[1] and l.start() not in used,ident
+        used.add(l.start())
+        extra=[line.strip() for line in raw[l.start():d.start()].splitlines()[1:]
+               if line.strip() and not re.fullmatch(r'<span\b[^>]*data-thpt-first-try-id="[^"]+"[^>]*></span>',line.strip())]
+        # Only B26/27 have a separate plain stem paragraph; B22 deliberately
+        # preserves independent figures/illustrations before the old review.
+        if ident not in _SGK_FIRST_TRY_PRESERVE:
+            assert len(extra)<=1 and (not extra or not re.match(r'[#<|*?]',extra[0])),(ident,extra)
+        edits.append((l.end(),f' <span data-sgk-bank-stem-id="{ident}" hidden></span>'))
+        # The marker is the first content line of the existing question details.
+        line_end=raw.index("\n",d.start())
+        edits.append((line_end+1,"\n"+d[1]+"    "+f'<span data-sgk-bank-review-id="{ident}" hidden></span>'+"\n"))
+    for pos,value in sorted(edits,reverse=True):
+        raw=raw[:pos]+value+raw[pos:]
+    return raw
+
+def build_sgk_g10_first_try_candidates(items=None):
+    items=record_map() if items is None else items
+    all_places=load(BANK/"placements/sgk-g10.json")
+    result={}
+    for chapter,(roman,lessons) in _SGK_G10_FIRST_TRY_PROFILES.items():
+        for lesson in lessons:
+            path=f"docs/thpt-preview/sgk/chuong-{roman}/bai-{lesson}.md"
+            collection=sgk_g10_first_try_collection(path)
+            ps=sorted((p for p in all_places if p["collection"]==collection),key=lambda p:p["order"])
+            assert ps and [p["order"] for p in ps]==list(range(1,len(ps)+1)),path
+            bind_sgk_first_try_labels((ROOT/path).read_text(encoding="utf-8"),ps)
+            records,rows={},[]
+            for p in ps:
+                ident=p["item_id"]
+                q=items[ident]
+                assert ident not in records and q["exercise_type"]=="INTERACTIVE",ident
+                validate_choice(q)
+                use=p["candidate_use"]
+                targets,collections,orders=(use[k] for k in ("related_practice_item_ids","practice_collections","practice_orders"))
+                assert targets and len(targets)==len(collections)==len(orders),ident
+                for target,key,order in zip(targets,collections,orders):
+                    assert key.startswith(f"SGK:G10:{chapter}:B{lesson:02d}:") and key.endswith((":CORE",":PRACTICE",":APPLICATION")),ident
+                    assert sum(t["item_id"]==target and t["collection"]==key and t["order"]==order for t in all_places)==1,(ident,target)
+                records[ident]={k:q[k] for k in _PUBLIC_ITEM_FIELDS if k in q}
+                row={k:p[k] for k in ("collection","order","item_id","skill_id","outcome_id","role") if k in p}
+                row["candidate_use"]={"mode":"INTERACTIVE_PRACTICE","reveal":"AFTER_EACH_ANSWER",
+                    "related_practice_item_ids":targets,"practice_collections":collections,"practice_orders":orders}
+                if ident in _SGK_FIRST_TRY_PRESERVE:
+                    row["preserve_intervening_knowledge"]=True
+                rows.append(row)
+            result[path]={"schema":"slm-thpt-shared-exercise-projection-v1","status":"SGK_CANDIDATE_NOT_PUBLIC",
+                "grade":10,"chapter":chapter,"source_route":path,"items":records,"placements":{collection:rows}}
+    assert len(result)==23 and sum(len(x["items"]) for x in result.values())==118
+    return result
+
+
+# G11 CHI: only source-equivalent FirstTry tasks. B03 order 1 and B04
+# order 6 have different mathematical data on the current Knowledge pages.
+# Preserve their original disclosures, never match by position or renumber IDs.
+_SGK_G11_FIRST_TRY_ORDERS = {1: (1,2,3,4,5,6), 2: (1,2,3,4,5), 3: (2,3,4,5,6), 4: (1,2,3,4,5)}
+_G11_FIRST_TRY_SUPPORT = "Một vòng ứng với 360° hay 2π rad; radian được giải thích ở mục 1.3."
+
+def sgk_upper_first_try_collection(src, grade):
+    m=re.fullmatch(fr"docs/thpt-preview/sgk/lop-{grade}/chuong-([ivx]+)/bai-(\d+)\.md",src)
+    if not m:
+        return None
+    chapter="CH"+m[1].upper()
+    profiles=(_SGK_G11_PRACTICE_PROFILES if grade==11 else _SGK_G12_PRACTICE_PROFILES)
+    if chapter not in profiles or int(m[2]) not in profiles[chapter][1]:
+        return None
+    return f"SGK:G{grade}:{chapter}:B{int(m[2]):02d}:KNOWLEDGE_FIRST_TRY"
+
+def sgk_g11_first_try_collection(src):
+    return sgk_upper_first_try_collection(src,11)
+
+def sgk_g12_first_try_collection(src):
+    return sgk_upper_first_try_collection(src,12)
+
+def _g11_first_try_stem(text):
+    text = normalize(text).removesuffix(" Chọn phương án đúng sau khi tự giải.")
+    # Only the observed source-equivalent fraction spellings and explicit
+    # integer-parameter clarification in this batch are normalized.
+    text = text.replace(" " + _G11_FIRST_TRY_SUPPORT, "")
+    text = text.removesuffix(" Trong các họ nghiệm, k là số nguyên.")
+    for old,new in ((r"\frac{7\pi}{6}",r"7\pi/6"),(r"\frac{3\pi}{2}",r"3\pi/2"),(r"\frac{\pi}{6}",r"\pi/6"),(r"\frac{\pi}{2}",r"\pi/2")):
+        text = text.replace(old,new)
+    return text
+
+def bind_sgk_g11_first_try_labels(raw, placements, items):
+    labels = list(re.finditer(r"(?m)^([ \t]*)\*\*Vận dụng\.\*\*[ \t]+([^\n]+)$",raw))
+    disclosures = list(re.finditer(r'(?m)^([ \t]*)\?\?\? question[ \t]+"Đối chiếu"[ \t]*$',raw))
+    assert len(labels)==len(disclosures) and len(labels) in (5,6)
+    explicit = list(re.finditer(r'<span\b[^>]*data-thpt-first-try-id="([^"]+)"[^>]*></span>',raw))
+    used, edits = set(), []
+    for p in placements:
+        ident=p["item_id"]
+        stem=_g11_first_try_stem(items[ident]["stem"])
+        matches=[l for l in labels if _g11_first_try_stem(l[2])==stem]
+        assert len(matches)==1,(ident,"G11 first try stem mismatch",stem)
+        l=matches[0]
+        index=labels.index(l)
+        assert index+1==p["order"] and l.start() not in used,ident
+        used.add(l.start())
+        d=disclosures[index]
+        assert l[1]==d[1] and l.end()<d.start()<(labels[index+1].start() if index+1<len(labels) else len(raw)),ident
+        between=raw[l.end():d.start()]
+        if explicit:
+            marks=[m for m in explicit if l.end()<m.start()<d.start()]
+            assert len(marks)==1 and marks[0][1]==ident,ident
+            between=between.replace(marks[0][0],"")
+        assert not between.strip(),(ident,"intervening knowledge")
+        # Retain the B01 teaching cue separately, not inside the replaced stem.
+        if _G11_FIRST_TRY_SUPPORT in l[2]:
+            assert ident=="THPT-G11-CHI-TRY01"
+            edits.append((l.start(),l[1]+_G11_FIRST_TRY_SUPPORT+"\n\n"))
+        edits.append((l.end(),f' <span data-sgk-bank-stem-id="{ident}" hidden></span>'))
+        edits.append((raw.index("\n",d.start())+1,"\n"+d[1]+"    "+f'<span data-sgk-bank-review-id="{ident}" hidden></span>'+"\n"))
+    if explicit:
+        assert [m[1] for m in explicit]==[p["item_id"] for p in placements]
+    for pos,value in sorted(edits,reverse=True):
+        raw=raw[:pos]+value+raw[pos:]
+    return raw
+
+# Only the 21 previously source-equivalent tasks and G12 B18-KFT01 replace
+# their exact source exercise. Distinct reviewed bank tasks are additive
+# within the existing discovery tab. No authored knowledge, worked example,
+# figure, or differently worded practice problem is overwritten.
+_G12_EQUIVALENT_FIRST_TRY = "THPT-G12-B18-KFT01"
+_G12_EQUIVALENT_STEM = "Chọn đều một số nguyên từ 1 đến 10. Biết số được chọn là số chẵn, xác suất số đó lớn hơn 6 bằng bao nhiêu?"
+_G12_EQUIVALENT_BANK = "Chọn ngẫu nhiên đều một số nguyên từ 1 đến 10. Biết số được chọn là số chẵn, tính xác suất số đó lớn hơn 6. Chọn phương án đúng sau khi tự giải."
+
+def bind_upper_first_try_labels(raw, candidate):
+    grade=candidate["grade"]
+    rows=next(iter(candidate["placements"].values()))
+    bound=[p for p in rows if not p.get("first_try_binding")]
+    if grade==11 and bound:
+        raw=bind_sgk_g11_first_try_labels(raw,bound,candidate["items"])
+    equivalent=[p for p in rows if p.get("first_try_binding")=="EQUIVALENT_B18"]
+    if equivalent:
+        assert grade==12 and [p["item_id"] for p in equivalent]==[_G12_EQUIVALENT_FIRST_TRY]
+        assert normalize(candidate["items"][_G12_EQUIVALENT_FIRST_TRY]["stem"])==normalize(_G12_EQUIVALENT_BANK)
+        label="    **Vận dụng.** "+_G12_EQUIVALENT_STEM
+        boundary=label+'\n\n    ??? question "Đối chiếu"\n'
+        assert raw.count(boundary)==1,_G12_EQUIVALENT_FIRST_TRY
+        ident=_G12_EQUIVALENT_FIRST_TRY
+        raw=raw.replace(boundary,label+f' <span data-sgk-bank-stem-id="{ident}" hidden></span>\n\n    ??? question "Đối chiếu"\n\n        <span data-sgk-bank-review-id="{ident}" hidden></span>\n',1)
+    added=[p for p in rows if p.get("first_try_binding")=="ADDITIVE"]
+    if added:
+        start='=== "Khám phá kiến thức"'
+        end='=== "Kiến thức SGK"'
+        assert raw.count(start)==raw.count(end)==1 and raw.index(start)<raw.index(end),candidate["source_route"]
+        # Build-only placeholders: source bank supplies all actual exercise
+        # content. Keep all four Golden tabs and existing exploration intact.
+        markers="\n".join(f'    <div data-sgk-first-try-additive="{p["item_id"]}"></div>' for p in added)
+        raw=raw.replace(end,markers+"\n\n"+end,1)
+    return raw
+
+def build_sgk_upper_first_try_candidates(grade, items=None):
+    items=record_map() if items is None else items
+    all_places=load(BANK/f"placements/sgk-g{grade}.json")
+    grouped=defaultdict(list)
+    for p in all_places:
+        if p["collection"].endswith(":KNOWLEDGE_FIRST_TRY"):
+            grouped[p["collection"]].append(p)
+    result={}
+    for collection,ps in sorted(grouped.items()):
+        _,g,chapter,b,_=collection.split(":")
+        assert g==f"G{grade}"
+        lesson=int(b[1:])
+        path=f"docs/thpt-preview/sgk/lop-{grade}/chuong-{chapter[2:].lower()}/bai-{lesson}.md"
+        assert sgk_upper_first_try_collection(path,grade)==collection,path
+        ps=sorted(ps,key=lambda p:p["order"])
+        assert [p["order"] for p in ps]==list(range(1,len(ps)+1)),collection
+        records,rows={},[]
+        for p in ps:
+            ident=p["item_id"]
+            q=items[ident]
+            assert ident not in records and q["exercise_type"]=="INTERACTIVE" and p["role"]=="SGK_FIRST_TRY",ident
+            validate_choice(q)
+            use=p["candidate_use"]
+            targets,collections,practice_orders=(use[k] for k in ("related_practice_item_ids","practice_collections","practice_orders"))
+            assert targets and len(targets)==len(collections)==len(practice_orders),ident
+            for target,key,order in zip(targets,collections,practice_orders):
+                same_lesson=key.startswith(f"SGK:G{grade}:{chapter}:{b}:")
+                prerequisite=(ident,target,key,order) in (("THPT-G12-B14-T01","THPT-G12-B08-P07","SGK:G12:CHII:B08:PRACTICE",9),("THPT-G12-B16-T01","THPT-G12-B08-C04","SGK:G12:CHII:B08:PRACTICE",5))
+                assert (same_lesson or prerequisite) and key.endswith((":CORE",":PRACTICE",":APPLICATION")),ident
+                assert sum(t["item_id"]==target and t["collection"]==key and t["order"]==order for t in all_places)==1,(ident,target)
+            records[ident]={k:q[k] for k in _PUBLIC_ITEM_FIELDS if k in q}
+            row={k:p[k] for k in ("collection","order","item_id","skill_id","outcome_id","role") if k in p}
+            row["candidate_use"]={"mode":"INTERACTIVE_PRACTICE","reveal":"AFTER_EACH_ANSWER",
+                "related_practice_item_ids":targets,"practice_collections":collections,"practice_orders":practice_orders}
+            if not (grade==11 and p["order"] in _SGK_G11_FIRST_TRY_ORDERS.get(lesson,())):
+                row["first_try_binding"]="EQUIVALENT_B18" if grade==12 and ident==_G12_EQUIVALENT_FIRST_TRY else "ADDITIVE"
+            rows.append(row)
+        payload={"schema":"slm-thpt-shared-exercise-projection-v1","status":"SGK_CANDIDATE_NOT_PUBLIC",
+            "grade":grade,"chapter":chapter,"source_route":path,"items":records,"placements":{collection:rows}}
+        bind_upper_first_try_labels((ROOT/path).read_text(encoding="utf-8"),payload)
+        result[path]=payload
+    assert len(result)=={11:33,12:19}[grade] and sum(len(x["items"]) for x in result.values())=={11:52,12:40}[grade]
+    return result
+
+def build_sgk_g11_first_try_candidates(items=None):
+    return build_sgk_upper_first_try_candidates(11,items)
+
+def build_sgk_g12_first_try_candidates(items=None):
+    return build_sgk_upper_first_try_candidates(12,items)
+
+
+# Existing G10/G11 Written library routes, exact reviewed canonical references.
+# Chapter IV is split across two legacy URLs; original collection orders stay
+# immutable. The general library also contains two pre-existing demo cards,
+# which are deliberately not part of this bank.
+_SGK_WRITTEN_LIBRARY_PROFILES = {
+    "tu-luan": (10, "CHVI", [15,16,17,18], [1,2,3,4,5,6,7,8]),
+    "tu-luan-chuong-iii": (10, "CHIII", [5,6], [1,2]),
+    "tu-luan-chuong-iv-b07-b08": (10, "CHIV", [7,8], [1,2,3]),
+    "tu-luan-chuong-iv-b09-b11": (10, "CHIV", [9,10,11], [4,5,6,7]),
+    "tu-luan-chuong-v-b13-b14": (10, "CHV", [12,13,14], [1,2,3]),
+    "tu-luan-chuong-vii": (10, "CHVII", [19,20,21,22], [1,2,3,4,5,6]),
+    "tu-luan-chuong-viii": (10, "CHVIII", [23,24,25], [1,2,3]),
+    "tu-luan-chuong-ix": (10, "CHIX", [26,27], [1,2]),
+    "tu-luan-g11-chuong-i-b01-b02": (11, "CHI", [1,2,3,4], [1,2,3,4]),
+    "tu-luan-g11-chuong-ii": (11, "CHII", [5,6,7], [1,2,3,4,5,6]),
+    "tu-luan-g11-chuong-iii": (11, "CHIII", [8,9], [1,2,3,4]),
+    "tu-luan-g11-chuong-iv": (11, "CHIV", [10,11,12,13,14], [1,2,3,4,5,6,7,8,9,10]),
+    "tu-luan-g11-chuong-v": (11, "CHV", [15,16,17], [1,2,3,4,5,6]),
+    "tu-luan-g11-chuong-vi": (11, "CHVI", [18,19,20,21], [1,2,3,4,5,6,7,8]),
+    "tu-luan-g11-chuong-vii": (11, "CHVII", [22,23,24,25,26,27], [1,2,3,4,5,6,7,8,9,10,11,12]),
+    "tu-luan-g11-chuong-viii": (11, "CHVIII", [28,29,30], [1,2,3,4,5,6,7,8]),
+    "tu-luan-g11-chuong-ix": (11, "CHIX", [31,32,33], [1,2,3,4,5,6,7,8,9]),
+}
+def sgk_written_library_profile(path):
+    m=re.fullmatch(r"docs/thpt-preview/thu-vien/([^/]+)\.md",path)
+    return _SGK_WRITTEN_LIBRARY_PROFILES.get(m[1]) if m else None
+
+def build_sgk_written_library_candidates(items=None):
+    items=record_map() if items is None else items
+    all_places={g:load(BANK/f"placements/sgk-g{g}.json") for g in (10,11)}
+    cache,result={},{}
+    for part,(grade,chapter,lessons,orders) in _SGK_WRITTEN_LIBRARY_PROFILES.items():
+        path=f"docs/thpt-preview/thu-vien/{part}.md"
+        collection=f"SGK:G{grade}:{chapter}:WRITTEN"
+        ps=sorted((p for p in all_places[grade] if p["collection"]==collection and p["order"] in orders),key=lambda p:p["order"])
+        assert [p["order"] for p in ps]==orders,path
+        raw=(ROOT/path).read_text(encoding="utf-8")
+        markers=re.findall(r'data-thpt-written-canonical="([^"]+)"',raw)
+        expected=[p["item_id"] for p in ps]
+        demos=["HPT-WRI-DEMO-01","HPT-WRI-DEMO-ANCHOR-01"] if part=="tu-luan" else []
+        assert markers==demos+expected,(path,markers,expected)
+        records,rows={},[]
+        for p in ps:
+            ident=p["item_id"]
+            q=items[ident]
+            assert q["exercise_type"]=="WRITTEN" and q["auto_grade"] is False and p["role"]=="SGK_WRITTEN",ident
+            assert q["existing_library_projection"]["path"]==path,ident
+            blob=q["source"]["blob"]
+            if blob not in cache:
+                cache[blob]=git("cat-file","blob",blob)
+            stem,review=sgk_written_public_fields(cache[blob],ident)
+            assert stem.strip() and review.strip() and re.search(r"rubric",review,re.I),ident
+            records[ident]={"item_id":ident,"content_version":q["content_version"],"exercise_type":"WRITTEN",
+                "stem":stem,"worked_solution":review,"auto_grade":False}
+            # Derive the return lesson from the canonical ID or a unique skill
+            # lesson. Multi-lesson anchors return to the chapter, not a guess.
+            matches=re.search(r"(?:-B|-WRI-|-W)(\d{2})(?:-|$)",ident)
+            lesson=int(matches[1]) if matches and int(matches[1]) in lessons else None
+            if lesson is None:
+                skill_lessons={int(m[1]) for skill in q.get("skill_ids",[]) if (m:=re.match(fr"G{grade}-B(\d{{2}})-",skill)) and int(m[1]) in lessons}
+                if len(skill_lessons)==1:
+                    lesson=next(iter(skill_lessons))
+            row={k:p[k] for k in ("collection","order","item_id","role")}
+            row["candidate_use"]={"mode":"WRITTEN_SELF_COMPARE"}
+            if lesson is not None:
+                row["remediation_lesson"]=lesson
+            rows.append(row)
+        result[path]={"schema":"slm-thpt-shared-exercise-projection-v1","status":"SGK_CANDIDATE_NOT_PUBLIC",
+            "grade":grade,"chapter":chapter,"source_route":path,"items":records,"placements":{collection:rows}}
+    assert len(result)==17 and sum(len(x["items"]) for x in result.values())==98
+    return result
+
+
+def build_sgk_g10_chi_candidate(items=None):
+    return build_sgk_g10_candidate("CHI", items)
+
+
+def write_sgk_g10_chi_candidate(out, chapter="CHI"):
+    routes, audit = build_sgk_g10_candidate(chapter)
+    out.mkdir(parents=True, exist_ok=True)
+    for path, payload in routes.items():
+        name = "sgk-g10-" + chapter.lower() + "-" + Path(path).stem + "-candidate.json"
+        (out / name).write_text(json.dumps(payload, ensure_ascii=False, sort_keys=True, indent=2) + "\n", encoding="utf-8")
+    (out / ("sgk-g10-" + chapter.lower() + "-intake-audit.json")).write_text(json.dumps(audit, ensure_ascii=False, sort_keys=True, indent=2) + "\n", encoding="utf-8")
+    print("SGK_G10_" + chapter + "_CANDIDATE_NOT_PUBLIC", json.dumps({
+        "routes": {p: len(v["items"]) for p, v in routes.items()},
+        "shared_ids": len(audit["shared_topic_ids"]), "parity_delta": audit["shared_topic_field_delta"],
+        "d6_joins": audit["first_try_d6_joins"]}, ensure_ascii=False))
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--topic-release", nargs="+", metavar="CDXX", help="Only generate exact selected Topic release candidate slices")
+    parser.add_argument("--sgk-g10-chi", action="store_true", help="Stage exact SGK G10 Chapter I candidate outside docs; no publication")
+    parser.add_argument("--sgk-g10-chii", action="store_true", help="Stage exact SGK G10 Chapter II candidate outside docs; no publication")
+    parser.add_argument("--sgk-g10-end-batch", action="store_true", help="Stage seven additional G10 public END routes, outside docs")
+    parser.add_argument("--sgk-g11-end-batch", action="store_true", help="Stage nine G11 public END routes, outside docs")
+    parser.add_argument("--sgk-g12-end-batch", action="store_true")
+    parser.add_argument("--sgk-g10-practice-batch", action="store_true")
+    parser.add_argument("--sgk-g11-practice-batch", action="store_true")
+    parser.add_argument("--sgk-g12-practice-batch", action="store_true")
+    parser.add_argument("--sgk-g12-supplement-stage", action="store_true", help="Stage G12 supplement projections outside docs; no route activation")
+    parser.add_argument("--sgk-g11-supplement-stage", action="store_true")
+    parser.add_argument("--sgk-g10-first-try-stage", action="store_true")
+    parser.add_argument("--sgk-g11-first-try-stage", action="store_true")
+    parser.add_argument("--sgk-g12-first-try-stage", action="store_true")
+    parser.add_argument("--sgk-written-library-stage", action="store_true")
     args = parser.parse_args()
     # This first R01 stage is deliberately non-public, not a second canonical bank.
     out = args.output.resolve()
     assert not out.is_relative_to(ROOT / "docs"), "R01 intake projection must remain outside public docs"
     test_written_source_resolver()
     test_projection_records()
+    if args.sgk_g10_chi or args.sgk_g10_chii or args.sgk_g10_end_batch or args.sgk_g11_end_batch or args.sgk_g12_end_batch or args.sgk_g10_practice_batch or args.sgk_g11_practice_batch or args.sgk_g12_practice_batch or args.sgk_g12_supplement_stage or args.sgk_g11_supplement_stage or args.sgk_g10_first_try_stage or args.sgk_g11_first_try_stage or args.sgk_g12_first_try_stage or args.sgk_written_library_stage:
+        assert not args.topic_release, "Select one candidate mode"
+        if args.sgk_g10_chi:
+            write_sgk_g10_chi_candidate(out)
+        if args.sgk_g10_chii:
+            write_sgk_g10_chi_candidate(out, "CHII")
+        if args.sgk_g10_end_batch:
+            out.mkdir(parents=True, exist_ok=True)
+            items = record_map()
+            total = 0
+            for chapter in _SGK_G10_END_PROFILES:
+                payload = build_sgk_g10_end_candidate(chapter, items)
+                total += len(payload["items"])
+                (out / ("sgk-g10-" + chapter.lower() + "-tu-kiem-tra-chuong-candidate.json")).write_text(
+                    json.dumps(payload, ensure_ascii=False, sort_keys=True, indent=2) + "\n", encoding="utf-8")
+            assert total == 115
+            print("SGK_G10_END_BATCH_CANDIDATE_NOT_PUBLIC", total)
+        if args.sgk_g11_end_batch:
+            out.mkdir(parents=True, exist_ok=True)
+            items = record_map()
+            total = 0
+            for chapter in _SGK_G11_END_PROFILES:
+                payload = build_sgk_g11_end_candidate(chapter, items)
+                total += len(payload["items"])
+                (out / ("sgk-g11-" + chapter.lower() + "-tu-kiem-tra-chuong-candidate.json")).write_text(
+                    json.dumps(payload, ensure_ascii=False, sort_keys=True, indent=2) + "\n", encoding="utf-8")
+            assert total == 166
+            print("SGK_G11_END_BATCH_CANDIDATE_NOT_PUBLIC", total)
+        if args.sgk_g12_end_batch:
+            out.mkdir(parents=True, exist_ok=True)
+            items = record_map()
+            total = 0
+            for chapter in _SGK_G12_END_PROFILES:
+                payload = build_sgk_g12_end_candidate(chapter,items)
+                total += len(payload["items"])
+                (out / ("sgk-g12-" + chapter.lower() + "-tu-kiem-tra-chuong-candidate.json")).write_text(
+                    json.dumps(payload, ensure_ascii=False, sort_keys=True, indent=2) + "\n", encoding="utf-8")
+            assert total == 98
+            print("SGK_G12_END_BATCH_CANDIDATE_NOT_PUBLIC",total)
+        if args.sgk_g10_practice_batch:
+            out.mkdir(parents=True, exist_ok=True)
+            items = record_map()
+            total = 0
+            for chapter in _SGK_G10_PRACTICE_PROFILES:
+                payload = build_sgk_g10_practice_candidate(chapter,items)
+                total += len(payload["items"])
+                (out / ("sgk-g10-" + chapter.lower() + "-luyen-tap-candidate.json")).write_text(
+                    json.dumps(payload, ensure_ascii=False, sort_keys=True, indent=2) + "\n", encoding="utf-8")
+            assert total == 197
+            print("SGK_G10_PRACTICE_BATCH_CANDIDATE_NOT_PUBLIC",total)
+        if args.sgk_g11_practice_batch:
+            out.mkdir(parents=True, exist_ok=True)
+            items=record_map()
+            total=0
+            for chapter in _SGK_G11_PRACTICE_PROFILES:
+                payload=build_sgk_g11_practice_candidate(chapter,items)
+                total+=len(payload["items"])
+                (out / ("sgk-g11-"+chapter.lower()+"-luyen-tap-candidate.json")).write_text(
+                    json.dumps(payload,ensure_ascii=False,sort_keys=True,indent=2)+"\n",encoding="utf-8")
+            assert total==362
+            print("SGK_G11_PRACTICE_BATCH_CANDIDATE_NOT_PUBLIC",total)
+        if args.sgk_g12_practice_batch:
+            out.mkdir(parents=True, exist_ok=True)
+            items=record_map()
+            total=0
+            for chapter in _SGK_G12_PRACTICE_PROFILES:
+                payload=build_sgk_g12_practice_candidate(chapter,items)
+                total+=len(payload["items"])
+                (out / ("sgk-g12-"+chapter.lower()+"-luyen-tap-candidate.json")).write_text(
+                    json.dumps(payload,ensure_ascii=False,sort_keys=True,indent=2)+"\n",encoding="utf-8")
+            assert total==325
+            print("SGK_G12_PRACTICE_BATCH_CANDIDATE_NOT_PUBLIC",total)
+        if args.sgk_g12_supplement_stage:
+            out.mkdir(parents=True, exist_ok=True)
+            items=record_map()
+            total=0
+            for group in _SGK_G12_SUPPLEMENT_PROFILES:
+                for mode in ("practice","selfcheck"):
+                    payload=build_sgk_g12_supplement_candidate(group,mode,items)
+                    total+=len(payload["items"])
+                    (out / ("sgk-g12-supplement-"+group.lower()+"-"+mode+"-candidate.json")).write_text(
+                        json.dumps(payload,ensure_ascii=False,sort_keys=True,indent=2)+"\n",encoding="utf-8")
+            assert total==70
+            print("SGK_G12_SUPPLEMENT_CANDIDATE_NOT_PUBLIC",total)
+        if args.sgk_g11_supplement_stage:
+            out.mkdir(parents=True, exist_ok=True)
+            items=record_map()
+            total=0
+            for group in _SGK_G11_SUPPLEMENT_PROFILES:
+                for mode in ("practice","selfcheck"):
+                    payload=build_sgk_g11_supplement_candidate(group,mode,items)
+                    total+=len(payload["items"])
+                    (out / ("sgk-g11-supplement-"+group.lower()+"-"+mode+"-candidate.json")).write_text(json.dumps(payload,ensure_ascii=False,sort_keys=True,indent=2)+"\n",encoding="utf-8")
+            assert total==74
+            print("SGK_G11_SUPPLEMENT_CANDIDATE_NOT_PUBLIC",total)
+        if args.sgk_g10_first_try_stage:
+            out.mkdir(parents=True, exist_ok=True)
+            candidates=build_sgk_g10_first_try_candidates()
+            for path,payload in candidates.items():
+                (out / ("sgk-g10-first-try-"+Path(path).stem+"-candidate.json")).write_text(json.dumps(payload,ensure_ascii=False,sort_keys=True,indent=2)+"\n",encoding="utf-8")
+            print("SGK_G10_FIRST_TRY_CANDIDATE_NOT_PUBLIC",sum(len(x["items"]) for x in candidates.values()))
+        if args.sgk_g11_first_try_stage:
+            out.mkdir(parents=True, exist_ok=True)
+            candidates=build_sgk_g11_first_try_candidates()
+            for path,payload in candidates.items():
+                (out / ("sgk-g11-first-try-"+Path(path).stem+"-candidate.json")).write_text(json.dumps(payload,ensure_ascii=False,sort_keys=True,indent=2)+"\n",encoding="utf-8")
+            print("SGK_G11_FIRST_TRY_CANDIDATE_NOT_PUBLIC",sum(len(x["items"]) for x in candidates.values()))
+        if args.sgk_g12_first_try_stage:
+            out.mkdir(parents=True, exist_ok=True)
+            candidates=build_sgk_g12_first_try_candidates()
+            for path,payload in candidates.items():
+                (out / ("sgk-g12-first-try-"+Path(path).stem+"-candidate.json")).write_text(json.dumps(payload,ensure_ascii=False,sort_keys=True,indent=2)+"\n",encoding="utf-8")
+            print("SGK_G12_FIRST_TRY_CANDIDATE_NOT_PUBLIC",sum(len(x["items"]) for x in candidates.values()))
+        if args.sgk_written_library_stage:
+            out.mkdir(parents=True, exist_ok=True)
+            candidates=build_sgk_written_library_candidates()
+            for path,payload in candidates.items():
+                (out / ("sgk-g"+str(payload["grade"])+"-written-"+Path(path).stem+"-candidate.json")).write_text(json.dumps(payload,ensure_ascii=False,sort_keys=True,indent=2)+"\n",encoding="utf-8")
+            print("SGK_WRITTEN_LIBRARY_CANDIDATE_NOT_PUBLIC",sum(len(x["items"]) for x in candidates.values()))
+        return
     if args.topic_release:
         assert len(args.topic_release) == len(set(args.topic_release)), "Duplicate selected Topic"
         write_topic_release_candidates(args.topic_release, out)

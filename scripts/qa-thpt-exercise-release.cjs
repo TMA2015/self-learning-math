@@ -1,0 +1,354 @@
+"use strict";
+// SLM exercise-bank release acceptance: product contracts, not historical
+// chapter test fixtures. This file is the single QA entry point for #1150.
+// Build/generate from the canonical bank, verify the assembled site, then
+// exercise real learner controls. The previously verified product is evidence,
+// never a reason to bypass a changed learner or protected boundary.
+const assert=require("node:assert/strict"),fs=require("node:fs"),path=require("node:path"),vm=require("node:vm"),crypto=require("node:crypto");
+const BASELINE="e22d149e3903632c2078b4e8849a712ad950d590"; // product acceptance 46686596605, 10/10 PASS
+const BASE="e29ff0e16f18981d7453e12502196054c1ea8197"; // existing published Topic bank
+const QA="scripts/qa-thpt-exercise-release.cjs";
+const QA_PATHS=new Set([QA,".github/workflows/thpt-r4-preview-quality.yml","scripts/test-thpt-release-impact.cjs",".github/workflows/deploy.yml"]);
+const EXISTING=new Set([".github/workflows/g-learning-brand-qa.yml",".github/workflows/math-lab-25-release-intake-qa.yml",".github/workflows/skill-assessment-pilot-qa.yml",".github/workflows/thpt-r4-preview-quality.yml",".github/workflows/thpt-shared-bank-topic-intake.yml",".github/workflows/thpt-topic01-source-locked-release-qa.yml","docs/assets/javascripts/thpt-g10-reviewed-selfcheck-v1.js","docs/assets/javascripts/thpt-g11-reviewed-selfcheck-v1.js","docs/assets/javascripts/thpt-g12-exp01-exp02-r01.js","docs/assets/javascripts/thpt-g12-golden-formative-modal-v1.js","docs/assets/javascripts/thpt-g12-yearend-r00.js","docs/assets/javascripts/thpt-golden-runtime-v1.js","docs/assets/javascripts/thpt-r4-preview.js","docs/assets/javascripts/thpt-topic01-release-tabs-v1.js","hooks/topic_markdown_fixes.py","scripts/audit-thpt-shared-bank-live.py","scripts/build-thpt-shared-exercise-projection.py","scripts/test-thpt-golden-shared-runtime.cjs","scripts/test-thpt-release-impact.cjs","scripts/test-thpt-shared-bank-intake-browser.cjs","scripts/test-thpt-shared-bank-scoring.cjs"]);
+// For a new public consumer, add its exact file here (not a wildcard). No
+// learner-evidence, Firebase, private assessment or canonical data file is
+// authorized here. The existing deploy workflow is allowed only to wire the
+// exact same product gate; it cannot publish before verified PR QA.
+const PRODUCT_PATHS=new Set(["docs/assets/javascripts/thpt-g11-supplement-p99-p109-r00.js",...[...EXISTING].filter(p=>p.startsWith("docs/assets/javascripts/")||p==="hooks/topic_markdown_fixes.py"||p==="scripts/build-thpt-shared-exercise-projection.py")]);
+function acceptsPaths(files){
+ const set=new Set(files);
+ return set.size===files.length&&set.has(QA)&&[...EXISTING].every(p=>set.has(p))&&files.every(p=>EXISTING.has(p)||QA_PATHS.has(p)||PRODUCT_PATHS.has(p));
+}
+function proveScope(git,base,files){
+ if(base!==BASE||!acceptsPaths(files))return false;
+ try{
+  git("merge-base","--is-ancestor",BASELINE,"HEAD");
+  const delta=git("diff","--no-renames","--name-only",BASELINE,"HEAD").split("\n").filter(Boolean);
+  return delta.includes(QA)&&delta.every(p=>QA_PATHS.has(p)||PRODUCT_PATHS.has(p));
+ }catch{return false}
+}
+const read=p=>JSON.parse(fs.readFileSync(p,"utf8")),rows=b=>Object.values(b.placements).flat();
+const slug=b=>"/"+b.source_route.replace(/^docs\//,"").replace(/\.md$/,"/");
+const key="toan-thcs-practice-v1",seed=()=>({questions:{OLD:{attempted:5,correct:3}},tags:{OLD:{attempted:5,correct:3}},observed_signals:[]});
+const root="prototypes/thpt/shared-items/exercise-bank";
+const runtime=fs.readFileSync.bind(fs);
+const ordered=x=>[...x].sort();
+function projections(dir){
+ const names=fs.readdirSync(dir).filter(n=>/^(?:sgk-g1[012]-.*-candidate|cd(?:0[1-9]|1[0-9]|2[0-2])-adapter-candidate)\.json$/.test(n)).sort();
+ const sgk=new Map(),topics=new Map();
+ for(const name of names){
+  const b=read(path.join(dir,name));assert.equal(b.schema,"slm-thpt-shared-exercise-projection-v1",name);
+  if(name.startsWith("sgk-")){assert.equal(b.status,"SGK_CANDIDATE_NOT_PUBLIC");assert(!sgk.has(slug(b)));sgk.set(slug(b),b)}
+  else topics.set(name.slice(0,4),b);
+ }
+ assert.equal(topics.size,22,"all previously released Topics");
+ assert(sgk.size>=85,"must preserve the 85 verified SGK routes");
+ assert([...sgk.values()].reduce((n,b)=>n+rows(b).length,0)>=1610,"must preserve 1610 verified placements");
+ return {sgk,topics};
+}
+function canonical(){
+ const records=new Map();
+ for(const file of fs.readdirSync(path.join(root,"items")).filter(n=>n.endsWith(".json")).map(n=>path.join(root,"items",n)).concat(path.join(root,"written-references.json")))
+  for(const q of read(file)){assert(!records.has(q.item_id),q.item_id);records.set(q.item_id,q)}
+ const places=new Map();
+ for(const name of fs.readdirSync(path.join(root,"placements")).filter(n=>n.endsWith(".json")))
+  for(const p of read(path.join(root,"placements",name))){const k=p.collection+"\0"+p.item_id;assert(!places.has(k),k);places.set(k,p)}
+ return {records,places};
+}
+function validateBank(b,canonical,where){
+ const seen=new Set();
+ for(const [collection,ps] of Object.entries(b.placements)){
+  assert(ps.length,collection);
+  const orders=b.source_route==="docs/thpt-preview/thu-vien/tu-luan-chuong-iv-b09-b11.md"&&collection==="SGK:G10:CHIV:WRITTEN"?[4,5,6,7]:null;
+  if(orders)assert.equal(ps.length,orders.length,collection);
+  for(const [i,p] of ps.entries()){
+   assert.equal(p.collection,collection);assert.equal(p.order,orders?.[i]??i+1);assert(!seen.has(collection+"\0"+p.item_id),p.item_id);seen.add(collection+"\0"+p.item_id);
+   const originalPlacement=canonical.places.get(collection+"\0"+p.item_id);
+   assert(originalPlacement&&originalPlacement.order===p.order,where+" canonical placement "+p.item_id);
+   const q=b.items[p.item_id],original=canonical.records.get(p.item_id);
+   assert(q&&original&&q.item_id===p.item_id,p.item_id);
+   assert.equal(q.content_version,original.content_version,p.item_id);
+   assert.equal(q.exercise_type,original.exercise_type,p.item_id);
+   assert(q.stem&&q.worked_solution,p.item_id);
+   if(q.exercise_type==="INTERACTIVE"){
+    for(const f of ["stem","options","interaction","skill_ids","answer_key","worked_solution"])assert.deepEqual(q[f],original[f],where+" "+p.item_id+" "+f);
+    assert(q.skill_ids.length&&q.options.length>=2,p.item_id);
+   }else{assert.equal(q.auto_grade,false,p.item_id);assert(!q.interaction?.auto_grade,p.item_id)}
+   if(collection.endsWith(":SELF_CHECK"))assert.equal(q.exercise_type,"INTERACTIVE",p.item_id);
+  }
+ }
+ assert.deepEqual(ordered(Object.keys(b.items)),ordered([...new Set(rows(b).map(p=>p.item_id))]),where+" orphan records");
+}
+function engineRuntime(){
+ const values=new Map(),location={pathname:""},window={},document={getElementById:id=>id==="slm-sgk-public-bank"&&state.bank?{textContent:JSON.stringify(state.bank)}:null},state={bank:null};
+ const ctx=vm.createContext({window,location,document,localStorage:{getItem:k=>values.get(k)??null,setItem:(k,v)=>values.set(k,v)},crypto:crypto.webcrypto,sgkActive:()=>!!state.bank,sgkRoute:null,bankTopic:"CD01"});
+ for(const f of ["learner-evidence-v1.js","thpt-golden-runtime-v1.js"])vm.runInContext(runtime("docs/assets/javascripts/"+f,"utf8"),ctx);
+ const gen=runtime("docs/assets/javascripts/thpt-topic01-release-tabs-v1.js","utf8").split("\n").filter(l=>l.startsWith("const bankSubmissionId="));
+ assert.equal(gen.length,1,"use real UI submission ID generator");vm.runInContext(gen[0],ctx);
+ return {ctx,values,location,state,g:window.THPT_GOLDEN_RUNTIME,w:window.RoadmapLearnerEvidence,id:()=>vm.runInContext("bankSubmissionId()",ctx)};
+}
+const wrong=q=>{const k=q.interaction.correct_option_ids,o=q.options.find(o=>!k.includes(o.id));return o?[o.id]:k.slice(0,1)};
+function contract(dir){
+ const inventory=projections(dir),source=canonical(),e=engineRuntime(),mixed=new Map(),covered=new Set();let attempts=0,placements=0,topicPlacements=0;
+ for(const [isSgk,set] of [[true,inventory.sgk],[false,inventory.topics]])for(const [route,b] of set){
+  validateBank(b,source,route);
+  for(const [id,q] of Object.entries(b.written_records||{})){const c=source.records.get(id),p=source.places.get(q.collection+"\0"+id);assert(c&&p&&p.order===q.order&&q.content_version===c.content_version&&q.exercise_type==="WRITTEN"&&q.auto_grade===false&&q.stem&&/rubric/i.test(q.worked_solution),id+" canonical mixed Written");assert(!b.items[id],id+" must not enter scorer");if(mixed.has(id))assert.deepEqual(mixed.get(id),q);else mixed.set(id,q)}
+  if(isSgk){placements+=rows(b).length;for(const p of rows(b))covered.add(p.collection+"\0"+p.item_id);for(const q of Object.values(b.written_records||{}))covered.add(q.collection+"\0"+q.item_id)}else topicPlacements+=rows(b).length;
+  e.values.clear();e.values.set(key,JSON.stringify(seed()));
+  e.state.bank=isSgk?{...b,status:"SGK_PUBLIC_BANK"}:null;
+  e.ctx.bankTopic=route.toUpperCase();
+  for(const [collection,ps] of Object.entries(b.placements)){
+   const mode=collection.endsWith(":SELF_CHECK")?"selfcheck":"practice";
+   e.location.pathname=isSgk?route:"/thpt-preview/chuyen-de/"+route+"/"+(mode==="selfcheck"?"tu-kiem-tra":"luyen-tap")+"/";
+   const c=isSgk?e.g.sgkRouteContract():null;
+   if(isSgk){assert(c&&c.collections.includes(collection),route+" "+collection);e.ctx.sgkRoute=c;if(c.written)continue}
+   const qs=ps.map(p=>b.items[p.item_id]).filter(q=>q.exercise_type==="INTERACTIVE");
+   const submit=input=>isSgk?e.g.submitSgkChoices(input):e.g.submitTopicChoices(input);
+   const run=(items,responses,expected,extra={})=>{
+    const before=e.w.load(),input={mode,collection,items,responses,submissionId:e.id(),...extra};let result;try{result=submit(input)}catch(error){throw Error(route+" "+collection+" "+Object.keys(responses).join(",")+": "+error.message,{cause:error})}
+    assert.equal(result.saved,true,route+" "+collection+" "+result.save_error);assert.equal(result.correct,expected);
+    const after=e.w.load();
+    for(const q of items){assert.equal(after.questions[q.item_id].attempted,(before.questions[q.item_id]?.attempted||0)+1,q.item_id);for(const skill of q.skill_ids)assert(after.tags[skill].attempted>(before.tags[skill]?.attempted||0),skill)}
+    assert.equal(after.questions.OLD.correct,3);
+    const raw=e.values.get(key);assert.equal(submit(input).duplicate,true);assert.equal(e.values.get(key),raw);
+    attempts++;
+   };
+   if(mode==="selfcheck"){
+    assert.equal(qs.length,ps.length);const responses=Object.fromEntries(qs.map(q=>[q.item_id,q.interaction.correct_option_ids]));
+    const extra=isSgk&&c.grade===12&&c.supplement==="YEAR"?{completedWritten:read("docs/assets/data/thpt-g12-yearend-public-r00.json").items.filter(q=>q.role==="WRITTEN").map(q=>q.item_id)}:isSgk&&b.retained_written?{completedWritten:b.retained_written.map(q=>q.item_id)}:{};
+    const old=e.values.get(key),partial={...responses};delete partial[qs[0].item_id];
+    assert.throws(()=>submit({mode,collection,items:qs,submissionId:e.id(),responses:partial,...extra}));if(extra.completedWritten)assert.throws(()=>submit({mode,collection,items:qs,submissionId:e.id(),responses}));
+    assert.equal(e.values.get(key),old);
+    run(qs,{...responses,[qs[0].item_id]:wrong(qs[0])},qs.length-1,extra);run(qs,responses,qs.length,extra);
+    if(isSgk&&collection==="SGK:G12:CHV:SELF_CHECK"&&ps.some(p=>p.optional)){const required=ps.filter(p=>!p.optional).map(p=>b.items[p.item_id]);const optional=ps.find(p=>p.optional).item_id,before=e.w.load().questions[optional].attempted;run(required,Object.fromEntries(required.map(q=>[q.item_id,q.interaction.correct_option_ids])),required.length,extra);assert.equal(e.w.load().questions[optional].attempted,before,"optional skipped must not write");}
+   }else for(const q of qs){run([q],{[q.item_id]:wrong(q)},0);run([q],{[q.item_id]:q.interaction.correct_option_ids},1,{assistance:{[q.item_id]:{hintsUsed:1,fullSolutionViewed:true}}})}
+  }
+ }
+ e.state.bank=null;const protectedBefore=e.values.get(key);
+ for(const p of ["/thpt-preview/sgk/chuong-i/readiness/","/thpt-preview/sgk/chuong-i/final-submit/","/thpt-preview/sgk/lop-12/on-tap-cuoi-nam/tram-on-tap/"]){e.location.pathname=p;assert.throws(()=>e.g.submitSgkChoices({mode:"practice",collection:"invalid",responses:{},submissionId:"thpt-protected-000001"}));assert.throws(()=>e.g.submitTopicChoices({mode:"practice",items:[],responses:{},submissionId:"thpt-protected-000001"}))}
+ assert.equal(e.values.get(key),protectedBefore);
+ assert.equal(topicPlacements,[...source.places.values()].filter(p=>p.collection.startsWith("TOPIC:")).length,"all Topic canonical placements");
+ assert.equal(mixed.size,142,"all mixed Written records");
+ const expectedSgk=[...source.places.entries()].filter(([k,p])=>p.collection.startsWith("SGK:")).map(([k])=>k);
+ assert.equal(expectedSgk.length,1942);assert.deepEqual(ordered(covered),ordered(expectedSgk),"all SGK placements from canonical");
+ console.log("PASS PRODUCT CONTRACT",JSON.stringify({sgkRoutes:inventory.sgk.size,sgkPlacements:placements+mixed.size,mixedWritten:mixed.size,topicPlacements,submissions:attempts}));
+}
+function payload(html,id){
+ const matches=[...html.matchAll(new RegExp('<script type="application/json" id="'+id+'">([\\s\\S]*?)</script>','g'))];
+ assert.equal(matches.length,1,id);return JSON.parse(matches[0][1]);
+}
+function assemble(dir,site){
+ const inv=projections(dir),expected=new Set();
+ for(const [route,b] of inv.sgk){const f=path.join(site,route,"index.html"),html=runtime(f,"utf8");assert.deepEqual(payload(html,"slm-sgk-public-bank"),{...b,status:"SGK_PUBLIC_BANK"},route);expected.add(path.resolve(f));
+  const assets=["thpt-golden-runtime-v1.js","thpt-topic01-release-tabs-v1.js"];
+  if(b.grade===11&&b.chapter.startsWith("SUPPLEMENT_"))assets.push("thpt-g11-supplement-p99-p109-r00.js");else if(b.chapter==="SUPPLEMENT_EXP")assets.push("thpt-g12-exp01-exp02-r01.js");else if(b.chapter==="SUPPLEMENT_YEAR")assets.push("thpt-g12-yearend-r00.js");else{assets.push("thpt-r4-preview.js","thpt-g10-reviewed-selfcheck-v1.js","thpt-g11-reviewed-selfcheck-v1.js");if(b.grade===12&&route.endsWith("/luyen-tap/"))assets.push("thpt-g12-golden-formative-modal-v1.js")}
+  for(const a of assets){const relative="assets/javascripts/"+a,hash=crypto.createHash("sha256").update(fs.readFileSync(path.join(site,relative))).digest("hex").slice(0,16);assert.equal(html.split(relative+"?v="+hash+'"').length-1,1,route+" "+relative)}
+ }
+ const walk=d=>{for(const f of fs.readdirSync(d,{withFileTypes:true})){const p=path.join(d,f.name);if(f.isDirectory())walk(p);else if(f.isFile()&&f.name.endsWith(".html")&&runtime(p,"utf8").includes('id="slm-sgk-public-bank"'))assert(expected.has(path.resolve(p)),"unexpected public bank "+p)}};
+ walk(site);
+ for(const [cd,b] of inv.topics)for(const part of ["kien-thuc","luyen-tap","tu-kiem-tra"]){const f=path.join(site,"thpt-preview/chuyen-de",cd,part,"index.html"),html=runtime(f,"utf8");assert.deepEqual(payload(html,cd==="cd01"?"slm-cd01-public-bank":"slm-topic-public-bank"),b,cd+" "+part)}
+ console.log("PASS ASSEMBLED PRODUCT: "+expected.size+" SGK routes, all 66 Topic routes, exact projection/cache/no extra public SGK bank");
+}
+const special=new Set(["THPT-G12-B13-L1-01","THPT-G12-B17-L1-01","THPT-G12-B11-C04","THPT-G12-B11-A04"]);
+function family(b){
+ const route=slug(b);if(b.chapter.startsWith("SUPPLEMENT_"))return "G"+b.grade+":"+b.chapter+(route.includes("tu-kiem-tra")?":END":":PRACTICE");
+ if(route.includes("tu-kiem-tra"))return "G"+b.grade+":END";
+ if(route.includes("thu-vien"))return "WRITTEN";
+ if(route.endsWith("/luyen-tap/"))return "G"+b.grade+":PRACTICE";
+ return "G"+b.grade+":FIRST_TRY";
+}
+function selectedRoutes(current,previous){
+ const result=new Map(),families=new Set();
+ for(const [route,b] of current){
+  const prior=previous.get(route),affected=!prior||JSON.stringify(prior)!==JSON.stringify(b),known=rows(b).some(p=>special.has(p.item_id)),kind=family(b);
+  if(affected||known||!families.has(kind)){result.set(route,{b,affected,known});families.add(kind)}
+ }
+ for(const route of previous.keys())assert(current.has(route),"previously released route removed "+route);
+ return result;
+}
+async function browser(dir,baselineDir,engine){
+ const {sgk,topics}=projections(dir),previous=projections(baselineDir).sgk,selected=selectedRoutes(sgk,previous),base="http://127.0.0.1:8765",pw=require("playwright"),browser=await pw[engine].launch({headless:true});
+ const selector=id=>'[data-thpt-canonical-item="'+id+'"]';
+ try{for(const width of [390,820,1440]){
+  let ctx,page,expectedStorage;const errors=[];
+  const newPage=async()=>{page=await ctx.newPage();page.on("pageerror",e=>errors.push(e.message));page.on("console",m=>{if(m.type()==="error"&&/HOLD|GOLDEN_RUNTIME|G12 EXP RELEASE|G12 YEAR_END RELEASE/.test(m.text()))errors.push(m.text())})};
+  const newContext=async storageState=>{
+   ctx=await browser.newContext({viewport:{width,height:900},...(storageState?{storageState}:{})});
+   await ctx.route("**/*",r=>{const u=new URL(r.request().url());if(u.origin===base)return r.continue();const pre="/npm/mathjax@3/es5/";if(u.origin==="https://cdn.jsdelivr.net"&&u.pathname.startsWith(pre)){const f=path.resolve("node_modules/mathjax/es5",u.pathname.slice(pre.length));if(f.startsWith(path.resolve("node_modules/mathjax/es5")+path.sep)&&fs.existsSync(f)&&fs.statSync(f).isFile())return r.fulfill({path:f})}return r.abort()});
+   await newPage();
+  };
+  await newContext();
+  const raw=()=>page.evaluate(k=>localStorage.getItem(k),key);
+  // Wait for both existing local taxonomy loads before rapid QA navigation; keep page errors fatal.
+  const settleObserver=async()=>{const state=await page.evaluate(async()=>{const observer=window.RoadmapTaxonomyV2Observer;if(!observer)return null;await observer.ready;const d=observer.debugSnapshot();return {ready:d.policy_ready,error:d.policy_error,extension:!!d.ct09_p1c2_extension,extensionError:d.ct09_p1c2_extension_error}});if(state)assert.deepEqual(state,{ready:true,error:null,extension:true,extensionError:null},"local taxonomy assets must load: "+page.url())};
+  // WebKit hit an internal navigation error after many MathJax/D6 journeys
+  // on 95b3a2c. Bound the browser document/context lifetime, not the test
+  // coverage. Preserve exact learner storage and fatal page errors across
+  // boundaries; no ignored navigation failure, retry, or skipped assertion.
+  const recycleWebKit=async()=>{
+   if(engine!=="webkit")return;
+   await settleObserver();assert.deepEqual(errors,[],page.url());
+   expectedStorage=await raw();assert(expectedStorage!==null,"lost learner evidence before context recycle");
+   const snapshot=await ctx.storageState();
+   await ctx.close();await newContext(snapshot);
+  };
+  const go=async url=>{
+   if(page.url().startsWith(base+"/")){
+    await settleObserver();assert.deepEqual(errors,[],page.url());
+    if(engine==="webkit"){expectedStorage=await raw();await page.close();await newPage()}
+   }
+   const response=await page.goto(base+url,{waitUntil:"domcontentloaded"});assert(response?.ok(),url);
+   await page.waitForFunction(()=>!!window.THPT_GOLDEN_RUNTIME&&!!window.RoadmapLearnerEvidence);await settleObserver();
+   if(expectedStorage!==undefined){assert.equal(await raw(),expectedStorage,"learner evidence across WebKit page/context boundary");expectedStorage=undefined}
+   await page.evaluate(({k,data})=>{if(localStorage.getItem(k)===null)localStorage.setItem(k,JSON.stringify(data))},{k:key,data:seed()})
+  };
+  const visible=async(card,id)=>{
+   await card.waitFor({state:"visible"});
+   await card.evaluate(n=>n.dataset.productQa="active");
+   try{await page.waitForFunction(()=>{const n=document.querySelector('[data-product-qa="active"]');return n&&[...n.querySelectorAll(".ai-math-inline,.ai-math-display,.arithmatex")].filter(e=>e.getClientRects().length&&!e.closest("details:not([open]),[hidden]")).every(e=>e.querySelector("mjx-container")||e.closest("mjx-container"))},null,{timeout:20000});
+    await card.locator("img").evaluateAll(ns=>Promise.all(ns.filter(n=>n.getClientRects().length).map(n=>n.decode())));
+    const bad=await card.evaluate(n=>{const issues=[];if(n.scrollWidth>n.clientWidth+3)issues.push("card overflow "+n.scrollWidth+"/"+n.clientWidth);if(document.documentElement.scrollWidth>innerWidth+3)issues.push("page overflow");if(n.querySelector("mjx-merror,mjx-container mjx-container"))issues.push("MathJax error");for(const e of n.querySelectorAll("[data-sgk-math-scroll]"))if(e.clientWidth&&e.scrollWidth>e.clientWidth+3){const old=e.scrollLeft;e.scrollLeft=e.scrollWidth;const moved=e.scrollLeft;e.scrollLeft=old;if(!["auto","scroll"].includes(getComputedStyle(e).overflowX)||e.tabIndex!==0||moved<=0)issues.push("wide formula inaccessible");}return issues});
+    assert.deepEqual(bad,[],id+" "+width);
+   }finally{await card.evaluate(n=>delete n.dataset.productQa)}
+  };
+  const verify=async(card,q)=>{await card.waitFor({state:"visible"});assert.equal(await card.getAttribute("data-cd01-bank-version"),q.content_version,q.item_id);assert.deepEqual(await card.locator("input").evaluateAll(ns=>ns.map(n=>n.value)),q.options.map(o=>o.id),q.item_id);assert.equal(await card.locator("[data-cd01-bank-review]").count(),0);await visible(card,q.item_id)};
+  const choose=async(card,ids)=>{for(const id of ids)await card.locator('input[value="'+id+'"]').check()};
+  const receipt=async(before,expected)=>{const a=JSON.parse(before),b=JSON.parse(await raw()),added=Object.keys(b.thpt_submission_receipts).filter(id=>!a.thpt_submission_receipts?.[id]);assert.equal(added.length,1);assert.deepEqual(b.thpt_submission_receipts[added[0]].items,expected);assert.equal(b.questions.OLD.correct,3)};
+  const style=async(dialog)=>dialog.evaluate(n=>{const get=(sel,props)=>{const e=n.querySelector(sel);if(!e)throw Error("Missing Golden control "+sel);const s=getComputedStyle(e);return props.map(p=>s[p])};return {dialog:[Math.round(n.getBoundingClientRect().width),getComputedStyle(n).fontSize],body:get(".thpt-r4-modal-main",["padding","fontSize"]),nav:get(".thpt-r4-modal-question-nav button",["fontSize","padding","height","borderRadius"]),choices:get(".thpt-r4-formative-choice-group label",["fontSize","padding","lineHeight"]),submit:get(".thpt-r4-formative-submit",["fontSize","padding","minWidth","borderRadius"]),disclosure:get(".thpt-r4-formative-actions summary",["fontSize","padding","borderRadius"])}});
+  const doPractice=async(card,q)=>{
+   await verify(card,q);const button=card.locator(".thpt-r4-formative-submit"),feedback=card.locator(".cd01-submit-row [role=status]"),before=await raw();await button.click();assert.equal(await raw(),before);
+   await choose(card,wrong(q));await button.click();assert.equal(await feedback.innerText(),"Sai.",q.item_id);
+   await button.click();assert.equal(await card.locator("input:checked").count(),0);
+   const old=await raw();await choose(card,q.interaction.correct_option_ids);await button.click();assert.equal(await feedback.innerText(),"Đúng!",q.item_id);
+   await receipt(old,[{id:q.item_id,version:q.content_version,correct:true,assisted:false,selected:ordered(q.interaction.correct_option_ids)}]);assert.equal(await card.locator("[data-cd01-bank-review]").count(),0);
+   const saved=await raw();await card.locator('details[data-cd01-disclosure="solution"] summary').click();const reveal=card.locator("[data-cd01-bank-review]");await reveal.waitFor({state:"visible"});assert((await reveal.innerText()).includes("Lời giải:"));if(q.check_again)assert((await reveal.innerText()).includes("Kiểm lại:"));await visible(card,q.item_id+" solution");assert.equal(await raw(),saved);return reveal;
+  };
+  const doWritten=async(card,q)=>{await card.waitFor({state:"visible"});assert.equal(await card.locator("input,.thpt-r4-formative-submit").count(),0);const before=await raw();await card.locator('details[data-cd01-disclosure="solution"] summary').click();const reveal=card.locator("[data-cd01-bank-review]");await reveal.waitFor({state:"visible"});assert(/rubric/i.test(await reveal.innerText()),q.item_id);await visible(card,q.item_id);assert.equal(await raw(),before)};
+  const sgkReady=async(route,b)=>{await go(route);await page.locator('[data-sgk-bank-ready="1"]').waitFor({state:"attached"});assert.deepEqual(await page.locator("#slm-sgk-public-bank").evaluate(n=>JSON.parse(n.textContent)),{...b,status:"SGK_PUBLIC_BANK"})};
+  const end=async(route,b,topic=false)=>{
+   if(topic)await go(route);else await sgkReady(route,b);
+   const ps=topic?b.placements["TOPIC:"+route.split("/")[3].toUpperCase()+":SELF_CHECK"]:rows(b);
+   const year=b.grade===12&&b.chapter==="SUPPLEMENT_YEAR",xp=b.grade===12&&b.chapter==="SUPPLEMENT_EXP";
+   const shell=page.locator(topic?'[data-cd01-bank-active="selfcheck"]':year?"[data-g12-ye-selfcheck]":xp?"[data-g12-xp-selfcheck]":'[data-sgk-bank-active="selfcheck"]');
+   await shell.waitFor({state:"visible"});assert.equal(await page.locator("[data-floating-ai]").count(),0,"AI Tutor must not be on self-check");const nav=shell.locator(".g10sc-jump-button,button[class*='-quiz-jump'],.g12-xp-jump-button"),final=shell.getByRole("button",{name:/^(?:Final Submit — )?Nộp bài$/});
+   const chi=!!b.retained_written,optional=b.grade===12&&b.chapter==="CHV"?ps.find(p=>p.optional):null,skipOptional=!!optional&&width!==820;
+   const ids=year?read("docs/assets/data/thpt-g12-yearend-public-r00.json").items.map(q=>q.item_id):(optional?[...ps].sort((a,b)=>Number(!!a.optional)-Number(!!b.optional)):ps).map(p=>p.item_id).concat((b.retained_written||[]).map(q=>q.item_id));
+   assert.equal(await nav.count(),ids.length,route);const before=await raw();await final.click();assert.equal(await raw(),before);
+   const expected=[];
+   for(const p of ps){if(p.item_id===optional?.item_id&&skipOptional)continue;const q=b.items[p.item_id];await nav.nth(ids.indexOf(p.item_id)).click();const card=shell.locator(selector(p.item_id));await verify(card,q);assert.equal(await card.locator("details,[data-cd01-bank-review]").count(),0);const correct=p!==ps[0],answer=correct?q.interaction.correct_option_ids:wrong(q);await choose(card,answer);expected.push({id:q.item_id,version:q.content_version,correct,assisted:false,selected:ordered(answer)});assert.equal(await raw(),before)}
+   if(year||chi){await final.click();assert.equal(await raw(),before);for(const id of (chi?b.retained_written.map(q=>q.item_id):ids.filter(id=>id.includes("-W")))){await nav.nth(ids.indexOf(id)).click();const card=shell.locator(chi?selector(id):'[data-g12-ye-item="'+id+'"]');assert.equal(await card.locator("[data-cd01-bank-review],.g12-ye-reveal").count(),0);await card.locator("textarea").fill("Tự giải để đối chiếu.");assert.equal(await raw(),before)}}
+   await final.click();await shell.locator("[data-cd01-bank-review]").first().waitFor({state:year?"attached":"visible",timeout:3000}).catch(async()=>{await nav.nth(ids.indexOf(ps[0].item_id)).click();await shell.locator("[data-cd01-bank-review]").waitFor({state:"visible"})});await receipt(before,expected);
+   for(const p of [ps[0],ps.at(-1)]){await nav.nth(ids.indexOf(p.item_id)).click();await visible(shell.locator(selector(p.item_id)),p.item_id+" submitted");assert.equal(await shell.locator("[data-cd01-bank-review]").count(),1)}
+   if(chi){const saved=await raw();for(const q of b.retained_written){await nav.nth(ids.indexOf(q.item_id)).click();const card=shell.locator(selector(q.item_id));assert(await card.locator("textarea").isDisabled());assert((await card.locator("[data-cd01-bank-review]").innerText()).includes("Tiêu chí tự đối chiếu"));assert.equal(await card.locator("[data-cd01-bank-review]").getAttribute("data-sgk-written-version"),q.content_version);await visible(card,q.item_id+" retained Written");assert.equal(await raw(),saved)}}
+   if(optional){const saved=await raw();await nav.nth(ids.indexOf(optional.item_id)).click();assert.equal(await shell.locator("[data-cd01-bank-review]").count(),1);if(skipOptional)assert((await shell.innerText()).includes("không tính điểm"));assert.equal(await raw(),saved)}
+   if(year){const saved=await raw();for(const id of ids.filter(id=>id.includes("-W"))){await nav.nth(ids.indexOf(id)).click();const card=shell.locator('[data-g12-ye-item="'+id+'"]');assert(await card.locator("textarea").isDisabled());await card.getByRole("heading",{name:"Rubric tự đối chiếu /5",exact:true}).waitFor({state:"visible"});assert.equal(await card.locator(".g12-ye-reveal").getAttribute("data-sgk-written-version"),b.written_records[id].content_version);await visible(card,id+" END Written");assert.equal(await raw(),saved)}console.log(new Date().toISOString()+" PASS YEAR END retained Written "+engine+" "+width)}
+  };
+  // Known-good published Topic controls serve as a real reference, not a
+  // separate historical suite. Sample shared formative and whole-submit.
+  await go("/thpt-preview/chuyen-de/cd10/luyen-tap/?item=THPT-G12-CHI-B01-C01");const goldenDialog=page.locator("dialog[open]");await goldenDialog.waitFor({state:"visible"});const goldenStyle=await style(goldenDialog);
+  const topic=topics.get("cd01"),tp=topic.placements["TOPIC:CD01:PRACTICE"].find(p=>topic.items[p.item_id].exercise_type==="INTERACTIVE");
+  await go("/thpt-preview/chuyen-de/cd01/luyen-tap/?item="+encodeURIComponent(tp.item_id));await doPractice(page.locator('dialog[open] '+selector(tp.item_id)),topic.items[tp.item_id]);
+  await end("/thpt-preview/chuyen-de/cd01/tu-kiem-tra/",topic,true);
+  // Run the changed YEAR renderer first, including the 16 retained Written records.
+  for(const [route,{b,affected,known}] of [...selected].sort((a,b)=>Number(b[1].b.chapter==="SUPPLEMENT_YEAR")-Number(a[1].b.chapter==="SUPPLEMENT_YEAR"))){
+   await recycleWebKit();
+   const kind=family(b),ps=rows(b),representatives=affected&&width===820?ps:ps.filter((p,i)=>i===0||special.has(p.item_id));
+   if(kind.endsWith(":END")){await end(route,b);assert.deepEqual(errors,[],route);console.log(new Date().toISOString()+" PASS PRODUCT UI "+engine+" "+width+" "+route);continue}
+   if(b.grade===11&&kind.includes("SUPPLEMENT")){
+    await sgkReady(route,b);
+    for(const [collection,group] of Object.entries(b.placements)){
+     const [,scope,role]=collection.match(/:SUPPLEMENT:(?:EXP|YEAR):([^:]+):([^:]+)$/);
+     if(b.chapter==="SUPPLEMENT_YEAR")await page.locator("#g11-supp-topic-button-"+scope.toLowerCase()).click();
+     await page.locator('[data-g11-supp-open="'+scope+'-SGK_'+role+'"]').click();
+     const dlg=page.locator("dialog.g11-supp-dialog[open]"),nav=dlg.locator(".g11-supp-deck-number");assert.equal(await nav.count(),group.length);
+     for(const p of (affected&&width===820?group:group.slice(0,1))){await nav.nth(group.indexOf(p)).click();await doPractice(dlg.locator(selector(p.item_id)),b.items[p.item_id]);const link=dlg.locator(selector(p.item_id)+" > .thpt-r4-formative-actions .thpt-r4-remediation-link");assert((await link.getAttribute("href")).endsWith("#"+p.candidate_use.legacy_d6_return_item.toLowerCase()));}
+     await dlg.locator(".g11-supp-modal-close").click();
+    }
+    const legacy=read("docs/assets/data/thpt-g11-supplement-p99-p109-public-r00.json");
+    const written=legacy.written.filter(q=>b.chapter==="SUPPLEMENT_EXP"?q.item_id.includes("-SUPP-"):q.item_id.includes("-YR-"));
+    const scope=b.chapter==="SUPPLEMENT_EXP"?"E01":"TRIG";
+    if(scope==="TRIG")await page.locator("#g11-supp-topic-button-trig").click();
+    await page.locator('[data-g11-supp-open="'+scope+'-SGK_WRITTEN"]').click();const dlg=page.locator("dialog.g11-supp-dialog[open]"),card=dlg.locator("[data-thpt-canonical-item]:visible"),saved=await raw();assert.equal(await card.getAttribute("data-thpt-canonical-item"),written[0].item_id);await card.locator(".g11-supp-submit").click();assert.equal(await card.locator(".g11-supp-solution h4").count(),0);await card.locator("textarea").fill("Tự giải để đối chiếu.");await card.locator(".g11-supp-submit").click();await card.getByRole("heading",{name:"Rubric tự đối chiếu /4",exact:true}).waitFor({state:"visible"});assert.equal(await card.locator(".g11-supp-solution").getAttribute("data-sgk-written-version"),b.written_records[written[0].item_id].content_version);await visible(card,written[0].item_id+" canonical Written");assert.equal(await raw(),saved);await dlg.locator(".g11-supp-modal-close").click();
+   }else if(kind.includes("SUPPLEMENT")){
+    await sgkReady(route,b);
+    for(const [collection,group] of Object.entries(b.placements)){
+     const [,scope,role]=collection.match(/:SUPPLEMENT:([^:]+):([^:]+)$/),xp=b.chapter==="SUPPLEMENT_EXP";
+     const trigger=xp?'[data-g12-xp-open="'+scope+'-'+(role==="CORE"?"CORE":"SGK_"+role)+'"]':'[data-g12-ye-open="MCQ_'+role+'"]';
+     await page.locator(trigger).click();const dlg=page.locator("dialog.g12-xp-dialog[open]"),nav=dlg.locator(".g12-xp-jump-button");assert.equal(await nav.count(),group.length);
+     for(const p of (affected&&width===820?group:group.slice(0,1))){await nav.nth(group.indexOf(p)).click();await doPractice(dlg.locator(selector(p.item_id)),b.items[p.item_id])}
+     await dlg.locator(".g12-xp-close").click();
+    }
+    // Retained Written is still a real task, never a scored choice.
+    const xp=b.chapter==="SUPPLEMENT_EXP",legacy=read("docs/assets/data/"+(xp?"thpt-g12-exp01-exp02-public-r01.json":"thpt-g12-yearend-public-r00.json"));
+    const trigger=xp?'[data-g12-xp-open="EXP01-SGK_WRITTEN"]':'[data-g12-ye-open="WRITTEN"]';
+    await page.locator(trigger).click();const dlg=page.locator("dialog.g12-xp-dialog[open]"),card=dlg.locator("[data-thpt-canonical-item]"),before=await raw();
+    const written=legacy.items.filter(q=>xp?q.role==="SGK_WRITTEN"&&q.lesson_id==="EXP01":q.role==="WRITTEN"),nav=dlg.locator(".g12-xp-jump-button");
+    assert.equal(await nav.count(),written.length);
+    for(const source of (xp?written.slice(0,1):written)){
+    await nav.nth(written.indexOf(source)).click();const ident=source.item_id;assert.equal(await card.getAttribute("data-thpt-canonical-item"),ident);
+    await visible(card,ident+" Written stem");
+    assert(source?.rubric&&["SGK_WRITTEN","WRITTEN"].includes(source.role),ident+" source rubric");
+    await card.locator(".g12-xp-submit").click();assert.equal(await card.locator(".g12-xp-reveal h4").count(),0,ident+" empty draft cannot reveal");assert.equal(await raw(),before);
+    await card.locator("textarea").fill("Tự giải để đối chiếu.");await card.locator(".g12-xp-submit").click();
+    const reveal=card.locator(".g12-xp-reveal"),heading=reveal.getByRole("heading",{name:xp?"Tiêu chí tự đối chiếu /5":"Rubric tự đối chiếu /5",exact:true});
+    await heading.waitFor({state:"visible"});
+    const canonical=b.written_records[ident];assert(canonical&&canonical.auto_grade===false,ident);assert.equal(await reveal.getAttribute("data-sgk-written-version"),canonical.content_version);assert.equal(await card.locator(".g12-xp-question-stem").getAttribute("data-sgk-written-version"),canonical.content_version);assert(/rubric/i.test(await reveal.innerText()),ident+" canonical rubric");
+    await visible(reveal,ident+" Written");await visible(card,ident+" Written card");assert.equal(await raw(),before);
+    }
+    console.log(new Date().toISOString()+" PASS retained Written "+b.chapter+" "+(xp?1:written.length)+" items "+engine+" "+width);
+    await dlg.locator(".g12-xp-close").click();
+   }else if(kind.endsWith(":PRACTICE")){
+    await sgkReady(route,b);
+    const groups=new Map();
+    for(const p of ps){const g=p.collection.replace(/:APPLICATION$/,":PRACTICE")+(b.grade===12&&p.optional?":OPTIONAL":"");if(!groups.has(g))groups.set(g,[]);groups.get(g).push(p)}
+    for(const [group,items] of groups){
+     items.sort((a,b)=>Number(a.collection.endsWith(":APPLICATION"))-Number(b.collection.endsWith(":APPLICATION"))||a.order-b.order);
+     const chosen=items.filter(p=>representatives.includes(p));if(!chosen.length)continue;
+     const [,lesson,role]=group.match(/:B(\d{2}):(CORE|PRACTICE)/),grade=b.grade;
+     const button=grade===12?'[data-g12-golden-open="b'+lesson+'-'+(group.endsWith(":OPTIONAL")?"optional":role.toLowerCase())+'"]':'[data-thpt-open-quiz="'+(grade===11?"g11-":"")+"b"+Number(lesson)+"-"+role.toLowerCase()+'"]';
+     await page.locator(button).click();const dlg=page.locator("dialog.thpt-r4-practice-dialog[open]"),nav=dlg.locator(".thpt-r4-modal-question-nav button");await dlg.waitFor({state:"visible"});if(grade!==12)assert.deepEqual(await style(dlg),goldenStyle,"same accepted Topic Golden controls");
+     // The UI includes retained Written in G12; the canonical interactive order is tested, not a guessed total.
+     for(const p of chosen){await nav.nth(items.indexOf(p)).click();const card=dlg.locator(selector(p.item_id));await doPractice(card,b.items[p.item_id]);const saved=await raw();assert((await card.locator(".thpt-r4-remediation-link").first().getAttribute("href")).length);assert.equal(await raw(),saved)}
+     const stored=await raw();await page.keyboard.press("Escape");await dlg.waitFor({state:"hidden"});assert.equal(await raw(),stored);
+    }
+    if(b.grade===12){const q=Object.values(b.written_records)[0];await sgkReady(route+"?item="+encodeURIComponent(q.item_id),b);const card=page.locator("dialog[open] "+selector(q.item_id));await card.waitFor({state:"visible"});assert.equal(await card.locator("h3[data-sgk-written-version]").getAttribute("data-sgk-written-version"),q.content_version);const saved=await raw();await card.locator("textarea").fill("Tự giải để đối chiếu.");await card.locator(".thpt-r4-formative-submit").click();const review=card.locator(".thpt-g12-golden-solution [data-sgk-written-version]");await review.waitFor({state:"visible"});assert.equal(await review.getAttribute("data-sgk-written-version"),q.content_version);assert(/rubric/i.test(await review.innerText()));assert.equal(await raw(),saved);await page.keyboard.press("Escape")}
+   }else{
+    await sgkReady(route,b);
+    if(b.grade===10&&rows(b).some(p=>p.preserve_intervening_knowledge)){for(const file of ["THPT_G10_CHVII_ELLIPSE_TRANSFER_D5_R00.svg","THPT_G10_CHVII_HYPERBOLA_TRANSFER_D5_R00.svg"]){const figure=page.locator('figure img[src$="'+file+'"]');assert.equal(await figure.count(),1,"preserve teaching figure");}const headings=await page.locator(".md-content__inner h4").allTextContents();for(const title of ["Minh họa có lời giải — Tính chiều cao tại vị trí tính từ chân mái","Minh họa có lời giải — Khi biết trạm nào đến trước"])assert(headings.some(h=>h.includes(title)),"preserve independent worked example "+title)}
+    for(const p of representatives){const q=b.items[p.item_id],card=page.locator(selector(p.item_id));if(kind.endsWith(":FIRST_TRY")&&!await card.isVisible()){const targets=await card.evaluate(n=>{const result=[];for(let block=n.closest(".tabbed-block");block;block=block.parentElement?.closest(".tabbed-block")){const set=block.parentElement.parentElement,index=[...block.parentElement.children].indexOf(block),labels=set.querySelector(":scope > .tabbed-labels");const label=labels?.children[index];if(!label?.htmlFor)throw Error("Missing knowledge tab boundary");result.unshift(label.htmlFor)}return result});for(const id of targets)await page.locator('label[for="'+id+'"]').click()}if(q.exercise_type==="WRITTEN"){await doWritten(card,q);const link=await card.locator(".thpt-r4-remediation-link").first().getAttribute("href");if(p.remediation_lesson)assert(link.endsWith("/bai-"+p.remediation_lesson+"/"),p.item_id+" Written D6");if(b.grade===11)assert(link.includes("/sgk/lop-11/"),p.item_id+" G11 Written D6")}else{const review=await doPractice(card,q),targets=p.candidate_use?.related_practice_item_ids||[];if(targets.length){assert.deepEqual(await review.locator("[data-cd01-d6-target]").evaluateAll(ns=>ns.map(n=>n.dataset.cd01D6Target)),targets);const links=await review.locator("[data-cd01-d6-target]").evaluateAll(ns=>ns.map(n=>n.getAttribute("href")));assert.deepEqual(links,targets.map((id,i)=>{const targetChapter=p.candidate_use.practice_collections[i].split(":")[2];return (targetChapter===b.chapter?"../luyen-tap/":"../../chuong-"+targetChapter.slice(2).toLowerCase()+"/luyen-tap/")+"?item="+encodeURIComponent(id)}));if(b.grade!==10||["CHI","CHII"].includes(b.chapter)||p===representatives[0]){const before=await raw();await review.locator("[data-cd01-d6-target]").first().click();await page.locator("dialog[open] "+selector(targets[0])).waitFor({state:"visible"});assert.equal(await raw(),before);await sgkReady(route,b)}}}}
+   }
+   assert.deepEqual(errors,[],route);console.log(new Date().toISOString()+" PASS PRODUCT UI "+engine+" "+width+" "+route);
+  }
+  assert.deepEqual(errors,[],page.url());await ctx.close();
+ }
+ }finally{await browser.close()}
+ console.log("PASS PRODUCT BROWSER "+engine+" selected="+selected.size+"; all changed projections plus representative existing families and known regressions");
+}
+
+const SGK_FLAGS=["--sgk-g10-chi","--sgk-g10-chii","--sgk-g10-end-batch","--sgk-g11-end-batch","--sgk-g12-end-batch","--sgk-g10-practice-batch","--sgk-g11-practice-batch","--sgk-g12-practice-batch","--sgk-g12-supplement-stage","--sgk-g11-supplement-stage","--sgk-g10-first-try-stage","--sgk-g11-first-try-stage","--sgk-written-library-stage","--sgk-g12-first-try-stage"];
+const SGK_PREVIEW_ENV={SLM_SGK_PUBLIC_BANK:"1"};
+function releaseProfile(mode,dir){
+ const exec=require("node:child_process").execFileSync,run=(cmd,args,env=process.env)=>exec(cmd,args,{stdio:"inherit",env});
+ if(mode==="generate"){
+  fs.mkdirSync(dir,{recursive:true});
+  const builder="scripts/build-thpt-shared-exercise-projection.py";
+  run("python3",[builder,"--output",dir,...SGK_FLAGS]);
+  run("python3",[builder,"--output",dir,"--topic-release",...Array.from({length:22},(_,i)=>"CD"+String(i+1).padStart(2,"0"))]);
+  contract(dir);
+ }else if(mode==="build"){
+  run("mkdocs",["build","--strict"]);
+  run("mkdocs",["build","--strict","--config-file","mkdocs.thpt-preview.yml","--site-dir","site-thpt-preview"],{...process.env,...SGK_PREVIEW_ENV});
+  run("node",["scripts/assemble-thpt-site.cjs"]);
+  run("node",["scripts/guard-w9-candidate-publication-r1.js","--release-check"]);
+  assemble(dir,"site");
+ }else throw Error("unknown release profile");
+}
+module.exports={BASELINE,BASE,acceptsPaths,proveScope,selectedRoutes,family};
+if(require.main===module){
+ const [mode,dir,arg,engine]=process.argv.slice(2);
+ if(mode==="generate"||mode==="build")releaseProfile(mode,dir);
+ else if(mode==="contract")contract(dir);
+ else if(mode==="assembled")assemble(dir,arg);
+ else if(mode==="browser")browser(dir,arg,engine).catch(e=>{console.error(e.stack||e);process.exitCode=1});
+ else throw Error("contract | assembled | browser");
+}

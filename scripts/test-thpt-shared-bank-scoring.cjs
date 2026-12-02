@@ -50,4 +50,103 @@ values.set(k,"{broken");
 location.pathname="/self-learning-math/thpt-preview/chuyen-de/cd01/luyen-tap/";
 const broken=g.submitTopicChoices({...practice,submissionId:"thpt-practice-000003"});
 assert.equal(broken.saved,false);assert.equal(values.get(k),"{broken");
-console.log("PASS exact-option scoring, whole submit, retry/assisted evidence, dedup, preserved counters and protected routes");
+// SGK pilot API is gated by the actual route and generated public projection.
+// Staging alone never enables it. Existing Topic and protected guards remain.
+values.set(k,JSON.stringify({questions:{OLD:{attempted:5,correct:3}},tags:{OLD:{attempted:5,correct:3}},observed_signals:[]}));
+const sgkA=item("THPT-G10-B01-C01","SINGLE_CHOICE",["A"]),sgkB=item("THPT-G10-CHI-RD1-02","MULTIPLE_CHOICE",["A","C"]);
+const prefix="SGK:G10:CHI:",core=prefix+"B01:CORE",endCollection=prefix+"SELF_CHECK";
+const place=(q,collection,order,mode)=>({item_id:q.item_id,collection,order,role:mode==="selfcheck"?"SGK_PUBLIC_SELF_CHECK":"SGK_CORE",candidate_use:mode==="selfcheck"?{mode:"INTERACTIVE_SELF_CHECK",reveal:"AFTER_WHOLE_SUBMISSION",hints_before_submission:false}:{mode:"INTERACTIVE_PRACTICE"}});
+let bank={schema:"slm-thpt-shared-exercise-projection-v1",status:"SGK_CANDIDATE_NOT_PUBLIC",grade:10,chapter:"CHI",source_route:"docs/thpt-preview/sgk/chuong-i/luyen-tap.md",items:{[sgkA.item_id]:sgkA},placements:{[core]:[place(sgkA,core,1,"practice")],[prefix+"B01:PRACTICE"]:[],[prefix+"B02:CORE"]:[],[prefix+"B02:PRACTICE"]:[]}};
+ctx.document={getElementById:id=>id==="slm-sgk-public-bank"?{textContent:JSON.stringify(bank)}:null};
+location.pathname="/self-learning-math/thpt-preview/sgk/chuong-i/luyen-tap/";
+const sp={mode:"practice",collection:core,submissionId:"thpt-sgk-practice-00001",responses:{[sgkA.item_id]:["B"]}};
+let beforeSgk=values.get(k);
+assert.throws(()=>g.submitSgkChoices(sp));assert.equal(values.get(k),beforeSgk);
+bank.status="SGK_PUBLIC_BANK";
+assert.throws(()=>g.submitSgkChoices({...sp,collection:prefix+"B01:PRACTICE"}));
+assert.throws(()=>g.submitSgkChoices({...sp,responses:{[sgkB.item_id]:["A","C"]}}));
+assert.equal(values.get(k),beforeSgk);
+assert.equal(g.submitSgkChoices(sp).correct,0);
+assert.equal(g.submitSgkChoices(sp).duplicate,true);
+assert.equal(g.submitSgkChoices({...sp,submissionId:"thpt-sgk-practice-00002",responses:{[sgkA.item_id]:["A"]},assistance:{[sgkA.item_id]:{hintsUsed:1,fullSolutionViewed:true}}}).correct,1);
+assert.equal(w.load().questions[sgkA.item_id].attempted,2);
+assert.equal(w.load().questions[sgkA.item_id].correct_after_full_solution,1);
+const se={mode:"selfcheck",collection:endCollection,submissionId:"thpt-sgk-selfcheck-00001",responses:{[sgkA.item_id]:["A"],[sgkB.item_id]:["C","A"]}};
+bank={...bank,source_route:"docs/thpt-preview/sgk/chuong-i/tu-kiem-tra-chuong.md",items:{[sgkA.item_id]:sgkA,[sgkB.item_id]:sgkB},placements:{[endCollection]:[place(sgkA,endCollection,1,"selfcheck"),place(sgkB,endCollection,2,"selfcheck")]}};
+beforeSgk=values.get(k);
+for(const path of ["/thpt-preview/sgk/lop-12/chuong-i/tu-kiem-tra-chuong/","/thpt-preview/sgk/chuong-ii/tu-kiem-tra-chuong/","/thpt-preview/sgk/chuong-i/final-submit/","/thpt-preview/sgk/chuong-i/readiness/","/thpt-preview/chuyen-de/cd01/tu-kiem-tra/"]){
+ location.pathname=path;assert.throws(()=>g.submitSgkChoices(se));assert.equal(values.get(k),beforeSgk);
+}
+location.pathname="/self-learning-math/thpt-preview/sgk/chuong-i/tu-kiem-tra-chuong/";
+assert.throws(()=>g.publicOnly());assert.throws(()=>g.submitTopicChoices(end));
+assert.throws(()=>g.submitSgkChoices({...se,responses:{[sgkA.item_id]:["A"]}}));
+assert.throws(()=>g.submitSgkChoices({...se,assistance:{[sgkA.item_id]:{hintsUsed:1}}}));
+assert.equal(values.get(k),beforeSgk);
+assert.equal(g.submitSgkChoices(se).correct,2);
+assert.equal(g.submitSgkChoices(se).duplicate,true);
+assert.equal(w.load().questions[sgkA.item_id].attempted,3);
+assert.equal(w.load().questions[sgkB.item_id].attempted,1);
+assert.equal(w.load().questions.OLD.correct,3);
+console.log("PASS exact-option scoring, whole submit, retry/assisted evidence, dedup, preserved counters and protected routes; staged SGK route-bound scorer");
+
+// Before browser QA, exercise the actual projected records through the actual
+// route contract, ID generator, scorer and evidence writer, not invented IDs.
+// Optional input is the affected candidate file list from the existing scope.
+if(process.argv.length>2){
+ const source=fs.readFileSync("docs/assets/javascripts/thpt-topic01-release-tabs-v1.js","utf8");
+ const generators=source.split("\n").filter(line=>line.startsWith("const bankSubmissionId="));
+ assert.equal(generators.length,1,"actual submission-ID generator");
+ ctx.sgkActive=()=>true;ctx.bankTopic="CD01";
+ ctx.crypto=require("node:crypto").webcrypto;
+ vm.runInContext(generators[0],ctx);
+ let checked=0,routes=0;
+ for(const path of process.argv.slice(2)){
+  bank=JSON.parse(fs.readFileSync(path,"utf8"));
+  assert.equal(bank.status,"SGK_CANDIDATE_NOT_PUBLIC",path);
+  bank.status="SGK_PUBLIC_BANK";
+  location.pathname="/self-learning-math/"+bank.source_route.replace(/^docs\//,"").replace(/\.md$/,"/");
+  const contract=g.sgkRouteContract();assert(contract,path);
+  ctx.sgkRoute=contract;
+  if(contract.written)continue;
+  routes++;
+  values.set(k,JSON.stringify({questions:{OLD:{attempted:5,correct:3}},tags:{OLD:{attempted:5,correct:3}},observed_signals:[]}));
+  const submit=(collection,responses,expected,extra={})=>{
+   const submissionId=vm.runInContext("bankSubmissionId()",ctx);
+   const input={mode:contract.mode,collection,submissionId,responses,...extra};
+   const result=g.submitSgkChoices(input);
+   assert.equal(result.saved,true,path+" "+Object.keys(responses).join(",")+" "+result.save_error+" "+submissionId);
+   assert.equal(result.correct,expected,path);
+   const saved=values.get(k);
+   assert.equal(g.submitSgkChoices(input).duplicate,true,path);
+   assert.equal(values.get(k),saved,path);
+   assert.equal(w.load().questions.OLD.correct,3);
+   return result;
+  };
+  for(const [collection,rows] of Object.entries(bank.placements)){
+   const interactive=rows.filter(p=>bank.items[p.item_id].exercise_type==="INTERACTIVE");
+   const answers=p=>bank.items[p.item_id].interaction.correct_option_ids;
+   const wrong=p=>{const q=bank.items[p.item_id],key=answers(p),o=q.options.find(o=>!key.includes(o.id));return o?[o.id]:key.slice(0,1)};
+   if(contract.mode==="selfcheck"){
+    assert.equal(interactive.length,rows.length,path);
+    const responses=Object.fromEntries(rows.map(p=>[p.item_id,answers(p)]));
+    const extra=contract.supplement==="YEAR"?{completedWritten:JSON.parse(fs.readFileSync("docs/assets/data/thpt-g12-yearend-public-r00.json","utf8")).items.filter(q=>q.role==="WRITTEN").map(q=>q.item_id)}:{};
+    const incomplete={...responses};delete incomplete[rows[0].item_id];const old=values.get(k);
+    assert.throws(()=>g.submitSgkChoices({mode:"selfcheck",collection,submissionId:vm.runInContext("bankSubmissionId()",ctx),responses:incomplete,...extra}));
+    if(extra.completedWritten)assert.throws(()=>g.submitSgkChoices({mode:"selfcheck",collection,submissionId:vm.runInContext("bankSubmissionId()",ctx),responses}));
+    assert.equal(values.get(k),old);
+    const mixed={...responses,[rows[0].item_id]:wrong(rows[0])};assert.notEqual(JSON.stringify(mixed[rows[0].item_id]),JSON.stringify(responses[rows[0].item_id]),path);
+    submit(collection,mixed,rows.length-1,extra);submit(collection,responses,rows.length,extra);
+    for(const p of rows)assert.equal(w.load().questions[p.item_id].attempted,2,p.item_id);
+   }else for(const p of interactive){
+    assert.notEqual(JSON.stringify(wrong(p)),JSON.stringify(answers(p)),p.item_id);
+    submit(collection,{[p.item_id]:wrong(p)},0);
+    submit(collection,{[p.item_id]:answers(p)},1,{assistance:{[p.item_id]:{hintsUsed:1,fullSolutionViewed:true}}});
+    assert.equal(w.load().questions[p.item_id].attempted,2,p.item_id);
+    assert.equal(w.load().questions[p.item_id].correct_after_full_solution,1,p.item_id);
+   }
+   checked+=interactive.length;
+  }
+ }
+ assert(routes>0&&checked>0,"no affected interactive candidates");
+ console.log("PASS real affected projection submission contract: "+routes+" routes / "+checked+" interactive placements, correct/wrong, receipts, assistance, whole-submit and prior data");
+}
