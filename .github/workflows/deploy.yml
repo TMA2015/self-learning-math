@@ -1028,7 +1028,18 @@ jobs:
             PR_HEAD="$PR_HEAD" node - "$RUNNER_TEMP/parity-runs.json" <<'NODE'
           const assert=require("node:assert/strict"),runs=require(process.argv[2]).workflow_runs;
           const latest=new Map();for(const r of runs.filter(r=>r.head_sha===process.env.PR_HEAD&&r.event==="pull_request").sort((a,b)=>b.id-a.id))if(!latest.has(r.name))latest.set(r.name,r);
-          for(const name of ["Roadmap PR Quality","G Learning branding QA","THPT Topic Knowledge shared math and tab QA (no deploy)","THPT Safe Main Push Deploy Scope QA (no deploy)","Scoped SGK Lesson Release QA (no deploy)","THPT R4 MkDocs Preview QA (no deploy)"])assert(latest.has(name),"Missing exact PR workflow "+name);
+          const supplement=process.env.BASE_SHA==="d8fd64f142b13ebca9023f21a28b9842b17588dd";
+          for(const name of ["Roadmap PR Quality","THPT Topic Knowledge shared math and tab QA (no deploy)","THPT Safe Main Push Deploy Scope QA (no deploy)","Scoped SGK Lesson Release QA (no deploy)","THPT R4 MkDocs Preview QA (no deploy)",...(supplement?[]:["G Learning branding QA"])])assert(latest.has(name),"Missing exact PR workflow "+name);
+          if(supplement&&!latest.has("G Learning branding QA")){
+            // No branding trigger path changed in this exact supplement-only delta.
+            // Preserve the actual #1152 branding PASS and verify its input boundary.
+            const cp=require("node:child_process");
+            cp.execFileSync("git",["diff","--exit-code",process.env.BASE_SHA,"HEAD","--","docs/assets/branding","docs/thpt-preview/sgk/lop-11","docs/thpt-preview/sgk/lop-12","docs/assets/javascripts/thpt-g12-golden-formative-modal-v1.js","docs/assets/stylesheets/thpt-g12-golden-formative-modal-v1.css","scripts/test-thpt-g12-golden-modal-helper.cjs","docs/assets/javascripts/math-details-v1.js","docs/assets/javascripts/thpt-r4-preview.js","docs/assets/javascripts/floating-ai-tutor-v1.js","scripts/test-floating-ai-thpt-route-browser.cjs","scripts/test-floating-ai-tutor-v1.js","docs/assets/stylesheets/thpt-r4-preview.css","mkdocs.yml","scripts/test-g-learning-brand.js",".github/workflows/g-learning-brand-qa.yml"],{stdio:"inherit"});
+            const old=JSON.parse(cp.execFileSync("gh",["api","repos/"+process.env.GITHUB_REPOSITORY+"/actions/runs/46847717236"],{encoding:"utf8"}));
+            assert.equal(old.name,"G Learning branding QA");assert.equal(old.head_sha,"6b36f40ffe8924d0361d5a7506500d9636048e73");assert.equal(old.event,"pull_request");assert.equal(old.status,"completed");assert.equal(old.conclusion,"success");
+            assert.equal(cp.execFileSync("git",["rev-parse",process.env.BASE_SHA+"^{tree}"],{encoding:"utf8"}).trim(),"1deb9d868728244d532b036e94e47d9e34bbacd2");
+            console.log("PASS unchanged branding inputs and actual #1152 branding evidence");
+          }
           for(const r of latest.values())assert(r.status==="completed"&&r.conclusion==="success",r.name);
           const run=latest.get("THPT R4 MkDocs Preview QA (no deploy)"),jobs=JSON.parse(require("node:child_process").execFileSync("gh",["api","repos/"+process.env.GITHUB_REPOSITORY+"/actions/runs/"+run.id+"/jobs?per_page=100"],{encoding:"utf8"})).jobs;
           const job=jobs.find(j=>j.name==="G12 Golden parity on canonical product (no deploy)");assert(job?.conclusion==="success");

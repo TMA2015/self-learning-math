@@ -1118,7 +1118,8 @@ const SUPPLEMENT_PARITY_BLOBS={
  "docs/assets/stylesheets/thpt-g11-supplement-p99-p109-r00.css": "5a40527a55aba2215433381c52eebe022086f064",
  "docs/assets/stylesheets/thpt-g12-exp01-exp02-r01.css": "b1e5f49ed67270a54cc360e14a18ddfd1da02f5c",
  "hooks/topic_markdown_fixes.py": "2dafe993b5115472adbfa8cadff7faf5aec0eaa9",
- "scripts/qa-thpt-exercise-release.cjs": "35fbe3759bb21d0353c8811d913547e2770e8660",
+ ".github/workflows/deploy.yml": "cfd001249d5e9ad8491e0e997f9f6cca886d6639",
+ "scripts/qa-thpt-exercise-release.cjs": "f845a507de49ff4b74c6cdd35683bee031c83ce8",
  ".github/workflows/thpt-r4-preview-quality.yml": "4754e20a19039500599f3d2c20a056df114f95a5"
 };
 const SUPPLEMENT_PARITY_FILES=new Set([...Object.keys(SUPPLEMENT_PARITY_BLOBS),"scripts/test-thpt-release-impact.cjs"]);
