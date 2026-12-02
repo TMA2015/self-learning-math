@@ -161,11 +161,10 @@
   }
   const g11=[["CHI","i",[1,2,3,4]],["CHII","ii",[5,6,7]],["CHIII","iii",[8,9]],["CHIV","iv",[10,11,12,13,14]],["CHV","v",[15,16,17]],["CHVI","vi",[18,19,20,21]],["CHVII","vii",[22,23,24,25,26,27]],["CHVIII","viii",[28,29,30]],["CHIX","ix",[31,32,33]]];
   for(const [chapter,roman,lessons] of g11){
-   const knowledge=chapter==="CHI"&&pathname.match(/\/thpt-preview\/sgk\/lop-11\/chuong-i\/bai-([1-4])\/?(?:index\.html)?$/);
+   const knowledge=pathname.match(new RegExp("/thpt-preview/sgk/lop-11/chuong-"+roman+"/bai-("+lessons.join("|")+")/?(?:index\\.html)?$"));
    if(knowledge){
-    const part="bai-"+knowledge[1],prefix="SGK:G11:CHI:",collection=prefix+"B0"+knowledge[1]+":KNOWLEDGE_FIRST_TRY";
-    const firstTryOrders={1:[1,2,3,4,5,6],2:[1,2,3,4,5],3:[2,3,4,5,6],4:[1,2,3,4,5]}[knowledge[1]];
-    return {grade:11,chapter,roman,lessons,part,written:false,prefix,mode:"practice",collections:[collection],firstTryOrders,path:"docs/thpt-preview/sgk/lop-11/chuong-i/"+part+".md"};
+    const part="bai-"+knowledge[1],prefix="SGK:G11:"+chapter+":",collection=prefix+"B"+knowledge[1].padStart(2,"0")+":KNOWLEDGE_FIRST_TRY";
+    return {grade:11,chapter,roman,lessons,part,written:false,prefix,mode:"practice",collections:[collection],path:"docs/thpt-preview/sgk/lop-11/chuong-"+roman+"/"+part+".md"};
    }
    if(new RegExp("/thpt-preview/sgk/lop-11/chuong-"+roman+"/luyen-tap/?(?:index\\.html)?$").test(pathname)){
     const prefix="SGK:G11:"+chapter+":";
@@ -180,6 +179,11 @@
   }
   const g12Practice=[["CHI","i",[1,2,3,4,5]],["CHII","ii",[6,7,8]],["CHIII","iii",[9,10]],["CHIV","iv",[11,12,13]],["CHV","v",[14,15,16,17]],["CHVI","vi",[18,19]]];
   for(const [chapter,roman,lessons] of g12Practice){
+   const knowledge=pathname.match(new RegExp("/thpt-preview/sgk/lop-12/chuong-"+roman+"/bai-("+lessons.join("|")+")/?(?:index\\.html)?$"));
+   if(knowledge){
+    const part="bai-"+knowledge[1],prefix="SGK:G12:"+chapter+":",collection=prefix+"B"+knowledge[1].padStart(2,"0")+":KNOWLEDGE_FIRST_TRY";
+    return {grade:12,chapter,roman,lessons,part,written:false,prefix,mode:"practice",collections:[collection],path:"docs/thpt-preview/sgk/lop-12/chuong-"+roman+"/"+part+".md"};
+   }
    if(new RegExp("/thpt-preview/sgk/lop-12/chuong-"+roman+"/luyen-tap/?(?:index\\.html)?$").test(pathname)){
     const prefix="SGK:G12:"+chapter+":";
     return {grade:12,chapter,roman,lessons,part:"luyen-tap",written:false,prefix,mode:"practice",

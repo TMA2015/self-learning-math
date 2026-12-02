@@ -1637,9 +1637,21 @@ def build_sgk_g10_first_try_candidates(items=None):
 _SGK_G11_FIRST_TRY_ORDERS = {1: (1,2,3,4,5,6), 2: (1,2,3,4,5), 3: (2,3,4,5,6), 4: (1,2,3,4,5)}
 _G11_FIRST_TRY_SUPPORT = "Một vòng ứng với 360° hay 2π rad; radian được giải thích ở mục 1.3."
 
+def sgk_upper_first_try_collection(src, grade):
+    m=re.fullmatch(fr"docs/thpt-preview/sgk/lop-{grade}/chuong-([ivx]+)/bai-(\d+)\.md",src)
+    if not m:
+        return None
+    chapter="CH"+m[1].upper()
+    profiles=(_SGK_G11_PRACTICE_PROFILES if grade==11 else _SGK_G12_PRACTICE_PROFILES)
+    if chapter not in profiles or int(m[2]) not in profiles[chapter][1]:
+        return None
+    return f"SGK:G{grade}:{chapter}:B{int(m[2]):02d}:KNOWLEDGE_FIRST_TRY"
+
 def sgk_g11_first_try_collection(src):
-    m = re.fullmatch(r"docs/thpt-preview/sgk/lop-11/chuong-i/bai-([1-4])\.md", src)
-    return f"SGK:G11:CHI:B0{m[1]}:KNOWLEDGE_FIRST_TRY" if m else None
+    return sgk_upper_first_try_collection(src,11)
+
+def sgk_g12_first_try_collection(src):
+    return sgk_upper_first_try_collection(src,12)
 
 def _g11_first_try_stem(text):
     text = normalize(text).removesuffix(" Chọn phương án đúng sau khi tự giải.")
@@ -1686,16 +1698,56 @@ def bind_sgk_g11_first_try_labels(raw, placements, items):
         raw=raw[:pos]+value+raw[pos:]
     return raw
 
-def build_sgk_g11_first_try_candidates(items=None):
+# Only the 21 previously source-equivalent tasks and G12 B18-KFT01 replace
+# their exact source exercise. Distinct reviewed bank tasks are additive
+# within the existing discovery tab. No authored knowledge, worked example,
+# figure, or differently worded practice problem is overwritten.
+_G12_EQUIVALENT_FIRST_TRY = "THPT-G12-B18-KFT01"
+_G12_EQUIVALENT_STEM = "Chọn đều một số nguyên từ 1 đến 10. Biết số được chọn là số chẵn, xác suất số đó lớn hơn 6 bằng bao nhiêu?"
+_G12_EQUIVALENT_BANK = "Chọn ngẫu nhiên đều một số nguyên từ 1 đến 10. Biết số được chọn là số chẵn, tính xác suất số đó lớn hơn 6. Chọn phương án đúng sau khi tự giải."
+
+def bind_upper_first_try_labels(raw, candidate):
+    grade=candidate["grade"]
+    rows=next(iter(candidate["placements"].values()))
+    bound=[p for p in rows if not p.get("first_try_binding")]
+    if grade==11 and bound:
+        raw=bind_sgk_g11_first_try_labels(raw,bound,candidate["items"])
+    equivalent=[p for p in rows if p.get("first_try_binding")=="EQUIVALENT_B18"]
+    if equivalent:
+        assert grade==12 and [p["item_id"] for p in equivalent]==[_G12_EQUIVALENT_FIRST_TRY]
+        assert normalize(candidate["items"][_G12_EQUIVALENT_FIRST_TRY]["stem"])==normalize(_G12_EQUIVALENT_BANK)
+        label="    **Vận dụng.** "+_G12_EQUIVALENT_STEM
+        boundary=label+'\n\n    ??? question "Đối chiếu"\n'
+        assert raw.count(boundary)==1,_G12_EQUIVALENT_FIRST_TRY
+        ident=_G12_EQUIVALENT_FIRST_TRY
+        raw=raw.replace(boundary,label+f' <span data-sgk-bank-stem-id="{ident}" hidden></span>\n\n    ??? question "Đối chiếu"\n\n        <span data-sgk-bank-review-id="{ident}" hidden></span>\n',1)
+    added=[p for p in rows if p.get("first_try_binding")=="ADDITIVE"]
+    if added:
+        start='=== "Khám phá kiến thức"'
+        end='=== "Kiến thức SGK"'
+        assert raw.count(start)==raw.count(end)==1 and raw.index(start)<raw.index(end),candidate["source_route"]
+        # Build-only placeholders: source bank supplies all actual exercise
+        # content. Keep all four Golden tabs and existing exploration intact.
+        markers="\n".join(f'    <div data-sgk-first-try-additive="{p["item_id"]}"></div>' for p in added)
+        raw=raw.replace(end,markers+"\n\n"+end,1)
+    return raw
+
+def build_sgk_upper_first_try_candidates(grade, items=None):
     items=record_map() if items is None else items
-    all_places=load(BANK/"placements/sgk-g11.json")
+    all_places=load(BANK/f"placements/sgk-g{grade}.json")
+    grouped=defaultdict(list)
+    for p in all_places:
+        if p["collection"].endswith(":KNOWLEDGE_FIRST_TRY"):
+            grouped[p["collection"]].append(p)
     result={}
-    for lesson,orders in _SGK_G11_FIRST_TRY_ORDERS.items():
-        path=f"docs/thpt-preview/sgk/lop-11/chuong-i/bai-{lesson}.md"
-        collection=sgk_g11_first_try_collection(path)
-        ps=sorted((p for p in all_places if p["collection"]==collection and p["order"] in orders),key=lambda p:p["order"])
-        assert tuple(p["order"] for p in ps)==orders,path
-        bind_sgk_g11_first_try_labels((ROOT/path).read_text(encoding="utf-8"),ps,items)
+    for collection,ps in sorted(grouped.items()):
+        _,g,chapter,b,_=collection.split(":")
+        assert g==f"G{grade}"
+        lesson=int(b[1:])
+        path=f"docs/thpt-preview/sgk/lop-{grade}/chuong-{chapter[2:].lower()}/bai-{lesson}.md"
+        assert sgk_upper_first_try_collection(path,grade)==collection,path
+        ps=sorted(ps,key=lambda p:p["order"])
+        assert [p["order"] for p in ps]==list(range(1,len(ps)+1)),collection
         records,rows={},[]
         for p in ps:
             ident=p["item_id"]
@@ -1706,18 +1758,27 @@ def build_sgk_g11_first_try_candidates(items=None):
             targets,collections,practice_orders=(use[k] for k in ("related_practice_item_ids","practice_collections","practice_orders"))
             assert targets and len(targets)==len(collections)==len(practice_orders),ident
             for target,key,order in zip(targets,collections,practice_orders):
-                assert key.startswith(f"SGK:G11:CHI:B{lesson:02d}:") and key.endswith((":CORE",":PRACTICE")),ident
+                assert key.startswith(f"SGK:G{grade}:{chapter}:{b}:") and key.endswith((":CORE",":PRACTICE",":APPLICATION")),ident
                 assert sum(t["item_id"]==target and t["collection"]==key and t["order"]==order for t in all_places)==1,(ident,target)
             records[ident]={k:q[k] for k in _PUBLIC_ITEM_FIELDS if k in q}
             row={k:p[k] for k in ("collection","order","item_id","skill_id","outcome_id","role") if k in p}
             row["candidate_use"]={"mode":"INTERACTIVE_PRACTICE","reveal":"AFTER_EACH_ANSWER",
                 "related_practice_item_ids":targets,"practice_collections":collections,"practice_orders":practice_orders}
+            if not (grade==11 and p["order"] in _SGK_G11_FIRST_TRY_ORDERS.get(lesson,())):
+                row["first_try_binding"]="EQUIVALENT_B18" if grade==12 and ident==_G12_EQUIVALENT_FIRST_TRY else "ADDITIVE"
             rows.append(row)
-        result[path]={"schema":"slm-thpt-shared-exercise-projection-v1","status":"SGK_CANDIDATE_NOT_PUBLIC",
-            "grade":11,"chapter":"CHI","source_route":path,"items":records,"placements":{collection:rows}}
-    assert len(result)==4 and sum(len(x["items"]) for x in result.values())==21
+        payload={"schema":"slm-thpt-shared-exercise-projection-v1","status":"SGK_CANDIDATE_NOT_PUBLIC",
+            "grade":grade,"chapter":chapter,"source_route":path,"items":records,"placements":{collection:rows}}
+        bind_upper_first_try_labels((ROOT/path).read_text(encoding="utf-8"),payload)
+        result[path]=payload
+    assert len(result)=={11:33,12:19}[grade] and sum(len(x["items"]) for x in result.values())=={11:52,12:40}[grade]
     return result
 
+def build_sgk_g11_first_try_candidates(items=None):
+    return build_sgk_upper_first_try_candidates(11,items)
+
+def build_sgk_g12_first_try_candidates(items=None):
+    return build_sgk_upper_first_try_candidates(12,items)
 
 
 # Existing G10/G11 Written library routes, exact reviewed canonical references.
@@ -1826,6 +1887,7 @@ def main():
     parser.add_argument("--sgk-g11-supplement-stage", action="store_true")
     parser.add_argument("--sgk-g10-first-try-stage", action="store_true")
     parser.add_argument("--sgk-g11-first-try-stage", action="store_true")
+    parser.add_argument("--sgk-g12-first-try-stage", action="store_true")
     parser.add_argument("--sgk-written-library-stage", action="store_true")
     args = parser.parse_args()
     # This first R01 stage is deliberately non-public, not a second canonical bank.
@@ -1833,7 +1895,7 @@ def main():
     assert not out.is_relative_to(ROOT / "docs"), "R01 intake projection must remain outside public docs"
     test_written_source_resolver()
     test_projection_records()
-    if args.sgk_g10_chi or args.sgk_g10_chii or args.sgk_g10_end_batch or args.sgk_g11_end_batch or args.sgk_g12_end_batch or args.sgk_g10_practice_batch or args.sgk_g11_practice_batch or args.sgk_g12_practice_batch or args.sgk_g12_supplement_stage or args.sgk_g11_supplement_stage or args.sgk_g10_first_try_stage or args.sgk_g11_first_try_stage or args.sgk_written_library_stage:
+    if args.sgk_g10_chi or args.sgk_g10_chii or args.sgk_g10_end_batch or args.sgk_g11_end_batch or args.sgk_g12_end_batch or args.sgk_g10_practice_batch or args.sgk_g11_practice_batch or args.sgk_g12_practice_batch or args.sgk_g12_supplement_stage or args.sgk_g11_supplement_stage or args.sgk_g10_first_try_stage or args.sgk_g11_first_try_stage or args.sgk_g12_first_try_stage or args.sgk_written_library_stage:
         assert not args.topic_release, "Select one candidate mode"
         if args.sgk_g10_chi:
             write_sgk_g10_chi_candidate(out)
@@ -1940,6 +2002,12 @@ def main():
             for path,payload in candidates.items():
                 (out / ("sgk-g11-first-try-"+Path(path).stem+"-candidate.json")).write_text(json.dumps(payload,ensure_ascii=False,sort_keys=True,indent=2)+"\n",encoding="utf-8")
             print("SGK_G11_FIRST_TRY_CANDIDATE_NOT_PUBLIC",sum(len(x["items"]) for x in candidates.values()))
+        if args.sgk_g12_first_try_stage:
+            out.mkdir(parents=True, exist_ok=True)
+            candidates=build_sgk_g12_first_try_candidates()
+            for path,payload in candidates.items():
+                (out / ("sgk-g12-first-try-"+Path(path).stem+"-candidate.json")).write_text(json.dumps(payload,ensure_ascii=False,sort_keys=True,indent=2)+"\n",encoding="utf-8")
+            print("SGK_G12_FIRST_TRY_CANDIDATE_NOT_PUBLIC",sum(len(x["items"]) for x in candidates.values()))
         if args.sgk_written_library_stage:
             out.mkdir(parents=True, exist_ok=True)
             candidates=build_sgk_written_library_candidates()

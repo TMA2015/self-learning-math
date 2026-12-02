@@ -191,10 +191,10 @@ const bankRich=(target,value)=>{
  for(const n of target.querySelectorAll(".ai-math-inline,.ai-math-display"))n.classList.add("arithmatex");
  // R01 G12 mixed Golden practice only. No global CSS, font scaling,
  // clipping, changes to Written/END/Topic, or opt-out markup.
- if(sgkActive()&&(sgkRoute.supplement||sgkRoute.grade===12&&(sgkRoute.mode==="practice"&&sgkRoute.part==="luyen-tap"||sgkRoute.mode==="selfcheck"&&["CHI","CHV"].includes(sgkRoute.chapter)))&&
-    target.tagName==="DIV"&&target.querySelector(".arithmatex")){
+ if(sgkActive()&&(sgkRoute.supplement||sgkRoute.grade>=11&&sgkRoute.part.startsWith("bai-")||sgkRoute.grade===12&&(sgkRoute.mode==="practice"&&sgkRoute.part==="luyen-tap"||sgkRoute.mode==="selfcheck"&&["CHI","CHV"].includes(sgkRoute.chapter)))&&
+    ["DIV","H3","P"].includes(target.tagName)&&target.querySelector(".arithmatex")){
   target.dataset.sgkMathScroll="1";
-  Object.assign(target.style,{minWidth:"0",maxWidth:"100%",overflowX:"auto"});
+  Object.assign(target.style,{minWidth:"0",maxWidth:"100%",boxSizing:"border-box",overflowX:"auto"});
   // Focusable at creation: layout/MathJax/font changes can create overflow
   // after typesetting or after a previously hidden solution opens.
   target.tabIndex=0;
@@ -751,7 +751,7 @@ function initSgkBank(){
  const writtenRecord=id=>{const q=writtenRecords[id];if(!q||q.item_id!==id||q.exercise_type!=="WRITTEN"||q.auto_grade!==false||!q.content_version)throw Error("SGK mixed Written source HOLD "+id);return q};
  const mixedWritten={
   writtenIds:()=>Object.keys(writtenRecords),
-  renderWrittenStem:(node,id)=>{const q=writtenRecord(id);node.dataset.sgkWrittenVersion=q.content_version;bankRich(node,writtenLayout(q.stem));return node},
+  renderWrittenStem:(node,id)=>{const q=writtenRecord(id);node.dataset.sgkWrittenVersion=q.content_version;bankRich(node,writtenLayout(q.stem));node.style.whiteSpace="normal";node.style.overflowWrap="anywhere";if(node.querySelector(".arithmatex,table")){node.dataset.sgkMathScroll="1";Object.assign(node.style,{minWidth:"0",maxWidth:"100%",boxSizing:"border-box",overflowX:"auto"});node.tabIndex=0;node.setAttribute("aria-label","Đề bài — có thể cuộn ngang khi cần")}return node},
   renderWrittenReview:(node,id)=>{const q=writtenRecord(id);node.dataset.sgkWrittenVersion=q.content_version;for(const part of writtenSections(q.worked_solution))if(part.label||part.body.trim())node.append(bankWrittenSection(part));return node}
  };
  const cardContent=(card,p,again)=>{
@@ -876,20 +876,22 @@ function initSgkBank(){
    for(let n=h.nextSibling;n;){const next=n.nextSibling;if(n.nodeType===1)clearMath(n);n.remove();if(n===end)break;n=next}
    const content=el("div","thpt-r4-reviewed-formative-card");card.insertBefore(content,after);cardContent(content,p,()=>{});typeset(content);
   }
- }else if(part.startsWith("bai-")&&((grade===10&&!["CHI","CHII"].includes(chapter))||grade===11)){
+ }else if(part.startsWith("bai-")&&((grade===10&&!["CHI","CHII"].includes(chapter))||grade===11||grade===12)){
   const jobs=rows.map(p=>{
    const unique=(attr)=>{const ns=article.querySelectorAll('['+attr+'="'+p.item_id+'"]');if(ns.length!==1)throw Error("SGK FirstTry exact marker "+p.item_id+" "+attr);return ns[0]};
-   const old=grade===10||part==="bai-1"?unique("data-thpt-first-try-id"):null,stem=unique("data-sgk-bank-stem-id").closest("p"),detail=unique("data-sgk-bank-review-id").closest("details.question");
+   if(p.first_try_binding==="ADDITIVE")return {p,host:unique("data-sgk-first-try-additive")};
+   const old=grade===10||grade===11&&chapter==="CHI"&&part==="bai-1"?unique("data-thpt-first-try-id"):null,stem=unique("data-sgk-bank-stem-id").closest("p"),detail=unique("data-sgk-bank-review-id").closest("details.question");
    if(!stem||!detail||stem.parentElement!==detail.parentElement||!(stem.compareDocumentPosition(detail)&Node.DOCUMENT_POSITION_FOLLOWING))throw Error("SGK FirstTry boundary "+p.item_id);
    const removed=[stem];
    if(!p.preserve_intervening_knowledge){for(let n=stem.nextElementSibling;n&&n!==detail;n=n.nextElementSibling){if(!n.matches("p,span")||n.querySelector("figure,img,table,h2,h3,h4,details"))throw Error("SGK FirstTry knowledge boundary "+p.item_id);removed.push(n)}}
    return {p,old,stem,detail,removed};
   });
-  for(const {p,old,stem,detail,removed} of jobs){
-   const label=el("p");label.append(el("strong","","Vận dụng."));
-   const card=el("article","thpt-r4-reviewed-formative-card");card.dataset.sgkFirstTry=p.item_id;stem.before(label,card);
+  for(const {p,old,stem,detail,removed,host} of jobs){
+   const label=el("p");label.append(el("strong","",host?"Vận dụng bổ sung.":"Vận dụng."));
+   const card=el("article","thpt-r4-reviewed-formative-card");card.dataset.sgkFirstTry=p.item_id;
+   if(host){host.replaceWith(label,card)}else{stem.before(label,card);
    if(old&&removed.some(n=>n===old||n.contains(old)))label.prepend(old);
-   for(const n of [...removed,detail]){clearMath(n);n.remove()}
+   for(const n of [...removed,detail]){clearMath(n);n.remove()}}
    const render=()=>{clearMath(card);card.replaceChildren();cardContent(card,p,render);typeset(card)};render();
   }
  }else{

@@ -5,7 +5,7 @@
 // exercise real learner controls. The previously verified product is evidence,
 // never a reason to bypass a changed learner or protected boundary.
 const assert=require("node:assert/strict"),fs=require("node:fs"),path=require("node:path"),vm=require("node:vm"),crypto=require("node:crypto");
-const BASELINE="cf79419e29218f7a9f4f8143c3e901d541be7482"; // product acceptance 46675598943, 10/10 PASS
+const BASELINE="e22d149e3903632c2078b4e8849a712ad950d590"; // product acceptance 46686596605, 10/10 PASS
 const BASE="e29ff0e16f18981d7453e12502196054c1ea8197"; // existing published Topic bank
 const QA="scripts/qa-thpt-exercise-release.cjs";
 const QA_PATHS=new Set([QA,".github/workflows/thpt-r4-preview-quality.yml","scripts/test-thpt-release-impact.cjs"]);
@@ -58,8 +58,7 @@ function validateBank(b,canonical,where){
  const seen=new Set();
  for(const [collection,ps] of Object.entries(b.placements)){
   assert(ps.length,collection);
-  const partial=b.grade===11&&/^SGK:G11:CHI:B0[1-4]:KNOWLEDGE_FIRST_TRY$/.test(collection);
-  const orders=partial?({1:[1,2,3,4,5,6],2:[1,2,3,4,5],3:[2,3,4,5,6],4:[1,2,3,4,5]}[Number(collection.match(/:B0([1-4]):/)[1])]):b.source_route==="docs/thpt-preview/thu-vien/tu-luan-chuong-iv-b09-b11.md"&&collection==="SGK:G10:CHIV:WRITTEN"?[4,5,6,7]:null;
+  const orders=b.source_route==="docs/thpt-preview/thu-vien/tu-luan-chuong-iv-b09-b11.md"&&collection==="SGK:G10:CHIV:WRITTEN"?[4,5,6,7]:null;
   if(orders)assert.equal(ps.length,orders.length,collection);
   for(const [i,p] of ps.entries()){
    assert.equal(p.collection,collection);assert.equal(p.order,orders?.[i]??i+1);assert(!seen.has(collection+"\0"+p.item_id),p.item_id);seen.add(collection+"\0"+p.item_id);
@@ -89,11 +88,11 @@ function engineRuntime(){
 }
 const wrong=q=>{const k=q.interaction.correct_option_ids,o=q.options.find(o=>!k.includes(o.id));return o?[o.id]:k.slice(0,1)};
 function contract(dir){
- const inventory=projections(dir),source=canonical(),e=engineRuntime(),mixed=new Map();let attempts=0,placements=0,topicPlacements=0;
+ const inventory=projections(dir),source=canonical(),e=engineRuntime(),mixed=new Map(),covered=new Set();let attempts=0,placements=0,topicPlacements=0;
  for(const [isSgk,set] of [[true,inventory.sgk],[false,inventory.topics]])for(const [route,b] of set){
   validateBank(b,source,route);
   for(const [id,q] of Object.entries(b.written_records||{})){const c=source.records.get(id),p=source.places.get(q.collection+"\0"+id);assert(c&&p&&p.order===q.order&&q.content_version===c.content_version&&q.exercise_type==="WRITTEN"&&q.auto_grade===false&&q.stem&&/rubric/i.test(q.worked_solution),id+" canonical mixed Written");assert(!b.items[id],id+" must not enter scorer");if(mixed.has(id))assert.deepEqual(mixed.get(id),q);else mixed.set(id,q)}
-  if(isSgk)placements+=rows(b).length;else topicPlacements+=rows(b).length;
+  if(isSgk){placements+=rows(b).length;for(const p of rows(b))covered.add(p.collection+"\0"+p.item_id);for(const q of Object.values(b.written_records||{}))covered.add(q.collection+"\0"+q.item_id)}else topicPlacements+=rows(b).length;
   e.values.clear();e.values.set(key,JSON.stringify(seed()));
   e.state.bank=isSgk?{...b,status:"SGK_PUBLIC_BANK"}:null;
   e.ctx.bankTopic=route.toUpperCase();
@@ -129,6 +128,8 @@ function contract(dir){
  assert.equal(e.values.get(key),protectedBefore);
  assert.equal(topicPlacements,[...source.places.values()].filter(p=>p.collection.startsWith("TOPIC:")).length,"all Topic canonical placements");
  assert.equal(mixed.size,142,"all mixed Written records");
+ const expectedSgk=[...source.places.entries()].filter(([k,p])=>p.collection.startsWith("SGK:")).map(([k])=>k);
+ assert.equal(expectedSgk.length,1942);assert.deepEqual(ordered(covered),ordered(expectedSgk),"all SGK placements from canonical");
  console.log("PASS PRODUCT CONTRACT",JSON.stringify({sgkRoutes:inventory.sgk.size,sgkPlacements:placements+mixed.size,mixedWritten:mixed.size,topicPlacements,submissions:attempts}));
 }
 function payload(html,id){
