@@ -65,14 +65,12 @@ jobs:
             git cat-file -e "$LIVE_SHA^{commit}" || git fetch --no-tags origin gh-pages
             python3 scripts/audit-thpt-shared-bank-live.py --live "$LIVE_SHA" --source "$BASE_SHA" --output "$RUNNER_TEMP/thpt-bank-live-delta"
           fi
-      - name: Retain per-ID LIVE comparison inventory
+      - name: Record reproducible LIVE inventory hashes without shared quota
         if: github.event.pull_request.base.sha == 'e29ff0e16f18981d7453e12502196054c1ea8197'
-        uses: actions/upload-artifact@v4
-        with:
-          name: thpt-bank-live-delta
-          path: |
-            ${{ runner.temp }}/thpt-bank-live-delta/live-delta-inventory.json
-            ${{ runner.temp }}/thpt-bank-live-delta/sgk-collection-stage-inventory.json
-            ${{ runner.temp }}/thpt-bank-live-delta/sgk-collection-candidates.json
-          if-no-files-found: ignore
-          retention-days: 14
+        run: |
+          # The pinned SOURCE/LIVE commits and existing audit script reproduce the inventory.
+          # Preserve exact evidence in logs; never upload to shared Actions storage.
+          dir="$RUNNER_TEMP/thpt-bank-live-delta"
+          if test -d "$dir"; then
+            sha256sum "$dir/live-delta-inventory.json" "$dir/sgk-collection-stage-inventory.json" "$dir/sgk-collection-candidates.json"
+          fi
