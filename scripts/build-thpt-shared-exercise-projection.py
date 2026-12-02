@@ -1758,7 +1758,9 @@ def build_sgk_upper_first_try_candidates(grade, items=None):
             targets,collections,practice_orders=(use[k] for k in ("related_practice_item_ids","practice_collections","practice_orders"))
             assert targets and len(targets)==len(collections)==len(practice_orders),ident
             for target,key,order in zip(targets,collections,practice_orders):
-                assert key.startswith(f"SGK:G{grade}:{chapter}:{b}:") and key.endswith((":CORE",":PRACTICE",":APPLICATION")),ident
+                same_lesson=key.startswith(f"SGK:G{grade}:{chapter}:{b}:")
+                prerequisite=(ident,target,key,order) in (("THPT-G12-B14-T01","THPT-G12-B08-P07","SGK:G12:CHII:B08:PRACTICE",9),("THPT-G12-B16-T01","THPT-G12-B08-C04","SGK:G12:CHII:B08:PRACTICE",5))
+                assert (same_lesson or prerequisite) and key.endswith((":CORE",":PRACTICE",":APPLICATION")),ident
                 assert sum(t["item_id"]==target and t["collection"]==key and t["order"]==order for t in all_places)==1,(ident,target)
             records[ident]={k:q[k] for k in _PUBLIC_ITEM_FIELDS if k in q}
             row={k:p[k] for k in ("collection","order","item_id","skill_id","outcome_id","role") if k in p}

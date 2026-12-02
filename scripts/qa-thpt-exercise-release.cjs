@@ -8,11 +8,12 @@ const assert=require("node:assert/strict"),fs=require("node:fs"),path=require("n
 const BASELINE="e22d149e3903632c2078b4e8849a712ad950d590"; // product acceptance 46686596605, 10/10 PASS
 const BASE="e29ff0e16f18981d7453e12502196054c1ea8197"; // existing published Topic bank
 const QA="scripts/qa-thpt-exercise-release.cjs";
-const QA_PATHS=new Set([QA,".github/workflows/thpt-r4-preview-quality.yml","scripts/test-thpt-release-impact.cjs"]);
+const QA_PATHS=new Set([QA,".github/workflows/thpt-r4-preview-quality.yml","scripts/test-thpt-release-impact.cjs",".github/workflows/deploy.yml"]);
 const EXISTING=new Set([".github/workflows/g-learning-brand-qa.yml",".github/workflows/math-lab-25-release-intake-qa.yml",".github/workflows/skill-assessment-pilot-qa.yml",".github/workflows/thpt-r4-preview-quality.yml",".github/workflows/thpt-shared-bank-topic-intake.yml",".github/workflows/thpt-topic01-source-locked-release-qa.yml","docs/assets/javascripts/thpt-g10-reviewed-selfcheck-v1.js","docs/assets/javascripts/thpt-g11-reviewed-selfcheck-v1.js","docs/assets/javascripts/thpt-g12-exp01-exp02-r01.js","docs/assets/javascripts/thpt-g12-golden-formative-modal-v1.js","docs/assets/javascripts/thpt-g12-yearend-r00.js","docs/assets/javascripts/thpt-golden-runtime-v1.js","docs/assets/javascripts/thpt-r4-preview.js","docs/assets/javascripts/thpt-topic01-release-tabs-v1.js","hooks/topic_markdown_fixes.py","scripts/audit-thpt-shared-bank-live.py","scripts/build-thpt-shared-exercise-projection.py","scripts/test-thpt-golden-shared-runtime.cjs","scripts/test-thpt-release-impact.cjs","scripts/test-thpt-shared-bank-intake-browser.cjs","scripts/test-thpt-shared-bank-scoring.cjs"]);
 // For a new public consumer, add its exact file here (not a wildcard). No
-// learner-evidence, Firebase, private assessment, canonical data, or deploy
-// file is authorized by this preview route. Publication is a distinct gate.
+// learner-evidence, Firebase, private assessment or canonical data file is
+// authorized here. The existing deploy workflow is allowed only to wire the
+// exact same product gate; it cannot publish before verified PR QA.
 const PRODUCT_PATHS=new Set(["docs/assets/javascripts/thpt-g11-supplement-p99-p109-r00.js",...[...EXISTING].filter(p=>p.startsWith("docs/assets/javascripts/")||p==="hooks/topic_markdown_fixes.py"||p==="scripts/build-thpt-shared-exercise-projection.py")]);
 function acceptsPaths(files){
  const set=new Set(files);
@@ -289,7 +290,7 @@ async function browser(dir,baselineDir,engine){
    }else{
     await sgkReady(route,b);
     if(b.grade===10&&rows(b).some(p=>p.preserve_intervening_knowledge)){for(const file of ["THPT_G10_CHVII_ELLIPSE_TRANSFER_D5_R00.svg","THPT_G10_CHVII_HYPERBOLA_TRANSFER_D5_R00.svg"]){const figure=page.locator('figure img[src$="'+file+'"]');assert.equal(await figure.count(),1,"preserve teaching figure");}const headings=await page.locator(".md-content__inner h4").allTextContents();for(const title of ["Minh họa có lời giải — Tính chiều cao tại vị trí tính từ chân mái","Minh họa có lời giải — Khi biết trạm nào đến trước"])assert(headings.some(h=>h.includes(title)),"preserve independent worked example "+title)}
-    for(const p of representatives){const q=b.items[p.item_id],card=page.locator(selector(p.item_id));if(kind.endsWith(":FIRST_TRY")&&!await card.isVisible()){const targets=await card.evaluate(n=>{const result=[];for(let block=n.closest(".tabbed-block");block;block=block.parentElement?.closest(".tabbed-block")){const set=block.parentElement.parentElement,index=[...block.parentElement.children].indexOf(block),labels=set.querySelector(":scope > .tabbed-labels");const label=labels?.children[index];if(!label?.htmlFor)throw Error("Missing knowledge tab boundary");result.unshift(label.htmlFor)}return result});for(const id of targets)await page.locator('label[for="'+id+'"]').click()}if(q.exercise_type==="WRITTEN"){await doWritten(card,q);const link=await card.locator(".thpt-r4-remediation-link").first().getAttribute("href");if(p.remediation_lesson)assert(link.endsWith("/bai-"+p.remediation_lesson+"/"),p.item_id+" Written D6");if(b.grade===11)assert(link.includes("/sgk/lop-11/"),p.item_id+" G11 Written D6")}else{const review=await doPractice(card,q),targets=p.candidate_use?.related_practice_item_ids||[];if(targets.length){assert.deepEqual(await review.locator("[data-cd01-d6-target]").evaluateAll(ns=>ns.map(n=>n.dataset.cd01D6Target)),targets);const links=await review.locator("[data-cd01-d6-target]").evaluateAll(ns=>ns.map(n=>n.getAttribute("href")));assert.deepEqual(links,targets.map(id=>"../luyen-tap/?item="+encodeURIComponent(id)));if(b.grade!==10||["CHI","CHII"].includes(b.chapter)||p===representatives[0]){const before=await raw();await review.locator("[data-cd01-d6-target]").first().click();await page.locator("dialog[open] "+selector(targets[0])).waitFor({state:"visible"});assert.equal(await raw(),before);await sgkReady(route,b)}}}}
+    for(const p of representatives){const q=b.items[p.item_id],card=page.locator(selector(p.item_id));if(kind.endsWith(":FIRST_TRY")&&!await card.isVisible()){const targets=await card.evaluate(n=>{const result=[];for(let block=n.closest(".tabbed-block");block;block=block.parentElement?.closest(".tabbed-block")){const set=block.parentElement.parentElement,index=[...block.parentElement.children].indexOf(block),labels=set.querySelector(":scope > .tabbed-labels");const label=labels?.children[index];if(!label?.htmlFor)throw Error("Missing knowledge tab boundary");result.unshift(label.htmlFor)}return result});for(const id of targets)await page.locator('label[for="'+id+'"]').click()}if(q.exercise_type==="WRITTEN"){await doWritten(card,q);const link=await card.locator(".thpt-r4-remediation-link").first().getAttribute("href");if(p.remediation_lesson)assert(link.endsWith("/bai-"+p.remediation_lesson+"/"),p.item_id+" Written D6");if(b.grade===11)assert(link.includes("/sgk/lop-11/"),p.item_id+" G11 Written D6")}else{const review=await doPractice(card,q),targets=p.candidate_use?.related_practice_item_ids||[];if(targets.length){assert.deepEqual(await review.locator("[data-cd01-d6-target]").evaluateAll(ns=>ns.map(n=>n.dataset.cd01D6Target)),targets);const links=await review.locator("[data-cd01-d6-target]").evaluateAll(ns=>ns.map(n=>n.getAttribute("href")));assert.deepEqual(links,targets.map((id,i)=>{const targetChapter=p.candidate_use.practice_collections[i].split(":")[2];return (targetChapter===b.chapter?"../luyen-tap/":"../../chuong-"+targetChapter.slice(2).toLowerCase()+"/luyen-tap/")+"?item="+encodeURIComponent(id)}));if(b.grade!==10||["CHI","CHII"].includes(b.chapter)||p===representatives[0]){const before=await raw();await review.locator("[data-cd01-d6-target]").first().click();await page.locator("dialog[open] "+selector(targets[0])).waitFor({state:"visible"});assert.equal(await raw(),before);await sgkReady(route,b)}}}}
    }
    assert.deepEqual(errors,[],route);console.log(new Date().toISOString()+" PASS PRODUCT UI "+engine+" "+width+" "+route);
   }
@@ -298,10 +299,30 @@ async function browser(dir,baselineDir,engine){
  }finally{await browser.close()}
  console.log("PASS PRODUCT BROWSER "+engine+" selected="+selected.size+"; all changed projections plus representative existing families and known regressions");
 }
+
+const SGK_FLAGS=["--sgk-g10-chi","--sgk-g10-chii","--sgk-g10-end-batch","--sgk-g11-end-batch","--sgk-g12-end-batch","--sgk-g10-practice-batch","--sgk-g11-practice-batch","--sgk-g12-practice-batch","--sgk-g12-supplement-stage","--sgk-g11-supplement-stage","--sgk-g10-first-try-stage","--sgk-g11-first-try-stage","--sgk-written-library-stage","--sgk-g12-first-try-stage"];
+const SGK_PREVIEW_ENV=Object.fromEntries(["G12_FIRST_TRY","WRITTEN_LIBRARY","G11_FIRST_TRY","G10_FIRST_TRY","G11_SUPPLEMENT","G12_SUPPLEMENT","G10_CHI","G10_CHII","G10_END_BATCH","G11_END_BATCH","G12_END_BATCH","G10_PRACTICE_BATCH","G11_PRACTICE_BATCH","G12_PRACTICE_BATCH"].map(x=>["SLM_SGK_"+x+"_PREVIEW","1"]));
+function releaseProfile(mode,dir){
+ const exec=require("node:child_process").execFileSync,run=(cmd,args,env=process.env)=>exec(cmd,args,{stdio:"inherit",env});
+ if(mode==="generate"){
+  fs.mkdirSync(dir,{recursive:true});
+  const builder="scripts/build-thpt-shared-exercise-projection.py";
+  run("python3",[builder,"--output",dir,...SGK_FLAGS]);
+  run("python3",[builder,"--output",dir,"--topic-release",...Array.from({length:22},(_,i)=>"CD"+String(i+1).padStart(2,"0"))]);
+  contract(dir);
+ }else if(mode==="build"){
+  run("mkdocs",["build","--strict"]);
+  run("mkdocs",["build","--strict","--config-file","mkdocs.thpt-preview.yml","--site-dir","site-thpt-preview"],{...process.env,...SGK_PREVIEW_ENV});
+  run("node",["scripts/assemble-thpt-site.cjs"]);
+  run("node",["scripts/guard-w9-candidate-publication-r1.js","--release-check"]);
+  assemble(dir,"site");
+ }else throw Error("unknown release profile");
+}
 module.exports={BASELINE,BASE,acceptsPaths,proveScope,selectedRoutes,family};
 if(require.main===module){
  const [mode,dir,arg,engine]=process.argv.slice(2);
- if(mode==="contract")contract(dir);
+ if(mode==="generate"||mode==="build")releaseProfile(mode,dir);
+ else if(mode==="contract")contract(dir);
  else if(mode==="assembled")assemble(dir,arg);
  else if(mode==="browser")browser(dir,arg,engine).catch(e=>{console.error(e.stack||e);process.exitCode=1});
  else throw Error("contract | assembled | browser");

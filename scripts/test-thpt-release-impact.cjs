@@ -1296,12 +1296,14 @@ function proveSgkEndEvidence(out){
   return reuseSgkEndEvidence(out,{base:process.env.BASE_SHA,event:process.env.GITHUB_EVENT_NAME,ancestor:true,delta,blobProof});
  }catch(error){console.warn("SGK_END_SCOPE_UNPROVEN",error.message);return false}
 }
-function classify(paths,{manual=false,base="",prIntake=false,sgkPilot=false}={}){
+function classify(paths,{manual=false,base="",prIntake=false,sgkPilot=false,sgkProductRelease=false}={}){
  const files=paths.map(s=>s.trim()).filter(Boolean);
  if(manual)return {impact:"FULL",full_suite:"true",changed_lessons:"",reason:"MANUAL_FULL_REQUEST"};
  if(!files.length)return {impact:"FULL",full_suite:"true",changed_lessons:"",reason:"EMPTY_DIFF"};
  if(files.some(x=>x.includes("..")||x.includes("\\")||x.startsWith("/")))
   return {impact:"FULL",full_suite:"true",changed_lessons:"",reason:"UNSAFE_PATH"};
+ if(sgkProductRelease&&base==="e29ff0e16f18981d7453e12502196054c1ea8197"&&files.includes(".github/workflows/deploy.yml")&&files.includes("scripts/qa-thpt-exercise-release.cjs")&&require("./qa-thpt-exercise-release.cjs").acceptsPaths(files))
+  return {impact:"SCOPED_SHARED_BANK_RELEASE",full_suite:"false",changed_lessons:"",reason:"OWNER_1091_SGK_PRODUCT_RELEASE"};
  if(sgkPilot&&files.includes("scripts/qa-thpt-exercise-release.cjs")&&require("./qa-thpt-exercise-release.cjs").acceptsPaths(files))
   return {impact:"SCOPED_SHARED_BANK_INTAKE_PR",full_suite:"false",changed_lessons:"",reason:"OWNER_1091_PRE_CUTOVER_QA",sgk_pilot:"true"};
  if(sgkPilot&&(exactPaths(files,SGK_BANK_PILOT_FILES)||exactPaths(files,SGK_BANK_SCOPE_REPAIR_FILES)||exactPaths(files,SGK_BANK_LIVE_AUDIT_FILES)||exactPaths(files,SGK_G11_END_FILES)||exactPaths(files,SGK_G12_PRACTICE_FILES)||exactPaths(files,SGK_G12_SUPPLEMENT_FILES)))
@@ -2178,7 +2180,9 @@ if(require.main===module){
   assert.equal(process.argv.length,3,"Supply git diff --name-only path file");
   const activePr=activeSgkPr();
   const files=fs.readFileSync(process.argv[2],"utf8").split(/\r?\n/);
-  const out=classify(files,{manual:process.env.RELEASE_QA_FORCE_FULL==="true",base:process.env.BEFORE_SHA||process.env.BASE_SHA||"",prIntake:process.env.RELEASE_QA_PR_INTAKE==="true",sgkPilot:process.env.GITHUB_EVENT_NAME==="pull_request"});
+  const base=process.env.BEFORE_SHA||process.env.BASE_SHA||"";
+  const sgkProductRelease=process.env.GITHUB_EVENT_NAME==="push"&&process.env.GITHUB_REF==="refs/heads/main"&&files.includes("scripts/qa-thpt-exercise-release.cjs")&&require("./qa-thpt-exercise-release.cjs").proveScope((...args)=>require("node:child_process").execFileSync("git",args,{encoding:"utf8"}).trim(),base,files.map(x=>x.trim()).filter(Boolean));
+  const out=classify(files,{manual:process.env.RELEASE_QA_FORCE_FULL==="true",base,prIntake:process.env.RELEASE_QA_PR_INTAKE==="true",sgkPilot:process.env.GITHUB_EVENT_NAME==="pull_request",sgkProductRelease});
   const sgkSourceOnly=isSgkSourceOnlyQA(files.map(x=>x.trim()).filter(Boolean),out);
   const sgkLegacyUnchanged=proveSgkLegacyEvidence(out);
   const sgkReuseVerifiedEnd=proveSgkEndEvidence(out);

@@ -288,7 +288,7 @@ const bankReview=(root,item,result,placement=null,includeLink=true,sgkEnd=false,
   if(item.check_again)review.append(bankRich(el("div"),"**Kiểm lại:** "+item.check_again));
   if(item.rubric)review.append(bankRich(el("div"),"**Rubric tự đối chiếu:** "+item.rubric));
  }
- if(placement){const cu=placement.candidate_use,targets=cu?.related_practice_item_ids||[];for(let i=0;i<targets.length;i++){const id=targets[i],a=el("a","thpt-r4-remediation-link",sgkActive()?"Luyện "+(cu.practice_collections[i].endsWith(":CORE")?"Core":"Bài")+" "+cu.practice_orders[i]:"Luyện Bài "+cu.practice_orders[i]);a.href="../luyen-tap/?item="+encodeURIComponent(id);a.dataset.cd01D6Target=id;review.append(a);}}
+ if(placement){const cu=placement.candidate_use,targets=cu?.related_practice_item_ids||[];for(let i=0;i<targets.length;i++){const id=targets[i],a=el("a","thpt-r4-remediation-link",sgkActive()?"Luyện "+(cu.practice_collections[i].endsWith(":CORE")?"Core":"Bài")+" "+cu.practice_orders[i]:"Luyện Bài "+cu.practice_orders[i]);const targetChapter=sgkActive()?cu.practice_collections[i].split(":")[2]:null;const targetPath=targetChapter&&targetChapter!==sgkRoute.chapter?"../../chuong-"+targetChapter.slice(2).toLowerCase()+"/luyen-tap/":"../luyen-tap/";a.href=targetPath+"?item="+encodeURIComponent(id);a.dataset.cd01D6Target=id;review.append(a);}}
  if(includeLink)review.append(bankReviewLink(item,placement));root.append(review);typeset(review);return review;
 };
 const bankReviewLink=(item,placement=null)=>{
