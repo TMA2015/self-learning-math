@@ -124,7 +124,9 @@
  * R4 window and numbered navigation. Legacy/Written/END never set this marker.
  * Keep the supplemental scrolling and D6/AI controls intact. */
 dialog.g11-supp-dialog[data-sgk-supplement-golden]{
- width:min(860px,calc(100vw - 24px));max-width:860px;max-height:min(91vh,900px);
+ /* Match the Golden native modal viewport cap (10px inherited font),
+  * without changing supplement text size or the desktop 860px width. */
+ width:min(860px,calc(100vw - 24px));max-width:calc(100% - 26px);max-height:min(91vh,900px);
  border:1px solid var(--md-default-fg-color--lightest);border-radius:18px;
  box-shadow:0 20px 70px rgba(3,12,30,.35)
 }
