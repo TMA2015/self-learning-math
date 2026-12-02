@@ -1089,7 +1089,7 @@ function proveBankReleaseRecovery(){
 // #1150 P1: deploy-only environment correction, no product/source/runtime change.
 const SGK_DEPLOY_RECOVERY_BASE="c3f6d72b211e919d9109c813cf3daeca0ae15c4b";
 const SGK_DEPLOY_APPROVED_HEAD="d6de70cbb552506ada0403b912adaf694a2fef2b";
-const SGK_DEPLOY_RECOVERY_FILES=new Set([".github/workflows/deploy.yml","scripts/test-thpt-release-impact.cjs"]);
+const SGK_DEPLOY_RECOVERY_FILES=new Set([".github/workflows/deploy.yml","scripts/test-thpt-release-impact.cjs",".github/workflows/thpt-topic-rw1-math-qa.yml"]);
 function isSgkDeployRecovery(files,base){
  return base===SGK_DEPLOY_RECOVERY_BASE&&files.length===SGK_DEPLOY_RECOVERY_FILES.size&&new Set(files).size===files.length&&files.every(p=>SGK_DEPLOY_RECOVERY_FILES.has(p));
 }
@@ -1104,7 +1104,7 @@ function proveSgkDeployRecovery(){
  assert(!/^  SLM_SGK_PUBLIC_BANK:/m.test(workflow),"SGK switch must not be global");
  assert.equal((workflow.match(/SLM_SGK_PUBLIC_BANK=1 mkdocs build -f mkdocs\.thpt-preview\.yml --strict/g)||[]).length,10);
  assert.equal((workflow.match(/mkdocs build -f mkdocs\.thpt-preview\.yml --strict/g)||[]).length,10);
- console.log("PASS exact #1150 product tree preserved; only two deployment routing files changed, THPT flag isolated");
+ console.log("PASS exact #1150 product tree preserved; only three deployment/QA routing files changed, THPT flag isolated");
 }
 // Owner P2 CĐ01: same exact affected scope on PR and main push.
 const BANK_UI_DELTA_FILES=new Set(["docs/assets/javascripts/thpt-topic01-release-tabs-v1.js","docs/assets/stylesheets/thpt-topic01-release-v1.css","scripts/test-thpt-shared-bank-intake-browser.cjs","scripts/test-thpt-release-impact.cjs",".github/workflows/deploy.yml"]);
