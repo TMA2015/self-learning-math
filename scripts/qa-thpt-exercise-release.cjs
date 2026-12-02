@@ -143,6 +143,7 @@ function assemble(dir,site){
   const assets=["thpt-golden-runtime-v1.js","thpt-topic01-release-tabs-v1.js"];
   if(b.grade===11&&b.chapter.startsWith("SUPPLEMENT_"))assets.push("thpt-g11-supplement-p99-p109-r00.js");else if(b.chapter==="SUPPLEMENT_EXP")assets.push("thpt-g12-exp01-exp02-r01.js");else if(b.chapter==="SUPPLEMENT_YEAR")assets.push("thpt-g12-yearend-r00.js");else{assets.push("thpt-r4-preview.js","thpt-g10-reviewed-selfcheck-v1.js","thpt-g11-reviewed-selfcheck-v1.js");if(b.grade===12&&route.endsWith("/luyen-tap/"))assets.push("thpt-g12-golden-formative-modal-v1.js")}
   for(const a of assets){const relative="assets/javascripts/"+a,hash=crypto.createHash("sha256").update(fs.readFileSync(path.join(site,relative))).digest("hex").slice(0,16);assert.equal(html.split(relative+"?v="+hash+'"').length-1,1,route+" "+relative)}
+  if(b.grade===12&&family(b)==="G12:PRACTICE"){const relative="assets/stylesheets/thpt-g12-golden-formative-modal-v1.css",hash=crypto.createHash("sha256").update(fs.readFileSync(path.join(site,relative))).digest("hex").slice(0,16);assert.equal(html.split(relative+"?v="+hash+'"').length-1,1,route+" "+relative)}
  }
  const walk=d=>{for(const f of fs.readdirSync(d,{withFileTypes:true})){const p=path.join(d,f.name);if(f.isDirectory())walk(p);else if(f.isFile()&&f.name.endsWith(".html")&&runtime(p,"utf8").includes('id="slm-sgk-public-bank"'))assert(expected.has(path.resolve(p)),"unexpected public bank "+p)}};
  walk(site);
@@ -166,8 +167,9 @@ function selectedRoutes(current,previous){
  for(const route of previous.keys())assert(current.has(route),"previously released route removed "+route);
  return result;
 }
-async function browser(dir,baselineDir,engine){
- const {sgk,topics}=projections(dir),previous=projections(baselineDir).sgk,selected=selectedRoutes(sgk,previous),base="http://127.0.0.1:8765",pw=require("playwright"),browser=await pw[engine].launch({headless:true});
+async function browser(dir,baselineDir,engine,parity=false){
+ const {sgk,topics}=projections(dir),previous=projections(baselineDir).sgk,selected=parity?new Map([...sgk].filter(([,b])=>family(b)==="G12:PRACTICE").map(([route,b])=>[route,{b,affected:false,known:false}])):selectedRoutes(sgk,previous),base="http://127.0.0.1:8765",pw=require("playwright"),browser=await pw[engine].launch({headless:true});
+ if(parity)assert.equal(selected.size,6,"all six G12 chapter practice routes");
  const selector=id=>'[data-thpt-canonical-item="'+id+'"]';
  try{for(const width of [390,820,1440]){
   let ctx,page,expectedStorage;const errors=[];
@@ -303,10 +305,10 @@ async function browser(dir,baselineDir,engine){
     for(const p of ps){const g=p.collection.replace(/:APPLICATION$/,":PRACTICE")+(b.grade===12&&p.optional?":OPTIONAL":"");if(!groups.has(g))groups.set(g,[]);groups.get(g).push(p)}
     for(const [group,items] of groups){
      items.sort((a,b)=>Number(a.collection.endsWith(":APPLICATION"))-Number(b.collection.endsWith(":APPLICATION"))||a.order-b.order);
-     const chosen=items.filter(p=>representatives.includes(p));if(!chosen.length)continue;
+     const chosen=parity?items.slice(0,1):items.filter(p=>representatives.includes(p));if(!chosen.length)continue;
      const [,lesson,role]=group.match(/:B(\d{2}):(CORE|PRACTICE)/),grade=b.grade;
      const button=grade===12?'[data-g12-golden-open="b'+lesson+'-'+(group.endsWith(":OPTIONAL")?"optional":role.toLowerCase())+'"]':'[data-thpt-open-quiz="'+(grade===11?"g11-":"")+"b"+Number(lesson)+"-"+role.toLowerCase()+'"]';
-     await page.locator(button).click();const dlg=page.locator("dialog.thpt-r4-practice-dialog[open]"),nav=dlg.locator(".thpt-r4-modal-question-nav button");await dlg.waitFor({state:"visible"});if(grade!==12)assert.deepEqual(await style(dlg),goldenStyle,"same accepted Topic Golden controls");
+     await page.locator(button).click();const dlg=page.locator("dialog.thpt-r4-practice-dialog[open]"),nav=dlg.locator(".thpt-r4-modal-question-nav button");await dlg.waitFor({state:"visible"});if(grade!==12||parity)assert.deepEqual(await style(dlg),goldenStyle,"same accepted Topic Golden controls "+route+" "+group+" "+width);if(parity){assert.equal(await dlg.locator("[data-thpt-modal-close]").count(),1,"shared close control");assert.equal(await dlg.locator(".topic-w1-stem-label").count(),1,"shared stem label")}
      // The UI includes retained Written in G12; the canonical interactive order is tested, not a guessed total.
      for(const p of chosen){await nav.nth(items.indexOf(p)).click();const card=dlg.locator(selector(p.item_id));await doPractice(card,b.items[p.item_id]);const saved=await raw();assert((await card.locator(".thpt-r4-remediation-link").first().getAttribute("href")).length);assert.equal(await raw(),saved)}
      const stored=await raw();await page.keyboard.press("Escape");await dlg.waitFor({state:"hidden"});assert.equal(await raw(),stored);
@@ -322,7 +324,7 @@ async function browser(dir,baselineDir,engine){
   assert.deepEqual(errors,[],page.url());await ctx.close();
  }
  }finally{await browser.close()}
- console.log("PASS PRODUCT BROWSER "+engine+" selected="+selected.size+"; all changed projections plus representative existing families and known regressions");
+ console.log(parity?"PASS G12 GOLDEN UI PARITY "+engine+" selected="+selected.size+"; six chapters and shared controls, scoring, Written": "PASS PRODUCT BROWSER "+engine+" selected="+selected.size+"; all changed projections plus representative existing families and known regressions");
 }
 
 const SGK_FLAGS=["--sgk-g10-chi","--sgk-g10-chii","--sgk-g10-end-batch","--sgk-g11-end-batch","--sgk-g12-end-batch","--sgk-g10-practice-batch","--sgk-g11-practice-batch","--sgk-g12-practice-batch","--sgk-g12-supplement-stage","--sgk-g11-supplement-stage","--sgk-g10-first-try-stage","--sgk-g11-first-try-stage","--sgk-written-library-stage","--sgk-g12-first-try-stage"];
@@ -349,6 +351,6 @@ if(require.main===module){
  if(mode==="generate"||mode==="build")releaseProfile(mode,dir);
  else if(mode==="contract")contract(dir);
  else if(mode==="assembled")assemble(dir,arg);
- else if(mode==="browser")browser(dir,arg,engine).catch(e=>{console.error(e.stack||e);process.exitCode=1});
+ else if(mode==="browser"||mode==="ui-parity")browser(dir,arg,engine,mode==="ui-parity").catch(e=>{console.error(e.stack||e);process.exitCode=1});
  else throw Error("contract | assembled | browser");
 }
