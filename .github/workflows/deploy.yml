@@ -8,10 +8,7 @@ on:
 permissions:
   contents: write
 
-# All main publication lanes preserve the canonical SGK cutover.
-env:
-  SLM_SGK_PUBLIC_BANK: "1"
-
+# Enable the canonical SGK bank ONLY on THPT preview builds (as tested in #1150).
 jobs:
   release-scope:
     name: Decide site-impacting push (fail closed, no deployment)
@@ -61,6 +58,11 @@ jobs:
              grep -Fxq 'impact=SCOPED_SHARED_BANK_RELEASE' "$GITHUB_OUTPUT"; then
             echo "deploy=true" >> "$GITHUB_OUTPUT"
             echo "Exact CĐ01 deploy recovery: verify same product tree and all approved PR workflow results" >> "$GITHUB_STEP_SUMMARY"
+          elif [[ "$classification" == "NO_DEPLOY_METADATA_ONLY" && "$BEFORE_SHA" == "c3f6d72b211e919d9109c813cf3daeca0ae15c4b" ]] &&
+             grep -Fxq 'reason=OWNER_1091_SGK_DEPLOY_RECOVERY' "$GITHUB_OUTPUT" &&
+             grep -Fxq 'impact=SCOPED_SHARED_BANK_RELEASE' "$GITHUB_OUTPUT"; then
+            echo "deploy=true" >> "$GITHUB_OUTPUT"
+            echo "Exact #1150 deploy-only recovery; verify unchanged product and actual 10/10 PR QA" >> "$GITHUB_STEP_SUMMARY"
           elif [[ "$classification" == "DEPLOY_REQUIRED" ]]; then
             echo "deploy=true" >> "$GITHUB_OUTPUT"
             echo "Site/runtime or unknown files changed: retain ALL existing deploy gates" >> "$GITHUB_STEP_SUMMARY"
@@ -329,7 +331,7 @@ jobs:
         run: mkdocs build --strict
 
       - name: Build THPT with same MkDocs engine and its own R4 navigation
-        run: mkdocs build -f mkdocs.thpt-preview.yml --strict
+        run: SLM_SGK_PUBLIC_BANK=1 mkdocs build -f mkdocs.thpt-preview.yml --strict
 
       - name: Assemble tested single GitHub Pages website
         run: node scripts/assemble-thpt-site.cjs
@@ -385,7 +387,7 @@ jobs:
         run: |
           python -m pip install --disable-pip-version-check mkdocs-material
           mkdocs build --strict
-          mkdocs build -f mkdocs.thpt-preview.yml --strict
+          SLM_SGK_PUBLIC_BANK=1 mkdocs build -f mkdocs.thpt-preview.yml --strict
           node scripts/assemble-thpt-site.cjs
       - name: Run real Chromium only on changed lesson at 390 / 820 / 1440
         env:
@@ -449,7 +451,7 @@ jobs:
         run: |
           python -m pip install --disable-pip-version-check mkdocs-material playwright==1.56.0
           mkdocs build --strict
-          mkdocs build -f mkdocs.thpt-preview.yml --strict
+          SLM_SGK_PUBLIC_BANK=1 mkdocs build -f mkdocs.thpt-preview.yml --strict
           node scripts/assemble-thpt-site.cjs
       - name: Verify 30 public routes and no Q16 Mastery/Final Submit exposure
         run: |
@@ -507,7 +509,7 @@ jobs:
         run: |
           python -m pip install --disable-pip-version-check mkdocs-material playwright==1.56.0
           mkdocs build --strict
-          mkdocs build -f mkdocs.thpt-preview.yml --strict
+          SLM_SGK_PUBLIC_BANK=1 mkdocs build -f mkdocs.thpt-preview.yml --strict
           node scripts/assemble-thpt-site.cjs
       - name: Assert assembled public pages, Q18 receipts and source SVG assets
         run: |
@@ -583,7 +585,7 @@ jobs:
         run: |
           python -m pip install --disable-pip-version-check mkdocs-material playwright==1.56.0
           mkdocs build --strict
-          mkdocs build -f mkdocs.thpt-preview.yml --strict
+          SLM_SGK_PUBLIC_BANK=1 mkdocs build -f mkdocs.thpt-preview.yml --strict
           node scripts/assemble-thpt-site.cjs
       - name: Assert assembled public pages, Q18 receipts and source SVG assets
         run: |
@@ -662,7 +664,7 @@ jobs:
         run: |
           python -m pip install --disable-pip-version-check mkdocs-material playwright==1.56.0
           mkdocs build --strict
-          mkdocs build -f mkdocs.thpt-preview.yml --strict
+          SLM_SGK_PUBLIC_BANK=1 mkdocs build -f mkdocs.thpt-preview.yml --strict
           node scripts/assemble-thpt-site.cjs
       - name: Assert 12 W5 built routes, Q18, 10 signed SVG and 4 published optional models
         run: |
@@ -730,7 +732,7 @@ jobs:
       - name: Strict build (not full-site browser audit)
         run: |
           mkdocs build --strict
-          mkdocs build -f mkdocs.thpt-preview.yml --strict
+          SLM_SGK_PUBLIC_BANK=1 mkdocs build -f mkdocs.thpt-preview.yml --strict
       - name: All 126 Knowledge outcomes — Chromium and WebKit, 390/820/1440
         run: python scripts/test-thpt-topic-rw1-math-browser.py
       - name: Assemble verified site and publish
@@ -861,7 +863,7 @@ jobs:
       - name: Strict build
         run: |
           mkdocs build --strict
-          mkdocs build -f mkdocs.thpt-preview.yml --strict
+          SLM_SGK_PUBLIC_BANK=1 mkdocs build -f mkdocs.thpt-preview.yml --strict
       - name: All 22 Knowledge pages and affected Golden adapter regressions
         if: needs.release-scope.outputs.reason != 'OWNER_1110_DEPLOY_RECOVERY_EXACT' && needs.release-scope.outputs.reason != 'OWNER_1055_RW3_TAB_LABELS' && needs.release-scope.outputs.reason != 'OWNER_TOPIC_SGK_DISCLOSURES' && needs.release-scope.outputs.reason != 'OWNER_THPT_MENU_6_PLUS_1' && needs.release-scope.outputs.reason != 'OWNER_TOPIC_BACK_TOP_R3' && needs.release-scope.outputs.reason != 'OWNER_WRITTEN_LIBRARY_UI' && needs.release-scope.outputs.reason != 'OWNER_TOPIC01_REFRESH_CP10' && needs.release-scope.outputs.reason != 'OWNER_TOPIC_W1_REFRESH' && needs.release-scope.outputs.reason != 'OWNER_TOPIC_W2A_REFRESH' && needs.release-scope.outputs.reason != 'OWNER_TOPIC_W2B_REFRESH' && needs.release-scope.outputs.reason != 'OWNER_TOPIC_W3A_REFRESH' && needs.release-scope.outputs.reason != 'OWNER_TOPIC_W3B_REFRESH' && needs.release-scope.outputs.reason != 'OWNER_TOPIC_W4_REFRESH' && needs.release-scope.outputs.reason != 'OWNER_TOPIC_W5_REFRESH' && needs.release-scope.outputs.reason != 'OWNER_W1_DEPLOY_RECOVERY_EXACT'
         run: |
@@ -979,7 +981,7 @@ jobs:
           python -m pip install --disable-pip-version-check mkdocs-material playwright==1.56.0
           python -m playwright install --with-deps chromium webkit
           mkdocs build --strict
-          mkdocs build -f mkdocs.thpt-preview.yml --strict
+          SLM_SGK_PUBLIC_BANK=1 mkdocs build -f mkdocs.thpt-preview.yml --strict
           node scripts/test-math-lab-25-release-intake.cjs --built
           node scripts/assemble-thpt-site.cjs
       - name: Actual full-page Chromium and WebKit at 320/390/820/1440 and Golden 5+1
@@ -1015,7 +1017,30 @@ jobs:
         run: |
           set -euo pipefail
           node scripts/test-thpt-release-impact.cjs --self-test
-          if [[ "${{ needs.release-scope.outputs.reason }}" == "OWNER_1091_BANK_DEPLOY_RECOVERY" ]]; then
+          if [[ "${{ needs.release-scope.outputs.reason }}" == "OWNER_1091_SGK_DEPLOY_RECOVERY" ]]; then
+            node scripts/test-thpt-release-impact.cjs --prove-sgk-deploy-recovery
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/46832767064" > "$RUNNER_TEMP/failed-deploy.json"
+            node -e 'const a=require(process.argv[1]),assert=require("node:assert/strict");assert.equal(a.head_sha,process.env.BASE_SHA);assert.equal(a.event,"push");assert.equal(a.status,"completed");assert.equal(a.conclusion,"failure")' "$RUNNER_TEMP/failed-deploy.json"
+            gh api "repos/$GITHUB_REPOSITORY/pulls/1150" > "$RUNNER_TEMP/approved-sgk-pr.json"
+            node -e 'const a=require(process.argv[1]),assert=require("node:assert/strict");assert.equal(a.merged,true);assert.equal(a.merge_commit_sha,process.env.BASE_SHA);assert.equal(a.head.sha,"d6de70cbb552506ada0403b912adaf694a2fef2b");assert.equal(a.base.sha,"e29ff0e16f18981d7453e12502196054c1ea8197")' "$RUNNER_TEMP/approved-sgk-pr.json"
+            export PR_HEAD="d6de70cbb552506ada0403b912adaf694a2fef2b"
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs?head_sha=$PR_HEAD&event=pull_request&per_page=100" > "$RUNNER_TEMP/bank-runs.json"
+            # Reuse the exact same proof script as the original approved release.
+            PR_HEAD="$PR_HEAD" RELEASE_REASON="OWNER_1091_SGK_PRODUCT_RELEASE" node - "$RUNNER_TEMP/bank-runs.json" <<'NODE'
+          const assert=require("node:assert/strict"),runs=require(process.argv[2]).workflow_runs;
+          const names=["THPT Shared Bank Topic Intake (no deploy)","Roadmap PR Quality","THPT Topic Knowledge shared math and tab QA (no deploy)","THPT Safe Main Push Deploy Scope QA (no deploy)","Scoped SGK Lesson Release QA (no deploy)","THPT R4 MkDocs Preview QA (no deploy)","THPT Topic01 source-locked release QA (NO DEPLOY)"];
+          if(process.env.BASE_SHA==="adbc133387097bffe529bed0d9f322c50eafc887"){
+            names.push("THPT Topic W1 CĐ02–05 Golden Release QA (NO DEPLOY)","THPT Topic W2 CĐ06–11 Golden Release QA (NO DEPLOY)","THPT Topic W3 CĐ12–15 Golden Release QA (NO DEPLOY)","THPT Topic W4 CĐ16–18 Golden Release QA (NO DEPLOY)","THPT Topic W5 CĐ19–22 Golden Integration QA (NO DEPLOY)");
+          }
+          const product=process.env.RELEASE_REASON==="OWNER_1091_SGK_PRODUCT_RELEASE";
+          if(product)names.push("G Learning branding QA","Math Lab 25 RELEASE intake QA (NO DEPLOY)","Skill assessment pilot QA");
+          for(const name of names){const r=runs.filter(r=>r.name===name&&r.head_sha===process.env.PR_HEAD&&r.event==="pull_request").sort((a,b)=>b.id-a.id)[0];assert(r&&r.status==="completed"&&r.conclusion==="success","Required exact PR QA missing: "+name);console.log("Verified "+name+" "+r.id)}
+          const browser=runs.filter(r=>r.name==="THPT R4 MkDocs Preview QA (no deploy)"&&r.head_sha===process.env.PR_HEAD&&r.event==="pull_request").sort((a,b)=>b.id-a.id)[0];
+          const jobs=JSON.parse(require("node:child_process").execFileSync("gh",["api","repos/"+process.env.GITHUB_REPOSITORY+"/actions/runs/"+browser.id+"/jobs?per_page=100"],{encoding:"utf8"})).jobs;
+          if(product){const job=jobs.find(j=>j.name==="Exercise bank product acceptance (no deploy)");assert(job?.conclusion==="success","Exact product job missing");for(const step of ["Verify release-only scope and canonical source boundary","Generate product projections; verify actual scoring and evidence before build","Build once and verify the assembled publication artifact","Real learner journeys on the same artifact (Chromium and WebKit)"])assert(job.steps.some(s=>s.name===step&&s.conclusion==="success"),"Product gate missing: "+step)}
+          else for(const engine of ["chromium","webkit"]){const job=jobs.find(j=>j.name==="Shared bank pre-cutover browser regression ("+engine+")");assert(job?.conclusion==="success"&&job.steps.some(s=>s.name==="Test real affected routes and public scoring API in isolated browser storage"&&s.conclusion==="success"),"Actual shared-bank browser gate missing: "+engine)}
+          NODE
+          elif [[ "${{ needs.release-scope.outputs.reason }}" == "OWNER_1091_BANK_DEPLOY_RECOVERY" ]]; then
             node scripts/test-thpt-release-impact.cjs --prove-bank-release-recovery
             if [[ "$BASE_SHA" == "553ecbe47491c190177535b0826436c735a77e02" ]]; then
               export APPROVED_BANK_HEAD="218d0b1f9766c2f0bc5ef6704788a1c53dd64857"
@@ -1059,7 +1084,7 @@ jobs:
         run: |
           set -euo pipefail
           python -m pip install --disable-pip-version-check mkdocs-material
-          if [[ "${{ needs.release-scope.outputs.reason }}" == "OWNER_1091_SGK_PRODUCT_RELEASE" ]]; then
+          if [[ "${{ needs.release-scope.outputs.reason }}" == "OWNER_1091_SGK_PRODUCT_RELEASE" || "${{ needs.release-scope.outputs.reason }}" == "OWNER_1091_SGK_DEPLOY_RECOVERY" ]]; then
             node scripts/qa-thpt-exercise-release.cjs generate "$RUNNER_TEMP/product-candidates"
             node scripts/qa-thpt-exercise-release.cjs build "$RUNNER_TEMP/product-candidates"
             node scripts/guard-w9-candidate-publication-r1.js --deploy
@@ -1067,7 +1092,7 @@ jobs:
             exit 0
           fi
           mkdocs build --strict
-          mkdocs build -f mkdocs.thpt-preview.yml --strict
+          SLM_SGK_PUBLIC_BANK=1 mkdocs build -f mkdocs.thpt-preview.yml --strict
           node scripts/test-thpt-topic01-release-intake.cjs --built
           node scripts/assemble-thpt-site.cjs
           python scripts/build-thpt-shared-exercise-projection.py --output "$RUNNER_TEMP/bank-release"
