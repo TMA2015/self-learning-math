@@ -326,7 +326,7 @@ async function browser(dir,baselineDir,engine){
 }
 
 const SGK_FLAGS=["--sgk-g10-chi","--sgk-g10-chii","--sgk-g10-end-batch","--sgk-g11-end-batch","--sgk-g12-end-batch","--sgk-g10-practice-batch","--sgk-g11-practice-batch","--sgk-g12-practice-batch","--sgk-g12-supplement-stage","--sgk-g11-supplement-stage","--sgk-g10-first-try-stage","--sgk-g11-first-try-stage","--sgk-written-library-stage","--sgk-g12-first-try-stage"];
-const SGK_PREVIEW_ENV=Object.fromEntries(["G12_FIRST_TRY","WRITTEN_LIBRARY","G11_FIRST_TRY","G10_FIRST_TRY","G11_SUPPLEMENT","G12_SUPPLEMENT","G10_CHI","G10_CHII","G10_END_BATCH","G11_END_BATCH","G12_END_BATCH","G10_PRACTICE_BATCH","G11_PRACTICE_BATCH","G12_PRACTICE_BATCH"].map(x=>["SLM_SGK_"+x+"_PREVIEW","1"]));
+const SGK_PREVIEW_ENV={SLM_SGK_PUBLIC_BANK:"1"};
 function releaseProfile(mode,dir){
  const exec=require("node:child_process").execFileSync,run=(cmd,args,env=process.env)=>exec(cmd,args,{stdio:"inherit",env});
  if(mode==="generate"){

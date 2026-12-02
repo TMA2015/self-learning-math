@@ -8,6 +8,10 @@ on:
 permissions:
   contents: write
 
+# All main publication lanes preserve the canonical SGK cutover.
+env:
+  SLM_SGK_PUBLIC_BANK: "1"
+
 jobs:
   release-scope:
     name: Decide site-impacting push (fail closed, no deployment)
