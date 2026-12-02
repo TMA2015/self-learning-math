@@ -1086,6 +1086,26 @@ function proveBankReleaseRecovery(){
  assert(isExactBankReleaseRecovery(changed,process.env.BASE_SHA),"Non-QA changes in recovery");
  console.log("PASS exact #1143 product tree and scoped intake; only four routing files differ");
 }
+// #1150 P1: deploy-only environment correction, no product/source/runtime change.
+const SGK_DEPLOY_RECOVERY_BASE="c3f6d72b211e919d9109c813cf3daeca0ae15c4b";
+const SGK_DEPLOY_APPROVED_HEAD="d6de70cbb552506ada0403b912adaf694a2fef2b";
+const SGK_DEPLOY_RECOVERY_FILES=new Set([".github/workflows/deploy.yml","scripts/test-thpt-release-impact.cjs",".github/workflows/thpt-topic-rw1-math-qa.yml"]);
+function isSgkDeployRecovery(files,base){
+ return base===SGK_DEPLOY_RECOVERY_BASE&&files.length===SGK_DEPLOY_RECOVERY_FILES.size&&new Set(files).size===files.length&&files.every(p=>SGK_DEPLOY_RECOVERY_FILES.has(p));
+}
+function proveSgkDeployRecovery(){
+ const git=(...args)=>require("node:child_process").execFileSync("git",args,{encoding:"utf8"}).trim();
+ assert.equal(process.env.BASE_SHA,SGK_DEPLOY_RECOVERY_BASE);
+ assert.equal(git("rev-parse",SGK_DEPLOY_APPROVED_HEAD+"^{tree}"),"01bddd083dd16f3e0a16f2326a2f68e2bbc0c812");
+ assert.equal(git("rev-parse",SGK_DEPLOY_RECOVERY_BASE+"^{tree}"),"01bddd083dd16f3e0a16f2326a2f68e2bbc0c812");
+ const delta=git("diff","--no-renames","--name-only",SGK_DEPLOY_APPROVED_HEAD,"HEAD").split("\n").filter(Boolean);
+ assert(isSgkDeployRecovery(delta,process.env.BASE_SHA),"Only exact deployment routing files may differ");
+ const workflow=git("show","HEAD:.github/workflows/deploy.yml");
+ assert(!/^  SLM_SGK_PUBLIC_BANK:/m.test(workflow),"SGK switch must not be global");
+ assert.equal((workflow.match(/SLM_SGK_PUBLIC_BANK=1 mkdocs build -f mkdocs\.thpt-preview\.yml --strict/g)||[]).length,10);
+ assert.equal((workflow.match(/mkdocs build -f mkdocs\.thpt-preview\.yml --strict/g)||[]).length,10);
+ console.log("PASS exact #1150 product tree preserved; only three deployment/QA routing files changed, THPT flag isolated");
+}
 // Owner P2 CĐ01: same exact affected scope on PR and main push.
 const BANK_UI_DELTA_FILES=new Set(["docs/assets/javascripts/thpt-topic01-release-tabs-v1.js","docs/assets/stylesheets/thpt-topic01-release-v1.css","scripts/test-thpt-shared-bank-intake-browser.cjs","scripts/test-thpt-release-impact.cjs",".github/workflows/deploy.yml"]);
 function isBankUiDelta(files){return files.length===BANK_UI_DELTA_FILES.size&&new Set(files).size===files.length&&files.every(p=>BANK_UI_DELTA_FILES.has(p));}
@@ -1308,6 +1328,7 @@ function classify(paths,{manual=false,base="",prIntake=false,sgkPilot=false,sgkP
   return {impact:"SCOPED_SHARED_BANK_INTAKE_PR",full_suite:"false",changed_lessons:"",reason:"OWNER_1091_PRE_CUTOVER_QA",sgk_pilot:"true"};
  if(sgkPilot&&(exactPaths(files,SGK_BANK_PILOT_FILES)||exactPaths(files,SGK_BANK_SCOPE_REPAIR_FILES)||exactPaths(files,SGK_BANK_LIVE_AUDIT_FILES)||exactPaths(files,SGK_G11_END_FILES)||exactPaths(files,SGK_G12_PRACTICE_FILES)||exactPaths(files,SGK_G12_SUPPLEMENT_FILES)))
   return {impact:"SCOPED_SHARED_BANK_INTAKE_PR",full_suite:"false",changed_lessons:"",reason:"OWNER_1091_PRE_CUTOVER_QA",sgk_pilot:"true"};
+ if(isSgkDeployRecovery(files,base))return {impact:"SCOPED_SHARED_BANK_RELEASE",full_suite:"false",changed_lessons:"",reason:"OWNER_1091_SGK_DEPLOY_RECOVERY"};
  if(isBankCacheDelta(files,base))return {impact:"SCOPED_SHARED_BANK_RELEASE",full_suite:"false",changed_lessons:"",reason:"OWNER_1091_BANK_DEPLOY_RECOVERY"};
  if(isTopicBankBatch(files))return {impact:"SCOPED_SHARED_BANK_RELEASE",full_suite:"false",changed_lessons:"",reason:"OWNER_1091_PRE_CUTOVER_QA"};
  if(isBankUiDelta(files)||isBankWrittenUi(files))return {impact:"SCOPED_SHARED_BANK_RELEASE",full_suite:"false",changed_lessons:"",reason:"OWNER_1091_PRE_CUTOVER_QA"};
@@ -2074,6 +2095,12 @@ function selfTest(){
  assert.equal(classify(writtenUi,{manual:true}).impact,"FULL");
  assert.notEqual(classify(writtenUi.slice(1)).impact,"SCOPED_SHARED_BANK_RELEASE");
  for(const p of ["mkdocs.yml","docs/assets/javascripts/firebase-gemini-v1.js","docs/assets/data/assessment/private.json","docs/thpt-preview/sgk/chuong-ii/bai-3.md"])assert.notEqual(classify([...writtenUi,p]).impact,"SCOPED_SHARED_BANK_RELEASE");
+ const sgkRecovery=[...SGK_DEPLOY_RECOVERY_FILES];
+ assert.equal(classify(sgkRecovery,{base:SGK_DEPLOY_RECOVERY_BASE}).reason,"OWNER_1091_SGK_DEPLOY_RECOVERY");
+ assert.notEqual(classify(sgkRecovery,{base:"0".repeat(40)}).impact,"SCOPED_SHARED_BANK_RELEASE");
+ assert.notEqual(classify(sgkRecovery.slice(1),{base:SGK_DEPLOY_RECOVERY_BASE}).impact,"SCOPED_SHARED_BANK_RELEASE");
+ assert.equal(classify(sgkRecovery,{base:SGK_DEPLOY_RECOVERY_BASE,manual:true}).impact,"FULL");
+ for(const p of ["hooks/topic_markdown_fixes.py","docs/assets/data/assessment/private.json","mkdocs.yml"])assert.notEqual(classify([...sgkRecovery,p],{base:SGK_DEPLOY_RECOVERY_BASE}).reason,"OWNER_1091_SGK_DEPLOY_RECOVERY");
  const recoveryBank=[...BANK_RELEASE_RECOVERY_FILES];
  assert.equal(classify(recoveryBank,{base:BANK_RELEASE_RECOVERY_BASE}).impact,"SCOPED_SHARED_BANK_RELEASE");
  assert.notEqual(classify(recoveryBank,{base:"0".repeat(40)}).impact,"SCOPED_SHARED_BANK_RELEASE");
@@ -2165,6 +2192,7 @@ if(require.main===module){
  else if(process.argv.includes("--prove-w3a-refresh"))proveW3aRefresh();
  else if(process.argv.includes("--prove-w2b-refresh"))proveW2bRefresh();
  else if(process.argv.includes("--prove-w2a-refresh"))proveW2aRefresh();
+ else if(process.argv.includes("--prove-sgk-deploy-recovery"))proveSgkDeployRecovery();
  else if(process.argv.includes("--prove-bank-release-recovery"))proveBankReleaseRecovery();
  else if(process.argv.includes("--prove-w1-recovery"))proveW1Recovery();
  else if(process.argv.includes("--prove-topic-w1-refresh"))proveTopicW1Refresh();
