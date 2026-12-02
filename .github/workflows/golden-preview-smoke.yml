@@ -1,0 +1,66 @@
+name: Golden preview smoke (no deploy)
+on:
+  push:
+    branches: [review/thpt-golden-ui-20261202]
+    paths: ['prototypes/thpt/preview/THPT_Golden_UI.html', '.github/workflows/golden-preview-smoke.yml']
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check the actual nine-page HTML preview only
+        shell: bash
+        run: |
+          npm install --prefix /tmp/golden-preview playwright mathjax@3.2.2
+          /tmp/golden-preview/node_modules/.bin/playwright install chromium
+          NODE_PATH=/tmp/golden-preview/node_modules node <<'JS'
+          const {chromium}=require("playwright"),assert=require("node:assert/strict"),path=require("node:path"),fs=require("node:fs"),{pathToFileURL}=require("node:url");
+          (async()=>{
+            const browser=await chromium.launch({headless:true});
+            try{
+              const page=await browser.newPage({viewport:{width:1440,height:900}});
+              const errors=[];page.on("pageerror",e=>errors.push(e.message));
+              await page.route("https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/**",async route=>{const u=new URL(route.request().url()),file=path.join("/tmp/golden-preview/node_modules/mathjax/es5",u.pathname.split("/es5/")[1]);if(fs.existsSync(file)&&fs.statSync(file).isFile())return route.fulfill({path:file,headers:{"access-control-allow-origin":"*"}});return route.abort()});
+              await page.goto(pathToFileURL(path.resolve("prototypes/thpt/preview/THPT_Golden_UI.html")).href);
+              const menu=page.locator("#golden-page"),status=page.locator("#golden-status"),frame=page.frameLocator("#golden-frame");
+              const open=async id=>{
+                await menu.selectOption(id);await frame.locator("html[data-golden-preview-ready='1']").waitFor({timeout:20000});
+                assert.equal(await status.textContent(),"Bản mẫu · dữ liệu thử, không lưu kết quả thật");
+                assert.equal(await frame.locator("article.md-content__inner").count(),1);
+                assert(await frame.locator("article h1").first().isVisible(),id);
+                const widths=await frame.locator("html").evaluate(n=>[n.scrollWidth,n.clientWidth]);assert(widths[0]<=widths[1]+3,id+" overflow "+widths);
+                console.log("PASS preview page "+id);
+              };
+              for(const id of ["chapter","b05","b06","sgk-practice","sgk-written","sgk-end","topic-knowledge","topic-practice","topic-end"]){
+                await open(id);
+                if(id.endsWith("-practice")){
+                  const cards=frame.locator("[data-golden-hub] > .thpt-r4-practice-lesson");
+                  assert.equal(await cards.count(),id==="sgk-practice"?4:3);
+                  await cards.first().locator(".thpt-r4-practice-open").click();
+                  const dialog=frame.locator("dialog[open]");await dialog.waitFor();
+                  const choice=dialog.locator("input[type=radio],input[type=checkbox]").first();await choice.check();
+                  const submit=dialog.locator(".thpt-r4-formative-submit");await submit.click();assert(await dialog.locator(".thpt-r4-formative-feedback").first().isVisible());
+                  await dialog.locator("[data-thpt-modal-close]").click();
+                }
+                if(id.endsWith("-end")){
+                  const root=frame.locator("[data-golden-end]"),nav=root.locator(".g10sc-jump-button"),submit=root.getByRole("button",{name:"Nộp bài",exact:true});
+                  assert.equal(await root.locator(".golden-end-instruction").count(),1);
+                  assert.equal(await root.locator("[data-cd01-bank-review]").count(),0);
+                  await submit.click();assert.equal(await root.locator("[data-cd01-bank-review]").count(),0);
+                  const count=await nav.count();
+                  for(let i=0;i<count;i++){await nav.nth(i).click();await root.locator("input[type=radio],input[type=checkbox]").first().check();}
+                  await submit.click();await root.locator("[data-cd01-bank-review]").waitFor();assert(await root.locator(".g10sc-report").isVisible());
+                }
+              }
+              await page.locator("#golden-width").selectOption("390");
+              for(const id of ["sgk-practice","topic-practice","sgk-end","topic-end"])await open(id);
+              assert.deepEqual(errors,[]);console.log("PASS isolated preview; no production changes");
+            }finally{await browser.close()}
+          })().catch(e=>{console.error(e.stack||e);process.exitCode=1});
+          JS
