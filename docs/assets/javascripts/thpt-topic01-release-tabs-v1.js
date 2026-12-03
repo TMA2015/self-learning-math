@@ -567,7 +567,7 @@ function initTopic01Practice(){
   const wrap=el("section","thpt-r4-practice-lesson");wrap.dataset.thptGrade="10";
   const header=el("div","thpt-r4-practice-lesson-header"),meta=el("div","");meta.append(el("p","thpt-r4-practice-class","Chuyên đề 01 · Nhóm "+(i+1)),el("h2","",g.title.replace(/^\d+\.\s*/,"")));header.append(el("span","thpt-r4-lesson-number",String(i+1)),meta);
   const inner=el("div","thpt-r4-practice-card-grid topic01-single-card"),card=el("section","thpt-r4-practice-card"),content=el("div","");content.append(el("p","",descriptions[i]),el("p","",g.items.length+" bài luyện tập"));
-  const button=el("button","thpt-r4-practice-open","✎ Luyện tập");button.type="button";button.dataset.topic01PracticeCard=String(i+1);card.append(content,button);inner.append(card);wrap.append(header,inner);grid.append(wrap);return button;
+  const button=el("button","thpt-r4-practice-open","✎ Luyện tập");button.type="button";button.dataset.topic01PracticeCard=String(i+1);card.append(content,button);inner.append(card);wrap.append(header,inner);grid.append(wrap);if(preview){grid.dataset.slmPracticeHub="1";bankPracticeTile(card,button,String(i+1),"CĐ01 · Nhóm "+(i+1),g.title.replace(/^\d+\.\s*/,""),g.items.length)}return button;
  });
  const dialog=el("dialog","thpt-r4-practice-dialog topic01-practice-dialog");dialog.dataset.topic01GoldenDialog="1";dialog.setAttribute("aria-label","Luyện tập Chuyên đề 01");
  const bar=el("div","thpt-r4-modal-top"),badge=el("span","thpt-r4-modal-lesson-badge","1"),heading=el("div","thpt-r4-modal-heading"),title=el("h2","");
@@ -665,6 +665,20 @@ function bankOpenKnowledgeOutcome(layout){
  const outer=target.closest(".thpt-r4-knowledge-module-panel"),sub=target.closest(".thpt-r4-knowledge-content-panel");
  for(const panel of [outer,sub])if(panel?.id)[...layout.querySelectorAll("[aria-controls]")].find(b=>b.getAttribute("aria-controls")===panel.id)?.click();
 }
+// R3 standard practice tiles, preserving the existing trigger and its listeners.
+// Only known canonical, ordinary practice hubs; no mixed/supplement route changes.
+function bankPracticeTile(card,button,number,label,title,count){
+ if(!card||!button||!title||!Number.isInteger(count)||count<1)throw Error("R3_PRACTICE_TILE_INPUT");
+ const wrapper=card.closest(".thpt-r4-practice-lesson"),header=wrapper?.querySelector(":scope > .thpt-r4-practice-lesson-header");
+ if(!header)throw Error("R3_PRACTICE_TILE_HEADER");
+ const head=el("div","slm-r3-tile-head"),meta=el("div","");
+ meta.append(el("small","slm-r3-tile-meta",label),el("h3","slm-r3-tile-title",title));
+ head.append(el("span","slm-r3-tile-number",number),meta);
+ const foot=el("div","slm-r3-tile-foot");button.textContent="Luyện tập";
+ foot.append(el("span","slm-r3-tile-count",count+" câu"),button);
+ card.replaceChildren(head,foot);card.dataset.slmPracticeTile="1";
+ header.hidden=true; // Keep original heading for modal title/legacy references.
+}
 function bankMountPractice({first,last,nodes,renderSourceDisclosure}){
  const golden=window.THPT_GOLDEN_RUNTIME;
  if(!golden?.bindDialog||!golden?.bindPager||!golden?.renderNav||!golden?.publicOnly)throw Error("TOPIC_GOLDEN_RUNTIME_MISSING");
@@ -710,7 +724,7 @@ function bankMountPractice({first,last,nodes,renderSourceDisclosure}){
   const inner=el("div","thpt-r4-practice-card-grid topic01-single-card"),card=el("section","thpt-r4-practice-card"),desc=el("div","");
   desc.append(el("p","","Tự làm rồi kiểm tra kết quả và cách giải."),el("p","",g.items.length+" bài luyện tập"));
   const open=el("button","thpt-r4-practice-open","✎ Luyện tập");open.type="button";open.dataset.topicW1PracticeCard=String(i+1);
-  card.append(desc,open);inner.append(card);wrap.append(header,inner);grid.append(wrap);return open;
+  card.append(desc,open);inner.append(card);wrap.append(header,inner);grid.append(wrap);grid.dataset.slmPracticeHub="1";bankPracticeTile(card,open,String(i+1),bankTopic+" · Nhóm "+(i+1),g.title.replace(/^\d+\.\s*/,""),g.items.length);return open;
  });
  const dialog=el("dialog","thpt-r4-practice-dialog topic01-practice-dialog topic-w1-practice-dialog");
  dialog.dataset.topicW1Dialog="1";dialog.setAttribute("aria-label","Luyện tập Chuyên đề "+bankTopic.slice(2));
@@ -891,6 +905,12 @@ function initSgkBank(){
    const shell=g.trigger.closest(".thpt-r4-practice-card"),small=shell.querySelector("small"),count=[...shell.querySelectorAll("p")].find(n=>/^\d+ câu/.test(n.textContent.trim()));
    if(small)small.textContent="Luyện tập · Ghi nhận kết quả học tập";
    if(count)count.textContent=g.rows.length+(g.role==="CORE"?" câu cơ bản":" câu luyện tập/vận dụng");
+  }
+  root.dataset.slmPracticeHub="1";
+  for(const g of groups){
+   const card=g.trigger.closest(".thpt-r4-practice-card");
+   const title=card.closest(".thpt-r4-practice-lesson").querySelector("h2").textContent.trim();
+   bankPracticeTile(card,g.trigger,g.lesson,"Bài "+g.lesson+" · "+(g.role==="CORE"?"Core":"Luyện tập"),title,g.rows.length);
   }
   const dialog=el("dialog","thpt-r4-practice-dialog topic01-practice-dialog topic-w1-practice-dialog");dialog.dataset.sgkBankDialog="1";dialog.setAttribute("aria-label","Luyện tập Toán "+grade+" Chương "+label);
   const bar=el("div","thpt-r4-modal-top"),badge=el("span","thpt-r4-modal-lesson-badge","1"),heading=el("div","thpt-r4-modal-heading"),title=el("h2");

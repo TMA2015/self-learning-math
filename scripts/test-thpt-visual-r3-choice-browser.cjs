@@ -124,6 +124,54 @@ async function geometry(group){
    assert.equal(await readEvidence(page),before,spec[0]+" layout/selection must not create evidence");
    if(spec[2]==="end")assert.equal(await target.locator("[data-cd01-bank-review]").count(),0,spec[0]+" no pre-submit answer");
   }
+  // Same approved tile geometry for ordinary SGK and Topic hubs.
+  const hubs=[
+   ["sgk/chuong-iii/luyen-tap/","THPT-G10-B05-C01"],
+   ["sgk/lop-11/chuong-iv/luyen-tap/",null],
+   ["chuyen-de/cd01/luyen-tap/","THPT-G10-B01-C01"],
+   ["chuyen-de/cd02/luyen-tap/","THPT-G10-B03-C01"]
+  ];
+  let tileChecks=0;
+  for(const [route,firstId] of hubs){
+   assert((await page.goto(new URL("thpt-preview/"+route,base).href,{waitUntil:"domcontentloaded"}))?.ok());
+   const hub=page.locator('[data-slm-practice-hub="1"]');
+   await hub.waitFor({state:"visible",timeout:20000});
+   for(const theme of ["default","slate"]){
+    await page.locator("body").evaluate((n,t)=>n.setAttribute("data-md-color-scheme",t),theme);
+    for(const width of [1440,820,390]){
+     await page.setViewportSize({width,height:900});
+     const geo=await hub.evaluate(root=>{
+      const bounds=root.getBoundingClientRect(),cards=[...root.querySelectorAll('[data-slm-practice-tile="1"]')];
+      return {width:bounds.width,overflow:document.documentElement.scrollWidth>innerWidth+2,cards:cards.map(c=>{
+       const r=c.getBoundingClientRect(),h=c.querySelector(".slm-r3-tile-head"),n=c.querySelector(".slm-r3-tile-number"),b=c.querySelector("button"),br=b.getBoundingClientRect(),style=getComputedStyle(c);
+       return {x:r.x,y:r.y,w:r.width,h:r.height,head:h.getBoundingClientRect().height,num:n.getBoundingClientRect().width,buttonH:br.height,buttonW:br.width,rightGap:r.right-br.right,padding:style.paddingTop,radius:style.borderRadius,title:c.querySelector(".slm-r3-tile-title").textContent,count:c.querySelector(".slm-r3-tile-count").textContent,button:b.textContent,overflow:c.scrollWidth>c.clientWidth+2};
+      })};
+     });
+     assert(geo.cards.length>=2,route);
+     assert(!geo.overflow,route+" page overflow");
+     const expectedWidth=(geo.width-(width>760?14:0))/(width>760?2:1);
+     for(const card of geo.cards){
+      const msg=route+" "+theme+" "+width+" "+JSON.stringify(card);
+      assert(Math.abs(card.w-expectedWidth)<2,msg);
+      assert.equal(card.padding,"16px",msg);assert.equal(card.radius,"10px",msg);
+      assert(Math.abs(card.buttonH-42)<1&&Math.abs(card.num-36)<1,msg);
+      assert(width<=760||card.head>=77,msg);
+      assert(Math.abs(card.rightGap-17)<2,msg);
+      assert(card.buttonW<=card.w-32+1&&card.buttonW>=Math.min(124,card.w-34)-1,msg);
+      assert(card.title.trim()&&/^\d+ câu$/.test(card.count)&&card.button==="Luyện tập"&&!card.overflow,msg);
+     }
+     tileChecks++;
+    }
+   }
+   const first=hub.locator('[data-slm-practice-tile="1"] button').first();
+   await first.click();
+   const dialog=page.locator("dialog[open]");await dialog.waitFor({state:"visible"});
+   const item=dialog.locator("[data-thpt-canonical-item]").first();await item.waitFor({state:"visible"});
+   if(firstId)assert.equal(await item.getAttribute("data-thpt-canonical-item"),firstId,route);
+   await dialog.locator("[data-thpt-modal-close]").click();await dialog.waitFor({state:"hidden"});
+   assert(await first.evaluate(n=>document.activeElement===n),route+" restores focus");
+  }
+  console.log("PASS R3 shared practice tile geometry and launch "+engine+" "+tileChecks+" viewport/theme checks");
   assert.deepEqual([...observed].sort((a,b)=>a-b),[1,2,4],"actual routes must exercise every approved layout");
   assert.deepEqual(errors,[]);
   console.log("PASS R3 public choice geometry "+engine+" "+checks+" viewport/theme checks; not full release acceptance");
