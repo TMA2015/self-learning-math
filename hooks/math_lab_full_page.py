@@ -91,6 +91,17 @@ def on_post_page(output: str, page, config, **kwargs) -> str:
         if model.count(bad) != 1 or model.count(good) != 0:
             raise RuntimeError("Unexpected CĐ04 exponent label; review source before rendering")
         model = model.replace(bad, good, 1)
+    # Owner-approved R3 text-only presentation delta. Check signed source
+    # above first, leave all standalone authoring/release assets intact.
+    if slug == "slm-top02-quadratic-01":
+        redundant = (
+            '<p class="sub">Tự dự đoán trước · Thao tác bằng thanh trượt · Quan sát hình và các giá trị · Giải thích kết quả</p>',
+            '<p class="small">Hoạt động khám phá công khai, không phải đề Tự kiểm tra độc lập. Không ghi điểm, không cập nhật Skill Mastery và không chứa đề/đáp án RD1 kín. Chỉ một mô hình trên mỗi vị trí học, không có tab hành trình mới.</p>',
+        )
+        for paragraph in redundant:
+            if model.count(paragraph) != 1:
+                raise RuntimeError("Unexpected CĐ02 R3 presentation source: " + slug)
+            model = model.replace(paragraph, "", 1)
     wrapper = wrapper_path.read_text(encoding="utf-8")
     if wrapper.count('<iframe') != 1 or wrapper.count('href="../../"') != 2:
         raise RuntimeError("Legacy Math Lab wrapper context changed: " + slug)

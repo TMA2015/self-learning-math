@@ -7,7 +7,7 @@ on:
       - '.github/workflows/thpt-visual-r3-pilot-qa.yml'
       - 'docs/assets/javascripts/thpt-topic01-release-tabs-v1.js'
       - 'docs/assets/stylesheets/thpt-topic01-release-v1.css'
-      - 'docs/assets/math-lab/models/SLM-TOP02-QUADRATIC-01.html'
+      - 'hooks/math_lab_full_page.py'
       - 'scripts/test-thpt-visual-r3-*-browser.cjs'
 permissions:
   contents: read
@@ -43,17 +43,15 @@ jobs:
             '.github/workflows/thpt-visual-r3-pilot-qa.yml',
             'docs/assets/javascripts/thpt-topic01-release-tabs-v1.js',
             'docs/assets/stylesheets/thpt-topic01-release-v1.css',
-            'docs/assets/math-lab/models/SLM-TOP02-QUADRATIC-01.html',
+            'hooks/math_lab_full_page.py',
             'scripts/test-thpt-visual-r3-choice-browser.cjs',
             'scripts/test-thpt-visual-r3-knowledge-browser.cjs'
           ].sort();
           assert.deepEqual(git('diff','--no-renames','--name-only',base,'HEAD').split('\n').filter(Boolean).sort(),expected,'Unexpected scope; no build');
-          const model=expected.find(p=>p.includes('QUADRATIC'));
-          const before=git('show',base+':'+model),after=fs.readFileSync(model,'utf8').trim();
-          const removals=['<p class="sub">Tự dự đoán trước · Thao tác bằng thanh trượt · Quan sát hình và các giá trị · Giải thích kết quả</p>','<p class="small">Hoạt động khám phá công khai, không phải đề Tự kiểm tra độc lập. Không ghi điểm, không cập nhật Skill Mastery và không chứa đề/đáp án RD1 kín. Chỉ một mô hình trên mỗi vị trí học, không có tab hành trình mới.</p>'];
-          let predicted=before;for(const r of removals){assert.equal(predicted.split(r).length,2);predicted=predicted.replace(r,'')}
-          assert.equal(after,predicted.trim());
-          console.log('PASS exact pilot paths, all canonical/assessment files unchanged, Math Lab text-only delta');
+          const model='docs/assets/math-lab/models/SLM-TOP02-QUADRATIC-01.html';
+          assert.equal(git('rev-parse','HEAD:'+model),'25485efbf1a1abe6cf05ee839b76b1b37417ef66','Signed release asset must be restored');
+          assert.equal(git('rev-parse',base+':'+model),git('rev-parse','HEAD:'+model));
+          console.log('PASS exact pilot paths, all canonical/assessment/model assets unchanged');
           NODE
           node --check scripts/test-thpt-visual-r3-choice-browser.cjs
           node --check scripts/test-thpt-visual-r3-knowledge-browser.cjs
@@ -62,6 +60,19 @@ jobs:
           python -m pip install --disable-pip-version-check mkdocs-material
           node scripts/qa-thpt-exercise-release.cjs generate "$RUNNER_TEMP/r3-candidates"
           node scripts/qa-thpt-exercise-release.cjs build "$RUNNER_TEMP/r3-candidates"
+          node scripts/test-math-lab-25-release-intake.cjs --built
+          node - <<'NODE'
+          const fs=require('node:fs'),assert=require('node:assert/strict');
+          const asset=fs.readFileSync('docs/assets/math-lab/models/SLM-TOP02-QUADRATIC-01.html','utf8');
+          const scripts=s=>[...s.matchAll(/<script\b[^>]*>[\s\S]*?<\/script>/g)].map(m=>m[0]);
+          const removed=["<p class=\"sub\">Tự dự đoán trước · Thao tác bằng thanh trượt · Quan sát hình và các giá trị · Giải thích kết quả</p>","<p class=\"small\">Hoạt động khám phá công khai, không phải đề Tự kiểm tra độc lập. Không ghi điểm, không cập nhật Skill Mastery và không chứa đề/đáp án RD1 kín. Chỉ một mô hình trên mỗi vị trí học, không có tab hành trình mới.</p>"];
+          for(const dir of ['site','site-thpt-preview']){
+            const view=fs.readFileSync(dir+'/thpt-preview/math-lab/models/slm-top02-quadratic-01/index.html','utf8');
+            for(const p of removed){assert(asset.includes(p));assert(!view.includes(p),'R3 redundant text remains');}
+            assert.deepEqual(scripts(view),scripts(asset),'Math Lab script bytes changed');
+          }
+          console.log('PASS CĐ02 composed text-only change, exact model engine, both builds');
+          NODE
       - name: Targeted real browser checks (choice and hierarchy only)
         run: |
           npm install --no-save playwright@1.56.1 mathjax@3.2.2
