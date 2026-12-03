@@ -129,7 +129,7 @@ async function geometry(group){
    ["sgk/chuong-iii/luyen-tap/","THPT-G10-B05-C01"],
    ["sgk/lop-11/chuong-iv/luyen-tap/",null],
    ["chuyen-de/cd01/luyen-tap/","THPT-G10-B01-C01"],
-   ["chuyen-de/cd02/luyen-tap/","THPT-G10-B03-C01"]
+   ["chuyen-de/cd02/luyen-tap/","THPT-TOP02-ADD01"]
   ];
   let tileChecks=0;
   for(const [route,firstId] of hubs){
