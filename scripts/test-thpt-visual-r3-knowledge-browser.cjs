@@ -1,0 +1,80 @@
+"use strict";
+// R01 visual hierarchy delta: run only against actual built candidate on loopback.
+const assert=require("node:assert/strict"),fs=require("node:fs"),path=require("node:path");
+const {chromium,webkit}=require("playwright");
+const base=new URL(process.env.SLM_R3_BASE||"http://127.0.0.1:8765/");
+assert(["127.0.0.1","localhost","[::1]"].includes(base.hostname)&&base.protocol==="http:");
+const engine=process.env.SLM_R3_ENGINE||"chromium";assert(["chromium","webkit"].includes(engine));
+const specs=[
+ {cd:"02",group:"1",outcome:"TOP02-O01",item:"THPT-TOP02-KFT01",anchor:"11-bien-oi-bat-phuong-trinh",title:"Biến đổi bất phương trình",links:["THPT-TOP02-ADD01"]},
+ {cd:"18",group:"8",outcome:"TOP18-O23",item:"THPT-TOP18-T23",anchor:"81-mat-cat-va-khoang-cach-en-mat-cau",title:"Mặt cắt và khoảng cách đến mặt cầu",links:["THPT-G12-B14-C07","THPT-TOP18-P23"]}
+];
+(async()=>{
+ const browser=await ({chromium,webkit}[engine]).launch({headless:true});let checks=0;
+ try{for(const width of [390,820,1440]){
+  const ctx=await browser.newContext({viewport:{width,height:900}});
+  try{
+   await ctx.route("**/*",r=>{
+    const u=new URL(r.request().url());if(u.origin===base.origin)return r.continue();
+    const prefix="/npm/mathjax@3/es5/";
+    if(u.origin==="https://cdn.jsdelivr.net"&&u.pathname.startsWith(prefix)){
+     const rel=u.pathname.slice(prefix.length);
+     if(/^[A-Za-z0-9_./-]+$/.test(rel)&&!rel.split("/").includes("..")){
+      const file=path.resolve("node_modules/mathjax/es5",rel);if(fs.existsSync(file)&&fs.statSync(file).isFile())return r.fulfill({path:file});
+     }
+    }return r.abort();
+   });
+   const page=await ctx.newPage(),errors=[];
+   page.on("pageerror",e=>errors.push(e.message));
+   page.on("console",m=>{if(m.type()==="error"&&/HOLD|TOPIC_|GOLDEN_RUNTIME/.test(m.text()))errors.push(m.text())});
+   for(const s of specs){
+    const url=new URL("thpt-preview/chuyen-de/cd"+s.cd+"/kien-thuc/",base);url.searchParams.set("outcome",s.outcome);
+    assert((await page.goto(url.href,{waitUntil:"domcontentloaded"}))?.ok());
+    const item=page.locator('[data-cd01-first-try="'+s.outcome+'"][data-thpt-canonical-item="'+s.item+'"]');
+    await item.waitFor({state:"visible",timeout:20000});
+    const module=page.locator('[data-topic-w1-module-panel="'+s.group+'"]');
+    const rail=module.locator(".thpt-r4-knowledge-subtabs");
+    const heading=module.locator("#"+s.anchor);
+    assert.equal(await heading.innerText(),s.title);
+    assert.equal(await heading.isVisible(),true);
+    assert.equal(await rail.isVisible(),false);
+    assert.equal(await module.getAttribute("data-slm-singleton-knowledge"),"1");
+    assert.equal(await heading.count(),1);
+    // Keep old heading/target ID and original FirstTry item binding.
+    const payload=await page.locator("#slm-topic-public-bank").evaluate(n=>JSON.parse(n.textContent));
+    const row=payload.placements["TOPIC:CD"+s.cd+":KNOWLEDGE_FIRST_TRY"].find(p=>p.outcome_id===s.outcome);
+    assert.equal(row.item_id,s.item);
+    assert.deepEqual(row.candidate_use.related_practice_item_ids,s.links);
+    const storage=()=>page.evaluate(()=>localStorage.getItem(window.RoadmapLearnerEvidence.storageKey));
+    const before=await storage();
+    await item.locator('details[data-cd01-disclosure="solution"] summary').click();
+    const review=item.locator("[data-cd01-bank-review]");
+    await review.waitFor({state:"visible"});
+    assert((await review.innerText()).includes("Kiến thức mục "+s.group));
+    assert(!(await review.innerText()).includes("Kiến thức "+s.group+".1"));
+    assert.deepEqual(await review.locator("[data-cd01-d6-target]").evaluateAll(nodes=>nodes.map(n=>({id:n.dataset.cd01D6Target,href:n.getAttribute("href")}))),s.links.map(id=>({id,href:"../luyen-tap/?item="+encodeURIComponent(id)})));
+    assert.equal(await storage(),before,"reveal must not record an attempt");
+    const modules=page.locator(".thpt-r4-knowledge-modules button");
+    const other=page.locator('[data-topic-w1-module-tab]:not([data-topic-w1-module-tab="'+s.group+'"])').first();
+    assert(await modules.count()>1);await other.click();
+    const active=page.locator(".thpt-r4-knowledge-module-panel:not([hidden])");
+    assert.equal(await active.count(),1);
+    const otherRail=active.locator(".thpt-r4-knowledge-subtabs");
+    assert(await otherRail.locator("button").count()>1);
+    await otherRail.locator("button").last().click();
+    assert.equal(await active.locator(".thpt-r4-knowledge-content-panel:not([hidden])").count(),1);
+    await page.locator('[data-topic-w1-module-tab="'+s.group+'"]').click();
+    await item.waitFor({state:"visible"});
+    assert.equal(await rail.isVisible(),false);
+    for(const theme of ["default","slate"]){
+     await page.locator("body").evaluate((n,t)=>n.setAttribute("data-md-color-scheme",t),theme);
+     assert(await item.isVisible());assert.equal(await rail.isVisible(),false);
+     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
+     checks++;
+    }
+   }
+   assert.deepEqual(errors,[]);
+  }finally{await ctx.close()}
+ }}finally{await browser.close()}
+ console.log("PASS R3 singleton knowledge actual route delta "+engine+" "+checks+" checks; not full release acceptance");
+})().catch(e=>{console.error(e.stack||e);process.exitCode=1});
