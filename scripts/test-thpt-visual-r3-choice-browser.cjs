@@ -65,7 +65,13 @@ async function geometry(group){
   const overlaps=rows.some(r=>r.boxes.some((b,i)=>i>0&&b.x<r.boxes[i-1].right-1));
   const cols=Math.max(...rows.map(r=>r.boxes.length),0);
   const css=getComputedStyle(g);
-  return {cols,declared:css.gridTemplateColumns.split(/\s+/).filter(Boolean).length,count:labels.length,
+  // Chromium fieldset may return the functional repeat() serialization,
+  // while div/WebKit return resolved pixel tracks. Count tracks, not words.
+  const trackCSS=css.gridTemplateColumns.trim();
+  const repeat=/^repeat\(\s*(\d+)\s*,\s*minmax\(\s*0(?:px)?\s*,\s*1fr\s*\)\s*\)$/.exec(trackCSS);
+  const declared=repeat?Number(repeat[1]):/^\d+(?:\.\d+)?px(?:\s+\d+(?:\.\d+)?px)*$/.test(trackCSS)?trackCSS.split(/\s+/).length:0;
+  const policy=Number(g.style.getPropertyValue("--slm-answer-cols"));
+  return {cols,declared,policy,trackCSS,count:labels.length,
    outside:boxes.some(b=>b.x<rect.x-2||b.right>rect.right+2||b.w<=0||b.h<40),
    clip:boxes.some(b=>b.clip),overlaps,pageOverflow:document.documentElement.scrollWidth>innerWidth+2,
    values:labels.map(n=>n.querySelector("input")?.value),checked:labels.filter(n=>n.querySelector("input:checked")).map(n=>n.querySelector("input").value)};
@@ -107,6 +113,7 @@ async function geometry(group){
      const a=await geometry(group);const msg=spec[0]+" "+theme+" "+width+" "+JSON.stringify(a);
      assert([1,2,4].includes(a.cols),msg);
      assert.equal(a.cols,a.declared,msg);
+     assert.equal(a.cols,a.policy,msg);
      assert(!a.outside&&!a.clip&&!a.overlaps&&!a.pageOverflow,msg);
      assert.deepEqual(a.values,start.values,msg);
      assert.deepEqual(a.checked,checked.checked,msg);

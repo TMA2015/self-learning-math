@@ -34,7 +34,7 @@ const specs=[
     await item.waitFor({state:"visible",timeout:20000});
     const module=page.locator('[data-topic-w1-module-panel="'+s.group+'"]');
     const rail=module.locator(".thpt-r4-knowledge-subtabs");
-    const heading=module.locator("#"+s.anchor);
+    const heading=module.locator('[id="'+s.anchor+'"]');
     assert.equal(await heading.innerText(),s.title);
     assert.equal(await heading.isVisible(),true);
     assert.equal(await rail.isVisible(),false);
