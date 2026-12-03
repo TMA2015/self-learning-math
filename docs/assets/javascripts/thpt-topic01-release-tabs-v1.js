@@ -309,6 +309,37 @@ const bankChoices=(root,item,selected,onChange,disabled=false,sgkEnd=false)=>{
  for(const o of item.options){const label=el("label",sgkEnd?"g10sc-choice":"thpt-r4-formative-choice"),input=el("input");input.type=item.interaction.type==="MULTIPLE_CHOICE"?"checkbox":"radio";input.name="cd01-"+item.item_id;input.value=o.id;input.checked=selected.includes(o.id);input.disabled=disabled;const text=el("div","cd01-choice-text");bankRich(text,o.id+". "+o.text);label.append(input,text);group.append(label);input.addEventListener("change",()=>onChange([...group.querySelectorAll("input:checked")].map(n=>n.value)))}
  root.append(group);bankChoiceLayout(group);return group;
 };
+// R3 display numbering: retain signed source headings, outcome IDs and old anchors.
+const singletonKnowledgeRefs=Object.freeze({
+ CD02:{number:"1",item:"THPT-TOP02-KFT01",title:"Biến đổi bất phương trình"},
+ CD18:{number:"8",item:"THPT-TOP18-T23",title:"Mặt cắt và khoảng cách đến mặt cầu"}
+});
+function singletonKnowledgeReference(item,value){
+ const spec=!sgkActive()&&singletonKnowledgeRefs[bankTopic];
+ if(!spec||item.item_id!==spec.item||typeof value!=="string")return value;
+ return value.replaceAll("Kiến thức "+spec.number+".1","Kiến thức mục "+spec.number);
+}
+function normalizeSingletonKnowledge(layout){
+ const spec=singletonKnowledgeRefs[bankTopic];
+ for(const module of layout.querySelectorAll(".thpt-r4-knowledge-module-panel")){
+  const wrapper=module.querySelector(":scope > .thpt-r4-knowledge-subgroup");
+  if(!wrapper)continue;
+  const panels=wrapper.querySelectorAll(":scope > .thpt-r4-knowledge-content-panel");
+  if(panels.length!==1)continue;
+  const rail=wrapper.querySelector(":scope > .thpt-r4-knowledge-subtabs"),panel=panels[0];
+  const heading=panel.querySelector(":scope > h3");
+  // Do not flatten an unreviewed singleton merely because it has one child.
+  if(!spec||module.dataset.topicW1ModulePanel!==spec.number||!heading||heading.textContent.trim()!==spec.number+".1. "+spec.title||!rail||rail.children.length!==1)continue;
+  // The legacy anchor and hidden programmatic tab remain valid for D6 links.
+  heading.textContent=spec.title;
+  rail.hidden=true;
+  rail.style.setProperty("display","none","important");
+  panel.hidden=false;
+  panel.setAttribute("role","region");
+  if(heading.id)panel.setAttribute("aria-labelledby",heading.id);
+  module.dataset.slmSingletonKnowledge="1";
+ }
+}
 const bankReview=(root,item,result,placement=null,includeLink=true,sgkEnd=false,skin=null)=>{
  const review=el("section",skin?skin+"-answer":sgkEnd?"g10sc-review":"thpt-r4-formative-reveal");review.dataset.cd01BankReview="1";
  if(result!==undefined)review.append(el("p",sgkEnd?"g10sc-verdict":"thpt-r4-formative-feedback",result?"Đúng!":"Chưa đúng."));
@@ -316,11 +347,11 @@ const bankReview=(root,item,result,placement=null,includeLink=true,sgkEnd=false,
  if(item.exercise_type==="WRITTEN"){
   for(const part of writtenSections(item.worked_solution))if(part.kind!=="hint"&&(part.label||part.body.trim()))review.append(bankWrittenSection(part));
  }else{
-  const body=bankTopic==="CD01"?writtenLayout(item.worked_solution,false,true):item.worked_solution;
+  const body=bankTopic==="CD01"?writtenLayout(item.worked_solution,false,true):singletonKnowledgeReference(item,item.worked_solution);
   const section=el("div");if(bankTopic==="CD01")section.dataset.cd01ExerciseSolution="1";
   review.append(bankRich(section,"**Lời giải:**"+(body!==item.worked_solution?"\n\n":"\n")+body));
  }
- const remediation=placement?.candidate_use?.remediation||item.remediation;
+ const remediation=singletonKnowledgeReference(item,placement?.candidate_use?.remediation||item.remediation);
  if(remediation)review.append(bankRich(el("div"),"**Kiểm lỗi:** "+remediation));
  if(sgkActive()&&item.exercise_type==="INTERACTIVE"){
   if(item.check_again)review.append(bankRich(el("div"),"**Kiểm lại:** "+item.check_again));
@@ -626,6 +657,7 @@ function bankMountKnowledge(layout){
  }
 }
 function bankOpenKnowledgeOutcome(layout){
+ normalizeSingletonKnowledge(layout);
  const wanted=new URLSearchParams(location.search).get("outcome");
  if(!wanted||!/^[A-Z0-9_-]+$/.test(wanted))return;
  const target=[...layout.querySelectorAll("[data-cd01-first-try]")].find(n=>n.dataset.cd01FirstTry===wanted);
