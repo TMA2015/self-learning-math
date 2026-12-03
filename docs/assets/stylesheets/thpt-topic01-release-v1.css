@@ -107,3 +107,20 @@ body[data-md-color-scheme="slate"] [data-cd01-bank-version] .cd01-submit-row .th
 [data-cd01-bank-version] .thpt-r4-formative-reveal>div:first-child>p:first-child{margin-top:0}
 [data-cd01-bank-version] .thpt-r4-formative-reveal>div:last-child>p:last-child{margin-bottom:0}
 [data-cd01-bank-active="selfcheck"] .g10sc-body>[data-cd01-bank-review]{margin:8px 0 0;padding:12px 14px;border:1px solid var(--md-default-fg-color--lightest);border-radius:8px;background:var(--md-code-bg-color);overflow-wrap:anywhere}
+
+/* Visual R3 pilot: shared public bank answer group, independent of SGK/Topic skin. */
+[data-slm-answer-layout="1"]{
+ display:grid!important;grid-template-columns:repeat(var(--slm-answer-cols,1),minmax(0,1fr));
+ gap:7px!important;box-sizing:border-box;min-inline-size:0;width:100%;max-width:100%;
+}
+[data-slm-answer-layout="1"]>:is(p,legend){grid-column:1/-1}
+[data-slm-answer-layout="1"]>label{
+ box-sizing:border-box;display:flex;align-items:center;min-width:0;max-width:100%;
+ width:100%;min-height:42px;padding:7px 10px;gap:8px;white-space:normal;overflow-wrap:anywhere;
+}
+[data-slm-answer-layout="1"]>label>input{flex:none}
+[data-slm-answer-layout="1"]>label>.cd01-choice-text{min-width:0;flex:1;overflow-wrap:anywhere}
+[data-slm-answer-layout="1"]>label .cd01-choice-text mjx-container{max-width:100%;overflow-x:auto}
+@media(max-width:480px){
+ [data-slm-answer-layout="1"]>label{padding:7px 6px;gap:5px}
+}

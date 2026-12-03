@@ -264,12 +264,50 @@ const bankWrittenSection=(part)=>{
  return node;
 };
 const bankSubmissionId=()=>{const bytes=new Uint8Array(16);crypto.getRandomValues(bytes);return "thpt-"+(sgkActive()?"sgk-g"+sgkRoute.grade+"-"+sgkRoute.chapter.toLowerCase().replace(/_/g,"-"):bankTopic.toLowerCase())+"-"+Array.from(bytes,b=>b.toString(16).padStart(2,"0")).join("")};
+// Visual R3: one presentation policy for canonical public answer groups.
+// Preserve native inputs, option order, callbacks and scorer. No evidence writes.
+const bankChoiceLayout=group=>{
+ group.dataset.slmAnswerLayout="1";
+ let frame=0;
+ const labels=()=>[...group.children].filter(n=>n.tagName==="LABEL");
+ const measure=()=>{
+  frame=0;
+  if(!group.isConnected){resize.disconnect();mathChanges.disconnect();return}
+  const width=group.clientWidth,opts=labels();
+  if(!width)return;
+  let cols=1;
+  if(opts.length===4&&!opts.some(n=>n.querySelector('mjx-container[display="true"],table,img,br'))){
+   const widths=opts.map(n=>{
+    const original=n.getAttribute("style");
+    n.style.setProperty("width","max-content","important");
+    n.style.setProperty("max-width","none","important");
+    n.style.setProperty("white-space","nowrap","important");
+    const rect=n.getBoundingClientRect();
+    const size=Math.max(rect.width,n.scrollWidth+2);
+    if(original===null)n.removeAttribute("style");else n.setAttribute("style",original);
+    return size;
+   });
+   const max=Math.max(...widths),gap=7,phone=window.innerWidth<=480;
+   if(max+2<=(width-3*gap)/4)cols=4;
+   else if(max+2<=(width-gap)/2&&(!phone||max<=124))cols=2;
+  }
+  if(group.style.getPropertyValue("--slm-answer-cols")!==String(cols))
+   group.style.setProperty("--slm-answer-cols",String(cols));
+ };
+ const schedule=()=>{if(!frame)frame=requestAnimationFrame(measure)};
+ const resize=new ResizeObserver(schedule);
+ const mathChanges=new MutationObserver(schedule);
+ resize.observe(group);
+ mathChanges.observe(group,{childList:true,subtree:true,characterData:true});
+ document.fonts?.ready.then(schedule);
+ schedule();
+};
 const bankChoices=(root,item,selected,onChange,disabled=false,sgkEnd=false)=>{
  // The existing SGK END shell uses its own answer and choice styling,
  // not the Golden Practice modal fieldset. The canonical input and scorer stay shared.
  const group=el(sgkEnd?"div":"fieldset",sgkEnd?"g10sc-answer":"thpt-r4-formative-choice-group");group.append(el(sgkEnd?"p":"legend","",item.interaction.type==="MULTIPLE_CHOICE"?"Chọn tất cả đáp án đúng":"Chọn một đáp án"));
  for(const o of item.options){const label=el("label",sgkEnd?"g10sc-choice":"thpt-r4-formative-choice"),input=el("input");input.type=item.interaction.type==="MULTIPLE_CHOICE"?"checkbox":"radio";input.name="cd01-"+item.item_id;input.value=o.id;input.checked=selected.includes(o.id);input.disabled=disabled;const text=el("div","cd01-choice-text");bankRich(text,o.id+". "+o.text);label.append(input,text);group.append(label);input.addEventListener("change",()=>onChange([...group.querySelectorAll("input:checked")].map(n=>n.value)))}
- root.append(group);return group;
+ root.append(group);bankChoiceLayout(group);return group;
 };
 const bankReview=(root,item,result,placement=null,includeLink=true,sgkEnd=false,skin=null)=>{
  const review=el("section",skin?skin+"-answer":sgkEnd?"g10sc-review":"thpt-r4-formative-reveal");review.dataset.cd01BankReview="1";
