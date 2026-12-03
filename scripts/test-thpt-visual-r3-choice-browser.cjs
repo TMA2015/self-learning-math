@@ -1,0 +1,124 @@
+"use strict";
+// R01 Visual R3: actual assembled-product choice layout only.
+// Run after building the candidate and serving it on loopback. This test
+// does not replace canonical bank scoring, whole-submit or source/ID tests.
+const assert=require("node:assert/strict"),fs=require("node:fs"),path=require("node:path");
+const {chromium,webkit}=require("playwright");
+const base=new URL(process.env.SLM_R3_BASE||"http://127.0.0.1:8765/");
+assert(["127.0.0.1","localhost","[::1]"].includes(base.hostname)&&base.protocol==="http:","Use an isolated local candidate, never LIVE");
+const engine=process.env.SLM_R3_ENGINE||"chromium";
+assert(["chromium","webkit"].includes(engine));
+const cases=[
+ ["SGK B05 FirstTry","sgk/chuong-iii/bai-5/","first","THPT-G10-CHIII-TRY01"],
+ ["SGK ChIII Core","sgk/chuong-iii/luyen-tap/","practice","THPT-G10-B05-C01"],
+ ["SGK ChIII END","sgk/chuong-iii/tu-kiem-tra-chuong/","end"],
+ ["CĐ01 FirstTry","chuyen-de/cd01/kien-thuc/","first","TOP01-O01"],
+ ["CĐ01 Practice","chuyen-de/cd01/luyen-tap/","practice","THPT-G10-B01-C01"],
+ ["CĐ01 END","chuyen-de/cd01/tu-kiem-tra/","end"],
+ ["CĐ02 FirstTry","chuyen-de/cd02/kien-thuc/","first","TOP02-O01"],
+ ["CĐ02 Practice","chuyen-de/cd02/luyen-tap/","practice","THPT-G10-B03-C01"],
+ ["CĐ02 END","chuyen-de/cd02/tu-kiem-tra/","end"]
+];
+const groupSelector='[data-slm-answer-layout="1"]';
+const widths=[1440,820,390,1440];
+const readEvidence=page=>page.evaluate(()=>localStorage.getItem(window.RoadmapLearnerEvidence.storageKey));
+async function openCase(page,[name,route,mode,id]){
+ let url=new URL("thpt-preview/"+route,base);
+ if(mode==="practice")url.searchParams.set("item",id);
+ if(mode==="first"&&id.startsWith("TOP"))url.searchParams.set("outcome",id);
+ assert((await page.goto(url.href,{waitUntil:"domcontentloaded"}))?.ok(),name+" candidate route");
+ await page.waitForFunction(()=>!!window.THPT_GOLDEN_RUNTIME&&!!window.RoadmapLearnerEvidence);
+ let target;
+ if(mode==="practice")target=page.locator('dialog[open] [data-thpt-canonical-item="'+id+'"]');
+ else if(mode==="first"&&id.startsWith("TOP"))target=page.locator('[data-cd01-first-try="'+id+'"]');
+ else if(mode==="first"){
+  target=page.locator('[data-sgk-first-try="'+id+'"]');
+  await target.waitFor({state:"attached"});
+  if(!await target.isVisible()){
+   for(const tab of ["Khám phá kiến thức","Kiến thức SGK"]){
+    const label=page.locator(".tabbed-labels label").filter({hasText:new RegExp("^"+tab+"$")}).first();
+    if(await label.count()){await label.click();if(await target.isVisible())break;}
+   }
+  }
+ }else target=page.locator('[data-thpt-canonical-item]:visible').filter({has:page.locator(groupSelector)}).last();
+ await target.waitFor({state:"visible",timeout:20000});
+ const group=target.locator(groupSelector+":visible").first();
+ await group.waitFor({state:"visible"});
+ return {target,group};
+}
+async function mathReady(group){
+ await group.evaluate(n=>n.dataset.r3MathProbe="1");
+ try{await group.page().waitForFunction(()=>{
+  const root=document.querySelector('[data-r3-math-probe="1"]');
+  return root&&[...root.querySelectorAll(".ai-math-inline,.ai-math-display,.arithmatex")].filter(n=>n.getClientRects().length).every(n=>n.querySelector("mjx-container")||n.matches("mjx-container"));
+ },null,{timeout:20000});}finally{await group.evaluate(n=>delete n.dataset.r3MathProbe);}
+ assert.equal(await group.locator("mjx-merror,mjx-container mjx-container").count(),0,"actual math rendering");
+}
+async function geometry(group){
+ // Wait for layout after resize/typesetting, not only data attribute presence.
+ await group.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+ return group.evaluate(g=>{
+  const labels=[...g.children].filter(n=>n.tagName==="LABEL"),rect=g.getBoundingClientRect();
+  const boxes=labels.map(n=>{const r=n.getBoundingClientRect();return {x:r.x,y:r.y,right:r.right,bottom:r.bottom,w:r.width,h:r.height,clip:n.scrollWidth>n.clientWidth+3};});
+  const rows=[];
+  for(const b of boxes){let row=rows.find(r=>Math.abs(r.y-b.y)<2);if(!row){row={y:b.y,boxes:[]};rows.push(row)}row.boxes.push(b);}
+  const overlaps=rows.some(r=>r.boxes.some((b,i)=>i>0&&b.x<r.boxes[i-1].right-1));
+  const cols=Math.max(...rows.map(r=>r.boxes.length),0);
+  const css=getComputedStyle(g);
+  return {cols,declared:css.gridTemplateColumns.split(/\s+/).filter(Boolean).length,count:labels.length,
+   outside:boxes.some(b=>b.x<rect.x-2||b.right>rect.right+2||b.w<=0||b.h<40),
+   clip:boxes.some(b=>b.clip),overlaps,pageOverflow:document.documentElement.scrollWidth>innerWidth+2,
+   values:labels.map(n=>n.querySelector("input")?.value),checked:labels.filter(n=>n.querySelector("input:checked")).map(n=>n.querySelector("input").value)};
+ });
+}
+(async()=>{
+ const browser=await ({chromium,webkit}[engine]).launch({headless:true});
+ const context=await browser.newContext({viewport:{width:1440,height:900}});
+ try{
+  await context.route("**/*",r=>{
+   const u=new URL(r.request().url());if(u.origin===base.origin)return r.continue();
+   const prefix="/npm/mathjax@3/es5/";
+   if(u.origin==="https://cdn.jsdelivr.net"&&u.pathname.startsWith(prefix)){
+    const rel=u.pathname.slice(prefix.length);
+    if(/^[A-Za-z0-9_./-]+$/.test(rel)&&!rel.split("/").includes("..")){
+     const file=path.resolve("node_modules/mathjax/es5",rel);
+     if(fs.existsSync(file)&&fs.statSync(file).isFile())return r.fulfill({path:file});
+    }
+   }
+   return r.abort();
+  });
+  const page=await context.newPage(),errors=[],observed=new Set();let checks=0;
+  page.on("pageerror",e=>errors.push(e.message));
+  page.on("console",m=>{if(m.type()==="error"&&/HOLD|GOLDEN_RUNTIME|SGK_BANK_|TOPIC_/.test(m.text()))errors.push(m.text())});
+  for(const spec of cases){
+   await page.setViewportSize({width:1440,height:900});
+   const {group,target}=await openCase(page,spec);
+   await mathReady(group);
+   const start=await geometry(group);assert(start.count>=2,spec[0]);
+   assert(start.values.every(Boolean)&&new Set(start.values).size===start.count,spec[0]+" option identity");
+   const before=await readEvidence(page);
+   const first=group.locator("input").first();await first.check();
+   const checked=await geometry(group);assert(checked.checked.includes(start.values[0]),spec[0]+" native input");
+   for(const theme of ["default","slate"]){
+    // Component color-scheme geometry; actual theme-switch navigation is separate shell QA.
+    await page.locator("body").evaluate((n,t)=>n.setAttribute("data-md-color-scheme",t),theme);
+    for(const width of widths){
+     await page.setViewportSize({width,height:900});await mathReady(group);
+     const a=await geometry(group);const msg=spec[0]+" "+theme+" "+width+" "+JSON.stringify(a);
+     assert([1,2,4].includes(a.cols),msg);
+     assert.equal(a.cols,a.declared,msg);
+     assert(!a.outside&&!a.clip&&!a.overlaps&&!a.pageOverflow,msg);
+     assert.deepEqual(a.values,start.values,msg);
+     assert.deepEqual(a.checked,checked.checked,msg);
+     if(spec[0]==="SGK ChIII Core"&&width===1440)assert.equal(a.cols,4,msg+" short fraction options should share one row");
+     observed.add(a.cols);checks++;
+    }
+   }
+   assert.equal(await readEvidence(page),before,spec[0]+" layout/selection must not create evidence");
+   if(spec[2]==="end")assert.equal(await target.locator("[data-cd01-bank-review]").count(),0,spec[0]+" no pre-submit answer");
+  }
+  assert.deepEqual([...observed].sort((a,b)=>a-b),[1,2,4],"actual routes must exercise every approved layout");
+  assert.deepEqual(errors,[]);
+  console.log("PASS R3 public choice geometry "+engine+" "+checks+" viewport/theme checks; not full release acceptance");
+ }finally{await context.close();await browser.close()}
+})().catch(e=>{console.error(e.stack||e);process.exitCode=1});
