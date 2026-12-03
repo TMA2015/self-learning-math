@@ -1,0 +1,85 @@
+name: THPT Visual R3 isolated pilot QA (no deploy)
+# Only this implementation branch. Not a main/PR release gate, no publication.
+on:
+  push:
+    branches: [release/thpt-visual-r3-20261203]
+    paths:
+      - '.github/workflows/thpt-visual-r3-pilot-qa.yml'
+      - 'docs/assets/javascripts/thpt-topic01-release-tabs-v1.js'
+      - 'docs/assets/stylesheets/thpt-topic01-release-v1.css'
+      - 'docs/assets/math-lab/models/SLM-TOP02-QUADRATIC-01.html'
+      - 'scripts/test-thpt-visual-r3-*-browser.cjs'
+permissions:
+  contents: read
+concurrency:
+  group: thpt-visual-r3-pilot
+  cancel-in-progress: true
+jobs:
+  pilot:
+    if: github.ref == 'refs/heads/release/thpt-visual-r3-20261203'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify exact isolated pilot scope and unchanged Math Lab engine
+        run: |
+          node - <<'NODE'
+          const assert=require('node:assert/strict'),cp=require('node:child_process'),fs=require('node:fs');
+          const git=(...args)=>cp.execFileSync('git',args,{encoding:'utf8'}).trim();
+          const base='b596f9f3150c4dcd893416f28e0f68f485edc580';
+          assert.equal(git('rev-parse','HEAD'),process.env.GITHUB_SHA);
+          assert.equal(git('merge-base',base,'HEAD'),base);
+          assert.equal(git('rev-parse','origin/main'),base,'Pilot base drift: reassess scope');
+          const expected=[
+            '.github/workflows/thpt-visual-r3-pilot-qa.yml',
+            'docs/assets/javascripts/thpt-topic01-release-tabs-v1.js',
+            'docs/assets/stylesheets/thpt-topic01-release-v1.css',
+            'docs/assets/math-lab/models/SLM-TOP02-QUADRATIC-01.html',
+            'scripts/test-thpt-visual-r3-choice-browser.cjs',
+            'scripts/test-thpt-visual-r3-knowledge-browser.cjs'
+          ].sort();
+          assert.deepEqual(git('diff','--no-renames','--name-only',base,'HEAD').split('\n').filter(Boolean).sort(),expected,'Unexpected scope; no build');
+          const model=expected.find(p=>p.includes('QUADRATIC'));
+          const before=git('show',base+':'+model),after=fs.readFileSync(model,'utf8').trim();
+          const removals=['<p class="sub">Tự dự đoán trước · Thao tác bằng thanh trượt · Quan sát hình và các giá trị · Giải thích kết quả</p>','<p class="small">Hoạt động khám phá công khai, không phải đề Tự kiểm tra độc lập. Không ghi điểm, không cập nhật Skill Mastery và không chứa đề/đáp án RD1 kín. Chỉ một mô hình trên mỗi vị trí học, không có tab hành trình mới.</p>'];
+          let predicted=before;for(const r of removals){assert.equal(predicted.split(r).length,2);predicted=predicted.replace(r,'')}
+          assert.equal(after,predicted.trim());
+          console.log('PASS exact pilot paths, all canonical/assessment files unchanged, Math Lab text-only delta');
+          NODE
+          node --check scripts/test-thpt-visual-r3-choice-browser.cjs
+          node --check scripts/test-thpt-visual-r3-knowledge-browser.cjs
+      - name: Build actual assembled product and check canonical scoring contract
+        run: |
+          python -m pip install --disable-pip-version-check mkdocs-material
+          node scripts/qa-thpt-exercise-release.cjs generate "$RUNNER_TEMP/r3-candidates"
+          node scripts/qa-thpt-exercise-release.cjs build "$RUNNER_TEMP/r3-candidates"
+      - name: Targeted real browser checks (choice and hierarchy only)
+        run: |
+          npm install --no-save playwright@1.56.1 mathjax@3.2.2
+          npx playwright install --with-deps chromium webkit
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory site > /tmp/r3-http.log 2>&1 &
+          python3 - <<'PY'
+          import time, urllib.request
+          for _ in range(50):
+              try:
+                  with urllib.request.urlopen('http://127.0.0.1:8765/',timeout=2) as r:
+                      if r.status==200: break
+              except Exception: time.sleep(.5)
+          else: raise SystemExit("assembled candidate unavailable")
+          PY
+          failed=0
+          for engine in chromium webkit; do
+            for test in choice knowledge; do
+              SLM_R3_ENGINE="$engine" node "scripts/test-thpt-visual-r3-$test-browser.cjs" || failed=1
+            done
+          done
+          test "$failed" -eq 0
