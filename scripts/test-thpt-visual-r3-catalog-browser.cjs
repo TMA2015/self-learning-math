@@ -4,7 +4,7 @@ const engine=process.env.SLM_R3_ENGINE||"chromium",base=new URL(process.env.SLM_
 assert(["chromium","webkit"].includes(engine)&&base.hostname==="127.0.0.1");
 const routes=[["",2],["home/",6],["sgk/",9],["chuyen-de/",22],["thu-vien/",3],["math-lab/",25],["sgk/chuong-iii/",2],["sgk/lop-11/chuong-i/",4],["sgk/lop-12/chuong-v/",7],["thu-vien/bai-mau-tieu-bieu/",2],["thu-vien/tu-luan/",18]];
 (async()=>{const browser=await ({chromium,webkit}[engine]).launch({headless:true});try{
-for(const width of [390,820,1440]){const ctx=await browser.newContext({viewport:{width,height:900}});await ctx.route("**/*",r=>new URL(r.request().url()).hostname===base.hostname?r.continue():r.abort());const page=await ctx.newPage(),errors=[];page.on("pageerror",e=>errors.push(e.message));
+for(const width of [390,820,1440]){const ctx=await browser.newContext({viewport:{width,height:900}});await ctx.route("**/*",r=>{const u=new URL(r.request().url());if(u.origin===base.origin)return r.continue();const prefix="/npm/mathjax@3/es5/";if(u.origin==="https://cdn.jsdelivr.net"&&u.pathname.startsWith(prefix)){const rel=u.pathname.slice(prefix.length);if(/^[A-Za-z0-9_./-]+$/.test(rel)&&!rel.split("/").includes("..")){const file=path.resolve("node_modules/mathjax/es5",rel);if(fs.existsSync(file)&&fs.statSync(file).isFile())return r.fulfill({path:file})}}return r.abort()});const page=await ctx.newPage(),errors=[];page.on("pageerror",e=>errors.push(e.message));
 try{for(const [route,min] of routes){
  const url=new URL("thpt-preview/"+route,base);assert((await page.goto(url.href,{waitUntil:"domcontentloaded"}))?.ok(),route);
  const cards=page.locator("[data-slm-r3-catalog-card]:visible");await cards.first().waitFor({state:"visible"});assert(await cards.count()>=min,route+" catalog count");
