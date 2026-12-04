@@ -215,6 +215,11 @@ body.thpt-r4-topic-knowledge .md-typeset.topic01-golden-knowledge .topic01-knowl
  background:var(--r3-box-surface)!important;border:1px solid var(--r3-box-line)!important;color:var(--r3-body-ink)!important;padding:0!important;border-radius:10px!important;
 }
 
+/* R3 tab state is immediate; legacy background transitions interpolate old
+ * selected colors after native radio changes, contrary to the reference. */
+body .md-typeset [data-slm-r3-tab-rail][data-slm-r3-tab-rail] > :is(label,button){
+ transition:none!important;
+}
 /* R3 segmented knowledge rails: reuse the original radios/labels and
  * Topic aria-selected buttons. No new tab controller or route state. */
 body .md-typeset:is(.topic01-golden-knowledge,.topic-w1-knowledge,.thpt-g10-knowledge-ap1,.md-typeset) [data-slm-r3-tab-rail][data-slm-r3-tab-rail]{
