@@ -14,9 +14,9 @@ async function checkR3Rail(rail,selected){
  const g=await rail.evaluate((r,index)=>{
   const nodes=[...r.children].filter(n=>n.matches("label,button")),css=getComputedStyle(r);
   const active=nodes[index],a=getComputedStyle(active),rect=r.getBoundingClientRect();
-  return {count:nodes.length,display:css.display,wrap:css.flexWrap,padding:css.paddingTop,gap:css.columnGap,railBg:css.backgroundColor,activeBg:a.backgroundColor,surface:a.getPropertyValue("--r3-tab-surface").trim(),heights:nodes.map(n=>n.getBoundingClientRect().height),others:nodes.filter(n=>n!==active).map(n=>getComputedStyle(n).backgroundColor),overflow:rect.width>document.documentElement.clientWidth+2,selected:nodes.filter(n=>n.matches("button[aria-selected=true]")).length};
+  return {count:nodes.length,display:css.display,wrap:css.flexWrap,padding:css.paddingTop,gap:css.columnGap,railBg:css.backgroundColor,activeBg:a.backgroundColor,surface:(()=>{const probe=document.createElement("span");probe.style.backgroundColor="var(--r3-tab-surface)";r.append(probe);const color=getComputedStyle(probe).backgroundColor;probe.remove();return color})(),heights:nodes.map(n=>n.getBoundingClientRect().height),others:nodes.filter(n=>n!==active).map(n=>getComputedStyle(n).backgroundColor),overflow:rect.width>document.documentElement.clientWidth+2,selected:nodes.filter(n=>n.matches("button[aria-selected=true]")).length};
  },selected);
- assert(g.count>1&&g.display==="flex"&&g.wrap==="nowrap"&&g.padding==="4px"&&g.gap==="4px"&&g.heights.every(h=>h>=42)&&!g.overflow&&g.activeBg!=="rgba(0, 0, 0, 0)"&&g.others.every(bg=>bg==="rgba(0, 0, 0, 0)"),JSON.stringify(g));
+ assert(g.count>1&&g.display==="flex"&&g.wrap==="nowrap"&&g.padding==="4px"&&g.gap==="4px"&&g.heights.every(h=>h>=42)&&!g.overflow&&g.activeBg===g.surface&&g.others.every(bg=>bg==="rgba(0, 0, 0, 0)"),JSON.stringify(g));
 }
 (async()=>{
  const browser=await ({chromium,webkit}[engine]).launch({headless:true});let checks=0;

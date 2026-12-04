@@ -217,29 +217,36 @@ body.thpt-r4-topic-knowledge .md-typeset.topic01-golden-knowledge .topic01-knowl
 
 /* R3 segmented knowledge rails: reuse the original radios/labels and
  * Topic aria-selected buttons. No new tab controller or route state. */
-.md-typeset [data-slm-r3-tab-rail]{
+body .md-typeset:is(.topic01-golden-knowledge,.topic-w1-knowledge,.thpt-g10-knowledge-ap1,.md-typeset) [data-slm-r3-tab-rail][data-slm-r3-tab-rail]{
  --r3-tab:#edf1f5;--r3-tab-surface:#fff;--r3-tab-muted:#5b6b7c;--r3-tab-line:#dce3eb;--r3-tab-primary:#2453a4;--r3-tab-focus:#1267c5;
  box-sizing:border-box!important;display:flex;flex-wrap:nowrap!important;align-items:stretch!important;gap:4px!important;padding:4px!important;border:0!important;border-radius:9px!important;background:var(--r3-tab)!important;margin:12px 0 20px!important;min-width:0!important;max-width:100%!important;overflow-x:auto!important;overflow-y:hidden!important;scrollbar-width:thin!important;
 }
-.md-typeset [data-slm-r3-tab-rail="secondary"]{margin:12px 0 16px!important}
-[data-md-color-scheme="slate"] .md-typeset [data-slm-r3-tab-rail]{--r3-tab:#162230;--r3-tab-surface:#1c2938;--r3-tab-muted:#b0becd;--r3-tab-line:#3c4b5e;--r3-tab-primary:#a5c5ff;--r3-tab-focus:#aacdff}
-.md-typeset [data-slm-r3-tab-rail][hidden]{display:none!important}
-.md-typeset [data-slm-r3-tab-rail] > :is(label,button){
+body .md-typeset:is(.topic01-golden-knowledge,.topic-w1-knowledge,.thpt-g10-knowledge-ap1,.md-typeset) [data-slm-r3-tab-rail][data-slm-r3-tab-rail][data-slm-r3-tab-rail="secondary"]{margin:12px 0 16px!important}
+body[data-md-color-scheme="slate"] .md-typeset:is(.topic01-golden-knowledge,.topic-w1-knowledge,.thpt-g10-knowledge-ap1,.md-typeset) [data-slm-r3-tab-rail][data-slm-r3-tab-rail]{--r3-tab:#162230;--r3-tab-surface:#1c2938;--r3-tab-muted:#b0becd;--r3-tab-line:#3c4b5e;--r3-tab-primary:#a5c5ff;--r3-tab-focus:#aacdff}
+body .md-typeset:is(.topic01-golden-knowledge,.topic-w1-knowledge,.thpt-g10-knowledge-ap1,.md-typeset) [data-slm-r3-tab-rail][data-slm-r3-tab-rail][hidden]{display:none!important}
+body .md-typeset:is(.topic01-golden-knowledge,.topic-w1-knowledge,.thpt-g10-knowledge-ap1,.md-typeset) [data-slm-r3-tab-rail][data-slm-r3-tab-rail] > :is(label,button){
  box-sizing:border-box!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;flex:1 0 auto!important;width:auto!important;min-width:0!important;max-width:100%!important;height:auto!important;min-height:42px!important;padding:9px 12px!important;border:1px solid transparent!important;border-radius:7px!important;background:transparent!important;color:var(--r3-tab-muted)!important;font-size:13px!important;line-height:1.4!important;font-weight:500!important;white-space:normal!important;text-align:center!important;box-shadow:none!important;margin:0!important;
 }
-.md-typeset [data-slm-r3-tab-rail="secondary"] > button{font-size:12px!important}
-.md-typeset [data-slm-r3-tab-rail]::before,.md-typeset [data-slm-r3-tab-rail] > label::after{display:none!important}
-.md-typeset [data-slm-r3-tab-rail] > :is(label,button):hover{color:var(--r3-tab-primary)!important}
-.md-typeset [data-slm-r3-tab-rail] > :is(label,button):focus-visible{outline:3px solid var(--r3-tab-focus)!important;outline-offset:-3px!important}
-.md-typeset [data-slm-r3-tab-rail] > button[aria-selected="true"],
-.md-typeset [data-slm-r3-sgk-tabs="1"]:has(> input[type="radio"]:nth-of-type(1):checked) > [data-slm-r3-tab-rail] > label:nth-child(1),
-.md-typeset [data-slm-r3-sgk-tabs="1"]:has(> input[type="radio"]:nth-of-type(2):checked) > [data-slm-r3-tab-rail] > label:nth-child(2),
-.md-typeset [data-slm-r3-sgk-tabs="1"]:has(> input[type="radio"]:nth-of-type(3):checked) > [data-slm-r3-tab-rail] > label:nth-child(3),
-.md-typeset [data-slm-r3-sgk-tabs="1"]:has(> input[type="radio"]:nth-of-type(4):checked) > [data-slm-r3-tab-rail] > label:nth-child(4){
+body .md-typeset:is(.topic01-golden-knowledge,.topic-w1-knowledge,.thpt-g10-knowledge-ap1,.md-typeset) [data-slm-r3-tab-rail][data-slm-r3-tab-rail][data-slm-r3-tab-rail="secondary"] > button{font-size:12px!important}
+body .md-typeset:is(.topic01-golden-knowledge,.topic-w1-knowledge,.thpt-g10-knowledge-ap1,.md-typeset) [data-slm-r3-tab-rail][data-slm-r3-tab-rail]::before,body .md-typeset:is(.topic01-golden-knowledge,.topic-w1-knowledge,.thpt-g10-knowledge-ap1,.md-typeset) [data-slm-r3-tab-rail][data-slm-r3-tab-rail] > label::after{display:none!important}
+body .md-typeset:is(.topic01-golden-knowledge,.topic-w1-knowledge,.thpt-g10-knowledge-ap1,.md-typeset) [data-slm-r3-tab-rail][data-slm-r3-tab-rail] > :is(label,button):hover{color:var(--r3-tab-primary)!important}
+body .md-typeset:is(.topic01-golden-knowledge,.topic-w1-knowledge,.thpt-g10-knowledge-ap1,.md-typeset) [data-slm-r3-tab-rail][data-slm-r3-tab-rail] > :is(label,button):focus-visible{outline:3px solid var(--r3-tab-focus)!important;outline-offset:-3px!important}
+body .md-typeset:is(.topic01-golden-knowledge,.topic-w1-knowledge,.thpt-g10-knowledge-ap1,.md-typeset) [data-slm-r3-tab-rail][data-slm-r3-tab-rail] > button[aria-selected="true"],
+body .md-typeset:is(.thpt-g10-knowledge-ap1,.md-typeset) [data-slm-r3-sgk-tabs="1"][data-slm-r3-sgk-tabs="1"]:has(> input[type="radio"]:nth-of-type(1):checked) > [data-slm-r3-tab-rail] > label:nth-child(1),
+body .md-typeset:is(.thpt-g10-knowledge-ap1,.md-typeset) [data-slm-r3-sgk-tabs="1"][data-slm-r3-sgk-tabs="1"]:has(> input[type="radio"]:nth-of-type(2):checked) > [data-slm-r3-tab-rail] > label:nth-child(2),
+body .md-typeset:is(.thpt-g10-knowledge-ap1,.md-typeset) [data-slm-r3-sgk-tabs="1"][data-slm-r3-sgk-tabs="1"]:has(> input[type="radio"]:nth-of-type(3):checked) > [data-slm-r3-tab-rail] > label:nth-child(3),
+body .md-typeset:is(.thpt-g10-knowledge-ap1,.md-typeset) [data-slm-r3-sgk-tabs="1"][data-slm-r3-sgk-tabs="1"]:has(> input[type="radio"]:nth-of-type(4):checked) > [data-slm-r3-tab-rail] > label:nth-child(4){
  background:var(--r3-tab-surface)!important;color:var(--r3-tab-primary)!important;border-color:var(--r3-tab-line)!important;font-weight:650!important;box-shadow:0 1px 2px #00000008!important;
 }
-@media(max-width:760px){.md-typeset [data-slm-r3-tab-rail] > :is(label,button){min-width:118px!important}}
+@media(max-width:760px){body .md-typeset:is(.topic01-golden-knowledge,.topic-w1-knowledge,.thpt-g10-knowledge-ap1,.md-typeset) [data-slm-r3-tab-rail][data-slm-r3-tab-rail] > :is(label,button){min-width:118px!important}}
 
+
+body.thpt-r4-topic-knowledge .md-typeset:is(.topic01-golden-knowledge,.topic-w1-knowledge) .topic01-knowledge-layout [data-slm-r3-tab-rail] > button.thpt-r4-knowledge-tab[aria-selected="false"]{
+ background:transparent!important;color:var(--r3-tab-muted)!important;border-color:transparent!important;font-weight:500!important;
+}
+body.thpt-r4-topic-knowledge .md-typeset:is(.topic01-golden-knowledge,.topic-w1-knowledge) .topic01-knowledge-layout [data-slm-r3-tab-rail] > button.thpt-r4-knowledge-tab[aria-selected="true"]{
+ background:var(--r3-tab-surface)!important;color:var(--r3-tab-primary)!important;border-color:var(--r3-tab-line)!important;font-weight:650!important;box-shadow:0 1px 2px #00000008!important;
+}
 /* Approved R3 Written card and TOC: one existing exercise per panel. */
 .md-typeset [data-slm-r3-written="1"]{
  --r3-written-bg:#fff;--r3-written-line:#dce3eb;--r3-written-ink:#17273b;
