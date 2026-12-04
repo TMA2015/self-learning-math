@@ -11700,6 +11700,40 @@ x+y\le6,\\
 <tr><td><span class="arithmatex">\((0,6)\)</span></td><td><span class="arithmatex">\(6\le6\)</span></td><td><span class="arithmatex">\(6\le8\)</span></td><td>Đạt mọi điều kiện</td></tr>
 </tbody></table></div></p>
 <p>Ở đây <span class="arithmatex">\(x,y\)</span> được hiểu là số nguyên không âm vì đếm sản phẩm. Khi <strong>vẽ miền nghiệm hình học</strong>, ta có thể xét mọi cặp số thực không âm trước, rồi chỉ giữ các <strong>điểm lưới có tọa độ nguyên</strong> nếu quay lại bài toán sản phẩm nguyên chiếc.</p>
+<p><strong>Vận dụng.</strong> Xét hệ <span class="arithmatex">\(x\ge1,\ y\ge0,\ x+y\le5\)</span>. Hai cặp <span class="arithmatex">\((2,3)\)</span> và <span class="arithmatex">\((0,4)\)</span> có là nghiệm hệ không? Vì sao?</p>
+<p><span data-ped-first-try="1" data-thpt-first-try-id="THPT-G10-CHII-TRY06" data-outcome-id="G10-B04-SYSTEM" data-thpt-help-ref="HELP-G10-B04-01" hidden></span></p>
+<details class="question">
+<summary>Đối chiếu</summary>
+<p><span class="arithmatex">\((2,3)\)</span> <strong>là nghiệm</strong> vì <span class="arithmatex">\(2\ge1,\ 3\ge0,\ 2+3=5\le5\)</span>. <span class="arithmatex">\((0,4)\)</span> <strong>không là nghiệm</strong> vì <span class="arithmatex">\(0\not\ge1\)</span>, dù hai điều kiện còn lại đúng.</p>
+</details>
+<p>Để tìm các đỉnh của phần giao, vẽ các đường biên rồi tính giao điểm từng cặp; chỉ giữ điểm thỏa tất cả điều kiện. Biên ứng với dấu không nghiêm ngặt được lấy. Hình tứ giác ở tab Kiến thức SGK, mục 2.2.1, minh họa một hệ khác với câu dưới đây.</p>
+<p><strong>Vận dụng.</strong> Hệ <span class="arithmatex">\(x\ge0,\ y\ge0,\ x+2y\le6\)</span> có những đỉnh nào? Các cạnh có được lấy không? Đây là <strong>hệ ba điều kiện khác với tứ giác trong hình</strong>.</p>
+<p><span data-ped-first-try="1" data-thpt-first-try-id="THPT-G10-CHII-TRY07" data-outcome-id="G10-B04-REGION_INTERSECTION" data-thpt-help-ref="HELP-G10-B04-01" hidden></span></p>
+<details class="question">
+<summary>Đối chiếu</summary>
+<p>Các đỉnh là <span class="arithmatex">\((0,0)\)</span>, <span class="arithmatex">\((6,0)\)</span>, <span class="arithmatex">\((0,3)\)</span>. Ba đường biên tạo thành một <strong>tam giác</strong>, <strong>không phải</strong> tứ giác ở hình trên. Cả ba cạnh đều thuộc miền vì các dấu <span class="arithmatex">\(\ge,\le\)</span> đều có bằng.</p>
+</details>
+<p>Có thể chứng minh hệ vô nghiệm mà không cần vẽ: nếu một nhóm điều kiện buộc một biểu thức không nhỏ hơn một số, nhưng điều kiện khác buộc nó nhỏ hơn mức đó, chúng không thể đồng thời đúng.</p>
+<p><strong>Vận dụng.</strong> Xét hệ <span class="arithmatex">\(x\ge3,\ y\ge0,\ x+y\le2\)</span>. Hệ có nghiệm không? Giải thích bằng bất đẳng thức.</p>
+<p><span data-ped-first-try="1" data-thpt-first-try-id="THPT-G10-CHII-TRY08" data-outcome-id="G10-B04-FEASIBILITY" data-thpt-help-ref="HELP-G10-B04-01" hidden></span></p>
+<details class="question">
+<summary>Đối chiếu</summary>
+<p><strong>Không có nghiệm.</strong> Từ <span class="arithmatex">\(x\ge3,\ y\ge0\)</span> suy ra <span class="arithmatex">\(x+y\ge3\)</span>, trái với điều kiện <span class="arithmatex">\(x+y\le2\)</span>. Không thể tối ưu trên một miền nghiệm rỗng.</p>
+</details>
+<p>Với đa giác khả thi không rỗng, đóng và bị chặn, tính hàm mục tiêu bậc nhất ở từng đỉnh rồi so sánh để tìm giá trị lớn nhất hoặc nhỏ nhất. Hãy áp dụng vào một tam giác khác với tứ giác ở mục 2.2 của tab Kiến thức SGK.</p>
+<p><strong>Vận dụng.</strong> Tam giác nghiệm của <span class="arithmatex">\(x\ge0,\ y\ge0,\ 2x+y\le6\)</span> có các đỉnh <span class="arithmatex">\((0,0),(3,0),(0,6)\)</span>. Tính <span class="arithmatex">\(F=x+2y\)</span> ở các đỉnh và xác định <span class="arithmatex">\(F_{\max}\)</span>. Đây <strong>không</strong> phải hàm và hệ trong hình tứ giác ở mục §2.2.</p>
+<p><span data-ped-first-try="1" data-thpt-first-try-id="THPT-G10-CHII-TRY09" data-outcome-id="G10-B04-LINEAR_OBJECTIVE" data-thpt-help-ref="HELP-G10-B04-02" hidden></span></p>
+<details class="question">
+<summary>Đối chiếu</summary>
+<p><span class="arithmatex">\(F(0,0)=0\)</span>, <span class="arithmatex">\(F(3,0)=3\)</span>, <span class="arithmatex">\(F(0,6)=12\)</span>. Vậy <span class="arithmatex">\(F_{\max}=12\)</span> tại <span class="arithmatex">\((0,6)\)</span>.</p>
+</details>
+<p>Khi yêu cầu <span class="arithmatex">\(x,y\)</span> là số nguyên không âm, một điểm trong miền liên tục nhưng có tọa độ phân số không phải phương án hợp lệ. So sánh hai phương án chỉ cho biết phương án nào tốt hơn trong hai phương án đó, chưa chứng minh tối ưu toàn cục.</p>
+<p><strong>Vận dụng.</strong> Với <span class="arithmatex">\(x+2y\le7,\ 2x+y\le7,\ x,y\in\mathbb Z_{\ge0}\)</span>, xét <span class="arithmatex">\(F=3x+2y\)</span>. Điểm <span class="arithmatex">\((7/3,7/3)\)</span> có hợp lệ không? So <span class="arithmatex">\(F\)</span> tại hai điểm <span class="arithmatex">\((2,2)\)</span> và <span class="arithmatex">\((3,1)\)</span>. <strong>Chỉ so hai điểm, chưa kết luận tối ưu toàn cục.</strong></p>
+<p><span data-ped-first-try="1" data-thpt-first-try-id="THPT-G10-CHII-TRY10" data-outcome-id="G10-B04-INTEGER_MODELS" data-thpt-help-ref="HELP-G10-B04-02" hidden></span></p>
+<details class="question">
+<summary>Đối chiếu</summary>
+<p><span class="arithmatex">\((7/3,7/3)\)</span> thỏa hai bất phương trình nhưng <strong>không phải phương án nguyên</strong>. <span class="arithmatex">\((2,2)\)</span> có <span class="arithmatex">\(2+4=6\le7,\ 4+2=6\le7\)</span>, cho <span class="arithmatex">\(F=10\)</span>. <span class="arithmatex">\((3,1)\)</span> có <span class="arithmatex">\(3+2=5\le7,\ 6+1=7\le7\)</span>, cho <span class="arithmatex">\(F=11\)</span>. Trong <strong>hai điểm được so</strong>, <span class="arithmatex">\((3,1)\)</span> tốt hơn; bài chưa yêu cầu chứng minh đó là tối ưu toàn cục.</p>
+</details>
 <h3 id="13-thuat-ngu-kien-thuc-va-ky-nang">1.3. Thuật ngữ, kiến thức và kỹ năng</h3>
 <p><strong>Thuật ngữ:</strong> hệ bất phương trình bậc nhất hai ẩn, nghiệm của hệ, giao các miền nghiệm, miền khả thi, đỉnh, hàm mục tiêu, cực trị, miền rỗng, nghiệm nguyên.</p>
 <p><strong>Sau bài học, em cần làm được:</strong> kiểm một cặp số với toàn hệ; xác định và đọc phần giao của các nửa mặt phẳng; nhận diện khi hệ vô nghiệm; tìm đỉnh và xét một hàm bậc nhất trên đa giác khả thi; phân biệt miền liên tục với các phương án đếm sản phẩm nguyên chiếc.</p>
@@ -11712,12 +11746,6 @@ x+y\le6,\\
 <p>Một <strong>hệ bất phương trình bậc nhất hai ẩn</strong> gồm hai hoặc nhiều bất phương trình bậc nhất hai ẩn cùng chứa <span class="arithmatex">\(x,y\)</span>. Cặp số <span class="arithmatex">\((x_0,y_0)\)</span> là nghiệm của hệ khi <strong>thay vào từng bất phương trình đều cho kết quả đúng</strong>.</p>
 <p>Đừng đọc hệ theo nghĩa “đúng một điều kiện là đủ”. Hãy đọc theo nghĩa “đúng điều kiện thứ nhất <strong>và</strong> thứ hai <strong>và</strong> tất cả điều kiện còn lại”. Nếu một bất phương trình sai, cả hệ không nhận cặp số đó.</p>
 <p><div class="thpt-r4-knowledge-conclusion" role="note"><strong>Kiến thức cần nhớ:</strong> Nghiệm của hệ là giao các tập nghiệm riêng lẻ. Khi kiểm nghiệm một cặp số, phải kiểm <em>mọi dòng của hệ</em>, kể cả không âm, đơn vị và điều kiện nguyên nếu bài toán có yêu cầu.</div></p>
-<p><strong>Vận dụng.</strong> Xét hệ <span class="arithmatex">\(x\ge1,\ y\ge0,\ x+y\le5\)</span>. Hai cặp <span class="arithmatex">\((2,3)\)</span> và <span class="arithmatex">\((0,4)\)</span> có là nghiệm hệ không? Vì sao?</p>
-<p><span data-ped-first-try="1" data-thpt-first-try-id="THPT-G10-CHII-TRY06" data-outcome-id="G10-B04-SYSTEM" data-thpt-help-ref="HELP-G10-B04-01" hidden></span></p>
-<details class="question">
-<summary>Đối chiếu</summary>
-<p><span class="arithmatex">\((2,3)\)</span> <strong>là nghiệm</strong> vì <span class="arithmatex">\(2\ge1,\ 3\ge0,\ 2+3=5\le5\)</span>. <span class="arithmatex">\((0,4)\)</span> <strong>không là nghiệm</strong> vì <span class="arithmatex">\(0\not\ge1\)</span>, dù hai điều kiện còn lại đúng.</p>
-</details>
 <h3 id="22-bieu-dien-mien-nghiem-cua-he-bat-phuong-trinh-bac-nhat-hai-an-tren-mat-phang-toa-o">2.2. Biểu diễn miền nghiệm của hệ bất phương trình bậc nhất hai ẩn trên mặt phẳng tọa độ</h3>
 <h4 id="221-mien-nghiem-la-phan-giao-oc-hinh-tu-ieu-kien-en-cac-inh">2.2.1. Miền nghiệm là phần giao — đọc hình từ điều kiện đến các đỉnh</h4>
 <p><div class="thpt-r4-knowledge-conclusion thpt-r4-concept-card" role="note"><strong>Khái niệm — Miền nghiệm của hệ:</strong> Tập hợp các điểm trên mặt phẳng có tọa độ thỏa đồng thời tất cả các bất phương trình của hệ, tức là <em>giao</em> các miền nghiệm riêng lẻ.</div></p>
@@ -11730,42 +11758,18 @@ x+y\le6,\\
 <p>Để tìm đỉnh <span class="arithmatex">\(B\)</span>, giải hai phương trình đường biên <span class="arithmatex">\(x+y=6\)</span>, <span class="arithmatex">\(2x+y=8\)</span>, thu được <span class="arithmatex">\(x=2,\ y=4\)</span>. Mỗi đỉnh cần được kiểm lại với <strong>toàn bộ hệ</strong>, không chỉ với hai đường dùng để tìm giao điểm. Bảng <span class="arithmatex">\(F\)</span> ở bên phải hình minh họa <strong>ứng dụng tối ưu</strong> của chính tứ giác này; cách giải tổng quát sẽ học ở mục 2.3.</p>
 <p>Không phải hệ nào cũng tạo một đa giác đóng, bị chặn. Miền nghiệm có thể là nửa mặt phẳng, một miền kéo dài vô hạn, hoặc không có điểm nào. Vì vậy, <strong>xem điều kiện trước, kết luận dạng miền sau</strong>.</p>
 <p><div class="thpt-r4-knowledge-conclusion" role="note"><strong>Kiến thức cần nhớ:</strong> Vẽ từng đường biên, xác định đúng phía, giữ phần giao. Tìm các đỉnh bằng giao của những đường biên liên quan và thử lại tất cả ràng buộc. Không coi hình trên là hình minh họa cho mọi hệ.</div></p>
-<p><strong>Vận dụng.</strong> Hệ <span class="arithmatex">\(x\ge0,\ y\ge0,\ x+2y\le6\)</span> có những đỉnh nào? Các cạnh có được lấy không? Đây là <strong>hệ ba điều kiện khác với tứ giác trong hình</strong>.</p>
-<p><span data-ped-first-try="1" data-thpt-first-try-id="THPT-G10-CHII-TRY07" data-outcome-id="G10-B04-REGION_INTERSECTION" data-thpt-help-ref="HELP-G10-B04-01" hidden></span></p>
-<details class="question">
-<summary>Đối chiếu</summary>
-<p>Các đỉnh là <span class="arithmatex">\((0,0)\)</span>, <span class="arithmatex">\((6,0)\)</span>, <span class="arithmatex">\((0,3)\)</span>. Ba đường biên tạo thành một <strong>tam giác</strong>, <strong>không phải</strong> tứ giác ở hình trên. Cả ba cạnh đều thuộc miền vì các dấu <span class="arithmatex">\(\ge,\le\)</span> đều có bằng.</p>
-</details>
 <h4 id="222-co-khi-he-khong-co-nghiem-nao">2.2.2. Có khi hệ không có nghiệm nào</h4>
-<p>Chẳng hạn, một kế hoạch vừa yêu cầu <strong>tổng ít nhất 7 sản phẩm</strong> vừa quy định <strong>tổng không quá 5 sản phẩm</strong>. Hai điều kiện <span class="arithmatex">\(x+y\ge7\)</span> và <span class="arithmatex">\(x+y\le5\)</span> tự mâu thuẫn: dù mỗi điều kiện riêng lẻ có vô số nghiệm, <strong>không có phương án nào thỏa đồng thời</strong>. Ở câu Vận dụng ngay sau đây, em sẽ phải tự tìm một mâu thuẫn với những điều kiện khác.</p>
+<p>Chẳng hạn, một kế hoạch vừa yêu cầu <strong>tổng ít nhất 7 sản phẩm</strong> vừa quy định <strong>tổng không quá 5 sản phẩm</strong>. Hai điều kiện <span class="arithmatex">\(x+y\ge7\)</span> và <span class="arithmatex">\(x+y\le5\)</span> tự mâu thuẫn: dù mỗi điều kiện riêng lẻ có vô số nghiệm, <strong>không có phương án nào thỏa đồng thời</strong>. Câu Vận dụng trong Khám phá kiến thức yêu cầu em tự tìm một mâu thuẫn với những điều kiện khác.</p>
 <p>Trong hình học, đó là trường hợp các miền riêng lẻ <strong>không có phần giao chung</strong>. Có thể kiểm bằng cách vẽ, nhưng khi đã nhìn thấy mâu thuẫn đại số, ta <strong>không cần vẽ</strong> để kết luận hệ vô nghiệm.</p>
-<p><strong>Vận dụng.</strong> Xét hệ <span class="arithmatex">\(x\ge3,\ y\ge0,\ x+y\le2\)</span>. Hệ có nghiệm không? Giải thích bằng bất đẳng thức.</p>
-<p><span data-ped-first-try="1" data-thpt-first-try-id="THPT-G10-CHII-TRY08" data-outcome-id="G10-B04-FEASIBILITY" data-thpt-help-ref="HELP-G10-B04-01" hidden></span></p>
-<details class="question">
-<summary>Đối chiếu</summary>
-<p><strong>Không có nghiệm.</strong> Từ <span class="arithmatex">\(x\ge3,\ y\ge0\)</span> suy ra <span class="arithmatex">\(x+y\ge3\)</span>, trái với điều kiện <span class="arithmatex">\(x+y\le2\)</span>. Không thể tối ưu trên một miền nghiệm rỗng.</p>
-</details>
 <h3 id="23-ung-dung-cua-he-bat-phuong-trinh-bac-nhat-hai-an">2.3. Ứng dụng của hệ bất phương trình bậc nhất hai ẩn</h3>
 <h4 id="231-toi-uu-mot-ham-bac-nhat-tren-mien-kha-thi">2.3.1. Tối ưu một hàm bậc nhất trên miền khả thi</h4>
 <p>Nếu xưởng muốn lãi cao nhất, ta cần một <strong>hàm mục tiêu</strong> <span class="arithmatex">\(F(x,y)=px+qy\)</span>. Trong bài toán hình học trên một <strong>đa giác nghiệm không rỗng, đóng và bị chặn</strong>, giá trị lớn nhất và nhỏ nhất của hàm bậc nhất có thể được tìm bằng cách xét <strong>các đỉnh</strong>.</p>
 <p>Các đường thẳng <span class="arithmatex">\(F(x,y)=k\)</span> có cùng phương. Trên một miền đa giác kín và bị chặn, dịch chuyển đường này từ mức thấp đến mức cao cho thấy ít nhất một <strong>đỉnh</strong> đạt mỗi cực trị. Vì vậy, lập bảng <strong>đỉnh → kiểm điều kiện → giá trị <span class="arithmatex">\(F\)</span></strong> và so tất cả các đỉnh. Nếu một cạnh nằm trùng đường <span class="arithmatex">\(F=k\)</span> ở mức cực trị, <strong>nhiều phương án trên cạnh</strong> cùng tối ưu. Hình ở 2.2.1 minh họa một trường hợp, còn Ví dụ 3.1 giải một <strong>hệ khác</strong> để em tự chuyển phương pháp.</p>
 <p>Quy tắc “thử các đỉnh” <strong>không được áp dụng máy móc</strong> cho miền rỗng hoặc miền không bị chặn. Trên miền không bị chặn, một cực trị có thể vẫn tồn tại, nhưng phải xét riêng điều kiện và hướng biến thiên của <span class="arithmatex">\(F\)</span>.</p>
 <p><div class="thpt-r4-knowledge-conclusion" role="note"><strong>Kiến thức cần nhớ:</strong> Muốn tối ưu, tìm miền khả thi trước. Khi miền là đa giác không rỗng, đóng, bị chặn, tính <span class="arithmatex">\(F\)</span> ở <strong>tất cả</strong> đỉnh rồi so. Mọi đỉnh dùng để tính phải thỏa toàn hệ.</div></p>
-<p><strong>Vận dụng.</strong> Tam giác nghiệm của <span class="arithmatex">\(x\ge0,\ y\ge0,\ 2x+y\le6\)</span> có các đỉnh <span class="arithmatex">\((0,0),(3,0),(0,6)\)</span>. Tính <span class="arithmatex">\(F=x+2y\)</span> ở các đỉnh và xác định <span class="arithmatex">\(F_{\max}\)</span>. Đây <strong>không</strong> phải hàm và hệ trong hình tứ giác ở mục §2.2.</p>
-<p><span data-ped-first-try="1" data-thpt-first-try-id="THPT-G10-CHII-TRY09" data-outcome-id="G10-B04-LINEAR_OBJECTIVE" data-thpt-help-ref="HELP-G10-B04-02" hidden></span></p>
-<details class="question">
-<summary>Đối chiếu</summary>
-<p><span class="arithmatex">\(F(0,0)=0\)</span>, <span class="arithmatex">\(F(3,0)=3\)</span>, <span class="arithmatex">\(F(0,6)=12\)</span>. Vậy <span class="arithmatex">\(F_{\max}=12\)</span> tại <span class="arithmatex">\((0,6)\)</span>.</p>
-</details>
 <h4 id="232-phuong-an-co-so-luong-nguyen-van-dung-thuc-te">2.3.2. Phương án có số lượng nguyên (vận dụng thực tế)</h4>
 <p>Khi <span class="arithmatex">\(x,y\)</span> là <strong>số sản phẩm nguyên chiếc</strong>, ta phải bổ sung <span class="arithmatex">\(x,y\in\mathbb Z_{\ge0}\)</span>. Miền hình học có thể chứa vô số điểm thực, nhưng phương án sản xuất chỉ gồm các <strong>điểm có tọa độ nguyên không âm</strong> nằm trong miền đó.</p>
 <p>Nếu cực đại của miền liên tục đạt tại một điểm có tọa độ <strong>nguyên</strong>, điểm ấy cũng tối ưu cho bài toán đếm sản phẩm. Nhưng nếu điểm tối ưu liên tục có tọa độ phân số, chẳng hạn <span class="arithmatex">\((5/2,3/2)\)</span>, thì ta <strong>không thể</strong> sản xuất nửa sản phẩm, cũng không được tùy tiện làm tròn rồi coi là tối ưu. Phải kiểm phương án nguyên khả thi và lập luận đầy đủ. Đây là một <strong>lưu ý vận dụng mở rộng</strong>, không thay thế kiến thức Core biểu diễn miền nghiệm.</p>
-<p><strong>Vận dụng.</strong> Với <span class="arithmatex">\(x+2y\le7,\ 2x+y\le7,\ x,y\in\mathbb Z_{\ge0}\)</span>, xét <span class="arithmatex">\(F=3x+2y\)</span>. Điểm <span class="arithmatex">\((7/3,7/3)\)</span> có hợp lệ không? So <span class="arithmatex">\(F\)</span> tại hai điểm <span class="arithmatex">\((2,2)\)</span> và <span class="arithmatex">\((3,1)\)</span>. <strong>Chỉ so hai điểm, chưa kết luận tối ưu toàn cục.</strong></p>
-<p><span data-ped-first-try="1" data-thpt-first-try-id="THPT-G10-CHII-TRY10" data-outcome-id="G10-B04-INTEGER_MODELS" data-thpt-help-ref="HELP-G10-B04-02" hidden></span></p>
-<details class="question">
-<summary>Đối chiếu</summary>
-<p><span class="arithmatex">\((7/3,7/3)\)</span> thỏa hai bất phương trình nhưng <strong>không phải phương án nguyên</strong>. <span class="arithmatex">\((2,2)\)</span> có <span class="arithmatex">\(2+4=6\le7,\ 4+2=6\le7\)</span>, cho <span class="arithmatex">\(F=10\)</span>. <span class="arithmatex">\((3,1)\)</span> có <span class="arithmatex">\(3+2=5\le7,\ 6+1=7\le7\)</span>, cho <span class="arithmatex">\(F=11\)</span>. Trong <strong>hai điểm được so</strong>, <span class="arithmatex">\((3,1)\)</span> tốt hơn; bài chưa yêu cầu chứng minh đó là tối ưu toàn cục.</p>
-</details>
 </div>
 <div class="tabbed-block">
 <h2 class="thpt-g10-section-heading">3. Ví dụ</h2>
@@ -11819,7 +11823,7 @@ F_{\max}=27\ \text{tại }(3,6),\qquad F_{\min}=0\ \text{tại }(0,0).
 <p><strong>Tự sửa:</strong> Lập bảng “đỉnh → điều kiện → giá trị <span class="arithmatex">\(F\)</span>”. Nếu nghiệm liên tục là phân số, dùng nó làm <strong>chặn</strong>, sau đó xét các điểm nguyên khả thi hoặc có lập luận chứng minh tối ưu. <a href="../luyen-tap/?item=THPT-G10-B04-P06">Luyện tối ưu nguyên</a> · <a href="../luyen-tap/?item=THPT-G10-B04-P03">Luyện trường hợp nhiều điểm tối ưu</a>.</p>
 </details>
 <p><strong>Tiếp tục tự học:</strong> <a href="../luyen-tap/">Core và Luyện tập Chương II</a> · <a href="../tu-kiem-tra-chuong/">Tự kiểm tra cuối chương</a>.</p>
-<p><p class="thpt-r4-footnote">Nguồn Core: SGK Toán 10 · Kết nối tri thức · tập một, Bài 4 (trang in 26–30). Lời dẫn, ví dụ và Vận dụng do SLM biên tập và tự kiểm; đối chiếu công khai không ghi Mastery hay thay thế Tự kiểm tra cuối chương. Trang SBT tham khảo chưa được xác minh đầy đủ trong lượt này.</p></p>
+<p><p class="thpt-r4-footnote">Nguồn Core: SGK Toán 10 · Kết nối tri thức · tập một, Bài 4 (trang in 26–30). Lời dẫn, ví dụ và Vận dụng do SLM biên tập và tự kiểm; Vận dụng công khai cho em tự làm, nộp bài và nhận phản hồi; Tự kiểm tra cuối chương là hoạt động riêng. Trang SBT tham khảo chưa được xác minh đầy đủ trong lượt này.</p></p>
 </div>
 </div>
 </div>
@@ -12001,7 +12005,7 @@ F_{\max}=27\ \text{tại }(3,6),\qquad F_{\min}=0\ \text{tại }(0,0).
       
         <script src="../../../../assets/javascripts/thpt-r4-preview.js?v=486e0c34195980c8"></script>
       
-        <script src="../../../../assets/javascripts/thpt-topic01-release-tabs-v1.js?v=965c1ef3b0204957"></script>
+        <script src="../../../../assets/javascripts/thpt-topic01-release-tabs-v1.js?v=f65364efd5e4ffde"></script>
       
         <script src="../../../../assets/javascripts/math-lab-library-v1.js"></script>
       

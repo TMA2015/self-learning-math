@@ -11666,8 +11666,14 @@
 <div class="tabbed-block">
 <h2 class="thpt-g10-section-heading">1. Khám phá kiến thức</h2>
 <h3 id="11-tap-hop-giup-ta-xac-inh-nhung-oi-tuong-nao">1.1. Tập hợp giúp ta xác định những đối tượng nào?</h3>
-<p>Em hãy tưởng tượng trên bàn có một chiếc hộp ghi chữ <span class="arithmatex">\(A\)</span>, trong hộp là hai tấm thẻ mang số <strong>2</strong> và <strong>4</strong>. Nếu một bạn hỏi “Số 2 có ở trong hộp <span class="arithmatex">\(A\)</span> không?”, câu trả lời rất dễ: có. Trong toán học, ta gọi <span class="arithmatex">\(A=\{2,4\}\)</span> là <strong>một tập hợp</strong>; số 2 và số 4 là <strong>những phần tử</strong> của tập đó. Ta viết <span class="arithmatex">\(2\in A\)</span>, đọc là “2 thuộc A”.</p>
-<p>Bây giờ, em lấy riêng thẻ số 2 đặt vào chiếc hộp nhỏ <span class="arithmatex">\(B\)</span>. Hộp nhỏ ấy biểu diễn tập <span class="arithmatex">\(B=\{2\}\)</span>. Lúc này có hai đối tượng cần phân biệt: <strong>số 2</strong> là một phần tử, còn <strong><span class="arithmatex">\(\{2\}\)</span></strong> là một tập hợp có đúng một phần tử. Vì mọi phần tử của <span class="arithmatex">\(B\)</span> đều nằm trong <span class="arithmatex">\(A\)</span>, ta nói <span class="arithmatex">\(B\)</span> là <strong>tập con của <span class="arithmatex">\(A\)</span></strong> và viết <span class="arithmatex">\(B\subseteq A\)</span>.</p>
+<p>Em hãy tưởng tượng một hộp <span class="arithmatex">\(A\)</span> chứa hai thẻ số 3 và 5. Ta viết <span class="arithmatex">\(A=\{3,5\}\)</span>; các số 3, 5 là <strong>phần tử</strong> của tập ấy, chẳng hạn <span class="arithmatex">\(3\in A\)</span>. Nếu một tập <span class="arithmatex">\(B=\{3\}\)</span> có mọi phần tử thuộc <span class="arithmatex">\(A\)</span>, ta viết <span class="arithmatex">\(B\subseteq A\)</span>: <span class="arithmatex">\(B\)</span> là <strong>tập con</strong> của <span class="arithmatex">\(A\)</span>. Số 3 và tập <span class="arithmatex">\(\{3\}\)</span> là hai đối tượng khác nhau. Một tập là phần tử của tập khác chỉ khi tập kia thực sự chứa chính tập đó.</p>
+<p><strong>Vận dụng.</strong> Với <span class="arithmatex">\(A=\{2,4\}\)</span>, hãy tự xét ba phát biểu: (a) <span class="arithmatex">\(2\in A\)</span>; (b) <span class="arithmatex">\(\{2\}\subseteq A\)</span>; (c) <span class="arithmatex">\(\{2\}\in A\)</span>. Nghĩ xem hai vế của ký hiệu đang nói về <em>số</em> hay <em>tập</em> trước khi mở đối chiếu.</p>
+<p><span data-ped-first-try="1" data-thpt-first-try-id="THPT-G10-CHI-TRY06" hidden></span></p>
+<details class="question">
+<summary>Đối chiếu</summary>
+<p>(a) <strong>Đúng</strong> vì 2 là phần tử của A. (b) <strong>Đúng</strong> vì phần tử duy nhất 2 của <span class="arithmatex">\(\{2\}\)</span> nằm trong A. (c) <strong>Sai</strong> vì A chỉ có hai phần tử là các <strong>số</strong> 2 và 4, không chứa tập <span class="arithmatex">\(\{2\}\)</span> như một phần tử.</p>
+</details>
+<p>Sau khi tự làm, hãy đọc hình sau để đối chiếu tình huống <span class="arithmatex">\(A=\{2,4\}\)</span>, <span class="arithmatex">\(B=\{2\}\)</span>.</p>
 <p><figure class="thpt-r4-plot thpt-r4-concept-figure">
 <img src="../../../../assets/images/thpt/G10_B02_MEMBERSHIP_SUBSET_R01.svg" loading="lazy" alt="Tập A chứa số 2 và 4; tập B chỉ chứa số 2, nằm bên trong A; B là tập con của A nhưng không là phần tử của A">
 <figcaption>Quan sát: cả hai số 2, 4 đều thuộc A; số 2 đồng thời thuộc B. Vì mọi phần tử của B đều thuộc A nên B là tập con của A. Riêng tập {2} không phải phần tử của A trong ví dụ này.</figcaption>
@@ -11675,9 +11681,44 @@
 <p>Cách nghĩ này giải thích vì sao <span class="arithmatex">\(2\in A\)</span> và <span class="arithmatex">\(\{2\}\subseteq A\)</span> đều đúng, nhưng <span class="arithmatex">\(\{2\}\in A\)</span> lại sai <strong>trong ví dụ đang xét</strong>: hai phần tử của <span class="arithmatex">\(A\)</span> là <em>các số</em> 2 và 4, không có phần tử nào là tập <span class="arithmatex">\(\{2\}\)</span>. Trong toán học, bản thân một tập cũng có thể là phần tử của một tập lớn hơn; điều quyết định là tập đó thực sự chứa <strong>những đối tượng nào</strong>.</p>
 <p>Khi học phần này, em sẽ gặp cả trường hợp không có phần tử nào: đó là <strong>tập rỗng</strong> <span class="arithmatex">\(\varnothing\)</span>. Em cũng sẽ gặp những tập được viết theo một điều kiện, chẳng hạn tập các số tự nhiên nhỏ hơn 5, thay vì phải kể tên từng số. Nhờ vậy, tập hợp trở thành một cách ghi rõ <strong>ta đang xét những đối tượng nào</strong>.</p>
 <p>Tập hợp còn giúp trả lời những câu hỏi đời thường. Ví dụ, trong một lớp học có hai câu lạc bộ Toán và Tiếng Anh, có bạn chỉ tham gia một câu lạc bộ, có bạn tham gia cả hai, cũng có bạn không tham gia câu lạc bộ nào. Muốn đếm chính xác, ta cần phân biệt <strong>phần chung</strong>, <strong>tất cả những người tham gia</strong>, và <strong>phần chỉ thuộc một nhóm</strong>. Đó chính là ý tưởng đằng sau các phép giao, hợp và hiệu của tập hợp.</p>
+<p>Trên trục số, ngoặc vuông lấy đầu mút, ngoặc tròn không lấy đầu mút; chẳng hạn <span class="arithmatex">\((-1;3]\)</span> nghĩa là <span class="arithmatex">\(-1&lt;x\le3\)</span>. Giao của hai tập chỉ giữ các số thuộc cả hai, hợp giữ các số thuộc ít nhất một tập. Khi tìm giao và hợp của hai khoảng, hãy kiểm riêng những đầu mút.</p>
+<p><strong>Vận dụng.</strong> Cho <span class="arithmatex">\(X=(-2;4]\)</span>, <span class="arithmatex">\(Y=[1;6)\)</span>. Tìm <span class="arithmatex">\(X\cap Y\)</span>, <span class="arithmatex">\(X\cup Y\)</span>; kiểm xem các số 1, 4 và 6 có thuộc từng kết quả không.</p>
+<p><span data-ped-first-try="1" data-thpt-first-try-id="THPT-G10-CHI-TRY10" hidden></span></p>
+<details class="question">
+<summary>Đối chiếu</summary>
+<p><span class="arithmatex">\(X\cap Y=[1;4]\)</span>, gồm 1 và 4 nhưng không có 6. <span class="arithmatex">\(X\cup Y=(-2;6)\)</span>, gồm 1 và 4 nhưng không có 6; cũng không có <span class="arithmatex">\(-2\)</span>.</p>
+</details>
 <h3 id="12-oc-hinh-va-tim-phan-chung">1.2. Đọc hình và tìm phần chung</h3>
 <p>Cho <span class="arithmatex">\(A=\{2,4\}\)</span> và <span class="arithmatex">\(B=\{2\}\)</span>. Ta đọc được ngay: <span class="arithmatex">\(2\in A\)</span>, <span class="arithmatex">\(B\subseteq A\)</span>, <span class="arithmatex">\(A\ne B\)</span>. Dù <span class="arithmatex">\(B\)</span> nằm trong <span class="arithmatex">\(A\)</span>, hai tập không bằng nhau vì <span class="arithmatex">\(A\)</span> còn chứa số 4.</p>
 <p>Với hai câu lạc bộ, giả sử An và Bình tham gia CLB Toán, Bình và Chi tham gia CLB Tiếng Anh. <strong>Bạn Bình</strong> thuộc cả hai nhóm nên nằm ở <em>phần giao</em>. Ba bạn An, Bình, Chi hợp lại là <em>phần hợp</em>; khi viết danh sách, Bình chỉ được ghi <strong>một lần</strong>, không phải hai.</p>
+<p>Viết giao bằng <span class="arithmatex">\(\cap\)</span>, hợp bằng <span class="arithmatex">\(\cup\)</span>. Khi liệt kê tập hợp, mỗi phần tử chỉ xuất hiện một lần.</p>
+<p><strong>Vận dụng.</strong> Cho <span class="arithmatex">\(A=\{a,b,c\}\)</span>, <span class="arithmatex">\(B=\{b,c,d\}\)</span>. Tự viết <span class="arithmatex">\(A\cap B\)</span>, <span class="arithmatex">\(A\cup B\)</span> và đếm số phần tử của từng tập kết quả.</p>
+<p><span data-ped-first-try="1" data-thpt-first-try-id="THPT-G10-CHI-TRY07" hidden></span></p>
+<details class="question">
+<summary>Đối chiếu</summary>
+<p><span class="arithmatex">\(A\cap B=\{b,c\}\)</span>, có 2 phần tử. <span class="arithmatex">\(A\cup B=\{a,b,c,d\}\)</span>, có 4 phần tử. Trong phép hợp, <span class="arithmatex">\(b,c\)</span> chỉ được viết mỗi phần tử một lần.</p>
+</details>
+<p>Hiệu <span class="arithmatex">\(A\setminus B\)</span> giữ phần tử thuộc <span class="arithmatex">\(A\)</span> nhưng không thuộc <span class="arithmatex">\(B\)</span>; đổi thứ tự hai tập thường làm thay đổi kết quả.</p>
+<p><strong>Vận dụng.</strong> Với <span class="arithmatex">\(A=\{1,2,3,4\}\)</span>, <span class="arithmatex">\(B=\{2,4,6\}\)</span>, em hãy tính <span class="arithmatex">\(A\setminus B\)</span> và <span class="arithmatex">\(B\setminus A\)</span>. Kết quả có giống nhau không?</p>
+<p><span data-ped-first-try="1" data-thpt-first-try-id="THPT-G10-CHI-TRY08" hidden></span></p>
+<details class="question">
+<summary>Đối chiếu</summary>
+<p><span class="arithmatex">\(A\setminus B=\{1,3\}\)</span>; <span class="arithmatex">\(B\setminus A=\{6\}\)</span>. Hai tập <strong>khác nhau</strong>. Chẳng hạn, 1 thuộc <span class="arithmatex">\(A\setminus B\)</span> nhưng không thuộc <span class="arithmatex">\(B\setminus A\)</span>.</p>
+</details>
+<p>Nếu <span class="arithmatex">\(A\subseteq U\)</span>, phần bù của <span class="arithmatex">\(A\)</span> trong tập vũ trụ <span class="arithmatex">\(U\)</span> là <span class="arithmatex">\(U\setminus A\)</span>. Cần biết <span class="arithmatex">\(U\)</span> để xác định những phần tử được xét.</p>
+<p><strong>Vận dụng.</strong> Cho <span class="arithmatex">\(U=\{0,1,2,3,4,5\}\)</span> và <span class="arithmatex">\(A=\{1,3,5\}\)</span>. Phần bù của <span class="arithmatex">\(A\)</span> trong <span class="arithmatex">\(U\)</span> là tập nào? Vì sao phải ghi rõ <span class="arithmatex">\(U\)</span>?</p>
+<p><span data-ped-first-try="1" data-thpt-first-try-id="THPT-G10-CHI-TRY09" hidden></span></p>
+<details class="question">
+<summary>Đối chiếu</summary>
+<p><span class="arithmatex">\(U\setminus A=\{0,2,4\}\)</span>. Phải ghi U vì chỉ những phần tử trong <strong>phạm vi U</strong> mới được xét; nếu thay U, phần bù có thể thay đổi.</p>
+</details>
+<p>Với hai câu lạc bộ, lấy số người mỗi nhóm trừ phần chung để tìm phần chỉ thuộc nhóm đó. Số người thuộc ít nhất một nhóm bằng tổng hai nhóm trừ số người thuộc cả hai. Lấy sĩ số lớp trừ số ấy để tìm số không tham gia. Hãy tự tính bằng dữ kiện dưới đây; hình 40 học sinh ở tab Kiến thức SGK, mục 2.3.2, dùng bộ số liệu khác.</p>
+<p><strong>Vận dụng.</strong> Một lớp khác có 32 học sinh; 18 bạn tham gia CLB Âm nhạc, 15 bạn tham gia CLB Thể thao, 6 bạn tham gia cả hai. Hỏi chỉ tham gia từng CLB có bao nhiêu bạn, và không tham gia CLB nào có bao nhiêu bạn? <strong>Không</strong> dùng lại các số của hình 40 học sinh phía trên.</p>
+<p><span data-ped-first-try="1" data-thpt-first-try-id="THPT-G10-CHI-TRY11" hidden></span></p>
+<details class="question">
+<summary>Đối chiếu</summary>
+<p>Chỉ Âm nhạc: <span class="arithmatex">\(18-6=12\)</span>; chỉ Thể thao: <span class="arithmatex">\(15-6=9\)</span>. Tham gia ít nhất một CLB: <span class="arithmatex">\(12+6+9=27\)</span>. Không tham gia CLB nào: <span class="arithmatex">\(32-27=5\)</span>. Kiểm tra <span class="arithmatex">\(12+6+9+5=32\)</span>.</p>
+</details>
 <h3 id="13-thuat-ngu-va-muc-tieu-bai-hoc">1.3. Thuật ngữ và mục tiêu bài học</h3>
 <p><strong>Thuật ngữ cần biết:</strong> tập hợp, phần tử, tập con, tập bằng nhau, tập rỗng, giao, hợp, hiệu, phần bù, tập vũ trụ, khoảng, đoạn, nửa khoảng và sơ đồ Venn.</p>
 <p><strong>Sau bài học, em cần làm được:</strong> đọc và viết đúng ký hiệu <span class="arithmatex">\(\in,\notin,\subseteq\)</span>; mô tả tập bằng cách liệt kê hoặc nêu điều kiện; thực hiện giao, hợp, hiệu, phần bù; đọc đầu mút trên trục số; và dùng sơ đồ Venn để đếm mà không trùng lặp.</p>
@@ -11700,12 +11741,6 @@
 <tr><td>Một <strong>tập</strong> có toàn bộ phần tử thuộc tập khác</td><td><span class="arithmatex">\(\subseteq\)</span></td><td><span class="arithmatex">\(\{2\}\subseteq A\)</span></td></tr>
 <tr><td>Một <strong>tập</strong> cũng là phần tử của tập lớn?</td><td>Phải kiểm phần tử thực tế</td><td><span class="arithmatex">\(\{2\}\notin A\)</span> trong ví dụ này</td></tr>
 </tbody></table></div></p>
-<p><strong>Vận dụng.</strong> Với <span class="arithmatex">\(A=\{2,4\}\)</span>, hãy tự xét ba phát biểu: (a) <span class="arithmatex">\(2\in A\)</span>; (b) <span class="arithmatex">\(\{2\}\subseteq A\)</span>; (c) <span class="arithmatex">\(\{2\}\in A\)</span>. Nghĩ xem hai vế của ký hiệu đang nói về <em>số</em> hay <em>tập</em> trước khi mở đối chiếu.</p>
-<p><span data-ped-first-try="1" data-thpt-first-try-id="THPT-G10-CHI-TRY06" hidden></span></p>
-<details class="question">
-<summary>Đối chiếu</summary>
-<p>(a) <strong>Đúng</strong> vì 2 là phần tử của A. (b) <strong>Đúng</strong> vì phần tử duy nhất 2 của <span class="arithmatex">\(\{2\}\)</span> nằm trong A. (c) <strong>Sai</strong> vì A chỉ có hai phần tử là các <strong>số</strong> 2 và 4, không chứa tập <span class="arithmatex">\(\{2\}\)</span> như một phần tử.</p>
-</details>
 <h3 id="22-cac-tap-hop-so">2.2. Các tập hợp số</h3>
 <h4 id="221-moi-quan-he-giua-cac-tap-hop-so">2.2.1. Mối quan hệ giữa các tập hợp số</h4>
 <p>Em đã gặp số tự nhiên, số nguyên, phân số và số thập phân. Khi học tập hợp, ta cần biết <strong>một số thuộc những tập số nào</strong>, không chỉ đọc được dạng viết của số đó.</p>
@@ -11728,12 +11763,6 @@
 </ul>
 <p>Để tìm giao hoặc hợp hai khoảng, em hãy hình dung cả hai trên <strong>cùng một trục số</strong>. Giao là phần được tô ở cả hai tập; hợp là những điểm được tô ở ít nhất một tập. Cẩn thận kiểm riêng từng đầu mút: một sai khác giữa <span class="arithmatex">\(&lt;\)</span> và <span class="arithmatex">\(\le\)</span> có thể làm kết quả thay đổi.</p>
 <p><div class="thpt-r4-knowledge-conclusion" role="note"><strong>Kiến thức cần nhớ:</strong> Đừng chọn ngoặc bằng cảm giác. Tại mỗi đầu mút, hãy hỏi: “Giá trị này có thỏa điều kiện của tập kết quả không?”</div></p>
-<p><strong>Vận dụng.</strong> Cho <span class="arithmatex">\(X=(-2;4]\)</span>, <span class="arithmatex">\(Y=[1;6)\)</span>. Tìm <span class="arithmatex">\(X\cap Y\)</span>, <span class="arithmatex">\(X\cup Y\)</span>; kiểm xem các số 1, 4 và 6 có thuộc từng kết quả không.</p>
-<p><span data-ped-first-try="1" data-thpt-first-try-id="THPT-G10-CHI-TRY10" hidden></span></p>
-<details class="question">
-<summary>Đối chiếu</summary>
-<p><span class="arithmatex">\(X\cap Y=[1;4]\)</span>, gồm 1 và 4 nhưng không có 6. <span class="arithmatex">\(X\cup Y=(-2;6)\)</span>, gồm 1 và 4 nhưng không có 6; cũng không có <span class="arithmatex">\(-2\)</span>.</p>
-</details>
 <h3 id="23-cac-phep-toan-tren-tap-hop">2.3. Các phép toán trên tập hợp</h3>
 <h4 id="231-giao-hop-hieu-va-phan-bu">2.3.1. Giao, hợp, hiệu và phần bù</h4>
 <p>Hãy nhớ lại hai câu lạc bộ. Nếu hỏi “ai tham gia <strong>cả hai</strong> câu lạc bộ?”, ta lấy <strong>giao</strong>. Nếu hỏi “ai tham gia <strong>ít nhất một</strong> câu lạc bộ?”, ta lấy <strong>hợp</strong>. Nếu hỏi “ai chỉ thuộc nhóm Toán mà không thuộc nhóm Tiếng Anh?”, ta lấy <strong>hiệu</strong> theo đúng thứ tự hai tập.</p>
@@ -11754,24 +11783,6 @@ A\setminus B=\{x\mid x\in A\ \text{và}\ x\notin B\}.
 <p>Một câu hỏi khác là “ai <strong>không</strong> thuộc nhóm <span class="arithmatex">\(A\)</span>?”. Phải biết đang xét trong <strong>cả lớp</strong>, <strong>cả trường</strong> hay phạm vi khác. Gọi phạm vi đó là tập vũ trụ <span class="arithmatex">\(U\)</span>, với <span class="arithmatex">\(A\subseteq U\)</span>.</p>
 <p><div class="thpt-r4-knowledge-conclusion thpt-r4-concept-card" role="note"><strong>Khái niệm — Phần bù:</strong> Khi <span class="arithmatex">\(A\subseteq U\)</span>, phần bù của <span class="arithmatex">\(A\)</span> trong <span class="arithmatex">\(U\)</span> là <span class="arithmatex">\(U\setminus A\)</span>, gồm các phần tử thuộc <span class="arithmatex">\(U\)</span> nhưng không thuộc <span class="arithmatex">\(A\)</span>. Phải xác định rõ tập làm phạm vi.</div></p>
 <p><div class="thpt-r4-knowledge-conclusion" role="note"><strong>Kiến thức cần nhớ:</strong> Giao là “và”, hợp là “hoặc”, hiệu là “thuộc tập trước nhưng không thuộc tập sau”. Phần bù là hiệu so với một tập vũ trụ đã xác định.</div></p>
-<p><strong>Vận dụng.</strong> Cho <span class="arithmatex">\(A=\{a,b,c\}\)</span>, <span class="arithmatex">\(B=\{b,c,d\}\)</span>. Tự viết <span class="arithmatex">\(A\cap B\)</span>, <span class="arithmatex">\(A\cup B\)</span> và đếm số phần tử của từng tập kết quả.</p>
-<p><span data-ped-first-try="1" data-thpt-first-try-id="THPT-G10-CHI-TRY07" hidden></span></p>
-<details class="question">
-<summary>Đối chiếu</summary>
-<p><span class="arithmatex">\(A\cap B=\{b,c\}\)</span>, có 2 phần tử. <span class="arithmatex">\(A\cup B=\{a,b,c,d\}\)</span>, có 4 phần tử. Trong phép hợp, <span class="arithmatex">\(b,c\)</span> chỉ được viết mỗi phần tử một lần.</p>
-</details>
-<p><strong>Vận dụng.</strong> Với <span class="arithmatex">\(A=\{1,2,3,4\}\)</span>, <span class="arithmatex">\(B=\{2,4,6\}\)</span>, em hãy tính <span class="arithmatex">\(A\setminus B\)</span> và <span class="arithmatex">\(B\setminus A\)</span>. Kết quả có giống nhau không?</p>
-<p><span data-ped-first-try="1" data-thpt-first-try-id="THPT-G10-CHI-TRY08" hidden></span></p>
-<details class="question">
-<summary>Đối chiếu</summary>
-<p><span class="arithmatex">\(A\setminus B=\{1,3\}\)</span>; <span class="arithmatex">\(B\setminus A=\{6\}\)</span>. Hai tập <strong>khác nhau</strong>. Chẳng hạn, 1 thuộc <span class="arithmatex">\(A\setminus B\)</span> nhưng không thuộc <span class="arithmatex">\(B\setminus A\)</span>.</p>
-</details>
-<p><strong>Vận dụng.</strong> Cho <span class="arithmatex">\(U=\{0,1,2,3,4,5\}\)</span> và <span class="arithmatex">\(A=\{1,3,5\}\)</span>. Phần bù của <span class="arithmatex">\(A\)</span> trong <span class="arithmatex">\(U\)</span> là tập nào? Vì sao phải ghi rõ <span class="arithmatex">\(U\)</span>?</p>
-<p><span data-ped-first-try="1" data-thpt-first-try-id="THPT-G10-CHI-TRY09" hidden></span></p>
-<details class="question">
-<summary>Đối chiếu</summary>
-<p><span class="arithmatex">\(U\setminus A=\{0,2,4\}\)</span>. Phải ghi U vì chỉ những phần tử trong <strong>phạm vi U</strong> mới được xét; nếu thay U, phần bù có thể thay đổi.</p>
-</details>
 <h4 id="232-bieu-o-ven-va-cach-em-khong-trung">2.3.2. Biểu đồ Ven và cách đếm không trùng</h4>
 <p><div class="thpt-r4-knowledge-conclusion thpt-r4-concept-card" role="note"><strong>Khái niệm — Biểu đồ Ven:</strong> Biểu đồ Ven dùng các miền hình để biểu diễn tập hợp và các phép toán. Với hai tập <span class="arithmatex">\(A,B\)</span> trong <span class="arithmatex">\(U\)</span>, ta đọc bốn vùng: chỉ <span class="arithmatex">\(A\)</span>, cả <span class="arithmatex">\(A\)</span> và <span class="arithmatex">\(B\)</span>, chỉ <span class="arithmatex">\(B\)</span>, ngoài cả hai. Một số vùng có thể rỗng.</div></p>
 <p><strong>Đọc hình.</strong> Nhìn vùng giao trước, sau đó đến hai vùng riêng và phần ngoài. Không suy từ diện tích hình vẽ ra số lượng phần tử; phải dùng số liệu đã cho.</p>
@@ -11782,12 +11793,6 @@ n(A\cup B)=n(A)+n(B)-n(A\cap B).
 <p><strong>Đọc hình bằng số liệu cụ thể.</strong> Một lớp có 40 học sinh. Có 23 bạn học Tiếng Anh, 25 bạn học Toán, trong đó 12 bạn học cả hai. Trong hình, em tìm vùng chung ở chính giữa trước (12); vùng chỉ Anh là <span class="arithmatex">\(23-12=11\)</span>, vùng chỉ Toán là <span class="arithmatex">\(25-12=13\)</span>; vùng ngoài cả hai là <span class="arithmatex">\(40-(11+12+13)=4\)</span>.</p>
 <p><figure class="thpt-r4-plot thpt-r4-probability-figure"><img src="../../../../assets/images/thpt/THPT_G10_B02_VENN_TWO_CLUBS_D5_R01.svg" loading="lazy" alt="Sơ đồ Venn: lớp 40 học sinh gồm 11 chỉ học Tiếng Anh, 12 học cả hai, 13 chỉ học Toán và 4 không học môn nào"><figcaption>Sơ đồ Venn cho lớp 40 học sinh: đọc giao 12 ở giữa, rồi lần lượt xác định hai phần riêng 11 và 13, cuối cùng 4 học sinh ngoài cả hai. Hình ứng với đúng bài toán 40 học sinh này, không dùng cho dữ liệu khác.</figcaption></figure></p>
 <p><div class="thpt-r4-knowledge-conclusion" role="note"><strong>Kiến thức cần nhớ:</strong> Với sơ đồ Venn có hai tập, hãy điền <em>phần giao trước</em>, rồi tính phần riêng của mỗi tập, cuối cùng lấy phần ngoài từ tổng <span class="arithmatex">\(U\)</span>.</div></p>
-<p><strong>Vận dụng.</strong> Một lớp khác có 32 học sinh; 18 bạn tham gia CLB Âm nhạc, 15 bạn tham gia CLB Thể thao, 6 bạn tham gia cả hai. Hỏi chỉ tham gia từng CLB có bao nhiêu bạn, và không tham gia CLB nào có bao nhiêu bạn? <strong>Không</strong> dùng lại các số của hình 40 học sinh phía trên.</p>
-<p><span data-ped-first-try="1" data-thpt-first-try-id="THPT-G10-CHI-TRY11" hidden></span></p>
-<details class="question">
-<summary>Đối chiếu</summary>
-<p>Chỉ Âm nhạc: <span class="arithmatex">\(18-6=12\)</span>; chỉ Thể thao: <span class="arithmatex">\(15-6=9\)</span>. Tham gia ít nhất một CLB: <span class="arithmatex">\(12+6+9=27\)</span>. Không tham gia CLB nào: <span class="arithmatex">\(32-27=5\)</span>. Kiểm tra <span class="arithmatex">\(12+6+9+5=32\)</span>.</p>
-</details>
 </div>
 <div class="tabbed-block">
 <h2 class="thpt-g10-section-heading">3. Ví dụ</h2>
@@ -11833,10 +11838,10 @@ n(A\cup B)=n(A)+n(B)-n(A\cap B).
 <details class="tip">
 <summary>4.3. Sai ngoặc tròn/vuông ở đầu mút của khoảng và đoạn</summary>
 <p><strong>Dấu hiệu:</strong> Viết <span class="arithmatex">\((1;4)\)</span> thay cho <span class="arithmatex">\([1;4]\)</span>, hoặc lấy <span class="arithmatex">\(6\)</span> vào <span class="arithmatex">\((-2;6)\)</span>.</p>
-<p><strong>Tự sửa:</strong> Trở lại 2.2.2, chuyển từng khoảng thành điều kiện <span class="arithmatex">\(&lt;,\le,&gt;,\ge\)</span>. Kiểm riêng 1, 4, 6 trên từng tập trước khi viết ký hiệu khoảng. Sau đó làm lại câu “Vận dụng” tại 2.2.2 bằng cách tự mở đối chiếu.</p>
+<p><strong>Tự sửa:</strong> Trở lại 2.2.2, chuyển từng khoảng thành điều kiện <span class="arithmatex">\(&lt;,\le,&gt;,\ge\)</span>. Kiểm riêng 1, 4, 6 trên từng tập trước khi viết ký hiệu khoảng. Sau đó làm lại câu Vận dụng về khoảng và đoạn trong tab Khám phá kiến thức.</p>
 </details>
 <p><strong>Tiếp tục tự học:</strong> <a href="../luyen-tap/">Core và Luyện tập Chương I</a> · <a href="../tu-kiem-tra-chuong/">Tự kiểm tra cuối chương</a> · <a href="../../../thu-vien/tu-luan-chuong-i/">Tự luận Chương I</a>.</p>
-<p><p class="thpt-r4-footnote">Đối chiếu SGK Toán 10 · Kết nối tri thức với cuộc sống · tập một · Bài 2 (trang in 12–19). Lời giảng, hình và ví dụ bổ trợ do SLM biên tập; hoạt động tự đối chiếu không ghi Mastery.</p></p>
+<p><p class="thpt-r4-footnote">Đối chiếu SGK Toán 10 · Kết nối tri thức với cuộc sống · tập một · Bài 2 (trang in 12–19). Lời giảng, hình và ví dụ bổ trợ do SLM biên tập; Vận dụng cho phép tự làm, nộp bài và nhận phản hồi.</p></p>
 </div>
 </div>
 </div>
@@ -12018,7 +12023,7 @@ n(A\cup B)=n(A)+n(B)-n(A\cap B).
       
         <script src="../../../../assets/javascripts/thpt-r4-preview.js?v=486e0c34195980c8"></script>
       
-        <script src="../../../../assets/javascripts/thpt-topic01-release-tabs-v1.js?v=965c1ef3b0204957"></script>
+        <script src="../../../../assets/javascripts/thpt-topic01-release-tabs-v1.js?v=f65364efd5e4ffde"></script>
       
         <script src="../../../../assets/javascripts/math-lab-library-v1.js"></script>
       

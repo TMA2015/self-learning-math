@@ -11648,6 +11648,13 @@
 <p>Đây là một <strong>bất phương trình bậc nhất hai ẩn</strong>: nó ràng buộc đồng thời hai số lượng chưa biết <span class="arithmatex">\(x\)</span> và <span class="arithmatex">\(y\)</span>. Trong tình huống sản xuất, <span class="arithmatex">\(x,y\)</span> là số sản phẩm nên còn phải là <strong>số nguyên không âm</strong>. Khi chỉ nghiên cứu bất phương trình trên mặt phẳng tọa độ, ta thường cho <span class="arithmatex">\(x,y\)</span> nhận giá trị thực. Hai việc đó không mâu thuẫn: <strong>bất phương trình mô tả giới hạn</strong>, còn <strong>miền giá trị của biến</strong> cho biết ta đang xét những phương án nào.</p>
 <p>Thử chọn <span class="arithmatex">\(x=3\)</span>, <span class="arithmatex">\(y=2\)</span>. Tổng thời gian là <span class="arithmatex">\(2\cdot3+3\cdot2=12\)</span> giờ; phương án này vừa đủ số giờ, nên được chấp nhận. Nhưng nếu chọn <span class="arithmatex">\(x=4\)</span>, <span class="arithmatex">\(y=2\)</span>, xưởng cần 14 giờ và phương án không hợp lệ. Vì thế, nghiệm của bất phương trình là <strong>một cặp số</strong> <span class="arithmatex">\((x,y)\)</span> thỏa điều kiện, chứ không phải chỉ một giá trị của <span class="arithmatex">\(x\)</span> hay <span class="arithmatex">\(y\)</span>.</p>
 <p>Khi đánh dấu mọi cặp nghiệm trên hệ trục tọa độ, ta không nhận một vài điểm rời rạc mà được cả <strong>một miền trên mặt phẳng</strong>. Đường thẳng <span class="arithmatex">\(2x+3y=12\)</span> là ranh giới: những điểm trên đường dùng đúng 12 giờ. Phía nào dùng không quá 12 giờ là <strong>miền nghiệm</strong>. Từ đó, em có thể nhìn một hình vẽ để hiểu hàng loạt phương án cùng lúc, thay vì thử từng cặp số.</p>
+<p>Dạng tổng quát là <span class="arithmatex">\(ax+by&lt;c\)</span>, <span class="arithmatex">\(ax+by\le c\)</span>, <span class="arithmatex">\(ax+by&gt;c\)</span> hoặc <span class="arithmatex">\(ax+by\ge c\)</span>, với <span class="arithmatex">\(a,b,c\in\mathbb R\)</span> và <span class="arithmatex">\(a,b\)</span> không đồng thời bằng 0. Mỗi ẩn chỉ xuất hiện ở bậc nhất; tích <span class="arithmatex">\(xy\)</span> không phải hạng tử bậc nhất.</p>
+<p><strong>Vận dụng.</strong> Trong ba biểu thức (a) <span class="arithmatex">\(2x-3y&lt;6\)</span>; (b) <span class="arithmatex">\(xy\le6\)</span>; (c) <span class="arithmatex">\(0x+0y\le4\)</span>, biểu thức nào là bất phương trình bậc nhất hai ẩn? Giải thích.</p>
+<p><span data-ped-first-try="1" data-thpt-first-try-id="THPT-G10-CHII-TRY01" data-outcome-id="G10-B03-LINEAR_INEQUALITY" data-thpt-help-ref="HELP-G10-B03-02" hidden></span></p>
+<details class="question">
+<summary>Đối chiếu</summary>
+<p><strong>Chỉ (a)</strong> đúng dạng vì các biến ở bậc nhất và hai hệ số <span class="arithmatex">\(2,-3\)</span> không đồng thời bằng 0. (b) chứa tích <span class="arithmatex">\(xy\)</span>; (c) có cả hai hệ số bằng 0. Nếu nhầm, quay lại điều kiện trong khung “Kiến thức cần nhớ”.</p>
+</details>
 <h3 id="12-vi-du-truc-quan">1.2. Ví dụ trực quan</h3>
 <p>Giả sử bảng kế hoạch của xưởng ghi ba phương án:</p>
 <p><div class="thpt-g10-table-scroll"><table class="thpt-g10-knowledge-table">
@@ -11658,6 +11665,33 @@
 <tr><td>0</td><td>3</td><td><span class="arithmatex">\(2\cdot0+3\cdot3=9\)</span> giờ</td><td>Hợp lệ, còn dư 3 giờ</td></tr>
 </tbody></table></div></p>
 <p>Chỉ cần <strong>thế hai số vào một bất phương trình</strong>, em biết phương án nào được nhận. Đây cũng là cách kiểm tra một điểm trên hình: tọa độ của điểm chính là một cặp giá trị <span class="arithmatex">\((x,y)\)</span>.</p>
+<p><strong>Vận dụng.</strong> Với <span class="arithmatex">\(x+2y\le6\)</span>, trong <span class="arithmatex">\(A(2,2)\)</span>, <span class="arithmatex">\(B(3,2)\)</span>, <span class="arithmatex">\(C(0,0)\)</span>, những điểm nào là nghiệm? Điểm nào nằm đúng trên đường biên?</p>
+<p><span data-ped-first-try="1" data-thpt-first-try-id="THPT-G10-CHII-TRY02" data-outcome-id="G10-B03-POINT_TEST" data-thpt-help-ref="HELP-G10-B03-01" hidden></span></p>
+<details class="question">
+<summary>Đối chiếu</summary>
+<p><strong>A và C</strong> là nghiệm. A nằm trên biên vì <span class="arithmatex">\(2+2\cdot2=6\)</span>; B không là nghiệm vì <span class="arithmatex">\(3+2\cdot2=7&gt;6\)</span>. C nằm trong miền vì <span class="arithmatex">\(0\le6\)</span>.</p>
+</details>
+<p>Để vẽ miền nghiệm, thay dấu bất phương trình bằng dấu bằng để tìm đường biên. Dấu <span class="arithmatex">\(\le,\ge\)</span> lấy biên (nét liền), dấu <span class="arithmatex">\(&lt;,&gt;\)</span> không lấy biên (nét đứt). Dùng một điểm không nằm trên biên để xác định nửa mặt phẳng cần giữ.</p>
+<p><strong>Vận dụng.</strong> Với <span class="arithmatex">\(3x+y&lt;6\)</span>, đường biên là gì, vẽ nét liền hay nét đứt? Điểm <span class="arithmatex">\((2,0)\)</span> có thuộc miền nghiệm không?</p>
+<p><span data-ped-first-try="1" data-thpt-first-try-id="THPT-G10-CHII-TRY03" data-outcome-id="G10-B03-BOUNDARY" data-thpt-help-ref="HELP-G10-B03-02" hidden></span></p>
+<details class="question">
+<summary>Đối chiếu</summary>
+<p>Đường biên là <span class="arithmatex">\(3x+y=6\)</span>, phải vẽ <strong>nét đứt</strong>. <span class="arithmatex">\((2,0)\)</span> cho <span class="arithmatex">\(3\cdot2+0=6\)</span>, không thỏa <span class="arithmatex">\(&lt;6\)</span>; đó là điểm trên đường biên <strong>không được lấy</strong>.</p>
+</details>
+<p>Nếu biến đổi bất phương trình để cô lập <span class="arithmatex">\(y\)</span>, khi nhân hoặc chia hai vế cho số âm phải đổi chiều dấu bất phương trình. Sau đó thử một điểm cụ thể để kiểm tra lại.</p>
+<p><strong>Vận dụng.</strong> Biến đổi <span class="arithmatex">\(3x-y&lt;3\)</span> về điều kiện theo <span class="arithmatex">\(y\)</span>. Biên có được lấy không? Gốc <span class="arithmatex">\(O(0,0)\)</span> có thuộc miền nghiệm không?</p>
+<p><span data-ped-first-try="1" data-thpt-first-try-id="THPT-G10-CHII-TRY04" data-outcome-id="G10-B03-HALFPLANE" data-thpt-help-ref="HELP-G10-B03-02" hidden></span></p>
+<details class="question">
+<summary>Đối chiếu</summary>
+<p><span class="arithmatex">\(3x-y&lt;3\iff -y&lt;3-3x\iff y&gt;3x-3\)</span>. <strong>Không lấy biên</strong> vì dấu nghiêm ngặt. Tại <span class="arithmatex">\(O\)</span>: <span class="arithmatex">\(0&lt;3\)</span> đúng, nên <span class="arithmatex">\(O\)</span> là nghiệm.</p>
+</details>
+<p>Trong bài toán thực tế, lấy mức tiêu hao của từng sản phẩm nhân với số lượng tương ứng, cộng lại và so sánh với giới hạn. Nếu đếm sản phẩm, số lượng phải là số nguyên không âm.</p>
+<p><strong>Vận dụng.</strong> Công việc A cần 4 phút/sản phẩm, B cần 6 phút/sản phẩm, tổng thời gian không quá 120 phút. Viết điều kiện cho số sản phẩm <span class="arithmatex">\(x,y\)</span> rồi kiểm <span class="arithmatex">\((10,10)\)</span>.</p>
+<p><span data-ped-first-try="1" data-thpt-first-try-id="THPT-G10-CHII-TRY05" data-outcome-id="G10-B03-MODELING" data-thpt-help-ref="HELP-G10-B03-01" hidden></span></p>
+<details class="question">
+<summary>Đối chiếu</summary>
+<p>Điều kiện là <span class="arithmatex">\(4x+6y\le120\)</span>, <span class="arithmatex">\(x,y\in\mathbb Z_{\ge0}\)</span> nếu đếm sản phẩm rời rạc. Thay <span class="arithmatex">\(x=y=10\)</span> được <span class="arithmatex">\(4\cdot10+6\cdot10=100\le120\)</span>, nên phương án hợp lệ.</p>
+</details>
 <h3 id="13-thuat-ngu-kien-thuc-va-ky-nang">1.3. Thuật ngữ, kiến thức và kỹ năng</h3>
 <p><strong>Thuật ngữ cần biết:</strong> bất phương trình bậc nhất hai ẩn, hệ số, cặp nghiệm, đường thẳng biên, nửa mặt phẳng, miền nghiệm, điểm thử và điều kiện thực tế.</p>
 <p><strong>Sau bài học, em cần làm được:</strong> nhận diện đúng dạng bất phương trình; thay một cặp số để kiểm nghiệm; xác định đường biên và phân biệt có/không lấy biên; chọn đúng nửa mặt phẳng nghiệm; lập điều kiện từ dữ liệu và giải thích miền giá trị của biến.</p>
@@ -11673,12 +11707,6 @@ ax+by&lt;c,\qquad ax+by\le c,\qquad ax+by&gt;c,\qquad ax+by\ge c,
 \]</div>
 <p>trong đó <span class="arithmatex">\(a,b,c\)</span> là các số thực và <strong><span class="arithmatex">\(a,b\)</span> không đồng thời bằng 0</strong>. Hệ số của riêng <span class="arithmatex">\(x\)</span> hoặc <span class="arithmatex">\(y\)</span> được phép bằng 0: chẳng hạn <span class="arithmatex">\(0x-3y&gt;1\)</span> vẫn là một bất phương trình bậc nhất hai ẩn. Một biểu thức như <span class="arithmatex">\(x^2+y&lt;3\)</span> không còn bậc nhất vì có <span class="arithmatex">\(x^2\)</span>. <strong>Em hãy tự áp dụng hai điều kiện nhận diện này</strong> cho các trường hợp khác ở câu Vận dụng, thay vì tìm lại đúng phép tính của ví dụ đã xem.</p>
 <p><div class="thpt-r4-knowledge-conclusion" role="note"><strong>Kiến thức cần nhớ:</strong> Kiểm bậc của từng biến và điều kiện <span class="arithmatex">\((a,b)\ne(0,0)\)</span>. Một hệ số bằng 0 vẫn được; cả hai bằng 0 thì không còn bất phương trình bậc nhất hai ẩn.</div></p>
-<p><strong>Vận dụng.</strong> Trong ba biểu thức (a) <span class="arithmatex">\(2x-3y&lt;6\)</span>; (b) <span class="arithmatex">\(xy\le6\)</span>; (c) <span class="arithmatex">\(0x+0y\le4\)</span>, biểu thức nào là bất phương trình bậc nhất hai ẩn? Giải thích.</p>
-<p><span data-ped-first-try="1" data-thpt-first-try-id="THPT-G10-CHII-TRY01" data-outcome-id="G10-B03-LINEAR_INEQUALITY" data-thpt-help-ref="HELP-G10-B03-02" hidden></span></p>
-<details class="question">
-<summary>Đối chiếu</summary>
-<p><strong>Chỉ (a)</strong> đúng dạng vì các biến ở bậc nhất và hai hệ số <span class="arithmatex">\(2,-3\)</span> không đồng thời bằng 0. (b) chứa tích <span class="arithmatex">\(xy\)</span>; (c) có cả hai hệ số bằng 0. Nếu nhầm, quay lại điều kiện trong khung “Kiến thức cần nhớ”.</p>
-</details>
 <h4 id="212-cap-nghiem-kiem-bang-phep-the">2.1.2. Cặp nghiệm: kiểm bằng phép thế</h4>
 <p><div class="thpt-r4-knowledge-conclusion thpt-r4-concept-card" role="note"><strong>Khái niệm — Cặp nghiệm:</strong> Cặp số thực <span class="arithmatex">\((x_0,y_0)\)</span> là nghiệm nếu thay <span class="arithmatex">\(x=x_0\)</span>, <span class="arithmatex">\(y=y_0\)</span> vào bất phương trình cho một bất đẳng thức <em>đúng</em>.</div></p>
 <p><strong>Cách kiểm:</strong> Thay cả hai tọa độ, tính vế trái và so với ngưỡng. Nếu dấu có bằng (<span class="arithmatex">\(\le,\ge\)</span>), điểm cho kết quả đúng bằng ngưỡng cũng được nhận.</p>
@@ -11692,12 +11720,6 @@ ax+by&lt;c,\qquad ax+by\le c,\qquad ax+by&gt;c,\qquad ax+by\ge c,
 </tbody></table></div></p>
 <p>Điểm <span class="arithmatex">\(P\)</span> được nhận <strong>vì có dấu bằng</strong> trong <span class="arithmatex">\(\le\)</span>. Nếu đề bài đổi thành <span class="arithmatex">\(x+2y&lt;5\)</span>, chính điểm <span class="arithmatex">\(P\)</span> sẽ không còn là nghiệm. Một thay đổi nhỏ ở dấu có thể làm thay đổi <strong>ranh giới của cả miền nghiệm</strong>. Em cần tự tính cho các điểm khác ở câu Vận dụng.</p>
 <p><div class="thpt-r4-knowledge-conclusion" role="note"><strong>Kiến thức cần nhớ:</strong> Điểm <span class="arithmatex">\((x_0,y_0)\)</span> là nghiệm khi và chỉ khi phép thế đầy đủ hai tọa độ cho một bất đẳng thức đúng. Dấu <span class="arithmatex">\(&lt;\)</span> và <span class="arithmatex">\(\le\)</span> khác nhau tại các điểm trên đường biên.</div></p>
-<p><strong>Vận dụng.</strong> Với <span class="arithmatex">\(x+2y\le6\)</span>, trong <span class="arithmatex">\(A(2,2)\)</span>, <span class="arithmatex">\(B(3,2)\)</span>, <span class="arithmatex">\(C(0,0)\)</span>, những điểm nào là nghiệm? Điểm nào nằm đúng trên đường biên?</p>
-<p><span data-ped-first-try="1" data-thpt-first-try-id="THPT-G10-CHII-TRY02" data-outcome-id="G10-B03-POINT_TEST" data-thpt-help-ref="HELP-G10-B03-01" hidden></span></p>
-<details class="question">
-<summary>Đối chiếu</summary>
-<p><strong>A và C</strong> là nghiệm. A nằm trên biên vì <span class="arithmatex">\(2+2\cdot2=6\)</span>; B không là nghiệm vì <span class="arithmatex">\(3+2\cdot2=7&gt;6\)</span>. C nằm trong miền vì <span class="arithmatex">\(0\le6\)</span>.</p>
-</details>
 <h3 id="22-bieu-dien-mien-nghiem-cua-bat-phuong-trinh-bac-nhat-hai-an-tren-mat-phang-toa-o">2.2. Biểu diễn miền nghiệm của bất phương trình bậc nhất hai ẩn trên mặt phẳng tọa độ</h3>
 <h4 id="221-uong-bien-khi-nao-lay-khi-nao-khong-lay">2.2.1. Đường biên: khi nào lấy, khi nào không lấy?</h4>
 <p><div class="thpt-r4-knowledge-conclusion thpt-r4-concept-card" role="note"><strong>Khái niệm — Miền nghiệm:</strong> Trên mặt phẳng tọa độ <span class="arithmatex">\(Oxy\)</span>, miền nghiệm là tập hợp các điểm <span class="arithmatex">\(M(x,y)\)</span> có tọa độ thỏa mãn bất phương trình đã cho.</div></p>
@@ -11714,12 +11736,6 @@ d:ax+by=c.
 </figure></p>
 <p><strong>Cách đọc hình:</strong> Bên trái, điểm <span class="arithmatex">\(O(0,0)\)</span> cho <span class="arithmatex">\(0\le4\)</span>, nên thuộc miền được tô, còn điểm <span class="arithmatex">\((2,1)\)</span> cho <span class="arithmatex">\(2+2=4\)</span>, đúng trên nét liền và vẫn được lấy. Bên phải, <span class="arithmatex">\(O\)</span> thỏa <span class="arithmatex">\(0&lt;1\)</span>; <span class="arithmatex">\((1,1)\)</span> cho <span class="arithmatex">\(2\cdot1-1=1\)</span>, bằng ngưỡng nhưng không thỏa dấu <span class="arithmatex">\(&lt;1\)</span>, nên không thuộc miền.</p>
 <p><div class="thpt-r4-knowledge-conclusion" role="note"><strong>Kiến thức cần nhớ:</strong> <span class="arithmatex">\(ax+by=c\)</span> là đường biên. Dấu <span class="arithmatex">\(\le,\ge\)</span> lấy biên (nét liền); dấu <span class="arithmatex">\(&lt;,&gt;\)</span> loại biên (nét đứt). Muốn xác định phía nghiệm, dùng một điểm thử không nằm trên biên. Biểu thức <span class="arithmatex">\(ax+by-c\)</span> bằng <span class="arithmatex">\(0\)</span> trên đường biên và giữ cùng dấu trong mỗi nửa mặt phẳng mở, nên chỉ cần thử một điểm ở mỗi phía.</div></p>
-<p><strong>Vận dụng.</strong> Với <span class="arithmatex">\(3x+y&lt;6\)</span>, đường biên là gì, vẽ nét liền hay nét đứt? Điểm <span class="arithmatex">\((2,0)\)</span> có thuộc miền nghiệm không?</p>
-<p><span data-ped-first-try="1" data-thpt-first-try-id="THPT-G10-CHII-TRY03" data-outcome-id="G10-B03-BOUNDARY" data-thpt-help-ref="HELP-G10-B03-02" hidden></span></p>
-<details class="question">
-<summary>Đối chiếu</summary>
-<p>Đường biên là <span class="arithmatex">\(3x+y=6\)</span>, phải vẽ <strong>nét đứt</strong>. <span class="arithmatex">\((2,0)\)</span> cho <span class="arithmatex">\(3\cdot2+0=6\)</span>, không thỏa <span class="arithmatex">\(&lt;6\)</span>; đó là điểm trên đường biên <strong>không được lấy</strong>.</p>
-</details>
 <h4 id="222-chon-ung-nua-mat-phang-nghiem">2.2.2. Chọn đúng nửa mặt phẳng nghiệm</h4>
 <p>Biết đường biên mới là một nửa công việc. Để biết phải chọn phía nào, em thực hiện theo trình tự:</p>
 <ol>
@@ -11729,12 +11745,6 @@ d:ax+by=c.
 <li>Kết luận có lấy đường biên hay không dựa vào dấu <span class="arithmatex">\(\le,\ge\)</span> hay <span class="arithmatex">\(&lt;,&gt;\)</span>.</li>
 </ol>
 <p>Khi biến đổi để đưa về <span class="arithmatex">\(y&gt;mx+n\)</span>, hãy nhớ quy tắc từ bất phương trình một ẩn: <strong>nhân hoặc chia cho số âm phải đảo dấu</strong>. Chẳng hạn, <span class="arithmatex">\(2x-y&lt;1\)</span> tương đương <span class="arithmatex">\(-y&lt;1-2x\)</span>, nên <span class="arithmatex">\(y&gt;2x-1\)</span>. Phía nghiệm nằm <strong>trên</strong> đường biên — đúng với hình bên phải ở mục 2.2.1.</p>
-<p><strong>Vận dụng.</strong> Biến đổi <span class="arithmatex">\(3x-y&lt;3\)</span> về điều kiện theo <span class="arithmatex">\(y\)</span>. Biên có được lấy không? Gốc <span class="arithmatex">\(O(0,0)\)</span> có thuộc miền nghiệm không?</p>
-<p><span data-ped-first-try="1" data-thpt-first-try-id="THPT-G10-CHII-TRY04" data-outcome-id="G10-B03-HALFPLANE" data-thpt-help-ref="HELP-G10-B03-02" hidden></span></p>
-<details class="question">
-<summary>Đối chiếu</summary>
-<p><span class="arithmatex">\(3x-y&lt;3\iff -y&lt;3-3x\iff y&gt;3x-3\)</span>. <strong>Không lấy biên</strong> vì dấu nghiêm ngặt. Tại <span class="arithmatex">\(O\)</span>: <span class="arithmatex">\(0&lt;3\)</span> đúng, nên <span class="arithmatex">\(O\)</span> là nghiệm.</p>
-</details>
 <h4 id="223-tu-ieu-kien-oi-song-en-bat-phuong-trinh">2.2.3. Từ điều kiện đời sống đến bất phương trình</h4>
 <p>Trong tình huống thực tế, mỗi hệ số thường mang một <strong>đơn vị có nghĩa</strong>: giờ máy/sản phẩm, phút/công việc hoặc chi phí/kg. Khi lập bất phương trình, em phải đặt biến, nêu đơn vị và đọc đúng các từ “không quá”, “ít nhất”, “nhỏ hơn”, “lớn hơn”.</p>
 <p><div class="thpt-g10-table-scroll"><table class="thpt-g10-knowledge-table">
@@ -11747,12 +11757,6 @@ d:ax+by=c.
 </tbody></table></div></p>
 <p>Khi <span class="arithmatex">\(x,y\)</span> biểu diễn <strong>số sản phẩm nguyên chiếc</strong>, ta cần <span class="arithmatex">\(x,y\in\mathbb Z_{\ge0}\)</span>. Khi là <strong>khối lượng</strong> hay thời gian liên tục, các biến có thể là số thực không âm. Không tự ý ép biến về số nguyên nếu đề bài nói tới đại lượng liên tục.</p>
 <p>Nếu bài toán có <strong>phân thức</strong>, chẳng hạn giá trung bình <span class="arithmatex">\(\frac{140x+180y}{x+y}\)</span>, phải giữ điều kiện <strong>mẫu số dương</strong> <span class="arithmatex">\(x+y&gt;0\)</span> trước khi nhân chéo. Bỏ điều kiện này có thể làm xuất hiện “phương án” <span class="arithmatex">\(x=y=0\)</span> khiến giá trung bình không xác định.</p>
-<p><strong>Vận dụng.</strong> Công việc A cần 4 phút/sản phẩm, B cần 6 phút/sản phẩm, tổng thời gian không quá 120 phút. Viết điều kiện cho số sản phẩm <span class="arithmatex">\(x,y\)</span> rồi kiểm <span class="arithmatex">\((10,10)\)</span>.</p>
-<p><span data-ped-first-try="1" data-thpt-first-try-id="THPT-G10-CHII-TRY05" data-outcome-id="G10-B03-MODELING" data-thpt-help-ref="HELP-G10-B03-01" hidden></span></p>
-<details class="question">
-<summary>Đối chiếu</summary>
-<p>Điều kiện là <span class="arithmatex">\(4x+6y\le120\)</span>, <span class="arithmatex">\(x,y\in\mathbb Z_{\ge0}\)</span> nếu đếm sản phẩm rời rạc. Thay <span class="arithmatex">\(x=y=10\)</span> được <span class="arithmatex">\(4\cdot10+6\cdot10=100\le120\)</span>, nên phương án hợp lệ.</p>
-</details>
 </div>
 <div class="tabbed-block">
 <h2 class="thpt-g10-section-heading">3. Ví dụ</h2>
@@ -11796,7 +11800,7 @@ d:ax+by=c.
 <p><strong>Tự sửa:</strong> <span class="arithmatex">\(3x-y&lt;2\iff y&gt;3x-2\)</span>. Thử một điểm phía trên đường để kiểm kết quả. <a href="../luyen-tap/?item=THPT-G10-B03-P02">Luyện đổi dấu</a> · <a href="../luyen-tap/?item=THPT-G10-B03-P05">Luyện chọn miền</a>.</p>
 </details>
 <p><strong>Tiếp tục tự học:</strong> <a href="../luyen-tap/">Core và Luyện tập Chương II</a> · <a href="../bai-4/">Bài 4 — Hệ bất phương trình bậc nhất hai ẩn</a> · <a href="../tu-kiem-tra-chuong/">Tự kiểm tra cuối chương</a>.</p>
-<p><p class="thpt-r4-footnote">Nguồn: SGK Toán 10 Kết nối tri thức, tập 1, Bài 3 trang in 22–25; SBT Bài 3 trang 16–18. Hình, ví dụ chuyển giao và lời dẫn do SLM biên tập; Tự thử công khai không ghi Mastery.</p></p>
+<p><p class="thpt-r4-footnote">Nguồn: SGK Toán 10 Kết nối tri thức, tập 1, Bài 3 trang in 22–25; SBT Bài 3 trang 16–18. Hình, ví dụ chuyển giao và lời dẫn do SLM biên tập; Vận dụng công khai cho em tự làm, nộp bài và nhận phản hồi.</p></p>
 </div>
 </div>
 </div>
@@ -11978,7 +11982,7 @@ d:ax+by=c.
       
         <script src="../../../../assets/javascripts/thpt-r4-preview.js?v=486e0c34195980c8"></script>
       
-        <script src="../../../../assets/javascripts/thpt-topic01-release-tabs-v1.js?v=965c1ef3b0204957"></script>
+        <script src="../../../../assets/javascripts/thpt-topic01-release-tabs-v1.js?v=f65364efd5e4ffde"></script>
       
         <script src="../../../../assets/javascripts/math-lab-library-v1.js"></script>
       
