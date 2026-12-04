@@ -49,7 +49,7 @@ jobs:
         run: |
           gh api repos/$GITHUB_REPOSITORY/actions/runs/47362673947 > "$RUNNER_TEMP/prior-run.json"
           gh api repos/$GITHUB_REPOSITORY/actions/jobs/145144103418 > "$RUNNER_TEMP/prior-job.json"
-          gh api repos/$GITHUB_REPOSITORY/actions/jobs/145144103418/logs > "$RUNNER_TEMP/prior-job.log"
+          gh api --allow-escape-sequences repos/$GITHUB_REPOSITORY/actions/jobs/145144103418/logs > "$RUNNER_TEMP/prior-job.log"
           node - <<'NODE'
           const assert=require('node:assert/strict'),fs=require('node:fs');
           const p=process.env.RUNNER_TEMP+'/',run=JSON.parse(fs.readFileSync(p+'prior-run.json')),job=JSON.parse(fs.readFileSync(p+'prior-job.json')),log=fs.readFileSync(p+'prior-job.log','utf8');
