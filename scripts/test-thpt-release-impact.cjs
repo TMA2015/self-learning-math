@@ -1366,10 +1366,11 @@ const R3_ACCEPTED="ed66331fbaf87216b94a423f58105eca288c175f",R3_BASE="b596f9f315
 const R3_RELEASE_META=new Set(["scripts/test-thpt-release-impact.cjs",".github/workflows/deploy.yml",".github/workflows/thpt-r4-preview-quality.yml",".github/workflows/thpt-topic-rw1-math-qa.yml",".github/workflows/thpt-topic01-source-locked-release-qa.yml",".github/workflows/math-lab-25-release-intake-qa.yml",".github/workflows/thpt-scoped-release-qa.yml"]);
 const R3_NEXT_BASE="84cac23e31a16dcf45520ce8e04a98bc4cb7d674",R3_NEXT_ACCEPTED="b698c9e88f3cd550fb58d6dbc16131b1adb00653",R3_NEXT_META=new Set(["scripts/test-thpt-release-impact.cjs",".github/workflows/math-lab-25-release-intake-qa.yml"]);
 const R3_FINAL_BASE="9c01578549c9e12d1a4b963ac341081e0ab115b4",R3_FINAL_ACCEPTED="adb16b6de121d30cf85055a2d0ce3992bb40160d",R3_FINAL_META=new Set(["scripts/test-thpt-release-impact.cjs"]);
+const R3_LABEL_BASE="041ae7e1523a272a196a5676ff41606a53866448",R3_LABEL_ACCEPTED="2dbdcb0569b9702aec4ac1826b7e0bf16c160727",R3_LABEL_META=new Set(["scripts/test-thpt-release-impact.cjs"]);
 function r3ExactMetadata(delta,metadata){return delta.length===metadata.size&&new Set(delta).size===metadata.size&&delta.every(p=>metadata.has(p))}
 function r3AcceptedProduct(base,files){
- const accepted=base===R3_BASE?R3_ACCEPTED:base===R3_NEXT_BASE?R3_NEXT_ACCEPTED:base===R3_FINAL_BASE?R3_FINAL_ACCEPTED:null;
- const metadata=base===R3_BASE?R3_RELEASE_META:base===R3_NEXT_BASE?R3_NEXT_META:R3_FINAL_META;
+ const accepted=base===R3_BASE?R3_ACCEPTED:base===R3_NEXT_BASE?R3_NEXT_ACCEPTED:base===R3_FINAL_BASE?R3_FINAL_ACCEPTED:base===R3_LABEL_BASE?R3_LABEL_ACCEPTED:null;
+ const metadata=base===R3_BASE?R3_RELEASE_META:base===R3_NEXT_BASE?R3_NEXT_META:base===R3_LABEL_BASE?R3_LABEL_META:R3_FINAL_META;
  if(!accepted)return false;
  const cp=require("node:child_process"),git=(...a)=>cp.execFileSync("git",a,{encoding:"utf8"}).trim();
  try{
@@ -1385,7 +1386,9 @@ function proveR3AcceptedRelease(){
  const files=git("diff","--no-renames","--name-only",base,"HEAD").split("\n").filter(Boolean);
  assert(r3AcceptedProduct(base,files),"R3 exact accepted product/routing boundary failed");
  const api=p=>JSON.parse(cp.execFileSync("gh",["api","repos/"+process.env.GITHUB_REPOSITORY+"/"+p],{encoding:"utf8"}));
- const receipts=base===R3_FINAL_BASE?[
+ const receipts=base===R3_LABEL_BASE?[
+  [47364911596,R3_LABEL_ACCEPTED,145151959535,["Verify exact SGK display label delta","Reuse prior exact product five successful browser profiles","Build assembled product and verify all named skill memberships","Progress detail and skill map actual browser QA only"]]
+ ]:base===R3_FINAL_BASE?[
   [47357545455,R3_FINAL_ACCEPTED,145125993283,["Verify exact final catalog shell delta","Build actual assembled product and check canonical scoring contract","Catalog and native shell actual browser QA","Progress detail actual browser QA only"]]
  ]:base===R3_NEXT_BASE?[
   [47351796580,R3_NEXT_ACCEPTED,145105879186,["Verify exact final catalog shell delta","Build actual assembled product and check canonical scoring contract","Catalog and native shell actual browser QA","Progress detail actual browser QA only"]]
@@ -1407,7 +1410,7 @@ function classify(paths,{manual=false,base="",prIntake=false,sgkPilot=false,sgkP
  if(!files.length)return {impact:"FULL",full_suite:"true",changed_lessons:"",reason:"EMPTY_DIFF"};
  if(files.some(x=>x.includes("..")||x.includes("\\")||x.startsWith("/")))
   return {impact:"FULL",full_suite:"true",changed_lessons:"",reason:"UNSAFE_PATH"};
- if(r3Verified&&(base===R3_BASE||base===R3_NEXT_BASE||base===R3_FINAL_BASE))return {impact:"SCOPED_SHARED_BANK_RELEASE",full_suite:"false",changed_lessons:"",reason:"OWNER_1091_R3_VERIFIED_BATCH"};
+ if(r3Verified&&(base===R3_BASE||base===R3_NEXT_BASE||base===R3_FINAL_BASE||base===R3_LABEL_BASE))return {impact:"SCOPED_SHARED_BANK_RELEASE",full_suite:"false",changed_lessons:"",reason:"OWNER_1091_R3_VERIFIED_BATCH"};
  if(sgkProductRelease&&base==="e29ff0e16f18981d7453e12502196054c1ea8197"&&files.includes(".github/workflows/deploy.yml")&&files.includes("scripts/qa-thpt-exercise-release.cjs")&&require("./qa-thpt-exercise-release.cjs").acceptsPaths(files))
   return {impact:"SCOPED_SHARED_BANK_RELEASE",full_suite:"false",changed_lessons:"",reason:"OWNER_1091_SGK_PRODUCT_RELEASE"};
  if(sgkPilot&&files.includes("scripts/qa-thpt-exercise-release.cjs")&&require("./qa-thpt-exercise-release.cjs").acceptsPaths(files))
@@ -1643,6 +1646,14 @@ function isSgkSourceOnlyQA(files,result){
 }
 function selfTest(){
  const finalMeta=[...R3_FINAL_META],finalReason="OWNER_1091_R3_VERIFIED_BATCH";
+ const labelMeta=[...R3_LABEL_META],labelPaths=[...labelMeta,"hooks/topic_markdown_fixes.py",".github/workflows/thpt-visual-r3-pilot-qa.yml","scripts/test-thpt-visual-r3-knowledge-browser.cjs"];
+ assert(r3ExactMetadata(labelMeta,R3_LABEL_META));
+ for(const delta of [[],[...labelMeta,...labelMeta],[...labelMeta,"mkdocs.yml"],["docs/assets/data/assessment/private.json"]])assert(!r3ExactMetadata(delta,R3_LABEL_META));
+ assert.equal(classify(labelPaths,{base:R3_LABEL_BASE,r3Verified:true}).reason,finalReason);
+ assert.notEqual(classify(labelPaths,{base:R3_LABEL_BASE}).reason,finalReason);
+ assert.notEqual(classify(labelPaths,{base:"wrong",r3Verified:true}).reason,finalReason);
+ assert.equal(classify(labelPaths,{base:R3_LABEL_BASE,r3Verified:true,manual:true}).impact,"FULL");
+ assert.equal(classify([...labelPaths,"../private"],{base:R3_LABEL_BASE,r3Verified:true}).impact,"FULL");
  assert(r3ExactMetadata(finalMeta,R3_FINAL_META));
  for(const delta of [[],[...finalMeta,...finalMeta],[...finalMeta,"docs/assets/javascripts/learner-evidence-v1.js"],["mkdocs.yml"],["docs/assets/data/assessment/private.json"]])assert(!r3ExactMetadata(delta,R3_FINAL_META));
  const finalPaths=[...finalMeta,"docs/assets/javascripts/thpt-r3-catalog-v1.js"];
