@@ -40,6 +40,13 @@ function applyR3(dir){
   assert(svg&&old.includes('class="md-top md-icon"')&&old.includes("Trở lại mục lục"),"Unexpected native button markup: "+p);
   const button='<button type="button" class="md-top md-icon slm-topic-back-top" data-md-component="top" aria-label="Về đầu trang" title="Về đầu trang" hidden>'+svg[0]+'</button>';
   let output=original.replace(old,button);
+  // Native pages only; standalone signed Math Lab engines remain untouched.
+  const rel=path.relative(path.dirname(p),main).split(path.sep).join("/")||".";
+  const shellAssets=["assets/stylesheets/thpt-r3-catalog-v1.css","assets/javascripts/thpt-r3-catalog-v1.js"];
+  const shellVersions=shellAssets.map(a=>crypto.createHash("sha256").update(fs.readFileSync(path.join(main,a))).digest("hex").slice(0,16));
+  output=output.replace(/<body\b/,'<body data-slm-r3-shell="1"');
+  output=output.replace("</head>",'<link rel="stylesheet" href="'+rel+'/'+shellAssets[0]+'?v='+shellVersions[0]+'"></head>');
+  output=output.replace("</body>",'<script defer src="'+rel+'/'+shellAssets[1]+'?v='+shellVersions[1]+'"></script></body>');
   for(let i=0;i<r3Assets.length;i++){
    const asset=r3Assets[i],attr=i===0?"src":"href";
    const rx=new RegExp('('+attr+'="[^"]*'+asset.replaceAll(".","\\.")+')"' ,"g");
