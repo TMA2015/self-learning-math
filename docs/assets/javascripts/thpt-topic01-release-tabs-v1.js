@@ -526,7 +526,14 @@ function r3ExplicitKnowledge(box){
 function sgkR3WrittenChrome(article,jobs){
  const nav=document.querySelector('.md-sidebar--secondary .md-nav--secondary');
  if(!nav||!jobs.length)return;
- const cards=[...article.querySelectorAll("[data-thpt-written-canonical]")];
+ const all=[...article.querySelectorAll("[data-thpt-written-canonical]")];
+ // The historical library index has exactly two separately published sample
+ // cards. Retain their original markup/anchors, but do not count them as
+ // Chapter VI canonical placements or assign them canonical numbers.
+ const legacyIndex=/\/thpt-preview\/thu-vien\/tu-luan\/?$/.test(location.pathname);
+ const examples=new Set(["HPT-WRI-DEMO-01","HPT-WRI-DEMO-ANCHOR-01"]);
+ const cards=legacyIndex?all.filter(c=>!examples.has(c.dataset.thptWrittenCanonical)):all;
+ if(legacyIndex&&(all.length-cards.length!==2||!all.some(c=>c.dataset.thptWrittenCanonical==="HPT-WRI-DEMO-01"&&c.id==="tu-luan-thuong-demo")||!all.some(c=>c.dataset.thptWrittenCanonical==="HPT-WRI-DEMO-ANCHOR-01"&&c.id==="bai-mo-neo-demo")))throw Error("R3_WRITTEN_DEMO_BOUNDARY");
  if(cards.length!==jobs.length||jobs.some(({p,card,h},i)=>cards[i]!==card||!card.id||!Number.isInteger(p.order)||p.order<1||!h))throw Error("R3_WRITTEN_TOC_BOUNDARY");
  const title=el("label","md-nav__title","Mục lục");title.htmlFor="__toc";title.prepend(el("span","md-nav__icon md-icon"));
  const list=el("ul","md-nav__list");list.dataset.mdComponent="toc";list.setAttribute("data-md-scrollfix","");
@@ -985,7 +992,7 @@ window.SLMTopicBank=Object.freeze({
     tr.append(el("td","",skill.label),el("td","",sm.attempts?sm.right+"/"+sm.attempts:"Chưa có dữ liệu"));return tr;
    });
    if(rows.length)body.append(table(rows));
-   if(group.unnamed_skill_count)body.append(el("p","","Một số kỹ năng chưa có tên hiển thị tương ứng."));
+   if(group.unnamed_skill_count)body.append(el("p","","Các kỹ năng chưa có tên trong nguồn được gộp riêng theo câu thực tế; không suy diễn tên."));
    if(!rows.length&&!group.unnamed_skill_count)body.append(el("p","","Chưa có dữ liệu kỹ năng."));
    card.append(skills,btn("Học",group.route));detail.replaceChildren(card);card.focus({preventScroll:true});card.scrollIntoView({block:"start"});
   };

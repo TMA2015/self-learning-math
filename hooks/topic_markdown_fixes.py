@@ -446,6 +446,10 @@ def _r3_progress_index():
         raw = group.pop("skills", {})
         group["skills"] = [{"label": labels[k], "ids": sorted(v)} for k, v in raw.items() if k in labels]
         group["unnamed_skill_count"] = sum(k not in labels for k in raw)
+        # Preserve every unresolved skill's actual item membership, aggregated
+        # explicitly as unnamed rather than inventing a Vietnamese skill title.
+        if group["unnamed_skill_count"]:
+            group["skills"].append({"label": "Kỹ năng chưa có tên hiển thị (" + str(group["unnamed_skill_count"]) + ")", "ids": sorted(set().union(*(v for k, v in raw.items() if k not in labels)))})
     print(f"R3 progress exact source skill labels: {len(labels.keys() & wanted)}/{len(wanted)}")
     assert sum(len(c["lessons"]) for g in result["sgk"] for c in g["chapters"]) == 79, "R3 progress lesson inventory"
     return result
