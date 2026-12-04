@@ -333,7 +333,7 @@ def _r3_progress_index():
     interactive = {k for k, q in items.items() if q["exercise_type"] == "INTERACTIVE"}
     nav = (root / "mkdocs.yml").read_text(encoding="utf-8")
     names = {
-        m[2]: m[1] for m in re.finditer(r"(?m)^\s*- (CĐ(\d{2}) · [^\n:]+):\s*$", nav)
+        m[2]: m[1].strip('"') for m in re.finditer(r'(?m)^[ \t]*- ("?CĐ(\d{2}) · [^\n]+?):[ \t]*$', nav)
     }
     assert len(names) == 22, "R3 progress topic title inventory"
     result = {"sgk": [], "topic": []}

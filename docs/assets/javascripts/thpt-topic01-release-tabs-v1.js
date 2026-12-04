@@ -948,7 +948,7 @@ window.SLMTopicBank=Object.freeze({
   const metric=(events,ids)=>({done:new Set(events.map(r=>r.id)).size,total:ids.length,attempts:events.length,right:events.filter(r=>r.correct).length});
   const accuracy=m=>m.attempts?Math.round(100*m.right/m.attempts)+"%":"—";
   const leafEvents=leaf=>scoped.filter(r=>r.leaf===leaf);
-  const lessonEvents=(leaf,lesson)=>leafEvents(leaf).filter(r=>lesson.ids.includes(r.id));
+  const lessonEvents=(leaf,lesson)=>leafEvents(leaf).filter(r=>lesson.ids.includes(r.id)&&(leaf.lessons||[]).filter(l=>l.ids.includes(r.id)).length===1);
   const btn=(label,href)=>{const a=el("a","slm-r3-progress-cta",label);a.href=href;return a};
   const stats=values=>{const node=el("div","slm-r3-progress-stats");for(const [key,label,value] of values){const cell=el("div");cell.dataset.progressMetric=key;cell.append(el("small","",label),el("strong","",String(value)));node.append(cell)}return node};
   const panel=el("section","slm-r3-progress");panel.dataset.slmR3Progress="1";
@@ -972,7 +972,7 @@ window.SLMTopicBank=Object.freeze({
    const card=el("section","slm-r3-progress-panel slm-r3-progress-summary");card.dataset.progressPath=path;card.append(el("h2","",title),el("small","","Bài có kết quả gần nhất"),el("p","slm-r3-progress-recent",target?.title||"Chưa có kết quả"));
    card.append(stats([["units",path==="sgk"?"Bài có kết quả":"Chuyên đề có kết quả",done+"/"+denom],["ratio","Lượt đúng / Lượt trả lời",m.right+"/"+m.attempts],["accuracy","Tỷ lệ đúng",accuracy(m)]]),btn("Tiếp tục học",target?.route||(path==="sgk"?"../sgk/":"../chuyen-de/")));grid.append(card);
   }
-  panel.append(grid,el("p","","Các lượt làm có thông tin hành trình được tính riêng theo SGK và Chuyên đề. Kết quả của bài dùng chung không được tự gán sang hành trình còn lại."));
+  panel.append(grid,el("p","","Các lượt làm có thông tin hành trình được tính riêng theo SGK và Chuyên đề. Kết quả của bài dùng chung không được tự gán sang hành trình còn lại. Kết quả theo bài SGK chỉ hiện khi xác định được một bài liên quan trong chương."));
   const legacy=[...allIds].reduce((n,id)=>n+Math.max(0,num(data.questions[id]?.attempted)-(attributed.get(id)||0)),0);
   if(legacy)panel.append(el("p","","Có "+legacy+" lượt trả lời trước đây chưa xác định được hành trình; các kết quả này vẫn được lưu."));
   panel.append(el("h2","","Kết quả theo SGK"));
