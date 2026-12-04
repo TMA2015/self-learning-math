@@ -500,8 +500,19 @@ function r3ExplicitKnowledge(box){
  r3KnowledgeShell(box,role[0],role[1],label,source);
  return true;
 }
+// R3 tab chrome is only a visual adapter of the existing native controls.
+function sgkR3TabRail(article){
+ const set=article.querySelector(":scope > .tabbed-set"),rail=set?.querySelector(":scope > .tabbed-labels");
+ const inputs=[...(set?.querySelectorAll(':scope > input[type="radio"]')||[])],labels=[...(rail?.querySelectorAll(":scope > label")||[])];
+ const names=["Khám phá kiến thức","Kiến thức SGK","Ví dụ","Lỗi thường gặp"];
+ if(inputs.length!==4||labels.length!==4||!labels.every((l,i)=>l.htmlFor===inputs[i].id&&l.textContent.trim()===names[i]))return;
+ set.dataset.slmR3SgkTabs="1";rail.dataset.slmR3TabRail="primary";
+}
 function r3TopicKnowledge(root){
  if(!/^CD(?:0[1-9]|1[0-9]|2[0-2])$/.test(bankTopic))return;
+ for(const rail of root.querySelectorAll(".thpt-r4-knowledge-tabs")){
+  if(rail.children.length>1)rail.dataset.slmR3TabRail=rail.classList.contains("thpt-r4-knowledge-subtabs")?"secondary":"primary";
+ }
  const boxes=[...root.querySelectorAll(bankTopic==="CD01"?"[data-topic01-callout]":"[data-topic-w1-callout]")];
  const titles=["Nhận biết mệnh đề và mệnh đề chứa biến","Phủ định đúng nghĩa","Điều kiện cần, đủ và kéo theo","Hai chiều của tương đương","Lượng từ mọi và tồn tại","Phần tử, tập con, hai tập bằng nhau","Giao và hợp tập hợp","Hiệu của hai tập hợp","Tập bù theo vũ trụ U","Khoảng và dấu ngoặc","Đếm phần hợp không lặp","Mệnh đề và tập hợp"];
  if(["CD01","CD02"].includes(bankTopic)&&boxes.length!==(bankTopic==="CD01"?12:21))throw Error("R3_TOPIC_KNOWLEDGE_COUNT "+bankTopic+" "+boxes.length);
@@ -1111,6 +1122,7 @@ function initSgkBank(){
  // Apply to source-explicit named categories only; ambiguous bare headings
  // retain their existing view until mapped against the actual knowledge.
  if(/^bai-\d+$/.test(part)){
+  sgkR3TabRail(article);
   for(const box of article.querySelectorAll(".thpt-r4-knowledge-conclusion:not([data-slm-r3-knowledge]),.thpt-r4-key-formula:not([data-slm-r3-knowledge])"))r3ExplicitKnowledge(box);
  }
  if(grade===10&&chapter==="CHVI"&&["bai-17","bai-18"].includes(part))sgkStaticApplicationGroup(article);

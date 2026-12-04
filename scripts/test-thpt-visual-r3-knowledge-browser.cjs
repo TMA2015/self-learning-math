@@ -9,6 +9,15 @@ const specs=[
  {cd:"02",group:"1",outcome:"TOP02-O01",item:"THPT-TOP02-KFT01",anchor:"11-bien-oi-bat-phuong-trinh",title:"Biến đổi bất phương trình",links:["THPT-TOP02-ADD01"]},
  {cd:"18",group:"8",outcome:"TOP18-O23",item:"THPT-TOP18-T23",anchor:"81-mat-cat-va-khoang-cach-en-mat-cau",title:"Mặt cắt và khoảng cách đến mặt cầu",links:["THPT-G12-B14-C07","THPT-TOP18-P23"]}
 ];
+async function checkR3Rail(rail,selected){
+ await rail.waitFor({state:"visible"});
+ const g=await rail.evaluate((r,index)=>{
+  const nodes=[...r.children].filter(n=>n.matches("label,button")),css=getComputedStyle(r);
+  const active=nodes[index],a=getComputedStyle(active),rect=r.getBoundingClientRect();
+  return {count:nodes.length,display:css.display,wrap:css.flexWrap,padding:css.paddingTop,gap:css.columnGap,railBg:css.backgroundColor,activeBg:a.backgroundColor,surface:a.getPropertyValue("--r3-tab-surface").trim(),heights:nodes.map(n=>n.getBoundingClientRect().height),others:nodes.filter(n=>n!==active).map(n=>getComputedStyle(n).backgroundColor),overflow:rect.width>document.documentElement.clientWidth+2,selected:nodes.filter(n=>n.matches("button[aria-selected=true]")).length};
+ },selected);
+ assert(g.count>1&&g.display==="flex"&&g.wrap==="nowrap"&&g.padding==="4px"&&g.gap==="4px"&&g.heights.every(h=>h>=42)&&!g.overflow&&g.activeBg!=="rgba(0, 0, 0, 0)"&&g.others.every(bg=>bg==="rgba(0, 0, 0, 0)"),JSON.stringify(g));
+}
 (async()=>{
  const browser=await ({chromium,webkit}[engine]).launch({headless:true});let checks=0;
  try{for(const width of [390,820,1440]){
@@ -69,6 +78,7 @@ const specs=[
     for(const theme of ["default","slate"]){
      await page.locator("body").evaluate((n,t)=>n.setAttribute("data-md-color-scheme",t),theme);
      assert(await item.isVisible());assert.equal(await rail.isVisible(),false);
+     await checkR3Rail(page.locator(".thpt-r4-knowledge-modules"),Number(s.group)-1);
      assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
      checks++;
     }
@@ -77,12 +87,15 @@ const specs=[
     assert((await page.goto(new URL("thpt-preview/sgk/chuong-iii/bai-"+lesson+"/",base).href,{waitUntil:"domcontentloaded"}))?.ok());
     await page.locator('[data-sgk-bank-ready="1"]').waitFor({state:"attached",timeout:20000});
     await page.locator(".tabbed-labels label").filter({hasText:/^Kiến thức SGK$/}).first().click();
+    const tabs=page.locator('[data-slm-r3-sgk-tabs="1"] > [data-slm-r3-tab-rail]');
+    await checkR3Rail(tabs,1);
     const cards=page.locator("[data-slm-r3-knowledge]");
     const expected={"5":[["Khái niệm — sin và cos của một góc:","definition","Khái niệm","Sin và cos của một góc"],["Ghi nhớ từ hình:","recap","Kiến thức cần nhớ","Từ hình"],["Khái niệm — tan và cot:","definition","Khái niệm","Tan và cot"],["Quy tắc sử dụng công cụ:","rule","Quy tắc","Sử dụng công cụ"],["Ghi nhớ:","recap","Kiến thức cần nhớ","Mối quan hệ giữa các giá trị lượng giác của hai góc bù nhau"]],"6":[["Định lí côsin:","rule","Định lý","Côsin"],["Kiểm phương pháp:","recap","Kiến thức cần nhớ","Kiểm phương pháp"],["Định lí sin:","rule","Định lý","Sin"],["Ghi nhớ:","recap","Kiến thức cần nhớ","Định lí sin"],["Ghi nhớ đo đạc:","recap","Kiến thức cần nhớ","Đo đạc"],["Diện tích theo sin góc xen giữa:","formula","Công thức","Diện tích theo sin góc xen giữa"],["Công thức Heron:","formula","Công thức","Heron"],["Bản đồ lựa chọn:","recap","Kiến thức cần nhớ","Bản đồ lựa chọn"]]};
     assert.deepEqual(await cards.evaluateAll(ns=>ns.map(n=>[n.dataset.slmR3SourceLabel,n.dataset.slmR3Knowledge,n.querySelector(".slm-r3-box-type").textContent,n.querySelector(".slm-r3-box-title").textContent])),expected[lesson]);
     const before=await page.evaluate(()=>localStorage.getItem(window.RoadmapLearnerEvidence.storageKey));
     for(const theme of ["default","slate"]){
      await page.locator("body").evaluate((n,t)=>n.setAttribute("data-md-color-scheme",t),theme);
+     await checkR3Rail(tabs,1);
      for(const card of await cards.all()){
       await card.scrollIntoViewIfNeeded();
       const body=card.locator(".slm-r3-box-body");
