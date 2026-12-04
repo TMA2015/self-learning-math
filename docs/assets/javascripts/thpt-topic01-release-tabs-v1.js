@@ -507,7 +507,15 @@ function r3TopicKnowledge(root){
  if(["CD01","CD02"].includes(bankTopic)&&boxes.length!==(bankTopic==="CD01"?12:21))throw Error("R3_TOPIC_KNOWLEDGE_COUNT "+bankTopic+" "+boxes.length);
  for(const [i,box] of boxes.entries()){
   const label=box.querySelector(":scope > p:first-child > strong:first-child,:scope > strong:first-child");
-  if(!label)throw Error("R3_TOPIC_KNOWLEDGE_LABEL "+bankTopic+" "+i);
+  if(!label){
+   if(bankTopic==="CD08"&&box.closest(".thpt-r4-knowledge-content-panel")?.querySelector("h3")?.textContent.trim().startsWith("2.3. Giới hạn vô cực gần điểm")&&box.dataset.topicW1Callout==="concept"){
+    const heading=el("strong","","Điều kiện định nghĩa giới hạn vô cực");
+    r3KnowledgeShell(box,"definition","Định nghĩa",heading,"CD08 §2.3: unlabelled formal definition");continue;
+   }
+   if(["CD01","CD02"].includes(bankTopic))throw Error("R3_TOPIC_KNOWLEDGE_LABEL "+bankTopic+" "+i);
+   // Never let an unrecognized legacy quote abort the remaining page.
+   continue;
+  }
   if(bankTopic!=="CD01"&&r3ExplicitKnowledge(box))continue;
   const source=label.textContent.trim(),role=r3Kinds[source.toLocaleLowerCase("vi")];
   if(!role){
