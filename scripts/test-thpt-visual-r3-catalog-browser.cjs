@@ -19,5 +19,23 @@ try{for(const [route,min] of routes){
  if(route==="chuyen-de/"){const input=page.locator("[data-thpt-filter-input=topic]");await input.fill("chuyên đề 18");assert.equal(await cards.count(),1);assert((await cards.first().getAttribute("href")).includes("cd18"));await input.fill("")}
  if(route==="math-lab/"){const input=page.locator("[data-ml-search]");await input.fill("Dấu tam thức bậc hai");assert.equal(await cards.count(),1);await input.fill("");assert.equal(await cards.count(),25)}
  console.log("PASS R3 catalog "+engine+" "+width+" "+route);
- }assert.deepEqual(errors,[])}finally{await ctx.close()}}
+ }
+ // Existing lesson and END consumers are affected by the shared shell.
+ for(const route of ["sgk/chuong-iii/bai-5/","sgk/lop-11/chuong-iv/bai-10/","sgk/lop-12/chuong-v/bai-14/","chuyen-de/cd02/kien-thuc/"]){
+  assert((await page.goto(new URL("thpt-preview/"+route,base).href,{waitUntil:"domcontentloaded"}))?.ok());
+  await page.locator("[data-slm-r3-knowledge]").first().waitFor({state:"attached",timeout:20000});
+  assert.equal(await page.locator("body[data-slm-r3-shell]").count(),1);
+  assert(await page.locator(".md-header").isVisible());
+  for(const theme of ["default","slate"]){await page.locator("body").evaluate((n,t)=>n.setAttribute("data-md-color-scheme",t),theme);assert(await page.locator("article.md-typeset").evaluate(n=>n.scrollWidth<=n.clientWidth+3),route+" content width")}
+ }
+ for(const route of ["sgk/chuong-iii/tu-kiem-tra-chuong/","sgk/lop-11/chuong-iv/tu-kiem-tra-chuong/","sgk/lop-12/chuong-v/tu-kiem-tra-chuong/","chuyen-de/cd02/tu-kiem-tra/"]){
+  assert((await page.goto(new URL("thpt-preview/"+route,base).href,{waitUntil:"domcontentloaded"}))?.ok());
+  const pager=page.locator("[data-slm-r3-end-pager]");await pager.waitFor({state:"visible",timeout:20000});
+  const buttons=pager.locator("button");assert(await buttons.count()>1);
+  assert(await buttons.evaluateAll(ns=>ns.every(n=>n.getBoundingClientRect().height>=36&&n.getBoundingClientRect().width>=36)));
+  await buttons.nth(1).click();assert.equal(await buttons.nth(1).getAttribute("aria-current"),"true");assert.equal(await page.locator("[data-cd01-bank-review]").count(),0);
+ }
+ assert((await page.goto(new URL("thpt-preview/thu-vien/ban-do-ky-nang/",base).href,{waitUntil:"domcontentloaded"}))?.ok());
+ const skills=page.locator("[data-slm-r3-progress] details");await skills.first().waitFor({state:"visible"});assert.equal(await page.locator("[data-slm-r3-progress] details[open]").count(),0);await skills.first().locator("summary").click();assert(await skills.first().locator("tbody tr").count()>0);
+ assert.deepEqual(errors,[])}finally{await ctx.close()}}
 }finally{await browser.close()}})().catch(e=>{console.error(e.stack||e);process.exitCode=1});

@@ -485,6 +485,25 @@ function r3KnowledgeShell(box,kind,type,label,source){
  box.append(header,body);
 }
 const r3Kinds={"khái niệm":["definition","Khái niệm"],"định nghĩa":["definition","Định nghĩa"],"tính chất":["rule","Tính chất"],"tính chất thừa nhận":["rule","Tính chất thừa nhận"],"cách xác định":["rule","Cách xác định"],"chú ý":["recap","Chú ý"],"định lý":["rule","Định lý"],"định lí":["rule","Định lý"],"quy tắc":["rule","Quy tắc"],"phương pháp":["rule","Phương pháp"],"công thức":["formula","Công thức"],"hệ thức":["formula","Hệ thức"],"kiến thức cần ghi nhớ":["recap","Kiến thức cần nhớ"],"kiến thức cần nhớ":["recap","Kiến thức cần nhớ"],"ghi nhớ":["recap","Kiến thức cần nhớ"],"lưu ý":["recap","Lưu ý"]};
+// SGK has historical category-only labels and punctuation variants.
+function sgkR3FallbackKnowledge(box){
+ if(r3ExplicitKnowledge(box))return;
+ const label=box.querySelector(":scope > strong:first-child,:scope > p:first-child > strong:first-child");
+ if(!label||!label.textContent.trim())return;
+ const raw=label.textContent.trim(),plain=raw.replace(/[.:：]\s*$/u,""),key=plain.toLocaleLowerCase("vi"),role=r3Kinds[key];
+ if(role){
+  let prev=box.previousElementSibling;while(prev&&!/^H[2-5]$/.test(prev.tagName))prev=prev.previousElementSibling;
+  if(!prev||prev.querySelector(".arithmatex,mjx-container"))return;
+  const heading=prev.textContent.replace(/¶\s*$/u,"").trim().replace(/^\d+(?:\.\d+)*\.?\s+/u,"");
+  if(!heading)return;
+  label.textContent=heading;r3KnowledgeShell(box,role[0],role[1],label,raw);return;
+ }
+ // Source-explicit category prefix, including a colon instead of an em dash.
+ const first=label.firstChild,m=first?.nodeType===3&&first.nodeValue.match(/^\s*([^:：]+?)\s*[:：]\s*/u),named=m&&r3Kinds[m[1].trim().toLocaleLowerCase("vi")];
+ if(named&&first.nodeValue.slice(m[0].length).trim()){
+  first.nodeValue=first.nodeValue.slice(m[0].length);r3KnowledgeShell(box,named[0],named[1],label,raw);
+ }
+}
 function r3ExplicitKnowledge(box){
  const label=box.querySelector(":scope > strong:first-child,:scope > p:first-child > strong:first-child");
  const first=label?.firstChild;
@@ -1207,7 +1226,7 @@ function initSgkBank(){
  // retain their existing view until mapped against the actual knowledge.
  if(/^bai-\d+$/.test(part)){
   sgkR3TabRail(article);
-  for(const box of article.querySelectorAll(".thpt-r4-knowledge-conclusion:not([data-slm-r3-knowledge]),.thpt-r4-key-formula:not([data-slm-r3-knowledge])"))r3ExplicitKnowledge(box);
+  for(const box of article.querySelectorAll(".thpt-r4-knowledge-conclusion:not([data-slm-r3-knowledge]),.thpt-r4-key-formula:not([data-slm-r3-knowledge])"))sgkR3FallbackKnowledge(box);
  }
  if(grade===10&&chapter==="CHVI"&&["bai-17","bai-18"].includes(part))sgkStaticApplicationGroup(article);
  article.dataset.sgkBankReady="1";

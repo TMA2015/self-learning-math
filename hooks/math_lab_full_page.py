@@ -34,6 +34,14 @@ _STYLE = """
 @media(max-width:600px) {
  #ml-restored-top, #ml-restored-bottom {padding:10px 12px;margin-bottom:10px}
 }
+/* R3 supplement: retain the signed model controls and plot engine. */
+#ml-restored-top,#ml-restored-bottom{background:#fff;color:#233247;border:1px solid #dce3eb;border-radius:10px;padding:14px 16px;font:16px/1.65 "Segoe UI",system-ui,sans-serif}
+#ml-restored-top .ml-kicker{color:#5b6b7c;font-size:12px;font-weight:600}
+#ml-restored-top .ml-heading{color:#17273b;font-size:27px;font-weight:650}
+#ml-restored-top .ml-description,#ml-restored-bottom .ml-guidance{color:#5b6b7c}
+#ml-restored-top a,#ml-restored-bottom a{min-height:42px;padding:8px 13px;border:1px solid #dce3eb;border-radius:8px;background:#fff;color:#2453a4;text-decoration:none;font-size:14px;font-weight:600}
+body{--slm-bg:#fff;--slm-header:#edf1f5;--slm-canvas:#fff;--slm-border:#dce3eb;--slm-ink:#233247;--slm-muted:#5b6b7c;--slm-blue:#2453a4}
+@media(max-width:760px){#ml-restored-top .ml-heading{font-size:24px}#ml-restored-top,#ml-restored-bottom{padding:12px}}
 </style>
 """
 
@@ -128,7 +136,7 @@ def on_post_page(output: str, page, config, **kwargs) -> str:
     )
     bottom = (
         '\n<div id="ml-restored-bottom">'
-        '<p class="ml-guidance">'+note+'</p>'
+        '<p class="ml-guidance">Khám phá bằng cách điều chỉnh mô hình.</p>'
         '<a href="../../">← Trở về danh sách 25 mô hình</a>'
         '</div>\n'
     )
