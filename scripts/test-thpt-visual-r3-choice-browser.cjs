@@ -52,7 +52,8 @@ async function mathReady(group){
   const root=document.querySelector('[data-r3-math-probe="1"]');
   return root&&[...root.querySelectorAll(".ai-math-inline,.ai-math-display,.arithmatex")].filter(n=>n.getClientRects().length).every(n=>n.querySelector("mjx-container")||n.matches("mjx-container"));
  },null,{timeout:20000});}finally{await group.evaluate(n=>delete n.dataset.r3MathProbe);}
- assert.equal(await group.locator("mjx-merror,mjx-container mjx-container").count(),0,"actual math rendering");
+ const broken=await group.locator("mjx-merror,mjx-container mjx-container").evaluateAll(ns=>ns.map(n=>({tag:n.tagName,tex:n.getAttribute("data-mjx-error")||n.textContent.slice(0,200),html:n.outerHTML.slice(0,400)})));
+ assert.deepEqual(broken,[],"actual math rendering "+JSON.stringify(broken));
 }
 async function geometry(group){
  // Wait for layout after resize/typesetting, not only data attribute presence.

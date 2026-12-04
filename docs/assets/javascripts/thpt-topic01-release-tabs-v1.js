@@ -144,7 +144,7 @@ const init=()=>{
  if(firstSub)outerPanels[0].insertBefore(note,firstSub);
  // Bind raw FirstTry boundaries before RW1 groups disclosures into SGK pairs.
  if(bankPreview())bankKnowledge(root);
- knowledgeStyle(root);rw1Prepared=true;
+ knowledgeStyle(root);r3TopicKnowledge(root);rw1Prepared=true;
  bind(outerButtons,outerPanels);
  if(bankPreview()){const wanted=new URLSearchParams(location.search).get("outcome");const target=root.querySelector('[data-cd01-first-try="'+(wanted&&/^TOP01-O\d{2}$/.test(wanted)?wanted:"none")+'"]');if(target){const outer=target.closest(".thpt-r4-knowledge-module-panel"),sub=target.closest(".thpt-r4-knowledge-content-panel");outerButtons[outerPanels.indexOf(outer)]?.click();root.querySelector('[aria-controls="'+sub.id+'"]')?.click();}}
  rw1Math().typeset(root);
@@ -474,6 +474,48 @@ function bankApplicationShell(label,card){
 }
 // R3 static self-check group pilot: native disclosure, original prompt/list
 // and answer nodes, no bank item or evidence. Match only audited B17/B18.
+// One visual component. All mathematical/text body nodes are moved, not copied.
+function r3KnowledgeShell(box,kind,type,label,source){
+ const header=el("div","slm-r3-box-head"),body=el("div","slm-r3-box-body");
+ box.dataset.slmR3Knowledge=kind;box.dataset.slmR3SourceLabel=source;
+ label.classList.add("slm-r3-box-title");header.append(el("span","slm-r3-box-type",type),label);
+ body.append(...box.childNodes);
+ // A separate source heading paragraph becomes empty when its label moves.
+ for(const p of [...body.children])if(p.matches("p")&&!p.textContent.trim()&&!p.children.length)p.remove();
+ box.append(header,body);
+}
+const r3Kinds={"khái niệm":["definition","Khái niệm"],"định nghĩa":["definition","Định nghĩa"],"tính chất":["rule","Tính chất"],"định lý":["rule","Định lý"],"định lí":["rule","Định lý"],"quy tắc":["rule","Quy tắc"],"phương pháp":["rule","Phương pháp"],"công thức":["formula","Công thức"],"hệ thức":["formula","Hệ thức"],"kiến thức cần ghi nhớ":["recap","Kiến thức cần nhớ"],"kiến thức cần nhớ":["recap","Kiến thức cần nhớ"],"ghi nhớ":["recap","Kiến thức cần nhớ"],"lưu ý":["recap","Lưu ý"]};
+function r3ExplicitKnowledge(box){
+ const label=box.querySelector(":scope > strong:first-child,:scope > p:first-child > strong:first-child");
+ const first=label?.firstChild;
+ if(!first||first.nodeType!==3)return false;
+ const match=first.nodeValue.match(/^\s*([^—]+?)\s*—\s*/u),role=match&&r3Kinds[match[1].trim().toLocaleLowerCase("vi")];
+ if(!role)return false;
+ const source=label.textContent.trim();
+ if(!first.nodeValue.slice(match[0].length).trim()&&!label.children.length)return false;
+ first.nodeValue=first.nodeValue.slice(match[0].length);
+ // Trim a trailing title punctuation only; never serialize MathJax title nodes.
+ const last=label.lastChild;
+ if(last?.nodeType===3)last.nodeValue=last.nodeValue.replace(/[.:]\s*$/u,"");
+ r3KnowledgeShell(box,role[0],role[1],label,source);
+ return true;
+}
+function r3TopicKnowledge(root){
+ if(!["CD01","CD02"].includes(bankTopic))return;
+ const boxes=[...root.querySelectorAll(bankTopic==="CD01"?"[data-topic01-callout]":"[data-topic-w1-callout]")];
+ const titles=["Nhận biết mệnh đề và mệnh đề chứa biến","Phủ định đúng nghĩa","Điều kiện cần, đủ và kéo theo","Hai chiều của tương đương","Lượng từ mọi và tồn tại","Phần tử, tập con, hai tập bằng nhau","Giao và hợp tập hợp","Hiệu của hai tập hợp","Tập bù theo vũ trụ U","Khoảng và dấu ngoặc","Đếm phần hợp không lặp","Mệnh đề và tập hợp"];
+ if(boxes.length!==(bankTopic==="CD01"?12:21))throw Error("R3_TOPIC_KNOWLEDGE_COUNT "+bankTopic+" "+boxes.length);
+ for(const [i,box] of boxes.entries()){
+  const label=box.querySelector(":scope > p:first-child > strong:first-child,:scope > strong:first-child");
+  if(!label)throw Error("R3_TOPIC_KNOWLEDGE_LABEL "+bankTopic+" "+i);
+  if(bankTopic==="CD02"&&r3ExplicitKnowledge(box))continue;
+  const source=label.textContent.trim(),role=r3Kinds[source.toLocaleLowerCase("vi")];
+  if(!role||(bankTopic==="CD02"&&(i!==20||role[0]!=="recap")))throw Error("R3_TOPIC_KNOWLEDGE_LABEL "+bankTopic+" "+i+" "+source);
+  const title=bankTopic==="CD01"?titles[i]:box.closest(".md-typeset").querySelector("h1.topic-w1-topic-heading")?.textContent.replace(/^Chuyên đề 02\s*·\s*/u,"").trim();
+  if(!title)throw Error("R3_TOPIC_KNOWLEDGE_TITLE "+bankTopic);
+  label.textContent=title;r3KnowledgeShell(box,role[0],role[1],label,source);
+ }
+}
 function sgkR3KnowledgeCards(article,lesson){
  // Exact audited pilot mapping, not a class-name heuristic or math rewrite.
  const map={"5":[["Khái niệm — sin và cos của một góc:","definition","Khái niệm","Sin và cos của một góc"],["Ghi nhớ từ hình:","recap","Kiến thức cần nhớ","Từ hình"],["Khái niệm — tan và cot:","definition","Khái niệm","Tan và cot"],["Quy tắc sử dụng công cụ:","rule","Quy tắc","Sử dụng công cụ"],["Ghi nhớ:","recap","Kiến thức cần nhớ","Mối quan hệ giữa các giá trị lượng giác của hai góc bù nhau"]],"6":[["Định lí côsin:","rule","Định lý","Côsin"],["Kiểm phương pháp:","recap","Kiến thức cần nhớ","Kiểm phương pháp"],["Định lí sin:","rule","Định lý","Sin"],["Ghi nhớ:","recap","Kiến thức cần nhớ","Định lí sin"],["Ghi nhớ đo đạc:","recap","Kiến thức cần nhớ","Đo đạc"],["Diện tích theo sin góc xen giữa:","formula","Công thức","Diện tích theo sin góc xen giữa"],["Công thức Heron:","formula","Công thức","Heron"],["Bản đồ lựa chọn:","recap","Kiến thức cần nhớ","Bản đồ lựa chọn"]]};
@@ -487,11 +529,7 @@ function sgkR3KnowledgeCards(article,lesson){
   return {box,label,source,kind,type,title};
  });
  for(const {box,label,source,kind,type,title} of jobs){
-  const header=el("div","slm-r3-box-head"),body=el("div","slm-r3-box-body");
-  box.dataset.slmR3Knowledge=kind;box.dataset.slmR3SourceLabel=source;
-  label.className="slm-r3-box-title";label.textContent=title;
-  header.append(el("span","slm-r3-box-type",type),label);
-  body.append(...box.childNodes);box.append(header,body);
+  label.textContent=title;r3KnowledgeShell(box,kind,type,label,source);
  }
 }
 function sgkStaticApplicationGroup(article){
@@ -506,6 +544,10 @@ function sgkStaticApplicationGroup(article){
  const header=el("p"),body=el("div");body.dataset.slmStaticApplication="1";
  lead.before(header,body);header.append(strong);body.append(lead,list,detail);
  detail.querySelector(":scope > summary").textContent="Đối chiếu";
+ // Generic math-details toggle may race startup or typeset already-rendered
+ // native answers. Use the existing serialized SGK math owner instead.
+ detail.dataset.topicRw1Managed="1";
+ detail.addEventListener("toggle",()=>{if(detail.open)sgkTypeset(detail)});
  bankApplicationShell(header,body);
 }
 function bankKnowledge(root){
@@ -705,6 +747,7 @@ function bankMountKnowledge(layout){
 }
 function bankOpenKnowledgeOutcome(layout){
  normalizeSingletonKnowledge(layout);
+ r3TopicKnowledge(layout);
  const wanted=new URLSearchParams(location.search).get("outcome");
  if(!wanted||!/^[A-Z0-9_-]+$/.test(wanted))return;
  const target=[...layout.querySelectorAll("[data-cd01-first-try]")].find(n=>n.dataset.cd01FirstTry===wanted);
@@ -1047,6 +1090,11 @@ function initSgkBank(){
   }
  }
  if(grade===10&&chapter==="CHIII"&&["bai-5","bai-6"].includes(part))sgkR3KnowledgeCards(article,Number(part.slice(4)));
+ // Apply to source-explicit named categories only; ambiguous bare headings
+ // retain their existing view until mapped against the actual knowledge.
+ if(/^bai-\d+$/.test(part)){
+  for(const box of article.querySelectorAll(".thpt-r4-knowledge-conclusion:not([data-slm-r3-knowledge]),.thpt-r4-key-formula:not([data-slm-r3-knowledge])"))r3ExplicitKnowledge(box);
+ }
  if(grade===10&&chapter==="CHVI"&&["bai-17","bai-18"].includes(part))sgkStaticApplicationGroup(article);
  article.dataset.sgkBankReady="1";
 }

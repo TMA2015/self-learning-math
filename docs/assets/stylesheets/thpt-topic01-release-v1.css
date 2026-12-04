@@ -208,3 +208,9 @@ body[data-md-color-scheme="slate"] .md-typeset [data-slm-application="1"]{--slm-
  .md-typeset [data-slm-r3-knowledge]>.slm-r3-box-head>.slm-r3-box-title{padding:8px 10px}
  .md-typeset [data-slm-r3-knowledge]>.slm-r3-box-body{padding:12px}
 }
+
+/* R3 named knowledge cards in the existing Topic renderer. Preserve legacy
+ * semantic hooks, supersede only its old whole-box visual fill. */
+body.thpt-r4-topic-knowledge .md-typeset.topic01-golden-knowledge .topic01-knowledge-layout [data-slm-r3-knowledge]{
+ background:var(--r3-box-surface)!important;border:1px solid var(--r3-box-line)!important;color:var(--r3-body-ink)!important;padding:0!important;border-radius:10px!important;
+}

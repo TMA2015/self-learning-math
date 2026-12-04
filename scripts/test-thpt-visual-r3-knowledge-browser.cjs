@@ -99,6 +99,40 @@ const specs=[
     }
     console.log("PASS R3 3+1 exact B"+lesson+" "+engine+" "+width+" two themes");
    }
+   // Same component on the actual CĐ01/CĐ02 knowledge consumers, including
+   // the explicit math title in CĐ02 and all existing formal callouts.
+   for(const [cd,count] of [["01",12],["02",21]]){
+    assert((await page.goto(new URL("thpt-preview/chuyen-de/cd"+cd+"/kien-thuc/",base).href,{waitUntil:"domcontentloaded"}))?.ok());
+    const cards=page.locator("[data-slm-r3-knowledge]");await cards.first().waitFor({state:"attached",timeout:20000});
+    assert.equal(await cards.count(),count,"CĐ"+cd+" exact existing cards");
+    for(const card of await cards.all()){
+     const ids=await card.evaluate(n=>[n.closest(".thpt-r4-knowledge-module-panel")?.id,n.closest(".thpt-r4-knowledge-content-panel")?.id].filter(Boolean));
+     for(const id of ids){
+      const control=page.locator('[aria-controls="'+id+'"]');
+      if(await control.isVisible()&&await control.getAttribute("aria-selected")!=="true")await control.click();
+     }
+     await card.waitFor({state:"visible"});
+     for(const theme of ["default","slate"]){
+      await page.locator("body").evaluate((n,t)=>n.setAttribute("data-md-color-scheme",t),theme);
+      const g=await card.evaluate(n=>{const h=n.querySelector(".slm-r3-box-head"),a=h.children[0],b=h.children[1],body=n.querySelector(".slm-r3-box-body"),r=h.getBoundingClientRect(),x=a.getBoundingClientRect(),y=b.getBoundingClientRect();return {height:r.height,side:y.left>=x.right-2&&y.bottom<=r.bottom+2,body:body.textContent.trim(),overflow:n.scrollWidth>n.clientWidth+2,fill:getComputedStyle(body).backgroundColor,surface:getComputedStyle(h).backgroundColor,kind:n.dataset.slmR3Knowledge,title:b.textContent.trim()};});
+      assert(g.height>=42&&g.side&&g.body&&g.title&&!g.overflow,JSON.stringify({cd,width,theme,g}));
+      assert.equal(g.fill===g.surface,g.kind==="formula");
+     }
+    }
+    const broken=await cards.locator("mjx-merror,mjx-container mjx-container").count();assert.equal(broken,0,"CĐ"+cd+" rendered math");
+    console.log("PASS R3 3+1 CĐ"+cd+" "+engine+" "+width+" "+count+" cards two themes");
+   }
+   for(const [route,min] of [["sgk/lop-11/chuong-iv/bai-10/",5],["sgk/lop-12/chuong-v/bai-14/",8]]){
+    assert((await page.goto(new URL("thpt-preview/"+route,base).href,{waitUntil:"domcontentloaded"}))?.ok());
+    await page.locator('[data-sgk-bank-ready="1"]').waitFor({state:"attached",timeout:20000});
+    await page.locator(".tabbed-labels label").filter({hasText:/^Kiến thức SGK$/}).first().click();
+    const cards=page.locator("[data-slm-r3-knowledge]");assert(await cards.count()>=min,route+" explicit cards");
+    for(const card of await cards.all()){
+     const g=await card.evaluate(n=>{const h=n.querySelector(".slm-r3-box-head"),a=h.children[0].getBoundingClientRect(),b=h.children[1].getBoundingClientRect();return {title:h.children[1].textContent.trim(),body:n.querySelector(".slm-r3-box-body").textContent.trim(),side:b.left>=a.right-2,overflow:n.scrollWidth>n.clientWidth+2};});
+     assert(g.title&&g.body&&g.side&&!g.overflow,JSON.stringify({route,width,g}));
+    }
+    console.log("PASS R3 SGK named 3+1 "+route+" "+engine+" "+width);
+   }
    assert.deepEqual(errors,[]);
   }finally{await ctx.close()}
  }}finally{await browser.close()}
