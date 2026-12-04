@@ -18,6 +18,16 @@
 
     Khi đánh dấu mọi cặp nghiệm trên hệ trục tọa độ, ta không nhận một vài điểm rời rạc mà được cả **một miền trên mặt phẳng**. Đường thẳng \(2x+3y=12\) là ranh giới: những điểm trên đường dùng đúng 12 giờ. Phía nào dùng không quá 12 giờ là **miền nghiệm**. Từ đó, em có thể nhìn một hình vẽ để hiểu hàng loạt phương án cùng lúc, thay vì thử từng cặp số.
 
+    Dạng tổng quát là \(ax+by<c\), \(ax+by\le c\), \(ax+by>c\) hoặc \(ax+by\ge c\), với \(a,b,c\in\mathbb R\) và \(a,b\) không đồng thời bằng 0. Mỗi ẩn chỉ xuất hiện ở bậc nhất; tích \(xy\) không phải hạng tử bậc nhất.
+
+    **Vận dụng.** Trong ba biểu thức (a) \(2x-3y<6\); (b) \(xy\le6\); (c) \(0x+0y\le4\), biểu thức nào là bất phương trình bậc nhất hai ẩn? Giải thích.
+
+    <span data-ped-first-try="1" data-thpt-first-try-id="THPT-G10-CHII-TRY01" data-outcome-id="G10-B03-LINEAR_INEQUALITY" data-thpt-help-ref="HELP-G10-B03-02" hidden></span>
+
+    ??? question "Em đã tự làm? Mở lời giải để đối chiếu"
+
+        **Chỉ (a)** đúng dạng vì các biến ở bậc nhất và hai hệ số \(2,-3\) không đồng thời bằng 0. (b) chứa tích \(xy\); (c) có cả hai hệ số bằng 0. Nếu nhầm, quay lại điều kiện trong khung “Kiến thức cần nhớ”.
+
     ### 1.2. Ví dụ trực quan
 
     Giả sử bảng kế hoạch của xưởng ghi ba phương án:
@@ -31,6 +41,44 @@
     </tbody></table></div>
 
     Chỉ cần **thế hai số vào một bất phương trình**, em biết phương án nào được nhận. Đây cũng là cách kiểm tra một điểm trên hình: tọa độ của điểm chính là một cặp giá trị \((x,y)\).
+
+    **Vận dụng.** Với \(x+2y\le6\), trong \(A(2,2)\), \(B(3,2)\), \(C(0,0)\), những điểm nào là nghiệm? Điểm nào nằm đúng trên đường biên?
+
+    <span data-ped-first-try="1" data-thpt-first-try-id="THPT-G10-CHII-TRY02" data-outcome-id="G10-B03-POINT_TEST" data-thpt-help-ref="HELP-G10-B03-01" hidden></span>
+
+    ??? question "Mở đáp án sau khi tự kiểm tra"
+
+        **A và C** là nghiệm. A nằm trên biên vì \(2+2\cdot2=6\); B không là nghiệm vì \(3+2\cdot2=7>6\). C nằm trong miền vì \(0\le6\).
+
+    Để vẽ miền nghiệm, thay dấu bất phương trình bằng dấu bằng để tìm đường biên. Dấu \(\le,\ge\) lấy biên (nét liền), dấu \(<,>\) không lấy biên (nét đứt). Dùng một điểm không nằm trên biên để xác định nửa mặt phẳng cần giữ.
+
+    **Vận dụng.** Với \(3x+y<6\), đường biên là gì, vẽ nét liền hay nét đứt? Điểm \((2,0)\) có thuộc miền nghiệm không?
+
+    <span data-ped-first-try="1" data-thpt-first-try-id="THPT-G10-CHII-TRY03" data-outcome-id="G10-B03-BOUNDARY" data-thpt-help-ref="HELP-G10-B03-02" hidden></span>
+
+    ??? question "Em đã tự làm? Mở đối chiếu"
+
+        Đường biên là \(3x+y=6\), phải vẽ **nét đứt**. \((2,0)\) cho \(3\cdot2+0=6\), không thỏa \(<6\); đó là điểm trên đường biên **không được lấy**.
+
+    Nếu biến đổi bất phương trình để cô lập \(y\), khi nhân hoặc chia hai vế cho số âm phải đổi chiều dấu bất phương trình. Sau đó thử một điểm cụ thể để kiểm tra lại.
+
+    **Vận dụng.** Biến đổi \(3x-y<3\) về điều kiện theo \(y\). Biên có được lấy không? Gốc \(O(0,0)\) có thuộc miền nghiệm không?
+
+    <span data-ped-first-try="1" data-thpt-first-try-id="THPT-G10-CHII-TRY04" data-outcome-id="G10-B03-HALFPLANE" data-thpt-help-ref="HELP-G10-B03-02" hidden></span>
+
+    ??? question "Mở lời giải sau khi tự làm"
+
+        \(3x-y<3\iff -y<3-3x\iff y>3x-3\). **Không lấy biên** vì dấu nghiêm ngặt. Tại \(O\): \(0<3\) đúng, nên \(O\) là nghiệm.
+
+    Trong bài toán thực tế, lấy mức tiêu hao của từng sản phẩm nhân với số lượng tương ứng, cộng lại và so sánh với giới hạn. Nếu đếm sản phẩm, số lượng phải là số nguyên không âm.
+
+    **Vận dụng.** Công việc A cần 4 phút/sản phẩm, B cần 6 phút/sản phẩm, tổng thời gian không quá 120 phút. Viết điều kiện cho số sản phẩm \(x,y\) rồi kiểm \((10,10)\).
+
+    <span data-ped-first-try="1" data-thpt-first-try-id="THPT-G10-CHII-TRY05" data-outcome-id="G10-B03-MODELING" data-thpt-help-ref="HELP-G10-B03-01" hidden></span>
+
+    ??? question "Mở đáp án sau khi tự làm"
+
+        Điều kiện là \(4x+6y\le120\), \(x,y\in\mathbb Z_{\ge0}\) nếu đếm sản phẩm rời rạc. Thay \(x=y=10\) được \(4\cdot10+6\cdot10=100\le120\), nên phương án hợp lệ.
 
     ### 1.3. Thuật ngữ, kiến thức và kỹ năng
 
@@ -56,14 +104,6 @@
 
     <div class="thpt-r4-knowledge-conclusion" role="note"><strong>Kiến thức cần nhớ:</strong> Kiểm bậc của từng biến và điều kiện \((a,b)\ne(0,0)\). Một hệ số bằng 0 vẫn được; cả hai bằng 0 thì không còn bất phương trình bậc nhất hai ẩn.</div>
 
-    **Vận dụng.** Trong ba biểu thức (a) \(2x-3y<6\); (b) \(xy\le6\); (c) \(0x+0y\le4\), biểu thức nào là bất phương trình bậc nhất hai ẩn? Giải thích.
-
-    <span data-ped-first-try="1" data-thpt-first-try-id="THPT-G10-CHII-TRY01" data-outcome-id="G10-B03-LINEAR_INEQUALITY" data-thpt-help-ref="HELP-G10-B03-02" hidden></span>
-
-    ??? question "Em đã tự làm? Mở lời giải để đối chiếu"
-
-        **Chỉ (a)** đúng dạng vì các biến ở bậc nhất và hai hệ số \(2,-3\) không đồng thời bằng 0. (b) chứa tích \(xy\); (c) có cả hai hệ số bằng 0. Nếu nhầm, quay lại điều kiện trong khung “Kiến thức cần nhớ”.
-
 
     #### 2.1.2. Cặp nghiệm: kiểm bằng phép thế
 
@@ -84,14 +124,6 @@
     Điểm \(P\) được nhận **vì có dấu bằng** trong \(\le\). Nếu đề bài đổi thành \(x+2y<5\), chính điểm \(P\) sẽ không còn là nghiệm. Một thay đổi nhỏ ở dấu có thể làm thay đổi **ranh giới của cả miền nghiệm**. Em cần tự tính cho các điểm khác ở câu Vận dụng.
 
     <div class="thpt-r4-knowledge-conclusion" role="note"><strong>Kiến thức cần nhớ:</strong> Điểm \((x_0,y_0)\) là nghiệm khi và chỉ khi phép thế đầy đủ hai tọa độ cho một bất đẳng thức đúng. Dấu \(<\) và \(\le\) khác nhau tại các điểm trên đường biên.</div>
-
-    **Vận dụng.** Với \(x+2y\le6\), trong \(A(2,2)\), \(B(3,2)\), \(C(0,0)\), những điểm nào là nghiệm? Điểm nào nằm đúng trên đường biên?
-
-    <span data-ped-first-try="1" data-thpt-first-try-id="THPT-G10-CHII-TRY02" data-outcome-id="G10-B03-POINT_TEST" data-thpt-help-ref="HELP-G10-B03-01" hidden></span>
-
-    ??? question "Mở đáp án sau khi tự kiểm tra"
-
-        **A và C** là nghiệm. A nằm trên biên vì \(2+2\cdot2=6\); B không là nghiệm vì \(3+2\cdot2=7>6\). C nằm trong miền vì \(0\le6\).
 
 
     ### 2.2. Biểu diễn miền nghiệm của bất phương trình bậc nhất hai ẩn trên mặt phẳng tọa độ
@@ -121,14 +153,6 @@
 
     <div class="thpt-r4-knowledge-conclusion" role="note"><strong>Kiến thức cần nhớ:</strong> \(ax+by=c\) là đường biên. Dấu \(\le,\ge\) lấy biên (nét liền); dấu \(<,>\) loại biên (nét đứt). Muốn xác định phía nghiệm, dùng một điểm thử không nằm trên biên. Biểu thức \(ax+by-c\) bằng \(0\) trên đường biên và giữ cùng dấu trong mỗi nửa mặt phẳng mở, nên chỉ cần thử một điểm ở mỗi phía.</div>
 
-    **Vận dụng.** Với \(3x+y<6\), đường biên là gì, vẽ nét liền hay nét đứt? Điểm \((2,0)\) có thuộc miền nghiệm không?
-
-    <span data-ped-first-try="1" data-thpt-first-try-id="THPT-G10-CHII-TRY03" data-outcome-id="G10-B03-BOUNDARY" data-thpt-help-ref="HELP-G10-B03-02" hidden></span>
-
-    ??? question "Em đã tự làm? Mở đối chiếu"
-
-        Đường biên là \(3x+y=6\), phải vẽ **nét đứt**. \((2,0)\) cho \(3\cdot2+0=6\), không thỏa \(<6\); đó là điểm trên đường biên **không được lấy**.
-
 
     #### 2.2.2. Chọn đúng nửa mặt phẳng nghiệm
 
@@ -140,14 +164,6 @@
     4. Kết luận có lấy đường biên hay không dựa vào dấu \(\le,\ge\) hay \(<,>\).
 
     Khi biến đổi để đưa về \(y>mx+n\), hãy nhớ quy tắc từ bất phương trình một ẩn: **nhân hoặc chia cho số âm phải đảo dấu**. Chẳng hạn, \(2x-y<1\) tương đương \(-y<1-2x\), nên \(y>2x-1\). Phía nghiệm nằm **trên** đường biên — đúng với hình bên phải ở mục 2.2.1.
-
-    **Vận dụng.** Biến đổi \(3x-y<3\) về điều kiện theo \(y\). Biên có được lấy không? Gốc \(O(0,0)\) có thuộc miền nghiệm không?
-
-    <span data-ped-first-try="1" data-thpt-first-try-id="THPT-G10-CHII-TRY04" data-outcome-id="G10-B03-HALFPLANE" data-thpt-help-ref="HELP-G10-B03-02" hidden></span>
-
-    ??? question "Mở lời giải sau khi tự làm"
-
-        \(3x-y<3\iff -y<3-3x\iff y>3x-3\). **Không lấy biên** vì dấu nghiêm ngặt. Tại \(O\): \(0<3\) đúng, nên \(O\) là nghiệm.
 
 
     #### 2.2.3. Từ điều kiện đời sống đến bất phương trình
@@ -166,14 +182,6 @@
     Khi \(x,y\) biểu diễn **số sản phẩm nguyên chiếc**, ta cần \(x,y\in\mathbb Z_{\ge0}\). Khi là **khối lượng** hay thời gian liên tục, các biến có thể là số thực không âm. Không tự ý ép biến về số nguyên nếu đề bài nói tới đại lượng liên tục.
 
     Nếu bài toán có **phân thức**, chẳng hạn giá trung bình \(\frac{140x+180y}{x+y}\), phải giữ điều kiện **mẫu số dương** \(x+y>0\) trước khi nhân chéo. Bỏ điều kiện này có thể làm xuất hiện “phương án” \(x=y=0\) khiến giá trung bình không xác định.
-
-    **Vận dụng.** Công việc A cần 4 phút/sản phẩm, B cần 6 phút/sản phẩm, tổng thời gian không quá 120 phút. Viết điều kiện cho số sản phẩm \(x,y\) rồi kiểm \((10,10)\).
-
-    <span data-ped-first-try="1" data-thpt-first-try-id="THPT-G10-CHII-TRY05" data-outcome-id="G10-B03-MODELING" data-thpt-help-ref="HELP-G10-B03-01" hidden></span>
-
-    ??? question "Mở đáp án sau khi tự làm"
-
-        Điều kiện là \(4x+6y\le120\), \(x,y\in\mathbb Z_{\ge0}\) nếu đếm sản phẩm rời rạc. Thay \(x=y=10\) được \(4\cdot10+6\cdot10=100\le120\), nên phương án hợp lệ.
 
 
 === "Ví dụ"
@@ -244,5 +252,5 @@
 
     **Tiếp tục tự học:** [Core và Luyện tập Chương II](luyen-tap.md) · [Bài 4 — Hệ bất phương trình bậc nhất hai ẩn](bai-4.md) · [Tự kiểm tra cuối chương](tu-kiem-tra-chuong.md).
 
-    <p class="thpt-r4-footnote">Nguồn: SGK Toán 10 Kết nối tri thức, tập 1, Bài 3 trang in 22–25; SBT Bài 3 trang 16–18. Hình, ví dụ chuyển giao và lời dẫn do SLM biên tập; Tự thử công khai không ghi Mastery.</p>
+    <p class="thpt-r4-footnote">Nguồn: SGK Toán 10 Kết nối tri thức, tập 1, Bài 3 trang in 22–25; SBT Bài 3 trang 16–18. Hình, ví dụ chuyển giao và lời dẫn do SLM biên tập; Vận dụng công khai cho em tự làm, nộp bài và nhận phản hồi.</p>
 

@@ -1358,12 +1358,46 @@ function proveSgkEndEvidence(out){
   return reuseSgkEndEvidence(out,{base:process.env.BASE_SHA,event:process.env.GITHUB_EVENT_NAME,ancestor:true,delta,blobProof});
  }catch(error){console.warn("SGK_END_SCOPE_UNPROVEN",error.message);return false}
 }
-function classify(paths,{manual=false,base="",prIntake=false,sgkPilot=false,sgkProductRelease=false}={}){
+
+/* Owner 04/12: publish the already browser-verified R3 batch, not a new
+ * academic acceptance. Reuse only exact accepted product and test bytes.
+ * Changed release routing metadata is separately verified on the PR. */
+const R3_ACCEPTED="ed66331fbaf87216b94a423f58105eca288c175f",R3_BASE="b596f9f3150c4dcd893416f28e0f68f485edc580";
+const R3_RELEASE_META=new Set(["scripts/test-thpt-release-impact.cjs",".github/workflows/deploy.yml",".github/workflows/thpt-r4-preview-quality.yml",".github/workflows/thpt-topic-rw1-math-qa.yml",".github/workflows/thpt-topic01-source-locked-release-qa.yml",".github/workflows/math-lab-25-release-intake-qa.yml",".github/workflows/thpt-scoped-release-qa.yml"]);
+function r3AcceptedProduct(base,files){
+ if(base!==R3_BASE)return false;
+ const cp=require("node:child_process"),git=(...a)=>cp.execFileSync("git",a,{encoding:"utf8"}).trim();
+ try{
+  git("merge-base","--is-ancestor",R3_ACCEPTED,"HEAD");
+  const delta=git("diff","--no-renames","--name-only",R3_ACCEPTED,"HEAD").split("\n").filter(Boolean);
+  const full=git("diff","--no-renames","--name-only",R3_BASE,"HEAD").split("\n").filter(Boolean).sort();
+  return delta.length===R3_RELEASE_META.size&&delta.every(p=>R3_RELEASE_META.has(p))&&JSON.stringify(full)===JSON.stringify([...files].sort());
+ }catch(e){return false}
+}
+function proveR3AcceptedRelease(){
+ const cp=require("node:child_process"),git=(...a)=>cp.execFileSync("git",a,{encoding:"utf8"}).trim();
+ const base=process.env.BASE_SHA||process.env.BEFORE_SHA;
+ const files=git("diff","--no-renames","--name-only",base,"HEAD").split("\n").filter(Boolean);
+ assert(r3AcceptedProduct(base,files),"R3 exact accepted product/routing boundary failed");
+ const api=p=>JSON.parse(cp.execFileSync("gh",["api","repos/"+process.env.GITHUB_REPOSITORY+"/"+p],{encoding:"utf8"}));
+ for(const [id,head,job,steps] of [
+  [47332304522,"4b29d2f248ffaf60aaad565e414ee8cbfc3cb572",145038769430,["Verify exact isolated pilot scope and unchanged Math Lab engine","Build actual assembled product and check canonical scoring contract","Targeted real browser checks (choice and hierarchy only)"]],
+  [47334556563,R3_ACCEPTED,145046493144,["Verify exact isolated pilot scope and unchanged Math Lab engine","Resolve browser impact against exact accepted component snapshot","Build actual assembled product and check canonical scoring contract","Browser checks by verified component impact"]]
+ ]){
+  const run=api("actions/runs/"+id),j=api("actions/jobs/"+job);
+  assert.equal(run.head_sha,head);assert.equal(run.event,"push");assert.equal(run.head_branch,"release/thpt-visual-r3-20261203");assert.equal(run.status,"completed");assert.equal(run.conclusion,"success");
+  assert.equal(j.run_id,id);assert.equal(j.conclusion,"success");
+  for(const name of steps)assert(j.steps.some(s=>s.name===name&&s.conclusion==="success"),name);
+ }
+ console.log("PASS exact R3 accepted product and actual two-engine component receipts; no academic or full R3 completion claim");
+}
+function classify(paths,{manual=false,base="",prIntake=false,sgkPilot=false,sgkProductRelease=false,r3Verified=false}={}){
  const files=paths.map(s=>s.trim()).filter(Boolean);
  if(manual)return {impact:"FULL",full_suite:"true",changed_lessons:"",reason:"MANUAL_FULL_REQUEST"};
  if(!files.length)return {impact:"FULL",full_suite:"true",changed_lessons:"",reason:"EMPTY_DIFF"};
  if(files.some(x=>x.includes("..")||x.includes("\\")||x.startsWith("/")))
   return {impact:"FULL",full_suite:"true",changed_lessons:"",reason:"UNSAFE_PATH"};
+ if(r3Verified&&base===R3_BASE)return {impact:"SCOPED_SHARED_BANK_RELEASE",full_suite:"false",changed_lessons:"",reason:"OWNER_1091_R3_VERIFIED_BATCH"};
  if(sgkProductRelease&&base==="e29ff0e16f18981d7453e12502196054c1ea8197"&&files.includes(".github/workflows/deploy.yml")&&files.includes("scripts/qa-thpt-exercise-release.cjs")&&require("./qa-thpt-exercise-release.cjs").acceptsPaths(files))
   return {impact:"SCOPED_SHARED_BANK_RELEASE",full_suite:"false",changed_lessons:"",reason:"OWNER_1091_SGK_PRODUCT_RELEASE"};
  if(sgkPilot&&files.includes("scripts/qa-thpt-exercise-release.cjs")&&require("./qa-thpt-exercise-release.cjs").acceptsPaths(files))
@@ -2249,6 +2283,7 @@ if(require.main===module){
  else if(process.argv.includes("--prove-topic-disclosures"))proveTopicDisclosures();
  else if(process.argv.includes("--prove-rw3-tabs"))proveRW3Tabs();
  else if(process.argv.includes("--prove-shared-recovery"))proveSharedDeployRecovery();
+ else if(process.argv.includes("--prove-r3-accepted-release"))proveR3AcceptedRelease();
  else if(process.argv.includes("--self-test"))selfTest();
  else{
   assert.equal(process.argv.length,3,"Supply git diff --name-only path file");
@@ -2256,7 +2291,7 @@ if(require.main===module){
   const files=fs.readFileSync(process.argv[2],"utf8").split(/\r?\n/);
   const base=process.env.BEFORE_SHA||process.env.BASE_SHA||"";
   const sgkProductRelease=process.env.GITHUB_EVENT_NAME==="push"&&process.env.GITHUB_REF==="refs/heads/main"&&files.includes("scripts/qa-thpt-exercise-release.cjs")&&require("./qa-thpt-exercise-release.cjs").proveScope((...args)=>require("node:child_process").execFileSync("git",args,{encoding:"utf8"}).trim(),base,files.map(x=>x.trim()).filter(Boolean));
-  const out=classify(files,{manual:process.env.RELEASE_QA_FORCE_FULL==="true",base,prIntake:process.env.RELEASE_QA_PR_INTAKE==="true",sgkPilot:process.env.GITHUB_EVENT_NAME==="pull_request",sgkProductRelease});
+  const out=classify(files,{manual:process.env.RELEASE_QA_FORCE_FULL==="true",base,prIntake:process.env.RELEASE_QA_PR_INTAKE==="true",sgkPilot:process.env.GITHUB_EVENT_NAME==="pull_request",sgkProductRelease,r3Verified:r3AcceptedProduct(base,files.map(x=>x.trim()).filter(Boolean))});
   const sgkSourceOnly=isSgkSourceOnlyQA(files.map(x=>x.trim()).filter(Boolean),out);
   const sgkLegacyUnchanged=proveSgkLegacyEvidence(out);
   const sgkReuseVerifiedEnd=proveSgkEndEvidence(out);

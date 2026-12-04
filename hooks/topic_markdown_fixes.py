@@ -324,6 +324,67 @@ def _topic_bank_payload(topic):
     return _TOPIC_BANK_PAYLOADS[topic]
 
 
+def _r3_progress_index():
+    """Read-only display index from existing public placements; no scoring data."""
+    from pathlib import Path
+    root = Path(__file__).resolve().parents[1]
+    bank = _topic_bank_module()
+    items = bank.record_map()
+    interactive = {k for k, q in items.items() if q["exercise_type"] == "INTERACTIVE"}
+    nav = (root / "mkdocs.yml").read_text(encoding="utf-8")
+    names = {
+        m[2]: m[1].strip('"') for m in re.finditer(r'(?m)^[ \t]*- ("?CĐ(\d{2}) · [^\n]+?):[ \t]*$', nav)
+    }
+    assert len(names) == 22, "R3 progress topic title inventory"
+    result = {"sgk": [], "topic": []}
+    for grade in (10, 11, 12):
+        prefix = "" if grade == 10 else f"lop-{grade}/"
+        pages = root / "docs/thpt-preview/sgk" / prefix
+        placements = bank.load(bank.BANK / "placements" / f"sgk-g{grade}.json")
+        chapters = {}
+        for p in placements:
+            ident = p["item_id"]
+            if ident not in interactive:
+                continue
+            parts = p["collection"].split(":")
+            assert parts[:2] == ["SGK", f"G{grade}"], p
+            ch = parts[2]
+            if ch == "SUPPLEMENT":
+                # Existing receipt namespace distinguishes EXP and YEAR.
+                kind = "YEAR" if parts[3] == "YEAR" else "EXP"
+                key = f"SUPPLEMENT_{kind}"
+                title = "Ôn tập cuối năm" if kind == "YEAR" else "Hoạt động thực hành và trải nghiệm"
+                route = (("bo-sung/luyen-tap-on-tap-cuoi-nam/" if grade == 11 else "on-tap-cuoi-nam/luyen-tap/") if kind == "YEAR" else "bo-sung/luyen-tap-trai-nghiem/")
+            else:
+                key, title, route = ch, "Chương " + ch[2:], "chuong-" + ch[2:].lower() + "/"
+            group = chapters.setdefault(key, {"key": key, "title": title,
+                "route": "../sgk/" + prefix + route, "ids": set(), "lessons": {}})
+            group["ids"].add(ident)
+            if ch != "SUPPLEMENT" and re.fullmatch(r"B\d+", parts[3]):
+                n = int(parts[3][1:])
+                lesson = group["lessons"].setdefault(n, {"ids": set()})
+                lesson["ids"].add(ident)
+        for group in chapters.values():
+            group["ids"] = sorted(group["ids"])
+            lessons = []
+            for n, row in sorted(group["lessons"].items()):
+                file = pages / ("chuong-" + group["key"][2:].lower()) / f"bai-{n}.md"
+                label = re.search(r"(?m)^#\s+(.+)$", file.read_text(encoding="utf-8"))
+                assert label, file
+                title = re.sub(r"^Toán\s+\d+\s*·\s*", "", label[1]).strip()
+                lessons.append({"number": n, "title": title, "route": group["route"] + f"bai-{n}/", "ids": sorted(row["ids"])})
+            group["lessons"] = lessons
+        order = ["CH"+x for x in ("I","II","III","IV","V","VI","VII","VIII","IX")] + ["SUPPLEMENT_EXP","SUPPLEMENT_YEAR"]
+        result["sgk"].append({"grade": grade, "chapters": [chapters[k] for k in order if k in chapters]})
+    for n in range(1, 23):
+        topic = f"CD{n:02d}"
+        payload = _topic_bank_payload(topic)
+        result["topic"].append({"key": topic, "title": names[f"{n:02d}"], "route": "../chuyen-de/"+topic.lower()+"/kien-thuc/",
+            "ids": sorted(k for k, q in payload["items"].items() if q["exercise_type"] == "INTERACTIVE")})
+    assert sum(len(c["lessons"]) for g in result["sgk"] for c in g["chapters"]) == 79, "R3 progress lesson inventory"
+    return result
+
+
 def on_post_page(output, page, config, **kwargs):
     """Generated public exercise projection, not an editable learner source."""
     import json
@@ -511,4 +572,6 @@ def on_post_page(output, page, config, **kwargs):
         index = {t: sorted(q["item_id"] for q in _topic_bank_payload(t)["items"].values() if q["exercise_type"] == "INTERACTIVE")
                  for t in (f"CD{n:02d}" for n in range(1, 23))}
         scripts += '<script type="application/json" id="slm-topic-progress-index">' + json.dumps(index, sort_keys=True) + '</script>\n'
+        progress = json.dumps(_r3_progress_index(), ensure_ascii=False, sort_keys=True, separators=(",", ":")).replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
+        scripts += '<script type="application/json" id="slm-r3-progress-index">' + progress + '</script>\n'
     return output.replace("</body>", scripts + '</body>', 1)

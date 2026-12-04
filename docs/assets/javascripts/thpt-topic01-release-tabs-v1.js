@@ -144,7 +144,7 @@ const init=()=>{
  if(firstSub)outerPanels[0].insertBefore(note,firstSub);
  // Bind raw FirstTry boundaries before RW1 groups disclosures into SGK pairs.
  if(bankPreview())bankKnowledge(root);
- knowledgeStyle(root);rw1Prepared=true;
+ knowledgeStyle(root);r3TopicKnowledge(root);rw1Prepared=true;
  bind(outerButtons,outerPanels);
  if(bankPreview()){const wanted=new URLSearchParams(location.search).get("outcome");const target=root.querySelector('[data-cd01-first-try="'+(wanted&&/^TOP01-O\d{2}$/.test(wanted)?wanted:"none")+'"]');if(target){const outer=target.closest(".thpt-r4-knowledge-module-panel"),sub=target.closest(".thpt-r4-knowledge-content-panel");outerButtons[outerPanels.indexOf(outer)]?.click();root.querySelector('[aria-controls="'+sub.id+'"]')?.click();}}
  rw1Math().typeset(root);
@@ -264,13 +264,82 @@ const bankWrittenSection=(part)=>{
  return node;
 };
 const bankSubmissionId=()=>{const bytes=new Uint8Array(16);crypto.getRandomValues(bytes);return "thpt-"+(sgkActive()?"sgk-g"+sgkRoute.grade+"-"+sgkRoute.chapter.toLowerCase().replace(/_/g,"-"):bankTopic.toLowerCase())+"-"+Array.from(bytes,b=>b.toString(16).padStart(2,"0")).join("")};
+// Visual R3: one presentation policy for canonical public answer groups.
+// Preserve native inputs, option order, callbacks and scorer. No evidence writes.
+const bankChoiceLayout=group=>{
+ group.dataset.slmAnswerLayout="1";
+ let frame=0;
+ const labels=()=>[...group.children].filter(n=>n.tagName==="LABEL");
+ const measure=()=>{
+  frame=0;
+  if(!group.isConnected){resize.disconnect();mathChanges.disconnect();return}
+  const width=group.clientWidth,opts=labels();
+  if(!width)return;
+  let cols=1;
+  if(opts.length===4&&!opts.some(n=>n.querySelector('mjx-container[display="true"],table,img,br'))){
+   const widths=opts.map(n=>{
+    const original=n.getAttribute("style");
+    n.style.setProperty("width","max-content","important");
+    n.style.setProperty("max-width","none","important");
+    n.style.setProperty("white-space","nowrap","important");
+    const rect=n.getBoundingClientRect();
+    const size=Math.max(rect.width,n.scrollWidth+2);
+    if(original===null)n.removeAttribute("style");else n.setAttribute("style",original);
+    return size;
+   });
+   const max=Math.max(...widths),gap=7,phone=window.innerWidth<=480;
+   if(max+2<=(width-3*gap)/4)cols=4;
+   else if(max+2<=(width-gap)/2&&(!phone||max<=124))cols=2;
+  }
+  if(group.style.getPropertyValue("--slm-answer-cols")!==String(cols))
+   group.style.setProperty("--slm-answer-cols",String(cols));
+ };
+ const schedule=()=>{if(!frame)frame=requestAnimationFrame(measure)};
+ const resize=new ResizeObserver(schedule);
+ const mathChanges=new MutationObserver(schedule);
+ resize.observe(group);
+ mathChanges.observe(group,{childList:true,subtree:true,characterData:true});
+ document.fonts?.ready.then(schedule);
+ schedule();
+};
 const bankChoices=(root,item,selected,onChange,disabled=false,sgkEnd=false)=>{
  // The existing SGK END shell uses its own answer and choice styling,
  // not the Golden Practice modal fieldset. The canonical input and scorer stay shared.
  const group=el(sgkEnd?"div":"fieldset",sgkEnd?"g10sc-answer":"thpt-r4-formative-choice-group");group.append(el(sgkEnd?"p":"legend","",item.interaction.type==="MULTIPLE_CHOICE"?"Chọn tất cả đáp án đúng":"Chọn một đáp án"));
  for(const o of item.options){const label=el("label",sgkEnd?"g10sc-choice":"thpt-r4-formative-choice"),input=el("input");input.type=item.interaction.type==="MULTIPLE_CHOICE"?"checkbox":"radio";input.name="cd01-"+item.item_id;input.value=o.id;input.checked=selected.includes(o.id);input.disabled=disabled;const text=el("div","cd01-choice-text");bankRich(text,o.id+". "+o.text);label.append(input,text);group.append(label);input.addEventListener("change",()=>onChange([...group.querySelectorAll("input:checked")].map(n=>n.value)))}
- root.append(group);return group;
+ root.append(group);bankChoiceLayout(group);return group;
 };
+// R3 display numbering: retain signed source headings, outcome IDs and old anchors.
+const singletonKnowledgeRefs=Object.freeze({
+ CD02:{number:"1",item:"THPT-TOP02-KFT01",title:"Biến đổi bất phương trình"},
+ CD18:{number:"8",item:"THPT-TOP18-T23",title:"Mặt cắt và khoảng cách đến mặt cầu"}
+});
+function singletonKnowledgeReference(item,value){
+ const spec=!sgkActive()&&singletonKnowledgeRefs[bankTopic];
+ if(!spec||item.item_id!==spec.item||typeof value!=="string")return value;
+ return value.replaceAll("Kiến thức "+spec.number+".1","Kiến thức mục "+spec.number);
+}
+function normalizeSingletonKnowledge(layout){
+ const spec=singletonKnowledgeRefs[bankTopic];
+ for(const module of layout.querySelectorAll(".thpt-r4-knowledge-module-panel")){
+  const wrapper=module.querySelector(":scope > .thpt-r4-knowledge-subgroup");
+  if(!wrapper)continue;
+  const panels=wrapper.querySelectorAll(":scope > .thpt-r4-knowledge-content-panel");
+  if(panels.length!==1)continue;
+  const rail=wrapper.querySelector(":scope > .thpt-r4-knowledge-subtabs"),panel=panels[0];
+  const heading=panel.querySelector(":scope > h3");
+  // Do not flatten an unreviewed singleton merely because it has one child.
+  if(!spec||module.dataset.topicW1ModulePanel!==spec.number||!heading||heading.textContent.trim()!==spec.number+".1. "+spec.title||!rail||rail.children.length!==1)continue;
+  // The legacy anchor and hidden programmatic tab remain valid for D6 links.
+  heading.textContent=spec.title;
+  rail.hidden=true;
+  rail.style.setProperty("display","none","important");
+  panel.hidden=false;
+  panel.setAttribute("role","region");
+  if(heading.id)panel.setAttribute("aria-labelledby",heading.id);
+  module.dataset.slmSingletonKnowledge="1";
+ }
+}
 const bankReview=(root,item,result,placement=null,includeLink=true,sgkEnd=false,skin=null)=>{
  const review=el("section",skin?skin+"-answer":sgkEnd?"g10sc-review":"thpt-r4-formative-reveal");review.dataset.cd01BankReview="1";
  if(result!==undefined)review.append(el("p",sgkEnd?"g10sc-verdict":"thpt-r4-formative-feedback",result?"Đúng!":"Chưa đúng."));
@@ -278,11 +347,11 @@ const bankReview=(root,item,result,placement=null,includeLink=true,sgkEnd=false,
  if(item.exercise_type==="WRITTEN"){
   for(const part of writtenSections(item.worked_solution))if(part.kind!=="hint"&&(part.label||part.body.trim()))review.append(bankWrittenSection(part));
  }else{
-  const body=bankTopic==="CD01"?writtenLayout(item.worked_solution,false,true):item.worked_solution;
+  const body=bankTopic==="CD01"?writtenLayout(item.worked_solution,false,true):singletonKnowledgeReference(item,item.worked_solution);
   const section=el("div");if(bankTopic==="CD01")section.dataset.cd01ExerciseSolution="1";
   review.append(bankRich(section,"**Lời giải:**"+(body!==item.worked_solution?"\n\n":"\n")+body));
  }
- const remediation=placement?.candidate_use?.remediation||item.remediation;
+ const remediation=singletonKnowledgeReference(item,placement?.candidate_use?.remediation||item.remediation);
  if(remediation)review.append(bankRich(el("div"),"**Kiểm lỗi:** "+remediation));
  if(sgkActive()&&item.exercise_type==="INTERACTIVE"){
   if(item.check_again)review.append(bankRich(el("div"),"**Kiểm lại:** "+item.check_again));
@@ -394,6 +463,151 @@ const bankPracticeCard=(card,item,state,rerender,placement=null,reviewExtras=[])
  card.append(actions);
 };
 
+// One learner-facing application shell for canonical FirstTry in both paths.
+function bankApplicationShell(label,card){
+ const strong=label.querySelector(":scope > strong");
+ if(!strong||label.nextElementSibling!==card)throw Error("R3_APPLICATION_BOUNDARY");
+ strong.textContent="Vận dụng";
+ const shell=el("section","slm-r3-application");shell.dataset.slmApplication="1";
+ label.classList.add("slm-r3-app-head");card.classList.add("slm-r3-app-body");
+ label.before(shell);shell.append(label,card);
+}
+// R3 static self-check group pilot: native disclosure, original prompt/list
+// and answer nodes, no bank item or evidence. Match only audited B17/B18.
+// One visual component. All mathematical/text body nodes are moved, not copied.
+function r3KnowledgeShell(box,kind,type,label,source){
+ const header=el("div","slm-r3-box-head"),body=el("div","slm-r3-box-body");
+ box.dataset.slmR3Knowledge=kind;box.dataset.slmR3SourceLabel=source;
+ label.classList.add("slm-r3-box-title");header.append(el("span","slm-r3-box-type",type),label);
+ body.append(...box.childNodes);
+ // A separate source heading paragraph becomes empty when its label moves.
+ for(const p of [...body.children])if(p.matches("p")&&!p.textContent.trim()&&!p.children.length)p.remove();
+ box.append(header,body);
+}
+const r3Kinds={"khái niệm":["definition","Khái niệm"],"định nghĩa":["definition","Định nghĩa"],"tính chất":["rule","Tính chất"],"tính chất thừa nhận":["rule","Tính chất thừa nhận"],"cách xác định":["rule","Cách xác định"],"chú ý":["recap","Chú ý"],"định lý":["rule","Định lý"],"định lí":["rule","Định lý"],"quy tắc":["rule","Quy tắc"],"phương pháp":["rule","Phương pháp"],"công thức":["formula","Công thức"],"hệ thức":["formula","Hệ thức"],"kiến thức cần ghi nhớ":["recap","Kiến thức cần nhớ"],"kiến thức cần nhớ":["recap","Kiến thức cần nhớ"],"ghi nhớ":["recap","Kiến thức cần nhớ"],"lưu ý":["recap","Lưu ý"]};
+function r3ExplicitKnowledge(box){
+ const label=box.querySelector(":scope > strong:first-child,:scope > p:first-child > strong:first-child");
+ const first=label?.firstChild;
+ if(!first||first.nodeType!==3)return false;
+ const match=first.nodeValue.match(/^\s*([^—·]+?)\s*[—·]\s*/u),role=match&&r3Kinds[match[1].trim().toLocaleLowerCase("vi")];
+ if(!role)return false;
+ const source=label.textContent.trim();
+ if(!first.nodeValue.slice(match[0].length).trim()&&!label.children.length)return false;
+ first.nodeValue=first.nodeValue.slice(match[0].length);
+ // Trim a trailing title punctuation only; never serialize MathJax title nodes.
+ const last=label.lastChild;
+ if(last?.nodeType===3)last.nodeValue=last.nodeValue.replace(/[.:]\s*$/u,"");
+ r3KnowledgeShell(box,role[0],role[1],label,source);
+ return true;
+}
+// R3 tab chrome is only a visual adapter of the existing native controls.
+// R3 Written: the canonical placement order is the learner-visible number.
+ // Reuse the existing Material TOC, linking existing canonical card anchors.
+ // Never modify the source title, bank ID, answer, rubric or reveal logic.
+function sgkR3WrittenChrome(article,jobs){
+ const nav=document.querySelector('.md-sidebar--secondary .md-nav--secondary');
+ if(!nav||!jobs.length)return;
+ const cards=[...article.querySelectorAll("[data-thpt-written-canonical]")];
+ if(cards.length!==jobs.length||jobs.some(({p,card,h},i)=>cards[i]!==card||!card.id||!Number.isInteger(p.order)||p.order<1||!h))throw Error("R3_WRITTEN_TOC_BOUNDARY");
+ const title=el("label","md-nav__title","Mục lục");title.htmlFor="__toc";title.prepend(el("span","md-nav__icon md-icon"));
+ const list=el("ul","md-nav__list");list.dataset.mdComponent="toc";list.setAttribute("data-md-scrollfix","");
+ for(const {p,card,h} of jobs){
+  const label="Bài "+p.order;
+  card.dataset.slmR3Written="1";h.dataset.slmR3SourceTitle=h.textContent.trim();h.textContent=label;
+  const eyebrow=card.querySelector(":scope > .thpt-r4-eyebrow");if(eyebrow)eyebrow.hidden=true;
+  const li=el("li","md-nav__item"),a=el("a","md-nav__link");a.href="#"+card.id;a.append(el("span","md-ellipsis",label));li.append(a);list.append(li);
+ }
+ nav.dataset.slmR3WrittenToc="1";nav.replaceChildren(title,list);
+}
+// Legacy renderers have theme-specific !important rules. Own only the
+// approved color properties of marked controls, using CSS state variables
+// rather than a second tab controller or a copied selection state.
+function r3RailColors(rail){
+ for(const control of rail.querySelectorAll(":scope > label,:scope > button")){
+  control.style.setProperty("background","var(--r3-tab-control-bg, transparent)","important");
+  control.style.setProperty("color","var(--r3-tab-control-ink, var(--r3-tab-muted))","important");
+  control.style.setProperty("border-color","var(--r3-tab-control-line, transparent)","important");
+  control.style.setProperty("font-weight","var(--r3-tab-control-weight, 500)","important");
+ }
+}
+function sgkR3TabRail(article){
+ const set=article.querySelector(":scope > .tabbed-set"),rail=set?.querySelector(":scope > .tabbed-labels");
+ const inputs=[...(set?.querySelectorAll(':scope > input[type="radio"]')||[])],labels=[...(rail?.querySelectorAll(":scope > label")||[])];
+ const names=["Khám phá kiến thức","Kiến thức SGK","Ví dụ","Lỗi thường gặp"];
+ if(inputs.length!==4||labels.length!==4||!labels.every((l,i)=>l.htmlFor===inputs[i].id&&l.textContent.trim()===names[i]))return;
+ set.dataset.slmR3SgkTabs="1";rail.dataset.slmR3TabRail="primary";r3RailColors(rail);
+}
+function r3TopicKnowledge(root){
+ if(!/^CD(?:0[1-9]|1[0-9]|2[0-2])$/.test(bankTopic))return;
+ for(const rail of root.querySelectorAll(".thpt-r4-knowledge-tabs")){
+  if(rail.children.length>1){rail.dataset.slmR3TabRail=rail.classList.contains("thpt-r4-knowledge-subtabs")?"secondary":"primary";r3RailColors(rail);}
+ }
+ const boxes=[...root.querySelectorAll(bankTopic==="CD01"?"[data-topic01-callout]":"[data-topic-w1-callout]")];
+ const titles=["Nhận biết mệnh đề và mệnh đề chứa biến","Phủ định đúng nghĩa","Điều kiện cần, đủ và kéo theo","Hai chiều của tương đương","Lượng từ mọi và tồn tại","Phần tử, tập con, hai tập bằng nhau","Giao và hợp tập hợp","Hiệu của hai tập hợp","Tập bù theo vũ trụ U","Khoảng và dấu ngoặc","Đếm phần hợp không lặp","Mệnh đề và tập hợp"];
+ if(["CD01","CD02"].includes(bankTopic)&&boxes.length!==(bankTopic==="CD01"?12:21))throw Error("R3_TOPIC_KNOWLEDGE_COUNT "+bankTopic+" "+boxes.length);
+ for(const [i,box] of boxes.entries()){
+  const label=box.querySelector(":scope > p:first-child > strong:first-child,:scope > strong:first-child");
+  if(!label){
+   if(bankTopic==="CD08"&&box.closest(".thpt-r4-knowledge-content-panel")?.querySelector("h3")?.textContent.trim().startsWith("2.3. Giới hạn vô cực gần điểm")&&box.dataset.topicW1Callout==="concept"){
+    const heading=el("strong","","Điều kiện định nghĩa giới hạn vô cực");
+    r3KnowledgeShell(box,"definition","Định nghĩa",heading,"CD08 §2.3: unlabelled formal definition");continue;
+   }
+   if(["CD01","CD02"].includes(bankTopic))throw Error("R3_TOPIC_KNOWLEDGE_LABEL "+bankTopic+" "+i);
+   // Never let an unrecognized legacy quote abort the remaining page.
+   continue;
+  }
+  if(bankTopic!=="CD01"&&r3ExplicitKnowledge(box))continue;
+  const source=label.textContent.trim(),role=r3Kinds[source.toLocaleLowerCase("vi")];
+  if(!role){
+   // Preserve any legacy callout with a non-category source label verbatim.
+   // Do not infer classification from old CSS or discard the original text.
+   if(["CD01","CD02"].includes(bankTopic))throw Error("R3_TOPIC_KNOWLEDGE_LABEL "+bankTopic+" "+i+" "+source);
+   continue;
+  }
+  const outcome=box.closest(".thpt-r4-knowledge-content-panel")?.querySelector(":scope > h3");
+  const topicTitle=box.closest(".md-typeset")?.querySelector("h1.topic-w1-topic-heading")?.textContent.replace(/^Chuyên đề \d{2}\s*·\s*/u,"").trim();
+  // The terminal topic recap is global except CD18, whose 40 recap cards
+  // belong to individual outcomes. Other bare labels use existing headings.
+  const globalRecap=role[0]==="recap"&&i===boxes.length-1&&bankTopic!=="CD18";
+  const title=bankTopic==="CD01"?titles[i]:globalRecap?topicTitle:outcome?.textContent.trim().replace(/^\d+\.\d+\.\s*/u,"");
+  if(!title){if(["CD01","CD02"].includes(bankTopic))throw Error("R3_TOPIC_KNOWLEDGE_TITLE "+bankTopic);continue;}
+  label.textContent=title;r3KnowledgeShell(box,role[0],role[1],label,source);
+ }
+}
+function sgkR3KnowledgeCards(article,lesson){
+ // Exact audited pilot mapping, not a class-name heuristic or math rewrite.
+ const map={"5":[["Khái niệm — sin và cos của một góc:","definition","Khái niệm","Sin và cos của một góc"],["Ghi nhớ từ hình:","recap","Kiến thức cần nhớ","Từ hình"],["Khái niệm — tan và cot:","definition","Khái niệm","Tan và cot"],["Quy tắc sử dụng công cụ:","rule","Quy tắc","Sử dụng công cụ"],["Ghi nhớ:","recap","Kiến thức cần nhớ","Mối quan hệ giữa các giá trị lượng giác của hai góc bù nhau"]],"6":[["Định lí côsin:","rule","Định lý","Côsin"],["Kiểm phương pháp:","recap","Kiến thức cần nhớ","Kiểm phương pháp"],["Định lí sin:","rule","Định lý","Sin"],["Ghi nhớ:","recap","Kiến thức cần nhớ","Định lí sin"],["Ghi nhớ đo đạc:","recap","Kiến thức cần nhớ","Đo đạc"],["Diện tích theo sin góc xen giữa:","formula","Công thức","Diện tích theo sin góc xen giữa"],["Công thức Heron:","formula","Công thức","Heron"],["Bản đồ lựa chọn:","recap","Kiến thức cần nhớ","Bản đồ lựa chọn"]]};
+ const specs=map[lesson],pane=article.querySelector(":scope > .tabbed-set > .tabbed-content > .tabbed-block:nth-child(2)");
+ if(!specs||!pane)throw Error("R3_KNOWLEDGE_PILOT_BOUNDARY");
+ const boxes=[...pane.querySelectorAll(".thpt-r4-knowledge-conclusion")];
+ if(boxes.length!==specs.length)throw Error("R3_KNOWLEDGE_PILOT_COUNT "+lesson+" "+boxes.length);
+ const jobs=boxes.map((box,i)=>{
+  const [source,kind,type,title]=specs[i],label=box.querySelector(":scope > strong");
+  if(!label||label.firstElementChild||label.textContent.trim()!==source)throw Error("R3_KNOWLEDGE_PILOT_LABEL "+lesson+" "+i);
+  return {box,label,source,kind,type,title};
+ });
+ for(const {box,label,source,kind,type,title} of jobs){
+  label.textContent=title;r3KnowledgeShell(box,kind,type,label,source);
+ }
+}
+function sgkStaticApplicationGroup(article){
+ const set=article.querySelector(":scope > .tabbed-set"),pane=set?.querySelector(":scope > .tabbed-content > .tabbed-block");
+ if(!pane)throw Error("R3_STATIC_DISCOVERY_MISSING");
+ const jobs=[...pane.querySelectorAll("details.question")].filter(d=>{
+  const list=d.previousElementSibling,lead=list?.previousElementSibling,strong=lead?.querySelector(":scope > strong");
+  return list?.matches("ol")&&list.children.length===3&&lead?.matches("p")&&/^Vận dụng\.?$/u.test(strong?.textContent.trim()||"")&&/^Đối chiếu(?: ba câu Vận dụng)?$/u.test(d.querySelector(":scope > summary")?.textContent.trim()||"")&&d.querySelectorAll(":scope > ol > li").length===3;
+ });
+ if(jobs.length!==1)throw Error("R3_STATIC_GROUP_BOUNDARY "+jobs.length);
+ const detail=jobs[0],list=detail.previousElementSibling,lead=list.previousElementSibling,strong=lead.querySelector(":scope > strong");
+ const header=el("p"),body=el("div");body.dataset.slmStaticApplication="1";
+ lead.before(header,body);header.append(strong);body.append(lead,list,detail);
+ detail.querySelector(":scope > summary").textContent="Đối chiếu";
+ // Generic math-details toggle may race startup or typeset already-rendered
+ // native answers. Use the existing serialized SGK math owner instead.
+ detail.dataset.topicRw1Managed="1";
+ detail.addEventListener("toggle",()=>{if(detail.open)sgkTypeset(detail)});
+ bankApplicationShell(header,body);
+}
 function bankKnowledge(root){
  const ps=bankPlacements("KNOWLEDGE_FIRST_TRY"),panels=[...root.querySelectorAll(".thpt-r4-knowledge-content-panel")],state={};
  if(ps.length!==panels.length)throw Error("CD01_FIRST_TRY_PANEL_COUNT");
@@ -411,6 +625,7 @@ function bankKnowledge(root){
  for(const {label,nodes,p,item} of jobs){
   const card=el("article","thpt-r4-reviewed-formative-card");card.dataset.thptCanonicalItem=item.item_id;card.dataset.cd01FirstTry=p.outcome_id;
   label.after(card);for(const n of nodes){if(n.nodeType===1)clearMath(n);n.remove();}
+  bankApplicationShell(label,card);
   const render=()=>{clearMath(card);card.replaceChildren();bankPracticeCard(card,item,state,render,p);typeset(card)};render();
  }
 }
@@ -498,7 +713,7 @@ function initTopic01Practice(){
   const wrap=el("section","thpt-r4-practice-lesson");wrap.dataset.thptGrade="10";
   const header=el("div","thpt-r4-practice-lesson-header"),meta=el("div","");meta.append(el("p","thpt-r4-practice-class","Chuyên đề 01 · Nhóm "+(i+1)),el("h2","",g.title.replace(/^\d+\.\s*/,"")));header.append(el("span","thpt-r4-lesson-number",String(i+1)),meta);
   const inner=el("div","thpt-r4-practice-card-grid topic01-single-card"),card=el("section","thpt-r4-practice-card"),content=el("div","");content.append(el("p","",descriptions[i]),el("p","",g.items.length+" bài luyện tập"));
-  const button=el("button","thpt-r4-practice-open","✎ Luyện tập");button.type="button";button.dataset.topic01PracticeCard=String(i+1);card.append(content,button);inner.append(card);wrap.append(header,inner);grid.append(wrap);return button;
+  const button=el("button","thpt-r4-practice-open","✎ Luyện tập");button.type="button";button.dataset.topic01PracticeCard=String(i+1);card.append(content,button);inner.append(card);wrap.append(header,inner);grid.append(wrap);if(preview){grid.dataset.slmPracticeHub="1";bankPracticeTile(card,button,String(i+1),"CĐ01 · Nhóm "+(i+1),g.title.replace(/^\d+\.\s*/,""),g.items.length)}return button;
  });
  const dialog=el("dialog","thpt-r4-practice-dialog topic01-practice-dialog");dialog.dataset.topic01GoldenDialog="1";dialog.setAttribute("aria-label","Luyện tập Chuyên đề 01");
  const bar=el("div","thpt-r4-modal-top"),badge=el("span","thpt-r4-modal-lesson-badge","1"),heading=el("div","thpt-r4-modal-heading"),title=el("h2","");
@@ -584,16 +799,33 @@ function bankMountKnowledge(layout){
   const card=el("article","thpt-r4-reviewed-formative-card");card.dataset.thptCanonicalItem=item.item_id;card.dataset.cd01FirstTry=p.outcome_id;card.dataset.slmTopicFirstTry=item.item_id;
   while(strong.nextSibling)strong.nextSibling.remove();
   label.after(card);for(const n of nodes){if(n.nodeType===1)clearMath(n);n.remove()}
+  bankApplicationShell(label,card);
   const render=()=>{clearMath(card);card.replaceChildren();bankPracticeCard(card,item,state,render,p);typeset(card)};render();
  }
 }
 function bankOpenKnowledgeOutcome(layout){
+ normalizeSingletonKnowledge(layout);
+ r3TopicKnowledge(layout);
  const wanted=new URLSearchParams(location.search).get("outcome");
  if(!wanted||!/^[A-Z0-9_-]+$/.test(wanted))return;
  const target=[...layout.querySelectorAll("[data-cd01-first-try]")].find(n=>n.dataset.cd01FirstTry===wanted);
  if(!target)return;
  const outer=target.closest(".thpt-r4-knowledge-module-panel"),sub=target.closest(".thpt-r4-knowledge-content-panel");
  for(const panel of [outer,sub])if(panel?.id)[...layout.querySelectorAll("[aria-controls]")].find(b=>b.getAttribute("aria-controls")===panel.id)?.click();
+}
+// R3 standard practice tiles, preserving the existing trigger and its listeners.
+// Only known canonical, ordinary practice hubs; no mixed/supplement route changes.
+function bankPracticeTile(card,button,number,label,title,count){
+ if(!card||!button||!title||!Number.isInteger(count)||count<1)throw Error("R3_PRACTICE_TILE_INPUT");
+ const wrapper=card.closest(".thpt-r4-practice-lesson"),header=wrapper?.querySelector(":scope > .thpt-r4-practice-lesson-header");
+ if(!header)throw Error("R3_PRACTICE_TILE_HEADER");
+ const head=el("div","slm-r3-tile-head"),meta=el("div","");
+ meta.append(el("small","slm-r3-tile-meta",label),el("h3","slm-r3-tile-title",title));
+ head.append(el("span","slm-r3-tile-number",number),meta);
+ const foot=el("div","slm-r3-tile-foot");button.textContent="Luyện tập";
+ foot.append(el("span","slm-r3-tile-count",count+" câu"),button);
+ card.replaceChildren(head,foot);card.dataset.slmPracticeTile="1";
+ header.hidden=true; // Keep original heading for modal title/legacy references.
 }
 function bankMountPractice({first,last,nodes,renderSourceDisclosure}){
  const golden=window.THPT_GOLDEN_RUNTIME;
@@ -640,7 +872,7 @@ function bankMountPractice({first,last,nodes,renderSourceDisclosure}){
   const inner=el("div","thpt-r4-practice-card-grid topic01-single-card"),card=el("section","thpt-r4-practice-card"),desc=el("div","");
   desc.append(el("p","","Tự làm rồi kiểm tra kết quả và cách giải."),el("p","",g.items.length+" bài luyện tập"));
   const open=el("button","thpt-r4-practice-open","✎ Luyện tập");open.type="button";open.dataset.topicW1PracticeCard=String(i+1);
-  card.append(desc,open);inner.append(card);wrap.append(header,inner);grid.append(wrap);return open;
+  card.append(desc,open);inner.append(card);wrap.append(header,inner);grid.append(wrap);grid.dataset.slmPracticeHub="1";bankPracticeTile(card,open,String(i+1),bankTopic+" · Nhóm "+(i+1),g.title.replace(/^\d+\.\s*/,""),g.items.length);return open;
  });
  const dialog=el("dialog","thpt-r4-practice-dialog topic01-practice-dialog topic-w1-practice-dialog");
  dialog.dataset.topicW1Dialog="1";dialog.setAttribute("aria-label","Luyện tập Chuyên đề "+bankTopic.slice(2));
@@ -694,39 +926,71 @@ window.SLMTopicBank=Object.freeze({
  // Skill totals are existing aggregate counters, not a new Mastery algorithm.
  function bankProgress(){
   if(!/\/thpt-preview\/tien-do\/?$/.test(location.pathname)||!bankPreview())return;
-  const article=document.querySelector("article.md-typeset");
-  const writer=window.RoadmapLearnerEvidence;
-  if(!article||!writer)throw Error("CD01_PROGRESS_READ_HOLD");
-  const data=writer.load(),items=Object.values(bankPreview().items).filter(q=>q.exercise_type==="INTERACTIVE");
-  const num=v=>Number.isFinite(v)&&v>=0?v:0;
-  const rows=items.map(q=>data.questions[q.item_id]||{});
-  const attempted=rows.reduce((n,q)=>n+num(q.attempted),0),correct=rows.reduce((n,q)=>n+num(q.correct),0);
-  const root=el("section","");root.dataset.cd01Progress="1";
-  root.append(el("h2","","Tiến độ học tập · CĐ01"),el("p","","Kết quả trên thiết bị này, gồm Vận dụng, Luyện tập và Tự kiểm tra. Có tính các lượt làm lại và có trợ giúp."));
-  const stats=el("ul","");
-  for(const [key,label,value] of [["unique","Bài tương tác đã làm",rows.filter(q=>num(q.attempted)>0).length+"/"+items.length],["attempted","Lượt trả lời",attempted],["correct","Lượt đúng",correct],["accuracy","Tỷ lệ đúng",attempted?Math.round(correct*100/attempted)+"%":"—"]]){
-   const li=el("li","",label+": "+value);li.dataset.cd01Metric=key;li.dataset.value=String(value);stats.append(li);
+  const article=document.querySelector("article.md-typeset"),writer=window.RoadmapLearnerEvidence,source=document.getElementById("slm-r3-progress-index");
+  if(!article||!writer||!source)throw Error("R3_PROGRESS_READ_HOLD");
+  if(article.querySelector("[data-slm-r3-progress]"))return;
+  const index=JSON.parse(source.textContent),data=writer.load(),num=v=>Number.isFinite(v)&&v>=0?v:0;
+  // A receipt identifies the journey/chapter/topic. Item membership alone
+  // does not establish the route used. Legacy unassigned counters stay separate.
+  const scoped=[],allIds=new Set(),attributed=new Map();
+  const leaves=index.sgk.flatMap(g=>g.chapters.map(c=>({...c,grade:g.grade,path:"sgk",prefix:"thpt-sgk-g"+g.grade+"-"+c.key.toLowerCase().replace(/_/g,"-")+"-"}))).concat(index.topic.map(c=>({...c,path:"topic",prefix:"thpt-"+c.key.toLowerCase()+"-"})));
+  for(const leaf of leaves){leaf.members=new Set(leaf.ids);leaf.ids.forEach(id=>allIds.add(id));}
+  for(const [receiptId,r] of Object.entries(data.thpt_submission_receipts||{})){
+   const leaf=leaves.find(c=>receiptId.startsWith(c.prefix));
+   if(!leaf||!Array.isArray(r.items))continue;
+   const time=Date.parse(r.submitted_at);
+   for(const row of r.items){
+    if(!leaf.members.has(row.id)||typeof row.correct!=="boolean")continue;
+    scoped.push({id:row.id,correct:row.correct,leaf,time:Number.isFinite(time)?time:null});
+    attributed.set(row.id,(attributed.get(row.id)||0)+1);
+   }
   }
-  root.append(stats,el("h3","","Kết quả theo kỹ năng"));
-  const skills=[...new Set(items.flatMap(q=>q.skill_ids))].sort(),list=el("ul","");
-  for(const skill of skills){const r=data.tags[skill]||{};if(!num(r.attempted))continue;const li=el("li","",skill+": "+num(r.correct)+"/"+num(r.attempted)+" lượt đúng");li.dataset.cd01Skill=skill;li.dataset.attempted=String(num(r.attempted));li.dataset.correct=String(num(r.correct));list.append(li)}
-  root.append(list,el("p","","Đây là kết quả học tập đã ghi nhận, không phải mức thành thạo được suy ra từ tỷ lệ đúng hay kết quả khảo thí độc lập."));
-  const link=el("a","","Tiếp tục học CĐ01");link.href="../chuyen-de/cd01/kien-thuc/";root.append(link);
-  const h=article.querySelector("h1");if(!h)throw Error("CD01_PROGRESS_HEADING_HOLD");
-  const intro=h.nextElementSibling;
-  if(intro?.tagName==="P"&&intro.textContent.includes("tính năng đánh giá chính thức"))intro.remove();
-  h.after(root);
-  const aggregate=document.getElementById("slm-topic-progress-index");
-  if(aggregate){
-   const index=JSON.parse(aggregate.textContent),summary=el("section");summary.dataset.slmTopicProgress="1";
-   summary.append(el("h2","","Tiến độ 22 chuyên đề"),el("p","","Mỗi bài dùng chung chỉ được tính một lần trong tổng kết toàn bộ chuyên đề."));
-   const ids=[...new Set(Object.values(index).flat())],list=el("ul");
-   const metric=group=>group.reduce((a,id)=>{const r=data.questions[id]||{};return [a[0]+Number(num(r.attempted)>0),a[1]+num(r.attempted),a[2]+num(r.correct)]},[0,0,0]);
-   const totals=metric(ids);const all=el("p","","Đã làm "+totals[0]+"/"+ids.length+" bài · "+totals[2]+"/"+totals[1]+" lượt đúng");all.dataset.slmTopicUnique=String(ids.length);summary.append(all);
-   for(const [topic,group] of Object.entries(index)){
-    const [done,attempts,right]=metric(group),li=el("li"),a=el("a","","CĐ"+topic.slice(2));a.href="../chuyen-de/"+topic.toLowerCase()+"/kien-thuc/";li.append(a,document.createTextNode(": "+done+"/"+group.length+" bài · "+right+"/"+attempts+" lượt đúng"));list.append(li);
-   }summary.append(list);root.before(summary);
+  const metric=(events,ids)=>({done:new Set(events.map(r=>r.id)).size,total:ids.length,attempts:events.length,right:events.filter(r=>r.correct).length});
+  const accuracy=m=>m.attempts?Math.round(100*m.right/m.attempts)+"%":"—";
+  const leafEvents=leaf=>scoped.filter(r=>r.leaf===leaf);
+  const lessonEvents=(leaf,lesson)=>leafEvents(leaf).filter(r=>lesson.ids.includes(r.id)&&(leaf.lessons||[]).filter(l=>l.ids.includes(r.id)).length===1);
+  const btn=(label,href)=>{const a=el("a","slm-r3-progress-cta",label);a.href=href;return a};
+  const stats=values=>{const node=el("div","slm-r3-progress-stats");for(const [key,label,value] of values){const cell=el("div");cell.dataset.progressMetric=key;cell.append(el("small","",label),el("strong","",String(value)));node.append(cell)}return node};
+  const panel=el("section","slm-r3-progress");panel.dataset.slmR3Progress="1";
+  const grid=el("div","slm-r3-progress-summary-grid"),detail=el("div","slm-r3-progress-detail-slot");
+  const detailView=(leaf,lesson=null)=>{
+   const group=lesson||leaf,events=lesson?lessonEvents(leaf,lesson):leafEvents(leaf),m=metric(events,group.ids);
+   const card=el("section","slm-r3-progress-panel slm-r3-progress-detail");card.tabIndex=-1;
+   const top=el("div","slm-r3-progress-detail-top"),close=el("button","slm-r3-progress-cta","Đóng");close.type="button";close.onclick=()=>detail.replaceChildren();top.append(el("h2","",group.title),close);
+   card.append(top,el("p","",leaf.path==="sgk"?"Học theo SGK":"Học theo Chuyên đề"),stats([["done","Câu đã làm",m.done+"/"+m.total],["attempts","Lượt trả lời",m.attempts],["right","Lượt đúng",m.right],["accuracy","Tỷ lệ đúng",accuracy(m)]]));
+   // Skill drilldown uses reviewed Vietnamese labels only; no ID translation
+   // or skill mastery inferred from counts. Pending label mapping remains separate.
+   card.append(btn("Học",group.route));detail.replaceChildren(card);card.focus({preventScroll:true});card.scrollIntoView({block:"start"});
+  };
+  const fold=(title,subtitle)=>{const d=el("details","slm-r3-progress-fold"),summary=el("summary","",title),body=el("div","slm-r3-progress-tree");if(subtitle)summary.append(el("small","slm-r3-progress-count",subtitle));d.append(summary,body);return [d,body]};
+  const row=(leaf,lesson)=>{const group=lesson||leaf,m=metric(lesson?lessonEvents(leaf,lesson):leafEvents(leaf),group.ids),tr=el("tr"),td=el("td"),b=el("button","slm-r3-progress-link",group.title);b.type="button";b.onclick=()=>detailView(leaf,lesson);td.append(b);tr.append(td,el("td","",m.right+"/"+m.attempts));return tr};
+  const table=rows=>{const node=el("table","slm-r3-progress-table"),head=el("thead"),tr=el("tr"),body=el("tbody");tr.append(el("th","","Nội dung"),el("th","","Lượt đúng / Lượt trả lời"));head.append(tr);body.append(...rows);node.append(head,body);return node};
+  for(const [path,title,denom] of [["sgk","Tiến độ theo SGK",79],["topic","Tiến độ theo Chuyên đề",22]]){
+   const group=leaves.filter(c=>c.path===path),events=scoped.filter(r=>r.leaf.path===path),ids=[...new Set(group.flatMap(c=>c.ids))],m=metric(events,ids),done=path==="sgk"?group.reduce((n,c)=>n+(c.lessons||[]).filter(l=>lessonEvents(c,l).length).length,0):group.filter(c=>leafEvents(c).length).length;
+   const recent=events.filter(r=>r.time!==null).sort((a,b)=>b.time-a.time)[0];let target=recent?.leaf;
+   if(target?.path==="sgk"){const matches=(target.lessons||[]).filter(l=>l.ids.includes(recent.id));if(matches.length===1)target=matches[0]}
+   const card=el("section","slm-r3-progress-panel slm-r3-progress-summary");card.dataset.progressPath=path;card.append(el("h2","",title),el("small","","Bài có kết quả gần nhất"),el("p","slm-r3-progress-recent",target?.title||"Chưa có kết quả"));
+   card.append(stats([["units",path==="sgk"?"Bài có kết quả":"Chuyên đề có kết quả",done+"/"+denom],["ratio","Lượt đúng / Lượt trả lời",m.right+"/"+m.attempts],["accuracy","Tỷ lệ đúng",accuracy(m)]]),btn("Tiếp tục học",target?.route||(path==="sgk"?"../sgk/":"../chuyen-de/")));grid.append(card);
   }
+  panel.append(grid,el("p","","Các lượt làm có thông tin hành trình được tính riêng theo SGK và Chuyên đề. Kết quả của bài dùng chung không được tự gán sang hành trình còn lại. Kết quả theo bài SGK chỉ hiện khi xác định được một bài liên quan trong chương."));
+  const legacy=[...allIds].reduce((n,id)=>n+Math.max(0,num(data.questions[id]?.attempted)-(attributed.get(id)||0)),0);
+  if(legacy)panel.append(el("p","","Có "+legacy+" lượt trả lời trước đây chưa xác định được hành trình; các kết quả này vẫn được lưu."));
+  panel.append(el("h2","","Kết quả theo SGK"));
+  for(const g of index.sgk){
+   const gs=leaves.filter(c=>c.grade===g.grade),[d,body]=fold("Lớp "+g.grade,gs.reduce((n,c)=>n+leafEvents(c).length,0)+" lượt trả lời");
+   for(const leaf of gs){
+    const m=metric(leafEvents(leaf),leaf.ids),[cd,content]=fold(leaf.title,m.right+"/"+m.attempts+" lượt đúng");
+    content.append(table([row(leaf,null),...(leaf.lessons||[]).map(l=>row(leaf,l))]));body.append(cd);
+   }panel.append(d);
+  }
+  panel.append(el("h2","","Kết quả theo Chuyên đề"));
+  for(const leaf of leaves.filter(c=>c.path==="topic")){
+   const m=metric(leafEvents(leaf),leaf.ids),[d,body]=fold(leaf.title,m.right+"/"+m.attempts+" lượt đúng");
+   body.append(table([row(leaf,null)]));panel.append(d);
+  }
+  panel.append(detail);
+  const heading=article.querySelector("h1");if(!heading)throw Error("R3_PROGRESS_HEADING_HOLD");
+  const intro=heading.nextElementSibling;if(intro?.tagName==="P"&&intro.textContent.includes("tính năng đánh giá chính thức"))intro.remove();heading.after(panel);
  }
 // R01 SGK exact public route adapter. Shared Topic card/review/layout/scorer;
 // no independent record store, no private assessment activation.
@@ -822,6 +1086,12 @@ function initSgkBank(){
    if(small)small.textContent="Luyện tập · Ghi nhận kết quả học tập";
    if(count)count.textContent=g.rows.length+(g.role==="CORE"?" câu cơ bản":" câu luyện tập/vận dụng");
   }
+  root.dataset.slmPracticeHub="1";
+  for(const g of groups){
+   const card=g.trigger.closest(".thpt-r4-practice-card");
+   const title=card.closest(".thpt-r4-practice-lesson").querySelector("h2").textContent.trim();
+   bankPracticeTile(card,g.trigger,g.lesson,"Bài "+g.lesson+" · "+(g.role==="CORE"?"Core":"Luyện tập"),title,g.rows.length);
+  }
   const dialog=el("dialog","thpt-r4-practice-dialog topic01-practice-dialog topic-w1-practice-dialog");dialog.dataset.sgkBankDialog="1";dialog.setAttribute("aria-label","Luyện tập Toán "+grade+" Chương "+label);
   const bar=el("div","thpt-r4-modal-top"),badge=el("span","thpt-r4-modal-lesson-badge","1"),heading=el("div","thpt-r4-modal-heading"),title=el("h2");
   heading.append(el("p","thpt-r4-modal-meta","LỚP "+grade+" · CHƯƠNG "+label),title);
@@ -876,6 +1146,7 @@ function initSgkBank(){
    for(let n=h.nextSibling;n;){const next=n.nextSibling;if(n.nodeType===1)clearMath(n);n.remove();if(n===end)break;n=next}
    const content=el("div","thpt-r4-reviewed-formative-card");card.insertBefore(content,after);cardContent(content,p,()=>{});typeset(content);
   }
+  sgkR3WrittenChrome(article,jobs);
  }else if(part.startsWith("bai-")&&((grade===10&&!["CHI","CHII"].includes(chapter))||grade===11||grade===12)){
   const jobs=rows.map(p=>{
    const unique=(attr)=>{const ns=article.querySelectorAll('['+attr+'="'+p.item_id+'"]');if(ns.length!==1)throw Error("SGK FirstTry exact marker "+p.item_id+" "+attr);return ns[0]};
@@ -887,11 +1158,12 @@ function initSgkBank(){
    return {p,old,stem,detail,removed};
   });
   for(const {p,old,stem,detail,removed,host} of jobs){
-   const label=el("p");label.append(el("strong","",host?"Vận dụng bổ sung.":"Vận dụng."));
+   const label=el("p");label.append(el("strong","","Vận dụng"));
    const card=el("article","thpt-r4-reviewed-formative-card");card.dataset.sgkFirstTry=p.item_id;
    if(host){host.replaceWith(label,card)}else{stem.before(label,card);
    if(old&&removed.some(n=>n===old||n.contains(old)))label.prepend(old);
    for(const n of [...removed,detail]){clearMath(n);n.remove()}}
+   bankApplicationShell(label,card);
    const render=()=>{clearMath(card);card.replaceChildren();cardContent(card,p,render);typeset(card)};render();
   }
  }else{
@@ -901,12 +1173,21 @@ function initSgkBank(){
    return {p,host,stem,detail};
   });
   for(const {p,host,stem,detail} of jobs){
-   const label=el("p");label.append(el("strong","","Vận dụng."));
+   const label=el("p");label.append(el("strong","","Vận dụng"));
    const card=el("article","thpt-r4-reviewed-formative-card");card.dataset.sgkFirstTry=p.item_id;
    stem.before(label,card);clearMath(stem);clearMath(detail);stem.remove();host.remove();detail.remove();
+   bankApplicationShell(label,card);
    const render=()=>{clearMath(card);card.replaceChildren();cardContent(card,p,render);typeset(card)};render();
   }
  }
+ if(grade===10&&chapter==="CHIII"&&["bai-5","bai-6"].includes(part))sgkR3KnowledgeCards(article,Number(part.slice(4)));
+ // Apply to source-explicit named categories only; ambiguous bare headings
+ // retain their existing view until mapped against the actual knowledge.
+ if(/^bai-\d+$/.test(part)){
+  sgkR3TabRail(article);
+  for(const box of article.querySelectorAll(".thpt-r4-knowledge-conclusion:not([data-slm-r3-knowledge]),.thpt-r4-key-formula:not([data-slm-r3-knowledge])"))r3ExplicitKnowledge(box);
+ }
+ if(grade===10&&chapter==="CHVI"&&["bai-17","bai-18"].includes(part))sgkStaticApplicationGroup(article);
  article.dataset.sgkBankReady="1";
 }
 

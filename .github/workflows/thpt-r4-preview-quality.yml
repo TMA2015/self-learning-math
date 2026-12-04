@@ -745,3 +745,24 @@ jobs:
           wait "$webkit" || b=$?
           cat /tmp/product-chromium.log /tmp/product-webkit.log
           test "$a" -eq 0 && test "$b" -eq 0
+
+  r3-accepted-release:
+    name: R3 exact accepted product and protected contract
+    needs: scope
+    if: needs.scope.outputs.reason == 'OWNER_1091_R3_VERIFIED_BATCH'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Verify same accepted component evidence as production lane
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          node scripts/test-thpt-release-impact.cjs --prove-r3-accepted-release
+          node scripts/test-thpt-golden-shared-runtime.cjs
+          node scripts/test-thpt-shared-bank-scoring.cjs

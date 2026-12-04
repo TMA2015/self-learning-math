@@ -53,25 +53,25 @@ jobs:
           node --check scripts/test-math-lab-25-release-intake.cjs
           node scripts/test-math-lab-25-release-intake.cjs
       - uses: actions/setup-python@v5
-        if: steps.scope.outputs.sgk_legacy_qa_unchanged != 'true'
+        if: steps.scope.outputs.reason != 'OWNER_1091_R3_VERIFIED_BATCH' && steps.scope.outputs.sgk_legacy_qa_unchanged != 'true'
         with:
           python-version: '3.12'
       - name: Install MkDocs and Playwright
-        if: steps.scope.outputs.sgk_legacy_qa_unchanged != 'true'
+        if: steps.scope.outputs.reason != 'OWNER_1091_R3_VERIFIED_BATCH' && steps.scope.outputs.sgk_legacy_qa_unchanged != 'true'
         run: |
           python -m pip install --disable-pip-version-check mkdocs-material playwright==1.56.0
           python -m playwright install --with-deps chromium webkit
       - name: Full site builds (NO DEPLOY)
-        if: steps.scope.outputs.sgk_legacy_qa_unchanged != 'true'
+        if: steps.scope.outputs.reason != 'OWNER_1091_R3_VERIFIED_BATCH' && steps.scope.outputs.sgk_legacy_qa_unchanged != 'true'
         run: |
           mkdocs build --strict
           mkdocs build -f mkdocs.thpt-preview.yml --strict
       - name: Exact bytes preserved in built site
-        if: steps.scope.outputs.sgk_legacy_qa_unchanged != 'true' && steps.scope.outputs.reason != 'OWNER_THPT_MENU_6_PLUS_1'
+        if: steps.scope.outputs.reason != 'OWNER_1091_R3_VERIFIED_BATCH' && steps.scope.outputs.sgk_legacy_qa_unchanged != 'true' && steps.scope.outputs.reason != 'OWNER_THPT_MENU_6_PLUS_1'
         run: node scripts/test-math-lab-25-release-intake.cjs --built
       - name: Browser full-page scroll, model deep links and 6+1 shortcut
-        if: steps.scope.outputs.sgk_legacy_qa_unchanged != 'true' && steps.scope.outputs.reason != 'OWNER_THPT_MENU_6_PLUS_1'
+        if: steps.scope.outputs.reason != 'OWNER_1091_R3_VERIFIED_BATCH' && steps.scope.outputs.sgk_legacy_qa_unchanged != 'true' && steps.scope.outputs.reason != 'OWNER_THPT_MENU_6_PLUS_1'
         run: python scripts/test-math-lab-25-browser.py
       - name: Actual THPT menu-only 2x3 browser checks
-        if: steps.scope.outputs.sgk_legacy_qa_unchanged != 'true' && steps.scope.outputs.reason == 'OWNER_THPT_MENU_6_PLUS_1'
+        if: steps.scope.outputs.reason != 'OWNER_1091_R3_VERIFIED_BATCH' && steps.scope.outputs.sgk_legacy_qa_unchanged != 'true' && steps.scope.outputs.reason == 'OWNER_THPT_MENU_6_PLUS_1'
         run: python scripts/test-math-lab-25-browser.py --menu-only
