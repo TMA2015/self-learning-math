@@ -169,6 +169,38 @@ async function checkR3Rail(rail,selected){
     }
     console.log("PASS R3 SGK named 3+1 "+route+" "+engine+" "+width);
    }
+   // Real standalone SGK Written families: normal, split chapter order,
+   // G11 legacy internal-ID headings. Keep canonical anchors and read-only reveal.
+   for(const route of ["tu-luan-chuong-iii","tu-luan-chuong-iv-b09-b11","tu-luan-g11-chuong-iv"]){
+    assert((await page.goto(new URL("thpt-preview/thu-vien/"+route+"/",base).href,{waitUntil:"domcontentloaded"}))?.ok());
+    await page.locator('[data-sgk-bank-ready="1"]').waitFor({state:"attached",timeout:20000});
+    const payload=await page.locator("#slm-sgk-public-bank").evaluate(n=>JSON.parse(n.textContent));
+    const rows=Object.values(payload.placements).flat();
+    const cards=page.locator('[data-slm-r3-written="1"]'),nav=page.locator('[data-slm-r3-written-toc="1"]');
+    const expected=rows.map(p=>({id:p.item_id,label:"Bài "+p.order}));
+    assert.deepEqual(await cards.evaluateAll(ns=>ns.map(n=>({id:n.dataset.thptWrittenCanonical,label:n.querySelector(":scope > h2").textContent.trim()}))),expected);
+    const anchors=await cards.evaluateAll(ns=>ns.map(n=>"#"+n.id));
+    assert.deepEqual(await nav.locator("a").evaluateAll(ns=>ns.map(n=>({href:n.getAttribute("href"),label:n.textContent.trim()}))),expected.map((x,i)=>({href:anchors[i],label:x.label})));
+    assert.equal(await cards.locator("input,textarea,button.thpt-r4-formative-submit").count(),0);
+    const before=await page.evaluate(()=>localStorage.getItem(window.RoadmapLearnerEvidence.storageKey));
+    const first=cards.first(),reveal=first.locator('details[data-cd01-disclosure="solution"]');
+    assert.equal(await reveal.evaluate(n=>n.open),false);
+    if(await nav.isVisible()){
+     await nav.locator("a").last().click();
+     assert.equal(await page.evaluate(()=>location.hash),anchors.at(-1));
+    }
+    await reveal.locator("summary").click();
+    await reveal.locator("[data-cd01-bank-review]").waitFor({state:"visible"});
+    for(const theme of ["default","slate"]){
+     await page.locator("body").evaluate((n,t)=>n.setAttribute("data-md-color-scheme",t),theme);
+     for(const card of await cards.all()){
+      const g=await card.evaluate(n=>({visible:n.getBoundingClientRect().width>0,overflow:n.scrollWidth>n.clientWidth+2,eyebrow:n.querySelector(":scope > .thpt-r4-eyebrow")?.getClientRects().length||0,math:n.querySelectorAll("mjx-merror").length}));
+      assert(g.visible&&!g.overflow&&!g.eyebrow&&!g.math,JSON.stringify({route,width,theme,g}));
+     }
+    }
+    assert.equal(await page.evaluate(()=>localStorage.getItem(window.RoadmapLearnerEvidence.storageKey)),before);
+    console.log("PASS R3 Written "+route+" "+engine+" "+width+" "+rows.length+" canonical cards");
+   }
    assert.deepEqual(errors,[]);
   }finally{await ctx.close()}
  }}finally{await browser.close()}

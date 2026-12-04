@@ -501,6 +501,24 @@ function r3ExplicitKnowledge(box){
  return true;
 }
 // R3 tab chrome is only a visual adapter of the existing native controls.
+// R3 Written: the canonical placement order is the learner-visible number.
+ // Reuse the existing Material TOC, linking existing canonical card anchors.
+ // Never modify the source title, bank ID, answer, rubric or reveal logic.
+function sgkR3WrittenChrome(article,jobs){
+ const nav=document.querySelector('.md-sidebar--secondary .md-nav--secondary');
+ if(!nav||!jobs.length)return;
+ const cards=[...article.querySelectorAll("[data-thpt-written-canonical]")];
+ if(cards.length!==jobs.length||jobs.some(({p,card,h},i)=>cards[i]!==card||!card.id||!Number.isInteger(p.order)||p.order<1||!h))throw Error("R3_WRITTEN_TOC_BOUNDARY");
+ const title=el("label","md-nav__title","Mục lục");title.htmlFor="__toc";title.prepend(el("span","md-nav__icon md-icon"));
+ const list=el("ul","md-nav__list");list.dataset.mdComponent="toc";list.setAttribute("data-md-scrollfix","");
+ for(const {p,card,h} of jobs){
+  const label="Bài "+p.order;
+  card.dataset.slmR3Written="1";h.dataset.slmR3SourceTitle=h.textContent.trim();h.textContent=label;
+  const eyebrow=card.querySelector(":scope > .thpt-r4-eyebrow");if(eyebrow)eyebrow.hidden=true;
+  const li=el("li","md-nav__item"),a=el("a","md-nav__link");a.href="#"+card.id;a.append(el("span","md-ellipsis",label));li.append(a);list.append(li);
+ }
+ nav.dataset.slmR3WrittenToc="1";nav.replaceChildren(title,list);
+}
 function sgkR3TabRail(article){
  const set=article.querySelector(":scope > .tabbed-set"),rail=set?.querySelector(":scope > .tabbed-labels");
  const inputs=[...(set?.querySelectorAll(':scope > input[type="radio"]')||[])],labels=[...(rail?.querySelectorAll(":scope > label")||[])];
@@ -1085,6 +1103,7 @@ function initSgkBank(){
    for(let n=h.nextSibling;n;){const next=n.nextSibling;if(n.nodeType===1)clearMath(n);n.remove();if(n===end)break;n=next}
    const content=el("div","thpt-r4-reviewed-formative-card");card.insertBefore(content,after);cardContent(content,p,()=>{});typeset(content);
   }
+  sgkR3WrittenChrome(article,jobs);
  }else if(part.startsWith("bai-")&&((grade===10&&!["CHI","CHII"].includes(chapter))||grade===11||grade===12)){
   const jobs=rows.map(p=>{
    const unique=(attr)=>{const ns=article.querySelectorAll('['+attr+'="'+p.item_id+'"]');if(ns.length!==1)throw Error("SGK FirstTry exact marker "+p.item_id+" "+attr);return ns[0]};

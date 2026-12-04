@@ -239,3 +239,16 @@ body.thpt-r4-topic-knowledge .md-typeset.topic01-golden-knowledge .topic01-knowl
  background:var(--r3-tab-surface)!important;color:var(--r3-tab-primary)!important;border-color:var(--r3-tab-line)!important;font-weight:650!important;box-shadow:0 1px 2px #00000008!important;
 }
 @media(max-width:760px){.md-typeset [data-slm-r3-tab-rail] > :is(label,button){min-width:118px!important}}
+
+/* Approved R3 Written card and TOC: one existing exercise per panel. */
+.md-typeset [data-slm-r3-written="1"]{
+ --r3-written-bg:#fff;--r3-written-line:#dce3eb;--r3-written-ink:#17273b;
+ box-sizing:border-box!important;min-width:0!important;max-width:100%!important;background:var(--r3-written-bg)!important;color:var(--r3-written-ink)!important;border:1px solid var(--r3-written-line)!important;border-radius:10px!important;padding:16px!important;margin:14px 0!important;overflow:hidden;scroll-margin-top:86px;
+}
+[data-md-color-scheme="slate"] .md-typeset [data-slm-r3-written="1"]{--r3-written-bg:#1c2938;--r3-written-line:#3c4b5e;--r3-written-ink:#f3f6fa}
+.md-typeset [data-slm-r3-written="1"] > .thpt-r4-eyebrow[hidden]{display:none!important}
+.md-typeset [data-slm-r3-written="1"] > h2{font-size:18px!important;line-height:1.45!important;font-weight:650!important;color:var(--r3-written-ink)!important;margin:0 0 12px!important;padding:0!important;border:0!important}
+.md-typeset [data-slm-r3-written="1"] [data-cd01-written-section]{margin:10px 0 0!important;line-height:1.65}
+.md-typeset [data-slm-r3-written="1"] [data-cd01-written-section]>p:first-child{font-size:15px!important;line-height:1.5;margin:0 0 4px!important}
+.md-typeset [data-slm-r3-written="1"] [data-cd01-written-section]>div{margin:0!important;line-height:1.65}
+@media(max-width:760px){.md-typeset [data-slm-r3-written="1"]{padding:12px!important}}
