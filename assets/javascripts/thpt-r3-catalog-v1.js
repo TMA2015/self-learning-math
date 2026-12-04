@@ -1,0 +1,62 @@
+/* R3 presentation adapter, native THPT only. Existing routes and filter engines retain ownership. */
+(()=>{"use strict";
+ const m=location.pathname.match(/\/thpt-preview\/(.*?)(?:index\.html)?$/),article=document.querySelector("article.md-typeset");if(!m||!article)return;
+ const route=m[1].replace(/\/$/,""),root=article.querySelector("[data-thpt-r4]")||article;
+ const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n};
+ const txt=(n,s)=>n.querySelector(s)?.textContent.trim()||"";
+ function tile(a,num,kind,title,desc,cta){
+  if(a.dataset.slmR3CatalogCard)return;
+  const old=a.textContent.trim();a.dataset.slmR3CatalogCard="1";
+  if(a.hasAttribute("data-thpt-filter-item"))a.dataset.thptFilterText=((a.dataset.thptFilterText||"")+" "+old).trim();
+  const head=el("span","slm-r3-catalog-head"),copy=el("span","slm-r3-catalog-copy"),foot=el("span","slm-r3-catalog-foot");
+  head.append(el("span","slm-r3-catalog-num",num));if(kind)copy.append(el("small","",kind));copy.append(el("strong","",title||old));head.append(copy);
+  if(desc)foot.append(el("small","",desc));foot.append(el("span","slm-r3-catalog-cta",cta));a.replaceChildren(head,foot);
+ }
+ const mark=()=>article.dataset.slmR3Catalog="1";
+ if(route==="home"){
+  const hero=root.querySelector(".thpt-r4-home-hero"),grid=root.querySelector(".thpt-r4-grid"),as=[...grid?.querySelectorAll(":scope > a.thpt-r4-tile")||[]],h=hero?.querySelector("h1");
+  if(as.length!==6||!h)return;mark();h.textContent="Hiểu sâu kiến thức. Vững vàng từng chương.";root.prepend(h);hero.remove();
+  root.querySelector(".thpt-r4-home-stats")?.remove();root.querySelector(".thpt-r4-home-subheading")?.remove();
+  const meta=[["01","Hành trình học","Lớp → Chương → Bài","Học"],["02","Hành trình học","Kiến thức · Luyện tập · Tự kiểm tra","Học"],["≡","Tài nguyên","Tự luận · Bài mẫu · Bản đồ kỹ năng","Mở thư viện"],["ƒ","Tài nguyên","Mô hình tương tác","Khám phá"],["◷","Theo dõi","Toán THPT","Xem tiến độ"],["?","Hỗ trợ","Cách sử dụng SLM","Mở hướng dẫn"]];
+  as.forEach((a,i)=>{const [n,k,d,c]=meta[i];tile(a,n,k,txt(a,"strong"),d,c)});
+  const note=root.querySelector(".thpt-r4-footnote"),back=note?.querySelector("a");if(back)note.replaceChildren(back);
+ }else if(route===""){
+  const as=[...root.querySelectorAll(".thpt-r4-cover > a")];if(as.length!==2)return;mark();const h=root.querySelector("h1");if(h)h.textContent="Chọn chương trình";
+  root.querySelector(".thpt-r4-eyebrow")?.remove();root.querySelector(".thpt-r4-lead")?.remove();
+  as.forEach((a,i)=>tile(a,i?"THPT":"THCS","Chương trình",txt(a,"strong"),i?"Lớp 10–12":"Lớp 6–9",i?"Mở THPT":"Mở THCS"));
+ }else if(route==="sgk"||route==="chuyen-de"){
+  const sgk=route==="sgk",list=root.querySelector("[data-thpt-filter-list]"),input=root.querySelector("[data-thpt-filter-input]");if(!list||!input)return;mark();
+  root.querySelector(".thpt-r4-lead")?.remove();root.querySelector(".thpt-r4-search > small")?.remove();
+  for(const group of list.querySelectorAll("[data-thpt-filter-group]")){
+   const kind=sgk?"Toán "+group.dataset.thptGrade:txt(group,".library-cluster-info strong");
+   for(const a of group.querySelectorAll("a[data-thpt-filter-item]")){
+    const raw=txt(a,".library-topic-name"),search=a.hasAttribute("data-thpt-search-only"),parts=sgk&&!search?raw.split(" · Bài "):[raw];
+    tile(a,txt(a,".library-topic-number"),kind,parts[0],sgk?(parts.length>1?"Bài "+parts.slice(1).join(" · Bài "):"Kiến thức"):"Kiến thức · Luyện tập · Tự kiểm tra",sgk&&!search?"Mở chương":"Học");
+   }
+  }
+  if(sgk){
+   const grades=[...list.querySelectorAll(":scope > details[data-thpt-grade]")];if(grades.length===3){
+    const rail=el("div","slm-r3-catalog-tabs");rail.setAttribute("role","tablist");rail.setAttribute("aria-label","Chọn lớp");let active="10";
+    const sync=()=>{const searching=!!input.value.trim();list.dataset.r3Searching=String(searching);rail.hidden=searching;
+     grades.forEach(g=>{g.dataset.r3GradeActive=String(g.dataset.thptGrade===active);g.open=true});
+     [...rail.children].forEach(b=>{const on=b.dataset.grade===active;b.setAttribute("aria-selected",String(on));b.tabIndex=on?0:-1})};
+    for(const g of grades){const b=el("button","","Lớp "+g.dataset.thptGrade);b.type="button";b.dataset.grade=g.dataset.thptGrade;b.setAttribute("role","tab");g.id=g.id||"slm-grade-"+g.dataset.thptGrade;b.setAttribute("aria-controls",g.id);b.onclick=()=>{active=b.dataset.grade;sync()};b.onkeydown=e=>{if(!["ArrowLeft","ArrowRight","Home","End"].includes(e.key))return;e.preventDefault();const bs=[...rail.children],i=bs.indexOf(b),n=e.key==="Home"?0:e.key==="End"?bs.length-1:(i+(e.key==="ArrowLeft"?-1:1)+bs.length)%bs.length;bs[n].click();bs[n].focus()};rail.append(b)}
+    list.before(rail);input.addEventListener("input",sync);sync();
+   }
+  }else{list.dataset.slmR3TopicList="1";list.querySelectorAll(":scope > details").forEach(g=>g.open=true)}
+  const counter=root.querySelector("[data-thpt-filter-count]");if(counter){const clean=()=>{const v=counter.textContent.replace(/ · Chỉ mục có học liệu hoặc đang đối chiếu$/,"");if(v!==counter.textContent)counter.textContent=v};new MutationObserver(clean).observe(counter,{childList:true,characterData:true,subtree:true});clean()}
+ }else if(/^sgk\/(?:lop-1[12]\/)?chuong-[ivx]+$/.test(route)){
+  const grid=root.querySelector(".thpt-r4-grid");if(!grid)return;mark();root.querySelector(".thpt-r4-eyebrow")?.remove();const nav=root.querySelector("nav.thpt-r4-lesson-tabs");if(nav)grid.before(nav);
+  for(const a of grid.querySelectorAll(":scope > a.thpt-r4-tile")){
+   const title=txt(a,"strong"),lesson=/^Bài (\d+)\s*[·.—]\s*(.+)$/u.exec(title);
+   tile(a,txt(a,":scope > span"),lesson?"Bài "+lesson[1]:"",lesson?lesson[2]:title,lesson?"Kiến thức":txt(a,"small"),lesson?"Học":txt(a,"em").replace(/\s*→$/,"")||"Mở");
+  }
+ }else if(route==="thu-vien"||route==="thu-vien/bai-mau-tieu-bieu"){
+  const grid=article.querySelector(".math-library-entry-grid");if(!grid)return;mark();const library=route==="thu-vien";
+  const as=[...grid.querySelectorAll(":scope > a")];as.forEach((a,i)=>tile(a,i?"✦":"≡",library?(i?"Bài mẫu":"Tự luận"):"Bài mẫu",library?(i?"Bài mẫu tiêu biểu":"Bài tập tự luận"):txt(a,"strong"),library?(i?"Bài mỏ neo":"SGK và Chuyên đề"):txt(a,"span"),i||!library?"Xem mẫu":"Làm bài"));
+  if(library){const a=[...article.querySelectorAll("a")].find(a=>/\/ban-do-ky-nang\/?$/.test(a.pathname));if(a&&!grid.contains(a)){const p=a.closest("p");grid.append(a);tile(a,"▦","Kỹ năng","Bản đồ kỹ năng","Kỹ năng đã luyện","Xem bản đồ");if(p)p.remove()}}
+ }else if(route==="math-lab"){
+  const lab=article.querySelector("[data-math-lab-catalog]");if(!lab)return;mark();lab.querySelector(".ml-overline")?.remove();lab.querySelector(".ml-note")?.remove();lab.querySelector(".ml-model-desc")?.remove();
+  for(const a of lab.querySelectorAll("[data-ml-card]"))tile(a,String(a.dataset.order).padStart(2,"0"),txt(a,".ml-label"),txt(a,"strong"),txt(a,".ml-desc"),"Khám phá");
+ }
+})();
