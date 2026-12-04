@@ -40,6 +40,14 @@ function applyR3(dir){
   assert(svg&&old.includes('class="md-top md-icon"')&&old.includes("Trở lại mục lục"),"Unexpected native button markup: "+p);
   const button='<button type="button" class="md-top md-icon slm-topic-back-top" data-md-component="top" aria-label="Về đầu trang" title="Về đầu trang" hidden>'+svg[0]+'</button>';
   let output=original.replace(old,button);
+  // Only native THPT pages; signed standalone model engines are untouched.
+  const rel=path.relative(path.dirname(p),main).split(path.sep).join("/")||".";
+  const assets=["assets/stylesheets/thpt-r3-catalog-v1.css","assets/javascripts/thpt-r3-catalog-v1.js"];
+  const version=asset=>crypto.createHash("sha256").update(fs.readFileSync(path.join(main,asset))).digest("hex").slice(0,16);
+  assert(output.includes("</head>")&&output.includes("</body>")&&/<body\b/.test(output),"R3 native shell boundary "+p);
+  output=output.replace(/<body\b/,'<body data-slm-r3-shell="1"');
+  output=output.replace("</head>",'<link rel="stylesheet" href="'+rel+'/'+assets[0]+'?v='+version(assets[0])+'"></head>');
+  output=output.replace("</body>",'<script defer src="'+rel+'/'+assets[1]+'?v='+version(assets[1])+'"></script></body>');
   for(let i=0;i<r3Assets.length;i++){
    const asset=r3Assets[i],attr=i===0?"src":"href";
    const rx=new RegExp('('+attr+'="[^"]*'+asset.replaceAll(".","\\.")+')"' ,"g");
