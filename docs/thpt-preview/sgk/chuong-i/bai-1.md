@@ -2,7 +2,7 @@
 
 <div class="thpt-r4-screen" data-thpt-r4>
 <p class="thpt-r4-eyebrow">TOÁN 10 · CHƯƠNG I · KIẾN THỨC SGK KNTT</p>
-<p class="thpt-r4-lead">Học kiến thức, xem ví dụ và hình minh họa rồi tự luyện. Gợi ý/lời giải chỉ mở khi em chọn; không ghi điểm thành thạo.</p>
+<p class="thpt-r4-lead">Học kiến thức, xem ví dụ và hình minh họa rồi tự luyện. Gợi ý/lời giải chỉ mở khi em chọn; bài Vận dụng cho phép nộp và nhận phản hồi.</p>
 
 </div>
 
@@ -10,13 +10,29 @@
 
     ### 1.1. Vì sao toán học cần mệnh đề?
 
-    Khi nghe một câu nói, đôi khi em có thể kiểm tra được câu đó **đúng hay sai**, nhưng cũng có những câu không thể đem ra kiểm tra theo cách ấy. Chẳng hạn, “14 chia hết cho 7” là một khẳng định đúng; “14 là số lẻ” là một khẳng định sai. Còn “Bạn đã làm bài tập chưa?” là một **câu hỏi**, không khẳng định điều gì đúng hay sai.
+    Khi nghe một câu nói, đôi khi em có thể kiểm tra được câu đó **đúng hay sai**, nhưng cũng có những câu không thể đem ra kiểm tra theo cách ấy. Chẳng hạn, “15 chia hết cho 5” là một khẳng định đúng; “15 là số chẵn” là một khẳng định sai. Còn “Hôm nay trời có mưa không?” là một **câu hỏi**, không khẳng định điều gì đúng hay sai.
 
     Toán học gọi những câu khẳng định có thể xác định **đúng hoặc sai** như hai câu đầu là **mệnh đề**. Một mệnh đề có thể sai mà vẫn là mệnh đề: điều quan trọng là nó có giá trị đúng hoặc sai xác định, chứ không phải ta muốn nó đúng.
 
-    Bây giờ hãy xét “\(n+2=7\)”. Nếu chưa biết \(n\) bằng bao nhiêu thì em chưa thể nói cả câu đúng hay sai. Nhưng khi thay \(n=5\), câu trở thành \(5+2=7\), là một mệnh đề đúng; thay \(n=4\), câu trở thành \(4+2=7\), là một mệnh đề sai. Đây là một **mệnh đề chứa biến**: ta phải thay biến bằng một giá trị thuộc miền xét, hoặc dùng lượng từ “với mọi”, “tồn tại” trên một miền xác định, để thu được một mệnh đề có giá trị đúng sai.
+    Bây giờ hãy xét “\(n+3=9\)”. Nếu chưa biết \(n\) bằng bao nhiêu thì em chưa thể nói cả câu đúng hay sai. Nhưng khi thay \(n=6\), câu trở thành \(6+3=9\), là một mệnh đề đúng; thay \(n=5\), câu trở thành \(5+3=9\), là một mệnh đề sai. Đây là một **mệnh đề chứa biến**: ta phải thay biến bằng một giá trị thuộc miền xét, hoặc dùng lượng từ “với mọi”, “tồn tại” trên một miền xác định, để thu được một mệnh đề có giá trị đúng sai.
 
-    Một điều thú vị khác là **chỉ một trường hợp** cũng có thể làm thay đổi kết luận. Nếu ai đó nói “Tất cả học sinh trong một đội đều biết bơi”, thì để bác bỏ câu này, em chỉ cần tìm được **một thành viên không biết bơi**. Em không cần chứng minh rằng không ai biết bơi. Đó là ý tưởng của *phủ định* và *phản ví dụ*.
+    **Vận dụng.** Trong ba câu sau, câu nào là mệnh đề và câu nào là mệnh đề chứa biến hoặc câu hỏi? (a) “14 chia hết cho 7”. (b) “Bạn đã hoàn thành bài chưa?”. (c) “\(k+2=7\)”, với \(k\) chưa được gán giá trị.
+
+    <span data-ped-first-try="1" data-thpt-first-try-id="THPT-G10-CHI-TRY01" hidden></span>
+
+    ??? question "Em đã tự làm? Mở lời giải để đối chiếu"
+
+        (a) là mệnh đề **đúng**, vì \(14=7\times2\). (b) là câu hỏi, không phải mệnh đề. (c) là mệnh đề chứa biến; khi \(k=5\) nó đúng, khi \(k=4\) nó sai, vì vậy chưa thể đánh giá khi không biết \(k\).
+
+    Một điều thú vị khác là **chỉ một trường hợp** cũng có thể làm thay đổi kết luận. Nếu ai đó nói “Tất cả thành viên câu lạc bộ đều biết chơi đàn”, thì để bác bỏ câu này, em chỉ cần tìm được **một thành viên không biết chơi đàn**. Em không cần chứng minh rằng không ai biết chơi đàn. Đó là ý tưởng của *phủ định* và *phản ví dụ*.
+
+    **Vận dụng.** Phủ định chính xác câu “Tất cả các thành viên đội bóng đều biết bơi” là phát biểu nào: (A) “Không ai biết bơi”; (B) “Có ít nhất một thành viên không biết bơi”? Giải thích.
+
+    <span data-ped-first-try="1" data-thpt-first-try-id="THPT-G10-CHI-TRY02" hidden></span>
+
+    ??? question "Em đã tự làm? Mở lời giải để đối chiếu"
+
+        Chọn **(B)**. Chỉ cần một thành viên không biết bơi thì câu “tất cả đều biết bơi” sai; (A) mạnh hơn mức cần thiết và không phải phủ định tương đương.
 
     ### 1.2. Đọc đúng chiều của một lời khẳng định
 
@@ -24,11 +40,41 @@
 
     Hai phát biểu trông gần giống nhau nhưng hướng suy luận khác nhau. Trong toán học, ta cần phân biệt **“nếu … thì …”** với câu đảo; khi phát biểu **“khi và chỉ khi”**, cả hai chiều đều phải đúng. Tương tự, phủ định không phải chỉ thêm chữ “không” tùy ý: phải bác bỏ chính xác điều câu gốc khẳng định.
 
+    Kí hiệu \(P\Rightarrow Q\) nghĩa là nếu \(P\) thì \(Q\); chiều đảo là \(Q\Rightarrow P\). Muốn chứng minh chiều thuận về tính chia hết, hãy biểu diễn số nguyên bằng tích của số chia với một số nguyên; muốn bác bỏ chiều đảo, chỉ cần một phản ví dụ.
+
+    **Vận dụng.** Với \(n\in\mathbb Z\): \(P\): “\(n\) chia hết cho 8”, \(Q\): “\(n\) chia hết cho 4”. \(P\Rightarrow Q\) đúng hay sai? Mệnh đề đảo \(Q\Rightarrow P\) đúng hay sai? Hãy chỉ ra một phản ví dụ nếu có.
+
+    <span data-ped-first-try="1" data-thpt-first-try-id="THPT-G10-CHI-TRY03" hidden></span>
+
+    ??? question "Em đã tự làm? Mở lời giải để đối chiếu"
+
+        \(P\Rightarrow Q\) **đúng**, vì \(n=8t=4(2t)\). \(Q\Rightarrow P\) **sai**: \(n=4\) chia hết cho 4 nhưng không chia hết cho 8.
+
+    Kí hiệu \(P\Leftrightarrow Q\) nghĩa là cả hai chiều đều đúng. Khi xét tính chẵn, dùng dạng \(2m\) với \(m\in\mathbb Z\) và chứng minh lần lượt từng chiều.
+
+    **Vận dụng.** Với \(n\in\mathbb Z\), “\(n\) chẵn khi và chỉ khi \(n+2\) chẵn” có đúng không? Hãy trình bày riêng hai chiều.
+
+    <span data-ped-first-try="1" data-thpt-first-try-id="THPT-G10-CHI-TRY04" hidden></span>
+
+    ??? question "Em đã tự làm? Mở lời giải để đối chiếu"
+
+        **Đúng.** Nếu \(n=2m\) thì \(n+2=2(m+1)\) chẵn. Nếu \(n+2=2k\) thì \(n=2(k-1)\) cũng chẵn. Cả hai chiều đúng trên \(\mathbb Z\).
+
     ### 1.3. “Mọi” và “có ít nhất một” khác nhau ra sao?
 
-    Giả sử một bạn khẳng định: “Mọi số tự nhiên đều lớn hơn 0”. Chỉ cần lấy \(n=0\) là thấy câu ấy sai. Trong khi đó, câu “Có ít nhất một số tự nhiên lớn hơn 0” là đúng, vì \(n=1\) đã đủ làm chứng.
+    Giả sử một bạn khẳng định: “Mọi số tự nhiên đều chẵn”. Chỉ cần lấy \(n=3\) là thấy câu ấy sai. Trong khi đó, câu “Có ít nhất một số tự nhiên chẵn” là đúng, vì \(n=2\) đã đủ làm chứng.
 
     Đó là hai cách nói khác nhau: **“mọi”** đòi hỏi tính chất đúng với từng đối tượng trong miền đang xét, còn **“tồn tại”** chỉ cần tìm được một đối tượng thỏa mãn. Khi phủ định “mọi”, ta tìm **ít nhất một** trường hợp không thỏa; khi phủ định “tồn tại”, ta khẳng định **mọi** trường hợp đều không thỏa. Sang mục 2.5, em sẽ viết các câu này gọn bằng \(\forall\) và \(\exists\).
+
+    Viết “với mọi” bằng \(\forall\), “tồn tại” bằng \(\exists\). Khi phủ định một điều kiện, giữ nguyên miền xét; chẳng hạn phủ định của \(x>2\) là \(x\le2\).
+
+    **Vận dụng.** Xét “Với mọi số nguyên \(n\), \(n^2>0\)”. Câu này đúng hay sai? Viết phủ định có lượng từ và chỉ ra một chứng cứ.
+
+    <span data-ped-first-try="1" data-thpt-first-try-id="THPT-G10-CHI-TRY05" hidden></span>
+
+    ??? question "Em đã tự làm? Mở lời giải để đối chiếu"
+
+        **Sai** vì \(n=0\) cho \(n^2=0\) không lớn hơn 0. Phủ định: “Tồn tại số nguyên \(n\) sao cho \(n^2\le0\)”, với \(n=0\) là chứng cứ.
 
     ### 1.4. Thuật ngữ và điều em cần nhớ
 
@@ -52,14 +98,6 @@
 
     **Lưu ý.** Sai vẫn có thể là một <em>mệnh đề</em>. Câu hỏi không phải mệnh đề; phát biểu chứa biến chưa gán giá trị cần xác định biến hoặc miền và lượng từ trước khi kết luận.
 
-    **Vận dụng.** Trong ba câu sau, câu nào là mệnh đề và câu nào là mệnh đề chứa biến hoặc câu hỏi? (a) “14 chia hết cho 7”. (b) “Bạn đã hoàn thành bài chưa?”. (c) “\(k+2=7\)”, với \(k\) chưa được gán giá trị.
-
-    <span data-ped-first-try="1" data-thpt-first-try-id="THPT-G10-CHI-TRY01" hidden></span>
-
-    ??? question "Em đã tự làm? Mở lời giải để đối chiếu"
-
-        (a) là mệnh đề **đúng**, vì \(14=7\times2\). (b) là câu hỏi, không phải mệnh đề. (c) là mệnh đề chứa biến; khi \(k=5\) nó đúng, khi \(k=4\) nó sai, vì vậy chưa thể đánh giá khi không biết \(k\).
-
 
     ### 2.2. Phủ định một mệnh đề
 
@@ -79,14 +117,6 @@
     Giả sử \(P\) là “Tất cả thành viên đội bóng đều biết bơi”. Câu phủ định đúng là “Có **ít nhất một** thành viên đội bóng không biết bơi”. Câu “Không ai biết bơi” có thể mạnh hơn nhiều và không tương đương với phủ định của \(P\).
 
     **Lưu ý.** Phủ định phải đảo đúng/sai, nhưng vẫn giữ nguyên phạm vi đối tượng. Với “tất cả”, phủ định thường bắt đầu bằng “có ít nhất một … không …”.
-
-    **Vận dụng.** Phủ định chính xác câu “Tất cả các thành viên đội bóng đều biết bơi” là phát biểu nào: (A) “Không ai biết bơi”; (B) “Có ít nhất một thành viên không biết bơi”? Giải thích.
-
-    <span data-ped-first-try="1" data-thpt-first-try-id="THPT-G10-CHI-TRY02" hidden></span>
-
-    ??? question "Em đã tự làm? Mở lời giải để đối chiếu"
-
-        Chọn **(B)**. Chỉ cần một thành viên không biết bơi thì câu “tất cả đều biết bơi” sai; (A) mạnh hơn mức cần thiết và không phải phủ định tương đương.
 
 
     ### 2.3. Mệnh đề kéo theo và mệnh đề đảo
@@ -117,14 +147,6 @@
 
     **Lưu ý.** Trong \(P\Rightarrow Q\), \(P\) là điều kiện đủ để có \(Q\), còn \(Q\) là điều kiện cần để có \(P\). Đổi chiều tạo ra mệnh đề đảo; phải kiểm riêng, không tự suy ra từ chiều thuận.
 
-    **Vận dụng.** Với \(n\in\mathbb Z\): \(P\): “\(n\) chia hết cho 8”, \(Q\): “\(n\) chia hết cho 4”. \(P\Rightarrow Q\) đúng hay sai? Mệnh đề đảo \(Q\Rightarrow P\) đúng hay sai? Hãy chỉ ra một phản ví dụ nếu có.
-
-    <span data-ped-first-try="1" data-thpt-first-try-id="THPT-G10-CHI-TRY03" hidden></span>
-
-    ??? question "Em đã tự làm? Mở lời giải để đối chiếu"
-
-        \(P\Rightarrow Q\) **đúng**, vì \(n=8t=4(2t)\). \(Q\Rightarrow P\) **sai**: \(n=4\) chia hết cho 4 nhưng không chia hết cho 8.
-
 
     ### 2.4. Mệnh đề tương đương
 
@@ -133,14 +155,6 @@
     **Cách chứng minh.** Chứng minh **hai chiều** trên cùng miền xét, hoặc dùng các phép biến đổi tương đương hợp lệ.
 
     **Lưu ý.** \(P\Rightarrow Q\) không tự cho phép đổi chiều; \(P\Leftrightarrow Q\) đòi hỏi chứng minh cả hai chiều. Kiểm bằng phản ví dụ khi nghi ngờ chiều đảo.
-
-    **Vận dụng.** Với \(n\in\mathbb Z\), “\(n\) chẵn khi và chỉ khi \(n+2\) chẵn” có đúng không? Hãy trình bày riêng hai chiều.
-
-    <span data-ped-first-try="1" data-thpt-first-try-id="THPT-G10-CHI-TRY04" hidden></span>
-
-    ??? question "Em đã tự làm? Mở lời giải để đối chiếu"
-
-        **Đúng.** Nếu \(n=2m\) thì \(n+2=2(m+1)\) chẵn. Nếu \(n+2=2k\) thì \(n=2(k-1)\) cũng chẵn. Cả hai chiều đúng trên \(\mathbb Z\).
 
 
     ### 2.5. Mệnh đề có chứa kí hiệu “với mọi”, “tồn tại”
@@ -164,14 +178,6 @@
     Đừng đổi miền \(D\) khi phủ định. Nếu câu gốc là \(n^2>0\), phủ định đúng là \(n^2\le0\), **không phải** chỉ \(n^2<0\), bởi vì còn trường hợp bằng 0.
 
     **Lưu ý.** Để bác bỏ “với mọi”, chỉ cần **một phản ví dụ**. Để chứng minh “tồn tại”, chỉ cần **một trường hợp thỏa mãn**. Khi phủ định, đổi lượng từ, phủ định điều kiện và giữ nguyên miền xét.
-
-    **Vận dụng.** Xét “Với mọi số nguyên \(n\), \(n^2>0\)”. Câu này đúng hay sai? Viết phủ định có lượng từ và chỉ ra một chứng cứ.
-
-    <span data-ped-first-try="1" data-thpt-first-try-id="THPT-G10-CHI-TRY05" hidden></span>
-
-    ??? question "Em đã tự làm? Mở lời giải để đối chiếu"
-
-        **Sai** vì \(n=0\) cho \(n^2=0\) không lớn hơn 0. Phủ định: “Tồn tại số nguyên \(n\) sao cho \(n^2\le0\)”, với \(n=0\) là chứng cứ.
 
 
 === "Ví dụ"

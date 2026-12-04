@@ -2,7 +2,7 @@
 
 <div class="thpt-r4-screen" data-thpt-r4>
 <p class="thpt-r4-eyebrow">TOÁN 10 · CHƯƠNG I · KIẾN THỨC SGK KNTT</p>
-<p class="thpt-r4-lead">Học kiến thức, xem ví dụ và hình minh họa rồi tự luyện. Gợi ý/lời giải chỉ mở khi em chọn; không ghi điểm thành thạo.</p>
+<p class="thpt-r4-lead">Học kiến thức, xem ví dụ và hình minh họa rồi tự luyện. Gợi ý/lời giải chỉ mở khi em chọn; bài Vận dụng cho phép nộp và nhận phản hồi.</p>
 
 </div>
 
@@ -10,9 +10,17 @@
 
     ### 1.1. Tập hợp giúp ta xác định những đối tượng nào?
 
-    Em hãy tưởng tượng trên bàn có một chiếc hộp ghi chữ \(A\), trong hộp là hai tấm thẻ mang số **2** và **4**. Nếu một bạn hỏi “Số 2 có ở trong hộp \(A\) không?”, câu trả lời rất dễ: có. Trong toán học, ta gọi \(A=\{2,4\}\) là **một tập hợp**; số 2 và số 4 là **những phần tử** của tập đó. Ta viết \(2\in A\), đọc là “2 thuộc A”.
+    Em hãy tưởng tượng một hộp \(A\) chứa hai thẻ số 3 và 5. Ta viết \(A=\{3,5\}\); các số 3, 5 là **phần tử** của tập ấy, chẳng hạn \(3\in A\). Nếu một tập \(B=\{3\}\) có mọi phần tử thuộc \(A\), ta viết \(B\subseteq A\): \(B\) là **tập con** của \(A\). Số 3 và tập \(\{3\}\) là hai đối tượng khác nhau. Một tập là phần tử của tập khác chỉ khi tập kia thực sự chứa chính tập đó.
 
-    Bây giờ, em lấy riêng thẻ số 2 đặt vào chiếc hộp nhỏ \(B\). Hộp nhỏ ấy biểu diễn tập \(B=\{2\}\). Lúc này có hai đối tượng cần phân biệt: **số 2** là một phần tử, còn **\(\{2\}\)** là một tập hợp có đúng một phần tử. Vì mọi phần tử của \(B\) đều nằm trong \(A\), ta nói \(B\) là **tập con của \(A\)** và viết \(B\subseteq A\).
+    **Vận dụng.** Với \(A=\{2,4\}\), hãy tự xét ba phát biểu: (a) \(2\in A\); (b) \(\{2\}\subseteq A\); (c) \(\{2\}\in A\). Nghĩ xem hai vế của ký hiệu đang nói về *số* hay *tập* trước khi mở đối chiếu.
+
+    <span data-ped-first-try="1" data-thpt-first-try-id="THPT-G10-CHI-TRY06" hidden></span>
+
+    ??? question "Em đã suy nghĩ? Mở lời giải để đối chiếu"
+
+        (a) **Đúng** vì 2 là phần tử của A. (b) **Đúng** vì phần tử duy nhất 2 của \(\{2\}\) nằm trong A. (c) **Sai** vì A chỉ có hai phần tử là các **số** 2 và 4, không chứa tập \(\{2\}\) như một phần tử.
+
+    Sau khi tự làm, hãy đọc hình sau để đối chiếu tình huống \(A=\{2,4\}\), \(B=\{2\}\).
 
     <figure class="thpt-r4-plot thpt-r4-concept-figure">
     <img src="../../../../assets/images/thpt/G10_B02_MEMBERSHIP_SUBSET_R01.svg" loading="lazy" alt="Tập A chứa số 2 và 4; tập B chỉ chứa số 2, nằm bên trong A; B là tập con của A nhưng không là phần tử của A">
@@ -25,11 +33,61 @@
 
     Tập hợp còn giúp trả lời những câu hỏi đời thường. Ví dụ, trong một lớp học có hai câu lạc bộ Toán và Tiếng Anh, có bạn chỉ tham gia một câu lạc bộ, có bạn tham gia cả hai, cũng có bạn không tham gia câu lạc bộ nào. Muốn đếm chính xác, ta cần phân biệt **phần chung**, **tất cả những người tham gia**, và **phần chỉ thuộc một nhóm**. Đó chính là ý tưởng đằng sau các phép giao, hợp và hiệu của tập hợp.
 
+    Trên trục số, ngoặc vuông lấy đầu mút, ngoặc tròn không lấy đầu mút; chẳng hạn \((-1;3]\) nghĩa là \(-1<x\le3\). Giao của hai tập chỉ giữ các số thuộc cả hai, hợp giữ các số thuộc ít nhất một tập. Khi tìm giao và hợp của hai khoảng, hãy kiểm riêng những đầu mút.
+
+    **Vận dụng.** Cho \(X=(-2;4]\), \(Y=[1;6)\). Tìm \(X\cap Y\), \(X\cup Y\); kiểm xem các số 1, 4 và 6 có thuộc từng kết quả không.
+
+    <span data-ped-first-try="1" data-thpt-first-try-id="THPT-G10-CHI-TRY10" hidden></span>
+
+    ??? question "Mở đối chiếu sau khi tự làm"
+
+        \(X\cap Y=[1;4]\), gồm 1 và 4 nhưng không có 6. \(X\cup Y=(-2;6)\), gồm 1 và 4 nhưng không có 6; cũng không có \(-2\).
+
     ### 1.2. Đọc hình và tìm phần chung
 
     Cho \(A=\{2,4\}\) và \(B=\{2\}\). Ta đọc được ngay: \(2\in A\), \(B\subseteq A\), \(A\ne B\). Dù \(B\) nằm trong \(A\), hai tập không bằng nhau vì \(A\) còn chứa số 4.
 
     Với hai câu lạc bộ, giả sử An và Bình tham gia CLB Toán, Bình và Chi tham gia CLB Tiếng Anh. **Bạn Bình** thuộc cả hai nhóm nên nằm ở *phần giao*. Ba bạn An, Bình, Chi hợp lại là *phần hợp*; khi viết danh sách, Bình chỉ được ghi **một lần**, không phải hai.
+
+    Viết giao bằng \(\cap\), hợp bằng \(\cup\). Khi liệt kê tập hợp, mỗi phần tử chỉ xuất hiện một lần.
+
+    **Vận dụng.** Cho \(A=\{a,b,c\}\), \(B=\{b,c,d\}\). Tự viết \(A\cap B\), \(A\cup B\) và đếm số phần tử của từng tập kết quả.
+
+    <span data-ped-first-try="1" data-thpt-first-try-id="THPT-G10-CHI-TRY07" hidden></span>
+
+    ??? question "Mở đối chiếu sau khi tự làm"
+
+        \(A\cap B=\{b,c\}\), có 2 phần tử. \(A\cup B=\{a,b,c,d\}\), có 4 phần tử. Trong phép hợp, \(b,c\) chỉ được viết mỗi phần tử một lần.
+
+    Hiệu \(A\setminus B\) giữ phần tử thuộc \(A\) nhưng không thuộc \(B\); đổi thứ tự hai tập thường làm thay đổi kết quả.
+
+    **Vận dụng.** Với \(A=\{1,2,3,4\}\), \(B=\{2,4,6\}\), em hãy tính \(A\setminus B\) và \(B\setminus A\). Kết quả có giống nhau không?
+
+    <span data-ped-first-try="1" data-thpt-first-try-id="THPT-G10-CHI-TRY08" hidden></span>
+
+    ??? question "Mở đối chiếu sau khi tự làm"
+
+        \(A\setminus B=\{1,3\}\); \(B\setminus A=\{6\}\). Hai tập **khác nhau**. Chẳng hạn, 1 thuộc \(A\setminus B\) nhưng không thuộc \(B\setminus A\).
+
+    Nếu \(A\subseteq U\), phần bù của \(A\) trong tập vũ trụ \(U\) là \(U\setminus A\). Cần biết \(U\) để xác định những phần tử được xét.
+
+    **Vận dụng.** Cho \(U=\{0,1,2,3,4,5\}\) và \(A=\{1,3,5\}\). Phần bù của \(A\) trong \(U\) là tập nào? Vì sao phải ghi rõ \(U\)?
+
+    <span data-ped-first-try="1" data-thpt-first-try-id="THPT-G10-CHI-TRY09" hidden></span>
+
+    ??? question "Mở đối chiếu sau khi tự làm"
+
+        \(U\setminus A=\{0,2,4\}\). Phải ghi U vì chỉ những phần tử trong **phạm vi U** mới được xét; nếu thay U, phần bù có thể thay đổi.
+
+    Với hai câu lạc bộ, lấy số người mỗi nhóm trừ phần chung để tìm phần chỉ thuộc nhóm đó. Số người thuộc ít nhất một nhóm bằng tổng hai nhóm trừ số người thuộc cả hai. Lấy sĩ số lớp trừ số ấy để tìm số không tham gia. Hãy tự tính bằng dữ kiện dưới đây; hình 40 học sinh ở tab Kiến thức SGK, mục 2.3.2, dùng bộ số liệu khác.
+
+    **Vận dụng.** Một lớp khác có 32 học sinh; 18 bạn tham gia CLB Âm nhạc, 15 bạn tham gia CLB Thể thao, 6 bạn tham gia cả hai. Hỏi chỉ tham gia từng CLB có bao nhiêu bạn, và không tham gia CLB nào có bao nhiêu bạn? **Không** dùng lại các số của hình 40 học sinh phía trên.
+
+    <span data-ped-first-try="1" data-thpt-first-try-id="THPT-G10-CHI-TRY11" hidden></span>
+
+    ??? question "Mở đối chiếu sau khi tự làm"
+
+        Chỉ Âm nhạc: \(18-6=12\); chỉ Thể thao: \(15-6=9\). Tham gia ít nhất một CLB: \(12+6+9=27\). Không tham gia CLB nào: \(32-27=5\). Kiểm tra \(12+6+9+5=32\).
 
     ### 1.3. Thuật ngữ và mục tiêu bài học
 
@@ -64,14 +122,6 @@
     <tr><td>Một <strong>tập</strong> có toàn bộ phần tử thuộc tập khác</td><td>\(\subseteq\)</td><td>\(\{2\}\subseteq A\)</td></tr>
     <tr><td>Một <strong>tập</strong> cũng là phần tử của tập lớn?</td><td>Phải kiểm phần tử thực tế</td><td>\(\{2\}\notin A\) trong ví dụ này</td></tr>
     </tbody></table></div>
-
-    **Vận dụng.** Với \(A=\{2,4\}\), hãy tự xét ba phát biểu: (a) \(2\in A\); (b) \(\{2\}\subseteq A\); (c) \(\{2\}\in A\). Nghĩ xem hai vế của ký hiệu đang nói về *số* hay *tập* trước khi mở đối chiếu.
-
-    <span data-ped-first-try="1" data-thpt-first-try-id="THPT-G10-CHI-TRY06" hidden></span>
-
-    ??? question "Em đã suy nghĩ? Mở lời giải để đối chiếu"
-
-        (a) **Đúng** vì 2 là phần tử của A. (b) **Đúng** vì phần tử duy nhất 2 của \(\{2\}\) nằm trong A. (c) **Sai** vì A chỉ có hai phần tử là các **số** 2 và 4, không chứa tập \(\{2\}\) như một phần tử.
 
 
     ### 2.2. Các tập hợp số
@@ -108,14 +158,6 @@
 
     <div class="thpt-r4-knowledge-conclusion" role="note"><strong>Kiến thức cần nhớ:</strong> Đừng chọn ngoặc bằng cảm giác. Tại mỗi đầu mút, hãy hỏi: “Giá trị này có thỏa điều kiện của tập kết quả không?”</div>
 
-    **Vận dụng.** Cho \(X=(-2;4]\), \(Y=[1;6)\). Tìm \(X\cap Y\), \(X\cup Y\); kiểm xem các số 1, 4 và 6 có thuộc từng kết quả không.
-
-    <span data-ped-first-try="1" data-thpt-first-try-id="THPT-G10-CHI-TRY10" hidden></span>
-
-    ??? question "Mở đối chiếu sau khi tự làm"
-
-        \(X\cap Y=[1;4]\), gồm 1 và 4 nhưng không có 6. \(X\cup Y=(-2;6)\), gồm 1 và 4 nhưng không có 6; cũng không có \(-2\).
-
 
     ### 2.3. Các phép toán trên tập hợp
 
@@ -151,31 +193,7 @@
 
     <div class="thpt-r4-knowledge-conclusion" role="note"><strong>Kiến thức cần nhớ:</strong> Giao là “và”, hợp là “hoặc”, hiệu là “thuộc tập trước nhưng không thuộc tập sau”. Phần bù là hiệu so với một tập vũ trụ đã xác định.</div>
 
-    **Vận dụng.** Cho \(A=\{a,b,c\}\), \(B=\{b,c,d\}\). Tự viết \(A\cap B\), \(A\cup B\) và đếm số phần tử của từng tập kết quả.
 
-    <span data-ped-first-try="1" data-thpt-first-try-id="THPT-G10-CHI-TRY07" hidden></span>
-
-    ??? question "Mở đối chiếu sau khi tự làm"
-
-        \(A\cap B=\{b,c\}\), có 2 phần tử. \(A\cup B=\{a,b,c,d\}\), có 4 phần tử. Trong phép hợp, \(b,c\) chỉ được viết mỗi phần tử một lần.
-
-
-    **Vận dụng.** Với \(A=\{1,2,3,4\}\), \(B=\{2,4,6\}\), em hãy tính \(A\setminus B\) và \(B\setminus A\). Kết quả có giống nhau không?
-
-    <span data-ped-first-try="1" data-thpt-first-try-id="THPT-G10-CHI-TRY08" hidden></span>
-
-    ??? question "Mở đối chiếu sau khi tự làm"
-
-        \(A\setminus B=\{1,3\}\); \(B\setminus A=\{6\}\). Hai tập **khác nhau**. Chẳng hạn, 1 thuộc \(A\setminus B\) nhưng không thuộc \(B\setminus A\).
-
-
-    **Vận dụng.** Cho \(U=\{0,1,2,3,4,5\}\) và \(A=\{1,3,5\}\). Phần bù của \(A\) trong \(U\) là tập nào? Vì sao phải ghi rõ \(U\)?
-
-    <span data-ped-first-try="1" data-thpt-first-try-id="THPT-G10-CHI-TRY09" hidden></span>
-
-    ??? question "Mở đối chiếu sau khi tự làm"
-
-        \(U\setminus A=\{0,2,4\}\). Phải ghi U vì chỉ những phần tử trong **phạm vi U** mới được xét; nếu thay U, phần bù có thể thay đổi.
 
 
     #### 2.3.2. Biểu đồ Ven và cách đếm không trùng
@@ -195,14 +213,6 @@
     <figure class="thpt-r4-plot thpt-r4-probability-figure"><img src="../../../../assets/images/thpt/THPT_G10_B02_VENN_TWO_CLUBS_D5_R01.svg" loading="lazy" alt="Sơ đồ Venn: lớp 40 học sinh gồm 11 chỉ học Tiếng Anh, 12 học cả hai, 13 chỉ học Toán và 4 không học môn nào"><figcaption>Sơ đồ Venn cho lớp 40 học sinh: đọc giao 12 ở giữa, rồi lần lượt xác định hai phần riêng 11 và 13, cuối cùng 4 học sinh ngoài cả hai. Hình ứng với đúng bài toán 40 học sinh này, không dùng cho dữ liệu khác.</figcaption></figure>
 
     <div class="thpt-r4-knowledge-conclusion" role="note"><strong>Kiến thức cần nhớ:</strong> Với sơ đồ Venn có hai tập, hãy điền <em>phần giao trước</em>, rồi tính phần riêng của mỗi tập, cuối cùng lấy phần ngoài từ tổng \(U\).</div>
-
-    **Vận dụng.** Một lớp khác có 32 học sinh; 18 bạn tham gia CLB Âm nhạc, 15 bạn tham gia CLB Thể thao, 6 bạn tham gia cả hai. Hỏi chỉ tham gia từng CLB có bao nhiêu bạn, và không tham gia CLB nào có bao nhiêu bạn? **Không** dùng lại các số của hình 40 học sinh phía trên.
-
-    <span data-ped-first-try="1" data-thpt-first-try-id="THPT-G10-CHI-TRY11" hidden></span>
-
-    ??? question "Mở đối chiếu sau khi tự làm"
-
-        Chỉ Âm nhạc: \(18-6=12\); chỉ Thể thao: \(15-6=9\). Tham gia ít nhất một CLB: \(12+6+9=27\). Không tham gia CLB nào: \(32-27=5\). Kiểm tra \(12+6+9+5=32\).
 
 
 === "Ví dụ"
@@ -279,9 +289,9 @@
 
         **Dấu hiệu:** Viết \((1;4)\) thay cho \([1;4]\), hoặc lấy \(6\) vào \((-2;6)\).
 
-        **Tự sửa:** Trở lại 2.2.2, chuyển từng khoảng thành điều kiện \(<,\le,>,\ge\). Kiểm riêng 1, 4, 6 trên từng tập trước khi viết ký hiệu khoảng. Sau đó làm lại câu “Vận dụng” tại 2.2.2 bằng cách tự mở đối chiếu.
+        **Tự sửa:** Trở lại 2.2.2, chuyển từng khoảng thành điều kiện \(<,\le,>,\ge\). Kiểm riêng 1, 4, 6 trên từng tập trước khi viết ký hiệu khoảng. Sau đó làm lại câu Vận dụng về khoảng và đoạn trong tab Khám phá kiến thức.
 
 
     **Tiếp tục tự học:** [Core và Luyện tập Chương I](luyen-tap.md) · [Tự kiểm tra cuối chương](tu-kiem-tra-chuong.md) · [Tự luận Chương I](../../thu-vien/tu-luan-chuong-i.md).
 
-    <p class="thpt-r4-footnote">Đối chiếu SGK Toán 10 · Kết nối tri thức với cuộc sống · tập một · Bài 2 (trang in 12–19). Lời giảng, hình và ví dụ bổ trợ do SLM biên tập; hoạt động tự đối chiếu không ghi Mastery.</p>
+    <p class="thpt-r4-footnote">Đối chiếu SGK Toán 10 · Kết nối tri thức với cuộc sống · tập một · Bài 2 (trang in 12–19). Lời giảng, hình và ví dụ bổ trợ do SLM biên tập; Vận dụng cho phép tự làm, nộp bài và nhận phản hồi.</p>

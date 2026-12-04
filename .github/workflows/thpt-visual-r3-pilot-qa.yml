@@ -9,6 +9,10 @@ on:
       - 'docs/assets/stylesheets/thpt-topic01-release-v1.css'
       - 'hooks/math_lab_full_page.py'
       - 'scripts/test-thpt-visual-r3-*-browser.cjs'
+      - 'docs/thpt-preview/sgk/chuong-i/bai-1.md'
+      - 'docs/thpt-preview/sgk/chuong-i/bai-2.md'
+      - 'docs/thpt-preview/sgk/chuong-ii/bai-3.md'
+      - 'docs/thpt-preview/sgk/chuong-ii/bai-4.md'
       - 'docs/thpt-preview/sgk/chuong-iii/bai-5.md'
       - 'docs/thpt-preview/sgk/chuong-iii/bai-6.md'
 permissions:
@@ -48,6 +52,10 @@ jobs:
             'hooks/math_lab_full_page.py',
             'scripts/test-thpt-visual-r3-choice-browser.cjs',
             'scripts/test-thpt-visual-r3-knowledge-browser.cjs',
+            'docs/thpt-preview/sgk/chuong-i/bai-1.md',
+            'docs/thpt-preview/sgk/chuong-i/bai-2.md',
+            'docs/thpt-preview/sgk/chuong-ii/bai-3.md',
+            'docs/thpt-preview/sgk/chuong-ii/bai-4.md',
             'docs/thpt-preview/sgk/chuong-iii/bai-5.md',
             'docs/thpt-preview/sgk/chuong-iii/bai-6.md'
           ].sort();
@@ -55,18 +63,18 @@ jobs:
           const model='docs/assets/math-lab/models/SLM-TOP02-QUADRATIC-01.html';
           assert.equal(git('rev-parse','HEAD:'+model),'25485efbf1a1abe6cf05ee839b76b1b37417ef66','Signed release asset must be restored');
           assert.equal(git('rev-parse',base+':'+model),git('rev-parse','HEAD:'+model));
-          for(const n of [5,6]){
-            const p='docs/thpt-preview/sgk/chuong-iii/bai-'+n+'.md',old=git('show',base+':'+p),now=fs.readFileSync(p,'utf8');
+          for(const n of [1,2,3,4,5,6]){
+            const p='docs/thpt-preview/sgk/chuong-'+(n<=2?'i':n<=4?'ii':'iii')+'/bai-'+n+'.md',old=git('show',base+':'+p),now=fs.readFileSync(p,'utf8');
             const rx=/^    \*\*Vận dụng\.\*\*[^\n]*\n\n    <span[^\n]*data-thpt-first-try-id="([^"]+)"[^\n]*\n\n    \?\?\? question[^\n]*\n\n        [^\n]*/gm;
             const blocks=s=>[...s.matchAll(rx)].map(m=>[m[1],m[0]]);
             const before=blocks(old),after=blocks(now);
-            assert.equal(after.length,n===5?6:5);assert.deepEqual(after,before,'FirstTry content/identity/order preserved B'+n);
+            assert.equal(after.length,[2,5].includes(n)?6:5);assert.deepEqual(after,before,'FirstTry content/identity/order preserved B'+n);
             const discovery=now.split('=== "Khám phá kiến thức"')[1].split('=== "Kiến thức SGK"')[0];
             assert.deepEqual(blocks(discovery),after,'All FirstTry moved to Discovery B'+n);
             const headings=s=>[...s.matchAll(/^\s*#{1,6} [^\n]*|<img [^\n]*|data-thpt-help-id="[^"]+"|\]\([^)\n]+\)/gm)].map(m=>m[0].trim()).sort();
             assert.deepEqual(headings(now),headings(old),'Headings/images/help IDs/links preserved B'+n);
           }
-          console.log('PASS exact pilot paths, all canonical/assessment/model assets unchanged; B05/B06 FirstTry placement only');
+          console.log('PASS exact pilot paths, all canonical/assessment/model assets unchanged; B01–B06 FirstTry placement only');
           NODE
           node --check scripts/test-thpt-visual-r3-choice-browser.cjs
           node --check scripts/test-thpt-visual-r3-knowledge-browser.cjs

@@ -137,12 +137,12 @@ async function geometry(group){
   }
   // SGK discovery placement: use the real tab controls, not a hidden DOM count.
   // All previously approved IDs remain canonical and appear only in Discovery.
-  for(const [lesson,ids] of [[5,["01","02","03","04","05","11"]],[6,["06","07","10","08","09"]]]){
+  for(const [lesson,ids] of [[1,["01","02","03","04","05"]],[2,["06","10","07","08","09","11"]],[3,["01","02","03","04","05"]],[4,["06","07","08","09","10"]],[5,["01","02","03","04","05","11"]],[6,["06","07","10","08","09"]]]){
    await page.setViewportSize({width:1440,height:900});
-   assert((await page.goto(new URL("thpt-preview/sgk/chuong-iii/bai-"+lesson+"/",base).href,{waitUntil:"domcontentloaded"}))?.ok());
+   assert((await page.goto(new URL("thpt-preview/sgk/chuong-"+(lesson<=2?"i":lesson<=4?"ii":"iii")+"/bai-"+lesson+"/",base).href,{waitUntil:"domcontentloaded"}))?.ok());
    const cards=page.locator("[data-sgk-first-try]");
    await page.locator('[data-sgk-bank-ready="1"]').waitFor({state:"attached",timeout:20000});
-   const expected=ids.map(n=>"THPT-G10-CHIII-TRY"+n);
+   const expected=ids.map(n=>"THPT-G10-CH"+(lesson<=2?"I":lesson<=4?"II":"III")+"-TRY"+n);
    assert.deepEqual(await cards.evaluateAll(ns=>ns.map(n=>n.dataset.sgkFirstTry)),expected,"B"+lesson+" FirstTry identity/order");
    const tab=name=>page.locator(".tabbed-labels label").filter({hasText:new RegExp("^"+name+"$")}).first();
    const discovery=tab("Khám phá kiến thức"),knowledge=tab("Kiến thức SGK");
@@ -160,7 +160,11 @@ async function geometry(group){
     if(lesson===6){
      const figure=page.locator('img[src*="G10_B06_SURVEY_RIGHT_TRIANGLE_R01.svg"]');
      assert.equal(await figure.count(),1);
-     assert(await figure.isVisible(),"survey figure visible in Discovery");
+     // Lazy SVG may have zero height until scrolled near the viewport in WebKit.
+     const frame=figure.locator("xpath=..");await frame.scrollIntoViewIfNeeded();
+     await figure.waitFor({state:"visible",timeout:15000});
+     await figure.evaluate(img=>img.decode());
+     assert(await figure.evaluate(img=>img.complete&&img.naturalWidth>0&&img.naturalHeight>0&&img.getBoundingClientRect().width>0&&img.getBoundingClientRect().height>0),"survey SVG decoded and has real rendered dimensions");
      assert(await page.locator('[data-sgk-first-try="THPT-G10-CHIII-TRY10"]').evaluate((card,img)=>!!(card.compareDocumentPosition(img)&Node.DOCUMENT_POSITION_FOLLOWING),await figure.elementHandle()),"survey answer figure follows the exercise");
     }
    }
