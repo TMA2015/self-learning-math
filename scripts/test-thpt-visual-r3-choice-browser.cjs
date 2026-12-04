@@ -151,6 +151,20 @@ async function geometry(group){
     await page.locator("body").evaluate((n,t)=>n.setAttribute("data-md-color-scheme",t),theme);
     for(const width of [1440,820,390]){
      await page.setViewportSize({width,height:900});
+     // Match the answer-layout probe: measure after viewport layout and font
+     // settlement. Never wait for overflow to disappear or loosen its limit.
+     const raw=await page.evaluate(()=>({viewport:innerWidth,scroll:document.documentElement.scrollWidth}));
+     await hub.evaluate(async root=>{
+      if(document.fonts)await document.fonts.ready;
+      await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+      const sample=()=>{const r=root.getBoundingClientRect();return [innerWidth,document.documentElement.scrollWidth,r.x,r.width,r.height].join(":")};
+      let previous=sample(),stable=0;
+      for(let i=0;i<90&&stable<3;i++){
+       await new Promise(resolve=>requestAnimationFrame(resolve));
+       const next=sample();stable=next===previous?stable+1:0;previous=next;
+      }
+      if(stable<3)throw Error("R3_HUB_LAYOUT_NOT_STABLE");
+     });
      const geo=await hub.evaluate(root=>{
       const bounds=root.getBoundingClientRect(),cards=[...root.querySelectorAll('[data-slm-practice-tile="1"]')];
       return {width:bounds.width,overflow:document.documentElement.scrollWidth>innerWidth+2,cards:cards.map(c=>{
@@ -159,7 +173,19 @@ async function geometry(group){
       })};
      });
      assert(geo.cards.length>=2,route);
-     assert(!geo.overflow,route+" page overflow");
+     if(raw.scroll>raw.viewport+2||geo.overflow){
+      const diagnostic=await page.evaluate(()=>{
+       const width=innerWidth;
+       return {viewport:width,scroll:document.documentElement.scrollWidth,bodyScroll:document.body.scrollWidth,
+        offenders:[...document.querySelectorAll("body *")].filter(n=>n.getClientRects().length).map(n=>{
+         const r=n.getBoundingClientRect(),s=getComputedStyle(n);
+         return {tag:n.tagName,id:n.id||"",cls:typeof n.className==="string"?n.className.slice(0,160):"",left:Math.round(r.left),right:Math.round(r.right),width:Math.round(r.width),scroll:n.scrollWidth,client:n.clientWidth,position:s.position,overflowX:s.overflowX};
+        }).filter(n=>n.right>width+2||n.scroll>n.client+2).sort((a,b)=>Math.max(b.right-width,b.scroll-b.client)-Math.max(a.right-width,a.scroll-a.client)).slice(0,15)};
+      });
+      console.log("R3_HUB_OVERFLOW_DIAGNOSTIC "+JSON.stringify({engine,route,theme,width,raw,stable:diagnostic}));
+     }
+     assert(!geo.overflow,route+" "+engine+" "+theme+" "+width+" page overflow");
+     assert.equal(await page.locator('[data-slm-application="1"]').count(),0,route+" FirstTry shell must not leak into Practice");
      const expectedWidth=(geo.width-(width>760?14:0))/(width>760?2:1);
      for(const card of geo.cards){
       const msg=route+" "+theme+" "+width+" "+JSON.stringify(card);
