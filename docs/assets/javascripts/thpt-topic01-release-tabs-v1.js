@@ -472,6 +472,22 @@ function bankApplicationShell(label,card){
  label.classList.add("slm-r3-app-head");card.classList.add("slm-r3-app-body");
  label.before(shell);shell.append(label,card);
 }
+// R3 static self-check group pilot: native disclosure, original prompt/list
+// and answer nodes, no bank item or evidence. Match only audited B17/B18.
+function sgkStaticApplicationGroup(article){
+ const set=article.querySelector(":scope > .tabbed-set"),pane=set?.querySelector(":scope > .tabbed-content > .tabbed-block");
+ if(!pane)throw Error("R3_STATIC_DISCOVERY_MISSING");
+ const jobs=[...pane.querySelectorAll("details.question")].filter(d=>{
+  const list=d.previousElementSibling,lead=list?.previousElementSibling,strong=lead?.querySelector(":scope > strong");
+  return list?.matches("ol")&&list.children.length===3&&lead?.matches("p")&&/^Vận dụng\.?$/u.test(strong?.textContent.trim()||"")&&/^Đối chiếu(?: ba câu Vận dụng)?$/u.test(d.querySelector(":scope > summary")?.textContent.trim()||"")&&d.querySelectorAll(":scope > ol > li").length===3;
+ });
+ if(jobs.length!==1)throw Error("R3_STATIC_GROUP_BOUNDARY "+jobs.length);
+ const detail=jobs[0],list=detail.previousElementSibling,lead=list.previousElementSibling,strong=lead.querySelector(":scope > strong");
+ const header=el("p"),body=el("div");body.dataset.slmStaticApplication="1";
+ lead.before(header,body);header.append(strong);body.append(lead,list,detail);
+ detail.querySelector(":scope > summary").textContent="Đối chiếu";
+ bankApplicationShell(header,body);
+}
 function bankKnowledge(root){
  const ps=bankPlacements("KNOWLEDGE_FIRST_TRY"),panels=[...root.querySelectorAll(".thpt-r4-knowledge-content-panel")],state={};
  if(ps.length!==panels.length)throw Error("CD01_FIRST_TRY_PANEL_COUNT");
@@ -1010,6 +1026,7 @@ function initSgkBank(){
    const render=()=>{clearMath(card);card.replaceChildren();cardContent(card,p,render);typeset(card)};render();
   }
  }
+ if(grade===10&&chapter==="CHVI"&&["bai-17","bai-18"].includes(part))sgkStaticApplicationGroup(article);
  article.dataset.sgkBankReady="1";
 }
 

@@ -168,3 +168,17 @@ body[data-md-color-scheme="slate"] .md-typeset [data-slm-application="1"]{--slm-
  box-sizing:border-box;min-width:0;padding:13px 16px!important;margin:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;
 }
 @media(max-width:760px){.md-typeset [data-slm-application="1"]>.slm-r3-app-body{padding:12px!important}}
+
+/* R3 static application pilot: style the existing native summary as the
+ * approved single reveal control; do not replace details or its keyboard API. */
+.md-typeset [data-slm-static-application="1"] > details.question{
+ border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;padding:0!important;margin:10px 0 0!important;min-width:0;
+}
+.md-typeset [data-slm-static-application="1"] > details.question > summary{
+ display:flex!important;align-items:center;justify-content:center;box-sizing:border-box;min-height:42px;min-width:0;margin:0!important;padding:7px 8px!important;border:1px solid var(--slm-app-line)!important;border-radius:8px!important;background:var(--slm-app-bg)!important;color:var(--slm-app-ink)!important;font-size:13px!important;line-height:1.4!important;font-weight:600!important;text-align:center;overflow-wrap:anywhere;
+}
+.md-typeset [data-slm-static-application="1"] > details.question > summary::before,.md-typeset [data-slm-static-application="1"] > details.question > summary::after{display:none!important}
+.md-typeset [data-slm-static-application="1"] > details.question[open] > summary{background:var(--slm-app-header)!important;border-color:var(--slm-app-ink)!important}
+.md-typeset [data-slm-static-application="1"] > details.question > summary:focus-visible{outline:3px solid var(--slm-app-ink);outline-offset:-3px}
+.md-typeset [data-slm-static-application="1"] > details.question > ol{box-sizing:border-box;padding:12px 10px 12px 32px!important;margin:0 0 8px!important;border-bottom:1px solid var(--slm-app-line);overflow-wrap:anywhere}
+@media(max-width:480px){.md-typeset [data-slm-static-application="1"] > details.question > summary{font-size:12px!important;padding:6px 4px!important}}

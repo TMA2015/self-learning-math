@@ -181,8 +181,14 @@ async function geometry(group){
    assert((await page.goto(new URL("thpt-preview/sgk/chuong-vi/bai-"+lesson+"/",base).href,{waitUntil:"domcontentloaded"}))?.ok());
    await page.locator('[data-sgk-bank-ready="1"]').waitFor({state:"attached",timeout:20000});
    const tab=name=>page.locator(".tabbed-labels label").filter({hasText:new RegExp("^"+name+"$")}).first();
-   const summary=page.locator("details.question > summary").filter({hasText:/^Đối chiếu ba câu Vận dụng$/});
-   assert.equal(await summary.count(),1,"B"+lesson+" one existing static group");
+   // Existing SGK Golden polish normalizes every Discovery question
+   // summary to "Đối chiếu". Identify the audited group by its exact shell.
+   const staticBody=page.locator('[data-slm-static-application="1"]');
+   await staticBody.waitFor({state:"attached",timeout:20000});
+   assert.equal(await staticBody.count(),1,"B"+lesson+" one existing static group");
+   const summary=staticBody.locator(":scope > details.question > summary");
+   assert.equal(await summary.textContent(),"Đối chiếu");
+   assert.equal(await staticBody.locator("xpath=..").locator(":scope > .slm-r3-app-head").textContent(),"Vận dụng");
    const details=summary.locator("xpath=..");
    await tab("Khám phá kiến thức").click();
    const before=await readEvidence(page);
@@ -195,6 +201,7 @@ async function geometry(group){
     await page.setViewportSize({width,height:900});
     await summary.scrollIntoViewIfNeeded();
     await summary.waitFor({state:"visible"});
+    assert(await summary.evaluate(n=>n.getBoundingClientRect().height>=42 && Math.abs(n.getBoundingClientRect().width-n.parentElement.getBoundingClientRect().width)<2),"R3 full-width native reveal");
     await summary.click();
     assert(await details.evaluate(d=>d.open),"open existing self-check");
     const answers=details.locator("ol > li");assert.equal(await answers.count(),3);
