@@ -15,6 +15,8 @@ on:
       - 'docs/thpt-preview/sgk/chuong-ii/bai-4.md'
       - 'docs/thpt-preview/sgk/chuong-iii/bai-5.md'
       - 'docs/thpt-preview/sgk/chuong-iii/bai-6.md'
+      - 'docs/thpt-preview/sgk/chuong-vi/bai-17.md'
+      - 'docs/thpt-preview/sgk/chuong-vi/bai-18.md'
 permissions:
   contents: read
 concurrency:
@@ -57,7 +59,9 @@ jobs:
             'docs/thpt-preview/sgk/chuong-ii/bai-3.md',
             'docs/thpt-preview/sgk/chuong-ii/bai-4.md',
             'docs/thpt-preview/sgk/chuong-iii/bai-5.md',
-            'docs/thpt-preview/sgk/chuong-iii/bai-6.md'
+            'docs/thpt-preview/sgk/chuong-iii/bai-6.md',
+            'docs/thpt-preview/sgk/chuong-vi/bai-17.md',
+            'docs/thpt-preview/sgk/chuong-vi/bai-18.md'
           ].sort();
           assert.deepEqual(git('diff','--no-renames','--name-only',base,'HEAD').split('\n').filter(Boolean).sort(),expected,'Unexpected scope; no build');
           const model='docs/assets/math-lab/models/SLM-TOP02-QUADRATIC-01.html';
@@ -74,7 +78,15 @@ jobs:
             const headings=s=>[...s.matchAll(/^\s*#{1,6} [^\n]*|<img [^\n]*|data-thpt-help-id="[^"]+"|\]\([^)\n]+\)/gm)].map(m=>m[0].trim()).sort();
             assert.deepEqual(headings(now),headings(old),'Headings/images/help IDs/links preserved B'+n);
           }
-          console.log('PASS exact pilot paths, all canonical/assessment/model assets unchanged; B01–B06 FirstTry placement only');
+          for(const n of [17,18]){
+            const p='docs/thpt-preview/sgk/chuong-vi/bai-'+n+'.md',old=git('show',base+':'+p),now=fs.readFileSync(p,'utf8').trimEnd();
+            const rx=/^    \*\*Vận dụng\.\*\*[^\n]*\n\n    1\.[\s\S]*?^        <\/ol>\n/gm;
+            const a=[...old.matchAll(rx)],b=[...now.matchAll(rx)];assert.equal(a.length,1);assert.equal(b.length,1);
+            assert.equal(a[0][0],b[0][0],'Existing static group unchanged B'+n);
+            assert(now.split('=== "Khám phá kiến thức"')[1].split('=== "Kiến thức SGK"')[0].includes(b[0][0]));
+            assert.equal(now.replace(b[0][0]+'\n',''),old.replace(a[0][0],''),'Only relocation, all other source bytes unchanged B'+n);
+          }
+          console.log('PASS exact pilot paths, all canonical/assessment/model assets unchanged; B01–B06 FirstTry and B17/B18 static placement only');
           NODE
           node --check scripts/test-thpt-visual-r3-choice-browser.cjs
           node --check scripts/test-thpt-visual-r3-knowledge-browser.cjs

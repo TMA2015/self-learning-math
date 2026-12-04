@@ -174,6 +174,42 @@ async function geometry(group){
    assert.equal(await readEvidence(page),prior,"no recorded attempt before submit");
    console.log("PASS R3 SGK Discovery placement B"+lesson+" "+engine+" "+ids.length+" canonical items");
   }
+  // Existing six static self-check prompts in B17/B18: relocation only.
+  // Keep the original disclosure, no invented bank IDs or scoring.
+  for(const lesson of [17,18]){
+   await page.setViewportSize({width:1440,height:900});
+   assert((await page.goto(new URL("thpt-preview/sgk/chuong-vi/bai-"+lesson+"/",base).href,{waitUntil:"domcontentloaded"}))?.ok());
+   await page.locator('[data-sgk-bank-ready="1"]').waitFor({state:"attached",timeout:20000});
+   const tab=name=>page.locator(".tabbed-labels label").filter({hasText:new RegExp("^"+name+"$")}).first();
+   const summary=page.locator("details.question > summary").filter({hasText:/^Đối chiếu ba câu Vận dụng$/});
+   assert.equal(await summary.count(),1,"B"+lesson+" one existing static group");
+   const details=summary.locator("xpath=..");
+   await tab("Khám phá kiến thức").click();
+   const before=await readEvidence(page);
+   assert.equal(await details.evaluate(d=>d.open),false,"initially closed");
+   const list=details.locator("xpath=preceding-sibling::*[1]");
+   assert.equal(await list.evaluate(n=>n.tagName), "OL");
+   assert.equal(await list.locator(":scope > li").count(),3);
+   assert.equal(await details.locator("input,button,[data-thpt-canonical-item]").count(),0);
+   for(const width of [390,820,1440]){
+    await page.setViewportSize({width,height:900});
+    await summary.scrollIntoViewIfNeeded();
+    await summary.waitFor({state:"visible"});
+    await summary.click();
+    assert(await details.evaluate(d=>d.open),"open existing self-check");
+    const answers=details.locator("ol > li");assert.equal(await answers.count(),3);
+    await answers.last().waitFor({state:"visible"});
+    await mathReady(details);
+    await details.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
+    assert(await details.evaluate(d=>document.documentElement.scrollWidth<=innerWidth+2 && d.scrollWidth<=d.clientWidth+2),"B"+lesson+" disclosure overflow "+width);
+    await summary.click();assert.equal(await details.evaluate(d=>d.open),false);
+   }
+   await tab("Ví dụ").click();assert.equal(await summary.isVisible(),false,"not duplicated in Examples");
+   await tab("Kiến thức SGK").click();assert.equal(await summary.isVisible(),false,"not duplicated in Knowledge");
+   await tab("Khám phá kiến thức").click();assert(await summary.isVisible());
+   assert.equal(await readEvidence(page),before,"static reveal must not create evidence");
+   console.log("PASS R3 SGK static Discovery B"+lesson+" "+engine+" 3 prompts and original disclosure");
+  }
   // Same approved tile geometry for ordinary SGK and Topic hubs.
   const hubs=[
    ["sgk/chuong-iii/luyen-tap/","THPT-G10-B05-C01"],

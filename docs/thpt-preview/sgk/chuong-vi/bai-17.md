@@ -194,6 +194,20 @@
         <li><strong>Kiến thức gốc:</strong> Xét <span class="arithmatex">\(f_m(x)=x^2+2mx+4\)</span>. Do hệ số trước x² luôn <span class="arithmatex">\(1&gt;0\)</span>, để <span class="arithmatex">\(f_m(x)&gt;0\)</span> với mọi <span class="arithmatex">\(x\in\mathbb R\)</span> cần và đủ parabol mở lên <strong>không chạm, không cắt</strong> Ox: <span class="arithmatex">\(\Delta&lt;0\)</span>. Nếu dấu yêu cầu là ≥0 thì <span class="arithmatex">\(\Delta\le0\)</span> cũng được; phân biệt dấu là bản chất.</li>
         <li><strong>Tự sửa:</strong> Thử m=2 để thấy nghiệm kép làm f bằng 0; khóa a=1 cố định, giải riêng Δ&lt;0. Chỉ mở lại đáp án ở trên sau khi đã thử giải một lần không xem gợi ý.</li>
         <li><strong>Luyện lại:</strong> Em có thể <a href="../luyen-tap/?item=THPT-G10-B17-P03">luyện lại một câu Core/Luyện tập cùng kiến thức</a>, rồi tự giải thích bằng lời của mình.</li></ol>
+    **Vận dụng.** Em tự giải ba câu dưới đây bằng quy tắc xét dấu, sau đó mới mở phần Đối chiếu.
+
+    1. Xét dấu \(h(x)=2x^2+3x+5\) trên \(\mathbb R\).
+    2. Giải \(x^2-5x+6<0\).
+    3. Giải \(-(x-2)^2\le0\).
+
+    ??? question "Đối chiếu ba câu Vận dụng"
+
+        <ol>
+        <li><span class="arithmatex">\(\Delta=9-40=-31<0\)</span>, <span class="arithmatex">\(a=2>0\)</span> nên <span class="arithmatex">\(h(x)>0\)</span> với mọi <span class="arithmatex">\(x\in\mathbb R\)</span>.</li>
+        <li><span class="arithmatex">\((x-2)(x-3)<0\iff 2<x<3\)</span>.</li>
+        <li><span class="arithmatex">\(-(x-2)^2\le0\)</span> với mọi số thực <span class="arithmatex">\(x\)</span>, nên tập nghiệm là <span class="arithmatex">\(\mathbb R\)</span>; dấu bằng tại <span class="arithmatex">\(x=2\)</span>.</li>
+        </ol>
+
     ### Thuật ngữ, kiến thức và kỹ năng
 
     **Thuật ngữ:** Tam thức bậc hai với \(a\ne0\), biệt thức \(\Delta\), nghiệm phân biệt, nghiệm kép, bảng xét dấu, bất phương trình bậc hai.
@@ -298,19 +312,6 @@
 
     **Kiểm lại:** Thử \(x=2\) được \((2-1)(2-3)=1\cdot(-1)=-1\le0\), nên 2 thuộc tập nghiệm. Thử \(x=0\) được \((-1)(-3)=3>0\), nên 0 không thuộc tập nghiệm. Hai phép thử phù hợp với bảng dấu.
 
-    **Vận dụng.** Em tự giải ba câu dưới đây bằng quy tắc xét dấu, sau đó mới mở phần Đối chiếu.
-
-    1. Xét dấu \(h(x)=2x^2+3x+5\) trên \(\mathbb R\).
-    2. Giải \(x^2-5x+6<0\).
-    3. Giải \(-(x-2)^2\le0\).
-
-    ??? question "Đối chiếu ba câu Vận dụng"
-
-        <ol>
-        <li><span class="arithmatex">\(\Delta=9-40=-31<0\)</span>, <span class="arithmatex">\(a=2>0\)</span> nên <span class="arithmatex">\(h(x)>0\)</span> với mọi <span class="arithmatex">\(x\in\mathbb R\)</span>.</li>
-        <li><span class="arithmatex">\((x-2)(x-3)<0\iff 2<x<3\)</span>.</li>
-        <li><span class="arithmatex">\(-(x-2)^2\le0\)</span> với mọi số thực <span class="arithmatex">\(x\)</span>, nên tập nghiệm là <span class="arithmatex">\(\mathbb R\)</span>; dấu bằng tại <span class="arithmatex">\(x=2\)</span>.</li>
-        </ol>
 
 
 
