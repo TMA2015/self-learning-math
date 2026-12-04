@@ -356,10 +356,23 @@ def _r3_progress_index():
             before = next((v.strip() for v in reversed(lines[:i]) if v.strip()), "")
             after = next((v.strip() for v in lines[i+1:] if v.strip()), "")
             headings = [v for v in (before, after) if v.startswith("### ")]
+            if not headings:
+                # Some exact LESSON_ID comments occur inside the same
+                # outcome after the introductory paragraph.
+                previous = next((v.strip() for v in reversed(lines[:i]) if v.strip().startswith("### ")), "")
+                if previous:
+                    headings = [previous]
             if len(headings) == 1:
                 labels[marker[1]] = re.sub(r"^###\s+\d+(?:\.\d+)*\.?\s*", "", headings[0]).strip()
+        for i, line in enumerate(lines):
+            marker = re.search(r"\bPRIMARY_OUTCOME:\s*([A-Z0-9_-]+)", line)
+            if marker and "ITEM_ID:" in line and marker[1] not in labels:
+                previous = next((v.strip() for v in reversed(lines[:i]) if v.strip().startswith("### ")), "")
+                if previous:
+                    labels[marker[1]] = re.sub(r"^###\s+\d+(?:\.\d+)*\.?\s*", "", previous).strip()
         payload = _topic_bank_payload(topic)
         groups = {}
+        practice = {p["item_id"]: p for ps in payload["placements"].values() for p in ps if p.get("group_title")}
         for ps in payload["placements"].values():
             for p in ps:
                 ident = p["item_id"]
@@ -374,6 +387,12 @@ def _r3_progress_index():
                         labels_by_skill[outcome].add(name)
                 elif group:
                     groups.setdefault(group, set()).add(ident)
+                else:
+                    # FirstTry has an explicit D6 binding to the existing
+                    # named Practice group, not an inferred new skill.
+                    related = p.get("candidate_use", {}).get("related_practice_item_ids", [])
+                    for title in {practice[r]["group_title"] for r in related if r in practice}:
+                        groups.setdefault(title, set()).add(ident)
         topic_skills[topic] = [{"title": name, "ids": sorted(ids)} for name, ids in groups.items()]
     # Exact immutable source headings/table labels where the original
     # authoring record explicitly names the same skill ID.
@@ -389,13 +408,15 @@ def _r3_progress_index():
         for skill in q.get("skill_ids", []):
             if not isinstance(skill, str) or not re.fullmatch(r"[A-Z0-9_-]+", skill):
                 continue
-            m = re.search(r"(?m)^#{2,5}\s+" + re.escape(skill) + r"\s+[—–]\s+([^\n]+)$", source)
+            m = re.search(r"(?m)^#{2,5}\s+(?:Outcome\s+)?" + re.escape(skill) + r"\s+[—–]\s+([^\n]+)$", source)
             if m:
                 labels_by_skill[skill].add(m[1].strip())
             else:
-                m = re.search(r"(?m)^\|\s*`?" + re.escape(skill) + r"`?\s*\|\s*(B\d+)\s*\|\s*([^|\n]+)\|", source)
-                if m:
-                    labels_by_skill[skill].add(m[2].strip())
+                # Exact source tables use either ID | Vietnamese label
+                # or ID | Bxx | Vietnamese label.
+                m = re.search(r"(?m)^\|\s*`?" + re.escape(skill) + r"`?\s*\|\s*(?:B\d+\s*\|\s*)?([^|\n]+)\|", source)
+                if m and re.search(r"[àáạảãâăèéẹẻẽêìíịỉĩòóọỏõôơùúụủũưỳýỵỷỹđ]", m[1], re.I):
+                    labels_by_skill[skill].add(m[1].strip())
     for grade in (10, 11, 12):
         prefix = "" if grade == 10 else f"lop-{grade}/"
         pages = root / "docs/thpt-preview/sgk" / prefix
@@ -416,13 +437,19 @@ def _r3_progress_index():
                 route = (("bo-sung/luyen-tap-on-tap-cuoi-nam/" if grade == 11 else "on-tap-cuoi-nam/luyen-tap/") if kind == "YEAR" else "bo-sung/luyen-tap-trai-nghiem/")
             else:
                 key, title, route = ch, "Chương " + ch[2:], "chuong-" + ch[2:].lower() + "/"
+                chapter_file = pages / (route.rstrip("/") + ".md")
+                if chapter_file.is_file():
+                    heading = re.search(r"(?m)^#\s+(.+)$", chapter_file.read_text(encoding="utf-8"))
+                    if heading:
+                        title = re.sub(r"^(?:Toán|Lớp)\s+\d+\s*·\s*", "", heading[1]).strip()
             group = chapters.setdefault(key, {"key": key, "title": title,
                 "route": "../sgk/" + prefix + route, "ids": set(), "lessons": {}, "skills": {}})
             group["ids"].add(ident)
             skill = p.get("skill_id") or p.get("outcome_id")
-            named = labels_by_skill.get(skill, set())
-            if len(named) == 1:
-                group["skills"].setdefault(next(iter(named)), set()).add(ident)
+            for key in ([skill] if skill else items[ident].get("skill_ids", [])):
+                named = labels_by_skill.get(key, set())
+                if len(named) == 1:
+                    group["skills"].setdefault(next(iter(named)), set()).add(ident)
             if ch != "SUPPLEMENT" and re.fullmatch(r"B\d+", parts[3]):
                 n = int(parts[3][1:])
                 lesson = group["lessons"].setdefault(n, {"ids": set()})
@@ -623,6 +650,9 @@ def on_post_page(output, page, config, **kwargs):
                 raise RuntimeError("SGK runtime cache binding mismatch: " + src + " " + asset)
         return output.replace("</body>", '\n<script type="application/json" id="slm-sgk-public-bank">' + payload + '</script>\n</body>', 1)
     match = re.fullmatch(r"thpt-preview/chuyen-de/(cd(?:0[1-9]|1[0-9]|2[0-2]))/(?:kien-thuc|luyen-tap|tu-kiem-tra)\.md", src)
+    if src == "thpt-preview/thu-vien/ban-do-ky-nang.md":
+        progress = json.dumps(_r3_progress_index(), ensure_ascii=False, sort_keys=True, separators=(",", ":")).replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
+        return output.replace("</body>", '<script type="application/json" id="slm-r3-progress-index">' + progress + '</script></body>', 1)
     if not match and src != "thpt-preview/tien-do.md":
         return output
     topic = match.group(1).upper() if match else "CD01"

@@ -10,7 +10,7 @@ on:
       - 'scripts/test-thpt-visual-r3-catalog-browser.cjs'
       - 'hooks/topic_markdown_fixes.py'
       - 'docs/assets/javascripts/thpt-topic01-release-tabs-v1.js'
-      - 'docs/thpt-preview/huong-dan.md'
+      - 'docs/thpt-preview/home.md'
       - 'scripts/test-thpt-visual-r3-knowledge-browser.cjs'
 permissions:
   contents: read
@@ -38,16 +38,17 @@ jobs:
           node - <<'NODE'
           const assert=require('node:assert/strict'),cp=require('node:child_process');
           const git=(...args)=>cp.execFileSync('git',args,{encoding:'utf8'}).trim();
-          const base='84cac23e31a16dcf45520ce8e04a98bc4cb7d674';
+          const base='9c01578549c9e12d1a4b963ac341081e0ab115b4';
           assert.equal(git('rev-parse','HEAD'),process.env.GITHUB_SHA);
           assert.equal(git('rev-parse','origin/main'),base);
-          assert.deepEqual(git('diff','--no-renames','--name-only',base,'HEAD').split('\n').filter(Boolean).sort(),[".github/workflows/thpt-visual-r3-pilot-qa.yml","docs/assets/javascripts/thpt-r3-catalog-v1.js","docs/assets/javascripts/thpt-topic01-release-tabs-v1.js","docs/assets/stylesheets/thpt-r3-catalog-v1.css","docs/thpt-preview/huong-dan.md","hooks/topic_markdown_fixes.py","scripts/assemble-thpt-site.cjs","scripts/test-thpt-visual-r3-catalog-browser.cjs","scripts/test-thpt-visual-r3-knowledge-browser.cjs"]);
-          console.log('PASS exact catalog/shell/assembly scope; prior scoring, knowledge and Written component bytes unchanged');
+          assert.deepEqual(git('diff','--no-renames','--name-only',base,'HEAD').split('\n').filter(Boolean).sort(),[".github/workflows/thpt-visual-r3-pilot-qa.yml","docs/assets/javascripts/thpt-r3-catalog-v1.js","docs/assets/javascripts/thpt-topic01-release-tabs-v1.js","docs/assets/stylesheets/thpt-r3-catalog-v1.css","docs/thpt-preview/home.md","hooks/topic_markdown_fixes.py","scripts/assemble-thpt-site.cjs","scripts/test-thpt-visual-r3-catalog-browser.cjs","scripts/test-thpt-visual-r3-knowledge-browser.cjs"]);
+          console.log('PASS exact catalog/shell/assembly scope; residual header, formal cards, END styling, Written catalog and skill index scope; canonical contracts checked in build');
           NODE
           node --check docs/assets/javascripts/thpt-r3-catalog-v1.js
           node --check scripts/assemble-thpt-site.cjs
           node --check scripts/test-thpt-visual-r3-catalog-browser.cjs
       - name: Build actual assembled product and check canonical scoring contract
+        id: build
         run: |
           python -m pip install --disable-pip-version-check mkdocs-material
           node scripts/qa-thpt-exercise-release.cjs generate "$RUNNER_TEMP/r3-candidates"
@@ -89,6 +90,7 @@ jobs:
           cat /tmp/r3-chromium.log /tmp/r3-webkit.log
           test "$a" -eq 0 && test "$b" -eq 0
       - name: Progress detail actual browser QA only
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
         run: |
           if ! curl -fsS http://127.0.0.1:8765/ >/dev/null; then
             python3 -m http.server 8765 --bind 127.0.0.1 --directory site > /tmp/r3-progress-http.log 2>&1 &

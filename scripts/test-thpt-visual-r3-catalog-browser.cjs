@@ -2,7 +2,7 @@
 const assert=require("node:assert/strict"),fs=require("node:fs"),path=require("node:path"),{chromium,webkit}=require("playwright");
 const engine=process.env.SLM_R3_ENGINE||"chromium",base=new URL(process.env.SLM_R3_BASE||"http://127.0.0.1:8765/");
 assert(["chromium","webkit"].includes(engine)&&base.hostname==="127.0.0.1");
-const routes=[["",2],["home/",6],["sgk/",9],["chuyen-de/",22],["thu-vien/",3],["math-lab/",25],["sgk/chuong-iii/",2],["sgk/lop-11/chuong-i/",4],["sgk/lop-12/chuong-v/",7],["thu-vien/bai-mau-tieu-bieu/",2]];
+const routes=[["",2],["home/",6],["sgk/",9],["chuyen-de/",22],["thu-vien/",3],["math-lab/",25],["sgk/chuong-iii/",2],["sgk/lop-11/chuong-i/",4],["sgk/lop-12/chuong-v/",7],["thu-vien/bai-mau-tieu-bieu/",2],["thu-vien/tu-luan/",22]];
 (async()=>{const browser=await ({chromium,webkit}[engine]).launch({headless:true});try{
 for(const width of [390,820,1440]){const ctx=await browser.newContext({viewport:{width,height:900}});await ctx.route("**/*",r=>new URL(r.request().url()).hostname===base.hostname?r.continue():r.abort());const page=await ctx.newPage(),errors=[];page.on("pageerror",e=>errors.push(e.message));
 try{for(const [route,min] of routes){
@@ -10,6 +10,7 @@ try{for(const [route,min] of routes){
  const cards=page.locator("[data-slm-r3-catalog-card]:visible");await cards.first().waitFor({state:"visible"});assert(await cards.count()>=min,route+" catalog count");
  assert.equal(await page.locator("body").getAttribute("data-slm-r3-shell"),"1");
  for(const theme of ["default","slate"]){await page.locator("body").evaluate((n,t)=>n.setAttribute("data-md-color-scheme",t),theme);
+  assert.equal(await page.locator(".md-header").evaluate(n=>getComputedStyle(n).backgroundColor),theme==="slate"?"rgb(28, 41, 56)":"rgb(255, 255, 255)",route+" header");
   const geometry=await cards.evaluateAll(ns=>ns.map(n=>({href:n.getAttribute("href"),title:n.querySelector(".slm-r3-catalog-copy strong")?.textContent.trim(),w:n.clientWidth,scroll:n.scrollWidth,radius:getComputedStyle(n).borderRadius,cta:n.querySelector(".slm-r3-catalog-cta")?.getBoundingClientRect().height,card:n.getBoundingClientRect().height,bg:getComputedStyle(n).backgroundColor})));
   assert(geometry.every(g=>g.href&&g.title&&g.w+2>=g.scroll&&g.radius==="10px"&&g.cta>=42&&g.card>=156&&g.bg===(theme==="slate"?"rgb(28, 41, 56)":"rgb(255, 255, 255)")),JSON.stringify({route,width,theme,geometry}));
  }
@@ -24,5 +25,21 @@ try{for(const [route,min] of routes){
  await page.goto(new URL("thpt-preview/sgk/chuong-iii/bai-5/",base).href,{waitUntil:"domcontentloaded"});
  const side=page.locator(".md-sidebar--primary");assert(await side.locator('a[href*="bai-6"]').count()>0);assert(await side.locator('a[href*="luyen-tap"]').count()>0);
  if(width===1440){const link=side.locator("a.md-nav__link--active").first();await link.waitFor({state:"visible"});assert(await link.evaluate(n=>n.getBoundingClientRect().height>=36))}
+ for(const route of ["sgk/chuong-i/bai-2/","sgk/lop-11/chuong-i/bai-1/","sgk/lop-12/chuong-v/bai-14/"]){
+  assert((await page.goto(new URL("thpt-preview/"+route,base).href,{waitUntil:"domcontentloaded"}))?.ok());
+  await page.locator('[data-sgk-bank-ready="1"]').waitFor({state:"attached",timeout:20000});
+  await page.locator(".tabbed-labels label").filter({hasText:/^Kiến thức SGK$/}).first().click();
+  const cards=page.locator("[data-slm-r3-knowledge]:visible");assert(await cards.count()>0,route);
+  assert.equal(await page.locator(".thpt-r4-knowledge-conclusion:visible:not([data-slm-r3-knowledge]),.thpt-r4-key-formula:visible:not([data-slm-r3-knowledge])").count(),0,route+" existing formal cards");
+  for(const card of await cards.all()){assert(await card.evaluate(n=>{const h=n.querySelector(".slm-r3-box-head"),a=h.children[0].getBoundingClientRect(),b=h.children[1].getBoundingClientRect();return h.getBoundingClientRect().height>=42&&b.left>=a.right-2&&n.scrollWidth<=n.clientWidth+2}),route+" geometry")}
+ }
+ for(const route of ["sgk/chuong-iii/tu-kiem-tra-chuong/","chuyen-de/cd01/tu-kiem-tra/","chuyen-de/cd02/tu-kiem-tra/"]){
+  assert((await page.goto(new URL("thpt-preview/"+route,base).href,{waitUntil:"domcontentloaded"}))?.ok());
+  const pager=page.locator("[data-slm-r3-end-pager]");await pager.waitFor({state:"visible",timeout:20000});
+  assert(await pager.locator("button").count()>1);
+  assert(await pager.locator("button").first().evaluate(n=>n.getBoundingClientRect().height>=36));
+  assert(await page.locator("[data-slm-r3-end-question]").isVisible());
+  assert.equal(await page.locator("[data-cd01-bank-review]:visible").count(),0);
+ }
  assert.deepEqual(errors,[])}finally{await ctx.close()}}
 }finally{await browser.close()}})().catch(e=>{console.error(e.stack||e);process.exitCode=1});
