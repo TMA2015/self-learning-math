@@ -111,6 +111,17 @@ async function geometry(group){
     for(const width of widths){
      await page.setViewportSize({width,height:900});await mathReady(group);
      const a=await geometry(group);const msg=spec[0]+" "+theme+" "+width+" "+JSON.stringify(a);
+     if(spec[2]==="first"){
+      const app=await target.evaluate(card=>{
+       const shell=card.parentElement,header=shell.querySelector(":scope > .slm-r3-app-head"),style=getComputedStyle(card);
+       if(!header)return null;
+       return {shell:shell.dataset.slmApplication,title:header.querySelector("strong")?.textContent.trim(),pad:style.paddingTop,headerSize:getComputedStyle(header).fontSize,headWidth:header.getBoundingClientRect().width,bodyWidth:card.getBoundingClientRect().width};
+      });
+      assert(app&&app.shell==="1"&&app.title==="Vận dụng",msg+" application title/shell");
+      assert.equal(app.headerSize,"14px",msg);
+      assert.equal(app.pad,width<=760?"12px":"13px",msg);
+      assert(Math.abs(app.headWidth-app.bodyWidth)<2,msg+" application width");
+     }
      assert([1,2,4].includes(a.cols),msg);
      assert.equal(a.cols,a.declared,msg);
      assert.equal(a.cols,a.policy,msg);

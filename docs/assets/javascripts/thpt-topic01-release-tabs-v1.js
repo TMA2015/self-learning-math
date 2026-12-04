@@ -463,6 +463,15 @@ const bankPracticeCard=(card,item,state,rerender,placement=null,reviewExtras=[])
  card.append(actions);
 };
 
+// One learner-facing application shell for canonical FirstTry in both paths.
+function bankApplicationShell(label,card){
+ const strong=label.querySelector(":scope > strong");
+ if(!strong||label.nextElementSibling!==card)throw Error("R3_APPLICATION_BOUNDARY");
+ strong.textContent="Vận dụng";
+ const shell=el("section","slm-r3-application");shell.dataset.slmApplication="1";
+ label.classList.add("slm-r3-app-head");card.classList.add("slm-r3-app-body");
+ label.before(shell);shell.append(label,card);
+}
 function bankKnowledge(root){
  const ps=bankPlacements("KNOWLEDGE_FIRST_TRY"),panels=[...root.querySelectorAll(".thpt-r4-knowledge-content-panel")],state={};
  if(ps.length!==panels.length)throw Error("CD01_FIRST_TRY_PANEL_COUNT");
@@ -480,6 +489,7 @@ function bankKnowledge(root){
  for(const {label,nodes,p,item} of jobs){
   const card=el("article","thpt-r4-reviewed-formative-card");card.dataset.thptCanonicalItem=item.item_id;card.dataset.cd01FirstTry=p.outcome_id;
   label.after(card);for(const n of nodes){if(n.nodeType===1)clearMath(n);n.remove();}
+  bankApplicationShell(label,card);
   const render=()=>{clearMath(card);card.replaceChildren();bankPracticeCard(card,item,state,render,p);typeset(card)};render();
  }
 }
@@ -653,6 +663,7 @@ function bankMountKnowledge(layout){
   const card=el("article","thpt-r4-reviewed-formative-card");card.dataset.thptCanonicalItem=item.item_id;card.dataset.cd01FirstTry=p.outcome_id;card.dataset.slmTopicFirstTry=item.item_id;
   while(strong.nextSibling)strong.nextSibling.remove();
   label.after(card);for(const n of nodes){if(n.nodeType===1)clearMath(n);n.remove()}
+  bankApplicationShell(label,card);
   const render=()=>{clearMath(card);card.replaceChildren();bankPracticeCard(card,item,state,render,p);typeset(card)};render();
  }
 }
@@ -977,11 +988,12 @@ function initSgkBank(){
    return {p,old,stem,detail,removed};
   });
   for(const {p,old,stem,detail,removed,host} of jobs){
-   const label=el("p");label.append(el("strong","",host?"Vận dụng bổ sung.":"Vận dụng."));
+   const label=el("p");label.append(el("strong","","Vận dụng"));
    const card=el("article","thpt-r4-reviewed-formative-card");card.dataset.sgkFirstTry=p.item_id;
    if(host){host.replaceWith(label,card)}else{stem.before(label,card);
    if(old&&removed.some(n=>n===old||n.contains(old)))label.prepend(old);
    for(const n of [...removed,detail]){clearMath(n);n.remove()}}
+   bankApplicationShell(label,card);
    const render=()=>{clearMath(card);card.replaceChildren();cardContent(card,p,render);typeset(card)};render();
   }
  }else{
@@ -991,9 +1003,10 @@ function initSgkBank(){
    return {p,host,stem,detail};
   });
   for(const {p,host,stem,detail} of jobs){
-   const label=el("p");label.append(el("strong","","Vận dụng."));
+   const label=el("p");label.append(el("strong","","Vận dụng"));
    const card=el("article","thpt-r4-reviewed-formative-card");card.dataset.sgkFirstTry=p.item_id;
    stem.before(label,card);clearMath(stem);clearMath(detail);stem.remove();host.remove();detail.remove();
+   bankApplicationShell(label,card);
    const render=()=>{clearMath(card);card.replaceChildren();cardContent(card,p,render);typeset(card)};render();
   }
  }
