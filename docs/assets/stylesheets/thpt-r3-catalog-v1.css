@@ -36,3 +36,11 @@ body[data-slm-r3-shell] [data-slm-r3-topic-list]>details>summary{display:none!im
 body[data-slm-r3-shell] [data-slm-r3-catalog] .ml-section-head{grid-column:1/-1;font-size:18px}
 body[data-slm-r3-shell] [data-slm-r3-catalog] nav.thpt-r4-lesson-tabs>a{min-height:42px!important;background:var(--r3-surface)!important;border:1px solid var(--r3-line)!important;border-radius:8px!important;color:var(--r3-primary)!important;font-size:14px!important}
 @media(max-width:760px){body[data-slm-r3-shell] [data-slm-r3-catalog] h1{font-size:24px!important}body[data-slm-r3-shell] [data-slm-r3-catalog] :is(.thpt-r4-grid,.library-topic-grid,.math-library-entry-grid,.ml-grid),body[data-slm-r3-shell] [data-slm-r3-topic-list]{grid-template-columns:minmax(0,1fr)!important}body[data-slm-r3-shell] [data-slm-r3-catalog-card]{min-height:156px!important}body[data-slm-r3-shell] .slm-r3-catalog-head{min-height:0}}
+
+body[data-slm-r3-shell] .md-header,body[data-slm-r3-shell] .md-tabs{background:var(--r3-surface);color:var(--r3-strong);border-bottom:1px solid var(--r3-line);box-shadow:none}
+body[data-slm-r3-shell] .md-header :is(.md-header__button,.md-header__title),body[data-slm-r3-shell] .md-tabs__link{color:var(--r3-strong)}
+body[data-slm-r3-shell] .md-sidebar--secondary{border-left:1px solid var(--r3-line)}
+@media(min-width:76.25em){body[data-slm-r3-shell] .md-sidebar--primary{border-right:1px solid var(--r3-line)}}
+body[data-slm-r3-shell] .md-typeset .thpt-g10-example-solution{border:1px solid var(--r3-line)!important;background:var(--r3-tab)!important;border-radius:9px!important;padding:12px 14px!important;margin:12px 0!important;overflow-wrap:anywhere}
+body[data-slm-r3-shell] .md-typeset .thpt-g10-example-solution>:first-child{margin-top:0}
+body[data-slm-r3-shell] .md-typeset .thpt-g10-example-solution>:last-child{margin-bottom:0}

@@ -2,7 +2,7 @@
 const assert=require("node:assert/strict"),{chromium,webkit}=require("playwright"),fs=require("node:fs"),path=require("node:path");
 const engine=process.env.SLM_R3_ENGINE||"chromium",base=new URL(process.env.SLM_R3_BASE||"http://127.0.0.1:8765/");
 assert(["chromium","webkit"].includes(engine)&&base.hostname==="127.0.0.1");
-const routes=[["",2],["home/",6],["sgk/",9],["chuyen-de/",22],["thu-vien/",3],["math-lab/",25],["sgk/chuong-iii/",2],["sgk/lop-11/chuong-i/",4],["sgk/lop-12/chuong-v/",7],["thu-vien/bai-mau-tieu-bieu/",2]];
+const routes=[["",2],["home/",6],["sgk/",9],["chuyen-de/",22],["thu-vien/",3],["math-lab/",25],["sgk/chuong-iii/",2],["sgk/lop-11/chuong-i/",4],["sgk/lop-12/chuong-v/",7],["thu-vien/bai-mau-tieu-bieu/",2],["thu-vien/tu-luan/",18]];
 (async()=>{const browser=await ({chromium,webkit}[engine]).launch({headless:true});try{
 for(const width of [390,820,1440]){const ctx=await browser.newContext({viewport:{width,height:900}});await ctx.route("**/*",r=>new URL(r.request().url()).hostname===base.hostname?r.continue():r.abort());const page=await ctx.newPage(),errors=[];page.on("pageerror",e=>errors.push(e.message));
 try{for(const [route,min] of routes){

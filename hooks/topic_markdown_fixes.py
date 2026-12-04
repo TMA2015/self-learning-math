@@ -625,6 +625,9 @@ def on_post_page(output, page, config, **kwargs):
                 raise RuntimeError("SGK runtime cache binding mismatch: " + src + " " + asset)
         return output.replace("</body>", '\n<script type="application/json" id="slm-sgk-public-bank">' + payload + '</script>\n</body>', 1)
     match = re.fullmatch(r"thpt-preview/chuyen-de/(cd(?:0[1-9]|1[0-9]|2[0-2]))/(?:kien-thuc|luyen-tap|tu-kiem-tra)\.md", src)
+    if src == "thpt-preview/thu-vien/ban-do-ky-nang.md":
+        progress = json.dumps(_r3_progress_index(), ensure_ascii=False, sort_keys=True, separators=(",", ":")).replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
+        return output.replace("</body>", '<script type="application/json" id="slm-r3-progress-index">' + progress + '</script></body>', 1)
     if not match and src != "thpt-preview/tien-do.md":
         return output
     topic = match.group(1).upper() if match else "CD01"

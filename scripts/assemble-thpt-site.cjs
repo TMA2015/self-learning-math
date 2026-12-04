@@ -101,6 +101,31 @@ formatWrittenLibrary(path.join(target,"thu-vien"));
 assert(libPages>=15&&libCards>=50&&libControls>=libCards,"Written library scope incomplete");
 console.log("PASS WRITTEN LIBRARY UI: "+libPages+" pages, "+libCards+" cards, "+libControls+" controls; Core button design reused.");
 // END WRITTEN LIBRARY UI
+// Existing Written catalog also contains Chapter VI exercises. Preserve IDs.
+{
+ const dir=path.join(target,"thu-vien"),catalog=[];
+ for(const name of fs.readdirSync(dir).filter(n=>n.startsWith("tu-luan")&&n!=="tu-luan").sort()){
+  const file=path.join(dir,name,"index.html");if(!fs.existsSync(file))continue;
+  const html=fs.readFileSync(file,"utf8"),heading=html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i)?.[1].replace(/<[^>]+>/g,"").trim();
+  const count=new Set([...html.matchAll(/data-thpt-written-canonical="([^"]+)"/g)].map(m=>m[1])).size;
+  if(!heading||!count)continue;
+  const roman=name.match(/chuong-([ivx]+)/)?.[1].toUpperCase()||"≡",grade=name.includes("-g11-")?11:10;
+  catalog.push({href:"../"+name+"/",num:roman,kind:"SGK · Toán "+grade,title:heading,desc:count+" bài",cta:"Làm bài"});
+ }
+ const file=path.join(dir,"tu-luan","index.html"),html=fs.readFileSync(file,"utf8");
+ const anchor=html.match(/id="(hpt-g10-chvi-wri-[^"]+)"/)?.[1];
+ if(anchor)catalog.push({href:"#"+anchor,num:"VI",kind:"SGK · Toán 10",title:"Chương VI",desc:"Bài tự luận",cta:"Làm bài"});
+ for(let n=1;n<=22;n++){
+  const cd=String(n).padStart(2,"0"),file=path.join(target,"chuyen-de","cd"+cd,"luyen-tap","index.html"),s=fs.readFileSync(file,"utf8");
+  const m=s.match(/<script type="application\/json" id="slm-(?:cd01|topic)-public-bank">([\s\S]*?)<\/script>/);
+  assert(m,"Written catalog canonical topic "+cd);const payload=JSON.parse(m[1]);
+  const count=Object.values(payload.placements).flat().filter(p=>p.role==="TOPIC_PRACTICE"&&payload.items[p.item_id]?.exercise_type==="WRITTEN").length;
+  if(count)catalog.push({href:"../../chuyen-de/cd"+cd+"/luyen-tap/",num:cd,kind:"Chuyên đề",title:"CĐ"+cd,desc:count+" bài tự luận trong Luyện tập",cta:"Làm bài"});
+ }
+ assert(catalog.length>=18,"Written catalog inventory incomplete");
+ const escaped=JSON.stringify(catalog).replace(/</g,"\\u003c").replace(/>/g,"\\u003e").replace(/&/g,"\\u0026");
+ fs.writeFileSync(file,html.replace("</body>",'<script type="application/json" id="slm-r3-written-catalog">'+escaped+'</script></body>'));
+}
 // Canonical bank UI must load matching assets after publication, even when
 // the browser still has an earlier version cached. Only active CĐ01 routes.
 const bankAssets=["assets/javascripts/thpt-topic01-release-tabs-v1.js","assets/stylesheets/thpt-topic01-release-v1.css"];

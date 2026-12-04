@@ -642,6 +642,7 @@ function bankSelfcheck(root,items,progress,nav,body,controls,prev,next,sgkCollec
  // Keep the Topic-only review CSS out of the SGK END shell.
  if(sgkCollection)root.dataset.sgkBankActive="selfcheck";
  else root.dataset.cd01BankActive="selfcheck";
+ root.dataset.slmR3End="1";nav.dataset.slmR3EndPager="1";body.dataset.slmR3EndBody="1";controls.dataset.slmR3EndControls="1";
  const msg=el("p",skin?skin+"-feedback":"g10sc-notice");msg.setAttribute("role","status");
  const submit=el("button",skin?skin+"-submit "+skin+"-final":"g10sc-button g10sc-final","Nộp bài");submit.type="button";
  const retry=el("button",skin?skin+"-quiz-step":"g10sc-button","Làm lại");retry.type="button";retry.hidden=true;controls.append(submit,retry,msg);
@@ -925,7 +926,8 @@ window.SLMTopicBank=Object.freeze({
  // Canonical IDs are unique across placements; never sum a shared item twice.
  // Skill totals are existing aggregate counters, not a new Mastery algorithm.
  function bankProgress(){
-  if(!/\/thpt-preview\/tien-do\/?$/.test(location.pathname)||!bankPreview())return;
+  const skillMap=/\/thpt-preview\/thu-vien\/ban-do-ky-nang\/?$/.test(location.pathname);
+  if(!skillMap&&(!/\/thpt-preview\/tien-do\/?$/.test(location.pathname)||!bankPreview()))return;
   const article=document.querySelector("article.md-typeset"),writer=window.RoadmapLearnerEvidence,source=document.getElementById("slm-r3-progress-index");
   if(!article||!writer||!source)throw Error("R3_PROGRESS_READ_HOLD");
   if(article.querySelector("[data-slm-r3-progress]"))return;
@@ -995,6 +997,20 @@ window.SLMTopicBank=Object.freeze({
    body.append(table([row(leaf,null)]));panel.append(d);
   }
   panel.append(detail);
+  if(skillMap){
+   const card=el("section","slm-r3-progress-panel");
+   card.append(el("p","","Kỹ năng được trình bày theo kết quả học tập thực tế; chưa có lượt trả lời thì chưa có dữ liệu."));
+   for(const leaf of leaves){
+    const rows=(leaf.skills||[]).map(skill=>{const m=metric(leafEvents(leaf).filter(r=>skill.ids.includes(r.id)),skill.ids),tr=el("tr");tr.append(el("td","",skill.label),el("td","",m.attempts?m.right+"/"+m.attempts:"Chưa có dữ liệu"));return tr});
+    if(!rows.length)continue;
+    const [d,content]=fold(leaf.grade?"Toán "+leaf.grade+" · "+leaf.title:leaf.title,null);
+    content.append(table(rows),btn("Học",leaf.route.replace(/^\.\.\//,"../../")));card.append(d);
+   }
+   panel.replaceChildren(card);
+   const heading=article.querySelector("h1");if(!heading)return;
+   for(const p of [...article.children])if(p.tagName==="P"&&/Sau khi ngân hàng THPT|Hiện chưa có kết quả THPT/.test(p.textContent))p.remove();
+   heading.after(panel);return;
+  }
   const heading=article.querySelector("h1");if(!heading)throw Error("R3_PROGRESS_HEADING_HOLD");
   const intro=heading.nextElementSibling;if(intro?.tagName==="P"&&intro.textContent.includes("tính năng đánh giá chính thức"))intro.remove();heading.after(panel);
  }

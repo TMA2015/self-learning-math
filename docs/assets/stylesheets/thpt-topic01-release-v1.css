@@ -315,3 +315,10 @@ body[data-md-color-scheme="slate"] .md-typeset [data-slm-r3-progress]{--r3-p-sur
 @media(max-width:760px){.slm-r3-progress-summary-grid{grid-template-columns:1fr}.slm-r3-progress-recent{min-height:0}.slm-r3-progress-stats>div{padding:8px}.slm-r3-progress-stats small{font-size:11px}.slm-r3-progress-detail .slm-r3-progress-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.slm-r3-progress-tree{padding-left:4px}.slm-r3-progress-table th,.slm-r3-progress-table td{padding:8px 4px;font-size:12px}}
 
 .slm-r3-progress-detail .slm-r3-progress-fold{margin:8px 0 14px}.slm-r3-progress-detail .slm-r3-progress-fold .slm-r3-progress-table td{font-size:14px;line-height:1.5}
+
+/* R3 public END pager: all native answer, navigation and submit handlers stay. */
+[data-slm-r3-end-pager]{display:flex!important;flex-wrap:wrap!important;gap:6px!important;margin:12px 0 8px!important}
+[data-slm-r3-end-pager] button{min-width:36px!important;min-height:36px!important;padding:6px!important;border:1px solid var(--md-default-fg-color--lightest)!important;border-radius:8px!important;box-shadow:none!important}
+[data-slm-r3-end-pager] button[data-answered=true]:not(.is-current){border-color:var(--md-primary-fg-color)!important}
+[data-slm-r3-end-body]{min-width:0!important;max-width:100%;border-radius:10px!important}
+[data-slm-r3-end-controls]{display:flex;gap:8px;flex-wrap:wrap;align-items:center}

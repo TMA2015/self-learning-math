@@ -18,7 +18,7 @@
  };
  const titleOf=a=>a.querySelector("strong")?.textContent.trim()||"";
  const home=route==="home",program=route==="",sgk=route==="sgk",topics=route==="chuyen-de",library=route==="thu-vien",lab=route==="math-lab",chapter=/^sgk\/(?:lop-1[12]\/)?chuong-[ivx]+$/.test(route);
- if(home||program||sgk||topics||library||lab||chapter||route==="thu-vien/bai-mau-tieu-bieu")article.dataset.slmR3Catalog="1";
+ if(home||program||sgk||topics||library||lab||chapter||route==="thu-vien/bai-mau-tieu-bieu"||route==="thu-vien/tu-luan")article.dataset.slmR3Catalog="1";
  if(home){
   const root=article.querySelector("[data-thpt-r4]"),hero=root?.querySelector(".thpt-r4-home-hero"),grid=root?.querySelector(".thpt-r4-grid"),h=hero?.querySelector("h1");
   const entries=[...grid?.querySelectorAll(":scope > a.thpt-r4-tile")||[]];
@@ -79,6 +79,13 @@
     const skill=[...article.querySelectorAll("a")].find(a=>/ban-do-ky-nang\/?$/.test(a.pathname));
     if(skill&&!grid.contains(skill)){const old=skill.closest("p");grid.append(skill);mark(skill,{num:"▦",kind:"Kỹ năng",title:"Bản đồ kỹ năng",desc:"Kỹ năng đã luyện",cta:"Xem bản đồ"});if(old)old.remove()}
    }
+  }
+ }else if(route==="thu-vien/tu-luan"){
+  const source=document.getElementById("slm-r3-written-catalog");
+  if(source){
+   const rows=JSON.parse(source.textContent),grid=el("div","thpt-r4-grid"),heading=article.querySelector("h1");
+   for(const row of rows){const a=el("a");a.href=row.href;mark(a,row);grid.append(a)}
+   if(heading){heading.after(grid);const old=article.querySelector("[data-thpt-filter-list=written]");if(old){const h=el("h2","","Bài tự luận Chương VI");old.before(h)}}
   }
  }else if(lab){
   const root=article.querySelector("[data-math-lab-catalog]");if(root){
