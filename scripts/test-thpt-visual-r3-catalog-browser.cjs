@@ -26,7 +26,7 @@ try{for(const [route,min] of routes){
   await page.locator("[data-slm-r3-knowledge]").first().waitFor({state:"attached",timeout:20000});
   assert.equal(await page.locator("body[data-slm-r3-shell]").count(),1);
   assert(await page.locator(".md-header").isVisible());
-  for(const theme of ["default","slate"]){await page.locator("body").evaluate((n,t)=>n.setAttribute("data-md-color-scheme",t),theme);assert(await page.locator("article.md-typeset").evaluate(n=>n.scrollWidth<=n.clientWidth+3),route+" content width")}
+  for(const theme of ["default","slate"]){await page.locator("body").evaluate((n,t)=>n.setAttribute("data-md-color-scheme",t),theme);await page.evaluate(async()=>{await document.fonts.ready;if(window.MathJax?.startup?.promise)await window.MathJax.startup.promise;await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))});const g=await page.locator("article.md-typeset").evaluate(n=>({articleWidth:n.clientWidth,articleScroll:n.scrollWidth,viewport:innerWidth,pageScroll:document.documentElement.scrollWidth,wide:[...n.querySelectorAll("*")].filter(x=>x.getClientRects().length&&x.getBoundingClientRect().right>innerWidth+2&&!x.closest(".md-typeset__scrollwrap,mjx-container,.arithmatex,[data-slm-r3-rail],.tabbed-labels")).slice(0,8).map(x=>({tag:x.tagName,cls:x.className?.toString().slice(0,100),right:x.getBoundingClientRect().right}))}));assert(g.pageScroll<=g.viewport+2,route+" viewport overflow "+JSON.stringify(g))}
  }
  for(const route of ["sgk/chuong-iii/tu-kiem-tra-chuong/","sgk/lop-11/chuong-iv/tu-kiem-tra-chuong/","sgk/lop-12/chuong-v/tu-kiem-tra-chuong/","chuyen-de/cd02/tu-kiem-tra/"]){
   assert((await page.goto(new URL("thpt-preview/"+route,base).href,{waitUntil:"domcontentloaded"}))?.ok());

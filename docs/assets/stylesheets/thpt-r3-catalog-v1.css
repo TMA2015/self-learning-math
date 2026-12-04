@@ -44,3 +44,9 @@ body[data-slm-r3-shell] .md-sidebar--secondary{border-left:1px solid var(--r3-li
 body[data-slm-r3-shell] .md-typeset .thpt-g10-example-solution{border:1px solid var(--r3-line)!important;background:var(--r3-tab)!important;border-radius:9px!important;padding:12px 14px!important;margin:12px 0!important;overflow-wrap:anywhere}
 body[data-slm-r3-shell] .md-typeset .thpt-g10-example-solution>:first-child{margin-top:0}
 body[data-slm-r3-shell] .md-typeset .thpt-g10-example-solution>:last-child{margin-bottom:0}
+
+/* Allow the existing lesson panes to shrink; keep wide tables and formulas
+ * individually scrollable rather than clipping mathematical content. */
+body[data-slm-r3-shell] .md-content__inner,body[data-slm-r3-shell] .md-typeset :is(.tabbed-set,.tabbed-content,.tabbed-block,.thpt-r4-screen,.topic01-knowledge-layout){min-width:0;max-width:100%;box-sizing:border-box}
+body[data-slm-r3-shell] .md-typeset :is(.arithmatex,mjx-container[display="true"],.md-typeset__scrollwrap){max-width:100%;overflow-x:auto}
+body[data-slm-r3-shell] .md-typeset :is(.slm-r3-box-body,.thpt-g10-example-solution){min-width:0;overflow-wrap:anywhere}
