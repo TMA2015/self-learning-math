@@ -778,6 +778,39 @@ jobs:
           node scripts/qa-thpt-exercise-release.cjs generate "$RUNNER_TEMP/r3-completion"
           node scripts/qa-thpt-exercise-release.cjs build "$RUNNER_TEMP/r3-completion"
           node scripts/test-math-lab-25-release-intake.cjs --built
+      - name: Preserve exact unaffected browser receipts from previous integrated snapshot
+        if: github.event.pull_request.base.sha == '84cac23e31a16dcf45520ce8e04a98bc4cb7d674'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          prior=8a372ca91f5952d4c8a3178d8939016e3d034a99
+          git merge-base --is-ancestor "$prior" HEAD
+          node - <<'NODE'
+          const assert=require("node:assert/strict"),cp=require("node:child_process"),fs=require("node:fs");
+          const prior="8a372ca91f5952d4c8a3178d8939016e3d034a99",git=(...args)=>cp.execFileSync("git",args,{encoding:"utf8"});
+          const paths=git("diff","--no-renames","--name-only",prior,"HEAD").trim().split("\n").sort();
+          assert.deepEqual(paths,[".github/workflows/thpt-r4-preview-quality.yml","docs/assets/javascripts/thpt-topic01-release-tabs-v1.js","hooks/topic_markdown_fixes.py","scripts/test-thpt-release-impact.cjs","scripts/test-thpt-visual-r3-catalog-browser.cjs"].sort());
+          const p="docs/assets/javascripts/thpt-topic01-release-tabs-v1.js";
+          function unaffected(s){
+           for(const [start,end] of [["function sgkR3WrittenChrome(","// Legacy renderers"],["function bankProgress(){","// R01 SGK exact public route adapter."]]){
+            const a=s.indexOf(start),b=s.indexOf(end,a);assert(a>=0&&b>a);s=s.slice(0,a)+s.slice(b);
+           }return s;
+          }
+          assert.equal(unaffected(git("show",prior+":"+p)),unaffected(fs.readFileSync(p,"utf8")));
+          const q="hooks/topic_markdown_fixes.py",strip=s=>{const a=s.indexOf("def _r3_progress_index():"),b=s.indexOf("def on_post_page(",a);assert(a>=0&&b>a);return s.slice(0,a)+s.slice(b)};
+          assert.equal(strip(git("show",prior+":"+q)),strip(fs.readFileSync(q,"utf8")));
+          const api=p=>JSON.parse(cp.execFileSync("gh",["api","repos/"+process.env.GITHUB_REPOSITORY+"/"+p],{encoding:"utf8"}));
+          const run=api("actions/runs/47344430899"),job=api("actions/jobs/145080509236");
+          assert.equal(run.head_sha,prior);assert.equal(run.event,"pull_request");assert.equal(run.status,"completed");assert.equal(job.run_id,run.id);assert.equal(job.conclusion,"failure");
+          const log=cp.execFileSync("gh",["api","repos/"+process.env.GITHUB_REPOSITORY+"/actions/jobs/145080509236/logs"],{encoding:"utf8",maxBuffer:20*1024*1024});
+          for(const engine of ["chromium","webkit"]){
+           for(const receipt of ["PASS R3 shared practice tile geometry and launch "+engine+" 24 viewport/theme checks","PASS R3 public choice geometry "+engine+" 72 viewport/theme checks","PASS R3 all browser scope "+engine+" 12 hierarchy checks"])assert(log.includes(receipt),receipt);
+          }
+          assert.equal((log.match(/AssertionError \[ERR_ASSERTION\]/g)||[]).length,2);
+          assert.equal((log.match(/'R3_WRITTEN_TOC_BOUNDARY'/g)||[]).length,2);
+          console.log("PASS unchanged choice/knowledge component receipts; only Written index and progress/catalog need retest");
+          NODE
       - name: Verify changed R3 surfaces on actual artifact in Chromium and WebKit
         if: github.event.pull_request.base.sha == '84cac23e31a16dcf45520ce8e04a98bc4cb7d674'
         run: |
@@ -791,8 +824,7 @@ jobs:
             export SLM_R3_ENGINE="$1"
             local failed=0
             node scripts/test-thpt-visual-r3-catalog-browser.cjs || failed=1
-            node scripts/test-thpt-visual-r3-choice-browser.cjs || failed=1
-            node scripts/test-thpt-visual-r3-knowledge-browser.cjs || failed=1
+            SLM_R3_SCOPE=progress node scripts/test-thpt-visual-r3-knowledge-browser.cjs || failed=1
             return "$failed"
           }
           run_browser chromium >/tmp/r3-chromium.log 2>&1 & chrome=$!

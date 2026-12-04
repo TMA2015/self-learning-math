@@ -1364,7 +1364,7 @@ function proveSgkEndEvidence(out){
  * Changed release routing metadata is separately verified on the PR. */
 const R3_ACCEPTED="ed66331fbaf87216b94a423f58105eca288c175f",R3_BASE="b596f9f3150c4dcd893416f28e0f68f485edc580";
 const R3_RELEASE_META=new Set(["scripts/test-thpt-release-impact.cjs",".github/workflows/deploy.yml",".github/workflows/thpt-r4-preview-quality.yml",".github/workflows/thpt-topic-rw1-math-qa.yml",".github/workflows/thpt-topic01-source-locked-release-qa.yml",".github/workflows/math-lab-25-release-intake-qa.yml",".github/workflows/thpt-scoped-release-qa.yml"]);
-const R3_COMPLETION_BASE="84cac23e31a16dcf45520ce8e04a98bc4cb7d674",R3_COMPLETION_PRODUCT="787fa5b561a288c5fbdfa3a3a00d2608d40721a0";
+const R3_COMPLETION_BASE="84cac23e31a16dcf45520ce8e04a98bc4cb7d674",R3_COMPLETION_PRODUCT="70340bc8ae0a00452966b32661811fdbecdd0711";
 const R3_COMPLETION_META=new Set(["scripts/test-thpt-release-impact.cjs",".github/workflows/thpt-r4-preview-quality.yml"]);
 function r3AcceptedProduct(base,files){
  if(base!==R3_BASE&&base!==R3_COMPLETION_BASE)return false;
