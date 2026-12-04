@@ -519,17 +519,28 @@ function sgkR3WrittenChrome(article,jobs){
  }
  nav.dataset.slmR3WrittenToc="1";nav.replaceChildren(title,list);
 }
+// Legacy renderers have theme-specific !important rules. Own only the
+// approved color properties of marked controls, using CSS state variables
+// rather than a second tab controller or a copied selection state.
+function r3RailColors(rail){
+ for(const control of rail.querySelectorAll(":scope > label,:scope > button")){
+  control.style.setProperty("background","var(--r3-tab-control-bg, transparent)","important");
+  control.style.setProperty("color","var(--r3-tab-control-ink, var(--r3-tab-muted))","important");
+  control.style.setProperty("border-color","var(--r3-tab-control-line, transparent)","important");
+  control.style.setProperty("font-weight","var(--r3-tab-control-weight, 500)","important");
+ }
+}
 function sgkR3TabRail(article){
  const set=article.querySelector(":scope > .tabbed-set"),rail=set?.querySelector(":scope > .tabbed-labels");
  const inputs=[...(set?.querySelectorAll(':scope > input[type="radio"]')||[])],labels=[...(rail?.querySelectorAll(":scope > label")||[])];
  const names=["Khám phá kiến thức","Kiến thức SGK","Ví dụ","Lỗi thường gặp"];
  if(inputs.length!==4||labels.length!==4||!labels.every((l,i)=>l.htmlFor===inputs[i].id&&l.textContent.trim()===names[i]))return;
- set.dataset.slmR3SgkTabs="1";rail.dataset.slmR3TabRail="primary";
+ set.dataset.slmR3SgkTabs="1";rail.dataset.slmR3TabRail="primary";r3RailColors(rail);
 }
 function r3TopicKnowledge(root){
  if(!/^CD(?:0[1-9]|1[0-9]|2[0-2])$/.test(bankTopic))return;
  for(const rail of root.querySelectorAll(".thpt-r4-knowledge-tabs")){
-  if(rail.children.length>1)rail.dataset.slmR3TabRail=rail.classList.contains("thpt-r4-knowledge-subtabs")?"secondary":"primary";
+  if(rail.children.length>1){rail.dataset.slmR3TabRail=rail.classList.contains("thpt-r4-knowledge-subtabs")?"secondary":"primary";r3RailColors(rail);}
  }
  const boxes=[...root.querySelectorAll(bankTopic==="CD01"?"[data-topic01-callout]":"[data-topic-w1-callout]")];
  const titles=["Nhận biết mệnh đề và mệnh đề chứa biến","Phủ định đúng nghĩa","Điều kiện cần, đủ và kéo theo","Hai chiều của tương đương","Lượng từ mọi và tồn tại","Phần tử, tập con, hai tập bằng nhau","Giao và hợp tập hợp","Hiệu của hai tập hợp","Tập bù theo vũ trụ U","Khoảng và dấu ngoặc","Đếm phần hợp không lặp","Mệnh đề và tập hợp"];
