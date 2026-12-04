@@ -63,6 +63,11 @@ jobs:
              grep -Fxq 'impact=SCOPED_SHARED_BANK_RELEASE' "$GITHUB_OUTPUT"; then
             echo "deploy=true" >> "$GITHUB_OUTPUT"
             echo "Exact #1150 deploy-only recovery; verify unchanged product and actual 10/10 PR QA" >> "$GITHUB_STEP_SUMMARY"
+          elif [[ "$classification" == "NO_DEPLOY_METADATA_ONLY" && "$BEFORE_SHA" == "4307768fdd30c8cd4707804d723be6174209074f" ]] &&
+             grep -Fxq 'reason=OWNER_1091_R3_VERIFIED_BATCH' "$GITHUB_OUTPUT" &&
+             grep -Fxq 'impact=SCOPED_SHARED_BANK_RELEASE' "$GITHUB_OUTPUT"; then
+            echo "deploy=true" >> "$GITHUB_OUTPUT"
+            echo "Exact #1158 recovery: verify prior product, browser and PR receipts before publication" >> "$GITHUB_STEP_SUMMARY"
           elif [[ "$classification" == "DEPLOY_REQUIRED" ]]; then
             echo "deploy=true" >> "$GITHUB_OUTPUT"
             echo "Site/runtime or unknown files changed: retain ALL existing deploy gates" >> "$GITHUB_STEP_SUMMARY"
@@ -1024,14 +1029,7 @@ jobs:
             git fetch --no-tags origin "$PR_HEAD"
             test "$(git rev-parse "$PR_HEAD^{tree}")" = "$(git rev-parse "$GITHUB_SHA^{tree}")"
             gh api "repos/$GITHUB_REPOSITORY/actions/runs?head_sha=$PR_HEAD&event=pull_request&per_page=100" > "$RUNNER_TEMP/r3-runs.json"
-            PR_HEAD="$PR_HEAD" node - "$RUNNER_TEMP/r3-runs.json" <<'NODE'
-          const a=require(process.argv[2]).workflow_runs,assert=require("node:assert/strict"),latest=new Map();
-          for(const r of a.filter(r=>r.head_sha===process.env.PR_HEAD&&r.event==="pull_request").sort((a,b)=>b.id-a.id))if(!latest.has(r.name))latest.set(r.name,r);
-          for(const name of ["Roadmap PR Quality","THPT Safe Main Push Deploy Scope QA (no deploy)","Scoped SGK Lesson Release QA (no deploy)","THPT R4 MkDocs Preview QA (no deploy)","THPT Shared Bank Topic Intake (no deploy)","THPT Topic Knowledge shared math and tab QA (no deploy)","THPT Topic01 source-locked release QA (NO DEPLOY)","Math Lab 25 RELEASE intake QA (NO DEPLOY)"])assert(latest.get(name)?.conclusion==="success",name);
-          for(const r of latest.values())assert(r.status==="completed"&&r.conclusion==="success",r.name);
-          const run=latest.get("THPT R4 MkDocs Preview QA (no deploy)"),jobs=JSON.parse(require("node:child_process").execFileSync("gh",["api","repos/"+process.env.GITHUB_REPOSITORY+"/actions/runs/"+run.id+"/jobs?per_page=100"],{encoding:"utf8"})).jobs;
-          assert(jobs.some(j=>j.name==="R3 exact accepted product and protected contract"&&j.conclusion==="success"));
-          NODE
+            PR_HEAD="$PR_HEAD" node scripts/test-thpt-release-impact.cjs --prove-r3-pr-file "$RUNNER_TEMP/r3-runs.json"
           elif [[ "${{ needs.release-scope.outputs.reason }}" == "OWNER_1091_G12_GOLDEN_PARITY" ]]; then
             node scripts/test-thpt-release-impact.cjs --prove-g12-golden-parity
             gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/pulls" > "$RUNNER_TEMP/parity-pr.json"
