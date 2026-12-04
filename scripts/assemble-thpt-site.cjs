@@ -124,6 +124,46 @@ for(const route of bankRoutes){
  fs.writeFileSync(p,output,"utf8");
 }
 console.log("PASS bank asset cache version: "+bankRoutes.length+" routes");
+// R3 written index is a read-only navigation projection of actual assembled
+// consumers. No copy of exercise bodies, answers, keys or canonical IDs.
+const writtenIndex=[];
+const seenWritten=new Set();
+const progressHtml=fs.readFileSync(path.join(target,"tien-do/index.html"),"utf8");
+const progressData=JSON.parse(progressHtml.match(/<script type="application\/json" id="slm-r3-progress-index">([\s\S]*?)<\/script>/)[1]);
+const publicPayload=html=>{const m=html.match(/<script type="application\/json" id="slm-(?:sgk|cd01|topic)-public-bank">([\s\S]*?)<\/script>/);return m?JSON.parse(m[1]):null};
+const consumeWritten=(route,kind,number,title)=>{
+ const html=fs.readFileSync(path.join(target,route,"index.html"),"utf8"),raw=publicPayload(html);if(!raw)return;
+ const ids=new Set(Object.values(raw.placements||{}).flat().filter(p=>raw.items[p.item_id]?.exercise_type==="WRITTEN").map(p=>p.item_id));
+ Object.values(raw.written_records||{}).forEach(q=>{if(q.exercise_type==="WRITTEN")ids.add(q.item_id)});
+ const namespace=kind==="Chuyên đề"?route.split("/")[1]:kind;
+ const fresh=[...ids].filter(id=>!seenWritten.has(namespace+":"+id));
+ if(!fresh.length)return;
+ fresh.forEach(id=>seenWritten.add(namespace+":"+id));writtenIndex.push({route:"../../"+route+"/",kind,number,title,count:fresh.length});
+};
+for(const entry of fs.readdirSync(path.join(target,"thu-vien"),{withFileTypes:true}).filter(e=>e.isDirectory()&&e.name.startsWith("tu-luan-")).sort((a,b)=>a.name.localeCompare(b.name))){
+ const route="thu-vien/"+entry.name,html=fs.readFileSync(path.join(target,route,"index.html"),"utf8"),raw=publicPayload(html);if(!raw?.grade)continue;
+ const heading=html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)?.[1].replace(/<[^>]*>/g,"").trim()||"Chương "+raw.chapter.slice(2);
+ consumeWritten(route,"SGK · Toán "+raw.grade,raw.chapter.slice(2),heading.replace(/^Tự luận Toán \d+\s*·\s*/u,""));
+}
+for(const g of progressData.sgk)for(const ch of g.chapters.filter(c=>/^CH[IVX]+$/.test(c.key))){
+ const route="sgk/"+(g.grade===10?"":"lop-"+g.grade+"/")+"chuong-"+ch.key.slice(2).toLowerCase()+"/luyen-tap";
+ if(fs.existsSync(path.join(target,route,"index.html")))consumeWritten(route,"SGK · Toán "+g.grade,ch.key.slice(2),ch.title);
+}
+for(const t of progressData.topic)consumeWritten("chuyen-de/"+t.key.toLowerCase()+"/luyen-tap","Chuyên đề",t.key.slice(2),t.title);
+assert(writtenIndex.length>=22&&writtenIndex.every(r=>r.count>0),"Written navigation inventory");
+const writtenIndexPage=path.join(target,"thu-vien/tu-luan/index.html");
+const writtenIndexHtml=fs.readFileSync(writtenIndexPage,"utf8");
+fs.writeFileSync(writtenIndexPage,writtenIndexHtml.replace("</body>",'<script type="application/json" id="slm-r3-written-index">'+JSON.stringify(writtenIndex).replace(/</g,"\\u003c")+'</script></body>'),"utf8");
+const skillPage=path.join(target,"thu-vien/ban-do-ky-nang/index.html");
+let skillHtml=fs.readFileSync(skillPage,"utf8");
+assert(skillHtml.includes('id="slm-r3-progress-index"'),"Missing skill read-only projection");
+for(const asset of bankAssets){
+ const attr=asset.endsWith(".js")?"src":"href",version=assetVersion(asset),rx=new RegExp('('+attr+'="[^"]*'+asset.replaceAll(".","\\.")+')(?:\\?v=[a-f0-9]{16})?"',"g");
+ assert.equal([...skillHtml.matchAll(rx)].length,1,"Skill map asset "+asset);
+ skillHtml=skillHtml.replace(rx,(_,prefix)=>prefix+'?v='+version+'"');
+}
+fs.writeFileSync(skillPage,skillHtml,"utf8");
+console.log("PASS R3 written catalog and skill projection "+writtenIndex.length+" actual routes");
 for(const p of [
  "thpt-preview/index.html","thpt-preview/home/index.html",
  "thpt-preview/sgk/chuong-vi/bai-15/index.html",

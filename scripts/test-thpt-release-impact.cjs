@@ -1365,16 +1365,18 @@ function proveSgkEndEvidence(out){
 const R3_ACCEPTED="ed66331fbaf87216b94a423f58105eca288c175f",R3_BASE="b596f9f3150c4dcd893416f28e0f68f485edc580";
 const R3_RELEASE_META=new Set(["scripts/test-thpt-release-impact.cjs",".github/workflows/deploy.yml",".github/workflows/thpt-r4-preview-quality.yml",".github/workflows/thpt-topic-rw1-math-qa.yml",".github/workflows/thpt-topic01-source-locked-release-qa.yml",".github/workflows/math-lab-25-release-intake-qa.yml",".github/workflows/thpt-scoped-release-qa.yml"]);
 const R3_NEXT_BASE="84cac23e31a16dcf45520ce8e04a98bc4cb7d674",R3_NEXT_ACCEPTED="b698c9e88f3cd550fb58d6dbc16131b1adb00653",R3_NEXT_META=new Set(["scripts/test-thpt-release-impact.cjs",".github/workflows/math-lab-25-release-intake-qa.yml"]);
+const R3_FINAL_BASE="9c01578549c9e12d1a4b963ac341081e0ab115b4",R3_FINAL_ACCEPTED="adb16b6de121d30cf85055a2d0ce3992bb40160d",R3_FINAL_META=new Set(["scripts/test-thpt-release-impact.cjs"]);
+function r3ExactMetadata(delta,metadata){return delta.length===metadata.size&&new Set(delta).size===metadata.size&&delta.every(p=>metadata.has(p))}
 function r3AcceptedProduct(base,files){
- const accepted=base===R3_BASE?R3_ACCEPTED:base===R3_NEXT_BASE?R3_NEXT_ACCEPTED:null;
- const metadata=base===R3_BASE?R3_RELEASE_META:R3_NEXT_META;
+ const accepted=base===R3_BASE?R3_ACCEPTED:base===R3_NEXT_BASE?R3_NEXT_ACCEPTED:base===R3_FINAL_BASE?R3_FINAL_ACCEPTED:null;
+ const metadata=base===R3_BASE?R3_RELEASE_META:base===R3_NEXT_BASE?R3_NEXT_META:R3_FINAL_META;
  if(!accepted)return false;
  const cp=require("node:child_process"),git=(...a)=>cp.execFileSync("git",a,{encoding:"utf8"}).trim();
  try{
   git("merge-base","--is-ancestor",accepted,"HEAD");
   const delta=git("diff","--no-renames","--name-only",accepted,"HEAD").split("\n").filter(Boolean);
   const full=git("diff","--no-renames","--name-only",base,"HEAD").split("\n").filter(Boolean).sort();
-  return delta.length===metadata.size&&delta.every(p=>metadata.has(p))&&JSON.stringify(full)===JSON.stringify([...files].sort());
+  return r3ExactMetadata(delta,metadata)&&JSON.stringify(full)===JSON.stringify([...files].sort());
  }catch(e){return false}
 }
 function proveR3AcceptedRelease(){
@@ -1383,7 +1385,9 @@ function proveR3AcceptedRelease(){
  const files=git("diff","--no-renames","--name-only",base,"HEAD").split("\n").filter(Boolean);
  assert(r3AcceptedProduct(base,files),"R3 exact accepted product/routing boundary failed");
  const api=p=>JSON.parse(cp.execFileSync("gh",["api","repos/"+process.env.GITHUB_REPOSITORY+"/"+p],{encoding:"utf8"}));
- const receipts=base===R3_NEXT_BASE?[
+ const receipts=base===R3_FINAL_BASE?[
+  [47357545455,R3_FINAL_ACCEPTED,145125993283,["Verify exact final catalog shell delta","Build actual assembled product and check canonical scoring contract","Catalog and native shell actual browser QA","Progress detail actual browser QA only"]]
+ ]:base===R3_NEXT_BASE?[
   [47351796580,R3_NEXT_ACCEPTED,145105879186,["Verify exact final catalog shell delta","Build actual assembled product and check canonical scoring contract","Catalog and native shell actual browser QA","Progress detail actual browser QA only"]]
  ]:[
   [47332304522,"4b29d2f248ffaf60aaad565e414ee8cbfc3cb572",145038769430,["Verify exact isolated pilot scope and unchanged Math Lab engine","Build actual assembled product and check canonical scoring contract","Targeted real browser checks (choice and hierarchy only)"]],
@@ -1403,7 +1407,7 @@ function classify(paths,{manual=false,base="",prIntake=false,sgkPilot=false,sgkP
  if(!files.length)return {impact:"FULL",full_suite:"true",changed_lessons:"",reason:"EMPTY_DIFF"};
  if(files.some(x=>x.includes("..")||x.includes("\\")||x.startsWith("/")))
   return {impact:"FULL",full_suite:"true",changed_lessons:"",reason:"UNSAFE_PATH"};
- if(r3Verified&&(base===R3_BASE||base===R3_NEXT_BASE))return {impact:"SCOPED_SHARED_BANK_RELEASE",full_suite:"false",changed_lessons:"",reason:"OWNER_1091_R3_VERIFIED_BATCH"};
+ if(r3Verified&&(base===R3_BASE||base===R3_NEXT_BASE||base===R3_FINAL_BASE))return {impact:"SCOPED_SHARED_BANK_RELEASE",full_suite:"false",changed_lessons:"",reason:"OWNER_1091_R3_VERIFIED_BATCH"};
  if(sgkProductRelease&&base==="e29ff0e16f18981d7453e12502196054c1ea8197"&&files.includes(".github/workflows/deploy.yml")&&files.includes("scripts/qa-thpt-exercise-release.cjs")&&require("./qa-thpt-exercise-release.cjs").acceptsPaths(files))
   return {impact:"SCOPED_SHARED_BANK_RELEASE",full_suite:"false",changed_lessons:"",reason:"OWNER_1091_SGK_PRODUCT_RELEASE"};
  if(sgkPilot&&files.includes("scripts/qa-thpt-exercise-release.cjs")&&require("./qa-thpt-exercise-release.cjs").acceptsPaths(files))
@@ -1638,6 +1642,15 @@ function isSgkSourceOnlyQA(files,result){
  ].includes(p));
 }
 function selfTest(){
+ const finalMeta=[...R3_FINAL_META],finalReason="OWNER_1091_R3_VERIFIED_BATCH";
+ assert(r3ExactMetadata(finalMeta,R3_FINAL_META));
+ for(const delta of [[],[...finalMeta,...finalMeta],[...finalMeta,"docs/assets/javascripts/learner-evidence-v1.js"],["mkdocs.yml"],["docs/assets/data/assessment/private.json"]])assert(!r3ExactMetadata(delta,R3_FINAL_META));
+ const finalPaths=[...finalMeta,"docs/assets/javascripts/thpt-r3-catalog-v1.js"];
+ assert.equal(classify(finalPaths,{base:R3_FINAL_BASE,r3Verified:true}).reason,finalReason);
+ assert.notEqual(classify(finalPaths,{base:R3_FINAL_BASE}).reason,finalReason);
+ assert.notEqual(classify(finalPaths,{base:"wrong",r3Verified:true}).reason,finalReason);
+ assert.equal(classify(finalPaths,{base:R3_FINAL_BASE,r3Verified:true,manual:true}).impact,"FULL");
+ assert.equal(classify([...finalPaths,"../private"],{base:R3_FINAL_BASE,r3Verified:true}).impact,"FULL");
  const parity=[...G12_PARITY_FILES];assert.equal(classify(parity,{base:G12_PARITY_BASE}).reason,"OWNER_1091_G12_GOLDEN_PARITY");assert.notEqual(classify(parity.slice(1),{base:G12_PARITY_BASE}).reason,"OWNER_1091_G12_GOLDEN_PARITY");assert.notEqual(classify(parity,{base:"wrong"}).reason,"OWNER_1091_G12_GOLDEN_PARITY");assert.equal(classify(parity,{base:G12_PARITY_BASE,manual:true}).impact,"FULL");for(const p of ["docs/assets/javascripts/learner-evidence-v1.js","docs/assets/data/assessment/private.json","mkdocs.yml"])assert.notEqual(classify([...parity,p],{base:G12_PARITY_BASE}).reason,"OWNER_1091_G12_GOLDEN_PARITY");
  const supp=[...SUPPLEMENT_PARITY_FILES];assert.equal(classify(supp,{base:SUPPLEMENT_PARITY_BASE}).reason,"OWNER_1091_G12_GOLDEN_PARITY");assert.notEqual(classify(supp.slice(1),{base:SUPPLEMENT_PARITY_BASE}).reason,"OWNER_1091_G12_GOLDEN_PARITY");assert.notEqual(classify(supp,{base:G12_PARITY_BASE}).reason,"OWNER_1091_G12_GOLDEN_PARITY");assert.equal(classify(supp,{base:SUPPLEMENT_PARITY_BASE,manual:true}).impact,"FULL");for(const p of ["docs/assets/javascripts/learner-evidence-v1.js","docs/assets/data/assessment/private.json","mkdocs.yml"])assert.notEqual(classify([...supp,p],{base:SUPPLEMENT_PARITY_BASE}).reason,"OWNER_1091_G12_GOLDEN_PARITY");
  const gov=[...GOVERNANCE_20261128];

@@ -239,6 +239,7 @@ async function checkR3Rail(rail,selected){
    assert.equal(await metric("sgk","ratio"),"1/1");assert.equal(await metric("topic","ratio"),"0/1");
    assert((await progress.innerText()).includes("1 lượt trả lời trước đây"));
    assert.equal(await progress.locator("details[open]").count(),0);
+   await progress.locator("summary").filter({hasText:/^Theo Chuyên đề$/}).click();
    const topicFold=progress.locator("details").filter({has:page.locator("summary").filter({hasText:shared.topic.title})}).last();
    await topicFold.locator(":scope > summary").click();await topicFold.locator("button.slm-r3-progress-link").click();
    await progress.locator(".slm-r3-progress-detail").waitFor({state:"visible"});
@@ -251,6 +252,15 @@ async function checkR3Rail(rail,selected){
     await page.locator("body").evaluate((n,t)=>n.setAttribute("data-md-color-scheme",t),theme);
     assert(await progress.evaluate(n=>n.scrollWidth<=n.clientWidth+2));
    }
+   assert.equal(await page.evaluate(()=>localStorage.getItem(window.RoadmapLearnerEvidence.storageKey)),fixture);
+   assert((await page.goto(new URL("thpt-preview/thu-vien/ban-do-ky-nang/",base).href,{waitUntil:"domcontentloaded"}))?.ok());
+   const map=page.locator("[data-slm-r3-progress]");await map.waitFor({state:"visible"});
+   assert.equal(await map.locator("details[open]").count(),0);
+   await map.locator("summary").filter({hasText:/^Theo Chuyên đề$/}).click();
+   const mapTopic=map.locator("details").filter({has:page.locator("summary").filter({hasText:shared.topic.title})}).last();
+   await mapTopic.locator(":scope > summary").click();
+   for(const name of expected)assert((await mapTopic.innerText()).includes(name));
+   assert((await mapTopic.innerText()).includes("0/1"));
    assert.equal(await page.evaluate(()=>localStorage.getItem(window.RoadmapLearnerEvidence.storageKey)),fixture);
    await page.evaluate(v=>{const k=window.RoadmapLearnerEvidence.storageKey;if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)},original);
    console.log("PASS R3 progress actual shared membership, distinct receipt attribution, legacy preservation, no writes "+engine+" "+width);

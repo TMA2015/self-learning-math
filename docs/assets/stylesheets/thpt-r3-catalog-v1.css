@@ -35,3 +35,30 @@ body[data-slm-r3-shell] [data-slm-r3-catalog] [data-slm-r3-topic-list]>details>s
 body[data-slm-r3-shell] [data-slm-r3-catalog] .ml-section-head{grid-column:1/-1;font-size:18px}
 body[data-slm-r3-shell] [data-slm-r3-catalog] nav.thpt-r4-lesson-tabs>a{min-height:42px!important;background:var(--r3-surface)!important;border:1px solid var(--r3-line)!important;border-radius:8px!important;color:var(--r3-primary)!important;font-size:14px!important}
 @media(max-width:760px){body[data-slm-r3-shell] [data-slm-r3-catalog] h1{font-size:24px!important}body[data-slm-r3-shell] [data-slm-r3-catalog] :is(.thpt-r4-grid,.library-topic-grid,.math-library-entry-grid,.ml-grid),body[data-slm-r3-shell] [data-slm-r3-catalog] [data-slm-r3-topic-list]{grid-template-columns:minmax(0,1fr)!important}body[data-slm-r3-shell] [data-slm-r3-catalog-card]{min-height:156px!important}body[data-slm-r3-shell] [data-slm-r3-catalog-card] .slm-r3-catalog-head{min-height:0}}
+
+/* Native header: approved neutral top bar, original logo, theme, search,
+ * menu, TOC and 6+1 launcher controls preserved. */
+body[data-slm-r3-shell] .md-header{
+ --md-primary-bg-color:var(--r3-ink);--md-primary-bg-color--light:var(--r3-muted);
+ background:var(--r3-surface)!important;color:var(--r3-ink)!important;border-bottom:1px solid var(--r3-line);box-shadow:none!important;
+}
+body[data-slm-r3-shell] .md-header__title{color:var(--r3-strong)!important;font-weight:650!important;font-size:16px!important;letter-spacing:0!important}
+body[data-slm-r3-shell] .md-header__button:not(.md-logo){color:var(--r3-ink)!important}
+body[data-slm-r3-shell] .md-header__button svg{fill:currentColor}
+body[data-slm-r3-shell] .md-header .md-search__input{background:var(--r3-tab);color:var(--r3-ink)}
+body[data-slm-r3-shell] .md-header .md-search__input::placeholder{color:var(--r3-muted)}
+body[data-slm-r3-shell] .md-tabs{background:var(--r3-surface)!important;color:var(--r3-ink)!important;border-bottom:1px solid var(--r3-line)}
+body[data-slm-r3-shell] .md-tabs__link{color:var(--r3-ink)!important}
+body[data-slm-r3-shell] .md-tabs__link--active{color:var(--r3-primary)!important}
+body[data-slm-r3-shell] .md-typeset .thpt-g10-example-solution{background:var(--r3-tab)!important;border:1px solid var(--r3-line)!important;border-radius:9px!important;padding:12px 14px!important;margin:12px 0!important;color:var(--r3-ink)!important;min-width:0!important}
+body[data-slm-r3-shell] .md-typeset .thpt-g10-example-solution>:last-child{margin-bottom:0!important}
+body[data-slm-r3-shell] .md-typeset [data-slm-r3-end-pager]{display:flex!important;gap:6px!important;flex-wrap:wrap!important;margin:12px 0 8px!important}
+body[data-slm-r3-shell] .md-typeset [data-slm-r3-end-pager]>button{box-sizing:border-box!important;min-width:36px!important;min-height:36px!important;padding:6px!important;border:1px solid var(--r3-line)!important;border-radius:8px!important;background:var(--r3-surface)!important;color:var(--r3-primary)!important;font-size:14px!important;line-height:1.4!important}
+body[data-slm-r3-shell] .md-typeset [data-slm-r3-end-pager]>button[data-answered=true]{border-color:var(--r3-primary)!important}
+body[data-slm-r3-shell] .md-typeset [data-slm-r3-end-pager]>button[aria-current=true]{background:var(--r3-active)!important;border-color:var(--r3-primary)!important;font-weight:650!important}
+body[data-slm-r3-shell] .md-typeset [data-slm-r3-end-question]{background:var(--r3-surface)!important;border:1px solid var(--r3-line)!important;border-radius:10px!important;padding:16px!important;margin:0 0 14px!important;min-width:0!important}
+body[data-slm-r3-shell] .md-typeset [data-slm-r3-end-actions]{display:flex!important;gap:12px!important;flex-wrap:wrap!important;margin:14px 0!important}
+body[data-slm-r3-shell] .md-typeset [data-slm-r3-end-step]{min-height:42px!important;border:1px solid var(--r3-line)!important;border-radius:8px!important;background:var(--r3-surface)!important;color:var(--r3-primary)!important;padding:8px 13px!important}
+body[data-slm-r3-shell] .md-typeset .slm-r3-progress-table th:first-child{width:50%}
+body[data-slm-r3-shell] .md-typeset .slm-r3-progress-panel>details{width:100%;box-sizing:border-box}
+@media(max-width:760px){body[data-slm-r3-shell] .md-header__title{font-size:13px!important}body[data-slm-r3-shell] .md-typeset [data-slm-r3-end-question]{padding:12px!important}}

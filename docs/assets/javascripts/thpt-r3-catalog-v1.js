@@ -51,6 +51,12 @@
    const title=txt(a,"strong"),lesson=/^Bài (\d+)\s*[·.—]\s*(.+)$/u.exec(title);
    tile(a,txt(a,":scope > span"),lesson?"Bài "+lesson[1]:"",lesson?lesson[2]:title,lesson?"Kiến thức":txt(a,"small"),lesson?"Học":txt(a,"em").replace(/\s*→$/,"")||"Mở");
   }
+ }else if(route==="thu-vien/tu-luan"){
+  const source=document.getElementById("slm-r3-written-index");if(!source)return;mark();
+  const rows=JSON.parse(source.textContent),grid=el("div","thpt-r4-grid"),heading=article.querySelector("h1");
+  grid.dataset.slmR3WrittenIndex="1";
+  for(const entry of rows){const a=el("a","thpt-r4-tile");a.href=entry.route;tile(a,entry.number,entry.kind,entry.title,entry.count+" bài tự luận","Làm bài");grid.append(a)}
+  heading.after(grid);
  }else if(route==="thu-vien"||route==="thu-vien/bai-mau-tieu-bieu"){
   const grid=article.querySelector(".math-library-entry-grid");if(!grid)return;mark();const library=route==="thu-vien";
   const as=[...grid.querySelectorAll(":scope > a")];as.forEach((a,i)=>tile(a,i?"✦":"≡",library?(i?"Bài mẫu":"Tự luận"):"Bài mẫu",library?(i?"Bài mẫu tiêu biểu":"Bài tập tự luận"):txt(a,"strong"),library?(i?"Bài mỏ neo":"SGK và Chuyên đề"):txt(a,"span"),i||!library?"Xem mẫu":"Làm bài"));
