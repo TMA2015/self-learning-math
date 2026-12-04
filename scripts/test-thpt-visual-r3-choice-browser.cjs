@@ -201,7 +201,9 @@ async function geometry(group){
     await page.setViewportSize({width,height:900});
     await summary.scrollIntoViewIfNeeded();
     await summary.waitFor({state:"visible"});
-    assert(await summary.evaluate(n=>n.getBoundingClientRect().height>=42 && Math.abs(n.getBoundingClientRect().width-n.parentElement.getBoundingClientRect().width)<2),"R3 full-width native reveal");
+    await summary.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
+    const revealGeometry=await summary.evaluate(n=>{const r=n.getBoundingClientRect(),p=n.parentElement.getBoundingClientRect(),s=getComputedStyle(n);return {height:r.height,width:r.width,parentWidth:p.width,minHeight:s.minHeight,cssWidth:s.width,boxSizing:s.boxSizing}});
+    assert(revealGeometry.height>=42&&Math.abs(revealGeometry.width-revealGeometry.parentWidth)<2,"R3 full-width native reveal "+JSON.stringify({lesson,engine,width,revealGeometry}));
     await summary.click();
     assert(await details.evaluate(d=>d.open),"open existing self-check");
     const answers=details.locator("ol > li");assert.equal(await answers.count(),3);

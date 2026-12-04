@@ -175,7 +175,7 @@ body[data-md-color-scheme="slate"] .md-typeset [data-slm-application="1"]{--slm-
  border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;padding:0!important;margin:10px 0 0!important;min-width:0;
 }
 .md-typeset [data-slm-static-application="1"] > details.question > summary{
- display:flex!important;align-items:center;justify-content:center;box-sizing:border-box;min-height:42px;min-width:0;margin:0!important;padding:7px 8px!important;border:1px solid var(--slm-app-line)!important;border-radius:8px!important;background:var(--slm-app-bg)!important;color:var(--slm-app-ink)!important;font-size:13px!important;line-height:1.4!important;font-weight:600!important;text-align:center;overflow-wrap:anywhere;
+ display:flex!important;align-items:center;justify-content:center;box-sizing:border-box!important;min-height:42px!important;width:100%!important;max-width:none!important;min-width:0!important;margin:0!important;padding:7px 8px!important;border:1px solid var(--slm-app-line)!important;border-radius:8px!important;background:var(--slm-app-bg)!important;color:var(--slm-app-ink)!important;font-size:13px!important;line-height:1.4!important;font-weight:600!important;text-align:center;overflow-wrap:anywhere;
 }
 .md-typeset [data-slm-static-application="1"] > details.question > summary::before,.md-typeset [data-slm-static-application="1"] > details.question > summary::after{display:none!important}
 .md-typeset [data-slm-static-application="1"] > details.question[open] > summary{background:var(--slm-app-header)!important;border-color:var(--slm-app-ink)!important}
