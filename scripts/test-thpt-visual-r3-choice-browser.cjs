@@ -135,6 +135,41 @@ async function geometry(group){
    assert.equal(await readEvidence(page),before,spec[0]+" layout/selection must not create evidence");
    if(spec[2]==="end")assert.equal(await target.locator("[data-cd01-bank-review]").count(),0,spec[0]+" no pre-submit answer");
   }
+  // SGK discovery placement: use the real tab controls, not a hidden DOM count.
+  // All previously approved IDs remain canonical and appear only in Discovery.
+  for(const [lesson,ids] of [[5,["01","02","03","04","05","11"]],[6,["06","07","10","08","09"]]]){
+   await page.setViewportSize({width:1440,height:900});
+   assert((await page.goto(new URL("thpt-preview/sgk/chuong-iii/bai-"+lesson+"/",base).href,{waitUntil:"domcontentloaded"}))?.ok());
+   const cards=page.locator("[data-sgk-first-try]");
+   await page.locator('[data-sgk-bank-ready="1"]').waitFor({state:"attached",timeout:20000});
+   const expected=ids.map(n=>"THPT-G10-CHIII-TRY"+n);
+   assert.deepEqual(await cards.evaluateAll(ns=>ns.map(n=>n.dataset.sgkFirstTry)),expected,"B"+lesson+" FirstTry identity/order");
+   const tab=name=>page.locator(".tabbed-labels label").filter({hasText:new RegExp("^"+name+"$")}).first();
+   const discovery=tab("Khám phá kiến thức"),knowledge=tab("Kiến thức SGK");
+   await discovery.click();
+   const prior=await readEvidence(page);
+   for(const width of [390,820,1440]){
+    await page.setViewportSize({width,height:900});
+    assert.equal(await cards.filter({visible:true}).count(),ids.length,"B"+lesson+" all FirstTry in Discovery "+width);
+    for(const card of await cards.all()){
+     const group=card.locator(groupSelector);await mathReady(group);
+     const g=await geometry(group);
+     assert([1,2,4].includes(g.cols)&&g.cols===g.policy&&!g.outside&&!g.clip&&!g.overlaps&&!g.pageOverflow,"B"+lesson+" "+width+" "+JSON.stringify(g));
+     assert.equal(await card.locator("input").count(),4);
+    }
+    if(lesson===6){
+     const figure=page.locator('img[src*="G10_B06_SURVEY_RIGHT_TRIANGLE_R01.svg"]');
+     assert.equal(await figure.count(),1);
+     assert(await figure.isVisible(),"survey figure visible in Discovery");
+     assert(await page.locator('[data-sgk-first-try="THPT-G10-CHIII-TRY10"]').evaluate((card,img)=>!!(card.compareDocumentPosition(img)&Node.DOCUMENT_POSITION_FOLLOWING),await figure.elementHandle()),"survey answer figure follows the exercise");
+    }
+   }
+   const chosen=cards.first().locator("input").first();await chosen.check();
+   await knowledge.click();assert.equal(await cards.filter({visible:true}).count(),0,"B"+lesson+" no duplicated FirstTry in Knowledge");
+   await discovery.click();assert(await chosen.isChecked(),"tab roundtrip preserves selection");
+   assert.equal(await readEvidence(page),prior,"no recorded attempt before submit");
+   console.log("PASS R3 SGK Discovery placement B"+lesson+" "+engine+" "+ids.length+" canonical items");
+  }
   // Same approved tile geometry for ordinary SGK and Topic hubs.
   const hubs=[
    ["sgk/chuong-iii/luyen-tap/","THPT-G10-B05-C01"],
