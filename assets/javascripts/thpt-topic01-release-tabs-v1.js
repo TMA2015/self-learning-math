@@ -484,7 +484,7 @@ function r3KnowledgeShell(box,kind,type,label,source){
  for(const p of [...body.children])if(p.matches("p")&&!p.textContent.trim()&&!p.children.length)p.remove();
  box.append(header,body);
 }
-const r3Kinds={"khái niệm":["definition","Khái niệm"],"định nghĩa":["definition","Định nghĩa"],"tính chất":["rule","Tính chất"],"tính chất thừa nhận":["rule","Tính chất thừa nhận"],"cách xác định":["rule","Cách xác định"],"chú ý":["recap","Chú ý"],"định lý":["rule","Định lý"],"định lí":["rule","Định lý"],"quy tắc":["rule","Quy tắc"],"phương pháp":["rule","Phương pháp"],"công thức":["formula","Công thức"],"hệ thức":["formula","Hệ thức"],"kiến thức cần ghi nhớ":["recap","Kiến thức cần nhớ"],"kiến thức cần nhớ":["recap","Kiến thức cần nhớ"],"ghi nhớ":["recap","Kiến thức cần nhớ"],"lưu ý":["recap","Lưu ý"]};
+const r3Kinds={"khái niệm":["definition","Khái niệm"],"định nghĩa":["definition","Định nghĩa"],"tính chất":["rule","Tính chất"],"tính chất thừa nhận":["rule","Tính chất thừa nhận"],"cách xác định":["rule","Cách xác định"],"chú ý":["recap","Chú ý"],"định lý":["rule","Định lý"],"định lí":["rule","Định lý"],"quy tắc":["rule","Quy tắc"],"phương pháp":["rule","Phương pháp"],"công thức":["formula","Công thức"],"hệ thức":["formula","Hệ thức"],"kí hiệu":["formula","Kí hiệu"],"ký hiệu":["formula","Ký hiệu"],"kiến thức":["recap","Kiến thức"],"quy tắc kiểm tra":["rule","Quy tắc kiểm tra"],"kiến thức cần ghi nhớ":["recap","Kiến thức cần nhớ"],"kiến thức cần nhớ":["recap","Kiến thức cần nhớ"],"ghi nhớ":["recap","Kiến thức cần nhớ"],"lưu ý":["recap","Lưu ý"]};
 function r3ExplicitKnowledge(box){
  const label=box.querySelector(":scope > strong:first-child,:scope > p:first-child > strong:first-child");
  const first=label?.firstChild;
@@ -500,6 +500,25 @@ function r3ExplicitKnowledge(box){
  r3KnowledgeShell(box,role[0],role[1],label,source);
  return true;
 }
+// Legacy SGK semantic cards already carry a reviewed semantic class or
+// explicit heading. Preserve title nodes and all formula/body nodes.
+function sgkR3LegacyKnowledge(box){
+ const label=box.querySelector(":scope > strong:first-child,:scope > p:first-child > strong:first-child");
+ const source=label?.textContent.trim();if(!source)return false;
+ const text=source.replace(/[.:]\s*$/u,""),bare=r3Kinds[text.toLocaleLowerCase("vi")];
+ let role=bare;
+ if(!role){
+  const prefix=Object.keys(r3Kinds).sort((a,b)=>b.length-a.length).find(k=>text.toLocaleLowerCase("vi").startsWith(k+" "));
+  role=prefix?r3Kinds[prefix]:box.matches(".thpt-r4-key-formula")?["formula","Công thức"]:box.matches(".thpt-r4-concept-card")?["definition","Khái niệm"]:box.matches(".thpt-r4-rule-card")?["rule","Tính chất"]:box.matches(".thpt-r4-recap-card")?["recap","Kiến thức cần nhớ"]:null;
+ }
+ if(!role)return false;
+ if(bare&&!label.children.length){
+  const pane=box.closest(".tabbed-block");const hs=[...pane?.querySelectorAll("h3,h4")||[]].filter(h=>h.compareDocumentPosition(box)&Node.DOCUMENT_POSITION_FOLLOWING&&!h.querySelector("mjx-container,.arithmatex"));
+  const title=hs.at(-1)?.textContent.trim().replace(/^\d+(?:\.\d+)*\.?\s*/u,"");
+  if(title)label.textContent=title;
+ }
+ r3KnowledgeShell(box,role[0],role[1],label,source);return true;
+}
 // R3 tab chrome is only a visual adapter of the existing native controls.
 // R3 Written: the canonical placement order is the learner-visible number.
  // Reuse the existing Material TOC, linking existing canonical card anchors.
@@ -507,8 +526,15 @@ function r3ExplicitKnowledge(box){
 function sgkR3WrittenChrome(article,jobs){
  const nav=document.querySelector('.md-sidebar--secondary .md-nav--secondary');
  if(!nav||!jobs.length)return;
- const cards=[...article.querySelectorAll("[data-thpt-written-canonical]")];
- if(cards.length!==jobs.length||jobs.some(({p,card,h},i)=>cards[i]!==card||!card.id||!Number.isInteger(p.order)||p.order<1||!h))throw Error("R3_WRITTEN_TOC_BOUNDARY");
+ const allCards=[...article.querySelectorAll("[data-thpt-written-canonical]")];
+ const jobCards=new Set(jobs.map(j=>j.card)),extras=allCards.filter(card=>!jobCards.has(card));
+ // The mixed library landing has two legacy illustrations outside the bank.
+ // Preserve their content and anchors without inventing placement numbers.
+ const legacyLanding=/\/thpt-preview\/thu-vien\/tu-luan\/(?:index\.html)?$/.test(location.pathname);
+ const legacyAnchors=new Map([["HPT-WRI-DEMO-01","tu-luan-thuong-demo"],["HPT-WRI-DEMO-ANCHOR-01","bai-mo-neo-demo"]]);
+ const validExtras=legacyLanding?extras.length===legacyAnchors.size&&new Set(extras.map(n=>n.dataset.thptWrittenCanonical)).size===legacyAnchors.size&&extras.every(n=>legacyAnchors.get(n.dataset.thptWrittenCanonical)===n.id):extras.length===0;
+ const cards=allCards.filter(card=>jobCards.has(card));
+ if(!validExtras||cards.length!==jobs.length||jobs.some(({p,card,h},i)=>cards[i]!==card||!card.id||document.getElementById(card.id)!==card||!Number.isInteger(p.order)||p.order<1||!h))throw Error("R3_WRITTEN_TOC_BOUNDARY");
  const title=el("label","md-nav__title","Mục lục");title.htmlFor="__toc";title.prepend(el("span","md-nav__icon md-icon"));
  const list=el("ul","md-nav__list");list.dataset.mdComponent="toc";list.setAttribute("data-md-scrollfix","");
  for(const {p,card,h} of jobs){
@@ -630,6 +656,9 @@ function bankKnowledge(root){
  }
 }
 function bankSelfcheck(root,items,progress,nav,body,controls,prev,next,sgkCollection=null,skin=null,rows=null,retainedWritten=[]){
+ // Approved END presentation only; original controls, submission and review.
+ root.dataset.slmR3End="1";nav.dataset.slmR3EndPager="1";body.dataset.slmR3EndQuestion="1";controls.dataset.slmR3EndActions="1";
+ prev.dataset.slmR3EndStep="1";next.dataset.slmR3EndStep="1";
  let cursor=0,answers={},drafts={},submission=bankSubmissionId(),result=null;
  const writtenById=new Map(retainedWritten.map(q=>[q.item_id,q])),rowById=new Map((rows||[]).map(p=>[p.item_id,p]));
  const optional=q=>sgkCollection==="SGK:G12:CHV:SELF_CHECK"&&rowById.get(q.item_id)?.optional===true;
@@ -925,7 +954,8 @@ window.SLMTopicBank=Object.freeze({
  // Canonical IDs are unique across placements; never sum a shared item twice.
  // Skill totals are existing aggregate counters, not a new Mastery algorithm.
  function bankProgress(){
-  if(!/\/thpt-preview\/tien-do\/?$/.test(location.pathname)||!bankPreview())return;
+  const skillMap=/\/thpt-preview\/thu-vien\/ban-do-ky-nang\/?$/.test(location.pathname);
+  if(!skillMap&&!/\/thpt-preview\/tien-do\/?$/.test(location.pathname))return;
   const article=document.querySelector("article.md-typeset"),writer=window.RoadmapLearnerEvidence,source=document.getElementById("slm-r3-progress-index");
   if(!article||!writer||!source)throw Error("R3_PROGRESS_READ_HOLD");
   if(article.querySelector("[data-slm-r3-progress]"))return;
@@ -949,7 +979,7 @@ window.SLMTopicBank=Object.freeze({
   const accuracy=m=>m.attempts?Math.round(100*m.right/m.attempts)+"%":"—";
   const leafEvents=leaf=>scoped.filter(r=>r.leaf===leaf);
   const lessonEvents=(leaf,lesson)=>leafEvents(leaf).filter(r=>lesson.ids.includes(r.id)&&(leaf.lessons||[]).filter(l=>l.ids.includes(r.id)).length===1);
-  const btn=(label,href)=>{const a=el("a","slm-r3-progress-cta",label);a.href=href;return a};
+  const btn=(label,href)=>{const a=el("a","slm-r3-progress-cta",label);a.href=skillMap?"../../"+href.replace(/^\.\.\//,""):href;return a};
   const stats=values=>{const node=el("div","slm-r3-progress-stats");for(const [key,label,value] of values){const cell=el("div");cell.dataset.progressMetric=key;cell.append(el("small","",label),el("strong","",String(value)));node.append(cell)}return node};
   const panel=el("section","slm-r3-progress");panel.dataset.slmR3Progress="1";
   const grid=el("div","slm-r3-progress-summary-grid"),detail=el("div","slm-r3-progress-detail-slot");
@@ -973,8 +1003,30 @@ window.SLMTopicBank=Object.freeze({
    card.append(btn("Học",group.route));detail.replaceChildren(card);card.focus({preventScroll:true});card.scrollIntoView({block:"start"});
   };
   const fold=(title,subtitle)=>{const d=el("details","slm-r3-progress-fold"),summary=el("summary","",title),body=el("div","slm-r3-progress-tree");if(subtitle)summary.append(el("small","slm-r3-progress-count",subtitle));d.append(summary,body);return [d,body]};
-  const row=(leaf,lesson)=>{const group=lesson||leaf,m=metric(lesson?lessonEvents(leaf,lesson):leafEvents(leaf),group.ids),tr=el("tr"),td=el("td"),b=el("button","slm-r3-progress-link",group.title);b.type="button";b.onclick=()=>detailView(leaf,lesson);td.append(b);tr.append(td,el("td","",m.right+"/"+m.attempts));return tr};
-  const table=rows=>{const node=el("table","slm-r3-progress-table"),head=el("thead"),tr=el("tr"),body=el("tbody");tr.append(el("th","","Nội dung"),el("th","","Lượt đúng / Lượt trả lời"));head.append(tr);body.append(...rows);node.append(head,body);return node};
+  const row=(leaf,lesson)=>{const group=lesson||leaf,m=metric(lesson?lessonEvents(leaf,lesson):leafEvents(leaf),group.ids),tr=el("tr"),td=el("td"),b=el("button","slm-r3-progress-link",group.title);b.type="button";b.onclick=()=>detailView(leaf,lesson);td.append(b);tr.append(td,el("td","",m.done+"/"+m.total),el("td","",m.right+"/"+m.attempts));return tr};
+  const table=rows=>{const node=el("table","slm-r3-progress-table"),head=el("thead"),tr=el("tr"),body=el("tbody");tr.append(el("th","","Nội dung"),el("th","","Câu đã làm"),el("th","","Lượt đúng / Lượt trả lời"));head.append(tr);body.append(...rows);node.append(head,body);return node};
+  if(skillMap){
+   // Same exact source-backed index and receipt attribution as Progress.
+   for(const [path,title] of [["sgk","Theo SGK"],["topic","Theo Chuyên đề"]]){
+    const [outer,body]=fold(title,"");
+    for(const leaf of leaves.filter(c=>c.path===path)){
+     const [d,content]=fold((leaf.grade?"Lớp "+leaf.grade+" · ":"")+leaf.title,"");
+     const tab=el("table","slm-r3-progress-table"),thead=el("thead"),hr=el("tr"),tbody=el("tbody");
+     hr.append(el("th","","Kỹ năng / nội dung"),el("th","","Trạng thái"));thead.append(hr);tab.append(thead,tbody);
+     const events=leafEvents(leaf),covered=new Set();
+     for(const skill of leaf.skills||[]){
+      skill.ids.forEach(id=>covered.add(id));const m=metric(events.filter(e=>skill.ids.includes(e.id)),skill.ids),tr=el("tr");
+      tr.append(el("td","",skill.title),el("td","",m.attempts?m.right+"/"+m.attempts+" lượt đúng":"Chưa có dữ liệu"));tbody.append(tr);
+     }
+     const unnamed=events.filter(e=>!covered.has(e.id));if(unnamed.length){const m=metric(unnamed,[]),tr=el("tr");tr.append(el("td","","Nội dung chưa có tên kỹ năng"),el("td","",m.right+"/"+m.attempts+" lượt đúng"));tbody.append(tr)}
+     if(!tbody.children.length)content.append(el("p","","Chưa có dữ liệu chi tiết."));else content.append(tab);
+     content.append(btn("Học",leaf.route));body.append(d);
+    }panel.append(outer);
+   }
+   const heading=article.querySelector("h1");if(!heading)throw Error("R3_SKILL_MAP_HEADING");
+   for(const p of article.querySelectorAll(":scope > p"))if(/vị trí giữ lại|Hiện chưa có kết quả THPT/u.test(p.textContent))p.remove();
+   heading.after(panel);return;
+  }
   for(const [path,title,denom] of [["sgk","Tiến độ theo SGK",79],["topic","Tiến độ theo Chuyên đề",22]]){
    const group=leaves.filter(c=>c.path===path),events=scoped.filter(r=>r.leaf.path===path),ids=[...new Set(group.flatMap(c=>c.ids))],m=metric(events,ids),done=path==="sgk"?group.reduce((n,c)=>n+(c.lessons||[]).filter(l=>lessonEvents(c,l).length).length,0):group.filter(c=>leafEvents(c).length).length;
    const recent=events.filter(r=>r.time!==null).sort((a,b)=>b.time-a.time)[0];let target=recent?.leaf;
@@ -985,20 +1037,19 @@ window.SLMTopicBank=Object.freeze({
   panel.append(grid,el("p","","Các lượt làm có thông tin hành trình được tính riêng theo SGK và Chuyên đề. Kết quả của bài dùng chung không được tự gán sang hành trình còn lại. Kết quả theo bài SGK chỉ hiện khi xác định được một bài liên quan trong chương."));
   const legacy=[...allIds].reduce((n,id)=>n+Math.max(0,num(data.questions[id]?.attempted)-(attributed.get(id)||0)),0);
   if(legacy)panel.append(el("p","","Có "+legacy+" lượt trả lời trước đây chưa xác định được hành trình; các kết quả này vẫn được lưu."));
-  panel.append(el("h2","","Kết quả theo SGK"));
+  const hierarchy=el("section","slm-r3-progress-panel");hierarchy.append(el("h2","","Tiến độ chi tiết"));const [sgkFold,sgkTree]=fold("Theo SGK",""),[topicFold,topicTree]=fold("Theo Chuyên đề","");
   for(const g of index.sgk){
    const gs=leaves.filter(c=>c.grade===g.grade),[d,body]=fold("Lớp "+g.grade,gs.reduce((n,c)=>n+leafEvents(c).length,0)+" lượt trả lời");
    for(const leaf of gs){
     const m=metric(leafEvents(leaf),leaf.ids),[cd,content]=fold(leaf.title,m.right+"/"+m.attempts+" lượt đúng");
     content.append(table([row(leaf,null),...(leaf.lessons||[]).map(l=>row(leaf,l))]));body.append(cd);
-   }panel.append(d);
+   }sgkTree.append(d);
   }
-  panel.append(el("h2","","Kết quả theo Chuyên đề"));
   for(const leaf of leaves.filter(c=>c.path==="topic")){
    const m=metric(leafEvents(leaf),leaf.ids),[d,body]=fold(leaf.title,m.right+"/"+m.attempts+" lượt đúng");
-   body.append(table([row(leaf,null)]));panel.append(d);
+   body.append(table([row(leaf,null)]));topicTree.append(d);
   }
-  panel.append(detail);
+  hierarchy.append(sgkFold,topicFold);panel.append(hierarchy,detail);
   const heading=article.querySelector("h1");if(!heading)throw Error("R3_PROGRESS_HEADING_HOLD");
   const intro=heading.nextElementSibling;if(intro?.tagName==="P"&&intro.textContent.includes("tính năng đánh giá chính thức"))intro.remove();heading.after(panel);
  }
@@ -1195,7 +1246,7 @@ function initSgkBank(){
  // retain their existing view until mapped against the actual knowledge.
  if(/^bai-\d+$/.test(part)){
   sgkR3TabRail(article);
-  for(const box of article.querySelectorAll(".thpt-r4-knowledge-conclusion:not([data-slm-r3-knowledge]),.thpt-r4-key-formula:not([data-slm-r3-knowledge])"))r3ExplicitKnowledge(box);
+  for(const box of article.querySelectorAll(".thpt-r4-knowledge-conclusion:not([data-slm-r3-knowledge]),.thpt-r4-key-formula:not([data-slm-r3-knowledge])"))if(!r3ExplicitKnowledge(box))sgkR3LegacyKnowledge(box);
  }
  if(grade===10&&chapter==="CHVI"&&["bai-17","bai-18"].includes(part))sgkStaticApplicationGroup(article);
  article.dataset.sgkBankReady="1";
