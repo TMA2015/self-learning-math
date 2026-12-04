@@ -226,6 +226,23 @@ async function checkR3Rail(rail,selected){
    const metric=(path,key)=>summary(path).locator('[data-progress-metric="'+key+'"] strong').textContent();
    const catalog=await page.locator("#slm-r3-progress-index").evaluate(n=>JSON.parse(n.textContent));
    assert.equal(catalog.sgk.flatMap(g=>g.chapters.flatMap(c=>c.lessons)).length,79);assert.equal(catalog.topic.length,22);
+   if(process.env.SLM_R3_LABELS==="1"){
+    for(const g of catalog.sgk)for(const c of g.chapters){
+     const covered=new Set(c.skills.flatMap(s=>s.ids));assert(c.ids.every(id=>covered.has(id)),g.grade+":"+c.key+" missing skill label");
+    }
+    await progress.locator("summary").filter({hasText:/^Theo SGK$/}).click();
+    const gradeFold=progress.locator("details").filter({has:page.locator("summary").filter({hasText:/^Lớp 10/})}).last();
+    await gradeFold.locator(":scope > summary").click();
+    const chapter=catalog.sgk[0].chapters.find(c=>c.key==="CHVI");
+    const chapterFold=gradeFold.locator("details").filter({has:page.locator("summary").filter({hasText:chapter.title})}).last();
+    await chapterFold.locator(":scope > summary").click();
+    await chapterFold.locator("button.slm-r3-progress-link").filter({hasText:chapter.title}).click();
+    const detail=progress.locator(".slm-r3-progress-detail");await detail.waitFor({state:"visible"});
+    await detail.locator("summary").click();
+    const names=await detail.locator("tbody tr td:first-child").allTextContents();
+    assert.deepEqual(names,chapter.skills.map(s=>s.title));assert(names.includes("Tập xác định của hàm số"));
+    await page.reload({waitUntil:"domcontentloaded"});await progress.waitFor({state:"visible"});
+   }
    const shared=catalog.sgk.flatMap(g=>g.chapters.map(c=>({...c,grade:g.grade}))).flatMap(c=>c.lessons.flatMap(l=>l.ids.map(id=>({id,c,l,topic:catalog.topic.find(t=>t.ids.includes(id))})))).find(x=>x.topic);
    assert(shared,"canonical shared item needed for attribution regression");
    const original=await page.evaluate(()=>{const key=window.RoadmapLearnerEvidence.storageKey,previous=localStorage.getItem(key);localStorage.removeItem(key);return previous});
@@ -256,6 +273,15 @@ async function checkR3Rail(rail,selected){
    assert((await page.goto(new URL("thpt-preview/thu-vien/ban-do-ky-nang/",base).href,{waitUntil:"domcontentloaded"}))?.ok());
    const map=page.locator("[data-slm-r3-progress]");await map.waitFor({state:"visible"});
    assert.equal(await map.locator("details[open]").count(),0);
+   if(process.env.SLM_R3_LABELS==="1"){
+    await map.locator("summary").filter({hasText:/^Theo SGK$/}).click();
+    for(const g of catalog.sgk)for(const c of g.chapters){
+     const leaf=map.locator("details").filter({has:page.locator("summary").filter({hasText:"Lớp "+g.grade+" · "+c.title})}).last();
+     assert.deepEqual(await leaf.locator("tbody tr td:first-child").allTextContents(),c.skills.map(s=>s.title),g.grade+":"+c.key);
+    }
+    await map.locator("summary").filter({hasText:/^Theo SGK$/}).click();
+    console.log("PASS R3 all SGK named skill rows rendered in map "+engine+" "+width);
+   }
    await map.locator("summary").filter({hasText:/^Theo Chuyên đề$/}).click();
    const mapTopic=map.locator("details").filter({has:page.locator("summary").filter({hasText:shared.topic.title})}).last();
    await mapTopic.locator(":scope > summary").click();
