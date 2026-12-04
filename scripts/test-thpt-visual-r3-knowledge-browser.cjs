@@ -6,6 +6,7 @@ const base=new URL(process.env.SLM_R3_BASE||"http://127.0.0.1:8765/");
 assert(["127.0.0.1","localhost","[::1]"].includes(base.hostname)&&base.protocol==="http:");
 const engine=process.env.SLM_R3_ENGINE||"chromium";assert(["chromium","webkit"].includes(engine));
 const scope=process.env.SLM_R3_SCOPE||"all";assert(["all","progress"].includes(scope));
+const widths=process.env.SLM_R3_WIDTH? [Number(process.env.SLM_R3_WIDTH)]:[390,820,1440];assert(widths.every(w=>[390,820,1440].includes(w)));
 const specs=[
  {cd:"02",group:"1",outcome:"TOP02-O01",item:"THPT-TOP02-KFT01",anchor:"11-bien-oi-bat-phuong-trinh",title:"Biến đổi bất phương trình",links:["THPT-TOP02-ADD01"]},
  {cd:"18",group:"8",outcome:"TOP18-O23",item:"THPT-TOP18-T23",anchor:"81-mat-cat-va-khoang-cach-en-mat-cau",title:"Mặt cắt và khoảng cách đến mặt cầu",links:["THPT-G12-B14-C07","THPT-TOP18-P23"]}
@@ -33,7 +34,7 @@ async function checkR3Rail(rail,selected){
 }
 (async()=>{
  const browser=await ({chromium,webkit}[engine]).launch({headless:true});let checks=0;
- try{for(const width of [390,820,1440]){
+ try{for(const width of widths){
   const ctx=await browser.newContext({viewport:{width,height:900}});
   try{
    await ctx.route("**/*",r=>{
@@ -263,7 +264,10 @@ async function checkR3Rail(rail,selected){
    assert.equal(await progress.locator(".slm-r3-progress-detail [data-progress-metric=attempts] strong").textContent(),"1");
    const skillFold=progress.locator(".slm-r3-progress-detail details");assert.equal(await skillFold.evaluate(n=>n.open),false);await skillFold.locator("summary").click();
    assert(await skillFold.locator("table tr").count()>=2);assert(!/\b(?:TOP\d\d-O\d\d|G1[012]-[A-Z0-9_-]+)\b/.test(await skillFold.innerText()));
-   const expected=shared.topic.skills.filter(s=>s.ids.includes(shared.id)).map(s=>s.title);for(const name of expected)assert((await skillFold.innerText()).includes(name));
+   const expected=shared.topic.skills.filter(s=>s.ids.includes(shared.id)).map(s=>s.title);
+   // Assert actual visible rows and exact label text; innerText on the whole
+   // expanded fold can insert layout-dependent line breaks in WebKit.
+   for(const name of expected){const cell=skillFold.locator("tbody tr td:first-child").filter({hasText:name});await cell.waitFor({state:"visible"});assert.equal(await cell.textContent(),name);assert.equal(await cell.locator("..").locator("td").last().textContent(),"0/1");}
 
    for(const theme of ["default","slate"]){
     await page.locator("body").evaluate((n,t)=>n.setAttribute("data-md-color-scheme",t),theme);
@@ -285,7 +289,7 @@ async function checkR3Rail(rail,selected){
    await map.locator("summary").filter({hasText:/^Theo Chuyên đề$/}).click();
    const mapTopic=map.locator("details").filter({has:page.locator("summary").filter({hasText:shared.topic.title})}).last();
    await mapTopic.locator(":scope > summary").click();
-   for(const name of expected)assert((await mapTopic.innerText()).includes(name));
+   for(const name of expected){const cell=mapTopic.locator("tbody tr td:first-child").filter({hasText:name});await cell.waitFor({state:"visible"});assert.equal(await cell.textContent(),name);assert.equal(await cell.locator("..").locator("td").last().textContent(),"0/1 lượt đúng");}
    assert((await mapTopic.innerText()).includes("0/1"));
    assert.equal(await page.evaluate(()=>localStorage.getItem(window.RoadmapLearnerEvidence.storageKey)),fixture);
    await page.evaluate(v=>{const k=window.RoadmapLearnerEvidence.storageKey;if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)},original);
