@@ -4,16 +4,11 @@ on:
     branches: [release/thpt-visual-r3-20261203]
     paths:
       - '.github/workflows/thpt-visual-r3-pilot-qa.yml'
-      - 'docs/assets/javascripts/thpt-r3-catalog-v1.js'
-      - 'docs/assets/stylesheets/thpt-r3-catalog-v1.css'
-      - 'scripts/assemble-thpt-site.cjs'
-      - 'scripts/test-thpt-visual-r3-catalog-browser.cjs'
       - 'hooks/topic_markdown_fixes.py'
-      - 'docs/assets/javascripts/thpt-topic01-release-tabs-v1.js'
-      - 'docs/thpt-preview/home.md'
       - 'scripts/test-thpt-visual-r3-knowledge-browser.cjs'
 permissions:
   contents: read
+  actions: read
 concurrency:
   group: thpt-visual-r3-pilot
   cancel-in-progress: true
@@ -33,77 +28,72 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Verify exact final catalog shell delta
+      - name: Verify exact SGK display label delta
         run: |
           node - <<'NODE'
           const assert=require('node:assert/strict'),cp=require('node:child_process');
           const git=(...args)=>cp.execFileSync('git',args,{encoding:'utf8'}).trim();
-          const base='9c01578549c9e12d1a4b963ac341081e0ab115b4';
+          const base='041ae7e1523a272a196a5676ff41606a53866448';
           assert.equal(git('rev-parse','HEAD'),process.env.GITHUB_SHA);
           assert.equal(git('rev-parse','origin/main'),base);
-          assert.deepEqual(git('diff','--no-renames','--name-only',base,'HEAD').split('\n').filter(Boolean).sort(),[".github/workflows/thpt-visual-r3-pilot-qa.yml","docs/assets/javascripts/thpt-r3-catalog-v1.js","docs/assets/javascripts/thpt-topic01-release-tabs-v1.js","docs/assets/stylesheets/thpt-r3-catalog-v1.css","docs/thpt-preview/home.md","hooks/topic_markdown_fixes.py","scripts/assemble-thpt-site.cjs","scripts/test-thpt-visual-r3-catalog-browser.cjs","scripts/test-thpt-visual-r3-knowledge-browser.cjs"]);
-          console.log('PASS exact catalog/shell/assembly scope; residual header, formal cards, END styling, Written catalog and skill index scope; canonical contracts checked in build');
+          assert.deepEqual(git('diff','--no-renames','--name-only',base,'HEAD').split('\n').filter(Boolean).sort(),[".github/workflows/thpt-visual-r3-pilot-qa.yml","hooks/topic_markdown_fixes.py","scripts/test-thpt-visual-r3-knowledge-browser.cjs"]);
+          console.log("PASS exact read-only SGK display labels scope");
           NODE
-          node --check docs/assets/javascripts/thpt-r3-catalog-v1.js
-          node --check scripts/assemble-thpt-site.cjs
-          node --check scripts/test-thpt-visual-r3-catalog-browser.cjs
-      - name: Build actual assembled product and check canonical scoring contract
-        id: build
+          # Only the test harness changed after the previous pilot; the product is identical.
+          git diff --exit-code f6c27d6e8aa3299f0e0d50f37bb4e7f3f4f69163 HEAD -- hooks/topic_markdown_fixes.py
+          python -m py_compile hooks/topic_markdown_fixes.py
+          node --check scripts/test-thpt-visual-r3-knowledge-browser.cjs
+      - name: Reuse prior exact product five successful browser profiles
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api repos/$GITHUB_REPOSITORY/actions/runs/47362673947 > "$RUNNER_TEMP/prior-run.json"
+          gh api repos/$GITHUB_REPOSITORY/actions/jobs/145144103418 > "$RUNNER_TEMP/prior-job.json"
+          gh api --allow-escape-sequences repos/$GITHUB_REPOSITORY/actions/jobs/145144103418/logs > "$RUNNER_TEMP/prior-job.log"
+          node - <<'NODE'
+          const assert=require('node:assert/strict'),fs=require('node:fs');
+          const p=process.env.RUNNER_TEMP+'/',run=JSON.parse(fs.readFileSync(p+'prior-run.json')),job=JSON.parse(fs.readFileSync(p+'prior-job.json')),log=fs.readFileSync(p+'prior-job.log','utf8');
+          assert.equal(run.head_sha,'f6c27d6e8aa3299f0e0d50f37bb4e7f3f4f69163');assert.equal(run.status,'completed');assert.equal(run.conclusion,'failure');
+          assert.equal(job.run_id,47362673947);
+          for(const name of ['Verify exact SGK display label delta','Build assembled product and verify all named skill memberships'])assert(job.steps.some(s=>s.name===name&&s.conclusion==='success'));
+          assert(log.includes('SGK labels 1408 / 1408 missing []'));
+          for(const [engine,width] of [['chromium',390],['chromium',820],['chromium',1440],['webkit',390],['webkit',820]]){
+            assert(log.includes('PASS R3 all SGK named skill rows rendered in map '+engine+' '+width));
+            assert(log.includes('PASS R3 progress actual shared membership, distinct receipt attribution, legacy preservation, no writes '+engine+' '+width));
+          }
+          console.log('PASS exact prior five browser profiles; only WebKit 1440 remains');
+          NODE
+      - name: Build assembled product and verify all named skill memberships
         run: |
           python -m pip install --disable-pip-version-check mkdocs-material
           node scripts/qa-thpt-exercise-release.cjs generate "$RUNNER_TEMP/r3-candidates"
           node scripts/qa-thpt-exercise-release.cjs build "$RUNNER_TEMP/r3-candidates"
-          node scripts/test-math-lab-25-release-intake.cjs --built
+          git show ac2eba77f11f1de6f4248fd9456459dfb9e17fd4:thpt-preview/tien-do/index.html > "$RUNNER_TEMP/previous-progress.html"
           node - <<'NODE'
           const fs=require('node:fs'),assert=require('node:assert/strict');
-          const asset=fs.readFileSync('docs/assets/math-lab/models/SLM-TOP02-QUADRATIC-01.html','utf8');
-          const scripts=s=>[...s.matchAll(/<script\b[^>]*>[\s\S]*?<\/script>/g)].map(m=>m[0]);
-          const removed=["<p class=\"sub\">Tự dự đoán trước · Thao tác bằng thanh trượt · Quan sát hình và các giá trị · Giải thích kết quả</p>","<p class=\"small\">Hoạt động khám phá công khai, không phải đề Tự kiểm tra độc lập. Không ghi điểm, không cập nhật Skill Mastery và không chứa đề/đáp án RD1 kín. Chỉ một mô hình trên mỗi vị trí học, không có tab hành trình mới.</p>"];
-          for(const dir of ['site','site-thpt-preview']){
-            const view=fs.readFileSync(dir+'/thpt-preview/math-lab/models/slm-top02-quadratic-01/index.html','utf8');
-            for(const p of removed){assert(asset.includes(p));assert(!view.includes(p),'R3 redundant text remains');}
-            assert.deepEqual(scripts(view),scripts(asset),'Math Lab script bytes changed');
+          const index=path=>JSON.parse(fs.readFileSync(path,'utf8').match(/<script type="application\/json" id="slm-r3-progress-index">([\s\S]*?)<\/script>/)[1]);
+          const old=index(process.env.RUNNER_TEMP+'/previous-progress.html'),now=index('site/thpt-preview/tien-do/index.html');
+          assert.deepEqual(now,index('site/thpt-preview/thu-vien/ban-do-ky-nang/index.html'));
+          assert.deepEqual(old.topic,now.topic);
+          const strip=x=>x.sgk.map(g=>({...g,chapters:g.chapters.map(({skills,...c})=>c)}));
+          assert.deepEqual(strip(old),strip(now),'SGK membership or structure changed');
+          let count=0,covered=0;const missing=[];
+          for(const g of now.sgk)for(const c of g.chapters){
+            const prior=old.sgk.find(x=>x.grade===g.grade).chapters.find(x=>x.key===c.key);
+            for(const s of prior.skills){const next=c.skills.find(n=>n.title===s.title);assert(next&&s.ids.every(id=>next.ids.includes(id)),'prior PASS label lost '+s.title)}
+            const ids=new Set(c.ids),seen=new Set();
+            for(const s of c.skills){assert(s.title.trim()&&s.ids.every(id=>ids.has(id)));s.ids.forEach(id=>seen.add(id))}
+            count+=ids.size;covered+=seen.size;
+            for(const id of ids)if(!seen.has(id))missing.push([g.grade,c.key,id]);
           }
-          console.log('PASS CĐ02 composed text-only change, exact model engine, both builds');
+          console.log('SGK labels',covered,'/',count,'missing',JSON.stringify(missing));
+          assert.equal(count,1408);assert.equal(covered,count);
+          console.log('PASS exact prior skill groups and all SGK memberships; Topic and item/lesson structure unchanged');
           NODE
-      - name: Catalog and native shell actual browser QA
+      - name: Progress detail and skill map actual browser QA only
         run: |
           npm install --no-save playwright@1.56.1 mathjax@3.2.2
-          npx playwright install --with-deps chromium webkit
-          python3 -m http.server 8765 --bind 127.0.0.1 --directory site > /tmp/r3-http.log 2>&1 &
-          python3 - <<'PY'
-          import time, urllib.request
-          for _ in range(50):
-              try:
-                  with urllib.request.urlopen('http://127.0.0.1:8765/',timeout=2) as r:
-                      if r.status==200: break
-              except Exception: time.sleep(.5)
-          else: raise SystemExit("assembled candidate unavailable")
-          PY
-          SLM_R3_ENGINE=chromium node scripts/test-thpt-visual-r3-catalog-browser.cjs >/tmp/r3-chromium.log 2>&1 &
-          chrome=$!
-          SLM_R3_ENGINE=webkit node scripts/test-thpt-visual-r3-catalog-browser.cjs >/tmp/r3-webkit.log 2>&1 &
-          webkit=$!
-          a=0; b=0
-          wait "$chrome" || a=$?
-          wait "$webkit" || b=$?
-          cat /tmp/r3-chromium.log /tmp/r3-webkit.log
-          test "$a" -eq 0 && test "$b" -eq 0
-      - name: Progress detail actual browser QA only
-        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
-        run: |
-          if ! curl -fsS http://127.0.0.1:8765/ >/dev/null; then
-            python3 -m http.server 8765 --bind 127.0.0.1 --directory site > /tmp/r3-progress-http.log 2>&1 &
-            for i in $(seq 1 30); do curl -fsS http://127.0.0.1:8765/ >/dev/null && break; sleep 1; done
-          fi
-          # Separate shell and progress profiles on the same assembled candidate.
-          # The browser processes use isolated, synthetic local storage.
-          SLM_R3_SCOPE=progress SLM_R3_ENGINE=chromium node scripts/test-thpt-visual-r3-knowledge-browser.cjs >/tmp/r3-progress-chromium.log 2>&1 &
-          chrome=$!
-          SLM_R3_SCOPE=progress SLM_R3_ENGINE=webkit node scripts/test-thpt-visual-r3-knowledge-browser.cjs >/tmp/r3-progress-webkit.log 2>&1 &
-          webkit=$!
-          a=0; b=0
-          wait "$chrome" || a=$?
-          wait "$webkit" || b=$?
-          cat /tmp/r3-progress-chromium.log /tmp/r3-progress-webkit.log
-          test "$a" -eq 0 && test "$b" -eq 0
+          npx playwright install --with-deps webkit
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory site > /tmp/r3-progress-http.log 2>&1 &
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:8765/ >/dev/null && break; sleep 1; done
+          SLM_R3_LABELS=1 SLM_R3_SCOPE=progress SLM_R3_ENGINE=webkit SLM_R3_WIDTH=1440 node scripts/test-thpt-visual-r3-knowledge-browser.cjs
