@@ -1679,12 +1679,12 @@ function selfTest(){
  const finalMeta=[...R3_FINAL_META],finalReason="OWNER_1091_R3_VERIFIED_BATCH";
  const labelMeta=[...R3_LABEL_META],labelPaths=[...labelMeta,"hooks/topic_markdown_fixes.py",".github/workflows/thpt-visual-r3-pilot-qa.yml","scripts/test-thpt-visual-r3-knowledge-browser.cjs"];
  assert(r3ExactMetadata(labelMeta,R3_LABEL_META));
- const recovery=[...R3_LABEL_RECOVERY_META];
- assert(r3ExactMetadata(recovery,R3_LABEL_RECOVERY_META));
- for(const delta of [[],recovery.slice(1),[...recovery,...recovery],[...recovery,"hooks/topic_markdown_fixes.py"],[...recovery,"mkdocs.yml"]])assert(!r3ExactMetadata(delta,R3_LABEL_RECOVERY_META));
- assert.equal(classify(recovery,{base:R3_LABEL_RECOVERY_BASE,r3Verified:true}).reason,finalReason);
- assert.notEqual(classify(recovery,{base:R3_LABEL_RECOVERY_BASE}).reason,finalReason);
- assert.equal(classify(recovery,{base:R3_LABEL_RECOVERY_BASE,r3Verified:true,manual:true}).impact,"FULL");
+ const labelRecoveryPaths=[...R3_LABEL_RECOVERY_META];
+ assert(r3ExactMetadata(labelRecoveryPaths,R3_LABEL_RECOVERY_META));
+ for(const delta of [[],labelRecoveryPaths.slice(1),[...labelRecoveryPaths,...labelRecoveryPaths],[...labelRecoveryPaths,"hooks/topic_markdown_fixes.py"],[...labelRecoveryPaths,"mkdocs.yml"]])assert(!r3ExactMetadata(delta,R3_LABEL_RECOVERY_META));
+ assert.equal(classify(labelRecoveryPaths,{base:R3_LABEL_RECOVERY_BASE,r3Verified:true}).reason,finalReason);
+ assert.notEqual(classify(labelRecoveryPaths,{base:R3_LABEL_RECOVERY_BASE}).reason,finalReason);
+ assert.equal(classify(labelRecoveryPaths,{base:R3_LABEL_RECOVERY_BASE,r3Verified:true,manual:true}).impact,"FULL");
  assert.equal(r3RequiredPR(R3_LABEL_BASE).length,5);assert.deepEqual(r3RequiredPR(R3_LABEL_RECOVERY_BASE),r3RequiredPR(R3_LABEL_BASE));assert.equal(r3RequiredPR(R3_FINAL_BASE).length,8);
  const fakeRuns=r3RequiredPR(R3_LABEL_RECOVERY_BASE).map((name,i)=>({name,id:i,head_sha:R3_LABEL_RECOVERY_PR,event:"pull_request",status:"completed",conclusion:"success"}));
  const fakeAPI=()=>({jobs:[{name:"R3 exact accepted product and protected contract",conclusion:"success"}]});
