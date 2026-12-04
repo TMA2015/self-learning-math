@@ -122,11 +122,34 @@ const specs=[
     const broken=await cards.locator("mjx-merror,mjx-container mjx-container").count();assert.equal(broken,0,"CĐ"+cd+" rendered math");
     console.log("PASS R3 3+1 CĐ"+cd+" "+engine+" "+width+" "+count+" cards two themes");
    }
+   // Verify each additional Topic consumer once at mobile width before
+   // the common responsive component is accepted; no duplicate full-site QA.
+   if(width===390)for(let n=3;n<=22;n++){
+    const cd=String(n).padStart(2,"0");
+    assert((await page.goto(new URL("thpt-preview/chuyen-de/cd"+cd+"/kien-thuc/",base).href,{waitUntil:"domcontentloaded"}))?.ok());
+    await page.locator("[data-slm-r3-knowledge]").first().waitFor({state:"attached",timeout:20000});
+    const inventory=await page.locator("[data-topic-w1-callout]").evaluateAll(ns=>ns.map(n=>({kind:n.dataset.slmR3Knowledge||null,source:n.dataset.slmR3SourceLabel||n.querySelector("strong")?.textContent||"",title:n.querySelector(".slm-r3-box-title")?.textContent||"",body:n.querySelector(".slm-r3-box-body")?.textContent.trim()||""})));
+    assert(inventory.length>0&&inventory.every(x=>!x.kind||(x.title&&x.body)),JSON.stringify({cd,inventory}));
+    const missing=inventory.filter(x=>!x.kind);
+    console.log("R3_TOPIC_INVENTORY "+JSON.stringify({cd,total:inventory.length,converted:inventory.length-missing.length,missing:missing.map(x=>x.source)}));
+    // Test actual visible card on each module, not a hidden DOM count.
+    const mods=page.locator(".thpt-r4-knowledge-modules > button");
+    for(const mod of await mods.all()){
+     await mod.click();
+     const card=page.locator("[data-slm-r3-knowledge]:visible").first();
+     await card.waitFor({state:"visible"});
+     for(const theme of ["default","slate"]){
+      await page.locator("body").evaluate((n,t)=>n.setAttribute("data-md-color-scheme",t),theme);
+      const g=await card.evaluate(n=>{const h=n.querySelector(".slm-r3-box-head"),a=h.children[0].getBoundingClientRect(),b=h.children[1].getBoundingClientRect();return {side:b.left>=a.right-2,overflow:n.scrollWidth>n.clientWidth+2,fill:getComputedStyle(n.querySelector(".slm-r3-box-body")).backgroundColor,surface:getComputedStyle(h).backgroundColor,kind:n.dataset.slmR3Knowledge};});
+      assert(g.side&&!g.overflow&&((g.fill===g.surface)===(g.kind==="formula")),JSON.stringify({cd,theme,g}));
+     }
+    }
+   }
    for(const [route,min] of [["sgk/lop-11/chuong-iv/bai-10/",5],["sgk/lop-12/chuong-v/bai-14/",8]]){
     assert((await page.goto(new URL("thpt-preview/"+route,base).href,{waitUntil:"domcontentloaded"}))?.ok());
     await page.locator('[data-sgk-bank-ready="1"]').waitFor({state:"attached",timeout:20000});
     await page.locator(".tabbed-labels label").filter({hasText:/^Kiến thức SGK$/}).first().click();
-    const cards=page.locator("[data-slm-r3-knowledge]");assert(await cards.count()>=min,route+" explicit cards");
+    const cards=page.locator("[data-slm-r3-knowledge]");assert(await cards.count()>=min,route+" explicit cards "+JSON.stringify(await page.locator(".thpt-r4-knowledge-conclusion,.thpt-r4-key-formula").evaluateAll(ns=>ns.map(n=>({label:n.querySelector("strong")?.textContent,kind:n.dataset.slmR3Knowledge})))));
     for(const card of await cards.all()){
      const g=await card.evaluate(n=>{const h=n.querySelector(".slm-r3-box-head"),a=h.children[0].getBoundingClientRect(),b=h.children[1].getBoundingClientRect();return {title:h.children[1].textContent.trim(),body:n.querySelector(".slm-r3-box-body").textContent.trim(),side:b.left>=a.right-2,overflow:n.scrollWidth>n.clientWidth+2};});
      assert(g.title&&g.body&&g.side&&!g.overflow,JSON.stringify({route,width,g}));

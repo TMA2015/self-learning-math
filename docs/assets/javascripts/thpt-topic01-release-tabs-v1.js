@@ -484,12 +484,12 @@ function r3KnowledgeShell(box,kind,type,label,source){
  for(const p of [...body.children])if(p.matches("p")&&!p.textContent.trim()&&!p.children.length)p.remove();
  box.append(header,body);
 }
-const r3Kinds={"khái niệm":["definition","Khái niệm"],"định nghĩa":["definition","Định nghĩa"],"tính chất":["rule","Tính chất"],"định lý":["rule","Định lý"],"định lí":["rule","Định lý"],"quy tắc":["rule","Quy tắc"],"phương pháp":["rule","Phương pháp"],"công thức":["formula","Công thức"],"hệ thức":["formula","Hệ thức"],"kiến thức cần ghi nhớ":["recap","Kiến thức cần nhớ"],"kiến thức cần nhớ":["recap","Kiến thức cần nhớ"],"ghi nhớ":["recap","Kiến thức cần nhớ"],"lưu ý":["recap","Lưu ý"]};
+const r3Kinds={"khái niệm":["definition","Khái niệm"],"định nghĩa":["definition","Định nghĩa"],"tính chất":["rule","Tính chất"],"tính chất thừa nhận":["rule","Tính chất thừa nhận"],"cách xác định":["rule","Cách xác định"],"chú ý":["recap","Chú ý"],"định lý":["rule","Định lý"],"định lí":["rule","Định lý"],"quy tắc":["rule","Quy tắc"],"phương pháp":["rule","Phương pháp"],"công thức":["formula","Công thức"],"hệ thức":["formula","Hệ thức"],"kiến thức cần ghi nhớ":["recap","Kiến thức cần nhớ"],"kiến thức cần nhớ":["recap","Kiến thức cần nhớ"],"ghi nhớ":["recap","Kiến thức cần nhớ"],"lưu ý":["recap","Lưu ý"]};
 function r3ExplicitKnowledge(box){
  const label=box.querySelector(":scope > strong:first-child,:scope > p:first-child > strong:first-child");
  const first=label?.firstChild;
  if(!first||first.nodeType!==3)return false;
- const match=first.nodeValue.match(/^\s*([^—]+?)\s*—\s*/u),role=match&&r3Kinds[match[1].trim().toLocaleLowerCase("vi")];
+ const match=first.nodeValue.match(/^\s*([^—·]+?)\s*[—·]\s*/u),role=match&&r3Kinds[match[1].trim().toLocaleLowerCase("vi")];
  if(!role)return false;
  const source=label.textContent.trim();
  if(!first.nodeValue.slice(match[0].length).trim()&&!label.children.length)return false;
@@ -501,18 +501,28 @@ function r3ExplicitKnowledge(box){
  return true;
 }
 function r3TopicKnowledge(root){
- if(!["CD01","CD02"].includes(bankTopic))return;
+ if(!/^CD(?:0[1-9]|1[0-9]|2[0-2])$/.test(bankTopic))return;
  const boxes=[...root.querySelectorAll(bankTopic==="CD01"?"[data-topic01-callout]":"[data-topic-w1-callout]")];
  const titles=["Nhận biết mệnh đề và mệnh đề chứa biến","Phủ định đúng nghĩa","Điều kiện cần, đủ và kéo theo","Hai chiều của tương đương","Lượng từ mọi và tồn tại","Phần tử, tập con, hai tập bằng nhau","Giao và hợp tập hợp","Hiệu của hai tập hợp","Tập bù theo vũ trụ U","Khoảng và dấu ngoặc","Đếm phần hợp không lặp","Mệnh đề và tập hợp"];
- if(boxes.length!==(bankTopic==="CD01"?12:21))throw Error("R3_TOPIC_KNOWLEDGE_COUNT "+bankTopic+" "+boxes.length);
+ if(["CD01","CD02"].includes(bankTopic)&&boxes.length!==(bankTopic==="CD01"?12:21))throw Error("R3_TOPIC_KNOWLEDGE_COUNT "+bankTopic+" "+boxes.length);
  for(const [i,box] of boxes.entries()){
   const label=box.querySelector(":scope > p:first-child > strong:first-child,:scope > strong:first-child");
   if(!label)throw Error("R3_TOPIC_KNOWLEDGE_LABEL "+bankTopic+" "+i);
-  if(bankTopic==="CD02"&&r3ExplicitKnowledge(box))continue;
+  if(bankTopic!=="CD01"&&r3ExplicitKnowledge(box))continue;
   const source=label.textContent.trim(),role=r3Kinds[source.toLocaleLowerCase("vi")];
-  if(!role||(bankTopic==="CD02"&&(i!==20||role[0]!=="recap")))throw Error("R3_TOPIC_KNOWLEDGE_LABEL "+bankTopic+" "+i+" "+source);
-  const title=bankTopic==="CD01"?titles[i]:box.closest(".md-typeset").querySelector("h1.topic-w1-topic-heading")?.textContent.replace(/^Chuyên đề 02\s*·\s*/u,"").trim();
-  if(!title)throw Error("R3_TOPIC_KNOWLEDGE_TITLE "+bankTopic);
+  if(!role){
+   // Preserve any legacy callout with a non-category source label verbatim.
+   // Do not infer classification from old CSS or discard the original text.
+   if(["CD01","CD02"].includes(bankTopic))throw Error("R3_TOPIC_KNOWLEDGE_LABEL "+bankTopic+" "+i+" "+source);
+   continue;
+  }
+  const outcome=box.closest(".thpt-r4-knowledge-content-panel")?.querySelector(":scope > h3");
+  const topicTitle=box.closest(".md-typeset")?.querySelector("h1.topic-w1-topic-heading")?.textContent.replace(/^Chuyên đề \d{2}\s*·\s*/u,"").trim();
+  // The terminal topic recap is global except CD18, whose 40 recap cards
+  // belong to individual outcomes. Other bare labels use existing headings.
+  const globalRecap=role[0]==="recap"&&i===boxes.length-1&&bankTopic!=="CD18";
+  const title=bankTopic==="CD01"?titles[i]:globalRecap?topicTitle:outcome?.textContent.trim().replace(/^\d+\.\d+\.\s*/u,"");
+  if(!title){if(["CD01","CD02"].includes(bankTopic))throw Error("R3_TOPIC_KNOWLEDGE_TITLE "+bankTopic);continue;}
   label.textContent=title;r3KnowledgeShell(box,role[0],role[1],label,source);
  }
 }
