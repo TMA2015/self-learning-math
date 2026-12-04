@@ -9,6 +9,18 @@ const specs=[
  {cd:"02",group:"1",outcome:"TOP02-O01",item:"THPT-TOP02-KFT01",anchor:"11-bien-oi-bat-phuong-trinh",title:"Biến đổi bất phương trình",links:["THPT-TOP02-ADD01"]},
  {cd:"18",group:"8",outcome:"TOP18-O23",item:"THPT-TOP18-T23",anchor:"81-mat-cat-va-khoang-cach-en-mat-cau",title:"Mặt cắt và khoảng cách đến mặt cầu",links:["THPT-G12-B14-C07","THPT-TOP18-P23"]}
 ];
+async function checkR3PageNav(page,selector,expected){
+ const nav=page.locator(selector);
+ await nav.waitFor({state:"visible"});
+ assert.equal(await nav.count(),1);
+ const geom=await nav.evaluate(n=>{
+  const links=[...n.children].filter(c=>c.matches("a,.thpt-sgk-nav-unavailable")),style=getComputedStyle(n);
+  return {gap:style.columnGap,wrap:style.flexWrap,overflow:n.scrollWidth>n.clientWidth+2,links:links.map(a=>({label:a.textContent.trim(),path:a.matches("a")?new URL(a.href).pathname:null,height:a.getBoundingClientRect().height,font:getComputedStyle(a).fontSize,radius:getComputedStyle(a).borderRadius}))};
+ });
+ assert.equal(geom.links.length,4);
+ assert(geom.gap==="8px"&&geom.wrap==="wrap"&&!geom.overflow&&geom.links.every(a=>a.height>=42&&a.radius==="8px"),JSON.stringify(geom));
+ assert.deepEqual(geom.links.map(x=>[x.label,x.path]),expected);
+}
 async function checkR3Rail(rail,selected){
  await rail.waitFor({state:"visible"});
  const g=await rail.evaluate((r,index)=>{
@@ -79,6 +91,7 @@ async function checkR3Rail(rail,selected){
      await page.locator("body").evaluate((n,t)=>n.setAttribute("data-md-color-scheme",t),theme);
      assert(await item.isVisible());assert.equal(await rail.isVisible(),false);
      await checkR3Rail(page.locator(".thpt-r4-knowledge-modules"),Number(s.group)-1);
+     if(s.cd==="02")await checkR3PageNav(page,".topic-w1-release-nav nav.thpt-sgk-lesson-nav",[["← Chuyên đề trước","/thpt-preview/chuyen-de/cd01/kien-thuc/"],["Chuyên đề sau →","/thpt-preview/chuyen-de/cd03/kien-thuc/"],["Luyện tập","/thpt-preview/chuyen-de/cd02/luyen-tap/"],["Tự kiểm tra","/thpt-preview/chuyen-de/cd02/tu-kiem-tra/"]]);
      assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
      checks++;
     }
@@ -96,6 +109,7 @@ async function checkR3Rail(rail,selected){
     for(const theme of ["default","slate"]){
      await page.locator("body").evaluate((n,t)=>n.setAttribute("data-md-color-scheme",t),theme);
      await checkR3Rail(tabs,1);
+     if(lesson===5)await checkR3PageNav(page,"[data-sgk-lesson-nav]",[["← Bài trước","/thpt-preview/sgk/chuong-ii/bai-4/"],["Bài sau →","/thpt-preview/sgk/chuong-iii/bai-6/"],["Core và Luyện tập","/thpt-preview/sgk/chuong-iii/luyen-tap/"],["Tự kiểm tra","/thpt-preview/sgk/chuong-iii/tu-kiem-tra-chuong/"]]);
      for(const card of await cards.all()){
       await card.scrollIntoViewIfNeeded();
       const body=card.locator(".slm-r3-box-body");
