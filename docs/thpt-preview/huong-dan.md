@@ -1,29 +1,17 @@
 # Hướng dẫn học Toán THPT
 
-Trang hướng dẫn giữ bố cục và vai trò giống Toán THCS, không phải bản đồ học tập bắt buộc.
-
 ## Chọn cách học
 
-- **Theo SGK KNTT:** vào lớp, chương, bài; đọc kiến thức độc lập, làm Core và luyện tập/vận dụng theo bài hoặc chương; cuối mỗi chương làm Tự kiểm tra chương không gợi ý.
-- **Theo chuyên đề:** chọn chuyên đề từ danh mục, học kiến thức độc lập, vào Luyện tập theo dạng bài/cấp độ (mức cơ bản có thể tham chiếu cùng item với SGK Core), rồi Tự kiểm tra chuyên đề. Chuyên đề **không có mục Core riêng**.
-- **Thư viện bài tập:** giải tự luận trên giấy, xem gợi ý nếu cần và tự chấm theo rubric. Bài mỏ neo là bài tự luận tiêu biểu.
+Học theo SGK KNTT hoặc theo chuyên đề. Hai hành trình học độc lập, dùng chung kho bài tập. SGK có Core và Luyện tập theo bài/chương; Chuyên đề có Luyện tập, không có Core riêng.
 
 ## Phân biệt hoạt động
 
-| Hoạt động | Có gợi ý? | Khi nào xem kết quả? |
-|---|---|---|
-| Core | Có | Sau khi kiểm tra đáp án |
-| Luyện tập SGK / chuyên đề | Có | Sau Check từng hoạt động |
-| Tự kiểm tra cuối chương SGK / chuyên đề | Không | Chỉ sau Final Submit |
-| Tự luận, mỏ neo | Có theo yêu cầu | Học sinh chủ động mở lời giải/rubric |
+| Hoạt động | Khi nào xem kết quả? |
+|---|---|
+| Vận dụng / Core / Luyện tập | Sau lượt trả lời |
+| Tự kiểm tra | Sau khi nộp toàn lượt |
+| Tự luận | Đối chiếu lời giải và rubric |
 
-
-## Bài nào ghi nhận tiến độ và Skill Mastery?
-
-- **Core và Luyện tập:** giúp học sinh học và sửa sai; có gợi ý, có thể xem lời giải. Các lượt này là hoạt động luyện học, **không tự xác nhận Skill Mastery**. Một item có thể xuất hiện ở SGK Core và Luyện tập chuyên đề nhưng chỉ có **một ID canonical**.
-- **Tự kiểm tra cuối chương SGK:** khi có bộ đề chính thức, sẽ đánh giá độc lập những kỹ năng thuộc chương SGK vừa học.
-- **Tự kiểm tra chuyên đề:** khi có bộ đề chính thức, sẽ đánh giá độc lập các kỹ năng thuộc chuyên đề, có thể xuyên các lớp 10–12.
-- Cả hai bài Tự kiểm tra chính thức phải **không gợi ý, không cho Tutor, không lộ đáp án trước Final Submit**. Không dùng nguyên câu đã luyện làm bằng chứng thành thạo nếu chưa kiểm soát việc học sinh đã xem câu đó.
-- **Tự kiểm tra:** Chỉ có kết quả đánh giá khi tính năng kiểm tra chính thức được mở. Các bài luyện tập không tự cộng điểm thành thạo.
+Lượt trả lời được chấm là bằng chứng học tập thực tế. Mở lời giải không tự tạo điểm; bài tự luận được đối chiếu theo rubric.
 
 [← Về trang chủ THPT](home.md).

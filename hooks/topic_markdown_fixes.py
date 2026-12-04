@@ -337,6 +337,65 @@ def _r3_progress_index():
     }
     assert len(names) == 22, "R3 progress topic title inventory"
     result = {"sgk": [], "topic": []}
+    # Display labels only: use exact outcome names and the existing named
+    # practice groups, never a new skill mapping or mastery calculation.
+    from collections import defaultdict
+    labels_by_skill = defaultdict(set)
+    topic_skills = {}
+    for n in range(1, 23):
+        topic = f"CD{n:02d}"
+        source = (root / "docs/thpt-preview/chuyen-de" / topic.lower() / "kien-thuc.md").read_text(encoding="utf-8")
+        lines = source.splitlines()
+        labels = {}
+        for i, line in enumerate(lines):
+            marker = re.search(r"\bOUTCOME_ID:\s*([A-Z0-9_-]+)", line)
+            if not marker or "LESSON_ID:" not in line:
+                continue
+            # W1/W2 comments precede the heading; later waves put them
+            # immediately after the heading. Accept only adjacent headings.
+            before = next((v.strip() for v in reversed(lines[:i]) if v.strip()), "")
+            after = next((v.strip() for v in lines[i+1:] if v.strip()), "")
+            headings = [v for v in (before, after) if v.startswith("### ")]
+            if len(headings) == 1:
+                labels[marker[1]] = re.sub(r"^###\s+\d+(?:\.\d+)*\.?\s*", "", headings[0]).strip()
+        payload = _topic_bank_payload(topic)
+        groups = {}
+        for ps in payload["placements"].values():
+            for p in ps:
+                ident = p["item_id"]
+                if ident not in interactive:
+                    continue
+                outcome = p.get("outcome_id") or p.get("skill_id")
+                name = labels.get(outcome)
+                group = p.get("group_title")
+                if name:
+                    groups.setdefault(name, set()).add(ident)
+                    if outcome in items[ident].get("skill_ids", []):
+                        labels_by_skill[outcome].add(name)
+                elif group:
+                    groups.setdefault(group, set()).add(ident)
+        topic_skills[topic] = [{"title": name, "ids": sorted(ids)} for name, ids in groups.items()]
+    # Exact immutable source headings/table labels where the original
+    # authoring record explicitly names the same skill ID.
+    source_cache = {}
+    for ident in interactive:
+        q = items[ident]
+        blob = q.get("source", {}).get("blob")
+        if not blob:
+            continue
+        if blob not in source_cache:
+            source_cache[blob] = bank.git("cat-file", "blob", blob)
+        source = source_cache[blob]
+        for skill in q.get("skill_ids", []):
+            if not isinstance(skill, str) or not re.fullmatch(r"[A-Z0-9_-]+", skill):
+                continue
+            m = re.search(r"(?m)^#{2,5}\s+" + re.escape(skill) + r"\s+[—–]\s+([^\n]+)$", source)
+            if m:
+                labels_by_skill[skill].add(m[1].strip())
+            else:
+                m = re.search(r"(?m)^\|\s*`?" + re.escape(skill) + r"`?\s*\|\s*(B\d+)\s*\|\s*([^|\n]+)\|", source)
+                if m:
+                    labels_by_skill[skill].add(m[2].strip())
     for grade in (10, 11, 12):
         prefix = "" if grade == 10 else f"lop-{grade}/"
         pages = root / "docs/thpt-preview/sgk" / prefix
@@ -358,14 +417,19 @@ def _r3_progress_index():
             else:
                 key, title, route = ch, "Chương " + ch[2:], "chuong-" + ch[2:].lower() + "/"
             group = chapters.setdefault(key, {"key": key, "title": title,
-                "route": "../sgk/" + prefix + route, "ids": set(), "lessons": {}})
+                "route": "../sgk/" + prefix + route, "ids": set(), "lessons": {}, "skills": {}})
             group["ids"].add(ident)
+            skill = p.get("skill_id") or p.get("outcome_id")
+            named = labels_by_skill.get(skill, set())
+            if len(named) == 1:
+                group["skills"].setdefault(next(iter(named)), set()).add(ident)
             if ch != "SUPPLEMENT" and re.fullmatch(r"B\d+", parts[3]):
                 n = int(parts[3][1:])
                 lesson = group["lessons"].setdefault(n, {"ids": set()})
                 lesson["ids"].add(ident)
         for group in chapters.values():
             group["ids"] = sorted(group["ids"])
+            group["skills"] = [{"title": name, "ids": sorted(ids)} for name, ids in sorted(group["skills"].items())]
             lessons = []
             for n, row in sorted(group["lessons"].items()):
                 file = pages / ("chuong-" + group["key"][2:].lower()) / f"bai-{n}.md"
@@ -380,7 +444,7 @@ def _r3_progress_index():
         topic = f"CD{n:02d}"
         payload = _topic_bank_payload(topic)
         result["topic"].append({"key": topic, "title": names[f"{n:02d}"], "route": "../chuyen-de/"+topic.lower()+"/kien-thuc/",
-            "ids": sorted(k for k, q in payload["items"].items() if q["exercise_type"] == "INTERACTIVE")})
+            "ids": sorted(k for k, q in payload["items"].items() if q["exercise_type"] == "INTERACTIVE"), "skills": topic_skills[topic]})
     assert sum(len(c["lessons"]) for g in result["sgk"] for c in g["chapters"]) == 79, "R3 progress lesson inventory"
     return result
 

@@ -243,6 +243,10 @@ async function checkR3Rail(rail,selected){
    await topicFold.locator(":scope > summary").click();await topicFold.locator("button.slm-r3-progress-link").click();
    await progress.locator(".slm-r3-progress-detail").waitFor({state:"visible"});
    assert.equal(await progress.locator(".slm-r3-progress-detail [data-progress-metric=attempts] strong").textContent(),"1");
+   const skillFold=progress.locator(".slm-r3-progress-detail details");assert.equal(await skillFold.evaluate(n=>n.open),false);await skillFold.locator("summary").click();
+   assert(await skillFold.locator("table tr").count()>=2);assert(!/\b(?:TOP\d\d-O\d\d|G1[012]-[A-Z0-9_-]+)\b/.test(await skillFold.innerText()));
+   const expected=shared.topic.skills.filter(s=>s.ids.includes(shared.id)).map(s=>s.title);for(const name of expected)assert((await skillFold.innerText()).includes(name));
+
    for(const theme of ["default","slate"]){
     await page.locator("body").evaluate((n,t)=>n.setAttribute("data-md-color-scheme",t),theme);
     assert(await progress.evaluate(n=>n.scrollWidth<=n.clientWidth+2));

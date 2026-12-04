@@ -8,6 +8,10 @@ on:
       - 'docs/assets/stylesheets/thpt-r3-catalog-v1.css'
       - 'scripts/assemble-thpt-site.cjs'
       - 'scripts/test-thpt-visual-r3-catalog-browser.cjs'
+      - 'hooks/topic_markdown_fixes.py'
+      - 'docs/assets/javascripts/thpt-topic01-release-tabs-v1.js'
+      - 'docs/thpt-preview/huong-dan.md'
+      - 'scripts/test-thpt-visual-r3-knowledge-browser.cjs'
 permissions:
   contents: read
 concurrency:
@@ -37,7 +41,7 @@ jobs:
           const base='84cac23e31a16dcf45520ce8e04a98bc4cb7d674';
           assert.equal(git('rev-parse','HEAD'),process.env.GITHUB_SHA);
           assert.equal(git('rev-parse','origin/main'),base);
-          assert.deepEqual(git('diff','--no-renames','--name-only',base,'HEAD').split('\n').filter(Boolean).sort(),[".github/workflows/thpt-visual-r3-pilot-qa.yml","docs/assets/javascripts/thpt-r3-catalog-v1.js","docs/assets/stylesheets/thpt-r3-catalog-v1.css","scripts/assemble-thpt-site.cjs","scripts/test-thpt-visual-r3-catalog-browser.cjs"]);
+          assert.deepEqual(git('diff','--no-renames','--name-only',base,'HEAD').split('\n').filter(Boolean).sort(),[".github/workflows/thpt-visual-r3-pilot-qa.yml","docs/assets/javascripts/thpt-r3-catalog-v1.js","docs/assets/javascripts/thpt-topic01-release-tabs-v1.js","docs/assets/stylesheets/thpt-r3-catalog-v1.css","docs/thpt-preview/huong-dan.md","hooks/topic_markdown_fixes.py","scripts/assemble-thpt-site.cjs","scripts/test-thpt-visual-r3-catalog-browser.cjs","scripts/test-thpt-visual-r3-knowledge-browser.cjs"]);
           console.log('PASS exact catalog/shell/assembly scope; prior scoring, knowledge and Written component bytes unchanged');
           NODE
           node --check docs/assets/javascripts/thpt-r3-catalog-v1.js
@@ -63,7 +67,7 @@ jobs:
           NODE
       - name: Catalog and native shell actual browser QA
         run: |
-          npm install --no-save playwright@1.56.1
+          npm install --no-save playwright@1.56.1 mathjax@3.2.2
           npx playwright install --with-deps chromium webkit
           python3 -m http.server 8765 --bind 127.0.0.1 --directory site > /tmp/r3-http.log 2>&1 &
           python3 - <<'PY'
@@ -83,4 +87,21 @@ jobs:
           wait "$chrome" || a=$?
           wait "$webkit" || b=$?
           cat /tmp/r3-chromium.log /tmp/r3-webkit.log
+          test "$a" -eq 0 && test "$b" -eq 0
+      - name: Progress detail actual browser QA only
+        run: |
+          if ! curl -fsS http://127.0.0.1:8765/ >/dev/null; then
+            python3 -m http.server 8765 --bind 127.0.0.1 --directory site > /tmp/r3-progress-http.log 2>&1 &
+            for i in $(seq 1 30); do curl -fsS http://127.0.0.1:8765/ >/dev/null && break; sleep 1; done
+          fi
+          # Separate shell and progress profiles on the same assembled candidate.
+          # The browser processes use isolated, synthetic local storage.
+          SLM_R3_SCOPE=progress SLM_R3_ENGINE=chromium node scripts/test-thpt-visual-r3-knowledge-browser.cjs >/tmp/r3-progress-chromium.log 2>&1 &
+          chrome=$!
+          SLM_R3_SCOPE=progress SLM_R3_ENGINE=webkit node scripts/test-thpt-visual-r3-knowledge-browser.cjs >/tmp/r3-progress-webkit.log 2>&1 &
+          webkit=$!
+          a=0; b=0
+          wait "$chrome" || a=$?
+          wait "$webkit" || b=$?
+          cat /tmp/r3-progress-chromium.log /tmp/r3-progress-webkit.log
           test "$a" -eq 0 && test "$b" -eq 0
