@@ -766,3 +766,37 @@ jobs:
           node scripts/test-thpt-release-impact.cjs --prove-r3-accepted-release
           node scripts/test-thpt-golden-shared-runtime.cjs
           node scripts/test-thpt-shared-bank-scoring.cjs
+
+      - uses: actions/setup-python@v5
+        if: github.event.pull_request.base.sha == '84cac23e31a16dcf45520ce8e04a98bc4cb7d674'
+        with:
+          python-version: '3.12'
+      - name: Build integrated R3 completion artifact and verify signed model boundary
+        if: github.event.pull_request.base.sha == '84cac23e31a16dcf45520ce8e04a98bc4cb7d674'
+        run: |
+          python -m pip install --disable-pip-version-check mkdocs-material
+          node scripts/qa-thpt-exercise-release.cjs generate "$RUNNER_TEMP/r3-completion"
+          node scripts/qa-thpt-exercise-release.cjs build "$RUNNER_TEMP/r3-completion"
+          node scripts/test-math-lab-25-release-intake.cjs --built
+      - name: Verify changed R3 surfaces on actual artifact in Chromium and WebKit
+        if: github.event.pull_request.base.sha == '84cac23e31a16dcf45520ce8e04a98bc4cb7d674'
+        run: |
+          set -euo pipefail
+          npm install --no-save playwright@1.56.1 mathjax@3.2.2
+          npx playwright install --with-deps chromium webkit
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory site >/tmp/r3-http.log 2>&1 &
+          trap 'kill $! 2>/dev/null || true' EXIT
+          for n in $(seq 1 30); do curl -fsS http://127.0.0.1:8765/thpt-preview/ >/dev/null && break; sleep 1; done
+          run_browser() {
+            export SLM_R3_ENGINE="$1"
+            node scripts/test-thpt-visual-r3-catalog-browser.cjs
+            node scripts/test-thpt-visual-r3-choice-browser.cjs
+            node scripts/test-thpt-visual-r3-knowledge-browser.cjs
+          }
+          run_browser chromium >/tmp/r3-chromium.log 2>&1 & chrome=$!
+          run_browser webkit >/tmp/r3-webkit.log 2>&1 & webkit=$!
+          a=0; b=0
+          wait "$chrome" || a=$?
+          wait "$webkit" || b=$?
+          cat /tmp/r3-chromium.log /tmp/r3-webkit.log
+          test "$a" -eq 0 && test "$b" -eq 0

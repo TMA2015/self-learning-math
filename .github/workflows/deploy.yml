@@ -1030,7 +1030,8 @@ jobs:
           for(const name of ["Roadmap PR Quality","THPT Safe Main Push Deploy Scope QA (no deploy)","Scoped SGK Lesson Release QA (no deploy)","THPT R4 MkDocs Preview QA (no deploy)","THPT Shared Bank Topic Intake (no deploy)","THPT Topic Knowledge shared math and tab QA (no deploy)","THPT Topic01 source-locked release QA (NO DEPLOY)","Math Lab 25 RELEASE intake QA (NO DEPLOY)"])assert(latest.get(name)?.conclusion==="success",name);
           for(const r of latest.values())assert(r.status==="completed"&&r.conclusion==="success",r.name);
           const run=latest.get("THPT R4 MkDocs Preview QA (no deploy)"),jobs=JSON.parse(require("node:child_process").execFileSync("gh",["api","repos/"+process.env.GITHUB_REPOSITORY+"/actions/runs/"+run.id+"/jobs?per_page=100"],{encoding:"utf8"})).jobs;
-          assert(jobs.some(j=>j.name==="R3 exact accepted product and protected contract"&&j.conclusion==="success"));
+          const r3job=jobs.find(j=>j.name==="R3 exact accepted product and protected contract"&&j.conclusion==="success");assert(r3job);
+          if(process.env.BASE_SHA==="84cac23e31a16dcf45520ce8e04a98bc4cb7d674")for(const name of ["Build integrated R3 completion artifact and verify signed model boundary","Verify changed R3 surfaces on actual artifact in Chromium and WebKit"])assert(r3job.steps.some(s=>s.name===name&&s.conclusion==="success"),name);
           NODE
           elif [[ "${{ needs.release-scope.outputs.reason }}" == "OWNER_1091_G12_GOLDEN_PARITY" ]]; then
             node scripts/test-thpt-release-impact.cjs --prove-g12-golden-parity
