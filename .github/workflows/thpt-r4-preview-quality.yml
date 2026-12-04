@@ -789,9 +789,11 @@ jobs:
           for n in $(seq 1 30); do curl -fsS http://127.0.0.1:8765/thpt-preview/ >/dev/null && break; sleep 1; done
           run_browser() {
             export SLM_R3_ENGINE="$1"
-            node scripts/test-thpt-visual-r3-catalog-browser.cjs
-            node scripts/test-thpt-visual-r3-choice-browser.cjs
-            node scripts/test-thpt-visual-r3-knowledge-browser.cjs
+            local failed=0
+            node scripts/test-thpt-visual-r3-catalog-browser.cjs || failed=1
+            node scripts/test-thpt-visual-r3-choice-browser.cjs || failed=1
+            node scripts/test-thpt-visual-r3-knowledge-browser.cjs || failed=1
+            return "$failed"
           }
           run_browser chromium >/tmp/r3-chromium.log 2>&1 & chrome=$!
           run_browser webkit >/tmp/r3-webkit.log 2>&1 & webkit=$!
