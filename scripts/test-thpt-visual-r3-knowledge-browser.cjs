@@ -5,6 +5,7 @@ const {chromium,webkit}=require("playwright");
 const base=new URL(process.env.SLM_R3_BASE||"http://127.0.0.1:8765/");
 assert(["127.0.0.1","localhost","[::1]"].includes(base.hostname)&&base.protocol==="http:");
 const engine=process.env.SLM_R3_ENGINE||"chromium";assert(["chromium","webkit"].includes(engine));
+const scope=process.env.SLM_R3_SCOPE||"all";assert(["all","progress"].includes(scope));
 const specs=[
  {cd:"02",group:"1",outcome:"TOP02-O01",item:"THPT-TOP02-KFT01",anchor:"11-bien-oi-bat-phuong-trinh",title:"Biến đổi bất phương trình",links:["THPT-TOP02-ADD01"]},
  {cd:"18",group:"8",outcome:"TOP18-O23",item:"THPT-TOP18-T23",anchor:"81-mat-cat-va-khoang-cach-en-mat-cau",title:"Mặt cắt và khoảng cách đến mặt cầu",links:["THPT-G12-B14-C07","THPT-TOP18-P23"]}
@@ -48,6 +49,7 @@ async function checkR3Rail(rail,selected){
    const page=await ctx.newPage(),errors=[];
    page.on("pageerror",e=>errors.push(e.message));
    page.on("console",m=>{if(m.type()==="error"&&/HOLD|TOPIC_|GOLDEN_RUNTIME/.test(m.text()))errors.push(m.text())});
+   if(scope==="all"){
    for(const s of specs){
     const url=new URL("thpt-preview/chuyen-de/cd"+s.cd+"/kien-thuc/",base);url.searchParams.set("outcome",s.outcome);
     assert((await page.goto(url.href,{waitUntil:"domcontentloaded"}))?.ok());
@@ -215,6 +217,7 @@ async function checkR3Rail(rail,selected){
     assert.equal(await page.evaluate(()=>localStorage.getItem(window.RoadmapLearnerEvidence.storageKey)),before);
     console.log("PASS R3 Written "+route+" "+engine+" "+width+" "+rows.length+" canonical cards");
    }
+   }
    // Empty and synthetic populated progress: no actual learner data.
    assert((await page.goto(new URL("thpt-preview/tien-do/",base).href,{waitUntil:"domcontentloaded"}))?.ok());
    const progress=page.locator("[data-slm-r3-progress]");
@@ -250,5 +253,5 @@ async function checkR3Rail(rail,selected){
    assert.deepEqual(errors,[]);
   }finally{await ctx.close()}
  }}finally{await browser.close()}
- console.log("PASS R3 singleton knowledge actual route delta "+engine+" "+checks+" checks; not full release acceptance");
+ console.log("PASS R3 "+scope+" browser scope "+engine+" "+checks+" hierarchy checks; not full release acceptance");
 })().catch(e=>{console.error(e.stack||e);process.exitCode=1});
