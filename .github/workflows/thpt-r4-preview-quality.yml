@@ -803,7 +803,7 @@ jobs:
           const api=p=>JSON.parse(cp.execFileSync("gh",["api","repos/"+process.env.GITHUB_REPOSITORY+"/"+p],{encoding:"utf8"}));
           const run=api("actions/runs/47344430899"),job=api("actions/jobs/145080509236");
           assert.equal(run.head_sha,prior);assert.equal(run.event,"pull_request");assert.equal(run.status,"completed");assert.equal(job.run_id,run.id);assert.equal(job.conclusion,"failure");
-          const log=cp.execFileSync("gh",["api","repos/"+process.env.GITHUB_REPOSITORY+"/actions/jobs/145080509236/logs"],{encoding:"utf8",maxBuffer:20*1024*1024});
+          const log=cp.execFileSync("gh",["api","--allow-escape-sequences","repos/"+process.env.GITHUB_REPOSITORY+"/actions/jobs/145080509236/logs"],{encoding:"utf8",maxBuffer:20*1024*1024});
           for(const engine of ["chromium","webkit"]){
            for(const receipt of ["PASS R3 shared practice tile geometry and launch "+engine+" 24 viewport/theme checks","PASS R3 public choice geometry "+engine+" 72 viewport/theme checks","PASS R3 all browser scope "+engine+" 12 hierarchy checks"])assert(log.includes(receipt),receipt);
           }
