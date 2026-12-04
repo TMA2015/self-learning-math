@@ -313,3 +313,5 @@ body[data-md-color-scheme="slate"] .md-typeset [data-slm-r3-progress]{--r3-p-sur
 .slm-r3-progress-detail-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
 .slm-r3-progress-detail .slm-r3-progress-stats{grid-template-columns:repeat(4,minmax(0,1fr))}
 @media(max-width:760px){.slm-r3-progress-summary-grid{grid-template-columns:1fr}.slm-r3-progress-recent{min-height:0}.slm-r3-progress-stats>div{padding:8px}.slm-r3-progress-stats small{font-size:11px}.slm-r3-progress-detail .slm-r3-progress-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.slm-r3-progress-tree{padding-left:4px}.slm-r3-progress-table th,.slm-r3-progress-table td{padding:8px 4px;font-size:12px}}
+
+.slm-r3-progress-detail .slm-r3-progress-fold{margin:8px 0 14px}.slm-r3-progress-detail .slm-r3-progress-fold .slm-r3-progress-table td{font-size:14px;line-height:1.5}

@@ -324,6 +324,50 @@ def _topic_bank_payload(topic):
     return _TOPIC_BANK_PAYLOADS[topic]
 
 
+def _r3_skill_labels(root, wanted):
+    """Read existing reviewed outcome names, not ID translations or a new taxonomy."""
+    from collections import defaultdict
+    candidates = defaultdict(set)
+    # Exact explicit outcome tables in the original reviewed source packets.
+    # Skip formula/ID-only rows, item inventory and English technical aliases.
+    for folder in ("content-drafts", "shared-items", "release-handoffs"):
+        for file in (root / "prototypes/thpt" / folder).rglob("*.md"):
+            for line in file.read_text(encoding="utf-8").splitlines():
+                if not line.lstrip().startswith("|"):
+                    continue
+                cells = [x.strip() for x in line.strip().strip("|").split("|")]
+                if not cells:
+                    continue
+                ident = cells[0].strip("`")
+                if ident not in wanted:
+                    continue
+                rest = cells[1:]
+                if rest and re.fullmatch(r"B\d+|Lớp \d+", rest[0].strip("`")):
+                    rest = rest[1:]
+                if not rest:
+                    continue
+                label = rest[0].strip("* ").strip()
+                if (not label or len(label) > 250 or not re.search(r"[À-ỹĐđ]", label)
+                        or label.startswith("`") or re.search(r"THPT-|SGK_CORE|SGK_PRACTICE|^B\d+-|^HELP-", label)):
+                    continue
+                candidates[ident].add(label)
+    # Topic current learner source identifies exact outcome and heading.
+    # This source is preferred over older editorial descriptions.
+    labels = {}
+    for n in range(1, 23):
+        text = (root / f"docs/thpt-preview/chuyen-de/cd{n:02d}/kien-thuc.md").read_text(encoding="utf-8")
+        for m in re.finditer(r'(?m)^\s*<!--[^\n]*?OUTCOME_ID:\s*(TOP\d+-O\d+)[^\n]*?-->\s*\n\s*#{2,4}\s+([^\n]+)', text):
+            title = re.sub(r"^\d+(?:\.\d+)*\.?\s+", "", m[2]).strip()
+            if title:
+                labels[m[1]] = title
+    # Exact matching, unambiguous reviewed descriptions only. If multiple
+    # historic wordings disagree, retain no name rather than invent a mapping.
+    for ident, values in candidates.items():
+        if ident not in labels and len(values) == 1:
+            labels[ident] = next(iter(values))
+    return labels
+
+
 def _r3_progress_index():
     """Read-only display index from existing public placements; no scoring data."""
     from pathlib import Path
@@ -337,6 +381,13 @@ def _r3_progress_index():
     }
     assert len(names) == 22, "R3 progress topic title inventory"
     result = {"sgk": [], "topic": []}
+    wanted = set()
+    def add_skill(group, p):
+        ident = p["item_id"]
+        tag = p.get("skill_id") or p.get("outcome_id")
+        if tag:
+            group.setdefault("skills", {}).setdefault(tag, set()).add(ident)
+            wanted.add(tag)
     for grade in (10, 11, 12):
         prefix = "" if grade == 10 else f"lop-{grade}/"
         pages = root / "docs/thpt-preview/sgk" / prefix
@@ -360,10 +411,12 @@ def _r3_progress_index():
             group = chapters.setdefault(key, {"key": key, "title": title,
                 "route": "../sgk/" + prefix + route, "ids": set(), "lessons": {}})
             group["ids"].add(ident)
+            add_skill(group, p)
             if ch != "SUPPLEMENT" and re.fullmatch(r"B\d+", parts[3]):
                 n = int(parts[3][1:])
                 lesson = group["lessons"].setdefault(n, {"ids": set()})
                 lesson["ids"].add(ident)
+                add_skill(lesson, p)
         for group in chapters.values():
             group["ids"] = sorted(group["ids"])
             lessons = []
@@ -372,15 +425,28 @@ def _r3_progress_index():
                 label = re.search(r"(?m)^#\s+(.+)$", file.read_text(encoding="utf-8"))
                 assert label, file
                 title = re.sub(r"^Toán\s+\d+\s*·\s*", "", label[1]).strip()
-                lessons.append({"number": n, "title": title, "route": group["route"] + f"bai-{n}/", "ids": sorted(row["ids"])})
+                lessons.append({"number": n, "title": title, "route": group["route"] + f"bai-{n}/", "ids": sorted(row["ids"]), "skills": row.get("skills", {})})
             group["lessons"] = lessons
         order = ["CH"+x for x in ("I","II","III","IV","V","VI","VII","VIII","IX")] + ["SUPPLEMENT_EXP","SUPPLEMENT_YEAR"]
         result["sgk"].append({"grade": grade, "chapters": [chapters[k] for k in order if k in chapters]})
     for n in range(1, 23):
         topic = f"CD{n:02d}"
         payload = _topic_bank_payload(topic)
-        result["topic"].append({"key": topic, "title": names[f"{n:02d}"], "route": "../chuyen-de/"+topic.lower()+"/kien-thuc/",
-            "ids": sorted(k for k, q in payload["items"].items() if q["exercise_type"] == "INTERACTIVE")})
+        group = {"key": topic, "title": names[f"{n:02d}"], "route": "../chuyen-de/"+topic.lower()+"/kien-thuc/",
+            "ids": sorted(k for k, q in payload["items"].items() if q["exercise_type"] == "INTERACTIVE")}
+        for rows in payload["placements"].values():
+            for p in rows:
+                if p["item_id"] in interactive:
+                    add_skill(group, p)
+        result["topic"].append(group)
+    labels = _r3_skill_labels(root, wanted)
+    # Emit only learner labels and public item membership; technical IDs
+    # remain in the source, not in the visible learner table.
+    for group in [c for g in result["sgk"] for c in g["chapters"]] + [l for g in result["sgk"] for c in g["chapters"] for l in c["lessons"]] + result["topic"]:
+        raw = group.pop("skills", {})
+        group["skills"] = [{"label": labels[k], "ids": sorted(v)} for k, v in raw.items() if k in labels]
+        group["unnamed_skill_count"] = sum(k not in labels for k in raw)
+    print(f"R3 progress exact source skill labels: {len(labels.keys() & wanted)}/{len(wanted)}")
     assert sum(len(c["lessons"]) for g in result["sgk"] for c in g["chapters"]) == 79, "R3 progress lesson inventory"
     return result
 

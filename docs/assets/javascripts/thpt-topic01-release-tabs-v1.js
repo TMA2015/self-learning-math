@@ -958,9 +958,15 @@ window.SLMTopicBank=Object.freeze({
    const card=el("section","slm-r3-progress-panel slm-r3-progress-detail");card.tabIndex=-1;
    const top=el("div","slm-r3-progress-detail-top"),close=el("button","slm-r3-progress-cta","Đóng");close.type="button";close.onclick=()=>detail.replaceChildren();top.append(el("h2","",group.title),close);
    card.append(top,el("p","",leaf.path==="sgk"?"Học theo SGK":"Học theo Chuyên đề"),stats([["done","Câu đã làm",m.done+"/"+m.total],["attempts","Lượt trả lời",m.attempts],["right","Lượt đúng",m.right],["accuracy","Tỷ lệ đúng",accuracy(m)]]));
-   // Skill drilldown uses reviewed Vietnamese labels only; no ID translation
-   // or skill mastery inferred from counts. Pending label mapping remains separate.
-   card.append(btn("Học",group.route));detail.replaceChildren(card);card.focus({preventScroll:true});card.scrollIntoView({block:"start"});
+   const [skills,body]=fold("Kỹ năng",null);
+   const rows=(group.skills||[]).map(skill=>{
+    const sm=metric(events.filter(r=>skill.ids.includes(r.id)),skill.ids),tr=el("tr");
+    tr.append(el("td","",skill.label),el("td","",sm.attempts?sm.right+"/"+sm.attempts:"Chưa có dữ liệu"));return tr;
+   });
+   if(rows.length)body.append(table(rows));
+   if(group.unnamed_skill_count)body.append(el("p","","Một số kỹ năng chưa có tên hiển thị tương ứng."));
+   if(!rows.length&&!group.unnamed_skill_count)body.append(el("p","","Chưa có dữ liệu kỹ năng."));
+   card.append(skills,btn("Học",group.route));detail.replaceChildren(card);card.focus({preventScroll:true});card.scrollIntoView({block:"start"});
   };
   const fold=(title,subtitle)=>{const d=el("details","slm-r3-progress-fold"),summary=el("summary","",title),body=el("div","slm-r3-progress-tree");if(subtitle)summary.append(el("small","slm-r3-progress-count",subtitle));d.append(summary,body);return [d,body]};
   const row=(leaf,lesson)=>{const group=lesson||leaf,m=metric(lesson?lessonEvents(leaf,lesson):leafEvents(leaf),group.ids),tr=el("tr"),td=el("td"),b=el("button","slm-r3-progress-link",group.title);b.type="button";b.onclick=()=>detailView(leaf,lesson);td.append(b);tr.append(td,el("td","",m.right+"/"+m.attempts));return tr};
