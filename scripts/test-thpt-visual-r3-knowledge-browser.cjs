@@ -73,6 +73,32 @@ const specs=[
      checks++;
     }
    }
+   for(const lesson of [5,6]){
+    assert((await page.goto(new URL("thpt-preview/sgk/chuong-iii/bai-"+lesson+"/",base).href,{waitUntil:"domcontentloaded"}))?.ok());
+    await page.locator('[data-sgk-bank-ready="1"]').waitFor({state:"attached",timeout:20000});
+    await page.locator(".tabbed-labels label").filter({hasText:/^Kiến thức SGK$/}).first().click();
+    const cards=page.locator("[data-slm-r3-knowledge]");
+    const expected={"5":[["Khái niệm — sin và cos của một góc:","definition","Khái niệm","Sin và cos của một góc"],["Ghi nhớ từ hình:","recap","Kiến thức cần nhớ","Từ hình"],["Khái niệm — tan và cot:","definition","Khái niệm","Tan và cot"],["Quy tắc sử dụng công cụ:","rule","Quy tắc","Sử dụng công cụ"],["Ghi nhớ:","recap","Kiến thức cần nhớ","Mối quan hệ giữa các giá trị lượng giác của hai góc bù nhau"]],"6":[["Định lí côsin:","rule","Định lý","Côsin"],["Kiểm phương pháp:","recap","Kiến thức cần nhớ","Kiểm phương pháp"],["Định lí sin:","rule","Định lý","Sin"],["Ghi nhớ:","recap","Kiến thức cần nhớ","Định lí sin"],["Ghi nhớ đo đạc:","recap","Kiến thức cần nhớ","Đo đạc"],["Diện tích theo sin góc xen giữa:","formula","Công thức","Diện tích theo sin góc xen giữa"],["Công thức Heron:","formula","Công thức","Heron"],["Bản đồ lựa chọn:","recap","Kiến thức cần nhớ","Bản đồ lựa chọn"]]};
+    assert.deepEqual(await cards.evaluateAll(ns=>ns.map(n=>[n.dataset.slmR3SourceLabel,n.dataset.slmR3Knowledge,n.querySelector(".slm-r3-box-type").textContent,n.querySelector(".slm-r3-box-title").textContent])),expected[lesson]);
+    const before=await page.evaluate(()=>localStorage.getItem(window.RoadmapLearnerEvidence.storageKey));
+    for(const theme of ["default","slate"]){
+     await page.locator("body").evaluate((n,t)=>n.setAttribute("data-md-color-scheme",t),theme);
+     for(const card of await cards.all()){
+      await card.scrollIntoViewIfNeeded();
+      const body=card.locator(".slm-r3-box-body");
+      await body.waitFor({state:"visible"});
+      await body.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
+      const geom=await card.evaluate(n=>{
+       const h=n.querySelector(".slm-r3-box-head"),a=h.children[0],b=h.children[1],body=n.querySelector(".slm-r3-box-body"),r=h.getBoundingClientRect(),x=a.getBoundingClientRect(),y=b.getBoundingClientRect(),z=body.getBoundingClientRect();
+       return {height:r.height,sameRow:Math.abs(x.left-r.left)<2&&y.left>=x.right-2&&y.top>=r.top-2&&y.bottom<=r.bottom+2,bodyBelow:z.top>=r.bottom-2,overflow:n.scrollWidth>n.clientWidth+2||document.documentElement.scrollWidth>innerWidth+2,fill:getComputedStyle(body).backgroundColor,surface:getComputedStyle(h).backgroundColor,kind:n.dataset.slmR3Knowledge,text:body.textContent.trim(),mathErrors:body.querySelectorAll("mjx-merror").length};
+      });
+      assert(geom.height>=42&&geom.sameRow&&geom.bodyBelow&&!geom.overflow&&geom.text&&geom.mathErrors===0,JSON.stringify({lesson,width,theme,geom}));
+      assert.equal(geom.fill===geom.surface,geom.kind==="formula","semantic body fill");
+     }
+     assert.equal(await page.evaluate(()=>localStorage.getItem(window.RoadmapLearnerEvidence.storageKey)),before);
+    }
+    console.log("PASS R3 3+1 exact B"+lesson+" "+engine+" "+width+" two themes");
+   }
    assert.deepEqual(errors,[]);
   }finally{await ctx.close()}
  }}finally{await browser.close()}

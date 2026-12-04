@@ -474,6 +474,26 @@ function bankApplicationShell(label,card){
 }
 // R3 static self-check group pilot: native disclosure, original prompt/list
 // and answer nodes, no bank item or evidence. Match only audited B17/B18.
+function sgkR3KnowledgeCards(article,lesson){
+ // Exact audited pilot mapping, not a class-name heuristic or math rewrite.
+ const map={"5":[["Khái niệm — sin và cos của một góc:","definition","Khái niệm","Sin và cos của một góc"],["Ghi nhớ từ hình:","recap","Kiến thức cần nhớ","Từ hình"],["Khái niệm — tan và cot:","definition","Khái niệm","Tan và cot"],["Quy tắc sử dụng công cụ:","rule","Quy tắc","Sử dụng công cụ"],["Ghi nhớ:","recap","Kiến thức cần nhớ","Mối quan hệ giữa các giá trị lượng giác của hai góc bù nhau"]],"6":[["Định lí côsin:","rule","Định lý","Côsin"],["Kiểm phương pháp:","recap","Kiến thức cần nhớ","Kiểm phương pháp"],["Định lí sin:","rule","Định lý","Sin"],["Ghi nhớ:","recap","Kiến thức cần nhớ","Định lí sin"],["Ghi nhớ đo đạc:","recap","Kiến thức cần nhớ","Đo đạc"],["Diện tích theo sin góc xen giữa:","formula","Công thức","Diện tích theo sin góc xen giữa"],["Công thức Heron:","formula","Công thức","Heron"],["Bản đồ lựa chọn:","recap","Kiến thức cần nhớ","Bản đồ lựa chọn"]]};
+ const specs=map[lesson],pane=article.querySelector(":scope > .tabbed-set > .tabbed-content > .tabbed-block:nth-child(2)");
+ if(!specs||!pane)throw Error("R3_KNOWLEDGE_PILOT_BOUNDARY");
+ const boxes=[...pane.querySelectorAll(".thpt-r4-knowledge-conclusion")];
+ if(boxes.length!==specs.length)throw Error("R3_KNOWLEDGE_PILOT_COUNT "+lesson+" "+boxes.length);
+ const jobs=boxes.map((box,i)=>{
+  const [source,kind,type,title]=specs[i],label=box.querySelector(":scope > strong");
+  if(!label||label.firstElementChild||label.textContent.trim()!==source)throw Error("R3_KNOWLEDGE_PILOT_LABEL "+lesson+" "+i);
+  return {box,label,source,kind,type,title};
+ });
+ for(const {box,label,source,kind,type,title} of jobs){
+  const header=el("div","slm-r3-box-head"),body=el("div","slm-r3-box-body");
+  box.dataset.slmR3Knowledge=kind;box.dataset.slmR3SourceLabel=source;
+  label.className="slm-r3-box-title";label.textContent=title;
+  header.append(el("span","slm-r3-box-type",type),label);
+  body.append(...box.childNodes);box.append(header,body);
+ }
+}
 function sgkStaticApplicationGroup(article){
  const set=article.querySelector(":scope > .tabbed-set"),pane=set?.querySelector(":scope > .tabbed-content > .tabbed-block");
  if(!pane)throw Error("R3_STATIC_DISCOVERY_MISSING");
@@ -1026,6 +1046,7 @@ function initSgkBank(){
    const render=()=>{clearMath(card);card.replaceChildren();cardContent(card,p,render);typeset(card)};render();
   }
  }
+ if(grade===10&&chapter==="CHIII"&&["bai-5","bai-6"].includes(part))sgkR3KnowledgeCards(article,Number(part.slice(4)));
  if(grade===10&&chapter==="CHVI"&&["bai-17","bai-18"].includes(part))sgkStaticApplicationGroup(article);
  article.dataset.sgkBankReady="1";
 }
