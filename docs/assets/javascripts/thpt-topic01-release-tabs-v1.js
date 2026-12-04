@@ -926,39 +926,71 @@ window.SLMTopicBank=Object.freeze({
  // Skill totals are existing aggregate counters, not a new Mastery algorithm.
  function bankProgress(){
   if(!/\/thpt-preview\/tien-do\/?$/.test(location.pathname)||!bankPreview())return;
-  const article=document.querySelector("article.md-typeset");
-  const writer=window.RoadmapLearnerEvidence;
-  if(!article||!writer)throw Error("CD01_PROGRESS_READ_HOLD");
-  const data=writer.load(),items=Object.values(bankPreview().items).filter(q=>q.exercise_type==="INTERACTIVE");
-  const num=v=>Number.isFinite(v)&&v>=0?v:0;
-  const rows=items.map(q=>data.questions[q.item_id]||{});
-  const attempted=rows.reduce((n,q)=>n+num(q.attempted),0),correct=rows.reduce((n,q)=>n+num(q.correct),0);
-  const root=el("section","");root.dataset.cd01Progress="1";
-  root.append(el("h2","","Tiến độ học tập · CĐ01"),el("p","","Kết quả trên thiết bị này, gồm Vận dụng, Luyện tập và Tự kiểm tra. Có tính các lượt làm lại và có trợ giúp."));
-  const stats=el("ul","");
-  for(const [key,label,value] of [["unique","Bài tương tác đã làm",rows.filter(q=>num(q.attempted)>0).length+"/"+items.length],["attempted","Lượt trả lời",attempted],["correct","Lượt đúng",correct],["accuracy","Tỷ lệ đúng",attempted?Math.round(correct*100/attempted)+"%":"—"]]){
-   const li=el("li","",label+": "+value);li.dataset.cd01Metric=key;li.dataset.value=String(value);stats.append(li);
+  const article=document.querySelector("article.md-typeset"),writer=window.RoadmapLearnerEvidence,source=document.getElementById("slm-r3-progress-index");
+  if(!article||!writer||!source)throw Error("R3_PROGRESS_READ_HOLD");
+  if(article.querySelector("[data-slm-r3-progress]"))return;
+  const index=JSON.parse(source.textContent),data=writer.load(),num=v=>Number.isFinite(v)&&v>=0?v:0;
+  // A receipt identifies the journey/chapter/topic. Item membership alone
+  // does not establish the route used. Legacy unassigned counters stay separate.
+  const scoped=[],allIds=new Set(),attributed=new Map();
+  const leaves=index.sgk.flatMap(g=>g.chapters.map(c=>({...c,grade:g.grade,path:"sgk",prefix:"thpt-sgk-g"+g.grade+"-"+c.key.toLowerCase().replace(/_/g,"-")+"-"}))).concat(index.topic.map(c=>({...c,path:"topic",prefix:"thpt-"+c.key.toLowerCase()+"-"})));
+  for(const leaf of leaves){leaf.members=new Set(leaf.ids);leaf.ids.forEach(id=>allIds.add(id));}
+  for(const [receiptId,r] of Object.entries(data.thpt_submission_receipts||{})){
+   const leaf=leaves.find(c=>receiptId.startsWith(c.prefix));
+   if(!leaf||!Array.isArray(r.items))continue;
+   const time=Date.parse(r.submitted_at);
+   for(const row of r.items){
+    if(!leaf.members.has(row.id)||typeof row.correct!=="boolean")continue;
+    scoped.push({id:row.id,correct:row.correct,leaf,time:Number.isFinite(time)?time:null});
+    attributed.set(row.id,(attributed.get(row.id)||0)+1);
+   }
   }
-  root.append(stats,el("h3","","Kết quả theo kỹ năng"));
-  const skills=[...new Set(items.flatMap(q=>q.skill_ids))].sort(),list=el("ul","");
-  for(const skill of skills){const r=data.tags[skill]||{};if(!num(r.attempted))continue;const li=el("li","",skill+": "+num(r.correct)+"/"+num(r.attempted)+" lượt đúng");li.dataset.cd01Skill=skill;li.dataset.attempted=String(num(r.attempted));li.dataset.correct=String(num(r.correct));list.append(li)}
-  root.append(list,el("p","","Đây là kết quả học tập đã ghi nhận, không phải mức thành thạo được suy ra từ tỷ lệ đúng hay kết quả khảo thí độc lập."));
-  const link=el("a","","Tiếp tục học CĐ01");link.href="../chuyen-de/cd01/kien-thuc/";root.append(link);
-  const h=article.querySelector("h1");if(!h)throw Error("CD01_PROGRESS_HEADING_HOLD");
-  const intro=h.nextElementSibling;
-  if(intro?.tagName==="P"&&intro.textContent.includes("tính năng đánh giá chính thức"))intro.remove();
-  h.after(root);
-  const aggregate=document.getElementById("slm-topic-progress-index");
-  if(aggregate){
-   const index=JSON.parse(aggregate.textContent),summary=el("section");summary.dataset.slmTopicProgress="1";
-   summary.append(el("h2","","Tiến độ 22 chuyên đề"),el("p","","Mỗi bài dùng chung chỉ được tính một lần trong tổng kết toàn bộ chuyên đề."));
-   const ids=[...new Set(Object.values(index).flat())],list=el("ul");
-   const metric=group=>group.reduce((a,id)=>{const r=data.questions[id]||{};return [a[0]+Number(num(r.attempted)>0),a[1]+num(r.attempted),a[2]+num(r.correct)]},[0,0,0]);
-   const totals=metric(ids);const all=el("p","","Đã làm "+totals[0]+"/"+ids.length+" bài · "+totals[2]+"/"+totals[1]+" lượt đúng");all.dataset.slmTopicUnique=String(ids.length);summary.append(all);
-   for(const [topic,group] of Object.entries(index)){
-    const [done,attempts,right]=metric(group),li=el("li"),a=el("a","","CĐ"+topic.slice(2));a.href="../chuyen-de/"+topic.toLowerCase()+"/kien-thuc/";li.append(a,document.createTextNode(": "+done+"/"+group.length+" bài · "+right+"/"+attempts+" lượt đúng"));list.append(li);
-   }summary.append(list);root.before(summary);
+  const metric=(events,ids)=>({done:new Set(events.map(r=>r.id)).size,total:ids.length,attempts:events.length,right:events.filter(r=>r.correct).length});
+  const accuracy=m=>m.attempts?Math.round(100*m.right/m.attempts)+"%":"—";
+  const leafEvents=leaf=>scoped.filter(r=>r.leaf===leaf);
+  const lessonEvents=(leaf,lesson)=>leafEvents(leaf).filter(r=>lesson.ids.includes(r.id));
+  const btn=(label,href)=>{const a=el("a","slm-r3-progress-cta",label);a.href=href;return a};
+  const stats=values=>{const node=el("div","slm-r3-progress-stats");for(const [key,label,value] of values){const cell=el("div");cell.dataset.progressMetric=key;cell.append(el("small","",label),el("strong","",String(value)));node.append(cell)}return node};
+  const panel=el("section","slm-r3-progress");panel.dataset.slmR3Progress="1";
+  const grid=el("div","slm-r3-progress-summary-grid"),detail=el("div","slm-r3-progress-detail-slot");
+  const detailView=(leaf,lesson=null)=>{
+   const group=lesson||leaf,events=lesson?lessonEvents(leaf,lesson):leafEvents(leaf),m=metric(events,group.ids);
+   const card=el("section","slm-r3-progress-panel slm-r3-progress-detail");card.tabIndex=-1;
+   const top=el("div","slm-r3-progress-detail-top"),close=el("button","slm-r3-progress-cta","Đóng");close.type="button";close.onclick=()=>detail.replaceChildren();top.append(el("h2","",group.title),close);
+   card.append(top,el("p","",leaf.path==="sgk"?"Học theo SGK":"Học theo Chuyên đề"),stats([["done","Câu đã làm",m.done+"/"+m.total],["attempts","Lượt trả lời",m.attempts],["right","Lượt đúng",m.right],["accuracy","Tỷ lệ đúng",accuracy(m)]]));
+   // Skill drilldown uses reviewed Vietnamese labels only; no ID translation
+   // or skill mastery inferred from counts. Pending label mapping remains separate.
+   card.append(btn("Học",group.route));detail.replaceChildren(card);card.focus({preventScroll:true});card.scrollIntoView({block:"start"});
+  };
+  const fold=(title,subtitle)=>{const d=el("details","slm-r3-progress-fold"),summary=el("summary","",title),body=el("div","slm-r3-progress-tree");if(subtitle)summary.append(el("small","slm-r3-progress-count",subtitle));d.append(summary,body);return [d,body]};
+  const row=(leaf,lesson)=>{const group=lesson||leaf,m=metric(lesson?lessonEvents(leaf,lesson):leafEvents(leaf),group.ids),tr=el("tr"),td=el("td"),b=el("button","slm-r3-progress-link",group.title);b.type="button";b.onclick=()=>detailView(leaf,lesson);td.append(b);tr.append(td,el("td","",m.right+"/"+m.attempts));return tr};
+  const table=rows=>{const node=el("table","slm-r3-progress-table"),head=el("thead"),tr=el("tr"),body=el("tbody");tr.append(el("th","","Nội dung"),el("th","","Lượt đúng / Lượt trả lời"));head.append(tr);body.append(...rows);node.append(head,body);return node};
+  for(const [path,title,denom] of [["sgk","Tiến độ theo SGK",79],["topic","Tiến độ theo Chuyên đề",22]]){
+   const group=leaves.filter(c=>c.path===path),events=scoped.filter(r=>r.leaf.path===path),ids=[...new Set(group.flatMap(c=>c.ids))],m=metric(events,ids),done=path==="sgk"?group.reduce((n,c)=>n+(c.lessons||[]).filter(l=>lessonEvents(c,l).length).length,0):group.filter(c=>leafEvents(c).length).length;
+   const recent=events.filter(r=>r.time!==null).sort((a,b)=>b.time-a.time)[0];let target=recent?.leaf;
+   if(target?.path==="sgk"){const matches=(target.lessons||[]).filter(l=>l.ids.includes(recent.id));if(matches.length===1)target=matches[0]}
+   const card=el("section","slm-r3-progress-panel slm-r3-progress-summary");card.dataset.progressPath=path;card.append(el("h2","",title),el("small","","Bài có kết quả gần nhất"),el("p","slm-r3-progress-recent",target?.title||"Chưa có kết quả"));
+   card.append(stats([["units",path==="sgk"?"Bài có kết quả":"Chuyên đề có kết quả",done+"/"+denom],["ratio","Lượt đúng / Lượt trả lời",m.right+"/"+m.attempts],["accuracy","Tỷ lệ đúng",accuracy(m)]]),btn("Tiếp tục học",target?.route||(path==="sgk"?"../sgk/":"../chuyen-de/")));grid.append(card);
   }
+  panel.append(grid,el("p","","Các lượt làm có thông tin hành trình được tính riêng theo SGK và Chuyên đề. Kết quả của bài dùng chung không được tự gán sang hành trình còn lại."));
+  const legacy=[...allIds].reduce((n,id)=>n+Math.max(0,num(data.questions[id]?.attempted)-(attributed.get(id)||0)),0);
+  if(legacy)panel.append(el("p","","Có "+legacy+" lượt trả lời trước đây chưa xác định được hành trình; các kết quả này vẫn được lưu."));
+  panel.append(el("h2","","Kết quả theo SGK"));
+  for(const g of index.sgk){
+   const gs=leaves.filter(c=>c.grade===g.grade),[d,body]=fold("Lớp "+g.grade,gs.reduce((n,c)=>n+leafEvents(c).length,0)+" lượt trả lời");
+   for(const leaf of gs){
+    const m=metric(leafEvents(leaf),leaf.ids),[cd,content]=fold(leaf.title,m.right+"/"+m.attempts+" lượt đúng");
+    content.append(table([row(leaf,null),...(leaf.lessons||[]).map(l=>row(leaf,l))]));body.append(cd);
+   }panel.append(d);
+  }
+  panel.append(el("h2","","Kết quả theo Chuyên đề"));
+  for(const leaf of leaves.filter(c=>c.path==="topic")){
+   const m=metric(leafEvents(leaf),leaf.ids),[d,body]=fold(leaf.title,m.right+"/"+m.attempts+" lượt đúng");
+   body.append(table([row(leaf,null)]));panel.append(d);
+  }
+  panel.append(detail);
+  const heading=article.querySelector("h1");if(!heading)throw Error("R3_PROGRESS_HEADING_HOLD");
+  const intro=heading.nextElementSibling;if(intro?.tagName==="P"&&intro.textContent.includes("tính năng đánh giá chính thức"))intro.remove();heading.after(panel);
  }
 // R01 SGK exact public route adapter. Shared Topic card/review/layout/scorer;
 // no independent record store, no private assessment activation.

@@ -286,3 +286,30 @@ body .md-typeset :is(nav[data-sgk-lesson-nav],.topic01-release-nav nav.thpt-sgk-
 body .md-typeset :is(nav[data-sgk-lesson-nav],.topic01-release-nav nav.thpt-sgk-lesson-nav,.topic-w1-release-nav nav.thpt-sgk-lesson-nav) > a:hover{background:var(--r3-nav-active)!important}
 body .md-typeset :is(nav[data-sgk-lesson-nav],.topic01-release-nav nav.thpt-sgk-lesson-nav,.topic-w1-release-nav nav.thpt-sgk-lesson-nav) > a:focus-visible{outline:3px solid var(--r3-nav-focus)!important;outline-offset:2px!important}
 @media(max-width:760px){body .md-typeset :is(nav[data-sgk-lesson-nav],.topic01-release-nav nav.thpt-sgk-lesson-nav,.topic-w1-release-nav nav.thpt-sgk-lesson-nav) > :is(a,.thpt-sgk-nav-unavailable){flex:1 1 40%!important;font-size:13px!important;min-width:0!important}}
+
+/* R3 supplement R2 read-only progress: same panel and stats for both paths. */
+.md-typeset [data-slm-r3-progress]{--r3-p-surface:#fff;--r3-p-tab:#edf1f5;--r3-p-line:#dce3eb;--r3-p-ink:#17273b;--r3-p-muted:#5b6b7c;--r3-p-primary:#2453a4;min-width:0}
+body[data-md-color-scheme="slate"] .md-typeset [data-slm-r3-progress]{--r3-p-surface:#1c2938;--r3-p-tab:#162230;--r3-p-line:#3c4b5e;--r3-p-ink:#f3f6fa;--r3-p-muted:#b0becd;--r3-p-primary:#a5c5ff}
+.slm-r3-progress-summary-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:stretch}
+.slm-r3-progress-panel{display:flex;flex-direction:column;min-width:0;border:1px solid var(--r3-p-line);border-radius:10px;padding:16px;background:var(--r3-p-surface);color:var(--r3-p-ink)}
+.slm-r3-progress-panel h2{font-size:18px!important;margin:0 0 12px!important;overflow-wrap:anywhere}
+.slm-r3-progress-panel small{color:var(--r3-p-muted)}
+.slm-r3-progress-recent{font-weight:600;min-height:3.3em;overflow-wrap:anywhere;margin:4px 0!important}
+.slm-r3-progress-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+.slm-r3-progress-stats>div{background:var(--r3-p-tab);border:1px solid var(--r3-p-line);border-radius:10px;padding:10px;min-width:0}
+.slm-r3-progress-stats small,.slm-r3-progress-stats strong{display:block;overflow-wrap:anywhere}
+.slm-r3-progress-stats small{font-size:12px;min-height:3.2em;line-height:1.4}
+.slm-r3-progress-stats strong{font-size:21px;line-height:1.4;margin-top:5px;color:var(--r3-p-ink)}
+.slm-r3-progress-cta{align-self:flex-end;display:inline-flex;justify-content:center;align-items:center;min-height:42px;padding:8px 13px;border-radius:8px;border:1px solid var(--r3-p-line);background:#2453a4;color:white!important;text-decoration:none!important;font-size:14px;font-weight:600;margin-top:auto;cursor:pointer}
+.md-typeset .slm-r3-progress-fold{border:1px solid var(--r3-p-line);border-radius:8px;margin:10px 0;padding:0 12px;background:var(--r3-p-surface);box-shadow:none}
+.md-typeset .slm-r3-progress-fold>summary{background:transparent;color:var(--r3-p-ink);font-weight:650;font-size:15px;overflow-wrap:anywhere;padding:10px 0}
+.slm-r3-progress-count{display:block;font-weight:400;font-size:12px;color:var(--r3-p-muted)}
+.slm-r3-progress-tree{padding:0 0 8px 12px;min-width:0}
+.slm-r3-progress-table{width:100%;table-layout:fixed;border-collapse:collapse;margin:0 0 6px!important}
+.slm-r3-progress-table th,.slm-r3-progress-table td{padding:10px 12px;border-bottom:1px solid var(--r3-p-line);vertical-align:top;overflow-wrap:anywhere}
+.slm-r3-progress-table th:first-child{width:50%}
+.slm-r3-progress-link{border:0;background:none;color:var(--r3-p-primary);text-align:left;text-decoration:underline;min-height:34px;overflow-wrap:anywhere;cursor:pointer}
+.slm-r3-progress-detail{margin-top:14px;scroll-margin-top:86px}
+.slm-r3-progress-detail-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.slm-r3-progress-detail .slm-r3-progress-stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:760px){.slm-r3-progress-summary-grid{grid-template-columns:1fr}.slm-r3-progress-recent{min-height:0}.slm-r3-progress-stats>div{padding:8px}.slm-r3-progress-stats small{font-size:11px}.slm-r3-progress-detail .slm-r3-progress-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.slm-r3-progress-tree{padding-left:4px}.slm-r3-progress-table th,.slm-r3-progress-table td{padding:8px 4px;font-size:12px}}

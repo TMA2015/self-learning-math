@@ -8,6 +8,7 @@ on:
       - 'docs/assets/javascripts/thpt-topic01-release-tabs-v1.js'
       - 'docs/assets/stylesheets/thpt-topic01-release-v1.css'
       - 'hooks/math_lab_full_page.py'
+      - 'hooks/topic_markdown_fixes.py'
       - 'scripts/test-thpt-visual-r3-*-browser.cjs'
       - 'docs/thpt-preview/sgk/chuong-i/bai-1.md'
       - 'docs/thpt-preview/sgk/chuong-i/bai-2.md'
@@ -52,6 +53,7 @@ jobs:
             'docs/assets/javascripts/thpt-topic01-release-tabs-v1.js',
             'docs/assets/stylesheets/thpt-topic01-release-v1.css',
             'hooks/math_lab_full_page.py',
+            'hooks/topic_markdown_fixes.py',
             'scripts/test-thpt-visual-r3-choice-browser.cjs',
             'scripts/test-thpt-visual-r3-knowledge-browser.cjs',
             'docs/thpt-preview/sgk/chuong-i/bai-1.md',

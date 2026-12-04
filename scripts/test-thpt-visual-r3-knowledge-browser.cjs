@@ -215,6 +215,38 @@ async function checkR3Rail(rail,selected){
     assert.equal(await page.evaluate(()=>localStorage.getItem(window.RoadmapLearnerEvidence.storageKey)),before);
     console.log("PASS R3 Written "+route+" "+engine+" "+width+" "+rows.length+" canonical cards");
    }
+   // Empty and synthetic populated progress: no actual learner data.
+   assert((await page.goto(new URL("thpt-preview/tien-do/",base).href,{waitUntil:"domcontentloaded"}))?.ok());
+   const progress=page.locator("[data-slm-r3-progress]");
+   await progress.waitFor({state:"visible"});
+   const summary=path=>progress.locator('[data-progress-path="'+path+'"]');
+   const metric=(path,key)=>summary(path).locator('[data-progress-metric="'+key+'"] strong').textContent();
+   const catalog=await page.locator("#slm-r3-progress-index").evaluate(n=>JSON.parse(n.textContent));
+   assert.equal(catalog.sgk.flatMap(g=>g.chapters.flatMap(c=>c.lessons)).length,79);assert.equal(catalog.topic.length,22);
+   const shared=catalog.sgk.flatMap(g=>g.chapters.map(c=>({...c,grade:g.grade}))).flatMap(c=>c.lessons.flatMap(l=>l.ids.map(id=>({id,c,l,topic:catalog.topic.find(t=>t.ids.includes(id))})))).find(x=>x.topic);
+   assert(shared,"canonical shared item needed for attribution regression");
+   const original=await page.evaluate(()=>{const key=window.RoadmapLearnerEvidence.storageKey,previous=localStorage.getItem(key);localStorage.removeItem(key);return previous});
+   await page.reload({waitUntil:"domcontentloaded"});await progress.waitFor({state:"visible"});
+   assert.equal(await metric("sgk","ratio"),"0/0");assert.equal(await metric("topic","ratio"),"0/0");
+   const fixture=await page.evaluate(({id,c,topic})=>{
+    const value=JSON.stringify({questions:{[id]:{attempted:3,correct:2}},tags:{},thpt_submission_receipts:{["thpt-sgk-g"+c.grade+"-"+c.key.toLowerCase()+"-synthetic"]:{submitted_at:"2026-12-01T00:00:00Z",items:[{id,correct:true}]},["thpt-"+topic.key.toLowerCase()+"-synthetic"]:{submitted_at:"2026-12-02T00:00:00Z",items:[{id,correct:false}]}}});
+    localStorage.setItem(window.RoadmapLearnerEvidence.storageKey,value);return value;
+   },shared);
+   await page.reload({waitUntil:"domcontentloaded"});await progress.waitFor({state:"visible"});
+   assert.equal(await metric("sgk","ratio"),"1/1");assert.equal(await metric("topic","ratio"),"0/1");
+   assert((await progress.innerText()).includes("1 lượt trả lời trước đây"));
+   assert.equal(await progress.locator("details[open]").count(),0);
+   const topicFold=progress.locator("details").filter({has:page.locator("summary").filter({hasText:shared.topic.title})}).last();
+   await topicFold.locator(":scope > summary").click();await topicFold.locator("button.slm-r3-progress-link").click();
+   await progress.locator(".slm-r3-progress-detail").waitFor({state:"visible"});
+   assert.equal(await progress.locator(".slm-r3-progress-detail [data-progress-metric=attempts] strong").textContent(),"1");
+   for(const theme of ["default","slate"]){
+    await page.locator("body").evaluate((n,t)=>n.setAttribute("data-md-color-scheme",t),theme);
+    assert(await progress.evaluate(n=>n.scrollWidth<=n.clientWidth+2));
+   }
+   assert.equal(await page.evaluate(()=>localStorage.getItem(window.RoadmapLearnerEvidence.storageKey)),fixture);
+   await page.evaluate(v=>{const k=window.RoadmapLearnerEvidence.storageKey;if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)},original);
+   console.log("PASS R3 progress actual shared membership, distinct receipt attribution, legacy preservation, no writes "+engine+" "+width);
    assert.deepEqual(errors,[]);
   }finally{await ctx.close()}
  }}finally{await browser.close()}
