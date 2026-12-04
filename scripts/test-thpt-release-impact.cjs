@@ -1363,7 +1363,7 @@ function proveSgkEndEvidence(out){
  * academic acceptance. Reuse only exact accepted product and test bytes.
  * Changed release routing metadata is separately verified on the PR. */
 const R3_ACCEPTED="ed66331fbaf87216b94a423f58105eca288c175f",R3_BASE="b596f9f3150c4dcd893416f28e0f68f485edc580";
-const R3_RELEASE_META=new Set(["scripts/test-thpt-release-impact.cjs",".github/workflows/deploy.yml",".github/workflows/thpt-r4-preview-quality.yml",".github/workflows/thpt-topic-rw1-math-qa.yml",".github/workflows/thpt-topic01-source-locked-release-qa.yml",".github/workflows/math-lab-25-release-intake-qa.yml"]);
+const R3_RELEASE_META=new Set(["scripts/test-thpt-release-impact.cjs",".github/workflows/deploy.yml",".github/workflows/thpt-r4-preview-quality.yml",".github/workflows/thpt-topic-rw1-math-qa.yml",".github/workflows/thpt-topic01-source-locked-release-qa.yml",".github/workflows/math-lab-25-release-intake-qa.yml",".github/workflows/thpt-scoped-release-qa.yml"]);
 function r3AcceptedProduct(base,files){
  if(base!==R3_BASE)return false;
  const cp=require("node:child_process"),git=(...a)=>cp.execFileSync("git",a,{encoding:"utf8"}).trim();
