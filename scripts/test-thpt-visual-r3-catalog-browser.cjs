@@ -21,6 +21,18 @@ try{for(const [route,min] of routes){
  if(route==="math-lab/"){const input=page.locator("[data-ml-search]");await input.fill("Dấu tam thức bậc hai");assert.equal(await cards.count(),1);await input.fill("");assert.equal(await cards.count(),25)}
  console.log("PASS R3 catalog "+engine+" "+width+" "+route);
  }
+ // Verify numbered canonical cards and preserve legacy illustration anchors.
+ for(const [route,count,legacy] of [["thu-vien/tu-luan/",8,2],["thu-vien/tu-luan-chuong-iii/",2,0],["thu-vien/tu-luan-g11-chuong-i-b01-b02/",4,0]]){
+  assert((await page.goto(new URL("thpt-preview/"+route,base).href,{waitUntil:"domcontentloaded"}))?.ok(),route);
+  await page.locator('[data-sgk-bank-ready="1"]').waitFor({state:"attached",timeout:20000});
+  const toc=page.locator("[data-slm-r3-written-toc]");assert.equal(await toc.count(),1,route);
+  const actual=await page.evaluate(()=>({links:[...document.querySelectorAll("[data-slm-r3-written-toc] a")].map(a=>({label:a.textContent.trim(),anchor:a.getAttribute("href"),target:document.getElementById(a.hash.slice(1))?.dataset.thptWrittenCanonical})),cards:[...document.querySelectorAll("[data-slm-r3-written]")].map(n=>({id:n.dataset.thptWrittenCanonical,anchor:"#"+n.id,label:n.querySelector("h2").textContent.trim()})),extras:[...document.querySelectorAll("[data-thpt-written-canonical]:not([data-slm-r3-written])")].map(n=>({id:n.dataset.thptWrittenCanonical,anchor:n.id}))}));
+  assert.equal(actual.cards.length,count,route);assert.equal(actual.extras.length,legacy,route);
+  assert.deepEqual(actual.links,actual.cards.map(n=>({label:n.label,anchor:n.anchor,target:n.id})),route);
+  assert(actual.cards.every((n,i)=>n.label==="Bài "+(i+1)),route);
+  if(legacy)assert.deepEqual(actual.extras,[{id:"HPT-WRI-DEMO-01",anchor:"tu-luan-thuong-demo"},{id:"HPT-WRI-DEMO-ANCHOR-01",anchor:"bai-mo-neo-demo"}]);
+  console.log("PASS R3 Written numbered TOC "+engine+" "+width+" "+route);
+ }
  // Native sidebar and exact links on actual learner pages; no new nav controller.
  await page.goto(new URL("thpt-preview/sgk/chuong-iii/bai-5/",base).href,{waitUntil:"domcontentloaded"});
  const side=page.locator(".md-sidebar--primary");assert(await side.locator('a[href*="bai-6"]').count()>0);assert(await side.locator('a[href*="luyen-tap"]').count()>0);

@@ -526,8 +526,15 @@ function sgkR3LegacyKnowledge(box){
 function sgkR3WrittenChrome(article,jobs){
  const nav=document.querySelector('.md-sidebar--secondary .md-nav--secondary');
  if(!nav||!jobs.length)return;
- const cards=[...article.querySelectorAll("[data-thpt-written-canonical]")];
- if(cards.length!==jobs.length||jobs.some(({p,card,h},i)=>cards[i]!==card||!card.id||!Number.isInteger(p.order)||p.order<1||!h))throw Error("R3_WRITTEN_TOC_BOUNDARY");
+ const allCards=[...article.querySelectorAll("[data-thpt-written-canonical]")];
+ const jobCards=new Set(jobs.map(j=>j.card)),extras=allCards.filter(card=>!jobCards.has(card));
+ // The mixed library landing has two legacy illustrations outside the bank.
+ // Preserve their content and anchors without inventing placement numbers.
+ const legacyLanding=/\/thpt-preview\/thu-vien\/tu-luan\/(?:index\.html)?$/.test(location.pathname);
+ const legacyAnchors=new Map([["HPT-WRI-DEMO-01","tu-luan-thuong-demo"],["HPT-WRI-DEMO-ANCHOR-01","bai-mo-neo-demo"]]);
+ const validExtras=legacyLanding?extras.length===legacyAnchors.size&&new Set(extras.map(n=>n.dataset.thptWrittenCanonical)).size===legacyAnchors.size&&extras.every(n=>legacyAnchors.get(n.dataset.thptWrittenCanonical)===n.id):extras.length===0;
+ const cards=allCards.filter(card=>jobCards.has(card));
+ if(!validExtras||cards.length!==jobs.length||jobs.some(({p,card,h},i)=>cards[i]!==card||!card.id||document.getElementById(card.id)!==card||!Number.isInteger(p.order)||p.order<1||!h))throw Error("R3_WRITTEN_TOC_BOUNDARY");
  const title=el("label","md-nav__title","Mục lục");title.htmlFor="__toc";title.prepend(el("span","md-nav__icon md-icon"));
  const list=el("ul","md-nav__list");list.dataset.mdComponent="toc";list.setAttribute("data-md-scrollfix","");
  for(const {p,card,h} of jobs){
