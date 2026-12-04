@@ -958,8 +958,18 @@ window.SLMTopicBank=Object.freeze({
    const card=el("section","slm-r3-progress-panel slm-r3-progress-detail");card.tabIndex=-1;
    const top=el("div","slm-r3-progress-detail-top"),close=el("button","slm-r3-progress-cta","Đóng");close.type="button";close.onclick=()=>detail.replaceChildren();top.append(el("h2","",group.title),close);
    card.append(top,el("p","",leaf.path==="sgk"?"Học theo SGK":"Học theo Chuyên đề"),stats([["done","Câu đã làm",m.done+"/"+m.total],["attempts","Lượt trả lời",m.attempts],["right","Lượt đúng",m.right],["accuracy","Tỷ lệ đúng",accuracy(m)]]));
-   // Skill drilldown uses reviewed Vietnamese labels only; no ID translation
-   // or skill mastery inferred from counts. Pending label mapping remains separate.
+   const skills=el("details","slm-r3-progress-fold"),summary=el("summary","","Kỹ năng và nội dung đã luyện"),body=el("div","slm-r3-progress-tree");
+   const tableNode=el("table","slm-r3-progress-table"),header=el("thead"),hr=el("tr"),rows=el("tbody");
+   hr.append(el("th","","Kỹ năng / nội dung"),el("th","","Lượt đúng / Lượt trả lời"));header.append(hr);tableNode.append(header,rows);
+   const covered=new Set(),allowed=new Set(group.ids);
+   for(const skill of leaf.skills||[]){
+    const ids=skill.ids.filter(id=>allowed.has(id));if(!ids.length)continue;
+    ids.forEach(id=>covered.add(id));const sm=metric(events.filter(r=>ids.includes(r.id)),ids),tr=el("tr");tr.append(el("td","",skill.title),el("td","",sm.right+"/"+sm.attempts));rows.append(tr);
+   }
+   const unmapped=events.filter(r=>!covered.has(r.id));
+   if(unmapped.length){const sm=metric(unmapped,[]),tr=el("tr");tr.append(el("td","","Nội dung chưa có tên kỹ năng"),el("td","",sm.right+"/"+sm.attempts));rows.append(tr)}
+   if(rows.children.length)body.append(tableNode);else body.append(el("p","","Chưa có dữ liệu chi tiết."));
+   skills.append(summary,body);card.append(skills);
    card.append(btn("Học",group.route));detail.replaceChildren(card);card.focus({preventScroll:true});card.scrollIntoView({block:"start"});
   };
   const fold=(title,subtitle)=>{const d=el("details","slm-r3-progress-fold"),summary=el("summary","",title),body=el("div","slm-r3-progress-tree");if(subtitle)summary.append(el("small","slm-r3-progress-count",subtitle));d.append(summary,body);return [d,body]};

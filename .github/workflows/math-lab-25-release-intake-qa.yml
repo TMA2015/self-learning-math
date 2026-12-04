@@ -7,6 +7,8 @@ on:
       - 'docs/thpt-preview/math-lab/**'
       - 'docs/assets/stylesheets/math-lab-library-v1.css'
       - 'docs/assets/javascripts/math-lab-library-v1.js'
+      - 'docs/assets/javascripts/thpt-r3-catalog-v1.js'
+      - 'docs/assets/stylesheets/thpt-r3-catalog-v1.css'
       - 'docs/assets/javascripts/thpt-r4-preview.js'
       - 'docs/thpt-preview/home.md'
       - 'mkdocs.yml'

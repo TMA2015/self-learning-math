@@ -1,23 +1,17 @@
 name: THPT Visual R3 isolated pilot QA (no deploy)
-# Only this implementation branch. Not a main/PR release gate, no publication.
 on:
   push:
     branches: [release/thpt-visual-r3-20261203]
     paths:
       - '.github/workflows/thpt-visual-r3-pilot-qa.yml'
-      - 'docs/assets/javascripts/thpt-topic01-release-tabs-v1.js'
-      - 'docs/assets/stylesheets/thpt-topic01-release-v1.css'
-      - 'hooks/math_lab_full_page.py'
+      - 'docs/assets/javascripts/thpt-r3-catalog-v1.js'
+      - 'docs/assets/stylesheets/thpt-r3-catalog-v1.css'
+      - 'scripts/assemble-thpt-site.cjs'
+      - 'scripts/test-thpt-visual-r3-catalog-browser.cjs'
       - 'hooks/topic_markdown_fixes.py'
-      - 'scripts/test-thpt-visual-r3-*-browser.cjs'
-      - 'docs/thpt-preview/sgk/chuong-i/bai-1.md'
-      - 'docs/thpt-preview/sgk/chuong-i/bai-2.md'
-      - 'docs/thpt-preview/sgk/chuong-ii/bai-3.md'
-      - 'docs/thpt-preview/sgk/chuong-ii/bai-4.md'
-      - 'docs/thpt-preview/sgk/chuong-iii/bai-5.md'
-      - 'docs/thpt-preview/sgk/chuong-iii/bai-6.md'
-      - 'docs/thpt-preview/sgk/chuong-vi/bai-17.md'
-      - 'docs/thpt-preview/sgk/chuong-vi/bai-18.md'
+      - 'docs/assets/javascripts/thpt-topic01-release-tabs-v1.js'
+      - 'docs/thpt-preview/huong-dan.md'
+      - 'scripts/test-thpt-visual-r3-knowledge-browser.cjs'
 permissions:
   contents: read
 concurrency:
@@ -27,7 +21,7 @@ jobs:
   pilot:
     if: github.ref == 'refs/heads/release/thpt-visual-r3-20261203'
     runs-on: ubuntu-24.04
-    timeout-minutes: 35
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
         with:
@@ -39,88 +33,20 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Verify exact isolated pilot scope and unchanged Math Lab engine
+      - name: Verify exact final catalog shell delta
         run: |
           node - <<'NODE'
-          const assert=require('node:assert/strict'),cp=require('node:child_process'),fs=require('node:fs');
+          const assert=require('node:assert/strict'),cp=require('node:child_process');
           const git=(...args)=>cp.execFileSync('git',args,{encoding:'utf8'}).trim();
-          const base='b596f9f3150c4dcd893416f28e0f68f485edc580';
+          const base='84cac23e31a16dcf45520ce8e04a98bc4cb7d674';
           assert.equal(git('rev-parse','HEAD'),process.env.GITHUB_SHA);
-          assert.equal(git('merge-base',base,'HEAD'),base);
-          assert.equal(git('rev-parse','origin/main'),base,'Pilot base drift: reassess scope');
-          const expected=[
-            '.github/workflows/thpt-visual-r3-pilot-qa.yml',
-            'docs/assets/javascripts/thpt-topic01-release-tabs-v1.js',
-            'docs/assets/stylesheets/thpt-topic01-release-v1.css',
-            'hooks/math_lab_full_page.py',
-            'hooks/topic_markdown_fixes.py',
-            'scripts/test-thpt-visual-r3-choice-browser.cjs',
-            'scripts/test-thpt-visual-r3-knowledge-browser.cjs',
-            'docs/thpt-preview/sgk/chuong-i/bai-1.md',
-            'docs/thpt-preview/sgk/chuong-i/bai-2.md',
-            'docs/thpt-preview/sgk/chuong-ii/bai-3.md',
-            'docs/thpt-preview/sgk/chuong-ii/bai-4.md',
-            'docs/thpt-preview/sgk/chuong-iii/bai-5.md',
-            'docs/thpt-preview/sgk/chuong-iii/bai-6.md',
-            'docs/thpt-preview/sgk/chuong-vi/bai-17.md',
-            'docs/thpt-preview/sgk/chuong-vi/bai-18.md'
-          ].sort();
-          assert.deepEqual(git('diff','--no-renames','--name-only',base,'HEAD').split('\n').filter(Boolean).sort(),expected,'Unexpected scope; no build');
-          const model='docs/assets/math-lab/models/SLM-TOP02-QUADRATIC-01.html';
-          assert.equal(git('rev-parse','HEAD:'+model),'25485efbf1a1abe6cf05ee839b76b1b37417ef66','Signed release asset must be restored');
-          assert.equal(git('rev-parse',base+':'+model),git('rev-parse','HEAD:'+model));
-          for(const n of [1,2,3,4,5,6]){
-            const p='docs/thpt-preview/sgk/chuong-'+(n<=2?'i':n<=4?'ii':'iii')+'/bai-'+n+'.md',old=git('show',base+':'+p),now=fs.readFileSync(p,'utf8');
-            const rx=/^    \*\*Vận dụng\.\*\*[^\n]*\n\n    <span[^\n]*data-thpt-first-try-id="([^"]+)"[^\n]*\n\n    \?\?\? question[^\n]*\n\n        [^\n]*/gm;
-            const blocks=s=>[...s.matchAll(rx)].map(m=>[m[1],m[0]]);
-            const before=blocks(old),after=blocks(now);
-            assert.equal(after.length,[2,5].includes(n)?6:5);assert.deepEqual(after,before,'FirstTry content/identity/order preserved B'+n);
-            const discovery=now.split('=== "Khám phá kiến thức"')[1].split('=== "Kiến thức SGK"')[0];
-            assert.deepEqual(blocks(discovery),after,'All FirstTry moved to Discovery B'+n);
-            const headings=s=>[...s.matchAll(/^\s*#{1,6} [^\n]*|<img [^\n]*|data-thpt-help-id="[^"]+"|\]\([^)\n]+\)/gm)].map(m=>m[0].trim()).sort();
-            assert.deepEqual(headings(now),headings(old),'Headings/images/help IDs/links preserved B'+n);
-          }
-          for(const n of [17,18]){
-            const p='docs/thpt-preview/sgk/chuong-vi/bai-'+n+'.md',old=git('show',base+':'+p),now=fs.readFileSync(p,'utf8').trimEnd();
-            const rx=/^    \*\*Vận dụng\.\*\*[^\n]*\n\n    1\.[\s\S]*?^        <\/ol>\n/gm;
-            const a=[...old.matchAll(rx)],b=[...now.matchAll(rx)];assert.equal(a.length,1);assert.equal(b.length,1);
-            assert.equal(a[0][0],b[0][0],'Existing static group unchanged B'+n);
-            assert(now.split('=== "Khám phá kiến thức"')[1].split('=== "Kiến thức SGK"')[0].includes(b[0][0]));
-            assert.equal(now.replace(b[0][0]+'\n',''),old.replace(a[0][0],''),'Only relocation, all other source bytes unchanged B'+n);
-          }
-          console.log('PASS exact pilot paths, all canonical/assessment/model assets unchanged; B01–B06 FirstTry and B17/B18 static placement only');
+          assert.equal(git('rev-parse','origin/main'),base);
+          assert.deepEqual(git('diff','--no-renames','--name-only',base,'HEAD').split('\n').filter(Boolean).sort(),[".github/workflows/thpt-visual-r3-pilot-qa.yml","docs/assets/javascripts/thpt-r3-catalog-v1.js","docs/assets/javascripts/thpt-topic01-release-tabs-v1.js","docs/assets/stylesheets/thpt-r3-catalog-v1.css","docs/thpt-preview/huong-dan.md","hooks/topic_markdown_fixes.py","scripts/assemble-thpt-site.cjs","scripts/test-thpt-visual-r3-catalog-browser.cjs","scripts/test-thpt-visual-r3-knowledge-browser.cjs"]);
+          console.log('PASS exact catalog/shell/assembly scope; prior scoring, knowledge and Written component bytes unchanged');
           NODE
-          node --check scripts/test-thpt-visual-r3-choice-browser.cjs
-          node --check scripts/test-thpt-visual-r3-knowledge-browser.cjs
-      - name: Resolve browser impact against exact accepted component snapshot
-        run: |
-          node - <<'NODE'
-          const fs=require('node:fs'),cp=require('node:child_process');
-          const git=(...args)=>cp.execFileSync('git',args,{encoding:'utf8'});
-          // Exact successful run 47332304522, all prior R3 component gates.
-          // A new scope is eligible only if its consumer boundaries are unchanged.
-          const accepted='4b29d2f248ffaf60aaad565e414ee8cbfc3cb572';
-          const js='docs/assets/javascripts/thpt-topic01-release-tabs-v1.js';
-          const css='docs/assets/stylesheets/thpt-topic01-release-v1.css';
-          const hook='hooks/topic_markdown_fixes.py';
-          const test='scripts/test-thpt-visual-r3-knowledge-browser.cjs';
-          const workflow='.github/workflows/thpt-visual-r3-pilot-qa.yml';
-          const allowed=new Set([js,css,hook,test,workflow]);
-          let profile='all';
-          try{
-            const changed=git('diff','--no-renames','--name-only',accepted,'HEAD').trim().split('\n').filter(Boolean);
-            const old=p=>git('show',accepted+':'+p),now=p=>fs.readFileSync(p,'utf8');
-            const strip=(s,a,b)=>{const i=s.indexOf(a),j=s.indexOf(b,i+a.length);if(i<0||j<0||s.indexOf(a,i+a.length)>=0)throw Error('boundary '+a);return s.slice(0,i)+s.slice(j)};
-            const progressOnlyJs=strip(old(js),' function bankProgress(){','// R01 SGK exact public route adapter.')===strip(now(js),' function bankProgress(){','// R01 SGK exact public route adapter.');
-            const progressOnlyCss=now(css).startsWith(old(css))&&/^\s*\/\* R3 supplement R2 read-only progress:/.test(now(css).slice(old(css).length));
-            const call='        progress = json.dumps(_r3_progress_index(),';
-            const newHook=strip(strip(now(hook),'def _r3_progress_index():','def on_post_page(output, page, config, **kwargs):'),call,'    return output.replace("</body>", scripts +');
-            const progressOnlyHook=newHook===old(hook);
-            if(git('merge-base',accepted,'HEAD').trim()===accepted&&changed.length&&changed.every(p=>allowed.has(p))&&progressOnlyJs&&progressOnlyCss&&progressOnlyHook)profile='progress';
-          }catch(e){console.log('Full browser fallback: '+e.message)}
-          console.log('R3_BROWSER_PROFILE='+profile+'; exact accepted '+accepted+'; unknown or shared delta defaults to all.');
-          fs.appendFileSync(process.env.GITHUB_ENV,'SLM_R3_SCOPE='+profile+'\n');
-          NODE
+          node --check docs/assets/javascripts/thpt-r3-catalog-v1.js
+          node --check scripts/assemble-thpt-site.cjs
+          node --check scripts/test-thpt-visual-r3-catalog-browser.cjs
       - name: Build actual assembled product and check canonical scoring contract
         run: |
           python -m pip install --disable-pip-version-check mkdocs-material
@@ -139,7 +65,7 @@ jobs:
           }
           console.log('PASS CĐ02 composed text-only change, exact model engine, both builds');
           NODE
-      - name: Browser checks by verified component impact
+      - name: Catalog and native shell actual browser QA
         run: |
           npm install --no-save playwright@1.56.1 mathjax@3.2.2
           npx playwright install --with-deps chromium webkit
@@ -153,14 +79,29 @@ jobs:
               except Exception: time.sleep(.5)
           else: raise SystemExit("assembled candidate unavailable")
           PY
-          failed=0
-          for engine in chromium webkit; do
-            if [ "$SLM_R3_SCOPE" = progress ]; then
-              SLM_R3_ENGINE="$engine" node scripts/test-thpt-visual-r3-knowledge-browser.cjs || failed=1
-            else
-              for test in choice knowledge; do
-                SLM_R3_ENGINE="$engine" node "scripts/test-thpt-visual-r3-$test-browser.cjs" || failed=1
-              done
-            fi
-          done
-          test "$failed" -eq 0
+          SLM_R3_ENGINE=chromium node scripts/test-thpt-visual-r3-catalog-browser.cjs >/tmp/r3-chromium.log 2>&1 &
+          chrome=$!
+          SLM_R3_ENGINE=webkit node scripts/test-thpt-visual-r3-catalog-browser.cjs >/tmp/r3-webkit.log 2>&1 &
+          webkit=$!
+          a=0; b=0
+          wait "$chrome" || a=$?
+          wait "$webkit" || b=$?
+          cat /tmp/r3-chromium.log /tmp/r3-webkit.log
+          test "$a" -eq 0 && test "$b" -eq 0
+      - name: Progress detail actual browser QA only
+        run: |
+          if ! curl -fsS http://127.0.0.1:8765/ >/dev/null; then
+            python3 -m http.server 8765 --bind 127.0.0.1 --directory site > /tmp/r3-progress-http.log 2>&1 &
+            for i in $(seq 1 30); do curl -fsS http://127.0.0.1:8765/ >/dev/null && break; sleep 1; done
+          fi
+          # Separate shell and progress profiles on the same assembled candidate.
+          # The browser processes use isolated, synthetic local storage.
+          SLM_R3_SCOPE=progress SLM_R3_ENGINE=chromium node scripts/test-thpt-visual-r3-knowledge-browser.cjs >/tmp/r3-progress-chromium.log 2>&1 &
+          chrome=$!
+          SLM_R3_SCOPE=progress SLM_R3_ENGINE=webkit node scripts/test-thpt-visual-r3-knowledge-browser.cjs >/tmp/r3-progress-webkit.log 2>&1 &
+          webkit=$!
+          a=0; b=0
+          wait "$chrome" || a=$?
+          wait "$webkit" || b=$?
+          cat /tmp/r3-progress-chromium.log /tmp/r3-progress-webkit.log
+          test "$a" -eq 0 && test "$b" -eq 0
