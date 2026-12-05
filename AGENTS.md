@@ -1,15 +1,15 @@
 # AGENTS.md — Self-Learning Math
 
-**SLM-AGENT-001 · v2.0.0 RC2 — quy trình theo tác vụ, đầu ra và một đầu mối · 05/12/2026**
+**SLM-AGENT-001 · v2.0.0 — quy trình theo tác vụ, đầu ra và một đầu mối · 05/12/2026**
 Repository: `TMA2015/self-learning-math`. Phạm vi: toàn SLM, mọi Agent và phiên làm việc.
-**Chưa có hiệu lực.** Thay thế AGENTS.md hiện hành chỉ sau Owner duyệt, đồng bộ nguồn và kiểm chứng chuyển đổi. Bản này không cấp quyền sửa repo, merge, deploy hoặc mở lại công việc đã đóng.
+**Trạng thái:** Owner 06/12/2026 — có hiệu lực khi PR kích hoạt được merge vào main và các kiểm tra phạm vi quản trị đạt; không cấp quyền sửa học liệu, runtime, dữ liệu hoặc tự phát hành.
 
 ## 1. Mục tiêu và nguồn điều hành
 
 Hoàn thành sản phẩm đúng nhiệm vụ, dễ tự học, đúng toán, nhất quán và an toàn. Quy trình, QA, tài liệu là phương tiện; không lấy số lần kiểm tra hay số hồ sơ làm tiến độ. Ưu tiên giải pháp đơn giản, dùng lại thành phần tốt, kiểm chứng sớm. Không biến SLM thành hệ thống quản lý toàn bộ việc học.
 
 Đọc đúng nguồn canonical đang hiệu lực theo vai trò:
-- Trên nhánh đề nghị: [Master Plan](governance/TOAN_THCS_MASTER_PLAN.md), [Chuẩn học liệu](governance/SLM_CONTENT_STANDARD.md), [Chuẩn kỹ thuật](governance/SLM_TECHNICAL_STANDARD.md). [Project Instructions](governance/SLM_PROJECT_INSTRUCTIONS.md) trỏ tới nguồn được kích hoạt trên main. [Hồ sơ chuyển tiếp](governance/SLM_TRANSITION.md) phân biệt chuẩn, hợp đồng tương thích, bằng chứng đóng và kế hoạch thí điểm. Chỉ đọc nguồn đúng vai trò.
+- Nguồn điều hành trên main: [Master Plan](governance/TOAN_THCS_MASTER_PLAN.md), [Chuẩn học liệu](governance/SLM_CONTENT_STANDARD.md), [Chuẩn kỹ thuật](governance/SLM_TECHNICAL_STANDARD.md). [Project Instructions](governance/SLM_PROJECT_INSTRUCTIONS.md) trỏ tới nguồn được kích hoạt trên main. [Hồ sơ chuyển tiếp](governance/SLM_TRANSITION.md) phân biệt chuẩn, hợp đồng tương thích, bằng chứng đóng và kế hoạch thí điểm. Chỉ đọc nguồn đúng vai trò.
 - Owner và Issue/PR được giao: phạm vi, đầu ra, quyền hạn, điều kiện kết thúc và quyết định cụ thể. SGK KNTT/chương trình là căn cứ nội dung toán; code, main, CI và LIVE là chứng cứ hiện trạng, không tự thay đổi mục tiêu.
 - Quyết định mới của Owner chỉ thay thế điều khoản cũ trong phạm vi được xác định; cập nhật nguồn có thẩm quyền thay vì nối thêm chỉ dẫn mâu thuẫn. Không lấy checkpoint, chat cũ, bản nháp, PASS cũ hay trạng thái issue làm quyền thực thi mới. Không xem nội dung của Project Sources là bản sao nếu đó là SGK/SBT gốc; phân biệt nguồn học thuật gốc với bản sao quy định. Khi mâu thuẫn chưa giải được, HOLD đúng phần và báo điều cần quyết định; tiếp tục phần độc lập được phép.
 
@@ -79,7 +79,7 @@ Khi FAIL: đọc log và xác định lỗi sản phẩm, test/fixture, dữ li�
 
 Đúng toán, nguồn/ID/version, liên kết, Golden, khả năng sử dụng và dữ liệu học sinh. Chấm thật mọi INTERACTIVE đủ điều kiện; kết quả làm thật (kể cả có hỗ trợ/làm lại/công khai) là bằng chứng học tập, không tính điểm chỉ vì xem lời giải, không ghi kép, không giả chấm Written, không tự phát minh Mastery. Giữ quyền riêng tư RD1 và Final Submit: không hint/key/đúng-sai/lời giải trước nộp toàn lượt Tự kiểm tra; không Tutor trên route Tự kiểm tra/Readiness/Final Submit trước hoặc sau nộp. Tutor công khai dùng đúng ngữ cảnh hiện tại, không gửi nội dung ẩn, draft, secret hay dữ liệu không cần thiết. Không sửa trực tiếp Firebase rules hoặc dữ liệu production. Chi tiết ở quy định kỹ thuật; không lấy quy định lịch sử cấm Mastery làm chính sách mới.
 
-Không tự merge/deploy. Chỉ thực hiện khi Owner đã cho phép rõ phạm vi và gate tương ứng đạt; không hỏi lại nếu quyền có điều kiện vẫn còn hiệu lực và đã đủ điều kiện. Không suy quyền từ một thiết kế được duyệt, một PASS, một automation hay nhiệm vụ khác. Không dùng bản nháp này để thay đổi các gate hiện hành.
+Không tự merge/deploy. Chỉ thực hiện khi Owner đã cho phép rõ phạm vi và gate tương ứng đạt; không hỏi lại nếu quyền có điều kiện vẫn còn hiệu lực và đã đủ điều kiện. Không suy quyền từ một thiết kế được duyệt, một PASS, một automation hay nhiệm vụ khác. Không thay đổi các gate hiện hành nếu chưa có bằng chứng tương thích và quyền Owner.
 
 ## 7. Hoàn thành, bàn giao và dừng
 
@@ -89,6 +89,8 @@ Không tự merge/deploy. Chỉ thực hiện khi Owner đã cho phép rõ phạ
 
 ## 8. Áp dụng và thay thế nguồn cũ
 
-Khi kích hoạt, liên kết tới đúng đường dẫn canonical được Owner duyệt của Master Plan, chuẩn học liệu (gồm hai checklist) và quy định kỹ thuật. Các bản sao quy định trong Project/NotebookLM chỉ là tham chiếu; đồng bộ trước khi dùng cho công việc chịu ảnh hưởng. Không coi NotebookLM bắt buộc mặc định hoặc tự đồng bộ. Quyết định nhiệm vụ, quyền release, trạng thái đã đóng và bằng chứng lịch sử giữ tại Issue/PR/Git, không chép vào AGENTS.md.
+Dùng đúng đường dẫn canonical được Owner duyệt của Master Plan, chuẩn học liệu (gồm hai checklist) và quy định kỹ thuật. Các bản sao quy định trong Project/NotebookLM chỉ là tham chiếu; đồng bộ trước khi dùng cho công việc chịu ảnh hưởng. Không coi NotebookLM bắt buộc mặc định hoặc tự đồng bộ. Quyết định nhiệm vụ, quyền release, trạng thái đã đóng và bằng chứng lịch sử giữ tại Issue/PR/Git, không chép vào AGENTS.md.
 
-**Điều kiện chuyển đổi:** kiểm kê và bảo toàn các yêu cầu còn hiệu lực/consumer kỹ thuật (Q01–Q18, V2/receipt/REGISTER, source-lock, Golden, scope và gate an toàn); chỉ thay thế khi tương thích hoặc có migration được duyệt. Trước kích hoạt, AGENTS.md và các chuẩn hiện hành vẫn điều hành; không mở lại hồ sơ cũ hay thay quyền đang được cấp. Không sử dụng đồng thời hai AGENTS.md như hai nguồn điều hành. Sau kích hoạt, các mã tương thích cần giữ không trở thành checklist biên soạn.
+**Tương thích khi chuyển đổi:** [Q01–Q18](prototypes/thpt/THPT_UNIFIED_LEARNING_CONTENT_STANDARD_v1.0_20261102.md), V2/receipt/REGISTER, Golden, source-lock và gate an toàn còn hiệu lực ở phần yêu cầu hoặc consumer chưa chuyển đổi; không yêu cầu học sinh, tác giả hoặc Agent làm thêm vòng QA vì tên mã cũ. Mô hình hai đầu mối cũ đã được thay thế bằng mục 3. Không xóa tiêu chí, gate hay bằng chứng còn cần. Chỉ thay pipeline sản phẩm khi có kiểm chứng tương đương; xem hồ sơ chuyển tiếp.
+
+Dấu vết tương thích kiểm máy: [OWNER OPERATIONAL DECISION — 11/11/2026](https://github.com/TMA2015/self-learning-math/blob/b331317064c84c405c5de8d0a6da9d41e43cc7eb/AGENTS.md) là quyết định lịch sử, không khôi phục phân vai, pause hay backlog đã hết hiệu lực. Dẫn chiếu Q01–Q18 ở trên phục vụ các consumer hiện hành.
