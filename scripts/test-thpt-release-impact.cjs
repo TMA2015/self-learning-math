@@ -1377,21 +1377,25 @@ const R3_OWNER_UI_META=new Set(["scripts/test-thpt-release-impact.cjs"]);
 const R3_CATALOG_BASE="ab384b00394474140a799d04452e93f1d3c4b0e0",R3_CATALOG_ACCEPTED="e9eb24e66896dc1a6970160ed215d44a835b8bb6",R3_CATALOG_META=new Set(["scripts/test-thpt-release-impact.cjs"]);
 const R3_HEADER_BASE="e918ee1df19f5748325113c3550633afb4722dd9",R3_HEADER_ACCEPTED="f1fafa3c220fdc84308f4f7077a3f86a1240d301",R3_HEADER_META=new Set(["scripts/test-thpt-release-impact.cjs"]);
 const R3_EXERCISE_BASE="3f91a9147afd6f569fca1be88c5854a8342e9559",R3_EXERCISE_ACCEPTED="0dfd4bfb76307e4aae897b42c347793e581dbbb2",R3_EXERCISE_META=new Set(["scripts/test-thpt-release-impact.cjs"]);
+// R02 uses the existing exact-product receipt route, not a new UI gate.
+const R02_BASE="7a6053d84ce1a4fc2376629d2360bcbff8d75906",R02_ACCEPTED="b3ce42dd9006793562ccb2c4cd3f9a2b06864c1e",R02_META=new Set(["scripts/test-thpt-release-impact.cjs"]);
+const R02_PATHS=new Set([...R02_META,"scripts/assemble-thpt-site.cjs","scripts/qa-thpt-exercise-release.cjs",".github/workflows/thpt-visual-r3-pilot-qa.yml"]);
 function r3RequiredPR(base){
+ if(base===R02_BASE)return R3_LABEL_REQUIRED_PR;
  if(base===R3_OWNER_UI_BASE||base===R3_CATALOG_BASE||base===R3_HEADER_BASE)return [...R3_LABEL_REQUIRED_PR,"Math Lab 25 RELEASE intake QA (NO DEPLOY)"];
  return base===R3_LABEL_BASE||base===R3_LABEL_RECOVERY_BASE?R3_LABEL_REQUIRED_PR:[...R3_LABEL_REQUIRED_PR,"THPT Shared Bank Topic Intake (no deploy)","THPT Topic01 source-locked release QA (NO DEPLOY)","Math Lab 25 RELEASE intake QA (NO DEPLOY)"];
 }
 function r3ExactMetadata(delta,metadata){return delta.length===metadata.size&&new Set(delta).size===metadata.size&&delta.every(p=>metadata.has(p))}
 function r3AcceptedProduct(base,files){
- const accepted=base===R3_BASE?R3_ACCEPTED:base===R3_NEXT_BASE?R3_NEXT_ACCEPTED:base===R3_FINAL_BASE?R3_FINAL_ACCEPTED:(base===R3_LABEL_BASE||base===R3_LABEL_RECOVERY_BASE)?R3_LABEL_ACCEPTED:base===R3_OWNER_UI_BASE?R3_OWNER_UI_ACCEPTED:base===R3_CATALOG_BASE?R3_CATALOG_ACCEPTED:base===R3_HEADER_BASE?R3_HEADER_ACCEPTED:base===R3_EXERCISE_BASE?R3_EXERCISE_ACCEPTED:null;
- const metadata=base===R3_BASE?R3_RELEASE_META:base===R3_NEXT_BASE?R3_NEXT_META:base===R3_LABEL_RECOVERY_BASE?R3_LABEL_RECOVERY_META:base===R3_LABEL_BASE?R3_LABEL_META:base===R3_OWNER_UI_BASE?R3_OWNER_UI_META:base===R3_CATALOG_BASE?R3_CATALOG_META:base===R3_HEADER_BASE?R3_HEADER_META:base===R3_EXERCISE_BASE?R3_EXERCISE_META:R3_FINAL_META;
+ const accepted=base===R3_BASE?R3_ACCEPTED:base===R3_NEXT_BASE?R3_NEXT_ACCEPTED:base===R3_FINAL_BASE?R3_FINAL_ACCEPTED:(base===R3_LABEL_BASE||base===R3_LABEL_RECOVERY_BASE)?R3_LABEL_ACCEPTED:base===R3_OWNER_UI_BASE?R3_OWNER_UI_ACCEPTED:base===R3_CATALOG_BASE?R3_CATALOG_ACCEPTED:base===R3_HEADER_BASE?R3_HEADER_ACCEPTED:base===R3_EXERCISE_BASE?R3_EXERCISE_ACCEPTED:base===R02_BASE?R02_ACCEPTED:null;
+ const metadata=base===R3_BASE?R3_RELEASE_META:base===R3_NEXT_BASE?R3_NEXT_META:base===R3_LABEL_RECOVERY_BASE?R3_LABEL_RECOVERY_META:base===R3_LABEL_BASE?R3_LABEL_META:base===R3_OWNER_UI_BASE?R3_OWNER_UI_META:base===R3_CATALOG_BASE?R3_CATALOG_META:base===R3_HEADER_BASE?R3_HEADER_META:base===R3_EXERCISE_BASE?R3_EXERCISE_META:base===R02_BASE?R02_META:R3_FINAL_META;
  if(!accepted)return false;
  const cp=require("node:child_process"),git=(...a)=>cp.execFileSync("git",a,{encoding:"utf8"}).trim();
  try{
   git("merge-base","--is-ancestor",accepted,"HEAD");
   const delta=git("diff","--no-renames","--name-only",accepted,"HEAD").split("\n").filter(Boolean);
   const full=git("diff","--no-renames","--name-only",base,"HEAD").split("\n").filter(Boolean).sort();
-  return r3ExactMetadata(delta,metadata)&&JSON.stringify(full)===JSON.stringify([...files].sort())&&(base!==R3_LABEL_RECOVERY_BASE||r3ExactMetadata(full,R3_LABEL_RECOVERY_META));
+  return r3ExactMetadata(delta,metadata)&&JSON.stringify(full)===JSON.stringify([...files].sort())&&(base!==R3_LABEL_RECOVERY_BASE||r3ExactMetadata(full,R3_LABEL_RECOVERY_META))&&(base!==R02_BASE||r3ExactMetadata(full,R02_PATHS));
  }catch(e){return false}
 }
 function proveR3AcceptedRelease(){
@@ -1400,7 +1404,9 @@ function proveR3AcceptedRelease(){
  const files=git("diff","--no-renames","--name-only",base,"HEAD").split("\n").filter(Boolean);
  assert(r3AcceptedProduct(base,files),"R3 exact accepted product/routing boundary failed");
  const api=p=>JSON.parse(cp.execFileSync("gh",["api","repos/"+process.env.GITHUB_REPOSITORY+"/"+p],{encoding:"utf8"}));
- const receipts=base===R3_EXERCISE_BASE?[
+ const receipts=base===R02_BASE?[
+  [47475641841,R02_ACCEPTED,145534386958,["Verify exact canonical boundary delta","Build and verify exact canonical route data","Actual canonical route and no-fallback browser checks"]]
+ ]:base===R3_EXERCISE_BASE?[
   [47470752730,R3_EXERCISE_ACCEPTED,145518510758,["Verify exact exercise shell delta","Build assembled product and protect canonical projection","Actual complete exercise page browser checks"]]
  ]:base===R3_HEADER_BASE?[
   [47465733181,R3_HEADER_ACCEPTED,145501926029,["Verify exact knowledge header delta","Build assembled product and protect canonical projection","Actual knowledge header browser checks only"]]
@@ -1446,7 +1452,7 @@ function proveR3PRRuns(runs,head,base,api){
 function proveR3PRFile(){
  const api=p=>JSON.parse(require("node:child_process").execFileSync("gh",["api","repos/"+process.env.GITHUB_REPOSITORY+"/"+p],{encoding:"utf8"}));
  const base=process.env.BASE_SHA,head=process.env.PR_HEAD;
- assert([R3_BASE,R3_NEXT_BASE,R3_FINAL_BASE,R3_LABEL_BASE,R3_LABEL_RECOVERY_BASE,R3_OWNER_UI_BASE,R3_CATALOG_BASE,R3_HEADER_BASE,R3_EXERCISE_BASE].includes(base));assert(/^[0-9a-f]{40}$/.test(head));
+ assert([R3_BASE,R3_NEXT_BASE,R3_FINAL_BASE,R3_LABEL_BASE,R3_LABEL_RECOVERY_BASE,R3_OWNER_UI_BASE,R3_CATALOG_BASE,R3_HEADER_BASE,R3_EXERCISE_BASE,R02_BASE].includes(base));assert(/^[0-9a-f]{40}$/.test(head));
  proveR3PRRuns(JSON.parse(require("node:fs").readFileSync(process.argv[3],"utf8")).workflow_runs,head,base,api);
 }
 function classify(paths,{manual=false,base="",prIntake=false,sgkPilot=false,sgkProductRelease=false,r3Verified=false}={}){
@@ -1455,6 +1461,7 @@ function classify(paths,{manual=false,base="",prIntake=false,sgkPilot=false,sgkP
  if(!files.length)return {impact:"FULL",full_suite:"true",changed_lessons:"",reason:"EMPTY_DIFF"};
  if(files.some(x=>x.includes("..")||x.includes("\\")||x.startsWith("/")))
   return {impact:"FULL",full_suite:"true",changed_lessons:"",reason:"UNSAFE_PATH"};
+ if(r3Verified&&base===R02_BASE&&r3ExactMetadata(files,R02_PATHS))return {impact:"SCOPED_SHARED_BANK_RELEASE",full_suite:"false",changed_lessons:"",reason:"OWNER_1091_R3_VERIFIED_BATCH"};
  if(r3Verified&&(base===R3_BASE||base===R3_NEXT_BASE||base===R3_FINAL_BASE||base===R3_LABEL_BASE||base===R3_LABEL_RECOVERY_BASE||base===R3_OWNER_UI_BASE||base===R3_CATALOG_BASE||base===R3_HEADER_BASE||base===R3_EXERCISE_BASE))return {impact:"SCOPED_SHARED_BANK_RELEASE",full_suite:"false",changed_lessons:"",reason:"OWNER_1091_R3_VERIFIED_BATCH"};
  if(sgkProductRelease&&base==="e29ff0e16f18981d7453e12502196054c1ea8197"&&files.includes(".github/workflows/deploy.yml")&&files.includes("scripts/qa-thpt-exercise-release.cjs")&&require("./qa-thpt-exercise-release.cjs").acceptsPaths(files))
   return {impact:"SCOPED_SHARED_BANK_RELEASE",full_suite:"false",changed_lessons:"",reason:"OWNER_1091_SGK_PRODUCT_RELEASE"};
@@ -1711,6 +1718,12 @@ function selfTest(){
  const exercisePaths=[...R3_EXERCISE_META,"docs/assets/javascripts/thpt-r3-catalog-v1.js","docs/assets/stylesheets/thpt-r3-catalog-v1.css","docs/assets/javascripts/thpt-topic01-release-tabs-v1.js","docs/assets/javascripts/thpt-g12-golden-formative-modal-v1.js","scripts/assemble-thpt-site.cjs","scripts/test-thpt-visual-r3-catalog-browser.cjs",".github/workflows/thpt-visual-r3-pilot-qa.yml"];
  assert(r3ExactMetadata([...R3_EXERCISE_META],R3_EXERCISE_META));for(const delta of [[],[...R3_EXERCISE_META,"mkdocs.yml"],[...R3_EXERCISE_META,"docs/assets/javascripts/thpt-r3-catalog-v1.js"]])assert(!r3ExactMetadata(delta,R3_EXERCISE_META));
  assert.equal(classify(exercisePaths,{base:R3_EXERCISE_BASE,r3Verified:true}).reason,finalReason);assert.notEqual(classify(exercisePaths,{base:R3_EXERCISE_BASE}).reason,finalReason);assert.equal(classify(exercisePaths,{base:R3_EXERCISE_BASE,r3Verified:true,manual:true}).impact,"FULL");assert.equal(r3RequiredPR(R3_EXERCISE_BASE).length,8);
+ const r02Paths=[...R02_PATHS];
+ assert.equal(classify(r02Paths,{base:R02_BASE,r3Verified:true}).reason,finalReason);
+ assert.notEqual(classify(r02Paths,{base:R02_BASE}).reason,finalReason);
+ assert.equal(classify(r02Paths,{base:R02_BASE,r3Verified:true,manual:true}).impact,"FULL");
+ for(const paths of [r02Paths.slice(1),[...r02Paths,"mkdocs.yml"],[...r02Paths,"docs/assets/data/assessment/private.json"],[...r02Paths,"docs/assets/javascripts/learner-evidence-v1.js"]])assert.notEqual(classify(paths,{base:R02_BASE,r3Verified:true}).reason,finalReason);
+ assert(!r3ExactMetadata([...R02_META,"scripts/assemble-thpt-site.cjs"],R02_META));assert.deepEqual(r3RequiredPR(R02_BASE),R3_LABEL_REQUIRED_PR);
  assert.equal(r3RequiredPR(R3_OWNER_UI_BASE).length,6);assert(r3RequiredPR(R3_OWNER_UI_BASE).includes("Math Lab 25 RELEASE intake QA (NO DEPLOY)"));
  assert.equal(r3RequiredPR(R3_LABEL_BASE).length,5);assert.deepEqual(r3RequiredPR(R3_LABEL_RECOVERY_BASE),r3RequiredPR(R3_LABEL_BASE));assert.equal(r3RequiredPR(R3_FINAL_BASE).length,8);
  const fakeRuns=r3RequiredPR(R3_LABEL_RECOVERY_BASE).map((name,i)=>({name,id:i,head_sha:R3_LABEL_RECOVERY_PR,event:"pull_request",status:"completed",conclusion:"success"}));
