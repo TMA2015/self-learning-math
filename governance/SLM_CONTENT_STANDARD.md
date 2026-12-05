@@ -1,8 +1,8 @@
 # SELF-LEARNING MATH — CHUẨN HỌC LIỆU
 
-**Mã đề xuất:** SLM-CONTENT-001 · **Phiên bản dự thảo:** 1.0 RC2 — đối chiếu đồng bộ · **Trạng thái:** DRAFT — chưa có hiệu lực.
+**Mã:** SLM-CONTENT-001 · **Phiên bản:** 1.0 · **Trạng thái:** Owner 06/12/2026 — có hiệu lực khi PR kích hoạt được merge vào main và các kiểm tra phạm vi quản trị đạt; không cấp quyền sửa học liệu, runtime, dữ liệu hoặc tự phát hành.
 
-**Phạm vi:** SGK và Chuyên đề Toán THCS–THPT KNTT. Kế thừa mô hình THPT đã được nghiệm thu, điều chỉnh ngôn ngữ và độ sâu theo lớp học. Đây là bản đề xuất thay thế phần quy định học thuật đang phân tán, không phải một chuẩn bổ sung. Hai checklist bên dưới là cách áp dụng cùng chuẩn cho hai hành trình. Đường dẫn canonical đề xuất khi kích hoạt: `governance/SLM_CONTENT_STANDARD.md`. Không áp dụng hồi tố cho phần đã duyệt chỉ vì đổi tài liệu.
+**Phạm vi:** SGK và Chuyên đề Toán THCS–THPT KNTT. Kế thừa mô hình THPT đã được nghiệm thu, điều chỉnh ngôn ngữ và độ sâu theo lớp học. Đây là nguồn hợp nhất phần quy định học thuật đang phân tán, không phải một chuẩn bổ sung. Hai checklist bên dưới là cách áp dụng cùng chuẩn cho hai hành trình. Đường dẫn canonical: `governance/SLM_CONTENT_STANDARD.md`. Không áp dụng hồi tố cho phần đã duyệt chỉ vì đổi tài liệu.
 
 ## 1. Yêu cầu chung
 
@@ -81,4 +81,4 @@ Một bản thảo canonical và bằng chứng kiểm chứng đúng phiên b�
 
 ---
 
-**Điều kiện kích hoạt:** Owner duyệt; đối chiếu các điều khoản học thuật còn hiệu lực với nguồn cũ; xác minh consumer của các mã, schema, receipt và gate trước khi thay thế. Không xóa quy tắc kỹ thuật hoặc hạ cổng an toàn khi tinh gọn học liệu. Các checklist cũ và Q01–Q18 vẫn có hiệu lực cho đến khi quyết định thay thế được ghi nhận trên nguồn canonical. Không có quyền sửa hoặc phát hành học liệu từ tài liệu này.
+**Tương thích:** hai checklist trên điều hành việc biên soạn mới theo nhiệm vụ. Bảo toàn yêu cầu học thuật Q01–Q18 còn áp dụng và quy định chuyên biệt chưa chuyển đổi, không tạo vòng kiểm độc lập hay checklist thứ hai. Mã, schema, receipt và gate cũ còn consumer giữ nguyên tới khi chuyển đổi được kiểm chứng. Không xóa yêu cầu chất lượng hoặc hạ cổng an toàn; không cấp quyền sửa hoặc phát hành học liệu từ tài liệu này.
