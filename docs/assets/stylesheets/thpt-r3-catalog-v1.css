@@ -10,17 +10,17 @@ body[data-slm-r3-shell] .md-sidebar--secondary .md-nav__link--active{color:var(-
 body[data-slm-r3-shell] .md-sidebar :is(a,button,label):focus-visible{outline:3px solid var(--r3-focus);outline-offset:2px}
 body[data-slm-r3-shell] [data-slm-r3-catalog] h1{font-size:27px!important;line-height:1.4!important;font-weight:650!important;letter-spacing:-.015em!important;color:var(--r3-strong)!important;margin:0 0 18px!important}
 body[data-slm-r3-shell] [data-slm-r3-catalog] :is(.thpt-r4-grid,.library-topic-grid,.math-library-entry-grid,.ml-grid){display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important;margin:0 0 16px!important}
-body[data-slm-r3-shell] [data-slm-r3-catalog-card]{box-sizing:border-box!important;display:flex!important;flex-direction:column!important;min-width:0!important;min-height:180px!important;gap:14px!important;border:1px solid var(--r3-line)!important;border-radius:10px!important;background:var(--r3-surface)!important;padding:16px!important;color:var(--r3-ink)!important;text-decoration:none!important;box-shadow:none!important;transform:none!important}
+body[data-slm-r3-shell] [data-slm-r3-catalog-card]{box-sizing:border-box!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;text-align:left!important;min-width:0!important;min-height:180px!important;gap:14px!important;border:1px solid var(--r3-line)!important;border-radius:10px!important;background:var(--r3-surface)!important;padding:16px!important;color:var(--r3-ink)!important;text-decoration:none!important;box-shadow:none!important;transform:none!important}
 body[data-slm-r3-shell] [data-slm-r3-catalog-card][hidden]{display:none!important}
 body[data-slm-r3-shell] [data-slm-r3-catalog-card]:hover{border-color:var(--r3-primary)!important}
 body[data-slm-r3-shell] [data-slm-r3-catalog-card]:focus-visible{outline:3px solid var(--r3-focus);outline-offset:2px}
-body[data-slm-r3-shell] [data-slm-r3-catalog-card] .slm-r3-catalog-head{display:flex!important;align-items:flex-start;gap:12px;min-height:78px;min-width:0}
+body[data-slm-r3-shell] [data-slm-r3-catalog-card] .slm-r3-catalog-head{display:flex!important;align-items:flex-start;justify-content:flex-start;align-self:stretch;width:100%;box-sizing:border-box;gap:12px;min-height:78px;min-width:0}
 body[data-slm-r3-shell] [data-slm-r3-catalog-card] .slm-r3-catalog-num{display:grid!important;place-items:center;flex:none;min-width:36px;height:36px;padding:0 5px;border-radius:8px;background:var(--r3-active);color:var(--r3-primary);font-size:15px!important;font-weight:650;line-height:1.2}
 body[data-slm-r3-shell] [data-slm-r3-catalog-card] .slm-r3-catalog-copy{display:flex;flex-direction:column;min-width:0}
 body[data-slm-r3-shell] [data-slm-r3-catalog-card] .slm-r3-catalog-copy strong{font-size:16px!important;line-height:1.45!important;margin:4px 0 0!important;font-weight:650!important;color:var(--r3-strong)!important;overflow-wrap:anywhere}
 body[data-slm-r3-shell] [data-slm-r3-catalog-card] small{font-size:12px!important;color:var(--r3-muted)!important;line-height:1.5!important;overflow-wrap:anywhere}
-body[data-slm-r3-shell] [data-slm-r3-catalog-card] .slm-r3-catalog-foot{display:flex!important;flex-direction:column;gap:10px;justify-content:flex-end;margin-top:auto;min-width:0}
-body[data-slm-r3-shell] [data-slm-r3-catalog-card] .slm-r3-catalog-cta{display:flex;align-items:center;justify-content:center;align-self:flex-end;width:33.333%;min-width:min(124px,100%);max-width:100%;min-height:42px;padding:8px 13px;border:1px solid var(--r3-fill);border-radius:8px;background:var(--r3-fill);color:white!important;text-align:center;font-size:14px!important;font-weight:600;line-height:1.4;overflow-wrap:anywhere}
+body[data-slm-r3-shell] [data-slm-r3-catalog-card] .slm-r3-catalog-foot{display:flex!important;flex-direction:column;align-items:stretch;align-self:stretch;width:100%;box-sizing:border-box;gap:10px;justify-content:flex-end;margin-top:auto;min-width:0}
+body[data-slm-r3-shell] [data-slm-r3-catalog-card] .slm-r3-catalog-cta{display:flex;align-items:center;justify-content:center;align-self:flex-end;margin-left:auto;width:33.333%;min-width:min(124px,100%);max-width:100%;min-height:42px;padding:8px 13px;border:1px solid var(--r3-fill);border-radius:8px;background:var(--r3-fill);color:white!important;text-align:center;font-size:14px!important;font-weight:600;line-height:1.4;overflow-wrap:anywhere}
 body[data-slm-r3-shell] [data-slm-r3-catalog] .thpt-r4-search{background:transparent!important;border:0!important;padding:0!important;margin:0 0 16px!important;gap:6px!important}
 body[data-slm-r3-shell] [data-slm-r3-catalog] :is(input[type=search],select){border:1px solid var(--r3-line)!important;background:var(--r3-surface)!important;color:var(--r3-ink)!important;min-height:44px!important;border-radius:8px!important;padding:10px 13px!important;max-width:100%}
 body[data-slm-r3-shell] .slm-r3-catalog-tabs{display:flex;gap:4px;padding:4px;border-radius:9px;background:var(--r3-tab);margin:12px 0 20px}
@@ -29,9 +29,8 @@ body[data-slm-r3-shell] .slm-r3-catalog-tabs button{flex:1;min-height:42px;paddi
 body[data-slm-r3-shell] .slm-r3-catalog-tabs button[aria-selected=true]{background:var(--r3-surface);color:var(--r3-primary);border-color:var(--r3-line);font-weight:650}
 body[data-slm-r3-shell] [data-slm-r3-catalog] [data-thpt-filter-list=chapter][data-r3-searching=false]>details[data-r3-grade-active=false],body[data-slm-r3-shell] [data-slm-r3-catalog] [data-thpt-filter-list=chapter][data-r3-searching=false]>details>summary{display:none!important}
 body[data-slm-r3-shell] [data-slm-r3-catalog] [data-thpt-filter-group]{border:0!important;background:transparent!important;padding:0!important;box-shadow:none!important}
-body[data-slm-r3-shell] [data-slm-r3-catalog] [data-slm-r3-topic-list]{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-body[data-slm-r3-shell] [data-slm-r3-catalog] [data-slm-r3-topic-list]>details:not([hidden]),body[data-slm-r3-shell] [data-slm-r3-catalog] [data-slm-r3-topic-list]>details>.library-topic-grid{display:contents!important}
-body[data-slm-r3-shell] [data-slm-r3-catalog] [data-slm-r3-topic-list]>details>summary{display:none!important}
+body[data-slm-r3-shell] [data-slm-r3-catalog] [data-slm-r3-topic-list]{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:row;gap:14px;margin:0 0 16px!important;padding:0;border:0;background:transparent}
+body[data-slm-r3-shell] [data-slm-r3-catalog] [data-thpt-filter-list=chapter] .library-topic-grid{padding:0;border:0;background:transparent;grid-auto-flow:row}
 body[data-slm-r3-shell] [data-slm-r3-catalog] .ml-section-head{grid-column:1/-1;font-size:18px}
 body[data-slm-r3-shell] [data-slm-r3-catalog] nav.thpt-r4-lesson-tabs>a{min-height:42px!important;background:var(--r3-surface)!important;border:1px solid var(--r3-line)!important;border-radius:8px!important;color:var(--r3-primary)!important;font-size:14px!important}
 @media(max-width:760px){body[data-slm-r3-shell] [data-slm-r3-catalog] h1{font-size:24px!important}body[data-slm-r3-shell] [data-slm-r3-catalog] :is(.thpt-r4-grid,.library-topic-grid,.math-library-entry-grid,.ml-grid),body[data-slm-r3-shell] [data-slm-r3-catalog] [data-slm-r3-topic-list]{grid-template-columns:minmax(0,1fr)!important}body[data-slm-r3-shell] [data-slm-r3-catalog-card]{min-height:156px!important}body[data-slm-r3-shell] [data-slm-r3-catalog-card] .slm-r3-catalog-head{min-height:0}}
@@ -63,12 +62,7 @@ body[data-slm-r3-shell] .md-typeset .slm-r3-progress-table th:first-child{width:
 body[data-slm-r3-shell] .md-typeset .slm-r3-progress-panel>details{width:100%;box-sizing:border-box}
 @media(max-width:760px){body[data-slm-r3-shell] .md-header__title{font-size:13px!important}body[data-slm-r3-shell] .md-typeset [data-slm-r3-end-question]{padding:12px!important}}
 
-/* Owner screenshot follow-up 05/12: only native THPT presentation.
- * Legacy library tiles center flex children; the card body must span the
- * inner width, with the CTA at its right edge like the SGK lesson card. */
-body[data-slm-r3-shell] [data-slm-r3-topic-list] [data-slm-r3-catalog-card]{align-items:stretch!important}
-body[data-slm-r3-shell] [data-slm-r3-topic-list] [data-slm-r3-catalog-card] :is(.slm-r3-catalog-head,.slm-r3-catalog-foot){width:100%;box-sizing:border-box;align-self:stretch}
-body[data-slm-r3-shell] [data-slm-r3-topic-list] [data-slm-r3-catalog-card] .slm-r3-catalog-cta{margin-left:auto;align-self:flex-end}
+/* Owner screenshot follow-up 05/12: heading and launcher fixes retained. */
 /* Same heading surface as approved SGK, compact existing Topic type scale.
  * Direct learning headings only: not prose, examples, tabs or bank cards. */
 body[data-slm-r3-shell] :is(.topic01-knowledge-layout,[data-topic-w1-knowledge]) :is(.thpt-r4-knowledge-module-panel > h2,.thpt-r4-knowledge-module-panel > h3,.thpt-r4-knowledge-content-panel > h3){

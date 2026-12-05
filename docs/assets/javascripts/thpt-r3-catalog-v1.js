@@ -43,7 +43,15 @@
     for(const g of grades){const b=el("button","","Lớp "+g.dataset.thptGrade);b.type="button";b.dataset.grade=g.dataset.thptGrade;b.setAttribute("role","tab");g.id=g.id||"slm-grade-"+g.dataset.thptGrade;b.setAttribute("aria-controls",g.id);b.onclick=()=>{active=b.dataset.grade;sync()};b.onkeydown=e=>{if(!["ArrowLeft","ArrowRight","Home","End"].includes(e.key))return;e.preventDefault();const bs=[...rail.children],i=bs.indexOf(b),n=e.key==="Home"?0:e.key==="End"?bs.length-1:(i+(e.key==="ArrowLeft"?-1:1)+bs.length)%bs.length;bs[n].click();bs[n].focus()};rail.append(b)}
     list.before(rail);input.addEventListener("input",sync);sync();
    }
-  }else{list.dataset.slmR3TopicList="1";list.querySelectorAll(":scope > details").forEach(g=>g.open=true)}
+  }else{
+   // One real grid of the original links, not nested details content boxes.
+   // The native filter retains the same item nodes/attributes/search text.
+   // Group labels have already been copied into each card by tile().
+   const cards=[...list.querySelectorAll("a[data-thpt-filter-item]")];
+   if(cards.length===22&&cards.every((card,i)=>Number(card.dataset.thptTopic)===i+1)){
+    list.dataset.slmR3TopicList="1";list.replaceChildren(...cards);
+   }
+  }
   const counter=root.querySelector("[data-thpt-filter-count]");if(counter){const clean=()=>{const v=counter.textContent.replace(/ · Chỉ mục có học liệu hoặc đang đối chiếu$/,"");if(v!==counter.textContent)counter.textContent=v};new MutationObserver(clean).observe(counter,{childList:true,characterData:true,subtree:true});clean()}
  }else if(/^sgk\/(?:lop-1[12]\/)?chuong-[ivx]+$/.test(route)){
   const grid=root.querySelector(".thpt-r4-grid");if(!grid)return;mark();root.querySelector(".thpt-r4-eyebrow")?.remove();const nav=root.querySelector("nav.thpt-r4-lesson-tabs");if(nav)grid.before(nav);
