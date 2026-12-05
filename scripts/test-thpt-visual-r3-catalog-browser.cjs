@@ -2,11 +2,59 @@
 const assert=require("node:assert/strict"),fs=require("node:fs"),path=require("node:path"),{chromium,webkit}=require("playwright");
 const engine=process.env.SLM_R3_ENGINE||"chromium",base=new URL(process.env.SLM_R3_BASE||"http://127.0.0.1:8765/");
 assert(["chromium","webkit"].includes(engine)&&base.hostname==="127.0.0.1");
-const ownerUI=process.env.SLM_R3_SCOPE==="owner-ui";
+const ownerUI=process.env.SLM_R3_SCOPE==="owner-ui",catalogLayout=process.env.SLM_R3_SCOPE==="catalog-layout";
 const routes=[["",2],["home/",6],["sgk/",9],["chuyen-de/",22],["thu-vien/",3],["math-lab/",25],["sgk/chuong-iii/",2],["sgk/lop-11/chuong-i/",4],["sgk/lop-12/chuong-v/",7],["thu-vien/bai-mau-tieu-bieu/",2],["thu-vien/tu-luan/",22]];
 (async()=>{const browser=await ({chromium,webkit}[engine]).launch({headless:true});try{
-for(const width of [390,820,1440]){const ctx=await browser.newContext({viewport:{width,height:900}});await ctx.route("**/*",r=>new URL(r.request().url()).hostname===base.hostname?r.continue():r.abort());const page=await ctx.newPage(),errors=[];page.on("pageerror",e=>errors.push(e.message));
+for(const width of [390,820,1440]){const ctx=await browser.newContext({viewport:{width,height:900}});await ctx.route("**/*",r=>{const u=new URL(r.request().url());if(u.origin===base.origin)return r.continue();const prefix="/npm/mathjax@3/es5/";if(u.origin==="https://cdn.jsdelivr.net"&&u.pathname.startsWith(prefix)){const rel=u.pathname.slice(prefix.length);if(/^[A-Za-z0-9_./-]+$/.test(rel)&&!rel.split("/").includes("..")){const file=path.resolve("node_modules/mathjax/es5",rel);if(fs.existsSync(file)&&fs.statSync(file).isFile())return r.fulfill({path:file})}}return r.abort()});const page=await ctx.newPage(),errors=[];page.on("pageerror",e=>{errors.push(e.message);if(catalogLayout)console.error("PAGEERROR",engine,width,page.url(),e.stack||e.message)});if(catalogLayout)page.on("requestfailed",q=>console.error("REQUESTFAILED",engine,width,page.url(),q.url(),q.failure()?.errorText));
 try{
+ if(catalogLayout){
+  const goto=async route=>{assert((await page.goto(new URL("thpt-preview/"+route,base).href,{waitUntil:"domcontentloaded"}))?.ok(),route);await page.locator("[data-slm-r3-catalog-card]:visible").first().waitFor()};
+  const cards=page.locator("[data-slm-r3-catalog-card]:visible"),columns=width<=760?1:2;
+  const inspect=async(locator,route,{dense=false}={})=>{
+   const geo=await locator.evaluateAll(ns=>ns.map(n=>{
+    const r=n.getBoundingClientRect(),s=getComputedStyle(n),head=n.querySelector(".slm-r3-catalog-head").getBoundingClientRect(),num=n.querySelector(".slm-r3-catalog-num").getBoundingClientRect(),copy=n.querySelector(".slm-r3-catalog-copy").getBoundingClientRect(),foot=n.querySelector(".slm-r3-catalog-foot").getBoundingClientRect(),cta=n.querySelector(".slm-r3-catalog-cta").getBoundingClientRect();
+    const left=r.left+parseFloat(s.borderLeftWidth)+parseFloat(s.paddingLeft),right=r.right-parseFloat(s.borderRightWidth)-parseFloat(s.paddingRight),bottom=r.bottom-parseFloat(s.borderBottomWidth)-parseFloat(s.paddingBottom);
+    return {id:n.dataset.thptTopic||n.dataset.thptChapter||n.href,label:n.querySelector(".slm-r3-catalog-copy strong").textContent.trim(),href:n.href,left:r.left,right:r.right,top:r.top,bottom:r.bottom,width:r.width,height:r.height,headLeft:head.left-left,headRight:right-head.right,numLeft:num.left-left,copyGap:copy.left-num.right,footLeft:foot.left-left,footRight:right-foot.right,ctaRight:right-cta.right,ctaBottom:bottom-cta.bottom,ctaHeight:cta.height,scroll:n.scrollWidth,client:n.clientWidth,textAlign:s.textAlign};
+   }));
+   assert(geo.length>0,route);
+   for(const g of geo){assert(g.label&&g.textAlign==="left"&&g.ctaHeight>=42&&g.scroll<=g.client+2&&[g.headLeft,g.headRight,g.numLeft,g.footLeft,g.footRight,g.ctaRight,g.ctaBottom].every(v=>Math.abs(v)<=2)&&g.copyGap>=0,JSON.stringify({route,width,g}));const u=new URL(g.href);assert.equal(u.origin,base.origin);assert(fs.existsSync(path.join("site",decodeURIComponent(u.pathname).replace(/^\//,""),u.pathname.endsWith("/")?"index.html":"")),g.href)}
+   if(dense){
+    // DOM order must be visual row-major order; no vacant grid slots,
+    // nesting, overlapping cards, or inconsistent gaps at group boundaries.
+    const first=geo[0],gap=14;
+    for(let i=0;i<geo.length;i++){const g=geo[i],column=i%columns,row=Math.floor(i/columns),prior=row?geo[i-columns]:null;
+     assert(Math.abs(g.width-first.width)<=2&&Math.abs(g.left-(first.left+column*(first.width+gap)))<=2,JSON.stringify({route,width,i,g,first}));
+     if(column)assert(Math.abs(g.top-geo[i-1].top)<=2&&Math.abs(g.bottom-geo[i-1].bottom)<=2,JSON.stringify({route,width,i,g,previous:geo[i-1]}));
+     if(prior)assert(Math.abs(g.top-prior.bottom-gap)<=2,JSON.stringify({route,width,i,g,prior}));
+    }
+   }
+   return geo;
+  };
+  const themes=async fn=>{for(const theme of ["default","slate"]){await page.locator("body").evaluate((n,t)=>n.setAttribute("data-md-color-scheme",t),theme);await fn(theme)}};
+  await goto("chuyen-de/");
+  const direct=page.locator("[data-slm-r3-topic-list] > [data-slm-r3-catalog-card]:visible");
+  assert.equal(await direct.count(),22);assert.equal(await page.locator("[data-slm-r3-topic-list] details").count(),0);
+  await themes(async()=>{const g=await inspect(direct,"Topic all",{dense:true});assert.deepEqual(g.map(x=>Number(x.id)),Array.from({length:22},(_,i)=>i+1));});
+  const topicSearch=page.locator("[data-thpt-filter-input=topic]");
+  await topicSearch.fill("phương trình");const matched=await inspect(direct,"Topic multi-result",{dense:true});assert(matched.length>1&&matched.length<22);
+  await topicSearch.fill("chuyên đề 18");assert.equal(await direct.count(),1);assert.equal((await inspect(direct,"Topic exact",{dense:true}))[0].id,"18");
+  await topicSearch.fill("zzzzzz");assert.equal(await direct.count(),0);await topicSearch.fill("");assert.equal(await direct.count(),22);await inspect(direct,"Topic restored",{dense:true});
+  await goto("sgk/");const chapterRoutes=[];
+  for(const [grade,count] of [[10,9],[11,9],[12,6]]){
+   const tab=page.getByRole("tab",{name:"Lớp "+grade,exact:true});await tab.click();assert.equal(await tab.getAttribute("aria-selected"),"true");assert.equal(await cards.count(),count);
+   await themes(async theme=>{const g=await inspect(cards,"SGK "+grade,{dense:true});assert.deepEqual(g.map(x=>Number(x.id)),Array.from({length:count},(_,i)=>i+1));if(theme==="default")chapterRoutes.push(...g.map(x=>new URL(x.href).pathname.replace(/^\/thpt-preview\//,"")))});
+  }
+  assert.equal(new Set(chapterRoutes).size,24);
+  const sgkSearch=page.locator("[data-thpt-filter-input=chapter]");await sgkSearch.fill("lớp 12 bài 14");assert.equal(await cards.count(),1);assert.equal(await cards.first().getAttribute("data-thpt-lesson"),"14");await inspect(cards,"SGK lesson search",{dense:true});await sgkSearch.fill("");assert.equal(await cards.count(),6);await inspect(cards,"SGK restored",{dense:true});
+  // Every chapter catalog once at the problematic tablet/desktop layout;
+  // representative chapter catalogs in all other profiles. No lesson content QA.
+  const chapters=engine==="chromium"&&width===820?chapterRoutes:["sgk/chuong-i/","sgk/lop-11/chuong-i/","sgk/lop-12/chuong-v/"];
+  for(const route of chapters){await goto(route);await themes(()=>inspect(cards,route,{dense:true}));}
+  // The CSS component is shared with these catalog surfaces. Check CTA geometry
+  // only, retaining previous unrelated content and browser PASS.
+  for(const route of ["","home/","thu-vien/","thu-vien/tu-luan/","thu-vien/bai-mau-tieu-bieu/","math-lab/"]){await goto(route);await themes(()=>inspect(cards,route));}
+  assert.deepEqual(errors,[]);console.log("PASS catalog row-major, shared CTA, search and 24 chapter links "+engine+" "+width+" chapter catalogs="+chapters.length);continue;
+ }
  if(ownerUI){
   const goto=async route=>assert((await page.goto(new URL("thpt-preview/"+route,base).href,{waitUntil:"domcontentloaded"}))?.ok(),route);
   const checkLauncher=async(route,theme)=>{
