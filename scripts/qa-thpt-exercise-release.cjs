@@ -215,7 +215,7 @@ async function browser(dir,baselineDir,engine,parity=false){
    }finally{await card.evaluate(n=>delete n.dataset.productQa)}
   };
   const verify=async(card,q)=>{await card.waitFor({state:"visible"});assert.equal(await card.getAttribute("data-cd01-bank-version"),q.content_version,q.item_id);assert.deepEqual(await card.locator("input").evaluateAll(ns=>ns.map(n=>n.value)),q.options.map(o=>o.id),q.item_id);assert.equal(await card.locator("[data-cd01-bank-review]").count(),0);await visible(card,q.item_id)};
-  const choose=async(card,ids)=>{for(const id of ids)await card.locator('input[value="'+id+'"]').check()};
+  const choose=async(card,ids)=>{for(const id of ids){const input=card.locator('input[value="'+id+'"]');if(!await input.isChecked()){const label=card.locator('label').filter({has:card.page().locator('input[value="'+id+'"]')});assert.equal(await label.count(),1,id+" learner choice label");await label.click();}assert(await input.isChecked(),id+" choice did not select");}};
   const receipt=async(before,expected)=>{const a=JSON.parse(before),b=JSON.parse(await raw()),added=Object.keys(b.thpt_submission_receipts).filter(id=>!a.thpt_submission_receipts?.[id]);assert.equal(added.length,1);assert.deepEqual(b.thpt_submission_receipts[added[0]].items,expected);assert.equal(b.questions.OLD.correct,3)};
   const style=async(dialog)=>dialog.evaluate(n=>{const get=(sel,props)=>{const e=n.querySelector(sel);if(!e)throw Error("Missing Golden control "+sel);const s=getComputedStyle(e);return props.map(p=>s[p])};return {dialog:[Math.round(n.getBoundingClientRect().width),getComputedStyle(n).fontSize],body:get(".thpt-r4-modal-main",["padding","fontSize"]),nav:get(".thpt-r4-modal-question-nav button",["fontSize","padding","height","borderRadius"]),choices:get(".thpt-r4-formative-choice-group label",["fontSize","padding","lineHeight"]),submit:get(".thpt-r4-formative-submit",["fontSize","padding","minWidth","borderRadius"]),disclosure:get(".thpt-r4-formative-actions summary",["fontSize","padding","borderRadius"])}});
   const geometry=async(dialog)=>dialog.evaluate(n=>{const nav=n.querySelector(".thpt-r4-modal-question-nav,.g11-supp-deck-jump,.g12-xp-jump"),button=nav?.querySelector("button");if(!button)throw Error("Missing numbered navigation");const s=getComputedStyle(n),ns=getComputedStyle(nav),bs=getComputedStyle(button);return {width:Math.round(n.getBoundingClientRect().width),maxHeight:s.maxHeight,radius:s.borderRadius,navGap:ns.gap,wrap:ns.flexWrap,minHeight:bs.minHeight,buttonRadius:bs.borderRadius}});
@@ -254,7 +254,7 @@ async function browser(dir,baselineDir,engine,parity=false){
    // each changed source format, including exact visual/D6 dependencies.
    const changed=require("node:child_process").execFileSync("git",["diff","--name-only","7a6053d84ce1a4fc2376629d2360bcbff8d75906","HEAD"],{encoding:"utf8"}).trim().split("\n").filter(p=>p.startsWith("docs/thpt-preview/")&&p.endsWith(".md"));
    const routeOf=p=>"/"+p.replace(/^docs\//,"").replace(/\.md$/,"/");
-   if(width===820&&engine==="chromium"){
+   if(width===820&&engine==="chromium"&&process.env.SLM_R05_REUSE_ROUTES!=="1"){
     for(const src of changed){
      const route=routeOf(src),b=sgk.get(route),m=route.match(/\/chuyen-de\/(cd\d+)\/([^/]+)\//);
      if(b){
