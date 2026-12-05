@@ -37,15 +37,11 @@
 
     Biết tâm \(I(a;b)\) và \(R>0\), ta tính bình phương khoảng cách từ \(M(x;y)\) tới I bằng tổng hai bình phương của độ lệch tọa độ. Điều kiện \(IM=R\) trở thành tổng đó bằng \(R^2\). Với tâm có hoành độ âm, dấu trong ngoặc x sẽ là dấu cộng; với bán kính 3, vế phải phải bằng 9 chứ không phải 3.
 
-    **Vận dụng.** Lập phương trình đường tròn có tâm \(I(-2;1)\) và bán kính 3. Hãy tự kiểm dấu của tọa độ tâm, rồi chọn một điểm cách tâm 3 đơn vị để thử phương trình.
+    **Vận dụng.**
 
     ??? question "Đối chiếu"
 
-        **Đáp án:** (x+2)²+(y-1)²=9.
-
-        **Lý do:** IM²=(x+2)²+(y-1)², và R²=3²=9. Cần R=3>0.
-
-        **Nếu chưa đúng:** Mở hướng dẫn tự sửa ngay bên dưới, xem lại bước còn vướng rồi thử một câu cùng kiến thức.
+        <span data-slm-exercise-ref="THPT-G10-CHVII-TRY13" hidden></span>
 
 
     <span id="help-g10-chvii-try13" data-thpt-help-id="HELP-G10-CHVII-TRY13"></span>
@@ -67,15 +63,11 @@
 
     Phải kiểm giá trị \(R^2\) trước khi lấy căn: dương thì có đường tròn bán kính \(R>0\); bằng 0 thì tập điểm chỉ có một điểm; âm thì không có điểm thực. Đây là phép kiểm cần thiết, không phải một bước hình thức có thể bỏ qua.
 
-    **Vận dụng.** Xét \(x^2+y^2-6x+4y+8=0\). Hãy hoàn thành bình phương, tìm tâm, tính bán kính và xác nhận đây thực sự là một đường tròn.
+    **Vận dụng.**
 
     ??? question "Đối chiếu"
 
-        **Đáp án:** (x−3)²+(y+2)²=5, tâm I(3,−2), bán kính √5.
-
-        **Lý do:** x²−6x=(x−3)²−9, y²+4y=(y+2)²−4. Suy ra tổng hai bình phương bằng −8+9+4=5>0.
-
-        **Nếu chưa đúng:** Mở hướng dẫn tự sửa ngay bên dưới, xem lại bước còn vướng rồi thử một câu cùng kiến thức.
+        <span data-slm-exercise-ref="THPT-G10-CHVII-TRY14" hidden></span>
 
 
     <span id="help-g10-chvii-try14" data-thpt-help-id="HELP-G10-CHVII-TRY14"></span>
@@ -101,15 +93,11 @@
 
     **Cách đọc hình:** Tâm \(I(2;1)\) và điểm \(T(5;1)\) cùng tung độ, nên bán kính IT nằm ngang và dài 3. Tiếp tuyến \(x=5\) qua T thẳng đứng, tạo góc vuông với IT. Hãy nhìn đúng điểm tiếp xúc và kí hiệu góc vuông; với một điểm M bất kì, **chỉ được viết tiếp tuyến tại M sau khi chứng minh M thuộc đường tròn**.
 
-    **Vận dụng.** Đường tròn tâm \(I(1;-1)\), bán kính 5 có điểm \(M(4;3)\). Hãy kiểm điều kiện M nằm trên đường, xác định pháp tuyến IM rồi lập phương trình tiếp tuyến tại M.
+    **Vận dụng.**
 
     ??? question "Đối chiếu"
 
-        **Đáp án:** 3x+4y−24=0.
-
-        **Lý do:** \(\overrightarrow{IM}=(3;4)\), \(IM^2=9+16=25=R^2\) nên M thuộc đường. Tiếp tuyến: 3(x−4)+4(y−3)=0 ⇒ 3x+4y−24=0.
-
-        **Nếu chưa đúng:** Mở hướng dẫn tự sửa ngay bên dưới, xem lại bước còn vướng rồi thử một câu cùng kiến thức.
+        <span data-slm-exercise-ref="THPT-G10-CHVII-TRY15" hidden></span>
 
 
     <span id="help-g10-chvii-try15" data-thpt-help-id="HELP-G10-CHVII-TRY15"></span>
@@ -131,15 +119,11 @@
 
     Hãy tự phác tam giác ABC và hai đường trung trực của AB, AC để nhìn vị trí tâm. Đây là **hình em tự vẽ**, không phải hình có sẵn trên trang. Với ba điểm thẳng hàng, hai đường trung trực không có giao điểm xác định đường tròn qua cả ba; phải kiểm điều kiện này trước khi tính bán kính.
 
-    **Vận dụng.** Tìm tâm, bán kính và phương trình đường tròn qua \(A(0;0)\), \(B(2;0)\), \(C(0;2)\). Hãy kiểm lại ba khoảng cách từ tâm bằng nhau.
+    **Vận dụng.**
 
     ??? question "Đối chiếu"
 
-        **Đáp án:** Tâm I(1,1), bán kính √2, phương trình (x−1)²+(y−1)²=2.
-
-        **Lý do:** Trung trực AB là x=1; trung trực AC là y=1. IA²=1²+1²=2; thử B và C đều cho tổng bình phương bằng 2.
-
-        **Nếu chưa đúng:** Mở hướng dẫn tự sửa ngay bên dưới, xem lại bước còn vướng rồi thử một câu cùng kiến thức.
+        <span data-slm-exercise-ref="THPT-G10-CHVII-TRY16" hidden></span>
 
 
     <span id="help-g10-chvii-try16" data-thpt-help-id="HELP-G10-CHVII-TRY16"></span>
@@ -161,15 +145,11 @@
 
     Em có thể vẽ thêm ba đường song song đặt gần, đúng và xa tâm so với bán kính để tự thấy trường hợp 2, 1 và 0 giao điểm. Cách so sánh này trả lời nhanh **số điểm chung**; nếu đề còn hỏi **tọa độ**, ta phải tìm điểm thỏa cả phương trình đường thẳng và đường tròn, không chỉ dừng ở so sánh khoảng cách.
 
-    **Vận dụng.** Đường tròn tâm \(I(1;2)\), bán kính \(R=3\) và đường thẳng \(d:y=-1\) có bao nhiêu điểm chung? Nếu tiếp xúc, hãy tìm tiếp điểm bằng chân vuông góc.
+    **Vận dụng.**
 
     ??? question "Đối chiếu"
 
-        **Đáp án:** Tiếp xúc; tiếp điểm T(1,−1).
-
-        **Lý do:** Khoảng cách từ I(1,2) đến y=−1 là |2−(−1)|=3=R. Chân đường vuông góc từ I xuống d là T(1,−1).
-
-        **Nếu chưa đúng:** Mở hướng dẫn tự sửa ngay bên dưới, xem lại bước còn vướng rồi thử một câu cùng kiến thức.
+        <span data-slm-exercise-ref="THPT-G10-CHVII-TRY17" hidden></span>
 
 
     <span id="help-g10-chvii-try17" data-thpt-help-id="HELP-G10-CHVII-TRY17"></span>

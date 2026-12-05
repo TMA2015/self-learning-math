@@ -14,14 +14,11 @@
 
     <span id="thpt-g10-chiv-try06" data-thpt-first-try-id="THPT-G10-CHIV-TRY06" data-outcome-id="G10-B08-TRIANGLE" data-thpt-help-ref="HELP-G10-B08-01"></span>
 
-    **Vận dụng.** Đi từ A 3 m sang Đông đến B, rồi 4 m lên Bắc đến C. Vectơ tổng đi từ đâu tới đâu? Độ dài của nó bằng 7 m không?
+    **Vận dụng.**
 
     ??? question "Em tự mở đối chiếu sau khi đã thử làm"
 
-        **Kết quả:** Vectơ tổng là \(\overrightarrow{AC}\); độ dài 5 m, không phải 7 m.
-
-        **Vì sao:** Hai chặng vuông góc nên hình học Pitago cho AC = √(3²+4²)=5; 7 m là quãng đường, không phải độ dời.
-
+        <span data-slm-exercise-ref="THPT-G10-CHIV-TRY06" hidden></span>
 
     **Kiểm lỗi dùng chung:** [Xem hướng dẫn tự sửa](#HELP-G10-B08-01).
     ### 1.2. Hai vectơ cùng điểm đặt: vì sao đường chéo biểu diễn hợp lực?
@@ -32,14 +29,11 @@
 
     <span id="thpt-g10-chiv-try07" data-thpt-first-try-id="THPT-G10-CHIV-TRY07" data-outcome-id="G10-B08-PARALLELOGRAM" data-thpt-help-ref="HELP-G10-B08-02"></span>
 
-    **Vận dụng.** Ở A có hai lực vuông góc, độ lớn lần lượt 3 N và 4 N. Hợp lực theo đường chéo có độ lớn là 7 N hay 5 N?
+    **Vận dụng.**
 
     ??? question "Em tự mở đối chiếu sau khi đã thử làm"
 
-        **Kết quả:** 5 N, theo đường chéo hình bình hành dựng từ A.
-
-        **Vì sao:** Hai lực vuông góc là hai cạnh góc vuông dài 3,4 nên đường chéo có độ lớn √(9+16)=5. Không cộng 3+4.
-
+        <span data-slm-exercise-ref="THPT-G10-CHIV-TRY07" hidden></span>
 
     <a id="HELP-G10-B08-02" aria-hidden="true"></a>
     <span id="help-g10-b08-02" data-thpt-help-id="HELP-G10-B08-02" hidden></span>
@@ -59,14 +53,11 @@
 
     <span id="thpt-g10-chiv-try08" data-thpt-first-try-id="THPT-G10-CHIV-TRY08" data-outcome-id="G10-B08-OPPOSITE-SUBTRACTION" data-thpt-help-ref="HELP-G10-B08-01"></span>
 
-    **Vận dụng.** Cho ba điểm A,B,C bất kỳ. Rút gọn \(\overrightarrow{AB}-\overrightarrow{AC}\) thành vectơ có hai chữ cái.
+    **Vận dụng.**
 
     ??? question "Em tự mở đối chiếu sau khi đã thử làm"
 
-        **Kết quả:** \(\overrightarrow{CB}\).
-
-        **Vì sao:** Đổi trừ thành cộng \(\overrightarrow{CA}\): \(\overrightarrow{CA}+\overrightarrow{AB}=\overrightarrow{CB}\) theo quy tắc ba điểm; \(\overrightarrow{CB}\) và \(\overrightarrow{BC}\) là hai vectơ đối.
-
+        <span data-slm-exercise-ref="THPT-G10-CHIV-TRY08" hidden></span>
 
     <a id="HELP-G10-B08-01" aria-hidden="true"></a>
     <span id="help-g10-b08-01" data-thpt-help-id="HELP-G10-B08-01" hidden></span>
@@ -86,14 +77,11 @@
 
     <span id="thpt-g10-chiv-try09" data-thpt-first-try-id="THPT-G10-CHIV-TRY09" data-outcome-id="G10-B08-MIDPOINT" data-thpt-help-ref="HELP-G10-B08-02"></span>
 
-    **Vận dụng.** Trên đường thẳng chọn A=0 m, B=8 m và M là trung điểm. Lấy \(\vec e\) là vectơ đơn vị dài 1 m hướng từ A đến B. Viết hai vectơ \(\overrightarrow{MA}\), \(\overrightarrow{MB}\) theo \(\vec e\) và tính tổng.
+    **Vận dụng.**
 
     ??? question "Em tự mở đối chiếu sau khi đã thử làm"
 
-        **Kết quả:** \(\overrightarrow{MA}=-4\vec e\), \(\overrightarrow{MB}=4\vec e\), nên tổng bằng \(\vec0\). Mỗi vectơ có độ dài 4 m.
-
-        **Vì sao:** Đặt M ở tọa độ 4 m. Hai độ dời là các bội đối nhau của vectơ đơn vị \(\vec e\), do đó tổng triệt tiêu. Không đồng nhất vectơ với một số đo độ dài.
-
+        <span data-slm-exercise-ref="THPT-G10-CHIV-TRY09" hidden></span>
 
     **Kiểm lỗi dùng chung:** [Xem hướng dẫn tự sửa](#HELP-G10-B08-02).
     ### 1.5. Vì sao tại trọng tâm, ba vectơ hướng tới các đỉnh cân bằng?
@@ -104,14 +92,11 @@
 
     <span id="thpt-g10-chiv-try10" data-thpt-first-try-id="THPT-G10-CHIV-TRY10" data-outcome-id="G10-B08-CENTROID" data-thpt-help-ref="HELP-G10-B08-02"></span>
 
-    **Vận dụng.** Với M trung điểm BC và G trọng tâm ABC, biết \(\overrightarrow{GB}+\overrightarrow{GC}=2\overrightarrow{GM}\). Viết \(\overrightarrow{GA}\) theo \(\overrightarrow{GM}\) và tìm tổng ba vectơ từ G.
+    **Vận dụng.**
 
     ??? question "Em tự mở đối chiếu sau khi đã thử làm"
 
-        **Kết quả:** \(\overrightarrow{GA}=-2\overrightarrow{GM}\), do đó \(\overrightarrow{GA}+\overrightarrow{GB}+\overrightarrow{GC}=\vec0\).
-
-        **Vì sao:** AG=2GM trên cùng trung tuyến, hai vectơ G→A và G→M ngược chiều. Đây là cân bằng vectơ, không phải cộng ba khoảng cách.
-
+        <span data-slm-exercise-ref="THPT-G10-CHIV-TRY10" hidden></span>
 
     **Kiểm lỗi dùng chung:** [Xem hướng dẫn tự sửa](#HELP-G10-B08-02).
     **Sau bài này em cần:** đọc hình và xác định đầu/cuối của vectơ; dựng tổng theo nối đuôi–đầu hoặc hình bình hành; trừ bằng vectơ đối; suy quan hệ trung điểm/trọng tâm; phân biệt tổng độ dời với tổng quãng đường hay tổng độ lớn của lực.

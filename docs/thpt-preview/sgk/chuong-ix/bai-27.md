@@ -83,14 +83,11 @@
 
     **Vận dụng.**
 
-    Chọn đều ngẫu nhiên **một nhóm hai thẻ** từ năm thẻ phân biệt ghi số 1,2,3,4,5; không xét thứ tự. Tính xác suất tổng hai số trên thẻ là **số lẻ**.
-
     <span data-ped-first-try="1" data-outcome-id="G10-B27-COUNTING_OUTCOMES" data-thpt-first-try-id="THPT-G10-CHIX-TRY06" hidden></span>
 
     ??? question "Đối chiếu"
 
-        <p><strong>Đáp án và lập luận:</strong> Có <span class="arithmatex">\(\binom52=10\)</span> nhóm đồng khả năng. Có 3 số lẻ (1,3,5) và 2 số chẵn (2,4); tổng lẻ cần đúng một số mỗi loại nên có <span class="arithmatex">\(3\cdot2=6\)</span> nhóm. Xác suất <span class="arithmatex">\(6/10=3/5\)</span>.</p>
-
+        <span data-slm-exercise-ref="THPT-G10-CHIX-TRY06" hidden></span>
 
 
     <span data-thpt-help-id="HELP-G10-CHIX-TRY06" hidden></span>
@@ -115,14 +112,11 @@
 
     **Vận dụng.**
 
-    Một túi có **5 thẻ phân biệt**, gồm ba thẻ đỏ R₁,R₂,R₃ và hai thẻ xanh B₁,B₂. Rút lần lượt **hai thẻ không hoàn lại**, mỗi lượt chọn đều trong các thẻ còn lại. Tính xác suất hai thẻ được rút ra **khác màu**.
-
     <span data-ped-first-try="1" data-outcome-id="G10-B27-TREE_SEQUENCE" data-thpt-first-try-id="THPT-G10-CHIX-TRY07" hidden></span>
 
     ??? question "Đối chiếu"
 
-        <p><strong>Đáp án và lập luận:</strong> Tổng <span class="arithmatex">\(n(\Omega)=5\cdot4=20\)</span> cặp có thứ tự đồng khả năng. Khác màu gồm đỏ→xanh <span class="arithmatex">\(3\cdot2=6\)</span> cặp hoặc xanh→đỏ <span class="arithmatex">\(2\cdot3=6\)</span> cặp; hai trường hợp rời nhau nên <span class="arithmatex">\(P=12/20=3/5\)</span>.</p>
-
+        <span data-slm-exercise-ref="THPT-G10-CHIX-TRY07" hidden></span>
 
 
     <span data-thpt-help-id="HELP-G10-CHIX-TRY07" hidden></span>
@@ -145,14 +139,11 @@
 
     **Vận dụng.**
 
-    Tung một đồng xu cân đối **ba lần độc lập**, ghi kết quả theo thứ tự. Tính xác suất có **ít nhất một lần xuất hiện mặt ngửa N** bằng biến cố đối.
-
     <span data-ped-first-try="1" data-outcome-id="G10-B27-COMPLEMENT_PROBABILITY" data-thpt-first-try-id="THPT-G10-CHIX-TRY08" hidden></span>
 
     ??? question "Đối chiếu"
 
-        <p><strong>Đáp án và lập luận:</strong> Ω có <span class="arithmatex">\(2^3=8\)</span> chuỗi đồng khả năng. Biến cố đối của “ít nhất một N” là “cả ba lần đều S”, chỉ có SSS. Do đó <span class="arithmatex">\(P=1-1/8=7/8\)</span>.</p>
-
+        <span data-slm-exercise-ref="THPT-G10-CHIX-TRY08" hidden></span>
 
 
     <span data-thpt-help-id="HELP-G10-CHIX-TRY08" hidden></span>
@@ -175,14 +166,11 @@
 
     **Vận dụng.**
 
-    Một hộp có năm thẻ phân biệt ghi số 1,2,3,4,5. Rút đều một thẻ, **ghi số rồi bỏ lại hộp**, trộn đều và rút lần hai. Tính xác suất **cả hai lần đều ra số chẵn**.
-
     <span data-ped-first-try="1" data-outcome-id="G10-B27-MULTISTEP_CONTEXT" data-thpt-first-try-id="THPT-G10-CHIX-TRY09" hidden></span>
 
     ??? question "Đối chiếu"
 
-        <p><strong>Đáp án và lập luận:</strong> Có 25 cặp có thứ tự đồng khả năng vì mỗi lần rút có 5 lựa chọn và có hoàn lại. Số chẵn là 2,4; hai lượt đều chẵn có 4 cặp (2,2),(2,4),(4,2),(4,4). Vậy <span class="arithmatex">\(P=4/25\)</span>.</p>
-
+        <span data-slm-exercise-ref="THPT-G10-CHIX-TRY09" hidden></span>
 
 
     <span data-thpt-help-id="HELP-G10-CHIX-TRY09" hidden></span>
@@ -205,14 +193,11 @@
 
     **Vận dụng.**
 
-    Gieo hai xúc xắc **cân đối và phân biệt**. Một bạn cho rằng có 21 cặp không thứ tự và tính xác suất “hai xúc xắc ra cùng số” bằng \(6/21\). Cách tính đó đúng hay sai? Hãy xác định xác suất đúng.
-
     <span data-ped-first-try="1" data-outcome-id="G10-B27-EQUIPROBABLE_MODELLING" data-thpt-first-try-id="THPT-G10-CHIX-TRY10" hidden></span>
 
     ??? question "Đối chiếu"
 
-        <p><strong>Đáp án và lập luận:</strong> **Sai** vì 21 cặp không thứ tự không đồng khả năng: {1,2} có hai thứ tự (1,2),(2,1), còn {1,1} chỉ một thứ tự. Có 36 cặp có thứ tự đồng khả năng và sáu cặp (1,1),…,(6,6) thuận lợi; <span class="arithmatex">\(P=6/36=1/6\)</span>.</p>
-
+        <span data-slm-exercise-ref="THPT-G10-CHIX-TRY10" hidden></span>
 
 
     <span data-thpt-help-id="HELP-G10-CHIX-TRY10" hidden></span>

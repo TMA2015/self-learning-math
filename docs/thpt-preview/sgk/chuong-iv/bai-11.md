@@ -32,15 +32,11 @@
 
     Chọn định nghĩa hình học nếu biết hai độ dài và góc giữa vectơ; nếu một vectơ bằng 0, tích là 0 theo đại số nhưng không gán góc thường.
 
-    **Em vận dụng.** Cho \(|\vec u|=2\), \(|\vec v|=3\), góc giữa hai vectơ là 120°. Tích vô hướng âm hay dương, bằng bao nhiêu?
+    **Em vận dụng.**
 
     ??? question "Em tự mở đối chiếu sau khi đã thử làm"
 
-        **Kết quả:** \(\vec u\cdot\vec v=2\cdot3\cdot\cos120^\circ=-3\).
-
-        **Vì sao:** Cos120°=−1/2 nên tích âm; không thể dùng cos60° vì đây là góc giữa hai vectơ đang hướng xa nhau.
-
-
+        <span data-slm-exercise-ref="THPT-G10-CHIV-TRY21" hidden></span>
 
     <a id="HELP-G10-B11-02" aria-hidden="true"></a>
     <span id="help-g10-b11-02" data-thpt-help-id="HELP-G10-B11-02" hidden></span>
@@ -71,15 +67,11 @@
 
     Khi có tọa độ, nhân các thành phần cùng trục rồi cộng; không nhân nhầm ux với vy hoặc lấy tích độ dài thay cho dấu.
 
-    **Em vận dụng.** Cho \(\vec u=(2;-1)\), \(\vec v=(3;4)\). Tính \(\vec u\cdot\vec v\).
+    **Em vận dụng.**
 
     ??? question "Em tự mở đối chiếu sau khi đã thử làm"
 
-        **Kết quả:** \(2\cdot3+(-1)\cdot4=2\).
-
-        **Vì sao:** Thành phần theo Ox cho 6, theo Oy cho −4, cộng là 2. Tích vô hướng là một số, không phải vectơ.
-
-
+        <span data-slm-exercise-ref="THPT-G10-CHIV-TRY22" hidden></span>
 
     **Kiểm lỗi dùng chung:** [Xem hướng dẫn tự sửa liên quan](#HELP-G10-B11-01).
     <span id="thpt-g10-chiv-try23" data-thpt-first-try-id="THPT-G10-CHIV-TRY23" data-outcome-id="G10-B11-PERPENDICULAR" data-thpt-help-ref="HELP-G10-B11-01"></span>
@@ -95,15 +87,11 @@
 
     Kiểm tra hai vectơ khác không trước, sau đó tính tích vô hướng; \(\vec0\cdot\vec v=0\) nhưng không suy ra một góc duy nhất bằng 90°; vectơ-không vuông góc với mọi vectơ theo quy ước SGK.
 
-    **Em vận dụng.** \(\vec u=(2;3)\), \(\vec v=(3;-2)\). Chúng có vuông góc không? Vì sao điều kiện khác 0 quan trọng?
+    **Em vận dụng.**
 
     ??? question "Em tự mở đối chiếu sau khi đã thử làm"
 
-        **Kết quả:** Có, vì \(\vec u\cdot\vec v=2\cdot3+3\cdot(-2)=0\), và cả hai khác \(\vec0\).
-
-        **Vì sao:** Nếu một vectơ bằng 0 thì tích vẫn bằng 0 nhưng góc giữa chúng có thể nhận giá trị tùy ý từ 0° đến 180°; vectơ-không vuông góc với mọi vectơ theo quy ước SGK.
-
-
+        <span data-slm-exercise-ref="THPT-G10-CHIV-TRY23" hidden></span>
 
     <a id="HELP-G10-B11-01" aria-hidden="true"></a>
     <span id="help-g10-b11-01" data-thpt-help-id="HELP-G10-B11-01" hidden></span>
@@ -132,14 +120,11 @@
 
     Xác định hướng tương đối của lực và độ dời trước, kiểm đơn vị N·m=J; không lấy giá trị tuyệt đối khi bài hỏi công có dấu.
 
-    **Em vận dụng.** Một lực 10 N hướng Đông, vật dịch chuyển 3 m hướng Tây. Công của lực là bao nhiêu J? Nếu dịch chuyển vuông góc lực thì sao?
+    **Em vận dụng.**
 
     ??? question "Em tự mở đối chiếu sau khi đã thử làm"
 
-        **Kết quả:** Cùng phương ngược hướng: \(W=10\cdot3\cos180^\circ=-30\) J; vuông góc: \(W=0\) J.
-
-        **Vì sao:** Cos180°=−1, cos90°=0. Công là vô hướng có dấu, khác với độ lớn lực hay quãng đường.
-
+        <span data-slm-exercise-ref="THPT-G10-CHIV-TRY24" hidden></span>
 
     **Kiểm lỗi dùng chung:** [Xem hướng dẫn tự sửa liên quan](#HELP-G10-B11-02).
     ### 1.3. Vận dụng — hợp lực và lực giữ cân bằng
@@ -148,15 +133,11 @@
 
     <span id="thpt-g10-chiv-try-force-tr01" data-thpt-first-try-id="THPT-G10-CHIV-TRY-FORCE-TR01" data-outcome-id="G10-B11-GEOMETRIC_DOT" data-thpt-help-ref="HELP-G10-CHIV-FORCE-TR01"></span>
 
-    **Em vận dụng.** Hai lực bằng nhau, mỗi lực \(4\,\mathrm N\), tạo góc \(60^\circ\). Muốn vòng móc cân bằng, lực thứ ba phải có **độ lớn và chiều** như thế nào? Hãy dự đoán hướng trước khi tính.
+    **Em vận dụng.**
 
     ??? question "Tự mở đối chiếu sau khi đã làm"
 
-        **Kết quả:** Đặt \(\vec R=\vec F_1+\vec F_2\), ta có \(|\vec R|^2=4^2+4^2+2\cdot4\cdot4\cos60^\circ=48\). Vì vậy \(|\vec F_3|=4\sqrt3\,\mathrm N\), và \(\vec F_3=-\vec R\), tức lực thứ ba **ngược chiều hợp lực**.
-
-        **Vì sao:** Góc \(60^\circ\) không phải góc vuông; dùng tổng vectơ và tính chất tích vô hướng, không cộng \(4+4\) thành độ lớn hợp lực. Nếu nhầm, tự mở khung Kiểm lỗi ngay dưới câu Vận dụng này.
-
-
+        <span data-slm-exercise-ref="THPT-G10-CHIV-TRY-FORCE-TR01" hidden></span>
 
     <a id="HELP-G10-CHIV-FORCE-TR01" aria-hidden="true"></a>
     <span id="help-g10-chiv-force-tr01" data-thpt-help-id="HELP-G10-CHIV-FORCE-TR01" hidden></span>

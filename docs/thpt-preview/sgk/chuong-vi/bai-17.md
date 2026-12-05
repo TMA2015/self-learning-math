@@ -37,20 +37,13 @@
 
     Bước đầu tiên là kiểm \(a\ne0\). Ta xét **cả dấu \(a\) lẫn \(\Delta\)**: chỉ riêng dấu \(c\) hoặc chỉ riêng số nghiệm chưa đủ để kết luận dấu trên toàn trục số.
 
-    **Vận dụng.** Với \(f(x)=x^2+2x+5\), tính \(\Delta\), xác định số nghiệm thực và dấu f(x) trên \(\mathbb R\).
+    **Vận dụng.**
 
     <span data-ped-first-try="1" data-thpt-first-try-id="THPT-G10-CHVI-TRY11" data-outcome-id="B17_OUT_01" hidden></span>
 
     ??? question "Đối chiếu"
 
-        <div class="thpt-r4-first-try-answer"><p><strong>Đáp án:</strong> <span class="arithmatex">\(\Delta=2^2-4\cdot1\cdot5=-16&lt;0\)</span>. Không có nghiệm thực, và <span class="arithmatex">\(f(x)&gt;0\)</span> với mọi x.</p><p><strong>Vì sao:</strong> a=1&gt;0 nên parabol mở lên; không cắt Ox khi Δ&lt;0. Đồng thời <span class="arithmatex">\(f(x)=(x+1)^2+4&gt;0\)</span> kiểm chứng trực tiếp.</p><p>Đây là câu tự luyện công khai, không chấm điểm thành thạo. Nếu chưa đúng, mở hướng dẫn tự sửa phía dưới.</p></div>
-
-
-
-
-
-
-
+        <span data-slm-exercise-ref="THPT-G10-CHVI-TRY11" hidden></span>
 
     <span id="help-g10-chvi-try11" data-thpt-help-id="HELP-G10-CHVI-TRY11" hidden></span>
 
@@ -72,20 +65,13 @@
 
     Nếu đề yêu cầu nghiêm ngặt \(<0\), phải bỏ điểm chạm vì tại đó biểu thức bằng 0. Với \(\le0\), điểm chạm được giữ: một ký hiệu nhỏ thay đổi tập nghiệm. Cụ thể, đối với tam thức \(f(x)=-3(x-2)^2\), điều kiện \(f(x)<0\) đúng ở mọi nơi trừ \(x=2\).
 
-    **Vận dụng.** Với \(f(x)=-3(x-2)^2\), tìm tập nghiệm của \(f(x)<0\) và của \(f(x)\le0\).
+    **Vận dụng.**
 
     <span data-ped-first-try="1" data-thpt-first-try-id="THPT-G10-CHVI-TRY12" data-outcome-id="B17_OUT_02" hidden></span>
 
     ??? question "Đối chiếu"
 
-        <div class="thpt-r4-first-try-answer"><p><strong>Đáp án:</strong> <span class="arithmatex">\(f(x)&lt;0\)</span> khi <span class="arithmatex">\(x\ne2\)</span>; <span class="arithmatex">\(f(x)\le0\)</span> với mọi <span class="arithmatex">\(x\in\mathbb R\)</span>.</p><p><strong>Vì sao:</strong> Do −3 nhân bình phương luôn ≤0, chỉ bằng 0 khi x=2; khi x≠2 tích âm.</p><p>Đây là câu tự luyện công khai, không chấm điểm thành thạo. Nếu chưa đúng, mở hướng dẫn tự sửa phía dưới.</p></div>
-
-
-
-
-
-
-
+        <span data-slm-exercise-ref="THPT-G10-CHVI-TRY12" hidden></span>
 
     <span id="help-g10-chvi-try12" data-thpt-help-id="HELP-G10-CHVI-TRY12" hidden></span>
 
@@ -107,20 +93,13 @@
 
     Với \(a>0\) và hai nghiệm phân biệt, parabol nằm dưới \(Ox\) **giữa hai nghiệm**. Vì thế, yêu cầu \(\le0\) chọn đoạn giữa và hai đầu mút, không chọn hai khoảng ngoài.
 
-    **Vận dụng.** Giải bất phương trình \(x^2-5x+6\le0\).
+    **Vận dụng.**
 
     <span data-ped-first-try="1" data-thpt-first-try-id="THPT-G10-CHVI-TRY13" data-outcome-id="B17_OUT_03" hidden></span>
 
     ??? question "Đối chiếu"
 
-        <div class="thpt-r4-first-try-answer"><p><strong>Đáp án:</strong> <span class="arithmatex">\(x^2-5x+6=(x-2)(x-3)\le0\Rightarrow x\in[2;3]\)</span>.</p><p><strong>Vì sao:</strong> Parabol mở lên nên biểu thức ≤0 ở giữa hai nghiệm 2,3; dấu bằng buộc lấy cả 2 và 3.</p><p>Đây là câu tự luyện công khai, không chấm điểm thành thạo. Nếu chưa đúng, mở hướng dẫn tự sửa phía dưới.</p></div>
-
-
-
-
-
-
-
+        <span data-slm-exercise-ref="THPT-G10-CHVI-TRY13" hidden></span>
 
     <span id="help-g10-chvi-try13" data-thpt-help-id="HELP-G10-CHVI-TRY13" hidden></span>
 
@@ -142,19 +121,13 @@
 
     Trước khi giải, viết điều kiện \(0<x<10\) từ hai độ dài phải dương; sau khi giải \(S(x)\ge48\), lấy giao với miền đó. Nhờ vậy, các giá trị toán học không phù hợp hình chữ nhật sẽ bị loại.
 
-    **Vận dụng.** Có 20 m lưới rào ba cạnh hình chữ nhật sát tường. Gọi x (m) là chiều rộng vuông góc tường. Muốn diện tích ít nhất \(48\,\mathrm{m}^2\), x được chọn trong khoảng nào?
+    **Vận dụng.**
 
     <span data-ped-first-try="1" data-thpt-first-try-id="THPT-G10-CHVI-TRY15" data-outcome-id="B17_OUT_05" hidden></span>
 
     ??? question "Đối chiếu"
 
-        <div class="thpt-r4-first-try-answer"><p><strong>Đáp án:</strong> <span class="arithmatex">\(S=x(20-2x)\ge48\Leftrightarrow -2(x-4)(x-6)\ge0\Leftrightarrow x\in[4;6]\)</span> (m), đã thuộc <span class="arithmatex">\(0&lt;x&lt;10\)</span>.</p><p><strong>Vì sao:</strong> Hai cạnh rộng x sử dụng 2x m lưới, cạnh còn lại 20−2x; dấu ≥ lấy hai đầu x=4,6 đều cho 48 m².</p><p>Đây là câu tự luyện công khai, không chấm điểm thành thạo. Nếu chưa đúng, mở hướng dẫn tự sửa phía dưới.</p></div>
-
-
-
-
-
-
+        <span data-slm-exercise-ref="THPT-G10-CHVI-TRY15" hidden></span>
 
     <span id="help-g10-chvi-try15" data-thpt-help-id="HELP-G10-CHVI-TRY15" hidden></span>
 
@@ -176,14 +149,13 @@
 
     Ở đây \(a=1>0\) **không phụ thuộc tham số**. Do đó, điều kiện \(f_m(x)>0\) với mọi \(x\) tương đương \(\Delta(m)<0\); nếu hệ số trước \(x^2\) có thể bằng 0 thì phải xét riêng trước khi dùng định lí.
 
-    **Vận dụng.** Tìm mọi \(m\in\mathbb R\) để \(x^2+2mx+4>0\) với mọi \(x\in\mathbb R\).
+    **Vận dụng.**
 
     <span data-ped-first-try="1" data-thpt-first-try-id="THPT-G10-CHVI-TRY14" data-outcome-id="B17_OUT_04" hidden></span>
 
     ??? question "Đối chiếu"
 
-        <div class="thpt-r4-first-try-answer"><p><strong>Đáp án:</strong> Vì a=1&gt;0, yêu cầu tương đương <span class="arithmatex">\(\Delta=(2m)^2-4\cdot1\cdot4=4m^2-16&lt;0\)</span>, nên <span class="arithmatex">\(-2&lt;m&lt;2\)</span>.</p><p><strong>Vì sao:</strong> Điều kiện tương đương m²&lt;4. Nếu m=±2 thì Δ=0, tam thức chạm Ox và bằng 0 tại một x nên không thỏa dấu nghiêm ngặt &gt;0.</p><p>Đây là câu tự luyện công khai, không chấm điểm thành thạo. Nếu chưa đúng, mở hướng dẫn tự sửa phía dưới.</p></div>
-
+        <span data-slm-exercise-ref="THPT-G10-CHVI-TRY14" hidden></span>
 
     <span id="help-g10-chvi-try14" data-thpt-help-id="HELP-G10-CHVI-TRY14" hidden></span>
 

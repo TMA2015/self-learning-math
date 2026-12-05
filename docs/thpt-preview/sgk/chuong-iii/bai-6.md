@@ -26,13 +26,13 @@
 
     Từ phần điều chỉnh Pitago vừa khám phá, ta có \(a^2=b^2+c^2-2bc\cos A\). Hãy dùng dấu cos để dự đoán kết quả trước khi tính cạnh \(a>0\).
 
-    **Vận dụng.** Với \(b=c=5\) và \(A=120^\circ\), hãy tính \(a\). Vì sao \(a\) dài hơn từng cạnh kề?
+    **Vận dụng.**
 
     <span data-ped-first-try="1" data-thpt-first-try-id="THPT-G10-CHIII-TRY06" hidden></span>
 
     ??? question "Em đã tính? Mở lời giải để đối chiếu"
 
-        \(a^2=5^2+5^2-2\cdot5\cdot5\cos120^\circ=50+25=75\), nên \(a=5\sqrt3\). Vì \(\cos120^\circ=-\frac12<0\), phần điều chỉnh được cộng thêm vào tổng hai bình phương, cho cạnh đối diện lớn hơn 5.
+        <span data-slm-exercise-ref="THPT-G10-CHIII-TRY06" hidden></span>
 
     ### 1.3. Vì sao định lí sin giúp giải tam giác và đo đạc?
 
@@ -42,25 +42,25 @@
 
     Viết quan hệ vừa tìm được dưới dạng \(\dfrac{a}{\sin A}=2R\), với góc trong tam giác không suy biến. Hãy thử tìm \(R\) từ một cặp cạnh – góc đối diện và xét xem dữ kiện có đủ để xác định cả tam giác không.
 
-    **Vận dụng.** Cho \(A=30^\circ\), \(a=5\). Tìm bán kính ngoại tiếp \(R\). Chỉ từ hai dữ kiện này, có biết duy nhất \(B,C\) không?
+    **Vận dụng.**
 
     <span data-ped-first-try="1" data-thpt-first-try-id="THPT-G10-CHIII-TRY07" hidden></span>
 
     ??? question "Mở lời giải sau khi tự tính"
 
-        \(\frac{a}{\sin A}=2R=\frac5{1/2}=10\), nên \(R=5\). **Không xác định duy nhất** \(B,C\), vì mới biết \(B+C=150^\circ\), vẫn có nhiều cách chọn hai góc dương có tổng này.
+        <span data-slm-exercise-ref="THPT-G10-CHIII-TRY07" hidden></span>
 
     Quay lại tình huống đo đạc ở mục 1.1: khi biết \(AB\) và hai góc tại \(A,B\), tìm góc \(C=180^\circ-A-B\), rồi dùng hệ thức lượng để tìm \(AC,BC\). Nếu gọi \(H\) là hình chiếu vuông góc của \(C\) lên \(AB\), công thức diện tích \(S=\frac12 AB\cdot CH\) cho \(CH=\frac{2S}{AB}\). Nếu tam giác vuông, em có thể dùng kiến thức diện tích tam giác vuông đã học ở THCS để tìm \(S\).
 
     **Em hãy tự giải tình huống độc lập trước khi nhìn hình có kết quả.**
 
-    **Vận dụng.** Với \(AB=20\sqrt2\) m, hai góc tại \(A,B\) đều \(45^\circ\), hãy tính \(AC,BC\) và khoảng cách vuông góc \(CH\) từ \(C\) đến đường thẳng \(AB\).
+    **Vận dụng.**
 
     <span data-ped-first-try="1" data-thpt-first-try-id="THPT-G10-CHIII-TRY10" hidden></span>
 
     ??? question "Em đã tự tính khoảng cách? Mở lời giải"
 
-        \(C=180^\circ-45^\circ-45^\circ=90^\circ\), nên tam giác vuông cân tại C. \(AC=BC=\frac{AB}{\sqrt2}=20\) m. Diện tích \(S=\frac12\cdot20\cdot20=200\) m², mặt khác \(S=\frac12 AB\cdot CH\). Vì vậy \(CH=\frac{400}{20\sqrt2}=10\sqrt2\) m.
+        <span data-slm-exercise-ref="THPT-G10-CHIII-TRY10" hidden></span>
 
     <figure class="thpt-r4-plot thpt-r4-concept-figure">
     <img src="../../../../assets/images/thpt/G10_B06_SURVEY_RIGHT_TRIANGLE_R01.svg" loading="lazy" alt="Sơ đồ tam giác vuông cân ABC với AB dài 20 căn hai mét, A và B cùng 45 độ, góc C 90 độ và đường cao CH vuông góc AB">
@@ -77,13 +77,13 @@
 
     Từ đường cao vừa xét, viết \(S=\frac12bc\sin A\). Em hãy dùng quan hệ giữa sin của hai góc bù để so sánh diện tích khi giữ nguyên hai cạnh kề.
 
-    **Vận dụng.** Hai tam giác có cùng hai cạnh kề \(b=6,c=8\), nhưng góc xen giữa lần lượt \(A=30^\circ\) và \(A=150^\circ\). Tính diện tích của mỗi tam giác, giải thích vì sao bằng nhau.
+    **Vận dụng.**
 
     <span data-ped-first-try="1" data-thpt-first-try-id="THPT-G10-CHIII-TRY08" hidden></span>
 
     ??? question "Em đã chọn đúng góc? Mở đối chiếu"
 
-        Mỗi tam giác có diện tích \(S=\frac12\cdot6\cdot8\cdot\sin30^\circ=12\), vì \(\sin150^\circ=\sin30^\circ=\frac12\). Hai tam giác không nhất thiết có cùng cạnh thứ ba.
+        <span data-slm-exercise-ref="THPT-G10-CHIII-TRY08" hidden></span>
 
     ### 1.5. Nếu chỉ đo được ba cạnh thì tính diện tích thế nào?
 
@@ -91,13 +91,13 @@
 
     Khi ba cạnh đã thỏa điều kiện lập tam giác, đặt \(p=\frac{a+b+c}{2}\) và dùng công thức Heron \(S=\sqrt{p(p-a)(p-b)(p-c)}\). Nếu cần bán kính nội tiếp, dùng \(r=S/p\) từ mục 1.4.
 
-    **Vận dụng.** Với ba cạnh \((3,4,5)\), hãy tính \(S,r\). Bộ ba \((2,3,6)\) có dùng Heron như một tam giác được không?
+    **Vận dụng.**
 
     <span data-ped-first-try="1" data-thpt-first-try-id="THPT-G10-CHIII-TRY09" hidden></span>
 
     ??? question "Em đã kiểm điều kiện tam giác? Mở đáp án"
 
-        Với \(3,4,5\): \(p=6\), \(S=\sqrt{6\cdot3\cdot2\cdot1}=6\), \(r=S/p=1\). Bộ ba \(2,3,6\) **không tạo tam giác** vì \(2+3\le6\), nên không dùng như một bài toán diện tích tam giác thực.
+        <span data-slm-exercise-ref="THPT-G10-CHIII-TRY09" hidden></span>
 
     **Sau bài học, em cần:** giải thích và chọn đúng côsin/sin; tìm cạnh/góc của tam giác bằng dữ kiện hai cạnh và góc xen giữa, ba cạnh, hoặc hai góc và một cạnh; suy diện tích từ đường cao, góc xen giữa, \(r,R\) hoặc ba cạnh; tính đo đạc có đơn vị và tự kiểm tính hợp lí của kết quả. Các công thức chi tiết được hệ thống lại ở tab Kiến thức SGK; các câu Vận dụng nằm ngay sau nội dung khám phá liên quan.
 

@@ -73,18 +73,15 @@
 
     <span id="thpt-g10-chviii-try09" data-thpt-first-try-id="THPT-G10-CHVIII-TRY09" data-outcome-id="G10-B25-NEWTON_EXPANSION"></span>
 
-    **Em vận dụng.** Trong khai triển (a+b)⁵, hệ số của a³b² là bao nhiêu? Giải thích bằng cách chọn nhân tử.
+    **Em vận dụng.**
 
     ??? question "Tự mở đáp án sau khi đã tự làm"
 
-        **Đáp án:** 10.
-
-        **Lập luận:** Chọn hai trong năm nhân tử cho b theo C₅²=5!/(2!3!)=10 cách; ba nhân tử còn lại cho a.
+        <span data-slm-exercise-ref="THPT-G10-CHVIII-TRY09" hidden></span>
 
         **Nếu chưa đúng:** xem hướng dẫn tự sửa tương ứng, sau đó luyện câu liên quan ở phần Luyện tập (không dùng câu đã xem lời giải làm chứng cứ tự kiểm tra độc lập).
 
         <a href="#help-g10-chviii-try09">Đến hướng dẫn tự sửa</a>
-
 
     <span id="help-g10-chviii-try09" data-thpt-help-id="HELP-G10-CHVIII-TRY09"></span>
 
@@ -104,18 +101,15 @@
 
     <span id="thpt-g10-chviii-try10" data-thpt-first-try-id="THPT-G10-CHVIII-TRY10" data-outcome-id="G10-B25-COEFFICIENT_SIGN"></span>
 
-    **Em vận dụng.** Tìm hệ số của x³ trong (2−x)⁴.
+    **Em vận dụng.**
 
     ??? question "Tự mở đáp án sau khi đã tự làm"
 
-        **Đáp án:** −8.
-
-        **Lập luận:** Chọn −x từ ba trong bốn nhân tử có C₄³=4 cách; mỗi tích là 2·(−x)³=−2x³. Tổng −8x³.
+        <span data-slm-exercise-ref="THPT-G10-CHVIII-TRY10" hidden></span>
 
         **Nếu chưa đúng:** xem hướng dẫn tự sửa tương ứng, sau đó luyện câu liên quan ở phần Luyện tập (không dùng câu đã xem lời giải làm chứng cứ tự kiểm tra độc lập).
 
         <a href="#help-g10-chviii-try10">Đến hướng dẫn tự sửa</a>
-
 
     <span id="help-g10-chviii-try10" data-thpt-help-id="HELP-G10-CHVIII-TRY10"></span>
 
@@ -135,18 +129,15 @@
 
     <span id="thpt-g10-chviii-try11" data-thpt-first-try-id="THPT-G10-CHVIII-TRY11" data-outcome-id="G10-B25-CONSTANT_TERM"></span>
 
-    **Em vận dụng.** Trong khai triển (2x+3)⁴, số hạng không chứa x bằng bao nhiêu?
+    **Em vận dụng.**
 
     ??? question "Tự mở đáp án sau khi đã tự làm"
 
-        **Đáp án:** 81.
-
-        **Lập luận:** Chọn 3 từ cả bốn nhân tử: C₄⁰(2x)⁰3⁴=81. Với k≥1, số hạng chứa x^k nên không là hằng số.
+        <span data-slm-exercise-ref="THPT-G10-CHVIII-TRY11" hidden></span>
 
         **Nếu chưa đúng:** xem hướng dẫn tự sửa tương ứng, sau đó luyện câu liên quan ở phần Luyện tập (không dùng câu đã xem lời giải làm chứng cứ tự kiểm tra độc lập).
 
         <a href="#help-g10-chviii-try11">Đến hướng dẫn tự sửa</a>
-
 
     <span id="help-g10-chviii-try11" data-thpt-help-id="HELP-G10-CHVIII-TRY11"></span>
 
@@ -166,18 +157,15 @@
 
     <span id="thpt-g10-chviii-try12" data-thpt-first-try-id="THPT-G10-CHVIII-TRY12" data-outcome-id="G10-B25-COEFFICIENT_SUM"></span>
 
-    **Em vận dụng.** Tổng tất cả hệ số của đa thức (1+2x)⁴ là bao nhiêu?
+    **Em vận dụng.**
 
     ??? question "Tự mở đáp án sau khi đã tự làm"
 
-        **Đáp án:** 81.
-
-        **Lập luận:** P(x)=(1+2x)⁴, tổng hệ số =P(1)=(1+2)⁴=3⁴=81.
+        <span data-slm-exercise-ref="THPT-G10-CHVIII-TRY12" hidden></span>
 
         **Nếu chưa đúng:** xem hướng dẫn tự sửa tương ứng, sau đó luyện câu liên quan ở phần Luyện tập (không dùng câu đã xem lời giải làm chứng cứ tự kiểm tra độc lập).
 
         <a href="#help-g10-chviii-try12">Đến hướng dẫn tự sửa</a>
-
 
     <span id="help-g10-chviii-try12" data-thpt-help-id="HELP-G10-CHVIII-TRY12"></span>
 

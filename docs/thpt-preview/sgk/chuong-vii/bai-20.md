@@ -36,16 +36,11 @@
 
     <span id="thpt-g10-chvii-try08" data-thpt-first-try-id="THPT-G10-CHVII-TRY08" data-outcome-id="G10-B20-RELATIVE_POSITION" data-thpt-help-ref="HELP-G10-CHVII-TRY08"></span>
 
-    **Vận dụng.** Cho \(d_1:2x-y+1=0\), \(d_2:4x-2y+3=0\). Hai đường này song song phân biệt hay trùng nhau? Hãy kiểm cả ba hệ số, không kết luận chỉ từ pháp tuyến.
+    **Vận dụng.**
 
     ??? question "Đối chiếu"
 
-        **Đáp án:** Song song phân biệt.
-
-        **Lý do:** Hai pháp tuyến (2,-1) và (4,-2) tỉ lệ 2 lần, nhưng nhân toàn phương trình d1 với 2 cho hằng số 2, không phải 3 của d2.
-
-        **Nếu chưa đúng:** Mở hướng dẫn tự sửa ngay bên dưới, xem lại bước còn vướng rồi thử một câu cùng kiến thức.
-
+        <span data-slm-exercise-ref="THPT-G10-CHVII-TRY08" hidden></span>
 
     <span id="help-g10-chvii-try08" data-thpt-help-id="HELP-G10-CHVII-TRY08"></span>
 
@@ -66,16 +61,11 @@
 
     <span id="thpt-g10-chvii-try09" data-thpt-first-try-id="THPT-G10-CHVII-TRY09" data-outcome-id="G10-B20-PERPENDICULAR" data-thpt-help-ref="HELP-G10-CHVII-TRY09"></span>
 
-    **Vận dụng.** Viết phương trình đường thẳng đi qua \(P(1;-2)\) và vuông góc với \(d:x+2y-5=0\). Em hãy xác định pháp tuyến mới trước rồi mới lập phương trình qua P.
+    **Vận dụng.**
 
     ??? question "Đối chiếu"
 
-        **Đáp án:** 2x-y-4=0.
-
-        **Lý do:** n=(1,2) của d, chọn n'=(2,-1) có tích vô hướng 0. Qua P: 2(x-1)-(y+2)=0 ⇒ 2x-y-4=0.
-
-        **Nếu chưa đúng:** Mở hướng dẫn tự sửa ngay bên dưới, xem lại bước còn vướng rồi thử một câu cùng kiến thức.
-
+        <span data-slm-exercise-ref="THPT-G10-CHVII-TRY09" hidden></span>
 
     <span id="help-g10-chvii-try09" data-thpt-help-id="HELP-G10-CHVII-TRY09"></span>
 
@@ -96,16 +86,11 @@
 
     <span id="thpt-g10-chvii-try10" data-thpt-first-try-id="THPT-G10-CHVII-TRY10" data-outcome-id="G10-B20-INTERSECTION" data-thpt-help-ref="HELP-G10-CHVII-TRY10"></span>
 
-    **Vận dụng.** Tìm giao điểm của hai đường \(x+2y=8\) và \(2x-y=1\). Sau khi giải hệ, thế cặp tọa độ vào cả hai phương trình để tự kiểm.
+    **Vận dụng.**
 
     ??? question "Đối chiếu"
 
-        **Đáp án:** I(2,3).
-
-        **Lý do:** Từ 2x-y=1 ⇒ y=2x-1. Thế vào x+2(2x-1)=8 ⇒ x=2, y=3; kiểm 2+6=8, 4-3=1.
-
-        **Nếu chưa đúng:** Mở hướng dẫn tự sửa ngay bên dưới, xem lại bước còn vướng rồi thử một câu cùng kiến thức.
-
+        <span data-slm-exercise-ref="THPT-G10-CHVII-TRY10" hidden></span>
 
     <span id="help-g10-chvii-try10" data-thpt-help-id="HELP-G10-CHVII-TRY10"></span>
 
@@ -130,16 +115,11 @@
 
     <span id="thpt-g10-chvii-try11" data-thpt-first-try-id="THPT-G10-CHVII-TRY11" data-outcome-id="G10-B20-DISTANCE" data-thpt-help-ref="HELP-G10-CHVII-TRY11"></span>
 
-    **Vận dụng.** Tính khoảng cách từ \(M(1;2)\) đến \(d:3x+4y-1=0\). Hãy xác định tử số có trị tuyệt đối và mẫu số là độ dài pháp tuyến rồi mới tính.
+    **Vận dụng.**
 
     ??? question "Đối chiếu"
 
-        **Đáp án:** d(M,d)=2.
-
-        **Lý do:** Tử |3·1+4·2−1|=10, mẫu √(3²+4²)=5, nên khoảng cách bằng 10/5=2.
-
-        **Nếu chưa đúng:** Mở hướng dẫn tự sửa ngay bên dưới, xem lại bước còn vướng rồi thử một câu cùng kiến thức.
-
+        <span data-slm-exercise-ref="THPT-G10-CHVII-TRY11" hidden></span>
 
     <span id="help-g10-chvii-try11" data-thpt-help-id="HELP-G10-CHVII-TRY11"></span>
 
@@ -160,16 +140,11 @@
 
     <span id="thpt-g10-chvii-try12" data-thpt-first-try-id="THPT-G10-CHVII-TRY12" data-outcome-id="G10-B20-ANGLE" data-thpt-help-ref="HELP-G10-CHVII-TRY12"></span>
 
-    **Vận dụng.** Tính góc nhỏ giữa \(d_1:x=0\) và \(d_2:x-y=0\). Hãy tìm hai pháp tuyến khác 0 rồi dùng công thức cosin.
+    **Vận dụng.**
 
     ??? question "Đối chiếu"
 
-        **Đáp án:** 45°.
-
-        **Lý do:** Pháp tuyến n1=(1,0), n2=(1,-1). cosφ=|1|/(1·√2)=1/√2 nên φ=45°.
-
-        **Nếu chưa đúng:** Mở hướng dẫn tự sửa ngay bên dưới, xem lại bước còn vướng rồi thử một câu cùng kiến thức.
-
+        <span data-slm-exercise-ref="THPT-G10-CHVII-TRY12" hidden></span>
 
     <span id="help-g10-chvii-try12" data-thpt-help-id="HELP-G10-CHVII-TRY12"></span>
 

@@ -12,13 +12,13 @@
 
     Hai đầu mút của nửa đường tròn nằm trên trục hoành, ở hai phía của tâm \(O\). Dựa vào bán kính bằng 1 và chiều của tia \(OM\), hãy tự xác định tọa độ của đầu mút ứng với góc đã cho.
 
-    **Vận dụng.** Trên nửa đường tròn đơn vị, với \(\alpha=180^\circ\), điểm \(M\) có tọa độ gì? Từ đó tìm \(\sin180^\circ\) và \(\cos180^\circ\).
+    **Vận dụng.**
 
     <span data-ped-first-try="1" data-thpt-first-try-id="THPT-G10-CHIII-TRY01" hidden></span>
 
     ??? question "Em đã tự làm? Mở lời giải để đối chiếu"
 
-        \(M=(-1,0)\) nên \(\sin180^\circ=0\), \(\cos180^\circ=-1\). Điểm nằm trên trục \(Ox\) âm: tung độ bằng 0, hoành độ bằng \(-1\).
+        <span data-slm-exercise-ref="THPT-G10-CHIII-TRY01" hidden></span>
 
     ### 1.2. Hình thành hệ thức và phân biệt góc phụ, góc bù
 
@@ -28,45 +28,45 @@
 
     Từ tam giác vuông cân ở lớp 9, em có \(\sin45^\circ=\cos45^\circ=\frac{\sqrt2}{2}\). Dùng đối xứng qua \(Oy\) để suy ra giá trị ở góc bù trước khi xem bảng góc đặc biệt trong tab Kiến thức SGK.
 
-    **Vận dụng.** Không dùng máy tính, tính \(\sin135^\circ,\cos135^\circ\). So với \(45^\circ\), giá trị nào giữ nguyên, giá trị nào đổi dấu?
+    **Vận dụng.**
 
     <span data-ped-first-try="1" data-thpt-first-try-id="THPT-G10-CHIII-TRY02" hidden></span>
 
     ??? question "Em đã tự tính? Mở đối chiếu"
 
-        \(\sin135^\circ=\frac{\sqrt2}{2}\), \(\cos135^\circ=-\frac{\sqrt2}{2}\). Sin giữ nguyên, cos đổi dấu do hai điểm trên nửa đường tròn đối xứng qua trục \(Oy\).
+        <span data-slm-exercise-ref="THPT-G10-CHIII-TRY02" hidden></span>
 
     ### 1.3. Tại sao tan/cot có lúc không xác định?
 
     \(\tan\alpha=\sin\alpha/\cos\alpha\) là tỉ số giữa tung độ và hoành độ có dấu trên nửa đường tròn đơn vị; \(\cot\alpha=\cos\alpha/\sin\alpha\) làm ngược lại. Đây là **phép chia**, nên nếu mẫu bằng 0 thì biểu thức không xác định, **không phải bằng 0**. Ví dụ tại \(45^\circ\), cả hai tỉ số bằng 1; ở các vị trí tia nằm đúng trên trục, cần xét mẫu số trước khi tính.
 
-    **Vận dụng.** Trong bốn giá trị \(\tan0^\circ,\cot0^\circ,\tan90^\circ,\cot90^\circ\), giá trị nào bằng 0 và giá trị nào không xác định? Giải thích bằng mẫu số.
+    **Vận dụng.**
 
     <span data-ped-first-try="1" data-thpt-first-try-id="THPT-G10-CHIII-TRY03" hidden></span>
 
     ??? question "Em đã xét mẫu số? Mở đáp án"
 
-        \(\tan0^\circ=0\), \(\cot90^\circ=0\). \(\cot0^\circ\) và \(\tan90^\circ\) **không xác định** vì mẫu số bằng 0.
+        <span data-slm-exercise-ref="THPT-G10-CHIII-TRY03" hidden></span>
 
     Khi hai góc bù nhau và các mẫu số khác 0, em có thể dựa vào quan hệ của sin, cos vừa khám phá rồi xét hai tỉ số tan, cot.
 
-    **Vận dụng.** Hai góc \(40^\circ\) và \(140^\circ\) có quan hệ nào giữa sin, cos, tan và cot? Có phải dùng máy tính tìm số thập phân không?
+    **Vận dụng.**
 
     <span data-ped-first-try="1" data-thpt-first-try-id="THPT-G10-CHIII-TRY04" hidden></span>
 
     ??? question "Mở đáp án sau khi tự suy luận"
 
-        \(\sin140^\circ=\sin40^\circ\), \(\cos140^\circ=-\cos40^\circ\), \(\tan140^\circ=-\tan40^\circ\), \(\cot140^\circ=-\cot40^\circ\). Cả tan và cot đều xác định ở 40° và 140°, không cần tính số thập phân.
+        <span data-slm-exercise-ref="THPT-G10-CHIII-TRY04" hidden></span>
 
     Khi biết cos của một góc tù, dùng hệ thức bình phương ở mục 1.2 để tìm độ lớn của sin, chọn dấu theo vị trí trên nửa đường tròn rồi tính tan.
 
-    **Vận dụng.** Góc tù \(\alpha\) có \(\cos\alpha=-\frac5{13}\). Tìm \(\sin\alpha\), \(\tan\alpha\) và giải thích cách chọn dấu.
+    **Vận dụng.**
 
     <span data-ped-first-try="1" data-thpt-first-try-id="THPT-G10-CHIII-TRY05" hidden></span>
 
     ??? question "Em đã chọn dấu? Mở lời giải"
 
-        \(\sin^2\alpha=1-\frac{25}{169}=\frac{144}{169}\). Vì \(\alpha\) tù, \(\sin\alpha>0\), nên \(\sin\alpha=\frac{12}{13}\). Do đó \(\tan\alpha=(12/13)/(-5/13)=-\frac{12}{5}\).
+        <span data-slm-exercise-ref="THPT-G10-CHIII-TRY05" hidden></span>
 
     ### 1.4. Dùng máy tính đúng cách và đọc ứng dụng
 
@@ -74,13 +74,13 @@
 
     Khi cần **tìm góc** từ sin, phím hàm ngược thường chỉ hiển thị một góc chính. Chẳng hạn \(\sin^{-1}(0{,}6)\approx36{,}87^\circ\), nhưng góc bù \(143{,}13^\circ\) cũng có sin bằng \(0{,}6\). Muốn giải đúng, phải kiểm **cả miền góc** thay vì chép một số trên máy. Từ góc quay và bán kính, ta cũng suy được độ cao một cabin đu quay qua tọa độ chiếu, không cần đo trực tiếp.
 
-    **Vận dụng.** Dùng máy ở DEG: (a) tính \(\cos127^\circ\), làm tròn đến bốn chữ số thập phân; (b) tìm **tất cả** góc \(\alpha\in[0^\circ,180^\circ]\) thỏa \(\sin\alpha=0{,}4\), làm tròn đến \(0{,}1^\circ\). Vì sao \(\sin^{-1}\) chỉ hiển thị một góc?
+    **Vận dụng.**
 
     <span data-ped-first-try="1" data-thpt-first-try-id="THPT-G10-CHIII-TRY11" data-outcome-id="G10-B05-CALCULATOR_ANGLE" data-thpt-help-ref="HELP-G10-B05-03" hidden></span>
 
     ??? question "Em đã thử DEG và kiểm đủ góc? Mở Đối chiếu"
 
-        (a) \(\cos127^\circ\approx-0{,}6018\); dấu âm đúng vì góc tù. (b) \(\sin^{-1}(0{,}4)\approx23{,}5782^\circ\), nên \(\alpha\approx23{,}6^\circ\) hoặc \(180^\circ-23{,}5782^\circ\approx156{,}4^\circ\). Cả hai góc trong đoạn và có sin bằng \(0{,}4\). Máy chỉ hiện **góc chính**, còn góc bù phải xét bằng đối xứng. Nếu kết quả khác, kiểm lại DEG/RAD và quy tắc làm tròn.
+        <span data-slm-exercise-ref="THPT-G10-CHIII-TRY11" hidden></span>
 
     **Sau bài học, em cần:** đọc sin/cos từ hình; xác định dấu, tan/cot và điều kiện; suy giá trị góc bù và ôn góc phụ; dùng máy tính DEG để tính giá trị và tìm đủ góc; giải thích một bài toán độ cao thực tế.
 

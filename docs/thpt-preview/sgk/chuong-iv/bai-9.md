@@ -31,15 +31,11 @@
 
     Kiểm k=0 hoặc \(\vec u=\vec0\) trước khi nói cùng/ngược hướng của một mũi tên có chiều. Không chia tỉ số khi vectơ gốc bằng 0.
 
-    **Em vận dụng.** Với \(\vec u\ne\vec0\), vectơ \(0\vec u\) là gì? Nó có độ dài bằng bao nhiêu?
+    **Em vận dụng.**
 
     ??? question "Em tự mở đối chiếu sau khi đã thử làm"
 
-        **Kết quả:** \(0\vec u=\vec0\), độ dài bằng 0.
-
-        **Vì sao:** Vì \(|0\vec u|=|0|\,|\vec u|=0\); không cố gán hướng vật lý riêng cho vectơ-không.
-
-
+        <span data-slm-exercise-ref="THPT-G10-CHIV-TRY11" hidden></span>
 
     **Kiểm lỗi dùng chung:** [Xem hướng dẫn tự sửa](#HELP-G10-B09-01).
     <span id="thpt-g10-chiv-try12" data-thpt-first-try-id="THPT-G10-CHIV-TRY12" data-outcome-id="G10-B09-LENGTH_DIRECTION" data-thpt-help-ref="HELP-G10-B09-01"></span>
@@ -55,15 +51,11 @@
 
     Hỏi 'k có âm không' để xét hướng; hỏi '|k| bằng mấy' để xét độ dài. Không ghi 'độ dài −6 m' dù k âm.
 
-    **Em vận dụng.** Một vectơ \(\vec u\) dài 3 m hướng Đông. Mô tả \(-2\vec u\): độ dài và hướng.
+    **Em vận dụng.**
 
     ??? question "Em tự mở đối chiếu sau khi đã thử làm"
 
-        **Kết quả:** \(-2\vec u\) dài 6 m và hướng Tây.
-
-        **Vì sao:** Độ dài là 2×3=6, dấu âm khiến nó ngược hướng với \(\vec u\).
-
-
+        <span data-slm-exercise-ref="THPT-G10-CHIV-TRY12" hidden></span>
 
     <a id="HELP-G10-B09-01" aria-hidden="true"></a>
     <span id="help-g10-b09-01" data-thpt-help-id="HELP-G10-B09-01" hidden></span>
@@ -86,15 +78,11 @@
 
     Nhận ra biểu thức có ngoặc và một hệ số chung trước khi phân phối; không dùng phép phân phối lên độ dài \(|\vec u+\vec v|\) như một tổng số học.
 
-    **Em vận dụng.** Cho \(\vec u\) dài 2 đơn vị về Đông và \(\vec v\) dài 1 đơn vị về Bắc. Hãy mô tả \(2(\vec u+\vec v)\) và \(2\vec u+2\vec v\).
+    **Em vận dụng.**
 
     ??? question "Em tự mở đối chiếu sau khi đã thử làm"
 
-        **Kết quả:** Cả hai là vectơ có thành phần 4 đơn vị về Đông và 2 đơn vị về Bắc.
-
-        **Vì sao:** Phóng đôi tổng hai chặng hoặc phóng đôi từng chặng dẫn đến cùng điểm cuối. Đây là đẳng thức vectơ, không có nghĩa độ dài bằng 4+2.
-
-
+        <span data-slm-exercise-ref="THPT-G10-CHIV-TRY13" hidden></span>
 
     **Kiểm lỗi dùng chung:** [Xem hướng dẫn tự sửa](#HELP-G10-B09-01).
     <span id="thpt-g10-chiv-try14" data-thpt-first-try-id="THPT-G10-CHIV-TRY14" data-outcome-id="G10-B09-COLLINEAR" data-thpt-help-ref="HELP-G10-B09-01"></span>
@@ -110,15 +98,11 @@
 
     Để kiểm cùng phương, tìm hệ số k sao cho \(\vec v=k\vec u\) khi \(\vec u\ne\vec0\). Không chia cho 0 hay suy bằng nhau chỉ từ cùng phương.
 
-    **Em vận dụng.** \(\vec v=-3\vec u\) và \(\vec u\ne\vec0\). Hai vectơ có cùng phương không? Cùng hướng không? Tỉ số độ dài bằng bao nhiêu?
+    **Em vận dụng.**
 
     ??? question "Em tự mở đối chiếu sau khi đã thử làm"
 
-        **Kết quả:** Cùng phương, ngược hướng, \(|\vec v|/|\vec u|=3\).
-
-        **Vì sao:** Bội âm đổi chiều, độ lớn nhân với 3. Đây là phép mô tả phương/hướng, không phải hai vectơ bằng nhau.
-
-
+        <span data-slm-exercise-ref="THPT-G10-CHIV-TRY14" hidden></span>
 
     **Kiểm lỗi dùng chung:** [Xem hướng dẫn tự sửa](#HELP-G10-B09-01).
     <span id="thpt-g10-chiv-try15" data-thpt-first-try-id="THPT-G10-CHIV-TRY15" data-outcome-id="G10-B09-MIDPOINT_CENTROID" data-thpt-help-ref="HELP-G10-B09-02"></span>
@@ -134,14 +118,11 @@
 
     Đặt thứ tự điểm trên đoạn trước, rồi chọn hệ số của đúng vectơ đích. Không nhầm AG/GM=2 với AG/AM=2.
 
-    **Em vận dụng.** Trong tam giác ABC, M là trung điểm BC, G là trọng tâm; nếu AM=9 cm thì AG bằng bao nhiêu? Viết \(\overrightarrow{AG}\) theo \(\overrightarrow{AM}\).
+    **Em vận dụng.**
 
     ??? question "Em tự mở đối chiếu sau khi đã thử làm"
 
-        **Kết quả:** AG=6 cm và \(\overrightarrow{AG}=\frac23\overrightarrow{AM}\).
-
-        **Vì sao:** G nằm giữa A và M, AG:GM=2:1 nên AM gồm 3 phần, AG chiếm 2 phần. Hai vectơ A→G, A→M cùng hướng.
-
+        <span data-slm-exercise-ref="THPT-G10-CHIV-TRY15" hidden></span>
 
     <a id="HELP-G10-B09-02" aria-hidden="true"></a>
     <span id="help-g10-b09-02" data-thpt-help-id="HELP-G10-B09-02" hidden></span>

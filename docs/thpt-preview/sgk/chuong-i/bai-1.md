@@ -16,23 +16,23 @@
 
     Bây giờ hãy xét “\(n+3=9\)”. Nếu chưa biết \(n\) bằng bao nhiêu thì em chưa thể nói cả câu đúng hay sai. Nhưng khi thay \(n=6\), câu trở thành \(6+3=9\), là một mệnh đề đúng; thay \(n=5\), câu trở thành \(5+3=9\), là một mệnh đề sai. Đây là một **mệnh đề chứa biến**: ta phải thay biến bằng một giá trị thuộc miền xét, hoặc dùng lượng từ “với mọi”, “tồn tại” trên một miền xác định, để thu được một mệnh đề có giá trị đúng sai.
 
-    **Vận dụng.** Trong ba câu sau, câu nào là mệnh đề và câu nào là mệnh đề chứa biến hoặc câu hỏi? (a) “14 chia hết cho 7”. (b) “Bạn đã hoàn thành bài chưa?”. (c) “\(k+2=7\)”, với \(k\) chưa được gán giá trị.
+    **Vận dụng.**
 
     <span data-ped-first-try="1" data-thpt-first-try-id="THPT-G10-CHI-TRY01" hidden></span>
 
     ??? question "Em đã tự làm? Mở lời giải để đối chiếu"
 
-        (a) là mệnh đề **đúng**, vì \(14=7\times2\). (b) là câu hỏi, không phải mệnh đề. (c) là mệnh đề chứa biến; khi \(k=5\) nó đúng, khi \(k=4\) nó sai, vì vậy chưa thể đánh giá khi không biết \(k\).
+        <span data-slm-exercise-ref="THPT-G10-CHI-TRY01" hidden></span>
 
     Một điều thú vị khác là **chỉ một trường hợp** cũng có thể làm thay đổi kết luận. Nếu ai đó nói “Tất cả thành viên câu lạc bộ đều biết chơi đàn”, thì để bác bỏ câu này, em chỉ cần tìm được **một thành viên không biết chơi đàn**. Em không cần chứng minh rằng không ai biết chơi đàn. Đó là ý tưởng của *phủ định* và *phản ví dụ*.
 
-    **Vận dụng.** Phủ định chính xác câu “Tất cả các thành viên đội bóng đều biết bơi” là phát biểu nào: (A) “Không ai biết bơi”; (B) “Có ít nhất một thành viên không biết bơi”? Giải thích.
+    **Vận dụng.**
 
     <span data-ped-first-try="1" data-thpt-first-try-id="THPT-G10-CHI-TRY02" hidden></span>
 
     ??? question "Em đã tự làm? Mở lời giải để đối chiếu"
 
-        Chọn **(B)**. Chỉ cần một thành viên không biết bơi thì câu “tất cả đều biết bơi” sai; (A) mạnh hơn mức cần thiết và không phải phủ định tương đương.
+        <span data-slm-exercise-ref="THPT-G10-CHI-TRY02" hidden></span>
 
     ### 1.2. Đọc đúng chiều của một lời khẳng định
 
@@ -42,23 +42,23 @@
 
     Kí hiệu \(P\Rightarrow Q\) nghĩa là nếu \(P\) thì \(Q\); chiều đảo là \(Q\Rightarrow P\). Muốn chứng minh chiều thuận về tính chia hết, hãy biểu diễn số nguyên bằng tích của số chia với một số nguyên; muốn bác bỏ chiều đảo, chỉ cần một phản ví dụ.
 
-    **Vận dụng.** Với \(n\in\mathbb Z\): \(P\): “\(n\) chia hết cho 8”, \(Q\): “\(n\) chia hết cho 4”. \(P\Rightarrow Q\) đúng hay sai? Mệnh đề đảo \(Q\Rightarrow P\) đúng hay sai? Hãy chỉ ra một phản ví dụ nếu có.
+    **Vận dụng.**
 
     <span data-ped-first-try="1" data-thpt-first-try-id="THPT-G10-CHI-TRY03" hidden></span>
 
     ??? question "Em đã tự làm? Mở lời giải để đối chiếu"
 
-        \(P\Rightarrow Q\) **đúng**, vì \(n=8t=4(2t)\). \(Q\Rightarrow P\) **sai**: \(n=4\) chia hết cho 4 nhưng không chia hết cho 8.
+        <span data-slm-exercise-ref="THPT-G10-CHI-TRY03" hidden></span>
 
     Kí hiệu \(P\Leftrightarrow Q\) nghĩa là cả hai chiều đều đúng. Khi xét tính chẵn, dùng dạng \(2m\) với \(m\in\mathbb Z\) và chứng minh lần lượt từng chiều.
 
-    **Vận dụng.** Với \(n\in\mathbb Z\), “\(n\) chẵn khi và chỉ khi \(n+2\) chẵn” có đúng không? Hãy trình bày riêng hai chiều.
+    **Vận dụng.**
 
     <span data-ped-first-try="1" data-thpt-first-try-id="THPT-G10-CHI-TRY04" hidden></span>
 
     ??? question "Em đã tự làm? Mở lời giải để đối chiếu"
 
-        **Đúng.** Nếu \(n=2m\) thì \(n+2=2(m+1)\) chẵn. Nếu \(n+2=2k\) thì \(n=2(k-1)\) cũng chẵn. Cả hai chiều đúng trên \(\mathbb Z\).
+        <span data-slm-exercise-ref="THPT-G10-CHI-TRY04" hidden></span>
 
     ### 1.3. “Mọi” và “có ít nhất một” khác nhau ra sao?
 
@@ -68,13 +68,13 @@
 
     Viết “với mọi” bằng \(\forall\), “tồn tại” bằng \(\exists\). Khi phủ định một điều kiện, giữ nguyên miền xét; chẳng hạn phủ định của \(x>2\) là \(x\le2\).
 
-    **Vận dụng.** Xét “Với mọi số nguyên \(n\), \(n^2>0\)”. Câu này đúng hay sai? Viết phủ định có lượng từ và chỉ ra một chứng cứ.
+    **Vận dụng.**
 
     <span data-ped-first-try="1" data-thpt-first-try-id="THPT-G10-CHI-TRY05" hidden></span>
 
     ??? question "Em đã tự làm? Mở lời giải để đối chiếu"
 
-        **Sai** vì \(n=0\) cho \(n^2=0\) không lớn hơn 0. Phủ định: “Tồn tại số nguyên \(n\) sao cho \(n^2\le0\)”, với \(n=0\) là chứng cứ.
+        <span data-slm-exercise-ref="THPT-G10-CHI-TRY05" hidden></span>
 
     ### 1.4. Thuật ngữ và điều em cần nhớ
 

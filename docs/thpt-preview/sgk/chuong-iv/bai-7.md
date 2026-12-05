@@ -31,15 +31,11 @@
 
     **Cách tự vẽ.** Nếu chọn tỉ lệ 1 cm trên giấy ứng với 10 N, lực 20 N hướng Đông được vẽ bằng mũi tên 2 cm về phía Đông từ điểm đặt; lực 10 N cùng hướng dài 1 cm. Hình trên chỉ minh họa tỉ lệ tương đối, không dùng thước đo trực tiếp trên màn hình.
 
-    **Em vận dụng.** An đi từ A đến B; Bình đi từ B về A, với A khác B. Hai vectơ độ dời có bằng nhau không, và độ dài của chúng thế nào?
+    **Em vận dụng.**
 
     ??? question "Em tự mở đối chiếu sau khi đã thử làm"
 
-        **Kết quả:** Không bằng nhau: \(\overrightarrow{AB}=-\overrightarrow{BA}\); cả hai có độ dài AB.
-
-        **Vì sao:** Khi đảo điểm đầu/cuối mũi tên quay ngược, trong khi khoảng cách giữa hai đầu không đổi. Độ dài bằng nhau chưa đủ để vectơ bằng nhau.
-
-
+        <span data-slm-exercise-ref="THPT-G10-CHIV-TRY01" hidden></span>
 
     <a id="HELP-G10-B07-01" aria-hidden="true"></a>
     <span id="help-g10-b07-01" data-thpt-help-id="HELP-G10-B07-01" hidden></span>
@@ -60,15 +56,11 @@
 
     Khi hỏi độ lớn dùng ký hiệu độ dài; khi hỏi vectơ bằng nhau phải xét hướng. Không cộng số đo đường đi theo nhiều chặng để suy luôn độ dài độ dời.
 
-    **Em vận dụng.** Một vectơ đi 3 m sang Đông, vectơ khác đi 3 m sang Tây. Hai độ dài bằng bao nhiêu và các vectơ có bằng nhau không?
+    **Em vận dụng.**
 
     ??? question "Em tự mở đối chiếu sau khi đã thử làm"
 
-        **Kết quả:** Đều có độ dài 3 m, nhưng hai vectơ không bằng nhau.
-
-        **Vì sao:** Độ lớn chỉ bằng 3 m cho cả hai; chiều Đông và Tây khác nhau. Hai vectơ ngược hướng dù giá của chúng trùng nhau hay là hai đường thẳng song song khác nhau.
-
-
+        <span data-slm-exercise-ref="THPT-G10-CHIV-TRY02" hidden></span>
 
     **Kiểm lỗi dùng chung:** [Xem hướng dẫn tự sửa](#HELP-G10-B07-02).
     <span id="thpt-g10-chiv-try03" data-thpt-first-try-id="THPT-G10-CHIV-TRY03" data-outcome-id="G10-B07-DIRECTION" data-thpt-help-ref="HELP-G10-B07-02"></span>
@@ -84,15 +76,11 @@
 
     Với hai vectơ khác không, hãy xét giá trước, rồi mới xét chiều. Riêng vectơ-không, cần dùng quy ước SGK/SBT nêu ở cuối bài, không tự gán cho nó một mũi tên có chiều.
 
-    **Em vận dụng.** Hai vectơ khác không nằm trên hai đường thẳng song song; một mũi tên hướng Đông, một hướng Tây. Chúng cùng phương không? Có cùng hướng không?
+    **Em vận dụng.**
 
     ??? question "Em tự mở đối chiếu sau khi đã thử làm"
 
-        **Kết quả:** Cùng phương, nhưng ngược hướng; không cùng hướng.
-
-        **Vì sao:** Đường thẳng song song chứng minh cùng phương; chiều Đông/Tây trái nhau làm hai vectơ ngược hướng.
-
-
+        <span data-slm-exercise-ref="THPT-G10-CHIV-TRY03" hidden></span>
 
     <a id="HELP-G10-B07-02" aria-hidden="true"></a>
     <span id="help-g10-b07-02" data-thpt-help-id="HELP-G10-B07-02" hidden></span>
@@ -113,15 +101,11 @@
 
     Chỉ kết luận bằng nhau khi cả hai điều kiện độ dài và cùng hướng đạt; không yêu cầu trùng giá và không suy chỉ từ cùng phương.
 
-    **Em vận dụng.** Hình bình hành ABCD theo thứ tự các đỉnh. \(\overrightarrow{AB}\) và \(\overrightarrow{DC}\) có bằng nhau không? \(\overrightarrow{CD}\) thì sao?
+    **Em vận dụng.**
 
     ??? question "Em tự mở đối chiếu sau khi đã thử làm"
 
-        **Kết quả:** \(\overrightarrow{AB}=\overrightarrow{DC}\), còn \(\overrightarrow{AB}\ne\overrightarrow{CD}\).
-
-        **Vì sao:** AB và DC song song, cùng hướng, cùng dài; CD ngược hướng với AB. Cùng độ dài vẫn không đủ.
-
-
+        <span data-slm-exercise-ref="THPT-G10-CHIV-TRY04" hidden></span>
 
     **Kiểm lỗi dùng chung:** [Xem hướng dẫn tự sửa](#HELP-G10-B07-02).
     <span id="thpt-g10-chiv-try05" data-thpt-first-try-id="THPT-G10-CHIV-TRY05" data-outcome-id="G10-B07-ZERO" data-thpt-help-ref="HELP-G10-B07-02"></span>
@@ -137,14 +121,11 @@
 
     Dùng \(\vec0\) để biểu diễn độ dời ròng bằng 0. Phép cộng, trừ vectơ sẽ học ở Bài 8. Không suy ra một góc xác định duy nhất khi có vectơ-không; Bài 11 sẽ giới thiệu quy ước riêng của SGK về góc và tính vuông góc.
 
-    **Em vận dụng.** Bạn đi từ A đến B rồi trở về A. Vectơ độ dời từ điểm đầu đến điểm cuối là gì? Có bằng tổng độ dài hai chặng không?
+    **Em vận dụng.**
 
     ??? question "Em tự mở đối chiếu sau khi đã thử làm"
 
-        **Kết quả:** Vectơ độ dời \(\overrightarrow{AA}=\vec0\), độ dài 0; không bằng tổng quãng đường hai chặng (trừ trường hợp không hề đi).
-
-        **Vì sao:** Độ dời chỉ quan tâm vị trí đầu/cuối; đi rồi quay lại cho vectơ-không. Quãng đường vẫn là số dương nếu có di chuyển.
-
+        <span data-slm-exercise-ref="THPT-G10-CHIV-TRY05" hidden></span>
 
     **Kiểm lỗi dùng chung:** [Xem hướng dẫn tự sửa](#HELP-G10-B07-02).
     **Tóm tắt thuật ngữ và mục tiêu tự học**

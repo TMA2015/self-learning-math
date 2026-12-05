@@ -478,20 +478,13 @@ Xét ví dụ: \(f=x+\frac1x\), \(x\ne0\): TCD \(x=0\) vì \(\frac1x\) vô cực
 
 **Lời giải:** \(D=\mathbb R\setminus\{-1\}\), \(f=x+1-\frac1{x+1}\). Vì \(\frac1{x+1}\) vô cực gần −1, TCD \(x=-1\); vì \(f-(x+1)\to0\) ở vô cực, tiệm cận xiên y=x+1.
 
-**Vận dụng** Quan sát hai hình sau (không cần biết trước biểu thức của hàm). Đọc phương trình đường tiệm cận đứng và đường tiệm cận ngang hoặc xiên của mỗi hình. Mô tả nhánh trái và nhánh phải khi tiến gần tiệm cận đứng.
-
 ![Hai đồ thị để đọc tiệm cận từ đường nét đứt và trục tọa độ](../../../assets/visuals/THPT_TOPIC10_ASYMPTOTE_READING_R01.svg)
 
-*Đọc hình:* Nét liền xanh lam là đồ thị; nét đứt biểu thị đường tiệm cận. Dùng vạch chia trên trục để đọc phương trình đường đứt. Hãy phân biệt nhánh đi lên hay xuống khi tiến sát đường đứng; không nối hai nhánh qua đường đó.
+**Vận dụng**
+
+<!-- SLM_EXERCISE_REF: THPT-TOP10-KFT18; COLLECTION: TOPIC:CD10:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-Cả hai hình có tiệm cận đứng \(x=0\). Khi \(x\to0^-\), nhánh trái đi xuống phía \(-\infty\); khi \(x\to0^+\), nhánh phải đi lên phía \(+\infty\). Ở hình A, đường đứt xanh lá nằm ngang, cắt trục tung ở 1, nên tiệm cận ngang \(y=1\). Hình B có đường đứt đi qua gốc và qua \((2;2)\), nên tiệm cận xiên \(y=x\). Kiểm bằng hai hàm dùng để vẽ: hình A là \(1+\frac1x\), hình B là \(x+\frac1x\), sai khác với đường ngang/xiên tương ứng đều bằng \(\frac1x\to0\) ở hai phía vô cực.
-
-
-**Kiểm lỗi**
-
-Nếu em nhầm đường xiên với đường ngang hoặc đọc hai nhánh liền nhau qua điểm cấm, đọc **Kiến thức 3.6**, làm **Bài 56** và **Bài 58**. Viết phương trình từng tiệm cận và kiểm giới hạn sai khác.
 
 </details>
 
