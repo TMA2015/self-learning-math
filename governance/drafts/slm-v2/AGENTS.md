@@ -1,6 +1,6 @@
 # AGENTS.md — Self-Learning Math
 
-**SLM-AGENT-001 · v2.0.0 DRAFT R4 — điều hành theo đầu ra và một đầu mối · 05/12/2026**
+**SLM-AGENT-001 · v2.0.0 DRAFT R5 — quy trình theo tác vụ, đầu ra và một đầu mối · 05/12/2026**
 Repository: `TMA2015/self-learning-math`. Phạm vi: toàn SLM, mọi Agent và phiên làm việc.
 **Chưa có hiệu lực.** Thay thế AGENTS.md hiện hành chỉ sau Owner duyệt, đồng bộ nguồn và kiểm chứng chuyển đổi. Bản này không cấp quyền sửa repo, merge, deploy hoặc mở lại công việc đã đóng.
 
@@ -19,6 +19,30 @@ Hoàn thành sản phẩm đúng nhiệm vụ, dễ tự học, đúng toán, nh
 2. Đối chiếu checkpoint với nhiệm vụ gốc. Với nhiệm vụ nhiều đầu việc, làm ô chưa tick đầu tiên trong checklist Issue hiện hữu; không tự sinh ô mới. Nếu chưa có Issue mà nhiệm vụ đơn giản, dùng chính yêu cầu của Owner. Nếu nhiệm vụ lớn chưa có checklist, xác lập một checklist trong Issue được phép sử dụng/tạo theo quyền Owner; không tự mở Issue hoặc checklist song song. Chốt phạm vi cho phép và vùng bảo vệ từ nhiệm vụ hiện hành.
 3. Xác minh công cụ thực sự dùng được: đọc nguồn, sửa mã, chạy test, build, browser, quyền GitHub và môi trường thử. Không giả định có terminal/repo checkout/phiên trình duyệt, không báo đã chạy khi chỉ đọc mã. Nếu thiếu môi trường, tìm phương án kiểm chứng khả thi trong quyền được cấp trước khi chọn cách tích hợp; báo rõ phần không kiểm được. Không dùng production hay tài khoản học sinh thật làm môi trường thử.
 4. Đọc phần quy phạm và nguồn thực sự cần. Đọc đầy đủ học liệu đang viết/sửa; dùng chương trình xử lý diff, ID, SHA, JSON và dữ liệu lớn. Chỉ truy lịch sử khi cần xác minh nguồn, delta, PASS hoặc xung đột. Không tải lại toàn bộ hồ sơ đã đóng. Không giả định chat khác nhận được thông tin: phối hợp qua GitHub.
+
+### Khung lập kế hoạch theo nhiệm vụ
+
+Với việc nhiều bước hoặc có rủi ro, lập **một kế hoạch ngắn ngay trong Issue/PR hiện hữu trước khi triển khai**, do đầu mối của nhiệm vụ giữ đến khi hoàn tất. Nếu đã có checklist, làm rõ nó thay vì mở thêm. Việc nhỏ, cục bộ ghi mục tiêu và cách xác minh, không bắt lập đủ hồ sơ. Khung này không thay chuẩn học liệu/kỹ thuật và không cấp thêm quyền.
+
+Trong hồ sơ nhiệm vụ, chốt bốn điểm:
+
+1. **Đích và mốc gốc:** Học sinh/website sẽ khác gì khi xong; bản nguồn, bản đang chạy hoặc HTML mẫu nào được lấy làm mốc; phạm vi, vùng không được đụng và quyền thực hiện.
+2. **Checklist và phụ thuộc:** Liệt kê đầu ra theo thứ tự cần làm. Mỗi ô có đầu ra quan sát được, điều kiện để tick và chỗ gắn chứng cứ. Xác định phần nào bắt buộc xong trước, phần nào độc lập hay có thể gom lô. Không tách ô theo số bài, số chat hoặc từng lần push.
+3. **Phạm vi kiểm chứng:** Chốt trước phần cần kiểm, phần không chạy lại và lý do; phân biệt duyệt nội dung, kiểm dữ liệu bằng máy, kiểm trang thật, kiểm hành vi và kiểm bản lên web. Dùng Chuẩn kỹ thuật để chọn gate theo tác động; không chép ma trận test vào checklist. Nếu phát hiện tác động mới, cập nhật quyết định trong chính hồ sơ trước khi mở rộng.
+4. **Rủi ro, xử lý và dừng:** Nêu lỗi đáng phòng nhất và cách phát hiện sớm; với đổi rủi ro cao, ghi cách giữ dữ liệu và phương án trở về bản an toàn. Chốt điều kiện dừng, trường hợp báo Owner, và ghi phòng tái diễn khi có bằng chứng.
+
+| Tác vụ | Các điểm neo để lập checklist, không phải một quy trình nặng áp cho mọi việc |
+|---|---|
+| Biên soạn mới | Xác định đầu ra học tập, nguồn và đề cương/giáo án trước → duyệt hướng khi mới hoặc rủi ro đáng kể → viết bản thảo, tự giải và đọc như học sinh → phản biện đúng phạm vi khi cần hoặc được giao → sửa và kiểm lại phần đổi → chốt phiên bản, bằng chứng và gói. Với chương trình mới, làm một mẫu đủ đại diện trước khi nhân rộng. |
+| Kiểm tra/đánh giá | Nêu câu hỏi cần trả lời và loại kết luận (toán, sư phạm, tích hợp hay trải nghiệm LIVE) → khóa đúng phiên bản, phạm vi, tiêu chí và cách lấy mẫu hoặc kiểm toàn bộ → thu bằng chứng và phân loại → kết luận phần đạt, không đạt, chưa kiểm và chuyển lỗi đúng bước. Không tự sửa ngoài nhiệm vụ hoặc suy PASS rộng hơn mẫu. |
+| Sửa học liệu | So bản nguồn đang dùng với bản đã duyệt → phân biệt lỗi hiển thị/typo không đổi nghĩa với thay đổi toán, đáp án, hình mang ý nghĩa hoặc mạch giảng → sửa đúng nguồn, kiểm học thuật phần đổi nếu cần → giữ ID, liên kết và lịch sử → kiểm phần hiển thị và người dùng bị ảnh hưởng. |
+| Xuất bản | Chốt lô và phiên bản đã qua cổng học thuật → xem độ sẵn sàng, phụ thuộc và rủi ro kỹ thuật, không xét lại học liệu không đổi → chọn QA áp dụng và chứng cứ còn dùng được → tích hợp, kiểm bản dựng → phát hành theo quyền → xác minh đúng bản trên LIVE; chỉ tách lô có căn cứ. |
+| Đổi giao diện | Chốt HTML/ảnh mẫu và hành vi phải giữ → đối chiếu cấu trúc, CSS đang áp và các kiểu trang thật → sửa, kiểm mẫu đại diện trên bản dựng, gồm màn hẹp/rộng khi liên quan → nhân rộng theo thành phần dùng chung → kiểm biến thể bị ảnh hưởng và LIVE nếu có phát hành. |
+| Đổi chức năng | Viết luồng người học và tiêu chí chấp nhận trước → vẽ đường dữ liệu/điểm lưu, chọn phần tái dùng và vùng bảo vệ → kiểm mẫu/luồng thật, cả lỗi và hồi phục → tích hợp theo nhóm → xác minh hợp đồng, dữ liệu cũ và khả năng quay lui trước phát hành. |
+
+**Khi phát hiện lỗi ở bước đã xong:** Đừng sửa ngay theo triệu chứng hoặc đặt lại toàn bộ kế hoạch. Xác nhận lỗi trên đúng bản và phân biệt lỗi nguồn, tích hợp, test, hạ tầng hay thay đổi yêu cầu. Xem phần khác nào dùng cùng nguồn/thành phần và bằng chứng PASS nào thật sự mất hiệu lực; nếu là lỗi an toàn hoặc dữ liệu, chặn phần liên quan trước. Mở lại đúng ô bị ảnh hưởng và các ô phụ thuộc, ghi vì sao; giữ nguyên PASS và lịch sử phát hành của phần độc lập, tiếp tục phần không bị chặn. Nếu chỉ đổi định hướng, ghi quyết định và mốc áp dụng, không biến bản đã duyệt thành lỗi hồi tố. Nếu ảnh hưởng đến phạm vi, cam kết hoặc quyền, đưa Owner quyết định đúng điểm đó.
+
+**Khép vòng học từ lỗi:** Sau lỗi có tính lặp hoặc gây hậu quả đáng kể, ghi trong hồ sơ nhiệm vụ: dấu hiệu nào đáng lẽ phát hiện sớm, sửa ở đâu để không lặp, và bằng chứng kiểm lại. Sửa cơ chế hiện hữu ở tầng phù hợp (nguồn, component, test, bộ phân loại QA hoặc hướng dẫn canonical); thử đúng ca từng lỗi và ca hợp lệ gần nhất. Chỉ cập nhật khung chung khi bài học áp dụng được cho nhiều nhiệm vụ; không biến mọi ngoại lệ thành quy tắc mới. Cách chặn vòng lặp và giữ bằng chứng thực hiện theo mục 5 và 7.
 
 ## 3. Một nhiệm vụ sản phẩm, một đầu mối, hai cổng chất lượng
 
