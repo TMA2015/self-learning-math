@@ -72,9 +72,9 @@ body[data-slm-r3-shell] [data-slm-r3-topic-list] [data-slm-r3-catalog-card] .slm
 /* Same heading surface as approved SGK, compact existing Topic type scale.
  * Direct learning headings only: not prose, examples, tabs or bank cards. */
 body[data-slm-r3-shell].thpt-r4-topic-knowledge .md-typeset :is(.thpt-r4-knowledge-module-panel > h2,.thpt-r4-knowledge-module-panel > h3,.thpt-r4-knowledge-content-panel > h3){
- border-left:4px solid #345bd2;border-bottom:0;background:linear-gradient(90deg,#f0f5ff,#fff);border-radius:.5rem;padding:.68rem .9rem;color:#14213d;line-height:1.4;overflow-wrap:anywhere;
+ border-left:4px solid #345bd2!important;border-bottom:0!important;background:linear-gradient(90deg,#f0f5ff,#fff)!important;border-radius:.5rem!important;padding:.68rem .9rem!important;color:#14213d!important;line-height:1.4;overflow-wrap:anywhere;
 }
-body[data-slm-r3-shell][data-md-color-scheme=slate].thpt-r4-topic-knowledge .md-typeset :is(.thpt-r4-knowledge-module-panel > h2,.thpt-r4-knowledge-module-panel > h3,.thpt-r4-knowledge-content-panel > h3){color:#f0f4ff;background:linear-gradient(90deg,#283b61,#1c273e)}
+body[data-slm-r3-shell][data-md-color-scheme=slate].thpt-r4-topic-knowledge .md-typeset :is(.thpt-r4-knowledge-module-panel > h2,.thpt-r4-knowledge-module-panel > h3,.thpt-r4-knowledge-content-panel > h3){color:#f0f4ff!important;background:linear-gradient(90deg,#283b61,#1c273e)!important}
 body[data-slm-r3-shell].thpt-r4-topic-knowledge .md-typeset .thpt-r4-knowledge-module-panel > h2,
 body[data-slm-r3-shell] .md-typeset.thpt-g10-knowledge-ap1:is(.thpt-g10-first-six-golden,.thpt-g10-chiv-golden) .tabbed-block > h2.thpt-g10-section-heading{font-size:1.03em!important}
 body[data-slm-r3-shell].thpt-r4-topic-knowledge .md-typeset :is(.thpt-r4-knowledge-module-panel > h3,.thpt-r4-knowledge-content-panel > h3),

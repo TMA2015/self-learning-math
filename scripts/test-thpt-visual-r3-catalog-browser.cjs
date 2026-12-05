@@ -21,7 +21,7 @@ try{
    await dialog.getByRole("button",{name:/Đóng/}).click();await dialog.waitFor({state:"hidden"});
   };
   const checkHeading=async(n,theme,route)=>{
-   await n.waitFor({state:"visible"});const g=await n.evaluate(x=>{const s=getComputedStyle(x),p=getComputedStyle(x.parentElement);return {bg:s.backgroundImage,edge:s.borderLeftColor,border:s.borderLeftWidth,size:parseFloat(s.fontSize),parent:parseFloat(p.fontSize),width:x.clientWidth,scroll:x.scrollWidth}});
+   await n.waitFor({state:"visible"});const g=await n.evaluate(x=>{const s=getComputedStyle(x),p=getComputedStyle(x.parentElement);return {tag:x.tagName,id:x.id,classes:x.className,parentClasses:x.parentElement.className,bg:s.backgroundImage,edge:s.borderLeftColor,border:s.borderLeftWidth,size:parseFloat(s.fontSize),parent:parseFloat(p.fontSize),width:x.clientWidth,scroll:x.scrollWidth}});
    assert(g.bg.includes(theme==="slate"?"rgb(40, 59, 97)":"rgb(240, 245, 255)")&&g.edge==="rgb(52, 91, 210)"&&g.border==="4px"&&g.size<=g.parent*1.06+.1&&g.width+2>=g.scroll,JSON.stringify({route,theme,width,g}));
   };
   await goto("chuyen-de/");const cards=page.locator("[data-slm-r3-topic-list] [data-slm-r3-catalog-card]:visible");await cards.first().waitFor();assert.equal(await cards.count(),22);
@@ -31,7 +31,7 @@ try{
    await checkLauncher("chuyen-de/",theme);
   }
   const filter=page.locator("[data-thpt-filter-input=topic]");await filter.fill("chuyên đề 18");assert.equal(await cards.count(),1);await filter.fill("");assert.equal(await cards.count(),22);
-  for(const route of ["chuyen-de/cd01/kien-thuc/","chuyen-de/cd02/kien-thuc/","chuyen-de/cd08/kien-thuc/","chuyen-de/cd18/kien-thuc/","chuyen-de/cd22/kien-thuc/"]){
+  for(const route of ["chuyen-de/cd01/kien-thuc/","chuyen-de/cd02/kien-thuc/","chuyen-de/cd08/kien-thuc/","chuyen-de/cd12/kien-thuc/","chuyen-de/cd18/kien-thuc/","chuyen-de/cd22/kien-thuc/"]){
    await goto(route);const rail=page.locator(".thpt-r4-knowledge-modules");await rail.waitFor({state:"visible"});const module=page.locator(".thpt-r4-knowledge-module-panel:visible");
    const h=module.locator(":scope > h2");await h.waitFor({state:"visible"});
    const sub=module.locator(":scope > h3:visible,.thpt-r4-knowledge-content-panel:visible > h3:visible");
