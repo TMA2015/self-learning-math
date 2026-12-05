@@ -5,8 +5,95 @@ assert(["chromium","webkit"].includes(engine)&&base.hostname==="127.0.0.1");
 const ownerUI=process.env.SLM_R3_SCOPE==="owner-ui",catalogLayout=process.env.SLM_R3_SCOPE==="catalog-layout";
 const routes=[["",2],["home/",6],["sgk/",9],["chuyen-de/",22],["thu-vien/",3],["math-lab/",25],["sgk/chuong-iii/",2],["sgk/lop-11/chuong-i/",4],["sgk/lop-12/chuong-v/",7],["thu-vien/bai-mau-tieu-bieu/",2],["thu-vien/tu-luan/",22]];
 (async()=>{const browser=await ({chromium,webkit}[engine]).launch({headless:true});try{
-for(const width of [390,820,1440]){const ctx=await browser.newContext({viewport:{width,height:900}});await ctx.route("**/*",r=>{const u=new URL(r.request().url());if(u.origin===base.origin)return r.continue();const prefix="/npm/mathjax@3/es5/";if(u.origin==="https://cdn.jsdelivr.net"&&u.pathname.startsWith(prefix)){const rel=u.pathname.slice(prefix.length);if(/^[A-Za-z0-9_./-]+$/.test(rel)&&!rel.split("/").includes("..")){const file=path.resolve("node_modules/mathjax/es5",rel);if(fs.existsSync(file)&&fs.statSync(file).isFile())return r.fulfill({path:file})}}return r.abort()});const page=await ctx.newPage(),errors=[];page.on("pageerror",e=>{errors.push(e.message);if(catalogLayout)console.error("PAGEERROR",engine,width,page.url(),e.stack||e.message)});if(catalogLayout)page.on("requestfailed",q=>console.error("REQUESTFAILED",engine,width,page.url(),q.url(),q.failure()?.errorText));
+for(const width of [390,820,1440]){const ctx=await browser.newContext({viewport:{width,height:900}});await ctx.route("**/*",r=>{const u=new URL(r.request().url());if(u.origin===base.origin)return r.continue();const prefix="/npm/mathjax@3/es5/";if(u.origin==="https://cdn.jsdelivr.net"&&u.pathname.startsWith(prefix)){const rel=u.pathname.slice(prefix.length);if(/^[A-Za-z0-9_./-]+$/.test(rel)&&!rel.split("/").includes("..")){const file=path.resolve("node_modules/mathjax/es5",rel);if(fs.existsSync(file)&&fs.statSync(file).isFile())return r.fulfill({path:file})}}return r.abort()});const page=await ctx.newPage(),errors=[];page.on("pageerror",e=>{errors.push(e.message);if(catalogLayout||process.env.SLM_R3_SCOPE==="exercise-shell")console.error("PAGEERROR",engine,width,page.url(),e.stack||e.message)});if(catalogLayout)page.on("requestfailed",q=>console.error("REQUESTFAILED",engine,width,page.url(),q.url(),q.failure()?.errorText));
 try{
+ if(process.env.SLM_R3_SCOPE==="exercise-shell"){
+  const files=fs.readdirSync("site/thpt-preview",{recursive:true}).map(x=>x.replaceAll("\\","/")).filter(x=>/^(?:sgk\/(?:lop-1[12]\/)?chuong-[ivx]+\/(?:luyen-tap|tu-kiem-tra-chuong)|chuyen-de\/cd(?:0[1-9]|1[0-9]|2[0-2])\/(?:luyen-tap|tu-kiem-tra))\/index\.html$/.test(x)).map(x=>x.replace(/index\.html$/,""));
+  assert.equal(files.filter(x=>x.startsWith("sgk/")).length,48);assert.equal(files.filter(x=>x.startsWith("chuyen-de/")).length,44);
+  const reps=["sgk/chuong-i/","sgk/chuong-iii/","sgk/chuong-iv/","sgk/lop-11/chuong-i/","sgk/lop-12/chuong-i/","sgk/lop-12/chuong-v/","chuyen-de/cd01/","chuyen-de/cd02/","chuyen-de/cd08/","chuyen-de/cd12/","chuyen-de/cd18/","chuyen-de/cd22/"].flatMap(p=>[p+"luyen-tap/",p+(p.startsWith("sgk/")?"tu-kiem-tra-chuong/":"tu-kiem-tra/")]);
+  const selected=engine==="chromium"&&width===820?files:reps;
+  for(const route of selected){
+   assert((await page.goto(new URL("thpt-preview/"+route,base).href,{waitUntil:"domcontentloaded"}))?.ok(),route);
+   const practice=route.endsWith("luyen-tap/"),sg=route.startsWith("sgk/");
+   const title=page.locator("[data-slm-r3-exercise-title]"),nav=page.locator("[data-slm-r3-exercise-nav]"),surface=page.locator(practice?"[data-slm-practice-hub]":"[data-slm-r3-end-surface]");
+   await title.waitFor({state:"visible"});await surface.waitFor({state:"visible"});
+   const raw=await page.locator("#slm-sgk-public-bank,#slm-cd01-public-bank,#slm-topic-public-bank").evaluate(n=>{const r=JSON.parse(n.textContent);return {written:Object.values(r.items||{}).filter(q=>q.exercise_type==="WRITTEN").length+Object.keys(r.written_records||{}).length,writtenIds:[...Object.values(r.items||{}).filter(q=>q.exercise_type==="WRITTEN").map(q=>q.item_id),...Object.keys(r.written_records||{})]}});
+   const separate=await page.locator("#slm-r3-practice-written-links").count()?await page.locator("#slm-r3-practice-written-links").evaluate(n=>JSON.parse(n.textContent)):[],writtenCount=raw.written+separate.reduce((a,b)=>a+b.count,0);
+   const scope=sg?"Chương "+route.match(/chuong-([ivx]+)/)[1].toUpperCase():"CĐ"+route.match(/cd(\d\d)/)[1];
+   assert.equal(await title.textContent(),(practice?"Luyện tập":"Tự kiểm tra")+" · "+scope,route);
+   for(const theme of ["default","slate"]){
+    await page.locator("body").evaluate((n,t)=>n.setAttribute("data-md-color-scheme",t),theme);
+    await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+    const g=await page.evaluate(({practice})=>{const a=document.querySelector("[data-slm-r3-exercise-page]"),h=a.querySelector("[data-slm-r3-exercise-title]"),nav=a.querySelector("[data-slm-r3-exercise-nav]"),surface=a.querySelector(practice?"[data-slm-practice-hub]":"[data-slm-r3-end-surface]"),r=n=>n.getBoundingClientRect(),shown=n=>n.getClientRects().length>0&&r(n).height>0;
+     const rect=n=>{const b=r(n);return {x:b.x,y:b.y,w:b.width,h:b.height,right:b.right,bottom:b.bottom}};
+     const cards=[...surface.querySelectorAll("[data-slm-practice-tile]")].map(c=>{const b=c.querySelector("button"),head=c.querySelector(".slm-r3-tile-head"),cs=getComputedStyle(c);return {...rect(c),button:rect(b),padding:cs.paddingTop,radius:cs.borderRadius,head:rect(head),overflow:c.scrollWidth>c.clientWidth+2}});
+     const written=a.querySelector("[data-slm-r3-written-entry]"),pager=surface.querySelector("[data-slm-r3-end-pager]"),question=surface.querySelector("[data-slm-r3-end-question]"),actions=surface.querySelector("[data-slm-r3-end-actions]"),submit=actions&&[...actions.querySelectorAll("button")].find(n=>n.textContent.trim()==="Nộp bài");
+     return {headings:[...a.querySelectorAll("h1")].filter(shown).map(n=>n.textContent.trim()),title:rect(h),nav:rect(nav),navChildren:[...nav.children].map(n=>({text:n.textContent.trim(),height:r(n).height,href:n.getAttribute("href"),disabled:n.getAttribute("aria-disabled")})),surface:rect(surface),eyebrows:[...a.querySelectorAll(".thpt-r4-eyebrow")].filter(shown).length,legacy:[...a.querySelectorAll("[data-slm-r3-exercise-legacy]")].filter(shown).length,overflow:document.documentElement.scrollWidth>innerWidth+2,cards,written:written?{...rect(written),count:Number(written.dataset.slmR3WrittenCount),title:written.querySelector("h3").textContent}:null,end:pager&&question&&actions&&submit?{pager:rect(pager),question:rect(question),actions:rect(actions),submit:rect(submit),steps:[...actions.querySelectorAll("[data-slm-r3-end-step]")].map(rect),border:getComputedStyle(surface).borderTopWidth,padding:getComputedStyle(surface).paddingTop,questions:surface.querySelectorAll("[data-slm-r3-end-question]").length,badges:question.querySelectorAll("[data-slm-r3-answer-badge]").length,options:question.querySelectorAll("[data-slm-answer-layout]>label").length}:null}
+    },{practice});
+    const msg=JSON.stringify({engine,width,route,theme,g});
+    assert(g.headings.length===1&&g.eyebrows===0&&g.legacy===0&&!g.overflow&&g.title.bottom<=g.nav.y+1&&g.nav.bottom<=g.surface.y+1&&g.navChildren.length===(practice?4:3)&&g.navChildren.every(n=>n.height>=41.5&&(n.href||n.disabled==="true")),msg);
+    if(practice){
+     assert(g.cards.length>=1,msg);
+     const expectedWidth=(g.surface.w-(width>760?14:0))/(width>760?2:1);
+     for(const c of g.cards)assert(Math.abs(c.w-expectedWidth)<2&&c.padding==="16px"&&c.radius==="10px"&&!c.overflow&&Math.abs(c.button.h-42)<2&&Math.abs(c.right-c.button.right-17)<2,msg);
+     if(writtenCount){assert(g.written&&g.written.count===writtenCount&&g.written.title==="Bài tự luận "+scope&&Math.abs(g.written.w-g.surface.w)<3&&g.written.y>=g.surface.bottom-1,msg)}else assert(!g.written,msg);
+    }else{
+     assert(g.end&&g.end.questions===1&&g.end.border==="0px"&&g.end.padding==="0px"&&g.end.pager.bottom<=g.end.question.y+1&&g.end.question.bottom<=g.end.actions.y+1&&g.end.steps.length===2&&g.end.submit.y>=Math.max(...g.end.steps.map(n=>n.bottom))-1&&g.end.badges===g.end.options,msg);
+    }
+   }
+   if(reps.includes(route)){
+    const before=await page.evaluate(()=>localStorage.getItem(window.RoadmapLearnerEvidence.storageKey));
+    if(practice){
+     const first=surface.locator("[data-slm-practice-tile] button").first();await first.click();const dialog=page.locator("dialog[open]");await dialog.waitFor({state:"visible"});await dialog.locator("[data-thpt-canonical-item]").first().waitFor({state:"visible"});await dialog.locator("[data-thpt-modal-close]").click();await dialog.waitFor({state:"hidden"});assert(await first.evaluate(n=>document.activeElement===n),route+" focus");
+     if(raw.written){const b=page.locator("[data-slm-r3-written-open]");await b.click();await dialog.waitFor({state:"visible"});const item=dialog.locator("[data-thpt-canonical-item]").first();await item.waitFor({state:"visible"});assert(raw.writtenIds.includes(await item.getAttribute("data-thpt-canonical-item")),route+" canonical Written");if(engine==="chromium"&&width===820){const buttons=dialog.locator(".thpt-r4-modal-question-nav button");assert.equal(await buttons.count(),raw.writtenIds.length,route+" Written count");const ids=[];for(let i=0;i<raw.writtenIds.length;i++){await buttons.nth(i).click();ids.push(await item.getAttribute("data-thpt-canonical-item"));}assert.deepEqual(ids.sort(),[...raw.writtenIds].sort(),route+" exact Written set");}await dialog.locator("[data-thpt-modal-close]").click();await dialog.waitFor({state:"hidden"});}
+    }else{
+     const q=surface.locator("[data-slm-r3-end-question]"),labels=q.locator("[data-slm-answer-layout]>label");
+     if(await labels.count()){await labels.first().click();assert(await labels.first().locator("input").evaluate(n=>n.checked));const pager=surface.locator("[data-slm-r3-end-pager]>button");await pager.nth(1).click();await pager.first().click();assert(await labels.first().locator("input").evaluate(n=>n.checked),route+" response retained");}
+     await surface.locator("[data-slm-r3-end-actions]>button").filter({hasText:/^Nộp bài$/}).click();assert.equal(await surface.locator("[data-cd01-bank-review]:visible").count(),0,route+" no early review");
+    }
+    assert.equal(await page.evaluate(()=>localStorage.getItem(window.RoadmapLearnerEvidence.storageKey)),before,route+" no evidence write");
+   }
+  }
+  // Supplementary public routes have distinct activity/station navigation,
+  // but must use the same page/title, tile and END surface presentation.
+  const suppRoutes=["sgk/lop-11/bo-sung/luyen-tap-trai-nghiem/","sgk/lop-11/bo-sung/luyen-tap-on-tap-cuoi-nam/","sgk/lop-11/bo-sung/tu-kiem-tra-trai-nghiem/","sgk/lop-11/bo-sung/tu-kiem-tra/","sgk/lop-12/bo-sung/luyen-tap-trai-nghiem/","sgk/lop-12/bo-sung/tu-kiem-tra-trai-nghiem/","sgk/lop-12/on-tap-cuoi-nam/luyen-tap/","sgk/lop-12/on-tap-cuoi-nam/tu-kiem-tra/"];
+  for(const route of suppRoutes){
+   assert((await page.goto(new URL("thpt-preview/"+route,base).href,{waitUntil:"domcontentloaded"}))?.ok(),route);
+   const practice=route.includes("/luyen-tap"),title=page.locator("[data-slm-r3-exercise-title]"),surface=page.locator(practice?"[data-slm-r3-supp-grid]:visible":"[data-slm-r3-end-surface]").first();
+   await title.waitFor({state:"visible"});await surface.waitFor({state:"visible"});
+   for(const theme of ["default","slate"]){
+    await page.locator("body").evaluate((n,t)=>n.setAttribute("data-md-color-scheme",t),theme);
+    await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+    const g=await page.evaluate(practice=>{
+     const a=document.querySelector("[data-slm-r3-supplement]"),title=a.querySelector("[data-slm-r3-exercise-title]"),nav=a.querySelector("[data-slm-r3-exercise-nav]"),shown=n=>n.getClientRects().length&&n.getBoundingClientRect().height>0,r=n=>n.getBoundingClientRect();
+     const grids=[...a.querySelectorAll("[data-slm-r3-supp-grid]")].filter(shown);
+     const cards=grids.flatMap(grid=>[...grid.querySelectorAll("[data-slm-practice-tile]")].filter(shown).map(c=>{const b=c.querySelector("button"),cs=getComputedStyle(c);return {w:r(c).width,grid:r(grid).width,written:c.hasAttribute("data-slm-r3-supp-written"),button:r(b).height,padding:cs.paddingTop,right:r(c).right-r(b).right,overflow:c.scrollWidth>c.clientWidth+2}}));
+     const end=a.querySelector("[data-slm-r3-end-surface]"),pager=end?.querySelector("[data-slm-r3-end-pager]"),question=end?.querySelector("[data-slm-r3-end-question]"),actions=end?.querySelector("[data-slm-r3-end-actions]"),submit=actions&&[...actions.querySelectorAll("button")].find(b=>b.textContent.trim()==="Nộp bài");
+     return {title:title.textContent,headingBottom:r(title).bottom,navTop:r(nav).top,navBottom:r(nav).bottom,navLinks:[...nav.children].map(n=>({height:r(n).height,href:n.href})),headings:[...a.querySelectorAll("h1")].filter(shown).length,eyebrows:[...a.querySelectorAll(".thpt-r4-eyebrow")].filter(shown).length,overflow:document.documentElement.scrollWidth>innerWidth+2,cards,grids:grids.length,end:end&&pager&&question&&actions&&submit?{border:getComputedStyle(end).borderTopWidth,pagerTop:r(pager).top,pagerBottom:r(pager).bottom,questionTop:r(question).top,questionBottom:r(question).bottom,actionsTop:r(actions).top,submitY:r(submit).top,steps:[...actions.querySelectorAll("[data-slm-r3-end-step]")].map(b=>r(b).bottom),badges:question.querySelectorAll("[data-slm-r3-answer-badge]").length,options:question.querySelectorAll("[data-slm-answer-layout]>label").length}:null};
+    },practice);
+    const msg=JSON.stringify({route,engine,width,theme,g});
+    assert(g.headings===1&&g.eyebrows===0&&!g.overflow&&g.headingBottom<=g.navTop+1&&g.navLinks.every(x=>x.href&&x.height>=41.5),msg);
+    if(practice){assert(g.grids>0&&g.cards.length>=2,msg);for(const c of g.cards)assert(Math.abs(c.w-(c.written||width<=760?c.grid:(c.grid-14)/2))<2&&c.padding==="16px"&&!c.overflow&&Math.abs(c.button-42)<2&&Math.abs(c.right-17)<2,msg);}
+    else assert(g.end&&g.end.border==="0px"&&g.navBottom<=g.end.pagerTop+1&&g.end.pagerBottom<=g.end.questionTop+1&&g.end.questionBottom<=g.end.actionsTop+1&&g.end.steps.length===2&&g.end.submitY>=Math.max(...g.end.steps)-1&&g.end.badges===g.end.options,msg);
+   }
+   if(engine==="chromium"&&width===820){
+    const before=await page.evaluate(()=>localStorage.getItem(window.RoadmapLearnerEvidence.storageKey));
+    if(practice){
+     const first=surface.locator("[data-slm-practice-tile] button").first();await first.click();const dialog=page.locator("dialog[open]");await dialog.waitFor({state:"visible"});
+     await dialog.locator("[data-thpt-canonical-item]:visible,[data-canonical-item]:visible").first().waitFor({state:"visible"});
+     await page.keyboard.press("Escape");await dialog.waitFor({state:"hidden"});
+     const written=surface.locator("[data-slm-r3-supp-written] button").first();if(await written.count()){await written.click();await dialog.waitFor({state:"visible"});await page.keyboard.press("Escape");await dialog.waitFor({state:"hidden"});}
+    }else{
+     const q=surface.locator("[data-slm-r3-end-question]"),labels=q.locator("[data-slm-answer-layout]>label"),pager=surface.locator("[data-slm-r3-end-pager]>button");
+     if(await labels.count()){await labels.first().click();assert(await labels.first().locator("input").evaluate(n=>n.checked));await pager.nth(1).click();await pager.first().click();assert(await labels.first().locator("input").evaluate(n=>n.checked),route+" response retained");}
+     await surface.locator("[data-slm-r3-end-actions]>button").filter({hasText:/^Nộp bài$/}).click();assert.equal(await surface.locator("[data-cd01-bank-review]:visible,.g12-ye-reveal:visible").count(),0,route+" no premature review");
+    }
+    assert.equal(await page.evaluate(()=>localStorage.getItem(window.RoadmapLearnerEvidence.storageKey)),before,route+" no evidence write");
+   }
+  }
+  console.log("PASS R3 supplementary exercise surfaces "+engine+" "+width+" routes="+suppRoutes.length);
+  assert.deepEqual(errors,[]);console.log("PASS R3 complete exercise page "+engine+" "+width+" routes="+selected.length);continue;
+ }
  if(process.env.SLM_R3_SCOPE==="lesson-header"){
   const files=fs.readdirSync("site/thpt-preview",{recursive:true}).map(x=>x.replaceAll("\\\\","/")).filter(x=>/^(?:sgk\/(?:lop-1[12]\/)?chuong-[ivx]+\/bai-\d+|chuyen-de\/cd\d{2}\/kien-thuc)\/index\.html$/.test(x)).map(x=>x.replace(/index\.html$/,""));
   assert.equal(files.filter(x=>x.startsWith("sgk/")).length,79);assert.equal(files.filter(x=>x.startsWith("chuyen-de/")).length,22);

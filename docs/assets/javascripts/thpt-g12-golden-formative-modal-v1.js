@@ -215,8 +215,9 @@ function mount(root,bank,{chapter}={}){
    if(interactive)d6.addEventListener("toggle",()=>{if(d6.open){bridge.assist(q.item_id);wrap.dataset.sgkD6Assistance="1";math(d6)}});
   }
   if(!interactive){
-   const back=el("a","thpt-r4-remediation-link","↶ Ôn lại kiến thức Bài "+Number(group.lesson.slice(1)));
-   back.href=group.optional?"../mo-rong-sau-bai-17/":"../bai-"+Number(group.lesson.slice(1))+"/";actions.append(back);
+   const currentLesson=group.written?q.lesson_id:group.lesson;
+   const back=el("a","thpt-r4-remediation-link","↶ Ôn lại kiến thức Bài "+Number(currentLesson.slice(1)));
+   back.href=(group.written?Boolean(q.optional_after_b17):group.optional)?"../mo-rong-sau-bai-17/":"../bai-"+Number(currentLesson.slice(1))+"/";actions.append(back);
   }
   const controls=el("div","thpt-r4-modal-buttons"),prev=el("button","",bridge?"← Bài trước":"← Câu trước"),next=el("button","",bridge?"Bài tiếp →":"Câu tiếp →");
   prev.type=next.type="button";prev.disabled=cursor===0;next.disabled=cursor===records.length-1;
@@ -227,8 +228,8 @@ function mount(root,bank,{chapter}={}){
  };
  const open=(entry,i=0)=>{
   group=entry;returnFocus=entry.button;cursor=Math.max(0,Math.min(entry.items.length-1,i));
-  title.textContent=(entry.optional?"Mở rộng":entry.practice?"Luyện tập":"Core")+" · Bài "+Number(entry.lesson.slice(1))+". "+entry.lessonTitle;
-  badge.textContent=String(Number(entry.lesson.slice(1)));render();lifecycle.open(entry.button);
+  title.textContent=entry.written?entry.lessonTitle:(entry.optional?"Mở rộng":entry.practice?"Luyện tập":"Core")+" · Bài "+Number(entry.lesson.slice(1))+". "+entry.lessonTitle;
+  badge.textContent=entry.written?"≡":String(Number(entry.lesson.slice(1)));render();lifecycle.open(entry.button);
  };
  for(const old of details){
   const match=/^b(\d{2})-(core|practice|optional)$/.exec(old.id);if(!match)throw Error("G12 Golden: unexpected group "+old.id);
@@ -249,6 +250,7 @@ function mount(root,bank,{chapter}={}){
   button.addEventListener("click",()=>open(entry));byGroup.set(old.id,entry);
   items.forEach((q,i)=>byItem.set(anchor(q.item_id),{entry,i}));
   card.append(copy,button);old.replaceWith(card);
+  if(bridge)window.SLMR3PracticePresentation.tile(card,button,String(Number(lesson.slice(1))),optional?"Mở rộng tự chọn":"Bài "+Number(lesson.slice(1))+" · "+(practice?"Luyện tập":"Core"),lessonTitle||"Mở rộng sau Bài 17",items.length);
  }
  // Five-step D6 lives in the per-question Golden dialog. The earlier bulk
  // chapter-level help index was an unapproved second UI; keep its original
@@ -256,7 +258,23 @@ function mount(root,bank,{chapter}={}){
  // Item-ID deep links continue to resolve through the existing modal mapping.
  for(const panel of root.querySelectorAll('details[class*="-hub-help"]'))panel.remove();
  if(seen.size!==expected[chapter][1]+addedCount)throw Error("G12 Golden: missing source items "+seen.size);
- if(bridge)bridge.ready(seen.size-bridge.ids().length);
+ if(bridge){
+  // Additional navigation to exactly the same Written records, not new items or placements.
+  const items=[...byGroup.values()].flatMap(g=>g.items).filter(q=>!bridge.placement(q.item_id));
+  if(items.length){const button=window.SLMR3PracticePresentation.writtenTile(root,"Chương "+chapter,items.length);
+   const entry={id:"written",lesson:items[0].lesson_id,lessonTitle:"Bài tự luận Chương "+chapter,practice:true,optional:false,written:true,items,button};button.addEventListener("click",()=>open(entry));
+  }
+  // The original per-lesson return links are preserved in the page sidebar and
+  // in each existing D6 modal; don't let obsolete duplicate links occupy grid cells.
+  for(const wrap of root.querySelectorAll(":scope > .thpt-r4-practice-lesson")){
+   for(const n of wrap.querySelectorAll(":scope > p,:scope > a")){
+    if(n.matches("a")||/^Học lại kiến thức Bài/u.test(n.textContent.trim())){n.hidden=true;n.dataset.slmR3ExerciseLegacy="1";}
+    else n.dataset.slmR3ExerciseWide="1";
+   }
+   for(const h of wrap.querySelectorAll(":scope > h2"))h.dataset.slmR3ExerciseWide="1";
+  }
+  root.dataset.slmPracticeHub="1";bridge.ready(seen.size-bridge.ids().length);
+ }
  const follow=()=>{
   const hash=decodeURIComponent(location.hash.slice(1)).toLowerCase();
   if(byItem.has(hash)){const item=byItem.get(hash);open(item.entry,item.i)}

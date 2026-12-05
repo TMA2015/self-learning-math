@@ -151,6 +151,15 @@ for(const g of progressData.sgk)for(const ch of g.chapters.filter(c=>/^CH[IVX]+$
 }
 for(const t of progressData.topic)consumeWritten("chuyen-de/"+t.key.toLowerCase()+"/luyen-tap","Chuyên đề",t.key.slice(2),t.title);
 assert(writtenIndex.length>=22&&writtenIndex.every(r=>r.count>0),"Written navigation inventory");
+// Existing canonical Written index also supplies exact G10/G11 chapter-level
+// library destinations/counts to the approved Practice tile; no exercise content copied.
+for(const grade of [10,11])for(const chapter of ["I","II","III","IV","V","VI","VII","VIII","IX"]){
+ const route="sgk/"+(grade===10?"":"lop-"+grade+"/")+"chuong-"+chapter.toLowerCase()+"/luyen-tap";
+ const p=path.join(target,route,"index.html");if(!fs.existsSync(p))continue;
+ const rows=writtenIndex.filter(x=>x.kind==="SGK · Toán "+grade&&x.number===chapter&&x.route.startsWith("../../thu-vien/"));
+ const html=fs.readFileSync(p,"utf8");
+ fs.writeFileSync(p,html.replace("</body>",'<script type="application/json" id="slm-r3-practice-written-links">'+JSON.stringify(rows).replace(/</g,"\\u003c")+'</script></body>'),"utf8");
+}
 const writtenIndexPage=path.join(target,"thu-vien/tu-luan/index.html");
 const writtenIndexHtml=fs.readFileSync(writtenIndexPage,"utf8");
 fs.writeFileSync(writtenIndexPage,writtenIndexHtml.replace("</body>",'<script type="application/json" id="slm-r3-written-index">'+JSON.stringify(writtenIndex).replace(/</g,"\\u003c")+'</script></body>'),"utf8");
