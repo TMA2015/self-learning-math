@@ -1,409 +1,256 @@
-# TOÁN THCS — KẾ HOẠCH TỔNG THỂ VÀ QUY TẮC NGUỒN
+# SELF-LEARNING MATH — MASTER PLAN
 
-**Loại tài liệu:** Project Charter / Master Plan — tài liệu định hướng dài hạn dùng làm nguồn Project  
-**Phiên bản:** 1.2.1 — Shared Written Exercise Library, ngày 04/10/2026  
-**Phạm vi:** Nền tảng tự học Toán từ THCS, thiết kế mở cho THPT, SAT/ACT Math và tư duy logic  
-**Tính chất:** Quy tắc và định hướng bền vững; **không phải nhật ký tiến độ, biên bản lỗi hay báo cáo phiên làm việc**.
-**Nguồn chuẩn trong repository:** governance/TOAN_THCS_MASTER_PLAN.md. Bản dùng trong NotebookLM hoặc Project phải ghi cùng phiên bản, không duy trì một bản Master Plan thứ hai khác nội dung.
+**Document ID đề xuất:** SLM-MASTER-001
+**Phiên bản:** 2.0.0 — RC1 (chuyển tiếp THPT → THCS)
+**Ngày:** 05/12/2026
+**Owner:** Chủ dự án Self-Learning Math / G Learning
+**Trạng thái:** DRAFT — chưa phê duyệt, chưa có hiệu lực.
+**Loại tài liệu:** Hiến chương sản phẩm và kiến trúc dài hạn.
+**Nguồn canonical đề xuất khi kích hoạt:** giữ `governance/TOAN_THCS_MASTER_PLAN.md` (tên đường dẫn lịch sử, phạm vi toàn SLM). Đổi tên chỉ khi có nhu cầu và đã xử lý tham chiếu. Chỉ một Master Plan hiện hành.
 
-> **Cách sử dụng:** Khi tiếp tục dự án trong cuộc trò chuyện mới, đọc tài liệu này để hiểu mục tiêu và các quyết định kiến trúc đã thống nhất. Trước mọi thay đổi, phải kiểm tra GitHub `main` và các hồ sơ công việc hiện hành để biết trạng thái thực tế. Không dùng một ghi chú tiến độ cũ để ghi đè tình trạng mã nguồn mới nhất.
+## 0. Phạm vi và cách sử dụng
 
----
+Master Plan xác định SLM phục vụ ai, mang lại giá trị gì, có kiến trúc sản phẩm ra sao và phát triển theo hướng nào. Lấy mô hình giáo dục, học liệu và Golden UI đã hình thành ở THPT làm nền tham chiếu, bảo toàn giá trị THCS hiện hữu. Không mặc định mọi cách triển khai kỹ thuật hoặc quy trình lịch sử THPT đều là chuẩn tối ưu.
 
-## Định danh sản phẩm
+Master Plan không phải backlog, báo cáo tiến độ, checklist tác nghiệp hay đặc tả kỹ thuật. Phạm vi thực thi và quyền sửa, merge, deploy phải được xác định từ nhiệm vụ và ủy quyền của Owner; tài liệu định hướng không tự cấp những quyền này. Kiến trúc đích không chứng minh chức năng đã tồn tại trên website.
 
-- **Tên sản phẩm chính thức:** **Self-Learning Math**, thuộc hệ sinh thái **G Learning — Learn · Grow · Go**.
-- **AI Tutor** là tính năng trợ giảng theo yêu cầu trong Self-Learning Math, không phải tên sản phẩm, cũng không thay thế mạch nội dung và quy trình tự học.
-- Giữ `roadmap-toan-thcs` làm tên repository và đường dẫn GitHub Pages hiện hành để bảo toàn URL, ID, tích hợp và dữ liệu. Tên kỹ thuật cũ không quyết định tên sản phẩm mới.
-- Khi tiếp nối phiên làm việc, ưu tiên tên chính thức từ nguồn này thay cho cách gọi cũ trong chat, tài liệu lưu trữ hoặc log tiến độ.
+## 1. Sứ mệnh và giá trị sản phẩm
 
-## 1. Tầm nhìn, đối tượng và kết quả cần đạt
+### 1.1. Định danh
 
-### 1.1. Sứ mệnh
+**Self-Learning Math (SLM)** thuộc hệ sinh thái **G Learning — Learn · Grow · Go**. SLM là công cụ hỗ trợ tự học Toán miễn phí, có hệ thống, phục vụ học sinh từ lớp 6 đến lớp 12 theo chương trình Kết nối tri thức (KNTT), có thể mở rộng khi có nhu cầu thực tế.
 
-Xây dựng một nền tảng **miễn phí, có cấu trúc, dễ tự học và có thể lớn lên cùng học sinh**, không chỉ là kho công thức hoặc bộ câu hỏi. Học sinh có thể nhận biết mình đang ở đâu trong toàn bộ lộ trình, kiến thức nào phải biết trước, học thế nào, làm bài đến đâu và cần làm gì tiếp theo.
+SLM bổ trợ việc học chính khóa. Học sinh còn học ở trường, làm bài tập trên lớp và ở nhà, sử dụng SGK và các nguồn khác. SLM không phải giáo trình chính thức thay thế nhà trường, không phải hệ thống quản lý toàn bộ quá trình học tập, cũng không phải công cụ chứng nhận năng lực Toán toàn diện.
 
-Giai đoạn đầu tập trung làm chắc chương trình **Toán THCS lớp 6–9**, dùng **Kết nối tri thức (KNTT)** làm chuẩn chương trình chính. Mục tiêu học nhanh có định hướng là hoàn thành kiến thức THCS vào cuối hè sau lớp 8 để lớp 9 ưu tiên củng cố và thi vào lớp 10; đây là lộ trình lựa chọn, không áp đặt cho mọi học sinh.
+### 1.2. Ba giá trị khác biệt
 
-Về dài hạn, cùng nền tảng có thể bổ sung Toán THPT lớp 10–12, SAT/ACT Math và module suy luận/tư duy logic. Trước mắt, không hy sinh chất lượng THCS để chạy theo phạm vi lớn.
+1. **Khám phá kiến thức:** lời giảng dễ hiểu, bằng văn xuôi mạch lạc, ví dụ trực quan và hình minh họa phù hợp, giúp hiểu những nội dung SGK trình bày cô đọng.
+2. **Bài tập tương tác và phản hồi:** học sinh tự làm, được chấm thật, biết đúng sai, xem lời giải hoặc gợi ý đúng thời điểm, kiểm lỗi và luyện lại. Tự kiểm tra nộp toàn lượt mới chấm.
+3. **AI Tutor theo ngữ cảnh:** trợ giảng Gemini hiện hữu hỗ trợ giải thích thêm ngay trong phạm vi bài đang học, giúp học sinh hiểu một khái niệm hoặc bước giải. Đây là tính năng tùy chọn, không thay học liệu đã kiểm chứng.
 
-### 1.2. Người dùng và tiêu chuẩn tự học
+Học liệu cốt lõi vẫn hữu ích khi Tutor không khả dụng. Không mặc định cần dịch vụ trả phí hoặc phụ thuộc độc quyền vào một nhà cung cấp AI.
 
-- Học sinh có thể bắt đầu từ lớp 6, chưa biết cấu trúc toàn bộ chương trình; giao diện, thuật ngữ và hướng dẫn phải tự giải thích được.
-- Có hai đường học chính: **Học theo lớp/KNTT** và **Học theo chuyên đề/25 Vertical Spine**. Đây là hai cách đi qua **cùng một Knowledge Graph**, không phải hai kho kiến thức độc lập.
-- Học sinh muốn học trước phải được cho biết điều kiện tiên quyết, không bị đẩy tới bài vượt nền.
-- Phụ huynh có thể thấy tiến trình và điểm cần hỗ trợ mà không cần hiểu cấu trúc dữ liệu kỹ thuật.
-- Học sinh tự chủ: hệ thống đề nghị ôn bù, không dùng một bài kiểm tra hay điểm số để khóa cứng quyền học tiếp.
+### 1.3. Quyền lựa chọn của học sinh và giới hạn trách nhiệm
 
-### 1.3. Tiêu chí thành công
+Học sinh có thể học đầy đủ một bài, tra cứu một công thức, chỉ đọc Ví dụ, luyện một nhóm câu hoặc ôn theo Chuyên đề; có thể đến và rời SLM tùy nhu cầu. Không bắt đọc Tab 1 trước Tab 2, không đặt ngưỡng hoàn thành 100% hoặc khóa quyền học vì điểm số. Bốn tab có các chức năng riêng, việc bỏ qua tab không phải lỗi cần ngăn chặn.
 
-Một học sinh phải trả lời được năm câu hỏi: **(1) Em đang học gì? (2) Em cần biết gì trước? (3) Em học và luyện ra sao? (4) Em làm độc lập được đến đâu? (5) Em nên học/ôn gì tiếp theo?** Nếu website chỉ có nội dung và bài tập nhưng học sinh không tự xác định được hành động tiếp theo thì mục tiêu sản phẩm chưa hoàn tất.
+Điều hướng rõ và liên kết ôn lại đúng kiến thức giúp người học lựa chọn, không thay họ lập và giám sát toàn bộ kế hoạch học tập. Dữ liệu ít hoặc không đại diện không đủ để chẩn đoán năng lực. Phụ huynh có thể xem thông tin tiến độ đã ghi nhận nếu muốn; chỉ mang tính tham khảo, không phải đánh giá mức chăm chỉ hoặc năng lực toàn diện. Không xác định phụ huynh là nhóm chức năng độc lập cần phát triển dashboard riêng.
 
----
+### 1.4. Thành công của SLM
 
-## 2. Kiến trúc học thuật: một Knowledge Graph, hai đường học
+Học sinh tìm được phần cần học, hiểu nội dung và biết cách áp dụng, có thể tự làm bài tương tự, nhận diện lỗi và tìm lại kiến thức cần xem. SLM chịu trách nhiệm tạo điều kiện và cung cấp học liệu tốt nhất trong khả năng, không cam kết mọi học sinh sẽ học hoặc đạt kết quả giống nhau.
 
-### 2.0. One Knowledge Graph — Two Learning Paths
+Khả năng giải thích bằng lời, nhận diện phản ví dụ, giải bài khác ví dụ và tự sửa lỗi là dấu hiệu có giá trị để đánh giá học liệu mẫu. Không biến chúng thành yêu cầu theo dõi bắt buộc từng học sinh. Số trang, số hình, số câu, tỷ lệ đúng hay CI xanh không tự chứng minh chất lượng giáo dục.
 
-Hệ thống chỉ có **một mạng kiến thức và kỹ năng chuẩn**. Trục dọc 25 chuyên đề và đường học theo KNTT là **hai cách tổ chức trải nghiệm học** trên cùng mạng đó; không duy trì hai bộ skill, hai ngân hàng kiến thức hoặc hai chuẩn đánh giá song song.
+## 2. Kiến trúc học thuật: hai hành trình, cùng nền kiến thức
 
-**Path A — Học theo lớp / KNTT Course Map**
-- Tổ chức theo **Lớp → Chương → Bài → Core Cards** để học sinh tìm đúng nội dung đang học ở trường.
-- Mục tiêu dài hạn là bao phủ các **mục tiêu kiến thức/kỹ năng chủ đạo KNTT lớp 6–9**, không sao chép SGK theo từng trang hay từng hoạt động.
-- Ưu tiên làm rõ **bản chất của bài học hiện tại**, dấu hiệu nhận biết, lỗi điển hình và luyện `Base → Trap → Apply`.
-- Dùng tốt cho học hằng ngày, ôn bài trên lớp, chuẩn bị kiểm tra và tìm lại phần nền gần nhất.
+### 2.1. Mô hình THPT làm nền tham chiếu
 
-**Path B — Học theo chuyên đề / Vertical Spine**
-- Tổ chức theo **25 chuyên đề xuyên lớp 6–9**, chú trọng tiến triển khái niệm, prerequisite, liên kết nhiều tầng và chuyển giao.
-- Ưu tiên bài tập có tính **liên kết, lựa chọn công cụ, phối hợp nhiều skill và truy nguyên điểm yếu**.
-- Dùng tốt cho củng cố nền, học trước có định hướng, ôn tổng hợp và chuẩn bị thi cuối cấp.
+THPT đã hình thành hai hành trình hoàn chỉnh về học liệu: 79 bài SGK KNTT lớp 10–12 và 22 Chuyên đề, theo phạm vi chương trình đã xác lập. Cấu trúc SGK bốn tab, Chuyên đề ba trang, cách diễn giải Writer First, Golden UI, tương tác và kho bài tập dùng chung là kết quả cần kế thừa. Việc hoàn tất cutover kho chung và dọn nguồn trùng là công việc riêng, không suy từ kiến trúc đích rằng toàn bộ đã nghiệm thu.
 
-Hai path có thể dùng chung một skill, một bài tập hoặc một ví dụ khi hợp lý. Khác biệt nằm ở **vai trò sư phạm và cách dẫn đường**, không phải cố chia toán học thành hai phần không giao nhau.
-
-### 2.1. Vertical Spine
-
-**25 chuyên đề là mạch kiến thức dọc ổn định**, không tổ chức thành bốn kho nội dung tách biệt cho lớp 6, 7, 8 và 9. Các cách nhìn theo lớp/sách/mục tiêu thi chỉ là lớp ánh xạ (mapping/overlay) lên cùng chuyên đề và skill.
-
-- CĐ01: bản đồ chương trình và định hướng.
-- CĐ02–12: Số và Đại số.
-- CĐ13–20: Hình học và Đo lường.
-- CĐ21–23: Thống kê và Xác suất; **CĐ22 là cầu nối THPT, không tự động là Core THCS**.
-- CĐ24: bài toán thực tế và mô hình hóa liên chuyên đề.
-- CĐ25: tổng hợp, chiến lược và ôn thi vào lớp 10.
-
-Không coi số thứ tự chuyên đề là thứ tự bắt buộc học tuyến tính. Thứ tự cá nhân phải xét chương trình, trình độ và kiến thức tiên quyết.
-
-### 2.2. Các tầng nội dung không được trộn lẫn
-
-| Tầng | Mục đích | Quy tắc |
+| Hành trình | Cách tổ chức | Nhu cầu chính |
 |---|---|---|
-| **KNTT-Core** | Chuẩn cần học theo lớp/chương/bài KNTT | Là căn cứ cho Core Readiness. |
-| **Core-Support** | Biểu diễn, kiến thức hỗ trợ, tiền đề cần làm rõ | Không tự động biến thành chuẩn đánh giá độc lập. |
-| **Entrance10** | Ứng dụng, tổng hợp và chiến lược thi vào 10 | Không được trộn vào điểm hoàn thành Core. |
-| **Specialized-Challenge** | Mở rộng tự chọn, thi chuyên, suy luận sâu | Không bao giờ là điều kiện khóa Core. |
-| **THPT-Bridge** | Cầu nối để học sinh nhìn trước kiến thức lớp 10 | Hiển thị tách biệt, không gắn nhãn Core THCS. |
+| SGK (trục ngang) | Lớp → Chương → Bài | Học theo chương trình trên lớp, hiểu bài hiện tại, nắm dạng toán và củng cố thường xuyên. |
+| Chuyên đề (trục dọc) | Mảng toán → Nội dung, xuyên lớp khi phù hợp | Tổ chức lại kiến thức, kết nối các phần liên quan, luyện tổng hợp và ôn thi. |
 
-**Độ khó của câu hỏi không đồng nghĩa với tầng chương trình.** Việc một dạng hay xuất hiện trong đề thi không làm nó trở thành yêu cầu bắt buộc của SGK. Khẳng định tần suất đề thi phải dựa trên tập đề cụ thể theo địa phương/năm.
+Ở lớp 6, 7, 8, 10, 11, nhu cầu điển hình là học theo SGK. Từ cuối lớp 8 và cuối lớp 11, Chuyên đề có giá trị đặc biệt cho hệ thống hóa kiến thức và chuẩn bị kỳ thi cuối cấp; lớp 9 và 12 tiếp tục học SGK khi cần. Đây là định hướng sử dụng sản phẩm, không phải lịch học bắt buộc hoặc giả định mọi học sinh có cùng khả năng tự học. Học sinh vẫn có thể dùng CĐ để củng cố từ sớm và SGK để ôn một bài cụ thể vào cuối cấp.
 
-### 2.3. Mapping theo sách và lớp — KNTT Course Map
+Mỗi hành trình phải tự đủ kiến thức trong phạm vi của mình. SGK không chỉ là danh mục trỏ vào Chuyên đề; CĐ không chỉ là bảng công thức hoặc ghép nguyên các bài SGK. Liên kết chéo hỗ trợ học, không thay phần giảng bị thiếu. Hai mạch có thể dùng lời giảng khác nhau cho cùng một khái niệm.
 
-Mapping KNTT 6–9 là **đường học ngang đầy đủ theo lớp**, dẫn học sinh từ chương/bài trong SGK đến các thẻ kiến thức, kỹ năng và bài luyện phù hợp. Mục tiêu sản phẩm là để học sinh lớp 6, 7, 8 hoặc 9 có thể tìm được hầu hết **kiến thức chủ đạo đang học trên lớp** mà không cần biết trước cấu trúc 25 chuyên đề.
+### 2.2. Một Knowledge Graph — nhiều cách trình bày
 
-Quy tắc:
-- Mỗi **skill** có một định danh học thuật chuẩn dùng chung; không tạo một skill KNTT khác chỉ vì nó xuất hiện trong Course Map.
-- **Card/Lesson ID** là định danh của đơn vị trình bày học; `card_id` không đồng nghĩa với `skill_id`.
-- Một bài KNTT có thể dùng nhiều skill từ một hoặc nhiều chuyên đề; một skill có thể xuất hiện ở nhiều bài/lớp nếu chương trình yêu cầu.
-- Kiến thức KNTT cần cho lớp học nhưng không phải trọng tâm của Vertical Spine vẫn được biểu diễn trong graph với vai trò hỗ trợ/local phù hợp; không làm phình 25 chuyên đề chỉ để đủ mapping.
-- Trong một chuyên đề dùng chung nhiều lớp, **không mặc định toàn bộ thẻ đều thuộc lớp đang chọn**.
-- Khi thay đổi mapping phải kiểm tra nguồn SGK/SBT, ID và ranh giới Core/Support/Bridge.
-- Không nhân bản nội dung chỉ để phục vụ hai path; ưu tiên reference/reuse và giữ một nguồn canonical cho skill/item.
+Hai hành trình dựa trên cùng kiến thức chính thức KNTT và hệ định danh skill/outcome. Bài SGK ↔ skill/outcome ↔ Chuyên đề là ánh xạ nhiều–nhiều, phải có căn cứ nội dung thật. Không nhân bản skill chỉ vì đổi đường học. Phân biệt định danh bài/thẻ, skill và item. Giữ ý nghĩa các ID đã tồn tại.
 
-Khi mở rộng Course Map, duy trì **KNTT Coverage Matrix 6–9** ở mức: `Lớp → Chương → Bài → skill → chuyên đề liên quan → trạng thái coverage`. Matrix dùng để phát hiện phần thiếu, không phải danh sách learner-facing bắt buộc.
+Quan hệ tiên quyết thực sự khác thứ tự học hữu ích, liên hệ chéo và đường ôn bù. Chỉ xác lập quan hệ có căn cứ; không suy rằng một lỗi chứng minh học sinh yếu mọi skill liên quan. Graph bên trong có thể phong phú nhưng giao diện chỉ hiển thị những liên kết hữu ích, dễ hiểu. Không mặc định phải hợp nhất toàn bộ graph liên cấp ngay để nâng cấp Kiến thức THCS.
 
-### 2.4. Knowledge Graph
+### 2.3. Phạm vi kiến thức
 
-Đồ thị liên kết ở cấp **skill**, không chỉ tên chuyên đề. Phân biệt rõ:
+SGK và chương trình chính thức xác định kiến thức bắt buộc; SBT, đề thi và nguồn tin cậy giúp tham khảo dạng toán, phương pháp, độ khó và ứng dụng. Phần hỗ trợ, kiến thức tiên quyết, ôn thi và mở rộng phải có vai trò rõ; độ khó hoặc tần suất xuất hiện trong đề thi không tự biến nội dung thành Core. Nhận định về đề thi cần căn cứ trường hợp, địa phương và năm thích hợp. Không áp taxonomy đặc thù THCS cho toàn SLM hoặc tự dùng cùng thang điểm cho chương trình khác.
 
-- `PREREQUISITE`: kiến thức thực sự cần để làm kỹ năng đích;
-- `SEQUENCE`: thứ tự học hữu ích, không mặc nhiên là nguyên nhân gây lỗi;
-- `CROSS_LINK`: liên hệ liên ngành/chuyên đề;
-- `REMEDIATION`: đường ôn bù được đề nghị;
-- quan hệ ứng dụng/mở khóa/mở rộng khi phù hợp với schema.
+## 3. Trải nghiệm học tập
 
-Chỉ kích hoạt quan hệ đủ tin cậy sau kiểm định. Không kết luận "vì A học trước B nên học sinh sai B là do yếu A". Đồ thị đề nghị cách học, không quyết định cứng số phận tiến độ của học sinh.
+### 3.1. Học theo SGK
 
-**Graph có thể giàu bên trong nhưng phải nghèo trên giao diện.** Không hiển thị mọi cạnh quan hệ cho học sinh. Learner-facing mặc định chỉ ưu tiên những đường thật sự giúp hành động tiếp theo như **Cần biết trước / Nếu đang yếu, ôn lại / Học tiếp**; thêm liên kết khác chỉ khi có ích rõ ràng.
+Trang Kiến thức gồm đúng bốn tab theo mẫu THPT, dùng cho THPT và đích nâng cấp THCS:
 
----
-
-## 3. Cấu trúc chuẩn của trải nghiệm tự học
-
-### 3.1. Chu trình xuyên suốt
-
-**Định vị → Nền tảng → Học → Luyện → Tự kiểm tra → Phân tích lỗi → Ôn bù/Ôn giãn cách → Học tiếp.** Hệ thống cần hiển thị đường đi này bằng ngôn ngữ học sinh hiểu được, thay vì chỉ cung cấp liên kết rời rạc.
-
-### 3.2. Golden Template: ba không gian rõ ràng
-
-1. **Học / Learning Workspace:** thẻ kiến thức ngắn, giải thích vì sao, khi nào áp dụng, ví dụ trực quan, lỗi thường gặp; mỗi thẻ có micro-practice kiểu `Base → Trap → Apply`, phản hồi ngay. Có thể xin gợi ý hoặc Tutor. Với đường KNTT, đây là nơi ưu tiên làm rõ **bản chất của bài học đang học ở trường**. Mục luyện tập/tự kiểm tra trên trang kiến thức chỉ dẫn sang không gian riêng, không nhân bản ngân hàng bài tập dài.
-2. **Luyện / Practice Room:** ngân hàng câu hỏi tương tác theo skill, bài luyện điểm yếu, luyện nền tảng và bài chuyển giao/tổng hợp; song song giữ bài tự luận để học sinh trình bày trên giấy/vở, lời giải mở khi chủ động xem. Practice Room **không dựng một curriculum “Core KNTT” thứ hai** cạnh các Core Cards. Bài nào chủ yếu giúp hiểu trực tiếp một Core Card nên được gắn với card hoặc dùng lại từ card; bài vẫn hữu ích cho chuyên đề có thể giữ trong Practice Room dưới vai trò luyện phù hợp.
-3. **Tự kiểm tra / Core Readiness:** làm độc lập, không hint/Tutor, không hiện đúng sai từng câu, phản hồi **sau khi nộp**; tính theo kỹ năng được đánh giá, dữ liệu tách khỏi dữ liệu luyện tập. Trạng thái gợi ý như `READY`, `REVIEW_RECOMMENDED`, `MORE_EVIDENCE_NEEDED` không được diễn đạt thành chứng chỉ nắm vững tuyệt đối hoặc khóa quyền học.
-
-Các tầng nội bộ như `KNTT-Core`, `Core-Support`, `Entrance10`, `Specialized-Challenge` phải được dịch sang nhãn learner-facing ngắn và có ích khi cần; không lộ metadata chỉ để phản ánh schema.
-
-Bất cứ thay đổi phá vỡ Golden Template đã đóng băng phải tạo phiên bản quy chuẩn mới và kiểm định tương thích, không sửa ngầm riêng từng chuyên đề.
-
-### 3.3. Nội dung mỗi thẻ/bài
-
-Nội dung học nên trả lời: **khái niệm là gì; vì sao đúng; dấu hiệu dùng; điều kiện áp dụng; ví dụ; lỗi phổ biến; ứng dụng kế tiếp**. Đối với bài toán: nêu dữ kiện, yêu cầu, tư duy phân tích, cách lựa chọn công cụ, các bước và kiểm tra kết quả. Giải thích quá dài cần chia lớp thông tin; đừng giấu giả thiết quan trọng.
-
-Duy trì infographic bản đồ kiến thức, ví dụ điển hình, trang tóm tắt để học sinh tự ghi chép (kể cả chỗ trống vẽ hình), mạch trước/sau và dấu hiệu cho thấy nên quay lại phần nền. Không tô vẽ "độ quan trọng/tần suất thi" thiếu nguồn.
-
-**Hai chức năng infographic phải phân biệt:** (1) bản đồ/công thức/quy trình giúp hệ thống hóa và nhớ lại; (2) hình diễn giải bản chất, ví dụ biến đổi từng bước và phản ví dụ giúp hình thành hiểu biết. Hình loại (1) không mặc nhiên dạy được một khái niệm mới. Rà soát cả nội dung SVG thực tế và lời giải thích, không chỉ đếm số lượng hình hoặc xem phong cách.
-
-### 3.4. Điểm vào theo lớp và người học nhỏ tuổi
-
-Từ trang chủ, học sinh chọn lớp/chương/bài, thấy **phạm vi đúng của lớp đó**, mở bài, luyện và tự kiểm tra; sau đó có CTA "Ôn nền", "Luyện thêm" hoặc "Học tiếp". Tránh yêu cầu trẻ hiểu các thuật ngữ `metadata`, `schema`, `assessed_skill` trong giao diện. Đường học trước cần chỉ rõ nội dung tiền đề và phần mở rộng tự chọn.
-
-### 3.5. Cầu nối giữa kỹ năng riêng lẻ và bài tổng hợp
-
-Dẫn học sinh từ **nhận diện công cụ → quyết định và giải thích lý do → ghép các bước → tự hoàn chỉnh → chuyển giao sang bài thay đổi cấu trúc**. Ví dụ giải mẫu cần nêu vì sao chọn cách; sau đó giảm dần gợi ý. Cầu nối này áp dụng từ các chuyên đề nền tảng, không chờ đến CĐ25.
-
-Một đáp án cuối đúng của bài tổng hợp không chứng minh học sinh làm độc lập được từng kỹ năng hỗ trợ. Muốn đánh giá bước nào yếu, cần yêu cầu chính bước đó hoặc lời giải thích của học sinh; supporting skill không tự nhận điểm mastery từ một câu ghép.
-
-### 3.6. Kiểm thử học sinh hiểu bản chất
-
-Sau khi học khái niệm nền mà không mở lời giải, quan sát học sinh: **(1) giải thích bằng lời của mình; (2) phát hiện và giải thích ví dụ sai/phản ví dụ; (3) vận dụng vào tình huống chưa gặp**. Ghi lại chỗ vướng, mức hỗ trợ và điều chỉnh nội dung. CI xanh, infographic đẹp, tỷ lệ trắc nghiệm đúng hoặc việc học sinh nhận ra công thức không đủ để kết luận đã hiểu sâu. Đây là kế hoạch kiểm thử thực tế; không khẳng định toàn bộ 25 chuyên đề đã vượt qua.
-
-### 3.7. Vai trò bài tập giữa hai đường học
-
-Không cố chia tuyệt đối bài tập thành “của KNTT” và “của chuyên đề”. Một item có thể được dùng ở cả hai path nếu vai trò rõ ràng.
-
-**Trong bài KNTT/Core Card**, ưu tiên:
-- kiểm tra một khái niệm hoặc một điểm bản chất vừa học;
-- phản ví dụ/lỗi sai thường gặp;
-- `Base → Trap → Apply`;
-- giúp học sinh trả lời “em có thật sự hiểu bài này không?”.
-
-**Trong Practice theo chuyên đề**, ưu tiên:
-- liên kết kiến thức nhiều lớp/tầng;
-- lựa chọn công cụ thay vì được chỉ sẵn phương pháp;
-- ghép nhiều skill và kiểm tra điều kiện/ngữ cảnh;
-- bài chuyển giao, luyện điểm yếu, ôn thi hoặc truy nguyên prerequisite.
-
-Ở lớp thấp, bài chuyên đề có thể còn gần một skill đơn lẻ; không cần ép mọi câu thành bài tổng hợp. Từ lớp 8–9, tăng dần vai trò liên kết và chuyển giao.
-
-Nếu cùng một item được dùng ở nhiều nơi, chỉ có **một ID và một nội dung canonical**; metadata/placement cho biết vai trò hiển thị. Không tạo bản sao chỉ để “đủ bài” cho từng path.
-
-### 3.8. Một hệ tên học thuật, nhiều cách trình bày
-
-Mỗi chuyên đề cần có **một vocabulary/catalogue dạng bài chuẩn** đủ ổn định để infographic, ví dụ mẫu, Practice, bài tự luận và Core Cards cùng tham chiếu.
-
-- **Dạng bài** là phân loại cấu trúc toán học.
-- **Ví dụ mẫu** chỉ là ví dụ minh họa cho một hoặc nhiều dạng; không mặc nhiên là danh sách dạng bài đầy đủ.
-- **Mức 1–4 / độ khó / tầng vận dụng** là chiều khác với dạng bài; không tạo một taxonomy thứ hai bằng cách liệt kê tên không đồng nhất.
-- Infographic tóm tắt phải dùng cùng tên canonical hoặc ghi rõ đang rút gọn/nhóm gộp.
-- Learner-facing ưu tiên từ ngữ ngắn, nhất quán; thuật ngữ nội bộ có thể chi tiết hơn nhưng phải có mapping rõ.
-
-Khi học sinh thấy cùng một chuyên đề ở nhiều nơi, họ phải nhận ra đó là **cùng hệ kiến thức được nhìn ở vai trò khác**, không phải nhiều chương trình mâu thuẫn.
-
-### 3.9. Shared Written Exercise Library — một kho, hai đường truy cập
-
-Toàn bộ bài tự luận dùng một **Written Exercise Library canonical**. Không tạo kho bài tự luận riêng cho KNTT và kho khác cho Vertical Spine.
-
-Learner-facing có hai cách vào cùng thư viện:
-
-**Học theo lớp**
-- Chọn **Lớp 6 / 7 / 8 / 9**.
-- Sau đó chọn **Chương / Bài / mạch kiến thức** theo KNTT.
-- Phù hợp khi học sinh muốn luyện đúng nội dung đang học trên lớp.
-
-**Học theo chuyên đề**
-- Chọn một trong **25 chuyên đề**.
-- Sau đó có thể lọc tiếp theo skill, dạng bài, mức độ, vai trò luyện hoặc tầng ôn thi.
-- Phù hợp cho học xuyên lớp, củng cố nền, chuyển giao và thi cuối cấp.
-
-Hai đường chỉ là **bộ lọc/placement khác nhau trên cùng một `item_id`**. Không nhân bản đề, lời giải hay rubric để phục vụ hai cách truy cập.
-
-
----
-
-## 4. Ngân hàng bài tập, đánh giá và learner evidence
-
-### 4.1. Định danh và dữ liệu
-
-Mỗi item có ID ổn định, phiên bản, chuyên đề, skill được đánh giá chính, tag/dạng bài, tầng chương trình, đáp án/lời giải/gợi ý và nguồn/QA thích hợp. Một item có thể được **tham chiếu từ cả KNTT Course Map và Vertical Spine** mà không cần nhân bản ID.
-
-Phân biệt:
-- `skill_id`: định danh năng lực/kiến thức toán học;
-- `card_id` / `lesson_id`: đơn vị học/trình bày;
-- `item_id`: câu hỏi/bài tập;
-- metadata placement/role: cho biết item đang được dùng như micro-practice, luyện nền tảng, chuyển giao, Entrance10, v.v.
-
-Riêng bài tự luận, metadata nên tách rõ:
-- `kntt_placements`: một hoặc nhiều vị trí curriculum chính thức, ví dụ `grade → chapter → lesson`; đây là cơ sở cho bộ lọc **Học theo lớp**.
-- `topic_placements`: một hoặc nhiều chuyên đề/skill mà bài phục vụ; đây là cơ sở cho bộ lọc **Học theo chuyên đề**.
-- `prerequisite_skills`: kiến thức nền cần dùng nhưng **không làm thay đổi lớp curriculum của bài**.
-- `written_role`: vai trò như `ROUTINE_PRACTICE`, `DEEP_ANCHOR`, `TRANSFER`, `ENTRANCE10` hoặc tương đương đã được chuẩn hóa.
-- `recommended_for_grades` có thể được bổ sung sau nếu thật sự cần gợi ý đối tượng phù hợp, nhưng **không thay thế `kntt_placements`**.
-
-Ví dụ: một bài lớp 8 sử dụng phân số lớp 6 vẫn được lọc ở **KNTT lớp 8** nếu curriculum placement là lớp 8; phân số lớp 6 chỉ nằm trong `prerequisite_skills`. Không gắn bài vào lớp 6 chỉ vì nó dùng kiến thức lớp 6.
-
-Một bài chỉ có nhiều `kntt_placements` khi mapping chương trình thực sự chứng minh bài đó phù hợp với nhiều vị trí curriculum; không thêm nhiều lớp chỉ vì học sinh lớn hơn vẫn làm được.
-
-Không tự ý đổi ID cũ hoặc xóa bằng chứng học tập khi sửa câu hỏi; nếu thay nội dung ảnh hưởng nghĩa đáp án cần migration hoặc phiên bản mới có truy vết.
-
-### 4.2. Hai nguồn bằng chứng khác nhau
-
-- **Formative evidence:** micro-practice và Practice Room, số lần thử/đúng theo tag, mức gợi ý đã dùng, kiểu lỗi và lịch sử luyện.
-- **Assessment evidence:** Readiness sau Submit, số câu đã trả lời, kết quả theo assessed skill, trạng thái sẵn sàng.
-
-Không cộng cơ học hai nguồn thành một điểm mastery. Mỗi câu chấm có **một assessed skill chính**; `supporting_skills` chỉ bổ trợ, không tự động bị cộng/trừ điểm khi một câu đúng/sai.
-
-### 4.3. Từ điểm số tới khuyến nghị học
-
-Tỷ lệ đúng là thông tin mô tả, **không đủ để khẳng định đã hiểu sâu**. Tách đúng không gợi ý, đúng sau gợi ý, sai kéo dài, tốc độ, lỗi lặp lại và kết quả ở lần kiểm tra sau. Dữ liệu ít phải nói "chưa đủ bằng chứng", không chẩn đoán chắc chắn. Khi gợi ý ôn bù, ưu tiên một kỹ năng nền cụ thể, giải thích được quan hệ với bài đích và có bài kiểm tra lại sau ôn.
-
-Đánh giá tự luận: ưu tiên rubric theo bước và đối chiếu có trách nhiệm; không tuyên bố tự chấm tương đương đại số/hình học nếu chưa có công cụ đáng tin cậy. Bài thi tự biên soạn phải phân biệt với đề chính thức.
-
-### 4.4. Quyền lựa chọn và dữ liệu dài hạn
-
-Học sinh có thể xem đề nghị và quyết định học tiếp; không đặt mốc 100% cứng. Ôn giãn cách, hồ sơ dài hạn và đồng bộ đa thiết bị là phần phát triển theo giai đoạn. Không tự nhận hiện đã có các năng lực chưa triển khai. Bảo toàn dữ liệu học sinh khi thay schema, backup/migrate/test trước thay đổi lưu trữ.
-
-### 4.5. Bài tự luận trên giấy và phạm vi chấm điểm
-
-Phân biệt bài luyện có hệ thống chấm, bài kiểm tra độc lập có hệ thống chấm và bài tự luận **do học sinh tự đối chiếu rubric trên giấy**. Không gộp điểm học sinh tự chấm vào Core Readiness hay kết luận hệ thống đã xác minh được bài làm. Mặc định đề tự luận gồm đề riêng, lời giải đầy đủ, rubric theo bước và đường quay lại ôn lỗi. Không bắt học sinh gõ lời giải dài, nộp ảnh, tạo kho lưu trữ hoặc hứa AI chấm chữ viết tay khi chưa có năng lực đáng tin cậy và nhu cầu thực chất.
-
-Written Exercise Library là **nguồn canonical** của bài tự luận. Core Card, KNTT Course Map, Practice Room và Vertical Spine chỉ tham chiếu/lọc bài từ thư viện này theo ngữ cảnh học. Bài mỏ neo sâu và bài luyện thường khác nhau bằng `written_role` và metadata sư phạm, không bằng việc tách thành các kho riêng.
-
-Khi thiết kế UI thư viện, ưu tiên hai lựa chọn đầu vào dễ hiểu:
-- **Học theo lớp** — “Theo chương trình KNTT lớp 6–9”.
-- **Học theo chuyên đề** — “Luyện xuyên lớp · củng cố · ôn thi”.
-
-Không yêu cầu học sinh hiểu các thuật ngữ kỹ thuật như placement, taxonomy hay schema để sử dụng bộ lọc.
-
----
-
-## 5. AI Tutor: trợ giảng, không thay chương trình
-
-- AI được kích hoạt theo yêu cầu của học sinh; hỗ trợ **giải thích từ đầu**, hỏi đáp trong trang kiến thức, gợi ý nhỏ đến sâu, phân tích bước đang mắc và luyện bù cụ thể.
-- Khi trẻ đang làm bài, ưu tiên gợi ý kế tiếp thay vì lộ lời giải ngay; khi trẻ chủ động yêu cầu giảng từ đầu, phải có lối giải thích đầy đủ từ nền tảng.
-- AI nhận ngữ cảnh có chọn lọc: trang/skill/câu hỏi, tầng chương trình, dữ kiện học tập tối thiểu có liên quan; không gửi toàn bộ lịch sử hoặc kho localStorage.
-- AI không tạo ra "sự thật" về số câu đã làm, điểm yếu, tần suất thi hay quan hệ tiên quyết nếu không có dữ liệu.
-- Curriculum đã kiểm định, đáp án chuẩn, đồ thị đã review và learner evidence đáng tin cậy luôn có quyền ưu tiên hơn suy đoán của AI.
-- Ranh giới kiểm tra phải bảo vệ: không cung cấp gợi ý, lời giải hay Tutor ngay trong Readiness, đề luyện làm độc lập và trang đáp án. Ở bài kiến thức, bài mỏ neo và bài kinh điển, AI theo yêu cầu có thể giải thích thêm, gợi ý hoặc tạo biến thể; không tự nhận có chức năng tải/chấm ảnh bài viết tay.
-- Độc lập nhà cung cấp ở cấp hợp đồng API/chính sách; không thiết kế toàn hệ thống phụ thuộc ký ức riêng của một mô hình.
-- Bảo vệ khóa, cấu hình sản xuất và dữ liệu học sinh; không đưa secret vào repo/client. Công cụ chống lạm dụng không được coi là thay thế hoàn toàn thiết kế bảo mật.
-
----
-
-## 6. Chuẩn biên soạn và kiểm định học thuật
-
-### 6.1. Nguồn và phản biện
-
-Biên soạn bám yêu cầu chương trình/KNTT; đối chiếu độc lập các đề/lời giải có rủi ro. Tài liệu do AI sinh chỉ là **bản nháp** tới khi được review và tích hợp. Khi cần sửa, chỉ ra file + ID câu / mục + trích nguyên câu hiện hành + vấn đề + cách sửa. Không áp dụng phản biện từ bản nội dung cũ vào ID giống tên nhưng nội dung đã thay.
-
-### 6.2. Toán học và lời giải
-
-Kiểm tra điều kiện xác định, biến đổi tương đương, nghiệm ngoại lai, đơn vị/ngữ cảnh, giả thiết định lý, chiều đảo, điểm rơi và trường hợp suy biến. Đáp án trắc nghiệm phải có một lựa chọn đúng theo yêu cầu đề; nhiễu hợp lý, không đánh đố bằng mơ hồ ngôn ngữ. Đáp án canonical dùng nhiều nơi cần kiểm tra độc lập.
-
-### 6.3. Hình học
-
-**Hình vẽ không phải chứng minh.** Phân biệt giả thiết, dựng thêm, đích chứng minh và quan hệ suy ra. Định lý dùng đúng điều kiện, thứ tự đỉnh tương ứng đúng. SVG ưu tiên tạo từ đặc tả hình có thể kiểm tra; tránh hình "nhìn có vẻ đúng" nhưng biểu đạt quan hệ sai. Bài chứng minh nhiều bước, đường tròn, dựng phụ và Challenge cần phản biện độc lập khi khả thi. Giữ khả năng zoom, nhãn rõ, hiển thị tốt trên điện thoại và bản in.
-
-### 6.4. Lời văn và hình ảnh
-
-Câu hỏi dùng tiếng Việt trực tiếp, nêu đơn vị và tập đối tượng rõ, không suy đoán dữ kiện thiếu từ hình/bảng. Tránh trộn thuật ngữ nội bộ vào giao diện trẻ em. Infographic và minh họa dùng thư viện phong cách thống nhất; giảm phụ thuộc ảnh Internet không đồng nhất. Khi chỉnh sửa asset đã duyệt, phải bảo toàn nhân vật, kích cỡ, vị trí, nền và trạng thái theo đúng brief; không thay hình khác rồi gọi là cùng yêu cầu.
-
-### 6.5. Chuẩn bài mỏ neo
-
-Phân biệt **bài tuyển chọn**, **bài mỏ neo giải sâu** và **bài đã được kiểm định độc lập**. Không mặc định mọi bài trong danh mục có cùng mức hoàn thiện. Một bài mỏ neo giải sâu cần: đọc đề và điều kiện; dấu hiệu nhận dạng; tư duy lùi từ đích; lý do chọn phương pháp; ba mức gợi ý; lời giải đủ lập luận; kiểm tra kết quả/điều kiện; một biến thể gần và một biến thể thay đổi cấu trúc. Với hình học, các bước suy luận phải có căn cứ, hình vẽ không thay chứng minh. Kho mỏ neo là thư viện tư duy mẫu chọn lọc; ngân hàng trắc nghiệm phục vụ luyện số lượng lớn.
-
-### 6.6. Chuẩn đề luyện
-
-Nêu mục tiêu, mức độ, đối tượng, nguồn và phạm vi. Phân biệt đề tự biên soạn nền tảng với đề mô phỏng đối chiếu tập đề chính thức có địa phương/năm rõ ràng. Không suy ra tần suất hay độ phân hóa từ đề tự biên soạn; đề mới phải bổ sung kiểu suy luận có giá trị, không chỉ thay số. Lời giải có điều kiện, lý do biến đổi, trường hợp loại, đơn vị và kết luận. Rubric theo từng ý, tổng điểm khớp, không cộng trùng và chấp nhận cách giải khác đúng. Kiểm định toán học, độ khó và phạm vi thi tách khỏi QA kỹ thuật/build.
-
-### 6.7. NotebookLM và phản biện AI có truy nguyên nguồn
-
-Mỗi môn giữ một file quy tắc cố định và những nguồn tham chiếu thực sự cần. Mỗi đợt chỉ chọn gói REVIEW_PACKET tạm thời, thay nguồn cũ khi đổi Batch; lưu nguồn/hồ sơ đã đóng tại GitHub, không chất nhiều Batch cũ vào Notebook. Gói phải ghi packet_id, batch_id, content_version hoặc source_sha, expected_ids, phạm vi và nguồn được phép. Kiểm kê danh sách ID trước khi đánh giá từng item; kết quả bao phủ 1:1, phân biệt PASS, REVISION_REQUIRED, INSUFFICIENT_EVIDENCE và NOT_REVIEWED. Không coi mục không được nhắc đến là PASS. Mỗi issue cần chứng cứ theo đúng file/ID/phiên bản. Chat AI cũ là tham khảo, không ngang quyền với SGK và đề chính thức. Phản biện không tự phê duyệt; tích hợp chỉ sau kiểm tra chéo và quyết định của chủ dự án.
-
-**Khi Master Plan tăng phiên bản, permanent source tương ứng trong NotebookLM phải được thay bằng đúng bản mới trước vòng phản biện tiếp theo.** Không dùng bản Master Plan cũ làm permanent source cho review mới nếu quyết định kiến trúc liên quan đã thay đổi. Bản canonical luôn là `governance/TOAN_THCS_MASTER_PLAN.md`; file NotebookLM chỉ là bản phát hành đồng phiên bản để tải vào nguồn.
-
----
-
-## 7. Kỹ thuật, giao diện và khả năng bảo trì
-
-- Dùng kiến trúc tách nội dung (Markdown/JSON/SVG), engine JS, schema/metadata và giao diện. Giữ ID/URL ổn định hoặc cung cấp redirect/migration khi buộc đổi.
-- Mọi tính năng phải dùng được trên desktop, iPad và mobile; menu phải có lối về trang chủ/điều hướng chính dễ tìm kể cả ở trang con sâu.
-- Chữ, công thức, bảng và hình không tràn khung; thao tác cảm ứng đủ lớn, tương phản và hiển thị bản in hợp lý; hỗ trợ bàn phím khi có thể.
-- Trạng thái loading/error phải dễ hiểu; không được báo "đã lưu", "đã chấm" hoặc "đã triển khai" khi chưa có xác nhận thực tế.
-- Thử nghiệm có thể bổ sung nhưng không phá workflow học hiện tại hoặc dữ liệu học sinh; thay đổi schema cần tương thích ngược hoặc migration rõ ràng.
-- Không phát triển framework mới chỉ vì có thể; làm đủ mức giúp học sinh sử dụng và hệ thống bảo trì được. Ưu tiên hoàn thiện học thuật trước khi mở rộng hệ thống chấm tự luận, tải ảnh và lưu trữ.
-
----
-
-## 8. Quy trình triển khai với GitHub và hợp tác AI
-
-### 8.1. Trước khi thực hiện
-
-1. Đọc tài liệu nguồn này để biết nguyên tắc; kiểm tra `main` để biết thực trạng, cùng Project Context/Task Registry để biết công việc mở.
-2. Kiểm tra quyền kết nối GitHub/công cụ thực tế **trước khi khẳng định không thao tác được**. Thiết bị PC/iPad của người dùng không tự quyết định quyền connector.
-3. Xác định phạm vi nhỏ, tiêu chí hoàn thành và những vùng không được đụng tới. Tránh làm lại phần đã merge và không trộn công việc hình ảnh/menu/nội dung khi người dùng yêu cầu làm lần lượt.
-4. Với sửa đổi ảnh, kiểm tra ảnh đích thực sự và phiên bản được duyệt; dùng đúng asset được chọn, không tự đổi bố cục.
-
-### 8.2. Trong quá trình thực hiện
-
-- Ưu tiên sửa trực tiếp trên repository qua quy trình branch → PR → QA → merge → deploy; giữ backup/rollback nếu thay đổi ảnh hưởng nội dung hoặc dữ liệu.
-- Phân vai phản biện: mô hình biên soạn và mô hình kiểm tra độc lập khi cần, nhưng quyết định phê duyệt dựa trên chứng cứ; không cho AI tự chứng nhận các bài khó.
-- Không sửa ngoài phạm vi; không tự động merge PR cũ chưa kiểm tra xem đã lỗi thời/chồng chéo hay chưa.
-- Chạy validation schema, kiểm thử engine/hồi quy, QA nội dung, hình học, giao diện và `mkdocs build --strict`; kiểm tra hoạt động trên thiết bị thực tế khi thay đổi UX quan trọng.
-
-### 8.3. Báo cáo kết quả
-
-Phân biệt chính xác: **đã chuẩn bị → đã commit/PR → QA đạt → đã merge → deploy thành công → đã được người dùng chấp nhận trên thiết bị**. Không báo deploy khi mới có file/PR, không nói "đã kiểm định học thuật" vì CI chỉ kiểm tra mã và liên kết. Gửi link PR/commit/workflow và nêu các kiểm định chưa hoàn thành; không đẩy các bước kỹ thuật có thể tự làm sang người dùng.
-
-### 8.4. Định nghĩa hoàn tất (Definition of Done)
-
-Đối với mỗi batch: phạm vi được đáp ứng; nội dung/đáp án/ranh giới tầng hợp lệ; link/asset/schema đúng; unit/integration/browser QA liên quan đạt; strict build đạt; đã merge và deploy nếu yêu cầu triển khai; trạng thái registry cập nhật; không làm mất tiến độ học sinh; báo cáo rõ việc còn chờ kiểm định độc lập/chấp nhận thiết bị.
-
----
-
-## 9. Lộ trình mở rộng theo giai đoạn — không gắn mốc tiến độ cứng
-
-**Giai đoạn A — Chất lượng nền THCS:** kiểm định học thuật các phần rủi ro; hoàn thiện minh họa bản chất, cầu nối kỹ năng, bài mỏ neo, đề–lời giải–rubric và kiểm thử với học sinh. Khép kín luồng tự học cơ bản, hoàn thiện chuyên đề nền chưa đồng nhất Golden Template, đồng thời xây **KNTT Coverage Matrix 6–9** và mở rộng Course Map để bao phủ các mục tiêu kiến thức/kỹ năng chủ đạo theo lớp mà không nhân bản Knowledge Graph.
-
-**Giai đoạn B — Hành trình tự học cá nhân:** từ lớp/chương đến bài hiện tại, prerequisite, bằng chứng học tập, gợi ý ôn bù và bước tiếp theo; đánh giá đầu vào và ôn giãn cách đơn giản, minh bạch.
-
-**Giai đoạn C — Theo dõi dài hạn:** hiệu chuẩn readiness/mastery trên nhiều lần làm, đồng bộ đa thiết bị, minh bạch quyền riêng tư và sao lưu dữ liệu.
-
-**Giai đoạn D — THPT:** thêm module chương trình/skill/assessment riêng gắn vào graph chung. Ưu tiên cầu nối từ các kỹ năng THCS; không đổi ý nghĩa Core của 25 chuyên đề đã có.
-
-**Giai đoạn E — SAT/ACT và tư duy logic:** thêm blueprint, mapping, dạng bài và tiêu chuẩn đánh giá chuyên biệt; tái sử dụng kỹ năng toán chung, không đồng nhất yêu cầu của các kỳ thi hoặc áp dụng thang điểm này sang thang điểm khác.
-
-Không tự xem các giai đoạn tương lai là tính năng đã triển khai.
-
----
-
-## 10. Nguồn nào có quyền quyết định điều gì?
-
-| Nguồn | Dùng để xác nhận |
+| Tab | Chức năng |
 |---|---|
-| **Master Plan phiên bản trên GitHub** | Sứ mệnh, nguyên tắc dài hạn và quy tắc vận hành được người dùng thống nhất. |
-| **NotebookLM + review packet theo SHA** | Phản biện đúng nguồn/phiên bản/ID, không tự xác nhận tính năng đã triển khai. |
-| **GitHub `main` + deploy hiện hành** | Mã nguồn, nội dung, tài nguyên, tính năng thực sự tồn tại và trạng thái xuất bản. |
-| **Project Context / Task Registry** | Hồ sơ nhiệm vụ, version, trạng thái review, các việc đang mở; phải đối chiếu với repo nếu lệch. |
-| **Nguồn chương trình / học thuật** | Chuẩn kiến thức, đáp án toán học và ranh giới chương trình đã xác minh. |
-| **Chat cũ / snapshot tiến độ** | Lịch sử quyết định và giải thích bối cảnh, **không tự động là lệnh hiện hành**. |
+| Khám phá kiến thức | Lời giảng giúp hiểu bản chất, mục đích, điều kiện và cách dùng, bằng văn xuôi, ví dụ, hình/bảng/đồ thị khi hữu ích. |
+| Kiến thức SGK | Sổ tay tự đủ, đúng các định nghĩa, khái niệm, định lý, tính chất, quy tắc, công thức, điều kiện và ghi nhớ quan trọng. |
+| Ví dụ | Giới thiệu dạng toán và phương pháp giải, giúp nhận dạng đề, áp dụng kiến thức bài học và hiểu các bước lập luận. |
+| Lỗi thường gặp | Chỉ rõ ngộ nhận/sai lầm toán học, nguyên nhân, hậu quả và cách khắc phục. |
 
-**Quy tắc xung đột:** Tài liệu này không chứng minh một tính năng đã được làm; GitHub không tự thay đổi mục tiêu sản phẩm; tài liệu tiến độ có ngày không được ghi đè trạng thái mới; quyết định mới của chủ dự án có thể điều chỉnh quy tắc nhưng phải cập nhật tài liệu nguồn một cách có chủ đích. Không mặc định ý kiến AI hay bản nháp trong chat cũ là quyết định đã chốt.
+Hai tab đầu đối ứng đủ các ý kiến thức chính theo thứ tự SGK, không bịa đề mục chính thức. Không bắt hai tab có cùng số mục con/hình/ví dụ. Học sinh chọn tab tùy nhu cầu; các tab vẫn phải làm tròn chức năng riêng.
 
-## 11. Các điều không đánh đổi
+Ngoài trang Kiến thức, SGK có Core (củng cố kiến thức cơ bản của bài), Luyện tập (rèn dạng toán, vận dụng và phối hợp phương pháp) và Tự kiểm tra cuối chương. Cấu trúc này là tham chiếu THPT; những thay đổi phần bài tập THCS cần khảo sát thực tế, không mặc định xây lại.
 
-1. **Đúng toán trước đẹp giao diện**; CI không thay phản biện học thuật.
-2. **Trẻ tự học được** trước khi bổ sung nhiều tính năng.
-3. **Core đúng chuẩn, Extension tách biệt**; không tạo cổng khóa cứng 100%.
-4. **Dữ liệu có nguồn và bằng chứng rõ**, AI không bịa chẩn đoán.
-5. **Bảo toàn ID, URL và tiến độ học sinh** khi nâng cấp.
-6. **Giữ thống nhất tài sản trực quan được duyệt**, không tự đổi yêu cầu.
-7. **Minh bạch trạng thái công việc thực tế**, kiểm tra connector/repo trước khi nói không thể làm.
-8. **THCS là ưu tiên hiện tại, THPT/SAT/ACT là kiến trúc mở**, không kéo phạm vi quá sớm.
-9. **Hiểu bản chất và vận dụng độc lập quan trọng hơn nhớ công thức và điểm MCQ**; cần kiểm thử với học sinh.
-10. **Đề tự luận giấy và điểm tự đối chiếu không phải bằng chứng hệ thống tự chấm**.
-11. **NotebookLM phản biện theo ID/SHA và nguồn chọn lọc**, không phải người phê duyệt cuối.
-12. **Một Knowledge Graph, hai Learning Paths**: KNTT Course Map và 25 Vertical Spine không được phát triển thành hai kho kiến thức/skill song song.
-13. **Không dựng một Core curriculum thứ hai trong Practice Room**; Core Cards dạy bản chất bài hiện tại, Practice theo chuyên đề ưu tiên luyện nền, liên kết, chuyển giao và truy nguyên điểm yếu.
-14. **Liên kết nội bộ có thể giàu nhưng giao diện phải tiết chế**; chỉ hiển thị những đường giúp học sinh quyết định hành động tiếp theo.
-15. **Written Exercise Library là một kho canonical dùng chung**; KNTT và Chuyên đề chỉ là hai cách lọc/truy cập, không tạo bản sao bài tự luận.
-16. **Curriculum placement khác prerequisite**: tag lớp/chương/bài phản ánh nơi nội dung được học chính thức; kiến thức nền lớp dưới chỉ nằm ở quan hệ prerequisite nếu không phải placement thực sự.
+### 3.2. Học theo Chuyên đề
+
+| Trang | Chức năng |
+|---|---|
+| Kiến thức | Tổ chức theo mạch toán học, đủ các kiến thức SGK trong phạm vi, dẫn dắt bản chất, phát biểu chính thức, ví dụ, Vận dụng và lỗi thường gặp đặt tại nội dung phù hợp. |
+| Luyện tập | Các nhóm bài thật, từ củng cố cơ bản đến vận dụng, phối hợp và nâng cao; dùng lại bài Core SGK phù hợp ở cấp độ luyện tập cơ bản nhất. |
+| Tự kiểm tra | Đánh giá toàn phạm vi CĐ; tự làm, nộp, nhận kết quả và lời giải theo quy tắc đánh giá. |
+
+CĐ không có trang Core riêng. Lỗi thường gặp có thể tích hợp tại mảng kiến thức thích hợp, không ép thêm trang/tab riêng. Mạch CĐ tiến từ nền đến kiến thức mới hoặc từ vấn đề đến công cụ, giải thích mối liên hệ giữa các mảng. Golden CĐ tổ chức tab ngang tối đa hai cấp theo nội dung thực; không ép số mảng/subtab.
+
+### 3.3. Vận dụng, Core và Luyện tập
+
+Vận dụng là hoạt động nhỏ trong mạch giảng: học sinh dùng kiến thức vừa đọc hoặc ví dụ vừa xem để tự giải một bài tương tự nhưng không sao y. Đối chiếu để kiểm kết quả/cách làm sau khi tự thử; Kiểm lỗi khi có ích. Không lộ đáp án trước khi học sinh có cơ hội làm. Không biến Vận dụng thành một bước bắt buộc trước Core, một level mới hoặc một bài kiểm tra đầu vào. Thuật ngữ lịch sử “Tự thử trước Core” không còn là yêu cầu biên soạn.
+
+Core là bài củng cố cơ bản nhất của bài SGK, tương đương về chức năng/mức cơ bản với nhóm luyện tập thấp nhất của CĐ. THPT sử dụng bốn cấp độ bài tương tác theo quy cách hiện hành; không phát minh thêm cấp độ hay quota. Bài tập có thể dùng chung nếu phù hợp kiến thức và mục đích. Học sinh tự chọn làm Vận dụng, Core hoặc Luyện tập khi cần; không ép trình tự.
+
+## 4. Chất lượng học liệu
+
+### 4.1. Writer First
+
+Viết như một người thầy giải thích cho học sinh lần đầu tiếp cận. Dùng tiếng Việt đơn giản, gần gũi, chính xác, có mạch văn tự nhiên. Tiêu chí “là gì, vì sao, dùng thế nào” giúp tác giả tự kiểm chất lượng, không phải các heading bắt buộc. Chia mục theo nội dung Toán, không theo nhãn QA. Không dùng hàng loạt callout, công thức hoặc đầu mục vụn để thay lời giảng.
+
+Giữ đủ các phát biểu chính thức, điều kiện, ngoại lệ; phân biệt trực giác, minh họa và chứng minh. Kiểm đúng toán, ký hiệu, giả thiết, miền xác định, biến đổi tương đương, nghiệm ngoại lai, đơn vị và trường hợp biên khi áp dụng. Lời văn phù hợp với kiến thức và độ tuổi. Ngay cả THPT cũng ưu tiên dễ hiểu; THCS kế thừa phương pháp nhưng không sao chép mức trừu tượng hay độ phức tạp THPT. Không đơn giản hóa đến mức sai bản chất.
+
+Mọi bài phải đúng, đủ và tự học được; bài đơn giản có thể ngắn, bài phức tạp cần giải thích sâu hơn. Không có quota số chữ, hình, ví dụ hoặc tiểu mục. Không giảm chuẩn vì bài ít quan trọng.
+
+### 4.2. Ví dụ và phương pháp giải
+
+Ví dụ minh họa trực tiếp giúp hiểu kiến thức; Ví dụ phương pháp giới thiệu dạng toán, cách nhận diện, chọn công cụ và giải. Đề tự đủ; lời giải đủ bước và rõ lý do. Ưu tiên phương pháp trực tiếp, đơn giản nhất trong phạm vi kiến thức học sinh đã học, đặc biệt phương pháp thuộc bài hiện tại. Chỉ trình bày cách khác khi có giá trị nhận thức thực sự; không yêu cầu nhiều cách giải cho mọi ví dụ.
+
+Phân tích, Kiểm lại, Lưu ý và Vận dụng được dùng đúng lúc, không phải khuôn cứng. Bài vận dụng có khác biệt có ý nghĩa, không lộ kết quả qua hình hoặc lời dẫn. Khi phù hợp, giúp học sinh tiến từ nhận diện công cụ đến phối hợp phương pháp và chuyển giao. Dạng bài, ví dụ minh họa, độ khó và tầng chương trình là các chiều khác nhau; dùng nhất quán tên dạng toán.
+
+### 4.3. Hình và công thức
+
+Hình phục vụ việc hiểu hoặc hệ thống hóa kiến thức. Chọn hình/bảng/đồ thị theo nhu cầu thực, đặt sát lời giải thích, chỉ rõ điều cần quan sát, kiểm đúng ký hiệu, đơn vị, tỷ lệ và quan hệ toán học. Tái sử dụng asset đúng và phù hợp trước khi tạo mới, có chú giải theo ngữ cảnh. Hình vẽ không phải chứng minh; phân biệt giả thiết, dựng thêm và suy luận. Công thức, hình, bảng và infographic phải dễ đọc, không làm lộ đáp án chưa đến lúc xem. Bản in và chỗ ghi chép hữu ích khi phù hợp.
+
+### 4.4. Bài tập và tự luận
+
+Bài tập có đề rõ, đúng toán, đáp án/rule và lời giải được kiểm tra, phân tầng phù hợp; nhiễu có ý nghĩa, không đánh đố bằng mơ hồ. Written có đề, lời giải đủ bước, rubric đúng tổng điểm và chấp nhận phương pháp khác đúng; học sinh có thể làm trên giấy. Không bắt gõ lời giải dài hay nộp ảnh nếu không có nhu cầu thực và năng lực đánh giá đáng tin cậy.
+
+Bài mỏ neo là bài tuyển chọn giải sâu, có nhận dạng, lý do chọn phương pháp, tư duy suy ngược khi phù hợp, gợi ý, lập luận và biến thể; không đồng nhất với mọi bài Written. Bảo toàn chuẩn chuyên biệt hiện hữu của bài mỏ neo, đề luyện THCS cho tới khi được thay thế có chủ đích. Phân biệt đề chính thức, mô phỏng có nguồn và đề tự biên soạn; không suy tần suất thi từ đề tự viết. Bài mới có giá trị suy luận, không chỉ thay số.
+
+### 4.5. Xây dựng chuẩn học liệu từ sản phẩm
+
+Mục tiêu là **một chuẩn chất lượng gọn, dễ đọc, đủ dùng**, cùng hai checklist trực quan SGK/CĐ theo chức năng riêng. Lấy học liệu THPT đã hoàn thiện và mẫu Golden được Owner nghiệm thu, hai checklist cuối kỳ và quyết định Owner còn hiệu lực làm cơ sở. Dùng hệ thống tiêu chuẩn lịch sử để đối chiếu, chỉ giữ yêu cầu có giá trị thực chất chưa được bao quát. Không tích lũy thêm lớp tiêu chí, không biến checklist thành cấu trúc lời giảng hoặc nhiều vòng kiểm toán cùng nội dung.
+
+Phân biệt yêu cầu chất lượng toán/sư phạm với quy cách UI, dữ liệu, kiểm thử và phát hành. Chi tiết thuộc nguồn chuyên môn hoặc kỹ thuật có thẩm quyền; không lặp lại trong Master Plan. Q01–Q18 và các hợp đồng hiện hành vẫn có hiệu lực cho đến khi bản thay thế được Owner duyệt và chuyển đổi an toàn; bản này không xóa mã test, receipt hoặc chứng cứ cũ. Khi cần có thể giữ mã tương thích kỹ thuật mà không giữ ý nghĩa tác nghiệp lỗi thời. Không dùng mã lịch sử để tái áp đặt “Tự thử trước Core”.
+
+## 5. Nguồn học liệu và kho bài tập
+
+### 5.1. Một nguồn canonical cho mỗi đối tượng
+
+Mỗi bài SGK và mỗi CĐ có một nguồn bản thảo canonical thống nhất của chính nó (có thể gồm các file cấu thành, không có bản cạnh tranh): kiến thức, diễn giải, ví dụ giảng giải, hình và lời dẫn. Hai đơn vị trình bày khác nhau có thể có lời giảng khác nhau. Kho bài tập quản lý một nguồn nội dung cho mỗi item/version: đề, đáp án/rule, hint, lời giải, rubric khi có. Placement xác định vị trí, nhóm, thứ tự, vai trò sử dụng; không nhân bản câu hoặc ID theo từng hành trình. Written/Anchor dùng chung nguồn, Anchor là vai trò, không phải kho khác.
+
+Bản build, projection và preview là dẫn xuất, không trở thành nguồn cạnh tranh. Không xóa ví dụ giảng giải, kiến thức, hình hoặc nguồn Written duy nhất khi dọn bản sao bài tập. Với Vận dụng, nếu là item của kho thì bản thảo dẫn tới item chuẩn; ví dụ giảng giải thuần túy vẫn thuộc bản thảo. Chỉ dọn phần trùng sau khi xác minh nguồn và các binding liên quan hoạt động thật.
+
+### 5.2. Dùng chung SGK và CĐ
+
+Cùng khung kiến thức KNTT cho phép tái sử dụng bài tập giữa trục ngang và dọc, không nhất thiết mọi bài phù hợp cả hai nơi. Mỗi item có ID, version, skill chính, phạm vi, dạng/mức độ và placement phù hợp. Với Written, `kntt_placements`, `topic_placements`, `prerequisite_skills` và `written_role` giữ ý nghĩa riêng. Bài lớp 8 dùng phân số lớp 6 không tự động thuộc curriculum lớp 6. Không buộc mọi chương trình có cùng một file vật lý hoặc schema nếu chưa cần.
+
+THPT hoàn tất mô hình kho chung INTERACTIVE/Written theo nhiệm vụ hiện hành. THCS ưu tiên tận dụng kho hiện có, khảo sát tương thích trước khi chuyển đổi; không để việc bổ sung Kiến thức bị phụ thuộc vào một dự án di trú bài tập không cần thiết.
+
+### 5.3. Bảo toàn định danh và dữ liệu
+
+Ưu tiên giữ ID và URL cũ; dùng adapter/tham chiếu hoặc redirect khi phù hợp. Khi buộc đổi ID/schema hoặc ý nghĩa đánh giá, cần mapping, version, sao lưu, kiểm tra tương thích và rollback phù hợp với rủi ro. Không lập mapping ID mới chỉ vì chuẩn hóa UI. Không xóa lịch sử điểm hoặc ghi đè bằng chứng cũ; giữ snapshot đã nghiệm thu theo đúng phạm vi. Bảo toàn dữ liệu và tài sản khi chỉnh sửa phần liên quan.
+
+## 6. Tương tác, chấm điểm và Mastery
+
+### 6.1. Chấm thật, phản hồi đúng thời điểm
+
+| Hoạt động | Hành vi |
+|---|---|
+| Vận dụng, Core, Luyện tập | Mọi INTERACTIVE có key/rule đã kiểm chứng phải được tích hợp để tự trả lời, nộp, chấm thật và phản hồi theo lượt; học sinh chủ động mở lời giải, không tự mở chỉ vì đã nộp. |
+| Tự kiểm tra SGK/CĐ | Chọn/đổi đáp án, chuyển câu, nộp toàn lượt rồi mới chấm, hiện kết quả, lời giải và đường ôn lại; trước nộp không hint, Tutor, key hoặc đúng/sai. |
+| Khảo thí độc lập (nếu có và được duyệt) | Đúng nguồn, scope, điều kiện độc lập và ranh giới Final Submit; bảo vệ RD1 riêng tư; kết quả là chỉ số riêng, không phải điều kiện của Mastery học tập. |
+
+Written là loại bài tự luận, không phải một mode. Tự đối chiếu rubric là phương thức đánh giá; không gọi điểm tự chấm là điểm hệ thống xác minh. Không thay INTERACTIVE có engine bằng tự đối chiếu chỉ vì câu đã công khai. Bài thực sự chỉ tự làm/tự đối chiếu theo thiết kế có thể dùng Đối chiếu; không giả khả năng chấm tự động. Nếu INTERACTIVE chưa được engine hỗ trợ thì đó là thiếu tích hợp cần xử lý hoặc HOLD đúng item, không tự đổi thành bài đọc lời giải.
+
+### 6.2. Dữ liệu có ý nghĩa nhưng có giới hạn
+
+Kết quả làm thật, kể cả câu đã gặp, đã xem lời giải, có hỗ trợ hoặc làm lại, được ghi nhận theo hệ thống điểm và Mastery hiện có. Lưu bối cảnh khi có dữ liệu; không tính điểm chỉ vì mở lời giải, không ghi kép một lượt qua nhiều placement. Mỗi bài có skill chính được đánh giá; skill hỗ trợ không tự nhận điểm chỉ vì bài tổng hợp đúng. Không phát minh thuật toán Mastery hoặc thang điểm mới khi chưa có căn cứ và quyết định.
+
+Skill, Mastery, điểm và tiến độ là thông tin tham khảo về những gì học sinh đã thực hiện trên SLM, không đại diện đầy đủ cho năng lực hay việc học bên ngoài. Tần suất sử dụng, việc chọn bài dễ/khó, hỗ trợ và làm lại đều ảnh hưởng kết quả. Không suy từ ít lượt dùng rằng học sinh yếu hoặc lười; không so sánh học sinh như một bảng xếp hạng năng lực. Thiếu bằng chứng thì nói chưa đủ dữ liệu.
+
+Mục đích chính của chấm điểm là phản hồi, giúp tự kiểm, phát hiện sai lầm và bớt chủ quan. Liên kết ôn lại hướng đến kiến thức liên quan, có căn cứ, không chẩn đoán chắc chắn từ một câu sai. Không phát triển hệ thống dự báo điểm thi, hiệu chuẩn năng lực toàn diện hoặc giám sát toàn bộ việc học chỉ để tăng chỉ số quản trị. Dữ liệu hiện hữu cần được xử lý chính xác, minh bạch.
+
+## 7. Golden UI và nền tảng dùng chung
+
+Tham chiếu mẫu Golden SGK và CĐ THPT đã nghiệm thu về tab, nhãn, điều hướng, typography, ngữ nghĩa khung 3+1, công thức, disclosure, modal, hành vi chấm điểm, light/slate và responsive. Cùng chức năng ưu tiên cùng component/implementation; không tạo nhiều modal hoặc theme độc lập rồi dùng QA để ép chúng giống nhau. Adapter riêng được dùng khi cần cho dữ liệu/chương trình, phải giữ hành vi chung. Khác bố cục do mục đích học tập không phải lỗi nhất quán.
+
+Tách nguồn nội dung, metadata, renderer/engine, giao diện và dữ liệu. Tái sử dụng thành phần đã kiểm chứng trước; không sao chép nguyên preview CSS hoặc các ngoại lệ kỹ thuật lịch sử chỉ vì THPT-first. Không xây framework mới nếu thành phần hiện hữu đáp ứng tốt. Chi tiết Golden và kiểm thử thuộc hợp đồng kỹ thuật.
+
+Giao diện đọc được trên desktop, iPad, mobile; menu dễ quay về, thao tác cảm ứng phù hợp, chữ/công thức/bảng/hình không tràn, focus/bàn phím và bản in khi hữu ích. Trạng thái lỗi, đang tải, lưu và chấm phải phản ánh việc thật. Bảo toàn hoạt động hiện hữu và dữ liệu khi thay đổi nền tảng.
+
+## 8. AI Tutor, quyền riêng tư và an toàn
+
+Tutor trợ giảng theo yêu cầu tại bài học, giải thích từ đầu khi được hỏi, gợi ý bước phù hợp, ưu tiên phương pháp trong phạm vi kiến thức đang học. Dùng ngữ cảnh có chọn lọc và lời giải canonical khi có; không tự bịa lịch sử học, điểm yếu hoặc quan hệ kiến thức. Không gửi toàn bộ lịch sử/localStorage, dữ liệu không cần thiết, secret hoặc nguồn riêng tư vào context.
+
+Phản hồi trực tiếp của Gemini là giải thích bổ sung, có thể sai. Yêu cầu Tutor tự kiểm phép tính, điều kiện và lập luận khi trả lời, đối chiếu nguồn chuẩn khi có, nói rõ khi không chắc. Không có người hoặc cơ chế độc lập kiểm chứng từng câu trả lời trước khi học sinh xem; không tuyên bố đã xác minh từng bước. Không mở dự án AI thứ hai hoặc symbolic verifier chỉ vì rủi ro chung; điều chỉnh prompt/context khi có lỗi thực tế, nghiên cứu công cụ bổ sung nếu thật sự cần.
+
+Không cung cấp đáp án, hint, đúng/sai, lời giải trước Final Submit của Tự kiểm tra/Readiness; không cung cấp Tutor trên route Tự kiểm tra/Readiness/Final Submit cả trước lẫn sau nộp. Tuân hợp đồng bảo mật và giới hạn dữ liệu; không làm lộ RD1. Không đưa khóa vào repo/client; không can thiệp trực tiếp Firebase rules hoặc dữ liệu production ngoài quy trình được phép. Thay đổi lưu trữ phải bảo toàn dữ liệu, có tương thích/migration an toàn. Không mặc định cần lưu trữ thêm thông tin cá nhân.
+
+## 9. Phương thức phát triển và kiểm soát chất lượng
+
+**Thiết kế trước – mẫu trước – nhân rộng sau.** Với chương trình mới hoặc thay đổi lớn: khảo sát hiện trạng, xác định sản phẩm đích, chọn bài mẫu đại diện (cả Đại số và Hình học khi phù hợp), kiểm trải nghiệm thực tế, Owner nghiệm thu quy cách, rồi triển khai theo nhóm. Không mặc định áp toàn bộ pilot/gate nặng cho sửa lỗi nhỏ. Mức kiểm soát tương xứng tác động/rủi ro; chi tiết phân loại và QA thuộc AGENTS.md/hợp đồng kỹ thuật.
+
+Một nhiệm vụ có một đầu mối, không duy trì hai nhánh giao việc thường trực. Cổng AUTHORING chịu trách nhiệm nguồn, Toán, diễn giải, bài tập; cổng RELEASE chịu trách nhiệm tích hợp đúng nguồn, UI, tương tác, dữ liệu, an toàn và phát hành. Hai cổng khác nhau dù một đầu mối thực hiện tuần tự; không lấy Engineering PASS thay kiểm chứng học thuật. Kiểm chứng trong khi thực hiện, phản biện NotebookLM khi cần hoặc Owner yêu cầu theo chuẩn hiệu lực; không tạo một vòng độc lập mặc định. Phản biện đúng nguồn/phiên bản/phạm vi, không suy phần không được review là PASS.
+
+QA phục vụ sản phẩm: kiểm nội dung và hành vi chịu tác động, tái sử dụng bằng chứng còn hợp lệ, không lặp kiểm toán phần bất biến. Thay đổi nhỏ không mặc định Full QA; thay đổi rủi ro cao phải giữ các cổng an toàn thích hợp. Không bỏ test bảo mật, dữ liệu, chấm điểm hoặc gate đang bắt buộc để giảm thời gian. Không thêm checklist, receipt hoặc vòng review khi bằng chứng đã đủ. Quy định tác nghiệp, kiểm thử, quyền hạn và điều kiện dừng chi tiết thuộc nguồn quản trị/kỹ thuật, không phải Master Plan.
+
+Hiệu quả được đánh giá bằng chất lượng học liệu và sản phẩm thực tế, giảm lỗi lặp, sai phạm vi và công việc thừa. Người thiết kế sản phẩm phải có thể đọc hiểu các yêu cầu học liệu và thấy vì sao chúng cần thiết. Không dùng số lượng quy định làm thước đo mức kiểm soát.
+
+## 10. Lộ trình và giới hạn mở rộng
+
+### 10.1. Hoàn tất THPT
+
+Đợt tích hợp kho bài tập và Visual R3 đã phát hành. #1091 và #1164 là hồ sơ chứng cứ; [hồ sơ chuyển tiếp](SLM_TRANSITION.md) lưu mốc và phân loại nguồn. Không mở lại học liệu THPT đã phát hành chỉ vì cải tổ quản trị.
+
+### 10.2. Chuẩn hóa quản trị
+
+Đồng bộ Master Plan, AGENTS.md và Project Instructions. Tinh gọn nguồn chuẩn học liệu và quy định kỹ thuật hiện hữu trên căn cứ sản phẩm mẫu và hai checklist cuối kỳ; loại bỏ yêu cầu lỗi thời và trùng lặp, bảo toàn gate an toàn, khả năng tương thích và lịch sử hợp lệ. Không tạo thêm tầng quản trị hoặc nguồn cạnh tranh. Kích hoạt tại thời điểm an toàn theo quyết định Owner và bằng chứng chuyển đổi; không coi nhánh đề nghị là nguồn đang hiệu lực.
+
+### 10.3. THCS — phạm vi nâng cấp trọng tâm
+
+| Hạng mục | Định hướng đã thống nhất |
+|---|---|
+| Kiến thức SGK | Bổ sung đầy đủ trang Kiến thức lớp 6–9, theo bốn tab Golden THPT, phù hợp kiến thức và lứa tuổi. |
+| Kiến thức CĐ | Rà lại mạch diễn giải, dẫn dắt, bố cục và độ đầy đủ; chuẩn hóa phần thực sự cần, giữ phần tốt. |
+| Giao diện | Chuẩn hóa theo Golden THPT, tái sử dụng component, bảo toàn truy cập và dữ liệu. |
+
+THCS đã có 25 Chuyên đề và Core của SGK. Không mặc định viết lại toàn bộ kho bài tập, chuyển ID/schema hoặc hợp nhất graph liên cấp. Khảo sát Core, Luyện tập, Tự kiểm tra và kho chung trước khi đề xuất phạm vi bổ sung; các việc này không tự trở thành điều kiện chặn việc nâng cấp Kiến thức nếu có thể độc lập. Pilot đại diện trước khi làm hàng loạt.
+
+**Di sản THCS cần bảo toàn (không phải chuẩn chung):** 25 CĐ hiện hữu (CĐ01 bản đồ, CĐ02–12 Số và Đại số, CĐ13–20 Hình học và Đo lường, CĐ21–23 Thống kê/Xác suất theo cấu trúc cũ; CĐ22 là cầu nối THPT, không tự gán Core; CĐ24 thực tế/mô hình hóa; CĐ25 ôn tổng hợp và thi vào 10). Thứ tự số không bắt buộc là thứ tự học. Giữ ý nghĩa `KNTT-Core`, `Core-Support`, `Entrance10`, `Specialized-Challenge`, `THPT-Bridge` và ranh giới Core/Extension; không áp các tên này sang chương trình khác. Bảo toàn Core Cards, Coverage Matrix, Written Library, bài mỏ neo, rubric, skill, ID, URL và dữ liệu. Lộ trình học trước để cuối lớp 8 hoặc hè sau lớp 8 tổng hợp và lớp 9 ôn thi là lựa chọn, không bắt buộc. Khi thay thế v1.2.1, đưa yêu cầu THCS chuyên biệt còn giá trị về đúng nguồn chuyên môn, không để Master Plan cũ điều hành song song.
+
+### 10.4. Hướng nghiên cứu — chưa mở triển khai
+
+- **SAT/ACT Math:** nghiên cứu giá trị tuyển sinh đại học Việt Nam theo trường/ngành/năm, yêu cầu chứng chỉ, chi phí, ngôn ngữ, phần trùng chương trình và lợi ích thực tế. SAT và ACT có mục đích/blueprint/thang điểm riêng. Chỉ đề xuất curriculum/pilot nếu nghiên cứu cho thấy đáng làm và Owner chấp thuận.
+- **Logic & Reasoning:** khảo sát Logic App hiện có, mục tiêu và nhu cầu người học, nội dung/engine có thể dùng lại, khả năng tích hợp. Không mặc định sáp nhập hoặc xây nhánh mới.
+- **Cá nhân hóa, ôn giãn cách, đồng bộ đa thiết bị:** cân nhắc khi có nhu cầu thực, dữ liệu đủ đáng tin cậy, chi phí và quyền riêng tư phù hợp. Không mở rộng thành quản lý toàn bộ việc học hoặc theo dõi phụ huynh.
+
+Có thể nghiên cứu độc lập mà không cần đợi hoàn tất 100% THCS; triển khai cần mục tiêu, phạm vi, tính khả thi và quyết định rõ của Owner. Lộ trình là định hướng, không tự sinh backlog.
+
+## 11. Thẩm quyền và bảo trì nguồn
+
+| Nguồn | Vai trò |
+|---|---|
+| Owner | Quyết định mục tiêu, thiết kế, phạm vi, chấp thuận rủi ro và quyền thực thi/phát hành. |
+| Master Plan | Tầm nhìn và kiến trúc sản phẩm. |
+| AGENTS.md | Cách Agent bắt đầu, thực hiện, kiểm chứng, dừng và bàn giao. |
+| SGK/chương trình, chuẩn và checklist được duyệt | Thẩm quyền nội dung học thuật, quy cách học liệu và hướng dẫn áp dụng. |
+| Hợp đồng kỹ thuật, code, test | Quy cách triển khai và kiểm chứng kỹ thuật; main và website đang LIVE là bằng chứng hiện trạng, không tự sửa mục tiêu. |
+| Issue/PR hiện hành | Mục tiêu nhiệm vụ, phạm vi, quyền hạn cụ thể, checklist công việc, kết quả, blocker. |
+| Project Instructions | Điểm vào tới nguồn canonical và nhiệm vụ đang hiệu lực; không sao chép thành chuẩn khác. |
+| Project Sources, NotebookLM | Nơi cung cấp nguồn học thuật gốc và bản tham chiếu quản trị; bản sao quy định phải đúng phiên bản, phản biện đúng phạm vi, không tạo thẩm quyền quản trị độc lập. |
+| Chat cũ, snapshot, lịch sử Git | Bối cảnh và chứng cứ quá khứ, không tự trở thành lệnh hiện hành. |
+
+Quyết định Owner mới phải thay thế đúng phần quy định cũ mâu thuẫn trong nguồn có thẩm quyền, đúng phạm vi; không chỉ nối thêm văn bản. Khi xung đột, xác minh thẩm quyền và quyết định thay thế; bảo toàn phần đúng, chỉ chặn phần chưa có căn cứ để xử lý. Không lấy bản nháp, lịch sử hoặc code hiện trạng để tự cấp quyền thực thi.
+
+Master Plan chỉ đổi khi mục tiêu hoặc nguyên tắc sản phẩm thay đổi được Owner duyệt; ghi mã, phiên bản, trạng thái và ngày hiệu lực thực tế. Lịch sử giữ trong Git, không tạo nhật ký tiến độ riêng trong Master Plan. Bản sao Project/NotebookLM liên quan phải đồng phiên bản canonical trước khi dùng để điều hành hoặc phản biện công việc chịu ảnh hưởng; không giả định tự đồng bộ. Quy định chuyển tiếp và quản lý task chi tiết thuộc AGENTS.md và Issue/PR.
 
 ---
 
-### Quy tắc bảo trì tài liệu nguồn
+**Ghi chú bản nháp R4 (không phải quy định tác nghiệp):** thay R3 chưa phê duyệt; đồng bộ thuật ngữ, đường dẫn, điều kiện chấm và giới hạn Tutor với các dự thảo đi kèm. Làm rõ SLM là công cụ bổ trợ tự học; ba giá trị cốt lõi; mục đích SGK/CĐ theo giai đoạn; tự do khai thác tab; giới hạn Mastery/phụ huynh; phương pháp giải trực tiếp; giới hạn kiểm chứng Tutor; Vận dụng không phải Pre-Core; trọng tâm nâng cấp THCS; một chuẩn học liệu dễ đọc xuất phát từ sản phẩm và checklist. Không kích hoạt chuẩn mới, không xóa mã kỹ thuật, không cấp quyền phát hành. R4 là bản dự thảo Master Plan để Owner xem xét, không phải kết quả audit toàn bộ các consumer của tiêu chuẩn lịch sử.
 
-Tài liệu này chỉ cập nhật khi có **thay đổi quyết định thiết kế hoặc nguyên tắc dài hạn** được người dùng chấp thuận. Không thêm bug log, ảnh chụp màn hình, số câu hỏi hiện hành, % tiến độ, tên PR, commit hoặc trạng thái từng Sprint. Những thông tin đó thuộc bản tổng kết tiến độ riêng và Project Context/Task Registry. Khi cập nhật, ghi số phiên bản và nêu ngắn gọn điều gì thay đổi, nhưng không nhập nguyên cuộc trò chuyện vào đây.
-### Lịch sử phiên bản
-
-- **v1.0:** Kiến trúc 25 chuyên đề, quy tắc nguồn, phân tầng học tập và QA nền.
-- **v1.1 — 28/09/2026:** Bổ sung hai loại infographic, thử nghiệm hiểu bản chất, cây cầu kỹ năng–bài tổng hợp, chuẩn bài mỏ neo, bộ đề tự luận giấy/rubric và quy trình NotebookLM. Không đổi cấu trúc 25 chuyên đề, ID câu hỏi hoặc dữ liệu học sinh.
-- **v1.1.1 — 29/09/2026:** Chuẩn hóa tên **Self-Learning Math / G Learning**; xác định AI Tutor là tính năng, giữ nguyên repo và URL kỹ thuật. Không đổi nội dung học thuật hay dữ liệu.
-- **v1.2.0 — 04/10/2026:** Chốt kiến trúc **One Knowledge Graph · Two Learning Paths**: (A) KNTT Course Map theo lớp 6–9 để học đúng chương trình đang học; (B) 25 Vertical Spine để học xuyên lớp, truy prerequisite và luyện chuyển giao. Chuẩn hóa vai trò bài tập giữa Core Cards và Practice theo chuyên đề, nguyên tắc một skill/ID canonical dùng lại nhiều path, vocabulary dạng bài nhất quán và quy tắc cập nhật permanent source NotebookLM khi Master Plan tăng phiên bản.
-- **v1.2.1 — 04/10/2026:** Chuẩn hóa **Shared Written Exercise Library**: một kho bài tự luận canonical với hai đường truy cập Học theo lớp/KNTT và Học theo chuyên đề; bổ sung `kntt_placements`, `topic_placements`, `prerequisite_skills` và `written_role`; tách curriculum placement khỏi prerequisite để lọc theo lớp chính xác mà không nhân bản bài.
+**Nguồn đối chiếu của bản nháp:**
+- [Master Plan v1.2.1](https://github.com/TMA2015/self-learning-math/blob/main/governance/TOAN_THCS_MASTER_PLAN.md)
+- [Checklist SGK cuối kỳ](https://github.com/TMA2015/self-learning-math/blob/main/prototypes/thpt/SGK_11_12_AUTHORING_CHECKLIST_OWNER_RESET_20261122.md)
+- [Checklist CĐ cuối kỳ](https://github.com/TMA2015/self-learning-math/blob/main/prototypes/thpt/THPT_TOPIC_AUTHORING_CHECKLIST.md)
+- [Chuẩn THPT hiện hành](https://github.com/TMA2015/self-learning-math/blob/main/prototypes/thpt/THPT_UNIFIED_LEARNING_CONTENT_STANDARD_v1.0_20261102.md)
+- Bản nháp R2; phản biện Google/Gemini và các quyết định Owner trong cuộc trao đổi cải tổ quản trị ngày 01/12/2026.
