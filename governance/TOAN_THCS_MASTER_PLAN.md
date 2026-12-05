@@ -1,12 +1,12 @@
 # SELF-LEARNING MATH — MASTER PLAN
 
-**Document ID đề xuất:** SLM-MASTER-001
-**Phiên bản:** 2.0.0 — RC2 (THPT 1.0 và nâng cấp THCS)
+**Document ID:** SLM-MASTER-001
+**Phiên bản:** 2.0.0 (THPT 1.0 và nâng cấp THCS)
 **Ngày:** 05/12/2026
 **Owner:** Chủ dự án Self-Learning Math / G Learning
-**Trạng thái:** DRAFT — chưa phê duyệt, chưa có hiệu lực.
+**Trạng thái:** Owner 06/12/2026 — có hiệu lực khi PR kích hoạt được merge vào main và các kiểm tra phạm vi quản trị đạt; không cấp quyền sửa học liệu, runtime, dữ liệu hoặc tự phát hành.
 **Loại tài liệu:** Hiến chương sản phẩm và kiến trúc dài hạn.
-**Nguồn canonical đề xuất khi kích hoạt:** giữ `governance/TOAN_THCS_MASTER_PLAN.md` (tên đường dẫn lịch sử, phạm vi toàn SLM). Đổi tên chỉ khi có nhu cầu và đã xử lý tham chiếu. Chỉ một Master Plan hiện hành.
+**Nguồn canonical:** giữ `governance/TOAN_THCS_MASTER_PLAN.md` (tên đường dẫn lịch sử, phạm vi toàn SLM). Đổi tên chỉ khi có nhu cầu và đã xử lý tham chiếu. Chỉ một Master Plan hiện hành.
 
 ## 0. Phạm vi và cách sử dụng
 
@@ -214,7 +214,7 @@ Bản THPT đã phát hành sau đợt tích hợp kho bài tập và Visual R3 
 | Kiến thức CĐ | Rà lại mạch diễn giải, dẫn dắt, bố cục và độ đầy đủ; chuẩn hóa phần thực sự cần, giữ phần tốt. |
 | Giao diện | Chuẩn hóa theo Golden THPT, tái sử dụng component, bảo toàn truy cập và dữ liệu. |
 
-THCS đã có 25 Chuyên đề và Core của SGK. Không mặc định viết lại toàn bộ kho bài tập, chuyển ID/schema hoặc hợp nhất graph liên cấp. Khảo sát Core, Luyện tập, Tự kiểm tra và kho chung trước khi đề xuất phạm vi bổ sung; các việc này không tự trở thành điều kiện chặn việc nâng cấp Kiến thức nếu có thể độc lập. Thực hiện tuần tự: dọn hồ sơ và kiểm kê → mẫu giao diện chung được duyệt → soạn Kiến thức SGK, nối Core/Luyện tập sẵn có và phát hành SGK → một bản thảo Kiến thức canonical mỗi CĐ, phát hành lại và tách Luyện tập/Tự kiểm tra → gom bài hiện có thành kho chung và gắn Tự kiểm tra cuối chương → nghiên cứu tương tác theo ích lợi, nhất là hình học. Thứ tự và hiện trạng cụ thể chỉ lưu tại [hồ sơ chuyển tiếp](SLM_TRANSITION.md).
+THCS đã có 25 Chuyên đề và Core của SGK. Không mặc định viết lại toàn bộ kho bài tập, chuyển ID/schema hoặc hợp nhất graph liên cấp. Khảo sát Core, Luyện tập, Tự kiểm tra và kho chung trước khi đề xuất phạm vi bổ sung; các việc này không tự trở thành điều kiện chặn việc nâng cấp Kiến thức nếu có thể độc lập. Thực hiện tuần tự: đánh giá kỹ lại kế hoạch trên căn cứ hiện trạng, chốt với Owner → dọn hồ sơ và kiểm kê → mẫu giao diện chung được duyệt → soạn Kiến thức SGK, nối Core/Luyện tập sẵn có và phát hành SGK → một bản thảo Kiến thức canonical mỗi CĐ, phát hành lại và tách Luyện tập/Tự kiểm tra → gom bài hiện có thành kho chung và gắn Tự kiểm tra cuối chương → nghiên cứu tương tác theo ích lợi, nhất là hình học. Thứ tự và hiện trạng cụ thể chỉ lưu tại [hồ sơ chuyển tiếp](SLM_TRANSITION.md).
 
 **Di sản THCS cần bảo toàn (không phải chuẩn chung):** 25 CĐ hiện hữu (CĐ01 bản đồ, CĐ02–12 Số và Đại số, CĐ13–20 Hình học và Đo lường, CĐ21–23 Thống kê/Xác suất theo cấu trúc cũ; CĐ22 là cầu nối THPT, không tự gán Core; CĐ24 thực tế/mô hình hóa; CĐ25 ôn tổng hợp và thi vào 10). Thứ tự số không bắt buộc là thứ tự học. Giữ ý nghĩa `KNTT-Core`, `Core-Support`, `Entrance10`, `Specialized-Challenge`, `THPT-Bridge` và ranh giới Core/Extension; không áp các tên này sang chương trình khác. Bảo toàn Core Cards, Coverage Matrix, Written Library, bài mỏ neo, rubric, skill, ID, URL và dữ liệu. Lộ trình học trước để cuối lớp 8 hoặc hè sau lớp 8 tổng hợp và lớp 9 ôn thi là lựa chọn, không bắt buộc. Khi thay thế v1.2.1, đưa yêu cầu THCS chuyên biệt còn giá trị về đúng nguồn chuyên môn, không để Master Plan cũ điều hành song song.
 
@@ -246,10 +246,10 @@ Master Plan chỉ đổi khi mục tiêu hoặc nguyên tắc sản phẩm thay 
 
 ---
 
-**Ghi chú bản nháp R4 (không phải quy định tác nghiệp):** thay R3 chưa phê duyệt; đồng bộ thuật ngữ, đường dẫn, điều kiện chấm và giới hạn Tutor với các dự thảo đi kèm. Làm rõ SLM là công cụ bổ trợ tự học; ba giá trị cốt lõi; mục đích SGK/CĐ theo giai đoạn; tự do khai thác tab; giới hạn Mastery/phụ huynh; phương pháp giải trực tiếp; giới hạn kiểm chứng Tutor; Vận dụng không phải Pre-Core; trọng tâm nâng cấp THCS; một chuẩn học liệu dễ đọc xuất phát từ sản phẩm và checklist. Không kích hoạt chuẩn mới, không xóa mã kỹ thuật, không cấp quyền phát hành. R4 là bản dự thảo Master Plan để Owner xem xét, không phải kết quả audit toàn bộ các consumer của tiêu chuẩn lịch sử.
+**Nguồn gốc phiên bản:** hợp nhất định hướng THPT 1.0, phản biện các dự thảo và quyết định Owner; các yêu cầu kỹ thuật chưa chuyển đổi giữ nguyên theo Chuẩn kỹ thuật và hồ sơ chuyển tiếp.
 
-**Nguồn đối chiếu của bản nháp:**
-- [Master Plan v1.2.1](https://github.com/TMA2015/self-learning-math/blob/main/governance/TOAN_THCS_MASTER_PLAN.md)
+**Nguồn đối chiếu lịch sử (không phải nguồn điều hành song song):**
+- [Master Plan v1.2.1](https://github.com/TMA2015/self-learning-math/blob/b331317064c84c405c5de8d0a6da9d41e43cc7eb/governance/TOAN_THCS_MASTER_PLAN.md)
 - [Checklist SGK cuối kỳ](https://github.com/TMA2015/self-learning-math/blob/main/prototypes/thpt/SGK_11_12_AUTHORING_CHECKLIST_OWNER_RESET_20261122.md)
 - [Checklist CĐ cuối kỳ](https://github.com/TMA2015/self-learning-math/blob/main/prototypes/thpt/THPT_TOPIC_AUTHORING_CHECKLIST.md)
 - [Chuẩn THPT hiện hành](https://github.com/TMA2015/self-learning-math/blob/main/prototypes/thpt/THPT_UNIFIED_LEARNING_CONTENT_STANDARD_v1.0_20261102.md)
