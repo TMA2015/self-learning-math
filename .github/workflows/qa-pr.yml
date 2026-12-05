@@ -43,7 +43,7 @@ jobs:
           HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
         shell: bash
         run: |
-          git diff --name-only "$BASE_SHA...$HEAD_SHA" > "$RUNNER_TEMP/math-pr-changed-paths.txt"
+          git diff --no-renames --name-only "$BASE_SHA...$HEAD_SHA" > "$RUNNER_TEMP/math-pr-changed-paths.txt"
           node scripts/test-thpt-pr-scope.cjs "$RUNNER_TEMP/math-pr-changed-paths.txt" >> "$GITHUB_OUTPUT"
       - name: Decide whether expensive all-site Roadmap QA is actually relevant
         id: impact
@@ -61,6 +61,23 @@ jobs:
         run: |
           node scripts/test-thpt-release-impact.cjs --prove-g12-golden-parity
           node scripts/test-math-actions-isolation-r1.js
+
+      - name: Validate SLM governance-only scope and retained compatibility
+        if: steps.impact.outputs.reason == 'SLM_GOVERNANCE_NON_SITE'
+        run: |
+          node scripts/test-thpt-push-deploy-scope.cjs --self-test
+          node scripts/test-thpt-unified-content-standard.cjs --self-test
+          node scripts/test-math-actions-isolation-r1.js
+          node - <<'NODE'
+          const fs=require('node:fs'),assert=require('node:assert/strict');
+          const {SLM_GOVERNANCE_DOCS,isSlmGovernanceOnly,decide}=require('./scripts/test-thpt-push-deploy-scope.cjs');
+          const {classify}=require('./scripts/test-thpt-release-impact.cjs');
+          const files=fs.readFileSync(process.env.RUNNER_TEMP+'/math-pr-changed-paths.txt','utf8').trim().split(/\r?\n/);
+          assert(isSlmGovernanceOnly(files));assert.equal(decide(files).deploy,false);
+          assert.equal(classify(files).reason,'SLM_GOVERNANCE_NON_SITE');
+          for(const p of SLM_GOVERNANCE_DOCS)assert(fs.statSync(p).isFile(),p);
+          console.log('PASS PR/push scope agreement: governance-only, no website deployment; retained source/receipt gates');
+          NODE
 
       - name: Validate exact governance-only consolidation and affected QA readers
         if: steps.impact.outputs.reason == 'EXACT_OWNER_GOVERNANCE_CONSOLIDATION_20261128'

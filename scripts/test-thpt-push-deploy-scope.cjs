@@ -14,6 +14,25 @@ const assert=require("node:assert/strict");
 const cp=require("node:child_process");
 const path=require("node:path");
 const root=path.resolve(__dirname,"..");
+// Canonical management documents live outside MkDocs docs_dir. No directory-wide
+// exemption: unfamiliar files, mixed learner/runtime diffs and site deletions
+// retain their existing protection. The QA paths below are the scoped readers
+// for this contract; their own safety fixtures still run.
+const SLM_GOVERNANCE_DOCS=new Set([
+ "AGENTS.md","README.md","governance/TOAN_THCS_MASTER_PLAN.md",
+ "governance/SLM_CONTENT_STANDARD.md","governance/SLM_TECHNICAL_STANDARD.md",
+ "governance/SLM_PROJECT_INSTRUCTIONS.md","governance/SLM_TRANSITION.md"
+]);
+const SLM_GOVERNANCE_QA=new Set([
+ "scripts/test-thpt-push-deploy-scope.cjs","scripts/test-thpt-release-impact.cjs",
+ ".github/workflows/qa-pr.yml",".github/workflows/thpt-r4-preview-quality.yml",
+ ".github/workflows/thpt-scoped-release-qa.yml",".github/workflows/thpt-topic-rw1-math-qa.yml"
+]);
+function isSlmGovernanceOnly(files){
+ return Array.isArray(files)&&files.length>0&&new Set(files).size===files.length&&
+  files.some(p=>SLM_GOVERNANCE_DOCS.has(p))&&
+  files.every(p=>SLM_GOVERNANCE_DOCS.has(p)||SLM_GOVERNANCE_QA.has(p));
+}
 function isNonSiteFile(p) {
  if(typeof p!=="string"||!p||p.startsWith("/")||p.includes("..")||p.includes("\\"))return false;
  const nonSiteThptMetadata=[
@@ -34,7 +53,7 @@ function isNonSiteFile(p) {
  ];
  return p.startsWith(".github/")||
    nonSiteThptMetadata.some(dir=>p.startsWith(dir))||
-   normativeDocs.includes(p)||
+   (normativeDocs.includes(p)||SLM_GOVERNANCE_DOCS.has(p))||
    // Exact, read-only governance census; output is ephemeral CI report, never a site asset.
    p==="scripts/audit-thpt-sgk-79-editorial.cjs"||
    p.startsWith("review-packets/")||
@@ -70,10 +89,21 @@ function selfTest(){
    "prototypes/thpt/content-drafts/topic-functions/kien-thuc.md"];
  assert.equal(decide([...safe,...moved]).deploy,true,"Site-to-metadata relocation must deploy");
  assert.equal(decide([...safe,...safe]).changed,safe.length);
+ const gov=[...SLM_GOVERNANCE_DOCS],govQA=[...gov,...SLM_GOVERNANCE_QA];
+ assert(isSlmGovernanceOnly(gov));assert(isSlmGovernanceOnly(govQA));
+ assert.equal(decide(govQA).deploy,false);
+ for(const p of gov) {assert(isSlmGovernanceOnly([p]));assert.equal(decide([p]).deploy,false);}
+ for(const p of ["docs/index.md","docs/assets/javascripts/learner-evidence-v1.js","docs/assets/data/assessment/private.json","scripts/assemble-thpt-site.cjs","mkdocs.yml","governance/unrecognized.md","governance/SLM_CONTENT_STANDARD.md.js"]){
+  assert(!isSlmGovernanceOnly([...govQA,p]),"Mixed/unknown path "+p);
+  assert.equal(decide([...govQA,p]).deploy,true,"Must retain deployment protection "+p);
+ }
+ assert(!isSlmGovernanceOnly([]));assert(!isSlmGovernanceOnly([...SLM_GOVERNANCE_QA]));
  assert.throws(()=>decide([]));
  assert.equal(decide(["../docs/index.md"]).deploy,true,"Unsafe relative path cannot skip deployment");
  console.log("PASS deploy scope: metadata-only safe; 10 site/unknown negative cases; multi-file pushes and empty diff fail-closed.");
 }
+module.exports={isSlmGovernanceOnly,SLM_GOVERNANCE_DOCS,decide};
+if(require.main===module){
 if(process.argv.includes("--self-test"))selfTest();
 else{
  const before=process.env.BEFORE_SHA,head=process.env.HEAD_SHA;
@@ -86,4 +116,6 @@ else{
  const result=decide(files);
  console.log("PUSH_DEPLOY_SCOPE "+JSON.stringify(result));
  process.stdout.write(result.deploy?"DEPLOY_REQUIRED\n":"NO_DEPLOY_METADATA_ONLY\n");
+}
+
 }
