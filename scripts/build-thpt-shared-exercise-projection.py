@@ -1672,7 +1672,8 @@ def bind_sgk_g11_first_try_labels(raw, placements, items):
     for p in placements:
         ident=p["item_id"]
         stem=_g11_first_try_stem(items[ident]["stem"])
-        matches=[l for l in labels if _g11_first_try_stem(l[2])==stem]
+        reference=f'<span data-slm-first-try-ref="{ident}" hidden></span>'
+        matches=[l for l in labels if l[2]==reference or _g11_first_try_stem(l[2])==stem]
         assert len(matches)==1,(ident,"G11 first try stem mismatch",stem)
         l=matches[0]
         index=labels.index(l)
@@ -1717,6 +1718,9 @@ def bind_upper_first_try_labels(raw, candidate):
         assert grade==12 and [p["item_id"] for p in equivalent]==[_G12_EQUIVALENT_FIRST_TRY]
         assert normalize(candidate["items"][_G12_EQUIVALENT_FIRST_TRY]["stem"])==normalize(_G12_EQUIVALENT_BANK)
         label="    **Vận dụng.** "+_G12_EQUIVALENT_STEM
+        ref_label=f'    **Vận dụng.** <span data-slm-first-try-ref="{_G12_EQUIVALENT_FIRST_TRY}" hidden></span>'
+        if ref_label in raw:
+            label=ref_label
         boundary=label+'\n\n    ??? question "Đối chiếu"\n'
         assert raw.count(boundary)==1,_G12_EQUIVALENT_FIRST_TRY
         ident=_G12_EQUIVALENT_FIRST_TRY

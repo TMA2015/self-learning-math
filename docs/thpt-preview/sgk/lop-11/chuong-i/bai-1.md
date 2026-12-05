@@ -66,13 +66,15 @@
 
     Kim phút đi từ số 2 đến số 12: ngược chiều kim đồng hồ chỉ đi qua hai khoảng số, cùng chiều kim đồng hồ phải đi qua mười khoảng số. Hai phép quay có cùng tia cuối nhưng khác **chiều** và **độ lớn**. Quy ước ngược chiều kim đồng hồ là chiều dương; chiều ngược lại là âm.
 
-    **Vận dụng.** Một bánh xe bán kính 2 cm quay trọn một vòng ngược chiều kim đồng hồ. Một vòng ứng với 360° hay 2π rad; radian được giải thích ở mục 1.3. Nêu góc quay theo radian và độ dài cung đã đi.
+    Một vòng ứng với 360° hay 2π rad; radian được giải thích ở mục 1.3.
+
+    **Vận dụng.** <span data-slm-first-try-ref="THPT-G11-CHI-TRY01" hidden></span>
 
     <span data-ped-first-try="1" data-outcome-id="G11-B01-SIGNED_ROTATION" data-thpt-first-try-id="THPT-G11-CHI-TRY01" hidden></span>
 
     ??? question "Đối chiếu"
 
-        <p><strong>Đáp án và lập luận:</strong> Góc quay \(+2\pi\) rad. Một vòng dài \(2\pi R\), nên với \(R=2\) cm, độ dài cung là \(4\pi\) cm. Tia cuối trùng tia đầu không có nghĩa là bánh xe đứng yên.</p>
+        <span data-slm-exercise-ref="THPT-G11-CHI-TRY01" hidden></span>
 
     <span data-thpt-help-id="HELP-G11-CHI-TRY01" hidden></span>
 
@@ -89,13 +91,13 @@
 
     Nếu từ cùng tia đầu, hai số đo chênh nhau trọn một số nguyên vòng, chúng cho cùng tia cuối. Chẳng hạn \(-150^\circ\) và \(210^\circ\) khác nhau \(360^\circ\). Điều này cho phép tìm giá trị lượng giác của góc lớn hơn một vòng mà không làm mất ý nghĩa chuyển động thực.
 
-    **Vận dụng.** Hai góc \(-150^\circ\) và \(210^\circ\) có cùng tia đầu Ox. Chúng có cùng tia cuối không? Viết các số đo cùng tia cuối với \(210^\circ\).
+    **Vận dụng.** <span data-slm-first-try-ref="THPT-G11-CHI-TRY02" hidden></span>
 
     <span data-ped-first-try="1" data-outcome-id="G11-B01-COTERMINAL" data-thpt-first-try-id="THPT-G11-CHI-TRY02" hidden></span>
 
     ??? question "Đối chiếu"
 
-        <p><strong>Đáp án và lập luận:</strong> Có, vì \(210^\circ-(-150^\circ)=360^\circ\). Các góc cùng tia cuối có số đo \(210^\circ+k\cdot360^\circ\), \(k\in\mathbb Z\).</p>
+        <span data-slm-exercise-ref="THPT-G11-CHI-TRY02" hidden></span>
 
     <span data-thpt-help-id="HELP-G11-CHI-TRY02" hidden></span>
 
@@ -114,13 +116,13 @@
 
     Trạm vũ trụ ISS chuyển động trên quỹ đạo cách bề mặt Trái Đất khoảng 400 km. Với bán kính Trái Đất khoảng 6400 km, bán kính quỹ đạo là 6800 km. Khi trạm quét góc ở tâm \(45^\circ\), cần đổi đơn vị góc trước khi tìm quãng đường cung.
 
-    **Vận dụng.** Cho quỹ đạo tròn bán kính 6800 km. Tính độ dài cung chắn góc \(45^\circ\), làm tròn đến kilômét.
+    **Vận dụng.** <span data-slm-first-try-ref="THPT-G11-CHI-TRY03" hidden></span>
 
     <span data-ped-first-try="1" data-outcome-id="G11-B01-ARC_LENGTH" data-thpt-first-try-id="THPT-G11-CHI-TRY03" hidden></span>
 
     ??? question "Đối chiếu"
 
-        <p><strong>Đáp án và lập luận:</strong> Đổi \(45^\circ=\pi/4\) rad. Khi đó \(s=6800\cdot\pi/4=1700\pi\approx5341\) km. Đây là độ dài cung, không phải dây cung.</p>
+        <span data-slm-exercise-ref="THPT-G11-CHI-TRY03" hidden></span>
 
     <span data-thpt-help-id="HELP-G11-CHI-TRY03" hidden></span>
 
@@ -141,13 +143,13 @@
 
     Trên hình, góc \(5\pi/6\) nằm ở góc phần tư II nên cos âm và sin dương. Để tính góc khác, em dùng **góc tham chiếu** (góc nhọn tạo bởi tia cuối với trục hoành trong hai ví dụ này) cho độ lớn, sau đó gắn đúng dấu theo góc phần tư. Với \(5\pi/6\), góc này là \(\pi-5\pi/6=\pi/6\); với \(7\pi/6\), là \(7\pi/6-\pi=\pi/6\).
 
-    **Vận dụng.** Tính \(\sin(7\pi/6)\), \(\cos(7\pi/6)\) và \(\tan(7\pi/6)\).
+    **Vận dụng.** <span data-slm-first-try-ref="THPT-G11-CHI-TRY04" hidden></span>
 
     <span data-ped-first-try="1" data-outcome-id="G11-B01-UNIT_CIRCLE" data-thpt-first-try-id="THPT-G11-CHI-TRY04" hidden></span>
 
     ??? question "Đối chiếu"
 
-        <p><strong>Đáp án và lập luận:</strong> Góc \(7\pi/6\) thuộc góc phần tư III, có góc tham chiếu \(\pi/6\). Do đó \(\sin(7\pi/6)=-1/2\), \(\cos(7\pi/6)=-\sqrt3/2\), \(\tan(7\pi/6)=\sqrt3/3\).</p>
+        <span data-slm-exercise-ref="THPT-G11-CHI-TRY04" hidden></span>
 
     <span data-thpt-help-id="HELP-G11-CHI-TRY04" hidden></span>
 
@@ -164,13 +166,13 @@
 
     Tang là tỉ số sin/cos; côtang là cos/sin. Khi điểm cuối nằm trên trục Oy, cos bằng 0 nên tan không xác định; khi điểm nằm trên trục Ox, sin bằng 0 nên cot không xác định. Không được coi “không xác định” là bằng 0.
 
-    **Vận dụng.** Với \(\alpha=3\pi/2\), xác định \(\sin\alpha,\cos\alpha\); xét sự tồn tại của \(\tan\alpha,\cot\alpha\).
+    **Vận dụng.** <span data-slm-first-try-ref="THPT-G11-CHI-TRY05" hidden></span>
 
     <span data-ped-first-try="1" data-outcome-id="G11-B01-TRIG_DOMAIN" data-thpt-first-try-id="THPT-G11-CHI-TRY05" hidden></span>
 
     ??? question "Đối chiếu"
 
-        <p><strong>Đáp án và lập luận:</strong> Điểm cuối \((0;-1)\) nên \(\sin\alpha=-1\), \(\cos\alpha=0\). Tang không xác định vì mẫu cos bằng 0; côtang bằng \(0/(-1)=0\).</p>
+        <span data-slm-exercise-ref="THPT-G11-CHI-TRY05" hidden></span>
 
     <span data-thpt-help-id="HELP-G11-CHI-TRY05" hidden></span>
 
@@ -187,13 +189,13 @@
 
     Từ đối xứng trên đường tròn đơn vị, ta tìm nhanh sin/cos của các góc đối, bù, phụ và hơn kém \(\pi\). Cần xác định đúng loại góc trước khi sử dụng dấu.
 
-    **Vận dụng.** Tính \(\sin(-\pi/6)\) và \(\cos(\pi-\pi/6)\) dựa vào góc chuẩn \(\pi/6\).
+    **Vận dụng.** <span data-slm-first-try-ref="THPT-G11-CHI-TRY06" hidden></span>
 
     <span data-ped-first-try="1" data-outcome-id="G11-B01-RELATED_ANGLES" data-thpt-first-try-id="THPT-G11-CHI-TRY06" hidden></span>
 
     ??? question "Đối chiếu"
 
-        <p><strong>Đáp án và lập luận:</strong> Với góc đối: \(\sin(-\pi/6)=-\sin(\pi/6)=-1/2\). Với góc bù: \(\cos(\pi-\pi/6)=-\cos(\pi/6)=-\sqrt3/2\).</p>
+        <span data-slm-exercise-ref="THPT-G11-CHI-TRY06" hidden></span>
 
     <span data-thpt-help-id="HELP-G11-CHI-TRY06" hidden></span>
 

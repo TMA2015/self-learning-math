@@ -63,11 +63,11 @@
 
     Để biểu diễn nhịp lặp lại, ta dùng tính tuần hoàn của đối số: nếu \(y=\sin(3x)\), muốn đối số tăng thêm \(2\pi\), chỉ cần \(x\) tăng \(2\pi/3\). Đây là một số dương làm hàm lặp lại. Nếu có chu kì dương \(T\) nhỏ hơn \(2\pi/3\), thì \(\sin(u+3T)=\sin u\) với mọi \(u=3x\in\mathbb R\); khi đó \(0<3T<2\pi\) trái với kết quả về sin có chu kì nhỏ nhất \(2\pi\) (xem đồ thị và giải thích ở mục 1.3). Vậy chu kì nhỏ nhất là \(2\pi/3\). Đó là lý do hệ số trong đối số làm thay đổi chu kì theo **chiều ngược lại**. Ví dụ, nếu luồng khí hô hấp được mô hình hóa bởi \(q(t)=A\sin(\pi t/2)\), \(A>0\), với \(t\) tính bằng giây, thì mô hình có chu kì \(4\) giây; mỗi nhịp lặp đầy đủ kéo dài \(4\) giây.
 
-    **Vận dụng.** Xét \(f(x)=x\sin x\) trên \(\mathbb R\): hàm chẵn hay lẻ? Hàm hằng \(g(x)=2\) trên \(\mathbb R\) có chu kì dương nhỏ nhất không?
+    **Vận dụng.** <span data-slm-first-try-ref="THPT-G11-B03-KFT02" hidden></span>
 
     ??? question "Đối chiếu"
 
-        **Lời giải:** \(f(-x)=(-x)\sin(-x)=x\sin x=f(x)\), nên \(f\) chẵn. Với \(g(x)=2\), mọi \(T>0\) đều thỏa \(g(x+T)=g(x)\), nên hàm tuần hoàn nhưng không có số dương nhỏ nhất thỏa điều kiện; do đó **không có chu kì** theo định nghĩa SGK.
+        <span data-slm-exercise-ref="THPT-G11-B03-KFT02" hidden></span>
 
     ??? tip "Kiểm lỗi"
 
@@ -81,11 +81,11 @@
 
     Từ đường cong, ta đọc được khoảng **tăng** từ đáy đến đỉnh và khoảng **giảm** từ đỉnh tới đáy. Nếu chỉ nhìn đoạn \((0,\pi/2)\) mà nói “sin luôn tăng” thì sai, vì ở đoạn \((\pi/2,3\pi/2)\) nó giảm.
 
-    **Vận dụng.** Trên một vòng \(0\le x\le2\pi\), hàm \(\sin x\) dương khi nào? Đạt giá trị lớn nhất và nhỏ nhất ở đâu?
+    **Vận dụng.** <span data-slm-first-try-ref="THPT-G11-B03-KFT03" hidden></span>
 
     ??? question "Đối chiếu"
 
-        **Lời giải:** \(\sin x>0\) khi \(x\in(0;\pi)\). Giá trị lớn nhất \(1\) tại \(x=\pi/2\), nhỏ nhất \(-1\) tại \(x=3\pi/2\).
+        <span data-slm-exercise-ref="THPT-G11-B03-KFT03" hidden></span>
 
     ??? tip "Kiểm lỗi"
 
@@ -99,11 +99,11 @@
 
     Khi \(x\) chạy từ \(0\) tới \(\pi\), cos **giảm**; từ \(\pi\) tới \(2\pi\), cos **tăng**. Các khoảng như vậy cứ tịnh tiến thêm \(2k\pi\) với \(k\in\mathbb Z\). Đó là cách đọc tính đơn điệu từ một chu kì thay vì học thuộc một danh sách dài.
 
-    **Vận dụng.** Trên \([0;2\pi]\), tìm các \(x\) sao cho \(\cos x<0\).
+    **Vận dụng.** <span data-slm-first-try-ref="THPT-G11-B03-KFT04" hidden></span>
 
     ??? question "Đối chiếu"
 
-        **Lời giải:** Đồ thị cos nằm dưới trục hoành đúng khi \(x\in(\pi/2;3\pi/2)\).
+        <span data-slm-exercise-ref="THPT-G11-B03-KFT04" hidden></span>
 
     ??? tip "Kiểm lỗi"
 
@@ -117,11 +117,11 @@
 
     Khi tự vẽ, kẻ hai tiệm cận \(x=\pm\pi/2\) bằng nét đứt, đánh dấu \((-\pi/4;-1),(0;0),(\pi/4;1)\), rồi nối thành nhánh tăng tiến sát hai tiệm cận. Tan bằng \(0\) khi sin bằng \(0\) và cos khác \(0\); dấu của tan là dấu của thương sin/cos. Vì \(\tan(x+\pi)=\tan x\), tịnh tiến nhánh theo phương ngang từng bội của \(\pi\). Chú ý: tăng trên **từng khoảng xác định** không có nghĩa được so sánh xuyên qua một tiệm cận.
 
-    **Vận dụng.** Trên \((-\pi/2;\pi/2)\), tìm tập nghiệm \(\tan x\ge0\).
+    **Vận dụng.** <span data-slm-first-try-ref="THPT-G11-B03-KFT05" hidden></span>
 
     ??? question "Đối chiếu"
 
-        **Lời giải:** Nhánh đi qua \(O\), nằm dưới trục hoành khi \(x<0\) và trên trục hoành khi \(x>0\). Vậy \(x\in[0;\pi/2)\). Không lấy \(\pi/2\) vì hàm không xác định.
+        <span data-slm-exercise-ref="THPT-G11-B03-KFT05" hidden></span>
 
     ??? tip "Kiểm lỗi"
 
@@ -135,11 +135,11 @@
 
     Hai hàm tan và cot đều lẻ, có chu kì \(\pi\), nhưng ngược nhau ở **chiều biến thiên trên mỗi khoảng**. Chỉ cần nắm cơ chế của mẫu số và dấu tỉ số, em sẽ phân biệt được chúng mà không phải học vẹt hình.
 
-    **Vận dụng.** Trên \((0;\pi)\), khi nào \(\cot x<0\)?
+    **Vận dụng.** <span data-slm-first-try-ref="THPT-G11-B03-KFT06" hidden></span>
 
     ??? question "Đối chiếu"
 
-        **Lời giải:** Trên \((0;\pi/2)\), \(\sin x,\cos x\) đều dương, nên cot dương. Trên \((\pi/2;\pi)\), sin dương, cos âm, nên cot âm. Tập cần tìm là \((\pi/2;\pi)\).
+        <span data-slm-exercise-ref="THPT-G11-B03-KFT06" hidden></span>
 
     ??? tip "Kiểm lỗi"
 
