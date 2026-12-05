@@ -53,6 +53,91 @@
   const observer=new MutationObserver(sync);observer.observe(article,{childList:true,subtree:true,attributes:true,attributeFilter:["data-slm-r3-tab-rail"]});
   return;
  }
+ // R3 complete Practice / END page shell. Only numbered, public canonical routes.
+ const exSgk=/^sgk\/(?:lop-(11|12)\/)?chuong-([ivx]+)\/(luyen-tap|tu-kiem-tra-chuong)$/.exec(route);
+ const exTopic=/^chuyen-de\/cd(0[1-9]|1[0-9]|2[0-2])\/(luyen-tap|tu-kiem-tra)$/.exec(route);
+ if(exSgk||exTopic){
+  const rawNode=document.querySelector("#slm-sgk-public-bank,#slm-cd01-public-bank,#slm-topic-public-bank");
+  if(!rawNode)return;
+  const raw=JSON.parse(rawNode.textContent),practice=(exSgk?exSgk[3]:exTopic[2])==="luyen-tap";
+  const roman=["i","ii","iii","iv","v","vi","vii","viii","ix"],grade=exSgk?Number(exSgk[1]||10):null;
+  const number=exSgk?exSgk[2].toUpperCase():exTopic[1],scope=exSgk?"Chương "+number:"CĐ"+number;
+  const prefix=m[0].slice(0,m[0].indexOf("/thpt-preview/"))+"/thpt-preview/";
+  // pathname may include a repository prefix, not just a domain root.
+  const site=location.pathname.slice(0,location.pathname.indexOf("/thpt-preview/"))+"/thpt-preview/";
+  const part=practice?"luyen-tap":exSgk?"tu-kiem-tra-chuong":"tu-kiem-tra";
+  const sgkBase=grade===10?"sgk/":"sgk/lop-"+grade+"/";
+  const here=route.replace(/[^/]+$/,""),target=(n)=>exSgk?site+sgkBase+"chuong-"+roman[n]+"/"+part+"/":site+"chuyen-de/cd"+String(n+1).padStart(2,"0")+"/"+part+"/";
+  const index=exSgk?roman.indexOf(exSgk[2]):Number(exTopic[1])-1,total=exSgk?(grade===12?6:9):22;
+  const hide=n=>{if(n&&!n.hidden){n.dataset.slmR3ExerciseLegacy="1";n.hidden=true}};
+  const makeLink=(text,href)=>{const n=el(href?"a":"span","slm-r3-exercise-btn",text);if(href)n.href=href;else n.setAttribute("aria-disabled","true");return n};
+  const sync=()=>{
+   const surface=practice?article.querySelector('[data-slm-practice-hub="1"]'):article.querySelector('[data-slm-r3-end="1"]');
+   if(!surface||(!practice&&!surface.querySelector("[data-slm-r3-end-question]")))return false;
+   // The old heading is reused so public anchors remain valid.
+   let title=article.querySelector(":scope > h1");
+   if(!title){title=el("h1","");article.prepend(title);}
+   title.textContent=(practice?"Luyện tập":"Tự kiểm tra")+" · "+scope;title.dataset.slmR3ExerciseTitle="1";title.hidden=false;
+   if(article.firstElementChild!==title)article.prepend(title);
+   article.dataset.slmR3ExercisePage=practice?"practice":"end";
+   const nav=el("nav","slm-r3-exercise-nav");nav.dataset.slmR3ExerciseNav="1";nav.setAttribute("aria-label","Điều hướng "+scope);
+   const prev=makeLink(exTopic&&index>0?"← Chuyên đề trước":"← Trước",index>0?target(index-1):null);
+   const next=makeLink(exTopic&&index<total-1?"Chuyên đề sau →":"Sau →",index<total-1?target(index+1):null);
+   nav.append(prev,next);
+   if(practice){nav.append(makeLink(exSgk?"Tổng quan chương":"Kiến thức",site+here+(exTopic?"kien-thuc/":"")),makeLink("Tự kiểm tra",site+here+(exSgk?"tu-kiem-tra-chuong/":"tu-kiem-tra/")));}
+   else nav.append(makeLink("Luyện tập",site+here+"luyen-tap/"));
+   title.after(nav);
+   // Old chrome is hidden, never remove item nodes, IDs, source shelves or handlers.
+   for(const n of article.querySelectorAll(":scope > .topic01-release-nav,:scope > .topic-w1-release-nav,:scope > .topic01-end-nav,:scope > .topic-w1-end-nav"))hide(n);
+   for(const n of article.querySelectorAll(":scope > .thpt-r4-screen")){
+    if(n===surface||n.contains(surface)){
+     for(const e of n.querySelectorAll(":scope > .thpt-r4-eyebrow,:scope > .thpt-r4-lead,:scope > nav.thpt-r4-lesson-tabs"))hide(e);
+    }else if(n.querySelector(".thpt-r4-eyebrow,.thpt-r4-lead,nav.thpt-r4-lesson-tabs"))hide(n);
+   }
+   for(const h of article.querySelectorAll(":scope > h1,.topic-w1-practice-hub > h1,.topic01-golden-hub > h1"))if(h!==title&&!h.closest("[hidden]"))hide(h);
+   if(practice){
+    // Source-linked Written library navigation for G10/11: generated only from the existing canonical index.
+    const data=document.getElementById("slm-r3-practice-written-links");
+    if(data){
+     const rows=JSON.parse(data.textContent);
+     if(rows.length){
+      const tile=el("section","slm-r3-written-entry");tile.dataset.slmR3WrittenEntry="1";tile.dataset.slmR3WrittenCount=String(rows.reduce((n,x)=>n+x.count,0));
+      const head=el("div","slm-r3-written-head"),copy=el("div","");
+      head.append(el("span","slm-r3-written-num","≡"),copy);copy.append(el("small","","Thư viện"),el("h3","","Bài tự luận "+scope));
+      const foot=el("div","slm-r3-written-foot"),links=el("div","slm-r3-written-links");foot.append(el("span","",tile.dataset.slmR3WrittenCount+" bài"),links);
+      for(const row of rows){const a=makeLink(rows.length===1?"Mở bài tự luận":"Mở "+row.title,site+row.route.replace(/^\.\.\/\.\.\//,""));links.append(a);}
+      tile.append(head,foot);surface.after(tile);
+     }
+    }
+    // Exact route duplicates and the old intro above the Topic grid are not learning items.
+    for(const p of article.querySelectorAll(":scope > p")){
+     const links=[...p.querySelectorAll("a")];
+     if(links.length&&links.every(a=>/\/thu-vien\/tu-luan[^/]*\/?$|\/tu-kiem-tra-chuong\/?$|\/tu-kiem-tra\/?$/.test(a.pathname)))hide(p);
+     else if(!links.length&&/^(Hãy tự làm bài, kiểm điều kiện|Tự giải và kiểm điều kiện trước khi mở lời giải)/u.test(p.textContent.trim()))hide(p);
+    }
+    for(const n of article.querySelectorAll(":scope > nav.thpt-r4-lesson-tabs"))hide(n);
+   }else{
+    surface.dataset.slmR3EndSurface="1";
+    // Standard END remains one actual question/card. Keep mixed/optional information visible.
+    const mixed=!!raw.retained_written?.length||Object.values(raw.placements||{}).flat().some(p=>p.optional===true);
+    surface.dataset.slmR3EndMixed=String(mixed);
+    const pager=surface.querySelector("[data-slm-r3-end-pager]"),progress=pager?.previousElementSibling;
+    if(progress)progress.dataset.slmR3EndProgress="1";
+    for(const n of surface.children){
+     if(n===progress||n.matches("[data-slm-r3-end-pager],[data-slm-r3-end-question],[data-slm-r3-end-actions]"))continue;
+     if(n.matches("h2,h3")&&/^Tự kiểm tra/u.test(n.textContent.trim()))hide(n);
+     else if(n.matches("p")&&/^(Chọn đáp án|Học liệu được xây dựng dựa trên)/u.test(n.textContent.trim()))hide(n);
+    }
+    // The G12 mixed END preamble is retained in DOM for source parity; remove only
+    // the legacy duplicate heading and pre-submit hints, not the special instructions or review.
+    for(const n of article.querySelectorAll(":scope > h2"))if(/^Bộ tự kiểm tra cuối chương$/u.test(n.textContent.trim()))hide(n);
+    for(const p of article.querySelectorAll(":scope > p"))if(/^(Bài 1: ghi miền xác định, đạo hàm|Vì sao cần phần này\?|Chỉ ghi dự đoán; không mở đáp án trước lượt nộp cuối)/u.test(p.textContent.trim()))hide(p);
+   }
+   return true;
+  };
+  if(!sync()){const observer=new MutationObserver(()=>{if(sync())observer.disconnect()});observer.observe(article,{childList:true,subtree:true,attributes:true,attributeFilter:["data-slm-practice-hub","data-slm-r3-end"]});}
+  return;
+ }
  if(route==="home"){
   const hero=root.querySelector(".thpt-r4-home-hero"),grid=root.querySelector(".thpt-r4-grid"),as=[...grid?.querySelectorAll(":scope > a.thpt-r4-tile")||[]],h=hero?.querySelector("h1");
   if(as.length!==6||!h)return;mark();h.textContent="Hiểu sâu kiến thức. Vững vàng từng chương.";root.prepend(h);hero.remove();

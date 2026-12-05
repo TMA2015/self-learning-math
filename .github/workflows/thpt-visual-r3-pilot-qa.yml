@@ -15,7 +15,7 @@ concurrency:
 jobs:
   pilot:
     runs-on: ubuntu-24.04
-    timeout-minutes: 25
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
         with:
@@ -27,22 +27,25 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Verify exact knowledge header delta
+      - name: Verify exact exercise shell delta
         run: |
-          test "$(git rev-parse origin/main)" = "e918ee1df19f5748325113c3550633afb4722dd9"
+          test "$(git rev-parse origin/main)" = "3f91a9147afd6f569fca1be88c5854a8342e9559"
           node - <<'NODE'
           const assert=require('node:assert/strict'),cp=require('node:child_process');
-          const files=cp.execFileSync('git',['diff','--no-renames','--name-only','e918ee1df19f5748325113c3550633afb4722dd9','HEAD'],{encoding:'utf8'}).trim().split('\n').sort();
-          assert.deepEqual(files,[".github/workflows/thpt-visual-r3-pilot-qa.yml","docs/assets/javascripts/thpt-r3-catalog-v1.js","docs/assets/stylesheets/thpt-r3-catalog-v1.css","scripts/test-thpt-visual-r3-catalog-browser.cjs"]);
+          const files=cp.execFileSync('git',['diff','--no-renames','--name-only','3f91a9147afd6f569fca1be88c5854a8342e9559','HEAD'],{encoding:'utf8'}).trim().split('\n').sort();
+          assert.deepEqual(files,[".github/workflows/thpt-visual-r3-pilot-qa.yml","docs/assets/javascripts/thpt-g12-golden-formative-modal-v1.js","docs/assets/javascripts/thpt-r3-catalog-v1.js","docs/assets/javascripts/thpt-topic01-release-tabs-v1.js","docs/assets/stylesheets/thpt-r3-catalog-v1.css","scripts/assemble-thpt-site.cjs","scripts/test-thpt-visual-r3-catalog-browser.cjs"]);
           NODE
           node --check docs/assets/javascripts/thpt-r3-catalog-v1.js
           node --check scripts/test-thpt-visual-r3-catalog-browser.cjs
+          node --check docs/assets/javascripts/thpt-topic01-release-tabs-v1.js
+          node --check docs/assets/javascripts/thpt-g12-golden-formative-modal-v1.js
+          node --check scripts/assemble-thpt-site.cjs
       - name: Build assembled product and protect canonical projection
         run: |
           python -m pip install --disable-pip-version-check mkdocs-material
           node scripts/qa-thpt-exercise-release.cjs generate "$RUNNER_TEMP/r3-candidates"
           node scripts/qa-thpt-exercise-release.cjs build "$RUNNER_TEMP/r3-candidates"
-          git show 38f7c51cc2982c65f7696374ba5ce401ddc4dc5e:thpt-preview/tien-do/index.html > "$RUNNER_TEMP/previous-progress.html"
+          git show 916e5179f3fb85da20154ad4db9bf4aeef2f1634:thpt-preview/tien-do/index.html > "$RUNNER_TEMP/previous-progress.html"
           node - <<'NODE'
           const fs=require('node:fs'),assert=require('node:assert/strict');
           const index=p=>JSON.parse(fs.readFileSync(p,'utf8').match(/<script type="application\/json" id="slm-r3-progress-index">([\s\S]*?)<\/script>/)[1]);
@@ -50,16 +53,22 @@ jobs:
           assert.deepEqual(old,index('site/thpt-preview/tien-do/index.html'));
           assert.deepEqual(old,index('site/thpt-preview/thu-vien/ban-do-ky-nang/index.html'));
           console.log('PASS unchanged published skill data');
+          const cp=require('node:child_process');
+          const rx=/<script type="application\/json" id="slm-(?:sgk|cd01|topic)-public-bank">([\s\S]*?)<\/script>/;
+          const pages=fs.readdirSync('site/thpt-preview',{recursive:true}).filter(p=>/^(?:sgk\/(?:lop-1[12]\/)?chuong-[ivx]+\/(?:luyen-tap|tu-kiem-tra-chuong)|chuyen-de\/cd(?:0[1-9]|1[0-9]|2[0-2])\/(?:luyen-tap|tu-kiem-tra))\/index\.html$/.test(p));
+          assert.equal(pages.length,92);
+          for(const p of pages){const old=cp.execFileSync('git',['show','916e5179f3fb85da20154ad4db9bf4aeef2f1634:thpt-preview/'+p],{encoding:'utf8',maxBuffer:32*1024*1024});const next=fs.readFileSync('site/thpt-preview/'+p,'utf8');assert.deepEqual(JSON.parse(next.match(rx)[1]),JSON.parse(old.match(rx)[1]),p)}
+          console.log('PASS exact 92 public exercise bank projections unchanged');
           NODE
-      - name: Actual knowledge header browser checks only
+      - name: Actual complete exercise page browser checks
         run: |
           npm install --no-save playwright@1.56.1 mathjax@3.2.2
           npx playwright install --with-deps chromium webkit
           python3 -m http.server 8765 --bind 127.0.0.1 --directory site > /tmp/r3-owner-http.log 2>&1 &
           for i in $(seq 1 30); do curl -fsS http://127.0.0.1:8765/ >/dev/null && break; sleep 1; done
-          SLM_R3_SCOPE=lesson-header SLM_R3_ENGINE=chromium node scripts/test-thpt-visual-r3-catalog-browser.cjs >/tmp/r3-owner-chromium.log 2>&1 &
+          SLM_R3_SCOPE=exercise-shell SLM_R3_ENGINE=chromium node scripts/test-thpt-visual-r3-catalog-browser.cjs >/tmp/r3-owner-chromium.log 2>&1 &
           chrome=$!
-          SLM_R3_SCOPE=lesson-header SLM_R3_ENGINE=webkit node scripts/test-thpt-visual-r3-catalog-browser.cjs >/tmp/r3-owner-webkit.log 2>&1 &
+          SLM_R3_SCOPE=exercise-shell SLM_R3_ENGINE=webkit node scripts/test-thpt-visual-r3-catalog-browser.cjs >/tmp/r3-owner-webkit.log 2>&1 &
           webkit=$!
           a=0; b=0
           wait "$chrome" || a=$?
