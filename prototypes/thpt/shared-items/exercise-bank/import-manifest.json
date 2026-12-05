@@ -71,7 +71,7 @@
     "completed_written": 325,
     "placements": 4309,
     "live_routes": 220,
-    "next": "R04 remove duplicate exercise bodies from active manuscripts, preserving sole Written sources; then one R05 integration verification.",
+    "next": "R05 only: verify exact integration HEAD, affected links/D6/alias, generated projections, public behavior and applicable release gates; no separate publication or merge without owner authorization.",
     "historical_authoring_progress": {
       "commit": "7d1db8fc8236df3f6b0fcb53c55ec2667c33690e",
       "path": "prototypes/thpt/shared-items/exercise-bank/import-manifest.json",
@@ -79,7 +79,7 @@
     }
   },
   "global_reconciliation": {
-    "current_checkpoint_key": "r03_canonical_authority_20261205",
+    "current_checkpoint_key": "r04_reference_only_candidate_20261205",
     "r03_canonical_authority_20261205": {
       "status": "CANONICAL_LIVE_R03",
       "evidence": "https://github.com/TMA2015/self-learning-math/pull/1091#issuecomment-7431221605",
@@ -93,11 +93,30 @@
       "commit": "7d1db8fc8236df3f6b0fcb53c55ec2667c33690e",
       "path": "prototypes/thpt/shared-items/exercise-bank/import-manifest.json",
       "blob": "e1f16d106932b28536b8035d97afba278745500d"
+    },
+    "r04_reference_only_candidate_20261205": {
+      "status": "SOURCE_CLEANUP_STAGED_R05_PENDING",
+      "source_cleanup_commit": "61fbd73e58f37291dbe0519882fefd342b9ed957",
+      "draft_pr": "https://github.com/TMA2015/self-learning-math/pull/1164",
+      "changed_active_templates": 118,
+      "topic_templates": 66,
+      "sgk_knowledge_templates": 32,
+      "written_templates": 19,
+      "core_compatibility_templates": 1,
+      "sgk_practice_selfcheck_shells_checked_unchanged": 57,
+      "topic_first_try_refs": 414,
+      "sgk_g10_first_try_refs": 139,
+      "sgk_g11_equivalent_refs": 21,
+      "sgk_g12_equivalent_refs": 1,
+      "written_display_cards": 102,
+      "core_alias_refs": 12,
+      "source_binding_policy": "All 325 Written references retained unchanged; 50 bank-owned, 275 exact original external source blobs; historical AUTHORING locks and receipts unchanged. Legacy runtime metadata inputs preserved, not independent content authority. Candidate canonical consumers fail closed when payload missing or invalid.",
+      "publication": "Not deployed; R05 verification and explicit owner authorization required."
     }
   },
   "pending_review": {
     "scope_warning": "Do not reopen completed AUTHORING or R01/R02; snapshot-scoped evidence remains in Git history.",
-    "release": "R04 source cleanup and obsolete fallback; R05 affected-scope verification and authorized technical publication only."
+    "release": "R04 source cleanup staged in Draft #1164; R05 affected-scope verification and owner-authorized technical publication only."
   },
   "checkpoint_policy": "Follow AGENTS.md and checklist #1091; retain immutable prior authoring snapshot. No new academic verdict, parallel canonical copy or implied future deploy permission.",
   "authoring_snapshot": {
