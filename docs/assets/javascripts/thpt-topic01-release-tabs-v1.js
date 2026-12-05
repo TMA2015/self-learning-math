@@ -917,7 +917,7 @@ function bankMountPractice({first,last,nodes,renderSourceDisclosure}){
   card.append(desc,open);inner.append(card);wrap.append(header,inner);grid.append(wrap);grid.dataset.slmPracticeHub="1";bankPracticeTile(card,open,String(i+1),bankTopic+" · Nhóm "+(i+1),g.title.replace(/^\d+\.\s*/,""),g.items.length);return open;
  });
  const writtenItems=groups.flatMap(g=>g.items).filter(q=>q.record.exercise_type==="WRITTEN");
- if(writtenItems.length){groups.push({title:"Bài tự luận "+bankTopic,items:writtenItems,written:true});buttons.push(bankWrittenTile(grid,bankTopic,writtenItems.length));}
+ if(writtenItems.length){const label="CĐ"+bankTopic.slice(2);groups.push({title:"Bài tự luận "+label,items:writtenItems,written:true});buttons.push(bankWrittenTile(grid,label,writtenItems.length));}
  const dialog=el("dialog","thpt-r4-practice-dialog topic01-practice-dialog topic-w1-practice-dialog");
  dialog.dataset.topicW1Dialog="1";dialog.setAttribute("aria-label","Luyện tập Chuyên đề "+bankTopic.slice(2));
  const bar=el("div","thpt-r4-modal-top"),badge=el("span","thpt-r4-modal-lesson-badge","1"),heading=el("div","thpt-r4-modal-heading"),title=el("h2","");
