@@ -144,7 +144,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           node scripts/test-thpt-release-impact.cjs --prove-r3-accepted-release
-          gh api repos/$GITHUB_REPOSITORY/actions/jobs/145687370596/logs > "$RUNNER_TEMP/r05-first-paint.log"
+          gh api --allow-escape-sequences repos/$GITHUB_REPOSITORY/actions/jobs/145687370596/logs > "$RUNNER_TEMP/r05-first-paint.log"
           grep -F 'PASS GOLDEN FIRST PAINT Chromium: 342' "$RUNNER_TEMP/r05-first-paint.log"
           grep -F 'PASS GOLDEN FIRST PAINT WebKit: 342' "$RUNNER_TEMP/r05-first-paint.log"
           grep -F 'PASS SGK nav 390px: 79 lessons' "$RUNNER_TEMP/r05-first-paint.log"
