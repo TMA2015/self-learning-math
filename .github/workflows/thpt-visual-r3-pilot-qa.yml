@@ -57,8 +57,10 @@ jobs:
           const rx=/<script type="application\/json" id="slm-(?:sgk|cd01|topic)-public-bank">([\s\S]*?)<\/script>/;
           const pages=fs.readdirSync('site/thpt-preview',{recursive:true}).filter(p=>/^(?:sgk\/(?:lop-1[12]\/)?chuong-[ivx]+\/(?:luyen-tap|tu-kiem-tra-chuong)|chuyen-de\/cd(?:0[1-9]|1[0-9]|2[0-2])\/(?:luyen-tap|tu-kiem-tra))\/index\.html$/.test(p));
           assert.equal(pages.length,92);
+          const supplementary=['sgk/lop-11/bo-sung/luyen-tap-trai-nghiem','sgk/lop-11/bo-sung/luyen-tap-on-tap-cuoi-nam','sgk/lop-11/bo-sung/tu-kiem-tra-trai-nghiem','sgk/lop-11/bo-sung/tu-kiem-tra','sgk/lop-12/bo-sung/luyen-tap-trai-nghiem','sgk/lop-12/bo-sung/tu-kiem-tra-trai-nghiem','sgk/lop-12/on-tap-cuoi-nam/luyen-tap','sgk/lop-12/on-tap-cuoi-nam/tu-kiem-tra'];
+          pages.push(...supplementary.map(p=>p+'/index.html'));assert.equal(new Set(pages).size,100);
           for(const p of pages){const old=cp.execFileSync('git',['show','916e5179f3fb85da20154ad4db9bf4aeef2f1634:thpt-preview/'+p],{encoding:'utf8',maxBuffer:32*1024*1024});const next=fs.readFileSync('site/thpt-preview/'+p,'utf8');assert.deepEqual(JSON.parse(next.match(rx)[1]),JSON.parse(old.match(rx)[1]),p)}
-          console.log('PASS exact 92 public exercise bank projections unchanged');
+          console.log('PASS exact 100 public exercise bank projections unchanged');
           NODE
       - name: Actual complete exercise page browser checks
         run: |

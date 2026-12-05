@@ -138,6 +138,79 @@
   if(!sync()){const observer=new MutationObserver(()=>{if(sync())observer.disconnect()});observer.observe(article,{childList:true,subtree:true,attributes:true,attributeFilter:["data-slm-practice-hub","data-slm-r3-end"]});}
   return;
  }
+ // Eight canonical supplementary practice/END pages use the same R3 presentation.
+ // Retain their activity/station tabs and separate role groups; do not invent
+ // an ordinary chapter sequence or merge distinct Written groups.
+ const supplement=/^sgk\/lop-(11|12)\/(bo-sung|on-tap-cuoi-nam)\/(luyen-tap(?:-trai-nghiem|-on-tap-cuoi-nam)?|tu-kiem-tra(?:-trai-nghiem)?)$/.exec(route);
+ if(supplement&&document.getElementById("slm-sgk-public-bank")){
+  const [,grade,unit,part]=supplement,experience=part.endsWith("-trai-nghiem"),practice=part.startsWith("luyen-tap");
+  const is11=grade==="11",scope="Toán "+grade+" · "+(experience?"Trải nghiệm":"Ôn tập cuối năm");
+  const surfaceSelector=is11?'[data-g11-supp-view]':experience?practice?'[data-g12-xp-practice]':'[data-g12-xp-selfcheck]':practice?'[data-g12-ye-practice]':'[data-g12-ye-selfcheck]';
+  const surface=article.querySelector(surfaceSelector);
+  if(!surface)return;
+  const hide=n=>{if(n&&!n.hidden){n.dataset.slmR3ExerciseLegacy="1";n.hidden=true}};
+  const makeLink=(text,href)=>{const a=el("a","slm-r3-exercise-btn",text);a.href=href;return a};
+  const apply=()=>{
+   const grids=[...surface.querySelectorAll(".thpt-r4-practice-card-grid")];
+   const pager=surface.querySelector("[data-slm-r3-end-pager],.g12-xp-end-nav"),question=surface.querySelector("[data-slm-r3-end-question],.g12-xp-end-stage"),actions=surface.querySelector("[data-slm-r3-end-actions],.g12-xp-end-controls");
+   if(practice?(!grids.length||!window.SLMR3PracticePresentation):(!pager||!question||!actions||!question.childElementCount))return false;
+   const title=article.querySelector(":scope > h1");if(!title)return false;
+   article.dataset.slmR3ExercisePage=practice?"practice":"end";article.dataset.slmR3Supplement="1";
+   title.textContent=(practice?"Luyện tập":"Tự kiểm tra")+" · "+scope;title.dataset.slmR3ExerciseTitle="1";
+   const nav=el("nav","slm-r3-exercise-nav");nav.dataset.slmR3ExerciseNav="1";nav.setAttribute("aria-label","Điều hướng "+scope);
+   nav.append(makeLink("Tổng quan","../"));
+   if(experience){
+    nav.append(makeLink("Kiến thức 1",is11?"../trai-nghiem-e01/":"../trai-nghiem-1/"),makeLink("Kiến thức 2",is11?"../trai-nghiem-e02/":"../trai-nghiem-2/"));
+   }else nav.append(makeLink("Kiến thức",is11?"../on-tap-cuoi-nam/":"../tram-on-tap/"));
+   nav.append(makeLink(practice?"Tự kiểm tra":"Luyện tập",practice?(experience?"../tu-kiem-tra-trai-nghiem/":"../tu-kiem-tra/"):(experience?"../luyen-tap-trai-nghiem/":is11?"../luyen-tap-on-tap-cuoi-nam/":"../luyen-tap/")));
+   title.after(nav);
+   surface.dataset.slmR3SuppSurface="1";
+   for(const n of article.querySelectorAll(":scope > .thpt-r4-screen")){
+    if(n===surface||n.contains(surface)){
+     if(n!==surface)n.dataset.slmR3SuppSurface="1";
+     for(const e of n.querySelectorAll(":scope > .thpt-r4-eyebrow,:scope > .thpt-r4-lead,:scope > nav.thpt-r4-lesson-tabs"))hide(e);
+    }else if(n.querySelector(".thpt-r4-eyebrow,.thpt-r4-lead,nav.thpt-r4-lesson-tabs"))hide(n);
+   }
+   for(const n of surface.querySelectorAll(":scope > .thpt-r4-eyebrow,:scope > .g11-supp-section-title,:scope > .g11-supp-local-nav"))hide(n);
+   if(practice){
+    for(const p of surface.querySelectorAll(":scope > p"))if(/^Chọn chủ điểm và thẻ/u.test(p.textContent.trim()))hide(p);
+    for(const grid of grids){
+     const wrap=grid.closest(".thpt-r4-practice-lesson"),header=wrap?.querySelector(":scope > .thpt-r4-practice-lesson-header");
+     if(!header)continue;
+     const number=txt(header,".thpt-r4-lesson-number"),groupTitle=txt(header,"h2");
+     grid.dataset.slmPracticeHub="1";grid.dataset.slmR3SuppGrid="1";
+     for(const card of grid.querySelectorAll(":scope > .thpt-r4-practice-card")){
+      const button=card.querySelector("button.thpt-r4-practice-open"),kind=txt(card,".thpt-r4-practice-card-kind"),count=Number(txt(card,"small").match(/^(\d+) câu/)?.[1]);
+      if(!button||!kind||!count)throw Error("R3_SUPPLEMENT_TILE_INPUT "+route);
+      window.SLMR3PracticePresentation.tile(card,button,number,kind,groupTitle,count);
+      const written=kind==="Tự luận";if(written){card.dataset.slmR3SuppWritten="1";button.textContent="Mở bài tự luận";card.querySelector(".slm-r3-tile-count").textContent=count+" bài";}
+     }
+     header.hidden=false; // legitimate activity/station heading; the tabs retain their original groups.
+    }
+   }else{
+    surface.dataset.slmR3EndSurface="1";surface.dataset.slmR3EndMixed=String(!is11&&!experience);
+    pager.dataset.slmR3EndPager="1";question.dataset.slmR3EndQuestion="1";actions.dataset.slmR3EndActions="1";
+    const progress=pager.previousElementSibling;if(progress)progress.dataset.slmR3EndProgress="1";
+    const steps=[...actions.querySelectorAll("button")].slice(0,2);steps.forEach(b=>b.dataset.slmR3EndStep="1");
+    const submit=[...actions.querySelectorAll("button")].find(b=>/^Final Submit|^Nộp bài/u.test(b.textContent.trim()));if(submit)submit.textContent="Nộp bài";
+    if(is11)for(const p of surface.querySelectorAll(":scope > p"))if(/^Hoàn thành 11 câu rồi nộp bài/u.test(p.textContent.trim()))hide(p);
+    // The G12 XP/YE stage owns its live card. Render only its missing question
+    // number; never rebuild answer/draft/submit handlers.
+    if(!is11){
+     const normalizeQuestion=()=>{
+      const card=question.querySelector(":scope > .g12-xp-end-card");if(!card)return;
+      if(card.querySelector(".g12-xp-question-number,[data-slm-r3-supp-question-number]"))return;
+      const label=progress?.textContent.match(/^Câu \d+/u)?.[0];if(!label)return;
+      const h=el("h3","",label);h.dataset.slmR3SuppQuestionNumber="1";card.prepend(h);
+     };
+     normalizeQuestion();new MutationObserver(normalizeQuestion).observe(question,{childList:true,subtree:true});
+    }
+   }
+   return true;
+  };
+  if(!apply()){const observer=new MutationObserver(()=>{if(apply())observer.disconnect()});observer.observe(surface,{childList:true,subtree:true,attributes:true,attributeFilter:["data-slm-r3-end"]});}
+  return;
+ }
  if(route==="home"){
   const hero=root.querySelector(".thpt-r4-home-hero"),grid=root.querySelector(".thpt-r4-grid"),as=[...grid?.querySelectorAll(":scope > a.thpt-r4-tile")||[]],h=hero?.querySelector("h1");
   if(as.length!==6||!h)return;mark();h.textContent="Hiểu sâu kiến thức. Vững vàng từng chương.";root.prepend(h);hero.remove();

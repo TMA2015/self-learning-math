@@ -54,6 +54,44 @@ try{
     assert.equal(await page.evaluate(()=>localStorage.getItem(window.RoadmapLearnerEvidence.storageKey)),before,route+" no evidence write");
    }
   }
+  // Supplementary public routes have distinct activity/station navigation,
+  // but must use the same page/title, tile and END surface presentation.
+  const suppRoutes=["sgk/lop-11/bo-sung/luyen-tap-trai-nghiem/","sgk/lop-11/bo-sung/luyen-tap-on-tap-cuoi-nam/","sgk/lop-11/bo-sung/tu-kiem-tra-trai-nghiem/","sgk/lop-11/bo-sung/tu-kiem-tra/","sgk/lop-12/bo-sung/luyen-tap-trai-nghiem/","sgk/lop-12/bo-sung/tu-kiem-tra-trai-nghiem/","sgk/lop-12/on-tap-cuoi-nam/luyen-tap/","sgk/lop-12/on-tap-cuoi-nam/tu-kiem-tra/"];
+  for(const route of suppRoutes){
+   assert((await page.goto(new URL("thpt-preview/"+route,base).href,{waitUntil:"domcontentloaded"}))?.ok(),route);
+   const practice=route.includes("/luyen-tap"),title=page.locator("[data-slm-r3-exercise-title]"),surface=page.locator(practice?"[data-slm-r3-supp-grid]:visible":"[data-slm-r3-end-surface]").first();
+   await title.waitFor({state:"visible"});await surface.waitFor({state:"visible"});
+   for(const theme of ["default","slate"]){
+    await page.locator("body").evaluate((n,t)=>n.setAttribute("data-md-color-scheme",t),theme);
+    await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+    const g=await page.evaluate(practice=>{
+     const a=document.querySelector("[data-slm-r3-supplement]"),title=a.querySelector("[data-slm-r3-exercise-title]"),nav=a.querySelector("[data-slm-r3-exercise-nav]"),shown=n=>n.getClientRects().length&&n.getBoundingClientRect().height>0,r=n=>n.getBoundingClientRect();
+     const grids=[...a.querySelectorAll("[data-slm-r3-supp-grid]")].filter(shown);
+     const cards=grids.flatMap(grid=>[...grid.querySelectorAll("[data-slm-practice-tile]")].filter(shown).map(c=>{const b=c.querySelector("button"),cs=getComputedStyle(c);return {w:r(c).width,grid:r(grid).width,written:c.hasAttribute("data-slm-r3-supp-written"),button:r(b).height,padding:cs.paddingTop,right:r(c).right-r(b).right,overflow:c.scrollWidth>c.clientWidth+2}}));
+     const end=a.querySelector("[data-slm-r3-end-surface]"),pager=end?.querySelector("[data-slm-r3-end-pager]"),question=end?.querySelector("[data-slm-r3-end-question]"),actions=end?.querySelector("[data-slm-r3-end-actions]"),submit=actions&&[...actions.querySelectorAll("button")].find(b=>b.textContent.trim()==="Nộp bài");
+     return {title:title.textContent,headingBottom:r(title).bottom,navTop:r(nav).top,navBottom:r(nav).bottom,navLinks:[...nav.children].map(n=>({height:r(n).height,href:n.href})),headings:[...a.querySelectorAll("h1")].filter(shown).length,eyebrows:[...a.querySelectorAll(".thpt-r4-eyebrow")].filter(shown).length,overflow:document.documentElement.scrollWidth>innerWidth+2,cards,grids:grids.length,end:end&&pager&&question&&actions&&submit?{border:getComputedStyle(end).borderTopWidth,pagerTop:r(pager).top,pagerBottom:r(pager).bottom,questionTop:r(question).top,questionBottom:r(question).bottom,actionsTop:r(actions).top,submitY:r(submit).top,steps:[...actions.querySelectorAll("[data-slm-r3-end-step]")].map(b=>r(b).bottom),badges:question.querySelectorAll("[data-slm-r3-answer-badge]").length,options:question.querySelectorAll("[data-slm-answer-layout]>label").length}:null};
+    },practice);
+    const msg=JSON.stringify({route,engine,width,theme,g});
+    assert(g.headings===1&&g.eyebrows===0&&!g.overflow&&g.headingBottom<=g.navTop+1&&g.navLinks.every(x=>x.href&&x.height>=41.5),msg);
+    if(practice){assert(g.grids>0&&g.cards.length>=2,msg);for(const c of g.cards)assert(Math.abs(c.w-(c.written||width<=760?c.grid:(c.grid-14)/2))<2&&c.padding==="16px"&&!c.overflow&&Math.abs(c.button-42)<2&&Math.abs(c.right-17)<2,msg);}
+    else assert(g.end&&g.end.border==="0px"&&g.navBottom<=g.end.pagerTop+1&&g.end.pagerBottom<=g.end.questionTop+1&&g.end.questionBottom<=g.end.actionsTop+1&&g.end.steps.length===2&&g.end.submitY>=Math.max(...g.end.steps)-1&&g.end.badges===g.end.options,msg);
+   }
+   if(engine==="chromium"&&width===820){
+    const before=await page.evaluate(()=>localStorage.getItem(window.RoadmapLearnerEvidence.storageKey));
+    if(practice){
+     const first=surface.locator("[data-slm-practice-tile] button").first();await first.click();const dialog=page.locator("dialog[open]");await dialog.waitFor({state:"visible"});
+     await dialog.locator("[data-thpt-canonical-item]:visible,[data-canonical-item]:visible").first().waitFor({state:"visible"});
+     await page.keyboard.press("Escape");await dialog.waitFor({state:"hidden"});
+     const written=surface.locator("[data-slm-r3-supp-written] button").first();if(await written.count()){await written.click();await dialog.waitFor({state:"visible"});await page.keyboard.press("Escape");await dialog.waitFor({state:"hidden"});}
+    }else{
+     const q=surface.locator("[data-slm-r3-end-question]"),labels=q.locator("[data-slm-answer-layout]>label"),pager=surface.locator("[data-slm-r3-end-pager]>button");
+     if(await labels.count()){await labels.first().click();assert(await labels.first().locator("input").evaluate(n=>n.checked));await pager.nth(1).click();await pager.first().click();assert(await labels.first().locator("input").evaluate(n=>n.checked),route+" response retained");}
+     await surface.locator("[data-slm-r3-end-actions]>button").filter({hasText:/^Nộp bài$/}).click();assert.equal(await surface.locator("[data-cd01-bank-review]:visible,.g12-ye-reveal:visible").count(),0,route+" no premature review");
+    }
+    assert.equal(await page.evaluate(()=>localStorage.getItem(window.RoadmapLearnerEvidence.storageKey)),before,route+" no evidence write");
+   }
+  }
+  console.log("PASS R3 supplementary exercise surfaces "+engine+" "+width+" routes="+suppRoutes.length);
   assert.deepEqual(errors,[]);console.log("PASS R3 complete exercise page "+engine+" "+width+" routes="+selected.length);continue;
  }
  if(process.env.SLM_R3_SCOPE==="lesson-header"){
