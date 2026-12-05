@@ -20,14 +20,11 @@
 
     <span id="thpt-g10-chiv-try16" data-thpt-first-try-id="THPT-G10-CHIV-TRY16" data-outcome-id="G10-B10-VECTOR_COORDS" data-thpt-help-ref="HELP-G10-B10-01"></span>
 
-    **Em vận dụng.** Cho A(-3;2), B(2;-1). Tìm tọa độ \(\overrightarrow{AB}\) và \(\overrightarrow{BA}\).
+    **Em vận dụng.**
 
     ??? question "Em tự mở đối chiếu sau khi đã thử làm"
 
-        **Kết quả:** \(\overrightarrow{AB}=(5;-3)\), \(\overrightarrow{BA}=(-5;3)\).
-
-        **Vì sao:** 2−(−3)=5 và −1−2=−3. Đảo điểm đầu/cuối làm vectơ đối.
-
+        <span data-slm-exercise-ref="THPT-G10-CHIV-TRY16" hidden></span>
 
     <a id="HELP-G10-B10-01" aria-hidden="true"></a>
     <span id="help-g10-b10-01" data-thpt-help-id="HELP-G10-B10-01" hidden></span>
@@ -45,56 +42,44 @@
 
     <span id="thpt-g10-chiv-try17" data-thpt-first-try-id="THPT-G10-CHIV-TRY17" data-outcome-id="G10-B10-OPERATIONS" data-thpt-help-ref="HELP-G10-B10-01"></span>
 
-    **Em vận dụng.** \(\vec u=(2;-1)\), \(\vec v=(-1;3)\). Tính \(2\vec u-\vec v\).
+    **Em vận dụng.**
 
     ??? question "Em tự mở đối chiếu sau khi đã thử làm"
 
-        **Kết quả:** \((5;-5)\).
-
-        **Vì sao:** \(2\vec u=(4;-2)\); trừ \(\vec v=(-1;3)\) theo từng thành phần: \(2\vec u-\vec v=(4-(-1);-2-3)=(5;-5)\).
-
+        <span data-slm-exercise-ref="THPT-G10-CHIV-TRY17" hidden></span>
 
     **Kiểm lỗi dùng chung:** [Xem hướng dẫn tự sửa](#HELP-G10-B10-01).
     **Một độ dài, không phải hai chặng:** nếu đi \(3\) ô sang Đông rồi \(4\) ô lên Bắc thì đường đi theo lưới dài \(7\) ô, nhưng khoảng cách nối đầu–cuối là cạnh huyền tam giác vuông, chỉ dài \(5\) ô. Định lí Pythagore giải thích vì sao **độ dài vectơ** cần căn của tổng bình phương hai thành phần.
 
     <span id="thpt-g10-chiv-try18" data-thpt-first-try-id="THPT-G10-CHIV-TRY18" data-outcome-id="G10-B10-NORM_DISTANCE" data-thpt-help-ref="HELP-G10-B10-01"></span>
 
-    **Em vận dụng.** Cho A(1;2), B(4;6). Khoảng cách AB là 7 hay 5 đơn vị?
+    **Em vận dụng.**
 
     ??? question "Em tự mở đối chiếu sau khi đã thử làm"
 
-        **Kết quả:** 5 đơn vị.
-
-        **Vì sao:** \(\overrightarrow{AB}=(3;4)\), nên \(AB=|\overrightarrow{AB}|=\sqrt{3^2+4^2}=5\). 7 là tổng chặng theo hai trục, không phải khoảng cách thẳng.
-
+        <span data-slm-exercise-ref="THPT-G10-CHIV-TRY18" hidden></span>
 
     **Kiểm lỗi dùng chung:** [Xem hướng dẫn tự sửa](#HELP-G10-B10-01).
     **Nhìn hai thành phần để xét hướng:** \((2;1)\) và \((6;3)\) có cùng một hệ số nhân \(3\) ở cả hai tọa độ. Nếu một thành phần không cùng tỉ lệ, hai vectơ khác không không cùng phương. Không bao giờ chia cho một thành phần bằng \(0\) để “tìm tỉ số”.
 
     <span id="thpt-g10-chiv-try19" data-thpt-first-try-id="THPT-G10-CHIV-TRY19" data-outcome-id="G10-B10-COLLINEAR_COORDS" data-thpt-help-ref="HELP-G10-B10-02"></span>
 
-    **Em vận dụng.** Với \(\vec u=(2;1)\), \(\vec v=(6;3)\), \(\vec w=(6;4)\). Vectơ nào cùng phương với u (biết cả ba đều khác 0)?
+    **Em vận dụng.**
 
     ??? question "Em tự mở đối chiếu sau khi đã thử làm"
 
-        **Kết quả:** Chỉ \(\vec v\) cùng phương với \(\vec u\), vì \(\vec v=3\vec u\); \(\vec w\) không cùng phương.
-
-        **Vì sao:** Cặp (6,4) có tỉ số x=3 nhưng y=4, không thể tìm cùng k cho hai tọa độ.
-
+        <span data-slm-exercise-ref="THPT-G10-CHIV-TRY19" hidden></span>
 
     **Kiểm lỗi dùng chung:** [Xem hướng dẫn tự sửa](#HELP-G10-B10-02).
     **Trung bình tọa độ có ý nghĩa gì?** Trung điểm cân bằng hai đầu mút; trọng tâm tam giác cân bằng ba đỉnh. Ta lấy trung bình **riêng từng trục** chứ không lấy trung bình độ dài hay lẫn các trục.
 
     <span id="thpt-g10-chiv-try20" data-thpt-first-try-id="THPT-G10-CHIV-TRY20" data-outcome-id="G10-B10-MIDPOINT_CENTROID" data-thpt-help-ref="HELP-G10-B10-02"></span>
 
-    **Em vận dụng.** Cho A(-2;4), B(4;0), C(1;5). Tính trung điểm M của AB và trọng tâm G của ABC.
+    **Em vận dụng.**
 
     ??? question "Em tự mở đối chiếu sau khi đã thử làm"
 
-        **Kết quả:** \(M=(1;2)\), \(G=(1;3)\).
-
-        **Vì sao:** M: ((−2+4)/2;(4+0)/2)=(1;2); G: ((−2+4+1)/3;(4+0+5)/3)=(1;3).
-
+        <span data-slm-exercise-ref="THPT-G10-CHIV-TRY20" hidden></span>
 
     <a id="HELP-G10-B10-02" aria-hidden="true"></a>
     <span id="help-g10-b10-02" data-thpt-help-id="HELP-G10-B10-02" hidden></span>
@@ -114,14 +99,11 @@
 
     <span id="thpt-g10-chiv-try-river-tr01" data-thpt-first-try-id="THPT-G10-CHIV-TRY-RIVER-TR01" data-outcome-id="G10-B10-OPERATIONS" data-thpt-help-ref="HELP-G10-CHIV-RIVER-TR01"></span>
 
-    **Vận dụng 6 — tự thử:** Sông rộng \(60\,\mathrm m\), dòng chảy đều \(3\,\mathrm{m/s}\) về Đông. Ca nô chạy \(5\,\mathrm{m/s}\) so với nước, lái thẳng Bắc. Ca nô trôi bao nhiêu mét về Đông khi tới bờ bên kia? Đặt hai thành phần theo trục trước khi tính.
+    **Vận dụng 6 — tự thử:**
 
     ??? question "Tự mở đối chiếu sau khi đã thử làm"
 
-        **Kết quả:** Trôi \(36\,\mathrm m\) về Đông.
-
-        **Vì sao:** vận tốc theo bờ \(\vec v_{\mathrm{bờ}}=(3;5)\,\mathrm{m/s}\). Thành phần hướng Bắc \(5\,\mathrm{m/s}\) quyết định thời gian \(t=60/5=12\,\mathrm s\); do đó độ trôi ngang \(3\cdot12=36\,\mathrm m\). Độ lớn vận tốc thực \(\sqrt{34}\,\mathrm{m/s}\) **không phải** thành phần qua sông; không lấy \(60/\sqrt{34}\).
-
+        <span data-slm-exercise-ref="THPT-G10-CHIV-TRY-RIVER-TR01" hidden></span>
 
     <a id="HELP-G10-CHIV-RIVER-TR01" aria-hidden="true"></a>
     <span id="help-g10-chiv-river-tr01" data-thpt-help-id="HELP-G10-CHIV-RIVER-TR01"></span>

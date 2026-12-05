@@ -35,57 +35,51 @@ Hãy tự giải đủ **12 câu** trước khi mở phần **Đối chiếu** �
 
 <!-- PUBLIC_REPLAY_ONLY: THPT-G10-B05-C01; OUTCOME: TOP12-O01; NO_RD1; NO_MASTERY -->
 
-**Câu 1.** Giá trị của \(\cos120^\circ\) là bao nhiêu?
-
-**Lựa chọn:** A. \(\frac12\) | B. \(-\frac12\) | C. \(\frac{\sqrt3}{2}\) | D. \(-\frac{\sqrt3}{2}\)
+<!-- SLM_EXERCISE_REF: THPT-G10-B05-C01; COLLECTION: TOPIC:CD12:SELF_CHECK -->
 
 <!-- PUBLIC_REPLAY_ONLY: THPT-G10-B05-P02; OUTCOME: TOP12-O04; NO_RD1; NO_MASTERY -->
 
-**Câu 2.** Cho góc tù \(\alpha\) với \(\cos\alpha=-\frac35\). Tính \(\sin\alpha\) và \(\tan\alpha\).
+<!-- SLM_EXERCISE_REF: THPT-G10-B05-P02; COLLECTION: TOPIC:CD12:PRACTICE -->
 
 <!-- PUBLIC_REPLAY_ONLY: THPT-G10-B05-P05; OUTCOME: TOP12-O02; NO_RD1; NO_MASTERY -->
 
-**Câu 3.** Trong \([0^\circ;180^\circ]\), có những góc nào thỏa \(\sin\alpha=\frac{\sqrt3}2\)?
-
-**Lựa chọn:** A. Chỉ 60° | B. Chỉ 120° | C. 60° và 120° | D. 30° và 150°
+<!-- SLM_EXERCISE_REF: THPT-G10-B05-P05; COLLECTION: TOPIC:CD12:SELF_CHECK -->
 
 <!-- PUBLIC_REPLAY_ONLY: THPT-TOP12-P01; OUTCOME: TOP12-O04; NO_RD1; NO_MASTERY -->
 
-**Câu 4.** Góc tù \(\alpha\) có \(\cos\alpha=-\frac5{13}\). Tính \(\sin\alpha\) và \(\tan\alpha\); giải thích việc chọn dấu.
+<!-- SLM_EXERCISE_REF: THPT-TOP12-P01; COLLECTION: TOPIC:CD12:SELF_CHECK -->
 
 <!-- PUBLIC_REPLAY_ONLY: THPT-G10-B06-C01; OUTCOME: TOP12-O05; NO_RD1; NO_MASTERY -->
 
-**Câu 5.** Trong tam giác ABC có \(b=5,c=7,A=60^\circ\). Tính \(a\).
-
-**Lựa chọn:** A. \(\sqrt{39}\) | B. \(\sqrt{74}\) | C. \(\sqrt{109}\) | D. \(\sqrt{14}\)
+<!-- SLM_EXERCISE_REF: THPT-G10-B06-C01; COLLECTION: TOPIC:CD12:SELF_CHECK -->
 
 <!-- PUBLIC_REPLAY_ONLY: THPT-G10-B06-P03; OUTCOME: TOP12-O06; NO_RD1; NO_MASTERY -->
 
-**Câu 6.** Tam giác ABC có \(A=30^\circ,B=60^\circ,c=8\). Tính \(a,b\).
+<!-- SLM_EXERCISE_REF: THPT-G10-B06-P03; COLLECTION: TOPIC:CD12:PRACTICE -->
 
 <!-- PUBLIC_REPLAY_ONLY: THPT-TOP12-P06; OUTCOME: TOP12-O08; NO_RD1; NO_MASTERY -->
 
-**Câu 7.** Biết \(A=30^{\circ}, a=6, b=10\). Có bao nhiêu tam giác khác nhau thỏa dữ kiện? Nêu hai giá trị khả dĩ của B theo biểu thức arcsin.
+<!-- SLM_EXERCISE_REF: THPT-TOP12-P06; COLLECTION: TOPIC:CD12:SELF_CHECK -->
 
 <!-- PUBLIC_REPLAY_ONLY: THPT-TOP12-P07; OUTCOME: TOP12-O08; NO_RD1; NO_MASTERY -->
 
-**Câu 8.** \(A=30^{\circ}, a=3, b=7\). Hãy kiểm chứng có tồn tại tam giác ABC hay không.
+<!-- SLM_EXERCISE_REF: THPT-TOP12-P07; COLLECTION: TOPIC:CD12:PRACTICE -->
 
 <!-- PUBLIC_REPLAY_ONLY: THPT-G10-B06-P04; OUTCOME: TOP12-O10; NO_RD1; NO_MASTERY -->
 
-**Câu 9.** Tam giác có ba cạnh \(a=7,b=8,c=9\). Tính \(\cos C\) và diện tích \(S\).
+<!-- SLM_EXERCISE_REF: THPT-G10-B06-P04; COLLECTION: TOPIC:CD12:PRACTICE -->
 
 <!-- PUBLIC_REPLAY_ONLY: THPT-TOP12-P10; OUTCOME: TOP12-O11; NO_RD1; NO_MASTERY -->
 
-**Câu 10.** Hai điểm A,B cách nhau 80 m; cùng nhìn C sao cho \(A=30^{\circ},B=45^{\circ}\) là các góc **trong** của tam giác ABC. Tìm BC và AC dưới dạng căn thức chính xác.
+<!-- SLM_EXERCISE_REF: THPT-TOP12-P10; COLLECTION: TOPIC:CD12:SELF_CHECK -->
 
 <!-- PUBLIC_REPLAY_ONLY: THPT-TOP12-W02; OUTCOME: TOP12-O11; NO_RD1; NO_MASTERY -->
 
-**Câu 11.** AB dài 120 m; A,B đo được các góc trong \(A=45^{\circ},B=75^{\circ}\) đến C. Tính C, BC, AC; nêu đơn vị và vì sao dùng định lí sin.
+<!-- SLM_EXERCISE_REF: THPT-TOP12-W02; COLLECTION: TOPIC:CD12:PRACTICE -->
 
 <!-- PUBLIC_REPLAY_ONLY: THPT-TOP12-W03; OUTCOME: TOP12-O08; NO_RD1; NO_MASTERY -->
 
-**Câu 12.** Trong tam giác ABC, biết \(A=30^{\circ}, a=8,b=10\). Chứng minh rằng dữ kiện cho hai tam giác khác nhau; mô tả cách tìm C cho mỗi tam giác.
+<!-- SLM_EXERCISE_REF: THPT-TOP12-W03; COLLECTION: TOPIC:CD12:PRACTICE -->
 
 <!-- AUTHORING_ONLY_NOT_FOR_STUDENT_VIEW: public selfcheck reuses canonical item IDs; answers remain in voluntary Practice reveals; no RD1. -->
 

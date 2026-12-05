@@ -61,16 +61,12 @@ Ta xét dãy \(u_n=2+\frac1n\) với \(n\) nguyên dương. Mọi số hạng đ
 
 **Lời giải.** Khoảng cách \(|v_n-4|=\frac2n\). Với bất kỳ \(\varepsilon>0\), lấy \(N\) nguyên lớn hơn \(\frac2\varepsilon\); mọi \(n\ge N\) đều cho \(\frac2n&lt;\varepsilon\), nên \(v_n\to4\). Không số hạng nào bằng \(4\) vì \(\frac2n>0\) khi \(n\ge1\).
 
-**Vận dụng** Với \(v_n=1+\frac3n\), \(n\ge1\), dãy tiến tới số nào? Giải thích bằng khoảng cách.
+**Vận dụng**
+
+
+<!-- SLM_EXERCISE_REF: THPT-TOP08-KFT01; COLLECTION: TOPIC:CD08:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-Giới hạn bằng 1 vì \(|v_n-1|=\frac3n\to0\). Nếu em cho rằng giới hạn phải là một số hạng, hãy thử giải \(1+\frac3n=1\) để thấy không có \(n\) hữu hạn nào thỏa, dù dãy vẫn tiến tới 1.
-
-
-**Kiểm lỗi**
-
-Nếu em cho rằng giới hạn phải là một số hạng của dãy, đọc lại **Kiến thức 1.1** rồi giải **Bài 1** và **Bài 3** trong Luyện tập. Tách điều kiện chỉ số nguyên dương khỏi việc khoảng cách tới giá trị giới hạn tiến về 0.
 
 </details>
 
@@ -90,18 +86,12 @@ Chẳng hạn, \(v_n=-n^2\) với \(n\ge1\) đi về \(-\infty\) vì với mọi
 
 **Lời giải.** Với \(a_n\), luôn có \(a_n\ge n-1\); khi \(n\) đủ lớn thì \(a_n\) vượt mọi ngưỡng dương, vậy \(a_n\to+\infty\) dù có thành phần đổi dấu. Với \(b_n\), hai dãy con chẵn và lẻ bằng \(1\) và \(-1\), nên không có giới hạn chung hay giới hạn vô cực có dấu.
 
-**Vận dụng** So sánh hành vi của \(u_n=n^2\) và \(w_n=(-1)^n n\), \(n\ge1\). Dãy nào tiến đến \(+\infty\)?
+**Vận dụng**
+
+
+<!-- SLM_EXERCISE_REF: THPT-TOP08-KFT02; COLLECTION: TOPIC:CD08:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-Dãy \(u_n\to+\infty\), vì với mỗi \(M>0\), mọi \(n>\sqrt M\) cho \(n^2>M\). Dãy \(w_n\) có các số hạng chẵn \(2,4,6,\ldots\) tiến tới \(+\infty\), còn các số hạng lẻ \(-1,-3,-5,\ldots\) tiến tới \(-\infty\); không có giới hạn chung. Không bị chặn không đồng nghĩa với tiến tới vô cực có một dấu.
-
-Nếu viết 'vô hạn' cho \((-1)^n\), hãy liệt kê các số hạng chẵn và lẻ rồi xét giới hạn từng dãy con.
-
-
-**Kiểm lỗi**
-
-Nếu em cho rằng mọi dãy không hội tụ hữu hạn đều tiến ra vô cực có dấu, đọc lại **Kiến thức 1.2**, làm **Bài 4** (dao động chẵn/lẻ), **Bài 5** (tiến −∞) rồi **Bài 6** (dãy con có hai giới hạn khác nhau).
 
 </details>
 
@@ -121,18 +111,12 @@ Quy tắc kẹp về 0: nếu \(|u_n|\le v_n\) với mọi \(n\) đủ lớn và
 
 **Lời giải.** Vì \(|-\frac35|=\frac35&lt;1\), độ lớn \((\frac35)^n\to0\), nên \((-\frac35)^n\to0\) dù luân phiên dấu. Ngược lại \((-1)^n\) có độ lớn luôn bằng \(1\), hai dãy con trái dấu, không hội tụ.
 
-**Vận dụng** \(\lim_{n\to\infty}(\frac32)^n\) là gì?
+**Vận dụng**
+
+
+<!-- SLM_EXERCISE_REF: THPT-TOP08-KFT03; COLLECTION: TOPIC:CD08:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-\(+\infty\) vì \(\frac32>1\) và lũy thừa tăng vượt mọi ngưỡng.
-
-Nếu nhầm \(q\) âm với không hội tụ, so \((-\frac14)^n\) và \((-1)^n\) qua \(|q|\).
-
-
-**Kiểm lỗi**
-
-Nếu nhầm lũy thừa cơ số âm có độ lớn nhỏ hơn 1 với dãy dao động không hội tụ, đọc **Kiến thức 1.3** rồi giải **Bài 7** và so sánh **Bài 4**. Hãy xét \(|q|^n\) trước, sau đó mới xét dấu.
 
 </details>
 
@@ -168,18 +152,12 @@ Cùng phương pháp, \(\frac{2n+1}{n^2+1}\to0\), vì chia cho \(n^2\) cho tử 
 
 **Lời giải.** Chia cả tử và mẫu cho \(n^2\): \(\frac{5-\frac1n+\frac2{n^2}}{2+\frac3{n^2}}\to\frac52\). Mẫu mới tiến tới \(2\ne0\), nên quy tắc giới hạn của thương được phép áp dụng.
 
-**Vận dụng** \(\lim_{n\to\infty}\frac{4n+3}{2n-1}\) bằng bao nhiêu?
+**Vận dụng**
+
+
+<!-- SLM_EXERCISE_REF: THPT-TOP08-KFT04; COLLECTION: TOPIC:CD08:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-2, vì chia cho \(n\) cho \(\frac{4+\frac3n}{2-\frac1n}\to2\).
-
-Nếu thế '\(n=\infty\)', hãy thực hiện phép chia \(n^k\) để chuyển sang giới hạn có thể tính.
-
-
-**Kiểm lỗi**
-
-Nếu lấy các hệ số khác bậc hoặc thế máy móc \(n=\infty\), đọc lại **Kiến thức 1.4**, làm **Bài 11** và **Bài 12**: chia đúng lũy thừa bậc cao nhất và kiểm mẫu giới hạn khác 0.
 
 </details>
 
@@ -201,18 +179,12 @@ Chẳng hạn, \(10+5+2{,}5+\cdots\) có \(a=10,\ q=\frac12\); \(S_n=20(1-(\frac
 
 **Lời giải.** Đây là cấp số nhân với \(a=8,\ q=-\frac12\) và \(|q|&lt;1\). Tổng vô hạn là \(S_\infty=\frac8{1+\frac12}=\frac{16}3\). Hai số hạng đầu có tổng \(S_2=8-4=4\); phần dư có dấu \(S_\infty-S_2=\frac43\), đúng công thức \(R_2=\frac{8(-\frac12)^2}{1+\frac12}=\frac43\).
 
-**Vận dụng** \(6+2+\frac23+\cdots\) có tổng vô hạn bao nhiêu?
+**Vận dụng**
+
+
+<!-- SLM_EXERCISE_REF: THPT-TOP08-KFT05; COLLECTION: TOPIC:CD08:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-9, vì \(q=\frac13\) và \(S=\frac6{1-\frac13}=9\).
-
-Nếu \(a\ne0\) và \(q=1\) hoặc \(q=-1\), hãy xét giới hạn của số hạng trước: nó không về 0.
-
-
-**Kiểm lỗi**
-
-Nếu áp dụng tổng cấp số nhân vô hạn khi \(|q|\ge1\) hoặc nhầm dấu phần dư, đọc lại **Kiến thức 1.5**, giải **Bài 16** và **Bài 18**; thử thêm **Bài 19** để kiểm điều kiện sai số nghiêm ngặt.
 
 </details>
 
@@ -238,18 +210,12 @@ Chẳng hạn, \(f(x)=\frac{x^2-5x+6}{x-2}\) với \(x\ne2\). Tử là \((x-2)(x
 
 **Lời giải.** Với \(x\ne7\), \(x^2-49=(x-7)(x+7)\), nên \(f(x)=x+7\). Do đó giới hạn tại \(7\) là \(14\). Tuy vậy \(f(7)\) vẫn không xác định trong hàm gốc, vì phép khử chỉ hợp lệ ở các \(x\ne7\).
 
-**Vận dụng** \(\lim_{x\to0}\frac{x(x-4)}x\) (\(x\ne0\)) bằng bao nhiêu?
+**Vận dụng**
+
+
+<!-- SLM_EXERCISE_REF: THPT-TOP08-KFT06; COLLECTION: TOPIC:CD08:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-\(-4\) do biểu thức rút còn \(x-4\) trên miền \(x\ne0\).
-
-Nếu gọi \(\frac00\) là giới hạn, xem hai hàm \(\frac{x-2}{x-2}\) và \(\frac{2(x-2)}{x-2}\), cùng thế \(\frac00\) nhưng có giới hạn 1 và 2.
-
-
-**Kiểm lỗi**
-
-Nếu coi dạng \(\frac00\) là đáp số hoặc tự gán giá trị của hàm tại điểm cấm, đọc **Kiến thức 2.1**, làm **Bài 21** và **Bài 22**. Chỉ rút gọn trên lân cận bỏ điểm rồi mới tính giới hạn.
 
 </details>
 
@@ -267,18 +233,12 @@ Chẳng hạn, \(f(x)=x+2\) nếu \(x&lt;0\); \(f(x)=2x+1\) nếu \(x\ge0\). Khi
 
 **Lời giải.** Từ trái dùng nhánh \(x+3\), được \(4\); từ phải dùng \(x^2+1\), được \(2\). Hai phía khác nhau nên giới hạn hai phía tại \(1\) không tồn tại, dù \(f(1)=2\) xác định. Hình nhảy ở bài sau có điểm nhảy ở \(0\), không phải ví dụ này.
 
-**Vận dụng** \(\lim_{x\to0^-}\frac{|x|}{x}\) và \(\lim_{x\to0^+}\frac{|x|}{x}\) bằng gì?
+**Vận dụng**
+
+
+<!-- SLM_EXERCISE_REF: THPT-TOP08-KFT07; COLLECTION: TOPIC:CD08:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-−1 và +1, nên giới hạn hai phía không tồn tại.
-
-Nếu chỉ thế nhánh \(x\ge0\) tại 0, hãy vẽ hai mũi tên tiến vào 0 từ hai phía.
-
-
-**Kiểm lỗi**
-
-Nếu dùng cùng một nhánh của hàm cho cả trái và phải, đọc lại **Kiến thức 2.2**, làm **Bài 24** rồi **Bài 25**. Tính hai giới hạn một phía riêng; chỉ ghép thành giới hạn hai phía khi chúng bằng nhau.
 
 </details>
 
@@ -304,18 +264,12 @@ Xét ví dụ: \(f(x)=\frac1{x-5}\): \(x\to5^-\) thì mẫu âm nhỏ về độ
 
 **Lời giải.** Gần \(3\), tử \(x-4\) âm và gần \(-1\). Từ trái, mẫu \(x-3&lt;0\) rất nhỏ nên \(f(x)\to+\infty\); từ phải, mẫu dương rất nhỏ nên \(f(x)\to-\infty\). Không nhập hai giới hạn khác dấu thành một kết quả hữu hạn.
 
-**Vận dụng** \(\lim_{x\to3^-}\frac1{3-x}\) là gì?
+**Vận dụng**
+
+
+<!-- SLM_EXERCISE_REF: THPT-TOP08-KFT08; COLLECTION: TOPIC:CD08:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-\(+\infty\) vì \(3-x\) tiến 0 từ phía dương.
-
-Nếu cứ thấy mẫu tiến tới 0 là tự kết luận \(+\infty\), thử \(x=2{,}99\) (từ trái 3) và \(x=3{,}01\) (từ phải 3) để kiểm: \(3-x\) lần lượt dương và âm, nên hai phía có dấu giới hạn khác nhau.
-
-
-**Kiểm lỗi**
-
-Nếu thấy mẫu về 0 rồi tự kết luận \(+\infty\), đọc **Kiến thức 2.3**, làm **Bài 27** và **Bài 29**. Lập bảng dấu tử/mẫu theo từng phía; đừng kết luận theo mẫu số bằng 0 ở đúng điểm.
 
 </details>
 
@@ -339,18 +293,12 @@ Chẳng hạn, \(\lim_{x\to-\infty}\frac{2x^2+5x}{5x^2-1}=\lim_{x\to-\infty}\fra
 
 Nếu tử thấp bậc hơn mẫu, chẳng hạn \(\frac{x+2}{x^2+1}\), chia cho \(x^2\) cho giới hạn 0. Nếu tử cao hơn mẫu, \(\frac{x^3}{x^2+1}=\frac{x}{1+\frac1{x^2}}\) tiến tới \(+\infty\) khi \(x\to+\infty\), nhưng tới \(-\infty\) khi \(x\to-\infty\).
 
-**Vận dụng** Tính \(\lim_{x\to+\infty}\frac{-3x^3+1}{x^3+4}\) và \(\lim_{x\to-\infty}\frac{2x^3}{x^2+1}\).
+**Vận dụng**
+
+
+<!-- SLM_EXERCISE_REF: THPT-TOP08-KFT09; COLLECTION: TOPIC:CD08:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-Giới hạn thứ nhất bằng \(-3\) khi chia cả tử và mẫu cho \(x^3\). Giới hạn thứ hai bằng \(-\infty\), vì \(\frac{2x^3}{x^2+1}=\frac{2x}{1+\frac1{x^2}}\), mẫu tiến tới 1 còn tử tiến tới \(-\infty\).
-
-Nếu giữ dấu 'x âm' ở mọi hạng, tách \(x^2\) và \(x^3\) ra để so dấu của từng lũy thừa.
-
-
-**Kiểm lỗi**
-
-Nếu dùng dấu của x thay cho dấu của \(x^2\), hoặc chọn sai bậc chia, đọc lại **Kiến thức 2.4**, làm **Bài 31** và **Bài 32**; kiểm riêng x tiến \(+\infty\) và \(-\infty\).
 
 </details>
 
@@ -368,18 +316,12 @@ Chẳng hạn, \(\frac{x^2-7x+12}{x-3}\) có tử \((x-3)(x-4)\); với \(x\ne3\
 
 **Lời giải.** Tử \((x+2)(x+3)\). Với \(x\ne-2\), phân thức bằng \(x+3\), do đó giới hạn tại \(-2\) là \(1\). Dạng \(\frac00\) ban đầu chỉ báo cần biến đổi, không phải đáp án.
 
-**Vận dụng** \(\lim_{x\to6}\frac{x^2-36}{x-6}\) bằng gì?
+**Vận dụng**
+
+
+<!-- SLM_EXERCISE_REF: THPT-TOP08-KFT10; COLLECTION: TOPIC:CD08:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-12, vì tử là \((x-6)(x+6)\) và \(x\ne6\).
-
-Nếu viết \(\frac00\) như đáp số hoặc nhầm giới hạn với giá trị hàm tại \(x=6\), hãy trở lại lân cận bỏ điểm \(x=6\); phân thức gốc không xác định ở đúng điểm ấy.
-
-
-**Kiểm lỗi**
-
-Nếu khử nhân tử chung ngay tại điểm cấm rồi kết luận hàm gốc được định nghĩa ở đó, đọc **Kiến thức 2.5**, làm **Bài 33** và **Bài 34**. Phép khử chỉ đúng trên lân cận bỏ điểm; giới hạn không phải giá trị hàm tại điểm ấy.
 
 </details>
 
@@ -397,18 +339,12 @@ Chẳng hạn, \(\lim_{x\to0}\frac{\sqrt{x+16}-4}{x}\): nhân liên hợp \(\sqr
 
 **Lời giải.** Trong miền \(x+3\ge0\) và \(x\ne1\), nhân liên hợp: \(\dfrac{(\sqrt{x+3}-2)(\sqrt{x+3}+2)}{(x-1)(\sqrt{x+3}+2)}=\dfrac{(x+3)-4}{(x-1)(\sqrt{x+3}+2)}=\dfrac1{\sqrt{x+3}+2}\). Khi \(x\to1\), mẫu tiến tới \(4\), nên giới hạn bằng \(\frac14\).
 
-**Vận dụng** \(\lim_{x\to0}\frac{\sqrt{x+25}-5}{x}\) bằng bao nhiêu?
+**Vận dụng**
+
+
+<!-- SLM_EXERCISE_REF: THPT-TOP08-KFT11; COLLECTION: TOPIC:CD08:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-\(\frac1{10}\), vì phân thức bằng \(\frac1{\sqrt{x+25}+5}\) gần \(x=0\) (với \(x\ne0\)).
-
-Nếu căn khiến bạn 'bình phương cả phân thức', thử nhân liên hợp đúng dạng và giữ điều kiện \(x+c\ge0\).
-
-
-**Kiểm lỗi**
-
-Nếu biến đổi căn bằng cách bình phương tùy ý hoặc bỏ điều kiện trong căn, đọc **Kiến thức 2.6**, làm **Bài 35** và **Bài 36**: nhân **liên hợp** đúng cả tử/mẫu và kiểm miền xác định.
 
 </details>
 
@@ -436,16 +372,12 @@ Chọn nhân liên hợp thay cho viết '\(\infty-\infty\)'.
 
 **Lời giải.** Nhân liên hợp được \(\dfrac{8x}{\sqrt{x^2+8x}+x}\). Vì \(x>0\) khi đủ lớn, chia cho \(x\) được \(\frac8{\sqrt{1+\frac8x}+1}\to4\). Không dùng \(\sqrt{x^2}=x\) nếu biến tiến về \(-\infty\).
 
-**Vận dụng** Tính \(\lim_{x\to-\infty}\bigl(\sqrt{x^2+6x}+x\bigr)\). Vì sao không thể thay \(\sqrt{x^2}\) bằng x trong bước biến đổi?
+**Vận dụng**
+
+
+<!-- SLM_EXERCISE_REF: THPT-TOP08-KFT12; COLLECTION: TOPIC:CD08:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-Với x đủ âm, biểu thức trong căn không âm. Nhân liên hợp: \(\sqrt{x^2+6x}+x=\dfrac{6x}{\sqrt{x^2+6x}-x}\). Do \(x&lt;0\), ta có \(\sqrt{x^2+6x}=(-x)\sqrt{1+\frac6x}\). Bởi vậy phân thức bằng \(\frac{-6}{\sqrt{1+\frac6x}+1}\to-3\). Nếu thay sai \(\sqrt{x^2}=x\), em sẽ đánh mất dấu khi chia cho x âm. Chỉ dùng công thức trong miền xác định và ở phía \(x\to-\infty\).
-
-
-**Kiểm lỗi**
-
-Nếu thay \(\sqrt{x^2}=x\) cả khi x âm, đọc **Kiến thức 2.7**, làm **Bài 37** và **Bài 38** trước khi đối chiếu **Bài 39**. Với \(x\to-\infty\), phải dùng \(\sqrt{x^2}=|x|=-x\), không tự bỏ dấu.
 
 </details>
 
@@ -473,18 +405,12 @@ Xét ví dụ: Đặt \(f(x)=\frac{x^2-5x+6}{x-2}\) khi \(x\ne2\) và \(f(2)=k\)
 
 **Lời giải.** Khi \(x\ne8\), ta có \(f(x)=x+8\). Do đó \(\lim_{x\to8}f(x)=16\), và liên tục tại \(8\) đòi \(f(8)=k=16\). Nếu \(k\ne16\), đó là gián đoạn có thể khử bằng một giá trị đúng tại điểm.
 
-**Vận dụng** Cho \(f(x)=\sin x\) khi \(x\ne0\) và \(f(0)=c\); cần \(c\) bằng gì để liên tục?
+**Vận dụng**
+
+
+<!-- SLM_EXERCISE_REF: THPT-TOP08-KFT13; COLLECTION: TOPIC:CD08:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-\(c=0\) vì \(\lim_{x\to0}\sin x=0\), bằng giá trị ở điểm.
-
-Nếu quên hàm phải được định nghĩa tại \(a\), hãy phân biệt chấm rỗng biểu thị điểm bị khuyết với chấm đặc biểu thị giá trị thực \(f(a)\). Ví dụ đồ thị \(y=x+8\) với \(x\ne8\) có chấm rỗng tại \((8;16)\); gán \(f(8)=16\) mới lấp đúng chỗ khuyết.
-
-
-**Kiểm lỗi**
-
-Nếu tính được giới hạn nhưng quên điều kiện giá trị hàm phải bằng giới hạn tại điểm, đọc **Kiến thức 3.1**, làm **Bài 42** và **Bài 43**. Kiểm đủ: có \(f(a)\), có giới hạn khi \(x\to a\) và chúng bằng nhau.
 
 </details>
 
@@ -508,18 +434,12 @@ Chẳng hạn, \(f(x)=\frac{|x|}{x}\) (\(x\ne0\)) có giới hạn trái \(-1\),
 
 **Lời giải.** Khi \(x\to3^-\) hoặc \(x\to3^+\), mẫu \((x-3)^2\) luôn dương và tiến \(0^+\), nên cả hai phía \(g(x)\to+\infty\). Đây là gián đoạn vô cực: không có giới hạn hữu hạn ở \(3\), vì vậy không thể sửa tính liên tục chỉ bằng gán một giá trị tại \(3\).
 
-**Vận dụng** Nếu \(g(x)=\frac{x^2-1}{x-1}\) với \(x\ne1\) và \(g(1)=3\), thuộc kiểu gián đoạn nào?
+**Vận dụng**
+
+
+<!-- SLM_EXERCISE_REF: THPT-TOP08-KFT14; COLLECTION: TOPIC:CD08:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-Khử được: \(\lim_{x\to1}g(x)=2\) nhưng \(g(1)=3\); đổi \(g(1)=2\) thì liên tục.
-
-Nếu gọi tất cả lỗ bằng vô cực, kiểm có khử được nhân tử chung hay không.
-
-
-**Kiểm lỗi**
-
-Nếu thấy mẫu số bằng 0 rồi gọi tất cả là gián đoạn vô cực, đọc **Kiến thức 3.2**, làm **Bài 45** và **Bài 46**: xét giới hạn trái/phải và xem có thể sửa bằng một giá trị tại điểm hay không.
 
 </details>
 
@@ -539,18 +459,12 @@ Chẳng hạn, \(f(x)=\sqrt x\) trên \([0;9]\) liên tục bên trong vì căn 
 
 **Lời giải.** Điều kiện \(16-(x-2)^2\ge0\) tương đương \(|x-2|\le4\), nên miền xác định là \([-2;6]\). Hàm là hợp của đa thức và căn không âm, liên tục bên trong. Tại \(-2\) dùng giới hạn phải và tại \(6\) giới hạn trái, đều bằng \(0\), đúng các giá trị \(f(-2)=f(6)=0\).
 
-**Vận dụng** Hàm \(g(x)=\frac1x\) có liên tục trên \((0;1)\) không? Có thể kết luận như vậy trên \([0;1]\) không? Vì sao?
+**Vận dụng**
+
+
+<!-- SLM_EXERCISE_REF: THPT-TOP08-KFT15; COLLECTION: TOPIC:CD08:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-Có trên \((0;1)\), vì tại mọi điểm của khoảng, mẫu khác 0. Không thể liên tục trên \([0;1]\), vì \(g(0)\) không xác định. Điểm 0 không thuộc khoảng mở, nên khi xét \((0;1)\) không phải kiểm liên tục tại 0.
-
-Nếu hỏi giới hạn trái của \(\sqrt x\) ở 0 trong \(\mathbb R\) và nói 'không liên tục', hãy trở về định nghĩa liên tục trên miền \([0;9]\).
-
-
-**Kiểm lỗi**
-
-Nếu cho rằng đầu mút không liên tục vì thiếu một phía nằm ngoài miền xác định, đọc **Kiến thức 3.3**, làm **Bài 48** và **Bài 50**. Tại đầu đoạn dùng giới hạn từ phía **trong miền**, không yêu cầu một phía không có giá trị.
 
 </details>
 
@@ -568,18 +482,12 @@ Chẳng hạn, \(f(x)=\frac{x^2+1}{x-1}\) có miền \(\mathbb R\setminus\{1\}\)
 
 **Lời giải.** Điều kiện căn: \((x-1)(x-4)\ge0\) nên \(x\le1\) hoặc \(x\ge4\). Điều kiện mẫu \(x\ne3\) tự thỏa trong miền vừa tìm. Vậy \(D=(-\infty;1]\cup[4;+\infty)\), và hàm liên tục trên từng thành phần; ở \(1\), \(4\) dùng giới hạn một phía trong miền. Không kết luận liên tục xuyên khoảng trống \((1;4)\).
 
-**Vận dụng** \(h(x)=\frac{\sqrt{x+2}}{x+1}\): miền xác định là gì?
+**Vận dụng**
+
+
+<!-- SLM_EXERCISE_REF: THPT-TOP08-KFT16; COLLECTION: TOPIC:CD08:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-\(x\ge-2\) và \(x\ne-1\); liên tục trên \([-2;-1)\) và \((-1;+\infty)\) theo miền.
-
-Nếu kiểm căn \(x+2\ge0\) nhưng bỏ mẫu \(x+1\ne0\), hãy ghi hai điều kiện bằng dấu 'và'.
-
-
-**Kiểm lỗi**
-
-Nếu xét mỗi điều kiện căn nhưng quên mẫu khác 0, hoặc nói liên tục xuyên khoảng bị loại, đọc **Kiến thức 3.4**, làm **Bài 51** và **Bài 52**; giao tất cả điều kiện miền trước khi kết luận các thành phần liên tục.
 
 </details>
 
@@ -607,18 +515,12 @@ Chẳng hạn, \(g(x)=x^3-2\) liên tục trên \([1;2]\); \(g(1)=-1\), \(g(2)=6
 
 **Lời giải.** Đặt \(g(x)=x^3-7\), là đa thức liên tục trên \([1;2]\). Vì \(g(1)=-6&lt;0\), \(g(2)=1>0\), IVT đảm bảo có \(c\in(1;2)\) sao cho \(g(c)=0\). Kết luận **ít nhất một**, không tự nhận duy nhất nếu chưa chứng minh thêm.
 
-**Vận dụng** \(x^2-3\) có nghiệm trong \((1;2)\) theo IVT không?
+**Vận dụng**
+
+
+<!-- SLM_EXERCISE_REF: THPT-TOP08-KFT17; COLLECTION: TOPIC:CD08:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-Có. Đặt \(f(x)=x^2-3\); hàm đa thức liên tục trên \([1;2]\), \(f(1)=-2&lt;0\), \(f(2)=1>0\), nên có ít nhất một nghiệm trong \((1;2)\).
-
-Nếu viết 'duy nhất do IVT', thử \(g(x)=x(x-1)(x+1)\) trên \([-2;2]\) có nhiều nghiệm mặc dù đổi dấu hai đầu.
-
-
-**Kiểm lỗi**
-
-Nếu suy ngay nghiệm **duy nhất** chỉ từ trái dấu ở hai đầu, đọc **Kiến thức 4.1**, làm **Bài 54** và **Bài 56**. Định lí giá trị trung gian cho tồn tại **ít nhất một** nghiệm trên đoạn liên tục; tính duy nhất cần lập luận riêng.
 
 </details>
 
@@ -647,18 +549,12 @@ Sau mỗi bước, hai đầu đoạn giữ lại vẫn trái dấu. Nghiệm \(
 
 **Lời giải.** Đặt \(g(x)=x^2-5\), liên tục trên \([2;3]\). Vì \(g(2)=-1&lt;0\), \(g(3)=4>0\), bước 1 lấy \(m=2{,}5\) có \(g(m)=1{,}25>0\), giữ \([2;2{,}5]\). Bước 2 có \(m=2{,}25\), \(g(m)=0{,}0625>0\), giữ \([2;2{,}25]\), dài \(0{,}25\). Các đầu đoạn luôn trái dấu; hình phía trên dùng \(x^2-2\), không phải phương trình này.
 
-**Vận dụng** Với \(x^2-3\) trên \([1;2]\), sau một bước chia đôi giữ nửa nào?
+**Vận dụng**
+
+
+<!-- SLM_EXERCISE_REF: THPT-TOP08-KFT18; COLLECTION: TOPIC:CD08:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-Đặt \(g(x)=x^2-3\). Vì \(g(1)=-2&lt;0\), \(g(1{,}5)=-0{,}75\) và \(g(2)=1>0\), nên giữ \([1{,}5;2]\); \(g\) vẫn đổi dấu.
-
-Nếu chọn nửa không trái dấu, viết bảng \(f(a),f(m),f(b)\) và tìm cặp tích âm trước khi loại nửa còn lại.
-
-
-**Kiểm lỗi**
-
-Nếu chọn nửa khoảng không còn đổi dấu hoặc đếm sai độ dài sau mỗi bước, đọc **Kiến thức 4.2**, làm **Bài 57** và **Bài 58**; lập bảng dấu \(g(a),g(m),g(b)\), mỗi lần chỉ giữ nửa có hai đầu trái dấu.
 
 </details>
 

@@ -70,14 +70,11 @@
 
     **Vận dụng.**
 
-    Một vòng quay có **3 ô bằng nhau** mang số 1,2,3, dừng đều trên từng ô; đồng thời tung một đồng xu cân đối, độc lập với vòng quay, ghi N (ngửa) hoặc S (sấp). Kết quả được ghi dưới dạng (số ô, mặt xu). Hãy viết Ω và n(Ω).
-
     <span data-ped-first-try="1" data-outcome-id="G10-B26-EXPERIMENT_SAMPLE_SPACE" data-thpt-first-try-id="THPT-G10-CHIX-TRY01" hidden></span>
 
     ??? question "Đối chiếu"
 
-        <p><strong>Đáp án và lập luận:</strong> <span class="arithmatex">\(\Omega=\{(1,N),(1,S),(2,N),(2,S),(3,N),(3,S)\}\)</span>, <span class="arithmatex">\(n(\Omega)=6\)</span>. Vì có ba lựa chọn ô và hai mặt xu độc lập, số cặp là <span class="arithmatex">\(3\cdot2=6\)</span>; mỗi ô kết hợp đủ hai mặt xu.</p>
-
+        <span data-slm-exercise-ref="THPT-G10-CHIX-TRY01" hidden></span>
 
 
     <span data-thpt-help-id="HELP-G10-CHIX-TRY01" hidden></span>
@@ -99,14 +96,11 @@
 
     **Vận dụng.**
 
-    Rút đều ngẫu nhiên một thẻ trong **7 thẻ phân biệt** được ghi số 1,2,3,4,5,6,7. Gọi A là biến cố “rút được thẻ mang số nguyên tố”. Hãy viết Ω, A và tính P(A).
-
     <span data-ped-first-try="1" data-outcome-id="G10-B26-EVENT_SUBSET" data-thpt-first-try-id="THPT-G10-CHIX-TRY02" hidden></span>
 
     ??? question "Đối chiếu"
 
-        <p><strong>Đáp án và lập luận:</strong> <span class="arithmatex">\(\Omega=\{1,2,3,4,5,6,7\}\)</span>, <span class="arithmatex">\(A=\{2,3,5,7\}\)</span> nên <span class="arithmatex">\(P(A)=4/7\)</span>. Số 1 không phải số nguyên tố; bảy thẻ phân biệt được rút đều nên các kết quả đồng khả năng.</p>
-
+        <span data-slm-exercise-ref="THPT-G10-CHIX-TRY02" hidden></span>
 
 
     <span data-thpt-help-id="HELP-G10-CHIX-TRY02" hidden></span>
@@ -128,14 +122,11 @@
 
     **Vận dụng.**
 
-    Có 10 thẻ **phân biệt được khi đánh số**, trong đó đúng **4 thẻ ghi X** và 6 thẻ ghi Y. Chọn đều ngẫu nhiên một thẻ. Tính P(đọc được nhãn X) và giải thích vì sao không phải 1/2.
-
     <span data-ped-first-try="1" data-outcome-id="G10-B26-CLASSICAL_RATIO" data-thpt-first-try-id="THPT-G10-CHIX-TRY03" hidden></span>
 
     ??? question "Đối chiếu"
 
-        <p><strong>Đáp án và lập luận:</strong> <span class="arithmatex">\(P(X)=4/10=2/5\)</span>. Mỗi thẻ vật lí là một kết quả sơ cấp đồng khả năng; bốn thẻ mang X. Hai nhãn X,Y không đồng khả năng vì xuất hiện trên số thẻ khác nhau.</p>
-
+        <span data-slm-exercise-ref="THPT-G10-CHIX-TRY03" hidden></span>
 
 
     <span data-thpt-help-id="HELP-G10-CHIX-TRY03" hidden></span>
@@ -157,14 +148,11 @@
 
     **Vận dụng.**
 
-    Chọn đều một số nguyên từ 1 đến 12. Tính xác suất số được chọn **không chia hết cho 3** bằng biến cố đối.
-
     <span data-ped-first-try="1" data-outcome-id="G10-B26-COMPLEMENT" data-thpt-first-try-id="THPT-G10-CHIX-TRY04" hidden></span>
 
     ??? question "Đối chiếu"
 
-        <p><strong>Đáp án và lập luận:</strong> Các bội của 3 là 3,6,9,12, có 4 trong 12 số. Do đó <span class="arithmatex">\(P(\text{không chia hết cho 3})=1-4/12=8/12=2/3\)</span>.</p>
-
+        <span data-slm-exercise-ref="THPT-G10-CHIX-TRY04" hidden></span>
 
 
     <span data-thpt-help-id="HELP-G10-CHIX-TRY04" hidden></span>
@@ -186,14 +174,11 @@
 
     **Vận dụng.**
 
-    (a) Một ứng dụng phát ngẫu nhiên một trong ba thông báo A, B, C theo một **thuật toán không được mô tả**. Bạn Minh nói: “Vì có ba thông báo nên P(hiện A)=1/3”. Minh đã đủ căn cứ chưa? Giải thích. (b) Trong một hộp có **200 vé phân biệt**, chỉ một vé đặc biệt; rút đều một vé. Hãy tính xác suất rút được vé đặc biệt và đánh giá lời khẳng định “Xác suất rất nhỏ nghĩa là không thể trúng”.
-
     <span data-ped-first-try="1" data-outcome-id="G10-B26-SCOPE_SMALL_PROBABILITY" data-thpt-first-try-id="THPT-G10-CHIX-TRY05" hidden></span>
 
     ??? question "Đối chiếu"
 
-        <p><strong>Đáp án và lập luận:</strong> **(a) Chưa đủ căn cứ.** Từ “ngẫu nhiên” không cho biết thuật toán chọn A,B,C có đồng khả năng hay không. Chỉ khi ba kết quả được chọn đều mới suy ra <span class="arithmatex">\(P(A)=1/3\)</span>; đề bài hiện tại không cho điều đó. **(b)** Vì 200 vé được rút đều và chỉ 1 vé trúng, <span class="arithmatex">\(P(\text{trúng})=1/200=0{,}005&gt;0\)</span>. Trúng rất hiếm trong một lần rút nhưng không phải biến cố không thể.</p>
-
+        <span data-slm-exercise-ref="THPT-G10-CHIX-TRY05" hidden></span>
 
 
     <span data-thpt-help-id="HELP-G10-CHIX-TRY05" hidden></span>

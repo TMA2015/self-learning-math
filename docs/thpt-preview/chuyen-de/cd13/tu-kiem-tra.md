@@ -35,67 +35,67 @@ Em hãy tự giải đủ **16 câu** trên giấy trước khi mở phần **Đ
 
 <!-- PUBLIC_REPLAY_ONLY: THPT-TOP13-P01; OUTCOME: TOP13-O02; NO_RD1; NO_MASTERY -->
 
-**Câu 1.** Trong hình bình hành ABCD, vectơ nào bằng \(\overrightarrow{AB}\): \(\overrightarrow{DC}\) hay \(\overrightarrow{CD}\)?
+<!-- SLM_EXERCISE_REF: THPT-TOP13-P01; COLLECTION: TOPIC:CD13:SELF_CHECK -->
 
 <!-- PUBLIC_REPLAY_ONLY: THPT-TOP13-P02; OUTCOME: TOP13-O01; NO_RD1; NO_MASTERY -->
 
-**Câu 2.** Khi \(A=B\), độ dài \(\lvert\overrightarrow{AA}\rvert\) và quan hệ cùng phương của vectơ-không với vectơ khác không theo quy ước KNTT là gì?
+<!-- SLM_EXERCISE_REF: THPT-TOP13-P02; COLLECTION: TOPIC:CD13:SELF_CHECK -->
 
 <!-- PUBLIC_REPLAY_ONLY: THPT-TOP13-P03; OUTCOME: TOP13-O03; NO_RD1; NO_MASTERY -->
 
-**Câu 3.** Robot đi 5 m về đông rồi 12 m về bắc. Tính tổng quãng đường và độ lớn của vectơ độ dời.
+<!-- SLM_EXERCISE_REF: THPT-TOP13-P03; COLLECTION: TOPIC:CD13:SELF_CHECK -->
 
 <!-- PUBLIC_REPLAY_ONLY: THPT-TOP13-P04; OUTCOME: TOP13-O04; NO_RD1; NO_MASTERY -->
 
-**Câu 4.** Cho \(A(-1;2),\ B(4;3),\ C(2;-2)\). Tính \(\overrightarrow{AB}-\overrightarrow{AC}\) và đối chiếu với một vectơ có điểm đầu C.
+<!-- SLM_EXERCISE_REF: THPT-TOP13-P04; COLLECTION: TOPIC:CD13:SELF_CHECK -->
 
 <!-- PUBLIC_REPLAY_ONLY: THPT-TOP13-P05; OUTCOME: TOP13-O05; NO_RD1; NO_MASTERY -->
 
-**Câu 5.** Cho \(\vec u=(2;-1)\) và \(\vec v=-4\vec u\). Tìm \(\vec v\), độ dài và quan hệ hướng với \(\vec u\).
+<!-- SLM_EXERCISE_REF: THPT-TOP13-P05; COLLECTION: TOPIC:CD13:SELF_CHECK -->
 
 <!-- PUBLIC_REPLAY_ONLY: THPT-TOP13-P06; OUTCOME: TOP13-O06; NO_RD1; NO_MASTERY -->
 
-**Câu 6.** Tam giác \(A(-3;0),\ B(3;0),\ C(0;6)\). Tìm trung điểm M của BC và trọng tâm G. Kiểm \(\overrightarrow{AG}=\frac23\overrightarrow{AM}\).
+<!-- SLM_EXERCISE_REF: THPT-TOP13-P06; COLLECTION: TOPIC:CD13:SELF_CHECK -->
 
 <!-- PUBLIC_REPLAY_ONLY: THPT-TOP13-P07; OUTCOME: TOP13-O07; NO_RD1; NO_MASTERY -->
 
-**Câu 7.** Cho \(A(-3;4),\ B(5;-2)\). Tính vectơ \(\overrightarrow{AB}\) và độ dài của nó.
+<!-- SLM_EXERCISE_REF: THPT-TOP13-P07; COLLECTION: TOPIC:CD13:SELF_CHECK -->
 
 <!-- PUBLIC_REPLAY_ONLY: THPT-TOP13-P08; OUTCOME: TOP13-O08; NO_RD1; NO_MASTERY -->
 
-**Câu 8.** Cho \(\vec u=(4;-6),\ \vec v=(-2;3)\). Chúng cùng phương không và có cùng hướng không?
+<!-- SLM_EXERCISE_REF: THPT-TOP13-P08; COLLECTION: TOPIC:CD13:SELF_CHECK -->
 
 <!-- PUBLIC_REPLAY_ONLY: THPT-TOP13-P09; OUTCOME: TOP13-O09; NO_RD1; NO_MASTERY -->
 
-**Câu 9.** Hai vectơ có độ dài 8 và 5, góc giữa chúng 120°. Tính tích vô hướng và giải thích dấu.
+<!-- SLM_EXERCISE_REF: THPT-TOP13-P09; COLLECTION: TOPIC:CD13:SELF_CHECK -->
 
 <!-- PUBLIC_REPLAY_ONLY: THPT-TOP13-P10; OUTCOME: TOP13-O10; NO_RD1; NO_MASTERY -->
 
-**Câu 10.** \(\vec u=(3;-2),\ \vec v=(4;6)\). Kiểm hai vectơ có vuông góc không.
+<!-- SLM_EXERCISE_REF: THPT-TOP13-P10; COLLECTION: TOPIC:CD13:SELF_CHECK -->
 
 <!-- PUBLIC_REPLAY_ONLY: THPT-TOP13-P11; OUTCOME: TOP13-O11; NO_RD1; NO_MASTERY -->
 
-**Câu 11.** Trong hình hộp chữ nhật, ba cạnh xuất phát từ A vuông góc đôi một và dài 3, 4, 12. Tìm độ dài vectơ \(\overrightarrow{AC'}\).
+<!-- SLM_EXERCISE_REF: THPT-TOP13-P11; COLLECTION: TOPIC:CD13:SELF_CHECK -->
 
 <!-- PUBLIC_REPLAY_ONLY: THPT-TOP13-P12; OUTCOME: TOP13-O12; NO_RD1; NO_MASTERY -->
 
-**Câu 12.** \(A(-1;2;0),\ B(2;-1;4),\ C(5;3;-2)\). Hãy tính \(\overrightarrow{AB}\), \(\overrightarrow{BC}\), \(\overrightarrow{AC}\), rồi xác minh quy tắc ba điểm.
+<!-- SLM_EXERCISE_REF: THPT-TOP13-P12; COLLECTION: TOPIC:CD13:SELF_CHECK -->
 
 <!-- PUBLIC_REPLAY_ONLY: THPT-TOP13-P13; OUTCOME: TOP13-O13; NO_RD1; NO_MASTERY -->
 
-**Câu 13.** Hai vectơ không gian \(\vec u=(2;-1;2),\ \vec v=(1;4;1)\). Tính \(\vec u\cdot\vec v\) và góc giữa chúng.
+<!-- SLM_EXERCISE_REF: THPT-TOP13-P13; COLLECTION: TOPIC:CD13:SELF_CHECK -->
 
 <!-- PUBLIC_REPLAY_ONLY: THPT-TOP13-P14; OUTCOME: TOP13-O14; NO_RD1; NO_MASTERY -->
 
-**Câu 14.** \(A(-2;3;1),\ B(4;-1;5)\). Tính tọa độ \(\overrightarrow{AB}\) và khoảng cách từ A tới B.
+<!-- SLM_EXERCISE_REF: THPT-TOP13-P14; COLLECTION: TOPIC:CD13:SELF_CHECK -->
 
 <!-- PUBLIC_REPLAY_ONLY: THPT-TOP13-P15; OUTCOME: TOP13-O15; NO_RD1; NO_MASTERY -->
 
-**Câu 15.** Cho \(A(-1;2;4),\ B(5;-2;-4)\). Tìm trung điểm M và khoảng cách AB.
+<!-- SLM_EXERCISE_REF: THPT-TOP13-P15; COLLECTION: TOPIC:CD13:SELF_CHECK -->
 
 <!-- PUBLIC_REPLAY_ONLY: THPT-TOP13-P16; OUTCOME: TOP13-O16; NO_RD1; NO_MASTERY -->
 
-**Câu 16.** Drone ở \(P(1;-2;0)\) m, bay \(\vec u=(4;0;3)\) m rồi \(\vec v=(-1;4;0)\) m. Tìm Q, độ dài độ dời và quãng đường hai chặng.
+<!-- SLM_EXERCISE_REF: THPT-TOP13-P16; COLLECTION: TOPIC:CD13:SELF_CHECK -->
 
 <!-- AUTHORING_ONLY_NOT_FOR_STUDENT_VIEW: 16 public selfcheck placements reuse original canonical IDs; no official held-out assessment. -->
 

@@ -73,16 +73,10 @@ Một kết quả hoàn chỉnh ở đây chỉ là **một** câu lạc bộ. C
 
 **Vận dụng**
 
-Một tủ sách có 5 truyện khác nhau và 4 sách tranh khác nhau, không có cuốn nào trùng hai nhóm. Chọn đúng một cuốn để đọc. Hỏi có mấy cách?
-
 <!-- ITEM_ID: THPT-TOP19-T01; CONTENT_VERSION: TOP19-R11-20261121-T01; ROLE: TOPIC_FIRST_TRY; PRIMARY_OUTCOME: TOP19-O01; ANSWER_REVEAL: OPT_IN_AFTER_TRY; ASSESSMENT: FORMATIVE_ONLY_NO_MASTERY -->
+<!-- SLM_EXERCISE_REF: THPT-TOP19-T01; COLLECTION: TOPIC:CD19:KNOWLEDGE_FIRST_TRY -->
+
 <details markdown="1"><summary>Đối chiếu</summary>
-
-**9 cách**, vì hai nhóm cuốn sách không trùng nhau và mỗi kết quả chỉ lấy đúng một cuốn: \(5+4=9\).
-
-**Kiểm lỗi**
-
-Nếu tính \(5\cdot4\), hãy thử viết một kết quả: chỉ tên **một** cuốn sách, không phải một cặp. Quay lại xem điều kiện “hoặc”. Đọc lại **Kiến thức 1.1**, sau đó thử **Bài luyện 1** và **Bài luyện 3** trong phần Luyện tập; mở lời giải chỉ sau khi tự làm.
 
 </details>
 
@@ -114,16 +108,10 @@ Nếu có \(m\) kiểu áo và với **mỗi kiểu áo** đều ghép được 
 
 **Vận dụng**
 
-Có 5 loại áo và 3 kiểu huy hiệu, mỗi loại áo đều có thể ghép với đủ ba kiểu huy hiệu. Mỗi bộ quà gồm đúng một loại áo và một kiểu huy hiệu. Hỏi có bao nhiêu bộ quà khác nhau?
-
 <!-- ITEM_ID: THPT-TOP19-T02; CONTENT_VERSION: TOP19-R11-20261121-T02; ROLE: TOPIC_FIRST_TRY; PRIMARY_OUTCOME: TOP19-O02; ANSWER_REVEAL: OPT_IN_AFTER_TRY; ASSESSMENT: FORMATIVE_ONLY_NO_MASTERY -->
+<!-- SLM_EXERCISE_REF: THPT-TOP19-T02; COLLECTION: TOPIC:CD19:KNOWLEDGE_FIRST_TRY -->
+
 <details markdown="1"><summary>Đối chiếu</summary>
-
-**15 bộ.** Với mỗi loại trong 5 loại áo đều có 3 cách chọn huy hiệu, nên theo quy tắc nhân ta có \(5\cdot3=15\) bộ.
-
-**Kiểm lỗi**
-
-Nếu được 8, em có thể đã cộng \(5+3\). Hãy vẽ bảng gồm 5 hàng cho các loại áo và 3 cột cho các kiểu huy hiệu. Mỗi ô là một bộ quà; đếm đủ 15 ô để kiểm tra phép nhân. Đọc lại **Kiến thức 1.2**, sau đó thử **Bài luyện 4** và **Bài luyện 7** trong phần Luyện tập; mở lời giải chỉ sau khi tự làm.
 
 </details>
 
@@ -157,16 +145,10 @@ Vẽ ba ô hàng trăm, chục, đơn vị; chọn thứ tự theo ô có điề
 
 **Vận dụng**
 
-Từ \(\{0,1,2,3,4\}\) lập số tự nhiên có hai chữ số khác nhau. Có bao nhiêu số?
-
 <!-- ITEM_ID: THPT-TOP19-T03; CONTENT_VERSION: TOP19-R03; ROLE: TOPIC_FIRST_TRY; PRIMARY_OUTCOME: TOP19-O03; ANSWER_REVEAL: OPT_IN_AFTER_TRY; ASSESSMENT: FORMATIVE_ONLY_NO_MASTERY -->
+<!-- SLM_EXERCISE_REF: THPT-TOP19-T03; COLLECTION: TOPIC:CD19:KNOWLEDGE_FIRST_TRY -->
+
 <details markdown="1"><summary>Đối chiếu</summary>
-
-Hàng chục có 4 cách (1–4); hàng đơn vị còn 4 cách (kể cả 0 nếu chưa dùng): \(4\cdot4=16\) số.
-
-**Kiểm lỗi**
-
-Nếu có 20, em đã cho chữ số hàng chục nhận 0. Nếu có 12, em có thể đã loại 0 khỏi cả hàng đơn vị. Đọc lại **Kiến thức 1.3**, sau đó thử **Bài luyện 8** và **Bài luyện 9** trong phần Luyện tập; mở lời giải chỉ sau khi tự làm.
 
 </details>
 
@@ -198,16 +180,10 @@ Chia theo chữ số hàng đơn vị thành các nhóm **rời nhau**. Trong t�
 
 **Vận dụng**
 
-Từ \(\{0,1,2,3\}\) lập số chẵn có hai chữ số khác nhau. Có bao nhiêu số?
-
 <!-- ITEM_ID: THPT-TOP19-T04; CONTENT_VERSION: TOP19-R03; ROLE: TOPIC_FIRST_TRY; PRIMARY_OUTCOME: TOP19-O04; ANSWER_REVEAL: OPT_IN_AFTER_TRY; ASSESSMENT: FORMATIVE_ONLY_NO_MASTERY -->
+<!-- SLM_EXERCISE_REF: THPT-TOP19-T04; COLLECTION: TOPIC:CD19:KNOWLEDGE_FIRST_TRY -->
+
 <details markdown="1"><summary>Đối chiếu</summary>
-
-Đơn vị 0: hàng chục có 3 cách; đơn vị 2: hàng chục chỉ 1 hoặc 3, có 2 cách; tổng **\(3+2=5\)** số.
-
-**Kiểm lỗi**
-
-Nếu em nhân \(2\cdot3\), hãy xét riêng đuôi 0: hàng chục có 3 lựa chọn, còn đuôi 2 chỉ có 2. Đọc lại **Kiến thức 1.4**, sau đó thử **Bài luyện 10** và **Bài luyện 12** trong phần Luyện tập; mở lời giải chỉ sau khi tự làm.
 
 </details>
 
@@ -244,16 +220,10 @@ Bốn bạn cùng tham gia hội chợ nhưng đứng thành hàng theo thứ t�
 
 **Vận dụng**
 
-Có 5 học sinh khác nhau xếp thành một hàng, không ràng buộc. Có bao nhiêu thứ tự?
-
 <!-- ITEM_ID: THPT-TOP19-T05; CONTENT_VERSION: TOP19-R03; ROLE: TOPIC_FIRST_TRY; PRIMARY_OUTCOME: TOP19-O05; ANSWER_REVEAL: OPT_IN_AFTER_TRY; ASSESSMENT: FORMATIVE_ONLY_NO_MASTERY -->
+<!-- SLM_EXERCISE_REF: THPT-TOP19-T05; COLLECTION: TOPIC:CD19:KNOWLEDGE_FIRST_TRY -->
+
 <details markdown="1"><summary>Đối chiếu</summary>
-
-Hoán vị cả 5 học sinh, mỗi người một vị trí: \(5!=120\).
-
-**Kiểm lỗi**
-
-Nếu em dùng tổ hợp, hãy đổi chỗ hai học sinh; thứ tự hàng đổi thành kết quả khác, do đó phải đếm tất cả thứ tự. Đọc lại **Kiến thức 2.1**, sau đó thử **Bài luyện 14** và **Bài luyện 17** trong phần Luyện tập; mở lời giải chỉ sau khi tự làm.
 
 </details>
 
@@ -281,16 +251,10 @@ Chỉnh hợp chập k của n phần tử phân biệt là chọn k phần tử
 
 **Vận dụng**
 
-Từ 6 bạn chọn một trưởng nhóm và một phó nhóm khác nhau. Có bao nhiêu cách?
-
 <!-- ITEM_ID: THPT-TOP19-T06; CONTENT_VERSION: TOP19-R03; ROLE: TOPIC_FIRST_TRY; PRIMARY_OUTCOME: TOP19-O06; ANSWER_REVEAL: OPT_IN_AFTER_TRY; ASSESSMENT: FORMATIVE_ONLY_NO_MASTERY -->
+<!-- SLM_EXERCISE_REF: THPT-TOP19-T06; COLLECTION: TOPIC:CD19:KNOWLEDGE_FIRST_TRY -->
+
 <details markdown="1"><summary>Đối chiếu</summary>
-
-Hai vai phân biệt, lần lượt 6 rồi 5 lựa chọn: \(A_6^2=30\).
-
-**Kiểm lỗi**
-
-Nếu ra 15, em đang coi A làm trưởng/B làm phó giống B trưởng/A phó; hãy viết hai kết quả để thấy khác. Đọc lại **Kiến thức 2.2**, sau đó thử **Bài luyện 18** và **Bài luyện 20** trong phần Luyện tập; mở lời giải chỉ sau khi tự làm.
 
 </details>
 
@@ -326,16 +290,10 @@ Mỗi nhóm k người có đúng \(k!\) cách hoán đổi thứ tự (k ngư�
 
 **Vận dụng**
 
-Chọn một nhóm 3 người từ 6 người khác nhau, không phân vai. Có bao nhiêu nhóm?
-
 <!-- ITEM_ID: THPT-TOP19-T07; CONTENT_VERSION: TOP19-R03; ROLE: TOPIC_FIRST_TRY; PRIMARY_OUTCOME: TOP19-O07; ANSWER_REVEAL: OPT_IN_AFTER_TRY; ASSESSMENT: FORMATIVE_ONLY_NO_MASTERY -->
+<!-- SLM_EXERCISE_REF: THPT-TOP19-T07; COLLECTION: TOPIC:CD19:KNOWLEDGE_FIRST_TRY -->
+
 <details markdown="1"><summary>Đối chiếu</summary>
-
-\(C_6^3=\frac{6\cdot5\cdot4}{3\cdot2\cdot1}=20\) nhóm.
-
-**Kiểm lỗi**
-
-Nếu em ra 120, đó là số thứ tự của bộ ba; mỗi nhóm bị đếm \(3!=6\) lần, phải chia 6. Đọc lại **Kiến thức 2.3**, sau đó thử **Bài luyện 21** và **Bài luyện 22** trong phần Luyện tập; mở lời giải chỉ sau khi tự làm.
 
 </details>
 
@@ -363,16 +321,10 @@ Cố định số lượng ở từng nhóm rời nhau rồi dùng tổ hợp t�
 
 **Vận dụng**
 
-Từ 4 bạn nữ và 3 bạn nam chọn nhóm 3 người gồm đúng 2 nữ, 1 nam, không phân vai. Bao nhiêu nhóm?
-
 <!-- ITEM_ID: THPT-TOP19-T08; CONTENT_VERSION: TOP19-R03; ROLE: TOPIC_FIRST_TRY; PRIMARY_OUTCOME: TOP19-O08; ANSWER_REVEAL: OPT_IN_AFTER_TRY; ASSESSMENT: FORMATIVE_ONLY_NO_MASTERY -->
+<!-- SLM_EXERCISE_REF: THPT-TOP19-T08; COLLECTION: TOPIC:CD19:KNOWLEDGE_FIRST_TRY -->
+
 <details markdown="1"><summary>Đối chiếu</summary>
-
-Chọn 2 nữ trong 4: \(C_4^2=6\); chọn 1 nam trong 3: 3. Nhân: **18** nhóm.
-
-**Kiểm lỗi**
-
-Nếu tính \(A_4^2\cdot3\), em đã phân biệt thứ tự hai nữ; bài này chỉ chọn nhóm nên dùng tổ hợp. Đọc lại **Kiến thức 2.4**, sau đó thử **Bài luyện 23** và **Bài luyện 25** trong phần Luyện tập; mở lời giải chỉ sau khi tự làm.
 
 </details>
 
@@ -401,16 +353,10 @@ Trước hết hãy viết rõ ý nghĩa và đối số: \(n!\) là số cách 
 
 **Vận dụng**
 
-Từ 8 ứng viên khác nhau, chọn 3 bạn giữ ba vai trò phân biệt. Hãy (a) xác định phép tính máy cần dùng, (b) cho số cách và (c) tự kiểm bằng tích không cần máy.
-
 <!-- ITEM_ID: THPT-TOP19-T14; CONTENT_VERSION: TOP19-R03; ROLE: TOPIC_FIRST_TRY; PRIMARY_OUTCOME: TOP19-O14; ANSWER_REVEAL: OPT_IN_AFTER_TRY; ASSESSMENT: FORMATIVE_ONLY_NO_MASTERY -->
+<!-- SLM_EXERCISE_REF: THPT-TOP19-T14; COLLECTION: TOPIC:CD19:KNOWLEDGE_FIRST_TRY -->
+
 <details markdown="1"><summary>Đối chiếu</summary>
-
-Ba vai khác nhau, nên dùng **nPr** (chỉnh hợp): \(A_8^3=8\cdot7\cdot6=336\) cách. Trên máy có `nPr`, tính `8 nPr 3`; trên máy không có, nhân ba số giảm dần \(8\cdot7\cdot6\). Không dùng \(C_8^3\) vì đó là chọn **nhóm không phân vai**.
-
-**Kiểm lỗi**
-
-Nếu kết quả ra 56, em mới chọn hai vai thay vì ba. Nếu ra \(C_8^3=56\), em quên **ba vai phân biệt**; so \(A_8^3=C_8^3\cdot3!=56\cdot6=336\). Quay lại Kiến thức 2.2–2.3 để phân biệt kết quả có thứ tự và không có thứ tự. Đọc lại **Kiến thức 2.5**, sau đó thử **Bài luyện 20** và **Bài luyện 27** trong phần Luyện tập; mở lời giải chỉ sau khi tự làm.
 
 </details>
 
@@ -450,16 +396,10 @@ Khi khai triển \((a+b)^4\), ta nhân bốn thừa số \((a+b)\). Mỗi lần 
 
 **Vận dụng**
 
-Hệ số của \(x^3\) trong \((x+3)^4\) bằng bao nhiêu? Giải thích số cách chọn ba thừa số chứa x và hệ số của thừa số còn lại.
-
 <!-- ITEM_ID: THPT-TOP19-T09; CONTENT_VERSION: TOP19-R11-20261121-T09; ROLE: TOPIC_FIRST_TRY; PRIMARY_OUTCOME: TOP19-O09; ANSWER_REVEAL: OPT_IN_AFTER_TRY; ASSESSMENT: FORMATIVE_ONLY_NO_MASTERY -->
+<!-- SLM_EXERCISE_REF: THPT-TOP19-T09; COLLECTION: TOPIC:CD19:KNOWLEDGE_FIRST_TRY -->
+
 <details markdown="1"><summary>Đối chiếu</summary>
-
-Muốn \(x^3\) chọn x tại 3 trong 4 vị trí: \(C_4^3=4\) cách; vị trí còn lại phải chọn 3, nên hệ số là \(4\cdot3=12\).
-
-**Kiểm lỗi**
-
-Nếu em chép số 4 ở hàng \(n=4\) của tam giác Pascal thì mới đếm số cách chọn vị trí, chưa nhân hệ số 3 của thừa số không chứa x. Viết rõ ba lần chọn x và một lần chọn 3: \(C_4^3\cdot3=12\). Đọc lại **Kiến thức 3.1**, sau đó thử **Bài luyện 28** và **Bài luyện 30** trong phần Luyện tập; mở lời giải chỉ sau khi tự làm.
 
 </details>
 
@@ -497,16 +437,10 @@ Vì vậy phải giải **\(n-k=m\)**, kiểm \(k\) là số nguyên từ \(0\) 
 
 **Vận dụng**
 
-Hệ số \(x^2\) trong \((x-2)^4\) là bao nhiêu?
-
 <!-- ITEM_ID: THPT-TOP19-T10; CONTENT_VERSION: TOP19-R03; ROLE: TOPIC_FIRST_TRY; PRIMARY_OUTCOME: TOP19-O10; ANSWER_REVEAL: OPT_IN_AFTER_TRY; ASSESSMENT: FORMATIVE_ONLY_NO_MASTERY -->
+<!-- SLM_EXERCISE_REF: THPT-TOP19-T10; COLLECTION: TOPIC:CD19:KNOWLEDGE_FIRST_TRY -->
+
 <details markdown="1"><summary>Đối chiếu</summary>
-
-Muốn \(x^2\) thì \(k=2\) lần chọn −2. Hệ số \(C_4^2(-2)^2=6\cdot4=24\).
-
-**Kiểm lỗi**
-
-Nếu ra −24, kiểm lại: chọn −2 hai lần thì tích dương; dấu phụ thuộc k chẵn/lẻ. Đọc lại **Kiến thức 3.2**, sau đó thử **Bài luyện 31** và **Bài luyện 36** trong phần Luyện tập; mở lời giải chỉ sau khi tự làm.
 
 </details>
 
@@ -534,16 +468,10 @@ Nếu lượng ban đầu \(N_0\) tăng tỉ lệ r (viết dạng số thập p
 
 **Vận dụng**
 
-Một kho ban đầu có 5 000 bộ dụng cụ, tăng 1% mỗi năm theo cùng tỉ lệ, trong 5 năm. Dùng **hai số hạng đầu** của (1+0,01)^5 để ước tính số bộ cuối kỳ và nêu vì sao đây không phải giá trị đúng tuyệt đối.
-
 <!-- ITEM_ID: THPT-TOP19-T13; CONTENT_VERSION: TOP19-R03; ROLE: TOPIC_FIRST_TRY; PRIMARY_OUTCOME: TOP19-O13; ANSWER_REVEAL: OPT_IN_AFTER_TRY; ASSESSMENT: FORMATIVE_ONLY_NO_MASTERY -->
+<!-- SLM_EXERCISE_REF: THPT-TOP19-T13; COLLECTION: TOPIC:CD19:KNOWLEDGE_FIRST_TRY -->
+
 <details markdown="1"><summary>Đối chiếu</summary>
-
-\(r=0{,}01\). Hai số hạng đầu là \(1+5r=1{,}05\). Do đó \(5000\cdot1{,}05=5250\) bộ (ước tính). Các hạng bậc 2 trở lên đều dương nên số thực tế mô hình \(5000\cdot1{,}01^5\) lớn hơn 5 250 một ít.
-
-**Kiểm lỗi**
-
-Nếu tính \(5000(1+0{,}01)\) mà bỏ mũ 5, em mới tính tăng một năm. Quay lại Kiến thức 3.1 để viết năm thừa số rồi đọc hệ số của r là \(C_5^1=5\). Nếu viết dấu bằng chính xác, hãy chỉ phần \(r^2\) còn bị bỏ qua. Đọc lại **Kiến thức 3.3**, sau đó thử **Bài luyện 29** và **Bài luyện 38** trong phần Luyện tập; mở lời giải chỉ sau khi tự làm.
 
 </details>
 
@@ -576,16 +504,10 @@ Trong khai triển \((ax+b)^n\), nếu chọn \(b\) đúng \(k\) lần thì số
 
 **Vận dụng**
 
-Trong khai triển \((3x-2)^5\), số hạng không chứa \(x\) là bao nhiêu? Giải thích bằng cách chọn hạng tử từ năm thừa số.
-
 <!-- ITEM_ID: THPT-TOP19-T11; CONTENT_VERSION: TOP19-R03; ROLE: TOPIC_FIRST_TRY; PRIMARY_OUTCOME: TOP19-O11; ANSWER_REVEAL: OPT_IN_AFTER_TRY; ASSESSMENT: FORMATIVE_ONLY_NO_MASTERY -->
+<!-- SLM_EXERCISE_REF: THPT-TOP19-T11; COLLECTION: TOPIC:CD19:KNOWLEDGE_FIRST_TRY -->
+
 <details markdown="1"><summary>Đối chiếu</summary>
-
-Chọn \(-2\) từ cả năm thừa số, không chọn \(3x\) ở vị trí nào, nên có duy nhất \(C_5^5=1\) cách cho hạng tử đó. Hệ số tự do là \((-2)^5=\mathbf{-32}\).
-
-**Kiểm lỗi**
-
-Nếu được +32, em đã quên số lần chọn thừa số âm là **5 lần (lẻ)**. Nếu tính \(5\cdot(-2)\), em đã nhầm cộng năm lần với **nhân năm thừa số**. Thử \(n=2\) trước: \((x-2)^2=x^2-4x+4\) có hằng số \((-2)^2=4\). Đọc lại **Kiến thức 3.4**, sau đó thử **Bài luyện 35** và **Bài luyện 40** trong phần Luyện tập; mở lời giải chỉ sau khi tự làm.
 
 </details>
 
@@ -615,16 +537,10 @@ Với đa thức \(P(x)=a_0+a_1x+\cdots+a_nx^n\), \(P(1)=a_0+\cdots+a_n\). Các 
 
 **Vận dụng**
 
-Tổng hệ số của đa thức \((x+2)^5\) bằng bao nhiêu?
-
 <!-- ITEM_ID: THPT-TOP19-T12; CONTENT_VERSION: TOP19-R03; ROLE: TOPIC_FIRST_TRY; PRIMARY_OUTCOME: TOP19-O12; ANSWER_REVEAL: OPT_IN_AFTER_TRY; ASSESSMENT: FORMATIVE_ONLY_NO_MASTERY -->
+<!-- SLM_EXERCISE_REF: THPT-TOP19-T12; COLLECTION: TOPIC:CD19:KNOWLEDGE_FIRST_TRY -->
+
 <details markdown="1"><summary>Đối chiếu</summary>
-
-Thay \(x=1\): \((1+2)^5=243\).
-
-**Kiểm lỗi**
-
-Nếu cộng lẻ từng số hạng và sai, nhớ thay \(x=1\) vào toàn bộ biểu thức hữu hạn đã khai triển, kể cả các thừa số hằng; không chỉ cộng các hệ số tổ hợp. Đọc lại **Kiến thức 3.5**, sau đó thử **Bài luyện 41** và **Bài luyện 42** trong phần Luyện tập; mở lời giải chỉ sau khi tự làm.
 
 </details>
 

@@ -21,11 +21,11 @@
 
     Gọi \(A\) là biến cố “số chấm lớn hơn 3”, \(B\) là biến cố “số chấm chẵn”. Ta viết xác suất vừa tìm là \(P(A\mid B)\), đọc là xác suất của A với điều kiện B. Thông tin B không làm đổi kết quả đã gieo; nó thay đổi tập kết quả ta dùng để đánh giá xác suất.
 
-    **Vận dụng.** Chọn đều một số nguyên từ 1 đến 10. Biết số được chọn là số chẵn, xác suất số đó lớn hơn 6 bằng bao nhiêu?
+    **Vận dụng.** <span data-slm-first-try-ref="THPT-G12-B18-KFT01" hidden></span>
 
     ??? question "Đối chiếu"
 
-        Đặt \(B=\{2,4,6,8,10\}\), \(A=\{7,8,9,10\}\). Trong B chỉ có \(A\cap B=\{8,10\}\) thỏa A. Năm số của B đồng khả năng sau khi biết B, nên \(P(A\mid B)=2/5\).
+        <span data-slm-exercise-ref="THPT-G12-B18-KFT01" hidden></span>
 
     ??? tip "Kiểm lỗi"
 

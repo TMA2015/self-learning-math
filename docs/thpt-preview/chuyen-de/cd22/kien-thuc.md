@@ -85,15 +85,10 @@ Làm tròn là thay giá trị bởi số thuận tiện hơn ở một hàng x�
 
 **Vận dụng**
 
-Giá trị thật 9,68 mm ghi 9,7 mm: tìm sai số tuyệt đối và phần trăm tương đối.
+
+<!-- SLM_EXERCISE_REF: THPT-TOP22-T01; COLLECTION: TOPIC:CD22:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-\(\Delta=0{,}02\) mm; \(\delta_a=\frac{0{,}02}{9{,}7}\cdot100\%\approx0{,}206\%\).
-
-**Kiểm lỗi**
-
-Đừng lấy độ chính xác làm sai số thật; kiểm đơn vị và việc nhân 100 để ra phần trăm. Đọc lại **Kiến thức 1.1**, rồi tự làm **Bài luyện 2**, **Bài luyện 3**, **Bài luyện 4** trong phần Luyện tập theo đúng điều kiện bài; chỉ mở lời giải sau khi đã thử.
 
 </details>
 
@@ -133,15 +128,10 @@ Mốt trả lời 'giá trị gặp thường nhất' chứ không đo vị trí
 
 **Vận dụng**
 
-Mẫu 1,1,4,6,8 có trung bình và mốt nào?
+
+<!-- SLM_EXERCISE_REF: THPT-TOP22-T02; COLLECTION: TOPIC:CD22:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-Trung bình bằng \(\frac{20}{5}=4\). Mốt bằng 1 vì 1 xuất hiện hai lần, nhiều nhất. Trung vị bằng 4, khác mốt.
-
-**Kiểm lỗi**
-
-Nếu nhầm mốt với trung vị, lập bảng số lần xuất hiện trước khi kết luận. Đọc lại **Kiến thức 1.2**, rồi tự làm **Bài luyện 11**, **Bài luyện 13** trong phần Luyện tập theo đúng điều kiện bài; chỉ mở lời giải sau khi đã thử.
 
 </details>
 
@@ -179,15 +169,10 @@ Trên dãy thô, dùng đúng quy ước chia nửa mẫu của SGK KNTT. Với 
 
 **Vận dụng**
 
-Tìm \(M_e,Q_1,Q_3\) của mẫu \(8,2,12,4,10,6\). Hãy sắp xếp mẫu trước khi tính.
+
+<!-- SLM_EXERCISE_REF: THPT-TOP22-T03; COLLECTION: TOPIC:CD22:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-Sắp tăng dần: \(2,4,6,8,10,12\). Có 6 số: \(M_e=\frac{6+8}{2}=7\); nửa dưới \(2,4,6\) có \(Q_1=4\), nửa trên \(8,10,12\) có \(Q_3=10\).
-
-**Kiểm lỗi**
-
-Đánh dấu vị trí giữa và chia hai nửa sau khi đã sắp; không đoán từ thứ tự đề liệt kê. Đọc lại **Kiến thức 1.3**, rồi tự làm **Bài luyện 12**, **Bài luyện 15** trong phần Luyện tập theo đúng điều kiện bài; chỉ mở lời giải sau khi đã thử.
 
 </details>
 
@@ -233,15 +218,10 @@ Hàng rào \(Q_1-1{,}5IQR\) và \(Q_3+1{,}5IQR\) là quy tắc **phát hiện đ
 
 **Vận dụng**
 
-Mẫu 2,3,4,5,6,7,25 có IQR và hàng rào trên bao nhiêu?
+
+<!-- SLM_EXERCISE_REF: THPT-TOP22-T04; COLLECTION: TOPIC:CD22:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-\(Q_1=3,Q_3=7,IQR=4\); hàng rào trên \(7+1{,}5\cdot4=13\). Số 25 vượt hàng rào.
-
-**Kiểm lỗi**
-
-Đọc đúng \(Q_1,Q_3\) trước khi gán nhãn ngoại lệ; đừng loại bỏ điểm dữ liệu chỉ vì trông khác. Đọc lại **Kiến thức 1.4**, rồi tự làm **Bài luyện 21**, **Bài luyện 31** trong phần Luyện tập theo đúng điều kiện bài; chỉ mở lời giải sau khi đã thử.
 
 </details>
 
@@ -296,15 +276,10 @@ Vì tổng bình phương không âm, luôn \(s^2\ge0\); và \(s^2=0\) **khi và
 
 **Vận dụng**
 
-So sánh phương sai của mẫu \(A=(4;5;6)\) và \(B=(2;5;8)\). Vì sao kết quả phương sai không đổi so với hai mẫu trong Ví dụ ngay trước đó?
+
+<!-- SLM_EXERCISE_REF: THPT-TOP22-T05; COLLECTION: TOPIC:CD22:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-Trung bình cùng bằng 5; \(s_A^2=\frac23\), \(s_B^2=6\). A ít phân tán hơn. Mỗi giá trị của hai mẫu đều tăng thêm 1 so với mẫu tương ứng trong Ví dụ, nên mỗi trung bình cũng tăng 1; độ lệch từng giá trị so với trung bình giữ nguyên, do đó phương sai không đổi.
-
-**Kiểm lỗi**
-
-Lập bảng x−x̄ rồi bình phương và chia đúng n; kiểm phương sai không âm. Đọc lại **Kiến thức 1.5**, rồi tự làm **Bài luyện 22**, **Bài luyện 23**, **Bài luyện 32** trong phần Luyện tập theo đúng điều kiện bài; chỉ mở lời giải sau khi đã thử.
 
 </details>
 
@@ -359,15 +334,10 @@ Tần số 8 trên tổng 20 nghĩa là 40% mẫu nằm trong khoảng đó. Đi
 
 **Vận dụng**
 
-Tần số của các nhóm \([0;10)\), \([10;20)\), \([20;30)\) với dữ liệu 3,10,10,20,29?
+
+<!-- SLM_EXERCISE_REF: THPT-TOP22-T06; COLLECTION: TOPIC:CD22:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-1,2,2; tổng 5. Hai số 10 thuộc nhóm thứ hai.
-
-**Kiểm lỗi**
-
-Khoanh từng quan sát theo biên trái đóng–phải mở, rồi đối chiếu tổng tần số với n. Đọc lại **Kiến thức 2.1**, rồi tự làm **Bài luyện 38**, **Bài luyện 40**, **Bài luyện 44** trong phần Luyện tập theo đúng điều kiện bài; chỉ mở lời giải sau khi đã thử.
 
 </details>
 
@@ -412,27 +382,10 @@ Tần số tích lũy nối lần lượt các nhóm từ trái sang phải; nh�
 
 **Vận dụng**
 
-Cho bảng ghép nhóm sau. Ước lượng trung bình và tính tần số tích lũy.
 
-| Khoảng | Tần số |
-|---|---:|
-| [0;10) | 1 |
-| [10;20) | 1 |
-| [20;30) | 2 |
+<!-- SLM_EXERCISE_REF: THPT-TOP22-T07; COLLECTION: TOPIC:CD22:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-| Khoảng | Trung điểm | Tần số | Tần số tích lũy |
-|---|---:|---:|---:|
-| [0;10) | 5 | 1 | 1 |
-| [10;20) | 15 | 1 | 2 |
-| [20;30) | 25 | 2 | 4 |
-
-Trung bình ước lượng là \(\frac{5+15+2\cdot25}{4}=17{,}5\). Nếu bỏ trọng số và lấy trung bình ba trung điểm thì được 15, không đúng với bảng này.
-
-**Kiểm lỗi**
-
-Không lấy trung bình ba trung điểm nếu nhóm có tần số khác nhau. Đọc lại **Kiến thức 2.2**, rồi tự làm **Bài luyện 47**, **Bài luyện 48**, **Bài luyện 51** trong phần Luyện tập theo đúng điều kiện bài; chỉ mở lời giải sau khi đã thử.
 
 </details>
 
@@ -489,15 +442,10 @@ Với \(Q_1,Q_3\), thay vị trí \(p\) bằng \(\frac n4\) hoặc \(\frac{3n}4\
 
 **Vận dụng**
 
-Nhóm \([0;10):5\), \([10;20):5\), \([20;30):10\): ước lượng \(M_e,Q_1,Q_3\).
+
+<!-- SLM_EXERCISE_REF: THPT-TOP22-T08; COLLECTION: TOPIC:CD22:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-Tích lũy 5,10,20. \(M_e=20,Q_1=10,Q_3=25\).
-
-**Kiểm lỗi**
-
-Nếu chọn nhầm nhóm, tô cột tích lũy đến \(\frac n4,\frac n2,\frac{3n}4\) trước khi nội suy. Đọc lại **Kiến thức 2.3**, rồi tự làm **Bài luyện 52**, **Bài luyện 53**, **Bài luyện 58** trong phần Luyện tập theo đúng điều kiện bài; chỉ mở lời giải sau khi đã thử.
 
 </details>
 
@@ -545,15 +493,10 @@ Từ bảng nhóm, trung bình, trung vị, tứ phân vị và mốt đều đ�
 
 **Vận dụng**
 
-Nhóm \([0;10):4\),\([10;20):10\),\([20;30):6\), cùng độ rộng: ước lượng mốt.
+
+<!-- SLM_EXERCISE_REF: THPT-TOP22-T09; COLLECTION: TOPIC:CD22:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-Nhóm mốt \([10;20)\); \(M_o=10+\frac{6}{6+4}\cdot10=16\).
-
-**Kiểm lỗi**
-
-Kiểm mẫu số dương, tần số các nhóm kề và điều kiện cùng độ rộng. Đọc lại **Kiến thức 2.4**, rồi tự làm **Bài luyện 50**, **Bài luyện 54**, **Bài luyện 59** trong phần Luyện tập theo đúng điều kiện bài; chỉ mở lời giải sau khi đã thử.
 
 </details>
 
@@ -596,15 +539,10 @@ Chỉ một nhóm cực biên có vài quan sát cũng có thể khiến độ p
 
 **Vận dụng**
 
-Bảng gồm bốn nhóm \([0;10),[10;20),[20;30),[30;40)\) có tần số lần lượt \(0,3,4,1\). Tính khoảng biến thiên ghép nhóm.
+
+<!-- SLM_EXERCISE_REF: THPT-TOP22-T10; COLLECTION: TOPIC:CD22:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-Nhóm đầu có quan sát là \([10;20)\), nhóm cuối có quan sát là \([30;40)\). Do đó \(R_g=40-10=30\). Không lấy cận 0 của nhóm rỗng, cũng không kết luận khoảng biến thiên của dữ liệu gốc chắc chắn bằng 30.
-
-**Kiểm lỗi**
-
-Nếu nhầm đầu mút nhóm với quan sát thực, thử đặt hai bộ số liệu khác nhau vào cùng nhóm. Đọc lại **Kiến thức 3.1**, rồi tự làm **Bài luyện 71**, **Bài luyện 73**, **Bài luyện 74** trong phần Luyện tập theo đúng điều kiện bài; chỉ mở lời giải sau khi đã thử.
 
 </details>
 
@@ -645,15 +583,10 @@ Khi so độ ổn định hai mẫu, R cho biết độ phủ từ cực thấp 
 
 **Vận dụng**
 
-Mẫu B có các nhóm \([0;10),[10;20),[20;30)\) với tần số \(4,10,6\). Ước lượng \(Q_1,Q_3,\mathrm{IQR}\). So với mẫu trong Ví dụ ngay trước đó, mẫu nào tập trung hơn ở nửa giữa? Vì sao khoảng biến thiên ghép nhóm chưa phân biệt được hai mẫu này?
+
+<!-- SLM_EXERCISE_REF: THPT-TOP22-T11; COLLECTION: TOPIC:CD22:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-\(Q_1\approx11\), \(Q_3\approx20+\frac{10}{6}=\frac{65}{3}\), \(\mathrm{IQR}_g\approx\frac{32}{3}\approx10{,}67\). Mẫu B có IQR nhỏ hơn \(12{,}5\) của mẫu trong Ví dụ, nên nửa giữa tập trung hơn theo ước lượng. Cả hai có cùng nhóm đầu và cuối không rỗng, nên \(R_g=30\) ở cả hai; chỉ dùng R chưa thấy sự khác biệt này.
-
-**Kiểm lỗi**
-
-Nếu sai \(Q_1,Q_3\), tự kiểm nhóm chứa vị trí \(\frac n4\) và \(\frac{3n}4\), luôn kiểm \(Q_1\le Q_3\). Đọc lại **Kiến thức 3.2**, rồi tự làm **Bài luyện 83**, **Bài luyện 84**, **Bài luyện 85** trong phần Luyện tập theo đúng điều kiện bài; chỉ mở lời giải sau khi đã thử.
 
 </details>
 
@@ -703,15 +636,10 @@ Có hai cách kiểm chéo: \(\frac{\sum_i f_i(c_i-\bar x_g)^2}{n}\) và \(\frac
 
 **Vận dụng**
 
-Cho ba nhóm \([0;10)\), \([10;20)\), \([20;30)\) có tần số lần lượt là 1, 2, 1. Tính phương sai và độ lệch chuẩn ước lượng.
+
+<!-- SLM_EXERCISE_REF: THPT-TOP22-T12; COLLECTION: TOPIC:CD22:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-Các trung điểm 5,15,25; \(\bar x_g=15\); \(s_g^2=\frac{100+0+100}4=50\), \(s_g=5\sqrt2\approx7{,}071\).
-
-**Kiểm lỗi**
-
-Đừng chia n−1 hoặc bỏ trọng số f; dùng hai công thức kiểm chéo để tránh phương sai âm. Đọc lại **Kiến thức 3.3**, rồi tự làm **Bài luyện 95**, **Bài luyện 98**, **Bài luyện 106** trong phần Luyện tập theo đúng điều kiện bài; chỉ mở lời giải sau khi đã thử.
 
 </details>
 
@@ -749,15 +677,10 @@ Thống kê mô tả chỉ mô tả dữ liệu đã quan sát, không chứng m
 
 **Vận dụng**
 
-A có tần số \(1,4,1\) và B có \(2,2,2\) trên ba nhóm trên. So sánh phương sai nhóm. Viết một nhận xét được phép kết luận và một thông tin còn thiếu nếu muốn khuyến nghị chọn A hay B.
+
+<!-- SLM_EXERCISE_REF: THPT-TOP22-T13; COLLECTION: TOPIC:CD22:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-Cùng \(\bar x_g=15\). \(s_A^2=\frac{100}{3}\), \(s_B^2=\frac{200}{3}\), nên A ít phân tán hơn theo bảng ghép nhóm. Chưa thể nói A tốt hơn: chẳng hạn cần biết đại lượng đo, mục tiêu lựa chọn và liệu mẫu có đại diện cho đối tượng muốn khuyến nghị hay không.
-
-**Kiểm lỗi**
-
-Không suy nhân quả từ các số mô tả; kiểm cỡ mẫu, đơn vị và cách ghép nhóm. Đọc lại **Kiến thức 3.4**, rồi tự làm **Bài luyện 108**, **Bài luyện 110**, **Bài luyện 114** trong phần Luyện tập theo đúng điều kiện bài; chỉ mở lời giải sau khi đã thử.
 
 </details>
 

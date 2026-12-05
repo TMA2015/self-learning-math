@@ -44,47 +44,69 @@ Hãy tự làm đủ 11 câu trước khi đối chiếu. Các câu này là bà
 
 <!-- PUBLIC_REPLAY_ONLY: THPT-G10-B01-C01; NO_MASTERY; NOT_RD1 -->
 
-**Câu 1.** Xét hai câu: (a) “9 là số chính phương”; (b) “\(x+1=3\)”. Câu nào là mệnh đề, và giá trị đúng/sai?
+**Câu 1.**
+
+<!-- SLM_EXERCISE_REF: THPT-G10-B01-C01; COLLECTION: TOPIC:CD01:SELF_CHECK -->
 
 <!-- PUBLIC_REPLAY_ONLY: THPT-G10-B01-C02; NO_MASTERY; NOT_RD1 -->
 
-**Câu 2.** Phủ định của P: “15 chia hết cho 4” là gì? Xét giá trị đúng/sai của P và phủ định.
+**Câu 2.**
+
+<!-- SLM_EXERCISE_REF: THPT-G10-B01-C02; COLLECTION: TOPIC:CD01:SELF_CHECK -->
 
 <!-- PUBLIC_REPLAY_ONLY: THPT-G10-B01-P03; NO_MASTERY; NOT_RD1 -->
 
-**Câu 3.** Xét mệnh đề với \(n\in\mathbb Z\): “Nếu n chia hết cho 6 thì n chia hết cho 3”. Mệnh đề đúng không? Mệnh đề đảo đúng không?
+**Câu 3.**
+
+<!-- SLM_EXERCISE_REF: THPT-G10-B01-P03; COLLECTION: TOPIC:CD01:SELF_CHECK -->
 
 <!-- PUBLIC_REPLAY_ONLY: THPT-G10-B01-P04; NO_MASTERY; NOT_RD1 -->
 
-**Câu 4.** Với \(n\in\mathbb Z\), xét “n chẵn khi và chỉ khi \(n^2\) chẵn”. Đúng hay sai?
+**Câu 4.**
+
+<!-- SLM_EXERCISE_REF: THPT-G10-B01-P04; COLLECTION: TOPIC:CD01:SELF_CHECK -->
 
 <!-- PUBLIC_REPLAY_ONLY: THPT-G10-B01-P01; NO_MASTERY; NOT_RD1 -->
 
-**Câu 5.** Xác định đúng/sai của “Với mọi số thực x, \(x^2+1>0\)”.
+**Câu 5.**
+
+<!-- SLM_EXERCISE_REF: THPT-G10-B01-P01; COLLECTION: TOPIC:CD01:SELF_CHECK -->
 
 <!-- PUBLIC_REPLAY_ONLY: THPT-G10-B02-C01; NO_MASTERY; NOT_RD1 -->
 
-**Câu 6.** Cho \(A=\{1;2\}\), \(B=\{1;2;3\}\). Xác định \(2\in A\) và \(A\subseteq B\) đúng/sai; phân biệt hai ký hiệu.
+**Câu 6.**
+
+<!-- SLM_EXERCISE_REF: THPT-G10-B02-C01; COLLECTION: TOPIC:CD01:SELF_CHECK -->
 
 <!-- PUBLIC_REPLAY_ONLY: THPT-G10-B02-C02; NO_MASTERY; NOT_RD1 -->
 
-**Câu 7.** Với \(A=\{1;2;3;4\}\), \(B=\{3;4;5\}\), tìm \(A\cap B\) và \(A\cup B\).
+**Câu 7.**
+
+<!-- SLM_EXERCISE_REF: THPT-G10-B02-C02; COLLECTION: TOPIC:CD01:SELF_CHECK -->
 
 <!-- PUBLIC_REPLAY_ONLY: THPT-G10-B02-P01; NO_MASTERY; NOT_RD1 -->
 
-**Câu 8.** Với \(A=\{1;2;3;4\}\), \(B=\{3;4;5\}\), hãy tìm \(A\setminus B\) và \(B\setminus A\).
+**Câu 8.**
+
+<!-- SLM_EXERCISE_REF: THPT-G10-B02-P01; COLLECTION: TOPIC:CD01:SELF_CHECK -->
 
 <!-- PUBLIC_REPLAY_ONLY: THPT-G10-B02-P02; NO_MASTERY; NOT_RD1 -->
 
-**Câu 9.** Trong tập vũ trụ \(U=\{1;2;3;4;5;6\}\), cho \(A=\{2;4;6\}\). Tìm phần bù \(U\setminus A\).
+**Câu 9.**
+
+<!-- SLM_EXERCISE_REF: THPT-G10-B02-P02; COLLECTION: TOPIC:CD01:SELF_CHECK -->
 
 <!-- PUBLIC_REPLAY_ONLY: THPT-G10-B02-P03; NO_MASTERY; NOT_RD1 -->
 
-**Câu 10.** Cho \(X=(-\infty;3]\), \(Y=(1;+\infty)\). Tìm \(X\cap Y\).
+**Câu 10.**
+
+<!-- SLM_EXERCISE_REF: THPT-G10-B02-P03; COLLECTION: TOPIC:CD01:SELF_CHECK -->
 
 <!-- PUBLIC_REPLAY_ONLY: THPT-G10-B02-P05; NO_MASTERY; NOT_RD1 -->
 
-**Câu 11.** Lớp có 40 học sinh, 23 học câu lạc bộ Anh, 25 học câu lạc bộ Toán, 12 học cả hai. Hỏi bao nhiêu học sinh không học câu lạc bộ nào?
+**Câu 11.**
+
+<!-- SLM_EXERCISE_REF: THPT-G10-B02-P05; COLLECTION: TOPIC:CD01:SELF_CHECK -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
 

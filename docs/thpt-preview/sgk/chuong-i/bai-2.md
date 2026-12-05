@@ -12,13 +12,13 @@
 
     Em hãy tưởng tượng một hộp \(A\) chứa hai thẻ số 3 và 5. Ta viết \(A=\{3,5\}\); các số 3, 5 là **phần tử** của tập ấy, chẳng hạn \(3\in A\). Nếu một tập \(B=\{3\}\) có mọi phần tử thuộc \(A\), ta viết \(B\subseteq A\): \(B\) là **tập con** của \(A\). Số 3 và tập \(\{3\}\) là hai đối tượng khác nhau. Một tập là phần tử của tập khác chỉ khi tập kia thực sự chứa chính tập đó.
 
-    **Vận dụng.** Với \(A=\{2,4\}\), hãy tự xét ba phát biểu: (a) \(2\in A\); (b) \(\{2\}\subseteq A\); (c) \(\{2\}\in A\). Nghĩ xem hai vế của ký hiệu đang nói về *số* hay *tập* trước khi mở đối chiếu.
+    **Vận dụng.**
 
     <span data-ped-first-try="1" data-thpt-first-try-id="THPT-G10-CHI-TRY06" hidden></span>
 
     ??? question "Em đã suy nghĩ? Mở lời giải để đối chiếu"
 
-        (a) **Đúng** vì 2 là phần tử của A. (b) **Đúng** vì phần tử duy nhất 2 của \(\{2\}\) nằm trong A. (c) **Sai** vì A chỉ có hai phần tử là các **số** 2 và 4, không chứa tập \(\{2\}\) như một phần tử.
+        <span data-slm-exercise-ref="THPT-G10-CHI-TRY06" hidden></span>
 
     Sau khi tự làm, hãy đọc hình sau để đối chiếu tình huống \(A=\{2,4\}\), \(B=\{2\}\).
 
@@ -35,13 +35,13 @@
 
     Trên trục số, ngoặc vuông lấy đầu mút, ngoặc tròn không lấy đầu mút; chẳng hạn \((-1;3]\) nghĩa là \(-1<x\le3\). Giao của hai tập chỉ giữ các số thuộc cả hai, hợp giữ các số thuộc ít nhất một tập. Khi tìm giao và hợp của hai khoảng, hãy kiểm riêng những đầu mút.
 
-    **Vận dụng.** Cho \(X=(-2;4]\), \(Y=[1;6)\). Tìm \(X\cap Y\), \(X\cup Y\); kiểm xem các số 1, 4 và 6 có thuộc từng kết quả không.
+    **Vận dụng.**
 
     <span data-ped-first-try="1" data-thpt-first-try-id="THPT-G10-CHI-TRY10" hidden></span>
 
     ??? question "Mở đối chiếu sau khi tự làm"
 
-        \(X\cap Y=[1;4]\), gồm 1 và 4 nhưng không có 6. \(X\cup Y=(-2;6)\), gồm 1 và 4 nhưng không có 6; cũng không có \(-2\).
+        <span data-slm-exercise-ref="THPT-G10-CHI-TRY10" hidden></span>
 
     ### 1.2. Đọc hình và tìm phần chung
 
@@ -51,43 +51,43 @@
 
     Viết giao bằng \(\cap\), hợp bằng \(\cup\). Khi liệt kê tập hợp, mỗi phần tử chỉ xuất hiện một lần.
 
-    **Vận dụng.** Cho \(A=\{a,b,c\}\), \(B=\{b,c,d\}\). Tự viết \(A\cap B\), \(A\cup B\) và đếm số phần tử của từng tập kết quả.
+    **Vận dụng.**
 
     <span data-ped-first-try="1" data-thpt-first-try-id="THPT-G10-CHI-TRY07" hidden></span>
 
     ??? question "Mở đối chiếu sau khi tự làm"
 
-        \(A\cap B=\{b,c\}\), có 2 phần tử. \(A\cup B=\{a,b,c,d\}\), có 4 phần tử. Trong phép hợp, \(b,c\) chỉ được viết mỗi phần tử một lần.
+        <span data-slm-exercise-ref="THPT-G10-CHI-TRY07" hidden></span>
 
     Hiệu \(A\setminus B\) giữ phần tử thuộc \(A\) nhưng không thuộc \(B\); đổi thứ tự hai tập thường làm thay đổi kết quả.
 
-    **Vận dụng.** Với \(A=\{1,2,3,4\}\), \(B=\{2,4,6\}\), em hãy tính \(A\setminus B\) và \(B\setminus A\). Kết quả có giống nhau không?
+    **Vận dụng.**
 
     <span data-ped-first-try="1" data-thpt-first-try-id="THPT-G10-CHI-TRY08" hidden></span>
 
     ??? question "Mở đối chiếu sau khi tự làm"
 
-        \(A\setminus B=\{1,3\}\); \(B\setminus A=\{6\}\). Hai tập **khác nhau**. Chẳng hạn, 1 thuộc \(A\setminus B\) nhưng không thuộc \(B\setminus A\).
+        <span data-slm-exercise-ref="THPT-G10-CHI-TRY08" hidden></span>
 
     Nếu \(A\subseteq U\), phần bù của \(A\) trong tập vũ trụ \(U\) là \(U\setminus A\). Cần biết \(U\) để xác định những phần tử được xét.
 
-    **Vận dụng.** Cho \(U=\{0,1,2,3,4,5\}\) và \(A=\{1,3,5\}\). Phần bù của \(A\) trong \(U\) là tập nào? Vì sao phải ghi rõ \(U\)?
+    **Vận dụng.**
 
     <span data-ped-first-try="1" data-thpt-first-try-id="THPT-G10-CHI-TRY09" hidden></span>
 
     ??? question "Mở đối chiếu sau khi tự làm"
 
-        \(U\setminus A=\{0,2,4\}\). Phải ghi U vì chỉ những phần tử trong **phạm vi U** mới được xét; nếu thay U, phần bù có thể thay đổi.
+        <span data-slm-exercise-ref="THPT-G10-CHI-TRY09" hidden></span>
 
     Với hai câu lạc bộ, lấy số người mỗi nhóm trừ phần chung để tìm phần chỉ thuộc nhóm đó. Số người thuộc ít nhất một nhóm bằng tổng hai nhóm trừ số người thuộc cả hai. Lấy sĩ số lớp trừ số ấy để tìm số không tham gia. Hãy tự tính bằng dữ kiện dưới đây; hình 40 học sinh ở tab Kiến thức SGK, mục 2.3.2, dùng bộ số liệu khác.
 
-    **Vận dụng.** Một lớp khác có 32 học sinh; 18 bạn tham gia CLB Âm nhạc, 15 bạn tham gia CLB Thể thao, 6 bạn tham gia cả hai. Hỏi chỉ tham gia từng CLB có bao nhiêu bạn, và không tham gia CLB nào có bao nhiêu bạn? **Không** dùng lại các số của hình 40 học sinh phía trên.
+    **Vận dụng.**
 
     <span data-ped-first-try="1" data-thpt-first-try-id="THPT-G10-CHI-TRY11" hidden></span>
 
     ??? question "Mở đối chiếu sau khi tự làm"
 
-        Chỉ Âm nhạc: \(18-6=12\); chỉ Thể thao: \(15-6=9\). Tham gia ít nhất một CLB: \(12+6+9=27\). Không tham gia CLB nào: \(32-27=5\). Kiểm tra \(12+6+9+5=32\).
+        <span data-slm-exercise-ref="THPT-G10-CHI-TRY11" hidden></span>
 
     ### 1.3. Thuật ngữ và mục tiêu bài học
 

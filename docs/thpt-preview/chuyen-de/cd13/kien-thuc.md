@@ -55,18 +55,12 @@ Vectơ \(\overrightarrow{BA}=-\overrightarrow{AB}\) là vectơ đối; \(\overri
 
 **Lời giải:** Quãng đường cộng độ dài hai chặng là \(3+4=7\,\mathrm m\). Độ dời là vectơ nối thẳng vị trí đầu tới vị trí cuối; hai chặng vuông góc dài 3 m và 4 m nên theo Pitago, độ dài độ dời là \(\sqrt{3^2+4^2}=5\,\mathrm m\). Vì hướng của hai chặng khác nhau nên không thể lấy 7 m làm độ dài độ dời.
 
-**Vận dụng:** Hai mũi tên dài 4 ô theo hai chiều trái/ngược phải có bằng nhau không?
+**Vận dụng:**
+
+
+<!-- SLM_EXERCISE_REF: THPT-TOP13-KFT01; COLLECTION: TOPIC:CD13:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-Không: cùng độ dài nhưng ngược hướng.
-
-**Khi làm sai:** Nếu chỉ so số 4, vẽ đuôi và đầu mũi tên rồi so **chiều**, không so mỗi độ dài.
-
-
-**Kiểm lỗi**
-
-Nếu em chỉ so độ dài mà quên hướng, đọc **Kiến thức 1.1** rồi làm **Bài luyện 33** (cùng hướng) và **Bài luyện 9** (nhân số âm đổi chiều). Mũi tên ngược chiều không phải vectơ bằng nhau.
 
 </details>
 
@@ -92,18 +86,12 @@ Trong hình bình hành ABCD theo thứ tự, \(\overrightarrow{AB}=\overrightar
 
 **Lời giải:** Hai vectơ \(\overrightarrow{AB}\), \(\overrightarrow{DC}\) cùng hướng và cùng độ dài nên \(\overrightarrow{AB}=\overrightarrow{DC}\). Vectơ \(\overrightarrow{CD}\) ngược hướng với \(\overrightarrow{AB}\) nên \(\overrightarrow{CD}=-\overrightarrow{AB}\). Chỉ có cùng độ dài thì chưa đủ để hai vectơ bằng nhau.
 
-**Vận dụng:** Vectơ nào bằng \(\overrightarrow{AD}\): \(\overrightarrow{BC}\) hay \(\overrightarrow{CB}\)?
+**Vận dụng:**
+
+
+<!-- SLM_EXERCISE_REF: THPT-TOP13-KFT02; COLLECTION: TOPIC:CD13:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-\(\overrightarrow{BC}\), vì cùng hướng và độ dài với \(\overrightarrow{AD}\); \(\overrightarrow{CB}\) là vectơ đối.
-
-**Khi làm sai:** Nếu nhầm \(\overrightarrow{BC}\) với \(\overrightarrow{CB}\), đọc mũi tên từ điểm đầu đến điểm cuối trước khi dùng tính chất hình bình hành.
-
-
-**Kiểm lỗi**
-
-Nếu em đọc \(\overrightarrow{CB}\) như \(\overrightarrow{BC}\), đọc **Kiến thức 1.2**, làm **Bài luyện 3** và **Bài luyện 33**. Kiểm riêng điểm đầu, điểm cuối, phương, chiều và độ dài.
 
 </details>
 
@@ -135,18 +123,12 @@ Vì mũi tên tổng cho biết đúng **độ dời cuối cùng**, đổi th�
 
 **Lời giải:** Nối đuôi hai vectơ độ dời, gọi A là điểm xuất phát, B là điểm kết thúc chặng đông, C là điểm kết thúc chặng bắc. Theo quy tắc tam giác, độ dời tổng là \(\overrightarrow{AC}=\overrightarrow{AB}+\overrightarrow{BC}\). Hai chặng vuông góc, nên \(AC=\sqrt{4^2+6^2}=2\sqrt{13}\,\mathrm m\). Quãng đường là \(4+6=10\,\mathrm m\).
 
-**Vận dụng:** Đi 6 m đông rồi 8 m bắc, độ dài độ dời bằng mấy mét?
+**Vận dụng:**
+
+
+<!-- SLM_EXERCISE_REF: THPT-TOP13-KFT03; COLLECTION: TOPIC:CD13:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-10 m, còn quãng đường đã đi là 14 m.
-
-**Khi làm sai:** Nếu chọn 14 m, vẽ đường thẳng nối điểm xuất phát với đích: đó mới là độ dời.
-
-
-**Kiểm lỗi**
-
-Nếu em cộng quãng đường thay cho độ dài độ dời, đọc **Kiến thức 1.3**, làm **Bài luyện 5** (Chasles) và **Bài luyện 35** (đi hai chặng). Độ dời nối điểm đầu với điểm cuối, không phải tổng mọi đoạn đã đi.
 
 </details>
 
@@ -166,18 +148,12 @@ Hai lực xuất phát tại cùng một điểm thường được vẽ thành 
 
 Để kiểm bằng số, độ thay đổi từ \(C(7;-2)\) tới \(B(5;3)\) là \(5-7=-2\) theo chiều ngang và \(3-(-2)=5\) theo chiều dọc. Vậy vectơ thu được có tọa độ \((-2;5)\). Quy tắc tọa độ cuối trừ đầu sẽ được giải thích ở Kiến thức 2.1; **không cần biết quy tắc đó để rút gọn hiệu bằng hình học**.
 
-**Vận dụng:** Rút gọn \(\overrightarrow{PQ}-\overrightarrow{PR}\) thành vectơ nối R và Q.
+**Vận dụng:**
+
+
+<!-- SLM_EXERCISE_REF: THPT-TOP13-KFT04; COLLECTION: TOPIC:CD13:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-\(\overrightarrow{RQ}\). Vì \(\overrightarrow{PQ}-\overrightarrow{PR}=\overrightarrow{RP}+\overrightarrow{PQ}=\overrightarrow{RQ}\).
-
-**Khi làm sai:** Nếu ra \(\overrightarrow{QR}\), vẽ đường đi từ R qua P đến Q và kiểm lại điểm đầu, điểm cuối.
-
-
-**Kiểm lỗi**
-
-Nếu em đổi chiều \(\overrightarrow{RQ}\) thành \(\overrightarrow{QR}\), đọc **Kiến thức 1.4**, làm **Bài luyện 7** và **Bài luyện 36**. Viết phép trừ thành cộng vectơ đối rồi đối chiếu tọa độ cuối trừ đầu.
 
 </details>
 
@@ -214,18 +190,12 @@ Khi cần mô tả một độ dời theo **hai phương đã biết**, ta có t
 
 **Lời giải:** Nhân từng tọa độ \(\vec v=(-4;6)\). \(|\vec u|=\sqrt{2^2+(-3)^2}=\sqrt{13}\), nên \(|\vec v|=|-2|\cdot|\vec u|=2\sqrt{13}\). Vì hệ số âm và \(\vec u\ne\vec0\), hai vectơ ngược hướng; độ dài không thể là số âm.
 
-**Vận dụng:** \(\vec v=-3\vec u,\ |\vec u|=2\). Tìm \(|\vec v|\) và quan hệ hướng.
+**Vận dụng:**
+
+
+<!-- SLM_EXERCISE_REF: THPT-TOP13-KFT05; COLLECTION: TOPIC:CD13:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-\(|\vec v|=6\); \(\vec v\) ngược hướng \(\vec u\).
-
-**Khi làm sai:** Nếu ghi \(-6\), nhớ độ dài không thể âm; lấy \(|k|\) trước.
-
-
-**Kiểm lỗi**
-
-Nếu em ghi độ dài \(|-3\vec u|=-6\) hoặc nói vectơ cùng chiều, đọc **Kiến thức 1.5**, làm **Bài luyện 9** và **Bài luyện 37**. Độ dài nhân \(|k|\), dấu âm chỉ làm ngược hướng vectơ khác không.
 
 </details>
 
@@ -243,18 +213,12 @@ Muốn tìm vị trí cân bằng của hai hay ba điểm, lấy trung bình đ
 
 **Lời giải:** Trung điểm \(M(\frac{6+0}2;\frac{0+3}2)\), tức \(M(3;\frac32)\). Trọng tâm \(G(\frac{0+6+0}3;\frac{0+0+3}3)\), tức \(G(2;1)\). Từ A, \(\overrightarrow{AG}=(2;1),\ \overrightarrow{AM}=(3;\frac32)\), nên \(\frac23\overrightarrow{AM}=(2;1)=\overrightarrow{AG}\). Hệ số \(\frac23\) ở đây áp dụng khi M là trung điểm của BC.
 
-**Vận dụng:** Tam giác \(A(0;0),\ B(3;0),\ C(0;6)\) có trọng tâm ở đâu?
+**Vận dụng:**
+
+
+<!-- SLM_EXERCISE_REF: THPT-TOP13-KFT06; COLLECTION: TOPIC:CD13:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-\(G(1;2)\).
-
-**Khi làm sai:** Nếu lấy trung bình ba độ dài cạnh, hãy nhớ mỗi tọa độ của G là trung bình ba tọa độ tương ứng.
-
-
-**Kiểm lỗi**
-
-Nếu em lấy trung bình độ dài thay vì tọa độ đỉnh, đọc **Kiến thức 1.6**, làm **Bài luyện 8** và **Bài luyện 38**. Trung điểm và trọng tâm là các tổ hợp vectơ của vị trí các đỉnh.
 
 </details>
 
@@ -274,18 +238,12 @@ Trên bản đồ tọa độ, chuyển động từ A đến B được mô t�
 
 **Lời giải:** \(\overrightarrow{AB}=(3-(-2),5-1)=(5;4)\), \(\overrightarrow{BA}=(-2-3;1-5)=(-5;-4)\). Hai vectơ là đối nhau, cùng độ dài \(AB=BA=\sqrt{5^2+4^2}=\sqrt{41}\) nhưng ngược hướng. Cần lấy tọa độ điểm cuối trừ điểm đầu.
 
-**Vận dụng:** \(A(4;-1),\ B(-2;3)\); tọa độ \(\overrightarrow{AB}\) bằng bao nhiêu?
+**Vận dụng:**
+
+
+<!-- SLM_EXERCISE_REF: THPT-TOP13-KFT07; COLLECTION: TOPIC:CD13:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-\(\overrightarrow{AB}=(-6;4)\).
-
-**Khi làm sai:** Nếu ra \((6;-4)\), em đã tính \(\overrightarrow{BA}\); hãy viết “cuối trừ đầu” bên cạnh phép tính.
-
-
-**Kiểm lỗi**
-
-Nếu em lấy tọa độ đầu trừ tọa độ cuối, đọc **Kiến thức 2.1**, làm **Bài luyện 13** và **Bài luyện 39**. Viết rõ tọa độ điểm cuối trừ điểm đầu rồi mới tính độ dài.
 
 </details>
 
@@ -303,18 +261,12 @@ Nếu em lấy tọa độ đầu trừ tọa độ cuối, đọc **Kiến th�
 
 **Lời giải:** \(\overrightarrow{AB}=(6;-8)\), còn độ dài đoạn \(AB=|\overrightarrow{AB}|=\sqrt{6^2+(-8)^2}=10\). Trung điểm \(M(\frac{-1+5}2;\frac{2-6}2)\), tức \(M(2;-2)\). Độ dài dùng căn tổng bình phương, còn tọa độ trung điểm là trung bình hai tọa độ cùng trục.
 
-**Vận dụng:** \(\vec u=(2;4),\ \vec v=(-1;-2)\): chúng cùng phương, cùng hướng không?
+**Vận dụng:**
+
+
+<!-- SLM_EXERCISE_REF: THPT-TOP13-KFT08; COLLECTION: TOPIC:CD13:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-Cùng phương nhưng ngược hướng vì \(\vec v=-\frac12\vec u\).
-
-**Khi làm sai:** Nếu dựa vào định thức bằng 0 để chọn cùng hướng, cần kiểm tiếp dấu của hệ số tỉ lệ.
-
-
-**Kiểm lỗi**
-
-Nếu em suy cùng hướng chỉ từ định thức bằng 0, đọc **Kiến thức 2.2**, làm **Bài luyện 16** và **Bài luyện 40**. Cùng phương vẫn có thể ngược hướng khi hệ số tỉ lệ âm.
 
 </details>
 
@@ -332,18 +284,12 @@ Nếu một người dùng lực kéo ngang mà vật chỉ chuyển thẳng đ�
 
 **Lời giải:** Theo định nghĩa \(\vec u\cdot\vec v=|\vec u||\vec v|\cos120^\circ=3\cdot4(-\frac12)=-6\). Dấu âm phù hợp với góc tù; không được thay \(\cos120^\circ\) bằng \(\cos60^\circ\) dương.
 
-**Vận dụng:** Lực 5 N vuông góc độ dời 2 m: công của lực?
+**Vận dụng:**
+
+
+<!-- SLM_EXERCISE_REF: THPT-TOP13-KFT09; COLLECTION: TOPIC:CD13:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-0 J.
-
-**Khi làm sai:** Nếu nhân thành 10 J, còn thiếu cos của góc giữa hai vectơ.
-
-
-**Kiểm lỗi**
-
-Nếu em nhân \(5\cdot2\) mà quên góc lực–độ dời, đọc **Kiến thức 2.3**, làm **Bài luyện 18** và **Bài luyện 41**. Công bằng tích vô hướng, cần hệ số \(\cos\theta\).
 
 </details>
 
@@ -361,18 +307,12 @@ Hình tọa độ không phải lúc nào cũng đủ chính xác để nhìn m�
 
 **Lời giải:** Tích vô hướng \(\vec u\cdot\vec v=2\cdot3+(-1)\cdot6=0\); vì hai vectơ đều khác không nên chúng vuông góc. Công \(W=\vec F\cdot\vec s=3\cdot5+4\cdot0=15\,\mathrm J\). Với lực vuông góc độ dời, công bằng 0, không phải tích độ lớn.
 
-**Vận dụng:** \(\vec u=(1;2),\ \vec v=(4;-2)\) có vuông góc không?
+**Vận dụng:**
+
+
+<!-- SLM_EXERCISE_REF: THPT-TOP13-KFT10; COLLECTION: TOPIC:CD13:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-Có, \(\vec u\cdot\vec v=1\cdot4+2(-2)=0\) và cả hai vectơ khác không.
-
-**Khi làm sai:** Nếu cộng thành phần thay vì nhân từng cặp, xem lại hai trục tọa độ vuông góc.
-
-
-**Kiểm lỗi**
-
-Nếu em cộng các thành phần thay vì nhân từng cặp tọa độ khi kiểm vuông góc, đọc **Kiến thức 2.4**, làm **Bài luyện 19** và **Bài luyện 42**. Chỉ khi cả hai vectơ khác không mới suy góc 90° từ tích vô hướng bằng 0.
 
 </details>
 
@@ -396,18 +336,12 @@ Một drone có thể chuyển về đông, về bắc và lên cao. Hai tọa �
 
 **Lời giải:** Chọn ba trục theo ba cạnh: vectơ \(\overrightarrow{AC'}\) có thành phần \((2;3;4)\). Do các trục vuông góc, độ dài \(AC'=|\overrightarrow{AC'}|=\sqrt{2^2+3^2+4^2}=\sqrt{29}\). Đây là đường chéo không gian, không phải tổng ba cạnh \(2+3+4\).
 
-**Vận dụng:** \(\overrightarrow{AB}+\overrightarrow{AD}+\overrightarrow{AA'}\) đi tới C hay C'?
+**Vận dụng:**
+
+
+<!-- SLM_EXERCISE_REF: THPT-G12-B06-P06; COLLECTION: TOPIC:CD13:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-C' vì còn một bước theo chiều cao AA'.
-
-**Khi làm sai:** Nếu chọn C, nhìn ký hiệu dấu phẩy ở đỉnh và vẽ ba mũi tên theo thứ tự.
-
-
-**Kiểm lỗi**
-
-Nếu em dừng tại đỉnh C thay vì C′ khi còn vectơ \(\overrightarrow{AA'}\), đọc **Kiến thức 3.1**, làm **Bài luyện 22** và **Bài luyện 43**. Hãy đi đủ ba phương trong hình hộp và phân biệt vectơ đường chéo với độ dài 13.
 
 </details>
 
@@ -431,18 +365,12 @@ Trong không gian, **trọng tâm của tứ diện** không chỉ là trung bì
 
 **Lời giải:** \(\overrightarrow{AB}=(3;-2;3),\ \overrightarrow{BC}=(1;3;2)\), cộng thành \((4;1;5)\). Tính trực tiếp tọa độ \(\overrightarrow{AC}=(5-1;1-0;7-2)=(4;1;5)\), khớp. Quy tắc Chasles nối điểm đầu A qua B đến điểm cuối C, đúng trong không gian như trong mặt phẳng.
 
-**Vận dụng:** \(\overrightarrow{AB}=(2;-1;3)\), \(\overrightarrow{BC}=(-4;2;0)\): tọa độ \(\overrightarrow{AC}\) là gì?
+**Vận dụng:**
+
+
+<!-- SLM_EXERCISE_REF: THPT-TOP13-KFT12; COLLECTION: TOPIC:CD13:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-\(\overrightarrow{AC}=(-2;1;3)\).
-
-**Khi làm sai:** Nếu trừ vì nghĩ chiều BC ngược AB, nhớ quy tắc đường đi là cộng nối tiếp.
-
-
-**Kiểm lỗi**
-
-Nếu em trừ \(\overrightarrow{BC}\) vì nhìn hai mũi tên khác chiều trên hình, đọc **Kiến thức 3.2**, làm **Bài luyện 23** và **Bài luyện 44**. Quy tắc ba điểm vẫn là \(\overrightarrow{AB}+\overrightarrow{BC}=\overrightarrow{AC}\).
 
 </details>
 
@@ -486,18 +414,12 @@ Các tính chất này đúng trong mặt phẳng và không gian; muốn suy ra
 
 **Lời giải:** \(\vec u\cdot\vec v=1\cdot2+2\cdot0+2(-1)=0\). Cả hai đều khác không (\(|\vec u|=3,\ |\vec v|=\sqrt5\)), nên \(\cos\theta=\frac0{3\sqrt5}=0\) và góc bằng \(90^\circ\). Không suy góc của vectơ-không từ tích vô hướng 0.
 
-**Vận dụng:** \(\vec u=(1;1;0),\ \vec v=(1;-1;5)\) có vuông góc không?
+**Vận dụng:**
+
+
+<!-- SLM_EXERCISE_REF: THPT-TOP13-KFT13; COLLECTION: TOPIC:CD13:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-Có: tích vô hướng \(\vec u\cdot\vec v=1\cdot1+1\cdot(-1)+0\cdot5=0\). Cả hai vectơ khác không, nên góc giữa chúng bằng \(90^\circ\).
-
-**Khi làm sai:** Nếu hình xiên đánh lừa thị giác, dùng phép tích vô hướng.
-
-
-**Kiểm lỗi**
-
-Nếu em tin trực giác hình xiên mà không kiểm tích vô hướng, đọc **Kiến thức 3.3**, làm **Bài luyện 42** và **Bài luyện 45**. Tính tổng ba tích thành phần; dùng góc chỉ khi hai vectơ khác không.
 
 </details>
 
@@ -525,18 +447,12 @@ Nếu em tin trực giác hình xiên mà không kiểm tích vô hướng, đ�
 
 **Lời giải:** \(\overrightarrow{AB}=(4-1,3-(-1),-2-2)=(3;4;-4)\), còn \(\overrightarrow{BA}=(-3;-4;4)\). Độ dài \(AB=|\overrightarrow{AB}|=\sqrt{3^2+4^2+(-4)^2}=\sqrt{41}\). Tọa độ điểm B không tự là tọa độ vectơ \(\overrightarrow{AB}\) nếu gốc không phải O.
 
-**Vận dụng:** \(A(2;0;-1),\ B(-1;5;3)\): tọa độ \(\overrightarrow{AB}\) là gì?
+**Vận dụng:**
+
+
+<!-- SLM_EXERCISE_REF: THPT-TOP13-KFT14; COLLECTION: TOPIC:CD13:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-\(\overrightarrow{AB}=(-3;5;4)\).
-
-**Khi làm sai:** Nếu đổi dấu tất cả, em đã lấy tọa độ điểm đầu trừ điểm cuối.
-
-
-**Kiểm lỗi**
-
-Nếu em viết tọa độ điểm B thay vì tọa độ \(\overrightarrow{AB}\), đọc **Kiến thức 3.4**, làm **Bài luyện 25** và **Bài luyện 46**. Phân biệt vị trí so với O với độ dời từ A tới B.
 
 </details>
 
@@ -562,18 +478,12 @@ Tính tọa độ còn giúp **xét ba điểm thẳng hàng** trong không gian
 
 **Lời giải:** \(\overrightarrow{AB}=(4;2;-4)\), có độ dài \(AB=|\overrightarrow{AB}|=\sqrt{16+4+16}=6\). Trung điểm \(M(\frac{1+5}2;\frac{0+2}2;\frac{2-2}2)\), tức \(M(3;1;0)\). Hai vectơ \(\overrightarrow{AM}=\overrightarrow{MB}=(2;1;-2)\), do đó \(AM=MB=3\); M nằm giữa A và B.
 
-**Vận dụng:** \(A(0;0;0),\ B(6;0;0),\ C(0;3;9)\): trọng tâm?
+**Vận dụng:**
+
+
+<!-- SLM_EXERCISE_REF: THPT-TOP13-KFT15; COLLECTION: TOPIC:CD13:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-\(G(2;1;3)\).
-
-**Khi làm sai:** Nếu \(z=9\), em đã quên chia tổng cao độ ba đỉnh cho 3.
-
-
-**Kiểm lỗi**
-
-Nếu em chia tọa độ trọng tâm sai hoặc nhầm khoảng cách với vectơ, đọc **Kiến thức 3.5**, làm **Bài luyện 31** và **Bài luyện 47**. Trung điểm lấy trung bình từng tọa độ, độ dài luôn là một số không âm.
 
 </details>
 
@@ -591,18 +501,12 @@ Drone bay qua hai chặng có thể trở gần điểm xuất phát dù đã đ
 
 **Lời giải:** Tổng \(\vec u+\vec v=(2;2;3)\) m, nên tọa độ điểm Q là \((1+2;2+2;3+3)=(3;4;6)\) (m). Độ dời dài \(\sqrt{4+4+9}=\sqrt{17}\,\mathrm m\); đường đi gấp khúc dài \(|\vec u|+|\vec v|=\sqrt{14}+\sqrt{21}\) m (lớn hơn \(\sqrt{17}\) m). Công của lực không đổi trên độ dời tổng là \(W=\vec F\cdot(\vec u+\vec v)=2\cdot2+(-1)\cdot2+3\cdot3=11\,\mathrm J\). Không suy quãng đường chỉ từ P, Q.
 
-**Vận dụng:** Đi theo hai vectơ \((1;0;0)\) m rồi \((-1;0;0)\) m: độ dời và quãng đường?
+**Vận dụng:**
+
+
+<!-- SLM_EXERCISE_REF: THPT-TOP13-KFT16; COLLECTION: TOPIC:CD13:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-Độ dài độ dời 0 m, quãng đường 2 m.
-
-**Khi làm sai:** Nếu trả lời cả hai bằng 0, bạn đang triệt tiêu cả quãng đường; chỉ vectơ mới triệt tiêu.
-
-
-**Kiểm lỗi**
-
-Nếu em cho quãng đường bằng 0 khi hai chặng triệt tiêu vectơ, đọc **Kiến thức 3.6**, làm **Bài luyện 48** và **Bài luyện 52**. Cộng vectơ cho độ dời; cộng **độ dài** mỗi chặng mới là quãng đường.
 
 </details>
 

@@ -59,18 +59,10 @@ Một đường được nhận ra bằng hướng dọc theo nó; hướng vuô
 <!-- CANONICAL_ITEM_ID: THPT-TOP14-T01; PRIMARY_OUTCOME: TOP14-O01; SOURCE_TYPE: TOPIC_NEW_CANDIDATE; ROLE: TOPIC_FIRST_TRY -->
 **Vận dụng**
 
-Đường \(3x+2y-1=0\) có một vectơ chỉ phương nào?
+
+<!-- SLM_EXERCISE_REF: THPT-TOP14-T01; COLLECTION: TOPIC:CD14:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-Có thể chọn \(\vec u=(-2;3)\), vì \((3;2)\cdot(-2;3)=0\).
-
-**Nếu làm sai:** Nếu lấy \((3;2)\) làm chỉ phương, em đã nhầm với pháp tuyến; kiểm tích vô hướng.
-
-
-**Kiểm lỗi**
-
-Nếu em lấy \((3;2)\) làm chỉ phương cho đường \(3x+2y-1=0\), đọc **Kiến thức 1.1** để tách vai trò pháp tuyến/chỉ phương. Làm **Bài luyện 1** và **Bài luyện 17**, kiểm tích vô hướng bằng 0.
 
 </details>
 
@@ -92,18 +84,10 @@ Một điểm P và vectơ pháp tuyến đã đủ xác định đường thẳ
 <!-- CANONICAL_ITEM_ID: THPT-TOP14-T02; PRIMARY_OUTCOME: TOP14-O02; SOURCE_TYPE: TOPIC_NEW_CANDIDATE; ROLE: TOPIC_FIRST_TRY -->
 **Vận dụng**
 
-Qua \(P(2;3)\), có pháp tuyến \(\vec n=(1;-2)\). Viết phương trình đường thẳng.
+
+<!-- SLM_EXERCISE_REF: THPT-TOP14-T02; COLLECTION: TOPIC:CD14:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-\(x-2-2(y-3)=0\), tức \(x-2y+4=0\).
-
-**Nếu làm sai:** Nếu phương trình không đi qua P, thay tọa độ P để tìm sai dấu trước.
-
-
-**Kiểm lỗi**
-
-Nếu phương trình không qua \(P(2;3)\), đọc **Kiến thức 1.2** về \(\vec n\cdot\overrightarrow{PM}=0\). Làm **Bài luyện 2** rồi **Bài luyện 18**, thay tọa độ điểm vào phương trình để phát hiện sai dấu.
 
 </details>
 
@@ -125,18 +109,10 @@ Khi một vật chạy dọc hướng cố định, cùng một tham số phải
 <!-- CANONICAL_ITEM_ID: THPT-TOP14-T03; PRIMARY_OUTCOME: TOP14-O03; SOURCE_TYPE: TOPIC_NEW_CANDIDATE; ROLE: TOPIC_FIRST_TRY -->
 **Vận dụng**
 
-Qua \(A(1;-1)\), \(\vec u=(2;3)\), tìm tọa độ điểm ứng với \(t=2\).
+
+<!-- SLM_EXERCISE_REF: THPT-TOP14-T03; COLLECTION: TOPIC:CD14:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-\(M(5;5)\). Dùng cùng \(t=2\) ở cả hai tọa độ.
-
-**Nếu làm sai:** Nếu thay t khác nhau cho x và y, bạn đã bỏ mất điều kiện một tham số chung.
-
-
-**Kiểm lỗi**
-
-Nếu dùng hai giá trị t khác nhau cho x,y, đọc **Kiến thức 1.3**: một điểm trên đường tương ứng một tham số chung. Làm **Bài luyện 3** và **Bài luyện 19**, thế t vào cả hai tọa độ.
 
 </details>
 
@@ -168,18 +144,10 @@ Khi đường thẳng cắt cả hai trục tại \(A(a;0)\) và \(B(0;b)\) vớ
 <!-- CANONICAL_ITEM_ID: THPT-TOP14-T04; PRIMARY_OUTCOME: TOP14-O04; SOURCE_TYPE: TOPIC_NEW_CANDIDATE; ROLE: TOPIC_FIRST_TRY -->
 **Vận dụng**
 
-Qua \(A(0;2),\ B(2;0)\), viết phương trình đường.
+
+<!-- SLM_EXERCISE_REF: THPT-TOP14-T04; COLLECTION: TOPIC:CD14:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-\(x+y-2=0\). Kiểm thế hai điểm đều cho 0.
-
-**Nếu làm sai:** Nếu ra \(x-y-2=0\), em chưa kiểm cả hai điểm thuộc đường.
-
-
-**Kiểm lỗi**
-
-Nếu đường vừa lập không chứa cả hai điểm, đọc **Kiến thức 1.4** để dùng vectơ \(\overrightarrow{AB}\) làm chỉ phương. Làm **Bài luyện 4** và **Bài luyện 20**, kiểm trực tiếp hai điểm.
 
 </details>
 
@@ -201,18 +169,10 @@ Phương trình đường là một điều kiện đúng hoặc sai cho từng 
 <!-- CANONICAL_ITEM_ID: THPT-TOP14-T05; PRIMARY_OUTCOME: TOP14-O05; SOURCE_TYPE: TOPIC_NEW_CANDIDATE; ROLE: TOPIC_FIRST_TRY -->
 **Vận dụng**
 
-Điểm \((-1;3)\) có thuộc \(x+2y-5=0\) không?
+
+<!-- SLM_EXERCISE_REF: THPT-TOP14-T05; COLLECTION: TOPIC:CD14:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-Có, vì \(-1+6-5=0\).
-
-**Nếu làm sai:** Nếu chỉ nhìn hình hoặc kiểm một tọa độ, hãy viết đầy đủ biểu thức bên trái.
-
-
-**Kiểm lỗi**
-
-Nếu chỉ so một tọa độ hoặc nhìn hình để xác định điểm thuộc đường, đọc **Kiến thức 1.5**. Làm **Bài luyện 5** và **Bài luyện 21**, thay đầy đủ x,y vào vế trái.
 
 </details>
 
@@ -234,18 +194,10 @@ Các yêu cầu 'qua giao điểm hai đường và song song một đường th
 <!-- CANONICAL_ITEM_ID: THPT-TOP14-T06; PRIMARY_OUTCOME: TOP14-O06; SOURCE_TYPE: TOPIC_NEW_CANDIDATE; ROLE: TOPIC_FIRST_TRY -->
 **Vận dụng**
 
-Qua giao của \(x+y=6\) và \(x-y=2\), song song \(3x+y-1=0\). Tìm phương trình.
+
+<!-- SLM_EXERCISE_REF: THPT-TOP14-T06; COLLECTION: TOPIC:CD14:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-Giao là \((4;2)\). Đường có dạng \(3x+y+c=0\), nên \(c=-14\), thu được \(3x+y-14=0\).
-
-**Nếu làm sai:** Nếu thế điểm giao không thỏa, quay lại giải hệ trước khi đặt hằng số.
-
-
-**Kiểm lỗi**
-
-Nếu đặt đường qua giao điểm mà không giải hệ trước, đọc **Kiến thức 1.6**. Làm **Bài luyện 8** và **Bài luyện 22**, kiểm nghiệm giao thuộc cả hai đường rồi thế vào đường cần tìm.
 
 </details>
 
@@ -279,18 +231,10 @@ Với đường thẳng **không đứng**, phương trình \(y=mx+n\) cho **h�
 <!-- CANONICAL_ITEM_ID: THPT-TOP14-T07; PRIMARY_OUTCOME: TOP14-O07; SOURCE_TYPE: TOPIC_NEW_CANDIDATE; ROLE: TOPIC_FIRST_TRY -->
 **Vận dụng**
 
-Ban đầu bể có 5 lít, sau 3 phút có 11 lít khi đổ đều. Sau 4 phút có mấy lít?
+
+<!-- SLM_EXERCISE_REF: THPT-TOP14-T07; COLLECTION: TOPIC:CD14:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-Mức tăng 2 lít/phút, \(V(t)=2t+5\) nên \(V(4)=13\) lít, nếu chưa tràn bể.
-
-**Nếu làm sai:** Nếu chỉ lấy \(\frac{11}3\), em đã nhầm lượng tổng với lượng **tăng thêm**.
-
-
-**Kiểm lỗi**
-
-Nếu lấy \(\frac{11}3\) làm lượng tăng mỗi phút, đọc **Kiến thức 1.7**: hệ số góc là hiệu lượng chia hiệu thời gian, có giá trị ban đầu. Làm **Bài luyện 6** và **Bài luyện 23**, chú ý miền thời gian mô hình có ý nghĩa.
 
 </details>
 
@@ -316,18 +260,10 @@ Pháp tuyến cùng phương chưa đủ nói hai đường trùng nhau; hệ s�
 <!-- CANONICAL_ITEM_ID: THPT-TOP14-T08; PRIMARY_OUTCOME: TOP14-O08; SOURCE_TYPE: TOPIC_NEW_CANDIDATE; ROLE: TOPIC_FIRST_TRY -->
 **Vận dụng**
 
-Hai đường \(x+2y=3\) và \(2x+4y=6\) có trùng không?
+
+<!-- SLM_EXERCISE_REF: THPT-TOP14-T08; COLLECTION: TOPIC:CD14:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-Trùng nhau: toàn bộ phương trình thứ hai bằng 2 lần thứ nhất.
-
-**Nếu làm sai:** Nếu chỉ xét sự tỉ lệ của các hệ số a, b mà bỏ c, em sẽ nhầm trùng và song song.
-
-
-**Kiểm lỗi**
-
-Nếu chỉ thấy pháp tuyến tỉ lệ mà kết luận hai đường trùng, đọc **Kiến thức 2.1**. Làm **Bài luyện 25** và **Bài luyện 39**: kiểm cả hệ số tự do để phân biệt trùng với song song phân biệt.
 
 </details>
 
@@ -349,18 +285,10 @@ Vuông góc đòi đổi hướng. Vectơ pháp tuyến của đường cũ lạ
 <!-- CANONICAL_ITEM_ID: THPT-TOP14-T09; PRIMARY_OUTCOME: TOP14-O09; SOURCE_TYPE: TOPIC_NEW_CANDIDATE; ROLE: TOPIC_FIRST_TRY -->
 **Vận dụng**
 
-Qua \(P(1;2)\), vuông góc \(x-3y+1=0\). Viết đường thẳng.
+
+<!-- SLM_EXERCISE_REF: THPT-TOP14-T09; COLLECTION: TOPIC:CD14:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-Phương trình \(3x+y-5=0\), vì có pháp tuyến \((3;1)\) vuông góc với \((1;-3)\) của d.
-
-**Nếu làm sai:** Nếu chỉ sao chép a,b của đường cũ, bạn đang dựng đường song song chứ không phải vuông góc.
-
-
-**Kiểm lỗi**
-
-Nếu dùng lại pháp tuyến của đường cũ khi dựng đường vuông góc, đọc **Kiến thức 2.2**. Làm **Bài luyện 30** và **Bài luyện 40**, kiểm tích vô hướng hai hướng và điểm đã cho.
 
 </details>
 
@@ -386,18 +314,10 @@ Giao điểm phải thỏa đồng thời hai phương trình, nên giải hệ 
 <!-- CANONICAL_ITEM_ID: THPT-TOP14-T10; PRIMARY_OUTCOME: TOP14-O10; SOURCE_TYPE: TOPIC_NEW_CANDIDATE; ROLE: TOPIC_FIRST_TRY -->
 **Vận dụng**
 
-Tìm giao của \(x+2y=7\) và \(x-y=1\).
+
+<!-- SLM_EXERCISE_REF: THPT-TOP14-T10; COLLECTION: TOPIC:CD14:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-Từ \(x=y+1\), thế được \(3y=6,\ y=2,\ x=3\). Giao điểm \((3;2)\).
-
-**Nếu làm sai:** Nếu chỉ thế được một đường, hãy kiểm điều kiện thứ hai.
-
-
-**Kiểm lỗi**
-
-Nếu nghiệm chỉ thỏa một đường, đọc **Kiến thức 2.3** rồi làm **Bài luyện 27** và **Bài luyện 41**. Giải cùng một hệ và thay nghiệm vào cả hai phương trình.
 
 </details>
 
@@ -429,18 +349,10 @@ Chỉ dùng công thức này **sau khi đã chuẩn hóa** hai phương trình 
 <!-- CANONICAL_ITEM_ID: THPT-TOP14-T11; PRIMARY_OUTCOME: TOP14-O11; SOURCE_TYPE: TOPIC_NEW_CANDIDATE; ROLE: TOPIC_FIRST_TRY -->
 **Vận dụng**
 
-\(P(2;1),\ d:3x+4y-20=0\). Tính khoảng cách.
+
+<!-- SLM_EXERCISE_REF: THPT-TOP14-T11; COLLECTION: TOPIC:CD14:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-\(\frac{|6+4-20|}5=2\) đơn vị.
-
-**Nếu làm sai:** Nếu ra \(-2\), em quên trị tuyệt đối; nếu ra 10, em quên chia độ dài pháp tuyến.
-
-
-**Kiểm lỗi**
-
-Nếu khoảng cách có dấu âm hay quên chia độ dài pháp tuyến, đọc **Kiến thức 2.4**. Làm **Bài luyện 28** và **Bài luyện 42**, kiểm trị tuyệt đối và mẫu \(\sqrt{a^2+b^2}\).
 
 </details>
 
@@ -462,18 +374,10 @@ Góc giữa hai đường không thay đổi nếu ta đảo chiều mũi tên b
 <!-- CANONICAL_ITEM_ID: THPT-TOP14-T12; PRIMARY_OUTCOME: TOP14-O12; SOURCE_TYPE: TOPIC_NEW_CANDIDATE; ROLE: TOPIC_FIRST_TRY -->
 **Vận dụng**
 
-Góc nhỏ giữa trục Oy (\(x=0\)) và đường \(y=x\) là bao nhiêu?
+
+<!-- SLM_EXERCISE_REF: THPT-TOP14-T12; COLLECTION: TOPIC:CD14:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-\(45^\circ\), vì pháp tuyến \((1;0)\) và \((1;-1)\) cho cos góc nhỏ bằng \(\frac1{\sqrt2}\).
-
-**Nếu làm sai:** Nếu dùng góc 135° do đổi chiều vectơ, hãy nhớ đường thẳng không có chiều cố định.
-
-
-**Kiểm lỗi**
-
-Nếu góc nhọn ra 135° vì chọn hướng pháp tuyến khác, đọc **Kiến thức 2.5**. Làm **Bài luyện 29** và **Bài luyện 43**, dùng trị tuyệt đối trong công thức cos góc nhỏ giữa hai đường.
 
 </details>
 
@@ -499,18 +403,10 @@ Một điểm đúng bán kính nằm trên đường tròn; gần tâm hơn th�
 <!-- CANONICAL_ITEM_ID: THPT-TOP14-T13; PRIMARY_OUTCOME: TOP14-O13; SOURCE_TYPE: TOPIC_NEW_CANDIDATE; ROLE: TOPIC_FIRST_TRY -->
 **Vận dụng**
 
-Viết đường tròn tâm \((-1;3)\), bán kính 2.
+
+<!-- SLM_EXERCISE_REF: THPT-TOP14-T13; COLLECTION: TOPIC:CD14:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-\((x+1)^2+(y-3)^2=4\).
-
-**Nếu làm sai:** Nếu dấu trước hoành độ tâm nhầm, thay trực tiếp điểm cách tâm đúng R vào phương trình.
-
-
-**Kiểm lỗi**
-
-Nếu khai triển sai dấu của tâm \(I(-1;3)\), đọc **Kiến thức 3.1**. Làm **Bài luyện 45** và **Bài luyện 59**, thế điểm cách tâm đúng R để kiểm.
 
 </details>
 
@@ -532,18 +428,10 @@ Bình phương hoàn chỉnh cho biết tâm và bình phương bán kính. Ch�
 <!-- CANONICAL_ITEM_ID: THPT-TOP14-T14; PRIMARY_OUTCOME: TOP14-O14; SOURCE_TYPE: TOPIC_NEW_CANDIDATE; ROLE: TOPIC_FIRST_TRY -->
 **Vận dụng**
 
-\(x^2+y^2+2x-4y+1=0\) là đường tròn tâm nào, bán kính bao nhiêu?
+
+<!-- SLM_EXERCISE_REF: THPT-TOP14-T14; COLLECTION: TOPIC:CD14:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-\((x+1)^2+(y-2)^2=4\), tâm \((-1;2)\), \(R=2\).
-
-**Nếu làm sai:** Nếu đọc \(R=4\), em đã nhầm bán kính với **bình phương** bán kính.
-
-
-**Kiểm lỗi**
-
-Nếu đọc \(R=4\) khi hoàn thành bình phương cho \(R^2=4\), đọc **Kiến thức 3.2**. Làm **Bài luyện 46** và **Bài luyện 60**, kiểm \(R>0\) và tâm đúng dấu.
 
 </details>
 
@@ -569,18 +457,10 @@ Tại tiếp điểm, bán kính vuông góc tiếp tuyến. Nhưng phải xác 
 <!-- CANONICAL_ITEM_ID: THPT-TOP14-T15; PRIMARY_OUTCOME: TOP14-O15; SOURCE_TYPE: TOPIC_NEW_CANDIDATE; ROLE: TOPIC_FIRST_TRY -->
 **Vận dụng**
 
-Đường tròn tâm O, \(R=5\), \(P(3;4)\). Viết tiếp tuyến tại P.
+
+<!-- SLM_EXERCISE_REF: THPT-TOP14-T15; COLLECTION: TOPIC:CD14:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-\(3x+4y=25\), vì \(\overrightarrow{OP}=(3;4)\) là pháp tuyến.
-
-**Nếu làm sai:** Nếu dùng vectơ tiếp tuyến làm pháp tuyến, hãy vẽ IP vuông góc với tiếp tuyến rồi kiểm P thực sự thuộc đường tròn.
-
-
-**Kiểm lỗi**
-
-Nếu chọn vectơ tiếp tuyến làm pháp tuyến hoặc chưa kiểm P nằm trên đường tròn, đọc **Kiến thức 3.3**. Làm **Bài luyện 48** và **Bài luyện 61**, dùng bán kính IP vuông góc tiếp tuyến.
 
 </details>
 
@@ -602,18 +482,10 @@ Qua ba điểm không thẳng hàng có đúng một đường tròn; có thể 
 <!-- CANONICAL_ITEM_ID: THPT-TOP14-T16; PRIMARY_OUTCOME: TOP14-O16; SOURCE_TYPE: TOPIC_NEW_CANDIDATE; ROLE: TOPIC_FIRST_TRY -->
 **Vận dụng**
 
-Qua \(A(0;0),\ B(6;0),\ C(0;8)\), tìm tâm và bán kính.
+
+<!-- SLM_EXERCISE_REF: THPT-TOP14-T16; COLLECTION: TOPIC:CD14:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-Tam giác vuông tại A, tâm là trung điểm cạnh huyền BC, \(I(3;4)\), \(R=5\).
-
-**Nếu làm sai:** Nếu một điểm không cách tâm đúng R, kiểm lại dấu ở tọa độ trung điểm.
-
-
-**Kiểm lỗi**
-
-Nếu tâm tìm được không cách đều A,B,C, đọc **Kiến thức 3.4**. Làm **Bài luyện 50** và **Bài luyện 62**, kiểm ba bán kính bằng nhau; ba điểm không thẳng hàng.
 
 </details>
 
@@ -635,18 +507,10 @@ Khoảng cách từ tâm đến đường cho biết nó ở ngoài, tiếp xúc
 <!-- CANONICAL_ITEM_ID: THPT-TOP14-T17; PRIMARY_OUTCOME: TOP14-O17; SOURCE_TYPE: TOPIC_NEW_CANDIDATE; ROLE: TOPIC_FIRST_TRY -->
 **Vận dụng**
 
-Đường tròn \(x^2+y^2=25\) và \(x=5\) có mấy điểm chung? Điểm nào?
+
+<!-- SLM_EXERCISE_REF: THPT-TOP14-T17; COLLECTION: TOPIC:CD14:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-\(\delta=5=R\), tiếp xúc tại \((5;0)\).
-
-**Nếu làm sai:** Nếu đếm hai nghiệm bằng nhau là hai tiếp điểm, nhớ nghiệm bội chỉ cho **một** điểm.
-
-
-**Kiểm lỗi**
-
-Nếu tính hai giao điểm khi đường chỉ tiếp xúc, đọc **Kiến thức 3.5**. Làm **Bài luyện 49** và **Bài luyện 63**, so \(d(I,d)\) với R; tiếp xúc chỉ có một điểm.
 
 </details>
 
@@ -680,18 +544,10 @@ Từ phương trình chính tắc, có thể **đọc các giao điểm với tr
 <!-- CANONICAL_ITEM_ID: THPT-TOP14-T18; PRIMARY_OUTCOME: TOP14-O18; SOURCE_TYPE: TOPIC_NEW_CANDIDATE; ROLE: TOPIC_FIRST_TRY -->
 **Vận dụng**
 
-Với elip \(\frac{x^2}{25}+\frac{y^2}{16}=1\), tìm hai tiêu điểm.
+
+<!-- SLM_EXERCISE_REF: THPT-TOP14-T18; COLLECTION: TOPIC:CD14:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-\(c^2=25-16=9\Rightarrow c=3\), \(F_1(-3;0),F_2(3;0)\).
-
-**Nếu làm sai:** Nếu lấy \(c^2=a^2+b^2\), em đang dùng công thức của **hypebol** chứ không phải elip.
-
-
-**Kiểm lỗi**
-
-Nếu dùng \(c^2=a^2+b^2\) cho elip, đọc **Kiến thức 4.1**. Làm **Bài luyện 65** và **Bài luyện 80**: trên elip chính tắc \(a^2>b^2>0,\ c^2=a^2-b^2\).
 
 </details>
 
@@ -719,18 +575,10 @@ Dấu trừ trong phương trình không chỉ để phân biệt với elip; n�
 <!-- CANONICAL_ITEM_ID: THPT-TOP14-T19; PRIMARY_OUTCOME: TOP14-O19; SOURCE_TYPE: TOPIC_NEW_CANDIDATE; ROLE: TOPIC_FIRST_TRY -->
 **Vận dụng**
 
-Với \(\frac{x^2}{16}-\frac{y^2}{9}=1\), hai tiêu điểm ở đâu?
+
+<!-- SLM_EXERCISE_REF: THPT-TOP14-T19; COLLECTION: TOPIC:CD14:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-\(c^2=16+9=25,\ c=5\), tiêu điểm \((-5;0),(5;0)\).
-
-**Nếu làm sai:** Nếu tính \(c=\sqrt7\), em đã dùng nhầm phép trừ của elip.
-
-
-**Kiểm lỗi**
-
-Nếu lấy \(c^2=a^2-b^2\) cho hypebol, đọc **Kiến thức 4.2**. Làm **Bài luyện 66** và **Bài luyện 81**, kiểm dấu trừ trong phương trình và \(c^2=a^2+b^2\).
 
 </details>
 
@@ -758,18 +606,10 @@ Tiệm cận cho hình dung nhánh hypebol khi đi xa, nhưng không phải đư
 <!-- CANONICAL_ITEM_ID: THPT-TOP14-T20; PRIMARY_OUTCOME: TOP14-O20; SOURCE_TYPE: TOPIC_NEW_CANDIDATE; ROLE: TOPIC_FIRST_TRY -->
 **Vận dụng**
 
-Với \(\frac{x^2}{25}-\frac{y^2}{9}=1\), viết phương trình hai tiệm cận.
+
+<!-- SLM_EXERCISE_REF: THPT-TOP14-T20; COLLECTION: TOPIC:CD14:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-\(y=\pm\frac35 x\).
-
-**Nếu làm sai:** Nếu ra \(x=\pm5\), em đã nhầm tọa độ đỉnh với tiệm cận.
-
-
-**Kiểm lỗi**
-
-Nếu nhầm tọa độ đỉnh \((\pm a;0)\) với hai tiệm cận, đọc **Kiến thức 4.3**. Làm **Bài luyện 75** và **Bài luyện 82**; đường tiệm cận qua tâm có hệ số góc \(\pm\frac ba\).
 
 </details>
 
@@ -807,18 +647,10 @@ Bình phương hai vế (đều không âm) rồi rút gọn cho \(y^2=2px\). Ng
 <!-- CANONICAL_ITEM_ID: THPT-TOP14-T21; PRIMARY_OUTCOME: TOP14-O21; SOURCE_TYPE: TOPIC_NEW_CANDIDATE; ROLE: TOPIC_FIRST_TRY -->
 **Vận dụng**
 
-\(y^2=6x\) có tiêu điểm và đường chuẩn nào?
+
+<!-- SLM_EXERCISE_REF: THPT-TOP14-T21; COLLECTION: TOPIC:CD14:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-\(p=3,\ F(\frac32;0)\), đường chuẩn \(x=-\frac32\).
-
-**Nếu làm sai:** Nếu lấy \(F(3;0)\), em đã nhầm p với \(\frac p2\).
-
-
-**Kiểm lỗi**
-
-Nếu đồng nhất p với hoành độ tiêu điểm, đọc **Kiến thức 4.4**. Làm **Bài luyện 69** và **Bài luyện 83**, xác định \(F(\frac p2;0)\), đường chuẩn \(x=-\frac p2\) trong \(y^2=2px\).
 
 </details>
 
@@ -840,18 +672,10 @@ Giao điểm là điểm cùng nằm trên hai quỹ tích. Chỉ nhìn hình c�
 <!-- CANONICAL_ITEM_ID: THPT-TOP14-T22; PRIMARY_OUTCOME: TOP14-O22; SOURCE_TYPE: TOPIC_NEW_CANDIDATE; ROLE: TOPIC_FIRST_TRY -->
 **Vận dụng**
 
-Parabol \(y^2=4x\) và đường \(x=1\) có bao nhiêu giao điểm?
+
+<!-- SLM_EXERCISE_REF: THPT-TOP14-T22; COLLECTION: TOPIC:CD14:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-Có hai giao \((1;2),(1;-2)\).
-
-**Nếu làm sai:** Nếu chỉ lấy \(y=2\), em đã bỏ nghiệm âm khi giải \(y^2=4\). Thay \(x=1\) vào parabol \(y^2=4x\), ta được \(y=\pm2\); cả \((1;2)\) và \((1;-2)\) đều thuộc parabol và đối xứng qua trục \(Ox\).
-
-
-**Kiểm lỗi**
-
-Nếu chỉ giữ nghiệm y dương khi giao parabol với đường thẳng hoặc nhầm parabol và elip, đọc **Kiến thức 4.5**. Làm **Bài luyện 84** (cắt elip) và **Bài luyện 87** (cắt parabol), thế nghiệm trở lại cả hai phương trình.
 
 </details>
 
@@ -879,18 +703,10 @@ Một ăng-ten dùng mặt cắt parabol đặt nguồn thu tại tiêu điểm;
 <!-- CANONICAL_ITEM_ID: THPT-TOP14-T23; PRIMARY_OUTCOME: TOP14-O23; SOURCE_TYPE: TOPIC_NEW_CANDIDATE; ROLE: TOPIC_FIRST_TRY -->
 **Vận dụng**
 
-Mặt cắt ăng-ten là parabol có đỉnh \(O\), trục đối xứng \(Ox\), mở về phía \(x>0\). Nguồn thu ở tiêu điểm cách đỉnh 3 cm. Viết phương trình mặt cắt trong đơn vị cm.
+
+<!-- SLM_EXERCISE_REF: THPT-TOP14-T23; COLLECTION: TOPIC:CD14:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-\(f=3\Rightarrow y^2=4fx=12x\) (tọa độ đo bằng cm); đường chuẩn \(x=-3\).
-
-**Nếu làm sai:** Nếu viết \(y^2=6x\), em đã quên rằng \(f=\frac p2\).
-
-
-**Kiểm lỗi**
-
-Nếu viết \(y^2=2fx\) thay cho \(y^2=4fx\) khi f là khoảng cách từ đỉnh đến tiêu điểm, đọc **Kiến thức 4.6**. Làm **Bài luyện 78** và **Bài luyện 85**; độ rộng mặt cắt bằng hai lần \(|y|\) tại cùng x.
 
 </details>
 

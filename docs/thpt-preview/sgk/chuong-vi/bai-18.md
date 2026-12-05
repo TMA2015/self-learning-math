@@ -45,18 +45,13 @@
 
     **Phân tích:** Ta phải ghi điều kiện cho **cả hai** căn, không chỉ một căn. Khi đã biết hai căn tồn tại, mới so sánh biểu thức dưới căn rồi giải. Cuối cùng, thử lại để chắc chắn nghiệm thuộc miền xác định.
 
-    **Vận dụng.** Giải \(\sqrt{x+1}=\sqrt{2x-2}\) trong \(\mathbb R\). Trước khi tính, hãy ghi hai điều kiện dưới căn rồi mới tìm nghiệm.
+    **Vận dụng.**
 
     <span data-ped-first-try="1" data-thpt-first-try-id="THPT-G10-CHVI-TRY16" data-outcome-id="B18_OUT_01" hidden></span>
 
     ??? question "Đối chiếu"
 
-        <div class="thpt-r4-first-try-answer"><p><strong>Đáp án:</strong> Điều kiện <span class="arithmatex">\(x+1\ge0,\,2x-2\ge0\Rightarrow x\ge1\)</span>. Bình phương: <span class="arithmatex">\(x+1=2x-2\Rightarrow x=3\)</span>. Thử: hai vế đều bằng 2. Nghiệm duy nhất x=3.</p><p><strong>Vì sao:</strong> x=3 hợp miền x≥1, biểu thức dưới căn đều bằng 4; không có nghiệm nào khác vì phương trình tuyến tính A=B chỉ cho x=3.</p><p>Đây là câu tự luyện công khai, không chấm điểm thành thạo. Nếu chưa đúng, mở hướng dẫn tự sửa phía dưới.</p></div>
-
-
-
-
-
+        <span data-slm-exercise-ref="THPT-G10-CHVI-TRY16" hidden></span>
 
     <span id="help-g10-chvi-try16" data-thpt-help-id="HELP-G10-CHVI-TRY16" hidden></span>
 
@@ -82,18 +77,13 @@
     Với \(\sqrt{A(x)}=B(x)\), phải có \(B(x)\ge0\) (và \(A(x)\ge0\)); sau đó bình phương \(A(x)=B(x)^2\), giải và kiểm. Bình phương tự nó không bảo đảm mọi nghiệm ứng viên có dấu đúng.
 
 
-    **Vận dụng.** Giải \(\sqrt{x+5}=x-1\). Hãy xét riêng dấu vế phải trước, sau đó giải phương trình bình phương và chỉ giữ nghiệm thỏa phương trình gốc.
+    **Vận dụng.**
 
     <span data-ped-first-try="1" data-thpt-first-try-id="THPT-G10-B18-C01" data-outcome-id="B18_OUT_02" hidden></span>
 
     ??? question "Đối chiếu"
 
-        <div class="thpt-r4-first-try-answer"><p><strong>Đáp án:</strong> Phải có <span class="arithmatex">\(x-1\ge0\Rightarrow x\ge1\)</span>. Bình phương: <span class="arithmatex">\(x+5=(x-1)^2\Leftrightarrow x^2-3x-4=0\Rightarrow x=4\)</span> hoặc <span class="arithmatex">\(x=-1\)</span>. Chỉ x=4 hợp lệ, thử <span class="arithmatex">\(\sqrt9=3=4-1\)</span>.</p><p><strong>Vì sao:</strong> x=-1 bị loại vì vế phải −2 âm. Nghiệm duy nhất x=4 dù phương trình bình phương có hai nghiệm.</p><p>Đây là câu tự luyện công khai, không chấm điểm thành thạo. Nếu chưa đúng, mở hướng dẫn tự sửa phía dưới.</p></div>
-
-
-
-
-
+        <span data-slm-exercise-ref="THPT-G10-B18-C01" hidden></span>
 
     <span id="help-g10-chvi-try17" data-thpt-help-id="HELP-G10-CHVI-TRY17" hidden></span>
 
@@ -113,18 +103,13 @@
     Nếu \(A=B^2\) thì chỉ có \(|B|=\sqrt A\), chưa chắc \(\sqrt A=B\). Lý do có nghiệm ngoại lai là phép bình phương làm mất thông tin dấu. Một nghiệm cuối phải thỏa miền và phương trình gốc.
 
 
-    **Vận dụng.** Giải \(\sqrt{2x+3}=x\). Vì vế phải là \(x\), hãy kiểm dấu của nó trước khi bình phương; giải thích vì sao một nghiệm ứng viên phải bị loại.
+    **Vận dụng.**
 
     <span data-ped-first-try="1" data-thpt-first-try-id="THPT-G10-CHVI-TRY18" data-outcome-id="B18_OUT_03" hidden></span>
 
     ??? question "Đối chiếu"
 
-        <div class="thpt-r4-first-try-answer"><p><strong>Đáp án:</strong> Điều kiện <span class="arithmatex">\(x\ge0\)</span>. Bình phương <span class="arithmatex">\(2x+3=x^2\Leftrightarrow(x-3)(x+1)=0\)</span>, ứng viên x=3,−1. Thử: x=3 cho <span class="arithmatex">\(\sqrt9=3\)</span>, x=−1 làm vế phải âm (và <span class="arithmatex">\(\sqrt1=1\ne-1\)</span>). Nghiệm duy nhất x=3; x=−1 ngoại lai.</p><p><strong>Vì sao:</strong> Bình phương tạo x=−1 dù hai vế gốc trái dấu. Chỉ x=3 thỏa toàn bộ.</p><p>Đây là câu tự luyện công khai, không chấm điểm thành thạo. Nếu chưa đúng, mở hướng dẫn tự sửa phía dưới.</p></div>
-
-
-
-
-
+        <span data-slm-exercise-ref="THPT-G10-CHVI-TRY18" hidden></span>
 
     <span id="help-g10-chvi-try18" data-thpt-help-id="HELP-G10-CHVI-TRY18" hidden></span>
 
@@ -146,14 +131,13 @@
 
     **Phân tích:** Gọi độ cao là h và ghi miền h>0 trước. Dùng Pitago để lập \(\sqrt{h^2+25}=13\). Sau khi giải, chỉ chấp nhận độ cao dương và kiểm nghiệm bằng chính độ dài chiếc thang.
 
-    **Vận dụng.** Một thang dài 13 m dựa tường, chân thang cách tường 5 m. Đặt h>0 là độ cao đầu thang trên tường. Lập phương trình chứa căn và tính h. Hãy ghi đúng cạnh huyền, đơn vị và điều kiện trước khi xem lời giải.
+    **Vận dụng.**
 
     <span data-ped-first-try="1" data-thpt-first-try-id="THPT-G10-CHVI-TRY19" data-outcome-id="B18_OUT_04" hidden></span>
 
     ??? question "Đối chiếu"
 
-        <div class="thpt-r4-first-try-answer"><p><strong>Đáp án:</strong> <span class="arithmatex">\(\sqrt{h^2+5^2}=13\Rightarrow h^2=169-25=144\)</span>. Vì h&gt;0 nên h=12 m; thử <span class="arithmatex">\(\sqrt{12^2+5^2}=13\)</span>.</p><p><strong>Vì sao:</strong> Nghiệm h=−12 bị loại do không biểu diễn độ dài. Tam giác 5–12–13 kiểm chính xác và đơn vị là mét.</p><p>Đây là câu tự luyện công khai, không chấm điểm thành thạo. Nếu chưa đúng, mở hướng dẫn tự sửa phía dưới.</p></div>
-
+        <span data-slm-exercise-ref="THPT-G10-CHVI-TRY19" hidden></span>
 
     <span id="help-g10-chvi-try19" data-thpt-help-id="HELP-G10-CHVI-TRY19" hidden></span>
 

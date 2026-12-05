@@ -46,11 +46,11 @@
 
     Không phải phép biến đổi nào nhìn có vẻ hợp lí cũng giữ nguyên tập nghiệm. Nhân hai vế của \(x=1\) với \(x-2\) cho \(x(x-2)=x-2\), tương đương \((x-1)(x-2)=0\): bất ngờ xuất hiện nghiệm \(x=2\) không có ở bài ban đầu. Nguyên nhân là ta nhân với biểu thức có thể bằng \(0\). Đối với phương trình lượng giác, kiểm tra miền xác định và điều kiện phép biến đổi chính là hàng rào chống **thêm hoặc bỏ nghiệm**.
 
-    **Vận dụng.** Hai phương trình \(x-3=0\) và \((x-3)^2=0\) có tương đương không? Còn hai phương trình \(\dfrac{x-1}{x+1}=0\) và \(x^2-1=0\)?
+    **Vận dụng.** <span data-slm-first-try-ref="THPT-G11-B04-KFT01" hidden></span>
 
     ??? question "Đối chiếu"
 
-        **Lời giải:** Hai phương trình thứ nhất đều có tập nghiệm \(\{3\}\), nên tương đương. Phương trình phân thức có điều kiện \(x\ne-1\) và nghiệm \(x=1\), còn \(x^2-1=0\) có nghiệm \(x=\pm1\); hai phương trình sau không tương đương.
+        <span data-slm-exercise-ref="THPT-G11-B04-KFT01" hidden></span>
 
     ??? tip "Kiểm lỗi"
 
@@ -64,11 +64,11 @@
 
     Vì sin lặp sau \(2\pi\), ta phải cộng \(2k\pi\) vào **cả hai họ nghiệm**. Với một \(m\) bất kì, việc đầu tiên là kiểm \(|m|\le1\), vì tung độ của điểm trên đường tròn đơn vị không thể vượt ngoài \([-1;1]\). Chọn góc chuẩn \(\alpha\in[-\pi/2;\pi/2]\) sao cho \(\sin\alpha=m\); hai góc cùng tung độ là \(\alpha\) và \(\pi-\alpha\), sau đó cộng \(2k\pi\), \(k\in\mathbb Z\). Nếu \(m=1\) hoặc \(m=-1\), hai góc này ứng với cùng một điểm trên đường tròn, nên hai họ nghiệm trùng nhau.
 
-    **Vận dụng.** Tìm tất cả \(x\in\mathbb R\) sao cho \(\sin x=-\frac12\), rồi tìm các nghiệm trong \([0;2\pi)\).
+    **Vận dụng.** <span data-slm-first-try-ref="THPT-G11-B04-KFT02" hidden></span>
 
     ??? question "Đối chiếu"
 
-        **Lời giải:** Chọn \(\alpha=-\pi/6\). Hai họ là \(x=-\pi/6+2k\pi\) hoặc \(x=7\pi/6+2k\pi\), \(k\in\mathbb Z\). Trong \([0;2\pi)\), hai nghiệm là \(7\pi/6\) và \(11\pi/6\) (từ họ thứ nhất với \(k=1\)).
+        <span data-slm-exercise-ref="THPT-G11-B04-KFT02" hidden></span>
 
     ??? tip "Kiểm lỗi"
 
@@ -82,11 +82,11 @@
 
     Cũng như sin, nếu \(|m|>1\) thì không có nghiệm. Nếu \(|m|\le1\), chọn \(\alpha\in[0;\pi]\) sao cho \(\cos\alpha=m\), rồi lấy \(x=\pm\alpha+2k\pi\). Khi \(m=1\) hoặc \(m=-1\), các biểu thức có thể chỉ hai cách viết của cùng một họ nghiệm.
 
-    **Vận dụng.** Giải \(\cos x=0\) trên \(\mathbb R\), rồi nêu nghiệm thuộc \([0;2\pi)\).
+    **Vận dụng.** <span data-slm-first-try-ref="THPT-G11-B04-KFT03" hidden></span>
 
     ??? question "Đối chiếu"
 
-        **Lời giải:** \(\cos x=0\) khi \(x=\pi/2+k\pi\), \(k\in\mathbb Z\). Trong \([0;2\pi)\) có \(x=\pi/2\) và \(x=3\pi/2\).
+        <span data-slm-exercise-ref="THPT-G11-B04-KFT03" hidden></span>
 
     ??? tip "Kiểm lỗi"
 
@@ -100,11 +100,11 @@
 
     Chọn \(\alpha\in(-\pi/2;\pi/2)\) thỏa \(\tan\alpha=m\); khi đó mọi nghiệm là \(x=\alpha+k\pi\). Nếu đối số là \(2x+\pi/6\), ta giải cho **toàn bộ đối số** trước, rồi mới chuyển về \(x\).
 
-    **Vận dụng.** Giải \(\tan(2x)=1\) trên \(\mathbb R\).
+    **Vận dụng.** <span data-slm-first-try-ref="THPT-G11-B04-KFT04" hidden></span>
 
     ??? question "Đối chiếu"
 
-        **Lời giải:** \(\tan(2x)=\tan(\pi/4)\), nên \(2x=\pi/4+k\pi\). Suy ra \(x=\pi/8+k\pi/2\), \(k\in\mathbb Z\).
+        <span data-slm-exercise-ref="THPT-G11-B04-KFT04" hidden></span>
 
     ??? tip "Kiểm lỗi"
 
@@ -118,11 +118,11 @@
 
     Ta chọn góc \(\alpha\in(0;\pi)\) có \(\cot\alpha=m\), rồi lấy \(x=\alpha+k\pi\). Phải hiểu rằng chọn góc chuẩn cho cot **khác** chọn góc chuẩn cho tan: nếu \(m<0\), góc \(\alpha\) của cot nằm ở góc phần tư II, không nằm trong \((-\pi/2;0)\).
 
-    **Vận dụng.** Giải \(\cot x=-1\).
+    **Vận dụng.** <span data-slm-first-try-ref="THPT-G11-B04-KFT05" hidden></span>
 
     ??? question "Đối chiếu"
 
-        **Lời giải:** Vì \(\cot(3\pi/4)=-1\), nghiệm là \(x=3\pi/4+k\pi\), \(k\in\mathbb Z\).
+        <span data-slm-exercise-ref="THPT-G11-B04-KFT05" hidden></span>
 
     ??? tip "Kiểm lỗi"
 

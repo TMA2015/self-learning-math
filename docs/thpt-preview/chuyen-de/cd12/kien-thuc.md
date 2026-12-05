@@ -57,13 +57,12 @@ Hãy tưởng tượng một kim dài đúng một đơn vị quay quanh gốc O
 
 **Lời giải:** Góc \(135^\circ\) bù với \(45^\circ\). Hai điểm tương ứng có cùng tung độ, hoành độ trái dấu, nên \(\cos135^\circ=-\frac{\sqrt2}2,\ \sin135^\circ=\frac{\sqrt2}2\). Điểm \(M=(-\frac{\sqrt2}2;\frac{\sqrt2}2)\), đúng ở góc phần tư II.
 
-**Vận dụng** Không nhìn bảng, dự đoán dấu của \(\sin  150^{\circ}\) và \(\cos  150^{\circ}\) trước khi tính.
+**Vận dụng**
 
-<details><summary>Đối chiếu</summary>\(150^\circ\) là góc tù: điểm trên nửa đường tròn phía trên bên trái, do đó sin dương và cos âm. Cụ thể \(\sin150^\circ=\frac12,\ \cos150^\circ=-\frac{\sqrt3}2\). Nếu viết cos dương, hãy quay lại hình chiếu M trên trục hoành rồi làm bài luyện về côsin góc tù.
 
-**Kiểm lỗi**
+<!-- SLM_EXERCISE_REF: THPT-TOP12-KFT01; COLLECTION: TOPIC:CD12:KNOWLEDGE_FIRST_TRY -->
 
-Nếu em chọn \(\cos120^\circ\) dương, đọc hình nửa đường tròn ở **Kiến thức 1.1**: hoành độ bên trái trục Oy phải âm. Tự làm **Bài luyện 1** và **Bài luyện 3**.
+<details><summary>Đối chiếu</summary>
 
 </details>
 
@@ -104,13 +103,12 @@ Chẳng hạn, \(\sin135^\circ+\cos120^\circ=\frac{\sqrt2}2-\frac12=\frac{\sqrt2
 
 **Lời giải:** \(\sin150^\circ=\sin30^\circ=\frac12\) và \(\cos120^\circ=-\cos60^\circ=-\frac12\), nên kết quả bằng 1. Dấu âm của cos góc tù quyết định lời giải.
 
-**Vận dụng** Tính \(\sin 150^{\circ}+\cos 120^{\circ}\) mà không dùng máy tính.
+**Vận dụng**
 
-<details><summary>Đối chiếu</summary>\(\sin150^\circ=\frac12,\ \cos120^\circ=-\frac12\), tổng bằng **0**. Nếu nhầm dấu côsin, ôn lại cách đọc nửa đường tròn ở Kiến thức 1.1 và làm bài luyện về góc bù.
 
-**Kiểm lỗi**
+<!-- SLM_EXERCISE_REF: THPT-TOP12-P02; COLLECTION: TOPIC:CD12:KNOWLEDGE_FIRST_TRY -->
 
-Nếu em nhầm sin của góc bù với cos, đọc **Kiến thức 1.2**. Tự đưa góc về góc nhọn trong **Bài luyện 5** và **Bài luyện 7** rồi kiểm dấu.
+<details><summary>Đối chiếu</summary>
 
 </details>
 
@@ -141,13 +139,12 @@ Chẳng hạn, góc tù \(\alpha\) có \(\tan\alpha=-2\). Vì \(\sin^2\alpha+\co
 
 **Lời giải:** \(\sin120^\circ=\frac{\sqrt3}2,\ \cos120^\circ=-\frac12\) đều khác 0; \(\tan120^\circ=-\sqrt3,\ \cot120^\circ=-\frac1{\sqrt3}=-\frac{\sqrt3}3\). Hai tỉ số đều xác định.
 
-**Vận dụng** Tại \(\alpha=90^{\circ}\), đại lượng nào không xác định: \(\sin \alpha\), \(\cos \alpha\), \(\tan \alpha\), hay cả ba?
+**Vận dụng**
 
-<details><summary>Đối chiếu</summary>Chỉ \(\tan\alpha\) không xác định vì mẫu \(\cos90^\circ=0\). Nếu nghĩ \(\cos90^\circ\) không xác định, quay lại định nghĩa hoành độ ở Kiến thức 1.1 và làm bài luyện về điều kiện của tang.
 
-**Kiểm lỗi**
+<!-- SLM_EXERCISE_REF: THPT-TOP12-KFT03; COLLECTION: TOPIC:CD12:KNOWLEDGE_FIRST_TRY -->
 
-Nếu em nghĩ \(\tan90^\circ\) có giá trị, xem điều kiện mẫu cos khác 0 ở **Kiến thức 1.3**. Làm **Bài luyện 2** và **Bài luyện 8** trước khi dùng phép chia.
+<details><summary>Đối chiếu</summary>
 
 </details>
 
@@ -174,13 +171,12 @@ Chia hai vế cho \(\cos^2\alpha\) hoặc \(\sin^2\alpha\) chỉ khi mẫu khác
 
 **Lời giải:** \(\cos^2\alpha=1-\frac{25}{169}=\frac{144}{169}\). Vì \(\alpha\) tù nên \(\cos\alpha=-\frac{12}{13},\ \tan\alpha=-\frac5{12}\), không tự chọn dấu dương khi lấy căn.
 
-**Vận dụng** Góc tù \(\alpha\) thỏa \(\cos\alpha=-\frac5{13}\). Hãy tính \(\sin\alpha\) và \(\tan\alpha\).
+**Vận dụng**
 
-<details><summary>Đối chiếu</summary>\(\sin^2\alpha=1-\frac{25}{169}=\frac{144}{169}\); vì \(0^\circ&lt;\alpha&lt;180^\circ\) nên sin dương, ở đây \(\sin\alpha=\frac{12}{13}\). Do đó \(\tan\alpha=\frac{\frac{12}{13}}{-\frac5{13}}=-\frac{12}5\). Nếu chọn sin âm, hãy xem lại vị trí M ở Kiến thức 1.1 rồi làm bài luyện về dấu của sin và côsin.
 
-**Kiểm lỗi**
+<!-- SLM_EXERCISE_REF: THPT-TOP12-P01; COLLECTION: TOPIC:CD12:KNOWLEDGE_FIRST_TRY -->
 
-Nếu em lấy sin âm của góc tù sau khi tính \(\sin^2\alpha\), quay lại **Kiến thức 1.4** và nửa đường tròn. Làm **Bài luyện 4** và **Bài luyện 19**, kiểm dấu trước khi lấy căn.
+<details><summary>Đối chiếu</summary>
 
 </details>
 
@@ -215,13 +211,12 @@ a^2=(c-b\cos A)^2+(b\sin A)^2=b^2+c^2-2bc\cos A.
 
 **Lời giải:** Dùng côsin vì biết hai cạnh kẹp góc: \(a^2=49+81-2\cdot7\cdot9\cos60^\circ=67\). Cạnh dương nên \(a=\sqrt{67}\).
 
-**Vận dụng** Cho \(b=5, c=7, A=60^{\circ}\). Hãy tìm a và giải thích vì sao không dùng Pitago trực tiếp.
+**Vận dụng**
 
-<details><summary>Đối chiếu</summary>\(a^2=25+49-2\cdot5\cdot7\cdot\frac12=39\), nên \(a=\sqrt{39}\). Pitago chỉ dùng trực tiếp khi góc xen giữa \(90^\circ\). Nếu đặt nhầm cạnh đối diện, quay lại sơ đồ \(a=BC,\ b=CA,\ c=AB\) rồi làm bài luyện về định lí côsin.
 
-**Kiểm lỗi**
+<!-- SLM_EXERCISE_REF: THPT-TOP12-KFT05; COLLECTION: TOPIC:CD12:KNOWLEDGE_FIRST_TRY -->
 
-Nếu em dùng Pitago khi góc kẹp 120° hoặc gán sai cạnh đối diện, đọc **Kiến thức 2.1**, làm **Bài luyện 10** và **Bài luyện 21** bằng định lí côsin.
+<details><summary>Đối chiếu</summary>
 
 </details>
 
@@ -250,13 +245,12 @@ Chẳng hạn, với \(A=30^\circ,\ B=45^\circ,\ a=5\), góc \(C=105^\circ\), r�
 
 **Lời giải:** \(C=75^\circ\). Theo định lí sin \(b=\frac{a\sin60^\circ}{\sin45^\circ}=\sqrt3;\ 2R=\frac a{\sin45^\circ}=2\), nên \(R=1\).
 
-**Vận dụng** \(A=30^{\circ}, B=60^{\circ}, a=4\). Tìm b và R.
+**Vận dụng**
 
-<details><summary>Đối chiếu</summary>\(b=\frac{4\sin60^\circ}{\sin30^\circ}=4\sqrt3,\ 2R=\frac4{\sin30^\circ}=8\), nên \(R=4\). Nếu lấy \(\frac ba=\frac{\sin A}{\sin B}\), xem lại thứ tự đối diện rồi làm bài luyện về định lí sin.
 
-**Kiểm lỗi**
+<!-- SLM_EXERCISE_REF: THPT-TOP12-KFT06; COLLECTION: TOPIC:CD12:KNOWLEDGE_FIRST_TRY -->
 
-Nếu em đảo cạnh và góc đối diện trong định lí sin, đọc **Kiến thức 2.2**, tự tìm góc thứ ba trong **Bài luyện 12** và **Bài luyện 14**, kiểm lại từng cặp cạnh–góc.
+<details><summary>Đối chiếu</summary>
 
 </details>
 
@@ -284,13 +278,12 @@ Chẳng hạn, ba cạnh 7, 8, 9 tạo thành tam giác vì thỏa bất đẳng
 
 **Lời giải:** Vì \(4+5>6\), tam giác tồn tại. Biết ba cạnh nên dùng côsin: \(\cos C=\frac{a^2+b^2-c^2}{2ab}=\frac{16+25-36}{40}=\frac18\).
 
-**Vận dụng** Tam giác có ba cạnh 6,8,10: góc đối diện cạnh 10 bằng bao nhiêu? Diện tích bao nhiêu?
+**Vận dụng**
 
-<details><summary>Đối chiếu</summary>\(6^2+8^2=10^2\), nên góc đối diện cạnh 10 là \(90^\circ\). Diện tích bằng \(\frac12\cdot6\cdot8=24\) đơn vị vuông. Nếu chỉ biết ba cạnh mà áp dụng ngay định lí sin, quay lại bảng SSS rồi làm bài luyện về góc vuông từ ba cạnh.
 
-**Kiểm lỗi**
+<!-- SLM_EXERCISE_REF: THPT-TOP12-KFT07; COLLECTION: TOPIC:CD12:KNOWLEDGE_FIRST_TRY -->
 
-Nếu em biết ba cạnh mà bắt đầu từ định lí sin, đọc bảng chọn phương pháp ở **Kiến thức 2.3**. Làm **Bài luyện 17** và **Bài luyện 23**, kiểm SSS và Pitago đảo/côsin.
+<details><summary>Đối chiếu</summary>
 
 </details>
 
@@ -315,13 +308,12 @@ Muốn giải SSA an toàn, tính \(t=\frac{b\sin A}a\) trước: nếu \(t>1\),
 
 **Lời giải:** \(\sin B=\frac38\). \(B_1=\arcsin(\frac38)&lt;30^\circ\) hợp lệ; \(B_2=180^\circ-B_1>150^\circ\) khiến \(A+B_2>180^\circ\), phải loại. Vậy chỉ một tam giác.
 
-**Vận dụng** \(A=30^{\circ}, a=4, b=10\). Tồn tại tam giác nào thỏa dữ kiện này không?
+**Vận dụng**
 
-<details><summary>Đối chiếu</summary>\(\sin B=\frac{10\sin30^\circ}4=\frac54>1\) là vô lý, nên **không tồn tại tam giác**. Không dùng máy tính \(\arcsin(1{,}25)\); hãy kiểm điều kiện đầu vào. Ôn Định lí sin ở Kiến thức 2.2, đọc lại Kiến thức 2.4 rồi làm Bài luyện 25 về dữ kiện vô nghiệm.
 
-**Kiểm lỗi**
+<!-- SLM_EXERCISE_REF: THPT-TOP12-KFT08; COLLECTION: TOPIC:CD12:KNOWLEDGE_FIRST_TRY -->
 
-Nếu em dừng ở một góc do arcsin trả về hoặc bỏ kiểm điều kiện, đọc **Kiến thức 2.4**. Làm **Bài luyện 24** (hai nghiệm) và **Bài luyện 25** (vô nghiệm), xét cả góc bù và tổng A+B nhỏ hơn 180°.
+<details><summary>Đối chiếu</summary>
 
 </details>
 
@@ -350,13 +342,12 @@ Phải dùng **góc xen giữa chính hai cạnh đang nhân**. Với \(b=8,\ c=
 
 **Lời giải:** \(\sin120^\circ=\frac{\sqrt3}2>0;\ S=\frac12\cdot5\cdot7\sin120^\circ=\frac{35\sqrt3}4\). Góc tù vẫn cho diện tích dương.
 
-**Vận dụng** Cho \(b=6,c=8,A=60^{\circ}\). Tính diện tích; quan sát lại hình góc xen giữa ở Kiến thức 2.1 (Định lí côsin) để xác định đúng hai cạnh kề góc A.
+**Vận dụng**
 
-<details><summary>Đối chiếu</summary>\(S=\frac12\cdot6\cdot8\sin60^\circ=12\sqrt3\) đơn vị diện tích. Nếu ra \(24\sqrt3\), em đã quên hệ số \(\frac12\). Luyện bài luyện cùng dạng.
 
-**Kiểm lỗi**
+<!-- SLM_EXERCISE_REF: THPT-TOP12-KFT09; COLLECTION: TOPIC:CD12:KNOWLEDGE_FIRST_TRY -->
 
-Nếu em quên hệ số một phần hai hoặc cho rằng sin của góc tù âm, đọc **Kiến thức 3.1**. Giải **Bài luyện 11** và **Bài luyện 26**, chọn đúng góc xen giữa hai cạnh.
+<details><summary>Đối chiếu</summary>
 
 </details>
 
@@ -391,13 +382,12 @@ Chẳng hạn, tam giác 13–14–15 có \(p=21,\ S=\sqrt{21\cdot8\cdot7\cdot6}
 
 **Lời giải:** \(p=16;\ S=\sqrt{16\cdot6\cdot6\cdot4}=48\). Bán kính nội tiếp \(r=\frac{48}{16}=3\); bán kính ngoại tiếp \(R=\frac{10\cdot10\cdot12}{4\cdot48}=\frac{25}4\).
 
-**Vận dụng** Với ba cạnh 5,5,6, tính S và r.
+**Vận dụng**
 
-<details><summary>Đối chiếu</summary>\(p=8;\ S=\sqrt{8\cdot3\cdot3\cdot2}=12;\ r=\frac Sp=\frac32\). Nếu dùng \(\frac{abc}{4S}\) sẽ tìm **R**, không phải r. Luyện bài luyện về Heron.
 
-**Kiểm lỗi**
+<!-- SLM_EXERCISE_REF: THPT-TOP12-KFT10; COLLECTION: TOPIC:CD12:KNOWLEDGE_FIRST_TRY -->
 
-Nếu em nhầm r nội tiếp với R ngoại tiếp, đọc **Kiến thức 3.2**. Làm **Bài luyện 13** và **Bài luyện 27** bằng Heron rồi đối chiếu \(r=\frac Sp\) và \(R=\frac{abc}{4S}\).
+<details><summary>Đối chiếu</summary>
 
 </details>
 
@@ -424,13 +414,12 @@ Tại sao không dùng góc 30° thay cho góc C khi chia AB? Vì **AB đối di
 
 **Lời giải:** \(C=180^\circ-45^\circ-60^\circ=75^\circ\). Vì AB đối diện C, còn BC đối diện A, định lí sin cho \(BC=\frac{60\sin45^\circ}{\sin75^\circ}\). Dùng máy ở chế độ DEG, \(\sin45^\circ\approx0{,}707107,\ \sin75^\circ\approx0{,}965926\), suy ra \(BC\approx43{,}92\,\mathrm m\). Nếu muốn giá trị chính xác, dùng công thức cộng \(\sin(45^\circ+30^\circ)=\sin45^\circ\cos30^\circ+\cos45^\circ\sin30^\circ=\frac{\sqrt6+\sqrt2}4\). Thay vào, \(BC=\frac{120}{\sqrt3+1}=60(\sqrt3-1)\,\mathrm m\).
 
-**Vận dụng** Nếu \(AB=80\,\mathrm m\), góc \(A=B=45^\circ\), độ dài BC và AC có bằng nhau không? Bằng bao nhiêu?
+**Vận dụng**
 
-<details><summary>Đối chiếu</summary>\(C=90^\circ,\ BC=\frac{80\sin45^\circ}{\sin90^\circ}=40\sqrt2\,\mathrm m,\ AC=40\sqrt2\,\mathrm m\). Bằng nhau vì \(A=B\). Nếu ra một cạnh khác, kiểm lại quan hệ đối diện trước khi bấm máy. Luyện bài luyện về đo đạc.
 
-**Kiểm lỗi**
+<!-- SLM_EXERCISE_REF: THPT-TOP12-KFT11; COLLECTION: TOPIC:CD12:KNOWLEDGE_FIRST_TRY -->
 
-Nếu em ghép AB với góc A thay vì góc đối diện C, đọc **Kiến thức 3.3**. Vẽ lại vị trí quan sát rồi làm **Bài luyện 16** và **Bài luyện 28**, luôn ghi đơn vị chiều dài.
+<details><summary>Đối chiếu</summary>
 
 </details>
 
@@ -453,13 +442,12 @@ Thực hành một quy trình ổn định: (1) gọi tên cạnh/góc đối di
 
 **Lời giải:** Không: \(4+6=10&lt;11\), không tồn tại tam giác không suy biến. Phải kiểm bất đẳng thức tam giác trước khi dùng Heron.
 
-**Vận dụng** Có người nhập ba cạnh 2,3,6 vào công thức Heron và ra căn của số âm. Lỗi nằm ở máy tính hay dữ kiện?
+**Vận dụng**
 
-<details><summary>Đối chiếu</summary>Dữ kiện **không tạo thành tam giác** vì \(2+3&lt;6\). Cần kiểm điều kiện tồn tại *trước* công thức; luyện bài luyện về bất đẳng thức tam giác.
 
-**Kiểm lỗi**
+<!-- SLM_EXERCISE_REF: THPT-TOP12-P11; COLLECTION: TOPIC:CD12:KNOWLEDGE_FIRST_TRY -->
 
-Nếu căn Heron báo lỗi, đừng bấm lại máy ngay: kiểm bất đẳng thức tam giác và góc trong ở **Kiến thức 3.4**. Làm **Bài luyện 29** và **Bài luyện 30**.
+<details><summary>Đối chiếu</summary>
 
 </details>
 

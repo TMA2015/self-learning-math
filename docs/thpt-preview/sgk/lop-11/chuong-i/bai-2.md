@@ -70,13 +70,11 @@
 
     Em hãy so sánh hai công thức cos: **cos hiệu mang dấu cộng**, còn **cos tổng mang dấu trừ** trước tích hai sin. Với sin thì phải giữ đúng vị trí hai tích chéo. Đặc biệt, \(\sin(a+b)\) không bằng \(\sin a+\sin b\): hàm sin của góc mới **không phân phối** qua dấu cộng.
 
-    **Vận dụng.** Không dùng máy tính, tính \(\cos15^\circ\) bằng cách viết \(15^\circ=45^\circ-30^\circ\).
+    **Vận dụng.** <span data-slm-first-try-ref="THPT-G11-B02-KFT01" hidden></span>
 
     ??? question "Đối chiếu"
 
-        **Lời giải:** \(\cos15^\circ=\cos45^\circ\cos30^\circ+\sin45^\circ\sin30^\circ=\dfrac{\sqrt2}{2}\cdot\dfrac{\sqrt3}{2}+\dfrac{\sqrt2}{2}\cdot\dfrac12=\dfrac{\sqrt6+\sqrt2}{4}\).
-
-        **Kiểm lại:** \(15^\circ\) thuộc góc phần tư I, nên kết quả phải dương và nhỏ hơn \(1\); \((\sqrt6+\sqrt2)/4\approx0{,}966\) thỏa điều đó.
+        <span data-slm-exercise-ref="THPT-G11-B02-KFT01" hidden></span>
 
     ??? tip "Kiểm lỗi"
 
@@ -97,19 +95,11 @@
 
     Khi cả \(\tan a\) và \(\tan2a\) xác định, chia công thức \(\sin2a\) cho \(\cos2a\) dẫn đến \(\tan2a=\dfrac{2\tan a}{1-\tan^2a}\). Điều kiện của phép chia không thể bỏ qua.
 
-    **Vận dụng.** Biết \(\cos a=-\dfrac5{13}\) và \(\dfrac{\pi}{2}<a<\pi\). Tìm \(\sin2a\) và \(\cos2a\).
+    **Vận dụng.** <span data-slm-first-try-ref="THPT-G11-B02-KFT02" hidden></span>
 
     ??? question "Đối chiếu"
 
-        **Lời giải:** Vì \(a\) ở góc phần tư II nên \(\sin a>0\). Từ hệ thức cơ bản, \(\sin a=\sqrt{1-\frac{25}{169}}=\frac{12}{13}\). Do đó
-
-        \[
-        \sin2a=2\cdot\frac{12}{13}\cdot\left(-\frac5{13}\right)=-\frac{120}{169},
-        \qquad
-        \cos2a=2\left(-\frac5{13}\right)^2-1=-\frac{119}{169}.
-        \]
-
-        **Kiểm lại:** \(\dfrac{120^2+119^2}{169^2}=1\), phù hợp hệ thức \(\sin^22a+\cos^22a=1\).
+        <span data-slm-exercise-ref="THPT-G11-B02-KFT02" hidden></span>
 
     ??? tip "Kiểm lỗi"
 
@@ -129,20 +119,11 @@
 
     Cộng hai công thức sin của tổng và hiệu, các số hạng \(\cos a\sin b\) trái dấu triệt tiêu, nên \(2\sin a\cos b=\sin(a+b)+\sin(a-b)\). Phép biến đổi này đặc biệt tiện khi hai góc \(a-b\) hoặc \(a+b\) là góc quen thuộc, dù bản thân \(a,b\) không dễ tính.
 
-    **Vận dụng.** Không dùng máy tính, tính \(2\cos75^\circ\cos45^\circ\).
+    **Vận dụng.** <span data-slm-first-try-ref="THPT-G11-B02-KFT03" hidden></span>
 
     ??? question "Đối chiếu"
 
-        **Lời giải:** Từ công thức \(2\cos a\cos b=\cos(a-b)+\cos(a+b)\), ta có
-
-        \[
-        2\cos75^\circ\cos45^\circ
-        =\cos30^\circ+\cos120^\circ
-        =\frac{\sqrt3}{2}-\frac12
-        =\frac{\sqrt3-1}{2}.
-        \]
-
-        **Kiểm lại:** Cả \(\cos75^\circ\) và \(\cos45^\circ\) đều dương nên tích phải dương, đúng với kết quả.
+        <span data-slm-exercise-ref="THPT-G11-B02-KFT03" hidden></span>
 
     ??? tip "Kiểm lỗi"
 
@@ -164,19 +145,11 @@
 
     Vì vậy, **nửa tổng và nửa hiệu** không phải hai con số tự xuất hiện trong công thức; đó là cách tìm hai góc \(a,b\) sao cho \(a+b=u\), \(a-b=v\). Lấy hiệu thay vì tổng, ta cũng được \(\sin u-\sin v=2\cos\dfrac{u+v}{2}\sin\dfrac{u-v}{2}\) và \(\cos u-\cos v=-2\sin\dfrac{u+v}{2}\sin\dfrac{u-v}{2}\). Dấu trừ ở công thức cos xuất phát từ \(\cos(a+b)-\cos(a-b)=-2\sin a\sin b\).
 
-    **Vận dụng.** Không dùng máy tính, tính \(\sin75^\circ-\sin15^\circ\).
+    **Vận dụng.** <span data-slm-first-try-ref="THPT-G11-B02-KFT04" hidden></span>
 
     ??? question "Đối chiếu"
 
-        **Lời giải:** Dùng \(\sin u-\sin v=2\cos\dfrac{u+v}{2}\sin\dfrac{u-v}{2}\):
-
-        \[
-        \sin75^\circ-\sin15^\circ
-        =2\cos45^\circ\sin30^\circ
-        =\frac{\sqrt2}{2}.
-        \]
-
-        **Kiểm lại:** \(\sin75^\circ>\sin15^\circ\), nên hiệu phải dương. Nửa tổng bằng \(45^\circ\), nửa hiệu bằng \(30^\circ\), không phải \(90^\circ\) và \(60^\circ\).
+        <span data-slm-exercise-ref="THPT-G11-B02-KFT04" hidden></span>
 
     ??? tip "Kiểm lỗi"
 
@@ -192,17 +165,11 @@
 
     Nếu hai âm có **tần số khác nhau**, công thức tổng thành tích vẫn đúng, nhưng nói chung không thể gọi kết quả là một sóng sin thuần với biên độ không đổi.
 
-    **Vận dụng.** Hai tín hiệu được mô tả bởi \(y_1(t)=\sin(800\pi t)\) và \(y_2(t)=\sin(880\pi t)\), trong đó \(t\) tính bằng giây. Viết \(y(t)=y_1(t)+y_2(t)\) thành một tích, rồi cho biết vì sao chưa thể coi đó là một sóng sin duy nhất có biên độ không đổi.
+    **Vận dụng.** <span data-slm-first-try-ref="THPT-G11-B02-KFT05" hidden></span>
 
     ??? question "Đối chiếu"
 
-        **Lời giải:** Lấy \(u=800\pi t\), \(v=880\pi t\). Khi đó \((u+v)/2=840\pi t\), \((u-v)/2=-40\pi t\). Vì cos là hàm chẵn,
-
-        \[
-        y(t)=2\sin(840\pi t)\cos(40\pi t).
-        \]
-
-        Hệ số \(2\cos(40\pi t)\) **thay đổi theo thời gian**, nên không phải một biên độ cố định. Hai cách viết vẫn mô tả cùng một tín hiệu tổng hợp.
+        <span data-slm-exercise-ref="THPT-G11-B02-KFT05" hidden></span>
 
     ??? tip "Kiểm lỗi"
 

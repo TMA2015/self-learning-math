@@ -77,17 +77,12 @@
 
     Nếu hai danh sách có trùng một món, cộng thẳng sẽ đếm món ấy hai lần. Vì vậy kiểm tra “không giao nhau” quan trọng hơn tìm từ khóa “hoặc”. Đây chính là ý nghĩa của quy tắc cộng và lý do phải tách các nhánh rời nhau.
 
-    **Vận dụng.** Một bạn được chọn đúng một phần thưởng: một trong 2 cuốn truyện hoặc một trong 6 vé xem phim khác nhau. Có mấy lựa chọn?
+    **Vận dụng.**
 
     ??? question "Đối chiếu"
 
-        **Đáp án:** 8 lựa chọn.
+        <span data-slm-exercise-ref="THPT-G10-CHVIII-TRY01" hidden></span>
 
-        **Lập luận:** Một phần thưởng thuộc đúng một trong hai nhóm không trùng: 2 cuốn truyện hoặc 6 vé, nên 2+6=8.
-
-        **Nếu chưa đúng:** xem hướng dẫn tự sửa tương ứng, sau đó luyện câu liên quan ở phần Luyện tập (không dùng câu đã xem lời giải làm chứng cứ tự kiểm tra độc lập).
-
-        **Đường khắc phục:** Mở khung *Kiểm lỗi* ngay dưới câu Vận dụng này để tự sửa từng bước.
 
     <span id="help-g10-chviii-try01" data-thpt-help-id="HELP-G10-CHVIII-TRY01"></span>
 
@@ -111,17 +106,12 @@
 
     Lý do được nhân trực tiếp là **mỗi** loại bánh ghép được với đúng 3 loại nhân. Nếu loại bánh nào đó không thể dùng một số loại nhân, số lá theo các nhánh sẽ khác nhau: cần đếm từng nhánh rồi cộng, không cứ thấy nhiều bước là nhân một tích cố định.
 
-    **Vận dụng.** Có 4 loại bánh mì khác nhau và 3 loại nhân; mỗi suất gồm đúng một loại bánh và một loại nhân. Có bao nhiêu suất?
+    **Vận dụng.**
 
     ??? question "Đối chiếu"
 
-        **Đáp án:** 12 suất.
+        <span data-slm-exercise-ref="THPT-G10-CHVIII-TRY02" hidden></span>
 
-        **Lập luận:** Mỗi trong 4 loại bánh ghép được với 3 loại nhân: 4×3=12 cặp phân biệt; không bỏ sót hay đếm trùng.
-
-        **Nếu chưa đúng:** xem hướng dẫn tự sửa tương ứng, sau đó luyện câu liên quan ở phần Luyện tập (không dùng câu đã xem lời giải làm chứng cứ tự kiểm tra độc lập).
-
-        **Đường khắc phục:** Mở khung *Kiểm lỗi* ngay dưới câu Vận dụng này để tự sửa từng bước.
 
     <span id="help-g10-chviii-try02" data-thpt-help-id="HELP-G10-CHVIII-TRY02"></span>
 
@@ -145,17 +135,12 @@
 
     Điều kiện “khác nhau” bắt buộc loại chữ số đã chọn ở hàng chục. Đừng áp kết quả cho mã ký tự có thể bắt đầu bằng 0: đó là **đối tượng đếm khác** và số cách cũng khác.
 
-    **Vận dụng.** Từ các chữ số 0,1,2,3 tạo số tự nhiên có hai chữ số khác nhau. Có bao nhiêu số?
+    **Vận dụng.**
 
     ??? question "Đối chiếu"
 
-        **Đáp án:** 9 số.
+        <span data-slm-exercise-ref="THPT-G10-CHVIII-TRY03" hidden></span>
 
-        **Lập luận:** Hàng chục có 3 cách (1,2,3); với mỗi cách, hàng đơn vị còn 3 chữ số trong tập 0..3 nên 3×3=9. Ví dụ 10,12,13,20,21,23,30,31,32.
-
-        **Nếu chưa đúng:** xem hướng dẫn tự sửa tương ứng, sau đó luyện câu liên quan ở phần Luyện tập (không dùng câu đã xem lời giải làm chứng cứ tự kiểm tra độc lập).
-
-        **Đường khắc phục:** Mở khung *Kiểm lỗi* ngay dưới câu Vận dụng này để tự sửa từng bước.
 
     <span id="help-g10-chviii-try03" data-thpt-help-id="HELP-G10-CHVIII-TRY03"></span>
 
@@ -197,17 +182,12 @@
 
     **Cách đọc bảng nhánh:** Nếu tận cùng 0, hàng chục có 3 cách. Nếu tận cùng 2, hàng chục chỉ còn 1 hoặc 3 (vừa tránh 0 đứng đầu, vừa không lặp 2). Do đó \(3+2=5\), không phải \(2\cdot3=6\). Ta **nhân trong từng nhánh nếu có nhiều bước**, nhưng **cộng giữa những nhánh khác nhau**.
 
-    **Vận dụng.** Từ 0,1,2,3, lập được bao nhiêu số chẵn có hai chữ số khác nhau?
+    **Vận dụng.**
 
     ??? question "Đối chiếu"
 
-        **Đáp án:** 5 số: 10,12,20,30,32.
+        <span data-slm-exercise-ref="THPT-G10-CHVIII-TRY04" hidden></span>
 
-        **Lập luận:** Tận cùng 0: hàng chục có 3 cách 1,2,3 →3 số. Tận cùng 2: hàng chục có 2 cách 1 hoặc3 →2 số. Cộng hai trường hợp rời được 5.
-
-        **Nếu chưa đúng:** xem hướng dẫn tự sửa tương ứng, sau đó luyện câu liên quan ở phần Luyện tập (không dùng câu đã xem lời giải làm chứng cứ tự kiểm tra độc lập).
-
-        **Đường khắc phục:** Mở khung *Kiểm lỗi* ngay dưới câu Vận dụng này để tự sửa từng bước.
 
     <span id="help-g10-chviii-try04" data-thpt-help-id="HELP-G10-CHVIII-TRY04"></span>
 

@@ -44,14 +44,20 @@ jobs:
               node scripts/test-thpt-release-impact.cjs --prove-topic-disclosures
             fi
           fi
+      - name: Prove exact R05 canonical reference-only product and protected receipts
+        if: steps.scope.outputs.reason == 'OWNER_1091_R3_VERIFIED_BATCH'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/test-thpt-release-impact.cjs --prove-r3-accepted-release
       - name: Static source SHA and canonical three-page fidelity
-        if: steps.scope.outputs.reason != 'OWNER_TOPIC_SGK_DISCLOSURES' && steps.scope.outputs.reason != 'OWNER_TOPIC01_REFRESH_CP10'
+        if: steps.scope.outputs.reason != 'OWNER_1091_R3_VERIFIED_BATCH' && (steps.scope.outputs.reason != 'OWNER_TOPIC_SGK_DISCLOSURES' && steps.scope.outputs.reason != 'OWNER_TOPIC01_REFRESH_CP10')
         run: |
           node --check docs/assets/javascripts/thpt-topic01-release-tabs-v1.js
           node --check scripts/test-thpt-topic01-release-intake.cjs
           node scripts/test-thpt-topic01-release-intake.cjs
       - name: Preserve previous exact-product legacy QA evidence
-        if: steps.scope.outputs.sgk_legacy_qa_unchanged == 'true'
+        if: steps.scope.outputs.reason != 'OWNER_1091_R3_VERIFIED_BATCH' && (steps.scope.outputs.sgk_legacy_qa_unchanged == 'true')
         run: echo 'OUT_OF_SCOPE_LEGACY_CI — verified unchanged product; shared-bank R4 and safety gates remain required.' >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/setup-python@v5
         if: steps.scope.outputs.reason != 'OWNER_1091_R3_VERIFIED_BATCH' && steps.scope.outputs.sgk_legacy_qa_unchanged != 'true' && steps.scope.outputs.reason != 'OWNER_TOPIC_SGK_DISCLOSURES' && steps.scope.outputs.reason != 'OWNER_TOPIC01_REFRESH_CP10'

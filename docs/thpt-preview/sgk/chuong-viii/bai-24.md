@@ -71,18 +71,15 @@
 
     <span id="thpt-g10-chviii-try05" data-thpt-first-try-id="THPT-G10-CHVIII-TRY05" data-outcome-id="G10-B24-PERMUTATION"></span>
 
-    **Em vận dụng.** Có bốn sách phân biệt A,B,C,D; xếp thành một hàng sao cho A và B đứng cạnh nhau. Có mấy cách?
+    **Em vận dụng.**
 
     ??? question "Tự mở đáp án sau khi đã tự làm"
 
-        **Đáp án:** 12 cách.
-
-        **Lập luận:** Gộp A,B thành một khối, cùng C,D là 3 đối tượng có 3!=6 cách xếp; A,B trong khối đổi chỗ có 2!=2 cách. Tổng 6×2=12.
+        <span data-slm-exercise-ref="THPT-G10-CHVIII-TRY05" hidden></span>
 
         **Nếu chưa đúng:** xem hướng dẫn tự sửa tương ứng, sau đó luyện câu liên quan ở phần Luyện tập (không dùng câu đã xem lời giải làm chứng cứ tự kiểm tra độc lập).
 
         <a href="#help-g10-chviii-try05">Đến hướng dẫn tự sửa</a>
-
 
     <span id="help-g10-chviii-try05" data-thpt-help-id="HELP-G10-CHVIII-TRY05"></span>
 
@@ -106,18 +103,15 @@
 
     <span id="thpt-g10-chviii-try06" data-thpt-first-try-id="THPT-G10-CHVIII-TRY06" data-outcome-id="G10-B24-ARRANGEMENT"></span>
 
-    **Em vận dụng.** Có 5 học sinh khác nhau, chọn một lớp trưởng và một lớp phó, hai chức vụ không kiêm nhiệm. Có mấy cách?
+    **Em vận dụng.**
 
     ??? question "Tự mở đáp án sau khi đã tự làm"
 
-        **Đáp án:** 20 cách.
-
-        **Lập luận:** Lớp trưởng 5 cách, lớp phó còn 4, nên 5×4=20=A₅². Hai bạn hoán đổi vai trò là hai cách khác.
+        <span data-slm-exercise-ref="THPT-G10-CHVIII-TRY06" hidden></span>
 
         **Nếu chưa đúng:** xem hướng dẫn tự sửa tương ứng, sau đó luyện câu liên quan ở phần Luyện tập (không dùng câu đã xem lời giải làm chứng cứ tự kiểm tra độc lập).
 
         <a href="#help-g10-chviii-try06">Đến hướng dẫn tự sửa</a>
-
 
     <span id="help-g10-chviii-try06" data-thpt-help-id="HELP-G10-CHVIII-TRY06"></span>
 
@@ -143,18 +137,15 @@
 
     <span id="thpt-g10-chviii-try07" data-thpt-first-try-id="THPT-G10-CHVIII-TRY07" data-outcome-id="G10-B24-COMBINATION"></span>
 
-    **Em vận dụng.** Từ 5 bạn phân biệt, chọn 2 bạn cùng đi trực nhật (không phân vai). Có mấy nhóm?
+    **Em vận dụng.**
 
     ??? question "Tự mở đáp án sau khi đã tự làm"
 
-        **Đáp án:** 10 nhóm.
-
-        **Lập luận:** Chọn bạn đầu có 5 cách, bạn thứ hai có 4, mỗi cặp bị đếm hai thứ tự: 5×4/2=10=C₅².
+        <span data-slm-exercise-ref="THPT-G10-CHVIII-TRY07" hidden></span>
 
         **Nếu chưa đúng:** xem hướng dẫn tự sửa tương ứng, sau đó luyện câu liên quan ở phần Luyện tập (không dùng câu đã xem lời giải làm chứng cứ tự kiểm tra độc lập).
 
         <a href="#help-g10-chviii-try07">Đến hướng dẫn tự sửa</a>
-
 
     <span id="help-g10-chviii-try07" data-thpt-help-id="HELP-G10-CHVIII-TRY07"></span>
 
@@ -178,18 +169,15 @@
 
     <span id="thpt-g10-chviii-try08" data-thpt-first-try-id="THPT-G10-CHVIII-TRY08" data-outcome-id="G10-B24-CONSTRAINTS"></span>
 
-    **Em vận dụng.** Có 5 học sinh nam và 4 học sinh nữ khác nhau. Có bao nhiêu cách chọn nhóm 3 bạn gồm đúng 2 nam, 1 nữ?
+    **Em vận dụng.**
 
     ??? question "Tự mở đáp án sau khi đã tự làm"
 
-        **Đáp án:** 40 nhóm.
-
-        **Lập luận:** C(5,2)=10 cách chọn hai nam; C(4,1)=4 cách chọn một nữ. Mỗi cặp ghép một nữ tạo 10×4=40 nhóm phân biệt.
+        <span data-slm-exercise-ref="THPT-G10-CHVIII-TRY08" hidden></span>
 
         **Nếu chưa đúng:** xem hướng dẫn tự sửa tương ứng, sau đó luyện câu liên quan ở phần Luyện tập (không dùng câu đã xem lời giải làm chứng cứ tự kiểm tra độc lập).
 
         <a href="#help-g10-chviii-try08">Đến hướng dẫn tự sửa</a>
-
 
     <span id="help-g10-chviii-try08" data-thpt-help-id="HELP-G10-CHVIII-TRY08"></span>
 

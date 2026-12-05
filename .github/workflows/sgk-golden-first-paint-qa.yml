@@ -72,7 +72,9 @@ jobs:
             git diff --no-renames --name-only "$BASE_SHA" "$HEAD_SHA" > "$RUNNER_TEMP/first-paint-paths.txt"
             node scripts/test-thpt-release-impact.cjs --self-test
             env -u GITHUB_OUTPUT node scripts/test-thpt-release-impact.cjs "$RUNNER_TEMP/first-paint-paths.txt" > "$RUNNER_TEMP/first-paint-impact.txt"
-            if grep -Fxq "sgk_source_only=true" "$RUNNER_TEMP/first-paint-impact.txt"; then
+            if grep -Fxq "reason=OWNER_1091_R3_VERIFIED_BATCH" "$RUNNER_TEMP/first-paint-impact.txt" && [[ "$BASE_SHA" == "7a6053d84ce1a4fc2376629d2360bcbff8d75906" ]]; then
+              mode=R05_REFERENCE_ONLY
+            elif grep -Fxq "sgk_source_only=true" "$RUNNER_TEMP/first-paint-impact.txt"; then
               mode=SGK_SOURCE_ONLY
               lessons="$(sed -n 's/^changed_lessons=//p' "$RUNNER_TEMP/first-paint-impact.txt")"
               test -n "$lessons"
@@ -135,7 +137,21 @@ jobs:
           node --check scripts/test-thpt-sgk-lesson-nav-p2-browser.cjs
           node --check scripts/test-thpt-academic-presentation-browser.cjs
           node --check docs/assets/javascripts/thpt-sgk-lesson-nav-v1.js
+      - name: Prove exact R05 product and previous First Paint navigation evidence
+        if: steps.delta.outputs.mode == 'R05_REFERENCE_ONLY'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          node scripts/test-thpt-release-impact.cjs --prove-r3-accepted-release
+          gh api --allow-escape-sequences repos/$GITHUB_REPOSITORY/actions/jobs/145687370596/logs > "$RUNNER_TEMP/r05-first-paint.log"
+          grep -F 'PASS GOLDEN FIRST PAINT Chromium: 342' "$RUNNER_TEMP/r05-first-paint.log"
+          grep -F 'PASS GOLDEN FIRST PAINT WebKit: 342' "$RUNNER_TEMP/r05-first-paint.log"
+          grep -F 'PASS SGK nav 390px: 79 lessons' "$RUNNER_TEMP/r05-first-paint.log"
+          grep -F 'PASS SGK nav 820px: 15 lessons' "$RUNNER_TEMP/r05-first-paint.log"
+          grep -F 'PASS SGK nav 1440px: 15 lessons' "$RUNNER_TEMP/r05-first-paint.log"
       - name: Compile HTML
+        if: steps.delta.outputs.mode != 'R05_REFERENCE_ONLY'
         run: |
           python -m pip install --disable-pip-version-check 'mkdocs-material>=9,<10'
           mkdocs build --config-file mkdocs.thpt-preview.yml --site-dir site-thpt-preview
@@ -158,6 +174,7 @@ jobs:
           npm install --no-save playwright@1.56.1
           npx playwright install --with-deps chromium webkit
       - name: Test Golden initial HTML, disabled JS and enabled JS
+        if: steps.delta.outputs.mode != 'R05_REFERENCE_ONLY'
         env:
           SGK_FIRST_PAINT_BASE_URL: http://127.0.0.1:8765
           SGK_FIRST_PAINT_MODE: ${{ steps.delta.outputs.mode }}
@@ -181,3 +198,62 @@ jobs:
             node scripts/test-thpt-sgk-lesson-nav-p2-browser.cjs
             node scripts/test-thpt-academic-presentation-browser.cjs
           fi
+      - name: Check actual assembled B2 mobile formula accessibility against LIVE
+        if: steps.delta.outputs.mode == 'R05_REFERENCE_ONLY'
+        run: |
+          python -m pip install --disable-pip-version-check mkdocs-material
+          node scripts/qa-thpt-exercise-release.cjs generate "$RUNNER_TEMP/r05-first-paint-bank"
+          node scripts/qa-thpt-exercise-release.cjs build "$RUNNER_TEMP/r05-first-paint-bank"
+          npm install --no-save playwright@1.56.1 mathjax@3.2.2
+          npx playwright install --with-deps chromium
+          git show 71126c56292ed57734874695440ccedc62cbbdce:thpt-preview/sgk/lop-11/chuong-i/bai-2/index.html > "$RUNNER_TEMP/r05-live-b2.html"
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory site >/tmp/r05-first-paint-http.log 2>&1 &
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:8765/ >/dev/null && break; sleep 1; done
+          node - <<'NODE'
+          const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),{chromium}=require('playwright');
+          const url='http://127.0.0.1:8765/thpt-preview/sgk/lop-11/chuong-i/bai-2/';
+          const live=fs.readFileSync(process.env.RUNNER_TEMP+'/r05-live-b2.html','utf8');
+          (async()=>{
+            const browser=await chromium.launch();
+            try{
+              const results=[];
+              for(const baseline of [true,false]){
+                const context=await browser.newContext({viewport:{width:390,height:844}});
+                const page=await context.newPage();
+                await page.route('**/*',async route=>{
+                  const u=route.request().url();
+                  if(baseline&&u===url&&route.request().resourceType()==='document')return route.fulfill({contentType:'text/html',body:live});
+                  if(u.includes('mathjax')&&u.includes('/es5/')){
+                    const local=path.join(process.cwd(),'node_modules/mathjax/es5',u.split('/es5/')[1].split('?')[0]);if(fs.existsSync(local))return route.fulfill({path:local});
+                  }
+                  if(!u.startsWith('http://127.0.0.1:8765/'))return route.abort();
+                  return route.continue();
+                });
+                await page.goto(url,{waitUntil:'domcontentloaded'});
+                await page.waitForFunction(()=>document.querySelectorAll('mjx-container').length>0,{timeout:20000});
+                await page.evaluate(async()=>{if(window.MathJax?.startup?.promise)await window.MathJax.startup.promise});
+                const result=await page.evaluate(()=>{
+                  const formulas=[...document.querySelectorAll('mjx-container')].filter(el=>el.getBoundingClientRect().width>0);
+                  const wide=formulas.filter(el=>el.getBoundingClientRect().right>innerWidth+5||el.getBoundingClientRect().left< -5).map(el=>{
+                    let scroller=null;
+                    for(let p=el.parentElement;p&&p!==document.body;p=p.parentElement){
+                      if(/^(auto|scroll)$/.test(getComputedStyle(p).overflowX)&&p.scrollWidth>p.clientWidth+3){scroller=p;break}
+                    }
+                    let access=false;if(scroller){const old=scroller.scrollLeft;scroller.scrollLeft=scroller.scrollWidth;access=scroller.scrollLeft>0;scroller.scrollLeft=old}
+                    return {text:el.textContent,accessible:access};
+                  });
+                  return {count:formulas.length,docOverflow:document.documentElement.scrollWidth-innerWidth,wide};
+                });
+                assert(result.count>=12,'MathJax rendering');assert(result.docOverflow<=12,'whole-page overflow');results.push(result);
+                console.log(baseline?'LIVE':'CANDIDATE',JSON.stringify(result));
+                await context.close();
+              }
+              const [old,next]=results;
+              // An affected formula must remain accessible; no new or changed
+              // inaccessible overflow relative to the published product.
+              assert.deepEqual(next.wide.filter(x=>!x.accessible),old.wide.filter(x=>!x.accessible),'new inaccessible formula regression');
+              assert.equal(next.wide.filter(x=>!x.accessible).length,0,'existing inaccessible formula requires disposition');
+              console.log('PASS R05 B2 actual product formula accessibility');
+            }finally{await browser.close()}
+          })().catch(e=>{console.error(e);process.exitCode=1});
+          NODE

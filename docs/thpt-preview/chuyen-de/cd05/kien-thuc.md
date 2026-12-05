@@ -75,15 +75,10 @@ Cả hai đầu vào đều có ảnh. Dù \(x=1\) được ghi hai lần, cả 
 
 **Vận dụng**
 
-Các cặp \((1;3),(2;3),(3;5)\) có thể là dữ liệu của một hàm số không? Điều gì quyết định?
+
+<!-- SLM_EXERCISE_REF: THPT-TOP05-KFT01; COLLECTION: TOPIC:CD05:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-Có. Ba đầu vào 1, 2, 3 khác nhau và mỗi đầu vào chỉ có một đầu ra. Việc hai đầu vào cùng cho giá trị 3 không vi phạm định nghĩa. Nếu em nhầm với yêu cầu “mỗi y chỉ đến từ một x”, hãy nhớ đó là tính một-một, không phải điều kiện cơ bản của hàm số.
-
-**Kiểm lỗi**
-
-Nếu em nhầm “nhiều đầu vào có cùng một đầu ra” với “một đầu vào có nhiều đầu ra”, đọc lại **Kiến thức 1.1** rồi làm **Bài 1** và **Bài 2** trong Luyện tập. Ở Bài 1, cặp \((1;4)\) lặp lại nhưng vẫn là hàm; ở Bài 2, một đầu vào 0 cho hai giá trị 1 và 3 nên không là hàm.
 
 </details>
 
@@ -111,13 +106,10 @@ Chẳng hạn, với \(\frac{\sqrt{x+1}}{x-2}\), cần \(x\ge-1\), \(x\ne2\), n�
 
 **Vận dụng**
 
-Tìm D của \(\frac{\sqrt{9-x^2}}{x-1}\).
+
+<!-- SLM_EXERCISE_REF: THPT-TOP05-KFT02; COLLECTION: TOPIC:CD05:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-\(D=[-3;1)\cup(1;3]\), vì \(-3\le x\le3\) và \(x\ne1\).
-
-Nếu bỏ điều kiện mẫu, thử \(x=1\); nếu loại căn bằng 0, thử \(x=\pm3\); làm lại Bài 3 và Bài 4 trong phần Luyện tập.
 
 </details>
 
@@ -139,13 +131,10 @@ Xét ví dụ: \(f(x)=x^2\) trên \(D=\{-2;0;1\}\) cho \(T=\{0;1;4\}\). Với \(
 
 **Vận dụng**
 
-\(f(q)=3q-1\) với \(q\in\{0;1;2\}\) có tập giá trị T nào?
+
+<!-- SLM_EXERCISE_REF: THPT-TOP05-KFT03; COLLECTION: TOPIC:CD05:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-T={−1,2,5}, không phải cả đoạn [−1,5].
-
-Nếu lầm T với [min,max], liệt kê đầu vào thực sự cho phép; làm lại Bài 5 và Bài 6 trong phần Luyện tập.
 
 </details>
 
@@ -167,13 +156,10 @@ Chẳng hạn, \(f(x)=\lvert x-2\rvert+1\): \(A(1;2)\) thuộc vì \(f(1)=2\), \
 
 **Vận dụng**
 
-Vì sao đường tròn \(x^2+y^2=9\) không biểu diễn hàm \(y=f(x)\) trên \([-3;3]\)?
+
+<!-- SLM_EXERCISE_REF: THPT-TOP05-KFT04; COLLECTION: TOPIC:CD05:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-\(x=0\) cho hai giá trị \(y=3\) và \(y=-3\), vi phạm một đầu vào một đầu ra.
-
-Nếu chỉ nhìn đường cong mượt và gọi hàm, kẻ đường thẳng đứng qua \(x=0\); làm lại Bài 8 và Bài 9 trong phần Luyện tập.
 
 </details>
 
@@ -199,13 +185,10 @@ Chẳng hạn, \(f(x)=-3x+2\): \(f(x_2)-f(x_1)=-3(x_2-x_1)<0\) khi \(x_1<x_2\), 
 
 **Vận dụng**
 
-Hàm \(f(x)=x^2\) đồng biến hay nghịch biến trên \([-5;-2]\)?
+
+<!-- SLM_EXERCISE_REF: THPT-TOP05-KFT05; COLLECTION: TOPIC:CD05:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-Hàm nghịch biến trên \([-5;-2]\). Thật vậy, nếu \(-5\le x_1&lt;x_2\le-2\), thì \(f(x_2)-f(x_1)=(x_2-x_1)(x_2+x_1)&lt;0\). Giá trị lớn nhất là 25 tại \(x=-5\); giá trị nhỏ nhất là 4 tại \(x=-2\).
-
-Nếu em kết luận đồng biến vì số mũ chẵn, hãy so \(f(-5)=25\) với \(f(-2)=4\), rồi kiểm dấu của \(x_2+x_1\) với hai điểm bất kỳ trong khoảng đã cho. Làm lại Bài 10 và Bài 11 trong phần Luyện tập.
 
 </details>
 
@@ -245,13 +228,10 @@ Chẳng hạn, \(f(x)=-(x-1)^2+8\) trên \([2;5]\): hoành độ đỉnh 1 nằm
 
 **Vận dụng**
 
-\(f(x)=(x+2)^2-1\) trên \([-1;3]\) có giá trị nhỏ nhất và lớn nhất là bao nhiêu?
+
+<!-- SLM_EXERCISE_REF: THPT-TOP05-KFT06; COLLECTION: TOPIC:CD05:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-Hoành độ đỉnh −2 nằm ngoài miền; giá trị nhỏ nhất \(f(-1)=0\), giá trị lớn nhất \(f(3)=24\).
-
-Nếu lấy đỉnh vô điều kiện, khoanh D trước khi chọn; làm lại Bài 12 và Bài 13 trong phần Luyện tập.
 
 </details>
 
@@ -277,13 +257,10 @@ Chẳng hạn, \(f(x)=x^4-2x^2\) chẵn do \(f(-x)=f(x)\); hàm \(f(x)=x^3\) l�
 
 **Vận dụng**
 
-Hàm \(g(x)=x^2+x\) trên \(\mathbb R\) thuộc loại nào?
+
+<!-- SLM_EXERCISE_REF: THPT-TOP05-P14; COLLECTION: TOPIC:CD05:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-\(g(-x)=x^2-x\) khác \(g(x)\) và \(-g(x)\) như các hàm số, nên không chẵn, không lẻ.
-
-Nếu chỉ nhìn số mũ cao nhất, thay −x vào **toàn bộ** biểu thức; làm lại Bài 14 và Bài 15 trong phần Luyện tập.
 
 </details>
 
@@ -305,13 +282,10 @@ Xét ví dụ: Nếu \(f(x+5)=f(x)\) và \(f(2)=-1\), thì \(f(12)=f(2+2\cdot5)=
 
 **Vận dụng**
 
-\(f(x+3)=f(x)\), \(f(1)=4\); tính \(f(10)\).
+
+<!-- SLM_EXERCISE_REF: THPT-TOP05-KFT08; COLLECTION: TOPIC:CD05:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-4, vì \(10=1+3\cdot3\); chưa thể kết luận 3 là chu kỳ **cơ bản**.
-
-Nếu từ bốn điểm suy toàn miền tuần hoàn, hãy tách quan sát và định nghĩa; làm lại Bài 16 và Bài 17 trong phần Luyện tập.
 
 </details>
 
@@ -337,13 +311,10 @@ Chẳng hạn, \(f(x)=\lvert x-1\rvert\), \(g(x)=f(x)+4\) có đỉnh \((1;4)\),
 
 **Vận dụng**
 
-Từ \(f(x)=x^2\), cho \(g(x)=f(x)-2\). Đỉnh g ở đâu?
+
+<!-- SLM_EXERCISE_REF: THPT-TOP05-KFT09; COLLECTION: TOPIC:CD05:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-\((0;-2)\), và điểm \((1;1)\) thành \((1;-1)\).
-
-Nếu nói dịch ngang, hãy xem x có bị thay trong f không; làm lại Bài 18 và Bài 19 trong phần Luyện tập.
 
 </details>
 
@@ -369,13 +340,10 @@ Chẳng hạn, từ parabol \(f(x)=x^2\) có đỉnh \((0;0)\), hàm \(g(x)=f(x-
 
 **Vận dụng**
 
-\(g(x)=(x+2)^2\) dịch parabol \(y=x^2\) thế nào?
+
+<!-- SLM_EXERCISE_REF: THPT-TOP05-KFT10; COLLECTION: TOPIC:CD05:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-Dịch trái 2, đỉnh \((-2;0)\), vì \(x+2=0\) tại \(x=-2\).
-
-Nếu dịch phải vì dấu+, tìm x để đối số bằng0; làm lại Bài 20 và Bài 21 trong phần Luyện tập.
 
 </details>
 
@@ -397,13 +365,10 @@ Chẳng hạn, \(f(x)=x^2+x\): \(-f(x)=-x^2-x\) trong khi \(f(-x)=x^2-x\). Tại
 
 **Vận dụng**
 
-Với \(f(x)=x^2-2x\), tính \(f(-x)\).
+
+<!-- SLM_EXERCISE_REF: THPT-TOP05-KFT11; COLLECTION: TOPIC:CD05:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-\(x^2+2x\), là ảnh qua trục Oy.
-
-Nếu đổi dấu toàn biểu thức, đó là phản xạ Ox; làm lại Bài 22 và Bài 23 trong phần Luyện tập.
 
 </details>
 
@@ -429,13 +394,10 @@ Chẳng hạn, đặt \(f(x)=|x|\) và \(h(x)=-2|x|+3\). Với \(x=2\), điểm 
 
 **Vận dụng**
 
-So sánh \(g(x)=\frac12\lvert x\rvert\) với \(f(x)=\lvert x\rvert\) tại \(x=4\).
+
+<!-- SLM_EXERCISE_REF: THPT-TOP05-KFT12; COLLECTION: TOPIC:CD05:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-\(g(4)=2\), \(f(4)=4\), co đứng một nửa.
-
-Nếu kết luận co ngang, giữ \(x=4\) và so hai tung độ; làm lại Bài 24 và Bài 25 trong phần Luyện tập.
 
 </details>
 
@@ -457,13 +419,10 @@ Xét ví dụ: \(f(x)=\lvert x\rvert\), \(g(x)=f(2x)=2\lvert x\rvert\). Cùng m�
 
 **Vận dụng**
 
-Cho \(f(x)=\sqrt x\), \(g(x)=f(3x)\). Tìm miền D của g và x khi \(g(x)=2\).
+
+<!-- SLM_EXERCISE_REF: THPT-TOP05-KFT13; COLLECTION: TOPIC:CD05:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-\(D=[0;+\infty)\), \(3x=4\Rightarrow x=\frac43\); so với f đạt \(y=2\) ở \(x=4\).
-
-Nếu nhận giãn ngang 3, dùng \(u=3x\Rightarrow x=\frac u3\); làm lại Bài 26 và Bài 27 trong phần Luyện tập.
 
 </details>
 
@@ -485,13 +444,10 @@ Chẳng hạn, \(f(x)=x-1\): \(\lvert f(x)\rvert=\lvert x-1\rvert\) có đỉnh 
 
 **Vận dụng**
 
-Cho \(f(x)=x^2-1\), tính \(\lvert f(0)\rvert\) và \(f(\lvert0\rvert)\).
+
+<!-- SLM_EXERCISE_REF: THPT-TOP05-KFT14; COLLECTION: TOPIC:CD05:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-\(\lvert-1\rvert=1\), còn \(f(0)=-1\).
-
-Nếu gán hai hàm bằng nhau với mọi x, dùng \(x=0\) làm phản ví dụ; làm lại Bài 28 và Bài 29 trong phần Luyện tập.
 
 </details>
 
@@ -519,13 +475,10 @@ Chẳng hạn, \(f(x)=x^2\), \(g(x)=2f(x-1)+3\) có đỉnh \((1;3)\), \(g(0)=5\
 
 **Vận dụng**
 
-\(g(x)=-f(x+2)+1\) với \(f(x)=x^2\) có đỉnh và hướng mở thế nào?
+
+<!-- SLM_EXERCISE_REF: THPT-TOP05-KFT15; COLLECTION: TOPIC:CD05:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-\(g(x)=-(x+2)^2+1\), đỉnh \((-2;1)\), mở xuống.
-
-Nếu đọc \(x+2\) là dịch phải, tìm x làm \(x+2=0\); làm lại Bài 30, Bài 31 và Bài 36 trong phần Luyện tập.
 
 </details>
 
@@ -551,13 +504,10 @@ Chẳng hạn, hàm từng đoạn \(f(x)=2\) khi \(x\le1\), còn \(f(x)=x+3\) k
 
 **Vận dụng**
 
-Cho \(f(x)=0\) nếu \(x\le0\) và \(f(x)=x+2\) nếu \(x>0\). Có bước nhảy tại 0 không?
+
+<!-- SLM_EXERCISE_REF: THPT-TOP05-KFT16; COLLECTION: TOPIC:CD05:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-Có. Chấm đặc \((0;0)\) thuộc đồ thị vì nhánh trái nhận \(x=0\), nên \(f(0)=0\). Chấm rỗng \((0;2)\) chỉ đánh dấu vị trí nhánh phải tiến tới khi x tiến đến 0 từ bên phải; nó **không thuộc đồ thị**, vì nhánh phải chỉ nhận \(x>0\). Hai độ cao khác nhau; bước nhảy hướng lên có độ lớn \(2-0=2\) đơn vị.
-
-Nếu tính \(f(0)=2\), em đã dùng nhầm nhánh \(x>0\). Hãy kiểm xem 0 thỏa điều kiện của nhánh nào, rồi đặt chấm đặc tại đúng giá trị \(f(0)\). Làm lại Bài 32, Bài 33 và Bài 37 trong phần Luyện tập.
 
 </details>
 
@@ -583,13 +533,10 @@ Chẳng hạn, \(P(q)=-(q-4)^2+16\) (triệu đồng) với \(q\in\{5;6\}\). Đ�
 
 **Vận dụng**
 
-\(Q(t)=(t-3)^2+2\) trên \(t\in[5;7]\); giá trị nhỏ nhất là bao nhiêu?
+
+<!-- SLM_EXERCISE_REF: THPT-TOP05-KFT17; COLLECTION: TOPIC:CD05:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-\(t\ge5\), nên giá trị nhỏ nhất \(Q(5)=6\); không chọn \(Q(3)=2\) vì ngoài miền.
-
-Nếu vẫn chọn đỉnh không hợp lệ, viết lại tập khả thi và thử các biên; làm lại Bài 34, Bài 35 và Bài 38 trong phần Luyện tập.
 
 </details>
 

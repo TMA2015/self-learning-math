@@ -36,39 +36,39 @@ Chín câu dưới đây giúp em ôn lại từ dữ liệu thô đến bảng 
 
 <!-- REUSE_PUBLIC: THPT-G10-B12-P01 NO_MASTERY NOT_RD1 -->
 
-**Câu 1.** Số đúng \(\bar a=80\), dùng số gần đúng \(a=78\). Tính sai số tương đối theo phần trăm.
+<!-- SLM_EXERCISE_REF: THPT-G10-B12-P01; COLLECTION: TOPIC:CD22:SELF_CHECK -->
 
 <!-- REUSE_PUBLIC: THPT-G10-B13-P03 NO_MASTERY NOT_RD1 -->
 
-**Câu 2.** Mẫu \(1,1,3,3,5,7\). Mốt của mẫu là gì?
+<!-- SLM_EXERCISE_REF: THPT-G10-B13-P03; COLLECTION: TOPIC:CD22:SELF_CHECK -->
 
 <!-- REUSE_PUBLIC: THPT-G10-B14-P05 NO_MASTERY NOT_RD1 -->
 
-**Câu 3.** Độ dài (cm) của 4 vật: \(5,7,7,9\). Tính phương sai và độ lệch chuẩn; ghi đúng đơn vị.
+<!-- SLM_EXERCISE_REF: THPT-G10-B14-P05; COLLECTION: TOPIC:CD22:SELF_CHECK -->
 
 <!-- REUSE_PUBLIC: THPT-G11-B08-P03 NO_MASTERY NOT_RD1 -->
 
-**Câu 4.** Điểm [1,2,3,4,5,6,7,8,9,10] chia \([1;4)\),\([4;7)\),\([7;11)\). Bảng tần số?
+<!-- SLM_EXERCISE_REF: THPT-G11-B08-P03; COLLECTION: TOPIC:CD22:SELF_CHECK -->
 
 <!-- REUSE_PUBLIC: THPT-G11-B09-P02 NO_MASTERY NOT_RD1 -->
 
-**Câu 5.** Mẫu A: \([0;10)\to4\) | \([10;20)\to8\) | \([20;30)\to6\) | \([30;40)\to2\). Ước lượng trung vị bằng nội suy.
+<!-- SLM_EXERCISE_REF: THPT-G11-B09-P02; COLLECTION: TOPIC:CD22:SELF_CHECK -->
 
 <!-- REUSE_PUBLIC: THPT-G11-B09-P04 NO_MASTERY NOT_RD1 -->
 
-**Câu 6.** Mẫu A: \([0;10)\to4\) | \([10;20)\to8\) | \([20;30)\to6\) | \([30;40)\to2\). Tìm mốt ước lượng.
+<!-- SLM_EXERCISE_REF: THPT-G11-B09-P04; COLLECTION: TOPIC:CD22:SELF_CHECK -->
 
 <!-- REUSE_PUBLIC: THPT-G12-B09-P04 NO_MASTERY NOT_RD1 -->
 
-**Câu 7.** Một mẫu gốc có \(x_{\min}=13,\ x_{\max}=47\); bảng ghép lớp \([10;20)\) đến \([40;50)\) ở hai biên. So R gốc với R ghép nhóm.
+<!-- SLM_EXERCISE_REF: THPT-G12-B09-P04; COLLECTION: TOPIC:CD22:SELF_CHECK -->
 
 <!-- REUSE_PUBLIC: THPT-G12-B10-P04 NO_MASTERY NOT_RD1 -->
 
-**Câu 8.** Đơn vị dữ liệu là giờ. Đơn vị phương sai là gì?
+<!-- SLM_EXERCISE_REF: THPT-G12-B10-P04; COLLECTION: TOPIC:CD22:SELF_CHECK -->
 
 <!-- REUSE_PUBLIC: THPT-G12-B10-P08 NO_MASTERY NOT_RD1 -->
 
-**Câu 9.** Câu “\(s=16\,\mathrm{giờ}^2\)” khi \(s^2=16\,\mathrm{giờ}^2\) sai ở đâu?
+<!-- SLM_EXERCISE_REF: THPT-G12-B10-P08; COLLECTION: TOPIC:CD22:SELF_CHECK -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
 

@@ -23,17 +23,14 @@
     Khi giới hạn độ dài biểu diễn, ta phải chọn một số hữu hạn chữ số để **thay cho** giá trị đúng: kí hiệu trong bài dùng \(a\) là số gần đúng và \(\bar a\) là số đúng. Dấu \(\approx\) nói hai số gần nhau, không phải luôn bằng nhau.
 
 
-    **Em vận dụng.** Cho số đúng \(\bar a=1/3\), dùng số gần đúng \(a=0{,}33\). Em viết quan hệ bằng kí hiệu nào, và vì sao không viết dấu bằng?
+    **Em vận dụng.**
 
     <span data-ped-first-try="1" data-thpt-first-try-id="THPT-G10-CHV-TRY01" hidden></span>
 
     ??? question "Đối chiếu"
 
-        <div class="thpt-r4-first-try-answer">
-        <p><strong>Đối chiếu kết quả:</strong> \(a=0{,}33\) là số gần đúng; \(\bar a=1/3\) là số đúng; viết \(0{,}33\approx1/3\), không viết bằng.</p>
-        <p><strong>Giải thích vì sao:</strong> \(0{,}33=33/100\ne1/3\). Việc cắt độ chính xác biểu diễn tạo ra số gần đúng dù cách tính là hợp lệ.</p>
+        <span data-slm-exercise-ref="THPT-G10-CHV-TRY01" hidden></span>
         <p><strong>Nếu chưa làm được:</strong> Đọc lại giải thích số đúng và số gần đúng trong §1.2, rồi <a href="../luyen-tap/?item=THPT-G10-B12-P04">thử câu cùng kiến thức trong Core/Luyện tập</a>.</p>
-        </div>
 
 
     #### Độ chính xác không phải sai số thực
@@ -52,18 +49,14 @@
 
     Khi thiếu \(\bar a\), chỉ lập khoảng và viết bất đẳng thức \(\Delta_a\le d\). Không được tự thay bằng dấu bằng.
 
-    **Em vận dụng.** Máy báo \(a=8{,}4\,\mathrm{cm}\), độ chính xác \(d=0{,}3\,\mathrm{cm}\). Số đúng \(\bar a\) thuộc khoảng nào? Có chắc \(\Delta_a=0{,}3\,\mathrm{cm}\) không?
+    **Em vận dụng.**
 
     <span data-ped-first-try="1" data-thpt-first-try-id="THPT-G10-CHV-TRY02" hidden></span>
 
     ??? question "Đối chiếu"
 
-        <div class="thpt-r4-first-try-answer">
-        <p><strong>Đối chiếu kết quả:</strong> \(\bar a\in[8{,}1;8{,}7]\,\mathrm{cm}\). Chỉ chắc \(\Delta_a\le0{,}3\,\mathrm{cm}\), không chắc bằng.</p>
-        <p><strong>Giải thích vì sao:</strong> Lấy 8,4 trừ/cộng 0,3. Sai số có thể 0 nếu giá trị đúng đúng bằng 8,4; độ chính xác chỉ giới hạn trên.</p>
+        <span data-slm-exercise-ref="THPT-G10-CHV-TRY02" hidden></span>
         <p><strong>Nếu chưa làm được:</strong> Xem hình khoảng giá trị đúng tại §1.2 và công thức §2.2, rồi <a href="../luyen-tap/?item=THPT-G10-B12-C02">thử câu cùng kiến thức trong Core/Luyện tập</a>.</p>
-        </div>
-
 
 
     <a id="HELP-G10-B12-01" aria-hidden="true"></a>
@@ -81,18 +74,14 @@
     Để đánh giá mức sai số so với cỡ số gần đúng, ta lấy độ lệch tuyệt đối **chia cho \(|a|\)** theo KNTT. Nếu chỉ biết \(\Delta_a\le d\), chỉ có cận trên tỉ lệ chứ chưa biết tỉ lệ thực. Điều này giải thích cả mẫu số lẫn dấu bất đẳng thức.
 
 
-    **Em vận dụng.** Đo quãng đường \(a=150\,\mathrm m\), sai số tuyệt đối không vượt quá \(d=3\,\mathrm m\). Hãy tính cận trên của sai số tương đối và phân biệt dấu \(=\) với \(\le\).
+    **Em vận dụng.**
 
     <span data-ped-first-try="1" data-thpt-first-try-id="THPT-G10-CHV-TRY03" hidden></span>
 
     ??? question "Đối chiếu"
 
-        <div class="thpt-r4-first-try-answer">
-        <p><strong>Đối chiếu kết quả:</strong> \(\delta_a\le3/150=0{,}02=2\%\), không thể kết luận \(\delta_a=2\%\).</p>
-        <p><strong>Giải thích vì sao:</strong> Ta đang so giới hạn sai số 3 m với số gần đúng 150 m. Sai số thực có thể nhỏ hơn 3 m; cần giữ dấu \(\le\).</p>
+        <span data-slm-exercise-ref="THPT-G10-CHV-TRY03" hidden></span>
         <p><strong>Nếu chưa làm được:</strong> Đọc lại điều kiện mẫu số và cận sai số tương đối trong §2.2, rồi <a href="../luyen-tap/?item=THPT-G10-B12-P06">thử câu cùng kiến thức trong Core/Luyện tập</a>.</p>
-        </div>
-
 
 
     <a id="HELP-G10-B12-02" aria-hidden="true"></a>
@@ -110,17 +99,15 @@
     Làm tròn đến một hàng là chọn giá trị gần số ban đầu nhất theo bội của đơn vị hàng đó; chênh lệch là cái giá của sự giản lược. Nếu số ban đầu **được biết chính xác** và làm tròn gần nhất tới bước h, sai số quy tròn không vượt quá h/2; điều đó không biến thành độ chính xác của một phép đo khác.
 
 
-    **Em vận dụng.** Làm tròn số đúng \(7{,}346\) tới hàng phần trăm. Tìm số quy tròn và sai số tuyệt đối của phép làm tròn.
+    **Em vận dụng.**
 
     <span data-ped-first-try="1" data-thpt-first-try-id="THPT-G10-CHV-TRY04" hidden></span>
 
     ??? question "Đối chiếu"
 
-        <div class="thpt-r4-first-try-answer">
-        <p><strong>Đối chiếu kết quả:</strong> Số quy tròn là \(7{,}35\); sai số là \(|7{,}35-7{,}346|=0{,}004\).</p>
-        <p><strong>Giải thích vì sao:</strong> Giữ hai chữ số thập phân, chữ số kế tiếp 6 làm tăng hàng phần trăm. Sai số 0,004 nhỏ hơn 0,005 (nửa đơn vị hàng phần trăm).</p>
+        <span data-slm-exercise-ref="THPT-G10-CHV-TRY04" hidden></span>
         <p><strong>Nếu chưa làm được:</strong> Ôn quy tắc hàng quy tròn tại §2.3, rồi <a href="../luyen-tap/?item=THPT-G10-B12-P02">thử câu cùng kiến thức trong Core/Luyện tập</a>.</p>
-        </div>
+
 
     ### 1.3. Thực hành máy tính cầm tay — tự nhập, đọc và kiểm
 
@@ -135,17 +122,13 @@
 
     **Nếu không có phím căn bậc ba:** tính \(\sqrt[3]{11}\) qua chức năng \(11^{(1/3)}\) với ngoặc quanh \(1/3\). Không gõ phép chia \(11/3\). Với từng model, hãy đọc kí hiệu phím thực tế hoặc tài liệu kèm máy; không đoán thao tác.
 
-    **Em vận dụng — phải thao tác trên máy trước khi mở đối chiếu.** Tính \(\sqrt[3]{11}\) và ghi số gần đúng đến hàng phần nghìn sao cho sai số không vượt quá \(0{,}0005\). Hãy mô tả cách nhập và vì sao không dùng \(11/3\).
+    **Em vận dụng — phải thao tác trên máy trước khi mở đối chiếu.**
 
     <span data-ped-first-try="1" data-thpt-first-try-id="THPT-G10-CHV-TRY-CALC-R01" data-outcome-id="G10-B12-CALCULATOR" data-thpt-help-ref="HELP-G10-B12-CALC-01" hidden></span>
 
     ??? question "Đối chiếu sau khi đã tự thao tác"
 
-        **Kết quả:** \(\sqrt[3]{11}\approx2{,}223980090\ldots\), làm tròn được \(2{,}224\). Sai số khoảng \(0{,}00001991<0{,}0005\); có thể chứng minh bằng \(2{,}2235^3<11<2{,}2245^3\).
-
-        **Vì sao:** Căn bậc ba là lũy thừa mũ \(1/3\), không phải phép chia cho 3. Chỉ có thể ghi đã thực hành máy khi đã thật sự nhập, đọc và quy tròn.
-
-        **Nếu nhầm:** Tự mở khung Kiểm lỗi ngay bên dưới, rồi chọn bộ số mới trong Luyện tập; không dùng kết quả vừa xem làm chứng cứ độc lập.
+        <span data-slm-exercise-ref="THPT-G10-CHV-TRY-CALC-R01" hidden></span>
 
 
     <a id="HELP-G10-B12-CALC-01" aria-hidden="true"></a>

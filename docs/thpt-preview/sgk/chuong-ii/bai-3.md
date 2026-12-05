@@ -20,13 +20,13 @@
 
     Dạng tổng quát là \(ax+by<c\), \(ax+by\le c\), \(ax+by>c\) hoặc \(ax+by\ge c\), với \(a,b,c\in\mathbb R\) và \(a,b\) không đồng thời bằng 0. Mỗi ẩn chỉ xuất hiện ở bậc nhất; tích \(xy\) không phải hạng tử bậc nhất.
 
-    **Vận dụng.** Trong ba biểu thức (a) \(2x-3y<6\); (b) \(xy\le6\); (c) \(0x+0y\le4\), biểu thức nào là bất phương trình bậc nhất hai ẩn? Giải thích.
+    **Vận dụng.**
 
     <span data-ped-first-try="1" data-thpt-first-try-id="THPT-G10-CHII-TRY01" data-outcome-id="G10-B03-LINEAR_INEQUALITY" data-thpt-help-ref="HELP-G10-B03-02" hidden></span>
 
     ??? question "Em đã tự làm? Mở lời giải để đối chiếu"
 
-        **Chỉ (a)** đúng dạng vì các biến ở bậc nhất và hai hệ số \(2,-3\) không đồng thời bằng 0. (b) chứa tích \(xy\); (c) có cả hai hệ số bằng 0. Nếu nhầm, quay lại điều kiện trong khung “Kiến thức cần nhớ”.
+        <span data-slm-exercise-ref="THPT-G10-CHII-TRY01" hidden></span>
 
     ### 1.2. Ví dụ trực quan
 
@@ -42,43 +42,43 @@
 
     Chỉ cần **thế hai số vào một bất phương trình**, em biết phương án nào được nhận. Đây cũng là cách kiểm tra một điểm trên hình: tọa độ của điểm chính là một cặp giá trị \((x,y)\).
 
-    **Vận dụng.** Với \(x+2y\le6\), trong \(A(2,2)\), \(B(3,2)\), \(C(0,0)\), những điểm nào là nghiệm? Điểm nào nằm đúng trên đường biên?
+    **Vận dụng.**
 
     <span data-ped-first-try="1" data-thpt-first-try-id="THPT-G10-CHII-TRY02" data-outcome-id="G10-B03-POINT_TEST" data-thpt-help-ref="HELP-G10-B03-01" hidden></span>
 
     ??? question "Mở đáp án sau khi tự kiểm tra"
 
-        **A và C** là nghiệm. A nằm trên biên vì \(2+2\cdot2=6\); B không là nghiệm vì \(3+2\cdot2=7>6\). C nằm trong miền vì \(0\le6\).
+        <span data-slm-exercise-ref="THPT-G10-CHII-TRY02" hidden></span>
 
     Để vẽ miền nghiệm, thay dấu bất phương trình bằng dấu bằng để tìm đường biên. Dấu \(\le,\ge\) lấy biên (nét liền), dấu \(<,>\) không lấy biên (nét đứt). Dùng một điểm không nằm trên biên để xác định nửa mặt phẳng cần giữ.
 
-    **Vận dụng.** Với \(3x+y<6\), đường biên là gì, vẽ nét liền hay nét đứt? Điểm \((2,0)\) có thuộc miền nghiệm không?
+    **Vận dụng.**
 
     <span data-ped-first-try="1" data-thpt-first-try-id="THPT-G10-CHII-TRY03" data-outcome-id="G10-B03-BOUNDARY" data-thpt-help-ref="HELP-G10-B03-02" hidden></span>
 
     ??? question "Em đã tự làm? Mở đối chiếu"
 
-        Đường biên là \(3x+y=6\), phải vẽ **nét đứt**. \((2,0)\) cho \(3\cdot2+0=6\), không thỏa \(<6\); đó là điểm trên đường biên **không được lấy**.
+        <span data-slm-exercise-ref="THPT-G10-CHII-TRY03" hidden></span>
 
     Nếu biến đổi bất phương trình để cô lập \(y\), khi nhân hoặc chia hai vế cho số âm phải đổi chiều dấu bất phương trình. Sau đó thử một điểm cụ thể để kiểm tra lại.
 
-    **Vận dụng.** Biến đổi \(3x-y<3\) về điều kiện theo \(y\). Biên có được lấy không? Gốc \(O(0,0)\) có thuộc miền nghiệm không?
+    **Vận dụng.**
 
     <span data-ped-first-try="1" data-thpt-first-try-id="THPT-G10-CHII-TRY04" data-outcome-id="G10-B03-HALFPLANE" data-thpt-help-ref="HELP-G10-B03-02" hidden></span>
 
     ??? question "Mở lời giải sau khi tự làm"
 
-        \(3x-y<3\iff -y<3-3x\iff y>3x-3\). **Không lấy biên** vì dấu nghiêm ngặt. Tại \(O\): \(0<3\) đúng, nên \(O\) là nghiệm.
+        <span data-slm-exercise-ref="THPT-G10-CHII-TRY04" hidden></span>
 
     Trong bài toán thực tế, lấy mức tiêu hao của từng sản phẩm nhân với số lượng tương ứng, cộng lại và so sánh với giới hạn. Nếu đếm sản phẩm, số lượng phải là số nguyên không âm.
 
-    **Vận dụng.** Công việc A cần 4 phút/sản phẩm, B cần 6 phút/sản phẩm, tổng thời gian không quá 120 phút. Viết điều kiện cho số sản phẩm \(x,y\) rồi kiểm \((10,10)\).
+    **Vận dụng.**
 
     <span data-ped-first-try="1" data-thpt-first-try-id="THPT-G10-CHII-TRY05" data-outcome-id="G10-B03-MODELING" data-thpt-help-ref="HELP-G10-B03-01" hidden></span>
 
     ??? question "Mở đáp án sau khi tự làm"
 
-        Điều kiện là \(4x+6y\le120\), \(x,y\in\mathbb Z_{\ge0}\) nếu đếm sản phẩm rời rạc. Thay \(x=y=10\) được \(4\cdot10+6\cdot10=100\le120\), nên phương án hợp lệ.
+        <span data-slm-exercise-ref="THPT-G10-CHII-TRY05" hidden></span>
 
     ### 1.3. Thuật ngữ, kiến thức và kỹ năng
 

@@ -57,16 +57,12 @@ Xét \(f(x)=-2x+5\) trên \(\mathbb R\). Với bất kỳ \(x_1&lt;x_2\), ta có
 
 **Lời giải:** Với \(x_1&lt;x_2\), ta có \(x_2^3-x_1^3=(x_2-x_1)(x_2^2+x_1x_2+x_1^2)\). Thừa số thứ nhất dương. Thừa số thứ hai bằng \((x_2+\frac{x_1}{2})^2+\frac{3x_1^2}{4}\), không âm và chỉ bằng 0 khi \(x_1=x_2=0\), trái với \(x_1&lt;x_2\). Do đó hiệu hai lập phương dương. Suy ra \(f(x_2)-f(x_1)&lt;0\) với mọi cặp, nên f nghịch biến. Thử hai số riêng lẻ chưa đủ.
 
-**Vận dụng** \(f(x)=3x-1\) đồng biến hay nghịch biến trên \(\mathbb R\)? Hãy giải thích bằng hai giá trị \(x_1&lt;x_2\).
+**Vận dụng**
+
+
+<!-- SLM_EXERCISE_REF: THPT-TOP10-KFT01; COLLECTION: TOPIC:CD10:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-\(f(x_2)-f(x_1)=3(x_2-x_1)>0\), nên hàm đồng biến trên \(\mathbb R\). Nếu em chỉ thế hai giá trị cụ thể, hãy quay lại điều kiện **với mọi** cặp \(x_1&lt;x_2\) trong khoảng.
-
-
-**Kiểm lỗi**
-
-Nếu em kết luận chiều biến thiên từ hai điểm mẫu, đọc lại **Kiến thức 1.1** và giải **Bài 1** rồi **Bài 2**. Với mọi \(x_1&lt;x_2\) trong cùng khoảng, phải kiểm dấu hiệu hai giá trị hoặc dấu đạo hàm, không chỉ quan sát hình.
 
 </details>
 
@@ -84,16 +80,12 @@ Chẳng hạn, \(f(x)=x^2\) có \(f'(x)=2x\). Ở phía trái 0, đạo hàm âm
 
 **Lời giải:** \(D=\mathbb R\); \(f'=3(x^2-2)\), bằng 0 ở \(\pm\sqrt2\), dương khi \(|x|>\sqrt2\), âm khi \(|x|&lt;\sqrt2\). Hàm đồng biến trên \((-\infty;-\sqrt2)\) và \((\sqrt2;+\infty)\), nghịch biến trên \((-\sqrt2;\sqrt2)\). Để lập bảng dấu, đặt hai nghiệm theo thứ tự tăng dần; vì \(3(x^2-2)\) là tam thức có hệ số đầu dương, dấu lần lượt là dương, âm, dương.
 
-**Vận dụng** \(f(x)=x^3\) có tăng nghiêm ngặt trên \(\mathbb R\) không? Vì sao \(f'(0)=0\) không bác bỏ điều đó?
+**Vận dụng**
+
+
+<!-- SLM_EXERCISE_REF: THPT-TOP10-KFT02; COLLECTION: TOPIC:CD10:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-Có. Với \(x_1&lt;x_2\) thì \(x_1^3&lt;x_2^3\); đạo hàm \(3x^2\ge0\) và chỉ bằng 0 tại một điểm, không tạo ra đoạn hằng. Nếu em gán mọi nghiệm \(f'=0\) thành cực trị, hãy lập dấu đạo hàm **hai phía** điểm ấy.
-
-
-**Kiểm lỗi**
-
-Nếu em gán mọi nghiệm \(f'=0\) thành cực trị hoặc quên các khoảng đổi dấu, đọc **Kiến thức 1.2**, làm **Bài 3** và **Bài 5**. Lập trục dấu \(f'\), phân biệt một điểm dừng với khoảng tăng/giảm.
 
 </details>
 
@@ -111,16 +103,12 @@ Vì thế, khi khảo sát một hàm số, ta luôn tìm miền trước, rồi
 
 **Lời giải:** \(D=\mathbb R\setminus\{3\}\), \(g'=-\frac4{(x-3)^2}&lt;0\). Hàm giảm trên \((-\infty;3)\) và \((3;\infty)\) riêng biệt, không nối kết luận qua điểm \(x=3\) không xác định.
 
-**Vận dụng** \(g(x)=\sqrt{x-1}\) có miền xác định nào? Có thể nói hàm tăng trên miền đó không?
+**Vận dụng**
+
+
+<!-- SLM_EXERCISE_REF: THPT-TOP10-KFT03; COLLECTION: TOPIC:CD10:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-Điều kiện \(x-1\ge0\) cho miền \([1;+\infty)\). Trên \((1;+\infty)\), \(g'(x)=\dfrac1{2\sqrt{x-1}}>0\); từ giá trị ở biên \(x=1\), ta vẫn có thể nói hàm tăng trên \([1;+\infty)\). Nếu em ghi miền \(\mathbb R\), hãy kiểm điều kiện tồn tại của căn trước.
-
-
-**Kiểm lỗi**
-
-Nếu em kết luận nghịch biến trên toàn tập rời nhau hoặc dùng đạo hàm tại điểm cấm, đọc **Kiến thức 1.3**, làm **Bài 6** rồi **Bài 8**. Trước tiên tách miền thành các khoảng hợp lệ.
 
 </details>
 
@@ -142,18 +130,12 @@ Chẳng hạn, \(f=x^3-3x\): \(f'=3(x-1)(x+1)\), dương \(x&lt;-1\), âm \(-1&l
 
 **Lời giải:** \(f'=-4x(x^2-2)\), có mốc \(-\sqrt2;\ 0;\ \sqrt2\) với dấu +,−,+,−. Cực đại tại \(x=\pm\sqrt2\), giá trị4; cực tiểu tại \(x=0\), giá trị0. Đổi dấu \(f'\) mới quyết định loại cực trị.
 
-**Vận dụng** \(f=x^2\) có cực tiểu ở đâu?
+**Vận dụng**
+
+
+<!-- SLM_EXERCISE_REF: THPT-TOP10-KFT04; COLLECTION: TOPIC:CD10:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-\(x=0\), f' đổi âm→dương, \(f(0)=0\).
-
-Nếu chỉ giải \(f'=0\), lập bảng dấu qua nghiệm.
-
-
-**Kiểm lỗi**
-
-Nếu em chỉ giải \(f'=0\) mà không xét dấu trái/phải điểm tới hạn, đọc **Kiến thức 1.4**, làm **Bài 9** và **Bài 12**. Dấu \(+\to-\) cho cực đại, \(-\to+\) cho cực tiểu.
 
 </details>
 
@@ -171,18 +153,12 @@ Chẳng hạn, \(f=x^3\): \(f'=3x^2\ge0\), không đổi dấu qua0 nên không 
 
 **Lời giải:** \(f'=5x^4>0\) ở mọi \(x\ne0\) nên f vẫn tăng qua 0, không có cực trị. Tiếp tuyến ngang riêng lẻ không đủ để kết luận.
 
-**Vận dụng** \(f=x^4\) có cực tiểu tại0 không?
+**Vận dụng**
+
+
+<!-- SLM_EXERCISE_REF: THPT-TOP10-KFT05; COLLECTION: TOPIC:CD10:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-Có, \(f'=4x^3\) đổi âm→dương ở0; \(f(0)=0\).
-
-Nếu bỏ điểm gấp khúc |x|, bổ sung điểm f không khả vi nhưng có giá trị.
-
-
-**Kiểm lỗi**
-
-Nếu em nghĩ có \(f'=0\) chắc chắn có cực trị hoặc bỏ điểm không khả vi, đọc **Kiến thức 1.5**, làm **Bài 14** và **Bài 16**. Đối chiếu \(|x|\) với \(x^5\) quanh 0.
 
 </details>
 
@@ -200,18 +176,12 @@ Chẳng hạn, \(s(t)=t^2-4t\), \(t\ge0\): \(v=2t-4\), âm t&lt;2, 0 tại2, dư
 
 **Lời giải:** \(v=3t(t-2)&lt;0\) trên \((0;2)\), \(a=6t-6\). Trên \((0;1)\), v và a cùng âm nên \(|v|\) tăng; trên \((1;2)\), chúng trái dấu nên \(|v|\) giảm.
 
-**Vận dụng** \(s(t)=t^2\), t>0, tọa độ tăng hay giảm?
+**Vận dụng**
+
+
+<!-- SLM_EXERCISE_REF: THPT-TOP10-KFT06; COLLECTION: TOPIC:CD10:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-\(v=2t>0\) nên tăng.
-
-Nếu nhìn s âm hay dương để đo chiều, thay bằng dấu s'.
-
-
-**Kiểm lỗi**
-
-Nếu em dùng dấu tọa độ \(s(t)\) để kết luận chiều chuyển động, đọc **Kiến thức 1.6**, làm **Bài 17** và **Bài 18**. Xét vận tốc có hướng \(v=s'\), còn tốc độ là \(|v|\).
 
 </details>
 
@@ -233,18 +203,12 @@ Chẳng hạn, \(f=x^3-3x\) trên ℝ có cực đại địa phương 2 tại�
 
 **Lời giải:** \(f'=4x(x^2-1)\) đổi dấu + sang − tại 0 nên \(f(0)=0\) cực đại địa phương. Nhưng \(f\to+\infty\) khi \(|x|\to\infty\) nên không có GTLN; GTNN=−1 tại ±1 vì \(f=(x^2-1)^2-1\).
 
-**Vận dụng** Hàm \(f=x^2\) trên ℝ có GTNN không, GTLN không?
+**Vận dụng**
+
+
+<!-- SLM_EXERCISE_REF: THPT-TOP10-KFT07; COLLECTION: TOPIC:CD10:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-GTNN bằng 0 tại \(x=0\); không có GTLN vì \(x^2\to\infty\).
-
-Nếu nói cực đại 2 là GTLN của hàm bậc ba, thử x=10.
-
-
-**Kiểm lỗi**
-
-Nếu em lấy cực đại địa phương làm GTLN trên toàn miền vô hạn, đọc **Kiến thức 2.1**, làm **Bài 19** và **Bài 21**. So cả biên và hành vi ở xa; muốn có GTLN phải có điểm thực sự đạt.
 
 </details>
 
@@ -266,18 +230,12 @@ Xét ví dụ: \(f=x^2-2x\) trên \([0;3]\) là đa thức liên tục nên tồ
 
 **Lời giải:** Đa thức liên tục trên đoạn đóng nên đạt min/max. \(f=(x+1)^2+4\), f(−3)=8, f(−1)=4, f(2)=13. GTNN4 tại −1, GTLN13 tại 2; phải so ứng viên.
 
-**Vận dụng** \(f=x^2\) trên \([-1;2]\) có GTLN?
+**Vận dụng**
+
+
+<!-- SLM_EXERCISE_REF: THPT-TOP10-KFT08; COLLECTION: TOPIC:CD10:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-Có, GTLN4 tại2 và GTNN bằng 0 tại \(x=0\).
-
-Nếu miền mở, thử xét f=x trên \((0;1)\) không đạt cận1.
-
-
-**Kiểm lỗi**
-
-Nếu em áp dụng định lí GTLN/GTNN cho miền hở hoặc không liên tục, đọc **Kiến thức 2.2**, làm **Bài 22** và **Bài 24**. Điều kiện đủ quen thuộc là **liên tục trên đoạn đóng hữu hạn**.
 
 </details>
 
@@ -301,18 +259,12 @@ Chẳng hạn, \(f=x^3-3x\) trên \([0;2]\), \(f'=3x^2-3\)⇒ \(x=1\) trong đo�
 
 **Lời giải:** \(f'=2x-4=0\) tại2; so \(f(-1)=11\), \(f(2)=2\), \(f(5)=11\). GTNN2 tại2, GTLN11 tại cả −1 và5. Không bỏ qua đầu đoạn.
 
-**Vận dụng** \(f=x^2-4x\) trên \([0;3]\), GTNN?
+**Vận dụng**
+
+
+<!-- SLM_EXERCISE_REF: THPT-TOP10-KFT09; COLLECTION: TOPIC:CD10:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-\(f'=2x-4=0\) tại2: \(f(0)=0,\ f(2)=-4,\ f(3)=-3\)⇒GTNN−4 tại2.
-
-Nếu thấy nghiệm đạo hàm nằm ngoài đoạn, bỏ ứng viên ấy.
-
-
-**Kiểm lỗi**
-
-Nếu em chỉ kiểm nghiệm \(f'=0\) mà bỏ hai đầu đoạn hoặc điểm không khả vi, đọc **Kiến thức 2.3**, làm **Bài 28** và **Bài 29**. Ghi đủ các giá trị ứng viên rồi so sánh.
 
 </details>
 
@@ -330,18 +282,12 @@ Chẳng hạn, \(f=1-(x-2)^2\) trên \((0;3)\) có GTLN1 tại \(x=2\) (nội mi
 
 **Lời giải:** \(f=\frac14-(x-\frac12)^2\) đạt GTLN \(\frac14\) tại \(x=\frac12\). Với \(x\in(0;1)\) thì \(f>0\) nhưng \(f\to0\) ở hai biên bị loại, nên không có GTNN; cận dưới0 không đạt.
 
-**Vận dụng** \(g(x)=-x\) trên \((0;1)\) có GTLN bằng 0 không?
+**Vận dụng**
+
+
+<!-- SLM_EXERCISE_REF: THPT-TOP10-KFT10; COLLECTION: TOPIC:CD10:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-Không, vì \(g\to0\) khi \(x\to0^+\) nhưng \(x=0\) bị loại.
-
-Nếu ghi GTLN là cận không đạt, hãy hỏi có \(x\in D\) sao cho f(x)=cận không.
-
-
-**Kiểm lỗi**
-
-Nếu em gọi một cận tiến tới nhưng không đạt là GTLN/GTNN, đọc **Kiến thức 2.4**, làm **Bài 30** và **Bài 32**. Hỏi rõ có tồn tại \(x\) trong miền để \(f(x)\) bằng cận không.
 
 </details>
 
@@ -359,18 +305,12 @@ Chẳng hạn, Lợi ích \(P(x)=-(x-4)^2+10\) với \(x\in[0;3]\) không đạt
 
 **Lời giải:** \(A'=10-2x&lt;0\) trên \([7;9]\), nên A giảm: GTLN A(7)=21, GTNN A(9)=9. Nghiệm không ràng buộc \(x=5\) bị loại vì không thuộc miền.
 
-**Vận dụng** Với \(f=-(x-5)^2\), \(x\in[0;2]\), x tối ưu?
+**Vận dụng**
+
+
+<!-- SLM_EXERCISE_REF: THPT-TOP10-KFT11; COLLECTION: TOPIC:CD10:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-\(x=2\), f(2)=−9; \(x=5\) không hợp lệ.
-
-Nếu nghiệm \(f'=0\) ngoài miền, kiểm đầu mút hợp lệ.
-
-
-**Kiểm lỗi**
-
-Nếu nghiệm tối ưu không thuộc miền ràng buộc nhưng vẫn được chọn, đọc **Kiến thức 2.5**, làm **Bài 33** và **Bài 34**. Trước khi đạo hàm cần chốt miền; nghiệm ngoài miền bị loại.
 
 </details>
 
@@ -388,16 +328,12 @@ Chẳng hạn, Chu vi hình chữ nhật 20 m, cạnh \(x\in(0;10)\), cạnh kia
 
 **Lời giải:** Gọi hai cạnh vuông góc dài \(x>0\), cạnh thứ ba \(24-2x>0\); \(0&lt;x&lt;12\). \(A=x(24-2x)=-2(x-6)^2+72\le72\) m², đạt khi \(x=6\) m, cạnh còn lại12 m. Phải mô hình đúng ba cạnh.
 
-**Vận dụng** Có 32 m hàng rào để rào ba cạnh của một mảnh vườn hình chữ nhật dựa vào tường thẳng (cạnh sát tường không cần rào). Hãy đặt biến là chiều dài cạnh song song tường, lập miền khả thi và tìm diện tích lớn nhất.
+**Vận dụng**
+
+
+<!-- SLM_EXERCISE_REF: THPT-TOP10-KFT12; COLLECTION: TOPIC:CD10:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-Gọi \(y\) (m) là chiều dài cạnh song song tường, \(x\) (m) là mỗi cạnh vuông góc. Vì chỉ rào ba cạnh, \(y+2x=32\), nên \(x=\frac{32-y}{2}\). Điều kiện \(x,y>0\) cho \(0&lt;y&lt;32\). Diện tích \(A(y)=\frac{y(32-y)}2=128-\frac12(y-16)^2\le128\). Dấu bằng xảy ra tại \(y=16\), \(x=8\), đều khả thi. Diện tích lớn nhất là \(128\ \text{m}^2\). Nếu viết \(2x+2y=32\), em đã tính thêm cạnh sát tường không cần rào.
-
-
-**Kiểm lỗi**
-
-Nếu em viết ràng buộc cho hình chữ nhật sát tường như phải rào đủ bốn cạnh, đọc **Kiến thức 2.6**, làm **Bài 35** và **Bài 37**. Vẽ rõ những cạnh dùng vật liệu, sau đó đưa diện tích về một biến.
 
 </details>
 
@@ -419,18 +355,12 @@ Xét ví dụ: \(f=\frac{2x+1}{x+3}\to2\) khi \(x\to\pm\infty\), nên \(y=2\) l�
 
 **Lời giải:** \(D=\mathbb R\setminus\{-5\}\). Chia tử mẫu cho x: \(f=\frac{3-\frac1x}{1+\frac5x}\to3\) khi \(x\to\pm\infty\). \(y=3\) là tiệm cận ngang; không dựa vào hằng −1.
 
-**Vận dụng** \(f=\frac{3x-2}{x+4}\) có TCN?
+**Vận dụng**
+
+
+<!-- SLM_EXERCISE_REF: THPT-TOP10-KFT13; COLLECTION: TOPIC:CD10:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-\(y=3\) khi \(x\to\pm\infty\).
-
-Nếu lấy hệ số hằng ở tử làm tiệm cận, chia cho x bậc cao nhất.
-
-
-**Kiểm lỗi**
-
-Nếu em nhầm hệ số tự do với tỉ số bậc cao nhất của phân thức, đọc **Kiến thức 3.1**, làm **Bài 39** và **Bài 41**. Tính giới hạn khi \(x\to\pm\infty\), rồi viết tiệm cận ngang \(y=L\).
 
 </details>
 
@@ -452,18 +382,12 @@ Chẳng hạn, \(f=\frac{x+1}{x-2}\), tại2 tử→3>0, mẫu âm phía trái/d
 
 **Lời giải:** \(D=\mathbb R\setminus\{-3\}\). Khi \(x\to-3\) từ hai phía, mẫu tiến0⁺ nên \(f\to+\infty\). Vì ít nhất một giới hạn một phía vô cực, \(x=-3\) là tiệm cận đứng.
 
-**Vận dụng** \(f=\frac1{x+1}\) có TCD ở đâu và hai phía?
+**Vận dụng**
+
+
+<!-- SLM_EXERCISE_REF: THPT-TOP10-KFT14; COLLECTION: TOPIC:CD10:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-\(x=-1\); trái −∞, phải+∞.
-
-Nếu viết \(\frac00\) rồi gọi đứng, thử phân tích và rút gọn.
-
-
-**Kiểm lỗi**
-
-Nếu em chỉ thấy mẫu bằng 0 mà không xét giới hạn một phía và dấu, đọc **Kiến thức 3.2**, làm **Bài 42** và **Bài 44**. Điểm tiệm cận đứng đòi giá trị hàm tiến vô cực từ ít nhất một phía trong miền.
 
 </details>
 
@@ -485,18 +409,12 @@ Chẳng hạn, \(f=\frac{x^2+1}{x-1}=x+1+\frac2{x-1}\); vì \(\frac2{x-1}\to0\) 
 
 **Lời giải:** \(D=\mathbb R\setminus\{2\}\); chia đa thức \(f=x+2+\frac7{x-2}\). Hiệu \(f-(x+2)\to0\) khi \(x\to\pm\infty\) nên y=x+2 là tiệm cận xiên; nêu giới hạn phần dư.
 
-**Vận dụng** \(f=\frac{x^2-x+2}{x}\), \(x\ne0\), TC xiên?
+**Vận dụng**
+
+
+<!-- SLM_EXERCISE_REF: THPT-TOP10-KFT15; COLLECTION: TOPIC:CD10:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-\(f=x-1+\frac2x\Rightarrow y=x-1\).
-
-Nếu chỉ tính a mà quên b, tiệm cận sẽ dịch sai.
-
-
-**Kiểm lỗi**
-
-Nếu em ghi \(y=ax\) nhưng bỏ hệ số dịch \(b\), đọc **Kiến thức 3.3**, làm **Bài 46** và **Bài 48**. Chia đa thức, chứng minh phần dư tiến về 0 tại vô cực.
 
 </details>
 
@@ -514,18 +432,12 @@ Chẳng hạn, \(f=\frac{x^2-4}{x-2}\), \(x\ne2\) ⇒ f=x+2 trên miền. Lim t�
 
 **Lời giải:** \(D=\mathbb R\setminus\{-5\}\). Với \(x\ne-5\), \(f=\frac{(x-5)(x+5)}{x+5}=x-5\), nên \(\lim_{x\to-5}f(x)=-10\) hữu hạn. Điểm \((-5;-10)\) là lỗ, không phải tiệm cận đứng; rút gọn không tạo lại giá trị f(−5).
 
-**Vận dụng** \(f=\frac{x^2-9}{x-3}\), có TCD \(x=3\)?
+**Vận dụng**
+
+
+<!-- SLM_EXERCISE_REF: THPT-G12-CHI-B03-C04; COLLECTION: TOPIC:CD10:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-Không, vì f=x+3 cho \(x\ne3\), giới hạn6.
-
-Nếu rút gọn nhưng tự gán f(3)=6, đã thay đổi hàm gốc.
-
-
-**Kiểm lỗi**
-
-Nếu em xem lỗ khử được như tiệm cận đứng hoặc tự điền điểm bị loại, đọc **Kiến thức 3.4**, làm **Bài 50** và **Bài 52**. Rút gọn chỉ có giá trị trên miền gốc, rồi mới xét giới hạn.
 
 </details>
 
@@ -543,18 +455,12 @@ Chẳng hạn, \(f=\frac1{\sqrt{x-1}}\) có \(D=(1;+\infty)\); khi \(x\to1^+\), 
 
 **Lời giải:** Mẫu căn phải dương nên \(D=(-\infty;5)\). Khi \(x\to5^-\) từ trong miền, \(f\to+\infty\), vậy \(x=5\) là tiệm cận đứng từ phía trái. Không xét phía \(x>5\) trong số thực.
 
-**Vận dụng** \(f=\frac1{\sqrt{x}}\) tại \(x=0\), phía nào xét TCD?
+**Vận dụng**
+
+
+<!-- SLM_EXERCISE_REF: THPT-G12-CHI-B03-P04; COLLECTION: TOPIC:CD10:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-Chỉ \(x\to0^+\); giới hạn +∞, \(x=0\) là TCD.
-
-Nếu viết giới hạn trái của f không có miền thực, đó là sai điều kiện.
-
-
-**Kiểm lỗi**
-
-Nếu em đòi giới hạn từ phía ngoài miền của một hàm có căn ở mẫu, đọc **Kiến thức 3.5**, làm **Bài 54** và **Bài 55**. Chỉ xét hướng đến điểm nằm trong miền xác định thực.
 
 </details>
 
@@ -572,20 +478,13 @@ Xét ví dụ: \(f=x+\frac1x\), \(x\ne0\): TCD \(x=0\) vì \(\frac1x\) vô cực
 
 **Lời giải:** \(D=\mathbb R\setminus\{-1\}\), \(f=x+1-\frac1{x+1}\). Vì \(\frac1{x+1}\) vô cực gần −1, TCD \(x=-1\); vì \(f-(x+1)\to0\) ở vô cực, tiệm cận xiên y=x+1.
 
-**Vận dụng** Quan sát hai hình sau (không cần biết trước biểu thức của hàm). Đọc phương trình đường tiệm cận đứng và đường tiệm cận ngang hoặc xiên của mỗi hình. Mô tả nhánh trái và nhánh phải khi tiến gần tiệm cận đứng.
-
 ![Hai đồ thị để đọc tiệm cận từ đường nét đứt và trục tọa độ](../../../assets/visuals/THPT_TOPIC10_ASYMPTOTE_READING_R01.svg)
 
-*Đọc hình:* Nét liền xanh lam là đồ thị; nét đứt biểu thị đường tiệm cận. Dùng vạch chia trên trục để đọc phương trình đường đứt. Hãy phân biệt nhánh đi lên hay xuống khi tiến sát đường đứng; không nối hai nhánh qua đường đó.
+**Vận dụng**
+
+<!-- SLM_EXERCISE_REF: THPT-TOP10-KFT18; COLLECTION: TOPIC:CD10:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-Cả hai hình có tiệm cận đứng \(x=0\). Khi \(x\to0^-\), nhánh trái đi xuống phía \(-\infty\); khi \(x\to0^+\), nhánh phải đi lên phía \(+\infty\). Ở hình A, đường đứt xanh lá nằm ngang, cắt trục tung ở 1, nên tiệm cận ngang \(y=1\). Hình B có đường đứt đi qua gốc và qua \((2;2)\), nên tiệm cận xiên \(y=x\). Kiểm bằng hai hàm dùng để vẽ: hình A là \(1+\frac1x\), hình B là \(x+\frac1x\), sai khác với đường ngang/xiên tương ứng đều bằng \(\frac1x\to0\) ở hai phía vô cực.
-
-
-**Kiểm lỗi**
-
-Nếu em nhầm đường xiên với đường ngang hoặc đọc hai nhánh liền nhau qua điểm cấm, đọc **Kiến thức 3.6**, làm **Bài 56** và **Bài 58**. Viết phương trình từng tiệm cận và kiểm giới hạn sai khác.
 
 </details>
 
@@ -607,18 +506,12 @@ Chẳng hạn, \(f=\frac1{x-1}\): \(D=\mathbb R\setminus\{1\}\), \(f'=-\frac1{(x
 
 **Lời giải:** \(D=\mathbb R\setminus\{2\}\), \(g'=-\frac3{(x-2)^2}&lt;0\): giảm mỗi nhánh; TCD \(x=2\), TCN \(y=1\). Giao Ox \((-1;0)\), Oy \((0;-\frac12)\). Vì \(g(x)=1+\frac3{x-2}\), bên trái \(x=2\) đồ thị tiến xuống \(-\infty\), bên phải tiến lên \(+\infty\); tại hai phía vô cực đồ thị tiến gần \(y=1\). Tâm đối xứng là \(I(2;1)\). Ghi các giới hạn ấy vào hai nhánh giảm trong bảng biến thiên, rồi vẽ qua hai giao trục đã tìm; không nối qua \(x=2\).
 
-**Vận dụng** Khảo sát \(f(x)=x^2\) trên \(\mathbb R\): tìm miền, đạo hàm, khoảng tăng giảm, cực trị và mô tả hình dạng đồ thị theo đúng thứ tự.
+**Vận dụng**
+
+
+<!-- SLM_EXERCISE_REF: THPT-TOP10-KFT19; COLLECTION: TOPIC:CD10:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-\(D=\mathbb R\), \(f'=2x\), giảm trước0 tăng sau0, đỉnh(0,0), không TCD/TC ngang, đồ thị parabol.
-
-Nếu thiếu nhánh phía trái, bảng dấu f' là nơi tìm lại.
-
-
-**Kiểm lỗi**
-
-Nếu em bắt đầu phác hình trước khi kiểm miền xác định, đạo hàm và giao trục, đọc **Kiến thức 4.1**, làm **Bài 59** và **Bài 61**. Bảng biến thiên phải xuất phát từ miền và dấu \(f'\).
 
 </details>
 
@@ -642,18 +535,12 @@ Chẳng hạn, \(f=x^3-3x\): \(f'=3(x-1)(x+1)\), cực đại ở −1 giá tr�
 
 **Lời giải:** \(f'=3x(x+2)\) có dấu +,−,+ qua −2,0. Cực đại địa phương \((-2;4)\), cực tiểu \((0;0)\); \(f(x)\to+\infty\) khi \(x\to+\infty\) và \(f(x)\to-\infty\) khi \(x\to-\infty\) nên không có GTLN/GTNN toàn ℝ.
 
-**Vận dụng** \(f=x^3\) có cực trị không?
+**Vận dụng**
+
+
+<!-- SLM_EXERCISE_REF: THPT-G12-CHI-B01-C04; COLLECTION: TOPIC:CD10:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-Không; \(f'=3x^2\ge0\), không đổi dấu ở0.
-
-Nếu vẽ hình có hai đỉnh cho \(x^3\), kiểm lại số nghiệm đổi dấu của f'.
-
-
-**Kiểm lỗi**
-
-Nếu em vẽ đồ thị bậc ba luôn tăng hoặc bỏ một điểm đổi dấu đạo hàm, đọc **Kiến thức 4.2**, làm **Bài 62** và **Bài 65**. Xét cả giới hạn hai đầu và cực trị trước khi phác đồ thị.
 
 </details>
 
@@ -681,18 +568,12 @@ Ngoài phân thức bậc nhất trên bậc nhất, ta còn khảo sát **phân
 
 **Lời giải:** \(D=\mathbb R\setminus\{-1\}\), \(f'=\frac5{(x+1)^2}>0\) nên tăng riêng trên hai khoảng. TCD \(x=-1\) vì tử tại đó −5≠0; TCN \(y=3\) theo tỉ số hệ số đầu.
 
-**Vận dụng** \(f=\frac{x+3}{x-2}\), dấu đạo hàm?
+**Vận dụng**
+
+
+<!-- SLM_EXERCISE_REF: THPT-TOP10-KFT21; COLLECTION: TOPIC:CD10:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-\(f'=-\frac5{(x-2)^2}&lt;0\) trên mỗi nhánh; TCD \(x=2\), TCN \(y=1\).
-
-Nếu đọc 'giảm trên toàn ℝ\{2}' theo mọi cặp, lưu ý hai nhánh không tạo một khoảng.
-
-
-**Kiểm lỗi**
-
-Nếu em gộp hai khoảng bị ngăn bởi tiệm cận đứng thành một khoảng giảm/tăng, đọc **Kiến thức 4.3**, làm **Bài 68** và **Bài 69**. Tách nhánh theo từng thành phần liên thông của miền.
 
 </details>
 
@@ -710,18 +591,12 @@ Chẳng hạn, \(f=\frac{x-2}{x+1}\): Ox \((2;0)\), Oy(0,−2), TCD \(x=-1\) và
 
 **Lời giải:** \(D=\mathbb R\setminus\{-2\}\), giao Ox \((3;0)\), giao Oy \((0;-\frac32)\); TCD \(x=-2\) vì tử không triệt tiêu, TCN \(y=1\). Hai giao trục không quyết định hết hai nhánh.
 
-**Vận dụng** \(f=\frac{x-1}{x-1}\), \(x\ne1\) có giao Ox không?
+**Vận dụng**
+
+
+<!-- SLM_EXERCISE_REF: THPT-TOP10-KFT22; COLLECTION: TOPIC:CD10:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-Không; f=1 trên D nên không có nghiệm f=0, \(x=1\) bị loại.
-
-Nếu rút gọn rồi tự điền điểm bị loại, đã đổi đồ thị.
-
-
-**Kiểm lỗi**
-
-Nếu em giải tử bằng 0 nhưng quên mẫu cũng bằng 0 tại nghiệm đó, đọc **Kiến thức 4.4**, làm **Bài 70** và **Bài 72**. Điểm giao trục chỉ hợp lệ khi tọa độ thuộc miền.
 
 </details>
 
@@ -747,18 +622,12 @@ Chẳng hạn, \(f(x)=\dfrac{x+1}{x-2}=1+\dfrac{3}{x-2}\) có tâm \(I(2;1)\) v�
 
 **Lời giải:** TCD \(x=3\), TCN \(y=4\), ứng viên tâm \(I(3;4)\). Với \(h\ne0\), \(f(3+h)=4-\frac2h\) và \(f(3-h)=4+\frac2h\), tổng bằng8=2·4, xác nhận đối xứng tâm.
 
-**Vận dụng** \(f=\frac{x+1}{x-2}\) có tâm đối xứng nào?
+**Vận dụng**
+
+
+<!-- SLM_EXERCISE_REF: THPT-TOP10-KFT23; COLLECTION: TOPIC:CD10:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-\(f=1+\frac3{x-2}\) nên \(I(2;1)\).
-
-Nếu lấy tâm tại giao trục, nhầm với giao tiệm cận.
-
-
-**Kiểm lỗi**
-
-Nếu em đặt tâm đối xứng tại giao trục thay vì giao hai tiệm cận của phân thức dạng phù hợp, đọc **Kiến thức 4.5**, làm **Bài 74** và **Bài 75**. Kiểm lại bằng cặp điểm đối xứng qua tâm.
 
 </details>
 
@@ -783,18 +652,12 @@ Chẳng hạn, nếu f' âm trên \((-\infty;1)\), dương trên \((1;\infty)\) 
 
 Đọc từ trái sang phải: hàm giảm tới giá trị \(-2\) rồi tăng. Nhờ liên tục tại 0, \(f(0)=-2\) là cực tiểu và GTNN trên \(\mathbb R\). Không tự ghi dấu đạo hàm tại 0 hoặc giới hạn ở vô cực khi đề chưa cho; chưa đủ dữ kiện xác định cận trên. Nếu một mốc \(c\) bị loại khỏi miền, bảng phải có vạch đôi tại \(c\), không ghi \(f(c)\) hay nối hai mũi tên qua đó.
 
-**Vận dụng** Cho \(f\) liên tục tại \(x=2\), khả vi ở hai phía gần 2, \(f'(x)>0\) khi \(x&lt;2\) và \(f'(x)&lt;0\) khi \(x>2\), \(f(2)=5\). Điểm \((2;5)\) là cực trị nào?
+**Vận dụng**
+
+
+<!-- SLM_EXERCISE_REF: THPT-TOP10-KFT24; COLLECTION: TOPIC:CD10:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-Do f liên tục tại 2 và tăng trước2, giảm sau2 theo dấu đạo hàm, f đạt cực đại địa phương ở \((2;5)\). Điều kiện liên tục tại 2 rất quan trọng; chỉ biết dấu đạo hàm hai phía và f(2) thì chưa đủ.
-
-Nếu tưởng min, nhớ +→− là đi lên rồi đi xuống.
-
-
-**Kiểm lỗi**
-
-Nếu em kết luận cực trị chỉ từ dấu hai phía mà quên tính liên tục tại điểm, đọc **Kiến thức 4.6**, làm **Bài 76** và **Bài 77**. Với hàm liên tục ở mốc, dấu đạo hàm \(+\to-\) cho cực đại, \(-\to+\) cho cực tiểu.
 
 </details>
 
@@ -812,18 +675,12 @@ Chẳng hạn, \(f=\frac1x\), \(D=\mathbb R\setminus\{0\}\), \(f'=-\frac1{x^2}&l
 
 **Lời giải:** \(D=\mathbb R\setminus\{4\}\), \(f'=-\frac1{(x-4)^2}&lt;0\) trên từng nhánh. Nhưng 3&lt;5 mà \(f(3)=-1&lt;f(5)=1\), ngược điều kiện giảm trên toàn D. Kết luận chỉ từng khoảng.
 
-**Vận dụng** \(f=\frac1{x-1}\) giảm ở đâu?
+**Vận dụng**
+
+
+<!-- SLM_EXERCISE_REF: THPT-G12-B01-KFT03; COLLECTION: TOPIC:CD10:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-Trên từng khoảng \((-\infty;1)\) và \((1;\infty)\); không trên cả tập gộp theo mọi cặp.
-
-Nếu gộp, thử một cặp điểm ở hai nhánh.
-
-
-**Kiểm lỗi**
-
-Nếu em nói một phân thức giảm trên toàn miền rời nhau chỉ vì đạo hàm âm trên mỗi nhánh, đọc **Kiến thức 4.7**, làm **Bài 78** và **Bài 80**. Hãy thử một cặp điểm nằm ở hai nhánh để tự phản biện.
 
 </details>
 
@@ -849,18 +706,12 @@ Trong hóa học, nếu nồng độ \(C(t)=10-2t\) (mg/lít) trên \(0\le t\le3
 
 **Lời giải:** \(C(6)=80+24+18=122\) nghìn đồng là tổng chi phí; \(C'(q)=4+q\) nên \(C'(6)=10\) nghìn đồng/sản phẩm là tốc độ tức thời. Không trộn đơn vị.
 
-**Vận dụng** \(C(q)=50+3q\) (nghìn đồng), C'(q) là bao nhiêu?
+**Vận dụng**
+
+
+<!-- SLM_EXERCISE_REF: THPT-TOP10-KFT26; COLLECTION: TOPIC:CD10:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-3 nghìn đồng/sản phẩm.
-
-Nếu trả 50+3q, bạn đang nêu mức chi phí chứ không tốc độ.
-
-
-**Kiểm lỗi**
-
-Nếu em trả tổng chi phí thay vì chi phí cận biên hoặc bỏ đơn vị, đọc **Kiến thức 5.1**, làm **Bài 81** và **Bài 83**. Đơn vị \(C'\) là đơn vị tiền trên một sản phẩm.
 
 </details>
 
@@ -878,18 +729,12 @@ Chẳng hạn, \(s(t)=-t^2\), t>0: \(v=-2t&lt;0\), \(a=-2&lt;0\) cùng dấu nê
 
 **Lời giải:** \(v=-3t^2+4\) cho \(v(2)=-8\) m/s, \(a=-6t\) cho \(a(2)=-12\) m/s². \(v\cdot a>0\) nên vật đi chiều âm và tốc độ đang tăng.
 
-**Vận dụng** Cho v=−4 m/s,a=−1 m/s², tốc độ biến thiên thế nào?
+**Vận dụng**
+
+
+<!-- SLM_EXERCISE_REF: THPT-TOP10-KFT27; COLLECTION: TOPIC:CD10:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-Đang tăng tại lúc xét vì \(v\cdot a>0\).
-
-Nếu viết 'a âm nên chậm', kiểm chiều v.
-
-
-**Kiểm lỗi**
-
-Nếu em kết luận gia tốc âm luôn làm tốc độ giảm, đọc **Kiến thức 5.2**, làm **Bài 84** và **Bài 86**. Khi \(v\ne0\), tốc độ tăng/giảm tùy dấu của \(v\cdot a\).
 
 </details>
 
@@ -907,18 +752,12 @@ Xét ví dụ: \(C(q)=q^2+5q+100\) (nghìn đồng)⇒\(C'(q)=2q+5\). Tại q=10
 
 **Lời giải:** \(C'(10)=3+0{,}4\cdot10=7\) nghìn đồng/sản phẩm, còn \(C(11)-C(10)=3+0{,}2(121-100)=7{,}2\) nghìn đồng. Đạo hàm cận biên là xấp xỉ, không phải chênh lệch rời rạc chính xác.
 
-**Vận dụng** \(C(q)=q^2+2q\), C'(3) và C(4)−C(3) là gì?
+**Vận dụng**
+
+
+<!-- SLM_EXERCISE_REF: THPT-TOP10-KFT28; COLLECTION: TOPIC:CD10:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-\(C'(3)=8\), còn \(4^2+8-(9+6)=9\), không bằng nhau.
-
-Không tuyên bố đạo hàm luôn bằng tăng một sản phẩm.
-
-
-**Kiểm lỗi**
-
-Nếu em cho rằng đạo hàm đúng bằng chênh lệch khi tăng nguyên một sản phẩm, đọc **Kiến thức 5.3**, làm **Bài 87** và **Bài 90**. Tính riêng \(C'(q)\) và \(C(q+1)-C(q)\) để thấy sai khác.
 
 </details>
 
@@ -936,18 +775,12 @@ Chẳng hạn, Hình chữ nhật có tổng hai cạnh bằng10 m, \(x>0\) và 
 
 **Lời giải:** Chiều cao x, cạnh đáy20−2x (cm), nên \(V=x(20-2x)^2\) cm³. Kích thước dương đòi hỏi \(0&lt;x&lt;10\); \(x=0\) hay 10 không tạo hộp hợp lệ.
 
-**Vận dụng** Với hộp không nắp gấp từ tấm bìa vuông cạnh 8 cm, mô hình \(V=x(8-2x)^2\), chiều cao và cạnh đáy phải dương. \(x\) nằm trong khoảng nào?
+**Vận dụng**
+
+
+<!-- SLM_EXERCISE_REF: THPT-TOP10-KFT29; COLLECTION: TOPIC:CD10:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-\(0&lt;x&lt;4\) để cạnh \(8-2x>0\).
-
-Nếu xét \(x=5\), đáy có cạnh âm, không có hộp.
-
-
-**Kiểm lỗi**
-
-Nếu em đạo hàm mô hình hộp trước khi đặt điều kiện chiều dài dương, đọc **Kiến thức 5.4**, làm **Bài 92** và **Bài 93**. Chiều cao và mọi cạnh đáy đều phải dương.
 
 </details>
 
@@ -979,18 +812,12 @@ S'(r)=4\pi r-\frac{2V}{r^2}=\frac{4\pi r^3-2V}{r^2}.
 
 Nghiệm dương duy nhất là \(r=\sqrt[3]{\frac V{2\pi}}\). Trước nghiệm này đạo hàm âm, sau nghiệm dương; diện tích giảm rồi tăng trên toàn miền \(r>0\). Vậy GTNN đạt ở nghiệm ấy, và \(h=\frac V{\pi r^2}=2r\). Không cần lấy \(r=0\), vì đó không phải kích thước hợp lệ. Kết luận chỉ áp dụng với hộp kín và mô hình vật liệu tính theo diện tích toàn phần.
 
-**Vận dụng** \(A=x(8-x)\), \(0&lt;x&lt;8\): x tối ưu và diện tích?
+**Vận dụng**
+
+
+<!-- SLM_EXERCISE_REF: THPT-TOP10-KFT30; COLLECTION: TOPIC:CD10:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-\(x=4\),A=16.
-
-Nếu \(x>0\) nhưng nghiệm ngoài miền, phải loại.
-
-
-**Kiểm lỗi**
-
-Nếu em chỉ giữ nghiệm \(f'=0\) mà không so biên hoặc khả đạt, đọc **Kiến thức 5.5**, làm **Bài 94** và **Bài 96**. Kết luận tối ưu phải thuộc miền hợp lệ và đạt được.
 
 </details>
 
@@ -1008,16 +835,12 @@ Chẳng hạn, \(P(x)=-(x-5)^2+20\) trên \(x\in[0;4]\): P tăng đến \(x=4\) 
 
 **Lời giải:** f liên tục nhưng không khả vi tại0, nên so cả điểm gãy và hai đầu: f(−2)=2, \(f(0)=0\), f(1)=1. GTNN bằng 0 tại \(x=0\), GTLN2 tại−2.
 
-**Vận dụng** Tìm GTLN và GTNN của \(g(x)=3-|x-1|\) trên \([-1;4]\). Chỉ rõ điểm cần kiểm dù đạo hàm không tồn tại ở đó.
+**Vận dụng**
+
+
+<!-- SLM_EXERCISE_REF: THPT-TOP10-KFT31; COLLECTION: TOPIC:CD10:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-Hàm liên tục trên đoạn. Với \(x&lt;1\), \(g(x)=2+x\) tăng; với \(x>1\), \(g(x)=4-x\) giảm. Tại \(1\) có điểm gãy với độ dốc trái 1 và phải \(-1\), nên phải đưa vào danh sách ứng viên. So \(g(-1)=1\), \(g(1)=3\), \(g(4)=0\). GTLN bằng 3 tại \(1\), GTNN bằng 0 tại \(4\). Nếu chỉ xét hai đầu đoạn, em sẽ bỏ mất GTLN ở điểm không khả vi.
-
-
-**Kiểm lỗi**
-
-Nếu em bỏ điểm không khả vi hoặc bỏ đầu đoạn trong bài GTLN/GTNN, đọc **Kiến thức 5.6**, làm **Bài 98** và **Bài 100**. Liệt kê cả điểm gãy, điểm tới hạn và biên.
 
 </details>
 
@@ -1035,18 +858,12 @@ Chẳng hạn, Giả sử lợi nhuận \(P(q)=-(q-2{,}4)^2+10\) (triệu đồn
 
 **Lời giải:** Trên đoạn thực \([0;10]\), \(P'(q)=-2(q-5{,}4)\) dương trước \(5{,}4\) và âm sau \(5{,}4\). Điểm tối ưu thực không phải số nguyên. Theo tính đơn điệu, chỉ cần so \(P(5)=29{,}84\) và \(P(6)=29{,}64\) (nghìn đồng). Vậy chọn 5 sản phẩm, lợi nhuận tối đa theo mô hình là 29,84 nghìn đồng.
 
-**Vận dụng** Nếu \(P(q)=-(q-3{,}6)^2+20\), \(q\) là số nguyên từ 0 đến 8, hãy giải thích vì sao chỉ cần so hai số nguyên nào và chọn số sản phẩm tối ưu.
+**Vận dụng**
+
+
+<!-- SLM_EXERCISE_REF: THPT-TOP10-KFT32; COLLECTION: TOPIC:CD10:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-Vì \(P'(q)=-2(q-3{,}6)\), hàm tăng trước \(3{,}6\) và giảm sau đó. Hai ứng viên gần nhất ở hai phía là 3 và 4. So \(P(3)=19{,}64\), \(P(4)=19{,}84\), nên chọn \(q=4\).
-
-Đừng dùng \(q=3{,}6\) sản phẩm trong câu trả lời số nguyên.
-
-
-**Kiểm lỗi**
-
-Nếu em làm tròn kích thước liên tục vô cớ hoặc chọn nghiệm sản lượng phân số, đọc **Kiến thức 5.7**, làm **Bài 101** và **Bài 103**. Chỉ yêu cầu số nguyên khi biến thực sự đếm số sản phẩm.
 
 </details>
 
@@ -1068,18 +885,12 @@ Xét ví dụ: \(f=x^3-3x\): cực đại địa phương2 ở−1,cực tiểu�
 
 **Lời giải:** \(f'=3(x-2)(x+2)\), dấu +,−,+. Cực đại địa phương f(−2)=16, cực tiểu f(2)=−16; f không bị chặn ở ±∞ nên không có GTLN/GTNN.
 
-**Vận dụng** \(f=x^2-4x\) trên ℝ có GTNN gì, GTLN?
+**Vận dụng**
+
+
+<!-- SLM_EXERCISE_REF: THPT-TOP10-KFT33; COLLECTION: TOPIC:CD10:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-GTNN−4 tại2, không có GTLN.
-
-Nếu nhầm cực đại địa phương với toàn cục, so f khi x rất lớn.
-
-
-**Kiểm lỗi**
-
-Nếu em nhầm cực đại địa phương của đa thức với GTLN trên \(\mathbb R\), đọc **Kiến thức 6.1**, làm **Bài 104** và **Bài 107**. Kiểm miền và hành vi khi \(x\to\pm\infty\).
 
 </details>
 
@@ -1106,18 +917,12 @@ Chẳng hạn, \(f=\frac{x^2+1}{x-1}=x+1+\frac2{x-1}\) ⇒ TCD \(x=1\), TC xiên
 
 Tại \(a\), giá trị cực đại địa phương là \(2-2\sqrt3\); tại \(b\), giá trị cực tiểu địa phương là \(2+2\sqrt3\) (thế \(x-1=\mp\sqrt3\) vào biểu thức sau chia). Không nối hai khoảng giảm qua điểm cấm \(1\).
 
-**Vận dụng** \(f=\frac{x+2}{x-1}\), TCD và TCN?
+**Vận dụng**
+
+
+<!-- SLM_EXERCISE_REF: THPT-TOP10-KFT34; COLLECTION: TOPIC:CD10:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-\(x=1\),\(y=1\), do tử tại1 bằng3 khác0.
-
-Nếu nói \(y=x\), kiểm bậc tử/mẫu trước.
-
-
-**Kiểm lỗi**
-
-Nếu tử và mẫu cùng bậc, thương đa thức là hằng số (tỉ số hệ số đầu), cho tiệm cận ngang; nếu bậc tử lớn hơn bậc mẫu đúng 1, thương là đa thức bậc nhất, cho tiệm cận xiên. Ví dụ trên thuộc trường hợp thứ hai. Để xác định tiệm cận đứng, còn phải kiểm phần dư và giới hạn gần điểm cấm. Đọc **Kiến thức 6.2**, làm **Bài 108** và **Bài 111**; lập dấu đạo hàm riêng qua từng khoảng của miền.
 
 </details>
 
@@ -1135,18 +940,12 @@ Chẳng hạn, Giả sử R(q)=12q và \(C(q)=q^2+2q+5\) (nghìn đồng), \(q\i
 
 **Lời giải:** \(P=R-C=-q^2+12q-20\), \(P'=12-2q=0\) tại q=6. Trên đoạn thực \([0;10]\), đạo hàm dương trước \(q=6\) và âm sau đó. So \(P(0)=-20\), \(P(6)=16\), \(P(10)=0\); lợi nhuận tối đa 16 nghìn đồng tại \(q=6\) theo mô hình. Nếu sản lượng phải nguyên, 6 vẫn hợp lệ. Hai nghiệm của phương trình \(P(q)=0\) là \(q=2\) và \(q=10\); theo dấu tam thức, lợi nhuận dương khi \(2&lt;q&lt;10\), bằng 0 tại hai mức hòa vốn. Đừng nhầm điểm hòa vốn với điểm lợi nhuận lớn nhất.
 
-**Vận dụng** Với R=10q,\(C=q^2+2q+1\), \(q\in[0;6]\), q tối ưu lợi nhuận?
+**Vận dụng**
+
+
+<!-- SLM_EXERCISE_REF: THPT-TOP10-KFT35; COLLECTION: TOPIC:CD10:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-\(P=-q^2+8q-1\); \(P'=-2q+8=0\Rightarrow q=4\); P(4)=15, biên P(0)=−1,P(6)=11.
-
-Phải thiết lập P=R−C thay vì tối ưu trực tiếp C.
-
-
-**Kiểm lỗi**
-
-Nếu em tối ưu chi phí thay vì lợi nhuận, đọc **Kiến thức 6.3**, làm **Bài 112**, **Bài 115** và **Bài 116**. Viết mục tiêu \(P=R-C\), kiểm ràng buộc sản lượng và so biên.
 
 </details>
 
@@ -1164,18 +963,12 @@ Chẳng hạn, với \(f=\frac1x\) trên \(D=\mathbb R\setminus\{0\}\), \(f'&lt;
 
 **Lời giải:** Miền \(D=\mathbb R\setminus\{4\}\); với \(x\ne4\), \(f=\frac{(x-4)(x+4)}{x-4}=x+4\). Vì \(\lim_{x\to4}f(x)=8\) hữu hạn, không có TCD \(x=4\) mà chỉ có lỗ \((4;8)\). Không gán f(4)=8 vì điểm đó bị loại khỏi miền gốc.
 
-**Vận dụng** \(f=\frac{x^2-1}{x-1}\), \(x\ne1\), có TCD tại \(x=1\) không?
+**Vận dụng**
+
+
+<!-- SLM_EXERCISE_REF: THPT-TOP10-KFT36; COLLECTION: TOPIC:CD10:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-Không, vì \(\lim_{x\to1}f(x)=2\) hữu hạn (lỗ).
-
-Nếu chỉ nhìn mẫu bằng0, cần rút nhân tử trên miền bỏ điểm.
-
-
-**Kiểm lỗi**
-
-Nếu em nghĩ mẫu bằng 0 chắc chắn có TCD hoặc \(f'(a)=0\) chắc chắn có cực tiểu, đọc **Kiến thức 6.4**, làm **Bài 117**, **Bài 118** và **Bài 120**. Phân biệt lỗ, tiệm cận đứng, điểm dừng và cực trị bằng giới hạn/dấu.
 
 </details>
 
