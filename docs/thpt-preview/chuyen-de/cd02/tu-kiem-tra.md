@@ -76,51 +76,35 @@ Em hãy làm đủ 16 câu công khai dưới đây trước khi xem lại lời
 
 <!-- PUBLIC_REPLAY_ONLY: THPT-G10-B03-C01; ORIGINAL_BLOB: acea9776d1c7534a4cd0cd28e98db26dedf0c122; NO_MASTERY; NOT_RD1 -->
 
-**Câu 9.** Biểu thức nào sau đây là bất phương trình bậc nhất hai ẩn?
-
-**Các phương án:** A. \(2x^2+y\le3\) | B. \(0x-3y>1\) | C. \(xy<2\) | D. \(0x+0y\le2\)
+<!-- SLM_EXERCISE_REF: THPT-G10-B03-C01; COLLECTION: TOPIC:CD02:SELF_CHECK -->
 
 <!-- PUBLIC_REPLAY_ONLY: THPT-G10-B03-C02; ORIGINAL_BLOB: acea9776d1c7534a4cd0cd28e98db26dedf0c122; NO_MASTERY; NOT_RD1 -->
 
-**Câu 10.** Cặp \((2;-1)\) có là nghiệm của \(2x-y\le5\) hay không?
-
-**Các phương án:** A. Có, vì vế trái bằng 5 | B. Không, vì vế trái bằng 5 | C. Có, vì vế trái bằng 3 | D. Không, vì y âm
+<!-- SLM_EXERCISE_REF: THPT-G10-B03-C02; COLLECTION: TOPIC:CD02:SELF_CHECK -->
 
 <!-- PUBLIC_REPLAY_ONLY: THPT-G10-B03-P01; ORIGINAL_BLOB: acea9776d1c7534a4cd0cd28e98db26dedf0c122; NO_MASTERY; NOT_RD1 -->
 
-**Câu 11.** Đường biên của \(x+3y\ge6\) được xử lí thế nào?
-
-**Các phương án:** A. Không lấy đường thẳng \(x+3y=6\) | B. Lấy đường thẳng \(x+3y=6\) | C. Chỉ lấy hai giao điểm với trục | D. Lấy toàn mặt phẳng
+<!-- SLM_EXERCISE_REF: THPT-G10-B03-P01; COLLECTION: TOPIC:CD02:SELF_CHECK -->
 
 <!-- PUBLIC_REPLAY_ONLY: THPT-G10-B03-P04; ORIGINAL_BLOB: acea9776d1c7534a4cd0cd28e98db26dedf0c122; NO_MASTERY; NOT_RD1 -->
 
-**Câu 12.** Rạp bán vé loại A 60 nghìn đồng/vé (x vé), loại B 90 nghìn đồng/vé (y vé). Để thu ít nhất 18 triệu đồng, điều kiện nào đúng?
-
-**Các phương án:** A. \(2x+3y\ge600\), x, y là số nguyên không âm | B. \(2x+3y\le600\), x, y là số nguyên không âm | C. \(3x+2y\ge600\), x, y số thực bất kỳ | D. \(x+y\ge200\), không cần điều kiện nguyên
+<!-- SLM_EXERCISE_REF: THPT-G10-B03-P04; COLLECTION: TOPIC:CD02:SELF_CHECK -->
 
 <!-- PUBLIC_REPLAY_ONLY: THPT-G10-B04-C01; ORIGINAL_BLOB: acea9776d1c7534a4cd0cd28e98db26dedf0c122; NO_MASTERY; NOT_RD1 -->
 
-**Câu 13.** Cặp nào thỏa đồng thời \(x\ge0,\ y\ge0\) và \(x+y\le5\)?
-
-**Các phương án:** A. \((2;3)\) | B. \((4;2)\) | C. \((-1;4)\) | D. \((3;3)\)
+<!-- SLM_EXERCISE_REF: THPT-G10-B04-C01; COLLECTION: TOPIC:CD02:SELF_CHECK -->
 
 <!-- PUBLIC_REPLAY_ONLY: THPT-G10-B04-P04; ORIGINAL_BLOB: acea9776d1c7534a4cd0cd28e98db26dedf0c122; NO_MASTERY; NOT_RD1 -->
 
-**Câu 14.** Hệ \(x+y\le2\) và \(x+y\ge5\) có miền nghiệm như thế nào?
-
-**Các phương án:** A. Miền nghiệm là giao của hai đường thẳng | B. Vô nghiệm | C. Có nghiệm \((0;0)\) | D. Miền nghiệm là toàn mặt phẳng
+<!-- SLM_EXERCISE_REF: THPT-G10-B04-P04; COLLECTION: TOPIC:CD02:SELF_CHECK -->
 
 <!-- PUBLIC_REPLAY_ONLY: THPT-G10-B04-P02; ORIGINAL_BLOB: acea9776d1c7534a4cd0cd28e98db26dedf0c122; NO_MASTERY; NOT_RD1 -->
 
-**Câu 15.** Trên miền \(x\ge0,\ y\ge0,\ x+y\le7,\ 2x+y\le10\), giá trị lớn nhất của \(F=4x+3y\) là bao nhiêu?
-
-**Các phương án:** A. 20 | B. 21 | C. 24 | D. 28
+<!-- SLM_EXERCISE_REF: THPT-G10-B04-P02; COLLECTION: TOPIC:CD02:SELF_CHECK -->
 
 <!-- PUBLIC_REPLAY_ONLY: THPT-G10-B04-P06; ORIGINAL_BLOB: acea9776d1c7534a4cd0cd28e98db26dedf0c122; NO_MASTERY; NOT_RD1 -->
 
-**Câu 16.** Với x, y là số nguyên không âm, \(x+2y\le5,\ 2x+y\le5\), giá trị lớn nhất của \(3x+2y\) là bao nhiêu?
-
-**Các phương án:** A. 7 | B. 8 | C. \(\frac{25}{3}\) | D. 9
+<!-- SLM_EXERCISE_REF: THPT-G10-B04-P06; COLLECTION: TOPIC:CD02:SELF_CHECK -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
 

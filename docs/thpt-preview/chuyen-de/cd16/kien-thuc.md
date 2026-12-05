@@ -76,17 +76,10 @@ Muốn đo góc hai thanh ở xa nhau, hãy dời hai phương đến cùng mộ
 
 **Vận dụng**
 
-Trong hình hộp chữ nhật, góc giữa AB và A′B′ bằng bao nhiêu?
-
 <!-- ITEM_ID: THPT-TOP16-T01; ROLE: TOPIC_FIRST_TRY; PRIMARY_OUTCOME: TOP16-O01 -->
+<!-- SLM_EXERCISE_REF: THPT-TOP16-T01; COLLECTION: TOPIC:CD16:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-\(0^\circ\) vì AB và A′B′ song song.
-
-**Kiểm lỗi**
-
-Nếu lấy góc tù \(145^\circ\) làm góc giữa hai đường, đọc lại **Kiến thức 1.1**: phải đưa hai phương về chung gốc và chọn góc không tù. Thử **Bài luyện 1** (góc bù) và **Bài luyện 10** (hai cạnh song song).
 
 </details>
 
@@ -108,17 +101,10 @@ Hai thanh ở hai góc hộp có thể không cắt và cũng không đồng ph�
 
 **Vận dụng**
 
-AB và DD′ ở hộp chữ nhật có phải là hai đường vuông góc không?
-
 <!-- ITEM_ID: THPT-TOP16-T02; ROLE: TOPIC_FIRST_TRY; PRIMARY_OUTCOME: TOP16-O02 -->
+<!-- SLM_EXERCISE_REF: THPT-TOP16-T02; COLLECTION: TOPIC:CD16:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-Có. Chúng chéo nhau nhưng cùng phương với hai cạnh vuông góc AB, AA′.
-
-**Kiểm lỗi**
-
-Nếu nghĩ hai đường không cắt thì không thể vuông góc, đọc **Kiến thức 1.2**: vuông góc là quan hệ giữa hai phương, còn chéo nhau là quan hệ vị trí. Thử **Bài luyện 7** (phản ví dụ) và **Bài luyện 11** (hình hộp).
 
 </details>
 
@@ -140,17 +126,10 @@ Một cạnh khuất có thể thay bằng cạnh nhìn thấy song song với n
 
 **Vận dụng**
 
-Nếu \(a\perp b\) và \(c\parallel b\) thì kết luận gì về a,c?
-
 <!-- ITEM_ID: THPT-TOP16-T03; ROLE: TOPIC_FIRST_TRY; PRIMARY_OUTCOME: TOP16-O03 -->
+<!-- SLM_EXERCISE_REF: THPT-TOP16-T03; COLLECTION: TOPIC:CD16:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-\(a\perp c\) theo tính bất biến của góc khi thay đường bằng đường song song.
-
-**Kiểm lỗi**
-
-Nếu suy 'cùng vuông góc một đường' thì phải song song, xem lại **Kiến thức 1.3**: phép chuyển phương đúng là thay **một** đường bằng đường song song với nó. Thử **Bài luyện 3** và **Bài luyện 12**, xác định cặp đường nào thật sự song song.
 
 </details>
 
@@ -172,17 +151,10 @@ Nếu trên giấy hai nét vuông góc, ta vẫn chưa chứng minh hai thanh t
 
 **Vận dụng**
 
-Nét vẽ có hai đoạn tạo góc \(90^\circ\) trên giấy, đủ kết luận hai thanh trong không gian vuông góc chưa?
-
 <!-- ITEM_ID: THPT-TOP16-T04; ROLE: TOPIC_FIRST_TRY; PRIMARY_OUTCOME: TOP16-O04 -->
+<!-- SLM_EXERCISE_REF: THPT-TOP16-T04; COLLECTION: TOPIC:CD16:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-Chưa; cần chứng cứ hình học về phương hoặc góc thật.
-
-**Kiểm lỗi**
-
-Nếu kết luận chỉ vì hình vẽ trông có góc vuông, trở lại **Kiến thức 1.4** và thay nét vẽ bằng dữ kiện về phương, cạnh đáy và cạnh bên. Thử **Bài luyện 4** và **Bài luyện 13**.
 
 </details>
 
@@ -219,17 +191,10 @@ Mặt sàn có vô số hướng. Một cột chỉ vuông góc một vạch sà
 
 **Vận dụng**
 
-d vuông góc chỉ một đường a thuộc (P). Đủ kết luận \(d\perp (P)\) không?
-
 <!-- ITEM_ID: THPT-TOP16-T05; ROLE: TOPIC_FIRST_TRY; PRIMARY_OUTCOME: TOP16-O05 -->
+<!-- SLM_EXERCISE_REF: THPT-TOP16-T05; COLLECTION: TOPIC:CD16:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-Không; cần thêm dữ kiện, thường là d vuông góc hai đường cắt nhau trong (P).
-
-**Kiểm lỗi**
-
-Nếu thấy d vuông góc một đường trên sân rồi kết luận d vuông góc cả mặt, đọc **Kiến thức 2.1**: một hướng không đủ đại diện cho mọi hướng trong mặt phẳng. Thử **Bài luyện 15** và **Bài luyện 25**; đối chiếu dữ kiện cần bổ sung.
 
 </details>
 
@@ -255,17 +220,10 @@ Dấu hiệu hai đường cắt nhau là **điều kiện đủ**, không phả
 
 **Vận dụng**
 
-Nếu \(a\parallel b\) trong \((P), d\perp a\) và \(d\perp b\) đã đủ \(d\perp (P)\) chưa?
-
 <!-- ITEM_ID: THPT-TOP16-T06; ROLE: TOPIC_FIRST_TRY; PRIMARY_OUTCOME: TOP16-O06 -->
+<!-- SLM_EXERCISE_REF: THPT-TOP16-T06; COLLECTION: TOPIC:CD16:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-Chưa, vì hai phương song song chỉ kiểm tra một hướng.
-
-**Kiểm lỗi**
-
-Nếu hai đường dùng để kiểm tra lại song song, điều kiện của dấu hiệu chưa đủ; đọc **Kiến thức 2.2**: phải có hai đường **cắt nhau** thuộc cùng mặt. Thử **Bài luyện 21** và **Bài luyện 26**.
 
 </details>
 
@@ -287,17 +245,10 @@ Nhiều cạnh bên của hình hộp ở vị trí khác nhau nhưng cùng hư�
 
 **Vận dụng**
 
-Nếu \(a\perp (P)\) và \(b\parallel a\) thì b có vuông góc (P) không?
-
 <!-- ITEM_ID: THPT-TOP16-T07; ROLE: TOPIC_FIRST_TRY; PRIMARY_OUTCOME: TOP16-O07 -->
+<!-- SLM_EXERCISE_REF: THPT-TOP16-T07; COLLECTION: TOPIC:CD16:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-Có; mọi đường của (P) vẫn vuông góc phương b.
-
-**Kiểm lỗi**
-
-Nếu thay đường/mặt mà không kiểm tra song song thực sự, đọc **Kiến thức 2.3**: đường cùng phương pháp tuyến vẫn vuông góc với mặt song song. Thử **Bài luyện 17** và **Bài luyện 27**, ghi rõ giả thiết song song.
 
 </details>
 
@@ -319,17 +270,10 @@ Qua mỗi điểm chỉ có một phương pháp tuyến đối với một mặ
 
 **Vận dụng**
 
-Qua điểm M có thể có hai đường phân biệt cùng vuông góc (P) không?
-
 <!-- ITEM_ID: THPT-TOP16-T08; ROLE: TOPIC_FIRST_TRY; PRIMARY_OUTCOME: TOP16-O08 -->
+<!-- SLM_EXERCISE_REF: THPT-TOP16-T08; COLLECTION: TOPIC:CD16:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-Không; pháp tuyến qua M xác định duy nhất.
-
-**Kiểm lỗi**
-
-Nếu cho rằng qua M có hai pháp tuyến phân biệt, đọc **Kiến thức 2.4**: một điểm và một phương pháp tuyến xác định một đường duy nhất. Thử **Bài luyện 18** và **Bài luyện 28**, phân biệt đường trùng với đường song song khác.
 
 </details>
 
@@ -351,17 +295,10 @@ Chỉ dùng một thước vuông với một vạch trên nền vẫn cho phép
 
 **Vận dụng**
 
-Đo cột vuông góc cạnh AB của nền có đủ khẳng định cột thẳng đứng?
-
 <!-- ITEM_ID: THPT-TOP16-T09; ROLE: TOPIC_FIRST_TRY; PRIMARY_OUTCOME: TOP16-O09 -->
+<!-- SLM_EXERCISE_REF: THPT-TOP16-T09; COLLECTION: TOPIC:CD16:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-Chưa; cần thêm một đường cắt AB trong nền (ví dụ AD).
-
-**Kiểm lỗi**
-
-Nếu chỉ kiểm cột với một cạnh sàn, quay lại **Kiến thức 2.5**: cần hai hướng sàn cắt nhau. Thử **Bài luyện 19** và **Bài luyện 29**, nêu hai đường trong nền trước khi kết luận.
 
 </details>
 
@@ -402,17 +339,10 @@ Chiếu điểm xuống nền theo phương vuông góc là đi theo đường p
 
 **Vận dụng**
 
-Nếu A thuộc (P), hình chiếu vuông góc của A trên (P) ở đâu?
-
 <!-- ITEM_ID: THPT-TOP16-T10; ROLE: TOPIC_FIRST_TRY; PRIMARY_OUTCOME: TOP16-O10 -->
+<!-- SLM_EXERCISE_REF: THPT-TOP16-T10; COLLECTION: TOPIC:CD16:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-Chính là A; khoảng cách A đến (P) bằng 0.
-
-**Kiểm lỗi**
-
-Nếu chọn hình chiếu theo cảm giác gần nhất trên hình vẽ, đọc **Kiến thức 3.1**: chân H phải thỏa AH vuông góc mặt. Thử **Bài luyện 30** và **Bài luyện 40**, phân biệt chân hình chiếu với đoạn xiên.
 
 </details>
 
@@ -434,17 +364,10 @@ Hai đầu đoạn có hai ảnh khác nhau thì hình chiếu là một đoạn
 
 **Vận dụng**
 
-Đường \(d\perp (P)\). Ảnh vuông góc của d lên (P) là gì?
-
 <!-- ITEM_ID: THPT-TOP16-T11; ROLE: TOPIC_FIRST_TRY; PRIMARY_OUTCOME: TOP16-O11 -->
+<!-- SLM_EXERCISE_REF: THPT-TOP16-T11; COLLECTION: TOPIC:CD16:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-Một điểm: chân giao \(d\cap (P)\).
-
-**Kiểm lỗi**
-
-Nếu nối hai ảnh trùng nhau rồi gọi đó là một đường, đọc **Kiến thức 3.2**: ảnh đường pháp tuyến có thể suy biến thành một điểm. Thử **Bài luyện 31** và **Bài luyện 41**, kiểm ảnh từng đầu mút.
 
 </details>
 
@@ -476,17 +399,10 @@ c\perp AB\quad\Longleftrightarrow\quad c\perp BH.
 
 **Vận dụng**
 
-\(AH\perp (P), B\in (P)\) và \(B\ne H\) nên BH là một đường thẳng trên (P). Nếu \(c\subset (P), c\perp BH\), có thể kết luận \(c\perp AB\) không?
-
 <!-- ITEM_ID: THPT-TOP16-T12; ROLE: TOPIC_FIRST_TRY; PRIMARY_OUTCOME: TOP16-O12 -->
+<!-- SLM_EXERCISE_REF: THPT-TOP16-T12; COLLECTION: TOPIC:CD16:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-Có: BH là hình chiếu của AB lên (P); dùng định lí ba đường vuông góc.
-
-**Kiểm lỗi**
-
-Nếu dùng định lí ba đường vuông góc mà chưa xác định đúng hình chiếu của đường xiên, đọc **Kiến thức 3.3**: H là chân từ A và \(B\ne H\) để BH không suy biến. Thử **Bài luyện 32** (chiều thuận) và **Bài luyện 42** (chiều đảo), chỉ rõ ba đường liên quan.
 
 </details>
 
@@ -523,17 +439,10 @@ Trong đó \(AH\) là **độ cao vuông góc**, \(BH\) là **độ dài hình c
 
 **Vận dụng**
 
-Đường nằm trong (P) tạo góc bao nhiêu với (P)?
-
 <!-- ITEM_ID: THPT-TOP16-T13; ROLE: TOPIC_FIRST_TRY; PRIMARY_OUTCOME: TOP16-O13 -->
+<!-- SLM_EXERCISE_REF: THPT-TOP16-T13; COLLECTION: TOPIC:CD16:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-\(0^\circ\). Khi đường vuông góc (P), góc \(90^\circ\).
-
-**Kiểm lỗi**
-
-Nếu đo góc với đường pháp tuyến thay cho góc đường–mặt, đọc **Kiến thức 3.4**: dùng góc giữa đường xiên và hình chiếu không suy biến. Thử **Bài luyện 33** và **Bài luyện 43**, kiểm xem tỉ số sin lấy đúng cạnh.
 
 </details>
 
@@ -555,17 +464,10 @@ Nếu đo góc với đường pháp tuyến thay cho góc đường–mặt, đ
 
 **Vận dụng**
 
-Dốc cao 3 m, khoảng ngang 4 m: tính độ dài đoạn dốc. Tiếp theo, gọi \(\theta\) là góc giữa đoạn dốc và mặt nền ngang; hãy xác định cạnh đối, cạnh kề và tính \(\tan\theta\).
-
 <!-- ITEM_ID: THPT-TOP16-T14; ROLE: TOPIC_FIRST_TRY; PRIMARY_OUTCOME: TOP16-O14 -->
+<!-- SLM_EXERCISE_REF: THPT-TOP16-T14; COLLECTION: TOPIC:CD16:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-Độ dài dốc là \(\sqrt{3^2+4^2}=5\) m, không phải 7 m. Góc dốc \(\theta\) nằm giữa cạnh huyền và đoạn ngang; cạnh đối dài 3 m, cạnh kề dài 4 m. Vì vậy \(\tan\theta=\frac34\). Nếu dùng \(\frac35\), em đã tính sin thay cho tang.
-
-**Kiểm lỗi**
-
-Nếu cộng 5 và 12 để tính chiều dài dốc hoặc dùng nhầm tan với sin, đọc **Kiến thức 3.5**: dựng tam giác vuông giữa chiều cao, chiều ngang và đoạn xiên. Thử **Bài luyện 36** và **Bài luyện 44**.
 
 </details>
 
@@ -602,17 +504,10 @@ Hai mặt phẳng có giao tuyến không nhất thiết vuông góc. Hãy dựn
 
 **Vận dụng**
 
-Hai mặt phẳng song song tạo góc giữa hai mặt bằng bao nhiêu?
-
 <!-- ITEM_ID: THPT-TOP16-T15; ROLE: TOPIC_FIRST_TRY; PRIMARY_OUTCOME: TOP16-O15 -->
+<!-- SLM_EXERCISE_REF: THPT-TOP16-T15; COLLECTION: TOPIC:CD16:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-\(0^\circ\) theo quy ước góc giữa các mặt phẳng.
-
-**Kiểm lỗi**
-
-Nếu lấy hai đường tùy ý trên hai mặt để đo góc, trở lại **Kiến thức 4.1**: cần đường vuông góc giao tuyến trong tiết diện phù hợp (hoặc hai pháp tuyến). Thử **Bài luyện 46** và **Bài luyện 58**, ghi rõ cách chọn góc không tù.
 
 </details>
 
@@ -640,17 +535,10 @@ Nhị diện dùng hai nửa mặt phẳng có chọn phía nên góc phẳng c�
 
 **Vận dụng**
 
-Nhị diện \(120^\circ\) cho góc nhỏ giữa hai mặt phẳng chứa nó bằng bao nhiêu?
-
 <!-- ITEM_ID: THPT-TOP16-T16; ROLE: TOPIC_FIRST_TRY; PRIMARY_OUTCOME: TOP16-O16 -->
+<!-- SLM_EXERCISE_REF: THPT-TOP16-T16; COLLECTION: TOPIC:CD16:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-\(60^\circ = 180^\circ-120^\circ\).
-
-**Kiểm lỗi**
-
-Nếu kết luận góc hai mặt bằng trực tiếp góc nhị diện tù, đọc **Kiến thức 4.2**: nhị diện gắn hai nửa mặt có hướng, còn góc giữa hai mặt lấy góc không tù. Thử **Bài luyện 47** và **Bài luyện 59**.
 
 </details>
 
@@ -672,17 +560,10 @@ Mặt tường chứa một đường vuông góc sàn thì cả mặt tường 
 
 **Vận dụng**
 
-\(d\subset (P), d\perp (Q)\). Quan hệ hai mặt (P),(Q)?
-
 <!-- ITEM_ID: THPT-TOP16-T17; ROLE: TOPIC_FIRST_TRY; PRIMARY_OUTCOME: TOP16-O17 -->
+<!-- SLM_EXERCISE_REF: THPT-TOP16-T17; COLLECTION: TOPIC:CD16:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-\((P)\perp (Q)\), theo dấu hiệu một đường trong mặt vuông góc mặt kia.
-
-**Kiểm lỗi**
-
-Nếu chỉ tìm được một cặp đường vuông góc mà kết luận hai mặt vuông góc, đọc **Kiến thức 4.3**: cần một **đường nằm trong mặt này** vuông góc **toàn bộ mặt kia**. Thử **Bài luyện 48** và **Bài luyện 60**.
 
 </details>
 
@@ -704,17 +585,10 @@ Hai mặt vuông góc có giao tuyến d. Muốn một đường trong mặt th�
 
 **Vận dụng**
 
-\((P)\perp (Q)\) theo d. \(a\subset (P), a\perp d\). Có \(a\perp (Q)\) không?
-
 <!-- ITEM_ID: THPT-TOP16-T18; ROLE: TOPIC_FIRST_TRY; PRIMARY_OUTCOME: TOP16-O18 -->
+<!-- SLM_EXERCISE_REF: THPT-TOP16-T18; COLLECTION: TOPIC:CD16:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-Có, theo định lí hai mặt phẳng vuông góc. a phải nằm trong (P) và vuông góc giao tuyến d.
-
-**Kiểm lỗi**
-
-Nếu quên điều kiện đường a vuông góc với giao tuyến, đọc **Kiến thức 4.4**: với hai mặt vuông góc, a phải thuộc một mặt và vuông góc giao tuyến mới suy ra a vuông góc mặt kia. Thử **Bài luyện 49** và **Bài luyện 61**.
 
 </details>
 
@@ -736,17 +610,10 @@ Lăng trụ đứng và lăng trụ xiên đều có hai đáy song song. Chỉ 
 
 **Vận dụng**
 
-Lăng trụ đứng có cạnh bên 7 cm, chiều cao bao nhiêu?
-
 <!-- ITEM_ID: THPT-TOP16-T19; ROLE: TOPIC_FIRST_TRY; PRIMARY_OUTCOME: TOP16-O19 -->
+<!-- SLM_EXERCISE_REF: THPT-TOP16-T19; COLLECTION: TOPIC:CD16:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-7 cm, vì cạnh bên vuông góc mặt đáy.
-
-**Kiểm lỗi**
-
-Nếu cho rằng lăng trụ đứng có đáy bất kì cũng là lăng trụ đều, đọc **Kiến thức 4.5**: lăng trụ đều phải có đáy là đa giác đều, còn chiều cao lăng trụ đứng bằng cạnh bên. Thử **Bài luyện 50** và **Bài luyện 62**.
 
 </details>
 
@@ -778,17 +645,10 @@ Mặt khác đường cạnh bên \(SA\) thỏa \(SA^2=SO^2+OA^2\). Vì \(OA>OM>
 
 **Vận dụng**
 
-Chóp đều đáy vuông cạnh \(6, h=4\). Đường cao của mặt bên qua trung điểm cạnh đáy dài bao nhiêu?
-
 <!-- ITEM_ID: THPT-TOP16-T20; ROLE: TOPIC_FIRST_TRY; PRIMARY_OUTCOME: TOP16-O20 -->
+<!-- SLM_EXERCISE_REF: THPT-TOP16-T20; COLLECTION: TOPIC:CD16:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-5, do tam giác vuông có hai cạnh 4 và 3.
-
-**Kiểm lỗi**
-
-Nếu nhầm cạnh bên SA hay đường cao mặt bên với chiều cao SO, đọc **Kiến thức 4.6**: chóp đều có SO vuông góc đáy, còn đường cao mặt bên tới trung điểm một cạnh đáy. Thử **Bài luyện 57** và **Bài luyện 63**, vẽ hai tam giác vuông khác nhau.
 
 </details>
 
@@ -810,17 +670,10 @@ Cắt chóp đều bằng mặt song song đáy tạo chóp cụt đều với h
 
 **Vận dụng**
 
-Hai đáy hình vuông cạnh 6 và 3 có tỉ số diện tích đáy lớn : đáy nhỏ?
-
 <!-- ITEM_ID: THPT-TOP16-T21; ROLE: TOPIC_FIRST_TRY; PRIMARY_OUTCOME: TOP16-O21 -->
+<!-- SLM_EXERCISE_REF: THPT-TOP16-T21; COLLECTION: TOPIC:CD16:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-\(36:9 = 4:1\).
-
-**Kiểm lỗi**
-
-Nếu lấy tỉ số cạnh \(6:3=2:1\) làm ngay tỉ số diện tích, đọc **Kiến thức 4.7**: hai đáy chóp cụt đều đồng dạng nên tỉ số diện tích là bình phương tỉ số cạnh tương ứng. Thử **Bài luyện 52** và **Bài luyện 64**.
 
 </details>
 

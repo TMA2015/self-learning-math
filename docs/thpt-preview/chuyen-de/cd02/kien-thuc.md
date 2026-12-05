@@ -73,15 +73,10 @@ Chẳng hạn, từ \(-4x+1>9\) suy ra \(-4x>8\). Chia cho \(-4\) khiến dấu 
 
 **Vận dụng**
 
-Giải \(-3(x-2)\ge6\). Hãy giải thích bước nào buộc đổi chiều dấu bất đẳng thức.
+
+<!-- SLM_EXERCISE_REF: THPT-TOP02-KFT01; COLLECTION: TOPIC:CD02:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-Khai triển \(-3x+6\ge6\), suy ra \(-3x\ge0\). Chia cho \(-3&lt;0\), ta được \(x\le0\), kể cả \(x=0\) vì dấu ban đầu có bằng. Nếu em viết \(x\ge0\), hãy thử \(x=1\) trong đề gốc để thấy kết luận sai.
-
-**Kiểm lỗi**
-
-Nếu em quên đổi chiều khi chia cho số âm, thử thế một giá trị vào bất phương trình ban đầu để phát hiện sai miền nghiệm. Đọc lại **Kiến thức 1.1** rồi làm **Bài 1** trong Luyện tập; phải nêu rõ hệ số âm ở bước chia.
 
 </details>
 
@@ -117,17 +112,10 @@ Chẳng hạn, \(x^2-5x+6\) có \(\Delta=1\) và hai nghiệm 2, 3; \(f(x)=(x-2)
 
 **Vận dụng**
 
-Tam thức \(x^2+2x+1\) có biệt thức và nghiệm nào?
+
+<!-- SLM_EXERCISE_REF: THPT-TOP02-KFT02; COLLECTION: TOPIC:CD02:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-\(\Delta=0\), nghiệm kép \(x=-1\) vì \(x^2+2x+1=(x+1)^2\).
-
-Quên 2a hoặc sai dấu b thì thử nhân tích để kiểm nghiệm.
-
-**Kiểm lỗi**
-
-Nếu em nhầm hệ số \(b\) với \(b'=\frac b2\), nghiệm tính được sẽ sai dù quy trình xét dấu trông đúng. Xem **Kiến thức 2.1**, làm **Bài 3** rồi **Bài 4** để so trường hợp hai nghiệm và nghiệm kép; thế nghiệm ngược vào tam thức để kiểm.
 
 </details>
 
@@ -151,17 +139,10 @@ Xét ví dụ: \(2x^2+2x+3\) có \(\Delta=-20<0,\ a=2>0\), nên luôn dương; h
 
 **Vận dụng**
 
-Tam thức \(-x^2+2x-3\) có dấu gì?
+
+<!-- SLM_EXERCISE_REF: THPT-TOP02-KFT03; COLLECTION: TOPIC:CD02:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-\(-x^2+2x-3=-[(x-1)^2+2]&lt;0\) với mọi x.
-
-Nếu kết luận “không có nghiệm vì \(\Delta&lt;0\)”, thử \(x=0\) trước khi quyết định.
-
-**Kiểm lỗi**
-
-Nếu thấy \(\Delta&lt;0\) rồi kết luận biểu thức không dương hay âm ở đâu cả, em đã nhầm **không có nghiệm bằng 0** với **không có dấu**. Đọc **Kiến thức 2.2**, thử **Bài 5** và **Bài 6** bằng cách hoàn phương.
 
 </details>
 
@@ -181,17 +162,10 @@ Hãy kiểm tra trường hợp sau: \(-2(x-3)^2\le0\) với mọi x; bằng 0 k
 
 **Vận dụng**
 
-Giải \((x+4)^2\le0\).
+
+<!-- SLM_EXERCISE_REF: THPT-TOP02-KFT04; COLLECTION: TOPIC:CD02:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-Chỉ \(x=-4\) vì bình phương luôn không âm.
-
-Nếu viết một khoảng, thử \(x=-3\) để bác bỏ.
-
-**Kiểm lỗi**
-
-Nếu em vẽ bảng dấu đổi từ dương sang âm khi gặp nghiệm kép, hãy thử ở hai phía: \(3(1-2)^2=3\) và \(3(3-2)^2=3\). Đọc lại **Kiến thức 2.3**, rồi làm **Bài 7** và **Bài 8** để phân biệt nghiệm kép, dấu bằng và dấu của hệ số \(a\).
 
 </details>
 
@@ -215,17 +189,10 @@ Chẳng hạn, với \(f(x)=x^2-4x+3=(x-1)(x-3)\) như trên hình bên dưới,
 
 **Vận dụng**
 
-Giải \(-(x+1)(x-4)>0\).
+
+<!-- SLM_EXERCISE_REF: THPT-TOP02-KFT05; COLLECTION: TOPIC:CD02:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-Tập nghiệm là \((-1;4)\), tức \(-1&lt;x&lt;4\); không lấy hai đầu mút.
-
-Nếu sai, thử một x nằm giữa nghiệm để đối chiếu dấu của hai thừa số.
-
-**Kiểm lỗi**
-
-Nếu chọn khoảng sai dấu, hãy thử mỗi miền bằng một giá trị cụ thể rồi nhìn dấu của từng thừa số, không chỉ nhìn sơ đồ. Ôn **Kiến thức 2.4**, làm **Bài 9** và **Bài 10** trong Luyện tập, nhớ tách hẳn hai nghiệm với các khoảng.
 
 </details>
 
@@ -249,17 +216,10 @@ Chẳng hạn, \(x^2-5x+6\le0\iff(x-2)(x-3)\le0\), suy ra \(x\in[2;3]\). Chọn 
 
 **Vận dụng**
 
-Giải \(-x^2+4x-3>0\).
+
+<!-- SLM_EXERCISE_REF: THPT-TOP02-KFT06; COLLECTION: TOPIC:CD02:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-\(1&lt;x&lt;3\) vì \(-(x-1)(x-3)>0\) đúng trên khoảng đó.
-
-Nếu em lấy nhầm hai đầu mút \(x=1\) hoặc \(x=3\) cho bất phương trình \(-x^2+4x-3>0\), hãy thế lại: ở cả hai điểm, vế trái bằng \(0\), nên **không thỏa dấu \(>0\)**. Dấu \(\ge0\) mới cho phép lấy hai đầu mút.
-
-**Kiểm lỗi**
-
-Nếu em lấy \(x=1\) hoặc \(x=3\) cho dấu \(>0\), hãy thế vào đề gốc để thấy cả hai cho giá trị 0. Đọc **Kiến thức 2.5**, rồi so **Bài 11** (dấu nghiêm) với **Bài 12** (dấu có bằng).
 
 </details>
 
@@ -279,17 +239,10 @@ Chẳng hạn, \(x^2+2(m-1)x+(m+1)>0\) với mọi x khi \(\Delta=4m(m-3)<0\), t
 
 **Vận dụng**
 
-Tìm m để \(x^2-2mx+1\ge0\) với mọi x.
+
+<!-- SLM_EXERCISE_REF: THPT-TOP02-KFT07; COLLECTION: TOPIC:CD02:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-\(\Delta=4(m^2-1)\le0\), suy ra \(m\in[-1;1]\).
-
-Ở bài Vận dụng, hai biên \(m=-1\) và \(m=1\) đều được nhận vì tam thức lần lượt là \((x+1)^2\) và \((x-1)^2\), luôn không âm. Nếu đề yêu cầu dương nghiêm ngặt thì hai biên này phải loại, vì tại nghiệm kép tam thức bằng 0.
-
-**Kiểm lỗi**
-
-Trong Ví dụ, nếu em nhận \(m=0\) hoặc \(m=3\), hãy thử tại nghiệm kép: lần lượt là \(x=1\) và \(x=-2\), nơi tam thức bằng 0. Hai giá trị tham số này không thỏa yêu cầu dương nghiêm ngặt. Trái lại, bài Vận dụng yêu cầu không âm nên nhận hai biên \(m=\pm1\). Xem lại **Kiến thức 2.6**, giải **Bài 13** và **Bài 14**, rồi tự luận **Bài 17** để kiểm trực tiếp giá trị tại nghiệm kép.
 
 </details>
 
@@ -309,17 +262,10 @@ Xét ví dụ: 20 m rào ba cạnh sát tường. Điều kiện \(0<x<10\); t�
 
 **Vận dụng**
 
-Độ cao của một vật so với mặt đất được mô hình hóa bởi \(h(t)=-t^2+6t\) (m), trong đó \(t\) tính bằng giây và \(0\le t\le6\). Trong khoảng thời gian nào vật cao ít nhất 8 m?
+
+<!-- SLM_EXERCISE_REF: THPT-TOP02-KFT08; COLLECTION: TOPIC:CD02:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-\(h(t)\ge8\) tương đương \((t-2)(t-4)\le0\), nên \(t\in[2;4]\). Khoảng này nằm trong miền thời gian \([0;6]\). Vậy vật cao ít nhất 8 m từ giây thứ 2 đến giây thứ 4, kể cả hai đầu mút.
-
-Nếu có nghiệm âm, kiểm lại điều kiện khi đặt biến thay vì nhận tất cả.
-
-**Kiểm lỗi**
-
-Nếu em cho nghiệm âm hoặc bỏ qua đơn vị thời gian/độ dài, kết quả đại số có thể không là phương án thực tế. Đọc **Kiến thức 2.7**, làm **Bài 15** và **Bài 16** trong Luyện tập; lấy giao với miền vật lý trước khi kết luận.
 
 </details>
 
@@ -349,17 +295,10 @@ Hãy kiểm tra trường hợp sau: \(0x+2y\ge4\) vẫn bậc nhất hai ẩn, 
 
 **Vận dụng**
 
-Bất phương trình \(-x+0y<1\) có đúng dạng bậc nhất hai ẩn không và \((0;5)\) có thỏa không?
+
+<!-- SLM_EXERCISE_REF: THPT-TOP02-KFT09; COLLECTION: TOPIC:CD02:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-Đúng dạng, vì \((a;b)=(-1;0)\ne(0;0)\); thay \((0;5)\) được \(0&lt;1\) đúng.
-
-Nếu nghĩ bắt buộc có cả x và y, kiểm điều kiện hệ số không đồng thời bằng 0.
-
-**Kiểm lỗi**
-
-Nếu em loại \(0x-3y>1\) chỉ vì không có \(x\) trong thực tế, hãy nhớ điều kiện là \((a;b)\ne(0;0)\), không cần cả hai khác 0. Quay lại **Kiến thức 3.1** rồi làm **Bài 18** và **Bài 32**.
 
 </details>
 
@@ -379,17 +318,10 @@ Chẳng hạn, với \(x-2y>3\), điểm \((4;0)\) thỏa vì \(4>3\); điểm \
 
 **Vận dụng**
 
-\((3;0)\) thỏa \(x+2y\ge3\) không; O thử phía được không?
+
+<!-- SLM_EXERCISE_REF: THPT-TOP02-KFT10; COLLECTION: TOPIC:CD02:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-\((3;0)\) thỏa dấu bằng; O ngoài đường \(x+2y=3\) nên thử phía được, nhưng O không thỏa bất phương trình.
-
-Nếu điểm thử ở biên, chọn \((1;0)\) hoặc \((0;1)\) khác và thế lại.
-
-**Kiểm lỗi**
-
-Nếu em lấy một điểm **nằm trên đường biên** để quyết định phía tô, phép thử chỉ cho dấu bằng nên không xác định phía. Đọc **Kiến thức 3.2**, thực hiện **Bài 22** và **Bài 24** với điểm thử ngoài đường thẳng.
 
 </details>
 
@@ -413,17 +345,10 @@ Bản thân đường biên có được lấy hay không phụ thuộc vào d�
 
 **Vận dụng**
 
-Với \(x+2y\ge4\), biên thế nào, O thỏa không?
+
+<!-- SLM_EXERCISE_REF: THPT-TOP02-KFT11; COLLECTION: TOPIC:CD02:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-Biên liền, O không thỏa \(0\ge4\), tô phía \(y\ge2-\frac{x}{2}\).
-
-Tô sai? Thử O hoặc một điểm ngoài biên để kiểm dấu và đổi chiều.
-
-**Kiểm lỗi**
-
-Nếu em vẽ biên nét đứt cho dấu \(\ge\), em đã bỏ các phương án đạt **bằng** ngưỡng. Đọc **Kiến thức 3.3**, làm **Bài 20** và **Bài 21**; kiểm dấu bằng với một điểm trên đường thẳng trước khi tô miền.
 
 </details>
 
@@ -443,17 +368,10 @@ Chẳng hạn, mỗi thùng A giá 4 nghìn đồng, mỗi thùng B giá 7 nghì
 
 **Vận dụng**
 
-Mỗi sản phẩm loại A được 2 điểm thưởng, loại B được 3 điểm. Gọi \(x,y\) lần lượt là số sản phẩm hai loại (số nguyên không âm). Cần ít nhất 12 điểm. Phương án \((x;y)=(3;2)\) có đạt yêu cầu không?
+
+<!-- SLM_EXERCISE_REF: THPT-TOP02-KFT12; COLLECTION: TOPIC:CD02:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-Điều kiện là \(2x+3y\ge12\), với \(x,y\) là số nguyên không âm. Phương án đã cho đạt đúng \(2\cdot3+3\cdot2=12\) điểm, nên được nhận.
-
-Nhầm ít nhất với ≤ thì thử phương án bằng và thấp hơn ngưỡng để sửa.
-
-**Kiểm lỗi**
-
-Nếu em viết \(\le\) khi đề nói “ít nhất” hoặc quên \(x,y\) là số sản phẩm/vé, mô hình có thể nhận cả phương án sai thực tế. Đọc **Kiến thức 3.4**, làm **Bài 23** và **Bài 25**, kiểm đơn vị và tính nguyên không âm.
 
 </details>
 
@@ -477,17 +395,10 @@ Xét ví dụ: \(x\ge0,\ y\ge0,\ x+y\le6\) tạo tam giác kín với các đỉ
 
 **Vận dụng**
 
-Hai điều kiện \(x+y\le5\) và \(x+y\ge7\) có nghiệm chung không?
+
+<!-- SLM_EXERCISE_REF: THPT-TOP02-KFT13; COLLECTION: TOPIC:CD02:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-Không, vì tổng \(t=x+y\) không thể vừa nhỏ hơn hoặc bằng 5 vừa lớn hơn hoặc bằng 7.
-
-Nếu nhầm giao thành hợp, lấy một điểm chỉ thỏa một điều kiện để bác bỏ.
-
-**Kiểm lỗi**
-
-Nếu em nhầm **giao** thành **hợp**, một điểm chỉ thỏa một bất phương trình sẽ bị nhận sai. Đọc **Kiến thức 3.5**, làm **Bài 26** và **Bài 29**: thay cùng một cặp \((x;y)\) vào **mọi** điều kiện của hệ.
 
 </details>
 
@@ -507,15 +418,10 @@ Hãy kiểm tra trường hợp sau: Trên miền \(x\ge0,\ y\ge0\) không bị 
 
 **Vận dụng**
 
-Trên miền \(x\ge0,y\ge0\) không bị chặn, hàm mục tiêu \(F=-2x-y\) có giá trị lớn nhất và nhỏ nhất hữu hạn không? Giải thích bằng một điểm cụ thể và một dãy phương án.
+
+<!-- SLM_EXERCISE_REF: THPT-TOP02-KFT14; COLLECTION: TOPIC:CD02:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-Miền \(x,y\ge0\) không bị chặn, nhưng \(F=-2x-y\le0\) nên có **giá trị lớn nhất bằng 0** tại \(O=(0;0)\). Không có giá trị nhỏ nhất hữu hạn: lấy \(x=t\ge0,y=0\), ta được \(F=-2t\to-\infty\) khi \(t\to+\infty\). Đây là lý do không được suy từ “miền không bị chặn” ra “không có mọi cực trị”.
-
-**Kiểm lỗi**
-
-Nếu thấy miền không bị chặn rồi kết luận không có cả giá trị lớn nhất lẫn nhỏ nhất, em đã bỏ qua chiều biến thiên của hàm mục tiêu. Đọc **Kiến thức 3.6**, rồi làm **Bài 29** (miền rỗng) và **Bài 30** (miền không bị chặn); chỉ kết luận sau khi kiểm trực tiếp hàm.
 
 </details>
 
@@ -549,17 +455,10 @@ Vậy giá trị lớn nhất là 11 tại \(B\). Hình phía trên minh họa m
 
 **Vận dụng**
 
-Với \(x,y\ge0,\ x+y\le4\), hàm \(F=x+y\) đạt giá trị lớn nhất ở đâu?
+
+<!-- SLM_EXERCISE_REF: THPT-TOP02-KFT15; COLLECTION: TOPIC:CD02:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-Mọi điểm trên cạnh \(x+y=4\) của miền khả thi đều đạt 4, không chỉ một đỉnh.
-
-Nếu bỏ một đỉnh, vẽ từng đường và kiểm giao có thỏa tất cả ràng buộc.
-
-**Kiểm lỗi**
-
-Nếu em chỉ kiểm một đỉnh rồi nói đó là **nghiệm tối ưu duy nhất**, em có thể bỏ cả cạnh mà hàm mục tiêu không đổi. Đọc **Kiến thức 4.1**, so **Bài 33** (một đỉnh đạt cực đại) với **Bài 34** (mọi điểm trên cạnh đạt cực đại).
 
 </details>
 
@@ -586,17 +485,10 @@ Vậy giá trị lớn nhất trong các phương án nguyên là 13 tại \((3;
 
 **Vận dụng**
 
-Với \(x+2y\le4,\ 2x+y\le4,\ x,y\in\mathbb Z_{\ge0}\), giá trị lớn nhất của \(F=x+y\) là bao nhiêu?
+
+<!-- SLM_EXERCISE_REF: THPT-TOP02-KFT16; COLLECTION: TOPIC:CD02:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-Tối ưu nguyên là 2 tại \((2;0),(1;1),(0;2)\), dù tối ưu liên tục đạt \(\frac83\).
-
-Nếu làm tròn tọa độ mà bỏ điều kiện, liệt kê từng y và x lớn nhất hợp lệ.
-
-**Kiểm lỗi**
-
-Nếu em làm tròn nghiệm tối ưu liên tục thành số nguyên mà không kiểm lại ràng buộc, kết quả có thể không khả thi hoặc chưa tối ưu. Đọc **Kiến thức 4.2**, thử **Bài 35** và **Bài 37** bằng liệt kê các cặp nguyên hợp lệ rồi so giá trị mục tiêu.
 
 </details>
 

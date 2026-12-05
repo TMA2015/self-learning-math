@@ -65,16 +65,10 @@ Trước khi đếm kết quả thuận lợi, phải xác định đúng không
 
 **Vận dụng**
 
-Gieo một xúc xắc 8 mặt đồng khả năng ghi các số 1–8. Viết Ω và biến cố “ra số chẵn”.
-
 <!-- ITEM_ID: THPT-TOP20-T01; ROLE: TOPIC_FIRST_TRY; PRIMARY_OUTCOME: TOP20-O01; CONTENT_VERSION: TOP20-R02; Q15_CANONICAL_NEW_ONLY; ASSESSMENT: PUBLIC_FORMATIVE_NO_MASTERY -->
+<!-- SLM_EXERCISE_REF: THPT-TOP20-T01; COLLECTION: TOPIC:CD20:KNOWLEDGE_FIRST_TRY -->
+
 <details markdown="1"><summary>Đối chiếu</summary>
-
-\(\Omega=\{1,2,3,4,5,6,7,8\}\); \(A=\{2,4,6,8\}\).
-
-**Kiểm lỗi**
-
-Nếu chỉ viết xác suất \(\frac{1}{2}\), em chưa mô tả biến cố; hãy ghi kết quả sơ cấp vào tập. Ôn lại mục Kiến thức 1.1. Phép thử, không gian mẫu và biến cố và Bài luyện 1 tại Luyện tập 1.1. Không gian mẫu và tập kết quả của biến cố.
 
 </details>
 
@@ -84,16 +78,10 @@ Nếu chỉ viết xác suất \(\frac{1}{2}\), em chưa mô tả biến cố; h
 
 **Vận dụng**
 
-Một vòng quay cân đối có các kết quả ghi 1 đến 6. Biến cố A là “kết quả không lớn hơn 2”. Hãy viết A và nói khi nào A xảy ra.
-
 <!-- ITEM_ID: THPT-TOP20-T10; ROLE: TOPIC_FIRST_TRY; PRIMARY_OUTCOME: TOP20-O02; CONTENT_VERSION: TOP20-R02; Q15_CANONICAL_NEW_ONLY; ASSESSMENT: PUBLIC_FORMATIVE_NO_MASTERY -->
+<!-- SLM_EXERCISE_REF: THPT-TOP20-T10; COLLECTION: TOPIC:CD20:KNOWLEDGE_FIRST_TRY -->
+
 <details markdown="1"><summary>Đối chiếu</summary>
-
-**Lời giải:** \(A=\{1,2\}\); A xảy ra nếu lượt quay cho kết quả 1 hoặc 2.
-
-**Kiểm lỗi**
-
-Nếu viết \(A=\{2\}\), em đã bỏ kết quả 1 cũng không lớn hơn 2. Xem từng phần tử \(\Omega=\{1,\ldots,6\}\). Ôn lại mục Kiến thức 1.1. Phép thử, không gian mẫu và biến cố và Bài luyện 2 tại Luyện tập 1.2. Mô tả biến cố từ một điều kiện.
 
 </details>
 
@@ -132,16 +120,10 @@ Gộp các kết quả sơ cấp đồng khả năng thành vài nhãn có thể
 
 **Vận dụng**
 
-Hộp có 2 phiếu đỏ và 4 phiếu xanh khác nhau, rút đều một phiếu. \(P(\text{đỏ})\) có phải \(\frac{1}{2}\) vì có hai màu không?
-
 <!-- ITEM_ID: THPT-TOP20-T02; ROLE: TOPIC_FIRST_TRY; PRIMARY_OUTCOME: TOP20-O03; CONTENT_VERSION: TOP20-R02; Q15_CANONICAL_NEW_ONLY; ASSESSMENT: PUBLIC_FORMATIVE_NO_MASTERY -->
+<!-- SLM_EXERCISE_REF: THPT-TOP20-T02; COLLECTION: TOPIC:CD20:KNOWLEDGE_FIRST_TRY -->
+
 <details markdown="1"><summary>Đối chiếu</summary>
-
-Không. Sáu phiếu vật lí đồng khả năng, \(P(\text{đỏ})=\frac26=\frac13\).
-
-**Kiểm lỗi**
-
-Nếu dùng \(\frac{1}{2}\), em đếm màu thay vì từng phiếu; hãy đặt tên cho sáu phiếu. Ôn lại mục Kiến thức 1.2. Đồng khả năng và cách tính xác suất và Bài luyện 3 tại Luyện tập 1.3. Xác suất cổ điển từ phiếu đồng khả năng.
 
 </details>
 
@@ -153,16 +135,10 @@ Nếu dùng \(\frac{1}{2}\), em đếm màu thay vì từng phiếu; hãy đặt
 
 **Vận dụng**
 
-Tung hai đồng xu cân đối và độc lập. Nếu chỉ ghi số mặt ngửa 0, 1, 2 thì ba giá trị ấy có đồng khả năng không? Hãy viết các chuỗi sơ cấp và tính xác suất có đúng một mặt ngửa.
-
 <!-- ITEM_ID: THPT-TOP20-T11; ROLE: TOPIC_FIRST_TRY; PRIMARY_OUTCOME: TOP20-O06; CONTENT_VERSION: TOP20-R02; Q15_CANONICAL_NEW_ONLY; ASSESSMENT: PUBLIC_FORMATIVE_NO_MASTERY -->
+<!-- SLM_EXERCISE_REF: THPT-TOP20-T11; COLLECTION: TOPIC:CD20:KNOWLEDGE_FIRST_TRY -->
+
 <details markdown="1"><summary>Đối chiếu</summary>
-
-**Lời giải:** Không. Không gian mẫu gồm NN, NS, SN, SS, mỗi chuỗi có xác suất \(\frac{1}{4}\). Số ngửa 0 ứng với SS, số ngửa 1 ứng với NS và SN, số ngửa 2 ứng với NN. Vì vậy ba giá trị **không** đồng khả năng; xác suất đúng một ngửa là \(\frac{2}{4}=\frac{1}{2}\).
-
-**Kiểm lỗi**
-
-Nếu ra \(\frac{1}{3}\), em đã đếm ba **nhãn** thay vì bốn chuỗi sơ cấp. Liệt kê đủ NN, NS, SN, SS rồi ghép mỗi chuỗi với số mặt ngửa tương ứng. Ôn lại mục Kiến thức 1.2. Đồng khả năng và cách tính xác suất và Bài luyện 6 tại Luyện tập 1.6. Gộp kết quả không đồng khả năng.
 
 </details>
 
@@ -192,16 +168,10 @@ Không được đồng nhất **hiếm** với **không thể**. Một vé trú
 
 **Vận dụng**
 
-Có 20 thẻ đồng khả năng, đúng 1 thẻ màu đen. Tính \(P(\text{không đen})\). Biến cố đen có phải không thể?
-
 <!-- ITEM_ID: THPT-TOP20-T03; ROLE: TOPIC_FIRST_TRY; PRIMARY_OUTCOME: TOP20-O04; CONTENT_VERSION: TOP20-R02; Q15_CANONICAL_NEW_ONLY; ASSESSMENT: PUBLIC_FORMATIVE_NO_MASTERY -->
+<!-- SLM_EXERCISE_REF: THPT-TOP20-T03; COLLECTION: TOPIC:CD20:KNOWLEDGE_FIRST_TRY -->
+
 <details markdown="1"><summary>Đối chiếu</summary>
-
-\(P(\text{không đen})=\frac{19}{20}\); \(P(\text{đen})=\frac1{20}>0\) nên đen là hiếm, không phải không thể.
-
-**Kiểm lỗi**
-
-Nếu nói xác suất 0, em đã nhầm ít xảy ra với biến cố rỗng. Ôn lại mục Kiến thức 1.3. Biến cố đối và xác suất bé và Bài luyện 4 tại Luyện tập 1.4. Tính xác suất bằng biến cố đối.
 
 </details>
 
@@ -213,16 +183,10 @@ Nếu nói xác suất 0, em đã nhầm ít xảy ra với biến cố rỗng. 
 
 **Vận dụng**
 
-Trong 100 vé đồng khả năng chỉ có một vé trúng. Biến cố trúng vé là không thể hay hiếm? Viết xác suất.
-
 <!-- ITEM_ID: THPT-TOP20-T12; ROLE: TOPIC_FIRST_TRY; PRIMARY_OUTCOME: TOP20-O05; CONTENT_VERSION: TOP20-R02; Q15_CANONICAL_NEW_ONLY; ASSESSMENT: PUBLIC_FORMATIVE_NO_MASTERY -->
+<!-- SLM_EXERCISE_REF: THPT-TOP20-T12; COLLECTION: TOPIC:CD20:KNOWLEDGE_FIRST_TRY -->
+
 <details markdown="1"><summary>Đối chiếu</summary>
-
-**Lời giải:** \(P(\text{trúng})=\frac1{100}>0\); hiếm chứ không phải biến cố không thể.
-
-**Kiểm lỗi**
-
-Nếu \(P=0\), em đã bỏ một vé trúng còn có mặt trong Ω. Đếm \(n(A)=1\) và \(n(\Omega)=100\). Ôn lại mục Kiến thức 1.3. Biến cố đối và xác suất bé và Bài luyện 5 tại Luyện tập 1.5. Biến cố hiếm và biến cố không thể.
 
 </details>
 
@@ -264,16 +228,10 @@ Với câu hỏi “ít nhất một”, biến cố đối thường là “kh�
 
 **Vận dụng**
 
-Từ 6 học sinh chọn một nhóm 2 người không phân vai; so với chọn trưởng rồi phó, có bao nhiêu kết quả mỗi loại?
-
 <!-- ITEM_ID: THPT-TOP20-T04; ROLE: TOPIC_FIRST_TRY; PRIMARY_OUTCOME: TOP20-O07; CONTENT_VERSION: TOP20-R02; Q15_CANONICAL_NEW_ONLY; ASSESSMENT: PUBLIC_FORMATIVE_NO_MASTERY -->
+<!-- SLM_EXERCISE_REF: THPT-TOP20-T04; COLLECTION: TOPIC:CD20:KNOWLEDGE_FIRST_TRY -->
+
 <details markdown="1"><summary>Đối chiếu</summary>
-
-Không phân vai có \(\binom62=15\) nhóm; phân hai vai có 6×5=30 cặp có thứ tự.
-
-**Kiểm lỗi**
-
-Nếu có cả hai bằng 30, nhóm AB và BA đã bị đếm hai lần ở trường hợp không phân vai. Ôn lại mục Kiến thức 1.4. Đếm kết quả bằng tổ hợp và sơ đồ cây và Bài luyện 7 tại Luyện tập 1.7. Chọn nhóm không xét thứ tự.
 
 </details>
 
@@ -283,16 +241,10 @@ Nếu có cả hai bằng 30, nhóm AB và BA đã bị đếm hai lần ở tr�
 
 **Vận dụng**
 
-Từ 5 phiếu khác nhau (1 đỏ, 4 xanh), chọn đều **hai phiếu không xét thứ tự**. Xác suất ít nhất một phiếu đỏ?
-
 <!-- ITEM_ID: THPT-TOP20-T13; ROLE: TOPIC_FIRST_TRY; PRIMARY_OUTCOME: TOP20-O08; CONTENT_VERSION: TOP20-R02; Q15_CANONICAL_NEW_ONLY; ASSESSMENT: PUBLIC_FORMATIVE_NO_MASTERY -->
+<!-- SLM_EXERCISE_REF: THPT-TOP20-T13; COLLECTION: TOPIC:CD20:KNOWLEDGE_FIRST_TRY -->
+
 <details markdown="1"><summary>Đối chiếu</summary>
-
-**Lời giải:** \(P=1-P(\text{cả hai xanh})=1-\frac{\binom42}{\binom52}=1-\frac6{10}=\frac25\).
-
-**Kiểm lỗi**
-
-Nếu dùng \(1-\frac45\) thì em đang xét một phiếu. Mẫu này là **nhóm hai phiếu**, phải đếm \(\binom{5}{2}\). Ôn lại mục Kiến thức 1.4. Đếm kết quả bằng tổ hợp và sơ đồ cây và Bài luyện 8 tại Luyện tập 1.8. Ít nhất một và biến cố đối.
 
 </details>
 
@@ -320,16 +272,10 @@ Khi gieo hai xúc xắc phân biệt, có 36 **cặp có thứ tự** đồng kh
 
 **Vận dụng**
 
-Gieo hai xúc xắc phân biệt, cân đối. Có bao nhiêu cặp sơ cấp đồng khả năng và \(P(\text{tổng số chấm bằng 12})\)?
-
 <!-- ITEM_ID: THPT-TOP20-T05; ROLE: TOPIC_FIRST_TRY; PRIMARY_OUTCOME: TOP20-O10; CONTENT_VERSION: TOP20-R02; Q15_CANONICAL_NEW_ONLY; ASSESSMENT: PUBLIC_FORMATIVE_NO_MASTERY -->
+<!-- SLM_EXERCISE_REF: THPT-TOP20-T05; COLLECTION: TOPIC:CD20:KNOWLEDGE_FIRST_TRY -->
+
 <details markdown="1"><summary>Đối chiếu</summary>
-
-Có 36 cặp có thứ tự; chỉ (6,6) có tổng 12 nên \(P=\frac1{36}\).
-
-**Kiểm lỗi**
-
-Không coi 11 tổng số chấm từ 2 đến 12 là đồng khả năng; tổng 12 chỉ có một cặp. Ôn lại Kiến thức 1.5, rồi làm Bài luyện 6 (Luyện tập 1.6) để lập các cặp sơ cấp đồng khả năng trước khi đếm mỗi giá trị tổng. Nếu vẫn nhầm thứ tự rút, luyện thêm Bài luyện 10 (Luyện tập 1.10).
 
 </details>
 
@@ -337,18 +283,10 @@ Không coi 11 tổng số chấm từ 2 đến 12 là đồng khả năng; tổn
 
 **Vận dụng**
 
-Trong hoạt động sau, các lần tung độc lập với nhau.
-
-Tung một đồng xu cân đối ba lần, coi chuỗi có thứ tự. Có mấy kết quả đồng khả năng và xác suất đúng hai mặt ngửa?
-
 <!-- ITEM_ID: THPT-TOP20-T14; ROLE: TOPIC_FIRST_TRY; PRIMARY_OUTCOME: TOP20-O09; CONTENT_VERSION: TOP20-R02; Q15_CANONICAL_NEW_ONLY; ASSESSMENT: PUBLIC_FORMATIVE_NO_MASTERY -->
+<!-- SLM_EXERCISE_REF: THPT-TOP20-T14; COLLECTION: TOPIC:CD20:KNOWLEDGE_FIRST_TRY -->
+
 <details markdown="1"><summary>Đối chiếu</summary>
-
-**Lời giải:** Có \(2^3=8\) chuỗi; đúng hai ngửa là NNS, NSN, SNN (3 chuỗi), \(P=\frac38\).
-
-**Kiểm lỗi**
-
-Nếu coi bốn nhóm “0, 1, 2 hoặc 3 lần ngửa” là bốn kết quả đồng khả năng, em đã gộp các chuỗi khác nhau. Bốn nhóm lần lượt chứa 1, 3, 3 và 1 chuỗi, nên phải đếm trên tám chuỗi đồng khả năng. Vẽ cây ba tầng. Ôn lại mục Kiến thức 1.5. Chọn đúng mô hình trước khi tính và Bài luyện 9 tại Luyện tập 1.9. Chuỗi có thứ tự trên sơ đồ cây.
 
 </details>
 
@@ -382,16 +320,10 @@ Hãy xét một lần gieo xúc xắc, với A là biến cố ra số chẵn v�
 
 **Vận dụng**
 
-Gieo một xúc xắc sáu mặt cân đối. A=ra số chẵn, B=ra số không lớn hơn 2. Viết \(A\cap B\) và \(A\cup B\).
-
 <!-- ITEM_ID: THPT-TOP20-T06; ROLE: TOPIC_FIRST_TRY; PRIMARY_OUTCOME: TOP20-O11; CONTENT_VERSION: TOP20-R12-20261121-T06; Q15_CANONICAL_NEW_ONLY; ASSESSMENT: PUBLIC_FORMATIVE_NO_MASTERY -->
+<!-- SLM_EXERCISE_REF: THPT-TOP20-T06; COLLECTION: TOPIC:CD20:KNOWLEDGE_FIRST_TRY -->
+
 <details markdown="1"><summary>Đối chiếu</summary>
-
-\(A=\{2,4,6\}\), \(B=\{1,2\}\); giao=\(\{2\}\), hợp=\(\{1,2,4,6\}\).
-
-**Kiểm lỗi**
-
-Nếu lấy \(B=\{4,5,6\}\) thì em đã chép điều kiện “lớn hơn 3” của hình minh họa, không phải điều kiện “không lớn hơn 2” trong đề này. Viết \(B=\{1,2\}\) trước; giao chỉ lấy phần chung \(\{2\}\), còn hợp chứa \(\{1,2,4,6\}\) và mỗi số được ghi đúng một lần. Ôn lại Kiến thức 2.1 và giải lại Bài luyện 11.
 
 </details>
 
@@ -440,16 +372,10 @@ Hai biến cố **xung khắc** không cùng xảy ra, còn hai biến cố **đ
 
 **Vận dụng**
 
-Tung một đồng xu cân đối và gieo xúc xắc cân đối độc lập. Xác suất đồng xu ngửa và xúc xắc chẵn là bao nhiêu?
-
 <!-- ITEM_ID: THPT-TOP20-T07; ROLE: TOPIC_FIRST_TRY; PRIMARY_OUTCOME: TOP20-O12; CONTENT_VERSION: TOP20-R02; Q15_CANONICAL_NEW_ONLY; ASSESSMENT: PUBLIC_FORMATIVE_NO_MASTERY -->
+<!-- SLM_EXERCISE_REF: THPT-TOP20-T07; COLLECTION: TOPIC:CD20:KNOWLEDGE_FIRST_TRY -->
+
 <details markdown="1"><summary>Đối chiếu</summary>
-
-\(P=\frac12\cdot\frac36=\frac14\). Hai phép thử độc lập nên số cặp thuận lợi=1×3 trong 12 cặp.
-
-**Kiểm lỗi**
-
-Nếu tính \(\frac12+\frac12\), em đang cộng xác suất mà đề yêu cầu cùng xảy ra. Ôn lại mục Kiến thức 2.2. Độc lập không phải xung khắc và Bài luyện 12 tại Luyện tập 2.2. Xác suất giao của hai biến cố độc lập.
 
 </details>
 
@@ -459,18 +385,10 @@ Nếu tính \(\frac12+\frac12\), em đang cộng xác suất mà đề yêu cầ
 
 **Vận dụng**
 
-Trong hoạt động sau, xúc xắc có sáu mặt cân đối.
-
-Gieo một xúc xắc: A=ra 1 và B=ra 6. A,B có xung khắc không? Có độc lập không?
-
 <!-- ITEM_ID: THPT-TOP20-T15; ROLE: TOPIC_FIRST_TRY; PRIMARY_OUTCOME: TOP20-O13; CONTENT_VERSION: TOP20-R02; Q15_CANONICAL_NEW_ONLY; ASSESSMENT: PUBLIC_FORMATIVE_NO_MASTERY -->
+<!-- SLM_EXERCISE_REF: THPT-TOP20-T15; COLLECTION: TOPIC:CD20:KNOWLEDGE_FIRST_TRY -->
+
 <details markdown="1"><summary>Đối chiếu</summary>
-
-**Lời giải:** \(A\cap B=\varnothing\) nên xung khắc; \(P(A)P(B)=\frac1{36}>0\) nhưng \(P(A\cap B)=0\) nên **không độc lập**.
-
-**Kiểm lỗi**
-
-Nếu viết “vì không xảy ra cùng nên độc lập”, em đã đảo khái niệm. Xung khắc là giao rỗng, độc lập cần kiểm tích xác suất. Ôn lại mục Kiến thức 2.2. Độc lập không phải xung khắc và Bài luyện 13 tại Luyện tập 2.3. Phân biệt xung khắc và độc lập.
 
 </details>
 
@@ -502,16 +420,10 @@ Nếu \(A\cap B=\varnothing\) thì không có phần chung bị đếm hai lần
 
 **Vận dụng**
 
-Gieo xúc xắc cân đối. A=lẻ, B=lớn hơn 3. Tính \(P(A\cup B)\) bằng quy tắc cộng.
-
 <!-- ITEM_ID: THPT-TOP20-T08; ROLE: TOPIC_FIRST_TRY; PRIMARY_OUTCOME: TOP20-O14; CONTENT_VERSION: TOP20-R02; Q15_CANONICAL_NEW_ONLY; ASSESSMENT: PUBLIC_FORMATIVE_NO_MASTERY -->
+<!-- SLM_EXERCISE_REF: THPT-TOP20-T08; COLLECTION: TOPIC:CD20:KNOWLEDGE_FIRST_TRY -->
+
 <details markdown="1"><summary>Đối chiếu</summary>
-
-\(A=\{1,3,5\}\), \(B=\{4,5,6\}\), giao=\(\{5\}\); \(P(A\cup B)=\frac36+\frac36-\frac16=\frac56\).
-
-**Kiểm lỗi**
-
-Nếu ra 1, em đã cộng mà quên trừ kết quả 5 được đếm hai lần. Ôn lại mục Kiến thức 2.3. Quy tắc cộng xác suất và Bài luyện 14 tại Luyện tập 2.4. Áp dụng quy tắc cộng xác suất.
 
 </details>
 
@@ -521,16 +433,10 @@ Nếu ra 1, em đã cộng mà quên trừ kết quả 5 được đếm hai l�
 
 **Vận dụng**
 
-Gieo xúc xắc cân đối. \(A=\{1,2\}\), \(B=\{5,6\}\). Tính \(P(A\cup B)\) và nêu vì sao cộng trực tiếp.
-
 <!-- ITEM_ID: THPT-TOP20-T16; ROLE: TOPIC_FIRST_TRY; PRIMARY_OUTCOME: TOP20-O15; CONTENT_VERSION: TOP20-R02; Q15_CANONICAL_NEW_ONLY; ASSESSMENT: PUBLIC_FORMATIVE_NO_MASTERY -->
+<!-- SLM_EXERCISE_REF: THPT-TOP20-T16; COLLECTION: TOPIC:CD20:KNOWLEDGE_FIRST_TRY -->
+
 <details markdown="1"><summary>Đối chiếu</summary>
-
-**Lời giải:** Hai tập rời nhau nên \(P(A\cap B)=0\), \(P(A\cup B)=\frac26+\frac26=\frac46=\frac23\).
-
-**Kiểm lỗi**
-
-Nếu tính \(\dfrac26\cdot\dfrac26=\dfrac19\), em đã dùng điều kiện độc lập khi chưa kiểm tra. Ở đây A, B xung khắc và đều có xác suất dương: giao có xác suất 0, không phải \(\dfrac19\). Đề hỏi hợp nên cộng trực tiếp hai xác suất. Ôn lại mục Kiến thức 2.3. Quy tắc cộng xác suất và Bài luyện 15 tại Luyện tập 2.5. Quy tắc cộng khi hai biến cố xung khắc.
 
 </details>
 
@@ -562,16 +468,10 @@ Cách suy nghĩ gọn hơn là xét tình huống ngược lại: “không có 
 
 **Vận dụng**
 
-Hai thiết bị hoạt động độc lập, xác suất hỏng lần lượt \(\frac{1}{5}\) và \(\frac{1}{4}\). Xác suất có ít nhất một thiết bị hoạt động là bao nhiêu?
-
 <!-- ITEM_ID: THPT-TOP20-T09; ROLE: TOPIC_FIRST_TRY; PRIMARY_OUTCOME: TOP20-O16; CONTENT_VERSION: TOP20-R02; Q15_CANONICAL_NEW_ONLY; ASSESSMENT: PUBLIC_FORMATIVE_NO_MASTERY -->
+<!-- SLM_EXERCISE_REF: THPT-TOP20-T09; COLLECTION: TOPIC:CD20:KNOWLEDGE_FIRST_TRY -->
+
 <details markdown="1"><summary>Đối chiếu</summary>
-
-\(P=1-P(\text{cả hai hỏng})=1-\frac15\cdot\frac14=\frac{19}{20}\).
-
-**Kiểm lỗi**
-
-Nếu nhân hai xác suất hoạt động \(\frac45\cdot\frac34\), em đang tính cả hai hoạt động, không phải ít nhất một. Ôn lại mục Kiến thức 2.4. Quy tắc nhân độc lập và biến cố đối và Bài luyện 16 tại Luyện tập 2.6. Quy tắc nhân cho hai phép thử độc lập.
 
 </details>
 
@@ -583,16 +483,10 @@ Nếu nhân hai xác suất hoạt động \(\frac45\cdot\frac34\), em đang tí
 
 **Vận dụng**
 
-Tung đồng xu cân đối và gieo xúc xắc cân đối độc lập. A=đồng xu ngửa, B=xúc xắc chẵn. Tính \(P(A\cup B)\).
-
 <!-- ITEM_ID: THPT-TOP20-T17; ROLE: TOPIC_FIRST_TRY; PRIMARY_OUTCOME: TOP20-O17; CONTENT_VERSION: TOP20-R02; Q15_CANONICAL_NEW_ONLY; ASSESSMENT: PUBLIC_FORMATIVE_NO_MASTERY -->
+<!-- SLM_EXERCISE_REF: THPT-TOP20-T17; COLLECTION: TOPIC:CD20:KNOWLEDGE_FIRST_TRY -->
+
 <details markdown="1"><summary>Đối chiếu</summary>
-
-**Lời giải:** \(P(A)=\frac12\), \(P(B)=\frac12\), \(P(A\cap B)=\frac14\). Vậy \(P(A\cup B)=\frac12+\frac12-\frac14=\frac34\).
-
-**Kiểm lỗi**
-
-Nếu được 1, em đã cộng mà chưa trừ phần **cả hai cùng xảy ra**; nếu được \(\frac{1}{4}\) đó là giao, không phải hợp. Ôn lại mục Kiến thức 2.4. Quy tắc nhân độc lập và biến cố đối và Bài luyện 17 tại Luyện tập 2.7. Tính xác suất hợp bằng cộng và trừ giao.
 
 </details>
 

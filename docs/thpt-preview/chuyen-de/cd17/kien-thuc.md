@@ -64,17 +64,10 @@ Trong hình, hãy chỉ rõ M ở ngoài \((P)\), H là chân của \(MH\perp(P)
 
 **Vận dụng**
 
-\(H\in d,\ AH\perp d,\ AH=3\,\mathrm{cm}\). Khoảng cách \(d(A,d)\) bằng bao nhiêu?
-
 <!-- ITEM_ID: THPT-TOP17-T01; ROLE: TOPIC_FIRST_TRY; PRIMARY_OUTCOME: TOP17-O01 -->
+<!-- SLM_EXERCISE_REF: THPT-TOP17-T01; COLLECTION: TOPIC:CD17:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-3 cm. Đoạn xiên AX không ngắn hơn AH.
-
-**Kiểm lỗi**
-
-Nếu lấy đoạn xiên AX làm khoảng cách từ A đến d, trở lại **Kiến thức 1.1**: \(AH\perp d\) mới cho đoạn ngắn nhất, với X khác H thì \(AX^2=AH^2+HX^2\). Tự thử **Bài luyện 1** và **Bài luyện 12**, tìm chân H trước khi tính.
 
 </details>
 
@@ -96,17 +89,10 @@ Nếu lấy đoạn xiên AX làm khoảng cách từ A đến d, trở lại **
 
 **Vận dụng**
 
-\(A\in(P)\). Khoảng cách \(d(A,(P))\) bằng bao nhiêu?
-
 <!-- ITEM_ID: THPT-TOP17-T02; ROLE: TOPIC_FIRST_TRY; PRIMARY_OUTCOME: TOP17-O02 -->
+<!-- SLM_EXERCISE_REF: THPT-TOP17-T02; COLLECTION: TOPIC:CD17:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-0, không cần dựng đoạn khác.
-
-**Kiểm lỗi**
-
-Nếu điểm A đã thuộc (P) mà em vẫn cho khoảng cách dương, đọc **Kiến thức 1.2**: chân vuông góc trùng chính A, khoảng cách bằng 0. Thử **Bài luyện 2** và **Bài luyện 13**, phân biệt đoạn vuông góc với đoạn xiên.
 
 </details>
 
@@ -134,17 +120,10 @@ Chẳng hạn, trong mặt phẳng Oxy, \(a:y=0\) và \(b:y=3\) song song. Chọ
 
 **Vận dụng**
 
-Đường \(d\parallel(P)\); hai điểm A, B thuộc d. Có \(d(A,(P))=d(B,(P))\) không?
-
 <!-- ITEM_ID: THPT-TOP17-T03; ROLE: TOPIC_FIRST_TRY; PRIMARY_OUTCOME: TOP17-O03 -->
+<!-- SLM_EXERCISE_REF: THPT-TOP17-T03; COLLECTION: TOPIC:CD17:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-Có, vì khoảng cách đường song song mặt phẳng không đổi theo điểm.
-
-**Kiểm lỗi**
-
-Nếu dùng bất kì điểm trên d mà chưa chứng minh \(d\parallel(P)\), đọc **Kiến thức 1.3**: khi đường song song phân biệt mặt, độ cao từ mọi điểm trên đường không đổi. Thử **Bài luyện 3** và **Bài luyện 14**.
 
 </details>
 
@@ -166,17 +145,10 @@ Nếu dùng bất kì điểm trên d mà chưa chứng minh \(d\parallel(P)\), 
 
 **Vận dụng**
 
-Hai mặt song song cách nhau theo pháp tuyến 4 m. Khoảng cách hai mặt?
-
 <!-- ITEM_ID: THPT-TOP17-T04; ROLE: TOPIC_FIRST_TRY; PRIMARY_OUTCOME: TOP17-O04 -->
+<!-- SLM_EXERCISE_REF: THPT-TOP17-T04; COLLECTION: TOPIC:CD17:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-4 m, là độ dài đoạn vuông góc chung.
-
-**Kiểm lỗi**
-
-Nếu dùng đoạn xiên nối hai điểm bất kì làm khoảng cách hai mặt, đọc **Kiến thức 1.4**: phải có hai mặt song song và đo bằng đoạn vuông góc chung. Thử **Bài luyện 4** và **Bài luyện 15**, tìm chân vuông góc.
 
 </details>
 
@@ -208,17 +180,10 @@ Vì sao hai cách đó hợp lý? Tịnh tiến đường a theo phương vuông
 
 **Vận dụng**
 
-Trong hình lập phương ABCD.A′B′C′D′ cạnh 5, hãy xác định đoạn vuông góc chung và khoảng cách giữa hai đường thẳng AB và CC′.
-
 <!-- ITEM_ID: THPT-TOP17-T05; ROLE: TOPIC_FIRST_TRY; PRIMARY_OUTCOME: TOP17-O05 -->
+<!-- SLM_EXERCISE_REF: THPT-TOP17-T05; COLLECTION: TOPIC:CD17:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-BC là đoạn vuông góc chung: \(B\in AB,\ C\in CC'\); \(BC\perp AB\) trong đáy hình vuông và \(BC\perp CC'\) vì \(CC'\perp(ABCD)\). Hai đường AB và \(CC'\) chéo nhau, nên khoảng cách bằng \(BC=5\).
-
-**Kiểm lỗi**
-
-Nếu chỉ kiểm đoạn nối vuông góc một đường, đọc **Kiến thức 1.5**: hai chân phải nằm trên hai đường chéo nhau và đoạn nối vuông góc **cả hai phương**. Thử **Bài luyện 11** và **Bài luyện 16**, chỉ rõ hai đầu mút.
 
 </details>
 
@@ -246,17 +211,10 @@ Nếu chỉ kiểm đoạn nối vuông góc một đường, đọc **Kiến th
 
 **Vận dụng**
 
-Chóp có chiều cao 4 và cạnh bên 5. Giá trị h trong công thức \(V=\frac13S_{\text{đáy}}h\) là bao nhiêu?
-
 <!-- ITEM_ID: THPT-TOP17-T06; ROLE: TOPIC_FIRST_TRY; PRIMARY_OUTCOME: TOP17-O06 -->
+<!-- SLM_EXERCISE_REF: THPT-TOP17-T06; COLLECTION: TOPIC:CD17:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-4, vì chiều cao là đoạn vuông góc.
-
-**Kiểm lỗi**
-
-Nếu nhầm cạnh bên hoặc đường cao mặt bên với chiều cao chóp, đọc **Kiến thức 1.6**: h là khoảng cách vuông góc từ đỉnh đến mặt đáy. Thử **Bài luyện 6** và **Bài luyện 17**, dựng tâm đáy và tam giác vuông.
 
 </details>
 
@@ -290,17 +248,10 @@ Hãy tìm cùng một **diện tích đáy S** và **chiều cao vuông góc h**
 
 **Vận dụng**
 
-Lăng trụ có \(S_{\text{đáy}}=12\,\mathrm{cm}^2\), \(h=5\,\mathrm{cm}\); thể tích?
-
 <!-- ITEM_ID: THPT-TOP17-T07; ROLE: TOPIC_FIRST_TRY; PRIMARY_OUTCOME: TOP17-O07 -->
+<!-- SLM_EXERCISE_REF: THPT-TOP17-T07; COLLECTION: TOPIC:CD17:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-\(60\,\mathrm{cm}^3\), vì \(V=S_{\text{đáy}}h\).
-
-**Kiểm lỗi**
-
-Nếu lấy cạnh bên của lăng trụ xiên làm h, đọc **Kiến thức 2.1**: \(V=S_{\text{đáy}}h\) với h là khoảng cách vuông góc giữa hai đáy. Thử **Bài luyện 19** và **Bài luyện 29**, kiểm đơn vị khối.
 
 </details>
 
@@ -322,17 +273,10 @@ Nếu lấy cạnh bên của lăng trụ xiên làm h, đọc **Kiến thức 2
 
 **Vận dụng**
 
-Chóp có \(S_{\text{đáy}}=12\,\mathrm{cm}^2\), \(h=5\,\mathrm{cm}\); thể tích?
-
 <!-- ITEM_ID: THPT-TOP17-T08; ROLE: TOPIC_FIRST_TRY; PRIMARY_OUTCOME: TOP17-O08 -->
+<!-- SLM_EXERCISE_REF: THPT-TOP17-T08; COLLECTION: TOPIC:CD17:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-\(20\,\mathrm{cm}^3\); phải có hệ số \(\frac13\).
-
-**Kiểm lỗi**
-
-Nếu tính thể tích chóp bằng công thức lăng trụ, đọc **Kiến thức 2.2**: chóp có cùng đáy và chiều cao chỉ bằng **một phần ba** thể tích lăng trụ. Thử **Bài luyện 20** và **Bài luyện 30**, ghi rõ hệ số \(\frac13\).
 
 </details>
 
@@ -354,17 +298,10 @@ Nếu tính thể tích chóp bằng công thức lăng trụ, đọc **Kiến t
 
 **Vận dụng**
 
-Hộp chữ nhật có ba kích thước 2 cm, 5 cm và 0,3 dm. Đổi về cùng đơn vị rồi tính thể tích.
-
 <!-- ITEM_ID: THPT-TOP17-T09; ROLE: TOPIC_FIRST_TRY; PRIMARY_OUTCOME: TOP17-O09 -->
+<!-- SLM_EXERCISE_REF: THPT-TOP17-T09; COLLECTION: TOPIC:CD17:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-\(0{,}3\,\mathrm{dm}=3\,\mathrm{cm}\), nên thể tích bằng \(2\cdot5\cdot3=30\,\mathrm{cm}^3\).
-
-**Kiểm lỗi**
-
-Nếu lẫn diện tích bề mặt với thể tích hình hộp, đọc **Kiến thức 2.3**: thể tích bằng tích ba kích thước vuông góc. Thử **Bài luyện 21** và **Bài luyện 31**, ghi đơn vị \(\mathrm{cm}^3\) hoặc \(\mathrm m^3\).
 
 </details>
 
@@ -402,17 +339,10 @@ V=\frac{SH}{3}-\frac{S'H'}{3}
 
 **Vận dụng**
 
-Chóp cụt có \(S=16,\ S'=4,\ h=6\). Giá trị \(\sqrt{SS'}\) bằng bao nhiêu?
-
 <!-- ITEM_ID: THPT-TOP17-T10; ROLE: TOPIC_FIRST_TRY; PRIMARY_OUTCOME: TOP17-O10 -->
+<!-- SLM_EXERCISE_REF: THPT-TOP17-T10; COLLECTION: TOPIC:CD17:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-8, vì \(\sqrt{16\cdot4}=8\).
-
-**Kiểm lỗi**
-
-Nếu thiếu \(\sqrt{SS'}\), nhầm diện tích đáy với tỉ số cạnh hoặc dùng cạnh xiên làm h, đọc **Kiến thức 2.4**: chóp cụt là mặt cắt song song tạo hai đáy đồng dạng, \(V=\frac h3(S+S'+\sqrt{SS'})\). Thử **Bài luyện 22** và **Bài luyện 32**, kiểm giới hạn chóp/lăng trụ.
 
 </details>
 
@@ -449,17 +379,10 @@ Khi \(k=0\), \(V=48\,\mathrm{cm}^3\) (giới hạn hình chóp); khi \(k=\frac12
 
 **Vận dụng**
 
-Khối lăng trụ có diện tích đáy \(6\,\mathrm m^2\), cao 10 m. Thể tích?
-
 <!-- ITEM_ID: THPT-TOP17-T11; ROLE: TOPIC_FIRST_TRY; PRIMARY_OUTCOME: TOP17-O11 -->
+<!-- SLM_EXERCISE_REF: THPT-TOP17-T11; COLLECTION: TOPIC:CD17:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-\(60\,\mathrm m^3\), không phải \(60\,\mathrm m^2\).
-
-**Kiểm lỗi**
-
-Nếu quên hệ số \(\frac12\) cho đáy tam giác vuông hoặc đổi xăng-ti-mét khối sang lít sai, đọc **Kiến thức 2.5**: tính diện tích đáy trước, nhân chiều cao vuông góc rồi mới đổi đơn vị. Thử **Bài luyện 23** và **Bài luyện 33**.
 
 </details>
 
@@ -485,17 +408,10 @@ Nếu quên hệ số \(\frac12\) cho đáy tam giác vuông hoặc đổi xăng
 
 **Vận dụng**
 
-Chóp đều đáy vuông cạnh 6 và đường cao mặt bên 5. Tính chiều cao và thể tích của khối chóp.
-
 <!-- ITEM_ID: THPT-TOP17-T12; ROLE: TOPIC_FIRST_TRY; PRIMARY_OUTCOME: TOP17-O12 -->
+<!-- SLM_EXERCISE_REF: THPT-TOP17-T12; COLLECTION: TOPIC:CD17:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-Chiều cao là 4, từ tam giác vuông nối đỉnh, tâm đáy, trung điểm cạnh: \(5^2-3^2=4^2\). Diện tích đáy bằng 36, nên thể tích bằng \(\frac13\cdot36\cdot4=48\) đơn vị khối.
-
-**Kiểm lỗi**
-
-Nếu thế đường cao mặt bên vào h của công thức thể tích, đọc **Kiến thức 2.6**: dựng tâm đáy, trung điểm cạnh, dùng Pitago tìm chiều cao vuông góc. Thử **Bài luyện 7** và **Bài luyện 34**, kiểm hình và đơn vị.
 
 </details>
 

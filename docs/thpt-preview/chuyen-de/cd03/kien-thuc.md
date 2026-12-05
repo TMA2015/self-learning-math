@@ -69,15 +69,10 @@ Với \(x+5=12\), trừ cùng 5 ở hai vế cho \(x=7\); làm ngược lại b�
 
 **Vận dụng**
 
-Giải \(3x+2=11\). Vì sao hai bước chuyển vế và chia cho 3 không làm đổi tập nghiệm?
+
+<!-- SLM_EXERCISE_REF: THPT-TOP03-KFT01; COLLECTION: TOPIC:CD03:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-Trừ 2 ở hai vế được \(3x=9\); chia cho \(3\ne0\) được \(x=3\). Cả hai bước đều có phép ngược hợp lệ. Thử lại: \(3\cdot3+2=11\). Nếu em dùng dấu tương đương cho phép bình phương mà không kiểm điều kiện, hãy so trường hợp \(x=3\) và \(x=-3\) ở ví dụ trên.
-
-**Kiểm lỗi**
-
-Nếu em chỉ tìm một nghiệm sau khi biến đổi hoặc đặt dấu tương đương cho một phép bình phương không có chiều ngược, hãy đọc lại **Kiến thức 1.1**, rồi giải **Bài 1** và **Bài 2** trong Luyện tập. Kiểm từng nghiệm bằng cách thế vào phương trình ban đầu; phân biệt phép trừ/chia hằng số khác 0 với bước có thể sinh nghiệm ngoại lai.
 
 </details>
 
@@ -99,13 +94,10 @@ Chẳng hạn, giải \(m(x-2)=0\): nếu \(m\ne0\) thì \(x=2\); nếu \(m=0\) 
 
 **Vận dụng**
 
-Giải \(a(x-1)=0\) theo tham số a.
+
+<!-- SLM_EXERCISE_REF: THPT-TOP03-KFT02; COLLECTION: TOPIC:CD03:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-Nếu \(a\ne0\) thì \(x=1\); nếu \(a=0\) thì mọi \(x\in\mathbb R\) đều là nghiệm.
-
-Nếu quên trường hợp hệ số 0, đặt \(a=0\) và thử \(x=6\); làm lại Bài 3 và Bài 4 trong phần Luyện tập.
 
 </details>
 
@@ -131,13 +123,10 @@ Xét ví dụ: \(x^2-x-6=0\Leftrightarrow (x-3)(x+2)=0\), suy ra \(x\in\{3;-2\}\
 
 **Vận dụng**
 
-Giải \((x-5)(x+1)=0\).
+
+<!-- SLM_EXERCISE_REF: THPT-TOP03-KFT03; COLLECTION: TOPIC:CD03:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-\(x=5\) hoặc \(x=-1\); thử vào từng thừa số.
-
-Nếu tìm được một nghiệm mà không xét nhân tử còn lại, quay lại \(ab=0\) và làm lại Bài 5 và Bài 6 trong phần Luyện tập.
 
 </details>
 
@@ -169,13 +158,10 @@ Hãy kiểm tra trường hợp sau: \(x^2-4x+3=0\). Ta có \(\Delta=16-12=4>0\)
 
 **Vận dụng**
 
-Giải \(x^2+4x+4=0\).
+
+<!-- SLM_EXERCISE_REF: THPT-TOP03-KFT04; COLLECTION: TOPIC:CD03:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-\((x+2)^2=0\Rightarrow x=-2\) (nghiệm kép), không phải hai giá trị khác nhau.
-
-Nếu \(\Delta&lt;0\) mà em vẫn tìm ra nghiệm thực, hãy thử hoàn thành bình phương. Ví dụ \(-x^2-1=0\Leftrightarrow x^2+1=0\). Vì \(x^2+1\ge1>0\) với mọi số thực x, phương trình vô nghiệm. Nếu hệ số bậc hai âm, đổi dấu cả hai vế trước khi xét tổng dương nghiêm ngặt; chỉ không âm thì chưa đủ để kết luận vô nghiệm. Làm lại Bài 7 và Bài 8 trong phần Luyện tập.
 
 </details>
 
@@ -201,13 +187,10 @@ Chẳng hạn, \(\frac{x+1}{x-3}=2\), điều kiện \(x\ne3\). Nhân hai vế v
 
 **Vận dụng**
 
-Giải \(\frac{x^2-9}{x-3}=0\).
+
+<!-- SLM_EXERCISE_REF: THPT-TOP03-KFT05; COLLECTION: TOPIC:CD03:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-Điều kiện \(x\ne3\). Tử số \((x-3)(x+3)=0\) cho 3 hoặc −3; loại 3, nghiệm duy nhất −3.
-
-Nếu rút gọn rồi kết luận nhận \(x=3\), thay \(x=3\) vào mẫu để thấy vô nghĩa; làm lại Bài 9 và Bài 10 trong phần Luyện tập.
 
 </details>
 
@@ -229,13 +212,10 @@ Chẳng hạn, \(\lvert x-1\rvert=3\) cho \(x-1=3\) hoặc \(x-1=-3\), nên \(x=
 
 **Vận dụng**
 
-Giải \(\lvert x+3\rvert=x+3\).
+
+<!-- SLM_EXERCISE_REF: THPT-TOP03-KFT06; COLLECTION: TOPIC:CD03:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-Vì \(\lvert u\rvert=u\) khi và chỉ khi \(u\ge0\), ta có \(x+3\ge0\Rightarrow x\ge-3\). Thử \(x=-4\) cho \(\lvert-1\rvert=1\ne-1\).
-
-Nếu quên điều kiện \(B\ge0\), thử một x làm B âm; làm lại Bài 11 và Bài 12 trong phần Luyện tập.
 
 </details>
 
@@ -269,13 +249,10 @@ Chẳng hạn, \(\sqrt{x+3}=x-1\) đòi hỏi \(x\ge1\). Bình phương được
 
 **Vận dụng**
 
-Giải \(\sqrt{x+1}=x\).
+
+<!-- SLM_EXERCISE_REF: THPT-TOP03-KFT07; COLLECTION: TOPIC:CD03:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-Điều kiện \(x\ge0\); bình phương được \(x+1=x^2\Rightarrow x=\frac{1\pm\sqrt5}2\). Chỉ \(x=\frac{1+\sqrt5}2\ge0\) được nhận.
-
-Nếu hai nghiệm sau bình phương đều được nhận, thử nghiệm âm và so dấu hai vế; làm lại Bài 19 và Bài 20 trong phần Luyện tập.
 
 </details>
 
@@ -301,13 +278,10 @@ Xét ví dụ sát hình trục số: \(\sqrt{x^2+7x+11}=\sqrt{x+3}\). Hai vế 
 
 **Vận dụng**
 
-Giải \(\sqrt{x^2+5}=\sqrt{4x+2}\).
+
+<!-- SLM_EXERCISE_REF: THPT-TOP03-KFT08; COLLECTION: TOPIC:CD03:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-Miền \(x\ge-\frac12\). Bình phương được \(x^2+5=4x+2\Rightarrow (x-1)(x-3)=0\), nên \(x=1\) hoặc \(x=3\); cả hai hợp miền, thử được \(\sqrt6\) và \(\sqrt{14}\) tương ứng ở mỗi vế.
-
-Nếu quên một miền căn, thay ứng viên \(-4\) trong ví dụ sát hình trục số vào \(x+3\) để thấy biểu thức dưới căn âm; làm lại Bài 21, Bài 14 và Bài 18 trong phần Luyện tập.
 
 </details>
 
@@ -329,13 +303,10 @@ Hãy kiểm tra trường hợp sau: \(\sqrt{3x+1}=x-1\) đòi hỏi \(x\ge1\). 
 
 **Vận dụng**
 
-Giải \(\sqrt{2x+7}=x+1\).
+
+<!-- SLM_EXERCISE_REF: THPT-TOP03-KFT09; COLLECTION: TOPIC:CD03:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-Cần \(x\ge-1\). Bình phương được \(x^2-6=0\Rightarrow x=\pm\sqrt6\); chỉ \(x=\sqrt6\ge-1\) đạt, nghiệm âm bị loại. Thử căn bằng \(\sqrt6+1\).
-
-Nếu chỉ dùng điều kiện \(A\ge0\) rồi giữ nghiệm B âm, thử gốc sẽ sai; làm lại Bài 22, Bài 13, Bài 15 và Bài 16 trong phần Luyện tập.
 
 </details>
 
@@ -368,13 +339,10 @@ Vậy \(S=\left\{\frac{7+\sqrt{17}}2\right\}\). Với nghiệm vô tỉ, có th�
 
 **Vận dụng**
 
-Giải \(\sqrt{x^2+5}=x-2\) trong \(\mathbb R\).
+
+<!-- SLM_EXERCISE_REF: THPT-TOP03-KFT10; COLLECTION: TOPIC:CD03:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-Điều kiện \(x\ge2\). Bình phương được \(x^2+5=x^2-4x+4\Rightarrow x=-\frac14\), trái miền. Vậy \(S=\varnothing\), không nhận ứng viên.
-
-Nếu kết luận nghiệm chỉ bằng giải phương trình sau bình phương, hãy lập bảng ‘ứng viên→miền→dấu→gốc’; làm lại Bài 23, Bài 24 và Bài 25 trong phần Luyện tập.
 
 </details>
 
@@ -400,13 +368,10 @@ Chẳng hạn, \(x^4-10x^2+9=0\Rightarrow t^2-10t+9=(t-1)(t-9)=0\). Do đó \(t=
 
 **Vận dụng**
 
-Giải \(x^4-2x^2-3=0\).
+
+<!-- SLM_EXERCISE_REF: THPT-TOP03-KFT11; COLLECTION: TOPIC:CD03:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-\(t=x^2\ge0\); \(t^2-2t-3=(t-3)(t+1)=0\). Chỉ \(t=3\) hợp lệ, nên \(x=\pm\sqrt3\).
-
-Nếu suy \(x^2=-1\) có nghiệm thực, kiểm tính không âm của bình phương; làm lại Bài 28 và Bài 29 trong phần Luyện tập.
 
 </details>
 
@@ -428,13 +393,10 @@ Chẳng hạn, tam giác vuông có hai cạnh góc vuông \(x>0\) và \(x+7\) m
 
 **Vận dụng**
 
-Một xe đi 90 km với tốc độ \(v>0\); nếu tăng 15 km/h thì nhanh hơn 1 giờ. Tìm v.
+
+<!-- SLM_EXERCISE_REF: THPT-TOP03-KFT12; COLLECTION: TOPIC:CD03:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-Gọi v là vận tốc cũ (km/h). Thời gian cũ là \(\frac{90}{v}\) giờ, thời gian mới là \(\frac{90}{v+15}\) giờ. Hiệu thời gian cũ trừ thời gian mới bằng 1 giờ, nên \(\frac{90}{v}-\frac{90}{v+15}=1\Rightarrow v^2+15v-1350=0\Rightarrow (v-30)(v+45)=0\). Lọc \(v>0\), nhận \(v=30\,\mathrm{km/h}\); thời gian lần lượt là 3 giờ và 2 giờ.
-
-Nếu quên miền vật lý hoặc điều kiện \(v(v+15)\ne0\), đặt biến và đơn vị lại rồi thử số; làm lại Bài 30, Bài 26, Bài 27 và Bài 31 trong phần Luyện tập.
 
 </details>
 

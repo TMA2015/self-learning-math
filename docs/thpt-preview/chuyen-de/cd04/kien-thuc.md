@@ -71,16 +71,10 @@ Lấy \(\left(\frac23\right)^{-2}\). Số mũ âm yêu cầu lấy nghịch đ�
 
 **Vận dụng**
 
-Tính \(5^{-2}\cdot25\). Biểu thức \(0^{-1}\) có nghĩa không? Vì sao?
+
+<!-- SLM_EXERCISE_REF: THPT-TOP04-KFT01; COLLECTION: TOPIC:CD04:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-\(5^{-2}\cdot25=\frac1{25}\cdot25=1\). \(0^{-1}\) không xác định vì dẫn tới phép chia cho 0. Nếu em nhầm dấu âm của số mũ thành dấu âm của giá trị, hãy so \(-2^2=-4\) với \(2^{-2}=\frac14\).
-
-
-**Kiểm lỗi**
-
-Nếu nghĩ số mũ âm làm kết quả âm, đọc lại **Kiến thức 1.1** rồi giải **Bài 13** và **Bài 11**: viết thành phân số nghịch đảo và kiểm điều kiện cơ số khác 0.
 
 </details>
 
@@ -117,18 +111,10 @@ Chẳng hạn, \(81^{\frac34}=(\sqrt[4]{81})^3=3^3=27\). Nhưng \(\sqrt[4]{16}=2
 
 **Vận dụng**
 
-Tính \(27^{\frac23}\) và \(\sqrt[3]{-27}\).
+
+<!-- SLM_EXERCISE_REF: THPT-TOP04-KFT02; COLLECTION: TOPIC:CD04:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-\(27^{\frac23}=3^2=9\); \(\sqrt[3]{-27}=-3\) vì \((-3)^3=-27\).
-
-Nếu chỉ nhận nghiệm dương khi giải \(x^4=16\), thử số đối; nếu đổi dấu căn bậc chẵn, nhớ căn số học không âm.
-
-
-**Kiểm lỗi**
-
-Nếu nhầm căn bậc chẵn số học với cả hai nghiệm của phương trình, đọc **Kiến thức 1.2**, làm **Bài 14** rồi **Bài 5**; luôn kiểm dấu của căn và trường hợp bậc lẻ.
 
 </details>
 
@@ -154,18 +140,10 @@ Xét ví dụ: Vì \(\sqrt2<\frac32\) và \(2>1\), \(2^{\sqrt2}<2^{\frac32}\); c
 
 **Vận dụng**
 
-So sánh \(\left(\frac13\right)^{\sqrt3}\) với \(\left(\frac13\right)^2\).
+
+<!-- SLM_EXERCISE_REF: THPT-TOP04-KFT03; COLLECTION: TOPIC:CD04:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-\(\sqrt3&lt;2\); hàm mũ cơ số \(\frac13\) nghịch biến nên \(\left(\frac13\right)^{\sqrt3}>\left(\frac13\right)^2\).
-
-Nếu đảo dấu sai, dùng \(x=0\) và \(x=1\) để quan sát 1 và cơ số a; xem lại mục Kiến thức 1.3 về chiều tăng/giảm của lũy thừa khi cơ số lớn hơn 1 hoặc nằm giữa 0 và 1.
-
-
-**Kiểm lỗi**
-
-Nếu so sánh mũ thực mà giữ chiều như cơ số lớn hơn 1, quay lại **Kiến thức 1.3**, giải **Bài 15** và **Bài 16**, dùng cơ số trong khoảng (0,1) để thử ngược kết luận.
 
 </details>
 
@@ -187,18 +165,10 @@ Chẳng hạn, \(E=\frac{a^{\frac32}\cdot a^{-\frac12}}{a}=a^{\frac32-\frac12-1}
 
 **Vận dụng**
 
-Với \(a>0\), rút gọn \(\frac{a^{\frac34}\cdot a^{-\frac14}}{\sqrt a}\).
+
+<!-- SLM_EXERCISE_REF: THPT-TOP04-P05; COLLECTION: TOPIC:CD04:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-Bằng \(a^{\frac34-\frac14-\frac12}=1\); giữ \(a>0\) để mẫu và mũ hữu tỉ được xác định.
-
-Nếu cộng số mũ cho phép **cộng** hai lũy thừa, thử \(2^2+2^3=12\) khác \(2^5=32\).
-
-
-**Kiểm lỗi**
-
-Nếu rút gọn lũy thừa mà quên \(a>0\) hoặc dùng nhầm quy tắc cộng hai lũy thừa, đọc **Kiến thức 1.4**, làm **Bài 17** và **Bài 9**; thế một số dương để kiểm kết quả.
 
 </details>
 
@@ -233,13 +203,10 @@ Chẳng hạn, \(\log_2\frac18=-3\) vì \(2^{-3}=\frac18\). Dấu âm nằm ở 
 
 **Vận dụng**
 
-Tính \(\log_4\frac18\).
+
+<!-- SLM_EXERCISE_REF: THPT-TOP04-P06; COLLECTION: TOPIC:CD04:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-Vì \(4^{-\frac32}=\frac18\) nên \(\log_4\frac18=-\frac32\).
-
-Nếu nhầm \(\log_a(-b)\) với một giá trị lôgarit âm, nhớ rằng lôgarit chỉ có nghĩa khi đối số dương; làm lại Bài 29 (lôgarit âm), Bài 19 và Bài 20 (định nghĩa lôgarit) trong phần Luyện tập.
 
 </details>
 
@@ -265,13 +232,10 @@ Chẳng hạn, với \(x=0\): \((x-1)(x-4)=4>0\) nên \(\log_2 4\) có nghĩa, c
 
 **Vận dụng**
 
-Tìm miền xác định của \(\log_2(x^2-9)\); có thể tách thành \(\log_2(x-3)+\log_2(x+3)\) trên toàn miền đó không?
+
+<!-- SLM_EXERCISE_REF: THPT-TOP04-KFT06; COLLECTION: TOPIC:CD04:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-Miền xác định là \(x&lt;-3\) hoặc \(x>3\), nhưng hai lôgarit riêng cùng có nghĩa chỉ khi \(x>3\).
-
-Nếu mắc lỗi ‘log của tích’ trên toàn miền, lấy \(x=-4\) làm phản ví dụ; làm lại Bài 30, Bài 31 (điều kiện tách lôgarit) và Bài 28 (tự luận về miền xác định) trong phần Luyện tập.
 
 </details>
 
@@ -293,18 +257,10 @@ Chẳng hạn, \(\log_3 81-\log_3 3=\log_3\frac{81}{3}=\log_3 27=3\). Trừ hai 
 
 **Vận dụng**
 
-Tính \(\log_2 24-\log_2 3\).
+
+<!-- SLM_EXERCISE_REF: THPT-TOP04-P09; COLLECTION: TOPIC:CD04:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-\(\log_2\frac{24}{3}=\log_2 8=3\) vì hai đối số dương và \(2^3=8\).
-
-Nếu viết \(\log(x+y)=\log x+\log y\), thử \(x=y=1\): \(\log 2\ne0\); phân biệt tổng với tích.
-
-
-**Kiểm lỗi**
-
-Nếu tự ý biến \(\log_a(x+y)\) thành hai lôgarit, đọc **Kiến thức 2.3**, làm **Bài 22** và **Bài 32**; chỉ dùng quy tắc tích/thương sau khi kiểm từng đối số dương.
 
 </details>
 
@@ -334,18 +290,10 @@ Xét ví dụ: \(\log_4 8=\frac{\ln 8}{\ln 4}=\frac32\); \(\log_{\frac19}3=-\fra
 
 **Vận dụng**
 
-Tính \(\log_8 2\) bằng đổi cơ số.
+
+<!-- SLM_EXERCISE_REF: THPT-TOP04-KFT08; COLLECTION: TOPIC:CD04:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-\(\frac{\ln2}{\ln8}=\frac13\) (hoặc \(8^{\frac13}=2\)).
-
-Nếu tính \(\log_{\frac19}3=+\frac12\), kiểm cơ số nhỏ hơn 1 và thử lũy thừa.
-
-
-**Kiểm lỗi**
-
-Nếu dấu của lôgarit cơ số nhỏ hơn 1 hoặc phép đổi cơ số bị nhầm, đọc **Kiến thức 2.4**, làm **Bài 26** rồi **Bài 33**, so lại với định nghĩa lũy thừa.
 
 </details>
 
@@ -374,18 +322,10 @@ Chẳng hạn, \(f(x)=\left(\frac13\right)^x\): \(f(-1)=3,\ f(0)=1,\ f(1)=\frac1
 
 **Vận dụng**
 
-Cho \(f(x)=2^x\), có x thực nào để \(f(x)=0\) không?
+
+<!-- SLM_EXERCISE_REF: THPT-TOP04-P13; COLLECTION: TOPIC:CD04:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-Không: \(2^x>0\) với mọi \(x\in\mathbb R\), chỉ tiến dần về 0 khi \(x\to-\infty\).
-
-Nếu nhầm số rất nhỏ với 0, thử \(x=-10\) và viết \(2^{-10}=\frac1{1024}>0\).
-
-
-**Kiểm lỗi**
-
-Nếu cho rằng \(2^x=0\) có nghiệm, đọc **Kiến thức 3.1** rồi làm **Bài 36** và **Bài 46**; phân biệt tiệm cận ngang với điểm thuộc đồ thị.
 
 </details>
 
@@ -407,18 +347,10 @@ Chẳng hạn, với cơ số cố định \(\frac14\), ta có \(\left(\frac14\r
 
 **Vận dụng**
 
-So \(\left(\frac15\right)^{-1}\) và \(\left(\frac15\right)^2\).
+
+<!-- SLM_EXERCISE_REF: THPT-TOP04-KFT10; COLLECTION: TOPIC:CD04:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-\(5>\frac1{25}\). Cơ số \(\frac15\) không đổi và thuộc \((0;1)\), nên hàm số nghịch biến: số mũ \(-1\) nhỏ hơn 2 thì giá trị lũy thừa lớn hơn.
-
-Nếu luôn giữ dấu so sánh khi bỏ mũ, vẽ hai điểm 0,1 trên đồ thị để sửa.
-
-
-**Kiểm lỗi**
-
-Nếu so sánh hai lũy thừa cơ số \(0&lt;a&lt;1\) mà không đảo chiều, đọc **Kiến thức 3.2**, thực hiện **Bài 37** và **Bài 41** với điểm thử 0, 1.
 
 </details>
 
@@ -440,18 +372,10 @@ Chẳng hạn, \(g(x)=\log_{\frac12}x\): \(g(\frac14)=2,\ g(4)=-2\); từ \(x=\f
 
 **Vận dụng**
 
-Với \(y=\log_2 x\), giá trị tại \(x=\frac18\) và \(x=8\) là gì?
+
+<!-- SLM_EXERCISE_REF: THPT-TOP04-KFT11; COLLECTION: TOPIC:CD04:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-\(\log_2\frac18=-3,\ \log_2 8=3\), hàm tăng vì cơ số \(2>1\).
-
-Nếu đặt điểm \(x=0\) lên đồ thị lôgarit, hỏi số mũ nào cho lũy thừa của cơ số hợp lệ bằng 0 (không có).
-
-
-**Kiểm lỗi**
-
-Nếu nhận \(x\le0\) vào tập xác định của \(\log_a x\), đọc **Kiến thức 3.3**, thử **Bài 38** và **Bài 40**; kiểm từng tọa độ theo điều kiện đối số dương.
 
 </details>
 
@@ -477,13 +401,10 @@ Chẳng hạn, \(2^{-1}=\frac12\), nên đồ thị f có điểm \((-1;\frac12)
 
 **Vận dụng**
 
-Cho \(f(x)=3^x\). Điểm \((1;3)\) trên f tương ứng điểm nào trên đồ thị \(y=\log_3 x\)?
+
+<!-- SLM_EXERCISE_REF: THPT-TOP04-KFT12; COLLECTION: TOPIC:CD04:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-\((3;1)\) vì \(\log_3 3=1\).
-
-Nếu dùng \(\log_3(-3)\) để đảo hàm, kiểm miền lôgarit phải có đối số dương; làm lại Bài 50 (hàm ngược) và Bài 44 (đối xứng đồ thị hàm mũ–lôgarit) trong phần Luyện tập.
 
 </details>
 
@@ -516,15 +437,10 @@ Xét ví dụ: \(4^x=2^{x+3}\iff2^{2x}=2^{x+3}\iff2x=x+3\iff x=3\). Nếu có \(
 
 **Vận dụng**
 
-Giải phương trình \(2^{2x}-3\cdot2^x-4=0\). Đặt \(t=2^x\), xác định điều kiện của \(t\) rồi giải.
+
+<!-- SLM_EXERCISE_REF: THPT-TOP04-KFT13; COLLECTION: TOPIC:CD04:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-Đặt \(t=2^x>0\). Phương trình trở thành \(t^2-3t-4=0\), hay \((t-4)(t+1)=0\). Ta nhận \(t=4\) và loại \(t=-1\) vì \(2^x\) luôn dương. Từ \(2^x=4\), suy ra \(x=2\). Kiểm lại: \(16-3\cdot4-4=0\).
-
-**Kiểm lỗi**
-
-Nếu em nhận cả \(t=-1\), hãy nhớ không tồn tại số thực \(x\) sao cho \(2^x=-1\). Ôn Bài 60 (đặt ẩn dương) và Bài 51 (phương trình mũ) trong Luyện tập.
 
 </details>
 
@@ -550,15 +466,10 @@ Chẳng hạn, \(\log_2(x-1)+\log_2(x+1)=3\) có miền \(x>1\). Gộp lôgarit 
 
 **Vận dụng**
 
-Giải \(\log_2(x-2)+\log_2(x+2)=3\).
+
+<!-- SLM_EXERCISE_REF: THPT-TOP04-KFT14; COLLECTION: TOPIC:CD04:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-Điều kiện \(x-2>0,\ x+2>0\), tức \(x>2\). Gộp hai lôgarit trong miền đó rồi chuyển sang dạng lũy thừa: \((x-2)(x+2)=2^3=8\). Suy ra \(x^2-4=8\), tức \(x=\pm2\sqrt3\). Chỉ \(x=2\sqrt3\) thỏa \(x>2\).
-
-**Kiểm lỗi**
-
-Nghiệm âm xuất hiện khi giải phương trình bậc hai thu được từ tích hai đối số, không phải do bình phương hai vế. Nếu em nhận nghiệm âm, thay vào từng đối số để thấy lôgarit không xác định. Ôn Bài 61, Bài 64 và Bài 27 trong Luyện tập.
 
 </details>
 
@@ -586,13 +497,10 @@ Chẳng hạn, \(\left(\frac12\right)^{x-2}<\left(\frac12\right)^1\iff x-2>1\iff
 
 **Vận dụng**
 
-Giải \(\left(\frac13\right)^{2x-1}\ge\left(\frac13\right)^{x+2}\).
+
+<!-- SLM_EXERCISE_REF: THPT-TOP04-P19; COLLECTION: TOPIC:CD04:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-Hàm nghịch biến nên \(2x-1\le x+2\Rightarrow x\le3\), lấy dấu bằng tại \(x=3\).
-
-Nếu giữ chiều khi cơ số nhỏ hơn 1, kiểm \(x=4\); làm lại Bài 62 (bất phương trình mũ), Bài 53 và Bài 57 (cùng kiểm chiều bất đẳng thức) trong phần Luyện tập.
 
 </details>
 
@@ -620,18 +528,10 @@ Chẳng hạn, \(\log_{\frac12}(x-1)\le\log_{\frac12}(5-x)\) có miền \(1<x<5\
 
 **Vận dụng**
 
-Giải \(\log_{\frac13}(x+1)>\log_{\frac13}4\).
+
+<!-- SLM_EXERCISE_REF: THPT-TOP04-KFT16; COLLECTION: TOPIC:CD04:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-Miền \(x>-1\); hàm lôgarit nghịch biến nên \(x+1&lt;4\Rightarrow x&lt;3\). Tập nghiệm \(S=(-1;3)\).
-
-Nếu em nhận đầu mút \(x=-2\) hoặc \(x=6\) trong **Ví dụ**, một đối số bằng 0 nên lôgarit không xác định; xét lại điều kiện trước khi so sánh. Với câu Vận dụng, hai đầu mút phải loại là \(x=-1\) và \(x=3\) (đầu thứ hai là biên bất phương trình nghiêm, không phải biên miền).
-
-
-**Kiểm lỗi**
-
-Nếu quên giao miền đối số dương hoặc không đảo dấu khi cơ số \(0&lt;a&lt;1\), đọc **Kiến thức 4.4**, làm **Bài 54** và **Bài 58**; kiểm riêng từng điểm biên.
 
 </details>
 
@@ -660,13 +560,10 @@ Chẳng hạn, 200 triệu đồng lãi gộp 5% mỗi năm, sau 2 năm có \(20
 
 **Vận dụng**
 
-Một quần thể giả định ban đầu có 640 cá thể và giảm 25% mỗi kỳ theo quy tắc nhân cố định. (a) Tính số lượng theo mô hình sau 2 kỳ; vì sao không trừ 160 cá thể ở mỗi kỳ? (b) Kỳ nguyên đầu tiên mà số lượng theo mô hình nhỏ hơn 300 là kỳ nào?
+
+<!-- SLM_EXERCISE_REF: THPT-TOP04-KFT17; COLLECTION: TOPIC:CD04:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-(a) Sau 2 kỳ, mô hình cho \(N(2)=640\cdot(0{,}75)^2=360\) cá thể. Mỗi kỳ số còn lại nhân với \(0{,}75\): kỳ 1 còn 480, kỳ 2 còn 360. Nếu trừ cố định 160 cá thể mỗi kỳ thì chỉ còn 320, không phải quy tắc giảm 25% của số còn lại. (b) Cần \(640(0{,}75)^n&lt;300\), hay \((0{,}75)^n&lt;\frac{15}{32}\). Vì \(\ln(0{,}75)&lt;0\), suy ra \(n>\frac{\ln(\frac{15}{32})}{\ln(0{,}75)}\approx2{,}63\). Kiểm \(N(2)=360>300\), \(N(3)=270&lt;300\), vậy kỳ 3 là kỳ đầu. Đây là kết quả của mô hình giả định, không phải dự đoán chắc chắn số lượng ngoài thực tế.
-
-Nếu tăng/giảm tuyến tính theo số cộng, kiểm tỷ lệ thực mỗi năm; làm lại Bài 73, Bài 75 (mô hình tăng/giảm theo kỳ) và Bài 65 (lãi kép) trong phần Luyện tập.
 
 </details>
 
@@ -688,16 +585,10 @@ Xét ví dụ: \(\log_2(x^2-1)=\log_2(3x+3)\). Miền \(x^2-1>0\) và \(3x+3>0\)
 
 **Vận dụng**
 
-Giải \(\log_3(x-1)=1+\log_3(5-x)\). Hãy nêu miền trước khi dùng quy tắc logarit.
+
+<!-- SLM_EXERCISE_REF: THPT-TOP04-KFT18; COLLECTION: TOPIC:CD04:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-Điều kiện \(x-1>0\), \(5-x>0\), tức \(1&lt;x&lt;5\). Vì \(1=\log_3 3\), ta có \(\log_3(x-1)=\log_3[3(5-x)]\). Hai đối số dương và cơ số 3 hợp lệ nên \(x-1=15-3x\), suy ra \(x=4\). Thử: \(\log_3 3=1+\log_3 1=1\). Nếu em bỏ điều kiện và nhận nghiệm ngoài \((1;5)\), quay lại bước xác định miền trước khi giải.
-
-
-**Kiểm lỗi**
-
-Nếu giải phương trình logarit rồi quên lọc nghiệm theo đồng thời hai đối số, đọc **Kiến thức 5.2** rồi thử **Bài 67** và **Bài 69**; chỉ kết luận sau khi thế vào phương trình gốc.
 
 </details>
 

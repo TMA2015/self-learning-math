@@ -63,17 +63,10 @@ Một vectơ biểu diễn độ dời có hướng từ điểm đầu đến �
 
 **Vận dụng**
 
-A trùng B. Vectơ \(\overrightarrow{AB}\) có độ dài bao nhiêu? Theo quy ước, nó có cùng hướng và cùng phương với mọi vectơ không?
-
 <!-- ITEM_ID: THPT-TOP18-T01; ROLE: TOPIC_FIRST_TRY; PRIMARY_OUTCOME: TOP18-O01 -->
+<!-- SLM_EXERCISE_REF: THPT-TOP18-T01; COLLECTION: TOPIC:CD18:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-Độ dài bằng 0; có, cùng hướng và cùng phương với mọi vectơ theo quy ước SGK. Vectơ-không không biểu diễn hướng dịch chuyển riêng, nên không xác định góc với vectơ khác.
-
-**Kiểm lỗi**
-
-Nếu hai đầu trùng nhau, độ dài bằng 0. Phân biệt quy ước cùng hướng, cùng phương với mọi vectơ và việc không có hướng dịch chuyển riêng; không suy ra góc bằng \(0^\circ\) từ quy ước ấy. Quay về **Kiến thức 1.1**, sau đó tự giải **Bài luyện 3** và **Bài luyện 5** trong Luyện tập.
 
 </details>
 
@@ -96,17 +89,10 @@ Hai vectơ bằng nhau phải cùng hướng và cùng độ dài; chỉ cùng �
 
 **Vận dụng**
 
-Trong hình bình hành ABCD, vectơ \(\overrightarrow{AB}\) có bằng vectơ \(\overrightarrow{CD}\) không?
-
 <!-- ITEM_ID: THPT-TOP18-T02; ROLE: TOPIC_FIRST_TRY; PRIMARY_OUTCOME: TOP18-O02 -->
+<!-- SLM_EXERCISE_REF: THPT-TOP18-T02; COLLECTION: TOPIC:CD18:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-Không. \(\overrightarrow{AB}\) và \(\overrightarrow{CD}\) đối nhau; \(\overrightarrow{AB}=\overrightarrow{DC}\).
-
-**Kiểm lỗi**
-
-Bằng nhau cần cả cùng hướng lẫn độ dài; hai độ dời dài bằng nhau mà ngược chiều thì đối nhau, không phải bằng nhau. Quay về **Kiến thức 1.2**, sau đó tự giải **Bài luyện 7** và **Bài luyện 10** trong Luyện tập.
 
 </details>
 
@@ -129,17 +115,10 @@ Cộng vectơ là ghép các độ dời, không cộng số đo chiều dài t�
 
 **Vận dụng**
 
-Tính dạng rút gọn của \(\overrightarrow{PQ}+\overrightarrow{QR}\).
-
 <!-- ITEM_ID: THPT-TOP18-T03; ROLE: TOPIC_FIRST_TRY; PRIMARY_OUTCOME: TOP18-O03 -->
+<!-- SLM_EXERCISE_REF: THPT-TOP18-T03; COLLECTION: TOPIC:CD18:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-Vectơ \(\overrightarrow{PR}\) theo quy tắc ba điểm, miễn các điểm được lấy đúng thứ tự.
-
-**Kiểm lỗi**
-
-Để cộng vectơ, đặt đuôi mũi tên sau vào đầu mũi tên trước; không cộng độ dài nếu các hướng khác nhau. Quay về **Kiến thức 1.3**, sau đó tự giải **Bài luyện 13** và **Bài luyện 15** trong Luyện tập.
 
 </details>
 
@@ -162,17 +141,10 @@ Với vectơ \(\vec u\ne\vec0\), nhân vectơ với số k làm độ dài gấp
 
 **Vận dụng**
 
-Cho \(\vec u\ne\vec0\). Theo quy ước SGK, \(0\vec u\) có cùng hướng với \(\vec u\) không? Có xác định góc giữa chúng không?
-
 <!-- ITEM_ID: THPT-TOP18-T04; ROLE: TOPIC_FIRST_TRY; PRIMARY_OUTCOME: TOP18-O04 -->
+<!-- SLM_EXERCISE_REF: THPT-TOP18-T04; COLLECTION: TOPIC:CD18:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-Có. Vì \(0\vec u=\vec0\), theo quy ước SGK nó cùng hướng và cùng phương với \(\vec u\). Tuy nhiên góc giữa chúng không xác định.
-
-**Kiểm lỗi**
-
-Với vectơ khác không, dấu của k quyết định chiều khi \(k\ne0\). Khi \(k=0\), kết quả là vectơ-không: cùng hướng và cùng phương theo quy ước, nhưng không có góc xác định. Độ dài không âm. Quay về **Kiến thức 1.4**, sau đó tự giải **Bài luyện 16** và **Bài luyện 20** trong Luyện tập.
 
 </details>
 
@@ -195,17 +167,10 @@ Tích vô hướng đo phần 'đi cùng phương' của hai vectơ; nó dương
 
 **Vận dụng**
 
-Hai vectơ khác không vuông góc; tích vô hướng bằng bao nhiêu?
-
 <!-- ITEM_ID: THPT-TOP18-T05; ROLE: TOPIC_FIRST_TRY; PRIMARY_OUTCOME: TOP18-O05 -->
+<!-- SLM_EXERCISE_REF: THPT-TOP18-T05; COLLECTION: TOPIC:CD18:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-Bằng 0 vì \(\cos90^\circ=0\).
-
-**Kiểm lỗi**
-
-Tích vô hướng dùng độ dài của hai vectơ và cos của góc; khi một vectơ bằng 0, không chia để tìm cos góc. Quay về **Kiến thức 1.5**, sau đó tự giải **Bài luyện 22** và **Bài luyện 25** trong Luyện tập.
 
 </details>
 
@@ -230,17 +195,10 @@ Bài lực ba chiều thường hỏi hợp lực, hình chiếu hay công sinh 
 
 **Vận dụng**
 
-Hai lực 6 N và 8 N vuông góc, độ lớn hợp lực?
-
 <!-- ITEM_ID: THPT-TOP18-T06; ROLE: TOPIC_FIRST_TRY; PRIMARY_OUTCOME: TOP18-O06 -->
+<!-- SLM_EXERCISE_REF: THPT-TOP18-T06; COLLECTION: TOPIC:CD18:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-10 N vì bình phương độ lớn tổng bằng \(6^2+8^2\).
-
-**Kiểm lỗi**
-
-Hợp lực dùng **cộng vectơ lực**, còn công dùng **tích vô hướng lực với độ dời**. Hai bài thử củng cố hai thao tác khác nhau, không coi công là độ lớn hợp lực. Quay về **Kiến thức 1.6**, sau đó tự giải **Bài luyện 13** và **Bài luyện 30** trong Luyện tập.
 
 </details>
 
@@ -278,17 +236,10 @@ Ba trục Ox,Oy,Oz vuông góc đôi một giúp định vị một điểm tron
 
 **Vận dụng**
 
-Điểm \(M=(2;-1;0)\) thuộc mặt phẳng tọa độ nào?
-
 <!-- ITEM_ID: THPT-TOP18-T07; ROLE: TOPIC_FIRST_TRY; PRIMARY_OUTCOME: TOP18-O07 -->
+<!-- SLM_EXERCISE_REF: THPT-TOP18-T07; COLLECTION: TOPIC:CD18:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-Thuộc Oxy vì \(z=0\).
-
-**Kiểm lỗi**
-
-Mặt Oxy cần \(z=0\), Oyz cần \(x=0\); trục Oz cần \(x=y=0\). Không suy dấu tọa độ từ nét hình xiên. Quay về **Kiến thức 2.1**, sau đó tự giải **Bài luyện 31** và **Bài luyện 35** trong Luyện tập.
 
 </details>
 
@@ -311,17 +262,10 @@ Tọa độ của một điểm là ba số xác định vị trí so với gố
 
 **Vận dụng**
 
-Điểm \(M(1;2;3)\), tọa độ vectơ \(\overrightarrow{OM}\)?
-
 <!-- ITEM_ID: THPT-TOP18-T08; ROLE: TOPIC_FIRST_TRY; PRIMARY_OUTCOME: TOP18-O08 -->
+<!-- SLM_EXERCISE_REF: THPT-TOP18-T08; COLLECTION: TOPIC:CD18:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-\((1;2;3)\) trong cùng hệ Oxyz.
-
-**Kiểm lỗi**
-
-Tọa độ \(\overrightarrow{OM}\) bằng tọa độ M chỉ khi O là gốc của cùng hệ; không tự đổi dấu các thành phần âm của vectơ. Quay về **Kiến thức 2.2**, sau đó tự giải **Bài luyện 37** và **Bài luyện 40** trong Luyện tập.
 
 </details>
 
@@ -344,17 +288,10 @@ Tọa độ \(\overrightarrow{OM}\) bằng tọa độ M chỉ khi O là gốc c
 
 **Vận dụng**
 
-Trong hệ Ox Đông, Oy Bắc, Oz lên, \(N=(-4;3;2)\) m nằm về phía nào của O?
-
 <!-- ITEM_ID: THPT-TOP18-T09; ROLE: TOPIC_FIRST_TRY; PRIMARY_OUTCOME: TOP18-O09 -->
+<!-- SLM_EXERCISE_REF: THPT-TOP18-T09; COLLECTION: TOPIC:CD18:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-4 m về Tây, 3 m về Bắc, cao 2 m.
-
-**Kiểm lỗi**
-
-Vị trí phụ thuộc gốc và chiều dương đã chọn; xác định hướng trục, mốc và đơn vị trước khi đọc tọa độ. Quay về **Kiến thức 2.3**, sau đó tự giải **Bài luyện 42** và **Bài luyện 45** trong Luyện tập.
 
 </details>
 
@@ -377,17 +314,10 @@ Vectơ từ A đến B được tính bằng cuối trừ đầu theo từng tr�
 
 **Vận dụng**
 
-\(A=(2;0;-1)\), \(B=(5;-2;3)\). Tính vectơ \(\overrightarrow{AB}\).
-
 <!-- ITEM_ID: THPT-TOP18-T10; ROLE: TOPIC_FIRST_TRY; PRIMARY_OUTCOME: TOP18-O10 -->
+<!-- SLM_EXERCISE_REF: THPT-TOP18-T10; COLLECTION: TOPIC:CD18:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-\((3;-2;4)\).
-
-**Kiểm lỗi**
-
-Vectơ từ A tới B là \(\overrightarrow{OB}-\overrightarrow{OA}\), không phải \(\overrightarrow{OA}-\overrightarrow{OB}\); kiểm lại bằng phép cộng \(\overrightarrow{OA}+\overrightarrow{AB}=\overrightarrow{OB}\). Quay về **Kiến thức 2.4**, sau đó tự giải **Bài luyện 46** và **Bài luyện 50** trong Luyện tập.
 
 </details>
 
@@ -419,17 +349,10 @@ Phép cộng, trừ và nhân số trên vectơ trong ba trục vuông góc th�
 
 **Vận dụng**
 
-\(\vec u=(1;-2;3)\), \(\vec v=(2;0;-1)\); \(\vec u+\vec v\)?
-
 <!-- ITEM_ID: THPT-TOP18-T11; ROLE: TOPIC_FIRST_TRY; PRIMARY_OUTCOME: TOP18-O11 -->
+<!-- SLM_EXERCISE_REF: THPT-TOP18-T11; COLLECTION: TOPIC:CD18:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-\((3;-2;2)\).
-
-**Kiểm lỗi**
-
-Cộng/trừ/nhân vectơ theo từng thành phần, không nhân chéo tọa độ; cẩn thận khi trừ số âm. Quay về **Kiến thức 3.1**, sau đó tự giải **Bài luyện 51** và **Bài luyện 55** trong Luyện tập.
 
 </details>
 
@@ -452,17 +375,10 @@ Hai vectơ khác không cùng phương nếu một vectơ là bội của vectơ
 
 **Vận dụng**
 
-\(\vec u=(3;6;0)\), \(\vec v=(1;2;0)\) có cùng phương không?
-
 <!-- ITEM_ID: THPT-TOP18-T12; ROLE: TOPIC_FIRST_TRY; PRIMARY_OUTCOME: TOP18-O12 -->
+<!-- SLM_EXERCISE_REF: THPT-TOP18-T12; COLLECTION: TOPIC:CD18:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-Có, \(\vec u=3\vec v\) và đều khác không.
-
-**Kiểm lỗi**
-
-Hai vectơ cùng phương cần một hệ số k áp dụng cho đủ ba thành phần; không bỏ qua trục z hoặc chia cho 0. Quay về **Kiến thức 3.2**, sau đó tự giải **Bài luyện 58** và **Bài luyện 60** trong Luyện tập.
 
 </details>
 
@@ -485,17 +401,10 @@ Trung điểm và trọng tâm của tam giác là trung bình *tọa độ*, kh
 
 **Vận dụng**
 
-Cho tam giác ABC với \(A(0;0;2),\ B(2;4;0),\ C(4;2;4)\). Tìm trung điểm M của AB và trọng tâm G của tam giác ABC.
-
 <!-- ITEM_ID: THPT-TOP18-T13; ROLE: TOPIC_FIRST_TRY; PRIMARY_OUTCOME: TOP18-O13 -->
+<!-- SLM_EXERCISE_REF: THPT-TOP18-T13; COLLECTION: TOPIC:CD18:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-\(M(1;2;1)\) là trung bình tọa độ của A và B. Trọng tâm G có tọa độ trung bình của cả ba đỉnh: \(G(2;2;2)\), vì \(\frac{0+2+4}3=2\), \(\frac{0+4+2}3=2\) và \(\frac{2+0+4}3=2\).
-
-**Kiểm lỗi**
-
-Trung điểm lấy trung bình của hai điểm; trọng tâm tam giác là trung bình tọa độ ba đỉnh, không lấy hiệu. Quay về **Kiến thức 3.3**, sau đó tự giải **Bài luyện 61** và **Bài luyện 65** trong Luyện tập.
 
 </details>
 
@@ -518,17 +427,10 @@ Tích vô hướng trong hệ trực chuẩn Oxyz là \(\vec u\cdot\vec v=u_xv_x
 
 **Vận dụng**
 
-\(\vec u=(1;1;0)\),\(\vec v=(1;-1;0)\). Góc giữa chúng?
-
 <!-- ITEM_ID: THPT-TOP18-T14; ROLE: TOPIC_FIRST_TRY; PRIMARY_OUTCOME: TOP18-O14 -->
+<!-- SLM_EXERCISE_REF: THPT-TOP18-T14; COLLECTION: TOPIC:CD18:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-\(90^\circ\) vì tích vô hướng \(1-1=0\) và cả hai khác không.
-
-**Kiểm lỗi**
-
-Để tính góc, hai vectơ phải khác 0 và \(\cos\theta=\frac{\vec u\cdot\vec v}{\lVert\vec u\rVert\lVert\vec v\rVert}\). Tích vô hướng 0 với hai vectơ khác 0 là vuông góc. Quay về **Kiến thức 3.4**, sau đó tự giải **Bài luyện 67** và **Bài luyện 70** trong Luyện tập.
 
 </details>
 
@@ -551,17 +453,10 @@ Tích vô hướng trong hệ trực chuẩn Oxyz là \(\vec u\cdot\vec v=u_xv_x
 
 **Vận dụng**
 
-Độ dài vectơ \(\vec u=(2;-1;2)\) bằng bao nhiêu?
-
 <!-- ITEM_ID: THPT-TOP18-T15; ROLE: TOPIC_FIRST_TRY; PRIMARY_OUTCOME: TOP18-O15 -->
+<!-- SLM_EXERCISE_REF: THPT-TOP18-T15; COLLECTION: TOPIC:CD18:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-\(|\vec u|=\sqrt{4+1+4}=3\).
-
-**Kiểm lỗi**
-
-Độ dài là căn tổng **bình phương cả ba** độ chênh, không phải tổng các chênh lệch. Quay về **Kiến thức 3.5**, sau đó tự giải **Bài luyện 74** và **Bài luyện 75** trong Luyện tập.
 
 </details>
 
@@ -584,17 +479,10 @@ Mô hình chuyển động thẳng đều có vị trí \(M(t)=M_0+t\vec v\), ba
 
 **Vận dụng**
 
-\(M_0=(1;0;2)\), \(\vec v=(0;3;-1)\), \(t=2\). Tọa độ \(M(2)\)?
-
 <!-- ITEM_ID: THPT-TOP18-T16; ROLE: TOPIC_FIRST_TRY; PRIMARY_OUTCOME: TOP18-O16 -->
+<!-- SLM_EXERCISE_REF: THPT-TOP18-T16; COLLECTION: TOPIC:CD18:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-\((1;6;0)\).
-
-**Kiểm lỗi**
-
-Vị trí \(M(t)=M_0+t\vec v\) chỉ đúng khi đơn vị thời gian phù hợp với đơn vị vận tốc; kiểm mốc t và miền thời gian vật lí. Quay về **Kiến thức 3.6**, sau đó tự giải **Bài luyện 79** và **Bài luyện 81** trong Luyện tập.
 
 </details>
 
@@ -637,17 +525,10 @@ Từng thành phần được tạo để khi nhân vô hướng lại với u h
 
 **Vận dụng**
 
-\(\vec u=(1;0;0)\),\(\vec v=(0;1;0)\) có pháp tuyến đơn giản nào?
-
 <!-- ITEM_ID: THPT-TOP18-T17; ROLE: TOPIC_FIRST_TRY; PRIMARY_OUTCOME: TOP18-O17 -->
+<!-- SLM_EXERCISE_REF: THPT-TOP18-T17; COLLECTION: TOPIC:CD18:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-\(\vec n=(0;0;1)\), vì vuông góc cả u lẫn v.
-
-**Kiểm lỗi**
-
-Nếu hai hướng trong mặt cùng phương thì tích có hướng bằng 0, **không** được chọn vectơ đó làm pháp tuyến. Quay về **Kiến thức 4.1**, sau đó tự giải **Bài luyện 83** và **Bài luyện 86** trong Luyện tập.
 
 </details>
 
@@ -670,17 +551,10 @@ Một mặt phẳng là tập các điểm M có độ dời từ điểm \(M_0\
 
 **Vận dụng**
 
-\(M_0=(0;0;2)\), \(\vec n=(0;0;1)\). Viết mặt phẳng.
-
 <!-- ITEM_ID: THPT-TOP18-T18; ROLE: TOPIC_FIRST_TRY; PRIMARY_OUTCOME: TOP18-O18 -->
+<!-- SLM_EXERCISE_REF: THPT-TOP18-T18; COLLECTION: TOPIC:CD18:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-\(z-2=0\), tức \(z=2\).
-
-**Kiểm lỗi**
-
-Mặt có pháp tuyến khác 0 phải đi qua đúng điểm \(M_0\); thay \(M_0\) vào phương trình để kiểm dấu. Quay về **Kiến thức 4.2**, sau đó tự giải **Bài luyện 87** và **Bài luyện 91** trong Luyện tập.
 
 </details>
 
@@ -703,17 +577,10 @@ Ba điểm phân biệt chưa đủ xác định một mặt: chúng phải **kh
 
 **Vận dụng**
 
-Ba giao điểm trục \(A=(2;0;0)\),\(B=(0;2;0)\),\(C=(0;0;2)\). Mặt phẳng?
-
 <!-- ITEM_ID: THPT-TOP18-T19; ROLE: TOPIC_FIRST_TRY; PRIMARY_OUTCOME: TOP18-O19 -->
+<!-- SLM_EXERCISE_REF: THPT-TOP18-T19; COLLECTION: TOPIC:CD18:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-\(x+y+z=2\). Ba điểm không thẳng hàng.
-
-**Kiểm lỗi**
-
-Ba điểm không thẳng hàng mới xác định một mặt duy nhất; kiểm \(\overrightarrow{AB}\times\overrightarrow{AC}\ne\vec0\) và thế lại đủ ba điểm. Quay về **Kiến thức 4.3**, sau đó tự giải **Bài luyện 93** và **Bài luyện 96** trong Luyện tập.
 
 </details>
 
@@ -736,17 +603,10 @@ Khi mặt phẳng chứa một đường hoặc trục, mọi vectơ chỉ phư�
 
 **Vận dụng**
 
-Mặt chứa trục Oz và điểm \((1;1;0)\). Tìm phương trình đơn giản.
-
 <!-- ITEM_ID: THPT-TOP18-T20; ROLE: TOPIC_FIRST_TRY; PRIMARY_OUTCOME: TOP18-O20 -->
+<!-- SLM_EXERCISE_REF: THPT-TOP18-T20; COLLECTION: TOPIC:CD18:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-\(x-y=0\), vì mọi điểm Oz có \(x=y=0\) và điểm thêm cũng thỏa.
-
-**Kiểm lỗi**
-
-Mặt chứa cả trục phải nhận **mọi** điểm trên trục, không chỉ qua gốc; cần kiểm cả điểm ngoài trục đã cho. Quay về **Kiến thức 4.4**, sau đó tự giải **Bài luyện 99** và **Bài luyện 102** trong Luyện tập.
 
 </details>
 
@@ -769,17 +629,10 @@ Hai mặt có pháp tuyến tỉ lệ có cùng phương, nhưng có thể **tr�
 
 **Vận dụng**
 
-\((P):x+y+z=1\), \((Q):2x+2y+2z=2\). Hai mặt trùng hay song song phân biệt?
-
 <!-- ITEM_ID: THPT-TOP18-T21; ROLE: TOPIC_FIRST_TRY; PRIMARY_OUTCOME: TOP18-O21 -->
+<!-- SLM_EXERCISE_REF: THPT-TOP18-T21; COLLECTION: TOPIC:CD18:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-Trùng nhau do chia phương trình Q cho 2 thu đúng P.
-
-**Kiểm lỗi**
-
-Pháp tuyến tỉ lệ chưa đủ phân biệt hai mặt trùng hay song song; kiểm cả hệ số tự do, còn vuông góc dùng tích vô hướng. Quay về **Kiến thức 4.5**, sau đó tự giải **Bài luyện 103** và **Bài luyện 107** trong Luyện tập.
 
 </details>
 
@@ -802,17 +655,10 @@ Khoảng cách từ điểm M đến mặt P là độ dài đường vuông gó
 
 **Vận dụng**
 
-Khoảng cách từ O đến mặt \(z=-5\)?
-
 <!-- ITEM_ID: THPT-TOP18-T22; ROLE: TOPIC_FIRST_TRY; PRIMARY_OUTCOME: TOP18-O22 -->
+<!-- SLM_EXERCISE_REF: THPT-TOP18-T22; COLLECTION: TOPIC:CD18:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-5 đơn vị, bởi pháp tuyến \((0;0;1)\), độ chênh z là 5.
-
-**Kiểm lỗi**
-
-Khoảng cách điểm–mặt phải lấy trị tuyệt đối tử và chia độ dài pháp tuyến khác 0, không thể âm. Quay về **Kiến thức 4.6**, sau đó tự giải **Bài luyện 108** và **Bài luyện 112** trong Luyện tập.
 
 </details>
 
@@ -853,17 +699,10 @@ Một đường thẳng vô hạn được mô tả bằng một điểm \(M_0\)
 
 **Vận dụng**
 
-Đường qua O hướng \(\vec u=(1;0;2)\). Viết dạng tham số.
-
 <!-- ITEM_ID: THPT-TOP18-T24; ROLE: TOPIC_FIRST_TRY; PRIMARY_OUTCOME: TOP18-O24 -->
+<!-- SLM_EXERCISE_REF: THPT-TOP18-T24; COLLECTION: TOPIC:CD18:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-\(x=t,\ y=0,\ z=2t,\ t\in\mathbb R\).
-
-**Kiểm lỗi**
-
-Vectơ chỉ phương phải khác 0; khi một thành phần bằng 0, tọa độ tương ứng là hằng theo t. Quay về **Kiến thức 5.1**, sau đó tự giải **Bài luyện 114** và **Bài luyện 118** trong Luyện tập.
 
 </details>
 
@@ -886,17 +725,10 @@ Hai điểm phân biệt A,B xác định một đường và cho vectơ chỉ p
 
 **Vận dụng**
 
-Đường qua \(A=(0;0;0)\), \(B=(1;2;3)\) có một dạng tham số?
-
 <!-- ITEM_ID: THPT-TOP18-T25; ROLE: TOPIC_FIRST_TRY; PRIMARY_OUTCOME: TOP18-O25 -->
+<!-- SLM_EXERCISE_REF: THPT-TOP18-T25; COLLECTION: TOPIC:CD18:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-\(x=t,\ y=2t,\ z=3t\).
-
-**Kiểm lỗi**
-
-Đường qua A,B cần \(A\ne B\), hướng \(\overrightarrow{OB}-\overrightarrow{OA}\); thử hai giá trị tham số để lấy lại đúng cả hai điểm. Quay về **Kiến thức 5.2**, sau đó tự giải **Bài luyện 119** và **Bài luyện 123** trong Luyện tập.
 
 </details>
 
@@ -919,17 +751,10 @@ Phương trình chính tắc của đường thẳng cần cẩn thận khi mộ
 
 **Vận dụng**
 
-Đường \(x=2+t,\ y=-1,\ z=3+2t\). Dạng chính tắc an toàn?
-
 <!-- ITEM_ID: THPT-TOP18-T26; ROLE: TOPIC_FIRST_TRY; PRIMARY_OUTCOME: TOP18-O26 -->
+<!-- SLM_EXERCISE_REF: THPT-TOP18-T26; COLLECTION: TOPIC:CD18:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-\(\frac{x-2}{1}=\frac{z-3}{2}\); \(y=-1\).
-
-**Kiểm lỗi**
-
-Không viết tỉ số có mẫu 0 trong dạng chính tắc; giữ một phương trình tọa độ hằng ở thành phần hướng bằng 0. Quay về **Kiến thức 5.3**, sau đó tự giải **Bài luyện 125** và **Bài luyện 128** trong Luyện tập.
 
 </details>
 
@@ -952,17 +777,10 @@ Kiểm tra điểm M thuộc đường bằng cách tìm **một** giá trị t 
 
 **Vận dụng**
 
-Điểm \(N=(0;2;0)\) có thuộc \(d:x=t,\ y=2-t,\ z=0\) không?
-
 <!-- ITEM_ID: THPT-TOP18-T27; ROLE: TOPIC_FIRST_TRY; PRIMARY_OUTCOME: TOP18-O27 -->
+<!-- SLM_EXERCISE_REF: THPT-TOP18-T27; COLLECTION: TOPIC:CD18:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-Có, chọn \(t=0\) thỏa cả ba.
-
-**Kiểm lỗi**
-
-Điểm thuộc đường phải thỏa **cùng một t** trong cả ba tọa độ, không được chọn ba tham số độc lập. Quay về **Kiến thức 5.4**, sau đó tự giải **Bài luyện 129** và **Bài luyện 133** trong Luyện tập.
 
 </details>
 
@@ -985,17 +803,10 @@ Hai đường có vectơ chỉ phương cùng phương có thể song song phân
 
 **Vận dụng**
 
-Hai đường qua \(A=(0;0;0)\) và \(B=(0;0;1)\), cùng hướng \((1;0;0)\). Quan hệ?
-
 <!-- ITEM_ID: THPT-TOP18-T28; ROLE: TOPIC_FIRST_TRY; PRIMARY_OUTCOME: TOP18-O28 -->
+<!-- SLM_EXERCISE_REF: THPT-TOP18-T28; COLLECTION: TOPIC:CD18:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-Song song phân biệt; A không thuộc đường qua B vì z khác.
-
-**Kiểm lỗi**
-
-Hai hướng cùng phương vẫn có thể cho đường trùng hoặc song song phân biệt; kiểm thêm một điểm thuộc nhau. Quay về **Kiến thức 5.5**, sau đó tự giải **Bài luyện 134** và **Bài luyện 138** trong Luyện tập.
 
 </details>
 
@@ -1018,17 +829,10 @@ Trong không gian, hai đường không cùng phương **chưa chắc cắt**: c
 
 **Vận dụng**
 
-\(d_1(t)=(t;0;0)\),\(d_2(s)=(0;s;0)\). Chúng cắt tại đâu?
-
 <!-- ITEM_ID: THPT-TOP18-T29; ROLE: TOPIC_FIRST_TRY; PRIMARY_OUTCOME: TOP18-O29 -->
+<!-- SLM_EXERCISE_REF: THPT-TOP18-T29; COLLECTION: TOPIC:CD18:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-Tại \(O=(0;0;0)\) với \(t=s=0\).
-
-**Kiểm lỗi**
-
-Muốn chứng minh hai đường cắt nhau phải giải đủ ba tọa độ với hai tham số; hình chiếu giao nhau không đủ, hai đường có thể chéo. Quay về **Kiến thức 5.6**, sau đó tự giải **Bài luyện 140** và **Bài luyện 143** trong Luyện tập.
 
 </details>
 
@@ -1051,17 +855,10 @@ Giao điểm của đường với mặt tìm bằng thay \(M(t)=M_0+t\vec u\) v
 
 **Vận dụng**
 
-\(d(t)=(t;1;2)\), \((P):z=2\). Quan hệ?
-
 <!-- ITEM_ID: THPT-TOP18-T30; ROLE: TOPIC_FIRST_TRY; PRIMARY_OUTCOME: TOP18-O30 -->
+<!-- SLM_EXERCISE_REF: THPT-TOP18-T30; COLLECTION: TOPIC:CD18:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-Đường nằm trong P vì mọi t đều \(z=2\).
-
-**Kiểm lỗi**
-
-Nếu \(\vec n\cdot\vec u=0\) thì không chia để tìm giao: thử một điểm gốc để phân biệt đường nằm trong mặt và song song phân biệt. Quay về **Kiến thức 5.7**, sau đó tự giải **Bài luyện 145** và **Bài luyện 148** trong Luyện tập.
 
 </details>
 
@@ -1102,17 +899,10 @@ Góc giữa hai đường thẳng không định hướng được lấy là gó
 
 **Vận dụng**
 
-\(\vec u=(1;0;0)\),\(\vec v=(-1;0;0)\), góc giữa hai đường?
-
 <!-- ITEM_ID: THPT-TOP18-T31; ROLE: TOPIC_FIRST_TRY; PRIMARY_OUTCOME: TOP18-O31 -->
+<!-- SLM_EXERCISE_REF: THPT-TOP18-T31; COLLECTION: TOPIC:CD18:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-\(0^\circ\), không phải \(180^\circ\), vì hai phương cùng đường dù mũi tên ngược.
-
-**Kiểm lỗi**
-
-Góc giữa hai **đường** là góc không tù; dùng trị tuyệt đối tích vô hướng và hai hướng khác 0. Quay về **Kiến thức 6.1**, sau đó tự giải **Bài luyện 151** và **Bài luyện 154** trong Luyện tập.
 
 </details>
 
@@ -1135,17 +925,10 @@ Nếu đường d không vuông góc mặt \((P)\), góc \(\theta\) giữa chún
 
 **Vận dụng**
 
-Đường có hướng \((0;0;1)\), mặt \(z=0\). Góc đường–mặt bằng bao nhiêu?
-
 <!-- ITEM_ID: THPT-TOP18-T32; ROLE: TOPIC_FIRST_TRY; PRIMARY_OUTCOME: TOP18-O32 -->
+<!-- SLM_EXERCISE_REF: THPT-TOP18-T32; COLLECTION: TOPIC:CD18:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-\(90^\circ\) vì hướng đường trùng phương pháp tuyến, nên hình chiếu của đường co thành một điểm. Công thức cho \(\sin\theta=1\).
-
-**Kiểm lỗi**
-
-Góc giữa đường và mặt **phụ** với góc không tù giữa hướng đường và phương pháp tuyến; dùng \(\sin\theta=\frac{|\vec u\cdot\vec n|}{|\vec u||\vec n|}\). Quay về **Kiến thức 6.2**, sau đó tự giải **Bài luyện 156** và **Bài luyện 159** trong Luyện tập.
 
 </details>
 
@@ -1168,17 +951,10 @@ Góc nhỏ giữa hai mặt P,Q phụ thuộc pháp tuyến \(\vec n_1,\vec n_2\
 
 **Vận dụng**
 
-Hai mặt \((P):x=0\),\((Q):y=0\) có góc bao nhiêu?
-
 <!-- ITEM_ID: THPT-TOP18-T33; ROLE: TOPIC_FIRST_TRY; PRIMARY_OUTCOME: TOP18-O33 -->
+<!-- SLM_EXERCISE_REF: THPT-TOP18-T33; COLLECTION: TOPIC:CD18:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-\(90^\circ\), vì \(\vec n_P=(1;0;0)\),\(\vec n_Q=(0;1;0)\) vuông góc.
-
-**Kiểm lỗi**
-
-Góc hai mặt dùng hai pháp tuyến khác 0 và góc không tù; đổi dấu pháp tuyến không đổi góc. Quay về **Kiến thức 6.3**, sau đó tự giải **Bài luyện 162** và **Bài luyện 165** trong Luyện tập.
 
 </details>
 
@@ -1201,17 +977,10 @@ Cùng chữ 'song song' và 'vuông góc' nhưng các cặp đối tượng cầ
 
 **Vận dụng**
 
-Đường \(d(t)=(t;0;0)\), mặt \(z=0\). Quan hệ?
-
 <!-- ITEM_ID: THPT-TOP18-T34; ROLE: TOPIC_FIRST_TRY; PRIMARY_OUTCOME: TOP18-O34 -->
+<!-- SLM_EXERCISE_REF: THPT-TOP18-T34; COLLECTION: TOPIC:CD18:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-Đường nằm trong mặt vì \(z=0\) với mọi t.
-
-**Kiểm lỗi**
-
-\(\vec u\cdot\vec n=0\) mới chỉ xác định hướng song song mặt; kiểm điểm thuộc mặt để phân biệt nằm trong và song song phân biệt. Quay về **Kiến thức 6.4**, sau đó tự giải **Bài luyện 169** và **Bài luyện 170** trong Luyện tập.
 
 </details>
 
@@ -1234,17 +1003,10 @@ Trong thiết kế đường dốc hoặc băng chuyền, độ nghiêng đối 
 
 **Vận dụng**
 
-Một dốc cao 3 m trên nền ngang 4 m, chiều dài dốc 5 m. \(\sin\theta\)?
-
 <!-- ITEM_ID: THPT-TOP18-T35; ROLE: TOPIC_FIRST_TRY; PRIMARY_OUTCOME: TOP18-O35 -->
+<!-- SLM_EXERCISE_REF: THPT-TOP18-T35; COLLECTION: TOPIC:CD18:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-\(\frac35\), còn \(\tan\theta=\frac34\).
-
-**Kiểm lỗi**
-
-Đừng lấy độ dài ngang làm cạnh huyền; cần tam giác vuông có cao, ngang và đoạn cáp để phân biệt sin với tan. Quay về **Kiến thức 6.5**, sau đó tự giải **Bài luyện 174** và **Bài luyện 175** trong Luyện tập.
 
 </details>
 
@@ -1282,17 +1044,10 @@ Mặt cầu tâm C bán kính \(R>0\) gồm các điểm M có \(CM=R\). Bình p
 
 **Vận dụng**
 
-Mặt cầu tâm O bán kính 5 có phương trình nào?
-
 <!-- ITEM_ID: THPT-TOP18-T36; ROLE: TOPIC_FIRST_TRY; PRIMARY_OUTCOME: TOP18-O36 -->
+<!-- SLM_EXERCISE_REF: THPT-TOP18-T36; COLLECTION: TOPIC:CD18:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-\(x^2+y^2+z^2=25\).
-
-**Kiểm lỗi**
-
-Phương trình mặt cầu phải dùng dấu trừ tọa độ tâm trong ngoặc bình phương và bán kính \(R>0\). Quay về **Kiến thức 7.1**, sau đó tự giải **Bài luyện 177** và **Bài luyện 180** trong Luyện tập.
 
 </details>
 
@@ -1315,17 +1070,10 @@ Từ phương trình \(x^2+y^2+z^2+Dx+Ey+Fz+G=0\), hoàn thành bình phương t
 
 **Vận dụng**
 
-\(x^2+y^2+z^2-4x=0\) có tâm, bán kính?
-
 <!-- ITEM_ID: THPT-TOP18-T37; ROLE: TOPIC_FIRST_TRY; PRIMARY_OUTCOME: TOP18-O37 -->
+<!-- SLM_EXERCISE_REF: THPT-TOP18-T37; COLLECTION: TOPIC:CD18:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-\((2;0;0)\), \(R=2\) vì \((x-2)^2+y^2+z^2=4\).
-
-**Kiểm lỗi**
-
-Hoàn thành bình phương phải điều chỉnh hằng số cùng lúc; xem \(R^2\) trước khi lấy căn, nếu âm không có cầu thực. Quay về **Kiến thức 7.2**, sau đó tự giải **Bài luyện 182** và **Bài luyện 185** trong Luyện tập.
 
 </details>
 
@@ -1348,17 +1096,10 @@ Muốn biết điểm nằm trong/trên/ngoài mặt cầu, so \(CM^2\) với \(
 
 **Vận dụng**
 
-Với mặt cầu tâm O \(R=3\), điểm \((0;0;4)\) ở đâu?
-
 <!-- ITEM_ID: THPT-TOP18-T38; ROLE: TOPIC_FIRST_TRY; PRIMARY_OUTCOME: TOP18-O38 -->
+<!-- SLM_EXERCISE_REF: THPT-TOP18-T38; COLLECTION: TOPIC:CD18:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-Ngoài mặt vì khoảng cách bình phương \(16>9\).
-
-**Kiểm lỗi**
-
-So bình phương khoảng cách từ điểm đến **tâm C** với \(R^2\): nhỏ hơn nằm trong, bằng trên, lớn hơn ngoài. Quay về **Kiến thức 7.3**, sau đó tự giải **Bài luyện 186** và **Bài luyện 190** trong Luyện tập.
 
 </details>
 
@@ -1381,17 +1122,10 @@ Nếu hai điểm A,B là hai đầu đường kính của mặt cầu, tâm C l
 
 **Vận dụng**
 
-\(A=(-2;0;0)\),\(B=(2;0;0)\). Viết phương trình mặt cầu đường kính AB.
-
 <!-- ITEM_ID: THPT-TOP18-T39; ROLE: TOPIC_FIRST_TRY; PRIMARY_OUTCOME: TOP18-O39 -->
+<!-- SLM_EXERCISE_REF: THPT-TOP18-T39; COLLECTION: TOPIC:CD18:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-Tâm O và bán kính 2 nên \(x^2+y^2+z^2=4\).
-
-**Kiểm lỗi**
-
-Mặt cầu đường kính AB có tâm trung điểm AB, bán kính \(\frac{AB}{2}\), không phải lấy đầu mút làm tâm. Quay về **Kiến thức 7.4**, sau đó tự giải **Bài luyện 194** và **Bài luyện 195** trong Luyện tập.
 
 </details>
 
@@ -1414,17 +1148,10 @@ Giao của mặt cầu bán kính R với mặt phẳng phụ thuộc khoảng c
 
 **Vận dụng**
 
-Mặt cầu tâm O \(R=5\), mặt \(z=6\) có giao không?
-
 <!-- ITEM_ID: THPT-TOP18-T40; ROLE: TOPIC_FIRST_TRY; PRIMARY_OUTCOME: TOP18-O40 -->
+<!-- SLM_EXERCISE_REF: THPT-TOP18-T40; COLLECTION: TOPIC:CD18:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-Không, vì khoảng cách tâm–mặt \(d=6>R\).
-
-**Kiểm lỗi**
-
-Bán kính thiết diện không luôn bằng R; trước hết lấy d từ tâm tới mặt, phân ba trường hợp \(d&lt;R\), \(d=R\), \(d>R\). Quay về **Kiến thức 7.5**, sau đó tự giải **Bài luyện 197** và **Bài luyện 201** trong Luyện tập.
 
 </details>
 
@@ -1451,17 +1178,10 @@ Bán kính thiết diện không luôn bằng R; trước hết lấy d từ tâ
 
 **Vận dụng**
 
-Mặt cầu tâm O, \(R=4\), mặt \(z=4\) cắt theo hình gì?
-
 <!-- ITEM_ID: THPT-TOP18-T23; ROLE: TOPIC_FIRST_TRY; PRIMARY_OUTCOME: TOP18-O23 -->
+<!-- SLM_EXERCISE_REF: THPT-TOP18-T23; COLLECTION: TOPIC:CD18:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-Tiếp xúc tại một điểm \((0;0;4)\), vì \(d=R\).
-
-**Kiểm lỗi**
-
-Chỉ dùng cách so sánh d với R khi có mặt cầu với \(R>0\) và khoảng cách \(d\ge0\); \(d=R\) là tiếp xúc một điểm. Quay về **Kiến thức 8.1**, sau đó tự giải **Bài luyện 203** và **Bài luyện 207** trong Luyện tập.
 
 </details>
 

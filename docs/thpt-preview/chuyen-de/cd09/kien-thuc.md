@@ -53,16 +53,12 @@ Nếu tọa độ của xe tăng 16 mét trong 2 giây, vận tốc trung bình 
 
 **Lời giải:** \(s(1)=5\), \(s(2)=14\); độ dời 9 m trong 1 s, nên vận tốc trung bình \(\frac{14-5}{2-1}=9\) m/s. Không đồng nhất vận tốc trung bình và tức thời.
 
-**Vận dụng** Hàm \(f(x)=x^2\) biến đổi trung bình bao nhiêu trên khoảng \([0;2]\)?
+**Vận dụng**
+
+
+<!-- SLM_EXERCISE_REF: THPT-TOP09-KFT01; COLLECTION: TOPIC:CD09:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-\(\frac{f(2)-f(0)}{2-0}=\frac{4-0}2=2\) đơn vị đầu ra trên một đơn vị đầu vào. Nếu em dùng \(\frac{f(2)}2\) ở trường hợp này thì may mắn ra cùng kết quả vì \(f(0)=0\); hãy thử khoảng \([1;3]\) để thấy công thức đúng phải dùng **hai hiệu**.
-
-
-**Kiểm lỗi**
-
-Nếu dùng giá trị tại cuối khoảng chia cho thời gian thay vì **độ dời**, đọc **Kiến thức 1.1** rồi giải **Bài 1** và **Bài 3**. Tách hiệu tọa độ khỏi quãng đường và giữ đơn vị m/s.
 
 </details>
 
@@ -80,18 +76,12 @@ Chẳng hạn, \(f(x)=x^2\), \(a=1\): thương \(\frac{(1+h)^2-1}h=2+h\), \(h\ne
 
 **Lời giải:** \(\frac{(-2+h)^2-4}h=-4+h\) (\(h\ne0\)); khi \(h\to0\), độ dốc tiếp tuyến bằng −4. Hình cát tuyến ở mục 1.3 dùng điểm có hoành độ 1, không phải −2 trong ví dụ này.
 
-**Vận dụng** \(f(x)=x^2\),\(a=3\): hệ số góc cát tuyến theo h là gì?
+**Vận dụng**
+
+
+<!-- SLM_EXERCISE_REF: THPT-TOP09-KFT02; COLLECTION: TOPIC:CD09:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-\(\frac{(3+h)^2-9}h=6+h\), \(h\ne0\); giới hạn 6.
-
-Nếu gọi \(\frac00\) là độ dốc, cần biểu diễn h khác 0 và khử nhân tử.
-
-
-**Kiểm lỗi**
-
-Nếu thay \(h=0\) trực tiếp vào thương sai phân rồi viết \(\frac00\), đọc **Kiến thức 1.2**, làm **Bài 4** và **Bài 6**; rút gọn khi \(h\ne0\) trước khi cho \(h\to0\).
 
 </details>
 
@@ -125,18 +115,12 @@ Hình minh họa riêng \(f(x)=x^2\) tại \(a=1\): điểm cố định \(P=(1;
 
 **Lời giải:** \(\frac{(1+h)^3-1}h=3+3h+h^2\) với \(h\ne0\), tiến 3 khi \(h\to0\) từ hai phía. Vậy \(f'(1)=3\).
 
-**Vận dụng** Tính \(f'(0)\) theo định nghĩa nếu \(f(x)=x^2\).
+**Vận dụng**
+
+
+<!-- SLM_EXERCISE_REF: THPT-TOP09-KFT03; COLLECTION: TOPIC:CD09:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-\(\frac{h^2-0}h=h\to0\), nên \(f'(0)=0\).
-
-Nếu quên 'hai phía', so giới hạn thương khi \(h>0\) và \(h&lt;0\).
-
-
-**Kiểm lỗi**
-
-Nếu dùng quy tắc lũy thừa mà đề yêu cầu định nghĩa, đọc **Kiến thức 1.3**, làm **Bài 8** rồi **Bài 10**; dựng thương sai phân tại đúng a và kiểm giới hạn hai phía.
 
 </details>
 
@@ -165,18 +149,12 @@ Vì giới hạn hữu hạn này tồn tại tại mọi \(x>0\), đó là mi�
 
 **Lời giải:** Miền \(x\ge5\). Với \(x>5\), nhân liên hợp tương tự cho thương \(\frac{1}{\sqrt{x+h-5}+\sqrt{x-5}}\to\frac{1}{2\sqrt{x-5}}\). Ở \(x=5\) thiếu phía trái và thương sai phân phải \(\frac1{\sqrt h}\to+\infty\), nên không có đạo hàm hai phía hữu hạn.
 
-**Vận dụng** Hàm \(f(x)=\frac1x\) có đạo hàm ở mọi \(x\in\mathbb R\) không?
+**Vận dụng**
+
+
+<!-- SLM_EXERCISE_REF: THPT-G11-CHIX-B31-C04; COLLECTION: TOPIC:CD09:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-Không; chỉ trên \(\mathbb R\setminus\{0\}\). Với \(x\ne0\) và \(h\) đủ nhỏ khác 0, thương sai phân \(\frac{\frac1{x+h}-\frac1x}{h}=-\frac1{x(x+h)}\to-\frac1{x^2}\), nên đạo hàm tồn tại ở mỗi điểm đó.
-
-Nếu áp công thức ngoài miền, bắt đầu bằng định nghĩa miền xác định.
-
-
-**Kiểm lỗi**
-
-Nếu ghi đạo hàm tại điểm ngoài miền hoặc cho căn có đạo hàm hữu hạn tại đầu mút một phía, đọc **Kiến thức 1.4**, làm **Bài 11** và **Bài 13**; phân biệt miền xác định với khả vi hai phía.
 
 </details>
 
@@ -204,18 +182,12 @@ Chẳng hạn, Xét \(|x-1|\) tại1: f liên tục vì \(|x-1|\to0\); đạo h�
 
 **Lời giải:** Tại \(a=-\frac32\), \(f(a)=0\) và \(f(a+h)=|2h|\), tiến tới 0 nên hàm liên tục. Với \(h\ne0\), thương sai phân là \(\frac{|2h|}h\), bằng \(-2\) khi \(h&lt;0\), bằng \(2\) khi \(h>0\); hai giới hạn khác nhau nên không khả vi tại a.
 
-**Vận dụng** Xét \(f(x)=|x|+x\) tại \(0\). Hàm có liên tục không? Tính thương sai phân từ trái và phải để quyết định có đạo hàm hay không.
+**Vận dụng**
+
+
+<!-- SLM_EXERCISE_REF: THPT-TOP09-KFT05; COLLECTION: TOPIC:CD09:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-Hàm liên tục tại \(0\) vì \(|h|+h\to0=f(0)\). Với \(h&lt;0\), \(|h|+h=0\) nên thương bằng 0; với \(h>0\), thương bằng 2. Hai giới hạn khác nhau, nên hàm không khả vi tại 0.
-
-Nếu dùng tính liên tục để suy đạo hàm, đối chiếu phản ví dụ góc nhọn.
-
-
-**Kiểm lỗi**
-
-Nếu suy ngược 'liên tục ⇒ khả vi', đọc **Kiến thức 1.5**, làm **Bài 14** và **Bài 16**; \(|x|\) liên tục tại góc nhọn nhưng đạo hàm trái/phải khác nhau.
 
 </details>
 
@@ -240,18 +212,12 @@ Chẳng hạn, \(f(x)=|x-3|\) tại 3: \(\frac{|h|-0}h=-1\) khi \(h&lt;0\), +1 k
 
 **Lời giải:** Giới hạn hai phía bằng \(0=f(0)\) nên liên tục. Với \(h&lt;0\), thương sai phân là \(\frac{3h-0}h=3\); với \(h>0\), thương là \(\frac{h^2-0}h=h\to0\). Hai giới hạn khác nhau; đạo hàm hai phía tại 0 không tồn tại.
 
-**Vận dụng** Tại \(x=0\), đạo hàm một phía của \(|2x|\) là gì?
+**Vận dụng**
+
+
+<!-- SLM_EXERCISE_REF: THPT-TOP09-KFT06; COLLECTION: TOPIC:CD09:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-Trái −2, phải +2, không có đạo hàm hai phía.
-
-Nếu một bài chỉ cho đồ thị, kiểm bên trái và bên phải tại điểm gãy.
-
-
-**Kiểm lỗi**
-
-Nếu lấy một độ dốc cho cả trái và phải ở điểm gãy, đọc **Kiến thức 1.6**, làm **Bài 18** và **Bài 20**; vẽ hai nhánh rồi xét hai giới hạn thương riêng.
 
 </details>
 
@@ -275,18 +241,12 @@ Nếu gọi \(\alpha\) là góc định hướng từ chiều dương trục ho�
 
 **Lời giải:** \(f(1)=1+4-5=0\), nên điểm tiếp xúc là \(P(1;0)\). \(f'(x)=2x+4\), suy ra \(f'(1)=6\) là hệ số góc của tiếp tuyến, không phải tung độ. Độ dốc bằng 6 trong khi tung độ bằng 0, nên cần phân biệt rõ hai đại lượng.
 
-**Vận dụng** \(f(x)=x^2+2\) tại \(x=0\), độ dốc và tung độ lần lượt bao nhiêu?
+**Vận dụng**
+
+
+<!-- SLM_EXERCISE_REF: THPT-TOP09-KFT07; COLLECTION: TOPIC:CD09:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-Độ dốc \(f'(0)=0\); tung độ \(f(0)=2\).
-
-Nếu nhầm giá trị và độ dốc, ghi riêng \(P(a;f(a))\) và \(m=f'(a)\).
-
-
-**Kiểm lỗi**
-
-Nếu lấy \(f(a)\) làm hệ số góc, đọc **Kiến thức 2.1**, giải **Bài 23** rồi **Bài 24**; tọa độ điểm tiếp xúc và \(f'(a)\) là hai đại lượng khác nhau.
 
 </details>
 
@@ -304,18 +264,12 @@ Xét ví dụ: Với \(f=x^2\) tại \(a=2\), \(P(2;4)\), \(m=4\) ⇒ \(y-4=4(x-
 
 **Lời giải:** Điểm \(P(1;4)\), đạo hàm \(2x+3\) cho \(m=5\); tiếp tuyến \(y-4=5(x-1)\), tức \(y=5x-1\). Thay \(x=1\) kiểm đi qua P.
 
-**Vận dụng** Phương trình tiếp tuyến của đồ thị \(y=x^3\) tại \(x=0\) là gì?
+**Vận dụng**
+
+
+<!-- SLM_EXERCISE_REF: THPT-TOP09-KFT08; COLLECTION: TOPIC:CD09:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-\(f(0)=0\), \(f'(0)=0\) ⇒ \(y=0\).
-
-Nếu kết quả không qua \((a;f(a))\), thế lại \(x=a\) để phát hiện.
-
-
-**Kiểm lỗi**
-
-Nếu viết đường thẳng không đi qua \((a;f(a))\) hoặc nhầm tung độ với đạo hàm, đọc **Kiến thức 2.2**, giải **Bài 25** và **Bài 27**, thử thế \(x=a\) vào phương trình tiếp tuyến.
 
 </details>
 
@@ -333,18 +287,12 @@ Chẳng hạn, \(s(t)=t^2-6t\) (m), \(t\ge0\): \(v(t)=2t-6\); tại \(t=2\), \(v
 
 **Lời giải:** \(v(t)=2t-5\), \(v(1)=-3\) m/s có hướng âm; tốc độ \(|v(1)|=3\) m/s. Dấu v chưa đủ kết luận đang chậm dần.
 
-**Vận dụng** Với \(s(t)=-3t\) (m), tốc độ là bao nhiêu?
+**Vận dụng**
+
+
+<!-- SLM_EXERCISE_REF: THPT-TOP09-KFT09; COLLECTION: TOPIC:CD09:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-\(v=-3\) m/s, tốc độ3 m/s.
-
-Nếu gọi tốc độ âm, kiểm định nghĩa \(|v|\).
-
-
-**Kiểm lỗi**
-
-Nếu gọi vận tốc âm là tốc độ âm, đọc **Kiến thức 2.3**, làm **Bài 29** và **Bài 31**; vận tốc \(s'(t)\) có hướng còn tốc độ là \(|s'(t)|\).
 
 </details>
 
@@ -364,18 +312,12 @@ Không chỉ vận tốc và nhiệt độ: trong mạch điện, nếu điện 
 
 **Lời giải:** \(T'(t)=2t-3\); \(T'(2)=1\) °C/phút, tức nhiệt độ tăng tức thời. Giá trị \(T(2)=16\) °C là đại lượng khác.
 
-**Vận dụng** Nếu giá \(P(x)=50+3x\) đồng, x là số sản phẩm được mô hình hóa bằng biến thực không âm, \(P'(x)\) có đơn vị gì?
+**Vận dụng**
+
+
+<!-- SLM_EXERCISE_REF: THPT-TOP09-KFT10; COLLECTION: TOPIC:CD09:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-3 đồng/sản phẩm (tỉ lệ biến thiên cận biên của mô hình).
-
-Nếu viết đơn vị đồng, bạn đang trả giá trị P thay vì đạo hàm.
-
-
-**Kiểm lỗi**
-
-Nếu bỏ đơn vị mẫu của đạo hàm, đọc **Kiến thức 2.4**, làm **Bài 33** và **Bài 35**; đơn vị của tốc độ biến thiên phải là đơn vị đầu ra trên một đơn vị đầu vào.
 
 </details>
 
@@ -397,18 +339,12 @@ Chẳng hạn, \(y=3x^4-2\): đạo hàm \(3\cdot4x^3=12x^3\) và đạo hàm h�
 
 **Lời giải:** Dùng đạo hàm từng hạng: \(y'=4\cdot5x^4-3\cdot3x^2+0=20x^4-9x^2\). Biến ở cơ số x, không phải ở số mũ như \(a^x\).
 
-**Vận dụng** \((7x^3-4)'\) bằng bao nhiêu?
+**Vận dụng**
+
+
+<!-- SLM_EXERCISE_REF: THPT-TOP09-KFT11; COLLECTION: TOPIC:CD09:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-\(21x^2\).
-
-Nếu ra \(7x^2\), bạn bỏ hệ số mũ 3.
-
-
-**Kiểm lỗi**
-
-Nếu quên nhân số mũ hoặc đạo hàm hằng số khác 0, đọc **Kiến thức 3.1**, làm **Bài 36** và **Bài 38**; kiểm từng hạng của đa thức.
 
 </details>
 
@@ -434,18 +370,12 @@ Chẳng hạn, \(f=\sqrt{x+4}\): miền \(x\ge-4\), \(f'(x)=\frac1{2\sqrt{x+4}}\
 
 Hệ số 2 ở tử xuất phát từ hiệu hai biểu thức trong căn bằng \(2h\). Ở biên không có đạo hàm hai phía hữu hạn.
 
-**Vận dụng** \(f(x)=\sqrt{x-1}\), có đạo hàm hữu hạn tại \(x=1\) không?
+**Vận dụng**
+
+
+<!-- SLM_EXERCISE_REF: THPT-TOP09-KFT12; COLLECTION: TOPIC:CD09:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-Không; hàm xác định tại 1 nhưng thương sai phân từ bên phải tiến tới \(+\infty\).
-
-Nếu chỉ xét \(x-1\ge0\), còn phải kiểm mẫu đạo hàm khác0.
-
-
-**Kiểm lỗi**
-
-Nếu dùng công thức căn ngay ở điểm biên mà mẫu trở thành 0, đọc **Kiến thức 3.2**, làm **Bài 39** và **Bài 41**; kiểm điều kiện công thức đạo hàm, khác với điều kiện chỉ cần xác định hàm.
 
 </details>
 
@@ -463,18 +393,12 @@ Xét ví dụ: \(y=4x^3-3x+6\) ⇒ \(y'=12x^2-3\); hằng6 biến mất. Chọn 
 
 **Lời giải:** Theo tuyến tính, \(y'=8x^3-10x\); hằng 8 có đạo hàm bằng 0.
 
-**Vận dụng** \((2x^2+5x-8)'\) bằng bao nhiêu?
+**Vận dụng**
+
+
+<!-- SLM_EXERCISE_REF: THPT-TOP09-KFT13; COLLECTION: TOPIC:CD09:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-\(4x+5\).
-
-Nếu viết −8 ở đạo hàm, xem lại định nghĩa đạo hàm hằng.
-
-
-**Kiểm lỗi**
-
-Nếu giữ nguyên hằng số khi đạo hàm tổng, đọc **Kiến thức 3.3**, làm **Bài 43** và **Bài 44**; lấy đạo hàm từng hạng rồi cộng.
 
 </details>
 
@@ -500,16 +424,12 @@ Trong hình chữ nhật minh họa, cạnh ngang \(u=3\) và cạnh đứng \(v
 
 **Lời giải:** \(y'=(x^2-1)+2x(x+2)=3x^2+4x-1\); khai triển \(x^3+2x^2-x-2\) rồi lấy đạo hàm cũng được kết quả đó.
 
-**Vận dụng** Tính đạo hàm của \(y=(2x-1)(x^2+1)\) bằng quy tắc tích, rồi kiểm bằng khai triển.
+**Vận dụng**
+
+
+<!-- SLM_EXERCISE_REF: THPT-TOP09-KFT14; COLLECTION: TOPIC:CD09:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-\(y'=2(x^2+1)+(2x-1)\cdot2x=6x^2-2x+2\). Khai triển \(y=2x^3-x^2+2x-1\) rồi lấy đạo hàm cũng được kết quả ấy. Nếu chỉ lấy \(2\cdot2x\), em đã nhân hai đạo hàm thay vì cộng hai đóng góp.
-
-
-**Kiểm lỗi**
-
-Nếu cho \((uv)'=u'v'\) hoặc quên đạo hàm một thừa số, đọc **Kiến thức 3.4**, làm **Bài 46** và **Bài 48**; viết \(u'v+uv'\) trước khi thu gọn.
 
 </details>
 
@@ -527,18 +447,12 @@ Chẳng hạn, \(f=\frac{x+1}{x-2}\) có miền \(x\ne2\), \(f'=\frac{1(x-2)-(x+
 
 **Lời giải:** \(D=\mathbb R\setminus\{-2\}\). Quy tắc thương: \(f'=\frac{(x+2)-(x-1)}{(x+2)^2}=\frac3{(x+2)^2}\), chỉ có nghĩa \(x\ne-2\).
 
-**Vận dụng** \((\frac{x}{x+1})'\) là gì, trên miền nào?
+**Vận dụng**
+
+
+<!-- SLM_EXERCISE_REF: THPT-G11-CHIX-B32-P05; COLLECTION: TOPIC:CD09:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-\(\frac1{(x+1)^2}\), với \(x\ne-1\).
-
-Nếu cho \(x=-1\) hợp lệ vì kết quả nhìn đơn giản, quay lại mẫu gốc.
-
-
-**Kiểm lỗi**
-
-Nếu áp quy tắc thương tại mẫu 0 hoặc đảo thứ tự tử số, đọc **Kiến thức 3.5**, làm **Bài 50** và **Bài 52**; ghi miền rồi dùng \(\frac{u'v-uv'}{v^2}\).
 
 </details>
 
@@ -562,16 +476,12 @@ Chẳng hạn, \(y=(2x+1)^5\): \(u=2x+1\), \(u'=2\), \(F'(u)=5u^4\) ⇒ \(y'=10(
 
 **Lời giải:** Đặt \(u=x^2+2\), \(u'=2x\); lớp ngoài \(u^3\) có đạo hàm \(3u^2\). Vậy \(y'=3(x^2+2)^2\cdot2x=6x(x^2+2)^2\).
 
-**Vận dụng** Tính đạo hàm của \(y=\sqrt{3x+1}\) tại những điểm \(3x+1>0\), chỉ rõ lớp trong và lớp ngoài.
+**Vận dụng**
+
+
+<!-- SLM_EXERCISE_REF: THPT-TOP09-KFT16; COLLECTION: TOPIC:CD09:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-Lớp trong \(u=3x+1\), \(u'=3\); lớp ngoài \(F(u)=\sqrt u\), \(F'(u)=\frac1{2\sqrt u}\) khi \(u>0\) (mục 3.2). Vậy \(y'=\frac{3}{2\sqrt{3x+1}}\) với \(x>-\frac13\). Nếu thiếu 3 ở tử, em đã quên đạo hàm lớp trong.
-
-
-**Kiểm lỗi**
-
-Nếu đạo hàm \((u(x))^n\) nhưng quên \(u'\), đọc **Kiến thức 3.6**, làm **Bài 55** và **Bài 56**; phân biệt hàm ngoài với hàm trong.
 
 </details>
 
@@ -593,18 +503,12 @@ Chẳng hạn, \(f=3\sin x+\cos x\) (radian): \(f'=3\cos x-\sin x\). Dấu âm x
 
 **Lời giải:** \((\sin x)'=\cos x\), \((\cos x)'=-\sin x\), nên \(y'=4\cos x+2\sin x\); công thức chuẩn giả định radian.
 
-**Vận dụng** \((4\cos x-\sin x)'\) là gì?
+**Vận dụng**
+
+
+<!-- SLM_EXERCISE_REF: THPT-TOP09-KFT17; COLLECTION: TOPIC:CD09:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-\(-4\sin x-\cos x\).
-
-Nếu ra \(+4\sin x\), kiểm đạo hàm cos âm.
-
-
-**Kiểm lỗi**
-
-Nếu nhầm dấu đạo hàm cos hoặc áp công thức lượng giác khi góc đo độ, đọc **Kiến thức 4.1**, làm **Bài 57** và **Bài 59**; các công thức đang dùng góc radian.
 
 </details>
 
@@ -630,18 +534,12 @@ Xét ví dụ: \(\tan x\) ở \(x=\frac\pi2\) không xác định vì \(\cos\fra
 
 **Lời giải:** \(D=\{x:\sin x\ne0,\ \cos x\ne0\}\). Trên D, \(f'=\frac1{\cos^2 x}+\frac1{\sin^2 x}\), do \((-\cot x)'\) dương.
 
-**Vận dụng** \((\cot x)'\) và miền là gì?
+**Vận dụng**
+
+
+<!-- SLM_EXERCISE_REF: THPT-TOP09-KFT18; COLLECTION: TOPIC:CD09:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-\(-\frac1{\sin^2 x}\), \(x\ne k\pi\) với k nguyên.
-
-Nếu thiếu dấu trừ, dùng quy tắc thương \(\frac{\cos x}{\sin x}\) để tự tái lập.
-
-
-**Kiểm lỗi**
-
-Nếu thiếu miền \(\cos x\ne0\) đối với tan hay \(\sin x\ne0\) đối với cot, đọc **Kiến thức 4.2**, làm **Bài 60** và **Bài 62**; đạo hàm chỉ xét nơi hàm gốc xác định.
 
 </details>
 
@@ -659,18 +557,12 @@ Chẳng hạn, \(y=\cos(3x^2)\) ⇒ \(u=3x^2\), \(u'=6x\), \(y'=-6x\sin(3x^2)\).
 
 **Lời giải:** \(u=5x^2+1\), \(u'=10x\); \(y'=10x\cos(5x^2+1)\) nhờ dây chuyền, không bỏ \(u'\).
 
-**Vận dụng** \((\sin(5x))'\) là gì?
+**Vận dụng**
+
+
+<!-- SLM_EXERCISE_REF: THPT-TOP09-KFT19; COLLECTION: TOPIC:CD09:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-\(5\cos(5x)\) khi góc đo bằng radian.
-
-Nếu ra \(\cos(5x)\), đạo hàm trong 5x chưa được nhân.
-
-
-**Kiểm lỗi**
-
-Nếu lấy đạo hàm \(\sin(2x^2)\) mà quên đạo hàm \(2x^2\) hoặc bỏ điều kiện của tan hợp, đọc **Kiến thức 4.3**, làm **Bài 63** và **Bài 65**; áp quy tắc dây chuyền sau khi kiểm miền.
 
 </details>
 
@@ -698,18 +590,12 @@ Chẳng hạn, \(f=5^x\) tại \(x=0\): \(f'(x)=5^x\ln5\), \(f'(0)=\ln5\). Chọ
 
 **Lời giải:** Với \(a=7>0\) khác 1, \(f'(x)=7^x\ln7\), \(f'(0)=\ln7\). Khác \(x^7\) vì biến đứng trên số mũ.
 
-**Vận dụng** \((e^{3x})'\) bằng gì?
+**Vận dụng**
+
+
+<!-- SLM_EXERCISE_REF: THPT-TOP09-KFT20; COLLECTION: TOPIC:CD09:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-\(3e^{3x}\).
-
-Nếu thiếu hệ số3, kết hợp quy tắc mũ với dây chuyền.
-
-
-**Kiểm lỗi**
-
-Nếu đạo hàm \(a^x\) thiếu \(\ln a\) hoặc đạo hàm \(e^u\) quên \(u'\), đọc **Kiến thức 4.4**, làm **Bài 66** và **Bài 68**; cơ số \(a>0\), \(a\ne1\) với hàm mũ cơ số a.
 
 </details>
 
@@ -735,18 +621,12 @@ Chẳng hạn, \(f=\log_2 x\), \(x>0\): \(f'=\frac1{x\ln2}\). \(\ln 2\) là mộ
 
 **Lời giải:** Vì cơ số \(5>0\), \(5\ne1\) và đối số phải dương, miền là \((0;+\infty)\). Trên miền đó, \((\log_5 x)'=\frac1{x\ln 5}\). Dù biểu thức \(\frac1{x\ln 5}\) tính được tại \(x=-2\), hàm gốc \(\log_5(-2)\) không có nghĩa trong tập số thực, nên không thể lấy đạo hàm của nó tại đó.
 
-**Vận dụng** \((\ln(4x))'\) trên \(x>0\) là gì?
+**Vận dụng**
+
+
+<!-- SLM_EXERCISE_REF: THPT-TOP09-KFT21; COLLECTION: TOPIC:CD09:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-\(\frac4{4x}=\frac1x\); miền \(x>0\).
-
-Nếu tính với \(x&lt;0\), \(\ln(4x)\) không có nghĩa trong số thực.
-
-
-**Kiểm lỗi**
-
-Nếu dùng công thức \(\ln x\) cho \(\log_a x\) mà bỏ \(\ln a\) hoặc nhận \(x\le0\), đọc **Kiến thức 4.5**, làm **Bài 69** và **Bài 71**; kiểm đối số dương trước.
 
 </details>
 
@@ -766,18 +646,12 @@ Chẳng hạn, \(f=\ln(x^2+1)\) xác định mọi x, \(f'=\frac{2x}{x^2+1}\). C
 
 **Lời giải:** \(x^2+4>0\) mọi x, nên \(D=\mathbb R\). \(y'=\frac{2x}{x^2+4}+2^x\ln2\), kết hợp dây chuyền cho logarit.
 
-**Vận dụng** \((\ln(3x-2))'\) là gì và miền?
+**Vận dụng**
+
+
+<!-- SLM_EXERCISE_REF: THPT-TOP09-KFT22; COLLECTION: TOPIC:CD09:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-\(\frac3{3x-2}\), \(x>\frac23\).
-
-Nếu chỉ ghi mẫu khác 0 mà cho \(x&lt;\frac23\), điều kiện log phải dương bị vi phạm.
-
-
-**Kiểm lỗi**
-
-Nếu cho \(\ln(3x-2)\) trên \(x\le\frac23\) hoặc quên nhân đạo hàm hàm trong, đọc **Kiến thức 4.6**, giải **Bài 72** và **Bài 74**; kết hợp điều kiện miền với dây chuyền.
 
 </details>
 
@@ -795,18 +669,12 @@ Xét ví dụ: \(f=\frac{\sqrt{x-3}}{x-4}\) có miền \(x\ge3\), \(x\ne4\). Cô
 
 **Lời giải:** Điều kiện \(x\le5\), \(x\ne\pm1\), nên \(D=(-\infty;-1)\cup(-1;1)\cup(1;5]\). Có công thức thương trên nội điểm \(x&lt;5\), \(x\ne\pm1\); ở \(x=5\) không có đạo hàm hữu hạn hai phía.
 
-**Vận dụng** \(\frac{\ln x}{x-2}\) xác định ở những x nào?
+**Vận dụng**
+
+
+<!-- SLM_EXERCISE_REF: THPT-TOP09-KFT23; COLLECTION: TOPIC:CD09:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-\(x>0\) và \(x\ne2\).
-
-Nếu chỉ đặt \(x\ne2\), quên điều kiện \(\ln x\) và đạo hàm được ở \(x\le0\) sai.
-
-
-**Kiểm lỗi**
-
-Nếu kiểm mẫu khác 0 mà quên điều kiện căn/log trong tử, đọc **Kiến thức 4.7**, làm **Bài 77** và **Bài 79**; giao miền xác định trước khi đạo hàm.
 
 </details>
 
@@ -824,18 +692,12 @@ Chẳng hạn, \(f=xe^{2x}\): ngoài cùng tích, \(f'=e^{2x}+x\cdot2e^{2x}=e^{2
 
 **Lời giải:** Phép ngoài là tích; \(y'=e^{x^2}+x\cdot e^{x^2}\cdot2x=e^{x^2}(1+2x^2)\). Đạo hàm thừa số mũ cần dây chuyền.
 
-**Vận dụng** \(((x^2+1)\sin x)'\) là gì?
+**Vận dụng**
+
+
+<!-- SLM_EXERCISE_REF: THPT-TOP09-KFT24; COLLECTION: TOPIC:CD09:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-\(2x\sin x+(x^2+1)\cos x\).
-
-Nếu thử nhân hai đạo hàm, so lại với ví dụ \(f=x\cdot x=x^2\) cho thấy lỗi.
-
-
-**Kiểm lỗi**
-
-Nếu dùng tích hai đạo hàm hoặc làm dây chuyền trước khi nhận cấu trúc tích, đọc **Kiến thức 4.8**, làm **Bài 80** và **Bài 82**; ghi quy tắc ngoài rồi xử lý từng hàm trong.
 
 </details>
 
@@ -857,18 +719,12 @@ Chẳng hạn, \(s(t)=t^2-4t\), \(t\ge0\): \(v=2t-4\); \(t=1\) vận tốc−2 m
 
 **Lời giải:** \(v=2t-6\); tại \(t=2\) có \(v=-2\) m/s, tại \(t=4\) \(v=+2\) m/s. Tốc độ cả hai thời điểm đều 2 m/s nhưng chiều khác nhau.
 
-**Vận dụng** Nếu \(s(t)=t^3-3t\), v(1) bằng?
+**Vận dụng**
+
+
+<!-- SLM_EXERCISE_REF: THPT-TOP09-KFT25; COLLECTION: TOPIC:CD09:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-\(v=3t^2-3\), \(v(1)=0\) m/s.
-
-Nếu dùng \(s(1)=-2\) thay v(1), phân biệt vị trí với đạo hàm.
-
-
-**Kiểm lỗi**
-
-Nếu đánh đồng \(s(t)\) với vận tốc \(v(t)\), đọc **Kiến thức 5.1**, làm **Bài 83** và **Bài 85**; lấy \(s'(t)\), xét dấu vận tốc và cuối cùng mới lấy \(|v|\).
 
 </details>
 
@@ -886,18 +742,12 @@ Chẳng hạn, \(f=x^3\): \(f'=3x^2\), \(f''=6x\). Chọn lấy đạo hàm lạ
 
 **Lời giải:** \(f'=4x^3-3\); lấy đạo hàm thêm lần nữa \(f''=12x^2\) và \(f''(1)=12\). Không bình phương đạo hàm cấp nhất.
 
-**Vận dụng** \(f=x^2+3x\) thì \(f''\) bằng?
+**Vận dụng**
+
+
+<!-- SLM_EXERCISE_REF: THPT-TOP09-KFT26; COLLECTION: TOPIC:CD09:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-\(f'=2x+3\), \(f''=2\).
-
-Nếu ra \((2x+3)^2\), bạn đã bình phương \(f'\).
-
-
-**Kiểm lỗi**
-
-Nếu viết \(f''=(f')^2\), đọc **Kiến thức 5.2**, làm **Bài 86** và **Bài 88**; đạo hàm lần hai là đạo hàm của \(f'\).
 
 </details>
 
@@ -915,18 +765,12 @@ Chẳng hạn, \(f=3x^4-2x^2+1\): \(f'=12x^3-4x\), \(f''=36x^2-4\). Chọn hai b
 
 **Lời giải:** \(f'=15x^2-4x\); \(f''=30x-4\). Hệ số phải tính ở cả hai lần.
 
-**Vận dụng** \(f=x^5\): \(f''\) bằng bao nhiêu?
+**Vận dụng**
+
+
+<!-- SLM_EXERCISE_REF: THPT-TOP09-KFT27; COLLECTION: TOPIC:CD09:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-\(20x^3\).
-
-Nếu ra \(5x^3\), thiếu nhân \(n-1\).
-
-
-**Kiểm lỗi**
-
-Nếu bỏ nhân thêm một hệ số số mũ ở lần đạo hàm thứ hai, đọc **Kiến thức 5.3**, làm **Bài 89** và **Bài 91**; kiểm riêng \(f'\) và \(f''\).
 
 </details>
 
@@ -944,18 +788,12 @@ Xét ví dụ: \(f=\cos(3x)\): \(f'=-3\sin(3x)\), \(f''=-9\cos(3x)\). Chọn l�
 
 **Lời giải:** \(f'=4\cos(4x)+3e^{3x}\), \(f''=-16\sin(4x)+9e^{3x}\); nhân hệ số trong cả hai lượt.
 
-**Vận dụng** \(f=e^{2x}\), \(f''\) là gì?
+**Vận dụng**
+
+
+<!-- SLM_EXERCISE_REF: THPT-TOP09-KFT28; COLLECTION: TOPIC:CD09:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-\(4e^{2x}\).
-
-Nếu ra \(2e^{2x}\), bạn chỉ lấy đạo hàm một lần.
-
-
-**Kiểm lỗi**
-
-Nếu quên đạo hàm dây chuyền ở lần thứ hai với sin/cos hoặc mũ, đọc **Kiến thức 5.4**, làm **Bài 93** và **Bài 95**; lấy đạo hàm lần một chính xác rồi mới đạo hàm lần hai.
 
 </details>
 
@@ -981,18 +819,12 @@ Chẳng hạn, \(s(t)=t^3-3t^2+2t\): \(v=3t^2-6t+2\), \(a=6t-6\); tại \(t=1\),
 
 **Lời giải:** \(v(t)=3t^2-8t+1\) nên \(v(1)=-4\) m/s; \(a(t)=6t-8\) nên \(a(1)=-2\) m/s². Tốc độ đang tăng vì v,a cùng dấu tại \(t=1\).
 
-**Vận dụng** \(s(t)=5t^2\) (m), a(t) bằng?
+**Vận dụng**
+
+
+<!-- SLM_EXERCISE_REF: THPT-G11-CHIX-B33-C04; COLLECTION: TOPIC:CD09:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-\(v=10t\) m/s, \(a=10\) m/s².
-
-Nếu nhầm đơn vị m/s, đó là vận tốc chứ không phải gia tốc.
-
-
-**Kiểm lỗi**
-
-Nếu nhầm gia tốc với vận tốc hoặc đơn vị m/s² thành m/s, đọc **Kiến thức 5.5**, làm **Bài 97** và **Bài 99**, tính \(a(t)=s''(t)\) sau \(v(t)=s'(t)\).
 
 </details>
 
@@ -1010,18 +842,12 @@ Chẳng hạn, \(s(t)=-t^2\), \(t>0\): \(v=-2t&lt;0\), \(a=-2&lt;0\). Vì cùng 
 
 **Lời giải:** \(v=3t^2-18t+12\), \(a=6t-18\). Tại \(t=1\), \(v=-3\), \(a=-12\), tích \(va>0\); tốc độ tăng, không giảm.
 
-**Vận dụng** Nếu \(v=-3\) m/s và \(a=-2\) m/s², tốc độ đang tăng hay giảm?
+**Vận dụng**
+
+
+<!-- SLM_EXERCISE_REF: THPT-G11-CHIX-B33-C05; COLLECTION: TOPIC:CD09:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-Đang tăng tại thời điểm xét (v,a cùng dấu).
-
-Nếu viết gia tốc âm = giảm tốc độ, hãy thử v âm xem điều gì xảy ra với \(|v|\).
-
-
-**Kiểm lỗi**
-
-Nếu cho rằng gia tốc âm luôn làm tốc độ giảm, đọc **Kiến thức 5.6**, làm **Bài 101** và **Bài 103**; khi \(v\ne0\) hãy xét dấu \(v\cdot a\), lưu ý điểm dừng phải xử lý riêng.
 
 </details>
 
@@ -1039,18 +865,12 @@ Chẳng hạn, \(f=xe^x\): \(f'=e^x(1+x)\), \(f''=e^x(2+x)\); tại \(x=0\) \(f(
 
 **Lời giải:** \(f'=e^x(x+3)\), \(f''=e^x(x+4)\); tại 0 lần lượt \(f(0)=2,\ f'(0)=3,\ f''(0)=4\). Tiếp tuyến \(y=3x+2\), không lấy \(f''\) làm hệ số góc.
 
-**Vận dụng** \(f=x^2+1\) tại \(x=0\), phương trình tiếp tuyến là gì?
+**Vận dụng**
+
+
+<!-- SLM_EXERCISE_REF: THPT-TOP09-KFT31; COLLECTION: TOPIC:CD09:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-\(f(0)=1\), \(f'(0)=0\) ⇒ \(y=1\); \(f''=2\) không phải độ dốc.
-
-Nếu đặt \(f''\) vào phương trình tiếp tuyến, quay lại Kiến thức 2.1–2.2 về hệ số góc và phương trình tiếp tuyến.
-
-
-**Kiểm lỗi**
-
-Nếu đặt \(f''(a)\) vào hệ số góc tiếp tuyến thay \(f'(a)\), đọc **Kiến thức 5.7**, giải **Bài 105** và **Bài 107**; kiểm điểm tiếp xúc và đạo hàm cấp một.
 
 </details>
 
@@ -1081,18 +901,12 @@ Chẳng hạn, \(f=x^2\), \(a=3\), \(dx=0{,}02\): \(f'(3)=6\) nên \(dy=0{,}12\)
 
 **Lời giải:** \(f=x^2\), \(a=4\), \(dx=0{,}05\). \(dy=2\cdot4\cdot0{,}05=0{,}4\); \(\Delta y=0{,}4025\). Sai lệch \(\Delta y-dy=0{,}0025=(dx)^2\). Hình minh họa dùng \(a=2\).
 
-**Vận dụng** Với \(f(x)=\frac1x\), \(a=2\), \(dx=0{,}2\): (a) kiểm miền từ \(a\) tới \(a+dx\); (b) tính vi phân \(dy\) và độ tăng thật \(\Delta y\); (c) tìm \(|\Delta y-dy|\) và giải thích vì sao vi phân chỉ là xấp xỉ.
+**Vận dụng**
+
+
+<!-- SLM_EXERCISE_REF: THPT-TOP09-KFT32; COLLECTION: TOPIC:CD09:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-Vì \(f(x)=\frac1x\) có miền \(x\ne0\), cả đoạn \([2;2{,}2]\) đều thuộc miền. Ta có \(f'(x)=-\frac1{x^2}\), nên \(dy=f'(2)\,dx=(-\frac14)(\frac15)=-\frac1{20}=-0{,}05\). Độ tăng thật \(\Delta y=f(2{,}2)-f(2)=\frac5{11}-\frac12=-\frac1{22}\approx-0{,}04545\). Sai số tuyệt đối \(|\Delta y-dy|=|-\frac1{22}+\frac1{20}|=\frac1{220}\approx0{,}00455\). Cả hai độ tăng đều âm, nhưng không bằng nhau khi bước \(dx\) hữu hạn.
-
-Nếu em tính \(dy\) dương, kiểm dấu \(f'(2)&lt;0\); nếu đặt \(dy=\Delta y\), so hai phân số \(-\frac1{20}\) và \(-\frac1{22}\). Với mô hình xấp xỉ phải kiểm tính khả vi tại a và bước đủ nhỏ trong miền.
-
-
-**Kiểm lỗi**
-
-Nếu cho rằng vi phân dy luôn bằng chính xác độ tăng Δy hoặc bỏ miền xác định, đọc **Kiến thức 5.8**, làm **Bài 50** (hàm phân thức, điều kiện mẫu) và **Bài 108** (tự tính sai số vi phân). Phân biệt xấp xỉ bậc nhất với độ tăng thật.
 
 </details>
 

@@ -59,16 +59,12 @@ Trên hình ngay dưới, dãy hữu hạn \(u_n=2n-1\) chỉ được cho với
 
 **Lời giải.** Thay đúng bốn chỉ số: \(a_2=8,a_3=11,a_4=14,a_5=17\). Không có \(a_1\) trong dãy vì \(1\) không thuộc miền chỉ số, dù biểu thức vẫn tính được tại \(n=1\).
 
-**Vận dụng** Dãy \(u_n=3n\) được cho với \(n\in\{1,2,3\}\). Dãy có các số hạng nào? Có \(u_0\) không?
+**Vận dụng**
+
+
+<!-- SLM_EXERCISE_REF: THPT-TOP07-KFT01; COLLECTION: TOPIC:CD07:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-Dãy gồm 3, 6, 9 và **không có \(u_0\)** vì 0 không thuộc miền chỉ số. Nếu em tính \(u_0=0\), hãy phân biệt giá trị của biểu thức đại số tại 0 với số hạng thực sự thuộc dãy.
-
-
-**Kiểm lỗi**
-
-Nếu em tính thêm số hạng ở một chỉ số **ngoài tập đã cho**, em đang nhầm công thức đại số với miền chỉ số của dãy. Đọc lại **Kiến thức 1.1**, giải **Bài 2** (dãy hữu hạn không có số hạng thứ năm) và **Bài 1** (liệt kê đúng số hạng trong miền).
 
 </details>
 
@@ -90,18 +86,12 @@ Chẳng hạn, \(u_n=2n+1\), \(n\ge1\) cho \(u_1=3,\ u_2=5,\ u_3=7,\ u_{10}=21\)
 
 **Lời giải.** \(u_3=\frac54\). Nếu \(u_n=1\) thì \(n+2=n+1\), vô lý. Tiến gần 1 không có nghĩa là có số hạng đúng bằng 1.
 
-**Vận dụng** Với \(u_n=4n-1\), tính \(u_6\).
+**Vận dụng**
+
+
+<!-- SLM_EXERCISE_REF: THPT-TOP07-KFT02; COLLECTION: TOPIC:CD07:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-23; n bắt đầu từ 1 nhưng số hạng thứ sáu thế \(n=6\), không phải 5.
-
-Nếu dùng n−1 vô cớ, phân biệt chỉ số của biểu thức với số lần tăng trong cấp số.
-
-
-**Kiểm lỗi**
-
-Nếu thế sai chỉ số hoặc cho rằng một giá trị có thể đạt chỉ vì biểu thức tiến gần tới nó, đọc lại **Kiến thức 1.2** rồi làm **Bài 5** (đúng thứ tự chỉ số) và **Bài 6** (kiểm tra một giá trị có thực sự là số hạng hay không).
 
 </details>
 
@@ -121,18 +111,12 @@ Chẳng hạn, \(u_1=3,\ u_{n+1}=2u_n+1\). Số \(-1\) thỏa \(-1=2(-1)+1\); x�
 
 Kiểm cho mọi \(n\ge1\): công thức cho \(u_1=5\), và \(2(3+2^n)-3=3+2^{n+1}=u_{n+1}\). Vì truy hồi xác định duy nhất mỗi số hạng sau từ số hạng trước, công thức đúng cho toàn bộ dãy.
 
-**Vận dụng** (a) Cho \(u_1=2,\ u_{n+1}=u_n+4\). Tính \(u_3\). (b) Cho \(w_1=3,\ w_{n+1}=3w_n-4\). Tìm số không đổi c thỏa \(c=3c-4\), rồi dùng \(v_n=w_n-c\) tìm công thức tường minh và kiểm hệ thức truy hồi.
+**Vận dụng**
+
+
+<!-- SLM_EXERCISE_REF: THPT-TOP07-KFT03; COLLECTION: TOPIC:CD07:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-(a) \(u_2=6,\ u_3=10\); cần chạy truy hồi hai lần. (b) \(c=2\), nên \(v_1=1,\ v_{n+1}=3v_n\). Do đó \(v_n=3^{n-1}\) và \(w_n=2+3^{n-1}\). Kiểm \(w_1=3\); với mọi \(n\ge1\), \(3w_n-4=3(2+3^{n-1})-4=2+3^n=w_{n+1}\).
-
-Nếu nhảy trực tiếp từ \(u_1\) đến \(u_3\), ghi hai mũi tên \(1\to2\to3\). Khi đổi biến, hãy kiểm điều kiện đầu và hệ thức truy hồi cho mọi chỉ số hợp lệ, không chỉ thử vài số đầu.
-
-
-**Kiểm lỗi**
-
-Nếu bỏ qua điều kiện đầu hoặc nhảy một bước khi dùng hệ thức truy hồi, đọc lại **Kiến thức 1.3**, làm **Bài 8** (tính từng bước) rồi **Bài 11** (chứng minh công thức tường minh bằng dãy đã cho).
 
 </details>
 
@@ -150,18 +134,12 @@ Chẳng hạn, \(u_n=\frac{n}{n+1}\) với \(n\ge1\). Ta có \(u_{n+1}-u_n=\frac
 
 **Lời giải.** \(u_{n+1}-u_n=\dfrac1{n+2}-\dfrac1{n+3}=\dfrac1{(n+2)(n+3)}>0\) với mọi \(n\ge1\). Dấu này, chứ không phải vài số hạng đầu, là chứng minh.
 
-**Vận dụng** Dãy \(u_n=\frac1n\) (\(n\ge1\)) tăng hay giảm?
+**Vận dụng**
+
+
+<!-- SLM_EXERCISE_REF: THPT-TOP07-KFT04; COLLECTION: TOPIC:CD07:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-Giảm nghiêm ngặt vì \(\frac1{n+1}&lt;\frac1n\) với mẫu dương.
-
-Nếu chỉ nhìn \(1,\frac12,\frac13\) thì đó mới là gợi ý; chứng minh dấu cho mọi n.
-
-
-**Kiểm lỗi**
-
-Nếu chỉ dựa vào vài số hạng đầu để khẳng định dãy tăng/giảm, đọc lại **Kiến thức 1.4**; giải **Bài 14** và **Bài 16**, luôn xét dấu hiệu hai số hạng liên tiếp cho **mọi chỉ số hợp lệ**.
 
 </details>
 
@@ -181,18 +159,12 @@ Chẳng hạn, \(u_n=1-\frac1{n+1}\), \(n\ge1\). Vì \(0&lt;\frac1{n+1}\le\frac1
 
 **Lời giải.** Vì \(0&lt;\frac2{n+1}\le1\) nên \(4\le u_n&lt;5\). Tại \(n=1\), \(u_1=4\); không có số hạng bằng 5 vì \(\frac2{n+1}>0\).
 
-**Vận dụng** Dãy \(u_n=2-\frac1n\) (\(n\ge1\)) có đạt 2 không?
+**Vận dụng**
+
+
+<!-- SLM_EXERCISE_REF: THPT-TOP07-KFT05; COLLECTION: TOPIC:CD07:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-Không; \(\frac1n>0\) nên \(u_n&lt;2\) với mọi n nguyên dương.
-
-Phân biệt dấu nhỏ hơn hoặc bằng với dấu nhỏ hơn nghiêm ngặt; thử giải \(u_n=2\) bằng phương trình.
-
-
-**Kiểm lỗi**
-
-Nếu nhầm cận trên với số hạng lớn nhất, hoặc dấu nhỏ hơn nghiêm ngặt với dấu bằng, đọc lại **Kiến thức 1.5**, làm **Bài 19** (chứng minh hai cận) và **Bài 20** (cận dưới đạt, cận trên không đạt).
 
 </details>
 
@@ -220,18 +192,12 @@ Chẳng hạn, dãy 14, 11, 8, 5 có các hiệu \(-3\); là CSC với \(d=-3\).
 
 **Lời giải.** Các hiệu đã thấy đều là \(-4\); theo giả thiết, \(d=-4\), nên hai số sau là \(-3,-7\). Nếu chỉ biết bốn giá trị mà không biết quy luật tiếp tục, không thể khẳng định dãy vô hạn là CSC.
 
-**Vận dụng** Dãy 2,2,2,2 có phải CSC không?
+**Vận dụng**
+
+
+<!-- SLM_EXERCISE_REF: THPT-TOP07-KFT06; COLLECTION: TOPIC:CD07:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-Có, công sai \(d=0\).
-
-Nếu thấy 'không tăng' rồi loại, nhớ CSC cho phép công sai 0.
-
-
-**Kiểm lỗi**
-
-Nếu loại một cấp số cộng chỉ vì các số hạng không tăng, đọc lại **Kiến thức 2.1**: công sai có thể bằng 0 hoặc âm. Làm **Bài 22** (hiệu âm không đổi) và **Bài 23** (nhận diện quy luật, viết công sai).
 
 </details>
 
@@ -249,18 +215,12 @@ Chẳng hạn, \(u_1=7,\ d=-2,\ u_6=7+5(-2)=-3\). Ta chọn công thức tổng 
 
 **Lời giải.** Từ chỉ số \(1\) đến \(9\) có \(8\) bước cộng. Vì thế \(u_9=-6+8\cdot5=34\).
 
-**Vận dụng** CSC \(u_1=10,\ d=-3\): tính \(u_4\).
+**Vận dụng**
+
+
+<!-- SLM_EXERCISE_REF: THPT-TOP07-KFT07; COLLECTION: TOPIC:CD07:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-\(u_4=10+3(-3)=1\).
-
-Nếu tính thành −2, xem lại từ số hạng 1 đến 4 chỉ có 3 khoảng.
-
-
-**Kiểm lỗi**
-
-Nếu dùng n thay n−1 lần cộng công sai, đọc lại **Kiến thức 2.2**, làm **Bài 26** (tìm số hạng theo chỉ số) và **Bài 27** (giải số hạng xa). Đếm số *khoảng cách chỉ số* từ số hạng đầu.
 
 </details>
 
@@ -280,18 +240,12 @@ Xét ví dụ: \(u_3=5,\ u_7=21\Rightarrow d=\frac{21-5}{7-3}=4,\ u_1=5-2\cdot4=
 
 **Lời giải.** Có 5 khoảng chỉ số nên \(d=\frac{27-7}{5}=4\). Ta có \(u_1=u_4-3d=7-12=-5\). Kiểm \(u_9=-5+8\cdot4=27\).
 
-**Vận dụng** \(u_2=7,\ u_5=16\) thì d bằng bao nhiêu?
+**Vận dụng**
+
+
+<!-- SLM_EXERCISE_REF: THPT-TOP07-KFT08; COLLECTION: TOPIC:CD07:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-\(d=\frac{16-7}{5-2}=3\).
-
-Không chia cho số thứ tự lớn hơn; chia chênh chỉ số.
-
-
-**Kiểm lỗi**
-
-Nếu tính công sai bằng cách chia cho số thứ tự thay vì **hiệu chỉ số**, đọc lại **Kiến thức 2.3**, làm **Bài 25** và **Bài 30**; lấy hiệu hai giá trị chia cho hiệu hai chỉ số rồi thế ngược để kiểm.
 
 </details>
 
@@ -309,18 +263,12 @@ Chẳng hạn, CSC \(u_1=2,\ d=3,\ n=6\) có \(u_6=17\) và \(S_6=\frac{6(2+17)}
 
 **Lời giải.** \(u_8=3+7\cdot2=17\). Ghép cặp đầu–cuối được \(S_8=\dfrac{8(3+17)}2=80\).
 
-**Vận dụng** Tính 1+3+5+7+9.
+**Vận dụng**
+
+
+<!-- SLM_EXERCISE_REF: THPT-TOP07-KFT09; COLLECTION: TOPIC:CD07:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-25; đây là CSC có 5 số hạng, số đầu 1, số cuối 9, \(S_5=\frac{5(1+9)}2=25\).
-
-Nếu lấy n bằng số cuối 9, viết rõ có bao nhiêu số được cộng.
-
-
-**Kiểm lỗi**
-
-Nếu nhầm số số hạng n với số hạng cuối, đọc lại **Kiến thức 2.4**, tính tổng ở **Bài 34** và **Bài 35** theo cặp đầu–cuối; kiểm xem đã xác định đúng n và \(u_n\) chưa.
 
 </details>
 
@@ -338,18 +286,12 @@ Chẳng hạn, xưởng tuần đầu làm 20 sản phẩm, mỗi tuần thêm 4
 
 **Lời giải.** Tuần thứ sáu có \(15+5\cdot5=40\) sản phẩm; \(S_6=\dfrac{6(15+40)}2=165\) sản phẩm. Phân biệt sản lượng tuần cuối với tổng sáu tuần.
 
-**Vận dụng** Hàng 1 có 8 ghế, mỗi hàng thêm 2 ghế, 4 hàng có bao nhiêu ghế?
+**Vận dụng**
+
+
+<!-- SLM_EXERCISE_REF: THPT-TOP07-KFT10; COLLECTION: TOPIC:CD07:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-\(8+10+12+14=44\) ghế.
-
-Nếu chỉ trả số ghế hàng cuối, phân biệt 'mỗi hàng' và 'tổng toàn bộ'.
-
-
-**Kiểm lỗi**
-
-Nếu chỉ trả sản lượng hàng cuối thay vì tổng tất cả hàng/kỳ, đọc lại **Kiến thức 2.5**, giải **Bài 38** và **Bài 40**; trước khi cộng, ghi rõ số hàng và số ghế hàng cuối.
 
 </details>
 
@@ -377,18 +319,12 @@ Chẳng hạn, dãy \(2,-6,18,-54\) là CSN với \(q=-3\). Dãy \(5,0,0,\ldots\
 
 **Lời giải.** Ta có công bội \(q=-4\), số tiếp là \(256\). Dấu luân phiên vẫn là cấp số nhân; nếu xuất hiện số \(0\), phải kiểm qua truy hồi \(u_{n+1}=qu_n\), không chia cho \(0\).
 
-**Vận dụng** Dãy 4,0,0,0,… có là CSN không?
+**Vận dụng**
+
+
+<!-- SLM_EXERCISE_REF: THPT-TOP07-KFT11; COLLECTION: TOPIC:CD07:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-Có, với \(q=0\).
-
-Nếu loại vì không chia được 0 cho 0, hãy quay lại định nghĩa \(u_{n+1}=qu_n\).
-
-
-**Kiểm lỗi**
-
-Nếu cố tìm công bội bằng phép chia cho 0 hoặc loại \(q&lt;0,\ q=0\), đọc lại **Kiến thức 3.1**, làm **Bài 41** (\(q=0\)) và **Bài 44** (công bội âm). Ưu tiên hệ thức nhân liên tiếp thay vì phép chia khi mẫu bằng 0.
 
 </details>
 
@@ -406,18 +342,12 @@ Chẳng hạn, \(u_1=-2,\ q=3,\ u_4=-2\cdot3^3=-54\). Chọn số mũ 3 vì từ
 
 **Lời giải.** Có năm lần nhân từ \(u_1\) đến \(u_6\), nên \(u_6=-4\cdot2^5=-128\). Trường hợp \(q=0\) tại số hạng đầu phải xét riêng, tránh \(0^0\).
 
-**Vận dụng** CSN \(u_1=5,\ q=-2\): tính \(u_4\).
+**Vận dụng**
+
+
+<!-- SLM_EXERCISE_REF: THPT-TOP07-KFT12; COLLECTION: TOPIC:CD07:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-\(5(-2)^3=-40\).
-
-Dấu ngoặc đặc biệt quan trọng khi số mũ chẵn: \(u_3=5(-2)^2=20\), trong khi \(5\cdot(-2^2)=-20\). Hai biểu thức với số mũ lẻ có thể trùng giá trị, nên hãy dùng \(u_3\) để phát hiện lỗi bỏ ngoặc.
-
-
-**Kiểm lỗi**
-
-Nếu đặt mũ là n thay cho n−1 hoặc làm mất dấu của công bội âm, đọc lại **Kiến thức 3.2**, làm **Bài 46** (số hạng thứ sáu) và **Bài 47** (công bội âm). Kiểm trực tiếp hai số hạng đầu.
 
 </details>
 
@@ -435,18 +365,12 @@ Xét ví dụ: \(u_2=6,\ u_4=24\Rightarrow q^2=4\), nên \(q=\pm2\). Với \(q=2
 
 **Lời giải.** \(q^2=\frac{u_4}{u_2}=\frac{256}{16}=16\), nên \(q=4\) hoặc \(q=-4\). Tương ứng \(u_1=\frac{16}4=4\) hoặc \(u_1=\frac{16}{-4}=-4\). Cả hai cho đúng \(u_4=256\); không tự bỏ dấu âm.
 
-**Vận dụng** Ba số 2, b, 18 là CSN với \(b\ne0\): b có thể bằng bao nhiêu?
+**Vận dụng**
+
+
+<!-- SLM_EXERCISE_REF: THPT-TOP07-KFT13; COLLECTION: TOPIC:CD07:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-\(b^2=36\Rightarrow b=\pm6\); \(q=\frac b2=\pm3\). Hai dãy \(2,6,18\) và \(2,-6,18\) đều thỏa: \((-6)(-3)=18\).
-
-Nếu chỉ ra \(b=6\), xem lại phép lấy căn bình phương.
-
-
-**Kiểm lỗi**
-
-Nếu từ \(q^2\) chỉ lấy một căn dương mà đề **không yêu cầu mọi số hạng dương**, đọc lại **Kiến thức 3.3**, so **Bài 48** (giả thiết các số dương) với **Bài 50** (cả q dương và âm có thể thỏa).
 
 </details>
 
@@ -464,18 +388,12 @@ Chẳng hạn, với \(u_1=2,\ q=3,\ n=4\): \(S_4=\frac{2(1-3^4)}{1-3}=2\cdot40=
 
 **Lời giải.** Vì \(q\ne1\), \(S_5=3\dfrac{1-2^5}{1-2}=93\). Kiểm \(3+6+12+24+48=93\); tổng hữu hạn không cần \(|q|&lt;1\).
 
-**Vận dụng** Tính \(S_5\) nếu \(u_1=-4,\ q=1\).
+**Vận dụng**
+
+
+<!-- SLM_EXERCISE_REF: THPT-TOP07-KFT14; COLLECTION: TOPIC:CD07:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-\(S_5=5(-4)=-20\); không chia cho \(1-q=0\).
-
-Nếu gặp 0 ở mẫu, tách \(q=1\) trước.
-
-
-**Kiểm lỗi**
-
-Nếu dùng công thức có mẫu \(1-q\) khi \(q=1\), hoặc nhầm tổng hữu hạn với tổng vô hạn, đọc lại **Kiến thức 3.4**, làm **Bài 52** (\(q=1\)) và **Bài 55** (q khác 1). Thử cộng trực tiếp vài số hạng để kiểm dấu.
 
 </details>
 
@@ -493,18 +411,12 @@ Chẳng hạn, với \(u_1=6,\ q=\frac12\), các tổng riêng \(S_n=12(1-(\frac
 
 **Lời giải.** Do \(\lvert q\rvert&lt;1\), \(S_\infty=\frac5{1-\frac14}=\frac{20}3\). Phần dư sau ba số hạng \(R_3=\frac{5(\frac14)^3}{1-\frac14}=\frac5{48}\).
 
-**Vận dụng** Với \(u_1=4,\ q=-1\), tổng vô hạn có giá trị theo công thức trên không?
+**Vận dụng**
+
+
+<!-- SLM_EXERCISE_REF: THPT-TOP07-KFT15; COLLECTION: TOPIC:CD07:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-Không; |q|=1, tổng riêng lần lượt 4,0,4,0,… không hội tụ.
-
-Nếu tự thay \(q=-1\) vào biểu thức \(\frac{u_1}{1-q}\) được 2, đó là lạm dụng công thức ngoài miền \(\lvert q\rvert&lt;1\).
-
-
-**Kiểm lỗi**
-
-Nếu lấy tổng vô hạn theo công thức khi \(\lvert q\rvert\ge1\) hoặc bỏ mất dấu phần dư với công bội âm, đọc lại **Kiến thức 3.5**, làm **Bài 58** (chuỗi lùi có hội tụ) và **Bài 61** (tổng cùng phần dư). Chỉ sử dụng công thức sau khi kiểm \(\lvert q\rvert&lt;1\).
 
 </details>
 
@@ -532,18 +444,12 @@ Chẳng hạn, bắt đầu ở kỳ 0 với 100 đơn vị. Nếu mỗi kỳ c�
 
 **Lời giải.** \(A_2=80+2\cdot8=96\), \(B_2=80(1{,}1)^2=96{,}8\). Ở kỳ đầu cùng tăng \(8\), kỳ sau B tăng \(8{,}8\). Hình phía trên minh họa đầu kỳ \(100\), khác dữ kiện bài này.
 
-**Vận dụng** Khởi đầu 50, tăng 10% mỗi kỳ sau hai lần tăng có phải 60 không?
+**Vận dụng**
+
+
+<!-- SLM_EXERCISE_REF: THPT-TOP07-KFT16; COLLECTION: TOPIC:CD07:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-Không, \(50\cdot(1{,}1)^2=60{,}5\).
-
-Nếu ghi 60, bạn đã cộng 5 cố định và vô tình dùng CSC thay CSN.
-
-
-**Kiểm lỗi**
-
-Nếu nhầm tăng đều một lượng với tăng theo phần trăm của **giá trị kỳ trước**, đọc lại **Kiến thức 4.1**, làm **Bài 40** (mô hình cộng đều) rồi **Bài 63** (đặt hai quy luật tăng cạnh nhau theo chỉ số kỳ).
 
 </details>
 
@@ -561,18 +467,12 @@ Chẳng hạn, \(P=10\) triệu đồng, \(r=6\%\) mỗi năm, hai năm: \(10\cd
 
 **Lời giải.** Qua ba kỳ, số dư theo mô hình là \(8(1{,}04)^3=8\cdot1{,}124864=8{,}998912\) triệu đồng, không cộng lãi đơn ba lần.
 
-**Vận dụng** \(P=1\) triệu đồng, \(r=10\%\) mỗi kỳ, hai kỳ còn bao nhiêu?
+**Vận dụng**
+
+
+<!-- SLM_EXERCISE_REF: THPT-TOP07-KFT17; COLLECTION: TOPIC:CD07:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-\(1\cdot(1{,}1)^2=1{,}21\) triệu đồng.
-
-Nếu làm thành 1,2 triệu, bạn đã dùng lãi đơn thay lãi kép; ghi rõ 'không nộp/rút'.
-
-
-**Kiểm lỗi**
-
-Nếu cộng cùng một khoản lãi mỗi kỳ dù đề đã nói **lãi nhập gốc**, đọc lại **Kiến thức 4.2**, giải **Bài 65** và **Bài 67**; ghi mốc kỳ 0, kỳ 1 rồi kỳ 2 và nhân hệ số tăng cho từng kỳ.
 
 </details>
 
@@ -607,20 +507,12 @@ Xét ví dụ đúng với sơ đồ: gửi **100 đơn vị vào cuối mỗi k
 
 Vậy \(B_2=0\), khoản vay được tất toán sau hai kỳ.
 
-**Vận dụng** (a) Gửi 20 đơn vị vào cuối hai kỳ, lãi 10%/kỳ. Tính số dư ngay sau khoản gửi cuối. (b) Vay 315 đơn vị ở kỳ 0 với lãi 10%/kỳ, trả 181,5 đơn vị vào cuối mỗi kỳ. Tính dư nợ cuối kỳ 1 và 2; kiểm đã tất toán chưa.
+**Vận dụng**
+
+
+<!-- SLM_EXERCISE_REF: THPT-TOP07-KFT18; COLLECTION: TOPIC:CD07:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-(a) \(20\cdot1{,}1+20=42\); khoản gửi cuối kỳ 2 chưa sinh lãi.
-
-(b) \(B_1=315\cdot1{,}1-181{,}5=165\); \(B_2=165\cdot1{,}1-181{,}5=0\). Đã tất toán sau hai kỳ. Khoản trả làm giảm dư nợ, nên dùng phép trừ, không dùng phép cộng như gửi góp.
-
-Nếu nhân cả hai khoản gửi với \((1{,}1)^2\), vẽ trục kỳ 0–1–2 và đánh dấu ngay sau khi nộp.
-
-
-**Kiểm lỗi**
-
-Nếu cộng lãi cho khoản gửi ngay **cuối kỳ** vừa nộp hoặc nhầm thời điểm trả nợ với tính lãi, đọc lại **Kiến thức 4.3**, làm **Bài 68** (gửi đầu/cuối kỳ) và **Bài 69** (trả nợ cuối kỳ); vẽ trục thời gian và đánh dấu khoản tiền trước khi lập công thức.
 
 </details>
 

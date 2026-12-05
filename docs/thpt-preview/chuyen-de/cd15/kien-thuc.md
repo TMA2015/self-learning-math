@@ -77,17 +77,10 @@ Hãy tưởng tượng một tấm bìa phẳng: một chấm nằm trên bìa k
 <!-- ITEM_ID: THPT-TOP15-T01; ROLE: TOPIC_FIRST_TRY; OUTCOME: TOP15-O01; PUBLIC_FORMATIVE_NO_MASTERY -->
 **Vận dụng**
 
-\(A,B\in(P),\ A\ne B\); M chia AB theo tỉ số \(AM:MB=2:1\). M có thuộc \((P)\) không?
+
+<!-- SLM_EXERCISE_REF: THPT-TOP15-T01; COLLECTION: TOPIC:CD15:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-Có. M thuộc đường AB, mà \(AB\subset (P)\); không cần biết tỉ số để suy quan hệ thuộc.
-
-
-
-**Kiểm lỗi**
-
-Nếu chỉ vì M chia AB theo một tỉ số mà em không chắc M thuộc (P), trở lại **Kiến thức 1.1**: cả đường AB thuộc (P) khi A,B phân biệt cùng thuộc (P). Thử **Bài luyện 1** và **Bài luyện 9**.
 
 </details>
 
@@ -111,17 +104,10 @@ Một đường thẳng có thể xoay trong nhiều mặt phẳng như bản l�
 <!-- ITEM_ID: THPT-TOP15-T02; ROLE: TOPIC_FIRST_TRY; OUTCOME: TOP15-O02; PUBLIC_FORMATIVE_NO_MASTERY -->
 **Vận dụng**
 
-Một đường a và điểm \(M\notin a\) xác định bao nhiêu mặt phẳng?
+
+<!-- SLM_EXERCISE_REF: THPT-TOP15-T02; COLLECTION: TOPIC:CD15:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-Đúng một mặt phẳng. Nếu \(M\in a\) sẽ có vô số mặt phẳng chứa a.
-
-
-
-**Kiểm lỗi**
-
-Nếu ba điểm thẳng hàng mà em kết luận duy nhất một mặt phẳng, đọc **Kiến thức 1.2**: cần ba điểm không thẳng hàng hoặc đường và điểm ngoài đường. Thử **Bài luyện 2** và **Bài luyện 10**.
 
 </details>
 
@@ -145,17 +131,10 @@ Khi hai tấm phẳng phân biệt cùng chứa hai điểm, chúng bắt buộc
 <!-- ITEM_ID: THPT-TOP15-T03; ROLE: TOPIC_FIRST_TRY; OUTCOME: TOP15-O03; PUBLIC_FORMATIVE_NO_MASTERY -->
 **Vận dụng**
 
-Trong tứ diện S.ABC, giao tuyến của (SAB) và (SBC) là gì?
+
+<!-- SLM_EXERCISE_REF: THPT-TOP15-T03; COLLECTION: TOPIC:CD15:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-SB vì S,B là hai điểm chung phân biệt của hai mặt.
-
-
-
-**Kiểm lỗi**
-
-Nếu nhầm giao tuyến của hai mặt tứ diện, đọc **Kiến thức 1.3**: tìm hai điểm chung phân biệt. Làm **Bài luyện 3** và **Bài luyện 11**, chỉ rõ điểm nào thuộc cả hai mặt.
 
 </details>
 
@@ -185,17 +164,10 @@ Một đường có thể xuyên qua, nằm trọn trong hoặc đi song song v�
 <!-- ITEM_ID: THPT-TOP15-T04; ROLE: TOPIC_FIRST_TRY; OUTCOME: TOP15-O04; PUBLIC_FORMATIVE_NO_MASTERY -->
 **Vận dụng**
 
-Với \(d:(x;y;z)=(1+t;2;3+t)\), d cắt mặt \((P):z=0\) ở đâu?
+
+<!-- SLM_EXERCISE_REF: THPT-TOP15-T04; COLLECTION: TOPIC:CD15:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-\(t=-3\), nên giao điểm có tọa độ \((-2;2;0)\).
-
-
-
-**Kiểm lỗi**
-
-Nếu chỉ ghi tham số hoặc coi cả d là giao tuyến, đọc **Kiến thức 1.4**. Làm **Bài luyện 4** và **Bài luyện 12**; điểm giao phải thỏa phương trình đường và mặt.
 
 </details>
 
@@ -219,17 +191,10 @@ Thiết diện không phải cả đường thẳng kéo dài trên giấy: ch�
 <!-- ITEM_ID: THPT-TOP15-T05; ROLE: TOPIC_FIRST_TRY; OUTCOME: TOP15-O05; PUBLIC_FORMATIVE_NO_MASTERY -->
 **Vận dụng**
 
-Trong tứ diện S.ABC, P nằm trong AB. Mặt (SCP) cắt đáy và mặt (SAB) theo các đoạn nào?
+
+<!-- SLM_EXERCISE_REF: THPT-TOP15-T05; COLLECTION: TOPIC:CD15:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-Theo CP và SP; cạnh còn lại của thiết diện là SC. Thiết diện là tam giác SCP.
-
-
-
-**Kiểm lỗi**
-
-Nếu vẽ thiết diện kéo dài ra ngoài khối, đọc **Kiến thức 1.5**. Làm **Bài luyện 6** và **Bài luyện 13**; mỗi cạnh thiết diện là đoạn thực sự nằm trên một mặt tứ diện.
 
 </details>
 
@@ -265,17 +230,10 @@ Trong bản vẽ, hai nét không gặp nhau có thể do bị che hoặc do kh�
 <!-- ITEM_ID: THPT-TOP15-T06; ROLE: TOPIC_FIRST_TRY; OUTCOME: TOP15-O06; PUBLIC_FORMATIVE_NO_MASTERY -->
 **Vận dụng**
 
-Trong tứ diện S.ABC, SA và BC có phải song song vì không gặp nhau?
+
+<!-- SLM_EXERCISE_REF: THPT-TOP15-T06; COLLECTION: TOPIC:CD15:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-Không; SA và BC chéo nhau do không đồng phẳng.
-
-
-
-**Kiểm lỗi**
-
-Nếu nói hai đường không gặp nhau chắc chắn song song, đọc **Kiến thức 2.1**. Làm **Bài luyện 15** và **Bài luyện 24**; phải chứng minh đồng phẳng rồi mới kết luận.
 
 </details>
 
@@ -299,17 +257,10 @@ Hai đường chéo nhau không thể đặt trọn lên cùng một tấm bìa.
 <!-- ITEM_ID: THPT-TOP15-T07; ROLE: TOPIC_FIRST_TRY; OUTCOME: TOP15-O07; PUBLIC_FORMATIVE_NO_MASTERY -->
 **Vận dụng**
 
-Hai đường cắt nhau tại M có thể chéo nhau không?
+
+<!-- SLM_EXERCISE_REF: THPT-TOP15-T07; COLLECTION: TOPIC:CD15:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-Không. Hai đường cắt nhau xác định duy nhất một mặt phẳng, nên đồng phẳng.
-
-
-
-**Kiểm lỗi**
-
-Nếu nhầm đường cắt nhau thành chéo nhau vì hình phối cảnh, đọc **Kiến thức 2.2**. Làm **Bài luyện 16** và **Bài luyện 23**, kiểm mặt phẳng chung.
 
 </details>
 
@@ -333,17 +284,10 @@ Khi hai điểm di chuyển trên hai cạnh của cùng một tam giác với c
 <!-- ITEM_ID: THPT-TOP15-T08; ROLE: TOPIC_FIRST_TRY; OUTCOME: TOP15-O08; PUBLIC_FORMATIVE_NO_MASTERY -->
 **Vận dụng**
 
-Nếu \(\frac{SM}{SA}=\frac{SN}{SB}=\frac{3}{5}, M,N\) nằm trên hai cạnh SA,SB, kết luận về MN và AB?
+
+<!-- SLM_EXERCISE_REF: THPT-TOP15-T08; COLLECTION: TOPIC:CD15:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-\(MN\parallel AB\) nhờ Thales đảo trong tam giác SAB.
-
-
-
-**Kiểm lỗi**
-
-Nếu áp dụng Thalès đảo cho hai tỉ số không cùng đỉnh, đọc **Kiến thức 2.3**. Làm **Bài luyện 18** và **Bài luyện 25**; so hai tỉ lệ từ đỉnh S trong cùng tam giác.
 
 </details>
 
@@ -367,17 +311,10 @@ Một giao tuyến có thể khó nhìn, nhưng biết hai mặt cùng chứa nh
 <!-- ITEM_ID: THPT-TOP15-T09; ROLE: TOPIC_FIRST_TRY; OUTCOME: TOP15-O09; PUBLIC_FORMATIVE_NO_MASTERY -->
 **Vận dụng**
 
-Trong chóp S.ABCD đáy hình bình hành, giao tuyến \((SAD)\cap (SBC)\) có phương của cạnh nào?
+
+<!-- SLM_EXERCISE_REF: THPT-TOP15-T09; COLLECTION: TOPIC:CD15:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-Là đường qua S song song AD và BC vì \(AD\parallel BC\).
-
-
-
-**Kiểm lỗi**
-
-Nếu coi giao tuyến qua S trùng cạnh AB, đọc **Kiến thức 2.4**: giao tuyến chỉ cùng phương với AB. Làm **Bài luyện 26** và **Bài luyện 27**, nêu điểm chung S trước khi xác định phương.
 
 </details>
 
@@ -413,17 +350,10 @@ Nếu coi giao tuyến qua S trùng cạnh AB, đọc **Kiến thức 2.4**: gia
 <!-- ITEM_ID: THPT-TOP15-T10; ROLE: TOPIC_FIRST_TRY; OUTCOME: TOP15-O10; PUBLIC_FORMATIVE_NO_MASTERY -->
 **Vận dụng**
 
-Đường \(d:(x;y;z)=(1+t;2;3)\) có quan hệ gì với mặt phẳng \(z=0\)?
+
+<!-- SLM_EXERCISE_REF: THPT-TOP15-T10; COLLECTION: TOPIC:CD15:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-Song song vì z luôn bằng \(3\ne 0\).
-
-
-
-**Kiểm lỗi**
-
-Nếu nhầm đường trên cao \(z=3\) với đường nằm trong \(z=0\), đọc **Kiến thức 3.1**. Làm **Bài luyện 28** và **Bài luyện 36**, dùng số điểm chung để phân biệt ba quan hệ.
 
 </details>
 
@@ -447,17 +377,10 @@ Một đường dọc theo cạnh đáy luôn song song với một cạnh đáy
 <!-- ITEM_ID: THPT-TOP15-T11; ROLE: TOPIC_FIRST_TRY; OUTCOME: TOP15-O11; PUBLIC_FORMATIVE_NO_MASTERY -->
 **Vận dụng**
 
-d và a là hai đường phân biệt cùng nằm trong \((P), d\parallel a\). Có thể kết luận \(d\parallel (P)\) không?
+
+<!-- SLM_EXERCISE_REF: THPT-TOP15-T11; COLLECTION: TOPIC:CD15:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-Không; d nằm trong (P) nên có vô số điểm chung với (P).
-
-
-
-**Kiểm lỗi**
-
-Nếu thấy d song song \(a\subset (P)\) mà quên d có nằm trong (P) hay không, đọc **Kiến thức 3.2**. Làm **Bài luyện 29** và **Bài luyện 37**, kiểm một điểm ngoài mặt.
 
 </details>
 
@@ -486,17 +409,10 @@ Muốn tìm hướng giao tuyến của hai mặt, đôi khi chỉ cần một �
 <!-- ITEM_ID: THPT-TOP15-T12; ROLE: TOPIC_FIRST_TRY; OUTCOME: TOP15-O12; PUBLIC_FORMATIVE_NO_MASTERY -->
 **Vận dụng**
 
-Trong \((Q)\), \(d\parallel(P)\) và \(g=(Q)\cap(P)\). Hai đường d và g có thể cắt nhau không?
+
+<!-- SLM_EXERCISE_REF: THPT-TOP15-T12; COLLECTION: TOPIC:CD15:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-Không, vì giao điểm nếu có thuộc (P), trái \(d\parallel (P)\); do đó \(d\parallel g\).
-
-
-
-**Kiểm lỗi**
-
-Nếu phát biểu d song song g khi hai mặt không cắt, đọc **Kiến thức 3.3**. Làm **Bài luyện 32** và **Bài luyện 38**; phải có giao tuyến g thật và d không gặp mặt kia.
 
 </details>
 
@@ -520,17 +436,10 @@ Một mặt cắt song song đáy cắt các cạnh bên của tứ diện tại
 <!-- ITEM_ID: THPT-TOP15-T13; ROLE: TOPIC_FIRST_TRY; OUTCOME: TOP15-O13; PUBLIC_FORMATIVE_NO_MASTERY -->
 **Vận dụng**
 
-Cho \(\frac{SM}{SA}=\frac{2}{3}\), chọn \(\frac{SN}{SB}\) và \(\frac{SK}{SC}\) bằng bao nhiêu để mặt cắt song song đáy?
+
+<!-- SLM_EXERCISE_REF: THPT-TOP15-T13; COLLECTION: TOPIC:CD15:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-Cả hai tỉ số bằng \(\frac{2}{3}\).
-
-
-
-**Kiểm lỗi**
-
-Nếu tự chọn N,K mà ba tỉ số không đều, đọc **Kiến thức 3.4**. Làm **Bài luyện 39** và **Bài luyện 44**, kiểm cùng tỉ số \(\frac{SM}{SA}, \frac{SN}{SB}, \frac{SK}{SC}\).
 
 </details>
 
@@ -566,17 +475,10 @@ Hai bản vẽ phương trình khác nhau có thể chỉ cùng một mặt; vì
 <!-- ITEM_ID: THPT-TOP15-T14; ROLE: TOPIC_FIRST_TRY; OUTCOME: TOP15-O14; PUBLIC_FORMATIVE_NO_MASTERY -->
 **Vận dụng**
 
-Hai mặt \(z=0\) và \(2z=0\) trùng hay song song phân biệt?
+
+<!-- SLM_EXERCISE_REF: THPT-TOP15-T14; COLLECTION: TOPIC:CD15:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-Trùng nhau, vì chúng cùng tập điểm \(z=0\).
-
-
-
-**Kiểm lỗi**
-
-Nếu coi \(z=0\) và \(2z=0\) song song phân biệt, đọc **Kiến thức 4.1**. Làm **Bài luyện 40** và **Bài luyện 50**; trước hết kiểm hai tập điểm có trùng nhau không.
 
 </details>
 
@@ -600,17 +502,10 @@ Muốn chứng minh cả mặt phẳng song song với mặt khác, một đư�
 <!-- ITEM_ID: THPT-TOP15-T15; ROLE: TOPIC_FIRST_TRY; OUTCOME: TOP15-O15; PUBLIC_FORMATIVE_NO_MASTERY -->
 **Vận dụng**
 
-Cho \(a,b\subset (P)\) nhưng \(a\parallel b\) và \(a\parallel (Q),b\parallel (Q)\). Có đủ kết luận \((P)\parallel (Q)\) không?
+
+<!-- SLM_EXERCISE_REF: THPT-TOP15-T15; COLLECTION: TOPIC:CD15:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-Chưa đủ. Cần a và b cắt nhau trong (P), không song song với nhau.
-
-
-
-**Kiểm lỗi**
-
-Nếu chỉ có một đường a trong (P) song song (Q) mà kết luận \((P)\parallel (Q)\), đọc **Kiến thức 4.2**. Làm **Bài luyện 41** và **Bài luyện 51**, cần hai đường cắt nhau trong (P).
 
 </details>
 
@@ -644,17 +539,10 @@ Ta còn có thể phát biểu mạnh hơn phần “giao tuyến song song”. 
 <!-- ITEM_ID: THPT-TOP15-T16; ROLE: TOPIC_FIRST_TRY; OUTCOME: TOP15-O16; PUBLIC_FORMATIVE_NO_MASTERY -->
 **Vận dụng**
 
-Nếu (R) chỉ cắt (P) nhưng song song (Q), có được phát biểu hai giao tuyến song song không?
+
+<!-- SLM_EXERCISE_REF: THPT-TOP15-T16; COLLECTION: TOPIC:CD15:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-Không có cấu hình như vậy: nếu \((P)\parallel(Q)\) và \((R)\) cắt \((P)\), định lí vừa học bảo đảm \((R)\) cũng cắt \((Q)\), không thể song song \((Q)\). Do đó giả thiết của câu hỏi tự mâu thuẫn; không cần chứng minh lại định lí.
-
-
-
-**Kiểm lỗi**
-
-Nếu quên điều kiện mặt thứ ba cắt cả hai mặt song song, đọc **Kiến thức 4.3**. Làm **Bài luyện 42** và **Bài luyện 52**; xác định hai giao tuyến trước khi suy chúng song song.
 
 </details>
 
@@ -702,17 +590,10 @@ Không phải khối nào có hai mặt song song cũng là hình chóp cụt. T
 <!-- ITEM_ID: THPT-TOP15-T17; ROLE: TOPIC_FIRST_TRY; OUTCOME: TOP15-O17; PUBLIC_FORMATIVE_NO_MASTERY -->
 **Vận dụng**
 
-Khi \(t=\frac{2}{5}\), diện tích đáy \(100\,\mathrm{cm}^2\), diện tích thiết diện bao nhiêu?
+
+<!-- SLM_EXERCISE_REF: THPT-TOP15-T17; COLLECTION: TOPIC:CD15:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-\((\frac{2}{5})^2\cdot 100=16\,\mathrm{cm}^2\).
-
-
-
-**Kiểm lỗi**
-
-Nếu lấy t thay cho \(t^2\) làm tỉ số diện tích, đọc **Kiến thức 4.4** và Thalès trong không gian. Làm **Bài luyện 45** và **Bài luyện 49**, phân biệt tỉ số cạnh/chu vi và diện tích.
 
 </details>
 
@@ -748,17 +629,10 @@ Thay vì đổ bóng thẳng đứng, ta có thể chiếu theo một phương n
 <!-- ITEM_ID: THPT-TOP15-T18; ROLE: TOPIC_FIRST_TRY; OUTCOME: TOP15-O18; PUBLIC_FORMATIVE_NO_MASTERY -->
 **Vận dụng**
 
-Tìm ảnh \(N(3;-1;2)\) dưới phép chiếu \(T(x;y;z)=(x-z;y;0)\).
+
+<!-- SLM_EXERCISE_REF: THPT-TOP15-T18; COLLECTION: TOPIC:CD15:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-\(N'(1;-1;0)\). Kiểm cao độ của ảnh bằng 0 và \(\overrightarrow{N'N}=2(1;0;1)\) cùng phương chiếu.
-
-
-
-**Kiểm lỗi**
-
-Nếu chiếu theo phương song song \(z=0\) mà tưởng mọi điểm đều có ảnh, đọc **Kiến thức 5.1**. Làm **Bài luyện 54** và **Bài luyện 63**; giải tham số tại \(z=0\).
 
 </details>
 
@@ -782,17 +656,10 @@ Tùy hướng chiếu, một đoạn có thể thu ngắn đến đúng một đ
 <!-- ITEM_ID: THPT-TOP15-T19; ROLE: TOPIC_FIRST_TRY; OUTCOME: TOP15-O19; PUBLIC_FORMATIVE_NO_MASTERY -->
 **Vận dụng**
 
-Đường \(d:(x;y;z)=(1+t;2;3+t)\) có ảnh qua T là đường hay điểm?
+
+<!-- SLM_EXERCISE_REF: THPT-TOP15-T19; COLLECTION: TOPIC:CD15:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-Một điểm: \(T(1+t;2;3+t)=(-2;2;0)\) với mọi t.
-
-
-
-**Kiểm lỗi**
-
-Nếu tưởng đường nào cũng có ảnh là đường, đọc **Kiến thức 5.2**. Làm **Bài luyện 58** và **Bài luyện 62**, so ảnh hai điểm khi đường cùng phương chiếu.
 
 </details>
 
@@ -826,17 +693,10 @@ Tỉ số được bảo toàn không chỉ khi hai đoạn nằm **trên một 
 <!-- ITEM_ID: THPT-TOP15-T20; ROLE: TOPIC_FIRST_TRY; OUTCOME: TOP15-O20; PUBLIC_FORMATIVE_NO_MASTERY -->
 **Vận dụng**
 
-Nếu M là trung điểm AB và \(A'\ne B', M'\) nằm ở đâu?
+
+<!-- SLM_EXERCISE_REF: THPT-TOP15-T20; COLLECTION: TOPIC:CD15:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-Là trung điểm A′B′; điều kiện \(A'\ne B'\) loại trường hợp đường ảnh co thành điểm.
-
-
-
-**Kiểm lỗi**
-
-Nếu chia tỉ số độ dài ảnh khi \(A'=B'\), đọc **Kiến thức 5.3**. Làm **Bài luyện 57** và **Bài luyện 65**, kiểm ảnh đoạn không suy biến trước.
 
 </details>
 
@@ -870,17 +730,10 @@ Một hình chữ nhật thật có thể hiện thành hình bình hành xiên 
 <!-- ITEM_ID: THPT-TOP15-T21; ROLE: TOPIC_FIRST_TRY; OUTCOME: TOP15-O21; PUBLIC_FORMATIVE_NO_MASTERY -->
 **Vận dụng**
 
-Hình chiếu song song của hình bình hành không suy biến có thể là hình thang chỉ có một cặp cạnh song song không?
+
+<!-- SLM_EXERCISE_REF: THPT-TOP15-T21; COLLECTION: TOPIC:CD15:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-Không. Hai cặp cạnh đối vẫn song song, nên nếu ảnh không suy biến, nó vẫn là hình bình hành.
-
-
-
-**Kiểm lỗi**
-
-Nếu suy giữ nguyên góc vuông vì hình chiếu còn hai cặp cạnh đối song song, đọc **Kiến thức 5.4**. Làm **Bài luyện 59** và **Bài luyện 66**, kiểm góc ảnh riêng.
 
 </details>
 
@@ -904,17 +757,10 @@ Thiết diện, tỉ số đồng dạng và hình chiếu là ba phép nhìn kh
 <!-- ITEM_ID: THPT-TOP15-T22; ROLE: TOPIC_FIRST_TRY; OUTCOME: TOP15-O22; PUBLIC_FORMATIVE_NO_MASTERY -->
 **Vận dụng**
 
-Nếu thay các trung điểm bằng các điểm có \(t=\frac{3}{5}\), mặt cắt có tỉ số diện tích so với đáy là bao nhiêu?
+
+<!-- SLM_EXERCISE_REF: THPT-TOP15-T22; COLLECTION: TOPIC:CD15:KNOWLEDGE_FIRST_TRY -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
-
-Là \(\frac{9}{25}\); không nhầm với \(t=\frac{3}{5}\) áp dụng cho chu vi.
-
-
-
-**Kiểm lỗi**
-
-Nếu đánh đồng diện tích thiết diện với diện tích ảnh chiếu trong mọi cấu hình, đọc **Kiến thức 5.5**. Làm **Bài luyện 49** và **Bài luyện 67**, tính \(t^2\) cho mặt cắt và xét quan hệ giữa mặt chứa thiết diện, mặt nhận ảnh và phương chiếu độc lập.
 
 </details>
 

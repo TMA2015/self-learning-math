@@ -706,29 +706,15 @@ Hãy đọc đề, thử giải vào vở rồi tự mở lời giải. Khi ch�
 
 <!-- DISPLAY_ONLY_CANONICAL: THPT-TOP18-W07; SOURCE_CANONICAL_UNCHANGED -->
 <!-- CANONICAL_ITEM_ID: THPT-TOP18-W07; PRIMARY_OUTCOME: TOP18-O38; ROLE: TOPIC_WRITTEN; APPLICATION_ONLY_AFTER_B17; ORIGINAL_R03_RUBRIC_UNCHANGED -->
-**Bài 202.** Một radar đặt tại \(O=(0;0;0)\) km, vùng phủ là khối cầu bán kính 5 km. Máy bay xuất phát từ \(A=(6;4;0)\) km, bay thẳng đều với vectơ vận tốc \(\vec u=(-1;0;0)\) km/giờ; chỉ xét thời gian \(t\ge0\) giờ. (a) Viết tọa độ M(t). (b) Tính khoảng cách ngắn nhất từ radar đến đường bay trong khoảng \(t\ge0\). (c) Tìm thời điểm máy bay nằm trên biên vùng phủ và khoảng thời gian nó nằm trong vùng.
+<!-- SLM_EXERCISE_REF: THPT-TOP18-W07; COLLECTION: TOPIC:CD18:PRACTICE -->
 
-<details markdown="1"><summary>Lời giải và tự đối chiếu</summary>
-
-**Bước 1 – biểu diễn hành trình:** \(\overrightarrow{OM(t)}=\overrightarrow{OA}+t\vec u=(6-t;4;0)\), \(t\ge0\). Ta không dùng một tham số riêng cho mỗi tọa độ.
-
-**Bước 2 – xác định điểm gần nhất:** \(OM(t)^2=(6-t)^2+4^2+0^2=(t-6)^2+16\). Vì \((t-6)^2\ge0\) và \(t=6\) thỏa \(t\ge0\), khoảng cách nhỏ nhất bằng **4 km**, đạt khi \(M(6)=(0;4;0)\). Khoảng cách \(4&lt;5\) nên máy bay có đi vào vùng phủ.
-
-**Bước 3 – tìm hai thời điểm qua biên:** Biên cầu thỏa \(OM(t)^2=5^2\) nên \((t-6)^2+16=25\), tức \((t-6)^2=9\). Suy ra **\(t=3\) giờ** và **\(t=9\) giờ**, lần lượt tại \(M(3)=(3;4;0)\) và \(M(9)=(-3;4;0)\). Kiểm cả hai điểm: \(3^2+4^2=5^2\).
-
-**Bước 4 – kết luận có điều kiện:** Với **\(3&lt;t&lt;9\)**, \(OM(t)&lt;5\), máy bay ở trong vùng cầu; \(t=3\) hoặc \(t=9\) ở đúng biên; \(t&lt;3\) hay \(t>9\) ngoài vùng. Bài giả định máy bay đi đều với đơn vị km/giờ và radar có vùng phủ hình cầu cố định.
+<details markdown="1"><summary>Hình minh họa</summary>
 
 **Đối chiếu bằng hình sau khi tự giải:**
 
 ![Radar tâm O và đường bay qua vùng cầu: vào tại t=3, gần nhất t=6, ra tại t=9](../../../assets/images/thpt/FIG-TOP18-RADAR-TRAJECTORY-OXYZ-R00.svg)
 
 **Đọc hình nền trắng:** Xem thiết diện Oxy (\(z=0\)): đường tròn tâm O bán kính 5, đường bay có tung độ \(y=4\). Mũi tên chỉ chiều bay từ \(A=(6;4)\) sang phía x giảm. Hai chấm xanh ở \(t=3\) và \(t=9\) là **giao với biên**; chấm cam ở \(t=6\) là vị trí gần radar nhất, cách O đúng 4 km. Hình biểu diễn đúng tỉ lệ trong mặt phẳng Oxy nhưng **không** thay phép chứng minh bằng bình phương khoảng cách.
-
-**Rubric 4 điểm, mỗi tiêu chí 1 điểm:**
-- Viết đúng \(M(t)=(6-t;4;0)\), nêu \(t\ge0\) — **1 điểm**.
-- Lập \(OM(t)^2=(t-6)^2+16\) và tìm đúng khoảng cách nhỏ nhất 4 km tại \(t=6\) — **1 điểm**.
-- Giải đúng phương trình giao biên \(t=3\) và \(t=9\), kiểm lại tọa độ — **1 điểm**.
-- Phân loại trong/ngoài/biên theo t, nêu rõ điều kiện thời gian và đơn vị — **1 điểm**.
 
 </details>
 
