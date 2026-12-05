@@ -83,3 +83,13 @@ body[data-slm-r3-shell].thpt-r4-route .md-header [data-thpt-r4-launcher]:is(:hov
  body[data-slm-r3-shell].thpt-r4-route .md-header [data-thpt-r4-launcher]{padding:4px 8px;margin:0 2px;font-size:13px}
  body[data-slm-r3-shell].thpt-r4-route .md-header [data-thpt-r4-launcher] :is(.roadmap-topic-launcher__mark,.roadmap-topic-launcher__name){display:none}
 }
+
+/* Owner 05/12: R3 supplement R3 learning header, scoped to 79 SGK and 22 Topic knowledge routes. */
+body[data-slm-r3-shell] .md-typeset[data-slm-r3-lesson-header] h1[data-slm-r3-lesson-title]{font-size:27px!important;line-height:1.4!important;font-weight:650!important;letter-spacing:-.015em!important;margin:0 0 18px!important;padding:0!important;border:0!important;color:var(--r3-strong)!important;overflow-wrap:anywhere}
+body[data-slm-r3-shell] .md-typeset[data-slm-r3-lesson-header] :is(.thpt-r4-eyebrow[hidden],h1[data-slm-r3-redundant-title][hidden]){display:none!important}
+body[data-slm-r3-shell] .md-typeset[data-slm-r3-lesson-header] :is(nav[data-sgk-lesson-nav],.topic01-release-nav nav.thpt-sgk-lesson-nav,.topic-w1-release-nav nav.thpt-sgk-lesson-nav){margin:0 0 8px!important}
+body[data-slm-r3-shell] .md-typeset[data-slm-r3-lesson-header] [data-slm-r3-lesson-back]{margin:0 0 12px!important;padding:0!important;font-size:14px!important;line-height:1.5!important;text-align:left!important}
+body[data-slm-r3-shell] .md-typeset[data-slm-r3-lesson-header] [data-slm-r3-lesson-back] a{color:var(--r3-primary)!important;font-size:14px!important;line-height:1.5!important;text-decoration:none!important}
+body[data-slm-r3-shell] .md-typeset[data-slm-r3-lesson-header] [data-slm-r3-lesson-back] a:hover{text-decoration:underline!important}
+body[data-slm-r3-shell] .md-typeset[data-slm-r3-lesson-header] [data-slm-r3-tab-rail][data-slm-r3-tab-rail]{align-items:stretch!important;padding:4px!important;gap:4px!important;overflow-x:auto!important}
+@media(max-width:760px){body[data-slm-r3-shell] .md-typeset[data-slm-r3-lesson-header] h1[data-slm-r3-lesson-title]{font-size:24px!important}}
