@@ -46,7 +46,7 @@ jobs:
           const count=(s,r)=>[...s.matchAll(r)].map(x=>x[1]).sort();
           for(const p of templates){
             const before=git('show',base+':'+p),after=fs.readFileSync(p,'utf8');
-            for(const m of after.matchAll(/SLM_EXERCISE_REF: ([A-Z0-9-]+); (?:COLLECTION: ([A-Z0-9: _-]+)|SOURCE_BLOB: ([a-f0-9]{40}))/g)){
+            for(const m of after.matchAll(/SLM_EXERCISE_REF: ([A-Z0-9-]+); (?:COLLECTION: ([A-Z0-9:_-]+)|SOURCE_BLOB: ([a-f0-9]{40}))/g)){
               assert(items.has(m[1]),p+' '+m[1]);if(m[2])assert(placements.has(m[2].trim()+'\0'+m[1]),p+' '+m[2]+' '+m[1]);if(m[3])assert.equal(items.get(m[1]).source.blob,m[3]);
             }
             for(const m of after.matchAll(/data-slm-(?:exercise-ref|first-try-ref)="([^"]+)"/g))assert(items.has(m[1]),p+' '+m[1]);
