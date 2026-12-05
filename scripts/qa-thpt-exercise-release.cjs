@@ -170,9 +170,9 @@ function selectedRoutes(current,previous){
 }
 async function browser(dir,baselineDir,engine,parity=false){
  const {sgk,topics}=projections(dir),previous=projections(baselineDir).sgk,supplement=parity==="supplement",selected=parity?new Map([...sgk].filter(([,b])=>supplement?family(b).includes("SUPPLEMENT")&&family(b).endsWith(":PRACTICE"):family(b)==="G12:PRACTICE").map(([route,b])=>[route,{b,affected:false,known:false}])):selectedRoutes(sgk,previous),base="http://127.0.0.1:8765",pw=require("playwright"),browser=await pw[engine].launch({headless:true});
- if(parity)assert.equal(selected.size,supplement?4:6,supplement?"all four G11/G12 supplement practice routes":"all six G12 chapter practice routes");
+ if(parity&&parity!=="r05")assert.equal(selected.size,supplement?4:6,supplement?"all four G11/G12 supplement practice routes":"all six G12 chapter practice routes");
  const selector=id=>'[data-thpt-canonical-item="'+id+'"]';
- try{for(const width of [390,820,1440]){
+ try{for(const width of parity==="r05"?(engine==="chromium"?[820,390]:[820,1440]):[390,820,1440]){
   let ctx,page,expectedStorage;const errors=[];
   const newPage=async()=>{page=await ctx.newPage();page.on("pageerror",e=>errors.push(e.message));page.on("console",m=>{if(m.type()==="error"&&/HOLD|GOLDEN_RUNTIME|G12 EXP RELEASE|G12 YEAR_END RELEASE/.test(m.text()))errors.push(m.text())})};
   const newContext=async storageState=>{
@@ -248,6 +248,65 @@ async function browser(dir,baselineDir,engine,parity=false){
    if(optional){const saved=await raw();await nav.nth(ids.indexOf(optional.item_id)).click();assert.equal(await shell.locator("[data-cd01-bank-review]").count(),1);if(skipOptional)assert((await shell.innerText()).includes("không tính điểm"));assert.equal(await raw(),saved)}
    if(year){const saved=await raw();for(const id of ids.filter(id=>id.includes("-W"))){await nav.nth(ids.indexOf(id)).click();const card=shell.locator('[data-g12-ye-item="'+id+'"]');assert(await card.locator("textarea").isDisabled());await card.getByRole("heading",{name:"Rubric tự đối chiếu /5",exact:true}).waitFor({state:"visible"});assert.equal(await card.locator(".g12-ye-reveal").getAttribute("data-sgk-written-version"),b.written_records[id].content_version);await visible(card,id+" END Written");assert.equal(await raw(),saved)}console.log(new Date().toISOString()+" PASS YEAR END retained Written "+engine+" "+width)}
   };
+  if(parity==="r05"){
+   // Actual changed source templates, not a second geometry audit. Every
+   // altered route must initialize; representative real controls exercise
+   // each changed source format, including exact visual/D6 dependencies.
+   const changed=require("node:child_process").execFileSync("git",["diff","--name-only","7a6053d84ce1a4fc2376629d2360bcbff8d75906","HEAD"],{encoding:"utf8"}).trim().split("\n").filter(p=>p.startsWith("docs/thpt-preview/")&&p.endsWith(".md"));
+   const routeOf=p=>"/"+p.replace(/^docs\//,"").replace(/\.md$/,"/");
+   if(width===820&&engine==="chromium"){
+    for(const src of changed){
+     const route=routeOf(src),b=sgk.get(route),m=route.match(/\/chuyen-de\/(cd\d+)\/([^/]+)\//);
+     if(b){
+      await sgkReady(route,b);
+      if(route.includes("/thu-vien/"))for(const p of rows(b))assert.equal(await page.locator(selector(p.item_id)).count(),1,route+" "+p.item_id);
+      else for(const p of rows(b))assert.equal(await page.locator('[data-sgk-first-try="'+p.item_id+'"]').count(),1,route+" "+p.item_id);
+     }else if(m){
+      const [,cd,part]=m,b=topics.get(cd);assert(b,route);await go(route);
+      const mode=part==="kien-thuc"?"KNOWLEDGE_FIRST_TRY":part==="luyen-tap"?"PRACTICE":"SELF_CHECK",ps=b.placements["TOPIC:"+cd.toUpperCase()+":"+mode];
+      if(mode==="KNOWLEDGE_FIRST_TRY"){
+       await page.locator('[data-cd01-first-try]').first().waitFor({state:"attached"});
+       for(const p of ps)assert.equal(await page.locator('[data-cd01-first-try="'+p.outcome_id+'"]'+selector(p.item_id)).count(),1,route+" "+p.item_id);
+      }else if(mode==="PRACTICE"){
+       await page.locator("[data-slm-practice-tile] button").first().waitFor({state:"visible"});
+       assert.equal(await page.locator("[data-slm-practice-tile]").count(),new Set(ps.map(p=>p.group_id)).size,route+" groups");
+      }else{
+       const shell=page.locator('[data-cd01-bank-active="selfcheck"]');await shell.waitFor({state:"visible"});
+       assert.equal(await shell.locator(".g10sc-jump-button").count(),ps.length,route);
+      }
+     }else{
+      assert(route.endsWith("/sgk/core/ham-so-bac-hai/"),route);
+      await go(route);const links=await page.locator("a[data-thpt-canonical-item]").evaluateAll(ns=>ns.map(n=>[n.dataset.thptCanonicalItem,n.href]));
+      assert.equal(links.length,12);const bank=sgk.get("/thpt-preview/sgk/chuong-vi/luyen-tap/");
+      for(const [id,href] of links){assert(bank.items[id],id);assert.equal(new URL(href).searchParams.get("item"),id);assert(new URL(href).pathname.endsWith("/sgk/chuong-vi/luyen-tap/"))}
+     }
+     assert.deepEqual(errors,[],route);console.log("PASS R05 route "+route);
+    }
+   }
+   const topic=topics.get("cd01"),tp=topic.placements["TOPIC:CD01:PRACTICE"].find(p=>topic.items[p.item_id].exercise_type==="INTERACTIVE");
+   await go("/thpt-preview/chuyen-de/cd01/luyen-tap/?item="+encodeURIComponent(tp.item_id));await doPractice(page.locator('dialog[open] '+selector(tp.item_id)),topic.items[tp.item_id]);
+   await end("/thpt-preview/chuyen-de/cd01/tu-kiem-tra/",topic,true);
+   await end("/thpt-preview/chuyen-de/cd22/tu-kiem-tra/",topics.get("cd22"),true);
+   const t10=topics.get("cd10"),k=t10.placements["TOPIC:CD10:KNOWLEDGE_FIRST_TRY"].find(p=>p.item_id==="THPT-TOP10-KFT18");
+   await go("/thpt-preview/chuyen-de/cd10/kien-thuc/?outcome="+k.outcome_id);
+   const figure=page.locator('img[src$="THPT_TOPIC10_ASYMPTOTE_READING_R01.svg"]');await figure.waitFor({state:"visible"});await figure.evaluate(n=>n.decode());
+   const review=await doPractice(page.locator(selector(k.item_id)),t10.items[k.item_id]);
+   const d6=review.locator("[data-cd01-d6-target]").first(),target=await d6.getAttribute("data-cd01-d6-target");assert.equal(target,k.candidate_use.related_practice_item_ids[0]);await d6.click();await page.locator("dialog[open] "+selector(target)).waitFor({state:"visible"});
+   const radar=topics.get("cd18").items["THPT-TOP18-W07"];await go("/thpt-preview/chuyen-de/cd18/luyen-tap/?item="+radar.item_id);
+   const radarCard=page.locator("dialog[open] "+selector(radar.item_id));await doWritten(radarCard,radar);
+   const radarFig=radarCard.locator('img[src$="FIG-TOP18-RADAR-TRAJECTORY-OXYZ-R00.svg"]');await radarFig.waitFor({state:"visible"});await radarFig.evaluate(n=>n.decode());
+   for(const route of ["/thpt-preview/sgk/chuong-i/bai-1/","/thpt-preview/sgk/chuong-iii/bai-5/","/thpt-preview/sgk/chuong-v/bai-12/","/thpt-preview/sgk/chuong-vii/bai-22/","/thpt-preview/sgk/chuong-ix/bai-26/","/thpt-preview/sgk/lop-11/chuong-i/bai-1/","/thpt-preview/sgk/lop-11/chuong-i/bai-2/","/thpt-preview/sgk/lop-12/chuong-vi/bai-18/"]){
+    const b=sgk.get(route);await sgkReady(route,b);const p=rows(b).find(x=>x.first_try_binding!=="ADDITIVE"),card=page.locator(selector(p.item_id));
+    if(!await card.isVisible()){const targets=await card.evaluate(n=>{const out=[];for(let block=n.closest(".tabbed-block");block;block=block.parentElement?.closest(".tabbed-block")){const set=block.parentElement.parentElement,i=[...block.parentElement.children].indexOf(block);out.unshift(set.querySelector(":scope > .tabbed-labels").children[i].htmlFor)}return out});for(const id of targets)await page.locator('label[for="'+id+'"]').click()}
+    await doPractice(card,b.items[p.item_id]);
+    if(route.includes("/chuong-vii/bai-22/"))for(const f of ["THPT_G10_CHVII_ELLIPSE_TRANSFER_D5_R00.svg","THPT_G10_CHVII_HYPERBOLA_TRANSFER_D5_R00.svg"])assert.equal(await page.locator('img[src$="'+f+'"]').count(),1);
+   }
+   for(const route of ["/thpt-preview/thu-vien/tu-luan-chuong-i/","/thpt-preview/thu-vien/tu-luan-chuong-vii/","/thpt-preview/thu-vien/tu-luan-g11-chuong-iv/"]){
+    const b=sgk.get(route);await sgkReady(route,b);const p=rows(b)[0];await doWritten(page.locator(selector(p.item_id)),b.items[p.item_id]);
+   }
+   await go("/thpt-preview/sgk/core/ham-so-bac-hai/");const alias=page.locator('a[data-thpt-canonical-item="THPT-CORE-QF01"]');await alias.click();const b16=sgk.get("/thpt-preview/sgk/chuong-vi/luyen-tap/");await doPractice(page.locator("dialog[open] "+selector("THPT-CORE-QF01")),b16.items["THPT-CORE-QF01"]);
+   assert.deepEqual(errors,[]);await ctx.close();console.log("PASS R05 real learner controls "+engine+" "+width);continue;
+  }
   // Known-good published Topic controls serve as a real reference, not a
   // separate historical suite. Sample shared formative and whole-submit.
   await go("/thpt-preview/chuyen-de/cd10/luyen-tap/?item=THPT-G12-CHI-B01-C01");const goldenDialog=page.locator("dialog[open]");await goldenDialog.waitFor({state:"visible"});const goldenStyle=await style(goldenDialog),goldenGeometry=await geometry(goldenDialog);
@@ -406,6 +465,6 @@ if(require.main===module){
  else if(mode==="canonical-boundary")canonicalBoundaryBrowser(dir).catch(e=>{console.error(e.stack||e);process.exitCode=1});
  else if(mode==="contract")contract(dir);
  else if(mode==="assembled")assemble(dir,arg);
- else if(mode==="browser"||mode==="ui-parity"||mode==="supplement-parity")browser(dir,arg,engine,mode==="supplement-parity"?"supplement":mode==="ui-parity").catch(e=>{console.error(e.stack||e);process.exitCode=1});
+ else if(mode==="browser"||mode==="ui-parity"||mode==="supplement-parity"||mode==="r05-browser")browser(dir,arg,engine,mode==="r05-browser"?"r05":mode==="supplement-parity"?"supplement":mode==="ui-parity").catch(e=>{console.error(e.stack||e);process.exitCode=1});
  else throw Error("contract | assembled | browser");
 }

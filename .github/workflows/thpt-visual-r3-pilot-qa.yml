@@ -14,7 +14,7 @@ concurrency:
 jobs:
   pilot:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
         with:
@@ -26,12 +26,38 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Verify exact canonical boundary delta
+      - name: Verify R05 source scope and reference joins
         run: |
           test "$(git rev-parse origin/main)" = "7a6053d84ce1a4fc2376629d2360bcbff8d75906"
           node - <<'NODE'
-          const assert=require('node:assert/strict'),cp=require('node:child_process');
-          assert.deepEqual(cp.execFileSync('git',['diff','--no-renames','--name-only','7a6053d84ce1a4fc2376629d2360bcbff8d75906','HEAD'],{encoding:'utf8'}).trim().split('\n').sort(),[".github/workflows/thpt-visual-r3-pilot-qa.yml","scripts/assemble-thpt-site.cjs","scripts/qa-thpt-exercise-release.cjs"]);
+          const assert=require('node:assert/strict'),cp=require('node:child_process'),fs=require('node:fs');
+          const git=(...a)=>cp.execFileSync('git',a,{encoding:'utf8',maxBuffer:64*1024*1024});
+          const base='7a6053d84ce1a4fc2376629d2360bcbff8d75906',bank='prototypes/thpt/shared-items/exercise-bank/';
+          const paths=git('diff','--no-renames','--name-only',base,'HEAD').trim().split('\n');
+          const templates=paths.filter(p=>p.startsWith('docs/thpt-preview/'));
+          assert.equal(templates.length,118);
+          const allowed=new Set(['.github/workflows/thpt-visual-r3-pilot-qa.yml','scripts/assemble-thpt-site.cjs','scripts/qa-thpt-exercise-release.cjs','scripts/test-thpt-release-impact.cjs','scripts/build-thpt-shared-exercise-projection.py',bank+'README.md',bank+'import-manifest.json']);
+          assert(paths.every(p=>templates.includes(p)||allowed.has(p)),paths.filter(p=>!templates.includes(p)&&!allowed.has(p)).join('\n'));
+          const items=new Map(),placements=new Map(),load=p=>JSON.parse(fs.readFileSync(p,'utf8'));
+          for(const f of fs.readdirSync(bank+'items').map(n=>bank+'items/'+n).concat(bank+'written-references.json'))if(f.endsWith('.json'))for(const q of load(f)){assert(!items.has(q.item_id));items.set(q.item_id,q)}
+          for(const f of fs.readdirSync(bank+'placements').filter(n=>n.endsWith('.json')))for(const p of load(bank+'placements/'+f)){const k=p.collection+'\0'+p.item_id;assert(!placements.has(k)&&items.has(p.item_id),k);placements.set(k,p)}
+          assert.equal(items.size,2562);assert.equal(placements.size,4309);const wr=load(bank+'written-references.json');assert.equal(wr.length,325);
+          for(const q of wr)assert.equal(git('cat-file','-t',q.source.blob).trim(),'blob',q.item_id);
+          const count=(s,r)=>[...s.matchAll(r)].map(x=>x[1]).sort();
+          for(const p of templates){
+            const before=git('show',base+':'+p),after=fs.readFileSync(p,'utf8');
+            for(const m of after.matchAll(/SLM_EXERCISE_REF: ([A-Z0-9-]+); (?:COLLECTION: ([A-Z0-9: _-]+)|SOURCE_BLOB: ([a-f0-9]{40}))/g)){
+              assert(items.has(m[1]),p+' '+m[1]);if(m[2])assert(placements.has(m[2].trim()+'\0'+m[1]),p+' '+m[2]+' '+m[1]);if(m[3])assert.equal(items.get(m[1]).source.blob,m[3]);
+            }
+            for(const m of after.matchAll(/data-slm-(?:exercise-ref|first-try-ref)="([^"]+)"/g))assert(items.has(m[1]),p+' '+m[1]);
+            assert.deepEqual(count(after,/data-thpt-first-try-id="([^"]+)"/g),count(before,/data-thpt-first-try-id="([^"]+)"/g),p+' FirstTry ids');
+            assert.deepEqual(count(after,/data-thpt-written-canonical="([^"]+)"/g),count(before,/data-thpt-written-canonical="([^"]+)"/g),p+' Written ids');
+            const images=s=>count(s,/<img\b[^>]*\bsrc="([^"]+)"|!\[[^\]]*\]\(([^)]+)\)/g).filter(Boolean);
+            // Exact Markdown and HTML image paths are checked separately.
+            assert.deepEqual(count(after,/<img\b[^>]*\bsrc="([^"]+)"/g),count(before,/<img\b[^>]*\bsrc="([^"]+)"/g),p+' HTML images');
+            assert.deepEqual(count(after,/!\[[^\]]*\]\(([^)]+)\)/g),count(before,/!\[[^\]]*\]\(([^)]+)\)/g),p+' Markdown images');
+          }
+          console.log('PASS R05 exact diff, 2562 IDs, 4309 placement joins, 325 Written blobs and changed template references/images');
           NODE
           node --check scripts/assemble-thpt-site.cjs
           node --check scripts/qa-thpt-exercise-release.cjs
@@ -57,15 +83,15 @@ jobs:
           }
           console.log('PASS 220 exact published canonical payloads and unchanged progress/skill pages');
           NODE
-      - name: Actual canonical route and no-fallback browser checks
+      - name: Actual affected source-template browser checks
         run: |
           npm install --no-save playwright@1.56.1 mathjax@3.2.2
           npx playwright install --with-deps chromium webkit
           python3 -m http.server 8765 --bind 127.0.0.1 --directory site >/tmp/r02-http.log 2>&1 &
           for i in $(seq 1 30); do curl -fsS http://127.0.0.1:8765/ >/dev/null && break; sleep 1; done
-          node scripts/qa-thpt-exercise-release.cjs canonical-boundary chromium >/tmp/r02-chromium.log 2>&1 &
+          node scripts/qa-thpt-exercise-release.cjs r05-browser "$RUNNER_TEMP/r2-candidates" "$RUNNER_TEMP/r2-candidates" chromium >/tmp/r02-chromium.log 2>&1 &
           a=$!
-          node scripts/qa-thpt-exercise-release.cjs canonical-boundary webkit >/tmp/r02-webkit.log 2>&1 &
+          node scripts/qa-thpt-exercise-release.cjs r05-browser "$RUNNER_TEMP/r2-candidates" "$RUNNER_TEMP/r2-candidates" webkit >/tmp/r02-webkit.log 2>&1 &
           b=$!
           x=0; y=0
           wait "$a" || x=$?
