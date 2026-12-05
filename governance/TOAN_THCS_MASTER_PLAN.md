@@ -1,7 +1,7 @@
 # SELF-LEARNING MATH — MASTER PLAN
 
 **Document ID đề xuất:** SLM-MASTER-001
-**Phiên bản:** 2.0.0 — RC1 (chuyển tiếp THPT → THCS)
+**Phiên bản:** 2.0.0 — RC2 (THPT 1.0 và nâng cấp THCS)
 **Ngày:** 05/12/2026
 **Owner:** Chủ dự án Self-Learning Math / G Learning
 **Trạng thái:** DRAFT — chưa phê duyệt, chưa có hiệu lực.
@@ -200,7 +200,7 @@ Hiệu quả được đánh giá bằng chất lượng học liệu và sản 
 
 ### 10.1. Hoàn tất THPT
 
-Đợt tích hợp kho bài tập và Visual R3 đã phát hành. #1091 và #1164 là hồ sơ chứng cứ; [hồ sơ chuyển tiếp](SLM_TRANSITION.md) lưu mốc và phân loại nguồn. Không mở lại học liệu THPT đã phát hành chỉ vì cải tổ quản trị.
+Bản THPT đã phát hành sau đợt tích hợp kho bài tập và Visual R3 được dùng làm mốc quản trị THPT 1.0; không thay version dữ liệu hay URL. #1091 và #1164 là hồ sơ chứng cứ; [hồ sơ chuyển tiếp](SLM_TRANSITION.md) lưu mốc và phân loại nguồn. Không mở lại học liệu THPT đã phát hành chỉ vì cải tổ quản trị.
 
 ### 10.2. Chuẩn hóa quản trị
 
@@ -214,7 +214,7 @@ Hiệu quả được đánh giá bằng chất lượng học liệu và sản 
 | Kiến thức CĐ | Rà lại mạch diễn giải, dẫn dắt, bố cục và độ đầy đủ; chuẩn hóa phần thực sự cần, giữ phần tốt. |
 | Giao diện | Chuẩn hóa theo Golden THPT, tái sử dụng component, bảo toàn truy cập và dữ liệu. |
 
-THCS đã có 25 Chuyên đề và Core của SGK. Không mặc định viết lại toàn bộ kho bài tập, chuyển ID/schema hoặc hợp nhất graph liên cấp. Khảo sát Core, Luyện tập, Tự kiểm tra và kho chung trước khi đề xuất phạm vi bổ sung; các việc này không tự trở thành điều kiện chặn việc nâng cấp Kiến thức nếu có thể độc lập. Pilot đại diện trước khi làm hàng loạt.
+THCS đã có 25 Chuyên đề và Core của SGK. Không mặc định viết lại toàn bộ kho bài tập, chuyển ID/schema hoặc hợp nhất graph liên cấp. Khảo sát Core, Luyện tập, Tự kiểm tra và kho chung trước khi đề xuất phạm vi bổ sung; các việc này không tự trở thành điều kiện chặn việc nâng cấp Kiến thức nếu có thể độc lập. Thực hiện tuần tự: dọn hồ sơ và kiểm kê → mẫu giao diện chung được duyệt → soạn Kiến thức SGK, nối Core/Luyện tập sẵn có và phát hành SGK → một bản thảo Kiến thức canonical mỗi CĐ, phát hành lại và tách Luyện tập/Tự kiểm tra → gom bài hiện có thành kho chung và gắn Tự kiểm tra cuối chương → nghiên cứu tương tác theo ích lợi, nhất là hình học. Thứ tự và hiện trạng cụ thể chỉ lưu tại [hồ sơ chuyển tiếp](SLM_TRANSITION.md).
 
 **Di sản THCS cần bảo toàn (không phải chuẩn chung):** 25 CĐ hiện hữu (CĐ01 bản đồ, CĐ02–12 Số và Đại số, CĐ13–20 Hình học và Đo lường, CĐ21–23 Thống kê/Xác suất theo cấu trúc cũ; CĐ22 là cầu nối THPT, không tự gán Core; CĐ24 thực tế/mô hình hóa; CĐ25 ôn tổng hợp và thi vào 10). Thứ tự số không bắt buộc là thứ tự học. Giữ ý nghĩa `KNTT-Core`, `Core-Support`, `Entrance10`, `Specialized-Challenge`, `THPT-Bridge` và ranh giới Core/Extension; không áp các tên này sang chương trình khác. Bảo toàn Core Cards, Coverage Matrix, Written Library, bài mỏ neo, rubric, skill, ID, URL và dữ liệu. Lộ trình học trước để cuối lớp 8 hoặc hè sau lớp 8 tổng hợp và lớp 9 ôn thi là lựa chọn, không bắt buộc. Khi thay thế v1.2.1, đưa yêu cầu THCS chuyên biệt còn giá trị về đúng nguồn chuyên môn, không để Master Plan cũ điều hành song song.
 

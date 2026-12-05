@@ -1,6 +1,6 @@
 # SELF-LEARNING MATH — CHUẨN HỌC LIỆU
 
-**Mã đề xuất:** SLM-CONTENT-001 · **Phiên bản dự thảo:** 1.0 RC1 — đối chiếu đồng bộ · **Trạng thái:** DRAFT — chưa có hiệu lực.
+**Mã đề xuất:** SLM-CONTENT-001 · **Phiên bản dự thảo:** 1.0 RC2 — đối chiếu đồng bộ · **Trạng thái:** DRAFT — chưa có hiệu lực.
 
 **Phạm vi:** SGK và Chuyên đề Toán THCS–THPT KNTT. Kế thừa mô hình THPT đã được nghiệm thu, điều chỉnh ngôn ngữ và độ sâu theo lớp học. Đây là bản đề xuất thay thế phần quy định học thuật đang phân tán, không phải một chuẩn bổ sung. Hai checklist bên dưới là cách áp dụng cùng chuẩn cho hai hành trình. Đường dẫn canonical đề xuất khi kích hoạt: `governance/SLM_CONTENT_STANDARD.md`. Không áp dụng hồi tố cho phần đã duyệt chỉ vì đổi tài liệu.
 
@@ -44,8 +44,8 @@ Dùng khi làm bài học theo Lớp → Chương → Bài. Trang Kiến thức 
 
 | Phần | Nội dung cần có |
 |---|---|
-| Khám phá kiến thức | Giảng liền mạch để hiểu bản chất và cách dùng; chọn ví dụ, hình và Vận dụng phù hợp. |
-| Kiến thức SGK | Tổng kết tự đủ các phát biểu, công thức, điều kiện và ghi nhớ cần thiết, khung 3+1 đúng nghĩa. |
+| Khám phá kiến thức | Dẫn dắt bằng văn xuôi mạch lạc để hiểu bản chất và cách dùng; dùng ví dụ thực tế, hình và Vận dụng khi giúp hiểu, không bắt học sinh đọc tab này trước. |
+| Kiến thức SGK | Sổ tay kiến thức bám SGK: tổng kết tự đủ bằng khung định nghĩa, khái niệm, tính chất, công thức và điều kiện; khung 3+1 đúng nghĩa. |
 | Ví dụ | Giới thiệu các dạng toán và phương pháp giải trực tiếp, đề tự đủ, lời giải có suy luận. |
 | Lỗi thường gặp | Sai lầm thực tế, nguyên nhân và cách khắc phục. |
 
@@ -58,12 +58,12 @@ Hai tab đầu đối ứng đủ các ý chính của SGK theo đúng thứ t�
 
 ## 3. Checklist biên soạn Chuyên đề
 
-Chuyên đề tổ chức kiến thức SGK theo trục dọc, giúp học sinh hệ thống hóa, kết nối kiến thức và ôn tổng hợp. Có đúng ba trang:
+Mỗi Chuyên đề có một bản thảo Kiến thức canonical. Chuyên đề tổ chức kiến thức SGK theo trục dọc, giúp học sinh hệ thống hóa, kết nối kiến thức và ôn tổng hợp. Có đúng ba trang:
 
 | Trang | Nội dung cần có |
 |---|---|
 | Kiến thức | Mảng toán học theo trình tự hợp lý; lời giảng, phát biểu chuẩn, ví dụ, Vận dụng/Đối chiếu và lỗi thường gặp tại nơi phù hợp. |
-| Luyện tập | Nhóm bài thực tế từ củng cố cơ bản (tương đương Core SGK) đến vận dụng, phối hợp và nâng cao; không có trang Core riêng. |
+| Luyện tập | Nhóm bài thực tế từ củng cố nền tảng đến vận dụng, phối hợp và nâng cao; không có trang Core riêng. |
 | Tự kiểm tra | Câu hỏi đánh giá phạm vi Chuyên đề, nộp toàn lượt và nhận kết quả đúng mode. |
 
 Không ghép nguyên các bài SGK thành Chuyên đề; tổ chức từ nền đến kiến thức mới, từ dễ đến khái quát hoặc từ vấn đề đến công cụ; mở mảng mới bằng liên hệ có nghĩa với mảng trước khi phù hợp. Đủ kiến thức bắt buộc trong phạm vi. Một bài SGK có thể thuộc nhiều CĐ; xác minh bằng nội dung thực, không chỉ đếm ID. Dùng Golden Adaptive Knowledge Tabs theo số mảng thực tế, không ép mỗi CĐ có cùng số mục.

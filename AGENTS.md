@@ -1,6 +1,6 @@
 # AGENTS.md — Self-Learning Math
 
-**SLM-AGENT-001 · v2.0.0 RC1 — quy trình theo tác vụ, đầu ra và một đầu mối · 05/12/2026**
+**SLM-AGENT-001 · v2.0.0 RC2 — quy trình theo tác vụ, đầu ra và một đầu mối · 05/12/2026**
 Repository: `TMA2015/self-learning-math`. Phạm vi: toàn SLM, mọi Agent và phiên làm việc.
 **Chưa có hiệu lực.** Thay thế AGENTS.md hiện hành chỉ sau Owner duyệt, đồng bộ nguồn và kiểm chứng chuyển đổi. Bản này không cấp quyền sửa repo, merge, deploy hoặc mở lại công việc đã đóng.
 
@@ -46,7 +46,7 @@ Trong hồ sơ nhiệm vụ, chốt bốn điểm:
 
 ## 3. Một nhiệm vụ sản phẩm, một đầu mối, hai cổng chất lượng
 
-Mặc định **không duy trì hai luồng AUTHORING và RELEASE thường trực**. Mỗi nhiệm vụ sản phẩm có một Issue/PR làm điểm nối, một đầu mối chịu trách nhiệm từ đầu đến đầu ra được giao và một điều kiện kết thúc. Khi nhiệm vụ bao gồm phát hành, việc hoàn thành đến sau xác minh LIVE, không dừng ở CONTENT_READY, CI xanh hay merge. Có thể dùng nhánh Git tạm, người phản biện hoặc phần việc song song độc lập nếu có lý do; đó là cách thực hiện, không phải hai hệ thống giao việc, hai sổ theo dõi hoặc hai lần duyệt. Giữ riêng bằng chứng học thuật và bằng chứng kỹ thuật dù cùng Agent thực hiện. Với nhiệm vụ chỉ phát hành, nhận bàn giao đã chốt thay vì tự mở một nhiệm vụ biên soạn.
+**Một chat ChatGPT làm trực tiếp mỗi nhiệm vụ, tuần tự. Không duy trì hai luồng AUTHORING và RELEASE thường trực.** Mỗi nhiệm vụ sản phẩm có một Issue/PR làm điểm nối, một đầu mối chịu trách nhiệm từ đầu đến đầu ra được giao và một điều kiện kết thúc. Khi nhiệm vụ bao gồm phát hành, việc hoàn thành đến sau xác minh LIVE, không dừng ở CONTENT_READY, CI xanh hay merge. Có thể dùng nhánh Git tạm hoặc phản biện độc lập khi thực sự cần; đó không phải hai hệ thống giao việc, hai sổ theo dõi hoặc hai lần duyệt. Nếu đổi chat, chuyển giao đầu mối từ checkpoint, không chạy hai chat cùng nhiệm vụ. Giữ riêng bằng chứng học thuật và bằng chứng kỹ thuật dù cùng Agent thực hiện. Với nhiệm vụ chỉ phát hành, nhận bàn giao đã chốt thay vì tự mở một nhiệm vụ biên soạn.
 
 - AUTHORING: đọc SGK KNTT, tham chiếu Golden đã duyệt, viết theo checklist đúng hành trình, tự giải và đọc lại như học sinh. Tiêu chí là công cụ tự kiểm, không là dàn ý cứng. Vận dụng là áp dụng ngay kiến thức; không phát sinh yêu cầu Pre-Core. Một nguồn học liệu canonical, một lần kiểm chứng có truy nguyên; phản biện độc lập khi cần hoặc Owner yêu cầu. Không dùng CI thay kiểm chứng toán, không tự nhận reviewer độc lập PASS. Khi đủ chất lượng, hoàn tất bàn giao trong cùng lượt, không thêm vòng review vì thiếu metadata; hoàn thiện metadata cần thiết. Giữ snapshot/receipt hợp lệ.
 - RELEASE: lấy đúng bản nguồn đã chốt; gói mới trên website không đồng nghĩa học liệu mới đối với cổng học thuật. Kiểm bản dựng tích hợp, giao diện thực, nguồn/ID/phiên bản, hành vi, dữ liệu, an toàn và bản phát hành. Không giải lại toán, đánh giá lại sư phạm, thay key/rubric, yêu cầu thêm NotebookLM hoặc merge Draft chỉ để lấy nguồn. Nếu có bằng chứng lỗi nguồn, bản không khớp hoặc thay đổi thực chất chưa duyệt, trả đúng phần chịu tác động về cổng học thuật; lỗi packaging sửa metadata, giữ PASS hợp lệ. Nếu nhiệm vụ có cả sửa học liệu, đầu mối thực hiện cổng học thuật trước với đúng delta; không biến đó thành QA mặc định của RELEASE.
