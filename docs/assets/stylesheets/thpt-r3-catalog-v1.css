@@ -62,3 +62,30 @@ body[data-slm-r3-shell] .md-typeset [data-slm-r3-end-step]{min-height:42px!impor
 body[data-slm-r3-shell] .md-typeset .slm-r3-progress-table th:first-child{width:50%}
 body[data-slm-r3-shell] .md-typeset .slm-r3-progress-panel>details{width:100%;box-sizing:border-box}
 @media(max-width:760px){body[data-slm-r3-shell] .md-header__title{font-size:13px!important}body[data-slm-r3-shell] .md-typeset [data-slm-r3-end-question]{padding:12px!important}}
+
+/* Owner screenshot follow-up 05/12: only native THPT presentation.
+ * Legacy library tiles center flex children; the card body must span the
+ * inner width, with the CTA at its right edge like the SGK lesson card. */
+body[data-slm-r3-shell] [data-slm-r3-topic-list] [data-slm-r3-catalog-card]{align-items:stretch!important}
+body[data-slm-r3-shell] [data-slm-r3-topic-list] [data-slm-r3-catalog-card] :is(.slm-r3-catalog-head,.slm-r3-catalog-foot){width:100%;box-sizing:border-box;align-self:stretch}
+body[data-slm-r3-shell] [data-slm-r3-topic-list] [data-slm-r3-catalog-card] .slm-r3-catalog-cta{margin-left:auto;align-self:flex-end}
+/* Same heading surface as approved SGK, compact existing Topic type scale.
+ * Direct learning headings only: not prose, examples, tabs or bank cards. */
+body[data-slm-r3-shell].thpt-r4-topic-knowledge .md-typeset :is(.thpt-r4-knowledge-module-panel > h2,.thpt-r4-knowledge-module-panel > h3,.thpt-r4-knowledge-content-panel > h3){
+ border-left:4px solid #345bd2;border-bottom:0;background:linear-gradient(90deg,#f0f5ff,#fff);border-radius:.5rem;padding:.68rem .9rem;color:#14213d;line-height:1.4;overflow-wrap:anywhere;
+}
+body[data-slm-r3-shell][data-md-color-scheme=slate].thpt-r4-topic-knowledge .md-typeset :is(.thpt-r4-knowledge-module-panel > h2,.thpt-r4-knowledge-module-panel > h3,.thpt-r4-knowledge-content-panel > h3){color:#f0f4ff;background:linear-gradient(90deg,#283b61,#1c273e)}
+body[data-slm-r3-shell].thpt-r4-topic-knowledge .md-typeset .thpt-r4-knowledge-module-panel > h2,
+body[data-slm-r3-shell] .md-typeset.thpt-g10-knowledge-ap1:is(.thpt-g10-first-six-golden,.thpt-g10-chiv-golden) .tabbed-block > h2.thpt-g10-section-heading{font-size:1.03em!important}
+body[data-slm-r3-shell].thpt-r4-topic-knowledge .md-typeset :is(.thpt-r4-knowledge-module-panel > h3,.thpt-r4-knowledge-content-panel > h3),
+body[data-slm-r3-shell] .md-typeset.thpt-g10-knowledge-ap1:is(.thpt-g10-first-six-golden,.thpt-g10-chiv-golden) .tabbed-block > h3{font-size:1.05em!important}
+/* R3 changed the native header from blue to neutral. The original 6+1
+ * control inherited white-on-white colors; retain its existing dialog and
+ * seven destinations, restore contrast and reserve its space on mobile. */
+body[data-slm-r3-shell].thpt-r4-route .md-header__title{min-width:0;flex:1 1 0}
+body[data-slm-r3-shell].thpt-r4-route .md-header [data-thpt-r4-launcher]{display:inline-flex!important;flex:0 0 auto;min-height:42px;min-width:44px;max-width:100%;color:var(--r3-primary)!important;background:var(--r3-active)!important;border:1px solid var(--r3-line)!important;border-radius:8px;font-weight:700;white-space:nowrap}
+body[data-slm-r3-shell].thpt-r4-route .md-header [data-thpt-r4-launcher]:is(:hover,:focus-visible){border-color:var(--r3-primary)!important;outline:2px solid var(--r3-focus);outline-offset:1px}
+@media(max-width:760px){
+ body[data-slm-r3-shell].thpt-r4-route .md-header [data-thpt-r4-launcher]{padding:4px 8px;margin:0 2px;font-size:13px}
+ body[data-slm-r3-shell].thpt-r4-route .md-header [data-thpt-r4-launcher] :is(.roadmap-topic-launcher__mark,.roadmap-topic-launcher__name){display:none}
+}

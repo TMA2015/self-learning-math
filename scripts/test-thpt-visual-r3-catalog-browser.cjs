@@ -2,10 +2,50 @@
 const assert=require("node:assert/strict"),fs=require("node:fs"),path=require("node:path"),{chromium,webkit}=require("playwright");
 const engine=process.env.SLM_R3_ENGINE||"chromium",base=new URL(process.env.SLM_R3_BASE||"http://127.0.0.1:8765/");
 assert(["chromium","webkit"].includes(engine)&&base.hostname==="127.0.0.1");
+const ownerUI=process.env.SLM_R3_SCOPE==="owner-ui";
 const routes=[["",2],["home/",6],["sgk/",9],["chuyen-de/",22],["thu-vien/",3],["math-lab/",25],["sgk/chuong-iii/",2],["sgk/lop-11/chuong-i/",4],["sgk/lop-12/chuong-v/",7],["thu-vien/bai-mau-tieu-bieu/",2],["thu-vien/tu-luan/",22]];
 (async()=>{const browser=await ({chromium,webkit}[engine]).launch({headless:true});try{
 for(const width of [390,820,1440]){const ctx=await browser.newContext({viewport:{width,height:900}});await ctx.route("**/*",r=>new URL(r.request().url()).hostname===base.hostname?r.continue():r.abort());const page=await ctx.newPage(),errors=[];page.on("pageerror",e=>errors.push(e.message));
-try{for(const [route,min] of routes){
+try{
+ if(ownerUI){
+  const goto=async route=>assert((await page.goto(new URL("thpt-preview/"+route,base).href,{waitUntil:"domcontentloaded"}))?.ok(),route);
+  const checkLauncher=async(route,theme)=>{
+   const launcher=page.locator("[data-thpt-r4-launcher]");await launcher.waitFor({state:"visible"});assert.equal(await launcher.count(),1);
+   const geometry=await launcher.evaluate(n=>{const r=n.getBoundingClientRect(),s=getComputedStyle(n),header=n.closest(".md-header").getBoundingClientRect(),siblings=[...n.parentElement.children].filter(x=>x!==n&&getComputedStyle(x).display!=="none"&&x.getBoundingClientRect().width>0).map(x=>({name:x.className,rect:x.getBoundingClientRect().toJSON()}));return {text:n.querySelector(".roadmap-topic-launcher__count").textContent,color:s.color,bg:s.backgroundColor,w:r.width,h:r.height,left:r.left,right:r.right,top:r.top,bottom:r.bottom,header:header.toJSON(),overlap:siblings.filter(x=>x.rect.left<r.right-2&&x.rect.right>r.left+2&&x.rect.top<r.bottom-2&&x.rect.bottom>r.top+2)}});
+   assert(geometry.text==="6 + 1"&&geometry.color!=="rgb(255, 255, 255)"&&geometry.color!==geometry.bg&&geometry.w>=44&&geometry.h>=42&&geometry.left>=0&&geometry.right<=width+1&&geometry.top>=geometry.header.top-1&&geometry.bottom<=geometry.header.bottom+1&&geometry.overlap.length===0,JSON.stringify({route,theme,width,geometry}));
+   assert(await page.locator("[data-roadmap-topic-launcher]").isHidden());
+   await launcher.click();const dialog=page.locator("[data-thpt-r4-shortcut-dialog]");await dialog.waitFor({state:"visible"});
+   const links=await dialog.locator('nav[aria-label="Sáu lối tắt chính Toán THPT"] a').evaluateAll(ns=>ns.map(n=>[n.textContent.trim(),new URL(n.href).pathname]));
+   assert.deepEqual(links,[["Trang chủ THPT","/thpt-preview/home/"],["Tiến độ học tập","/thpt-preview/tien-do/"],["Học theo SGK","/thpt-preview/sgk/"],["Chuyên đề","/thpt-preview/chuyen-de/"],["Thư viện bài tập","/thpt-preview/thu-vien/"],["Math Lab · 25 mô hình tương tác","/thpt-preview/math-lab/"]]);
+   assert.equal(await dialog.locator("[data-math-program-cover-link]").evaluate(n=>new URL(n.href).pathname),"/");
+   await dialog.getByRole("button",{name:/Đóng/}).click();await dialog.waitFor({state:"hidden"});
+  };
+  const checkHeading=async(n,theme,route)=>{
+   await n.waitFor({state:"visible"});const g=await n.evaluate(x=>{const s=getComputedStyle(x),p=getComputedStyle(x.parentElement);return {bg:s.backgroundImage,edge:s.borderLeftColor,border:s.borderLeftWidth,size:parseFloat(s.fontSize),parent:parseFloat(p.fontSize),width:x.clientWidth,scroll:x.scrollWidth}});
+   assert(g.bg.includes(theme==="slate"?"rgb(40, 59, 97)":"rgb(240, 245, 255)")&&g.edge==="rgb(52, 91, 210)"&&g.border==="4px"&&g.size<=g.parent*1.06+.1&&g.width+2>=g.scroll,JSON.stringify({route,theme,width,g}));
+  };
+  await goto("chuyen-de/");const cards=page.locator("[data-slm-r3-topic-list] [data-slm-r3-catalog-card]:visible");await cards.first().waitFor();assert.equal(await cards.count(),22);
+  for(const theme of ["default","slate"]){await page.locator("body").evaluate((n,t)=>n.setAttribute("data-md-color-scheme",t),theme);
+   const geometry=await cards.evaluateAll(ns=>ns.map(n=>{const c=n.getBoundingClientRect(),b=n.querySelector(".slm-r3-catalog-cta").getBoundingClientRect(),s=getComputedStyle(n),foot=n.querySelector(".slm-r3-catalog-foot").getBoundingClientRect();return {id:n.dataset.thptTopic,right:c.right-parseFloat(s.borderRightWidth)-parseFloat(s.paddingRight)-b.right,bottom:c.bottom-parseFloat(s.borderBottomWidth)-parseFloat(s.paddingBottom)-b.bottom,foot:Math.abs(foot.right-b.right),h:b.height}}));
+   assert(geometry.every(x=>Math.abs(x.right)<=2&&Math.abs(x.bottom)<=2&&x.foot<=2&&x.h>=42),JSON.stringify({width,theme,geometry}));
+   await checkLauncher("chuyen-de/",theme);
+  }
+  const filter=page.locator("[data-thpt-filter-input=topic]");await filter.fill("chuyên đề 18");assert.equal(await cards.count(),1);await filter.fill("");assert.equal(await cards.count(),22);
+  for(const route of ["chuyen-de/cd01/kien-thuc/","chuyen-de/cd02/kien-thuc/","chuyen-de/cd08/kien-thuc/","chuyen-de/cd18/kien-thuc/","chuyen-de/cd22/kien-thuc/"]){
+   await goto(route);const rail=page.locator(".thpt-r4-knowledge-modules");await rail.waitFor({state:"visible"});const module=page.locator(".thpt-r4-knowledge-module-panel:visible");
+   const h=module.locator(":scope > h2");await h.waitFor({state:"visible"});
+   const sub=module.locator(":scope > h3:visible,.thpt-r4-knowledge-content-panel:visible > h3:visible");
+   for(const theme of ["default","slate"]){await page.locator("body").evaluate((n,t)=>n.setAttribute("data-md-color-scheme",t),theme);await checkHeading(h,theme,route);if(await sub.count())await checkHeading(sub.first(),theme,route);if(route.includes("cd01"))await checkLauncher(route,theme);}
+   if(await rail.locator("button").count()>1){await rail.locator("button").last().click();await checkHeading(page.locator(".thpt-r4-knowledge-module-panel:visible > h2"),"slate",route)}
+  }
+  for(const route of ["sgk/chuong-i/bai-1/","sgk/lop-11/chuong-i/bai-1/","sgk/lop-12/chuong-v/bai-14/"]){
+   await goto(route);const h2=page.locator(".tabbed-block:visible > h2.thpt-g10-section-heading:visible").first(),h3=page.locator(".tabbed-block:visible > h3:visible").first();
+   for(const theme of ["default","slate"]){await page.locator("body").evaluate((n,t)=>n.setAttribute("data-md-color-scheme",t),theme);await checkHeading(h2,theme,route);await checkHeading(h3,theme,route);if(route.includes("chuong-i/bai-1")&&!route.includes("lop-11"))await checkLauncher(route,theme)}
+  }
+  for(const route of ["home/","chuyen-de/cd02/luyen-tap/","chuyen-de/cd02/tu-kiem-tra/","tien-do/"]){await goto(route);for(const theme of ["default","slate"]){await page.locator("body").evaluate((n,t)=>n.setAttribute("data-md-color-scheme",t),theme);await checkLauncher(route,theme)}}
+  assert.deepEqual(errors,[]);console.log("PASS owner UI CTA/heading/6+1 "+engine+" "+width);continue;
+ }
+ for(const [route,min] of routes){
  const url=new URL("thpt-preview/"+route,base);assert((await page.goto(url.href,{waitUntil:"domcontentloaded"}))?.ok(),route);
  const cards=page.locator("[data-slm-r3-catalog-card]:visible");await cards.first().waitFor({state:"visible"});assert(await cards.count()>=min,route+" catalog count");
  assert.equal(await page.locator("body").getAttribute("data-slm-r3-shell"),"1");
