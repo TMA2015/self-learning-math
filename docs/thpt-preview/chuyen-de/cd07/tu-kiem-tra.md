@@ -36,75 +36,75 @@ Hãy tự làm đủ 18 câu trước khi đối chiếu. Trình bày lý do ch�
 
 <!-- PUBLIC_REPLAY_ONLY: THPT-TOP07-P01; NO_MASTERY; NOT_RD1 -->
 
-**Câu 1.** Cho dãy hữu hạn \(a_n=(-1)^n(2n+1)\), \(n\in\{0;1;2;3\}\). Liệt kê các số hạng; có \(a_4\) trong dãy không?
+<!-- SLM_EXERCISE_REF: THPT-TOP07-P01; COLLECTION: TOPIC:CD07:SELF_CHECK -->
 
 <!-- PUBLIC_REPLAY_ONLY: THPT-TOP07-P02; NO_MASTERY; NOT_RD1 -->
 
-**Câu 2.** Dãy vô hạn \(u_n=\frac{n+1}{2n+1}\), \(n\ge1\). Tính \(u_4\) và xét \(\frac12\) có phải một số hạng hay không.
+<!-- SLM_EXERCISE_REF: THPT-TOP07-P02; COLLECTION: TOPIC:CD07:SELF_CHECK -->
 
 <!-- PUBLIC_REPLAY_ONLY: THPT-TOP07-P03; NO_MASTERY; NOT_RD1 -->
 
-**Câu 3.** Dãy \(u_1=4,\ u_{n+1}=2u_n-1\). Tìm \(u_2,u_3,u_4\) và chứng minh công thức \(u_n=3\cdot2^{n-1}+1\).
+<!-- SLM_EXERCISE_REF: THPT-TOP07-P03; COLLECTION: TOPIC:CD07:SELF_CHECK -->
 
 <!-- PUBLIC_REPLAY_ONLY: THPT-TOP07-P04; NO_MASTERY; NOT_RD1 -->
 
-**Câu 4.** Với \(u_n=3-\frac2n\) (\(n\ge1\)), xét dãy tăng hay giảm bằng hiệu hai số hạng liên tiếp.
+<!-- SLM_EXERCISE_REF: THPT-TOP07-P04; COLLECTION: TOPIC:CD07:SELF_CHECK -->
 
 <!-- PUBLIC_REPLAY_ONLY: THPT-TOP07-P05; NO_MASTERY; NOT_RD1 -->
 
-**Câu 5.** Cho \(u_n=\frac{2n+1}{n+2}\), \(n\ge1\). Chứng minh \(1\le u_n&lt;2\) và cho biết số hạng nào nhận cận dưới 1.
+<!-- SLM_EXERCISE_REF: THPT-TOP07-P05; COLLECTION: TOPIC:CD07:SELF_CHECK -->
 
 <!-- PUBLIC_REPLAY_ONLY: THPT-TOP07-P06; NO_MASTERY; NOT_RD1 -->
 
-**Câu 6.** Dãy \(7,4,1,-2,\ldots\) có là cấp số cộng? Nêu công sai và \(u_n\).
+<!-- SLM_EXERCISE_REF: THPT-TOP07-P06; COLLECTION: TOPIC:CD07:SELF_CHECK -->
 
 <!-- PUBLIC_REPLAY_ONLY: THPT-TOP07-P07; NO_MASTERY; NOT_RD1 -->
 
-**Câu 7.** CSC có \(u_1=-4\) và \(d=3\). Tính \(u_{20}\).
+<!-- SLM_EXERCISE_REF: THPT-TOP07-P07; COLLECTION: TOPIC:CD07:SELF_CHECK -->
 
 <!-- PUBLIC_REPLAY_ONLY: THPT-TOP07-P08; NO_MASTERY; NOT_RD1 -->
 
-**Câu 8.** CSC có \(u_5=14\) và \(u_{11}=32\). Tìm công sai d và \(u_1\).
+<!-- SLM_EXERCISE_REF: THPT-TOP07-P08; COLLECTION: TOPIC:CD07:SELF_CHECK -->
 
 <!-- PUBLIC_REPLAY_ONLY: THPT-TOP07-P09; NO_MASTERY; NOT_RD1 -->
 
-**Câu 9.** CSC có \(u_1=3,\ d=4\). Tính tổng 15 số hạng đầu.
+<!-- SLM_EXERCISE_REF: THPT-TOP07-P09; COLLECTION: TOPIC:CD07:SELF_CHECK -->
 
 <!-- PUBLIC_REPLAY_ONLY: THPT-TOP07-P10; NO_MASTERY; NOT_RD1 -->
 
-**Câu 10.** Một khán đài có 10 hàng, hàng đầu 12 ghế, mỗi hàng tiếp theo nhiều hơn hàng trước 3 ghế. Tổng số ghế?
+<!-- SLM_EXERCISE_REF: THPT-TOP07-P10; COLLECTION: TOPIC:CD07:SELF_CHECK -->
 
 <!-- PUBLIC_REPLAY_ONLY: THPT-TOP07-P11; NO_MASTERY; NOT_RD1 -->
 
-**Câu 11.** Dãy −3,6,−12,24,… có là CSN không? Nêu công bội và số tiếp theo.
+<!-- SLM_EXERCISE_REF: THPT-TOP07-P11; COLLECTION: TOPIC:CD07:SELF_CHECK -->
 
 <!-- PUBLIC_REPLAY_ONLY: THPT-TOP07-P12; NO_MASTERY; NOT_RD1 -->
 
-**Câu 12.** CSN \(u_1=3,\ q=-2\). Tính \(u_6\).
+<!-- SLM_EXERCISE_REF: THPT-TOP07-P12; COLLECTION: TOPIC:CD07:SELF_CHECK -->
 
 <!-- PUBLIC_REPLAY_ONLY: THPT-TOP07-P13; NO_MASTERY; NOT_RD1 -->
 
-**Câu 13.** CSN có \(u_2=6,\ u_4=54\), các số hạng liên quan khác 0. Có bao nhiêu cặp \((u_1;q)\) thực thỏa điều kiện?
+<!-- SLM_EXERCISE_REF: THPT-TOP07-P13; COLLECTION: TOPIC:CD07:SELF_CHECK -->
 
 <!-- PUBLIC_REPLAY_ONLY: THPT-TOP07-P14; NO_MASTERY; NOT_RD1 -->
 
-**Câu 14.** CSN \(u_1=5,\ q=2\). Tính \(S_6\); viết rõ vì sao không dùng công thức \(q=1\).
+<!-- SLM_EXERCISE_REF: THPT-TOP07-P14; COLLECTION: TOPIC:CD07:SELF_CHECK -->
 
 <!-- PUBLIC_REPLAY_ONLY: THPT-TOP07-P15; NO_MASTERY; NOT_RD1 -->
 
-**Câu 15.** CSN vô hạn có \(a_1=9,\ q=-\frac13\). Tính tổng \(S_\infty\), tổng bốn số hạng đầu \(S_4\) và phần dư \(S_\infty-S_4\).
+<!-- SLM_EXERCISE_REF: THPT-TOP07-P15; COLLECTION: TOPIC:CD07:SELF_CHECK -->
 
 <!-- PUBLIC_REPLAY_ONLY: THPT-TOP07-P16; NO_MASTERY; NOT_RD1 -->
 
-**Câu 16.** Hai mô hình bắt đầu ở kỳ 0 với 50 đơn vị. A tăng 5 đơn vị mỗi kỳ; B tăng 10% so với kỳ trước. Tính \(A_3,B_3\) và xác định kỳ nguyên \(k\ge0\) đầu tiên có \(B_k-A_k\ge1\).
+<!-- SLM_EXERCISE_REF: THPT-TOP07-P16; COLLECTION: TOPIC:CD07:SELF_CHECK -->
 
 <!-- PUBLIC_REPLAY_ONLY: THPT-TOP07-P17; NO_MASTERY; NOT_RD1 -->
 
-**Câu 17.** Gửi 8 triệu đồng, lãi kép 5% mỗi năm, không nộp/rút giữa kỳ. Sau đúng 2 năm có bao nhiêu triệu?
+<!-- SLM_EXERCISE_REF: THPT-TOP07-P17; COLLECTION: TOPIC:CD07:SELF_CHECK -->
 
 <!-- PUBLIC_REPLAY_ONLY: THPT-TOP07-P18; NO_MASTERY; NOT_RD1 -->
 
-**Câu 18.** Gửi 40 đơn vị vào CUỐI mỗi kỳ của 3 kỳ, lãi cố định 5%/kỳ, không phí. (a) Số dư ngay sau khoản gửi cuối kỳ 3? (b) Nếu gửi 40 vào ĐẦU mỗi kỳ 1,2,3 thì số dư cuối kỳ 3 lớn hơn bao nhiêu?
+<!-- SLM_EXERCISE_REF: THPT-TOP07-P18; COLLECTION: TOPIC:CD07:SELF_CHECK -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
 

@@ -44,35 +44,35 @@ Em hãy làm đủ 16 câu công khai dưới đây trước khi xem lại lời
 
 <!-- PUBLIC_REPLAY_ONLY: THPT-TOP02-ADD01; ORIGINAL_BLOB: e10e57d7684497b0dfa9325af766a75b7cfa239f; NO_MASTERY; NOT_RD1 -->
 
-**Câu 1.** \(-2(3x-1)\le8\). Giải bất phương trình và giải thích bước đảo chiều.
+<!-- SLM_EXERCISE_REF: THPT-TOP02-ADD01; COLLECTION: TOPIC:CD02:SELF_CHECK -->
 
 <!-- PUBLIC_REPLAY_ONLY: THPT-TOP02-ADD03; ORIGINAL_BLOB: e10e57d7684497b0dfa9325af766a75b7cfa239f; NO_MASTERY; NOT_RD1 -->
 
-**Câu 2.** Cho \(f(x)=2x^2-5x+2\). Tìm a, \(\Delta\), nghiệm và dạng phân tích thành nhân tử.
+<!-- SLM_EXERCISE_REF: THPT-TOP02-ADD03; COLLECTION: TOPIC:CD02:SELF_CHECK -->
 
 <!-- PUBLIC_REPLAY_ONLY: THPT-TOP02-ADD05; ORIGINAL_BLOB: e10e57d7684497b0dfa9325af766a75b7cfa239f; NO_MASTERY; NOT_RD1 -->
 
-**Câu 3.** Xét dấu \(f(x)=x^2-2x+5\) trên \(\mathbb R\) mà không cần tìm nghiệm.
+<!-- SLM_EXERCISE_REF: THPT-TOP02-ADD05; COLLECTION: TOPIC:CD02:SELF_CHECK -->
 
 <!-- PUBLIC_REPLAY_ONLY: THPT-TOP02-ADD07; ORIGINAL_BLOB: e10e57d7684497b0dfa9325af766a75b7cfa239f; NO_MASTERY; NOT_RD1 -->
 
-**Câu 4.** Xác định nơi \(f(x)=3(x-2)^2\) bằng 0, dương và âm.
+<!-- SLM_EXERCISE_REF: THPT-TOP02-ADD07; COLLECTION: TOPIC:CD02:SELF_CHECK -->
 
 <!-- PUBLIC_REPLAY_ONLY: THPT-TOP02-ADD09; ORIGINAL_BLOB: e10e57d7684497b0dfa9325af766a75b7cfa239f; NO_MASTERY; NOT_RD1 -->
 
-**Câu 5.** Lập bảng dấu của \(f(x)=x^2-4x+3\).
+<!-- SLM_EXERCISE_REF: THPT-TOP02-ADD09; COLLECTION: TOPIC:CD02:SELF_CHECK -->
 
 <!-- PUBLIC_REPLAY_ONLY: THPT-TOP02-ADD11; ORIGINAL_BLOB: e10e57d7684497b0dfa9325af766a75b7cfa239f; NO_MASTERY; NOT_RD1 -->
 
-**Câu 6.** Giải \(x^2-7x+12<0\), ghi tập nghiệm bằng khoảng.
+<!-- SLM_EXERCISE_REF: THPT-TOP02-ADD11; COLLECTION: TOPIC:CD02:SELF_CHECK -->
 
 <!-- PUBLIC_REPLAY_ONLY: THPT-TOP02-ADD13; ORIGINAL_BLOB: e10e57d7684497b0dfa9325af766a75b7cfa239f; NO_MASTERY; NOT_RD1 -->
 
-**Câu 7.** Tìm các tham số thực m để \(x^2-2mx+9>0\) với mọi \(x\in\mathbb R\).
+<!-- SLM_EXERCISE_REF: THPT-TOP02-ADD13; COLLECTION: TOPIC:CD02:SELF_CHECK -->
 
 <!-- PUBLIC_REPLAY_ONLY: THPT-TOP02-ADD15; ORIGINAL_BLOB: e10e57d7684497b0dfa9325af766a75b7cfa239f; NO_MASTERY; NOT_RD1 -->
 
-**Câu 8.** Một khu vườn hình chữ nhật có hai cạnh dài x và \(12-x\) mét, \(0<x<12\). Tìm x để diện tích ít nhất \(35\,\mathrm{m}^2\).
+<!-- SLM_EXERCISE_REF: THPT-TOP02-ADD15; COLLECTION: TOPIC:CD02:SELF_CHECK -->
 
 <!-- PUBLIC_REPLAY_ONLY: THPT-G10-B03-C01; ORIGINAL_BLOB: acea9776d1c7534a4cd0cd28e98db26dedf0c122; NO_MASTERY; NOT_RD1 -->
 

@@ -36,91 +36,91 @@ Bộ tự kiểm tra công khai này gồm 22 câu **đã xuất hiện trong Lu
 
 <!-- PUBLIC_REPLAY_ONLY: THPT-TOP11-P01; NO_RD1; NO_MASTERY -->
 
-**Câu 1.** Tìm họ nguyên hàm \(f(x)=6x-4\).
+<!-- SLM_EXERCISE_REF: THPT-TOP11-P01; COLLECTION: TOPIC:CD11:SELF_CHECK -->
 
 <!-- PUBLIC_REPLAY_ONLY: THPT-TOP11-P02; NO_RD1; NO_MASTERY -->
 
-**Câu 2.** \(F'=3x^2\), \(F(2)=9\); tìm F.
+<!-- SLM_EXERCISE_REF: THPT-TOP11-P02; COLLECTION: TOPIC:CD11:SELF_CHECK -->
 
 <!-- PUBLIC_REPLAY_ONLY: THPT-TOP11-P03; NO_RD1; NO_MASTERY -->
 
-**Câu 3.** Tính \(\int (3x^{2}+4x-2)\,\mathrm dx\).
+<!-- SLM_EXERCISE_REF: THPT-TOP11-P03; COLLECTION: TOPIC:CD11:SELF_CHECK -->
 
 <!-- PUBLIC_REPLAY_ONLY: THPT-TOP11-P04; NO_RD1; NO_MASTERY -->
 
-**Câu 4.** Tìm nguyên hàm \(\frac2x\) trên \((-\infty;0)\) biết \(F(-1)=3\).
+<!-- SLM_EXERCISE_REF: THPT-TOP11-P04; COLLECTION: TOPIC:CD11:SELF_CHECK -->
 
 <!-- PUBLIC_REPLAY_ONLY: THPT-TOP11-P05; NO_RD1; NO_MASTERY -->
 
-**Câu 5.** Tính \(\int (2e^{2x}+3^x)\,\mathrm dx\).
+<!-- SLM_EXERCISE_REF: THPT-TOP11-P05; COLLECTION: TOPIC:CD11:SELF_CHECK -->
 
 <!-- PUBLIC_REPLAY_ONLY: THPT-TOP11-P06; NO_RD1; NO_MASTERY -->
 
-**Câu 6.** Tính \(\int (2\cos  x-3\sin  x)\,\mathrm dx\).
+<!-- SLM_EXERCISE_REF: THPT-TOP11-P06; COLLECTION: TOPIC:CD11:SELF_CHECK -->
 
 <!-- PUBLIC_REPLAY_ONLY: THPT-TOP11-P07; NO_RD1; NO_MASTERY -->
 
-**Câu 7.** Với \(v(t)=6t-4\), \(s(0)=3\), tìm s(2).
+<!-- SLM_EXERCISE_REF: THPT-TOP11-P07; COLLECTION: TOPIC:CD11:SELF_CHECK -->
 
 <!-- PUBLIC_REPLAY_ONLY: THPT-TOP11-P08; NO_RD1; NO_MASTERY -->
 
-**Câu 8.** Tính \(\int_{0}^{2} (3x^{2}+1)\,\mathrm dx\).
+<!-- SLM_EXERCISE_REF: THPT-TOP11-P08; COLLECTION: TOPIC:CD11:SELF_CHECK -->
 
 <!-- PUBLIC_REPLAY_ONLY: THPT-TOP11-P09; NO_RD1; NO_MASTERY -->
 
-**Câu 9.** Tính \(\int_1^3(2x+1)\,\mathrm dx-\int_1^3 x\,\mathrm dx\).
+<!-- SLM_EXERCISE_REF: THPT-TOP11-P09; COLLECTION: TOPIC:CD11:SELF_CHECK -->
 
 <!-- PUBLIC_REPLAY_ONLY: THPT-TOP11-P10; NO_RD1; NO_MASTERY -->
 
-**Câu 10.** Tính \(\int_{3}^{1} x^{2}\,\mathrm dx\).
+<!-- SLM_EXERCISE_REF: THPT-TOP11-P10; COLLECTION: TOPIC:CD11:SELF_CHECK -->
 
 <!-- PUBLIC_REPLAY_ONLY: THPT-TOP11-P11; NO_RD1; NO_MASTERY -->
 
-**Câu 11.** Tính diện tích dưới \(y=x^2\) trên \([0;2]\).
+<!-- SLM_EXERCISE_REF: THPT-TOP11-P11; COLLECTION: TOPIC:CD11:SELF_CHECK -->
 
 <!-- PUBLIC_REPLAY_ONLY: THPT-TOP11-P12; NO_RD1; NO_MASTERY -->
 
-**Câu 12.** Với \(f=x\) trên \([-2;1]\), tính tích phân có dấu và diện tích.
+<!-- SLM_EXERCISE_REF: THPT-TOP11-P12; COLLECTION: TOPIC:CD11:SELF_CHECK -->
 
 <!-- PUBLIC_REPLAY_ONLY: THPT-TOP11-P13; NO_RD1; NO_MASTERY -->
 
-**Câu 13.** Tính \(\int_{0}^{\pi} 2\sin  x\,\mathrm dx\).
+<!-- SLM_EXERCISE_REF: THPT-TOP11-P13; COLLECTION: TOPIC:CD11:SELF_CHECK -->
 
 <!-- PUBLIC_REPLAY_ONLY: THPT-TOP11-P14; NO_RD1; NO_MASTERY -->
 
-**Câu 14.** Với \(v=3t^2\), \(s(0)=5\), tính s(2).
+<!-- SLM_EXERCISE_REF: THPT-TOP11-P14; COLLECTION: TOPIC:CD11:SELF_CHECK -->
 
 <!-- PUBLIC_REPLAY_ONLY: THPT-TOP11-P15; NO_RD1; NO_MASTERY -->
 
-**Câu 15.** Tính diện tích dưới \(y=\sqrt x\) trên \([0;4]\).
+<!-- SLM_EXERCISE_REF: THPT-TOP11-P15; COLLECTION: TOPIC:CD11:SELF_CHECK -->
 
 <!-- PUBLIC_REPLAY_ONLY: THPT-TOP11-P16; NO_RD1; NO_MASTERY -->
 
-**Câu 16.** Tính S giữa \(y=|x|\) và Ox trên \([-1;2]\).
+<!-- SLM_EXERCISE_REF: THPT-TOP11-P16; COLLECTION: TOPIC:CD11:SELF_CHECK -->
 
 <!-- PUBLIC_REPLAY_ONLY: THPT-TOP11-P17; NO_RD1; NO_MASTERY -->
 
-**Câu 17.** Tính diện tích giữa \(y=x+2\) và \(y=x^2\) trên \([0;2]\).
+<!-- SLM_EXERCISE_REF: THPT-TOP11-P17; COLLECTION: TOPIC:CD11:SELF_CHECK -->
 
 <!-- PUBLIC_REPLAY_ONLY: THPT-TOP11-P18; NO_RD1; NO_MASTERY -->
 
-**Câu 18.** Tính S giữa \(y=x\) và \(y=x^2\) trên \([0;2]\).
+<!-- SLM_EXERCISE_REF: THPT-TOP11-P18; COLLECTION: TOPIC:CD11:SELF_CHECK -->
 
 <!-- PUBLIC_REPLAY_ONLY: THPT-TOP11-P19; NO_RD1; NO_MASTERY -->
 
-**Câu 19.** Tính S giữa \(y=2x\) và \(y=x^2\) từ hai điểm giao.
+<!-- SLM_EXERCISE_REF: THPT-TOP11-P19; COLLECTION: TOPIC:CD11:SELF_CHECK -->
 
 <!-- PUBLIC_REPLAY_ONLY: THPT-TOP11-P20; NO_RD1; NO_MASTERY -->
 
-**Câu 20.** Cho thiết diện hình vuông cạnh \(x+1\) trên \([0;1]\), tính V.
+<!-- SLM_EXERCISE_REF: THPT-TOP11-P20; COLLECTION: TOPIC:CD11:SELF_CHECK -->
 
 <!-- PUBLIC_REPLAY_ONLY: THPT-TOP11-P21; NO_RD1; NO_MASTERY -->
 
-**Câu 21.** Cho \(r(x)=x\) trên \([0;2]\), tính V hình tròn cắt vuông góc Ox.
+<!-- SLM_EXERCISE_REF: THPT-TOP11-P21; COLLECTION: TOPIC:CD11:SELF_CHECK -->
 
 <!-- PUBLIC_REPLAY_ONLY: THPT-TOP11-P22; NO_RD1; NO_MASTERY -->
 
-**Câu 22.** Cho miền \(0\le x\le2\), \(0\le y\le\sqrt x\) quay quanh Ox, V?
+<!-- SLM_EXERCISE_REF: THPT-TOP11-P22; COLLECTION: TOPIC:CD11:SELF_CHECK -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
 

@@ -37,28 +37,28 @@ Tám câu dưới đây dùng lại bài đã xuất hiện trong Luyện tập,
 ## 1. Câu hỏi tự ôn
 
 <!-- DISPLAY_ONLY_CANONICAL: THPT-TOP21-P01; PRIMARY_OUTCOME: TOP21-O01; PLACEMENT: PUBLIC_SELF_CHECK_QUESTION_ONLY; ASSESSMENT_MODE: CLIENT_SELF_CHECK_NO_MASTERY; NO_NEW_ITEM_ID -->
-**Câu 1.** Trong 40 thẻ vật lí khác nhau được chọn đều có 12 thẻ hình tam giác, trong đó đúng 5 thẻ đỏ. Biết đã chọn thẻ tam giác, tính xác suất thẻ đỏ và giải thích mẫu số.
+<!-- SLM_EXERCISE_REF: THPT-TOP21-P01; COLLECTION: TOPIC:CD21:SELF_CHECK -->
 
 <!-- DISPLAY_ONLY_CANONICAL: THPT-TOP21-P02; PRIMARY_OUTCOME: TOP21-O02; PLACEMENT: PUBLIC_SELF_CHECK_QUESTION_ONLY; ASSESSMENT_MODE: CLIENT_SELF_CHECK_NO_MASTERY; NO_NEW_ITEM_ID -->
-**Câu 2.** Chọn đều một số trong 1,…,12. A: chia hết cho 4. B: lớn hơn 6. Tính \(P(A\mid B)\).
+<!-- SLM_EXERCISE_REF: THPT-TOP21-P02; COLLECTION: TOPIC:CD21:SELF_CHECK -->
 
 <!-- DISPLAY_ONLY_CANONICAL: THPT-TOP21-P03; PRIMARY_OUTCOME: TOP21-O03; PLACEMENT: PUBLIC_SELF_CHECK_QUESTION_ONLY; ASSESSMENT_MODE: CLIENT_SELF_CHECK_NO_MASTERY; NO_NEW_ITEM_ID -->
-**Câu 3.** Hộp có 5 thẻ đỏ, 2 thẻ vàng. Rút đều ba thẻ liên tiếp không hoàn lại. Tính xác suất màu theo đúng thứ tự đỏ–vàng–đỏ.
+<!-- SLM_EXERCISE_REF: THPT-TOP21-P03; COLLECTION: TOPIC:CD21:SELF_CHECK -->
 
 <!-- DISPLAY_ONLY_CANONICAL: THPT-TOP21-P04; PRIMARY_OUTCOME: TOP21-O04; PLACEMENT: PUBLIC_SELF_CHECK_QUESTION_ONLY; ASSESSMENT_MODE: CLIENT_SELF_CHECK_NO_MASTERY; NO_NEW_ITEM_ID -->
-**Câu 4.** Gieo một xúc xắc cân đối. A: mặt chẵn; B: mặt lớn hơn 3. Hai biến cố độc lập không?
+<!-- SLM_EXERCISE_REF: THPT-TOP21-P04; COLLECTION: TOPIC:CD21:SELF_CHECK -->
 
 <!-- DISPLAY_ONLY_CANONICAL: THPT-TOP21-P05; PRIMARY_OUTCOME: TOP21-O05; PLACEMENT: PUBLIC_SELF_CHECK_QUESTION_ONLY; ASSESSMENT_MODE: CLIENT_SELF_CHECK_NO_MASTERY; NO_NEW_ITEM_ID -->
-**Câu 5.** Kho hàng nhập \(\frac{2}{5}\) kiện từ X với tỉ lệ hỏng \(\frac{1}{20}\) và \(\frac{3}{5}\) từ Y với tỉ lệ hỏng \(\frac{1}{10}\). Lấy ngẫu nhiên một kiện. Tính tỉ lệ hỏng chung.
+<!-- SLM_EXERCISE_REF: THPT-TOP21-P05; COLLECTION: TOPIC:CD21:SELF_CHECK -->
 
 <!-- DISPLAY_ONLY_CANONICAL: THPT-TOP21-P06; PRIMARY_OUTCOME: TOP21-O06; PLACEMENT: PUBLIC_SELF_CHECK_QUESTION_ONLY; ASSESSMENT_MODE: CLIENT_SELF_CHECK_NO_MASTERY; NO_NEW_ITEM_ID -->
-**Câu 6.** Một lô gồm \(\frac{1}{4}\) sản phẩm từ H, \(\frac{3}{4}\) từ K. Xác suất mang nhãn xanh là \(\frac{3}{5}\) nếu từ H, \(\frac{1}{5}\) nếu từ K. Biết đã thấy nhãn xanh, tính xác suất sản phẩm thuộc H.
+<!-- SLM_EXERCISE_REF: THPT-TOP21-P06; COLLECTION: TOPIC:CD21:SELF_CHECK -->
 
 <!-- DISPLAY_ONLY_CANONICAL: THPT-TOP21-P07; PRIMARY_OUTCOME: TOP21-O07; PLACEMENT: PUBLIC_SELF_CHECK_QUESTION_ONLY; ASSESSMENT_MODE: CLIENT_SELF_CHECK_NO_MASTERY; NO_NEW_ITEM_ID -->
-**Câu 7.** Chọn tuyến R xác suất \(\frac{2}{5}\), xác suất thành công khi đi R là \(\frac{3}{4}\). Chọn tuyến S xác suất \(\frac{3}{5}\), xác suất thành công khi đi S là \(\frac{1}{2}\). Tính \(P(S\cap\text{thất bại})\) và \(P(\text{thành công})\).
+<!-- SLM_EXERCISE_REF: THPT-TOP21-P07; COLLECTION: TOPIC:CD21:SELF_CHECK -->
 
 <!-- DISPLAY_ONLY_CANONICAL: THPT-TOP21-P08; PRIMARY_OUTCOME: TOP21-O08; PLACEMENT: PUBLIC_SELF_CHECK_QUESTION_ONLY; ASSESSMENT_MODE: CLIENT_SELF_CHECK_NO_MASTERY; NO_NEW_ITEM_ID -->
-**Câu 8.** Trong mô hình kiểm tra 1.000 sản phẩm có đúng 20 sản phẩm lỗi. Thiết bị phát hiện 80% sản phẩm lỗi và báo nhầm 5% của 980 sản phẩm tốt. Nếu máy báo lỗi, xác suất sản phẩm thực sự lỗi là bao nhiêu?
+<!-- SLM_EXERCISE_REF: THPT-TOP21-P08; COLLECTION: TOPIC:CD21:SELF_CHECK -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
 

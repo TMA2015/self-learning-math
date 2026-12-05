@@ -51,7 +51,7 @@ Hãy tự giải đủ **12 câu** trước khi mở phần **Đối chiếu** �
 
 <!-- PUBLIC_REPLAY_ONLY: THPT-TOP12-P01; OUTCOME: TOP12-O04; NO_RD1; NO_MASTERY -->
 
-**Câu 4.** Góc tù \(\alpha\) có \(\cos\alpha=-\frac5{13}\). Tính \(\sin\alpha\) và \(\tan\alpha\); giải thích việc chọn dấu.
+<!-- SLM_EXERCISE_REF: THPT-TOP12-P01; COLLECTION: TOPIC:CD12:SELF_CHECK -->
 
 <!-- PUBLIC_REPLAY_ONLY: THPT-G10-B06-C01; OUTCOME: TOP12-O05; NO_RD1; NO_MASTERY -->
 
@@ -65,7 +65,7 @@ Hãy tự giải đủ **12 câu** trước khi mở phần **Đối chiếu** �
 
 <!-- PUBLIC_REPLAY_ONLY: THPT-TOP12-P06; OUTCOME: TOP12-O08; NO_RD1; NO_MASTERY -->
 
-**Câu 7.** Biết \(A=30^{\circ}, a=6, b=10\). Có bao nhiêu tam giác khác nhau thỏa dữ kiện? Nêu hai giá trị khả dĩ của B theo biểu thức arcsin.
+<!-- SLM_EXERCISE_REF: THPT-TOP12-P06; COLLECTION: TOPIC:CD12:SELF_CHECK -->
 
 <!-- PUBLIC_REPLAY_ONLY: THPT-TOP12-P07; OUTCOME: TOP12-O08; NO_RD1; NO_MASTERY -->
 
@@ -77,7 +77,7 @@ Hãy tự giải đủ **12 câu** trước khi mở phần **Đối chiếu** �
 
 <!-- PUBLIC_REPLAY_ONLY: THPT-TOP12-P10; OUTCOME: TOP12-O11; NO_RD1; NO_MASTERY -->
 
-**Câu 10.** Hai điểm A,B cách nhau 80 m; cùng nhìn C sao cho \(A=30^{\circ},B=45^{\circ}\) là các góc **trong** của tam giác ABC. Tìm BC và AC dưới dạng căn thức chính xác.
+<!-- SLM_EXERCISE_REF: THPT-TOP12-P10; COLLECTION: TOPIC:CD12:SELF_CHECK -->
 
 <!-- PUBLIC_REPLAY_ONLY: THPT-TOP12-W02; OUTCOME: TOP12-O11; NO_RD1; NO_MASTERY -->
 

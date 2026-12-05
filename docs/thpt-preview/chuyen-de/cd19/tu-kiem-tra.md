@@ -37,25 +37,25 @@ Bảy câu dưới đây dùng lại các bài trong phần Luyện tập để 
 ## 1. Câu hỏi tự ôn
 
 <!-- DISPLAY_ONLY_CANONICAL: THPT-TOP19-P02; PLACEMENT: PUBLIC_SELF_CHECK_QUESTION_ONLY; ASSESSMENT_MODE: CLIENT_SELF_CHECK_NO_MASTERY; NO_KEY_HINT_RUBRIC -->
-**Câu 1.** Một suất ăn gồm đúng một món khai vị từ 2 món, một món chính từ 3 món và một đồ uống từ 4 món. Có bao nhiêu suất ăn?
+<!-- SLM_EXERCISE_REF: THPT-TOP19-P02; COLLECTION: TOPIC:CD19:SELF_CHECK -->
 
 <!-- DISPLAY_ONLY_CANONICAL: THPT-TOP19-P04; PLACEMENT: PUBLIC_SELF_CHECK_QUESTION_ONLY; ASSESSMENT_MODE: CLIENT_SELF_CHECK_NO_MASTERY; NO_KEY_HINT_RUBRIC -->
-**Câu 2.** Từ \(\{0,1,2,3,4,5\}\) lập số chẵn có ba chữ số khác nhau. Có bao nhiêu số?
+<!-- SLM_EXERCISE_REF: THPT-TOP19-P04; COLLECTION: TOPIC:CD19:SELF_CHECK -->
 
 <!-- DISPLAY_ONLY_CANONICAL: THPT-TOP19-P06; PLACEMENT: PUBLIC_SELF_CHECK_QUESTION_ONLY; ASSESSMENT_MODE: CLIENT_SELF_CHECK_NO_MASTERY; NO_KEY_HINT_RUBRIC -->
-**Câu 3.** Có 7 vận động viên phân biệt, trao huy chương vàng, bạc, đồng cho 3 người khác nhau. Có bao nhiêu kết quả?
+<!-- SLM_EXERCISE_REF: THPT-TOP19-P06; COLLECTION: TOPIC:CD19:SELF_CHECK -->
 
 <!-- DISPLAY_ONLY_CANONICAL: THPT-TOP19-P07; PLACEMENT: PUBLIC_SELF_CHECK_QUESTION_ONLY; ASSESSMENT_MODE: CLIENT_SELF_CHECK_NO_MASTERY; NO_KEY_HINT_RUBRIC -->
-**Câu 4.** Chọn nhóm 4 người từ 7 người khác nhau, không phân vai. Có bao nhiêu nhóm?
+<!-- SLM_EXERCISE_REF: THPT-TOP19-P07; COLLECTION: TOPIC:CD19:SELF_CHECK -->
 
 <!-- DISPLAY_ONLY_CANONICAL: THPT-TOP19-P14; PLACEMENT: PUBLIC_SELF_CHECK_QUESTION_ONLY; ASSESSMENT_MODE: CLIENT_SELF_CHECK_NO_MASTERY; NO_KEY_HINT_RUBRIC -->
-**Câu 5.** Từ 9 người khác nhau: (a) chỉ chọn nhóm 3 người không phân vai, (b) chọn 3 người giữ ba chức danh phân biệt. Hãy nêu phép tính trên máy (nCr hay nPr), cho đáp án và kiểm quan hệ giữa hai kết quả mà không cần máy.
+<!-- SLM_EXERCISE_REF: THPT-TOP19-P14; COLLECTION: TOPIC:CD19:SELF_CHECK -->
 
 <!-- DISPLAY_ONLY_CANONICAL: THPT-TOP19-P09; PLACEMENT: PUBLIC_SELF_CHECK_QUESTION_ONLY; ASSESSMENT_MODE: CLIENT_SELF_CHECK_NO_MASTERY; NO_KEY_HINT_RUBRIC -->
-**Câu 6.** Hãy khai triển đầy đủ \((x+2)^4\) và cho biết hệ số \(x^2\).
+<!-- SLM_EXERCISE_REF: THPT-TOP19-P09; COLLECTION: TOPIC:CD19:SELF_CHECK -->
 
 <!-- DISPLAY_ONLY_CANONICAL: THPT-TOP19-P11; PLACEMENT: PUBLIC_SELF_CHECK_QUESTION_ONLY; ASSESSMENT_MODE: CLIENT_SELF_CHECK_NO_MASTERY; NO_KEY_HINT_RUBRIC -->
-**Câu 7.** **Tự chọn mở rộng SBT (sau phần đa thức):** Tìm số hạng không chứa x trong \((2x+\frac1x)^4\), \(x\ne0\).
+<!-- SLM_EXERCISE_REF: THPT-TOP19-P11; COLLECTION: TOPIC:CD19:SELF_CHECK -->
 
 <details markdown="1"><summary>Đối chiếu</summary>
 
