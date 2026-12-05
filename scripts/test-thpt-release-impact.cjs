@@ -6,6 +6,7 @@
  * Full-suite workflows remain available on relevant shared changes/manual run.
  */
 const assert=require("node:assert/strict"),fs=require("node:fs");
+const {isSlmGovernanceOnly,SLM_GOVERNANCE_DOCS}=require("./test-thpt-push-deploy-scope.cjs");
 const LESSON=/^docs\/thpt-preview\/sgk\/(?:(?:lop-11|lop-12)\/)?chuong-(?:i|ii|iii|iv|v|vi|vii|viii|ix)\/bai-[1-9]\d*\.md$/;
 const CHAPTER_PAGE=/^docs\/thpt-preview\/sgk\/(?:(?:lop-11|lop-12)\/)?(?:chuong-(?:i|ii|iii|iv|v|vi|vii|viii|ix)\/(?:luyen-tap|tu-kiem-tra-chuong)\.md|chuong-(?:i|ii|iii|iv|v|vi|vii|viii|ix)\.md)$/;
 const CANONICAL_PAGE=p=>LESSON.test(p)||CHAPTER_PAGE.test(p);
@@ -1478,6 +1479,8 @@ function classify(paths,{manual=false,base="",prIntake=false,sgkPilot=false,sgkP
  if(!files.length)return {impact:"FULL",full_suite:"true",changed_lessons:"",reason:"EMPTY_DIFF"};
  if(files.some(x=>x.includes("..")||x.includes("\\")||x.startsWith("/")))
   return {impact:"FULL",full_suite:"true",changed_lessons:"",reason:"UNSAFE_PATH"};
+ if(isSlmGovernanceOnly(files))
+  return {impact:"METADATA",full_suite:"false",changed_lessons:"",reason:"SLM_GOVERNANCE_NON_SITE"};
  if(r3Verified&&base===R02_BASE&&(r3ExactMetadata(files,R02_PATHS)||r05PathScope(files)))return {impact:"SCOPED_SHARED_BANK_RELEASE",full_suite:"false",changed_lessons:"",reason:"OWNER_1091_R3_VERIFIED_BATCH"};
  if(r3Verified&&(base===R3_BASE||base===R3_NEXT_BASE||base===R3_FINAL_BASE||base===R3_LABEL_BASE||base===R3_LABEL_RECOVERY_BASE||base===R3_OWNER_UI_BASE||base===R3_CATALOG_BASE||base===R3_HEADER_BASE||base===R3_EXERCISE_BASE))return {impact:"SCOPED_SHARED_BANK_RELEASE",full_suite:"false",changed_lessons:"",reason:"OWNER_1091_R3_VERIFIED_BATCH"};
  if(sgkProductRelease&&base==="e29ff0e16f18981d7453e12502196054c1ea8197"&&files.includes(".github/workflows/deploy.yml")&&files.includes("scripts/qa-thpt-exercise-release.cjs")&&require("./qa-thpt-exercise-release.cjs").acceptsPaths(files))
@@ -1768,6 +1771,13 @@ function selfTest(){
  assert.equal(classify([...finalPaths,"../private"],{base:R3_FINAL_BASE,r3Verified:true}).impact,"FULL");
  const parity=[...G12_PARITY_FILES];assert.equal(classify(parity,{base:G12_PARITY_BASE}).reason,"OWNER_1091_G12_GOLDEN_PARITY");assert.notEqual(classify(parity.slice(1),{base:G12_PARITY_BASE}).reason,"OWNER_1091_G12_GOLDEN_PARITY");assert.notEqual(classify(parity,{base:"wrong"}).reason,"OWNER_1091_G12_GOLDEN_PARITY");assert.equal(classify(parity,{base:G12_PARITY_BASE,manual:true}).impact,"FULL");for(const p of ["docs/assets/javascripts/learner-evidence-v1.js","docs/assets/data/assessment/private.json","mkdocs.yml"])assert.notEqual(classify([...parity,p],{base:G12_PARITY_BASE}).reason,"OWNER_1091_G12_GOLDEN_PARITY");
  const supp=[...SUPPLEMENT_PARITY_FILES];assert.equal(classify(supp,{base:SUPPLEMENT_PARITY_BASE}).reason,"OWNER_1091_G12_GOLDEN_PARITY");assert.notEqual(classify(supp.slice(1),{base:SUPPLEMENT_PARITY_BASE}).reason,"OWNER_1091_G12_GOLDEN_PARITY");assert.notEqual(classify(supp,{base:G12_PARITY_BASE}).reason,"OWNER_1091_G12_GOLDEN_PARITY");assert.equal(classify(supp,{base:SUPPLEMENT_PARITY_BASE,manual:true}).impact,"FULL");for(const p of ["docs/assets/javascripts/learner-evidence-v1.js","docs/assets/data/assessment/private.json","mkdocs.yml"])assert.notEqual(classify([...supp,p],{base:SUPPLEMENT_PARITY_BASE}).reason,"OWNER_1091_G12_GOLDEN_PARITY");
+ const slmGov=[...SLM_GOVERNANCE_DOCS];
+ assert.equal(classify(slmGov).reason,"SLM_GOVERNANCE_NON_SITE");
+ assert.equal(classify(slmGov,{manual:true}).impact,"FULL");
+ for(const p of slmGov)assert.equal(classify([p]).reason,"SLM_GOVERNANCE_NON_SITE");
+ for(const p of ["docs/index.md","docs/assets/javascripts/learner-evidence-v1.js","docs/assets/data/assessment/private.json","mkdocs.yml","scripts/assemble-thpt-site.cjs","governance/unrecognized.md"]){
+  assert.equal(classify([...slmGov,p]).impact,"FULL","Governance must not exempt "+p);
+ }
  const gov=[...GOVERNANCE_20261128];
  assert.equal(classify(gov).reason,"EXACT_OWNER_GOVERNANCE_CONSOLIDATION_20261128");
  assert.equal(classify(gov,{manual:true}).impact,"FULL");
