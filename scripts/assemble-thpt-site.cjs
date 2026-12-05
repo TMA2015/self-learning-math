@@ -150,7 +150,7 @@ function canonicalBoundary(html,route){
  const guard='(function(expected){var article=document.querySelector("article.md-typeset"),node=document.getElementById(expected.id);var ok=false;try{var data=JSON.parse(node.textContent);ok=data.schema==="slm-thpt-shared-exercise-projection-v1"&&Object.keys(expected).every(function(k){return k==="id"||data[k]===expected[k]})&&data.items&&typeof data.items==="object"&&data.placements&&typeof data.placements==="object";}catch(e){}if(!ok){if(node)node.remove();if(article){var p=document.createElement("p");p.setAttribute("role","alert");p.textContent="Không tải được kho bài tập đã kiểm duyệt. Vui lòng tải lại trang.";article.replaceChildren(p);}document.body.setAttribute("data-slm-canonical-bank-state","unavailable");}else document.body.setAttribute("data-slm-canonical-bank-state","ready");})('+JSON.stringify(expected)+');';
  assert.equal(html.split("</article>").length,2,route+" source article boundary");
  assert(!html.includes('id="slm-canonical-bank-guard"'),route+" duplicate guard");
- const moved=html.replace(script,"").replace("</article>","</article>"+script+'<script id="slm-canonical-bank-guard">'+guard+'</script>');
+ const moved=html.replace(script,"").replace("</article>",()=>"</article>"+script+'<script id="slm-canonical-bank-guard">'+guard+'</script>');
  assert(moved.indexOf(script)<moved.indexOf('id="slm-canonical-bank-guard"'),route);
  return moved;
 }
