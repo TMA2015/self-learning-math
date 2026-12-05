@@ -166,6 +166,7 @@ jobs:
           python -m pip install --disable-pip-version-check mkdocs-material playwright==1.56.0
           python -m playwright install --with-deps chromium webkit
       - name: Exact source and protected scope gate
+        if: steps.impact.outputs.reason != 'SLM_GOVERNANCE_NON_SITE'
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
           GH_TOKEN: ${{ github.token }}
