@@ -131,6 +131,45 @@ const seenWritten=new Set();
 const progressHtml=fs.readFileSync(path.join(target,"tien-do/index.html"),"utf8");
 const progressData=JSON.parse(progressHtml.match(/<script type="application\/json" id="slm-r3-progress-index">([\s\S]*?)<\/script>/)[1]);
 const publicPayload=html=>{const m=html.match(/<script type="application\/json" id="slm-(?:sgk|cd01|topic)-public-bank">([\s\S]*?)<\/script>/);return m?JSON.parse(m[1]):null};
+// R02: an assembled canonical learner route must not fall back to an
+// independently maintained historical exercise body if its projection is unavailable.
+// Move the *same* public payload ahead of the learner scripts and validate its
+// identity before those controllers can see the historical source shelf. The
+// ordinary page DOM and the payload bytes are untouched on success. This does
+// not remove historical source bindings needed for Written, D6 or presentation.
+const bankPattern=/<script type="application\/json" id="(slm-(?:sgk|cd01|topic)-public-bank)">([\s\S]*?)<\/script>/g;
+function canonicalBoundary(html,route){
+ const matches=[...html.matchAll(bankPattern)];assert.equal(matches.length,1,route+" required canonical payload");
+ const [script,id,body]=matches[0],raw=JSON.parse(body);
+ const topic=route.match(/^chuyen-de\/(cd\d{2})\/(?:kien-thuc|luyen-tap|tu-kiem-tra)$/),sgk=id==="slm-sgk-public-bank";
+ assert(sgk?!topic&&raw.source_route==="docs/thpt-preview/"+route+".md":topic&&id===(topic[1]==="cd01"?"slm-cd01-public-bank":"slm-topic-public-bank"),route+" identity");
+ const expected={id,status:sgk?"SGK_PUBLIC_BANK":topic[1]==="cd01"?"CD01_PUBLIC_BANK":"TOPIC_PUBLIC_BANK",...sgk?{source_route:raw.source_route,grade:raw.grade,chapter:raw.chapter}:topic[1]==="cd01"?{}:{topic:topic[1].toUpperCase()}};
+ assert.equal(raw.schema,"slm-thpt-shared-exercise-projection-v1",route);
+ for(const [k,v] of Object.entries(expected))if(k!=="id")assert.equal(raw[k],v,route+" "+k);
+ assert(raw.items&&raw.placements,route);
+ const guard='(function(expected){var article=document.querySelector("article.md-typeset"),node=document.getElementById(expected.id);var ok=false;try{var data=JSON.parse(node.textContent);ok=data.schema==="slm-thpt-shared-exercise-projection-v1"&&Object.keys(expected).every(function(k){return k==="id"||data[k]===expected[k]})&&data.items&&typeof data.items==="object"&&data.placements&&typeof data.placements==="object";}catch(e){}if(!ok){if(node)node.remove();if(article){var p=document.createElement("p");p.setAttribute("role","alert");p.textContent="Không tải được kho bài tập đã kiểm duyệt. Vui lòng tải lại trang.";article.replaceChildren(p);}document.body.setAttribute("data-slm-canonical-bank-state","unavailable");}else document.body.setAttribute("data-slm-canonical-bank-state","ready");})('+JSON.stringify(expected)+');';
+ assert.equal(html.split("</article>").length,2,route+" source article boundary");
+ assert(!html.includes('id="slm-canonical-bank-guard"'),route+" duplicate guard");
+ const moved=html.replace(script,"").replace("</article>","</article>"+script+'<script id="slm-canonical-bank-guard">'+guard+'</script>');
+ assert(moved.indexOf(script)<moved.indexOf('id="slm-canonical-bank-guard"'),route);
+ return moved;
+}
+let boundSgk=0,boundTopic=0;
+for(const relative of fs.readdirSync(target,{recursive:true}).filter(p=>p.endsWith("index.html"))){
+ const p=path.join(target,relative),route=relative.split(path.sep).join("/").replace(/\/index\.html$/,"");
+ if(route==="tien-do")continue;
+ const html=fs.readFileSync(p,"utf8"),found=[...html.matchAll(bankPattern)];
+ if(!found.length)continue;
+ assert.equal(found.length,1,route);
+ if(found[0][1]==="slm-sgk-public-bank")boundSgk++;else boundTopic++;
+ fs.writeFileSync(p,canonicalBoundary(html,route),"utf8");
+}
+// The current exact released inventory is already checked by assemble(dir,site)
+// against the generator. Fail closed here as well, before publication.
+assert.equal(boundSgk,154,"canonical SGK route inventory");
+assert.equal(boundTopic,66,"canonical Topic route inventory");
+console.log("PASS mandatory canonical bank boundary: "+boundSgk+" SGK + "+boundTopic+" Topic routes");
+
 const consumeWritten=(route,kind,number,title)=>{
  const html=fs.readFileSync(path.join(target,route,"index.html"),"utf8"),raw=publicPayload(html);if(!raw)return;
  const ids=new Set(Object.values(raw.placements||{}).flat().filter(p=>raw.items[p.item_id]?.exercise_type==="WRITTEN").map(p=>p.item_id));

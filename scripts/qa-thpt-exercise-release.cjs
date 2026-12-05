@@ -349,10 +349,61 @@ function releaseProfile(mode,dir){
   assemble(dir,"site");
  }else throw Error("unknown release profile");
 }
+// R02 actual assembled routes. Verify healthy source selection and corrupt/missing
+// payload handling without repeating the previously accepted R3 geometry matrix.
+async function canonicalBoundaryBrowser(engine){
+ const {chromium,webkit}=require("playwright"),browser=await ({chromium,webkit}[engine]).launch({headless:true});
+ const ctx=await browser.newContext({viewport:{width:820,height:900},serviceWorkers:"block"});
+ const base="http://127.0.0.1:8765/",routes=[
+  ["sgk/chuong-i/bai-1/","knowledge"],["sgk/chuong-i/luyen-tap/","practice"],["sgk/lop-11/chuong-ii/tu-kiem-tra-chuong/","end"],
+  ["sgk/lop-12/chuong-i/luyen-tap/","practice"],["sgk/lop-11/bo-sung/luyen-tap-trai-nghiem/","supp"],["sgk/lop-12/on-tap-cuoi-nam/tu-kiem-tra/","supp"],
+  ["thu-vien/tu-luan-chuong-i/","written"],["chuyen-de/cd01/luyen-tap/","practice"],["chuyen-de/cd07/kien-thuc/","knowledge"],["chuyen-de/cd22/tu-kiem-tra/","end"]
+ ];
+ const rx=/<script type="application\/json" id="slm-(?:sgk|cd01|topic)-public-bank">([\s\S]*?)<\/script>/;
+ try{
+  for(const [route,kind] of routes){
+   const page=await ctx.newPage(),url=base+"thpt-preview/"+route;
+   let fault=null;
+   await page.route("**/*",async req=>{
+    const u=req.request().url();
+    if(u===url&&req.request().resourceType()==="document"&&fault){
+     const response=await req.fetch(),html=await response.text();assert(rx.test(html),route);
+     const corrupt=fault==="missing"?html.replace(rx,""):html.replace(rx,m=>m.replace(/>[\s\S]*<\/script>$/,'>{"schema":"invalid"}</script>'));
+     await req.fulfill({response,body:corrupt});return;
+    }
+    if(!u.startsWith(base)){
+     if(u.includes("mathjax")&&u.includes("/es5/")){const suffix=u.split("/es5/")[1].split("?")[0];const f=path.join(process.cwd(),"node_modules/mathjax/es5",suffix);if(fs.existsSync(f)){await req.fulfill({path:f});return;}}
+     await req.abort();return;
+    }
+    await req.continue();
+   });
+   assert((await page.goto(url,{waitUntil:"domcontentloaded"}))?.ok(),route);
+   await page.locator('body[data-slm-canonical-bank-state="ready"]').waitFor();
+   if(kind==="practice"){const b=page.locator("[data-slm-practice-tile] button").first();await b.waitFor({state:"visible"});await b.click();await page.locator("dialog[open] [data-thpt-canonical-item]").first().waitFor({state:"visible"});}
+   if(kind==="end")await page.locator("[data-slm-r3-end-question]").waitFor({state:"visible"});
+   if(kind==="knowledge"||kind==="written")await page.locator("article.md-typeset").waitFor({state:"visible"});
+   if(kind==="supp")await page.locator("[data-slm-r3-supp-grid]:visible,[data-slm-r3-end-surface]:visible").first().waitFor({state:"visible"});
+   const before=await page.evaluate(()=>localStorage.getItem("toan-thcs-practice-v1"));
+   for(fault of ["missing","invalid"]){
+    assert((await page.goto(url,{waitUntil:"load"}))?.ok(),route);
+    await page.locator('body[data-slm-canonical-bank-state="unavailable"]').waitFor();
+    const article=page.locator("article.md-typeset");
+    assert.equal(await article.locator('[role="alert"]').textContent(),"Không tải được kho bài tập đã kiểm duyệt. Vui lòng tải lại trang.");
+    assert.equal(await article.locator("input,textarea,button,details,[data-thpt-canonical-item],[data-canonical-item]").count(),0,route+" "+fault+" no fallback");
+    assert.equal(await page.locator("dialog[open]").count(),0,route+" "+fault);
+    assert.equal(await page.evaluate(()=>localStorage.getItem("toan-thcs-practice-v1")),before,route+" "+fault+" no write");
+   }
+   await page.close();
+   console.log("PASS R02 canonical boundary "+engine+" "+route);
+  }
+ }finally{await ctx.close();await browser.close()}
+}
+
 module.exports={BASELINE,BASE,acceptsPaths,proveScope,selectedRoutes,family};
 if(require.main===module){
  const [mode,dir,arg,engine]=process.argv.slice(2);
  if(mode==="generate"||mode==="build")releaseProfile(mode,dir);
+ else if(mode==="canonical-boundary")canonicalBoundaryBrowser(dir).catch(e=>{console.error(e.stack||e);process.exitCode=1});
  else if(mode==="contract")contract(dir);
  else if(mode==="assembled")assemble(dir,arg);
  else if(mode==="browser"||mode==="ui-parity"||mode==="supplement-parity")browser(dir,arg,engine,mode==="supplement-parity"?"supplement":mode==="ui-parity").catch(e=>{console.error(e.stack||e);process.exitCode=1});
