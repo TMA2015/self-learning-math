@@ -10,4 +10,4 @@
 
 Đọc [AGENTS.md](AGENTS.md) trên nhánh đang áp dụng. [Hồ sơ chuyển tiếp](governance/SLM_TRANSITION.md) dẫn tới các nguồn chuẩn, bằng chứng THPT, hồ sơ lịch sử và kế hoạch chuẩn bị THCS. Khi cần trạng thái nhiệm vụ thực, kiểm tra GitHub main và Issue/PR hiện hữu, không lấy lịch sử bàn giao làm lệnh mới.
 
-Bộ v2 trong nhánh chuẩn hóa chưa có hiệu lực trên main. Chuẩn và gate hiện hành vẫn áp dụng cho đến mốc kích hoạt được ghi rõ.
+Bộ quản trị v2 có hiệu lực từ mốc merge kích hoạt theo quyết định Owner 06/12/2026. Các gate kỹ thuật và hợp đồng tương thích chưa chuyển đổi vẫn áp dụng. Việc đầu tiên của THCS là đánh giá kỹ lại kế hoạch nâng cấp; chưa triển khai mẫu giao diện/học liệu khi chưa chốt kế hoạch.
