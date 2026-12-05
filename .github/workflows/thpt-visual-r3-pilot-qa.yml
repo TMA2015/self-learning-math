@@ -85,22 +85,9 @@ jobs:
           NODE
       - name: Actual affected source-template browser checks
         run: |
-          # Reuse route initialization only when the prior actual 118-route
-          # product tree is byte-identical, except these QA-only files.
-          if test "$(git diff --no-renames --name-only c5bcb6e474ff0a2313833ff3ef7848942e6b56e4 HEAD | grep -v -E '^(.github/workflows/thpt-visual-r3-pilot-qa.yml|scripts/qa-thpt-exercise-release.cjs)
-          npx playwright install --with-deps chromium webkit
-          python3 -m http.server 8765 --bind 127.0.0.1 --directory site >/tmp/r02-http.log 2>&1 &
-          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:8765/ >/dev/null && break; sleep 1; done
-          node scripts/qa-thpt-exercise-release.cjs r05-browser "$RUNNER_TEMP/r2-candidates" "$RUNNER_TEMP/r2-candidates" chromium >/tmp/r02-chromium.log 2>&1 &
-          a=$!
-          node scripts/qa-thpt-exercise-release.cjs r05-browser "$RUNNER_TEMP/r2-candidates" "$RUNNER_TEMP/r2-candidates" webkit >/tmp/r02-webkit.log 2>&1 &
-          b=$!
-          x=0; y=0
-          wait "$a" || x=$?
-          wait "$b" || y=$?
-          cat /tmp/r02-chromium.log /tmp/r02-webkit.log
-          test "$x" -eq 0 && test "$y" -eq 0
- || true)" = ""; then
+          # Reuse the exact previous product route initialization, not a stale
+          # PASS on a changed product. Only two QA files may differ.
+          if git merge-base --is-ancestor c5bcb6e474ff0a2313833ff3ef7848942e6b56e4 HEAD && git diff --quiet c5bcb6e474ff0a2313833ff3ef7848942e6b56e4 HEAD -- . ':!scripts/qa-thpt-exercise-release.cjs' ':!.github/workflows/thpt-visual-r3-pilot-qa.yml'; then
             export SLM_R05_REUSE_ROUTES=1
             echo 'Reuse 118/118 route initialization from run 47498735502, job 145607685567; continue failed/unexecuted controls.'
           fi
