@@ -99,4 +99,4 @@
 
 *Nguồn kiến thức: SGK Toán 6 Kết nối tri thức với cuộc sống, tập hai, Bài 27.*
 
-<!-- AUTHORING SOURCE: NXB GDVN https://taphuan.nxbgd.vn/tap-huan/doc-sach/sgk-toan-6-tap-hai.4699864675 ; phạm vi theo map KNTT và nguồn tham khảo VietJack Bài 27; chưa mở được ảnh trang SGK trực tiếp, HOLD đối chiếu S1; đã đối chiếu thêm SBT KNTT tập hai do Owner cung cấp, trang in 17–19; lời giảng, hình và ví dụ tự biên soạn; chưa tích hợp. -->
+<!-- AUTHORING SOURCE: SGK PDF https://drive.google.com/file/d/1HPCcNG-6hittNt-YJqYAt-0CMR9K2ZE3/view ; SBT PDF https://drive.google.com/file/d/13rHA06d3Lr5a7Gawc7Ex5gT5h-JBjfy2/view; SGK trang in 22–24, SBT trang in 17–19; đối chiếu ảnh PDF gốc 06/12/2026; lời giảng, hình và ví dụ tự biên soạn. -->

@@ -44,7 +44,7 @@
 
     ### 2.3. Tính chất cơ bản và rút gọn
 
-    <div class="thpt-r4-key-formula" role="note"><strong>Tính chất:</strong> \(\dfrac ab=\dfrac{a\cdot m}{b\cdot m}\), với số nguyên \(m\ne0\). Nếu n là ước chung của a và b thì \(\dfrac ab=\dfrac{a:n}{b:n}\).</div>
+    <div class="thpt-r4-key-formula" role="note"><strong>Tính chất:</strong> \(\dfrac ab=\dfrac{a\cdot m}{b\cdot m}\), với số nguyên \(m\ne0\). Nếu n là ước chung khác 0 của a và b thì \(\dfrac ab=\dfrac{a:n}{b:n}\).</div>
 
     Phân số tối giản có tử và mẫu không còn ước chung nào ngoài 1 và \(-1\). Để đưa về dạng tối giản có mẫu dương, đổi dấu đồng thời tử và mẫu nếu cần rồi chia cho ƯCLN của độ lớn tử và mẫu (nếu tử bằng 0, viết \(\dfrac01\)). Ví dụ \(\dfrac{18}{-30}=\dfrac{-18}{30}=\dfrac{-3}{5}\).
 
@@ -94,4 +94,4 @@
 
 *Nguồn kiến thức: SGK Toán 6 Kết nối tri thức với cuộc sống, tập hai, Bài 23.*
 
-<!-- AUTHORING SOURCE: NXB GDVN https://taphuan.nxbgd.vn/tap-huan/doc-sach/sgk-toan-6-tap-hai.4699864675 ; đã đọc trực tiếp trang in 4–8; lời giảng, hình và ví dụ tự biên soạn; chưa tích hợp. -->
+<!-- AUTHORING SOURCE: SGK PDF https://drive.google.com/file/d/1HPCcNG-6hittNt-YJqYAt-0CMR9K2ZE3/view ; SBT PDF https://drive.google.com/file/d/13rHA06d3Lr5a7Gawc7Ex5gT5h-JBjfy2/view; SGK trang in 4–8, SBT trang in 4–6; đối chiếu ảnh PDF gốc 06/12/2026; lời giảng, hình và ví dụ tự biên soạn. -->
