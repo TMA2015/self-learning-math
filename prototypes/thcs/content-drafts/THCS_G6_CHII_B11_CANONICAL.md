@@ -62,7 +62,7 @@
 
     ### 3.3. Bài toán cắt đoạn
 
-    **Đề bài.** Hai dây dài 72 cm và 90 cm. Cắt hết thành các đoạn bằng nhau, dài nhất có thể. Mỗi đoạn dài bao nhiêu?
+    **Đề bài.** Hai dây dài 72 cm và 90 cm. Cắt hết thành các đoạn bằng nhau, độ dài tính bằng số nguyên xentimét và dài nhất có thể. Mỗi đoạn dài bao nhiêu?
 
     **Lời giải.** Độ dài nguyên (cm) cần là ước chung lớn nhất của 72 và 90. Vì \(72=2^3\cdot3^2,\ 90=2\cdot3^2\cdot5\), ƯCLN bằng 18. Mỗi đoạn dài 18 cm.
 

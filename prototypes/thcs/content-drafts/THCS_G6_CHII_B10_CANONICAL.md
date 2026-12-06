@@ -60,7 +60,7 @@
 
     **Đề bài.** 23 và 77 là số nguyên tố hay hợp số?
 
-    **Lời giải.** 23 chỉ có ước 1 và 23 (thử các cặp thừa số: \(2\cdot12>23\), \(3\cdot8>23\), \(4\cdot6>23\), không có cặp nào bằng 23; nếu cả hai thừa số từ 5 trở lên, tích ít nhất 25). Vậy 23 nguyên tố. \(77=7\cdot11\) nên là hợp số.
+    **Lời giải.** 23 không chia hết cho 2, 3 hoặc 4 (lần lượt dư 1, 2, 3). Nếu hai thừa số đều từ 5 trở lên thì tích ít nhất 25. Vì vậy không có cặp thừa số nào của 23 mà cả hai đều lớn hơn 1. Vậy 23 nguyên tố. \(77=7\cdot11\) nên là hợp số.
 
     ### 3.2. Phân tích bằng cách tách nhánh
 

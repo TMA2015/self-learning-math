@@ -48,7 +48,7 @@
 
     Kí hiệu \(\text{Ư}(a)\) là tập các ước của \(a\), \(\text{B}(b)\) là tập các bội của \(b\).
 
-    Với \(a>0\), thử các số từ 1 đến \(a\), giữ lại những số chia hết \(a\). Có thể ghép cặp thừa số để làm nhanh hơn. Với \(b>0\), nhân \(b\) lần lượt với \(0,1,2,\ldots\).
+    Với \(a>0\), thử các số từ 1 đến \(a\), giữ lại những số mà \(a\) chia hết cho chúng. Có thể ghép cặp thừa số để làm nhanh hơn. Với \(b>0\), nhân \(b\) lần lượt với \(0,1,2,\ldots\).
 
     | Số cần xét | Tập hợp |
     | --- | --- |
