@@ -111,15 +111,16 @@
     if(typeof submissionId!=="string" || !/^thpt-[a-zA-Z0-9-]{12,100}$/.test(submissionId) || !Array.isArray(entries) || !entries.length) return fail("INVALID_SUBMISSION");
     // Reuse the same atomic counters and receipt store for a route-locked lower
     // SGK projection. All previous callers retain the original validation.
-    const lower=scope==="SGK:G6:CHI"&&/\/hoc-theo-lop\/lop-6\/chuong-i\/(?:bai-[1-7]|luyen-tap|tu-kiem-tra-chuong)\/(?:index\.html)?$/.test(location.pathname);
+    const contract=scope!==null?window.THPT_GOLDEN_RUNTIME?.sgkRouteContract?.():null;
+    const lower=contract?.grade===6&&!contract.written&&scope===contract.prefix.slice(0,-1);
     if(scope!==null&&!lower)return fail("INVALID_SCOPE");
     let projected=null;
-    if(lower){try{const node=document.getElementById("slm-sgk-public-bank");const p=JSON.parse(node.textContent);if(p.grade!==6||p.chapter!=="CHI"||p.status!=="SGK_PUBLIC_BANK")return fail("INVALID_SCOPE");projected=p.items}catch(_){return fail("INVALID_SCOPE")}}
+    if(lower){try{const node=document.getElementById("slm-sgk-public-bank");const p=JSON.parse(node.textContent);if(p.schema!=="slm-thpt-shared-exercise-projection-v1"||p.grade!==contract.grade||p.chapter!==contract.chapter||p.source_route!==contract.path||p.status!=="SGK_PUBLIC_BANK"||!p.placements||Object.keys(p.placements).length!==contract.collections.length||!contract.collections.every(k=>Array.isArray(p.placements[k])))return fail("INVALID_SCOPE");projected=p.items}catch(_){return fail("INVALID_SCOPE")}}
     const ids = new Set();
     for(const entry of entries) {
       const q=entry?.question;
       const item=lower&&q?projected?.[q.id]:null;
-      const validId=lower?!!item&&item.exercise_type==="INTERACTIVE"&&item.item_id===q.id&&item.content_version===q.content_version&&/^(?:THCS-G6-CHI-B0[1-7]-[CP]\d{2}|NUM02MICRO_\d{3}|NUM02V1_\d{3}|NUM02-RICH-W1-01-V1)$/.test(q.id)&&JSON.stringify(item.skill_ids)===JSON.stringify(questionSkills(q)):/^(?:THPT|HPT)-[A-Z0-9-]+$/.test(q?.id||"");
+      const validId=lower?!!item&&item.exercise_type==="INTERACTIVE"&&item.item_id===q.id&&item.content_version===q.content_version&&(new RegExp("^THCS-G6-"+contract.chapter+"-B(?:"+contract.lessons.map(n=>String(n).padStart(2,"0")).join("|")+")-[CP]\\d{2}$").test(q.id)||/^(?:NUM02MICRO_\d{3}|NUM02V1_\d{3}|NUM02-RICH-W1-01-V1)$/.test(q.id))&&JSON.stringify(item.skill_ids)===JSON.stringify(questionSkills(q)):/^(?:THPT|HPT)-[A-Z0-9-]+$/.test(q?.id||"");
       const localOnly=lower&&item?.evidence_role==="LESSON_LOCAL_CORE_FORMATIVE"&&q?.evidence_role===item.evidence_role&&Array.isArray(item.skill_ids)&&!item.skill_ids.length;
       if(!q || !validId || typeof q.content_version!=="string" || !q.content_version || typeof entry.correct!=="boolean" || (!questionSkills(q).length&&!localOnly) || ids.has(q.id)) return fail("INVALID_ENTRY");
       ids.add(q.id);

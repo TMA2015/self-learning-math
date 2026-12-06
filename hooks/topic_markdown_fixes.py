@@ -236,39 +236,42 @@ def _sgk_preview_enabled(flag: str) -> bool:
 
 
 # Existing build hook owns the opt-in source projection, not a second renderer.
-_THCS_G6_PREVIEW = None
+_THCS_G6_PREVIEW = {}
 def _thcs_g6_preview_enabled():
     # Never inherit the production SLM_SGK_PUBLIC_BANK switch for an unapproved chapter.
     import os
     return os.environ.get("SLM_SGK_G6_PREVIEW") == "1"
 
-def _thcs_g6_preview():
-    global _THCS_G6_PREVIEW
-    if _THCS_G6_PREVIEW is None:
-        _THCS_G6_PREVIEW = _topic_bank_module().build_thcs_sgk_g6_chi()
-    return _THCS_G6_PREVIEW
+def _thcs_g6_preview(roman):
+    if roman not in _THCS_G6_PREVIEW:
+        _THCS_G6_PREVIEW[roman] = _topic_bank_module().build_thcs_sgk_g6(roman)
+    return _THCS_G6_PREVIEW[roman]
 
 def on_files(files, config):
     if not _thcs_g6_preview_enabled():
         return files
     from mkdocs.structure.files import File
-    pages, _ = _thcs_g6_preview()
-    for part, markdown in pages.items():
-        uri = "hoc-theo-lop/lop-6/chuong-i/" + part + ".md"
-        if files.get_file_from_path(uri):
-            raise RuntimeError("THCS virtual page collision " + uri)
-        files.append(File.generated(config, uri, content=markdown))
+    for roman in ("i","ii"):
+        pages, _ = _thcs_g6_preview(roman)
+        for part, markdown in pages.items():
+            uri = f"hoc-theo-lop/lop-6/chuong-{roman}/" + part + ".md"
+            if files.get_file_from_path(uri):
+                raise RuntimeError("THCS virtual page collision " + uri)
+            files.append(File.generated(config, uri, content=markdown))
     return files
 
 
 def on_page_markdown(markdown, page, config, files):
     src_path = getattr(getattr(page, "file", None), "src_path", "") or ""
     if _thcs_g6_preview_enabled() and src_path == "hoc-theo-lop/index.md":
-        anchor = '<article class="class-chapter" id="lop-6-chuong-1"'
-        if markdown.count(anchor) != 1:
-            raise RuntimeError("THCS chapter catalog boundary")
-        end = markdown.index("</article>",markdown.index(anchor))
-        return markdown[:end] + '<a class="md-button thpt-r4-practice-open" href="lop-6/chuong-i/">Học Chương I →</a>' + markdown[end:]
+        for roman in ("i","ii"):
+            profile=_topic_bank_module().thcs_sgk_g6_profile(roman)
+            anchor = f'<article class="class-chapter" id="lop-6-chuong-{profile["number"]}"'
+            if markdown.count(anchor) != 1:
+                raise RuntimeError("THCS chapter catalog boundary")
+            end = markdown.index("</article>",markdown.index(anchor))
+            markdown=markdown[:end]+f'<a class="md-button thpt-r4-practice-open" href="lop-6/chuong-{roman}/">Học Chương {roman.upper()} →</a>'+markdown[end:]
+        return markdown
     if _is_thpt_knowledge_page(src_path):
         import os
         if _sgk_preview_enabled("SLM_SGK_G10_FIRST_TRY_PREVIEW"):
@@ -697,9 +700,9 @@ def on_post_page(output, page, config, **kwargs):
     import json
     src = page.file.src_uri
     if _thcs_g6_preview_enabled():
-        match = re.fullmatch(r"hoc-theo-lop/lop-6/chuong-i/(bai-[1-7]|luyen-tap|tu-kiem-tra-chuong|tu-luan)\.md", src)
+        match = re.fullmatch(r"hoc-theo-lop/lop-6/chuong-(i|ii)/(bai-\d+|luyen-tap|tu-kiem-tra-chuong|tu-luan)\.md", src)
         if match:
-            record = _thcs_g6_preview()[1][match.group(1)]
+            record = _thcs_g6_preview(match.group(1))[1][match.group(2)]
             payload = json.dumps(record, ensure_ascii=False, sort_keys=True, separators=(",", ":")).replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
             if output.count("</body>") != 1 or 'id="slm-sgk-public-bank"' in output:
                 raise RuntimeError("THCS SGK projection boundary mismatch")

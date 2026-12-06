@@ -670,7 +670,7 @@ jobs:
           const fs=require("fs"),assert=require("assert/strict");
           const rows=fs.readFileSync(process.argv[2],"utf8").trim().split("\n").map(x=>x.split("\t"));
           const allowed=new Set([".github/workflows/qa-pr.yml","docs/thcs/index.md","docs/hoc-theo-lop/index.md","docs/kien-thuc/index.md","docs/assets/javascripts/class-learning-v1.js","docs/assets/javascripts/math-knowledge-r19-semantic.js","docs/assets/javascripts/thpt-r4-preview.js","docs/assets/javascripts/learner-evidence-v1.js","docs/assets/javascripts/thpt-golden-runtime-v1.js","docs/assets/javascripts/thpt-topic01-release-tabs-v1.js","hooks/sgk_golden_first_paint.py","hooks/topic_markdown_fixes.py","scripts/build-thpt-shared-exercise-projection.py","scripts/test-thpt-shared-bank-scoring.cjs","scripts/test-thpt-release-impact.cjs","scripts/test-home-style-v1.js","scripts/test-math-learner-nav-library-r2-browser.py","scripts/test-math-knowledge-r30-ux-browser.py"]);
-          for(const [status,path] of rows)assert(status==="M"&&allowed.has(path)||status==="A"&&/^prototypes\/thcs\/content-drafts\/THCS_G6_CHI_(?:B0[1-7]_CANONICAL\.md|ITEMS\.json|PLACEMENTS\.json|AUTHOR_SELF_QA\.md)$/.test(path),status+" "+path);
+          for(const [status,path] of rows)assert(status==="M"&&allowed.has(path)||status==="A"&&/^prototypes\/thcs\/content-drafts\/THCS_G6_CH(?:I_B0[1-7]_CANONICAL\.md|II_B(?:08|09|10|11|12)_CANONICAL\.md|I{1,2}_(?:ITEMS\.json|PLACEMENTS\.json|AUTHOR_SELF_QA\.md))$/.test(path),status+" "+path);
           const paths=rows.map(r=>r[1]),mod=require("./scripts/test-thpt-release-impact.cjs");
           const pr=mod.classify(paths,{base:process.argv[3],sgkPilot:true}),deploy=mod.classify(paths,{base:process.argv[3]});
           assert.equal(pr.full_suite,"true");assert.equal(deploy.full_suite,"true");
@@ -719,11 +719,16 @@ jobs:
           import importlib.util,json,os
           spec=importlib.util.spec_from_file_location("slm_bank_projection","scripts/build-thpt-shared-exercise-projection.py")
           module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
-          pages,payloads=module.build_thcs_sgk_g6_chi()
-          assert len(pages)==11 and len(payloads)==10
+          all_payloads={}
+          for roman in ("i","ii"):
+              pages,payloads=module.build_thcs_sgk_g6(roman)
+              assert len(pages)==len(module.thcs_sgk_g6_profile(roman)["lessons"])+4
+              assert len(payloads)==len(pages)-1
+              all_payloads[roman]=payloads
+              print("PASS exact canonical multi-blob source lock and projection",roman,len(pages),len(payloads))
+          assert len({q for bank in all_payloads.values() for p in bank.values() for q in p["items"]})==82
           path=os.path.join(os.environ["RUNNER_TEMP"],"sgk-g6-projection.json")
-          with open(path,"w",encoding="utf-8") as f:json.dump(payloads,f,ensure_ascii=False)
-          print("PASS exact canonical source lock and projection",len(pages),len(payloads))
+          with open(path,"w",encoding="utf-8") as f:json.dump(all_payloads,f,ensure_ascii=False)
           PY
             export SLM_THCS_G6_PROJECTION="$RUNNER_TEMP/sgk-g6-projection.json"
             node scripts/test-thpt-shared-bank-scoring.cjs

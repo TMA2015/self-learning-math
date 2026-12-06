@@ -89,14 +89,14 @@
   const entries=items.map(item=>{
    const selected=responses[item.item_id];
    let correct;
-   if(scope==="SGK:G6:CHI"&&item.interaction?.type==="NUMERIC_INPUT"){
+   if(/^SGK:G6:CHI{1,2}$/.test(scope||"")&&item.interaction?.type==="NUMERIC_INPUT"){
     if(mode!=="practice")fail("numeric input outside formative practice");
     const result=window.RoadmapRichPracticeAnswerV1?.grade(item.rich_source,selected);
     if(!result||!["CORRECT","INCORRECT"].includes(result.status))fail("invalid numeric response");
     correct=result.status==="CORRECT";
    }else correct=scoreChoice(item,selected);
    const assist=assistance[item.item_id]||{};
-   return {question:{id:item.item_id,content_version:item.content_version,tags:{skill:[...new Set(item.skill_ids||[])]},...(scope==="SGK:G6:CHI"?{evidence_role:item.evidence_role||null}:{})},correct,selected:[...selected],hintsUsed:Number(assist.hintsUsed||0),fullSolutionViewed:!!assist.fullSolutionViewed};
+   return {question:{id:item.item_id,content_version:item.content_version,tags:{skill:[...new Set(item.skill_ids||[])]},...(/^SGK:G6:CHI{1,2}$/.test(scope||"")?{evidence_role:item.evidence_role||null}:{})},correct,selected:[...selected],hintsUsed:Number(assist.hintsUsed||0),fullSolutionViewed:!!assist.fullSolutionViewed};
   });
   const writer=window.RoadmapLearnerEvidence?.recordTHPTSubmission;
   if(!writer)fail("existing learner evidence writer unavailable");
@@ -110,11 +110,12 @@
  // Explicit enabled-route whitelist, shared with the renderer.
  const sgkRouteContract=(pathname=location.pathname)=>{
   // Additive THCS preview; actual build must supply the locked route projection.
-  const lower=pathname.match(/\/hoc-theo-lop\/lop-6\/chuong-i\/(bai-[1-7]|luyen-tap|tu-kiem-tra-chuong|tu-luan)\/(?:index\.html)?$/);
+  const lower=pathname.match(/\/hoc-theo-lop\/lop-6\/chuong-(i|ii)\/(bai-\d+|luyen-tap|tu-kiem-tra-chuong|tu-luan)\/(?:index\.html)?$/);
   if(lower){
-   const part=lower[1],grade=6,chapter="CHI",roman="i",lessons=[1,2,3,4,5,6,7],prefix="SGK:G6:CHI:",written=part==="tu-luan",mode=written?"written":part==="tu-kiem-tra-chuong"?"selfcheck":"practice";
+   const [,roman,part]=lower,grade=6,chapter="CH"+roman.toUpperCase(),lessons=roman==="i"?[1,2,3,4,5,6,7]:[8,9,10,11,12],prefix="SGK:G6:"+chapter+":",written=part==="tu-luan",mode=written?"written":part==="tu-kiem-tra-chuong"?"selfcheck":"practice";
+   if(part.startsWith("bai-")&&!lessons.some(n=>part==="bai-"+n))return null;
    const suffixes=written?["WRITTEN"]:mode==="selfcheck"?["SELF_CHECK"]:part==="luyen-tap"?lessons.flatMap(n=>["CORE","PRACTICE"].map(role=>"B"+String(n).padStart(2,"0")+":"+role)):["B"+part.slice(4).padStart(2,"0")+":FIRST_TRY"];
-   return {grade,chapter,roman,lessons,part,written,prefix,mode,collections:suffixes.map(k=>prefix+k),path:"docs/hoc-theo-lop/lop-6/chuong-i/"+part+".md"};
+   return {grade,chapter,roman,lessons,part,written,prefix,mode,collections:suffixes.map(k=>prefix+k),path:"docs/hoc-theo-lop/lop-6/chuong-"+roman+"/"+part+".md"};
   }
   const profiles=[{chapter:"CHI",roman:"i",lessons:[1,2]},{chapter:"CHII",roman:"ii",lessons:[3,4]}];
   for(const p of profiles){
@@ -275,7 +276,7 @@
    if(!item||item.item_id!==p.item_id||typeof item.content_version!=="string"||!item.content_version||(!item.skill_ids?.length&&!lessonLocal))fail("SGK canonical item missing");
    return item;
   });
-  return persistChoices({mode,submissionId,items,responses,assistance,scope:contract.grade===6?"SGK:G6:CHI":null});
+  return persistChoices({mode,submissionId,items,responses,assistance,scope:contract.grade===6?contract.prefix.slice(0,-1):null});
  };
  window.THPT_GOLDEN_RUNTIME=Object.freeze({version:"1.2.0",bindDialog,renderNav,bindPager,publicOnly,scoreChoice,submitTopicChoices,submitSgkChoices,sgkRouteContract});
 })();

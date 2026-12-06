@@ -1,0 +1,1076 @@
+[
+  {
+    "item_id": "THCS-G6-CHII-B08-C01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Tập nào gồm đầy đủ các ước của 18?",
+    "options": [
+      {
+        "id": "A",
+        "text": "{1;2;3;6;9;18}"
+      },
+      {
+        "id": "B",
+        "text": "{1;2;3;9;18}"
+      },
+      {
+        "id": "C",
+        "text": "{0;1;2;3;6;9;18}"
+      },
+      {
+        "id": "D",
+        "text": "{1;3;6;18}"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "Tìm cặp thừa số."
+    ],
+    "worked_solution": "18=1×18=2×9=3×6.",
+    "skill_ids": [
+      "quan-he-chia-het"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHII_B08_CANONICAL.md",
+      "blob": "fd10e1baa80704c124cbcb5d52e82ace2eaf0e6c",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 8, tab Kiến thức SGK, mục 2.2; làm lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHII-B08-C02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Chọn tất cả bội của 8 trong các số sau.",
+    "options": [
+      {
+        "id": "A",
+        "text": "0"
+      },
+      {
+        "id": "B",
+        "text": "16"
+      },
+      {
+        "id": "C",
+        "text": "18"
+      },
+      {
+        "id": "D",
+        "text": "24"
+      }
+    ],
+    "answer_key": "A,B,D",
+    "hints": [
+      "Nhân 8 với các số tự nhiên."
+    ],
+    "worked_solution": "0=8×0;16=8×2;24=8×3;18 chia 8 dư 2.",
+    "skill_ids": [
+      "quan-he-chia-het"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHII_B08_CANONICAL.md",
+      "blob": "fd10e1baa80704c124cbcb5d52e82ace2eaf0e6c",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHII"
+    },
+    "interaction": {
+      "type": "MULTIPLE_CHOICE",
+      "correct_option_ids": [
+        "A",
+        "B",
+        "D"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 8, tab Kiến thức SGK, mục 2.2; làm lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHII-B08-P01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Không tính tổng, xét 42+56+19 có chia hết cho 7 không.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Có, vì 42 chia hết cho 7"
+      },
+      {
+        "id": "B",
+        "text": "Không, vì chỉ 19 không chia hết cho 7"
+      },
+      {
+        "id": "C",
+        "text": "Có, vì có ba số hạng"
+      },
+      {
+        "id": "D",
+        "text": "Không thể kết luận"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Xét từng số hạng."
+    ],
+    "worked_solution": "42,56 chia hết cho 7;19 chia 7 dư 5. Chỉ một số hạng không chia hết nên tổng không chia hết.",
+    "skill_ids": [
+      "tinh-chat-chia-het"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHII_B08_CANONICAL.md",
+      "blob": "fd10e1baa80704c124cbcb5d52e82ace2eaf0e6c",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 8, tab Kiến thức SGK, mục 2.3; làm lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHII-B08-P02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Có 48 người xếp hàng ngang bằng nhau, dùng hết người. Chọn tất cả số người mỗi hàng có thể trong các phương án sau.",
+    "options": [
+      {
+        "id": "A",
+        "text": "6"
+      },
+      {
+        "id": "B",
+        "text": "7"
+      },
+      {
+        "id": "C",
+        "text": "8"
+      },
+      {
+        "id": "D",
+        "text": "9"
+      }
+    ],
+    "answer_key": "A,C",
+    "hints": [
+      "Số người mỗi hàng phải là ước của 48."
+    ],
+    "worked_solution": "48 chia hết cho 6 và 8, không chia hết cho 7 hay 9.",
+    "skill_ids": [
+      "quan-he-chia-het"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHII_B08_CANONICAL.md",
+      "blob": "fd10e1baa80704c124cbcb5d52e82ace2eaf0e6c",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHII"
+    },
+    "interaction": {
+      "type": "MULTIPLE_CHOICE",
+      "correct_option_ids": [
+        "A",
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 8, tab Kiến thức SGK, mục 2.2; làm lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHII-B09-C01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Số nào chia hết cho cả 2 và 5?",
+    "options": [
+      {
+        "id": "A",
+        "text": "245"
+      },
+      {
+        "id": "B",
+        "text": "418"
+      },
+      {
+        "id": "C",
+        "text": "570"
+      },
+      {
+        "id": "D",
+        "text": "613"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Tìm chữ số cuối bằng 0."
+    ],
+    "worked_solution": "570 tận cùng 0 nên chia hết cho cả 2 và 5.",
+    "skill_ids": [
+      "dau-hieu-chia-het"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHII_B09_CANONICAL.md",
+      "blob": "ebd941babd05a9177ae529aa35465f13ffb5fab6",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 9, tab Kiến thức SGK, mục 2.1; làm lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHII-B09-C02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Số nào chia hết cho 3 nhưng không chia hết cho 9?",
+    "options": [
+      {
+        "id": "A",
+        "text": "144"
+      },
+      {
+        "id": "B",
+        "text": "234"
+      },
+      {
+        "id": "C",
+        "text": "252"
+      },
+      {
+        "id": "D",
+        "text": "312"
+      }
+    ],
+    "answer_key": "D",
+    "hints": [
+      "Tính tổng chữ số."
+    ],
+    "worked_solution": "Các tổng chữ số là 9,9,9,6. Chỉ 312 có tổng chia hết cho 3 nhưng không chia hết cho 9.",
+    "skill_ids": [
+      "dau-hieu-chia-het"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHII_B09_CANONICAL.md",
+      "blob": "ebd941babd05a9177ae529aa35465f13ffb5fab6",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "D"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 9, tab Kiến thức SGK, mục 2.1; làm lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHII-B09-P01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Tìm tất cả chữ số x để số có ba chữ số 71x chia hết cho 3.",
+    "options": [
+      {
+        "id": "A",
+        "text": "1 và 4"
+      },
+      {
+        "id": "B",
+        "text": "1, 4 và 7"
+      },
+      {
+        "id": "C",
+        "text": "0, 3, 6, 9"
+      },
+      {
+        "id": "D",
+        "text": "2, 5 và 8"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Tổng chữ số bằng 8+x."
+    ],
+    "worked_solution": "8+x là bội của 3 khi x=1,4,7.",
+    "skill_ids": [
+      "dau-hieu-chia-het"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHII_B09_CANONICAL.md",
+      "blob": "ebd941babd05a9177ae529aa35465f13ffb5fab6",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 9, tab Kiến thức SGK, mục 2.2; làm lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHII-B09-P02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Số có ba chữ số 54x chia hết cho cả 5 và 9. Chữ số x bằng bao nhiêu?",
+    "options": [
+      {
+        "id": "A",
+        "text": "0"
+      },
+      {
+        "id": "B",
+        "text": "5"
+      },
+      {
+        "id": "C",
+        "text": "9"
+      },
+      {
+        "id": "D",
+        "text": "4"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "Xét 0 hoặc 5 rồi kiểm tổng chữ số."
+    ],
+    "worked_solution": "x=0 cho tổng 9; x=5 cho tổng 14. Chỉ x=0 thỏa.",
+    "skill_ids": [
+      "dau-hieu-chia-het"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHII_B09_CANONICAL.md",
+      "blob": "ebd941babd05a9177ae529aa35465f13ffb5fab6",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 9, tab Kiến thức SGK, mục 2.2; làm lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHII-B10-C01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Chọn tất cả số nguyên tố.",
+    "options": [
+      {
+        "id": "A",
+        "text": "1"
+      },
+      {
+        "id": "B",
+        "text": "2"
+      },
+      {
+        "id": "C",
+        "text": "15"
+      },
+      {
+        "id": "D",
+        "text": "31"
+      }
+    ],
+    "answer_key": "B,D",
+    "hints": [
+      "Số nguyên tố có đúng hai ước."
+    ],
+    "worked_solution": "1 chỉ có một ước; 15=3×5; 2 nguyên tố; 31 không chia hết cho 2,3,4,5, còn tích hai số từ 6 trở lên lớn hơn 31.",
+    "skill_ids": [
+      "so-nguyen-to-hop-so"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHII_B10_CANONICAL.md",
+      "blob": "b018a36fc9283edc65b6ab196b313f28b34a3277",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHII"
+    },
+    "interaction": {
+      "type": "MULTIPLE_CHOICE",
+      "correct_option_ids": [
+        "B",
+        "D"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 10, tab Kiến thức SGK, mục 2.1; làm lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHII-B10-P01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Phân tích 150 ra thừa số nguyên tố.",
+    "options": [
+      {
+        "id": "A",
+        "text": "2×3×5²"
+      },
+      {
+        "id": "B",
+        "text": "2×3²×5"
+      },
+      {
+        "id": "C",
+        "text": "3×50"
+      },
+      {
+        "id": "D",
+        "text": "2×75"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "Chia cho 2,3,5."
+    ],
+    "worked_solution": "150=2×75=2×3×25=2×3×5²; các lựa chọn cuối còn hợp số.",
+    "skill_ids": [
+      "phan-tich-thua-so-nguyen-to"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHII_B10_CANONICAL.md",
+      "blob": "b018a36fc9283edc65b6ab196b313f28b34a3277",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 10, tab Kiến thức SGK, mục 2.3; làm lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHII-B10-P02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Phân tích 4²×10 ra thừa số nguyên tố.",
+    "options": [
+      {
+        "id": "A",
+        "text": "2³×5"
+      },
+      {
+        "id": "B",
+        "text": "2⁴×5"
+      },
+      {
+        "id": "C",
+        "text": "2⁵×5"
+      },
+      {
+        "id": "D",
+        "text": "2²×5²"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "4=2², 10=2×5."
+    ],
+    "worked_solution": "4²×10=(2²)²×2×5=2⁵×5.",
+    "skill_ids": [
+      "phan-tich-thua-so-nguyen-to"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHII_B10_CANONICAL.md",
+      "blob": "b018a36fc9283edc65b6ab196b313f28b34a3277",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 10, tab Kiến thức SGK, mục 2.2; làm lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHII-B11-C01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "ƯCLN(45,75) bằng bao nhiêu?",
+    "options": [
+      {
+        "id": "A",
+        "text": "5"
+      },
+      {
+        "id": "B",
+        "text": "15"
+      },
+      {
+        "id": "C",
+        "text": "25"
+      },
+      {
+        "id": "D",
+        "text": "225"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Chọn thừa số chung với số mũ nhỏ nhất."
+    ],
+    "worked_solution": "45=3²×5;75=3×5². ƯCLN=3×5=15.",
+    "skill_ids": [
+      "uoc-chung-ucln"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHII_B11_CANONICAL.md",
+      "blob": "e6b7933867a901dae27f18e78cf10690b74e3298",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 11, tab Kiến thức SGK, mục 2.2; làm lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHII-B11-C02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Hai số nào nguyên tố cùng nhau?",
+    "options": [
+      {
+        "id": "A",
+        "text": "9 và 12"
+      },
+      {
+        "id": "B",
+        "text": "14 và 21"
+      },
+      {
+        "id": "C",
+        "text": "8 và 15"
+      },
+      {
+        "id": "D",
+        "text": "25 và 35"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Tìm cặp có ƯCLN bằng 1."
+    ],
+    "worked_solution": "8=2³ và 15=3×5 không có thừa số nguyên tố chung. Các cặp còn lại có ước chung lớn hơn 1.",
+    "skill_ids": [
+      "uoc-chung-ucln"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHII_B11_CANONICAL.md",
+      "blob": "e6b7933867a901dae27f18e78cf10690b74e3298",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 11, tab Kiến thức SGK, mục 2.2; làm lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHII-B11-P01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "ƯCLN(54,72,90) bằng bao nhiêu?",
+    "options": [
+      {
+        "id": "A",
+        "text": "9"
+      },
+      {
+        "id": "B",
+        "text": "18"
+      },
+      {
+        "id": "C",
+        "text": "36"
+      },
+      {
+        "id": "D",
+        "text": "54"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Lấy thừa số chung của cả ba số."
+    ],
+    "worked_solution": "54=2×3³;72=2³×3²;90=2×3²×5. ƯCLN=2×3²=18.",
+    "skill_ids": [
+      "uoc-chung-ucln"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHII_B11_CANONICAL.md",
+      "blob": "e6b7933867a901dae27f18e78cf10690b74e3298",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 11, tab Kiến thức SGK, mục 2.2; làm lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHII-B11-P02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Phân số tối giản của 84/126 là gì?",
+    "options": [
+      {
+        "id": "A",
+        "text": "42/63"
+      },
+      {
+        "id": "B",
+        "text": "4/6"
+      },
+      {
+        "id": "C",
+        "text": "3/2"
+      },
+      {
+        "id": "D",
+        "text": "2/3"
+      }
+    ],
+    "answer_key": "D",
+    "hints": [
+      "Chia cả tử và mẫu cho ƯCLN."
+    ],
+    "worked_solution": "ƯCLN(84,126)=42;84/126=2/3. 42/63 và 4/6 chưa tối giản.",
+    "skill_ids": [
+      "uoc-chung-ucln"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHII_B11_CANONICAL.md",
+      "blob": "e6b7933867a901dae27f18e78cf10690b74e3298",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "D"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 11, tab Kiến thức SGK, mục 2.3; làm lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHII-B12-C01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "BCNN(8,32) bằng bao nhiêu?",
+    "options": [
+      {
+        "id": "A",
+        "text": "8"
+      },
+      {
+        "id": "B",
+        "text": "16"
+      },
+      {
+        "id": "C",
+        "text": "32"
+      },
+      {
+        "id": "D",
+        "text": "256"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "32 là bội của 8."
+    ],
+    "worked_solution": "32 chia hết cho 8 nên BCNN=32.",
+    "skill_ids": [
+      "boi-chung-bcnn"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHII_B12_CANONICAL.md",
+      "blob": "e29959a417b9f2fd77fdce29994f29a209a00c29",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 12, tab Kiến thức SGK, mục 2.1; làm lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHII-B12-P01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Tập bội chung của 10 và 15 nhỏ hơn 100 là gì?",
+    "options": [
+      {
+        "id": "A",
+        "text": "{30;60;90}"
+      },
+      {
+        "id": "B",
+        "text": "{0;30;60;90}"
+      },
+      {
+        "id": "C",
+        "text": "{0;15;30;45;60;75;90}"
+      },
+      {
+        "id": "D",
+        "text": "{0;10;20;30}"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Tìm BCNN rồi liệt kê bội, kể cả 0."
+    ],
+    "worked_solution": "BCNN=30; bội nhỏ hơn 100 là 0,30,60,90.",
+    "skill_ids": [
+      "boi-chung-bcnn"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHII_B12_CANONICAL.md",
+      "blob": "e29959a417b9f2fd77fdce29994f29a209a00c29",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 12, tab Kiến thức SGK, mục 2.2; làm lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHII-B12-P02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Quy đồng 5/9 và 7/15 với mẫu chung nhỏ nhất.",
+    "options": [
+      {
+        "id": "A",
+        "text": "25/45 và 21/45"
+      },
+      {
+        "id": "B",
+        "text": "15/45 và 35/45"
+      },
+      {
+        "id": "C",
+        "text": "5/45 và 7/45"
+      },
+      {
+        "id": "D",
+        "text": "75/135 và 63/135"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "BCNN(9,15)=45."
+    ],
+    "worked_solution": "5/9=25/45,7/15=21/45; mẫu 135 không phải nhỏ nhất.",
+    "skill_ids": [
+      "boi-chung-bcnn"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHII_B12_CANONICAL.md",
+      "blob": "e29959a417b9f2fd77fdce29994f29a209a00c29",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 12, tab Kiến thức SGK, mục 2.3; làm lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHII-B12-P03",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Tính 5/6 − 1/4 rồi rút gọn.",
+    "options": [
+      {
+        "id": "A",
+        "text": "4/2"
+      },
+      {
+        "id": "B",
+        "text": "4/12"
+      },
+      {
+        "id": "C",
+        "text": "7/12"
+      },
+      {
+        "id": "D",
+        "text": "3/12"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Quy đồng mẫu 12."
+    ],
+    "worked_solution": "5/6−1/4=10/12−3/12=7/12.",
+    "skill_ids": [
+      "boi-chung-bcnn"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHII_B12_CANONICAL.md",
+      "blob": "e29959a417b9f2fd77fdce29994f29a209a00c29",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 12, tab Kiến thức SGK, mục 2.3; làm lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHII-B12-P04",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "BCNN(8,18,30) bằng bao nhiêu?",
+    "options": [
+      {
+        "id": "A",
+        "text": "120"
+      },
+      {
+        "id": "B",
+        "text": "180"
+      },
+      {
+        "id": "C",
+        "text": "240"
+      },
+      {
+        "id": "D",
+        "text": "360"
+      }
+    ],
+    "answer_key": "D",
+    "hints": [
+      "Lấy 2 với mũ 3,3 với mũ 2 và 5."
+    ],
+    "worked_solution": "8=2³;18=2×3²;30=2×3×5. BCNN=2³×3²×5=360.",
+    "skill_ids": [
+      "boi-chung-bcnn"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHII_B12_CANONICAL.md",
+      "blob": "e29959a417b9f2fd77fdce29994f29a209a00c29",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "D"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 12, tab Kiến thức SGK, mục 2.2; làm lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHII-B11-W01",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Có 84 quyển vở,126 bút,210 nhãn vở. Chia thành nhiều nhất các túi quà giống nhau, dùng hết mỗi loại. (a) Giải thích điều kiện số túi. (b) Tính số túi nhiều nhất. (c) Tìm số vật mỗi loại trong một túi.",
+    "answer_key": "42 túi; mỗi túi 2 vở,3 bút,5 nhãn.",
+    "worked_solution": "Số túi là ước chung của 84,126,210. 84=2²×3×7;126=2×3²×7;210=2×3×5×7. ƯCLN=42. Chia mỗi số cho 42 được 2,3,5; kiểm lại các tích.",
+    "rubric": [
+      {
+        "criterion": "Nêu điều kiện ước chung.",
+        "points": 1
+      },
+      {
+        "criterion": "Phân tích đúng ba số.",
+        "points": 1
+      },
+      {
+        "criterion": "Tính ƯCLN 42 và giải thích tính lớn nhất.",
+        "points": 1
+      },
+      {
+        "criterion": "Tính đúng 2,3,5.",
+        "points": 1
+      }
+    ],
+    "rubric_total": 4,
+    "skill_ids": [
+      "uoc-chung-ucln",
+      "bai-toan-ucln-bcnn"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHII_B11_CANONICAL.md",
+      "blob": "e6b7933867a901dae27f18e78cf10690b74e3298",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHII"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 11; chấp nhận cách giải khác đúng; rubric chỉ tự đối chiếu."
+  },
+  {
+    "item_id": "THCS-G6-CHII-B12-W01",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Ba đèn nháy cùng lúc lúc 8 giờ. A nháy mỗi 12 phút, B mỗi 16 phút, C mỗi 20 phút. (a) Sau ít nhất bao lâu cả ba lại cùng nháy? (b) Lúc mấy giờ? (c) Vì sao 60 phút chưa phải thời điểm chung?",
+    "answer_key": "240 phút; 12 giờ;60 không chia hết cho 16.",
+    "worked_solution": "Thời gian chờ là bội chung dương. 12=2²×3;16=2⁴;20=2²×5; BCNN=240. 240 phút=4 giờ, nên lúc 12 giờ. 60 chia 16 dư 12.",
+    "rubric": [
+      {
+        "criterion": "Nêu điều kiện bội chung dương.",
+        "points": 1
+      },
+      {
+        "criterion": "Phân tích đúng ba số.",
+        "points": 1
+      },
+      {
+        "criterion": "Tính BCNN 240 phút.",
+        "points": 1
+      },
+      {
+        "criterion": "Đổi đúng 4 giờ và nêu 12 giờ.",
+        "points": 1
+      },
+      {
+        "criterion": "Giải thích 60 không chia hết cho 16.",
+        "points": 1
+      }
+    ],
+    "rubric_total": 5,
+    "skill_ids": [
+      "boi-chung-bcnn",
+      "bai-toan-ucln-bcnn"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHII_B12_CANONICAL.md",
+      "blob": "e29959a417b9f2fd77fdce29994f29a209a00c29",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHII"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 12; chấp nhận cách giải khác đúng; rubric chỉ tự đối chiếu."
+  }
+]
