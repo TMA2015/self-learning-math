@@ -40,6 +40,10 @@
 
     Với tử âm, viết số đối dương rồi thêm dấu âm. Số thập phân dương lớn hơn 0, số thập phân âm nhỏ hơn 0; số 0 không âm, không dương. Hai số đối có tổng bằng 0; số đối của 0 là 0.
 
+    Mỗi số thập phân gồm phần số nguyên viết bên trái dấu phẩy và phần thập phân viết bên phải. Chẳng hạn, với số \(-24{,}307\), phần số nguyên được viết là \(-24\), các chữ số 3, 0, 7 lần lượt ở hàng phần mười, phần trăm, phần nghìn. Đọc là âm hai mươi bốn phẩy ba không bảy.
+
+    Viết ngược về phân số thập phân: bỏ dấu phẩy trong phần độ lớn, giữ dấu của số; mẫu là 10, 100, 1000, ... tùy số chữ số sau dấu phẩy. Ví dụ \(-0{,}307=\dfrac{-307}{1000}\), \(24{,}30=\dfrac{2430}{100}\).
+
     ### 2.2. Thứ tự của số thập phân
 
     <div class="thpt-r4-knowledge-conclusion" role="note"><strong>Quy tắc:</strong> Số âm nhỏ hơn 0 và mọi số dương. Với hai số dương \(a,b\), nếu \(a&gt;b\) thì \(-a&lt;-b\). So sánh hai số dương theo phần nguyên, rồi các chữ số phần thập phân lần lượt từ hàng phần mười trở đi.</div>
@@ -82,4 +86,4 @@
 
 *Nguồn kiến thức: SGK Toán 6 Kết nối tri thức với cuộc sống, tập hai, Bài 28.*
 
-<!-- AUTHORING SOURCE: NXB GDVN https://sachdientu.nxbgd.vn/thu-vien-so/doc-sach/shs-toan-tap-2.4491552782 ; trang in 28–30; đã đọc phần văn bản SGK được trả về trong kết quả tìm kiếm và đối chiếu bản văn SGKVN; ảnh trang NXB không truy cập được, chưa đối chiếu toàn văn trực tiếp. Lời giảng, hình, ví dụ tự biên soạn. -->
+<!-- AUTHORING SOURCE: SGK PDF https://drive.google.com/file/d/1HPCcNG-6hittNt-YJqYAt-0CMR9K2ZE3/view ; SBT PDF https://drive.google.com/file/d/13rHA06d3Lr5a7Gawc7Ex5gT5h-JBjfy2/view; SGK trang in 28–30, SBT trang in 23–25; đối chiếu ảnh PDF gốc 06/12/2026; lời giảng, hình và ví dụ tự biên soạn. -->

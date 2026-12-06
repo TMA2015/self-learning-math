@@ -111,4 +111,4 @@
 
 *Nguồn kiến thức: SGK Toán 6 Kết nối tri thức với cuộc sống, tập hai, Bài 29.*
 
-<!-- AUTHORING SOURCE: NXB GDVN https://sachdientu.nxbgd.vn/thu-vien-so/doc-sach/shs-toan-tap-2.4491552782 ; trang in 31–34; đã đọc phần văn bản SGK được trả về trong kết quả tìm kiếm và đối chiếu bản văn SGKVN; ảnh trang NXB không truy cập được, chưa đối chiếu toàn văn trực tiếp. Lời giảng, hình, ví dụ tự biên soạn. -->
+<!-- AUTHORING SOURCE: SGK PDF https://drive.google.com/file/d/1HPCcNG-6hittNt-YJqYAt-0CMR9K2ZE3/view ; SBT PDF https://drive.google.com/file/d/13rHA06d3Lr5a7Gawc7Ex5gT5h-JBjfy2/view; SGK trang in 31–34, SBT trang in 26–28; đối chiếu ảnh PDF gốc 06/12/2026; lời giảng, hình và ví dụ tự biên soạn. -->

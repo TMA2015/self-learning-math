@@ -1,26 +1,21 @@
-# Toán 6 · Chương VII — gói nguồn biên soạn 1.0.0 (chờ đối chiếu toàn văn SGK)
+# Toán 6 · Chương VII — gói nguồn biên soạn 1.0.1 — đã đối chiếu SGK/SBT gốc
 
 AUTHOR_SELF_QA_RECEIPT — 06/12/2026  
 PHẠM VI: SGK KNTT lớp 6 Chương VII, Bài 28–31.  
 CHUẨN: governance/SLM_CONTENT_STANDARD.md trên main; kế thừa mẫu ChV–VI.  
-S1_RECEIPT: Đã đọc phần văn bản SGK NXB GDVN được lập chỉ mục tại https://sachdientu.nxbgd.vn/thu-vien-so/doc-sach/shs-toan-tap-2.4491552782 (nội dung B28–31, một phần bài cuối chương). Trang ảnh tại https://taphuan.nxbgd.vn/tap-huan/doc-sach/sgk-toan-6-tap-hai.4699864675 không mở được CDN; chưa đọc toàn bộ ảnh trang 28–40 và luyện tập cuối chương. Chưa đọc SBT.  
-S2: Đối chiếu bản văn SGKVN B28–31, các mục kiến thức và dạng toán:
-- https://sgkvn.com/lop-6-3/ket-noi-tri-thuc-voi-cuoc-song-3/chuong-vii-so-thap-phan-1846/bai-28-so-thap-phan-6372.html
-- https://sgkvn.com/lop-6-3/ket-noi-tri-thuc-voi-cuoc-song-3/chuong-vii-so-thap-phan-1846/bai-29-tinh-toan-voi-so-thap-phan-6374.html
-- https://sgkvn.com/lop-6-3/ket-noi-tri-thuc-voi-cuoc-song-3/chuong-vii-so-thap-phan-1846/bai-30-lam-tron-va-uoc-luong-7077.html
-- https://sgkvn.com/lop-6-3/ket-noi-tri-thuc-voi-cuoc-song-3/chuong-vii-so-thap-phan-1846/bai-31-mot-so-bai-toan-ve-ti-so-va-ti-so-phan-tram-7082.html
-Q18_VERIFICATION_MODE: tác giả tự kiểm toán của bản thảo, chưa chốt đối chiếu toàn văn SGK, không phải independent review hoặc READY V2.  
-VERSION: 1.0.0
+S1_RECEIPT: SGK PDF https://drive.google.com/file/d/1HPCcNG-6hittNt-YJqYAt-0CMR9K2ZE3/view ; SBT PDF https://drive.google.com/file/d/13rHA06d3Lr5a7Gawc7Ex5gT5h-JBjfy2/view. Đối chiếu ảnh PDF gốc NXB GDVN, SGK trang in 28–42 (PDF 29–43), SBT trang in 23–39 (PDF 24–40), ngày 06/12/2026. B28: phân số thập phân, dấu, số đối, phần số nguyên/phần thập phân, so sánh; bổ sung cách đọc và đổi ngược. B29: cộng/trừ, nhân/chia, tính chất và thứ tự phép tính; B30: làm tròn, số âm và ước lượng; B31: tỉ số, tỉ số phần trăm, hai bài toán. Giữ các bài tập, hình và ví dụ không đổi; đối chiếu dạng bài SBT, không sao chép.
+Q18_VERIFICATION_MODE: AUTHOR_SELF_VERIFIED, đã đối chiếu nguồn gốc, không phải independent review hoặc READY V2.
+VERSION: 1.0.1
 
 ## Nguồn duy nhất và khóa phiên bản
 
 | Tệp canonical candidate | Git blob |
 |---|---|
-| THCS_G6_CHVII_B28_CANONICAL.md | e78fbbbcfaf7e70adf34ecf29da52507d8431302 |
-| THCS_G6_CHVII_B29_CANONICAL.md | 442bd6eed795437351d7e40b544733ebeefd85be |
-| THCS_G6_CHVII_B30_CANONICAL.md | 1fa6d75a43b047d0fbd14836d9d47568e038f1af |
-| THCS_G6_CHVII_B31_CANONICAL.md | 6618cc81effd45e2608191a0c0415f5d9dae2d7f |
-| THCS_G6_CHVII_ITEMS.json | da41ba82353778de3ff6c5dd221dde721a73fb5e |
+| THCS_G6_CHVII_B28_CANONICAL.md | 8e997e18f5e72244f9fa03607eb7400e16e8d031 |
+| THCS_G6_CHVII_B29_CANONICAL.md | f7f9f592e3344c3455b27fe7a191234eb2ee958c |
+| THCS_G6_CHVII_B30_CANONICAL.md | eab804d971b55009d6ccbf5c534dbf186df5ee4e |
+| THCS_G6_CHVII_B31_CANONICAL.md | a7f7346664fd8db81a726d5cbc9807761ad30cb8 |
+| THCS_G6_CHVII_ITEMS.json | 3574dbdbfb4d3b29aba550d5ea7806f5227bf925 |
 | THCS_G6_CHVII_PLACEMENTS.json | 794f77c73e507abf90537cd9d55dbd35d22c779a |
 
 17 ID cũ tham chiếu nguyên blob, giữ nội dung và metadata:
@@ -42,5 +37,5 @@ VERSION: 1.0.0
 - 4 bài/16 tab, 17 ví dụ có lời giải, 3 SVG nét chính 1.6, phụ 1.2, nhãn 13, rộng tối đa 320px, nền trong, xanh nhạt; trục số có khoảng chia đều, điểm 6,27 đúng vị trí 70% khoảng 6,2–6,3, thanh phần trăm 2/5 = 40%. Không ép hình vào B29.
 - 17 INTERACTIVE mới, 4 Written mới, 17 item cũ; tự giải đáp án, kiểm dấu, thứ tự, đơn vị, các trường hợp làm tròn và đại lượng gốc. Bài tiền gửi chỉ là tình huống toán giả định. Không đưa số vô hạn tuần hoàn hoặc tỉ lệ thức lớp sau vào bài.
 - 38 ID chính, 4 FIRST_TRY, 18 SELF_CHECK reuse-only; tổng 60 placements. SELF_CHECK chỉ phản hồi sau nộp toàn lượt; Written tự đối chiếu, không giả điểm. Không nhân bản câu cũ, không cấp Mastery mới.
-- Chưa tích hợp/phát hành; chưa đối chiếu toàn văn trực tiếp SGK. ChI–VI giữ nguyên, bao gồm HOLD ChVI. Không sửa runtime/test/workflow, không chủ động chạy CI, không tự merge/deploy. Khi tích hợp cần dùng đúng kho CĐ02/CĐ03.
-AUTHOR_SIGNOFF: tự kiểm toán bản thảo; chưa chốt toàn văn nguồn.
+- Đã chốt đối chiếu nguồn cấp tác giả; chưa tích hợp/phát hành. ChI–VI giữ nguyên tại mốc kế thừa đã cập nhật ChVI. Không sửa runtime/test/workflow, không chủ động chạy CI, không tự merge/deploy. Khi tích hợp cần dùng đúng kho CĐ02/CĐ03.
+AUTHOR_SIGNOFF: tự kiểm cấp tác giả, đã đối chiếu SGK/SBT gốc; không mạo danh reviewer độc lập.
