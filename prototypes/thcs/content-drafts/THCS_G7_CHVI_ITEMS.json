@@ -1,0 +1,1305 @@
+[
+  {
+    "item_id": "THCS-G7-CHVI-B20-C01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Tỉ số −0,8 : 1,2 viết dưới dạng tỉ số tối giản giữa hai số nguyên là:",
+    "options": [
+      {
+        "id": "A",
+        "text": "−2 : 3"
+      },
+      {
+        "id": "B",
+        "text": "2 : 3"
+      },
+      {
+        "id": "C",
+        "text": "−8 : 3"
+      },
+      {
+        "id": "D",
+        "text": "−3 : 2"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "Nhân hai số với 10 rồi rút gọn."
+    ],
+    "worked_solution": "−0,8 : 1,2 = −8 : 12 = −2 : 3.",
+    "skill_ids": [
+      "ti-le-thuc"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHVI_B20_CANONICAL.md",
+      "blob": "14460c74b9f6dd98099f944929d8c309cb8df697",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHVI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 20, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHVI-B20-C02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Từ 0 : 4 = 0 : 7, nhận xét nào đúng?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Không phải tỉ lệ thức"
+      },
+      {
+        "id": "B",
+        "text": "Là tỉ lệ thức, nhưng không thể đảo cả hai tỉ số"
+      },
+      {
+        "id": "C",
+        "text": "Có thể viết 4 : 0 = 7 : 0"
+      },
+      {
+        "id": "D",
+        "text": "Hai tích chéo khác nhau"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Các mẫu ban đầu đều khác 0, nhưng khi đảo mẫu sẽ bằng 0."
+    ],
+    "worked_solution": "Hai vế cùng bằng 0; đảo tỉ số cho mẫu bằng 0 nên không có nghĩa.",
+    "skill_ids": [
+      "ti-le-thuc"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHVI_B20_CANONICAL.md",
+      "blob": "14460c74b9f6dd98099f944929d8c309cb8df697",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHVI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 20, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHVI-B20-P01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Từ 8 × 21 = 12 × 14, tỉ lệ thức nào đúng?",
+    "options": [
+      {
+        "id": "A",
+        "text": "8/12 = 21/14"
+      },
+      {
+        "id": "B",
+        "text": "8/21 = 12/14"
+      },
+      {
+        "id": "C",
+        "text": "8/12 = 14/21"
+      },
+      {
+        "id": "D",
+        "text": "8/14 = 21/12"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Chọn cách xếp để tích chéo bằng 168."
+    ],
+    "worked_solution": "8 × 21 = 12 × 14 = 168; do đó 8/12 = 14/21.",
+    "skill_ids": [
+      "ti-le-thuc"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHVI_B20_CANONICAL.md",
+      "blob": "14460c74b9f6dd98099f944929d8c309cb8df697",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHVI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 20, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHVI-B20-P02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Tìm x trong tỉ lệ thức 9/x = −3/5.",
+    "options": [
+      {
+        "id": "A",
+        "text": "−15"
+      },
+      {
+        "id": "B",
+        "text": "15"
+      },
+      {
+        "id": "C",
+        "text": "−5"
+      },
+      {
+        "id": "D",
+        "text": "3/5"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "Điều kiện x khác 0; nhân chéo."
+    ],
+    "worked_solution": "45 = −3x, x = −15, thỏa điều kiện.",
+    "skill_ids": [
+      "tim-x-ti-le-thuc"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHVI_B20_CANONICAL.md",
+      "blob": "14460c74b9f6dd98099f944929d8c309cb8df697",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHVI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 20, mục 2.3; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHVI-B20-P03",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Một tấm ảnh dài 24 cm, rộng 16 cm. Thu nhỏ đúng tỉ lệ, chiều dài còn 15 cm. Chiều rộng mới là:",
+    "options": [
+      {
+        "id": "A",
+        "text": "12 cm"
+      },
+      {
+        "id": "B",
+        "text": "10 cm"
+      },
+      {
+        "id": "C",
+        "text": "9 cm"
+      },
+      {
+        "id": "D",
+        "text": "11 cm"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Giữ tỉ số rộng : dài bằng 16 : 24."
+    ],
+    "worked_solution": "Gọi chiều rộng mới là x cm. x/15 = 16/24 nên x = 10 cm.",
+    "skill_ids": [
+      "tim-x-ti-le-thuc"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHVI_B20_CANONICAL.md",
+      "blob": "14460c74b9f6dd98099f944929d8c309cb8df697",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHVI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 20, mục 2.3; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHVI-B20-W01",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Một mô hình hình chữ nhật rộng 12 cm, dài 20 cm. (a) Viết tỉ số rộng : dài tối giản. (b) Một mô hình cùng tỉ lệ rộng 21 cm, tìm chiều dài. (c) Từ đẳng thức tích thu được ở (b), lập bốn tỉ lệ thức theo quy tắc tích chéo.",
+    "answer_key": "3:5; chiều dài 35 cm; 21/12=35/20, 21/35=12/20, 20/12=35/21, 20/35=12/21.",
+    "worked_solution": "12:20=3:5. Đặt chiều dài mới x>0, 21/x=12/20, suy 12x=420, x=35. Từ 21×20=12×35, bốn tỉ lệ thức là 21/12=35/20; 21/35=12/20; 20/12=35/21; 20/35=12/21. Chấp nhận đổi vế tương đương.",
+    "rubric": [
+      {
+        "criterion": "Rút gọn đúng tỉ số.",
+        "points": 1
+      },
+      {
+        "criterion": "Lập tỉ lệ thức đúng thứ tự và tìm 35 cm.",
+        "points": 1
+      },
+      {
+        "criterion": "Lập đủ bốn dạng, mẫu có nghĩa.",
+        "points": 1
+      },
+      {
+        "criterion": "Kiểm kết quả cùng tỉ lệ.",
+        "points": 1
+      }
+    ],
+    "rubric_total": 4,
+    "skill_ids": [
+      "ti-le-thuc",
+      "tim-x-ti-le-thuc"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHVI_B20_CANONICAL.md",
+      "blob": "14460c74b9f6dd98099f944929d8c309cb8df697",
+      "heading": "§2.1–2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHVI"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 20; chấp nhận cách giải tương đương đúng; rubric chỉ để tự đối chiếu."
+  },
+  {
+    "item_id": "THCS-G7-CHVI-B21-C01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Biết a/4=b/7. Biểu thức nào chắc chắn bằng tỉ số chung?",
+    "options": [
+      {
+        "id": "A",
+        "text": "(a+b)/3"
+      },
+      {
+        "id": "B",
+        "text": "(a−b)/11"
+      },
+      {
+        "id": "C",
+        "text": "(a+b)/11"
+      },
+      {
+        "id": "D",
+        "text": "(a+b)/28"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Cộng tử thì cộng các mẫu tương ứng."
+    ],
+    "worked_solution": "(a+b)/(4+7) = (a+b)/11.",
+    "skill_ids": [
+      "day-ti-so-bang-nhau"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHVI_B21_CANONICAL.md",
+      "blob": "f25ad74c01c2b1f3396f867e87720564e7ce04bd",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHVI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 21, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHVI-B21-C02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Biết x/5=y/5. Có thể dùng (x−y)/(5−5) để tìm tỉ số chung không?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Có, kết quả 0"
+      },
+      {
+        "id": "B",
+        "text": "Có, nếu x=y"
+      },
+      {
+        "id": "C",
+        "text": "Không, vì mẫu bằng 0"
+      },
+      {
+        "id": "D",
+        "text": "Có, kết quả 1"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Xem mẫu của tỉ số mới."
+    ],
+    "worked_solution": "5−5=0, phép chia không có nghĩa dù x=y.",
+    "skill_ids": [
+      "day-ti-so-bang-nhau"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHVI_B21_CANONICAL.md",
+      "blob": "f25ad74c01c2b1f3396f867e87720564e7ce04bd",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHVI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 21, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHVI-B21-P01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Biết x/3=y/8 và y−x=25. Giá trị x bằng:",
+    "options": [
+      {
+        "id": "A",
+        "text": "15"
+      },
+      {
+        "id": "B",
+        "text": "40"
+      },
+      {
+        "id": "C",
+        "text": "−15"
+      },
+      {
+        "id": "D",
+        "text": "5"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "Dùng hiệu y−x tương ứng 8−3."
+    ],
+    "worked_solution": "Tỉ số chung 25/(8−3)=5, x=15.",
+    "skill_ids": [
+      "day-ti-so-bang-nhau"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHVI_B21_CANONICAL.md",
+      "blob": "f25ad74c01c2b1f3396f867e87720564e7ce04bd",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHVI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 21, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHVI-B21-P02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Biết x/2=y/4=z/7 và x−y+z=35. Giá trị z bằng:",
+    "options": [
+      {
+        "id": "A",
+        "text": "35"
+      },
+      {
+        "id": "B",
+        "text": "49"
+      },
+      {
+        "id": "C",
+        "text": "14"
+      },
+      {
+        "id": "D",
+        "text": "28"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Mẫu tương ứng là 2−4+7."
+    ],
+    "worked_solution": "Tỉ số chung 35/5=7, z=49.",
+    "skill_ids": [
+      "day-ti-so-bang-nhau"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHVI_B21_CANONICAL.md",
+      "blob": "f25ad74c01c2b1f3396f867e87720564e7ce04bd",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHVI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 21, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHVI-B21-P03",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Ba góc của một tam giác tỉ lệ 3:4:5. Góc lớn nhất bằng:",
+    "options": [
+      {
+        "id": "A",
+        "text": "60°"
+      },
+      {
+        "id": "B",
+        "text": "90°"
+      },
+      {
+        "id": "C",
+        "text": "75°"
+      },
+      {
+        "id": "D",
+        "text": "50°"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Tổng ba góc bằng 180°."
+    ],
+    "worked_solution": "Một phần 180°/12=15°, góc lớn nhất 5×15°=75°.",
+    "skill_ids": [
+      "chia-theo-ti-le"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHVI_B21_CANONICAL.md",
+      "blob": "f25ad74c01c2b1f3396f867e87720564e7ce04bd",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHVI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 21, mục 2.3; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHVI-B21-W01",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Ba tổ có số cây trồng tỉ lệ 4:5:7. Tổ 3 trồng nhiều hơn tổ 1 là 27 cây. (a) Tính số cây mỗi tổ. (b) Tính tổng. (c) Kiểm tra cả tỉ lệ và hiệu.",
+    "answer_key": "36,45,63 cây; tổng 144 cây.",
+    "worked_solution": "Gọi x,y,z là số cây. x/4=y/5=z/7=(z−x)/(7−4)=27/3=9. Vậy x=36, y=45,z=63; tổng 144. Kiểm 36/4=45/5=63/7=9 và 63−36=27.",
+    "rubric": [
+      {
+        "criterion": "Lập dãy tỉ số đúng.",
+        "points": 1
+      },
+      {
+        "criterion": "Dùng hiệu đúng tử/mẫu.",
+        "points": 1
+      },
+      {
+        "criterion": "Tính đúng ba số và tổng.",
+        "points": 1
+      },
+      {
+        "criterion": "Kiểm tỉ lệ và hiệu.",
+        "points": 1
+      }
+    ],
+    "rubric_total": 4,
+    "skill_ids": [
+      "day-ti-so-bang-nhau",
+      "chia-theo-ti-le"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHVI_B21_CANONICAL.md",
+      "blob": "f25ad74c01c2b1f3396f867e87720564e7ce04bd",
+      "heading": "§2.1–2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHVI"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 21; chấp nhận cách giải tương đương đúng; rubric chỉ để tự đối chiếu."
+  },
+  {
+    "item_id": "THCS-G7-CHVI-B22-C01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Nếu y=−5x, thì x tỉ lệ thuận với y theo hệ số nào?",
+    "options": [
+      {
+        "id": "A",
+        "text": "5"
+      },
+      {
+        "id": "B",
+        "text": "−5"
+      },
+      {
+        "id": "C",
+        "text": "−1/5"
+      },
+      {
+        "id": "D",
+        "text": "1/5"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Đổi công thức để biểu diễn x theo y."
+    ],
+    "worked_solution": "x=−y/5, hệ số −1/5.",
+    "skill_ids": [
+      "he-so-ti-le-thuan"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHVI_B22_CANONICAL.md",
+      "blob": "0e0a3f68535485aecabb1d70a0e34dbf9920b207",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHVI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 22, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHVI-B22-P01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Bảng có x: 1,2,3 và y: 4,7,10. Quan hệ tỉ lệ thuận có đúng không?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Có, vì cả hai cùng tăng"
+      },
+      {
+        "id": "B",
+        "text": "Có, hệ số 3"
+      },
+      {
+        "id": "C",
+        "text": "Có, hệ số 4"
+      },
+      {
+        "id": "D",
+        "text": "Không, vì các tỉ số y/x không bằng nhau"
+      }
+    ],
+    "answer_key": "D",
+    "hints": [
+      "So 4/1 và 7/2."
+    ],
+    "worked_solution": "4/1=4, 7/2=3,5; không có hệ số chung.",
+    "skill_ids": [
+      "phan-biet-thuan-nghich"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHVI_B22_CANONICAL.md",
+      "blob": "0e0a3f68535485aecabb1d70a0e34dbf9920b207",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHVI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "D"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 22, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHVI-B22-P02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "y tỉ lệ thuận với x, khi x=6 thì y=−9. Khi x=−8 thì y bằng:",
+    "options": [
+      {
+        "id": "A",
+        "text": "−12"
+      },
+      {
+        "id": "B",
+        "text": "12"
+      },
+      {
+        "id": "C",
+        "text": "−9"
+      },
+      {
+        "id": "D",
+        "text": "8"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Tìm hệ số −9/6 rồi nhân −8."
+    ],
+    "worked_solution": "a=−1,5; y=(−1,5)×(−8)=12.",
+    "skill_ids": [
+      "ti-le-thuan"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHVI_B22_CANONICAL.md",
+      "blob": "0e0a3f68535485aecabb1d70a0e34dbf9920b207",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHVI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 22, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHVI-B22-P03",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Hai đội có 8 và 12 người, cùng năng suất, làm trong cùng thời gian. Đội đông hơn làm hơn 20 sản phẩm. Đội 8 người làm bao nhiêu sản phẩm?",
+    "options": [
+      {
+        "id": "A",
+        "text": "40"
+      },
+      {
+        "id": "B",
+        "text": "60"
+      },
+      {
+        "id": "C",
+        "text": "20"
+      },
+      {
+        "id": "D",
+        "text": "32"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "Số sản phẩm tỉ lệ thuận với số người; dùng hiệu."
+    ],
+    "worked_solution": "Hệ số 20/(12−8)=5 sản phẩm/người; đội 8 người làm 40.",
+    "skill_ids": [
+      "mo-hinh-ti-le"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHVI_B22_CANONICAL.md",
+      "blob": "0e0a3f68535485aecabb1d70a0e34dbf9920b207",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHVI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 22, mục 2.3; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHVI-B22-P04",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "y tỉ lệ thuận với x theo hệ số 3, x tỉ lệ thuận với z theo hệ số −4. Công thức y theo z là:",
+    "options": [
+      {
+        "id": "A",
+        "text": "y=−12z"
+      },
+      {
+        "id": "B",
+        "text": "y=−z"
+      },
+      {
+        "id": "C",
+        "text": "y=12z"
+      },
+      {
+        "id": "D",
+        "text": "y=−3z/4"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "Thay x=−4z vào y=3x."
+    ],
+    "worked_solution": "y=3(−4z)=−12z.",
+    "skill_ids": [
+      "mo-hinh-ti-le"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHVI_B22_CANONICAL.md",
+      "blob": "0e0a3f68535485aecabb1d70a0e34dbf9920b207",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHVI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 22, mục 2.3; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHVI-B22-W01",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Một máy bơm chạy đều, bơm được 450 lít trong 6 phút. (a) Lập công thức V theo t phút. (b) Tính thể tích sau 14 phút. (c) Hai bể rỗng được bơm cùng loại máy trong 8 và 12 phút, tổng lượng nước là 1500 lít. Giải thích vì sao số liệu phù hợp với công thức và tìm lượng nước mỗi bể.",
+    "answer_key": "V=75t; 1050 lít; hai bể 600 và 900 lít, tổng 1500.",
+    "worked_solution": "Hệ số 450/6=75 lít/phút, V=75t với t≥0 trong thời gian bơm. 14 phút cho 1050 lít. Hai bể nhận 75×8=600 và 75×12=900 lít, tổng 1500. Cùng lưu lượng nên lượng nước tỉ lệ thuận thời gian; cũng có thể chia 1500 theo 8:12.",
+    "rubric": [
+      {
+        "criterion": "Tính hệ số và công thức có đơn vị.",
+        "points": 1
+      },
+      {
+        "criterion": "Tính đúng 1050 lít.",
+        "points": 1
+      },
+      {
+        "criterion": "Giải thích giả thiết lưu lượng.",
+        "points": 1
+      },
+      {
+        "criterion": "Tính đúng hai lượng và kiểm tổng.",
+        "points": 1
+      }
+    ],
+    "rubric_total": 4,
+    "skill_ids": [
+      "ti-le-thuan",
+      "he-so-ti-le-thuan",
+      "mo-hinh-ti-le"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHVI_B22_CANONICAL.md",
+      "blob": "0e0a3f68535485aecabb1d70a0e34dbf9920b207",
+      "heading": "§2.1–2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHVI"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 22; chấp nhận cách giải tương đương đúng; rubric chỉ để tự đối chiếu."
+  },
+  {
+    "item_id": "THCS-G7-CHVI-B23-C01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Nếu y=−18/x với x≠0, thì x tỉ lệ nghịch với y theo hệ số:",
+    "options": [
+      {
+        "id": "A",
+        "text": "18"
+      },
+      {
+        "id": "B",
+        "text": "−18"
+      },
+      {
+        "id": "C",
+        "text": "−1/18"
+      },
+      {
+        "id": "D",
+        "text": "1/18"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Tích xy không đổi và hệ số khi đổi chiều giữ nguyên."
+    ],
+    "worked_solution": "xy=−18, x=−18/y; hệ số −18.",
+    "skill_ids": [
+      "he-so-ti-le-nghich"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHVI_B23_CANONICAL.md",
+      "blob": "99bd8a77236f3721f3f6bdaa0ef093b2724b362a",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHVI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 23, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHVI-B23-C02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Nếu x₁y₁=x₂y₂≠0, tỉ số y₁/y₂ bằng:",
+    "options": [
+      {
+        "id": "A",
+        "text": "x₁/x₂"
+      },
+      {
+        "id": "B",
+        "text": "x₂/x₁"
+      },
+      {
+        "id": "C",
+        "text": "x₁x₂"
+      },
+      {
+        "id": "D",
+        "text": "x₁+x₂"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Chia hai vế cho x₁y₂."
+    ],
+    "worked_solution": "y₁/y₂=x₂/x₁.",
+    "skill_ids": [
+      "ti-le-nghich"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHVI_B23_CANONICAL.md",
+      "blob": "99bd8a77236f3721f3f6bdaa0ef093b2724b362a",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHVI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 23, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHVI-B23-P01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "y tỉ lệ nghịch với x; khi x=−4, y=6. Khi x=3, y bằng:",
+    "options": [
+      {
+        "id": "A",
+        "text": "8"
+      },
+      {
+        "id": "B",
+        "text": "−8"
+      },
+      {
+        "id": "C",
+        "text": "−24"
+      },
+      {
+        "id": "D",
+        "text": "2"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Tính tích −4×6 rồi chia cho 3."
+    ],
+    "worked_solution": "a=−24; y=−24/3=−8.",
+    "skill_ids": [
+      "ti-le-nghich"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHVI_B23_CANONICAL.md",
+      "blob": "99bd8a77236f3721f3f6bdaa0ef093b2724b362a",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHVI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 23, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHVI-B23-P02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Bảng x: 2,3,4; y: 15,10,9. Có tỉ lệ nghịch không?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Có, vì y giảm"
+      },
+      {
+        "id": "B",
+        "text": "Có, hệ số 30"
+      },
+      {
+        "id": "C",
+        "text": "Có, hệ số 36"
+      },
+      {
+        "id": "D",
+        "text": "Không, vì các tích không bằng nhau"
+      }
+    ],
+    "answer_key": "D",
+    "hints": [
+      "Kiểm cả ba tích."
+    ],
+    "worked_solution": "2×15=30, 3×10=30, 4×9=36; không tỉ lệ nghịch.",
+    "skill_ids": [
+      "phan-biet-thuan-nghich"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHVI_B23_CANONICAL.md",
+      "blob": "99bd8a77236f3721f3f6bdaa0ef093b2724b362a",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHVI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "D"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 23, mục 2.3; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHVI-B23-P03",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Một công việc có thể chia đều; 10 người làm trong 12 ngày. Với 15 người cùng năng suất và thời gian làm mỗi ngày như cũ, cần:",
+    "options": [
+      {
+        "id": "A",
+        "text": "8 ngày"
+      },
+      {
+        "id": "B",
+        "text": "18 ngày"
+      },
+      {
+        "id": "C",
+        "text": "10 ngày"
+      },
+      {
+        "id": "D",
+        "text": "6 ngày"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "Tổng ngày-người không đổi."
+    ],
+    "worked_solution": "10×12=15t, suy t=8.",
+    "skill_ids": [
+      "mo-hinh-ti-le"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHVI_B23_CANONICAL.md",
+      "blob": "99bd8a77236f3721f3f6bdaa0ef093b2724b362a",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHVI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 23, mục 2.3; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHVI-B23-P04",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Ba số x,y,z thỏa 2x=3y=6z và x+y+z=48. Giá trị y là:",
+    "options": [
+      {
+        "id": "A",
+        "text": "24"
+      },
+      {
+        "id": "B",
+        "text": "8"
+      },
+      {
+        "id": "C",
+        "text": "16"
+      },
+      {
+        "id": "D",
+        "text": "12"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Chia các tích cho 6: x/3=y/2=z/1."
+    ],
+    "worked_solution": "Tỉ số chung 48/(3+2+1)=8, y=16.",
+    "skill_ids": [
+      "chia-theo-ti-le"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHVI_B23_CANONICAL.md",
+      "blob": "99bd8a77236f3721f3f6bdaa0ef093b2724b362a",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHVI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 23, mục 2.3; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHVI-B23-P05",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "y tỉ lệ nghịch với x hệ số 20, x tỉ lệ nghịch với z hệ số 5. Quan hệ y,z là:",
+    "options": [
+      {
+        "id": "A",
+        "text": "y=100/z"
+      },
+      {
+        "id": "B",
+        "text": "y=4z"
+      },
+      {
+        "id": "C",
+        "text": "y=4/z"
+      },
+      {
+        "id": "D",
+        "text": "y=25z"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Thay x=5/z vào y=20/x."
+    ],
+    "worked_solution": "y=20/(5/z)=4z, với z khác 0.",
+    "skill_ids": [
+      "mo-hinh-ti-le"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHVI_B23_CANONICAL.md",
+      "blob": "99bd8a77236f3721f3f6bdaa0ef093b2724b362a",
+      "heading": "§2.4",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHVI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 23, mục 2.4; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHVI-B23-W01",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Ba đội làm ba khối lượng việc bằng nhau với năng suất từng người và thời gian làm việc mỗi ngày như nhau. Đội 1,2,3 hoàn thành trong 4,6,9 ngày; đội 1 nhiều hơn đội 2 là 6 người. Tính số người từng đội và kiểm điều kiện công việc.",
+    "answer_key": "18,12,8 người; mỗi đội 72 ngày-người.",
+    "worked_solution": "Gọi x,y,z là số người nguyên dương. 4x=6y=9z; chia 36 được x/9=y/6=z/4. x−y=6 nên tỉ số chung 6/(9−6)=2. x=18,y=12,z=8. Kiểm 4×18=6×12=9×8=72 và 18−12=6.",
+    "rubric": [
+      {
+        "criterion": "Nêu mô hình và giả thiết năng suất.",
+        "points": 1
+      },
+      {
+        "criterion": "Chuyển thành dãy tỉ số đúng.",
+        "points": 1
+      },
+      {
+        "criterion": "Tính ba số nguyên dương.",
+        "points": 1
+      },
+      {
+        "criterion": "Kiểm tích và hiệu.",
+        "points": 1
+      }
+    ],
+    "rubric_total": 4,
+    "skill_ids": [
+      "ti-le-nghich",
+      "he-so-ti-le-nghich",
+      "mo-hinh-ti-le",
+      "chia-theo-ti-le"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHVI_B23_CANONICAL.md",
+      "blob": "99bd8a77236f3721f3f6bdaa0ef093b2724b362a",
+      "heading": "§2.1–2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHVI"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 23; chấp nhận cách giải tương đương đúng; rubric chỉ để tự đối chiếu."
+  },
+  {
+    "item_id": "THCS-G7-CHVI-B23-W02",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Một nhóm mua hai loại giấy với cùng số tiền cho mỗi loại. Giá loại A 15 nghìn đồng/tập, loại B 10 nghìn đồng/tập; tổng 45 tập. (a) Tính số tập mỗi loại. (b) Tính tổng tiền. (c) Nếu giữ nguyên số tập từng loại và cả hai đơn giá tăng gấp đôi, tổng tiền thay đổi thế nào? Giải thích quan hệ trong (a) và (c).",
+    "answer_key": "18 và 27 tập; tổng 540 nghìn đồng; tổng tiền gấp đôi thành 1080 nghìn đồng.",
+    "worked_solution": "Gọi x,y là số tập. 15x=10y, x/2=y/3=(x+y)/5=45/5=9. x=18,y=27. Mỗi loại hết 270 nghìn, tổng 540 nghìn. Khi số tập cố định, giá gấp đôi thì tổng tiền gấp đôi, 1080 nghìn. (a) số tập nghịch với đơn giá khi tiền từng loại bằng nhau; (c) tổng tiền thuận với hệ số nhân chung của giá khi số lượng cố định.",
+    "rubric": [
+      {
+        "criterion": "Lập mô hình nghịch đúng.",
+        "points": 1
+      },
+      {
+        "criterion": "Tìm hai số tập.",
+        "points": 1
+      },
+      {
+        "criterion": "Tính tổng tiền đúng.",
+        "points": 1
+      },
+      {
+        "criterion": "Giải thích thuận và tính tổng mới.",
+        "points": 1
+      }
+    ],
+    "rubric_total": 4,
+    "skill_ids": [
+      "ti-le-nghich",
+      "ti-le-thuan",
+      "mo-hinh-ti-le",
+      "phan-biet-thuan-nghich"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHVI_B23_CANONICAL.md",
+      "blob": "99bd8a77236f3721f3f6bdaa0ef093b2724b362a",
+      "heading": "§2.3–2.4",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHVI"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 23; chấp nhận cách giải tương đương đúng; rubric chỉ để tự đối chiếu."
+  }
+]
