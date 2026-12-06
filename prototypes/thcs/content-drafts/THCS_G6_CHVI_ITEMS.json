@@ -231,7 +231,7 @@
     "difficulty": "UNDERSTAND",
     "source": {
       "path": "prototypes/thcs/content-drafts/THCS_G6_CHVI_B24_CANONICAL.md",
-      "blob": "89da6b28eba4cc7154875370f018622f360f3059",
+      "blob": "adca77cfbe646fc6ac02473a9a23f60197baafa5",
       "heading": "§2.2",
       "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHVI"
     },
@@ -280,7 +280,7 @@
     "difficulty": "APPLY",
     "source": {
       "path": "prototypes/thcs/content-drafts/THCS_G6_CHVI_B24_CANONICAL.md",
-      "blob": "89da6b28eba4cc7154875370f018622f360f3059",
+      "blob": "adca77cfbe646fc6ac02473a9a23f60197baafa5",
       "heading": "§2.1",
       "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHVI"
     },
@@ -329,7 +329,7 @@
     "difficulty": "APPLY",
     "source": {
       "path": "prototypes/thcs/content-drafts/THCS_G6_CHVI_B24_CANONICAL.md",
-      "blob": "89da6b28eba4cc7154875370f018622f360f3059",
+      "blob": "adca77cfbe646fc6ac02473a9a23f60197baafa5",
       "heading": "§2.2",
       "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHVI"
     },
@@ -378,7 +378,7 @@
     "difficulty": "APPLY",
     "source": {
       "path": "prototypes/thcs/content-drafts/THCS_G6_CHVI_B24_CANONICAL.md",
-      "blob": "89da6b28eba4cc7154875370f018622f360f3059",
+      "blob": "adca77cfbe646fc6ac02473a9a23f60197baafa5",
       "heading": "§2.3",
       "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHVI"
     },
@@ -427,7 +427,7 @@
     "difficulty": "UNDERSTAND",
     "source": {
       "path": "prototypes/thcs/content-drafts/THCS_G6_CHVI_B25_CANONICAL.md",
-      "blob": "dbf86b01d5b5b1f7fc255b1b68b2d4fbb22e93b0",
+      "blob": "0b8f7f609f00cd184ad014191f622e969894f900",
       "heading": "§2.1",
       "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHVI"
     },
@@ -476,7 +476,7 @@
     "difficulty": "APPLY",
     "source": {
       "path": "prototypes/thcs/content-drafts/THCS_G6_CHVI_B25_CANONICAL.md",
-      "blob": "dbf86b01d5b5b1f7fc255b1b68b2d4fbb22e93b0",
+      "blob": "0b8f7f609f00cd184ad014191f622e969894f900",
       "heading": "§2.3",
       "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHVI"
     },
@@ -525,7 +525,7 @@
     "difficulty": "APPLY",
     "source": {
       "path": "prototypes/thcs/content-drafts/THCS_G6_CHVI_B25_CANONICAL.md",
-      "blob": "dbf86b01d5b5b1f7fc255b1b68b2d4fbb22e93b0",
+      "blob": "0b8f7f609f00cd184ad014191f622e969894f900",
       "heading": "§2.2",
       "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHVI"
     },
@@ -574,7 +574,7 @@
     "difficulty": "APPLY",
     "source": {
       "path": "prototypes/thcs/content-drafts/THCS_G6_CHVI_B25_CANONICAL.md",
-      "blob": "dbf86b01d5b5b1f7fc255b1b68b2d4fbb22e93b0",
+      "blob": "0b8f7f609f00cd184ad014191f622e969894f900",
       "heading": "§2.3",
       "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHVI"
     },
@@ -621,7 +621,7 @@
     "difficulty": "SYNTHESIS",
     "source": {
       "path": "prototypes/thcs/content-drafts/THCS_G6_CHVI_B25_CANONICAL.md",
-      "blob": "dbf86b01d5b5b1f7fc255b1b68b2d4fbb22e93b0",
+      "blob": "0b8f7f609f00cd184ad014191f622e969894f900",
       "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHVI"
     },
     "interaction": {
@@ -904,7 +904,7 @@
     "difficulty": "UNDERSTAND",
     "source": {
       "path": "prototypes/thcs/content-drafts/THCS_G6_CHVI_B27_CANONICAL.md",
-      "blob": "64ce3c3602f47abc5d3bac1ac47a28d648713d39",
+      "blob": "dc233dbf6defe5980f92519310f302b703fd1026",
       "heading": "§2.2",
       "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHVI"
     },
@@ -953,7 +953,7 @@
     "difficulty": "APPLY",
     "source": {
       "path": "prototypes/thcs/content-drafts/THCS_G6_CHVI_B27_CANONICAL.md",
-      "blob": "64ce3c3602f47abc5d3bac1ac47a28d648713d39",
+      "blob": "dc233dbf6defe5980f92519310f302b703fd1026",
       "heading": "§2.2",
       "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHVI"
     },
@@ -1002,7 +1002,7 @@
     "difficulty": "APPLY",
     "source": {
       "path": "prototypes/thcs/content-drafts/THCS_G6_CHVI_B27_CANONICAL.md",
-      "blob": "64ce3c3602f47abc5d3bac1ac47a28d648713d39",
+      "blob": "dc233dbf6defe5980f92519310f302b703fd1026",
       "heading": "§2.1",
       "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHVI"
     },
@@ -1050,7 +1050,7 @@
     "difficulty": "SYNTHESIS",
     "source": {
       "path": "prototypes/thcs/content-drafts/THCS_G6_CHVI_B27_CANONICAL.md",
-      "blob": "64ce3c3602f47abc5d3bac1ac47a28d648713d39",
+      "blob": "dc233dbf6defe5980f92519310f302b703fd1026",
       "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHVI"
     },
     "interaction": {
@@ -1059,5 +1059,152 @@
     },
     "status": "AUTHOR_WRITTEN_CANDIDATE",
     "remediation": "Ôn Bài 27; chấp nhận cách giải khác đúng; rubric chỉ tự đối chiếu."
+  },
+  {
+    "item_id": "THCS-G6-CHVI-B24-P04",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Có bao nhiêu số nguyên x thỏa mãn \\(\\dfrac{-1}{5}\\le\\dfrac{x}{30}<\\dfrac16\\)?",
+    "options": [
+      {
+        "id": "A",
+        "text": "10"
+      },
+      {
+        "id": "B",
+        "text": "11"
+      },
+      {
+        "id": "C",
+        "text": "12"
+      },
+      {
+        "id": "D",
+        "text": "9"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Quy đồng hai đầu về mẫu 30, chú ý dấu nghiêm ngặt."
+    ],
+    "worked_solution": "\\(\\dfrac{-6}{30}\\le\\dfrac{x}{30}<\\dfrac5{30}\\) tương đương \\(-6\\le x<5\\). Các số nguyên từ \\(-6\\) đến 4, có \\(4-(-6)+1=11\\) số.",
+    "skill_ids": [
+      "so-sanh-phan-so"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHVI_B24_CANONICAL.md",
+      "blob": "adca77cfbe646fc6ac02473a9a23f60197baafa5",
+      "heading": "§3.5",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHVI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 24, mục 3.5; làm lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHVI-B25-P04",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Tính \\(\\dfrac7{10}-\\left(\\dfrac15-\\dfrac3{10}\\right)\\).",
+    "options": [
+      {
+        "id": "A",
+        "text": "\\(\\dfrac45\\)"
+      },
+      {
+        "id": "B",
+        "text": "\\(\\dfrac15\\)"
+      },
+      {
+        "id": "C",
+        "text": "\\(\\dfrac35\\)"
+      },
+      {
+        "id": "D",
+        "text": "\\(-\\dfrac45\\)"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "Dấu trừ trước ngoặc đổi dấu cả hai số hạng."
+    ],
+    "worked_solution": "\\(\\dfrac7{10}-\\dfrac2{10}+\\dfrac3{10}=\\dfrac8{10}=\\dfrac45\\).",
+    "skill_ids": [
+      "cong-tru-phan-so"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHVI_B25_CANONICAL.md",
+      "blob": "0b8f7f609f00cd184ad014191f622e969894f900",
+      "heading": "§3.5",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHVI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 25, mục 3.5; làm lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHVI-B27-P03",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Hai bạn cùng xuất phát ở hai đầu một đoạn đường, đi về phía nhau với vận tốc không đổi. Nếu đi hết đoạn đường một mình, bạn A cần 3 giờ, bạn B cần 6 giờ. Hai bạn gặp nhau sau bao lâu?",
+    "options": [
+      {
+        "id": "A",
+        "text": "1 giờ"
+      },
+      {
+        "id": "B",
+        "text": "2 giờ"
+      },
+      {
+        "id": "C",
+        "text": "3 giờ"
+      },
+      {
+        "id": "D",
+        "text": "4 giờ"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Mỗi giờ hai bạn đi được tổng bao nhiêu phần của đoạn đường?"
+    ],
+    "worked_solution": "Mỗi giờ hai bạn đi được \\(\\dfrac13+\\dfrac16=\\dfrac12\\) đoạn đường. Họ gặp nhau khi tổng quãng đường bằng cả đoạn, sau \\(1:\\dfrac12=2\\) giờ.",
+    "skill_ids": [
+      "tim-so-khi-biet-gia-tri-phan-so"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHVI_B27_CANONICAL.md",
+      "blob": "dc233dbf6defe5980f92519310f302b703fd1026",
+      "heading": "§3.5",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHVI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 27, mục 3.5; làm lại sau khi hiểu lời giải."
   }
 ]

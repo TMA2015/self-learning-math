@@ -48,6 +48,8 @@
 
     Nếu khác mẫu, quy đồng trước khi trừ. Với số nguyên, có thể viết thành phân số mẫu 1.
 
+    Quy tắc dấu ngoặc đã học ở Bài 15 vẫn áp dụng cho tổng và hiệu các phân số: \(x+(y-z)=x+y-z\), \(x-(y-z)=x-y+z\). Nếu trước ngoặc là dấu trừ, đổi dấu từng số hạng bên trong; sau đó nhóm các số hạng có cùng mẫu hoặc có tổng bằng 0.
+
 === "Ví dụ"
 
     ### 3.1. Cộng khác mẫu, khác dấu
@@ -74,6 +76,12 @@
 
     **Lời giải.** Đã làm \(\dfrac29+\dfrac39=\dfrac59\). Còn \(1-\dfrac59=\dfrac49\) công việc.
 
+    ### 3.5. Bỏ ngoặc để tính thuận tiện
+
+    **Đề bài.** Tính \(\dfrac58-\left(\dfrac14-\dfrac38\right)\).
+
+    **Lời giải.** Bỏ ngoặc sau dấu trừ: \(\dfrac58-\dfrac14+\dfrac38\). Ghép hai phân số mẫu 8, được \(\dfrac{5+3}{8}-\dfrac14=1-\dfrac14=\dfrac34\).
+
 === "Lỗi thường gặp"
 
     ### 4.1. Cộng cả tử lẫn mẫu
@@ -94,4 +102,4 @@
 
 *Nguồn kiến thức: SGK Toán 6 Kết nối tri thức với cuộc sống, tập hai, Bài 25.*
 
-<!-- AUTHORING SOURCE: NXB GDVN https://taphuan.nxbgd.vn/tap-huan/doc-sach/sgk-toan-6-tap-hai.4699864675 ; phạm vi theo map KNTT và nguồn tham khảo VietJack Bài 25; chưa mở được ảnh trang SGK trực tiếp, HOLD đối chiếu S1; lời giảng, hình và ví dụ tự biên soạn; chưa tích hợp. -->
+<!-- AUTHORING SOURCE: NXB GDVN https://taphuan.nxbgd.vn/tap-huan/doc-sach/sgk-toan-6-tap-hai.4699864675 ; phạm vi theo map KNTT và nguồn tham khảo VietJack Bài 25; chưa mở được ảnh trang SGK trực tiếp, HOLD đối chiếu S1; đã đối chiếu thêm SBT KNTT tập hai do Owner cung cấp, trang in 10–12; lời giảng, hình và ví dụ tự biên soạn; chưa tích hợp. -->

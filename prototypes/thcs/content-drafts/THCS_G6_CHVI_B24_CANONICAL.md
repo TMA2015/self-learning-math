@@ -46,7 +46,7 @@
 
     ### 2.3. Hỗn số dương
 
-    <div class="thpt-r4-key-formula" role="note"><strong>Công thức:</strong> Với \(q\) là số nguyên dương và \(0&lt;r&lt;b\), \(b\) là số nguyên dương, \(q\dfrac rb=q+\dfrac rb=\dfrac{qb+r}{b}\).</div>
+    <div class="thpt-r4-key-formula" role="note"><strong>Công thức:</strong> Với \(q\) là số nguyên dương và \(r\in\mathbb N,\ 0&lt;r&lt;b\), \(b\) là số nguyên dương, \(q\dfrac rb=q+\dfrac rb=\dfrac{qb+r}{b}\).</div>
 
     Khi chia tử dương a cho mẫu dương b, nếu \(a>b\) và có thương q, dư r khác 0, thì \(\dfrac ab=q\dfrac rb\). Nếu dư 0, kết quả là số nguyên; không cần viết hỗn số. Nếu \(a<b\), giữ phân số.
 
@@ -70,6 +70,18 @@
 
     **Lời giải.** \(29=6\cdot4+5\), nên \(\dfrac{29}{6}=4\dfrac56\). Còn \(3\dfrac25=\dfrac{3\cdot5+2}{5}=\dfrac{17}{5}\).
 
+    ### 3.4. So sánh qua số trung gian
+
+    **Đề bài.** So sánh \(\dfrac{13}{12}\) và \(\dfrac{9}{10}\) mà không quy đồng.
+
+    **Lời giải.** Phân số thứ nhất lớn hơn 1 vì 13 lớn hơn 12; phân số thứ hai nhỏ hơn 1 vì 9 nhỏ hơn 10. Do đó \(\dfrac{13}{12}>1>\dfrac9{10}\).
+
+    ### 3.5. Tìm số nguyên thỏa mãn điều kiện
+
+    **Đề bài.** Tìm các số nguyên x sao cho \(\dfrac{-1}{6}<\dfrac{x}{24}\le\dfrac18\).
+
+    **Lời giải.** Quy đồng hai phân số ở hai đầu thành \(\dfrac{-4}{24}\) và \(\dfrac3{24}\). Vì mẫu 24 dương, điều kiện tương đương với \(-4<x\le3\). Vậy \(x\in\{-3;-2;-1;0;1;2;3\}\). Không lấy \(-4\) vì bất đẳng thức bên trái là nghiêm ngặt.
+
 === "Lỗi thường gặp"
 
     ### 4.1. So sánh tử khi mẫu chưa bằng nhau
@@ -90,4 +102,4 @@
 
 *Nguồn kiến thức: SGK Toán 6 Kết nối tri thức với cuộc sống, tập hai, Bài 24.*
 
-<!-- AUTHORING SOURCE: NXB GDVN https://taphuan.nxbgd.vn/tap-huan/doc-sach/sgk-toan-6-tap-hai.4699864675 ; phạm vi theo map KNTT và nguồn tham khảo VietJack Bài 24; chưa mở được ảnh trang SGK trực tiếp, HOLD đối chiếu S1; lời giảng, hình và ví dụ tự biên soạn; chưa tích hợp. -->
+<!-- AUTHORING SOURCE: NXB GDVN https://taphuan.nxbgd.vn/tap-huan/doc-sach/sgk-toan-6-tap-hai.4699864675 ; phạm vi theo map KNTT và nguồn tham khảo VietJack Bài 24; chưa mở được ảnh trang SGK trực tiếp, HOLD đối chiếu S1; đã đối chiếu thêm SBT KNTT tập hai do Owner cung cấp, trang in 7–9; lời giảng, hình và ví dụ tự biên soạn; chưa tích hợp. -->

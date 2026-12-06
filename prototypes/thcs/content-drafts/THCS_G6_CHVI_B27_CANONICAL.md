@@ -32,13 +32,13 @@
 
     ### 2.1. Tìm giá trị phân số của một số cho trước
 
-    <div class="thpt-r4-key-formula" role="note"><strong>Công thức:</strong> Giá trị \(\dfrac mn\) của số a là \(a\cdot\dfrac mn\), với \(n\ne0\).</div>
+    <div class="thpt-r4-key-formula" role="note"><strong>Công thức:</strong> Giá trị \(\dfrac mn\) của số a là \(a\cdot\dfrac mn\), với \(m\in\mathbb N,\ n\in\mathbb N^*\).</div>
 
     ### 2.2. Tìm một số khi biết giá trị phân số của nó
 
-    <div class="thpt-r4-key-formula" role="note"><strong>Công thức:</strong> Nếu \(\dfrac mn\) của số cần tìm bằng b, thì số đó bằng \(b:\dfrac mn\), với \(m,n\ne0\).</div>
+    <div class="thpt-r4-key-formula" role="note"><strong>Công thức:</strong> Nếu \(\dfrac mn\) của số cần tìm bằng b, thì số đó bằng \(b:\dfrac mn\), với \(m,n\in\mathbb N^*\).</div>
 
-    Khi phân số bằng 0, không thể dùng phép chia để xác định duy nhất số ban đầu. Trong bài thực tế, kiểm số lượng, đơn vị và ý nghĩa kết quả.
+    Trong hai bài toán theo SGK, m và n là các số tự nhiên, mẫu n khác 0; ở bài toán tìm số ban đầu, tử m cũng phải khác 0. Nếu phân số bằng 0, không thể dùng phép chia để xác định duy nhất số ban đầu. Trong bài thực tế, kiểm số lượng, đơn vị và ý nghĩa kết quả.
 
     | Dữ kiện | Cần tìm | Phép tính |
     | --- | --- | --- |
@@ -71,6 +71,14 @@
 
     **Lời giải.** Lần đầu dùng \(120\cdot\dfrac14=30\) lít, còn 90 lít. Lần sau dùng \(90\cdot\dfrac25=36\) lít, còn \(90-36=54\) lít.
 
+    ### 3.5. Tính thời gian hoàn thành công việc
+
+    **Đề bài.** Hai máy làm cùng một công việc. Nếu làm riêng với năng suất không đổi, máy A hoàn thành trong 4 giờ, máy B hoàn thành trong 6 giờ. Hai máy làm đồng thời từ đầu với năng suất không đổi thì cần bao lâu?
+
+    **Lời giải.** Coi toàn bộ công việc là 1. Mỗi giờ máy A làm được \(\dfrac14\), máy B làm được \(\dfrac16\) công việc. Mỗi giờ cả hai làm được \(\dfrac14+\dfrac16=\dfrac5{12}\) công việc.
+
+    Thời gian cần tìm là \(1:\dfrac5{12}=\dfrac{12}{5}\) giờ, tức 2 giờ 24 phút. Kiểm lại: \(\dfrac{12}{5}\cdot\dfrac5{12}=1\) công việc. Không cộng hai thời gian làm riêng để tìm thời gian làm chung.
+
 === "Lỗi thường gặp"
 
     ### 4.1. Chọn sai nhân hoặc chia
@@ -91,4 +99,4 @@
 
 *Nguồn kiến thức: SGK Toán 6 Kết nối tri thức với cuộc sống, tập hai, Bài 27.*
 
-<!-- AUTHORING SOURCE: NXB GDVN https://taphuan.nxbgd.vn/tap-huan/doc-sach/sgk-toan-6-tap-hai.4699864675 ; phạm vi theo map KNTT và nguồn tham khảo VietJack Bài 27; chưa mở được ảnh trang SGK trực tiếp, HOLD đối chiếu S1; lời giảng, hình và ví dụ tự biên soạn; chưa tích hợp. -->
+<!-- AUTHORING SOURCE: NXB GDVN https://taphuan.nxbgd.vn/tap-huan/doc-sach/sgk-toan-6-tap-hai.4699864675 ; phạm vi theo map KNTT và nguồn tham khảo VietJack Bài 27; chưa mở được ảnh trang SGK trực tiếp, HOLD đối chiếu S1; đã đối chiếu thêm SBT KNTT tập hai do Owner cung cấp, trang in 17–19; lời giảng, hình và ví dụ tự biên soạn; chưa tích hợp. -->
