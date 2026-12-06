@@ -696,7 +696,7 @@ jobs:
           if [[ "${SLM_SGK_G6_PREVIEW:-}" == 1 ]]; then
             node scripts/test-thpt-golden-shared-runtime.cjs
             node scripts/test-thpt-handoff-gate-v2.cjs --self-test
-            node scripts/test-thpt-handoff-gate-v2.cjs
+            BASE_SHA="$(git merge-base origin/main HEAD)" HEAD_SHA="$GITHUB_SHA" node scripts/test-thpt-handoff-gate-v2.cjs
             node scripts/test-home-style-v1.js
             node scripts/test-class-learning-entry.js
             node scripts/test-math-knowledge-r17-original-source-integrity.js
