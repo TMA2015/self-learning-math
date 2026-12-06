@@ -23,6 +23,13 @@ const SLM_GOVERNANCE_DOCS=new Set([
  "governance/SLM_CONTENT_STANDARD.md","governance/SLM_TECHNICAL_STANDARD.md",
  "governance/SLM_PROJECT_INSTRUCTIONS.md","governance/SLM_TRANSITION.md"
 ]);
+// Retired non-site records: distinct from required canonical files.
+// Exact paths verified outside docs_dir; never exempt a directory or arbitrary Markdown.
+const SLM_RETIRED_GOVERNANCE_DOCS=new Set([
+ "CURRENT_PROJECT_CHECKPOINT_20261021_W8_W9.md",
+ "PROJECT_OWNER_DIRECTION_20261021.md",
+ "governance/SELF_LEARNING_MATH_REPOSITORY_RENAME_RUNBOOK_20261028.md"
+]);
 const SLM_GOVERNANCE_QA=new Set([
  "scripts/test-thpt-push-deploy-scope.cjs","scripts/test-thpt-release-impact.cjs",
  ".github/workflows/qa-pr.yml",".github/workflows/thpt-r4-preview-quality.yml",
@@ -30,8 +37,8 @@ const SLM_GOVERNANCE_QA=new Set([
 ]);
 function isSlmGovernanceOnly(files){
  return Array.isArray(files)&&files.length>0&&new Set(files).size===files.length&&
-  files.some(p=>SLM_GOVERNANCE_DOCS.has(p))&&
-  files.every(p=>SLM_GOVERNANCE_DOCS.has(p)||SLM_GOVERNANCE_QA.has(p));
+  files.some(p=>SLM_GOVERNANCE_DOCS.has(p)||SLM_RETIRED_GOVERNANCE_DOCS.has(p))&&
+  files.every(p=>SLM_GOVERNANCE_DOCS.has(p)||SLM_RETIRED_GOVERNANCE_DOCS.has(p)||SLM_GOVERNANCE_QA.has(p));
 }
 function isNonSiteFile(p) {
  if(typeof p!=="string"||!p||p.startsWith("/")||p.includes("..")||p.includes("\\"))return false;
@@ -53,7 +60,7 @@ function isNonSiteFile(p) {
  ];
  return p.startsWith(".github/")||
    nonSiteThptMetadata.some(dir=>p.startsWith(dir))||
-   (normativeDocs.includes(p)||SLM_GOVERNANCE_DOCS.has(p))||
+   (normativeDocs.includes(p)||SLM_GOVERNANCE_DOCS.has(p)||SLM_RETIRED_GOVERNANCE_DOCS.has(p))||
    // Exact, read-only governance census; output is ephemeral CI report, never a site asset.
    p==="scripts/audit-thpt-sgk-79-editorial.cjs"||
    p.startsWith("review-packets/")||
@@ -89,7 +96,7 @@ function selfTest(){
    "prototypes/thpt/content-drafts/topic-functions/kien-thuc.md"];
  assert.equal(decide([...safe,...moved]).deploy,true,"Site-to-metadata relocation must deploy");
  assert.equal(decide([...safe,...safe]).changed,safe.length);
- const gov=[...SLM_GOVERNANCE_DOCS],govQA=[...gov,...SLM_GOVERNANCE_QA];
+ const gov=[...SLM_GOVERNANCE_DOCS,...SLM_RETIRED_GOVERNANCE_DOCS],govQA=[...gov,...SLM_GOVERNANCE_QA];
  assert(isSlmGovernanceOnly(gov));assert(isSlmGovernanceOnly(govQA));
  assert.equal(decide(govQA).deploy,false);
  for(const p of gov) {assert(isSlmGovernanceOnly([p]));assert.equal(decide([p]).deploy,false);}
@@ -102,7 +109,7 @@ function selfTest(){
  assert.equal(decide(["../docs/index.md"]).deploy,true,"Unsafe relative path cannot skip deployment");
  console.log("PASS deploy scope: metadata-only safe; 10 site/unknown negative cases; multi-file pushes and empty diff fail-closed.");
 }
-module.exports={isSlmGovernanceOnly,SLM_GOVERNANCE_DOCS,decide};
+module.exports={isSlmGovernanceOnly,SLM_GOVERNANCE_DOCS,SLM_RETIRED_GOVERNANCE_DOCS,decide};
 if(require.main===module){
 if(process.argv.includes("--self-test"))selfTest();
 else{

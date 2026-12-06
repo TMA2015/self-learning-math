@@ -6,7 +6,7 @@
  * Full-suite workflows remain available on relevant shared changes/manual run.
  */
 const assert=require("node:assert/strict"),fs=require("node:fs");
-const {isSlmGovernanceOnly,SLM_GOVERNANCE_DOCS}=require("./test-thpt-push-deploy-scope.cjs");
+const {isSlmGovernanceOnly,SLM_GOVERNANCE_DOCS,SLM_RETIRED_GOVERNANCE_DOCS}=require("./test-thpt-push-deploy-scope.cjs");
 const LESSON=/^docs\/thpt-preview\/sgk\/(?:(?:lop-11|lop-12)\/)?chuong-(?:i|ii|iii|iv|v|vi|vii|viii|ix)\/bai-[1-9]\d*\.md$/;
 const CHAPTER_PAGE=/^docs\/thpt-preview\/sgk\/(?:(?:lop-11|lop-12)\/)?(?:chuong-(?:i|ii|iii|iv|v|vi|vii|viii|ix)\/(?:luyen-tap|tu-kiem-tra-chuong)\.md|chuong-(?:i|ii|iii|iv|v|vi|vii|viii|ix)\.md)$/;
 const CANONICAL_PAGE=p=>LESSON.test(p)||CHAPTER_PAGE.test(p);
@@ -1781,7 +1781,7 @@ function selfTest(){
  assert.equal(classify([...finalPaths,"../private"],{base:R3_FINAL_BASE,r3Verified:true}).impact,"FULL");
  const parity=[...G12_PARITY_FILES];assert.equal(classify(parity,{base:G12_PARITY_BASE}).reason,"OWNER_1091_G12_GOLDEN_PARITY");assert.notEqual(classify(parity.slice(1),{base:G12_PARITY_BASE}).reason,"OWNER_1091_G12_GOLDEN_PARITY");assert.notEqual(classify(parity,{base:"wrong"}).reason,"OWNER_1091_G12_GOLDEN_PARITY");assert.equal(classify(parity,{base:G12_PARITY_BASE,manual:true}).impact,"FULL");for(const p of ["docs/assets/javascripts/learner-evidence-v1.js","docs/assets/data/assessment/private.json","mkdocs.yml"])assert.notEqual(classify([...parity,p],{base:G12_PARITY_BASE}).reason,"OWNER_1091_G12_GOLDEN_PARITY");
  const supp=[...SUPPLEMENT_PARITY_FILES];assert.equal(classify(supp,{base:SUPPLEMENT_PARITY_BASE}).reason,"OWNER_1091_G12_GOLDEN_PARITY");assert.notEqual(classify(supp.slice(1),{base:SUPPLEMENT_PARITY_BASE}).reason,"OWNER_1091_G12_GOLDEN_PARITY");assert.notEqual(classify(supp,{base:G12_PARITY_BASE}).reason,"OWNER_1091_G12_GOLDEN_PARITY");assert.equal(classify(supp,{base:SUPPLEMENT_PARITY_BASE,manual:true}).impact,"FULL");for(const p of ["docs/assets/javascripts/learner-evidence-v1.js","docs/assets/data/assessment/private.json","mkdocs.yml"])assert.notEqual(classify([...supp,p],{base:SUPPLEMENT_PARITY_BASE}).reason,"OWNER_1091_G12_GOLDEN_PARITY");
- const slmGov=[...SLM_GOVERNANCE_DOCS];
+ const slmGov=[...SLM_GOVERNANCE_DOCS,...SLM_RETIRED_GOVERNANCE_DOCS];
  assert.equal(classify(slmGov).reason,"SLM_GOVERNANCE_NON_SITE");
  const govWithReader=[...slmGov,"scripts/test-thpt-release-impact.cjs"];
  assert.equal(needsQaSmoke(classify(govWithReader),govWithReader),false);
