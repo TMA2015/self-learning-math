@@ -73,6 +73,30 @@ if "--entry-only" in sys.argv:
                     assert page.locator(".class-chapter:visible").count()==0
                     search.fill("")
                     page.locator('[data-grade-select="6"]').click()
+                    if width==390 and scheme=="default":
+                        for grade,n in [(6,9),(7,10),(8,10),(9,10)]:
+                            for chapter in range(1,n+1):
+                                page.goto(BASE+"hoc-theo-lop/?lop="+str(grade)+"&chuong="+str(chapter),wait_until="domcontentloaded")
+                                selected=page.locator(".class-chapter:visible")
+                                selected.wait_for()
+                                assert selected.count()==1
+                                assert selected.get_attribute("id")=="lop-"+str(grade)+"-chuong-"+str(chapter)
+                                if grade<=8:
+                                    assert selected.locator("details.class-chapter-lessons").evaluate("(el)=>el.open")
+                                else:
+                                    assert selected.locator("details.class-chapter-lessons").count()==0 # grade 9 source is chapter-level only
+                                assert selected.locator(".class-topic-links a").count()>=1
+                                assert page.locator('nav[aria-label="Điều hướng chương SGK"]').is_visible()
+                        page.goto(BASE+"hoc-theo-lop/?lop=6",wait_until="domcontentloaded")
+                        page.locator("#lop-6-chuong-1").get_by_text("Mở chương →",exact=True).click()
+                        assert page.locator(".class-chapter:visible").count()==1
+                        page.get_by_role("button",name="← Tổng quan SGK").click()
+                        assert page.locator(".class-chapter:visible").count()==9
+                        page.go_back()
+                        assert page.locator(".class-chapter:visible").count()==1
+                        page.go_back()
+                        assert page.locator(".class-chapter:visible").count()==9
+                        print("PASS 39 chapter destinations, preserved Core links, back navigation",flush=True)
                     fit()
                     if width==390 and scheme=="default":
                         local_links(page.locator("[data-class-hub]"))

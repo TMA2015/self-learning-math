@@ -190,7 +190,7 @@
   const route=location.pathname;
   document.body.classList.toggle("thpt-r4-topic-knowledge",
     /\/(thpt-preview|thpt)\/(chuyen-de\/ham-so\/kien-thuc|qa\/adaptive-knowledge-tabs)\/?(?:index\.html)?$/.test(route)||
-    /\/kien-thuc\/(02-so-va-phep-tinh|13-goc-va-duong-thang)\/(?:index\.html)?$/.test(route));
+    /\/kien-thuc\/\d\d-[a-z0-9-]+\/(?:index\.html)?$/.test(route));
   document.querySelectorAll("[data-thpt-knowledge-layout]").forEach(root=>{
     if(root.dataset.knowledgeReady==="1")return;
     root.dataset.knowledgeReady="1";

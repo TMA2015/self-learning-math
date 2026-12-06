@@ -138,10 +138,38 @@ if "--golden-pilot" in sys.argv:
                 assert not errors,(width,scheme,errors)
                 ctx.close()
         page=browser.new_page(viewport={"width":390,"height":844})
-        page.goto(BASE+"03-ti-le-ti-le-thuc/",wait_until="domcontentloaded")
-        page.locator(".math-knowledge-r19").wait_for()
-        assert page.locator("[data-thcs-golden-nav],[data-thcs-pilot-subgroup]").count()==0
-        assert page.locator("details.topic-learning-card").count()==11
+        # Scope now covers the canonical 25-topic catalog, not the whole site.
+        # Verify all 75 actual routes, boundary buttons and data-independent DOM.
+        page.goto(BASE,wait_until="domcontentloaded")
+        routes=page.locator(".library-topic-tile").evaluate_all("(xs)=>xs.map(x=>x.href)")
+        assert len(routes)==25 and len(set(routes))==25
+        assert page.locator(".library-cluster").count()==4
+        for i,base in enumerate(routes):
+            for part in ("","bai-tap/","tu-kiem-tra/"):
+                assert page.request.get(base+part).ok,(base,part)
+            page.goto(base,wait_until="domcontentloaded")
+            nav=page.locator("[data-thcs-golden-nav]")
+            nav.wait_for()
+            assert nav.locator("a,span[aria-disabled='true']").count()==4,(base,"nav")
+            assert nav.locator("span[aria-disabled='true']").count()==int(i in (0,24)),base
+            # All source headings and IDs stay in the original DOM, even when
+            # rendered inside tabs; no topic may gain a second tab controller.
+            assert page.locator("[data-thcs-pilot-subgroup] [data-thcs-pilot-subgroup]").count()==0,base
+            assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+2"),base
+            assert nav.get_by_text("Luyện tập",exact=True).count()==1
+            assert nav.get_by_text("Tự kiểm tra",exact=True).count()==1
+            if i==9:
+                assert page.locator("#ct10-pilot-r4").count()==1
+                assert page.locator("[data-thcs-pilot-subgroup]").count()==0
+            if i in (0,9,21,24):
+                for part in ("bai-tap/","tu-kiem-tra/"):
+                    page.goto(base+part,wait_until="domcontentloaded")
+                    nav=page.locator("[data-thcs-golden-nav]")
+                    nav.wait_for()
+                    assert nav.locator("a,span[aria-disabled='true']").count()==4,(base,part)
+                    if part=="tu-kiem-tra/":
+                        assert page.locator("[data-floating-ai]").count()==0
+        print("PASS all 25 topics and 75 canonical route destinations; CT01/10/22/25 special contracts",flush=True)
         page.goto("http://127.0.0.1:8765/thpt-preview/qa/adaptive-knowledge-tabs/",wait_until="domcontentloaded")
         page.locator("#thpt-module-tab-b").click()
         page.locator("#thpt-b-tab-1").click()

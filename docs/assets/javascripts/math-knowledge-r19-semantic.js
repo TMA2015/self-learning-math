@@ -2,9 +2,9 @@
 /* R19 official Knowledge reading: semantics are authored in source-backed MkDocs tabs;
    here only accessible controls/reading ergonomics. Never write learner evidence. */
 (()=>{"use strict";
-  // THCS Golden pilot: adapt the already-rendered, reviewed source DOM.
+  // THCS Golden: adapt the already-rendered, reviewed source DOM.
   // No copied math, generated questions, scoring or evidence changes.
-  const pilotRoute=()=>location.pathname.match(/^(.*\/kien-thuc\/)(02-so-va-phep-tinh|13-goc-va-duong-thang)\/(?:(bai-tap|tu-kiem-tra)\/)?(?:index\.html)?$/);
+  const pilotRoute=()=>location.pathname.match(/^(.*\/kien-thuc\/)(\d\d-[a-z0-9-]+)\/(?:(bai-tap|tu-kiem-tra)\/)?(?:index\.html)?$/);
   function pilotNav(){
     const m=pilotRoute();if(!m)return;
     const root=document.querySelector(".md-content__inner.md-typeset");
@@ -13,11 +13,18 @@
     const [base,slug,part]=[m[1],m[2],m[3]||""];
     const routes=window.RoadmapTopicRoutes?.slugs;
     if(!routes)return;
-    const order=["01-ban-do-chuong-trinh",...routes],index=order.indexOf(slug);
-    if(index<1||index===order.length-1)return;
+    // Core routes intentionally exclude 01 and 22; both still have real
+    // Knowledge, Practice and Readiness pages in the canonical topic catalog.
+    const order=["01-ban-do-chuong-trinh",...routes,"22-dai-luong-dac-trung"].sort();
+    const index=order.indexOf(slug);if(index<0)return;
     const nav=document.createElement("nav");nav.className="thpt-sgk-lesson-nav";
     nav.dataset.thcsGoldenNav="1";nav.setAttribute("aria-label","Điều hướng chuyên đề");
-    const add=(label,target,mode)=>{const a=document.createElement("a");a.href=base+target+"/"+(mode?mode+"/":"");a.textContent=label;nav.append(a)};
+    const add=(label,target,mode)=>{
+      const a=document.createElement(target?"a":"span");a.textContent=label;
+      if(target)a.href=base+target+"/"+(mode?mode+"/":"");
+      else{a.className="thpt-sgk-nav-unavailable";a.setAttribute("aria-disabled","true")}
+      nav.append(a);
+    };
     add("← Chuyên đề trước",order[index-1],part);
     add("Chuyên đề sau →",order[index+1],part);
     for(const [mode,label] of [["","Kiến thức"],["bai-tap","Luyện tập"],["tu-kiem-tra","Tự kiểm tra"]])if(mode!==part)add(label,slug,mode);
@@ -252,7 +259,9 @@
         restore();
       }
     }
-    pilotNestedKnowledge(core);
+    // CT10 owns a separate proven two-group native tab controller.
+    // Do not put a second controller on its teaching panels.
+    if(!ct10Pilot)pilotNestedKnowledge(core);
     if(ct10Pilot){
       // CT10 owns its controller. Wait for its deferred initialization before
       // revealing direct legacy heading hashes; never synthesize a label click.

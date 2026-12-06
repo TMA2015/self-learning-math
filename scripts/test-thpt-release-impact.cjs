@@ -1482,7 +1482,7 @@ const LOCAL_UI_ROUTES = Object.freeze({
  catalog:{route:"hoc-theo-lop/",paths:["docs/hoc-theo-lop/index.md","docs/assets/javascripts/class-learning-v1.js"],test:"scripts/test-class-learning-entry.js"},
  // Shadow pilot only: shared presentation adapters require consumer coverage,
  // not a general permission to classify every change in these files as local.
- topic:{route:"kien-thuc/",paths:["docs/assets/javascripts/math-knowledge-r19-semantic.js","docs/assets/javascripts/thpt-r4-preview.js"],test:"scripts/test-math-knowledge-r17-original-source-integrity.js"}
+ topic:{route:"kien-thuc/",paths:["docs/assets/javascripts/math-knowledge-r19-semantic.js","docs/assets/javascripts/thpt-r4-preview.js","docs/kien-thuc/index.md"],test:"scripts/test-math-knowledge-r17-original-source-integrity.js"}
 });
 const LOCAL_UI_PROOF_PATHS = new Set([
  "scripts/test-thpt-release-impact.cjs",
@@ -1517,6 +1517,7 @@ function selfTestLocalUiImpact(){
  assert.equal(planLocalUiImpact([home,catalog,js,".github/workflows/qa-pr.yml"]).activation_ready,false);
  assert.deepEqual(planLocalUiImpact([...LOCAL_UI_ROUTES.topic.paths]).routes,["kien-thuc/"]);
  assert.equal(planLocalUiImpact([LOCAL_UI_ROUTES.topic.paths[0]]).scope,"FULL");
+ assert.equal(planLocalUiImpact(["docs/kien-thuc/index.md"]).scope,"FULL");
  assert.equal(planLocalUiImpact([...LOCAL_UI_ROUTES.topic.paths,"docs/assets/javascripts/assessment-engine-v1.js"]).scope,"FULL");
  for(const p of ["docs/assets/javascripts/learner-evidence-v1.js","docs/assets/javascripts/practice-engine-v2.js","docs/assets/javascripts/firebase-gemini-v1.js","docs/assets/data/assessment/private.json","docs/assets/stylesheets/site-design-system.css","docs/assets/javascripts/route-module-loader-v2.js","mkdocs.yml","hooks/topic_markdown_fixes.py","docs/kien-thuc/02-so-va-phep-tinh/index.md","docs/unknown.md","scripts/unknown.cjs","../docs/thcs/index.md"]){
   assert.equal(planLocalUiImpact([home,p]).scope,"FULL",p);
