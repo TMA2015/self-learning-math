@@ -1,0 +1,1004 @@
+[
+  {
+    "item_id": "THCS-G6-CHVII-B28-C01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Viết \\(\\dfrac{-43}{1000}\\) dưới dạng số thập phân.",
+    "options": [
+      {
+        "id": "A",
+        "text": "\\(-0{,}43\\)"
+      },
+      {
+        "id": "B",
+        "text": "\\(-0{,}043\\)"
+      },
+      {
+        "id": "C",
+        "text": "\\(0{,}043\\)"
+      },
+      {
+        "id": "D",
+        "text": "\\(-4{,}3\\)"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Mẫu 1000 ứng với ba chữ số sau dấu phẩy."
+    ],
+    "worked_solution": "\\(\\dfrac{-43}{1000}=-0{,}043\\).",
+    "skill_ids": [
+      "so-thap-phan"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHVII_B28_CANONICAL.md",
+      "blob": "e78fbbbcfaf7e70adf34ecf29da52507d8431302",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHVII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 28, tab Kiến thức SGK, mục 2.1; làm lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHVII-B28-C02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Số đối của \\(-6{,}05\\) là số nào?",
+    "options": [
+      {
+        "id": "A",
+        "text": "\\(-6{,}5\\)"
+      },
+      {
+        "id": "B",
+        "text": "\\(6{,}5\\)"
+      },
+      {
+        "id": "C",
+        "text": "\\(6{,}05\\)"
+      },
+      {
+        "id": "D",
+        "text": "\\(-6{,}05\\)"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Đổi dấu, giữ độ lớn."
+    ],
+    "worked_solution": "\\(-6{,}05+6{,}05=0\\).",
+    "skill_ids": [
+      "so-thap-phan"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHVII_B28_CANONICAL.md",
+      "blob": "e78fbbbcfaf7e70adf34ecf29da52507d8431302",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHVII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 28, tab Kiến thức SGK, mục 2.1; làm lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHVII-B28-C03",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "So sánh \\(-0{,}92\\) và \\(-0{,}9\\).",
+    "options": [
+      {
+        "id": "A",
+        "text": "Số thứ nhất lớn hơn."
+      },
+      {
+        "id": "B",
+        "text": "Số thứ nhất nhỏ hơn."
+      },
+      {
+        "id": "C",
+        "text": "Hai số bằng nhau."
+      },
+      {
+        "id": "D",
+        "text": "Không so sánh được."
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "So sánh các số đối dương rồi đảo chiều."
+    ],
+    "worked_solution": "\\(0{,}92>0{,}90\\), nên \\(-0{,}92<-0{,}9\\).",
+    "skill_ids": [
+      "so-thap-phan"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHVII_B28_CANONICAL.md",
+      "blob": "e78fbbbcfaf7e70adf34ecf29da52507d8431302",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHVII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 28, tab Kiến thức SGK, mục 2.2; làm lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHVII-B28-P01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Ba buồng đông có nhiệt độ −18,2; −18,05; −18,25 (độ C). Buồng nào lạnh nhất?",
+    "options": [
+      {
+        "id": "A",
+        "text": "−18,2 độ C"
+      },
+      {
+        "id": "B",
+        "text": "−18,05 độ C"
+      },
+      {
+        "id": "C",
+        "text": "−18,25 độ C"
+      },
+      {
+        "id": "D",
+        "text": "Cả ba như nhau"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Nhiệt độ thấp nhất là số nhỏ nhất."
+    ],
+    "worked_solution": "Viết cùng hai chữ số thập phân: \\(-18{,}25<-18{,}20<-18{,}05\\).",
+    "skill_ids": [
+      "so-thap-phan"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHVII_B28_CANONICAL.md",
+      "blob": "e78fbbbcfaf7e70adf34ecf29da52507d8431302",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHVII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 28, tab Kiến thức SGK, mục 2.2; làm lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHVII-B28-P02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Chọn tất cả các khẳng định đúng.",
+    "options": [
+      {
+        "id": "A",
+        "text": "\\(-2{,}30=-2{,}3\\)"
+      },
+      {
+        "id": "B",
+        "text": "\\(-0{,}15>0\\)"
+      },
+      {
+        "id": "C",
+        "text": "\\(0{,}09>0{,}1\\)"
+      },
+      {
+        "id": "D",
+        "text": "\\(-0{,}07>-0{,}7\\)"
+      }
+    ],
+    "answer_key": "A,D",
+    "hints": [
+      "Đưa về cùng số chữ số thập phân, xét dấu."
+    ],
+    "worked_solution": "A đúng vì thêm 0 cuối phần thập phân không đổi số. D đúng vì \\(-0{,}07>-0{,}70\\). B và C sai.",
+    "skill_ids": [
+      "so-thap-phan"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHVII_B28_CANONICAL.md",
+      "blob": "e78fbbbcfaf7e70adf34ecf29da52507d8431302",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHVII"
+    },
+    "interaction": {
+      "type": "MULTIPLE_CHOICE",
+      "correct_option_ids": [
+        "A",
+        "D"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 28, tab Kiến thức SGK, mục 2.2; làm lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHVII-B29-C01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Tính \\((-4{,}75)-(-2{,}6)\\).",
+    "options": [
+      {
+        "id": "A",
+        "text": "\\(2{,}15\\)"
+      },
+      {
+        "id": "B",
+        "text": "\\(-7{,}35\\)"
+      },
+      {
+        "id": "C",
+        "text": "\\(-2{,}15\\)"
+      },
+      {
+        "id": "D",
+        "text": "\\(7{,}35\\)"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Đổi phép trừ thành cộng số đối."
+    ],
+    "worked_solution": "\\(-4{,}75+2{,}60=-2{,}15\\).",
+    "skill_ids": [
+      "phep-tinh-so-thap-phan"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHVII_B29_CANONICAL.md",
+      "blob": "442bd6eed795437351d7e40b544733ebeefd85be",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHVII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 29, tab Kiến thức SGK, mục 2.1; làm lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHVII-B29-P01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Tính \\((-0{,}36)\\cdot(-0{,}25)\\).",
+    "options": [
+      {
+        "id": "A",
+        "text": "\\(-0{,}09\\)"
+      },
+      {
+        "id": "B",
+        "text": "\\(0{,}09\\)"
+      },
+      {
+        "id": "C",
+        "text": "\\(0{,}9\\)"
+      },
+      {
+        "id": "D",
+        "text": "\\(0{,}009\\)"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Cùng dấu cho tích dương; đếm tổng bốn chữ số thập phân."
+    ],
+    "worked_solution": "\\(36\\cdot25=900\\), chia \\(10000\\) được \\(0{,}09\\).",
+    "skill_ids": [
+      "phep-tinh-so-thap-phan"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHVII_B29_CANONICAL.md",
+      "blob": "442bd6eed795437351d7e40b544733ebeefd85be",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHVII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 29, tab Kiến thức SGK, mục 2.2; làm lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHVII-B29-P02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Tính \\((-7{,}56):0{,}18\\).",
+    "options": [
+      {
+        "id": "A",
+        "text": "\\(42\\)"
+      },
+      {
+        "id": "B",
+        "text": "\\(-4{,}2\\)"
+      },
+      {
+        "id": "C",
+        "text": "\\(-42\\)"
+      },
+      {
+        "id": "D",
+        "text": "\\(4{,}2\\)"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Dịch dấu phẩy của cả hai số hai hàng."
+    ],
+    "worked_solution": "Thương âm; \\(756:18=42\\), nên kết quả \\(-42\\).",
+    "skill_ids": [
+      "phep-tinh-so-thap-phan"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHVII_B29_CANONICAL.md",
+      "blob": "442bd6eed795437351d7e40b544733ebeefd85be",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHVII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 29, tab Kiến thức SGK, mục 2.3; làm lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHVII-B29-P03",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Tính hợp lí \\(3{,}6\\cdot2{,}4+3{,}6\\cdot0{,}6\\).",
+    "options": [
+      {
+        "id": "A",
+        "text": "\\(10{,}8\\)"
+      },
+      {
+        "id": "B",
+        "text": "\\(8{,}64\\)"
+      },
+      {
+        "id": "C",
+        "text": "\\(3{,}6\\)"
+      },
+      {
+        "id": "D",
+        "text": "\\(12{,}96\\)"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "Đặt thừa số chung 3,6."
+    ],
+    "worked_solution": "\\(3{,}6\\cdot(2{,}4+0{,}6)=3{,}6\\cdot3=10{,}8\\).",
+    "skill_ids": [
+      "phep-tinh-so-thap-phan"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHVII_B29_CANONICAL.md",
+      "blob": "442bd6eed795437351d7e40b544733ebeefd85be",
+      "heading": "§2.4",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHVII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 29, tab Kiến thức SGK, mục 2.4; làm lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHVII-B29-P04",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Tính nhẩm \\((-12{,}8):0{,}01\\).",
+    "options": [
+      {
+        "id": "A",
+        "text": "\\(-0{,}128\\)"
+      },
+      {
+        "id": "B",
+        "text": "\\(-128\\)"
+      },
+      {
+        "id": "C",
+        "text": "\\(-1280\\)"
+      },
+      {
+        "id": "D",
+        "text": "\\(1280\\)"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Chia cho 0,01 là nhân với 100."
+    ],
+    "worked_solution": "Dịch dấu phẩy sang phải hai hàng và giữ dấu âm: \\(-1280\\).",
+    "skill_ids": [
+      "phep-tinh-so-thap-phan"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHVII_B29_CANONICAL.md",
+      "blob": "442bd6eed795437351d7e40b544733ebeefd85be",
+      "heading": "§2.4",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHVII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 29, tab Kiến thức SGK, mục 2.4; làm lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHVII-B29-W01",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Một bình chứa \\(24{,}8\\) lít. Rót ra 7 chai, mỗi chai \\(1{,}2\\) lít, rồi thêm \\(3{,}6\\) lít. (a) Viết biểu thức lượng nước còn trong bình. (b) Tính chính xác. (c) Nếu tiếp tục rót đều vào chai \\(0{,}8\\) lít, được nhiều nhất bao nhiêu chai đầy, còn bao nhiêu nước?",
+    "answer_key": "\\(24{,}8-7\\cdot1{,}2+3{,}6=20\\) lít; 25 chai đầy, không dư.",
+    "worked_solution": "Lượng rót ra \\(7\\cdot1{,}2=8{,}4\\) lít. Sau khi thêm nước còn \\(24{,}8-8{,}4+3{,}6=20\\) lít. Số chai \\(20:0{,}8=25\\). Kiểm \\(25\\cdot0{,}8=20\\) lít, không dư.",
+    "rubric": [
+      {
+        "criterion": "Lập biểu thức đúng thứ tự.",
+        "points": 1
+      },
+      {
+        "criterion": "Tính đúng lượng rót ra và lượng còn lại 20 lít.",
+        "points": 1
+      },
+      {
+        "criterion": "Chia đúng ra 25 chai.",
+        "points": 1
+      },
+      {
+        "criterion": "Kiểm lượng nước, kết luận không dư.",
+        "points": 1
+      }
+    ],
+    "rubric_total": 4,
+    "skill_ids": [
+      "phep-tinh-so-thap-phan"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHVII_B29_CANONICAL.md",
+      "blob": "442bd6eed795437351d7e40b544733ebeefd85be",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHVII"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 29; chấp nhận cách giải khác đúng; rubric chỉ tự đối chiếu."
+  },
+  {
+    "item_id": "THCS-G6-CHVII-B30-C01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Làm tròn \\(-6{,}85\\) đến hàng phần mười.",
+    "options": [
+      {
+        "id": "A",
+        "text": "\\(-6{,}8\\)"
+      },
+      {
+        "id": "B",
+        "text": "\\(-6{,}9\\)"
+      },
+      {
+        "id": "C",
+        "text": "\\(-7\\)"
+      },
+      {
+        "id": "D",
+        "text": "\\(6{,}9\\)"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Làm tròn số đối dương rồi lấy số đối."
+    ],
+    "worked_solution": "\\(6{,}85\\approx6{,}9\\); vì vậy \\(-6{,}85\\approx-6{,}9\\).",
+    "skill_ids": [
+      "lam-tron"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHVII_B30_CANONICAL.md",
+      "blob": "1fa6d75a43b047d0fbd14836d9d47568e038f1af",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHVII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 30, tab Kiến thức SGK, mục 2.1; làm lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHVII-B30-P01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Làm tròn trực tiếp 29 958,3 đến hàng nghìn.",
+    "options": [
+      {
+        "id": "A",
+        "text": "29 000"
+      },
+      {
+        "id": "B",
+        "text": "29 960"
+      },
+      {
+        "id": "C",
+        "text": "30 000"
+      },
+      {
+        "id": "D",
+        "text": "29 900"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Xét chữ số hàng trăm, có nhớ sang hàng chục nghìn."
+    ],
+    "worked_solution": "Chữ số hàng trăm là 9, làm tròn lên 30 000.",
+    "skill_ids": [
+      "lam-tron"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHVII_B30_CANONICAL.md",
+      "blob": "1fa6d75a43b047d0fbd14836d9d47568e038f1af",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHVII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 30, tab Kiến thức SGK, mục 2.1; làm lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHVII-B30-P02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Làm tròn trực tiếp \\(4{,}549\\) đến hàng phần mười.",
+    "options": [
+      {
+        "id": "A",
+        "text": "\\(4{,}6\\)"
+      },
+      {
+        "id": "B",
+        "text": "\\(4{,}5\\)"
+      },
+      {
+        "id": "C",
+        "text": "\\(4{,}55\\)"
+      },
+      {
+        "id": "D",
+        "text": "\\(5\\)"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Xét chữ số hàng phần trăm của số ban đầu."
+    ],
+    "worked_solution": "Hàng phần trăm là 4 nên giữ 5 ở hàng phần mười: \\(4{,}5\\).",
+    "skill_ids": [
+      "lam-tron"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHVII_B30_CANONICAL.md",
+      "blob": "1fa6d75a43b047d0fbd14836d9d47568e038f1af",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHVII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 30, tab Kiến thức SGK, mục 2.1; làm lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHVII-B30-P03",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Một bạn có 100 000 đồng, định mua 6 món giá 15 600 đồng/món. Cách ước lượng nào đủ để kết luận chắc chắn đủ tiền?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Làm tròn xuống 15 000 đồng rồi nhân 6."
+      },
+      {
+        "id": "B",
+        "text": "Lấy giá mỗi món dưới 16 000 đồng, tổng dưới 96 000 đồng."
+      },
+      {
+        "id": "C",
+        "text": "Làm tròn lên 20 000 đồng, tổng 120 000 đồng nên chắc chắn thiếu."
+      },
+      {
+        "id": "D",
+        "text": "Chỉ cần thấy giá mỗi món nhỏ hơn 100 000 đồng."
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Muốn chứng minh đủ tiền, tìm một cận trên không vượt ngân sách."
+    ],
+    "worked_solution": "Mỗi món dưới 16 000 đồng; tổng dưới 96 000 đồng, nhỏ hơn ngân sách. Làm tròn xuống không tự bảo đảm đủ tiền; cận trên 120 000 không chứng minh thiếu.",
+    "skill_ids": [
+      "uoc-luong"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHVII_B30_CANONICAL.md",
+      "blob": "1fa6d75a43b047d0fbd14836d9d47568e038f1af",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHVII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 30, tab Kiến thức SGK, mục 2.2; làm lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHVII-B30-W01",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Một xe tải và hàng có tổng khối lượng \\(12{,}48\\) tấn. Cầu chỉ cho xe có khối lượng không quá 12 tấn đi qua. (a) Làm tròn tổng khối lượng đến hàng đơn vị. (b) Có được đi qua cầu không? Giải thích vì sao không dùng số đã làm tròn để quyết định. (c) Cần giảm ít nhất bao nhiêu kg để đạt giới hạn?",
+    "answer_key": "Làm tròn 12 tấn; không được qua; giảm ít nhất 480 kg.",
+    "worked_solution": "\\(12{,}48\\approx12\\) đến hàng đơn vị, nhưng khối lượng thực \\(12{,}48>12\\) nên vượt giới hạn. Chênh \\(0{,}48\\) tấn bằng 480 kg. Giảm đúng 480 kg thì đạt 12 tấn.",
+    "rubric": [
+      {
+        "criterion": "Làm tròn đúng.",
+        "points": 1
+      },
+      {
+        "criterion": "So sánh khối lượng thực với giới hạn.",
+        "points": 1
+      },
+      {
+        "criterion": "Tính đúng chênh lệch 0,48 tấn.",
+        "points": 1
+      },
+      {
+        "criterion": "Đổi đúng 480 kg và kết luận.",
+        "points": 1
+      }
+    ],
+    "rubric_total": 4,
+    "skill_ids": [
+      "uoc-luong"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHVII_B30_CANONICAL.md",
+      "blob": "1fa6d75a43b047d0fbd14836d9d47568e038f1af",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHVII"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 30; chấp nhận cách giải khác đúng; rubric chỉ tự đối chiếu."
+  },
+  {
+    "item_id": "THCS-G6-CHVII-B31-C01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Biết \\(35\\%\\) của một số bằng 21. Số đó là bao nhiêu?",
+    "options": [
+      {
+        "id": "A",
+        "text": "60"
+      },
+      {
+        "id": "B",
+        "text": "7,35"
+      },
+      {
+        "id": "C",
+        "text": "56"
+      },
+      {
+        "id": "D",
+        "text": "35"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "Biết phần và tỉ lệ, chia phần cho 0,35."
+    ],
+    "worked_solution": "\\(21:0{,}35=60\\); kiểm \\(60\\cdot0{,}35=21\\).",
+    "skill_ids": [
+      "bai-toan-phan-tram"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHVII_B31_CANONICAL.md",
+      "blob": "6618cc81effd45e2608191a0c0415f5d9dae2d7f",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHVII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 31, tab Kiến thức SGK, mục 2.2; làm lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHVII-B31-P01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Khối lượng 450 g bằng bao nhiêu phần trăm của 1,2 kg?",
+    "options": [
+      {
+        "id": "A",
+        "text": "37,5%"
+      },
+      {
+        "id": "B",
+        "text": "375%"
+      },
+      {
+        "id": "C",
+        "text": "0,375%"
+      },
+      {
+        "id": "D",
+        "text": "45%"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "Đổi 1,2 kg thành 1200 g."
+    ],
+    "worked_solution": "\\(450:1200\\cdot100\\%=37{,}5\\%\\).",
+    "skill_ids": [
+      "ti-so-phan-tram"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHVII_B31_CANONICAL.md",
+      "blob": "6618cc81effd45e2608191a0c0415f5d9dae2d7f",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHVII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 31, tab Kiến thức SGK, mục 2.1; làm lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHVII-B31-P02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Một mặt hàng có giá vốn 320 000 đồng, bán với giá 368 000 đồng. Lợi nhuận bằng bao nhiêu phần trăm giá vốn?",
+    "options": [
+      {
+        "id": "A",
+        "text": "12%"
+      },
+      {
+        "id": "B",
+        "text": "13%"
+      },
+      {
+        "id": "C",
+        "text": "15%"
+      },
+      {
+        "id": "D",
+        "text": "48%"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Lấy tiền lãi chia cho giá vốn, không chia cho giá bán."
+    ],
+    "worked_solution": "Lãi \\(368\\,000-320\\,000=48\\,000\\) đồng. Tỉ lệ \\(48\\,000:320\\,000\\cdot100\\%=15\\%\\).",
+    "skill_ids": [
+      "bai-toan-phan-tram"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHVII_B31_CANONICAL.md",
+      "blob": "6618cc81effd45e2608191a0c0415f5d9dae2d7f",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHVII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 31, tab Kiến thức SGK, mục 2.2; làm lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHVII-B31-W01",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Một gia đình gửi 40 triệu đồng trong đúng một năm theo bài toán giả định, lãi suất \\(5{,}5\\%\\)/năm, không có phí. Cuối năm dùng \\(25\\%\\) số tiền lãi để mua sách. (a) Tính tiền lãi. (b) Tính tiền mua sách. (c) Tính số tiền còn lại sau khi mua sách, gồm cả vốn.",
+    "answer_key": "Lãi 2 200 000 đồng; mua sách 550 000 đồng; còn 41 650 000 đồng.",
+    "worked_solution": "Lãi \\(40\\,000\\,000\\cdot0{,}055=2\\,200\\,000\\). Mua sách \\(2\\,200\\,000\\cdot0{,}25=550\\,000\\). Còn \\(40\\,000\\,000+2\\,200\\,000-550\\,000=41\\,650\\,000\\) đồng.",
+    "rubric": [
+      {
+        "criterion": "Tính đúng lãi năm.",
+        "points": 1
+      },
+      {
+        "criterion": "Dùng tiền lãi, không dùng tiền vốn để tính 25%.",
+        "points": 1
+      },
+      {
+        "criterion": "Tính đúng tiền sách.",
+        "points": 1
+      },
+      {
+        "criterion": "Tính đúng tiền còn lại và đơn vị.",
+        "points": 1
+      }
+    ],
+    "rubric_total": 4,
+    "skill_ids": [
+      "bai-toan-phan-tram"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHVII_B31_CANONICAL.md",
+      "blob": "6618cc81effd45e2608191a0c0415f5d9dae2d7f",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHVII"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 31; chấp nhận cách giải khác đúng; rubric chỉ tự đối chiếu."
+  },
+  {
+    "item_id": "THCS-G6-CHVII-B31-W02",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Một cửa hàng giảm \\(15\\%\\) giá niêm yết của chiếc bàn; người mua trả 680 000 đồng. (a) Tính giá niêm yết. (b) Tính số tiền giảm. (c) Nếu giá vốn là 640 000 đồng thì cửa hàng lãi bao nhiêu phần trăm giá vốn khi bán với giá đã giảm?",
+    "answer_key": "800 000 đồng; 120 000 đồng; \\(6{,}25\\%\\).",
+    "worked_solution": "Giá bán bằng \\(85\\%\\) giá niêm yết nên giá niêm yết \\(680\\,000:0{,}85=800\\,000\\). Giảm \\(800\\,000-680\\,000=120\\,000\\). Lợi nhuận \\(680\\,000-640\\,000=40\\,000\\), tỉ lệ \\(40\\,000:640\\,000\\cdot100\\%=6{,}25\\%\\).",
+    "rubric": [
+      {
+        "criterion": "Nhận ra giá bán bằng 85% giá niêm yết.",
+        "points": 1
+      },
+      {
+        "criterion": "Tính đúng 800 000 và 120 000 đồng.",
+        "points": 1
+      },
+      {
+        "criterion": "Tính đúng lợi nhuận 40 000 đồng.",
+        "points": 1
+      },
+      {
+        "criterion": "Lấy đúng giá vốn làm mốc, tính đúng 6,25%.",
+        "points": 1
+      }
+    ],
+    "rubric_total": 4,
+    "skill_ids": [
+      "bai-toan-phan-tram"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHVII_B31_CANONICAL.md",
+      "blob": "6618cc81effd45e2608191a0c0415f5d9dae2d7f",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHVII"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 31; chấp nhận cách giải khác đúng; rubric chỉ tự đối chiếu."
+  }
+]

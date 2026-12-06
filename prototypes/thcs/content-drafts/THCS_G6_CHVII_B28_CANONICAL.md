@@ -8,7 +8,7 @@
 
     ### 1.1. Từ phân số thập phân đến số thập phân
 
-    Một bình nước chứa \(\dfrac{125}{100}\) lít, nghĩa là 125 phần một phần trăm của một lít, hay \(1{,}25\) lít. Các phân số có mẫu là \(10,100,1000,\ldots\) giúp ta viết số thập phân hữu hạn bằng dấu phẩy.
+    Một bình nước chứa \(\dfrac{125}{100}\) lít, nghĩa là 125 phần, mỗi phần bằng một phần trăm lít, hay \(1{,}25\) lít. Các phân số có mẫu là \(10,100,1000,\ldots\) giúp ta viết số thập phân hữu hạn bằng dấu phẩy.
 
     Nếu một thợ lặn ở độ cao thấp hơn mực nước biển \(2{,}35\) m, ta biểu thị độ cao đó bằng \(-2{,}35\) m. Số này viết từ phân số \(\dfrac{-235}{100}\). Dấu âm chỉ vị trí so với mốc 0; độ sâu là \(2{,}35\) m, không phải độ dài âm.
 
