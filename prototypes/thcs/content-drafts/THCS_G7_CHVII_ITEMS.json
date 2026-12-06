@@ -1,0 +1,1935 @@
+[
+  {
+    "item_id": "THCS-G7-CHVII-B24-C01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Biểu thức nào có chứa biến?",
+    "options": [
+      {
+        "id": "A",
+        "text": "8−3"
+      },
+      {
+        "id": "B",
+        "text": "5·12"
+      },
+      {
+        "id": "C",
+        "text": "3x+2"
+      },
+      {
+        "id": "D",
+        "text": "7²+1"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Tìm chữ đại diện cho số."
+    ],
+    "worked_solution": "3x+2 chứa biến x; các biểu thức còn lại chỉ gồm số.",
+    "skill_ids": [
+      "tinh-gia-tri-bieu-thuc"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHVII_B24_CANONICAL.md",
+      "blob": "5dd93bce78dca55c2a0bfb1792571bee04f84fd3",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHVII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 24, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHVII-B24-C02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Biểu thức biểu thị bình phương tổng a và b là:",
+    "options": [
+      {
+        "id": "A",
+        "text": "a²+b"
+      },
+      {
+        "id": "B",
+        "text": "(a+b)²"
+      },
+      {
+        "id": "C",
+        "text": "a+b²"
+      },
+      {
+        "id": "D",
+        "text": "2(a+b)"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Bình phương cả tổng nên cần ngoặc."
+    ],
+    "worked_solution": "Tổng là a+b; bình phương tổng là (a+b)².",
+    "skill_ids": [
+      "tinh-gia-tri-bieu-thuc"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHVII_B24_CANONICAL.md",
+      "blob": "5dd93bce78dca55c2a0bfb1792571bee04f84fd3",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHVII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 24, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHVII-B24-P01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Tính 2x²−3x+1 tại x=−2.",
+    "options": [
+      {
+        "id": "A",
+        "text": "3"
+      },
+      {
+        "id": "B",
+        "text": "15"
+      },
+      {
+        "id": "C",
+        "text": "−1"
+      },
+      {
+        "id": "D",
+        "text": "−13"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Đặt −2 trong ngoặc khi bình phương."
+    ],
+    "worked_solution": "2·(−2)²−3·(−2)+1=8+6+1=15.",
+    "skill_ids": [
+      "tinh-gia-tri-bieu-thuc"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHVII_B24_CANONICAL.md",
+      "blob": "5dd93bce78dca55c2a0bfb1792571bee04f84fd3",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHVII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 24, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHVII-B24-P02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Tính ab−2b² khi a=−3,b=2.",
+    "options": [
+      {
+        "id": "A",
+        "text": "−14"
+      },
+      {
+        "id": "B",
+        "text": "−2"
+      },
+      {
+        "id": "C",
+        "text": "2"
+      },
+      {
+        "id": "D",
+        "text": "14"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "Tính tích ab và bình phương b trước."
+    ],
+    "worked_solution": "(−3)·2−2·2²=−6−8=−14.",
+    "skill_ids": [
+      "tinh-gia-tri-bieu-thuc"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHVII_B24_CANONICAL.md",
+      "blob": "5dd93bce78dca55c2a0bfb1792571bee04f84fd3",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHVII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 24, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHVII-B24-P03",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Biểu thức (x+2)/(x−4) không có giá trị tại:",
+    "options": [
+      {
+        "id": "A",
+        "text": "x=−2"
+      },
+      {
+        "id": "B",
+        "text": "x=0"
+      },
+      {
+        "id": "C",
+        "text": "x=2"
+      },
+      {
+        "id": "D",
+        "text": "x=4"
+      }
+    ],
+    "answer_key": "D",
+    "hints": [
+      "Tìm giá trị làm mẫu bằng 0."
+    ],
+    "worked_solution": "x=4 làm mẫu x−4=0, nên phép chia không có nghĩa.",
+    "skill_ids": [
+      "tinh-gia-tri-bieu-thuc"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHVII_B24_CANONICAL.md",
+      "blob": "5dd93bce78dca55c2a0bfb1792571bee04f84fd3",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHVII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "D"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 24, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHVII-B24-P04",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Một khu vườn hình chữ nhật dài (x+5) m, rộng x m, x>0. Chu vi là:",
+    "options": [
+      {
+        "id": "A",
+        "text": "2x+5 m"
+      },
+      {
+        "id": "B",
+        "text": "4x+10 m"
+      },
+      {
+        "id": "C",
+        "text": "x²+5x m"
+      },
+      {
+        "id": "D",
+        "text": "4x+5 m"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Chu vi bằng hai lần tổng chiều dài và rộng."
+    ],
+    "worked_solution": "2[(x+5)+x]=4x+10 m.",
+    "skill_ids": [
+      "tinh-gia-tri-bieu-thuc"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHVII_B24_CANONICAL.md",
+      "blob": "5dd93bce78dca55c2a0bfb1792571bee04f84fd3",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHVII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 24, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHVII-B24-W01",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Một cửa hàng bán vở giá 9 nghìn đồng/quyển và bút giá 4 nghìn đồng/chiếc. Khách mua x quyển vở, y chiếc bút và dùng phiếu giảm 5 nghìn đồng nếu tiền hàng ít nhất 20 nghìn đồng. (a) Viết tiền hàng trước và sau giảm trong trường hợp đủ điều kiện. (b) Tính số tiền phải trả với x=3,y=2. (c) Với x=1,y=1 có áp dụng biểu thức sau giảm không? Giải thích.",
+    "answer_key": "9x+4y; 9x+4y−5 khi đủ điều kiện; 30 nghìn; không áp dụng cho (1;1).",
+    "worked_solution": "Tiền hàng là 9x+4y (nghìn đồng), x,y nguyên không âm. Khi 9x+4y≥20 thì tiền trả là 9x+4y−5. Với (3;2): 27+8=35≥20 nên trả 30. Với (1;1): 13<20, không được giảm; trả 13 nghìn.",
+    "rubric": [
+      {
+        "criterion": "Viết biểu thức tiền hàng.",
+        "points": 1
+      },
+      {
+        "criterion": "Viết biểu thức giảm kèm điều kiện.",
+        "points": 1
+      },
+      {
+        "criterion": "Tính đúng trường hợp (3;2).",
+        "points": 1
+      },
+      {
+        "criterion": "Kiểm điều kiện trường hợp (1;1).",
+        "points": 1
+      }
+    ],
+    "rubric_total": 4,
+    "skill_ids": [
+      "tinh-gia-tri-bieu-thuc"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHVII_B24_CANONICAL.md",
+      "blob": "5dd93bce78dca55c2a0bfb1792571bee04f84fd3",
+      "heading": "§2.1–2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHVII"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 24; chấp nhận cách giải tương đương đúng; rubric chỉ để tự đối chiếu."
+  },
+  {
+    "item_id": "THCS-G7-CHVII-B25-C01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Đơn thức −5x⁴ có hệ số và bậc lần lượt là:",
+    "options": [
+      {
+        "id": "A",
+        "text": "5 và 4"
+      },
+      {
+        "id": "B",
+        "text": "−5 và 4"
+      },
+      {
+        "id": "C",
+        "text": "4 và −5"
+      },
+      {
+        "id": "D",
+        "text": "−5 và 5"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Hệ số gồm cả dấu; bậc là số mũ."
+    ],
+    "worked_solution": "Hệ số −5, bậc 4.",
+    "skill_ids": [
+      "nhan-biet-don-thuc"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHVII_B25_CANONICAL.md",
+      "blob": "6867cf406a760d3e11837c059f1519d882a2119c",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHVII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 25, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHVII-B25-C02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Đa thức 0 có bậc bằng bao nhiêu?",
+    "options": [
+      {
+        "id": "A",
+        "text": "0"
+      },
+      {
+        "id": "B",
+        "text": "1"
+      },
+      {
+        "id": "C",
+        "text": "−1"
+      },
+      {
+        "id": "D",
+        "text": "Không có bậc"
+      }
+    ],
+    "answer_key": "D",
+    "hints": [
+      "Phân biệt đa thức 0 với hằng số khác 0."
+    ],
+    "worked_solution": "Đa thức 0 không có bậc; hằng số khác 0 có bậc 0.",
+    "skill_ids": [
+      "he-so-bac"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHVII_B25_CANONICAL.md",
+      "blob": "6867cf406a760d3e11837c059f1519d882a2119c",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHVII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "D"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 25, mục 2.3; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHVII-B25-C03",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Số r là nghiệm của P(x) khi:",
+    "options": [
+      {
+        "id": "A",
+        "text": "P(r)=r"
+      },
+      {
+        "id": "B",
+        "text": "P(r)=1"
+      },
+      {
+        "id": "C",
+        "text": "P(r)=0"
+      },
+      {
+        "id": "D",
+        "text": "r luôn bằng 0"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Nghiệm làm giá trị đa thức bằng bao nhiêu?"
+    ],
+    "worked_solution": "Theo định nghĩa, r là nghiệm khi P(r)=0.",
+    "skill_ids": [
+      "tinh-gia-tri-bieu-thuc"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHVII_B25_CANONICAL.md",
+      "blob": "6867cf406a760d3e11837c059f1519d882a2119c",
+      "heading": "§2.4",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHVII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 25, mục 2.4; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHVII-B25-P01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Tích (−3x²)(−2x⁵) là:",
+    "options": [
+      {
+        "id": "A",
+        "text": "6x⁷"
+      },
+      {
+        "id": "B",
+        "text": "−6x⁷"
+      },
+      {
+        "id": "C",
+        "text": "6x¹⁰"
+      },
+      {
+        "id": "D",
+        "text": "−5x⁷"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "Nhân hệ số, cộng số mũ."
+    ],
+    "worked_solution": "(−3)(−2)=6, 2+5=7; tích 6x⁷.",
+    "skill_ids": [
+      "nhan-biet-don-thuc"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHVII_B25_CANONICAL.md",
+      "blob": "6867cf406a760d3e11837c059f1519d882a2119c",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHVII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 25, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHVII-B25-P02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Thu gọn 2x³−5x²−2x³+3x²−7.",
+    "options": [
+      {
+        "id": "A",
+        "text": "−2x²−7"
+      },
+      {
+        "id": "B",
+        "text": "4x³−2x²−7"
+      },
+      {
+        "id": "C",
+        "text": "−8x²−7"
+      },
+      {
+        "id": "D",
+        "text": "−2x²+7"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "Hai hạng tử bậc 3 triệt tiêu."
+    ],
+    "worked_solution": "(2−2)x³+(−5+3)x²−7=−2x²−7.",
+    "skill_ids": [
+      "thu-gon-da-thuc"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHVII_B25_CANONICAL.md",
+      "blob": "6867cf406a760d3e11837c059f1519d882a2119c",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHVII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 25, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHVII-B25-P03",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Đa thức bậc 3, hệ số cao nhất −4, hệ số bậc 2 bằng 0, hệ số bậc 1 bằng 6 và hệ số tự do −1 là:",
+    "options": [
+      {
+        "id": "A",
+        "text": "−4x³+6x−1"
+      },
+      {
+        "id": "B",
+        "text": "4x³+6x−1"
+      },
+      {
+        "id": "C",
+        "text": "−4x²+6x−1"
+      },
+      {
+        "id": "D",
+        "text": "−4x³+6x²−1"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "Xếp hệ số theo đúng bậc."
+    ],
+    "worked_solution": "−4x³+0x²+6x−1.",
+    "skill_ids": [
+      "he-so-bac"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHVII_B25_CANONICAL.md",
+      "blob": "6867cf406a760d3e11837c059f1519d882a2119c",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHVII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 25, mục 2.3; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHVII-B25-P04",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Cho P(x)=x²−4x+3. Trong −1,0,1,2, số nào là nghiệm?",
+    "options": [
+      {
+        "id": "A",
+        "text": "−1"
+      },
+      {
+        "id": "B",
+        "text": "0"
+      },
+      {
+        "id": "C",
+        "text": "1"
+      },
+      {
+        "id": "D",
+        "text": "2"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Thử từng giá trị."
+    ],
+    "worked_solution": "P(−1)=8, P(0)=3, P(1)=0, P(2)=−1; chỉ 1 trong các lựa chọn là nghiệm.",
+    "skill_ids": [
+      "tinh-gia-tri-bieu-thuc"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHVII_B25_CANONICAL.md",
+      "blob": "6867cf406a760d3e11837c059f1519d882a2119c",
+      "heading": "§2.4",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHVII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 25, mục 2.4; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHVII-B25-P05",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Đa thức x²+5 có bao nhiêu nghiệm thực?",
+    "options": [
+      {
+        "id": "A",
+        "text": "0"
+      },
+      {
+        "id": "B",
+        "text": "1"
+      },
+      {
+        "id": "C",
+        "text": "2"
+      },
+      {
+        "id": "D",
+        "text": "Vô số"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "Bình phương của số thực không âm."
+    ],
+    "worked_solution": "x²+5≥5>0 với mọi x thực, nên không có nghiệm thực.",
+    "skill_ids": [
+      "tinh-gia-tri-bieu-thuc"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHVII_B25_CANONICAL.md",
+      "blob": "6867cf406a760d3e11837c059f1519d882a2119c",
+      "heading": "§2.4",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHVII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 25, mục 2.4; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHVII-B25-W01",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Cho P(x)=4x⁴−2x²+5x−4x⁴+3x²−5x−9. (a) Thu gọn, sắp xếp. (b) Tìm bậc, hệ số cao nhất, hệ số tự do. (c) Tính P(−3), P(0), P(3). (d) Chỉ ra nghiệm trong ba số đã xét.",
+    "answer_key": "P=x²−9; bậc 2, hệ số cao nhất 1, tự do −9; P(−3)=0,P(0)=−9,P(3)=0; nghiệm −3,3.",
+    "worked_solution": "Nhóm cùng bậc: (4−4)x⁴+(−2+3)x²+(5−5)x−9=x²−9. Bậc 2, hệ số cao nhất 1, tự do −9. Thay lần lượt −3,0,3 được 0,−9,0. Vì vậy −3 và 3 là nghiệm.",
+    "rubric": [
+      {
+        "criterion": "Thu gọn đúng.",
+        "points": 1
+      },
+      {
+        "criterion": "Xác định đủ bậc và hệ số.",
+        "points": 1
+      },
+      {
+        "criterion": "Tính đúng ba giá trị.",
+        "points": 1
+      },
+      {
+        "criterion": "Nêu đúng nghiệm dựa trên giá trị 0.",
+        "points": 1
+      }
+    ],
+    "rubric_total": 4,
+    "skill_ids": [
+      "thu-gon-da-thuc",
+      "he-so-bac",
+      "tinh-gia-tri-bieu-thuc"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHVII_B25_CANONICAL.md",
+      "blob": "6867cf406a760d3e11837c059f1519d882a2119c",
+      "heading": "§2.2–2.4",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHVII"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 25; chấp nhận cách giải tương đương đúng; rubric chỉ để tự đối chiếu."
+  },
+  {
+    "item_id": "THCS-G7-CHVII-B26-C01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Đa thức đối của 3x²−2x+5 là:",
+    "options": [
+      {
+        "id": "A",
+        "text": "−3x²−2x+5"
+      },
+      {
+        "id": "B",
+        "text": "−3x²+2x−5"
+      },
+      {
+        "id": "C",
+        "text": "3x²+2x−5"
+      },
+      {
+        "id": "D",
+        "text": "−3x²+2x+5"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Đổi dấu mọi hạng tử."
+    ],
+    "worked_solution": "−(3x²−2x+5)=−3x²+2x−5.",
+    "skill_ids": [
+      "cong-tru-da-thuc"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHVII_B26_CANONICAL.md",
+      "blob": "4913777f733d4fbc55e557bf8ed4b40f13936fb6",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHVII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 26, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHVII-B26-C02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Khi đặt tính dọc, hạng tử 5x³ phải thẳng cột với:",
+    "options": [
+      {
+        "id": "A",
+        "text": "2x²"
+      },
+      {
+        "id": "B",
+        "text": "−7x"
+      },
+      {
+        "id": "C",
+        "text": "−2x³"
+      },
+      {
+        "id": "D",
+        "text": "5"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Xếp theo cùng số mũ."
+    ],
+    "worked_solution": "5x³ và −2x³ cùng bậc 3.",
+    "skill_ids": [
+      "cong-tru-da-thuc"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHVII_B26_CANONICAL.md",
+      "blob": "4913777f733d4fbc55e557bf8ed4b40f13936fb6",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHVII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 26, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHVII-B26-P01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "(4x³−2x+3)−(x³+5x²−2) bằng:",
+    "options": [
+      {
+        "id": "A",
+        "text": "3x³−5x²−2x+5"
+      },
+      {
+        "id": "B",
+        "text": "3x³+5x²−2x+1"
+      },
+      {
+        "id": "C",
+        "text": "5x³−5x²−2x+5"
+      },
+      {
+        "id": "D",
+        "text": "3x³−5x²−2x+1"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "Đổi dấu cả ba hạng tử trong ngoặc thứ hai."
+    ],
+    "worked_solution": "4x³−2x+3−x³−5x²+2=3x³−5x²−2x+5.",
+    "skill_ids": [
+      "cong-tru-da-thuc"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHVII_B26_CANONICAL.md",
+      "blob": "4913777f733d4fbc55e557bf8ed4b40f13936fb6",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHVII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 26, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHVII-B26-P02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Tính (x²−3x+1)+(2x³+4)+(−x²+3x−1).",
+    "options": [
+      {
+        "id": "A",
+        "text": "2x³+4"
+      },
+      {
+        "id": "B",
+        "text": "2x³+2x²+4"
+      },
+      {
+        "id": "C",
+        "text": "2x³+6x+4"
+      },
+      {
+        "id": "D",
+        "text": "0"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "Nhóm hai đa thức đối nhau."
+    ],
+    "worked_solution": "Đa thức thứ nhất và thứ ba có tổng 0; còn 2x³+4.",
+    "skill_ids": [
+      "cong-tru-da-thuc"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHVII_B26_CANONICAL.md",
+      "blob": "4913777f733d4fbc55e557bf8ed4b40f13936fb6",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHVII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 26, mục 2.3; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHVII-B26-P03",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Tìm X biết (2x²+x−1)+X=5x²−3.",
+    "options": [
+      {
+        "id": "A",
+        "text": "3x²−x−2"
+      },
+      {
+        "id": "B",
+        "text": "7x²+x−4"
+      },
+      {
+        "id": "C",
+        "text": "3x²+x−4"
+      },
+      {
+        "id": "D",
+        "text": "3x²−x+2"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "Lấy tổng trừ đa thức đã biết."
+    ],
+    "worked_solution": "X=5x²−3−(2x²+x−1)=3x²−x−2.",
+    "skill_ids": [
+      "cong-tru-da-thuc"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHVII_B26_CANONICAL.md",
+      "blob": "4913777f733d4fbc55e557bf8ed4b40f13936fb6",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHVII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 26, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHVII-B26-P04",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Bậc của hiệu (7x⁵+x²)−(7x⁵−3x²+1) là:",
+    "options": [
+      {
+        "id": "A",
+        "text": "5"
+      },
+      {
+        "id": "B",
+        "text": "4"
+      },
+      {
+        "id": "C",
+        "text": "2"
+      },
+      {
+        "id": "D",
+        "text": "0"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Thu gọn rồi mới đọc bậc."
+    ],
+    "worked_solution": "Hiệu bằng 4x²−1, bậc 2.",
+    "skill_ids": [
+      "he-so-bac"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHVII_B26_CANONICAL.md",
+      "blob": "4913777f733d4fbc55e557bf8ed4b40f13936fb6",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHVII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 26, mục 2.3; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHVII-B26-W01",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Cho A=2x³−x²+4 và B=−2x³+3x−5. (a) Tính A+B. (b) Tính A−B bằng cách đặt tính theo cột. (c) Xác định bậc hai kết quả. (d) Tìm C sao cho A−C=B và giải thích.",
+    "answer_key": "A+B=−x²+3x−1; A−B=4x³−x²−3x+9; bậc 2 và 3; C=A−B.",
+    "worked_solution": "Cộng các hệ số theo bậc 3,2,1,0: 0,−1,3,−1. Khi trừ, hàng A có hệ số (2,−1,0,4), hàng B (−2,0,3,−5), hiệu (4,−1,−3,9). Bậc lần lượt 2,3. Vì A−C=B nên C=A−B=4x³−x²−3x+9; kiểm bằng trừ lại.",
+    "rubric": [
+      {
+        "criterion": "Tổng đúng.",
+        "points": 1
+      },
+      {
+        "criterion": "Đặt cột đúng và hiệu đúng.",
+        "points": 1
+      },
+      {
+        "criterion": "Bậc hai kết quả đúng.",
+        "points": 1
+      },
+      {
+        "criterion": "Tìm C và kiểm quan hệ.",
+        "points": 1
+      }
+    ],
+    "rubric_total": 4,
+    "skill_ids": [
+      "cong-tru-da-thuc",
+      "he-so-bac"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHVII_B26_CANONICAL.md",
+      "blob": "4913777f733d4fbc55e557bf8ed4b40f13936fb6",
+      "heading": "§2.1–2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHVII"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 26; chấp nhận cách giải tương đương đúng; rubric chỉ để tự đối chiếu."
+  },
+  {
+    "item_id": "THCS-G7-CHVII-B27-C01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Khai triển 4x(2x²−3x+1).",
+    "options": [
+      {
+        "id": "A",
+        "text": "8x³−12x²+4x"
+      },
+      {
+        "id": "B",
+        "text": "8x³−3x+1"
+      },
+      {
+        "id": "C",
+        "text": "8x²−12x+4"
+      },
+      {
+        "id": "D",
+        "text": "8x³+12x²+4x"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "Nhân 4x với từng hạng tử."
+    ],
+    "worked_solution": "4x·2x²=8x³; 4x·(−3x)=−12x²; 4x·1=4x.",
+    "skill_ids": [
+      "tinh-phan-phoi"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHVII_B27_CANONICAL.md",
+      "blob": "52bea07dd6d9450f4a1ca70898dace4fb9745a91",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHVII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 27, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHVII-B27-C02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Hai đa thức khác 0 có bậc 2 và 4. Tích có bậc:",
+    "options": [
+      {
+        "id": "A",
+        "text": "2"
+      },
+      {
+        "id": "B",
+        "text": "4"
+      },
+      {
+        "id": "C",
+        "text": "6"
+      },
+      {
+        "id": "D",
+        "text": "8"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Bậc tích bằng tổng bậc."
+    ],
+    "worked_solution": "2+4=6.",
+    "skill_ids": [
+      "he-so-bac"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHVII_B27_CANONICAL.md",
+      "blob": "52bea07dd6d9450f4a1ca70898dace4fb9745a91",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHVII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 27, mục 2.3; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHVII-B27-P01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Khai triển (3x−2)(x+5).",
+    "options": [
+      {
+        "id": "A",
+        "text": "3x²+13x−10"
+      },
+      {
+        "id": "B",
+        "text": "3x²+17x−10"
+      },
+      {
+        "id": "C",
+        "text": "3x²−10"
+      },
+      {
+        "id": "D",
+        "text": "3x²+13x+10"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "Nhân bốn cặp rồi thu gọn."
+    ],
+    "worked_solution": "3x²+15x−2x−10=3x²+13x−10.",
+    "skill_ids": [
+      "nhan-bieu-thuc"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHVII_B27_CANONICAL.md",
+      "blob": "52bea07dd6d9450f4a1ca70898dace4fb9745a91",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHVII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 27, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHVII-B27-P02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Tích (x²+2x−1)(x−3) bằng:",
+    "options": [
+      {
+        "id": "A",
+        "text": "x³−x²−7x+3"
+      },
+      {
+        "id": "B",
+        "text": "x³+5x²−7x+3"
+      },
+      {
+        "id": "C",
+        "text": "x³−x²+5x−3"
+      },
+      {
+        "id": "D",
+        "text": "x³−x²−7x−3"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "Nhân với x và −3 riêng, sau đó cộng."
+    ],
+    "worked_solution": "x³+2x²−x−3x²−6x+3=x³−x²−7x+3.",
+    "skill_ids": [
+      "nhan-bieu-thuc"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHVII_B27_CANONICAL.md",
+      "blob": "52bea07dd6d9450f4a1ca70898dace4fb9745a91",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHVII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 27, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHVII-B27-P03",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Thu gọn (2x+1)(x+4)−(2x+1)(x−2).",
+    "options": [
+      {
+        "id": "A",
+        "text": "12x+6"
+      },
+      {
+        "id": "B",
+        "text": "12x−6"
+      },
+      {
+        "id": "C",
+        "text": "2x²+6"
+      },
+      {
+        "id": "D",
+        "text": "6x+12"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "Đưa thừa số chung 2x+1 ra ngoài nhờ phân phối."
+    ],
+    "worked_solution": "(2x+1)[(x+4)−(x−2)]=6(2x+1)=12x+6.",
+    "skill_ids": [
+      "tinh-phan-phoi"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHVII_B27_CANONICAL.md",
+      "blob": "52bea07dd6d9450f4a1ca70898dace4fb9745a91",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHVII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 27, mục 2.3; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHVII-B27-P04",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Diện tích hình chữ nhật dài (3x+1) cm, rộng (x+2) cm, x>0, là:",
+    "options": [
+      {
+        "id": "A",
+        "text": "3x²+7x+2 cm²"
+      },
+      {
+        "id": "B",
+        "text": "3x²+5x+2 cm²"
+      },
+      {
+        "id": "C",
+        "text": "4x+3 cm²"
+      },
+      {
+        "id": "D",
+        "text": "3x²+7x+1 cm²"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "Nhân hai kích thước."
+    ],
+    "worked_solution": "(3x+1)(x+2)=3x²+6x+x+2=3x²+7x+2.",
+    "skill_ids": [
+      "nhan-bieu-thuc"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHVII_B27_CANONICAL.md",
+      "blob": "52bea07dd6d9450f4a1ca70898dace4fb9745a91",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHVII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 27, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHVII-B27-W01",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Cho F(x)=(2x−1)(x²+3x+2)−x(2x²+5x−4). (a) Khai triển từng tích. (b) Thu gọn F. (c) Tính F(−2). (d) Kiểm bằng cách thay −2 vào biểu thức ban đầu.",
+    "answer_key": "Tích đầu 2x³+5x²+x−2; tích sau 2x³+5x²−4x; F=5x−2; F(−2)=−12.",
+    "worked_solution": "Tích đầu bằng 2x³+6x²+4x−x²−3x−2=2x³+5x²+x−2. Tích sau 2x³+5x²−4x. Lấy hiệu được 5x−2. F(−2)=−12. Thay vào biểu thức ban đầu: (−5)(4−6+2)−(−2)(8−10−4)=0−12=−12.",
+    "rubric": [
+      {
+        "criterion": "Khai triển đúng tích đầu.",
+        "points": 1
+      },
+      {
+        "criterion": "Khai triển tích sau và trừ đúng.",
+        "points": 1
+      },
+      {
+        "criterion": "Tính đúng F(−2).",
+        "points": 1
+      },
+      {
+        "criterion": "Kiểm trực tiếp biểu thức ban đầu.",
+        "points": 1
+      }
+    ],
+    "rubric_total": 4,
+    "skill_ids": [
+      "nhan-bieu-thuc",
+      "tinh-phan-phoi",
+      "cong-tru-da-thuc",
+      "tinh-gia-tri-bieu-thuc"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHVII_B27_CANONICAL.md",
+      "blob": "52bea07dd6d9450f4a1ca70898dace4fb9745a91",
+      "heading": "§2.1–2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHVII"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 27; chấp nhận cách giải tương đương đúng; rubric chỉ để tự đối chiếu."
+  },
+  {
+    "item_id": "THCS-G7-CHVII-B28-C01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Thương của (−18x⁷):(6x³) trong phép chia đa thức là:",
+    "options": [
+      {
+        "id": "A",
+        "text": "−3x⁴"
+      },
+      {
+        "id": "B",
+        "text": "3x⁴"
+      },
+      {
+        "id": "C",
+        "text": "−3x¹⁰"
+      },
+      {
+        "id": "D",
+        "text": "−12x⁴"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "Chia hệ số và trừ số mũ."
+    ],
+    "worked_solution": "−18/6=−3, 7−3=4, nên thương −3x⁴.",
+    "skill_ids": [
+      "chia-da-thuc-mot-bien"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHVII_B28_CANONICAL.md",
+      "blob": "34f4ba385d58d8f8521919582c578247ddba35e1",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHVII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 28, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHVII-B28-C02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Chia A cho B với B là đa thức khác 0. Điều kiện về dư R là:",
+    "options": [
+      {
+        "id": "A",
+        "text": "R luôn khác 0"
+      },
+      {
+        "id": "B",
+        "text": "R=0 hoặc bậc R nhỏ hơn bậc B"
+      },
+      {
+        "id": "C",
+        "text": "Bậc R luôn bằng bậc B"
+      },
+      {
+        "id": "D",
+        "text": "R luôn có bậc lớn hơn B"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Phép chia dừng khi không còn chia được hạng tử cao nhất."
+    ],
+    "worked_solution": "R=0 hoặc bậc R nhỏ hơn bậc B.",
+    "skill_ids": [
+      "chia-da-thuc-mot-bien"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHVII_B28_CANONICAL.md",
+      "blob": "34f4ba385d58d8f8521919582c578247ddba35e1",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHVII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 28, mục 2.3; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHVII-B28-C03",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Đa thức chia nào không được phép dùng?",
+    "options": [
+      {
+        "id": "A",
+        "text": "x"
+      },
+      {
+        "id": "B",
+        "text": "x−2"
+      },
+      {
+        "id": "C",
+        "text": "−3"
+      },
+      {
+        "id": "D",
+        "text": "0"
+      }
+    ],
+    "answer_key": "D",
+    "hints": [
+      "B khác đa thức 0 không có nghĩa B(x) không bao giờ bằng 0."
+    ],
+    "worked_solution": "Chỉ đa thức 0 bị cấm trong phép chia đa thức.",
+    "skill_ids": [
+      "chia-da-thuc-mot-bien"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHVII_B28_CANONICAL.md",
+      "blob": "34f4ba385d58d8f8521919582c578247ddba35e1",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHVII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "D"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 28, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHVII-B28-P01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Thương của (15x⁴−10x³+5x):(5x) là:",
+    "options": [
+      {
+        "id": "A",
+        "text": "3x³−2x²+1"
+      },
+      {
+        "id": "B",
+        "text": "3x³−2x²"
+      },
+      {
+        "id": "C",
+        "text": "3x³−2x+1"
+      },
+      {
+        "id": "D",
+        "text": "3x⁴−2x³+1"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "Chia từng hạng tử."
+    ],
+    "worked_solution": "15x⁴:5x=3x³; −10x³:5x=−2x²; 5x:5x=1.",
+    "skill_ids": [
+      "chia-da-thuc-mot-bien"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHVII_B28_CANONICAL.md",
+      "blob": "34f4ba385d58d8f8521919582c578247ddba35e1",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHVII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 28, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHVII-B28-P02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Chia x³−x²−6x cho x−3, thương và dư là:",
+    "options": [
+      {
+        "id": "A",
+        "text": "x²+2x; dư 0"
+      },
+      {
+        "id": "B",
+        "text": "x²−2x; dư 0"
+      },
+      {
+        "id": "C",
+        "text": "x²+2x; dư 6"
+      },
+      {
+        "id": "D",
+        "text": "x²−x−6; dư 0"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "Chia hạng tử cao nhất; nhân lại và trừ."
+    ],
+    "worked_solution": "Hạng tử đầu x², dư tạm 2x²−6x; tiếp 2x, dư 0. Kiểm (x−3)(x²+2x)=x³−x²−6x.",
+    "skill_ids": [
+      "chia-da-thuc-mot-bien"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHVII_B28_CANONICAL.md",
+      "blob": "34f4ba385d58d8f8521919582c578247ddba35e1",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHVII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 28, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHVII-B28-P03",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Chia 2x³+3x+1 cho x²+2. Kết quả nào đúng?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Q=2x, R=−x+1"
+      },
+      {
+        "id": "B",
+        "text": "Q=2x, R=3x+1"
+      },
+      {
+        "id": "C",
+        "text": "Q=2x+1, R=−x"
+      },
+      {
+        "id": "D",
+        "text": "Q=2x, R=x+1"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "Nhân 2x với x²+2 rồi trừ."
+    ],
+    "worked_solution": "2x³+3x+1−(2x³+4x)=−x+1; bậc dư 1 nhỏ hơn 2.",
+    "skill_ids": [
+      "chia-da-thuc-mot-bien"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHVII_B28_CANONICAL.md",
+      "blob": "34f4ba385d58d8f8521919582c578247ddba35e1",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHVII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 28, mục 2.3; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHVII-B28-P04",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Chia x−7 cho x³+1, thương Q và dư R là:",
+    "options": [
+      {
+        "id": "A",
+        "text": "Q=0, R=x−7"
+      },
+      {
+        "id": "B",
+        "text": "Q=x−7, R=0"
+      },
+      {
+        "id": "C",
+        "text": "Q=1, R=−7"
+      },
+      {
+        "id": "D",
+        "text": "Q=0, R=0"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "So bậc của số bị chia và số chia."
+    ],
+    "worked_solution": "Bậc 1<3 nên Q=0,R=x−7.",
+    "skill_ids": [
+      "chia-da-thuc-mot-bien"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHVII_B28_CANONICAL.md",
+      "blob": "34f4ba385d58d8f8521919582c578247ddba35e1",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHVII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 28, mục 2.3; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHVII-B28-P05",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Biết P(x)=(x−5)(x²+2). Số nào chắc chắn là nghiệm của P?",
+    "options": [
+      {
+        "id": "A",
+        "text": "−5"
+      },
+      {
+        "id": "B",
+        "text": "2"
+      },
+      {
+        "id": "C",
+        "text": "0"
+      },
+      {
+        "id": "D",
+        "text": "5"
+      }
+    ],
+    "answer_key": "D",
+    "hints": [
+      "Thay giá trị làm thừa số x−5 bằng 0."
+    ],
+    "worked_solution": "P(5)=0·(25+2)=0.",
+    "skill_ids": [
+      "tinh-gia-tri-bieu-thuc"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHVII_B28_CANONICAL.md",
+      "blob": "34f4ba385d58d8f8521919582c578247ddba35e1",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHVII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "D"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 28, mục 2.3; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHVII-B28-W01",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Chia A=3x⁴−2x³+5x−7 cho B=x²−x+2. (a) Sắp xếp, chừa cột bậc khuyết. (b) Thực hiện phép chia và tìm Q,R. (c) Kiểm lại A=BQ+R và điều kiện của dư.",
+    "answer_key": "Q=3x²+x−5; R=−2x+3.",
+    "worked_solution": "Chia 3x⁴ cho x² được 3x²; trừ 3x⁴−3x³+6x² còn x³−6x²+5x−7. Chia x³ cho x² được x; trừ x³−x²+2x còn −5x²+3x−7. Chia −5x² cho x² được −5; trừ −5x²+5x−10 còn −2x+3. Vậy Q=3x²+x−5, R=−2x+3, bậc dư 1<2. BQ=3x⁴−2x³+7x−10; cộng R được A.",
+    "rubric": [
+      {
+        "criterion": "Sắp xếp và chừa đúng cột x².",
+        "points": 1
+      },
+      {
+        "criterion": "Ba hạng tử thương đúng và các bước trừ hợp lệ.",
+        "points": 1
+      },
+      {
+        "criterion": "Dư đúng và điều kiện bậc.",
+        "points": 1
+      },
+      {
+        "criterion": "Kiểm A=BQ+R.",
+        "points": 1
+      }
+    ],
+    "rubric_total": 4,
+    "skill_ids": [
+      "chia-da-thuc-mot-bien",
+      "nhan-bieu-thuc"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHVII_B28_CANONICAL.md",
+      "blob": "34f4ba385d58d8f8521919582c578247ddba35e1",
+      "heading": "§2.1–2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHVII"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 28; chấp nhận cách giải tương đương đúng; rubric chỉ để tự đối chiếu."
+  },
+  {
+    "item_id": "THCS-G7-CHVII-B28-W02",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Cho P(x)=2x³−7x²+5x. (a) Chia P cho x−1. (b) Kiểm x=1 là nghiệm. (c) Có đa thức T để P=(x−2)T không? Giải thích bằng cách tính P(2).",
+    "answer_key": "Q=2x²−5x, R=0; 1 là nghiệm; không có T vì P(2)=−2.",
+    "worked_solution": "Chia 2x³ cho x được 2x², trừ 2x³−2x² còn −5x²+5x; tiếp −5x, trừ −5x²+5x còn 0. P=(x−1)(2x²−5x) nên P(1)=0. P(2)=16−28+10=−2. Nếu P=(x−2)T thì P(2)=0, mâu thuẫn, nên không có T.",
+    "rubric": [
+      {
+        "criterion": "Thực hiện chia đúng.",
+        "points": 1
+      },
+      {
+        "criterion": "Kết luận thương/dư.",
+        "points": 1
+      },
+      {
+        "criterion": "Giải thích nghiệm 1.",
+        "points": 1
+      },
+      {
+        "criterion": "Tính P(2) và bác bỏ bằng mâu thuẫn.",
+        "points": 1
+      }
+    ],
+    "rubric_total": 4,
+    "skill_ids": [
+      "chia-da-thuc-mot-bien",
+      "nhan-bieu-thuc",
+      "tinh-gia-tri-bieu-thuc"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHVII_B28_CANONICAL.md",
+      "blob": "34f4ba385d58d8f8521919582c578247ddba35e1",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHVII"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 28; chấp nhận cách giải tương đương đúng; rubric chỉ để tự đối chiếu."
+  }
+]
