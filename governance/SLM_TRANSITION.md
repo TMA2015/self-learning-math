@@ -61,6 +61,25 @@ Mục lục bản KNTT do NXB Giáo dục Việt Nam cung cấp (kiểm trực t
 
 SBT: các trang chi tiết sách của NXB có mục Bài mẫu SBT; chưa xác minh bộ SBT đầy đủ 8 tập. Nguồn SBT toàn văn phải được chốt theo đúng lớp/tập trước lô bài cần dùng; không suy Bài mẫu là toàn văn. Chưa đọc kiểm toàn bộ kiến thức 151 bài hoặc cấp PASS học thuật. Không đăng nguồn riêng tư lên repository.
 
+## Kiểm kê định lượng nguồn THCS hiện hành — bước 1
+
+Snapshot main 8f6a5b1, gh-pages 0c299cc6: cây đầy đủ, 364/364 blob curriculum/practice/assessment/written-exercises khớp. Đọc 25 trang bai-tap, 25 tu-kiem-tra, loader và tất cả 24 manifest được route tham chiếu; đọc 124 chunk nguồn, kiểm số lượng, ID và version (không suy PASS học thuật). CĐ01 là bản đồ, không có Practice bank; CĐ22 giữ THPT-Bridge.
+
+| Nguồn | Số lượng | Kết quả kiểm kê |
+|---|---:|---|
+| Kiến thức/Luyện tập/Tự kiểm tra CĐ | 25/25 mỗi loại | Giữ nguồn, chuẩn hóa UI sau |
+| Core | 23 workspace, 130 thẻ hiển thị | 473/473 micro ID được tham chiếu đúng; CĐ20 có overlay v2 10 thẻ/29 câu, giữ 5 thẻ legacy read-only |
+| Practice | 24 manifest, 124 chunk, 3.174 item | Tất cả count khớp; ID không thiếu/trùng, namespace tách biệt; phiên bản manifest không đồng nghĩa version chunk (1–6) |
+| Readiness công khai | 21 assessment v1, 237 item | ID không thiếu/trùng; 4 trang không dùng engine Readiness: CĐ01/22/24/25 |
+| Written | 87 item, 22 CĐ | 87 ID duy nhất, trạng thái APPROVED đã lưu; 38 item có 39 KNTT placements; 5 item có figure_uri; schema catalog 1.0.0, không có version riêng từng item |
+| Anchor | 11 entry, 10 đại diện | Catalog tham chiếu nội dung/đề thi, không cộng như 11 câu mới |
+| Luyện tập hỗn hợp lớp 6 | 10 ID qua 6 nguồn/8 nhóm | Hai danh sách nội bộ khớp; không cộng như ngân hàng mới |
+| Đề CĐ25 | 3 đề, 35 vị trí câu | Giữ exam engine/đề/đáp án; chưa xác định trùng nội dung với kho |
+
+Practice CĐ02–25 theo thứ tự: 149, 126, 142, 120, 120, 121, 132, 129, 120, 132, 123, 156, 140, 124, 120, 132, 132, 147, 195, 134, 120, 120, 120, 120. Manifest trực tiếp CĐ02–03 v4; auto-loader CĐ04 v6, CĐ21 v2, các CĐ05–20 và 22–25 v1. 31 manifest trên cây, 24 hiện hành, 7 không được tuyến Luyện tập hiện tại chọn; không xóa nếu consumer khác/lịch sử chưa kiểm. 232/3.174 item có kntt_placements hoặc curriculum.grades ngay trong record, không đồng nghĩa 232 có placement bài học chính xác; phần còn lại có thể có mapping ngoài record. Không dùng số lượng để suy thiếu bài hay yêu cầu viết thêm.
+
+Nguồn: `docs/assets/data/practice/`, `curriculum/topic*-learning-workspace.json`, `curriculum/topic20-core-display-v2.json`, `assessment/*-core-v1.json`, `written-exercises/written-exercise-library-v1.json`, `anchors/anchor-catalog-v1.json`, `class-mixed/g6-pilot-v1.json`, `exams/topic25-exams-v1.json` dưới docs/assets/data; route `docs/kien-thuc/`, `practice-auto-loader.js`, `topic-workspace-v1.js`. Các bản assessment candidate, nội dung giấy legacy và đối chiếu trùng đề khác ID không được cộng vào 3.174+473+237+87=3.971 record có ID của bốn nguồn trên. Chưa lập crosswalk đầy đủ ở mức từng item ↔ từng bài SGK; thực hiện placement theo lô bài khi soạn và rà trùng nội dung khi gom kho chung. Không copy câu, đổi ID, scoring, version hoặc truy cập dữ liệu học sinh. Giữ ranh giới các nguồn Readiness, không chuyển câu private/candidate sang Tự kiểm tra.
+
 ## Thứ tự nâng cấp THCS — Owner chốt 06/12/2026
 
 Bước 0 đã được Owner chấp thuận trong cuộc trao đổi đánh giá kế hoạch ngày 06/12/2026; quyết định và nhiệm vụ kế tiếp được ghi tại [Issue #1166](https://github.com/TMA2015/self-learning-math/issues/1166). Bảo toàn THPT 1.0; không suy phê duyệt kế hoạch thành quyền merge/deploy hoặc quyền thay đổi dữ liệu.
