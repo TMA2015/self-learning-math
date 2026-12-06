@@ -1,0 +1,872 @@
+[
+  {
+    "item_id": "THCS-G7-CHVIII-B29-C01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Gieo một xúc xắc thông thường. Phát biểu nào mô tả một biến cố cần xét?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Việc cầm xúc xắc để gieo"
+      },
+      {
+        "id": "B",
+        "text": "Thực hiện thao tác gieo một lần"
+      },
+      {
+        "id": "C",
+        "text": "Số chấm xuất hiện chia hết cho 3"
+      },
+      {
+        "id": "D",
+        "text": "Ghi chép các kết quả sau khi gieo"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Tìm sự kiện có thể xảy ra hoặc không khi gieo."
+    ],
+    "worked_solution": "Số chấm chia hết cho 3 là một sự kiện xảy ra ở mặt 3 hoặc 6; ba lựa chọn khác mô tả thao tác.",
+    "skill_ids": [
+      "bien-co"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHVIII_B29_CANONICAL.md",
+      "blob": "3f68d63fda548980b48f64c0732bd25d64bea226",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHVIII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 29, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHVIII-B29-C02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Một hộp chỉ chứa 99 thẻ màu cam và 1 thẻ màu tím; mỗi thẻ đều có thể được lấy. Lấy một thẻ. Biến cố lấy thẻ cam là:",
+    "options": [
+      {
+        "id": "A",
+        "text": "Chắc chắn"
+      },
+      {
+        "id": "B",
+        "text": "Không thể"
+      },
+      {
+        "id": "C",
+        "text": "Ngẫu nhiên"
+      },
+      {
+        "id": "D",
+        "text": "Không phải biến cố"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Có thể lấy thẻ tím không?"
+    ],
+    "worked_solution": "Có thể lấy thẻ cam, cũng có thể lấy thẻ tím. Dù cam nhiều hơn, biến cố vẫn ngẫu nhiên.",
+    "skill_ids": [
+      "bien-co-chac-chan-khong-the"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHVIII_B29_CANONICAL.md",
+      "blob": "3f68d63fda548980b48f64c0732bd25d64bea226",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHVIII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 29, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHVIII-B29-P01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Gieo hai xúc xắc thông thường. Biến cố nào là chắc chắn?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Tổng hai số chấm bằng 9"
+      },
+      {
+        "id": "B",
+        "text": "Tích hai số chấm không vượt quá 36"
+      },
+      {
+        "id": "C",
+        "text": "Hai số chấm khác nhau"
+      },
+      {
+        "id": "D",
+        "text": "Hiệu tuyệt đối hai số chấm bằng 5"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Xét giá trị lớn nhất của tích."
+    ],
+    "worked_solution": "Mỗi mặt có từ 1 đến 6 chấm nên tích tối đa 6×6=36. Các lựa chọn khác có trường hợp không thỏa.",
+    "skill_ids": [
+      "bien-co-chac-chan-khong-the"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHVIII_B29_CANONICAL.md",
+      "blob": "3f68d63fda548980b48f64c0732bd25d64bea226",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHVIII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 29, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHVIII-B29-P02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Chọn một số trong 9, 16, 21, 25. Biến cố nào là không thể?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Số được chọn là số chính phương"
+      },
+      {
+        "id": "B",
+        "text": "Số được chọn nhỏ hơn 30"
+      },
+      {
+        "id": "C",
+        "text": "Số được chọn là số nguyên tố"
+      },
+      {
+        "id": "D",
+        "text": "Số được chọn là số chẵn"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Kiểm tra từng số: 9,16,21,25 đều có ước ngoài 1 và chính nó."
+    ],
+    "worked_solution": "9=3×3; 16=4×4; 21=3×7; 25=5×5. Không số nào là nguyên tố.",
+    "skill_ids": [
+      "bien-co-chac-chan-khong-the"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHVIII_B29_CANONICAL.md",
+      "blob": "3f68d63fda548980b48f64c0732bd25d64bea226",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHVIII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 29, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHVIII-B29-P03",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Hộp I chỉ có bút xanh. Lấy một bút từ mỗi hộp I, II (cả hai không rỗng). Muốn biến cố có ít nhất một bút đỏ là ngẫu nhiên, hộp II cần:",
+    "options": [
+      {
+        "id": "A",
+        "text": "Chỉ có bút đỏ"
+      },
+      {
+        "id": "B",
+        "text": "Chỉ có bút xanh"
+      },
+      {
+        "id": "C",
+        "text": "Không có bút đỏ"
+      },
+      {
+        "id": "D",
+        "text": "Có bút đỏ và bút không đỏ, đều có thể được lấy"
+      }
+    ],
+    "answer_key": "D",
+    "hints": [
+      "Bút đỏ chỉ có thể đến từ hộp II."
+    ],
+    "worked_solution": "Khi hộp II có cả hai loại, có thể lấy đỏ và có thể không lấy đỏ; biến cố ngẫu nhiên.",
+    "skill_ids": [
+      "bien-co-chac-chan-khong-the"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHVIII_B29_CANONICAL.md",
+      "blob": "3f68d63fda548980b48f64c0732bd25d64bea226",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHVIII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "D"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 29, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHVIII-B29-P04",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Hai bạn mỗi người chọn một số trong 1, 2, 3, 4; mọi cặp đều có thể xảy ra. Cặp nào chứng minh biến cố 'tổng hai số bằng 6' là ngẫu nhiên?",
+    "options": [
+      {
+        "id": "A",
+        "text": "(2;4) và (3;3)"
+      },
+      {
+        "id": "B",
+        "text": "(1;1) và (1;2)"
+      },
+      {
+        "id": "C",
+        "text": "(2;4) và (1;1)"
+      },
+      {
+        "id": "D",
+        "text": "(4;4) và (1;2)"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Cần một cặp tổng bằng 6 và một cặp tổng khác 6."
+    ],
+    "worked_solution": "2+4=6, còn 1+1=2. Một kết quả làm biến cố xảy ra và một kết quả không làm nó xảy ra.",
+    "skill_ids": [
+      "bien-co-chac-chan-khong-the"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHVIII_B29_CANONICAL.md",
+      "blob": "3f68d63fda548980b48f64c0732bd25d64bea226",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHVIII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 29, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHVIII-B29-W01",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Hai hộp không rỗng, mỗi hộp chứa các thẻ ghi số 2, 3, 5, 8. Rút một thẻ từ mỗi hộp, mọi cặp đều có thể xảy ra. Phân loại và giải thích: A: tổng hai số ít nhất 4; B: tổng hai số bằng 17; C: hai số bằng nhau; D: tích hai số là số lẻ. Với biến cố ngẫu nhiên, nêu một cặp thỏa và một cặp không thỏa.",
+    "answer_key": "A chắc chắn; B không thể; C,D ngẫu nhiên.",
+    "worked_solution": "A: tổng nhỏ nhất 2+2=4. B: tổng lớn nhất 8+8=16<17. C: (3;3) thỏa, (2;5) không thỏa. D: (3;5) cho tích 15 lẻ, (2;3) cho tích 6 chẵn. Do đó C,D ngẫu nhiên.",
+    "rubric": [
+      {
+        "criterion": "Phân loại A và giải thích bằng tổng nhỏ nhất.",
+        "points": 1
+      },
+      {
+        "criterion": "Phân loại B và giải thích bằng tổng lớn nhất.",
+        "points": 1
+      },
+      {
+        "criterion": "Phân loại C và nêu hai cặp phù hợp.",
+        "points": 1
+      },
+      {
+        "criterion": "Phân loại D và nêu hai cặp phù hợp.",
+        "points": 1
+      }
+    ],
+    "rubric_total": 4,
+    "skill_ids": [
+      "bien-co",
+      "bien-co-chac-chan-khong-the"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHVIII_B29_CANONICAL.md",
+      "blob": "3f68d63fda548980b48f64c0732bd25d64bea226",
+      "heading": "§2.1–2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHVIII"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 29; chấp nhận cách giải tương đương đúng; rubric chỉ để tự đối chiếu."
+  },
+  {
+    "item_id": "THCS-G7-CHVIII-B30-C01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Xác suất giả định của một biến cố là 0,35. Cách viết phần trăm tương ứng là:",
+    "options": [
+      {
+        "id": "A",
+        "text": "3,5%"
+      },
+      {
+        "id": "B",
+        "text": "35%"
+      },
+      {
+        "id": "C",
+        "text": "0,35%"
+      },
+      {
+        "id": "D",
+        "text": "350%"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Nhân số thập phân với 100 để viết phần trăm."
+    ],
+    "worked_solution": "0,35=35/100=35%.",
+    "skill_ids": [
+      "kiem-tra-xac-suat"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHVIII_B30_CANONICAL.md",
+      "blob": "12bbadb933242781fc413e8c991714353b7850ed",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHVIII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 30, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHVIII-B30-C02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Lấy một thẻ trong hộp chỉ có các thẻ ghi số 4, 6, 10. Xác suất lấy thẻ ghi số lẻ là:",
+    "options": [
+      {
+        "id": "A",
+        "text": "1"
+      },
+      {
+        "id": "B",
+        "text": "1/3"
+      },
+      {
+        "id": "C",
+        "text": "1/2"
+      },
+      {
+        "id": "D",
+        "text": "0"
+      }
+    ],
+    "answer_key": "D",
+    "hints": [
+      "Có thẻ nào ghi số lẻ không?"
+    ],
+    "worked_solution": "Không có thẻ số lẻ nên đây là biến cố không thể, xác suất 0.",
+    "skill_ids": [
+      "xac-suat-co-dien"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHVIII_B30_CANONICAL.md",
+      "blob": "12bbadb933242781fc413e8c991714353b7850ed",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHVIII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "D"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 30, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHVIII-B30-C03",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Có 5 biến cố đồng khả năng, mỗi lần luôn xảy ra đúng một trong 5 biến cố đó. Xác suất của từng biến cố bằng:",
+    "options": [
+      {
+        "id": "A",
+        "text": "1/5"
+      },
+      {
+        "id": "B",
+        "text": "5"
+      },
+      {
+        "id": "C",
+        "text": "1/2"
+      },
+      {
+        "id": "D",
+        "text": "0"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "Dùng quy tắc 1/k với k=5."
+    ],
+    "worked_solution": "Năm biến cố đồng khả năng và mỗi lần đúng một xảy ra, nên xác suất từng biến cố là 1/5.",
+    "skill_ids": [
+      "xac-suat-co-dien"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHVIII_B30_CANONICAL.md",
+      "blob": "12bbadb933242781fc413e8c991714353b7850ed",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHVIII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 30, mục 2.3; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHVIII-B30-P01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Ba dự báo giả định cho xác suất mưa: ngày A 5/8, ngày B 0,6, ngày C 58%. Ngày nào có xác suất mưa lớn nhất?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Ngày C"
+      },
+      {
+        "id": "B",
+        "text": "Ngày B"
+      },
+      {
+        "id": "C",
+        "text": "Ngày A"
+      },
+      {
+        "id": "D",
+        "text": "Cả ba bằng nhau"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Đổi cả ba về phần trăm."
+    ],
+    "worked_solution": "5/8=62,5%; 0,6=60%; 58% giữ nguyên. Ngày A có xác suất lớn nhất.",
+    "skill_ids": [
+      "kiem-tra-xac-suat"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHVIII_B30_CANONICAL.md",
+      "blob": "12bbadb933242781fc413e8c991714353b7850ed",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHVIII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 30, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHVIII-B30-P02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Có 9 chiếc thẻ giống nhau ghi 21 đến 29, trộn đều và rút một thẻ, mỗi thẻ đồng khả năng. Xác suất rút được thẻ ghi 24 là:",
+    "options": [
+      {
+        "id": "A",
+        "text": "1/8"
+      },
+      {
+        "id": "B",
+        "text": "1/9"
+      },
+      {
+        "id": "C",
+        "text": "1/24"
+      },
+      {
+        "id": "D",
+        "text": "1/29"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Có đúng 9 thẻ phân biệt và chỉ một thẻ số 24."
+    ],
+    "worked_solution": "Chín biến cố rút từng thẻ đồng khả năng, mỗi lần đúng một. Xác suất rút thẻ 24 là 1/9.",
+    "skill_ids": [
+      "xac-suat-co-dien"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHVIII_B30_CANONICAL.md",
+      "blob": "12bbadb933242781fc413e8c991714353b7850ed",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHVIII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 30, mục 2.3; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHVIII-B30-P03",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Một vòng quay chia thành 8 ô bằng nhau; các ô đều đồng khả năng và mỗi lượt dừng đúng một ô. Bốn ô ghi X, bốn ô ghi Y. Nhận xét đúng là:",
+    "options": [
+      {
+        "id": "A",
+        "text": "Xác suất X bằng 1/8"
+      },
+      {
+        "id": "B",
+        "text": "Xác suất Y bằng 1/4"
+      },
+      {
+        "id": "C",
+        "text": "X và Y đồng khả năng, mỗi biến cố có xác suất 1/2"
+      },
+      {
+        "id": "D",
+        "text": "X và Y có thể cùng xảy ra trong một lượt"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "So sánh số ô của hai nhóm."
+    ],
+    "worked_solution": "Hai nhóm gồm bốn ô bằng nhau, nên hai biến cố đồng khả năng và mỗi lượt chỉ xảy ra một. Mỗi biến cố có xác suất 1/2.",
+    "skill_ids": [
+      "xac-suat-co-dien"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHVIII_B30_CANONICAL.md",
+      "blob": "12bbadb933242781fc413e8c991714353b7850ed",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHVIII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 30, mục 2.3; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHVIII-B30-P04",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Trong một trò chơi, A và B đồng khả năng nhưng có thể cùng xảy ra. Có đủ căn cứ để kết luận mỗi biến cố có xác suất 1/2 chỉ từ dữ kiện này không?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Có, vì có hai tên biến cố"
+      },
+      {
+        "id": "B",
+        "text": "Có, vì A và B đồng khả năng"
+      },
+      {
+        "id": "C",
+        "text": "Không, vì thiếu điều kiện mỗi lần xảy ra đúng một biến cố"
+      },
+      {
+        "id": "D",
+        "text": "Không, vì đồng khả năng nghĩa là xác suất 0"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Nhắc lại cả hai điều kiện của quy tắc 1/k."
+    ],
+    "worked_solution": "Đồng khả năng chưa đủ. Quy tắc cho hai biến cố còn đòi hỏi mỗi lần xảy ra đúng một trong hai.",
+    "skill_ids": [
+      "kiem-tra-xac-suat"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHVIII_B30_CANONICAL.md",
+      "blob": "12bbadb933242781fc413e8c991714353b7850ed",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHVIII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 30, mục 2.3; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHVIII-B30-P05",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Một hộp có 2 bi xanh và 8 bi đỏ cùng kích thước, khối lượng; mỗi viên bi đồng khả năng khi lấy một viên. Nhận xét đúng là:",
+    "options": [
+      {
+        "id": "A",
+        "text": "Hai biến cố lấy xanh và lấy đỏ đồng khả năng vì có hai màu"
+      },
+      {
+        "id": "B",
+        "text": "Lấy xanh có xác suất 1/2 vì có hai màu"
+      },
+      {
+        "id": "C",
+        "text": "Lấy đỏ chắc chắn xảy ra"
+      },
+      {
+        "id": "D",
+        "text": "Lấy đỏ có khả năng lớn hơn lấy xanh"
+      }
+    ],
+    "answer_key": "D",
+    "hints": [
+      "Số viên của hai nhóm khác nhau."
+    ],
+    "worked_solution": "Các viên đồng khả năng nhưng nhóm đỏ có nhiều viên hơn nhóm xanh. Lấy đỏ có khả năng lớn hơn, không chắc chắn.",
+    "skill_ids": [
+      "kiem-tra-xac-suat"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHVIII_B30_CANONICAL.md",
+      "blob": "12bbadb933242781fc413e8c991714353b7850ed",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHVIII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "D"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 30, mục 2.3; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHVIII-B30-P06",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Gieo hai xúc xắc thông thường. Xác suất để hiệu tuyệt đối hai số chấm không vượt quá 5 là:",
+    "options": [
+      {
+        "id": "A",
+        "text": "0"
+      },
+      {
+        "id": "B",
+        "text": "1/6"
+      },
+      {
+        "id": "C",
+        "text": "5/6"
+      },
+      {
+        "id": "D",
+        "text": "1"
+      }
+    ],
+    "answer_key": "D",
+    "hints": [
+      "Chênh lệch lớn nhất là 6−1."
+    ],
+    "worked_solution": "Hiệu tuyệt đối luôn không quá 5, nên biến cố chắc chắn, xác suất 1.",
+    "skill_ids": [
+      "xac-suat-co-dien"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHVIII_B30_CANONICAL.md",
+      "blob": "12bbadb933242781fc413e8c991714353b7850ed",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHVIII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "D"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 30, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHVIII-B30-W01",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Một vòng quay có 12 ô bằng nhau ghi các số 1 đến 12; mọi ô đồng khả năng, mỗi lượt dừng đúng một ô. (a) Tính xác suất dừng ở ô số 7. (b) Tính xác suất dừng ở ô có số lớn hơn 12. (c) Chia các ô thành bốn nhóm 1–3, 4–6, 7–9, 10–12; giải thích vì sao biến cố dừng ở nhóm 7–9 có xác suất 1/4. (d) Đổi xác suất ở (c) thành phần trăm.",
+    "answer_key": "1/12; 0; bốn nhóm đồng khả năng và đúng một nhóm xảy ra nên 1/4; 25%.",
+    "worked_solution": "(a) Mười hai ô đồng khả năng, mỗi lượt một ô nên xác suất ô 7 là 1/12. (b) Không ô nào lớn hơn 12, xác suất 0. (c) Bốn nhóm có ba ô bằng nhau; mỗi lượt thuộc duy nhất một nhóm, do đó mỗi nhóm có xác suất 1/4. (d) 1/4=0,25=25%.",
+    "rubric": [
+      {
+        "criterion": "Giải thích đồng khả năng và tính xác suất ô 7.",
+        "points": 1
+      },
+      {
+        "criterion": "Nhận biết không thể và xác suất 0.",
+        "points": 1
+      },
+      {
+        "criterion": "Nêu đủ hai điều kiện và tính xác suất nhóm.",
+        "points": 1
+      },
+      {
+        "criterion": "Đổi đúng 25%.",
+        "points": 1
+      }
+    ],
+    "rubric_total": 4,
+    "skill_ids": [
+      "bien-co",
+      "bien-co-chac-chan-khong-the",
+      "xac-suat-co-dien",
+      "kiem-tra-xac-suat"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHVIII_B30_CANONICAL.md",
+      "blob": "12bbadb933242781fc413e8c991714353b7850ed",
+      "heading": "§2.1–2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHVIII"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 30; chấp nhận cách giải tương đương đúng; rubric chỉ để tự đối chiếu."
+  },
+  {
+    "item_id": "THCS-G7-CHVIII-B30-W02",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Một lớp có 18 thẻ giống nhau: 6 ghi hình vuông, 6 ghi hình tròn, 6 ghi hình tam giác. Trộn đều, lấy một thẻ, mỗi thẻ đồng khả năng. (a) Tính xác suất từng loại hình. (b) Hai biến cố A: 'lấy hình vuông hoặc hình tròn', B: 'lấy hình tròn hoặc hình tam giác' có đồng khả năng không? (c) Có thể kết luận P(A)=P(B)=1/2 bằng quy tắc hai biến cố đồng khả năng không? Giải thích.",
+    "answer_key": "Mỗi loại 1/3; A,B đồng khả năng; không dùng quy tắc 1/2 vì cùng xảy ra khi lấy hình tròn.",
+    "worked_solution": "Ba loại có sáu thẻ mỗi loại, đồng khả năng và mỗi lần chỉ một loại, nên mỗi loại có xác suất 1/3. A và B đều gồm hai nhóm sáu thẻ, vì vậy đồng khả năng. Nếu rút hình tròn thì cả A và B đều xảy ra; không thỏa điều kiện luôn đúng một, không thể suy ra 1/2 từ quy tắc này. Không cần công thức xác suất tổng quát để trả lời.",
+    "rubric": [
+      {
+        "criterion": "Giải thích ba biến cố đồng khả năng và đúng một.",
+        "points": 1
+      },
+      {
+        "criterion": "Tính xác suất từng loại đúng.",
+        "points": 1
+      },
+      {
+        "criterion": "Giải thích A,B đồng khả năng.",
+        "points": 1
+      },
+      {
+        "criterion": "Bác bỏ lập luận 1/2 bằng trường hợp hình tròn.",
+        "points": 1
+      }
+    ],
+    "rubric_total": 4,
+    "skill_ids": [
+      "xac-suat-co-dien",
+      "kiem-tra-xac-suat",
+      "bien-co-chac-chan-khong-the"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHVIII_B30_CANONICAL.md",
+      "blob": "12bbadb933242781fc413e8c991714353b7850ed",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHVIII"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 30; chấp nhận cách giải tương đương đúng; rubric chỉ để tự đối chiếu."
+  }
+]
