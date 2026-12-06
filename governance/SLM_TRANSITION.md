@@ -80,6 +80,21 @@ Practice CĐ02–25 theo thứ tự: 149, 126, 142, 120, 120, 121, 132, 129, 120
 
 Nguồn: `docs/assets/data/practice/`, `curriculum/topic*-learning-workspace.json`, `curriculum/topic20-core-display-v2.json`, `assessment/*-core-v1.json`, `written-exercises/written-exercise-library-v1.json`, `anchors/anchor-catalog-v1.json`, `class-mixed/g6-pilot-v1.json`, `exams/topic25-exams-v1.json` dưới docs/assets/data; route `docs/kien-thuc/`, `practice-auto-loader.js`, `topic-workspace-v1.js`. Các bản assessment candidate, nội dung giấy legacy và đối chiếu trùng đề khác ID không được cộng vào 3.174+473+237+87=3.971 record có ID của bốn nguồn trên. Chưa lập crosswalk đầy đủ ở mức từng item ↔ từng bài SGK; thực hiện placement theo lô bài khi soạn và rà trùng nội dung khi gom kho chung. Không copy câu, đổi ID, scoring, version hoặc truy cập dữ liệu học sinh. Giữ ranh giới các nguồn Readiness, không chuyển câu private/candidate sang Tự kiểm tra.
 
+## Tài sản và chức năng phải bảo toàn khi chuyển Golden
+
+Nguồn visual chính xác: [Owner PASS #1091, 03/12](https://github.com/TMA2015/self-learning-math/pull/1091). Đã lấy lại cả hai tệp Library và tính SHA256 trên bytes thật: `SLM_THPT_Visual_Prototype_R3.html` = `601e85a97e23c8c228152d637b1e496285a99a2ca9b6e3cda47e731a07534400`; `SLM_THPT_Visual_Prototype_R3_bosung_R2.html` = `e2ecf1a057abb65733e5d2c60c328807af4d56f906080df89800b42e0971af39`, đều khớp Owner PASS. Giữ nguyên hai bản tham chiếu; không tạo visual standard mới, không nhập HTML demo vào runtime. Mở lại đúng hai Library reference tại #1091 khi thực hiện bước 2. Baseline production lấy đúng THPT 1.0 đã phát hành.
+
+| Nhóm nguồn | Phải giữ khi áp dụng UI |
+|---|---|
+| `docs/hoc-theo-lop/`, `docs/kien-thuc/`, mapping KNTT, Core workspace, skill taxonomy | ID, dải bài, liên kết sâu, anchor và ngữ nghĩa lớp/chuyên đề. CĐ20 overlay v2 và lịch sử Core không được mất. |
+| `site-design-system.css`, `thpt-golden-runtime-v1.js`, renderer THPT theo wave, shell/menu hiện hành | Lấy đúng component/thành phần THPT 1.0, không sao chép demo làm engine. Kiểm phụ thuộc selector/route khi tích hợp; chưa sửa shared CSS/JS. |
+| `practice-auto-loader.js`, `practice-engine-v2.js`, `topic-workspace-v1.js`, `assessment-engine-v1.js`, Written renderer | Đủ luồng chọn câu, luyện theo skill, input/chấm/feedback, gợi ý, tự đối chiếu, submit và history. Giữ mode riêng, không biến Readiness thành Practice. |
+| `learner-evidence-v1.js`, `local-progress-backup-v1.js`/UI, `math-progress-dashboard-v1.js` | Giữ ID, version, hợp đồng ghi nhận, dữ liệu localStorage hiện hành và backup/restore; không regrade hoặc tự thay Mastery. Kiểm trên dữ liệu thử cô lập, không đọc dữ liệu học sinh. |
+| `floating-ai-tutor-v1.js`, policy/context schema | Giữ Tutor theo ngữ cảnh, không lộ đáp án trong bài kiểm tra được bảo vệ; không sửa provider/config. |
+| Hình, biểu đồ, mô hình | Tài sản chung toàn repo: diagrams 129, geometry 76, images 238, infographics 102, visuals 39, modeling 3, probability 4, statistics 11; 25 file Math Lab (không suy là 25 mô hình THCS). 5/5 figure_uri của Written có file đích. Giữ nguồn hình và URI, chỉ rà tính đúng/hiển thị theo bài được giao, không xóa vì đếm asset. |
+
+Điều kiện bàn giao bước 2: giữ Golden R3 + bổ sung đúng hash và snapshot, áp dụng giao diện với dữ liệu THCS đại diện; kiểm shell, catalog/lớp/chương, SGK 4 tab, CĐ tối đa 2 cấp, Practice/END/Written, điều hướng và hành vi hiện hữu. Trạng thái đặc thù chưa có mẫu thì HOLD phần đó, Owner chốt mẫu. Không mở lại QA toàn THPT vì hồ sơ. Bước 1 chỉ kiểm nguồn/ID/đường dẫn và phân loại phụ thuộc; chưa chạy browser/CI sản phẩm, chưa kiểm toàn bộ nội dung toán, chưa chứng minh đầy đủ placement hoặc dedup nội dung. Không yêu cầu hoàn tất di trú kho trước UI/SGK. SBT toàn văn và kiểm phụ thuộc trước xóa vật lý là phần còn thiếu; không chặn các phần UI độc lập, không tự mở nhiệm vụ tiếp theo trước Owner.
+
 ## Thứ tự nâng cấp THCS — Owner chốt 06/12/2026
 
 Bước 0 đã được Owner chấp thuận trong cuộc trao đổi đánh giá kế hoạch ngày 06/12/2026; quyết định và nhiệm vụ kế tiếp được ghi tại [Issue #1166](https://github.com/TMA2015/self-learning-math/issues/1166). Bảo toàn THPT 1.0; không suy phê duyệt kế hoạch thành quyền merge/deploy hoặc quyền thay đổi dữ liệu.
