@@ -694,5 +694,12 @@ jobs:
           python -m http.server 8765 --bind 127.0.0.1 --directory site > "$RUNNER_TEMP/ui-server.log" 2>&1 &
           for i in {1..25}; do curl -fsS http://127.0.0.1:8765/ >/dev/null && break; sleep 0.2; done
           curl -fsS http://127.0.0.1:8765/ >/dev/null
-          python scripts/test-math-learner-nav-library-r2-browser.py --entry-only
+          # Route plan is cumulative; the shared adapter is globally loaded,
+          # so entry routes remain a cheap compatibility smoke, not a full suite.
+          if node -e 'process.exit(JSON.parse(process.env.SLM_UI_PLAN).routes.some(r=>r==="thcs/"||r==="hoc-theo-lop/")?0:1)'; then
+            SLM_UI_PLAN="$(node -e 'const p=JSON.parse(process.env.SLM_UI_PLAN);p.routes=p.routes.filter(r=>r==="thcs/"||r==="hoc-theo-lop/");console.log(JSON.stringify(p))')" python scripts/test-math-learner-nav-library-r2-browser.py --entry-only
+          fi
+          if node -e 'process.exit(JSON.parse(process.env.SLM_UI_PLAN).routes.includes("kien-thuc/")?0:1)'; then
+            python scripts/test-math-knowledge-r30-ux-browser.py --golden-pilot
+          fi
           echo "Local UI pilot PASS: exact head $GITHUB_SHA; no deployment" >> "$GITHUB_STEP_SUMMARY"

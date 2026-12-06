@@ -189,7 +189,8 @@
  function initAdaptiveKnowledgeTabs(){
   const route=location.pathname;
   document.body.classList.toggle("thpt-r4-topic-knowledge",
-    /\/(thpt-preview|thpt)\/(chuyen-de\/ham-so\/kien-thuc|qa\/adaptive-knowledge-tabs)\/?(?:index\.html)?$/.test(route));
+    /\/(thpt-preview|thpt)\/(chuyen-de\/ham-so\/kien-thuc|qa\/adaptive-knowledge-tabs)\/?(?:index\.html)?$/.test(route)||
+    /\/kien-thuc\/(02-so-va-phep-tinh|13-goc-va-duong-thang)\/(?:index\.html)?$/.test(route));
   document.querySelectorAll("[data-thpt-knowledge-layout]").forEach(root=>{
     if(root.dataset.knowledgeReady==="1")return;
     root.dataset.knowledgeReady="1";
@@ -218,7 +219,10 @@
         buttons[next].focus();
       });
     });
-    activate(buttons[0].dataset.thptKnowledgeTab);
+    // A legacy THCS source heading may land directly in a nested panel.
+    const wanted=root.hasAttribute("data-thcs-pilot-subgroup")&&location.hash?document.getElementById(decodeURIComponent(location.hash.slice(1))):null;
+    const panel=wanted?.closest("[data-thpt-knowledge-panel]");
+    activate(panels.includes(panel)?panel.dataset.thptKnowledgePanel:buttons[0].dataset.thptKnowledgeTab);
   });
  }
 

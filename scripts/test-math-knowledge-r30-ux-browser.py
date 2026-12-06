@@ -36,6 +36,125 @@ for entry in roster.group(1).strip().splitlines():
 EXPECTED["10-ham-so-do-thi"]=10
 assert len(EXPECTED)==24
 
+
+# Golden topic pilot: preserve the existing reading, Core and assessment
+# engines. Run only these two representative topics and a non-pilot control.
+import sys
+if "--golden-pilot" in sys.argv:
+    from urllib.parse import urljoin
+    pilots=("02-so-va-phep-tinh","13-goc-va-duong-thang")
+    with sync_playwright() as pw:
+        browser=pw.chromium.launch(executable_path=CHROME,headless=True,args=["--no-sandbox","--disable-dev-shm-usage"])
+        for width in (390,820,1440):
+            for scheme in ("default","slate"):
+                ctx=browser.new_context(viewport={"width":width,"height":940})
+                page=ctx.new_page()
+                errors=[]
+                page.on("pageerror",lambda e:errors.append(str(e)))
+                for slug in pilots:
+                    base=BASE+slug+"/"
+                    page.goto(base,wait_until="domcontentloaded")
+                    root=page.locator(".md-content__inner.math-knowledge-r19")
+                    root.wait_for()
+                    page.locator("body").evaluate("(el,scheme)=>el.setAttribute('data-md-color-scheme',scheme)",scheme)
+                    nav=root.locator("[data-thcs-golden-nav]")
+                    assert nav.locator("a").count()==4
+                    assert root.locator("details.topic-learning-card").count()==11
+                    core=root.locator("#core")
+                    labels=core.locator(".tabbed-set > .tabbed-labels > label")
+                    assert labels.count()==5
+                    assert core.locator("[data-thcs-pilot-subgroup]").count()>=2
+                    visited=0
+                    for i in range(labels.count()):
+                        labels.nth(i).click()
+                        outer=core.locator(".tabbed-content > .tabbed-block:visible")
+                        assert outer.count()==1
+                        buttons=outer.locator("[data-thcs-pilot-subgroup] > nav > button")
+                        for j in range(buttons.count()):
+                            buttons.nth(j).click()
+                            page.wait_for_function("el=>el.getAttribute('aria-selected')==='true'",arg=buttons.nth(j).element_handle())
+                            panel=outer.locator("[data-thcs-pilot-subgroup] > [data-thpt-knowledge-panel]:visible")
+                            assert panel.count()==1
+                            assert panel.locator("h3").count()==1
+                            visited+=1
+                            assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+2"),(slug,width,scheme)
+                    assert visited>=6,(slug,visited)
+                    labels.first.click()
+                    outer=core.locator(".tabbed-content > .tabbed-block:visible")
+                    inner=outer.locator("[data-thcs-pilot-subgroup] > nav > button")
+                    assert inner.count()>=2
+                    inner.last.click()
+                    source=outer.locator("[data-thcs-pilot-subgroup] > [data-thpt-knowledge-panel]:visible h3").first.get_attribute("id")
+                    assert source
+                    labels.last.click()
+                    labels.first.click()
+                    assert inner.last.get_attribute("aria-selected")=="true"
+                    # Legacy URL opens the correct source panel, not just its outer group.
+                    page.goto(base+"#"+source,wait_until="domcontentloaded")
+                    page.locator("[id="+__import__("json").dumps(source)+"]").wait_for(state="visible",timeout=12000)
+                    if width==390 and scheme=="default":
+                        for href in page.locator("[data-thcs-golden-nav] a").evaluate_all("(xs)=>xs.map(x=>x.href)"):
+                            assert page.request.get(href).ok,href
+                        page.locator("[data-thcs-golden-nav]").get_by_text("Luyện tập",exact=True).click()
+                        page.wait_for_url("**/bai-tap/")
+                        assert page.locator("[data-thcs-golden-nav] a").count()==4
+                        # Keep the real practice mount, not a synthetic bank.
+                        page.locator("[data-practice-bank-v2]").first.wait_for(state="attached")
+                        page.locator("[data-thcs-golden-nav]").get_by_text("Tự kiểm tra",exact=True).click()
+                        page.wait_for_url("**/tu-kiem-tra/")
+                        assert page.locator("[data-thcs-golden-nav] a").count()==4
+                        page.locator(".readiness-option").first.wait_for(state="visible",timeout=20000)
+                        assert page.locator(".readiness-review-item").count()==0
+                        assert page.locator("[data-floating-ai]").count()==0
+                        page.locator(".readiness-option input").first.check()
+                        assert page.locator(".readiness-review-item").count()==0
+                        # Complete the real attempt in an isolated browser context.
+                        for _ in range(80):
+                            nxt=page.get_by_role("button",name="Câu tiếp →",exact=True)
+                            if not nxt.count():break
+                            nxt.click()
+                            page.locator(".readiness-option input").first.check()
+                        assert not page.get_by_role("button",name="Câu tiếp →",exact=True).count()
+                        page.get_by_role("button",name="Nộp bài",exact=True).click()
+                        page.locator(".readiness-score").wait_for(state="visible")
+                        assert page.locator(".readiness-review-item").count()>0
+                        assert page.locator("[data-floating-ai]").count()==0
+                        # Existing Core URL remains compatible, with real evidence on answer.
+                        page.goto(base+"core/",wait_until="domcontentloaded")
+                        card=page.locator(".topic-core-card").first
+                        card.wait_for(state="visible",timeout=20000)
+                        storage=lambda:page.evaluate("localStorage.getItem('toan-thcs-practice-v1')")
+                        before=storage()
+                        card.locator(".topic-micro-start").click()
+                        dlg=page.locator("dialog.topic-core-dialog")
+                        assert dlg.is_visible()
+                        dlg.locator(".topic-micro-page").last.click()
+                        assert storage()==before
+                        dlg.locator(".topic-micro-option").first.click()
+                        assert storage()!=before
+                        dlg.locator(".topic-core-dialog__close").click()
+                        assert not dlg.is_visible()
+                    print("PASS Golden THCS topic",slug,width,scheme,visited,flush=True)
+                assert not errors,(width,scheme,errors)
+                ctx.close()
+        page=browser.new_page(viewport={"width":390,"height":844})
+        page.goto(BASE+"03-ti-le-ti-le-thuc/",wait_until="domcontentloaded")
+        page.locator(".math-knowledge-r19").wait_for()
+        assert page.locator("[data-thcs-golden-nav],[data-thcs-pilot-subgroup]").count()==0
+        assert page.locator("details.topic-learning-card").count()==11
+        page.goto("http://127.0.0.1:8765/thpt-preview/qa/adaptive-knowledge-tabs/",wait_until="domcontentloaded")
+        page.locator("#thpt-module-tab-b").click()
+        page.locator("#thpt-b-tab-1").click()
+        assert page.locator("#thpt-b-1").is_visible()
+        page.locator("#thpt-module-tab-a").click()
+        page.locator("#thpt-module-tab-b").click()
+        assert page.locator("#thpt-b-1").is_visible()
+        assert page.locator("[data-thcs-golden-nav],[data-thcs-pilot-subgroup]").count()==0
+        page.close()
+        browser.close()
+    print("PASS two representative topics, existing Core evidence, protected END and non-pilot controls",flush=True)
+    sys.exit(0)
+
 with sync_playwright() as pw:
     browser=pw.chromium.launch(executable_path=CHROME,headless=True,
                                args=["--no-sandbox","--disable-dev-shm-usage"])
