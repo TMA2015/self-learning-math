@@ -14,7 +14,7 @@ VERSION: 1.0.0
 | THCS_G6_CHIV_B18_CANONICAL.md | eb1b5060fcbe5bbc1d19ae4a2cafdcfa04405ed8 |
 | THCS_G6_CHIV_B19_CANONICAL.md | 6073d9132e966fc3c7711772b59d29b52b77dd5d |
 | THCS_G6_CHIV_B20_CANONICAL.md | ed68ce49d71d9176072dad017ffec5b2e77eff9f |
-| THCS_G6_CHIV_ITEMS.json | 2b573c2cda2e31448d0783785f6b587d7e2fe52e |
+| THCS_G6_CHIV_ITEMS.json | dbe2cf585ccb83ff8fbdc68b1ac92d49778e5e86 |
 | THCS_G6_CHIV_PLACEMENTS.json | e7855e7947a65676eeebf82425783322e2cc18f1 |
 
 18 ID cũ tham chiếu nguyên blob, giữ nội dung, đáp án và metadata:

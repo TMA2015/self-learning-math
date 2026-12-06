@@ -3,30 +3,30 @@
     "item_id": "THCS-G6-CHIV-B18-C01",
     "content_version": "1.0.0",
     "exercise_type": "INTERACTIVE",
-    "stem": "Mỗi góc ở một đỉnh của lục giác đều bằng bao nhiêu?",
+    "stem": "Sáu tam giác đều giống nhau ghép quanh O tạo thành lục giác đều. Vì sao góc tại một đỉnh ngoài của lục giác bằng 120 độ?",
     "options": [
       {
         "id": "A",
-        "text": "\\(60^\\circ\\)"
+        "text": "Vì chỉ có một góc 60 độ tại mỗi đỉnh ngoài."
       },
       {
         "id": "B",
-        "text": "\\(90^\\circ\\)"
+        "text": "Vì có một góc vuông tại mỗi đỉnh ngoài."
       },
       {
         "id": "C",
-        "text": "\\(120^\\circ\\)"
+        "text": "Vì mỗi đỉnh ngoài là nơi hai góc 60 độ của hai tam giác nhỏ ghép lại."
       },
       {
         "id": "D",
-        "text": "\\(180^\\circ\\)"
+        "text": "Vì có ba góc 60 độ tại mỗi đỉnh ngoài."
       }
     ],
     "answer_key": "C",
     "hints": [
-      "Ghép hai góc của hai tam giác đều tại đỉnh ngoài."
+      "Quan sát các tam giác nhỏ cùng có đỉnh tại một đỉnh ngoài."
     ],
-    "worked_solution": "Hai góc \\(60^\\circ\\) ghép thành \\(120^\\circ\\).",
+    "worked_solution": "Mỗi đỉnh ngoài chung cho đúng hai tam giác đều nhỏ. Hai góc \\(60^\\circ\\) kề nhau tạo góc \\(60^\\circ+60^\\circ=120^\\circ\\).",
     "skill_ids": [
       "nhan-biet-luc-giac-deu"
     ],
