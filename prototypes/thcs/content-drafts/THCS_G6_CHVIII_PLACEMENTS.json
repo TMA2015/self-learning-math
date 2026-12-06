@@ -1,0 +1,570 @@
+[
+  {
+    "collection": "SGK:G6:CHVIII:B32:CORE",
+    "role": "SGK_CORE",
+    "order": 1,
+    "item_id": "GEO13MICRO_001",
+    "skill_id": "diem-thuoc-duong",
+    "source_ref": {
+      "path": "docs/assets/data/practice/13-goc-va-duong-thang-micro-v1.json",
+      "blob": "f72d903efc35768cdabdfc65b65fa45129e5d515"
+    }
+  },
+  {
+    "collection": "SGK:G6:CHVIII:B32:CORE",
+    "role": "SGK_CORE",
+    "order": 2,
+    "item_id": "THCS-G6-CHVIII-B32-C01",
+    "skill_id": "diem-thuoc-duong"
+  },
+  {
+    "collection": "SGK:G6:CHVIII:B32:CORE",
+    "role": "SGK_CORE",
+    "order": 3,
+    "item_id": "THCS-G6-CHVIII-B32-C02",
+    "skill_id": "diem-thuoc-duong"
+  },
+  {
+    "collection": "SGK:G6:CHVIII:B32:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 1,
+    "item_id": "THCS-G6-CHVIII-B32-P01",
+    "skill_id": "diem-thuoc-duong"
+  },
+  {
+    "collection": "SGK:G6:CHVIII:B32:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 2,
+    "item_id": "THCS-G6-CHVIII-B32-P02",
+    "skill_id": "diem-thuoc-duong"
+  },
+  {
+    "collection": "SGK:G6:CHVIII:B32:WRITTEN",
+    "role": "SGK_WRITTEN",
+    "order": 1,
+    "item_id": "THCS-G6-CHVIII-B32-W01",
+    "skill_id": "diem-thuoc-duong"
+  },
+  {
+    "collection": "SGK:G6:CHVIII:B33:CORE",
+    "role": "SGK_CORE",
+    "order": 1,
+    "item_id": "GEO13MICRO_016",
+    "skill_id": "tia",
+    "source_ref": {
+      "path": "docs/assets/data/practice/13-goc-va-duong-thang-micro-v1.json",
+      "blob": "f72d903efc35768cdabdfc65b65fa45129e5d515"
+    }
+  },
+  {
+    "collection": "SGK:G6:CHVIII:B33:CORE",
+    "role": "SGK_CORE",
+    "order": 2,
+    "item_id": "GEO13MICRO_017",
+    "skill_id": "tia-doi",
+    "source_ref": {
+      "path": "docs/assets/data/practice/13-goc-va-duong-thang-micro-v1.json",
+      "blob": "f72d903efc35768cdabdfc65b65fa45129e5d515"
+    }
+  },
+  {
+    "collection": "SGK:G6:CHVIII:B33:CORE",
+    "role": "SGK_CORE",
+    "order": 3,
+    "item_id": "THCS-G6-CHVIII-B33-C01",
+    "skill_id": "diem-nam-giua"
+  },
+  {
+    "collection": "SGK:G6:CHVIII:B33:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 1,
+    "item_id": "THCS-G6-CHVIII-B33-P01",
+    "skill_id": "tia"
+  },
+  {
+    "collection": "SGK:G6:CHVIII:B33:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 2,
+    "item_id": "THCS-G6-CHVIII-B33-P02",
+    "skill_id": "tia-doi"
+  },
+  {
+    "collection": "SGK:G6:CHVIII:B33:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 3,
+    "item_id": "THCS-G6-CHVIII-B33-P03",
+    "skill_id": "diem-nam-giua"
+  },
+  {
+    "collection": "SGK:G6:CHVIII:B34:CORE",
+    "role": "SGK_CORE",
+    "order": 1,
+    "item_id": "GEO13MICRO_002",
+    "skill_id": "doan-thang-do-dai",
+    "source_ref": {
+      "path": "docs/assets/data/practice/13-goc-va-duong-thang-micro-v1.json",
+      "blob": "f72d903efc35768cdabdfc65b65fa45129e5d515"
+    }
+  },
+  {
+    "collection": "SGK:G6:CHVIII:B34:CORE",
+    "role": "SGK_CORE",
+    "order": 2,
+    "item_id": "GEO13MICRO_018",
+    "skill_id": "doan-thang-do-dai",
+    "source_ref": {
+      "path": "docs/assets/data/practice/13-goc-va-duong-thang-micro-v1.json",
+      "blob": "f72d903efc35768cdabdfc65b65fa45129e5d515"
+    }
+  },
+  {
+    "collection": "SGK:G6:CHVIII:B34:CORE",
+    "role": "SGK_CORE",
+    "order": 3,
+    "item_id": "THCS-G6-CHVIII-B34-C01",
+    "skill_id": "doan-thang-do-dai"
+  },
+  {
+    "collection": "SGK:G6:CHVIII:B34:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 1,
+    "item_id": "THCS-G6-CHVIII-B34-P01",
+    "skill_id": "doan-thang-do-dai"
+  },
+  {
+    "collection": "SGK:G6:CHVIII:B34:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 2,
+    "item_id": "THCS-G6-CHVIII-B34-P02",
+    "skill_id": "doan-thang-do-dai"
+  },
+  {
+    "collection": "SGK:G6:CHVIII:B34:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 3,
+    "item_id": "THCS-G6-CHVIII-B34-P03",
+    "skill_id": "doan-thang-do-dai"
+  },
+  {
+    "collection": "SGK:G6:CHVIII:B34:WRITTEN",
+    "role": "SGK_WRITTEN",
+    "order": 1,
+    "item_id": "THCS-G6-CHVIII-B34-W01",
+    "skill_id": "doan-thang-do-dai"
+  },
+  {
+    "collection": "SGK:G6:CHVIII:B35:CORE",
+    "role": "SGK_CORE",
+    "order": 1,
+    "item_id": "GEO13MICRO_003",
+    "skill_id": "trung-diem",
+    "source_ref": {
+      "path": "docs/assets/data/practice/13-goc-va-duong-thang-micro-v1.json",
+      "blob": "f72d903efc35768cdabdfc65b65fa45129e5d515"
+    }
+  },
+  {
+    "collection": "SGK:G6:CHVIII:B35:CORE",
+    "role": "SGK_CORE",
+    "order": 2,
+    "item_id": "THCS-G6-CHVIII-B35-C01",
+    "skill_id": "trung-diem"
+  },
+  {
+    "collection": "SGK:G6:CHVIII:B35:CORE",
+    "role": "SGK_CORE",
+    "order": 3,
+    "item_id": "THCS-G6-CHVIII-B35-C02",
+    "skill_id": "trung-diem"
+  },
+  {
+    "collection": "SGK:G6:CHVIII:B35:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 1,
+    "item_id": "THCS-G6-CHVIII-B35-P01",
+    "skill_id": "trung-diem"
+  },
+  {
+    "collection": "SGK:G6:CHVIII:B35:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 2,
+    "item_id": "THCS-G6-CHVIII-B35-P02",
+    "skill_id": "trung-diem"
+  },
+  {
+    "collection": "SGK:G6:CHVIII:B35:WRITTEN",
+    "role": "SGK_WRITTEN",
+    "order": 1,
+    "item_id": "THCS-G6-CHVIII-B35-W01",
+    "skill_id": "trung-diem"
+  },
+  {
+    "collection": "SGK:G6:CHVIII:B36:CORE",
+    "role": "SGK_CORE",
+    "order": 1,
+    "item_id": "GEO13MICRO_004",
+    "skill_id": "khai-niem-goc",
+    "source_ref": {
+      "path": "docs/assets/data/practice/13-goc-va-duong-thang-micro-v1.json",
+      "blob": "f72d903efc35768cdabdfc65b65fa45129e5d515"
+    }
+  },
+  {
+    "collection": "SGK:G6:CHVIII:B36:CORE",
+    "role": "SGK_CORE",
+    "order": 2,
+    "item_id": "THCS-G6-CHVIII-B36-C01",
+    "skill_id": "khai-niem-goc"
+  },
+  {
+    "collection": "SGK:G6:CHVIII:B36:CORE",
+    "role": "SGK_CORE",
+    "order": 3,
+    "item_id": "THCS-G6-CHVIII-B36-C02",
+    "skill_id": "khai-niem-goc"
+  },
+  {
+    "collection": "SGK:G6:CHVIII:B36:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 1,
+    "item_id": "THCS-G6-CHVIII-B36-P01",
+    "skill_id": "khai-niem-goc"
+  },
+  {
+    "collection": "SGK:G6:CHVIII:B36:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 2,
+    "item_id": "THCS-G6-CHVIII-B36-P02",
+    "skill_id": "khai-niem-goc"
+  },
+  {
+    "collection": "SGK:G6:CHVIII:B36:WRITTEN",
+    "role": "SGK_WRITTEN",
+    "order": 1,
+    "item_id": "THCS-G6-CHVIII-B36-W01",
+    "skill_id": "khai-niem-goc"
+  },
+  {
+    "collection": "SGK:G6:CHVIII:B37:CORE",
+    "role": "SGK_CORE",
+    "order": 1,
+    "item_id": "GEO13MICRO_020",
+    "skill_id": "phan-loai-goc",
+    "source_ref": {
+      "path": "docs/assets/data/practice/13-goc-va-duong-thang-micro-v1.json",
+      "blob": "f72d903efc35768cdabdfc65b65fa45129e5d515"
+    }
+  },
+  {
+    "collection": "SGK:G6:CHVIII:B37:CORE",
+    "role": "SGK_CORE",
+    "order": 2,
+    "item_id": "THCS-G6-CHVIII-B37-C01",
+    "skill_id": "do-goc"
+  },
+  {
+    "collection": "SGK:G6:CHVIII:B37:CORE",
+    "role": "SGK_CORE",
+    "order": 3,
+    "item_id": "THCS-G6-CHVIII-B37-C02",
+    "skill_id": "phan-loai-goc"
+  },
+  {
+    "collection": "SGK:G6:CHVIII:B37:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 1,
+    "item_id": "THCS-G6-CHVIII-B37-P01",
+    "skill_id": "do-goc"
+  },
+  {
+    "collection": "SGK:G6:CHVIII:B37:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 2,
+    "item_id": "THCS-G6-CHVIII-B37-P02",
+    "skill_id": "phan-loai-goc"
+  },
+  {
+    "collection": "SGK:G6:CHVIII:B37:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 3,
+    "item_id": "THCS-G6-CHVIII-B37-P03",
+    "skill_id": "do-goc"
+  },
+  {
+    "collection": "SGK:G6:CHVIII:B37:WRITTEN",
+    "role": "SGK_WRITTEN",
+    "order": 1,
+    "item_id": "THCS-G6-CHVIII-B37-W01",
+    "skill_id": "do-goc"
+  },
+  {
+    "collection": "SGK:G6:CHVIII:B32:FIRST_TRY",
+    "role": "SGK_FIRST_TRY",
+    "order": 1,
+    "item_id": "THCS-G6-CHVIII-B32-C01",
+    "skill_id": "diem-thuoc-duong"
+  },
+  {
+    "collection": "SGK:G6:CHVIII:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 1,
+    "item_id": "THCS-G6-CHVIII-B32-C02",
+    "skill_id": "diem-thuoc-duong",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G6:CHVIII:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 2,
+    "item_id": "THCS-G6-CHVIII-B32-P01",
+    "skill_id": "diem-thuoc-duong",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G6:CHVIII:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 3,
+    "item_id": "THCS-G6-CHVIII-B32-P02",
+    "skill_id": "diem-thuoc-duong",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G6:CHVIII:B33:FIRST_TRY",
+    "role": "SGK_FIRST_TRY",
+    "order": 1,
+    "item_id": "THCS-G6-CHVIII-B33-C01",
+    "skill_id": "diem-nam-giua"
+  },
+  {
+    "collection": "SGK:G6:CHVIII:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 4,
+    "item_id": "THCS-G6-CHVIII-B33-P01",
+    "skill_id": "tia",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G6:CHVIII:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 5,
+    "item_id": "THCS-G6-CHVIII-B33-P02",
+    "skill_id": "tia-doi",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G6:CHVIII:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 6,
+    "item_id": "THCS-G6-CHVIII-B33-P03",
+    "skill_id": "diem-nam-giua",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G6:CHVIII:B34:FIRST_TRY",
+    "role": "SGK_FIRST_TRY",
+    "order": 1,
+    "item_id": "THCS-G6-CHVIII-B34-C01",
+    "skill_id": "doan-thang-do-dai"
+  },
+  {
+    "collection": "SGK:G6:CHVIII:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 7,
+    "item_id": "THCS-G6-CHVIII-B34-P01",
+    "skill_id": "doan-thang-do-dai",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G6:CHVIII:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 8,
+    "item_id": "THCS-G6-CHVIII-B34-P02",
+    "skill_id": "doan-thang-do-dai",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G6:CHVIII:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 9,
+    "item_id": "THCS-G6-CHVIII-B34-P03",
+    "skill_id": "doan-thang-do-dai",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G6:CHVIII:B35:FIRST_TRY",
+    "role": "SGK_FIRST_TRY",
+    "order": 1,
+    "item_id": "THCS-G6-CHVIII-B35-C01",
+    "skill_id": "trung-diem"
+  },
+  {
+    "collection": "SGK:G6:CHVIII:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 10,
+    "item_id": "THCS-G6-CHVIII-B35-C02",
+    "skill_id": "trung-diem",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G6:CHVIII:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 11,
+    "item_id": "THCS-G6-CHVIII-B35-P01",
+    "skill_id": "trung-diem",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G6:CHVIII:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 12,
+    "item_id": "THCS-G6-CHVIII-B35-P02",
+    "skill_id": "trung-diem",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G6:CHVIII:B36:FIRST_TRY",
+    "role": "SGK_FIRST_TRY",
+    "order": 1,
+    "item_id": "THCS-G6-CHVIII-B36-C01",
+    "skill_id": "khai-niem-goc"
+  },
+  {
+    "collection": "SGK:G6:CHVIII:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 13,
+    "item_id": "THCS-G6-CHVIII-B36-C02",
+    "skill_id": "khai-niem-goc",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G6:CHVIII:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 14,
+    "item_id": "THCS-G6-CHVIII-B36-P01",
+    "skill_id": "khai-niem-goc",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G6:CHVIII:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 15,
+    "item_id": "THCS-G6-CHVIII-B36-P02",
+    "skill_id": "khai-niem-goc",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G6:CHVIII:B37:FIRST_TRY",
+    "role": "SGK_FIRST_TRY",
+    "order": 1,
+    "item_id": "THCS-G6-CHVIII-B37-C01",
+    "skill_id": "do-goc"
+  },
+  {
+    "collection": "SGK:G6:CHVIII:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 16,
+    "item_id": "THCS-G6-CHVIII-B37-C02",
+    "skill_id": "phan-loai-goc",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G6:CHVIII:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 17,
+    "item_id": "THCS-G6-CHVIII-B37-P01",
+    "skill_id": "do-goc",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G6:CHVIII:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 18,
+    "item_id": "THCS-G6-CHVIII-B37-P02",
+    "skill_id": "phan-loai-goc",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G6:CHVIII:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 19,
+    "item_id": "THCS-G6-CHVIII-B37-P03",
+    "skill_id": "do-goc",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  }
+]
