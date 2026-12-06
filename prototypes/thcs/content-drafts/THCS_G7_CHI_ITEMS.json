@@ -1,0 +1,1154 @@
+[
+  {
+    "item_id": "THCS-G7-CHI-B01-C01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Cách viết nào biểu diễn một số hữu tỉ?",
+    "options": [
+      {
+        "id": "A",
+        "text": "7/0"
+      },
+      {
+        "id": "B",
+        "text": "−3/8"
+      },
+      {
+        "id": "C",
+        "text": "0/0"
+      },
+      {
+        "id": "D",
+        "text": "5/0"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Mẫu số phải khác 0."
+    ],
+    "worked_solution": "−3/8 có tử và mẫu nguyên, mẫu khác 0. Ba cách viết còn lại có mẫu bằng 0.",
+    "skill_ids": [
+      "so-huu-ti-thap-phan"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHI_B01_CANONICAL.md",
+      "blob": "81d7bdb1ca0dd07f87bb3113efac35d9b3364e78",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 1, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHI-B01-C02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Số đối của −1,25 là số nào?",
+    "options": [
+      {
+        "id": "A",
+        "text": "−1,25"
+      },
+      {
+        "id": "B",
+        "text": "0,125"
+      },
+      {
+        "id": "C",
+        "text": "1,25"
+      },
+      {
+        "id": "D",
+        "text": "−0,8"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Hai số đối nhau có tổng bằng 0."
+    ],
+    "worked_solution": "−1,25 + 1,25 = 0.",
+    "skill_ids": [
+      "so-huu-ti-thap-phan"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHI_B01_CANONICAL.md",
+      "blob": "81d7bdb1ca0dd07f87bb3113efac35d9b3364e78",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 1, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHI-B01-C03",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Chia đoạn từ 0 đến 1 thành 5 phần bằng nhau. Điểm cách 0 ba phần về bên trái biểu diễn số nào?",
+    "options": [
+      {
+        "id": "A",
+        "text": "3/5"
+      },
+      {
+        "id": "B",
+        "text": "−5/3"
+      },
+      {
+        "id": "C",
+        "text": "−2/5"
+      },
+      {
+        "id": "D",
+        "text": "−3/5"
+      }
+    ],
+    "answer_key": "D",
+    "hints": [
+      "Bên trái 0 là chiều âm."
+    ],
+    "worked_solution": "Mỗi phần dài 1/5 đơn vị; đi ba phần về bên trái được −3/5.",
+    "skill_ids": [
+      "so-huu-ti-thap-phan"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHI_B01_CANONICAL.md",
+      "blob": "81d7bdb1ca0dd07f87bb3113efac35d9b3364e78",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "D"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 1, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHI-B01-P01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "So sánh −7/10 và −2/3.",
+    "options": [
+      {
+        "id": "A",
+        "text": "−7/10 > −2/3"
+      },
+      {
+        "id": "B",
+        "text": "−7/10 < −2/3"
+      },
+      {
+        "id": "C",
+        "text": "Hai số bằng nhau"
+      },
+      {
+        "id": "D",
+        "text": "Không so sánh được"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Quy đồng mẫu dương 30."
+    ],
+    "worked_solution": "−7/10 = −21/30; −2/3 = −20/30. Vì −21 < −20 nên −7/10 < −2/3.",
+    "skill_ids": [
+      "so-huu-ti-thap-phan"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHI_B01_CANONICAL.md",
+      "blob": "81d7bdb1ca0dd07f87bb3113efac35d9b3364e78",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 1, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHI-B01-P02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Thứ tự tăng dần nào đúng?",
+    "options": [
+      {
+        "id": "A",
+        "text": "−0,4; −1/2; 0; 1/5"
+      },
+      {
+        "id": "B",
+        "text": "0; −1/2; −0,4; 1/5"
+      },
+      {
+        "id": "C",
+        "text": "−1/2; −0,4; 0; 1/5"
+      },
+      {
+        "id": "D",
+        "text": "−1/2; 0; −0,4; 1/5"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Đổi −1/2 thành −0,5."
+    ],
+    "worked_solution": "−0,5 < −0,4 < 0 < 0,2.",
+    "skill_ids": [
+      "so-huu-ti-thap-phan"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHI_B01_CANONICAL.md",
+      "blob": "81d7bdb1ca0dd07f87bb3113efac35d9b3364e78",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 1, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHI-B01-W01",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Cho A = −3/2, B = 0,75, C = −1/4. (a) Viết B dưới dạng phân số tối giản. (b) Tìm số đối của A. (c) Vẽ trục số, biểu diễn A, B, C và số đối của A. (d) Sắp xếp A, B, C theo thứ tự tăng dần.",
+    "answer_key": "B = 3/4; số đối của A = 3/2; các điểm từ trái sang phải là −3/2, −1/4, 0, 3/4, 3/2; A < C < B.",
+    "worked_solution": "0,75 = 75/100 = 3/4. Số đối của −3/2 là 3/2. Chia mỗi đơn vị thành 4 phần bằng nhau; A cách O 6 phần về trái, C 1 phần về trái, B 3 phần về phải, số đối A 6 phần về phải. Do đó A < C < B.",
+    "rubric": [
+      {
+        "criterion": "Đổi B đúng và tối giản.",
+        "points": 1
+      },
+      {
+        "criterion": "Tìm đúng số đối.",
+        "points": 1
+      },
+      {
+        "criterion": "Trục số có hướng, gốc, đơn vị và cả bốn điểm đúng.",
+        "points": 1
+      },
+      {
+        "criterion": "Sắp xếp đúng.",
+        "points": 1
+      }
+    ],
+    "rubric_total": 4,
+    "skill_ids": [
+      "so-huu-ti-thap-phan"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHI_B01_CANONICAL.md",
+      "blob": "81d7bdb1ca0dd07f87bb3113efac35d9b3364e78",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHI"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 1; chấp nhận cách giải tương đương đúng; rubric chỉ để tự đối chiếu."
+  },
+  {
+    "item_id": "THCS-G7-CHI-B02-C01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Tính 5/6 − (−1/4).",
+    "options": [
+      {
+        "id": "A",
+        "text": "7/12"
+      },
+      {
+        "id": "B",
+        "text": "−13/12"
+      },
+      {
+        "id": "C",
+        "text": "13/12"
+      },
+      {
+        "id": "D",
+        "text": "1/2"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Trừ một số âm là cộng số đối của nó."
+    ],
+    "worked_solution": "5/6 + 1/4 = 10/12 + 3/12 = 13/12.",
+    "skill_ids": [
+      "phep-tinh-so-huu-ti"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHI_B02_CANONICAL.md",
+      "blob": "92acdf9e7651143ad956bfc58c333fbb723e1961",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 2, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHI-B02-C02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Bỏ dấu ngoặc trong biểu thức a − (b − c).",
+    "options": [
+      {
+        "id": "A",
+        "text": "a − b − c"
+      },
+      {
+        "id": "B",
+        "text": "a + b − c"
+      },
+      {
+        "id": "C",
+        "text": "a + b + c"
+      },
+      {
+        "id": "D",
+        "text": "a − b + c"
+      }
+    ],
+    "answer_key": "D",
+    "hints": [
+      "Đổi dấu của từng số hạng trong ngoặc."
+    ],
+    "worked_solution": "a − (b − c) = a − b + c.",
+    "skill_ids": [
+      "phep-tinh-so-huu-ti"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHI_B02_CANONICAL.md",
+      "blob": "92acdf9e7651143ad956bfc58c333fbb723e1961",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "D"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 2, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHI-B02-C03",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Tính (−8/15) × (5/4).",
+    "options": [
+      {
+        "id": "A",
+        "text": "−2/3"
+      },
+      {
+        "id": "B",
+        "text": "2/3"
+      },
+      {
+        "id": "C",
+        "text": "−3/2"
+      },
+      {
+        "id": "D",
+        "text": "−8/3"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "Rút gọn tử với mẫu trước khi nhân."
+    ],
+    "worked_solution": "(−8 × 5)/(15 × 4) = −40/60 = −2/3.",
+    "skill_ids": [
+      "phep-tinh-so-huu-ti"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHI_B02_CANONICAL.md",
+      "blob": "92acdf9e7651143ad956bfc58c333fbb723e1961",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 2, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHI-B02-P01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Tính nhanh 2,7 × 4/9 + 2,7 × 5/9.",
+    "options": [
+      {
+        "id": "A",
+        "text": "3"
+      },
+      {
+        "id": "B",
+        "text": "1,2"
+      },
+      {
+        "id": "C",
+        "text": "2,7"
+      },
+      {
+        "id": "D",
+        "text": "5,4"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Đặt 2,7 làm thừa số chung."
+    ],
+    "worked_solution": "2,7 × (4/9 + 5/9) = 2,7 × 1 = 2,7.",
+    "skill_ids": [
+      "phep-tinh-so-huu-ti"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHI_B02_CANONICAL.md",
+      "blob": "92acdf9e7651143ad956bfc58c333fbb723e1961",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 2, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHI-B02-P02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Có 3,6 lít nước trái cây, rót đầy các chai dung tích 0,45 lít. Rót được bao nhiêu chai?",
+    "options": [
+      {
+        "id": "A",
+        "text": "6"
+      },
+      {
+        "id": "B",
+        "text": "8"
+      },
+      {
+        "id": "C",
+        "text": "9"
+      },
+      {
+        "id": "D",
+        "text": "0,8"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Chia tổng lượng nước cho dung tích mỗi chai."
+    ],
+    "worked_solution": "3,6 : 0,45 = 360 : 45 = 8 chai.",
+    "skill_ids": [
+      "phep-tinh-so-huu-ti"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHI_B02_CANONICAL.md",
+      "blob": "92acdf9e7651143ad956bfc58c333fbb723e1961",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 2, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHI-B02-W01",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Một cuộn dây dài 7,5 m. Người ta dùng 2/5 chiều dài ban đầu, rồi dùng thêm 1,25 m. Phần còn lại được chia đều thành 5 đoạn. Tính chiều dài mỗi đoạn.",
+    "answer_key": "0,65 m.",
+    "worked_solution": "Lần đầu dùng 7,5 × 2/5 = 3 m. Còn 7,5 − 3 − 1,25 = 3,25 m. Mỗi đoạn dài 3,25 : 5 = 0,65 m. Kiểm tra 5 × 0,65 + 3 + 1,25 = 7,5 m.",
+    "rubric": [
+      {
+        "criterion": "Tính đúng lượng dùng lần đầu.",
+        "points": 1
+      },
+      {
+        "criterion": "Tính đúng phần còn lại.",
+        "points": 1
+      },
+      {
+        "criterion": "Chia đúng thành 5 đoạn.",
+        "points": 1
+      },
+      {
+        "criterion": "Kết luận có đơn vị.",
+        "points": 1
+      }
+    ],
+    "rubric_total": 4,
+    "skill_ids": [
+      "phep-tinh-so-huu-ti"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHI_B02_CANONICAL.md",
+      "blob": "92acdf9e7651143ad956bfc58c333fbb723e1961",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHI"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 2; chấp nhận cách giải tương đương đúng; rubric chỉ để tự đối chiếu."
+  },
+  {
+    "item_id": "THCS-G7-CHI-B03-C01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Giá trị của (−5/7)⁰ bằng bao nhiêu?",
+    "options": [
+      {
+        "id": "A",
+        "text": "−1"
+      },
+      {
+        "id": "B",
+        "text": "0"
+      },
+      {
+        "id": "C",
+        "text": "1"
+      },
+      {
+        "id": "D",
+        "text": "−5/7"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Cơ số khác 0."
+    ],
+    "worked_solution": "Mọi số hữu tỉ khác 0 có lũy thừa số mũ 0 bằng 1.",
+    "skill_ids": [
+      "luy-thua"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHI_B03_CANONICAL.md",
+      "blob": "148b384c2fa7e14f2c86d050d8b29fc6754c3aab",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 3, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHI-B03-C02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Viết (2/3)² × (2/3)⁴ thành một lũy thừa.",
+    "options": [
+      {
+        "id": "A",
+        "text": "(2/3)⁸"
+      },
+      {
+        "id": "B",
+        "text": "(2/3)⁶"
+      },
+      {
+        "id": "C",
+        "text": "(4/9)⁶"
+      },
+      {
+        "id": "D",
+        "text": "(2/3)²"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Cùng cơ số: cộng số mũ."
+    ],
+    "worked_solution": "(2/3)² × (2/3)⁴ = (2/3)²⁺⁴ = (2/3)⁶.",
+    "skill_ids": [
+      "luy-thua"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHI_B03_CANONICAL.md",
+      "blob": "148b384c2fa7e14f2c86d050d8b29fc6754c3aab",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 3, mục 2.3; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHI-B03-C03",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Viết [(−3/5)²]³ thành một lũy thừa.",
+    "options": [
+      {
+        "id": "A",
+        "text": "(−3/5)⁵"
+      },
+      {
+        "id": "B",
+        "text": "(−3/5)⁹"
+      },
+      {
+        "id": "C",
+        "text": "(−3/5)⁶"
+      },
+      {
+        "id": "D",
+        "text": "(−3/5)¹"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Lũy thừa của lũy thừa: nhân số mũ."
+    ],
+    "worked_solution": "[(−3/5)²]³ = (−3/5)⁶.",
+    "skill_ids": [
+      "luy-thua"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHI_B03_CANONICAL.md",
+      "blob": "148b384c2fa7e14f2c86d050d8b29fc6754c3aab",
+      "heading": "§2.4",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 3, mục 2.4; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHI-B03-P01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Tính (−3/4)³ × 8³.",
+    "options": [
+      {
+        "id": "A",
+        "text": "−216"
+      },
+      {
+        "id": "B",
+        "text": "216"
+      },
+      {
+        "id": "C",
+        "text": "−18"
+      },
+      {
+        "id": "D",
+        "text": "−27"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "Ghép hai lũy thừa có cùng số mũ."
+    ],
+    "worked_solution": "[(−3/4) × 8]³ = (−6)³ = −216.",
+    "skill_ids": [
+      "luy-thua"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHI_B03_CANONICAL.md",
+      "blob": "148b384c2fa7e14f2c86d050d8b29fc6754c3aab",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 3, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHI-B03-P02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Tính 15² : (−5)².",
+    "options": [
+      {
+        "id": "A",
+        "text": "−9"
+      },
+      {
+        "id": "B",
+        "text": "3"
+      },
+      {
+        "id": "C",
+        "text": "−3"
+      },
+      {
+        "id": "D",
+        "text": "9"
+      }
+    ],
+    "answer_key": "D",
+    "hints": [
+      "Ghép thành lũy thừa của thương."
+    ],
+    "worked_solution": "[15 : (−5)]² = (−3)² = 9; số chia khác 0.",
+    "skill_ids": [
+      "luy-thua"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHI_B03_CANONICAL.md",
+      "blob": "148b384c2fa7e14f2c86d050d8b29fc6754c3aab",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "D"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 3, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHI-B03-P03",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Với x là số hữu tỉ khác 0, x⁷ : x³ bằng gì?",
+    "options": [
+      {
+        "id": "A",
+        "text": "x¹⁰"
+      },
+      {
+        "id": "B",
+        "text": "x⁴"
+      },
+      {
+        "id": "C",
+        "text": "x²¹"
+      },
+      {
+        "id": "D",
+        "text": "x³"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Cùng cơ số khi chia: trừ số mũ."
+    ],
+    "worked_solution": "x⁷ : x³ = x⁴ vì x khác 0.",
+    "skill_ids": [
+      "luy-thua"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHI_B03_CANONICAL.md",
+      "blob": "148b384c2fa7e14f2c86d050d8b29fc6754c3aab",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 3, mục 2.3; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHI-B03-W01",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "(a) Tính (−2/5)³. (b) Viết [(3/7)²]⁴ : (3/7)³ thành một lũy thừa. (c) Tính (−12)² : 4². Giải thích quy tắc đã dùng và điều kiện phép chia.",
+    "answer_key": "(a) −8/125; (b) (3/7)⁵; (c) 9.",
+    "worked_solution": "(a) Nhân ba thừa số −2/5, được −8/125. (b) Lũy thừa của lũy thừa cho (3/7)⁸; chia cùng cơ số khác 0, được (3/7)⁵. (c) Cùng số mũ 2, thương bằng [(−12):4]² = 9; 4² khác 0.",
+    "rubric": [
+      {
+        "criterion": "Tính đúng (a) và giải thích dấu.",
+        "points": 1
+      },
+      {
+        "criterion": "Áp dụng đúng lũy thừa của lũy thừa.",
+        "points": 1
+      },
+      {
+        "criterion": "Chia cùng cơ số đúng và nêu cơ số khác 0.",
+        "points": 1
+      },
+      {
+        "criterion": "Tính (c) đúng và nêu số chia khác 0.",
+        "points": 1
+      }
+    ],
+    "rubric_total": 4,
+    "skill_ids": [
+      "luy-thua"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHI_B03_CANONICAL.md",
+      "blob": "148b384c2fa7e14f2c86d050d8b29fc6754c3aab",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHI"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 3; chấp nhận cách giải tương đương đúng; rubric chỉ để tự đối chiếu."
+  },
+  {
+    "item_id": "THCS-G7-CHI-B04-C01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Tính 18 : 3 × 2.",
+    "options": [
+      {
+        "id": "A",
+        "text": "3"
+      },
+      {
+        "id": "B",
+        "text": "12"
+      },
+      {
+        "id": "C",
+        "text": "1"
+      },
+      {
+        "id": "D",
+        "text": "9"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Nhân, chia cùng thứ tự ưu tiên: làm từ trái sang phải."
+    ],
+    "worked_solution": "18 : 3 = 6, rồi 6 × 2 = 12.",
+    "skill_ids": [
+      "thu-tu-phep-tinh"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHI_B04_CANONICAL.md",
+      "blob": "4e92ae4355713223afe8aa2fa6729aa47cc702ab",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 4, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHI-B04-C02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Nếu a = b, đẳng thức nào luôn đúng?",
+    "options": [
+      {
+        "id": "A",
+        "text": "a + 2 = b − 2"
+      },
+      {
+        "id": "B",
+        "text": "a − 2 = b + 2"
+      },
+      {
+        "id": "C",
+        "text": "a + 2 = b + 2"
+      },
+      {
+        "id": "D",
+        "text": "a = b + 2"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Cộng cùng một số vào hai vế."
+    ],
+    "worked_solution": "Từ a = b suy ra a + 2 = b + 2.",
+    "skill_ids": [
+      "thu-tu-phep-tinh"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHI_B04_CANONICAL.md",
+      "blob": "4e92ae4355713223afe8aa2fa6729aa47cc702ab",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 4, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHI-B04-P01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Tính 2 − [1/2 + (−1/2)²].",
+    "options": [
+      {
+        "id": "A",
+        "text": "3/4"
+      },
+      {
+        "id": "B",
+        "text": "9/4"
+      },
+      {
+        "id": "C",
+        "text": "5/4"
+      },
+      {
+        "id": "D",
+        "text": "7/4"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Tính lũy thừa trước, rồi ngoặc vuông."
+    ],
+    "worked_solution": "(−1/2)² = 1/4; ngoặc bằng 3/4; 2 − 3/4 = 5/4.",
+    "skill_ids": [
+      "thu-tu-phep-tinh"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHI_B04_CANONICAL.md",
+      "blob": "4e92ae4355713223afe8aa2fa6729aa47cc702ab",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 4, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHI-B04-P02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Tìm x biết 2/5 − x = −3/10.",
+    "options": [
+      {
+        "id": "A",
+        "text": "−7/10"
+      },
+      {
+        "id": "B",
+        "text": "7/10"
+      },
+      {
+        "id": "C",
+        "text": "1/10"
+      },
+      {
+        "id": "D",
+        "text": "−1/10"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Chuyển −x sang vế phải và chuyển −3/10 sang vế trái."
+    ],
+    "worked_solution": "x = 2/5 + 3/10 = 7/10. Thử lại: 4/10 − 7/10 = −3/10.",
+    "skill_ids": [
+      "thu-tu-phep-tinh"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHI_B04_CANONICAL.md",
+      "blob": "4e92ae4355713223afe8aa2fa6729aa47cc702ab",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 4, mục 2.3; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHI-B04-W01",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "(a) Tính 3/2 − [1/4 + (−1/2)²]. (b) Tìm x sao cho x − 3/4 = kết quả câu (a). (c) Thay x vào đẳng thức để kiểm tra.",
+    "answer_key": "(a) 1; (b) x = 7/4; (c) 7/4 − 3/4 = 1.",
+    "worked_solution": "(−1/2)² = 1/4. Trong ngoặc là 1/2. Câu (a) bằng 3/2 − 1/2 = 1. Từ x − 3/4 = 1 chuyển −3/4 sang phải, đổi thành +3/4, được x = 7/4. Thay lại được 1.",
+    "rubric": [
+      {
+        "criterion": "Tính đúng lũy thừa và ngoặc.",
+        "points": 1
+      },
+      {
+        "criterion": "Tính đúng biểu thức.",
+        "points": 1
+      },
+      {
+        "criterion": "Chuyển vế đúng, tìm x.",
+        "points": 1
+      },
+      {
+        "criterion": "Thay lại và kết luận.",
+        "points": 1
+      }
+    ],
+    "rubric_total": 4,
+    "skill_ids": [
+      "thu-tu-phep-tinh"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHI_B04_CANONICAL.md",
+      "blob": "4e92ae4355713223afe8aa2fa6729aa47cc702ab",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHI"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 4; chấp nhận cách giải tương đương đúng; rubric chỉ để tự đối chiếu."
+  }
+]
