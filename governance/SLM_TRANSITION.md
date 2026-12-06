@@ -46,6 +46,21 @@ Snapshot cây main `8f6a5b1c575cb5b673c5fec098cfeae61e32e3cd`: 3.548 blob, gồm
 
 Ba tệp JSON của các ca CĐ24 có blob trùng giữa baseline main và gh-pages; không suy ca nào đã được gắn đúng vào mọi luồng thực hành. Không đóng nhầm lỗi nguồn còn tồn tại khi đóng PR lịch sử. Không đánh giá lại bản THPT 1.0 đã nghiệm thu. Chốt danh sách hiện trạng, phạm vi và thứ tự trước khi làm giao diện.
 
+## Nguồn SGK xác minh tại bước 1
+
+Mục lục bản KNTT do NXB Giáo dục Việt Nam cung cấp (kiểm trực tiếp ảnh trang in; không lấy bộ sách khác có cùng tên). 39 chương, 151 bài đánh số; không tính các mục Luyện tập chung, Bài tập cuối chương và Hoạt động thực hành trải nghiệm là bài Kiến thức mới mặc định. Dải bài theo thứ tự chương, dùng làm danh mục đầu vào; tên bài và nội dung lấy trực tiếp từ SGK khi biên soạn.
+
+| Lớp | SGK tập 1 / tập 2 | Dải bài theo chương | Số bài |
+|---|---|---|---:|
+| 6 | [T1](https://taphuan.nxbgd.vn/tap-huan/doc-sach/sgk-toan-6-tap-mot.4699854777) p.4 / [T2](https://taphuan.nxbgd.vn/tap-huan/doc-sach/sgk-toan-6-tap-hai.4699864675) p.3 | 1–7; 8–12; 13–17; 18–20; 21–22; 23–27; 28–31; 32–37; 38–43 | 43 |
+| 7 | [T1](https://taphuan.nxbgd.vn/tap-huan/doc-sach/sgk-toan-7-tap-mot.4714106181) p.4 / [T2](https://taphuan.nxbgd.vn/tap-huan/doc-sach/sgk-toan-7-tap-hai.4700015846) p.3 | 1–4; 5–7; 8–11; 12–16; 17–19; 20–23; 24–28; 29–30; 31–35; 36–37 | 37 |
+| 8 | [T1](https://taphuan.nxbgd.vn/tap-huan/doc-sach/sgk-toan-8-tap-mot.4700097446) p.4 / [T2](https://taphuan.nxbgd.vn/tap-huan/doc-sach/sgk-toan-8-tap-hai.4700102182) p.3 | 1–5; 6–9; 10–14; 15–17; 18–20; 21–24; 25–29; 30–32; 33–37; 38–39 | 39 |
+| 9 | [T1](https://taphuan.nxbgd.vn/tap-huan/doc-sach/sgk-toan-9-tap-mot.4714692201) p.4 / [T2](https://taphuan.nxbgd.vn/tap-huan/doc-sach/sgk-toan-9-tap-hai.4714699696) p.3 | 1–3; 4–6; 7–10; 11–12; 13–17; 18–21; 22–24; 25–26; 27–30; 31–32 | 32 |
+
+Đối chiếu máy với `docs/assets/data/curriculum/kntt-grade{6,7,8,9}-map.json` tại main 8f6a5b1: lớp 6/7/8 có 31/21/16 nhóm, mở rộng các dải số bài (kể cả nhóm không liên tục) khớp từng chương, không thiếu/trùng số bài; lớp 9 có 10 chương nhưng chưa tách mapping từng bài, cần tách khi làm SGK 9. Không chỉnh mapping runtime trong bước 1. Chưa có chuỗi 151 bản thảo Kiến thức bốn tab riêng tại đường dẫn học theo lớp; nguồn Core/CĐ hiện hữu phải rà và tái dùng, không xem là đã đủ 151 bài. Chuẩn hóa tên chương/bài theo SGK khi viết.
+
+SBT: các trang chi tiết sách của NXB có mục Bài mẫu SBT; chưa xác minh bộ SBT đầy đủ 8 tập. Nguồn SBT toàn văn phải được chốt theo đúng lớp/tập trước lô bài cần dùng; không suy Bài mẫu là toàn văn. Chưa đọc kiểm toàn bộ kiến thức 151 bài hoặc cấp PASS học thuật. Không đăng nguồn riêng tư lên repository.
+
 ## Thứ tự nâng cấp THCS — Owner chốt 06/12/2026
 
 Bước 0 đã được Owner chấp thuận trong cuộc trao đổi đánh giá kế hoạch ngày 06/12/2026; quyết định và nhiệm vụ kế tiếp được ghi tại [Issue #1166](https://github.com/TMA2015/self-learning-math/issues/1166). Bảo toàn THPT 1.0; không suy phê duyệt kế hoạch thành quyền merge/deploy hoặc quyền thay đổi dữ liệu.
