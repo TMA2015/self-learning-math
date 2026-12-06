@@ -237,10 +237,16 @@ def _sgk_preview_enabled(flag: str) -> bool:
 
 # Existing build hook owns the opt-in source projection, not a second renderer.
 _THCS_G6_PREVIEW = {}
+_THCS_G6_ENABLED = None
 def _thcs_g6_preview_enabled():
-    # Never inherit the production SLM_SGK_PUBLIC_BANK switch for an unapproved chapter.
+    # A normal candidate build uses the registered V2 source-index batch.
+    # This is not authorization to merge/deploy. No inherited THPT flag.
     import os
-    return os.environ.get("SLM_SGK_G6_PREVIEW") == "1"
+    global _THCS_G6_ENABLED
+    if _THCS_G6_ENABLED is None:
+        profiles = _topic_bank_module().thcs_sgk_g6_ready_profiles()
+        _THCS_G6_ENABLED = bool(profiles) or os.environ.get("SLM_SGK_G6_PREVIEW") == "1"
+    return _THCS_G6_ENABLED
 
 def _thcs_g6_preview(roman):
     if roman not in _THCS_G6_PREVIEW:

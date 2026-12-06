@@ -1898,6 +1898,34 @@ def thcs_sgk_g6_profile(roman):
         raise RuntimeError("THCS invalid chapter map")
     return {"roman":roman,"chapter":"CH"+roman.upper(),"number":number,"lessons":lessons,"title":chapter["title"]}
 
+
+def thcs_sgk_g6_ready_profiles():
+    """Normal build only activates the explicitly registered chapter batch.
+    V2 remains the release gate; a manifest is not deployment authorization.
+    Preview can still run isolated against unregistered, source-locked drafts.
+    """
+    profiles=[thcs_sgk_g6_profile(roman) for roman in ("i","ii")]
+    ready=ROOT/"prototypes/thpt/release-queue/ready"
+    paths=[ready/f'G6-SGK-{p["chapter"]}-B{p["lessons"][0]:02d}-B{p["lessons"][-1]:02d}.md' for p in profiles]
+    exists=[path.is_file() for path in paths]
+    if not any(exists):
+        return []
+    if not all(exists):
+        raise RuntimeError("THCS chapter batch incomplete")
+    for profile,path in zip(profiles,paths):
+        source=f'prototypes/thcs/content-drafts/THCS_G6_{profile["chapter"]}_AUTHOR_SELF_QA.md'
+        raw=(ROOT/source).read_bytes()
+        digest=hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\0"+raw).hexdigest()
+        text=path.read_text(encoding="utf-8")
+        expected={"PACKET_ID":path.stem,"HANDOFF_PROTOCOL":"THPT-TWO-LANE-V2","ACADEMIC_SOURCE_FORMAT":"MULTI_BLOB_SGK","LEARNING_PATH":"SGK_CHAPTER","RELEASE_SCOPE":"FULL_LEARNING_PATH","ACADEMIC_SOURCE_PATH":source,"ACADEMIC_SOURCE_BLOB":digest,"REVIEW_RECEIPT_PATH":source,"REVIEW_RECEIPT_BLOB":digest,"PRIVATE_RD1_COUNT":"0","OFFICIAL_READINESS":"NOT_CLAIMED","RELEASE_AUTHORIZATION":"NO","BLOCKERS":"NONE"}
+        for key,value in expected.items():
+            values=re.findall(r"^"+key+r": (.+)$",text,re.M)
+            if values!=[value]:
+                raise RuntimeError("THCS ready/index mismatch: "+str(path)+" "+key)
+        if re.findall(r"^STATE: (.+)$",text,re.M) not in (["CONTENT_READY"],["RELEASE_READY"]):
+            raise RuntimeError("THCS manifest not ready")
+    return profiles
+
 def build_thcs_sgk_g6(roman):
     profile=thcs_sgk_g6_profile(roman)
     chapter=profile["chapter"]
