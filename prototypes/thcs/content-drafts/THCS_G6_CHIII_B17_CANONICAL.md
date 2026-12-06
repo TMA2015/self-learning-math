@@ -66,7 +66,7 @@
 
     **Đề bài.** Tìm các ước chung của \(-12\) và 18.
 
-    **Lời giải.** Các ước dương chung là \(1;2;3;6\), vì đều chia hết 12 và 18. Lấy cả các số đối, ta được \(\{-6;-3;-2;-1;1;2;3;6\}\).
+    **Lời giải.** Các ước dương chung là \(1;2;3;6\), vì 12 và 18 đều chia hết cho từng số đó. Lấy cả các số đối, ta được \(\{-6;-3;-2;-1;1;2;3;6\}\).
 
     ### 3.4. Tìm bội và vận dụng tính chất
 
