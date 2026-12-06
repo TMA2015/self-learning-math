@@ -1,0 +1,700 @@
+[
+  {
+    "collection": "SGK:G7:CHIV:B12:CORE",
+    "role": "SGK_CORE",
+    "order": 1,
+    "item_id": "GEO14MICRO_001",
+    "skill_id": "tong-goc-tam-giac",
+    "source_ref": {
+      "path": "docs/assets/data/practice/14-tam-giac-micro-v1.json",
+      "blob": "08a1e69399443340dddc033c2eadc286c716daa9"
+    }
+  },
+  {
+    "collection": "SGK:G7:CHIV:B12:CORE",
+    "role": "SGK_CORE",
+    "order": 2,
+    "item_id": "THCS-G7-CHIV-B12-C01",
+    "skill_id": "tong-goc-tam-giac"
+  },
+  {
+    "collection": "SGK:G7:CHIV:B12:CORE",
+    "role": "SGK_CORE",
+    "order": 3,
+    "item_id": "THCS-G7-CHIV-B12-C02",
+    "skill_id": "tong-goc-tam-giac"
+  },
+  {
+    "collection": "SGK:G7:CHIV:B12:CORE",
+    "role": "SGK_CORE",
+    "order": 4,
+    "item_id": "THCS-G7-CHIV-B12-C03",
+    "skill_id": "tong-goc-tam-giac"
+  },
+  {
+    "collection": "SGK:G7:CHIV:B12:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 1,
+    "item_id": "THCS-G7-CHIV-B12-P01",
+    "skill_id": "tong-goc-tam-giac"
+  },
+  {
+    "collection": "SGK:G7:CHIV:B12:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 2,
+    "item_id": "THCS-G7-CHIV-B12-P02",
+    "skill_id": "tong-goc-tam-giac"
+  },
+  {
+    "collection": "SGK:G7:CHIV:B12:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 3,
+    "item_id": "THCS-G7-CHIV-B12-P03",
+    "skill_id": "tong-goc-tam-giac"
+  },
+  {
+    "collection": "SGK:G7:CHIV:B13:CORE",
+    "role": "SGK_CORE",
+    "order": 1,
+    "item_id": "GEO14MICRO_007",
+    "skill_id": "viet-tuong-ung-tam-giac-bang-nhau",
+    "source_ref": {
+      "path": "docs/assets/data/practice/14-tam-giac-micro-v1.json",
+      "blob": "08a1e69399443340dddc033c2eadc286c716daa9"
+    }
+  },
+  {
+    "collection": "SGK:G7:CHIV:B13:CORE",
+    "role": "SGK_CORE",
+    "order": 2,
+    "item_id": "GEO14MICRO_008",
+    "skill_id": "bang-nhau-ccc",
+    "source_ref": {
+      "path": "docs/assets/data/practice/14-tam-giac-micro-v1.json",
+      "blob": "08a1e69399443340dddc033c2eadc286c716daa9"
+    }
+  },
+  {
+    "collection": "SGK:G7:CHIV:B13:CORE",
+    "role": "SGK_CORE",
+    "order": 3,
+    "item_id": "GEO14MICRO_009",
+    "skill_id": "viet-tuong-ung-tam-giac-bang-nhau",
+    "source_ref": {
+      "path": "docs/assets/data/practice/14-tam-giac-micro-v1.json",
+      "blob": "08a1e69399443340dddc033c2eadc286c716daa9"
+    }
+  },
+  {
+    "collection": "SGK:G7:CHIV:B13:CORE",
+    "role": "SGK_CORE",
+    "order": 4,
+    "item_id": "THCS-G7-CHIV-B13-C01",
+    "skill_id": "viet-tuong-ung-tam-giac-bang-nhau"
+  },
+  {
+    "collection": "SGK:G7:CHIV:B13:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 1,
+    "item_id": "THCS-G7-CHIV-B13-P01",
+    "skill_id": "bang-nhau-ccc"
+  },
+  {
+    "collection": "SGK:G7:CHIV:B13:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 2,
+    "item_id": "THCS-G7-CHIV-B13-P02",
+    "skill_id": "bang-nhau-ccc"
+  },
+  {
+    "collection": "SGK:G7:CHIV:B13:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 3,
+    "item_id": "THCS-G7-CHIV-B13-P03",
+    "skill_id": "bang-nhau-ccc"
+  },
+  {
+    "collection": "SGK:G7:CHIV:B14:CORE",
+    "role": "SGK_CORE",
+    "order": 1,
+    "item_id": "GEO14MICRO_010",
+    "skill_id": "bang-nhau-cgc",
+    "source_ref": {
+      "path": "docs/assets/data/practice/14-tam-giac-micro-v1.json",
+      "blob": "08a1e69399443340dddc033c2eadc286c716daa9"
+    }
+  },
+  {
+    "collection": "SGK:G7:CHIV:B14:CORE",
+    "role": "SGK_CORE",
+    "order": 2,
+    "item_id": "GEO14MICRO_011",
+    "skill_id": "bang-nhau-gcg",
+    "source_ref": {
+      "path": "docs/assets/data/practice/14-tam-giac-micro-v1.json",
+      "blob": "08a1e69399443340dddc033c2eadc286c716daa9"
+    }
+  },
+  {
+    "collection": "SGK:G7:CHIV:B14:CORE",
+    "role": "SGK_CORE",
+    "order": 3,
+    "item_id": "GEO14MICRO_012",
+    "skill_id": "bang-nhau-cgc",
+    "source_ref": {
+      "path": "docs/assets/data/practice/14-tam-giac-micro-v1.json",
+      "blob": "08a1e69399443340dddc033c2eadc286c716daa9"
+    }
+  },
+  {
+    "collection": "SGK:G7:CHIV:B14:CORE",
+    "role": "SGK_CORE",
+    "order": 4,
+    "item_id": "THCS-G7-CHIV-B14-C01",
+    "skill_id": "bang-nhau-cgc"
+  },
+  {
+    "collection": "SGK:G7:CHIV:B14:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 1,
+    "item_id": "THCS-G7-CHIV-B14-P01",
+    "skill_id": "bang-nhau-cgc"
+  },
+  {
+    "collection": "SGK:G7:CHIV:B14:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 2,
+    "item_id": "THCS-G7-CHIV-B14-P02",
+    "skill_id": "bang-nhau-gcg"
+  },
+  {
+    "collection": "SGK:G7:CHIV:B14:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 3,
+    "item_id": "THCS-G7-CHIV-B14-P03",
+    "skill_id": "bang-nhau-gcg"
+  },
+  {
+    "collection": "SGK:G7:CHIV:B14:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 4,
+    "item_id": "THCS-G7-CHIV-B14-P04",
+    "skill_id": "bang-nhau-cgc"
+  },
+  {
+    "collection": "SGK:G7:CHIV:B15:CORE",
+    "role": "SGK_CORE",
+    "order": 1,
+    "item_id": "GEO14MICRO_013",
+    "skill_id": "bang-nhau-tam-giac-vuong",
+    "source_ref": {
+      "path": "docs/assets/data/practice/14-tam-giac-micro-v1.json",
+      "blob": "08a1e69399443340dddc033c2eadc286c716daa9"
+    }
+  },
+  {
+    "collection": "SGK:G7:CHIV:B15:CORE",
+    "role": "SGK_CORE",
+    "order": 2,
+    "item_id": "GEO14MICRO_014",
+    "skill_id": "bang-nhau-tam-giac-vuong",
+    "source_ref": {
+      "path": "docs/assets/data/practice/14-tam-giac-micro-v1.json",
+      "blob": "08a1e69399443340dddc033c2eadc286c716daa9"
+    }
+  },
+  {
+    "collection": "SGK:G7:CHIV:B15:CORE",
+    "role": "SGK_CORE",
+    "order": 3,
+    "item_id": "THCS-G7-CHIV-B15-C01",
+    "skill_id": "bang-nhau-tam-giac-vuong"
+  },
+  {
+    "collection": "SGK:G7:CHIV:B15:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 1,
+    "item_id": "GEO14MICRO_015",
+    "skill_id": "bang-nhau-tam-giac-vuong",
+    "source_ref": {
+      "path": "docs/assets/data/practice/14-tam-giac-micro-v1.json",
+      "blob": "08a1e69399443340dddc033c2eadc286c716daa9"
+    }
+  },
+  {
+    "collection": "SGK:G7:CHIV:B15:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 2,
+    "item_id": "THCS-G7-CHIV-B15-P01",
+    "skill_id": "bang-nhau-tam-giac-vuong"
+  },
+  {
+    "collection": "SGK:G7:CHIV:B15:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 3,
+    "item_id": "THCS-G7-CHIV-B15-P02",
+    "skill_id": "bang-nhau-tam-giac-vuong"
+  },
+  {
+    "collection": "SGK:G7:CHIV:B15:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 4,
+    "item_id": "THCS-G7-CHIV-B15-P03",
+    "skill_id": "bang-nhau-tam-giac-vuong"
+  },
+  {
+    "collection": "SGK:G7:CHIV:B16:CORE",
+    "role": "SGK_CORE",
+    "order": 1,
+    "item_id": "GEO14MICRO_004",
+    "skill_id": "tam-giac-can",
+    "source_ref": {
+      "path": "docs/assets/data/practice/14-tam-giac-micro-v1.json",
+      "blob": "08a1e69399443340dddc033c2eadc286c716daa9"
+    }
+  },
+  {
+    "collection": "SGK:G7:CHIV:B16:CORE",
+    "role": "SGK_CORE",
+    "order": 2,
+    "item_id": "GEO14MICRO_005",
+    "skill_id": "nhan-biet-trung-truc",
+    "source_ref": {
+      "path": "docs/assets/data/practice/14-tam-giac-micro-v1.json",
+      "blob": "08a1e69399443340dddc033c2eadc286c716daa9"
+    }
+  },
+  {
+    "collection": "SGK:G7:CHIV:B16:CORE",
+    "role": "SGK_CORE",
+    "order": 3,
+    "item_id": "GEO14MICRO_006",
+    "skill_id": "tinh-chat-duong-trung-truc",
+    "source_ref": {
+      "path": "docs/assets/data/practice/14-tam-giac-micro-v1.json",
+      "blob": "08a1e69399443340dddc033c2eadc286c716daa9"
+    }
+  },
+  {
+    "collection": "SGK:G7:CHIV:B16:CORE",
+    "role": "SGK_CORE",
+    "order": 4,
+    "item_id": "GEO14MICRO_017",
+    "skill_id": "cach-deu-dinh",
+    "source_ref": {
+      "path": "docs/assets/data/practice/14-tam-giac-micro-v1.json",
+      "blob": "08a1e69399443340dddc033c2eadc286c716daa9"
+    }
+  },
+  {
+    "collection": "SGK:G7:CHIV:B16:CORE",
+    "role": "SGK_CORE",
+    "order": 5,
+    "item_id": "THCS-G7-CHIV-B16-C01",
+    "skill_id": "tam-giac-can"
+  },
+  {
+    "collection": "SGK:G7:CHIV:B16:CORE",
+    "role": "SGK_CORE",
+    "order": 6,
+    "item_id": "THCS-G7-CHIV-B16-C02",
+    "skill_id": "tam-giac-can"
+  },
+  {
+    "collection": "SGK:G7:CHIV:B16:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 1,
+    "item_id": "THCS-G7-CHIV-B16-P01",
+    "skill_id": "tam-giac-can"
+  },
+  {
+    "collection": "SGK:G7:CHIV:B16:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 2,
+    "item_id": "THCS-G7-CHIV-B16-P02",
+    "skill_id": "tam-giac-can"
+  },
+  {
+    "collection": "SGK:G7:CHIV:B16:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 3,
+    "item_id": "THCS-G7-CHIV-B16-P03",
+    "skill_id": "nhan-biet-trung-truc"
+  },
+  {
+    "collection": "SGK:G7:CHIV:B16:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 4,
+    "item_id": "THCS-G7-CHIV-B16-P04",
+    "skill_id": "cach-deu-dinh"
+  },
+  {
+    "collection": "SGK:G7:CHIV:B12:WRITTEN",
+    "role": "SGK_WRITTEN",
+    "order": 1,
+    "item_id": "THCS-G7-CHIV-B12-W01",
+    "skill_id": "tong-goc-tam-giac"
+  },
+  {
+    "collection": "SGK:G7:CHIV:B12:FIRST_TRY",
+    "role": "SGK_FIRST_TRY",
+    "order": 1,
+    "item_id": "THCS-G7-CHIV-B12-C01",
+    "skill_id": "tong-goc-tam-giac"
+  },
+  {
+    "collection": "SGK:G7:CHIV:B13:WRITTEN",
+    "role": "SGK_WRITTEN",
+    "order": 1,
+    "item_id": "THCS-G7-CHIV-B13-W01",
+    "skill_id": "bang-nhau-ccc"
+  },
+  {
+    "collection": "SGK:G7:CHIV:B13:FIRST_TRY",
+    "role": "SGK_FIRST_TRY",
+    "order": 1,
+    "item_id": "THCS-G7-CHIV-B13-C01",
+    "skill_id": "viet-tuong-ung-tam-giac-bang-nhau"
+  },
+  {
+    "collection": "SGK:G7:CHIV:B14:WRITTEN",
+    "role": "SGK_WRITTEN",
+    "order": 1,
+    "item_id": "THCS-G7-CHIV-B14-W01",
+    "skill_id": "bang-nhau-cgc"
+  },
+  {
+    "collection": "SGK:G7:CHIV:B14:FIRST_TRY",
+    "role": "SGK_FIRST_TRY",
+    "order": 1,
+    "item_id": "THCS-G7-CHIV-B14-C01",
+    "skill_id": "bang-nhau-cgc"
+  },
+  {
+    "collection": "SGK:G7:CHIV:B15:WRITTEN",
+    "role": "SGK_WRITTEN",
+    "order": 1,
+    "item_id": "THCS-G7-CHIV-B15-W01",
+    "skill_id": "bang-nhau-tam-giac-vuong"
+  },
+  {
+    "collection": "SGK:G7:CHIV:B15:FIRST_TRY",
+    "role": "SGK_FIRST_TRY",
+    "order": 1,
+    "item_id": "THCS-G7-CHIV-B15-C01",
+    "skill_id": "bang-nhau-tam-giac-vuong"
+  },
+  {
+    "collection": "SGK:G7:CHIV:B16:WRITTEN",
+    "role": "SGK_WRITTEN",
+    "order": 1,
+    "item_id": "THCS-G7-CHIV-B16-W01",
+    "skill_id": "tam-giac-can"
+  },
+  {
+    "collection": "SGK:G7:CHIV:B16:WRITTEN",
+    "role": "SGK_WRITTEN",
+    "order": 2,
+    "item_id": "THCS-G7-CHIV-B16-W02",
+    "skill_id": "tinh-chat-duong-trung-truc"
+  },
+  {
+    "collection": "SGK:G7:CHIV:B16:FIRST_TRY",
+    "role": "SGK_FIRST_TRY",
+    "order": 1,
+    "item_id": "THCS-G7-CHIV-B16-C01",
+    "skill_id": "tam-giac-can"
+  },
+  {
+    "collection": "SGK:G7:CHIV:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 1,
+    "item_id": "THCS-G7-CHIV-B12-C02",
+    "skill_id": "tong-goc-tam-giac",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G7:CHIV:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 2,
+    "item_id": "THCS-G7-CHIV-B12-C03",
+    "skill_id": "tong-goc-tam-giac",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G7:CHIV:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 3,
+    "item_id": "THCS-G7-CHIV-B12-P01",
+    "skill_id": "tong-goc-tam-giac",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G7:CHIV:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 4,
+    "item_id": "THCS-G7-CHIV-B12-P02",
+    "skill_id": "tong-goc-tam-giac",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G7:CHIV:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 5,
+    "item_id": "GEO14MICRO_007",
+    "skill_id": "viet-tuong-ung-tam-giac-bang-nhau",
+    "source_ref": {
+      "path": "docs/assets/data/practice/14-tam-giac-micro-v1.json",
+      "blob": "08a1e69399443340dddc033c2eadc286c716daa9"
+    },
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G7:CHIV:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 6,
+    "item_id": "THCS-G7-CHIV-B13-P01",
+    "skill_id": "bang-nhau-ccc",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G7:CHIV:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 7,
+    "item_id": "THCS-G7-CHIV-B13-P02",
+    "skill_id": "bang-nhau-ccc",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G7:CHIV:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 8,
+    "item_id": "THCS-G7-CHIV-B13-P03",
+    "skill_id": "bang-nhau-ccc",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G7:CHIV:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 9,
+    "item_id": "GEO14MICRO_010",
+    "skill_id": "bang-nhau-cgc",
+    "source_ref": {
+      "path": "docs/assets/data/practice/14-tam-giac-micro-v1.json",
+      "blob": "08a1e69399443340dddc033c2eadc286c716daa9"
+    },
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G7:CHIV:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 10,
+    "item_id": "GEO14MICRO_011",
+    "skill_id": "bang-nhau-gcg",
+    "source_ref": {
+      "path": "docs/assets/data/practice/14-tam-giac-micro-v1.json",
+      "blob": "08a1e69399443340dddc033c2eadc286c716daa9"
+    },
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G7:CHIV:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 11,
+    "item_id": "THCS-G7-CHIV-B14-P02",
+    "skill_id": "bang-nhau-gcg",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G7:CHIV:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 12,
+    "item_id": "THCS-G7-CHIV-B14-P03",
+    "skill_id": "bang-nhau-gcg",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G7:CHIV:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 13,
+    "item_id": "THCS-G7-CHIV-B14-P04",
+    "skill_id": "bang-nhau-cgc",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G7:CHIV:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 14,
+    "item_id": "GEO14MICRO_013",
+    "skill_id": "bang-nhau-tam-giac-vuong",
+    "source_ref": {
+      "path": "docs/assets/data/practice/14-tam-giac-micro-v1.json",
+      "blob": "08a1e69399443340dddc033c2eadc286c716daa9"
+    },
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G7:CHIV:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 15,
+    "item_id": "THCS-G7-CHIV-B15-C01",
+    "skill_id": "bang-nhau-tam-giac-vuong",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G7:CHIV:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 16,
+    "item_id": "THCS-G7-CHIV-B15-P01",
+    "skill_id": "bang-nhau-tam-giac-vuong",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G7:CHIV:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 17,
+    "item_id": "THCS-G7-CHIV-B15-P03",
+    "skill_id": "bang-nhau-tam-giac-vuong",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G7:CHIV:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 18,
+    "item_id": "THCS-G7-CHIV-B16-C01",
+    "skill_id": "tam-giac-can",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G7:CHIV:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 19,
+    "item_id": "THCS-G7-CHIV-B16-C02",
+    "skill_id": "tam-giac-can",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G7:CHIV:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 20,
+    "item_id": "THCS-G7-CHIV-B16-P01",
+    "skill_id": "tam-giac-can",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G7:CHIV:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 21,
+    "item_id": "THCS-G7-CHIV-B16-P02",
+    "skill_id": "tam-giac-can",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G7:CHIV:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 22,
+    "item_id": "THCS-G7-CHIV-B16-P03",
+    "skill_id": "nhan-biet-trung-truc",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G7:CHIV:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 23,
+    "item_id": "THCS-G7-CHIV-B16-P04",
+    "skill_id": "cach-deu-dinh",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  }
+]
