@@ -10,7 +10,9 @@
 
     Một thang máy ở tầng hầm thứ hai, tức tầng \(-2\). Thang đi xuống thêm 3 tầng. Ta biểu thị sự thay đổi bằng \(-3\). Kết quả là tầng \(-5\).
 
-    \[(-2)+(-3)=-(2+3)=-5.\]
+    \[
+    (-2)+(-3)=-(2+3)=-5.
+    \]
 
     Hai chuyển động cùng hướng âm làm khoảng cách về phía âm tăng lên. Với hai số dương, ta cộng như đã học ở Chương I.
 
@@ -20,7 +22,9 @@
 
     Nếu đi sang trái 7 đơn vị rồi sang phải 3 đơn vị, 3 bước của hai hướng triệt tiêu nhau; còn 4 bước về phía trái. Nếu đi sang trái 3 đơn vị rồi sang phải 7 đơn vị thì còn 4 bước về phía phải.
 
-    \[(-7)+3=-4;\qquad (-3)+7=4.\]
+    \[
+    (-7)+3=-4;\qquad (-3)+7=4.
+    \]
 
     Cộng khác dấu vì thế có thể nghĩ là bù trừ: phần lớn hơn quyết định hướng, hiệu hai phần số tự nhiên quyết định khoảng cách còn lại.
 

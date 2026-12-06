@@ -34,6 +34,8 @@
 
         \(EP+PF=EF\), nên \(PF=12-7=5\) cm.
 
+    Khi hai điểm A, B nằm cùng phía đối với O trên một đường thẳng, khoảng cách giữa chúng là hiệu của khoảng cách lớn hơn và khoảng cách nhỏ hơn đến O. Chẳng hạn, nếu A cách O 2 cm, B cách O 6 cm và hai điểm ở cùng phía thì AB dài 4 cm. Nếu A và B nằm ở hai phía của O thì phải cộng hai khoảng cách, được 8 cm. Hãy vẽ hai trường hợp để thấy vì sao không thể luôn dùng một phép tính.
+
 === "Kiến thức SGK"
 
     ### 2.1. Đoạn thẳng và độ dài
@@ -46,7 +48,7 @@
 
     <div class="thpt-r4-key-formula" role="note"><strong>Công thức:</strong> Nếu M nằm giữa A và B thì \(AM+MB=AB\). Nếu M khác A, B và \(AM+MB=AB\) thì M nằm giữa A và B.</div>
 
-    Trên cùng tia Ox, nếu A và B khác O và \(OA<OB\) thì A nằm giữa O và B, nên \(AB=OB-OA\). Chẳng hạn OA = 3 cm, OB = 7 cm trên cùng tia, AB = 4 cm. Nếu hai điểm thuộc hai tia đối nhau gốc O thì O nằm giữa và AB = OA + OB. Dùng cùng đơn vị đo trước khi cộng hoặc trừ. Không bỏ qua điều kiện vị trí.
+    Trên cùng tia Ox, nếu A và B khác O và \(OA<OB\) thì A nằm giữa O và B, nên \(AB=OB-OA\). Chẳng hạn \(OA=3\) cm, \(OB=7\) cm trên cùng tia, \(AB=4\) cm. Nếu A và B khác O, thuộc hai tia đối nhau gốc O thì O nằm giữa A và B, nên \(AB=OA+OB\). Dùng cùng đơn vị đo trước khi cộng hoặc trừ. Không bỏ qua điều kiện vị trí.
 
 === "Ví dụ"
 

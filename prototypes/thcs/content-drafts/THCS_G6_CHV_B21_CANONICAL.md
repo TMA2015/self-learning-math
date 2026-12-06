@@ -44,6 +44,10 @@
 
     **Thực hành.** Thử cắt chữ H với nếp gấp thẳng đứng ở chính giữa, hoặc chữ E dạng khối có thanh trên và dưới giống nhau, thanh giữa nằm chính giữa chiều cao. Với chữ E như vậy, nếp gấp nằm ngang.
 
+    ### 1.4. Vẽ phần còn thiếu trên giấy ô vuông
+
+    Hãy tưởng tượng một đường gấp thẳng đứng trên lưới. Một điểm nằm cách đường gấp ba ô về bên trái sẽ trùng với điểm cách đường gấp ba ô về bên phải, ở cùng hàng. Điểm nằm ngay trên đường gấp thì giữ nguyên. Vì vậy, khi vẽ nửa hình còn thiếu, em chỉ cần tìm từng điểm tương ứng rồi nối theo đúng thứ tự.
+
 === "Kiến thức SGK"
 
     ### 2.1. Hình có trục đối xứng
@@ -63,7 +67,7 @@
     | Hình vuông | Hai đường chéo và hai đường qua trung điểm cặp cạnh đối | 4 |
     | Lục giác đều | Ba đường qua cặp đỉnh đối diện, ba đường qua trung điểm cặp cạnh đối diện | 6 |
     | Hình thang cân có hai đáy khác nhau | Đường qua trung điểm hai đáy | 1 |
-    | Đoạn thẳng khác 0 | Đường chứa đoạn thẳng và đường vuông góc với đoạn tại trung điểm | 2 |
+    | Đoạn thẳng có hai đầu mút phân biệt | Đường chứa đoạn thẳng và đường vuông góc với đoạn tại trung điểm | 2 |
 
     <div class="thpt-r4-knowledge-conclusion" role="note"><strong>Kiến thức cần nhớ:</strong> Để kiểm tra một trục, hãy tưởng tượng gấp hình theo đường đó và xem toàn bộ các phần tương ứng có trùng nhau không. Hai phần có diện tích bằng nhau chưa đủ để kết luận đối xứng.</div>
 

@@ -18,7 +18,7 @@
 
     Hai thanh có cùng chiều dài. Thanh thứ nhất chia thành 3 phần bằng nhau và tô 2 phần. Thanh thứ hai chia mỗi phần cũ thành 2 phần nhỏ hơn, tô 4 trong 6 phần. Vùng tô vẫn có cùng độ dài, vì vậy \(\dfrac23=\dfrac46\).
 
-    Ta có thể nhận biết sự bằng nhau mà không cần vẽ: \(2\cdot6=3\cdot4=12\). Với các mẫu khác 0, hai tích chéo bằng nhau chính là điều kiện để hai phân số bằng nhau.
+    Ta có thể nhận biết sự bằng nhau mà không cần vẽ. Với hai phân số \(\dfrac23\) và \(\dfrac46\), lấy tử của phân số thứ nhất nhân với mẫu của phân số thứ hai, rồi lấy mẫu của phân số thứ nhất nhân với tử của phân số thứ hai. Đó là hai tích chéo: \(2\cdot6=3\cdot4=12\). Với các mẫu khác 0, hai tích chéo bằng nhau chính là điều kiện để hai phân số bằng nhau.
 
     **Vận dụng.** Kiểm tra \(\dfrac{-6}{14}\) và \(\dfrac{9}{-21}\) có bằng nhau không.
 

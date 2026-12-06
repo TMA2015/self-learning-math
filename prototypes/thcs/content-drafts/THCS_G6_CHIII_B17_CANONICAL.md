@@ -30,7 +30,7 @@
 
     ### 2.1. Phép chia hết
 
-    <div class="thpt-r4-knowledge-conclusion" role="note"><strong>Khái niệm:</strong> Với \(a,b\in\mathbb Z\), \(b\ne0\), nếu có số nguyên \(q\) sao cho \(a=bq\), ta nói \(a\) chia hết cho \(b\), viết \(a\mathrel{\vdots}b\), và \(a:b=q\).</div>
+    <div class="thpt-r4-knowledge-conclusion" role="note"><strong>Khái niệm:</strong> Với \(a,b\in\mathbb Z\), \(b\ne0\), nếu có số nguyên \(q\) sao cho \(a=bq\), ta nói \(a\) chia hết cho \(b\), viết \(a\mathrel{\vdots}b\), và \(a:b=q\). Nếu không có số nguyên q như vậy, viết \(a\mathrel{\not\vdots}b\).</div>
 
     Khi phép chia hết có hai số khác 0, thương dương nếu hai số cùng dấu, âm nếu khác dấu. Tìm phần số tự nhiên của thương bằng phép chia tương ứng. Với \(b\ne0\), \(0:b=0\).
 

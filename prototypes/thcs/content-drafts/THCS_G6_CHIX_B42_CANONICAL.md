@@ -28,7 +28,7 @@
 
     ### 2.1. Kết quả có thể
 
-    <div class="thpt-r4-knowledge-conclusion" role="note"><strong>Khái niệm:</strong> Các kết quả của trò chơi, thí nghiệm có thể xảy ra gọi là các kết quả có thể.</div>
+    <div class="thpt-r4-knowledge-conclusion" role="note"><strong>Khái niệm:</strong> Trước khi thực hiện trò chơi hoặc thí nghiệm, những kết quả mà ta có thể thu được, theo cách ghi đã chọn, gọi là các kết quả có thể.</div>
 
     Cần xác định rõ thí nghiệm và điều được ghi nhận. Tung đồng xu ghi mặt: sấp, ngửa. Rút một quả bóng ghi màu: các màu thực sự có trong túi.
 

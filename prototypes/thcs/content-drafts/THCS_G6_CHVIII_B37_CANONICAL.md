@@ -20,7 +20,7 @@
 
     <svg viewBox="0 0 330 116" role="img" aria-label="Bốn góc minh họa: nhọn 45 độ, vuông 90 độ, tù 120 độ, bẹt 180 độ" style="display:block;width:100%;max-width:330px;height:auto;margin:12px auto" xmlns="http://www.w3.org/2000/svg"><g font-family="Arial,Helvetica,sans-serif" stroke-linecap="round" stroke-linejoin="round"><path d="M37 65H68 M37 65L58.920 43.080" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="37" cy="65" r="2.4" fill="currentColor"/><path d="M49 65 A12 12 0 0 0 45.485 56.515" fill="none" stroke="currentColor" stroke-width="1.2"/><text x="37" y="89" font-size="13" text-anchor="middle" fill="currentColor">Nhọn</text><text x="37" y="106" font-size="13" text-anchor="middle" fill="currentColor">45°</text><path d="M119 65H150 M119 65L119.000 34.000" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="119" cy="65" r="2.4" fill="currentColor"/><path d="M128 65v-9h-9" fill="none" stroke="currentColor" stroke-width="1.2"/><text x="119" y="89" font-size="13" text-anchor="middle" fill="currentColor">Vuông</text><text x="119" y="106" font-size="13" text-anchor="middle" fill="currentColor">90°</text><path d="M201 65H232 M201 65L185.500 38.153" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="201" cy="65" r="2.4" fill="currentColor"/><path d="M213 65 A12 12 0 0 0 195.000 54.608" fill="none" stroke="currentColor" stroke-width="1.2"/><text x="201" y="89" font-size="13" text-anchor="middle" fill="currentColor">Tù</text><text x="201" y="106" font-size="13" text-anchor="middle" fill="currentColor">120°</text><path d="M283 65H314 M283 65L252.000 65.000" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="283" cy="65" r="2.4" fill="currentColor"/><path d="M295 65 A12 12 0 0 0 271.000 65.000" fill="none" stroke="currentColor" stroke-width="1.2"/><text x="283" y="89" font-size="13" text-anchor="middle" fill="currentColor">Bẹt</text><text x="283" y="106" font-size="13" text-anchor="middle" fill="currentColor">180°</text></g></svg>
 
-    Dùng góc vuông làm mốc \(90^\circ\): góc mở nhỏ hơn là góc nhọn, mở lớn hơn nhưng chưa bẹt là góc tù. Góc bẹt bằng \(180^\circ\). Một góc đo \(40^\circ\) nhỏ hơn góc đo \(65^\circ\), dù trên hình góc thứ nhất có cạnh vẽ dài hơn.
+    Dùng góc vuông làm mốc \(90^\circ\): góc có số đo lớn hơn \(0^\circ\) và nhỏ hơn \(90^\circ\) là góc nhọn; mở lớn hơn góc vuông nhưng chưa bẹt là góc tù. Khi hai cạnh trùng nhau như hai kim đồng hồ đúng 12 giờ, ta có góc không, số đo \(0^\circ\). Góc bẹt bằng \(180^\circ\). Một góc đo \(40^\circ\) nhỏ hơn góc đo \(65^\circ\), dù trên hình góc thứ nhất có cạnh vẽ dài hơn.
 
     **Vận dụng.** Ba góc có số đo 35, 95, 90 độ. Xếp theo thứ tự tăng dần và gọi tên loại góc.
 
@@ -32,7 +32,7 @@
 
     ### 2.1. Số đo và cách đo
 
-    <div class="thpt-r4-knowledge-conclusion" role="note"><strong>Kiến thức cần nhớ:</strong> Mỗi góc có một số đo xác định không vượt quá 180 độ, đơn vị là độ, kí hiệu \(^{\circ}\). Số đo góc bẹt là \(180^\circ\); góc có hai cạnh phân biệt không bẹt có số đo lớn hơn 0 và nhỏ hơn \(180^\circ\).</div>
+    <div class="thpt-r4-knowledge-conclusion" role="note"><strong>Kiến thức cần nhớ:</strong> Mỗi góc có một số đo xác định không vượt quá 180 độ, đơn vị là độ, kí hiệu °. Số đo góc bẹt là \(180^\circ\); góc có hai cạnh phân biệt không bẹt có số đo lớn hơn 0 và nhỏ hơn \(180^\circ\).</div>
 
     Để đo: tâm thước trùng đỉnh, một cạnh qua vạch 0, đọc số tại cạnh kia theo đúng dãy bắt đầu từ vạch 0. Hai góc bằng nhau nếu có cùng số đo; góc có số đo lớn hơn là góc lớn hơn.
 

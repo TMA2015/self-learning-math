@@ -40,7 +40,7 @@
 
     ### 2.2. Ước lượng
 
-    <div class="thpt-r4-knowledge-conclusion" role="note"><strong>Kiến thức cần nhớ:</strong> Ước lượng giúp dự đoán gần đúng kết quả của phép đo hoặc phép tính. Chọn số dễ tính và đủ gần với số đã cho. Khi cần kết luận có vượt giới hạn hay không, dùng cận trên/cận dưới có căn cứ hoặc tính chính xác.</div>
+    <div class="thpt-r4-knowledge-conclusion" role="note"><strong>Kiến thức cần nhớ:</strong> Ước lượng giúp dự đoán gần đúng kết quả của phép đo hoặc phép tính. Chọn số dễ tính và đủ gần với số đã cho. Khi cần kết luận có vượt giới hạn hay không, dùng một số chắc chắn không nhỏ hơn hoặc không lớn hơn kết quả thật, tùy câu hỏi, hoặc tính chính xác.</div>
 
 === "Ví dụ"
 

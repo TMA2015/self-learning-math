@@ -22,7 +22,7 @@
 
     Vẽ đoạn AB dài 7 cm. Đo từ A trên đoạn AB một khoảng 3,5 cm, đánh dấu M. Đo lại MB được 3,5 cm. Với một dải giấy, có thể gấp hai đầu A, B chồng khít; nếp gấp cắt đoạn AB tại trung điểm.
 
-    **Vận dụng.** I là trung điểm của CD và CI = 4,2 cm. CD dài bao nhiêu?
+    **Vận dụng.** I là trung điểm của CD và \(CI=4{,}2\) cm. CD dài bao nhiêu?
 
     ??? question "Đối chiếu"
 
@@ -48,9 +48,9 @@
 
     ### 3.2. Kiểm tra một điểm
 
-    **Đề bài.** N nằm giữa E, F; EN = 5 cm, EF = 10 cm. N có là trung điểm không?
+    **Đề bài.** N nằm giữa E, F; \(EN=5\) cm, \(EF=10\) cm. N có là trung điểm không?
 
-    **Lời giải.** \(NF=10-5=5\) cm. N nằm giữa và EN = NF, nên N là trung điểm.
+    **Lời giải.** \(NF=10-5=5\) cm. N nằm giữa và \(EN=NF\), nên N là trung điểm.
 
     ### 3.3. Hai lần chia đôi
 

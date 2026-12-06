@@ -1,19 +1,19 @@
-# Toán 6 · Chương V — bàn giao nguồn biên soạn 1.0.0
+# Toán 6 · Chương V — bàn giao nguồn biên soạn 1.0.1
 
 AUTHOR_SELF_QA_RECEIPT — 06/12/2026  
 PHẠM VI: SGK KNTT lớp 6 Chương V, Bài 21–22.  
 CHUẨN: governance/SLM_CONTENT_STANDARD.md trên main; mẫu ChIV và yêu cầu Owner về đồng bộ hình.  
 S1_RECEIPT: NXB GDVN, https://taphuan.nxbgd.vn/tap-huan/doc-sach/sgk-toan-6-tap-mot.4699854777 ; đọc trực tiếp ảnh trang in 98–109 (B21, B22 và Luyện tập chung) ngày 06/12/2026. Chưa đọc SBT. Ví dụ, sơ đồ, bài tập mới tự biên soạn.  
 Q18_VERIFICATION_MODE: AUTHOR_SELF_VERIFIED (tự kiểm nguồn; không phải independent review hoặc READY V2).  
-VERSION: 1.0.0
+VERSION: 1.0.1
 
 ## Nguồn duy nhất và khóa phiên bản
 
 | Tệp canonical | Git blob |
 |---|---|
-| THCS_G6_CHV_B21_CANONICAL.md | 3fd794f8a8673b4be16b1c64c2f57c94b25f09e4 |
-| THCS_G6_CHV_B22_CANONICAL.md | 383f2e883bae0e7d524c98803a4f818db17e8836 |
-| THCS_G6_CHV_ITEMS.json | 3a1ff70c8f5d33722f5f99fcf0b06e37d6363983 |
+| THCS_G6_CHV_B21_CANONICAL.md | 95d1a28e45ce1443d7d526d66c8d51ea812e2eac |
+| THCS_G6_CHV_B22_CANONICAL.md | 3ba581a2dfeb337e3a10c01eecbd3cae727ecf58 |
+| THCS_G6_CHV_ITEMS.json | 75977c18ac48a344e4f7775a028fc3b0a639f8c0 |
 | THCS_G6_CHV_PLACEMENTS.json | 0eabce87369e7b8ea80ad4ad187ce0bedafe7fa5 |
 
 6 ID cũ tham chiếu nguyên blob, giữ nội dung và metadata:
@@ -34,3 +34,7 @@ VERSION: 1.0.0
 - 23 ID chính, 2 FIRST_TRY và 10 SELF_CHECK reuse-only; tổng 35 placements. Tự kiểm toán, lời giải, phương án, rubric; không giả chấm Written. Tự kiểm tra chỉ phản hồi sau nộp toàn lượt.
 - Nguồn cấp tác giả đã đóng gói, chưa tích hợp/phát hành. Giữ nguyên ChI–IV, main, runtime, test và workflow. Khi tích hợp dùng nguồn canonical, cần consumer nhận nguồn CĐ20, không nhân bản.
 AUTHOR_SIGNOFF: ChatGPT tự kiểm nguồn, không mạo danh reviewer độc lập.
+
+## Rà soát cuối lớp 6 theo Owner — 06/12/2026
+
+B21–22 bổ sung giải thích thao tác vẽ phần đối xứng trên lưới ngay trong Khám phá; chuẩn hóa thuật ngữ đoạn thẳng có hai đầu mút phân biệt. Giữ kiến thức, hình, đáp án, ID và placement còn lại; cập nhật khóa nguồn.

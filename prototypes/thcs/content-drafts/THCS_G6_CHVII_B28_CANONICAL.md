@@ -32,6 +32,8 @@
 
     Với số dương, so sánh phần nguyên trước rồi đến từng hàng thập phân từ trái sang phải. Có thể thêm chữ số 0 ở cuối phần thập phân để dễ đối chiếu: \(2{,}8=2{,}80>2{,}75\). Với số âm, so sánh hai số đối dương rồi đảo chiều bất đẳng thức: \(-2{,}8<-2{,}75\).
 
+    Khi đọc một số thập phân, dấu phẩy phân cách phần viết số nguyên và phần thập phân. Chẳng hạn, số \(3{,}125\) có 3 đơn vị, 1 phần mười, 2 phần trăm và 5 phần nghìn. Ba chữ số sau dấu phẩy cho biết có thể viết số này thành phân số thập phân \(\dfrac{3125}{1000}\). Nếu có dấu âm, ta giữ dấu âm khi đổi cách viết.
+
 === "Kiến thức SGK"
 
     ### 2.1. Phân số thập phân và số thập phân

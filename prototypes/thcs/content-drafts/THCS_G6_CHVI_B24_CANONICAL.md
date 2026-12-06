@@ -28,7 +28,7 @@
 
     <svg viewBox="0 0 320 98" role="img" aria-label="Hai đơn vị nguyên và ba phần năm đơn vị thứ ba" style="display:block;width:100%;max-width:320px;height:auto;margin:12px auto" xmlns="http://www.w3.org/2000/svg"><g font-family="Arial,Helvetica,sans-serif" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="22" width="95" height="32" fill="#3b82f6" fill-opacity=".13"/><rect x="10" y="22" width="95" height="32" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M29 22V54 M48 22V54 M67 22V54 M86 22V54" fill="none" stroke="currentColor" stroke-width="1.2"/><rect x="112" y="22" width="95" height="32" fill="#3b82f6" fill-opacity=".13"/><rect x="112" y="22" width="95" height="32" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M131 22V54 M150 22V54 M169 22V54 M188 22V54" fill="none" stroke="currentColor" stroke-width="1.2"/><rect x="214" y="22" width="57" height="32" fill="#3b82f6" fill-opacity=".13"/><rect x="214" y="22" width="95" height="32" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M233 22V54 M252 22V54 M271 22V54 M290 22V54" fill="none" stroke="currentColor" stroke-width="1.2"/><text x="57.5" y="76" fill="currentColor" text-anchor="middle" font-size="13">1</text><text x="159.5" y="76" fill="currentColor" text-anchor="middle" font-size="13">1</text><text x="261.5" y="76" fill="currentColor" text-anchor="middle" font-size="13">3/5</text></g></svg>
 
-    Hai thanh nguyên và ba phần năm của thanh thứ ba có tổng độ dài \(2+\dfrac35\). Viết gọn thành hỗn số dương \(2\dfrac35\). Mỗi đơn vị có 5 phần năm, nên hai đơn vị và ba phần năm là 13 phần năm. Vì thế \(2\dfrac35=\dfrac{13}{5}\). Đổi ngược bằng phép chia có dư.
+    Hai thanh nguyên và ba phần năm của thanh thứ ba có tổng độ dài \(2+\dfrac35\). Viết gọn thành hỗn số dương \(2\dfrac35\), trong đó 2 là phần nguyên, \(\dfrac35\) là phần phân số. Mỗi đơn vị có 5 phần năm, nên hai đơn vị và ba phần năm là 13 phần năm. Vì thế \(2\dfrac35=\dfrac{13}{5}\). Đổi ngược bằng phép chia có dư.
 
 === "Kiến thức SGK"
 
@@ -48,7 +48,7 @@
 
     <div class="thpt-r4-key-formula" role="note"><strong>Công thức:</strong> Với \(q\) là số nguyên dương và \(r\in\mathbb N,\ 0&lt;r&lt;b\), \(b\) là số nguyên dương, \(q\dfrac rb=q+\dfrac rb=\dfrac{qb+r}{b}\).</div>
 
-    Khi chia tử dương a cho mẫu dương b, nếu \(a>b\) và có thương q, dư r khác 0, thì \(\dfrac ab=q\dfrac rb\). Nếu dư 0, kết quả là số nguyên; không cần viết hỗn số. Nếu \(a<b\), giữ phân số.
+    Khi chia tử dương a cho mẫu dương b, nếu \(a>b\) và có thương q, dư r khác 0, thì \(\dfrac ab=q\dfrac rb\). Thương q là phần nguyên, \(\dfrac rb\) là phần phân số. Nếu dư 0, kết quả là số nguyên; không cần viết hỗn số. Nếu \(a<b\), giữ phân số.
 
 === "Ví dụ"
 

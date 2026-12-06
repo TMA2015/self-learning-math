@@ -42,6 +42,10 @@
 
     Bốn phần được tạo từ một mảnh, đối diện nhau từng cặp quanh O. Quay họa tiết nửa vòng quanh O để kiểm tra tâm đối xứng. Họa tiết còn có trục đối xứng theo các nếp gấp đã dùng.
 
+    ### 1.4. Vẽ điểm tương ứng qua tâm
+
+    Trên lưới ô vuông, từ tâm O đi sang phải hai ô rồi lên ba ô để đến điểm A. Khi quay nửa vòng quanh O, điểm tương ứng sẽ nằm sang trái hai ô và xuống ba ô. Làm như vậy với từng đỉnh rồi nối các điểm tương ứng theo thứ tự, em sẽ có phần hình còn thiếu.
+
 === "Kiến thức SGK"
 
     ### 2.1. Hình có tâm đối xứng
@@ -54,7 +58,7 @@
 
     | Hình | Tâm đối xứng |
     | --- | --- |
-    | Đoạn thẳng khác 0 | Trung điểm của đoạn |
+    | Đoạn thẳng có hai đầu mút phân biệt | Trung điểm của đoạn |
     | Hình tròn | Tâm của hình tròn |
     | Hình bình hành, hình chữ nhật, hình thoi, hình vuông | Giao điểm hai đường chéo |
     | Hình lục giác đều | Giao điểm các đường chéo chính |

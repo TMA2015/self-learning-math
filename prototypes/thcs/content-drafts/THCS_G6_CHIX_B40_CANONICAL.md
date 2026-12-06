@@ -24,7 +24,7 @@
 
     Tháng 1 chi nhiều hơn thu 4 nghìn đồng; tháng 2 và tháng 3 thu nhiều hơn chi. Tổng \( -4+6+2=4\) nghìn đồng.
 
-    **Vận dụng.** Từ biểu đồ sách trên, tổ 1 và tổ 2 góp nhiều hơn hai tổ còn lại bao nhiêu quyển?
+    **Vận dụng.** Từ biểu đồ sách trên, tổng số sách của tổ 1 và tổ 2 chênh bao nhiêu quyển so với tổng của hai tổ còn lại?
 
     ??? question "Đối chiếu"
 

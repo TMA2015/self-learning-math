@@ -42,6 +42,8 @@
 
         Mỗi hình cần sáu miếng, nên \(12:6=2\) hình.
 
+    Khi quan sát hình lục giác, em còn thấy có thể nối A với C, B với D, C với E, D với F, E với A, F với B. Những đoạn nối này là các đường chéo phụ, khác với ba đường chéo chính nối hai đỉnh đối diện.
+
 === "Kiến thức SGK"
 
     ### 2.1. Hình tam giác đều
@@ -60,7 +62,7 @@
 
     <div class="thpt-r4-knowledge-conclusion" role="note"><strong>Tính chất:</strong> Hình lục giác đều có sáu cạnh bằng nhau, sáu góc bằng nhau và đều bằng \(120^\circ\), ba đường chéo chính bằng nhau.</div>
 
-    Với các đỉnh A, B, C, D, E, F theo thứ tự quanh hình, các đường chéo chính là AD, BE, CF. Sáu tam giác đều có chung đỉnh O ở tâm hình và mỗi cạnh ngoài bằng cạnh lục giác. Mỗi đường chéo chính dài gấp đôi cạnh lục giác.
+    Với các đỉnh A, B, C, D, E, F theo thứ tự quanh hình, các đường chéo chính là AD, BE, CF. Sáu đường chéo AC, BD, CE, DF, EA, FB nối hai đỉnh có một đỉnh xen giữa, gọi là các đường chéo phụ. Sáu tam giác đều có chung đỉnh O ở tâm hình và mỗi cạnh ngoài bằng cạnh lục giác. Mỗi đường chéo chính dài gấp đôi cạnh lục giác.
 
     | Hình | Số cạnh | Góc ở mỗi đỉnh |
     | --- | --- | --- |

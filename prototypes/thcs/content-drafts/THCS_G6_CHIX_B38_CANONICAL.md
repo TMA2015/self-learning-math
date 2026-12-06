@@ -37,7 +37,7 @@
 
     <div class="thpt-r4-knowledge-conclusion" role="note"><strong>Khái niệm:</strong> Những thông tin thu được để nghiên cứu một vấn đề gọi là dữ liệu. Có dữ liệu là số (số liệu) và dữ liệu không phải số.</div>
 
-    Kiểm tra dữ liệu có đúng đối tượng, đúng loại, đúng đơn vị và hợp lí với tình huống hay không. Số học sinh không thể âm hoặc là số lẻ thập phân; nhiệt độ có thể âm.
+    Kiểm tra dữ liệu có đúng đối tượng, đúng loại, đúng đơn vị và hợp lí với tình huống hay không. Số học sinh không thể âm hoặc là số không nguyên; nhiệt độ có thể âm.
 
     ### 2.2. Thu thập dữ liệu
 

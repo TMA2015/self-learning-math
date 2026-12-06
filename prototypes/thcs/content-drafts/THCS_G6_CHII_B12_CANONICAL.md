@@ -10,7 +10,7 @@
 
     Hai đèn nháy cùng lúc. Đèn A nháy mỗi 8 giây, đèn B mỗi 12 giây. Tính từ lúc đầu, các thời điểm nháy của A là \(0;8;16;24;32;\ldots\), của B là \(0;12;24;36;\ldots\). Lần gặp lại sớm nhất là sau 24 giây.
 
-    Thời điểm chung phải là bội của cả hai chu kì. Lần gặp lại đầu tiên là bội chung dương nhỏ nhất.
+    Thời điểm chung phải là bội của cả hai chu kì. Lần gặp lại đầu tiên là bội chung dương nhỏ nhất, gọi là bội chung nhỏ nhất (BCNN).
 
     ### 1.2. Vì sao chọn số mũ lớn nhất?
 
@@ -30,7 +30,11 @@
 
     ### 2.1. Bội chung và BCNN
 
-    Xét các số tự nhiên khác 0. Bội chung là số thuộc tập bội của tất cả số đã cho. Kí hiệu \(\text{BC}(a,b)\) là tập bội chung, \(\text{BCNN}(a,b)\) là bội chung nhỏ nhất khác 0.
+    Xét các số tự nhiên khác 0.
+
+    <div class="thpt-r4-knowledge-conclusion" role="note"><strong>Khái niệm:</strong> Bội chung là số thuộc tập bội của tất cả số đã cho. Bội chung nhỏ nhất là bội chung nhỏ nhất khác 0.</div>
+
+    Kí hiệu \(\text{BC}(a,b)\) là tập bội chung, \(\text{BCNN}(a,b)\) là bội chung nhỏ nhất khác 0.
 
     Nếu số lớn nhất là bội của mọi số còn lại, nó là BCNN. \(\text{BCNN}(a,1)=a\) và thêm số 1 không làm thay đổi BCNN của các số dương.
 

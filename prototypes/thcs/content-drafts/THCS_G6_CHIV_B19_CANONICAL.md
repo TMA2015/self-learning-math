@@ -22,7 +22,7 @@
 
     <svg viewBox="0 0 300 160" role="img" aria-label="Hình thoi ABCD, hai đường chéo AC và BD vuông góc" style="display:block;width:100%;max-width:480px;height:auto;margin:12px auto" xmlns="http://www.w3.org/2000/svg"><polygon points="150,20 246,80 150,140 54,80" fill="#3b82f6" fill-opacity=".13" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M150 20V140M54 80H246M150 69H161V80" fill="none" stroke="currentColor" stroke-width="1.3"/><text x="150" y="15" fill="currentColor" text-anchor="middle" font-size="13">A</text><text x="260" y="84" fill="currentColor" text-anchor="middle" font-size="13">B</text><text x="150" y="155" fill="currentColor" text-anchor="middle" font-size="13">C</text><text x="40" y="84" fill="currentColor" text-anchor="middle" font-size="13">D</text><text x="139" y="96" fill="currentColor" text-anchor="middle" font-size="13">O</text></svg>
 
-    Quan sát hai đường chéo AC và BD: chúng vuông góc tại O. Hai cặp cạnh đối song song; hai góc đối có số đo bằng nhau.
+    Quan sát hai đường chéo AC và BD: chúng vuông góc tại O. Hai cặp cạnh đối song song. Hai góc ở hai đỉnh không kề nhau (chẳng hạn góc tại A và C) gọi là hai góc đối; chúng có số đo bằng nhau.
 
     **Thực hành.** Vẽ AB dài 4 cm. Từ B vẽ một tia không nằm trên đường thẳng AB, lấy C sao cho BC dài 4 cm. Qua A vẽ đường song song BC, qua C vẽ đường song song AB. Hai đường cắt nhau tại D. Dùng compa hoặc thước kiểm tra bốn cạnh.
 
@@ -34,7 +34,7 @@
 
     <svg viewBox="0 0 310 155" role="img" aria-label="Hình bình hành ABCD, hai đường chéo cắt nhau tại trung điểm O" style="display:block;width:100%;max-width:480px;height:auto;margin:12px auto" xmlns="http://www.w3.org/2000/svg"><polygon points="40,120 220,120 270,30 90,30" fill="#3b82f6" fill-opacity=".13" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M40 120L270 30M220 120L90 30" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="4 3"/><text x="28" y="137" fill="currentColor" text-anchor="middle" font-size="13">A</text><text x="226" y="137" fill="currentColor" text-anchor="middle" font-size="13">B</text><text x="282" y="25" fill="currentColor" text-anchor="middle" font-size="13">C</text><text x="80" y="25" fill="currentColor" text-anchor="middle" font-size="13">D</text><text x="158" y="70" fill="currentColor" text-anchor="middle" font-size="13">O</text></svg>
 
-    Nếu gập thước đo theo hai đoạn OA, OC sẽ thấy chúng bằng nhau; tương tự OB và OD. O là trung điểm của cả hai đường chéo.
+    Dùng thước đo OA và OC, em sẽ thấy hai đoạn có độ dài bằng nhau. Đo OB và OD cũng vậy. O là trung điểm của cả hai đường chéo.
 
     **Thực hành.** Vẽ AB dài 7 cm. Từ B vẽ tia không nằm trên đường AB, lấy C sao cho BC dài 3 cm. Vẽ hai đường song song: qua A song song BC, qua C song song AB. Giao điểm là D. Đo lại hai cặp cạnh đối và các đoạn trên hai đường chéo.
 
@@ -131,7 +131,7 @@
 
     ### 4.4. Nhầm cạnh bên với đáy
 
-    Trong hình thang cân có hai đáy dài khác nhau, hai cạnh bên mới bằng nhau. Hai góc bằng nhau được xét tại hai đầu cùng một đáy.
+    Trong hình thang cân, hai cạnh bên bằng nhau; hai đáy không nhất thiết bằng nhau. Hai góc bằng nhau được xét tại hai đầu cùng một đáy.
 
 *Nguồn kiến thức: SGK Toán 6 Kết nối tri thức với cuộc sống, tập một, Bài 19.*
 

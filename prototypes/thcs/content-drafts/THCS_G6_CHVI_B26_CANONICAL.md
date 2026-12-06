@@ -38,7 +38,7 @@
 
     ### 2.2. Tính chất của phép nhân
 
-    Với các phân số x, y, z: giao hoán \(xy=yx\), kết hợp \((xy)z=x(yz)\), nhân với 1: \(x\cdot1=x\), nhân với 0: \(x\cdot0=0\), phân phối \(x(y+z)=xy+xz\). Hệ quả \(x(y-z)=xy-xz\).
+    <div class="thpt-r4-knowledge-conclusion" role="note"><strong>Tính chất:</strong> Với các phân số x, y, z: giao hoán \(xy=yx\), kết hợp \((xy)z=x(yz)\), nhân với 1: \(x\cdot1=x\), nhân với 0: \(x\cdot0=0\), phân phối \(x(y+z)=xy+xz\). Hệ quả \(x(y-z)=xy-xz\).</div>
 
     ### 2.3. Nghịch đảo và phép chia
 

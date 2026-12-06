@@ -20,12 +20,12 @@ Owner cung cấp PDF 15 trang, metadata sách bài tập, trang in 7–21. Đã 
 
 | Tệp canonical candidate | Git blob |
 |---|---|
-| THCS_G6_CHVI_B23_CANONICAL.md | b76bfdd387816ef05ee0febc06e7e4b9f2d109e6 |
-| THCS_G6_CHVI_B24_CANONICAL.md | cbf2404af576335d263baeec11f5643999f600f4 |
-| THCS_G6_CHVI_B25_CANONICAL.md | 829fd372071ddb9d9d5122d89182a8f6f4976a21 |
-| THCS_G6_CHVI_B26_CANONICAL.md | b9f06cbcf4445b272f386388b27dd69cb6ad561f |
+| THCS_G6_CHVI_B23_CANONICAL.md | 7dabd0744a15bc61ca41ecb878269998b7ad5cad |
+| THCS_G6_CHVI_B24_CANONICAL.md | 83b99f5b7501244571bf34fe30f4b72baa6f7da1 |
+| THCS_G6_CHVI_B25_CANONICAL.md | 52ad1a8db9b8e33a8867e1a31f1f9e89c4cedeb7 |
+| THCS_G6_CHVI_B26_CANONICAL.md | b3a5d3125c1ad640715ea536cefef12e5322519e |
 | THCS_G6_CHVI_B27_CANONICAL.md | e6cb3f60b3f00e8497bc49f128f3986609441850 |
-| THCS_G6_CHVI_ITEMS.json | 0a366e27a4e28996e2e309b322135ff26cfe9c21 |
+| THCS_G6_CHVI_ITEMS.json | a7c60ec69556e3a83dc25342ff634974c473f912 |
 | THCS_G6_CHVI_PLACEMENTS.json | 585d1d3aaafefe8f2d05ba3dadf0fbe84479ea4a |
 
 21 ID cũ tham chiếu nguyên blob, giữ nội dung và metadata:
@@ -48,3 +48,7 @@ Owner cung cấp PDF 15 trang, metadata sách bài tập, trang in 7–21. Đã 
 - 46 ID chính, 5 FIRST_TRY, 15 SELF_CHECK reuse-only, tổng 66 placements. SELF_CHECK chỉ phản hồi sau nộp toàn lượt. Không nhân bản nội dung kho cũ, không cấp skill/Mastery mới.
 - Đã chốt đối chiếu nguồn học thuật cấp tác giả; chưa tích hợp, chưa phát hành. Không chạy CI, không sửa test/workflow/runtime, không mở rộng phạm vi pilot, không tự merge/deploy. ChI–V bất biến.
 AUTHOR_SIGNOFF: tự kiểm cấp tác giả, đã đối chiếu SGK/SBT gốc; không mạo danh reviewer độc lập.
+
+## Rà soát cuối lớp 6 theo Owner — 06/12/2026
+
+Kế thừa đối chiếu SGK/SBT tập hai đã hoàn tất; đọc lại mạch Khám phá và Kiến thức SGK B23–27. B23 giải thích tích chéo, B24 nêu rõ phần nguyên và phần phân số, B25 bổ sung liên hệ quy tắc dấu ngoặc trong Khám phá, B25–26 làm rõ khung tính chất. B27 giữ nguyên. Không đổi ID, đáp án, placement; cập nhật khóa nguồn.

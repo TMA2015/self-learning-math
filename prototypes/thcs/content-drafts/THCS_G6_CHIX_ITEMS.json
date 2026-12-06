@@ -33,7 +33,7 @@
     "difficulty": "UNDERSTAND",
     "source": {
       "path": "prototypes/thcs/content-drafts/THCS_G6_CHIX_B38_CANONICAL.md",
-      "blob": "b997e0fb3e19eeeef6666d75d601b0961adfd692",
+      "blob": "72534c18a86588546dd1b43a58c3e831edbc10ac",
       "heading": "§2.1",
       "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHIX"
     },
@@ -83,7 +83,7 @@
     "difficulty": "APPLY",
     "source": {
       "path": "prototypes/thcs/content-drafts/THCS_G6_CHIX_B38_CANONICAL.md",
-      "blob": "b997e0fb3e19eeeef6666d75d601b0961adfd692",
+      "blob": "72534c18a86588546dd1b43a58c3e831edbc10ac",
       "heading": "§2.1",
       "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHIX"
     },
@@ -132,7 +132,7 @@
     "difficulty": "APPLY",
     "source": {
       "path": "prototypes/thcs/content-drafts/THCS_G6_CHIX_B38_CANONICAL.md",
-      "blob": "b997e0fb3e19eeeef6666d75d601b0961adfd692",
+      "blob": "72534c18a86588546dd1b43a58c3e831edbc10ac",
       "heading": "§2.2",
       "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHIX"
     },
@@ -179,7 +179,7 @@
     "difficulty": "SYNTHESIS",
     "source": {
       "path": "prototypes/thcs/content-drafts/THCS_G6_CHIX_B38_CANONICAL.md",
-      "blob": "b997e0fb3e19eeeef6666d75d601b0961adfd692",
+      "blob": "72534c18a86588546dd1b43a58c3e831edbc10ac",
       "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHIX"
     },
     "interaction": {
@@ -413,7 +413,7 @@
     "difficulty": "UNDERSTAND",
     "source": {
       "path": "prototypes/thcs/content-drafts/THCS_G6_CHIX_B40_CANONICAL.md",
-      "blob": "6d5e3417f579c987f56aa881f2d555c05f5c7165",
+      "blob": "5014bf6783b5d1586bcfa223623f57ef1e74354a",
       "heading": "§2.1",
       "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHIX"
     },
@@ -462,7 +462,7 @@
     "difficulty": "UNDERSTAND",
     "source": {
       "path": "prototypes/thcs/content-drafts/THCS_G6_CHIX_B40_CANONICAL.md",
-      "blob": "6d5e3417f579c987f56aa881f2d555c05f5c7165",
+      "blob": "5014bf6783b5d1586bcfa223623f57ef1e74354a",
       "heading": "§2.1",
       "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHIX"
     },
@@ -511,7 +511,7 @@
     "difficulty": "APPLY",
     "source": {
       "path": "prototypes/thcs/content-drafts/THCS_G6_CHIX_B40_CANONICAL.md",
-      "blob": "6d5e3417f579c987f56aa881f2d555c05f5c7165",
+      "blob": "5014bf6783b5d1586bcfa223623f57ef1e74354a",
       "heading": "§2.2",
       "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHIX"
     },
@@ -560,7 +560,7 @@
     "difficulty": "APPLY",
     "source": {
       "path": "prototypes/thcs/content-drafts/THCS_G6_CHIX_B40_CANONICAL.md",
-      "blob": "6d5e3417f579c987f56aa881f2d555c05f5c7165",
+      "blob": "5014bf6783b5d1586bcfa223623f57ef1e74354a",
       "heading": "§2.2",
       "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHIX"
     },
@@ -607,7 +607,7 @@
     "difficulty": "SYNTHESIS",
     "source": {
       "path": "prototypes/thcs/content-drafts/THCS_G6_CHIX_B40_CANONICAL.md",
-      "blob": "6d5e3417f579c987f56aa881f2d555c05f5c7165",
+      "blob": "5014bf6783b5d1586bcfa223623f57ef1e74354a",
       "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHIX"
     },
     "interaction": {
@@ -891,7 +891,7 @@
     "difficulty": "UNDERSTAND",
     "source": {
       "path": "prototypes/thcs/content-drafts/THCS_G6_CHIX_B42_CANONICAL.md",
-      "blob": "4abb1c1dbde236d4ee4e560501121c8ad421ba35",
+      "blob": "cba3855f19e71ebca336e3566e95f829a50f7b73",
       "heading": "§2.1",
       "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHIX"
     },
@@ -940,7 +940,7 @@
     "difficulty": "APPLY",
     "source": {
       "path": "prototypes/thcs/content-drafts/THCS_G6_CHIX_B42_CANONICAL.md",
-      "blob": "4abb1c1dbde236d4ee4e560501121c8ad421ba35",
+      "blob": "cba3855f19e71ebca336e3566e95f829a50f7b73",
       "heading": "§2.2",
       "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHIX"
     },
@@ -990,7 +990,7 @@
     "difficulty": "APPLY",
     "source": {
       "path": "prototypes/thcs/content-drafts/THCS_G6_CHIX_B42_CANONICAL.md",
-      "blob": "4abb1c1dbde236d4ee4e560501121c8ad421ba35",
+      "blob": "cba3855f19e71ebca336e3566e95f829a50f7b73",
       "heading": "§2.1",
       "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHIX"
     },
@@ -1039,7 +1039,7 @@
     "difficulty": "APPLY",
     "source": {
       "path": "prototypes/thcs/content-drafts/THCS_G6_CHIX_B42_CANONICAL.md",
-      "blob": "4abb1c1dbde236d4ee4e560501121c8ad421ba35",
+      "blob": "cba3855f19e71ebca336e3566e95f829a50f7b73",
       "heading": "§2.2",
       "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHIX"
     },
@@ -1088,7 +1088,7 @@
     "difficulty": "UNDERSTAND",
     "source": {
       "path": "prototypes/thcs/content-drafts/THCS_G6_CHIX_B43_CANONICAL.md",
-      "blob": "2f861abd50008c88c279dae7c6e4cd114f70c421",
+      "blob": "4c79a3144a99fa4fc0a8a0b3752bbd01d2e3dab8",
       "heading": "§2.1",
       "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHIX"
     },
@@ -1137,7 +1137,7 @@
     "difficulty": "UNDERSTAND",
     "source": {
       "path": "prototypes/thcs/content-drafts/THCS_G6_CHIX_B43_CANONICAL.md",
-      "blob": "2f861abd50008c88c279dae7c6e4cd114f70c421",
+      "blob": "4c79a3144a99fa4fc0a8a0b3752bbd01d2e3dab8",
       "heading": "§2.1",
       "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHIX"
     },
@@ -1186,7 +1186,7 @@
     "difficulty": "APPLY",
     "source": {
       "path": "prototypes/thcs/content-drafts/THCS_G6_CHIX_B43_CANONICAL.md",
-      "blob": "2f861abd50008c88c279dae7c6e4cd114f70c421",
+      "blob": "4c79a3144a99fa4fc0a8a0b3752bbd01d2e3dab8",
       "heading": "§2.2",
       "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHIX"
     },
@@ -1235,7 +1235,7 @@
     "difficulty": "APPLY",
     "source": {
       "path": "prototypes/thcs/content-drafts/THCS_G6_CHIX_B43_CANONICAL.md",
-      "blob": "2f861abd50008c88c279dae7c6e4cd114f70c421",
+      "blob": "4c79a3144a99fa4fc0a8a0b3752bbd01d2e3dab8",
       "heading": "§2.2",
       "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHIX"
     },
@@ -1282,7 +1282,7 @@
     "difficulty": "SYNTHESIS",
     "source": {
       "path": "prototypes/thcs/content-drafts/THCS_G6_CHIX_B43_CANONICAL.md",
-      "blob": "2f861abd50008c88c279dae7c6e4cd114f70c421",
+      "blob": "4c79a3144a99fa4fc0a8a0b3752bbd01d2e3dab8",
       "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHIX"
     },
     "interaction": {

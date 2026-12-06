@@ -13,11 +13,11 @@ VERSION: 1.0.1
 |---|---|
 | THCS_G6_CHVIII_B32_CANONICAL.md | 87d9a4a3d7046aef53ce4c6074cf69dccd35b703 |
 | THCS_G6_CHVIII_B33_CANONICAL.md | 8f2e44452a57a380bf40b58d32d38cf217c6deab |
-| THCS_G6_CHVIII_B34_CANONICAL.md | 6254f6228a4469af6fea542997311c9491e7b205 |
-| THCS_G6_CHVIII_B35_CANONICAL.md | 19b46627eb3855353b4e101381c11b0dc5781013 |
+| THCS_G6_CHVIII_B34_CANONICAL.md | d63f926b4e60abf7112aff8d790f0e2dc2b1211d |
+| THCS_G6_CHVIII_B35_CANONICAL.md | 50b07d07f22364aad29b6a6813d61e1f08c65965 |
 | THCS_G6_CHVIII_B36_CANONICAL.md | b7e28031bebf0fb05e715efecfed7e9a9566f38c |
-| THCS_G6_CHVIII_B37_CANONICAL.md | 18741dd68469ce3a9496cbc058d54fccadb43831 |
-| THCS_G6_CHVIII_ITEMS.json | 8d4456607666624e861a01138d5b3b429c25993a |
+| THCS_G6_CHVIII_B37_CANONICAL.md | 238dd237847e78b3db9653e3c52ba13379eb6649 |
+| THCS_G6_CHVIII_ITEMS.json | a96dcc4e486ae6fceb696d197e6b0403fbf480ad |
 | THCS_G6_CHVIII_PLACEMENTS.json | 0aa6773da006853b622a0f974db4b3d0aa76e592 |
 
 8 ID tái dùng, tham chiếu nguồn docs/assets/data/practice/13-goc-va-duong-thang-micro-v1.json — f72d903efc35768cdabdfc65b65fa45129e5d515, giữ nội dung và metadata.
@@ -38,3 +38,7 @@ VERSION: 1.0.1
 - 38 ID chính, 6 FIRST_TRY, 19 SELF_CHECK reuse-only, tổng 63 placement. Không đưa góc phụ/bù hoặc cộng số đo góc làm yêu cầu bắt buộc khi chưa xác nhận đúng phạm vi SGK. Không nhân bản kho cũ, không cấp Mastery mới.
 - Đã chốt đối chiếu nguồn cấp tác giả. Chưa tích hợp/phát hành. ChI–VII giữ nguyên tại mốc đã cập nhật ChVI–VII. Không sửa test/workflow/runtime, không chủ động chạy CI, không tự merge/deploy. Khi tích hợp cần consumer nhận nguồn CĐ13.
 AUTHOR_SIGNOFF: tự kiểm cấp tác giả, đã đối chiếu SGK/SBT gốc; không mạo danh reviewer độc lập.
+
+## Rà soát cuối lớp 6 theo Owner — 06/12/2026
+
+Kế thừa đối chiếu SGK/SBT tập hai; đọc lại B32–37. B34 làm rõ điều kiện cùng tia/đối tia và giải thích phép cộng, trừ độ dài trong Khám phá; B35 chuẩn hóa biểu thức độ dài; B37 giới thiệu góc không ngay ở Khám phá, loại 0 độ khỏi góc nhọn, sửa ký hiệu đơn vị độ. B32–33, B36 giữ nguyên. Không đổi ID, đáp án, placement; cập nhật khóa nguồn.

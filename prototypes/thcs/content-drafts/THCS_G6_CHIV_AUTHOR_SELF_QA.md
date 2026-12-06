@@ -1,20 +1,20 @@
-# Toán 6 · Chương IV — bàn giao nguồn biên soạn 1.0.0
+# Toán 6 · Chương IV — bàn giao nguồn biên soạn 1.0.1
 
 AUTHOR_SELF_QA_RECEIPT — 06/12/2026  
 PHẠM VI: SGK KNTT lớp 6 Chương IV, Bài 18–20.  
 CHUẨN: governance/SLM_CONTENT_STANDARD.md và SLM_TECHNICAL_STANDARD.md trên main; mẫu ChI–III.  
 S1_RECEIPT: NXB GDVN, https://taphuan.nxbgd.vn/tap-huan/doc-sach/sgk-toan-6-tap-mot.4699854777 ; đã đọc trực tiếp ảnh từng trang in 77–97 (B18–20, Luyện tập chung, Bài tập cuối chương) ngày 06/12/2026. Chưa đọc SBT. Ví dụ, sơ đồ và câu mới tự biên soạn, không chép SGK.  
 Q18_VERIFICATION_MODE: AUTHOR_SELF_VERIFIED (tự kiểm nguồn; không phải independent review hoặc READY V2).  
-VERSION: 1.0.0
+VERSION: 1.0.1
 
 ## Nguồn duy nhất và khóa phiên bản
 
 | Tệp canonical | Git blob |
 |---|---|
-| THCS_G6_CHIV_B18_CANONICAL.md | eb1b5060fcbe5bbc1d19ae4a2cafdcfa04405ed8 |
-| THCS_G6_CHIV_B19_CANONICAL.md | 6073d9132e966fc3c7711772b59d29b52b77dd5d |
-| THCS_G6_CHIV_B20_CANONICAL.md | ed68ce49d71d9176072dad017ffec5b2e77eff9f |
-| THCS_G6_CHIV_ITEMS.json | dbe2cf585ccb83ff8fbdc68b1ac92d49778e5e86 |
+| THCS_G6_CHIV_B18_CANONICAL.md | ac81d379c218bbffd8c229ec900db86395ab18cd |
+| THCS_G6_CHIV_B19_CANONICAL.md | 944c459666f5dabb320e2869de874e8dc5d5c8de |
+| THCS_G6_CHIV_B20_CANONICAL.md | 93f6dd716707c7ecfc98276bfadd18310fddb5c8 |
+| THCS_G6_CHIV_ITEMS.json | d00b6330b003b07ff6c466d66ba33e0b9edbdb95 |
 | THCS_G6_CHIV_PLACEMENTS.json | e7855e7947a65676eeebf82425783322e2cc18f1 |
 
 18 ID cũ tham chiếu nguyên blob, giữ nội dung, đáp án và metadata:
@@ -38,3 +38,7 @@ VERSION: 1.0.0
 - Các câu cũ được chọn từ CĐ20/CĐ16 theo đúng nội dung thực tế trong SGK, giữ skill và ID gốc. Một số câu CĐ16 có metadata theo chương trình lớp sau hoặc không có grade; placement lớp 6 chỉ áp dụng tính chất trực quan đã dạy, không đổi metadata hoặc cấp Mastery.
 - Nguồn đã đóng gói ở cấp tác giả; chưa tích hợp. Adapter pilot hiện chỉ nhận hai chương đầu và một số nguồn legacy CĐ02; cần hỗ trợ đúng nguồn CĐ16/CĐ20 khi tích hợp ChIV, không sao chép câu hoặc thay engine để né. Không sửa runtime, V2, test, workflow, main hoặc deploy. Không suy độc lập/PASS website.
 AUTHOR_SIGNOFF: ChatGPT tự kiểm nguồn, không mạo danh reviewer độc lập.
+
+## Rà soát cuối lớp 6 theo Owner — 06/12/2026
+
+Đọc lại bốn tab của ba bài; đối chiếu bổ sung SGK tập một tr.79–80, 82–86; B18 bổ sung đường chéo phụ, B19 diễn đạt đo và góc đối rõ hơn, B20 giải thích công thức diện tích hình thang bằng ghép hai hình. Không đổi đáp án, ID, placement; cập nhật khóa nguồn.

@@ -8,7 +8,7 @@
 
     ### 1.1. Cộng, trừ theo từng hàng và theo dấu
 
-    Một máy đo ghi nhiệt độ ban đầu \(-2{,}45^\circ\text{C}\), sau đó tăng \(1{,}8^\circ\text{C}\). Hai thay đổi ngược dấu, nên lấy phần độ lớn lớn hơn trừ phần nhỏ hơn: \(2{,}45-1{,}80=0{,}65\). Kết quả vẫn âm, bằng \(-0{,}65^\circ\text{C}\).
+    Một máy đo ghi nhiệt độ ban đầu \(-2{,}45^\circ\text{C}\), sau đó tăng \(1{,}8^\circ\text{C}\). Nhiệt độ ban đầu là số âm, phần tăng là số dương. Ta đang cộng hai số khác dấu. Bỏ dấu âm để so sánh độ lớn, rồi lấy độ lớn lớn hơn trừ độ lớn nhỏ hơn: \(2{,}45-1{,}80=0{,}65\). Kết quả vẫn âm, bằng \(-0{,}65^\circ\text{C}\).
 
     Khi đặt tính cộng hoặc trừ hai số dương, viết các dấu phẩy thẳng cột. Có thể thêm số 0 cuối phần thập phân: \(5{,}2-1{,}38=5{,}20-1{,}38=3{,}82\). Với số âm, dùng quy tắc dấu đã học ở số nguyên. Phép trừ là cộng với số đối.
 

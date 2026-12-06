@@ -66,9 +66,9 @@
 
     ### 2.2. Nhân và chia hai lũy thừa cùng cơ số
 
-    <div class="thpt-r4-knowledge-conclusion" role="note"><strong>Công thức nhân:</strong> \(a^m\cdot a^n=a^{m+n}\). Giữ cơ số, cộng các số mũ.</div>
+    <div class="thpt-r4-key-formula" role="note"><strong>Công thức nhân:</strong> \(a^m\cdot a^n=a^{m+n}\). Giữ cơ số, cộng các số mũ.</div>
 
-    <div class="thpt-r4-knowledge-conclusion" role="note"><strong>Công thức chia:</strong> \(a^m:a^n=a^{m-n}\), với \(a\ne0\) và \(m\ge n\). Giữ cơ số, lấy số mũ của số bị chia trừ số mũ của số chia.</div>
+    <div class="thpt-r4-key-formula" role="note"><strong>Công thức chia:</strong> \(a^m:a^n=a^{m-n}\), với \(a\ne0\) và \(m\ge n\). Giữ cơ số, lấy số mũ của số bị chia trừ số mũ của số chia.</div>
 
     Các số mũ \(m,n\) là số tự nhiên; nếu có số mũ 0 thì phải tuân theo quy ước sau:
 

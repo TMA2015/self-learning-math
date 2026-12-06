@@ -11,13 +11,13 @@ VERSION: 1.0.0
 
 | Tệp canonical candidate | Git blob |
 |---|---|
-| THCS_G6_CHIX_B38_CANONICAL.md | b997e0fb3e19eeeef6666d75d601b0961adfd692 |
+| THCS_G6_CHIX_B38_CANONICAL.md | 72534c18a86588546dd1b43a58c3e831edbc10ac |
 | THCS_G6_CHIX_B39_CANONICAL.md | f1016906053d9ce7a1c0ce4f18be9ac43cbac9ff |
-| THCS_G6_CHIX_B40_CANONICAL.md | 6d5e3417f579c987f56aa881f2d555c05f5c7165 |
+| THCS_G6_CHIX_B40_CANONICAL.md | 5014bf6783b5d1586bcfa223623f57ef1e74354a |
 | THCS_G6_CHIX_B41_CANONICAL.md | e1ad66045a3ed7d60d8fca9cb32824cca893a854 |
-| THCS_G6_CHIX_B42_CANONICAL.md | 4abb1c1dbde236d4ee4e560501121c8ad421ba35 |
-| THCS_G6_CHIX_B43_CANONICAL.md | 2f861abd50008c88c279dae7c6e4cd114f70c421 |
-| THCS_G6_CHIX_ITEMS.json | 448a1bd0d6ff329e620e451ecf4197823eac6aa9 |
+| THCS_G6_CHIX_B42_CANONICAL.md | cba3855f19e71ebca336e3566e95f829a50f7b73 |
+| THCS_G6_CHIX_B43_CANONICAL.md | 4c79a3144a99fa4fc0a8a0b3752bbd01d2e3dab8 |
+| THCS_G6_CHIX_ITEMS.json | 1dd30252d399baec2317acc39813afdb5d4ad1d3 |
 | THCS_G6_CHIX_PLACEMENTS.json | dcfd92e9cefe1a66e04ab7125eb8c5a3e7b9e12a |
 
 14 ID tái sử dụng, tham chiếu kho cũ nguyên blob:
@@ -40,3 +40,7 @@ VERSION: 1.0.0
 - 41 ID chính, 6 FIRST_TRY, 17 SELF_CHECK reuse-only, tổng 64 placements. SELF_CHECK chỉ phản hồi sau nộp toàn lượt. Written tự đối chiếu, không giả điểm hệ thống. Không nhân bản kho cũ, không cấp Mastery mới.
 - Đây là lô nguồn SGK cuối cùng Toán 6, kế thừa ChI–VIII, trong đó ChVI–VIII đã cập nhật đối chiếu trực tiếp PDF gốc. Không bao gồm các hoạt động thực hành trải nghiệm ngoài 43 bài đánh số, không tự mở phạm vi. Chưa tích hợp/phát hành. Không sửa test/workflow/runtime, không chủ động chạy CI, không tự merge/deploy. Khi tích hợp dùng đúng kho CĐ21/CĐ23 và engine hiện hữu.
 AUTHOR_SIGNOFF: tự kiểm cấp tác giả, đã đối chiếu SGK/SBT gốc; không mạo danh reviewer độc lập.
+
+## Rà soát cuối lớp 6 theo Owner — 06/12/2026
+
+Đọc lại B38–43, kế thừa đối chiếu trực tiếp SGK/SBT. B38 dùng thuật ngữ số không nguyên; B40 sửa cách hỏi chênh lệch khi hai tổng bằng nhau; B42 diễn đạt khái niệm kết quả có thể; B43 công thức xác suất thực nghiệm dùng phân số k/N với ý nghĩa tử, mẫu và điều kiện N>0, tránh phân số dài chứa cả câu. B39 và B41 giữ nguyên. Không đổi ID, đáp án, placement; cập nhật khóa nguồn.

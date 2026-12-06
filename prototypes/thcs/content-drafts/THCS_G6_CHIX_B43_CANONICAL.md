@@ -30,7 +30,7 @@
 
     ### 2.1. Xác suất thực nghiệm của sự kiện
 
-    <div class="thpt-r4-key-formula" role="note"><strong>Công thức:</strong> Xác suất thực nghiệm của sự kiện = \(\dfrac{\text{số lần sự kiện xảy ra}}{\text{tổng số lần thực hiện thí nghiệm}}\).</div>
+    <div class="thpt-r4-key-formula" role="note"><strong>Công thức:</strong> Trong \(N\) lần thực hiện thí nghiệm (\(N>0\)), nếu sự kiện xảy ra \(k\) lần thì xác suất thực nghiệm của sự kiện là \(\dfrac{k}{N}\). Tử số là số lần sự kiện xảy ra, mẫu số là tổng số lần thực hiện.</div>
 
     Nếu thực hiện N lần, N là số nguyên dương, sự kiện xảy ra k lần thì xác suất thực nghiệm là \(\dfrac{k}{N}\), với \(0\le k\le N\). Tỉ số nằm từ 0 đến 1; có thể viết dưới dạng phân số, số thập phân hoặc phần trăm. N bằng 0 thì chưa thể tính.
 

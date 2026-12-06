@@ -40,7 +40,7 @@
 
     ### 1.3. So sánh số nguyên
 
-    Trên hình, \(-4\) nằm trước \(-1\) theo chiều dương, vì vậy \(-4<-1\). Có thể hình dung nhiệt độ âm 4 độ C lạnh hơn âm 1 độ C. So sánh hai số âm khác với so sánh phần số tự nhiên của chúng: số âm có phần số tự nhiên lớn hơn thì nhỏ hơn.
+    Trên hình, \(-4\) nằm trước \(-1\) theo chiều dương, vì vậy \(-4<-1\). Có thể hình dung nhiệt độ âm 4 độ C lạnh hơn âm 1 độ C. Khi bỏ dấu trừ trước một số nguyên âm, ta được phần số tự nhiên của nó; ví dụ phần số tự nhiên của −4 là 4. So sánh hai số âm khác với so sánh phần số tự nhiên của chúng: số âm có phần số tự nhiên lớn hơn thì nhỏ hơn.
 
     **Vận dụng trên giấy.** Ba kho lạnh có nhiệt độ lần lượt \(-6^\circ\text{C},-9^\circ\text{C},2^\circ\text{C}\). Kho nào lạnh nhất?
 
@@ -54,7 +54,9 @@
 
     <div class="thpt-r4-knowledge-conclusion" role="note"><strong>Khái niệm:</strong> Các số tự nhiên khác 0 là số nguyên dương. Các số \(-1,-2,-3,\ldots\) là số nguyên âm. Tập hợp số nguyên gồm số nguyên âm, số 0 và số nguyên dương.</div>
 
-    \[\mathbb Z=\{\ldots;-3;-2;-1;0;1;2;3;\ldots\}.\]
+    \[
+    \mathbb Z=\{\ldots;-3;-2;-1;0;1;2;3;\ldots\}.
+    \]
 
     Số 0 không âm, không dương. Số nguyên dương có thể viết thêm dấu cộng, chẳng hạn \(+8=8\). Các số tự nhiên đều thuộc \(\mathbb Z\).
 

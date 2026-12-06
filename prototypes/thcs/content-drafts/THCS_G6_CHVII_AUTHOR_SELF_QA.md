@@ -11,11 +11,11 @@ VERSION: 1.0.1
 
 | Tệp canonical candidate | Git blob |
 |---|---|
-| THCS_G6_CHVII_B28_CANONICAL.md | 8e997e18f5e72244f9fa03607eb7400e16e8d031 |
-| THCS_G6_CHVII_B29_CANONICAL.md | f7f9f592e3344c3455b27fe7a191234eb2ee958c |
-| THCS_G6_CHVII_B30_CANONICAL.md | eab804d971b55009d6ccbf5c534dbf186df5ee4e |
+| THCS_G6_CHVII_B28_CANONICAL.md | f0cd70b998ebf659d167f78bc7bd005ed3c73cac |
+| THCS_G6_CHVII_B29_CANONICAL.md | d38d08e030f55ca5cc6c46a94ba64a1d5fa5d23e |
+| THCS_G6_CHVII_B30_CANONICAL.md | b0a3f2de659e87571ccffcfe8b62c1401c954c58 |
 | THCS_G6_CHVII_B31_CANONICAL.md | a7f7346664fd8db81a726d5cbc9807761ad30cb8 |
-| THCS_G6_CHVII_ITEMS.json | 3574dbdbfb4d3b29aba550d5ea7806f5227bf925 |
+| THCS_G6_CHVII_ITEMS.json | c1b8899a3159aeeaeddb0dd23b8779a1f54f7fa1 |
 | THCS_G6_CHVII_PLACEMENTS.json | 794f77c73e507abf90537cd9d55dbd35d22c779a |
 
 17 ID cũ tham chiếu nguyên blob, giữ nội dung và metadata:
@@ -39,3 +39,7 @@ VERSION: 1.0.1
 - 38 ID chính, 4 FIRST_TRY, 18 SELF_CHECK reuse-only; tổng 60 placements. SELF_CHECK chỉ phản hồi sau nộp toàn lượt; Written tự đối chiếu, không giả điểm. Không nhân bản câu cũ, không cấp Mastery mới.
 - Đã chốt đối chiếu nguồn cấp tác giả; chưa tích hợp/phát hành. ChI–VI giữ nguyên tại mốc kế thừa đã cập nhật ChVI. Không sửa runtime/test/workflow, không chủ động chạy CI, không tự merge/deploy. Khi tích hợp cần dùng đúng kho CĐ02/CĐ03.
 AUTHOR_SIGNOFF: tự kiểm cấp tác giả, đã đối chiếu SGK/SBT gốc; không mạo danh reviewer độc lập.
+
+## Rà soát cuối lớp 6 theo Owner — 06/12/2026
+
+Kế thừa đối chiếu SGK/SBT tập hai; đọc lại B28–31. B28 bổ sung cách đọc và đổi ngược sang phân số thập phân trong Khám phá; B29 phân biệt nhiệt độ ban đầu với lượng thay đổi và giải thích độ lớn; B30 diễn đạt điều kiện ước lượng dễ hiểu; B31 giữ nguyên. Không đổi ID, đáp án, placement; cập nhật khóa nguồn.

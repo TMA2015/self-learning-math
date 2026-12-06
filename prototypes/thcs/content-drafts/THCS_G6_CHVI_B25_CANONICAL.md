@@ -28,6 +28,8 @@
 
     Một bể đang chứa \(\dfrac56\) dung tích, sử dụng \(\dfrac14\) dung tích bể. Quy đồng về mẫu 12 rồi tính \(\dfrac{10}{12}-\dfrac3{12}=\dfrac7{12}\). Khi trừ phân số âm, ta cộng số đối của nó. Ví dụ \(\dfrac13-\dfrac{-1}{6}=\dfrac13+\dfrac16=\dfrac12\).
 
+    Khi trừ một tổng, ta có thể trừ từng số hạng. Chẳng hạn, lấy \(\dfrac78\) rồi bớt cả \(\dfrac18+\dfrac38\) thì kết quả giống như lần lượt bớt \(\dfrac18\) và \(\dfrac38\). Quy tắc dấu ngoặc đã học với số nguyên cũng được dùng khi tính với phân số.
+
 === "Kiến thức SGK"
 
     ### 2.1. Cộng hai phân số và số đối
@@ -40,7 +42,9 @@
 
     ### 2.2. Tính chất của phép cộng
 
-    Với x, y, z là các phân số, phép cộng có tính giao hoán \(x+y=y+x\), kết hợp \((x+y)+z=x+(y+z)\) và cộng với 0: \(x+0=x\). Nhóm các số đối để tính hợp lí.
+    <div class="thpt-r4-knowledge-conclusion" role="note"><strong>Tính chất:</strong> Với x, y, z là các phân số, phép cộng có tính giao hoán \(x+y=y+x\), kết hợp \((x+y)+z=x+(y+z)\) và cộng với 0: \(x+0=x\).</div>
+
+    Nhóm các số đối để tính hợp lí.
 
     ### 2.3. Phép trừ
 

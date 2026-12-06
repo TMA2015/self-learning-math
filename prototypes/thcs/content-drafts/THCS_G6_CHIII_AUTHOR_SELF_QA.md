@@ -1,22 +1,26 @@
-# Toán 6 · Chương III — bàn giao nguồn biên soạn 1.0.0
+# Toán 6 · Chương III — bàn giao nguồn biên soạn 1.0.1
 
 AUTHOR_SELF_QA_RECEIPT — 06/12/2026  
 PHẠM VI: SGK KNTT lớp 6, Chương III, Bài 13–17; source candidate, chưa tích hợp.  
 CHUẨN: governance/SLM_CONTENT_STANDARD.md trên main 69a6ae21; kế thừa mẫu nguồn ChI/II.  
 S1_RECEIPT: SGK NXB GDVN tập một https://taphuan.nxbgd.vn/tap-huan/doc-sach/sgk-toan-6-tap-mot.4699854777 ; đã đọc trực tiếp trang in 57–76 (cả Luyện tập chung và bài tập cuối chương) ngày 06/12/2026. Chưa đọc SBT.  
 Q18_VERIFICATION_MODE: AUTHOR_SELF_VERIFIED (tự kiểm nguồn; không phải independent review hoặc READY V2).  
-VERSION: 1.0.0
+VERSION: 1.0.1
+
+## Rà soát cuối lớp 6 theo Owner — 06/12/2026
+
+Đọc lại 5 bài theo mạch SGK đã đối chiếu: số nguyên, trục số, thứ tự, cộng/trừ, số đối, dấu ngoặc, nhân, chia hết/ước/bội. B13 giải nghĩa phần số tự nhiên của số âm trước khi so sánh; B17 bổ sung ký hiệu không chia hết; chuẩn hóa display MathJax mở/thân/đóng ở các dòng riêng, giữ nguyên toán. B17-P03 chỉnh lời gợi ý cho đúng chiều quan hệ chia hết. Giữ ID, đáp án và placement; cập nhật blob nguồn. Chưa nghiệm thu hiển thị.
 
 ## Nguồn duy nhất và khóa phiên bản
 
 | Tệp canonical | Git blob |
 |---|---|
-| THCS_G6_CHIII_B13_CANONICAL.md | 038ef7b32a5f56f125b3891a2d9f9c9b17a18e36 |
-| THCS_G6_CHIII_B14_CANONICAL.md | 23e6a1ecc4dff619d20228ec1a606fd43e85c9ed |
+| THCS_G6_CHIII_B13_CANONICAL.md | 73bf639d3a40757afbc0af8700008e3e97e77464 |
+| THCS_G6_CHIII_B14_CANONICAL.md | a2487f83e073d753893372e8f4bd92f363074cb1 |
 | THCS_G6_CHIII_B15_CANONICAL.md | 81fe480efe525d1eb92e28c507b20859703d9b8d |
 | THCS_G6_CHIII_B16_CANONICAL.md | 666120362f1940ef55a3be6f4b8e293e724da83c |
-| THCS_G6_CHIII_B17_CANONICAL.md | f5da58c32957b0b720d34aad1023f0e0e5dc4d4e |
-| THCS_G6_CHIII_ITEMS.json | bc4042636bb2e595fd33ac7912e0f4bb449d1b9a |
+| THCS_G6_CHIII_B17_CANONICAL.md | 68b175c961fa875faae25a7fcd0817ad143766b6 |
+| THCS_G6_CHIII_ITEMS.json | 309cc91ee294b8550d7071c97e9c1be52a6d5eae |
 | THCS_G6_CHIII_PLACEMENTS.json | 5fe04bd1bd2e663d23376ce97bbb40f2f6fe7ece |
 
 14 ID cũ chỉ tham chiếu, không chép đề/key/rule/solution.
