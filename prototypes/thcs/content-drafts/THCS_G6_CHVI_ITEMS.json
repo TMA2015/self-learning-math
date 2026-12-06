@@ -1,0 +1,1063 @@
+[
+  {
+    "item_id": "THCS-G6-CHVI-B23-C01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Chọn tất cả các cách viết là phân số.",
+    "options": [
+      {
+        "id": "A",
+        "text": "\\(\\dfrac{-8}{11}\\)"
+      },
+      {
+        "id": "B",
+        "text": "\\(\\dfrac{0}{-3}\\)"
+      },
+      {
+        "id": "C",
+        "text": "\\(\\dfrac{7}{0}\\)"
+      },
+      {
+        "id": "D",
+        "text": "\\(\\dfrac{1{,}5}{4}\\)"
+      }
+    ],
+    "answer_key": "A,B",
+    "hints": [
+      "Tử và mẫu phải là số nguyên, mẫu khác 0."
+    ],
+    "worked_solution": "Hai cách đầu thỏa điều kiện. Mẫu 0 không được phép; \\(1{,}5\\) không là số nguyên.",
+    "skill_ids": [
+      "phan-so-bang-nhau"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHVI_B23_CANONICAL.md",
+      "blob": "a0751260cacec8ce2ee0af141a641f0289a3e097",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHVI"
+    },
+    "interaction": {
+      "type": "MULTIPLE_CHOICE",
+      "correct_option_ids": [
+        "A",
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 23, tab Kiến thức SGK, mục 2.1; làm lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHVI-B23-P01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Tìm số nguyên x biết \\(\\dfrac{x}{-16}=\\dfrac{3}{8}\\).",
+    "options": [
+      {
+        "id": "A",
+        "text": "\\(6\\)"
+      },
+      {
+        "id": "B",
+        "text": "\\(-2\\)"
+      },
+      {
+        "id": "C",
+        "text": "\\(-6\\)"
+      },
+      {
+        "id": "D",
+        "text": "\\(24\\)"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Nhân chéo hoặc tìm thừa số từ 8 đến -16."
+    ],
+    "worked_solution": "\\(8x=3\\cdot(-16)=-48\\) nên \\(x=-6\\).",
+    "skill_ids": [
+      "phan-so-bang-nhau"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHVI_B23_CANONICAL.md",
+      "blob": "a0751260cacec8ce2ee0af141a641f0289a3e097",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHVI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 23, tab Kiến thức SGK, mục 2.2; làm lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHVI-B23-P02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Viết 50 phút theo đơn vị giờ dưới dạng phân số tối giản.",
+    "options": [
+      {
+        "id": "A",
+        "text": "\\(\\dfrac{50}{60}\\)"
+      },
+      {
+        "id": "B",
+        "text": "\\(\\dfrac{5}{6}\\)"
+      },
+      {
+        "id": "C",
+        "text": "\\(\\dfrac{5}{12}\\)"
+      },
+      {
+        "id": "D",
+        "text": "\\(\\dfrac{6}{5}\\)"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Một giờ có 60 phút; rút gọn đến tối giản."
+    ],
+    "worked_solution": "\\(50\\) phút bằng \\(\\dfrac{50}{60}\\) giờ; chia cho 10 được \\(\\dfrac56\\) giờ.",
+    "skill_ids": [
+      "rut-gon-phan-so"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHVI_B23_CANONICAL.md",
+      "blob": "a0751260cacec8ce2ee0af141a641f0289a3e097",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHVI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 23, tab Kiến thức SGK, mục 2.3; làm lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHVI-B23-P03",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Chọn tất cả phân số bằng \\(\\dfrac{-4}{9}\\).",
+    "options": [
+      {
+        "id": "A",
+        "text": "\\(\\dfrac{-8}{18}\\)"
+      },
+      {
+        "id": "B",
+        "text": "\\(\\dfrac{12}{-27}\\)"
+      },
+      {
+        "id": "C",
+        "text": "\\(\\dfrac{-12}{-27}\\)"
+      },
+      {
+        "id": "D",
+        "text": "\\(\\dfrac{-4}{18}\\)"
+      }
+    ],
+    "answer_key": "A,B",
+    "hints": [
+      "Kiểm tra tích chéo, lưu ý dấu."
+    ],
+    "worked_solution": "Hai phân số đầu bằng \\(-\\dfrac49\\) sau rút gọn; phân số thứ ba dương, phân số cuối bằng \\(-\\dfrac29\\).",
+    "skill_ids": [
+      "phan-so-bang-nhau"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHVI_B23_CANONICAL.md",
+      "blob": "a0751260cacec8ce2ee0af141a641f0289a3e097",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHVI"
+    },
+    "interaction": {
+      "type": "MULTIPLE_CHOICE",
+      "correct_option_ids": [
+        "A",
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 23, tab Kiến thức SGK, mục 2.2; làm lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHVI-B24-C01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "So sánh \\(\\dfrac{-7}{12}\\) và \\(\\dfrac{-5}{12}\\).",
+    "options": [
+      {
+        "id": "A",
+        "text": "Phân số thứ nhất lớn hơn."
+      },
+      {
+        "id": "B",
+        "text": "Phân số thứ nhất nhỏ hơn."
+      },
+      {
+        "id": "C",
+        "text": "Hai phân số bằng nhau."
+      },
+      {
+        "id": "D",
+        "text": "Không thể so sánh."
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Cùng mẫu dương, so sánh tử."
+    ],
+    "worked_solution": "Vì \\(-7<-5\\) và mẫu 12 dương, nên \\(\\dfrac{-7}{12}<\\dfrac{-5}{12}\\).",
+    "skill_ids": [
+      "so-sanh-phan-so"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHVI_B24_CANONICAL.md",
+      "blob": "89da6b28eba4cc7154875370f018622f360f3059",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHVI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 24, tab Kiến thức SGK, mục 2.2; làm lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHVI-B24-P01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Quy đồng \\(\\dfrac{1}{-6},\\dfrac38,\\dfrac{-5}{12}\\) với mẫu chung 24.",
+    "options": [
+      {
+        "id": "A",
+        "text": "\\(\\dfrac4{24};\\dfrac9{24};\\dfrac{-10}{24}\\)"
+      },
+      {
+        "id": "B",
+        "text": "\\(\\dfrac{-4}{24};\\dfrac3{24};\\dfrac{-5}{24}\\)"
+      },
+      {
+        "id": "C",
+        "text": "\\(\\dfrac{-4}{24};\\dfrac9{24};\\dfrac{-10}{24}\\)"
+      },
+      {
+        "id": "D",
+        "text": "\\(\\dfrac{-6}{24};\\dfrac9{24};\\dfrac{-12}{24}\\)"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Đưa mẫu về dương, rồi tìm thừa số phụ."
+    ],
+    "worked_solution": "Đổi phân số đầu thành \\(-\\dfrac16\\). Nhân lần lượt với các thừa số phụ 4, 3, 2 được các tử \\(-4;9;-10\\).",
+    "skill_ids": [
+      "so-sanh-phan-so"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHVI_B24_CANONICAL.md",
+      "blob": "89da6b28eba4cc7154875370f018622f360f3059",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHVI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 24, tab Kiến thức SGK, mục 2.1; làm lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHVI-B24-P02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Sắp xếp tăng dần: \\(\\dfrac{-2}{3};\\dfrac{1}{-4};\\dfrac16;0\\).",
+    "options": [
+      {
+        "id": "A",
+        "text": "\\(\\dfrac{-2}{3}<\\dfrac1{-4}<0<\\dfrac16\\)"
+      },
+      {
+        "id": "B",
+        "text": "\\(\\dfrac1{-4}<\\dfrac{-2}{3}<0<\\dfrac16\\)"
+      },
+      {
+        "id": "C",
+        "text": "\\(0<\\dfrac{-2}{3}<\\dfrac1{-4}<\\dfrac16\\)"
+      },
+      {
+        "id": "D",
+        "text": "\\(\\dfrac{-2}{3}<\\dfrac16<0<\\dfrac1{-4}\\)"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "Quy đồng hai số âm; dùng 0 làm mốc."
+    ],
+    "worked_solution": "Hai phân số âm bằng \\(-\\dfrac8{12}\\) và \\(-\\dfrac3{12}\\). Vì \\(-8<-3<0<2\\), thứ tự là phương án A.",
+    "skill_ids": [
+      "so-sanh-phan-so"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHVI_B24_CANONICAL.md",
+      "blob": "89da6b28eba4cc7154875370f018622f360f3059",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHVI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 24, tab Kiến thức SGK, mục 2.2; làm lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHVI-B24-P03",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "So sánh \\(3\\dfrac27\\) và \\(\\dfrac{23}{7}\\).",
+    "options": [
+      {
+        "id": "A",
+        "text": "Hỗn số lớn hơn."
+      },
+      {
+        "id": "B",
+        "text": "Hỗn số nhỏ hơn."
+      },
+      {
+        "id": "C",
+        "text": "Hai số bằng nhau."
+      },
+      {
+        "id": "D",
+        "text": "Không thể so sánh."
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Đổi hỗn số thành phân số."
+    ],
+    "worked_solution": "\\(3\\dfrac27=\\dfrac{21+2}{7}=\\dfrac{23}{7}\\).",
+    "skill_ids": [
+      "hon-so-duong"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHVI_B24_CANONICAL.md",
+      "blob": "89da6b28eba4cc7154875370f018622f360f3059",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHVI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 24, tab Kiến thức SGK, mục 2.3; làm lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHVI-B25-C01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Số đối của \\(\\dfrac{-5}{12}\\) là số nào?",
+    "options": [
+      {
+        "id": "A",
+        "text": "\\(\\dfrac{-5}{12}\\)"
+      },
+      {
+        "id": "B",
+        "text": "\\(\\dfrac{12}{5}\\)"
+      },
+      {
+        "id": "C",
+        "text": "\\(\\dfrac{5}{12}\\)"
+      },
+      {
+        "id": "D",
+        "text": "\\(\\dfrac{-12}{5}\\)"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Hai số đối có tổng 0."
+    ],
+    "worked_solution": "\\(-\\dfrac5{12}+\\dfrac5{12}=0\\).",
+    "skill_ids": [
+      "cong-tru-phan-so"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHVI_B25_CANONICAL.md",
+      "blob": "dbf86b01d5b5b1f7fc255b1b68b2d4fbb22e93b0",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHVI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 25, tab Kiến thức SGK, mục 2.1; làm lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHVI-B25-P01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Tính \\(\\dfrac{-5}{8}-\\dfrac{-7}{12}\\).",
+    "options": [
+      {
+        "id": "A",
+        "text": "\\(\\dfrac{-1}{24}\\)"
+      },
+      {
+        "id": "B",
+        "text": "\\(\\dfrac{-29}{24}\\)"
+      },
+      {
+        "id": "C",
+        "text": "\\(\\dfrac{1}{24}\\)"
+      },
+      {
+        "id": "D",
+        "text": "\\(\\dfrac{2}{3}\\)"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "Đổi phép trừ thành cộng số đối, mẫu chung 24."
+    ],
+    "worked_solution": "\\(-\\dfrac{15}{24}+\\dfrac{14}{24}=-\\dfrac1{24}\\).",
+    "skill_ids": [
+      "cong-tru-phan-so"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHVI_B25_CANONICAL.md",
+      "blob": "dbf86b01d5b5b1f7fc255b1b68b2d4fbb22e93b0",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHVI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 25, tab Kiến thức SGK, mục 2.3; làm lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHVI-B25-P02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Tính hợp lí \\(\\dfrac{-7}{13}+\\dfrac56+\\dfrac7{13}-\\dfrac16\\).",
+    "options": [
+      {
+        "id": "A",
+        "text": "\\(1\\)"
+      },
+      {
+        "id": "B",
+        "text": "\\(\\dfrac{2}{3}\\)"
+      },
+      {
+        "id": "C",
+        "text": "\\(\\dfrac{4}{13}\\)"
+      },
+      {
+        "id": "D",
+        "text": "\\(\\dfrac{1}{3}\\)"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Ghép hai số đối và hai phân số cùng mẫu."
+    ],
+    "worked_solution": "\\(\\left(-\\dfrac7{13}+\\dfrac7{13}\\right)+\\left(\\dfrac56-\\dfrac16\\right)=0+\\dfrac46=\\dfrac23\\).",
+    "skill_ids": [
+      "cong-tru-phan-so"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHVI_B25_CANONICAL.md",
+      "blob": "dbf86b01d5b5b1f7fc255b1b68b2d4fbb22e93b0",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHVI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 25, tab Kiến thức SGK, mục 2.2; làm lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHVI-B25-P03",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Một bạn đã đọc \\(\\dfrac38\\) cuốn sách ngày thứ nhất, \\(\\dfrac14\\) cuốn ngày thứ hai. Phần chưa đọc bằng bao nhiêu cuốn?",
+    "options": [
+      {
+        "id": "A",
+        "text": "\\(\\dfrac{5}{8}\\)"
+      },
+      {
+        "id": "B",
+        "text": "\\(\\dfrac{1}{8}\\)"
+      },
+      {
+        "id": "C",
+        "text": "\\(\\dfrac{3}{8}\\)"
+      },
+      {
+        "id": "D",
+        "text": "\\(\\dfrac{7}{12}\\)"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Lấy 1 trừ tổng hai phần đã đọc."
+    ],
+    "worked_solution": "Đã đọc \\(\\dfrac38+\\dfrac28=\\dfrac58\\), còn \\(\\dfrac38\\) cuốn.",
+    "skill_ids": [
+      "cong-tru-phan-so"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHVI_B25_CANONICAL.md",
+      "blob": "dbf86b01d5b5b1f7fc255b1b68b2d4fbb22e93b0",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHVI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 25, tab Kiến thức SGK, mục 2.3; làm lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHVI-B25-W01",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Tính \\(A=\\dfrac{-11}{18}+\\dfrac7{12}+\\dfrac{11}{18}-\\dfrac1{4}\\) bằng hai cách: (a) Quy đồng và tính theo thứ tự. (b) Nhóm số hạng hợp lí. (c) Nêu lý do hai cách cho cùng kết quả.",
+    "answer_key": "\\(\\dfrac{1}{3}\\)",
+    "worked_solution": "Cách 1: mẫu chung 36; \\(A=\\dfrac{-22+21+22-9}{36}=\\dfrac{12}{36}=\\dfrac13\\). Cách 2: ghép hai số đối \\(-\\dfrac{11}{18}+\\dfrac{11}{18}=0\\) và \\(\\dfrac7{12}-\\dfrac14=\\dfrac4{12}=\\dfrac13\\). Hai cách hợp lệ nhờ viết hiệu thành tổng số đối, dùng giao hoán và kết hợp.",
+    "rubric": [
+      {
+        "criterion": "Quy đồng đúng bốn số hạng.",
+        "points": 1
+      },
+      {
+        "criterion": "Tính đúng tử tổng và rút gọn.",
+        "points": 1
+      },
+      {
+        "criterion": "Nhóm đúng hai số đối và tính phần còn lại.",
+        "points": 1
+      },
+      {
+        "criterion": "Nêu đúng tính chất và giữ dấu.",
+        "points": 1
+      }
+    ],
+    "rubric_total": 4,
+    "skill_ids": [
+      "cong-tru-phan-so"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHVI_B25_CANONICAL.md",
+      "blob": "dbf86b01d5b5b1f7fc255b1b68b2d4fbb22e93b0",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHVI"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 25; chấp nhận cách giải khác đúng; rubric chỉ tự đối chiếu."
+  },
+  {
+    "item_id": "THCS-G6-CHVI-B26-C01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Phân số nghịch đảo của \\(\\dfrac{-8}{15}\\) là gì?",
+    "options": [
+      {
+        "id": "A",
+        "text": "\\(\\dfrac{8}{15}\\)"
+      },
+      {
+        "id": "B",
+        "text": "\\(\\dfrac{15}{8}\\)"
+      },
+      {
+        "id": "C",
+        "text": "\\(\\dfrac{-15}{8}\\)"
+      },
+      {
+        "id": "D",
+        "text": "\\(\\dfrac{-8}{15}\\)"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Tích của hai phân số nghịch đảo bằng 1."
+    ],
+    "worked_solution": "\\(-\\dfrac8{15}\\cdot(-\\dfrac{15}{8})=1\\).",
+    "skill_ids": [
+      "nhan-chia-phan-so"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHVI_B26_CANONICAL.md",
+      "blob": "b6c82b95fef4eba29643c0792d4f29f989df15fa",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHVI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 26, tab Kiến thức SGK, mục 2.3; làm lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHVI-B26-C02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Chọn tất cả phép chia có nghĩa.",
+    "options": [
+      {
+        "id": "A",
+        "text": "\\(\\dfrac05:\\dfrac{-3}{7}\\)"
+      },
+      {
+        "id": "B",
+        "text": "\\(\\dfrac35:\\dfrac07\\)"
+      },
+      {
+        "id": "C",
+        "text": "\\(\\dfrac{-2}{9}:\\dfrac{-4}{11}\\)"
+      },
+      {
+        "id": "D",
+        "text": "\\(\\dfrac01:\\dfrac09\\)"
+      }
+    ],
+    "answer_key": "A,C",
+    "hints": [
+      "Số chia phải khác 0."
+    ],
+    "worked_solution": "A có thương bằng 0; C chia cho một phân số khác 0. B và D có số chia bằng 0, không có nghĩa.",
+    "skill_ids": [
+      "nhan-chia-phan-so"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHVI_B26_CANONICAL.md",
+      "blob": "b6c82b95fef4eba29643c0792d4f29f989df15fa",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHVI"
+    },
+    "interaction": {
+      "type": "MULTIPLE_CHOICE",
+      "correct_option_ids": [
+        "A",
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 26, tab Kiến thức SGK, mục 2.3; làm lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHVI-B26-P01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Tính hợp lí \\(\\dfrac{-9}{14}\\cdot\\dfrac25+\\dfrac{-9}{14}\\cdot\\dfrac35\\).",
+    "options": [
+      {
+        "id": "A",
+        "text": "\\(\\dfrac{-9}{14}\\)"
+      },
+      {
+        "id": "B",
+        "text": "\\(\\dfrac{9}{14}\\)"
+      },
+      {
+        "id": "C",
+        "text": "\\(\\dfrac{-9}{70}\\)"
+      },
+      {
+        "id": "D",
+        "text": "\\(\\dfrac{-27}{70}\\)"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "Đặt thừa số chung, cộng hai phần có tổng 1."
+    ],
+    "worked_solution": "\\(-\\dfrac9{14}\\cdot(\\dfrac25+\\dfrac35)=-\\dfrac9{14}\\).",
+    "skill_ids": [
+      "nhan-chia-phan-so"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHVI_B26_CANONICAL.md",
+      "blob": "b6c82b95fef4eba29643c0792d4f29f989df15fa",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHVI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 26, tab Kiến thức SGK, mục 2.2; làm lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHVI-B26-P02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Từ một đoạn dây dài \\(\\dfrac72\\) m, cắt được bao nhiêu đoạn dài \\(\\dfrac14\\) m nếu không hao hụt?",
+    "options": [
+      {
+        "id": "A",
+        "text": "7 đoạn"
+      },
+      {
+        "id": "B",
+        "text": "14 đoạn"
+      },
+      {
+        "id": "C",
+        "text": "28 đoạn"
+      },
+      {
+        "id": "D",
+        "text": "2 đoạn"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Chia độ dài cả dây cho độ dài một đoạn."
+    ],
+    "worked_solution": "\\(\\dfrac72:\\dfrac14=\\dfrac72\\cdot4=14\\) đoạn.",
+    "skill_ids": [
+      "nhan-chia-phan-so"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHVI_B26_CANONICAL.md",
+      "blob": "b6c82b95fef4eba29643c0792d4f29f989df15fa",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHVI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 26, tab Kiến thức SGK, mục 2.3; làm lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHVI-B26-W01",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Cho \\(B=\\left(\\dfrac{-5}{6}+\\dfrac13\\right):\\dfrac{-3}{4}\\). (a) Tính B theo thứ tự thực hiện phép tính. (b) Kiểm kết quả bằng cách nhân thương với số chia. (c) Nếu thay số chia bằng \\(\\dfrac05\\), phép tính có nghĩa không? Vì sao?",
+    "answer_key": "\\(B=\\dfrac23\\); nhân lại được \\(-\\dfrac12\\); chia cho \\(\\dfrac05=0\\) không có nghĩa.",
+    "worked_solution": "Trong ngoặc: \\(-\\dfrac56+\\dfrac26=-\\dfrac12\\). Chia: \\(-\\dfrac12\\cdot(-\\dfrac43)=\\dfrac23\\). Kiểm: \\(\\dfrac23\\cdot(-\\dfrac34)=-\\dfrac12\\) đúng số bị chia. Nếu số chia bằng 0 thì không thể lấy nghịch đảo và phép chia không có nghĩa.",
+    "rubric": [
+      {
+        "criterion": "Tính đúng ngoặc.",
+        "points": 1
+      },
+      {
+        "criterion": "Đảo đúng số chia và tính thương 2/3.",
+        "points": 1
+      },
+      {
+        "criterion": "Nhân kiểm đúng -1/2.",
+        "points": 1
+      },
+      {
+        "criterion": "Giải thích không chia cho 0.",
+        "points": 1
+      }
+    ],
+    "rubric_total": 4,
+    "skill_ids": [
+      "nhan-chia-phan-so"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHVI_B26_CANONICAL.md",
+      "blob": "b6c82b95fef4eba29643c0792d4f29f989df15fa",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHVI"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 26; chấp nhận cách giải khác đúng; rubric chỉ tự đối chiếu."
+  },
+  {
+    "item_id": "THCS-G6-CHVI-B27-C01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Biết \\(\\dfrac58\\) của một số là 25. Phép tính đúng để tìm số đó là gì?",
+    "options": [
+      {
+        "id": "A",
+        "text": "\\(25\\cdot\\dfrac58\\)"
+      },
+      {
+        "id": "B",
+        "text": "\\(25+\\dfrac58\\)"
+      },
+      {
+        "id": "C",
+        "text": "\\(25:\\dfrac58\\)"
+      },
+      {
+        "id": "D",
+        "text": "\\(\\dfrac58:25\\)"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Đã biết phần tương ứng, cần tìm toàn thể."
+    ],
+    "worked_solution": "Số cần tìm là \\(25:\\dfrac58=25\\cdot\\dfrac85=40\\); kiểm \\(40\\cdot\\dfrac58=25\\).",
+    "skill_ids": [
+      "tim-so-khi-biet-gia-tri-phan-so"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHVI_B27_CANONICAL.md",
+      "blob": "64ce3c3602f47abc5d3bac1ac47a28d648713d39",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHVI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 27, tab Kiến thức SGK, mục 2.2; làm lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHVI-B27-P01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Một nhóm đã hoàn thành \\(\\dfrac58\\) kế hoạch, còn 27 sản phẩm. Kế hoạch gồm bao nhiêu sản phẩm?",
+    "options": [
+      {
+        "id": "A",
+        "text": "72"
+      },
+      {
+        "id": "B",
+        "text": "45"
+      },
+      {
+        "id": "C",
+        "text": "60"
+      },
+      {
+        "id": "D",
+        "text": "81"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "27 là phần còn lại, tức ba phần tám kế hoạch."
+    ],
+    "worked_solution": "\\(1-\\dfrac58=\\dfrac38\\). Kế hoạch gồm \\(27:\\dfrac38=72\\) sản phẩm.",
+    "skill_ids": [
+      "tim-so-khi-biet-gia-tri-phan-so"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHVI_B27_CANONICAL.md",
+      "blob": "64ce3c3602f47abc5d3bac1ac47a28d648713d39",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHVI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 27, tab Kiến thức SGK, mục 2.2; làm lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHVI-B27-P02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Một cửa hàng có 84 kg gạo, bán \\(\\dfrac27\\) số gạo ban đầu, sau đó bán \\(\\dfrac14\\) số gạo còn lại. Số gạo còn lại sau hai lần bán là bao nhiêu?",
+    "options": [
+      {
+        "id": "A",
+        "text": "39 kg"
+      },
+      {
+        "id": "B",
+        "text": "45 kg"
+      },
+      {
+        "id": "C",
+        "text": "60 kg"
+      },
+      {
+        "id": "D",
+        "text": "21 kg"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Tính số còn lại sau lần đầu rồi mới lấy một phần tư."
+    ],
+    "worked_solution": "Lần đầu bán \\(84\\cdot\\dfrac27=24\\) kg, còn 60 kg. Lần sau bán \\(60\\cdot\\dfrac14=15\\) kg, còn 45 kg.",
+    "skill_ids": [
+      "tim-gia-tri-phan-so-cua-so"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHVI_B27_CANONICAL.md",
+      "blob": "64ce3c3602f47abc5d3bac1ac47a28d648713d39",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHVI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 27, tab Kiến thức SGK, mục 2.1; làm lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHVI-B27-W01",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Một lớp quyên góp sách. Ngày thứ nhất quyên góp \\(\\dfrac25\\) tổng số sách dự kiến, ngày thứ hai quyên góp \\(\\dfrac34\\) số sách còn thiếu sau ngày thứ nhất. Sau hai ngày, lớp còn thiếu 18 quyển. (a) Tìm phân số chỉ số sách còn thiếu sau hai ngày so với dự kiến. (b) Tìm tổng số sách dự kiến. (c) Tính số sách quyên góp mỗi ngày và kiểm lại.",
+    "answer_key": "Phần còn thiếu \\(\\dfrac3{20}\\); dự kiến 120 quyển; ngày 1: 48, ngày 2: 54.",
+    "worked_solution": "Sau ngày 1 còn \\(\\dfrac35\\) tổng. Sau ngày 2 còn \\(\\dfrac14\\) của phần ấy, tức \\(\\dfrac14\\cdot\\dfrac35=\\dfrac3{20}\\). Vậy dự kiến \\(18:\\dfrac3{20}=120\\) quyển. Ngày 1: \\(120\\cdot\\dfrac25=48\\); còn 72. Ngày 2: \\(72\\cdot\\dfrac34=54\\). Kiểm: \\(48+54+18=120\\).",
+    "rubric": [
+      {
+        "criterion": "Xác định đúng phần còn thiếu sau ngày 1.",
+        "points": 1
+      },
+      {
+        "criterion": "Tính đúng phân số 3/20 sau ngày 2.",
+        "points": 1
+      },
+      {
+        "criterion": "Tìm đúng 120 quyển.",
+        "points": 1
+      },
+      {
+        "criterion": "Tính đúng 48 và 54, kiểm tổng.",
+        "points": 1
+      }
+    ],
+    "rubric_total": 4,
+    "skill_ids": [
+      "tim-so-khi-biet-gia-tri-phan-so",
+      "tim-gia-tri-phan-so-cua-so"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHVI_B27_CANONICAL.md",
+      "blob": "64ce3c3602f47abc5d3bac1ac47a28d648713d39",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHVI"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 27; chấp nhận cách giải khác đúng; rubric chỉ tự đối chiếu."
+  }
+]
