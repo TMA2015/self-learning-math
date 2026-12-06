@@ -1,0 +1,820 @@
+[
+  {
+    "item_id": "THCS-G6-CHIV-B18-C01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Mỗi góc ở một đỉnh của lục giác đều bằng bao nhiêu?",
+    "options": [
+      {
+        "id": "A",
+        "text": "\\(60^\\circ\\)"
+      },
+      {
+        "id": "B",
+        "text": "\\(90^\\circ\\)"
+      },
+      {
+        "id": "C",
+        "text": "\\(120^\\circ\\)"
+      },
+      {
+        "id": "D",
+        "text": "\\(180^\\circ\\)"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Ghép hai góc của hai tam giác đều tại đỉnh ngoài."
+    ],
+    "worked_solution": "Hai góc \\(60^\\circ\\) ghép thành \\(120^\\circ\\).",
+    "skill_ids": [
+      "nhan-biet-luc-giac-deu"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHIV_B18_CANONICAL.md",
+      "blob": "eb1b5060fcbe5bbc1d19ae4a2cafdcfa04405ed8",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHIV"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 18, tab Kiến thức SGK, mục 2.3; làm lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHIV-B18-P01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Trong lục giác đều ABCDEF, các đỉnh được ghi theo thứ tự quanh hình. Chọn tất cả đường chéo chính.",
+    "options": [
+      {
+        "id": "A",
+        "text": "AC"
+      },
+      {
+        "id": "B",
+        "text": "AD"
+      },
+      {
+        "id": "C",
+        "text": "BE"
+      },
+      {
+        "id": "D",
+        "text": "CF"
+      }
+    ],
+    "answer_key": "B,C,D",
+    "hints": [
+      "Đường chéo chính nối hai đỉnh đối diện, không phải đỉnh cách nhau một đỉnh."
+    ],
+    "worked_solution": "AD, BE, CF nối các cặp đỉnh đối diện. AC là đường chéo phụ.",
+    "skill_ids": [
+      "nhan-biet-luc-giac-deu"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHIV_B18_CANONICAL.md",
+      "blob": "eb1b5060fcbe5bbc1d19ae4a2cafdcfa04405ed8",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHIV"
+    },
+    "interaction": {
+      "type": "MULTIPLE_CHOICE",
+      "correct_option_ids": [
+        "B",
+        "C",
+        "D"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 18, tab Kiến thức SGK, mục 2.3; làm lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHIV-B18-P02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Sáu tam giác đều cạnh 6 cm ghép quanh một đỉnh tạo thành lục giác đều. Đường chéo chính của lục giác dài bao nhiêu?",
+    "options": [
+      {
+        "id": "A",
+        "text": "6 cm"
+      },
+      {
+        "id": "B",
+        "text": "9 cm"
+      },
+      {
+        "id": "C",
+        "text": "12 cm"
+      },
+      {
+        "id": "D",
+        "text": "36 cm"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Đường chéo chính qua điểm chung của sáu tam giác."
+    ],
+    "worked_solution": "Đường chéo gồm hai đoạn thẳng bằng cạnh tam giác, nên \\(6+6=12\\) cm.",
+    "skill_ids": [
+      "nhan-biet-luc-giac-deu"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHIV_B18_CANONICAL.md",
+      "blob": "eb1b5060fcbe5bbc1d19ae4a2cafdcfa04405ed8",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHIV"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 18, tab Kiến thức SGK, mục 2.3; làm lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHIV-B18-P03",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Để dựng hình vuông ABCD cạnh 5 cm từ đoạn AB, cách nào đúng?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Dựng AD và BC dài 5 cm vuông góc AB nhưng ở hai phía khác nhau."
+      },
+      {
+        "id": "B",
+        "text": "Dựng AD và BC dài 5 cm vuông góc AB về cùng một phía rồi nối D với C."
+      },
+      {
+        "id": "C",
+        "text": "Chỉ vẽ hai đoạn AD và BC bất kỳ dài 5 cm."
+      },
+      {
+        "id": "D",
+        "text": "Chỉ cần vẽ đường chéo AC dài 5 cm."
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Hai cạnh kề phải vuông góc và cùng độ dài."
+    ],
+    "worked_solution": "Cách B cho bốn cạnh dài 5 cm và bốn góc vuông. Hai cạnh dựng phải cùng phía của AB.",
+    "skill_ids": [
+      "nhan-biet-hinh-vuong"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHIV_B18_CANONICAL.md",
+      "blob": "eb1b5060fcbe5bbc1d19ae4a2cafdcfa04405ed8",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHIV"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 18, tab Kiến thức SGK, mục 2.2; làm lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHIV-B18-W01",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Trên giấy, dùng thước thẳng và ê ke hoặc thước đo góc: (a) Vẽ tam giác đều ABC cạnh 4 cm, ghi các đỉnh và số đo góc. (b) Vẽ hình vuông MNPQ cạnh 3 cm, vẽ hai đường chéo và dùng thước kiểm tra chúng. (c) Nêu hai đặc điểm chung và một điểm khác của hai hình.",
+    "answer_key": "Tam giác đều: ba cạnh 4 cm, ba góc \\(60^\\circ\\). Hình vuông: bốn cạnh 3 cm, bốn góc \\(90^\\circ\\), hai đường chéo bằng nhau. Cả hai có các cạnh bằng nhau, các góc bằng nhau; số cạnh và số đo góc khác nhau.",
+    "worked_solution": "(a) Vẽ AB dài 4 cm, dựng các tia tạo góc \\(60^\\circ\\) tại A, B về cùng phía AB; giao nhau tại C. (b) Vẽ MN dài 3 cm, dựng MQ, NP vuông góc MN về cùng phía, cùng dài 3 cm, nối P với Q. Vẽ MP và NQ, đo hai đường chéo (xấp xỉ 4,24 cm; không cần tính bằng công thức). (c) So sánh số cạnh, độ dài cạnh trong từng hình và số đo góc.",
+    "rubric": [
+      {
+        "criterion": "Vẽ tam giác đều đúng kích thước và đánh dấu đỉnh/góc.",
+        "points": 1
+      },
+      {
+        "criterion": "Vẽ hình vuông đúng kích thước và bốn góc vuông.",
+        "points": 1
+      },
+      {
+        "criterion": "Vẽ, đo và đối chiếu hai đường chéo (chấp nhận sai số đo hợp lý).",
+        "points": 1
+      },
+      {
+        "criterion": "Nêu đủ hai đặc điểm chung và một điểm khác.",
+        "points": 1
+      }
+    ],
+    "rubric_total": 4,
+    "skill_ids": [
+      "nhan-biet-tam-giac-deu"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHIV_B18_CANONICAL.md",
+      "blob": "eb1b5060fcbe5bbc1d19ae4a2cafdcfa04405ed8",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHIV"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 18; chấp nhận cách dựng hoặc cách giải khác đúng; rubric chỉ tự đối chiếu."
+  },
+  {
+    "item_id": "THCS-G6-CHIV-B19-C01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Chọn tất cả tính chất luôn đúng của hình thang cân có hai đáy AB và CD.",
+    "options": [
+      {
+        "id": "A",
+        "text": "AB song song CD."
+      },
+      {
+        "id": "B",
+        "text": "AC và BD bằng nhau."
+      },
+      {
+        "id": "C",
+        "text": "AD và BC bằng nhau."
+      },
+      {
+        "id": "D",
+        "text": "AB và CD nhất thiết bằng nhau."
+      }
+    ],
+    "answer_key": "A,B,C",
+    "hints": [
+      "Phân biệt đáy với cạnh bên và đường chéo."
+    ],
+    "worked_solution": "Hai đáy song song, hai đường chéo bằng nhau, hai cạnh bên bằng nhau; hai đáy không nhất thiết có cùng độ dài.",
+    "skill_ids": [
+      "nhan-biet-tu-giac-dac-biet"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHIV_B19_CANONICAL.md",
+      "blob": "6073d9132e966fc3c7711772b59d29b52b77dd5d",
+      "heading": "§2.4",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHIV"
+    },
+    "interaction": {
+      "type": "MULTIPLE_CHOICE",
+      "correct_option_ids": [
+        "A",
+        "B",
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 19, tab Kiến thức SGK, mục 2.4; làm lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHIV-B19-P01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Hai đường chéo AC, BD của hình bình hành cắt nhau tại O. Biết \\(OC=6\\) cm, \\(BD=8\\) cm. Cặp độ dài \\(AC,OB\\) là bao nhiêu?",
+    "options": [
+      {
+        "id": "A",
+        "text": "6 cm; 4 cm"
+      },
+      {
+        "id": "B",
+        "text": "12 cm; 8 cm"
+      },
+      {
+        "id": "C",
+        "text": "12 cm; 4 cm"
+      },
+      {
+        "id": "D",
+        "text": "3 cm; 16 cm"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "O là trung điểm mỗi đường chéo."
+    ],
+    "worked_solution": "\\(AC=2OC=12\\) cm; \\(OB=BD:2=4\\) cm.",
+    "skill_ids": [
+      "nhan-biet-tu-giac-dac-biet"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHIV_B19_CANONICAL.md",
+      "blob": "6073d9132e966fc3c7711772b59d29b52b77dd5d",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHIV"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 19, tab Kiến thức SGK, mục 2.3; làm lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHIV-B19-P02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Hình thoi ABCD có \\(CD=8\\) cm, góc tại B bằng \\(110^\\circ\\). Chọn tất cả nhận xét đúng.",
+    "options": [
+      {
+        "id": "A",
+        "text": "\\(AB=8\\) cm."
+      },
+      {
+        "id": "B",
+        "text": "Góc tại D bằng \\(110^\\circ\\)."
+      },
+      {
+        "id": "C",
+        "text": "AC và BD nhất thiết bằng nhau."
+      },
+      {
+        "id": "D",
+        "text": "AC và BD vuông góc."
+      }
+    ],
+    "answer_key": "A,B,D",
+    "hints": [
+      "Nhớ tính chất cạnh, góc đối và đường chéo của hình thoi."
+    ],
+    "worked_solution": "Mọi cạnh đều dài 8 cm; hai góc đối B,D bằng nhau; hai đường chéo vuông góc, không nhất thiết bằng nhau.",
+    "skill_ids": [
+      "nhan-biet-tu-giac-dac-biet"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHIV_B19_CANONICAL.md",
+      "blob": "6073d9132e966fc3c7711772b59d29b52b77dd5d",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHIV"
+    },
+    "interaction": {
+      "type": "MULTIPLE_CHOICE",
+      "correct_option_ids": [
+        "A",
+        "B",
+        "D"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 19, tab Kiến thức SGK, mục 2.2; làm lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHIV-B19-W01",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "(a) Dựng hình bình hành ABCD với \\(AB=6\\) cm, \\(BC=4\\) cm, góc ABC bằng \\(120^\\circ\\), bằng thước thẳng, ê ke và thước đo góc. (b) Vẽ AC và BD, đánh dấu giao điểm O. Dùng thước kiểm tra OA, OC và OB, OD. (c) Giải thích vì sao không thể chỉ dựa vào hình vẽ trông giống hình chữ nhật để kết luận hai đường chéo bằng nhau.",
+    "answer_key": "Hình dựng có hai cặp cạnh đối song song; \\(OA=OC,\\ OB=OD\\). Hình bình hành nói chung không có hai đường chéo bằng nhau.",
+    "worked_solution": "Vẽ AB dài 6 cm. Từ B dựng tia BC hợp với BA góc \\(120^\\circ\\), lấy C cách B 4 cm. Qua A vẽ đường song song BC, qua C vẽ đường song song AB, giao tại D. Nối AC, BD. Đo hai nửa của từng đường chéo, ghi độ dài gần đúng và so sánh. Hình bình hành có hai đường chéo chia đôi nhau nhưng không nhất thiết bằng nhau; kiểm theo tính chất, không theo cảm giác.",
+    "rubric": [
+      {
+        "criterion": "Dựng đúng AB, BC và góc ABC.",
+        "points": 1
+      },
+      {
+        "criterion": "Dựng hai cặp cạnh đối song song, xác định D đúng.",
+        "points": 1
+      },
+      {
+        "criterion": "Vẽ hai đường chéo, đo và nhận xét đúng hai cặp đoạn bằng nhau.",
+        "points": 1
+      },
+      {
+        "criterion": "Giải thích đúng giới hạn của việc nhìn hình và tính chất đường chéo.",
+        "points": 1
+      }
+    ],
+    "rubric_total": 4,
+    "skill_ids": [
+      "nhan-biet-tu-giac-dac-biet"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHIV_B19_CANONICAL.md",
+      "blob": "6073d9132e966fc3c7711772b59d29b52b77dd5d",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHIV"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 19; chấp nhận cách dựng hoặc cách giải khác đúng; rubric chỉ tự đối chiếu."
+  },
+  {
+    "item_id": "THCS-G6-CHIV-B20-C01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Hình thang có hai đáy 9 cm và 15 cm, chiều cao 4 cm. Diện tích bằng bao nhiêu?",
+    "options": [
+      {
+        "id": "A",
+        "text": "\\(96\\text{ cm}^2\\)"
+      },
+      {
+        "id": "B",
+        "text": "\\(48\\text{ cm}^2\\)"
+      },
+      {
+        "id": "C",
+        "text": "\\(60\\text{ cm}^2\\)"
+      },
+      {
+        "id": "D",
+        "text": "\\(24\\text{ cm}^2\\)"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Lấy tổng hai đáy nhân chiều cao rồi chia 2."
+    ],
+    "worked_solution": "\\(S=\\dfrac{(9+15)\\cdot4}{2}=48\\text{ cm}^2\\).",
+    "skill_ids": [
+      "dien-tich-tu-giac"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHIV_B20_CANONICAL.md",
+      "blob": "ed68ce49d71d9176072dad017ffec5b2e77eff9f",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHIV"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 20, tab Kiến thức SGK, mục 2.1; làm lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHIV-B20-C02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Hình bình hành có đáy 13 cm, cạnh bên 8 cm và chiều cao ứng với đáy là 5 cm. Diện tích bằng bao nhiêu?",
+    "options": [
+      {
+        "id": "A",
+        "text": "\\(104\\text{ cm}^2\\)"
+      },
+      {
+        "id": "B",
+        "text": "\\(40\\text{ cm}^2\\)"
+      },
+      {
+        "id": "C",
+        "text": "\\(65\\text{ cm}^2\\)"
+      },
+      {
+        "id": "D",
+        "text": "\\(42\\text{ cm}^2\\)"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Dùng cạnh đáy và chiều cao tương ứng, không dùng cạnh nghiêng."
+    ],
+    "worked_solution": "\\(S=13\\cdot5=65\\text{ cm}^2\\).",
+    "skill_ids": [
+      "dien-tich-tu-giac"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHIV_B20_CANONICAL.md",
+      "blob": "ed68ce49d71d9176072dad017ffec5b2e77eff9f",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHIV"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 20, tab Kiến thức SGK, mục 2.2; làm lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHIV-B20-C03",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Hình thoi có hai đường chéo dài 10 cm và 24 cm. Diện tích bằng bao nhiêu?",
+    "options": [
+      {
+        "id": "A",
+        "text": "\\(120\\text{ cm}^2\\)"
+      },
+      {
+        "id": "B",
+        "text": "\\(240\\text{ cm}^2\\)"
+      },
+      {
+        "id": "C",
+        "text": "\\(34\\text{ cm}^2\\)"
+      },
+      {
+        "id": "D",
+        "text": "\\(68\\text{ cm}^2\\)"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "Diện tích bằng một nửa tích hai đường chéo."
+    ],
+    "worked_solution": "\\(S=\\dfrac{10\\cdot24}{2}=120\\text{ cm}^2\\).",
+    "skill_ids": [
+      "dien-tich-tu-giac"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHIV_B20_CANONICAL.md",
+      "blob": "ed68ce49d71d9176072dad017ffec5b2e77eff9f",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHIV"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 20, tab Kiến thức SGK, mục 2.2; làm lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHIV-B20-P01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Một thửa đất hình thang có diện tích \\(84\\text{ m}^2\\), hai đáy dài 10 m và 14 m. Chiều cao bằng bao nhiêu?",
+    "options": [
+      {
+        "id": "A",
+        "text": "3,5 m"
+      },
+      {
+        "id": "B",
+        "text": "7 m"
+      },
+      {
+        "id": "C",
+        "text": "14 m"
+      },
+      {
+        "id": "D",
+        "text": "24 m"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Từ công thức diện tích, tìm chiều cao bằng hai lần diện tích chia tổng hai đáy."
+    ],
+    "worked_solution": "\\(h=2\\cdot84:(10+14)=168:24=7\\) m.",
+    "skill_ids": [
+      "dien-tich-tu-giac"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHIV_B20_CANONICAL.md",
+      "blob": "ed68ce49d71d9176072dad017ffec5b2e77eff9f",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHIV"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 20, tab Kiến thức SGK, mục 2.1; làm lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHIV-B20-P02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Một cửa trang trí gồm khung ngoài hình chữ nhật 90 cm × 50 cm, bên trong là miếng kính hình thoi có hai đường chéo 60 cm và 40 cm. Tính diện tích phần khung mặt phẳng không phải kính (hình thoi nằm hoàn toàn trong hình chữ nhật).",
+    "options": [
+      {
+        "id": "A",
+        "text": "\\(2100\\text{ cm}^2\\)"
+      },
+      {
+        "id": "B",
+        "text": "\\(1200\\text{ cm}^2\\)"
+      },
+      {
+        "id": "C",
+        "text": "\\(3300\\text{ cm}^2\\)"
+      },
+      {
+        "id": "D",
+        "text": "\\(5700\\text{ cm}^2\\)"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Lấy diện tích hình chữ nhật trừ diện tích hình thoi."
+    ],
+    "worked_solution": "\\(90\\cdot50-\\dfrac{60\\cdot40}{2}=4500-1200=3300\\text{ cm}^2\\).",
+    "skill_ids": [
+      "do-luong-thuc-te"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHIV_B20_CANONICAL.md",
+      "blob": "ed68ce49d71d9176072dad017ffec5b2e77eff9f",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHIV"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 20, tab Kiến thức SGK, mục 2.2; làm lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHIV-B20-P03",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Lối đi hình chữ nhật dài 5 m, rộng 2 m được lát bằng gạch vuông cạnh 25 cm, lát vừa khít, không tính mạch vữa. Cần bao nhiêu viên?",
+    "options": [
+      {
+        "id": "A",
+        "text": "40"
+      },
+      {
+        "id": "B",
+        "text": "80"
+      },
+      {
+        "id": "C",
+        "text": "160"
+      },
+      {
+        "id": "D",
+        "text": "200"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Đổi kích thước về cm rồi tính số viên theo mỗi chiều."
+    ],
+    "worked_solution": "\\(500:25=20\\) viên theo chiều dài và \\(200:25=8\\) viên theo chiều rộng; \\(20\\cdot8=160\\) viên.",
+    "skill_ids": [
+      "do-luong-thuc-te"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHIV_B20_CANONICAL.md",
+      "blob": "ed68ce49d71d9176072dad017ffec5b2e77eff9f",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHIV"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 20, tab Kiến thức SGK, mục 2.3; làm lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHIV-B20-P04",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Một khung hình thang cân có hai đáy dài 12 dm và 18 dm, mỗi cạnh bên dài 5 dm. Dùng dây dài 9 m, làm được nhiều nhất bao nhiêu khung nguyên vẹn nếu không hao hụt?",
+    "options": [
+      {
+        "id": "A",
+        "text": "1"
+      },
+      {
+        "id": "B",
+        "text": "2"
+      },
+      {
+        "id": "C",
+        "text": "3"
+      },
+      {
+        "id": "D",
+        "text": "22"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Tính chu vi một khung và đổi 9 m ra dm."
+    ],
+    "worked_solution": "Chu vi \\(12+18+5+5=40\\) dm. \\(9\\) m \\(=90\\) dm. \\(90:40=2\\) dư 10; làm được 2 khung.",
+    "skill_ids": [
+      "chu-vi-tu-giac"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHIV_B20_CANONICAL.md",
+      "blob": "ed68ce49d71d9176072dad017ffec5b2e77eff9f",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHIV"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 20, tab Kiến thức SGK, mục 2.1; làm lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHIV-B20-W01",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Một khu vườn hình chữ nhật dài 22 m, rộng 14 m. Hai lối đi vuông góc, mỗi lối rộng 2 m, chạy hết chiều dài và hết chiều rộng, cùng giao nhau ở giữa vườn. (a) Vẽ phác hình và tính diện tích phần lối đi. (b) Tính diện tích đất trồng cây còn lại. (c) Nếu mỗi mét vuông đất trồng cây cần 3 cây giống, tính số cây giống.",
+    "answer_key": "Lối đi \\(68\\text{ m}^2\\); đất trồng \\(240\\text{ m}^2\\); 720 cây.",
+    "worked_solution": "Diện tích vườn \\(22\\cdot14=308\\text{ m}^2\\). Hai lối đi có diện tích \\(22\\cdot2=44\\) và \\(14\\cdot2=28\\text{ m}^2\\). Phần giao nhau \\(2\\cdot2=4\\text{ m}^2\\) bị tính hai lần, nên lối đi chiếm \\(44+28-4=68\\text{ m}^2\\). Đất còn \\(308-68=240\\text{ m}^2\\). Cần \\(240\\cdot3=720\\) cây. Có thể kiểm bằng tổng diện tích bốn hình chữ nhật ở góc: \\((22-2)(14-2)=240\\).",
+    "rubric": [
+      {
+        "criterion": "Vẽ đúng hai lối đi vuông góc, có phần giao hình vuông.",
+        "points": 1
+      },
+      {
+        "criterion": "Tính đúng diện tích hai dải và phần giao, suy ra 68 m².",
+        "points": 1
+      },
+      {
+        "criterion": "Tính đúng diện tích còn lại 240 m².",
+        "points": 1
+      },
+      {
+        "criterion": "Tính đúng 720 cây, nêu đơn vị.",
+        "points": 1
+      }
+    ],
+    "rubric_total": 4,
+    "skill_ids": [
+      "do-luong-thuc-te"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHIV_B20_CANONICAL.md",
+      "blob": "ed68ce49d71d9176072dad017ffec5b2e77eff9f",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHIV"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 20; chấp nhận cách dựng hoặc cách giải khác đúng; rubric chỉ tự đối chiếu."
+  }
+]
