@@ -1,0 +1,1113 @@
+[
+  {
+    "item_id": "THCS-G7-CHIII-B08-C01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Hai góc có số đo 35° và 145° ở hai đỉnh khác nhau. Khẳng định nào đúng?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Chúng kề bù"
+      },
+      {
+        "id": "B",
+        "text": "Chúng bù nhau nhưng không kề bù"
+      },
+      {
+        "id": "C",
+        "text": "Chúng đối đỉnh"
+      },
+      {
+        "id": "D",
+        "text": "Chúng không bù nhau"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Tính tổng số đo và kiểm tra đỉnh."
+    ],
+    "worked_solution": "35° + 145° = 180° nên bù nhau. Hai đỉnh khác nhau nên không kề.",
+    "skill_ids": [
+      "goc-phu-bu"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHIII_B08_CANONICAL.md",
+      "blob": "466c3f85cdaf64e3897e834b8e2794d483fedc62",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHIII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 8, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHIII-B08-P01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Hai đường thẳng cắt nhau tại O. Một góc có số đo 118°. Góc kề bù với nó có số đo bao nhiêu?",
+    "options": [
+      {
+        "id": "A",
+        "text": "118°"
+      },
+      {
+        "id": "B",
+        "text": "72°"
+      },
+      {
+        "id": "C",
+        "text": "62°"
+      },
+      {
+        "id": "D",
+        "text": "28°"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Tổng hai góc kề bù bằng 180°."
+    ],
+    "worked_solution": "180° − 118° = 62°.",
+    "skill_ids": [
+      "goc-doi-dinh"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHIII_B08_CANONICAL.md",
+      "blob": "466c3f85cdaf64e3897e834b8e2794d483fedc62",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHIII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 8, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHIII-B08-P02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Cho góc ABC bằng 124°. BD nằm giữa BA và BC, góc ABD bằng 62°. Kết luận nào đúng?",
+    "options": [
+      {
+        "id": "A",
+        "text": "BD không thể là phân giác"
+      },
+      {
+        "id": "B",
+        "text": "BD là tia phân giác của góc ABC"
+      },
+      {
+        "id": "C",
+        "text": "Góc DBC bằng 124°"
+      },
+      {
+        "id": "D",
+        "text": "Góc DBC bằng 28°"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Trừ số đo góc ABD khỏi góc ABC."
+    ],
+    "worked_solution": "Góc DBC = 124° − 62° = 62°; BD nằm giữa BA, BC và hai góc bằng nhau.",
+    "skill_ids": [
+      "tia-phan-giac"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHIII_B08_CANONICAL.md",
+      "blob": "466c3f85cdaf64e3897e834b8e2794d483fedc62",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHIII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 8, mục 2.3; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHIII-B08-P03",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Hai góc kề bù có số đo góc lớn hơn góc nhỏ 26°. Số đo góc nhỏ là bao nhiêu?",
+    "options": [
+      {
+        "id": "A",
+        "text": "26°"
+      },
+      {
+        "id": "B",
+        "text": "77°"
+      },
+      {
+        "id": "C",
+        "text": "90°"
+      },
+      {
+        "id": "D",
+        "text": "103°"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Gọi góc nhỏ là x; góc lớn là x + 26."
+    ],
+    "worked_solution": "2x + 26 = 180 nên x = 77.",
+    "skill_ids": [
+      "goc-phu-bu"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHIII_B08_CANONICAL.md",
+      "blob": "466c3f85cdaf64e3897e834b8e2794d483fedc62",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHIII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 8, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHIII-B08-W01",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Vẽ góc xOy bằng 112° bằng thước đo góc. Vẽ tia Oz đối với Ox, và tia Ot là phân giác của góc xOy. (a) Nêu một cặp góc kề bù. (b) Tính góc yOz. (c) Tính góc xOt và tOz. (d) Nêu cách dùng thước để vẽ tia Ot.",
+    "answer_key": "(a) xOy và yOz; (b) 68°; (c) 56° và 124°; (d) đánh dấu 56° từ Ox về phía Oy rồi kẻ Ot.",
+    "worked_solution": "Ox và Oz là hai tia đối nhau. xOy và yOz kề bù nên yOz = 180° − 112° = 68°. Ot là phân giác nên xOt = 56°. xOt và tOz kề bù, tOz = 124°. Đặt tâm thước tại O, vạch 0 trùng Ox, đánh dấu 56° về phía Oy, kẻ tia qua dấu.",
+    "rubric": [
+      {
+        "criterion": "Hình và cặp kề bù đúng.",
+        "points": 1
+      },
+      {
+        "criterion": "Tính đúng yOz.",
+        "points": 1
+      },
+      {
+        "criterion": "Tính đúng xOt và tOz.",
+        "points": 1
+      },
+      {
+        "criterion": "Mô tả đúng cách dựng.",
+        "points": 1
+      }
+    ],
+    "rubric_total": 4,
+    "skill_ids": [
+      "goc-phu-bu",
+      "goc-doi-dinh",
+      "tia-phan-giac"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHIII_B08_CANONICAL.md",
+      "blob": "466c3f85cdaf64e3897e834b8e2794d483fedc62",
+      "heading": "§2.1–2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHIII"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 8; chấp nhận cách giải tương đương đúng; rubric chỉ để tự đối chiếu."
+  },
+  {
+    "item_id": "THCS-G7-CHIII-B09-C01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Hai góc trong cùng phía của một cát tuyến được nhận dạng bằng điều nào?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Cả hai nằm ngoài hai đường"
+      },
+      {
+        "id": "B",
+        "text": "Nằm giữa hai đường, cùng phía cát tuyến"
+      },
+      {
+        "id": "C",
+        "text": "Nằm giữa hai đường, khác phía cát tuyến"
+      },
+      {
+        "id": "D",
+        "text": "Cùng đỉnh"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Xét vùng giữa và phía đối với cát tuyến."
+    ],
+    "worked_solution": "Hai góc trong cùng phía đều nằm giữa hai đường và cùng phía của cát tuyến.",
+    "skill_ids": [
+      "goc-trong-cung-phia"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHIII_B09_CANONICAL.md",
+      "blob": "514a9c8fb57bdbc86923c59a0e12bdccd4b99505",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHIII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 9, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHIII-B09-P01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "c cắt hai đường phân biệt a, b tại hai điểm khác nhau, tạo một cặp góc đồng vị cùng bằng 132°. Quan hệ giữa a, b là gì?",
+    "options": [
+      {
+        "id": "A",
+        "text": "a vuông góc b"
+      },
+      {
+        "id": "B",
+        "text": "a trùng b"
+      },
+      {
+        "id": "C",
+        "text": "a song song b"
+      },
+      {
+        "id": "D",
+        "text": "a cắt b"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Dùng dấu hiệu đồng vị."
+    ],
+    "worked_solution": "Hai góc đồng vị bằng nhau, nên a song song b.",
+    "skill_ids": [
+      "dau-hieu-song-song"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHIII_B09_CANONICAL.md",
+      "blob": "514a9c8fb57bdbc86923c59a0e12bdccd4b99505",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHIII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 9, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHIII-B09-P02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Hai góc trong cùng phía do c cắt hai đường phân biệt có số đo 117° và 63°. Kết luận nào đúng?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Hai đường song song"
+      },
+      {
+        "id": "B",
+        "text": "Hai đường vuông góc"
+      },
+      {
+        "id": "C",
+        "text": "Hai đường trùng nhau"
+      },
+      {
+        "id": "D",
+        "text": "Không thể kết luận song song"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "Tính tổng hai góc; dùng góc kề bù để tìm so le trong."
+    ],
+    "worked_solution": "117° + 63° = 180°. Góc kề bù với 117° bằng 63° và so le trong với góc 63° kia, suy ra song song.",
+    "skill_ids": [
+      "dau-hieu-song-song"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHIII_B09_CANONICAL.md",
+      "blob": "514a9c8fb57bdbc86923c59a0e12bdccd4b99505",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHIII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 9, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHIII-B09-P03",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Khi trượt êke dọc theo thước cố định để kẻ đường song song, thao tác nào cần giữ nguyên?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Xoay êke tùy ý"
+      },
+      {
+        "id": "B",
+        "text": "Đổi cạnh dùng để kẻ giữa chừng"
+      },
+      {
+        "id": "C",
+        "text": "Giữ nguyên hướng và cạnh kẻ của êke"
+      },
+      {
+        "id": "D",
+        "text": "Chỉ cần đi qua điểm đã cho"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Cần giữ góc tương ứng không đổi."
+    ],
+    "worked_solution": "Trượt không xoay, dùng cùng cạnh kẻ, giữ góc đồng vị với đường tựa bằng nhau.",
+    "skill_ids": [
+      "dau-hieu-song-song"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHIII_B09_CANONICAL.md",
+      "blob": "514a9c8fb57bdbc86923c59a0e12bdccd4b99505",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHIII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 9, mục 2.3; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHIII-B09-W01",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Cho hai đường phân biệt a, b bị cắt bởi c lần lượt tại A, B. Tại A, góc trong P có số đo 116°; tại B, góc trong Q cùng phía với P có số đo 64°. (a) Vẽ một hình minh họa, đánh dấu P,Q. (b) Tính góc so le trong với P. (c) Chứng tỏ a song song b. (d) Nêu cách kẻ đường qua điểm M ngoài a song song a bằng êke và thước thẳng.",
+    "answer_key": "(a) P,Q trong cùng phía; (b) 116°; (c) a ∥ b; (d) trượt êke không xoay, kẻ qua M.",
+    "worked_solution": "Tại B, góc trong còn lại kề bù Q nên bằng 180° − 64° = 116°. Nó so le trong với P, nên hai góc so le trong bằng nhau; theo dấu hiệu a ∥ b. Dùng êke đặt một cạnh trùng a và thước làm cạnh tựa, trượt giữ nguyên hướng đến khi cạnh kẻ qua M rồi kẻ.",
+    "rubric": [
+      {
+        "criterion": "Hình đúng vị trí P,Q.",
+        "points": 1
+      },
+      {
+        "criterion": "Tính đúng góc và giải thích kề bù.",
+        "points": 1
+      },
+      {
+        "criterion": "Dùng đúng dấu hiệu so le trong.",
+        "points": 1
+      },
+      {
+        "criterion": "Nêu cách dựng giữ hướng.",
+        "points": 1
+      }
+    ],
+    "rubric_total": 4,
+    "skill_ids": [
+      "goc-so-le-trong",
+      "goc-dong-vi",
+      "goc-trong-cung-phia",
+      "dau-hieu-song-song"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHIII_B09_CANONICAL.md",
+      "blob": "514a9c8fb57bdbc86923c59a0e12bdccd4b99505",
+      "heading": "§2.1–2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHIII"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 9; chấp nhận cách giải tương đương đúng; rubric chỉ để tự đối chiếu."
+  },
+  {
+    "item_id": "THCS-G7-CHIII-B10-C01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "a ∥ b; c cắt a tại M. Khẳng định nào chắc chắn đúng?",
+    "options": [
+      {
+        "id": "A",
+        "text": "c song song b"
+      },
+      {
+        "id": "B",
+        "text": "c trùng b"
+      },
+      {
+        "id": "C",
+        "text": "c cắt b"
+      },
+      {
+        "id": "D",
+        "text": "c không có điểm chung với b"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Qua M chỉ một đường song song với b."
+    ],
+    "worked_solution": "M nằm ngoài b; a là đường duy nhất qua M song song b. c khác a và không trùng b, nên c cắt b.",
+    "skill_ids": [
+      "tien-de-euclid"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHIII_B10_CANONICAL.md",
+      "blob": "a1ffa00967908d416d5b08d238d8c5ba18705c75",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHIII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 10, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHIII-B10-P01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "a ∥ b, c cắt cả hai. Một góc trong bằng 38°. Góc so le trong với nó có số đo bao nhiêu?",
+    "options": [
+      {
+        "id": "A",
+        "text": "142°"
+      },
+      {
+        "id": "B",
+        "text": "76°"
+      },
+      {
+        "id": "C",
+        "text": "38°"
+      },
+      {
+        "id": "D",
+        "text": "90°"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Song song cho góc so le trong bằng nhau."
+    ],
+    "worked_solution": "Hai góc so le trong bằng nhau, nên góc cần tìm 38°.",
+    "skill_ids": [
+      "tinh-chat-song-song"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHIII_B10_CANONICAL.md",
+      "blob": "a1ffa00967908d416d5b08d238d8c5ba18705c75",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHIII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 10, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHIII-B10-P02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Hai góc trong cùng phía của hai đường song song có số đo (3x + 10)° và (x + 30)°. Tìm x.",
+    "options": [
+      {
+        "id": "A",
+        "text": "35"
+      },
+      {
+        "id": "B",
+        "text": "40"
+      },
+      {
+        "id": "C",
+        "text": "45"
+      },
+      {
+        "id": "D",
+        "text": "70"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "Tổng hai góc bằng 180°."
+    ],
+    "worked_solution": "3x + 10 + x + 30 = 180, nên 4x = 140, x = 35.",
+    "skill_ids": [
+      "goc-trong-cung-phia"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHIII_B10_CANONICAL.md",
+      "blob": "a1ffa00967908d416d5b08d238d8c5ba18705c75",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHIII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 10, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHIII-B10-P03",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Cho a ∥ b, d ⟂ b. Hai đường a và d có quan hệ nào?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Song song"
+      },
+      {
+        "id": "B",
+        "text": "Trùng nhau"
+      },
+      {
+        "id": "C",
+        "text": "Vuông góc"
+      },
+      {
+        "id": "D",
+        "text": "Chưa xác định"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Dùng tính chất đường vuông góc với một trong hai đường song song."
+    ],
+    "worked_solution": "d vuông góc b, a song song b nên d cũng vuông góc a.",
+    "skill_ids": [
+      "tinh-chat-song-song"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHIII_B10_CANONICAL.md",
+      "blob": "a1ffa00967908d416d5b08d238d8c5ba18705c75",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHIII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 10, mục 2.3; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHIII-B10-P04",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Ba đường phân biệt m,n,p. Biết m ∥ p, n ∥ p. Nếu m và n cắt nhau tại M, điều gì mâu thuẫn?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Hai góc đối đỉnh bằng nhau"
+      },
+      {
+        "id": "B",
+        "text": "Qua M ngoài p chỉ có một đường song song p"
+      },
+      {
+        "id": "C",
+        "text": "Mọi góc đều vuông"
+      },
+      {
+        "id": "D",
+        "text": "Hai góc kề bù có tổng 180°"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Dùng tính duy nhất của đường song song qua M."
+    ],
+    "worked_solution": "M nằm ngoài p vì m ∥ p. Hai đường phân biệt qua M cùng song song p trái tiên đề Euclid.",
+    "skill_ids": [
+      "tien-de-euclid"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHIII_B10_CANONICAL.md",
+      "blob": "a1ffa00967908d416d5b08d238d8c5ba18705c75",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHIII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 10, mục 2.3; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHIII-B10-W01",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Cho a ∥ b, c cắt a tại A. (a) Giải thích vì sao c cũng cắt b tại B. (b) Hai góc trong cùng phía tại A,B có số đo (2x + 8)° và (x + 13)°. Tính x và hai góc. (c) Một đường d vuông góc a, chứng tỏ d vuông góc b.",
+    "answer_key": "(a) Tiên đề Euclid; (b) x=53, hai góc 114° và 66°; (c) d ⟂ b.",
+    "worked_solution": "A ngoài b, qua A có duy nhất đường a song song b; c khác a, không thể song song hay trùng b nên c cắt b. Góc trong cùng phía bù nhau: 3x+21=180, x=53. Hai góc 114° và 66°. Vì d ⟂ a và a ∥ b, d ⟂ b theo tính chất.",
+    "rubric": [
+      {
+        "criterion": "Giải thích c cắt b từ tiên đề.",
+        "points": 1
+      },
+      {
+        "criterion": "Lập phương trình đúng.",
+        "points": 1
+      },
+      {
+        "criterion": "Tính x và hai góc đúng.",
+        "points": 1
+      },
+      {
+        "criterion": "Suy ra vuông góc đúng căn cứ.",
+        "points": 1
+      }
+    ],
+    "rubric_total": 4,
+    "skill_ids": [
+      "tinh-chat-song-song",
+      "goc-trong-cung-phia",
+      "tien-de-euclid"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHIII_B10_CANONICAL.md",
+      "blob": "a1ffa00967908d416d5b08d238d8c5ba18705c75",
+      "heading": "§2.1–2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHIII"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 10; chấp nhận cách giải tương đương đúng; rubric chỉ để tự đối chiếu."
+  },
+  {
+    "item_id": "THCS-G7-CHIII-B11-C01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Xét định lí: hai đường phân biệt cùng vuông góc với d thì song song. Với hai đường a,b, giả thiết đầy đủ là gì?",
+    "options": [
+      {
+        "id": "A",
+        "text": "a ∥ b"
+      },
+      {
+        "id": "B",
+        "text": "a ⟂ d, b ⟂ d; a và b phân biệt"
+      },
+      {
+        "id": "C",
+        "text": "a ⟂ b"
+      },
+      {
+        "id": "D",
+        "text": "a ∥ d, b ∥ d"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Giả thiết là điều kiện đã cho, không phải điều cần suy ra."
+    ],
+    "worked_solution": "GT gồm a,b phân biệt và cùng vuông góc với d; KL là a ∥ b.",
+    "skill_ids": [
+      "gia-thiet-ket-luan"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHIII_B11_CANONICAL.md",
+      "blob": "1398030d706a85e49259045e5b741d835f880f74",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHIII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 11, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHIII-B11-P01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Muốn chứng minh hai góc đối đỉnh bằng nhau mà không dùng chính tính chất ấy, căn cứ nào phù hợp?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Hai góc ấy cùng kề bù với một góc thứ ba"
+      },
+      {
+        "id": "B",
+        "text": "Nhìn hình thấy chúng giống nhau"
+      },
+      {
+        "id": "C",
+        "text": "Chúng bằng nhau vì đối đỉnh"
+      },
+      {
+        "id": "D",
+        "text": "Hai góc ở hai đỉnh khác nhau"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "So sánh hai tổng 180° có chung một góc."
+    ],
+    "worked_solution": "Hai góc đều bằng 180° trừ cùng một số đo, nên bằng nhau.",
+    "skill_ids": [
+      "lap-luan-chung-minh-ngan"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHIII_B11_CANONICAL.md",
+      "blob": "1398030d706a85e49259045e5b741d835f880f74",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHIII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 11, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHIII-B11-P02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Khẳng định 'Hai góc bằng nhau thì đối đỉnh' có phản ví dụ nào?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Hai góc đối đỉnh của hai đường cắt nhau"
+      },
+      {
+        "id": "B",
+        "text": "Hai góc 42° có đỉnh khác nhau"
+      },
+      {
+        "id": "C",
+        "text": "Hai góc kề bù 70° và 110°"
+      },
+      {
+        "id": "D",
+        "text": "Hai góc 30° và 50°"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Phản ví dụ phải thỏa điều kiện nhưng sai kết luận."
+    ],
+    "worked_solution": "Hai góc 42° ở hai đỉnh khác nhau bằng nhau nhưng không đối đỉnh.",
+    "skill_ids": [
+      "gia-thiet-ket-luan"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHIII_B11_CANONICAL.md",
+      "blob": "1398030d706a85e49259045e5b741d835f880f74",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHIII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 11, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHIII-B11-P03",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Trong chứng minh tính chất góc đồng vị bằng nhau khi a ∥ b, dựng b' qua B để có góc đồng vị bằng góc đã cho. Vì sao b' trùng b?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Vì nhìn hình thấy trùng"
+      },
+      {
+        "id": "B",
+        "text": "Vì b' và b cùng qua B và cùng song song a; tiên đề Euclid"
+      },
+      {
+        "id": "C",
+        "text": "Vì hai góc bất kì bằng nhau"
+      },
+      {
+        "id": "D",
+        "text": "Vì b' vuông góc a"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Dùng dấu hiệu để có b' ∥ a, rồi xét tính duy nhất."
+    ],
+    "worked_solution": "B nằm ngoài a; cả b và b' cùng song song a và đi qua B. Tiên đề Euclid cho chúng trùng nhau.",
+    "skill_ids": [
+      "lap-luan-chung-minh-ngan"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHIII_B11_CANONICAL.md",
+      "blob": "1398030d706a85e49259045e5b741d835f880f74",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHIII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 11, mục 2.3; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHIII-B11-P04",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Hai góc kề bù có tia phân giác lần lượt là Om và On. Góc giữa hai phân giác bằng bao nhiêu?",
+    "options": [
+      {
+        "id": "A",
+        "text": "45°"
+      },
+      {
+        "id": "B",
+        "text": "90°"
+      },
+      {
+        "id": "C",
+        "text": "180°"
+      },
+      {
+        "id": "D",
+        "text": "Phụ thuộc góc ban đầu"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Cộng một nửa số đo của mỗi góc kề bù."
+    ],
+    "worked_solution": "Tổng hai góc kề bù là 180°, hai phần giáp nhau do phân giác tạo có tổng bằng nửa 180°, tức 90°.",
+    "skill_ids": [
+      "lap-luan-chung-minh-ngan"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHIII_B11_CANONICAL.md",
+      "blob": "1398030d706a85e49259045e5b741d835f880f74",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHIII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 11, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHIII-B11-W01",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Hai góc mOp và pOn kề bù. Oa là phân giác góc mOp, Ob là phân giác góc pOn. (a) Vẽ hình, ghi GT và KL để chứng minh Oa vuông góc Ob. (b) Chứng minh kết luận mà không cần biết số đo ban đầu.",
+    "answer_key": "GT: Om,On đối nhau; Op nằm giữa; Oa,Ob lần lượt là phân giác hai góc. KL: góc aOb = 90°.",
+    "worked_solution": "Do phân giác, aOp = mOp/2 và pOb = pOn/2 (các kí hiệu là số đo góc). Vì Op nằm giữa Oa,Ob, aOb = aOp + pOb = (mOp + pOn)/2 = 180°/2 = 90°. Do đó hai tia vuông góc.",
+    "rubric": [
+      {
+        "criterion": "Hình, GT đủ và KL đúng.",
+        "points": 1
+      },
+      {
+        "criterion": "Dùng đúng tính chất hai phân giác.",
+        "points": 1
+      },
+      {
+        "criterion": "Cộng hai góc đúng vị trí.",
+        "points": 1
+      },
+      {
+        "criterion": "Suy ra 90° từ kề bù.",
+        "points": 1
+      }
+    ],
+    "rubric_total": 4,
+    "skill_ids": [
+      "gia-thiet-ket-luan",
+      "lap-luan-chung-minh-ngan",
+      "tia-phan-giac",
+      "goc-phu-bu"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHIII_B11_CANONICAL.md",
+      "blob": "1398030d706a85e49259045e5b741d835f880f74",
+      "heading": "§2.1–2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHIII"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 11; chấp nhận cách giải tương đương đúng; rubric chỉ để tự đối chiếu."
+  },
+  {
+    "item_id": "THCS-G7-CHIII-B11-W02",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Cho ba đường phân biệt a,b,c với a ∥ b, b ∥ c. Hai đường phân biệt m,n cùng vuông góc a. (a) Chứng minh a ∥ c và m ∥ n. (b) Chứng minh m,n đều vuông góc b,c. (c) Trong năm đường phân biệt ấy có bao nhiêu cặp song song, bao nhiêu cặp vuông góc?",
+    "answer_key": "(a) a ∥ c; m ∥ n. (b) m,n ⟂ b,c. (c) 4 cặp song song và 6 cặp vuông góc.",
+    "worked_solution": "Từ a ∥ b, c ∥ b và a,c phân biệt, dùng tính chất cùng song song suy ra a ∥ c. m,n cùng vuông góc a và phân biệt nên m ∥ n. Mỗi đường m,n vuông góc a nên cũng vuông góc b,c do tính chất song song. Trong nhóm a,b,c có ba cặp song song, nhóm m,n có một; hai nhóm tạo 3 × 2 = 6 cặp vuông góc. Không đếm cặp hai lần.",
+    "rubric": [
+      {
+        "criterion": "Chứng minh đúng a ∥ c.",
+        "points": 1
+      },
+      {
+        "criterion": "Chứng minh đúng m ∥ n.",
+        "points": 1
+      },
+      {
+        "criterion": "Chứng minh đủ bốn quan hệ vuông góc mới.",
+        "points": 1
+      },
+      {
+        "criterion": "Đếm đúng 4 cặp song song và 6 cặp vuông góc.",
+        "points": 1
+      }
+    ],
+    "rubric_total": 4,
+    "skill_ids": [
+      "gia-thiet-ket-luan",
+      "lap-luan-chung-minh-ngan",
+      "tien-de-euclid",
+      "dau-hieu-song-song",
+      "tinh-chat-song-song"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHIII_B11_CANONICAL.md",
+      "blob": "1398030d706a85e49259045e5b741d835f880f74",
+      "heading": "§2.1–2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHIII"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 11; chấp nhận cách giải tương đương đúng; rubric chỉ để tự đối chiếu."
+  }
+]
