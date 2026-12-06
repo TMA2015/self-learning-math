@@ -74,4 +74,4 @@
 
 *Nguồn kiến thức: SGK Toán 6 Kết nối tri thức với cuộc sống, tập hai, Bài 35.*
 
-<!-- AUTHORING SOURCE: NXB GDVN https://sachdientu.nxbgd.vn/thu-vien-so/doc-sach/shs-toan-tap-2.4491552782 ; đối chiếu phần văn bản được lập chỉ mục và tài liệu theo bài, chưa truy cập toàn văn SGK, HOLD S1. Hình, lời giảng và ví dụ tự biên soạn. -->
+<!-- AUTHORING SOURCE: SGK PDF https://drive.google.com/file/d/1HPCcNG-6hittNt-YJqYAt-0CMR9K2ZE3/view ; SBT PDF https://drive.google.com/file/d/13rHA06d3Lr5a7Gawc7Ex5gT5h-JBjfy2/view; SGK trang in 55–56, SBT trang in 50–51; đối chiếu ảnh PDF gốc 06/12/2026; lời giảng, hình và ví dụ tự biên soạn. -->

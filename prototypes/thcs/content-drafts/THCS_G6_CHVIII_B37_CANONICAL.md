@@ -32,7 +32,7 @@
 
     ### 2.1. Số đo và cách đo
 
-    <div class="thpt-r4-knowledge-conclusion" role="note"><strong>Kiến thức cần nhớ:</strong> Mỗi góc có một số đo xác định, đơn vị là độ, kí hiệu \(^{\circ}\). Số đo góc bẹt là \(180^\circ\); góc có hai cạnh phân biệt không bẹt có số đo lớn hơn 0 và nhỏ hơn \(180^\circ\).</div>
+    <div class="thpt-r4-knowledge-conclusion" role="note"><strong>Kiến thức cần nhớ:</strong> Mỗi góc có một số đo xác định không vượt quá 180 độ, đơn vị là độ, kí hiệu \(^{\circ}\). Số đo góc bẹt là \(180^\circ\); góc có hai cạnh phân biệt không bẹt có số đo lớn hơn 0 và nhỏ hơn \(180^\circ\).</div>
 
     Để đo: tâm thước trùng đỉnh, một cạnh qua vạch 0, đọc số tại cạnh kia theo đúng dãy bắt đầu từ vạch 0. Hai góc bằng nhau nếu có cùng số đo; góc có số đo lớn hơn là góc lớn hơn.
 
@@ -45,7 +45,7 @@
     | Tù | \(90^\circ<\alpha<180^\circ\) |
     | Bẹt | \(\alpha=180^\circ\) |
 
-    Kí hiệu ô vuông nhỏ ở đỉnh biểu thị góc vuông. Có thể dùng ê ke để nhận biết góc vuông, thước đo góc để đo chính xác.
+    Góc có hai cạnh trùng nhau là góc không, có số đo \(0^\circ\); chẳng hạn hai kim đồng hồ đúng 12 giờ. Góc không không phải góc nhọn. Kí hiệu ô vuông nhỏ ở đỉnh biểu thị góc vuông. Có thể dùng ê ke để nhận biết góc vuông, thước đo góc để đo chính xác.
 
 === "Ví dụ"
 
@@ -83,4 +83,4 @@
 
 *Nguồn kiến thức: SGK Toán 6 Kết nối tri thức với cuộc sống, tập hai, Bài 37.*
 
-<!-- AUTHORING SOURCE: NXB GDVN https://sachdientu.nxbgd.vn/thu-vien-so/doc-sach/shs-toan-tap-2.4491552782 ; đối chiếu phần văn bản được lập chỉ mục và tài liệu theo bài, chưa truy cập toàn văn SGK, HOLD S1. Hình, lời giảng và ví dụ tự biên soạn. -->
+<!-- AUTHORING SOURCE: SGK PDF https://drive.google.com/file/d/1HPCcNG-6hittNt-YJqYAt-0CMR9K2ZE3/view ; SBT PDF https://drive.google.com/file/d/13rHA06d3Lr5a7Gawc7Ex5gT5h-JBjfy2/view; SGK trang in 61–64, SBT trang in 55–57; đối chiếu ảnh PDF gốc 06/12/2026; lời giảng, hình và ví dụ tự biên soạn. -->

@@ -46,7 +46,7 @@
 
     <div class="thpt-r4-key-formula" role="note"><strong>Công thức:</strong> Nếu M nằm giữa A và B thì \(AM+MB=AB\). Nếu M khác A, B và \(AM+MB=AB\) thì M nằm giữa A và B.</div>
 
-    Dùng cùng đơn vị đo trước khi cộng hoặc trừ. Không bỏ qua điều kiện vị trí.
+    Trên cùng tia Ox, nếu A và B khác O và \(OA<OB\) thì A nằm giữa O và B, nên \(AB=OB-OA\). Chẳng hạn OA = 3 cm, OB = 7 cm trên cùng tia, AB = 4 cm. Nếu hai điểm thuộc hai tia đối nhau gốc O thì O nằm giữa và AB = OA + OB. Dùng cùng đơn vị đo trước khi cộng hoặc trừ. Không bỏ qua điều kiện vị trí.
 
 === "Ví dụ"
 
@@ -90,4 +90,4 @@
 
 *Nguồn kiến thức: SGK Toán 6 Kết nối tri thức với cuộc sống, tập hai, Bài 34.*
 
-<!-- AUTHORING SOURCE: NXB GDVN https://sachdientu.nxbgd.vn/thu-vien-so/doc-sach/shs-toan-tap-2.4491552782 ; đối chiếu phần văn bản được lập chỉ mục và tài liệu theo bài, chưa truy cập toàn văn SGK, HOLD S1. Hình, lời giảng và ví dụ tự biên soạn. -->
+<!-- AUTHORING SOURCE: SGK PDF https://drive.google.com/file/d/1HPCcNG-6hittNt-YJqYAt-0CMR9K2ZE3/view ; SBT PDF https://drive.google.com/file/d/13rHA06d3Lr5a7Gawc7Ex5gT5h-JBjfy2/view; SGK trang in 51–54, SBT trang in 47–49; đối chiếu ảnh PDF gốc 06/12/2026; lời giảng, hình và ví dụ tự biên soạn. -->
