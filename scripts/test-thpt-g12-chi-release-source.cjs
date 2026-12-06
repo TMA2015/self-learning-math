@@ -114,7 +114,9 @@ const fig=[
 ];
 for(const [file,gitSha]of fig){
  assert.equal(sha(base+file),gitSha,"Original figure exact source");
- assert.equal(sha("docs/assets/images/thpt/"+file),gitSha,"Published figure bytes original");
+ // B02 published SVG successor approved in #1039 W8 (5db46620); original authoring blob remains locked.
+ const publishedSha=file==="G12_B02_FIG01_GLOBAL_MIN_MAX_CLOSED_INTERVAL_R00.svg"?"cd8c5bea9b17bb89aa0edcd40f49dd317d834c86":gitSha;
+ assert.equal(sha("docs/assets/images/thpt/"+file),publishedSha,"Published figure bytes match accepted source");
 }
 const root="docs/thpt-preview/sgk/lop-12/";
 for(const p of ["index.md","chuong-i.md","chuong-i/luyen-tap.md",...[1,2,3,4,5].map(i=>"chuong-i/bai-"+i+".md"),"chuong-i/tu-kiem-tra-chuong.md"]){

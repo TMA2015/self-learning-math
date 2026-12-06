@@ -184,9 +184,13 @@ AUDIT=r"""panel => {
  return {issues,errors,missing,math,loose,wrappers:wrappers.length};
 }"""
 def tab_check(button,width):
-    info=button.evaluate("""e=>({short:e.textContent.trim(),full:e.title,aria:e.getAttribute('aria-label'),height:e.getBoundingClientRect().height,font:getComputedStyle(e).fontSize,scroll:e.scrollWidth,client:e.clientWidth})""")
+    info=button.evaluate("""e=>({short:e.textContent.trim(),full:e.title,aria:e.getAttribute('aria-label'),height:e.getBoundingClientRect().height,font:getComputedStyle(e).fontSize,scroll:e.scrollWidth,client:e.clientWidth,rail:e.closest('[data-slm-r3-tab-rail]')?.dataset.slmR3TabRail||null})""")
     assert info["full"] and info["aria"]==info["full"] and len(info["short"])<=len(info["full"]) and len(info["short"])<=32,info
-    assert abs(info["height"]-44)<=1 and info["font"]==("14px" if width<=640 else "15px"),info
+    # Current R3 component; historical geometry only on a non-R3 fixture.
+    if info["rail"]:
+        assert abs(info["height"]-42)<=1 and info["font"]==("12px" if info["rail"]=="secondary" else "13px"),info
+    else:
+        assert abs(info["height"]-44)<=1 and info["font"]==("14px" if width<=640 else "15px"),info
     assert info["scroll"]<=info["client"]+2,("clipped tab",info)
 
 if "--written-library-only" in sys.argv:
