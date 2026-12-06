@@ -1473,6 +1473,49 @@ function proveR3PRFile(){
  assert([R3_BASE,R3_NEXT_BASE,R3_FINAL_BASE,R3_LABEL_BASE,R3_LABEL_RECOVERY_BASE,R3_OWNER_UI_BASE,R3_CATALOG_BASE,R3_HEADER_BASE,R3_EXERCISE_BASE,R02_BASE].includes(base));assert(/^[0-9a-f]{40}$/.test(head));
  proveR3PRRuns(JSON.parse(require("node:fs").readFileSync(process.argv[3],"utf8")).workflow_runs,head,base,api);
 }
+// Route-owned UI impact plan. This is a pilot proof, not permission to skip
+// the established PR or deployment gate. Shared/global/protected/unknown files
+// remain FULL until a proven route plan is adopted by both consumers.
+// Map stable route ownership, never a PR number, date, commit or batch.
+const LOCAL_UI_ROUTES = Object.freeze({
+ home:{route:"thcs/",paths:["docs/thcs/index.md","docs/assets/javascripts/study-scene-v1.js"],test:"scripts/test-home-style-v1.js"},
+ catalog:{route:"hoc-theo-lop/",paths:["docs/hoc-theo-lop/index.md","docs/assets/javascripts/class-learning-v1.js"],test:"scripts/test-class-learning-entry.js"}
+});
+const LOCAL_UI_PROOF_PATHS = new Set([
+ "scripts/test-thpt-release-impact.cjs",
+ ".github/workflows/qa-pr.yml",
+ "scripts/test-home-style-v1.js",
+ "scripts/test-class-learning-entry.js",
+ "scripts/test-math-learner-nav-library-r2-browser.py"
+]);
+function planLocalUiImpact(paths,{manual=false}={}){
+ const hold=reason=>({scope:"FULL",reason,routes:[],tests:[],activation_ready:false});
+ if(manual)return hold("MANUAL_FULL_REQUEST");
+ if(!Array.isArray(paths)||!paths.length||new Set(paths).size!==paths.length||
+    paths.some(p=>typeof p!=="string"||!p||p!==p.trim()||p.includes("..")||p.includes("\\")||p.startsWith("/")))
+  return hold("UNSAFE_OR_EMPTY_DIFF");
+ const routes=Object.entries(LOCAL_UI_ROUTES);
+ const selected=routes.filter(([,r])=>r.paths.some(p=>paths.includes(p)));
+ if(!selected.length||paths.some(p=>!LOCAL_UI_PROOF_PATHS.has(p)&&!routes.some(([,r])=>r.paths.includes(p))))
+  return hold("SHARED_PROTECTED_OR_UNRECOGNIZED_CHANGE");
+ return {scope:"UI_COMPONENT",reason:"ROUTE_OWNED_UI",routes:selected.map(([key,r])=>r.route),
+  tests:selected.map(([key,r])=>r.test),activation_ready:false,
+  proof_controls_changed:paths.filter(p=>LOCAL_UI_PROOF_PATHS.has(p))};
+}
+function selfTestLocalUiImpact(){
+ const home="docs/thcs/index.md", catalog="docs/hoc-theo-lop/index.md", js="docs/assets/javascripts/class-learning-v1.js";
+ assert.equal(planLocalUiImpact([home]).scope,"UI_COMPONENT");
+ assert.deepEqual(planLocalUiImpact([catalog,js]).routes,["hoc-theo-lop/"]);
+ assert.deepEqual(planLocalUiImpact([home,catalog,js]).routes,["thcs/","hoc-theo-lop/"]);
+ assert.equal(planLocalUiImpact([home,catalog,js,".github/workflows/qa-pr.yml"]).activation_ready,false);
+ for(const p of ["docs/assets/javascripts/learner-evidence-v1.js","docs/assets/javascripts/practice-engine-v2.js","docs/assets/javascripts/firebase-gemini-v1.js","docs/assets/data/assessment/private.json","docs/assets/stylesheets/site-design-system.css","docs/assets/javascripts/route-module-loader-v2.js","mkdocs.yml","hooks/topic_markdown_fixes.py","docs/kien-thuc/02-so-va-phep-tinh/index.md","docs/unknown.md","scripts/unknown.cjs","../docs/thcs/index.md"]){
+  assert.equal(planLocalUiImpact([home,p]).scope,"FULL",p);
+ }
+ for(const paths of [[],[home,home],[".github/workflows/qa-pr.yml"],[null]])assert.equal(planLocalUiImpact(paths).scope,"FULL");
+ assert.equal(planLocalUiImpact([home],{manual:true}).scope,"FULL");
+ console.log("PASS route-owned UI plan; local/mixed route cases and protected/shared/unknown negative cases; existing release gates unchanged");
+}
+
 function classify(paths,{manual=false,base="",prIntake=false,sgkPilot=false,sgkProductRelease=false,r3Verified=false}={}){
  const files=paths.map(s=>s.trim()).filter(Boolean);
  if(manual)return {impact:"FULL",full_suite:"true",changed_lessons:"",reason:"MANUAL_FULL_REQUEST"};
@@ -1727,6 +1770,7 @@ function needsQaSmoke(out,files){
   ].includes(x));
 }
 function selfTest(){
+ selfTestLocalUiImpact();
  const finalMeta=[...R3_FINAL_META],finalReason="OWNER_1091_R3_VERIFIED_BATCH";
  const labelMeta=[...R3_LABEL_META],labelPaths=[...labelMeta,"hooks/topic_markdown_fixes.py",".github/workflows/thpt-visual-r3-pilot-qa.yml","scripts/test-thpt-visual-r3-knowledge-browser.cjs"];
  assert(r3ExactMetadata(labelMeta,R3_LABEL_META));
@@ -2446,6 +2490,14 @@ if(require.main===module){
  else if(process.argv.includes("--prove-shared-recovery"))proveSharedDeployRecovery();
  else if(process.argv.includes("--prove-r3-accepted-release"))proveR3AcceptedRelease();
   else if(process.argv.includes("--prove-r3-pr-file"))proveR3PRFile();
+ else if(process.argv.includes("--self-test-local-ui"))selfTestLocalUiImpact();
+ else if(process.argv.includes("--plan-local-ui")){
+  assert.equal(process.argv.length,4,"Supply exact changed-paths file");
+  const files=fs.readFileSync(process.argv[3],"utf8").split(/\r?\n/).filter(Boolean);
+  const plan=planLocalUiImpact(files);
+  process.stdout.write(JSON.stringify(plan)+"\n");
+  if(plan.scope!=="UI_COMPONENT")process.exitCode=1;
+ }
  else if(process.argv.includes("--self-test"))selfTest();
  else{
   assert.equal(process.argv.length,3,"Supply git diff --name-only path file");
@@ -2472,4 +2524,4 @@ if(require.main===module){
   console.error("RELEASE_CI_IMPACT "+JSON.stringify(out));
  }
 }
-module.exports={classify};
+module.exports={classify,planLocalUiImpact,selfTestLocalUiImpact};

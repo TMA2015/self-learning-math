@@ -1,6 +1,9 @@
 name: Roadmap PR Quality
 
 on:
+  # Isolated non-release pilot on a dedicated route-UI branch; never deploy.
+  push:
+    branches: ["pilot/ui/**"]
   pull_request:
     branches:
       - main
@@ -11,11 +14,12 @@ permissions:
 
 # Cancel superseded checks on the same PR; each final PR head still receives full QA.
 concurrency:
-  group: math-pr-quality-${{ github.event.pull_request.number }}
+  group: math-pr-quality-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
 jobs:
   scope:
+    if: github.event_name != 'push'
     name: Classify PR and validate authoring/manifest integrity
     runs-on: ubuntu-24.04
     outputs:
@@ -636,3 +640,59 @@ jobs:
           python scripts/test-math-w2b-rich-practice-wave1-browser.py
           python scripts/test-a25-learner-navigation-r1-browser.py
           python scripts/test-class-mixed-g6-preview-browser.py
+
+  # Shadow proof for a reusable local UI scope. This does not activate a new
+  # release classifier, modify required PR checks or authorize a main push.
+  local-ui-pilot:
+    name: Local route UI pilot (no deploy)
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/heads/pilot/ui/')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Lock exact pilot scope and prove fail-closed classification
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          base="$(git merge-base origin/main HEAD)"
+          test "$base" = "$(git rev-parse origin/main)"
+          git diff --no-renames --name-status "$base" HEAD > "$RUNNER_TEMP/ui-status.txt"
+          test -s "$RUNNER_TEMP/ui-status.txt"
+          # Until broader add/delete contracts are proven, reject all such changes.
+          awk -F '\t' '$1 != "M" {exit 1}' "$RUNNER_TEMP/ui-status.txt"
+          cut -f2 "$RUNNER_TEMP/ui-status.txt" > "$RUNNER_TEMP/ui-paths.txt"
+          node scripts/test-thpt-release-impact.cjs --self-test-local-ui
+          node scripts/test-thpt-release-impact.cjs --plan-local-ui "$RUNNER_TEMP/ui-paths.txt" > "$RUNNER_TEMP/ui-plan.json"
+          cat "$RUNNER_TEMP/ui-plan.json"
+          echo "base=$base head=$GITHUB_SHA"
+          cat "$RUNNER_TEMP/ui-paths.txt"
+          echo "SLM_UI_PLAN=$(cat "$RUNNER_TEMP/ui-plan.json")" >> "$GITHUB_ENV"
+          node scripts/test-thpt-pr-scope.cjs --self-test
+          node scripts/test-thpt-push-deploy-scope.cjs --self-test
+          node scripts/test-thpt-release-impact.cjs --self-test
+          node scripts/test-thpt-release-queue.cjs
+          node scripts/test-math-actions-isolation-r1.js
+      - name: Run source contracts for the affected route owners
+        run: |
+          set -euo pipefail
+          node - <<'NODE'
+          const {execFileSync}=require("node:child_process");
+          const plan=JSON.parse(process.env.SLM_UI_PLAN);
+          for(const test of plan.tests) execFileSync(process.execPath,[test],{stdio:"inherit"});
+          NODE
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build once and smoke-test affected entry routes
+        run: |
+          set -euo pipefail
+          python -m pip install mkdocs-material playwright==1.56.0
+          mkdocs build --strict
+          python -m http.server 8765 --bind 127.0.0.1 --directory site > "$RUNNER_TEMP/ui-server.log" 2>&1 &
+          for i in {1..25}; do curl -fsS http://127.0.0.1:8765/ >/dev/null && break; sleep 0.2; done
+          curl -fsS http://127.0.0.1:8765/ >/dev/null
+          python scripts/test-math-learner-nav-library-r2-browser.py --entry-only
+          echo "Local UI pilot PASS: exact head $GITHUB_SHA; no deployment" >> "$GITHUB_STEP_SUMMARY"
