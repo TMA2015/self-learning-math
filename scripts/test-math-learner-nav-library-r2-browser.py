@@ -9,6 +9,141 @@ BASE="http://127.0.0.1:8765/"
 # Entry-only mode: real built routes, no unrelated Written/legacy replay.
 # The default suite below remains unchanged for broader navigation changes.
 import sys
+
+if "--sgk-g6" in sys.argv:
+    import json
+    import os
+    root_url=BASE+"hoc-theo-lop/lop-6/chuong-i/"
+    payloads=json.load(open(os.environ["SLM_THCS_G6_PROJECTION"],encoding="utf-8"))
+    with sync_playwright() as pw:
+        browser=pw.chromium.launch(executable_path=CHROME,headless=True,args=["--no-sandbox","--disable-dev-shm-usage"])
+        for width,height in [(390,844),(820,1180),(1440,960)]:
+            for scheme in ("default","slate"):
+                ctx=browser.new_context(viewport={"width":width,"height":height})
+                # No real account, Firebase, Gemini or other external services.
+                ctx.route("**/*",lambda r:r.continue_() if r.request.url.startswith(BASE) or r.request.url.startswith("https://cdn.jsdelivr.net/npm/mathjax@") else r.abort())
+                page=ctx.new_page()
+                errors=[]
+                page.on("pageerror",lambda e:errors.append(str(e)))
+                def go(part):
+                    response=page.goto(root_url+part+"/",wait_until="domcontentloaded")
+                    assert response and response.ok,part
+                    page.locator("[data-sgk-bank-ready='1']").wait_for(timeout=20000)
+                    actual=page.locator("#slm-sgk-public-bank").evaluate("(el)=>JSON.parse(el.textContent)")
+                    assert actual==payloads[part],part+" source fidelity"
+                    page.locator("body").evaluate("(el,scheme)=>el.setAttribute('data-md-color-scheme',scheme)",scheme)
+                def fit():
+                    page.wait_for_function("document.documentElement.scrollWidth<=innerWidth+2")
+                def raw():
+                    return page.evaluate("localStorage.getItem('toan-thcs-practice-v1')")
+                def receipts():
+                    return len(json.loads(raw() or "{}").get("thpt_submission_receipts",{}))
+                page.goto(BASE+"hoc-theo-lop/?lop=6&chuong=1",wait_until="domcontentloaded")
+                page.locator("#lop-6-chuong-1").get_by_text("Học Chương I →",exact=True).click()
+                page.wait_for_url("**/hoc-theo-lop/lop-6/chuong-i/")
+                assert page.locator(".md-content__inner a.thpt-r4-practice-open").count()==7
+                lesson_numbers=range(1,8) if width==390 and scheme=="default" else (3,7)
+                for n in lesson_numbers:
+                    go("bai-"+str(n))
+                    root=page.locator("article[data-sgk-golden-first-paint='true']")
+                    labels=root.locator(".tabbed-set > .tabbed-labels > label")
+                    assert labels.all_text_contents()==["Khám phá kiến thức","Kiến thức SGK","Ví dụ","Lỗi thường gặp"]
+                    assert root.locator("[data-sgk-lesson-nav] a, [data-sgk-lesson-nav] span[aria-disabled='true']").count()==4
+                    for i in range(4):
+                        labels.nth(i).click()
+                        assert root.locator(".tabbed-block:visible").count()==1
+                        fit()
+                    labels.first.click()
+                    card=root.locator("[data-sgk-first-try]")
+                    assert card.count()==1
+                    if n==3:
+                        assert root.locator('svg[aria-label^="Tia số"]').count()==1
+                    if n==1 and width==390 and scheme=="default":
+                        before=receipts()
+                        q=next(iter(payloads["bai-1"]["items"].values()))
+                        for key in q["interaction"]["correct_option_ids"]:
+                            card.locator(f'input[value="{key}"]').check()
+                        card.get_by_role("button",name="Nộp",exact=True).click()
+                        card.get_by_text("Đúng!",exact=True).wait_for()
+                        assert receipts()==before+1
+                    if n==7:
+                        page.locator(".tabbed-block:visible mjx-container").first.wait_for(state="attached",timeout=25000)
+                go("luyen-tap")
+                hub=page.locator("[data-thpt-practice-hub]")
+                buttons=hub.locator("[data-thpt-open-quiz]")
+                assert buttons.count()==14
+                assert page.locator("dialog[data-sgk-bank-dialog]").count()==1
+                assert page.locator("dialog[data-thpt-quiz-modal]").count()==0
+                for b in (range(14) if width==390 and scheme=="default" else (0,13)):
+                    trigger=buttons.nth(b);trigger.click()
+                    dialog=page.locator("dialog[data-sgk-bank-dialog]")
+                    dialog.wait_for(state="visible")
+                    assert dialog.locator(".thpt-r4-modal-question-nav button").count()>0
+                    assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+2")
+                    qid=dialog.locator("[data-thpt-canonical-item]").get_attribute("data-thpt-canonical-item")
+                    q=payloads["luyen-tap"]["items"][qid]
+                    before=receipts()
+                    if q["interaction"]["type"]=="NUMERIC_INPUT":
+                        dialog.locator('input[inputmode="decimal"]').fill(q["answer_key"])
+                    else:
+                        for key in q["interaction"]["correct_option_ids"]:
+                            dialog.locator(f'input[value="{key}"]').check()
+                    dialog.get_by_role("button",name="Nộp",exact=True).click()
+                    dialog.get_by_text("Đúng!",exact=True).wait_for()
+                    assert receipts()==before+1
+                    dialog.get_by_role("button",name="Đóng bài luyện tập").click()
+                    dialog.wait_for(state="hidden")
+                    assert trigger.evaluate("(el)=>document.activeElement===el")
+                if width==390 and scheme=="default":
+                    page.goto(root_url+"luyen-tap/?item=NUM02-RICH-W1-01-V1",wait_until="domcontentloaded")
+                    dialog=page.locator("dialog[data-sgk-bank-dialog]")
+                    dialog.wait_for(state="visible")
+                    before=receipts()
+                    inp=dialog.locator('input[inputmode="decimal"]')
+                    inp.fill("18x")
+                    dialog.get_by_role("button",name="Nộp",exact=True).click()
+                    assert receipts()==before
+                    inp.fill("18")
+                    dialog.get_by_role("button",name="Nộp",exact=True).click()
+                    dialog.get_by_text("Đúng!",exact=True).wait_for()
+                    assert receipts()==before+1
+                go("tu-luan")
+                written=page.locator("[data-thpt-written-canonical]")
+                assert written.count()==3
+                before=raw()
+                for i in range(3):
+                    written.nth(i).locator('details[data-cd01-disclosure="solution"] summary').click()
+                    written.nth(i).locator('[data-cd01-written-section="rubric"]').wait_for(state="visible")
+                assert raw()==before
+                go("tu-kiem-tra-chuong")
+                end=page.locator('[data-sgk-bank-active="selfcheck"]')
+                assert end.locator(".g10sc-jump-button").count()==14
+                assert page.locator("[data-floating-ai]").count()==0
+                before=raw()
+                end.get_by_role("button",name="Nộp bài",exact=True).click()
+                assert raw()==before
+                assert end.locator("[data-cd01-bank-review]").count()==0
+                rows=payloads["tu-kiem-tra-chuong"]["placements"]["SGK:G6:CHI:SELF_CHECK"]
+                for i,row in enumerate(rows):
+                    end.locator(".g10sc-jump-button").nth(i).click()
+                    q=payloads["tu-kiem-tra-chuong"]["items"][row["item_id"]]
+                    for key in q["interaction"]["correct_option_ids"]:
+                        end.locator(f'input[value="{key}"]').check()
+                    assert end.locator("[data-cd01-bank-review],details[data-cd01-disclosure]").count()==0
+                assert raw()==before
+                count=receipts()
+                end.get_by_role("button",name="Nộp bài",exact=True).click()
+                end.get_by_text("Kết quả: 14/14 câu đúng (100%).",exact=True).wait_for()
+                assert receipts()==count+1
+                assert page.locator("[data-floating-ai]").count()==0
+                assert end.locator("[data-cd01-bank-review]").count()==1
+                fit()
+                assert not errors,(width,scheme,errors)
+                print("PASS THCS G6 Golden source routes, 4 tabs, practice, Written, END",width,scheme,flush=True)
+                ctx.close()
+        browser.close()
+    sys.exit(0)
+
 if "--entry-only" in sys.argv:
     import os
     import json

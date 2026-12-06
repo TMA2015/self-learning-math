@@ -1877,6 +1877,149 @@ def write_sgk_g10_chi_candidate(out, chapter="CHI"):
         "d6_joins": audit["first_try_d6_joins"]}, ensure_ascii=False))
 
 
+
+# THCS chapter preview uses the same Golden route-specific projection. Canonical
+# source remains in the authoring bundle; never copy legacy question bodies.
+def build_thcs_sgk_g6_chi():
+    folder = ROOT / "prototypes/thcs/content-drafts"
+    receipt = (folder / "THCS_G6_CHI_AUTHOR_SELF_QA.md").read_text(encoding="utf-8")
+    def checked(path, expected):
+        raw = path.read_bytes()
+        actual = hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest()
+        if actual != expected:
+            raise RuntimeError("THCS source-lock mismatch: " + str(path))
+        return raw.decode("utf-8")
+    def locked(name):
+        m = re.search(r"^\| " + re.escape(name) + r" \| ([0-9a-f]{40}) \|$", receipt, re.M)
+        if not m:
+            raise RuntimeError("THCS receipt missing " + name)
+        return checked(folder / name, m.group(1))
+    items = json.loads(locked("THCS_G6_CHI_ITEMS.json"))
+    places = json.loads(locked("THCS_G6_CHI_PLACEMENTS.json"))
+    knowledge = {n: locked(f"THCS_G6_CHI_B0{n}_CANONICAL.md") for n in range(1,8)}
+    bank = {q["item_id"]: q for q in items}
+    if len(bank) != len(items):
+        raise RuntimeError("THCS duplicate canonical item")
+    old = {}
+    for p in places:
+        ref = p.get("source_ref")
+        if not ref:
+            if p["item_id"] not in bank:
+                raise RuntimeError("THCS missing item")
+            continue
+        path, blob = ref["path"], ref["blob"]
+        if not re.fullmatch(r"docs/assets/data/practice/02-so-va-phep-tinh-(?:micro-v1|v1-01|rich-w1-v1)\.json", path) or f"- {path} — {blob}" not in receipt:
+            raise RuntimeError("THCS unapproved legacy source")
+        if path not in old:
+            old[path] = {q["id"]:q for q in json.loads(checked(ROOT / path, blob))["questions"]}
+        q = old[path].get(p["item_id"])
+        if not q:
+            raise RuntimeError("THCS unresolved legacy ID")
+        if p["item_id"] in bank:
+            continue
+        ids = "ABCD"
+        item = {"item_id":q["id"],"content_version":q.get("content_version") or "git-blob-"+blob,
+                "exercise_type":"INTERACTIVE","stem":q["question"],"worked_solution":q["explanation"],
+                "hints":q.get("hints",[]),"skill_ids":q.get("tags",{}).get("skill",[]),
+                "source":{"path":path,"blob":blob},"difficulty":q.get("difficulty","basic")}
+        if q.get("evidence_role"):
+            item["evidence_role"]=q["evidence_role"]
+            item["lesson_local_targets"]=q.get("lesson_local_targets",[])
+            item["gates_core"]=q.get("gates_core",False)
+        if q.get("response_type") == "numeric":
+            item.update(answer_key=q["answer_contract"]["expected"], options=[],
+                        interaction={"type":"NUMERIC_INPUT","auto_grade":False},
+                        rich_source={"response_type":q["response_type"],"answer_contract":q["answer_contract"],
+                                     "source_item_id":q["source_item_id"]})
+        else:
+            if len(q["options"])!=4 or not isinstance(q["answer"],int) or not 0<=q["answer"]<4:
+                raise RuntimeError("THCS unsupported legacy answer")
+            item.update(answer_key=ids[q["answer"]],options=[{"id":ids[i],"text":v} for i,v in enumerate(q["options"])],
+                        interaction={"type":"SINGLE_CHOICE","correct_option_ids":[ids[q["answer"]]],"scoring_rule":"EXACT_OPTION_SET","auto_grade":False})
+        bank[item["item_id"]]=item
+    if len(bank)!=len({p["item_id"] for p in places}):
+        raise RuntimeError("THCS source placement coverage")
+    primary = [p for p in places if p["role"] in ("SGK_CORE","SGK_PRACTICE","SGK_WRITTEN")]
+    if len(primary)!=len(bank) or len({p["item_id"] for p in primary})!=len(bank):
+        raise RuntimeError("THCS duplicate/missing primary placement")
+    lessons = {p["item_id"]:int(re.search(r":B(\d+):",p["collection"]).group(1)) for p in primary}
+    def rows_for(collection):
+        return sorted((p for p in places if p["collection"]==collection),key=lambda p:p["order"])
+    prefix = "SGK:G6:CHI:"
+    def projected(part, groups):
+        projection = {}
+        for k, rows in groups.items():
+            out=[]
+            for i,p in enumerate(rows,1):
+                q=bank[p["item_id"]]
+                row={**p,"collection":k,"order":i,"remediation_lesson":lessons[p["item_id"]]}
+                if part=="tu-kiem-tra-chuong":
+                    if q["exercise_type"]!="INTERACTIVE" or q["interaction"]["type"] not in ("SINGLE_CHOICE","MULTIPLE_CHOICE"):
+                        raise RuntimeError("THCS END requires choice questions")
+                    if p["candidate_use"]["reveal"]!="AFTER_WHOLE_SUBMISSION" or p["candidate_use"]["hints_before_submission"] is not False:
+                        raise RuntimeError("THCS END disclosure boundary")
+                    row.update(role="SGK_PUBLIC_SELF_CHECK")
+                elif part.startswith("bai-"):
+                    row.update(first_try_binding="ADDITIVE",candidate_use={"mode":"INTERACTIVE_PRACTICE"})
+                elif part=="luyen-tap":
+                    row.update(candidate_use={"mode":"INTERACTIVE_PRACTICE"})
+                out.append(row)
+            if not out:
+                raise RuntimeError("THCS empty projection collection")
+            projection[k]=out
+        route="docs/hoc-theo-lop/lop-6/chuong-i/"+part+".md"
+        ids=[p["item_id"] for rows in projection.values() for p in rows]
+        if len(ids)!=len(set(ids)):
+            raise RuntimeError("THCS duplicate route item")
+        return {"schema":"slm-thpt-shared-exercise-projection-v1","status":"SGK_PUBLIC_BANK","grade":6,
+                "chapter":"CHI","source_route":route,"placements":projection,"items":{i:bank[i] for i in ids}}
+    payloads={}
+    for n in range(1,8):
+        k=prefix+f"B0{n}:FIRST_TRY"
+        payloads[f"bai-{n}"]=projected(f"bai-{n}",{k:rows_for(k)})
+    groups={prefix+f"B0{n}:{role}":rows_for(prefix+f"B0{n}:{role}") for n in range(1,8) for role in ("CORE","PRACTICE")}
+    payloads["luyen-tap"]=projected("luyen-tap",groups)
+    payloads["tu-kiem-tra-chuong"]=projected("tu-kiem-tra-chuong",{prefix+"SELF_CHECK":rows_for(prefix+"SELF_CHECK")})
+    payloads["tu-luan"]=projected("tu-luan",{prefix+"WRITTEN":[p for p in primary if p["role"]=="SGK_WRITTEN"]})
+    # The source pages are virtual MkDocs files; the authoring bytes remain
+    # the only canonical knowledge. No pages exist in a normal build.
+    pages={}
+    titles={n:knowledge[n].splitlines()[0].split(". ",1)[1] for n in knowledge}
+    nav='<nav class="thpt-r4-lesson-tabs thpt-sgk-lesson-nav" aria-label="Điều hướng chương"><a href="../">Tổng quan chương</a><a href="../luyen-tap/">Core và Luyện tập</a><a href="../tu-luan/">Tự luận</a><a href="../tu-kiem-tra-chuong/">Tự kiểm tra</a></nav>'
+    for n in knowledge:
+        text=knowledge[n]
+        marker='    <span data-sgk-first-try-additive="'+next(iter(payloads[f"bai-{n}"]["items"]))+'"></span>'
+        # Add the reviewed interactive application at the end of its discovery
+        # tab, after the canonical paper applications (never replace them).
+        boundary='\n=== "Kiến thức SGK"'
+        if text.count(boundary)!=1:
+            raise RuntimeError("THCS knowledge tab boundary")
+        pages[f"bai-{n}"]=text.replace(boundary,"\n"+marker+"\n\n"+boundary,1)
+    cards=['# Toán 6 · Chương I · Tập hợp các số tự nhiên',
+           '<div class="thpt-r4-screen" data-thpt-r4><p class="thpt-r4-eyebrow">TOÁN 6 · SGK KNTT</p><nav class="thpt-r4-lesson-tabs"><a href="../../">Tổng quan SGK</a><a href="luyen-tap/">Core và Luyện tập</a><a href="tu-luan/">Tự luận</a><a href="tu-kiem-tra-chuong/">Tự kiểm tra cuối chương</a></nav></div>',
+           '<div class="thpt-r4-practice-sections">']
+    for n,title in titles.items():
+        cards.append(f'<section class="thpt-r4-practice-card"><div><p class="thpt-r4-practice-card-kind">Bài {n}</p><strong>{title}</strong></div><a class="thpt-r4-practice-open" href="bai-{n}/">Kiến thức →</a></section>')
+    cards.append('</div>')
+    pages["index"]="\n\n".join(cards)
+    practice=['# Chương I · Core và Luyện tập','<div class="thpt-r4-screen" data-thpt-r4><p class="thpt-r4-eyebrow">TOÁN 6 · CHƯƠNG I</p><p class="thpt-r4-lead">Core và Luyện tập</p>'+nav+'</div>','<div class="thpt-r4-practice-sections" data-thpt-practice-hub>']
+    for n,title in titles.items():
+        practice.append(f'<section class="thpt-r4-practice-lesson" data-thpt-grade="6"><div class="thpt-r4-practice-lesson-header"><span class="thpt-r4-lesson-number">{n}</span><div><h2>Bài {n}. {title}</h2></div></div><div class="thpt-r4-practice-card-grid">')
+        for role,label in (("CORE","Core"),("PRACTICE","Luyện tập")):
+            count=len(groups[prefix+f"B0{n}:{role}"])
+            practice.append(f'<section class="thpt-r4-practice-card" data-thpt-grade="6"><div><p class="thpt-r4-practice-card-kind">{label}</p><strong>{title}</strong><p>{count} câu</p><small>Tự luyện</small></div><button type="button" class="thpt-r4-practice-open" data-thpt-open-quiz="b{n}-{role.lower()}" aria-label="Mở {label} Bài {n}">Luyện tập</button></section>')
+        practice.append('</div></section>')
+    practice.append('</div>')
+    pages["luyen-tap"]="\n".join(practice)
+    pages["tu-kiem-tra-chuong"]='# Chương I · Tự kiểm tra cuối chương\n\n<div class="thpt-r4-screen" data-thpt-r4><p class="thpt-r4-eyebrow">TOÁN 6 · CHƯƠNG I</p><p class="thpt-r4-lead">Chọn đáp án và nộp toàn bài.</p>'+nav+'</div>\n\n<div data-g6-chapter-selfcheck="CHI" aria-live="polite"></div>'
+    written=['# Chương I · Tự luận','<div class="thpt-r4-screen" data-thpt-r4>'+nav+'</div>']
+    for p in payloads["tu-luan"]["placements"][prefix+"WRITTEN"]:
+        ident=p["item_id"]
+        written.append(f'<section data-thpt-written-canonical="{ident}" id="{ident.lower()}" class="thpt-r4-practice-card"><h2>Bài {p["order"]}</h2><details><summary>Lời giải</summary></details></section>')
+    pages["tu-luan"]="\n\n".join(written)
+    return pages,payloads
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--output", type=Path, required=True)

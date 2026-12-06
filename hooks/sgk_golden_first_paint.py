@@ -30,6 +30,17 @@ def _nav_markup(src_uri: str):
     Relative URLs work both under GitHub project prefix and local MkDocs
     preview. No canonical lesson URLs, user state or assessment are changed.
     """
+    lower = re.fullmatch(r"hoc-theo-lop/lop-6/chuong-i/bai-([1-7])\.md", src_uri)
+    if lower:
+        num = int(lower.group(1))
+        def choice(label, kind, dest):
+            if dest is None:
+                return '<span class="thpt-sgk-nav-unavailable" aria-disabled="true">' + label + '</span>'
+            return '<a href="' + dest + '" data-sgk-lesson-link="' + kind + '">' + label + '</a>'
+        return ('<nav class="thpt-r4-lesson-tabs thpt-sgk-lesson-nav" data-sgk-lesson-nav="6-B' + str(num) + '" aria-label="Điều hướng bài học theo SGK">' +
+                choice("← Bài trước", "previous", "../bai-" + str(num-1) + "/" if num>1 else None) +
+                choice("Bài sau →", "next", "../bai-" + str(num+1) + "/" if num<7 else None) +
+                choice("Core và Luyện tập", "practice", "../luyen-tap/") + choice("Tự kiểm tra", "selfcheck", "../tu-kiem-tra-chuong/") + "</nav>")
     m = _ROUTE.fullmatch(src_uri)
     if m is None:
         return None
@@ -79,7 +90,7 @@ def _hero_first_paint(html: str, src_uri: str) -> str:
     if '<div' in body or len(_OLD_NAV.findall(body)) > 1:
         return html  # Unknown nested hero: fail-closed in on_post_page.
     m = _ROUTE.fullmatch(src_uri)
-    level, _, raw = m.groups()
+    level, _, raw = m.groups() if m else ("lop-6", "i", "0")
     # Hide presentation-only hero leads in G10 B01-B22 and B24-B27.
     # B23 has no lead; no learner Markdown or tab content is altered.
     if level is None and (int(raw) <= 22 or 24 <= int(raw) <= 27):
@@ -92,6 +103,8 @@ def _hero_first_paint(html: str, src_uri: str) -> str:
 
 
 def _classes(src_uri: str):
+    if re.fullmatch(r"hoc-theo-lop/lop-6/chuong-i/bai-[1-7]\.md",src_uri):
+        return ("thpt-g10-knowledge-ap1", "thpt-g10-chiv-golden")
     match = _ROUTE.fullmatch(src_uri)
     if not match:
         return None
@@ -1026,7 +1039,7 @@ def on_post_page(output, page, config):
     # Published G10 B01-B27 and G11 B01 are known four-tab Golden routes.
     # Make a broken initial-HTML contract fail during MkDocs build, not after
     # deployment; the older G11 B02 is intentionally skipped until upgraded.
-    required = uri.startswith("thpt-preview/sgk/chuong-") or (
+    required = bool(re.fullmatch(r"hoc-theo-lop/lop-6/chuong-i/bai-[1-7]\.md",uri)) or uri.startswith("thpt-preview/sgk/chuong-") or (
         uri in {f"thpt-preview/sgk/lop-11/chuong-i/bai-{n}.md" for n in range(1, 5)}
     )
     if required and (

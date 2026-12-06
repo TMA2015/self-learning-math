@@ -150,3 +150,50 @@ if(process.argv.length>2){
  assert(routes>0&&checked>0,"no affected interactive candidates");
  console.log("PASS real affected projection submission contract: "+routes+" routes / "+checked+" interactive placements, correct/wrong, receipts, assistance, whole-submit and prior data");
 }
+
+if(process.env.SLM_THCS_G6_PROJECTION){
+ // Same production scorer and evidence writer; actual generated route payloads,
+ // not synthetic question keys. Tests do not write to a real learner account.
+ const all=JSON.parse(fs.readFileSync(process.env.SLM_THCS_G6_PROJECTION,"utf8"));
+ const store=new Map(),loc={pathname:"/hoc-theo-lop/lop-6/chuong-i/luyen-tap/"};
+ let projection=null,serial=0;
+ const browser={window:{},location:loc,document:{getElementById:id=>id==="slm-sgk-public-bank"&&projection?{textContent:JSON.stringify(projection)}:null},localStorage:{getItem:k=>store.get(k)??null,setItem:(k,v)=>store.set(k,v)}};
+ for(const f of ["learner-evidence-v1.js","practice-rich-answer-v1.js","thpt-golden-runtime-v1.js"])vm.runInNewContext(fs.readFileSync("docs/assets/javascripts/"+f,"utf8"),browser);
+ const rt=browser.window.THPT_GOLDEN_RUNTIME,writer=browser.window.RoadmapLearnerEvidence,storage=writer.storageKey;
+ const attempt=()=> "thpt-sgk-g6-chi-test-"+String(++serial).padStart(8,"0");
+ const use=part=>{projection=all[part];loc.pathname="/hoc-theo-lop/lop-6/chuong-i/"+part+"/";return rt.sgkRouteContract()};
+ const key=q=>q.interaction.type==="NUMERIC_INPUT"?[q.answer_key]:q.interaction.correct_option_ids;
+ const noWrite=fn=>{const before=store.get(storage);assert.throws(fn);assert.equal(store.get(storage),before)};
+ store.set(storage,JSON.stringify({questions:{OLD:{attempted:5,correct:3}},tags:{OLD:{attempted:5,correct:3}},observed_signals:[]}));
+ use("luyen-tap");let n=0;
+ for(const [collection,rows] of Object.entries(projection.placements))for(const row of rows){
+  const q=projection.items[row.item_id],correct=key(q),wrong=q.interaction.type==="NUMERIC_INPUT"?["19"]:q.options.filter(o=>!correct.includes(o.id)).slice(0,1).map(o=>o.id);
+  const before=writer.load(),input={mode:"practice",collection,submissionId:attempt(),responses:{[q.item_id]:correct}};
+  const hit=rt.submitSgkChoices(input);assert(hit.saved&&hit.correct===1,q.item_id);
+  assert(rt.submitSgkChoices(input).duplicate,q.item_id);
+  const miss=rt.submitSgkChoices({...input,submissionId:attempt(),responses:{[q.item_id]:wrong}});assert(miss.saved&&miss.correct===0,q.item_id);
+  assert.equal(writer.load().questions[q.item_id].attempted,2,q.item_id);
+  if(q.evidence_role==="LESSON_LOCAL_CORE_FORMATIVE"){
+   assert.equal(q.skill_ids.length,0);assert.deepEqual(writer.load().tags,before.tags,"lesson-local evidence must not create a Mastery skill");
+  }
+  if(q.interaction.type==="NUMERIC_INPUT")noWrite(()=>rt.submitSgkChoices({...input,submissionId:attempt(),responses:{[q.item_id]:["18x"]}}));
+  n++;
+ }
+ assert.equal(n,Object.keys(projection.items).length);
+ assert.equal(writer.load().questions.OLD.attempted,5);
+ for(let lesson=1;lesson<=7;lesson++){
+  const c=use("bai-"+lesson),row=projection.placements[c.collections[0]][0],q=projection.items[row.item_id];
+  assert(rt.submitSgkChoices({mode:"practice",collection:c.collections[0],submissionId:attempt(),responses:{[q.item_id]:key(q)}}).saved);
+ }
+ const end=use("tu-kiem-tra-chuong"),collection=end.collections[0],responses=Object.fromEntries(Object.entries(projection.items).map(([id,q])=>[id,key(q)]));
+ const input={mode:"selfcheck",collection,submissionId:attempt(),responses},incomplete={...responses};delete incomplete[Object.keys(incomplete)[0]];
+ noWrite(()=>rt.submitSgkChoices({...input,responses:incomplete}));
+ noWrite(()=>rt.submitSgkChoices({...input,assistance:{[Object.keys(responses)[0]]:{hintsUsed:1}}}));
+ noWrite(()=>rt.submitSgkChoices({...input,mode:"practice"}));
+ assert.equal(rt.submitSgkChoices(input).correct,Object.keys(responses).length);
+ assert(rt.submitSgkChoices(input).duplicate);
+ noWrite(()=>rt.submitTopicChoices(input));noWrite(()=>rt.publicOnly());
+ loc.pathname="/kien-thuc/02-so-va-phep-tinh/core/";noWrite(()=>rt.submitSgkChoices(input));
+ const prior=store.get(storage);assert.equal(writer.recordTHPTSubmission({scope:"SGK:G6:CHI",submissionId:attempt(),entries:[]}).saved,false);assert.equal(store.get(storage),prior);
+ console.log("PASS THCS exact generated route projection: "+n+" formative, 7 applications, "+Object.keys(responses).length+" whole-submit; old evidence, lesson-local no skill escalation, numeric, dedup and protected guards.");
+}
