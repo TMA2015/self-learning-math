@@ -234,8 +234,50 @@ def _sgk_preview_enabled(flag: str) -> bool:
     return os.environ.get("SLM_SGK_PUBLIC_BANK") == "1" or os.environ.get(flag) == "1"
 
 
+
+# Existing build hook owns the opt-in source projection, not a second renderer.
+_THCS_G6_PREVIEW = {}
+_THCS_G6_ENABLED = None
+def _thcs_g6_preview_enabled():
+    # A normal candidate build uses the registered V2 source-index batch.
+    # This is not authorization to merge/deploy. No inherited THPT flag.
+    import os
+    global _THCS_G6_ENABLED
+    if _THCS_G6_ENABLED is None:
+        profiles = _topic_bank_module().thcs_sgk_g6_ready_profiles()
+        _THCS_G6_ENABLED = bool(profiles) or os.environ.get("SLM_SGK_G6_PREVIEW") == "1"
+    return _THCS_G6_ENABLED
+
+def _thcs_g6_preview(roman):
+    if roman not in _THCS_G6_PREVIEW:
+        _THCS_G6_PREVIEW[roman] = _topic_bank_module().build_thcs_sgk_g6(roman)
+    return _THCS_G6_PREVIEW[roman]
+
+def on_files(files, config):
+    if not _thcs_g6_preview_enabled():
+        return files
+    from mkdocs.structure.files import File
+    for roman in ("i","ii"):
+        pages, _ = _thcs_g6_preview(roman)
+        for part, markdown in pages.items():
+            uri = f"hoc-theo-lop/lop-6/chuong-{roman}/" + part + ".md"
+            if files.get_file_from_path(uri):
+                raise RuntimeError("THCS virtual page collision " + uri)
+            files.append(File.generated(config, uri, content=markdown))
+    return files
+
+
 def on_page_markdown(markdown, page, config, files):
     src_path = getattr(getattr(page, "file", None), "src_path", "") or ""
+    if _thcs_g6_preview_enabled() and src_path == "hoc-theo-lop/index.md":
+        for roman in ("i","ii"):
+            profile=_topic_bank_module().thcs_sgk_g6_profile(roman)
+            anchor = f'<article class="class-chapter" id="lop-6-chuong-{profile["number"]}"'
+            if markdown.count(anchor) != 1:
+                raise RuntimeError("THCS chapter catalog boundary")
+            end = markdown.index("</article>",markdown.index(anchor))
+            markdown=markdown[:end]+f'<a class="md-button thpt-r4-practice-open" href="lop-6/chuong-{roman}/">Học Chương {roman.upper()} →</a>'+markdown[end:]
+        return markdown
     if _is_thpt_knowledge_page(src_path):
         import os
         if _sgk_preview_enabled("SLM_SGK_G10_FIRST_TRY_PREVIEW"):
@@ -663,6 +705,14 @@ def on_post_page(output, page, config, **kwargs):
     """Generated public exercise projection, not an editable learner source."""
     import json
     src = page.file.src_uri
+    if _thcs_g6_preview_enabled():
+        match = re.fullmatch(r"hoc-theo-lop/lop-6/chuong-(i|ii)/(bai-\d+|luyen-tap|tu-kiem-tra-chuong|tu-luan)\.md", src)
+        if match:
+            record = _thcs_g6_preview(match.group(1))[1][match.group(2)]
+            payload = json.dumps(record, ensure_ascii=False, sort_keys=True, separators=(",", ":")).replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
+            if output.count("</body>") != 1 or 'id="slm-sgk-public-bank"' in output:
+                raise RuntimeError("THCS SGK projection boundary mismatch")
+            return output.replace("</body>", '\n<script type="application/json" id="slm-sgk-public-bank">' + payload + '</script>\n</body>', 1)
     # Isolated SGK pilot build only until exact consumer/QA and publish scope
     # are approved. Production and other SGK chapters remain unchanged.
     import os

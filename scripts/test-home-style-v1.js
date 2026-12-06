@@ -6,7 +6,11 @@ const html=load("docs/thcs/index.md"),css=load("docs/assets/stylesheets/site-des
 const ok=(x,msg)=>{if(!x)throw Error(msg)};
 for(const mark of ['data-home-mode="standard"','data-home-mode="playful"','data-home-dialog hidden','data-home-select="standard"','data-home-select="playful"','data-study-wake','data-study-gateway hidden'])ok(html.includes(mark),mark);
 ok(html.includes('class="home-hero-art"')&&html.includes('class="study-art-image"'),"both illustrations");
-ok(html.includes('href="../kien-thuc/"')&&html.includes('href="../roadmap/"'),"links");
+// R2 deliberately replaces the old Roadmap CTA with the KNTT entry.
+ok(/class="home-button home-button-primary" href="..\/kien-thuc\/">Học theo Chuyên đề/.test(html)&&
+   /class="home-button home-button-ghost" href="..\/hoc-theo-lop\/">Học theo SGK/.test(html),"R2 two learning paths");
+ok(!html.includes('class="home-hero-note"')&&!html.includes('class="study-scene-hint"')&&!html.includes('class="home-stat-strip"'),"R2 removes redundant home panels");
+ok((html.match(/class="home-quick-path"/g)||[]).length===6,"six functional destinations");
 ok(css.includes("prefers-reduced-motion:reduce")&&css.includes(".home-style-card-playful"),"accessibility and style");
 ok(/route-module-loader-v\d+\.js/.test(config)&&!config.includes("  - assets/javascripts/study-scene-v1.js")&&routeLoader.includes('load("study-scene-v1.js")'),"homepage study scene route-lazy loaded");
 ok(js.includes("roadmap.home.style.v1")&&js.includes("localStorage.setItem")&&js.includes('gateway.hidden = false'),"preference and wake interaction");

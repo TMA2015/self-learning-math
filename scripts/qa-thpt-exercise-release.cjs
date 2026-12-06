@@ -146,6 +146,17 @@ function assemble(dir,site){
   if(b.chapter.startsWith("SUPPLEMENT_")&&family(b).endsWith(":PRACTICE")){const relative="assets/stylesheets/"+(b.grade===11?"thpt-g11-supplement-p99-p109-r00.css":"thpt-g12-exp01-exp02-r01.css"),hash=crypto.createHash("sha256").update(fs.readFileSync(path.join(site,relative))).digest("hex").slice(0,16);assert.equal(html.split(relative+"?v="+hash+'"').length-1,1,route+" "+relative)}
   if(b.grade===12&&family(b)==="G12:PRACTICE"){const relative="assets/stylesheets/thpt-g12-golden-formative-modal-v1.css",hash=crypto.createHash("sha256").update(fs.readFileSync(path.join(site,relative))).digest("hex").slice(0,16);assert.equal(html.split(relative+"?v="+hash+'"').length-1,1,route+" "+relative)}
  }
+
+ // READY lower-grade routes must match the exact canonical projection too.
+ const lower=JSON.parse(require("node:child_process").execFileSync("python3",["-c",`import importlib.util,json
+spec=importlib.util.spec_from_file_location("slm_bank_projection","scripts/build-thpt-shared-exercise-projection.py")
+m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
+print(json.dumps({p["roman"]:m.build_thcs_sgk_g6(p["roman"])[1] for p in m.thcs_sgk_g6_ready_profiles()},ensure_ascii=False))`],{encoding:"utf8",maxBuffer:64*1024*1024}));
+ for(const [roman,banks] of Object.entries(lower))for(const [part,b] of Object.entries(banks)){
+  const route="hoc-theo-lop/lop-6/chuong-"+roman+"/"+part;
+  assert.equal(b.source_route,"docs/"+route+".md","THCS SGK route");
+  const f=path.join(site,route,"index.html");assert.deepEqual(payload(runtime(f,"utf8"),"slm-sgk-public-bank"),b,route);expected.add(path.resolve(f));
+ }
  const walk=d=>{for(const f of fs.readdirSync(d,{withFileTypes:true})){const p=path.join(d,f.name);if(f.isDirectory())walk(p);else if(f.isFile()&&f.name.endsWith(".html")&&runtime(p,"utf8").includes('id="slm-sgk-public-bank"'))assert(expected.has(path.resolve(p)),"unexpected public bank "+p)}};
  walk(site);
  for(const [cd,b] of inv.topics)for(const part of ["kien-thuc","luyen-tap","tu-kiem-tra"]){const f=path.join(site,"thpt-preview/chuyen-de",cd,part,"index.html"),html=runtime(f,"utf8");assert.deepEqual(payload(html,cd==="cd01"?"slm-cd01-public-bank":"slm-topic-public-bank"),b,cd+" "+part)}

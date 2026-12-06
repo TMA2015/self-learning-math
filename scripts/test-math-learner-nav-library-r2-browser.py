@@ -6,6 +6,248 @@ from playwright.sync_api import sync_playwright
 CHROME=shutil.which("google-chrome") or shutil.which("chromium")
 assert CHROME, "Chrome/Chromium required"
 BASE="http://127.0.0.1:8765/"
+# Entry-only mode: real built routes, no unrelated Written/legacy replay.
+# The default suite below remains unchanged for broader navigation changes.
+import sys
+
+if "--sgk-g6" in sys.argv:
+    import json
+    import os
+    chapters=json.load(open(os.environ["SLM_THCS_G6_PROJECTION"],encoding="utf-8"))
+    for roman,payloads in chapters.items():
+        root_url=BASE+"hoc-theo-lop/lop-6/chuong-"+roman+"/"
+        chapter="CH"+roman.upper()
+        number=("i","ii").index(roman)+1
+        lessons=sorted(int(k[4:]) for k in payloads if k.startswith("bai-"))
+        count_written=len(payloads["tu-luan"]["items"])
+        count_end=len(payloads["tu-kiem-tra-chuong"]["items"])
+        count_groups=len(payloads["luyen-tap"]["placements"])
+        with sync_playwright() as pw:
+            browser=pw.chromium.launch(executable_path=CHROME,headless=True,args=["--no-sandbox","--disable-dev-shm-usage"])
+            for width,height in [(390,844),(820,1180),(1440,960)]:
+                for scheme in ("default","slate"):
+                    ctx=browser.new_context(viewport={"width":width,"height":height})
+                    # No real account, Firebase, Gemini or other external services.
+                    ctx.route("**/*",lambda r:r.continue_() if r.request.url.startswith(BASE) or r.request.url.startswith("https://cdn.jsdelivr.net/npm/mathjax@") else r.abort())
+                    page=ctx.new_page()
+                    errors=[]
+                    page.on("pageerror",lambda e:errors.append(str(e)))
+                    def go(part):
+                        response=page.goto(root_url+part+"/",wait_until="domcontentloaded")
+                        assert response and response.ok,part
+                        page.locator("[data-sgk-bank-ready='1']").wait_for(timeout=20000)
+                        actual=page.locator("#slm-sgk-public-bank").evaluate("(el)=>JSON.parse(el.textContent)")
+                        assert actual==payloads[part],part+" source fidelity"
+                        page.locator("body").evaluate("(el,scheme)=>el.setAttribute('data-md-color-scheme',scheme)",scheme)
+                    def fit():
+                        page.wait_for_function("document.documentElement.scrollWidth<=innerWidth+2")
+                    def raw():
+                        return page.evaluate("localStorage.getItem('toan-thcs-practice-v1')")
+                    def receipts():
+                        return len(json.loads(raw() or "{}").get("thpt_submission_receipts",{}))
+                    page.goto(BASE+f"hoc-theo-lop/?lop=6&chuong={number}",wait_until="domcontentloaded")
+                    page.locator(f"#lop-6-chuong-{number}").get_by_text(f"Học Chương {roman.upper()} →",exact=True).click()
+                    page.wait_for_url("**/hoc-theo-lop/lop-6/chuong-"+roman+"/")
+                    assert page.locator(".md-content__inner a.thpt-r4-practice-open").count()==len(lessons)
+                    lesson_numbers=lessons if width==390 and scheme=="default" else ((3,7) if roman=="i" else (9,12))
+                    for n in lesson_numbers:
+                        go("bai-"+str(n))
+                        root=page.locator("article[data-sgk-golden-first-paint='true']")
+                        labels=root.locator(".tabbed-set > .tabbed-labels > label")
+                        assert labels.all_text_contents()==["Khám phá kiến thức","Kiến thức SGK","Ví dụ","Lỗi thường gặp"]
+                        assert root.locator("[data-sgk-lesson-nav] a, [data-sgk-lesson-nav] span[aria-disabled='true']").count()==4
+                        for i in range(4):
+                            labels.nth(i).click()
+                            assert root.locator(".tabbed-block:visible").count()==1
+                            fit()
+                        labels.first.click()
+                        card=root.locator("[data-sgk-first-try]")
+                        assert card.count()==1
+                        if n==3:
+                            assert root.locator('svg[aria-label^="Tia số"]').count()==1
+                        if n==lessons[0] and width==390 and scheme=="default":
+                            before=receipts()
+                            q=next(iter(payloads["bai-"+str(n)]["items"].values()))
+                            for key in q["interaction"]["correct_option_ids"]:
+                                card.locator(f'input[value="{key}"]').check()
+                            card.get_by_role("button",name="Nộp",exact=True).click()
+                            card.get_by_text("Đúng!",exact=True).wait_for()
+                            assert receipts()==before+1
+                        if n==lessons[-1]:
+                            page.locator(".tabbed-block:visible mjx-container").first.wait_for(state="attached",timeout=25000)
+                    go("luyen-tap")
+                    hub=page.locator("[data-thpt-practice-hub]")
+                    buttons=hub.locator("[data-thpt-open-quiz]")
+                    assert buttons.count()==count_groups
+                    assert page.locator("dialog[data-sgk-bank-dialog]").count()==1
+                    assert page.locator("dialog[data-thpt-quiz-modal]").count()==0
+                    for b in (range(count_groups) if width==390 and scheme=="default" else (0,count_groups-1)):
+                        trigger=buttons.nth(b);trigger.click()
+                        dialog=page.locator("dialog[data-sgk-bank-dialog]")
+                        dialog.wait_for(state="visible")
+                        assert dialog.locator(".thpt-r4-modal-question-nav button").count()>0
+                        assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+2")
+                        qid=dialog.locator("[data-thpt-canonical-item]").get_attribute("data-thpt-canonical-item")
+                        q=payloads["luyen-tap"]["items"][qid]
+                        before=receipts()
+                        if q["interaction"]["type"]=="NUMERIC_INPUT":
+                            dialog.locator('input[inputmode="decimal"]').fill(q["answer_key"])
+                        else:
+                            for key in q["interaction"]["correct_option_ids"]:
+                                dialog.locator(f'input[value="{key}"]').check()
+                        dialog.get_by_role("button",name="Nộp",exact=True).click()
+                        dialog.get_by_text("Đúng!",exact=True).wait_for()
+                        assert receipts()==before+1
+                        dialog.get_by_role("button",name="Đóng bài luyện tập").click()
+                        dialog.wait_for(state="hidden")
+                        assert trigger.evaluate("(el)=>document.activeElement===el")
+                    if roman=="i" and width==390 and scheme=="default":
+                        page.goto(root_url+"luyen-tap/?item=NUM02-RICH-W1-01-V1",wait_until="domcontentloaded")
+                        dialog=page.locator("dialog[data-sgk-bank-dialog]")
+                        dialog.wait_for(state="visible")
+                        before=receipts()
+                        inp=dialog.locator('input[inputmode="decimal"]')
+                        inp.fill("18x")
+                        dialog.get_by_role("button",name="Nộp",exact=True).click()
+                        assert receipts()==before
+                        inp.fill("18")
+                        dialog.get_by_role("button",name="Nộp",exact=True).click()
+                        dialog.get_by_text("Đúng!",exact=True).wait_for()
+                        assert receipts()==before+1
+                    go("tu-luan")
+                    written=page.locator("[data-thpt-written-canonical]")
+                    assert written.count()==count_written
+                    before=raw()
+                    for i in range(count_written):
+                        written.nth(i).locator('details[data-cd01-disclosure="solution"] summary').click()
+                        written.nth(i).locator('[data-cd01-written-section="rubric"]').wait_for(state="visible")
+                    assert raw()==before
+                    go("tu-kiem-tra-chuong")
+                    end=page.locator('[data-sgk-bank-active="selfcheck"]')
+                    assert end.locator(".g10sc-jump-button").count()==count_end
+                    assert page.locator("[data-floating-ai]").count()==0
+                    before=raw()
+                    end.get_by_role("button",name="Nộp bài",exact=True).click()
+                    assert raw()==before
+                    assert end.locator("[data-cd01-bank-review]").count()==0
+                    rows=payloads["tu-kiem-tra-chuong"]["placements"]["SGK:G6:"+chapter+":SELF_CHECK"]
+                    for i,row in enumerate(rows):
+                        end.locator(".g10sc-jump-button").nth(i).click()
+                        q=payloads["tu-kiem-tra-chuong"]["items"][row["item_id"]]
+                        for key in q["interaction"]["correct_option_ids"]:
+                            end.locator(f'input[value="{key}"]').check()
+                        assert end.locator("[data-cd01-bank-review],details[data-cd01-disclosure]").count()==0
+                    assert raw()==before
+                    count=receipts()
+                    end.get_by_role("button",name="Nộp bài",exact=True).click()
+                    end.get_by_text(f"Kết quả: {count_end}/{count_end} câu đúng (100%).",exact=True).wait_for()
+                    assert receipts()==count+1
+                    assert page.locator("[data-floating-ai]").count()==0
+                    assert end.locator("[data-cd01-bank-review]").count()==1
+                    fit()
+                    assert not errors,(width,scheme,errors)
+                    print("PASS THCS G6",chapter,"Golden source routes, 4 tabs, practice, Written, END",width,scheme,flush=True)
+                    ctx.close()
+            browser.close()
+    sys.exit(0)
+
+if "--entry-only" in sys.argv:
+    import os
+    import json
+    from urllib.parse import urljoin
+    plan=json.loads(os.environ.get("SLM_UI_PLAN",'{"routes":["thcs/","hoc-theo-lop/"]}'))
+    routes=set(plan["routes"])
+    assert routes and routes <= {"thcs/","hoc-theo-lop/"}, routes
+    with sync_playwright() as pw:
+        browser=pw.chromium.launch(executable_path=CHROME,headless=True,args=["--no-sandbox","--disable-dev-shm-usage"])
+        for width,height in [(390,844),(820,1180),(1440,960)]:
+            for scheme in ("default","slate"):
+                ctx=browser.new_context(viewport={"width":width,"height":height})
+                page=ctx.new_page()
+                errors=[]
+                page.on("pageerror",lambda e: errors.append(str(e)))
+                def fit():
+                    page.locator("body").evaluate("(el, scheme) => el.setAttribute('data-md-color-scheme',scheme)",scheme)
+                    page.wait_for_function("document.documentElement.scrollWidth <= innerWidth + 2")
+                def local_links(root):
+                    for href in root.locator("a[href]").evaluate_all("(nodes)=>nodes.map(n=>n.getAttribute('href'))"):
+                        if href.startswith("#"): continue
+                        dest=urljoin(page.url,href)
+                        assert dest.startswith(BASE), dest
+                        assert page.request.get(dest,timeout=10000).ok,dest
+                if "thcs/" in routes:
+                    page.goto(BASE+"thcs/",wait_until="domcontentloaded")
+                    page.wait_for_function("!!document.querySelector('[data-home-portal]')")
+                    page.locator('[data-home-dialog] [data-home-select="playful"]').click(timeout=10000)
+                    scene=page.locator("[data-study-scene]")
+                    scene.wait_for(state="visible")
+                    fit()
+                    scene.locator("[data-study-wake]").click()
+                    scene.locator("[data-study-gateway]").wait_for(state="visible")
+                    page.wait_for_function("(()=>{const im=document.querySelector('.study-art-image'); return im?.src.includes('study-scene-awake-final.webp') && im.complete && im.naturalWidth>0})()")
+                    page.locator('[data-home-style-bar] [data-home-select="standard"]').click()
+                    page.locator('[data-home-mode="standard"]').wait_for(state="visible")
+                    fit()
+                    assert page.locator(".home-hero-actions a").count()==2
+                    assert page.locator(".home-quick-path").count()==6
+                    if width==390 and scheme=="default":
+                        local_links(page.locator(".home-hero-actions"))
+                        local_links(page.locator('nav[aria-label="Các không gian học tập"]'))
+                    page.locator('.home-hero-actions a[href="../hoc-theo-lop/"]').click()
+                    page.wait_for_url("**/hoc-theo-lop/")
+                if "hoc-theo-lop/" in routes:
+                    page.goto(BASE+"hoc-theo-lop/?lop=9",wait_until="domcontentloaded")
+                    page.wait_for_function("document.querySelector('[data-class-hub]')?.dataset.classReady==='1'")
+                    assert page.locator('[data-grade-select="9"]').get_attribute("aria-pressed")=="true"
+                    assert page.locator(".class-chapter").count()==39
+                    for g,n in [(6,9),(7,10),(8,10),(9,10)]:
+                        page.locator(f'[data-grade-select="{g}"]').click()
+                        page.wait_for_function("(n)=>document.querySelectorAll('.class-grade-panel:not([hidden]) .class-chapter:not([hidden])').length===n",arg=n)
+                        assert page.locator(".class-chapter:visible").count()==n
+                        fit()
+                    search=page.locator("[data-class-search]")
+                    for query,anchor in [("lớp 9 chương II","lop-9-chuong-2"),("lớp 6 bài 3","lop-6-chuong-1"),("lớp 6 bài 35","lop-6-chuong-8"),("lớp 8 chương X","lop-8-chuong-10")]:
+                        search.fill(query)
+                        page.locator("#"+anchor).wait_for(state="visible")
+                        assert page.locator(".class-chapter:visible").count()==1,query
+                    search.fill("zzzz-no-such-math")
+                    page.locator("[data-class-search-empty]").wait_for(state="visible")
+                    assert page.locator(".class-chapter:visible").count()==0
+                    search.fill("")
+                    page.locator('[data-grade-select="6"]').click()
+                    if width==390 and scheme=="default":
+                        for grade,n in [(6,9),(7,10),(8,10),(9,10)]:
+                            for chapter in range(1,n+1):
+                                page.goto(BASE+"hoc-theo-lop/?lop="+str(grade)+"&chuong="+str(chapter),wait_until="domcontentloaded")
+                                selected=page.locator(".class-chapter:visible")
+                                selected.wait_for()
+                                assert selected.count()==1
+                                assert selected.get_attribute("id")=="lop-"+str(grade)+"-chuong-"+str(chapter)
+                                if grade<=8:
+                                    assert selected.locator("details.class-chapter-lessons").evaluate("(el)=>el.open")
+                                else:
+                                    assert selected.locator("details.class-chapter-lessons").count()==0 # grade 9 source is chapter-level only
+                                assert selected.locator(".class-topic-links a").count()>=1
+                                assert page.locator('nav[aria-label="Điều hướng chương SGK"]').is_visible()
+                        page.goto(BASE+"hoc-theo-lop/?lop=6",wait_until="domcontentloaded")
+                        page.locator("#lop-6-chuong-1").get_by_text("Mở chương →",exact=True).click()
+                        assert page.locator(".class-chapter:visible").count()==1
+                        page.get_by_role("button",name="← Tổng quan SGK").click()
+                        assert page.locator(".class-chapter:visible").count()==9
+                        page.go_back()
+                        assert page.locator(".class-chapter:visible").count()==1
+                        page.go_back()
+                        assert page.locator(".class-chapter:visible").count()==9
+                        print("PASS 39 chapter destinations, preserved Core links, back navigation",flush=True)
+                    fit()
+                    if width==390 and scheme=="default":
+                        local_links(page.locator("[data-class-hub]"))
+                assert not errors,(width,scheme,errors)
+                print("PASS entry routes",sorted(routes),width,scheme)
+                ctx.close()
+        browser.close()
+    sys.exit(0)
+
 with sync_playwright() as pw:
     browser=pw.chromium.launch(executable_path=CHROME,headless=True,args=["--no-sandbox","--disable-dev-shm-usage"])
     for width,height in [(1365,900),(390,844)]:

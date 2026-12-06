@@ -5,31 +5,8 @@ const read=p=>fs.readFileSync(path.join(r,p),"utf8");
 const cover=read("docs/index.md"),home=read("docs/thcs/index.md"),library=read("docs/kien-thuc/index.md"),css=read("docs/assets/stylesheets/site-design-system.css"),nav=read("docs/assets/javascripts/sticky-nav-v1.js"),slider=read("docs/assets/javascripts/home-orientation-slider-v1.js"),yaml=read("mkdocs.yml");
 const ok=(v,m)=>{if(!v)throw Error(m)}; 
 ok(cover.includes("data-math-program-selector")&&cover.includes('href="thcs/"')&&cover.includes('href="thpt-preview/home/"'),"root programme gateway links");
-// The learning-guide gallery is homepage-only and must not alter learner evidence or route semantics.
-// Mobile gallery image loading is browser-gated in capture-ui-previews.py.
-ok((home.match(/<article class="home-slide [^"]+" data-home-slide/g)||[]).length===4,"four homepage orientation slides");
-ok((home.match(/class="home-quick-path /g)||[]).length===4,"four compact homepage entry points");
-ok(!home.includes("home-reveal-card"),"legacy large collapsible home cards removed");
-ok(home.includes("Hai đường đi · Một hệ kiến thức")&&home.includes("Core → Luyện tập → Tự kiểm tra"),"learner-facing orientation copy");
-ok(slider.includes("data-home-slider-prev")&&slider.includes("touchstart")&&slider.includes("ArrowRight"),"manual slider arrows, swipe and keyboard support");
-ok(home.includes('id="hieu-cach-hoc"'),"learning-guide section is present below homepage orientation");
-ok((home.match(/data-home-guide-open/g)||[]).length===4,"four approved learning-guide infographics");
-ok((home.match(/home-guide-visual-landscape/g)||[]).length===4&&!home.includes("home-guide-visual-portrait"),"all four learning-guide previews use the same landscape frame");
-ok(home.includes("<strong>25</strong><span>chuyên đề xuyên lớp</span>")&&
-   home.includes("<strong>2</strong><span>lộ trình học</span>")&&
-   home.includes("<strong>6–9</strong><span>học theo KNTT</span>")&&
-   home.includes("<strong>3</strong><span>không gian học</span>"),"canonical homepage stats");
-ok(home.includes("Bốn nhóm nội dung, một bức tranh thống nhất")&&!home.includes("Bốn mạch kiến thức"),"presentation groups do not masquerade as canonical knowledge streams");
-const guideAssets=[
-  "docs/assets/images/learning-guide/01-tree-math-roadmap.webp",
-  "docs/assets/images/learning-guide/02-kite-skill-example.webp",
-  "docs/assets/images/learning-guide/03-how-to-learn-system.webp",
-  "docs/assets/images/learning-guide/04-fraction-lesson-connection.webp"
-];
-guideAssets.forEach(p=>ok(fs.existsSync(path.join(r,p))&&fs.statSync(path.join(r,p)).size>10000,`learning-guide asset present: ${p}`));
-ok(slider.includes("setupGuideGallery")&&slider.includes("data-home-guide-dialog")&&slider.includes('event.key === "Escape"'),"learning-guide modal open/close keyboard behavior");
-ok(css.includes(".home-guide-grid")&&css.includes(".home-guide-dialog-panel")&&css.includes("aspect-ratio:4/3"),"learning-guide gallery styles");
-cp.execFileSync(process.execPath,["--check",path.join(r,"docs/assets/javascripts/home-orientation-slider-v1.js")],{stdio:"pipe"});
+// Current THCS R2 home is checked once by the shared root/navigation contract.
+require("./test-root-program-selector-v1.cjs");
 ok((library.match(/class="library-cluster"/g)||[]).length===4,"four library clusters");
 ok((library.match(/class="library-topic-tile"/g)||[]).length===25,"all 25 topics kept");
 ok(!/class="library-topic-tile" href="[^"]+\\.md"/.test(library),"HTML tile links point to built routes, never source Markdown");
@@ -66,4 +43,4 @@ const routeLoader=read("docs/assets/javascripts/"+routeLoaderName);
 ok(routeLoader.includes("const thcsHome")&&routeLoader.includes('load("home-orientation-slider-v1.js")')&&routeLoader.includes('load("study-scene-v1.js")')&&routeLoader.includes('load("anchor-library-v1.js")'),"route loader keeps homepage and anchor modules available");
 cp.execFileSync(process.execPath,["--check",path.join(r,"docs/assets/javascripts",routeLoaderName)],{stdio:"pipe"});
 ok(yaml.indexOf("learner-evidence-v1.js")<yaml.indexOf("topic-workspace-v1.js")&&yaml.indexOf("topic-workspace-v1.js")<yaml.indexOf("https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"),"Core critical runtime loads before remote MathJax");
-console.log("PASS: persistent desktop nav, four orientation slides, four compact entry points, four library clusters, all 25 links.");
+console.log("PASS: current R2 homepage, persistent desktop nav, four library clusters, all 25 links.");

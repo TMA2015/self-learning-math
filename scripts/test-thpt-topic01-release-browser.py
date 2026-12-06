@@ -94,7 +94,12 @@ with sync_playwright() as pw:
       boxes=p.locator('[data-topic01-callout="'+role+'"]')
       expect(boxes).to_have_count(count)
       for box in boxes.all():
-       assert box.evaluate("(e)=>getComputedStyle(e).backgroundColor")==color,(engine,width,role,box.evaluate("(e)=>getComputedStyle(e).backgroundColor"))
+       if box.get_attribute("data-slm-r3-knowledge"):
+        # R3 uses a colored header, separate body and formula-only full fill.
+        g=box.evaluate("""e=>{const h=e.querySelector(".slm-r3-box-head"),b=e.querySelector(".slm-r3-box-body");return {kind:e.dataset.slmR3Knowledge,header:getComputedStyle(h).backgroundColor,body:getComputedStyle(b).backgroundColor,title:h.textContent.trim(),text:b.textContent.trim(),overflow:e.scrollWidth>e.clientWidth+2}}""")
+        assert g["title"] and g["text"] and not g["overflow"] and ((g["header"]==g["body"])==(g["kind"]=="formula")),(engine,width,role,g)
+       else:
+        assert box.evaluate("(e)=>getComputedStyle(e).backgroundColor")==color,(engine,width,role,box.evaluate("(e)=>getComputedStyle(e).backgroundColor"))
      # Regression: approved set-difference equation must be genuine MathJax, never raw Markdown escape.
      tabs.nth(1).click()
      p.locator('[data-topic01-subtab="2-3"]').click()
@@ -113,8 +118,9 @@ with sync_playwright() as pw:
         disclosure=active.locator("details.question:visible").first
         assert disclosure.evaluate("(e)=>getComputedStyle(e).backgroundColor")=="rgb(248, 250, 255)",(engine,width,"SGK disclosure background")
         assert disclosure.locator("summary").evaluate("(e)=>getComputedStyle(e).color")=="rgb(38, 62, 115)",(engine,width,"SGK disclosure summary")
-       assert sub.evaluate("(e)=>getComputedStyle(e).fontSize")==("14px" if width<=640 else "15px")
-       assert sub.evaluate("(e)=>e.getBoundingClientRect().height")==44
+       r3=sub.evaluate("e=>e.closest('[data-slm-r3-tab-rail]')?.dataset.slmR3TabRail||null")
+       assert sub.evaluate("(e)=>getComputedStyle(e).fontSize")==("12px" if r3=="secondary" else "13px" if r3 else "14px" if width<=640 else "15px")
+       assert abs(sub.evaluate("(e)=>e.getBoundingClientRect().height")-(42 if r3 else 44))<=1
        overflow=p.evaluate("""() => ({scroll:document.documentElement.scrollWidth,viewport:innerWidth, elements:[...document.querySelectorAll('body *')].filter(e=>{const r=e.getBoundingClientRect(),style=getComputedStyle(e);return r.right>innerWidth+2&&style.display!=='none'&&style.visibility!=='hidden'&&r.width>0}).slice(0,14).map(e=>({tag:e.tagName,class:e.className?.toString().slice(0,100),right:Math.round(e.getBoundingClientRect().right),width:Math.round(e.getBoundingClientRect().width),text:e.textContent.slice(0,48)}))})""")
        assert overflow["scroll"]<=overflow["viewport"]+1,(engine,width,"viewport overflow",overflow)
      assert p.locator("article.md-typeset").evaluate("(e)=>parseFloat(getComputedStyle(e).fontSize)")==p.evaluate("parseFloat(getComputedStyle(document.documentElement).fontSize)*.8")

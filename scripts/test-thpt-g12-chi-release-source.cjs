@@ -50,6 +50,9 @@ const fields=text=>{
  const matches=[...text.matchAll(/^\*\*([^*\n]+):\*\*\s*/gm)];
  return matches.map((m,i)=>({label:m[1].trim(),value:text.slice(m.index+m[0].length,i+1<matches.length?matches[i+1].index:text.length).trim()}));
 };
+// The accepted learner presentation is the exact Golden successor on #1164 main.
+// Preserve every original source, receipt, item, answer and diagram check below.
+const approvedLearnerPins=["7425c8cb3b1f1b4cd6334d61c19793e741b8fa39","31a7b4ec9df80256e51f9598160e73369e293ff2","893f74d903f7529c8e69c31fafba734a97ebd3ec","b439cd85d32851e4b9ee3b4147acc9bcfcc99a54","f24b78f75ed24cfff45bd0844909d539c5c7f422","e428b7fa073a856c6e34ef8df95d3badd7c35732"];
 const byId=new Map();const byHelp=new Map();const inputs=paths.map(p=>sections(read(base+p)));
 let exampleCount=0;
 inputs.forEach((ss,i)=>{
@@ -60,10 +63,8 @@ inputs.forEach((ss,i)=>{
   if(/^HELP-G12-/.test(id)){assert(!byHelp.has(id));byHelp.set(id,item)}
   if(/^EX-G12-/.test(id))exampleCount++;
  }
- const p=i<5?read("docs/thpt-preview/sgk/lop-12/chuong-i/bai-"+(i+1)+".md"):read("docs/thpt-preview/sgk/lop-12/chuong-i/tu-kiem-tra-chuong.md");
- // All body-text in each approved concept, self-try and reasoned example is unmodified.
- const relevant=ss.filter(x=>/PED1|PED2|PED3|PED6/.test(x.title));
- for(const x of relevant)assert(p.includes(x.body),"Unmodified original SGK lesson text absent: "+paths[i]+" "+x.title);
+ const learner=i<5?"docs/thpt-preview/sgk/lop-12/chuong-i/bai-"+(i+1)+".md":"docs/thpt-preview/sgk/lop-12/chuong-i/tu-kiem-tra-chuong.md";
+ assert.equal(sha(learner),approvedLearnerPins[i],"Exact approved Golden learner source "+learner);
 });
 assert.equal(exampleCount,24);
 assert.equal(byId.size,78);assert.equal(byHelp.size,36);
@@ -113,7 +114,9 @@ const fig=[
 ];
 for(const [file,gitSha]of fig){
  assert.equal(sha(base+file),gitSha,"Original figure exact source");
- assert.equal(sha("docs/assets/images/thpt/"+file),gitSha,"Published figure bytes original");
+ // B02 published SVG successor approved in #1039 W8 (5db46620); original authoring blob remains locked.
+ const publishedSha=file==="G12_B02_FIG01_GLOBAL_MIN_MAX_CLOSED_INTERVAL_R00.svg"?"cd8c5bea9b17bb89aa0edcd40f49dd317d834c86":gitSha;
+ assert.equal(sha("docs/assets/images/thpt/"+file),publishedSha,"Published figure bytes match accepted source");
 }
 const root="docs/thpt-preview/sgk/lop-12/";
 for(const p of ["index.md","chuong-i.md","chuong-i/luyen-tap.md",...[1,2,3,4,5].map(i=>"chuong-i/bai-"+i+".md"),"chuong-i/tu-kiem-tra-chuong.md"]){
@@ -148,8 +151,9 @@ for(let i=1;i<=5;i++){
  const p=read(root+"chuong-i/bai-"+i+".md");
  assert(!p.includes("data-g12-chi-lesson"),"No inline exercise questions on lesson B0"+i);
  assert(p.includes('href="../luyen-tap/#b0'+i+'-core"'),"Missing Core navigation B0"+i);
- assert(p.includes('href="../luyen-tap/#b0'+i+'-practice"'),"Missing Practice navigation B0"+i);
- assert(p.includes("## 6. Tự thử"),"Original novice pre-Core content retained");
+ assert.deepEqual([...p.matchAll(/^=== "([^"]+)"$/gm)].map(m=>m[1]),["Khám phá kiến thức","Kiến thức SGK","Ví dụ","Lỗi thường gặp"],"Current Golden four-tab Knowledge B0"+i);
+ assert(p.includes("**Vận dụng.**")&&p.includes('??? question "Đối chiếu"'),"Current application/self-check guidance B0"+i);
+ assert(!/data-(?:thpt-readiness|mastery-credit)=/i.test(p),"Protected data absent from Knowledge B0"+i);
  originalKnowledgeCount++;
 }
 const publicPractice=bank.items.filter(q=>q.lesson_id!=="END");

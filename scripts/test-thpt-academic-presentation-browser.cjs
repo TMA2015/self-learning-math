@@ -34,9 +34,53 @@ const pages=[
     minMath:20
   }
 ];
+function measureMath(){
+ const containers=[...document.querySelectorAll("mjx-container")];
+ const mathOverflow=[],scrollableMath=[];
+ const fits=(r,l,rgt)=>r.left>=l-5&&r.right<=rgt+5;
+ for(const el of containers){
+  const box=el.getBoundingClientRect();
+  if(!box.width||!box.height)continue;
+  // Measure rendered maths rather than the outer display container.
+  const math=el.querySelector("mjx-math")||el;
+  const r=math.getBoundingClientRect();
+  if(fits(r,0,window.innerWidth)&&fits(box,0,window.innerWidth))continue;
+  let reachable=false;
+  for(let wrap=el;wrap&&wrap!==document.body;wrap=wrap.parentElement){
+   const style=getComputedStyle(wrap),wr=wrap.getBoundingClientRect();
+   if(!/^(auto|scroll)$/.test(style.overflowX)||wrap.scrollWidth<=wrap.clientWidth||!fits(wr,0,window.innerWidth))continue;
+   const saved=wrap.scrollLeft,oldBehavior=wrap.style.scrollBehavior;
+   const l=wr.left+wrap.clientLeft,right=l+wrap.clientWidth,max=wrap.scrollWidth-wrap.clientWidth;
+   try{
+    wrap.style.scrollBehavior="auto";
+    wrap.scrollLeft=0;const first=math.getBoundingClientRect();
+    wrap.scrollLeft=max;const last=math.getBoundingClientRect();
+    // All content must be reachable from both ends by real local scrolling.
+    // Reject negative/clipped content, a non-moving container, or a broken scroll range.
+    reachable=wrap.scrollLeft>=max-2&&first.left>=l-5&&first.left<=right+5&&last.right<=right+5&&last.right>=l-5&&last.left<first.left-2;
+   }finally{wrap.scrollLeft=saved;wrap.style.scrollBehavior=oldBehavior;}
+   if(reachable)break;
+  }
+  const entry={left:Math.round(r.left),right:Math.round(r.right),text:el.textContent?.slice(0,100)};
+  (reachable?scrollableMath:mathOverflow).push(entry);
+ }
+ return {mathCount:containers.length,docOverflow:document.documentElement.scrollWidth-window.innerWidth,mathOverflow,scrollableMath};
+}
+
 (async()=>{
  const browser=await chromium.launch({headless:true,args:["--no-sandbox"]});
  try{
+  // Actual Chromium fixture: a local scroll row is readable, a clipped row is not.
+  const fixture=await browser.newPage({viewport:{width:390,height:844}});
+  try{
+   await fixture.setContent('<style>body{margin:0} .row{width:300px;overflow-x:auto} mjx-container,mjx-math{display:block;width:650px;height:24px}</style><div class="row"><mjx-container><mjx-math>long formula</mjx-math></mjx-container></div>');
+   let proof=await fixture.evaluate(measureMath);
+   assert.equal(proof.mathOverflow.length,0,"Locally scrollable formula must remain readable");
+   assert.equal(proof.scrollableMath.length,1,"Must exercise local-scroll branch");
+   await fixture.locator(".row").evaluate(el=>{el.style.overflowX="hidden"});
+   proof=await fixture.evaluate(measureMath);
+   assert.equal(proof.mathOverflow.length,1,"Clipped formula must fail");
+  }finally{await fixture.close();}
   for(const viewport of [{width:390,height:844},{width:820,height:1180},{width:1440,height:900}]){
    const page=await browser.newPage({viewport});
    try{
@@ -61,32 +105,18 @@ const pages=[
      }
      await page.waitForFunction(()=>document.querySelectorAll("mjx-container").length>0,{timeout:12000});
      await page.evaluate(async()=>{if(window.MathJax?.startup?.promise)await window.MathJax.startup.promise});
-     const evidence=await page.evaluate(()=>{
-      const containers=[...document.querySelectorAll("mjx-container")];
-      const mathOverflow=containers.filter(el=>{
-       const r=el.getBoundingClientRect();
-       return r.width>0&&(r.right>window.innerWidth+5||r.left< -5);
-      }).map(el=>{
-       const r=el.getBoundingClientRect();
-       return {left:Math.round(r.left),right:Math.round(r.right),text:el.textContent?.slice(0,100)};
-      });
-      return {
-       mathCount:containers.length,
-       docOverflow:document.documentElement.scrollWidth-window.innerWidth,
-       mathOverflow
-      };
-     });
+     const evidence=await page.evaluate(measureMath);
      assert(evidence.mathCount>=sample.minMath,
       "MathJax missing rendered formulas on "+sample.path+" at "+viewport.width);
      assert(evidence.docOverflow<=12,
       "Whole page overflows horizontally at "+viewport.width+" on "+sample.path+
       " by "+evidence.docOverflow+"px");
      assert.equal(evidence.mathOverflow.length,0,
-      "MathJax formula outside viewport at "+viewport.width+" on "+sample.path+
+      "MathJax formula not fully reachable at "+viewport.width+" on "+sample.path+
       ": "+JSON.stringify(evidence.mathOverflow));
     }
    }finally{await page.close()}
   }
-  console.log("PASS AP pilot responsive: source-matched headings, rendered MathJax, no horizontal formula overflow at 390/820/1440.");
+  console.log("PASS AP pilot responsive: source-matched headings, rendered MathJax, formulas fit or are fully reachable by local scroll; no document overflow at 390/820/1440.");
  }finally{await browser.close()}
 })().catch(e=>{console.error(e.stack||e);process.exit(1)});

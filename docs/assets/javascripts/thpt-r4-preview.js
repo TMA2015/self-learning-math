@@ -189,7 +189,8 @@
  function initAdaptiveKnowledgeTabs(){
   const route=location.pathname;
   document.body.classList.toggle("thpt-r4-topic-knowledge",
-    /\/(thpt-preview|thpt)\/(chuyen-de\/ham-so\/kien-thuc|qa\/adaptive-knowledge-tabs)\/?(?:index\.html)?$/.test(route));
+    /\/(thpt-preview|thpt)\/(chuyen-de\/ham-so\/kien-thuc|qa\/adaptive-knowledge-tabs)\/?(?:index\.html)?$/.test(route)||
+    /\/kien-thuc\/\d\d-[a-z0-9-]+\/(?:index\.html)?$/.test(route));
   document.querySelectorAll("[data-thpt-knowledge-layout]").forEach(root=>{
     if(root.dataset.knowledgeReady==="1")return;
     root.dataset.knowledgeReady="1";
@@ -218,7 +219,10 @@
         buttons[next].focus();
       });
     });
-    activate(buttons[0].dataset.thptKnowledgeTab);
+    // A legacy THCS source heading may land directly in a nested panel.
+    const wanted=root.hasAttribute("data-thcs-pilot-subgroup")&&location.hash?document.getElementById(decodeURIComponent(location.hash.slice(1))):null;
+    const panel=wanted?.closest("[data-thpt-knowledge-panel]");
+    activate(panels.includes(panel)?panel.dataset.thptKnowledgePanel:buttons[0].dataset.thptKnowledgeTab);
   });
  }
 
@@ -229,6 +233,7 @@
  function initChapterPracticeCards(){
   // The exact generated SGK pilot has one canonical consumer; never bind legacy modal too.
   if(document.getElementById("slm-sgk-public-bank")&&/\/thpt-preview\/sgk\/(?:chuong-(?:i|ii|iii|iv|v|vi|vii|viii|ix)|lop-11\/chuong-(?:i|ii|iii|iv|v|vi|vii|viii|ix))\/luyen-tap\/?(?:index\.html)?$/.test(location.pathname))return;
+  if(document.getElementById("slm-sgk-public-bank")&&window.THPT_GOLDEN_RUNTIME?.sgkRouteContract?.()?.grade===6)return;
   const root=document.querySelector("[data-thpt-practice-hub]");
   if(!root||root.dataset.thptModalReady==="1")return;
   const golden=window.THPT_GOLDEN_RUNTIME;if(!golden)throw Error("GOLDEN_RUNTIME_MISSING: SGK G10/G11");
