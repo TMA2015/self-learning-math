@@ -1,22 +1,26 @@
-# Toán 6 · Chương II — bàn giao nguồn biên soạn 1.0.0
+# Toán 6 · Chương II — bàn giao nguồn biên soạn 1.0.1
 
 AUTHOR_SELF_QA_RECEIPT — 06/12/2026  
 PHẠM VI: SGK KNTT lớp 6, Chương II, Bài 8–12; source candidate, chưa tích hợp.  
 CHUẨN: governance/SLM_CONTENT_STANDARD.md và governance/SLM_TECHNICAL_STANDARD.md trên main 69a6ae21c91bdc021fd695d9ecb8c1de0025e937.  
 S1_RECEIPT: SGK NXB GDVN tập một https://taphuan.nxbgd.vn/tap-huan/doc-sach/sgk-toan-6-tap-mot.4699854777 ; đọc trực tiếp trang in 29–41, 43–53 ngày 06/12/2026; trang 42 không tải được, chưa xác nhận phần đó; chưa đối chiếu SBT. Đã đọc các phần lý thuyết chính của B8–12, đối chiếu map KNTT lớp 6. Ví dụ và bài tập mới tự biên soạn.  
 Q18_VERIFICATION_MODE: AUTHOR_SELF_VERIFIED (phạm vi tự kiểm nguồn, không phải independent review hoặc READY V2).  
-VERSION: 1.0.0
+VERSION: 1.0.1
+
+## Rà soát cuối lớp 6 theo Owner — 06/12/2026
+
+Đọc lại 5 bài và kiểm bố cục 4 tab, đủ nội dung chính; mở lại SGK NXB tập một trang 30–31, 39–40, 42. B8 bổ sung ký hiệu không chia hết và ước của 0; B10 bổ sung thuật ngữ ước nguyên tố và hình cây 84 = 4×21 = 2²×3×7, trang 42 đã đối chiếu (bài tập và đọc thêm sàng Eratosthenes). B11–12 gọi tên ƯCLN/BCNN ngay từ tình huống, tách khung khái niệm. Không sửa câu hỏi/đáp án/placement; cập nhật blob nguồn. Không nghiệm thu hiển thị trong lượt này.
 
 ## Nguồn duy nhất và khóa phiên bản
 
 | Tệp canonical | Git blob |
 |---|---|
-| THCS_G6_CHII_B08_CANONICAL.md | fd10e1baa80704c124cbcb5d52e82ace2eaf0e6c |
+| THCS_G6_CHII_B08_CANONICAL.md | afe73d53e2501be87b5a76b525bbfda4791262b6 |
 | THCS_G6_CHII_B09_CANONICAL.md | ebd941babd05a9177ae529aa35465f13ffb5fab6 |
-| THCS_G6_CHII_B10_CANONICAL.md | b018a36fc9283edc65b6ab196b313f28b34a3277 |
-| THCS_G6_CHII_B11_CANONICAL.md | e6b7933867a901dae27f18e78cf10690b74e3298 |
-| THCS_G6_CHII_B12_CANONICAL.md | e29959a417b9f2fd77fdce29994f29a209a00c29 |
-| THCS_G6_CHII_ITEMS.json | 17e7bec5c7725dbf1ceaec7cb97e33c49fbcdd5b |
+| THCS_G6_CHII_B10_CANONICAL.md | 20fb651bd5a9a42507dea5f3ebb3a92478a893c9 |
+| THCS_G6_CHII_B11_CANONICAL.md | fa0fe523b5634fbf0e1eb129c2652f17e161a0d7 |
+| THCS_G6_CHII_B12_CANONICAL.md | 5de9bab0913774c6b4d6ceb54ed2ee16e6831d1a |
+| THCS_G6_CHII_ITEMS.json | 6df7bbd5a046b8816c02a4affbfbb19c465a75d2 |
 | THCS_G6_CHII_PLACEMENTS.json | 19190c0cdd0aa69e9a0d2938c3c7e0ca887236d8 |
 
 11 ID cũ chỉ tham chiếu, không chép đề/key/rule/solution.

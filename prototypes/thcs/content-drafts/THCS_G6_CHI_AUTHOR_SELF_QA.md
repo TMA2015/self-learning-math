@@ -1,11 +1,15 @@
-# Toán 6 · Chương I — bàn giao nguồn biên soạn 1.0.0
+# Toán 6 · Chương I — bàn giao nguồn biên soạn 1.0.1
 
 AUTHOR_SELF_QA_RECEIPT — 06/12/2026  
 PHẠM VI: SGK KNTT lớp 6, Chương I, Bài 1–7; source candidate, chưa tích hợp.  
 CHUẨN: governance/SLM_CONTENT_STANDARD.md và governance/SLM_TECHNICAL_STANDARD.md trên main 69a6ae21c91bdc021fd695d9ecb8c1de0025e937; giữ các yêu cầu Q01–Q18 còn áp dụng.  
 S1_RECEIPT: SGK NXB GDVN tập một https://taphuan.nxbgd.vn/tap-huan/doc-sach/sgk-toan-6-tap-mot.4699854777 ; đối chiếu tr.5–11,13–20,22–26 theo #1169; tr.12/21 chưa truy xuất, là trang bài tập/luyện tập; không nhận đã đọc SBT. Không sao chép đề SGK/SBT.
 Q18_VERIFICATION_MODE: AUTHOR_SELF_VERIFIED (phạm vi học liệu nguồn đã tự kiểm, không phải independent review hoặc READY V2).
-VERSION: 1.0.0
+VERSION: 1.0.1
+
+## Rà soát cuối lớp 6 theo Owner — 06/12/2026
+
+Đọc lại 7 bài/4 tab, mạch và phát biểu, công thức/điều kiện theo nguồn đã đối chiếu. Kiểm lại trang SGK 11 (La Mã), 13–14 (thứ tự), 19–20 (phép tính/luyện tập), 22–23 (lũy thừa). Trang 12/21 chưa mở được, chỉ thuộc phần bài tập/luyện tập giữa bài, không coi đã đọc. B5 bổ sung tính phân phối với hiệu trong N (b ≥ c), minh họa 21×49=1029; B6 đưa công thức nhân/chia vào đúng khung công thức. Giữ các bài tập và placement, cập nhật blob nguồn. Không thay nghiệm thu cũ; chưa nghiệm thu hiển thị.
 
 ## Nguồn duy nhất và khóa phiên bản
 
@@ -15,10 +19,10 @@ VERSION: 1.0.0
 | THCS_G6_CHI_B02_CANONICAL.md | 8009a0376f6cb17e1133aaaad091f2de54fb2925 |
 | THCS_G6_CHI_B03_CANONICAL.md | 1141e547e7aeb4cabed47048d8f8a1073c7bfc7c |
 | THCS_G6_CHI_B04_CANONICAL.md | 992c18a3d7280df3e55ad13d351b0174e080801d |
-| THCS_G6_CHI_B05_CANONICAL.md | 6724d33196a80f934998db854e746abeb4224544 |
-| THCS_G6_CHI_B06_CANONICAL.md | fc7129c5ebba29454b99533ae5f0e219ba79d8ee |
+| THCS_G6_CHI_B05_CANONICAL.md | da4eb3f9614bf3ef26c2461c5bf50b0cf0ff61bf |
+| THCS_G6_CHI_B06_CANONICAL.md | 7ecf32618bb240391cc3ebc3982a789fcb5e1571 |
 | THCS_G6_CHI_B07_CANONICAL.md | 16de892eba18c14dcb6f98f303f98df6ceacf4a5 |
-| THCS_G6_CHI_ITEMS.json | 01e3c922179ac9299a11b92f9cd457fb4f584df1 |
+| THCS_G6_CHI_ITEMS.json | fb1394ced94610a802bf71a24913b46ac512364f |
 | THCS_G6_CHI_PLACEMENTS.json | 93272c84ca08e239be0861aaad2895074ed19d90 |
 
 18 ID cũ chỉ tham chiếu nguồn, không chép đề/key/rule/solution. 

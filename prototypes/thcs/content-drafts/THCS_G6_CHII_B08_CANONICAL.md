@@ -10,7 +10,7 @@
 
     Có 28 tấm thẻ để xếp vào các túi, mỗi túi 4 tấm. Vì \(28=4\cdot7\), ta xếp được 7 túi đầy. Nếu có 30 tấm, sau khi xếp 7 túi còn 2 tấm, nên 30 không chia hết cho 4.
 
-    Ta có thể nhận biết quan hệ này bằng phép nhân: tìm xem số cần chia có bằng số chia nhân với một số tự nhiên hay không.
+    Ta viết \(28\mathrel{\vdots}4\) để nói 28 chia hết cho 4; \(30\mathrel{\not\vdots}4\) để nói 30 không chia hết cho 4. Ta có thể nhận biết quan hệ này bằng phép nhân: tìm xem số cần chia có bằng số chia nhân với một số tự nhiên hay không.
 
     **Vận dụng trên giấy.** Có 42 viên bi. Mỗi hộp đựng 6 viên. Có đóng hết số bi mà không thừa không?
 
@@ -38,7 +38,7 @@
 
     ### 2.1. Quan hệ chia hết
 
-    Với \(a,b\in\mathbb N\), \(b\ne0\), nếu tồn tại \(k\in\mathbb N\) sao cho \(a=bk\), ta nói \(a\) chia hết cho \(b\). SGK dùng kí hiệu \(a\mathrel{\vdots}b\).
+    Với \(a,b\in\mathbb N\), \(b\ne0\), nếu tồn tại \(k\in\mathbb N\) sao cho \(a=bk\), ta nói \(a\) chia hết cho \(b\). SGK dùng kí hiệu \(a\mathrel{\vdots}b\). Nếu a không chia hết cho b, viết \(a\mathrel{\not\vdots}b\). Ví dụ \(15\mathrel{\vdots}3\), nhưng \(16\mathrel{\not\vdots}3\).
 
     <div class="thpt-r4-knowledge-conclusion" role="note"><strong>Nhận biết:</strong> Phép chia cho số khác 0 có số dư bằng 0 thì chia hết; số dư khác 0 thì không chia hết.</div>
 
@@ -55,7 +55,7 @@
     | Ước của 16 | \(\{1;2;4;8;16\}\) |
     | Bội của 7 | \(\{0;7;14;21;\ldots\}\) |
 
-    Số 0 là bội của mọi số tự nhiên khác 0; không thực hiện phép chia cho 0.
+    Số 1 là ước của mọi số tự nhiên. Mọi số tự nhiên khác 0 đều là ước của 0, và 0 là bội của chúng. Không thực hiện phép chia cho 0.
 
     ### 2.3. Tính chất chia hết của tổng và hiệu
 

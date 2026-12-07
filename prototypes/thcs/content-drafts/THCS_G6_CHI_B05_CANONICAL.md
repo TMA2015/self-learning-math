@@ -12,7 +12,7 @@
 
     Nếu đổi cách nhìn thành 8 cột, mỗi cột 6 bạn, số bạn vẫn là 48. Điều đó giải thích vì sao đổi chỗ hai thừa số không làm thay đổi tích.
 
-    Để tính \(25\cdot16\), ta nhận thấy \(16=4\cdot4\). Nhóm \(25\cdot4=100\) trước rồi nhân 4, được 400. Ta cũng có thể tách \(16=10+6\), tính \(25\cdot10+25\cdot6=250+150=400\). Hai cách đều dựa trên tính chất của phép nhân.
+    Để tính \(25\cdot16\), ta nhận thấy \(16=4\cdot4\). Nhóm \(25\cdot4=100\) trước rồi nhân 4, được 400. Ta cũng có thể tách \(16=10+6\), tính \(25\cdot10+25\cdot6=250+150=400\). Hai cách đều dựa trên tính chất của phép nhân. Nếu một thừa số gần số tròn chục, ta cũng có thể tách thành hiệu: \(21\cdot49=21\cdot(50-1)=1050-21=1029\). Hãy nghĩ đến 50 nhóm rồi bớt một nhóm.
 
     **Vận dụng trên giấy.** Một trường có 12 lớp, mỗi lớp mua 25 quyển vở. Tính tổng số vở bằng cách nhóm thuận tiện.
 
@@ -47,6 +47,8 @@
     Khi các thừa số đều viết bằng chữ, hoặc chỉ có một thừa số viết bằng số, có thể bỏ dấu nhân: \(a\cdot b=ab,\ 3\cdot m=3m\).
 
     <div class="thpt-r4-knowledge-conclusion" role="note"><strong>Tính chất của phép nhân:</strong> Với \(a,b,c\in\mathbb N\), giao hoán \(ab=ba\); kết hợp \((ab)c=a(bc)\); phân phối đối với phép cộng \(a(b+c)=ab+ac\).</div>
+
+    Với \(b\ge c\), có thể dùng \(a(b-c)=ab-ac\) để tính thuận tiện; điều kiện này giữ các phép trừ trong tập số tự nhiên.
 
     Ta có \(a\cdot1=1\cdot a=a\) và \(a\cdot0=0\cdot a=0\). Nhờ tính kết hợp, viết tích ba thừa số gọn thành \(abc\).
 

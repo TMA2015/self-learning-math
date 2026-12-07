@@ -10,7 +10,7 @@
 
     Một người có 30 quả cam và 42 quả quýt, muốn chia hết vào các túi giống nhau, mỗi túi có số cam như nhau và số quýt như nhau. Số túi phải là ước của cả 30 và 42.
 
-    Các ước chung là \(1;2;3;6\). Muốn nhiều túi nhất, chọn 6. Mỗi túi có \(30:6=5\) quả cam và \(42:6=7\) quả quýt.
+    Các ước chung là \(1;2;3;6\). Muốn nhiều túi nhất, chọn 6. Số 6 được gọi là ước chung lớn nhất (ƯCLN) của 30 và 42. Mỗi túi có \(30:6=5\) quả cam và \(42:6=7\) quả quýt.
 
     ### 1.2. Vì sao chọn số mũ nhỏ nhất?
 
@@ -30,7 +30,11 @@
 
     ### 2.1. Ước chung và ƯCLN
 
-    Trong bài này xét các số tự nhiên khác 0. Ước chung là số nằm trong tập ước của từng số đã cho. Kí hiệu \(\text{ƯC}(a,b)\) chỉ tập các ước chung, \(\text{ƯCLN}(a,b)\) chỉ số lớn nhất trong tập đó. Với ba số, yêu cầu ước của cả ba.
+    Trong bài này xét các số tự nhiên khác 0.
+
+    <div class="thpt-r4-knowledge-conclusion" role="note"><strong>Khái niệm:</strong> Ước chung là số nằm trong tập ước của từng số đã cho. Ước chung lớn nhất là số lớn nhất trong các ước chung.</div>
+
+    Kí hiệu \(\text{ƯC}(a,b)\) chỉ tập các ước chung, \(\text{ƯCLN}(a,b)\) chỉ số lớn nhất trong tập đó. Với ba số, yêu cầu ước của cả ba.
 
     Nếu số nhỏ nhất là ước của tất cả số còn lại, nó chính là ƯCLN. Khi có số 1, ƯCLN bằng 1.
 

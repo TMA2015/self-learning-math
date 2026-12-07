@@ -5,11 +5,11 @@ LEARNING_PATH: SGK_CHAPTER
 RELEASE_SCOPE: FULL_LEARNING_PATH
 HANDOFF_PROTOCOL: THPT-TWO-LANE-V2
 ACADEMIC_SOURCE_FORMAT: MULTI_BLOB_SGK
-SOURCE_COMMIT: 85a744fe252630c93c1b88875613969d069fb16c
+SOURCE_COMMIT: e891354f270f04a679815abc38f0d9a156b9e794
 ACADEMIC_SOURCE_PATH: prototypes/thcs/content-drafts/THCS_G6_CHII_AUTHOR_SELF_QA.md
-ACADEMIC_SOURCE_BLOB: 17525edb337e6e50b0a29de8b6cfb982f9c63a0f
+ACADEMIC_SOURCE_BLOB: bcdfd28f656d23e15fca4cb06546a1aa2d0dc3c6
 REVIEW_RECEIPT_PATH: prototypes/thcs/content-drafts/THCS_G6_CHII_AUTHOR_SELF_QA.md
-REVIEW_RECEIPT_BLOB: 17525edb337e6e50b0a29de8b6cfb982f9c63a0f
+REVIEW_RECEIPT_BLOB: bcdfd28f656d23e15fca4cb06546a1aa2d0dc3c6
 STANDARD_ID: SLM-THPT-QUALITY-ONE
 STANDARD_VERSION: 3.2.0
 QUALITY_EVIDENCE_SECTION: QUALITY_Q01_Q18_EVIDENCE
@@ -22,7 +22,7 @@ BLOCKERS: NONE
 ACADEMIC_VERDICT: SELF_VERIFIED
 PEDAGOGICAL_VERDICT: SELF_VERIFIED
 
-Source index và receipt là cùng một tệp đã ký, không tự chứa SHA của chính nó. Handoff này nối bằng chứng đã có với V2; không phải vòng review khác. SOURCE_COMMIT 85a744fe252630c93c1b88875613969d069fb16c chứa đúng index và toàn bộ blob con. Metadata outcome là khóa Bài + skill mục tiêu từ placement, không thêm skill/định danh Mastery mới. Mode lịch sử CLIENT_SELF_CHECK_NO_MASTERY chỉ là nhãn tương thích; kết quả chấm thật được ghi nhận theo quyết định Owner 28/11 và chuẩn SLM hiện hành.
+Source index và receipt là cùng một tệp đã ký, không tự chứa SHA của chính nó. Handoff này nối bằng chứng đã có với V2; không phải vòng review khác. SOURCE_COMMIT e891354f270f04a679815abc38f0d9a156b9e794 chứa đúng index và toàn bộ blob con. Metadata outcome là khóa Bài + skill mục tiêu từ placement, không thêm skill/định danh Mastery mới. Mode lịch sử CLIENT_SELF_CHECK_NO_MASTERY chỉ là nhãn tương thích; kết quả chấm thật được ghi nhận theo quyết định Owner 28/11 và chuẩn SLM hiện hành.
 
 ## S1_SGK_SBT_SOURCE
 SGK trang in 29–53; trang 42 đã mở bổ sung. SBT tr.30,33,35,38,41,44–46 (kiến thức/kỹ năng đầu bài và ôn chương). Đối chiếu bổ sung ngày 06/12 theo #1170 comment 7457156550; không tuyên bố đọc toàn bộ bài hoặc lời giải SBT; giữ nguồn riêng tư ngoài repo. Ước/bội, chia hết, dấu hiệu 2/3/5/9, nguyên tố/hợp số, ƯCLN, BCNN, rút gọn, quy đồng/cộng trừ phân số.
@@ -124,13 +124,13 @@ D1: Ước/bội, chia hết, dấu hiệu 2/3/5/9, nguyên tố/hợp số, ƯC
 B8 chia thẻ vào túi; B9 giá trị chữ số cuối và tổng; B10 chia bánh/tách thừa số; B11 chia túi đều; B12 hai chu kì. Tiền đề và điều kiện trong 1.x/2.x. B8 bảng ước/bội, B9 bảng điều kiện, B10 bảng phân tích cột, B12 bảng chọn ƯCLN/BCNN. B8 cặp ước/tổng/hiệu; B9 điền chữ số; B10 phân tích cây/cột; B11 rút gọn; B12 quy đồng/cộng trừ. Vận dụng và Đối chiếu tự chọn, lỗi thường gặp kèm cách sửa; không áp pre-Core bắt buộc.
 
 ## DELTA_LEDGER
-Đã sửa cách chứng minh 23 nguyên tố và điều kiện độ dài nguyên ở bài cắt dây trước source lock. Lần này chỉ đóng gói metadata và bổ sung S1 đã kiểm; toàn bộ Markdown, item, placement và nguồn legacy giữ nguyên SHA. Không làm mới PASS độc lập.
+Đã sửa cách chứng minh 23 nguyên tố và điều kiện độ dài nguyên ở bài cắt dây trước source lock. B08/B10/B11/B12 đã rà soát cuối lớp 6: ký hiệu/ước của 0, cây thừa số, diễn giải ƯCLN/BCNN. Dùng nguồn cuối đã tự kiểm, giữ 53 item mới nguyên nội dung/ID/version, chỉ đổi source.blob; placement và nguồn legacy không đổi. Bằng chứng S1 bổ sung từ #1170 vẫn giữ; source receipt không thay thế bằng chứng đó. Run preview cũ chỉ là lịch sử, candidate này chưa kiểm browser/CI. Không làm mới PASS độc lập.
 
 ## PRIVATE_RD1_CUSTODY_METADATA
 RD1_PRIVATE_COUNT = 0; không có source hoặc đề private trong gói. Public SGK chapter self-check không nhận độc lập, chỉ chấm sau nộp toàn lượt; không Tutor/hint trước nộp. Written tự đối chiếu không ghi điểm giả. RELEASE_AUTHORIZATION: NO là ranh giới của gói tác giả.
 
 ## REVIEW_SOURCE_RECEIPT
-prototypes/thcs/content-drafts/THCS_G6_CHII_AUTHOR_SELF_QA.md — Git blob 17525edb337e6e50b0a29de8b6cfb982f9c63a0f. AUTHOR_SELF_QA_RECEIPT và SOURCE INDEX một tệp; Q18 tự kiểm đúng phiên bản. Bổ sung S1 tại #1170 comment 7457156550, không đổi nguồn toán. Không tuyên bố Academic/PED độc lập.
+prototypes/thcs/content-drafts/THCS_G6_CHII_AUTHOR_SELF_QA.md — Git blob bcdfd28f656d23e15fca4cb06546a1aa2d0dc3c6. AUTHOR_SELF_QA_RECEIPT và SOURCE INDEX một tệp; Q18 tự kiểm đúng phiên bản. Bổ sung S1 tại #1170 comment 7457156550, không đổi nguồn toán. Không tuyên bố Academic/PED độc lập.
 
 ## AUTHOR_SIGNOFF
 ChatGPT tác giả xác nhận bằng chứng tự kiểm trong receipt đã khóa; không mạo danh reviewer độc lập, không cấp quyền merge/deploy. P0/P1 học thuật đã phát hiện còn mở theo receipt bằng 0. Gate R/AP/P vẫn riêng biệt.
@@ -157,4 +157,4 @@ Chuẩn tương thích THPT_UNIFIED_LEARNING_CONTENT_STANDARD_v1.0_20261102.md v
 | Q15 | 33 ID canonical, 48 placement. | Không nhân câu; giữ nguyên legacy source blob và ID; skill mục tiêu không tự cấp Mastery. | Receipt CANONICAL_Q15 và ITEM_OUTCOME_MATRIX. | Source lock/unique/score dedup PASS. |
 | Q16 | 10 câu Tự kiểm tra công khai, không private RD1. | Nộp toàn lượt mới chấm; Written tự đối chiếu; không nhận độc lập. | Receipt ASSESSMENT_Q16; public custody bên dưới. | Run 47647056590: protected END, no hint/Tutor, dedup. |
 | Q17 | Bài 8–12, bốn tab + Core/Luyện tập/Written/Tự kiểm tra. | Hành trình SGK tự đủ; không mượn PASS của CĐ. | Receipt và chapter projection; nhánh CĐ không đổi. | Run 47647056590: cả hai chương, điều hướng/luồng thật. |
-| Q18 | AUTHOR_SELF_VERIFIED; 17525edb337e6e50b0a29de8b6cfb982f9c63a0f. | Đã sửa cách chứng minh 23 nguyên tố và điều kiện độ dài nguyên ở bài cắt dây trước source lock. | Receipt nguồn gốc và bổ sung S1 #1170; không nhận reviewer độc lập. | V2 khóa exact source index và mọi blob con; R/P tách riêng. |
+| Q18 | AUTHOR_SELF_VERIFIED; bcdfd28f656d23e15fca4cb06546a1aa2d0dc3c6. | Đã sửa cách chứng minh 23 nguyên tố và điều kiện độ dài nguyên ở bài cắt dây trước source lock. | Receipt nguồn gốc và bổ sung S1 #1170; không nhận reviewer độc lập. | V2 khóa exact source index và mọi blob con; R/P tách riêng. |

@@ -18,7 +18,11 @@
 
     ### 1.2. Tách một số thành các thừa số nguyên tố
 
-    Từ \(84=4\cdot21\), tách tiếp 4 thành \(2\cdot2\) và 21 thành \(3\cdot7\). Khi mọi thừa số đều nguyên tố, ta dừng.
+    Từ \(84=4\cdot21\), tách tiếp 4 thành \(2\cdot2\) và 21 thành \(3\cdot7\). Khi mọi thừa số đều nguyên tố, ta dừng. Sơ đồ cây giúp em theo dõi những số còn cần tách:
+
+    <svg viewBox="0 0 280 174" role="img" aria-label="Sơ đồ cây: 84 tách thành 4 và 21; 4 tách thành 2 và 2; 21 tách thành 3 và 7" style="display:block;width:100%;max-width:280px;height:auto;margin:12px auto" xmlns="http://www.w3.org/2000/svg"><g font-family="Arial,Helvetica,sans-serif" font-size="13" text-anchor="middle" fill="currentColor"><path d="M140 35L70 69M140 35L210 69M70 96L38 128M70 96L102 128M210 96L178 128M210 96L242 128" fill="none" stroke="currentColor" stroke-width="1.2"/><g fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="140" cy="21" r="14"/><circle cx="70" cy="82" r="14"/><circle cx="210" cy="82" r="14"/></g><g fill="#3b82f6" fill-opacity=".13" stroke="currentColor" stroke-width="1.4"><circle cx="38" cy="142" r="14"/><circle cx="102" cy="142" r="14"/><circle cx="178" cy="142" r="14"/><circle cx="242" cy="142" r="14"/></g><text x="140" y="26">84</text><text x="70" y="87">4</text><text x="210" y="87">21</text><text x="38" y="147">2</text><text x="102" y="147">2</text><text x="178" y="147">3</text><text x="242" y="147">7</text></g></svg>
+
+    Các số trong vòng tròn tô nhạt là số nguyên tố, không cần tách tiếp.
 
     \[
     84=2^2\cdot3\cdot7.
@@ -36,7 +40,7 @@
 
     ### 2.2. Phân tích ra thừa số nguyên tố
 
-    Mọi hợp số đều viết được dưới dạng tích những số nguyên tố. Phân tích một số nguyên tố cho kết quả là chính số đó. Viết các thừa số theo thứ tự tăng dần, gộp thừa số trùng bằng lũy thừa. Kết quả không phụ thuộc cách tách.
+    Ước nguyên tố của một số là ước của số đó đồng thời là số nguyên tố. Ví dụ 2 và 3 là các ước nguyên tố của 12. Mọi hợp số đều viết được dưới dạng tích những số nguyên tố. Phân tích một số nguyên tố cho kết quả là chính số đó. Viết các thừa số theo thứ tự tăng dần, gộp thừa số trùng bằng lũy thừa. Kết quả không phụ thuộc cách tách.
 
     ### 2.3. Hai phương pháp phân tích
 
@@ -100,4 +104,4 @@
 
 *Nguồn kiến thức: SGK Toán 6 Kết nối tri thức với cuộc sống, tập một, Bài 10.*
 
-<!-- AUTHORING SOURCE: NXB GDVN, https://taphuan.nxbgd.vn/tap-huan/doc-sach/sgk-toan-6-tap-mot.4699854777 ; trang in 38–41 (trang 42 chưa truy cập được); đọc trực tiếp 06/12/2026. Ví dụ và vận dụng trên giấy tự biên soạn; chưa tích hợp. -->
+<!-- AUTHORING SOURCE: NXB GDVN, https://taphuan.nxbgd.vn/tap-huan/doc-sach/sgk-toan-6-tap-mot.4699854777 ; trang in 38–42; đọc trực tiếp 06/12/2026. Ví dụ và vận dụng trên giấy tự biên soạn; chưa tích hợp. -->
