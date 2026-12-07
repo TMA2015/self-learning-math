@@ -13,13 +13,17 @@
 
 ## Khóa nguồn
 
-- THCS_G7_CHVI_B20_CANONICAL.md: `14460c74b9f6dd98099f944929d8c309cb8df697`
+- THCS_G7_CHVI_B20_CANONICAL.md: `8b8838ea2212d7eb87189c315acc8eaad9fe884e`
 - THCS_G7_CHVI_B21_CANONICAL.md: `f25ad74c01c2b1f3396f867e87720564e7ce04bd`
 - THCS_G7_CHVI_B22_CANONICAL.md: `0e0a3f68535485aecabb1d70a0e34dbf9920b207`
 - THCS_G7_CHVI_B23_CANONICAL.md: `99bd8a77236f3721f3f6bdaa0ef093b2724b362a`
-- THCS_G7_CHVI_ITEMS.json: `e6272a58919f1ac56420c686597221afef3468f8`
+- THCS_G7_CHVI_ITEMS.json: `99e68903f9d516be1cd0cacec9a0f6d401187456`
 - THCS_G7_CHVI_PLACEMENTS.json: `daa3d6a77cb8bcf4ad98c635070616a9e1cbb850`
 - CĐ03 micro: docs/assets/data/practice/03-ti-le-ti-le-thuc-micro-v1.json — `303dc424e94db8de6271aaef279d8f8d07fa088a`; reuse RAT03MICRO_004–019.
 
 ## Rà soát cuối lớp 7 — #1183 (07/12/2026)
 B22-W01 nêu rõ giả thiết lưu lượng như nhau và nước không tràn/thoát; kết quả giữ nguyên. Item THCS-G7-CHVI-B22-W01 nâng 1.0.1; giữ ID, đáp án, rubric và placement.
+
+## Rà soát hình THCS — Issue #1206
+
+- B20: hai đường nét đứt chỉ tích chéo đè dấu bằng; chia mỗi đường tại khoảng giữa x146–174, giữ phương nối chéo, phân số và đẳng thức. Render Chromium trước/sau trên nền sáng/tối, vùng 350px trong viewport 390, FNV 29a2b2c7→6477647d. B20 hình khung ảnh, B21, B23 giữ nguyên sau kiểm trực quan; không đổi toán, nội dung, ID/version/placement/đáp án. Cập nhật 6 source.blob B20. Không phải kiểm website tích hợp.

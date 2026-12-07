@@ -13,9 +13,9 @@
 
 ## Khóa nguồn
 
-- THCS_G7_CHX_B36_CANONICAL.md: `4bc883159b507751b35bcae02768e019dde7f78e`
-- THCS_G7_CHX_B37_CANONICAL.md: `2013ee17baab6a68d86b8699e2f5e250aa6e8140`
-- THCS_G7_CHX_ITEMS.json: `04136a8b1297b4a18ff451914c3a59f61d4b7faa`
+- THCS_G7_CHX_B36_CANONICAL.md: `8e5455fd0d086e720a57aa500037d8c14bbed93a`
+- THCS_G7_CHX_B37_CANONICAL.md: `792aaa02848b63762b1ba1b63b045fe6b0d463d6`
+- THCS_G7_CHX_ITEMS.json: `b5b47a17250e710aa69c5888cba32a09206394cc`
 - THCS_G7_CHX_PLACEMENTS.json: `79a2a20db8a81386b4c096313cc7ca36e08beef7`
 - CĐ20 micro: docs/assets/data/practice/20-hinh-hoc-tong-hop-micro-v1.json — `efaa4bff821023700381edee0168b294c2d3ea05`; reuse GEO20MICRO_004–006,022–026.
 
@@ -23,3 +23,7 @@
 ## Rà soát cuối lớp 7 — #1183 (07/12/2026)
 B37 đặt đúng tiêu đề diện tích bạt hai mái (không phải toàn bộ Sxq), bổ sung yêu cầu tính Sxq/Stp/V trong ví dụ 3.4.
 Giữ ID, đáp án, rubric, placement; cập nhật khóa nguồn; item đổi nội dung: không.
+
+## Rà soát hình THCS — Issue #1206
+
+- B36–37: kiểm trực quan 10 SVG nguồn trong Chromium trên nền sáng/tối, vùng 350px, viewport 390. Dời nhãn B′ của hình hộp và hình lập phương, C của lăng trụ tam giác, D và B′ của lăng trụ tứ giác khỏi cạnh/đường khuất. Giữ nguyên mọi đường vẽ, dữ kiện, nội dung, đáp án/ID/version/placement. Render lại 4 hình: FNV 89ef81dc→ad5b291e, b4d9889e→d0052db7, 166f2792→890b40d8, 5a523e78→7999b367. Giữ 6 hình khai triển/mô hình còn lại; cập nhật 21 source.blob B36/B37; không phải kiểm site tích hợp.
