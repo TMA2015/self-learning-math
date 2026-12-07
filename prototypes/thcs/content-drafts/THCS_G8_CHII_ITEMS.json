@@ -1,0 +1,1451 @@
+[
+  {
+    "item_id": "THCS-G8-CHII-B06-C01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Đẳng thức nào đúng với mọi x?",
+    "options": [
+      {
+        "id": "A",
+        "text": "x+2=0"
+      },
+      {
+        "id": "B",
+        "text": "3(x−2)=3x−6"
+      },
+      {
+        "id": "C",
+        "text": "(x+1)²=x²+1"
+      },
+      {
+        "id": "D",
+        "text": "2x=x"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Dùng phân phối hoặc tìm một phản ví dụ."
+    ],
+    "worked_solution": "3(x−2)=3x−6 theo phân phối, đúng với mọi x. Các lựa chọn khác không đúng với mọi x.",
+    "skill_ids": [
+      "nhan-dang-hdt"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHII_B06_CANONICAL.md",
+      "blob": "73e4b9a0d4cf908a141498208add480590243136",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 6, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHII-B06-C02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Viết 49a²−b² thành tích.",
+    "options": [
+      {
+        "id": "A",
+        "text": "(49a−b)(a+b)"
+      },
+      {
+        "id": "B",
+        "text": "(7a−b)²"
+      },
+      {
+        "id": "C",
+        "text": "(7a+b)²"
+      },
+      {
+        "id": "D",
+        "text": "(7a−b)(7a+b)"
+      }
+    ],
+    "answer_key": "D",
+    "hints": [
+      "49a²=(7a)²."
+    ],
+    "worked_solution": "A=7a, B=b; A²−B²=(A−B)(A+B).",
+    "skill_ids": [
+      "hieu-hai-binh-phuong"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHII_B06_CANONICAL.md",
+      "blob": "73e4b9a0d4cf908a141498208add480590243136",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "D"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 6, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHII-B06-P01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Khai triển (2x+5y)².",
+    "options": [
+      {
+        "id": "A",
+        "text": "4x²+20xy+25y²"
+      },
+      {
+        "id": "B",
+        "text": "4x²+10xy+25y²"
+      },
+      {
+        "id": "C",
+        "text": "2x²+20xy+5y²"
+      },
+      {
+        "id": "D",
+        "text": "4x²+25y²"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "Hạng tử giữa là 2·2x·5y."
+    ],
+    "worked_solution": "(2x)²+2·2x·5y+(5y)²=4x²+20xy+25y².",
+    "skill_ids": [
+      "binh-phuong-tong"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHII_B06_CANONICAL.md",
+      "blob": "73e4b9a0d4cf908a141498208add480590243136",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 6, mục 2.3; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHII-B06-P02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Tìm k để 16x²+kxy+9y²=(4x−3y)² là hằng đẳng thức.",
+    "options": [
+      {
+        "id": "A",
+        "text": "24"
+      },
+      {
+        "id": "B",
+        "text": "−12"
+      },
+      {
+        "id": "C",
+        "text": "−24"
+      },
+      {
+        "id": "D",
+        "text": "12"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Hệ số giữa bằng −2·4·3."
+    ],
+    "worked_solution": "Khai triển vế phải: 16x²−24xy+9y²; k=−24.",
+    "skill_ids": [
+      "binh-phuong-hoan-chinh"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHII_B06_CANONICAL.md",
+      "blob": "73e4b9a0d4cf908a141498208add480590243136",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 6, mục 2.3; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHII-B06-P03",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Tính nhanh 74·66.",
+    "options": [
+      {
+        "id": "A",
+        "text": "4900"
+      },
+      {
+        "id": "B",
+        "text": "4864"
+      },
+      {
+        "id": "C",
+        "text": "4916"
+      },
+      {
+        "id": "D",
+        "text": "4884"
+      }
+    ],
+    "answer_key": "D",
+    "hints": [
+      "Viết (70+4)(70−4)."
+    ],
+    "worked_solution": "70²−4²=4900−16=4884.",
+    "skill_ids": [
+      "tinh-nhanh-hdt"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHII_B06_CANONICAL.md",
+      "blob": "73e4b9a0d4cf908a141498208add480590243136",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "D"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 6, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHII-B06-P04",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Rút gọn (3x+2)²−(3x−2)².",
+    "options": [
+      {
+        "id": "A",
+        "text": "12x"
+      },
+      {
+        "id": "B",
+        "text": "24x"
+      },
+      {
+        "id": "C",
+        "text": "0"
+      },
+      {
+        "id": "D",
+        "text": "18x²+8"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Dùng hiệu hai bình phương với A=3x+2, B=3x−2."
+    ],
+    "worked_solution": "(A−B)(A+B)=4·6x=24x.",
+    "skill_ids": [
+      "rut-gon-hdt"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHII_B06_CANONICAL.md",
+      "blob": "73e4b9a0d4cf908a141498208add480590243136",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 6, mục 2.3; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHII-B06-W01",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Cho P=4x²−16x+19. (a) Viết P dưới dạng bình phương của một hiệu cộng một số. (b) Chứng minh P≥3 và tìm x để P=3. (c) Tính P tại x=5.",
+    "answer_key": "P=(2x−4)²+3; P≥3, bằng 3 khi x=2; P(5)=39.",
+    "worked_solution": "(2x−4)²=4x²−16x+16. Do đó P=(2x−4)²+3. Bình phương không âm, dấu bằng khi 2x−4=0, tức x=2. Thay x=5: (10−4)²+3=39.",
+    "rubric": [
+      {
+        "criterion": "Nhận đúng bình phương.",
+        "points": 1
+      },
+      {
+        "criterion": "Chứng minh bất đẳng thức.",
+        "points": 1
+      },
+      {
+        "criterion": "Tìm điều kiện dấu bằng.",
+        "points": 1
+      },
+      {
+        "criterion": "Tính giá trị đúng.",
+        "points": 1
+      }
+    ],
+    "rubric_total": 4,
+    "skill_ids": [
+      "binh-phuong-hoan-chinh",
+      "rut-gon-hdt"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHII_B06_CANONICAL.md",
+      "blob": "73e4b9a0d4cf908a141498208add480590243136",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHII"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 6; chấp nhận cách giải tương đương đúng; rubric chỉ để tự đối chiếu."
+  },
+  {
+    "item_id": "THCS-G8-CHII-B07-C01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Hạng tử chứa a²b trong khai triển (a+b)³ là gì?",
+    "options": [
+      {
+        "id": "A",
+        "text": "a²b"
+      },
+      {
+        "id": "B",
+        "text": "2a²b"
+      },
+      {
+        "id": "C",
+        "text": "3a²b"
+      },
+      {
+        "id": "D",
+        "text": "3ab²"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Nhớ hệ số 1,3,3,1."
+    ],
+    "worked_solution": "Công thức a³+3a²b+3ab²+b³ có hạng tử 3a²b.",
+    "skill_ids": [
+      "lap-phuong-tong"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHII_B07_CANONICAL.md",
+      "blob": "c6cfbb6698e49f5be673b60f3d8ed8247889d7fe",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 7, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHII-B07-C02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Trong khai triển (a−b)³, hạng tử chứa ab² là gì?",
+    "options": [
+      {
+        "id": "A",
+        "text": "3ab²"
+      },
+      {
+        "id": "B",
+        "text": "−3ab²"
+      },
+      {
+        "id": "C",
+        "text": "ab²"
+      },
+      {
+        "id": "D",
+        "text": "−ab²"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "(-b)²=b²."
+    ],
+    "worked_solution": "Hạng tử thứ ba là 3a(−b)²=3ab².",
+    "skill_ids": [
+      "lap-phuong-hieu"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHII_B07_CANONICAL.md",
+      "blob": "c6cfbb6698e49f5be673b60f3d8ed8247889d7fe",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 7, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHII-B07-P01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Khai triển (2a+3b)³.",
+    "options": [
+      {
+        "id": "A",
+        "text": "8a³+18a²b+54ab²+27b³"
+      },
+      {
+        "id": "B",
+        "text": "8a³+36a²b+54ab²+27b³"
+      },
+      {
+        "id": "C",
+        "text": "8a³+36a²b+18ab²+27b³"
+      },
+      {
+        "id": "D",
+        "text": "8a³+27b³"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Thay A=2a, B=3b; bình phương và lập phương cả hệ số."
+    ],
+    "worked_solution": "A³=8a³; 3A²B=36a²b; 3AB²=54ab²; B³=27b³.",
+    "skill_ids": [
+      "lap-phuong-tong"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHII_B07_CANONICAL.md",
+      "blob": "c6cfbb6698e49f5be673b60f3d8ed8247889d7fe",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 7, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHII-B07-P02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Viết 27x³−27x²y+9xy²−y³ dưới dạng lập phương.",
+    "options": [
+      {
+        "id": "A",
+        "text": "(3x+y)³"
+      },
+      {
+        "id": "B",
+        "text": "(x−3y)³"
+      },
+      {
+        "id": "C",
+        "text": "(3x−3y)³"
+      },
+      {
+        "id": "D",
+        "text": "(3x−y)³"
+      }
+    ],
+    "answer_key": "D",
+    "hints": [
+      "Hai lập phương đầu cuối là (3x)³ và y³; kiểm hai hạng tử giữa."
+    ],
+    "worked_solution": "−3(3x)²y=−27x²y; 3(3x)y²=9xy²; đúng mẫu lập phương hiệu.",
+    "skill_ids": [
+      "nhan-dang-lap-phuong"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHII_B07_CANONICAL.md",
+      "blob": "c6cfbb6698e49f5be673b60f3d8ed8247889d7fe",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "D"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 7, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHII-B07-P03",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Tính 19³ bằng hằng đẳng thức.",
+    "options": [
+      {
+        "id": "A",
+        "text": "6859"
+      },
+      {
+        "id": "B",
+        "text": "6799"
+      },
+      {
+        "id": "C",
+        "text": "6919"
+      },
+      {
+        "id": "D",
+        "text": "8001"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "Viết (20−1)³."
+    ],
+    "worked_solution": "8000−1200+60−1=6859.",
+    "skill_ids": [
+      "tinh-nhanh-hdt"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHII_B07_CANONICAL.md",
+      "blob": "c6cfbb6698e49f5be673b60f3d8ed8247889d7fe",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 7, mục 2.3; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHII-B07-P04",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Rút gọn (x+2)³−(x−2)³.",
+    "options": [
+      {
+        "id": "A",
+        "text": "12x²"
+      },
+      {
+        "id": "B",
+        "text": "16"
+      },
+      {
+        "id": "C",
+        "text": "12x²+16"
+      },
+      {
+        "id": "D",
+        "text": "24x"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Khai triển cả hai, đổi dấu toàn bộ lập phương thứ hai."
+    ],
+    "worked_solution": "Khai triển: x³+6x²+12x+8−(x³−6x²+12x−8)=12x²+16.",
+    "skill_ids": [
+      "rut-gon-hdt"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHII_B07_CANONICAL.md",
+      "blob": "c6cfbb6698e49f5be673b60f3d8ed8247889d7fe",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 7, mục 2.3; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHII-B07-W01",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Cho P=(2x+1)³+(2x−1)³. (a) Khai triển hai lập phương. (b) Thu gọn P. (c) Tính P tại x=−1.",
+    "answer_key": "8x³+12x²+6x+1; 8x³−12x²+6x−1; P=16x³+12x; P(−1)=−28.",
+    "worked_solution": "Áp dụng công thức với A=2x, B=1. Cộng hai khai triển, các hạng tử x² và hằng số triệt tiêu. Còn 16x³+12x. Thế −1: −16−12=−28.",
+    "rubric": [
+      {
+        "criterion": "Khai triển tổng đúng.",
+        "points": 1
+      },
+      {
+        "criterion": "Khai triển hiệu đúng.",
+        "points": 1
+      },
+      {
+        "criterion": "Thu gọn đúng.",
+        "points": 1
+      },
+      {
+        "criterion": "Thế số đúng.",
+        "points": 1
+      }
+    ],
+    "rubric_total": 4,
+    "skill_ids": [
+      "lap-phuong-tong",
+      "lap-phuong-hieu",
+      "rut-gon-hdt"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHII_B07_CANONICAL.md",
+      "blob": "c6cfbb6698e49f5be673b60f3d8ed8247889d7fe",
+      "heading": "§2.1–2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHII"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 7; chấp nhận cách giải tương đương đúng; rubric chỉ để tự đối chiếu."
+  },
+  {
+    "item_id": "THCS-G8-CHII-B08-C01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Trong công thức A³+B³=(A+B)(A²+?+B²), chỗ trống là gì?",
+    "options": [
+      {
+        "id": "A",
+        "text": "+AB"
+      },
+      {
+        "id": "B",
+        "text": "−2AB"
+      },
+      {
+        "id": "C",
+        "text": "+2AB"
+      },
+      {
+        "id": "D",
+        "text": "−AB"
+      }
+    ],
+    "answer_key": "D",
+    "hints": [
+      "Nhân để hai hạng tử hỗn hợp triệt tiêu."
+    ],
+    "worked_solution": "Cần −AB để tích bằng A³+B³.",
+    "skill_ids": [
+      "tong-hai-lap-phuong"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHII_B08_CANONICAL.md",
+      "blob": "69098d475059df2a11763e7a4e5ca6f8a7b349af",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "D"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 8, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHII-B08-C02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Viết 125x³−8y³ dưới dạng tích.",
+    "options": [
+      {
+        "id": "A",
+        "text": "(5x−2y)(25x²−10xy+4y²)"
+      },
+      {
+        "id": "B",
+        "text": "(5x−2y)(25x²+10xy+4y²)"
+      },
+      {
+        "id": "C",
+        "text": "(5x+2y)(25x²−10xy+4y²)"
+      },
+      {
+        "id": "D",
+        "text": "(5x−2y)³"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "A=5x, B=2y; hiệu dùng +AB."
+    ],
+    "worked_solution": "A³−B³=(A−B)(A²+AB+B²).",
+    "skill_ids": [
+      "hieu-hai-lap-phuong"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHII_B08_CANONICAL.md",
+      "blob": "69098d475059df2a11763e7a4e5ca6f8a7b349af",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 8, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHII-B08-P01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Viết 1+216a³ thành tích.",
+    "options": [
+      {
+        "id": "A",
+        "text": "(1+6a)(1+6a+36a²)"
+      },
+      {
+        "id": "B",
+        "text": "(1−6a)(1+6a+36a²)"
+      },
+      {
+        "id": "C",
+        "text": "(1+6a)(1−6a+36a²)"
+      },
+      {
+        "id": "D",
+        "text": "(1+6a)³"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "216a³=(6a)³."
+    ],
+    "worked_solution": "Áp dụng tổng hai lập phương với A=1, B=6a.",
+    "skill_ids": [
+      "tong-hai-lap-phuong"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHII_B08_CANONICAL.md",
+      "blob": "69098d475059df2a11763e7a4e5ca6f8a7b349af",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 8, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHII-B08-P02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Rút gọn (2a−3)(4a²+6a+9)−8a³.",
+    "options": [
+      {
+        "id": "A",
+        "text": "−27"
+      },
+      {
+        "id": "B",
+        "text": "27"
+      },
+      {
+        "id": "C",
+        "text": "−9"
+      },
+      {
+        "id": "D",
+        "text": "0"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "Nhận dạng tích bằng hiệu hai lập phương."
+    ],
+    "worked_solution": "(2a)³−3³−8a³=−27.",
+    "skill_ids": [
+      "rut-gon-hdt"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHII_B08_CANONICAL.md",
+      "blob": "69098d475059df2a11763e7a4e5ca6f8a7b349af",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 8, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHII-B08-P03",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Biểu thức nào bằng (x+4)(x²−4x+16)?",
+    "options": [
+      {
+        "id": "A",
+        "text": "x³−64"
+      },
+      {
+        "id": "B",
+        "text": "x³+64"
+      },
+      {
+        "id": "C",
+        "text": "(x+4)³"
+      },
+      {
+        "id": "D",
+        "text": "x³+16"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Đây là mẫu tổng hai lập phương."
+    ],
+    "worked_solution": "A=x, B=4, tích bằng x³+4³=x³+64.",
+    "skill_ids": [
+      "nhan-dang-hdt"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHII_B08_CANONICAL.md",
+      "blob": "69098d475059df2a11763e7a4e5ca6f8a7b349af",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 8, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHII-B08-P04",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Tính 12³−8³.",
+    "options": [
+      {
+        "id": "A",
+        "text": "1248"
+      },
+      {
+        "id": "B",
+        "text": "1120"
+      },
+      {
+        "id": "C",
+        "text": "1280"
+      },
+      {
+        "id": "D",
+        "text": "1216"
+      }
+    ],
+    "answer_key": "D",
+    "hints": [
+      "Dùng (12−8)(12²+12·8+8²)."
+    ],
+    "worked_solution": "4(144+96+64)=4·304=1216.",
+    "skill_ids": [
+      "tinh-nhanh-hdt"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHII_B08_CANONICAL.md",
+      "blob": "69098d475059df2a11763e7a4e5ca6f8a7b349af",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "D"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 8, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHII-B08-W01",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Cho P=(2x+3)(4x²−6x+9)−(2x+3)³. (a) Đổi tích đầu thành tổng hai lập phương. (b) Khai triển lập phương thứ hai rồi thu gọn. (c) Tính P tại x=1.",
+    "answer_key": "8x³+27; P=−36x²−54x; P(1)=−90.",
+    "worked_solution": "Tích đầu bằng (2x)³+3³=8x³+27. Lập phương sau bằng 8x³+36x²+54x+27. Lấy hiệu còn −36x²−54x. Khi x=1, P=−90.",
+    "rubric": [
+      {
+        "criterion": "Nhận dạng tổng lập phương.",
+        "points": 1
+      },
+      {
+        "criterion": "Khai triển lập phương tổng đúng.",
+        "points": 1
+      },
+      {
+        "criterion": "Lấy hiệu và thu gọn đúng.",
+        "points": 1
+      },
+      {
+        "criterion": "Tính giá trị đúng.",
+        "points": 1
+      }
+    ],
+    "rubric_total": 4,
+    "skill_ids": [
+      "tong-hai-lap-phuong",
+      "lap-phuong-tong",
+      "rut-gon-hdt"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHII_B08_CANONICAL.md",
+      "blob": "69098d475059df2a11763e7a4e5ca6f8a7b349af",
+      "heading": "§2.1–2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHII"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 8; chấp nhận cách giải tương đương đúng; rubric chỉ để tự đối chiếu."
+  },
+  {
+    "item_id": "THCS-G8-CHII-B09-C01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Phân tích 14x²y−21xy² thành nhân tử.",
+    "options": [
+      {
+        "id": "A",
+        "text": "7xy(2x−3y)"
+      },
+      {
+        "id": "B",
+        "text": "7xy(2x+3y)"
+      },
+      {
+        "id": "C",
+        "text": "7x(2x−3y)"
+      },
+      {
+        "id": "D",
+        "text": "14xy(x−y)"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "ƯCLN(14,21)=7; phần biến chung xy."
+    ],
+    "worked_solution": "Chia từng hạng tử cho 7xy, được 2x và −3y.",
+    "skill_ids": [
+      "nhan-tu-chung"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHII_B09_CANONICAL.md",
+      "blob": "16a6889facd17ea285a6ea8d6ec6a70532d0b91e",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 9, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHII-B09-C02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Phân tích 5a(a−b)+3(b−a).",
+    "options": [
+      {
+        "id": "A",
+        "text": "(a−b)(5a+3)"
+      },
+      {
+        "id": "B",
+        "text": "(a+b)(5a−3)"
+      },
+      {
+        "id": "C",
+        "text": "(a−b)(5a−3)"
+      },
+      {
+        "id": "D",
+        "text": "(a−b)(5−3a)"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "b−a=−(a−b)."
+    ],
+    "worked_solution": "5a(a−b)−3(a−b)=(a−b)(5a−3).",
+    "skill_ids": [
+      "doi-dau-nhan-tu-chung"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHII_B09_CANONICAL.md",
+      "blob": "16a6889facd17ea285a6ea8d6ec6a70532d0b91e",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 9, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHII-B09-P01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Phân tích 3ax−6a+bx−2b.",
+    "options": [
+      {
+        "id": "A",
+        "text": "(3a−b)(x−2)"
+      },
+      {
+        "id": "B",
+        "text": "(3a+b)(x+2)"
+      },
+      {
+        "id": "C",
+        "text": "(a+b)(3x−2)"
+      },
+      {
+        "id": "D",
+        "text": "(3a+b)(x−2)"
+      }
+    ],
+    "answer_key": "D",
+    "hints": [
+      "Nhóm hai hạng tử chứa a và hai hạng tử chứa b."
+    ],
+    "worked_solution": "3a(x−2)+b(x−2)=(3a+b)(x−2).",
+    "skill_ids": [
+      "nhom-hang-tu"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHII_B09_CANONICAL.md",
+      "blob": "16a6889facd17ea285a6ea8d6ec6a70532d0b91e",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "D"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 9, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHII-B09-P02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Phân tích 4x³−4xy² bằng nhân tử chung rồi hiệu hai bình phương.",
+    "options": [
+      {
+        "id": "A",
+        "text": "4x(x−y)²"
+      },
+      {
+        "id": "B",
+        "text": "4x(x−y)(x+y)"
+      },
+      {
+        "id": "C",
+        "text": "4(x−y)(x+y)"
+      },
+      {
+        "id": "D",
+        "text": "4x(x²+y²)"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Đặt 4x rồi nhận x²−y²."
+    ],
+    "worked_solution": "4x(x²−y²)=4x(x−y)(x+y).",
+    "skill_ids": [
+      "phoi-hop-phuong-phap"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHII_B09_CANONICAL.md",
+      "blob": "16a6889facd17ea285a6ea8d6ec6a70532d0b91e",
+      "heading": "§2.4",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 9, mục 2.4; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHII-B09-P03",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Phân tích 9a²−30ab+25b².",
+    "options": [
+      {
+        "id": "A",
+        "text": "(3a+5b)²"
+      },
+      {
+        "id": "B",
+        "text": "(9a−5b)²"
+      },
+      {
+        "id": "C",
+        "text": "(3a−5b)²"
+      },
+      {
+        "id": "D",
+        "text": "(3a−5b)(3a+5b)"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Hạng tử giữa là −2·3a·5b."
+    ],
+    "worked_solution": "Đúng mẫu bình phương của hiệu với A=3a, B=5b.",
+    "skill_ids": [
+      "binh-phuong-hoan-chinh"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHII_B09_CANONICAL.md",
+      "blob": "16a6889facd17ea285a6ea8d6ec6a70532d0b91e",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 9, mục 2.3; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHII-B09-P04",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Tìm tất cả x thực thỏa mãn 3x³−27x=0.",
+    "options": [
+      {
+        "id": "A",
+        "text": "x=−3, 0, 3"
+      },
+      {
+        "id": "B",
+        "text": "x=−3, 3"
+      },
+      {
+        "id": "C",
+        "text": "x=0, 9"
+      },
+      {
+        "id": "D",
+        "text": "x=0, 3"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "Đặt 3x rồi dùng hiệu bình phương; xét đủ thừa số."
+    ],
+    "worked_solution": "3x(x−3)(x+3)=0, nên x=0 hoặc x=3 hoặc x=−3.",
+    "skill_ids": [
+      "phoi-hop-phuong-phap"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHII_B09_CANONICAL.md",
+      "blob": "16a6889facd17ea285a6ea8d6ec6a70532d0b91e",
+      "heading": "§2.4",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 9, mục 2.4; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHII-B09-P05",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Một bạn viết 2x²−18=2(x−9)(x+9). Kết luận nào đúng?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Đúng vì 18=2·9."
+      },
+      {
+        "id": "B",
+        "text": "Sai; tích đúng là 2(x−3)(x+3)."
+      },
+      {
+        "id": "C",
+        "text": "Sai; tích đúng là 2(x−3)²."
+      },
+      {
+        "id": "D",
+        "text": "Sai; tích đúng là 2(x−9)²."
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Đặt 2 chung, rồi nhận 9=3²."
+    ],
+    "worked_solution": "2(x²−9)=2(x−3)(x+3); nhân lại được 2x²−18.",
+    "skill_ids": [
+      "kiem-tra-phan-tich"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHII_B09_CANONICAL.md",
+      "blob": "16a6889facd17ea285a6ea8d6ec6a70532d0b91e",
+      "heading": "§2.4",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 9, mục 2.4; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHII-B09-W01",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Phân tích P=2x³−8x+3x²−12 thành nhân tử. (a) Nhóm hạng tử phù hợp. (b) Tiếp tục phân tích bằng hằng đẳng thức. (c) Nhân lại để kiểm tra.",
+    "answer_key": "P=(2x+3)(x−2)(x+2).",
+    "worked_solution": "Nhóm (2x³−8x)+(3x²−12)=2x(x²−4)+3(x²−4)=(2x+3)(x²−4). Tiếp tục dùng x²−4=(x−2)(x+2). Nhân trở lại: (2x+3)(x²−4)=2x³+3x²−8x−12.",
+    "rubric": [
+      {
+        "criterion": "Nhóm tạo cùng nhân tử.",
+        "points": 1
+      },
+      {
+        "criterion": "Đặt nhân tử chung của hai nhóm.",
+        "points": 1
+      },
+      {
+        "criterion": "Dùng hiệu hai bình phương.",
+        "points": 1
+      },
+      {
+        "criterion": "Nhân lại đúng.",
+        "points": 1
+      }
+    ],
+    "rubric_total": 4,
+    "skill_ids": [
+      "nhom-hang-tu",
+      "phoi-hop-phuong-phap",
+      "kiem-tra-phan-tich"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHII_B09_CANONICAL.md",
+      "blob": "16a6889facd17ea285a6ea8d6ec6a70532d0b91e",
+      "heading": "§2.2–2.4",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHII"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 9; chấp nhận cách giải tương đương đúng; rubric chỉ để tự đối chiếu."
+  },
+  {
+    "item_id": "THCS-G8-CHII-B09-W02",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Một tấm bìa hình vuông cạnh 54 cm được khoét bỏ một hình vuông cạnh 46 cm nằm hoàn toàn bên trong. (a) Viết diện tích phần còn lại dưới dạng hiệu hai bình phương. (b) Tính bằng cách phân tích thành nhân tử. (c) Nếu cạnh ngoài là x+4, cạnh trong là x−4 (cm, x>4), viết diện tích còn lại dưới dạng đơn thức.",
+    "answer_key": "54²−46²=800 cm²; với x>4, diện tích 16x cm².",
+    "worked_solution": "(54−46)(54+46)=8·100=800. Tổng quát (x+4)²−(x−4)²=[(x+4)−(x−4)][(x+4)+(x−4)]=8·2x=16x. Điều kiện x>4 bảo đảm hai cạnh dương.",
+    "rubric": [
+      {
+        "criterion": "Viết hiệu diện tích đúng.",
+        "points": 1
+      },
+      {
+        "criterion": "Phân tích và tính đúng.",
+        "points": 1
+      },
+      {
+        "criterion": "Viết biểu thức tổng quát đúng.",
+        "points": 1
+      },
+      {
+        "criterion": "Điều kiện và đơn vị đúng.",
+        "points": 1
+      }
+    ],
+    "rubric_total": 4,
+    "skill_ids": [
+      "phoi-hop-phuong-phap",
+      "hieu-hai-binh-phuong",
+      "tinh-nhanh-hdt"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHII_B09_CANONICAL.md",
+      "blob": "16a6889facd17ea285a6ea8d6ec6a70532d0b91e",
+      "heading": "§2.3–2.4",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHII"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 9; chấp nhận cách giải tương đương đúng; rubric chỉ để tự đối chiếu."
+  }
+]
