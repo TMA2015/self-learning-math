@@ -52,25 +52,25 @@
 
     **Đề bài.** Cho \(\triangle ABC\sim\triangle MNP\), AB = 6, BC = 9, MN = 4 (cm). Tính NP và nêu góc tương ứng với góc C.
 
-    **Giải.** A ↔ M, B ↔ N, C ↔ P. \(\dfrac{AB}{MN}=\dfrac{BC}{NP}=\dfrac32\), nên NP = 6 cm. Góc C tương ứng góc P.
+    **Lời giải.** A ↔ M, B ↔ N, C ↔ P. \(\dfrac{AB}{MN}=\dfrac{BC}{NP}=\dfrac32\), nên NP = 6 cm. Góc C tương ứng góc P.
 
     ### 3.2. Đường thẳng song song
 
     **Đề bài.** Trong tam giác ABC, D thuộc AB, E thuộc AC, DE song song BC. AD = 3, AB = 8, AC = 12, BC = 10 (cm). Tính AE, DE.
 
-    **Giải.** \(\triangle ADE\sim\triangle ABC\) theo tỉ số \(3/8\). Vậy AE = 4,5 cm; DE = 3,75 cm.
+    **Lời giải.** \(\triangle ADE\sim\triangle ABC\) theo tỉ số \(3/8\). Vậy AE = 4,5 cm; DE = 3,75 cm.
 
     ### 3.3. Dùng tỉ số chu vi
 
     **Đề bài.** Hai tam giác đồng dạng có chu vi lần lượt 24 cm và 36 cm. Cạnh tương ứng của tam giác thứ hai dài 15 cm. Tính cạnh của tam giác thứ nhất.
 
-    **Giải.** Tỉ số đồng dạng thứ nhất với thứ hai là \(24/36=2/3\). Cạnh cần tìm là \(15\cdot2/3=10\) cm.
+    **Lời giải.** Tỉ số đồng dạng thứ nhất với thứ hai là \(24/36=2/3\). Cạnh cần tìm là \(15\cdot2/3=10\) cm.
 
     ### 3.4. Hai tam giác ở hai phía của đỉnh chung
 
     **Đề bài.** Hai đường thẳng AC và BD cắt nhau tại O, O nằm giữa A, C và B, D. AB song song CD, OA = 4, OC = 6, OB = 5 cm. Tính OD.
 
-    **Giải.** Đường thẳng AB song song CD cắt các tia đối của OC, OD tại A, B nên \(\triangle OAB\sim\triangle OCD\). \(\dfrac{OA}{OC}=\dfrac{OB}{OD}\). Vậy OD = 7,5 cm.
+    **Lời giải.** Đường thẳng AB song song CD cắt các tia đối của OC, OD tại A, B nên \(\triangle OAB\sim\triangle OCD\). \(\dfrac{OA}{OC}=\dfrac{OB}{OD}\). Vậy OD = 7,5 cm.
 
 === "Lỗi thường gặp"
 

@@ -34,7 +34,7 @@
 
     ### 2.1. Phương trình một ẩn
 
-    <div class="thpt-r4-knowledge-conclusion" role="note"><strong>Khái niệm:</strong> Phương trình một ẩn x có dạng \(A(x)=B(x)\), trong đó \(A(x),B(x)\) là hai biểu thức của x. Số \(x_0\) là nghiệm nếu hai vế có giá trị bằng nhau tại \(x_0\). Giải phương trình là tìm tất cả các nghiệm.</div>
+    <div class="thpt-r4-knowledge-conclusion" role="note"><strong>Khái niệm:</strong> Phương trình một ẩn x có dạng \(A(x)=B(x)\), trong đó \(A(x),B(x)\) là hai biểu thức của x. Số \(x_0\) là nghiệm nếu cả hai vế đều xác định và có giá trị bằng nhau tại \(x_0\). Giải phương trình là tìm tất cả các nghiệm.</div>
 
     Tập nghiệm thường kí hiệu S. Ví dụ nghiệm duy nhất x=2 được viết \(S=\{2\}\).
 

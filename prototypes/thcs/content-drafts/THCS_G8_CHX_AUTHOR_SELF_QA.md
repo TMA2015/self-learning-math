@@ -9,9 +9,14 @@
 - Written tự đối chiếu, chấp nhận cách giải đúng tương đương, không giả chấm. First Try không bắt buộc. Self-check phản hồi sau nộp toàn lượt, không hint trước nộp; dùng lại ID Core/Practice, không phải đề khảo thí độc lập.
 - Chưa rà trùng ngữ nghĩa toàn kho, chưa render/browser/MathJax, chưa READY V2, chưa có phản biện độc lập. Giữ nguyên lớp 6–7, chương I–IX, kho CĐ, UI/runtime/scoring/Mastery/main, không merge/deploy. Dừng sau ChX.
 
+## Rà soát cuối lớp (#1194)
+
+- Các số liệu và tự kiểm ở trên thuộc snapshot lịch sử. Khóa nguồn bên dưới là bản hiện hành. B38–39 nêu rõ các mặt bên cân tại đỉnh chóp; B39 sửa hình hai tam giác vuông cùng tỉ lệ, đồng bộ tên điểm với hình chóp và nêu điều kiện khối ghép. Cập nhật 23 source lock, không thay đề/đáp án/ID/placement.
+- Hiện hành: 23 item mới; 26 ID chính, 43 placement. Vai trò: {"SGK_CORE":11,"SGK_PRACTICE":11,"SGK_WRITTEN":4,"SGK_FIRST_TRY":2,"SGK_CHAPTER_READINESS":15}. Không suy PASS độc lập hoặc release.
+
 ## Khóa nguồn
-- THCS_G8_CHX_B38_CANONICAL.md: `6b711e2de58090a1ff4c69e6093c0e38fc0abcae`
-- THCS_G8_CHX_B39_CANONICAL.md: `400df122bb30ce3606c76bf5637f9f7ff7a68059`
-- THCS_G8_CHX_ITEMS.json: `3810d1cb491a80018fe27f4917d087ddddd516ae`
+- THCS_G8_CHX_B38_CANONICAL.md: `f7d887d2aa47f54b21feb8bea9371ee88718558b`
+- THCS_G8_CHX_B39_CANONICAL.md: `fee5fdb849bf46fde8df52842c6ca8b855b3cadc`
+- THCS_G8_CHX_ITEMS.json: `4fae8536c7959294251b2b5fe5cb3bce4357cf6a`
 - THCS_G8_CHX_PLACEMENTS.json: `480b8ffe0e45eefd039b3ebc241f049aefd1f02f`
 - CĐ20 docs/assets/data/practice/20-hinh-hoc-tong-hop-micro-v1.json — `efaa4bff821023700381edee0168b294c2d3ea05`; reuse GEO20MICRO_007–009.

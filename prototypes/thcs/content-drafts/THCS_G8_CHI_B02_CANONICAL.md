@@ -7,13 +7,13 @@
 === "Khám phá kiến thức"
 
     ### 1.1. Ghép các đơn thức
-    Một tấm bìa chữ L gồm một hình chữ nhật kích thước x và 2y, ghép với một hình vuông cạnh y, không chồng lấn. Diện tích bằng \(2xy+y^2\) cm². Mỗi phần là một đơn thức; tổng gọi là đa thức.
+    Một tấm bìa chữ L gồm một hình chữ nhật kích thước x cm và 2y cm, ghép với một hình vuông cạnh y cm, không chồng lấn (x, y dương). Diện tích bằng \(2xy+y^2\) cm². Mỗi phần là một đơn thức; tổng gọi là đa thức.
 
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 160" role="img" aria-label="Hình chữ L ghép hình chữ nhật x nhân 2y và hình vuông y nhân y"><rect x="55" y="25" width="150" height="100" fill="#93c5fd" fill-opacity=".45" stroke="currentColor"/><rect x="205" y="75" width="50" height="50" fill="#86efac" fill-opacity=".45" stroke="currentColor"/><g fill="currentColor" font-size="13" text-anchor="middle"><text x="130" y="17">x</text><text x="39" y="80">2y</text><text x="230" y="68">y</text><text x="271" y="103">y</text><text x="130" y="80">2xy</text><text x="230" y="105">y²</text><text x="155" y="148">Minh họa x, y dương</text></g></svg>
 
     Đa thức có thể chứa hệ số âm hoặc hệ số vô tỉ. Dấu trừ thuộc về hạng tử đứng sau nó: \(3x^2-2xy+5\) có các hạng tử \(3x^2,-2xy,5\).
     ### 1.2. Thu gọn trước khi đọc bậc
-    Xét \(P=4x^2y-xy^2-4x^2y+2xy+3\). Hai hạng tử \(4x^2y\) và \(-4x^2y\) triệt tiêu; còn \(-xy^2+2xy+3\). Các bậc lần lượt 3, 2, 0, nên bậc P là 3. Nếu cả hai hạng tử bậc 3 đều biến mất thì bậc có thể giảm. Không bắt buộc sắp xếp đa thức nhiều biến theo một thứ tự duy nhất.
+    Xét \(P=4x^2y-xy^2-4x^2y+2xy+3\). Hai hạng tử \(4x^2y\) và \(-4x^2y\) triệt tiêu; còn \(-xy^2+2xy+3\). Các bậc lần lượt 3, 2, 0, nên bậc P là 3. Nếu tất cả hạng tử bậc cao nhất triệt tiêu thì phải tìm bậc trong các hạng tử còn lại. Không bắt buộc sắp xếp đa thức nhiều biến theo một thứ tự duy nhất.
     ### 1.3. Giá trị tại một bộ số
     Với \(x=2,y=-1\), đa thức \(2xy+y^2\) có giá trị \(2\cdot2\cdot(-1)+(-1)^2=-3\). Đây là phép thế đại số, không phải diện tích tấm bìa khi y âm. Bài toán hình học phải giữ x,y dương. Thu gọn trước thường giúp bớt phép tính.
 

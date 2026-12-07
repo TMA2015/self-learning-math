@@ -60,31 +60,31 @@
 
     **Đề bài.** Tam giác ABC có các cạnh AB, AC, BC là 6, 9, 12 cm. Tam giác MNP có MN, MP, NP là 4, 6, 8 cm. Chứng minh đồng dạng.
 
-    **Giải.** Ba cặp cạnh có tỉ số \(3/2\). Mỗi bộ cạnh thỏa bất đẳng thức tam giác (6 + 9 > 12; 4 + 6 > 8). Vậy \(\triangle ABC\sim\triangle MNP\) (c.c.c.).
+    **Lời giải.** Ba cặp cạnh có tỉ số \(3/2\). Mỗi bộ cạnh thỏa bất đẳng thức tam giác (6 + 9 > 12; 4 + 6 > 8). Vậy \(\triangle ABC\sim\triangle MNP\) (c.c.c.).
 
     ### 3.2. Nhận biết theo cạnh và góc
 
     **Đề bài.** Cho AB = 8, AC = 10, DE = 12, DF = 15 cm, góc A = góc D = 45°. Chứng minh đồng dạng.
 
-    **Giải.** AB/DE = AC/DF = 2/3, góc xen giữa bằng nhau. Vậy \(\triangle ABC\sim\triangle DEF\) (c.g.c.).
+    **Lời giải.** AB/DE = AC/DF = 2/3, góc xen giữa bằng nhau. Vậy \(\triangle ABC\sim\triangle DEF\) (c.g.c.).
 
     ### 3.3. Chứng minh bằng góc
 
     **Đề bài.** Tam giác ABC có góc A = 50°, góc B = 70°; tam giác DEF có góc D = 60°, góc E = 50°. Viết kí hiệu đồng dạng đúng.
 
-    **Giải.** Góc C = 60°, góc F = 70°. A ↔ E, B ↔ F, C ↔ D. Vậy \(\triangle ABC\sim\triangle EFD\) (g.g.).
+    **Lời giải.** Góc C = 60°, góc F = 70°. A ↔ E, B ↔ F, C ↔ D. Vậy \(\triangle ABC\sim\triangle EFD\) (g.g.).
 
     ### 3.4. Chứng minh hệ thức
 
     **Đề bài.** Cho tam giác ABC, D thuộc AB, E thuộc AC sao cho AD/AC = AE/AB. Chứng minh \(AD\cdot AB=AE\cdot AC\) và \(\triangle ADE\sim\triangle ACB\).
 
-    **Giải.** Nhân chéo tỉ số cho hệ thức đầu. Góc DAE bằng góc CAB; hai cặp cạnh kề góc tỉ lệ. Suy ra đồng dạng c.g.c. với D ↔ C, E ↔ B.
+    **Lời giải.** Nhân chéo tỉ số cho hệ thức đầu. Góc DAE bằng góc CAB; hai cặp cạnh kề góc tỉ lệ. Suy ra đồng dạng c.g.c. với D ↔ C, E ↔ B.
 
     ### 3.5. Trung tuyến tương ứng
 
     **Đề bài.** \(\triangle ABC\sim\triangle DEF\) với AB/DE = 3/5. Trung tuyến từ D dài 10 cm. Tìm trung tuyến từ A.
 
-    **Giải.** Hai trung tuyến tương ứng có tỉ số 3/5; độ dài cần tìm là 6 cm.
+    **Lời giải.** Hai trung tuyến tương ứng có tỉ số 3/5; độ dài cần tìm là 6 cm.
 
 === "Lỗi thường gặp"
 

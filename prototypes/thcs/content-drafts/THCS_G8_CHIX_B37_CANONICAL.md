@@ -54,25 +54,25 @@
 
     **Đề bài.** Cho O ngoài tam giác ABC, OA = 4, OB = 6, OC = 8 cm. Dựng hình đồng dạng phối cảnh tỉ số 1/2.
 
-    **Giải.** Trên các tia OA, OB, OC lấy A′, B′, C′ có khoảng cách đến O lần lượt 2, 3, 4 cm. Nối ba điểm. Các cạnh ảnh bằng một nửa cạnh tương ứng.
+    **Lời giải.** Trên các tia OA, OB, OC lấy A′, B′, C′ có khoảng cách đến O lần lượt 2, 3, 4 cm. Nối ba điểm. Các cạnh ảnh bằng một nửa cạnh tương ứng.
 
     ### 3.2. Tâm là một đỉnh
 
     **Đề bài.** Phóng to tam giác ABC tâm A, tỉ số 3/2. AB = 6, AC = 8, BC = 10 cm. Tính các cạnh ảnh.
 
-    **Giải.** A′ = A, B′ thuộc tia AB, C′ thuộc tia AC. AB′ = 9, AC′ = 12, B′C′ = 15 cm.
+    **Lời giải.** A′ = A, B′ thuộc tia AB, C′ thuộc tia AC. AB′ = 9, AC′ = 12, B′C′ = 15 cm.
 
     ### 3.3. So sánh hình chữ nhật
 
     **Đề bài.** Ba hình chữ nhật có kích thước 3 × 5, 10 × 6 và 6 × 9 cm. Cặp nào đồng dạng?
 
-    **Giải.** Tỉ số cạnh dài/ngắn là 5/3, 10/6 = 5/3, 9/6 = 3/2. Hai hình đầu đồng dạng; có thể xoay hình thứ hai để ghép cạnh tương ứng.
+    **Lời giải.** Tỉ số cạnh dài/ngắn là 5/3, 10/6 = 5/3, 9/6 = 3/2. Hai hình đầu đồng dạng; có thể xoay hình thứ hai để ghép cạnh tương ứng.
 
     ### 3.4. Bản vẽ tỉ lệ
 
     **Đề bài.** Bản đồ tỉ lệ 1:2 000, một đoạn đường thẳng trên bản đồ dài 7,5 cm. Tính độ dài thật.
 
-    **Giải.** \(7,5\cdot2000=15000\) cm = 150 m.
+    **Lời giải.** \(7,5\cdot2000=15000\) cm = 150 m.
 
 === "Lỗi thường gặp"
 

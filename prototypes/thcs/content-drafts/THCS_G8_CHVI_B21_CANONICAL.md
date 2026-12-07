@@ -71,7 +71,7 @@
 
     **Đề bài.** Tìm tất cả số nguyên x để \(P=3+\frac4{x-2}\) xác định và có giá trị nguyên.
 
-    **Lời giải.** Điều kiện x≠2. Vì x nguyên, P nguyên khi và chỉ khi \(x-2\) là ước nguyên của 4, tức \(x-2\in\{-4;-2;-1;1;2;4\}\). Suy ra \(x\in\{-2;0;1;3;4;6\}\). Tất cả đều thỏa mãn điều kiện và làm thương là số nguyên. Đây là dạng luyện tập mở rộng, không bắt buộc ở Core.
+    **Lời giải.** Điều kiện x≠2. Vì x nguyên, P nguyên khi và chỉ khi \(x-2\) là ước nguyên của 4, tức \(x-2\in\{-4;-2;-1;1;2;4\}\). Suy ra \(x\in\{-2;0;1;3;4;6\}\). Tất cả đều thỏa mãn điều kiện và làm thương là số nguyên. Đây là dạng luyện tập mở rộng tham khảo SBT.
 
 === "Lỗi thường gặp"
 

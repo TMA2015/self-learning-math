@@ -10,10 +10,15 @@
 - 69 đối chiếu số học/điều kiện tam giác, tỉ số, độ dài cho kiến thức và bài tập. Chứng minh bằng định lí phù hợp, không suy từ hình. Phân giác đảo đòi điểm trong cạnh; kiểm cùng đơn vị, đúng đoạn tương ứng, không lấy phần/cả cạnh lẫn nhau. Tự kiểm tra phản hồi sau nộp toàn lượt, không hint trước nộp. Written tự đối chiếu, không giả chấm.
 - CĐ17 GEO17MICRO_002/_003 không tái sử dụng do điều kiện vị trí/giả thiết đề chưa đủ rõ; _007–015 không đưa vào chương này. Không sửa kho cũ, chương trước, UI/runtime/scoring/Mastery. Chưa rà trùng ngữ nghĩa toàn kho, chưa browser/MathJax/READY V2, không independent NotebookLM PASS, không merge/deploy.
 
+## Rà soát cuối lớp (#1194)
+
+- Các số liệu và tự kiểm ở trên thuộc snapshot lịch sử. Khóa nguồn bên dưới là bản hiện hành. B15 thêm hình cho ví dụ 3.5, kiểm tra vị trí các điểm và các cặp đường song song. Cập nhật 10 source lock, không thay đề/đáp án/ID/placement.
+- Hiện hành: 27 item mới; 31 ID chính, 55 placement. Vai trò: {"SGK_CORE":10,"SGK_PRACTICE":15,"SGK_WRITTEN":6,"SGK_FIRST_TRY":3,"SGK_CHAPTER_READINESS":21}. Không suy PASS độc lập hoặc release.
+
 ## Khóa nguồn
-- THCS_G8_CHIV_B15_CANONICAL.md: `a3e66a4a8434d62d5b3ea50d37f2e543e7d2ca14`
+- THCS_G8_CHIV_B15_CANONICAL.md: `48ac259da19414df8ab3cc3b44a5a2fdacb60f71`
 - THCS_G8_CHIV_B16_CANONICAL.md: `6e7bd6d535b3bbc56edefb200b5fc503fb7b0abf`
 - THCS_G8_CHIV_B17_CANONICAL.md: `9ce8e4b2deaef4e769b84b60e0c558b8bf1dc322`
-- THCS_G8_CHIV_ITEMS.json: `55a57dfd2b81067cc4a43a6127e945585e55b9f3`
+- THCS_G8_CHIV_ITEMS.json: `fdc312bad0a8b623b8cd5ed56a459fb5b21d91e5`
 - THCS_G8_CHIV_PLACEMENTS.json: `755a47f79a05f5945156b15ef2ad26ed06f05331`
 - CĐ17 docs/assets/data/practice/17-thales-dong-dang-micro-v1.json — `01c8326343d050959aca0d98d7042e463c993612`; reuse GEO17MICRO_001,004–006.

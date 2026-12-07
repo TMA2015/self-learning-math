@@ -63,13 +63,21 @@
 
     **Đề bài.** Tính \((3x+y)^3\).
 
-    **Lời giải.** \(27x^3+27x^2y+9xy^2+y^3\).
+    **Lời giải.** Chọn \(A=3x,\ B=y\). Theo hằng đẳng thức lập phương của một tổng:
+    \[
+    (3x+y)^3=(3x)^3+3(3x)^2y+3(3x)y^2+y^3
+    =27x^3+27x^2y+9xy^2+y^3.
+    \]
 
     ### 3.2. Khai triển hiệu
 
     **Đề bài.** Tính \((a-2b)^3\).
 
-    **Lời giải.** \(a^3-6a^2b+12ab^2-8b^3\).
+    **Lời giải.** Chọn \(A=a,\ B=2b\). Theo hằng đẳng thức lập phương của một hiệu:
+    \[
+    (a-2b)^3=a^3-3a^2(2b)+3a(2b)^2-(2b)^3
+    =a^3-6a^2b+12ab^2-8b^3.
+    \]
 
     ### 3.3. Nhận dạng
 

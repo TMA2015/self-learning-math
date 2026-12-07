@@ -10,12 +10,17 @@
 - 28 INTERACTIVE mới + 7 Written mới, 11 ID CĐ16 tái sử dụng, 46 ID chính; 20 Core, 19 Practice, 7 Written, 5 First Try, 28 Self-check chỉ tham chiếu ID; 79 placement. Đáp án A/B/C/D mỗi loại 7. Không sao chép item cũ, không giả chấm Written; Self-check chỉ phản hồi sau nộp toàn lượt, không hint trước nộp.
 - Không reuse GEO16MICRO_008/_009 (hình chữ nhật cũng là hình thang cân), _012 (hình thoi cũng là hình thang), _015 (hình vuông cũng là hình thang cân); _006 không chọn vì đề chưa nêu tứ giác lồi ABCD rõ ràng. Không sửa kho cũ ngoài scope. Chưa rà trùng ngữ nghĩa toàn kho, chưa render/browser/MathJax, chưa READY V2, không independent NotebookLM PASS, không merge/deploy.
 
+## Rà soát cuối lớp (#1194)
+
+- Các số liệu và tự kiểm ở trên thuộc snapshot lịch sử. Khóa nguồn bên dưới là bản hiện hành. B13 bổ sung nhận xét đảo trung tuyến theo SGK trang 66, chứng minh, ví dụ và hình. Cập nhật 6 source lock, không thay đề/đáp án/ID/placement.
+- Hiện hành: 35 item mới; 46 ID chính, 79 placement. Vai trò: {"SGK_CORE":20,"SGK_PRACTICE":19,"SGK_WRITTEN":7,"SGK_FIRST_TRY":5,"SGK_CHAPTER_READINESS":28}. Không suy PASS độc lập hoặc release.
+
 ## Khóa nguồn
 - THCS_G8_CHIII_B10_CANONICAL.md: `14da05f20eff3ff6bd77e75171797a962f593532`
 - THCS_G8_CHIII_B11_CANONICAL.md: `dc7fa455194442bee7343315c658becbc624b003`
 - THCS_G8_CHIII_B12_CANONICAL.md: `23b65992c66fee45239751f78ab3a5a52d454e48`
-- THCS_G8_CHIII_B13_CANONICAL.md: `434c6a8fc2441158bed8b1607648847d404f2681`
+- THCS_G8_CHIII_B13_CANONICAL.md: `a5eb1e6a9054669019fc2750a2f040c64a813499`
 - THCS_G8_CHIII_B14_CANONICAL.md: `6202b009233466c4e9a2d3b1cd6a2810b247ce7f`
-- THCS_G8_CHIII_ITEMS.json: `53a92c70e437fcc0e5aceca123c0606d5d53a5e4`
+- THCS_G8_CHIII_ITEMS.json: `e787e1c0fdf085066d1f00bec3e5c4b3d1ec7acf`
 - THCS_G8_CHIII_PLACEMENTS.json: `0f92e47243bb25570aaacaf1cab3f08d3bffa229`
 - CĐ16 docs/assets/data/practice/16-tu-giac-micro-v1.json — `3947efce07ae2426b6e73ed8bbf962907b07dd33`; reuse GEO16MICRO_001–005,007,010,011,013,014,016.

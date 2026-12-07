@@ -8,7 +8,7 @@
 
     ### 1.1. Khi nào một đại lượng là hàm số?
 
-    Một máy in đều 6 trang mỗi phút, nếu bắt đầu lúc chưa in trang nào thì sau t phút số trang theo mô hình là \(p=6t\). Với mỗi thời gian t cho phép, công thức cho đúng một giá trị p. Đó là ý chính của hàm số: một đầu vào xác định duy nhất một đầu ra.
+    Một vòi rót đều 6 lít nước mỗi phút vào bình rỗng. Trong thời gian bình chưa đầy, sau t phút lượng nước trong bình theo mô hình là \(V=6t\) (lít). Với mỗi thời gian t cho phép, công thức cho đúng một giá trị V. Đó là ý chính của hàm số: một đầu vào xác định duy nhất một đầu ra.
 
     Không nhất thiết phải biết công thức. Bảng số lượt mượn sách của thư viện theo ba ngày (số liệu giả định) cũng cho một hàm số của ngày:
 

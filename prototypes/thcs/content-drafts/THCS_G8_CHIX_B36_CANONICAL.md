@@ -66,31 +66,31 @@
 
     **Đề bài.** ABC vuông tại A, DEF vuông tại D; góc B = góc F = 35°. Viết kí hiệu đồng dạng.
 
-    **Giải.** A ↔ D, B ↔ F, C ↔ E. Vậy \(\triangle ABC\sim\triangle DFE\).
+    **Lời giải.** A ↔ D, B ↔ F, C ↔ E. Vậy \(\triangle ABC\sim\triangle DFE\).
 
     ### 3.2. Nhận biết bằng cạnh huyền và cạnh góc vuông
 
     **Đề bài.** ABC vuông tại A, DEF vuông tại D; BC = 13, AB = 5, EF = 26, DE = 10 cm. Chứng minh đồng dạng.
 
-    **Giải.** BC/EF = AB/DE = 1/2. Vậy \(\triangle ABC\sim\triangle DEF\), tỉ số 1/2. AC = 12, DF = 24 cm theo Pythagore, phù hợp.
+    **Lời giải.** BC/EF = AB/DE = 1/2. Vậy \(\triangle ABC\sim\triangle DEF\), tỉ số 1/2. AC = 12, DF = 24 cm theo Pythagore, phù hợp.
 
     ### 3.3. Đường cao trong tam giác vuông
 
     **Đề bài.** ABC vuông tại A, đường cao AH; BH = 4, CH = 9 cm. Tính AH, AB, AC.
 
-    **Giải.** BC = 13. Từ các tam giác đồng dạng ở mục 2.4: AH = 6 cm, \(AB=\sqrt{52}=2\sqrt{13}\) cm, \(AC=\sqrt{117}=3\sqrt{13}\) cm.
+    **Lời giải.** BC = 13. Từ các tam giác đồng dạng ở mục 2.4: AH = 6 cm, \(AB=\sqrt{52}=2\sqrt{13}\) cm, \(AC=\sqrt{117}=3\sqrt{13}\) cm.
 
     ### 3.4. Tỉ số diện tích
 
     **Đề bài.** Hai tam giác đồng dạng theo tỉ số 3/4. Tam giác lớn có diện tích 80 cm². Tính diện tích tam giác nhỏ.
 
-    **Giải.** Tỉ số diện tích là 9/16. Diện tích nhỏ bằng \(80\cdot9/16=45\) cm².
+    **Lời giải.** Tỉ số diện tích là 9/16. Diện tích nhỏ bằng \(80\cdot9/16=45\) cm².
 
     ### 3.5. Đo chiều cao gián tiếp
 
-    **Đề bài.** Cùng lúc, cọc thẳng đứng cao 1,5 m có bóng dài 2 m, cây có bóng dài 12 m trên mặt đất phẳng. Tính chiều cao cây.
+    **Đề bài.** Cùng lúc, cọc thẳng đứng cao 1,5 m có bóng dài 2 m, cây có bóng dài 12 m trên mặt đất nằm ngang. Tính chiều cao cây.
 
-    **Giải.** Hai tam giác vuông tạo bởi vật và bóng đồng dạng vì tia nắng song song. Gọi chiều cao cây là h: \(h/12=1,5/2\). Vậy h = 9 m.
+    **Lời giải.** Hai tam giác vuông tạo bởi vật và bóng đồng dạng vì tia nắng song song. Gọi chiều cao cây là h: \(h/12=1,5/2\). Vậy h = 9 m.
 
 === "Lỗi thường gặp"
 

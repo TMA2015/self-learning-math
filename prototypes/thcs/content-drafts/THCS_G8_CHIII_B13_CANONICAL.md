@@ -16,7 +16,11 @@
 
     Từ tính chất hình bình hành, AC,BD cắt nhau tại trung điểm O. Tam giác vuông ABC và BAD có AB chung, BC=AD, góc ABC=BAD=90° nên bằng nhau (c.g.c); AC=BD. Do đó OA=OB=OC=OD.
 
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 180" width="300" role="img" aria-label="Hình chữ nhật ABDC, AD và BC cắt nhau tại trung điểm M"><title>Hình chữ nhật ABDC với trung tuyến AM</title><polygon points="42,30 258,30 258,150 42,150" fill="#367aa812" stroke="currentColor" stroke-width="1.8"/><path d="M42 30L258 150M258 30L42 150" stroke="#367aa8" fill="none" stroke-width="1.8"/><path d="M42 43H55V30" stroke="currentColor" fill="none"/><g fill="currentColor" font-size="13"><text x="25" y="25">A</text><text x="262" y="25">B</text><text x="262" y="165">D</text><text x="25" y="165">C</text><text x="155" y="84">M</text></g></svg>
+
     Trong tam giác ABC vuông tại A, gọi M là trung điểm cạnh huyền BC. Lấy D trên tia đối MA sao cho MD=MA. Tứ giác ABDC có hai đường chéo AD,BC cùng trung điểm M, nên là hình bình hành; góc BAC vuông nên là hình chữ nhật. Suy AD=BC, AM=AD/2=BC/2. Đây là tính chất trung tuyến ứng với cạnh huyền.
+
+    Ngược lại, nếu trong tam giác ABC, M là trung điểm BC và AM=BC/2, lấy D như trên. Khi đó AD=2AM=BC, hình bình hành ABDC có hai đường chéo bằng nhau nên là hình chữ nhật. Vậy tam giác ABC vuông tại A.
 
     ### 1.3. Dấu hiệu nhận biết
 
@@ -46,6 +50,8 @@
 
     Tứ giác có hai đường chéo bằng nhau và cùng trung điểm là hình chữ nhật (kết hợp dấu hiệu hình bình hành và hình chữ nhật).
 
+    <div class="thpt-r4-knowledge-conclusion" role="note"><strong>Nhận xét:</strong> Nếu một tam giác có trung tuyến ứng với một cạnh bằng nửa cạnh ấy thì tam giác đó vuông tại đỉnh đối diện cạnh ấy.</div>
+
 === "Ví dụ"
 
     ### 3.1. Tính đường chéo
@@ -72,6 +78,12 @@
 
     **Lời giải.** AD và BC cùng vuông góc AB nên song song. AD=BC, suy ABCD là hình bình hành; góc A vuông nên là hình chữ nhật.
 
+    ### 3.5. Nhận biết tam giác vuông
+
+    **Đề bài.** Tam giác ABC có M là trung điểm BC, BC=11 cm và AM=5,5 cm. Chứng minh tam giác ABC vuông.
+
+    **Lời giải.** AM là trung tuyến ứng với BC và AM=BC/2. Theo nhận xét đảo về trung tuyến, tam giác ABC vuông tại A.
+
 === "Lỗi thường gặp"
 
     ### 4.1. Thiếu giả thiết hình bình hành
@@ -87,5 +99,7 @@
     Trong tam giác vuông, trung tuyến bằng nửa cạnh huyền chỉ là trung tuyến từ đỉnh góc vuông đến trung điểm cạnh huyền.
 
 *Nguồn kiến thức: SGK Toán 8 Kết nối tri thức với cuộc sống, tập một, Bài 13. Ví dụ và hình tự biên soạn.*
+
+<!-- FINAL REVIEW #1194: Đối chiếu SGK gốc tập 1 trang 66; bổ sung nhận xét đảo, chứng minh và ví dụ. -->
 
 <!-- AUTHORING SOURCE: SGK tập 1, trang in 64–66; văn bản PDF https://thuvienhoclieu.com/wp-content/uploads/2023/02/thuvienhoclieu.com-SGK-Toan-8-KNTT-tap-1.pdf ; screenshot không mở được. B10/11 đối chiếu thêm sachgiaokhoa247.com. -->

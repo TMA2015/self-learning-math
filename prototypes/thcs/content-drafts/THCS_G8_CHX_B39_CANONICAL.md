@@ -32,7 +32,7 @@
 
     ### 2.1. Hình chóp tứ giác đều
 
-    <div class="thpt-r4-knowledge-conclusion" role="note"><strong>Khái niệm:</strong> Hình chóp tứ giác đều có đáy là hình vuông và bốn mặt bên là các tam giác cân bằng nhau có chung một đỉnh.</div>
+    <div class="thpt-r4-knowledge-conclusion" role="note"><strong>Khái niệm:</strong> Hình chóp tứ giác đều có đáy là hình vuông và bốn mặt bên là các tam giác cân bằng nhau, cùng cân tại đỉnh chóp.</div>
 
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 240" width="360" role="img" aria-label="Hình chóp tứ giác đều S.ABCD, O là giao hai đường chéo đáy, H là trung điểm CD"><title>Hình chóp tứ giác đều S.ABCD, O là giao hai đường chéo đáy, H là trung điểm CD</title><polygon points="180,18 65,133 133,191" fill="#367aa818" stroke="currentColor" stroke-width="1.8"/><polygon points="180,18 133,191 295,191" fill="#367aa82a" stroke="currentColor" stroke-width="1.8"/><polygon points="180,18 295,191 227,133" fill="#367aa812" stroke="currentColor" stroke-width="1.8"/><line x1="65" y1="133" x2="227" y2="133" stroke="currentColor" stroke-width="1.8" stroke-dasharray="5 4"/><line x1="65" y1="133" x2="295" y2="191" stroke="currentColor" stroke-width="1.8" stroke-dasharray="5 4"/><line x1="227" y1="133" x2="133" y2="191" stroke="currentColor" stroke-width="1.8" stroke-dasharray="5 4"/><line x1="180" y1="18" x2="180" y2="162" stroke="#d97706" stroke-width="1.8" stroke-dasharray="5 4"/><line x1="180" y1="162" x2="214" y2="191" stroke="#d97706" stroke-width="1.8" stroke-dasharray="5 4"/><line x1="180" y1="18" x2="214" y2="191" stroke="#25845c" stroke-width="1.8" /><text x="53" y="133" fill="currentColor" font-size="13" text-anchor="middle">A</text><text x="237" y="129" fill="currentColor" font-size="13" text-anchor="middle">B</text><text x="307" y="199" fill="currentColor" font-size="13" text-anchor="middle">C</text><text x="121" y="206" fill="currentColor" font-size="13" text-anchor="middle">D</text><text x="180" y="13" fill="currentColor" font-size="13" text-anchor="middle">S</text><text x="168" y="159" fill="currentColor" font-size="13" text-anchor="middle">O</text><text x="214" y="207" fill="currentColor" font-size="13" text-anchor="middle">H</text><text x="169" y="93" fill="currentColor" font-size="13" text-anchor="middle">h</text><text x="212" y="112" fill="currentColor" font-size="13" text-anchor="middle">d</text></svg>
 
@@ -48,9 +48,9 @@
 
     Diện tích toàn phần (SBT): \(S_{tp}=2ad+a^2\).
 
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 212" width="360" role="img" aria-label="Hai tam giác vuông SOM và SMA: SO là h, SM là d, AM là nửa cạnh đáy, SA là cạnh bên"><title>Hai tam giác vuông SOM và SMA: SO là h, SM là d, AM là nửa cạnh đáy, SA là cạnh bên</title><polygon points="30,24 30,180 155,180" fill="none" stroke="currentColor" stroke-width="1.8"/><polygon points="205,24 205,180 330,180" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M30 169H41V180 M205 169H216V180" fill="none" stroke="currentColor"/><text x="22" y="17" fill="currentColor" font-size="13" text-anchor="middle">S</text><text x="19" y="195" fill="currentColor" font-size="13" text-anchor="middle">O</text><text x="161" y="195" fill="currentColor" font-size="13" text-anchor="middle">M</text><text x="13" y="100" fill="currentColor" font-size="13" text-anchor="middle">h</text><text x="101" y="101" fill="currentColor" font-size="13" text-anchor="middle">d</text><text x="91" y="195" fill="currentColor" font-size="13" text-anchor="middle">OM</text><text x="197" y="17" fill="currentColor" font-size="13" text-anchor="middle">S</text><text x="196" y="195" fill="currentColor" font-size="13" text-anchor="middle">M</text><text x="337" y="195" fill="currentColor" font-size="13" text-anchor="middle">A</text><text x="189" y="101" fill="currentColor" font-size="13" text-anchor="middle">d</text><text x="286" y="94" fill="currentColor" font-size="13" text-anchor="middle">SA</text><text x="265" y="195" fill="currentColor" font-size="13" text-anchor="middle">a/2</text></svg>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" width="320" role="img" aria-label="Hai tam giác vuông SOH và SHC cùng tỉ lệ, SH là trung đoạn"><title>Chiều cao SO, trung đoạn SH, cạnh bên SC</title><g fill="none" stroke="currentColor" stroke-width="1.8"><path d="M45 40L45 160L95 160Z M210 30L210 160L260 160Z"/><path d="M45 150H55V160 M210 150H220V160"/></g><g fill="currentColor" font-size="13" text-anchor="middle"><text x="45" y="31">S</text><text x="36" y="176">O</text><text x="101" y="176">H</text><text x="33" y="105">h</text><text x="81" y="98">d</text><text x="70" y="190">a/2</text><text x="210" y="21">S</text><text x="200" y="176">H</text><text x="270" y="176">C</text><text x="198" y="99">d</text><text x="253" y="93">SC</text><text x="235" y="190">a/2</text></g></svg>
 
-    Trong hình hai tam giác vuông, M là trung điểm một cạnh đáy, A là một đầu mút cạnh đó, O là tâm đáy. Pythagore cho \(d^2=h^2+(a/2)^2\) (vì OM=a/2) và \(SA^2=d^2+(a/2)^2\). Chọn đúng tam giác vuông theo dữ kiện. Với h>0, d>a/2. Cạnh bên dài hơn trung đoạn.
+    Trong hai tam giác vuông SOH và SHC, H là trung điểm CD, O là tâm đáy. Pythagore cho \(d^2=h^2+(a/2)^2\) (vì OH=a/2) và \(SC^2=d^2+(a/2)^2\). Chọn đúng tam giác vuông theo dữ kiện. Với h>0, d>a/2. Cạnh bên dài hơn trung đoạn.
 
     ### 2.3. Thể tích và khối ghép
 
@@ -70,7 +70,7 @@
 
     **Đề bài.** Hình chóp tứ giác đều có cạnh đáy 10 cm, chiều cao 12 cm. Tính trung đoạn, diện tích xung quanh, diện tích toàn phần và thể tích.
 
-    **Lời giải.** \(d=\sqrt{12^2+5^2}=13\) cm. \(S_{xq}=20\cdot13=260\) cm²; \(S_{tp}=260+100=360\) cm². \(V=100\cdot12/3=400\) cm³.
+    **Lời giải.** Nửa cạnh đáy là 5 cm. Trong tam giác SOH vuông tại O, cạnh góc vuông SO=12 cm, OH=5 cm nên \(d=\sqrt{12^2+5^2}=13\) cm. \(S_{xq}=20\cdot13=260\) cm²; \(S_{tp}=260+100=360\) cm². \(V=100\cdot12/3=400\) cm³.
 
     ### 3.3. Tính trung đoạn từ cạnh bên
 
@@ -108,7 +108,7 @@
 
     ### 4.3. Nhầm chiều cao toàn khối
 
-    Nếu khối có thêm đế, lấy chiều cao chóp bằng chiều cao toàn khối trừ chiều cao đế. Không tính hai lần mặt chung khi bọc ngoài.
+    Nếu chóp đặt trên mặt trên nằm ngang của đế và hai phần không chồng lấn, lấy chiều cao chóp bằng chiều cao toàn khối trừ chiều cao đế. Không tính hai lần mặt chung khi bọc ngoài.
 
     ### 4.4. Đổi đơn vị sai
 

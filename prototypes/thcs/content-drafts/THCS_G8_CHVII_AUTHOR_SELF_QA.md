@@ -11,13 +11,18 @@
 - 306 phép kiểm lúc tạo câu và placements (toán học/đáp án, khóa nguồn, key/rubric, ID, tham chiếu, self-check); kiểm lại 36 heading sau sửa 9 tham chiếu; kiểm chính xác 17 ID/skill/grade và source hash trong kho cũ; mỗi ID có đúng một placement chính. Đọc lại nghiệm, điều kiện, đơn vị, đồ thị và vị trí tương đối. Các skill vị trí/giao điểm ở B29 chỉ là placement học liệu, không kích hoạt taxonomy/runtime.
 - Written tự đối chiếu, không giả chấm; First Try là tham chiếu ứng viên theo cấu trúc cũ, không bắt buộc học trước; Self-check chỉ phản hồi sau nộp toàn lượt, không hint trước nộp. Chưa rà trùng ngữ nghĩa toàn kho, chưa render/browser/MathJax, chưa READY V2, không independent NotebookLM PASS; không sửa chương trước, kho CĐ, UI/runtime/scoring/Mastery/main; không merge/deploy.
 
+## Rà soát cuối lớp (#1194)
+
+- Các số liệu và tự kiểm ở trên thuộc snapshot lịch sử. Khóa nguồn bên dưới là bản hiện hành. Bao gồm bổ sung SBT #1192; B25 nêu rõ điều kiện xác định khi xét nghiệm, B27 dùng đại lượng liên tục phù hợp với mô hình hàm số. Cập nhật 13 source lock, không thay đề/đáp án/ID/placement.
+- Hiện hành: 37 item mới; 54 ID chính, 70 placement. Vai trò: {"SGK_CORE":24,"SGK_PRACTICE":23,"SGK_WRITTEN":7,"SGK_FIRST_TRY":5,"SGK_CHAPTER_READINESS":11}. Không suy PASS độc lập hoặc release.
+
 ## Khóa nguồn
-- THCS_G8_CHVII_B25_CANONICAL.md: `6f11951898a1381e803f6642e57261b46874cf2d`
+- THCS_G8_CHVII_B25_CANONICAL.md: `ef9804ba4d99526e94e073d2672b91fc8126323b`
 - THCS_G8_CHVII_B26_CANONICAL.md: `fa3bfedb6b772a5f1d889e4b3d1e70c48a24fd37`
-- THCS_G8_CHVII_B27_CANONICAL.md: `44e3b47e7facd648817194e1a028a1663e984a48`
+- THCS_G8_CHVII_B27_CANONICAL.md: `01d8c28d1206b2007d4c4881ceae52a29780574c`
 - THCS_G8_CHVII_B28_CANONICAL.md: `ea0d85e2e0614f1c4d8264cd494dfa912d53ba31`
 - THCS_G8_CHVII_B29_CANONICAL.md: `0f539eb87bb7e7d39e12ddb0399d2490b0ee7b21`
-- THCS_G8_CHVII_ITEMS.json: `c81f57cff7b7d6caeedfe7f477ca7c9862593b4e`
-- THCS_G8_CHVII_PLACEMENTS.json: `2027946b007d1516e74eb0c5aaf1790fe8ae9eea`
+- THCS_G8_CHVII_ITEMS.json: `b2c33fd4268533e1391cd8cb87393b7079b132d0`
+- THCS_G8_CHVII_PLACEMENTS.json: `0a12ec611d7494c8c1fa6759e8473a7670547073`
 - CĐ08 docs/assets/data/practice/08-phuong-trinh-bat-phuong-trinh-micro-v1.json — `f2800e5f3e5823e29ae903438fcf4917b358dce1`; reuse EQ08MICRO_001–003,013–015.
 - CĐ10 docs/assets/data/practice/10-ham-so-do-thi-micro-v1.json — `5ed48b26af58f0104d18b2a1d04210773fb38434`; reuse FUN10MICRO_001–009,011–012.

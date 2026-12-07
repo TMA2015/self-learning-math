@@ -10,13 +10,18 @@
 - 69 đối chiếu toán học/hệ số/giá trị/nhân ngược và 12 kiểm cấu trúc, không lỗi trong các phép kiểm. B07-P01 chỉnh sang (2a+3b)^3 để khác ví dụ khám phá; kiểm lại ba hệ số giữa/cuối và phương án. B07-P04 chuẩn hóa lời dẫn. Kiểm key, rubric, ID, source, placement. 
 - CĐ06 FAC06MICRO_010 và _012 có phương án D tương đương phương án A về đại số (khác cách đưa hệ số ra ngoài); không tái sử dụng hai câu. _001 không dùng do cách diễn đạt nhân tử chung lớn nhất cần quy ước hệ số; _005 không chọn. Không sửa kho cũ, lớp 6–7, ChI, UI/runtime/scoring/Mastery. Chưa rà trùng ngữ nghĩa toàn kho; chưa render/browser/MathJax, chưa READY V2, không independent NotebookLM PASS, không merge/deploy.
 
+## Rà soát cuối lớp (#1194)
+
+- Các số liệu và tự kiểm ở trên thuộc snapshot lịch sử. Khóa nguồn bên dưới là bản hiện hành; bao gồm bổ sung SBT tại #1192 và delta #1194. Sửa bản thảo B7, B9; cập nhật 17 source lock, không thay đề/đáp án/ID/placement.
+- Hiện hành: 31 item mới; 57 ID chính, 86 placement. Vai trò: {"SGK_CORE":21,"SGK_PRACTICE":31,"SGK_WRITTEN":5,"SGK_FIRST_TRY":4,"SGK_CHAPTER_READINESS":25}. Không suy PASS độc lập hoặc release.
+
 ## Khóa nguồn
 
 - THCS_G8_CHII_B06_CANONICAL.md: `73e4b9a0d4cf908a141498208add480590243136`
-- THCS_G8_CHII_B07_CANONICAL.md: `c6cfbb6698e49f5be673b60f3d8ed8247889d7fe`
+- THCS_G8_CHII_B07_CANONICAL.md: `bef197cc24a5954c56f8afa7bc339cd68ad7f04f`
 - THCS_G8_CHII_B08_CANONICAL.md: `69098d475059df2a11763e7a4e5ca6f8a7b349af`
-- THCS_G8_CHII_B09_CANONICAL.md: `16a6889facd17ea285a6ea8d6ec6a70532d0b91e`
-- THCS_G8_CHII_ITEMS.json: `c2fde89b40bf10f45e757956cfb804b0e181947c`
-- THCS_G8_CHII_PLACEMENTS.json: `1922b93fae81479377ed19da811e6209a2a35d9f`
+- THCS_G8_CHII_B09_CANONICAL.md: `fd57a780d95138ab93d62706bd571a36834dddbd`
+- THCS_G8_CHII_ITEMS.json: `b3a53230b790c7a34d0ae604698bd1178c6fe7b8`
+- THCS_G8_CHII_PLACEMENTS.json: `c60c7a301bfd3452ce1f1a3ff4f33e9bd4200a63`
 - CĐ05 docs/assets/data/practice/05-7-hang-dang-thuc-micro-v1.json — `5d98b632888d6064ecf592762b0479a56253e50f`; ID05MICRO_001–015.
 - CĐ06 docs/assets/data/practice/06-phan-tich-da-thuc-micro-v1.json — `c591e6e6467f436287647bbbf33eef8634c74c97`; FAC06MICRO_002–004,006–009,011,013–015.

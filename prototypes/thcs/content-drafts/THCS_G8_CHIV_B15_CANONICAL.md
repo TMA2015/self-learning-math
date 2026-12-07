@@ -94,6 +94,8 @@
 
     **Đề bài.** Trong tam giác ABC, D nằm trong BC, BD:DC=2:3. Qua D kẻ đường song song AC cắt AB tại E, đường song song AB cắt AC tại F. Biết AB=15 cm, AC=20 cm. Tính chu vi tứ giác AEDF.
 
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 205" width="330" role="img" aria-label="Tam giác ABC với D trên BC, E trên AB, F trên AC; AEDF là hình bình hành"><title>Hai đường qua D song song với cạnh tam giác</title><polygon points="140,20 40,180 290,180" fill="none" stroke="currentColor" stroke-width="1.8"/><polygon points="140,20 80,116 140,180 200,84" fill="#367aa821" stroke="#367aa8" stroke-width="2"/><g fill="currentColor" font-size="13"><text x="135" y="14">A</text><text x="25" y="196">B</text><text x="294" y="196">C</text><text x="136" y="196">D</text><text x="63" y="114">E</text><text x="207" y="82">F</text></g></svg>
+
     **Lời giải.** Ta có \(BD/BC=2/5\). Theo Thalès với ED∥AC, \(BE/BA=2/5\), suy BE=6 cm, AE=9 cm. Với FD∥AB, \(CF/CA=DC/BC=3/5\), suy CF=12 cm, AF=8 cm. Vì AE∥DF và AF∥ED, AEDF là hình bình hành. Chu vi bằng \(2(9+8)=34\) cm.
 
 === "Lỗi thường gặp"

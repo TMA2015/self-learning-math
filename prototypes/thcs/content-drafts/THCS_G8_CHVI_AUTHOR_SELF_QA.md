@@ -11,11 +11,16 @@
 - 84 phép đối chiếu toán học (đa thức, tích chéo, giá trị, điều kiện mẫu/số chia và số học); 232 kiểm cấu trúc/tham chiếu (tab, delimiter, Đối chiếu, key/rubric, đúng một placement chính, khóa nguồn, vai trò, self-check, ID và phân bố đáp án); không lỗi trong phép kiểm đã thực hiện. Kiểm trực tiếp sự khác nhau giữa bằng nhau theo tích chéo và giá trị tại điểm bị loại; giữ điều kiện gốc qua mọi phép biến đổi; loại điểm làm số chia bằng 0.
 - Written tự đối chiếu, không giả chấm; Self-check chỉ phản hồi sau nộp toàn lượt, không hint trước nộp. Chưa rà trùng ngữ nghĩa toàn kho, chưa render/browser/MathJax, chưa READY V2, không independent NotebookLM PASS; không sửa chương trước, kho CĐ, UI/runtime/scoring/Mastery/main; không merge/deploy.
 
+## Rà soát cuối lớp (#1194)
+
+- Các số liệu và tự kiểm ở trên thuộc snapshot lịch sử. Khóa nguồn bên dưới là bản hiện hành, bao gồm bổ sung SBT tại #1192 và delta #1194. B21 sửa diễn đạt phần bài tập mở rộng. Cập nhật 7 source lock, không thay đề/đáp án/ID/placement.
+- Hiện hành: 31 item mới; 47 ID chính, 75 placement. Vai trò: {"SGK_CORE":20,"SGK_PRACTICE":21,"SGK_WRITTEN":6,"SGK_FIRST_TRY":4,"SGK_CHAPTER_READINESS":24}. Không suy PASS độc lập hoặc release.
+
 ## Khóa nguồn
-- THCS_G8_CHVI_B21_CANONICAL.md: `a70e69c1c6c04168c5021fbb05360772c01beb03`
+- THCS_G8_CHVI_B21_CANONICAL.md: `91444b616cae19b95e86a8900b3f3a8b97322d2f`
 - THCS_G8_CHVI_B22_CANONICAL.md: `3a2d0b94b48eb3821c6b6aa7bd37f833703f41f3`
 - THCS_G8_CHVI_B23_CANONICAL.md: `1e6afd644a5f4f5d8319169123311ff631f24a94`
 - THCS_G8_CHVI_B24_CANONICAL.md: `cc774e2f935d1a67f6daa2470650dfbd2a1ad8be`
-- THCS_G8_CHVI_ITEMS.json: `e1f46e44a03b505d1866f247097268daac1b68f5`
-- THCS_G8_CHVI_PLACEMENTS.json: `5da3eed2cc847b80ccb52ea010b6b7ca9eccf4a7`
+- THCS_G8_CHVI_ITEMS.json: `6818594dad85125bee5c0a1919b6d629b896894d`
+- THCS_G8_CHVI_PLACEMENTS.json: `86c195cef44103cb3674ad79929c9dfeeb8de6d5`
 - CĐ07 docs/assets/data/practice/07-phan-thuc-dai-so-micro-v1.json — `0bb82b24a8259f1814a596f7672b850702cd70d6`; reuse RAT07MICRO_001–006,008–015,017–018.

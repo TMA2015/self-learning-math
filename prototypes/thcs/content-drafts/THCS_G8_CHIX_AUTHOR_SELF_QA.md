@@ -10,13 +10,18 @@
 - Written tự đối chiếu, chấp nhận cách giải đúng tương đương, không giả chấm. First Try là tham chiếu ứng viên. Self-check phản hồi sau nộp toàn lượt, không hint trước nộp; dùng lại ID Core/Practice, không phải đề khảo thí độc lập.
 - Chưa rà trùng ngữ nghĩa toàn kho, chưa render/browser/MathJax, chưa READY V2, chưa có phản biện độc lập. Chỉ sửa 4 bài trước theo Issue #1192; không thay kho CĐ, runtime/UI/scoring/Mastery/main, không merge/deploy.
 
+## Rà soát cuối lớp (#1194)
+
+- Các số liệu và tự kiểm ở trên thuộc snapshot lịch sử. Khóa nguồn bên dưới là bản hiện hành. B33–37 thống nhất nhãn Lời giải, B35 chỉnh tiêu đề ví dụ, B36 nêu mặt đất nằm ngang. Cập nhật 35 source lock, không thay đề/đáp án/ID/placement.
+- Hiện hành: 35 item mới; 46 ID chính, 70 placement. Vai trò: {"SGK_CORE":19,"SGK_PRACTICE":22,"SGK_FIRST_TRY":5,"SGK_CHAPTER_READINESS":19,"SGK_WRITTEN":5}. Không suy PASS độc lập hoặc release.
+
 ## Khóa nguồn
-- THCS_G8_CHIX_B33_CANONICAL.md: `34369e9105d7a88e8f34e85bf099b49ae00f86cb`
-- THCS_G8_CHIX_B34_CANONICAL.md: `6b846105e60a06f698f80b0a5f8d5f2a2b29c4a9`
-- THCS_G8_CHIX_B35_CANONICAL.md: `a1ee13cc5b9c6df47cac34a67fa8fa52adfd118c`
-- THCS_G8_CHIX_B36_CANONICAL.md: `ea16fd84c292472ddcdada1c5c176320ca2400a2`
-- THCS_G8_CHIX_B37_CANONICAL.md: `ca4202c1d3983ba7254e3f2b4e191e42aaef7c8c`
-- THCS_G8_CHIX_ITEMS.json: `89ac1d892980e2786ad29366dca3f0bdec0cc1c8`
+- THCS_G8_CHIX_B33_CANONICAL.md: `cdf95830b49d27f3456baac2f90eadb0e8ec6629`
+- THCS_G8_CHIX_B34_CANONICAL.md: `625785210fc21479eb4313811304a51a9a639fb1`
+- THCS_G8_CHIX_B35_CANONICAL.md: `c3bd0425fe54ae24a70daeb2c6673c6416d64b63`
+- THCS_G8_CHIX_B36_CANONICAL.md: `71695b0933d7b385a02684b4e1ab240fd021323a`
+- THCS_G8_CHIX_B37_CANONICAL.md: `f51a1fca66c5e6832e4d62ec76d8df87d2dc4795`
+- THCS_G8_CHIX_ITEMS.json: `b15a640f4814ff9b0043265639817deb83cee8c6`
 - THCS_G8_CHIX_PLACEMENTS.json: `53b6844e073159e5ef77b08f727b26bdea035870`
 - CĐ17 docs/assets/data/practice/17-thales-dong-dang-micro-v1.json — `01c8326343d050959aca0d98d7042e463c993612`; reuse GEO17MICRO_007–012,014,015.
 - CĐ18 docs/assets/data/practice/18-he-thuc-luong-micro-v1.json — `a4a3335b36b51cb6fbe410aab1e72a7fdb1de36b`; reuse GEO18MICRO_001–003.

@@ -55,31 +55,31 @@
 
     **Đề bài.** Tam giác vuông có hai cạnh góc vuông 8 và 15 cm. Tính cạnh huyền.
 
-    **Giải.** \(c=\sqrt{64+225}=\sqrt{289}=17\) cm.
+    **Lời giải.** \(c=\sqrt{64+225}=\sqrt{289}=17\) cm.
 
     ### 3.2. Tìm cạnh góc vuông
 
     **Đề bài.** Cạnh huyền dài 13 cm, một cạnh góc vuông 12 cm. Tính cạnh còn lại.
 
-    **Giải.** \(a=\sqrt{13^2-12^2}=5\) cm.
+    **Lời giải.** \(a=\sqrt{13^2-12^2}=5\) cm.
 
     ### 3.3. Nhận biết tam giác vuông
 
     **Đề bài.** Tam giác có cạnh 9, 12, 15 cm có vuông không?
 
-    **Giải.** 9 + 12 > 15 nên là tam giác không suy biến. \(9^2+12^2=225=15^2\). Tam giác vuông tại đỉnh đối diện cạnh 15 cm.
+    **Lời giải.** 9 + 12 > 15 nên là tam giác không suy biến. \(9^2+12^2=225=15^2\). Tam giác vuông tại đỉnh đối diện cạnh 15 cm.
 
-    ### 3.4. Tính đường cao và so sánh đường xiên
+    ### 3.4. Tính đường cao tới cạnh huyền
 
     **Đề bài.** ABC vuông tại A, AB = 8, AC = 15 cm, AH vuông góc BC. Tính AH.
 
-    **Giải.** BC = 17 cm. Từ hai công thức diện tích, \(AH=8\cdot15/17=120/17\) cm.
+    **Lời giải.** BC = 17 cm. Từ hai công thức diện tích, \(AH=8\cdot15/17=120/17\) cm.
 
     ### 3.5. Khoảng cách thực tế
 
     **Đề bài.** Một người đi 2,4 km về phía đông, sau đó 1,8 km về phía bắc. Tính khoảng cách thẳng từ điểm đầu đến điểm cuối.
 
-    **Giải.** Hai đoạn đường vuông góc. Khoảng cách là \(\sqrt{2,4^2+1,8^2}=3\) km.
+    **Lời giải.** Hai đoạn đường vuông góc. Khoảng cách là \(\sqrt{2,4^2+1,8^2}=3\) km.
 
 === "Lỗi thường gặp"
 

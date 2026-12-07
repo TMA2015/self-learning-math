@@ -106,7 +106,7 @@
 
     **Lời giải.** Tách \(7x=2x+5x\): \(x^2+2x+5x+10=x(x+2)+5(x+2)=(x+2)(x+5)\).
 
-    Với biểu thức thứ hai, thêm rồi bớt cùng một hạng tử \(4x^2\): \(x^4+4=(x^2+2)^2-(2x)^2=(x^2-2x+2)(x^2+2x+2)\). Kiểm bằng khai triển. Đây là cách mở rộng khi ba phương pháp cơ bản chưa áp dụng ngay được, không phải kiến thức bắt buộc của Core.
+    Với biểu thức thứ hai, thêm rồi bớt cùng một hạng tử \(4x^2\): \(x^4+4=(x^2+2)^2-(2x)^2=(x^2-2x+2)(x^2+2x+2)\). Kiểm bằng khai triển. Đây là cách mở rộng tham khảo SBT, hữu ích khi ba phương pháp cơ bản chưa áp dụng ngay được.
 
 === "Lỗi thường gặp"
 

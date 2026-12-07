@@ -11,13 +11,18 @@
 - 62 phép kiểm số học/hệ số đa thức/điều kiện, 15 kiểm cấu trúc tab/delimiter/Đối chiếu; key/options, rubric, khóa nguồn, placement không orphan, phân bố key A/B/C/D = 7/8/7/8. Phát hiện bộ lọc Core dùng chuỗi -C khớp nhầm CHI trước commit item, sửa bằng hậu tố vai trò chính xác và kiểm mỗi item có đúng một placement chính, không đưa Written vào Core/Tự kiểm tra. Chốt 75 placement. Tự kiểm tra chỉ phản hồi sau nộp toàn lượt, không hint trước nộp.
 - Không sửa kho cũ, lớp 6–7, UI/runtime/scoring/Mastery. Chưa browser/MathJax, chưa READY V2, không independent NotebookLM PASS, không merge/deploy.
 
+## Rà soát cuối lớp (#1194)
+
+- Các số liệu và tự kiểm ở trên thuộc snapshot lịch sử. Khóa nguồn bên dưới là bản hiện hành; delta #1194. Sửa bản thảo B2; cập nhật 7 source lock, không thay đề/đáp án/ID/placement.
+- Hiện hành: 36 item mới; 45 ID chính, 75 placement. Vai trò: {"SGK_CORE":19,"SGK_PRACTICE":20,"SGK_WRITTEN":6,"SGK_FIRST_TRY":5,"SGK_CHAPTER_READINESS":25}. Không suy PASS độc lập hoặc release.
+
 ## Khóa nguồn
 
 - THCS_G8_CHI_B01_CANONICAL.md: `17ff29ef26a24b64dd98cfb1778123fffffd195a`
-- THCS_G8_CHI_B02_CANONICAL.md: `9e64e1eec98ca9daa2f6d5bb0397322abe0a7f25`
+- THCS_G8_CHI_B02_CANONICAL.md: `0aed07eb7460794ac3e75d38c72cb18dc58305e8`
 - THCS_G8_CHI_B03_CANONICAL.md: `147ef94ffc47b74a283c0eb7e695a88f46a0fd45`
 - THCS_G8_CHI_B04_CANONICAL.md: `0259c8ba6b613bed258d930bffa79a50bbdde80b`
 - THCS_G8_CHI_B05_CANONICAL.md: `dd217630b07ae26c5ce499d84cad008e6f34e216`
-- THCS_G8_CHI_ITEMS.json: `54ab0cd105ec03ec6cfe72289be58c08bb86f35b`
+- THCS_G8_CHI_ITEMS.json: `f7fa579d76a4428667cdef6e942ad2af64ec85db`
 - THCS_G8_CHI_PLACEMENTS.json: `55a8de7cd34964fa703b569cb578589ab0974bf6`
 - CĐ04 micro: docs/assets/data/practice/04-bieu-thuc-dai-so-micro-v1.json — `16cb0c2befdbd9a85be7e1239d81e054de6d2039`; reuse ALG04MICRO_001,004–006,008–010,013–014.
