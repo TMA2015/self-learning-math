@@ -1,0 +1,1014 @@
+[
+  {
+    "item_id": "THCS-G7-CHX-B36-C01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Hình hộp chữ nhật có bao nhiêu đỉnh, cạnh và đường chéo khối?",
+    "options": [
+      {
+        "id": "A",
+        "text": "8 đỉnh, 12 cạnh, 4 đường chéo"
+      },
+      {
+        "id": "B",
+        "text": "8 đỉnh, 6 cạnh, 4 đường chéo"
+      },
+      {
+        "id": "C",
+        "text": "6 đỉnh, 12 cạnh, 8 đường chéo"
+      },
+      {
+        "id": "D",
+        "text": "8 đỉnh, 12 cạnh, 12 đường chéo"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "Phân biệt đường chéo khối với đường chéo của mặt."
+    ],
+    "worked_solution": "Có 8 đỉnh, 12 cạnh và 4 đường chéo nối hai đỉnh không cùng nằm trên một mặt.",
+    "skill_ids": [
+      "nhan-biet-hinh-hop-lap-phuong"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHX_B36_CANONICAL.md",
+      "blob": "4bc883159b507751b35bcae02768e019dde7f78e",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHX"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 36, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHX-B36-C02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Hình hộp ABCD.MNPQ có cạnh bên AM, BN, CP, DQ. Đoạn nào là đường chéo khối?",
+    "options": [
+      {
+        "id": "A",
+        "text": "AC"
+      },
+      {
+        "id": "B",
+        "text": "AM"
+      },
+      {
+        "id": "C",
+        "text": "AP"
+      },
+      {
+        "id": "D",
+        "text": "MN"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Tìm đỉnh ở đáy trên tương ứng với C, đối diện A."
+    ],
+    "worked_solution": "AP nối hai đỉnh không cùng thuộc một mặt. AC là đường chéo đáy; AM,MN là cạnh.",
+    "skill_ids": [
+      "nhan-biet-hinh-hop-lap-phuong"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHX_B36_CANONICAL.md",
+      "blob": "4bc883159b507751b35bcae02768e019dde7f78e",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHX"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 36, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHX-B36-C03",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Để gấp hộp chữ nhật kín dài 7 cm, rộng 4 cm, cao 2 cm, cần sáu mặt có kích thước nào?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Hai 7×4, hai 7×2, hai 4×2 (cm)"
+      },
+      {
+        "id": "B",
+        "text": "Bốn 7×4, hai 4×2 (cm)"
+      },
+      {
+        "id": "C",
+        "text": "Hai 7×4, bốn 7×2 (cm)"
+      },
+      {
+        "id": "D",
+        "text": "Sáu 7×4 (cm)"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "Hai mặt đối diện có cùng kích thước."
+    ],
+    "worked_solution": "Có hai mặt mỗi loại: 7×4, 7×2, 4×2; tổng sáu mặt.",
+    "skill_ids": [
+      "nhan-biet-hinh-hop-lap-phuong"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHX_B36_CANONICAL.md",
+      "blob": "4bc883159b507751b35bcae02768e019dde7f78e",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHX"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 36, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHX-B36-P01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Hộp không nắp có đáy 9 × 5 cm, cao 4 cm. Bỏ qua mép dán, diện tích bìa cần dùng là:",
+    "options": [
+      {
+        "id": "A",
+        "text": "112 cm²"
+      },
+      {
+        "id": "B",
+        "text": "157 cm²"
+      },
+      {
+        "id": "C",
+        "text": "202 cm²"
+      },
+      {
+        "id": "D",
+        "text": "180 cm²"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Cộng diện tích bốn mặt bên và một đáy."
+    ],
+    "worked_solution": "Sxq=2(9+5)×4=112 cm², một đáy 45 cm². Tổng 157 cm².",
+    "skill_ids": [
+      "dien-tich-xung-quanh-hop-chu-nhat"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHX_B36_CANONICAL.md",
+      "blob": "4bc883159b507751b35bcae02768e019dde7f78e",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHX"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 36, mục 2.3; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHX-B36-P02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Một khối lập phương cạnh 6 cm được sơn cả sáu mặt. Diện tích sơn là:",
+    "options": [
+      {
+        "id": "A",
+        "text": "144 cm²"
+      },
+      {
+        "id": "B",
+        "text": "216 cm²"
+      },
+      {
+        "id": "C",
+        "text": "36 cm²"
+      },
+      {
+        "id": "D",
+        "text": "216 cm³"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Mỗi mặt có diện tích 6²; sơn đủ sáu mặt."
+    ],
+    "worked_solution": "6×6²=216 cm².",
+    "skill_ids": [
+      "dien-tich-xung-quanh-hop-chu-nhat"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHX_B36_CANONICAL.md",
+      "blob": "4bc883159b507751b35bcae02768e019dde7f78e",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHX"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 36, mục 2.3; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHX-B36-P03",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Lập phương có diện tích xung quanh 324 cm². Thể tích bằng:",
+    "options": [
+      {
+        "id": "A",
+        "text": "81 cm³"
+      },
+      {
+        "id": "B",
+        "text": "486 cm³"
+      },
+      {
+        "id": "C",
+        "text": "729 cm³"
+      },
+      {
+        "id": "D",
+        "text": "2916 cm³"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Chia diện tích xung quanh cho 4 để tìm bình phương cạnh."
+    ],
+    "worked_solution": "a²=324/4=81, a=9 cm. V=9³=729 cm³.",
+    "skill_ids": [
+      "the-tich-hop-chu-nhat"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHX_B36_CANONICAL.md",
+      "blob": "4bc883159b507751b35bcae02768e019dde7f78e",
+      "heading": "§2.4",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHX"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 36, mục 2.4; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHX-B36-P04",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Lòng thùng dài 0,8 m, rộng 25 cm, cao 3 dm. Dung tích thùng là:",
+    "options": [
+      {
+        "id": "A",
+        "text": "6 lít"
+      },
+      {
+        "id": "B",
+        "text": "60 lít"
+      },
+      {
+        "id": "C",
+        "text": "600 lít"
+      },
+      {
+        "id": "D",
+        "text": "6000 lít"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Đổi ba độ dài sang dm."
+    ],
+    "worked_solution": "8×2,5×3=60 dm³=60 lít.",
+    "skill_ids": [
+      "doi-don-vi-do-luong"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHX_B36_CANONICAL.md",
+      "blob": "4bc883159b507751b35bcae02768e019dde7f78e",
+      "heading": "§2.4",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHX"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 36, mục 2.4; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHX-B36-P05",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Bể đáy 50 × 30 cm, cao 40 cm, nước sâu 25 cm. Thả vật đặc thể tích 3000 cm³ ngập hoàn toàn, không hút nước. Mực nước mới là:",
+    "options": [
+      {
+        "id": "A",
+        "text": "27 cm"
+      },
+      {
+        "id": "B",
+        "text": "30 cm"
+      },
+      {
+        "id": "C",
+        "text": "32 cm"
+      },
+      {
+        "id": "D",
+        "text": "40 cm"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "Chia thể tích vật chìm cho diện tích đáy bể."
+    ],
+    "worked_solution": "Độ dâng=3000/(50×30)=2 cm. Mực mới 27 cm <40 cm, không tràn.",
+    "skill_ids": [
+      "the-tich-hop-chu-nhat"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHX_B36_CANONICAL.md",
+      "blob": "4bc883159b507751b35bcae02768e019dde7f78e",
+      "heading": "§2.4",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHX"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 36, mục 2.4; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHX-B36-W01",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Một bể kính không nắp có kích thước lòng trong dài 60 cm, rộng 35 cm, cao 40 cm. Coi độ dày kính và mép ghép không đáng kể. (a) Tính diện tích kính. (b) Bể chứa nước sâu 30 cm, tính số lít nước. (c) Tính số lít cần thêm để đầy bể.",
+    "answer_key": "9700 cm²; 63 lít; thêm 21 lít.",
+    "worked_solution": "Bốn mặt bên có diện tích 2(60+35)×40=7600 cm²; đáy 60×35=2100 cm², kính 9700 cm². Nước: 60×35×30=63000 cm³=63 lít. Phần còn trống cao 10 cm: 21000 cm³=21 lít.",
+    "rubric": [
+      {
+        "criterion": "Tính đúng diện tích bốn mặt bên.",
+        "points": 1
+      },
+      {
+        "criterion": "Cộng một đáy, không cộng nắp.",
+        "points": 1
+      },
+      {
+        "criterion": "Tính và đổi thể tích nước thành lít.",
+        "points": 1
+      },
+      {
+        "criterion": "Tính lượng còn thiếu đúng.",
+        "points": 1
+      }
+    ],
+    "rubric_total": 4,
+    "skill_ids": [
+      "dien-tich-xung-quanh-hop-chu-nhat",
+      "the-tich-hop-chu-nhat",
+      "doi-don-vi-do-luong"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHX_B36_CANONICAL.md",
+      "blob": "4bc883159b507751b35bcae02768e019dde7f78e",
+      "heading": "§2.3–2.4",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHX"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 36; chấp nhận cách giải tương đương đúng; rubric chỉ để tự đối chiếu."
+  },
+  {
+    "item_id": "THCS-G7-CHX-B36-W02",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Vẽ hình khai triển của hộp kín dài 5 cm, rộng 3 cm, cao 2 cm. Dùng một dải bốn hình chữ nhật làm mặt bên, gắn hai đáy ở hai phía đối nhau. Ghi kích thước từng mặt và tính diện tích bìa (bỏ qua mép dán).",
+    "answer_key": "Dải rộng 5,3,5,3 cm và cao 2 cm; hai đáy 5×3 cm gắn ở hai phía đối nhau vào cạnh rộng 5 cm; diện tích 62 cm².",
+    "worked_solution": "Một mẫu hợp lệ: vẽ liên tiếp bốn hình chữ nhật 5×2,3×2,5×2,3×2 cm, chung cạnh cao 2 cm. Gắn một hình 5×3 vào cạnh trên và một hình 5×3 vào cạnh dưới của hình thứ nhất. Gấp theo năm cạnh chung được hộp. Tổng diện tích 2(5+3)×2+2×5×3=62 cm².",
+    "rubric": [
+      {
+        "criterion": "Dải bốn mặt bên đúng kích thước và thứ tự.",
+        "points": 1
+      },
+      {
+        "criterion": "Hai đáy đúng kích thước, gắn đúng cạnh ở hai phía.",
+        "points": 1
+      },
+      {
+        "criterion": "Ghi đủ kích thước và hình không chồng lặp khi gấp.",
+        "points": 1
+      },
+      {
+        "criterion": "Tính diện tích bìa đúng.",
+        "points": 1
+      }
+    ],
+    "rubric_total": 4,
+    "skill_ids": [
+      "nhan-biet-hinh-hop-lap-phuong",
+      "dien-tich-xung-quanh-hop-chu-nhat"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHX_B36_CANONICAL.md",
+      "blob": "4bc883159b507751b35bcae02768e019dde7f78e",
+      "heading": "§2.1–2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHX"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 36; chấp nhận cách giải tương đương đúng; rubric chỉ để tự đối chiếu."
+  },
+  {
+    "item_id": "THCS-G7-CHX-B37-C01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Lăng trụ đứng tam giác có bao nhiêu mặt và cạnh?",
+    "options": [
+      {
+        "id": "A",
+        "text": "5 mặt, 9 cạnh"
+      },
+      {
+        "id": "B",
+        "text": "6 mặt, 12 cạnh"
+      },
+      {
+        "id": "C",
+        "text": "4 mặt, 6 cạnh"
+      },
+      {
+        "id": "D",
+        "text": "5 mặt, 6 cạnh"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "Cộng hai đáy với ba mặt bên; cộng sáu cạnh đáy với ba cạnh bên."
+    ],
+    "worked_solution": "Có 2+3=5 mặt và 6+3=9 cạnh.",
+    "skill_ids": [
+      "nhan-biet-lang-tru-dung"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHX_B37_CANONICAL.md",
+      "blob": "441e9b8c77e9dcf1a9386d32394ca6d2c4d9ec73",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHX"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 37, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHX-B37-C02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Lăng trụ đứng tứ giác có đáy là hình thang. Các mặt bên là:",
+    "options": [
+      {
+        "id": "A",
+        "text": "Bốn hình thang"
+      },
+      {
+        "id": "B",
+        "text": "Bốn tam giác"
+      },
+      {
+        "id": "C",
+        "text": "Bốn hình chữ nhật"
+      },
+      {
+        "id": "D",
+        "text": "Hai hình chữ nhật"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Mặt bên của lăng trụ đứng luôn là hình chữ nhật."
+    ],
+    "worked_solution": "Bốn cạnh của tứ giác đáy tương ứng bốn mặt bên hình chữ nhật.",
+    "skill_ids": [
+      "nhan-biet-lang-tru-dung"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHX_B37_CANONICAL.md",
+      "blob": "441e9b8c77e9dcf1a9386d32394ca6d2c4d9ec73",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHX"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 37, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHX-B37-C03",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Hình khai triển của lăng trụ đứng đáy tam giác cạnh 5, 5, 6 cm, cạnh bên 8 cm gồm:",
+    "options": [
+      {
+        "id": "A",
+        "text": "Ba hình chữ nhật 5×8,5×8,6×8 và hai tam giác đáy bằng nhau"
+      },
+      {
+        "id": "B",
+        "text": "Ba hình chữ nhật 5×6,5×6,8×8 và một tam giác"
+      },
+      {
+        "id": "C",
+        "text": "Hai tam giác và hai hình chữ nhật 5×8"
+      },
+      {
+        "id": "D",
+        "text": "Năm hình chữ nhật"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "Mỗi cạnh đáy ứng với chiều rộng của một mặt bên."
+    ],
+    "worked_solution": "Ba mặt bên có cùng chiều cao 8 cm, chiều rộng 5,5,6 cm; hai đáy là tam giác bằng nhau.",
+    "skill_ids": [
+      "nhan-biet-lang-tru-dung"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHX_B37_CANONICAL.md",
+      "blob": "441e9b8c77e9dcf1a9386d32394ca6d2c4d9ec73",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHX"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 37, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHX-B37-P01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Lăng trụ đứng tam giác có ba cạnh đáy 6, 8, 10 cm, chiều cao 7 cm. Diện tích xung quanh là:",
+    "options": [
+      {
+        "id": "A",
+        "text": "168 cm²"
+      },
+      {
+        "id": "B",
+        "text": "240 cm²"
+      },
+      {
+        "id": "C",
+        "text": "336 cm²"
+      },
+      {
+        "id": "D",
+        "text": "56 cm²"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "Tính chu vi một đáy rồi nhân chiều cao lăng trụ."
+    ],
+    "worked_solution": "(6+8+10)×7=168 cm².",
+    "skill_ids": [
+      "dien-tich-xung-quanh-lang-tru"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHX_B37_CANONICAL.md",
+      "blob": "441e9b8c77e9dcf1a9386d32394ca6d2c4d9ec73",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHX"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 37, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHX-B37-P02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Lăng trụ đứng có đáy tam giác vuông, hai cạnh góc vuông 5 và 12 cm; cạnh bên 10 cm. Thể tích bằng:",
+    "options": [
+      {
+        "id": "A",
+        "text": "600 cm³"
+      },
+      {
+        "id": "B",
+        "text": "300 cm³"
+      },
+      {
+        "id": "C",
+        "text": "170 cm³"
+      },
+      {
+        "id": "D",
+        "text": "60 cm³"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Diện tích tam giác vuông bằng nửa tích hai cạnh góc vuông."
+    ],
+    "worked_solution": "Sđáy=5×12/2=30 cm². V=30×10=300 cm³.",
+    "skill_ids": [
+      "the-tich-lang-tru"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHX_B37_CANONICAL.md",
+      "blob": "441e9b8c77e9dcf1a9386d32394ca6d2c4d9ec73",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHX"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 37, mục 2.3; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHX-B37-P03",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Lăng trụ đứng đáy hình thang có hai cạnh song song 12, 8 cm, chiều cao hình thang 3 cm. Cạnh bên lăng trụ dài 5 cm. Thể tích bằng:",
+    "options": [
+      {
+        "id": "A",
+        "text": "300 cm³"
+      },
+      {
+        "id": "B",
+        "text": "100 cm³"
+      },
+      {
+        "id": "C",
+        "text": "150 cm³"
+      },
+      {
+        "id": "D",
+        "text": "60 cm³"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Tính diện tích hình thang trước; phân biệt hai chiều cao."
+    ],
+    "worked_solution": "Sđáy=(12+8)×3/2=30 cm². V=30×5=150 cm³.",
+    "skill_ids": [
+      "the-tich-lang-tru"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHX_B37_CANONICAL.md",
+      "blob": "441e9b8c77e9dcf1a9386d32394ca6d2c4d9ec73",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHX"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 37, mục 2.3; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHX-B37-P04",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Lều lăng trụ đứng tam giác có hai cạnh mái dài 2,5 m mỗi cạnh, cạnh đáy 3 m và chiều dài lều 4 m. Chỉ phủ hai mái. Diện tích bạt là:",
+    "options": [
+      {
+        "id": "A",
+        "text": "32 m²"
+      },
+      {
+        "id": "B",
+        "text": "20 m²"
+      },
+      {
+        "id": "C",
+        "text": "12 m²"
+      },
+      {
+        "id": "D",
+        "text": "10 m²"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Hai mái là hai hình chữ nhật 2,5 × 4 m."
+    ],
+    "worked_solution": "2×2,5×4=20 m². Không tính mặt tiếp đất và hai đầu tam giác.",
+    "skill_ids": [
+      "dien-tich-xung-quanh-lang-tru"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHX_B37_CANONICAL.md",
+      "blob": "441e9b8c77e9dcf1a9386d32394ca6d2c4d9ec73",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHX"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 37, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHX-B37-P05",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Lăng trụ đứng có chu vi đáy 18 cm, diện tích một đáy 16 cm², cạnh bên 5 cm. Diện tích toàn phần là:",
+    "options": [
+      {
+        "id": "A",
+        "text": "90 cm²"
+      },
+      {
+        "id": "B",
+        "text": "106 cm²"
+      },
+      {
+        "id": "C",
+        "text": "122 cm²"
+      },
+      {
+        "id": "D",
+        "text": "80 cm²"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Toàn phần gồm diện tích xung quanh và hai đáy."
+    ],
+    "worked_solution": "18×5+2×16=122 cm².",
+    "skill_ids": [
+      "dien-tich-xung-quanh-lang-tru"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHX_B37_CANONICAL.md",
+      "blob": "441e9b8c77e9dcf1a9386d32394ca6d2c4d9ec73",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHX"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 37, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHX-B37-P06",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Một khối ghép gồm hộp chữ nhật thể tích 48 cm³ và lăng trụ đứng tam giác thể tích 24 cm³, hai phần chỉ tiếp xúc ở mặt chung. Thể tích khối ghép bằng:",
+    "options": [
+      {
+        "id": "A",
+        "text": "24 cm³"
+      },
+      {
+        "id": "B",
+        "text": "48 cm³"
+      },
+      {
+        "id": "C",
+        "text": "72 cm³"
+      },
+      {
+        "id": "D",
+        "text": "1152 cm³"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Hai phần không chồng thể tích nên cộng."
+    ],
+    "worked_solution": "V=48+24=72 cm³.",
+    "skill_ids": [
+      "the-tich-lang-tru"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHX_B37_CANONICAL.md",
+      "blob": "441e9b8c77e9dcf1a9386d32394ca6d2c4d9ec73",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHX"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 37, mục 2.3; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHX-B37-W01",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Một khối gỗ lăng trụ đứng có đáy hình thang vuông, hai cạnh song song 11 cm và 8 cm, chiều cao hình thang 4 cm, cạnh còn lại 5 cm. Chiều cao lăng trụ 12 cm. (a) Tính diện tích xung quanh. (b) Tính thể tích. (c) Tính diện tích sơn nếu phủ mọi mặt trừ một đáy hình thang.",
+    "answer_key": "336 cm²; 456 cm³; 374 cm².",
+    "worked_solution": "Chu vi đáy 11+8+4+5=28 cm. Sxq=28×12=336 cm². Sđáy=(11+8)×4/2=38 cm², V=38×12=456 cm³. Sơn bốn mặt bên và một đáy: 336+38=374 cm².",
+    "rubric": [
+      {
+        "criterion": "Tính chu vi và diện tích xung quanh.",
+        "points": 1
+      },
+      {
+        "criterion": "Tính diện tích một đáy.",
+        "points": 1
+      },
+      {
+        "criterion": "Tính thể tích đúng đơn vị.",
+        "points": 1
+      },
+      {
+        "criterion": "Chọn đúng các mặt sơn và tính diện tích.",
+        "points": 1
+      }
+    ],
+    "rubric_total": 4,
+    "skill_ids": [
+      "dien-tich-xung-quanh-lang-tru",
+      "the-tich-lang-tru",
+      "dien-tich-day"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHX_B37_CANONICAL.md",
+      "blob": "441e9b8c77e9dcf1a9386d32394ca6d2c4d9ec73",
+      "heading": "§2.2–2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHX"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 37; chấp nhận cách giải tương đương đúng; rubric chỉ để tự đối chiếu."
+  },
+  {
+    "item_id": "THCS-G7-CHX-B37-W02",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Tạo hình khai triển của lăng trụ đứng tam giác có đáy tam giác vuông cạnh 6, 8, 10 cm và chiều cao lăng trụ 4 cm. Vẽ dải mặt bên, hai đáy, ghi kích thước. Tính diện tích toàn phần và thể tích.",
+    "answer_key": "Dải 10,8,6 cm cùng cao 4 cm, hai tam giác 6–8–10 gắn vào hai phía đối nhau của mặt 10×4, cạnh 8 khớp mặt 8×4 và cạnh 6 khớp mặt 6×4; 144 cm²; 96 cm³.",
+    "worked_solution": "Vẽ dải ba chữ nhật 10×4,8×4,6×4 cm theo thứ tự. Gắn hai tam giác vuông bằng nhau ở hai phía đối nhau của cạnh dài 10 của mặt đầu, sắp cạnh 8 tiếp giáp về phía mặt thứ hai khi gấp. Sxq=(10+8+6)×4=96 cm². Mỗi đáy 6×8/2=24 cm², Stp=96+48=144 cm², V=24×4=96 cm³.",
+    "rubric": [
+      {
+        "criterion": "Ba mặt bên đúng kích thước và thứ tự.",
+        "points": 1
+      },
+      {
+        "criterion": "Hai đáy khớp đúng cạnh khi gấp, ghi kích thước.",
+        "points": 1
+      },
+      {
+        "criterion": "Tính diện tích toàn phần.",
+        "points": 1
+      },
+      {
+        "criterion": "Tính thể tích.",
+        "points": 1
+      }
+    ],
+    "rubric_total": 4,
+    "skill_ids": [
+      "nhan-biet-lang-tru-dung",
+      "dien-tich-xung-quanh-lang-tru",
+      "the-tich-lang-tru"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHX_B37_CANONICAL.md",
+      "blob": "441e9b8c77e9dcf1a9386d32394ca6d2c4d9ec73",
+      "heading": "§2.1–2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHX"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 37; chấp nhận cách giải tương đương đúng; rubric chỉ để tự đối chiếu."
+  }
+]
