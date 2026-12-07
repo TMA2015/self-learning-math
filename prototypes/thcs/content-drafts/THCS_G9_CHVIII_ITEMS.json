@@ -1,0 +1,1387 @@
+[
+  {
+    "item_id": "THCS-G9-CHVIII-B25-C01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Hoạt động nào là phép thử ngẫu nhiên?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Tính 3²+4²"
+      },
+      {
+        "id": "B",
+        "text": "Rút kín một thẻ trong hộp có bốn thẻ mang số khác nhau và ghi số thẻ"
+      },
+      {
+        "id": "C",
+        "text": "Đếm số cạnh của một hình vuông"
+      },
+      {
+        "id": "D",
+        "text": "Đổi 1 m thành cm"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Cần chưa biết trước kết quả nhưng liệt kê được các khả năng."
+    ],
+    "worked_solution": "Chỉ việc rút kín thẻ có kết quả chưa biết trước; có bốn số có thể xuất hiện.",
+    "skill_ids": [
+      "phep-thu-ngau-nhien"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHVIII_B25_CANONICAL.md",
+      "blob": "9ce11a5b70ce006d076b102bf064c9b2ccfc7c60",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHVIII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 25, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHVIII-B25-C02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Tung một đồng xu hai lần, ghi thứ tự mặt sấp S, ngửa N. Không gian mẫu đúng là",
+    "options": [
+      {
+        "id": "A",
+        "text": "{S; N}"
+      },
+      {
+        "id": "B",
+        "text": "{SS; NN}"
+      },
+      {
+        "id": "C",
+        "text": "{SS; SN; NN}"
+      },
+      {
+        "id": "D",
+        "text": "{SS; SN; NS; NN}"
+      }
+    ],
+    "answer_key": "D",
+    "hints": [
+      "Mỗi mặt ở lần đầu kết hợp với cả hai mặt ở lần sau."
+    ],
+    "worked_solution": "Bốn chuỗi SS,SN,NS,NN; SN và NS là hai kết quả khác nhau.",
+    "skill_ids": [
+      "khong-gian-mau"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHVIII_B25_CANONICAL.md",
+      "blob": "9ce11a5b70ce006d076b102bf064c9b2ccfc7c60",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHVIII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "D"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 25, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHVIII-B25-P01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Quay hai vòng quay, vòng I có 2 ô ghi A,B; vòng II có 5 ô ghi 1 đến 5. Ghi kết quả theo thứ tự hai vòng, mọi cặp đều có thể xảy ra. Có bao nhiêu kết quả?",
+    "options": [
+      {
+        "id": "A",
+        "text": "10"
+      },
+      {
+        "id": "B",
+        "text": "7"
+      },
+      {
+        "id": "C",
+        "text": "5"
+      },
+      {
+        "id": "D",
+        "text": "25"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "Lập bảng hai hàng, năm cột."
+    ],
+    "worked_solution": "Mỗi chữ có 5 số đi kèm, tổng 2·5=10 kết quả.",
+    "skill_ids": [
+      "khong-gian-mau"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHVIII_B25_CANONICAL.md",
+      "blob": "9ce11a5b70ce006d076b102bf064c9b2ccfc7c60",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHVIII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 25, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHVIII-B25-P02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Hộp có năm thẻ phân biệt ghi 1 đến 5. Rút lần lượt hai thẻ không hoàn lại, ghi thứ tự. Số kết quả có thể là",
+    "options": [
+      {
+        "id": "A",
+        "text": "25"
+      },
+      {
+        "id": "B",
+        "text": "10"
+      },
+      {
+        "id": "C",
+        "text": "20"
+      },
+      {
+        "id": "D",
+        "text": "5"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Mỗi thẻ đầu có bốn thẻ còn lại."
+    ],
+    "worked_solution": "Có 5 hàng, mỗi hàng 4 cặp hợp lệ, n(Ω)=20.",
+    "skill_ids": [
+      "khong-gian-mau"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHVIII_B25_CANONICAL.md",
+      "blob": "9ce11a5b70ce006d076b102bf064c9b2ccfc7c60",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHVIII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 25, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHVIII-B25-P03",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Từ bốn thẻ ghi A,B,C,D, rút hai thẻ không hoàn lại. Chỉ ghi tập hai chữ, không ghi thứ tự. Có bao nhiêu kết quả?",
+    "options": [
+      {
+        "id": "A",
+        "text": "12"
+      },
+      {
+        "id": "B",
+        "text": "6"
+      },
+      {
+        "id": "C",
+        "text": "16"
+      },
+      {
+        "id": "D",
+        "text": "4"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "AB và BA là cùng một tập hai chữ."
+    ],
+    "worked_solution": "Các tập AB,AC,AD,BC,BD,CD: 6 kết quả.",
+    "skill_ids": [
+      "khong-gian-mau"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHVIII_B25_CANONICAL.md",
+      "blob": "9ce11a5b70ce006d076b102bf064c9b2ccfc7c60",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHVIII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 25, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHVIII-B25-P04",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Xếp ba bạn A,B,C vào ba ghế trên một hàng, ghi thứ tự từ trái sang phải. Số kết quả có thể là",
+    "options": [
+      {
+        "id": "A",
+        "text": "3"
+      },
+      {
+        "id": "B",
+        "text": "9"
+      },
+      {
+        "id": "C",
+        "text": "8"
+      },
+      {
+        "id": "D",
+        "text": "6"
+      }
+    ],
+    "answer_key": "D",
+    "hints": [
+      "Chọn người đầu có 3 cách, người giữa 2 cách, người cuối còn 1."
+    ],
+    "worked_solution": "ABC,ACB,BAC,BCA,CAB,CBA: 6 cách.",
+    "skill_ids": [
+      "khong-gian-mau"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHVIII_B25_CANONICAL.md",
+      "blob": "9ce11a5b70ce006d076b102bf064c9b2ccfc7c60",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHVIII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "D"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 25, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHVIII-B25-P05",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Tung đồng xu hai lần và chỉ ghi số lần mặt ngửa xuất hiện. Không gian mẫu là",
+    "options": [
+      {
+        "id": "A",
+        "text": "{0;1;2}"
+      },
+      {
+        "id": "B",
+        "text": "{1;2}"
+      },
+      {
+        "id": "C",
+        "text": "{SS;SN;NS;NN}"
+      },
+      {
+        "id": "D",
+        "text": "{0;1;2;3}"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "Đề chỉ ghi số lần ngửa, không ghi chuỗi mặt."
+    ],
+    "worked_solution": "Số lần ngửa có thể là 0,1,2; ba giá trị không nhất thiết đồng khả năng.",
+    "skill_ids": [
+      "khong-gian-mau"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHVIII_B25_CANONICAL.md",
+      "blob": "9ce11a5b70ce006d076b102bf064c9b2ccfc7c60",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHVIII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 25, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHVIII-B25-P06",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Chọn một trong ba hộp A,B,C, rồi chọn một trong hai thẻ 1,2 trong hộp đã chọn. Ghi (hộp;số thẻ). Kết quả nào không thuộc không gian mẫu?",
+    "options": [
+      {
+        "id": "A",
+        "text": "(B;2)"
+      },
+      {
+        "id": "B",
+        "text": "(A;1)"
+      },
+      {
+        "id": "C",
+        "text": "(C;3)"
+      },
+      {
+        "id": "D",
+        "text": "(C;2)"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Trong mọi hộp chỉ có số 1 hoặc 2."
+    ],
+    "worked_solution": "Không có thẻ số 3 trong hộp C. Ba cặp còn lại có thể xảy ra.",
+    "skill_ids": [
+      "khong-gian-mau"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHVIII_B25_CANONICAL.md",
+      "blob": "9ce11a5b70ce006d076b102bf064c9b2ccfc7c60",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHVIII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 25, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHVIII-B25-W01",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Một hộp có ba thẻ ghi X,Y,Z. Mô tả không gian mẫu khi rút lần lượt hai thẻ, ghi thứ tự: a) hoàn lại thẻ đầu; b) không hoàn lại. Giải thích sự khác biệt.",
+    "answer_key": "a) XX,XY,XZ,YX,YY,YZ,ZX,ZY,ZZ (9); b) XY,XZ,YX,YZ,ZX,ZY (6).",
+    "worked_solution": "Lập bảng ba hàng và ba cột tương ứng hai lần. Hoàn lại thì đủ 9 cặp; không hoàn lại loại XX,YY,ZZ, còn 6. XY và YX khác nhau do có ghi thứ tự.",
+    "rubric": [
+      {
+        "criterion": "Mô tả kết quả có thứ tự",
+        "points": 1
+      },
+      {
+        "criterion": "Liệt kê đủ 9 cặp khi hoàn lại",
+        "points": 1
+      },
+      {
+        "criterion": "Loại đúng ba cặp, liệt kê 6 cặp còn lại",
+        "points": 1
+      },
+      {
+        "criterion": "Giải thích vì sao hai không gian mẫu khác nhau",
+        "points": 1
+      }
+    ],
+    "rubric_total": 4,
+    "skill_ids": [
+      "khong-gian-mau"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHVIII_B25_CANONICAL.md",
+      "blob": "9ce11a5b70ce006d076b102bf064c9b2ccfc7c60",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHVIII"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 25, mục 2.2; chấp nhận cách giải tương đương đúng; rubric chỉ để tự đối chiếu."
+  },
+  {
+    "item_id": "THCS-G9-CHVIII-B25-W02",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Một hộp có hai thẻ A,B, một hộp khác có ba thẻ 1,2,3. Lấy một thẻ mỗi hộp rồi tung một đồng xu. Mô tả không gian mẫu bằng bảng, ghi thứ tự (chữ;số;mặt).",
+    "answer_key": "12 kết quả: A1S,A1N,A2S,A2N,A3S,A3N,B1S,B1N,B2S,B2N,B3S,B3N.",
+    "worked_solution": "Dùng bảng hai hàng A,B, ba cột 1,2,3, mỗi ô có hai kết quả với S,N. Sáu ô cho 12 kết quả phân biệt như đáp án. Không ghi số 4 hoặc chữ C.",
+    "rubric": [
+      {
+        "criterion": "Mô tả đúng ba thành phần",
+        "points": 1
+      },
+      {
+        "criterion": "Tổ chức bảng/nhánh đầy đủ",
+        "points": 1
+      },
+      {
+        "criterion": "Liệt kê không trùng, không thiếu",
+        "points": 1
+      },
+      {
+        "criterion": "Kết luận n(Ω)=12",
+        "points": 1
+      }
+    ],
+    "rubric_total": 4,
+    "skill_ids": [
+      "khong-gian-mau"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHVIII_B25_CANONICAL.md",
+      "blob": "9ce11a5b70ce006d076b102bf064c9b2ccfc7c60",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHVIII"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 25, mục 2.2; chấp nhận cách giải tương đương đúng; rubric chỉ để tự đối chiếu."
+  },
+  {
+    "item_id": "THCS-G9-CHVIII-B26-C01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Gieo hai xúc xắc phân biệt, ghi (số chấm I;số chấm II). Biến cố “tổng số chấm bằng 4” có các kết quả thuận lợi",
+    "options": [
+      {
+        "id": "A",
+        "text": "(1;3),(2;2)"
+      },
+      {
+        "id": "B",
+        "text": "(4;4)"
+      },
+      {
+        "id": "C",
+        "text": "(1;3),(2;2),(3;1)"
+      },
+      {
+        "id": "D",
+        "text": "(1;4),(4;1)"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Liệt kê mọi cặp có tổng 4."
+    ],
+    "worked_solution": "Ba cặp (1;3),(2;2),(3;1).",
+    "skill_ids": [
+      "bien-co"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHVIII_B26_CANONICAL.md",
+      "blob": "6bd9d98e2b58b988d74128e2468e1623b7ecc100",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHVIII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 26, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHVIII-B26-C02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Không gian mẫu có 15 kết quả đồng khả năng, trong đó 6 kết quả thuận lợi cho E. P(E) bằng",
+    "options": [
+      {
+        "id": "A",
+        "text": "2/5"
+      },
+      {
+        "id": "B",
+        "text": "5/2"
+      },
+      {
+        "id": "C",
+        "text": "6/9"
+      },
+      {
+        "id": "D",
+        "text": "9/15"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "Lấy số kết quả thuận lợi chia tổng số kết quả."
+    ],
+    "worked_solution": "P(E)=6/15=2/5.",
+    "skill_ids": [
+      "xac-suat-co-dien"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHVIII_B26_CANONICAL.md",
+      "blob": "6bd9d98e2b58b988d74128e2468e1623b7ecc100",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHVIII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 26, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHVIII-B26-C03",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Hai xúc xắc cân đối phân biệt được gieo đồng thời, kết quả hai con không ảnh hưởng nhau. Dùng tổng số chấm 2,3,…,12 làm 11 kết quả đồng khả năng để tính xác suất. Nhận xét đúng là",
+    "options": [
+      {
+        "id": "A",
+        "text": "Đúng vì có 11 tổng"
+      },
+      {
+        "id": "B",
+        "text": "Sai vì có 12 tổng"
+      },
+      {
+        "id": "C",
+        "text": "Đúng vì các xúc xắc cân đối"
+      },
+      {
+        "id": "D",
+        "text": "Sai vì số cặp tạo ra mỗi tổng khác nhau"
+      }
+    ],
+    "answer_key": "D",
+    "hints": [
+      "So sánh số cặp cho tổng 2 với tổng 7."
+    ],
+    "worked_solution": "Tổng 2 có 1 cặp, tổng 7 có 6 cặp. Phải dùng 36 cặp số chấm đồng khả năng.",
+    "skill_ids": [
+      "kiem-tra-xac-suat"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHVIII_B26_CANONICAL.md",
+      "blob": "6bd9d98e2b58b988d74128e2468e1623b7ecc100",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHVIII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "D"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 26, mục 2.3; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHVIII-B26-P01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Gieo hai xúc xắc cân đối phân biệt, kết quả không ảnh hưởng nhau. Xác suất tổng số chấm bằng 10 là",
+    "options": [
+      {
+        "id": "A",
+        "text": "1/6"
+      },
+      {
+        "id": "B",
+        "text": "1/12"
+      },
+      {
+        "id": "C",
+        "text": "1/9"
+      },
+      {
+        "id": "D",
+        "text": "5/36"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Liệt kê các cặp có tổng 10 trong 36 cặp."
+    ],
+    "worked_solution": "(4;6),(5;5),(6;4): 3 cặp. P=3/36=1/12.",
+    "skill_ids": [
+      "xac-suat-co-dien"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHVIII_B26_CANONICAL.md",
+      "blob": "6bd9d98e2b58b988d74128e2468e1623b7ecc100",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHVIII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 26, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHVIII-B26-P02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Gieo hai xúc xắc cân đối phân biệt, kết quả không ảnh hưởng nhau. Xác suất có đúng một con xuất hiện 6 chấm là",
+    "options": [
+      {
+        "id": "A",
+        "text": "11/36"
+      },
+      {
+        "id": "B",
+        "text": "1/36"
+      },
+      {
+        "id": "C",
+        "text": "5/18"
+      },
+      {
+        "id": "D",
+        "text": "1/6"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Một con ra 6, con còn lại phải khác 6."
+    ],
+    "worked_solution": "Có 5 cặp (6;j), j≠6 và 5 cặp (i;6), i≠6. Tổng 10/36=5/18.",
+    "skill_ids": [
+      "xac-suat-co-dien"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHVIII_B26_CANONICAL.md",
+      "blob": "6bd9d98e2b58b988d74128e2468e1623b7ecc100",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHVIII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 26, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHVIII-B26-P03",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Quay đồng đều hai vòng quay độc lập, vòng I có các ô 1,2,3; vòng II có các ô 1,2,3,4. Xác suất tổng hai số là số chẵn bằng",
+    "options": [
+      {
+        "id": "A",
+        "text": "1/2"
+      },
+      {
+        "id": "B",
+        "text": "1/3"
+      },
+      {
+        "id": "C",
+        "text": "2/3"
+      },
+      {
+        "id": "D",
+        "text": "1/4"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "Tổng chẵn khi cả hai số cùng tính chẵn lẻ."
+    ],
+    "worked_solution": "I có 2 số lẻ, 1 số chẵn; II có 2 lẻ,2 chẵn. Có 2·2+1·2=6 cặp thuận lợi trong 12. P=1/2.",
+    "skill_ids": [
+      "xac-suat-co-dien"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHVIII_B26_CANONICAL.md",
+      "blob": "6bd9d98e2b58b988d74128e2468e1623b7ecc100",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHVIII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 26, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHVIII-B26-P04",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Tung xu cân đối và chọn đồng đều một thẻ từ 1 đến 6; hai kết quả không ảnh hưởng nhau. Xác suất “xu sấp hoặc thẻ mang số chia hết cho 3” là",
+    "options": [
+      {
+        "id": "A",
+        "text": "1/3"
+      },
+      {
+        "id": "B",
+        "text": "1/2"
+      },
+      {
+        "id": "C",
+        "text": "1/6"
+      },
+      {
+        "id": "D",
+        "text": "2/3"
+      }
+    ],
+    "answer_key": "D",
+    "hints": [
+      "Đếm tất cả cặp sấp, rồi thêm các cặp ngửa có số 3 hoặc 6."
+    ],
+    "worked_solution": "Có 6 cặp sấp và 2 cặp ngửa với 3,6, tổng 8/12=2/3.",
+    "skill_ids": [
+      "xac-suat-co-dien"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHVIII_B26_CANONICAL.md",
+      "blob": "6bd9d98e2b58b988d74128e2468e1623b7ecc100",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHVIII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "D"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 26, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHVIII-B26-P05",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Hộp có hai thẻ đỏ và ba thẻ vàng, cùng kích thước và khối lượng. Trộn đều và rút lần lượt hai thẻ không hoàn lại, mỗi thẻ còn lại đồng khả năng. Xác suất cả hai thẻ đều vàng bằng",
+    "options": [
+      {
+        "id": "A",
+        "text": "9/25"
+      },
+      {
+        "id": "B",
+        "text": "3/10"
+      },
+      {
+        "id": "C",
+        "text": "1/5"
+      },
+      {
+        "id": "D",
+        "text": "3/5"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Gắn nhãn từng thẻ vàng; đếm các cặp khác nhau."
+    ],
+    "worked_solution": "Có 5·4=20 cặp đồng khả năng; 3·2=6 cặp vàng-vàng. P=6/20=3/10.",
+    "skill_ids": [
+      "xac-suat-co-dien"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHVIII_B26_CANONICAL.md",
+      "blob": "6bd9d98e2b58b988d74128e2468e1623b7ecc100",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHVIII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 26, mục 2.3; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHVIII-B26-P06",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Xếp ngẫu nhiên A,B,C vào ba ghế trên một hàng, mọi cách xếp đồng khả năng. Xác suất B không ngồi giữa là",
+    "options": [
+      {
+        "id": "A",
+        "text": "1/3"
+      },
+      {
+        "id": "B",
+        "text": "1/2"
+      },
+      {
+        "id": "C",
+        "text": "2/3"
+      },
+      {
+        "id": "D",
+        "text": "1/6"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Trong sáu cách, loại hai cách B ngồi giữa."
+    ],
+    "worked_solution": "B ngồi giữa có ABC,CBA. B không ngồi giữa có 4 cách. P=4/6=2/3.",
+    "skill_ids": [
+      "xac-suat-co-dien"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHVIII_B26_CANONICAL.md",
+      "blob": "6bd9d98e2b58b988d74128e2468e1623b7ecc100",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHVIII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 26, mục 2.3; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHVIII-B26-P07",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Tung hai đồng xu cân đối, kết quả không ảnh hưởng nhau. Xác suất có ít nhất một mặt ngửa là",
+    "options": [
+      {
+        "id": "A",
+        "text": "3/4"
+      },
+      {
+        "id": "B",
+        "text": "1/2"
+      },
+      {
+        "id": "C",
+        "text": "1/4"
+      },
+      {
+        "id": "D",
+        "text": "1"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "Liệt kê bốn chuỗi; loại SS."
+    ],
+    "worked_solution": "Thuận lợi SN,NS,NN. P=3/4.",
+    "skill_ids": [
+      "xac-suat-co-dien"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHVIII_B26_CANONICAL.md",
+      "blob": "6bd9d98e2b58b988d74128e2468e1623b7ecc100",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHVIII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 26, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHVIII-B26-P08",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Hai túi có thẻ ghi số: I gồm 2,3,4; II gồm 1,2,5. Chọn đồng đều một thẻ mỗi túi, các lựa chọn không ảnh hưởng nhau. Xác suất tích hai số nhỏ hơn 8 là",
+    "options": [
+      {
+        "id": "A",
+        "text": "4/9"
+      },
+      {
+        "id": "B",
+        "text": "2/3"
+      },
+      {
+        "id": "C",
+        "text": "7/9"
+      },
+      {
+        "id": "D",
+        "text": "5/9"
+      }
+    ],
+    "answer_key": "D",
+    "hints": [
+      "Đếm theo từng số ở túi I, chỉ nhận tích nhỏ hơn 8."
+    ],
+    "worked_solution": "Với 2 có 1,2; với 3 có 1,2; với 4 chỉ có 1. Có 5 cặp trên 9. P=5/9.",
+    "skill_ids": [
+      "xac-suat-co-dien"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHVIII_B26_CANONICAL.md",
+      "blob": "6bd9d98e2b58b988d74128e2468e1623b7ecc100",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHVIII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "D"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 26, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHVIII-B26-P09",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Một vòng quay công bằng có 6 ô bằng nhau, ghi lần lượt A,A,A,B,B,C. Xác suất dừng ở chữ A là",
+    "options": [
+      {
+        "id": "A",
+        "text": "1/3"
+      },
+      {
+        "id": "B",
+        "text": "1/2"
+      },
+      {
+        "id": "C",
+        "text": "1/6"
+      },
+      {
+        "id": "D",
+        "text": "2/3"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Đếm các ô đồng khả năng, không đếm số chữ khác nhau."
+    ],
+    "worked_solution": "Có 3 ô A trên 6 ô, xác suất 1/2.",
+    "skill_ids": [
+      "kiem-tra-xac-suat"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHVIII_B26_CANONICAL.md",
+      "blob": "6bd9d98e2b58b988d74128e2468e1623b7ecc100",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHVIII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 26, mục 2.3; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHVIII-B26-P10",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Một biến cố có 8 kết quả thuận lợi trong không gian mẫu gồm 8 kết quả đồng khả năng. Kết luận nào đúng?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Không thể xảy ra"
+      },
+      {
+        "id": "B",
+        "text": "P=1/8"
+      },
+      {
+        "id": "C",
+        "text": "Chắc chắn xảy ra, P=1"
+      },
+      {
+        "id": "D",
+        "text": "P=8"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Tất cả kết quả đều thuận lợi."
+    ],
+    "worked_solution": "P=8/8=1; biến cố chắc chắn.",
+    "skill_ids": [
+      "kiem-tra-xac-suat"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHVIII_B26_CANONICAL.md",
+      "blob": "6bd9d98e2b58b988d74128e2468e1623b7ecc100",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHVIII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 26, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHVIII-B26-W01",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Gieo hai xúc xắc cân đối phân biệt, kết quả không ảnh hưởng nhau. Lập bảng không gian mẫu và tính xác suất a) tổng nhỏ hơn 5; b) ít nhất một con ra 6; c) hai con có số chấm bằng nhau.",
+    "answer_key": "a) 1/6; b) 11/36; c) 1/6.",
+    "worked_solution": "Bảng 6×6, mỗi cặp đồng khả năng. a) Tổng 2,3,4 có lần lượt 1,2,3 cặp, tổng 6/36=1/6. b) Đếm 6 cặp có con I ra 6 và 5 cặp có con II ra 6 nhưng con I khác 6, tổng 11/36. c) Sáu cặp (1;1),…,(6;6), P=1/6.",
+    "rubric": [
+      {
+        "criterion": "Mô tả bảng 36 cặp và lý do đồng khả năng",
+        "points": 1
+      },
+      {
+        "criterion": "Đếm đúng tổng nhỏ hơn 5",
+        "points": 1
+      },
+      {
+        "criterion": "Đếm ít nhất một con ra 6 không trùng",
+        "points": 1
+      },
+      {
+        "criterion": "Đếm đúng hai số bằng nhau và lập các tỉ số",
+        "points": 1
+      }
+    ],
+    "rubric_total": 4,
+    "skill_ids": [
+      "xac-suat-co-dien"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHVIII_B26_CANONICAL.md",
+      "blob": "6bd9d98e2b58b988d74128e2468e1623b7ecc100",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHVIII"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 26, mục 2.2; chấp nhận cách giải tương đương đúng; rubric chỉ để tự đối chiếu."
+  },
+  {
+    "item_id": "THCS-G9-CHVIII-B26-W02",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Hộp có ba thẻ đỏ R1,R2,R3 và ba thẻ xanh X1,X2,X3 giống nhau về kích thước, khối lượng. Rút lần lượt hai thẻ không hoàn lại, mỗi lần chọn đều trong số thẻ còn lại. Tính xác suất hai thẻ cùng màu và khác màu.",
+    "answer_key": "Cùng màu 2/5; khác màu 3/5.",
+    "worked_solution": "Ghi cặp có thứ tự gồm hai thẻ khác nhau, 6·5=30 kết quả đồng khả năng. Cùng màu: đỏ-đỏ 3·2=6, xanh-xanh 3·2=6, tổng 12. P=12/30=2/5. Khác màu: đỏ-xanh 9, xanh-đỏ 9, tổng 18. P=18/30=3/5.",
+    "rubric": [
+      {
+        "criterion": "Gắn nhãn từng thẻ và nêu đúng mẫu",
+        "points": 1
+      },
+      {
+        "criterion": "Giải thích đồng khả năng",
+        "points": 1
+      },
+      {
+        "criterion": "Đếm đúng cùng màu và lập tỉ số",
+        "points": 1
+      },
+      {
+        "criterion": "Đếm đúng khác màu hoặc lấy phần còn lại",
+        "points": 1
+      }
+    ],
+    "rubric_total": 4,
+    "skill_ids": [
+      "xac-suat-co-dien"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHVIII_B26_CANONICAL.md",
+      "blob": "6bd9d98e2b58b988d74128e2468e1623b7ecc100",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHVIII"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 26, mục 2.3; chấp nhận cách giải tương đương đúng; rubric chỉ để tự đối chiếu."
+  },
+  {
+    "item_id": "THCS-G9-CHVIII-B26-W03",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Trong mô hình đơn giản, bố và mẹ đều có cặp allele Aa và Bb. Mỗi bên truyền ngẫu nhiên một allele từ mỗi cặp, các lựa chọn đồng đều và phân li độc lập. A trội cho màu vàng, a lặn cho xanh; B trội cho dạng tròn, b lặn cho nhăn. Dùng bảng kết quả có ghi allele bố trước mẹ sau, tính xác suất hạt vàng-tròn và hạt xanh-nhăn.",
+    "answer_key": "Vàng-tròn 9/16; xanh-nhăn 1/16.",
+    "worked_solution": "Mỗi tính trạng có bốn kết quả truyền allele: AA,Aa,aA,aa và BB,Bb,bB,bb. Bảng 4×4 có 16 kết quả đồng khả năng theo giả thiết. Vàng-tròn: 3 lựa chọn không phải aa và 3 lựa chọn không phải bb, 9 ô. Xanh-nhăn: chỉ (aa;bb), 1 ô. P=9/16 và 1/16.",
+    "rubric": [
+      {
+        "criterion": "Liệt kê đúng kết quả truyền allele của hai cặp",
+        "points": 1
+      },
+      {
+        "criterion": "Mô tả bảng 16 kết quả đồng khả năng",
+        "points": 1
+      },
+      {
+        "criterion": "Đếm 9 kết quả vàng-tròn",
+        "points": 1
+      },
+      {
+        "criterion": "Đếm 1 kết quả xanh-nhăn và lập tỉ số",
+        "points": 1
+      }
+    ],
+    "rubric_total": 4,
+    "skill_ids": [
+      "xac-suat-co-dien"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHVIII_B26_CANONICAL.md",
+      "blob": "6bd9d98e2b58b988d74128e2468e1623b7ecc100",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHVIII"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 26, mục 2.3; chấp nhận cách giải tương đương đúng; rubric chỉ để tự đối chiếu."
+  },
+  {
+    "item_id": "THCS-G9-CHVIII-B26-W04",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Quay công bằng vòng có ba ô bằng nhau ghi 1,2,3 và đồng thời tung hai đồng xu cân đối phân biệt, các hành động không ảnh hưởng nhau. Mô tả không gian mẫu và tính xác suất: a) số vòng quay chẵn và hai xu khác mặt; b) số vòng quay lẻ hoặc cả hai xu ngửa.",
+    "answer_key": "12 kết quả; a) 1/6; b) 3/4.",
+    "worked_solution": "Với mỗi số 1,2,3 ghép SS,SN,NS,NN: 12 kết quả đồng khả năng. a) Chỉ số 2, ghép SN,NS: 2/12=1/6. b) Số lẻ 1 hoặc 3 có 8 chuỗi; thêm 2NN (không đếm 1NN,3NN lần nữa), 9/12=3/4.",
+    "rubric": [
+      {
+        "criterion": "Mô tả đủ 12 kết quả, nêu đồng khả năng",
+        "points": 1
+      },
+      {
+        "criterion": "Đếm đúng biến cố a",
+        "points": 1
+      },
+      {
+        "criterion": "Đếm đúng biến cố b không trùng",
+        "points": 1
+      },
+      {
+        "criterion": "Tính đúng hai xác suất",
+        "points": 1
+      }
+    ],
+    "rubric_total": 4,
+    "skill_ids": [
+      "xac-suat-co-dien"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHVIII_B26_CANONICAL.md",
+      "blob": "6bd9d98e2b58b988d74128e2468e1623b7ecc100",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHVIII"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 26, mục 2.2; chấp nhận cách giải tương đương đúng; rubric chỉ để tự đối chiếu."
+  },
+  {
+    "item_id": "THCS-G9-CHVIII-B26-P11",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Một hộp có bốn thẻ xanh và một thẻ đỏ giống nhau về kích thước và khối lượng. Rút lần lượt hai thẻ không hoàn lại, mỗi lần chọn đều trong số thẻ còn lại. Xác suất hai thẻ đều xanh là",
+    "options": [
+      {
+        "id": "A",
+        "text": "4/5"
+      },
+      {
+        "id": "B",
+        "text": "16/25"
+      },
+      {
+        "id": "C",
+        "text": "3/5"
+      },
+      {
+        "id": "D",
+        "text": "2/5"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Gắn nhãn bốn thẻ xanh, đếm các cặp khác nhau."
+    ],
+    "worked_solution": "Có 5·4=20 cặp có thứ tự đồng khả năng. Hai thẻ xanh có 4·3=12 cặp thuận lợi, P=12/20=3/5.",
+    "skill_ids": [
+      "xac-suat-co-dien"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHVIII_B26_CANONICAL.md",
+      "blob": "6bd9d98e2b58b988d74128e2468e1623b7ecc100",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHVIII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 26, mục 2.3; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHVIII-B26-P12",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Một hộp có ba thẻ trắng và một thẻ đen giống nhau về kích thước và khối lượng. Rút lần lượt hai thẻ không hoàn lại, mỗi lần chọn đều trong số thẻ còn lại. Xác suất hai thẻ khác màu là",
+    "options": [
+      {
+        "id": "A",
+        "text": "1/2"
+      },
+      {
+        "id": "B",
+        "text": "3/4"
+      },
+      {
+        "id": "C",
+        "text": "1/4"
+      },
+      {
+        "id": "D",
+        "text": "2/3"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "Đếm riêng cặp trắng-đen và đen-trắng."
+    ],
+    "worked_solution": "Có 4·3=12 cặp có thứ tự đồng khả năng. Trắng-đen có 3 cặp, đen-trắng có 3 cặp, tổng 6 cặp. P=6/12=1/2.",
+    "skill_ids": [
+      "xac-suat-co-dien"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHVIII_B26_CANONICAL.md",
+      "blob": "6bd9d98e2b58b988d74128e2468e1623b7ecc100",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHVIII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 26, mục 2.3; thử lại sau khi hiểu lời giải."
+  }
+]
