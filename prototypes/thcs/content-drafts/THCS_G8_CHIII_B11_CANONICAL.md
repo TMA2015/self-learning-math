@@ -60,7 +60,7 @@
 
     ### 3.2. Hình thang cân
 
-    **Đề bài.** Hình thang cân có AB=7 cm, CD=13 cm, AD=5 cm. Tính chu vi.
+    **Đề bài.** Hình thang cân ABCD (AB∥CD) có AB=7 cm, CD=13 cm, AD=5 cm. Tính chu vi.
 
     **Lời giải.** BC=AD=5 cm. Chu vi 7+13+5+5=30 cm.
 
