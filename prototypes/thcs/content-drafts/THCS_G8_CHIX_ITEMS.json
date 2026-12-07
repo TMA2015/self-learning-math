@@ -269,7 +269,6 @@
         "points": 1
       }
     ],
-    "total_points": 4,
     "skill_ids": [
       "tinh-do-dai-dong-dang"
     ],
@@ -285,7 +284,8 @@
       "auto_grade": false
     },
     "status": "AUTHOR_WRITTEN_CANDIDATE",
-    "remediation": "Ôn Bài 33, mục 2.2; tự đối chiếu từng bước theo rubric."
+    "remediation": "Ôn Bài 33, mục 2.2; chấp nhận cách giải tương đương đúng; rubric chỉ để tự đối chiếu.",
+    "rubric_total": 4
   },
   {
     "item_id": "THCS-G8-CHIX-B34-C01",
@@ -450,7 +450,7 @@
       },
       {
         "id": "C",
-        "text": "ABC ∼ P MN"
+        "text": "ABC ∼ PMN"
       },
       {
         "id": "D",
@@ -487,7 +487,7 @@
     "item_id": "THCS-G8-CHIX-B34-P03",
     "content_version": "1.0.0",
     "exercise_type": "INTERACTIVE",
-    "stem": "AB = 6, AC = 9, DE = 10, DF = 15 cm; góc A = góc D = 70°. Nếu EF = 12 cm, tính BC.",
+    "stem": "AB = 6, AC = 9, DE = 10, DF = 15 cm; góc A = góc D. Nếu EF = 12 cm, tính BC.",
     "options": [
       {
         "id": "A",
@@ -606,7 +606,6 @@
         "points": 1
       }
     ],
-    "total_points": 4,
     "skill_ids": [
       "dong-dang-cgc"
     ],
@@ -622,7 +621,8 @@
       "auto_grade": false
     },
     "status": "AUTHOR_WRITTEN_CANDIDATE",
-    "remediation": "Ôn Bài 34, mục 2.2; tự đối chiếu từng bước theo rubric."
+    "remediation": "Ôn Bài 34, mục 2.2; chấp nhận cách giải tương đương đúng; rubric chỉ để tự đối chiếu.",
+    "rubric_total": 4
   },
   {
     "item_id": "THCS-G8-CHIX-B35-C01",
@@ -943,7 +943,6 @@
         "points": 1
       }
     ],
-    "total_points": 4,
     "skill_ids": [
       "pythagore"
     ],
@@ -959,7 +958,8 @@
       "auto_grade": false
     },
     "status": "AUTHOR_WRITTEN_CANDIDATE",
-    "remediation": "Ôn Bài 35, mục 2.3; tự đối chiếu từng bước theo rubric."
+    "remediation": "Ôn Bài 35, mục 2.3; chấp nhận cách giải tương đương đúng; rubric chỉ để tự đối chiếu.",
+    "rubric_total": 4
   },
   {
     "item_id": "THCS-G8-CHIX-B36-C01",
@@ -1063,7 +1063,7 @@
     "item_id": "THCS-G8-CHIX-B36-C03",
     "content_version": "1.0.0",
     "exercise_type": "INTERACTIVE",
-    "stem": "Hai tam giác vuông có cạnh huyền lần lượt 15 cm và 25 cm, một cạnh góc vuông lần lượt 9 cm và 15 cm. Chúng có đồng dạng không?",
+    "stem": "Hai tam giác vuông có cạnh huyền lần lượt 15 cm và 25 cm, một cạnh góc vuông lần lượt 9 cm và 15 cm. Chúng có đồng dạng không? Nếu có, tỉ số tam giác thứ nhất với thứ hai bằng bao nhiêu?",
     "options": [
       {
         "id": "A",
@@ -1329,7 +1329,6 @@
         "points": 1
       }
     ],
-    "total_points": 4,
     "skill_ids": [
       "tinh-do-dai-dong-dang"
     ],
@@ -1345,7 +1344,8 @@
       "auto_grade": false
     },
     "status": "AUTHOR_WRITTEN_CANDIDATE",
-    "remediation": "Ôn Bài 36, mục 2.4; tự đối chiếu từng bước theo rubric."
+    "remediation": "Ôn Bài 36, mục 2.4; chấp nhận cách giải tương đương đúng; rubric chỉ để tự đối chiếu.",
+    "rubric_total": 4
   },
   {
     "item_id": "THCS-G8-CHIX-B37-C01",
@@ -1666,7 +1666,6 @@
         "points": 1
       }
     ],
-    "total_points": 4,
     "skill_ids": [
       "hinh-dong-dang"
     ],
@@ -1682,6 +1681,7 @@
       "auto_grade": false
     },
     "status": "AUTHOR_WRITTEN_CANDIDATE",
-    "remediation": "Ôn Bài 37, mục 2.1; tự đối chiếu từng bước theo rubric."
+    "remediation": "Ôn Bài 37, mục 2.1; chấp nhận cách giải tương đương đúng; rubric chỉ để tự đối chiếu.",
+    "rubric_total": 4
   }
 ]
