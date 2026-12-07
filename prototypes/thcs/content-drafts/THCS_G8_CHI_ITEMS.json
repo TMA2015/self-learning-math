@@ -1,0 +1,1737 @@
+[
+  {
+    "item_id": "THCS-G8-CHI-B01-C01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Biểu thức nào là đơn thức?",
+    "options": [
+      {
+        "id": "A",
+        "text": "x+y"
+      },
+      {
+        "id": "B",
+        "text": "√5·x²y"
+      },
+      {
+        "id": "C",
+        "text": "x/y"
+      },
+      {
+        "id": "D",
+        "text": "√x+y"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Hệ số được là số thực; biến không ở mẫu hay dưới căn."
+    ],
+    "worked_solution": "√5·x²y là tích của số thực và lũy thừa biến có số mũ nguyên dương.",
+    "skill_ids": [
+      "nhan-biet-don-thuc"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHI_B01_CANONICAL.md",
+      "blob": "17ff29ef26a24b64dd98cfb1778123fffffd195a",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 1, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHI-B01-C02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Hệ số và bậc của −7ab³c² lần lượt là gì?",
+    "options": [
+      {
+        "id": "A",
+        "text": "7 và 6"
+      },
+      {
+        "id": "B",
+        "text": "−7 và 3"
+      },
+      {
+        "id": "C",
+        "text": "−7 và 5"
+      },
+      {
+        "id": "D",
+        "text": "−7 và 6"
+      }
+    ],
+    "answer_key": "D",
+    "hints": [
+      "Cộng số mũ của tất cả biến, kể cả mũ 1."
+    ],
+    "worked_solution": "Hệ số −7; bậc 1+3+2=6.",
+    "skill_ids": [
+      "he-so-bac"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHI_B01_CANONICAL.md",
+      "blob": "17ff29ef26a24b64dd98cfb1778123fffffd195a",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "D"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 1, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHI-B01-C03",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Phát biểu nào đúng về bậc?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Số −12 có bậc 0; đơn thức 0 không có bậc."
+      },
+      {
+        "id": "B",
+        "text": "Cả −12 và 0 đều có bậc 0."
+      },
+      {
+        "id": "C",
+        "text": "Đơn thức 0 có bậc 1."
+      },
+      {
+        "id": "D",
+        "text": "Số −12 có bậc 12."
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "Phân biệt hằng số khác 0 và đơn thức 0."
+    ],
+    "worked_solution": "Hằng số khác 0 có bậc 0, còn đơn thức 0 không có bậc.",
+    "skill_ids": [
+      "he-so-bac"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHI_B01_CANONICAL.md",
+      "blob": "17ff29ef26a24b64dd98cfb1778123fffffd195a",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 1, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHI-B01-P01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Thu gọn (−4a²b)·(0,5ab³c).",
+    "options": [
+      {
+        "id": "A",
+        "text": "−2a²b³c"
+      },
+      {
+        "id": "B",
+        "text": "2a³b⁴c"
+      },
+      {
+        "id": "C",
+        "text": "−2a³b⁴c"
+      },
+      {
+        "id": "D",
+        "text": "−2a³b³c"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Nhân hệ số, cộng số mũ cùng biến."
+    ],
+    "worked_solution": "(−4)·0,5=−2; phần biến a³b⁴c.",
+    "skill_ids": [
+      "he-so-bac"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHI_B01_CANONICAL.md",
+      "blob": "17ff29ef26a24b64dd98cfb1778123fffffd195a",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 1, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHI-B01-P02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Đơn thức nào đồng dạng với −2a²bc?",
+    "options": [
+      {
+        "id": "A",
+        "text": "3ab²c"
+      },
+      {
+        "id": "B",
+        "text": "3bca²"
+      },
+      {
+        "id": "C",
+        "text": "−2a²b"
+      },
+      {
+        "id": "D",
+        "text": "2a³c"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Đổi thứ tự các thừa số rồi so phần biến."
+    ],
+    "worked_solution": "3bca²=3a²bc, cùng phần biến a²bc; các hệ số đều khác 0.",
+    "skill_ids": [
+      "hang-tu-dong-dang"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHI_B01_CANONICAL.md",
+      "blob": "17ff29ef26a24b64dd98cfb1778123fffffd195a",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 1, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHI-B01-P03",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Tính 5/6·x²z − 1/3·x²z + 1/2·x²z.",
+    "options": [
+      {
+        "id": "A",
+        "text": "2x²z"
+      },
+      {
+        "id": "B",
+        "text": "x⁶z³"
+      },
+      {
+        "id": "C",
+        "text": "0"
+      },
+      {
+        "id": "D",
+        "text": "x²z"
+      }
+    ],
+    "answer_key": "D",
+    "hints": [
+      "Quy đồng hệ số, giữ phần biến."
+    ],
+    "worked_solution": "5/6−2/6+3/6=1; kết quả x²z.",
+    "skill_ids": [
+      "hang-tu-dong-dang"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHI_B01_CANONICAL.md",
+      "blob": "17ff29ef26a24b64dd98cfb1778123fffffd195a",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "D"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 1, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHI-B01-W01",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Cho M=(−3x²y)·(2xy²z), N=5x³y³z, T=x²y³z². (a) Thu gọn M và tìm hệ số, bậc. (b) M đồng dạng với N hay T? Giải thích. (c) Tính M+N và bậc kết quả.",
+    "answer_key": "M=−6x³y³z, hệ số −6, bậc 7; M đồng dạng N; M+N=−x³y³z, bậc 7.",
+    "worked_solution": "(a) −3·2=−6, x²·x=x³, y·y²=y³, giữ z; bậc 3+3+1=7. (b) N cùng phần biến, T khác phần biến mặc dù cùng bậc 7. (c) (−6+5)x³y³z=−x³y³z, bậc 7.",
+    "rubric": [
+      {
+        "criterion": "Thu gọn M đúng.",
+        "points": 1
+      },
+      {
+        "criterion": "Hệ số và bậc đúng.",
+        "points": 1
+      },
+      {
+        "criterion": "Nhận diện đồng dạng và giải thích.",
+        "points": 1
+      },
+      {
+        "criterion": "Tổng và bậc đúng.",
+        "points": 1
+      }
+    ],
+    "rubric_total": 4,
+    "skill_ids": [
+      "he-so-bac",
+      "hang-tu-dong-dang"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHI_B01_CANONICAL.md",
+      "blob": "17ff29ef26a24b64dd98cfb1778123fffffd195a",
+      "heading": "§2.1–2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHI"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 1; chấp nhận cách giải tương đương đúng; rubric chỉ để tự đối chiếu."
+  },
+  {
+    "item_id": "THCS-G8-CHI-B02-C01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Biểu thức nào là đa thức nhiều biến?",
+    "options": [
+      {
+        "id": "A",
+        "text": "x+1/y"
+      },
+      {
+        "id": "B",
+        "text": "√(xy)+1"
+      },
+      {
+        "id": "C",
+        "text": "2x²−√3·xy+7"
+      },
+      {
+        "id": "D",
+        "text": "x/y+z"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Số vô tỉ có thể là hệ số."
+    ],
+    "worked_solution": "2x², −√3·xy, 7 đều là đơn thức.",
+    "skill_ids": [
+      "nhan-biet-da-thuc"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHI_B02_CANONICAL.md",
+      "blob": "9e64e1eec98ca9daa2f6d5bb0397322abe0a7f25",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 2, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHI-B02-C02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Hạng tử chứa xy trong 3x²−7xy+4y²−2 là gì?",
+    "options": [
+      {
+        "id": "A",
+        "text": "−7xy"
+      },
+      {
+        "id": "B",
+        "text": "7xy"
+      },
+      {
+        "id": "C",
+        "text": "−7"
+      },
+      {
+        "id": "D",
+        "text": "xy"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "Giữ dấu đi cùng hạng tử."
+    ],
+    "worked_solution": "Hạng tử thứ hai là −7xy.",
+    "skill_ids": [
+      "nhan-biet-da-thuc"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHI_B02_CANONICAL.md",
+      "blob": "9e64e1eec98ca9daa2f6d5bb0397322abe0a7f25",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 2, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHI-B02-C03",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Bậc của đa thức thu gọn 2x²y³−4xz+9 là bao nhiêu?",
+    "options": [
+      {
+        "id": "A",
+        "text": "3"
+      },
+      {
+        "id": "B",
+        "text": "2"
+      },
+      {
+        "id": "C",
+        "text": "7"
+      },
+      {
+        "id": "D",
+        "text": "5"
+      }
+    ],
+    "answer_key": "D",
+    "hints": [
+      "Tìm bậc từng hạng tử rồi chọn lớn nhất."
+    ],
+    "worked_solution": "Bậc các hạng tử là 5,2,0; bậc đa thức 5.",
+    "skill_ids": [
+      "he-so-bac"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHI_B02_CANONICAL.md",
+      "blob": "9e64e1eec98ca9daa2f6d5bb0397322abe0a7f25",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "D"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 2, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHI-B02-P01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Tìm bậc của 7a³b²−7a³b²+4ab−3.",
+    "options": [
+      {
+        "id": "A",
+        "text": "5"
+      },
+      {
+        "id": "B",
+        "text": "2"
+      },
+      {
+        "id": "C",
+        "text": "4"
+      },
+      {
+        "id": "D",
+        "text": "0"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Thu gọn trước khi xác định bậc."
+    ],
+    "worked_solution": "Hai hạng tử bậc 5 triệt tiêu; còn 4ab−3, bậc 2.",
+    "skill_ids": [
+      "he-so-bac"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHI_B02_CANONICAL.md",
+      "blob": "9e64e1eec98ca9daa2f6d5bb0397322abe0a7f25",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 2, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHI-B02-P02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Tính giá trị 3x²y−2xy+1 tại x=−2, y=−1.",
+    "options": [
+      {
+        "id": "A",
+        "text": "−7"
+      },
+      {
+        "id": "B",
+        "text": "17"
+      },
+      {
+        "id": "C",
+        "text": "−15"
+      },
+      {
+        "id": "D",
+        "text": "−11"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Thay số âm trong ngoặc."
+    ],
+    "worked_solution": "3·4·(−1)−2·2+1=−12−4+1=−15.",
+    "skill_ids": [
+      "tinh-gia-tri-bieu-thuc"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHI_B02_CANONICAL.md",
+      "blob": "9e64e1eec98ca9daa2f6d5bb0397322abe0a7f25",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 2, mục 2.3; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHI-B02-P03",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Thu gọn 2a²b−3ab²+5−2a²b+3ab²−5. Kết luận đúng?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Đa thức 0, không có bậc."
+      },
+      {
+        "id": "B",
+        "text": "Đa thức 0, bậc 0."
+      },
+      {
+        "id": "C",
+        "text": "Đa thức bậc 3."
+      },
+      {
+        "id": "D",
+        "text": "Đa thức 5, bậc 0."
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "Ghép từng cặp đối nhau."
+    ],
+    "worked_solution": "Cả ba nhóm triệt tiêu, được đa thức 0 không có bậc.",
+    "skill_ids": [
+      "thu-gon-da-thuc"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHI_B02_CANONICAL.md",
+      "blob": "9e64e1eec98ca9daa2f6d5bb0397322abe0a7f25",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 2, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHI-B02-W01",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Cho P=5x²y−3xy²+2y²−5x²y+7xy²−6. (a) Thu gọn. (b) Tìm bậc P và kể các hạng tử của dạng thu gọn. (c) Tính P tại x=−1, y=2.",
+    "answer_key": "P=4xy²+2y²−6; bậc 3; hạng tử 4xy², 2y², −6; P=−14.",
+    "worked_solution": "Nhóm 5x²y và −5x²y thành 0; −3xy²+7xy²=4xy². Còn 4xy²+2y²−6. Bậc lớn nhất 3. Thế số: 4·(−1)·4+2·4−6=−14.",
+    "rubric": [
+      {
+        "criterion": "Nhóm và thu gọn đúng.",
+        "points": 1
+      },
+      {
+        "criterion": "Nêu bậc và hạng tử đúng.",
+        "points": 1
+      },
+      {
+        "criterion": "Thay số đúng.",
+        "points": 1
+      },
+      {
+        "criterion": "Tính đúng giá trị.",
+        "points": 1
+      }
+    ],
+    "rubric_total": 4,
+    "skill_ids": [
+      "thu-gon-da-thuc",
+      "he-so-bac",
+      "tinh-gia-tri-bieu-thuc"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHI_B02_CANONICAL.md",
+      "blob": "9e64e1eec98ca9daa2f6d5bb0397322abe0a7f25",
+      "heading": "§2.1–2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHI"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 2; chấp nhận cách giải tương đương đúng; rubric chỉ để tự đối chiếu."
+  },
+  {
+    "item_id": "THCS-G8-CHI-B03-C01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Tính (4xy−2z)+(−xy+5z).",
+    "options": [
+      {
+        "id": "A",
+        "text": "5xy+3z"
+      },
+      {
+        "id": "B",
+        "text": "3xy+3z"
+      },
+      {
+        "id": "C",
+        "text": "3xy−7z"
+      },
+      {
+        "id": "D",
+        "text": "3xyz"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Cộng hệ số của hạng tử đồng dạng."
+    ],
+    "worked_solution": "(4−1)xy+(−2+5)z=3xy+3z.",
+    "skill_ids": [
+      "cong-tru-da-thuc"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHI_B03_CANONICAL.md",
+      "blob": "147ef94ffc47b74a283c0eb7e695a88f46a0fd45",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 3, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHI-B03-C02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Đa thức đối của −2a²+ab−3 là gì?",
+    "options": [
+      {
+        "id": "A",
+        "text": "2a²+ab+3"
+      },
+      {
+        "id": "B",
+        "text": "−2a²−ab+3"
+      },
+      {
+        "id": "C",
+        "text": "2a²−ab−3"
+      },
+      {
+        "id": "D",
+        "text": "2a²−ab+3"
+      }
+    ],
+    "answer_key": "D",
+    "hints": [
+      "Đổi dấu tất cả hạng tử."
+    ],
+    "worked_solution": "Cộng −2a²+ab−3 với 2a²−ab+3 được 0.",
+    "skill_ids": [
+      "cong-tru-da-thuc"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHI_B03_CANONICAL.md",
+      "blob": "147ef94ffc47b74a283c0eb7e695a88f46a0fd45",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "D"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 3, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHI-B03-P01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Cho A=3x²y+2xy²−1, B=−x²y+2xy²+4. Tính A−B.",
+    "options": [
+      {
+        "id": "A",
+        "text": "2x²y+3"
+      },
+      {
+        "id": "B",
+        "text": "4x²y+4xy²−5"
+      },
+      {
+        "id": "C",
+        "text": "4x²y−5"
+      },
+      {
+        "id": "D",
+        "text": "2x²y−5"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Đổi dấu toàn bộ B."
+    ],
+    "worked_solution": "3x²y+2xy²−1+x²y−2xy²−4=4x²y−5.",
+    "skill_ids": [
+      "cong-tru-da-thuc"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHI_B03_CANONICAL.md",
+      "blob": "147ef94ffc47b74a283c0eb7e695a88f46a0fd45",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 3, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHI-B03-P02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Tìm M biết M−(2ab−b²)=3a²−ab+2.",
+    "options": [
+      {
+        "id": "A",
+        "text": "3a²+ab−b²+2"
+      },
+      {
+        "id": "B",
+        "text": "3a²−3ab+b²+2"
+      },
+      {
+        "id": "C",
+        "text": "3a²+ab+b²+2"
+      },
+      {
+        "id": "D",
+        "text": "3a²−ab+2"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "Cộng đa thức bị trừ vào hai vế."
+    ],
+    "worked_solution": "M=3a²−ab+2+2ab−b²=3a²+ab−b²+2.",
+    "skill_ids": [
+      "cong-tru-da-thuc"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHI_B03_CANONICAL.md",
+      "blob": "147ef94ffc47b74a283c0eb7e695a88f46a0fd45",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 3, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHI-B03-P03",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Tính giá trị (4xy+3y²−2x)−(4xy+y²−2x+1) khi x=10,y=−2.",
+    "options": [
+      {
+        "id": "A",
+        "text": "−9"
+      },
+      {
+        "id": "B",
+        "text": "9"
+      },
+      {
+        "id": "C",
+        "text": "−7"
+      },
+      {
+        "id": "D",
+        "text": "7"
+      }
+    ],
+    "answer_key": "D",
+    "hints": [
+      "Thu gọn trước; các hạng tử chứa x triệt tiêu."
+    ],
+    "worked_solution": "Còn 2y²−1; với y=−2 được 8−1=7.",
+    "skill_ids": [
+      "cong-tru-da-thuc"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHI_B03_CANONICAL.md",
+      "blob": "147ef94ffc47b74a283c0eb7e695a88f46a0fd45",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "D"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 3, mục 2.3; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHI-B03-W01",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Cho A=3x²−4xy+2y², B=−3x²+6xy−y²+5. (a) Tính A+B. (b) Tính A−B. (c) Tìm C sao cho B+C=A và kiểm tra bằng phép cộng.",
+    "answer_key": "A+B=2xy+y²+5; A−B=6x²−10xy+3y²−5; C=A−B.",
+    "worked_solution": "Cộng: (3−3)x²+(−4+6)xy+(2−1)y²+5. Trừ: (3+3)x²+(−4−6)xy+(2+1)y²−5. Từ B+C=A suy C=A−B. Cộng B với C: 3x²−4xy+2y²=A.",
+    "rubric": [
+      {
+        "criterion": "Tổng đúng.",
+        "points": 1
+      },
+      {
+        "criterion": "Đổi dấu và tính hiệu đúng.",
+        "points": 1
+      },
+      {
+        "criterion": "Tìm C đúng.",
+        "points": 1
+      },
+      {
+        "criterion": "Kiểm tra bằng phép cộng.",
+        "points": 1
+      }
+    ],
+    "rubric_total": 4,
+    "skill_ids": [
+      "cong-tru-da-thuc",
+      "thu-gon-da-thuc"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHI_B03_CANONICAL.md",
+      "blob": "147ef94ffc47b74a283c0eb7e695a88f46a0fd45",
+      "heading": "§2.1–2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHI"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 3; chấp nhận cách giải tương đương đúng; rubric chỉ để tự đối chiếu."
+  },
+  {
+    "item_id": "THCS-G8-CHI-B04-C01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Tính −2a(3a²−4b).",
+    "options": [
+      {
+        "id": "A",
+        "text": "−6a³−8ab"
+      },
+      {
+        "id": "B",
+        "text": "−6a³+8ab"
+      },
+      {
+        "id": "C",
+        "text": "−6a²+8ab"
+      },
+      {
+        "id": "D",
+        "text": "−6a³+4b"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Nhân −2a với cả hai hạng tử."
+    ],
+    "worked_solution": "−2a·3a²=−6a³; −2a·(−4b)=8ab.",
+    "skill_ids": [
+      "tinh-phan-phoi"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHI_B04_CANONICAL.md",
+      "blob": "0259c8ba6b613bed258d930bffa79a50bbdde80b",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 4, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHI-B04-C02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Khi nhân đa thức thu gọn có 3 hạng tử với đa thức có 4 hạng tử, có bao nhiêu tích hạng tử trước thu gọn?",
+    "options": [
+      {
+        "id": "A",
+        "text": "12"
+      },
+      {
+        "id": "B",
+        "text": "7"
+      },
+      {
+        "id": "C",
+        "text": "4"
+      },
+      {
+        "id": "D",
+        "text": "3"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "Mỗi hạng tử của đa thức thứ nhất nhân với từng hạng tử thứ hai."
+    ],
+    "worked_solution": "Có 3·4=12 tích trước thu gọn.",
+    "skill_ids": [
+      "nhan-bieu-thuc"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHI_B04_CANONICAL.md",
+      "blob": "0259c8ba6b613bed258d930bffa79a50bbdde80b",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 4, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHI-B04-P01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Khai triển (3x−2y)(x+y).",
+    "options": [
+      {
+        "id": "A",
+        "text": "3x²−xy−2y²"
+      },
+      {
+        "id": "B",
+        "text": "3x²+3xy−2y²"
+      },
+      {
+        "id": "C",
+        "text": "3x²+xy−2y²"
+      },
+      {
+        "id": "D",
+        "text": "3x²−2y²"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Viết đủ bốn tích rồi nhóm xy."
+    ],
+    "worked_solution": "3x²+3xy−2xy−2y²=3x²+xy−2y².",
+    "skill_ids": [
+      "nhan-bieu-thuc"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHI_B04_CANONICAL.md",
+      "blob": "0259c8ba6b613bed258d930bffa79a50bbdde80b",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 4, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHI-B04-P02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Tính 1/2·xy(6x−4y+8).",
+    "options": [
+      {
+        "id": "A",
+        "text": "3x²y−2y+4"
+      },
+      {
+        "id": "B",
+        "text": "6x²y−4xy²+8xy"
+      },
+      {
+        "id": "C",
+        "text": "3x²y+2xy²+4xy"
+      },
+      {
+        "id": "D",
+        "text": "3x²y−2xy²+4xy"
+      }
+    ],
+    "answer_key": "D",
+    "hints": [
+      "Nhân 1/2·xy với từng hạng tử."
+    ],
+    "worked_solution": "Hệ số lần lượt 3,−2,4; phần biến x²y,xy²,xy.",
+    "skill_ids": [
+      "tinh-phan-phoi"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHI_B04_CANONICAL.md",
+      "blob": "0259c8ba6b613bed258d930bffa79a50bbdde80b",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "D"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 4, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHI-B04-P03",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Rút gọn (a+2b)(a−b)−a(a+b).",
+    "options": [
+      {
+        "id": "A",
+        "text": "2b²"
+      },
+      {
+        "id": "B",
+        "text": "−2b²"
+      },
+      {
+        "id": "C",
+        "text": "−ab−2b²"
+      },
+      {
+        "id": "D",
+        "text": "a²−2b²"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Khai triển từng tích trước khi trừ."
+    ],
+    "worked_solution": "Tích đầu a²+ab−2b², tích sau a²+ab; hiệu −2b².",
+    "skill_ids": [
+      "nhan-bieu-thuc"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHI_B04_CANONICAL.md",
+      "blob": "0259c8ba6b613bed258d930bffa79a50bbdde80b",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 4, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHI-B04-P04",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Hình chữ nhật có hai cạnh 2x+1 và y+4 (m), x,y>0. Diện tích là:",
+    "options": [
+      {
+        "id": "A",
+        "text": "2xy+4 m²"
+      },
+      {
+        "id": "B",
+        "text": "2xy+4x+y+4 m²"
+      },
+      {
+        "id": "C",
+        "text": "2xy+8x+y+4 m²"
+      },
+      {
+        "id": "D",
+        "text": "4xy+8x+y+4 m²"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Nhân đủ bốn cặp hạng tử."
+    ],
+    "worked_solution": "(2x+1)(y+4)=2xy+8x+y+4.",
+    "skill_ids": [
+      "nhan-bieu-thuc"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHI_B04_CANONICAL.md",
+      "blob": "0259c8ba6b613bed258d930bffa79a50bbdde80b",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 4, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHI-B04-W01",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Rút gọn P=(2x+y)(3x−2y)−x(6x−y). (a) Viết từng tích. (b) Thu gọn P. (c) Tính P khi x=−3,y=2 và giải thích vì sao không phụ thuộc x.",
+    "answer_key": "Tích đầu 6x²−xy−2y²; tích sau 6x²−xy; P=−2y²; giá trị −8.",
+    "worked_solution": "Khai triển tích đầu 6x²−4xy+3xy−2y²=6x²−xy−2y². Tích sau 6x²−xy. Trừ được −2y². Với y=2, P=−8; x không còn xuất hiện.",
+    "rubric": [
+      {
+        "criterion": "Khai triển tích đầu đúng.",
+        "points": 1
+      },
+      {
+        "criterion": "Khai triển tích sau đúng.",
+        "points": 1
+      },
+      {
+        "criterion": "Thu gọn hiệu đúng.",
+        "points": 1
+      },
+      {
+        "criterion": "Thế số và giải thích đúng.",
+        "points": 1
+      }
+    ],
+    "rubric_total": 4,
+    "skill_ids": [
+      "nhan-bieu-thuc",
+      "thu-gon-da-thuc"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHI_B04_CANONICAL.md",
+      "blob": "0259c8ba6b613bed258d930bffa79a50bbdde80b",
+      "heading": "§2.1–2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHI"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 4; chấp nhận cách giải tương đương đúng; rubric chỉ để tự đối chiếu."
+  },
+  {
+    "item_id": "THCS-G8-CHI-B04-W02",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Một khu vườn chữ nhật dài 3x+2 m, rộng y+1 m (x,y>0). Bên trong có luống rau chữ nhật dài x m, rộng y m. (a) Viết đa thức biểu thị diện tích còn lại. (b) Tính diện tích đó khi x=4,y=3. (c) Kiểm tra bằng cách tính riêng hai diện tích.",
+    "answer_key": "S=2xy+3x+2y+2 m²; S=44 m².",
+    "worked_solution": "Vườn: (3x+2)(y+1)=3xy+3x+2y+2. Bớt xy, còn 2xy+3x+2y+2. Thế x=4,y=3 được 24+12+6+2=44. Kiểm: 14·4−4·3=56−12=44 m².",
+    "rubric": [
+      {
+        "criterion": "Viết đúng diện tích hai hình.",
+        "points": 1
+      },
+      {
+        "criterion": "Khai triển và trừ đúng.",
+        "points": 1
+      },
+      {
+        "criterion": "Thay số và đơn vị đúng.",
+        "points": 1
+      },
+      {
+        "criterion": "Kiểm lại bằng hai diện tích.",
+        "points": 1
+      }
+    ],
+    "rubric_total": 4,
+    "skill_ids": [
+      "nhan-bieu-thuc",
+      "tinh-gia-tri-bieu-thuc"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHI_B04_CANONICAL.md",
+      "blob": "0259c8ba6b613bed258d930bffa79a50bbdde80b",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHI"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 4; chấp nhận cách giải tương đương đúng; rubric chỉ để tự đối chiếu."
+  },
+  {
+    "item_id": "THCS-G8-CHI-B05-C01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Đơn thức 6x²y³ chia hết cho đơn thức nào?",
+    "options": [
+      {
+        "id": "A",
+        "text": "−4xy²"
+      },
+      {
+        "id": "B",
+        "text": "3x³y"
+      },
+      {
+        "id": "C",
+        "text": "2xy⁴"
+      },
+      {
+        "id": "D",
+        "text": "2xz"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "Kiểm số mũ của từng biến trong số chia."
+    ],
+    "worked_solution": "x có mũ 2≥1, y có mũ 3≥2; hệ số −4 khác 0. Thương −3/2·xy.",
+    "skill_ids": [
+      "chia-da-thuc-cho-don-thuc"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHI_B05_CANONICAL.md",
+      "blob": "dd217630b07ae26c5ce499d84cad008e6f34e216",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 5, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHI-B05-C02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Tính 0:(−3xy).",
+    "options": [
+      {
+        "id": "A",
+        "text": "Không chia hết"
+      },
+      {
+        "id": "B",
+        "text": "0"
+      },
+      {
+        "id": "C",
+        "text": "−3xy"
+      },
+      {
+        "id": "D",
+        "text": "1"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Tìm thương Q sao cho (−3xy)Q=0."
+    ],
+    "worked_solution": "Đơn thức chia khác 0; thương 0 vì (−3xy)·0=0.",
+    "skill_ids": [
+      "chia-da-thuc-cho-don-thuc"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHI_B05_CANONICAL.md",
+      "blob": "dd217630b07ae26c5ce499d84cad008e6f34e216",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 5, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHI-B05-C03",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Tính −15a⁴b²:(10a²b).",
+    "options": [
+      {
+        "id": "A",
+        "text": "−3/2·a²b²"
+      },
+      {
+        "id": "B",
+        "text": "3/2·a²b"
+      },
+      {
+        "id": "C",
+        "text": "−5a²b"
+      },
+      {
+        "id": "D",
+        "text": "−3/2·a²b"
+      }
+    ],
+    "answer_key": "D",
+    "hints": [
+      "Chia hệ số, trừ số mũ."
+    ],
+    "worked_solution": "−15/10=−3/2; a⁴:a²=a²; b²:b=b.",
+    "skill_ids": [
+      "chia-da-thuc-cho-don-thuc"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHI_B05_CANONICAL.md",
+      "blob": "dd217630b07ae26c5ce499d84cad008e6f34e216",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "D"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 5, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHI-B05-P01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Tính (18x⁴y−12x²y²+6x²y):(6x²y).",
+    "options": [
+      {
+        "id": "A",
+        "text": "3x²−2y+1"
+      },
+      {
+        "id": "B",
+        "text": "3x²−2y"
+      },
+      {
+        "id": "C",
+        "text": "3x²+2y+1"
+      },
+      {
+        "id": "D",
+        "text": "3x²−2xy+1"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "Chia từng hạng tử, kể cả hạng tử cuối."
+    ],
+    "worked_solution": "Các thương là 3x²,−2y,1.",
+    "skill_ids": [
+      "chia-da-thuc-cho-don-thuc"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHI_B05_CANONICAL.md",
+      "blob": "dd217630b07ae26c5ce499d84cad008e6f34e216",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 5, mục 2.3; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHI-B05-P02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Cho A=8a²b−3ab². A có chia hết cho 2a² không?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Có, vì hạng tử đầu chia hết."
+      },
+      {
+        "id": "B",
+        "text": "Không, vì −3 không chia hết 2 trong số nguyên."
+      },
+      {
+        "id": "C",
+        "text": "Không, vì hạng tử −3ab² có mũ a bằng 1."
+      },
+      {
+        "id": "D",
+        "text": "Có, vì cả hai hạng tử đều có a."
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Kiểm từng hạng tử khác 0 sau thu gọn."
+    ],
+    "worked_solution": "−3ab² có mũ a=1<2, nên không có thương là đa thức.",
+    "skill_ids": [
+      "chia-da-thuc-cho-don-thuc"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHI_B05_CANONICAL.md",
+      "blob": "dd217630b07ae26c5ce499d84cad008e6f34e216",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 5, mục 2.3; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHI-B05-P03",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Tìm số nguyên dương n lớn nhất để 6x³y⁴−9x⁵y² chia hết cho 3xyⁿ.",
+    "options": [
+      {
+        "id": "A",
+        "text": "1"
+      },
+      {
+        "id": "B",
+        "text": "2"
+      },
+      {
+        "id": "C",
+        "text": "4"
+      },
+      {
+        "id": "D",
+        "text": "6"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "So n với số mũ y ở cả hai hạng tử."
+    ],
+    "worked_solution": "Cần n≤4 và n≤2, nên n lớn nhất bằng 2.",
+    "skill_ids": [
+      "chia-da-thuc-cho-don-thuc"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHI_B05_CANONICAL.md",
+      "blob": "dd217630b07ae26c5ce499d84cad008e6f34e216",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 5, mục 2.3; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHI-B05-P04",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Tính (2a+8a²b−2a−4ab):(4ab).",
+    "options": [
+      {
+        "id": "A",
+        "text": "2a+1"
+      },
+      {
+        "id": "B",
+        "text": "2a"
+      },
+      {
+        "id": "C",
+        "text": "Không chia hết"
+      },
+      {
+        "id": "D",
+        "text": "2a−1"
+      }
+    ],
+    "answer_key": "D",
+    "hints": [
+      "Thu gọn tử trước khi xét chia hết."
+    ],
+    "worked_solution": "2a−2a=0; còn 8a²b−4ab. Chia được 2a−1.",
+    "skill_ids": [
+      "chia-da-thuc-cho-don-thuc"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHI_B05_CANONICAL.md",
+      "blob": "dd217630b07ae26c5ce499d84cad008e6f34e216",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "D"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 5, mục 2.3; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHI-B05-W01",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Cho P=12a³b⁴−8a²b³+4ab². (a) P có chia hết cho 4a²b² không? (b) Tính P:(−2ab²). (c) Nhân thương với số chia để kiểm. (d) Tìm số nguyên dương m lớn nhất để P chia hết cho abᵐ.",
+    "answer_key": "(a) Không; (b) −6a²b²+4ab−2; (c) tích bằng P; (d) m=2.",
+    "worked_solution": "Hạng tử 4ab² có mũ a=1 nên (a) không. Chia từng hạng tử cho −2ab² được −6a²b²,4ab,−2. Nhân lại: 12a³b⁴−8a²b³+4ab². Điều kiện m≤4,3,2 nên lớn nhất 2.",
+    "rubric": [
+      {
+        "criterion": "Xét chia hết đúng và có lý do.",
+        "points": 1
+      },
+      {
+        "criterion": "Chia đúng cả ba hạng tử.",
+        "points": 1
+      },
+      {
+        "criterion": "Kiểm bằng phép nhân.",
+        "points": 1
+      },
+      {
+        "criterion": "Tìm m và điều kiện đúng.",
+        "points": 1
+      }
+    ],
+    "rubric_total": 4,
+    "skill_ids": [
+      "chia-da-thuc-cho-don-thuc",
+      "nhan-bieu-thuc"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHI_B05_CANONICAL.md",
+      "blob": "dd217630b07ae26c5ce499d84cad008e6f34e216",
+      "heading": "§2.2–2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHI"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 5; chấp nhận cách giải tương đương đúng; rubric chỉ để tự đối chiếu."
+  }
+]
