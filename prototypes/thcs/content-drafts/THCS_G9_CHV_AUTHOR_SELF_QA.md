@@ -9,12 +9,12 @@
 - Đầu ra: nguồn canonical và bài tập đã tự kiểm. Không có blocker AUTHORING.
 
 ## Khóa nguồn
-- THCS_G9_CHV_B13_CANONICAL.md: `ee247899118c76c501b0b10787620ce465219469`
+- THCS_G9_CHV_B13_CANONICAL.md: `ba22278213cf9d53284dde5ef4d892f56d37073c`
 - THCS_G9_CHV_B14_CANONICAL.md: `54d63fd0adca4337eb3fb67473c584964f8a29c5`
-- THCS_G9_CHV_B15_CANONICAL.md: `a6b39f3ac6f40a1ad22be08d2e26f85cd646a15b`
+- THCS_G9_CHV_B15_CANONICAL.md: `2548aa1058ce44a630226fcb04bf287302a5d2e3`
 - THCS_G9_CHV_B16_CANONICAL.md: `ac82132b211605712bae358d25a4cd8775002d68`
 - THCS_G9_CHV_B17_CANONICAL.md: `d3c1b0b44eb7729cf0cfac143be143acb8b0677a`
-- THCS_G9_CHV_ITEMS.json: `c32c7dc350cc0d7db85309c818425c5657de71a3`
+- THCS_G9_CHV_ITEMS.json: `87f9fc7378b218b92f8087976b83b6f3a018d802`
 - THCS_G9_CHV_PLACEMENTS.json: `5e8ecbe952379fd8ba0d72eb23723dd75d4bcaac`
 - CĐ19 docs/assets/data/practice/19-duong-tron-micro-v1.json: `fdd2e555bcb0af4befb0a50c395750aeb891d0b1`; GEO19MICRO_001–006,014–016.
 
@@ -23,3 +23,7 @@
 - Mốc trước rà soát: `c9b7a7b711a8c229ad71f065c43001ea04111833`. Số liệu kiểm chứng và fingerprint phía trên ghi nhận lượt biên soạn ban đầu; khóa nguồn đã cập nhật theo bản chốt sau rà soát.
 - B14: tách trường hợp đường kính, không dùng tam giác suy biến; B15: giới hạn công thức chu vi quạt cho 0° < n < 360°.
 - Đọc lại delta, đối chiếu kiến thức và phép tính liên quan. Chỉ cập nhật source.blob của item trỏ tới bản thảo đã đổi; giữ toàn bộ ID, content_version, stem, đáp án, lời giải, rubric, placement và kho CĐ. Kế thừa chứng cứ của phần không đổi.
+
+## Rà soát hình THCS — Issue #1206
+
+- B13: dời nhãn O khỏi đường chéo; B15: dùng fill-rule evenodd để phần rỗng vành khuyên thích ứng theme, dời nhãn viên phân ra ngoài và thêm đường chỉ. FNV b3813216→a73e3aaf, 55680b8a→8ca12c95, b94f3d17→a6e488da. Đã render trực quan SVG nguồn trước/sau trong Chromium, viewport 390/vùng 350px, light/slate; giữ nội dung, dữ kiện, đáp án, ID/version/placement. Cập nhật 16 source.blob. Không phải kiểm website tích hợp.

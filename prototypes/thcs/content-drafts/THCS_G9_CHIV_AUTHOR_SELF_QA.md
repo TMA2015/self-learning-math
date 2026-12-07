@@ -10,7 +10,11 @@
 
 ## Khóa nguồn
 - THCS_G9_CHIV_B11_CANONICAL.md: `7c54f2145e64b644443a7f9f720c39130024aae6`
-- THCS_G9_CHIV_B12_CANONICAL.md: `5f0285e4335a7adcd66fb5d01dfbe485be0c75fc`
-- THCS_G9_CHIV_ITEMS.json: `5ccacda7f05193193e1fb4fa740a1db2e1f5c687`
+- THCS_G9_CHIV_B12_CANONICAL.md: `6d1ef7c552f55b67a5ff56d9c9888e7c4eb53796`
+- THCS_G9_CHIV_ITEMS.json: `8e15444d39355b989462ce0be21c3acc707d9d05`
 - THCS_G9_CHIV_PLACEMENTS.json: `5c14e3bbc9a43b08700a7cf8a07d2d589cdce85f`
 - CĐ18 docs/assets/data/practice/18-he-thuc-luong-micro-v1.json: `a4a3335b36b51cb6fbe410aab1e72a7fdb1de36b`; GEO18MICRO_004,005,007,008,010–015.
+
+## Rà soát hình THCS — Issue #1206
+
+- B12: dời nhãn góc 60° ra ngoài cung, vẫn trong góc; FNV f336e93a→e4dff587. Đã render trực quan SVG nguồn trước/sau trong Chromium, viewport 390/vùng 350px, light/slate; giữ nội dung, dữ kiện, đáp án, ID/version/placement. Cập nhật 11 source.blob. Không phải kiểm website tích hợp.

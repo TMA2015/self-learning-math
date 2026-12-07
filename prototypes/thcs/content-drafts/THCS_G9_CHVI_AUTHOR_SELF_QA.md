@@ -9,11 +9,15 @@
 - Đầu ra: nguồn canonical và bài tập đã tự kiểm. Không có blocker AUTHORING.
 
 ## Khóa nguồn
-- THCS_G9_CHVI_B18_CANONICAL.md: `e4cae806ceb720dfbcc36306bf90db8816aeeb82`
+- THCS_G9_CHVI_B18_CANONICAL.md: `3012f0fd141f8586c64865bfa8378e515887ed9e`
 - THCS_G9_CHVI_B19_CANONICAL.md: `b4ff531e92d0a412e0d96454469365417a7f3aa1`
 - THCS_G9_CHVI_B20_CANONICAL.md: `aac232cd03f7423088af6fa0a537555d77ae3282`
 - THCS_G9_CHVI_B21_CANONICAL.md: `ae213767bb3f2e79118f3fadb2c48de9872925db`
-- THCS_G9_CHVI_ITEMS.json: `9b37a5be7b1f5be3193a8a628d9ba89d1fd0acae`
+- THCS_G9_CHVI_ITEMS.json: `13465e8f791213d8933121b669cdb7be1bb569db`
 - THCS_G9_CHVI_PLACEMENTS.json: `1b69903a7500ef47caaffe78a68e7974dd2998fa`
 - docs/assets/data/practice/10-ham-so-do-thi-micro-v1.json: `5ed48b26af58f0104d18b2a1d04210773fb38434`; FUN10MICRO_013, FUN10MICRO_014, FUN10MICRO_015
 - docs/assets/data/practice/12-phuong-trinh-bac-hai-viete-micro-v1.json: `c943b9e67cd21b25988b467f80acdf1e58638087`; QUA12MICRO_001, QUA12MICRO_002, QUA12MICRO_003, QUA12MICRO_004, QUA12MICRO_005, QUA12MICRO_006, QUA12MICRO_007, QUA12MICRO_008, QUA12MICRO_009, QUA12MICRO_010, QUA12MICRO_012, QUA12MICRO_013, QUA12MICRO_015, QUA12MICRO_016, QUA12MICRO_017, QUA12MICRO_018, QUA12MICRO_019
+
+## Rà soát hình THCS — Issue #1206
+
+- B18: tách nhãn điểm/phương trình khỏi đường parabol và đường thẳng, giữ toàn bộ điểm và nét đồ thị. FNV 5ccf16db→4fc0d36e, 6ed86bcd→2b13e9, 822bfc58→71244a91. Đã render trực quan SVG nguồn trước/sau trong Chromium, viewport 390/vùng 350px, light/slate; giữ nội dung, dữ kiện, đáp án, ID/version/placement. Cập nhật 8 source.blob. Không phải kiểm website tích hợp.

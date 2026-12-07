@@ -10,8 +10,12 @@
 
 ## Khóa nguồn
 - THCS_G9_CHII_B04_CANONICAL.md: `09f708e3e6dc02cae1da67d4f792410aaef89a02`
-- THCS_G9_CHII_B05_CANONICAL.md: `d3e828e62535a957db362b108e2177b3c0c935cc`
+- THCS_G9_CHII_B05_CANONICAL.md: `a10bc4cc048e04644d66232e3bc985d5e98cf2c3`
 - THCS_G9_CHII_B06_CANONICAL.md: `ada39e04fb60c324b8039bed311c5816e0c92909`
-- THCS_G9_CHII_ITEMS.json: `52eac4001a58608d27e22b125dc74458551d4190`
+- THCS_G9_CHII_ITEMS.json: `ef73b4388333ed19db2150bc1586e02608a8cb66`
 - THCS_G9_CHII_PLACEMENTS.json: `f44f549a26409a6bfec1c746d0de03861155b542`
 - CĐ08 docs/assets/data/practice/08-phuong-trinh-bat-phuong-trinh-micro-v1.json: `f2800e5f3e5823e29ae903438fcf4917b358dce1`; EQ08MICRO_004–012,016.
+
+## Rà soát hình THCS — Issue #1206
+
+- B05: tách nhãn × (−1) khỏi hai đường nối, FNV bddc6d20→11249f7e. Đã render trực quan SVG nguồn trước/sau trong Chromium, viewport 390/vùng 350px, light/slate; giữ nội dung, dữ kiện, đáp án, ID/version/placement. Cập nhật 9 source.blob. Không phải kiểm website tích hợp.

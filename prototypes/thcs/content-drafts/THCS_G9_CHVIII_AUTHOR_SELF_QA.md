@@ -9,9 +9,9 @@
 - Đầu ra: nguồn canonical và bài tập đã tự kiểm. Không có blocker AUTHORING.
 
 ## Khóa nguồn
-- THCS_G9_CHVIII_B25_CANONICAL.md: `0f6c580244462bb303da9444d66160de0828e620`
-- THCS_G9_CHVIII_B26_CANONICAL.md: `68c998c20a6b21200b1bfb68e789c91145db3b78`
-- THCS_G9_CHVIII_ITEMS.json: `9f1ab1ff3851f808386c06b26e63636b6a5a2963`
+- THCS_G9_CHVIII_B25_CANONICAL.md: `51bfd03c978a1e2b911f0eb10f8afed1c6fe9543`
+- THCS_G9_CHVIII_B26_CANONICAL.md: `e65f8af1e59296e010b8fd08f6fedcb14e95d717`
+- THCS_G9_CHVIII_ITEMS.json: `a47555f640cab1b9618ae4f84d6590565db6e3d5`
 - THCS_G9_CHVIII_PLACEMENTS.json: `3054ed1dc0db1896ef05dbc53fa19cd1395480c6`
 - CĐ23 docs/assets/data/practice/23-xac-suat-micro-v1.json: `d1c0d3dfc71418688811ab54e593707cef716162`; PRO23MICRO_021–024,028.
 
@@ -20,3 +20,7 @@
 - Mốc trước rà soát: `c9b7a7b711a8c229ad71f065c43001ea04111833`. Số liệu kiểm chứng và fingerprint phía trên ghi nhận lượt biên soạn ban đầu; khóa nguồn đã cập nhật theo bản chốt sau rà soát.
 - B25: giả thiết các tổ hợp allele; B26: quy ước S/N, ví dụ gene đủ dữ kiện và bảng 8 kết quả.
 - Đọc lại delta, đối chiếu kiến thức và phép tính liên quan. Chỉ cập nhật source.blob của item trỏ tới bản thảo đã đổi; giữ toàn bộ ID, content_version, stem, đáp án, lời giải, rubric, placement và kho CĐ. Kế thừa chứng cứ của phần không đổi.
+
+## Rà soát hình THCS — Issue #1206
+
+- B25/B26: hai SVG cây xác suất trùng nguyên văn giữa hai bài; bổ sung max-width:100%, height:auto, giữ kết quả, vị trí, tỷ lệ. FNV 264c8cc3→e03cb742, 906328e9→11e68862 (4 theo bài, 2 SVG khác nhau). Đã render trực quan SVG nguồn trước/sau trong Chromium, viewport 390/vùng 350px, light/slate; giữ nội dung, dữ kiện, đáp án, ID/version/placement. Cập nhật 29 source.blob. Không phải kiểm website tích hợp.

@@ -10,7 +10,7 @@
 
     Một hộp hình lập phương có thể tích 64 dm³. Cạnh a (dm) thỏa \(a^3=64\), nên a=4 dm.
 
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 310 215" width="310" role="img" aria-label="Hình lập phương thể tích 64 đề-xi-mét khối, cạnh 4 đề-xi-mét"><title>Cạnh hình lập phương bằng căn bậc ba của thể tích</title><g stroke="currentColor" stroke-width="1.7"><path d="M77 72L119 37H239L197 72Z" fill="#367aa835"/><path d="M197 72L239 37V157L197 192Z" fill="#367aa84a"/><path d="M77 72H197V192H77Z" fill="#367aa81a"/></g><g fill="currentColor" font-size="14" text-anchor="middle"><text x="137" y="136">64 dm³</text><text x="137" y="208">4 dm</text><text x="226" y="184">4 dm</text><text x="63" y="137">4 dm</text></g></svg>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 310 215" width="310" role="img" aria-label="Hình lập phương thể tích 64 đề-xi-mét khối, cạnh 4 đề-xi-mét"><title>Cạnh hình lập phương bằng căn bậc ba của thể tích</title><g stroke="currentColor" stroke-width="1.7"><path d="M77 72L119 37H239L197 72Z" fill="#367aa835"/><path d="M197 72L239 37V157L197 192Z" fill="#367aa84a"/><path d="M77 72H197V192H77Z" fill="#367aa81a"/></g><g fill="currentColor" font-size="14" text-anchor="middle"><text x="137" y="136">64 dm³</text><text x="137" y="208">4 dm</text><text x="243" y="188">4 dm</text><text x="54" y="137">4 dm</text></g></svg>
 
     Khác với bình phương, lập phương của một số âm vẫn âm: \((-4)^3=-64\). Phương trình x³=−64 có nghiệm duy nhất x=−4. Như vậy số âm cũng có căn bậc ba; căn bậc ba của mỗi số thực là duy nhất.
 

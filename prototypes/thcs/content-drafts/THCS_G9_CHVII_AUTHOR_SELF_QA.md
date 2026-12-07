@@ -9,10 +9,10 @@
 - Đầu ra: nguồn canonical và bài tập đã tự kiểm. Không có blocker AUTHORING.
 
 ## Khóa nguồn
-- THCS_G9_CHVII_B22_CANONICAL.md: `8db3e905f4850c130cb36e1b2cdf6cbdcf509c86`
-- THCS_G9_CHVII_B23_CANONICAL.md: `3cdee7fcbe575de7e59356a9bc42ec5ce43b9b80`
-- THCS_G9_CHVII_B24_CANONICAL.md: `97fe753f20907601e89624eadb6eb48fb1574bba`
-- THCS_G9_CHVII_ITEMS.json: `26ed9c4778a0c9f7077b1a1f4c1b100b44dc09a1`
+- THCS_G9_CHVII_B22_CANONICAL.md: `d1f555e7405452a88f35712d7308923ca06509ac`
+- THCS_G9_CHVII_B23_CANONICAL.md: `17f73aec0eca39b951719c0233aa967fb3a011d0`
+- THCS_G9_CHVII_B24_CANONICAL.md: `f103bef12b1fecefcc7a254e0055e2cafc94c048`
+- THCS_G9_CHVII_ITEMS.json: `c415051530f47654537226e7fbb0ba7f72f6d30a`
 - THCS_G9_CHVII_PLACEMENTS.json: `b0ae31f0697f3e772e8b0f70b1427d29b4dc205f`
 - CĐ21 docs/assets/data/practice/21-thong-ke-micro-v1.json: `96b5bb27b4aec62ed69a1f591681032d5b74e507`; STA21MICRO_025–032.
 
@@ -21,3 +21,7 @@
 - Mốc trước rà soát: `c9b7a7b711a8c229ad71f065c43001ea04111833`. Số liệu kiểm chứng và fingerprint phía trên ghi nhận lượt biên soạn ban đầu; khóa nguồn đã cập nhật theo bản chốt sau rà soát.
 - B22: ví dụ 3.3 thêm hai hình đã có, 3.4 đủ giá trị quan sát; B23: ví dụ 3.3 đủ dữ kiện và hình quạt; B24: ví dụ 3.4 đủ dữ kiện nhóm và hình đoạn thẳng. Giữ nguyên SVG, bổ sung 4 vị trí minh họa (7 SVG riêng, 17 vị trí sau rà soát).
 - Đọc lại delta, đối chiếu kiến thức và phép tính liên quan. Chỉ cập nhật source.blob của item trỏ tới bản thảo đã đổi; giữ toàn bộ ID, content_version, stem, đáp án, lời giải, rubric, placement và kho CĐ. Kế thừa chứng cứ của phần không đổi.
+
+## Rà soát hình THCS — Issue #1206
+
+- B22–24: khống chế max-width:100%, height:auto để hình không tràn, tăng chữ 11/12→13 ở 6 SVG 400 px, giữ tỷ lệ, dữ liệu, trục, nhãn và màu. FNV c69218c6→9563d923, b628802e→c3500353, d9627fd0→6d38cc9d, 2f369d1b→5ede459a, 4fbd851b→fb50561c, 4024f314→57ef20b5, b753237f→c12e7812. Đã render trực quan SVG nguồn trước/sau trong Chromium, viewport 390/vùng 350px, light/slate; giữ nội dung, dữ kiện, đáp án, ID/version/placement. Cập nhật 31 source.blob. Không phải kiểm website tích hợp.

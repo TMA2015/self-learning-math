@@ -10,7 +10,7 @@
 
     Một chiếc thang dài 10 m tựa tường thẳng đứng, tạo góc 60° với mặt đất ngang. Gọi h là độ cao đầu thang, d là khoảng cách ngang từ chân thang tới tường.
 
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 210" width="320" role="img" aria-label="Thang dài 10 m nghiêng 60 độ với mặt đất nằm ngang, tựa tường thẳng đứng"><title>Thang, tường và mặt đất</title><path d="M28 184H280 M220 184V20" stroke="currentColor" stroke-width="2" fill="none"/><path d="M125.3 184L220 20" stroke="#367aa8" stroke-width="4"/><path d="M208 184V172H220 M156 184A31 31 0 0 0 140.8 157.2" stroke="#25845c" fill="none"/><g fill="currentColor" font-size="14"><text x="145" y="172">60°</text><text x="165" y="92" transform="rotate(-60 165 92)">10 m</text><text x="227" y="102">h</text><text x="175" y="201">d</text></g></svg>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 210" width="320" role="img" aria-label="Thang dài 10 m nghiêng 60 độ với mặt đất nằm ngang, tựa tường thẳng đứng"><title>Thang, tường và mặt đất</title><path d="M28 184H280 M220 184V20" stroke="currentColor" stroke-width="2" fill="none"/><path d="M125.3 184L220 20" stroke="#367aa8" stroke-width="4"/><path d="M208 184V172H220 M156 184A31 31 0 0 0 140.8 157.2" stroke="#25845c" fill="none"/><g fill="currentColor" font-size="14"><text x="162" y="172">60°</text><text x="165" y="92" transform="rotate(-60 165 92)">10 m</text><text x="227" y="102">h</text><text x="175" y="201">d</text></g></svg>
 
     Tam giác vuông có cạnh huyền 10 m. Theo định nghĩa sin 60°=h/10, nên h=10 sin 60°=5√3 m. Tương tự d=10 cos 60°=5 m. Từ một cạnh và một góc, ta tìm được hai cạnh còn lại mà không cần đo trực tiếp.
 

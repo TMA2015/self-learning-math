@@ -12,8 +12,8 @@
 - THCS_G9_CHIII_B07_CANONICAL.md: `571dc322c47198bff047ec3f88c64b47340b359c`
 - THCS_G9_CHIII_B08_CANONICAL.md: `39fddce9df60dc24385cc278bb96104e5be72838`
 - THCS_G9_CHIII_B09_CANONICAL.md: `f6f42a0f5e7183c8a0fa194e2bb36f07cfff9748`
-- THCS_G9_CHIII_B10_CANONICAL.md: `f1e97775d93f1fc102196993f3c682cd985f92f2`
-- THCS_G9_CHIII_ITEMS.json: `b899af83fa8b6f7a9013ea4e2c11da3a5a38e04e`
+- THCS_G9_CHIII_B10_CANONICAL.md: `5bf44e7769e77ee6a3b7e2c6ff8bf749af67d222`
+- THCS_G9_CHIII_ITEMS.json: `a2453bd17f978469f36fb18c79857d1ae54af632`
 - THCS_G9_CHIII_PLACEMENTS.json: `4548704aab019740244f673dff300903c0c9fe49`
 - CĐ11 docs/assets/data/practice/11-can-thuc-micro-v1.json: `501a29aff48374ab399f345a3adba40b302d0f39`; RAD11MICRO_001–005,007–010,012–016.
 
@@ -22,3 +22,7 @@
 - Mốc trước rà soát: `c9b7a7b711a8c229ad71f065c43001ea04111833`. Số liệu kiểm chứng và fingerprint phía trên ghi nhận lượt biên soạn ban đầu; khóa nguồn đã cập nhật theo bản chốt sau rà soát.
 - B07: căn bậc hai số học tại 0.
 - Đọc lại delta, đối chiếu kiến thức và phép tính liên quan. Chỉ cập nhật source.blob của item trỏ tới bản thảo đã đổi; giữ toàn bộ ID, content_version, stem, đáp án, lời giải, rubric, placement và kho CĐ. Kế thừa chứng cứ của phần không đổi.
+
+## Rà soát hình THCS — Issue #1206
+
+- B10: dời hai nhãn 4 dm khỏi cạnh khối, FNV 2190e1f2→e1055d47. Đã render trực quan SVG nguồn trước/sau trong Chromium, viewport 390/vùng 350px, light/slate; giữ nội dung, dữ kiện, đáp án, ID/version/placement. Cập nhật 8 source.blob. Không phải kiểm website tích hợp.

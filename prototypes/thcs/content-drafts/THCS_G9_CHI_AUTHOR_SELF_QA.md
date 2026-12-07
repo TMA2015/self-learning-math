@@ -9,10 +9,10 @@
 - Đầu ra: nguồn canonical và dữ liệu bài tập đã tự kiểm, không thay đổi lớp 6–8 hoặc kho CĐ. Không có blocker AUTHORING.
 
 ## Khóa nguồn
-- THCS_G9_CHI_B01_CANONICAL.md: `e4b4f43c049f6c7647a6eb2b81ae1cb9e71a3790`
+- THCS_G9_CHI_B01_CANONICAL.md: `1c591014e581a7c56d146282356602da9731eb05`
 - THCS_G9_CHI_B02_CANONICAL.md: `f2b09ed49f5bde18e8cd6bf91f8f10ff0509bb63`
 - THCS_G9_CHI_B03_CANONICAL.md: `0b1b3dd9919a61404b3715908cfda5b3c9eb25c4`
-- THCS_G9_CHI_ITEMS.json: `2d141201c354478b397b08f3a3505ade94c87d34`
+- THCS_G9_CHI_ITEMS.json: `ed314afe3883e6ff03c103af3171c1c077e036be`
 - THCS_G9_CHI_PLACEMENTS.json: `7f504cfe10bb06357d42f0c611fa189319a61fa8`
 - CĐ09 docs/assets/data/practice/09-he-phuong-trinh-micro-v1.json: `45cc609b739547fa8a9ea47234179d40fb3b6cf4`; SYS09MICRO_001,002,003,005,008,009,011,012,013,014,015,017.
 
@@ -21,3 +21,7 @@
 - Mốc trước rà soát: `c9b7a7b711a8c229ad71f065c43001ea04111833`. Số liệu kiểm chứng và fingerprint phía trên ghi nhận lượt biên soạn ban đầu; khóa nguồn đã cập nhật theo bản chốt sau rà soát.
 - B03: làm rõ phép chia có dư và miền chữ số hàng đơn vị.
 - Đọc lại delta, đối chiếu kiến thức và phép tính liên quan. Chỉ cập nhật source.blob của item trỏ tới bản thảo đã đổi; giữ toàn bộ ID, content_version, stem, đáp án, lời giải, rubric, placement và kho CĐ. Kế thừa chứng cứ của phần không đổi.
+
+## Rà soát hình THCS — Issue #1206
+
+- B01: tách số 3, 2 khỏi nét đồ thị x=3 và y=2; FNV 67b9a38a→acabffdf. Đã render trực quan SVG nguồn trước/sau trong Chromium, viewport 390/vùng 350px, light/slate; giữ nội dung, dữ kiện, đáp án, ID/version/placement. Cập nhật 7 source.blob. Không phải kiểm website tích hợp.
