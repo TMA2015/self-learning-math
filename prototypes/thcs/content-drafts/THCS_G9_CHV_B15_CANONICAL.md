@@ -46,7 +46,7 @@
 
     <div class="thpt-r4-knowledge-conclusion" role="note"><strong>Công thức:</strong> Diện tích hình tròn \(S=\pi R^2\). Hình quạt ứng với cung n°: \(S_q=\dfrac n{360}\pi R^2=\dfrac{\ell R}{2}\). Hình vành khuyên: \(S_v=\pi(R^2-r^2)\), với R>r>0.</div>
 
-    Ta có \(S_q/S=\ell/C=n/360\). Hình quạt lớn dùng số đo cung lớn, không tự dùng góc nhỏ. Chu vi hình quạt (cung không phải cả vòng) bằng \(\ell+2R\). Miền vành khuyên có hai đường biên tròn.
+    Ta có \(S_q/S=\ell/C=n/360\). Hình quạt lớn dùng số đo cung lớn, không tự dùng góc nhỏ. Chu vi hình quạt có góc ở tâm lớn hơn 0° và nhỏ hơn 360° bằng \(\ell+2R\). Miền vành khuyên có hai đường biên tròn.
 
     ### 2.3. Vận dụng tính diện tích phần hình
 

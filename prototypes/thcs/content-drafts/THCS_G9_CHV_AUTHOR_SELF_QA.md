@@ -10,10 +10,16 @@
 
 ## Khóa nguồn
 - THCS_G9_CHV_B13_CANONICAL.md: `ee247899118c76c501b0b10787620ce465219469`
-- THCS_G9_CHV_B14_CANONICAL.md: `fd638e22142f85510ab95be035f42d7e5d67d323`
-- THCS_G9_CHV_B15_CANONICAL.md: `719163da762d5cff3a8288dacfcf700dea728ec5`
+- THCS_G9_CHV_B14_CANONICAL.md: `54d63fd0adca4337eb3fb67473c584964f8a29c5`
+- THCS_G9_CHV_B15_CANONICAL.md: `a6b39f3ac6f40a1ad22be08d2e26f85cd646a15b`
 - THCS_G9_CHV_B16_CANONICAL.md: `ac82132b211605712bae358d25a4cd8775002d68`
 - THCS_G9_CHV_B17_CANONICAL.md: `d3c1b0b44eb7729cf0cfac143be143acb8b0677a`
-- THCS_G9_CHV_ITEMS.json: `8911ca9ff42acce792337c6620bbf2574d8e70a9`
+- THCS_G9_CHV_ITEMS.json: `c32c7dc350cc0d7db85309c818425c5657de71a3`
 - THCS_G9_CHV_PLACEMENTS.json: `5e8ecbe952379fd8ba0d72eb23723dd75d4bcaac`
 - CĐ19 docs/assets/data/practice/19-duong-tron-micro-v1.json: `fdd2e555bcb0af4befb0a50c395750aeb891d0b1`; GEO19MICRO_001–006,014–016.
+
+## Rà soát cuối lớp Toán 9 — Issue #1205
+
+- Mốc trước rà soát: `c9b7a7b711a8c229ad71f065c43001ea04111833`. Số liệu kiểm chứng và fingerprint phía trên ghi nhận lượt biên soạn ban đầu; khóa nguồn đã cập nhật theo bản chốt sau rà soát.
+- B14: tách trường hợp đường kính, không dùng tam giác suy biến; B15: giới hạn công thức chu vi quạt cho 0° < n < 360°.
+- Đọc lại delta, đối chiếu kiến thức và phép tính liên quan. Chỉ cập nhật source.blob của item trỏ tới bản thảo đã đổi; giữ toàn bộ ID, content_version, stem, đáp án, lời giải, rubric, placement và kho CĐ. Kế thừa chứng cứ của phần không đổi.

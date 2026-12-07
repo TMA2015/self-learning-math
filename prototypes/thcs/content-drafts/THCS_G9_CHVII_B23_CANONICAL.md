@@ -83,9 +83,11 @@
 
     ### 3.3. Vẽ quạt tròn
 
-    **Đề bài.** Dùng bảng 40 bạn ở mục 1.2 để vẽ biểu đồ quạt.
+    **Đề bài.** Khảo sát 40 bạn, mỗi bạn chọn một hoạt động: đọc 10 bạn, vẽ 8 bạn, nhạc 6 bạn, thể thao 16 bạn. Vẽ biểu đồ hình quạt tròn.
 
-    **Lời giải.** Tính góc 90°,72°,54°,144°, lần lượt dựng các tia phân chia hình tròn, ghi nhãn và phần trăm. Kết quả như hình quạt mục 2.2. Tổng góc 360°.
+    **Lời giải.** Tỉ lệ tương ứng là 25%, 20%, 15%, 40%. Nhân từng tỉ lệ với 360° được góc 90°,72°,54°,144°. Dựng các tia phân chia hình tròn, ghi nhãn và phần trăm. Tổng góc 360°.
+
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 370 220" width="370" role="img" aria-label="Tỉ lệ lựa chọn hoạt động: Đọc 25%; Vẽ 20%; Nhạc 15%; Thể thao 40%"><title>Tỉ lệ lựa chọn hoạt động</title><text x="185" y="20" text-anchor="middle" font-size="13" font-weight="bold" fill="currentColor">Tỉ lệ lựa chọn hoạt động</text><path d="M112 115L112.000 37.000A78 78 0 0 1 190.000 115.000Z" fill="#367aa8" stroke="white"/><rect x="215" y="51" width="13" height="13" fill="#367aa8"/><text x="235" y="62" font-size="12" fill="currentColor">Đọc 25%</text><path d="M112 115L190.000 115.000A78 78 0 0 1 136.103 189.182Z" fill="#25845c" stroke="white"/><rect x="215" y="83" width="13" height="13" fill="#25845c"/><text x="235" y="94" font-size="12" fill="currentColor">Vẽ 20%</text><path d="M112 115L136.103 189.182A78 78 0 0 1 66.153 178.103Z" fill="#a96520" stroke="white"/><rect x="215" y="115" width="13" height="13" fill="#a96520"/><text x="235" y="126" font-size="12" fill="currentColor">Nhạc 15%</text><path d="M112 115L66.153 178.103A78 78 0 0 1 112.000 37.000Z" fill="#9869a9" stroke="white"/><rect x="215" y="147" width="13" height="13" fill="#9869a9"/><text x="235" y="158" font-size="12" fill="currentColor">Thể thao 40%</text></svg>
 
     ### 3.4. Ước lượng xác suất
 

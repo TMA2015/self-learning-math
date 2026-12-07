@@ -110,7 +110,7 @@
 
     **Lời giải.** Điểm cần tìm là tâm đường tròn nội tiếp. Cạnh còn lại 50 m, S=600 m², p=60 m, r=600/60=10 m.
 
-    ### 3.6. Chứng minh các đoạn tiếp tuyến bằng nhau
+    ### 3.6. Tính độ dài các đoạn tiếp tuyến
 
     **Đề bài.** Tam giác ABC ngoại tiếp (I) với các tiếp điểm D trên BC, E trên CA, F trên AB. AB=10, BC=12, CA=14 cm. Tính AF,BD,CE.
 

@@ -39,7 +39,7 @@
 
     ### 2.2. Một số mô hình thường gặp
 
-    - Hai số: tổng x+y, hiệu x−y (nếu x lớn hơn y). Nếu chia số lớn cho số nhỏ được thương q, dư r thì số lớn bằng q lần số nhỏ cộng r; số nhỏ lớn hơn r.
+    - Hai số: tổng x+y, hiệu x−y (nếu x lớn hơn y). Với hai số nguyên không âm, số chia dương, nếu chia số lớn cho số nhỏ được thương q, dư r thì số lớn bằng q lần số nhỏ cộng r, với 0≤r<số nhỏ.
     - Số có hai chữ số: x là chữ số hàng chục (1 đến 9), y là chữ số hàng đơn vị (0 đến 9); số là 10x+y, đổi chỗ là 10y+x. Nếu số đổi chỗ cũng có hai chữ số, y khác 0.
     - Chuyển động đều: đi về phía nhau và gặp nhau thì tổng quãng đường bằng khoảng cách ban đầu; đuổi kịp cùng chiều thì hiệu quãng đường bằng khoảng cách ban đầu. Nếu xuất phát khác giờ, tính thời gian thực mỗi vật.
     - Làm chung: lấy công việc làm 1. Nếu u,v là năng suất dương, sau t giờ làm chung hoàn thành t(u+v). Nếu x,y là thời gian riêng, đặt u=1/x, v=1/y.
@@ -52,7 +52,7 @@
 
     **Đề bài.** Tổng hai chữ số của một số có hai chữ số bằng 11. Đổi chỗ chúng, số mới nhỏ hơn số cũ 27. Tìm số đó.
 
-    **Lời giải.** Gọi x,y nguyên, từ 1 đến 9, là chữ số hàng chục và hàng đơn vị. Hệ x+y=11, (10x+y)−(10y+x)=27, tức x−y=3. Cộng được x=7, y=4. Số 74; số đảo 47, hiệu 27.
+    **Lời giải.** Gọi x,y lần lượt là chữ số hàng chục và hàng đơn vị (x nguyên từ 1 đến 9, y nguyên từ 0 đến 9). Hệ x+y=11, (10x+y)−(10y+x)=27, tức x−y=3. Cộng được x=7, y=4. Số 74; số đảo 47, hiệu 27.
 
     ### 3.2. Chuyển động ngược chiều
 

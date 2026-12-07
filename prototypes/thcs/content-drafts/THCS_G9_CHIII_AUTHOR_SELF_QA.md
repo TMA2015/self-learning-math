@@ -9,10 +9,16 @@
 - Đầu ra: nguồn canonical và bài tập đã tự kiểm. Không có blocker AUTHORING.
 
 ## Khóa nguồn
-- THCS_G9_CHIII_B07_CANONICAL.md: `73c0cc6d96a08f3cb51e20f024b972c453b27a72`
+- THCS_G9_CHIII_B07_CANONICAL.md: `571dc322c47198bff047ec3f88c64b47340b359c`
 - THCS_G9_CHIII_B08_CANONICAL.md: `39fddce9df60dc24385cc278bb96104e5be72838`
 - THCS_G9_CHIII_B09_CANONICAL.md: `f6f42a0f5e7183c8a0fa194e2bb36f07cfff9748`
 - THCS_G9_CHIII_B10_CANONICAL.md: `f1e97775d93f1fc102196993f3c682cd985f92f2`
-- THCS_G9_CHIII_ITEMS.json: `d4c741ee408cc4c13c0a27022ec453a97539d53e`
+- THCS_G9_CHIII_ITEMS.json: `b899af83fa8b6f7a9013ea4e2c11da3a5a38e04e`
 - THCS_G9_CHIII_PLACEMENTS.json: `4548704aab019740244f673dff300903c0c9fe49`
 - CĐ11 docs/assets/data/practice/11-can-thuc-micro-v1.json: `501a29aff48374ab399f345a3adba40b302d0f39`; RAD11MICRO_001–005,007–010,012–016.
+
+## Rà soát cuối lớp Toán 9 — Issue #1205
+
+- Mốc trước rà soát: `c9b7a7b711a8c229ad71f065c43001ea04111833`. Số liệu kiểm chứng và fingerprint phía trên ghi nhận lượt biên soạn ban đầu; khóa nguồn đã cập nhật theo bản chốt sau rà soát.
+- B07: căn bậc hai số học tại 0.
+- Đọc lại delta, đối chiếu kiến thức và phép tính liên quan. Chỉ cập nhật source.blob của item trỏ tới bản thảo đã đổi; giữ toàn bộ ID, content_version, stem, đáp án, lời giải, rubric, placement và kho CĐ. Kế thừa chứng cứ của phần không đổi.

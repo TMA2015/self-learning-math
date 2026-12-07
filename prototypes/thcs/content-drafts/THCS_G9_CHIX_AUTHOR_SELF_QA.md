@@ -9,10 +9,16 @@
 - Đầu ra: nguồn canonical và bài tập đã tự kiểm. Không có blocker AUTHORING.
 
 ## Khóa nguồn
-- THCS_G9_CHIX_B27_CANONICAL.md: `8f2f9ea865b1161c4e9e7a4ad3479695ff03980d`
-- THCS_G9_CHIX_B28_CANONICAL.md: `39ae998502b6fd29859f06cc2aff741d49306e95`
-- THCS_G9_CHIX_B29_CANONICAL.md: `c77833b03ba45c0c9ad9be54a6dcc701151e2bdb`
+- THCS_G9_CHIX_B27_CANONICAL.md: `68108018e3f362289d54b02f7cdf7869c0c7bfe2`
+- THCS_G9_CHIX_B28_CANONICAL.md: `5a577a327c43039ca1c7871ba8d54310746f74d4`
+- THCS_G9_CHIX_B29_CANONICAL.md: `7b31ad44575deeb88413305fd309363430b7a4e0`
 - THCS_G9_CHIX_B30_CANONICAL.md: `0ac9b75d0e49b6e853baee8313334a7859bc12ff`
-- THCS_G9_CHIX_ITEMS.json: `b2e6ea17a5c7963bea21b9d9877e493cf996ec37`
+- THCS_G9_CHIX_ITEMS.json: `53ec3f6a116c75056251b9d17fdbcd3016eaebc4`
 - THCS_G9_CHIX_PLACEMENTS.json: `c987b3eac3439e946d7094e5035bf8b4a5f62e8d`
 - CĐ19 docs/assets/data/practice/19-duong-tron-micro-v1.json: `fdd2e555bcb0af4befb0a50c395750aeb891d0b1`; GEO19MICRO_007–013,017.
+
+## Rà soát cuối lớp Toán 9 — Issue #1205
+
+- Mốc trước rà soát: `c9b7a7b711a8c229ad71f065c43001ea04111833`. Số liệu kiểm chứng và fingerprint phía trên ghi nhận lượt biên soạn ban đầu; khóa nguồn đã cập nhật theo bản chốt sau rà soát.
+- B27: hai cung tổng 360°; B28: tên ví dụ đúng yêu cầu; B29: sửa nhãn/aria-label đáy hình chữ nhật nằm trên đường kính (không trùng đường kính), không đổi hình học. Fingerprint cũ là chứng cứ bản trước rà soát.
+- Đọc lại delta, đối chiếu kiến thức và phép tính liên quan. Chỉ cập nhật source.blob của item trỏ tới bản thảo đã đổi; giữ toàn bộ ID, content_version, stem, đáp án, lời giải, rubric, placement và kho CĐ. Kế thừa chứng cứ của phần không đổi.

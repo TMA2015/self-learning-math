@@ -9,9 +9,15 @@
 - Đầu ra: nguồn canonical và bài tập đã tự kiểm. Không có blocker AUTHORING.
 
 ## Khóa nguồn
-- THCS_G9_CHVII_B22_CANONICAL.md: `84275bda85a1944e9b1a605e827012774ecf4450`
-- THCS_G9_CHVII_B23_CANONICAL.md: `960dc59d192128fe700678439135357559ff9a08`
-- THCS_G9_CHVII_B24_CANONICAL.md: `545f35747081557c3b98209501bf29d24de8a712`
-- THCS_G9_CHVII_ITEMS.json: `f3ffcacfd7d3d7c557fdc467e8e2f52685ef36e5`
+- THCS_G9_CHVII_B22_CANONICAL.md: `8db3e905f4850c130cb36e1b2cdf6cbdcf509c86`
+- THCS_G9_CHVII_B23_CANONICAL.md: `3cdee7fcbe575de7e59356a9bc42ec5ce43b9b80`
+- THCS_G9_CHVII_B24_CANONICAL.md: `97fe753f20907601e89624eadb6eb48fb1574bba`
+- THCS_G9_CHVII_ITEMS.json: `26ed9c4778a0c9f7077b1a1f4c1b100b44dc09a1`
 - THCS_G9_CHVII_PLACEMENTS.json: `b0ae31f0697f3e772e8b0f70b1427d29b4dc205f`
 - CĐ21 docs/assets/data/practice/21-thong-ke-micro-v1.json: `96b5bb27b4aec62ed69a1f591681032d5b74e507`; STA21MICRO_025–032.
+
+## Rà soát cuối lớp Toán 9 — Issue #1205
+
+- Mốc trước rà soát: `c9b7a7b711a8c229ad71f065c43001ea04111833`. Số liệu kiểm chứng và fingerprint phía trên ghi nhận lượt biên soạn ban đầu; khóa nguồn đã cập nhật theo bản chốt sau rà soát.
+- B22: ví dụ 3.3 thêm hai hình đã có, 3.4 đủ giá trị quan sát; B23: ví dụ 3.3 đủ dữ kiện và hình quạt; B24: ví dụ 3.4 đủ dữ kiện nhóm và hình đoạn thẳng. Giữ nguyên SVG, bổ sung 4 vị trí minh họa (7 SVG riêng, 17 vị trí sau rà soát).
+- Đọc lại delta, đối chiếu kiến thức và phép tính liên quan. Chỉ cập nhật source.blob của item trỏ tới bản thảo đã đổi; giữ toàn bộ ID, content_version, stem, đáp án, lời giải, rubric, placement và kho CĐ. Kế thừa chứng cứ của phần không đổi.

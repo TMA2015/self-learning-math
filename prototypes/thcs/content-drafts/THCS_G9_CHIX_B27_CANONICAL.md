@@ -104,7 +104,7 @@
 
     ### 4.3. Cùng hai đầu mút chưa chắc cùng cung
 
-    Hai góc có các cạnh đi qua B,C nhưng hai đỉnh ở hai cung khác nhau thì chắn hai cung bổ sung nhau, nên hai góc bù nhau.
+    Hai góc có các cạnh đi qua B,C nhưng hai đỉnh ở hai cung khác nhau thì chắn hai cung có tổng số đo 360°, nên hai góc bù nhau.
 
     ### 4.4. Dựa vào hình thay chứng minh
 

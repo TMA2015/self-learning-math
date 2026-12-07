@@ -8,7 +8,7 @@
 
     ### 1.1. Kết quả nào làm biến cố xảy ra?
 
-    Tung một đồng xu và rút một thẻ ghi 1,2,3 hoặc 4. Ghi (mặt xu; số thẻ). Nếu xét E: “xu ngửa và số thẻ chẵn”, kết quả thuận lợi là (N;2), (N;4). Các kết quả còn lại không làm E xảy ra.
+    Tung một đồng xu và rút một thẻ ghi 1,2,3 hoặc 4. Ghi (mặt xu; số thẻ), quy ước S là mặt sấp, N là mặt ngửa. Nếu xét E: “xu ngửa và số thẻ chẵn”, kết quả thuận lợi là (N;2), (N;4). Các kết quả còn lại không làm E xảy ra.
 
     | Mặt xu / Số | 1 | 2 | 3 | 4 |
     |---|---|---|---|---|
@@ -112,9 +112,16 @@
 
     ### 3.7. Mô hình gene
 
-    **Đề bài.** Dùng mô hình Bài 25, bố Aa,Bb, mẹ aa,Bb. Giả sử A trội cho màu vàng, a lặn cho màu xanh; B trội cho dạng tròn, b lặn cho dạng nhăn. Mỗi lựa chọn allele đồng đều và hai cặp gene phân li độc lập. Tính xác suất hạt vàng, tròn.
+    **Đề bài.** Xét mô hình di truyền với bố Aa,Bb, mẹ aa,Bb; con nhận một allele của mỗi cặp gene từ mỗi bên. Giả sử A trội cho màu vàng, a lặn cho màu xanh; B trội cho dạng tròn, b lặn cho dạng nhăn. Mỗi lựa chọn allele đồng đều và hai cặp gene phân li độc lập. Tính xác suất hạt vàng, tròn.
 
-    **Lời giải.** Có 8 kết quả sơ cấp đồng khả năng ở bảng Bài 25. Hạt vàng cần Aa, hạt tròn cần BB,Bb hoặc bB. Có (Aa;BB),(Aa;Bb),(Aa;bB), 3 kết quả. P=3/8.
+    **Lời giải.** Ghi allele từ bố trước, từ mẹ sau. Hai khả năng về màu là Aa, aa; bốn khả năng về dạng là BB, Bb, bB, bb. Bảng có 8 kết quả sơ cấp đồng khả năng:
+
+    | Màu / Dạng | BB | Bb | bB | bb |
+    |---|---|---|---|---|
+    | Aa | **(Aa;BB)** | **(Aa;Bb)** | **(Aa;bB)** | (Aa;bb) |
+    | aa | (aa;BB) | (aa;Bb) | (aa;bB) | (aa;bb) |
+
+    Hạt vàng cần Aa, hạt tròn cần BB, Bb hoặc bB. Có 3 kết quả thuận lợi (in đậm), nên P=3/8.
 
     ### 3.8. Ba hành động (tham khảo SBT)
 

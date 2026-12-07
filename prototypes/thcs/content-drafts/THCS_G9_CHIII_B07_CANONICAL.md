@@ -39,7 +39,7 @@
     <div class="thpt-r4-knowledge-conclusion" role="note"><strong>Định nghĩa:</strong> Căn bậc hai của số thực không âm a là số thực x thỏa mãn \(x^2=a\).</div>
 
     - a<0: không có căn bậc hai trong tập số thực.
-    - a=0: có một căn bậc hai là 0.
+    - a=0: có một căn bậc hai là 0; căn bậc hai số học cũng là 0.
     - a>0: có hai căn bậc hai đối nhau là \(\sqrt a\) và \(-\sqrt a\); \(\sqrt a\) là căn bậc hai số học.
 
     Tính căn bậc hai số học bằng phím √ trên máy tính cầm tay thích hợp; nhập số không âm, xác nhận và làm tròn theo yêu cầu. Muốn tìm cả hai căn bậc hai của số dương, lấy thêm số đối.

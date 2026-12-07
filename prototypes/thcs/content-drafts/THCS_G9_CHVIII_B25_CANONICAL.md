@@ -107,7 +107,7 @@
 
     ### 3.6. Mô hình di truyền
 
-    **Đề bài.** Trong một mô hình đơn giản, bố có cặp allele Aa và Bb, mẹ có aa và Bb. Với màu hạt, con nhận A hoặc a từ bố, a từ mẹ; với dạng hạt, mỗi bên truyền B hoặc b. Liệt kê kết quả theo màu và dạng, giữ thứ tự allele bố trước mẹ sau.
+    **Đề bài.** Trong một mô hình đơn giản, bố có cặp allele Aa và Bb, mẹ có aa và Bb. Với màu hạt, con nhận A hoặc a từ bố, a từ mẹ; với dạng hạt, mỗi bên truyền B hoặc b. Giả sử mọi kết hợp giữa các lựa chọn allele nêu trên đều có thể xảy ra. Liệt kê kết quả theo màu và dạng, giữ thứ tự allele bố trước mẹ sau.
 
     **Lời giải.** Màu hạt có Aa, aa; dạng hạt có BB,Bb,bB,bb. Kết hợp thành bảng:
 

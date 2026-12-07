@@ -9,8 +9,14 @@
 - Đầu ra: nguồn canonical và bài tập đã tự kiểm. Không có blocker AUTHORING. Dừng sau ChX.
 
 ## Khóa nguồn
-- THCS_G9_CHX_B31_CANONICAL.md: `4091f4a08d64000771f4e57060fa6853e81c02e8`
-- THCS_G9_CHX_B32_CANONICAL.md: `cc2fc33696bf1a6d7d655cba56ac89945f7d566b`
-- THCS_G9_CHX_ITEMS.json: `496db0a115568b623973d5501494e4a15c2a4ec4`
+- THCS_G9_CHX_B31_CANONICAL.md: `0fee7dd275fa422b3dba373f938ff19544c3c129`
+- THCS_G9_CHX_B32_CANONICAL.md: `8a946d9773b80bc0947a8fe355ceeaf42f321a4a`
+- THCS_G9_CHX_ITEMS.json: `33b353764c052e0b9f7314c557d0657ad7b79b8b`
 - THCS_G9_CHX_PLACEMENTS.json: `8b52fd321be8c34cfdde089446a97df8de9e26ed`
 - CĐ20 docs/assets/data/practice/20-hinh-hoc-tong-hop-micro-v1.json: `efaa4bff821023700381edee0168b294c2d3ea05`; GEO20MICRO_010–015,027–029.
+
+## Rà soát cuối lớp Toán 9 — Issue #1205
+
+- Mốc trước rà soát: `c9b7a7b711a8c229ad71f065c43001ea04111833`. Số liệu kiểm chứng và fingerprint phía trên ghi nhận lượt biên soạn ban đầu; khóa nguồn đã cập nhật theo bản chốt sau rà soát.
+- B31: ví dụ 3.4 quạt đúng góc 120°/bán kính 15 cm, không có hình đáy; hình mới render CairoSVG và kiểm trực tiếp, 9 SVG riêng/18 vị trí sau rà soát. Ví dụ 3.6 ghi rõ sơ đồ ghép tổng quát. B32: thí nghiệm nước và tách d=0 khỏi tam giác vuông suy biến. Fingerprint cũ là chứng cứ bản trước rà soát.
+- Đọc lại delta, đối chiếu kiến thức và phép tính liên quan. Chỉ cập nhật source.blob của item trỏ tới bản thảo đã đổi; giữ toàn bộ ID, content_version, stem, đáp án, lời giải, rubric, placement và kho CĐ. Kế thừa chứng cứ của phần không đổi.

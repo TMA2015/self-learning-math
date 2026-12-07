@@ -116,9 +116,9 @@
 
     **Đề bài.** Hình quạt tròn bán kính 15 cm, góc ở tâm 120°, cuộn kín để tạo nón không đáy. Tìm bán kính đáy và chiều cao.
 
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 210" width="320" role="img" aria-label="Hình khai triển nón: quạt tròn bán kính l, cung dài 2πR, đáy tròn bán kính R"><title>Hình khai triển nón: quạt tròn bán kính l, cung dài 2πR, đáy tròn bán kính R</title><g stroke="currentColor" fill="none" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" font-family="Arial, sans-serif"><path d="M160 20L74.405 47.812A90 90 0 0 0 245.595 47.812Z" fill="#367aa8" fill-opacity=".07"/><circle cx="160" cy="146" r="36"/><path d="M74.405 47.812A90 90 0 0 0 245.595 47.812" stroke="#25845c" stroke-width="1.65"/><path d="M160 146H196" stroke="#367aa8"/><g fill="currentColor" stroke="none" text-anchor="middle" font-size="12"><text x="160" y="13">S</text><text x="116" y="29">l</text><text x="204" y="29">l</text><text x="160" y="91">Cung dài 2πR</text><text x="178" y="141">R</text><text x="160" y="199">Đáy hình tròn</text></g></g></svg>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 190" width="240" height="190" role="img" aria-label="Hình quạt bán kính 15 cm, góc ở tâm 120 độ"><path d="M120 35 L42.058 80 A90 90 0 0 0 197.942 80 Z" fill="#e7f2e9" stroke="#315d48" stroke-width="1.25"/><path d="M102.679 45 A20 20 0 0 0 137.321 45" fill="none" stroke="#315d48" stroke-width="1.25"/><g font-family="Arial,sans-serif" font-size="12" fill="#243c32"><text x="120" y="75" text-anchor="middle">120°</text><text x="65" y="47" text-anchor="middle">15 cm</text><text x="120" y="21" text-anchor="middle">S</text><text x="120" y="150" text-anchor="middle">Cung quạt</text></g><circle cx="120" cy="35" r="2" fill="#315d48"/></svg>
 
-    **Lời giải.** Đường sinh l=15 cm, cung quạt dài 2π·15·120/360=10π cm. Chu vi đáy 2πR=10π ⇒ R=5 cm. \(h=\sqrt{15^2-5^2}=10\sqrt2\) cm. Hình khai triển minh họa nguyên tắc, không dùng góc đo trên hình để tính.
+    **Lời giải.** Đường sinh l=15 cm, cung quạt dài 2π·15·120/360=10π cm. Chu vi đáy 2πR=10π ⇒ R=5 cm. \(h=\sqrt{15^2-5^2}=10\sqrt2\) cm. Hình quạt minh họa đúng góc ở tâm 120° và bán kính 15 cm; nón tạo thành không có đáy.
 
     ### 3.5. Nón biết chiều cao và đường sinh
 
@@ -130,7 +130,7 @@
 
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 224" width="320" role="img" aria-label="Hình trụ và hình nón ghép chung đáy bán kính R; chỉ tính hai mặt xung quanh và đáy dưới nếu kín"><title>Hình trụ và hình nón ghép chung đáy bán kính R; chỉ tính hai mặt xung quanh và đáy dưới nếu kín</title><g stroke="currentColor" fill="none" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" font-family="Arial, sans-serif"><path d="M160 24L110 94M160 24L210 94M110 94V174M210 94V174M110 94A50 14 0 0 0 210 94M110 174A50 14 0 0 0 210 174"/><path d="M110 94A50 14 0 0 1 210 94M110 174A50 14 0 0 1 210 174M160 24V174" stroke-dasharray="4 3"/><path d="M160 94H210M160 174H210M160 86H168V94" stroke="#367aa8"/><path d="M230 24V94M226 24H234M226 94H234M230 94V174M226 174H234" stroke="#25845c"/><g fill="currentColor" stroke="none" text-anchor="middle" font-size="12"><text x="160" y="16">S</text><text x="186" y="88">R</text><text x="244" y="63">h₂</text><text x="244" y="139">h₁</text><text x="193" y="54">l</text><text x="160" y="212">Mặt chung không tính ngoài</text></g></g></svg>
 
-    **Đề bài.** Vật kín gồm thân trụ cao 8 cm và nón cao 6 cm, chung đáy bán kính 4 cm. Tính thể tích và diện tích mặt ngoài.
+    **Đề bài.** Vật kín gồm thân trụ cao 8 cm và nón cao 6 cm, chung đáy bán kính 4 cm. Tính thể tích và diện tích mặt ngoài. Hình trên minh họa cách ghép, không biểu diễn theo tỉ lệ số đo của đề.
 
     **Lời giải.** Đường sinh nón l=√(4²+6²)=2√13 cm. Thể tích \(128\pi+32\pi=160\pi\) cm³. Diện tích ngoài gồm mặt xung quanh trụ, mặt xung quanh nón, đáy dưới: \(64\pi+8\sqrt{13}\pi+16\pi=(80+8\sqrt{13})\pi\) cm². Mặt chung không được tính.
 
