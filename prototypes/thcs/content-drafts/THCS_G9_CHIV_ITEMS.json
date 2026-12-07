@@ -1,0 +1,1056 @@
+[
+  {
+    "item_id": "THCS-G9-CHIV-B11-C01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Tam giác MNP vuông tại M. Trong các tỉ số sau, tỉ số nào bằng \\(\\sin P\\)?",
+    "options": [
+      {
+        "id": "A",
+        "text": "MP/MN"
+      },
+      {
+        "id": "B",
+        "text": "MN/NP"
+      },
+      {
+        "id": "C",
+        "text": "MP/NP"
+      },
+      {
+        "id": "D",
+        "text": "NP/MN"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Cạnh đối diện P là MN; cạnh huyền đối diện M."
+    ],
+    "worked_solution": "sin P = MN/NP. Cạnh MP là cạnh kề P.",
+    "skill_ids": [
+      "sin"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHIV_B11_CANONICAL.md",
+      "blob": "7c54f2145e64b644443a7f9f720c39130024aae6",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHIV"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 11, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHIV-B11-C02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Giá trị chính xác của \\(\\cot30^\\circ\\) là",
+    "options": [
+      {
+        "id": "A",
+        "text": "1"
+      },
+      {
+        "id": "B",
+        "text": "1/2"
+      },
+      {
+        "id": "C",
+        "text": "√3/3"
+      },
+      {
+        "id": "D",
+        "text": "√3"
+      }
+    ],
+    "answer_key": "D",
+    "hints": [
+      "Cot là nghịch đảo của tan; nhớ tam giác 30°–60°–90°."
+    ],
+    "worked_solution": "tan30°=√3/3 nên cot30°=√3.",
+    "skill_ids": [
+      "cot"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHIV_B11_CANONICAL.md",
+      "blob": "7c54f2145e64b644443a7f9f720c39130024aae6",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHIV"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "D"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 11, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHIV-B11-C03",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Với góc nhọn \\(\\alpha\\), \\(\\cos\\alpha\\) bằng tỉ số lượng giác nào của góc phụ?",
+    "options": [
+      {
+        "id": "A",
+        "text": "sin(90°−α)"
+      },
+      {
+        "id": "B",
+        "text": "tan(90°−α)"
+      },
+      {
+        "id": "C",
+        "text": "cot(90°−α)"
+      },
+      {
+        "id": "D",
+        "text": "cos(90°−α)"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "Sin góc này bằng cos góc phụ."
+    ],
+    "worked_solution": "Hai góc phụ có cạnh đối và kề đổi vai trò, nên cos α=sin(90°−α).",
+    "skill_ids": [
+      "cos"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHIV_B11_CANONICAL.md",
+      "blob": "7c54f2145e64b644443a7f9f720c39130024aae6",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHIV"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 11, mục 2.3; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHIV-B11-P01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "ABC vuông tại A, AB=20 cm, BC=29 cm. Tính \\(\\tan C\\).",
+    "options": [
+      {
+        "id": "A",
+        "text": "21/20"
+      },
+      {
+        "id": "B",
+        "text": "20/29"
+      },
+      {
+        "id": "C",
+        "text": "20/21"
+      },
+      {
+        "id": "D",
+        "text": "29/21"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Tìm AC bằng Pythagore, sau đó xét góc C."
+    ],
+    "worked_solution": "AC=√(29²−20²)=21 cm; tan C=AB/AC=20/21.",
+    "skill_ids": [
+      "tan"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHIV_B11_CANONICAL.md",
+      "blob": "7c54f2145e64b644443a7f9f720c39130024aae6",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHIV"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 11, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHIV-B11-P02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Không dùng MTCT, tính \\(\\cos65^\\circ-\\sin25^\\circ+\\tan45^\\circ\\).",
+    "options": [
+      {
+        "id": "A",
+        "text": "0"
+      },
+      {
+        "id": "B",
+        "text": "1"
+      },
+      {
+        "id": "C",
+        "text": "2"
+      },
+      {
+        "id": "D",
+        "text": "−1"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "65° và 25° phụ nhau."
+    ],
+    "worked_solution": "cos65°=sin25°, hai hạng tử triệt tiêu; tan45°=1.",
+    "skill_ids": [
+      "cos"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHIV_B11_CANONICAL.md",
+      "blob": "7c54f2145e64b644443a7f9f720c39130024aae6",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHIV"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 11, mục 2.3; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHIV-B11-P03",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Dùng MTCT tính \\(\\sin 34^\\circ24'\\), làm tròn đến chữ số thập phân thứ ba.",
+    "options": [
+      {
+        "id": "A",
+        "text": "0,565"
+      },
+      {
+        "id": "B",
+        "text": "0,825"
+      },
+      {
+        "id": "C",
+        "text": "0,563"
+      },
+      {
+        "id": "D",
+        "text": "0,685"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "Đổi 24′ thành 24/60 độ và dùng DEG."
+    ],
+    "worked_solution": "34°24′=34,4°. sin34,4°≈0,564967 nên kết quả 0,565.",
+    "skill_ids": [
+      "sin"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHIV_B11_CANONICAL.md",
+      "blob": "7c54f2145e64b644443a7f9f720c39130024aae6",
+      "heading": "§2.4",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHIV"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 11, mục 2.4; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHIV-B11-P04",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Biết \\(\\cos\\alpha=0{,}72\\) với α nhọn. Dùng MTCT tìm α, làm tròn đến phút.",
+    "options": [
+      {
+        "id": "A",
+        "text": "46°03′"
+      },
+      {
+        "id": "B",
+        "text": "43°57′"
+      },
+      {
+        "id": "C",
+        "text": "44°00′"
+      },
+      {
+        "id": "D",
+        "text": "43°56′"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Dùng cos nghịch đảo, đổi phần thập phân của độ ra phút."
+    ],
+    "worked_solution": "α≈43,9455°. Phần lẻ 0,9455·60≈56,73′, làm tròn 57′. Vậy α≈43°57′.",
+    "skill_ids": [
+      "tim-goc-luong-giac"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHIV_B11_CANONICAL.md",
+      "blob": "7c54f2145e64b644443a7f9f720c39130024aae6",
+      "heading": "§2.4",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHIV"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 11, mục 2.4; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHIV-B11-P05",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Góc nhọn α có \\(\\sin\\alpha=7/25\\). Giá trị \\(\\cos\\alpha\\) là",
+    "options": [
+      {
+        "id": "A",
+        "text": "18/25"
+      },
+      {
+        "id": "B",
+        "text": "−24/25"
+      },
+      {
+        "id": "C",
+        "text": "7/24"
+      },
+      {
+        "id": "D",
+        "text": "24/25"
+      }
+    ],
+    "answer_key": "D",
+    "hints": [
+      "Dùng sin²α+cos²α=1, chọn căn dương."
+    ],
+    "worked_solution": "cos²α=1−49/625=576/625; cos α=24/25 vì α nhọn.",
+    "skill_ids": [
+      "cos"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHIV_B11_CANONICAL.md",
+      "blob": "7c54f2145e64b644443a7f9f720c39130024aae6",
+      "heading": "§2.5",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHIV"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "D"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 11, mục 2.5; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHIV-B11-P06",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Viết \\(\\cot 71^\\circ15'\\) thành tang của góc nhỏ hơn 45°.",
+    "options": [
+      {
+        "id": "A",
+        "text": "tan18°45′"
+      },
+      {
+        "id": "B",
+        "text": "tan19°15′"
+      },
+      {
+        "id": "C",
+        "text": "tan71°15′"
+      },
+      {
+        "id": "D",
+        "text": "tan28°45′"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "Lấy 90° trừ góc đã cho."
+    ],
+    "worked_solution": "90°−71°15′=18°45′; cot71°15′=tan18°45′.",
+    "skill_ids": [
+      "cot"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHIV_B11_CANONICAL.md",
+      "blob": "7c54f2145e64b644443a7f9f720c39130024aae6",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHIV"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 11, mục 2.3; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHIV-B11-W01",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Góc nhọn α có \\(\\tan\\alpha=5/12\\). Tính chính xác sin α, cos α, cot α và chứng minh sin²α+cos²α=1 từ kết quả.",
+    "answer_key": "sin α=5/13; cos α=12/13; cot α=12/5; tổng bình phương bằng 1.",
+    "worked_solution": "Dựng tam giác vuông có cạnh đối 5k, cạnh kề 12k với k>0. Cạnh huyền √(25+144)k=13k. Theo định nghĩa sin α=5/13, cos α=12/13, cot α=12/5. Kiểm (5/13)²+(12/13)²=(25+144)/169=1.",
+    "rubric": [
+      {
+        "criterion": "Biểu diễn hai cạnh tỉ lệ 5:12",
+        "points": 1
+      },
+      {
+        "criterion": "Tìm cạnh huyền đúng",
+        "points": 1
+      },
+      {
+        "criterion": "Tính ba tỉ số đúng",
+        "points": 1
+      },
+      {
+        "criterion": "Kiểm hệ thức",
+        "points": 1
+      }
+    ],
+    "rubric_total": 4,
+    "skill_ids": [
+      "tan"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHIV_B11_CANONICAL.md",
+      "blob": "7c54f2145e64b644443a7f9f720c39130024aae6",
+      "heading": "§2.5",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHIV"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 11, mục 2.5; chấp nhận cách giải tương đương đúng; rubric chỉ để tự đối chiếu."
+  },
+  {
+    "item_id": "THCS-G9-CHIV-B11-W02",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Dùng thước và compa dựng một góc nhọn β có \\(\\cot\\beta=3/5\\). Nêu cách dựng, chứng minh đúng và tính sin β.",
+    "answer_key": "Dựng tam giác vuông có cạnh kề 3 đơn vị và đối 5 đơn vị; sin β=5/√34.",
+    "worked_solution": "Dựng AB=3 đơn vị. Qua A dựng đường vuông góc AB, lấy C trên đường này với AC=5 đơn vị. Nối B,C, chọn β=ABC. Khi đó cot β=AB/AC=3/5; BC=√34 nên sin β=5/√34.",
+    "rubric": [
+      {
+        "criterion": "Dựng đúng hai cạnh vuông góc",
+        "points": 1
+      },
+      {
+        "criterion": "Chọn góc đúng và chứng minh cot",
+        "points": 1
+      },
+      {
+        "criterion": "Tính cạnh huyền",
+        "points": 1
+      },
+      {
+        "criterion": "Tính sin đúng",
+        "points": 1
+      }
+    ],
+    "rubric_total": 4,
+    "skill_ids": [
+      "cot"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHIV_B11_CANONICAL.md",
+      "blob": "7c54f2145e64b644443a7f9f720c39130024aae6",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHIV"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 11, mục 2.1; chấp nhận cách giải tương đương đúng; rubric chỉ để tự đối chiếu."
+  },
+  {
+    "item_id": "THCS-G9-CHIV-B12-C01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Tam giác ABC vuông tại A, BC=18 cm, góc C=30°. Độ dài AB là",
+    "options": [
+      {
+        "id": "A",
+        "text": "9√3 cm"
+      },
+      {
+        "id": "B",
+        "text": "18 cm"
+      },
+      {
+        "id": "C",
+        "text": "9 cm"
+      },
+      {
+        "id": "D",
+        "text": "6 cm"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "AB đối với góc C, dùng sin C."
+    ],
+    "worked_solution": "AB=BC·sin C=18·1/2=9 cm.",
+    "skill_ids": [
+      "tim-canh-luong-giac"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHIV_B12_CANONICAL.md",
+      "blob": "5f0285e4335a7adcd66fb5d01dfbe485be0c75fc",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHIV"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 12, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHIV-B12-C02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Tam giác ABC vuông tại A, AC=6 cm, góc B=60°. Độ dài AB là",
+    "options": [
+      {
+        "id": "A",
+        "text": "6√3 cm"
+      },
+      {
+        "id": "B",
+        "text": "3 cm"
+      },
+      {
+        "id": "C",
+        "text": "12 cm"
+      },
+      {
+        "id": "D",
+        "text": "2√3 cm"
+      }
+    ],
+    "answer_key": "D",
+    "hints": [
+      "tan B=AC/AB; suy AB=AC/tan B."
+    ],
+    "worked_solution": "AB=6/√3=2√3 cm.",
+    "skill_ids": [
+      "tim-canh-luong-giac"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHIV_B12_CANONICAL.md",
+      "blob": "5f0285e4335a7adcd66fb5d01dfbe485be0c75fc",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHIV"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "D"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 12, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHIV-B12-C03",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Tam giác vuông có một cạnh góc vuông dài 7 cm và cạnh huyền 14 cm. Góc đối diện cạnh 7 cm bằng",
+    "options": [
+      {
+        "id": "A",
+        "text": "30°"
+      },
+      {
+        "id": "B",
+        "text": "60°"
+      },
+      {
+        "id": "C",
+        "text": "45°"
+      },
+      {
+        "id": "D",
+        "text": "Không đủ dữ kiện"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "Tỉ số đối/huyền là 1/2."
+    ],
+    "worked_solution": "sin góc=7/14=1/2, góc nhọn bằng 30°.",
+    "skill_ids": [
+      "tim-goc-luong-giac"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHIV_B12_CANONICAL.md",
+      "blob": "5f0285e4335a7adcd66fb5d01dfbe485be0c75fc",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHIV"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 12, mục 2.3; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHIV-B12-P01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "ABC vuông tại A, AC=10 cm, góc B=37°. Tính BC, làm tròn đến hàng phần mười.",
+    "options": [
+      {
+        "id": "A",
+        "text": "12,5 cm"
+      },
+      {
+        "id": "B",
+        "text": "16,6 cm"
+      },
+      {
+        "id": "C",
+        "text": "13,3 cm"
+      },
+      {
+        "id": "D",
+        "text": "6,0 cm"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "AC đối góc B, nên BC=AC/sin B."
+    ],
+    "worked_solution": "BC=10/sin37°≈16,616 cm, làm tròn 16,6 cm.",
+    "skill_ids": [
+      "tim-canh-luong-giac"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHIV_B12_CANONICAL.md",
+      "blob": "5f0285e4335a7adcd66fb5d01dfbe485be0c75fc",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHIV"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 12, mục 2.3; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHIV-B12-P02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Từ đỉnh cột T nhìn xuống một điểm P trên đất ngang dưới góc hạ 28° so với phương ngang. Góc giữa tia PT và phương thẳng đứng qua P bằng",
+    "options": [
+      {
+        "id": "A",
+        "text": "28°"
+      },
+      {
+        "id": "B",
+        "text": "90°"
+      },
+      {
+        "id": "C",
+        "text": "62°"
+      },
+      {
+        "id": "D",
+        "text": "118°"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Góc nâng tại P bằng góc hạ; góc với phương đứng là góc phụ."
+    ],
+    "worked_solution": "Góc nâng 28°; góc với phương thẳng đứng là 90°−28°=62°.",
+    "skill_ids": [
+      "goc-nang-ha"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHIV_B12_CANONICAL.md",
+      "blob": "5f0285e4335a7adcd66fb5d01dfbe485be0c75fc",
+      "heading": "§2.4",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHIV"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 12, mục 2.4; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHIV-B12-P03",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Một người đứng trên đất ngang cách chân cột thẳng đứng 25 m, mắt cao 1,6 m, nhìn đỉnh cột dưới góc nâng 38°. Chiều cao cột gần đúng đến hàng phần mười là",
+    "options": [
+      {
+        "id": "A",
+        "text": "19,5 m"
+      },
+      {
+        "id": "B",
+        "text": "15,4 m"
+      },
+      {
+        "id": "C",
+        "text": "25,6 m"
+      },
+      {
+        "id": "D",
+        "text": "21,1 m"
+      }
+    ],
+    "answer_key": "D",
+    "hints": [
+      "Tính độ chênh cao bằng 25 tan38°, sau đó cộng độ cao mắt."
+    ],
+    "worked_solution": "H=25 tan38°+1,6≈21,132 m, làm tròn 21,1 m.",
+    "skill_ids": [
+      "chieu-cao-khoang-cach"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHIV_B12_CANONICAL.md",
+      "blob": "5f0285e4335a7adcd66fb5d01dfbe485be0c75fc",
+      "heading": "§2.4",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHIV"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "D"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 12, mục 2.4; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHIV-B12-P04",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Một sợi dây diều căng thẳng dài 36 m tạo góc 50° với phương ngang. Tay người giữ dây cao 1,2 m so với mặt đất ngang. Diều cao khoảng bao nhiêu mét so với đất (đến hàng phần mười)?",
+    "options": [
+      {
+        "id": "A",
+        "text": "28,8 m"
+      },
+      {
+        "id": "B",
+        "text": "27,6 m"
+      },
+      {
+        "id": "C",
+        "text": "24,3 m"
+      },
+      {
+        "id": "D",
+        "text": "44,1 m"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "Dây là cạnh huyền, không phải khoảng cách ngang."
+    ],
+    "worked_solution": "Độ cao trên tay là 36 sin50°; cộng 1,2 được 28,8 m.",
+    "skill_ids": [
+      "chieu-cao-khoang-cach"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHIV_B12_CANONICAL.md",
+      "blob": "5f0285e4335a7adcd66fb5d01dfbe485be0c75fc",
+      "heading": "§2.4",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHIV"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 12, mục 2.4; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHIV-B12-P05",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Mặt cắt mái nhà là tam giác cân có đáy ngang dài 10 m, chiều cao 3 m. Góc nhọn giữa một cạnh mái và đáy gần đúng đến độ là",
+    "options": [
+      {
+        "id": "A",
+        "text": "17°"
+      },
+      {
+        "id": "B",
+        "text": "31°"
+      },
+      {
+        "id": "C",
+        "text": "59°"
+      },
+      {
+        "id": "D",
+        "text": "45°"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Đường cao chia đáy thành hai đoạn 5 m."
+    ],
+    "worked_solution": "tan α=3/5; α≈30,96° nên khoảng 31°.",
+    "skill_ids": [
+      "tim-goc-luong-giac"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHIV_B12_CANONICAL.md",
+      "blob": "5f0285e4335a7adcd66fb5d01dfbe485be0c75fc",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHIV"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 12, mục 2.3; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHIV-B12-P06",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Hai vị trí quan sát N, M và chân cột A thẳng hàng theo thứ tự N,M,A trên đất ngang, NM=8 m. Bỏ qua độ cao mắt; góc nâng tại N là 30°, tại M là 60°. Chiều cao cột bằng",
+    "options": [
+      {
+        "id": "A",
+        "text": "4 m"
+      },
+      {
+        "id": "B",
+        "text": "8√3 m"
+      },
+      {
+        "id": "C",
+        "text": "4√3 m"
+      },
+      {
+        "id": "D",
+        "text": "12 m"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Đặt MA=x; lập hai biểu thức độ cao chung."
+    ],
+    "worked_solution": "h=x√3=(x+8)/√3 ⇒ 3x=x+8 ⇒ x=4; h=4√3 m.",
+    "skill_ids": [
+      "chieu-cao-khoang-cach"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHIV_B12_CANONICAL.md",
+      "blob": "5f0285e4335a7adcd66fb5d01dfbe485be0c75fc",
+      "heading": "§2.4",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHIV"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 12, mục 2.4; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHIV-B12-W01",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Giải tam giác ABC vuông tại A, AB=12 cm, góc C=35°. Tìm góc B, AC và BC (cạnh làm tròn đến hàng phần trăm).",
+    "answer_key": "B=55°, AC≈17,14 cm, BC≈20,92 cm.",
+    "worked_solution": "B=90°−35°=55°. tan C=AB/AC nên AC=12/tan35°≈17,14 cm. sin C=AB/BC nên BC=12/sin35°≈20,92 cm. Dùng giá trị chưa làm tròn để kiểm Pythagore.",
+    "rubric": [
+      {
+        "criterion": "Tìm góc phụ",
+        "points": 1
+      },
+      {
+        "criterion": "Chọn đúng tan và tìm AC",
+        "points": 1
+      },
+      {
+        "criterion": "Chọn đúng sin và tìm BC",
+        "points": 1
+      },
+      {
+        "criterion": "Làm tròn và ghi đơn vị",
+        "points": 1
+      }
+    ],
+    "rubric_total": 4,
+    "skill_ids": [
+      "tim-canh-luong-giac"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHIV_B12_CANONICAL.md",
+      "blob": "5f0285e4335a7adcd66fb5d01dfbe485be0c75fc",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHIV"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 12, mục 2.3; chấp nhận cách giải tương đương đúng; rubric chỉ để tự đối chiếu."
+  },
+  {
+    "item_id": "THCS-G9-CHIV-B12-W02",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Trên đất ngang, N,M,A thẳng hàng theo thứ tự đó, A là chân tháp thẳng đứng. NM=12 m. Hai máy ngắm cao 1,5 m; góc nâng tại M là 60°, tại N là 45°. Tìm khoảng cách MA và chiều cao tháp, làm tròn đến hàng phần mười.",
+    "answer_key": "MA≈16,4 m; chiều cao≈29,9 m.",
+    "worked_solution": "Đặt MA=x>0 và h là độ cao đỉnh so với máy. h=x tan60°=x√3 và h=(x+12)tan45°=x+12. Suy x=12/(√3−1)=6(√3+1)≈16,4 m. H=h+1,5=x+13,5≈29,9 m. Kiểm hai tam giác có cùng độ chênh cao.",
+    "rubric": [
+      {
+        "criterion": "Đặt ẩn đúng, phân biệt chiều cao máy",
+        "points": 1
+      },
+      {
+        "criterion": "Lập hai hệ thức trong hai tam giác vuông",
+        "points": 1
+      },
+      {
+        "criterion": "Giải ra khoảng cách và độ chênh cao",
+        "points": 1
+      },
+      {
+        "criterion": "Cộng chiều cao máy, làm tròn và kết luận",
+        "points": 1
+      }
+    ],
+    "rubric_total": 4,
+    "skill_ids": [
+      "chieu-cao-khoang-cach"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHIV_B12_CANONICAL.md",
+      "blob": "5f0285e4335a7adcd66fb5d01dfbe485be0c75fc",
+      "heading": "§2.4",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHIV"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 12, mục 2.4; chấp nhận cách giải tương đương đúng; rubric chỉ để tự đối chiếu."
+  }
+]
