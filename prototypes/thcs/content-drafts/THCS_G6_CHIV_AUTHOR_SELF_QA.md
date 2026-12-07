@@ -11,10 +11,10 @@ VERSION: 1.0.1
 
 | Tệp canonical | Git blob |
 |---|---|
-| THCS_G6_CHIV_B18_CANONICAL.md | ac81d379c218bbffd8c229ec900db86395ab18cd |
+| THCS_G6_CHIV_B18_CANONICAL.md | 6059b6b157ff2f78d03eb118ecd7785e48524e81 |
 | THCS_G6_CHIV_B19_CANONICAL.md | 944c459666f5dabb320e2869de874e8dc5d5c8de |
 | THCS_G6_CHIV_B20_CANONICAL.md | 93f6dd716707c7ecfc98276bfadd18310fddb5c8 |
-| THCS_G6_CHIV_ITEMS.json | d00b6330b003b07ff6c466d66ba33e0b9edbdb95 |
+| THCS_G6_CHIV_ITEMS.json | 8fd4d278efcec4b471da74d36a1678d03cb54acd |
 | THCS_G6_CHIV_PLACEMENTS.json | e7855e7947a65676eeebf82425783322e2cc18f1 |
 
 18 ID cũ tham chiếu nguyên blob, giữ nội dung, đáp án và metadata:
@@ -42,3 +42,7 @@ AUTHOR_SIGNOFF: ChatGPT tự kiểm nguồn, không mạo danh reviewer độc l
 ## Rà soát cuối lớp 6 theo Owner — 06/12/2026
 
 Đọc lại bốn tab của ba bài; đối chiếu bổ sung SGK tập một tr.79–80, 82–86; B18 bổ sung đường chéo phụ, B19 diễn đạt đo và góc đối rõ hơn, B20 giải thích công thức diện tích hình thang bằng ghép hai hình. Không đổi đáp án, ID, placement; cập nhật khóa nguồn.
+
+## Rà soát hình THCS — Issue #1206
+
+- B18: render Chromium nguồn SVG ở viewport 390, vùng 350px, nền sáng/tối; chữ O chồng đường chéo hình vuông và các tia lục giác. Dời riêng nhãn O (141,75→151,84; 140,89→140,63), render lại và đối chiếu FNV 5354861c→9e18784f, 7db69139→34dbbc45. Giữ tọa độ hình học, màu, nét, nội dung/đáp án/ID/version/placement. 5 source.blob B18 cập nhật. Đọc trực quan toàn bộ 10 hình ChIV, giữ 8 hình còn lại; đây là render SVG nguồn, chưa phải website tích hợp.

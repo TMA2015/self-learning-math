@@ -15,9 +15,9 @@ VERSION: 1.0.0
 | THCS_G6_CHIX_B39_CANONICAL.md | f1016906053d9ce7a1c0ce4f18be9ac43cbac9ff |
 | THCS_G6_CHIX_B40_CANONICAL.md | 5014bf6783b5d1586bcfa223623f57ef1e74354a |
 | THCS_G6_CHIX_B41_CANONICAL.md | e1ad66045a3ed7d60d8fca9cb32824cca893a854 |
-| THCS_G6_CHIX_B42_CANONICAL.md | cba3855f19e71ebca336e3566e95f829a50f7b73 |
+| THCS_G6_CHIX_B42_CANONICAL.md | 81f07fa9b1ddac6f274dcdd71a72b524fad83773 |
 | THCS_G6_CHIX_B43_CANONICAL.md | 4c79a3144a99fa4fc0a8a0b3752bbd01d2e3dab8 |
-| THCS_G6_CHIX_ITEMS.json | 1dd30252d399baec2317acc39813afdb5d4ad1d3 |
+| THCS_G6_CHIX_ITEMS.json | 11890c6455cdde861209341fa37fba1212656a61 |
 | THCS_G6_CHIX_PLACEMENTS.json | dcfd92e9cefe1a66e04ab7125eb8c5a3e7b9e12a |
 
 14 ID tái sử dụng, tham chiếu kho cũ nguyên blob:
@@ -44,3 +44,7 @@ AUTHOR_SIGNOFF: tự kiểm cấp tác giả, đã đối chiếu SGK/SBT gốc;
 ## Rà soát cuối lớp 6 theo Owner — 06/12/2026
 
 Đọc lại B38–43, kế thừa đối chiếu trực tiếp SGK/SBT. B38 dùng thuật ngữ số không nguyên; B40 sửa cách hỏi chênh lệch khi hai tổng bằng nhau; B42 diễn đạt khái niệm kết quả có thể; B43 công thức xác suất thực nghiệm dùng phân số k/N với ý nghĩa tử, mẫu và điều kiện N>0, tránh phân số dài chứa cả câu. B39 và B41 giữ nguyên. Không đổi ID, đáp án, placement; cập nhật khóa nguồn.
+
+## Rà soát hình THCS — Issue #1206
+
+- B42: mũi tên vòng quay che chữ A. Đổi hướng kim trong cùng ô A (vẫn chỉ đúng kết quả A, không đổi các cung/nhãn/diện tích ô), FNV 759b4259→3543f43d. Chromium render nguồn và bản sửa trên nền sáng/tối; 4 biểu đồ còn lại ChIX đã đọc trực quan, giữ nguyên. Cập nhật 4 source.blob B42, giữ nội dung/đáp án/ID/version/placement. Không phải render website tích hợp.

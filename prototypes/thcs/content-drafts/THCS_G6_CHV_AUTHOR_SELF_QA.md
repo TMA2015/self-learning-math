@@ -11,9 +11,9 @@ VERSION: 1.0.1
 
 | Tệp canonical | Git blob |
 |---|---|
-| THCS_G6_CHV_B21_CANONICAL.md | 95d1a28e45ce1443d7d526d66c8d51ea812e2eac |
+| THCS_G6_CHV_B21_CANONICAL.md | ed9cc78ac843f3527da0eb90c2816e53fe256e68 |
 | THCS_G6_CHV_B22_CANONICAL.md | 3ba581a2dfeb337e3a10c01eecbd3cae727ecf58 |
-| THCS_G6_CHV_ITEMS.json | 75977c18ac48a344e4f7775a028fc3b0a639f8c0 |
+| THCS_G6_CHV_ITEMS.json | dcdd6cccd6e89b02eefa5aada052ea90bbb457b8 |
 | THCS_G6_CHV_PLACEMENTS.json | 0eabce87369e7b8ea80ad4ad187ce0bedafe7fa5 |
 
 6 ID cũ tham chiếu nguyên blob, giữ nội dung và metadata:
@@ -38,3 +38,7 @@ AUTHOR_SIGNOFF: ChatGPT tự kiểm nguồn, không mạo danh reviewer độc l
 ## Rà soát cuối lớp 6 theo Owner — 06/12/2026
 
 B21–22 bổ sung giải thích thao tác vẽ phần đối xứng trên lưới ngay trong Khám phá; chuẩn hóa thuật ngữ đoạn thẳng có hai đầu mút phân biệt. Giữ kiến thức, hình, đáp án, ID và placement còn lại; cập nhật khóa nguồn.
+
+## Rà soát hình THCS — Issue #1206
+
+- B21: render Chromium nguồn SVG ở viewport 390, vùng 350px, nền sáng/tối; hai nhãn A/B đè viền lá, dời x91→111 và x209→189; hai trục ngang minh họa hình vuông/lục giác nối nhau, tách đoạn ở khoảng giữa x204→198 và x200→202. Không đổi quan hệ phản xạ, vị trí điểm, nội dung, đáp án, ID/version/placement. Render lại và đối chiếu FNV 5b59e385→2a05e1eb, 4c0f067→cbf4e2f1; 9 source.blob B21 cập nhật. Đọc trực quan 10 hình ChV, giữ 8 hình còn lại; chưa phải render website tích hợp.
