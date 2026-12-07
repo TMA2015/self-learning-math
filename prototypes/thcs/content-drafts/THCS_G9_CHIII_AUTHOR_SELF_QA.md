@@ -1,0 +1,18 @@
+# Toán 9 · Chương III — Author self-QA / source candidate
+
+- Issue #1197; kế thừa ChII c4c1dda8a2cc46619bd2b5f3174f6e0c3878e300. Phạm vi AUTHORING B07–10.
+- Đọc ảnh PDF gốc Drive: SGK Toán 9 KNTT tập 1, trang in 44–65, https://drive.google.com/file/d/1qrqud76DlGOlcZ1TIC4RDoil2120G69p/view ; SBT tập 1, trang in 30–40, https://drive.google.com/file/d/1h4IE444WPOpIBTSHHN8IR7--Bvd-Mj4Y/view . Đối chiếu mục kiến thức, luyện tập chung và cuối chương. Ví dụ, bài tập mới, hình tự biên soạn.
+- B07: hai căn và căn số học, MTCT và làm tròn, điều kiện biểu thức/mẫu, bình phương và giá trị tuyệt đối, so sánh, ứng dụng. B08: tích/thương với điều kiện, nhiều thừa số, liên hợp ở luyện tập chung, ứng dụng Pythagore. B09: thừa số ra/vào căn (kể cả dấu âm), khử mẫu dưới căn, trục căn đơn/liên hợp và ngoại lệ liên hợp bằng 0, căn đồng dạng, rút gọn giữ miền xác định, nhận dạng bình phương dưới căn. B10: căn bậc ba duy nhất trên tập số thực, MTCT, hai hằng đẳng thức, biểu thức và ứng dụng; so sánh và tìm x tham khảo SBT.
+- 4 bản thảo, 16 tab, 24 ví dụ, 4 Vận dụng/Đối chiếu, 2 SVG. Tự giải; 61 phép kiểm công thức, phép tính, cấu trúc. Hình vuông 36 m² cạnh 6 m và lập phương 64 dm³ cạnh 4 dm đúng kích thước/đơn vị.
+- 32 item mới (26 INTERACTIVE, 6 Written), 14 ID CĐ11 tái dùng đúng grade 9 và skill; 46 ID chính (20 Core,20 Practice,6 Written), 4 First Try, 25 Self-check, 75 placements. Key mới A/B/C/D 7/7/6/6. Không nhân bản kho CĐ; skill can-bac-ba theo CĐ11 và map G9 proposed, chỉ dùng metadata ứng viên.
+- 32 phép kiểm đáp án, 206 kiểm dữ liệu khi tạo, 137 kiểm đọc lại source/heading/key/rubric/placement/grade/skill. Loại đề căn lồng sai hệ số ngay trước khi lưu, thay bằng 14−4√10=(√10−2)². Written chấp nhận lời giải tương đương, không giả chấm; Self-check phản hồi sau nộp toàn lượt, không hint trước nộp.
+- Đầu ra: nguồn canonical và bài tập đã tự kiểm. Không có blocker AUTHORING.
+
+## Khóa nguồn
+- THCS_G9_CHIII_B07_CANONICAL.md: `73c0cc6d96a08f3cb51e20f024b972c453b27a72`
+- THCS_G9_CHIII_B08_CANONICAL.md: `39fddce9df60dc24385cc278bb96104e5be72838`
+- THCS_G9_CHIII_B09_CANONICAL.md: `f6f42a0f5e7183c8a0fa194e2bb36f07cfff9748`
+- THCS_G9_CHIII_B10_CANONICAL.md: `f1e97775d93f1fc102196993f3c682cd985f92f2`
+- THCS_G9_CHIII_ITEMS.json: `d4c741ee408cc4c13c0a27022ec453a97539d53e`
+- THCS_G9_CHIII_PLACEMENTS.json: `4548704aab019740244f673dff300903c0c9fe49`
+- CĐ11 docs/assets/data/practice/11-can-thuc-micro-v1.json: `501a29aff48374ab399f345a3adba40b302d0f39`; RAD11MICRO_001–005,007–010,012–016.

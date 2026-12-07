@@ -1,0 +1,1534 @@
+[
+  {
+    "item_id": "THCS-G9-CHIII-B07-C01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Các căn bậc hai của 121 là",
+    "options": [
+      {
+        "id": "A",
+        "text": "11"
+      },
+      {
+        "id": "B",
+        "text": "−11"
+      },
+      {
+        "id": "C",
+        "text": "11 và −11"
+      },
+      {
+        "id": "D",
+        "text": "121 và −121"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Tìm mọi số có bình phương bằng 121."
+    ],
+    "worked_solution": "11²=(−11)²=121; số dương có hai căn bậc hai đối nhau.",
+    "skill_ids": [
+      "can-bac-hai-so-hoc"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHIII_B07_CANONICAL.md",
+      "blob": "73c0cc6d96a08f3cb51e20f024b972c453b27a72",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHIII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 7, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHIII-B07-C02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Điều kiện xác định của \\(\\sqrt{18-6x}\\) là",
+    "options": [
+      {
+        "id": "A",
+        "text": "x≤3"
+      },
+      {
+        "id": "B",
+        "text": "x≥3"
+      },
+      {
+        "id": "C",
+        "text": "x<3"
+      },
+      {
+        "id": "D",
+        "text": "x>3"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "Biểu thức lấy căn không âm."
+    ],
+    "worked_solution": "18−6x≥0 ⇒ x≤3. Nhận cả x=3.",
+    "skill_ids": [
+      "dkxd-can"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHIII_B07_CANONICAL.md",
+      "blob": "73c0cc6d96a08f3cb51e20f024b972c453b27a72",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHIII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 7, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHIII-B07-P01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Rút gọn \\(\\sqrt{(2x-6)^2}\\) với x<3.",
+    "options": [
+      {
+        "id": "A",
+        "text": "2x−6"
+      },
+      {
+        "id": "B",
+        "text": "6+2x"
+      },
+      {
+        "id": "C",
+        "text": "6−x"
+      },
+      {
+        "id": "D",
+        "text": "6−2x"
+      }
+    ],
+    "answer_key": "D",
+    "hints": [
+      "Khai căn bình phương rồi xét dấu 2x−6."
+    ],
+    "worked_solution": "Vì x<3, 2x−6<0 nên |2x−6|=6−2x.",
+    "skill_ids": [
+      "can-binh-phuong"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHIII_B07_CANONICAL.md",
+      "blob": "73c0cc6d96a08f3cb51e20f024b972c453b27a72",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHIII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "D"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 7, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHIII-B07-P02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Điều kiện của \\(\\dfrac{2}{\\sqrt{5x+10}}\\) là",
+    "options": [
+      {
+        "id": "A",
+        "text": "x≥−2"
+      },
+      {
+        "id": "B",
+        "text": "x>−2"
+      },
+      {
+        "id": "C",
+        "text": "x<−2"
+      },
+      {
+        "id": "D",
+        "text": "x≠−2"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Căn ở mẫu phải dương."
+    ],
+    "worked_solution": "5x+10>0 ⇒ x>−2.",
+    "skill_ids": [
+      "dkxd-can"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHIII_B07_CANONICAL.md",
+      "blob": "73c0cc6d96a08f3cb51e20f024b972c453b27a72",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHIII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 7, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHIII-B07-P03",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "So sánh \\(\\sqrt{82}\\) với 9, không dùng MTCT.",
+    "options": [
+      {
+        "id": "A",
+        "text": "√82>9"
+      },
+      {
+        "id": "B",
+        "text": "√82<9"
+      },
+      {
+        "id": "C",
+        "text": "√82=9"
+      },
+      {
+        "id": "D",
+        "text": "Không thể so sánh"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "Viết 9 dưới dạng căn bậc hai."
+    ],
+    "worked_solution": "82>81 nên √82>√81=9.",
+    "skill_ids": [
+      "can-bac-hai-so-hoc"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHIII_B07_CANONICAL.md",
+      "blob": "73c0cc6d96a08f3cb51e20f024b972c453b27a72",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHIII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 7, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHIII-B07-P04",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Một hình vuông có diện tích 38 m². Cạnh hình vuông gần đúng đến hàng phần mười là",
+    "options": [
+      {
+        "id": "A",
+        "text": "6,1 m"
+      },
+      {
+        "id": "B",
+        "text": "19 m"
+      },
+      {
+        "id": "C",
+        "text": "6,2 m"
+      },
+      {
+        "id": "D",
+        "text": "6,3 m"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Cạnh dương bằng căn bậc hai số học của diện tích."
+    ],
+    "worked_solution": "√38≈6,1644; làm tròn đến hàng phần mười là 6,2 m.",
+    "skill_ids": [
+      "can-bac-hai-so-hoc"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHIII_B07_CANONICAL.md",
+      "blob": "73c0cc6d96a08f3cb51e20f024b972c453b27a72",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHIII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 7, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHIII-B07-W01",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Cho \\(P=\\sqrt{x^2-8x+16}\\). a) Tìm ĐKXĐ. b) Rút gọn khi x≤4 và khi x>4. c) Tính P tại x=−3.",
+    "answer_key": "a) Mọi x thực; b) 4−x nếu x≤4, x−4 nếu x>4; c) 7.",
+    "worked_solution": "x²−8x+16=(x−4)²≥0 với mọi x. P=|x−4|. Với x≤4, P=4−x; với x>4, P=x−4. Tại x=−3, P=7.",
+    "rubric": [
+      {
+        "criterion": "Nhận ra bình phương, xác định miền",
+        "points": 1
+      },
+      {
+        "criterion": "Dùng giá trị tuyệt đối",
+        "points": 1
+      },
+      {
+        "criterion": "Xét đúng hai trường hợp",
+        "points": 1
+      },
+      {
+        "criterion": "Thay và tính đúng",
+        "points": 1
+      }
+    ],
+    "rubric_total": 4,
+    "skill_ids": [
+      "can-binh-phuong"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHIII_B07_CANONICAL.md",
+      "blob": "73c0cc6d96a08f3cb51e20f024b972c453b27a72",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHIII"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 7, mục 2.2; chấp nhận cách giải tương đương đúng; rubric chỉ để tự đối chiếu."
+  },
+  {
+    "item_id": "THCS-G9-CHIII-B08-C01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Tính \\(\\sqrt{16\\cdot81\\cdot25}\\).",
+    "options": [
+      {
+        "id": "A",
+        "text": "90"
+      },
+      {
+        "id": "B",
+        "text": "180"
+      },
+      {
+        "id": "C",
+        "text": "360"
+      },
+      {
+        "id": "D",
+        "text": "45"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Tách thành ba căn của số chính phương."
+    ],
+    "worked_solution": "4·9·5=180.",
+    "skill_ids": [
+      "khai-phuong-tich"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHIII_B08_CANONICAL.md",
+      "blob": "39fddce9df60dc24385cc278bb96104e5be72838",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHIII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 8, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHIII-B08-C02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Tính \\(\\sqrt{0{,}81/1{,}44}\\).",
+    "options": [
+      {
+        "id": "A",
+        "text": "9/4"
+      },
+      {
+        "id": "B",
+        "text": "3/2"
+      },
+      {
+        "id": "C",
+        "text": "9/16"
+      },
+      {
+        "id": "D",
+        "text": "3/4"
+      }
+    ],
+    "answer_key": "D",
+    "hints": [
+      "Viết thương thành 81/144 rồi khai căn."
+    ],
+    "worked_solution": "√81/√144=9/12=3/4.",
+    "skill_ids": [
+      "khai-phuong-thuong"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHIII_B08_CANONICAL.md",
+      "blob": "39fddce9df60dc24385cc278bb96104e5be72838",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHIII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "D"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 8, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHIII-B08-P01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Với a<0, b>0, \\(\\sqrt{49a^2b^2}\\) bằng",
+    "options": [
+      {
+        "id": "A",
+        "text": "−7ab"
+      },
+      {
+        "id": "B",
+        "text": "7ab"
+      },
+      {
+        "id": "C",
+        "text": "49ab"
+      },
+      {
+        "id": "D",
+        "text": "−49ab"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "Khai căn bình phương của 7ab."
+    ],
+    "worked_solution": "√(49a²b²)=7|a||b|=−7ab.",
+    "skill_ids": [
+      "khai-phuong-tich"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHIII_B08_CANONICAL.md",
+      "blob": "39fddce9df60dc24385cc278bb96104e5be72838",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHIII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 8, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHIII-B08-P02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Với x>0, \\(\\dfrac{\\sqrt{45x^2}}{\\sqrt{5x^2}}\\) bằng",
+    "options": [
+      {
+        "id": "A",
+        "text": "9"
+      },
+      {
+        "id": "B",
+        "text": "3x"
+      },
+      {
+        "id": "C",
+        "text": "3"
+      },
+      {
+        "id": "D",
+        "text": "9x"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Mẫu dương, gộp vào một căn."
+    ],
+    "worked_solution": "√(45x²/(5x²))=√9=3.",
+    "skill_ids": [
+      "khai-phuong-thuong"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHIII_B08_CANONICAL.md",
+      "blob": "39fddce9df60dc24385cc278bb96104e5be72838",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHIII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 8, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHIII-B08-P03",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Tính \\((2+\\sqrt3)(2-\\sqrt3)\\).",
+    "options": [
+      {
+        "id": "A",
+        "text": "7"
+      },
+      {
+        "id": "B",
+        "text": "1"
+      },
+      {
+        "id": "C",
+        "text": "4−√3"
+      },
+      {
+        "id": "D",
+        "text": "−1"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Dùng tích của hai biểu thức liên hợp."
+    ],
+    "worked_solution": "2²−(√3)²=4−3=1.",
+    "skill_ids": [
+      "nhan-chia-can"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHIII_B08_CANONICAL.md",
+      "blob": "39fddce9df60dc24385cc278bb96104e5be72838",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHIII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 8, mục 2.3; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHIII-B08-P04",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Khẳng định nào đúng trong tập số thực?",
+    "options": [
+      {
+        "id": "A",
+        "text": "√(4+9)=2+3"
+      },
+      {
+        "id": "B",
+        "text": "√(−4)√(−9)=6"
+      },
+      {
+        "id": "C",
+        "text": "√(16/0)=4"
+      },
+      {
+        "id": "D",
+        "text": "√((−4)(−9))=6"
+      }
+    ],
+    "answer_key": "D",
+    "hints": [
+      "Kiểm miền xác định và không tách căn tổng."
+    ],
+    "worked_solution": "Tích (−4)(−9)=36 không âm; căn của 36 bằng 6. Các phép tách và chia cho 0 ở các lựa chọn khác không đúng.",
+    "skill_ids": [
+      "khai-phuong-tich"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHIII_B08_CANONICAL.md",
+      "blob": "39fddce9df60dc24385cc278bb96104e5be72838",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHIII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "D"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 8, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHIII-B08-W01",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Cho \\(Q=\\dfrac{x\\sqrt x+27}{\\sqrt x+3}\\). a) Tìm ĐKXĐ và rút gọn. b) Tính Q tại x=25.",
+    "answer_key": "a) x≥0; Q=x−3√x+9; b) 19.",
+    "worked_solution": "Với x≥0, √x+3>0. Tử=(√x)³+3³=(√x+3)(x−3√x+9). Rút gọn Q=x−3√x+9. Tại x=25, Q=25−15+9=19.",
+    "rubric": [
+      {
+        "criterion": "Tìm đúng ĐKXĐ",
+        "points": 1
+      },
+      {
+        "criterion": "Phân tích tổng hai lập phương",
+        "points": 1
+      },
+      {
+        "criterion": "Rút gọn đúng",
+        "points": 1
+      },
+      {
+        "criterion": "Tính giá trị",
+        "points": 1
+      }
+    ],
+    "rubric_total": 4,
+    "skill_ids": [
+      "nhan-chia-can"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHIII_B08_CANONICAL.md",
+      "blob": "39fddce9df60dc24385cc278bb96104e5be72838",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHIII"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 8, mục 2.3; chấp nhận cách giải tương đương đúng; rubric chỉ để tự đối chiếu."
+  },
+  {
+    "item_id": "THCS-G9-CHIII-B09-C01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Rút gọn \\(\\sqrt{200}\\).",
+    "options": [
+      {
+        "id": "A",
+        "text": "20√2"
+      },
+      {
+        "id": "B",
+        "text": "10√5"
+      },
+      {
+        "id": "C",
+        "text": "10√2"
+      },
+      {
+        "id": "D",
+        "text": "100√2"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Tách 200 thành 100·2."
+    ],
+    "worked_solution": "√200=10√2.",
+    "skill_ids": [
+      "dua-thua-so-ra"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHIII_B09_CANONICAL.md",
+      "blob": "f6f42a0f5e7183c8a0fa194e2bb36f07cfff9748",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHIII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 9, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHIII-B09-C02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Khử mẫu dưới dấu căn của \\(\\sqrt{7/20}\\).",
+    "options": [
+      {
+        "id": "A",
+        "text": "√35/10"
+      },
+      {
+        "id": "B",
+        "text": "√140/10"
+      },
+      {
+        "id": "C",
+        "text": "√7/20"
+      },
+      {
+        "id": "D",
+        "text": "√35/20"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "Nhân tử và mẫu trong căn với 20, đưa √400 ra mẫu."
+    ],
+    "worked_solution": "√(7/20)=√140/20=√35/10.",
+    "skill_ids": [
+      "dua-thua-so-ra"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHIII_B09_CANONICAL.md",
+      "blob": "f6f42a0f5e7183c8a0fa194e2bb36f07cfff9748",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHIII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 9, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHIII-B09-P01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "So sánh \\(-3\\sqrt5\\) và \\(-4\\sqrt3\\).",
+    "options": [
+      {
+        "id": "A",
+        "text": "−3√5<−4√3"
+      },
+      {
+        "id": "B",
+        "text": "Hai số bằng nhau"
+      },
+      {
+        "id": "C",
+        "text": "Không thể so sánh"
+      },
+      {
+        "id": "D",
+        "text": "−3√5>−4√3"
+      }
+    ],
+    "answer_key": "D",
+    "hints": [
+      "So sánh 3√5 và 4√3 rồi đổi dấu."
+    ],
+    "worked_solution": "3√5=√45<√48=4√3. Lấy số đối, −3√5>−4√3.",
+    "skill_ids": [
+      "dua-thua-so-vao"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHIII_B09_CANONICAL.md",
+      "blob": "f6f42a0f5e7183c8a0fa194e2bb36f07cfff9748",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHIII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "D"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 9, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHIII-B09-P02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Rút gọn \\(2\\sqrt{27}-\\sqrt{75}+\\sqrt{12}\\).",
+    "options": [
+      {
+        "id": "A",
+        "text": "√3"
+      },
+      {
+        "id": "B",
+        "text": "3√3"
+      },
+      {
+        "id": "C",
+        "text": "5√3"
+      },
+      {
+        "id": "D",
+        "text": "3√114"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Đưa thừa số ra rồi cộng hệ số của √3."
+    ],
+    "worked_solution": "6√3−5√3+2√3=3√3.",
+    "skill_ids": [
+      "can-dong-dang"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHIII_B09_CANONICAL.md",
+      "blob": "f6f42a0f5e7183c8a0fa194e2bb36f07cfff9748",
+      "heading": "§2.4",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHIII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 9, mục 2.4; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHIII-B09-P03",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Trục căn ở mẫu của \\(\\dfrac6{\\sqrt{11}-\\sqrt5}\\).",
+    "options": [
+      {
+        "id": "A",
+        "text": "√11+√5"
+      },
+      {
+        "id": "B",
+        "text": "√11−√5"
+      },
+      {
+        "id": "C",
+        "text": "6(√11+√5)"
+      },
+      {
+        "id": "D",
+        "text": "(√11+√5)/6"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "Nhân tử và mẫu với √11+√5."
+    ],
+    "worked_solution": "Mẫu bằng 11−5=6, kết quả √11+√5.",
+    "skill_ids": [
+      "truc-can-lien-hop"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHIII_B09_CANONICAL.md",
+      "blob": "f6f42a0f5e7183c8a0fa194e2bb36f07cfff9748",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHIII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 9, mục 2.3; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHIII-B09-P04",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Để tính \\(\\dfrac8{\\sqrt{16}+4}\\), cách nào đúng?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Nhân cả tử mẫu với √16−4 rồi chia cho 16−16"
+      },
+      {
+        "id": "B",
+        "text": "Mẫu bằng 0 nên không xác định"
+      },
+      {
+        "id": "C",
+        "text": "Tính √16=4, được 8/8=1"
+      },
+      {
+        "id": "D",
+        "text": "Bỏ dấu căn, được 8/20"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Kiểm tra liên hợp có bằng 0 không."
+    ],
+    "worked_solution": "Liên hợp √16−4=0, không được nhân chia cho 0. Tính trực tiếp, kết quả 1.",
+    "skill_ids": [
+      "truc-can-lien-hop"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHIII_B09_CANONICAL.md",
+      "blob": "f6f42a0f5e7183c8a0fa194e2bb36f07cfff9748",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHIII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 9, mục 2.3; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHIII-B09-P05",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Tính \\(\\sqrt{14-4\\sqrt{10}}\\).",
+    "options": [
+      {
+        "id": "A",
+        "text": "√10+2"
+      },
+      {
+        "id": "B",
+        "text": "4−√10"
+      },
+      {
+        "id": "C",
+        "text": "2−√10"
+      },
+      {
+        "id": "D",
+        "text": "√10−2"
+      }
+    ],
+    "answer_key": "D",
+    "hints": [
+      "Nhận ra (√10−2)² và xét dấu."
+    ],
+    "worked_solution": "14−4√10=(√10−2)²; vì √10>2, căn bằng √10−2.",
+    "skill_ids": [
+      "can-binh-phuong"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHIII_B09_CANONICAL.md",
+      "blob": "f6f42a0f5e7183c8a0fa194e2bb36f07cfff9748",
+      "heading": "§2.4",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHIII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "D"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 9, mục 2.4; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHIII-B09-P06",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Trục căn ở mẫu của \\(\\dfrac{3}{4\\sqrt6}\\).",
+    "options": [
+      {
+        "id": "A",
+        "text": "√6/4"
+      },
+      {
+        "id": "B",
+        "text": "√6/8"
+      },
+      {
+        "id": "C",
+        "text": "√6/2"
+      },
+      {
+        "id": "D",
+        "text": "3√6/4"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Nhân tử và mẫu với √6."
+    ],
+    "worked_solution": "3√6/(4·6)=√6/8.",
+    "skill_ids": [
+      "truc-can-mau-don"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHIII_B09_CANONICAL.md",
+      "blob": "f6f42a0f5e7183c8a0fa194e2bb36f07cfff9748",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHIII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 9, mục 2.3; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHIII-B09-W01",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Cho \\(P=\\dfrac{x-4}{\\sqrt x-2}+\\dfrac{x-9}{\\sqrt x+3}\\). Tìm ĐKXĐ, rút gọn P và tính P tại x=25.",
+    "answer_key": "x≥0, x≠4; P=2√x−1; P(25)=9.",
+    "worked_solution": "Với x≥0 và x≠4, phân tích x−4=(√x−2)(√x+2), x−9=(√x−3)(√x+3). Suy P=√x+2+√x−3=2√x−1. Tại x=25, P=9.",
+    "rubric": [
+      {
+        "criterion": "ĐKXĐ đúng",
+        "points": 1
+      },
+      {
+        "criterion": "Phân tích và rút gọn từng phân thức",
+        "points": 1
+      },
+      {
+        "criterion": "Rút gọn tổng",
+        "points": 1
+      },
+      {
+        "criterion": "Tính giá trị và kiểm điều kiện",
+        "points": 1
+      }
+    ],
+    "rubric_total": 4,
+    "skill_ids": [
+      "truc-can-lien-hop"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHIII_B09_CANONICAL.md",
+      "blob": "f6f42a0f5e7183c8a0fa194e2bb36f07cfff9748",
+      "heading": "§2.4",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHIII"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 9, mục 2.4; chấp nhận cách giải tương đương đúng; rubric chỉ để tự đối chiếu."
+  },
+  {
+    "item_id": "THCS-G9-CHIII-B09-W02",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Không dùng MTCT, rút gọn \\(T=\\sqrt{(3-\\sqrt{13})^2}+\\sqrt{52}-\\dfrac{4}{\\sqrt{13}+3}\\).",
+    "answer_key": "2√13.",
+    "worked_solution": "Vì √13>3, căn đầu bằng √13−3; √52=2√13. Trục căn: 4/(√13+3)=4(√13−3)/(13−9)=√13−3. Do đó T=(√13−3)+2√13−(√13−3)=2√13.",
+    "rubric": [
+      {
+        "criterion": "Xét dấu căn bình phương",
+        "points": 1
+      },
+      {
+        "criterion": "Rút gọn √52",
+        "points": 1
+      },
+      {
+        "criterion": "Trục căn đúng",
+        "points": 1
+      },
+      {
+        "criterion": "Thu gọn đúng",
+        "points": 1
+      }
+    ],
+    "rubric_total": 4,
+    "skill_ids": [
+      "can-dong-dang"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHIII_B09_CANONICAL.md",
+      "blob": "f6f42a0f5e7183c8a0fa194e2bb36f07cfff9748",
+      "heading": "§2.4",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHIII"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 9, mục 2.4; chấp nhận cách giải tương đương đúng; rubric chỉ để tự đối chiếu."
+  },
+  {
+    "item_id": "THCS-G9-CHIII-B10-C01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Giá trị \\(\\sqrt[3]{-0{,}216}\\) là",
+    "options": [
+      {
+        "id": "A",
+        "text": "−0,6"
+      },
+      {
+        "id": "B",
+        "text": "0,6"
+      },
+      {
+        "id": "C",
+        "text": "−0,06"
+      },
+      {
+        "id": "D",
+        "text": "±0,6"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "Tìm số có lập phương bằng −0,216."
+    ],
+    "worked_solution": "(−0,6)³=−0,216.",
+    "skill_ids": [
+      "can-bac-ba"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHIII_B10_CANONICAL.md",
+      "blob": "f1e97775d93f1fc102196993f3c682cd985f92f2",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHIII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 10, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHIII-B10-C02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Căn thức \\(\\sqrt[3]{3x-9}\\) xác định khi nào?",
+    "options": [
+      {
+        "id": "A",
+        "text": "x≥3"
+      },
+      {
+        "id": "B",
+        "text": "x>3"
+      },
+      {
+        "id": "C",
+        "text": "Mọi x thực"
+      },
+      {
+        "id": "D",
+        "text": "x≤3"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Căn bậc ba của số âm cũng tồn tại."
+    ],
+    "worked_solution": "3x−9 xác định với mọi x thực, nên căn thức luôn xác định.",
+    "skill_ids": [
+      "can-bac-ba"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHIII_B10_CANONICAL.md",
+      "blob": "f1e97775d93f1fc102196993f3c682cd985f92f2",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHIII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 10, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHIII-B10-P01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Tính \\(\\sqrt[3]{(2x-7)^3}\\) tại x=2.",
+    "options": [
+      {
+        "id": "A",
+        "text": "3"
+      },
+      {
+        "id": "B",
+        "text": "−3"
+      },
+      {
+        "id": "C",
+        "text": "−27"
+      },
+      {
+        "id": "D",
+        "text": "±3"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Căn bậc ba của lập phương bằng biểu thức gốc, không lấy giá trị tuyệt đối."
+    ],
+    "worked_solution": "2x−7=4−7=−3.",
+    "skill_ids": [
+      "can-bac-ba"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHIII_B10_CANONICAL.md",
+      "blob": "f1e97775d93f1fc102196993f3c682cd985f92f2",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHIII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 10, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHIII-B10-P02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Rút gọn \\(x+\\sqrt[3]{8-12x+6x^2-x^3}\\).",
+    "options": [
+      {
+        "id": "A",
+        "text": "2x−2"
+      },
+      {
+        "id": "B",
+        "text": "|2−x|+x"
+      },
+      {
+        "id": "C",
+        "text": "x+2"
+      },
+      {
+        "id": "D",
+        "text": "2"
+      }
+    ],
+    "answer_key": "D",
+    "hints": [
+      "Nhận ra khai triển lập phương của 2−x."
+    ],
+    "worked_solution": "Biểu thức dưới căn là (2−x)³; tổng bằng x+2−x=2.",
+    "skill_ids": [
+      "can-bac-ba"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHIII_B10_CANONICAL.md",
+      "blob": "f1e97775d93f1fc102196993f3c682cd985f92f2",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHIII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "D"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 10, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHIII-B10-P03",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "So sánh \\(\\sqrt[3]{-30}\\) và −3.",
+    "options": [
+      {
+        "id": "A",
+        "text": "∛(−30)<−3"
+      },
+      {
+        "id": "B",
+        "text": "∛(−30)>−3"
+      },
+      {
+        "id": "C",
+        "text": "∛(−30)=−3"
+      },
+      {
+        "id": "D",
+        "text": "∛(−30) không xác định"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "So sánh −30 với (−3)³."
+    ],
+    "worked_solution": "−30<−27 nên ∛(−30)<∛(−27)=−3.",
+    "skill_ids": [
+      "can-bac-ba"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHIII_B10_CANONICAL.md",
+      "blob": "f1e97775d93f1fc102196993f3c682cd985f92f2",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHIII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 10, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHIII-B10-P04",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Thể tích một khối lập phương là 90 dm³. Cạnh gần đúng đến hàng phần trăm là",
+    "options": [
+      {
+        "id": "A",
+        "text": "9,49 dm"
+      },
+      {
+        "id": "B",
+        "text": "4,48 dm"
+      },
+      {
+        "id": "C",
+        "text": "4,49 dm"
+      },
+      {
+        "id": "D",
+        "text": "30 dm"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Khai căn bậc ba của thể tích bằng MTCT."
+    ],
+    "worked_solution": "∛90≈4,4814, làm tròn 4,48 dm.",
+    "skill_ids": [
+      "can-bac-ba"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHIII_B10_CANONICAL.md",
+      "blob": "f1e97775d93f1fc102196993f3c682cd985f92f2",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHIII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 10, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHIII-B10-W01",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Giải \\(\\sqrt[3]{5x+4}=-2\\). Tính \\(\\sqrt[3]{1/(x+1)}\\) tại nghiệm vừa tìm.",
+    "answer_key": "x=−12/5; căn bằng ∛(−5/7).",
+    "worked_solution": "Lập phương hai vế: 5x+4=−8 ⇒ x=−12/5. Kiểm căn ∛(−8)=−2. Tại x=−12/5, x+1=−7/5≠0; 1/(x+1)=−5/7, nên giá trị là ∛(−5/7).",
+    "rubric": [
+      {
+        "criterion": "Lập phương đúng",
+        "points": 1
+      },
+      {
+        "criterion": "Tìm và kiểm nghiệm",
+        "points": 1
+      },
+      {
+        "criterion": "Kiểm điều kiện mẫu",
+        "points": 1
+      },
+      {
+        "criterion": "Tính đúng căn thức",
+        "points": 1
+      }
+    ],
+    "rubric_total": 4,
+    "skill_ids": [
+      "can-bac-ba"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHIII_B10_CANONICAL.md",
+      "blob": "f1e97775d93f1fc102196993f3c682cd985f92f2",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHIII"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 10, mục 2.2; chấp nhận cách giải tương đương đúng; rubric chỉ để tự đối chiếu."
+  },
+  {
+    "item_id": "THCS-G9-CHIII-B10-W02",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Một bể hình lập phương không nắp có thể tích 0,729 m³. Tính cạnh bể và diện tích năm mặt cần lát, bỏ qua độ dày và khe nối.",
+    "answer_key": "Cạnh 0,9 m; diện tích 4,05 m².",
+    "worked_solution": "Cạnh dương a=∛0,729=0,9 m. Mỗi mặt có diện tích 0,9²=0,81 m². Năm mặt có diện tích 5·0,81=4,05 m².",
+    "rubric": [
+      {
+        "criterion": "Xác định cạnh bằng căn bậc ba",
+        "points": 1
+      },
+      {
+        "criterion": "Tính cạnh đúng",
+        "points": 1
+      },
+      {
+        "criterion": "Đếm đúng năm mặt và tính diện tích",
+        "points": 1
+      },
+      {
+        "criterion": "Đơn vị đúng",
+        "points": 1
+      }
+    ],
+    "rubric_total": 4,
+    "skill_ids": [
+      "can-bac-ba"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHIII_B10_CANONICAL.md",
+      "blob": "f1e97775d93f1fc102196993f3c682cd985f92f2",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHIII"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 10, mục 2.1; chấp nhận cách giải tương đương đúng; rubric chỉ để tự đối chiếu."
+  }
+]
