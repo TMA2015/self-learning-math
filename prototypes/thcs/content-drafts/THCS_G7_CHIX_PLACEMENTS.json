@@ -1,0 +1,859 @@
+[
+  {
+    "collection": "SGK:G7:CHIX:B31:CORE",
+    "role": "SGK_CORE",
+    "order": 1,
+    "item_id": "THCS-G7-CHIX-B31-C01",
+    "skill_id": "so-sanh-canh-goc"
+  },
+  {
+    "collection": "SGK:G7:CHIX:B31:CORE",
+    "role": "SGK_CORE",
+    "order": 2,
+    "item_id": "THCS-G7-CHIX-B31-C02",
+    "skill_id": "so-sanh-canh-goc"
+  },
+  {
+    "collection": "SGK:G7:CHIX:B31:CORE",
+    "role": "SGK_CORE",
+    "order": 3,
+    "item_id": "GEO14MICRO_016",
+    "skill_id": "so-sanh-canh-goc",
+    "source_ref": {
+      "path": "docs/assets/data/practice/14-tam-giac-micro-v1.json",
+      "blob": "08a1e69399443340dddc033c2eadc286c716daa9"
+    }
+  },
+  {
+    "collection": "SGK:G7:CHIX:B31:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 1,
+    "item_id": "THCS-G7-CHIX-B31-P01",
+    "skill_id": "so-sanh-canh-goc"
+  },
+  {
+    "collection": "SGK:G7:CHIX:B31:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 2,
+    "item_id": "THCS-G7-CHIX-B31-P02",
+    "skill_id": "so-sanh-canh-goc"
+  },
+  {
+    "collection": "SGK:G7:CHIX:B31:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 3,
+    "item_id": "THCS-G7-CHIX-B31-P03",
+    "skill_id": "so-sanh-canh-goc"
+  },
+  {
+    "collection": "SGK:G7:CHIX:B31:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 4,
+    "item_id": "THCS-G7-CHIX-B31-P04",
+    "skill_id": "so-sanh-canh-goc"
+  },
+  {
+    "collection": "SGK:G7:CHIX:B32:CORE",
+    "role": "SGK_CORE",
+    "order": 1,
+    "item_id": "THCS-G7-CHIX-B32-C01",
+    "skill_id": "duong-vuong-goc-duong-xien"
+  },
+  {
+    "collection": "SGK:G7:CHIX:B32:CORE",
+    "role": "SGK_CORE",
+    "order": 2,
+    "item_id": "THCS-G7-CHIX-B32-C02",
+    "skill_id": "duong-vuong-goc-duong-xien"
+  },
+  {
+    "collection": "SGK:G7:CHIX:B32:CORE",
+    "role": "SGK_CORE",
+    "order": 3,
+    "item_id": "GEO14MICRO_003",
+    "skill_id": "duong-vuong-goc-duong-xien",
+    "source_ref": {
+      "path": "docs/assets/data/practice/14-tam-giac-micro-v1.json",
+      "blob": "08a1e69399443340dddc033c2eadc286c716daa9"
+    }
+  },
+  {
+    "collection": "SGK:G7:CHIX:B32:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 1,
+    "item_id": "THCS-G7-CHIX-B32-P01",
+    "skill_id": "duong-vuong-goc-duong-xien"
+  },
+  {
+    "collection": "SGK:G7:CHIX:B32:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 2,
+    "item_id": "THCS-G7-CHIX-B32-P02",
+    "skill_id": "duong-vuong-goc-duong-xien"
+  },
+  {
+    "collection": "SGK:G7:CHIX:B32:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 3,
+    "item_id": "THCS-G7-CHIX-B32-P03",
+    "skill_id": "duong-vuong-goc-duong-xien"
+  },
+  {
+    "collection": "SGK:G7:CHIX:B32:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 4,
+    "item_id": "THCS-G7-CHIX-B32-P04",
+    "skill_id": "nhan-biet-phan-giac"
+  },
+  {
+    "collection": "SGK:G7:CHIX:B33:CORE",
+    "role": "SGK_CORE",
+    "order": 1,
+    "item_id": "THCS-G7-CHIX-B33-C01",
+    "skill_id": "bat-dang-thuc-tam-giac"
+  },
+  {
+    "collection": "SGK:G7:CHIX:B33:CORE",
+    "role": "SGK_CORE",
+    "order": 2,
+    "item_id": "THCS-G7-CHIX-B33-C02",
+    "skill_id": "bat-dang-thuc-tam-giac"
+  },
+  {
+    "collection": "SGK:G7:CHIX:B33:CORE",
+    "role": "SGK_CORE",
+    "order": 3,
+    "item_id": "GEO14MICRO_002",
+    "skill_id": "bat-dang-thuc-tam-giac",
+    "source_ref": {
+      "path": "docs/assets/data/practice/14-tam-giac-micro-v1.json",
+      "blob": "08a1e69399443340dddc033c2eadc286c716daa9"
+    }
+  },
+  {
+    "collection": "SGK:G7:CHIX:B33:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 1,
+    "item_id": "THCS-G7-CHIX-B33-P01",
+    "skill_id": "bat-dang-thuc-tam-giac"
+  },
+  {
+    "collection": "SGK:G7:CHIX:B33:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 2,
+    "item_id": "THCS-G7-CHIX-B33-P02",
+    "skill_id": "bat-dang-thuc-tam-giac"
+  },
+  {
+    "collection": "SGK:G7:CHIX:B33:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 3,
+    "item_id": "THCS-G7-CHIX-B33-P03",
+    "skill_id": "bat-dang-thuc-tam-giac"
+  },
+  {
+    "collection": "SGK:G7:CHIX:B33:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 4,
+    "item_id": "THCS-G7-CHIX-B33-P04",
+    "skill_id": "bat-dang-thuc-tam-giac"
+  },
+  {
+    "collection": "SGK:G7:CHIX:B34:CORE",
+    "role": "SGK_CORE",
+    "order": 1,
+    "item_id": "THCS-G7-CHIX-B34-C01",
+    "skill_id": "nhan-biet-trung-tuyen"
+  },
+  {
+    "collection": "SGK:G7:CHIX:B34:CORE",
+    "role": "SGK_CORE",
+    "order": 2,
+    "item_id": "THCS-G7-CHIX-B34-C02",
+    "skill_id": "tam-noi-tiep"
+  },
+  {
+    "collection": "SGK:G7:CHIX:B34:CORE",
+    "role": "SGK_CORE",
+    "order": 3,
+    "item_id": "GEO15MICRO_001",
+    "skill_id": "nhan-biet-trung-tuyen",
+    "source_ref": {
+      "path": "docs/assets/data/practice/15-duong-dong-quy-micro-v1.json",
+      "blob": "9e36e342ede18aa3317bb3d7e00f365fd1217b87"
+    }
+  },
+  {
+    "collection": "SGK:G7:CHIX:B34:CORE",
+    "role": "SGK_CORE",
+    "order": 4,
+    "item_id": "GEO15MICRO_002",
+    "skill_id": "trong-tam",
+    "source_ref": {
+      "path": "docs/assets/data/practice/15-duong-dong-quy-micro-v1.json",
+      "blob": "9e36e342ede18aa3317bb3d7e00f365fd1217b87"
+    }
+  },
+  {
+    "collection": "SGK:G7:CHIX:B34:CORE",
+    "role": "SGK_CORE",
+    "order": 5,
+    "item_id": "GEO15MICRO_007",
+    "skill_id": "nhan-biet-phan-giac",
+    "source_ref": {
+      "path": "docs/assets/data/practice/15-duong-dong-quy-micro-v1.json",
+      "blob": "9e36e342ede18aa3317bb3d7e00f365fd1217b87"
+    }
+  },
+  {
+    "collection": "SGK:G7:CHIX:B34:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 1,
+    "item_id": "THCS-G7-CHIX-B34-P01",
+    "skill_id": "ti-so-trong-tam"
+  },
+  {
+    "collection": "SGK:G7:CHIX:B34:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 2,
+    "item_id": "THCS-G7-CHIX-B34-P02",
+    "skill_id": "ti-so-trong-tam"
+  },
+  {
+    "collection": "SGK:G7:CHIX:B34:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 3,
+    "item_id": "THCS-G7-CHIX-B34-P03",
+    "skill_id": "tam-noi-tiep"
+  },
+  {
+    "collection": "SGK:G7:CHIX:B34:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 4,
+    "item_id": "THCS-G7-CHIX-B34-P04",
+    "skill_id": "ti-so-trong-tam"
+  },
+  {
+    "collection": "SGK:G7:CHIX:B34:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 5,
+    "item_id": "THCS-G7-CHIX-B34-P05",
+    "skill_id": "nhan-biet-phan-giac"
+  },
+  {
+    "collection": "SGK:G7:CHIX:B34:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 6,
+    "item_id": "GEO15MICRO_003",
+    "skill_id": "ti-so-trong-tam",
+    "source_ref": {
+      "path": "docs/assets/data/practice/15-duong-dong-quy-micro-v1.json",
+      "blob": "9e36e342ede18aa3317bb3d7e00f365fd1217b87"
+    }
+  },
+  {
+    "collection": "SGK:G7:CHIX:B34:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 7,
+    "item_id": "GEO15MICRO_009",
+    "skill_id": "tam-noi-tiep",
+    "source_ref": {
+      "path": "docs/assets/data/practice/15-duong-dong-quy-micro-v1.json",
+      "blob": "9e36e342ede18aa3317bb3d7e00f365fd1217b87"
+    }
+  },
+  {
+    "collection": "SGK:G7:CHIX:B35:CORE",
+    "role": "SGK_CORE",
+    "order": 1,
+    "item_id": "THCS-G7-CHIX-B35-C01",
+    "skill_id": "nhan-biet-trung-truc"
+  },
+  {
+    "collection": "SGK:G7:CHIX:B35:CORE",
+    "role": "SGK_CORE",
+    "order": 2,
+    "item_id": "THCS-G7-CHIX-B35-C02",
+    "skill_id": "tam-ngoai-tiep"
+  },
+  {
+    "collection": "SGK:G7:CHIX:B35:CORE",
+    "role": "SGK_CORE",
+    "order": 3,
+    "item_id": "THCS-G7-CHIX-B35-C03",
+    "skill_id": "truc-tam"
+  },
+  {
+    "collection": "SGK:G7:CHIX:B35:CORE",
+    "role": "SGK_CORE",
+    "order": 4,
+    "item_id": "GEO15MICRO_004",
+    "skill_id": "nhan-biet-duong-cao",
+    "source_ref": {
+      "path": "docs/assets/data/practice/15-duong-dong-quy-micro-v1.json",
+      "blob": "9e36e342ede18aa3317bb3d7e00f365fd1217b87"
+    }
+  },
+  {
+    "collection": "SGK:G7:CHIX:B35:CORE",
+    "role": "SGK_CORE",
+    "order": 5,
+    "item_id": "GEO15MICRO_005",
+    "skill_id": "truc-tam",
+    "source_ref": {
+      "path": "docs/assets/data/practice/15-duong-dong-quy-micro-v1.json",
+      "blob": "9e36e342ede18aa3317bb3d7e00f365fd1217b87"
+    }
+  },
+  {
+    "collection": "SGK:G7:CHIX:B35:CORE",
+    "role": "SGK_CORE",
+    "order": 6,
+    "item_id": "GEO15MICRO_010",
+    "skill_id": "nhan-biet-trung-truc",
+    "source_ref": {
+      "path": "docs/assets/data/practice/15-duong-dong-quy-micro-v1.json",
+      "blob": "9e36e342ede18aa3317bb3d7e00f365fd1217b87"
+    }
+  },
+  {
+    "collection": "SGK:G7:CHIX:B35:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 1,
+    "item_id": "THCS-G7-CHIX-B35-P01",
+    "skill_id": "tam-ngoai-tiep"
+  },
+  {
+    "collection": "SGK:G7:CHIX:B35:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 2,
+    "item_id": "THCS-G7-CHIX-B35-P02",
+    "skill_id": "truc-tam"
+  },
+  {
+    "collection": "SGK:G7:CHIX:B35:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 3,
+    "item_id": "THCS-G7-CHIX-B35-P03",
+    "skill_id": "phan-biet-bon-tam"
+  },
+  {
+    "collection": "SGK:G7:CHIX:B35:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 4,
+    "item_id": "THCS-G7-CHIX-B35-P04",
+    "skill_id": "phan-biet-bon-tam"
+  },
+  {
+    "collection": "SGK:G7:CHIX:B35:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 5,
+    "item_id": "THCS-G7-CHIX-B35-P05",
+    "skill_id": "tam-ngoai-tiep"
+  },
+  {
+    "collection": "SGK:G7:CHIX:B35:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 6,
+    "item_id": "GEO15MICRO_006",
+    "skill_id": "truc-tam",
+    "source_ref": {
+      "path": "docs/assets/data/practice/15-duong-dong-quy-micro-v1.json",
+      "blob": "9e36e342ede18aa3317bb3d7e00f365fd1217b87"
+    }
+  },
+  {
+    "collection": "SGK:G7:CHIX:B35:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 7,
+    "item_id": "GEO15MICRO_012",
+    "skill_id": "tam-ngoai-tiep",
+    "source_ref": {
+      "path": "docs/assets/data/practice/15-duong-dong-quy-micro-v1.json",
+      "blob": "9e36e342ede18aa3317bb3d7e00f365fd1217b87"
+    }
+  },
+  {
+    "collection": "SGK:G7:CHIX:B35:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 8,
+    "item_id": "GEO15MICRO_015",
+    "skill_id": "dong-quy-bon-duong-dac-biet",
+    "source_ref": {
+      "path": "docs/assets/data/practice/15-duong-dong-quy-micro-v1.json",
+      "blob": "9e36e342ede18aa3317bb3d7e00f365fd1217b87"
+    }
+  },
+  {
+    "collection": "SGK:G7:CHIX:B31:WRITTEN",
+    "role": "SGK_WRITTEN",
+    "order": 1,
+    "item_id": "THCS-G7-CHIX-B31-W01",
+    "skill_id": "so-sanh-canh-goc"
+  },
+  {
+    "collection": "SGK:G7:CHIX:B31:FIRST_TRY",
+    "role": "SGK_FIRST_TRY",
+    "order": 1,
+    "item_id": "THCS-G7-CHIX-B31-C01",
+    "skill_id": "so-sanh-canh-goc"
+  },
+  {
+    "collection": "SGK:G7:CHIX:B32:WRITTEN",
+    "role": "SGK_WRITTEN",
+    "order": 1,
+    "item_id": "THCS-G7-CHIX-B32-W01",
+    "skill_id": "duong-vuong-goc-duong-xien"
+  },
+  {
+    "collection": "SGK:G7:CHIX:B32:FIRST_TRY",
+    "role": "SGK_FIRST_TRY",
+    "order": 1,
+    "item_id": "THCS-G7-CHIX-B32-C01",
+    "skill_id": "duong-vuong-goc-duong-xien"
+  },
+  {
+    "collection": "SGK:G7:CHIX:B33:WRITTEN",
+    "role": "SGK_WRITTEN",
+    "order": 1,
+    "item_id": "THCS-G7-CHIX-B33-W01",
+    "skill_id": "bat-dang-thuc-tam-giac"
+  },
+  {
+    "collection": "SGK:G7:CHIX:B33:WRITTEN",
+    "role": "SGK_WRITTEN",
+    "order": 2,
+    "item_id": "THCS-G7-CHIX-B33-W02",
+    "skill_id": "bat-dang-thuc-tam-giac"
+  },
+  {
+    "collection": "SGK:G7:CHIX:B33:FIRST_TRY",
+    "role": "SGK_FIRST_TRY",
+    "order": 1,
+    "item_id": "THCS-G7-CHIX-B33-C01",
+    "skill_id": "bat-dang-thuc-tam-giac"
+  },
+  {
+    "collection": "SGK:G7:CHIX:B34:WRITTEN",
+    "role": "SGK_WRITTEN",
+    "order": 1,
+    "item_id": "THCS-G7-CHIX-B34-W01",
+    "skill_id": "ti-so-trong-tam"
+  },
+  {
+    "collection": "SGK:G7:CHIX:B34:FIRST_TRY",
+    "role": "SGK_FIRST_TRY",
+    "order": 1,
+    "item_id": "THCS-G7-CHIX-B34-C01",
+    "skill_id": "nhan-biet-trung-tuyen"
+  },
+  {
+    "collection": "SGK:G7:CHIX:B35:WRITTEN",
+    "role": "SGK_WRITTEN",
+    "order": 1,
+    "item_id": "THCS-G7-CHIX-B35-W01",
+    "skill_id": "nhan-biet-trung-truc"
+  },
+  {
+    "collection": "SGK:G7:CHIX:B35:WRITTEN",
+    "role": "SGK_WRITTEN",
+    "order": 2,
+    "item_id": "THCS-G7-CHIX-B35-W02",
+    "skill_id": "tam-ngoai-tiep"
+  },
+  {
+    "collection": "SGK:G7:CHIX:B35:FIRST_TRY",
+    "role": "SGK_FIRST_TRY",
+    "order": 1,
+    "item_id": "THCS-G7-CHIX-B35-C01",
+    "skill_id": "nhan-biet-trung-truc"
+  },
+  {
+    "collection": "SGK:G7:CHIX:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 1,
+    "item_id": "THCS-G7-CHIX-B31-C01",
+    "skill_id": "so-sanh-canh-goc",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G7:CHIX:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 2,
+    "item_id": "THCS-G7-CHIX-B31-C02",
+    "skill_id": "so-sanh-canh-goc",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G7:CHIX:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 3,
+    "item_id": "THCS-G7-CHIX-B31-P01",
+    "skill_id": "so-sanh-canh-goc",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G7:CHIX:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 4,
+    "item_id": "THCS-G7-CHIX-B31-P02",
+    "skill_id": "so-sanh-canh-goc",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G7:CHIX:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 5,
+    "item_id": "THCS-G7-CHIX-B31-P04",
+    "skill_id": "so-sanh-canh-goc",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G7:CHIX:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 6,
+    "item_id": "THCS-G7-CHIX-B32-C01",
+    "skill_id": "duong-vuong-goc-duong-xien",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G7:CHIX:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 7,
+    "item_id": "THCS-G7-CHIX-B32-C02",
+    "skill_id": "duong-vuong-goc-duong-xien",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G7:CHIX:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 8,
+    "item_id": "THCS-G7-CHIX-B32-P01",
+    "skill_id": "duong-vuong-goc-duong-xien",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G7:CHIX:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 9,
+    "item_id": "THCS-G7-CHIX-B32-P02",
+    "skill_id": "duong-vuong-goc-duong-xien",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G7:CHIX:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 10,
+    "item_id": "THCS-G7-CHIX-B32-P03",
+    "skill_id": "duong-vuong-goc-duong-xien",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G7:CHIX:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 11,
+    "item_id": "THCS-G7-CHIX-B32-P04",
+    "skill_id": "nhan-biet-phan-giac",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G7:CHIX:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 12,
+    "item_id": "THCS-G7-CHIX-B33-C01",
+    "skill_id": "bat-dang-thuc-tam-giac",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G7:CHIX:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 13,
+    "item_id": "THCS-G7-CHIX-B33-C02",
+    "skill_id": "bat-dang-thuc-tam-giac",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G7:CHIX:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 14,
+    "item_id": "THCS-G7-CHIX-B33-P01",
+    "skill_id": "bat-dang-thuc-tam-giac",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G7:CHIX:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 15,
+    "item_id": "THCS-G7-CHIX-B33-P02",
+    "skill_id": "bat-dang-thuc-tam-giac",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G7:CHIX:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 16,
+    "item_id": "THCS-G7-CHIX-B33-P03",
+    "skill_id": "bat-dang-thuc-tam-giac",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G7:CHIX:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 17,
+    "item_id": "THCS-G7-CHIX-B33-P04",
+    "skill_id": "bat-dang-thuc-tam-giac",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G7:CHIX:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 18,
+    "item_id": "THCS-G7-CHIX-B34-C01",
+    "skill_id": "nhan-biet-trung-tuyen",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G7:CHIX:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 19,
+    "item_id": "THCS-G7-CHIX-B34-C02",
+    "skill_id": "tam-noi-tiep",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G7:CHIX:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 20,
+    "item_id": "THCS-G7-CHIX-B34-P01",
+    "skill_id": "ti-so-trong-tam",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G7:CHIX:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 21,
+    "item_id": "THCS-G7-CHIX-B34-P02",
+    "skill_id": "ti-so-trong-tam",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G7:CHIX:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 22,
+    "item_id": "THCS-G7-CHIX-B34-P03",
+    "skill_id": "tam-noi-tiep",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G7:CHIX:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 23,
+    "item_id": "THCS-G7-CHIX-B34-P04",
+    "skill_id": "ti-so-trong-tam",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G7:CHIX:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 24,
+    "item_id": "THCS-G7-CHIX-B34-P05",
+    "skill_id": "nhan-biet-phan-giac",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G7:CHIX:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 25,
+    "item_id": "THCS-G7-CHIX-B35-C02",
+    "skill_id": "tam-ngoai-tiep",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G7:CHIX:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 26,
+    "item_id": "THCS-G7-CHIX-B35-C03",
+    "skill_id": "truc-tam",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G7:CHIX:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 27,
+    "item_id": "THCS-G7-CHIX-B35-P01",
+    "skill_id": "tam-ngoai-tiep",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G7:CHIX:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 28,
+    "item_id": "THCS-G7-CHIX-B35-P02",
+    "skill_id": "truc-tam",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G7:CHIX:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 29,
+    "item_id": "THCS-G7-CHIX-B35-P03",
+    "skill_id": "phan-biet-bon-tam",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G7:CHIX:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 30,
+    "item_id": "THCS-G7-CHIX-B35-P04",
+    "skill_id": "phan-biet-bon-tam",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G7:CHIX:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 31,
+    "item_id": "THCS-G7-CHIX-B35-P05",
+    "skill_id": "tam-ngoai-tiep",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G7:CHIX:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 32,
+    "item_id": "GEO15MICRO_015",
+    "skill_id": "dong-quy-bon-duong-dac-biet",
+    "source_ref": {
+      "path": "docs/assets/data/practice/15-duong-dong-quy-micro-v1.json",
+      "blob": "9e36e342ede18aa3317bb3d7e00f365fd1217b87"
+    },
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  }
+]
