@@ -47,7 +47,7 @@
     | Số lượng theo nhóm, ít biểu tượng | Tranh hoặc cột |
     | So sánh số lượng theo nhóm, nhiều biểu tượng hoặc số đo | Cột |
     | Sự biến đổi theo thời gian | Đoạn thẳng; ít mốc có thể dùng cột |
-    | So sánh hai dãy theo cùng các nhóm | Cột kép |
+    | So sánh hai dãy hoặc nhiều dãy theo cùng các nhóm | Cột kép (hai dãy), cột bội (nhiều dãy) |
     | Cơ cấu các phần của một tổng thể | Hình quạt tròn |
 
     Không phải mọi bộ dữ liệu chỉ có một cách biểu diễn. Chọn theo câu hỏi cần trả lời.
@@ -98,6 +98,12 @@
 
     **Lời giải.** Trục ngang gồm giấy, nhựa; mỗi nhóm có hai cột A,B theo cùng thang kg từ 0. Hai cặp chiều cao tương ứng (15,20), (10,5); thêm chú giải. Hai lớp đều có tổng 25 kg nhưng cơ cấu khác.
 
+    ### 3.6. So sánh ba dãy bằng biểu đồ cột bội
+
+    **Đề bài.** Ba tổ ghi số sách đọc trong hai tháng (dữ liệu giả định). Tháng 1: tổ A, B, C lần lượt 12, 9, 15; tháng 2 lần lượt 10, 13, 16. Hãy mô tả biểu đồ thích hợp.
+
+    **Lời giải.** Dùng biểu đồ cột bội: trục ngang là hai tháng, mỗi tháng có ba cột A, B, C cạnh nhau, cùng độ rộng, cùng thang số sách bắt đầu từ 0. Dùng ba màu hoặc kiểu nét kèm chú giải. Chiều cao các nhóm lần lượt (12,9,15) và (10,13,16). Tổ C đọc nhiều nhất ở cả hai tháng.
+
 === "Lỗi thường gặp"
 
     ### 4.1. Chọn biểu đồ không theo mục đích
@@ -119,3 +125,5 @@
 *Nguồn kiến thức: SGK Toán 8 Kết nối tri thức với cuộc sống, tập một, Bài 19. Dữ liệu, ví dụ và hình tự biên soạn.*
 
 <!-- AUTHORING SOURCE: SGK tập 1 mục lục B18–20, văn bản PDF https://thuvienhoclieu.com/wp-content/uploads/2023/02/thuvienhoclieu.com-SGK-Toan-8-KNTT-tap-1.pdf#page=92; screenshot không truy xuất được. -->
+
+<!-- SOURCE ADDENDUM 07/12/2026: đối chiếu ảnh PDF gốc Google Drive, SBT tập 1 trang 59; bổ sung dạng luyện tập tự biên soạn theo Issue #1192. Không thay kết luận Core cũ. -->

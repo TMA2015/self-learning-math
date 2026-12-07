@@ -822,5 +822,12 @@
       "reveal": "AFTER_WHOLE_SUBMISSION",
       "hints_before_submission": false
     }
+  },
+  {
+    "collection": "SGK:G8:CHII:B09:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 14,
+    "item_id": "THCS-G8-CHII-B09-P06",
+    "skill_id": "nhom-hang-tu"
   }
 ]

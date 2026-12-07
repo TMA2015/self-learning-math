@@ -371,7 +371,7 @@
     "difficulty": "UNDERSTAND",
     "source": {
       "path": "prototypes/thcs/content-drafts/THCS_G8_CHV_B19_CANONICAL.md",
-      "blob": "fbf275a2846550c0c22d17f4a218751618837fbc",
+      "blob": "1325f9009192d17a917b868a17a31faa3ac6305b",
       "heading": "§2.1",
       "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHV"
     },
@@ -420,7 +420,7 @@
     "difficulty": "UNDERSTAND",
     "source": {
       "path": "prototypes/thcs/content-drafts/THCS_G8_CHV_B19_CANONICAL.md",
-      "blob": "fbf275a2846550c0c22d17f4a218751618837fbc",
+      "blob": "1325f9009192d17a917b868a17a31faa3ac6305b",
       "heading": "§2.1",
       "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHV"
     },
@@ -469,7 +469,7 @@
     "difficulty": "UNDERSTAND",
     "source": {
       "path": "prototypes/thcs/content-drafts/THCS_G8_CHV_B19_CANONICAL.md",
-      "blob": "fbf275a2846550c0c22d17f4a218751618837fbc",
+      "blob": "1325f9009192d17a917b868a17a31faa3ac6305b",
       "heading": "§2.1",
       "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHV"
     },
@@ -518,7 +518,7 @@
     "difficulty": "APPLY",
     "source": {
       "path": "prototypes/thcs/content-drafts/THCS_G8_CHV_B19_CANONICAL.md",
-      "blob": "fbf275a2846550c0c22d17f4a218751618837fbc",
+      "blob": "1325f9009192d17a917b868a17a31faa3ac6305b",
       "heading": "§2.2",
       "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHV"
     },
@@ -567,7 +567,7 @@
     "difficulty": "APPLY",
     "source": {
       "path": "prototypes/thcs/content-drafts/THCS_G8_CHV_B19_CANONICAL.md",
-      "blob": "fbf275a2846550c0c22d17f4a218751618837fbc",
+      "blob": "1325f9009192d17a917b868a17a31faa3ac6305b",
       "heading": "§2.2",
       "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHV"
     },
@@ -616,7 +616,7 @@
     "difficulty": "APPLY",
     "source": {
       "path": "prototypes/thcs/content-drafts/THCS_G8_CHV_B19_CANONICAL.md",
-      "blob": "fbf275a2846550c0c22d17f4a218751618837fbc",
+      "blob": "1325f9009192d17a917b868a17a31faa3ac6305b",
       "heading": "§2.2",
       "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHV"
     },
@@ -665,7 +665,7 @@
     "difficulty": "APPLY",
     "source": {
       "path": "prototypes/thcs/content-drafts/THCS_G8_CHV_B19_CANONICAL.md",
-      "blob": "fbf275a2846550c0c22d17f4a218751618837fbc",
+      "blob": "1325f9009192d17a917b868a17a31faa3ac6305b",
       "heading": "§2.1–2.2",
       "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHV"
     },
@@ -714,7 +714,7 @@
     "difficulty": "SYNTHESIS",
     "source": {
       "path": "prototypes/thcs/content-drafts/THCS_G8_CHV_B19_CANONICAL.md",
-      "blob": "fbf275a2846550c0c22d17f4a218751618837fbc",
+      "blob": "1325f9009192d17a917b868a17a31faa3ac6305b",
       "heading": "§2.1–2.2",
       "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHV"
     },
@@ -759,7 +759,7 @@
     "difficulty": "SYNTHESIS",
     "source": {
       "path": "prototypes/thcs/content-drafts/THCS_G8_CHV_B19_CANONICAL.md",
-      "blob": "fbf275a2846550c0c22d17f4a218751618837fbc",
+      "blob": "1325f9009192d17a917b868a17a31faa3ac6305b",
       "heading": "§2.1–2.2",
       "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHV"
     },
@@ -1201,5 +1201,54 @@
     },
     "status": "AUTHOR_WRITTEN_CANDIDATE",
     "remediation": "Ôn Bài 20; chấp nhận cách giải tương đương đúng; rubric chỉ để tự đối chiếu."
+  },
+  {
+    "item_id": "THCS-G8-CHV-B19-P05",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Bảng ghi lượng giấy thu gom của ba lớp ở mỗi tháng, muốn so sánh cả ba lớp theo từng tháng. Cách biểu diễn bằng các cột cạnh nhau nào đúng?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Mỗi tháng một cột bằng tổng ba lớp"
+      },
+      {
+        "id": "B",
+        "text": "Mỗi tháng hai cột, bỏ một lớp"
+      },
+      {
+        "id": "C",
+        "text": "Mỗi tháng ba cột, cùng thang đo và chú giải lớp"
+      },
+      {
+        "id": "D",
+        "text": "Mỗi lớp một thang đo khác nhau"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Mỗi tháng cần một nhóm cột cho ba lớp."
+    ],
+    "worked_solution": "Biểu đồ cột bội dùng ba cột cạnh nhau cho từng tháng, cùng thang đo và chú giải, để so sánh trực tiếp.",
+    "skill_ids": [
+      "chuyen-bang-bieu-do"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHV_B19_CANONICAL.md",
+      "blob": "1325f9009192d17a917b868a17a31faa3ac6305b",
+      "heading": "§3.6",
+      "provenance": "ORIGINAL_AUTHORING_SBT_KNTT_G8_CHV_SUPPLEMENT"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 19, mục 3.6; thử lại sau khi hiểu lời giải."
   }
 ]

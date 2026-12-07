@@ -610,5 +610,12 @@
       "reveal": "AFTER_WHOLE_SUBMISSION",
       "hints_before_submission": false
     }
+  },
+  {
+    "collection": "SGK:G8:CHV:B19:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 8,
+    "item_id": "THCS-G8-CHV-B19-P05",
+    "skill_id": "chuyen-bang-bieu-do"
   }
 ]

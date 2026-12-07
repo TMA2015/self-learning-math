@@ -317,7 +317,7 @@
     "difficulty": "UNDERSTAND",
     "source": {
       "path": "prototypes/thcs/content-drafts/THCS_G8_CHVII_B26_CANONICAL.md",
-      "blob": "fa3bfedb6b772a5f1d889e4b3d1e70c48a24fd37",
+      "blob": "402f42289dbdd68a8285d6fee896b5a94f96b8f3",
       "heading": "§2.1",
       "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHVII"
     },
@@ -366,7 +366,7 @@
     "difficulty": "UNDERSTAND",
     "source": {
       "path": "prototypes/thcs/content-drafts/THCS_G8_CHVII_B26_CANONICAL.md",
-      "blob": "fa3bfedb6b772a5f1d889e4b3d1e70c48a24fd37",
+      "blob": "402f42289dbdd68a8285d6fee896b5a94f96b8f3",
       "heading": "§2.1",
       "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHVII"
     },
@@ -415,7 +415,7 @@
     "difficulty": "APPLY",
     "source": {
       "path": "prototypes/thcs/content-drafts/THCS_G8_CHVII_B26_CANONICAL.md",
-      "blob": "fa3bfedb6b772a5f1d889e4b3d1e70c48a24fd37",
+      "blob": "402f42289dbdd68a8285d6fee896b5a94f96b8f3",
       "heading": "§2.2",
       "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHVII"
     },
@@ -464,7 +464,7 @@
     "difficulty": "APPLY",
     "source": {
       "path": "prototypes/thcs/content-drafts/THCS_G8_CHVII_B26_CANONICAL.md",
-      "blob": "fa3bfedb6b772a5f1d889e4b3d1e70c48a24fd37",
+      "blob": "402f42289dbdd68a8285d6fee896b5a94f96b8f3",
       "heading": "§3.2",
       "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHVII"
     },
@@ -513,7 +513,7 @@
     "difficulty": "APPLY",
     "source": {
       "path": "prototypes/thcs/content-drafts/THCS_G8_CHVII_B26_CANONICAL.md",
-      "blob": "fa3bfedb6b772a5f1d889e4b3d1e70c48a24fd37",
+      "blob": "402f42289dbdd68a8285d6fee896b5a94f96b8f3",
       "heading": "§3.3",
       "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHVII"
     },
@@ -562,7 +562,7 @@
     "difficulty": "APPLY",
     "source": {
       "path": "prototypes/thcs/content-drafts/THCS_G8_CHVII_B26_CANONICAL.md",
-      "blob": "fa3bfedb6b772a5f1d889e4b3d1e70c48a24fd37",
+      "blob": "402f42289dbdd68a8285d6fee896b5a94f96b8f3",
       "heading": "§3.4",
       "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHVII"
     },
@@ -609,7 +609,7 @@
     "difficulty": "SYNTHESIS",
     "source": {
       "path": "prototypes/thcs/content-drafts/THCS_G8_CHVII_B26_CANONICAL.md",
-      "blob": "fa3bfedb6b772a5f1d889e4b3d1e70c48a24fd37",
+      "blob": "402f42289dbdd68a8285d6fee896b5a94f96b8f3",
       "heading": "§2.2",
       "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHVII"
     },
@@ -652,7 +652,7 @@
     "difficulty": "SYNTHESIS",
     "source": {
       "path": "prototypes/thcs/content-drafts/THCS_G8_CHVII_B26_CANONICAL.md",
-      "blob": "fa3bfedb6b772a5f1d889e4b3d1e70c48a24fd37",
+      "blob": "402f42289dbdd68a8285d6fee896b5a94f96b8f3",
       "heading": "§3.2",
       "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHVII"
     },
@@ -1712,5 +1712,54 @@
     },
     "status": "AUTHOR_WRITTEN_CANDIDATE",
     "remediation": "Ôn Bài 29; chấp nhận cách giải tương đương đúng; rubric chỉ để tự đối chiếu."
+  },
+  {
+    "item_id": "THCS-G8-CHVII-B26-P05",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Một đội làm 5 giờ theo năng suất ban đầu, sau đó làm 3 giờ với năng suất tăng 4 sản phẩm/giờ. Tổng số sản phẩm là 92. Năng suất ban đầu bằng bao nhiêu?",
+    "options": [
+      {
+        "id": "A",
+        "text": "10 sản phẩm/giờ"
+      },
+      {
+        "id": "B",
+        "text": "12 sản phẩm/giờ"
+      },
+      {
+        "id": "C",
+        "text": "14 sản phẩm/giờ"
+      },
+      {
+        "id": "D",
+        "text": "8 sản phẩm/giờ"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "Gọi năng suất ban đầu là x; khối lượng bằng năng suất nhân thời gian."
+    ],
+    "worked_solution": "5x+3(x+4)=92, nên 8x=80 và x=10, phù hợp; kiểm 50+42=92.",
+    "skill_ids": [
+      "lap-phuong-trinh"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHVII_B26_CANONICAL.md",
+      "blob": "402f42289dbdd68a8285d6fee896b5a94f96b8f3",
+      "heading": "§3.6",
+      "provenance": "ORIGINAL_AUTHORING_SBT_KNTT_G8_CHVII_SUPPLEMENT"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 26, mục 3.6; thử lại sau khi hiểu lời giải."
   }
 ]

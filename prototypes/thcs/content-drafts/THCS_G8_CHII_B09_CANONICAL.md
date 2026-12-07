@@ -100,6 +100,14 @@
 
     **Lời giải.** Phần viền bằng diện tích hình vuông ngoài trừ hình vuông trong: \((x+4)^2-x^2=4(2x+4)=8(x+2)\) m². Với x=49, được 408 m². Hình chỉ minh họa quan hệ kích thước, không theo tỉ lệ x=49.
 
+    ### 3.7. Mở rộng SBT: tách hoặc thêm bớt hạng tử
+
+    **Đề bài.** Phân tích \(x^2+7x+10\) và \(x^4+4\) thành nhân tử.
+
+    **Lời giải.** Tách \(7x=2x+5x\): \(x^2+2x+5x+10=x(x+2)+5(x+2)=(x+2)(x+5)\).
+
+    Với biểu thức thứ hai, thêm rồi bớt cùng một hạng tử \(4x^2\): \(x^4+4=(x^2+2)^2-(2x)^2=(x^2-2x+2)(x^2+2x+2)\). Kiểm bằng khai triển. Đây là cách mở rộng khi ba phương pháp cơ bản chưa áp dụng ngay được, không phải kiến thức bắt buộc của Core.
+
 === "Lỗi thường gặp"
 
     ### 4.1. Đặt nhân tử chung nhưng bỏ hạng tử 1
@@ -125,3 +133,5 @@
 *Nguồn kiến thức: SGK Toán 8 Kết nối tri thức với cuộc sống, tập một, Bài 9. Ví dụ và hình tự biên soạn.*
 
 <!-- AUTHORING SOURCE: SGK trang 42–44, trích văn bản sachgiaokhoa247.com (B06–09); PDF trực tiếp không mở được, không nhận đã đọc đủ ảnh/SBT. -->
+
+<!-- SOURCE ADDENDUM 07/12/2026: đối chiếu ảnh PDF gốc Google Drive, SBT tập 1 trang 27–28; bổ sung dạng luyện tập tự biên soạn theo Issue #1192. Không thay kết luận Core cũ. -->

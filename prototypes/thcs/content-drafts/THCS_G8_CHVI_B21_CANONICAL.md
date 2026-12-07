@@ -67,6 +67,12 @@
 
     **Lời giải.** Thời gian \(36/v\) giờ. Trong thực tế v>0; khi v=24, thời gian 1,5 giờ.
 
+    ### 3.6. Mở rộng SBT: tìm giá trị nguyên của phân thức
+
+    **Đề bài.** Tìm tất cả số nguyên x để \(P=3+\frac4{x-2}\) xác định và có giá trị nguyên.
+
+    **Lời giải.** Điều kiện x≠2. Vì x nguyên, P nguyên khi và chỉ khi \(x-2\) là ước nguyên của 4, tức \(x-2\in\{-4;-2;-1;1;2;4\}\). Suy ra \(x\in\{-2;0;1;3;4;6\}\). Tất cả đều thỏa mãn điều kiện và làm thương là số nguyên. Đây là dạng luyện tập mở rộng, không bắt buộc ở Core.
+
 === "Lỗi thường gặp"
 
     ### 4.1. Nhầm đa thức 0 với giá trị 0
@@ -81,3 +87,5 @@
 *Nguồn kiến thức: SGK Toán 8 Kết nối tri thức với cuộc sống, tập hai, Bài 21. Ví dụ tự biên soạn.*
 
 <!-- AUTHORING SOURCE: văn bản SGK https://thuvienhoclieu.com/wp-content/uploads/2023/02/thuvienhoclieu.com-SGK-Toan-8-KNTT-tap-2.pdf ; screenshot lỗi; SBT gốc chưa đọc. -->
+
+<!-- SOURCE ADDENDUM 07/12/2026: đối chiếu ảnh PDF gốc Google Drive, SBT tập 2 trang 4; bổ sung dạng luyện tập tự biên soạn theo Issue #1192. Không thay kết luận Core cũ. -->

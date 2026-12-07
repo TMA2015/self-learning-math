@@ -700,5 +700,12 @@
       "reveal": "AFTER_WHOLE_SUBMISSION",
       "hints_before_submission": false
     }
+  },
+  {
+    "collection": "SGK:G8:CHVI:B21:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 4,
+    "item_id": "THCS-G8-CHVI-B21-P04",
+    "skill_id": "tinh-gia-tri-phan-thuc"
   }
 ]

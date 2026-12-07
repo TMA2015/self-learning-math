@@ -1049,7 +1049,7 @@
     "difficulty": "UNDERSTAND",
     "source": {
       "path": "prototypes/thcs/content-drafts/THCS_G8_CHII_B09_CANONICAL.md",
-      "blob": "16a6889facd17ea285a6ea8d6ec6a70532d0b91e",
+      "blob": "a904059a04feaa326ed92e0f46f35f7762cda399",
       "heading": "§2.1",
       "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHII"
     },
@@ -1098,7 +1098,7 @@
     "difficulty": "UNDERSTAND",
     "source": {
       "path": "prototypes/thcs/content-drafts/THCS_G8_CHII_B09_CANONICAL.md",
-      "blob": "16a6889facd17ea285a6ea8d6ec6a70532d0b91e",
+      "blob": "a904059a04feaa326ed92e0f46f35f7762cda399",
       "heading": "§2.1",
       "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHII"
     },
@@ -1147,7 +1147,7 @@
     "difficulty": "APPLY",
     "source": {
       "path": "prototypes/thcs/content-drafts/THCS_G8_CHII_B09_CANONICAL.md",
-      "blob": "16a6889facd17ea285a6ea8d6ec6a70532d0b91e",
+      "blob": "a904059a04feaa326ed92e0f46f35f7762cda399",
       "heading": "§2.2",
       "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHII"
     },
@@ -1196,7 +1196,7 @@
     "difficulty": "APPLY",
     "source": {
       "path": "prototypes/thcs/content-drafts/THCS_G8_CHII_B09_CANONICAL.md",
-      "blob": "16a6889facd17ea285a6ea8d6ec6a70532d0b91e",
+      "blob": "a904059a04feaa326ed92e0f46f35f7762cda399",
       "heading": "§2.4",
       "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHII"
     },
@@ -1245,7 +1245,7 @@
     "difficulty": "APPLY",
     "source": {
       "path": "prototypes/thcs/content-drafts/THCS_G8_CHII_B09_CANONICAL.md",
-      "blob": "16a6889facd17ea285a6ea8d6ec6a70532d0b91e",
+      "blob": "a904059a04feaa326ed92e0f46f35f7762cda399",
       "heading": "§2.3",
       "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHII"
     },
@@ -1294,7 +1294,7 @@
     "difficulty": "APPLY",
     "source": {
       "path": "prototypes/thcs/content-drafts/THCS_G8_CHII_B09_CANONICAL.md",
-      "blob": "16a6889facd17ea285a6ea8d6ec6a70532d0b91e",
+      "blob": "a904059a04feaa326ed92e0f46f35f7762cda399",
       "heading": "§2.4",
       "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHII"
     },
@@ -1343,7 +1343,7 @@
     "difficulty": "APPLY",
     "source": {
       "path": "prototypes/thcs/content-drafts/THCS_G8_CHII_B09_CANONICAL.md",
-      "blob": "16a6889facd17ea285a6ea8d6ec6a70532d0b91e",
+      "blob": "a904059a04feaa326ed92e0f46f35f7762cda399",
       "heading": "§2.4",
       "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHII"
     },
@@ -1392,7 +1392,7 @@
     "difficulty": "SYNTHESIS",
     "source": {
       "path": "prototypes/thcs/content-drafts/THCS_G8_CHII_B09_CANONICAL.md",
-      "blob": "16a6889facd17ea285a6ea8d6ec6a70532d0b91e",
+      "blob": "a904059a04feaa326ed92e0f46f35f7762cda399",
       "heading": "§2.2–2.4",
       "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHII"
     },
@@ -1437,7 +1437,7 @@
     "difficulty": "SYNTHESIS",
     "source": {
       "path": "prototypes/thcs/content-drafts/THCS_G8_CHII_B09_CANONICAL.md",
-      "blob": "16a6889facd17ea285a6ea8d6ec6a70532d0b91e",
+      "blob": "a904059a04feaa326ed92e0f46f35f7762cda399",
       "heading": "§2.3–2.4",
       "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHII"
     },
@@ -1447,5 +1447,54 @@
     },
     "status": "AUTHOR_WRITTEN_CANDIDATE",
     "remediation": "Ôn Bài 9; chấp nhận cách giải tương đương đúng; rubric chỉ để tự đối chiếu."
+  },
+  {
+    "item_id": "THCS-G8-CHII-B09-P06",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Phân tích x²+9x+20 thành nhân tử bằng cách tách hạng tử giữa.",
+    "options": [
+      {
+        "id": "A",
+        "text": "(x+2)(x+10)"
+      },
+      {
+        "id": "B",
+        "text": "(x+4)(x+5)"
+      },
+      {
+        "id": "C",
+        "text": "(x−4)(x−5)"
+      },
+      {
+        "id": "D",
+        "text": "(x+1)(x+20)"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Tìm hai số có tổng 9 và tích 20."
+    ],
+    "worked_solution": "Tách 9x=4x+5x, nhóm x(x+4)+5(x+4)=(x+4)(x+5).",
+    "skill_ids": [
+      "nhom-hang-tu"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHII_B09_CANONICAL.md",
+      "blob": "a904059a04feaa326ed92e0f46f35f7762cda399",
+      "heading": "§3.7",
+      "provenance": "ORIGINAL_AUTHORING_SBT_KNTT_G8_CHII_SUPPLEMENT"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 9, mục 3.7; thử lại sau khi hiểu lời giải."
   }
 ]

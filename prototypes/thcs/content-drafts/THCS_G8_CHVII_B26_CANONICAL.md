@@ -21,6 +21,7 @@
     | Dạng bài | Quan hệ thường dùng |
     |---|---|
     | Chuyển động | Quãng đường = vận tốc × thời gian |
+    | Năng suất | Khối lượng công việc = năng suất × thời gian |
     | Tiền | Tổng tiền = đơn giá × số lượng + phí cố định (nếu có) |
     | Hai nhóm có tổng M | Nhóm thứ hai = M − nhóm thứ nhất |
     | Nồng độ | Lượng chất tan = nồng độ × lượng dung dịch |
@@ -41,6 +42,7 @@
 
     ### 2.2. Biểu diễn đại lượng
 
+    - Khi năng suất không đổi, khối lượng công việc = năng suất × thời gian; thống nhất đơn vị.
     - Tổng hai phần bằng M: nếu phần thứ nhất là x, phần thứ hai là M−x.
     - \(s=vt\) khi chuyển động đều; nếu v tính km/h thì t tính giờ, s tính km.
     - Giảm r%: giá sau giảm bằng giá ban đầu nhân \(1-r/100\); tăng r% nhân \(1+r/100\).
@@ -80,6 +82,12 @@
 
     **Lời giải.** Gọi x≥0 là số km. \(40+3x=16+5x\) nên x=12. Hai khoản bằng 76 nghìn đồng.
 
+    ### 3.6. Năng suất lao động
+
+    **Đề bài.** Một tổ làm trong 6 giờ đầu theo năng suất dự định, rồi tăng thêm 5 sản phẩm/giờ trong 4 giờ tiếp theo, tổng cộng làm 140 sản phẩm. Tính năng suất dự định.
+
+    **Lời giải.** Gọi x>0 là năng suất dự định (sản phẩm/giờ), coi năng suất trung bình mỗi giai đoạn không đổi. Khối lượng công việc bằng năng suất nhân thời gian: \(6x+4(x+5)=140\), suy ra \(10x=120\), x=12. Năng suất dự định 12 sản phẩm/giờ, sau tăng là 17 sản phẩm/giờ. Kiểm: \(6\cdot12+4\cdot17=140\).
+
 === "Lỗi thường gặp"
 
     ### 4.1. Không ghi rõ ẩn
@@ -101,3 +109,5 @@
 *Nguồn kiến thức: SGK Toán 8 Kết nối tri thức với cuộc sống, tập hai, Bài 26. Ví dụ và hình tự biên soạn.*
 
 <!-- AUTHORING SOURCE: văn bản SGK https://thuvienhoclieu.com/wp-content/uploads/2023/02/thuvienhoclieu.com-SGK-Toan-8-KNTT-tap-2.pdf#page=29 ; screenshot lỗi; SBT gốc chưa đọc. -->
+
+<!-- SOURCE ADDENDUM 07/12/2026: đối chiếu ảnh PDF gốc Google Drive, SBT tập 2 trang 20; bổ sung dạng luyện tập tự biên soạn theo Issue #1192. Không thay kết luận Core cũ. -->
