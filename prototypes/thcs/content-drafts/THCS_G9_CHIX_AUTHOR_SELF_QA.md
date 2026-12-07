@@ -11,9 +11,9 @@
 ## Khóa nguồn
 - THCS_G9_CHIX_B27_CANONICAL.md: `68108018e3f362289d54b02f7cdf7869c0c7bfe2`
 - THCS_G9_CHIX_B28_CANONICAL.md: `5a577a327c43039ca1c7871ba8d54310746f74d4`
-- THCS_G9_CHIX_B29_CANONICAL.md: `7b31ad44575deeb88413305fd309363430b7a4e0`
+- THCS_G9_CHIX_B29_CANONICAL.md: `652517d87bfd86394138c559198d7696357e808a`
 - THCS_G9_CHIX_B30_CANONICAL.md: `0ac9b75d0e49b6e853baee8313334a7859bc12ff`
-- THCS_G9_CHIX_ITEMS.json: `53ec3f6a116c75056251b9d17fdbcd3016eaebc4`
+- THCS_G9_CHIX_ITEMS.json: `dba2dd9c48169a4c151c93c202543695dfba2415`
 - THCS_G9_CHIX_PLACEMENTS.json: `c987b3eac3439e946d7094e5035bf8b4a5f62e8d`
 - CĐ19 docs/assets/data/practice/19-duong-tron-micro-v1.json: `fdd2e555bcb0af4befb0a50c395750aeb891d0b1`; GEO19MICRO_007–013,017.
 
@@ -22,3 +22,7 @@
 - Mốc trước rà soát: `c9b7a7b711a8c229ad71f065c43001ea04111833`. Số liệu kiểm chứng và fingerprint phía trên ghi nhận lượt biên soạn ban đầu; khóa nguồn đã cập nhật theo bản chốt sau rà soát.
 - B27: hai cung tổng 360°; B28: tên ví dụ đúng yêu cầu; B29: sửa nhãn/aria-label đáy hình chữ nhật nằm trên đường kính (không trùng đường kính), không đổi hình học. Fingerprint cũ là chứng cứ bản trước rà soát.
 - Đọc lại delta, đối chiếu kiến thức và phép tính liên quan. Chỉ cập nhật source.blob của item trỏ tới bản thảo đã đổi; giữ toàn bộ ID, content_version, stem, đáp án, lời giải, rubric, placement và kho CĐ. Kế thừa chứng cứ của phần không đổi.
+
+## Rà soát hình THCS — Issue #1206 (delta B29)
+
+- Base `93820b6005765fcd3f8fe681342121c73f858b25`; B29 hình khung cổng: giữ nguyên hình học, dữ kiện, đường, kích thước, màu, alt/title và lời giải; tách nhãn R khỏi đường bán kính nét đứt (x195→205), nhãn 3 m xa cạnh (x89→84). CairoSVG và Chromium render nguồn nguyên bản, bản sửa; quan sát trực tiếp light/slate ở khung 320 px; fingerprint FNV-1a 0x80f154d8 → 0x8113ef73 khớp mã đã nhìn. Chỉ thay hai tọa độ nhãn; giữ các hình khác và PASS lịch sử. Cập nhật đúng 9 source.blob của item B29, không đổi dữ liệu item/placement. Không phải kết luận PASS toàn bộ hình THCS hoặc kiểm site tích hợp; #1206 còn đang mở.
