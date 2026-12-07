@@ -1,0 +1,1295 @@
+[
+  {
+    "item_id": "THCS-G9-CHI-B01-C01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Hệ thức nào là phương trình bậc nhất hai ẩn x,y?",
+    "options": [
+      {
+        "id": "A",
+        "text": "0x+0y=2"
+      },
+      {
+        "id": "B",
+        "text": "x²+y=3"
+      },
+      {
+        "id": "C",
+        "text": "0x−4y=12"
+      },
+      {
+        "id": "D",
+        "text": "xy=8"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Hai hệ số x,y không đồng thời bằng 0 và không có tích xy, lũy thừa bậc hai."
+    ],
+    "worked_solution": "0x−4y=12 đúng dạng với b=−4 khác 0.",
+    "skill_ids": [
+      "nghiem-pt-hai-an"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHI_B01_CANONICAL.md",
+      "blob": "e4b4f43c049f6c7647a6eb2b81ae1cb9e71a3790",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 1, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHI-B01-C02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Nghiệm tổng quát của \\(3x+y=6\\) là",
+    "options": [
+      {
+        "id": "A",
+        "text": "(t;6−3t), t thực"
+      },
+      {
+        "id": "B",
+        "text": "(t;3t−6), t thực"
+      },
+      {
+        "id": "C",
+        "text": "(6−3t;t), t thực"
+      },
+      {
+        "id": "D",
+        "text": "Chỉ có (2;0)"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "Biểu diễn y theo x."
+    ],
+    "worked_solution": "y=6−3x; cho x=t tùy ý, nghiệm (t;6−3t).",
+    "skill_ids": [
+      "nghiem-pt-hai-an"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHI_B01_CANONICAL.md",
+      "blob": "e4b4f43c049f6c7647a6eb2b81ae1cb9e71a3790",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 1, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHI-B01-C03",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Đường thẳng biểu diễn tập nghiệm của 4x+0y=−8 là",
+    "options": [
+      {
+        "id": "A",
+        "text": "y=−2"
+      },
+      {
+        "id": "B",
+        "text": "x=2"
+      },
+      {
+        "id": "C",
+        "text": "y=2"
+      },
+      {
+        "id": "D",
+        "text": "x=−2"
+      }
+    ],
+    "answer_key": "D",
+    "hints": [
+      "Hệ số y bằng 0, tìm x."
+    ],
+    "worked_solution": "4x=−8 nên x=−2, y tùy ý; đường thẳng đứng.",
+    "skill_ids": [
+      "y-nghia-hinh-hoc"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHI_B01_CANONICAL.md",
+      "blob": "e4b4f43c049f6c7647a6eb2b81ae1cb9e71a3790",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "D"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 1, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHI-B01-P01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Cặp nào thỏa đồng thời \\(2x-y=5\\) và \\(x+y=4\\)?",
+    "options": [
+      {
+        "id": "A",
+        "text": "(1;3)"
+      },
+      {
+        "id": "B",
+        "text": "(3;1)"
+      },
+      {
+        "id": "C",
+        "text": "(4;0)"
+      },
+      {
+        "id": "D",
+        "text": "(2;2)"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Thử cả hai phương trình."
+    ],
+    "worked_solution": "Với (3;1): 6−1=5 và 3+1=4; các cặp còn lại không thỏa phương trình đầu.",
+    "skill_ids": [
+      "nghiem-he"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHI_B01_CANONICAL.md",
+      "blob": "e4b4f43c049f6c7647a6eb2b81ae1cb9e71a3790",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 1, mục 2.3; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHI-B01-P02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Phương trình mx+2y=10 nhận cặp (2;1) làm nghiệm. Giá trị m là",
+    "options": [
+      {
+        "id": "A",
+        "text": "2"
+      },
+      {
+        "id": "B",
+        "text": "6"
+      },
+      {
+        "id": "C",
+        "text": "4"
+      },
+      {
+        "id": "D",
+        "text": "5"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Thay x=2,y=1 rồi tìm m."
+    ],
+    "worked_solution": "2m+2=10 ⇒ m=4.",
+    "skill_ids": [
+      "nghiem-pt-hai-an"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHI_B01_CANONICAL.md",
+      "blob": "e4b4f43c049f6c7647a6eb2b81ae1cb9e71a3790",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 1, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHI-B01-P03",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Hai điểm nào xác định đường thẳng 2x−y=0?",
+    "options": [
+      {
+        "id": "A",
+        "text": "O(0;0) và A(1;2)"
+      },
+      {
+        "id": "B",
+        "text": "O(0;0) và A(2;1)"
+      },
+      {
+        "id": "C",
+        "text": "A(1;0) và B(0;2)"
+      },
+      {
+        "id": "D",
+        "text": "A(1;2) và B(2;2)"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "Hai điểm phân biệt phải cùng thỏa phương trình."
+    ],
+    "worked_solution": "2·0−0=0; 2·1−2=0. Đường qua gốc O cần một điểm khác O.",
+    "skill_ids": [
+      "y-nghia-hinh-hoc"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHI_B01_CANONICAL.md",
+      "blob": "e4b4f43c049f6c7647a6eb2b81ae1cb9e71a3790",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 1, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHI-B01-W01",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Cho phương trình \\(2x+3y=12\\). a) Viết nghiệm tổng quát. b) Tìm hai điểm trên hai trục để vẽ đường thẳng. c) Điểm M(3;2) có thuộc đường thẳng không?",
+    "answer_key": "a) (t;4−2t/3), t thực; b) A(6;0), B(0;4); c) có.",
+    "worked_solution": "Từ 2x+3y=12, y=4−2x/3. Chọn x=t tùy ý. Cho y=0 được x=6; cho x=0 được y=4. Vẽ đường qua A,B. M thỏa 2·3+3·2=12 nên nằm trên đường.",
+    "rubric": [
+      {
+        "criterion": "Biểu diễn đúng y theo x và nghiệm tổng quát",
+        "points": 1
+      },
+      {
+        "criterion": "Tính đúng hai giao điểm",
+        "points": 1
+      },
+      {
+        "criterion": "Vẽ đường thẳng qua đúng hai điểm",
+        "points": 1
+      },
+      {
+        "criterion": "Kiểm M và kết luận",
+        "points": 1
+      }
+    ],
+    "rubric_total": 4,
+    "skill_ids": [
+      "nghiem-pt-hai-an"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHI_B01_CANONICAL.md",
+      "blob": "e4b4f43c049f6c7647a6eb2b81ae1cb9e71a3790",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHI"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 1, mục 2.2; chấp nhận cách giải tương đương đúng; rubric chỉ để tự đối chiếu."
+  },
+  {
+    "item_id": "THCS-G9-CHI-B02-C01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Từ phương trình \\(3x-y=8\\), biểu diễn y theo x đúng là",
+    "options": [
+      {
+        "id": "A",
+        "text": "y=8−3x"
+      },
+      {
+        "id": "B",
+        "text": "y=3x−8"
+      },
+      {
+        "id": "C",
+        "text": "y=8+3x"
+      },
+      {
+        "id": "D",
+        "text": "y=−3x−8"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Chuyển −y sang vế phải, chuyển 8 sang trái."
+    ],
+    "worked_solution": "y=3x−8.",
+    "skill_ids": [
+      "giai-he-the"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHI_B02_CANONICAL.md",
+      "blob": "f2b09ed49f5bde18e8cd6bf91f8f10ff0509bb63",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 2, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHI-B02-C02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Khi giải hệ \\(2x-y=4,\\ 4x-2y=8\\), kết luận nào đúng?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Một nghiệm (0;0)"
+      },
+      {
+        "id": "B",
+        "text": "Vô nghiệm"
+      },
+      {
+        "id": "C",
+        "text": "Đúng hai nghiệm"
+      },
+      {
+        "id": "D",
+        "text": "Vô số nghiệm (t;2t−4), t thực"
+      }
+    ],
+    "answer_key": "D",
+    "hints": [
+      "Phương trình sau bằng hai lần phương trình trước."
+    ],
+    "worked_solution": "Khử cho 0=0; còn y=2x−4, t thực tùy ý.",
+    "skill_ids": [
+      "so-nghiem-he"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHI_B02_CANONICAL.md",
+      "blob": "f2b09ed49f5bde18e8cd6bf91f8f10ff0509bb63",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "D"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 2, mục 2.3; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHI-B02-C03",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Để nhập phương trình 4x−3y+7=0 vào chế độ giải hệ tuyến tính, bộ hệ số (a,b,c) là",
+    "options": [
+      {
+        "id": "A",
+        "text": "(4;−3;7)"
+      },
+      {
+        "id": "B",
+        "text": "(−4;3;−7)"
+      },
+      {
+        "id": "C",
+        "text": "(4;−3;−7)"
+      },
+      {
+        "id": "D",
+        "text": "(4;3;−7)"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Chuyển hằng số sang vế phải."
+    ],
+    "worked_solution": "4x−3y=−7; a=4,b=−3,c=−7.",
+    "skill_ids": [
+      "bien-doi-truoc-giai"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHI_B02_CANONICAL.md",
+      "blob": "f2b09ed49f5bde18e8cd6bf91f8f10ff0509bb63",
+      "heading": "§2.4",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 2, mục 2.4; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHI-B02-P01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Giải hệ \\(\\begin{cases}x=2y-1\\\\3x+y=18\\end{cases}\\).",
+    "options": [
+      {
+        "id": "A",
+        "text": "(5;3)"
+      },
+      {
+        "id": "B",
+        "text": "(3;5)"
+      },
+      {
+        "id": "C",
+        "text": "(7;4)"
+      },
+      {
+        "id": "D",
+        "text": "(1;1)"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "Thế x=2y−1 vào phương trình hai."
+    ],
+    "worked_solution": "3(2y−1)+y=18 ⇒ 7y=21 ⇒ y=3, x=5.",
+    "skill_ids": [
+      "giai-he-the"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHI_B02_CANONICAL.md",
+      "blob": "f2b09ed49f5bde18e8cd6bf91f8f10ff0509bb63",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 2, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHI-B02-P02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Giải hệ \\(\\begin{cases}3x+2y=13\\\\2x-3y=0\\end{cases}\\).",
+    "options": [
+      {
+        "id": "A",
+        "text": "(2;3)"
+      },
+      {
+        "id": "B",
+        "text": "(3;2)"
+      },
+      {
+        "id": "C",
+        "text": "(1;5)"
+      },
+      {
+        "id": "D",
+        "text": "(4;1)"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Nhân phương trình đầu với 3, phương trình sau với 2 rồi cộng."
+    ],
+    "worked_solution": "9x+6y=39, 4x−6y=0 ⇒ 13x=39 ⇒ x=3, y=2.",
+    "skill_ids": [
+      "giai-he-cong"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHI_B02_CANONICAL.md",
+      "blob": "f2b09ed49f5bde18e8cd6bf91f8f10ff0509bb63",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 2, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHI-B02-P03",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Hệ \\(3x+2y=7,\\ 6x+4y=15\\) có bao nhiêu nghiệm?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Một"
+      },
+      {
+        "id": "B",
+        "text": "Hai"
+      },
+      {
+        "id": "C",
+        "text": "Vô số"
+      },
+      {
+        "id": "D",
+        "text": "Không có nghiệm"
+      }
+    ],
+    "answer_key": "D",
+    "hints": [
+      "Trừ hai lần phương trình đầu khỏi phương trình sau."
+    ],
+    "worked_solution": "0=1, mâu thuẫn nên vô nghiệm.",
+    "skill_ids": [
+      "so-nghiem-he"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHI_B02_CANONICAL.md",
+      "blob": "f2b09ed49f5bde18e8cd6bf91f8f10ff0509bb63",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "D"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 2, mục 2.3; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHI-B02-P04",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Giải hệ \\(\\begin{cases}0{,}5x+0{,}2y=2{,}4\\\\x-y=2\\end{cases}\\).",
+    "options": [
+      {
+        "id": "A",
+        "text": "(2;4)"
+      },
+      {
+        "id": "B",
+        "text": "(3;1)"
+      },
+      {
+        "id": "C",
+        "text": "(4;2)"
+      },
+      {
+        "id": "D",
+        "text": "(5;3)"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Nhân phương trình đầu với 10, rồi dùng x=y+2."
+    ],
+    "worked_solution": "5x+2y=24; thế x=y+2 được 7y=14, y=2, x=4.",
+    "skill_ids": [
+      "bien-doi-truoc-giai"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHI_B02_CANONICAL.md",
+      "blob": "f2b09ed49f5bde18e8cd6bf91f8f10ff0509bb63",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 2, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHI-B02-P05",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Đường thẳng y=ax+b đi qua (0;−2) và (4;6). Tìm a,b.",
+    "options": [
+      {
+        "id": "A",
+        "text": "a=2, b=−2"
+      },
+      {
+        "id": "B",
+        "text": "a=−2, b=2"
+      },
+      {
+        "id": "C",
+        "text": "a=4, b=−2"
+      },
+      {
+        "id": "D",
+        "text": "a=2, b=2"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "Thay lần lượt tọa độ hai điểm."
+    ],
+    "worked_solution": "Từ điểm đầu b=−2; 4a+b=6 ⇒ a=2.",
+    "skill_ids": [
+      "giai-he-cong"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHI_B02_CANONICAL.md",
+      "blob": "f2b09ed49f5bde18e8cd6bf91f8f10ff0509bb63",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 2, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHI-B02-P06",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Với m=−2, hệ \\(x+y=5,\\ mx-2y=-10\\) có",
+    "options": [
+      {
+        "id": "A",
+        "text": "Vô nghiệm"
+      },
+      {
+        "id": "B",
+        "text": "Vô số nghiệm"
+      },
+      {
+        "id": "C",
+        "text": "Nghiệm duy nhất (5;0)"
+      },
+      {
+        "id": "D",
+        "text": "Nghiệm duy nhất (0;5)"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Thay m=−2 trước khi so sánh hai phương trình."
+    ],
+    "worked_solution": "Phương trình hai bằng −2 lần phương trình đầu; mọi cặp (t;5−t) đều là nghiệm.",
+    "skill_ids": [
+      "so-nghiem-he"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHI_B02_CANONICAL.md",
+      "blob": "f2b09ed49f5bde18e8cd6bf91f8f10ff0509bb63",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 2, mục 2.3; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHI-B02-W01",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Giải bằng cộng đại số \\(\\begin{cases}2(x-1)+3y=9\\\\3x-2(y+1)=8\\end{cases}\\); kiểm lại nghiệm.",
+    "answer_key": "(4;1)",
+    "worked_solution": "Khai triển và chuyển vế: 2x+3y=11, 3x−2y=10. Nhân phương trình đầu với 2, phương trình sau với 3 rồi cộng: 13x=52, x=4. Thế lại 8+3y=11, y=1. Kiểm 2(4−1)+3=9, 12−2(1+1)=8.",
+    "rubric": [
+      {
+        "criterion": "Đưa đúng về dạng chuẩn",
+        "points": 1
+      },
+      {
+        "criterion": "Nhân và cộng để khử đúng một ẩn",
+        "points": 1
+      },
+      {
+        "criterion": "Tìm đúng cặp nghiệm",
+        "points": 1
+      },
+      {
+        "criterion": "Kiểm lại hai phương trình ban đầu",
+        "points": 1
+      }
+    ],
+    "rubric_total": 4,
+    "skill_ids": [
+      "giai-he-cong"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHI_B02_CANONICAL.md",
+      "blob": "f2b09ed49f5bde18e8cd6bf91f8f10ff0509bb63",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHI"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 2, mục 2.2; chấp nhận cách giải tương đương đúng; rubric chỉ để tự đối chiếu."
+  },
+  {
+    "item_id": "THCS-G9-CHI-B02-W02",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Giải từng hệ: (a) \\(2x+3y=7,\\ 4x+6y=14\\); (b) \\(2x+3y=7,\\ 4x+6y=13\\). Giải thích vị trí hai đường thẳng tương ứng.",
+    "answer_key": "a) Vô số nghiệm (t;(7−2t)/3), t thực; đường trùng nhau. b) Vô nghiệm; đường song song phân biệt.",
+    "worked_solution": "Trừ hai lần phương trình đầu khỏi phương trình sau. (a) 0=0; nghiệm của 2x+3y=7 là nghiệm chung, hai đường trùng. (b) 0=−1; hệ vô nghiệm, hai đường song song phân biệt.",
+    "rubric": [
+      {
+        "criterion": "Khử đúng trong hệ a",
+        "points": 1
+      },
+      {
+        "criterion": "Viết đúng nghiệm tổng quát hệ a và vị trí",
+        "points": 1
+      },
+      {
+        "criterion": "Khử đúng trong hệ b",
+        "points": 1
+      },
+      {
+        "criterion": "Kết luận hệ b và vị trí đường thẳng",
+        "points": 1
+      }
+    ],
+    "rubric_total": 4,
+    "skill_ids": [
+      "so-nghiem-he"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHI_B02_CANONICAL.md",
+      "blob": "f2b09ed49f5bde18e8cd6bf91f8f10ff0509bb63",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHI"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 2, mục 2.3; chấp nhận cách giải tương đương đúng; rubric chỉ để tự đối chiếu."
+  },
+  {
+    "item_id": "THCS-G9-CHI-B03-C01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Gọi x,y là số vé hai loại của một buổi biểu diễn. Điều kiện phù hợp là",
+    "options": [
+      {
+        "id": "A",
+        "text": "x,y là mọi số thực"
+      },
+      {
+        "id": "B",
+        "text": "x,y có thể âm"
+      },
+      {
+        "id": "C",
+        "text": "x,y luôn là số nguyên dương (không thể bằng 0)"
+      },
+      {
+        "id": "D",
+        "text": "x,y là số nguyên không âm"
+      }
+    ],
+    "answer_key": "D",
+    "hints": [
+      "Số vé đếm được, có thể không bán vé của một loại."
+    ],
+    "worked_solution": "Số vé không âm và nguyên; chỉ đặt dương nếu đề nói mỗi loại đều được bán.",
+    "skill_ids": [
+      "lap-he-bai-toan"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHI_B03_CANONICAL.md",
+      "blob": "ec277c14ef3c22bf05595981ccb46bb8e39a73d0",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "D"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 3, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHI-B03-C02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Một máy làm riêng x giờ xong một công việc. Năng suất tính theo công việc/giờ là",
+    "options": [
+      {
+        "id": "A",
+        "text": "x"
+      },
+      {
+        "id": "B",
+        "text": "1/x"
+      },
+      {
+        "id": "C",
+        "text": "x/2"
+      },
+      {
+        "id": "D",
+        "text": "1−x"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Lấy cả công việc bằng 1."
+    ],
+    "worked_solution": "Trong x giờ làm 1 công việc, nên mỗi giờ làm 1/x công việc.",
+    "skill_ids": [
+      "nang-suat-he"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHI_B03_CANONICAL.md",
+      "blob": "ec277c14ef3c22bf05595981ccb46bb8e39a73d0",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 3, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHI-B03-P01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Một số có hai chữ số có tổng chữ số bằng 13. Số ban đầu lớn hơn số đổi chỗ 9 đơn vị. Số ban đầu là",
+    "options": [
+      {
+        "id": "A",
+        "text": "67"
+      },
+      {
+        "id": "B",
+        "text": "85"
+      },
+      {
+        "id": "C",
+        "text": "76"
+      },
+      {
+        "id": "D",
+        "text": "94"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Gọi x,y là chữ số hàng chục, hàng đơn vị; hiệu hai số bằng 9(x−y)."
+    ],
+    "worked_solution": "x+y=13, x−y=1 ⇒ x=7,y=6. Số 76.",
+    "skill_ids": [
+      "bai-toan-so"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHI_B03_CANONICAL.md",
+      "blob": "ec277c14ef3c22bf05595981ccb46bb8e39a73d0",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 3, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHI-B03-P02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Hai xe cách nhau 180 km, đi về phía nhau với vận tốc không đổi, gặp sau 2 giờ. Xe thứ nhất nhanh hơn xe thứ hai 10 km/h. Vận tốc thứ nhất là",
+    "options": [
+      {
+        "id": "A",
+        "text": "50 km/h"
+      },
+      {
+        "id": "B",
+        "text": "40 km/h"
+      },
+      {
+        "id": "C",
+        "text": "90 km/h"
+      },
+      {
+        "id": "D",
+        "text": "100 km/h"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "Tổng hai vận tốc 180/2, hiệu 10."
+    ],
+    "worked_solution": "x+y=90, x−y=10 ⇒ x=50, y=40.",
+    "skill_ids": [
+      "chuyen-dong-he"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHI_B03_CANONICAL.md",
+      "blob": "ec277c14ef3c22bf05595981ccb46bb8e39a73d0",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 3, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHI-B03-P03",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Hai người làm chung hoàn thành một việc trong 8 giờ. Người A có năng suất gấp 3 người B. Nếu làm riêng, B mất bao lâu?",
+    "options": [
+      {
+        "id": "A",
+        "text": "10 giờ"
+      },
+      {
+        "id": "B",
+        "text": "24 giờ"
+      },
+      {
+        "id": "C",
+        "text": "8 giờ"
+      },
+      {
+        "id": "D",
+        "text": "32 giờ"
+      }
+    ],
+    "answer_key": "D",
+    "hints": [
+      "Gọi u,v là năng suất, u+v=1/8, u=3v."
+    ],
+    "worked_solution": "4v=1/8 ⇒ v=1/32; B làm riêng 32 giờ.",
+    "skill_ids": [
+      "nang-suat-he"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHI_B03_CANONICAL.md",
+      "blob": "ec277c14ef3c22bf05595981ccb46bb8e39a73d0",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "D"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 3, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHI-B03-P04",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Trộn hai loại nước đường 5% và 20% theo khối lượng để có 300 g nước đường 15%, coi khối lượng bảo toàn. Khối lượng loại 20% là",
+    "options": [
+      {
+        "id": "A",
+        "text": "100 g"
+      },
+      {
+        "id": "B",
+        "text": "200 g"
+      },
+      {
+        "id": "C",
+        "text": "150 g"
+      },
+      {
+        "id": "D",
+        "text": "250 g"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Lập hệ tổng khối lượng và lượng đường."
+    ],
+    "worked_solution": "x+y=300; 0,05x+0,20y=45. Thế x=300−y được 0,15y=30, y=200 g.",
+    "skill_ids": [
+      "lap-he-bai-toan"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHI_B03_CANONICAL.md",
+      "blob": "ec277c14ef3c22bf05595981ccb46bb8e39a73d0",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 3, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHI-B03-P05",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Cơ sở có chi phí cố định 1,5 triệu đồng, chi phí mỗi sản phẩm 10 nghìn đồng, giá bán 25 nghìn đồng. Sản xuất bao nhiêu bán hết bấy nhiêu. Hòa vốn tại",
+    "options": [
+      {
+        "id": "A",
+        "text": "60 sản phẩm"
+      },
+      {
+        "id": "B",
+        "text": "150 sản phẩm"
+      },
+      {
+        "id": "C",
+        "text": "100 sản phẩm"
+      },
+      {
+        "id": "D",
+        "text": "250 sản phẩm"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Đổi sang nghìn đồng rồi lập doanh thu bằng chi phí."
+    ],
+    "worked_solution": "25x=1500+10x ⇒ x=100. Kiểm 2500=1500+1000.",
+    "skill_ids": [
+      "lap-he-bai-toan"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHI_B03_CANONICAL.md",
+      "blob": "ec277c14ef3c22bf05595981ccb46bb8e39a73d0",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 3, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHI-B03-W01",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Một ca nô đi xuôi dòng 48 km trong 2 giờ, đi ngược dòng 36 km trong 3 giờ. Giả sử vận tốc riêng và vận tốc dòng nước không đổi. Tính vận tốc riêng và vận tốc dòng.",
+    "answer_key": "Vận tốc riêng 18 km/h, dòng nước 6 km/h.",
+    "worked_solution": "Gọi x,y là vận tốc riêng và dòng nước, x>y≥0. Xuôi: 2(x+y)=48; ngược: 3(x−y)=36. Suy x+y=24, x−y=12. Cộng được x=18, y=6. Kiểm 2·24=48, 3·12=36.",
+    "rubric": [
+      {
+        "criterion": "Chọn ẩn và điều kiện phù hợp",
+        "points": 1
+      },
+      {
+        "criterion": "Lập đúng hai phương trình xuôi, ngược",
+        "points": 1
+      },
+      {
+        "criterion": "Giải đúng hệ",
+        "points": 1
+      },
+      {
+        "criterion": "Kiểm điều kiện và kết luận có đơn vị",
+        "points": 1
+      }
+    ],
+    "rubric_total": 4,
+    "skill_ids": [
+      "chuyen-dong-he"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHI_B03_CANONICAL.md",
+      "blob": "ec277c14ef3c22bf05595981ccb46bb8e39a73d0",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHI"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 3, mục 2.2; chấp nhận cách giải tương đương đúng; rubric chỉ để tự đối chiếu."
+  },
+  {
+    "item_id": "THCS-G9-CHI-B03-W02",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Hai người làm chung một công việc thì xong trong 12 giờ. Nếu A làm 4 giờ, B làm 8 giờ (không chồng lấn công việc) thì hoàn thành 40% công việc. Tính thời gian mỗi người làm riêng.",
+    "answer_key": "A 15 giờ; B 60 giờ.",
+    "worked_solution": "Gọi u,v>0 là năng suất (công việc/giờ). Hệ u+v=1/12, 4u+8v=2/5. Trừ 4 lần phương trình đầu khỏi phương trình sau: 4v=2/5−1/3=1/15 ⇒ v=1/60; u=1/15. Thời gian riêng A=15 giờ, B=60 giờ. Kiểm 1/15+1/60=1/12; 4/15+8/60=2/5.",
+    "rubric": [
+      {
+        "criterion": "Chọn đúng ẩn năng suất dương",
+        "points": 1
+      },
+      {
+        "criterion": "Lập hai phương trình đúng",
+        "points": 1
+      },
+      {
+        "criterion": "Giải đúng năng suất",
+        "points": 1
+      },
+      {
+        "criterion": "Đổi ra thời gian riêng, kiểm và kết luận",
+        "points": 1
+      }
+    ],
+    "rubric_total": 4,
+    "skill_ids": [
+      "nang-suat-he"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHI_B03_CANONICAL.md",
+      "blob": "ec277c14ef3c22bf05595981ccb46bb8e39a73d0",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHI"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 3, mục 2.2; chấp nhận cách giải tương đương đúng; rubric chỉ để tự đối chiếu."
+  }
+]

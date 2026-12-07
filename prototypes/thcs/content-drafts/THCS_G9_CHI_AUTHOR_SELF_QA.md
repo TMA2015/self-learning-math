@@ -1,0 +1,17 @@
+# Toán 9 · Chương I — Author self-QA / source candidate
+
+- Issue #1195; kế thừa Toán 8 đã chốt 7a05da79838cdbb6c26f6ab1891749585f258de6. Phạm vi AUTHORING B01–03.
+- Đọc ảnh PDF gốc trên Drive: SGK Toán 9 KNTT tập 1, trang in 5–25, https://drive.google.com/file/d/1qrqud76DlGOlcZ1TIC4RDoil2120G69p/view ; SBT tập 1, trang in 4–19, https://drive.google.com/file/d/1h4IE444WPOpIBTSHHN8IR7--Bvd-Mj4Y/view . Đối chiếu mục kiến thức, luyện tập chung, bài tập cuối chương; ví dụ và câu hỏi mới tự biên soạn.
+- B01: phương trình bậc nhất hai ẩn, điều kiện hệ số, nghiệm tổng quát và đường thẳng, hệ hai phương trình và nghiệm chung. B02: phương pháp thế, cộng đại số, ba trường hợp nghiệm, máy tính cầm tay theo SGK/SBT, giải hình học ở phần đọc thêm, khử mẫu và tham số giá trị cho trước. B03: các bước lập hệ, điều kiện ẩn, bài toán số, mua bán, chuyển động, năng suất/ẩn phụ, hỗn hợp, hòa vốn tham khảo SBT. Không mở rộng sang biện luận tham số tổng quát.
+- 3 bản thảo, 12 tab, 15 ví dụ, 3 Vận dụng/Đối chiếu, 3 SVG riêng (4 vị trí). Tự giải ví dụ và vận dụng, kiểm 29 quan hệ số học; kiểm đúng điểm, hệ số và đường thẳng trong hình.
+- 27 item mới (22 INTERACTIVE, 5 Written), 12 ID CĐ09 tái dùng đúng grade 9; 39 ID chính (16 Core, 18 Practice, 5 Written), 3 First Try và 17 Self-check tham chiếu lại ID, 59 placements. CĐ24 không có item grade 9 phù hợp. Chọn 12/17 câu CĐ09 để giảm lặp dạng, giữ nguyên kho.
+- 27 phép kiểm toán học và 166 kiểm dữ liệu khi tạo item/placement; 112 kiểm đọc lại nguồn, heading, rubric/key, placement, grade/skill và self-check. Tự đối chiếu Written theo rubric, chấp nhận lời giải tương đương; Self-check phản hồi sau nộp toàn lượt, không hint trước nộp.
+- Đầu ra: nguồn canonical và dữ liệu bài tập đã tự kiểm, không thay đổi lớp 6–8 hoặc kho CĐ. Không có blocker AUTHORING.
+
+## Khóa nguồn
+- THCS_G9_CHI_B01_CANONICAL.md: `e4b4f43c049f6c7647a6eb2b81ae1cb9e71a3790`
+- THCS_G9_CHI_B02_CANONICAL.md: `f2b09ed49f5bde18e8cd6bf91f8f10ff0509bb63`
+- THCS_G9_CHI_B03_CANONICAL.md: `ec277c14ef3c22bf05595981ccb46bb8e39a73d0`
+- THCS_G9_CHI_ITEMS.json: `e3323488960c439afd00305b25a838b4a823e96d`
+- THCS_G9_CHI_PLACEMENTS.json: `7f504cfe10bb06357d42f0c611fa189319a61fa8`
+- CĐ09 docs/assets/data/practice/09-he-phuong-trinh-micro-v1.json: `45cc609b739547fa8a9ea47234179d40fb3b6cf4`; SYS09MICRO_001,002,003,005,008,009,011,012,013,014,015,017.
