@@ -1,0 +1,1687 @@
+[
+  {
+    "item_id": "THCS-G8-CHIX-B33-C01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Cho \\(\\triangle PQR\\sim\\triangle XYZ\\). Cạnh QR tương ứng với cạnh nào?",
+    "options": [
+      {
+        "id": "A",
+        "text": "XZ"
+      },
+      {
+        "id": "B",
+        "text": "XY"
+      },
+      {
+        "id": "C",
+        "text": "YZ"
+      },
+      {
+        "id": "D",
+        "text": "PQ"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Đọc các đỉnh theo thứ tự trong kí hiệu."
+    ],
+    "worked_solution": "Q tương ứng Y, R tương ứng Z, nên QR tương ứng YZ.",
+    "skill_ids": [
+      "thu-tu-tuong-ung"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHIX_B33_CANONICAL.md",
+      "blob": "34369e9105d7a88e8f34e85bf099b49ae00f86cb",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G8_CHIX"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 33, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHIX-B33-C02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Nếu \\(\\triangle ABC\\sim\\triangle DEF\\) theo tỉ số \\(5/3\\) thì tỉ số DEF với ABC là bao nhiêu?",
+    "options": [
+      {
+        "id": "A",
+        "text": "5/3"
+      },
+      {
+        "id": "B",
+        "text": "3/5"
+      },
+      {
+        "id": "C",
+        "text": "1"
+      },
+      {
+        "id": "D",
+        "text": "25/9"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Đổi chiều tỉ số."
+    ],
+    "worked_solution": "Đổi thứ tự hai tam giác, lấy nghịch đảo 3/5.",
+    "skill_ids": [
+      "nhan-biet-dong-dang"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHIX_B33_CANONICAL.md",
+      "blob": "34369e9105d7a88e8f34e85bf099b49ae00f86cb",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G8_CHIX"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 33, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHIX-B33-P01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Trong tam giác ABC, M thuộc AB, N thuộc AC và MN song song BC. AM = 4 cm, AB = 10 cm, BC = 15 cm. Tính MN.",
+    "options": [
+      {
+        "id": "A",
+        "text": "6 cm"
+      },
+      {
+        "id": "B",
+        "text": "9 cm"
+      },
+      {
+        "id": "C",
+        "text": "10 cm"
+      },
+      {
+        "id": "D",
+        "text": "37,5 cm"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "Dùng đồng dạng AMN với ABC."
+    ],
+    "worked_solution": "MN/BC = AM/AB = 2/5, nên MN = 6 cm.",
+    "skill_ids": [
+      "tinh-do-dai-dong-dang"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHIX_B33_CANONICAL.md",
+      "blob": "34369e9105d7a88e8f34e85bf099b49ae00f86cb",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G8_CHIX"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 33, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHIX-B33-P02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Hai tam giác đồng dạng có chu vi 35 cm và 49 cm. Cạnh tương ứng của tam giác thứ hai dài 21 cm. Tính cạnh của tam giác thứ nhất.",
+    "options": [
+      {
+        "id": "A",
+        "text": "29,4 cm"
+      },
+      {
+        "id": "B",
+        "text": "14 cm"
+      },
+      {
+        "id": "C",
+        "text": "15 cm"
+      },
+      {
+        "id": "D",
+        "text": "10 cm"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Tỉ số cạnh bằng tỉ số chu vi."
+    ],
+    "worked_solution": "35/49 = 5/7, cạnh cần tìm = 21 × 5/7 = 15 cm.",
+    "skill_ids": [
+      "tinh-do-dai-dong-dang"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHIX_B33_CANONICAL.md",
+      "blob": "34369e9105d7a88e8f34e85bf099b49ae00f86cb",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G8_CHIX"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 33, mục 2.3; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHIX-B33-P03",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "AC và BD cắt nhau tại O nằm giữa A, C và B, D. AB song song CD. OA = 3 cm, OC = 9 cm, OD = 12 cm. Tìm OB.",
+    "options": [
+      {
+        "id": "A",
+        "text": "36 cm"
+      },
+      {
+        "id": "B",
+        "text": "6 cm"
+      },
+      {
+        "id": "C",
+        "text": "3 cm"
+      },
+      {
+        "id": "D",
+        "text": "4 cm"
+      }
+    ],
+    "answer_key": "D",
+    "hints": [
+      "So sánh hai tam giác OAB và OCD."
+    ],
+    "worked_solution": "OB/OD = OA/OC = 1/3, nên OB = 4 cm.",
+    "skill_ids": [
+      "tinh-do-dai-dong-dang"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHIX_B33_CANONICAL.md",
+      "blob": "34369e9105d7a88e8f34e85bf099b49ae00f86cb",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G8_CHIX"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "D"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 33, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHIX-B33-W01",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Tam giác ABC có AB = 12 cm, AC = 15 cm, BC = 18 cm. M thuộc AB, AM = 8 cm; qua M kẻ MN song song BC, N thuộc AC. Chứng minh AMN đồng dạng ABC; tính AN, MN và chu vi AMN.",
+    "answer_key": "AMN ∼ ABC; AN = 10 cm; MN = 12 cm; chu vi = 30 cm.",
+    "worked_solution": "Do MN song song BC, AMN ∼ ABC theo định lí đường thẳng song song, tỉ số AM/AB = 2/3. AN = 15 × 2/3 = 10 cm, MN = 18 × 2/3 = 12 cm. Chu vi = 8 + 10 + 12 = 30 cm.",
+    "rubric": [
+      {
+        "criterion": "Nêu đúng điều kiện song song và kí hiệu đồng dạng",
+        "points": 1
+      },
+      {
+        "criterion": "Lập đúng tỉ số 2/3",
+        "points": 1
+      },
+      {
+        "criterion": "Tính đúng AN và MN",
+        "points": 1
+      },
+      {
+        "criterion": "Tính đúng chu vi, ghi đơn vị",
+        "points": 1
+      }
+    ],
+    "total_points": 4,
+    "skill_ids": [
+      "tinh-do-dai-dong-dang"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHIX_B33_CANONICAL.md",
+      "blob": "34369e9105d7a88e8f34e85bf099b49ae00f86cb",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G8_CHIX"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 33, mục 2.2; tự đối chiếu từng bước theo rubric."
+  },
+  {
+    "item_id": "THCS-G8-CHIX-B34-C01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Biết \\(AB/DE=AC/DF\\). Điều kiện góc nào đủ để kết luận \\(\\triangle ABC\\sim\\triangle DEF\\) theo c.g.c.?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Góc B = góc F"
+      },
+      {
+        "id": "B",
+        "text": "Góc C = góc E"
+      },
+      {
+        "id": "C",
+        "text": "Góc A = góc D"
+      },
+      {
+        "id": "D",
+        "text": "Góc A = góc E"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Góc xen giữa AB, AC là góc A."
+    ],
+    "worked_solution": "Góc A và D nằm giữa hai cặp cạnh tỉ lệ.",
+    "skill_ids": [
+      "dong-dang-cgc"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHIX_B34_CANONICAL.md",
+      "blob": "6b846105e60a06f698f80b0a5f8d5f2a2b29c4a9",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G8_CHIX"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 34, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHIX-B34-C02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Bộ ba cạnh nào không tạo thành một tam giác không suy biến?",
+    "options": [
+      {
+        "id": "A",
+        "text": "3, 4, 5"
+      },
+      {
+        "id": "B",
+        "text": "4, 5, 8"
+      },
+      {
+        "id": "C",
+        "text": "5, 6, 9"
+      },
+      {
+        "id": "D",
+        "text": "3, 6, 9"
+      }
+    ],
+    "answer_key": "D",
+    "hints": [
+      "Tổng hai cạnh ngắn hơn phải lớn hơn cạnh dài nhất."
+    ],
+    "worked_solution": "3 + 6 = 9, không thỏa bất đẳng thức nghiêm.",
+    "skill_ids": [
+      "dong-dang-ccc"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHIX_B34_CANONICAL.md",
+      "blob": "6b846105e60a06f698f80b0a5f8d5f2a2b29c4a9",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G8_CHIX"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "D"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 34, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHIX-B34-P01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "ABC có AB = 5, AC = 6, BC = 7 cm. DEF có DE = 15, DF = 18, EF = 21 cm. Tỉ số ABC với DEF là bao nhiêu?",
+    "options": [
+      {
+        "id": "A",
+        "text": "3"
+      },
+      {
+        "id": "B",
+        "text": "1/3"
+      },
+      {
+        "id": "C",
+        "text": "2/3"
+      },
+      {
+        "id": "D",
+        "text": "1/9"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "So ba cặp cạnh tương ứng."
+    ],
+    "worked_solution": "5/15 = 6/18 = 7/21 = 1/3. Hai tam giác đồng dạng c.c.c.",
+    "skill_ids": [
+      "dong-dang-ccc"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHIX_B34_CANONICAL.md",
+      "blob": "6b846105e60a06f698f80b0a5f8d5f2a2b29c4a9",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G8_CHIX"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 34, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHIX-B34-P02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "ABC có góc A = 42°, B = 63°; MNP có góc M = 75°, P = 42°. Kí hiệu đồng dạng nào đúng?",
+    "options": [
+      {
+        "id": "A",
+        "text": "ABC ∼ PNM"
+      },
+      {
+        "id": "B",
+        "text": "ABC ∼ MNP"
+      },
+      {
+        "id": "C",
+        "text": "ABC ∼ P MN"
+      },
+      {
+        "id": "D",
+        "text": "ABC ∼ NPM"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "Tính hai góc còn lại rồi ghép các góc bằng nhau."
+    ],
+    "worked_solution": "C = 75°, N = 63°. A ↔ P, B ↔ N, C ↔ M, nên ABC ∼ PNM.",
+    "skill_ids": [
+      "dong-dang-gg"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHIX_B34_CANONICAL.md",
+      "blob": "6b846105e60a06f698f80b0a5f8d5f2a2b29c4a9",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G8_CHIX"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 34, mục 2.3; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHIX-B34-P03",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "AB = 6, AC = 9, DE = 10, DF = 15 cm; góc A = góc D = 70°. Nếu EF = 12 cm, tính BC.",
+    "options": [
+      {
+        "id": "A",
+        "text": "20 cm"
+      },
+      {
+        "id": "B",
+        "text": "8 cm"
+      },
+      {
+        "id": "C",
+        "text": "6 cm"
+      },
+      {
+        "id": "D",
+        "text": "7,2 cm"
+      }
+    ],
+    "answer_key": "D",
+    "hints": [
+      "Dùng c.g.c. rồi lập tỉ số BC/EF."
+    ],
+    "worked_solution": "AB/DE = AC/DF = 3/5, góc xen giữa bằng nhau nên BC = 12 × 3/5 = 7,2 cm.",
+    "skill_ids": [
+      "dong-dang-cgc"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHIX_B34_CANONICAL.md",
+      "blob": "6b846105e60a06f698f80b0a5f8d5f2a2b29c4a9",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G8_CHIX"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "D"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 34, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHIX-B34-P04",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Hai tam giác đồng dạng theo tỉ số 4/7. Đường phân giác trong tương ứng của tam giác lớn dài 14 cm. Đường phân giác của tam giác nhỏ dài bao nhiêu?",
+    "options": [
+      {
+        "id": "A",
+        "text": "6 cm"
+      },
+      {
+        "id": "B",
+        "text": "8 cm"
+      },
+      {
+        "id": "C",
+        "text": "24,5 cm"
+      },
+      {
+        "id": "D",
+        "text": "16 cm"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Độ dài phân giác tương ứng có cùng tỉ số k."
+    ],
+    "worked_solution": "14 × 4/7 = 8 cm.",
+    "skill_ids": [
+      "tinh-do-dai-dong-dang"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHIX_B34_CANONICAL.md",
+      "blob": "6b846105e60a06f698f80b0a5f8d5f2a2b29c4a9",
+      "heading": "§2.4",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G8_CHIX"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 34, mục 2.4; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHIX-B34-W01",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Trong tam giác ABC, AB = 12 cm, AC = 18 cm, BC = 20 cm. Lấy D thuộc AB với AD = 6 cm, E thuộc AC với AE = 4 cm. Chứng minh ADE đồng dạng ACB và tính DE.",
+    "answer_key": "ADE ∼ ACB; DE = 20/3 cm.",
+    "worked_solution": "AD/AC = 6/18 = 1/3, AE/AB = 4/12 = 1/3. Góc DAE = CAB (góc chung). Theo c.g.c., ADE ∼ ACB, suy ra DE/CB = 1/3, DE = 20/3 cm.",
+    "rubric": [
+      {
+        "criterion": "Chỉ đúng hai cặp cạnh tương ứng",
+        "points": 1
+      },
+      {
+        "criterion": "Chỉ ra góc xen giữa bằng nhau",
+        "points": 1
+      },
+      {
+        "criterion": "Kết luận đúng thứ tự ADE ∼ ACB theo c.g.c.",
+        "points": 1
+      },
+      {
+        "criterion": "Tính DE đúng",
+        "points": 1
+      }
+    ],
+    "total_points": 4,
+    "skill_ids": [
+      "dong-dang-cgc"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHIX_B34_CANONICAL.md",
+      "blob": "6b846105e60a06f698f80b0a5f8d5f2a2b29c4a9",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G8_CHIX"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 34, mục 2.2; tự đối chiếu từng bước theo rubric."
+  },
+  {
+    "item_id": "THCS-G8-CHIX-B35-C01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Tam giác vuông có hai cạnh góc vuông 9 cm và 40 cm. Cạnh huyền dài bao nhiêu?",
+    "options": [
+      {
+        "id": "A",
+        "text": "49 cm"
+      },
+      {
+        "id": "B",
+        "text": "31 cm"
+      },
+      {
+        "id": "C",
+        "text": "41 cm"
+      },
+      {
+        "id": "D",
+        "text": "1681 cm"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Tính căn của tổng bình phương."
+    ],
+    "worked_solution": "Cạnh huyền = √(81 + 1600) = 41 cm.",
+    "skill_ids": [
+      "pythagore"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHIX_B35_CANONICAL.md",
+      "blob": "a1ee13cc5b9c6df47cac34a67fa8fa52adfd118c",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G8_CHIX"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 35, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHIX-B35-C02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Cạnh huyền dài 25 cm, một cạnh góc vuông dài 7 cm. Tính cạnh góc vuông còn lại.",
+    "options": [
+      {
+        "id": "A",
+        "text": "18 cm"
+      },
+      {
+        "id": "B",
+        "text": "24 cm"
+      },
+      {
+        "id": "C",
+        "text": "32 cm"
+      },
+      {
+        "id": "D",
+        "text": "576 cm"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Lấy căn hiệu hai bình phương."
+    ],
+    "worked_solution": "√(625 − 49) = 24 cm.",
+    "skill_ids": [
+      "pythagore"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHIX_B35_CANONICAL.md",
+      "blob": "a1ee13cc5b9c6df47cac34a67fa8fa52adfd118c",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G8_CHIX"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 35, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHIX-B35-P01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Tam giác có cạnh 10 cm, 24 cm và 26 cm. Kết luận nào đúng?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Vuông tại đỉnh đối diện cạnh 10"
+      },
+      {
+        "id": "B",
+        "text": "Không phải tam giác"
+      },
+      {
+        "id": "C",
+        "text": "Không vuông"
+      },
+      {
+        "id": "D",
+        "text": "Vuông tại đỉnh đối diện cạnh 26"
+      }
+    ],
+    "answer_key": "D",
+    "hints": [
+      "Chọn cạnh dài nhất và kiểm tra bình phương."
+    ],
+    "worked_solution": "10 + 24 > 26; 10² + 24² = 26², nên vuông tại đỉnh đối diện cạnh 26.",
+    "skill_ids": [
+      "pythagore-dao"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHIX_B35_CANONICAL.md",
+      "blob": "a1ee13cc5b9c6df47cac34a67fa8fa52adfd118c",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G8_CHIX"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "D"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 35, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHIX-B35-P02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Hình chữ nhật có chiều dài 16 m và chiều rộng 12 m. Tính độ dài đường chéo.",
+    "options": [
+      {
+        "id": "A",
+        "text": "20 m"
+      },
+      {
+        "id": "B",
+        "text": "28 m"
+      },
+      {
+        "id": "C",
+        "text": "14 m"
+      },
+      {
+        "id": "D",
+        "text": "400 m"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "Đường chéo là cạnh huyền."
+    ],
+    "worked_solution": "√(16² + 12²) = 20 m.",
+    "skill_ids": [
+      "pythagore"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHIX_B35_CANONICAL.md",
+      "blob": "a1ee13cc5b9c6df47cac34a67fa8fa52adfd118c",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G8_CHIX"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 35, mục 2.3; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHIX-B35-P03",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Tam giác vuông có hai cạnh góc vuông 5 cm và 12 cm. Đường cao đến cạnh huyền dài bao nhiêu?",
+    "options": [
+      {
+        "id": "A",
+        "text": "60 cm"
+      },
+      {
+        "id": "B",
+        "text": "13/60 cm"
+      },
+      {
+        "id": "C",
+        "text": "60/13 cm"
+      },
+      {
+        "id": "D",
+        "text": "30/13 cm"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Tính cạnh huyền và dùng hai công thức diện tích."
+    ],
+    "worked_solution": "Cạnh huyền 13 cm; h = 5 × 12/13 = 60/13 cm.",
+    "skill_ids": [
+      "pythagore"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHIX_B35_CANONICAL.md",
+      "blob": "a1ee13cc5b9c6df47cac34a67fa8fa52adfd118c",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G8_CHIX"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 35, mục 2.3; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHIX-B35-P04",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "AH vuông góc với đường thẳng chứa B, C, AH = 12 cm, HB = 5 cm, HC = 9 cm. So sánh AB và AC.",
+    "options": [
+      {
+        "id": "A",
+        "text": "AB > AC"
+      },
+      {
+        "id": "B",
+        "text": "AB < AC"
+      },
+      {
+        "id": "C",
+        "text": "AB = AC"
+      },
+      {
+        "id": "D",
+        "text": "Không xác định được"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Cùng AH, so sánh HB và HC."
+    ],
+    "worked_solution": "AB² = 144 + 25 = 169; AC² = 144 + 81 = 225; AB = 13 < 15 = AC.",
+    "skill_ids": [
+      "pythagore"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHIX_B35_CANONICAL.md",
+      "blob": "a1ee13cc5b9c6df47cac34a67fa8fa52adfd118c",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G8_CHIX"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 35, mục 2.3; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHIX-B35-W01",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Một sân hình chữ nhật có chiều dài 30 m, chiều rộng 16 m. Tính đường chéo; nếu đi dọc hai cạnh thay vì đường chéo thì đi thêm bao nhiêu mét?",
+    "answer_key": "34 m; thêm 12 m.",
+    "worked_solution": "Hai cạnh vuông góc. Đường chéo = √(30² + 16²) = 34 m. Đi dọc hai cạnh dài 46 m, hơn 46 − 34 = 12 m.",
+    "rubric": [
+      {
+        "criterion": "Nhận diện tam giác vuông và cạnh huyền",
+        "points": 1
+      },
+      {
+        "criterion": "Áp dụng đúng Pythagore",
+        "points": 1
+      },
+      {
+        "criterion": "Tính đường chéo 34 m",
+        "points": 1
+      },
+      {
+        "criterion": "Tính chênh lệch 12 m",
+        "points": 1
+      }
+    ],
+    "total_points": 4,
+    "skill_ids": [
+      "pythagore"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHIX_B35_CANONICAL.md",
+      "blob": "a1ee13cc5b9c6df47cac34a67fa8fa52adfd118c",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G8_CHIX"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 35, mục 2.3; tự đối chiếu từng bước theo rubric."
+  },
+  {
+    "item_id": "THCS-G8-CHIX-B36-C01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Hai tam giác vuông có một cặp góc nhọn bằng 28°. Kết luận nào đúng?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Luôn bằng nhau"
+      },
+      {
+        "id": "B",
+        "text": "Đồng dạng theo g.g."
+      },
+      {
+        "id": "C",
+        "text": "Chỉ đồng dạng nếu bằng cạnh huyền"
+      },
+      {
+        "id": "D",
+        "text": "Chưa đủ điều kiện"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Hai góc vuông đã bằng nhau."
+    ],
+    "worked_solution": "Có hai cặp góc bằng nhau: 90° và 28°. Dùng g.g.",
+    "skill_ids": [
+      "dong-dang-gg"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHIX_B36_CANONICAL.md",
+      "blob": "ea16fd84c292472ddcdada1c5c176320ca2400a2",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G8_CHIX"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 36, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHIX-B36-C02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Hai tam giác vuông có cạnh góc vuông lần lượt 5, 7 cm và 10, 14 cm. Tỉ số tam giác thứ nhất với thứ hai là bao nhiêu?",
+    "options": [
+      {
+        "id": "A",
+        "text": "2"
+      },
+      {
+        "id": "B",
+        "text": "5/14"
+      },
+      {
+        "id": "C",
+        "text": "1/4"
+      },
+      {
+        "id": "D",
+        "text": "1/2"
+      }
+    ],
+    "answer_key": "D",
+    "hints": [
+      "Hai cặp cạnh góc vuông tỉ lệ."
+    ],
+    "worked_solution": "5/10 = 7/14 = 1/2; góc xen giữa đều 90°.",
+    "skill_ids": [
+      "dong-dang-cgc"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHIX_B36_CANONICAL.md",
+      "blob": "ea16fd84c292472ddcdada1c5c176320ca2400a2",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G8_CHIX"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "D"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 36, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHIX-B36-C03",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Hai tam giác vuông có cạnh huyền lần lượt 15 cm và 25 cm, một cạnh góc vuông lần lượt 9 cm và 15 cm. Chúng có đồng dạng không?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Có, tỉ số 3/5"
+      },
+      {
+        "id": "B",
+        "text": "Có, tỉ số 5/3 (thứ nhất với thứ hai)"
+      },
+      {
+        "id": "C",
+        "text": "Không, vì cạnh huyền khác nhau"
+      },
+      {
+        "id": "D",
+        "text": "Không, vì chưa biết góc nhọn"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "So tỉ số cạnh huyền với tỉ số cạnh góc vuông."
+    ],
+    "worked_solution": "15/25 = 9/15 = 3/5, đủ điều kiện cạnh huyền – cạnh góc vuông.",
+    "skill_ids": [
+      "tinh-do-dai-dong-dang"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHIX_B36_CANONICAL.md",
+      "blob": "ea16fd84c292472ddcdada1c5c176320ca2400a2",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G8_CHIX"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 36, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHIX-B36-P01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "ABC vuông tại A, AH vuông góc BC. Kí hiệu nào đúng?",
+    "options": [
+      {
+        "id": "A",
+        "text": "ABC ∼ HAB"
+      },
+      {
+        "id": "B",
+        "text": "ABC ∼ HBA"
+      },
+      {
+        "id": "C",
+        "text": "ABC ∼ ABH"
+      },
+      {
+        "id": "D",
+        "text": "ABC ∼ BHA"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "A tương ứng H, góc B chung."
+    ],
+    "worked_solution": "Đỉnh A ↔ H, B ↔ B, C ↔ A. Vậy ABC ∼ HBA.",
+    "skill_ids": [
+      "thu-tu-tuong-ung"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHIX_B36_CANONICAL.md",
+      "blob": "ea16fd84c292472ddcdada1c5c176320ca2400a2",
+      "heading": "§2.4",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G8_CHIX"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 36, mục 2.4; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHIX-B36-P02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "ABC vuông tại A, đường cao AH. BH = 9 cm, CH = 16 cm. Tính AH.",
+    "options": [
+      {
+        "id": "A",
+        "text": "25 cm"
+      },
+      {
+        "id": "B",
+        "text": "144 cm"
+      },
+      {
+        "id": "C",
+        "text": "12 cm"
+      },
+      {
+        "id": "D",
+        "text": "7 cm"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Suy từ hai tam giác nhỏ đồng dạng: AH² = BH × CH."
+    ],
+    "worked_solution": "AH² = 9 × 16 = 144, AH = 12 cm.",
+    "skill_ids": [
+      "tinh-do-dai-dong-dang"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHIX_B36_CANONICAL.md",
+      "blob": "ea16fd84c292472ddcdada1c5c176320ca2400a2",
+      "heading": "§2.4",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G8_CHIX"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 36, mục 2.4; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHIX-B36-P03",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Hai tam giác đồng dạng theo tỉ số 2/5. Diện tích tam giác lớn bằng 125 cm². Diện tích tam giác nhỏ bằng bao nhiêu?",
+    "options": [
+      {
+        "id": "A",
+        "text": "50 cm²"
+      },
+      {
+        "id": "B",
+        "text": "25 cm²"
+      },
+      {
+        "id": "C",
+        "text": "312,5 cm²"
+      },
+      {
+        "id": "D",
+        "text": "20 cm²"
+      }
+    ],
+    "answer_key": "D",
+    "hints": [
+      "Tỉ số diện tích là bình phương tỉ số cạnh."
+    ],
+    "worked_solution": "125 × (2/5)² = 20 cm².",
+    "skill_ids": [
+      "tinh-do-dai-dong-dang"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHIX_B36_CANONICAL.md",
+      "blob": "ea16fd84c292472ddcdada1c5c176320ca2400a2",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G8_CHIX"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "D"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 36, mục 2.3; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHIX-B36-P04",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Một cọc cao 1,8 m có bóng dài 2,4 m. Cùng lúc, một cây thẳng đứng có bóng dài 10 m trên mặt đất phẳng. Chiều cao cây bằng bao nhiêu?",
+    "options": [
+      {
+        "id": "A",
+        "text": "7,5 m"
+      },
+      {
+        "id": "B",
+        "text": "13,33 m"
+      },
+      {
+        "id": "C",
+        "text": "10 m"
+      },
+      {
+        "id": "D",
+        "text": "4,32 m"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "Tia nắng song song; hai tam giác vuông đồng dạng."
+    ],
+    "worked_solution": "h/10 = 1,8/2,4 = 3/4, h = 7,5 m.",
+    "skill_ids": [
+      "tinh-do-dai-dong-dang"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHIX_B36_CANONICAL.md",
+      "blob": "ea16fd84c292472ddcdada1c5c176320ca2400a2",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G8_CHIX"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 36, mục 2.3; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHIX-B36-W01",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Tam giác ABC vuông tại A, đường cao AH. Biết BH = 16 cm, CH = 9 cm. Chứng minh AHB đồng dạng CHA; suy ra AH² = BH·CH. Tính AH, AB và AC.",
+    "answer_key": "AHB ∼ CHA; AH = 12 cm; AB = 20 cm; AC = 15 cm.",
+    "worked_solution": "Hai góc tại H vuông; góc ABH bằng góc CAH vì cùng phụ với góc ACB. Suy ra AHB ∼ CHA theo g.g., nên AH/CH = BH/AH. AH² = BH·CH = 144, AH = 12. BC = 25. Từ ABC ∼ HBA và ABC ∼ HAC, AB² = BH·BC = 400, AC² = CH·BC = 225. Vậy AB = 20, AC = 15 cm.",
+    "rubric": [
+      {
+        "criterion": "Chứng minh đúng hai cặp góc",
+        "points": 1
+      },
+      {
+        "criterion": "Viết đúng kí hiệu AHB ∼ CHA và tỉ số",
+        "points": 1
+      },
+      {
+        "criterion": "Tính AH đúng",
+        "points": 1
+      },
+      {
+        "criterion": "Tính AB, AC đúng và ghi đơn vị",
+        "points": 1
+      }
+    ],
+    "total_points": 4,
+    "skill_ids": [
+      "tinh-do-dai-dong-dang"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHIX_B36_CANONICAL.md",
+      "blob": "ea16fd84c292472ddcdada1c5c176320ca2400a2",
+      "heading": "§2.4",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G8_CHIX"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 36, mục 2.4; tự đối chiếu từng bước theo rubric."
+  },
+  {
+    "item_id": "THCS-G8-CHIX-B37-C01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Hình đồng dạng phối cảnh tâm O, tỉ số 3. Điểm M cách O 4 cm. Ảnh M′ nằm ở đâu?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Trên tia OM, OM′ = 12 cm"
+      },
+      {
+        "id": "B",
+        "text": "Trên tia đối OM, OM′ = 12 cm"
+      },
+      {
+        "id": "C",
+        "text": "Trên tia OM, OM′ = 4/3 cm"
+      },
+      {
+        "id": "D",
+        "text": "Bất kì điểm nào cách O 12 cm"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "Ảnh nằm trên cùng tia và có khoảng cách nhân k."
+    ],
+    "worked_solution": "OM′ = 3 × 4 = 12 cm, trên tia OM.",
+    "skill_ids": [
+      "hinh-dong-dang"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHIX_B37_CANONICAL.md",
+      "blob": "ca4202c1d3983ba7254e3f2b4e191e42aaef7c8c",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G8_CHIX"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 37, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHIX-B37-C02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Cặp hình nào luôn đồng dạng?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Hai hình chữ nhật bất kì"
+      },
+      {
+        "id": "B",
+        "text": "Hai hình thoi bất kì"
+      },
+      {
+        "id": "C",
+        "text": "Hai hình vuông bất kì"
+      },
+      {
+        "id": "D",
+        "text": "Hai tam giác vuông bất kì"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Cần giữ hình dạng, không chỉ một đặc điểm."
+    ],
+    "worked_solution": "Hai hình vuông có góc bằng nhau, các cạnh tương ứng luôn tỉ lệ.",
+    "skill_ids": [
+      "nhan-biet-dong-dang"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHIX_B37_CANONICAL.md",
+      "blob": "ca4202c1d3983ba7254e3f2b4e191e42aaef7c8c",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G8_CHIX"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 37, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHIX-B37-P01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Phóng to một tam giác tâm O theo tỉ số 5/2. Một cạnh ban đầu dài 8 cm. Cạnh ảnh dài bao nhiêu?",
+    "options": [
+      {
+        "id": "A",
+        "text": "3,2 cm"
+      },
+      {
+        "id": "B",
+        "text": "20 cm"
+      },
+      {
+        "id": "C",
+        "text": "10 cm"
+      },
+      {
+        "id": "D",
+        "text": "40 cm"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Nhân độ dài với k."
+    ],
+    "worked_solution": "8 × 5/2 = 20 cm.",
+    "skill_ids": [
+      "hinh-dong-dang"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHIX_B37_CANONICAL.md",
+      "blob": "ca4202c1d3983ba7254e3f2b4e191e42aaef7c8c",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G8_CHIX"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 37, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHIX-B37-P02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Hình chữ nhật 4 × 7 cm đồng dạng với hình chữ nhật nào?",
+    "options": [
+      {
+        "id": "A",
+        "text": "6 × 10 cm"
+      },
+      {
+        "id": "B",
+        "text": "8 × 12 cm"
+      },
+      {
+        "id": "C",
+        "text": "7 × 10 cm"
+      },
+      {
+        "id": "D",
+        "text": "14 × 8 cm"
+      }
+    ],
+    "answer_key": "D",
+    "hints": [
+      "So tỉ số cạnh dài/cạnh ngắn."
+    ],
+    "worked_solution": "14/8 = 7/4, nên hai hình đồng dạng.",
+    "skill_ids": [
+      "hinh-dong-dang"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHIX_B37_CANONICAL.md",
+      "blob": "ca4202c1d3983ba7254e3f2b4e191e42aaef7c8c",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G8_CHIX"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "D"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 37, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHIX-B37-P03",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Bản vẽ tỉ lệ 1:500, đoạn thẳng dài 6,4 cm. Độ dài thực bằng bao nhiêu?",
+    "options": [
+      {
+        "id": "A",
+        "text": "3,2 m"
+      },
+      {
+        "id": "B",
+        "text": "320 m"
+      },
+      {
+        "id": "C",
+        "text": "32 m"
+      },
+      {
+        "id": "D",
+        "text": "0,0128 m"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Nhân 500 rồi đổi cm sang m."
+    ],
+    "worked_solution": "6,4 × 500 = 3200 cm = 32 m.",
+    "skill_ids": [
+      "hinh-dong-dang"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHIX_B37_CANONICAL.md",
+      "blob": "ca4202c1d3983ba7254e3f2b4e191e42aaef7c8c",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G8_CHIX"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 37, mục 2.3; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHIX-B37-P04",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Phóng to tam giác ABC tâm A, tỉ số 2. Điều nào đúng?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A′ = A; B′C′ = 2BC"
+      },
+      {
+        "id": "B",
+        "text": "A′ khác A và nằm trên tia AB"
+      },
+      {
+        "id": "C",
+        "text": "B′C′ = BC"
+      },
+      {
+        "id": "D",
+        "text": "B′ và C′ nằm trên tia đối của AB và AC"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "Tâm phối cảnh được giữ nguyên."
+    ],
+    "worked_solution": "A′ = A; mọi đoạn tương ứng có độ dài gấp 2.",
+    "skill_ids": [
+      "hinh-dong-dang"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHIX_B37_CANONICAL.md",
+      "blob": "ca4202c1d3983ba7254e3f2b4e191e42aaef7c8c",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G8_CHIX"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 37, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHIX-B37-W01",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Cho tam giác ABC có các cạnh 4, 5, 6 cm và O là điểm nằm ngoài tam giác. Mô tả cách dựng tam giác A′B′C′ đồng dạng phối cảnh với ABC tâm O, tỉ số 3/2; tính chu vi ảnh.",
+    "answer_key": "Dựng trên các tia OA, OB, OC với khoảng cách nhân 3/2; chu vi 22,5 cm.",
+    "worked_solution": "Vẽ tia OA, OB, OC. Lấy A′, B′, C′ trên đúng các tia sao cho OA′ = 3OA/2, OB′ = 3OB/2, OC′ = 3OC/2. Nối A′B′C′. Các cạnh ảnh là 6; 7,5; 9 cm. Chu vi = 22,5 cm.",
+    "rubric": [
+      {
+        "criterion": "Dựng đúng ba tia qua O",
+        "points": 1
+      },
+      {
+        "criterion": "Xác định đúng điểm ảnh với tỉ số 3/2",
+        "points": 1
+      },
+      {
+        "criterion": "Nối điểm và nêu được hình ảnh",
+        "points": 1
+      },
+      {
+        "criterion": "Tính đúng chu vi",
+        "points": 1
+      }
+    ],
+    "total_points": 4,
+    "skill_ids": [
+      "hinh-dong-dang"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHIX_B37_CANONICAL.md",
+      "blob": "ca4202c1d3983ba7254e3f2b4e191e42aaef7c8c",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G8_CHIX"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 37, mục 2.1; tự đối chiếu từng bước theo rubric."
+  }
+]
