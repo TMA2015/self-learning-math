@@ -1,0 +1,608 @@
+[
+  {
+    "collection": "SGK:G8:CHVII:B25:CORE",
+    "role": "SGK_CORE",
+    "order": 1,
+    "item_id": "THCS-G8-CHVII-B25-C01",
+    "skill_id": "pt-bac-nhat"
+  },
+  {
+    "collection": "SGK:G8:CHVII:B25:CORE",
+    "role": "SGK_CORE",
+    "order": 2,
+    "item_id": "THCS-G8-CHVII-B25-C02",
+    "skill_id": "nghiem-phuong-trinh"
+  },
+  {
+    "collection": "SGK:G8:CHVII:B25:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 1,
+    "item_id": "THCS-G8-CHVII-B25-P01",
+    "skill_id": "bien-doi-pt-nhieu-buoc"
+  },
+  {
+    "collection": "SGK:G8:CHVII:B25:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 2,
+    "item_id": "THCS-G8-CHVII-B25-P02",
+    "skill_id": "bien-doi-pt-nhieu-buoc"
+  },
+  {
+    "collection": "SGK:G8:CHVII:B25:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 3,
+    "item_id": "THCS-G8-CHVII-B25-P03",
+    "skill_id": "bien-doi-pt-nhieu-buoc"
+  },
+  {
+    "collection": "SGK:G8:CHVII:B25:WRITTEN",
+    "role": "SGK_WRITTEN",
+    "order": 1,
+    "item_id": "THCS-G8-CHVII-B25-W01",
+    "skill_id": "bien-doi-pt-nhieu-buoc"
+  },
+  {
+    "collection": "SGK:G8:CHVII:B26:CORE",
+    "role": "SGK_CORE",
+    "order": 1,
+    "item_id": "THCS-G8-CHVII-B26-C01",
+    "skill_id": "lap-phuong-trinh"
+  },
+  {
+    "collection": "SGK:G8:CHVII:B26:CORE",
+    "role": "SGK_CORE",
+    "order": 2,
+    "item_id": "THCS-G8-CHVII-B26-C02",
+    "skill_id": "lap-phuong-trinh"
+  },
+  {
+    "collection": "SGK:G8:CHVII:B26:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 1,
+    "item_id": "THCS-G8-CHVII-B26-P01",
+    "skill_id": "lap-phuong-trinh"
+  },
+  {
+    "collection": "SGK:G8:CHVII:B26:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 2,
+    "item_id": "THCS-G8-CHVII-B26-P02",
+    "skill_id": "lap-phuong-trinh"
+  },
+  {
+    "collection": "SGK:G8:CHVII:B26:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 3,
+    "item_id": "THCS-G8-CHVII-B26-P03",
+    "skill_id": "lap-phuong-trinh"
+  },
+  {
+    "collection": "SGK:G8:CHVII:B26:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 4,
+    "item_id": "THCS-G8-CHVII-B26-P04",
+    "skill_id": "lap-phuong-trinh"
+  },
+  {
+    "collection": "SGK:G8:CHVII:B26:WRITTEN",
+    "role": "SGK_WRITTEN",
+    "order": 1,
+    "item_id": "THCS-G8-CHVII-B26-W01",
+    "skill_id": "lap-phuong-trinh"
+  },
+  {
+    "collection": "SGK:G8:CHVII:B26:WRITTEN",
+    "role": "SGK_WRITTEN",
+    "order": 2,
+    "item_id": "THCS-G8-CHVII-B26-W02",
+    "skill_id": "lap-phuong-trinh"
+  },
+  {
+    "collection": "SGK:G8:CHVII:B27:CORE",
+    "role": "SGK_CORE",
+    "order": 1,
+    "item_id": "THCS-G8-CHVII-B27-C01",
+    "skill_id": "khai-niem-ham-so"
+  },
+  {
+    "collection": "SGK:G8:CHVII:B27:CORE",
+    "role": "SGK_CORE",
+    "order": 2,
+    "item_id": "THCS-G8-CHVII-B27-C02",
+    "skill_id": "toa-do-diem"
+  },
+  {
+    "collection": "SGK:G8:CHVII:B27:CORE",
+    "role": "SGK_CORE",
+    "order": 3,
+    "item_id": "THCS-G8-CHVII-B27-C03",
+    "skill_id": "toa-do-diem"
+  },
+  {
+    "collection": "SGK:G8:CHVII:B27:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 1,
+    "item_id": "THCS-G8-CHVII-B27-P01",
+    "skill_id": "tinh-gia-tri-ham"
+  },
+  {
+    "collection": "SGK:G8:CHVII:B27:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 2,
+    "item_id": "THCS-G8-CHVII-B27-P02",
+    "skill_id": "diem-thuoc-do-thi"
+  },
+  {
+    "collection": "SGK:G8:CHVII:B27:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 3,
+    "item_id": "THCS-G8-CHVII-B27-P03",
+    "skill_id": "bang-gia-tri"
+  },
+  {
+    "collection": "SGK:G8:CHVII:B27:WRITTEN",
+    "role": "SGK_WRITTEN",
+    "order": 1,
+    "item_id": "THCS-G8-CHVII-B27-W01",
+    "skill_id": "bang-gia-tri"
+  },
+  {
+    "collection": "SGK:G8:CHVII:B28:CORE",
+    "role": "SGK_CORE",
+    "order": 1,
+    "item_id": "THCS-G8-CHVII-B28-C01",
+    "skill_id": "nhan-biet-ham-bac-nhat"
+  },
+  {
+    "collection": "SGK:G8:CHVII:B28:CORE",
+    "role": "SGK_CORE",
+    "order": 2,
+    "item_id": "THCS-G8-CHVII-B28-C02",
+    "skill_id": "tung-do-goc"
+  },
+  {
+    "collection": "SGK:G8:CHVII:B28:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 1,
+    "item_id": "THCS-G8-CHVII-B28-P01",
+    "skill_id": "ve-do-thi-ham-bac-nhat"
+  },
+  {
+    "collection": "SGK:G8:CHVII:B28:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 2,
+    "item_id": "THCS-G8-CHVII-B28-P02",
+    "skill_id": "ve-do-thi-ham-bac-nhat"
+  },
+  {
+    "collection": "SGK:G8:CHVII:B28:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 3,
+    "item_id": "THCS-G8-CHVII-B28-P03",
+    "skill_id": "nhan-biet-ham-bac-nhat"
+  },
+  {
+    "collection": "SGK:G8:CHVII:B28:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 4,
+    "item_id": "THCS-G8-CHVII-B28-P04",
+    "skill_id": "tinh-gia-tri-ham"
+  },
+  {
+    "collection": "SGK:G8:CHVII:B28:WRITTEN",
+    "role": "SGK_WRITTEN",
+    "order": 1,
+    "item_id": "THCS-G8-CHVII-B28-W01",
+    "skill_id": "ve-do-thi-ham-bac-nhat"
+  },
+  {
+    "collection": "SGK:G8:CHVII:B29:CORE",
+    "role": "SGK_CORE",
+    "order": 1,
+    "item_id": "THCS-G8-CHVII-B29-C01",
+    "skill_id": "he-so-goc"
+  },
+  {
+    "collection": "SGK:G8:CHVII:B29:CORE",
+    "role": "SGK_CORE",
+    "order": 2,
+    "item_id": "THCS-G8-CHVII-B29-C02",
+    "skill_id": "he-so-goc"
+  },
+  {
+    "collection": "SGK:G8:CHVII:B29:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 1,
+    "item_id": "THCS-G8-CHVII-B29-P01",
+    "skill_id": "vi-tri-hai-duong-thang"
+  },
+  {
+    "collection": "SGK:G8:CHVII:B29:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 2,
+    "item_id": "THCS-G8-CHVII-B29-P02",
+    "skill_id": "vi-tri-hai-duong-thang"
+  },
+  {
+    "collection": "SGK:G8:CHVII:B29:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 3,
+    "item_id": "THCS-G8-CHVII-B29-P03",
+    "skill_id": "vi-tri-hai-duong-thang"
+  },
+  {
+    "collection": "SGK:G8:CHVII:B29:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 4,
+    "item_id": "THCS-G8-CHVII-B29-P04",
+    "skill_id": "giao-diem-do-thi"
+  },
+  {
+    "collection": "SGK:G8:CHVII:B29:WRITTEN",
+    "role": "SGK_WRITTEN",
+    "order": 1,
+    "item_id": "THCS-G8-CHVII-B29-W01",
+    "skill_id": "vi-tri-hai-duong-thang"
+  },
+  {
+    "collection": "SGK:G8:CHVII:B29:WRITTEN",
+    "role": "SGK_WRITTEN",
+    "order": 2,
+    "item_id": "THCS-G8-CHVII-B29-W02",
+    "skill_id": "he-so-goc"
+  },
+  {
+    "collection": "SGK:G8:CHVII:B25:CORE",
+    "role": "SGK_CORE",
+    "order": 3,
+    "item_id": "EQ08MICRO_001",
+    "skill_id": "nghiem-phuong-trinh",
+    "source_ref": {
+      "path": "docs/assets/data/practice/08-phuong-trinh-bat-phuong-trinh-micro-v1.json",
+      "blob": "f2800e5f3e5823e29ae903438fcf4917b358dce1"
+    }
+  },
+  {
+    "collection": "SGK:G8:CHVII:B25:CORE",
+    "role": "SGK_CORE",
+    "order": 4,
+    "item_id": "EQ08MICRO_002",
+    "skill_id": "pt-bac-nhat",
+    "source_ref": {
+      "path": "docs/assets/data/practice/08-phuong-trinh-bat-phuong-trinh-micro-v1.json",
+      "blob": "f2800e5f3e5823e29ae903438fcf4917b358dce1"
+    }
+  },
+  {
+    "collection": "SGK:G8:CHVII:B25:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 4,
+    "item_id": "EQ08MICRO_003",
+    "skill_id": "bien-doi-pt-nhieu-buoc",
+    "source_ref": {
+      "path": "docs/assets/data/practice/08-phuong-trinh-bat-phuong-trinh-micro-v1.json",
+      "blob": "f2800e5f3e5823e29ae903438fcf4917b358dce1"
+    }
+  },
+  {
+    "collection": "SGK:G8:CHVII:B26:CORE",
+    "role": "SGK_CORE",
+    "order": 3,
+    "item_id": "EQ08MICRO_013",
+    "skill_id": "lap-phuong-trinh",
+    "source_ref": {
+      "path": "docs/assets/data/practice/08-phuong-trinh-bat-phuong-trinh-micro-v1.json",
+      "blob": "f2800e5f3e5823e29ae903438fcf4917b358dce1"
+    }
+  },
+  {
+    "collection": "SGK:G8:CHVII:B26:CORE",
+    "role": "SGK_CORE",
+    "order": 4,
+    "item_id": "EQ08MICRO_014",
+    "skill_id": "lap-phuong-trinh",
+    "source_ref": {
+      "path": "docs/assets/data/practice/08-phuong-trinh-bat-phuong-trinh-micro-v1.json",
+      "blob": "f2800e5f3e5823e29ae903438fcf4917b358dce1"
+    }
+  },
+  {
+    "collection": "SGK:G8:CHVII:B26:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 5,
+    "item_id": "EQ08MICRO_015",
+    "skill_id": "lap-phuong-trinh",
+    "source_ref": {
+      "path": "docs/assets/data/practice/08-phuong-trinh-bat-phuong-trinh-micro-v1.json",
+      "blob": "f2800e5f3e5823e29ae903438fcf4917b358dce1"
+    }
+  },
+  {
+    "collection": "SGK:G8:CHVII:B27:CORE",
+    "role": "SGK_CORE",
+    "order": 4,
+    "item_id": "FUN10MICRO_001",
+    "skill_id": "khai-niem-ham-so",
+    "source_ref": {
+      "path": "docs/assets/data/practice/10-ham-so-do-thi-micro-v1.json",
+      "blob": "5ed48b26af58f0104d18b2a1d04210773fb38434"
+    }
+  },
+  {
+    "collection": "SGK:G8:CHVII:B27:CORE",
+    "role": "SGK_CORE",
+    "order": 5,
+    "item_id": "FUN10MICRO_002",
+    "skill_id": "tinh-gia-tri-ham",
+    "source_ref": {
+      "path": "docs/assets/data/practice/10-ham-so-do-thi-micro-v1.json",
+      "blob": "5ed48b26af58f0104d18b2a1d04210773fb38434"
+    }
+  },
+  {
+    "collection": "SGK:G8:CHVII:B27:CORE",
+    "role": "SGK_CORE",
+    "order": 6,
+    "item_id": "FUN10MICRO_003",
+    "skill_id": "bang-gia-tri",
+    "source_ref": {
+      "path": "docs/assets/data/practice/10-ham-so-do-thi-micro-v1.json",
+      "blob": "5ed48b26af58f0104d18b2a1d04210773fb38434"
+    }
+  },
+  {
+    "collection": "SGK:G8:CHVII:B27:CORE",
+    "role": "SGK_CORE",
+    "order": 7,
+    "item_id": "FUN10MICRO_004",
+    "skill_id": "toa-do-diem",
+    "source_ref": {
+      "path": "docs/assets/data/practice/10-ham-so-do-thi-micro-v1.json",
+      "blob": "5ed48b26af58f0104d18b2a1d04210773fb38434"
+    }
+  },
+  {
+    "collection": "SGK:G8:CHVII:B27:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 4,
+    "item_id": "FUN10MICRO_005",
+    "skill_id": "diem-thuoc-do-thi",
+    "source_ref": {
+      "path": "docs/assets/data/practice/10-ham-so-do-thi-micro-v1.json",
+      "blob": "5ed48b26af58f0104d18b2a1d04210773fb38434"
+    }
+  },
+  {
+    "collection": "SGK:G8:CHVII:B27:CORE",
+    "role": "SGK_CORE",
+    "order": 8,
+    "item_id": "FUN10MICRO_006",
+    "skill_id": "toa-do-diem",
+    "source_ref": {
+      "path": "docs/assets/data/practice/10-ham-so-do-thi-micro-v1.json",
+      "blob": "5ed48b26af58f0104d18b2a1d04210773fb38434"
+    }
+  },
+  {
+    "collection": "SGK:G8:CHVII:B28:CORE",
+    "role": "SGK_CORE",
+    "order": 3,
+    "item_id": "FUN10MICRO_007",
+    "skill_id": "nhan-biet-ham-bac-nhat",
+    "source_ref": {
+      "path": "docs/assets/data/practice/10-ham-so-do-thi-micro-v1.json",
+      "blob": "5ed48b26af58f0104d18b2a1d04210773fb38434"
+    }
+  },
+  {
+    "collection": "SGK:G8:CHVII:B29:CORE",
+    "role": "SGK_CORE",
+    "order": 3,
+    "item_id": "FUN10MICRO_008",
+    "skill_id": "he-so-goc",
+    "source_ref": {
+      "path": "docs/assets/data/practice/10-ham-so-do-thi-micro-v1.json",
+      "blob": "5ed48b26af58f0104d18b2a1d04210773fb38434"
+    }
+  },
+  {
+    "collection": "SGK:G8:CHVII:B28:CORE",
+    "role": "SGK_CORE",
+    "order": 4,
+    "item_id": "FUN10MICRO_009",
+    "skill_id": "tung-do-goc",
+    "source_ref": {
+      "path": "docs/assets/data/practice/10-ham-so-do-thi-micro-v1.json",
+      "blob": "5ed48b26af58f0104d18b2a1d04210773fb38434"
+    }
+  },
+  {
+    "collection": "SGK:G8:CHVII:B28:CORE",
+    "role": "SGK_CORE",
+    "order": 5,
+    "item_id": "FUN10MICRO_011",
+    "skill_id": "ve-do-thi-ham-bac-nhat",
+    "source_ref": {
+      "path": "docs/assets/data/practice/10-ham-so-do-thi-micro-v1.json",
+      "blob": "5ed48b26af58f0104d18b2a1d04210773fb38434"
+    }
+  },
+  {
+    "collection": "SGK:G8:CHVII:B28:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 5,
+    "item_id": "FUN10MICRO_012",
+    "skill_id": "ve-do-thi-ham-bac-nhat",
+    "source_ref": {
+      "path": "docs/assets/data/practice/10-ham-so-do-thi-micro-v1.json",
+      "blob": "5ed48b26af58f0104d18b2a1d04210773fb38434"
+    }
+  },
+  {
+    "collection": "SGK:G8:CHVII:B25:FIRST_TRY",
+    "role": "SGK_FIRST_TRY",
+    "order": 1,
+    "item_id": "THCS-G8-CHVII-B25-C01",
+    "skill_id": "pt-bac-nhat"
+  },
+  {
+    "collection": "SGK:G8:CHVII:B26:FIRST_TRY",
+    "role": "SGK_FIRST_TRY",
+    "order": 1,
+    "item_id": "THCS-G8-CHVII-B26-C01",
+    "skill_id": "lap-phuong-trinh"
+  },
+  {
+    "collection": "SGK:G8:CHVII:B27:FIRST_TRY",
+    "role": "SGK_FIRST_TRY",
+    "order": 1,
+    "item_id": "THCS-G8-CHVII-B27-C01",
+    "skill_id": "khai-niem-ham-so"
+  },
+  {
+    "collection": "SGK:G8:CHVII:B28:FIRST_TRY",
+    "role": "SGK_FIRST_TRY",
+    "order": 1,
+    "item_id": "THCS-G8-CHVII-B28-C01",
+    "skill_id": "nhan-biet-ham-bac-nhat"
+  },
+  {
+    "collection": "SGK:G8:CHVII:B29:FIRST_TRY",
+    "role": "SGK_FIRST_TRY",
+    "order": 1,
+    "item_id": "THCS-G8-CHVII-B29-C01",
+    "skill_id": "he-so-goc"
+  },
+  {
+    "collection": "SGK:G8:CHVII:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 1,
+    "item_id": "THCS-G8-CHVII-B25-P02",
+    "skill_id": "bien-doi-pt-nhieu-buoc",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G8:CHVII:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 2,
+    "item_id": "THCS-G8-CHVII-B25-P03",
+    "skill_id": "bien-doi-pt-nhieu-buoc",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G8:CHVII:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 3,
+    "item_id": "THCS-G8-CHVII-B26-P02",
+    "skill_id": "lap-phuong-trinh",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G8:CHVII:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 4,
+    "item_id": "THCS-G8-CHVII-B26-P03",
+    "skill_id": "lap-phuong-trinh",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G8:CHVII:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 5,
+    "item_id": "THCS-G8-CHVII-B27-P01",
+    "skill_id": "tinh-gia-tri-ham",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G8:CHVII:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 6,
+    "item_id": "THCS-G8-CHVII-B27-P02",
+    "skill_id": "diem-thuoc-do-thi",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G8:CHVII:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 7,
+    "item_id": "THCS-G8-CHVII-B28-P02",
+    "skill_id": "ve-do-thi-ham-bac-nhat",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G8:CHVII:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 8,
+    "item_id": "THCS-G8-CHVII-B28-P03",
+    "skill_id": "nhan-biet-ham-bac-nhat",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G8:CHVII:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 9,
+    "item_id": "THCS-G8-CHVII-B29-P02",
+    "skill_id": "vi-tri-hai-duong-thang",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G8:CHVII:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 10,
+    "item_id": "THCS-G8-CHVII-B29-P03",
+    "skill_id": "vi-tri-hai-duong-thang",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G8:CHVII:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 11,
+    "item_id": "THCS-G8-CHVII-B29-P04",
+    "skill_id": "giao-diem-do-thi",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  }
+]

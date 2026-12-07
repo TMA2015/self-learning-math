@@ -1,0 +1,23 @@
+# Toán 8 · Chương VII — Author self-QA / source candidate
+
+- Issue #1190; kế thừa ChVI a638ab821244584216be591d572bfaa33df82cb9. Chỉ AUTHORING, chưa READY V2/RELEASE.
+- SGK KNTT tập 2: văn bản PDF https://thuvienhoclieu.com/wp-content/uploads/2023/02/thuvienhoclieu.com-SGK-Toan-8-KNTT-tap-2.pdf#page=29, trang in 27–58 (mục lục, định nghĩa, quy tắc, ví dụ truy xuất được). Screenshot 28,41,52 lỗi, chưa đọc SBT gốc. Ví dụ và câu mới tự biên soạn.
+- B25 phương trình/nghiệm, ax+b=0, quy tắc, biến đổi và khử mẫu số; B26 lập phương trình với điều kiện, đơn vị và kết luận thực tế; B27 hàm số, bảng, hệ trục, tọa độ và đồ thị; B28 hàm số bậc nhất, vẽ qua hai điểm và mô hình; B29 hệ số góc, góc với Ox, vị trí tương đối, tham số và giao điểm. Không đưa bất phương trình, PT tích/chứa ẩn ở mẫu, parabol, hệ PT vào kiến thức mới.
+
+## Tự kiểm
+
+- 5 bản thảo, 20 tab, 25 ví dụ, 5 Vận dụng giấy/Đối chiếu, 6 SVG riêng (14 lần dùng); 103 phép kiểm cấu trúc, giá trị, nghiệm và tọa độ/đường thẳng.
+- 29 INTERACTIVE + 7 Written mới; 17 ID CĐ08/CĐ10 tái sử dụng: 53 ID chính, 24 Core, 22 Practice, 7 Written; 5 First Try và 11 Self-check tham chiếu lại ID; 69 placements. Phân bố key mới A/B/C/D: 7/7/8/7. Không lấy FUN10MICRO_010 vì thuật ngữ đồng/nghịch biến không được đặt làm kiến thức bắt buộc; không lấy _013–015 (parabol); không đưa Core-Support CĐ24 thành Core lớp 8. Không sửa kho cũ.
+- 306 phép kiểm lúc tạo câu và placements (toán học/đáp án, khóa nguồn, key/rubric, ID, tham chiếu, self-check); kiểm lại 36 heading sau sửa 9 tham chiếu; kiểm chính xác 17 ID/skill/grade và source hash trong kho cũ; mỗi ID có đúng một placement chính. Đọc lại nghiệm, điều kiện, đơn vị, đồ thị và vị trí tương đối. Các skill vị trí/giao điểm ở B29 chỉ là placement học liệu, không kích hoạt taxonomy/runtime.
+- Written tự đối chiếu, không giả chấm; First Try là tham chiếu ứng viên theo cấu trúc cũ, không bắt buộc học trước; Self-check chỉ phản hồi sau nộp toàn lượt, không hint trước nộp. Chưa rà trùng ngữ nghĩa toàn kho, chưa render/browser/MathJax, chưa READY V2, không independent NotebookLM PASS; không sửa chương trước, kho CĐ, UI/runtime/scoring/Mastery/main; không merge/deploy.
+
+## Khóa nguồn
+- THCS_G8_CHVII_B25_CANONICAL.md: `6f11951898a1381e803f6642e57261b46874cf2d`
+- THCS_G8_CHVII_B26_CANONICAL.md: `fa3bfedb6b772a5f1d889e4b3d1e70c48a24fd37`
+- THCS_G8_CHVII_B27_CANONICAL.md: `44e3b47e7facd648817194e1a028a1663e984a48`
+- THCS_G8_CHVII_B28_CANONICAL.md: `ea0d85e2e0614f1c4d8264cd494dfa912d53ba31`
+- THCS_G8_CHVII_B29_CANONICAL.md: `0f539eb87bb7e7d39e12ddb0399d2490b0ee7b21`
+- THCS_G8_CHVII_ITEMS.json: `c81f57cff7b7d6caeedfe7f477ca7c9862593b4e`
+- THCS_G8_CHVII_PLACEMENTS.json: `2027946b007d1516e74eb0c5aaf1790fe8ae9eea`
+- CĐ08 docs/assets/data/practice/08-phuong-trinh-bat-phuong-trinh-micro-v1.json — `f2800e5f3e5823e29ae903438fcf4917b358dce1`; reuse EQ08MICRO_001–003,013–015.
+- CĐ10 docs/assets/data/practice/10-ham-so-do-thi-micro-v1.json — `5ed48b26af58f0104d18b2a1d04210773fb38434`; reuse FUN10MICRO_001–009,011–012.
