@@ -33,7 +33,7 @@
     "difficulty": "UNDERSTAND",
     "source": {
       "path": "prototypes/thcs/content-drafts/THCS_G7_CHIII_B08_CANONICAL.md",
-      "blob": "466c3f85cdaf64e3897e834b8e2794d483fedc62",
+      "blob": "35da871f8d2f2b9aac3d278c56ecdcbf0dba7387",
       "heading": "§2.1",
       "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHIII"
     },
@@ -82,7 +82,7 @@
     "difficulty": "APPLY",
     "source": {
       "path": "prototypes/thcs/content-drafts/THCS_G7_CHIII_B08_CANONICAL.md",
-      "blob": "466c3f85cdaf64e3897e834b8e2794d483fedc62",
+      "blob": "35da871f8d2f2b9aac3d278c56ecdcbf0dba7387",
       "heading": "§2.2",
       "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHIII"
     },
@@ -131,7 +131,7 @@
     "difficulty": "APPLY",
     "source": {
       "path": "prototypes/thcs/content-drafts/THCS_G7_CHIII_B08_CANONICAL.md",
-      "blob": "466c3f85cdaf64e3897e834b8e2794d483fedc62",
+      "blob": "35da871f8d2f2b9aac3d278c56ecdcbf0dba7387",
       "heading": "§2.3",
       "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHIII"
     },
@@ -180,7 +180,7 @@
     "difficulty": "APPLY",
     "source": {
       "path": "prototypes/thcs/content-drafts/THCS_G7_CHIII_B08_CANONICAL.md",
-      "blob": "466c3f85cdaf64e3897e834b8e2794d483fedc62",
+      "blob": "35da871f8d2f2b9aac3d278c56ecdcbf0dba7387",
       "heading": "§2.1",
       "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHIII"
     },
@@ -229,7 +229,7 @@
     "difficulty": "SYNTHESIS",
     "source": {
       "path": "prototypes/thcs/content-drafts/THCS_G7_CHIII_B08_CANONICAL.md",
-      "blob": "466c3f85cdaf64e3897e834b8e2794d483fedc62",
+      "blob": "35da871f8d2f2b9aac3d278c56ecdcbf0dba7387",
       "heading": "§2.1–2.3",
       "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHIII"
     },
@@ -274,7 +274,7 @@
     "difficulty": "UNDERSTAND",
     "source": {
       "path": "prototypes/thcs/content-drafts/THCS_G7_CHIII_B09_CANONICAL.md",
-      "blob": "514a9c8fb57bdbc86923c59a0e12bdccd4b99505",
+      "blob": "72a13cc8be8bb6f45fc8b6e028490364f2cd9400",
       "heading": "§2.1",
       "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHIII"
     },
@@ -323,7 +323,7 @@
     "difficulty": "APPLY",
     "source": {
       "path": "prototypes/thcs/content-drafts/THCS_G7_CHIII_B09_CANONICAL.md",
-      "blob": "514a9c8fb57bdbc86923c59a0e12bdccd4b99505",
+      "blob": "72a13cc8be8bb6f45fc8b6e028490364f2cd9400",
       "heading": "§2.2",
       "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHIII"
     },
@@ -340,7 +340,7 @@
   },
   {
     "item_id": "THCS-G7-CHIII-B09-P02",
-    "content_version": "1.0.0",
+    "content_version": "1.0.1",
     "exercise_type": "INTERACTIVE",
     "stem": "Hai góc trong cùng phía do c cắt hai đường phân biệt có số đo 117° và 63°. Kết luận nào đúng?",
     "options": [
@@ -365,14 +365,14 @@
     "hints": [
       "Tính tổng hai góc; dùng góc kề bù để tìm so le trong."
     ],
-    "worked_solution": "117° + 63° = 180°. Góc kề bù với 117° bằng 63° và so le trong với góc 63° kia, suy ra song song.",
+    "worked_solution": "117° + 63° = 180°. Góc trong còn lại kề bù với 117° bằng 63° và so le trong với góc 63° kia, suy ra song song.",
     "skill_ids": [
       "dau-hieu-song-song"
     ],
     "difficulty": "APPLY",
     "source": {
       "path": "prototypes/thcs/content-drafts/THCS_G7_CHIII_B09_CANONICAL.md",
-      "blob": "514a9c8fb57bdbc86923c59a0e12bdccd4b99505",
+      "blob": "72a13cc8be8bb6f45fc8b6e028490364f2cd9400",
       "heading": "§2.2",
       "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHIII"
     },
@@ -421,7 +421,7 @@
     "difficulty": "APPLY",
     "source": {
       "path": "prototypes/thcs/content-drafts/THCS_G7_CHIII_B09_CANONICAL.md",
-      "blob": "514a9c8fb57bdbc86923c59a0e12bdccd4b99505",
+      "blob": "72a13cc8be8bb6f45fc8b6e028490364f2cd9400",
       "heading": "§2.3",
       "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHIII"
     },
@@ -471,7 +471,7 @@
     "difficulty": "SYNTHESIS",
     "source": {
       "path": "prototypes/thcs/content-drafts/THCS_G7_CHIII_B09_CANONICAL.md",
-      "blob": "514a9c8fb57bdbc86923c59a0e12bdccd4b99505",
+      "blob": "72a13cc8be8bb6f45fc8b6e028490364f2cd9400",
       "heading": "§2.1–2.3",
       "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHIII"
     },
@@ -516,7 +516,7 @@
     "difficulty": "UNDERSTAND",
     "source": {
       "path": "prototypes/thcs/content-drafts/THCS_G7_CHIII_B10_CANONICAL.md",
-      "blob": "a1ffa00967908d416d5b08d238d8c5ba18705c75",
+      "blob": "9fc7ae7138f6a69dcc39e0ff19a95d5839dd8ea4",
       "heading": "§2.1",
       "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHIII"
     },
@@ -565,7 +565,7 @@
     "difficulty": "APPLY",
     "source": {
       "path": "prototypes/thcs/content-drafts/THCS_G7_CHIII_B10_CANONICAL.md",
-      "blob": "a1ffa00967908d416d5b08d238d8c5ba18705c75",
+      "blob": "9fc7ae7138f6a69dcc39e0ff19a95d5839dd8ea4",
       "heading": "§2.2",
       "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHIII"
     },
@@ -614,7 +614,7 @@
     "difficulty": "APPLY",
     "source": {
       "path": "prototypes/thcs/content-drafts/THCS_G7_CHIII_B10_CANONICAL.md",
-      "blob": "a1ffa00967908d416d5b08d238d8c5ba18705c75",
+      "blob": "9fc7ae7138f6a69dcc39e0ff19a95d5839dd8ea4",
       "heading": "§2.2",
       "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHIII"
     },
@@ -663,7 +663,7 @@
     "difficulty": "APPLY",
     "source": {
       "path": "prototypes/thcs/content-drafts/THCS_G7_CHIII_B10_CANONICAL.md",
-      "blob": "a1ffa00967908d416d5b08d238d8c5ba18705c75",
+      "blob": "9fc7ae7138f6a69dcc39e0ff19a95d5839dd8ea4",
       "heading": "§2.3",
       "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHIII"
     },
@@ -712,7 +712,7 @@
     "difficulty": "APPLY",
     "source": {
       "path": "prototypes/thcs/content-drafts/THCS_G7_CHIII_B10_CANONICAL.md",
-      "blob": "a1ffa00967908d416d5b08d238d8c5ba18705c75",
+      "blob": "9fc7ae7138f6a69dcc39e0ff19a95d5839dd8ea4",
       "heading": "§2.3",
       "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHIII"
     },
@@ -761,7 +761,7 @@
     "difficulty": "SYNTHESIS",
     "source": {
       "path": "prototypes/thcs/content-drafts/THCS_G7_CHIII_B10_CANONICAL.md",
-      "blob": "a1ffa00967908d416d5b08d238d8c5ba18705c75",
+      "blob": "9fc7ae7138f6a69dcc39e0ff19a95d5839dd8ea4",
       "heading": "§2.1–2.3",
       "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHIII"
     },
@@ -806,7 +806,7 @@
     "difficulty": "UNDERSTAND",
     "source": {
       "path": "prototypes/thcs/content-drafts/THCS_G7_CHIII_B11_CANONICAL.md",
-      "blob": "1398030d706a85e49259045e5b741d835f880f74",
+      "blob": "4953d015b32509c24a5b86a0d6aea62a979872f0",
       "heading": "§2.1",
       "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHIII"
     },
@@ -855,7 +855,7 @@
     "difficulty": "APPLY",
     "source": {
       "path": "prototypes/thcs/content-drafts/THCS_G7_CHIII_B11_CANONICAL.md",
-      "blob": "1398030d706a85e49259045e5b741d835f880f74",
+      "blob": "4953d015b32509c24a5b86a0d6aea62a979872f0",
       "heading": "§2.2",
       "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHIII"
     },
@@ -904,7 +904,7 @@
     "difficulty": "APPLY",
     "source": {
       "path": "prototypes/thcs/content-drafts/THCS_G7_CHIII_B11_CANONICAL.md",
-      "blob": "1398030d706a85e49259045e5b741d835f880f74",
+      "blob": "4953d015b32509c24a5b86a0d6aea62a979872f0",
       "heading": "§2.1",
       "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHIII"
     },
@@ -953,7 +953,7 @@
     "difficulty": "APPLY",
     "source": {
       "path": "prototypes/thcs/content-drafts/THCS_G7_CHIII_B11_CANONICAL.md",
-      "blob": "1398030d706a85e49259045e5b741d835f880f74",
+      "blob": "4953d015b32509c24a5b86a0d6aea62a979872f0",
       "heading": "§2.3",
       "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHIII"
     },
@@ -1002,7 +1002,7 @@
     "difficulty": "APPLY",
     "source": {
       "path": "prototypes/thcs/content-drafts/THCS_G7_CHIII_B11_CANONICAL.md",
-      "blob": "1398030d706a85e49259045e5b741d835f880f74",
+      "blob": "4953d015b32509c24a5b86a0d6aea62a979872f0",
       "heading": "§2.2",
       "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHIII"
     },
@@ -1052,7 +1052,7 @@
     "difficulty": "SYNTHESIS",
     "source": {
       "path": "prototypes/thcs/content-drafts/THCS_G7_CHIII_B11_CANONICAL.md",
-      "blob": "1398030d706a85e49259045e5b741d835f880f74",
+      "blob": "4953d015b32509c24a5b86a0d6aea62a979872f0",
       "heading": "§2.1–2.2",
       "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHIII"
     },
@@ -1099,7 +1099,7 @@
     "difficulty": "SYNTHESIS",
     "source": {
       "path": "prototypes/thcs/content-drafts/THCS_G7_CHIII_B11_CANONICAL.md",
-      "blob": "1398030d706a85e49259045e5b741d835f880f74",
+      "blob": "4953d015b32509c24a5b86a0d6aea62a979872f0",
       "heading": "§2.1–2.3",
       "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHIII"
     },

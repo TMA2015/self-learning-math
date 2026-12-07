@@ -32,7 +32,7 @@
 
     ### 2.1. Đường vuông góc và đường xiên
 
-    Cho A ngoài d, H thuộc d và AH vuông góc d. AH là đường vuông góc; H là chân đường vuông góc. Với B thuộc d, B khác H, AB là đường xiên.
+    Cho A ngoài d, H thuộc d và AH vuông góc d. AH là đường vuông góc; H là chân đường vuông góc, cũng gọi là hình chiếu của A trên d. Với B thuộc d, B khác H, AB là đường xiên.
 
     <div class="thpt-r4-knowledge-conclusion" role="note"><strong>Định lí:</strong> Đường vuông góc kẻ từ một điểm ngoài đường thẳng ngắn hơn mọi đường xiên từ điểm đó đến đường thẳng.</div>
 
@@ -64,7 +64,7 @@
 
     ### 3.3. Khoảng cách giữa hai đường song song
 
-    **Đề bài.** Hai đường thẳng song song d,e. A,B thuộc d, C,D thuộc e, AC và BD vuông góc d. Biết AC = 8 cm.
+    **Đề bài.** Hai đường thẳng song song d,e. A,B thuộc d, C,D thuộc e, AC và BD vuông góc d. Biết AC = 8 cm. Tính BD.
 
     **Lời giải.** Nếu A khác B thì tứ giác ABDC là hình chữ nhật (các cạnh đối song song và có góc vuông); BD = AC = 8 cm. Nếu A=B thì C=D, kết quả vẫn đúng.
 

@@ -77,7 +77,11 @@
 
     ### 3.1. Tính góc tại giao điểm còn lại
 
-    **Đề bài.** a song song b và c cắt cả hai, đánh số như hình mục 2.2. Biết A2 bằng \(68^\circ\). Tính B2, B1, A4.
+    **Đề bài.** a song song b và c cắt cả hai, đánh số như hình dưới đây. Biết A2 bằng \(68^\circ\). Tính B2, B1, A4.
+
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 170" width="330" role="img" aria-label="Cát tuyến c cắt a tại A và b tại B. Tại mỗi giao điểm, góc 1 trên trái, 2 trên phải, 3 dưới phải, 4 dưới trái. Cung màu đánh dấu A4 và B2">
+    <path d="M20 48H300 M20 126H300 M78 154L216 16" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M156 48A28 28 0 0 0 164.20 67.80 M134 126A28 28 0 0 0 125.80 106.20" stroke="#69b9cf" stroke-width="2" fill="none"/><g fill="currentColor" font-size="12"><text x="303" y="51">a</text><text x="303" y="129">b</text><text x="222" y="16">c</text><text x="177" y="45">A</text><text x="99" y="123">B</text><text x="154" y="36">1</text><text x="206" y="41">2</text><text x="207" y="70">3</text><text x="147" y="70">4</text><text x="76" y="114">1</text><text x="137" y="119">2</text><text x="129" y="148">3</text><text x="69" y="148">4</text></g>
+    </svg>
 
     **Lời giải.** B2 bằng \(68^\circ\) (đồng vị); B1 bằng \(180^\circ-68^\circ=112^\circ\) (kề bù); A4 bằng \(68^\circ\) (đối đỉnh với A2).
 

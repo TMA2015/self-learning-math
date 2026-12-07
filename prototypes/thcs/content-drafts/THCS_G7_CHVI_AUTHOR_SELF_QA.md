@@ -17,6 +17,9 @@
 - THCS_G7_CHVI_B21_CANONICAL.md: `f25ad74c01c2b1f3396f867e87720564e7ce04bd`
 - THCS_G7_CHVI_B22_CANONICAL.md: `0e0a3f68535485aecabb1d70a0e34dbf9920b207`
 - THCS_G7_CHVI_B23_CANONICAL.md: `99bd8a77236f3721f3f6bdaa0ef093b2724b362a`
-- THCS_G7_CHVI_ITEMS.json: `950f2f2a23155cadc85408c590edbb23a0cdcdc0`
+- THCS_G7_CHVI_ITEMS.json: `e6272a58919f1ac56420c686597221afef3468f8`
 - THCS_G7_CHVI_PLACEMENTS.json: `daa3d6a77cb8bcf4ad98c635070616a9e1cbb850`
 - CĐ03 micro: docs/assets/data/practice/03-ti-le-ti-le-thuc-micro-v1.json — `303dc424e94db8de6271aaef279d8f8d07fa088a`; reuse RAT03MICRO_004–019.
+
+## Rà soát cuối lớp 7 — #1183 (07/12/2026)
+B22-W01 nêu rõ giả thiết lưu lượng như nhau và nước không tràn/thoát; kết quả giữ nguyên. Item THCS-G7-CHVI-B22-W01 nâng 1.0.1; giữ ID, đáp án, rubric và placement.

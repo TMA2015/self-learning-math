@@ -92,7 +92,7 @@
 
     **Lời giải.** Vì \(a\parallel b\) và \(c\perp b\), suy ra \(c\perp a\) theo tính chất song song. Hai đường phân biệt a và d cùng vuông góc c, nên \(a\parallel d\) theo dấu hiệu đã học.
 
-    ### 3.4. Bác bỏ mệnh đề đảo
+    ### 3.4. Bác bỏ một khẳng định
 
     **Đề bài.** “Nếu hai góc bằng nhau thì hai góc đó kề nhau.” Khẳng định có đúng không?
 

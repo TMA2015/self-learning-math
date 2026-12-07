@@ -46,7 +46,7 @@
 
     ### 2.2. Thuật toán chia
 
-    Sắp xếp đa thức bị chia và đa thức chia theo lũy thừa giảm, chừa cột khuyết. Chia hạng tử cao nhất của đa thức đang chia cho hạng tử cao nhất của đa thức chia; ghi hạng tử thương, nhân lại với đa thức chia, trừ tích. Lặp khi dư khác 0 và bậc dư không nhỏ hơn bậc đa thức chia. Nếu ban đầu bậc A nhỏ hơn bậc B thì Q=0, R=A.
+    Sắp xếp đa thức bị chia và đa thức chia theo lũy thừa giảm, chừa cột khuyết. Chia hạng tử cao nhất của đa thức đang chia cho hạng tử cao nhất của đa thức chia; ghi hạng tử thương, nhân lại với đa thức chia, trừ tích. Lặp khi dư khác 0 và bậc dư không nhỏ hơn bậc đa thức chia. Nếu A=0 thì Q=R=0. Nếu A khác 0 và bậc A nhỏ hơn bậc B thì Q=0, R=A.
 
     ### 2.3. Phép chia có dư
 

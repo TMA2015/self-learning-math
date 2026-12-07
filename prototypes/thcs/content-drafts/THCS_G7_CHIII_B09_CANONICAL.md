@@ -66,7 +66,7 @@
 
     <div class="thpt-r4-knowledge-conclusion" role="note"><strong>Dấu hiệu:</strong> Nếu c cắt hai đường thẳng phân biệt a và b tại hai điểm khác nhau và tạo một cặp góc so le trong bằng nhau hoặc một cặp góc đồng vị bằng nhau thì \(a\parallel b\).</div>
 
-    Cũng có thể suy ra song song khi một cặp góc trong cùng phía bù nhau: góc kề bù với một trong hai góc ấy là góc so le trong với góc kia và có số đo bằng góc kia.
+    Cũng có thể suy ra song song khi một cặp góc trong cùng phía bù nhau: góc trong còn lại kề bù với một trong hai góc ấy là góc so le trong với góc kia và có số đo bằng góc kia.
 
     Hai đường thẳng phân biệt cùng vuông góc với đường thẳng thứ ba thì song song với nhau.
 
@@ -78,7 +78,11 @@
 
     ### 3.1. Nhận dạng theo vị trí
 
-    **Đề bài.** Theo hình ở mục 2.1, kể tên góc so le trong với A3, góc đồng vị với B4 và góc trong cùng phía với A4.
+    **Đề bài.** Theo hình dưới đây, kể tên góc so le trong với A3, góc đồng vị với B4 và góc trong cùng phía với A4.
+
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 170" width="330" role="img" aria-label="Cát tuyến c cắt a tại A và b tại B. Tại mỗi giao điểm, góc 1 trên trái, 2 trên phải, 3 dưới phải, 4 dưới trái. Cung màu đánh dấu A4 và B2">
+    <path d="M20 48H300 M20 126H300 M78 154L216 16" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M156 48A28 28 0 0 0 164.20 67.80 M134 126A28 28 0 0 0 125.80 106.20" stroke="#69b9cf" stroke-width="2" fill="none"/><g fill="currentColor" font-size="12"><text x="303" y="51">a</text><text x="303" y="129">b</text><text x="222" y="16">c</text><text x="177" y="45">A</text><text x="99" y="123">B</text><text x="154" y="36">1</text><text x="206" y="41">2</text><text x="207" y="70">3</text><text x="147" y="70">4</text><text x="76" y="114">1</text><text x="137" y="119">2</text><text x="129" y="148">3</text><text x="69" y="148">4</text></g>
+    </svg>
 
     **Lời giải.** Góc B1 nằm trong và khác phía c với A3. Góc A4 ở vị trí tương ứng với B4. Góc B1 nằm trong và cùng phía c với A4.
 
@@ -92,7 +96,7 @@
 
     **Đề bài.** Hai góc trong cùng phía tạo bởi cát tuyến c với a, b có số đo \(103^\circ\) và \(77^\circ\). Hai đường a, b phân biệt. Chúng có song song không?
 
-    **Lời giải.** Góc kề bù với góc \(103^\circ\) tại cùng giao điểm bằng \(77^\circ\) và là góc so le trong với góc \(77^\circ\) kia. Vì cặp so le trong bằng nhau nên \(a\parallel b\).
+    **Lời giải.** Góc trong còn lại kề bù với góc \(103^\circ\) tại cùng giao điểm bằng \(77^\circ\) và là góc so le trong với góc \(77^\circ\) kia. Vì cặp so le trong bằng nhau nên \(a\parallel b\).
 
     ### 3.4. Dùng quan hệ vuông góc
 

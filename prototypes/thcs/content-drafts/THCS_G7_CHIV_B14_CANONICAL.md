@@ -76,7 +76,7 @@
 
     ### 3.1. Dùng phân giác và cạnh chung
 
-    **Đề bài.** Tia OM nằm trong góc xOy, là phân giác. Lấy P trên Ox, Q trên Oy sao cho OP = OQ. Chứng minh MP = MQ.
+    **Đề bài.** Tia OM là phân giác của góc xOy, với M khác O. Lấy P trên Ox, Q trên Oy sao cho OP = OQ > 0. Chứng minh MP = MQ.
 
     **Lời giải.** \(\widehat{POM}=\widehat{QOM}\) theo phân giác; OP = OQ, OM chung. \(\triangle POM=\triangle QOM\) (c.g.c), nên MP = MQ.
 

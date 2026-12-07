@@ -1,9 +1,9 @@
 [
   {
     "item_id": "THCS-G7-CHVIII-B29-C01",
-    "content_version": "1.0.0",
+    "content_version": "1.0.1",
     "exercise_type": "INTERACTIVE",
-    "stem": "Gieo một xúc xắc thông thường. Phát biểu nào mô tả một biến cố cần xét?",
+    "stem": "Gieo một xúc xắc thông thường. Phát biểu nào mô tả một biến cố về kết quả sau khi gieo?",
     "options": [
       {
         "id": "A",
@@ -371,7 +371,7 @@
     "difficulty": "UNDERSTAND",
     "source": {
       "path": "prototypes/thcs/content-drafts/THCS_G7_CHVIII_B30_CANONICAL.md",
-      "blob": "12bbadb933242781fc413e8c991714353b7850ed",
+      "blob": "91f2f1afd2430aaea21e48fdb0d04d68c2256b3e",
       "heading": "§2.1",
       "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHVIII"
     },
@@ -420,7 +420,7 @@
     "difficulty": "UNDERSTAND",
     "source": {
       "path": "prototypes/thcs/content-drafts/THCS_G7_CHVIII_B30_CANONICAL.md",
-      "blob": "12bbadb933242781fc413e8c991714353b7850ed",
+      "blob": "91f2f1afd2430aaea21e48fdb0d04d68c2256b3e",
       "heading": "§2.2",
       "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHVIII"
     },
@@ -469,7 +469,7 @@
     "difficulty": "UNDERSTAND",
     "source": {
       "path": "prototypes/thcs/content-drafts/THCS_G7_CHVIII_B30_CANONICAL.md",
-      "blob": "12bbadb933242781fc413e8c991714353b7850ed",
+      "blob": "91f2f1afd2430aaea21e48fdb0d04d68c2256b3e",
       "heading": "§2.3",
       "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHVIII"
     },
@@ -518,7 +518,7 @@
     "difficulty": "APPLY",
     "source": {
       "path": "prototypes/thcs/content-drafts/THCS_G7_CHVIII_B30_CANONICAL.md",
-      "blob": "12bbadb933242781fc413e8c991714353b7850ed",
+      "blob": "91f2f1afd2430aaea21e48fdb0d04d68c2256b3e",
       "heading": "§2.1",
       "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHVIII"
     },
@@ -567,7 +567,7 @@
     "difficulty": "APPLY",
     "source": {
       "path": "prototypes/thcs/content-drafts/THCS_G7_CHVIII_B30_CANONICAL.md",
-      "blob": "12bbadb933242781fc413e8c991714353b7850ed",
+      "blob": "91f2f1afd2430aaea21e48fdb0d04d68c2256b3e",
       "heading": "§2.3",
       "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHVIII"
     },
@@ -616,7 +616,7 @@
     "difficulty": "APPLY",
     "source": {
       "path": "prototypes/thcs/content-drafts/THCS_G7_CHVIII_B30_CANONICAL.md",
-      "blob": "12bbadb933242781fc413e8c991714353b7850ed",
+      "blob": "91f2f1afd2430aaea21e48fdb0d04d68c2256b3e",
       "heading": "§2.3",
       "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHVIII"
     },
@@ -665,7 +665,7 @@
     "difficulty": "APPLY",
     "source": {
       "path": "prototypes/thcs/content-drafts/THCS_G7_CHVIII_B30_CANONICAL.md",
-      "blob": "12bbadb933242781fc413e8c991714353b7850ed",
+      "blob": "91f2f1afd2430aaea21e48fdb0d04d68c2256b3e",
       "heading": "§2.3",
       "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHVIII"
     },
@@ -714,7 +714,7 @@
     "difficulty": "APPLY",
     "source": {
       "path": "prototypes/thcs/content-drafts/THCS_G7_CHVIII_B30_CANONICAL.md",
-      "blob": "12bbadb933242781fc413e8c991714353b7850ed",
+      "blob": "91f2f1afd2430aaea21e48fdb0d04d68c2256b3e",
       "heading": "§2.3",
       "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHVIII"
     },
@@ -763,7 +763,7 @@
     "difficulty": "APPLY",
     "source": {
       "path": "prototypes/thcs/content-drafts/THCS_G7_CHVIII_B30_CANONICAL.md",
-      "blob": "12bbadb933242781fc413e8c991714353b7850ed",
+      "blob": "91f2f1afd2430aaea21e48fdb0d04d68c2256b3e",
       "heading": "§2.2",
       "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHVIII"
     },
@@ -813,7 +813,7 @@
     "difficulty": "SYNTHESIS",
     "source": {
       "path": "prototypes/thcs/content-drafts/THCS_G7_CHVIII_B30_CANONICAL.md",
-      "blob": "12bbadb933242781fc413e8c991714353b7850ed",
+      "blob": "91f2f1afd2430aaea21e48fdb0d04d68c2256b3e",
       "heading": "§2.1–2.3",
       "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHVIII"
     },
@@ -858,7 +858,7 @@
     "difficulty": "SYNTHESIS",
     "source": {
       "path": "prototypes/thcs/content-drafts/THCS_G7_CHVIII_B30_CANONICAL.md",
-      "blob": "12bbadb933242781fc413e8c991714353b7850ed",
+      "blob": "91f2f1afd2430aaea21e48fdb0d04d68c2256b3e",
       "heading": "§2.3",
       "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHVIII"
     },

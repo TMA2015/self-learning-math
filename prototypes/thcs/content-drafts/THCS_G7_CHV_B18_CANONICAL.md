@@ -75,9 +75,19 @@
 
     ### 3.1. Đọc biểu đồ thành bảng
 
-    **Đề bài.** Đọc biểu đồ cách đến trường ở mục 1.1, lập bảng tỉ lệ và tìm nhóm nhỏ nhất.
+    **Đề bài.** Đọc biểu đồ cách đến trường dưới đây, lập bảng tỉ lệ và tìm nhóm nhỏ nhất.
 
-    **Lời giải.** Đi bộ 40%, xe đạp 25%, xe buýt 20%, khác 15%. Tổng 100%; nhóm khác nhỏ nhất.
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 198" width="330" role="img" aria-label="Cách đến trường (giả định); Đi bộ 40%, Xe đạp 25%, Xe buýt 20%, Khác 15%">
+    <text x="165" y="17" font-size="12" fill="currentColor" text-anchor="middle">Cách đến trường (giả định)</text><path d="M100 110 L100.000 35.000 A75 75 0 0 1 144.084 170.676 Z" fill="#80c8b4" stroke="currentColor" stroke-width="1.1"/><text x="141.84648671698676" y="100.40325224750231" fill="#152c36" font-size="12" font-weight="600" text-anchor="middle">40%</text><path d="M100 110 L144.084 170.676 A75 75 0 0 1 39.324 154.084 Z" fill="#e7ba75" stroke="currentColor" stroke-width="1.1"/><text x="93.11688353822984" y="157.45828698618607" fill="#152c36" font-size="12" font-weight="600" text-anchor="middle">25%</text><path d="M100 110 L39.324 154.084 A75 75 0 0 1 39.324 65.916 Z" fill="#a7b9e9" stroke="currentColor" stroke-width="1.1"/><text x="56" y="114" fill="#152c36" font-size="12" font-weight="600" text-anchor="middle">20%</text><path d="M100 110 L39.324 65.916 A75 75 0 0 1 100.000 35.000 Z" fill="#dc9eb8" stroke="currentColor" stroke-width="1.1"/><text x="80.02441801145994" y="74.79571293571182" fill="#152c36" font-size="12" font-weight="600" text-anchor="middle">15%</text><rect x="192" y="53" width="13" height="13" fill="#80c8b4" stroke="currentColor"/><text x="212" y="64" font-size="12" fill="currentColor" text-anchor="start">Đi bộ</text><rect x="192" y="83" width="13" height="13" fill="#e7ba75" stroke="currentColor"/><text x="212" y="94" font-size="12" fill="currentColor" text-anchor="start">Xe đạp</text><rect x="192" y="113" width="13" height="13" fill="#a7b9e9" stroke="currentColor"/><text x="212" y="124" font-size="12" fill="currentColor" text-anchor="start">Xe buýt</text><rect x="192" y="143" width="13" height="13" fill="#dc9eb8" stroke="currentColor"/><text x="212" y="154" font-size="12" fill="currentColor" text-anchor="start">Khác</text>
+    </svg>
+
+    **Lời giải.**
+
+    | Cách đến trường | Đi bộ | Xe đạp | Xe buýt | Khác | Tổng |
+    |---|---:|---:|---:|---:|---:|
+    | Tỉ lệ | 40% | 25% | 20% | 15% | 100% |
+
+    Nhóm khác có tỉ lệ nhỏ nhất (15%).
 
     ### 3.2. Đổi số lượng thành tỉ lệ
 

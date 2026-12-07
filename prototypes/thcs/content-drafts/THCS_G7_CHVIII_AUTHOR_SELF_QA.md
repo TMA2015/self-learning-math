@@ -14,7 +14,12 @@
 ## Khóa nguồn
 
 - THCS_G7_CHVIII_B29_CANONICAL.md: `3f68d63fda548980b48f64c0732bd25d64bea226`
-- THCS_G7_CHVIII_B30_CANONICAL.md: `12bbadb933242781fc413e8c991714353b7850ed`
-- THCS_G7_CHVIII_ITEMS.json: `c449f08e1953aeecc49b52d7f974f757cdd76040`
+- THCS_G7_CHVIII_B30_CANONICAL.md: `91f2f1afd2430aaea21e48fdb0d04d68c2256b3e`
+- THCS_G7_CHVIII_ITEMS.json: `e05814f207b47c29c1f2d5fa8993f9833cc98da7`
 - THCS_G7_CHVIII_PLACEMENTS.json: `c9204e71c50679561ab426a22f95dc17609a44b8`
 - CĐ23 micro: docs/assets/data/practice/23-xac-suat-micro-v1.json — `d1c0d3dfc71418688811ab54e593707cef716162`; reuse PRO23MICRO_004,005,006,007,008,016.
+
+
+## Rà soát cuối lớp 7 — #1183 (07/12/2026)
+B30 giới thiệu ký hiệu P(A) trước bài tập sử dụng ký hiệu này; B29-C01 hỏi rõ biến cố về kết quả gieo.
+Giữ ID, đáp án, rubric, placement; cập nhật khóa nguồn; item đổi nội dung: THCS-G7-CHVIII-B29-C01.

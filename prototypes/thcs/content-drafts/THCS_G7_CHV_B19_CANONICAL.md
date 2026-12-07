@@ -72,9 +72,19 @@
 
     ### 3.1. Lập bảng từ biểu đồ
 
-    **Đề bài.** Đọc biểu đồ sách mượn mục 1.1. Ngày nào có số sách nhiều nhất? Chênh giữa ngày 4 và ngày 5 là bao nhiêu?
+    **Đề bài.** Đọc biểu đồ sách mượn dưới đây, lập bảng số sách theo ngày. Ngày nào có số sách nhiều nhất? Chênh giữa ngày 4 và ngày 5 là bao nhiêu?
 
-    **Lời giải.** Các giá trị 4, 6, 6, 10, 8 cuốn. Ngày 4 cao nhất (10 cuốn); ngày 5 ít hơn ngày 4 \(10-8=2\) cuốn.
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 205" width="330" role="img" aria-label="Sách mượn trong 5 ngày (giả định); Số cuốn; ngày 1, 2, 3, 4, 5: 4, 6, 6, 10, 8; trục đứng từ 0 đến 12">
+    <text x="165" y="15" font-size="12" fill="currentColor" text-anchor="middle">Sách mượn trong 5 ngày (giả định)</text><text x="10" y="30" font-size="10" fill="currentColor" text-anchor="start">Số cuốn</text><path d="M42 35V165H308" stroke="currentColor" stroke-width="1.2" fill="none"/><path d="M42 165H308" stroke="currentColor" opacity=".19"/><text x="37" y="169" font-size="10" fill="currentColor" text-anchor="end">0</text><path d="M42 143.33333333333334H308" stroke="currentColor" opacity=".19"/><text x="37" y="147.33333333333334" font-size="10" fill="currentColor" text-anchor="end">2</text><path d="M42 121.66666666666666H308" stroke="currentColor" opacity=".19"/><text x="37" y="125.66666666666666" font-size="10" fill="currentColor" text-anchor="end">4</text><path d="M42 100H308" stroke="currentColor" opacity=".19"/><text x="37" y="104" font-size="10" fill="currentColor" text-anchor="end">6</text><path d="M42 78.33333333333333H308" stroke="currentColor" opacity=".19"/><text x="37" y="82.33333333333333" font-size="10" fill="currentColor" text-anchor="end">8</text><path d="M42 56.66666666666667H308" stroke="currentColor" opacity=".19"/><text x="37" y="60.66666666666667" font-size="10" fill="currentColor" text-anchor="end">10</text><path d="M42 35H308" stroke="currentColor" opacity=".19"/><text x="37" y="39" font-size="10" fill="currentColor" text-anchor="end">12</text><text x="48" y="181" font-size="10" fill="currentColor" text-anchor="middle">1</text><text x="111" y="181" font-size="10" fill="currentColor" text-anchor="middle">2</text><text x="174" y="181" font-size="10" fill="currentColor" text-anchor="middle">3</text><text x="237" y="181" font-size="10" fill="currentColor" text-anchor="middle">4</text><text x="300" y="181" font-size="10" fill="currentColor" text-anchor="middle">5</text><text x="308" y="195" font-size="10" fill="currentColor" text-anchor="end">Ngày</text><polyline points="48,121.66666666666666 111,100 174,100 237,56.66666666666667 300,78.33333333333333" fill="none" stroke="#2f9aab" stroke-width="2.3"/><circle cx="48" cy="121.66666666666666" r="3.6" fill="#2f9aab" stroke="currentColor" stroke-width=".5"/><circle cx="111" cy="100" r="3.6" fill="#2f9aab" stroke="currentColor" stroke-width=".5"/><circle cx="174" cy="100" r="3.6" fill="#2f9aab" stroke="currentColor" stroke-width=".5"/><circle cx="237" cy="56.66666666666667" r="3.6" fill="#2f9aab" stroke="currentColor" stroke-width=".5"/><circle cx="300" cy="78.33333333333333" r="3.6" fill="#2f9aab" stroke="currentColor" stroke-width=".5"/>
+    </svg>
+
+    **Lời giải.**
+
+    | Ngày | 1 | 2 | 3 | 4 | 5 |
+    |---|---:|---:|---:|---:|---:|
+    | Số sách (cuốn) | 4 | 6 | 6 | 10 | 8 |
+
+    Ngày 4 cao nhất (10 cuốn); ngày 5 ít hơn ngày 4 \(10-8=2\) cuốn.
 
     ### 3.2. Vẽ và nhận xét
 

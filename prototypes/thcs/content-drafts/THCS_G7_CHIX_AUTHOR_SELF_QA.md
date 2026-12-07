@@ -13,12 +13,17 @@
 
 ## Khóa nguồn
 
-- THCS_G7_CHIX_B31_CANONICAL.md: `6ef1c0b12137631502157ecc230e01e768a60dcd`
-- THCS_G7_CHIX_B32_CANONICAL.md: `0d1648b29650cd996f483e68cbbcbccafd008511`
+- THCS_G7_CHIX_B31_CANONICAL.md: `85852a4ff3db3918cd4e6595eb0104579a1f61d5`
+- THCS_G7_CHIX_B32_CANONICAL.md: `f37f7498bdb2e80ae0e352c0c8adb9925e6487f8`
 - THCS_G7_CHIX_B33_CANONICAL.md: `5fa07370e39a3d67b47d33ff00c38b9d0d02bbd8`
 - THCS_G7_CHIX_B34_CANONICAL.md: `f3361d9dae9f0187c96e3ba1d2a36e14e2792ef2`
 - THCS_G7_CHIX_B35_CANONICAL.md: `411f7f869620cb0333350909b9f393d2734e4e2b`
-- THCS_G7_CHIX_ITEMS.json: `93862ba1c34d4b2dd6f35c6097d89e39b4fbc05d`
+- THCS_G7_CHIX_ITEMS.json: `91e922f9f8198ca00790f86b93f1d52e0d6a4d74`
 - THCS_G7_CHIX_PLACEMENTS.json: `8e9dbf0886a45d4ddec1325d581a404b1a7c1dba`
 - CĐ14: docs/assets/data/practice/14-tam-giac-micro-v1.json — `08a1e69399443340dddc033c2eadc286c716daa9`; reuse GEO14MICRO_002,003,016.
 - CĐ15: docs/assets/data/practice/15-duong-dong-quy-micro-v1.json — `9e36e342ede18aa3317bb3d7e00f365fd1217b87`; reuse GEO15MICRO_001–007,009,010,012,015.
+
+
+## Rà soát cuối lớp 7 — #1183 (07/12/2026)
+B31 nêu rõ tam giác và đúng phương pháp so sánh cạnh; B32 bổ sung thuật ngữ hình chiếu và yêu cầu tính BD trong ví dụ khoảng cách.
+Giữ nguyên nội dung item, ID, đáp án, rubric, placement; cập nhật khóa nguồn.

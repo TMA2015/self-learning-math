@@ -13,10 +13,14 @@
 
 ## Khóa nguồn
 
-- THCS_G7_CHIII_B08_CANONICAL.md: `466c3f85cdaf64e3897e834b8e2794d483fedc62`
-- THCS_G7_CHIII_B09_CANONICAL.md: `514a9c8fb57bdbc86923c59a0e12bdccd4b99505`
-- THCS_G7_CHIII_B10_CANONICAL.md: `a1ffa00967908d416d5b08d238d8c5ba18705c75`
-- THCS_G7_CHIII_B11_CANONICAL.md: `1398030d706a85e49259045e5b741d835f880f74`
-- THCS_G7_CHIII_ITEMS.json: `7ad1beb96f10b9d3b5604f31b3e68914b32cb8cd`
+- THCS_G7_CHIII_B08_CANONICAL.md: `35da871f8d2f2b9aac3d278c56ecdcbf0dba7387`
+- THCS_G7_CHIII_B09_CANONICAL.md: `72a13cc8be8bb6f45fc8b6e028490364f2cd9400`
+- THCS_G7_CHIII_B10_CANONICAL.md: `9fc7ae7138f6a69dcc39e0ff19a95d5839dd8ea4`
+- THCS_G7_CHIII_B11_CANONICAL.md: `4953d015b32509c24a5b86a0d6aea62a979872f0`
+- THCS_G7_CHIII_ITEMS.json: `e7327793734882072e1bb6196a16dee019bf4160`
 - THCS_G7_CHIII_PLACEMENTS.json: `85e0dedfce79ce59c161dbd936362f70538613f2`
 - CĐ13 micro: docs/assets/data/practice/13-goc-va-duong-thang-micro-v1.json — `f72d903efc35768cdabdfc65b65fa45129e5d515`; dùng lại GEO13MICRO_005–015, 022, 023.
+
+
+## Rà soát cuối lớp 7 — #1183 (07/12/2026)
+B08 chuẩn hóa tên bài; B09/B10 dùng lại SVG tại ví dụ 3.1 để đọc độc lập; B09 chỉ rõ góc trong còn lại kề bù; B11 sửa tên ví dụ phản bác bằng phản ví dụ. Giữ nguyên ID, đáp án, rubric và placement. Cập nhật khóa nguồn item; item đổi nội dung: THCS-G7-CHIII-B09-P02.

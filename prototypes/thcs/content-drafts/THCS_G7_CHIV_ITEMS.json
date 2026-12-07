@@ -370,7 +370,7 @@
     "difficulty": "UNDERSTAND",
     "source": {
       "path": "prototypes/thcs/content-drafts/THCS_G7_CHIV_B13_CANONICAL.md",
-      "blob": "b6f329fd3bcbd732e4a46ed1a6f31b78b1a294b8",
+      "blob": "2db071f1ab0f5f8973a6e8d990833cf2fe3c2854",
       "heading": "§2.1",
       "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHIV"
     },
@@ -419,7 +419,7 @@
     "difficulty": "APPLY",
     "source": {
       "path": "prototypes/thcs/content-drafts/THCS_G7_CHIV_B13_CANONICAL.md",
-      "blob": "b6f329fd3bcbd732e4a46ed1a6f31b78b1a294b8",
+      "blob": "2db071f1ab0f5f8973a6e8d990833cf2fe3c2854",
       "heading": "§2.2",
       "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHIV"
     },
@@ -436,9 +436,9 @@
   },
   {
     "item_id": "THCS-G7-CHIV-B13-P02",
-    "content_version": "1.0.0",
+    "content_version": "1.0.1",
     "exercise_type": "INTERACTIVE",
-    "stem": "M,N nằm ở hai phía của đoạn XY; XM = XN, YM = YN. Muốn dùng c.c.c cho △XMY và △XNY, cần thêm cặp cạnh nào?",
+    "stem": "M,N nằm ở hai phía của đường thẳng XY; XM = XN, YM = YN. Muốn dùng c.c.c cho △XMY và △XNY, cần thêm cặp cạnh nào?",
     "options": [
       {
         "id": "A",
@@ -468,7 +468,7 @@
     "difficulty": "APPLY",
     "source": {
       "path": "prototypes/thcs/content-drafts/THCS_G7_CHIV_B13_CANONICAL.md",
-      "blob": "b6f329fd3bcbd732e4a46ed1a6f31b78b1a294b8",
+      "blob": "2db071f1ab0f5f8973a6e8d990833cf2fe3c2854",
       "heading": "§2.2",
       "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHIV"
     },
@@ -485,9 +485,9 @@
   },
   {
     "item_id": "THCS-G7-CHIV-B13-P03",
-    "content_version": "1.0.0",
+    "content_version": "1.0.1",
     "exercise_type": "INTERACTIVE",
-    "stem": "Lấy U trên tia Ox và V trên tia Oy của góc nhọn xOy sao cho OU = OV. Hai đường tròn tâm U,V cùng bán kính OU cắt nhau tại O và T khác O. Căn cứ trực tiếp để suy △OUT = △OVT là gì?",
+    "stem": "Lấy U trên tia Ox và V trên tia Oy của góc nhọn xOy sao cho OU = OV > 0. Hai đường tròn tâm U,V cùng bán kính OU cắt nhau tại O và T khác O. Căn cứ trực tiếp để suy △OUT = △OVT là gì?",
     "options": [
       {
         "id": "A",
@@ -517,7 +517,7 @@
     "difficulty": "APPLY",
     "source": {
       "path": "prototypes/thcs/content-drafts/THCS_G7_CHIV_B13_CANONICAL.md",
-      "blob": "b6f329fd3bcbd732e4a46ed1a6f31b78b1a294b8",
+      "blob": "2db071f1ab0f5f8973a6e8d990833cf2fe3c2854",
       "heading": "§2.3",
       "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHIV"
     },
@@ -566,7 +566,7 @@
     "difficulty": "SYNTHESIS",
     "source": {
       "path": "prototypes/thcs/content-drafts/THCS_G7_CHIV_B13_CANONICAL.md",
-      "blob": "b6f329fd3bcbd732e4a46ed1a6f31b78b1a294b8",
+      "blob": "2db071f1ab0f5f8973a6e8d990833cf2fe3c2854",
       "heading": "§2.1–2.2",
       "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHIV"
     },
@@ -611,7 +611,7 @@
     "difficulty": "UNDERSTAND",
     "source": {
       "path": "prototypes/thcs/content-drafts/THCS_G7_CHIV_B14_CANONICAL.md",
-      "blob": "8e24060362c55cc190cd4f97013932be6b2f0611",
+      "blob": "f42b929e231848cb89577bcd22febb1d78486ac2",
       "heading": "§2.1",
       "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHIV"
     },
@@ -660,7 +660,7 @@
     "difficulty": "APPLY",
     "source": {
       "path": "prototypes/thcs/content-drafts/THCS_G7_CHIV_B14_CANONICAL.md",
-      "blob": "8e24060362c55cc190cd4f97013932be6b2f0611",
+      "blob": "f42b929e231848cb89577bcd22febb1d78486ac2",
       "heading": "§2.1",
       "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHIV"
     },
@@ -709,7 +709,7 @@
     "difficulty": "APPLY",
     "source": {
       "path": "prototypes/thcs/content-drafts/THCS_G7_CHIV_B14_CANONICAL.md",
-      "blob": "8e24060362c55cc190cd4f97013932be6b2f0611",
+      "blob": "f42b929e231848cb89577bcd22febb1d78486ac2",
       "heading": "§2.2",
       "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHIV"
     },
@@ -726,9 +726,9 @@
   },
   {
     "item_id": "THCS-G7-CHIV-B14-P03",
-    "content_version": "1.0.0",
+    "content_version": "1.0.1",
     "exercise_type": "INTERACTIVE",
-    "stem": "M là trung điểm AB; C,M,D thẳng hàng, M nằm giữa C,D. Biết CA song song DB. Dùng AM = BM, góc CAM = DBM (so le trong), góc AMC = BMD (đối đỉnh), suy ra △AMC = △BMD theo trường hợp nào?",
+    "stem": "M là trung điểm AB; C,M,D thẳng hàng trên đường thẳng khác AB, M nằm giữa C,D. Biết CA song song DB. Dùng AM = BM, góc CAM = DBM (so le trong), góc AMC = BMD (đối đỉnh), suy ra △AMC = △BMD theo trường hợp nào?",
     "options": [
       {
         "id": "A",
@@ -758,7 +758,7 @@
     "difficulty": "APPLY",
     "source": {
       "path": "prototypes/thcs/content-drafts/THCS_G7_CHIV_B14_CANONICAL.md",
-      "blob": "8e24060362c55cc190cd4f97013932be6b2f0611",
+      "blob": "f42b929e231848cb89577bcd22febb1d78486ac2",
       "heading": "§2.2",
       "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHIV"
     },
@@ -807,7 +807,7 @@
     "difficulty": "APPLY",
     "source": {
       "path": "prototypes/thcs/content-drafts/THCS_G7_CHIV_B14_CANONICAL.md",
-      "blob": "8e24060362c55cc190cd4f97013932be6b2f0611",
+      "blob": "f42b929e231848cb89577bcd22febb1d78486ac2",
       "heading": "§2.1",
       "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHIV"
     },
@@ -856,7 +856,7 @@
     "difficulty": "SYNTHESIS",
     "source": {
       "path": "prototypes/thcs/content-drafts/THCS_G7_CHIV_B14_CANONICAL.md",
-      "blob": "8e24060362c55cc190cd4f97013932be6b2f0611",
+      "blob": "f42b929e231848cb89577bcd22febb1d78486ac2",
       "heading": "§2.1–2.2",
       "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHIV"
     },
@@ -901,7 +901,7 @@
     "difficulty": "UNDERSTAND",
     "source": {
       "path": "prototypes/thcs/content-drafts/THCS_G7_CHIV_B15_CANONICAL.md",
-      "blob": "9bc0865cd7456162ffd38b310c0a5bd1f1f95b8f",
+      "blob": "4c97bb23f05326dcbddee99412feb164665dbd42",
       "heading": "§2.1",
       "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHIV"
     },
@@ -950,7 +950,7 @@
     "difficulty": "APPLY",
     "source": {
       "path": "prototypes/thcs/content-drafts/THCS_G7_CHIV_B15_CANONICAL.md",
-      "blob": "9bc0865cd7456162ffd38b310c0a5bd1f1f95b8f",
+      "blob": "4c97bb23f05326dcbddee99412feb164665dbd42",
       "heading": "§2.1",
       "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHIV"
     },
@@ -999,7 +999,7 @@
     "difficulty": "APPLY",
     "source": {
       "path": "prototypes/thcs/content-drafts/THCS_G7_CHIV_B15_CANONICAL.md",
-      "blob": "9bc0865cd7456162ffd38b310c0a5bd1f1f95b8f",
+      "blob": "4c97bb23f05326dcbddee99412feb164665dbd42",
       "heading": "§2.1",
       "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHIV"
     },
@@ -1048,7 +1048,7 @@
     "difficulty": "APPLY",
     "source": {
       "path": "prototypes/thcs/content-drafts/THCS_G7_CHIV_B15_CANONICAL.md",
-      "blob": "9bc0865cd7456162ffd38b310c0a5bd1f1f95b8f",
+      "blob": "4c97bb23f05326dcbddee99412feb164665dbd42",
       "heading": "§2.2",
       "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHIV"
     },
@@ -1096,7 +1096,7 @@
     "difficulty": "SYNTHESIS",
     "source": {
       "path": "prototypes/thcs/content-drafts/THCS_G7_CHIV_B15_CANONICAL.md",
-      "blob": "9bc0865cd7456162ffd38b310c0a5bd1f1f95b8f",
+      "blob": "4c97bb23f05326dcbddee99412feb164665dbd42",
       "heading": "§2.1–2.3",
       "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHIV"
     },

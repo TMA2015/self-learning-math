@@ -1,4 +1,4 @@
-# Toán 7 · Bài 8. Góc ở vị trí đặc biệt. Tia phân giác của một góc
+# Toán 7 · Bài 8. Các góc ở vị trí đặc biệt. Tia phân giác của một góc
 
 <div class="thpt-r4-screen" data-thpt-r4>
 <p class="thpt-r4-eyebrow">TOÁN 7 · CHƯƠNG III · KIẾN THỨC SGK KNTT</p>

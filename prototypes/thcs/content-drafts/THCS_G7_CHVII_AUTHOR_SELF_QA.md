@@ -13,11 +13,16 @@
 
 ## Khóa nguồn
 
-- THCS_G7_CHVII_B24_CANONICAL.md: `5dd93bce78dca55c2a0bfb1792571bee04f84fd3`
+- THCS_G7_CHVII_B24_CANONICAL.md: `2d51581b63872fd345aee6c978128449318b53c4`
 - THCS_G7_CHVII_B25_CANONICAL.md: `6867cf406a760d3e11837c059f1519d882a2119c`
 - THCS_G7_CHVII_B26_CANONICAL.md: `4913777f733d4fbc55e557bf8ed4b40f13936fb6`
 - THCS_G7_CHVII_B27_CANONICAL.md: `52bea07dd6d9450f4a1ca70898dace4fb9745a91`
-- THCS_G7_CHVII_B28_CANONICAL.md: `34f4ba385d58d8f8521919582c578247ddba35e1`
-- THCS_G7_CHVII_ITEMS.json: `eb065c8b435c5f51f9897aa1df51620fa3792185`
+- THCS_G7_CHVII_B28_CANONICAL.md: `b93b7e216efb24b83330cf5dd1cedd1d1175feb4`
+- THCS_G7_CHVII_ITEMS.json: `5d29d33975723b33962a3699e8ae103afe78337d`
 - THCS_G7_CHVII_PLACEMENTS.json: `317b54b6e1f9c8012c6a44b542044c2e38e17a95`
 - CĐ04 micro: docs/assets/data/practice/04-bieu-thuc-dai-so-micro-v1.json — `16cb0c2befdbd9a85be7e1239d81e054de6d2039`; reuse ALG04MICRO_002,003,007,011,012,013,016–019.
+
+
+## Rà soát cuối lớp 7 — #1183 (07/12/2026)
+B24 ghi rõ thứ tự trái sang phải ở cùng mức; B28 xử lý riêng đa thức bị chia bằng 0, không gán bậc cho đa thức 0.
+Giữ nguyên nội dung item, ID, đáp án, rubric, placement; cập nhật khóa nguồn.

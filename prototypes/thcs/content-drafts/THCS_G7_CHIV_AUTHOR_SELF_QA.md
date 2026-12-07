@@ -14,10 +14,16 @@
 ## Khóa nguồn
 
 - THCS_G7_CHIV_B12_CANONICAL.md: `c87dbef19aa5561c9fbf9fa50fe5c7ee261ca739`
-- THCS_G7_CHIV_B13_CANONICAL.md: `b6f329fd3bcbd732e4a46ed1a6f31b78b1a294b8`
-- THCS_G7_CHIV_B14_CANONICAL.md: `8e24060362c55cc190cd4f97013932be6b2f0611`
-- THCS_G7_CHIV_B15_CANONICAL.md: `9bc0865cd7456162ffd38b310c0a5bd1f1f95b8f`
+- THCS_G7_CHIV_B13_CANONICAL.md: `2db071f1ab0f5f8973a6e8d990833cf2fe3c2854`
+- THCS_G7_CHIV_B14_CANONICAL.md: `f42b929e231848cb89577bcd22febb1d78486ac2`
+- THCS_G7_CHIV_B15_CANONICAL.md: `4c97bb23f05326dcbddee99412feb164665dbd42`
 - THCS_G7_CHIV_B16_CANONICAL.md: `4bb4d686f907b148de76869da3ca6f6cbe21e157`
-- THCS_G7_CHIV_ITEMS.json: `d21e86da859ac340860e22f1ee7a91b6cda82fd1`
+- THCS_G7_CHIV_ITEMS.json: `4c9b87b1dd76b9e28b91f80bf3f30257ae059c4f`
 - THCS_G7_CHIV_PLACEMENTS.json: `1a3c5a9666939e42ec84c076df8c1720f6ffc99e`
 - CĐ14 micro: docs/assets/data/practice/14-tam-giac-micro-v1.json — `08a1e69399443340dddc033c2eadc286c716daa9`; reuse GEO14MICRO_001,004–015,017.
+
+
+## Rà soát cuối lớp 7 — #1183 (07/12/2026)
+B13/B14 bổ sung điều kiện hình không suy biến; B15 bỏ yêu cầu HK=KH hiển nhiên, giữ chứng minh bằng nhau và suy góc. Giữ nguyên ID, đáp án, rubric, placement. Cập nhật khóa nguồn item; item đổi nội dung: THCS-G7-CHIV-B13-P02, THCS-G7-CHIV-B13-P03.
+
+B14-P03 bổ sung điều kiện CD khác đường thẳng AB. Item THCS-G7-CHIV-B14-P03 nâng 1.0.1; giữ ID, đáp án, rubric và placement.

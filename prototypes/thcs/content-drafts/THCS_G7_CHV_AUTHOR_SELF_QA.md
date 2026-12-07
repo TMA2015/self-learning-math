@@ -14,8 +14,12 @@
 ## Khóa nguồn
 
 - THCS_G7_CHV_B17_CANONICAL.md: `31404e8d4e8a092217a3634d19c287c0a2505002`
-- THCS_G7_CHV_B18_CANONICAL.md: `35e3edf4ebeaec80cf9d87db6af7cf1b454068ad`
-- THCS_G7_CHV_B19_CANONICAL.md: `3401b92842a269f1d5cd92bbbd5f0c745dc02ca8`
-- THCS_G7_CHV_ITEMS.json: `db12f6124fa9f5fb1e19ca4806008be89da94935`
+- THCS_G7_CHV_B18_CANONICAL.md: `01617b10ae3454fad5568c35a03c3695f190b62a`
+- THCS_G7_CHV_B19_CANONICAL.md: `abb19f93852817151db4281d3e0751b3a02e0ba3`
+- THCS_G7_CHV_ITEMS.json: `a7252cba778d25535de475121eef6e2113c80e9c`
 - THCS_G7_CHV_PLACEMENTS.json: `c9e342e8ea61e9574f9f7259dc9eb611c96dabf5`
 - CĐ21 micro: docs/assets/data/practice/21-thong-ke-micro-v1.json — `96b5bb27b4aec62ed69a1f591681032d5b74e507`; reuse STA21MICRO_002,003,007,008,010,014,021,022,024.
+
+
+## Rà soát cuối lớp 7 — #1183 (07/12/2026)
+B18/B19 dùng lại SVG ở ví dụ 3.1 để tab Ví dụ đọc độc lập; bổ sung bảng dữ liệu trong lời giải đúng yêu cầu. Giữ nguyên nội dung item, ID, đáp án, rubric, placement; cập nhật khóa nguồn.

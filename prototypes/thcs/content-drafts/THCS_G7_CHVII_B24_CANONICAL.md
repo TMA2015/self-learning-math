@@ -42,7 +42,7 @@
 
     <div class="thpt-r4-knowledge-conclusion" role="note"><strong>Quy tắc:</strong> Thay mỗi biến bằng giá trị đã cho, rồi thực hiện các phép tính theo đúng thứ tự. Kết quả là giá trị của biểu thức tại các giá trị ấy.</div>
 
-    Thứ tự: trong ngoặc, lũy thừa, nhân/chia, cộng/trừ; ở cùng mức thực hiện theo quy tắc đã học. Kiểm điều kiện phép chia và điều kiện thực tế.
+    Thứ tự: trong ngoặc, lũy thừa, nhân/chia, cộng/trừ; nhân và chia cùng mức; cộng và trừ cùng mức. Trong mỗi mức, thực hiện từ trái sang phải. Kiểm điều kiện phép chia và điều kiện thực tế.
 
 === "Ví dụ"
 

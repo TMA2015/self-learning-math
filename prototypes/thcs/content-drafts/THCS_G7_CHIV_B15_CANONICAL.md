@@ -82,9 +82,9 @@
 
     ### 3.4. Cạnh huyền – cạnh góc vuông
 
-    **Đề bài.** A, B ở hai phía đường thẳng d, H và K là chân đường vuông góc của A và B trên d, H khác K. Biết AK = BH, AH = BK. Chứng minh HK = KH và \(\triangle AHK=\triangle BKH\), rồi suy góc AKH bằng BHK.
+    **Đề bài.** A, B ở hai phía đường thẳng d, H và K là chân đường vuông góc của A và B trên d, H khác K. Biết AK = BH, AH = BK. Chứng minh \(\triangle AHK=\triangle BKH\), rồi suy góc AKH bằng BHK.
 
-    **Lời giải.** Hai tam giác vuông tại H và K; AK = BH là cặp cạnh huyền, AH = BK là cặp cạnh góc vuông. \(\triangle AHK=\triangle BKH\) (cạnh huyền – cạnh góc vuông). HK và KH là cùng đoạn thẳng, đồng thời \(\widehat{AKH}=\widehat{BHK}\).
+    **Lời giải.** Hai tam giác vuông tại H và K; AK = BH là cặp cạnh huyền, AH = BK là cặp cạnh góc vuông. \(\triangle AHK=\triangle BKH\) (cạnh huyền – cạnh góc vuông). Suy ra \(\widehat{AKH}=\widehat{BHK}\).
 
 === "Lỗi thường gặp"
 

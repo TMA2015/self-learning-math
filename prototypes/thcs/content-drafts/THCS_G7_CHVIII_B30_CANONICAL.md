@@ -46,7 +46,7 @@
 
     <div class="thpt-r4-knowledge-conclusion" role="note"><strong>Khái niệm:</strong> Xác suất là số đo khả năng xảy ra của biến cố, nhận giá trị trong khoảng từ 0 đến 1 (kể cả 0 và 1).</div>
 
-    Xác suất có thể viết dưới dạng phân số, số thập phân, phần trăm. Xác suất lớn hơn biểu thị khả năng xảy ra lớn hơn. Một biến cố có xác suất cao nhưng nhỏ hơn 1 không bảo đảm sẽ xảy ra trong một lần thử.
+    Kí hiệu P(A) chỉ xác suất của biến cố A. Xác suất có thể viết dưới dạng phân số, số thập phân, phần trăm. Xác suất lớn hơn biểu thị khả năng xảy ra lớn hơn. Một biến cố có xác suất cao nhưng nhỏ hơn 1 không bảo đảm sẽ xảy ra trong một lần thử.
 
     ### 2.2. Xác suất của biến cố chắc chắn và không thể
 

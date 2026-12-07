@@ -54,17 +54,17 @@
 
     ### 3.2. Tìm góc còn lại rồi so cạnh
 
-    **Đề bài.** A = 38°, C = 82°. Sắp cạnh giảm dần.
+    **Đề bài.** Tam giác ABC có A = 38°, C = 82°. Sắp cạnh giảm dần.
 
     **Lời giải.** B = 60°, nên C > B > A; AB > AC > BC.
 
     ### 3.3. So sánh trong tam giác vuông
 
-    **Đề bài.** ABC vuông tại B, A = 35°. Cạnh nào ngắn nhất?
+    **Đề bài.** Tam giác ABC vuông tại B, A = 35°. Cạnh nào ngắn nhất?
 
     **Lời giải.** C = 55°, góc A nhỏ nhất nên BC ngắn nhất; AC là cạnh huyền dài nhất.
 
-    ### 3.4. Chứng minh bằng góc ngoài
+    ### 3.4. So sánh cạnh nhờ góc tù
 
     **Đề bài.** ABC có D nằm giữa B,C. Biết góc ADB tù. Chứng minh AB > AD.
 

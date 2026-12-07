@@ -14,7 +14,12 @@
 ## Khóa nguồn
 
 - THCS_G7_CHX_B36_CANONICAL.md: `4bc883159b507751b35bcae02768e019dde7f78e`
-- THCS_G7_CHX_B37_CANONICAL.md: `441e9b8c77e9dcf1a9386d32394ca6d2c4d9ec73`
-- THCS_G7_CHX_ITEMS.json: `b0d67ecf42b0d345e9afaffa2d406088e63b62e8`
+- THCS_G7_CHX_B37_CANONICAL.md: `2013ee17baab6a68d86b8699e2f5e250aa6e8140`
+- THCS_G7_CHX_ITEMS.json: `04136a8b1297b4a18ff451914c3a59f61d4b7faa`
 - THCS_G7_CHX_PLACEMENTS.json: `79a2a20db8a81386b4c096313cc7ca36e08beef7`
 - CĐ20 micro: docs/assets/data/practice/20-hinh-hoc-tong-hop-micro-v1.json — `efaa4bff821023700381edee0168b294c2d3ea05`; reuse GEO20MICRO_004–006,022–026.
+
+
+## Rà soát cuối lớp 7 — #1183 (07/12/2026)
+B37 đặt đúng tiêu đề diện tích bạt hai mái (không phải toàn bộ Sxq), bổ sung yêu cầu tính Sxq/Stp/V trong ví dụ 3.4.
+Giữ ID, đáp án, rubric, placement; cập nhật khóa nguồn; item đổi nội dung: không.

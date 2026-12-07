@@ -824,9 +824,9 @@
   },
   {
     "item_id": "THCS-G7-CHVI-B22-W01",
-    "content_version": "1.0.0",
+    "content_version": "1.0.1",
     "exercise_type": "WRITTEN",
-    "stem": "Một máy bơm chạy đều, bơm được 450 lít trong 6 phút. (a) Lập công thức V theo t phút. (b) Tính thể tích sau 14 phút. (c) Hai bể rỗng được bơm cùng loại máy trong 8 và 12 phút, tổng lượng nước là 1500 lít. Giải thích vì sao số liệu phù hợp với công thức và tìm lượng nước mỗi bể.",
+    "stem": "Một máy bơm chạy đều, bơm được 450 lít trong 6 phút. (a) Lập công thức V theo t phút. (b) Tính thể tích sau 14 phút. (c) Hai bể rỗng được bơm bằng hai máy có lưu lượng bằng lưu lượng của máy trên, trong 8 và 12 phút; nước không tràn và không thoát ra ngoài, tổng lượng nước là 1500 lít. Giải thích vì sao số liệu phù hợp với công thức và tìm lượng nước mỗi bể.",
     "answer_key": "V=75t; 1050 lít; hai bể 600 và 900 lít, tổng 1500.",
     "worked_solution": "Hệ số 450/6=75 lít/phút, V=75t với t≥0 trong thời gian bơm. 14 phút cho 1050 lít. Hai bể nhận 75×8=600 và 75×12=900 lít, tổng 1500. Cùng lưu lượng nên lượng nước tỉ lệ thuận thời gian; cũng có thể chia 1500 theo 8:12.",
     "rubric": [

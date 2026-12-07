@@ -82,7 +82,7 @@
 
     **Lời giải.** Đáy MNP, M'N'P'; cạnh bên MM',NN',PP'; mặt bên MNN'M', NPP'N', PMM'P'.
 
-    ### 3.2. Diện tích xung quanh của lều
+    ### 3.2. Diện tích bạt phủ hai mái lều
 
     **Đề bài.** Lều dạng lăng trụ đứng tam giác có hai đầu tam giác cân cạnh 3,3,2 m, chiều dài lều 4 m. Tính diện tích bạt chỉ phủ hai mái, không phủ mặt tiếp đất và hai đầu.
 
@@ -96,7 +96,7 @@
 
     ### 3.4. Diện tích và thể tích lăng trụ tứ giác
 
-    **Đề bài.** Đáy hình thang vuông có hai cạnh song song 9 và 6 cm, chiều cao 4 cm, cạnh còn lại 5 cm. Chiều cao lăng trụ 10 cm.
+    **Đề bài.** Đáy hình thang vuông có hai cạnh song song 9 và 6 cm, chiều cao 4 cm, cạnh còn lại 5 cm. Chiều cao lăng trụ 10 cm. Tính diện tích xung quanh, diện tích toàn phần và thể tích.
 
     **Lời giải.** \(C=9+6+4+5=24\) cm; \(S_{\text{đáy}}=(9+6)\cdot4/2=30\) cm². \(S_{xq}=240\) cm²; \(S_{tp}=240+60=300\) cm²; \(V=300\) cm³. Hai giá trị số cuối bằng nhau trong ví dụ này nhưng đơn vị và ý nghĩa khác nhau.
 

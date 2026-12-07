@@ -78,7 +78,7 @@
 
     ### 3.2. Sử dụng cạnh chung
 
-    **Đề bài.** Cho P và Q ở hai phía AB, PA = QA, PB = QB. Chứng minh góc PAB bằng QAB.
+    **Đề bài.** Cho A khác B, P và Q ở hai phía đường thẳng AB, PA = QA, PB = QB. Chứng minh góc PAB bằng QAB.
 
     **Lời giải.** Xét \(\triangle PAB\) và \(\triangle QAB\): PA = QA, PB = QB (GT), AB chung. Vậy \(\triangle PAB=\triangle QAB\) (c.c.c), suy ra \(\widehat{PAB}=\widehat{QAB}\).
 
