@@ -1,0 +1,1450 @@
+[
+  {
+    "item_id": "THCS-G8-CHVI-B21-C01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Biểu thức nào không có dạng phân thức đại số như đang viết?",
+    "options": [
+      {
+        "id": "A",
+        "text": "0/(x+4)"
+      },
+      {
+        "id": "B",
+        "text": "(x+4)/(2x−2x)"
+      },
+      {
+        "id": "C",
+        "text": "3x²−2"
+      },
+      {
+        "id": "D",
+        "text": "(x−1)/(x²+1)"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Mẫu phải là đa thức khác đa thức 0."
+    ],
+    "worked_solution": "2x−2x là đa thức 0. Ba biểu thức còn lại có mẫu khác đa thức 0 (đa thức có thể viết với mẫu 1).",
+    "skill_ids": [
+      "nhan-biet-phan-thuc"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHVI_B21_CANONICAL.md",
+      "blob": "a70e69c1c6c04168c5021fbb05360772c01beb03",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHVI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 21, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHVI-B21-C02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Hai phân thức A/B và C/D, với B,D khác đa thức 0, bằng nhau khi nào?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A=C trong mọi trường hợp."
+      },
+      {
+        "id": "B",
+        "text": "AB=CD là đẳng thức đa thức."
+      },
+      {
+        "id": "C",
+        "text": "AD=BC chỉ tại một giá trị của biến."
+      },
+      {
+        "id": "D",
+        "text": "AD=BC là đẳng thức đa thức."
+      }
+    ],
+    "answer_key": "D",
+    "hints": [
+      "Nhớ quy tắc tích chéo của phân số."
+    ],
+    "worked_solution": "Hai phân thức bằng nhau khi hai tích chéo AD,BC là cùng một đa thức.",
+    "skill_ids": [
+      "hai-phan-thuc-bang-nhau"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHVI_B21_CANONICAL.md",
+      "blob": "a70e69c1c6c04168c5021fbb05360772c01beb03",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHVI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "D"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 21, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHVI-B21-P01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Tìm điều kiện xác định của (2x−y)/[3y(x+y)].",
+    "options": [
+      {
+        "id": "A",
+        "text": "y≠0 và x+y≠0"
+      },
+      {
+        "id": "B",
+        "text": "x≠0 và y≠0"
+      },
+      {
+        "id": "C",
+        "text": "2x−y≠0"
+      },
+      {
+        "id": "D",
+        "text": "y≠0 hoặc x+y≠0"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "Tích ở mẫu khác 0 khi mọi nhân tử khác 0."
+    ],
+    "worked_solution": "3y(x+y)≠0 tương đương y≠0 đồng thời x+y≠0.",
+    "skill_ids": [
+      "dieu-kien-xac-dinh"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHVI_B21_CANONICAL.md",
+      "blob": "a70e69c1c6c04168c5021fbb05360772c01beb03",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHVI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 21, mục 2.3; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHVI-B21-P02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "So sánh hai phân thức (4x−12)/(x²−9) và 4/(x+3). Kết luận nào đúng?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Không bằng nhau theo tích chéo."
+      },
+      {
+        "id": "B",
+        "text": "Cả hai đều xác định tại x=3."
+      },
+      {
+        "id": "C",
+        "text": "Bằng nhau theo tích chéo; tại x=3 chỉ phân thức thứ hai xác định."
+      },
+      {
+        "id": "D",
+        "text": "Cả hai không xác định tại x=3."
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Phân tích x²−9 thành tích, kiểm từng mẫu."
+    ],
+    "worked_solution": "(4x−12)(x+3)=4(x²−9). Tại x=3, mẫu đầu bằng 0, mẫu sau bằng 6.",
+    "skill_ids": [
+      "hai-phan-thuc-bang-nhau"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHVI_B21_CANONICAL.md",
+      "blob": "a70e69c1c6c04168c5021fbb05360772c01beb03",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHVI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 21, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHVI-B21-P03",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Giá trị của (2x²−3)/(x−2) tại x=−1 là:",
+    "options": [
+      {
+        "id": "A",
+        "text": "−1/3"
+      },
+      {
+        "id": "B",
+        "text": "1"
+      },
+      {
+        "id": "C",
+        "text": "−3"
+      },
+      {
+        "id": "D",
+        "text": "1/3"
+      }
+    ],
+    "answer_key": "D",
+    "hints": [
+      "Thế số âm trong ngoặc."
+    ],
+    "worked_solution": "Tử 2·1−3=−1, mẫu −3, thương 1/3.",
+    "skill_ids": [
+      "tinh-gia-tri-phan-thuc"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHVI_B21_CANONICAL.md",
+      "blob": "a70e69c1c6c04168c5021fbb05360772c01beb03",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHVI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "D"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 21, mục 2.3; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHVI-B21-W01",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Cho P=(3x+9)/(x²−9), Q=3/(x−3). (a) Viết điều kiện xác định riêng của P và Q. (b) Chứng minh chúng bằng nhau theo tích chéo. (c) Tính P tại x=0; giải thích P và Q tại x=−3.",
+    "answer_key": "P: x≠±3; Q: x≠3; bằng nhau theo tích chéo; P(0)=−1; P không xác định tại −3, Q(−3)=−1/2.",
+    "worked_solution": "P có mẫu (x−3)(x+3), Q có mẫu x−3. Hai tích chéo (3x+9)(x−3)=3(x²−9) nên bằng nhau. P(0)=9/(−9)=−1. Tại −3, mẫu P bằng 0; Q có mẫu −6, giá trị −1/2. Không gán giá trị Q cho P tại điểm bị loại.",
+    "rubric": [
+      {
+        "criterion": "Viết đúng hai điều kiện xác định.",
+        "points": 1
+      },
+      {
+        "criterion": "Chứng minh tích chéo đúng.",
+        "points": 1
+      },
+      {
+        "criterion": "Tính P(0) đúng.",
+        "points": 1
+      },
+      {
+        "criterion": "Phân biệt giá trị tại −3.",
+        "points": 1
+      }
+    ],
+    "rubric_total": 4,
+    "skill_ids": [
+      "dieu-kien-xac-dinh",
+      "hai-phan-thuc-bang-nhau",
+      "tinh-gia-tri-phan-thuc"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHVI_B21_CANONICAL.md",
+      "blob": "a70e69c1c6c04168c5021fbb05360772c01beb03",
+      "heading": "§2.1–2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHVI"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 21; chấp nhận cách giải tương đương đúng; rubric chỉ để tự đối chiếu."
+  },
+  {
+    "item_id": "THCS-G8-CHVI-B22-C01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Viết (2x−7)/(3−x) với mẫu x−3.",
+    "options": [
+      {
+        "id": "A",
+        "text": "(2x−7)/(x−3)"
+      },
+      {
+        "id": "B",
+        "text": "(7−2x)/(x−3)"
+      },
+      {
+        "id": "C",
+        "text": "(2x+7)/(x−3)"
+      },
+      {
+        "id": "D",
+        "text": "(7+2x)/(x−3)"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Nhân cả tử và mẫu với −1."
+    ],
+    "worked_solution": "−(2x−7)=7−2x, −(3−x)=x−3.",
+    "skill_ids": [
+      "doi-dau-phan-thuc"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHVI_B22_CANONICAL.md",
+      "blob": "3a2d0b94b48eb3821c6b6aa7bd37f833703f41f3",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHVI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 22, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHVI-B22-C02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Chọn MTC 12x²(x+2)³ cho mẫu 4x(x+2). Nhân tử phụ của mẫu này là:",
+    "options": [
+      {
+        "id": "A",
+        "text": "3x²(x+2)³"
+      },
+      {
+        "id": "B",
+        "text": "3x(x+2)"
+      },
+      {
+        "id": "C",
+        "text": "3x(x+2)²"
+      },
+      {
+        "id": "D",
+        "text": "8x(x+2)²"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Chia MTC cho mẫu đã cho."
+    ],
+    "worked_solution": "12x²(x+2)³ : [4x(x+2)] = 3x(x+2)².",
+    "skill_ids": [
+      "quy-dong-mau-thuc"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHVI_B22_CANONICAL.md",
+      "blob": "3a2d0b94b48eb3821c6b6aa7bd37f833703f41f3",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHVI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 22, mục 2.3; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHVI-B22-P01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Rút gọn (6x²−24)/(9x²+36x+36), với x≠−2.",
+    "options": [
+      {
+        "id": "A",
+        "text": "2(x−2)/[3(x+2)]"
+      },
+      {
+        "id": "B",
+        "text": "2(x+2)/[3(x−2)]"
+      },
+      {
+        "id": "C",
+        "text": "2(x−2)/3"
+      },
+      {
+        "id": "D",
+        "text": "2/3"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "Phân tích tử và mẫu thành tích, khử x+2."
+    ],
+    "worked_solution": "Tử 6(x−2)(x+2), mẫu 9(x+2)². Chia cho 3(x+2), được 2(x−2)/[3(x+2)].",
+    "skill_ids": [
+      "rut-gon-phan-thuc"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHVI_B22_CANONICAL.md",
+      "blob": "3a2d0b94b48eb3821c6b6aa7bd37f833703f41f3",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHVI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 22, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHVI-B22-P02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Cho P=(x²−6x+9)/(x−3). Kết luận đúng khi rút gọn và xét giá trị là:",
+    "options": [
+      {
+        "id": "A",
+        "text": "P=x−3 với mọi x, P(3)=0."
+      },
+      {
+        "id": "B",
+        "text": "P=x−3 với x≠3; P(3) không xác định."
+      },
+      {
+        "id": "C",
+        "text": "P=x+3 với x≠3."
+      },
+      {
+        "id": "D",
+        "text": "P=x−3 với x≠−3; P(3)=0."
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Giữ điều kiện mẫu ban đầu khác 0."
+    ],
+    "worked_solution": "P=(x−3)²/(x−3)=x−3 trên x≠3. Tại 3, mẫu ban đầu bằng 0.",
+    "skill_ids": [
+      "giu-dieu-kien-ban-dau"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHVI_B22_CANONICAL.md",
+      "blob": "3a2d0b94b48eb3821c6b6aa7bd37f833703f41f3",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHVI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 22, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHVI-B22-P03",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Quy đồng 2/[3x(x−1)] và 5/[2(x−1)²] với MTC 6x(x−1)². Hai tử mới theo thứ tự là:",
+    "options": [
+      {
+        "id": "A",
+        "text": "2(x−1) và 5x"
+      },
+      {
+        "id": "B",
+        "text": "4x và 15(x−1)"
+      },
+      {
+        "id": "C",
+        "text": "12(x−1) và 30x"
+      },
+      {
+        "id": "D",
+        "text": "4(x−1) và 15x"
+      }
+    ],
+    "answer_key": "D",
+    "hints": [
+      "Nhân tử phụ lần lượt 2(x−1), 3x."
+    ],
+    "worked_solution": "Nhân tử đầu 2 với 2(x−1); nhân tử thứ hai 5 với 3x.",
+    "skill_ids": [
+      "quy-dong-mau-thuc"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHVI_B22_CANONICAL.md",
+      "blob": "3a2d0b94b48eb3821c6b6aa7bd37f833703f41f3",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHVI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "D"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 22, mục 2.3; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHVI-B22-P04",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Tìm a để a(x−4)/(x²−16) và 7/(x+4) là hai phân thức bằng nhau.",
+    "options": [
+      {
+        "id": "A",
+        "text": "a=7"
+      },
+      {
+        "id": "B",
+        "text": "a=−7"
+      },
+      {
+        "id": "C",
+        "text": "a=4"
+      },
+      {
+        "id": "D",
+        "text": "a=16"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "Phân tích x²−16 và so tích chéo."
+    ],
+    "worked_solution": "Vế trái rút thành a/(x+4). Hai phân thức bằng nhau khi a(x+4)=7(x+4) là đẳng thức; a=7.",
+    "skill_ids": [
+      "hai-phan-thuc-bang-nhau"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHVI_B22_CANONICAL.md",
+      "blob": "3a2d0b94b48eb3821c6b6aa7bd37f833703f41f3",
+      "heading": "§2.1–2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHVI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 22, mục 2.1–2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHVI-B22-W01",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Cho P=(4x²−36)/(2x²−6x). (a) Tìm ĐKXĐ. (b) Rút gọn. (c) Tính P tại x=−3 và xét x=3.",
+    "answer_key": "x≠0,3; P=2(x+3)/x; P(−3)=0; P(3) không xác định.",
+    "worked_solution": "Mẫu 2x(x−3) khác 0 khi x≠0,3. Tử 4(x−3)(x+3); chia cả tử, mẫu cho 2(x−3), được 2(x+3)/x. Tại −3, kết quả 0; tại 3, mẫu ban đầu bằng 0 nên không có giá trị.",
+    "rubric": [
+      {
+        "criterion": "Phân tích mẫu và tìm ĐKXĐ.",
+        "points": 1
+      },
+      {
+        "criterion": "Phân tích tử đúng.",
+        "points": 1
+      },
+      {
+        "criterion": "Rút gọn đúng và giữ điều kiện.",
+        "points": 1
+      },
+      {
+        "criterion": "Xét hai giá trị đúng.",
+        "points": 1
+      }
+    ],
+    "rubric_total": 4,
+    "skill_ids": [
+      "rut-gon-phan-thuc",
+      "giu-dieu-kien-ban-dau",
+      "tinh-gia-tri-phan-thuc"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHVI_B22_CANONICAL.md",
+      "blob": "3a2d0b94b48eb3821c6b6aa7bd37f833703f41f3",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHVI"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 22; chấp nhận cách giải tương đương đúng; rubric chỉ để tự đối chiếu."
+  },
+  {
+    "item_id": "THCS-G8-CHVI-B22-W02",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Quy đồng 3/[4x(x+1)²], 2/[6x²(x+1)] và 1/[−2(x+1)] bằng một mẫu thức chung có hệ số nguyên dương gọn. Nêu điều kiện chung và nhân tử phụ.",
+    "answer_key": "x≠0,−1; MTC 12x²(x+1)²; sau đổi dấu phân thức ba: nhân tử phụ 3x, 2(x+1), 6x²(x+1); tử mới 9x, 4(x+1), −6x²(x+1).",
+    "worked_solution": "Đổi phân thức ba thành −1/[2(x+1)]. Chọn 12x²(x+1)² vì BCNN(4,6,2)=12, lấy lũy thừa cao nhất của x và x+1. Chia MTC cho từng mẫu: 3x, 2(x+1), 6x²(x+1). Nhân cả tử lẫn mẫu tương ứng được ba tử mới 9x,4(x+1),−6x²(x+1). Giữ x≠0,−1.",
+    "rubric": [
+      {
+        "criterion": "Đổi dấu và nêu điều kiện đúng.",
+        "points": 1
+      },
+      {
+        "criterion": "Chọn MTC hợp lí.",
+        "points": 1
+      },
+      {
+        "criterion": "Tìm đúng nhân tử phụ.",
+        "points": 1
+      },
+      {
+        "criterion": "Viết ba phân thức quy đồng đúng.",
+        "points": 1
+      }
+    ],
+    "rubric_total": 4,
+    "skill_ids": [
+      "quy-dong-mau-thuc",
+      "doi-dau-phan-thuc"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHVI_B22_CANONICAL.md",
+      "blob": "3a2d0b94b48eb3821c6b6aa7bd37f833703f41f3",
+      "heading": "§2.1–2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHVI"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 22; chấp nhận cách giải tương đương đúng; rubric chỉ để tự đối chiếu."
+  },
+  {
+    "item_id": "THCS-G8-CHVI-B23-C01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Cộng (3x−4)/(x+5) và (2x+1)/(x+5), với x≠−5.",
+    "options": [
+      {
+        "id": "A",
+        "text": "(5x−3)/(2x+10)"
+      },
+      {
+        "id": "B",
+        "text": "(x−3)/(x+5)"
+      },
+      {
+        "id": "C",
+        "text": "(5x−3)/(x+5)"
+      },
+      {
+        "id": "D",
+        "text": "(5x+5)/(x+5)"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Cộng tử, giữ mẫu."
+    ],
+    "worked_solution": "(3x−4)+(2x+1)=5x−3.",
+    "skill_ids": [
+      "cong-tru-phan-thuc"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHVI_B23_CANONICAL.md",
+      "blob": "1e6afd644a5f4f5d8319169123311ff631f24a94",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHVI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 23, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHVI-B23-C02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Phân thức đối của (4x−3)/(x+1) là:",
+    "options": [
+      {
+        "id": "A",
+        "text": "(4x+3)/(x+1)"
+      },
+      {
+        "id": "B",
+        "text": "(4x−3)/(x+1)"
+      },
+      {
+        "id": "C",
+        "text": "(x+1)/(4x−3)"
+      },
+      {
+        "id": "D",
+        "text": "(3−4x)/(x+1)"
+      }
+    ],
+    "answer_key": "D",
+    "hints": [
+      "Đổi dấu cả tử, giữ mẫu."
+    ],
+    "worked_solution": "Phân thức đối có tử −(4x−3)=3−4x, tổng hai phân thức bằng 0.",
+    "skill_ids": [
+      "cong-tru-phan-thuc"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHVI_B23_CANONICAL.md",
+      "blob": "1e6afd644a5f4f5d8319169123311ff631f24a94",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHVI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "D"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 23, mục 2.3; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHVI-B23-P01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Tính 3/(2x)+1/(6x²), với x≠0.",
+    "options": [
+      {
+        "id": "A",
+        "text": "(3x+1)/(6x²)"
+      },
+      {
+        "id": "B",
+        "text": "(9x+1)/(6x²)"
+      },
+      {
+        "id": "C",
+        "text": "4/(6x²)"
+      },
+      {
+        "id": "D",
+        "text": "(9x+1)/(8x³)"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "MTC 6x², nhân tử phụ của mẫu đầu là 3x."
+    ],
+    "worked_solution": "Tử chung 3·3x+1=9x+1.",
+    "skill_ids": [
+      "cong-tru-phan-thuc"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHVI_B23_CANONICAL.md",
+      "blob": "1e6afd644a5f4f5d8319169123311ff631f24a94",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHVI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 23, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHVI-B23-P02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Tính 2/(x−4)−3/(4−x), với x≠4.",
+    "options": [
+      {
+        "id": "A",
+        "text": "−1/(x−4)"
+      },
+      {
+        "id": "B",
+        "text": "1/(x−4)"
+      },
+      {
+        "id": "C",
+        "text": "5/(x−4)"
+      },
+      {
+        "id": "D",
+        "text": "5/(4−x)"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "4−x=−(x−4)."
+    ],
+    "worked_solution": "2/(x−4)−[−3/(x−4)]=5/(x−4).",
+    "skill_ids": [
+      "cong-tru-phan-thuc"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHVI_B23_CANONICAL.md",
+      "blob": "1e6afd644a5f4f5d8319169123311ff631f24a94",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHVI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 23, mục 2.3; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHVI-B23-P03",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Rút gọn 5/x−[2/(x+3)−(1/x+2/(x+3))], với x≠0,−3.",
+    "options": [
+      {
+        "id": "A",
+        "text": "6/x"
+      },
+      {
+        "id": "B",
+        "text": "4/x"
+      },
+      {
+        "id": "C",
+        "text": "6/(x+3)"
+      },
+      {
+        "id": "D",
+        "text": "4/(x+3)"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "Bỏ hai lớp ngoặc, đổi dấu mọi số hạng khi cần."
+    ],
+    "worked_solution": "Còn 5/x−2/(x+3)+1/x+2/(x+3)=6/x.",
+    "skill_ids": [
+      "bieu-thuc-nhieu-phep-tinh"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHVI_B23_CANONICAL.md",
+      "blob": "1e6afd644a5f4f5d8319169123311ff631f24a94",
+      "heading": "§2.4",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHVI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 23, mục 2.4; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHVI-B23-P04",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Cho P=1/(x−2)−1/(x−2)+3/(x+1). Kết luận nào đúng?",
+    "options": [
+      {
+        "id": "A",
+        "text": "P=3/(x+1) với x≠−1, kể cả x=2."
+      },
+      {
+        "id": "B",
+        "text": "P=3/(x+1) với x≠2,−1."
+      },
+      {
+        "id": "C",
+        "text": "P=3/(x−2) với x≠2."
+      },
+      {
+        "id": "D",
+        "text": "P=0 với x≠2,−1."
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Triệt tiêu hai phân thức đối nhưng giữ mọi mẫu gốc."
+    ],
+    "worked_solution": "P=3/(x+1); điều kiện ban đầu x−2≠0 và x+1≠0.",
+    "skill_ids": [
+      "giu-dieu-kien-ban-dau"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHVI_B23_CANONICAL.md",
+      "blob": "1e6afd644a5f4f5d8319169123311ff631f24a94",
+      "heading": "§2.4",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHVI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 23, mục 2.4; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHVI-B23-W01",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Cho P=2/(x−3)+1/(x+3)−(x+9)/(x²−9). (a) Tìm ĐKXĐ. (b) Quy đồng và rút gọn P. (c) Tính P tại x=5.",
+    "answer_key": "x≠±3; P=2/(x+3); P(5)=1/4.",
+    "worked_solution": "MTC (x−3)(x+3), điều kiện x≠±3. Tử 2(x+3)+(x−3)−(x+9)=2x−6=2(x−3). Rút gọn P=2/(x+3), vẫn loại x=3 và −3. P(5)=2/8=1/4.",
+    "rubric": [
+      {
+        "criterion": "Nêu đúng ĐKXĐ.",
+        "points": 1
+      },
+      {
+        "criterion": "Quy đồng đúng.",
+        "points": 1
+      },
+      {
+        "criterion": "Thu gọn tử và rút gọn, giữ điều kiện.",
+        "points": 1
+      },
+      {
+        "criterion": "Tính giá trị đúng.",
+        "points": 1
+      }
+    ],
+    "rubric_total": 4,
+    "skill_ids": [
+      "cong-tru-phan-thuc",
+      "bieu-thuc-nhieu-phep-tinh",
+      "giu-dieu-kien-ban-dau",
+      "tinh-gia-tri-phan-thuc"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHVI_B23_CANONICAL.md",
+      "blob": "1e6afd644a5f4f5d8319169123311ff631f24a94",
+      "heading": "§2.1–2.4",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHVI"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 23; chấp nhận cách giải tương đương đúng; rubric chỉ để tự đối chiếu."
+  },
+  {
+    "item_id": "THCS-G8-CHVI-B24-C01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Tính 4x/(3y) · 9y²/(8x), với x,y≠0.",
+    "options": [
+      {
+        "id": "A",
+        "text": "3/(2y)"
+      },
+      {
+        "id": "B",
+        "text": "2y/3"
+      },
+      {
+        "id": "C",
+        "text": "3x/2"
+      },
+      {
+        "id": "D",
+        "text": "3y/2"
+      }
+    ],
+    "answer_key": "D",
+    "hints": [
+      "Nhân tử, mẫu rồi khử x và y."
+    ],
+    "worked_solution": "36xy²/(24xy)=3y/2.",
+    "skill_ids": [
+      "nhan-phan-thuc"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHVI_B24_CANONICAL.md",
+      "blob": "cc774e2f935d1a67f6daa2470650dfbd2a1ad8be",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHVI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "D"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 24, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHVI-B24-C02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Phân thức nghịch đảo của (2x+1)/(x−4) là gì khi x≠4,−1/2?",
+    "options": [
+      {
+        "id": "A",
+        "text": "(x−4)/(2x+1)"
+      },
+      {
+        "id": "B",
+        "text": "−(2x+1)/(x−4)"
+      },
+      {
+        "id": "C",
+        "text": "(2x+1)/(x−4)"
+      },
+      {
+        "id": "D",
+        "text": "(4−x)/(2x+1)"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "Đổi chỗ tử và mẫu, tích phải bằng 1."
+    ],
+    "worked_solution": "Nghịch đảo (x−4)/(2x+1), cả hai mẫu khác 0.",
+    "skill_ids": [
+      "chia-phan-thuc"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHVI_B24_CANONICAL.md",
+      "blob": "cc774e2f935d1a67f6daa2470650dfbd2a1ad8be",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHVI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 24, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHVI-B24-C03",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Điều kiện xác định của phép chia 1/(x+2) : (x−5)/(x−1) là:",
+    "options": [
+      {
+        "id": "A",
+        "text": "x≠−2,5"
+      },
+      {
+        "id": "B",
+        "text": "x≠−2,1"
+      },
+      {
+        "id": "C",
+        "text": "x≠−2,1,5"
+      },
+      {
+        "id": "D",
+        "text": "x≠1,5"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Hai mẫu gốc và tử của số chia đều khác 0."
+    ],
+    "worked_solution": "Loại −2 do mẫu đầu, 1 do mẫu số chia, 5 do số chia bằng 0.",
+    "skill_ids": [
+      "dieu-kien-xac-dinh"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHVI_B24_CANONICAL.md",
+      "blob": "cc774e2f935d1a67f6daa2470650dfbd2a1ad8be",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHVI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 24, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHVI-B24-P01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Tính (x²−16)/(3x) · 6x²/(x+4), với x≠0,−4.",
+    "options": [
+      {
+        "id": "A",
+        "text": "2x(x+4)"
+      },
+      {
+        "id": "B",
+        "text": "2(x−4)"
+      },
+      {
+        "id": "C",
+        "text": "(x−4)/(2x)"
+      },
+      {
+        "id": "D",
+        "text": "2x(x−4)"
+      }
+    ],
+    "answer_key": "D",
+    "hints": [
+      "Phân tích hiệu bình phương trước khi nhân."
+    ],
+    "worked_solution": "Tích =6x²(x−4)(x+4)/[3x(x+4)]=2x(x−4).",
+    "skill_ids": [
+      "nhan-phan-thuc"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHVI_B24_CANONICAL.md",
+      "blob": "cc774e2f935d1a67f6daa2470650dfbd2a1ad8be",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHVI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "D"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 24, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHVI-B24-P02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Tính (x²−9)/(x+2) : (x+3)/(2x−1), với x≠−2,−3,1/2.",
+    "options": [
+      {
+        "id": "A",
+        "text": "(x+3)(2x−1)/(x+2)"
+      },
+      {
+        "id": "B",
+        "text": "(x−3)(2x−1)/(x+2)"
+      },
+      {
+        "id": "C",
+        "text": "(x−3)/(2x−1)"
+      },
+      {
+        "id": "D",
+        "text": "(x−3)(x+2)/(2x−1)"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Đảo phân thức thứ hai rồi khử nhân tử x+3."
+    ],
+    "worked_solution": "Tử x²−9=(x−3)(x+3), nhân với (2x−1)/(x+3) rồi rút gọn.",
+    "skill_ids": [
+      "chia-phan-thuc"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHVI_B24_CANONICAL.md",
+      "blob": "cc774e2f935d1a67f6daa2470650dfbd2a1ad8be",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHVI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 24, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHVI-B24-P03",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Rút gọn [2/(x−2)+1/(x−2)] · (x−2)/(6x), với x≠0,2.",
+    "options": [
+      {
+        "id": "A",
+        "text": "1/2"
+      },
+      {
+        "id": "B",
+        "text": "3/(2x)"
+      },
+      {
+        "id": "C",
+        "text": "1/(2x)"
+      },
+      {
+        "id": "D",
+        "text": "1/(2x−4)"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Cộng trong ngoặc trước rồi nhân."
+    ],
+    "worked_solution": "Ngoặc bằng 3/(x−2), tích 3/(6x)=1/(2x).",
+    "skill_ids": [
+      "bieu-thuc-nhieu-phep-tinh"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHVI_B24_CANONICAL.md",
+      "blob": "cc774e2f935d1a67f6daa2470650dfbd2a1ad8be",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHVI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 24, mục 2.3; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHVI-B24-P04",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Cho P=1/x : (1/(x−1)−1/(x+1)). Điều kiện xác định của P là:",
+    "options": [
+      {
+        "id": "A",
+        "text": "x≠−1,0,1"
+      },
+      {
+        "id": "B",
+        "text": "x≠0"
+      },
+      {
+        "id": "C",
+        "text": "x≠−1,1"
+      },
+      {
+        "id": "D",
+        "text": "x≠−1,0,1,2"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "Quy đồng số chia và kiểm xem khi nào bằng 0."
+    ],
+    "worked_solution": "Số chia bằng 2/(x²−1), không bằng 0 khi x≠±1; mẫu đầu loại 0.",
+    "skill_ids": [
+      "dieu-kien-xac-dinh"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHVI_B24_CANONICAL.md",
+      "blob": "cc774e2f935d1a67f6daa2470650dfbd2a1ad8be",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHVI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 24, mục 2.3; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHVI-B24-W01",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Cho P=(3/x) : (2/(x−2)−1/x). (a) Viết ĐKXĐ của P, bao gồm điều kiện số chia khác 0. (b) Rút gọn P. (c) Tính P tại x=4 và xét x=−2.",
+    "answer_key": "x≠0,2,−2; P=3(x−2)/(x+2); P(4)=1; P(−2) không xác định.",
+    "worked_solution": "Hai mẫu cho x≠0,2. Số chia = [2x−(x−2)]/[x(x−2)]=(x+2)/[x(x−2)], nên thêm x≠−2. P=3/x·x(x−2)/(x+2)=3(x−2)/(x+2). P(4)=6/6=1. Tại −2 số chia bằng 0.",
+    "rubric": [
+      {
+        "criterion": "Nêu điều kiện các mẫu.",
+        "points": 1
+      },
+      {
+        "criterion": "Tính số chia và điều kiện khác 0.",
+        "points": 1
+      },
+      {
+        "criterion": "Đổi chia thành nhân, rút gọn đúng.",
+        "points": 1
+      },
+      {
+        "criterion": "Tính và xét giá trị đúng.",
+        "points": 1
+      }
+    ],
+    "rubric_total": 4,
+    "skill_ids": [
+      "chia-phan-thuc",
+      "bieu-thuc-nhieu-phep-tinh",
+      "dieu-kien-xac-dinh",
+      "giu-dieu-kien-ban-dau"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHVI_B24_CANONICAL.md",
+      "blob": "cc774e2f935d1a67f6daa2470650dfbd2a1ad8be",
+      "heading": "§2.2–2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHVI"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 24; chấp nhận cách giải tương đương đúng; rubric chỉ để tự đối chiếu."
+  },
+  {
+    "item_id": "THCS-G8-CHVI-B24-W02",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Một nhóm dự kiến đóng gói 180 sản phẩm trong t giờ (t>0). Nhóm thứ hai có năng suất bằng 2/3 nhóm đầu. Hai nhóm làm cùng lúc, năng suất mỗi nhóm không đổi. (a) Viết năng suất từng nhóm. (b) Viết năng suất tổng. (c) Tính thời gian hai nhóm đóng 450 sản phẩm theo t, rồi tính khi t=4.",
+    "answer_key": "180/t và 120/t sản phẩm/giờ; tổng 300/t; thời gian 3t/2 giờ; tại t=4 là 6 giờ.",
+    "worked_solution": "Nhóm đầu 180/t, nhóm hai (2/3)(180/t)=120/t. Tổng 300/t sản phẩm/giờ, dương khi t>0. Thời gian =450:(300/t)=450t/300=3t/2 giờ. Khi t=4, thời gian 6 giờ.",
+    "rubric": [
+      {
+        "criterion": "Viết hai năng suất đúng.",
+        "points": 1
+      },
+      {
+        "criterion": "Cộng năng suất đúng.",
+        "points": 1
+      },
+      {
+        "criterion": "Lập phép chia và rút gọn.",
+        "points": 1
+      },
+      {
+        "criterion": "Thế số, điều kiện và đơn vị đúng.",
+        "points": 1
+      }
+    ],
+    "rubric_total": 4,
+    "skill_ids": [
+      "cong-tru-phan-thuc",
+      "nhan-phan-thuc",
+      "chia-phan-thuc",
+      "bieu-thuc-nhieu-phep-tinh"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHVI_B24_CANONICAL.md",
+      "blob": "cc774e2f935d1a67f6daa2470650dfbd2a1ad8be",
+      "heading": "§2.1–2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHVI"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 24; chấp nhận cách giải tương đương đúng; rubric chỉ để tự đối chiếu."
+  }
+]
