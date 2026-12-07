@@ -1,0 +1,1479 @@
+[
+  {
+    "item_id": "THCS-G9-CHVII-B22-C01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Mẫu dữ liệu về số lần mượn sách: 0, 1, 3, 1, 2, 1, 0, 2, 3, 1. Tần số của giá trị 1 là",
+    "options": [
+      {
+        "id": "A",
+        "text": "1"
+      },
+      {
+        "id": "B",
+        "text": "4"
+      },
+      {
+        "id": "C",
+        "text": "3"
+      },
+      {
+        "id": "D",
+        "text": "10"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Đếm số lần xuất hiện của số 1."
+    ],
+    "worked_solution": "Giá trị 1 xuất hiện 4 lần trong mẫu 10 quan sát.",
+    "skill_ids": [
+      "bang-tan-so"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHVII_B22_CANONICAL.md",
+      "blob": "84275bda85a1944e9b1a605e827012774ecf4450",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHVII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 22, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHVII-B22-C02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Mẫu màu yêu thích gồm đỏ, xanh, đỏ, vàng, xanh, đỏ, vàng. Cỡ mẫu là",
+    "options": [
+      {
+        "id": "A",
+        "text": "3"
+      },
+      {
+        "id": "B",
+        "text": "4"
+      },
+      {
+        "id": "C",
+        "text": "5"
+      },
+      {
+        "id": "D",
+        "text": "7"
+      }
+    ],
+    "answer_key": "D",
+    "hints": [
+      "Đếm toàn bộ kết quả, kể cả những giá trị lặp."
+    ],
+    "worked_solution": "Có 7 câu trả lời; 3 là số loại màu khác nhau.",
+    "skill_ids": [
+      "bang-tan-so"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHVII_B22_CANONICAL.md",
+      "blob": "84275bda85a1944e9b1a605e827012774ecf4450",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHVII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "D"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 22, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHVII-B22-P01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Bảng tần số số bài tập đã làm: 0, 1, 2, 3, 4 bài tương ứng 2, 3, 8, 6, 1 bạn. Có bao nhiêu bạn làm ít nhất 2 bài?",
+    "options": [
+      {
+        "id": "A",
+        "text": "15"
+      },
+      {
+        "id": "B",
+        "text": "14"
+      },
+      {
+        "id": "C",
+        "text": "8"
+      },
+      {
+        "id": "D",
+        "text": "5"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "Cộng các tần số của 2,3,4 bài."
+    ],
+    "worked_solution": "8+6+1=15 bạn.",
+    "skill_ids": [
+      "bang-tan-so"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHVII_B22_CANONICAL.md",
+      "blob": "84275bda85a1944e9b1a605e827012774ecf4450",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHVII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 22, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHVII-B22-P02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Một mẫu 42 quan sát có bốn tần số 9, 12, m, 7. Tần số m bằng",
+    "options": [
+      {
+        "id": "A",
+        "text": "12"
+      },
+      {
+        "id": "B",
+        "text": "13"
+      },
+      {
+        "id": "C",
+        "text": "14"
+      },
+      {
+        "id": "D",
+        "text": "16"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Tổng tần số bằng cỡ mẫu."
+    ],
+    "worked_solution": "m=42−9−12−7=14.",
+    "skill_ids": [
+      "bang-tan-so"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHVII_B22_CANONICAL.md",
+      "blob": "84275bda85a1944e9b1a605e827012774ecf4450",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHVII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 22, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHVII-B22-P03",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Biểu đồ tần số dạng đoạn thẳng có các điểm (1;4), (2;9), (3;6), (4;1); trục ngang là số cuốn sách, trục đứng là số bạn. Giá trị xuất hiện nhiều nhất là",
+    "options": [
+      {
+        "id": "A",
+        "text": "1 cuốn"
+      },
+      {
+        "id": "B",
+        "text": "2 cuốn"
+      },
+      {
+        "id": "C",
+        "text": "3 cuốn"
+      },
+      {
+        "id": "D",
+        "text": "4 cuốn"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Tìm điểm có tung độ lớn nhất."
+    ],
+    "worked_solution": "Tung độ lớn nhất 9 tại hoành độ 2; có 9 bạn đọc 2 cuốn.",
+    "skill_ids": [
+      "bieu-do-tan-so"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHVII_B22_CANONICAL.md",
+      "blob": "84275bda85a1944e9b1a605e827012774ecf4450",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHVII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 22, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHVII-B22-P04",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Một biểu đồ tranh ghi số lượt mượn sách A có 3 hình, B có 5 hình, C có 2 hình. Mỗi hình đại diện 4 lượt. Cỡ mẫu là",
+    "options": [
+      {
+        "id": "A",
+        "text": "10 lượt"
+      },
+      {
+        "id": "B",
+        "text": "20 lượt"
+      },
+      {
+        "id": "C",
+        "text": "12 lượt"
+      },
+      {
+        "id": "D",
+        "text": "40 lượt"
+      }
+    ],
+    "answer_key": "D",
+    "hints": [
+      "Tổng số hình nhân với số lượt mỗi hình."
+    ],
+    "worked_solution": "(3+5+2)·4=40 lượt.",
+    "skill_ids": [
+      "bieu-do-tan-so"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHVII_B22_CANONICAL.md",
+      "blob": "84275bda85a1944e9b1a605e827012774ecf4450",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHVII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "D"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 22, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHVII-B22-P05",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Biểu đồ cột nào chắc chắn là biểu đồ tần số?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Số học sinh đạt từng mức điểm"
+      },
+      {
+        "id": "B",
+        "text": "Nhiệt độ trung bình từng tháng"
+      },
+      {
+        "id": "C",
+        "text": "Giá một cân gạo ở từng cửa hàng"
+      },
+      {
+        "id": "D",
+        "text": "Chiều cao của từng cây"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "Tần số phải là số quan sát thuộc từng giá trị."
+    ],
+    "worked_solution": "Số học sinh đạt từng mức điểm là số lần mức điểm xuất hiện trong mẫu; ba biểu đồ kia ghi đại lượng khác.",
+    "skill_ids": [
+      "bieu-do-tan-so"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHVII_B22_CANONICAL.md",
+      "blob": "84275bda85a1944e9b1a605e827012774ecf4450",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHVII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 22, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHVII-B22-W01",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Mẫu số lần đến sân thể thao của 18 bạn: 1, 3, 2, 0, 1, 2, 2, 4, 3, 1, 0, 3, 2, 1, 4, 2, 3, 2. Lập bảng tần số, xác định cỡ mẫu, giá trị phổ biến nhất và số bạn đến không quá 2 lần.",
+    "answer_key": "Các giá trị 0,1,2,3,4 có tần số 2,4,6,4,2; n=18; phổ biến nhất 2 lần; không quá 2 lần: 12 bạn.",
+    "worked_solution": "Đếm số lần của từng giá trị theo thứ tự 0 đến 4 được 2,4,6,4,2. Tổng 18. Giá trị 2 có tần số 6 lớn nhất. Không quá 2 gồm 0,1,2, có 2+4+6=12 bạn.",
+    "rubric": [
+      {
+        "criterion": "Liệt kê đủ năm giá trị và tần số",
+        "points": 1
+      },
+      {
+        "criterion": "Tính đúng cỡ mẫu",
+        "points": 1
+      },
+      {
+        "criterion": "Xác định đúng giá trị phổ biến",
+        "points": 1
+      },
+      {
+        "criterion": "Cộng đúng số bạn không quá 2 lần",
+        "points": 1
+      }
+    ],
+    "rubric_total": 4,
+    "skill_ids": [
+      "bang-tan-so"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHVII_B22_CANONICAL.md",
+      "blob": "84275bda85a1944e9b1a605e827012774ecf4450",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHVII"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 22, mục 2.1; chấp nhận cách giải tương đương đúng; rubric chỉ để tự đối chiếu."
+  },
+  {
+    "item_id": "THCS-G9-CHVII-B22-W02",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Bảng tần số số anh chị em ruột của 30 bạn: 0,1,2,3,4 ứng với 5,12,8,4,1 bạn. Vẽ biểu đồ cột và đoạn thẳng; nhận xét giá trị có tần số lớn nhất.",
+    "answer_key": "Cột cao 5,12,8,4,1; đoạn thẳng qua (0;5),(1;12),(2;8),(3;4),(4;1); giá trị 1 phổ biến nhất.",
+    "worked_solution": "Vẽ trục ngang số anh chị em, trục đứng số bạn từ 0 đến ít nhất 12. Dựng năm cột rời chiều cao 5,12,8,4,1. Ở hình khác, đặt năm điểm tương ứng rồi nối theo thứ tự. Ghi tiêu đề, tên trục. Tần số lớn nhất 12 ứng với 1 anh/chị/em ruột.",
+    "rubric": [
+      {
+        "criterion": "Chọn trục và thang đo đúng",
+        "points": 1
+      },
+      {
+        "criterion": "Vẽ năm cột đúng tần số",
+        "points": 1
+      },
+      {
+        "criterion": "Vẽ và nối đúng năm điểm",
+        "points": 1
+      },
+      {
+        "criterion": "Ghi nhãn và nhận xét đúng",
+        "points": 1
+      }
+    ],
+    "rubric_total": 4,
+    "skill_ids": [
+      "bieu-do-tan-so"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHVII_B22_CANONICAL.md",
+      "blob": "84275bda85a1944e9b1a605e827012774ecf4450",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHVII"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 22, mục 2.2; chấp nhận cách giải tương đương đúng; rubric chỉ để tự đối chiếu."
+  },
+  {
+    "item_id": "THCS-G9-CHVII-B23-C01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Trong 80 lượt quan sát, giá trị X xuất hiện 24 lần. Tần số tương đối của X là",
+    "options": [
+      {
+        "id": "A",
+        "text": "24%"
+      },
+      {
+        "id": "B",
+        "text": "80%"
+      },
+      {
+        "id": "C",
+        "text": "30%"
+      },
+      {
+        "id": "D",
+        "text": "3%"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Chia tần số cho cỡ mẫu."
+    ],
+    "worked_solution": "24/80=0,3=30%.",
+    "skill_ids": [
+      "tan-suat"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHVII_B23_CANONICAL.md",
+      "blob": "960dc59d192128fe700678439135357559ff9a08",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHVII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 23, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHVII-B23-C02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Tần số tương đối 35% ứng với góc ở tâm của quạt bằng",
+    "options": [
+      {
+        "id": "A",
+        "text": "126°"
+      },
+      {
+        "id": "B",
+        "text": "35°"
+      },
+      {
+        "id": "C",
+        "text": "72°"
+      },
+      {
+        "id": "D",
+        "text": "135°"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "Đổi 35% thành 0,35, nhân 360°."
+    ],
+    "worked_solution": "360°·0,35=126°.",
+    "skill_ids": [
+      "bieu-do-tan-so-tuong-doi"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHVII_B23_CANONICAL.md",
+      "blob": "960dc59d192128fe700678439135357559ff9a08",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHVII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 23, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHVII-B23-P01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Một bảng có bốn tần số tương đối chính xác 15%, 25%, 40%, x%. Giá trị x là",
+    "options": [
+      {
+        "id": "A",
+        "text": "15"
+      },
+      {
+        "id": "B",
+        "text": "25"
+      },
+      {
+        "id": "C",
+        "text": "10"
+      },
+      {
+        "id": "D",
+        "text": "20"
+      }
+    ],
+    "answer_key": "D",
+    "hints": [
+      "Tổng các tỉ lệ đúng bằng 100%."
+    ],
+    "worked_solution": "x=100−15−25−40=20.",
+    "skill_ids": [
+      "bang-tan-so-tuong-doi"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHVII_B23_CANONICAL.md",
+      "blob": "960dc59d192128fe700678439135357559ff9a08",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHVII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "D"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 23, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHVII-B23-P02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Mẫu 120 học sinh, mỗi em chọn đúng một hoạt động. Tỉ lệ chọn cờ vua chính xác 15%. Có bao nhiêu em chọn cờ vua?",
+    "options": [
+      {
+        "id": "A",
+        "text": "15"
+      },
+      {
+        "id": "B",
+        "text": "18"
+      },
+      {
+        "id": "C",
+        "text": "20"
+      },
+      {
+        "id": "D",
+        "text": "12"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Nhân cỡ mẫu với 15/100."
+    ],
+    "worked_solution": "120·0,15=18 em.",
+    "skill_ids": [
+      "bang-tan-so-tuong-doi"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHVII_B23_CANONICAL.md",
+      "blob": "960dc59d192128fe700678439135357559ff9a08",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHVII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 23, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHVII-B23-P03",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Lớp A có 18/30 bạn thích chạy, lớp B có 24/48 bạn thích chạy. Nhận xét đúng là",
+    "options": [
+      {
+        "id": "A",
+        "text": "A có tỉ lệ 60%, cao hơn B có tỉ lệ 50%"
+      },
+      {
+        "id": "B",
+        "text": "B có tỉ lệ cao hơn vì 24>18"
+      },
+      {
+        "id": "C",
+        "text": "Hai lớp cùng tỉ lệ"
+      },
+      {
+        "id": "D",
+        "text": "A có tỉ lệ 18%, B có 24%"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "Chia cho cỡ mẫu của từng lớp."
+    ],
+    "worked_solution": "18/30=60%, 24/48=50%. A có tỉ lệ lớn hơn dù số bạn ít hơn.",
+    "skill_ids": [
+      "tan-suat"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHVII_B23_CANONICAL.md",
+      "blob": "960dc59d192128fe700678439135357559ff9a08",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHVII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 23, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHVII-B23-P04",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Thử một vòng quay 200 lần: xanh 74, đỏ 66, vàng 60. Ước lượng xác suất kim không chỉ màu vàng là",
+    "options": [
+      {
+        "id": "A",
+        "text": "30%"
+      },
+      {
+        "id": "B",
+        "text": "37%"
+      },
+      {
+        "id": "C",
+        "text": "70%"
+      },
+      {
+        "id": "D",
+        "text": "33%"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Cộng tần số xanh và đỏ, chia 200."
+    ],
+    "worked_solution": "(74+66)/200=70%. Đây là ước lượng từ quan sát.",
+    "skill_ids": [
+      "tan-suat"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHVII_B23_CANONICAL.md",
+      "blob": "960dc59d192128fe700678439135357559ff9a08",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHVII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 23, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHVII-B23-P05",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "40 bạn có thể chọn nhiều môn yêu thích. Có 24 bạn chọn Toán, 20 chọn Văn, 16 chọn Anh. Biểu đồ nào phù hợp để thể hiện tỉ lệ trên số bạn của từng môn?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Quạt tròn 60%,50%,40%"
+      },
+      {
+        "id": "B",
+        "text": "Quạt tròn 24%,20%,16%"
+      },
+      {
+        "id": "C",
+        "text": "Quạt tròn ba phần bằng nhau"
+      },
+      {
+        "id": "D",
+        "text": "Biểu đồ cột tỉ lệ 60%,50%,40%"
+      }
+    ],
+    "answer_key": "D",
+    "hints": [
+      "Tỉ lệ chồng lấn không tạo thành một hình tròn 100%."
+    ],
+    "worked_solution": "24/40=60%,20/40=50%,16/40=40%, tổng 150%. Dùng biểu đồ cột cho ba tỉ lệ, không dùng quạt tròn.",
+    "skill_ids": [
+      "bieu-do-tan-so-tuong-doi"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHVII_B23_CANONICAL.md",
+      "blob": "960dc59d192128fe700678439135357559ff9a08",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHVII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "D"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 23, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHVII-B23-P06",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Ba giá trị mỗi giá trị xuất hiện đúng 1 lần trong mẫu 3 quan sát. Tần số tương đối mỗi giá trị làm tròn đến hàng phần mười của phần trăm là 33,3%. Nhận xét đúng là",
+    "options": [
+      {
+        "id": "A",
+        "text": "Bảng sai vì tổng không đúng 100%"
+      },
+      {
+        "id": "B",
+        "text": "Tổng hiển thị 99,9% do làm tròn; tổng chính xác bằng 100%"
+      },
+      {
+        "id": "C",
+        "text": "Phải đổi tần số một giá trị thành 2"
+      },
+      {
+        "id": "D",
+        "text": "Tần số tương đối thực là 33,3% chính xác"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Phân biệt giá trị chính xác 1/3 và số đã làm tròn."
+    ],
+    "worked_solution": "1/3≈33,3%, ba số hiển thị cộng 99,9%. Tổng chính xác của ba phân số 1/3 là 1.",
+    "skill_ids": [
+      "bang-tan-so-tuong-doi"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHVII_B23_CANONICAL.md",
+      "blob": "960dc59d192128fe700678439135357559ff9a08",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHVII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 23, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHVII-B23-W01",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Mỗi người trong 60 người chọn đúng một phương tiện: xe đạp 18, xe buýt 24, đi bộ 12, phương tiện khác 6. Lập bảng tần số tương đối và vẽ biểu đồ hình quạt tròn.",
+    "answer_key": "Tỉ lệ 30%,40%,20%,10%; góc 108°,144°,72°,36°.",
+    "worked_solution": "Tổng 60. Chia các số 18,24,12,6 cho 60 được 30%,40%,20%,10%. Nhân từng tỉ lệ dạng thập phân với 360° được các góc 108°,144°,72°,36°. Dựng bốn quạt theo thứ tự, ghi phần trăm, chú giải và tiêu đề.",
+    "rubric": [
+      {
+        "criterion": "Xác định đúng cỡ mẫu",
+        "points": 1
+      },
+      {
+        "criterion": "Lập đúng bảng phần trăm",
+        "points": 1
+      },
+      {
+        "criterion": "Tính bốn góc có tổng 360°",
+        "points": 1
+      },
+      {
+        "criterion": "Vẽ và ghi nhãn đúng",
+        "points": 1
+      }
+    ],
+    "rubric_total": 4,
+    "skill_ids": [
+      "bieu-do-tan-so-tuong-doi"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHVII_B23_CANONICAL.md",
+      "blob": "960dc59d192128fe700678439135357559ff9a08",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHVII"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 23, mục 2.2; chấp nhận cách giải tương đương đúng; rubric chỉ để tự đối chiếu."
+  },
+  {
+    "item_id": "THCS-G9-CHVII-B23-W02",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Thống kê 150 lượt quan sát một loại hạt nảy mầm: 114 lượt nảy mầm và 36 lượt không nảy mầm. Lập bảng tần số tương đối, ước lượng xác suất nảy mầm và ước lượng số hạt nảy mầm nếu thử 250 hạt trong điều kiện tương tự. Giải thích vì sao kết quả sau chỉ là ước lượng.",
+    "answer_key": "76%,24%; xác suất ước lượng 0,76; khoảng 190 hạt.",
+    "worked_solution": "114/150=76%,36/150=24%. Ước lượng xác suất nảy mầm 0,76. Nếu điều kiện tương tự, số dự kiến 250·0,76=190; không khẳng định đúng 190 vì kết quả thực nghiệm có thể dao động.",
+    "rubric": [
+      {
+        "criterion": "Tính đúng hai tần số tương đối",
+        "points": 1
+      },
+      {
+        "criterion": "Ước lượng xác suất đúng",
+        "points": 1
+      },
+      {
+        "criterion": "Tính số hạt dự kiến",
+        "points": 1
+      },
+      {
+        "criterion": "Phân biệt ước lượng với chắc chắn",
+        "points": 1
+      }
+    ],
+    "rubric_total": 4,
+    "skill_ids": [
+      "tan-suat"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHVII_B23_CANONICAL.md",
+      "blob": "960dc59d192128fe700678439135357559ff9a08",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHVII"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 23, mục 2.1; chấp nhận cách giải tương đương đúng; rubric chỉ để tự đối chiếu."
+  },
+  {
+    "item_id": "THCS-G9-CHVII-B24-C01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Giá trị 20 thuộc nhóm nào trong các nhóm [0;10), [10;20), [20;30), [30;40)?",
+    "options": [
+      {
+        "id": "A",
+        "text": "[20;30)"
+      },
+      {
+        "id": "B",
+        "text": "[10;20)"
+      },
+      {
+        "id": "C",
+        "text": "Cả hai nhóm giữa"
+      },
+      {
+        "id": "D",
+        "text": "Không thuộc nhóm nào"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "Khoảng nửa kín nhận đầu mút trái, loại đầu mút phải."
+    ],
+    "worked_solution": "20≥20 và 20<30, nên chỉ thuộc [20;30).",
+    "skill_ids": [
+      "du-lieu-ghep-nhom"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHVII_B24_CANONICAL.md",
+      "blob": "545f35747081557c3b98209501bf29d24de8a712",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHVII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 24, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHVII-B24-C02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Giá trị đại diện của nhóm [12;18) là",
+    "options": [
+      {
+        "id": "A",
+        "text": "12"
+      },
+      {
+        "id": "B",
+        "text": "18"
+      },
+      {
+        "id": "C",
+        "text": "15"
+      },
+      {
+        "id": "D",
+        "text": "6"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Lấy trung bình cộng hai đầu mút."
+    ],
+    "worked_solution": "(12+18)/2=15.",
+    "skill_ids": [
+      "du-lieu-ghep-nhom"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHVII_B24_CANONICAL.md",
+      "blob": "545f35747081557c3b98209501bf29d24de8a712",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHVII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 24, mục 2.3; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHVII-B24-C03",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Bốn nhóm có tần số 5, 9, 12, 4. Cỡ mẫu bằng",
+    "options": [
+      {
+        "id": "A",
+        "text": "12"
+      },
+      {
+        "id": "B",
+        "text": "25"
+      },
+      {
+        "id": "C",
+        "text": "20"
+      },
+      {
+        "id": "D",
+        "text": "30"
+      }
+    ],
+    "answer_key": "D",
+    "hints": [
+      "Cộng tất cả tần số."
+    ],
+    "worked_solution": "5+9+12+4=30.",
+    "skill_ids": [
+      "bang-tan-so-ghep-nhom"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHVII_B24_CANONICAL.md",
+      "blob": "545f35747081557c3b98209501bf29d24de8a712",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHVII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "D"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 24, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHVII-B24-P01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Mẫu 3, 5, 5, 6, 9, 10, 11, 14, 15, 16 được ghép vào [0;5), [5;10), [10;15), [15;20). Tần số lần lượt là",
+    "options": [
+      {
+        "id": "A",
+        "text": "3, 2, 3, 2"
+      },
+      {
+        "id": "B",
+        "text": "1, 4, 3, 2"
+      },
+      {
+        "id": "C",
+        "text": "1, 5, 2, 2"
+      },
+      {
+        "id": "D",
+        "text": "1, 4, 4, 1"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Các số 5,10,15 thuộc nhóm bắt đầu tại chúng."
+    ],
+    "worked_solution": "Nhóm 1: 3; nhóm 2: 5,5,6,9; nhóm 3: 10,11,14; nhóm 4: 15,16. Tần số 1,4,3,2.",
+    "skill_ids": [
+      "bang-tan-so-ghep-nhom"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHVII_B24_CANONICAL.md",
+      "blob": "545f35747081557c3b98209501bf29d24de8a712",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHVII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 24, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHVII-B24-P02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Mẫu 50 bạn có thời gian đọc sách [0;10), [10;20), [20;30), [30;40) phút với tần số 8,12,18,12. Tỉ lệ đọc ít nhất 20 phút là",
+    "options": [
+      {
+        "id": "A",
+        "text": "60%"
+      },
+      {
+        "id": "B",
+        "text": "36%"
+      },
+      {
+        "id": "C",
+        "text": "24%"
+      },
+      {
+        "id": "D",
+        "text": "40%"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "Cộng hai nhóm bắt đầu từ 20 phút, chia tổng 50."
+    ],
+    "worked_solution": "(18+12)/50=60%.",
+    "skill_ids": [
+      "tan-suat"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHVII_B24_CANONICAL.md",
+      "blob": "545f35747081557c3b98209501bf29d24de8a712",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHVII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 24, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHVII-B24-P03",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Mẫu 80 người được chia thành bốn nhóm có tần số tương đối chính xác 10%, 35%, 40%, 15%. Tần số lần lượt là",
+    "options": [
+      {
+        "id": "A",
+        "text": "10,35,40,15"
+      },
+      {
+        "id": "B",
+        "text": "8,35,40,12"
+      },
+      {
+        "id": "C",
+        "text": "8,28,32,12"
+      },
+      {
+        "id": "D",
+        "text": "8,32,28,12"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Nhân 80 với từng tỉ lệ dạng thập phân."
+    ],
+    "worked_solution": "80·0,1=8; 80·0,35=28; 80·0,4=32; 80·0,15=12.",
+    "skill_ids": [
+      "bang-tan-so-ghep-nhom"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHVII_B24_CANONICAL.md",
+      "blob": "545f35747081557c3b98209501bf29d24de8a712",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHVII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 24, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHVII-B24-P04",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Cho ba nhóm liên tiếp cùng độ rộng [0;5), [5;10), [10;15), tần số tương đối 20%, 50%, 30%. Biểu đồ tần số tương đối ghép nhóm dạng cột được dựng bằng",
+    "options": [
+      {
+        "id": "A",
+        "text": "Ba cột rời cao 20%,50%,30%"
+      },
+      {
+        "id": "B",
+        "text": "Ba cột kề nhau cao 5%,5%,5%"
+      },
+      {
+        "id": "C",
+        "text": "Ba cột kề nhau cao 30%,50%,20%"
+      },
+      {
+        "id": "D",
+        "text": "Ba cột kề nhau cao 20%,50%,30%"
+      }
+    ],
+    "answer_key": "D",
+    "hints": [
+      "Đáy cột là khoảng liên tiếp, chiều cao là tỉ lệ tương ứng."
+    ],
+    "worked_solution": "Các khoảng bằng nhau và kề nhau, dựng ba cột liền nhau cao đúng 20%,50%,30%.",
+    "skill_ids": [
+      "du-lieu-ghep-nhom"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHVII_B24_CANONICAL.md",
+      "blob": "545f35747081557c3b98209501bf29d24de8a712",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHVII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "D"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 24, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHVII-B24-P05",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Các nhóm [2;6), [6;10), [10;14) có tỉ lệ 25%,45%,30%. Khi dùng giá trị đại diện trên trục ngang và phần trăm trên trục đứng, ba điểm là",
+    "options": [
+      {
+        "id": "A",
+        "text": "(2;25),(6;45),(10;30)"
+      },
+      {
+        "id": "B",
+        "text": "(4;25),(8;45),(12;30)"
+      },
+      {
+        "id": "C",
+        "text": "(6;25),(10;45),(14;30)"
+      },
+      {
+        "id": "D",
+        "text": "(25;4),(45;8),(30;12)"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Tính trung điểm từng khoảng rồi ghép với phần trăm."
+    ],
+    "worked_solution": "Trung điểm 4,8,12, ghép tỉ lệ 25,45,30.",
+    "skill_ids": [
+      "du-lieu-ghep-nhom"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHVII_B24_CANONICAL.md",
+      "blob": "545f35747081557c3b98209501bf29d24de8a712",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHVII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 24, mục 2.3; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHVII-B24-P06",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Một bảng ghép nhóm có 7 quan sát [0;10) và 13 quan sát [10;20). Có thể biết chính xác bao nhiêu quan sát bằng 15 từ bảng này không?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Có, 13"
+      },
+      {
+        "id": "B",
+        "text": "Có, 7"
+      },
+      {
+        "id": "C",
+        "text": "Không; chỉ biết 15 nằm trong nhóm có 13 quan sát"
+      },
+      {
+        "id": "D",
+        "text": "Có, 20"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Bảng ghép nhóm không lưu từng giá trị."
+    ],
+    "worked_solution": "Nhóm [10;20) gồm 13 quan sát nhưng chưa biết có bao nhiêu giá trị bằng 15.",
+    "skill_ids": [
+      "du-lieu-ghep-nhom"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHVII_B24_CANONICAL.md",
+      "blob": "545f35747081557c3b98209501bf29d24de8a712",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHVII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 24, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHVII-B24-W01",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Dãy chiều dài (cm) của 16 lá cây: 10, 11, 14, 15, 15, 16, 18, 19, 20, 20, 22, 23, 24, 25, 27, 29. Lập bảng tần số và tần số tương đối theo nhóm [10;15), [15;20), [20;25), [25;30). Tính tỉ lệ lá dài ít nhất 20 cm.",
+    "answer_key": "Tần số 3,5,5,3; tỉ lệ 18,75%,31,25%,31,25%,18,75%; ít nhất 20 cm: 50%.",
+    "worked_solution": "Đếm đúng đầu mút trái và loại đầu mút phải: 3,5,5,3. Tổng 16. Chia từng tần số cho 16 được 18,75%,31,25%,31,25%,18,75%. Hai nhóm cuối có 8 lá nên tỉ lệ 50%.",
+    "rubric": [
+      {
+        "criterion": "Ghép đúng từng giá trị và đầu mút",
+        "points": 1
+      },
+      {
+        "criterion": "Lập bảng tần số và tổng 16",
+        "points": 1
+      },
+      {
+        "criterion": "Lập bảng tỉ lệ chính xác",
+        "points": 1
+      },
+      {
+        "criterion": "Tính tỉ lệ theo ngưỡng",
+        "points": 1
+      }
+    ],
+    "rubric_total": 4,
+    "skill_ids": [
+      "bang-tan-so-ghep-nhom"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHVII_B24_CANONICAL.md",
+      "blob": "545f35747081557c3b98209501bf29d24de8a712",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHVII"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 24, mục 2.1; chấp nhận cách giải tương đương đúng; rubric chỉ để tự đối chiếu."
+  },
+  {
+    "item_id": "THCS-G9-CHVII-B24-W02",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Mẫu 40 lượt chạy có thời gian [12;14), [14;16), [16;18), [18;20) giây với tần số 6,14,12,8. Lập bảng tần số tương đối và vẽ cả hai dạng biểu đồ tần số tương đối ghép nhóm (cột và đoạn thẳng dùng giá trị đại diện).",
+    "answer_key": "Tỉ lệ 15%,35%,30%,20%; cột kề nhau; điểm (13;15),(15;35),(17;30),(19;20).",
+    "worked_solution": "Tổng 40; chia từng tần số cho 40. Vẽ cột kề nhau với các đáy rộng 2 giây và chiều cao 15%,35%,30%,20%. Tính các trung điểm 13,15,17,19 rồi vẽ và nối bốn điểm tương ứng. Ghi tên trục, thang phần trăm và tiêu đề ở mỗi hình.",
+    "rubric": [
+      {
+        "criterion": "Tính đúng bảng tỉ lệ",
+        "points": 1
+      },
+      {
+        "criterion": "Vẽ đúng cột kề nhau",
+        "points": 1
+      },
+      {
+        "criterion": "Tìm đúng trung điểm và vẽ đoạn thẳng",
+        "points": 1
+      },
+      {
+        "criterion": "Ghi tên trục và đơn vị",
+        "points": 1
+      }
+    ],
+    "rubric_total": 4,
+    "skill_ids": [
+      "du-lieu-ghep-nhom"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHVII_B24_CANONICAL.md",
+      "blob": "545f35747081557c3b98209501bf29d24de8a712",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHVII"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 24, mục 2.3; chấp nhận cách giải tương đương đúng; rubric chỉ để tự đối chiếu."
+  },
+  {
+    "item_id": "THCS-G9-CHVII-B24-W03",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Hai mẫu đo cùng các nhóm thời gian [0;10), [10;20), [20;30) phút. Mẫu A có tần số 6,8,6; mẫu B có 8,12,20. Lập bảng tần số tương đối từng mẫu, so sánh tỉ lệ thuộc nhóm [20;30) và giải thích vì sao không thể chỉ so sánh số đếm.",
+    "answer_key": "A: 30%,40%,30%; B: 20%,30%,50%; B cao hơn 20 điểm phần trăm.",
+    "worked_solution": "Cỡ mẫu A=20, B=40. Chia tần số mỗi mẫu cho cỡ mẫu tương ứng. Nhóm cuối A 6/20=30%, B 20/40=50%. Chênh lệch 50%−30%=20 điểm phần trăm. Cỡ mẫu khác nhau nên số đếm riêng chưa phản ánh tỉ trọng.",
+    "rubric": [
+      {
+        "criterion": "Tính đúng cỡ mẫu",
+        "points": 1
+      },
+      {
+        "criterion": "Lập đúng hai bảng tỉ lệ",
+        "points": 1
+      },
+      {
+        "criterion": "So sánh đúng nhóm cuối",
+        "points": 1
+      },
+      {
+        "criterion": "Giải thích vai trò mẫu số",
+        "points": 1
+      }
+    ],
+    "rubric_total": 4,
+    "skill_ids": [
+      "tan-suat"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHVII_B24_CANONICAL.md",
+      "blob": "545f35747081557c3b98209501bf29d24de8a712",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHVII"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 24, mục 2.1; chấp nhận cách giải tương đương đúng; rubric chỉ để tự đối chiếu."
+  }
+]
