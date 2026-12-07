@@ -1,0 +1,764 @@
+[
+  {
+    "collection": "SGK:G9:CHV:B14:CORE",
+    "role": "SGK_CORE",
+    "order": 1,
+    "item_id": "GEO19MICRO_001",
+    "skill_id": "day-va-tam",
+    "source_ref": {
+      "path": "docs/assets/data/practice/19-duong-tron-micro-v1.json",
+      "blob": "fdd2e555bcb0af4befb0a50c395750aeb891d0b1"
+    }
+  },
+  {
+    "collection": "SGK:G9:CHV:B14:CORE",
+    "role": "SGK_CORE",
+    "order": 2,
+    "item_id": "GEO19MICRO_002",
+    "skill_id": "cung-va-day",
+    "source_ref": {
+      "path": "docs/assets/data/practice/19-duong-tron-micro-v1.json",
+      "blob": "fdd2e555bcb0af4befb0a50c395750aeb891d0b1"
+    }
+  },
+  {
+    "collection": "SGK:G9:CHV:B15:CORE",
+    "role": "SGK_CORE",
+    "order": 1,
+    "item_id": "GEO19MICRO_003",
+    "skill_id": "do-dai-cung",
+    "source_ref": {
+      "path": "docs/assets/data/practice/19-duong-tron-micro-v1.json",
+      "blob": "fdd2e555bcb0af4befb0a50c395750aeb891d0b1"
+    }
+  },
+  {
+    "collection": "SGK:G9:CHV:B15:CORE",
+    "role": "SGK_CORE",
+    "order": 2,
+    "item_id": "GEO19MICRO_014",
+    "skill_id": "dien-tich-quat-tron",
+    "source_ref": {
+      "path": "docs/assets/data/practice/19-duong-tron-micro-v1.json",
+      "blob": "fdd2e555bcb0af4befb0a50c395750aeb891d0b1"
+    }
+  },
+  {
+    "collection": "SGK:G9:CHV:B15:CORE",
+    "role": "SGK_CORE",
+    "order": 3,
+    "item_id": "GEO19MICRO_015",
+    "skill_id": "dien-tich-vanh-khuyen",
+    "source_ref": {
+      "path": "docs/assets/data/practice/19-duong-tron-micro-v1.json",
+      "blob": "fdd2e555bcb0af4befb0a50c395750aeb891d0b1"
+    }
+  },
+  {
+    "collection": "SGK:G9:CHV:B15:CORE",
+    "role": "SGK_CORE",
+    "order": 4,
+    "item_id": "GEO19MICRO_016",
+    "skill_id": "do-dai-duong-tron",
+    "source_ref": {
+      "path": "docs/assets/data/practice/19-duong-tron-micro-v1.json",
+      "blob": "fdd2e555bcb0af4befb0a50c395750aeb891d0b1"
+    }
+  },
+  {
+    "collection": "SGK:G9:CHV:B16:CORE",
+    "role": "SGK_CORE",
+    "order": 1,
+    "item_id": "GEO19MICRO_004",
+    "skill_id": "vi-tri-tuong-doi-duong-thang-duong-tron",
+    "source_ref": {
+      "path": "docs/assets/data/practice/19-duong-tron-micro-v1.json",
+      "blob": "fdd2e555bcb0af4befb0a50c395750aeb891d0b1"
+    }
+  },
+  {
+    "collection": "SGK:G9:CHV:B17:CORE",
+    "role": "SGK_CORE",
+    "order": 1,
+    "item_id": "GEO19MICRO_005",
+    "skill_id": "vi-tri-tuong-doi-hai-duong-tron",
+    "source_ref": {
+      "path": "docs/assets/data/practice/19-duong-tron-micro-v1.json",
+      "blob": "fdd2e555bcb0af4befb0a50c395750aeb891d0b1"
+    }
+  },
+  {
+    "collection": "SGK:G9:CHV:B17:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 1,
+    "item_id": "GEO19MICRO_006",
+    "skill_id": "vi-tri-tuong-doi-hai-duong-tron",
+    "source_ref": {
+      "path": "docs/assets/data/practice/19-duong-tron-micro-v1.json",
+      "blob": "fdd2e555bcb0af4befb0a50c395750aeb891d0b1"
+    }
+  },
+  {
+    "collection": "SGK:G9:CHV:B13:CORE",
+    "role": "SGK_CORE",
+    "order": 1,
+    "item_id": "THCS-G9-CHV-B13-C01",
+    "skill_id": "day-va-tam"
+  },
+  {
+    "collection": "SGK:G9:CHV:B13:FIRST_TRY",
+    "role": "SGK_FIRST_TRY",
+    "order": 1,
+    "item_id": "THCS-G9-CHV-B13-C01",
+    "skill_id": "day-va-tam"
+  },
+  {
+    "collection": "SGK:G9:CHV:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 1,
+    "item_id": "THCS-G9-CHV-B13-C01",
+    "skill_id": "day-va-tam",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G9:CHV:B13:CORE",
+    "role": "SGK_CORE",
+    "order": 2,
+    "item_id": "THCS-G9-CHV-B13-C02",
+    "skill_id": "day-va-tam"
+  },
+  {
+    "collection": "SGK:G9:CHV:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 2,
+    "item_id": "THCS-G9-CHV-B13-C02",
+    "skill_id": "day-va-tam",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G9:CHV:B13:CORE",
+    "role": "SGK_CORE",
+    "order": 3,
+    "item_id": "THCS-G9-CHV-B13-C03",
+    "skill_id": "day-va-tam"
+  },
+  {
+    "collection": "SGK:G9:CHV:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 3,
+    "item_id": "THCS-G9-CHV-B13-C03",
+    "skill_id": "day-va-tam",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G9:CHV:B13:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 1,
+    "item_id": "THCS-G9-CHV-B13-P01",
+    "skill_id": "day-va-tam"
+  },
+  {
+    "collection": "SGK:G9:CHV:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 4,
+    "item_id": "THCS-G9-CHV-B13-P01",
+    "skill_id": "day-va-tam",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G9:CHV:B13:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 2,
+    "item_id": "THCS-G9-CHV-B13-P02",
+    "skill_id": "day-va-tam"
+  },
+  {
+    "collection": "SGK:G9:CHV:B13:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 3,
+    "item_id": "THCS-G9-CHV-B13-P03",
+    "skill_id": "day-va-tam"
+  },
+  {
+    "collection": "SGK:G9:CHV:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 5,
+    "item_id": "THCS-G9-CHV-B13-P03",
+    "skill_id": "day-va-tam",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G9:CHV:B13:WRITTEN",
+    "role": "SGK_WRITTEN",
+    "order": 1,
+    "item_id": "THCS-G9-CHV-B13-W01",
+    "skill_id": "day-va-tam"
+  },
+  {
+    "collection": "SGK:G9:CHV:B14:CORE",
+    "role": "SGK_CORE",
+    "order": 3,
+    "item_id": "THCS-G9-CHV-B14-C01",
+    "skill_id": "day-va-tam"
+  },
+  {
+    "collection": "SGK:G9:CHV:B14:FIRST_TRY",
+    "role": "SGK_FIRST_TRY",
+    "order": 1,
+    "item_id": "THCS-G9-CHV-B14-C01",
+    "skill_id": "day-va-tam"
+  },
+  {
+    "collection": "SGK:G9:CHV:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 6,
+    "item_id": "THCS-G9-CHV-B14-C01",
+    "skill_id": "day-va-tam",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G9:CHV:B14:CORE",
+    "role": "SGK_CORE",
+    "order": 4,
+    "item_id": "THCS-G9-CHV-B14-C02",
+    "skill_id": "cung-va-day"
+  },
+  {
+    "collection": "SGK:G9:CHV:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 7,
+    "item_id": "THCS-G9-CHV-B14-C02",
+    "skill_id": "cung-va-day",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G9:CHV:B14:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 1,
+    "item_id": "THCS-G9-CHV-B14-P01",
+    "skill_id": "day-va-tam"
+  },
+  {
+    "collection": "SGK:G9:CHV:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 8,
+    "item_id": "THCS-G9-CHV-B14-P01",
+    "skill_id": "day-va-tam",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G9:CHV:B14:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 2,
+    "item_id": "THCS-G9-CHV-B14-P02",
+    "skill_id": "cung-va-day"
+  },
+  {
+    "collection": "SGK:G9:CHV:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 9,
+    "item_id": "THCS-G9-CHV-B14-P02",
+    "skill_id": "cung-va-day",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G9:CHV:B14:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 3,
+    "item_id": "THCS-G9-CHV-B14-P03",
+    "skill_id": "cung-va-day"
+  },
+  {
+    "collection": "SGK:G9:CHV:B14:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 4,
+    "item_id": "THCS-G9-CHV-B14-P04",
+    "skill_id": "cung-va-day"
+  },
+  {
+    "collection": "SGK:G9:CHV:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 10,
+    "item_id": "THCS-G9-CHV-B14-P04",
+    "skill_id": "cung-va-day",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G9:CHV:B14:WRITTEN",
+    "role": "SGK_WRITTEN",
+    "order": 1,
+    "item_id": "THCS-G9-CHV-B14-W01",
+    "skill_id": "day-va-tam"
+  },
+  {
+    "collection": "SGK:G9:CHV:B15:CORE",
+    "role": "SGK_CORE",
+    "order": 5,
+    "item_id": "THCS-G9-CHV-B15-C01",
+    "skill_id": "do-dai-cung"
+  },
+  {
+    "collection": "SGK:G9:CHV:B15:FIRST_TRY",
+    "role": "SGK_FIRST_TRY",
+    "order": 1,
+    "item_id": "THCS-G9-CHV-B15-C01",
+    "skill_id": "do-dai-cung"
+  },
+  {
+    "collection": "SGK:G9:CHV:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 11,
+    "item_id": "THCS-G9-CHV-B15-C01",
+    "skill_id": "do-dai-cung",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G9:CHV:B15:CORE",
+    "role": "SGK_CORE",
+    "order": 6,
+    "item_id": "THCS-G9-CHV-B15-C02",
+    "skill_id": "dien-tich-quat-tron"
+  },
+  {
+    "collection": "SGK:G9:CHV:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 12,
+    "item_id": "THCS-G9-CHV-B15-C02",
+    "skill_id": "dien-tich-quat-tron",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G9:CHV:B15:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 1,
+    "item_id": "THCS-G9-CHV-B15-P01",
+    "skill_id": "do-dai-cung"
+  },
+  {
+    "collection": "SGK:G9:CHV:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 13,
+    "item_id": "THCS-G9-CHV-B15-P01",
+    "skill_id": "do-dai-cung",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G9:CHV:B15:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 2,
+    "item_id": "THCS-G9-CHV-B15-P02",
+    "skill_id": "dien-tich-quat-tron"
+  },
+  {
+    "collection": "SGK:G9:CHV:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 14,
+    "item_id": "THCS-G9-CHV-B15-P02",
+    "skill_id": "dien-tich-quat-tron",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G9:CHV:B15:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 3,
+    "item_id": "THCS-G9-CHV-B15-P03",
+    "skill_id": "dien-tich-vanh-khuyen"
+  },
+  {
+    "collection": "SGK:G9:CHV:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 15,
+    "item_id": "THCS-G9-CHV-B15-P03",
+    "skill_id": "dien-tich-vanh-khuyen",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G9:CHV:B15:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 4,
+    "item_id": "THCS-G9-CHV-B15-P04",
+    "skill_id": "dien-tich-quat-tron"
+  },
+  {
+    "collection": "SGK:G9:CHV:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 16,
+    "item_id": "THCS-G9-CHV-B15-P04",
+    "skill_id": "dien-tich-quat-tron",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G9:CHV:B15:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 5,
+    "item_id": "THCS-G9-CHV-B15-P05",
+    "skill_id": "do-dai-duong-tron"
+  },
+  {
+    "collection": "SGK:G9:CHV:B15:WRITTEN",
+    "role": "SGK_WRITTEN",
+    "order": 1,
+    "item_id": "THCS-G9-CHV-B15-W01",
+    "skill_id": "dien-tich-quat-tron"
+  },
+  {
+    "collection": "SGK:G9:CHV:B15:WRITTEN",
+    "role": "SGK_WRITTEN",
+    "order": 2,
+    "item_id": "THCS-G9-CHV-B15-W02",
+    "skill_id": "dien-tich-vanh-khuyen"
+  },
+  {
+    "collection": "SGK:G9:CHV:B16:CORE",
+    "role": "SGK_CORE",
+    "order": 2,
+    "item_id": "THCS-G9-CHV-B16-C01",
+    "skill_id": "vi-tri-tuong-doi-duong-thang-duong-tron"
+  },
+  {
+    "collection": "SGK:G9:CHV:B16:FIRST_TRY",
+    "role": "SGK_FIRST_TRY",
+    "order": 1,
+    "item_id": "THCS-G9-CHV-B16-C01",
+    "skill_id": "vi-tri-tuong-doi-duong-thang-duong-tron"
+  },
+  {
+    "collection": "SGK:G9:CHV:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 17,
+    "item_id": "THCS-G9-CHV-B16-C01",
+    "skill_id": "vi-tri-tuong-doi-duong-thang-duong-tron",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G9:CHV:B16:CORE",
+    "role": "SGK_CORE",
+    "order": 3,
+    "item_id": "THCS-G9-CHV-B16-C02",
+    "skill_id": "vi-tri-tuong-doi-duong-thang-duong-tron"
+  },
+  {
+    "collection": "SGK:G9:CHV:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 18,
+    "item_id": "THCS-G9-CHV-B16-C02",
+    "skill_id": "vi-tri-tuong-doi-duong-thang-duong-tron",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G9:CHV:B16:CORE",
+    "role": "SGK_CORE",
+    "order": 4,
+    "item_id": "THCS-G9-CHV-B16-C03",
+    "skill_id": "vi-tri-tuong-doi-duong-thang-duong-tron"
+  },
+  {
+    "collection": "SGK:G9:CHV:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 19,
+    "item_id": "THCS-G9-CHV-B16-C03",
+    "skill_id": "vi-tri-tuong-doi-duong-thang-duong-tron",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G9:CHV:B16:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 1,
+    "item_id": "THCS-G9-CHV-B16-P01",
+    "skill_id": "vi-tri-tuong-doi-duong-thang-duong-tron"
+  },
+  {
+    "collection": "SGK:G9:CHV:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 20,
+    "item_id": "THCS-G9-CHV-B16-P01",
+    "skill_id": "vi-tri-tuong-doi-duong-thang-duong-tron",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G9:CHV:B16:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 2,
+    "item_id": "THCS-G9-CHV-B16-P02",
+    "skill_id": "vi-tri-tuong-doi-duong-thang-duong-tron"
+  },
+  {
+    "collection": "SGK:G9:CHV:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 21,
+    "item_id": "THCS-G9-CHV-B16-P02",
+    "skill_id": "vi-tri-tuong-doi-duong-thang-duong-tron",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G9:CHV:B16:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 3,
+    "item_id": "THCS-G9-CHV-B16-P03",
+    "skill_id": "vi-tri-tuong-doi-duong-thang-duong-tron"
+  },
+  {
+    "collection": "SGK:G9:CHV:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 22,
+    "item_id": "THCS-G9-CHV-B16-P03",
+    "skill_id": "vi-tri-tuong-doi-duong-thang-duong-tron",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G9:CHV:B16:WRITTEN",
+    "role": "SGK_WRITTEN",
+    "order": 1,
+    "item_id": "THCS-G9-CHV-B16-W01",
+    "skill_id": "vi-tri-tuong-doi-duong-thang-duong-tron"
+  },
+  {
+    "collection": "SGK:G9:CHV:B16:WRITTEN",
+    "role": "SGK_WRITTEN",
+    "order": 2,
+    "item_id": "THCS-G9-CHV-B16-W02",
+    "skill_id": "vi-tri-tuong-doi-duong-thang-duong-tron"
+  },
+  {
+    "collection": "SGK:G9:CHV:B17:CORE",
+    "role": "SGK_CORE",
+    "order": 2,
+    "item_id": "THCS-G9-CHV-B17-C01",
+    "skill_id": "vi-tri-tuong-doi-hai-duong-tron"
+  },
+  {
+    "collection": "SGK:G9:CHV:B17:FIRST_TRY",
+    "role": "SGK_FIRST_TRY",
+    "order": 1,
+    "item_id": "THCS-G9-CHV-B17-C01",
+    "skill_id": "vi-tri-tuong-doi-hai-duong-tron"
+  },
+  {
+    "collection": "SGK:G9:CHV:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 23,
+    "item_id": "THCS-G9-CHV-B17-C01",
+    "skill_id": "vi-tri-tuong-doi-hai-duong-tron",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G9:CHV:B17:CORE",
+    "role": "SGK_CORE",
+    "order": 3,
+    "item_id": "THCS-G9-CHV-B17-C02",
+    "skill_id": "vi-tri-tuong-doi-hai-duong-tron"
+  },
+  {
+    "collection": "SGK:G9:CHV:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 24,
+    "item_id": "THCS-G9-CHV-B17-C02",
+    "skill_id": "vi-tri-tuong-doi-hai-duong-tron",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G9:CHV:B17:CORE",
+    "role": "SGK_CORE",
+    "order": 4,
+    "item_id": "THCS-G9-CHV-B17-C03",
+    "skill_id": "vi-tri-tuong-doi-hai-duong-tron"
+  },
+  {
+    "collection": "SGK:G9:CHV:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 25,
+    "item_id": "THCS-G9-CHV-B17-C03",
+    "skill_id": "vi-tri-tuong-doi-hai-duong-tron",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G9:CHV:B17:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 2,
+    "item_id": "THCS-G9-CHV-B17-P01",
+    "skill_id": "vi-tri-tuong-doi-hai-duong-tron"
+  },
+  {
+    "collection": "SGK:G9:CHV:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 26,
+    "item_id": "THCS-G9-CHV-B17-P01",
+    "skill_id": "vi-tri-tuong-doi-hai-duong-tron",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G9:CHV:B17:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 3,
+    "item_id": "THCS-G9-CHV-B17-P02",
+    "skill_id": "vi-tri-tuong-doi-hai-duong-tron"
+  },
+  {
+    "collection": "SGK:G9:CHV:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 27,
+    "item_id": "THCS-G9-CHV-B17-P02",
+    "skill_id": "vi-tri-tuong-doi-hai-duong-tron",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G9:CHV:B17:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 4,
+    "item_id": "THCS-G9-CHV-B17-P03",
+    "skill_id": "vi-tri-tuong-doi-hai-duong-tron"
+  },
+  {
+    "collection": "SGK:G9:CHV:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 28,
+    "item_id": "THCS-G9-CHV-B17-P03",
+    "skill_id": "vi-tri-tuong-doi-hai-duong-tron",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G9:CHV:B17:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 5,
+    "item_id": "THCS-G9-CHV-B17-P04",
+    "skill_id": "vi-tri-tuong-doi-hai-duong-tron"
+  },
+  {
+    "collection": "SGK:G9:CHV:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 29,
+    "item_id": "THCS-G9-CHV-B17-P04",
+    "skill_id": "vi-tri-tuong-doi-hai-duong-tron",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G9:CHV:B17:WRITTEN",
+    "role": "SGK_WRITTEN",
+    "order": 1,
+    "item_id": "THCS-G9-CHV-B17-W01",
+    "skill_id": "vi-tri-tuong-doi-hai-duong-tron"
+  },
+  {
+    "collection": "SGK:G9:CHV:B17:WRITTEN",
+    "role": "SGK_WRITTEN",
+    "order": 2,
+    "item_id": "THCS-G9-CHV-B17-W02",
+    "skill_id": "vi-tri-tuong-doi-hai-duong-tron"
+  }
+]

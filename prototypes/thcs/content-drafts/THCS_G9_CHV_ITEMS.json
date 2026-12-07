@@ -1,0 +1,1914 @@
+[
+  {
+    "item_id": "THCS-G9-CHV-B13-C01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Điểm M nằm trên đường tròn (O; 7 cm) khi",
+    "options": [
+      {
+        "id": "A",
+        "text": "OM<7 cm"
+      },
+      {
+        "id": "B",
+        "text": "OM=7 cm"
+      },
+      {
+        "id": "C",
+        "text": "OM>7 cm"
+      },
+      {
+        "id": "D",
+        "text": "OM≤7 cm"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Chỉ lấy các điểm có khoảng cách đúng bằng bán kính."
+    ],
+    "worked_solution": "OM=R là điều kiện thuộc đường tròn; OM≤R mô tả hình tròn.",
+    "skill_ids": [
+      "day-va-tam"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHV_B13_CANONICAL.md",
+      "blob": "ee247899118c76c501b0b10787620ce465219469",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHV"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 13, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHV-B13-C02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Đường tròn có bao nhiêu trục đối xứng?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Một"
+      },
+      {
+        "id": "B",
+        "text": "Hai"
+      },
+      {
+        "id": "C",
+        "text": "Bốn"
+      },
+      {
+        "id": "D",
+        "text": "Vô số"
+      }
+    ],
+    "answer_key": "D",
+    "hints": [
+      "Mọi đường thẳng qua tâm đều là trục đối xứng."
+    ],
+    "worked_solution": "Đường tròn có vô số đường thẳng qua tâm, mỗi đường là một trục đối xứng.",
+    "skill_ids": [
+      "day-va-tam"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHV_B13_CANONICAL.md",
+      "blob": "ee247899118c76c501b0b10787620ce465219469",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHV"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "D"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 13, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHV-B13-C03",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Cho (O; 6 cm), OA=4 cm, OB=6 cm, OC=8 cm. Điểm nằm ngoài đường tròn là",
+    "options": [
+      {
+        "id": "A",
+        "text": "C"
+      },
+      {
+        "id": "B",
+        "text": "A"
+      },
+      {
+        "id": "C",
+        "text": "B"
+      },
+      {
+        "id": "D",
+        "text": "A và C"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "So sánh từng khoảng cách với R."
+    ],
+    "worked_solution": "OC=8>6 nên C ngoài; A trong, B trên.",
+    "skill_ids": [
+      "day-va-tam"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHV_B13_CANONICAL.md",
+      "blob": "ee247899118c76c501b0b10787620ce465219469",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHV"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 13, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHV-B13-P01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Trên Oxy, điểm nào thuộc đường tròn tâm O(0;0), bán kính 13?",
+    "options": [
+      {
+        "id": "A",
+        "text": "(5;10)"
+      },
+      {
+        "id": "B",
+        "text": "(12;5)"
+      },
+      {
+        "id": "C",
+        "text": "(−13;1)"
+      },
+      {
+        "id": "D",
+        "text": "(8;10)"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Tính bình phương khoảng cách tới O."
+    ],
+    "worked_solution": "12²+5²=169=13²; các cặp khác cho 125,170,164.",
+    "skill_ids": [
+      "day-va-tam"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHV_B13_CANONICAL.md",
+      "blob": "ee247899118c76c501b0b10787620ce465219469",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHV"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 13, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHV-B13-P02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Điểm M(−3;4) thuộc đường tròn tâm O(0;0). Điểm đối xứng của M qua trục Oy là",
+    "options": [
+      {
+        "id": "A",
+        "text": "(−3;−4)"
+      },
+      {
+        "id": "B",
+        "text": "(3;−4)"
+      },
+      {
+        "id": "C",
+        "text": "(3;4)"
+      },
+      {
+        "id": "D",
+        "text": "(4;−3)"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Đối xứng qua Oy đổi dấu hoành độ, giữ tung độ."
+    ],
+    "worked_solution": "Ảnh M′(3;4), vẫn thuộc đường tròn vì OM′=OM=5.",
+    "skill_ids": [
+      "day-va-tam"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHV_B13_CANONICAL.md",
+      "blob": "ee247899118c76c501b0b10787620ce465219469",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHV"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 13, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHV-B13-P03",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Tam giác ABC vuông tại A, AB=9 cm, AC=12 cm. Bán kính đường tròn đường kính BC bằng",
+    "options": [
+      {
+        "id": "A",
+        "text": "15 cm"
+      },
+      {
+        "id": "B",
+        "text": "10,5 cm"
+      },
+      {
+        "id": "C",
+        "text": "6 cm"
+      },
+      {
+        "id": "D",
+        "text": "7,5 cm"
+      }
+    ],
+    "answer_key": "D",
+    "hints": [
+      "Tính cạnh huyền rồi chia hai."
+    ],
+    "worked_solution": "BC=√(81+144)=15 cm. Bán kính 7,5 cm.",
+    "skill_ids": [
+      "day-va-tam"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHV_B13_CANONICAL.md",
+      "blob": "ee247899118c76c501b0b10787620ce465219469",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHV"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "D"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 13, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHV-B13-W01",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Hình chữ nhật ABCD có AB=8 cm, BC=15 cm. Chứng minh bốn đỉnh nằm trên một đường tròn, xác định tâm và bán kính.",
+    "answer_key": "Tâm là giao điểm hai đường chéo; R=8,5 cm.",
+    "worked_solution": "Gọi O là giao điểm AC,BD. Hai đường chéo bằng nhau và cắt nhau tại trung điểm, nên OA=OB=OC=OD. AC=√(8²+15²)=17 cm. Vậy cả bốn điểm thuộc (O;8,5 cm).",
+    "rubric": [
+      {
+        "criterion": "Xác định giao điểm hai đường chéo",
+        "points": 1
+      },
+      {
+        "criterion": "Chứng minh bốn khoảng cách bằng nhau",
+        "points": 1
+      },
+      {
+        "criterion": "Tính đúng đường chéo",
+        "points": 1
+      },
+      {
+        "criterion": "Nêu tâm và bán kính",
+        "points": 1
+      }
+    ],
+    "rubric_total": 4,
+    "skill_ids": [
+      "day-va-tam"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHV_B13_CANONICAL.md",
+      "blob": "ee247899118c76c501b0b10787620ce465219469",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHV"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 13, mục 2.1; chấp nhận cách giải tương đương đúng; rubric chỉ để tự đối chiếu."
+  },
+  {
+    "item_id": "THCS-G9-CHV-B14-C01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Đường tròn bán kính 8 cm có dây lớn nhất dài",
+    "options": [
+      {
+        "id": "A",
+        "text": "16 cm"
+      },
+      {
+        "id": "B",
+        "text": "8 cm"
+      },
+      {
+        "id": "C",
+        "text": "4 cm"
+      },
+      {
+        "id": "D",
+        "text": "64 cm"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "Dây lớn nhất là đường kính."
+    ],
+    "worked_solution": "Đường kính bằng 2R=16 cm.",
+    "skill_ids": [
+      "day-va-tam"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHV_B14_CANONICAL.md",
+      "blob": "fd638e22142f85510ab95be035f42d7e5d67d323",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHV"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 14, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHV-B14-C02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Góc ở tâm AOB=112°. Số đo cung lớn AB là",
+    "options": [
+      {
+        "id": "A",
+        "text": "112°"
+      },
+      {
+        "id": "B",
+        "text": "68°"
+      },
+      {
+        "id": "C",
+        "text": "248°"
+      },
+      {
+        "id": "D",
+        "text": "292°"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Tổng số đo hai cung là 360°."
+    ],
+    "worked_solution": "360°−112°=248°.",
+    "skill_ids": [
+      "cung-va-day"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHV_B14_CANONICAL.md",
+      "blob": "fd638e22142f85510ab95be035f42d7e5d67d323",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHV"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 14, mục 2.3; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHV-B14-P01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Đường tròn bán kính 10 cm, khoảng cách từ tâm đến dây AB là 6 cm. Độ dài AB là",
+    "options": [
+      {
+        "id": "A",
+        "text": "8 cm"
+      },
+      {
+        "id": "B",
+        "text": "12 cm"
+      },
+      {
+        "id": "C",
+        "text": "20 cm"
+      },
+      {
+        "id": "D",
+        "text": "16 cm"
+      }
+    ],
+    "answer_key": "D",
+    "hints": [
+      "Hạ OH vuông góc AB; H là trung điểm."
+    ],
+    "worked_solution": "AH=√(100−36)=8 cm; AB=16 cm.",
+    "skill_ids": [
+      "day-va-tam"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHV_B14_CANONICAL.md",
+      "blob": "fd638e22142f85510ab95be035f42d7e5d67d323",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHV"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "D"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 14, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHV-B14-P02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Trên cung nhỏ AC có điểm B sao cho góc ở tâm AOB=42°, BOC=73°. Số đo cung lớn AC là",
+    "options": [
+      {
+        "id": "A",
+        "text": "245°"
+      },
+      {
+        "id": "B",
+        "text": "115°"
+      },
+      {
+        "id": "C",
+        "text": "31°"
+      },
+      {
+        "id": "D",
+        "text": "287°"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "Cộng số đo hai cung nhỏ thành phần, sau đó lấy 360° trừ đi."
+    ],
+    "worked_solution": "Cung nhỏ AC có số đo 115°; cung lớn 245°.",
+    "skill_ids": [
+      "cung-va-day"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHV_B14_CANONICAL.md",
+      "blob": "fd638e22142f85510ab95be035f42d7e5d67d323",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHV"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 14, mục 2.3; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHV-B14-P03",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Kim phút quay 40 phút từ vị trí ban đầu. Cung quét theo chiều quay có số đo",
+    "options": [
+      {
+        "id": "A",
+        "text": "120°"
+      },
+      {
+        "id": "B",
+        "text": "240°"
+      },
+      {
+        "id": "C",
+        "text": "40°"
+      },
+      {
+        "id": "D",
+        "text": "160°"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Một phút ứng với 360°/60=6°."
+    ],
+    "worked_solution": "40·6°=240°.",
+    "skill_ids": [
+      "cung-va-day"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHV_B14_CANONICAL.md",
+      "blob": "fd638e22142f85510ab95be035f42d7e5d67d323",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHV"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 14, mục 2.3; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHV-B14-P04",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Dây AB của đường tròn có độ dài bằng bán kính R. Số đo cung nhỏ AB là",
+    "options": [
+      {
+        "id": "A",
+        "text": "30°"
+      },
+      {
+        "id": "B",
+        "text": "90°"
+      },
+      {
+        "id": "C",
+        "text": "60°"
+      },
+      {
+        "id": "D",
+        "text": "120°"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Tam giác OAB có ba cạnh bằng nhau."
+    ],
+    "worked_solution": "Tam giác đều OAB có góc AOB=60°, nên cung nhỏ 60°.",
+    "skill_ids": [
+      "cung-va-day"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHV_B14_CANONICAL.md",
+      "blob": "fd638e22142f85510ab95be035f42d7e5d67d323",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHV"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 14, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHV-B14-W01",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Cho đường tròn (O; 15 cm) và dây AB=18 cm. Gọi H là chân đường vuông góc từ O xuống AB. Chứng minh H là trung điểm AB và tính OH.",
+    "answer_key": "HA=HB=9 cm; OH=12 cm.",
+    "worked_solution": "Hai tam giác OHA,OHB vuông tại H có cạnh huyền OA=OB và OH chung nên bằng nhau. HA=HB=9 cm. Theo Pythagore OH=√(225−81)=12 cm.",
+    "rubric": [
+      {
+        "criterion": "Chứng minh hai tam giác vuông bằng nhau",
+        "points": 1
+      },
+      {
+        "criterion": "Suy ra trung điểm và nửa dây",
+        "points": 1
+      },
+      {
+        "criterion": "Áp dụng Pythagore",
+        "points": 1
+      },
+      {
+        "criterion": "Kết luận OH",
+        "points": 1
+      }
+    ],
+    "rubric_total": 4,
+    "skill_ids": [
+      "day-va-tam"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHV_B14_CANONICAL.md",
+      "blob": "fd638e22142f85510ab95be035f42d7e5d67d323",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHV"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 14, mục 2.1; chấp nhận cách giải tương đương đúng; rubric chỉ để tự đối chiếu."
+  },
+  {
+    "item_id": "THCS-G9-CHV-B15-C01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Đường tròn bán kính 12 cm. Cung 45° dài",
+    "options": [
+      {
+        "id": "A",
+        "text": "6π cm"
+      },
+      {
+        "id": "B",
+        "text": "12π cm"
+      },
+      {
+        "id": "C",
+        "text": "3π cm"
+      },
+      {
+        "id": "D",
+        "text": "π cm"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Lấy 45/360 lần chu vi."
+    ],
+    "worked_solution": "ℓ=45·12π/180=3π cm.",
+    "skill_ids": [
+      "do-dai-cung"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHV_B15_CANONICAL.md",
+      "blob": "719163da762d5cff3a8288dacfcf700dea728ec5",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHV"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 15, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHV-B15-C02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Hình quạt bán kính 10 cm ứng với cung 72° có diện tích",
+    "options": [
+      {
+        "id": "A",
+        "text": "20π cm²"
+      },
+      {
+        "id": "B",
+        "text": "10π cm²"
+      },
+      {
+        "id": "C",
+        "text": "40π cm²"
+      },
+      {
+        "id": "D",
+        "text": "72π cm²"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "Lấy 72/360 lần diện tích hình tròn."
+    ],
+    "worked_solution": "S=72/360·100π=20π cm².",
+    "skill_ids": [
+      "dien-tich-quat-tron"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHV_B15_CANONICAL.md",
+      "blob": "719163da762d5cff3a8288dacfcf700dea728ec5",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHV"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 15, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHV-B15-P01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Cung của đường tròn bán kính 9 cm dài 5π cm. Số đo cung là",
+    "options": [
+      {
+        "id": "A",
+        "text": "50°"
+      },
+      {
+        "id": "B",
+        "text": "90°"
+      },
+      {
+        "id": "C",
+        "text": "150°"
+      },
+      {
+        "id": "D",
+        "text": "100°"
+      }
+    ],
+    "answer_key": "D",
+    "hints": [
+      "Từ ℓ=nπR/180, tìm n."
+    ],
+    "worked_solution": "n=180·5/9=100°.",
+    "skill_ids": [
+      "do-dai-cung"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHV_B15_CANONICAL.md",
+      "blob": "719163da762d5cff3a8288dacfcf700dea728ec5",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHV"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "D"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 15, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHV-B15-P02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Hình quạt bán kính 5 cm, độ dài cung 3π cm. Diện tích quạt là",
+    "options": [
+      {
+        "id": "A",
+        "text": "15π cm²"
+      },
+      {
+        "id": "B",
+        "text": "15π/2 cm²"
+      },
+      {
+        "id": "C",
+        "text": "25π cm²"
+      },
+      {
+        "id": "D",
+        "text": "3π/2 cm²"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Dùng S=ℓR/2."
+    ],
+    "worked_solution": "S=3π·5/2=15π/2 cm².",
+    "skill_ids": [
+      "dien-tich-quat-tron"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHV_B15_CANONICAL.md",
+      "blob": "719163da762d5cff3a8288dacfcf700dea728ec5",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHV"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 15, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHV-B15-P03",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Vành khuyên có bán kính ngoài 10 cm, diện tích 64π cm². Bán kính trong là",
+    "options": [
+      {
+        "id": "A",
+        "text": "4 cm"
+      },
+      {
+        "id": "B",
+        "text": "8 cm"
+      },
+      {
+        "id": "C",
+        "text": "6 cm"
+      },
+      {
+        "id": "D",
+        "text": "2 cm"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Lập 100−r²=64, lấy r dương."
+    ],
+    "worked_solution": "r²=36 ⇒ r=6 cm.",
+    "skill_ids": [
+      "dien-tich-vanh-khuyen"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHV_B15_CANONICAL.md",
+      "blob": "719163da762d5cff3a8288dacfcf700dea728ec5",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHV"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 15, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHV-B15-P04",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Viên phân ứng với cung nhỏ 90° của đường tròn bán kính 8 cm có diện tích",
+    "options": [
+      {
+        "id": "A",
+        "text": "16π−32 cm²"
+      },
+      {
+        "id": "B",
+        "text": "16π cm²"
+      },
+      {
+        "id": "C",
+        "text": "32π−16 cm²"
+      },
+      {
+        "id": "D",
+        "text": "64π−32 cm²"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "Trừ diện tích tam giác vuông tạo bởi hai bán kính khỏi quạt 90°."
+    ],
+    "worked_solution": "S_quạt=16π; S_tam giác=8·8/2=32. Viên phân 16π−32 cm².",
+    "skill_ids": [
+      "dien-tich-quat-tron"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHV_B15_CANONICAL.md",
+      "blob": "719163da762d5cff3a8288dacfcf700dea728ec5",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHV"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 15, mục 2.3; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHV-B15-P05",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Bánh xe đường kính 60 cm lăn không trượt 50 vòng. Quãng đường chính xác là",
+    "options": [
+      {
+        "id": "A",
+        "text": "15π m"
+      },
+      {
+        "id": "B",
+        "text": "60π m"
+      },
+      {
+        "id": "C",
+        "text": "3000π m"
+      },
+      {
+        "id": "D",
+        "text": "30π m"
+      }
+    ],
+    "answer_key": "D",
+    "hints": [
+      "Đổi 60 cm=0,6 m, nhân chu vi với số vòng."
+    ],
+    "worked_solution": "50·0,6π=30π m.",
+    "skill_ids": [
+      "do-dai-duong-tron"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHV_B15_CANONICAL.md",
+      "blob": "719163da762d5cff3a8288dacfcf700dea728ec5",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHV"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "D"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 15, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHV-B15-W01",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Một hình quạt có bán kính 12 cm và cung 150°. Tính độ dài cung, diện tích và chu vi hình quạt.",
+    "answer_key": "ℓ=10π cm; S=60π cm²; P=10π+24 cm.",
+    "worked_solution": "ℓ=150·π·12/180=10π. S=ℓ·R/2=60π. Chu vi gồm cung và hai bán kính: 10π+24.",
+    "rubric": [
+      {
+        "criterion": "Tính độ dài cung đúng",
+        "points": 1
+      },
+      {
+        "criterion": "Tính diện tích đúng",
+        "points": 1
+      },
+      {
+        "criterion": "Cộng đủ hai bán kính khi tính chu vi",
+        "points": 1
+      },
+      {
+        "criterion": "Ghi đúng đơn vị",
+        "points": 1
+      }
+    ],
+    "rubric_total": 4,
+    "skill_ids": [
+      "dien-tich-quat-tron"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHV_B15_CANONICAL.md",
+      "blob": "719163da762d5cff3a8288dacfcf700dea728ec5",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHV"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 15, mục 2.2; chấp nhận cách giải tương đương đúng; rubric chỉ để tự đối chiếu."
+  },
+  {
+    "item_id": "THCS-G9-CHV-B15-W02",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Một sân tròn bán kính 12 m có đường đi rộng đều 2 m ở sát mép phía trong. Tính diện tích đường đi và phần trăm diện tích sân dành cho đường đi (làm tròn đến hàng phần mười).",
+    "answer_key": "44π m²; khoảng 30,6%.",
+    "worked_solution": "Bán kính phần giữa là 10 m. S_đường=π(144−100)=44π m². Tỉ lệ 44/144·100%≈30,6%.",
+    "rubric": [
+      {
+        "criterion": "Xác định hai bán kính",
+        "points": 1
+      },
+      {
+        "criterion": "Tính diện tích vành khuyên",
+        "points": 1
+      },
+      {
+        "criterion": "Tính tỉ lệ trên toàn sân",
+        "points": 1
+      },
+      {
+        "criterion": "Làm tròn và ghi đơn vị",
+        "points": 1
+      }
+    ],
+    "rubric_total": 4,
+    "skill_ids": [
+      "dien-tich-vanh-khuyen"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHV_B15_CANONICAL.md",
+      "blob": "719163da762d5cff3a8288dacfcf700dea728ec5",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHV"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 15, mục 2.2; chấp nhận cách giải tương đương đúng; rubric chỉ để tự đối chiếu."
+  },
+  {
+    "item_id": "THCS-G9-CHV-B16-C01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Khoảng cách từ tâm O tới đường thẳng a là 3 cm, bán kính đường tròn là 5 cm. Số điểm chung là",
+    "options": [
+      {
+        "id": "A",
+        "text": "0"
+      },
+      {
+        "id": "B",
+        "text": "2"
+      },
+      {
+        "id": "C",
+        "text": "1"
+      },
+      {
+        "id": "D",
+        "text": "Vô số"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "So sánh d với R."
+    ],
+    "worked_solution": "3<5 nên a cắt đường tròn tại hai điểm.",
+    "skill_ids": [
+      "vi-tri-tuong-doi-duong-thang-duong-tron"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHV_B16_CANONICAL.md",
+      "blob": "ac82132b211605712bae358d25a4cd8775002d68",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHV"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 16, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHV-B16-C02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Cho H thuộc (O). Điều kiện đủ để a là tiếp tuyến tại H là",
+    "options": [
+      {
+        "id": "A",
+        "text": "a song song OH"
+      },
+      {
+        "id": "B",
+        "text": "a qua O"
+      },
+      {
+        "id": "C",
+        "text": "a qua H và vuông góc OH"
+      },
+      {
+        "id": "D",
+        "text": "a cách H đúng R"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Tiếp tuyến vuông góc bán kính tại tiếp điểm."
+    ],
+    "worked_solution": "a qua H thuộc (O) và a⊥OH tại H, nên a tiếp xúc (O) tại H.",
+    "skill_ids": [
+      "vi-tri-tuong-doi-duong-thang-duong-tron"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHV_B16_CANONICAL.md",
+      "blob": "ac82132b211605712bae358d25a4cd8775002d68",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHV"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 16, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHV-B16-C03",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Hai tiếp tuyến PA, PB của (O) cắt nhau tại P. Biết PA=7 cm. PB bằng",
+    "options": [
+      {
+        "id": "A",
+        "text": "14 cm"
+      },
+      {
+        "id": "B",
+        "text": "3,5 cm"
+      },
+      {
+        "id": "C",
+        "text": "49 cm"
+      },
+      {
+        "id": "D",
+        "text": "7 cm"
+      }
+    ],
+    "answer_key": "D",
+    "hints": [
+      "Hai tiếp tuyến từ cùng một điểm ngoài có độ dài bằng nhau."
+    ],
+    "worked_solution": "PA=PB theo định lí hai tiếp tuyến cắt nhau.",
+    "skill_ids": [
+      "vi-tri-tuong-doi-duong-thang-duong-tron"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHV_B16_CANONICAL.md",
+      "blob": "ac82132b211605712bae358d25a4cd8775002d68",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHV"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "D"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 16, mục 2.3; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHV-B16-P01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Đường tròn tâm M(2;−5), bán kính 5 trên Oxy có vị trí thế nào với Ox và Oy?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Tiếp xúc Ox, cắt Oy"
+      },
+      {
+        "id": "B",
+        "text": "Cắt Ox, tiếp xúc Oy"
+      },
+      {
+        "id": "C",
+        "text": "Không giao cả hai trục"
+      },
+      {
+        "id": "D",
+        "text": "Tiếp xúc cả hai trục"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "Khoảng cách đến Ox là |y|, đến Oy là |x|."
+    ],
+    "worked_solution": "d(M,Ox)=5=R; d(M,Oy)=2<R. Tiếp xúc Ox, cắt Oy.",
+    "skill_ids": [
+      "vi-tri-tuong-doi-duong-thang-duong-tron"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHV_B16_CANONICAL.md",
+      "blob": "ac82132b211605712bae358d25a4cd8775002d68",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHV"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 16, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHV-B16-P02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Từ P ngoài đường tròn bán kính 8 cm, OP=17 cm, kẻ tiếp tuyến PA. Tính PA.",
+    "options": [
+      {
+        "id": "A",
+        "text": "9 cm"
+      },
+      {
+        "id": "B",
+        "text": "15 cm"
+      },
+      {
+        "id": "C",
+        "text": "25 cm"
+      },
+      {
+        "id": "D",
+        "text": "√353 cm"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Tam giác OAP vuông tại A."
+    ],
+    "worked_solution": "PA=√(289−64)=15 cm.",
+    "skill_ids": [
+      "vi-tri-tuong-doi-duong-thang-duong-tron"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHV_B16_CANONICAL.md",
+      "blob": "ac82132b211605712bae358d25a4cd8775002d68",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHV"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 16, mục 2.3; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHV-B16-P03",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Từ P ngoài (O), kẻ hai tiếp tuyến PA,PB. Biết góc APB=80°. Góc APO bằng",
+    "options": [
+      {
+        "id": "A",
+        "text": "80°"
+      },
+      {
+        "id": "B",
+        "text": "100°"
+      },
+      {
+        "id": "C",
+        "text": "40°"
+      },
+      {
+        "id": "D",
+        "text": "50°"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "PO là tia phân giác góc APB."
+    ],
+    "worked_solution": "APO=80°/2=40°.",
+    "skill_ids": [
+      "vi-tri-tuong-doi-duong-thang-duong-tron"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHV_B16_CANONICAL.md",
+      "blob": "ac82132b211605712bae358d25a4cd8775002d68",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHV"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 16, mục 2.3; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHV-B16-W01",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Cho tam giác ABC cân tại A, O là tâm đường tròn qua ba đỉnh. Chứng minh đường thẳng qua A và song song BC là tiếp tuyến tại A.",
+    "answer_key": "AO vuông góc BC, do đó đường qua A song song BC vuông góc OA tại A.",
+    "worked_solution": "AB=AC nên A thuộc trung trực BC; OB=OC nên O cũng thuộc trung trực BC. A≠O vì A nằm trên đường tròn bán kính dương. AO là trung trực BC. Đường thẳng qua A song song BC vuông góc OA; vì A thuộc (O), áp dụng dấu hiệu tiếp tuyến.",
+    "rubric": [
+      {
+        "criterion": "Chứng minh A và O thuộc trung trực BC",
+        "points": 1
+      },
+      {
+        "criterion": "Suy ra AO⊥BC",
+        "points": 1
+      },
+      {
+        "criterion": "Suy ra đường qua A vuông góc OA",
+        "points": 1
+      },
+      {
+        "criterion": "Áp dụng đủ điều kiện tiếp tuyến",
+        "points": 1
+      }
+    ],
+    "rubric_total": 4,
+    "skill_ids": [
+      "vi-tri-tuong-doi-duong-thang-duong-tron"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHV_B16_CANONICAL.md",
+      "blob": "ac82132b211605712bae358d25a4cd8775002d68",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHV"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 16, mục 2.2; chấp nhận cách giải tương đương đúng; rubric chỉ để tự đối chiếu."
+  },
+  {
+    "item_id": "THCS-G9-CHV-B16-W02",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Cho (O; 9 cm) và P với OP=15 cm. Mô tả cách dựng hai tiếp tuyến PA, PB từ P bằng thước và compa, chứng minh đúng và tính PA,PB.",
+    "answer_key": "Vẽ đường tròn đường kính OP, lấy hai giao điểm A,B; PA=PB=12 cm.",
+    "worked_solution": "Gọi I là trung điểm OP, vẽ đường tròn (I;IO). Đường tròn này cắt (O) tại A,B (như cách dựng ở mục 2.3, do P nằm ngoài (O)). Tam giác OAP và OBP vuông tại A,B theo nhận xét đường tròn đường kính. Vì A,B thuộc (O) và PA⊥OA, PB⊥OB nên đó là hai tiếp tuyến. PA=PB=√(225−81)=12 cm.",
+    "rubric": [
+      {
+        "criterion": "Nêu đúng đường tròn đường kính OP",
+        "points": 1
+      },
+      {
+        "criterion": "Dùng tính chất đường tròn đường kính để chứng minh hai góc vuông",
+        "points": 1
+      },
+      {
+        "criterion": "Kết luận hai tiếp tuyến bằng dấu hiệu",
+        "points": 1
+      },
+      {
+        "criterion": "Tính đúng độ dài",
+        "points": 1
+      }
+    ],
+    "rubric_total": 4,
+    "skill_ids": [
+      "vi-tri-tuong-doi-duong-thang-duong-tron"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHV_B16_CANONICAL.md",
+      "blob": "ac82132b211605712bae358d25a4cd8775002d68",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHV"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 16, mục 2.3; chấp nhận cách giải tương đương đúng; rubric chỉ để tự đối chiếu."
+  },
+  {
+    "item_id": "THCS-G9-CHV-B17-C01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Hai đường tròn có bán kính 6 cm và 4 cm, hai tâm cách nhau 7 cm. Vị trí tương đối là",
+    "options": [
+      {
+        "id": "A",
+        "text": "Tiếp xúc trong"
+      },
+      {
+        "id": "B",
+        "text": "Ngoài nhau"
+      },
+      {
+        "id": "C",
+        "text": "Cắt nhau"
+      },
+      {
+        "id": "D",
+        "text": "Tiếp xúc ngoài"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "So sánh d với hiệu 2 và tổng 10."
+    ],
+    "worked_solution": "2<7<10 nên có hai giao điểm.",
+    "skill_ids": [
+      "vi-tri-tuong-doi-hai-duong-tron"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHV_B17_CANONICAL.md",
+      "blob": "d3c1b0b44eb7729cf0cfac143be143acb8b0677a",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHV"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 17, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHV-B17-C02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Hai đường tròn bán kính 12 cm và 5 cm tiếp xúc trong. Khoảng cách hai tâm là",
+    "options": [
+      {
+        "id": "A",
+        "text": "7 cm"
+      },
+      {
+        "id": "B",
+        "text": "17 cm"
+      },
+      {
+        "id": "C",
+        "text": "5 cm"
+      },
+      {
+        "id": "D",
+        "text": "0 cm"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "Tiếp xúc trong: d bằng hiệu bán kính dương."
+    ],
+    "worked_solution": "d=12−5=7 cm.",
+    "skill_ids": [
+      "vi-tri-tuong-doi-hai-duong-tron"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHV_B17_CANONICAL.md",
+      "blob": "d3c1b0b44eb7729cf0cfac143be143acb8b0677a",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHV"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 17, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHV-B17-C03",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Hai đường tròn cùng tâm, bán kính 4 cm và 6 cm có",
+    "options": [
+      {
+        "id": "A",
+        "text": "Một điểm chung"
+      },
+      {
+        "id": "B",
+        "text": "Hai điểm chung"
+      },
+      {
+        "id": "C",
+        "text": "Vô số điểm chung"
+      },
+      {
+        "id": "D",
+        "text": "Không có điểm chung"
+      }
+    ],
+    "answer_key": "D",
+    "hints": [
+      "Hai bán kính khác nhau và khoảng cách tâm bằng 0."
+    ],
+    "worked_solution": "0<6−4 nên đường tròn lớn đựng đường tròn nhỏ, đồng tâm và không giao nhau.",
+    "skill_ids": [
+      "vi-tri-tuong-doi-hai-duong-tron"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHV_B17_CANONICAL.md",
+      "blob": "d3c1b0b44eb7729cf0cfac143be143acb8b0677a",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHV"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "D"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 17, mục 2.3; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHV-B17-P01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Hai đường tròn bán kính 7 cm và 3 cm. Trong các khoảng cách hai tâm sau, giá trị nào cho hai đường tròn ở ngoài nhau?",
+    "options": [
+      {
+        "id": "A",
+        "text": "4 cm"
+      },
+      {
+        "id": "B",
+        "text": "11 cm"
+      },
+      {
+        "id": "C",
+        "text": "8 cm"
+      },
+      {
+        "id": "D",
+        "text": "10 cm"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Ngoài nhau khi d>R+r."
+    ],
+    "worked_solution": "R+r=10 cm; chỉ 11>10.",
+    "skill_ids": [
+      "vi-tri-tuong-doi-hai-duong-tron"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHV_B17_CANONICAL.md",
+      "blob": "d3c1b0b44eb7729cf0cfac143be143acb8b0677a",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHV"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 17, mục 2.3; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHV-B17-P02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Hai đường tròn phân biệt có bán kính bằng nhau 5 cm. Khoảng cách hai tâm nào cho tiếp xúc?",
+    "options": [
+      {
+        "id": "A",
+        "text": "0 cm"
+      },
+      {
+        "id": "B",
+        "text": "5 cm"
+      },
+      {
+        "id": "C",
+        "text": "10 cm"
+      },
+      {
+        "id": "D",
+        "text": "15 cm"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Tiếp xúc ngoài tại d=R+r; tiếp xúc trong cần hiệu dương."
+    ],
+    "worked_solution": "d=10 cm. d=0 cho hai đường tròn trùng nhau, không phân biệt.",
+    "skill_ids": [
+      "vi-tri-tuong-doi-hai-duong-tron"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHV_B17_CANONICAL.md",
+      "blob": "d3c1b0b44eb7729cf0cfac143be143acb8b0677a",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHV"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 17, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHV-B17-P03",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Hai tâm cách nhau 8 cm, đường tròn thứ nhất bán kính 3 cm. Điều kiện bán kính r của đường tròn thứ hai để chúng cắt nhau là",
+    "options": [
+      {
+        "id": "A",
+        "text": "5<r<11"
+      },
+      {
+        "id": "B",
+        "text": "r≥5"
+      },
+      {
+        "id": "C",
+        "text": "0<r<11"
+      },
+      {
+        "id": "D",
+        "text": "r=5 hoặc r=11"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "Dùng |3−r|<8<3+r."
+    ],
+    "worked_solution": "Từ 8<3+r suy r>5; từ |3−r|<8 suy r<11 (và r>−5). Vậy 5<r<11.",
+    "skill_ids": [
+      "vi-tri-tuong-doi-hai-duong-tron"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHV_B17_CANONICAL.md",
+      "blob": "d3c1b0b44eb7729cf0cfac143be143acb8b0677a",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHV"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 17, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHV-B17-P04",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Hai đường tròn bán kính bằng nhau 13 cm, hai tâm cách nhau 10 cm, cắt nhau tại A,B. Dây chung AB dài",
+    "options": [
+      {
+        "id": "A",
+        "text": "12 cm"
+      },
+      {
+        "id": "B",
+        "text": "26 cm"
+      },
+      {
+        "id": "C",
+        "text": "10 cm"
+      },
+      {
+        "id": "D",
+        "text": "24 cm"
+      }
+    ],
+    "answer_key": "D",
+    "hints": [
+      "Dây chung là trung trực đoạn nối tâm; dùng nửa khoảng cách 5 cm."
+    ],
+    "worked_solution": "Tại giao H, OH=5; AH=√(169−25)=12 cm. AB=24 cm.",
+    "skill_ids": [
+      "vi-tri-tuong-doi-hai-duong-tron"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHV_B17_CANONICAL.md",
+      "blob": "d3c1b0b44eb7729cf0cfac143be143acb8b0677a",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHV"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "D"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 17, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHV-B17-W01",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Cho hai đường tròn (O; 8 cm), (O′; r) với OO′=5 cm, r>0. Xác định tất cả khoảng và giá trị r tương ứng với các vị trí tương đối.",
+    "answer_key": "0<r<3: (O) đựng (O′); r=3: tiếp xúc trong; 3<r<13: cắt; r=13: tiếp xúc trong; r>13: (O′) đựng (O). Không có tiếp xúc ngoài hoặc ngoài nhau.",
+    "worked_solution": "Tổng 8+r luôn lớn hơn 5. Điều kiện cắt là |8−r|<5, tức 3<r<13. Tiếp xúc trong khi |8−r|=5, tức r=3 hoặc 13. Nếu 0<r<3, 8−r>5; nếu r>13, r−8>5, nên đựng nhau với đường tròn lớn tương ứng. Không thể d≥8+r.",
+    "rubric": [
+      {
+        "criterion": "Nhận ra tổng luôn lớn hơn d",
+        "points": 1
+      },
+      {
+        "criterion": "Giải điều kiện cắt",
+        "points": 1
+      },
+      {
+        "criterion": "Tìm hai giá trị tiếp xúc trong",
+        "points": 1
+      },
+      {
+        "criterion": "Phân loại đúng hai miền đựng và loại vị trí ngoài",
+        "points": 1
+      }
+    ],
+    "rubric_total": 4,
+    "skill_ids": [
+      "vi-tri-tuong-doi-hai-duong-tron"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHV_B17_CANONICAL.md",
+      "blob": "d3c1b0b44eb7729cf0cfac143be143acb8b0677a",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHV"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 17, mục 2.3; chấp nhận cách giải tương đương đúng; rubric chỉ để tự đối chiếu."
+  },
+  {
+    "item_id": "THCS-G9-CHV-B17-W02",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Hai đường tròn ngoài nhau có bán kính 7 cm, 2 cm và khoảng cách hai tâm 13 cm. Một tiếp tuyến chung ngoài tiếp xúc tại A,B, hai tâm cùng phía tiếp tuyến. Tính AB.",
+    "answer_key": "AB=12 cm.",
+    "worked_solution": "Qua tâm O′ của đường tròn nhỏ kẻ đường song song AB cắt OA tại H. OA và O′B vuông góc AB, nên O′H=AB và OH=7−2=5 cm. Tam giác OO′H vuông tại H có cạnh huyền 13 cm. AB=√(169−25)=12 cm.",
+    "rubric": [
+      {
+        "criterion": "Kẻ đúng đường phụ song song",
+        "points": 1
+      },
+      {
+        "criterion": "Chỉ ra OH bằng hiệu bán kính, O′H=AB",
+        "points": 1
+      },
+      {
+        "criterion": "Áp dụng Pythagore",
+        "points": 1
+      },
+      {
+        "criterion": "Kết luận đúng đơn vị",
+        "points": 1
+      }
+    ],
+    "rubric_total": 4,
+    "skill_ids": [
+      "vi-tri-tuong-doi-hai-duong-tron"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHV_B17_CANONICAL.md",
+      "blob": "d3c1b0b44eb7729cf0cfac143be143acb8b0677a",
+      "heading": "§2.4",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHV"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 17, mục 2.4; chấp nhận cách giải tương đương đúng; rubric chỉ để tự đối chiếu."
+  }
+]
