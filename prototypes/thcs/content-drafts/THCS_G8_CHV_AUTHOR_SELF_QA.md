@@ -16,8 +16,12 @@
 
 ## Khóa nguồn
 - THCS_G8_CHV_B18_CANONICAL.md: `6a97eceae4298f2ab75f60d3f2fb51771a5689f6`
-- THCS_G8_CHV_B19_CANONICAL.md: `2ae9e4b4070d8f9fb8df7b220787f844d3600c56`
-- THCS_G8_CHV_B20_CANONICAL.md: `4a05acfd985839f94b409f2a793807dbd6b33d71`
-- THCS_G8_CHV_ITEMS.json: `db6ddbf19ff49e0f8252c1b3565152b8f9761e14`
+- THCS_G8_CHV_B19_CANONICAL.md: `ac923a282900305ff2f7bb7139af49055695502c`
+- THCS_G8_CHV_B20_CANONICAL.md: `12b0fd724a716ea4d921eca1ce89bf7fb873201b`
+- THCS_G8_CHV_ITEMS.json: `227efb661c19d8aeec93f7b82fb59a4195cc4af8`
 - THCS_G8_CHV_PLACEMENTS.json: `28a68a26b026aa2eb89830369b1c36b0290d9cd9`
 - CĐ21 docs/assets/data/practice/21-thong-ke-micro-v1.json — `96b5bb27b4aec62ed69a1f591681032d5b74e507`; reuse STA21MICRO_001–003,005–007,010–016,021,023,024.
+
+## Rà soát hình THCS — Issue #1206
+
+- B19/B20: chỉnh màu chữ phần trăm tương phản với từng vùng quạt, giữ màu vùng, số liệu và góc. FNV cec74cc0→38f1eb59, 34f9e295→837d79fd, 64d5f65e→65894d8a, c98a00→dc414ba0. Giữ nguyên cặp biểu đồ trục rút gọn/toàn phần và mốc thời gian cố ý sai/đúng theo ngữ cảnh sư phạm B20. Đã render trực quan SVG nguồn trước/sau trong Chromium, viewport 390/vùng 350px, light/slate; giữ nội dung, dữ kiện, đáp án, ID/version/placement. Cập nhật 19 source.blob. Không phải kiểm website tích hợp.

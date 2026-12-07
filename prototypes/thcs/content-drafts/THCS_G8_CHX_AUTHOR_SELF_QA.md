@@ -15,8 +15,12 @@
 - Hiện hành: 23 item mới; 26 ID chính, 43 placement. Vai trò: {"SGK_CORE":11,"SGK_PRACTICE":11,"SGK_WRITTEN":4,"SGK_FIRST_TRY":2,"SGK_CHAPTER_READINESS":15}. Không suy PASS độc lập hoặc release.
 
 ## Khóa nguồn
-- THCS_G8_CHX_B38_CANONICAL.md: `f7d887d2aa47f54b21feb8bea9371ee88718558b`
-- THCS_G8_CHX_B39_CANONICAL.md: `fee5fdb849bf46fde8df52842c6ca8b855b3cadc`
-- THCS_G8_CHX_ITEMS.json: `4fae8536c7959294251b2b5fe5cb3bce4357cf6a`
+- THCS_G8_CHX_B38_CANONICAL.md: `0eb5c4621443b1a34e8c5c7932e411baef83f98e`
+- THCS_G8_CHX_B39_CANONICAL.md: `6d99471d955b142bb3673a5940d2db6a1d17c1b0`
+- THCS_G8_CHX_ITEMS.json: `30e9b8697ef8a19af0ccfa6fc44ff78016e72294`
 - THCS_G8_CHX_PLACEMENTS.json: `480b8ffe0e45eefd039b3ebc241f049aefd1f02f`
 - CĐ20 docs/assets/data/practice/20-hinh-hoc-tong-hop-micro-v1.json — `efaa4bff821023700381edee0168b294c2d3ea05`; reuse GEO20MICRO_007–009.
+
+## Rà soát hình THCS — Issue #1206
+
+- B38: điều chỉnh hình chiếu đáy, A(225;205), O(195;159) đúng trọng tâm của A,B(64;136),C(296;136), M(144,5;170,5) đúng trung điểm AB; S(195;22), SO đứng và tách SA, SM đúng nối trung điểm; dời nhãn. FNV fdc06ea6→6180bdac. B39: dời O,d và nhãn d khai triển khỏi nét; FNV 5f5398b1→e03ef3d6, 7a1a0d86→e491c90c. Giữ quan hệ, dữ kiện, công thức và hình khai triển khác. Đã render trực quan SVG nguồn trước/sau trong Chromium, viewport 390/vùng 350px, light/slate; giữ nội dung, dữ kiện, đáp án, ID/version/placement. Cập nhật 23 source.blob. Không phải kiểm website tích hợp.

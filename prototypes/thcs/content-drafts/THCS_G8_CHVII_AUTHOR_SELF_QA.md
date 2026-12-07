@@ -20,9 +20,13 @@
 - THCS_G8_CHVII_B25_CANONICAL.md: `ef9804ba4d99526e94e073d2672b91fc8126323b`
 - THCS_G8_CHVII_B26_CANONICAL.md: `402f42289dbdd68a8285d6fee896b5a94f96b8f3`
 - THCS_G8_CHVII_B27_CANONICAL.md: `01d8c28d1206b2007d4c4881ceae52a29780574c`
-- THCS_G8_CHVII_B28_CANONICAL.md: `ea0d85e2e0614f1c4d8264cd494dfa912d53ba31`
-- THCS_G8_CHVII_B29_CANONICAL.md: `0f539eb87bb7e7d39e12ddb0399d2490b0ee7b21`
-- THCS_G8_CHVII_ITEMS.json: `b2c33fd4268533e1391cd8cb87393b7079b132d0`
+- THCS_G8_CHVII_B28_CANONICAL.md: `23355db94d6be1e5a576fe26b3ffcfad3b3dde9d`
+- THCS_G8_CHVII_B29_CANONICAL.md: `933291299378c564e629b8cd50c31b7bd5a3f015`
+- THCS_G8_CHVII_ITEMS.json: `9ea248d0aefe0b7f0e8821273cdee7cca35ef748`
 - THCS_G8_CHVII_PLACEMENTS.json: `0a12ec611d7494c8c1fa6759e8473a7670547073`
 - CĐ08 docs/assets/data/practice/08-phuong-trinh-bat-phuong-trinh-micro-v1.json — `f2800e5f3e5823e29ae903438fcf4917b358dce1`; reuse EQ08MICRO_001–003,013–015.
 - CĐ10 docs/assets/data/practice/10-ham-so-do-thi-micro-v1.json — `5ed48b26af58f0104d18b2a1d04210773fb38434`; reuse FUN10MICRO_001–009,011–012.
+
+## Rà soát hình THCS — Issue #1206
+
+- B28/B29: dịch nhãn O,A,Q,A/B,α,P,Q để tránh đồ thị, trục và cung góc; giữ phương trình, tọa độ, nét và cung. FNV ea9c4c7c→ab9b945b, 90e555f6→e8319b55, 431d8a10→7e27efb5, c7fbaf8c→b15d77d6. Đã render trực quan SVG nguồn trước/sau trong Chromium, viewport 390/vùng 350px, light/slate; giữ nội dung, dữ kiện, đáp án, ID/version/placement. Cập nhật 15 source.blob. Không phải kiểm website tích hợp.

@@ -19,8 +19,12 @@
 - THCS_G8_CHIII_B10_CANONICAL.md: `14da05f20eff3ff6bd77e75171797a962f593532`
 - THCS_G8_CHIII_B11_CANONICAL.md: `dc7fa455194442bee7343315c658becbc624b003`
 - THCS_G8_CHIII_B12_CANONICAL.md: `23b65992c66fee45239751f78ab3a5a52d454e48`
-- THCS_G8_CHIII_B13_CANONICAL.md: `a5eb1e6a9054669019fc2750a2f040c64a813499`
+- THCS_G8_CHIII_B13_CANONICAL.md: `2b3a5af80b70c9fa37fb6eb5b2d26da08f4efa58`
 - THCS_G8_CHIII_B14_CANONICAL.md: `6202b009233466c4e9a2d3b1cd6a2810b247ce7f`
-- THCS_G8_CHIII_ITEMS.json: `e787e1c0fdf085066d1f00bec3e5c4b3d1ec7acf`
+- THCS_G8_CHIII_ITEMS.json: `9241ac973f263ab013db433ff60c7eb86349209e`
 - THCS_G8_CHIII_PLACEMENTS.json: `0f92e47243bb25570aaacaf1cab3f08d3bffa229`
 - CĐ16 docs/assets/data/practice/16-tu-giac-micro-v1.json — `3947efce07ae2426b6e73ed8bbf962907b07dd33`; reuse GEO16MICRO_001–005,007,010,011,013,014,016.
+
+## Rà soát hình THCS — Issue #1206
+
+- B13: dời nhãn M khỏi đường chéo, FNV dfd8a2e0→58a62b9e. Đã render trực quan SVG nguồn trước/sau trong Chromium, viewport 390/vùng 350px, light/slate; giữ nội dung, dữ kiện, đáp án, ID/version/placement. Cập nhật 6 source.blob. Không phải kiểm website tích hợp.

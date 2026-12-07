@@ -16,9 +16,13 @@
 - Hiện hành: 27 item mới; 31 ID chính, 55 placement. Vai trò: {"SGK_CORE":10,"SGK_PRACTICE":15,"SGK_WRITTEN":6,"SGK_FIRST_TRY":3,"SGK_CHAPTER_READINESS":21}. Không suy PASS độc lập hoặc release.
 
 ## Khóa nguồn
-- THCS_G8_CHIV_B15_CANONICAL.md: `48ac259da19414df8ab3cc3b44a5a2fdacb60f71`
+- THCS_G8_CHIV_B15_CANONICAL.md: `78e3d9e8e0c27f213d0986eb56c193801bc6690e`
 - THCS_G8_CHIV_B16_CANONICAL.md: `6e7bd6d535b3bbc56edefb200b5fc503fb7b0abf`
 - THCS_G8_CHIV_B17_CANONICAL.md: `9ce8e4b2deaef4e769b84b60e0c558b8bf1dc322`
-- THCS_G8_CHIV_ITEMS.json: `fdc312bad0a8b623b8cd5ed56a459fb5b21d91e5`
+- THCS_G8_CHIV_ITEMS.json: `d90fcd193b0999e25275396f9b8198ffa41940fc`
 - THCS_G8_CHIV_PLACEMENTS.json: `755a47f79a05f5945156b15ef2ad26ed06f05331`
 - CĐ17 docs/assets/data/practice/17-thales-dong-dang-micro-v1.json — `01c8326343d050959aca0d98d7042e463c993612`; reuse GEO17MICRO_001,004–006.
+
+## Rà soát hình THCS — Issue #1206
+
+- B15: dời nhãn E khỏi cạnh tam giác, FNV e7d1fbd8→55ab200b. Đã render trực quan SVG nguồn trước/sau trong Chromium, viewport 390/vùng 350px, light/slate; giữ nội dung, dữ kiện, đáp án, ID/version/placement. Cập nhật 10 source.blob. Không phải kiểm website tích hợp.

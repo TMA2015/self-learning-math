@@ -17,11 +17,15 @@
 
 ## Khóa nguồn
 - THCS_G8_CHIX_B33_CANONICAL.md: `cdf95830b49d27f3456baac2f90eadb0e8ec6629`
-- THCS_G8_CHIX_B34_CANONICAL.md: `625785210fc21479eb4313811304a51a9a639fb1`
-- THCS_G8_CHIX_B35_CANONICAL.md: `c3bd0425fe54ae24a70daeb2c6673c6416d64b63`
-- THCS_G8_CHIX_B36_CANONICAL.md: `71695b0933d7b385a02684b4e1ab240fd021323a`
-- THCS_G8_CHIX_B37_CANONICAL.md: `f51a1fca66c5e6832e4d62ec76d8df87d2dc4795`
-- THCS_G8_CHIX_ITEMS.json: `b15a640f4814ff9b0043265639817deb83cee8c6`
+- THCS_G8_CHIX_B34_CANONICAL.md: `ff202d21c7562b28b0173cbaa9d1d0c69ebd7280`
+- THCS_G8_CHIX_B35_CANONICAL.md: `2230a4a14a6f22c15a68b3354306320f47119c35`
+- THCS_G8_CHIX_B36_CANONICAL.md: `684cb92b81b6d8df9f0a65fa05cf94ae48392abd`
+- THCS_G8_CHIX_B37_CANONICAL.md: `3fd69a5624c7a992acef6f1bc4b3e06c8ca722de`
+- THCS_G8_CHIX_ITEMS.json: `7aabb23d2c1370fb1192d551a969668e2c6197c4`
 - THCS_G8_CHIX_PLACEMENTS.json: `53b6844e073159e5ef77b08f727b26bdea035870`
 - CĐ17 docs/assets/data/practice/17-thales-dong-dang-micro-v1.json — `01c8326343d050959aca0d98d7042e463c993612`; reuse GEO17MICRO_007–012,014,015.
 - CĐ18 docs/assets/data/practice/18-he-thuc-luong-micro-v1.json — `a4a3335b36b51cb6fbe410aab1e72a7fdb1de36b`; reuse GEO18MICRO_001–003.
+
+## Rà soát hình THCS — Issue #1206
+
+- B34–37: bỏ nền trắng cố định, chữ currentColor, nét xanh/xám đủ tương phản; tách nhãn 60° và độ dài cạnh B34; giữ hình học. FNV 2d589e51→b4c08a8d, f0f46425→c8f0038e (B35 và B36), 6f3a25b3→31f06ebe, 12398b31→f3e0aceb, 96f782c8→5bdaa930. Đã render trực quan SVG nguồn trước/sau trong Chromium, viewport 390/vùng 350px, light/slate; giữ nội dung, dữ kiện, đáp án, ID/version/placement. Cập nhật 29 source.blob. Không phải kiểm website tích hợp.
