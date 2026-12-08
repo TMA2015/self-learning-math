@@ -154,25 +154,31 @@ SOURCE=r"""async () => {
  if(!bankNode)return {full,static:full,bindings:{}};
  const bank=JSON.parse(bankNode.textContent),topic=bankNode.id==="slm-cd01-public-bank"?"CD01":bank.topic;
  const placements=bank.placements["TOPIC:"+topic+":KNOWLEDGE_FIRST_TRY"];
- if(bank.schema!=="slm-thpt-shared-exercise-projection-v1"||!Array.isArray(placements)||placements.length!==heads.length)throw Error("Topic canonical application source inventory");
- const bindings={};
+ if(bank.schema!=="slm-thpt-shared-exercise-projection-v1"||!Array.isArray(placements)||!placements.length)throw Error("Topic canonical application source inventory");
+ const byId=new Map(placements.map(p=>[p.item_id,p])),seen=new Set(),bindings={};
+ if(byId.size!==placements.length||placements.some((p,i)=>p.order!==i+1))throw Error("Topic canonical placement identity/order");
+ let ordinal=0;
  for(const [i,h] of heads.entries()){
-  const key=h.textContent.match(/^\d+\.\d+/)[0],p=placements[i],q=bank.items[p.item_id];
-  const labels=[];let n=h.nextElementSibling;
+  const key=h.textContent.match(/^\d+\.\d+/)[0],labels=[];let n=h.nextElementSibling;
   while(n&&!n.matches("h2")&&!(n.matches("h3")&&/^\d+\.\d+\./.test(n.textContent))){
    if(n.matches("p")){const strong=n.querySelector(":scope > strong");if(strong&&(topic==="CD01"?strong.textContent.trim()==="Vận dụng":strong.hasAttribute("data-slm-topic-first-try")))labels.push(strong);}
    n=n.nextElementSibling;
   }
-  if(labels.length!==1||!q||p.order!==i+1||q.item_id!==p.item_id||q.exercise_type!=="INTERACTIVE")throw Error("Topic application source binding "+key);
-  const strong=labels[0],label=strong.parentElement;
-  if(topic==="CD01"?p.outcome_id!=="TOP01-O"+String(i+1).padStart(2,"0"):strong.dataset.slmTopicFirstTry!==p.item_id||strong.dataset.slmTopicOutcome!==p.outcome_id)throw Error("Topic application source identity "+key);
-  const removed=[];n=label.nextSibling;
-  while(n&&!(n.nodeType===1&&n.tagName==="DETAILS")){if(n.nodeType===1&&n.matches("h2,h3,h4"))throw Error("Topic application source boundary "+key);removed.push(n);n=n.nextSibling;}
-  if(!n||n.querySelector("summary")?.textContent.trim()!=="Đối chiếu")throw Error("Topic source disclosure "+key);
-  removed.push(n);for(const v of removed)v.remove();
-  if(topic!=="CD01")while(strong.nextSibling)strong.nextSibling.remove();
-  bindings[key]={placement:p,item:q};
+  if(!labels.length||(topic==="CD01"&&labels.length!==1))throw Error("Topic application source coverage "+key);
+  bindings[key]=[];
+  for(const strong of labels){
+   const p=topic==="CD01"?placements[ordinal]:byId.get(strong.dataset.slmTopicFirstTry),q=p&&bank.items[p.item_id],label=strong.parentElement;
+   if(!p||!q||seen.has(p.item_id)||p.order!==ordinal+1||q.item_id!==p.item_id||q.exercise_type!=="INTERACTIVE")throw Error("Topic application source binding "+key);
+   if(topic==="CD01"?p.outcome_id!=="TOP01-O"+String(i+1).padStart(2,"0"):strong.dataset.slmTopicOutcome!==p.outcome_id)throw Error("Topic application source identity "+key);
+   const removed=[];n=label.nextSibling;
+   while(n&&!(n.nodeType===1&&n.tagName==="DETAILS")){if(n.nodeType===1&&(n.matches("h2,h3,h4")||n.querySelector("strong[data-slm-topic-first-try]")))throw Error("Topic application source boundary "+key);removed.push(n);n=n.nextSibling;}
+   if(!n||n.querySelector("summary")?.textContent.trim()!=="Đối chiếu")throw Error("Topic source disclosure "+key);
+   removed.push(n);for(const v of removed)v.remove();
+   if(topic!=="CD01")while(strong.nextSibling)strong.nextSibling.remove();
+   bindings[key].push({placement:p,item:q});seen.add(p.item_id);ordinal++;
+  }
  }
+ if(seen.size!==placements.length)throw Error("Topic canonical application source inventory: unbound placement");
  return {full,static:inventory(),bindings};
 }"""
 
@@ -648,7 +654,7 @@ with sync_playwright() as pw:
                 assert len(inventory)==outcomes,(topic,"source outcome inventory",len(inventory),outcomes)
                 if bindings:
                     assert set(bindings)==set(signed)==set(source["static"]),(topic,"application source coverage")
-                    expect(page.locator("[data-cd01-first-try]")).to_have_count(outcomes,timeout=30000)
+                    expect(page.locator("[data-cd01-first-try]")).to_have_count(sum(len(rows) for rows in bindings.values()),timeout=30000)
                 expect(page.locator(SUB)).to_have_count(outcomes)
                 assert page.locator("[data-thpt-readiness],[data-mastery-credit]").count()==0
                 seen=set()
@@ -678,24 +684,24 @@ with sync_playwright() as pw:
                         else:
                             card=panel.locator("[data-cd01-first-try]")
                             assert bindings and singleton and card.count()==1,(topic,heading)
-                            keys=[k for k,b in bindings.items() if b["placement"]["outcome_id"]==card.get_attribute("data-cd01-first-try")]
+                            keys=[k for k,rows in bindings.items() if any(b["placement"]["outcome_id"]==card.get_attribute("data-cd01-first-try") and b["item"]["item_id"]==card.get_attribute("data-thpt-canonical-item") for b in rows)]
                             assert len(keys)==1,(topic,heading,keys)
                             key=keys[0]
                         assert key not in seen,(topic,key)
                         seen.add(key)
                         if bindings:
-                            binding=bindings[key]
-                            q=binding["item"]
-                            card=panel.locator("[data-cd01-first-try]")
-                            expect(card).to_have_count(1)
-                            assert card.get_attribute("data-cd01-first-try")==binding["placement"]["outcome_id"]
-                            assert card.get_attribute("data-thpt-canonical-item")==q["item_id"]
-                            assert card.get_attribute("data-cd01-bank-version")==q["content_version"]
-                            assert card.locator("input").evaluate_all("ns=>ns.map(n=>n.value)")==[o["id"] for o in q["options"]]
-                            assert card.locator(".thpt-r4-formative-submit").count()==1
-                            assert card.locator("[data-cd01-bank-review]").count()==0
-                            assert card.locator('details[data-cd01-disclosure="solution"]').count()==1
-                            assert card.locator('details[data-cd01-disclosure="hint"]').count()==bool(q.get("hints"))
+                            cards=panel.locator("[data-cd01-first-try]")
+                            expect(cards).to_have_count(len(bindings[key]))
+                            for card,binding in zip(cards.all(),bindings[key]):
+                                q=binding["item"]
+                                assert card.get_attribute("data-cd01-first-try")==binding["placement"]["outcome_id"]
+                                assert card.get_attribute("data-thpt-canonical-item")==q["item_id"]
+                                assert card.get_attribute("data-cd01-bank-version")==q["content_version"]
+                                assert card.locator("input").evaluate_all("ns=>ns.map(n=>n.value)")==[o["id"] for o in q["options"]]
+                                assert card.locator(".thpt-r4-formative-submit").count()==1
+                                assert card.locator("[data-cd01-bank-review]").count()==0
+                                assert card.locator('details[data-cd01-disclosure="solution"]').count()==1
+                                assert card.locator('details[data-cd01-disclosure="hint"]').count()==bool(q.get("hints"))
                         disclosures=panel.locator("details.question,[data-cd01-first-try] details[data-cd01-disclosure]")
                         assert disclosures.count()>=1,(topic,key,"missing disclosure")
                         for d in disclosures.all():
@@ -706,8 +712,9 @@ with sync_playwright() as pw:
                         # Real runtime only; do not call typeset manually in QA.
                         page.wait_for_function("""()=>{const p=document.querySelector('.thpt-r4-knowledge-content-panel:not([hidden])');return !!p&&[...document.querySelectorAll('.thpt-r4-knowledge-content-panel .arithmatex')].filter(x=>!x.closest('[hidden],details:not([open])')).every(x=>x.querySelectorAll('mjx-container').length===1)}""",timeout=30000)
                         if bindings:
-                            expect(card.locator("[data-cd01-bank-review]")).to_be_visible()
-                            assert "Lời giải:" in card.locator("[data-cd01-bank-review]").inner_text()
+                            for card in cards.all():
+                                expect(card.locator("[data-cd01-bank-review]")).to_be_visible()
+                                assert "Lời giải:" in card.locator("[data-cd01-bank-review]").inner_text()
                         first=panel.evaluate(AUDIT)
                         static=source["static"][key]
                         expected=Counter(static);actual=Counter(first["math"])
@@ -716,12 +723,14 @@ with sync_playwright() as pw:
                         if bindings:
                             # Compare canonical bank input, not the removed static Vận dụng.
                             # Text-only display transformations do not change TeX.
-                            q=bindings[key]["item"]
-                            p=bindings[key]["placement"]
-                            values=[q["stem"],*[o["text"] for o in q["options"]],*(q.get("hints") or []),q["worked_solution"]]
-                            remediation=p.get("candidate_use",{}).get("remediation") or q.get("remediation")
-                            if remediation:
-                                values.append(remediation)
+                            values=[]
+                            for binding in bindings[key]:
+                                q=binding["item"]
+                                p=binding["placement"]
+                                values.extend([q["stem"],*[o["text"] for o in q["options"]],*(q.get("hints") or []),q["worked_solution"]])
+                                remediation=p.get("candidate_use",{}).get("remediation") or q.get("remediation")
+                                if remediation:
+                                    values.append(remediation)
                             pattern=re.compile(r"\\\(([\s\S]*?)\\\)|\\\[([\s\S]*?)\\\]|\$\$([\s\S]*?)\$\$|\$([^$\n]+?)\$")
                             bank_math=[re.sub(r"\s+","",next(v for v in m.groups() if v is not None)) for value in values for m in pattern.finditer(value)]
                             assert first["application"]==bank_math,(engine,topic,width,key,"canonical application formula order mismatch",first["application"],bank_math)
