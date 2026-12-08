@@ -16,7 +16,22 @@ const journeys=[
  {grade:9,topic:"09-he-phuong-trinh",theme:"system-modeling"}
 ];
 assert(home.includes('href="../hoc-theo-lop/"'),"Homepage must link to grade learning");
-assert(guide.includes("../hoc-theo-lop/")&&guide.includes("Core theo chặng → Luyện tập tương tác → Tự kiểm tra")&&guide.includes("Tiến độ học tập"),"Learner guide must state a real journey");
+// THCS Golden R2 has two independent entry journeys. Check real destinations,
+// activity semantics and recovery guidance, rather than the retired single Core slogan.
+function verifyGuide(text){
+ assert(/href="\.\.\/hoc-theo-lop\/"[^>]*>\s*<strong>[^<]*Học theo SGK<\/strong>/.test(text),"SGK journey entry");
+ assert(/href="\.\.\/kien-thuc\/"[^>]*>\s*<strong>[^<]*Học theo Chuyên đề<\/strong>/.test(text),"Topic journey entry");
+ assert(text.includes("Hai hành trình học độc lập"),"Separate learning journeys");
+ for(const phrase of ["Khám phá, kiến thức SGK, ví dụ và lỗi thường gặp","Core thuộc nhánh SGK","sau lượt làm","sau khi nộp toàn lượt","đối chiếu lời giải và rubric","Mở lời giải không tự tạo điểm","không phải kết luận đã thành thạo"])
+  assert(text.includes(phrase),"Real learning activity and evidence guidance: "+phrase);
+ for(const [title,route,source] of [
+  ["Thư viện bài tập","../luyen-tap/","docs/luyen-tap/index.md"],
+  ["Tiến độ học tập","../tien-do-hoc-tap/","docs/tien-do-hoc-tap/index.md"],
+  ["AI Tutor","../ai/","docs/ai/index.md"]
+ ]){assert(text.includes("["+title+"]("+route+")"),"Guide destination "+title);assert(exists(source),"Missing guide destination "+source);}
+ assert(text.includes("sao lưu và khôi phục")&&text.includes("không cần AI"),"Recovery and optional AI guidance");
+}
+verifyGuide(guide);
 let chapters=0,links=0;
 const gradeRouteCounts={};
 for(const grade of allGrades){
@@ -55,7 +70,10 @@ assert.equal(priority.review.final_clearance,"SKILL_PRIORITY_MATRIX_R1_REVIEW_CO
 assert.equal(taxonomy.runtime_enabled,false,"Do not quietly activate Taxonomy v2 grading");
 
 const course=read("docs/assets/javascripts/class-learning-v1.js");
-assert(course.includes('["6","7","8","9"].includes(grade)'),"The current KNTT entry is deliberately grade-specific");
+const gradeList=course.match(/const grades\s*=\s*(\["6","7","8","9"\]);/);
+assert(gradeList&&JSON.stringify(JSON.parse(gradeList[1]))===JSON.stringify(allGrades.map(String))&&
+ /if\s*\(!grades\.includes\(grade\)\)\s*return;/.test(course),
+ "The current KNTT entry is deliberately grade-specific");
 const readiness=read("docs/assets/javascripts/assessment-engine-v1.js");
 const practice=read("docs/assets/javascripts/practice-engine-v2.js");
 assert(readiness.includes("localStorage")&&practice.includes("localStorage"),"Local device history path changed; re-audit required");
