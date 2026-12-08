@@ -289,6 +289,7 @@ with sync_playwright() as pw:
         # The canonical generated chapter links are additional navigation, not copied items.
         cards=page.locator("[data-thcs-sgk-written]")
         if cards.count():
+            assert cards.count()==39, "full READY Written inventory"
             assert len(set(cards.evaluate_all("ns=>ns.map(n=>n.href)")))==cards.count()
             assert all("/hoc-theo-lop/lop-" in href and href.endswith("/tu-luan/") for href in cards.evaluate_all("ns=>ns.map(n=>n.href)"))
         for id in ("wx08-eqi-003","wx09-sys-009","wx10-fun-003","wx11-rad-004","wx12-qua-003"):

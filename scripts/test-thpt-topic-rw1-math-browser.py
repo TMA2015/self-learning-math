@@ -99,7 +99,14 @@ if "--scope" in sys.argv:
     scope()
     sys.exit(0)
 
-BUILD=ROOT/("site" if REFRESH else "site-thpt-preview")
+# Scoped development replay of known failed consumers. Default FULL coverage is unchanged.
+SMOKE_TOPICS=next((v.split("=",1)[1].split(",") for v in sys.argv if v.startswith("--topics=")),None)
+if SMOKE_TOPICS is not None:
+    assert "--site" in sys.argv and not REFRESH and len(set(SMOKE_TOPICS))==len(SMOKE_TOPICS)
+    all_sizes={**RW1_SIZES,**RW2_SIZES,**TAIL_SIZES}
+    assert set(SMOKE_TOPICS)<=set(all_sizes)
+    SIZES={t:all_sizes[t] for t in SMOKE_TOPICS}
+BUILD=ROOT/("site" if REFRESH or "--site" in sys.argv else "site-thpt-preview")
 assert BUILD.is_dir()
 class RefreshProjectHandler(http.server.SimpleHTTPRequestHandler):
     def translate_path(self,p):
@@ -606,11 +613,19 @@ if "--tabs-only" in sys.argv:
 
 cases=0
 formula_cases=0
+engines=("chromium",) if SMOKE_TOPICS is not None else ("chromium","webkit")
+widths=(390,) if SMOKE_TOPICS is not None else (390,820,1440)
 with sync_playwright() as pw:
-    for engine in ("chromium","webkit"):
-        browser=getattr(pw,engine).launch(headless=True)
+    for engine in engines:
+        if SMOKE_TOPICS is not None:
+            import shutil
+            chrome=shutil.which("google-chrome") or shutil.which("chromium")
+            assert chrome,"system Chromium required for isolated development smoke"
+            browser=pw.chromium.launch(executable_path=chrome,headless=True,args=["--no-sandbox","--disable-dev-shm-usage"])
+        else:
+            browser=getattr(pw,engine).launch(headless=True)
         for topic,outcomes in SIZES.items():
-            for width in (390,820,1440):
+            for width in widths:
                 page=browser.new_page(viewport={"width":width,"height":850},device_scale_factor=1)
                 errors=[]
                 page.on("pageerror",lambda err:errors.append(str(err)))
@@ -697,7 +712,7 @@ with sync_playwright() as pw:
                             # Text-only display transformations do not change TeX.
                             q=bindings[key]["item"]
                             p=bindings[key]["placement"]
-                            values=[q["stem"],*[o["text"] for o in q["options"]],*q.get("hints",[]),q["worked_solution"]]
+                            values=[q["stem"],*[o["text"] for o in q["options"]],*(q.get("hints") or []),q["worked_solution"]]
                             remediation=p.get("candidate_use",{}).get("remediation") or q.get("remediation")
                             if remediation:
                                 values.append(remediation)
@@ -728,6 +743,6 @@ with sync_playwright() as pw:
                 print(f"PASS {WAVE} {engine} CĐ{topic} @{width}: {len(seen)} outcomes, Markdown/HTML/MathJax parity, 2 reopen cycles, tab labels",flush=True)
                 page.close()
         browser.close()
-assert cases==sum(SIZES.values())*6,(cases,sum(SIZES.values())*6)
+assert cases==sum(SIZES.values())*len(engines)*len(widths),(cases,sum(SIZES.values())*len(engines)*len(widths))
 print(f"PASS {WAVE} all {cases} outcome/viewports; {formula_cases} explicit source formula/viewports",flush=True)
 server.shutdown()
