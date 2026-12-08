@@ -46,3 +46,15 @@ Kế thừa đối chiếu SGK/SBT tập hai; đọc lại B32–37. B34 làm r�
 ## Rà soát hình THCS — Issue #1206
 
 - B34: nhãn 0 và 10 cm đè/sát hai viền đứng của thước. Mở rộng khung thước x16→8, rộng 288→304, giữ nguyên vạch chia, đầu A/B, số liệu, vị trí chữ và đơn vị. Chromium render nguồn và bản sửa trên nền sáng/tối, FNV b347a69→3c42303f. Cập nhật 5 source.blob B34; không đổi nội dung/đáp án/ID/version/placement. Đã đọc trực quan 11 hình B33–37, 2 hình B32 kế thừa #1206; giữ 12 hình ChVIII không đổi. Không phải kiểm site tích hợp.
+
+## Đối chiếu metadata V2 — 08/12/2026
+
+Chuẩn hóa trường máy đọc từ chính bằng chứng tác giả đã ký ở trên và rà soát hình #1206 (nguồn bàn giao e891354f270f04a679815abc38f0d9a156b9e794, receipt gốc 47167151da9c79e9703ad0e3875210a4f5d04f35). Không sửa bản thảo, item, placement, source lock con, không phải vòng duyệt độc lập hoặc quyền phát hành.
+
+S1 bổ sung / giới hạn: SGK in 43–67, SBT in 40–60 đã đối chiếu ảnh gốc theo receipt.
+OUTCOME_AUDIT: B32–37: điểm/đường, nằm giữa/tia, đoạn và độ dài, trung điểm, góc và số đo/phân loại.
+MATH_VERIFICATION: Tự giải 25 INTERACTIVE + 5 Written mới, 8 câu cũ; kiểm tọa độ, dấu, độ dài, số đo, điều kiện; bổ sung góc không, loại 0° khỏi góc nhọn; B34–35 điều kiện cùng tia/đối tia và trung điểm.
+PED_VERIFICATION: 24 tab/19 ví dụ/13 SVG, vạch thước đều, hình góc theo sin/cos, giải thích hai dãy thước đo góc; #1206 kiểm đủ 13 hình, sửa B34.
+CANONICAL_Q15: 38 ID chính; 6 FIRST_TRY, 19 SELF_CHECK, 63 placements. Giữ ID/kho legacy, không nhân bản hoặc cấp Mastery mới.
+ASSESSMENT_Q16: SELF_CHECK công khai reuse-only, nộp toàn lượt mới phản hồi theo receipt và hợp đồng pilot; Written tự đối chiếu rubric, không giả điểm. Không cấp Readiness chính thức.
+P0/P1 toán phát hiện còn mở trong phạm vi tự kiểm: 0 — đối chiếu các phát hiện và delta đã chốt trong receipt tác giả; không khẳng định đã kiểm lại toàn bộ toán ngày 08/12, không suy PASS ngoài phạm vi.

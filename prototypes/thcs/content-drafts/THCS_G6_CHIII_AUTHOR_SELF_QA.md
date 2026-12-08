@@ -46,3 +46,15 @@ AUTHOR_SIGNOFF: ChatGPT tự kiểm nguồn, không mạo danh reviewer độc l
 ## Phạm vi sử dụng
 
 Bàn giao nguồn độc lập theo yêu cầu Owner tiếp tục biên soạn, không mở rộng tích hợp trước nghiệm thu pilot #1168/#1170. Không tự sửa renderer, V2, gate, main hoặc deploy.
+
+## Đối chiếu metadata V2 — 08/12/2026
+
+Chuẩn hóa trường máy đọc từ chính bằng chứng tác giả đã ký ở trên và rà soát hình #1206 (nguồn bàn giao e891354f270f04a679815abc38f0d9a156b9e794, receipt gốc 1d68179e3ab3c844ef0c2c453a68a6a74c219d5f). Không sửa bản thảo, item, placement, source lock con, không phải vòng duyệt độc lập hoặc quyền phát hành.
+
+S1 bổ sung / giới hạn: SBT_REFERENCE_GAP_DOCUMENTED — chưa đọc SBT; giữ giới hạn nguồn, SGK trang in 57–76 đã đọc, họ dạng và tự kiểm như mục Bàn giao học liệu.
+OUTCOME_AUDIT: B13–17: số nguyên, trục số, thứ tự, cộng/trừ, số đối, dấu ngoặc, nhân, chia hết/ước/bội.
+MATH_VERIFICATION: Đã tự giải 22 INTERACTIVE và 2 Written mới, đối chiếu 14 item cũ; kiểm dấu, phép tính, phạm vi ký hiệu và đầu mút. Delta cuối sửa gợi ý B17-P03 đúng chiều chia hết.
+PED_VERIFICATION: 20 tab/20 ví dụ, 7 Vận dụng giấy; trục số SVG và bảng quy tắc; B13 làm rõ cách so sánh số âm. #1206 xác minh hình nguồn.
+CANONICAL_Q15: 38 ID chính; 5 FIRST_TRY, 10 SELF_CHECK reuse, 53 placements. Giữ ID/kho legacy, không nhân bản hoặc cấp Mastery mới.
+ASSESSMENT_Q16: SELF_CHECK công khai reuse-only, nộp toàn lượt mới phản hồi theo receipt và hợp đồng pilot; Written tự đối chiếu rubric, không giả điểm. Không cấp Readiness chính thức.
+P0/P1 toán phát hiện còn mở trong phạm vi tự kiểm: 0 — đối chiếu các phát hiện và delta đã chốt trong receipt tác giả; không khẳng định đã kiểm lại toàn bộ toán ngày 08/12, không suy PASS ngoài phạm vi.

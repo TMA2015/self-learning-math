@@ -46,3 +46,15 @@ AUTHOR_SIGNOFF: ChatGPT tự kiểm nguồn, không mạo danh reviewer độc l
 ## Rà soát hình THCS — Issue #1206
 
 - B18: render Chromium nguồn SVG ở viewport 390, vùng 350px, nền sáng/tối; chữ O chồng đường chéo hình vuông và các tia lục giác. Dời riêng nhãn O (141,75→151,84; 140,89→140,63), render lại và đối chiếu FNV 5354861c→9e18784f, 7db69139→34dbbc45. Giữ tọa độ hình học, màu, nét, nội dung/đáp án/ID/version/placement. 5 source.blob B18 cập nhật. Đọc trực quan toàn bộ 10 hình ChIV, giữ 8 hình còn lại; đây là render SVG nguồn, chưa phải website tích hợp.
+
+## Đối chiếu metadata V2 — 08/12/2026
+
+Chuẩn hóa trường máy đọc từ chính bằng chứng tác giả đã ký ở trên và rà soát hình #1206 (nguồn bàn giao e891354f270f04a679815abc38f0d9a156b9e794, receipt gốc 60df9f505cc8730e5e7d654de8ae7e92ab498868). Không sửa bản thảo, item, placement, source lock con, không phải vòng duyệt độc lập hoặc quyền phát hành.
+
+S1 bổ sung / giới hạn: SBT_REFERENCE_GAP_DOCUMENTED — chưa đọc SBT; SGK in 77–97 và bổ sung 79–80,82–86; kiểm hình, dạng dựng/đo/cắt ghép và bài toán diện tích như receipt.
+OUTCOME_AUDIT: B18–20: nhận dạng/dựng tam giác đều, hình vuông, lục giác đều và tứ giác; đo, chu vi/diện tích, cắt ghép, đổi đơn vị.
+MATH_VERIFICATION: Tự kiểm tọa độ, cạnh/góc, chiều cao, diện tích, 14 INTERACTIVE + 3 Written mới, 18 câu cũ; rà lại B18–20, sửa hình theo #1206 không đổi quan hệ toán.
+PED_VERIFICATION: 12 tab/12 ví dụ, 10 SVG, giải thích ghép hình thang, dựng/đo; #1206 10/10 hình nguồn, sửa 2 nhãn B18.
+CANONICAL_Q15: 35 ID chính; 3 FIRST_TRY, 14 SELF_CHECK, 52 placements. Giữ ID/kho legacy, không nhân bản hoặc cấp Mastery mới.
+ASSESSMENT_Q16: SELF_CHECK công khai reuse-only, nộp toàn lượt mới phản hồi theo receipt và hợp đồng pilot; Written tự đối chiếu rubric, không giả điểm. Không cấp Readiness chính thức.
+P0/P1 toán phát hiện còn mở trong phạm vi tự kiểm: 0 — đối chiếu các phát hiện và delta đã chốt trong receipt tác giả; không khẳng định đã kiểm lại toàn bộ toán ngày 08/12, không suy PASS ngoài phạm vi.

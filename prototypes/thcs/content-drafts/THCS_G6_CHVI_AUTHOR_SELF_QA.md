@@ -52,3 +52,15 @@ AUTHOR_SIGNOFF: tự kiểm cấp tác giả, đã đối chiếu SGK/SBT gốc;
 ## Rà soát cuối lớp 6 theo Owner — 06/12/2026
 
 Kế thừa đối chiếu SGK/SBT tập hai đã hoàn tất; đọc lại mạch Khám phá và Kiến thức SGK B23–27. B23 giải thích tích chéo, B24 nêu rõ phần nguyên và phần phân số, B25 bổ sung liên hệ quy tắc dấu ngoặc trong Khám phá, B25–26 làm rõ khung tính chất. B27 giữ nguyên. Không đổi ID, đáp án, placement; cập nhật khóa nguồn.
+
+## Đối chiếu metadata V2 — 08/12/2026
+
+Chuẩn hóa trường máy đọc từ chính bằng chứng tác giả đã ký ở trên và rà soát hình #1206 (nguồn bàn giao e891354f270f04a679815abc38f0d9a156b9e794, receipt gốc 99a914c19ff450da8854bd960edf1359c511e3d2). Không sửa bản thảo, item, placement, source lock con, không phải vòng duyệt độc lập hoặc quyền phát hành.
+
+S1 bổ sung / giới hạn: SGK in 4–27, SBT in 4–22 đã đối chiếu ảnh gốc; giữ ghi chú giới hạn ở lượt bổ sung SBT 7–21, không suy đọc thêm trang.
+OUTCOME_AUDIT: B23–27: phân số, rút gọn, quy đồng/so sánh, hỗn số, bốn phép tính, hai bài toán về phân số.
+MATH_VERIFICATION: Tự giải bằng phân số chính xác, kiểm dấu/đơn vị/điều kiện, phương án và rubric; 22 INTERACTIVE + 3 Written mới, 21 item cũ; bổ sung 3 dạng từ SBT, HOLD S1 cũ đã giải quyết ở 1.0.2.
+PED_VERIFICATION: 20 tab/23 ví dụ/6 SVG, tích chéo, phần nguyên/phân số, tính chất và điều kiện, minh họa phần/toàn thể; #1206 kiểm hình nguồn.
+CANONICAL_Q15: 46 ID chính; 5 FIRST_TRY, 15 SELF_CHECK, 66 placements. Giữ ID/kho legacy, không nhân bản hoặc cấp Mastery mới.
+ASSESSMENT_Q16: SELF_CHECK công khai reuse-only, nộp toàn lượt mới phản hồi theo receipt và hợp đồng pilot; Written tự đối chiếu rubric, không giả điểm. Không cấp Readiness chính thức.
+P0/P1 toán phát hiện còn mở trong phạm vi tự kiểm: 0 — đối chiếu các phát hiện và delta đã chốt trong receipt tác giả; không khẳng định đã kiểm lại toàn bộ toán ngày 08/12, không suy PASS ngoài phạm vi.

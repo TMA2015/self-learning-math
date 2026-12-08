@@ -42,3 +42,15 @@ B21–22 bổ sung giải thích thao tác vẽ phần đối xứng trên lư�
 ## Rà soát hình THCS — Issue #1206
 
 - B21: render Chromium nguồn SVG ở viewport 390, vùng 350px, nền sáng/tối; hai nhãn A/B đè viền lá, dời x91→111 và x209→189; hai trục ngang minh họa hình vuông/lục giác nối nhau, tách đoạn ở khoảng giữa x204→198 và x200→202. Không đổi quan hệ phản xạ, vị trí điểm, nội dung, đáp án, ID/version/placement. Render lại và đối chiếu FNV 5b59e385→2a05e1eb, 4c0f067→cbf4e2f1; 9 source.blob B21 cập nhật. Đọc trực quan 10 hình ChV, giữ 8 hình còn lại; chưa phải render website tích hợp.
+
+## Đối chiếu metadata V2 — 08/12/2026
+
+Chuẩn hóa trường máy đọc từ chính bằng chứng tác giả đã ký ở trên và rà soát hình #1206 (nguồn bàn giao e891354f270f04a679815abc38f0d9a156b9e794, receipt gốc 56acac05836e6e9106b3cf5ecf1cc146092d3bf6). Không sửa bản thảo, item, placement, source lock con, không phải vòng duyệt độc lập hoặc quyền phát hành.
+
+S1 bổ sung / giới hạn: SBT_REFERENCE_GAP_DOCUMENTED — chưa đọc SBT; SGK in 98–109; dạng gấp/cắt/vẽ/nhận biết và tự kiểm phản xạ/quay được ghi ở receipt.
+OUTCOME_AUDIT: B21–22: trục đối xứng qua gấp, tâm đối xứng qua nửa vòng, vẽ trên lưới, phân biệt trục và tâm.
+MATH_VERIFICATION: Tự kiểm phản xạ/quay 180 độ, 13 INTERACTIVE + 4 Written mới, 6 item cũ, đáp án/rubric; bỏ trùng nghĩa số trục hình vuông.
+PED_VERIFICATION: 8 tab/7 ví dụ/10 SVG, thêm hướng dẫn vẽ trên lưới ở Khám phá; #1206 kiểm 10 hình và sửa 2 hình B21.
+CANONICAL_Q15: 23 ID chính; 2 FIRST_TRY, 10 SELF_CHECK, 35 placements. Giữ ID/kho legacy, không nhân bản hoặc cấp Mastery mới.
+ASSESSMENT_Q16: SELF_CHECK công khai reuse-only, nộp toàn lượt mới phản hồi theo receipt và hợp đồng pilot; Written tự đối chiếu rubric, không giả điểm. Không cấp Readiness chính thức.
+P0/P1 toán phát hiện còn mở trong phạm vi tự kiểm: 0 — đối chiếu các phát hiện và delta đã chốt trong receipt tác giả; không khẳng định đã kiểm lại toàn bộ toán ngày 08/12, không suy PASS ngoài phạm vi.

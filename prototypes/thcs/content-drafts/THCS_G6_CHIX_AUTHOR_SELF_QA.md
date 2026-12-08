@@ -48,3 +48,15 @@ AUTHOR_SIGNOFF: tự kiểm cấp tác giả, đã đối chiếu SGK/SBT gốc;
 ## Rà soát hình THCS — Issue #1206
 
 - B42: mũi tên vòng quay che chữ A. Đổi hướng kim trong cùng ô A (vẫn chỉ đúng kết quả A, không đổi các cung/nhãn/diện tích ô), FNV 759b4259→3543f43d. Chromium render nguồn và bản sửa trên nền sáng/tối; 4 biểu đồ còn lại ChIX đã đọc trực quan, giữ nguyên. Cập nhật 4 source.blob B42, giữ nội dung/đáp án/ID/version/placement. Không phải render website tích hợp.
+
+## Đối chiếu metadata V2 — 08/12/2026
+
+Chuẩn hóa trường máy đọc từ chính bằng chứng tác giả đã ký ở trên và rà soát hình #1206 (nguồn bàn giao e891354f270f04a679815abc38f0d9a156b9e794, receipt gốc b4a787baa45573296f0eba9dc170b0633e9a5ce3). Không sửa bản thảo, item, placement, source lock con, không phải vòng duyệt độc lập hoặc quyền phát hành.
+
+S1 bổ sung / giới hạn: SGK in 68–98, SBT in 61–91 đã đọc ảnh gốc theo receipt.
+OUTCOME_AUDIT: B38–43: dữ liệu và thu thập, bảng/biểu đồ tranh/cột/cột kép, kết quả có thể, xác suất thực nghiệm.
+MATH_VERIFICATION: Tự kiểm 22 INTERACTIVE + 5 Written mới và 14 câu cũ: số đếm, phép tính, điều kiện, rubric; B43 k/N với N>0, không suy xác suất lý thuyết từ số ô; delta B38/B40/B42/B43 đã rà.
+PED_VERIFICATION: 24 tab/18 ví dụ/5 SVG, bảng/biểu đồ có đơn vị/chú giải, vòng quay; #1206 kiểm 5 hình, sửa kim B42 không đổi kết quả.
+CANONICAL_Q15: 41 ID chính; 6 FIRST_TRY, 17 SELF_CHECK, 64 placements. Giữ ID/kho legacy, không nhân bản hoặc cấp Mastery mới.
+ASSESSMENT_Q16: SELF_CHECK công khai reuse-only, nộp toàn lượt mới phản hồi theo receipt và hợp đồng pilot; Written tự đối chiếu rubric, không giả điểm. Không cấp Readiness chính thức.
+P0/P1 toán phát hiện còn mở trong phạm vi tự kiểm: 0 — đối chiếu các phát hiện và delta đã chốt trong receipt tác giả; không khẳng định đã kiểm lại toàn bộ toán ngày 08/12, không suy PASS ngoài phạm vi.

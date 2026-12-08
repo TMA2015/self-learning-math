@@ -43,3 +43,15 @@ AUTHOR_SIGNOFF: tự kiểm cấp tác giả, đã đối chiếu SGK/SBT gốc;
 ## Rà soát cuối lớp 6 theo Owner — 06/12/2026
 
 Kế thừa đối chiếu SGK/SBT tập hai; đọc lại B28–31. B28 bổ sung cách đọc và đổi ngược sang phân số thập phân trong Khám phá; B29 phân biệt nhiệt độ ban đầu với lượng thay đổi và giải thích độ lớn; B30 diễn đạt điều kiện ước lượng dễ hiểu; B31 giữ nguyên. Không đổi ID, đáp án, placement; cập nhật khóa nguồn.
+
+## Đối chiếu metadata V2 — 08/12/2026
+
+Chuẩn hóa trường máy đọc từ chính bằng chứng tác giả đã ký ở trên và rà soát hình #1206 (nguồn bàn giao e891354f270f04a679815abc38f0d9a156b9e794, receipt gốc 15f7d11e608fc9b3f73b065a52fbba48ba7dedae). Không sửa bản thảo, item, placement, source lock con, không phải vòng duyệt độc lập hoặc quyền phát hành.
+
+S1 bổ sung / giới hạn: SGK in 28–42, SBT in 23–39 đã đối chiếu ảnh gốc theo receipt.
+OUTCOME_AUDIT: B28–31: số thập phân, bốn phép tính, làm tròn/ước lượng, tỉ số/phần trăm và hai bài toán.
+MATH_VERIFICATION: Tự giải 17 INTERACTIVE + 4 Written mới và đối chiếu 17 item cũ; kiểm dấu, thứ tự, đơn vị, làm tròn, đại lượng gốc; delta B28–30 đã rà.
+PED_VERIFICATION: 16 tab/17 ví dụ/3 SVG, tia số, thanh 2/5 = 40%, đọc/đổi phân số thập phân, phân biệt nhiệt độ và độ thay đổi; #1206 kiểm hình.
+CANONICAL_Q15: 38 ID chính; 4 FIRST_TRY, 18 SELF_CHECK, 60 placements. Giữ ID/kho legacy, không nhân bản hoặc cấp Mastery mới.
+ASSESSMENT_Q16: SELF_CHECK công khai reuse-only, nộp toàn lượt mới phản hồi theo receipt và hợp đồng pilot; Written tự đối chiếu rubric, không giả điểm. Không cấp Readiness chính thức.
+P0/P1 toán phát hiện còn mở trong phạm vi tự kiểm: 0 — đối chiếu các phát hiện và delta đã chốt trong receipt tác giả; không khẳng định đã kiểm lại toàn bộ toán ngày 08/12, không suy PASS ngoài phạm vi.
