@@ -267,6 +267,14 @@ def on_files(files, config):
             if files.get_file_from_path(uri):
                 raise RuntimeError("THCS virtual page collision "+uri)
             files.append(File.generated(config,uri,content=markdown))
+    # Keep the canonical config and THPT inventory intact. The main build
+    # renders a THCS navigation tree; the dedicated THPT build is overlaid later.
+    # Drop only the retired menu section, never its underlying route inventory.
+    if config.nav and any(entry == {"Học theo lớp": "hoc-theo-lop/index.md"} for entry in config.nav):
+        for entry in config.nav:
+            if isinstance(entry, dict) and isinstance(entry.get("Hướng dẫn"), list):
+                guide = entry["Hướng dẫn"]
+                guide[:] = [node for node in guide if not (isinstance(node, dict) and "Toán THPT · Chương VI (học thử)" in node)]
     # Native MkDocs navigation must use the same READY inventory as the pages.
     # THPT has its own explicit nav; only replace the old THCS entry.
     profiles = _thcs_active_profiles()

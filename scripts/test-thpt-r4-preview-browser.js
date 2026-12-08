@@ -167,10 +167,20 @@ async function ready(page,path){
     const card=lower.locator("[data-thpt-written-canonical]").first();
     await card.locator('details[data-cd01-disclosure="solution"] summary').click();
     await card.locator('[data-cd01-written-section="rubric"]').waitFor();await fit();
+    const typography=await card.evaluate(c=>{
+     const stem=c.querySelector("[data-cd01-written-stem]"),reveal=c.querySelector(".thpt-r4-formative-reveal");
+     const nodes=[...reveal.querySelectorAll("p,li,strong")].filter(n=>n.getClientRects().length);
+     return {stem:parseFloat(getComputedStyle(stem).fontSize),sizes:nodes.map(n=>parseFloat(getComputedStyle(n).fontSize))};
+    });
+    assert(typography.sizes.length>0&&typography.sizes.every(v=>Math.abs(v-typography.stem)<0.5),"Written font mismatch "+JSON.stringify(typography));
     await lower.screenshot({path:"thpt-r4-visual-qa/thcs-written-"+width+"-"+theme+".png"});
     await go("luyen-tap/");await lower.locator("[data-slm-r3-catalog-card]").first().waitFor();await scheme(theme);
     assert.equal(await lower.locator(".math-library-entry[data-slm-r3-catalog-card]").count(),3);await fit();
     await lower.screenshot({path:"thpt-r4-visual-qa/thcs-library-"+width+"-"+theme+".png"});
+    await go("huong-dan/phuong-phap-tu-hoc-va-danh-gia/");await scheme(theme);
+    assert.equal(await lower.locator(".md-sidebar--primary").getByText("Toán THPT · Chương VI (học thử)",{exact:true}).count(),0,"retired THPT trial menu");
+    assert.equal(await lower.locator(".md-sidebar--primary").getByText("Hướng dẫn AI Tutor",{exact:true}).count()>0,true,"real guide navigation retained");
+    await fit();await lower.screenshot({path:"thpt-r4-visual-qa/thcs-guide-"+width+"-"+theme+".png"});
    }
    assert.deepEqual(errors,[]);await ctx.close();
    console.log("PASS actual assembled THCS R3 catalog/lesson/modal/END/Written/library",width);

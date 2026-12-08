@@ -19,11 +19,10 @@ for(const p of [
  "thpt-preview/sgk/chuong-vi/bai-17.md",
  "thpt-preview/sgk/chuong-vi/bai-18.md",
  "thpt-preview/sgk/chuong-vi/tu-kiem-tra-chuong.md",
- "thpt-preview/chuyen-de/cd01/kien-thuc.md",
- "thpt-preview/chuyen-de/cd01/luyen-tap.md",
- "thpt-preview/chuyen-de/cd01/tu-kiem-tra.md"
-])assert(preview.includes(p)&&fs.existsSync(path.join(root,"docs",p)),"Dedicated THPT route missing "+p);
-assert(!main.includes("Toán THPT · Chương VI (học thử):")&&!main.includes("thpt-preview/sgk/chuong-vi/bai-15.md"),"THPT trial navigation must not appear in the THCS native menu");
+ "thpt-preview/chuyen-de/ham-so/kien-thuc.md",
+ "thpt-preview/chuyen-de/ham-so/luyen-tap.md",
+ "thpt-preview/chuyen-de/ham-so/tu-kiem-tra.md"
+])assert(main.includes(p),"THPT main navigation is missing "+p);
 for(const asset of [
  "assets/stylesheets/thpt-r4-preview.css",
  "assets/javascripts/thpt-chvi-reviewed-formative-v1.js",
