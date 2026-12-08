@@ -1,0 +1,510 @@
+[
+  {
+    "collection": "SGK:G7:CHI:B01:CORE",
+    "role": "SGK_CORE",
+    "order": 1,
+    "item_id": "THCS-G7-CHI-B01-C01",
+    "skill_id": "so-huu-ti-thap-phan"
+  },
+  {
+    "collection": "SGK:G7:CHI:B01:CORE",
+    "role": "SGK_CORE",
+    "order": 2,
+    "item_id": "THCS-G7-CHI-B01-C02",
+    "skill_id": "so-huu-ti-thap-phan"
+  },
+  {
+    "collection": "SGK:G7:CHI:B01:CORE",
+    "role": "SGK_CORE",
+    "order": 3,
+    "item_id": "THCS-G7-CHI-B01-C03",
+    "skill_id": "so-huu-ti-thap-phan"
+  },
+  {
+    "collection": "SGK:G7:CHI:B01:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 1,
+    "item_id": "THCS-G7-CHI-B01-P01",
+    "skill_id": "so-huu-ti-thap-phan"
+  },
+  {
+    "collection": "SGK:G7:CHI:B01:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 2,
+    "item_id": "THCS-G7-CHI-B01-P02",
+    "skill_id": "so-huu-ti-thap-phan"
+  },
+  {
+    "collection": "SGK:G7:CHI:B02:CORE",
+    "role": "SGK_CORE",
+    "order": 1,
+    "item_id": "NUM02MICRO_053",
+    "skill_id": "phep-tinh-so-huu-ti",
+    "source_ref": {
+      "path": "docs/assets/data/practice/02-so-va-phep-tinh-micro-v1.json",
+      "blob": "4e1776cf56fc9e8e56b40ce5b4d411f96b2e9685"
+    }
+  },
+  {
+    "collection": "SGK:G7:CHI:B02:CORE",
+    "role": "SGK_CORE",
+    "order": 2,
+    "item_id": "NUM02MICRO_054",
+    "skill_id": "phep-tinh-so-huu-ti",
+    "source_ref": {
+      "path": "docs/assets/data/practice/02-so-va-phep-tinh-micro-v1.json",
+      "blob": "4e1776cf56fc9e8e56b40ce5b4d411f96b2e9685"
+    }
+  },
+  {
+    "collection": "SGK:G7:CHI:B02:CORE",
+    "role": "SGK_CORE",
+    "order": 3,
+    "item_id": "THCS-G7-CHI-B02-C01",
+    "skill_id": "phep-tinh-so-huu-ti"
+  },
+  {
+    "collection": "SGK:G7:CHI:B02:CORE",
+    "role": "SGK_CORE",
+    "order": 4,
+    "item_id": "THCS-G7-CHI-B02-C02",
+    "skill_id": "phep-tinh-so-huu-ti"
+  },
+  {
+    "collection": "SGK:G7:CHI:B02:CORE",
+    "role": "SGK_CORE",
+    "order": 5,
+    "item_id": "THCS-G7-CHI-B02-C03",
+    "skill_id": "phep-tinh-so-huu-ti"
+  },
+  {
+    "collection": "SGK:G7:CHI:B02:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 1,
+    "item_id": "THCS-G7-CHI-B02-P01",
+    "skill_id": "phep-tinh-so-huu-ti"
+  },
+  {
+    "collection": "SGK:G7:CHI:B02:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 2,
+    "item_id": "THCS-G7-CHI-B02-P02",
+    "skill_id": "phep-tinh-so-huu-ti"
+  },
+  {
+    "collection": "SGK:G7:CHI:B03:CORE",
+    "role": "SGK_CORE",
+    "order": 1,
+    "item_id": "NUM02MICRO_056",
+    "skill_id": "phep-tinh-so-huu-ti",
+    "source_ref": {
+      "path": "docs/assets/data/practice/02-so-va-phep-tinh-micro-v1.json",
+      "blob": "4e1776cf56fc9e8e56b40ce5b4d411f96b2e9685"
+    }
+  },
+  {
+    "collection": "SGK:G7:CHI:B03:CORE",
+    "role": "SGK_CORE",
+    "order": 2,
+    "item_id": "THCS-G7-CHI-B03-C01",
+    "skill_id": "luy-thua"
+  },
+  {
+    "collection": "SGK:G7:CHI:B03:CORE",
+    "role": "SGK_CORE",
+    "order": 3,
+    "item_id": "THCS-G7-CHI-B03-C02",
+    "skill_id": "luy-thua"
+  },
+  {
+    "collection": "SGK:G7:CHI:B03:CORE",
+    "role": "SGK_CORE",
+    "order": 4,
+    "item_id": "THCS-G7-CHI-B03-C03",
+    "skill_id": "luy-thua"
+  },
+  {
+    "collection": "SGK:G7:CHI:B03:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 1,
+    "item_id": "THCS-G7-CHI-B03-P01",
+    "skill_id": "luy-thua"
+  },
+  {
+    "collection": "SGK:G7:CHI:B03:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 2,
+    "item_id": "THCS-G7-CHI-B03-P02",
+    "skill_id": "luy-thua"
+  },
+  {
+    "collection": "SGK:G7:CHI:B03:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 3,
+    "item_id": "THCS-G7-CHI-B03-P03",
+    "skill_id": "luy-thua"
+  },
+  {
+    "collection": "SGK:G7:CHI:B04:CORE",
+    "role": "SGK_CORE",
+    "order": 1,
+    "item_id": "NUM02MICRO_061",
+    "skill_id": "thu-tu-phep-tinh",
+    "source_ref": {
+      "path": "docs/assets/data/practice/02-so-va-phep-tinh-micro-v1.json",
+      "blob": "4e1776cf56fc9e8e56b40ce5b4d411f96b2e9685"
+    }
+  },
+  {
+    "collection": "SGK:G7:CHI:B04:CORE",
+    "role": "SGK_CORE",
+    "order": 2,
+    "item_id": "NUM02MICRO_064",
+    "skill_id": "thu-tu-phep-tinh",
+    "source_ref": {
+      "path": "docs/assets/data/practice/02-so-va-phep-tinh-micro-v1.json",
+      "blob": "4e1776cf56fc9e8e56b40ce5b4d411f96b2e9685"
+    }
+  },
+  {
+    "collection": "SGK:G7:CHI:B04:CORE",
+    "role": "SGK_CORE",
+    "order": 3,
+    "item_id": "THCS-G7-CHI-B04-C01",
+    "skill_id": "thu-tu-phep-tinh"
+  },
+  {
+    "collection": "SGK:G7:CHI:B04:CORE",
+    "role": "SGK_CORE",
+    "order": 4,
+    "item_id": "THCS-G7-CHI-B04-C02",
+    "skill_id": "thu-tu-phep-tinh"
+  },
+  {
+    "collection": "SGK:G7:CHI:B04:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 1,
+    "item_id": "NUM02MICRO_055",
+    "skill_id": "phep-tinh-so-huu-ti",
+    "source_ref": {
+      "path": "docs/assets/data/practice/02-so-va-phep-tinh-micro-v1.json",
+      "blob": "4e1776cf56fc9e8e56b40ce5b4d411f96b2e9685"
+    }
+  },
+  {
+    "collection": "SGK:G7:CHI:B04:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 2,
+    "item_id": "NUM02MICRO_062",
+    "skill_id": "thu-tu-phep-tinh",
+    "source_ref": {
+      "path": "docs/assets/data/practice/02-so-va-phep-tinh-micro-v1.json",
+      "blob": "4e1776cf56fc9e8e56b40ce5b4d411f96b2e9685"
+    }
+  },
+  {
+    "collection": "SGK:G7:CHI:B04:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 3,
+    "item_id": "NUM02MICRO_063",
+    "skill_id": "thu-tu-phep-tinh",
+    "source_ref": {
+      "path": "docs/assets/data/practice/02-so-va-phep-tinh-micro-v1.json",
+      "blob": "4e1776cf56fc9e8e56b40ce5b4d411f96b2e9685"
+    }
+  },
+  {
+    "collection": "SGK:G7:CHI:B04:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 4,
+    "item_id": "THCS-G7-CHI-B04-P01",
+    "skill_id": "thu-tu-phep-tinh"
+  },
+  {
+    "collection": "SGK:G7:CHI:B04:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 5,
+    "item_id": "THCS-G7-CHI-B04-P02",
+    "skill_id": "thu-tu-phep-tinh"
+  },
+  {
+    "collection": "SGK:G7:CHI:B01:WRITTEN",
+    "role": "SGK_WRITTEN",
+    "order": 1,
+    "item_id": "THCS-G7-CHI-B01-W01",
+    "skill_id": "so-huu-ti-thap-phan"
+  },
+  {
+    "collection": "SGK:G7:CHI:B01:FIRST_TRY",
+    "role": "SGK_FIRST_TRY",
+    "order": 1,
+    "item_id": "THCS-G7-CHI-B01-C01",
+    "skill_id": "so-huu-ti-thap-phan"
+  },
+  {
+    "collection": "SGK:G7:CHI:B02:WRITTEN",
+    "role": "SGK_WRITTEN",
+    "order": 1,
+    "item_id": "THCS-G7-CHI-B02-W01",
+    "skill_id": "phep-tinh-so-huu-ti"
+  },
+  {
+    "collection": "SGK:G7:CHI:B02:FIRST_TRY",
+    "role": "SGK_FIRST_TRY",
+    "order": 1,
+    "item_id": "THCS-G7-CHI-B02-C01",
+    "skill_id": "phep-tinh-so-huu-ti"
+  },
+  {
+    "collection": "SGK:G7:CHI:B03:WRITTEN",
+    "role": "SGK_WRITTEN",
+    "order": 1,
+    "item_id": "THCS-G7-CHI-B03-W01",
+    "skill_id": "luy-thua"
+  },
+  {
+    "collection": "SGK:G7:CHI:B03:FIRST_TRY",
+    "role": "SGK_FIRST_TRY",
+    "order": 1,
+    "item_id": "THCS-G7-CHI-B03-C01",
+    "skill_id": "luy-thua"
+  },
+  {
+    "collection": "SGK:G7:CHI:B04:WRITTEN",
+    "role": "SGK_WRITTEN",
+    "order": 1,
+    "item_id": "THCS-G7-CHI-B04-W01",
+    "skill_id": "thu-tu-phep-tinh"
+  },
+  {
+    "collection": "SGK:G7:CHI:B04:FIRST_TRY",
+    "role": "SGK_FIRST_TRY",
+    "order": 1,
+    "item_id": "THCS-G7-CHI-B04-C01",
+    "skill_id": "thu-tu-phep-tinh"
+  },
+  {
+    "collection": "SGK:G7:CHI:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 1,
+    "item_id": "THCS-G7-CHI-B01-C01",
+    "skill_id": "so-huu-ti-thap-phan",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G7:CHI:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 2,
+    "item_id": "THCS-G7-CHI-B01-C02",
+    "skill_id": "so-huu-ti-thap-phan",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G7:CHI:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 3,
+    "item_id": "THCS-G7-CHI-B01-C03",
+    "skill_id": "so-huu-ti-thap-phan",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G7:CHI:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 4,
+    "item_id": "THCS-G7-CHI-B01-P01",
+    "skill_id": "so-huu-ti-thap-phan",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G7:CHI:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 5,
+    "item_id": "NUM02MICRO_053",
+    "skill_id": "phep-tinh-so-huu-ti",
+    "source_ref": {
+      "path": "docs/assets/data/practice/02-so-va-phep-tinh-micro-v1.json",
+      "blob": "4e1776cf56fc9e8e56b40ce5b4d411f96b2e9685"
+    },
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G7:CHI:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 6,
+    "item_id": "NUM02MICRO_054",
+    "skill_id": "phep-tinh-so-huu-ti",
+    "source_ref": {
+      "path": "docs/assets/data/practice/02-so-va-phep-tinh-micro-v1.json",
+      "blob": "4e1776cf56fc9e8e56b40ce5b4d411f96b2e9685"
+    },
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G7:CHI:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 7,
+    "item_id": "THCS-G7-CHI-B02-C02",
+    "skill_id": "phep-tinh-so-huu-ti",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G7:CHI:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 8,
+    "item_id": "THCS-G7-CHI-B02-P01",
+    "skill_id": "phep-tinh-so-huu-ti",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G7:CHI:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 9,
+    "item_id": "NUM02MICRO_056",
+    "skill_id": "phep-tinh-so-huu-ti",
+    "source_ref": {
+      "path": "docs/assets/data/practice/02-so-va-phep-tinh-micro-v1.json",
+      "blob": "4e1776cf56fc9e8e56b40ce5b4d411f96b2e9685"
+    },
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G7:CHI:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 10,
+    "item_id": "THCS-G7-CHI-B03-P01",
+    "skill_id": "luy-thua",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G7:CHI:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 11,
+    "item_id": "THCS-G7-CHI-B03-P02",
+    "skill_id": "luy-thua",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G7:CHI:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 12,
+    "item_id": "THCS-G7-CHI-B03-P03",
+    "skill_id": "luy-thua",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G7:CHI:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 13,
+    "item_id": "THCS-G7-CHI-B03-C03",
+    "skill_id": "luy-thua",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G7:CHI:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 14,
+    "item_id": "NUM02MICRO_061",
+    "skill_id": "thu-tu-phep-tinh",
+    "source_ref": {
+      "path": "docs/assets/data/practice/02-so-va-phep-tinh-micro-v1.json",
+      "blob": "4e1776cf56fc9e8e56b40ce5b4d411f96b2e9685"
+    },
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G7:CHI:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 15,
+    "item_id": "NUM02MICRO_063",
+    "skill_id": "thu-tu-phep-tinh",
+    "source_ref": {
+      "path": "docs/assets/data/practice/02-so-va-phep-tinh-micro-v1.json",
+      "blob": "4e1776cf56fc9e8e56b40ce5b4d411f96b2e9685"
+    },
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G7:CHI:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 16,
+    "item_id": "THCS-G7-CHI-B04-P01",
+    "skill_id": "thu-tu-phep-tinh",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G7:CHI:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 17,
+    "item_id": "THCS-G7-CHI-B04-P02",
+    "skill_id": "thu-tu-phep-tinh",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  }
+]

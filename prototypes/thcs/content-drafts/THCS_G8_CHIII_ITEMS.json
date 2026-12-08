@@ -1,0 +1,1678 @@
+[
+  {
+    "item_id": "THCS-G8-CHIII-B10-C01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Trong tứ giác lồi PQRS, đường chéo nối hai đỉnh nào?",
+    "options": [
+      {
+        "id": "A",
+        "text": "P và Q"
+      },
+      {
+        "id": "B",
+        "text": "P và R"
+      },
+      {
+        "id": "C",
+        "text": "Q và R"
+      },
+      {
+        "id": "D",
+        "text": "R và S"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Hai đỉnh đối nhau không chung một cạnh."
+    ],
+    "worked_solution": "PR và QS là đường chéo, còn PQ,QR,RS,SP là cạnh.",
+    "skill_ids": [
+      "tong-goc-tu-giac"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHIII_B10_CANONICAL.md",
+      "blob": "14da05f20eff3ff6bd77e75171797a962f593532",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHIII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 10, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHIII-B10-C02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Tứ giác lồi được chia thành hai tam giác bởi một đường chéo. Tổng các góc trong tứ giác là:",
+    "options": [
+      {
+        "id": "A",
+        "text": "180°"
+      },
+      {
+        "id": "B",
+        "text": "270°"
+      },
+      {
+        "id": "C",
+        "text": "540°"
+      },
+      {
+        "id": "D",
+        "text": "360°"
+      }
+    ],
+    "answer_key": "D",
+    "hints": [
+      "Mỗi tam giác có tổng góc 180°."
+    ],
+    "worked_solution": "Tổng hai tam giác là 180°+180°=360°.",
+    "skill_ids": [
+      "tong-goc-tu-giac"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHIII_B10_CANONICAL.md",
+      "blob": "14da05f20eff3ff6bd77e75171797a962f593532",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHIII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "D"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 10, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHIII-B10-P01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Tứ giác có ba góc 82°, 117°, 69°. Góc còn lại bằng:",
+    "options": [
+      {
+        "id": "A",
+        "text": "92°"
+      },
+      {
+        "id": "B",
+        "text": "88°"
+      },
+      {
+        "id": "C",
+        "text": "102°"
+      },
+      {
+        "id": "D",
+        "text": "112°"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "Lấy 360° trừ tổng ba góc đã biết."
+    ],
+    "worked_solution": "360−82−117−69=92°.",
+    "skill_ids": [
+      "tong-goc-tu-giac"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHIII_B10_CANONICAL.md",
+      "blob": "14da05f20eff3ff6bd77e75171797a962f593532",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHIII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 10, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHIII-B10-P02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Bốn góc tứ giác lồi có tỉ lệ 1:2:3:4. Góc lớn nhất bằng:",
+    "options": [
+      {
+        "id": "A",
+        "text": "36°"
+      },
+      {
+        "id": "B",
+        "text": "108°"
+      },
+      {
+        "id": "C",
+        "text": "144°"
+      },
+      {
+        "id": "D",
+        "text": "160°"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Tổng số phần bằng 10."
+    ],
+    "worked_solution": "Một phần 36°, bốn phần 144°.",
+    "skill_ids": [
+      "tong-goc-tu-giac"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHIII_B10_CANONICAL.md",
+      "blob": "14da05f20eff3ff6bd77e75171797a962f593532",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHIII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 10, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHIII-B10-P03",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Bộ số đo nào không thể là bốn góc của một tứ giác lồi?",
+    "options": [
+      {
+        "id": "A",
+        "text": "80°, 90°, 100°, 90°"
+      },
+      {
+        "id": "B",
+        "text": "50°, 120°, 110°, 80°"
+      },
+      {
+        "id": "C",
+        "text": "45°, 135°, 45°, 135°"
+      },
+      {
+        "id": "D",
+        "text": "40°, 60°, 70°, 190°"
+      }
+    ],
+    "answer_key": "D",
+    "hints": [
+      "Ngoài tổng 360°, mỗi góc phải nhỏ hơn 180°."
+    ],
+    "worked_solution": "Bộ có góc 190° không thể là tứ giác lồi; các bộ khác có tổng 360° và mỗi góc nhỏ hơn 180°.",
+    "skill_ids": [
+      "tong-goc-tu-giac"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHIII_B10_CANONICAL.md",
+      "blob": "14da05f20eff3ff6bd77e75171797a962f593532",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHIII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "D"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 10, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHIII-B10-W01",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Tứ giác lồi ABCD có AB=AD, CB=CD, góc A=84°, góc C=116°. (a) Chứng minh đường thẳng AC là đường trung trực BD. (b) Chứng minh B=D. (c) Tính B,D.",
+    "answer_key": "AC là đường trung trực BD; B=D=80°.",
+    "worked_solution": "A,C đều cách đều B,D nên nằm trên đường trung trực BD; A khác C nên AC chính là đường đó. Tam giác ABC và ADC bằng nhau theo c.c.c (AC chung), suy B=D. Tổng B+D=360°−84°−116°=160°, mỗi góc 80°.",
+    "rubric": [
+      {
+        "criterion": "Dùng đúng tính chất đường trung trực.",
+        "points": 1
+      },
+      {
+        "criterion": "Chứng minh hai tam giác bằng nhau và suy B=D.",
+        "points": 1
+      },
+      {
+        "criterion": "Dùng tổng góc, tính đúng B,D.",
+        "points": 1
+      }
+    ],
+    "rubric_total": 3,
+    "skill_ids": [
+      "tong-goc-tu-giac"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHIII_B10_CANONICAL.md",
+      "blob": "14da05f20eff3ff6bd77e75171797a962f593532",
+      "heading": "§2.1–2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHIII"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 10; chấp nhận cách chứng minh tương đương đúng; rubric chỉ để tự đối chiếu."
+  },
+  {
+    "item_id": "THCS-G8-CHIII-B11-C01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Hình thang ABCD có AB∥CD. Cặp góc nào luôn bù nhau?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A và B"
+      },
+      {
+        "id": "B",
+        "text": "A và D"
+      },
+      {
+        "id": "C",
+        "text": "A và C"
+      },
+      {
+        "id": "D",
+        "text": "C và D"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Hai góc trong cùng phía với cạnh bên AD."
+    ],
+    "worked_solution": "AB∥CD nên A+D=180°.",
+    "skill_ids": [
+      "hinh-thang"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHIII_B11_CANONICAL.md",
+      "blob": "dc7fa455194442bee7343315c658becbc624b003",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHIII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 11, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHIII-B11-C02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Hình thang ABCD (AB∥CD) có điều kiện nào đủ để là hình thang cân?",
+    "options": [
+      {
+        "id": "A",
+        "text": "AB>CD"
+      },
+      {
+        "id": "B",
+        "text": "A+D=180°"
+      },
+      {
+        "id": "C",
+        "text": "AC=BD"
+      },
+      {
+        "id": "D",
+        "text": "AD∥BC"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Dùng dấu hiệu hai đường chéo bằng nhau."
+    ],
+    "worked_solution": "Theo định lí, hình thang có hai đường chéo bằng nhau là hình thang cân.",
+    "skill_ids": [
+      "hinh-thang-can"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHIII_B11_CANONICAL.md",
+      "blob": "dc7fa455194442bee7343315c658becbc624b003",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHIII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 11, mục 2.3; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHIII-B11-P01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Hình thang cân ABCD (AB∥CD) có D=58°. Góc B bằng:",
+    "options": [
+      {
+        "id": "A",
+        "text": "122°"
+      },
+      {
+        "id": "B",
+        "text": "58°"
+      },
+      {
+        "id": "C",
+        "text": "112°"
+      },
+      {
+        "id": "D",
+        "text": "132°"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "C=D, B+C=180°."
+    ],
+    "worked_solution": "C=58°, B=180°−58°=122°.",
+    "skill_ids": [
+      "hinh-thang-can"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHIII_B11_CANONICAL.md",
+      "blob": "dc7fa455194442bee7343315c658becbc624b003",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHIII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 11, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHIII-B11-P02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Hình thang cân có hai đáy dài 8 cm, 14 cm và chu vi 38 cm. Mỗi cạnh bên dài:",
+    "options": [
+      {
+        "id": "A",
+        "text": "16 cm"
+      },
+      {
+        "id": "B",
+        "text": "8 cm"
+      },
+      {
+        "id": "C",
+        "text": "11 cm"
+      },
+      {
+        "id": "D",
+        "text": "6 cm"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Trừ tổng hai đáy rồi chia 2."
+    ],
+    "worked_solution": "(38−8−14)/2=8 cm.",
+    "skill_ids": [
+      "hinh-thang-can"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHIII_B11_CANONICAL.md",
+      "blob": "dc7fa455194442bee7343315c658becbc624b003",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHIII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 11, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHIII-B11-P03",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Hình thang ABCD (AB∥CD), AC=BD và góc A=103°. Kết luận nào chắc chắn đúng?",
+    "options": [
+      {
+        "id": "A",
+        "text": "C=D=103°"
+      },
+      {
+        "id": "B",
+        "text": "B=77°"
+      },
+      {
+        "id": "C",
+        "text": "AB=CD"
+      },
+      {
+        "id": "D",
+        "text": "C=D=77°"
+      }
+    ],
+    "answer_key": "D",
+    "hints": [
+      "Nhận biết hình thang cân trước."
+    ],
+    "worked_solution": "AC=BD nên là hình thang cân; A=B=103°, C=D=77°.",
+    "skill_ids": [
+      "hinh-thang-can"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHIII_B11_CANONICAL.md",
+      "blob": "dc7fa455194442bee7343315c658becbc624b003",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHIII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "D"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 11, mục 2.3; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHIII-B11-W01",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Tam giác ABC cân tại A. Điểm M,N lần lượt nằm trong AB,AC sao cho MN∥BC. Biết góc A=60°, BC=12 cm, MN=8 cm và MB=4 cm. (a) Chứng minh MNCB là hình thang cân. (b) Tính bốn góc của hình thang. (c) Tính chu vi và so sánh MC,NB.",
+    "answer_key": "MNCB là hình thang cân; B=C=60°, M=N=120°; chu vi 28 cm; MC=NB.",
+    "worked_solution": "MN∥BC, góc B=C=(180−60)/2=60°, là hai góc kề đáy BC; suy hình thang cân. M=N=180−60=120°. MB=NC=4 cm; chu vi 8+12+4+4=28 cm. Hai đường chéo MC,NB bằng nhau.",
+    "rubric": [
+      {
+        "criterion": "Chứng minh hình thang và hai góc kề đáy bằng nhau.",
+        "points": 1
+      },
+      {
+        "criterion": "Tính đúng bốn góc.",
+        "points": 1
+      },
+      {
+        "criterion": "Dùng tính chất cạnh bên, tính chu vi.",
+        "points": 1
+      },
+      {
+        "criterion": "Dùng tính chất đường chéo.",
+        "points": 1
+      }
+    ],
+    "rubric_total": 4,
+    "skill_ids": [
+      "hinh-thang",
+      "hinh-thang-can"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHIII_B11_CANONICAL.md",
+      "blob": "dc7fa455194442bee7343315c658becbc624b003",
+      "heading": "§2.1–2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHIII"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 11; chấp nhận cách chứng minh tương đương đúng; rubric chỉ để tự đối chiếu."
+  },
+  {
+    "item_id": "THCS-G8-CHIII-B12-C01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Trong hình bình hành ABCD, góc A=114°. Góc C bằng:",
+    "options": [
+      {
+        "id": "A",
+        "text": "114°"
+      },
+      {
+        "id": "B",
+        "text": "66°"
+      },
+      {
+        "id": "C",
+        "text": "90°"
+      },
+      {
+        "id": "D",
+        "text": "76°"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "Hai góc đối bằng nhau."
+    ],
+    "worked_solution": "A=C=114°.",
+    "skill_ids": [
+      "hbh-tinh-chat"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHIII_B12_CANONICAL.md",
+      "blob": "23b65992c66fee45239751f78ab3a5a52d454e48",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHIII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 12, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHIII-B12-C02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Tứ giác ABCD có AB∥CD. Cần thêm điều kiện nào trong các lựa chọn để chắc chắn là hình bình hành?",
+    "options": [
+      {
+        "id": "A",
+        "text": "AD=BC"
+      },
+      {
+        "id": "B",
+        "text": "AC=BD"
+      },
+      {
+        "id": "C",
+        "text": "AB=CD"
+      },
+      {
+        "id": "D",
+        "text": "A=B"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Một cặp cạnh đối vừa song song vừa bằng nhau."
+    ],
+    "worked_solution": "AB∥CD và AB=CD là dấu hiệu đủ.",
+    "skill_ids": [
+      "hbh-dau-hieu"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHIII_B12_CANONICAL.md",
+      "blob": "23b65992c66fee45239751f78ab3a5a52d454e48",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHIII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 12, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHIII-B12-P01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Hình bình hành có chu vi 46 cm và một cạnh dài 15 cm. Cạnh kề cạnh ấy dài:",
+    "options": [
+      {
+        "id": "A",
+        "text": "16 cm"
+      },
+      {
+        "id": "B",
+        "text": "23 cm"
+      },
+      {
+        "id": "C",
+        "text": "31 cm"
+      },
+      {
+        "id": "D",
+        "text": "8 cm"
+      }
+    ],
+    "answer_key": "D",
+    "hints": [
+      "Nửa chu vi là tổng hai cạnh kề."
+    ],
+    "worked_solution": "46/2−15=8 cm.",
+    "skill_ids": [
+      "hbh-tinh-chat"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHIII_B12_CANONICAL.md",
+      "blob": "23b65992c66fee45239751f78ab3a5a52d454e48",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHIII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "D"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 12, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHIII-B12-P02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Hình bình hành ABCD, giao hai chéo O. OA=3,5 cm, BD=11 cm. AC và OB bằng:",
+    "options": [
+      {
+        "id": "A",
+        "text": "3,5 cm và 11 cm"
+      },
+      {
+        "id": "B",
+        "text": "7 cm và 5,5 cm"
+      },
+      {
+        "id": "C",
+        "text": "7 cm và 11 cm"
+      },
+      {
+        "id": "D",
+        "text": "5,5 cm và 7 cm"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "O là trung điểm của mỗi đường chéo."
+    ],
+    "worked_solution": "AC=2OA=7 cm; OB=BD/2=5,5 cm.",
+    "skill_ids": [
+      "hbh-tinh-chat"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHIII_B12_CANONICAL.md",
+      "blob": "23b65992c66fee45239751f78ab3a5a52d454e48",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHIII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 12, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHIII-B12-P03",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Tứ giác ABCD có A=C=76°, B=D. Kết luận nào chắc chắn đúng?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Là hình chữ nhật và B=90°"
+      },
+      {
+        "id": "B",
+        "text": "Không là hình bình hành"
+      },
+      {
+        "id": "C",
+        "text": "Là hình bình hành và B=104°"
+      },
+      {
+        "id": "D",
+        "text": "Là hình thang cân và B=76°"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Hai cặp góc đối bằng nhau là dấu hiệu hình bình hành."
+    ],
+    "worked_solution": "2B=360−2·76=208°, B=104°; hai cặp góc đối bằng nhau.",
+    "skill_ids": [
+      "hbh-dau-hieu"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHIII_B12_CANONICAL.md",
+      "blob": "23b65992c66fee45239751f78ab3a5a52d454e48",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHIII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 12, mục 2.3; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHIII-B12-P04",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "O là giao điểm hai đường chéo tứ giác ABCD. OA=OC=4 cm, OB=OD=6 cm. Mệnh đề nào chắc chắn đúng?",
+    "options": [
+      {
+        "id": "A",
+        "text": "ABCD là hình bình hành"
+      },
+      {
+        "id": "B",
+        "text": "ABCD là hình chữ nhật"
+      },
+      {
+        "id": "C",
+        "text": "ABCD là hình vuông"
+      },
+      {
+        "id": "D",
+        "text": "AC=BD"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "Hai chéo cùng trung điểm, không nhất thiết bằng nhau."
+    ],
+    "worked_solution": "Theo dấu hiệu trung điểm là hình bình hành. AC=8, BD=12 nên không bằng nhau.",
+    "skill_ids": [
+      "hbh-dau-hieu"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHIII_B12_CANONICAL.md",
+      "blob": "23b65992c66fee45239751f78ab3a5a52d454e48",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHIII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 12, mục 2.3; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHIII-B12-W01",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "ABCD là hình bình hành. E,F lần lượt là trung điểm AD,BC. Chứng minh tứ giác ABFE là hình bình hành và EF=AB.",
+    "answer_key": "ABFE là hình bình hành; EF=AB.",
+    "worked_solution": "AD∥BC và AD=BC. AE=AD/2, BF=BC/2 nên AE=BF; AE∥BF. Tứ giác ABFE có một cặp cạnh đối vừa song song vừa bằng nhau, là hình bình hành. Cạnh đối EF=AB.",
+    "rubric": [
+      {
+        "criterion": "Suy AE∥BF.",
+        "points": 1
+      },
+      {
+        "criterion": "Suy AE=BF.",
+        "points": 1
+      },
+      {
+        "criterion": "Dùng đúng dấu hiệu hình bình hành.",
+        "points": 1
+      },
+      {
+        "criterion": "Suy EF=AB.",
+        "points": 1
+      }
+    ],
+    "rubric_total": 4,
+    "skill_ids": [
+      "hbh-dau-hieu",
+      "hbh-tinh-chat"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHIII_B12_CANONICAL.md",
+      "blob": "23b65992c66fee45239751f78ab3a5a52d454e48",
+      "heading": "§2.1–2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHIII"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 12; chấp nhận cách chứng minh tương đương đúng; rubric chỉ để tự đối chiếu."
+  },
+  {
+    "item_id": "THCS-G8-CHIII-B12-W02",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Hai đoạn MN,PQ không cùng đường thẳng cắt nhau tại O, với OM=ON=6 cm, OP=OQ=4 cm. (a) Chứng minh MPNQ là hình bình hành. (b) Nếu góc MPN=120°, tính các góc còn lại. (c) Hai đường chéo có bằng nhau không?",
+    "answer_key": "Là hình bình hành; góc Q=120°, M=N=60°; MN=12 cm, PQ=8 cm, không bằng nhau.",
+    "worked_solution": "O là trung điểm của MN,PQ; đó là hai chéo MPNQ. Theo dấu hiệu đường chéo, MPNQ là hình bình hành. Góc P=Q=120°, M=N=180−120=60°. MN=2OM=12, PQ=2OP=8.",
+    "rubric": [
+      {
+        "criterion": "Xác định hai đường chéo và trung điểm.",
+        "points": 1
+      },
+      {
+        "criterion": "Dùng dấu hiệu hình bình hành.",
+        "points": 1
+      },
+      {
+        "criterion": "Tính góc đúng.",
+        "points": 1
+      },
+      {
+        "criterion": "Tính hai đường chéo đúng.",
+        "points": 1
+      }
+    ],
+    "rubric_total": 4,
+    "skill_ids": [
+      "hbh-dau-hieu",
+      "hbh-tinh-chat"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHIII_B12_CANONICAL.md",
+      "blob": "23b65992c66fee45239751f78ab3a5a52d454e48",
+      "heading": "§2.1–2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHIII"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 12; chấp nhận cách chứng minh tương đương đúng; rubric chỉ để tự đối chiếu."
+  },
+  {
+    "item_id": "THCS-G8-CHIII-B13-C01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Hình chữ nhật ABCD có giao điểm hai đường chéo O, OA=5 cm. OD bằng:",
+    "options": [
+      {
+        "id": "A",
+        "text": "10 cm"
+      },
+      {
+        "id": "B",
+        "text": "5 cm"
+      },
+      {
+        "id": "C",
+        "text": "2,5 cm"
+      },
+      {
+        "id": "D",
+        "text": "Không xác định"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Bốn đoạn nối O đến các đỉnh bằng nhau."
+    ],
+    "worked_solution": "Hai chéo bằng nhau và chia đôi nhau, OD=OA=5 cm.",
+    "skill_ids": [
+      "hcn-tinh-chat"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHIII_B13_CANONICAL.md",
+      "blob": "2b3a5af80b70c9fa37fb6eb5b2d26da08f4efa58",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHIII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 13, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHIII-B13-C02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Điều kiện nào đủ để hình bình hành là hình chữ nhật?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Có hai cạnh đối bằng nhau"
+      },
+      {
+        "id": "B",
+        "text": "Hai đường chéo vuông góc"
+      },
+      {
+        "id": "C",
+        "text": "Hai cạnh kề bằng nhau"
+      },
+      {
+        "id": "D",
+        "text": "Có một góc vuông"
+      }
+    ],
+    "answer_key": "D",
+    "hints": [
+      "Chọn điều kiện bổ sung về góc."
+    ],
+    "worked_solution": "Một góc vuông làm các góc còn lại đều vuông.",
+    "skill_ids": [
+      "hcn-dau-hieu"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHIII_B13_CANONICAL.md",
+      "blob": "2b3a5af80b70c9fa37fb6eb5b2d26da08f4efa58",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHIII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "D"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 13, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHIII-B13-P01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Tam giác ABC vuông tại A, BC=21 cm, M là trung điểm BC. AM bằng:",
+    "options": [
+      {
+        "id": "A",
+        "text": "10,5 cm"
+      },
+      {
+        "id": "B",
+        "text": "21 cm"
+      },
+      {
+        "id": "C",
+        "text": "7 cm"
+      },
+      {
+        "id": "D",
+        "text": "42 cm"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "AM là trung tuyến ứng với cạnh huyền."
+    ],
+    "worked_solution": "AM=BC/2=10,5 cm.",
+    "skill_ids": [
+      "hcn-tinh-chat"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHIII_B13_CANONICAL.md",
+      "blob": "2b3a5af80b70c9fa37fb6eb5b2d26da08f4efa58",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHIII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 13, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHIII-B13-P02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Tứ giác có ba góc bằng 90°. Mệnh đề nào đúng với mọi tứ giác như vậy?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Hai cạnh kề chắc chắn bằng nhau"
+      },
+      {
+        "id": "B",
+        "text": "Hai đường chéo chắc chắn vuông góc"
+      },
+      {
+        "id": "C",
+        "text": "Góc thứ tư là 90°"
+      },
+      {
+        "id": "D",
+        "text": "Góc thứ tư là 60°"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Tổng bốn góc bằng 360°."
+    ],
+    "worked_solution": "360−3·90=90°.",
+    "skill_ids": [
+      "hcn-dau-hieu"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHIII_B13_CANONICAL.md",
+      "blob": "2b3a5af80b70c9fa37fb6eb5b2d26da08f4efa58",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHIII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 13, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHIII-B13-P03",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Hai đường chéo của tứ giác ABCD bằng nhau và cắt nhau tại trung điểm mỗi đường. Phát biểu nào đúng về lập luận?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Chỉ cần hai đường chéo bằng nhau đã suy hình chữ nhật."
+      },
+      {
+        "id": "B",
+        "text": "Hai đường chéo bằng nhau chứng minh hình thoi."
+      },
+      {
+        "id": "C",
+        "text": "Tứ giác bắt buộc là hình vuông."
+      },
+      {
+        "id": "D",
+        "text": "Trước hết là hình bình hành, sau đó là hình chữ nhật."
+      }
+    ],
+    "answer_key": "D",
+    "hints": [
+      "Dùng hai dấu hiệu nối tiếp nhau."
+    ],
+    "worked_solution": "Cùng trung điểm cho hình bình hành; bằng nhau cho hình chữ nhật.",
+    "skill_ids": [
+      "hcn-dau-hieu"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHIII_B13_CANONICAL.md",
+      "blob": "2b3a5af80b70c9fa37fb6eb5b2d26da08f4efa58",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHIII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "D"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 13, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHIII-B13-W01",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Tam giác ABC vuông tại A. Lấy M là trung điểm BC. Lấy D trên tia đối MA sao cho MD=MA. (a) Chứng minh ABDC là hình chữ nhật. (b) Chứng minh AM=BC/2. (c) Nếu AM=7,5 cm thì BC bằng bao nhiêu?",
+    "answer_key": "ABDC là hình chữ nhật; AM=BC/2; BC=15 cm.",
+    "worked_solution": "M là trung điểm AD và BC, hai đường chéo của ABDC. Suy ABDC là hình bình hành. Góc BAC vuông, nên là hình chữ nhật. AD=BC; AM=AD/2=BC/2; BC=2·7,5=15 cm.",
+    "rubric": [
+      {
+        "criterion": "Chứng minh M là trung điểm cả hai chéo.",
+        "points": 1
+      },
+      {
+        "criterion": "Nhận biết hình bình hành và hình chữ nhật.",
+        "points": 1
+      },
+      {
+        "criterion": "Dùng tính chất chéo để chứng minh AM.",
+        "points": 1
+      },
+      {
+        "criterion": "Tính BC đúng.",
+        "points": 1
+      }
+    ],
+    "rubric_total": 4,
+    "skill_ids": [
+      "hcn-dau-hieu",
+      "hcn-tinh-chat"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHIII_B13_CANONICAL.md",
+      "blob": "2b3a5af80b70c9fa37fb6eb5b2d26da08f4efa58",
+      "heading": "§2.1–2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHIII"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 13; chấp nhận cách chứng minh tương đương đúng; rubric chỉ để tự đối chiếu."
+  },
+  {
+    "item_id": "THCS-G8-CHIII-B14-C01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Trong hình thoi ABCD, AC∩BD={O}. Quan hệ nào luôn đúng?",
+    "options": [
+      {
+        "id": "A",
+        "text": "AC=BD"
+      },
+      {
+        "id": "B",
+        "text": "AC vuông góc BD"
+      },
+      {
+        "id": "C",
+        "text": "OA=OB"
+      },
+      {
+        "id": "D",
+        "text": "Góc A=90°"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Nhớ tính chất đường chéo của hình thoi, chưa giả thiết hình vuông."
+    ],
+    "worked_solution": "Hai đường chéo hình thoi vuông góc, không nhất thiết bằng nhau.",
+    "skill_ids": [
+      "hthoi-tinh-chat"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHIII_B14_CANONICAL.md",
+      "blob": "6202b009233466c4e9a2d3b1cd6a2810b247ce7f",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHIII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 14, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHIII-B14-C02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Điều kiện nào đủ để hình thoi trở thành hình vuông?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Hai đường chéo vuông góc"
+      },
+      {
+        "id": "B",
+        "text": "Hai cạnh kề bằng nhau"
+      },
+      {
+        "id": "C",
+        "text": "Hai đường chéo bằng nhau"
+      },
+      {
+        "id": "D",
+        "text": "Hai đường chéo cắt nhau tại trung điểm"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Hình thoi cần thêm tính chất hình chữ nhật."
+    ],
+    "worked_solution": "Hai đường chéo bằng nhau làm hình thoi cũng là hình chữ nhật.",
+    "skill_ids": [
+      "hvuong-dau-hieu"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHIII_B14_CANONICAL.md",
+      "blob": "6202b009233466c4e9a2d3b1cd6a2810b247ce7f",
+      "heading": "§2.4",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHIII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 14, mục 2.4; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHIII-B14-P01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Hình thoi ABCD có góc A=136°. Góc ABD bằng:",
+    "options": [
+      {
+        "id": "A",
+        "text": "22°"
+      },
+      {
+        "id": "B",
+        "text": "44°"
+      },
+      {
+        "id": "C",
+        "text": "68°"
+      },
+      {
+        "id": "D",
+        "text": "46°"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "Tính B rồi lấy nửa vì BD phân giác góc B."
+    ],
+    "worked_solution": "B=180−136=44°, ABD=22°.",
+    "skill_ids": [
+      "hthoi-tinh-chat"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHIII_B14_CANONICAL.md",
+      "blob": "6202b009233466c4e9a2d3b1cd6a2810b247ce7f",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHIII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 14, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHIII-B14-P02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Một hình bình hành có AC phân giác góc A. Điều nào chắc chắn đúng?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Hai chéo bằng nhau"
+      },
+      {
+        "id": "B",
+        "text": "Bốn cạnh bằng nhau"
+      },
+      {
+        "id": "C",
+        "text": "Bốn góc vuông"
+      },
+      {
+        "id": "D",
+        "text": "Hai chéo không vuông góc"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Dấu hiệu hình thoi từ hình bình hành."
+    ],
+    "worked_solution": "Một đường chéo phân giác một góc của hình bình hành cho hình thoi.",
+    "skill_ids": [
+      "hthoi-dau-hieu"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHIII_B14_CANONICAL.md",
+      "blob": "6202b009233466c4e9a2d3b1cd6a2810b247ce7f",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHIII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 14, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHIII-B14-P03",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Hình chữ nhật có hai đường chéo vuông góc. Mệnh đề nào chắc chắn đúng?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Hai cạnh kề khác nhau"
+      },
+      {
+        "id": "B",
+        "text": "Đường chéo không chia đôi nhau"
+      },
+      {
+        "id": "C",
+        "text": "Có một góc tù"
+      },
+      {
+        "id": "D",
+        "text": "Bốn cạnh bằng nhau"
+      }
+    ],
+    "answer_key": "D",
+    "hints": [
+      "Hình chữ nhật là hình bình hành; chéo vuông góc cho hình thoi."
+    ],
+    "worked_solution": "Vừa chữ nhật vừa thoi nên là hình vuông, bốn cạnh bằng nhau.",
+    "skill_ids": [
+      "hvuong-dau-hieu"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHIII_B14_CANONICAL.md",
+      "blob": "6202b009233466c4e9a2d3b1cd6a2810b247ce7f",
+      "heading": "§2.4",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHIII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "D"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 14, mục 2.4; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHIII-B14-P04",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Mệnh đề nào sai?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Mọi hình thang cân đều là hình chữ nhật."
+      },
+      {
+        "id": "B",
+        "text": "Mọi hình chữ nhật đều là hình bình hành."
+      },
+      {
+        "id": "C",
+        "text": "Mọi hình vuông đều là hình thoi."
+      },
+      {
+        "id": "D",
+        "text": "Mọi hình chữ nhật đều là hình thang cân."
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "Hình thang cân có thể có hai đáy khác nhau."
+    ],
+    "worked_solution": "Hình thang cân có hai đáy khác nhau không là hình chữ nhật. Ba mệnh đề còn lại đúng.",
+    "skill_ids": [
+      "quan-he-bao-ham"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHIII_B14_CANONICAL.md",
+      "blob": "6202b009233466c4e9a2d3b1cd6a2810b247ce7f",
+      "heading": "§2.4",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHIII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 14, mục 2.4; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHIII-B14-P05",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Tứ giác ABCD có hai đường chéo bằng nhau, vuông góc và cắt nhau tại trung điểm mỗi đường. Hình nào mô tả đầy đủ nhất các tính chất đã cho?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Hình chữ nhật không phải hình vuông"
+      },
+      {
+        "id": "B",
+        "text": "Hình thoi không phải hình vuông"
+      },
+      {
+        "id": "C",
+        "text": "Hình vuông"
+      },
+      {
+        "id": "D",
+        "text": "Hình thang cân không phải hình bình hành"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Xác định hình bình hành rồi dùng đồng thời hai dấu hiệu."
+    ],
+    "worked_solution": "Cùng trung điểm cho hình bình hành; chéo bằng nhau cho chữ nhật; vuông góc cho thoi; do đó là hình vuông.",
+    "skill_ids": [
+      "duong-cheo-suy-luan"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHIII_B14_CANONICAL.md",
+      "blob": "6202b009233466c4e9a2d3b1cd6a2810b247ce7f",
+      "heading": "§2.2–2.4",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHIII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 14, mục 2.2–2.4; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHIII-B14-W01",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Tứ giác ABCD có hai đường chéo gặp nhau tại O. OA=OC=OB=OD=8 cm, AC⊥BD. (a) Chứng minh ABCD là hình bình hành. (b) Chứng minh ABCD là hình vuông. (c) Tính AC,BD và góc BAC.",
+    "answer_key": "ABCD là hình vuông; AC=BD=16 cm; BAC=45°.",
+    "worked_solution": "O là trung điểm AC và BD, nên ABCD là hình bình hành. AC=OA+OC=16, BD=OB+OD=16. Hai chéo bằng nhau cho hình chữ nhật, chéo vuông góc cho hình thoi; suy hình vuông. AC phân giác góc A=90°, BAC=45°.",
+    "rubric": [
+      {
+        "criterion": "Dùng dấu hiệu trung điểm.",
+        "points": 1
+      },
+      {
+        "criterion": "Dùng dấu hiệu chữ nhật.",
+        "points": 1
+      },
+      {
+        "criterion": "Dùng dấu hiệu thoi và kết luận vuông.",
+        "points": 1
+      },
+      {
+        "criterion": "Tính hai chéo và góc đúng.",
+        "points": 1
+      }
+    ],
+    "rubric_total": 4,
+    "skill_ids": [
+      "hthoi-dau-hieu",
+      "hvuong-dau-hieu",
+      "duong-cheo-suy-luan"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHIII_B14_CANONICAL.md",
+      "blob": "6202b009233466c4e9a2d3b1cd6a2810b247ce7f",
+      "heading": "§2.2–2.4",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHIII"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 14; chấp nhận cách chứng minh tương đương đúng; rubric chỉ để tự đối chiếu."
+  },
+  {
+    "item_id": "THCS-G8-CHIII-B14-W02",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Tam giác ABC vuông tại A. Qua B kẻ đường thẳng song song AC, qua C kẻ đường thẳng song song AB, hai đường cắt tại D. (a) Chứng minh ABDC là hình chữ nhật. (b) Nêu điều kiện cần và đủ đối với AB,AC để ABDC là hình vuông, giải thích.",
+    "answer_key": "ABDC là hình chữ nhật; điều kiện cần và đủ AB=AC.",
+    "worked_solution": "AB∥DC, AC∥BD, nên ABDC là hình bình hành. Góc BAC=90°, suy hình chữ nhật. Nếu AB=AC thì hai cạnh kề bằng nhau, là hình vuông. Ngược lại nếu là hình vuông, bốn cạnh bằng nhau, suy AB=AC.",
+    "rubric": [
+      {
+        "criterion": "Chứng minh hai cặp cạnh đối song song.",
+        "points": 1
+      },
+      {
+        "criterion": "Dùng góc vuông nhận biết chữ nhật.",
+        "points": 1
+      },
+      {
+        "criterion": "Chứng minh điều kiện đủ.",
+        "points": 1
+      },
+      {
+        "criterion": "Chứng minh điều kiện cần.",
+        "points": 1
+      }
+    ],
+    "rubric_total": 4,
+    "skill_ids": [
+      "hcn-dau-hieu",
+      "hvuong-dau-hieu"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHIII_B14_CANONICAL.md",
+      "blob": "6202b009233466c4e9a2d3b1cd6a2810b247ce7f",
+      "heading": "§2.3–2.4",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHIII"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 14; chấp nhận cách chứng minh tương đương đúng; rubric chỉ để tự đối chiếu."
+  }
+]

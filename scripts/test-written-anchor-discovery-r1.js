@@ -20,11 +20,9 @@ for (const filename of ["kho-bai-mo-neo.md", "bai-toan-kinh-dien.md"]) {
   assert(filename !== "kho-bai-mo-neo.md" || writtenPage.includes("../kien-thuc/25-tong-hop-on-thi-10/kho-bai-mo-neo.md"),
     "Written library must link to the published CĐ25 anchor source");
 }
-assert(landing.includes("## Em muốn làm gì?") && !landing.includes("data-written-exercise-library") &&
-       writtenPage.includes("<div data-written-exercise-library>"),
-       "Landing and actual written library must be separate pages");
-assert(writtenPage.includes("không phải một kho bài tự luận trùng lặp") && writtenPage.includes("?kind=anchor"),
-       "Distinguish deep anchors in Written Library from separate CĐ25 catalog");
+const {verifyLibraryLanding,verifyWrittenIntro}=require("./test-math-learner-nav-library-r2.js");
+verifyLibraryLanding(landing);
+verifyWrittenIntro(writtenPage);
 assert(Array.isArray(written.exercises) && written.exercises.length > 0,
        "Existing written exercises must remain present");
 assert(written.exercises.slice(0,63).filter(x=>x.exercise_kind==="anchor").length === 10,

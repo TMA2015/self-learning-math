@@ -1,0 +1,968 @@
+[
+  {
+    "item_id": "THCS-G7-CHII-B05-C01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Viết gọn 0,5272727… (hai chữ số 27 lặp mãi).",
+    "options": [
+      {
+        "id": "A",
+        "text": "0,(527)"
+      },
+      {
+        "id": "B",
+        "text": "0,5(27)"
+      },
+      {
+        "id": "C",
+        "text": "0,52(7)"
+      },
+      {
+        "id": "D",
+        "text": "0,(27)"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Giữ phần không lặp ở ngoài ngoặc."
+    ],
+    "worked_solution": "Sau chữ số 5, nhóm 27 lặp mãi; viết 0,5(27).",
+    "skill_ids": [
+      "so-huu-ti-thap-phan"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHII_B05_CANONICAL.md",
+      "blob": "eab6cd895dd9b1a1819a59063b7a7250cb39e108",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 5, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHII-B05-C02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Phân số 5/6 viết dưới dạng thập phân nào?",
+    "options": [
+      {
+        "id": "A",
+        "text": "0,8(3)"
+      },
+      {
+        "id": "B",
+        "text": "0,(83)"
+      },
+      {
+        "id": "C",
+        "text": "0,83"
+      },
+      {
+        "id": "D",
+        "text": "0,(5)"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "Chia 5 cho 6, theo dõi số dư."
+    ],
+    "worked_solution": "50 : 6 được 8 dư 2; 20 : 6 được 3 dư 2. Chữ số 3 lặp mãi: 0,8(3).",
+    "skill_ids": [
+      "so-huu-ti-thap-phan"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHII_B05_CANONICAL.md",
+      "blob": "eab6cd895dd9b1a1819a59063b7a7250cb39e108",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 5, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHII-B05-C03",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Làm tròn đến hàng phần nghìn có độ chính xác bao nhiêu?",
+    "options": [
+      {
+        "id": "A",
+        "text": "0,005"
+      },
+      {
+        "id": "B",
+        "text": "0,001"
+      },
+      {
+        "id": "C",
+        "text": "0,0005"
+      },
+      {
+        "id": "D",
+        "text": "0,05"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Lấy nửa đơn vị hàng làm tròn."
+    ],
+    "worked_solution": "Đơn vị hàng phần nghìn là 0,001; một nửa là 0,0005.",
+    "skill_ids": [
+      "lam-tron-so"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHII_B05_CANONICAL.md",
+      "blob": "eab6cd895dd9b1a1819a59063b7a7250cb39e108",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 5, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHII-B05-P01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Chữ số thập phân thứ tám của 2,6(35) là gì?",
+    "options": [
+      {
+        "id": "A",
+        "text": "6"
+      },
+      {
+        "id": "B",
+        "text": "3"
+      },
+      {
+        "id": "C",
+        "text": "5"
+      },
+      {
+        "id": "D",
+        "text": "2"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Viết lần lượt các chữ số sau dấu phẩy."
+    ],
+    "worked_solution": "Dãy là 6,3,5,3,5,3,5,3,…; chữ số thứ tám là 3.",
+    "skill_ids": [
+      "so-huu-ti-thap-phan"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHII_B05_CANONICAL.md",
+      "blob": "eab6cd895dd9b1a1819a59063b7a7250cb39e108",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 5, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHII-B05-P02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Làm tròn −12,34(7) với độ chính xác 0,005.",
+    "options": [
+      {
+        "id": "A",
+        "text": "−12,34"
+      },
+      {
+        "id": "B",
+        "text": "−12,3"
+      },
+      {
+        "id": "C",
+        "text": "−12,35"
+      },
+      {
+        "id": "D",
+        "text": "−12,347"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Chọn hàng phần trăm, nhìn chữ số thứ ba."
+    ],
+    "worked_solution": "Phần không kể dấu là 12,34777…; chữ số hàng phần nghìn là 7 nên được 12,35. Đặt lại dấu âm.",
+    "skill_ids": [
+      "lam-tron-so"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHII_B05_CANONICAL.md",
+      "blob": "eab6cd895dd9b1a1819a59063b7a7250cb39e108",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 5, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHII-B05-P03",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Ước lượng 28,(4) × 5,72 bằng cách làm tròn từng thừa số đến hàng đơn vị.",
+    "options": [
+      {
+        "id": "A",
+        "text": "140"
+      },
+      {
+        "id": "B",
+        "text": "168"
+      },
+      {
+        "id": "C",
+        "text": "174"
+      },
+      {
+        "id": "D",
+        "text": "150"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Làm tròn 28,444… và 5,72 riêng."
+    ],
+    "worked_solution": "28,(4) ≈ 28; 5,72 ≈ 6; tích ước lượng 28 × 6 = 168.",
+    "skill_ids": [
+      "lam-tron-so"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHII_B05_CANONICAL.md",
+      "blob": "eab6cd895dd9b1a1819a59063b7a7250cb39e108",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 5, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHII-B05-W01",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Chia đều 13 lít nước vào 6 bình. (a) Viết lượng nước mỗi bình dưới dạng thập phân tuần hoàn. (b) Nêu chu kì. (c) Làm tròn lượng nước mỗi bình với độ chính xác 0,005. (d) Tính tổng lượng nước theo số đã làm tròn và nêu chênh lệch so với 13 lít.",
+    "answer_key": "(a) 2,1(6) lít; (b) 6; (c) 2,17 lít; (d) 13,02 lít, lớn hơn 0,02 lít.",
+    "worked_solution": "13:6=2 dư 1; 10:6=1 dư 4; 40:6=6 dư 4, nên 2,1(6). Chu kì 6. Độ chính xác 0,005 tương ứng phần trăm; làm tròn được 2,17. Tổng theo giá trị làm tròn là 6 × 2,17 = 13,02; chênh 0,02 lít. Làm tròn từng phần không bảo đảm tổng bằng số ban đầu.",
+    "rubric": [
+      {
+        "criterion": "Viết đúng dạng thập phân.",
+        "points": 1
+      },
+      {
+        "criterion": "Nêu đúng chu kì.",
+        "points": 1
+      },
+      {
+        "criterion": "Chọn đúng hàng và làm tròn.",
+        "points": 1
+      },
+      {
+        "criterion": "Tính tổng và giải thích chênh lệch.",
+        "points": 1
+      }
+    ],
+    "rubric_total": 4,
+    "skill_ids": [
+      "so-huu-ti-thap-phan",
+      "lam-tron-so"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHII_B05_CANONICAL.md",
+      "blob": "eab6cd895dd9b1a1819a59063b7a7250cb39e108",
+      "heading": "§2.1–2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHII"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 5; chấp nhận cách giải tương đương đúng; rubric chỉ để tự đối chiếu."
+  },
+  {
+    "item_id": "THCS-G7-CHII-B06-C01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Số nào chắc chắn là số vô tỉ?",
+    "options": [
+      {
+        "id": "A",
+        "text": "0,(12)"
+      },
+      {
+        "id": "B",
+        "text": "√100"
+      },
+      {
+        "id": "C",
+        "text": "−0,625"
+      },
+      {
+        "id": "D",
+        "text": "√19"
+      }
+    ],
+    "answer_key": "D",
+    "hints": [
+      "Xét số tự nhiên không chính phương dưới dấu căn."
+    ],
+    "worked_solution": "19 không chính phương nên √19 vô tỉ. Ba số còn lại hữu tỉ.",
+    "skill_ids": [
+      "so-vo-ti"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHII_B06_CANONICAL.md",
+      "blob": "90a5e2d34aa8d00a36ab490245f250880af7841b",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "D"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 6, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHII-B06-C02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Căn bậc hai số học của 0 là bao nhiêu?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Không tồn tại"
+      },
+      {
+        "id": "B",
+        "text": "0"
+      },
+      {
+        "id": "C",
+        "text": "1"
+      },
+      {
+        "id": "D",
+        "text": "Có hai giá trị khác nhau"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Tìm số không âm có bình phương bằng 0."
+    ],
+    "worked_solution": "0² = 0 và 0 không âm; √0 = 0.",
+    "skill_ids": [
+      "can-bac-hai-so-hoc"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHII_B06_CANONICAL.md",
+      "blob": "90a5e2d34aa8d00a36ab490245f250880af7841b",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 6, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHII-B06-P01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Tính căn bậc hai số học của 0,49.",
+    "options": [
+      {
+        "id": "A",
+        "text": "0,07"
+      },
+      {
+        "id": "B",
+        "text": "−0,7"
+      },
+      {
+        "id": "C",
+        "text": "0,7"
+      },
+      {
+        "id": "D",
+        "text": "7"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Tìm số không âm bình phương bằng 0,49."
+    ],
+    "worked_solution": "0,7² = 0,49 và 0,7 > 0.",
+    "skill_ids": [
+      "can-bac-hai-so-hoc"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHII_B06_CANONICAL.md",
+      "blob": "90a5e2d34aa8d00a36ab490245f250880af7841b",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 6, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHII-B06-P02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Làm tròn √37 với độ chính xác 0,005.",
+    "options": [
+      {
+        "id": "A",
+        "text": "6,08"
+      },
+      {
+        "id": "B",
+        "text": "6,1"
+      },
+      {
+        "id": "C",
+        "text": "6,09"
+      },
+      {
+        "id": "D",
+        "text": "6,082"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "Dùng máy tính, chọn hàng phần trăm."
+    ],
+    "worked_solution": "√37 ≈ 6,0827625; chữ số hàng phần nghìn là 2 nên kết quả 6,08.",
+    "skill_ids": [
+      "can-bac-hai-so-hoc"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHII_B06_CANONICAL.md",
+      "blob": "90a5e2d34aa8d00a36ab490245f250880af7841b",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 6, mục 2.3; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHII-B06-P03",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Một mảnh vườn vuông diện tích 324 m². Chu vi là bao nhiêu?",
+    "options": [
+      {
+        "id": "A",
+        "text": "18 m"
+      },
+      {
+        "id": "B",
+        "text": "72 m"
+      },
+      {
+        "id": "C",
+        "text": "81 m"
+      },
+      {
+        "id": "D",
+        "text": "36 m"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Tìm cạnh từ diện tích rồi nhân 4."
+    ],
+    "worked_solution": "√324 = 18 vì 18² = 324; chu vi 4 × 18 = 72 m.",
+    "skill_ids": [
+      "can-bac-hai-so-hoc"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHII_B06_CANONICAL.md",
+      "blob": "90a5e2d34aa8d00a36ab490245f250880af7841b",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 6, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHII-B06-W01",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Một tấm kính hình vuông diện tích 45 dm². (a) Viết độ dài cạnh bằng căn bậc hai số học. (b) Tính gần đúng cạnh với độ chính xác 0,005 dm. (c) Tính gần đúng chu vi đến hàng phần mười, dùng giá trị cạnh chính xác trong phép tính trước khi làm tròn.",
+    "answer_key": "(a) √45 dm; (b) 6,71 dm; (c) 26,8 dm.",
+    "worked_solution": "Cạnh không âm và bình phương bằng 45 nên cạnh là √45 dm. Máy tính cho khoảng 6,70820393; chọn phần trăm được 6,71. Chu vi chính xác là 4√45 dm ≈ 26,83281573 dm; làm tròn phần mười được 26,8 dm.",
+    "rubric": [
+      {
+        "criterion": "Lập đúng quan hệ diện tích và cạnh.",
+        "points": 1
+      },
+      {
+        "criterion": "Viết cạnh chính xác.",
+        "points": 1
+      },
+      {
+        "criterion": "Làm tròn đúng cạnh.",
+        "points": 1
+      },
+      {
+        "criterion": "Tính chu vi từ giá trị chính xác và làm tròn đúng.",
+        "points": 1
+      }
+    ],
+    "rubric_total": 4,
+    "skill_ids": [
+      "can-bac-hai-so-hoc",
+      "lam-tron-so"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHII_B06_CANONICAL.md",
+      "blob": "90a5e2d34aa8d00a36ab490245f250880af7841b",
+      "heading": "§2.2–2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHII"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 6; chấp nhận cách giải tương đương đúng; rubric chỉ để tự đối chiếu."
+  },
+  {
+    "item_id": "THCS-G7-CHII-B07-C01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Khẳng định nào đúng?",
+    "options": [
+      {
+        "id": "A",
+        "text": "√17 là số hữu tỉ"
+      },
+      {
+        "id": "B",
+        "text": "√17 không phải số thực"
+      },
+      {
+        "id": "C",
+        "text": "√17 là số vô tỉ và là số thực"
+      },
+      {
+        "id": "D",
+        "text": "√17 là số nguyên"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "17 không là bình phương số tự nhiên; số vô tỉ thuộc tập số thực."
+    ],
+    "worked_solution": "√17 vô tỉ vì 17 không chính phương; mọi số vô tỉ là số thực.",
+    "skill_ids": [
+      "so-vo-ti"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHII_B07_CANONICAL.md",
+      "blob": "1d279907ce898ab3de4b75abf5b1b796378cc3a9",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 7, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHII-B07-C02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Giá trị tuyệt đối của −√6 là bao nhiêu?",
+    "options": [
+      {
+        "id": "A",
+        "text": "−√6"
+      },
+      {
+        "id": "B",
+        "text": "6"
+      },
+      {
+        "id": "C",
+        "text": "−6"
+      },
+      {
+        "id": "D",
+        "text": "√6"
+      }
+    ],
+    "answer_key": "D",
+    "hints": [
+      "−√6 là số âm; lấy số đối."
+    ],
+    "worked_solution": "|−√6| = √6.",
+    "skill_ids": [
+      "gia-tri-tuyet-doi"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHII_B07_CANONICAL.md",
+      "blob": "1d279907ce898ab3de4b75abf5b1b796378cc3a9",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "D"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 7, mục 2.3; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHII-B07-C03",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Trên trục số thực, điểm biểu diễn −√3 nằm ở đâu so với O?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Bên phải, cách √3 đơn vị"
+      },
+      {
+        "id": "B",
+        "text": "Bên trái, cách √3 đơn vị"
+      },
+      {
+        "id": "C",
+        "text": "Trùng O"
+      },
+      {
+        "id": "D",
+        "text": "Bên trái, cách 3 đơn vị"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Số âm nằm bên trái O; khoảng cách không âm."
+    ],
+    "worked_solution": "−√3 âm nên ở bên trái O và cách O đúng √3 đơn vị.",
+    "skill_ids": [
+      "gia-tri-tuyet-doi"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHII_B07_CANONICAL.md",
+      "blob": "1d279907ce898ab3de4b75abf5b1b796378cc3a9",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 7, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHII-B07-P01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "So sánh √15 và 3,8.",
+    "options": [
+      {
+        "id": "A",
+        "text": "√15 < 3,8"
+      },
+      {
+        "id": "B",
+        "text": "√15 = 3,8"
+      },
+      {
+        "id": "C",
+        "text": "√15 > 3,8"
+      },
+      {
+        "id": "D",
+        "text": "Không so sánh được"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Hai số dương; so sánh 15 và 3,8²."
+    ],
+    "worked_solution": "3,8² = 14,44 < 15, nên 3,8 < √15.",
+    "skill_ids": [
+      "can-bac-hai-so-hoc"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHII_B07_CANONICAL.md",
+      "blob": "1d279907ce898ab3de4b75abf5b1b796378cc3a9",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 7, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHII-B07-P02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Tập hợp các số thực x thỏa mãn |x| = 2,6 là tập nào?",
+    "options": [
+      {
+        "id": "A",
+        "text": "{2,6}"
+      },
+      {
+        "id": "B",
+        "text": "{−2,6}"
+      },
+      {
+        "id": "C",
+        "text": "{0; 2,6}"
+      },
+      {
+        "id": "D",
+        "text": "{−2,6; 2,6}"
+      }
+    ],
+    "answer_key": "D",
+    "hints": [
+      "Có hai điểm cách O cùng khoảng cách dương."
+    ],
+    "worked_solution": "x = −2,6 hoặc x = 2,6.",
+    "skill_ids": [
+      "gia-tri-tuyet-doi"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHII_B07_CANONICAL.md",
+      "blob": "1d279907ce898ab3de4b75abf5b1b796378cc3a9",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "D"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 7, mục 2.3; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHII-B07-P03",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "So sánh −3,1(4) và −3,15.",
+    "options": [
+      {
+        "id": "A",
+        "text": "−3,1(4) > −3,15"
+      },
+      {
+        "id": "B",
+        "text": "−3,1(4) < −3,15"
+      },
+      {
+        "id": "C",
+        "text": "Hai số bằng nhau"
+      },
+      {
+        "id": "D",
+        "text": "Không so sánh được"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "So sánh hai số đối dương rồi đảo chiều."
+    ],
+    "worked_solution": "3,1444… < 3,15 nên −3,1444… > −3,15.",
+    "skill_ids": [
+      "so-huu-ti-thap-phan"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHII_B07_CANONICAL.md",
+      "blob": "1d279907ce898ab3de4b75abf5b1b796378cc3a9",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 7, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHII-B07-W01",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Cho A = −√5, B = −2, C = 0,4(6), D = √9. (a) Phân loại hữu tỉ/vô tỉ. (b) Sắp xếp bốn số tăng dần. (c) Tìm số đối và giá trị tuyệt đối của A. (d) Tìm số thực x sao cho |x| = D.",
+    "answer_key": "(a) A vô tỉ; B,C,D hữu tỉ. (b) A < B < C < D. (c) Số đối và giá trị tuyệt đối của A đều là √5. (d) x = −3 hoặc x = 3.",
+    "worked_solution": "5 không chính phương, A vô tỉ. B nguyên, C tuần hoàn, D = 3 nên hữu tỉ. Vì 2² < 5, √5 > 2; do đó A < B. C dương nhỏ hơn 1, D = 3, nên B < C < D. A âm nên số đối và giá trị tuyệt đối đều √5. |x| = 3 cho hai số đối nhau −3 và 3.",
+    "rubric": [
+      {
+        "criterion": "Phân loại đúng cả bốn số.",
+        "points": 1
+      },
+      {
+        "criterion": "Sắp xếp đúng và nêu căn cứ.",
+        "points": 1
+      },
+      {
+        "criterion": "Tìm số đối và giá trị tuyệt đối.",
+        "points": 1
+      },
+      {
+        "criterion": "Tìm đủ hai nghiệm.",
+        "points": 1
+      }
+    ],
+    "rubric_total": 4,
+    "skill_ids": [
+      "so-vo-ti",
+      "can-bac-hai-so-hoc",
+      "gia-tri-tuyet-doi"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHII_B07_CANONICAL.md",
+      "blob": "1d279907ce898ab3de4b75abf5b1b796378cc3a9",
+      "heading": "§2.1–2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHII"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 7; chấp nhận cách giải tương đương đúng; rubric chỉ để tự đối chiếu."
+  }
+]

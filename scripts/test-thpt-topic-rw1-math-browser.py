@@ -99,7 +99,14 @@ if "--scope" in sys.argv:
     scope()
     sys.exit(0)
 
-BUILD=ROOT/("site" if REFRESH else "site-thpt-preview")
+# Scoped development replay of known failed consumers. Default FULL coverage is unchanged.
+SMOKE_TOPICS=next((v.split("=",1)[1].split(",") for v in sys.argv if v.startswith("--topics=")),None)
+if SMOKE_TOPICS is not None:
+    assert "--site" in sys.argv and not REFRESH and len(set(SMOKE_TOPICS))==len(SMOKE_TOPICS)
+    all_sizes={**RW1_SIZES,**RW2_SIZES,**TAIL_SIZES}
+    assert set(SMOKE_TOPICS)<=set(all_sizes)
+    SIZES={t:all_sizes[t] for t in SMOKE_TOPICS}
+BUILD=ROOT/("site" if REFRESH or "--site" in sys.argv else "site-thpt-preview")
 assert BUILD.is_dir()
 class RefreshProjectHandler(http.server.SimpleHTTPRequestHandler):
     def translate_path(self,p):
@@ -117,10 +124,10 @@ PANEL=".thpt-r4-knowledge-content-panel:visible"
 SOURCE=r"""async () => {
  const doc=new DOMParser().parseFromString(await (await fetch(location.href)).text(),"text/html");
  const article=doc.querySelector("article.md-typeset");
- const result={};
  const heads=[...article.querySelectorAll("h3")].filter(h=>/^\d+\.\d+\./.test(h.textContent));
  const rx=/\\\(([\s\S]*?)\\\)|\\\[([\s\S]*?)\\\]|\[\s*\n([\s\S]*?)\n\s*\]|\[A\\setminus B=\{x\\in A:x\\notin B\}\.\]|\[\|A\\cup B\|=\|A\|\+\|B\|-\|A\\cap B\|\.\]|\[((?:(?!\\[\(\[])[^\[\]\r\n])+)\]/g;
  const canon=s=>s.replace(/\s+/g,"");
+ const inventory=()=>{const result={};
  for(const h of heads){
   const key=h.textContent.match(/^\d+\.\d+/)[0], values=[];
   let n=h;
@@ -141,7 +148,38 @@ SOURCE=r"""async () => {
   }
   result[key]=values;
  }
- return result;
+ return result;};
+ const full=inventory();
+ const bankNode=doc.getElementById("slm-cd01-public-bank")||doc.getElementById("slm-topic-public-bank");
+ if(!bankNode)return {full,static:full,bindings:{}};
+ const bank=JSON.parse(bankNode.textContent),topic=bankNode.id==="slm-cd01-public-bank"?"CD01":bank.topic;
+ const placements=bank.placements["TOPIC:"+topic+":KNOWLEDGE_FIRST_TRY"];
+ if(bank.schema!=="slm-thpt-shared-exercise-projection-v1"||!Array.isArray(placements)||!placements.length)throw Error("Topic canonical application source inventory");
+ const byId=new Map(placements.map(p=>[p.item_id,p])),seen=new Set(),bindings={};
+ if(byId.size!==placements.length||placements.some((p,i)=>p.order!==i+1))throw Error("Topic canonical placement identity/order");
+ let ordinal=0;
+ for(const [i,h] of heads.entries()){
+  const key=h.textContent.match(/^\d+\.\d+/)[0],labels=[];let n=h.nextElementSibling;
+  while(n&&!n.matches("h2")&&!(n.matches("h3")&&/^\d+\.\d+\./.test(n.textContent))){
+   if(n.matches("p")){const strong=n.querySelector(":scope > strong");if(strong&&(topic==="CD01"?strong.textContent.trim()==="Vận dụng":strong.hasAttribute("data-slm-topic-first-try")))labels.push(strong);}
+   n=n.nextElementSibling;
+  }
+  if(!labels.length||(topic==="CD01"&&labels.length!==1))throw Error("Topic application source coverage "+key);
+  bindings[key]=[];
+  for(const strong of labels){
+   const p=topic==="CD01"?placements[ordinal]:byId.get(strong.dataset.slmTopicFirstTry),q=p&&bank.items[p.item_id],label=strong.parentElement;
+   if(!p||!q||seen.has(p.item_id)||p.order!==ordinal+1||q.item_id!==p.item_id||q.exercise_type!=="INTERACTIVE")throw Error("Topic application source binding "+key);
+   if(topic==="CD01"?p.outcome_id!=="TOP01-O"+String(i+1).padStart(2,"0"):strong.dataset.slmTopicOutcome!==p.outcome_id)throw Error("Topic application source identity "+key);
+   const removed=[];n=label.nextSibling;
+   while(n&&!(n.nodeType===1&&n.tagName==="DETAILS")){if(n.nodeType===1&&(n.matches("h2,h3,h4")||n.querySelector("strong[data-slm-topic-first-try]")))throw Error("Topic application source boundary "+key);removed.push(n);n=n.nextSibling;}
+   if(!n||n.querySelector("summary")?.textContent.trim()!=="Đối chiếu")throw Error("Topic source disclosure "+key);
+   removed.push(n);for(const v of removed)v.remove();
+   if(topic!=="CD01")while(strong.nextSibling)strong.nextSibling.remove();
+   bindings[key].push({placement:p,item:q});seen.add(p.item_id);ordinal++;
+  }
+ }
+ if(seen.size!==placements.length)throw Error("Topic canonical application source inventory: unbound placement");
+ return {full,static:inventory(),bindings};
 }"""
 
 def markdown_inventory(topic):
@@ -177,16 +215,23 @@ AUDIT=r"""panel => {
  const wrappers=[...panel.querySelectorAll(".arithmatex")].filter(visible);
  const errors=[...panel.querySelectorAll("mjx-merror,mjx-container mjx-container")].filter(visible).length;
  const missing=wrappers.filter(el=>el.querySelectorAll("mjx-container").length!==1).length;
- const math=[...MathJax.startup.document.math].filter(item=>item.typesetRoot&&panel.contains(item.typesetRoot))
+ const entries=[...MathJax.startup.document.math].filter(item=>item.typesetRoot&&panel.contains(item.typesetRoot))
   .sort((a,b)=>a.typesetRoot===b.typesetRoot?0:(a.typesetRoot.compareDocumentPosition(b.typesetRoot)&Node.DOCUMENT_POSITION_FOLLOWING)?-1:1)
-  .map(item=>item.math.replace(/\s+/g,""));
+  ;
+ const canonical=item=>item.math.replace(/\s+/g,"");
+ const math=entries.filter(item=>!item.typesetRoot.closest("[data-cd01-first-try]")).map(canonical);
+ const application=entries.filter(item=>item.typesetRoot.closest("[data-cd01-first-try]")).map(canonical);
  const loose=[...panel.querySelectorAll("details[data-topic-rw1-managed] > mjx-container,details[data-topic-rw1-managed] > span.arithmatex:not([data-topic-rw1-display])")].length;
- return {issues,errors,missing,math,loose,wrappers:wrappers.length};
+ return {issues,errors,missing,math,application,loose,wrappers:wrappers.length};
 }"""
 def tab_check(button,width):
-    info=button.evaluate("""e=>({short:e.textContent.trim(),full:e.title,aria:e.getAttribute('aria-label'),height:e.getBoundingClientRect().height,font:getComputedStyle(e).fontSize,scroll:e.scrollWidth,client:e.clientWidth})""")
+    info=button.evaluate("""e=>({short:e.textContent.trim(),full:e.title,aria:e.getAttribute('aria-label'),height:e.getBoundingClientRect().height,font:getComputedStyle(e).fontSize,scroll:e.scrollWidth,client:e.clientWidth,rail:e.closest('[data-slm-r3-tab-rail]')?.dataset.slmR3TabRail||null})""")
     assert info["full"] and info["aria"]==info["full"] and len(info["short"])<=len(info["full"]) and len(info["short"])<=32,info
-    assert abs(info["height"]-44)<=1 and info["font"]==("14px" if width<=640 else "15px"),info
+    # Current R3 component; historical geometry only on a non-R3 fixture.
+    if info["rail"]:
+        assert abs(info["height"]-42)<=1 and info["font"]==("12px" if info["rail"]=="secondary" else "13px"),info
+    else:
+        assert abs(info["height"]-44)<=1 and info["font"]==("14px" if width<=640 else "15px"),info
     assert info["scroll"]<=info["client"]+2,("clipped tab",info)
 
 if "--written-library-only" in sys.argv:
@@ -574,11 +619,19 @@ if "--tabs-only" in sys.argv:
 
 cases=0
 formula_cases=0
+engines=("chromium",) if SMOKE_TOPICS is not None else ("chromium","webkit")
+widths=(390,) if SMOKE_TOPICS is not None else (390,820,1440)
 with sync_playwright() as pw:
-    for engine in ("chromium","webkit"):
-        browser=getattr(pw,engine).launch(headless=True)
+    for engine in engines:
+        if SMOKE_TOPICS is not None:
+            import shutil
+            chrome=shutil.which("google-chrome") or shutil.which("chromium")
+            assert chrome,"system Chromium required for isolated development smoke"
+            browser=pw.chromium.launch(executable_path=chrome,headless=True,args=["--no-sandbox","--disable-dev-shm-usage"])
+        else:
+            browser=getattr(pw,engine).launch(headless=True)
         for topic,outcomes in SIZES.items():
-            for width in (390,820,1440):
+            for width in widths:
                 page=browser.new_page(viewport={"width":width,"height":850},device_scale_factor=1)
                 errors=[]
                 page.on("pageerror",lambda err:errors.append(str(err)))
@@ -589,7 +642,9 @@ with sync_playwright() as pw:
                 assert not page.evaluate("document.documentElement.classList.contains('topic-w1-fallback')"),(engine,topic,width,"adapter fallback",errors)
                 page.wait_for_function("()=>!!window.SLMTopicRW1Math && !!window.MathJax?.startup?.document",timeout=30000)
                 page.evaluate("()=>MathJax.startup.promise")
-                inventory=page.evaluate(SOURCE)
+                source=page.evaluate(SOURCE)
+                inventory=source["full"]
+                bindings=source["bindings"]
                 signed=markdown_inventory(topic)
                 assert set(inventory)==set(signed),(topic,"source/HTML outcome mismatch",set(inventory)^set(signed))
                 for key,values in signed.items():
@@ -597,6 +652,9 @@ with sync_playwright() as pw:
                     assert source_math==html_math,(topic,key,"Markdown -> compiled HTML formula mismatch",list((source_math-html_math).items())[:10],list((html_math-source_math).items())[:10])
                     assert values==inventory[key],(topic,key,"Markdown -> HTML formula order mismatch")
                 assert len(inventory)==outcomes,(topic,"source outcome inventory",len(inventory),outcomes)
+                if bindings:
+                    assert set(bindings)==set(signed)==set(source["static"]),(topic,"application source coverage")
+                    expect(page.locator("[data-cd01-first-try]")).to_have_count(sum(len(rows) for rows in bindings.values()),timeout=30000)
                 expect(page.locator(SUB)).to_have_count(outcomes)
                 assert page.locator("[data-thpt-readiness],[data-mastery-credit]").count()==0
                 seen=set()
@@ -605,15 +663,46 @@ with sync_playwright() as pw:
                     tab_check(module,width)
                     group=page.locator(".thpt-r4-knowledge-module-panel:visible")
                     assert group.count()==1,(engine,topic,width,"visible module count",group.count(),errors)
+                    # R3 puts the reviewed singleton marker on the module itself,
+                    # not a descendant; only the two signed singleton cases may hide a subtab.
+                    singleton=(group.get_attribute("data-slm-singleton-knowledge")=="1"
+                               and {"02":"1","18":"8"}.get(topic)==group.get_attribute("data-topic-w1-module-panel")
+                               and group.locator(SUB).count()==1
+                               and group.locator(".thpt-r4-knowledge-content-panel").count()==1)
                     for sub in group.locator(SUB).all():
-                        sub.click()
-                        tab_check(sub,width)
+                        if sub.is_visible():
+                            sub.click()
+                            tab_check(sub,width)
+                        else:
+                            assert bindings and singleton,(topic,"unexpected hidden tab")
                         panel=page.locator(PANEL)
                         expect(panel).to_have_count(1)
-                        key=re.match(r"^\d+\.\d+",panel.locator("h3").first.inner_text()).group()
+                        heading=panel.locator("h3").first.inner_text()
+                        match=re.match(r"^\d+\.\d+",heading)
+                        if match:
+                            key=match.group()
+                        else:
+                            card=panel.locator("[data-cd01-first-try]")
+                            assert bindings and singleton and card.count()==1,(topic,heading)
+                            keys=[k for k,rows in bindings.items() if any(b["placement"]["outcome_id"]==card.get_attribute("data-cd01-first-try") and b["item"]["item_id"]==card.get_attribute("data-thpt-canonical-item") for b in rows)]
+                            assert len(keys)==1,(topic,heading,keys)
+                            key=keys[0]
                         assert key not in seen,(topic,key)
                         seen.add(key)
-                        disclosures=panel.locator("details.question")
+                        if bindings:
+                            cards=panel.locator("[data-cd01-first-try]")
+                            expect(cards).to_have_count(len(bindings[key]))
+                            for card,binding in zip(cards.all(),bindings[key]):
+                                q=binding["item"]
+                                assert card.get_attribute("data-cd01-first-try")==binding["placement"]["outcome_id"]
+                                assert card.get_attribute("data-thpt-canonical-item")==q["item_id"]
+                                assert card.get_attribute("data-cd01-bank-version")==q["content_version"]
+                                assert card.locator("input").evaluate_all("ns=>ns.map(n=>n.value)")==[o["id"] for o in q["options"]]
+                                assert card.locator(".thpt-r4-formative-submit").count()==1
+                                assert card.locator("[data-cd01-bank-review]").count()==0
+                                assert card.locator('details[data-cd01-disclosure="solution"]').count()==1
+                                assert card.locator('details[data-cd01-disclosure="hint"]').count()==bool(q.get("hints"))
+                        disclosures=panel.locator("details.question,[data-cd01-first-try] details[data-cd01-disclosure]")
                         assert disclosures.count()>=1,(topic,key,"missing disclosure")
                         for d in disclosures.all():
                             assert d.get_attribute("data-topic-rw1-managed")=="1"
@@ -622,10 +711,31 @@ with sync_playwright() as pw:
                             expect(d).to_have_attribute("open","")
                         # Real runtime only; do not call typeset manually in QA.
                         page.wait_for_function("""()=>{const p=document.querySelector('.thpt-r4-knowledge-content-panel:not([hidden])');return !!p&&[...document.querySelectorAll('.thpt-r4-knowledge-content-panel .arithmatex')].filter(x=>!x.closest('[hidden],details:not([open])')).every(x=>x.querySelectorAll('mjx-container').length===1)}""",timeout=30000)
+                        if bindings:
+                            for card in cards.all():
+                                expect(card.locator("[data-cd01-bank-review]")).to_be_visible()
+                                assert "Lời giải:" in card.locator("[data-cd01-bank-review]").inner_text()
                         first=panel.evaluate(AUDIT)
-                        expected=Counter(signed[key]);actual=Counter(first["math"])
+                        static=source["static"][key]
+                        expected=Counter(static);actual=Counter(first["math"])
                         assert expected==actual,(engine,topic,width,key,"formula parity",list((expected-actual).items())[:8],list((actual-expected).items())[:8])
-                        assert first["math"]==signed[key],(engine,topic,width,key,"actual DOM formula order mismatch")
+                        assert first["math"]==static,(engine,topic,width,key,"actual static DOM formula order mismatch")
+                        if bindings:
+                            # Compare canonical bank input, not the removed static Vận dụng.
+                            # Text-only display transformations do not change TeX.
+                            values=[]
+                            for binding in bindings[key]:
+                                q=binding["item"]
+                                p=binding["placement"]
+                                values.extend([q["stem"],*[o["text"] for o in q["options"]],*(q.get("hints") or []),q["worked_solution"]])
+                                remediation=p.get("candidate_use",{}).get("remediation") or q.get("remediation")
+                                if remediation:
+                                    values.append(remediation)
+                            pattern=re.compile(r"\\\(([\s\S]*?)\\\)|\\\[([\s\S]*?)\\\]|\$\$([\s\S]*?)\$\$|\$([^$\n]+?)\$")
+                            bank_math=[re.sub(r"\s+","",next(v for v in m.groups() if v is not None)) for value in values for m in pattern.finditer(value)]
+                            assert first["application"]==bank_math,(engine,topic,width,key,"canonical application formula order mismatch",first["application"],bank_math)
+                        else:
+                            assert not first["application"],(topic,key,"unexpected application")
                         assert not first["issues"] and first["errors"]==first["missing"]==first["loose"]==0,(engine,topic,width,key,first)
                         for d in disclosures.all():
                             for _ in range(2):
@@ -636,18 +746,18 @@ with sync_playwright() as pw:
                         # Let toggle callbacks and the queued MathJax work settle.
                         page.wait_for_timeout(120)
                         second=panel.evaluate(AUDIT)
-                        assert second["math"]==first["math"] and Counter(second["math"])==actual and second["errors"]==second["missing"]==second["loose"]==0 and not second["issues"],(engine,topic,width,key,"reopen drift",second)
+                        assert second["math"]==first["math"] and second["application"]==first["application"] and Counter(second["math"])==actual and second["errors"]==second["missing"]==second["loose"]==0 and not second["issues"],(engine,topic,width,key,"reopen drift",second)
                         for d in disclosures.all():
                             d.locator("summary").click()
                             assert d.get_attribute("open") is None
                         assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+2"),(engine,topic,width,key,"page overflow")
                         cases+=1
-                        formula_cases+=sum(expected.values())
+                        formula_cases+=sum(expected.values())+len(first["application"])
                 assert seen==set(inventory),(topic,seen,set(inventory))
                 assert not errors,(engine,topic,width,errors)
                 print(f"PASS {WAVE} {engine} CĐ{topic} @{width}: {len(seen)} outcomes, Markdown/HTML/MathJax parity, 2 reopen cycles, tab labels",flush=True)
                 page.close()
         browser.close()
-assert cases==sum(SIZES.values())*6,(cases,sum(SIZES.values())*6)
+assert cases==sum(SIZES.values())*len(engines)*len(widths),(cases,sum(SIZES.values())*len(engines)*len(widths))
 print(f"PASS {WAVE} all {cases} outcome/viewports; {formula_cases} explicit source formula/viewports",flush=True)
 server.shutdown()

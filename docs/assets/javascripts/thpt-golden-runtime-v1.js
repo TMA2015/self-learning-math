@@ -83,17 +83,24 @@
   if(!Array.isArray(selected)||!selected.length||new Set(selected).size!==selected.length||selected.some(id=>!ids.includes(id))||(item.interaction.type==="SINGLE_CHOICE"&&selected.length!==1))fail("incomplete/invalid choice response");
   return selected.length===key.length&&selected.every(id=>key.includes(id));
  };
- const persistChoices=({mode,submissionId,items,responses,assistance={}})=>{
+ const persistChoices=({mode,submissionId,items,responses,assistance={},scope=null})=>{
   if(!Array.isArray(items)||!items.length||(mode==="practice"&&items.length!==1)||new Set(items.map(q=>q.item_id)).size!==items.length)fail("invalid item set");
   if(!responses||Object.keys(responses).length!==items.length)fail("complete every interactive question before submitting");
   const entries=items.map(item=>{
-   const selected=responses[item.item_id],correct=scoreChoice(item,selected);
+   const selected=responses[item.item_id];
+   let correct;
+   if(/^SGK:G[6-9]:CH(?:I|II|III|IV|V|VI|VII|VIII|IX|X)$/.test(scope||"")&&item.interaction?.type==="NUMERIC_INPUT"){
+    if(mode!=="practice")fail("numeric input outside formative practice");
+    const result=window.RoadmapRichPracticeAnswerV1?.grade(item.rich_source,selected);
+    if(!result||!["CORRECT","INCORRECT"].includes(result.status))fail("invalid numeric response");
+    correct=result.status==="CORRECT";
+   }else correct=scoreChoice(item,selected);
    const assist=assistance[item.item_id]||{};
-   return {question:{id:item.item_id,content_version:item.content_version,tags:{skill:[...new Set(item.skill_ids||[])]}},correct,selected:[...selected],hintsUsed:Number(assist.hintsUsed||0),fullSolutionViewed:!!assist.fullSolutionViewed};
+   return {question:{id:item.item_id,content_version:item.content_version,tags:{skill:[...new Set(item.skill_ids||[])]},...(/^SGK:G[6-9]:CH(?:I|II|III|IV|V|VI|VII|VIII|IX|X)$/.test(scope||"")?{evidence_role:item.evidence_role||null}:{})},correct,selected:[...selected],hintsUsed:Number(assist.hintsUsed||0),fullSolutionViewed:!!assist.fullSolutionViewed};
   });
   const writer=window.RoadmapLearnerEvidence?.recordTHPTSubmission;
   if(!writer)fail("existing learner evidence writer unavailable");
-  const persistence=writer({submissionId,entries});
+  const persistence=writer({submissionId,entries,...(scope?{scope}:{})});
   return {correct:entries.filter(e=>e.correct).length,total:entries.length,results:entries.map(e=>({item_id:e.question.id,correct:e.correct})),saved:persistence.saved,duplicate:!!persistence.duplicate,save_error:persistence.save_error||null};
  };
  const submitTopicChoices=input=>{topicRoute(input.mode);return persistChoices(input)};
@@ -102,6 +109,22 @@
  // items/keys or relax publicOnly/Topic/protected assessment route guards.
  // Explicit enabled-route whitelist, shared with the renderer.
  const sgkRouteContract=(pathname=location.pathname)=>{
+  // Route profiles are generated from the same locked catalog/ready manifest.
+  // Unregistered or mismatched routes never get the lower-school writer.
+  const lower=pathname.match(/\/hoc-theo-lop\/lop-([6-9])\/chuong-(i|ii|iii|iv|v|vi|vii|viii|ix|x)\/(bai-\d+|luyen-tap|tu-kiem-tra-chuong|tu-luan)\/(?:index\.html)?$/);
+  if(lower){
+   const [,rawGrade,roman,part]=lower,grade=Number(rawGrade),chapter="CH"+roman.toUpperCase(),prefix="SGK:G"+grade+":"+chapter+":",written=part==="tu-luan",mode=written?"written":part==="tu-kiem-tra-chuong"?"selfcheck":"practice";
+   const path="docs/hoc-theo-lop/lop-"+grade+"/chuong-"+roman+"/"+part+".md";
+   let bank;try{bank=JSON.parse(document.getElementById("slm-sgk-public-bank")?.textContent||"null")}catch(_){return null}
+   if(!bank||bank.schema!=="slm-thpt-shared-exercise-projection-v1"||bank.status!=="SGK_PUBLIC_BANK"||bank.grade!==grade||bank.chapter!==chapter||bank.source_route!==path)return null;
+   const lessons=bank.lesson_numbers;
+   if(!Array.isArray(lessons)||!lessons.length||lessons.some((n,i)=>!Number.isInteger(n)||n<1||n>99||(i>0&&n!==lessons[i-1]+1)))return null;
+   if(part.startsWith("bai-")&&!lessons.some(n=>part==="bai-"+n))return null;
+   const suffixes=written?["WRITTEN"]:mode==="selfcheck"?["SELF_CHECK"]:part==="luyen-tap"?lessons.flatMap(n=>["CORE","PRACTICE"].map(role=>"B"+String(n).padStart(2,"0")+":"+role)):["B"+part.slice(4).padStart(2,"0")+":FIRST_TRY"];
+   const collections=suffixes.map(k=>prefix+k);
+   if(!bank.placements||!bank.items||Object.keys(bank.placements).length!==collections.length||collections.some(k=>!Array.isArray(bank.placements[k])||!bank.placements[k].length))return null;
+   return {grade,chapter,roman,lessons,part,written,prefix,mode,collections,path};
+  }
   const profiles=[{chapter:"CHI",roman:"i",lessons:[1,2]},{chapter:"CHII",roman:"ii",lessons:[3,4]}];
   for(const p of profiles){
    const route=pathname.match(new RegExp("/thpt-preview/(?:sgk/chuong-"+p.roman+"/(bai-(?:"+p.lessons.join("|")+")|luyen-tap|tu-kiem-tra-chuong)|thu-vien/(tu-luan-chuong-"+p.roman+"))/?(?:index\\.html)?$"));
@@ -257,10 +280,11 @@
   }
   const items=selectedRows.map(p=>{
    const item=bank.items[p.item_id];
-   if(!item||item.item_id!==p.item_id||typeof item.content_version!=="string"||!item.content_version||!item.skill_ids?.length)fail("SGK canonical item missing");
+   const lessonLocal=contract.grade>=6&&contract.grade<=9&&item?.evidence_role==="LESSON_LOCAL_CORE_FORMATIVE"&&Array.isArray(item.skill_ids)&&item.skill_ids.length===0;
+   if(!item||item.item_id!==p.item_id||typeof item.content_version!=="string"||!item.content_version||(!item.skill_ids?.length&&!lessonLocal))fail("SGK canonical item missing");
    return item;
   });
-  return persistChoices({mode,submissionId,items,responses,assistance});
+  return persistChoices({mode,submissionId,items,responses,assistance,scope:contract.grade>=6&&contract.grade<=9?contract.prefix.slice(0,-1):null});
  };
  window.THPT_GOLDEN_RUNTIME=Object.freeze({version:"1.2.0",bindDialog,renderNav,bindPager,publicOnly,scoreChoice,submitTopicChoices,submitSgkChoices,sgkRouteContract});
 })();

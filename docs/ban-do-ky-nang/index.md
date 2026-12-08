@@ -2,6 +2,10 @@
 
 Bản đồ kỹ năng giúp em **tìm lại kiến thức cần học và xem những nội dung đã luyện tập**. Dữ liệu luyện tập trên trang này và trong bảng tiến độ đều đọc từ **cùng một nguồn Practice trên thiết bị hiện tại**.
 
+<div data-thcs-journey-read="skills" aria-live="polite"></div>
+
+## Bằng chứng kỹ năng đã lưu
+
 <div class="skill-map-v2-preview" data-skill-map-v2-controlled data-skill-map-v2-mode="learner" data-assets-base="../assets/" aria-live="polite">
 Đang tải Bản đồ kỹ năng…
 </div>

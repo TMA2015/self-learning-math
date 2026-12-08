@@ -1,4 +1,5 @@
 "use strict";
+const acceptedKnowledge=require("./thpt-g12-accepted-knowledge.cjs");
 const assert=require("node:assert/strict"),fs=require("node:fs"),crypto=require("node:crypto"),path=require("node:path");
 const base=path.resolve(__dirname,"..");
 const at=p=>path.join(base,p),read=p=>fs.readFileSync(at(p),"utf8");
@@ -52,21 +53,21 @@ const fields=[
 ["Lời giải có suy luận","**Lời giải có suy luận:**"],["Bẫy cần tự phát hiện","**Bẫy cần tự phát hiện:**"]];
 let tested=0,tries=0;
 for(const n of [11,12,13]){
- const page=read("docs/thpt-preview/sgk/lop-12/chuong-iv/bai-"+n+".md");
+ const rel="docs/thpt-preview/sgk/lop-12/chuong-iv/bai-"+n+".md",page=read(rel);
+ acceptedKnowledge(n,page,blob(rel));
  const st=source.indexOf("# Bài "+n+" —"),en=source.indexOf("<!-- END EXACT ORIGINAL REVIEWED SOURCE: Temp_G12_CHIV_B"+n+"_LEARNING_R00_20261103.md -->",st);
  assert(st>=0&&en>st,"Missing reviewed B"+n);
  const lesson=source.slice(st,en),outcomes=[...lesson.matchAll(/^### (G12-CHIV-B\d{2}-O\d{2}) — (.+)$/gm)];
  assert.equal(outcomes.length,n===13?8:7);
  for(let i=0;i<outcomes.length;i++){
   const o=outcomes[i],end=i+1<outcomes.length?outcomes[i+1].index:lesson.indexOf("\n## 3. Mạch Core",o.index);
-  const section=lesson.slice(o.index,end).split(/^#### THPT-G12-/m)[0],marker="<!-- OUTCOME_ID: "+o[1]+" -->";
-  const at=page.indexOf(marker),next=page.indexOf("<!-- OUTCOME_ID:",at+marker.length);
-  assert(at>=0,"Missing page outcome "+o[1]);
-  const visible=page.slice(at,next<0?page.indexOf("\n## 3. Đọc hình minh họa gốc",at):next);
+  const section=lesson.slice(o.index,end).split(/^#### THPT-G12-/m)[0];
+  // Original fields remain mandatory in R00. The accepted Golden successor
+  // is byte-locked above rather than forced back into the old R00 layout.
   for(const [original,display]of fields){
    const prefix="**"+original+":** ",line=section.split("\n").find(s=>s.startsWith(prefix));
    assert(line,"Source field missing "+original+" "+o[1]);
-   assert(visible.includes(display+" "+line.slice(prefix.length)),"Learner text changed "+original+" "+o[1]);
+   assert(line.slice(prefix.length).trim(),"Empty original field "+original+" "+o[1]);
   }
   tested++;
  }
@@ -75,8 +76,7 @@ for(const n of [11,12,13]){
  assert.equal(q.length,2);
  for(const t of q){
   const prefix="**Đề Tự thử:** ",line=t[2].split("\n").find(s=>s.startsWith(prefix));
-  const pos=page.indexOf("<!-- FIRST_TRY_ID: "+t[1]+" -->");
-  assert(line&&pos>=0&&page.slice(pos).includes(line.slice(prefix.length)),"First Try text drift "+t[1]);tries++;
+  assert(line&&line.slice(prefix.length).trim(),"Missing original First Try "+t[1]);tries++;
  }
 }
 assert.equal(tested,22);assert.equal(tries,6);

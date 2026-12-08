@@ -82,7 +82,7 @@ function acceptedStandardVersions(overrideText, baselineText) {
 // Owner decision 11/11/2026: a signed AUTHOR_SELF_VERIFIED Topic/SGK source
 // is audited via the SAME Q18; never call it an independent reviewer PASS.
 // Old packets without Q18_VERIFICATION_MODE retain their original review path.
-function verifyQ18Mode(data,handoff,receipt,sourceBlob,lane) {
+function verifyQ18Mode(data,handoff,receipt,sourceBlob,lane,multi=false) {
   const mode=data.includes("Q18_VERIFICATION_MODE: ")?
     field(data,"Q18_VERIFICATION_MODE"):"INDEPENDENT_REVIEW";
   assert(["INDEPENDENT_REVIEW","AUTHOR_SELF_VERIFIED"].includes(mode),"Unknown Q18 verification mode");
@@ -98,7 +98,15 @@ function verifyQ18Mode(data,handoff,receipt,sourceBlob,lane) {
     assert.equal(field(handoff,"Q18_VERIFICATION_MODE"),mode,"Self QA mode mismatch");
     assert.equal(field(handoff,"ACADEMIC_VERDICT"),"SELF_VERIFIED","Never impersonate independent Academic PASS");
     assert.equal(field(handoff,"PEDAGOGICAL_VERDICT"),"SELF_VERIFIED","Never impersonate independent PED PASS");
-    const required=[
+    // Multi-file author receipt is itself the immutable source index.
+    // Do not require a self-referential SHA inside that same file.
+    const required=multi?[
+      "AUTHOR_SELF_QA_RECEIPT","Q18_VERIFICATION_MODE: AUTHOR_SELF_VERIFIED",
+      "governance/SLM_CONTENT_STANDARD.md","S1_RECEIPT:","OUTCOME_AUDIT",
+      "MATH_VERIFICATION","PED_VERIFICATION","CANONICAL_Q15:",
+      "ASSESSMENT_Q16:","P0/P1 toán phát hiện còn mở trong phạm vi tự kiểm: 0",
+      "AUTHOR_SIGNOFF:"
+    ]:[
       "AUTHOR_SELF_QA_RECEIPT","SOURCE_BLOB: "+sourceBlob,
       "STANDARD_VERSION: "+selfVersion,"S1_RECEIPT:","OUTCOME_AUDIT:",
       "MATH_VERIFICATION:","PED_VERIFICATION:","CANONICAL_Q15:",
@@ -268,6 +276,61 @@ function verifyTopicPlacementMatrix(matrix, items, outcomes) {
   return count;
 }
 
+
+// Additive SGK source-index support. Reuse the existing build projection as the
+// canonical data resolver; the V2 gate still verifies Q18, Q evidence, A/PED,
+// custody and all handoff identities. This does not alter legacy packet rules.
+function multiSgkFormat(data) {
+  const rows=data.split(/\r?\n/).filter(l=>l.startsWith("ACADEMIC_SOURCE_FORMAT:"));
+  if(!rows.length)return false;
+  assert.equal(rows.length,1,"Duplicate academic source format");
+  assert.equal(field(data,"ACADEMIC_SOURCE_FORMAT"),"MULTI_BLOB_SGK","Unapproved source format");
+  return true;
+}
+function verifyMultiIndexIdentity(data,rel,blob,reviewRel,reviewBlob,lane) {
+  assert.equal(lane,"SGK_CHAPTER","Multi-blob source limited to SGK");
+  const match=/^prototypes\/thcs\/content-drafts\/THCS_G([6-9])_(CH(?:I|II|III|IV|V|VI|VII|VIII|IX|X))_AUTHOR_SELF_QA\.md$/.exec(rel);
+  assert(match,"Unapproved THCS source index");
+  const grade=Number(match[1]),chapter=match[2],roman=chapter.slice(2).toLowerCase();
+  assert.equal(reviewRel,rel,"Review must be the same signed multi-blob source index");
+  assert.equal(reviewBlob,blob,"Review/index blob mismatch");
+  assert.equal(field(data,"Q18_VERIFICATION_MODE"),"AUTHOR_SELF_VERIFIED");
+  for(const [key,value] of [["PRIVATE_RD1_COUNT","0"],["OFFICIAL_READINESS","NOT_CLAIMED"],["RELEASE_AUTHORIZATION","NO"]])
+    assert.equal(field(data,key),value,"Unsafe multi-blob metadata "+key);
+  assert(/^[a-f0-9]{40}$/.test(field(data,"SOURCE_COMMIT")),"Invalid source commit");
+  return {grade,chapter,roman};
+}
+function verifyMultiRegister(meta,lessons,outcomes,items,matrix) {
+  const exact=(actual,expected,label)=>assert.deepEqual([...actual].sort(),[...expected].sort(),label);
+  exact(lessons,meta.lessons,"THCS lesson register mismatch");
+  exact(outcomes,meta.outcomes,"THCS outcome register mismatch");
+  exact(items,meta.items,"THCS canonical item register mismatch");
+  const rows=matrix.split("\n").filter(l=>/^\|/.test(l)).map(l=>l.split("|").slice(1,-1).map(v=>v.trim()));
+  const actual=rows.filter(r=>items.includes(r[0]));
+  assert.equal(actual.length,meta.matrix.length,"THCS duplicate/missing item mapping");
+  for(const r of meta.matrix)assert(actual.some(a=>JSON.stringify(a)===JSON.stringify(r)),"THCS wrong outcome/role for "+r[0]);
+  assert(rows.filter(r=>r[0]!=="Item"&&!/^-+$/.test(r[0])).every(r=>items.includes(r[0])),"THCS unregistered mapping");
+}
+function resolveMultiSgkSource(data,rel,blob,reviewRel,reviewBlob,lane) {
+  const {grade,chapter,roman}=verifyMultiIndexIdentity(data,rel,blob,reviewRel,reviewBlob,lane);
+  assert.equal(runGit("rev-parse",field(data,"SOURCE_COMMIT")+":"+rel),blob,"THCS source commit/index mismatch");
+  // The same resolver checks every underlying Markdown/JSON/legacy source hash
+  // and type/role boundary as the renderer. No new data bank or second parser.
+  const program=[
+    "import importlib.util,json,sys",
+    "spec=importlib.util.spec_from_file_location('slm_projection','scripts/build-thpt-shared-exercise-projection.py')",
+    "m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)",
+    "grade,roman=int(sys.argv[1]),sys.argv[2];profile=m.thcs_sgk_profile(grade,roman);pages,payloads=m.build_thcs_sgk(grade,roman)",
+    "places=[p for part in ('luyen-tap','tu-luan') for rows in payloads[part]['placements'].values() for p in rows]",
+    "matrix=[[p['item_id'],f'B{p[\"remediation_lesson\"]:02d}.'+p['skill_id'],p['role']] for p in places]",
+    "print(json.dumps({'lessons':[f'B{n:02d}' for n in profile['lessons']], 'outcomes':sorted(set(r[1] for r in matrix)), 'items':[r[0] for r in matrix], 'matrix':matrix}))"
+  ].join("\n");
+  const meta=JSON.parse(cp.execFileSync("python3",["-c",program,String(grade),roman],{cwd:root,encoding:"utf8"}));
+  assert(meta.items.length&&new Set(meta.items).size===meta.items.length,"THCS primary item identity");
+  assert.equal(field(data,"PACKET_ID"),"G"+grade+"-SGK-"+chapter+"-"+meta.lessons[0]+"-"+meta.lessons.at(-1),"THCS packet/route mismatch");
+  return meta;
+}
+
 function verifyReadyManifest(rel, initialHandoff) {
   const data = fs.readFileSync(path.join(root, rel), "utf8");
   const id = field(data, "PACKET_ID");
@@ -282,16 +345,18 @@ function verifyReadyManifest(rel, initialHandoff) {
 
   const sourceRel = field(data, "ACADEMIC_SOURCE_PATH");
   const sourceBlob = field(data, "ACADEMIC_SOURCE_BLOB");
-  const sourceFile = safeRepoFile(sourceRel, ["prototypes/thpt/content-drafts/"]);
+  const multi=multiSgkFormat(data);
+  const sourceFile = safeRepoFile(sourceRel, multi?["prototypes/thcs/content-drafts/"]:["prototypes/thpt/content-drafts/"]);
   verifyBlob(sourceBlob, sourceFile);
   const sourceText = fs.readFileSync(sourceFile, "utf8");
   const reviewRel = field(data, "REVIEW_RECEIPT_PATH");
   const reviewBlob = field(data, "REVIEW_RECEIPT_BLOB");
-  const reviewFile = safeRepoFile(reviewRel, ["prototypes/thpt/review-packets/", "prototypes/thpt/release-handoffs/"]);
+  const reviewFile = safeRepoFile(reviewRel, multi?["prototypes/thcs/content-drafts/"]:["prototypes/thpt/review-packets/", "prototypes/thpt/release-handoffs/"]);
   verifyBlob(reviewBlob, reviewFile);
   const reviewText = fs.readFileSync(reviewFile, "utf8");
-  assert(reviewText.includes(sourceBlob), "Review receipt must identify the exact canonical source blob");
-  if (initialHandoff || data.includes("STANDARD_ID: ")) {
+  const multiMeta=multi?resolveMultiSgkSource(data,sourceRel,sourceBlob,reviewRel,reviewBlob,lane):null;
+  if(!multi)assert(reviewText.includes(sourceBlob), "Review receipt must identify the exact canonical source blob");
+  if (!multi && (initialHandoff || data.includes("STANDARD_ID: "))) {
     assert(reviewText.includes("SLM-THPT-QUALITY-ONE"),
       "New reviewer receipt must identify the same ONE normative standard as both lanes");
     assert(reviewText.includes(field(data,"STANDARD_VERSION")),
@@ -299,7 +364,11 @@ function verifyReadyManifest(rel, initialHandoff) {
   }
   const handoffRel = field(data, "AUTHOR_HANDOFF");
   const handoff = fs.readFileSync(safeRepoFile(handoffRel, ["prototypes/thpt/release-handoffs/"]), "utf8");
-  const q18mode=verifyQ18Mode(data,handoff,reviewText,sourceBlob,lane);
+  if(multi){
+    assert(multiSgkFormat(handoff),"Multi-file handoff format mismatch");
+    for(const k of ["ACADEMIC_SOURCE_PATH","REVIEW_RECEIPT_PATH","SOURCE_COMMIT","PRIVATE_RD1_COUNT","OFFICIAL_READINESS","RELEASE_AUTHORIZATION"])assert.equal(field(handoff,k),field(data,k),"THCS handoff mismatch "+k);
+  }
+  const q18mode=verifyQ18Mode(data,handoff,reviewText,sourceBlob,lane,multi);
   verifyOneStandardEvidence(data, handoff, initialHandoff);
   if (lane === "TOPIC") verifyTopicSafety(data, handoff);
   else if (lane !== "SGK_CHAPTER") verifySupplementSafety(data, handoff, lane);
@@ -321,12 +390,14 @@ function verifyReadyManifest(rel, initialHandoff) {
   // Canonical PUBLIC item IDs must still exist in the frozen academic source;
   // no missing/renamed questions or fabricated item IDs are permitted.
   const sourceAnchoredIds=lane==="TOPIC" ? items : [...lessons,...outcomes,...items];
-  for(const canonicalId of sourceAnchoredIds)
+  if(!multi)for(const canonicalId of sourceAnchoredIds)
     assert(sourceText.includes(canonicalId), "Registered source item/ID absent from canonical academic source: "+canonicalId);
   const pedKeys = ["PED1_MOTIVATION", "PED2_PREREQUISITES", "PED3_MEANING_FIRST", "PED4_EXPLAINED_VISUAL", "PED5_REASONED_EXAMPLES", "PED6_FIRST_TRY_REMEDIATION"];
   for (const key of pedKeys) assert(data.split("\n").some(line => line.startsWith("- [x] " + key + " — ") && line.length > key.length + 35), "PED evidence not signed off: " + key);
   const matrix = section(handoff, "ITEM_OUTCOME_MATRIX");
-  if (lane === "TOPIC") {
+  if (multi) {
+    verifyMultiRegister(multiMeta,lessons,outcomes,items,matrix);
+  } else if (lane === "TOPIC") {
     verifyTopicPlacementMatrix(matrix, items, outcomes);
   } else {
     const rows = matrix.split("\n").filter(s => /^\|/.test(s)).map(s => s.split("|").slice(1).map(x => x.trim()));
@@ -358,6 +429,25 @@ function verifyReadyManifest(rel, initialHandoff) {
   console.log("SOURCE_LOCK_PASS " + id + ": " + lessons.length + " lessons, " + outcomes.length + " outcomes, " + items.length + " public item IDs; evidence hashes match (not an Academic PASS).");
 }
 function selfTest() {
+  const rel="prototypes/thcs/content-drafts/THCS_G6_CHI_AUTHOR_SELF_QA.md",blob="a".repeat(40);
+  const multi="ACADEMIC_SOURCE_FORMAT: MULTI_BLOB_SGK\nQ18_VERIFICATION_MODE: AUTHOR_SELF_VERIFIED\nPRIVATE_RD1_COUNT: 0\nOFFICIAL_READINESS: NOT_CLAIMED\nRELEASE_AUTHORIZATION: NO\nSOURCE_COMMIT: "+"b".repeat(40);
+  assert(multiSgkFormat(multi));assert(!multiSgkFormat("LEGACY: YES"));
+  assert.throws(()=>multiSgkFormat(multi.replace("MULTI_BLOB_SGK","OTHER")));
+  assert.throws(()=>multiSgkFormat(multi+"\nACADEMIC_SOURCE_FORMAT: MULTI_BLOB_SGK"));
+  assert.deepEqual(verifyMultiIndexIdentity(multi,rel,blob,rel,blob,"SGK_CHAPTER"),{grade:6,chapter:"CHI",roman:"i"});
+  assert.deepEqual(verifyMultiIndexIdentity(multi,rel.replace("G6_CHI","G9_CHX"),blob,rel.replace("G6_CHI","G9_CHX"),blob,"SGK_CHAPTER"),{grade:9,chapter:"CHX",roman:"x"});
+  assert.throws(()=>verifyMultiIndexIdentity(multi,rel.replace("G6","G5"),blob,rel.replace("G6","G5"),blob,"SGK_CHAPTER"));
+  assert.throws(()=>verifyMultiIndexIdentity(multi,rel,blob,rel,"b".repeat(40),"SGK_CHAPTER"));
+  assert.throws(()=>verifyMultiIndexIdentity(multi,rel,blob,rel,blob,"TOPIC"));
+  assert.throws(()=>verifyMultiIndexIdentity(multi.replace("PRIVATE_RD1_COUNT: 0","PRIVATE_RD1_COUNT: 1"),rel,blob,rel,blob,"SGK_CHAPTER"));
+  assert.throws(()=>verifyMultiIndexIdentity(multi.replace("RELEASE_AUTHORIZATION: NO","RELEASE_AUTHORIZATION: YES"),rel,blob,rel,blob,"SGK_CHAPTER"));
+  const meta={lessons:["B01"],outcomes:["B01.tap-hop"],items:["ID_1"],matrix:[["ID_1","B01.tap-hop","SGK_CORE"]]};
+  const matrix="| Item | Outcome | Role |\n|---|---|---|\n| ID_1 | B01.tap-hop | SGK_CORE |";
+  verifyMultiRegister(meta,meta.lessons,meta.outcomes,meta.items,matrix);
+  assert.throws(()=>verifyMultiRegister(meta,meta.lessons,meta.outcomes,["WRONG"],matrix));
+  assert.throws(()=>verifyMultiRegister(meta,meta.lessons,meta.outcomes,meta.items,matrix.replace("SGK_CORE","SGK_WRITTEN")));
+  assert.throws(()=>verifyMultiRegister(meta,meta.lessons,meta.outcomes,meta.items,matrix+"\n| ID_1 | B01.tap-hop | SGK_CORE |"));
+  assert.throws(()=>verifyMultiRegister(meta,meta.lessons,meta.outcomes,meta.items,matrix+"\n| EXTRA | B01.tap-hop | SGK_CORE |"));
   assert.deepEqual(ids("## IDS\n- A\n- B\n", "IDS"), ["A","B"]);
   assert.equal(verifyLaneScope("LEARNING_PATH: SGK_CHAPTER\nRELEASE_SCOPE: FULL_LEARNING_PATH"), "SGK_CHAPTER");
   const norm=(v,status,activation)=>"**STANDARD_ID:** \x60SLM-THPT-QUALITY-ONE\x60\n**VERSION:** \x60"+v+"\x60\n**STATUS:** \x60"+status+"\x60"+(activation?"\n**ACTIVATION:** \x60"+activation+"\x60":"");

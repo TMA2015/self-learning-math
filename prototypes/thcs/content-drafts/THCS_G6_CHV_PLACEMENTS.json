@@ -1,0 +1,321 @@
+[
+  {
+    "collection": "SGK:G6:CHV:B21:CORE",
+    "role": "SGK_CORE",
+    "order": 1,
+    "item_id": "SYN20V1_144",
+    "skill_id": "truc-doi-xung",
+    "source_ref": {
+      "path": "docs/assets/data/practice/20-hinh-hoc-tong-hop-v1-05.json",
+      "blob": "5b124db0c1f4d6a4c7ff6e08b9f1a6cbf0ba2a5d"
+    }
+  },
+  {
+    "collection": "SGK:G6:CHV:B21:CORE",
+    "role": "SGK_CORE",
+    "order": 2,
+    "item_id": "GEO20MICRO_002",
+    "skill_id": "truc-doi-xung",
+    "source_ref": {
+      "path": "docs/assets/data/practice/20-hinh-hoc-tong-hop-micro-v1.json",
+      "blob": "efaa4bff821023700381edee0168b294c2d3ea05"
+    }
+  },
+  {
+    "collection": "SGK:G6:CHV:B21:CORE",
+    "role": "SGK_CORE",
+    "order": 3,
+    "item_id": "SYN20V1_143",
+    "skill_id": "truc-doi-xung",
+    "source_ref": {
+      "path": "docs/assets/data/practice/20-hinh-hoc-tong-hop-v1-05.json",
+      "blob": "5b124db0c1f4d6a4c7ff6e08b9f1a6cbf0ba2a5d"
+    }
+  },
+  {
+    "collection": "SGK:G6:CHV:B21:CORE",
+    "role": "SGK_CORE",
+    "order": 4,
+    "item_id": "THCS-G6-CHV-B21-C01",
+    "skill_id": "truc-doi-xung"
+  },
+  {
+    "collection": "SGK:G6:CHV:B21:CORE",
+    "role": "SGK_CORE",
+    "order": 5,
+    "item_id": "THCS-G6-CHV-B21-C02",
+    "skill_id": "truc-doi-xung"
+  },
+  {
+    "collection": "SGK:G6:CHV:B21:CORE",
+    "role": "SGK_CORE",
+    "order": 6,
+    "item_id": "THCS-G6-CHV-B21-C03",
+    "skill_id": "truc-doi-xung"
+  },
+  {
+    "collection": "SGK:G6:CHV:B21:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 1,
+    "item_id": "THCS-G6-CHV-B21-P01",
+    "skill_id": "truc-doi-xung"
+  },
+  {
+    "collection": "SGK:G6:CHV:B21:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 2,
+    "item_id": "THCS-G6-CHV-B21-P02",
+    "skill_id": "truc-doi-xung"
+  },
+  {
+    "collection": "SGK:G6:CHV:B21:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 3,
+    "item_id": "THCS-G6-CHV-B21-P03",
+    "skill_id": "truc-doi-xung"
+  },
+  {
+    "collection": "SGK:G6:CHV:B21:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 4,
+    "item_id": "THCS-G6-CHV-B21-P04",
+    "skill_id": "truc-doi-xung"
+  },
+  {
+    "collection": "SGK:G6:CHV:B21:WRITTEN",
+    "role": "SGK_WRITTEN",
+    "order": 1,
+    "item_id": "THCS-G6-CHV-B21-W01",
+    "skill_id": "truc-doi-xung"
+  },
+  {
+    "collection": "SGK:G6:CHV:B21:WRITTEN",
+    "role": "SGK_WRITTEN",
+    "order": 2,
+    "item_id": "THCS-G6-CHV-B21-W02",
+    "skill_id": "truc-doi-xung"
+  },
+  {
+    "collection": "SGK:G6:CHV:B22:CORE",
+    "role": "SGK_CORE",
+    "order": 1,
+    "item_id": "GEO20MICRO_021",
+    "skill_id": "tam-doi-xung",
+    "source_ref": {
+      "path": "docs/assets/data/practice/20-hinh-hoc-tong-hop-micro-v1.json",
+      "blob": "efaa4bff821023700381edee0168b294c2d3ea05"
+    }
+  },
+  {
+    "collection": "SGK:G6:CHV:B22:CORE",
+    "role": "SGK_CORE",
+    "order": 2,
+    "item_id": "SYN20V1_145",
+    "skill_id": "tam-doi-xung",
+    "source_ref": {
+      "path": "docs/assets/data/practice/20-hinh-hoc-tong-hop-v1-05.json",
+      "blob": "5b124db0c1f4d6a4c7ff6e08b9f1a6cbf0ba2a5d"
+    }
+  },
+  {
+    "collection": "SGK:G6:CHV:B22:CORE",
+    "role": "SGK_CORE",
+    "order": 3,
+    "item_id": "SYN20V1_146",
+    "skill_id": "tam-doi-xung",
+    "source_ref": {
+      "path": "docs/assets/data/practice/20-hinh-hoc-tong-hop-v1-05.json",
+      "blob": "5b124db0c1f4d6a4c7ff6e08b9f1a6cbf0ba2a5d"
+    }
+  },
+  {
+    "collection": "SGK:G6:CHV:B22:CORE",
+    "role": "SGK_CORE",
+    "order": 4,
+    "item_id": "THCS-G6-CHV-B22-C01",
+    "skill_id": "tam-doi-xung"
+  },
+  {
+    "collection": "SGK:G6:CHV:B22:CORE",
+    "role": "SGK_CORE",
+    "order": 5,
+    "item_id": "THCS-G6-CHV-B22-C02",
+    "skill_id": "tam-doi-xung"
+  },
+  {
+    "collection": "SGK:G6:CHV:B22:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 1,
+    "item_id": "THCS-G6-CHV-B22-P01",
+    "skill_id": "tam-doi-xung"
+  },
+  {
+    "collection": "SGK:G6:CHV:B22:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 2,
+    "item_id": "THCS-G6-CHV-B22-P02",
+    "skill_id": "tam-doi-xung"
+  },
+  {
+    "collection": "SGK:G6:CHV:B22:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 3,
+    "item_id": "THCS-G6-CHV-B22-P03",
+    "skill_id": "tam-doi-xung"
+  },
+  {
+    "collection": "SGK:G6:CHV:B22:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 4,
+    "item_id": "THCS-G6-CHV-B22-P04",
+    "skill_id": "tam-doi-xung"
+  },
+  {
+    "collection": "SGK:G6:CHV:B22:WRITTEN",
+    "role": "SGK_WRITTEN",
+    "order": 1,
+    "item_id": "THCS-G6-CHV-B22-W01",
+    "skill_id": "tam-doi-xung"
+  },
+  {
+    "collection": "SGK:G6:CHV:B22:WRITTEN",
+    "role": "SGK_WRITTEN",
+    "order": 2,
+    "item_id": "THCS-G6-CHV-B22-W02",
+    "skill_id": "tam-doi-xung"
+  },
+  {
+    "collection": "SGK:G6:CHV:B21:FIRST_TRY",
+    "role": "SGK_FIRST_TRY",
+    "order": 1,
+    "item_id": "THCS-G6-CHV-B21-C02",
+    "skill_id": "truc-doi-xung"
+  },
+  {
+    "collection": "SGK:G6:CHV:B22:FIRST_TRY",
+    "role": "SGK_FIRST_TRY",
+    "order": 1,
+    "item_id": "THCS-G6-CHV-B22-C02",
+    "skill_id": "tam-doi-xung"
+  },
+  {
+    "collection": "SGK:G6:CHV:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 1,
+    "item_id": "THCS-G6-CHV-B21-C01",
+    "skill_id": "truc-doi-xung",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G6:CHV:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 2,
+    "item_id": "THCS-G6-CHV-B21-C03",
+    "skill_id": "truc-doi-xung",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G6:CHV:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 3,
+    "item_id": "THCS-G6-CHV-B21-P01",
+    "skill_id": "truc-doi-xung",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G6:CHV:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 4,
+    "item_id": "THCS-G6-CHV-B21-P02",
+    "skill_id": "truc-doi-xung",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G6:CHV:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 5,
+    "item_id": "THCS-G6-CHV-B21-P04",
+    "skill_id": "truc-doi-xung",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G6:CHV:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 6,
+    "item_id": "THCS-G6-CHV-B22-C01",
+    "skill_id": "tam-doi-xung",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G6:CHV:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 7,
+    "item_id": "THCS-G6-CHV-B22-C02",
+    "skill_id": "tam-doi-xung",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G6:CHV:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 8,
+    "item_id": "THCS-G6-CHV-B22-P01",
+    "skill_id": "tam-doi-xung",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G6:CHV:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 9,
+    "item_id": "THCS-G6-CHV-B22-P02",
+    "skill_id": "tam-doi-xung",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G6:CHV:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 10,
+    "item_id": "THCS-G6-CHV-B22-P04",
+    "skill_id": "tam-doi-xung",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  }
+]

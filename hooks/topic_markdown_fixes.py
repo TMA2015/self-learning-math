@@ -234,8 +234,64 @@ def _sgk_preview_enabled(flag: str) -> bool:
     return os.environ.get("SLM_SGK_PUBLIC_BANK") == "1" or os.environ.get(flag) == "1"
 
 
+
+# Existing build hook owns the opt-in source projection, not a second renderer.
+_THCS_PREVIEW = {}
+_THCS_PROFILES = None
+
+def _thcs_active_profiles():
+    # Only explicit source-locked ready manifests generate ordinary pages.
+    # Preserve the old isolated two-chapter preview flag for existing tests.
+    import os
+    global _THCS_PROFILES
+    if _THCS_PROFILES is None:
+        module=_topic_bank_module()
+        profiles=module.thcs_sgk_active_profiles()
+        _THCS_PROFILES={(p["grade"],p["roman"]):p for p in profiles}
+    return _THCS_PROFILES
+
+def _thcs_preview(grade,roman):
+    key=(grade,roman)
+    if key not in _thcs_active_profiles():
+        raise RuntimeError("THCS route not registered")
+    if key not in _THCS_PREVIEW:
+        _THCS_PREVIEW[key]=_topic_bank_module().build_thcs_sgk(grade,roman)
+    return _THCS_PREVIEW[key]
+
+def on_files(files, config):
+    from mkdocs.structure.files import File
+    for grade,roman in _thcs_active_profiles():
+        pages,_=_thcs_preview(grade,roman)
+        for part,markdown in pages.items():
+            uri=f"hoc-theo-lop/lop-{grade}/chuong-{roman}/"+part+".md"
+            if files.get_file_from_path(uri):
+                raise RuntimeError("THCS virtual page collision "+uri)
+            files.append(File.generated(config,uri,content=markdown))
+    return files
+
 def on_page_markdown(markdown, page, config, files):
     src_path = getattr(getattr(page, "file", None), "src_path", "") or ""
+    if src_path=="luyen-tap/tu-luan.md":
+        # Link the existing READY Written consumers; no second exercise bank.
+        from html import escape
+        marker="<!-- THCS_SGK_WRITTEN_INDEX -->"
+        if markdown.count(marker)!=1:
+            raise RuntimeError("THCS Written library index boundary")
+        cards=[]
+        for (grade,roman),profile in _thcs_active_profiles().items():
+            title=escape(profile["title"])
+            route=f"../../hoc-theo-lop/lop-{grade}/chuong-{roman}/tu-luan/"
+            cards.append(f'<a class="math-library-entry" data-thcs-sgk-written="{grade}:{roman}" href="{route}"><strong>Toán {grade} · Chương {roman.upper()}</strong><span>{title} · Làm bài →</span></a>')
+        section="## Theo SGK KNTT\n\n"+'<div class="math-library-entry-grid">'+"\n".join(cards)+'</div>' if cards else ""
+        return markdown.replace(marker,section)
+    if _thcs_active_profiles() and src_path=="hoc-theo-lop/index.md":
+        for (grade,roman),profile in _thcs_active_profiles().items():
+            anchor=f'<article class="class-chapter" id="lop-{grade}-chuong-{profile["number"]}"'
+            if markdown.count(anchor)!=1:
+                raise RuntimeError("THCS chapter catalog boundary")
+            end=markdown.index("</article>",markdown.index(anchor))
+            markdown=markdown[:end]+f'<a class="md-button thpt-r4-practice-open" href="lop-{grade}/chuong-{roman}/">Học Chương {roman.upper()} →</a>'+markdown[end:]
+        return markdown
     if _is_thpt_knowledge_page(src_path):
         import os
         if _sgk_preview_enabled("SLM_SGK_G10_FIRST_TRY_PREVIEW"):
@@ -659,10 +715,54 @@ def _r3_progress_index():
     return result
 
 
+def _thcs_progress_index():
+    # Read-only projection from the same canonical READY pages and placements.
+    # Never publish stems, options, keys, rubrics or a second question bank.
+    result=[]
+    for (grade,roman),profile in _thcs_active_profiles().items():
+        pages,payloads=_thcs_preview(grade,roman)
+        bank=payloads["luyen-tap"]
+        lessons=[]
+        for n in profile["lessons"]:
+            rows=[p for ps in bank["placements"].values() for p in ps if p["remediation_lesson"]==n]
+            items=[{"id":p["item_id"],"version":bank["items"][p["item_id"]]["content_version"],
+                    "skills":bank["items"][p["item_id"]]["skill_ids"]} for p in rows]
+            title=pages[f"bai-{n}"].splitlines()[0].split(" · ",1)[1]
+            lessons.append({"number":n,"title":title,"route":f"../hoc-theo-lop/lop-{grade}/chuong-{roman}/bai-{n}/","items":items})
+        result.append({"grade":grade,"chapter":profile["chapter"],"title":profile["title"],"lessons":lessons})
+    # Reuse exact legacy display labels; never infer a Family from a tag.
+    import json
+    from pathlib import Path
+    registry=Path(__file__).resolve().parents[1]/"docs/assets/data/curriculum/skill-taxonomy-v2-registry-r1.json"
+    candidates={}
+    for row in json.loads(registry.read_text(encoding="utf-8")).get("legacy_mappings",[]):
+        if row.get("legacy_id") and row.get("label"):
+            candidates.setdefault(row["legacy_id"],set()).add(row["label"])
+    labels={k:next(iter(v)) for k,v in candidates.items() if len(v)==1}
+    return {"schema":"slm-thcs-progress-read-v1","chapters":result,"skill_labels":labels}
+
+
 def on_post_page(output, page, config, **kwargs):
     """Generated public exercise projection, not an editable learner source."""
     import json
     src = page.file.src_uri
+    if src in ("tien-do-hoc-tap/index.md","ban-do-ky-nang/index.md") and _thcs_active_profiles():
+        payload=json.dumps(_thcs_progress_index(),ensure_ascii=False,sort_keys=True,separators=(",",":"))
+        payload=payload.replace("<","\\u003c").replace(">","\\u003e").replace("&","\\u0026")
+        if output.count("</head>")!=1 or 'id="slm-thcs-progress-index"' in output:
+            raise RuntimeError("THCS progress read index boundary")
+        return output.replace("</head>",'<script type="application/json" id="slm-thcs-progress-index">'+payload+'</script></head>',1)
+    match=re.fullmatch(r"hoc-theo-lop/lop-([6-9])/chuong-(i|ii|iii|iv|v|vi|vii|viii|ix|x)/(bai-\d+|luyen-tap|tu-kiem-tra-chuong|tu-luan)\.md",src)
+    if match:
+        grade,roman,part=int(match.group(1)),match.group(2),match.group(3)
+        if (grade,roman) in _thcs_active_profiles():
+            record=_thcs_preview(grade,roman)[1][part]
+            payload=json.dumps(record,ensure_ascii=False,sort_keys=True,separators=(",",":")).replace("<","\\u003c").replace(">","\\u003e").replace("&","\\u0026")
+            # The route contract reads generated metadata before footer JS
+            # runs. Public self-check disclosure is still controlled by Submit.
+            if output.count("</head>")!=1 or 'id="slm-sgk-public-bank"' in output:
+                raise RuntimeError("THCS SGK projection boundary mismatch")
+            return output.replace("</head>", '\n<script type="application/json" id="slm-sgk-public-bank">'+payload+'</script>\n</head>',1)
     # Isolated SGK pilot build only until exact consumer/QA and publish scope
     # are approved. Production and other SGK chapters remain unchanged.
     import os

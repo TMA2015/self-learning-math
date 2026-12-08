@@ -7,6 +7,8 @@ on:
 
 permissions:
   contents: write
+  actions: read
+  pull-requests: read
 
 # Enable the canonical SGK bank ONLY on THPT preview builds (as tested in #1150).
 jobs:
@@ -91,6 +93,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -100,13 +104,36 @@ jobs:
       - name: Install dependencies
         run: pip install mkdocs-material
 
+      - name: Select verified current THCS SGK release
+        id: current
+        env:
+          BASE_SHA: ${{ github.event.before }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          node scripts/test-thpt-q18-release-test-router.cjs --self-test-thcs-release
+          node scripts/test-thpt-q18-release-test-router.cjs --thcs-release-plan
+      - name: Prove exact merged THCS SGK PR and build verified public artifact
+        if: steps.current.outputs.verified == 'true'
+        env:
+          BASE_SHA: ${{ github.event.before }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          node scripts/test-thpt-q18-release-test-router.cjs --thcs-prove-pr
+          node scripts/qa-thpt-exercise-release.cjs generate "$RUNNER_TEMP/current-product"
+          node scripts/qa-thpt-exercise-release.cjs build "$RUNNER_TEMP/current-product"
+          node scripts/test-thpt-g11-chi-public-private-boundary.cjs --canonical-current
+          node scripts/guard-w9-candidate-publication-r1.js --deploy
+          test ! -e site/assets/javascripts/thpt-protected-readiness-v1.js
+          test ! -e site/assets/javascripts/thpt-formative-exposure-v1.js
       - name: Route G10 historical versus Q18 verified Model B candidate
+        if: ${{ steps.current.outputs.verified != 'true' }}
         id: g10_route
         run: |
           node scripts/test-thpt-q18-release-test-router.cjs --self-test
           node scripts/test-thpt-q18-release-test-router.cjs
       - name: Mandatory Model B source, mathematics, outcome-path and figure checks before production
-        if: steps.g10_route.outputs.candidate == 'true'
+        if: ${{ (steps.current.outputs.verified != 'true') && (steps.g10_route.outputs.candidate == 'true') }}
         run: |
           node scripts/test-ux795-g10-source-candidate-lock.cjs
           node scripts/test-ux795-g10-chvi-ped-mapping.cjs
@@ -116,43 +143,49 @@ jobs:
           node scripts/test-floating-ai-tutor-v1.js
           node scripts/test-thpt-g10-reviewed-selfcheck-data.cjs
       - name: Validate THPT academic-to-release checklist before deploy
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-thpt-release-queue.cjs
       - name: Guard G10 ChV FULL R03 14 source-locked First Try before deploy
-        if: steps.g10_route.outputs.candidate != 'true'
+        if: ${{ (steps.current.outputs.verified != 'true') && (steps.g10_route.outputs.candidate != 'true') }}
         run: node scripts/test-thpt-g10-chv-full-r03-release.cjs
       - name: Guard G10 ChVI FULL R04 19 PED placements, two reviewed public Written and no Mastery before deploy
-        if: steps.g10_route.outputs.candidate != 'true'
+        if: ${{ (steps.current.outputs.verified != 'true') && (steps.g10_route.outputs.candidate != 'true') }}
         run: node scripts/test-thpt-g10-chvi-full-r04-release.cjs
       - name: Guard G10 ChVIII FULL R02 12 source-locked First Try/D6 and frozen 25+3+14 public banks before deploy
-        if: steps.g10_route.outputs.candidate != 'true'
+        if: ${{ (steps.current.outputs.verified != 'true') && (steps.g10_route.outputs.candidate != 'true') }}
         run: node scripts/test-thpt-g10-chviii-full-r02-release.cjs
       - name: Guard G10 ChIX FULL R02 10 reviewed First Try/D6 and frozen public formative/Written/6 client Q16 before deploy
-        if: steps.g10_route.outputs.candidate != 'true'
+        if: ${{ (steps.current.outputs.verified != 'true') && (steps.g10_route.outputs.candidate != 'true') }}
         run: node scripts/test-thpt-g10-chix-full-r02-release.cjs
       - name: Guard G10 ChII FULL R03 source locked 10 First Try, reuse four D6, original 14 Q16 before deploy
-        if: steps.g10_route.outputs.candidate != 'true'
+        if: ${{ (steps.current.outputs.verified != 'true') && (steps.g10_route.outputs.candidate != 'true') }}
         run: node scripts/test-thpt-g10-chii-full-r03-release.cjs
       - name: Guard G10 ChVII FULL R03 25 source-locked First Try, 2 new Written/D5, no private RD1/Mastery before deploy
-        if: steps.g10_route.outputs.candidate != 'true'
+        if: ${{ (steps.current.outputs.verified != 'true') && (steps.g10_route.outputs.candidate != 'true') }}
         run: node scripts/test-thpt-g10-chvii-full-r03-release.cjs
       - name: Guard G10 ChIV FULL R04 26 canonical First Try, corrected R01 D5 and 21 client-only Q16 before deploy
-        if: steps.g10_route.outputs.candidate != 'true'
+        if: ${{ (steps.current.outputs.verified != 'true') && (steps.g10_route.outputs.candidate != 'true') }}
         run: node scripts/test-thpt-g10-chiv-full-r04-release.cjs
       - name: Guard G12 ChVI source/receipt SHA, 56 public canonical and private RD1 Q16 boundary
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-thpt-g12-chvi-release-source.cjs
 
       - name: Guard G12 SGK EXP01/02 signed V2 original source and public-only boundary before deploy
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: |
           node --check docs/assets/javascripts/thpt-g12-exp01-exp02-r01.js
           node scripts/test-thpt-g12-exp01-exp02-release-source.cjs
       - name: Guard G12 SGK year-end R00 source/receipt and 31 public canonical Q16 before deploy
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: |
           node --check docs/assets/javascripts/thpt-g12-yearend-r00.js
           node scripts/test-thpt-g12-yearend-release-source.cjs
       - name: Run Roadmap dependency and link QA
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: python check_roadmap_dependencies.py
 
       - name: Run Golden Template pilot QA
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: |
           node scripts/test-golden-template.js
           node scripts/test-topic07-core-route.js
@@ -171,68 +204,90 @@ jobs:
           node scripts/test-core07-teaching-coverage.js --release
 
       - name: Run Learning Card micro-practice QA
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-learning-card-micro-practice.js
       - name: Validate CĐ03 reviewed learning cards
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-learning-card-micro-practice.js docs/assets/data/curriculum/topic03-learning-workspace.json docs/assets/data/practice/03-ti-le-ti-le-thuc-micro-v1.json
 
       - name: Run Golden batch CĐ08-CĐ10 QA
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-golden-batch-08-10.js
 
       - name: Run Golden batch CĐ11-CĐ12 QA
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-golden-batch-11-12.js
 
       - name: Build source-locked Gemini review bundle
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/build-gemini-review-bundle-04-11.js docs/assets/data/collaboration/exports/gemini-review-04-11.json
 
       - name: Run Geometry Architecture v1 QA
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-geometry-architecture-v1.js
 
       - name: Build Geometry Architecture review bundle
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/build-gemini-geometry-architecture-review.js docs/assets/data/collaboration/exports/gemini-geometry-architecture-v1.json
 
       - name: Run Golden Geometry CĐ13 QA
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-golden-geo13.js
 
       - name: Build CĐ13 Gemini review bundle
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/build-gemini-geo13-review.js docs/assets/data/collaboration/exports/gemini-geo13-review.json
 
       - name: Run Golden Geometry CĐ14-CĐ15 QA
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-golden-geo14-15.js
 
       - name: Build CĐ14-CĐ15 Gemini review bundle
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/build-gemini-geo14-15-review.js docs/assets/data/collaboration/exports/gemini-geo14-15-review.json
 
       - name: Run Golden Geometry CĐ16-CĐ18 QA
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-golden-geo16-18.js
 
       - name: Build CĐ16-CĐ18 Gemini review bundle
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/build-gemini-geo16-18-review.js docs/assets/data/collaboration/exports/gemini-geo16-18-review.json
 
       - name: Run Golden Geometry CĐ19-CĐ20 QA
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-golden-geo19-20.js
 
       - name: Check CĐ18 SVG pilot geometry and links
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-geo18-svg-pilot.js
 
       - name: Check CĐ19–20 internal SVG replacements
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-geo19-20-visual-v1.js
 
       - name: Check CĐ13–17 internal SVG replacements
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-geo13-17-visual-v1.js
 
       - name: Build CĐ19-CĐ20 Gemini review bundle
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/build-gemini-geo19-20-review.js docs/assets/data/collaboration/exports/gemini-geo19-20-review.json
 
       - name: Build source-locked CĐ21 Gemini author bundle
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/build-sta21-author-bundle.js docs/assets/data/collaboration/exports/sta21-gemini-author-001.json
 
       - name: Check CĐ21 Practice Bank integration
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-sta21-batch-001.js
 
       - name: Build source-locked CĐ21 Learn Gemini author bundle
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/build-sta21-learn-bundle.js docs/assets/data/collaboration/exports/sta21-learn-gemini-author-001.json
 
       - name: Verify CĐ21 Learning Cards and micro-practice
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: |
           node --check docs/assets/javascripts/topic-workspace-v1.js
           node scripts/test-learning-card-micro-practice.js docs/assets/data/curriculum/topic21-learning-workspace.json docs/assets/data/practice/21-thong-ke-micro-v1.json
@@ -240,59 +295,76 @@ jobs:
           node scripts/test-sta21-responsive-wording-001.js
 
       - name: Build source-locked CĐ21 Readiness Gemini author bundle
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/build-sta21-ready-bundle.js docs/assets/data/collaboration/exports/sta21-ready-gemini-author-001.json
 
       - name: Verify CĐ21 Core Readiness academic and schema QA
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-sta21-ready-001.js
 
       - name: Build source-locked CĐ22 curriculum boundary review bundle
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/build-stat22-map-review-bundle.js docs/assets/data/collaboration/exports/stat22-map-gemini-review-001.json
 
       - name: Verify CĐ22 Bridge classification and non-gating lessons
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-stat22-layer-001.js
 
       - name: Verify CĐ23 boundaries and practice layer labels
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: |
           node --check docs/assets/javascripts/practice-engine-v2.js
           node scripts/test-prob23-layer-001.js
 
       - name: Build source-locked CĐ23 Gemini Learn author bundle
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/build-prob23-learn-bundle.js docs/assets/data/collaboration/exports/prob23-learn-gemini-author-001.json
 
       - name: Verify CĐ23 Learning Cards and micro-practice
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: |
           node --check docs/assets/javascripts/topic-workspace-v1.js
           node scripts/test-learning-card-micro-practice.js docs/assets/data/curriculum/topic23-learning-workspace.json docs/assets/data/practice/23-xac-suat-micro-v1.json
           node scripts/test-prob23-learn-001.js
 
       - name: Verify CĐ23 grade-mapped Core Readiness
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-prob23-ready-001.js
 
       - name: Verify CĐ24–25 non-gating learning journeys
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: |
           node --check docs/assets/javascripts/topic-workspace-v1.js
           node scripts/test-cross-topic-learning-24-25.js
 
       - name: Normalize SVG viewBox
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: python normalize_svg_viewbox.py
 
       - name: Check SVG integrity
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: python check_svg_integrity.py
 
       - name: Audit practice quality
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: python audit_practice_quality.py
 
       - name: Validate CT09 Academic Depth P1-A
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-topic09-academic-depth-p1a.js
       - name: Validate Topic 22 shared workspace alignment
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-topic22-workspace-alignment.js
       - name: Validate learner-focused skill metadata
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-learner-focus-skill-metadata.js
 
       - name: Validate CĐ25 display math source
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-topic25-math-render.js
 
       - name: Validate CĐ25 student journey
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: |
           node --check docs/assets/javascripts/topic-workspace-v1.js
           node --check docs/assets/javascripts/practice-auto-loader.js
@@ -301,6 +373,7 @@ jobs:
           node scripts/test-topic25-paper-exam-v1.js
 
       - name: Validate learner Skill Map release
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: |
           node --check docs/assets/javascripts/skill-map-v2-preview.js
           node scripts/test-skill-map-v2-preview.js
@@ -308,7 +381,7 @@ jobs:
           node scripts/test-skill-map-v2-i6b-public.js
 
       - name: Guard reviewed ChVII–VIII scoped formative release if explicitly approved
-        if: steps.g10_route.outputs.candidate != 'true'
+        if: ${{ (steps.current.outputs.verified != 'true') && (steps.g10_route.outputs.candidate != 'true') }}
         run: |
           node --check docs/assets/javascripts/thpt-chvii-reviewed-formative-v1.js
           node --check docs/assets/javascripts/thpt-chviii-reviewed-formative-v1.js
@@ -317,34 +390,40 @@ jobs:
           node scripts/test-thpt-g10-d6-release-integration.cjs
 
       - name: Guard scoped G10 ChIX public formative before authorized deploy
-        if: steps.g10_route.outputs.candidate != 'true'
+        if: ${{ (steps.current.outputs.verified != 'true') && (steps.g10_route.outputs.candidate != 'true') }}
         run: |
           node --check docs/assets/javascripts/thpt-chix-reviewed-formative-v1.js
           node scripts/test-thpt-g10-chix-reviewed-stage3.cjs
           node scripts/test-thpt-g10-chix-release-integration.cjs
 
       - name: Guard THPT first-phase static release
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-thpt-static-release.cjs
 
       - name: Guard Self-Learning Math Pages rename compatibility and learner data contracts
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: |
           node scripts/test-self-learning-math-rename-preflight.cjs
           node scripts/test-floating-ai-tutor-v1.js
           node scripts/test-site-navigation-v1.js
 
       - name: Build shared THCS website (unchanged)
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: mkdocs build --strict
 
       - name: Build THPT with same MkDocs engine and its own R4 navigation
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: SLM_SGK_PUBLIC_BANK=1 mkdocs build -f mkdocs.thpt-preview.yml --strict
 
       - name: Assemble tested single GitHub Pages website
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/assemble-thpt-site.cjs
 
       - name: Q18 Model B final built-site verification, all 27 learner pages
-        if: steps.g10_route.outputs.candidate == 'true'
+        if: ${{ (steps.current.outputs.verified != 'true') && (steps.g10_route.outputs.candidate == 'true') }}
         run: node scripts/test-ux795-g10-render-draft.cjs
       - name: Guard ChVI display math B15–B18
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: |
           node scripts/test-thpt-chvi-math-block-render.cjs --built
           if [[ "${{ steps.g10_route.outputs.candidate }}" != "true" ]]; then
@@ -352,6 +431,7 @@ jobs:
           fi
 
       - name: Validate CĐ25 built display math
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-topic25-math-render.js --built
 
       - name: Block unapproved W9 Written candidate from production Pages

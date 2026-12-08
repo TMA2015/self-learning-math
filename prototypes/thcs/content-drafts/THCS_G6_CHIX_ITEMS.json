@@ -1,0 +1,1295 @@
+[
+  {
+    "item_id": "THCS-G6-CHIX-B38-C01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Chọn tất cả dãy dữ liệu là số liệu.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Số cây ở bốn tổ: 3, 4, 2, 6."
+      },
+      {
+        "id": "B",
+        "text": "Màu áo: đỏ, xanh, vàng."
+      },
+      {
+        "id": "C",
+        "text": "Nhiệt độ (độ C): −2, 0, 5."
+      },
+      {
+        "id": "D",
+        "text": "Tên các ngày: thứ Hai, thứ Ba."
+      }
+    ],
+    "answer_key": "A,C",
+    "hints": [
+      "Số liệu đo hoặc đếm được; số âm có thể là số đo hợp lệ."
+    ],
+    "worked_solution": "A là số lượng, C là nhiệt độ nên là số liệu. B, D là tên hoặc nhóm không phải số.",
+    "skill_ids": [
+      "du-lieu"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHIX_B38_CANONICAL.md",
+      "blob": "72534c18a86588546dd1b43a58c3e831edbc10ac",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHIX"
+    },
+    "interaction": {
+      "type": "MULTIPLE_CHOICE",
+      "correct_option_ids": [
+        "A",
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 38, mục 2.1; làm lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHIX-B38-P01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Bảng ghi số học sinh có mặt ở bốn nhóm là 8; 9; −1; 7. Giá trị nào chắc chắn không hợp lí?",
+    "options": [
+      {
+        "id": "A",
+        "text": "8"
+      },
+      {
+        "id": "B",
+        "text": "9"
+      },
+      {
+        "id": "C",
+        "text": "−1"
+      },
+      {
+        "id": "D",
+        "text": "7"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Số người phải là số nguyên không âm."
+    ],
+    "worked_solution": "−1 không thể là số học sinh có mặt. Cần kiểm lại nguồn, không tự đổi thành 1.",
+    "skill_ids": [
+      "du-lieu"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHIX_B38_CANONICAL.md",
+      "blob": "72534c18a86588546dd1b43a58c3e831edbc10ac",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHIX"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 38, mục 2.1; làm lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHIX-B38-P02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Muốn biết số lần xuất hiện mặt ngửa trong 30 lần tung một đồng xu, cách nào phù hợp nhất?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Hỏi 30 người thích mặt nào."
+      },
+      {
+        "id": "B",
+        "text": "Tung đúng 30 lần và ghi từng mặt."
+      },
+      {
+        "id": "C",
+        "text": "Lấy kết quả của 10 lần tung rồi đoán."
+      },
+      {
+        "id": "D",
+        "text": "Chỉ ghi những lần ra ngửa, không đếm tổng lượt."
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Cần dữ liệu thực nghiệm của đúng 30 lượt."
+    ],
+    "worked_solution": "Làm thí nghiệm đủ 30 lần và ghi cả hai loại kết quả, rồi đếm mặt ngửa.",
+    "skill_ids": [
+      "thu-thap-du-lieu"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHIX_B38_CANONICAL.md",
+      "blob": "72534c18a86588546dd1b43a58c3e831edbc10ac",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHIX"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 38, mục 2.2; làm lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHIX-B38-W01",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Lập kế hoạch khảo sát phương tiện đến trường của các bạn trong một lớp vào sáng thứ Hai. Mỗi bạn chọn phương tiện chính: đi bộ, xe đạp, xe buýt, phương tiện khác. (a) Viết câu hỏi phiếu khảo sát. (b) Nêu cách thu thập tránh đếm lặp. (c) Nêu loại dữ liệu phương tiện và loại dữ liệu số người chọn. (d) Giải thích cách xử lý một câu trả lời ghi “12 kg”.",
+    "answer_key": "Câu hỏi rõ, mỗi bạn trả lời một lần; phương tiện là dữ liệu không phải số, số người là số liệu; xác minh câu trả lời 12 kg.",
+    "worked_solution": "Hỏi: “Sáng thứ Hai, phương tiện chính em dùng đến trường là gì? Chọn đúng một trong bốn loại.” Ghi một phiếu cho mỗi bạn, không ghi tên riêng nếu không cần. Đếm số phiếu từng loại. Phương tiện là dữ liệu không phải số; số bạn ở từng loại là số liệu. “12 kg” không trả lời đúng loại câu hỏi; hỏi lại, không tự suy thành loại phương tiện.",
+    "rubric": [
+      {
+        "criterion": "Câu hỏi đúng đối tượng, thời điểm, một lựa chọn.",
+        "points": 1
+      },
+      {
+        "criterion": "Cách thu thập tránh lặp và bỏ sót.",
+        "points": 1
+      },
+      {
+        "criterion": "Phân loại đúng hai loại dữ liệu.",
+        "points": 1
+      },
+      {
+        "criterion": "Xử lý giá trị không hợp lí bằng xác minh.",
+        "points": 1
+      }
+    ],
+    "rubric_total": 4,
+    "skill_ids": [
+      "thu-thap-du-lieu"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHIX_B38_CANONICAL.md",
+      "blob": "72534c18a86588546dd1b43a58c3e831edbc10ac",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHIX"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 38; chấp nhận cách giải/dựng khác đúng; rubric chỉ tự đối chiếu."
+  },
+  {
+    "item_id": "THCS-G6-CHIX-B39-C01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Dãy lựa chọn của 8 bạn: A, B, A, C, B, A, B, A. Số bạn chọn A, B, C lần lượt là bao nhiêu?",
+    "options": [
+      {
+        "id": "A",
+        "text": "3; 4; 1"
+      },
+      {
+        "id": "B",
+        "text": "4; 3; 1"
+      },
+      {
+        "id": "C",
+        "text": "4; 2; 2"
+      },
+      {
+        "id": "D",
+        "text": "5; 2; 1"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Đếm từng loại, kiểm tổng bằng 8."
+    ],
+    "worked_solution": "A xuất hiện 4 lần, B 3 lần, C 1 lần. Tổng 4+3+1=8.",
+    "skill_ids": [
+      "bang-thong-ke"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHIX_B39_CANONICAL.md",
+      "blob": "f1016906053d9ce7a1c0ce4f18be9ac43cbac9ff",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHIX"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 39, mục 2.1; làm lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHIX-B39-P01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Mỗi biểu tượng nguyên trong biểu đồ tranh biểu thị 6 quả. Một hàng có 2 hình nguyên và nửa hình. Hàng đó biểu thị bao nhiêu quả?",
+    "options": [
+      {
+        "id": "A",
+        "text": "12"
+      },
+      {
+        "id": "B",
+        "text": "13"
+      },
+      {
+        "id": "C",
+        "text": "15"
+      },
+      {
+        "id": "D",
+        "text": "18"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Nửa hình biểu thị 3 quả."
+    ],
+    "worked_solution": "Hai hình nguyên là 12 quả, nửa hình là 3 quả; tổng 15.",
+    "skill_ids": [
+      "bieu-do-tranh"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHIX_B39_CANONICAL.md",
+      "blob": "f1016906053d9ce7a1c0ce4f18be9ac43cbac9ff",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHIX"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 39, mục 2.2; làm lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHIX-B39-P02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Ba tổ thu gom 8, 12, 20 chai. Muốn dùng ít biểu tượng nhất mà mỗi hàng chỉ có hình nguyên, giá trị mỗi hình lớn nhất có thể là bao nhiêu chai?",
+    "options": [
+      {
+        "id": "A",
+        "text": "2"
+      },
+      {
+        "id": "B",
+        "text": "4"
+      },
+      {
+        "id": "C",
+        "text": "8"
+      },
+      {
+        "id": "D",
+        "text": "10"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Tìm ước chung lớn nhất của ba số."
+    ],
+    "worked_solution": "ƯCLN(8,12,20)=4. Khi đó cần lần lượt 2,3,5 hình.",
+    "skill_ids": [
+      "bieu-do-tranh"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHIX_B39_CANONICAL.md",
+      "blob": "f1016906053d9ce7a1c0ce4f18be9ac43cbac9ff",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHIX"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 39, mục 2.2; làm lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHIX-B39-W01",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Mười hai bạn chọn màu yêu thích, mỗi bạn đúng một màu: X, Đ, V, X, X, Đ, V, X, Đ, X, V, Đ (X: xanh, Đ: đỏ, V: vàng). (a) Lập bảng thống kê. (b) Vẽ biểu đồ tranh với mỗi biểu tượng nguyên bằng 2 bạn. (c) Kiểm tổng và chỉ màu được chọn nhiều nhất.",
+    "answer_key": "Xanh 5, đỏ 4, vàng 3; 2,5 hình, 2 hình, 1,5 hình; tổng 12; xanh nhiều nhất.",
+    "worked_solution": "Đếm X có 5, Đ có 4, V có 3. Ghi bảng theo ba màu. Vẽ 2 hình rưỡi cho X, 2 hình cho Đ, 1 hình rưỡi cho V. Ghi chú giải 1 hình = 2 bạn. Tổng (2,5+2+1,5)×2=12; 5>4>3.",
+    "rubric": [
+      {
+        "criterion": "Đếm đúng ba số liệu.",
+        "points": 1
+      },
+      {
+        "criterion": "Lập bảng rõ tên màu và số bạn.",
+        "points": 1
+      },
+      {
+        "criterion": "Vẽ đúng số hình, kể cả nửa hình, ghi chú giải.",
+        "points": 1
+      },
+      {
+        "criterion": "Kiểm tổng và kết luận xanh nhiều nhất.",
+        "points": 1
+      }
+    ],
+    "rubric_total": 4,
+    "skill_ids": [
+      "bieu-do-tranh",
+      "bang-thong-ke"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHIX_B39_CANONICAL.md",
+      "blob": "f1016906053d9ce7a1c0ce4f18be9ac43cbac9ff",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHIX"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 39; chấp nhận cách giải/dựng khác đúng; rubric chỉ tự đối chiếu."
+  },
+  {
+    "item_id": "THCS-G6-CHIX-B40-C01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Trục đứng của biểu đồ cột có các vạch 0, 4, 8, 12, 16 cách đều. Cột biểu thị 12 học sinh cao bao nhiêu khoảng chia từ 0?",
+    "options": [
+      {
+        "id": "A",
+        "text": "2"
+      },
+      {
+        "id": "B",
+        "text": "3"
+      },
+      {
+        "id": "C",
+        "text": "4"
+      },
+      {
+        "id": "D",
+        "text": "12"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Mỗi khoảng ứng với 4 học sinh."
+    ],
+    "worked_solution": "12:4=3 khoảng chia.",
+    "skill_ids": [
+      "doc-bieu-do-cot"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHIX_B40_CANONICAL.md",
+      "blob": "5014bf6783b5d1586bcfa223623f57ef1e74354a",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHIX"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 40, mục 2.1; làm lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHIX-B40-C02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Biểu đồ cột kết quả thu chi tháng 1 là −5 nghìn đồng. Cột tương ứng nằm ở đâu?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Từ 0 lên vạch 5."
+      },
+      {
+        "id": "B",
+        "text": "Từ 0 xuống vạch −5."
+      },
+      {
+        "id": "C",
+        "text": "Nằm đúng đường 0."
+      },
+      {
+        "id": "D",
+        "text": "Không thể biểu diễn số âm."
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Xác định vị trí số âm so với mốc 0."
+    ],
+    "worked_solution": "Số âm nằm dưới đường ngang 0; cột biểu thị độ dài 5 đơn vị theo hướng xuống.",
+    "skill_ids": [
+      "doc-bieu-do-cot"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHIX_B40_CANONICAL.md",
+      "blob": "5014bf6783b5d1586bcfa223623f57ef1e74354a",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHIX"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 40, mục 2.1; làm lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHIX-B40-P01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Một biểu đồ cột số sách mượn trong 4 ngày có các giá trị 15, 10, 20, 5. Ngày thứ ba chiếm bao nhiêu phần trăm tổng số sách?",
+    "options": [
+      {
+        "id": "A",
+        "text": "20%"
+      },
+      {
+        "id": "B",
+        "text": "25%"
+      },
+      {
+        "id": "C",
+        "text": "40%"
+      },
+      {
+        "id": "D",
+        "text": "50%"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Tính tổng bốn ngày rồi chia 20 cho tổng."
+    ],
+    "worked_solution": "Tổng 15+10+20+5=50. Ngày thứ ba 20:50×100%=40%.",
+    "skill_ids": [
+      "doc-bieu-do-cot"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHIX_B40_CANONICAL.md",
+      "blob": "5014bf6783b5d1586bcfa223623f57ef1e74354a",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHIX"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 40, mục 2.2; làm lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHIX-B40-P02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Biểu đồ số bạn tham gia đọc sách trong ba tháng lần lượt là 12, 18, 24. Kết luận nào có căn cứ trực tiếp?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Tháng sau chắc chắn có 30 bạn."
+      },
+      {
+        "id": "B",
+        "text": "Số bạn tăng 6 mỗi tháng trong ba tháng đã ghi."
+      },
+      {
+        "id": "C",
+        "text": "Mọi bạn đều thích đọc sách hơn."
+      },
+      {
+        "id": "D",
+        "text": "Số bạn tham gia của cả trường tăng gấp đôi."
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Chỉ nhận xét trong các tháng được ghi và đúng nhóm khảo sát."
+    ],
+    "worked_solution": "18−12=6, 24−18=6. Chỉ kết luận mức tăng 6 trong hai khoảng tháng đã quan sát; không dự đoán chắc tháng sau.",
+    "skill_ids": [
+      "nhan-xet-du-lieu"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHIX_B40_CANONICAL.md",
+      "blob": "5014bf6783b5d1586bcfa223623f57ef1e74354a",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHIX"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 40, mục 2.2; làm lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHIX-B40-W01",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Số vỏ hộp bốn tổ thu gom là 6, 15, 9, 12. (a) Vẽ biểu đồ cột trên giấy ô vuông, mỗi khoảng đứng ứng với 3 hộp. (b) Tìm tổ nhiều nhất, ít nhất và chênh lệch. (c) Tính tổng hai tổ có số lượng lớn nhất.",
+    "answer_key": "Chiều cao 2,5,3,4 khoảng; tổ 2 nhiều nhất, tổ 1 ít nhất, chênh 9 hộp; tổng tổ 2 và 4 là 27.",
+    "worked_solution": "Ghi trục ngang Tổ 1–4, trục đứng số hộp với các vạch 0,3,6,9,12,15. Vẽ cột cùng rộng, cao lần lượt 2,5,3,4 khoảng; tên biểu đồ. Tổ 2 có 15, tổ 1 có 6, chênh 15−6=9. Hai tổ nhiều nhất là 2 và 4, tổng 15+12=27.",
+    "rubric": [
+      {
+        "criterion": "Ghi đúng trục, đơn vị, thang chia và tên.",
+        "points": 1
+      },
+      {
+        "criterion": "Vẽ đủ bốn cột đúng chiều cao và rộng đều.",
+        "points": 1
+      },
+      {
+        "criterion": "Xác định cực trị và chênh lệch 9.",
+        "points": 1
+      },
+      {
+        "criterion": "Tính tổng 27 đúng.",
+        "points": 1
+      }
+    ],
+    "rubric_total": 4,
+    "skill_ids": [
+      "doc-bieu-do-cot"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHIX_B40_CANONICAL.md",
+      "blob": "5014bf6783b5d1586bcfa223623f57ef1e74354a",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHIX"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 40; chấp nhận cách giải/dựng khác đúng; rubric chỉ tự đối chiếu."
+  },
+  {
+    "item_id": "THCS-G6-CHIX-B41-C01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Biểu đồ cột kép so sánh số sách hai lớp qua 3 tuần. Để hai cột cùng tuần so sánh trực tiếp, cần điều gì?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Hai thang số liệu khác nhau."
+      },
+      {
+        "id": "B",
+        "text": "Chỉ vẽ cột lớp có số lớn hơn."
+      },
+      {
+        "id": "C",
+        "text": "Hai cột cùng thang đo, cạnh nhau, có chú giải phân biệt."
+      },
+      {
+        "id": "D",
+        "text": "Hai cột phải bằng chiều cao."
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Cột kép ghép hai dãy trên thang chung."
+    ],
+    "worked_solution": "Hai cột cùng nhóm có thang đo chung, chiều cao theo giá trị, dùng màu hoặc nét và chú giải để phân biệt.",
+    "skill_ids": [
+      "doc-bieu-do-cot-kep"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHIX_B41_CANONICAL.md",
+      "blob": "e1ad66045a3ed7d60d8fca9cb32824cca893a854",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHIX"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 41, mục 2.1; làm lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHIX-B41-C02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Tuần 1, hai lớp thu gom lần lượt 14 và 11 kg giấy; tuần 2 là 8 và 12 kg. Tuần nào lớp thứ hai nhiều hơn lớp thứ nhất?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Tuần 1"
+      },
+      {
+        "id": "B",
+        "text": "Tuần 2"
+      },
+      {
+        "id": "C",
+        "text": "Cả hai tuần"
+      },
+      {
+        "id": "D",
+        "text": "Không tuần nào"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "So từng cặp cùng tuần."
+    ],
+    "worked_solution": "Tuần 1: 11<14. Tuần 2: 12>8, nên lớp thứ hai nhiều hơn ở tuần 2.",
+    "skill_ids": [
+      "doc-bieu-do-cot-kep"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHIX_B41_CANONICAL.md",
+      "blob": "e1ad66045a3ed7d60d8fca9cb32824cca893a854",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHIX"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 41, mục 2.2; làm lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHIX-B41-P01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Dãy số vở của lớp A trong 3 tháng: 9, 15, 12; lớp B: 12, 10, 16. Tổng hai lớp trong cả ba tháng là bao nhiêu?",
+    "options": [
+      {
+        "id": "A",
+        "text": "36"
+      },
+      {
+        "id": "B",
+        "text": "38"
+      },
+      {
+        "id": "C",
+        "text": "74"
+      },
+      {
+        "id": "D",
+        "text": "72"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Cộng cả hai dãy; không chỉ một lớp."
+    ],
+    "worked_solution": "A=9+15+12=36; B=12+10+16=38; tổng 74.",
+    "skill_ids": [
+      "doc-bieu-do-cot-kep"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHIX_B41_CANONICAL.md",
+      "blob": "e1ad66045a3ed7d60d8fca9cb32824cca893a854",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHIX"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 41, mục 2.2; làm lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHIX-B41-P02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Lớp A có số cây 7, 10, 8 qua ba tuần; lớp B có 9, 10, 12. Chọn tất cả nhận xét đúng.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Hai lớp bằng nhau ở tuần 2."
+      },
+      {
+        "id": "B",
+        "text": "Lớp B nhiều hơn A ở tuần 1 và tuần 3."
+      },
+      {
+        "id": "C",
+        "text": "Lớp A nhiều hơn B trong cả ba tuần tính gộp."
+      },
+      {
+        "id": "D",
+        "text": "Tổng ba tuần của lớp B là 31 cây."
+      }
+    ],
+    "answer_key": "A,B,D",
+    "hints": [
+      "Đọc từng cặp, tính tổng nếu cần."
+    ],
+    "worked_solution": "Tuần 2 cả hai là 10; B hơn A ở tuần 1 và 3. Tổng A=25, B=9+10+12=31, nên C sai và D đúng.",
+    "skill_ids": [
+      "nhan-xet-du-lieu"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHIX_B41_CANONICAL.md",
+      "blob": "e1ad66045a3ed7d60d8fca9cb32824cca893a854",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHIX"
+    },
+    "interaction": {
+      "type": "MULTIPLE_CHOICE",
+      "correct_option_ids": [
+        "A",
+        "B",
+        "D"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 41, mục 2.2; làm lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHIX-B41-W01",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Hai lớp thu gom giấy trong ba ngày. Lớp A: 8, 12, 16 kg; lớp B: 12, 8, 20 kg. (a) Vẽ biểu đồ cột kép, mỗi khoảng đứng 4 kg. (b) Tìm ngày hai lớp có tổng cao nhất. (c) Tính tổng từng lớp và chênh lệch.",
+    "answer_key": "Cặp chiều cao 2–3, 3–2, 4–5; ngày 3 tổng 36 kg; A 36 kg, B 40 kg, chênh 4 kg.",
+    "worked_solution": "Vẽ trục ngày 1–3, trục kg từ 0 đến 20 mỗi vạch 4. Vẽ cặp cột cùng rộng, A cao 2,3,4 khoảng và B cao 3,2,5 khoảng; chú giải. Tổng theo ngày 20,20,36 nên ngày 3 lớn nhất. A=8+12+16=36, B=12+8+20=40; B hơn 4 kg.",
+    "rubric": [
+      {
+        "criterion": "Vẽ trục, đơn vị, thang và chú giải đúng.",
+        "points": 1
+      },
+      {
+        "criterion": "Vẽ đúng sáu cột và nhóm theo ngày.",
+        "points": 1
+      },
+      {
+        "criterion": "Tìm đúng ngày 3 và tổng 36 kg.",
+        "points": 1
+      },
+      {
+        "criterion": "Tính đúng tổng hai lớp, chênh 4 kg.",
+        "points": 1
+      }
+    ],
+    "rubric_total": 4,
+    "skill_ids": [
+      "doc-bieu-do-cot-kep"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHIX_B41_CANONICAL.md",
+      "blob": "e1ad66045a3ed7d60d8fca9cb32824cca893a854",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHIX"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 41; chấp nhận cách giải/dựng khác đúng; rubric chỉ tự đối chiếu."
+  },
+  {
+    "item_id": "THCS-G6-CHIX-B42-C01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Một túi có 4 bi đỏ, 3 bi xanh, 2 bi vàng. Lấy một bi, chỉ ghi màu. Có bao nhiêu kết quả có thể khác nhau?",
+    "options": [
+      {
+        "id": "A",
+        "text": "2"
+      },
+      {
+        "id": "B",
+        "text": "3"
+      },
+      {
+        "id": "C",
+        "text": "7"
+      },
+      {
+        "id": "D",
+        "text": "9"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Đếm số màu, không đếm số viên."
+    ],
+    "worked_solution": "Có ba màu đỏ, xanh, vàng nên ba kết quả.",
+    "skill_ids": [
+      "ket-qua-co-the"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHIX_B42_CANONICAL.md",
+      "blob": "81f07fa9b1ddac6f274dcdd71a72b524fad83773",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHIX"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 42, mục 2.1; làm lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHIX-B42-P01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Gieo xúc xắc được 4 chấm. Chọn tất cả sự kiện xảy ra.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Số chấm là số chẵn."
+      },
+      {
+        "id": "B",
+        "text": "Số chấm lớn hơn 4."
+      },
+      {
+        "id": "C",
+        "text": "Số chấm nhỏ hơn 5."
+      },
+      {
+        "id": "D",
+        "text": "Số chấm bằng 6."
+      }
+    ],
+    "answer_key": "A,C",
+    "hints": [
+      "Đối chiếu số 4 với từng điều kiện."
+    ],
+    "worked_solution": "4 chẵn và nhỏ hơn 5, không lớn hơn 4 và không bằng 6.",
+    "skill_ids": [
+      "su-kien-don-gian"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHIX_B42_CANONICAL.md",
+      "blob": "81f07fa9b1ddac6f274dcdd71a72b524fad83773",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHIX"
+    },
+    "interaction": {
+      "type": "MULTIPLE_CHOICE",
+      "correct_option_ids": [
+        "A",
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 42, mục 2.2; làm lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHIX-B42-P02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Một vòng quay có các ô ghi X, Y, X, Z, Y. Chỉ ghi chữ chỉ được sau khi quay (quay lại nếu trúng ranh giới). Danh sách đầy đủ kết quả có thể là gì?",
+    "options": [
+      {
+        "id": "A",
+        "text": "X, Y"
+      },
+      {
+        "id": "B",
+        "text": "X, Z"
+      },
+      {
+        "id": "C",
+        "text": "X, Y, Z"
+      },
+      {
+        "id": "D",
+        "text": "X, Y, X, Z, Y là năm kết quả khác nhau"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Các ô cùng chữ cho cùng kết quả ghi nhận."
+    ],
+    "worked_solution": "Có đúng ba chữ khác nhau X, Y, Z; số ô là năm nhưng chỉ ghi chữ.",
+    "skill_ids": [
+      "ket-qua-co-the"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHIX_B42_CANONICAL.md",
+      "blob": "81f07fa9b1ddac6f274dcdd71a72b524fad83773",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHIX"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 42, mục 2.1; làm lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHIX-B42-P03",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Tung đồng xu hai lần, ghi lần lượt S (sấp), N (ngửa). Những kết quả nào làm sự kiện “hai lần xuất hiện cùng mặt” xảy ra?",
+    "options": [
+      {
+        "id": "A",
+        "text": "SN và NS"
+      },
+      {
+        "id": "B",
+        "text": "SS và NN"
+      },
+      {
+        "id": "C",
+        "text": "SS và SN"
+      },
+      {
+        "id": "D",
+        "text": "NN và NS"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Hai chữ trong kết quả phải giống nhau."
+    ],
+    "worked_solution": "SS và NN có hai mặt giống nhau. SN và NS có hai mặt khác nhau.",
+    "skill_ids": [
+      "su-kien-don-gian"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHIX_B42_CANONICAL.md",
+      "blob": "81f07fa9b1ddac6f274dcdd71a72b524fad83773",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHIX"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 42, mục 2.2; làm lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHIX-B43-C01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Thực hiện một thí nghiệm 25 lần, sự kiện E xảy ra 5 lần. Xác suất thực nghiệm của E là bao nhiêu?",
+    "options": [
+      {
+        "id": "A",
+        "text": "\\(\\dfrac15\\)"
+      },
+      {
+        "id": "B",
+        "text": "\\(\\dfrac5{20}\\)"
+      },
+      {
+        "id": "C",
+        "text": "\\(\\dfrac45\\)"
+      },
+      {
+        "id": "D",
+        "text": "5"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "Lấy số lần xảy ra chia tổng số lượt."
+    ],
+    "worked_solution": "Xác suất thực nghiệm là 5/25=1/5.",
+    "skill_ids": [
+      "xac-suat-thuc-nghiem"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHIX_B43_CANONICAL.md",
+      "blob": "4c79a3144a99fa4fc0a8a0b3752bbd01d2e3dab8",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHIX"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 43, mục 2.1; làm lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHIX-B43-C02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Chưa thực hiện lần thử nào. Có thể tính xác suất thực nghiệm của sự kiện E từ số lần thử bằng 0 không?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Có, bằng 0."
+      },
+      {
+        "id": "B",
+        "text": "Có, bằng 1."
+      },
+      {
+        "id": "C",
+        "text": "Có, bằng 1/2."
+      },
+      {
+        "id": "D",
+        "text": "Không, vì mẫu số là 0."
+      }
+    ],
+    "answer_key": "D",
+    "hints": [
+      "Công thức cần tổng số lượt dương."
+    ],
+    "worked_solution": "Chưa có lượt thử nên không thể lấy số lần xảy ra chia cho tổng bằng 0.",
+    "skill_ids": [
+      "xac-suat-thuc-nghiem"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHIX_B43_CANONICAL.md",
+      "blob": "4c79a3144a99fa4fc0a8a0b3752bbd01d2e3dab8",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHIX"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "D"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 43, mục 2.1; làm lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHIX-B43-P01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Đợt 1 có 6 lần ra ngửa trong 10 lượt, đợt 2 có 12 lần ra ngửa trong 30 lượt. Xác suất thực nghiệm ngửa tính chung hai đợt là bao nhiêu?",
+    "options": [
+      {
+        "id": "A",
+        "text": "0,5"
+      },
+      {
+        "id": "B",
+        "text": "0,45"
+      },
+      {
+        "id": "C",
+        "text": "0,6"
+      },
+      {
+        "id": "D",
+        "text": "0,4"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Cộng số lần ngửa và cộng tổng lượt trước khi chia."
+    ],
+    "worked_solution": "Có 18 lần ngửa trong 40 lượt; 18:40=0,45. Không lấy trung bình 0,6 và 0,4.",
+    "skill_ids": [
+      "xac-suat-thuc-nghiem"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHIX_B43_CANONICAL.md",
+      "blob": "4c79a3144a99fa4fc0a8a0b3752bbd01d2e3dab8",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHIX"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 43, mục 2.2; làm lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHIX-B43-P02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Gieo xúc xắc 12 lần mà chưa lần nào ra 6. Nhận xét nào đúng?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Số 6 không thể xuất hiện."
+      },
+      {
+        "id": "B",
+        "text": "Lượt tiếp theo chắc chắn ra 6."
+      },
+      {
+        "id": "C",
+        "text": "Xác suất thực nghiệm ra 6 trong 12 lượt là 0, nhưng lượt sau vẫn có thể ra 6."
+      },
+      {
+        "id": "D",
+        "text": "Xác suất thực nghiệm ra 6 là 1/6."
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Phân biệt số lần đã thấy với khả năng của lượt tiếp theo."
+    ],
+    "worked_solution": "0/12=0 mô tả 12 lượt đã làm; số 6 vẫn là một kết quả có thể.",
+    "skill_ids": [
+      "xac-suat-thuc-nghiem"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHIX_B43_CANONICAL.md",
+      "blob": "4c79a3144a99fa4fc0a8a0b3752bbd01d2e3dab8",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHIX"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 43, mục 2.2; làm lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHIX-B43-W01",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Gieo một xúc xắc 40 lần, thu được số lần xuất hiện các mặt 1 đến 6 là 5, 8, 7, 6, 9, 5. (a) Lập bảng và kiểm tổng. (b) Tính xác suất thực nghiệm của sự kiện “số chấm chẵn”. (c) Tính xác suất thực nghiệm “số chấm lớn hơn 4”. (d) Nếu gieo thêm 10 lần, có 6 lần ra số chẵn, tính tỉ số số chẵn trong cả 50 lượt.",
+    "answer_key": "Tổng 40; chẵn 19/40; lớn hơn 4 là 7/20; cả 50 lượt chẵn 1/2.",
+    "worked_solution": "Bảng có sáu mặt và số lần tương ứng. Tổng 5+8+7+6+9+5=40. Các mặt chẵn 2,4,6 có 8+6+5=19 lần, tỉ số 19/40. Mặt 5,6 có 9+5=14 lần, tỉ số 14/40=7/20. Thêm 6 lần chẵn, tổng 25 lần trên 50, bằng 1/2.",
+    "rubric": [
+      {
+        "criterion": "Lập đúng bảng và kiểm tổng 40.",
+        "points": 1
+      },
+      {
+        "criterion": "Đếm đúng 19 lần chẵn, ghi 19/40.",
+        "points": 1
+      },
+      {
+        "criterion": "Đếm đúng 14 lần lớn hơn 4, ghi 7/20 hoặc tương đương.",
+        "points": 1
+      },
+      {
+        "criterion": "Gộp đúng 25/50=1/2.",
+        "points": 1
+      }
+    ],
+    "rubric_total": 4,
+    "skill_ids": [
+      "xac-suat-thuc-nghiem"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHIX_B43_CANONICAL.md",
+      "blob": "4c79a3144a99fa4fc0a8a0b3752bbd01d2e3dab8",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHIX"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 43; chấp nhận cách giải/dựng khác đúng; rubric chỉ tự đối chiếu."
+  }
+]

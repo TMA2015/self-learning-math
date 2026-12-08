@@ -146,6 +146,17 @@ function assemble(dir,site){
   if(b.chapter.startsWith("SUPPLEMENT_")&&family(b).endsWith(":PRACTICE")){const relative="assets/stylesheets/"+(b.grade===11?"thpt-g11-supplement-p99-p109-r00.css":"thpt-g12-exp01-exp02-r01.css"),hash=crypto.createHash("sha256").update(fs.readFileSync(path.join(site,relative))).digest("hex").slice(0,16);assert.equal(html.split(relative+"?v="+hash+'"').length-1,1,route+" "+relative)}
   if(b.grade===12&&family(b)==="G12:PRACTICE"){const relative="assets/stylesheets/thpt-g12-golden-formative-modal-v1.css",hash=crypto.createHash("sha256").update(fs.readFileSync(path.join(site,relative))).digest("hex").slice(0,16);assert.equal(html.split(relative+"?v="+hash+'"').length-1,1,route+" "+relative)}
  }
+
+ // READY lower-grade routes must match the exact canonical projection too.
+ const lower=JSON.parse(require("node:child_process").execFileSync("python3",["-c",`import importlib.util,json
+spec=importlib.util.spec_from_file_location("slm_bank_projection","scripts/build-thpt-shared-exercise-projection.py")
+m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
+print(json.dumps({str(p["grade"])+":"+p["roman"]:m.build_thcs_sgk(p["grade"],p["roman"])[1] for p in m.thcs_sgk_ready_profiles()},ensure_ascii=False))`],{encoding:"utf8",maxBuffer:64*1024*1024}));
+ for(const [profile,banks] of Object.entries(lower))for(const [part,b] of Object.entries(banks)){
+  const route="hoc-theo-lop/lop-"+b.grade+"/chuong-"+b.chapter.slice(2).toLowerCase()+"/"+part;
+  assert.equal(b.source_route,"docs/"+route+".md","THCS SGK route");
+  const f=path.join(site,route,"index.html");assert.deepEqual(payload(runtime(f,"utf8"),"slm-sgk-public-bank"),b,route);expected.add(path.resolve(f));
+ }
  const walk=d=>{for(const f of fs.readdirSync(d,{withFileTypes:true})){const p=path.join(d,f.name);if(f.isDirectory())walk(p);else if(f.isFile()&&f.name.endsWith(".html")&&runtime(p,"utf8").includes('id="slm-sgk-public-bank"'))assert(expected.has(path.resolve(p)),"unexpected public bank "+p)}};
  walk(site);
  for(const [cd,b] of inv.topics)for(const part of ["kien-thuc","luyen-tap","tu-kiem-tra"]){const f=path.join(site,"thpt-preview/chuyen-de",cd,part,"index.html"),html=runtime(f,"utf8");assert.deepEqual(payload(html,cd==="cd01"?"slm-cd01-public-bank":"slm-topic-public-bank"),b,cd+" "+part)}
@@ -168,11 +179,50 @@ function selectedRoutes(current,previous){
  for(const route of previous.keys())assert(current.has(route),"previously released route removed "+route);
  return result;
 }
+// Full regression uses actual canonical routes, not historic batch fixtures.
+// Coverage is split by grade/viewport without changing the source contract.
+function currentRoutes(current,previous,grade=null){
+ assert(grade===null||[10,11,12].includes(grade),"Invalid current QA grade");
+ for(const route of previous.keys())assert(current.has(route),"previously released route removed "+route);
+ const selected=new Map([...current].filter(([,b])=>grade===null||b.grade===grade).map(([route,b])=>[route,{b,affected:false,known:rows(b).some(p=>special.has(p.item_id))}]));
+ assert(selected.size>0,"Empty current product scope");
+ return selected;
+}
+function practiceGroups(ps,grade){
+ const groups=new Map();
+ for(const p of ps){const g=p.collection.replace(/:APPLICATION$/,":PRACTICE")+(grade===12&&p.optional?":OPTIONAL":"");if(!groups.has(g))groups.set(g,[]);groups.get(g).push(p)}
+ for(const items of groups.values())items.sort((a,b)=>Number(a.collection.endsWith(":APPLICATION"))-Number(b.collection.endsWith(":APPLICATION"))||a.order-b.order);
+ return groups;
+}
+function currentCases(items,width,allPhone=false){
+ assert(items.length>0,"Empty canonical UI group");
+ assert([390,820,1440].includes(width),"Unsupported current QA width");
+ return width===390&&allPhone?items:items.filter((p,i)=>i===0||special.has(p.item_id));
+}
+function currentCoverageSelfTest(){
+ const p=(item_id,collection,order,optional=false)=>({item_id,collection,order,optional});
+ const make=(grade,chapter,source_route,ps)=>({grade,chapter,source_route,placements:Object.fromEntries([...new Set(ps.map(x=>x.collection))].map(c=>[c,ps.filter(x=>x.collection===c)]))});
+ const core="SGK:G11:CHI:B01:CORE",practice="SGK:G11:CHI:B01:PRACTICE",application="SGK:G11:CHI:B01:APPLICATION";
+ const ps=[p("a",core,1),p("b",core,2),p("c",practice,1),p("d",application,1)];
+ const m=new Map([["/a/",make(11,"CHI","docs/thpt-preview/sgk/lop-11/chuong-i/luyen-tap.md",ps)],["/b/",make(12,"CHI","docs/thpt-preview/sgk/lop-12/chuong-i/tu-kiem-tra-chuong.md",[p("e","SGK:G12:CHI:SELF_CHECK",1)])]]);
+ assert.equal(currentRoutes(m,m).size,2);assert.equal(currentRoutes(m,m,11).size,1);
+ assert.throws(()=>currentRoutes(m,m,9));assert.throws(()=>currentRoutes(new Map(),m));assert.throws(()=>currentRoutes(m,m,10));
+ assert.deepEqual([...practiceGroups(ps,11).values()].map(x=>x.map(q=>q.item_id)),[["a","b"],["c","d"]]);
+ assert.deepEqual(currentCases(ps,390,true),ps);assert.deepEqual(currentCases(ps,820,true),[ps[0]]);assert.deepEqual(currentCases(ps,390,false),[ps[0]]);
+ assert.throws(()=>currentCases([],390));assert.throws(()=>currentCases(ps,320));
+ console.log("PASS current product coverage: all canonical routes, G11 all phone practice items, each role, missing route and invalid scope rejected");
+}
 async function browser(dir,baselineDir,engine,parity=false){
- const {sgk,topics}=projections(dir),previous=projections(baselineDir).sgk,supplement=parity==="supplement",selected=parity?new Map([...sgk].filter(([,b])=>supplement?family(b).includes("SUPPLEMENT")&&family(b).endsWith(":PRACTICE"):family(b)==="G12:PRACTICE").map(([route,b])=>[route,{b,affected:false,known:false}])):selectedRoutes(sgk,previous),base="http://127.0.0.1:8765",pw=require("playwright"),browser=await pw[engine].launch({headless:true});
+ const full=parity==="current-full",grade=full&&process.env.SLM_CURRENT_GRADE?Number(process.env.SLM_CURRENT_GRADE):null;
+ if(full)parity=false;
+ const {sgk,topics}=projections(dir),previous=projections(baselineDir).sgk,supplement=parity==="supplement",selected=full?currentRoutes(sgk,previous,grade):parity?new Map([...sgk].filter(([,b])=>supplement?family(b).includes("SUPPLEMENT")&&family(b).endsWith(":PRACTICE"):family(b)==="G12:PRACTICE").map(([route,b])=>[route,{b,affected:false,known:false}])):selectedRoutes(sgk,previous),base="http://127.0.0.1:8765",pw=require("playwright"),browser=await pw[engine].launch({headless:true});
  if(parity&&parity!=="r05")assert.equal(selected.size,supplement?4:6,supplement?"all four G11/G12 supplement practice routes":"all six G12 chapter practice routes");
  const selector=id=>'[data-thpt-canonical-item="'+id+'"]';
- try{for(const width of parity==="r05"?(engine==="chromium"?[820,390]:[820,1440]):[390,820,1440]){
+ const visited=new Set(),practiceVisits=new Set();
+ const widths=full&&process.env.SLM_CURRENT_WIDTH?[Number(process.env.SLM_CURRENT_WIDTH)]:[390,820,1440];
+ assert(widths.every(w=>[390,820,1440].includes(w)),"Invalid QA viewport");
+ if(full)console.log("CURRENT_PRODUCT_PLAN "+JSON.stringify({grade:grade??"ALL",routes:selected.size,widths}));
+ try{for(const width of parity==="r05"?(engine==="chromium"?[820,390]:[820,1440]):widths){
   let ctx,page,expectedStorage;const errors=[];
   const newPage=async()=>{page=await ctx.newPage();page.on("pageerror",e=>errors.push(e.message));page.on("console",m=>{if(m.type()==="error"&&/HOLD|GOLDEN_RUNTIME|G12 EXP RELEASE|G12 YEAR_END RELEASE/.test(m.text()))errors.push(m.text())})};
   const newContext=async storageState=>{
@@ -243,7 +293,9 @@ async function browser(dir,baselineDir,engine,parity=false){
    for(const p of ps){if(p.item_id===optional?.item_id&&skipOptional)continue;const q=b.items[p.item_id];await nav.nth(ids.indexOf(p.item_id)).click();const card=shell.locator(selector(p.item_id));await verify(card,q);assert.equal(await card.locator("details,[data-cd01-bank-review]").count(),0);const correct=p!==ps[0],answer=correct?q.interaction.correct_option_ids:wrong(q);await choose(card,answer);expected.push({id:q.item_id,version:q.content_version,correct,assisted:false,selected:ordered(answer)});assert.equal(await raw(),before)}
    if(year||chi){await final.click();assert.equal(await raw(),before);for(const id of (chi?b.retained_written.map(q=>q.item_id):ids.filter(id=>id.includes("-W")))){await nav.nth(ids.indexOf(id)).click();const card=shell.locator(chi?selector(id):'[data-g12-ye-item="'+id+'"]');assert.equal(await card.locator("[data-cd01-bank-review],.g12-ye-reveal").count(),0);await card.locator("textarea").fill("Tự giải để đối chiếu.");assert.equal(await raw(),before)}}
    await final.click();await shell.locator("[data-cd01-bank-review]").first().waitFor({state:year?"attached":"visible",timeout:3000}).catch(async()=>{await nav.nth(ids.indexOf(ps[0].item_id)).click();await shell.locator("[data-cd01-bank-review]").waitFor({state:"visible"})});await receipt(before,expected);
-   for(const p of [ps[0],ps.at(-1)]){await nav.nth(ids.indexOf(p.item_id)).click();await visible(shell.locator(selector(p.item_id)),p.item_id+" submitted");assert.equal(await shell.locator("[data-cd01-bank-review]").count(),1)}
+   const post=full&&width===390?ps:[ps[0],ps.at(-1)],submitted=await raw();
+   for(const p of post){await nav.nth(ids.indexOf(p.item_id)).click();await visible(shell.locator(selector(p.item_id)),p.item_id+" submitted");assert.equal(await shell.locator("[data-cd01-bank-review]").count(),1)}
+   if(full){assert.equal(await raw(),submitted,"review navigation must not write evidence");assert.equal(await page.locator("[data-floating-ai]").count(),0,"AI Tutor must not appear after Final Submit");}
    if(chi){const saved=await raw();for(const q of b.retained_written){await nav.nth(ids.indexOf(q.item_id)).click();const card=shell.locator(selector(q.item_id));assert(await card.locator("textarea").isDisabled());assert((await card.locator("[data-cd01-bank-review]").innerText()).includes("Tiêu chí tự đối chiếu"));assert.equal(await card.locator("[data-cd01-bank-review]").getAttribute("data-sgk-written-version"),q.content_version);await visible(card,q.item_id+" retained Written");assert.equal(await raw(),saved)}}
    if(optional){const saved=await raw();await nav.nth(ids.indexOf(optional.item_id)).click();assert.equal(await shell.locator("[data-cd01-bank-review]").count(),1);if(skipOptional)assert((await shell.innerText()).includes("không tính điểm"));assert.equal(await raw(),saved)}
    if(year){const saved=await raw();for(const id of ids.filter(id=>id.includes("-W"))){await nav.nth(ids.indexOf(id)).click();const card=shell.locator('[data-g12-ye-item="'+id+'"]');assert(await card.locator("textarea").isDisabled());await card.getByRole("heading",{name:"Rubric tự đối chiếu /5",exact:true}).waitFor({state:"visible"});assert.equal(await card.locator(".g12-ye-reveal").getAttribute("data-sgk-written-version"),b.written_records[id].content_version);await visible(card,id+" END Written");assert.equal(await raw(),saved)}console.log(new Date().toISOString()+" PASS YEAR END retained Written "+engine+" "+width)}
@@ -316,8 +368,8 @@ async function browser(dir,baselineDir,engine,parity=false){
   // Run the changed YEAR renderer first, including the 16 retained Written records.
   for(const [route,{b,affected,known}] of [...selected].sort((a,b)=>Number(b[1].b.chapter==="SUPPLEMENT_YEAR")-Number(a[1].b.chapter==="SUPPLEMENT_YEAR"))){
    await recycleWebKit();
-   const kind=family(b),ps=rows(b),representatives=affected&&width===820?ps:ps.filter((p,i)=>i===0||special.has(p.item_id));
-   if(kind.endsWith(":END")){await end(route,b);assert.deepEqual(errors,[],route);console.log(new Date().toISOString()+" PASS PRODUCT UI "+engine+" "+width+" "+route);continue}
+   const kind=family(b),ps=rows(b),representatives=full?currentCases(ps,width):affected&&width===820?ps:ps.filter((p,i)=>i===0||special.has(p.item_id));
+   if(kind.endsWith(":END")){await end(route,b);assert.deepEqual(errors,[],route);visited.add(width+" "+route);console.log(new Date().toISOString()+" PASS PRODUCT UI "+engine+" "+width+" "+route);continue}
    if(b.grade===11&&kind.includes("SUPPLEMENT")){
     await sgkReady(route,b);
     for(const [collection,group] of Object.entries(b.placements)){
@@ -364,17 +416,16 @@ async function browser(dir,baselineDir,engine,parity=false){
     await dlg.locator(".g12-xp-close").click();
    }else if(kind.endsWith(":PRACTICE")){
     await sgkReady(route,b);
-    const groups=new Map();
-    for(const p of ps){const g=p.collection.replace(/:APPLICATION$/,":PRACTICE")+(b.grade===12&&p.optional?":OPTIONAL":"");if(!groups.has(g))groups.set(g,[]);groups.get(g).push(p)}
+    const groups=practiceGroups(ps,b.grade);
     for(const [group,items] of groups){
-     items.sort((a,b)=>Number(a.collection.endsWith(":APPLICATION"))-Number(b.collection.endsWith(":APPLICATION"))||a.order-b.order);
-     const chosen=parity?items.slice(0,1):items.filter(p=>representatives.includes(p));if(!chosen.length)continue;
+     const chosen=full?currentCases(items,width,b.grade===11):parity?items.slice(0,1):items.filter(p=>representatives.includes(p));if(!chosen.length)continue;
      const [,lesson,role]=group.match(/:B(\d{2}):(CORE|PRACTICE)/),grade=b.grade;
      const button=grade===12?'[data-g12-golden-open="b'+lesson+'-'+(group.endsWith(":OPTIONAL")?"optional":role.toLowerCase())+'"]':'[data-thpt-open-quiz="'+(grade===11?"g11-":"")+"b"+Number(lesson)+"-"+role.toLowerCase()+'"]';
      await page.locator(button).click();const dlg=page.locator("dialog.thpt-r4-practice-dialog[open]"),nav=dlg.locator(".thpt-r4-modal-question-nav button");await dlg.waitFor({state:"visible"});if(grade!==12||parity)assert.deepEqual(await style(dlg),goldenStyle,"same accepted Topic Golden controls "+route+" "+group+" "+width);if(parity){assert.equal(await dlg.locator("[data-thpt-modal-close]").count(),1,"shared close control");assert.equal(await dlg.locator(".topic-w1-stem-label").count(),1,"shared stem label")}
      // The UI includes retained Written in G12; the canonical interactive order is tested, not a guessed total.
      for(const p of chosen){await nav.nth(items.indexOf(p)).click();const card=dlg.locator(selector(p.item_id));await doPractice(card,b.items[p.item_id]);const saved=await raw();assert((await card.locator(".thpt-r4-remediation-link").first().getAttribute("href")).length);assert.equal(await raw(),saved)}
      const stored=await raw();await page.keyboard.press("Escape");await dlg.waitFor({state:"hidden"});assert.equal(await raw(),stored);
+     if(full)for(const p of chosen)practiceVisits.add(width+" "+route+" "+group+" "+p.item_id);
     }
     if(b.grade===12){const q=Object.values(b.written_records)[0];await sgkReady(route+"?item="+encodeURIComponent(q.item_id),b);const card=page.locator("dialog[open] "+selector(q.item_id));await card.waitFor({state:"visible"});assert.equal(await card.locator("h3[data-sgk-written-version]").getAttribute("data-sgk-written-version"),q.content_version);const saved=await raw();await card.locator("textarea").fill("Tự giải để đối chiếu.");await card.locator(".thpt-r4-formative-submit").click();const review=card.locator(".thpt-g12-golden-solution [data-sgk-written-version]");await review.waitFor({state:"visible"});assert.equal(await review.getAttribute("data-sgk-written-version"),q.content_version);assert(/rubric/i.test(await review.innerText()));assert.equal(await raw(),saved);await page.keyboard.press("Escape")}
    }else{
@@ -382,11 +433,18 @@ async function browser(dir,baselineDir,engine,parity=false){
     if(b.grade===10&&rows(b).some(p=>p.preserve_intervening_knowledge)){for(const file of ["THPT_G10_CHVII_ELLIPSE_TRANSFER_D5_R00.svg","THPT_G10_CHVII_HYPERBOLA_TRANSFER_D5_R00.svg"]){const figure=page.locator('figure img[src$="'+file+'"]');assert.equal(await figure.count(),1,"preserve teaching figure");}const headings=await page.locator(".md-content__inner h4").allTextContents();for(const title of ["Minh họa có lời giải — Tính chiều cao tại vị trí tính từ chân mái","Minh họa có lời giải — Khi biết trạm nào đến trước"])assert(headings.some(h=>h.includes(title)),"preserve independent worked example "+title)}
     for(const p of representatives){const q=b.items[p.item_id],card=page.locator(selector(p.item_id));if(kind.endsWith(":FIRST_TRY")&&!await card.isVisible()){const targets=await card.evaluate(n=>{const result=[];for(let block=n.closest(".tabbed-block");block;block=block.parentElement?.closest(".tabbed-block")){const set=block.parentElement.parentElement,index=[...block.parentElement.children].indexOf(block),labels=set.querySelector(":scope > .tabbed-labels");const label=labels?.children[index];if(!label?.htmlFor)throw Error("Missing knowledge tab boundary");result.unshift(label.htmlFor)}return result});for(const id of targets)await page.locator('label[for="'+id+'"]').click()}if(q.exercise_type==="WRITTEN"){await doWritten(card,q);const link=await card.locator(".thpt-r4-remediation-link").first().getAttribute("href");if(p.remediation_lesson)assert(link.endsWith("/bai-"+p.remediation_lesson+"/"),p.item_id+" Written D6");if(b.grade===11)assert(link.includes("/sgk/lop-11/"),p.item_id+" G11 Written D6")}else{const review=await doPractice(card,q),targets=p.candidate_use?.related_practice_item_ids||[];if(targets.length){assert.deepEqual(await review.locator("[data-cd01-d6-target]").evaluateAll(ns=>ns.map(n=>n.dataset.cd01D6Target)),targets);const links=await review.locator("[data-cd01-d6-target]").evaluateAll(ns=>ns.map(n=>n.getAttribute("href")));assert.deepEqual(links,targets.map((id,i)=>{const targetChapter=p.candidate_use.practice_collections[i].split(":")[2];return (targetChapter===b.chapter?"../luyen-tap/":"../../chuong-"+targetChapter.slice(2).toLowerCase()+"/luyen-tap/")+"?item="+encodeURIComponent(id)}));if(b.grade!==10||["CHI","CHII"].includes(b.chapter)||p===representatives[0]){const before=await raw();await review.locator("[data-cd01-d6-target]").first().click();await page.locator("dialog[open] "+selector(targets[0])).waitFor({state:"visible"});assert.equal(await raw(),before);await sgkReady(route,b)}}}}
    }
-   assert.deepEqual(errors,[],route);console.log(new Date().toISOString()+" PASS PRODUCT UI "+engine+" "+width+" "+route);
+   assert.deepEqual(errors,[],route);visited.add(width+" "+route);console.log(new Date().toISOString()+" PASS PRODUCT UI "+engine+" "+width+" "+route);
   }
   assert.deepEqual(errors,[],page.url());await ctx.close();
  }
  }finally{await browser.close()}
+ if(full){
+  const expected=widths.flatMap(w=>[...selected.keys()].map(r=>w+" "+r));
+  assert.deepEqual(ordered([...visited]),ordered(expected),"Full current route/viewport evidence incomplete");
+  const expectedPractice=widths.flatMap(w=>[...selected].flatMap(([route,{b}])=>family(b).endsWith(":PRACTICE")&&!family(b).includes("SUPPLEMENT")?[...practiceGroups(rows(b),b.grade)].flatMap(([group,items])=>currentCases(items,w,b.grade===11).map(p=>w+" "+route+" "+group+" "+p.item_id)):[]));
+  assert.deepEqual(ordered([...practiceVisits]),ordered(expectedPractice),"Full current practice item/role evidence incomplete");
+  console.log("PASS CURRENT_PRODUCT_ROUTES "+engine+" "+JSON.stringify({grade:grade??"ALL",routes:selected.size,routeViews:visited.size,practiceCases:practiceVisits.size,widths}));return;
+ }
  console.log(supplement?"PASS SGK SUPPLEMENT GOLDEN GEOMETRY "+engine+" selected="+selected.size+"; four supplement practice routes, scoring, Written":parity?"PASS G12 GOLDEN UI PARITY "+engine+" selected="+selected.size+"; six chapters and shared controls, scoring, Written": "PASS PRODUCT BROWSER "+engine+" selected="+selected.size+"; all changed projections plus representative existing families and known regressions");
 }
 
@@ -458,10 +516,12 @@ async function canonicalBoundaryBrowser(engine){
  }finally{await ctx.close();await browser.close()}
 }
 
-module.exports={BASELINE,BASE,acceptsPaths,proveScope,selectedRoutes,family};
+module.exports={BASELINE,BASE,acceptsPaths,proveScope,selectedRoutes,family,currentRoutes,practiceGroups,currentCases};
 if(require.main===module){
  const [mode,dir,arg,engine]=process.argv.slice(2);
- if(mode==="generate"||mode==="build")releaseProfile(mode,dir);
+ if(mode==="self-test-current-coverage")currentCoverageSelfTest();
+ else if(mode==="current-full")browser(dir,arg,engine,"current-full").catch(e=>{console.error(e.stack||e);process.exitCode=1});
+ else if(mode==="generate"||mode==="build")releaseProfile(mode,dir);
  else if(mode==="canonical-boundary")canonicalBoundaryBrowser(dir).catch(e=>{console.error(e.stack||e);process.exitCode=1});
  else if(mode==="contract")contract(dir);
  else if(mode==="assembled")assemble(dir,arg);

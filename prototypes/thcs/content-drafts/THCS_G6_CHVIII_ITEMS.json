@@ -1,0 +1,1440 @@
+[
+  {
+    "item_id": "THCS-G6-CHVIII-B32-C01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Qua hai điểm phân biệt P và Q có bao nhiêu đường thẳng?",
+    "options": [
+      {
+        "id": "A",
+        "text": "0"
+      },
+      {
+        "id": "B",
+        "text": "1"
+      },
+      {
+        "id": "C",
+        "text": "2"
+      },
+      {
+        "id": "D",
+        "text": "Vô số"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Đặt thước qua cả hai chấm."
+    ],
+    "worked_solution": "Chỉ có đúng một đường thẳng qua hai điểm phân biệt.",
+    "skill_ids": [
+      "diem-thuoc-duong"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHVIII_B32_CANONICAL.md",
+      "blob": "87d9a4a3d7046aef53ce4c6074cf69dccd35b703",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHVIII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 32, mục 2.2; làm lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHVIII-B32-C02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Hai đường thẳng phân biệt trong mặt phẳng không có điểm chung. Chúng có quan hệ nào?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Trùng nhau"
+      },
+      {
+        "id": "B",
+        "text": "Cắt nhau"
+      },
+      {
+        "id": "C",
+        "text": "Song song"
+      },
+      {
+        "id": "D",
+        "text": "Có hai giao điểm"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Xét số điểm chung của hai đường."
+    ],
+    "worked_solution": "Hai đường phân biệt không có điểm chung là hai đường song song.",
+    "skill_ids": [
+      "diem-thuoc-duong"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHVIII_B32_CANONICAL.md",
+      "blob": "87d9a4a3d7046aef53ce4c6074cf69dccd35b703",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHVIII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 32, mục 2.3; làm lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHVIII-B32-P01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Ba điểm A, B, C phân biệt cùng thuộc đường thẳng m. Chọn tất cả khẳng định đúng.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Đường AB trùng đường AC."
+      },
+      {
+        "id": "B",
+        "text": "Đường BC trùng m."
+      },
+      {
+        "id": "C",
+        "text": "A, B, C không thẳng hàng."
+      },
+      {
+        "id": "D",
+        "text": "Có ba đường thẳng phân biệt qua từng cặp."
+      }
+    ],
+    "answer_key": "A,B",
+    "hints": [
+      "Qua mỗi cặp chỉ có một đường, và cả ba thuộc m."
+    ],
+    "worked_solution": "AB, AC, BC đều là m. Do đó A, B đúng; ba điểm thẳng hàng.",
+    "skill_ids": [
+      "diem-thuoc-duong"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHVIII_B32_CANONICAL.md",
+      "blob": "87d9a4a3d7046aef53ce4c6074cf69dccd35b703",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHVIII"
+    },
+    "interaction": {
+      "type": "MULTIPLE_CHOICE",
+      "correct_option_ids": [
+        "A",
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 32, mục 2.2; làm lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHVIII-B32-P02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Hai đường thẳng phân biệt a và b có giao điểm M. Điểm N khác M thuộc a. Điều nào chắc chắn đúng?",
+    "options": [
+      {
+        "id": "A",
+        "text": "\\(N\\in b\\)"
+      },
+      {
+        "id": "B",
+        "text": "\\(M\\notin a\\)"
+      },
+      {
+        "id": "C",
+        "text": "\\(N\\notin b\\)"
+      },
+      {
+        "id": "D",
+        "text": "a và b song song"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Hai đường phân biệt cắt nhau chỉ có một điểm chung."
+    ],
+    "worked_solution": "Nếu N thuộc b thì a, b có hai điểm chung M, N, trái với tính duy nhất của đường thẳng qua hai điểm.",
+    "skill_ids": [
+      "diem-thuoc-duong"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHVIII_B32_CANONICAL.md",
+      "blob": "87d9a4a3d7046aef53ce4c6074cf69dccd35b703",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHVIII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 32, mục 2.3; làm lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHVIII-B32-W01",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Trên giấy, chọn ba điểm A, B, C không thẳng hàng. Vẽ các đường qua từng cặp. (a) Kể tên các đường phân biệt. (b) Chỉ ra giao điểm của từng cặp đường. (c) Giải thích vì sao không có hai đường nào trong ba đường song song.",
+    "answer_key": "Ba đường AB, AC, BC; giao điểm lần lượt A, B, C.",
+    "worked_solution": "Đặt thước qua AB, AC, BC, kéo dài nét. AB và AC gặp tại A; AB và BC gặp tại B; AC và BC gặp tại C. Vì ba điểm không thẳng hàng, ba đường phân biệt. Mỗi cặp đều có điểm chung nên cắt nhau, không song song.",
+    "rubric": [
+      {
+        "criterion": "Chọn ba điểm không thẳng hàng.",
+        "points": 1
+      },
+      {
+        "criterion": "Vẽ và gọi đúng ba đường phân biệt.",
+        "points": 1
+      },
+      {
+        "criterion": "Chỉ đúng ba giao điểm.",
+        "points": 1
+      },
+      {
+        "criterion": "Giải thích dựa vào điểm chung.",
+        "points": 1
+      }
+    ],
+    "rubric_total": 4,
+    "skill_ids": [
+      "diem-thuoc-duong"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHVIII_B32_CANONICAL.md",
+      "blob": "87d9a4a3d7046aef53ce4c6074cf69dccd35b703",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHVIII"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 32; chấp nhận cách giải/dựng khác đúng; rubric chỉ tự đối chiếu."
+  },
+  {
+    "item_id": "THCS-G6-CHVIII-B33-C01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Ba điểm E, F, G phân biệt thẳng hàng theo thứ tự E–F–G. Khẳng định nào đúng?",
+    "options": [
+      {
+        "id": "A",
+        "text": "E nằm giữa F, G."
+      },
+      {
+        "id": "B",
+        "text": "G nằm giữa E, F."
+      },
+      {
+        "id": "C",
+        "text": "F nằm giữa E, G."
+      },
+      {
+        "id": "D",
+        "text": "Không có điểm nằm giữa."
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Đọc thứ tự các điểm trên đường."
+    ],
+    "worked_solution": "F ở giữa E và G, E và G ở hai phía của F.",
+    "skill_ids": [
+      "diem-nam-giua"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHVIII_B33_CANONICAL.md",
+      "blob": "8f2e44452a57a380bf40b58d32d38cf217c6deab",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHVIII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 33, mục 2.1; làm lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHVIII-B33-P01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Trên đường thẳng có thứ tự A–B–C–D. Hai tia nào trùng nhau?",
+    "options": [
+      {
+        "id": "A",
+        "text": "BA và BC"
+      },
+      {
+        "id": "B",
+        "text": "AB và BA"
+      },
+      {
+        "id": "C",
+        "text": "CB và CD"
+      },
+      {
+        "id": "D",
+        "text": "BC và BD"
+      }
+    ],
+    "answer_key": "D",
+    "hints": [
+      "Hai tia trùng nhau phải cùng gốc, cùng hướng."
+    ],
+    "worked_solution": "BC và BD có gốc B và cùng hướng về C, D. Các cặp khác ngược hướng hoặc khác gốc.",
+    "skill_ids": [
+      "tia"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHVIII_B33_CANONICAL.md",
+      "blob": "8f2e44452a57a380bf40b58d32d38cf217c6deab",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHVIII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "D"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 33, mục 2.2; làm lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHVIII-B33-P02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "M nằm giữa P và Q. Cặp tia nào đối nhau?",
+    "options": [
+      {
+        "id": "A",
+        "text": "MP và MQ"
+      },
+      {
+        "id": "B",
+        "text": "PM và PQ"
+      },
+      {
+        "id": "C",
+        "text": "QM và QP"
+      },
+      {
+        "id": "D",
+        "text": "PM và QM"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "Hai tia phải chung gốc M và hướng ngược nhau."
+    ],
+    "worked_solution": "MP và MQ đối nhau vì M nằm giữa P, Q. PM và PQ trùng nhau; QM và QP trùng nhau; PM và QM khác gốc.",
+    "skill_ids": [
+      "tia-doi"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHVIII_B33_CANONICAL.md",
+      "blob": "8f2e44452a57a380bf40b58d32d38cf217c6deab",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHVIII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 33, mục 2.2; làm lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHVIII-B33-P03",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "A và B thuộc hai phía khác nhau đối với O trên cùng đường thẳng. Điểm nào nằm giữa hai điểm kia?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A"
+      },
+      {
+        "id": "B",
+        "text": "B"
+      },
+      {
+        "id": "C",
+        "text": "O"
+      },
+      {
+        "id": "D",
+        "text": "Không xác định được"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Hai phía khác nhau nghĩa là O phân cách A và B."
+    ],
+    "worked_solution": "Vì A và B nằm khác phía đối với O trên đường thẳng, O nằm giữa A và B.",
+    "skill_ids": [
+      "diem-nam-giua"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHVIII_B33_CANONICAL.md",
+      "blob": "8f2e44452a57a380bf40b58d32d38cf217c6deab",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHVIII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 33, mục 2.1; làm lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHVIII-B34-C01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Đoạn thẳng AB gồm những điểm nào?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Chỉ A và B."
+      },
+      {
+        "id": "B",
+        "text": "A, B và mọi điểm nằm giữa A, B."
+      },
+      {
+        "id": "C",
+        "text": "Mọi điểm trên đường thẳng AB."
+      },
+      {
+        "id": "D",
+        "text": "Mọi điểm của tia AB."
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Đoạn thẳng hữu hạn và chứa hai đầu."
+    ],
+    "worked_solution": "Đoạn AB gồm hai đầu mút và tất cả điểm giữa chúng.",
+    "skill_ids": [
+      "doan-thang-do-dai"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHVIII_B34_CANONICAL.md",
+      "blob": "38b6d644bb56c3435bced3b9bd1a92001bc89576",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHVIII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 34, mục 2.1; làm lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHVIII-B34-P01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Đo một đoạn thẳng, hai đầu mút ở các vạch 2,4 cm và 9,1 cm. Độ dài đoạn là bao nhiêu?",
+    "options": [
+      {
+        "id": "A",
+        "text": "11,5 cm"
+      },
+      {
+        "id": "B",
+        "text": "9,1 cm"
+      },
+      {
+        "id": "C",
+        "text": "6,7 cm"
+      },
+      {
+        "id": "D",
+        "text": "7,7 cm"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Lấy số chỉ lớn trừ số chỉ nhỏ."
+    ],
+    "worked_solution": "9,1 − 2,4 = 6,7 cm.",
+    "skill_ids": [
+      "doan-thang-do-dai"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHVIII_B34_CANONICAL.md",
+      "blob": "38b6d644bb56c3435bced3b9bd1a92001bc89576",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHVIII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 34, mục 2.1; làm lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHVIII-B34-P02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Ba điểm phân biệt A, B, C có AB = 9 cm, BC = 4 cm, AC = 5 cm. Điểm nào nằm giữa?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A"
+      },
+      {
+        "id": "B",
+        "text": "B"
+      },
+      {
+        "id": "C",
+        "text": "C"
+      },
+      {
+        "id": "D",
+        "text": "Không có điểm nào"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Tìm hai độ dài có tổng bằng độ dài thứ ba."
+    ],
+    "worked_solution": "AC + CB = 5 + 4 = 9 = AB, nên C nằm giữa A, B.",
+    "skill_ids": [
+      "doan-thang-do-dai"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHVIII_B34_CANONICAL.md",
+      "blob": "38b6d644bb56c3435bced3b9bd1a92001bc89576",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHVIII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 34, mục 2.2; làm lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHVIII-B34-P03",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Chọn tất cả đoạn dài hơn đoạn 5,8 cm.",
+    "options": [
+      {
+        "id": "A",
+        "text": "57 mm"
+      },
+      {
+        "id": "B",
+        "text": "59 mm"
+      },
+      {
+        "id": "C",
+        "text": "0,6 dm"
+      },
+      {
+        "id": "D",
+        "text": "5,8 cm"
+      }
+    ],
+    "answer_key": "B,C",
+    "hints": [
+      "Đổi về milimét."
+    ],
+    "worked_solution": "5,8 cm = 58 mm; 59 mm và 0,6 dm = 60 mm lớn hơn 58 mm.",
+    "skill_ids": [
+      "doan-thang-do-dai"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHVIII_B34_CANONICAL.md",
+      "blob": "38b6d644bb56c3435bced3b9bd1a92001bc89576",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHVIII"
+    },
+    "interaction": {
+      "type": "MULTIPLE_CHOICE",
+      "correct_option_ids": [
+        "B",
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 34, mục 2.1; làm lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHVIII-B34-W01",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Vẽ đoạn AB dài 9 cm. Lấy M trên đoạn AB sao cho AM = 3,5 cm, rồi lấy N nằm giữa M và B sao cho MN = 2 cm. (a) Tính MB, NB. (b) Tính AN. (c) Kiểm bằng tổng AN + NB.",
+    "answer_key": "MB = 5,5 cm; NB = 3,5 cm; AN = 5,5 cm.",
+    "worked_solution": "Vì M nằm giữa A, B, MB = 9 − 3,5 = 5,5 cm. N nằm giữa M, B, NB = 5,5 − 2 = 3,5 cm. M nằm giữa A, N nên AN = 3,5 + 2 = 5,5 cm. AN + NB = 5,5 + 3,5 = 9 cm, đúng AB.",
+    "rubric": [
+      {
+        "criterion": "Vẽ đúng thứ tự A–M–N–B và kích thước.",
+        "points": 1
+      },
+      {
+        "criterion": "Tính đúng MB, NB có nêu quan hệ vị trí.",
+        "points": 1
+      },
+      {
+        "criterion": "Tính đúng AN.",
+        "points": 1
+      },
+      {
+        "criterion": "Kiểm tổng bằng AB.",
+        "points": 1
+      }
+    ],
+    "rubric_total": 4,
+    "skill_ids": [
+      "doan-thang-do-dai"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHVIII_B34_CANONICAL.md",
+      "blob": "38b6d644bb56c3435bced3b9bd1a92001bc89576",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHVIII"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 34; chấp nhận cách giải/dựng khác đúng; rubric chỉ tự đối chiếu."
+  },
+  {
+    "item_id": "THCS-G6-CHVIII-B35-C01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "I là trung điểm đoạn CD dài 13 cm. Độ dài CI là bao nhiêu?",
+    "options": [
+      {
+        "id": "A",
+        "text": "13 cm"
+      },
+      {
+        "id": "B",
+        "text": "26 cm"
+      },
+      {
+        "id": "C",
+        "text": "6,5 cm"
+      },
+      {
+        "id": "D",
+        "text": "6 cm"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Trung điểm chia đoạn thành hai nửa bằng nhau."
+    ],
+    "worked_solution": "CI = CD : 2 = 6,5 cm.",
+    "skill_ids": [
+      "trung-diem"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHVIII_B35_CANONICAL.md",
+      "blob": "50b07d07f22364aad29b6a6813d61e1f08c65965",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHVIII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 35, mục 2.1; làm lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHVIII-B35-C02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "M nằm giữa A và B, AM = 3 cm, MB = 5 cm. M có là trung điểm không?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Có vì M nằm giữa."
+      },
+      {
+        "id": "B",
+        "text": "Không vì AM khác MB."
+      },
+      {
+        "id": "C",
+        "text": "Có vì AM + MB = AB."
+      },
+      {
+        "id": "D",
+        "text": "Không vì đoạn AB không đo được."
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Cần cả nằm giữa và cách đều."
+    ],
+    "worked_solution": "M nằm giữa nhưng 3 khác 5 nên không phải trung điểm.",
+    "skill_ids": [
+      "trung-diem"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHVIII_B35_CANONICAL.md",
+      "blob": "50b07d07f22364aad29b6a6813d61e1f08c65965",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHVIII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 35, mục 2.1; làm lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHVIII-B35-P01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "P cách A và B đều 4 cm nhưng không thuộc đường AB. Khẳng định nào đúng?",
+    "options": [
+      {
+        "id": "A",
+        "text": "P là trung điểm AB."
+      },
+      {
+        "id": "B",
+        "text": "P nằm giữa A, B."
+      },
+      {
+        "id": "C",
+        "text": "AB chắc chắn bằng 8 cm."
+      },
+      {
+        "id": "D",
+        "text": "P không phải trung điểm AB."
+      }
+    ],
+    "answer_key": "D",
+    "hints": [
+      "Cách đều không thay thế điều kiện nằm giữa."
+    ],
+    "worked_solution": "P không thuộc đường AB nên không nằm giữa A, B, không là trung điểm.",
+    "skill_ids": [
+      "trung-diem"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHVIII_B35_CANONICAL.md",
+      "blob": "50b07d07f22364aad29b6a6813d61e1f08c65965",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHVIII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "D"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 35, mục 2.1; làm lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHVIII-B35-P02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Đoạn EF dài 18 cm, I là trung điểm EF, K là trung điểm EI. Tính KF.",
+    "options": [
+      {
+        "id": "A",
+        "text": "4,5 cm"
+      },
+      {
+        "id": "B",
+        "text": "9 cm"
+      },
+      {
+        "id": "C",
+        "text": "13,5 cm"
+      },
+      {
+        "id": "D",
+        "text": "18 cm"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Tính EI rồi EK; K nằm giữa E, F."
+    ],
+    "worked_solution": "EI = 9 cm, EK = 4,5 cm, KF = 18 − 4,5 = 13,5 cm.",
+    "skill_ids": [
+      "trung-diem"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHVIII_B35_CANONICAL.md",
+      "blob": "50b07d07f22364aad29b6a6813d61e1f08c65965",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHVIII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 35, mục 2.1; làm lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHVIII-B35-W01",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Một thanh thẳng dài 1,6 m. Người thợ đánh dấu A, B ở hai đầu, M là trung điểm AB, N là trung điểm MB. (a) Vẽ sơ đồ. (b) Tính AM, MN, AN theo cm. (c) N có là trung điểm AB không? Giải thích.",
+    "answer_key": "AM = 80 cm; MN = 40 cm; AN = 120 cm. N không là trung điểm AB.",
+    "worked_solution": "1,6 m = 160 cm. M chia AB thành hai đoạn 80 cm. N chia MB thành MN = NB = 40 cm. Theo thứ tự A–M–N–B, AN = 80 + 40 = 120 cm. AN khác NB nên N không là trung điểm AB.",
+    "rubric": [
+      {
+        "criterion": "Đổi đúng 160 cm, vẽ thứ tự đúng.",
+        "points": 1
+      },
+      {
+        "criterion": "Tính AM và MN.",
+        "points": 1
+      },
+      {
+        "criterion": "Tính AN.",
+        "points": 1
+      },
+      {
+        "criterion": "Giải thích N không cách đều hai đầu.",
+        "points": 1
+      }
+    ],
+    "rubric_total": 4,
+    "skill_ids": [
+      "trung-diem"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHVIII_B35_CANONICAL.md",
+      "blob": "50b07d07f22364aad29b6a6813d61e1f08c65965",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHVIII"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 35; chấp nhận cách giải/dựng khác đúng; rubric chỉ tự đối chiếu."
+  },
+  {
+    "item_id": "THCS-G6-CHVIII-B36-C01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Góc PQR có hai cạnh nào?",
+    "options": [
+      {
+        "id": "A",
+        "text": "PQ và PR"
+      },
+      {
+        "id": "B",
+        "text": "QP và QR"
+      },
+      {
+        "id": "C",
+        "text": "RP và RQ"
+      },
+      {
+        "id": "D",
+        "text": "PQ và RQ"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Đỉnh là chữ ở giữa."
+    ],
+    "worked_solution": "Đỉnh Q, hai cạnh là tia QP và QR.",
+    "skill_ids": [
+      "khai-niem-goc"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHVIII_B36_CANONICAL.md",
+      "blob": "b7e28031bebf0fb05e715efecfed7e9a9566f38c",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHVIII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 36, mục 2.1; làm lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHVIII-B36-C02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Hai tia đối nhau OA, OB tạo thành góc nào?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Góc AOB là góc bẹt."
+      },
+      {
+        "id": "B",
+        "text": "Góc OAB là góc bẹt."
+      },
+      {
+        "id": "C",
+        "text": "Góc ABO là góc bẹt."
+      },
+      {
+        "id": "D",
+        "text": "Không tạo góc."
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "Đỉnh là gốc chung O."
+    ],
+    "worked_solution": "OA và OB đối nhau nên góc AOB là góc bẹt.",
+    "skill_ids": [
+      "khai-niem-goc"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHVIII_B36_CANONICAL.md",
+      "blob": "b7e28031bebf0fb05e715efecfed7e9a9566f38c",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHVIII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 36, mục 2.1; làm lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHVIII-B36-P01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Góc xOy không bẹt, hai cạnh phân biệt. M nằm trên tia Ox, M khác O. M có là điểm trong của góc không?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Có vì M thuộc một cạnh."
+      },
+      {
+        "id": "B",
+        "text": "Có vì M khác đỉnh."
+      },
+      {
+        "id": "C",
+        "text": "Không vì M nằm trên cạnh."
+      },
+      {
+        "id": "D",
+        "text": "Không xác định được."
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Điểm trong phải không thuộc hai cạnh."
+    ],
+    "worked_solution": "M thuộc cạnh Ox, nên không phải điểm trong.",
+    "skill_ids": [
+      "khai-niem-goc"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHVIII_B36_CANONICAL.md",
+      "blob": "b7e28031bebf0fb05e715efecfed7e9a9566f38c",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHVIII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 36, mục 2.2; làm lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHVIII-B36-P02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Từ O vẽ 4 tia OA, OB, OC, OD phân biệt. Mỗi cặp tia tạo một góc. Có bao nhiêu góc khác nhau theo cặp cạnh?",
+    "options": [
+      {
+        "id": "A",
+        "text": "4"
+      },
+      {
+        "id": "B",
+        "text": "6"
+      },
+      {
+        "id": "C",
+        "text": "8"
+      },
+      {
+        "id": "D",
+        "text": "12"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Đếm cặp AB, AC, AD rồi BC, BD, CD."
+    ],
+    "worked_solution": "Có 3 cặp chứa OA, 2 cặp mới chứa OB, 1 cặp còn lại chứa OC. Tổng 3+2+1=6.",
+    "skill_ids": [
+      "khai-niem-goc"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHVIII_B36_CANONICAL.md",
+      "blob": "b7e28031bebf0fb05e715efecfed7e9a9566f38c",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHVIII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 36, mục 2.1; làm lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHVIII-B36-W01",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Vẽ góc xOy có hai cạnh phân biệt và không bẹt. Lấy M trong góc, A trên Ox khác O, N ngoài góc và không thuộc hai cạnh. (a) Ghi tên đỉnh, cạnh. (b) Giải thích M, A, N thuộc loại vị trí nào. (c) Vẽ tia OM và kể tên ba góc tạo bởi Ox, OM, Oy.",
+    "answer_key": "Đỉnh O; cạnh Ox, Oy. M trong; A trên cạnh; N ngoài. Ba góc xOM, MOy, xOy.",
+    "worked_solution": "Vẽ hai tia cùng gốc không đối nhau. Chọn M giữa hai tia, A trên Ox và N ngoài miền. M là điểm trong vì nằm giữa hai cạnh và không thuộc cạnh; A không là điểm trong; N ngoài. Ba cặp tia cho ba góc đã nêu.",
+    "rubric": [
+      {
+        "criterion": "Vẽ đúng góc và đặt M, A, N đúng vị trí.",
+        "points": 1
+      },
+      {
+        "criterion": "Xác định đúng đỉnh và cạnh.",
+        "points": 1
+      },
+      {
+        "criterion": "Phân biệt đúng ba vị trí.",
+        "points": 1
+      },
+      {
+        "criterion": "Vẽ OM, gọi đủ ba góc.",
+        "points": 1
+      }
+    ],
+    "rubric_total": 4,
+    "skill_ids": [
+      "khai-niem-goc"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHVIII_B36_CANONICAL.md",
+      "blob": "b7e28031bebf0fb05e715efecfed7e9a9566f38c",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHVIII"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 36; chấp nhận cách giải/dựng khác đúng; rubric chỉ tự đối chiếu."
+  },
+  {
+    "item_id": "THCS-G6-CHVIII-B37-C01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Khi đo góc AOB, thao tác nào đúng?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Đặt tâm thước ở A."
+      },
+      {
+        "id": "B",
+        "text": "Đặt tâm ở O, cạnh OA qua vạch 0, đọc đúng dãy số tại OB."
+      },
+      {
+        "id": "C",
+        "text": "Đặt tâm ở B rồi đọc số bất kì."
+      },
+      {
+        "id": "D",
+        "text": "Đo chiều dài OA và OB."
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Tâm thước trùng đỉnh, chọn đúng dãy từ 0."
+    ],
+    "worked_solution": "Tâm phải ở O; một cạnh đi qua vạch 0, cạnh kia chỉ số đo trên dãy tương ứng.",
+    "skill_ids": [
+      "do-goc"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHVIII_B37_CANONICAL.md",
+      "blob": "238dd237847e78b3db9653e3c52ba13379eb6649",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHVIII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 37, mục 2.1; làm lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHVIII-B37-C02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Chọn tất cả góc nhọn.",
+    "options": [
+      {
+        "id": "A",
+        "text": "15°"
+      },
+      {
+        "id": "B",
+        "text": "90°"
+      },
+      {
+        "id": "C",
+        "text": "89°"
+      },
+      {
+        "id": "D",
+        "text": "110°"
+      }
+    ],
+    "answer_key": "A,C",
+    "hints": [
+      "Góc nhọn lớn hơn 0 và nhỏ hơn 90 độ."
+    ],
+    "worked_solution": "15° và 89° là góc nhọn; 90° vuông, 110° tù.",
+    "skill_ids": [
+      "phan-loai-goc"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHVIII_B37_CANONICAL.md",
+      "blob": "238dd237847e78b3db9653e3c52ba13379eb6649",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHVIII"
+    },
+    "interaction": {
+      "type": "MULTIPLE_CHOICE",
+      "correct_option_ids": [
+        "A",
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 37, mục 2.2; làm lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHVIII-B37-P01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Khi đo, cạnh Ox qua vạch 0 bên trái; tia Oy đi qua hai số 70 và 110. Dãy bắt đầu từ 0 bên trái chỉ 110. Góc xOy bằng bao nhiêu?",
+    "options": [
+      {
+        "id": "A",
+        "text": "70°"
+      },
+      {
+        "id": "B",
+        "text": "180°"
+      },
+      {
+        "id": "C",
+        "text": "110°"
+      },
+      {
+        "id": "D",
+        "text": "90°"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Dùng dãy bắt đầu ở vạch 0 trên cạnh Ox."
+    ],
+    "worked_solution": "Đọc đúng dãy đã chọn, được 110°, là góc tù.",
+    "skill_ids": [
+      "do-goc"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHVIII_B37_CANONICAL.md",
+      "blob": "238dd237847e78b3db9653e3c52ba13379eb6649",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHVIII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 37, mục 2.1; làm lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHVIII-B37-P02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Đồng hồ đúng 5 giờ. Mỗi khoảng giữa hai vạch giờ là 30°. Góc nhỏ giữa hai kim là loại gì?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Góc vuông"
+      },
+      {
+        "id": "B",
+        "text": "Góc nhọn"
+      },
+      {
+        "id": "C",
+        "text": "Góc bẹt"
+      },
+      {
+        "id": "D",
+        "text": "Góc tù"
+      }
+    ],
+    "answer_key": "D",
+    "hints": [
+      "Từ số 12 đến số 5 có 5 khoảng."
+    ],
+    "worked_solution": "5 × 30° = 150°, lớn hơn 90° và nhỏ hơn 180°.",
+    "skill_ids": [
+      "phan-loai-goc"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHVIII_B37_CANONICAL.md",
+      "blob": "238dd237847e78b3db9653e3c52ba13379eb6649",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHVIII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "D"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 37, mục 2.2; làm lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHVIII-B37-P03",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Góc A có số đo 65°, góc B có số đo 65°, nhưng các cạnh vẽ của góc B dài gấp đôi. So sánh hai góc.",
+    "options": [
+      {
+        "id": "A",
+        "text": "A lớn hơn B"
+      },
+      {
+        "id": "B",
+        "text": "Hai góc bằng nhau"
+      },
+      {
+        "id": "C",
+        "text": "B lớn gấp đôi A"
+      },
+      {
+        "id": "D",
+        "text": "Không thể so sánh"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "So độ mở bằng số đo, không so chiều dài cạnh."
+    ],
+    "worked_solution": "Hai góc cùng số đo 65° nên bằng nhau.",
+    "skill_ids": [
+      "do-goc"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHVIII_B37_CANONICAL.md",
+      "blob": "238dd237847e78b3db9653e3c52ba13379eb6649",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHVIII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 37, mục 2.1; làm lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHVIII-B37-W01",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Dùng thước đo góc: (a) Vẽ góc AOB có số đo 40°. (b) Vẽ góc CDE có số đo 130°. (c) Đo lại mỗi góc, gọi loại góc và so sánh. (d) Nêu cách tránh đọc nhầm 140° thay cho 40°.",
+    "answer_key": "Góc AOB 40°, nhọn; góc CDE 130°, tù; AOB nhỏ hơn CDE. Đọc từ vạch 0 trùng cạnh.",
+    "worked_solution": "Vẽ OA, đặt tâm thước tại O và cạnh OA đi qua 0, đánh dấu 40° rồi vẽ OB. Làm tương tự với DC và DE, tâm tại D, đánh dấu 130°. Đo lại theo cùng cách, chấp nhận sai số đo hợp lí. 40° < 90° < 130° < 180°. Chọn dãy có vạch 0 trên cạnh ban đầu, không đọc dãy ngược.",
+    "rubric": [
+      {
+        "criterion": "Dựng AOB đúng số đo (sai số dụng cụ hợp lí).",
+        "points": 1
+      },
+      {
+        "criterion": "Dựng CDE đúng số đo.",
+        "points": 1
+      },
+      {
+        "criterion": "Đo, phân loại và so sánh đúng.",
+        "points": 1
+      },
+      {
+        "criterion": "Nêu đúng cách chọn dãy số.",
+        "points": 1
+      }
+    ],
+    "rubric_total": 4,
+    "skill_ids": [
+      "do-goc"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHVIII_B37_CANONICAL.md",
+      "blob": "238dd237847e78b3db9653e3c52ba13379eb6649",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHVIII"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 37; chấp nhận cách giải/dựng khác đúng; rubric chỉ tự đối chiếu."
+  }
+]

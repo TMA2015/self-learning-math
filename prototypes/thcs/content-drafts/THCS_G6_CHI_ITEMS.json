@@ -1,0 +1,1508 @@
+[
+  {
+    "item_id": "THCS-G6-CHI-B01-C01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Cho \\(A=\\{1;4;8;10\\}\\). Khẳng định nào đúng?",
+    "options": [
+      {
+        "id": "A",
+        "text": "4 ∈ A"
+      },
+      {
+        "id": "B",
+        "text": "3 ∈ A"
+      },
+      {
+        "id": "C",
+        "text": "8 ∉ A"
+      },
+      {
+        "id": "D",
+        "text": "10 ∉ A"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "Chỉ xét các phần tử trong cặp ngoặc nhọn."
+    ],
+    "worked_solution": "Số 4 có trong danh sách của A.",
+    "skill_ids": [
+      "tap-hop"
+    ],
+    "difficulty": "RECOGNIZE",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHI_B01_CANONICAL.md",
+      "blob": "5d57c173a9cab907bfca5b0c7407f2d9ff73245b",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 1, tab Kiến thức SGK, mục 2.1; tự làm lại câu này sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHI-B01-C02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Tập hợp các số tự nhiên khác 0 nhỏ hơn 5 là tập nào?",
+    "options": [
+      {
+        "id": "A",
+        "text": "{0;1;2;3;4}"
+      },
+      {
+        "id": "B",
+        "text": "{1;2;3;4;5}"
+      },
+      {
+        "id": "C",
+        "text": "{1;2;3;4}"
+      },
+      {
+        "id": "D",
+        "text": "{0;1;2;3;4;5}"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Kiểm tra hai giá trị biên là 0 và 5."
+    ],
+    "worked_solution": "Khác 0 nên bắt đầu từ 1; nhỏ hơn 5 nên dừng ở 4.",
+    "skill_ids": [
+      "tap-hop"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHI_B01_CANONICAL.md",
+      "blob": "5d57c173a9cab907bfca5b0c7407f2d9ff73245b",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 1, tab Kiến thức SGK, mục 2.2; tự làm lại câu này sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHI-B01-P01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Cách liệt kê tập hợp các chữ cái trong từ MAM nào đúng?",
+    "options": [
+      {
+        "id": "A",
+        "text": "{M;A;N}"
+      },
+      {
+        "id": "B",
+        "text": "{A;M}"
+      },
+      {
+        "id": "C",
+        "text": "{M}"
+      },
+      {
+        "id": "D",
+        "text": "{A}"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Đếm chữ cái khác nhau, không đếm số lần xuất hiện."
+    ],
+    "worked_solution": "Từ MAM có hai chữ cái khác nhau là M và A. Mỗi phần tử được liệt kê một lần.",
+    "skill_ids": [
+      "tap-hop"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHI_B01_CANONICAL.md",
+      "blob": "5d57c173a9cab907bfca5b0c7407f2d9ff73245b",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 1, tab Kiến thức SGK, mục 2.2; tự làm lại câu này sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHI-B01-P02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Cho B là tập hợp các số tự nhiên lớn hơn 1 và nhỏ hơn 6. Chọn tất cả phát biểu đúng.",
+    "options": [
+      {
+        "id": "A",
+        "text": "2 ∈ B"
+      },
+      {
+        "id": "B",
+        "text": "6 ∈ B"
+      },
+      {
+        "id": "C",
+        "text": "4 ∈ B"
+      },
+      {
+        "id": "D",
+        "text": "1 ∈ B"
+      }
+    ],
+    "answer_key": "A,C",
+    "hints": [
+      "Không lấy 1 và 6 vì đề yêu cầu lớn hơn 1 và nhỏ hơn 6."
+    ],
+    "worked_solution": "Các số tự nhiên lớn hơn 1 và nhỏ hơn 6 là 2, 3, 4, 5. Vì vậy 2 và 4 thuộc B.",
+    "skill_ids": [
+      "tap-hop"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHI_B01_CANONICAL.md",
+      "blob": "5d57c173a9cab907bfca5b0c7407f2d9ff73245b",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHI"
+    },
+    "interaction": {
+      "type": "MULTIPLE_CHOICE",
+      "correct_option_ids": [
+        "A",
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 1, tab Kiến thức SGK, mục 2.2; tự làm lại câu này sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHI-B01-P03",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Trong hộp có 4 thẻ ghi lần lượt 2, 3, 2, 7. Tập hợp số ghi trên các thẻ có bao nhiêu phần tử?",
+    "options": [
+      {
+        "id": "A",
+        "text": "2"
+      },
+      {
+        "id": "B",
+        "text": "4"
+      },
+      {
+        "id": "C",
+        "text": "3"
+      },
+      {
+        "id": "D",
+        "text": "7"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Phân biệt tập hợp các thẻ với tập hợp các số ghi trên thẻ."
+    ],
+    "worked_solution": "Tập hợp là {2;3;7}; số 2 chỉ xuất hiện một lần trong tập hợp dù có hai thẻ ghi số 2.",
+    "skill_ids": [
+      "tap-hop"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHI_B01_CANONICAL.md",
+      "blob": "5d57c173a9cab907bfca5b0c7407f2d9ff73245b",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 1, tab Kiến thức SGK, mục 2.1; tự làm lại câu này sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHI-B02-C01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Số La Mã XIV biểu diễn số nào?",
+    "options": [
+      {
+        "id": "A",
+        "text": "16"
+      },
+      {
+        "id": "B",
+        "text": "14"
+      },
+      {
+        "id": "C",
+        "text": "19"
+      },
+      {
+        "id": "D",
+        "text": "6"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Tách phần X và cụm IV."
+    ],
+    "worked_solution": "X là 10; IV là 4. XIV = 14.",
+    "skill_ids": [
+      "ghi-so-tu-nhien"
+    ],
+    "difficulty": "RECOGNIZE",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHI_B02_CANONICAL.md",
+      "blob": "8009a0376f6cb17e1133aaaad091f2de54fb2925",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 2, tab Kiến thức SGK, mục 2.2; tự làm lại câu này sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHI-B02-C02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Cách ghi nào đúng với số La Mã của 28?",
+    "options": [
+      {
+        "id": "A",
+        "text": "XXIIX"
+      },
+      {
+        "id": "B",
+        "text": "XXVIII"
+      },
+      {
+        "id": "C",
+        "text": "XVIII"
+      },
+      {
+        "id": "D",
+        "text": "XXIV"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Dùng XX cho 20, VIII cho 8."
+    ],
+    "worked_solution": "28 = 20+8, viết XX ghép VIII thành XXVIII.",
+    "skill_ids": [
+      "ghi-so-tu-nhien"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHI_B02_CANONICAL.md",
+      "blob": "8009a0376f6cb17e1133aaaad091f2de54fb2925",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 2, tab Kiến thức SGK, mục 2.2; tự làm lại câu này sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHI-B02-P01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Số \\(6\\cdot100\\ 000+4\\cdot1\\ 000+9\\cdot10+2\\) được viết là:",
+    "options": [
+      {
+        "id": "A",
+        "text": "640 092"
+      },
+      {
+        "id": "B",
+        "text": "604 902"
+      },
+      {
+        "id": "C",
+        "text": "64 092"
+      },
+      {
+        "id": "D",
+        "text": "604 092"
+      }
+    ],
+    "answer_key": "D",
+    "hints": [
+      "Viết đủ các vị trí có chữ số 0."
+    ],
+    "worked_solution": "Các hàng trăm nghìn, nghìn, chục, đơn vị lần lượt là 6,4,9,2; các hàng còn lại bằng 0. Số là 604 092.",
+    "skill_ids": [
+      "ghi-so-tu-nhien"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHI_B02_CANONICAL.md",
+      "blob": "8009a0376f6cb17e1133aaaad091f2de54fb2925",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "D"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 2, tab Kiến thức SGK, mục 2.1; tự làm lại câu này sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHI-B02-P02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Dùng mỗi chữ số 0, 2, 9 đúng một lần để ghi số tự nhiên có ba chữ số. Số nào không thể lập theo yêu cầu?",
+    "options": [
+      {
+        "id": "A",
+        "text": "209"
+      },
+      {
+        "id": "B",
+        "text": "290"
+      },
+      {
+        "id": "C",
+        "text": "092"
+      },
+      {
+        "id": "D",
+        "text": "902"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Hàng trăm không được là 0."
+    ],
+    "worked_solution": "092 không phải cách ghi chuẩn của số có ba chữ số: chữ số đầu phải khác 0. Các số còn lại đều thỏa.",
+    "skill_ids": [
+      "ghi-so-tu-nhien"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHI_B02_CANONICAL.md",
+      "blob": "8009a0376f6cb17e1133aaaad091f2de54fb2925",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 2, tab Kiến thức SGK, mục 2.1; tự làm lại câu này sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHI-B03-C01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Trên tia số gốc O, điểm A biểu diễn 4 và điểm B biểu diễn 7. Phát biểu nào đúng?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A ở bên phải B"
+      },
+      {
+        "id": "B",
+        "text": "B ở bên phải A"
+      },
+      {
+        "id": "C",
+        "text": "A trùng B"
+      },
+      {
+        "id": "D",
+        "text": "O ở giữa A và B"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Điểm ứng với số lớn hơn nằm về phía tăng của tia số."
+    ],
+    "worked_solution": "4<7; tia số tăng về bên phải, nên B ở bên phải A. Gốc O biểu diễn 0, đứng trước cả hai điểm.",
+    "skill_ids": [
+      "thu-tu-so-tu-nhien"
+    ],
+    "difficulty": "RECOGNIZE",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHI_B03_CANONICAL.md",
+      "blob": "1141e547e7aeb4cabed47048d8f8a1073c7bfc7c",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 3, tab Kiến thức SGK, mục 2.1; tự làm lại câu này sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHI-B03-C02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Số tự nhiên nào không có số tự nhiên liền trước?",
+    "options": [
+      {
+        "id": "A",
+        "text": "1"
+      },
+      {
+        "id": "B",
+        "text": "10"
+      },
+      {
+        "id": "C",
+        "text": "0"
+      },
+      {
+        "id": "D",
+        "text": "100"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Tìm số ở đầu tia số."
+    ],
+    "worked_solution": "0 là số nhỏ nhất trong N, nên không có số tự nhiên liền trước.",
+    "skill_ids": [
+      "thu-tu-so-tu-nhien"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHI_B03_CANONICAL.md",
+      "blob": "1141e547e7aeb4cabed47048d8f8a1073c7bfc7c",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 3, tab Kiến thức SGK, mục 2.1; tự làm lại câu này sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHI-B03-P01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Liệt kê các số tự nhiên \\(n\\) thỏa \\(4<n\\le8\\).",
+    "options": [
+      {
+        "id": "A",
+        "text": "{4;5;6;7}"
+      },
+      {
+        "id": "B",
+        "text": "{5;6;7}"
+      },
+      {
+        "id": "C",
+        "text": "{4;5;6;7;8}"
+      },
+      {
+        "id": "D",
+        "text": "{5;6;7;8}"
+      }
+    ],
+    "answer_key": "D",
+    "hints": [
+      "Thử từng điểm biên vào điều kiện."
+    ],
+    "worked_solution": "Không lấy 4, nhưng lấy 8. Các số là 5,6,7,8.",
+    "skill_ids": [
+      "thu-tu-so-tu-nhien"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHI_B03_CANONICAL.md",
+      "blob": "1141e547e7aeb4cabed47048d8f8a1073c7bfc7c",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "D"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 3, tab Kiến thức SGK, mục 2.3; tự làm lại câu này sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHI-B03-P02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Biết \\(a<b\\), \\(b\\le c\\) với a,b,c là số tự nhiên. Khẳng định nào luôn đúng?",
+    "options": [
+      {
+        "id": "A",
+        "text": "a=c"
+      },
+      {
+        "id": "B",
+        "text": "a>c"
+      },
+      {
+        "id": "C",
+        "text": "a<c"
+      },
+      {
+        "id": "D",
+        "text": "a=b"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Xét hai khả năng b=c và b<c."
+    ],
+    "worked_solution": "Nếu b=c thì a<c vì a<b. Nếu b<c, tính bắc cầu cho a<c.",
+    "skill_ids": [
+      "thu-tu-so-tu-nhien"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHI_B03_CANONICAL.md",
+      "blob": "1141e547e7aeb4cabed47048d8f8a1073c7bfc7c",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 3, tab Kiến thức SGK, mục 2.1; tự làm lại câu này sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHI-B04-C01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Tính hợp lí \\(38+67+62\\). Cách nào đúng?",
+    "options": [
+      {
+        "id": "A",
+        "text": "(38+62)+67=167"
+      },
+      {
+        "id": "B",
+        "text": "(38+67)+62=157"
+      },
+      {
+        "id": "C",
+        "text": "38+(67-62)=43"
+      },
+      {
+        "id": "D",
+        "text": "(38+62)-67=33"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "Tìm hai số hạng có tổng 100."
+    ],
+    "worked_solution": "Giao hoán và kết hợp cho phép ghép 38+62=100, rồi cộng 67 thành 167.",
+    "skill_ids": [
+      "cong-tru-so-tu-nhien"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHI_B04_CANONICAL.md",
+      "blob": "992c18a3d7280df3e55ad13d351b0174e080801d",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 4, tab Kiến thức SGK, mục 2.1; tự làm lại câu này sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHI-B04-C02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Với a,b là số tự nhiên, phép trừ a−b thực hiện được trong N khi nào?",
+    "options": [
+      {
+        "id": "A",
+        "text": "a<b"
+      },
+      {
+        "id": "B",
+        "text": "b=0 là trường hợp duy nhất"
+      },
+      {
+        "id": "C",
+        "text": "a≥b"
+      },
+      {
+        "id": "D",
+        "text": "a=b là trường hợp duy nhất"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Hãy xét 4−7 và 7−4."
+    ],
+    "worked_solution": "Số bị trừ phải không nhỏ hơn số trừ; trường hợp bằng nhau cho hiệu 0.",
+    "skill_ids": [
+      "cong-tru-so-tu-nhien"
+    ],
+    "difficulty": "RECOGNIZE",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHI_B04_CANONICAL.md",
+      "blob": "992c18a3d7280df3e55ad13d351b0174e080801d",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 4, tab Kiến thức SGK, mục 2.2; tự làm lại câu này sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHI-B04-P01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Tìm \\(x\\in\\mathbb N\\) biết \\(x+285=1\\ 000\\).",
+    "options": [
+      {
+        "id": "A",
+        "text": "725"
+      },
+      {
+        "id": "B",
+        "text": "715"
+      },
+      {
+        "id": "C",
+        "text": "1 285"
+      },
+      {
+        "id": "D",
+        "text": "785"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Dùng phép trừ để tìm số hạng."
+    ],
+    "worked_solution": "Số hạng chưa biết bằng tổng trừ số hạng đã biết: x=1000−285=715. Kiểm lại 715+285=1000.",
+    "skill_ids": [
+      "cong-tru-so-tu-nhien"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHI_B04_CANONICAL.md",
+      "blob": "992c18a3d7280df3e55ad13d351b0174e080801d",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 4, tab Kiến thức SGK, mục 2.2; tự làm lại câu này sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHI-B04-P02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Kho có 1 250 cuốn sách. Nhận thêm 185 cuốn rồi chuyển đi 320 cuốn. Kho còn bao nhiêu cuốn?",
+    "options": [
+      {
+        "id": "A",
+        "text": "1 755"
+      },
+      {
+        "id": "B",
+        "text": "745"
+      },
+      {
+        "id": "C",
+        "text": "1 115"
+      },
+      {
+        "id": "D",
+        "text": "1 065"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Cộng khi nhập kho, trừ khi chuyển đi."
+    ],
+    "worked_solution": "Sau khi nhận có 1250+185=1435; chuyển đi 320 còn 1115 cuốn.",
+    "skill_ids": [
+      "cong-tru-so-tu-nhien"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHI_B04_CANONICAL.md",
+      "blob": "992c18a3d7280df3e55ad13d351b0174e080801d",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 4, tab Kiến thức SGK, mục 2.2; tự làm lại câu này sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHI-B05-C01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Tính \\(96:8\\).",
+    "options": [
+      {
+        "id": "A",
+        "text": "8"
+      },
+      {
+        "id": "B",
+        "text": "11"
+      },
+      {
+        "id": "C",
+        "text": "13"
+      },
+      {
+        "id": "D",
+        "text": "12"
+      }
+    ],
+    "answer_key": "D",
+    "hints": [
+      "Tìm số mà khi nhân với 8 được 96."
+    ],
+    "worked_solution": "8×12=96 nên thương bằng 12.",
+    "skill_ids": [
+      "nhan-chia-so-tu-nhien"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHI_B05_CANONICAL.md",
+      "blob": "da4eb3f9614bf3ef26c2461c5bf50b0cf0ff61bf",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "D"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 5, tab Kiến thức SGK, mục 2.2; tự làm lại câu này sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHI-B05-C02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Khi chia 59 cho 7, thương và số dư lần lượt là:",
+    "options": [
+      {
+        "id": "A",
+        "text": "7 và 10"
+      },
+      {
+        "id": "B",
+        "text": "8 và 3"
+      },
+      {
+        "id": "C",
+        "text": "9 và 4"
+      },
+      {
+        "id": "D",
+        "text": "8 và 7"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Tìm bội lớn nhất của 7 không vượt quá 59."
+    ],
+    "worked_solution": "59=7×8+3, với 0≤3<7.",
+    "skill_ids": [
+      "nhan-chia-so-tu-nhien"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHI_B05_CANONICAL.md",
+      "blob": "da4eb3f9614bf3ef26c2461c5bf50b0cf0ff61bf",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 5, tab Kiến thức SGK, mục 2.2; tự làm lại câu này sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHI-B05-P01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Một nhóm có 94 học sinh. Mỗi xe chở tối đa 16 học sinh. Cần ít nhất bao nhiêu xe?",
+    "options": [
+      {
+        "id": "A",
+        "text": "5"
+      },
+      {
+        "id": "B",
+        "text": "6"
+      },
+      {
+        "id": "C",
+        "text": "7"
+      },
+      {
+        "id": "D",
+        "text": "8"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Nếu số dư khác 0, cần thêm một xe."
+    ],
+    "worked_solution": "94=16×5+14. Năm xe chỉ chở 80 học sinh, cần thêm một xe, tổng 6 xe.",
+    "skill_ids": [
+      "nhan-chia-so-tu-nhien"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHI_B05_CANONICAL.md",
+      "blob": "da4eb3f9614bf3ef26c2461c5bf50b0cf0ff61bf",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 5, tab Kiến thức SGK, mục 2.2; tự làm lại câu này sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHI-B05-P02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Tính \\(73\\cdot18\\) bằng cách tách 18 thành \\(20-2\\).",
+    "options": [
+      {
+        "id": "A",
+        "text": "1 314"
+      },
+      {
+        "id": "B",
+        "text": "1 460"
+      },
+      {
+        "id": "C",
+        "text": "1 606"
+      },
+      {
+        "id": "D",
+        "text": "1 294"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "Có thể dùng phân phối với 20=18+2 rồi tìm phần còn lại."
+    ],
+    "worked_solution": "73×20=1460; 73×2=146. Vì 20=18+2, 73×18=1460−146=1314.",
+    "skill_ids": [
+      "nhan-chia-so-tu-nhien"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHI_B05_CANONICAL.md",
+      "blob": "da4eb3f9614bf3ef26c2461c5bf50b0cf0ff61bf",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 5, tab Kiến thức SGK, mục 2.1; tự làm lại câu này sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHI-B05-P03",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Một xưởng đóng 135 hộp vào các thùng, mỗi thùng lớn chứa 12 hộp. Sau khi đóng nhiều thùng lớn đầy nhất, số hộp còn lại được cho vào một thùng nhỏ chứa tối đa 5 hộp. Chọn phát biểu đúng.",
+    "options": [
+      {
+        "id": "A",
+        "text": "10 thùng lớn và thùng nhỏ chứa 15 hộp"
+      },
+      {
+        "id": "B",
+        "text": "11 thùng lớn và thùng nhỏ chứa 3 hộp"
+      },
+      {
+        "id": "C",
+        "text": "12 thùng lớn và không còn hộp"
+      },
+      {
+        "id": "D",
+        "text": "11 thùng lớn và thùng nhỏ chứa 5 hộp"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Tìm thương và số dư rồi kiểm sức chứa thùng nhỏ."
+    ],
+    "worked_solution": "135=12×11+3, số dư 3 không quá 5. Vậy 11 thùng lớn đầy và 3 hộp trong thùng nhỏ.",
+    "skill_ids": [
+      "nhan-chia-so-tu-nhien"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHI_B05_CANONICAL.md",
+      "blob": "da4eb3f9614bf3ef26c2461c5bf50b0cf0ff61bf",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 5, tab Kiến thức SGK, mục 2.2; tự làm lại câu này sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHI-B06-C01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Chọn tất cả phép tính đúng trong phạm vi số tự nhiên.",
+    "options": [
+      {
+        "id": "A",
+        "text": "\\(9^0=1\\)"
+      },
+      {
+        "id": "B",
+        "text": "\\(0^4=0\\)"
+      },
+      {
+        "id": "C",
+        "text": "\\(4^3=4\\cdot3\\)"
+      },
+      {
+        "id": "D",
+        "text": "\\(0^3:0=0\\)"
+      }
+    ],
+    "answer_key": "A,B",
+    "hints": [
+      "Kiểm định nghĩa lũy thừa và điều kiện số chia."
+    ],
+    "worked_solution": "9 khác 0 nên 9^0=1; 0^4=0. 4^3=64, không bằng 12. Không chia cho 0.",
+    "skill_ids": [
+      "luy-thua"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHI_B06_CANONICAL.md",
+      "blob": "7ecf32618bb240391cc3ebc3982a789fcb5e1571",
+      "heading": "§2.1–2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHI"
+    },
+    "interaction": {
+      "type": "MULTIPLE_CHOICE",
+      "correct_option_ids": [
+        "A",
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 6, tab Kiến thức SGK, mục 2.1–2.2; tự làm lại câu này sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHI-B06-P01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Viết \\(70\\ 406\\) dưới dạng tổng giá trị chữ số sử dụng lũy thừa của 10.",
+    "options": [
+      {
+        "id": "A",
+        "text": "\\(7\\cdot10^4+4\\cdot10^2+6\\)"
+      },
+      {
+        "id": "B",
+        "text": "\\(7\\cdot10^3+4\\cdot10^2+6\\)"
+      },
+      {
+        "id": "C",
+        "text": "\\(7\\cdot10^4+4\\cdot10+6\\)"
+      },
+      {
+        "id": "D",
+        "text": "\\(7\\cdot10^4+4\\cdot10^3+6\\)"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "Đếm hàng từ phải sang trái."
+    ],
+    "worked_solution": "7 ở hàng chục nghìn, 4 ở hàng trăm, 6 ở hàng đơn vị: 70000+400+6.",
+    "skill_ids": [
+      "luy-thua"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHI_B06_CANONICAL.md",
+      "blob": "7ecf32618bb240391cc3ebc3982a789fcb5e1571",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 6, tab Kiến thức SGK, mục 2.1; tự làm lại câu này sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHI-B06-P02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Tính \\(4^5:4^3\\).",
+    "options": [
+      {
+        "id": "A",
+        "text": "4"
+      },
+      {
+        "id": "B",
+        "text": "16"
+      },
+      {
+        "id": "C",
+        "text": "64"
+      },
+      {
+        "id": "D",
+        "text": "256"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Giữ cơ số và trừ số mũ."
+    ],
+    "worked_solution": "Cùng cơ số 4 khác 0 và 5≥3, nên 4^(5−3)=4²=16.",
+    "skill_ids": [
+      "luy-thua"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHI_B06_CANONICAL.md",
+      "blob": "7ecf32618bb240391cc3ebc3982a789fcb5e1571",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 6, tab Kiến thức SGK, mục 2.2; tự làm lại câu này sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHI-B07-C01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Tính \\(64:8\\cdot2\\).",
+    "options": [
+      {
+        "id": "A",
+        "text": "4"
+      },
+      {
+        "id": "B",
+        "text": "8"
+      },
+      {
+        "id": "C",
+        "text": "16"
+      },
+      {
+        "id": "D",
+        "text": "128"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Không tự thêm ngoặc quanh 8×2."
+    ],
+    "worked_solution": "Nhân và chia cùng mức ưu tiên, tính từ trái sang phải: 64:8=8, rồi 8×2=16.",
+    "skill_ids": [
+      "thu-tu-phep-tinh"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHI_B07_CANONICAL.md",
+      "blob": "16de892eba18c14dcb6f98f303f98df6ceacf4a5",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 7, tab Kiến thức SGK, mục 2.1; tự làm lại câu này sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHI-B07-P01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Tính \\(B=2(x+5)-3^2\\) khi \\(x=7\\).",
+    "options": [
+      {
+        "id": "A",
+        "text": "15"
+      },
+      {
+        "id": "B",
+        "text": "39"
+      },
+      {
+        "id": "C",
+        "text": "24"
+      },
+      {
+        "id": "D",
+        "text": "9"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "Giữ dấu ngoặc khi thay x."
+    ],
+    "worked_solution": "Thay x=7: 2×(7+5)−9=24−9=15.",
+    "skill_ids": [
+      "thu-tu-phep-tinh"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHI_B07_CANONICAL.md",
+      "blob": "16de892eba18c14dcb6f98f303f98df6ceacf4a5",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 7, tab Kiến thức SGK, mục 2.3; tự làm lại câu này sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHI-B07-P02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Có 5 lớp, mỗi lớp đặt mua 24 vở giá 6 000 đồng/quyển. Cửa hàng giảm trực tiếp tổng hóa đơn 40 000 đồng. Nếu chia đều tiền phải trả cho 5 lớp, mỗi lớp trả bao nhiêu?",
+    "options": [
+      {
+        "id": "A",
+        "text": "144 000 đồng"
+      },
+      {
+        "id": "B",
+        "text": "136 000 đồng"
+      },
+      {
+        "id": "C",
+        "text": "104 000 đồng"
+      },
+      {
+        "id": "D",
+        "text": "680 000 đồng"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Lập biểu thức (5×24×6000−40000):5."
+    ],
+    "worked_solution": "Tổng trước giảm: 5×24×6000=720000. Sau giảm: 680000; chia 5 được 136000 đồng/lớp.",
+    "skill_ids": [
+      "thu-tu-phep-tinh"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHI_B07_CANONICAL.md",
+      "blob": "16de892eba18c14dcb6f98f303f98df6ceacf4a5",
+      "heading": "§2.1–2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 7, tab Kiến thức SGK, mục 2.1–2.2; tự làm lại câu này sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHI-B01-W01",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Trên 6 thẻ có các số 2, 6, 2, 9, 6, 0. Gọi A là tập hợp các số trên thẻ. (a) Liệt kê A và đếm số phần tử. (b) Viết tập hợp B các phần tử của A khác 0 và nhỏ hơn 8. (c) Giải thích vì sao A không có 6 phần tử.",
+    "answer_key": "A={0;2;6;9}, 4 phần tử; B={2;6}.",
+    "worked_solution": "Hai số 2 và 6 lặp trên thẻ nhưng mỗi số chỉ liệt kê một lần. A có 0,2,6,9; chọn trong A các số khác 0 và nhỏ hơn 8 được 2 và 6. Do đó A có bốn phần tử, không phải sáu.",
+    "rubric": [
+      {
+        "criterion": "Liệt kê đủ đúng A, không lặp.",
+        "points": 1
+      },
+      {
+        "criterion": "Đếm đúng bốn phần tử.",
+        "points": 1
+      },
+      {
+        "criterion": "Liệt kê đúng B.",
+        "points": 1
+      },
+      {
+        "criterion": "Giải thích đúng khác biệt giữa thẻ và số ghi trên thẻ.",
+        "points": 1
+      }
+    ],
+    "rubric_total": 4,
+    "skill_ids": [
+      "tap-hop"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHI_B01_CANONICAL.md",
+      "blob": "5d57c173a9cab907bfca5b0c7407f2d9ff73245b",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHI"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn các mục kiến thức và ví dụ Bài 1; chấp nhận cách giải khác đúng, rubric chỉ dùng tự đối chiếu."
+  },
+  {
+    "item_id": "THCS-G6-CHI-B05-W01",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Một thư viện có 286 sách cần chuyển vào kho bằng thùng, mỗi thùng chứa tối đa 24 sách. (a) Tìm số thùng đầy nhất có thể đóng và số sách còn. (b) Tính số thùng tối thiểu để chuyển hết sách. (c) Giải thích vì sao dùng ít hơn một thùng không đủ.",
+    "answer_key": "11 thùng đầy, còn 22 sách; cần 12 thùng.",
+    "worked_solution": "24×11=264; 286−264=22 và 22<24. Sau 11 thùng còn 22 sách, nên thêm một thùng. 11 thùng chỉ chứa 264<286, còn 12 thùng chứa tối đa 288≥286. Do đó 12 là nhỏ nhất.",
+    "rubric": [
+      {
+        "criterion": "Tìm đúng thương 11.",
+        "points": 1
+      },
+      {
+        "criterion": "Tìm đúng số dư 22 và kiểm 22<24.",
+        "points": 1
+      },
+      {
+        "criterion": "Kết luận cần 12 thùng.",
+        "points": 1
+      },
+      {
+        "criterion": "Giải thích giới hạn sức chứa và tính tối thiểu.",
+        "points": 1
+      }
+    ],
+    "rubric_total": 4,
+    "skill_ids": [
+      "nhan-chia-so-tu-nhien"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHI_B05_CANONICAL.md",
+      "blob": "da4eb3f9614bf3ef26c2461c5bf50b0cf0ff61bf",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHI"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn các mục kiến thức và ví dụ Bài 5; chấp nhận cách giải khác đúng, rubric chỉ dùng tự đối chiếu."
+  },
+  {
+    "item_id": "THCS-G6-CHI-B07-W01",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Một lớp có 36 học sinh, chia thành các nhóm 4 bạn. Mỗi nhóm mua 3 hộp bút, mỗi hộp có 6 chiếc, giá 18 000 đồng/hộp. Quỹ lớp có 500 000 đồng. (a) Tính tổng số hộp, số bút. (b) Lập một biểu thức tính tiền còn lại rồi tính. (c) Nếu chia đều toàn bộ bút cho các bạn thì mỗi bạn nhận bao nhiêu chiếc và còn thừa bao nhiêu?",
+    "answer_key": "27 hộp, 162 chiếc; còn 14 000 đồng; mỗi bạn 4 chiếc, thừa 18 chiếc.",
+    "worked_solution": "36:4=9 nhóm, 9×3=27 hộp, 27×6=162 bút. Số tiền còn 500000−(36:4)×3×18000=500000−486000=14000 đồng. Chia 162 cho 36: 162=36×4+18, nên mỗi bạn 4 chiếc, còn 18 chiếc.",
+    "rubric": [
+      {
+        "criterion": "Tìm đúng số nhóm và số hộp.",
+        "points": 1
+      },
+      {
+        "criterion": "Tính đúng số bút.",
+        "points": 1
+      },
+      {
+        "criterion": "Lập đúng biểu thức tiền còn.",
+        "points": 1
+      },
+      {
+        "criterion": "Tính đúng 14 000 đồng.",
+        "points": 1
+      },
+      {
+        "criterion": "Tính đúng thương và dư, diễn giải theo tình huống.",
+        "points": 1
+      }
+    ],
+    "rubric_total": 5,
+    "skill_ids": [
+      "cong-tru-so-tu-nhien",
+      "nhan-chia-so-tu-nhien",
+      "thu-tu-phep-tinh"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHI_B07_CANONICAL.md",
+      "blob": "16de892eba18c14dcb6f98f303f98df6ceacf4a5",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHI"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn các mục kiến thức và ví dụ Bài 7; chấp nhận cách giải khác đúng, rubric chỉ dùng tự đối chiếu."
+  }
+]

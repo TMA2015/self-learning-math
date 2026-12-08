@@ -1,0 +1,58 @@
+# G9-SGK-CHVIII-B25-B26 — SGK Toán 9
+
+PACKET_ID: G9-SGK-CHVIII-B25-B26
+LEARNING_PATH: SGK_CHAPTER
+RELEASE_SCOPE: FULL_LEARNING_PATH
+HANDOFF_PROTOCOL: THPT-TWO-LANE-V2
+ACADEMIC_SOURCE_FORMAT: MULTI_BLOB_SGK
+SOURCE_COMMIT: bbc55d6cd17bfc0502889cc3410747b861232145
+ACADEMIC_SOURCE_PATH: prototypes/thcs/content-drafts/THCS_G9_CHVIII_AUTHOR_SELF_QA.md
+ACADEMIC_SOURCE_BLOB: c3699f0fee19f0733fc116cfa62d50d8f748eb66
+REVIEW_RECEIPT_PATH: prototypes/thcs/content-drafts/THCS_G9_CHVIII_AUTHOR_SELF_QA.md
+REVIEW_RECEIPT_BLOB: c3699f0fee19f0733fc116cfa62d50d8f748eb66
+STANDARD_ID: SLM-THPT-QUALITY-ONE
+STANDARD_VERSION: 3.2.0
+QUALITY_EVIDENCE_SECTION: QUALITY_Q01_Q18_EVIDENCE
+Q18_VERIFICATION_MODE: AUTHOR_SELF_VERIFIED
+ASSESSMENT_MODE: CLIENT_SELF_CHECK_NO_MASTERY
+PRIVATE_RD1_COUNT: 0
+OFFICIAL_READINESS: NOT_CLAIMED
+RELEASE_AUTHORIZATION: NO
+BLOCKERS: NONE
+STATE: CONTENT_READY
+ACADEMIC_VERDICT: SELF_VERIFIED_ON_LOCKED_SNAPSHOT
+PEDAGOGICAL_VERDICT: SELF_VERIFIED_ON_LOCKED_SNAPSHOT
+AUTHOR_HANDOFF: prototypes/thpt/release-handoffs/G9-SGK-CHVIII-B25-B26_HANDOFF_V2_20261208.md
+REVIEW_RECEIPT: prototypes/thcs/content-drafts/THCS_G9_CHVIII_AUTHOR_SELF_QA.md [Git blob c3699f0fee19f0733fc116cfa62d50d8f748eb66]
+CURRENT_PR: https://github.com/TMA2015/self-learning-math/pull/1172
+LESSON_SCOPE: B25, B26; 34 ID chính (10 Core, 18 Practice, 6 Written); 2 Vận dụng, 19 END reuse
+
+Gói nguồn tự kiểm; candidate cần V2 và QA exact-head; không phải RELEASE_READY/LIVE.
+
+## A — biên soạn
+- [x] A1_SOURCE_SNAPSHOT — Receipt c3699f0fee19f0733fc116cfa62d50d8f748eb66; tự kiểm nguồn, không độc lập. Mọi tệp con khóa blob.
+- [x] A2_SGK_SBT_SCOPE — Đọc ảnh PDF gốc: SGK Toán 9 KNTT tập 2 trang in 56–66, SBT tập 2 trang in 42–48. Đối chiếu kiến thức, luyện tập chung và cuối chương; ví dụ/item mới/bảng/sơ đồ tự biên soạn. Giữ đúng phạm vi đối chiếu SGK/SBT gốc, không suy đã kiểm toàn bộ từng lời giải SBT.
+- [x] A3_NOTEBOOKLM_VERDICT — AUTHOR_SELF_VERIFIED, không phải independent PASS.
+- [x] A4_ITEM_OUTCOME_IDS — 34 ID chính, 5 khóa bài–skill; matrix handoff.
+- [x] A5_D1_D6_SCOPE — B25, B26; 34 ID chính (10 Core, 18 Practice, 6 Written); 2 Vận dụng, 19 END reuse; 2 bản thảo, 8 tab, 14 ví dụ, 2 Vận dụng/Đối chiếu, 2 SVG riêng (5 vị trí), bảng liệt kê kết quả. Tự giải, kiểm 32 quan hệ đếm và cấu trúc; sơ đồ biểu diễn mỗi nhánh hợp lệ đúng một lần. Rà mạch và delta #1205; kiểm hình nguồn #1206 (62/62 hình lớp 9 theo bài, không suy render site).
+- [x] A6_DELTA_RESOLVED — Giữ bằng chứng tác giả, rà cuối lớp #1205, hình #1206; chỉ thêm metadata, khóa tệp con không đổi. Pilot 47975658294 là chứng cứ kỹ thuật, không thay Q18.
+- [x] A7_PUBLIC_PRIVATE_BOUNDARY — END công khai reuse, phản hồi sau nộp toàn lượt, không hint/Tutor; Written tự đối chiếu, không giả điểm; không private RD1/Readiness chính thức.
+
+## PED
+- [x] PED1_MOTIVATION — Mạch Khám phá bản thảo đã rà; 2 bản thảo, 8 tab, 14 ví dụ, 2 Vận dụng/Đối chiếu, 2 SVG riêng (5 vị trí), bảng liệt kê kết quả. Tự giải, kiểm 32 quan hệ đếm và cấu trúc; sơ đồ biểu diễn mỗi nhánh hợp lệ đúng một lần. Rà mạch và delta #1205; kiểm hình nguồn #1206 (62/62 hình lớp 9 theo bài, không suy render site).
+- [x] PED2_PREREQUISITES — Điều kiện và tiền đề theo receipt; B25: phép thử nhiều hành động, không gian mẫu, cặp có thứ tự, bảng, sơ đồ nhánh, hoàn lại/không hoàn lại, chọn từ hai nhóm, xếp chỗ, ba hành động và mô hình gene. B26: kết quả thuận lợi, bốn bước tính P(E), điều kiện đồng khả năng, tổng/tích/so sánh, và/hoặc, đúng một/ít nhất một, đếm cặp không hoàn lại, gene với giả thiết rõ, ba hành động theo SBT. Không dùng công thức xác suất có điều kiện/định lí nhân tổng quát.
+- [x] PED3_MEANING_FIRST — Khám phá trước tổng kết Kiến thức SGK; 2 bản thảo, 8 tab, 14 ví dụ, 2 Vận dụng/Đối chiếu, 2 SVG riêng (5 vị trí), bảng liệt kê kết quả. Tự giải, kiểm 32 quan hệ đếm và cấu trúc; sơ đồ biểu diễn mỗi nhánh hợp lệ đúng một lần. Rà mạch và delta #1205; kiểm hình nguồn #1206 (62/62 hình lớp 9 theo bài, không suy render site).
+- [x] PED4_EXPLAINED_VISUAL — 2 bản thảo, 8 tab, 14 ví dụ, 2 Vận dụng/Đối chiếu, 2 SVG riêng (5 vị trí), bảng liệt kê kết quả. Tự giải, kiểm 32 quan hệ đếm và cấu trúc; sơ đồ biểu diễn mỗi nhánh hợp lệ đúng một lần. Rà mạch và delta #1205; kiểm hình nguồn #1206 (62/62 hình lớp 9 theo bài, không suy render site).
+- [x] PED5_REASONED_EXAMPLES — 2 bản thảo, 8 tab, 14 ví dụ, 2 Vận dụng/Đối chiếu, 2 SVG riêng (5 vị trí), bảng liệt kê kết quả. Tự giải, kiểm 32 quan hệ đếm và cấu trúc; sơ đồ biểu diễn mỗi nhánh hợp lệ đúng một lần. 29 kiểm đáp án, 158 kiểm dữ liệu trong lô ban đầu, 179 kiểm đọc lại source/heading, key/rubric, placement, grade/skill, hình, thứ tự và trùng stem chuẩn hóa. Written tự đối chiếu, chấp nhận lời giải tương đương; Self-check phản hồi sau nộp toàn lượt, không hint trước nộp. Đọc lại delta, đối chiếu kiến thức và phép tính liên quan. Chỉ cập nhật source.blob của item trỏ tới bản thảo đã đổi; giữ toàn bộ ID, content_version, stem, đáp án, lời giải, rubric, placement và kho CĐ. Kế thừa chứng cứ của phần không đổi. Delta #1205: - B25: giả thiết các tổ hợp allele; B26: quy ước S/N, ví dụ gene đủ dữ kiện và bảng 8 kết quả.
+- [x] PED6_FIRST_TRY_REMEDIATION — 2 Vận dụng reuse, Đối chiếu tự chọn, Lỗi thường gặp và đường ôn về bài nguồn.
+
+## R — phát hành
+- [ ] R1_INTEGRATED_CURRENT_MAIN — Chưa merge; xác minh bản tích hợp thường trên candidate cuối trước quyền phát hành.
+- [ ] R2_EXACT_HEAD_CI — Pilot 47975658294; cần gate cuối.
+- [ ] R3_CLEAN_STUDENT_UI — Chưa kiểm bản dựng tích hợp cuối, giữ yêu cầu Golden và các route bị tác động.
+- [ ] R4_ASSESSMENT_SAFETY — Chưa kiểm an toàn END và bảo toàn dữ liệu trên exact-head candidate cuối.
+- [ ] R5_OWNER_APPROVAL — Chưa quyền merge/deploy.
+
+## P — sau phát hành
+- [ ] P1_DEPLOY_RECEIPT — Chưa merge/deploy và chưa xác minh URL LIVE đúng bản được phép phát hành.
+- [ ] P2_DEVICE_UAT — Chưa nghiệm thu thiết bị thật.

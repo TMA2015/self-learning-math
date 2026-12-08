@@ -1,0 +1,1765 @@
+[
+  {
+    "item_id": "THCS-G8-CHVII-B25-C01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Phương trình nào là phương trình bậc nhất một ẩn dạng \\(ax+b=0\\)?",
+    "options": [
+      {
+        "id": "A",
+        "text": "\\(0x+4=0\\)"
+      },
+      {
+        "id": "B",
+        "text": "\\(3x-5=0\\)"
+      },
+      {
+        "id": "C",
+        "text": "\\(x^2-1=0\\)"
+      },
+      {
+        "id": "D",
+        "text": "\\(2x+3y=0\\)"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Kiểm tra số ẩn, bậc và hệ số của x."
+    ],
+    "worked_solution": "Chỉ \\(3x-5=0\\) có đúng một ẩn và hệ số của x khác 0.",
+    "skill_ids": [
+      "pt-bac-nhat"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHVII_B25_CANONICAL.md",
+      "blob": "ef9804ba4d99526e94e073d2672b91fc8126323b",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHVII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 25, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHVII-B25-C02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Số nào là nghiệm của \\(4x-7=5\\)?",
+    "options": [
+      {
+        "id": "A",
+        "text": "−3"
+      },
+      {
+        "id": "B",
+        "text": "2"
+      },
+      {
+        "id": "C",
+        "text": "3"
+      },
+      {
+        "id": "D",
+        "text": "4"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Thay từng số vào vế trái."
+    ],
+    "worked_solution": "\\(4\\cdot3-7=5\\), nên 3 là nghiệm.",
+    "skill_ids": [
+      "nghiem-phuong-trinh"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHVII_B25_CANONICAL.md",
+      "blob": "ef9804ba4d99526e94e073d2672b91fc8126323b",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHVII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 25, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHVII-B25-P01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Giải \\(3(x-2)=2x+5\\).",
+    "options": [
+      {
+        "id": "A",
+        "text": "11"
+      },
+      {
+        "id": "B",
+        "text": "−11"
+      },
+      {
+        "id": "C",
+        "text": "1"
+      },
+      {
+        "id": "D",
+        "text": "−1"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "Bỏ ngoặc rồi thu gọn."
+    ],
+    "worked_solution": "\\(3x-6=2x+5\\Rightarrow x=11\\).",
+    "skill_ids": [
+      "bien-doi-pt-nhieu-buoc"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHVII_B25_CANONICAL.md",
+      "blob": "ef9804ba4d99526e94e073d2672b91fc8126323b",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHVII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 25, mục 2.3; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHVII-B25-P02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Nghiệm của \\(\\frac{x+1}{2}-\\frac{x-2}{3}=4\\) là",
+    "options": [
+      {
+        "id": "A",
+        "text": "11"
+      },
+      {
+        "id": "B",
+        "text": "24"
+      },
+      {
+        "id": "C",
+        "text": "16"
+      },
+      {
+        "id": "D",
+        "text": "17"
+      }
+    ],
+    "answer_key": "D",
+    "hints": [
+      "Nhân cả hai vế với 6."
+    ],
+    "worked_solution": "\\(3(x+1)-2(x-2)=24\\Rightarrow x+7=24\\Rightarrow x=17\\).",
+    "skill_ids": [
+      "bien-doi-pt-nhieu-buoc"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHVII_B25_CANONICAL.md",
+      "blob": "ef9804ba4d99526e94e073d2672b91fc8126323b",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHVII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "D"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 25, mục 2.3; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHVII-B25-P03",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Tập nghiệm của \\(2(x+3)=2x+7\\) là",
+    "options": [
+      {
+        "id": "A",
+        "text": "\\(\\mathbb R\\)"
+      },
+      {
+        "id": "B",
+        "text": "\\(\\varnothing\\)"
+      },
+      {
+        "id": "C",
+        "text": "\\(\\{1\\}\\)"
+      },
+      {
+        "id": "D",
+        "text": "\\(\\{-1\\}\\)"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Bỏ ngoặc, so sánh hệ số và hằng số."
+    ],
+    "worked_solution": "Hai vế có cùng hệ số 2 nhưng \\(6\\ne7\\). Phương trình vô nghiệm.",
+    "skill_ids": [
+      "bien-doi-pt-nhieu-buoc"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHVII_B25_CANONICAL.md",
+      "blob": "ef9804ba4d99526e94e073d2672b91fc8126323b",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHVII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 25, mục 2.3; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHVII-B25-W01",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Giải và thử lại nghiệm: \\(\\frac{2x-1}{3}+\\frac{x+2}{2}=5\\).",
+    "answer_key": "\\(x=\\frac{26}{7}\\).",
+    "worked_solution": "Nhân 6: \\(2(2x-1)+3(x+2)=30\\). Thu gọn \\(7x+4=30\\), suy ra \\(x=26/7\\). Thử: \\((2x-1)/3=15/7\\), \\((x+2)/2=20/7\\), tổng bằng 5.",
+    "rubric": [
+      {
+        "criterion": "Khử mẫu đúng",
+        "points": 1
+      },
+      {
+        "criterion": "Thu gọn và giải đúng",
+        "points": 1
+      },
+      {
+        "criterion": "Thử lại và kết luận",
+        "points": 1
+      }
+    ],
+    "rubric_total": 3,
+    "skill_ids": [
+      "bien-doi-pt-nhieu-buoc"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHVII_B25_CANONICAL.md",
+      "blob": "ef9804ba4d99526e94e073d2672b91fc8126323b",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHVII"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 25; chấp nhận cách giải tương đương đúng; rubric chỉ để tự đối chiếu."
+  },
+  {
+    "item_id": "THCS-G8-CHVII-B26-C01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Một số tự nhiên x tăng thêm 12 thì bằng ba lần số đó. Phương trình là gì?",
+    "options": [
+      {
+        "id": "A",
+        "text": "\\(x+12=3x\\)"
+      },
+      {
+        "id": "B",
+        "text": "\\(x-12=3x\\)"
+      },
+      {
+        "id": "C",
+        "text": "\\(12x=3\\)"
+      },
+      {
+        "id": "D",
+        "text": "\\(x+12=3\\)"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "Biểu diễn hai đại lượng theo x."
+    ],
+    "worked_solution": "Số sau khi tăng là \\(x+12\\), ba lần số ban đầu là \\(3x\\).",
+    "skill_ids": [
+      "lap-phuong-trinh"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHVII_B26_CANONICAL.md",
+      "blob": "402f42289dbdd68a8285d6fee896b5a94f96b8f3",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHVII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 26, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHVII-B26-C02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Gọi x là số học sinh trong một nhóm. Điều kiện nào phù hợp?",
+    "options": [
+      {
+        "id": "A",
+        "text": "\\(x<0\\)"
+      },
+      {
+        "id": "B",
+        "text": "\\(x\\) là số thực bất kì"
+      },
+      {
+        "id": "C",
+        "text": "\\(x\\) là số nguyên dương"
+      },
+      {
+        "id": "D",
+        "text": "\\(x=0,5\\)"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Số học sinh phải đếm được và nhóm có học sinh."
+    ],
+    "worked_solution": "x là số nguyên dương, vì đang đếm học sinh trong nhóm.",
+    "skill_ids": [
+      "lap-phuong-trinh"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHVII_B26_CANONICAL.md",
+      "blob": "402f42289dbdd68a8285d6fee896b5a94f96b8f3",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHVII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 26, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHVII-B26-P01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Hình chữ nhật có chiều dài hơn chiều rộng 6 m, chu vi 60 m. Chiều rộng là bao nhiêu?",
+    "options": [
+      {
+        "id": "A",
+        "text": "18 m"
+      },
+      {
+        "id": "B",
+        "text": "24 m"
+      },
+      {
+        "id": "C",
+        "text": "15 m"
+      },
+      {
+        "id": "D",
+        "text": "12 m"
+      }
+    ],
+    "answer_key": "D",
+    "hints": [
+      "Đặt chiều rộng là x m, x>0."
+    ],
+    "worked_solution": "\\(2[x+(x+6)]=60\\Rightarrow4x=48\\Rightarrow x=12\\). Chiều dài 18 m.",
+    "skill_ids": [
+      "lap-phuong-trinh"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHVII_B26_CANONICAL.md",
+      "blob": "402f42289dbdd68a8285d6fee896b5a94f96b8f3",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHVII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "D"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 26, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHVII-B26-P02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Hai xe đi ngược chiều từ hai nơi cách nhau 126 km, cùng xuất phát, vận tốc lần lượt 40 và 44 km/h. Sau bao lâu gặp nhau?",
+    "options": [
+      {
+        "id": "A",
+        "text": "1,5 giờ"
+      },
+      {
+        "id": "B",
+        "text": "2 giờ"
+      },
+      {
+        "id": "C",
+        "text": "3 giờ"
+      },
+      {
+        "id": "D",
+        "text": "0,5 giờ"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "Tổng quãng đường bằng 126 km."
+    ],
+    "worked_solution": "\\(40t+44t=126\\Rightarrow t=1,5\\) giờ.",
+    "skill_ids": [
+      "lap-phuong-trinh"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHVII_B26_CANONICAL.md",
+      "blob": "402f42289dbdd68a8285d6fee896b5a94f96b8f3",
+      "heading": "§3.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHVII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 26, mục 3.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHVII-B26-P03",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Một món hàng giảm 15% còn 170 000 đồng. Giá ban đầu là",
+    "options": [
+      {
+        "id": "A",
+        "text": "195 500 đồng"
+      },
+      {
+        "id": "B",
+        "text": "185 000 đồng"
+      },
+      {
+        "id": "C",
+        "text": "200 000 đồng"
+      },
+      {
+        "id": "D",
+        "text": "255 000 đồng"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Giá sau giảm bằng 85% giá ban đầu."
+    ],
+    "worked_solution": "\\(0,85x=170000\\Rightarrow x=200000\\) đồng.",
+    "skill_ids": [
+      "lap-phuong-trinh"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHVII_B26_CANONICAL.md",
+      "blob": "402f42289dbdd68a8285d6fee896b5a94f96b8f3",
+      "heading": "§3.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHVII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 26, mục 3.3; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHVII-B26-P04",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Trộn dung dịch muối 10% với dung dịch 30% để được 300 g dung dịch 18%. Cần bao nhiêu gam dung dịch 30%?",
+    "options": [
+      {
+        "id": "A",
+        "text": "180 g"
+      },
+      {
+        "id": "B",
+        "text": "90 g"
+      },
+      {
+        "id": "C",
+        "text": "150 g"
+      },
+      {
+        "id": "D",
+        "text": "120 g"
+      }
+    ],
+    "answer_key": "D",
+    "hints": [
+      "Gọi x là lượng dung dịch 30%, phần còn lại 300−x."
+    ],
+    "worked_solution": "\\(0,3x+0,1(300-x)=54\\Rightarrow x=120\\) g, thỏa \\(0<x<300\\).",
+    "skill_ids": [
+      "lap-phuong-trinh"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHVII_B26_CANONICAL.md",
+      "blob": "402f42289dbdd68a8285d6fee896b5a94f96b8f3",
+      "heading": "§3.4",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHVII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "D"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 26, mục 3.4; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHVII-B26-W01",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Một quầy bán 40 vé, gồm vé 25 nghìn đồng và vé 40 nghìn đồng, thu 1 300 nghìn đồng. Hỏi mỗi loại bán bao nhiêu vé?",
+    "answer_key": "20 vé mỗi loại.",
+    "worked_solution": "Gọi x là số vé giá 40 nghìn, x nguyên và \\(0<x<40\\). Số vé giá 25 nghìn là \\(40-x\\). Ta có \\(40x+25(40-x)=1300\\Rightarrow15x=300\\Rightarrow x=20\\). Vậy mỗi loại 20 vé.",
+    "rubric": [
+      {
+        "criterion": "Đặt ẩn, điều kiện và biểu diễn",
+        "points": 1
+      },
+      {
+        "criterion": "Lập phương trình đúng",
+        "points": 1
+      },
+      {
+        "criterion": "Giải đúng",
+        "points": 1
+      },
+      {
+        "criterion": "Kiểm điều kiện và trả lời đủ hai loại",
+        "points": 1
+      }
+    ],
+    "rubric_total": 4,
+    "skill_ids": [
+      "lap-phuong-trinh"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHVII_B26_CANONICAL.md",
+      "blob": "402f42289dbdd68a8285d6fee896b5a94f96b8f3",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHVII"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 26; chấp nhận cách giải tương đương đúng; rubric chỉ để tự đối chiếu."
+  },
+  {
+    "item_id": "THCS-G8-CHVII-B26-W02",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Người đi xe đạp xuất phát trước 45 phút với vận tốc 12 km/h. Người đi xe máy xuất phát cùng nơi, cùng hướng, vận tốc 36 km/h. Tính thời gian người đi xe máy cần để bắt kịp và quãng đường mỗi người đi.",
+    "answer_key": "0,375 giờ = 22,5 phút; 13,5 km.",
+    "worked_solution": "Đổi 45 phút = 0,75 giờ. Gọi \\(t>0\\) là thời gian xe máy đi (giờ). Xe đạp đi \\(t+0,75\\) giờ. \\(36t=12(t+0,75)\\Rightarrow24t=9\\Rightarrow t=0,375\\). Quãng đường \\(36\\cdot0,375=13,5\\) km; kiểm tra \\(12(0,375+0,75)=13,5\\) km.",
+    "rubric": [
+      {
+        "criterion": "Đổi đơn vị và đặt ẩn đúng",
+        "points": 1
+      },
+      {
+        "criterion": "Biểu diễn thời gian và lập phương trình",
+        "points": 1
+      },
+      {
+        "criterion": "Giải đúng",
+        "points": 1
+      },
+      {
+        "criterion": "Tính quãng đường và kiểm tra",
+        "points": 1
+      }
+    ],
+    "rubric_total": 4,
+    "skill_ids": [
+      "lap-phuong-trinh"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHVII_B26_CANONICAL.md",
+      "blob": "402f42289dbdd68a8285d6fee896b5a94f96b8f3",
+      "heading": "§3.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHVII"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 26; chấp nhận cách giải tương đương đúng; rubric chỉ để tự đối chiếu."
+  },
+  {
+    "item_id": "THCS-G8-CHVII-B27-C01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Quan hệ nào không xác định y là hàm số của x trên tập các x đã cho?",
+    "options": [
+      {
+        "id": "A",
+        "text": "(1;2), (2;2), (3;2)"
+      },
+      {
+        "id": "B",
+        "text": "(1;3), (1;5), (2;4)"
+      },
+      {
+        "id": "C",
+        "text": "(−1;1), (0;0), (1;1)"
+      },
+      {
+        "id": "D",
+        "text": "(2;4), (3;6), (4;8)"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Mỗi x chỉ được tương ứng với một y."
+    ],
+    "worked_solution": "Ở phương án B, x=1 có hai giá trị y khác nhau: 3 và 5.",
+    "skill_ids": [
+      "khai-niem-ham-so"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHVII_B27_CANONICAL.md",
+      "blob": "01d8c28d1206b2007d4c4881ceae52a29780574c",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHVII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 27, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHVII-B27-C02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Điểm N(−3;2) nằm ở đâu?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Góc phần tư I"
+      },
+      {
+        "id": "B",
+        "text": "Góc phần tư III"
+      },
+      {
+        "id": "C",
+        "text": "Góc phần tư II"
+      },
+      {
+        "id": "D",
+        "text": "Góc phần tư IV"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Hoành độ âm, tung độ dương."
+    ],
+    "worked_solution": "N ở bên trái trục Oy và phía trên trục Ox, tức góc phần tư II.",
+    "skill_ids": [
+      "toa-do-diem"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHVII_B27_CANONICAL.md",
+      "blob": "01d8c28d1206b2007d4c4881ceae52a29780574c",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHVII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 27, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHVII-B27-C03",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Điểm A(0;−4) thuộc trục nào?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Trục Oy"
+      },
+      {
+        "id": "B",
+        "text": "Trục Ox"
+      },
+      {
+        "id": "C",
+        "text": "Cả hai trục"
+      },
+      {
+        "id": "D",
+        "text": "Không thuộc trục nào"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "Hoành độ bằng 0."
+    ],
+    "worked_solution": "A nằm trên trục tung Oy, không trùng gốc O.",
+    "skill_ids": [
+      "toa-do-diem"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHVII_B27_CANONICAL.md",
+      "blob": "01d8c28d1206b2007d4c4881ceae52a29780574c",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHVII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 27, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHVII-B27-P01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Cho \\(f(x)=5-3x\\). Tính \\(f(-2)\\).",
+    "options": [
+      {
+        "id": "A",
+        "text": "−1"
+      },
+      {
+        "id": "B",
+        "text": "−11"
+      },
+      {
+        "id": "C",
+        "text": "1"
+      },
+      {
+        "id": "D",
+        "text": "11"
+      }
+    ],
+    "answer_key": "D",
+    "hints": [
+      "Thay x=−2, chú ý dấu âm."
+    ],
+    "worked_solution": "\\(f(-2)=5-3(-2)=11\\).",
+    "skill_ids": [
+      "tinh-gia-tri-ham"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHVII_B27_CANONICAL.md",
+      "blob": "01d8c28d1206b2007d4c4881ceae52a29780574c",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHVII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "D"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 27, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHVII-B27-P02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Điểm nào thuộc đồ thị hàm số \\(y=2x-3\\)?",
+    "options": [
+      {
+        "id": "A",
+        "text": "(1;1)"
+      },
+      {
+        "id": "B",
+        "text": "(3;3)"
+      },
+      {
+        "id": "C",
+        "text": "(0;3)"
+      },
+      {
+        "id": "D",
+        "text": "(−1;−1)"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Thay hoành độ vào biểu thức rồi so với tung độ."
+    ],
+    "worked_solution": "Với \\(x=3\\), \\(y=2\\cdot3-3=3\\). Chỉ (3;3) thỏa mãn.",
+    "skill_ids": [
+      "diem-thuoc-do-thi"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHVII_B27_CANONICAL.md",
+      "blob": "01d8c28d1206b2007d4c4881ceae52a29780574c",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHVII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 27, mục 2.3; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHVII-B27-P03",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Hàm số chỉ xác định tại x=−1, 0, 2 với các giá trị tương ứng 3, 1, −1. Đồ thị gồm",
+    "options": [
+      {
+        "id": "A",
+        "text": "một đường thẳng vô hạn"
+      },
+      {
+        "id": "B",
+        "text": "ba đoạn thẳng"
+      },
+      {
+        "id": "C",
+        "text": "chính xác ba điểm (−1;3), (0;1), (2;−1)"
+      },
+      {
+        "id": "D",
+        "text": "hai điểm"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Chỉ dùng những x đã được xác định."
+    ],
+    "worked_solution": "Tập xác định chỉ có ba giá trị nên đồ thị đúng ba điểm tương ứng, không tự nối thành đường.",
+    "skill_ids": [
+      "bang-gia-tri"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHVII_B27_CANONICAL.md",
+      "blob": "01d8c28d1206b2007d4c4881ceae52a29780574c",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHVII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 27, mục 2.3; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHVII-B27-W01",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Cho hàm số \\(y=3-2x\\). Lập bảng giá trị tại \\(x=-2,-1,0,1,2\\), xác định các điểm tương ứng và xét điểm M(3;−3) có thuộc đồ thị không.",
+    "answer_key": "Các tung độ: 7, 5, 3, 1, −1; M thuộc đồ thị.",
+    "worked_solution": "Thay từng x được \\(y=7,5,3,1,-1\\). Các điểm: (−2;7), (−1;5), (0;3), (1;1), (2;−1). Với x=3, y=3−6=−3 nên M thuộc đồ thị.",
+    "rubric": [
+      {
+        "criterion": "Bảng giá trị đúng",
+        "points": 1
+      },
+      {
+        "criterion": "Viết đủ và đúng các điểm",
+        "points": 1
+      },
+      {
+        "criterion": "Kiểm tra M bằng thay tọa độ",
+        "points": 1
+      }
+    ],
+    "rubric_total": 3,
+    "skill_ids": [
+      "bang-gia-tri"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHVII_B27_CANONICAL.md",
+      "blob": "01d8c28d1206b2007d4c4881ceae52a29780574c",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHVII"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 27; chấp nhận cách giải tương đương đúng; rubric chỉ để tự đối chiếu."
+  },
+  {
+    "item_id": "THCS-G8-CHVII-B28-C01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Hàm số nào sau đây là hàm số bậc nhất?",
+    "options": [
+      {
+        "id": "A",
+        "text": "\\(y=5\\)"
+      },
+      {
+        "id": "B",
+        "text": "\\(y=x^2+2\\)"
+      },
+      {
+        "id": "C",
+        "text": "\\(y=0x+1\\)"
+      },
+      {
+        "id": "D",
+        "text": "\\(y=-2x+5\\)"
+      }
+    ],
+    "answer_key": "D",
+    "hints": [
+      "Dạng ax+b với a khác 0."
+    ],
+    "worked_solution": "\\(y=-2x+5\\) có \\(a=-2\\ne0\\), \\(b=5\\).",
+    "skill_ids": [
+      "nhan-biet-ham-bac-nhat"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHVII_B28_CANONICAL.md",
+      "blob": "23355db94d6be1e5a576fe26b3ffcfad3b3dde9d",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHVII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "D"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 28, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHVII-B28-C02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Đồ thị \\(y=3x-4\\) cắt Oy tại điểm nào?",
+    "options": [
+      {
+        "id": "A",
+        "text": "(0;−4)"
+      },
+      {
+        "id": "B",
+        "text": "(−4;0)"
+      },
+      {
+        "id": "C",
+        "text": "(0;4)"
+      },
+      {
+        "id": "D",
+        "text": "(3;0)"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "Trên Oy, hoành độ bằng 0."
+    ],
+    "worked_solution": "Thay \\(x=0\\) cho \\(y=-4\\).",
+    "skill_ids": [
+      "tung-do-goc"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHVII_B28_CANONICAL.md",
+      "blob": "23355db94d6be1e5a576fe26b3ffcfad3b3dde9d",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHVII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 28, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHVII-B28-P01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Hai điểm nào có thể dùng để vẽ đồ thị \\(y=-2x\\)?",
+    "options": [
+      {
+        "id": "A",
+        "text": "(0;0), (1;2)"
+      },
+      {
+        "id": "B",
+        "text": "(0;0), (1;−2)"
+      },
+      {
+        "id": "C",
+        "text": "(1;0), (0;−2)"
+      },
+      {
+        "id": "D",
+        "text": "(2;−1), (0;0)"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Chọn hai điểm phân biệt thỏa y=−2x."
+    ],
+    "worked_solution": "(0;0) và (1;−2) đều thỏa mãn, xác định một đường thẳng.",
+    "skill_ids": [
+      "ve-do-thi-ham-bac-nhat"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHVII_B28_CANONICAL.md",
+      "blob": "23355db94d6be1e5a576fe26b3ffcfad3b3dde9d",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHVII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 28, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHVII-B28-P02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Đồ thị \\(y=2x+6\\) cắt Ox và Oy lần lượt tại",
+    "options": [
+      {
+        "id": "A",
+        "text": "(3;0), (0;6)"
+      },
+      {
+        "id": "B",
+        "text": "(0;6), (−3;0)"
+      },
+      {
+        "id": "C",
+        "text": "(−3;0), (0;6)"
+      },
+      {
+        "id": "D",
+        "text": "(−6;0), (0;2)"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Cho y=0 để tìm giao Ox, x=0 để tìm giao Oy."
+    ],
+    "worked_solution": "\\(2x+6=0\\Rightarrow x=-3\\). Khi x=0 thì y=6.",
+    "skill_ids": [
+      "ve-do-thi-ham-bac-nhat"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHVII_B28_CANONICAL.md",
+      "blob": "23355db94d6be1e5a576fe26b3ffcfad3b3dde9d",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHVII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 28, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHVII-B28-P03",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Hàm số \\(y=ax+2\\) đi qua A(3;11). Giá trị a là",
+    "options": [
+      {
+        "id": "A",
+        "text": "−3"
+      },
+      {
+        "id": "B",
+        "text": "9"
+      },
+      {
+        "id": "C",
+        "text": "13"
+      },
+      {
+        "id": "D",
+        "text": "3"
+      }
+    ],
+    "answer_key": "D",
+    "hints": [
+      "Thay tọa độ A vào biểu thức."
+    ],
+    "worked_solution": "\\(11=3a+2\\Rightarrow a=3\\ne0\\).",
+    "skill_ids": [
+      "nhan-biet-ham-bac-nhat"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHVII_B28_CANONICAL.md",
+      "blob": "23355db94d6be1e5a576fe26b3ffcfad3b3dde9d",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHVII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "D"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 28, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHVII-B28-P04",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Một dịch vụ có phí cố định 20 nghìn đồng và 5 nghìn đồng mỗi km. Đi 8 km phải trả bao nhiêu?",
+    "options": [
+      {
+        "id": "A",
+        "text": "60 nghìn đồng"
+      },
+      {
+        "id": "B",
+        "text": "40 nghìn đồng"
+      },
+      {
+        "id": "C",
+        "text": "25 nghìn đồng"
+      },
+      {
+        "id": "D",
+        "text": "100 nghìn đồng"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "\\(y=5x+20\\), x là số km không âm."
+    ],
+    "worked_solution": "\\(y=5\\cdot8+20=60\\) nghìn đồng.",
+    "skill_ids": [
+      "tinh-gia-tri-ham"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHVII_B28_CANONICAL.md",
+      "blob": "23355db94d6be1e5a576fe26b3ffcfad3b3dde9d",
+      "heading": "§3.5",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHVII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 28, mục 3.5; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHVII-B28-W01",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Vẽ đồ thị \\(y=-x+3\\) qua giao điểm với hai trục. Kiểm tra điểm M(−1;4) và N(2;2).",
+    "answer_key": "P(0;3), Q(3;0); đường thẳng PQ. M thuộc, N không thuộc.",
+    "worked_solution": "Cho x=0 được P(0;3). Cho y=0 được Q(3;0). Vẽ đường thẳng đi qua P, Q trên hệ trục có chia đơn vị. Với x=−1, y=4 nên M thuộc. Với x=2, y=1 khác 2 nên N không thuộc.",
+    "rubric": [
+      {
+        "criterion": "Tính giao Oy",
+        "points": 1
+      },
+      {
+        "criterion": "Tính giao Ox",
+        "points": 1
+      },
+      {
+        "criterion": "Vẽ đúng đường thẳng qua hai điểm",
+        "points": 1
+      },
+      {
+        "criterion": "Kiểm tra đúng cả M và N",
+        "points": 1
+      }
+    ],
+    "rubric_total": 4,
+    "skill_ids": [
+      "ve-do-thi-ham-bac-nhat"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHVII_B28_CANONICAL.md",
+      "blob": "23355db94d6be1e5a576fe26b3ffcfad3b3dde9d",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHVII"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 28; chấp nhận cách giải tương đương đúng; rubric chỉ để tự đối chiếu."
+  },
+  {
+    "item_id": "THCS-G8-CHVII-B29-C01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Hệ số góc của \\(y=7-4x\\) là",
+    "options": [
+      {
+        "id": "A",
+        "text": "7"
+      },
+      {
+        "id": "B",
+        "text": "4"
+      },
+      {
+        "id": "C",
+        "text": "−4"
+      },
+      {
+        "id": "D",
+        "text": "−7"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Viết lại theo dạng y=ax+b."
+    ],
+    "worked_solution": "\\(y=-4x+7\\) nên hệ số góc bằng −4.",
+    "skill_ids": [
+      "he-so-goc"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHVII_B29_CANONICAL.md",
+      "blob": "933291299378c564e629b8cd50c31b7bd5a3f015",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHVII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 29, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHVII-B29-C02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Đường thẳng \\(y=-3x+1\\) tạo với chiều dương Ox góc",
+    "options": [
+      {
+        "id": "A",
+        "text": "nhọn"
+      },
+      {
+        "id": "B",
+        "text": "tù"
+      },
+      {
+        "id": "C",
+        "text": "vuông"
+      },
+      {
+        "id": "D",
+        "text": "bẹt"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Xét dấu hệ số góc."
+    ],
+    "worked_solution": "Hệ số góc âm nên góc tạo bởi đường thẳng và chiều dương Ox là góc tù.",
+    "skill_ids": [
+      "he-so-goc"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHVII_B29_CANONICAL.md",
+      "blob": "933291299378c564e629b8cd50c31b7bd5a3f015",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHVII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 29, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHVII-B29-P01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Đường thẳng nào song song với \\(y=2x-5\\)?",
+    "options": [
+      {
+        "id": "A",
+        "text": "\\(y=2x+1\\)"
+      },
+      {
+        "id": "B",
+        "text": "\\(y=-2x-5\\)"
+      },
+      {
+        "id": "C",
+        "text": "\\(y=2x-5\\)"
+      },
+      {
+        "id": "D",
+        "text": "\\(y=5x-2\\)"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "Cùng hệ số góc, khác tung độ gốc."
+    ],
+    "worked_solution": "\\(y=2x+1\\) có cùng hệ số góc 2 nhưng tung độ gốc khác −5.",
+    "skill_ids": [
+      "vi-tri-hai-duong-thang"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHVII_B29_CANONICAL.md",
+      "blob": "933291299378c564e629b8cd50c31b7bd5a3f015",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHVII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 29, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHVII-B29-P02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Hai đường thẳng \\(y=3x-2\\) và \\(y=3(x-1)+1\\) có vị trí nào?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Song song phân biệt"
+      },
+      {
+        "id": "B",
+        "text": "Cắt nhau"
+      },
+      {
+        "id": "C",
+        "text": "Vuông góc"
+      },
+      {
+        "id": "D",
+        "text": "Trùng nhau"
+      }
+    ],
+    "answer_key": "D",
+    "hints": [
+      "Thu gọn vế phải của đường thứ hai."
+    ],
+    "worked_solution": "\\(3(x-1)+1=3x-2\\). Hai đường có cùng hệ số góc và tung độ gốc.",
+    "skill_ids": [
+      "vi-tri-hai-duong-thang"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHVII_B29_CANONICAL.md",
+      "blob": "933291299378c564e629b8cd50c31b7bd5a3f015",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHVII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "D"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 29, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHVII-B29-P03",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Để \\(y=(m-2)x+4\\) song song với \\(y=5x-1\\), m bằng",
+    "options": [
+      {
+        "id": "A",
+        "text": "3"
+      },
+      {
+        "id": "B",
+        "text": "7"
+      },
+      {
+        "id": "C",
+        "text": "−3"
+      },
+      {
+        "id": "D",
+        "text": "5"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Cùng hệ số góc, tung độ gốc khác nhau."
+    ],
+    "worked_solution": "\\(m-2=5\\Rightarrow m=7\\); hệ số góc khác 0 và \\(4\\ne-1\\).",
+    "skill_ids": [
+      "vi-tri-hai-duong-thang"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHVII_B29_CANONICAL.md",
+      "blob": "933291299378c564e629b8cd50c31b7bd5a3f015",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHVII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 29, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHVII-B29-P04",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Giao điểm của \\(y=2x+1\\) và \\(y=-x+7\\) là",
+    "options": [
+      {
+        "id": "A",
+        "text": "(3;7)"
+      },
+      {
+        "id": "B",
+        "text": "(5;2)"
+      },
+      {
+        "id": "C",
+        "text": "(2;5)"
+      },
+      {
+        "id": "D",
+        "text": "(1;3)"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Cho hai biểu thức y bằng nhau."
+    ],
+    "worked_solution": "\\(2x+1=-x+7\\Rightarrow x=2\\), suy ra \\(y=5\\).",
+    "skill_ids": [
+      "giao-diem-do-thi"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHVII_B29_CANONICAL.md",
+      "blob": "933291299378c564e629b8cd50c31b7bd5a3f015",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHVII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 29, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHVII-B29-W01",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Cho \\(d_1:y=(m+1)x+3\\) và \\(d_2:y=(3-m)x-2\\). Tìm điều kiện để cả hai là đồ thị hàm số bậc nhất; tìm m để hai đường song song; với m=0, tìm giao điểm.",
+    "answer_key": "\\(m\\ne-1,3\\); \\(m=1\\); giao điểm \\((5/2;11/2)\\).",
+    "worked_solution": "Điều kiện \\(m+1\\ne0,3-m\\ne0\\). Song song khi \\(m+1=3-m\\Rightarrow m=1\\), thỏa điều kiện và tung độ gốc khác nhau. Với m=0, \\(x+3=3x-2\\Rightarrow x=5/2\\); \\(y=11/2\\).",
+    "rubric": [
+      {
+        "criterion": "Điều kiện hai hệ số khác 0",
+        "points": 1
+      },
+      {
+        "criterion": "Giải điều kiện song song và kiểm tung độ gốc",
+        "points": 1
+      },
+      {
+        "criterion": "Lập phương trình giao điểm đúng",
+        "points": 1
+      },
+      {
+        "criterion": "Tính và kiểm tọa độ giao điểm",
+        "points": 1
+      }
+    ],
+    "rubric_total": 4,
+    "skill_ids": [
+      "vi-tri-hai-duong-thang"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHVII_B29_CANONICAL.md",
+      "blob": "933291299378c564e629b8cd50c31b7bd5a3f015",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHVII"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 29; chấp nhận cách giải tương đương đúng; rubric chỉ để tự đối chiếu."
+  },
+  {
+    "item_id": "THCS-G8-CHVII-B29-W02",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Viết phương trình đường thẳng có hệ số góc −2, đi qua P(3;1). Tìm giao điểm với Ox và Oy; nhận xét góc với chiều dương Ox.",
+    "answer_key": "\\(y=-2x+7\\); (7/2;0), (0;7); góc tù.",
+    "worked_solution": "Đặt \\(y=-2x+b\\). Thay P: \\(1=-6+b\\Rightarrow b=7\\). Khi y=0, x=7/2; khi x=0, y=7. Hệ số góc âm nên góc tù.",
+    "rubric": [
+      {
+        "criterion": "Tìm đúng b",
+        "points": 1
+      },
+      {
+        "criterion": "Viết đúng phương trình",
+        "points": 1
+      },
+      {
+        "criterion": "Tìm đúng hai giao điểm",
+        "points": 1
+      },
+      {
+        "criterion": "Nhận xét góc đúng",
+        "points": 1
+      }
+    ],
+    "rubric_total": 4,
+    "skill_ids": [
+      "he-so-goc"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHVII_B29_CANONICAL.md",
+      "blob": "933291299378c564e629b8cd50c31b7bd5a3f015",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHVII"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 29; chấp nhận cách giải tương đương đúng; rubric chỉ để tự đối chiếu."
+  },
+  {
+    "item_id": "THCS-G8-CHVII-B26-P05",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Một đội làm 5 giờ theo năng suất ban đầu, sau đó làm 3 giờ với năng suất tăng 4 sản phẩm/giờ. Tổng số sản phẩm là 92. Năng suất ban đầu bằng bao nhiêu?",
+    "options": [
+      {
+        "id": "A",
+        "text": "10 sản phẩm/giờ"
+      },
+      {
+        "id": "B",
+        "text": "12 sản phẩm/giờ"
+      },
+      {
+        "id": "C",
+        "text": "14 sản phẩm/giờ"
+      },
+      {
+        "id": "D",
+        "text": "8 sản phẩm/giờ"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "Gọi năng suất ban đầu là x; khối lượng bằng năng suất nhân thời gian."
+    ],
+    "worked_solution": "5x+3(x+4)=92, nên 8x=80 và x=10, phù hợp; kiểm 50+42=92.",
+    "skill_ids": [
+      "lap-phuong-trinh"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHVII_B26_CANONICAL.md",
+      "blob": "402f42289dbdd68a8285d6fee896b5a94f96b8f3",
+      "heading": "§3.6",
+      "provenance": "ORIGINAL_AUTHORING_SBT_KNTT_G8_CHVII_SUPPLEMENT"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 26, mục 3.6; thử lại sau khi hiểu lời giải."
+  }
+]

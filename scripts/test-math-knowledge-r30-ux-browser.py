@@ -36,6 +36,13 @@ for entry in roster.group(1).strip().splitlines():
 EXPECTED["10-ham-so-do-thi"]=10
 assert len(EXPECTED)==24
 
+# The SGK pilot must preserve existing Topic behavior, not introduce a new
+# Topic layout. Default full roster and assertions remain unchanged.
+import sys
+if "--sgk-regression" in sys.argv:
+    SLUGS=[s for s in SLUGS if s in ("02-so-va-phep-tinh","10-ham-so-do-thi","13-goc-va-duong-thang")]
+    assert len(SLUGS)==3
+
 with sync_playwright() as pw:
     browser=pw.chromium.launch(executable_path=CHROME,headless=True,
                                args=["--no-sandbox","--disable-dev-shm-usage"])

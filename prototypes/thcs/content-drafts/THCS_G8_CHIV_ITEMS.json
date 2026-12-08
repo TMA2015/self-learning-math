@@ -1,0 +1,1296 @@
+[
+  {
+    "item_id": "THCS-G8-CHIV-B15-C01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Tỉ số của hai đoạn dài 36 cm và 1,2 m theo thứ tự là:",
+    "options": [
+      {
+        "id": "A",
+        "text": "30"
+      },
+      {
+        "id": "B",
+        "text": "3/10"
+      },
+      {
+        "id": "C",
+        "text": "3/100"
+      },
+      {
+        "id": "D",
+        "text": "10/3"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Đổi 1,2 m sang cm trước khi lập tỉ số."
+    ],
+    "worked_solution": "1,2 m=120 cm, tỉ số 36/120=3/10.",
+    "skill_ids": [
+      "ti-le-doan-thang"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHIV_B15_CANONICAL.md",
+      "blob": "78e3d9e8e0c27f213d0986eb56c193801bc6690e",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHIV"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 15, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHIV-B15-C02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Hai đoạn dài 4 cm và 7 cm tỉ lệ với cặp nào theo đúng thứ tự?",
+    "options": [
+      {
+        "id": "A",
+        "text": "21 cm và 12 cm"
+      },
+      {
+        "id": "B",
+        "text": "8 cm và 21 cm"
+      },
+      {
+        "id": "C",
+        "text": "4 cm và 14 cm"
+      },
+      {
+        "id": "D",
+        "text": "12 cm và 21 cm"
+      }
+    ],
+    "answer_key": "D",
+    "hints": [
+      "So tỉ số của mỗi cặp."
+    ],
+    "worked_solution": "12/21=4/7; ba cặp còn lại có tỉ số khác.",
+    "skill_ids": [
+      "ti-le-doan-thang"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHIV_B15_CANONICAL.md",
+      "blob": "78e3d9e8e0c27f213d0986eb56c193801bc6690e",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHIV"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "D"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 15, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHIV-B15-C03",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Trong tam giác ABC, M nằm trong AB, N nằm trong AC và MN∥BC. Tỉ số MB/AB bằng tỉ số nào?",
+    "options": [
+      {
+        "id": "A",
+        "text": "NC/AC"
+      },
+      {
+        "id": "B",
+        "text": "AN/AC"
+      },
+      {
+        "id": "C",
+        "text": "AN/NC"
+      },
+      {
+        "id": "D",
+        "text": "AC/NC"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "So phần còn lại trên cả cạnh."
+    ],
+    "worked_solution": "Thalès thuận cho MB/AB=NC/AC.",
+    "skill_ids": [
+      "thales-thuan"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHIV_B15_CANONICAL.md",
+      "blob": "78e3d9e8e0c27f213d0986eb56c193801bc6690e",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHIV"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 15, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHIV-B15-P01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Trong tam giác ABC, D nằm trong AB, E nằm trong AC, DE∥BC. AD=6 cm, AB=14 cm, AE=9 cm. Tính AC.",
+    "options": [
+      {
+        "id": "A",
+        "text": "13,5 cm"
+      },
+      {
+        "id": "B",
+        "text": "18 cm"
+      },
+      {
+        "id": "C",
+        "text": "21 cm"
+      },
+      {
+        "id": "D",
+        "text": "24 cm"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Lập AD/AB=AE/AC."
+    ],
+    "worked_solution": "6/14=9/AC, nên AC=9·14/6=21 cm.",
+    "skill_ids": [
+      "thales-thuan"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHIV_B15_CANONICAL.md",
+      "blob": "78e3d9e8e0c27f213d0986eb56c193801bc6690e",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHIV"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 15, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHIV-B15-P02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Trong tam giác ABC, M nằm trong AB, N nằm trong AC, MN∥BC. AM=7 cm, MB=5 cm, NC=10 cm. Tính AN.",
+    "options": [
+      {
+        "id": "A",
+        "text": "3,5 cm"
+      },
+      {
+        "id": "B",
+        "text": "12 cm"
+      },
+      {
+        "id": "C",
+        "text": "20 cm"
+      },
+      {
+        "id": "D",
+        "text": "14 cm"
+      }
+    ],
+    "answer_key": "D",
+    "hints": [
+      "Dùng AM/MB=AN/NC."
+    ],
+    "worked_solution": "7/5=AN/10 nên AN=14 cm.",
+    "skill_ids": [
+      "thales-thuan"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHIV_B15_CANONICAL.md",
+      "blob": "78e3d9e8e0c27f213d0986eb56c193801bc6690e",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHIV"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "D"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 15, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHIV-B15-P03",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Trong tam giác ABC, D nằm trong AB, E nằm trong AC, AD=8 cm, DB=12 cm, AE=10 cm. EC phải bằng bao nhiêu để DE∥BC?",
+    "options": [
+      {
+        "id": "A",
+        "text": "6,4 cm"
+      },
+      {
+        "id": "B",
+        "text": "15 cm"
+      },
+      {
+        "id": "C",
+        "text": "12 cm"
+      },
+      {
+        "id": "D",
+        "text": "18 cm"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Để song song, hai tỉ số phần đầu/phần còn lại phải bằng nhau."
+    ],
+    "worked_solution": "8/12=10/EC cho EC=15 cm. Khi đó Thalès đảo cho DE∥BC.",
+    "skill_ids": [
+      "thales-dao"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHIV_B15_CANONICAL.md",
+      "blob": "78e3d9e8e0c27f213d0986eb56c193801bc6690e",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHIV"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 15, mục 2.3; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHIV-B15-P04",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Trong tam giác ABC, D nằm trong AB, E nằm trong AC. AD=4 cm, AB=12 cm, AE=5 cm, AC=14 cm. Kết luận nào đúng?",
+    "options": [
+      {
+        "id": "A",
+        "text": "DE∥BC vì 4<12 và 5<14."
+      },
+      {
+        "id": "B",
+        "text": "DE∥BC vì 4/12=5/14."
+      },
+      {
+        "id": "C",
+        "text": "DE không song song BC vì 4/12 khác 5/14."
+      },
+      {
+        "id": "D",
+        "text": "Không thể biết DE có song song BC hay không."
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "So sánh tích chéo, rồi dùng điều kiện cần của Thalès thuận."
+    ],
+    "worked_solution": "4·14=56, 5·12=60. Hai tỉ số khác nhau nên nếu DE∥BC sẽ mâu thuẫn Thalès thuận.",
+    "skill_ids": [
+      "thales-dao"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHIV_B15_CANONICAL.md",
+      "blob": "78e3d9e8e0c27f213d0986eb56c193801bc6690e",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHIV"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 15, mục 2.3; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHIV-B15-P05",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Ba điểm C,D,A thẳng hàng theo thứ tự đó; C,E,B thẳng hàng theo thứ tự đó, AB∥DE. Biết CD=24 m, DA=36 m, CE=30 m. Tính EB.",
+    "options": [
+      {
+        "id": "A",
+        "text": "45 m"
+      },
+      {
+        "id": "B",
+        "text": "20 m"
+      },
+      {
+        "id": "C",
+        "text": "75 m"
+      },
+      {
+        "id": "D",
+        "text": "18 m"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "Xét tam giác CAB, lập CD/DA=CE/EB."
+    ],
+    "worked_solution": "24/36=30/EB, suy EB=45 m.",
+    "skill_ids": [
+      "thales-thuan"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHIV_B15_CANONICAL.md",
+      "blob": "78e3d9e8e0c27f213d0986eb56c193801bc6690e",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHIV"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 15, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHIV-B15-W01",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Tam giác ABC có AB=18 cm, AC=24 cm, BC=27 cm. D nằm trong AB, AD=6 cm; E nằm trong AC, EC=16 cm. (a) Tính AE. (b) Chứng minh DE∥BC. (c) Qua điểm M trên AB với AM=9 cm kẻ đường song song BC cắt AC tại N. Tính AN và EN.",
+    "answer_key": "AE=8 cm; DE∥BC; AN=12 cm; EN=4 cm.",
+    "worked_solution": "AE=24−16=8 cm. AD/AB=6/18=1/3 và AE/AC=8/24=1/3; Thalès đảo suy DE∥BC. Thalès thuận với MN∥BC cho AN/AC=9/18=1/2, AN=12 cm. Vì A,E,N,C theo thứ tự, EN=12−8=4 cm.",
+    "rubric": [
+      {
+        "criterion": "Tính AE đúng.",
+        "points": 1
+      },
+      {
+        "criterion": "Lập hai tỉ số và dùng Thalès đảo.",
+        "points": 1
+      },
+      {
+        "criterion": "Dùng Thalès thuận tính AN.",
+        "points": 1
+      },
+      {
+        "criterion": "Xác định thứ tự điểm và tính EN.",
+        "points": 1
+      }
+    ],
+    "rubric_total": 4,
+    "skill_ids": [
+      "thales-thuan",
+      "thales-dao",
+      "ti-le-doan-thang"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHIV_B15_CANONICAL.md",
+      "blob": "78e3d9e8e0c27f213d0986eb56c193801bc6690e",
+      "heading": "§2.1–2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHIV"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 15; chấp nhận cách giải tương đương đúng; rubric chỉ để tự đối chiếu."
+  },
+  {
+    "item_id": "THCS-G8-CHIV-B15-W02",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Tam giác ABC có AB=20 cm, AC=25 cm, BC=30 cm. D nằm trong BC với BD=12 cm. Qua D kẻ đường thẳng song song AC cắt AB tại E, đường thẳng song song AB cắt AC tại F. (a) Tính BE, CF. (b) Tính AE, AF. (c) Chứng minh AEDF là hình bình hành và tính chu vi.",
+    "answer_key": "BE=8 cm, CF=15 cm; AE=12 cm, AF=10 cm; chu vi AEDF=44 cm.",
+    "worked_solution": "BD/BC=12/30=2/5; DC/BC=18/30=3/5. Vì ED∥AC, BE/BA=2/5, BE=8. Vì FD∥AB, CF/CA=3/5, CF=15. AE=20−8=12, AF=25−15=10. AE∥DF, AF∥ED nên AEDF là hình bình hành. Chu vi 2(12+10)=44 cm.",
+    "rubric": [
+      {
+        "criterion": "Lập tỉ số và tính BE, CF.",
+        "points": 1
+      },
+      {
+        "criterion": "Tính AE và AF.",
+        "points": 1
+      },
+      {
+        "criterion": "Chứng minh hai cặp cạnh đối song song.",
+        "points": 1
+      },
+      {
+        "criterion": "Tính chu vi đúng.",
+        "points": 1
+      }
+    ],
+    "rubric_total": 4,
+    "skill_ids": [
+      "thales-thuan",
+      "ti-le-doan-thang"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHIV_B15_CANONICAL.md",
+      "blob": "78e3d9e8e0c27f213d0986eb56c193801bc6690e",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHIV"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 15; chấp nhận cách giải tương đương đúng; rubric chỉ để tự đối chiếu."
+  },
+  {
+    "item_id": "THCS-G8-CHIV-B16-C01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Trong tam giác ABC, M,N,P lần lượt là trung điểm AB, AC, BC. Đoạn nào là đường trung bình song song AC?",
+    "options": [
+      {
+        "id": "A",
+        "text": "AM"
+      },
+      {
+        "id": "B",
+        "text": "MP"
+      },
+      {
+        "id": "C",
+        "text": "MN"
+      },
+      {
+        "id": "D",
+        "text": "NP"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Nối trung điểm của hai cạnh khác AC."
+    ],
+    "worked_solution": "MP nối trung điểm AB và BC nên song song AC.",
+    "skill_ids": [
+      "duong-trung-binh"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHIV_B16_CANONICAL.md",
+      "blob": "6e7bd6d535b3bbc56edefb200b5fc503fb7b0abf",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHIV"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 16, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHIV-B16-C02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Tam giác ABC có M là trung điểm AB. Qua M kẻ đường song song BC cắt AC tại N. Điều nào chắc chắn đúng?",
+    "options": [
+      {
+        "id": "A",
+        "text": "N là trung điểm BC"
+      },
+      {
+        "id": "B",
+        "text": "AN=AM"
+      },
+      {
+        "id": "C",
+        "text": "MN=AB/2"
+      },
+      {
+        "id": "D",
+        "text": "N là trung điểm AC"
+      }
+    ],
+    "answer_key": "D",
+    "hints": [
+      "Dùng Thalès thuận với AM/AB=1/2."
+    ],
+    "worked_solution": "AN/AC=AM/AB=1/2 nên N là trung điểm AC.",
+    "skill_ids": [
+      "duong-trung-binh"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHIV_B16_CANONICAL.md",
+      "blob": "6e7bd6d535b3bbc56edefb200b5fc503fb7b0abf",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHIV"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "D"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 16, mục 2.3; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHIV-B16-P01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Đường trung bình DE của tam giác ABC nối trung điểm AB và AC, DE=8,5 cm. BC bằng:",
+    "options": [
+      {
+        "id": "A",
+        "text": "17 cm"
+      },
+      {
+        "id": "B",
+        "text": "4,25 cm"
+      },
+      {
+        "id": "C",
+        "text": "8,5 cm"
+      },
+      {
+        "id": "D",
+        "text": "25,5 cm"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "Cạnh thứ ba bằng hai lần đường trung bình."
+    ],
+    "worked_solution": "BC=2DE=17 cm.",
+    "skill_ids": [
+      "duong-trung-binh"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHIV_B16_CANONICAL.md",
+      "blob": "6e7bd6d535b3bbc56edefb200b5fc503fb7b0abf",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHIV"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 16, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHIV-B16-P02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Tam giác ABC có AB=10 cm, AC=13 cm, BC=17 cm. Chu vi tam giác có ba đỉnh là ba trung điểm của ABC bằng:",
+    "options": [
+      {
+        "id": "A",
+        "text": "40 cm"
+      },
+      {
+        "id": "B",
+        "text": "13 cm"
+      },
+      {
+        "id": "C",
+        "text": "20 cm"
+      },
+      {
+        "id": "D",
+        "text": "10 cm"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Mỗi cạnh của tam giác trung điểm bằng nửa cạnh tương ứng."
+    ],
+    "worked_solution": "Chu vi bằng (10+13+17)/2=20 cm.",
+    "skill_ids": [
+      "duong-trung-binh"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHIV_B16_CANONICAL.md",
+      "blob": "6e7bd6d535b3bbc56edefb200b5fc503fb7b0abf",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHIV"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 16, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHIV-B16-P03",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Tam giác ABC có H là trung điểm BC. Đường qua H song song AB cắt AC tại K. AC=14 cm, AB=18 cm. Cặp độ dài AK và HK là:",
+    "options": [
+      {
+        "id": "A",
+        "text": "7 cm và 18 cm"
+      },
+      {
+        "id": "B",
+        "text": "14 cm và 9 cm"
+      },
+      {
+        "id": "C",
+        "text": "9 cm và 7 cm"
+      },
+      {
+        "id": "D",
+        "text": "7 cm và 9 cm"
+      }
+    ],
+    "answer_key": "D",
+    "hints": [
+      "K là trung điểm AC; HK là đường trung bình."
+    ],
+    "worked_solution": "AK=AC/2=7 cm, HK=AB/2=9 cm.",
+    "skill_ids": [
+      "duong-trung-binh"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHIV_B16_CANONICAL.md",
+      "blob": "6e7bd6d535b3bbc56edefb200b5fc503fb7b0abf",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHIV"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "D"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 16, mục 2.3; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHIV-B16-P04",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Hai điểm B,C cách nhau bởi vật cản. Chọn A sao cho xác định được trung điểm M,N của AB,AC. Đo MN=43,5 m. Khoảng cách BC là:",
+    "options": [
+      {
+        "id": "A",
+        "text": "21,75 m"
+      },
+      {
+        "id": "B",
+        "text": "87 m"
+      },
+      {
+        "id": "C",
+        "text": "43,5 m"
+      },
+      {
+        "id": "D",
+        "text": "130,5 m"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Xác nhận M,N là trung điểm rồi dùng định lí."
+    ],
+    "worked_solution": "MN=BC/2, nên BC=87 m.",
+    "skill_ids": [
+      "duong-trung-binh"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHIV_B16_CANONICAL.md",
+      "blob": "6e7bd6d535b3bbc56edefb200b5fc503fb7b0abf",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHIV"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 16, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHIV-B16-W01",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Tam giác ABC có AB=12 cm, AC=16 cm, BC=20 cm. M là trung điểm AB, đường qua M song song BC cắt AC tại N; P là trung điểm BC. (a) Chứng minh N là trung điểm AC. (b) Chứng minh MNPB là hình bình hành. (c) Tính chu vi MNPB.",
+    "answer_key": "N là trung điểm AC; MNPB là hình bình hành; chu vi 32 cm.",
+    "worked_solution": "MN∥BC, M là trung điểm AB nên N là trung điểm AC. NP nối trung điểm AC,BC nên NP∥AB. MN∥BP, NP∥MB, suy MNPB là hình bình hành. MN=BC/2=10, MB=AB/2=6; chu vi 2(10+6)=32 cm.",
+    "rubric": [
+      {
+        "criterion": "Dùng định lí qua trung điểm và song song.",
+        "points": 1
+      },
+      {
+        "criterion": "Suy NP∥AB.",
+        "points": 1
+      },
+      {
+        "criterion": "Kết luận hình bình hành.",
+        "points": 1
+      },
+      {
+        "criterion": "Tính đúng cạnh và chu vi.",
+        "points": 1
+      }
+    ],
+    "rubric_total": 4,
+    "skill_ids": [
+      "duong-trung-binh",
+      "thales-dao"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHIV_B16_CANONICAL.md",
+      "blob": "6e7bd6d535b3bbc56edefb200b5fc503fb7b0abf",
+      "heading": "§2.2–2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHIV"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 16; chấp nhận cách giải tương đương đúng; rubric chỉ để tự đối chiếu."
+  },
+  {
+    "item_id": "THCS-G8-CHIV-B16-W02",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Hình bình hành ABCD có AB=14 cm, AD=10 cm. O là giao hai đường chéo, H là trung điểm AB. Qua O kẻ đường thẳng song song AB cắt AD tại K. (a) Chứng minh K là trung điểm AD. (b) Chứng minh AHOK là hình bình hành. (c) Tính HO, OK và chu vi AHOK.",
+    "answer_key": "K là trung điểm AD; AHOK là hình bình hành; HO=5 cm, OK=7 cm, chu vi 24 cm.",
+    "worked_solution": "O là trung điểm BD. Trong tam giác DAB, OK∥AB nên K là trung điểm DA. H,O là trung điểm AB,BD nên HO∥AD, HO=AD/2=5. O,K là trung điểm DB,DA nên OK=AB/2=7. AH∥OK, AK∥HO nên AHOK là hình bình hành; chu vi 2(5+7)=24 cm.",
+    "rubric": [
+      {
+        "criterion": "Xác định O là trung điểm BD và suy K là trung điểm AD.",
+        "points": 1
+      },
+      {
+        "criterion": "Dùng đường trung bình HO.",
+        "points": 1
+      },
+      {
+        "criterion": "Chứng minh hình bình hành.",
+        "points": 1
+      },
+      {
+        "criterion": "Tính hai cạnh và chu vi.",
+        "points": 1
+      }
+    ],
+    "rubric_total": 4,
+    "skill_ids": [
+      "duong-trung-binh",
+      "thales-thuan"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHIV_B16_CANONICAL.md",
+      "blob": "6e7bd6d535b3bbc56edefb200b5fc503fb7b0abf",
+      "heading": "§2.2–2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHIV"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 16; chấp nhận cách giải tương đương đúng; rubric chỉ để tự đối chiếu."
+  },
+  {
+    "item_id": "THCS-G8-CHIV-B17-C01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Tam giác MNP có MI là phân giác góc NMP, I nằm trong NP. Hệ thức luôn đúng là:",
+    "options": [
+      {
+        "id": "A",
+        "text": "NI/IP=MP/MN"
+      },
+      {
+        "id": "B",
+        "text": "MI/IP=MN/MP"
+      },
+      {
+        "id": "C",
+        "text": "NI/IP=MN/MP"
+      },
+      {
+        "id": "D",
+        "text": "NI/NP=MN/MP"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Đoạn phía N ứng với cạnh MN, đoạn phía P ứng với MP."
+    ],
+    "worked_solution": "Theo tính chất phân giác, NI/IP=MN/MP.",
+    "skill_ids": [
+      "tinh-chat-duong-phan-giac"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHIV_B17_CANONICAL.md",
+      "blob": "9ce8e4b2deaef4e769b84b60e0c558b8bf1dc322",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHIV"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 17, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHIV-B17-C02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "AD là đường phân giác trong góc A của tam giác ABC, D nằm trong BC. Khi nào D là trung điểm BC?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Khi AB=AC"
+      },
+      {
+        "id": "B",
+        "text": "Khi AD=AB"
+      },
+      {
+        "id": "C",
+        "text": "Khi BC=AC"
+      },
+      {
+        "id": "D",
+        "text": "Với mọi tam giác ABC"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "BD/DC=1 khi và chỉ khi AB/AC=1."
+    ],
+    "worked_solution": "BD=DC tương đương AB=AC.",
+    "skill_ids": [
+      "tinh-chat-duong-phan-giac"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHIV_B17_CANONICAL.md",
+      "blob": "9ce8e4b2deaef4e769b84b60e0c558b8bf1dc322",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHIV"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 17, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHIV-B17-P01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Tam giác ABC có AB=12 cm, AC=18 cm, BC=25 cm. AD phân giác góc A. BD bằng:",
+    "options": [
+      {
+        "id": "A",
+        "text": "15 cm"
+      },
+      {
+        "id": "B",
+        "text": "10 cm"
+      },
+      {
+        "id": "C",
+        "text": "12 cm"
+      },
+      {
+        "id": "D",
+        "text": "8 cm"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "BD:DC=2:3, tổng 25 cm."
+    ],
+    "worked_solution": "BD=25·2/5=10 cm.",
+    "skill_ids": [
+      "tinh-chat-duong-phan-giac"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHIV_B17_CANONICAL.md",
+      "blob": "9ce8e4b2deaef4e769b84b60e0c558b8bf1dc322",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHIV"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 17, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHIV-B17-P02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Tam giác ABC có AB=10 cm, AC=14 cm, AD phân giác góc A. Biết BD=5 cm. Tính DC.",
+    "options": [
+      {
+        "id": "A",
+        "text": "3,5 cm"
+      },
+      {
+        "id": "B",
+        "text": "9 cm"
+      },
+      {
+        "id": "C",
+        "text": "12 cm"
+      },
+      {
+        "id": "D",
+        "text": "7 cm"
+      }
+    ],
+    "answer_key": "D",
+    "hints": [
+      "BD/DC=AB/AC."
+    ],
+    "worked_solution": "5/DC=10/14, suy DC=7 cm.",
+    "skill_ids": [
+      "tinh-chat-duong-phan-giac"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHIV_B17_CANONICAL.md",
+      "blob": "9ce8e4b2deaef4e769b84b60e0c558b8bf1dc322",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHIV"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "D"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 17, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHIV-B17-P03",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Tam giác ABC có AB=15 cm, AC=20 cm, BC=28 cm. Điểm D nằm trong BC, BD=12 cm. AD là phân giác góc A vì:",
+    "options": [
+      {
+        "id": "A",
+        "text": "BD/DC=12/16=15/20"
+      },
+      {
+        "id": "B",
+        "text": "BD/DC=12/28"
+      },
+      {
+        "id": "C",
+        "text": "BD=AB"
+      },
+      {
+        "id": "D",
+        "text": "AB+AC=BC"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "Tính DC rồi so đúng tỉ số hai cạnh kề."
+    ],
+    "worked_solution": "DC=28−12=16; 12/16=15/20=3/4, dùng chú ý đảo.",
+    "skill_ids": [
+      "tinh-chat-duong-phan-giac"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHIV_B17_CANONICAL.md",
+      "blob": "9ce8e4b2deaef4e769b84b60e0c558b8bf1dc322",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHIV"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 17, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHIV-B17-P04",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Tam giác ABC có AB:AC=4:7, BC=22 cm. AD phân giác góc A. Hiệu DC−BD bằng:",
+    "options": [
+      {
+        "id": "A",
+        "text": "3 cm"
+      },
+      {
+        "id": "B",
+        "text": "8 cm"
+      },
+      {
+        "id": "C",
+        "text": "6 cm"
+      },
+      {
+        "id": "D",
+        "text": "14 cm"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "BD:DC=4:7, mỗi phần dài 2 cm."
+    ],
+    "worked_solution": "BD=8 cm, DC=14 cm, hiệu 6 cm.",
+    "skill_ids": [
+      "tinh-chat-duong-phan-giac"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHIV_B17_CANONICAL.md",
+      "blob": "9ce8e4b2deaef4e769b84b60e0c558b8bf1dc322",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHIV"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 17, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHIV-B17-P05",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Tam giác ABC có AB=9 cm, AC=12 cm, BC=15 cm. D là trung điểm BC. Kết luận nào đúng?",
+    "options": [
+      {
+        "id": "A",
+        "text": "AD luôn là phân giác vì D là trung điểm."
+      },
+      {
+        "id": "B",
+        "text": "AD là phân giác vì ABC là tam giác vuông."
+      },
+      {
+        "id": "C",
+        "text": "Không thể kết luận AD có là phân giác không."
+      },
+      {
+        "id": "D",
+        "text": "AD không là phân giác góc A vì AB khác AC."
+      }
+    ],
+    "answer_key": "D",
+    "hints": [
+      "Nếu AD là phân giác thì BD/DC phải bằng AB/AC."
+    ],
+    "worked_solution": "BD/DC=1 nhưng AB/AC=3/4. Không thỏa tính chất đường phân giác.",
+    "skill_ids": [
+      "tinh-chat-duong-phan-giac"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHIV_B17_CANONICAL.md",
+      "blob": "9ce8e4b2deaef4e769b84b60e0c558b8bf1dc322",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHIV"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "D"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 17, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHIV-B17-W01",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Tam giác ABC có AB=14 cm, AC=21 cm, BC=25 cm. AD là phân giác góc A, D thuộc BC. (a) Tính BD,DC. (b) Lấy E nằm trong BC với BE=8 cm. AE có là phân giác góc A không? Giải thích.",
+    "answer_key": "BD=10 cm, DC=15 cm; AE không là phân giác.",
+    "worked_solution": "Từ BD/DC=14/21=2/3 và BD+DC=25, suy BD=10, DC=15. Với E, EC=25−8=17, BE/EC=8/17 khác 2/3 (24 khác 34). Nếu AE là phân giác sẽ mâu thuẫn định lí.",
+    "rubric": [
+      {
+        "criterion": "Lập tỉ số đúng.",
+        "points": 1
+      },
+      {
+        "criterion": "Dùng tổng, tính BD, DC.",
+        "points": 1
+      },
+      {
+        "criterion": "Tính EC và so tỉ số.",
+        "points": 1
+      },
+      {
+        "criterion": "Kết luận có căn cứ.",
+        "points": 1
+      }
+    ],
+    "rubric_total": 4,
+    "skill_ids": [
+      "tinh-chat-duong-phan-giac",
+      "ti-le-doan-thang"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHIV_B17_CANONICAL.md",
+      "blob": "9ce8e4b2deaef4e769b84b60e0c558b8bf1dc322",
+      "heading": "§2.1–2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHIV"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 17; chấp nhận cách giải tương đương đúng; rubric chỉ để tự đối chiếu."
+  },
+  {
+    "item_id": "THCS-G8-CHIV-B17-W02",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Tam giác ABC có AB=12 cm, AC=18 cm, BC=24 cm. AD là phân giác góc A, D thuộc BC. Qua D kẻ DE∥AB cắt AC tại E. (a) Tính BD,DC. (b) Tính CE và AE. (c) Chứng minh AE/CE=AB/AC.",
+    "answer_key": "BD=9,6 cm, DC=14,4 cm; CE=10,8 cm, AE=7,2 cm; AE/CE=2/3.",
+    "worked_solution": "BD/DC=12/18=2/3, BD+DC=24, suy BD=9,6, DC=14,4. Trong tam giác CBA, DE∥BA nên CE/CA=CD/CB=14,4/24=3/5. CE=18·3/5=10,8, AE=7,2. AE/CE=7,2/10,8=2/3=AB/AC.",
+    "rubric": [
+      {
+        "criterion": "Dùng phân giác và tổng tính hai đoạn.",
+        "points": 1
+      },
+      {
+        "criterion": "Lập tỉ số Thalès đúng.",
+        "points": 1
+      },
+      {
+        "criterion": "Tính CE, AE.",
+        "points": 1
+      },
+      {
+        "criterion": "Chứng minh hệ thức.",
+        "points": 1
+      }
+    ],
+    "rubric_total": 4,
+    "skill_ids": [
+      "tinh-chat-duong-phan-giac",
+      "thales-dao"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHIV_B17_CANONICAL.md",
+      "blob": "9ce8e4b2deaef4e769b84b60e0c558b8bf1dc322",
+      "heading": "§2.1–2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHIV"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 17; chấp nhận cách giải tương đương đúng; rubric chỉ để tự đối chiếu."
+  }
+]

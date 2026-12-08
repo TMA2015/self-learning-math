@@ -1,8 +1,12 @@
-# Tiến độ học tập của em
+# Tiến độ học tập — Toán THCS
 
 Ở đây em có thể xem các hoạt động học đã được ghi nhận **trên thiết bị này**, tìm bài học tiếp theo và sao lưu kết quả. Các con số giúp em theo dõi việc học, không phải điểm xếp hạng hay kết luận em giỏi hoặc yếu.
 
 <div class="math-progress-page">
+
+<div data-thcs-journey-read="progress" aria-live="polite"></div>
+
+<h2>Thống kê chung đã lưu</h2>
 
 <div data-math-progress-dashboard aria-live="polite">Đang đọc tiến độ trên trình duyệt này…</div>
 
@@ -10,7 +14,7 @@
   <h2 id="math-progress-continue-title">Tiếp tục học</h2>
   <ul>
     <li><a href="../hoc-theo-lop/"><strong>Học theo lớp 6–9</strong></a> — tìm đúng chương và bài học KNTT.</li>
-    <li><a href="../luyen-tap/"><strong>Luyện tập tương tác</strong></a> — luyện theo chuyên đề, xem hướng dẫn khi sai.</li>
+    <li><a href="../kien-thuc/"><strong>Luyện tập theo Chuyên đề</strong></a> — luyện theo chuyên đề, xem hướng dẫn khi sai.</li>
     <li><a href="../ban-do-ky-nang/"><strong>Bản đồ kỹ năng</strong></a> — xem các bằng chứng kỹ năng đã được ghi nhận, không phải điểm thành thạo.</li>
   </ul>
 </section>

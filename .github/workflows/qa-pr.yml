@@ -1,6 +1,9 @@
 name: Roadmap PR Quality
 
 on:
+  # Isolated non-release pilot on a dedicated route-UI branch; never deploy.
+  push:
+    branches: ["pilot/ui/**", "pilot/sgk/**"]
   pull_request:
     branches:
       - main
@@ -8,14 +11,16 @@ on:
 
 permissions:
   contents: read
+  actions: read
 
 # Cancel superseded checks on the same PR; each final PR head still receives full QA.
 concurrency:
-  group: math-pr-quality-${{ github.event.pull_request.number }}
+  group: math-pr-quality-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
 jobs:
   scope:
+    if: github.event_name != 'push'
     name: Classify PR and validate authoring/manifest integrity
     runs-on: ubuntu-24.04
     outputs:
@@ -109,60 +114,143 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: '3.x'
       - name: Install MkDocs
         run: pip install mkdocs-material
+      - name: Select verified current THCS SGK release
+        id: current
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || 'origin/main' }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          node scripts/test-thpt-q18-release-test-router.cjs --self-test-thcs-release
+          node scripts/test-thpt-q18-release-test-router.cjs --thcs-release-plan
+      - name: Verify THCS current source and route contract
+        if: steps.current.outputs.verified == 'true'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || 'origin/main' }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set -euo pipefail
+          node scripts/test-math-actions-isolation-r1.js
+          node scripts/test-thpt-release-queue.cjs
+          node scripts/test-thpt-handoff-gate-v2.cjs
+          python check_roadmap_dependencies.py
+          node scripts/test-release-readiness-r1.js
+          node scripts/test-home-style-v1.js
+          node scripts/test-class-learning-entry.js
+          node scripts/test-site-navigation-v1.js
+          node scripts/test-root-program-selector-v1.cjs
+          node scripts/test-math-learner-nav-library-r2.js
+          node scripts/test-written-anchor-discovery-r1.js
+          node scripts/test-written-exercise-library-v1.js
+          node scripts/test-math-progress-backup-v1.js
+          node scripts/test-floating-ai-tutor-v1.js
+          node scripts/test-thpt-golden-shared-runtime.cjs
+          mkdocs build --strict
+          python - <<'PY'
+          import importlib.util,pathlib
+          spec=importlib.util.spec_from_file_location("projection","scripts/build-thpt-shared-exercise-projection.py")
+          m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
+          profiles=m.thcs_sgk_ready_profiles()
+          assert profiles==m.thcs_sgk_profiles()==m.thcs_sgk_active_profiles()
+          assert len(profiles)==39 and sum(len(p["lessons"]) for p in profiles)==151
+          routes=[]
+          for p in profiles:
+              base=pathlib.Path("site/hoc-theo-lop")/f'lop-{p["grade"]}'/f'chuong-{p["roman"]}'
+              routes.extend([base/"index.html",*[base/f"bai-{n}"/"index.html" for n in p["lessons"]],*[base/part/"index.html" for part in ("luyen-tap","tu-luan","tu-kiem-tra-chuong")]])
+          assert len(routes)==len(set(routes))==307 and all(p.is_file() for p in routes)
+          print("PASS THCS 39 chapters /151 lessons /307 actual routes")
+          PY
+      - name: Actual THCS progress and backup protection
+        if: steps.current.outputs.verified == 'true'
+        run: |
+          set -euo pipefail
+          python -m pip install playwright==1.56.0
+          python -m http.server 8765 --bind 127.0.0.1 --directory site >/tmp/thcs-release-http.log 2>&1 &
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:8765/ >/dev/null && break; sleep 1; done
+          curl -fsS http://127.0.0.1:8765/ >/dev/null
+          python scripts/test-math-learner-nav-library-r2-browser.py --thcs-journey
+          python scripts/test-math-progress-backup-v1-browser.py
+          node scripts/guard-w9-candidate-publication-r1.js --release-check
       - name: Validate THPT academic-to-release checklist
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-thpt-release-queue.cjs
       - name: Validate Math-only GitHub Actions isolation
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-math-actions-isolation-r1.js
       - name: Validate curriculum dependencies
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: python check_roadmap_dependencies.py
       - name: Guard G11 student-facing numbering and THPT math presentation (owner 03/11)
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-thpt-g11-learner-presentation-source.cjs
       - name: Audit G11 B01–B33 reviewed PUBLIC Core/Practice math source and modal formatting
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-thpt-g11-core-practice-math-source.cjs
       - name: Guard G11 SGK pp99–109 immutable handoff and 68 PUBLIC canonical items
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-thpt-g11-supplement-release-source.cjs
       - name: Guard G12 SGK experiential V2 source, 40 canonical, 5 original PNG and 10 Q16 END
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-thpt-g12-exp01-exp02-release-source.cjs
       - name: Guard G12 SGK ChI source/receipt/78 PUBLIC canonical and original SVG provenance
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-thpt-g12-chi-release-source.cjs
       - name: Guard G12 SGK ChII V2 SOURCE SHA, 64 canonical, 16 public END and original 3 SVG
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-thpt-g12-chii-release-source.cjs
       - name: Guard G12 ChVI source/receipt SHA, 56 public canonical and private RD1 Q16 boundary
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-thpt-g12-chvi-release-source.cjs
       - name: Validate KNTT Coverage Matrix 6-9
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-kntt-coverage-matrix-6-9-v1.js
       - name: Audit live KNTT lesson D1-D6 source evidence (78 rows, no content changes)
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/audit-post87-kntt-lesson-evidence-r1.js --verify-snapshot
       - name: Validate Grade 6 KNTT reconciliation R1
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-kntt-grade6-reconciliation-r1.js
       - name: Validate Grade 7 KNTT reconciliation R2
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-kntt-grade7-reconciliation-r2.js
       - name: Validate Grade 8 KNTT reconciliation R3
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-kntt-grade8-reconciliation-r3.js
       - name: Validate Grade 9 KNTT reconciliation R4
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-kntt-grade9-reconciliation-r4.js
       - name: Validate Grade 6 KNTT dimension coverage audit v1
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-kntt-dimension-coverage-g6-v1.js
       - name: Validate Grade 6 non-Learn dimension rerank R1
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-kntt-g6-nonlearn-rerank-r1.js
       - name: Validate Grade 6 Written placement R1
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-kntt-g6-written-placement-r1.js
       - name: Validate Grade 6 Written gap priority R1
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-kntt-g6-written-gap-priority-r1.js
       - name: Validate Grade 6 Written Wave 1 R1
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-kntt-g6-written-wave1-r1.js
       - name: Validate Grade 6 Written lesson42 R1
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-kntt-g6-written-bai42-r1.js
       - name: Validate Grade 6 Topic20 exact placement R1
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-kntt-g6-topic20-placement-r1.js
       - name: Validate Grade 6 shared-skill density R1
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-kntt-g6-shared-skill-density-r1.js
       - name: Validate new CĐ23 readiness and CĐ24–25 learning
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: |
           node --check docs/assets/javascripts/topic-workspace-v1.js
           node scripts/test-prob23-ready-001.js
@@ -179,11 +267,13 @@ jobs:
           node scripts/test-prob23-layer-001.js
           node scripts/test-learning-card-micro-practice.js docs/assets/data/curriculum/topic23-learning-workspace.json docs/assets/data/practice/23-xac-suat-micro-v1.json
       - name: Validate study scene interaction
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: |
           node --check docs/assets/javascripts/study-scene-v1.js
           node scripts/test-study-scene-v1.js
           node scripts/test-home-style-v1.js
       - name: Validate tutoring depth and evidence integrity
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: |
           node --check docs/assets/javascripts/tutor-runtime-v1.js
           node --check docs/assets/javascripts/learner-evidence-v1.js
@@ -209,11 +299,13 @@ jobs:
           node scripts/test-floating-ai-tutor-v1.js
           node --check docs/assets/javascripts/written-self-check-v1.js
       - name: Validate grade-six Topic02 Golden pilot
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: |
           node scripts/test-topic02-grade6-golden.js
           node scripts/test-learning-card-micro-practice.js docs/assets/data/curriculum/topic02-learning-workspace.json docs/assets/data/practice/02-so-va-phep-tinh-micro-v1.json
           node scripts/test-learning-card-micro-practice.js docs/assets/data/curriculum/topic03-learning-workspace.json docs/assets/data/practice/03-ti-le-ti-le-thuc-micro-v1.json
       - name: Validate existing learner workflows
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: |
           node scripts/test-sta21-ready-001.js
           node scripts/test-golden-template.js
@@ -237,85 +329,107 @@ jobs:
           node scripts/test-core07-teaching-coverage.js
           node scripts/test-learning-card-micro-practice.js
       - name: Validate canonical evidence Beta v4
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: |
           node --check docs/assets/javascripts/canonical-evidence-pilot-v1.js
           node scripts/test-canonical-evidence-pilot-v1.js
       - name: Validate canonical evidence Beta v5
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: |
           node --check docs/assets/javascripts/canonical-evidence-pilot-v2.js
           node scripts/test-canonical-evidence-pilot-v2.js
       - name: Validate canonical evidence G2 shadow
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: |
           node --check docs/assets/javascripts/canonical-evidence-observer-v2.js
           node --check docs/assets/javascripts/practice-engine-v2.js
           node scripts/test-canonical-evidence-g1.js
           node scripts/test-canonical-evidence-g2.js
       - name: Validate Skill Taxonomy v2 I0 registry
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-skill-taxonomy-v2-registry.js
       - name: Validate Skill Taxonomy v2 I1 topic policies
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-skill-taxonomy-v2-i1-policies.js
       - name: Validate Skill Taxonomy v2 I2 historical canary invariants
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: |
           node --check docs/assets/javascripts/taxonomy-v2-evidence-observer-v1.js
           node --check docs/assets/javascripts/practice-engine-v2.js
           node scripts/test-skill-taxonomy-v2-i2-canary.js
       - name: Validate Skill Taxonomy v2 I3A historical full CT02 shadow
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: |
           node --check docs/assets/javascripts/taxonomy-v2-evidence-observer-v1.js
           node scripts/test-skill-taxonomy-v2-i3a-full-ct02.js
       - name: Validate Skill Taxonomy v2 I3B CT02-CT03 shadow
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: |
           node --check docs/assets/javascripts/taxonomy-v2-evidence-observer-v1.js
           node scripts/test-skill-taxonomy-v2-i3b-ct02-03.js
       - name: Validate Skill Taxonomy v2 I3C CT02-CT04 shadow
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: |
           node --check docs/assets/javascripts/taxonomy-v2-evidence-observer-v1.js
           node scripts/test-skill-taxonomy-v2-i3c-ct02-04.js
       - name: Validate Skill Taxonomy v2 I3D CT02-CT07 shadow
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: |
           node --check docs/assets/javascripts/taxonomy-v2-evidence-observer-v1.js
           node scripts/test-skill-taxonomy-v2-i3d-ct02-07.js
       - name: Validate Skill Taxonomy v2 I3E CT02-CT12 shadow
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: |
           node --check docs/assets/javascripts/taxonomy-v2-evidence-observer-v1.js
           node scripts/test-skill-taxonomy-v2-i3e-ct02-12.js
       - name: Validate Skill Taxonomy v2 I3F CT02-CT20 shadow
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: |
           node --check docs/assets/javascripts/taxonomy-v2-evidence-observer-v1.js
           node scripts/test-skill-taxonomy-v2-i3f-ct02-20.js
       - name: Validate Skill Taxonomy v2 I3G full CT02-CT25 shadow
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: |
           node --check docs/assets/javascripts/taxonomy-v2-evidence-observer-v1.js
           node scripts/test-skill-taxonomy-v2-i3g-ct02-25.js
       - name: Validate Skill Taxonomy v2 I4 owner preview
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: |
           node --check docs/assets/javascripts/skill-map-v2-preview.js
           node scripts/test-skill-map-v2-preview.js
       - name: Validate Skill Taxonomy v2 I6 controlled learner release
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: |
           node scripts/test-skill-map-v2-i6-controlled.js
       - name: Validate Skill Taxonomy v2 I6B public learner release
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: |
           node scripts/test-skill-map-v2-i6b-public.js
       - name: Validate one live Practice counter cutover
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: |
           node --check docs/assets/javascripts/practice-engine-v2.js
           node --check docs/assets/javascripts/skill-map-v2-preview.js
           node scripts/test-math-one-practice-counter-20261019.js
       - name: Validate CT13 lesson accordion hierarchy
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: |
           node scripts/test-topic13-learning-accordion-hierarchy-20261019.js
       - name: Validate read-only Skill Priority R1 owner preview
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: |
           node --check docs/assets/javascripts/skill-priority-preview-r1.js
           node scripts/test-skill-priority-preview-r1.js
       - name: Audit family-use release readiness R1 (no learner mutation)
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-release-readiness-r1.js
       - name: Validate assets and practice
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: |
           python check_svg_integrity.py
           python audit_practice_quality.py
       - name: Validate navigation and library cards
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: |
           node --check docs/assets/javascripts/sticky-nav-v1.js
           node scripts/test-site-navigation-v1.js
@@ -371,34 +485,44 @@ jobs:
           node scripts/test-math-ct07-p1-domain-release-r1.js
           node scripts/test-math-w3a-wr-verdict-gate-r1.js
       - name: Validate CT08 Academic Depth P1-A
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: |
           node --check docs/assets/javascripts/topic-workspace-v1.js
           node scripts/test-topic08-academic-depth-p1a.js
       - name: Validate CT09 Academic Depth P1-A
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-topic09-academic-depth-p1a.js
       - name: Validate CT09 Academic Depth P1-C1
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: |
           node --check docs/assets/javascripts/practice-engine-v2.js
           node scripts/test-topic09-p1c1-variant-groups.js
       - name: Validate CT09 Academic Depth P1-C2
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: |
           node --check docs/assets/javascripts/taxonomy-v2-evidence-observer-v1.js
           node scripts/test-topic09-p1c2-integration.js
       - name: Validate Topic 22 shared workspace alignment
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-topic22-workspace-alignment.js
       - name: Validate official Hanoi exam-frequency seed R1
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-exam-frequency-hanoi-seed-r1.js
 
       - name: Validate Practice Implementation Wave 1 candidate
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-practice-implementation-wave1-r1.js
 
       - name: Validate practice coverage priority R1 review
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-practice-coverage-priority-r1.js
 
       - name: Validate Written implementation Wave 1 R1
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-written-implementation-wave1-r1.js
 
       - name: Validate W9 source-preserving reviewed Written and NUM-ABS candidate
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: |
           node --check docs/assets/javascripts/written-exercise-library-v1.js
           node scripts/test-w9-reviewed-written-numabs-candidate-r1.js
@@ -406,52 +530,67 @@ jobs:
           node scripts/guard-w9-candidate-publication-r1.js --deploy
 
       - name: Validate Written coverage priority R1 review
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-written-coverage-priority-r1.js
 
       - name: Validate Written coverage post-Wave1 reconciliation R1
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-written-coverage-post-wave1-r1.js
 
       - name: Validate Readiness coverage audit R1
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/build-readiness-coverage-audit-r1.js
 
       - name: Validate Readiness coverage priority R1 review
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-readiness-coverage-priority-r1.js
 
       - name: Validate Readiness implementation Wave 1 R1
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-readiness-implementation-wave1-r1.js
 
       - name: Validate Readiness coverage post-Wave1 reconciliation R1
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-readiness-coverage-post-wave1-r1.js
 
       - name: Validate Skill Priority Matrix R1 review prep
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-skill-priority-matrix-r1.js
 
       - name: Validate priority coverage reconciliation R1
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-priority-coverage-reconciliation-r1.js
 
       - name: Validate Written coverage audit R1
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/build-written-coverage-audit-r1.js /tmp/written-coverage-audit-r1.json
 
       - name: Validate whole-project practice coverage audit R1
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/build-practice-coverage-audit-r1.js /tmp/practice-coverage-audit-r1.json
 
       - name: Validate learner-focused skill metadata
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-learner-focus-skill-metadata.js
       - name: Validate local Math dashboard and backup contract
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: |
           node --check docs/assets/javascripts/local-progress-backup-v1.js
           node --check docs/assets/javascripts/local-progress-backup-ui-v1.js
           node --check docs/assets/javascripts/math-progress-dashboard-v1.js
           node scripts/test-math-progress-backup-v1.js
       - name: Validate unified evidence projection R1 (read-only)
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: |
           node --check scripts/prototypes/math-unified-evidence-projection-r1.js
           node scripts/test-math-unified-evidence-projection-r1.js
       - name: Validate canonical v2 shadow counter R1 (no learner writes)
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: |
           node --check scripts/prototypes/math-unified-counter-v2-shadow-r1.js
           node scripts/test-math-unified-counter-v2-shadow-r1.js
       - name: Validate Phase4 v2 event storage canary R3 (test-only)
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: |
           node --check scripts/prototypes/math-v2-event-store-canary-r1.js
           node scripts/test-math-v2-event-store-canary-r1.js
@@ -521,8 +660,10 @@ jobs:
           node scripts/test-math-v2-r34-notebooklm-verdict-reconciliation.js
           node --check scripts/prototypes/math-v2-real-journal-bridge-r7.js
       - name: Validate CĐ25 display math source
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-topic25-math-render.js
       - name: Validate CĐ25 student journey
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: |
           node --check docs/assets/javascripts/topic-workspace-v1.js
           node --check docs/assets/javascripts/practice-auto-loader.js
@@ -530,25 +671,33 @@ jobs:
           node scripts/test-topic25-student-journey.js
           node scripts/test-topic25-paper-exam-v1.js
       - name: Validate SHA-locked Math Knowledge original Markdown
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-math-knowledge-r17-original-source-integrity.js
       - name: Build strict static site
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: mkdocs build --strict
       - name: Validate all 25 knowledge source and image receipts
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-math-knowledge-all-25-source-integrity-r14.js
 
       - name: Validate native Knowledge previews (math, visuals, real asset links)
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-math-knowledge-native-render-r3.js
       - name: Validate Entrance10 exact practice and Written links (R20)
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-math-knowledge-entrance10-r20.js
 
       - name: Validate CĐ25 built display math
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-topic25-math-render.js --built
       - name: Validate built topic navigation
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: |
           python scripts/test-topic-roadmap-navigation.py --built
           node scripts/test-thpt-chvi-math-block-render.cjs --built
           node scripts/test-thpt-chvi-student-notes.cjs --built
       - name: Browser interaction QA and visual previews
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: |
           python -m pip install playwright
           mkdir -p previews
@@ -636,3 +785,188 @@ jobs:
           python scripts/test-math-w2b-rich-practice-wave1-browser.py
           python scripts/test-a25-learner-navigation-r1-browser.py
           python scripts/test-class-mixed-g6-preview-browser.py
+
+  # Shadow proof for a reusable local UI scope. This does not activate a new
+  # release classifier, modify required PR checks or authorize a main push.
+  local-ui-pilot:
+    name: Local route UI pilot (no deploy)
+    if: github.event_name == 'push' && (startsWith(github.ref, 'refs/heads/pilot/ui/') || startsWith(github.ref, 'refs/heads/pilot/sgk/'))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Lock exact pilot scope and prove fail-closed classification
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          base="$(git merge-base origin/main HEAD)"
+          test "$base" = "$(git rev-parse origin/main)"
+          git diff --no-renames --name-status "$base" HEAD > "$RUNNER_TEMP/ui-status.txt"
+          test -s "$RUNNER_TEMP/ui-status.txt"
+          cut -f2 "$RUNNER_TEMP/ui-status.txt" > "$RUNNER_TEMP/ui-paths.txt"
+          node scripts/test-thpt-release-impact.cjs --self-test-local-ui
+          if [[ "$GITHUB_REF" == refs/heads/pilot/sgk/* ]]; then
+            # Isolated product preview only. Production must still use FULL
+            # for the protected writer/shared runtime changes; no PR/deploy gate is relaxed.
+            node - "$RUNNER_TEMP/ui-status.txt" "$base" <<'NODE'
+          const fs=require("fs"),assert=require("assert/strict");
+          const rows=fs.readFileSync(process.argv[2],"utf8").trim().split("\n").map(x=>x.split("\t"));
+          const allowed=new Set(["scripts/test-math-progress-backup-v1-browser.py","docs/assets/javascripts/math-progress-dashboard-v1.js","docs/assets/stylesheets/math-progress-dashboard-v1.css","docs/tien-do-hoc-tap/index.md","docs/ban-do-ky-nang/index.md","scripts/test-thpt-g12-chii-release-source.cjs","docs/luyen-tap/index.md","docs/luyen-tap/tu-luan.md","docs/roadmap/index.md","scripts/test-thpt-handoff-gate-v2.cjs","prototypes/thpt/release-queue/REGISTER.md",".github/workflows/qa-pr.yml","docs/thcs/index.md","docs/hoc-theo-lop/index.md","docs/assets/javascripts/class-learning-v1.js","docs/assets/javascripts/thpt-r4-preview.js","docs/assets/javascripts/learner-evidence-v1.js","docs/assets/javascripts/thpt-golden-runtime-v1.js","docs/assets/javascripts/thpt-topic01-release-tabs-v1.js","hooks/sgk_golden_first_paint.py","hooks/topic_markdown_fixes.py","scripts/build-thpt-shared-exercise-projection.py","scripts/test-thpt-shared-bank-scoring.cjs","scripts/test-thpt-release-impact.cjs","scripts/test-home-style-v1.js","scripts/test-math-learner-nav-library-r2-browser.py","scripts/test-math-knowledge-r30-ux-browser.py","scripts/test-root-program-selector-v1.cjs","scripts/test-thpt-topic01-release-intake.cjs","scripts/test-thpt-q18-release-test-router.cjs","scripts/test-thpt-g12-chi-release-source.cjs","scripts/test-thpt-academic-presentation-browser.cjs",".github/workflows/thpt-scoped-release-qa.yml","scripts/test-thpt-topic-rw1-math-browser.py","scripts/test-thpt-topic01-release-browser.py","scripts/qa-thpt-exercise-release.cjs","scripts/test-site-navigation-v1.js"]);
+          const cp=require("node:child_process"),source="bbc55d6cd17bfc0502889cc3410747b861232145",authoring="e891354f270f04a679815abc38f0d9a156b9e794",metadata="9bd1d066821cb4d916b1d6f2c989405b9c377073";
+          const pattern=/^prototypes\/thcs\/content-drafts\/THCS_G[6-9]_CH(?:I|II|III|IV|V|VI|VII|VIII|IX|X)_(?:B\d{2}_CANONICAL\.md|ITEMS\.json|PLACEMENTS\.json|AUTHOR_SELF_QA\.md)$/;
+          const receiptPattern=/_AUTHOR_SELF_QA\.md$/;
+          const v2Pattern=/^prototypes\/thpt\/(?:release-queue\/ready\/G[6-9]-SGK-CH[IVX]+-B\d{2}-B\d{2}\.md|release-handoffs\/G[6-9]-SGK-CH[IVX]+-B\d{2}-B\d{2}_HANDOFF_V2_202612(?:06|08)\.md)$/;
+          const git=(...args)=>cp.execFileSync("git",args,{encoding:"utf8"}).trim();
+          const treeMap=(ref,paths,filter)=>new Map(git("ls-tree","-r",ref,"--",...paths).split("\n").filter(Boolean).map(l=>{const [meta,path]=l.split("\t");return [path,meta.split(" ")[2]]}).filter(([p])=>filter.test(p)));
+          const locked=treeMap(source,["prototypes/thcs/content-drafts"],pattern);
+          const oldSource=treeMap(authoring,["prototypes/thcs/content-drafts"],pattern);
+          assert.equal(locked.size,268);assert.equal(oldSource.size,268);
+          assert.deepEqual([...locked.keys()].sort(),[...oldSource.keys()].sort(),"authoring inventory preserved");
+          const delta=[...locked].filter(([p,sha])=>oldSource.get(p)!==sha);
+          assert.equal(delta.length,37);assert(delta.every(([p])=>receiptPattern.test(p)),"only self-QA metadata may change");
+          for(const [p] of delta){
+            const before=git("show",authoring+":"+p),after=git("show",source+":"+p);
+            assert(after.startsWith(before+"\n\n## Đối chiếu metadata V2 — 08/12/2026"),"receipt must append existing evidence "+p);
+          }
+          const v2=treeMap(metadata,["prototypes/thpt/release-queue/ready","prototypes/thpt/release-handoffs"],v2Pattern);
+          assert.equal(v2.size,78,"exact 39 SGK manifests + 39 handoffs");
+          const added=new Set(rows.filter(r=>r[0]==="A"&&pattern.test(r[1])).map(r=>r[1]));
+          const addedV2=new Set(rows.filter(r=>r[0]==="A"&&v2Pattern.test(r[1])).map(r=>r[1]));
+          assert.deepEqual([...added].sort(),[...locked.keys()].sort(),"pilot source inventory");
+          assert.deepEqual([...addedV2].sort(),[...v2.keys()].sort(),"V2 metadata inventory");
+          for(const [status,path] of rows){
+            assert(status==="M"&&allowed.has(path)||status==="A"&&(v2.has(path)||locked.has(path)),status+" "+path);
+            if(locked.has(path))assert.equal(git("rev-parse","HEAD:"+path),locked.get(path),"pilot source lock "+path);
+            if(v2.has(path))assert.equal(git("rev-parse","HEAD:"+path),v2.get(path),"V2 metadata lock "+path);
+          }
+          const register="prototypes/thpt/release-queue/REGISTER.md";
+          assert.equal(git("rev-parse","HEAD:"+register),git("rev-parse",metadata+":"+register),"exact REGISTER lock");
+          const paths=rows.map(r=>r[1]),mod=require("./scripts/test-thpt-release-impact.cjs");
+          const pr=mod.classify(paths,{base:process.argv[3],sgkPilot:true}),deploy=mod.classify(paths,{base:process.argv[3]});
+          assert.equal(pr.full_suite,"true");assert.equal(deploy.full_suite,"true");
+          console.log("Protected production QA retained",JSON.stringify({pr,deploy}));
+          NODE
+            echo "SLM_G6_PILOT_CI=1" >> "$GITHUB_ENV"
+          else
+            awk -F '\t' '$1 != "M" {exit 1}' "$RUNNER_TEMP/ui-status.txt"
+            node scripts/test-thpt-release-impact.cjs --plan-local-ui "$RUNNER_TEMP/ui-paths.txt" > "$RUNNER_TEMP/ui-plan.json"
+            cat "$RUNNER_TEMP/ui-plan.json"
+            echo "SLM_UI_PLAN=$(cat "$RUNNER_TEMP/ui-plan.json")" >> "$GITHUB_ENV"
+          fi
+          echo "base=$base head=$GITHUB_SHA"
+          cat "$RUNNER_TEMP/ui-paths.txt"
+          node scripts/test-thpt-pr-scope.cjs --self-test
+          node scripts/test-thpt-push-deploy-scope.cjs --self-test
+          node scripts/test-thpt-release-impact.cjs --self-test
+          node scripts/test-thpt-release-queue.cjs
+          node scripts/test-math-actions-isolation-r1.js
+      - name: Run source contracts for the affected route owners
+        run: |
+          set -euo pipefail
+          if [[ "${SLM_G6_PILOT_CI:-}" == 1 ]]; then
+            node scripts/test-thpt-g12-chii-release-source.cjs
+            node scripts/test-thpt-golden-shared-runtime.cjs
+            node scripts/test-thpt-handoff-gate-v2.cjs --self-test
+            BASE_SHA="$(git merge-base origin/main HEAD)" HEAD_SHA="$GITHUB_SHA" node scripts/test-thpt-handoff-gate-v2.cjs
+            node scripts/test-home-style-v1.js
+            node scripts/test-class-learning-entry.js
+            node scripts/test-math-knowledge-r17-original-source-integrity.js
+          else
+            node - <<'NODE'
+          const {execFileSync}=require("node:child_process");
+          const plan=JSON.parse(process.env.SLM_UI_PLAN);
+          for(const test of plan.tests) execFileSync(process.execPath,[test],{stdio:"inherit"});
+          NODE
+          fi
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build once and smoke-test affected entry routes
+        run: |
+          set -euo pipefail
+          python -m pip install mkdocs-material playwright==1.56.0
+          if [[ "${SLM_G6_PILOT_CI:-}" == 1 ]]; then
+            python - <<'PY'
+          import importlib.util,json,os
+          spec=importlib.util.spec_from_file_location("slm_bank_projection","scripts/build-thpt-shared-exercise-projection.py")
+          module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+          assert not os.environ.get("SLM_SGK_G6_PREVIEW"),"Do not activate legacy override"
+          assert not os.environ.get("SLM_SGK_THCS_PILOT"),"Normal READY inventory first"
+          ready=module.thcs_sgk_ready_profiles()
+          profiles=module.thcs_sgk_profiles()
+          assert len(profiles)==39 and sum(len(p["lessons"]) for p in profiles)==151
+          assert ready==profiles and module.thcs_sgk_active_profiles()==profiles,"All 39 READY profiles must activate without override"
+          all_payloads={}
+          primary=0
+          for p in profiles:
+              grade,roman=p["grade"],p["roman"]
+              pages,payloads=module.build_thcs_sgk(grade,roman)
+              assert len(pages)==len(p["lessons"])+4 and len(payloads)==len(pages)-1
+              primary+=len(payloads["luyen-tap"]["items"])+len(payloads["tu-luan"]["items"])
+              all_payloads[f"{grade}:{roman}"]=payloads
+              print("PASS exact canonical multi-blob source lock and projection",grade,roman,len(pages),len(payloads))
+          assert primary==1545
+          path=os.path.join(os.environ["RUNNER_TEMP"],"sgk-g6-projection.json")
+          with open(path,"w",encoding="utf-8") as f:json.dump(all_payloads,f,ensure_ascii=False)
+          pilot={"6:i","6:ii","6:viii","7:i","8:ix","9:i"}
+          assert pilot <= set(all_payloads)
+          with open(os.path.join(os.environ["RUNNER_TEMP"],"sgk-pilot-browser.json"),"w",encoding="utf-8") as f:json.dump({k:v for k,v in all_payloads.items() if k in pilot},f,ensure_ascii=False)
+          PY
+            export SLM_THCS_G6_PROJECTION="$RUNNER_TEMP/sgk-g6-projection.json"
+            node scripts/test-thpt-shared-bank-scoring.cjs
+            # Normal READY activation changes product routing; do not reuse the pilot browser configurations.
+            export SLM_THCS_G6_PROJECTION="$RUNNER_TEMP/sgk-pilot-browser.json"
+          fi
+          mkdocs build --strict
+          if [[ "${SLM_G6_PILOT_CI:-}" == 1 ]]; then
+            python - <<'PY'
+          import importlib.util,pathlib
+          spec=importlib.util.spec_from_file_location("slm_bank_projection","scripts/build-thpt-shared-exercise-projection.py")
+          module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+          profiles=module.thcs_sgk_ready_profiles()
+          routes=[]
+          for p in profiles:
+              base=pathlib.Path("site/hoc-theo-lop")/f'lop-{p["grade"]}'/f'chuong-{p["roman"]}'
+              routes.extend([base/"index.html",*[base/f"bai-{n}"/"index.html" for n in p["lessons"]],*[base/part/"index.html" for part in ("luyen-tap","tu-luan","tu-kiem-tra-chuong")]])
+          assert len(routes)==307 and len(set(routes))==307
+          missing=[str(p) for p in routes if not p.is_file()]
+          assert not missing,missing
+          print("PASS 307 normal-build SGK chapter/lesson/practice/written/END routes")
+          PY
+          fi
+          python -m http.server 8765 --bind 127.0.0.1 --directory site > "$RUNNER_TEMP/ui-server.log" 2>&1 &
+          for i in {1..25}; do curl -fsS http://127.0.0.1:8765/ >/dev/null && break; sleep 0.2; done
+          curl -fsS http://127.0.0.1:8765/ >/dev/null
+          if [[ "${SLM_G6_PILOT_CI:-}" == 1 ]]; then
+            # Exact input proof: retain SGK and previous library/Topic browser PASS.
+            node - <<'NODE'
+          const cp=require("node:child_process"),assert=require("node:assert/strict");
+          const prior="115ce83719ab084db4c359f9af8d5851fc465cdc";
+          const git=(...a)=>cp.execFileSync("git",a,{encoding:"utf8"}).trim();
+          git("merge-base","--is-ancestor",prior,"HEAD");
+          const expected=["scripts/test-math-progress-backup-v1-browser.py",".github/workflows/qa-pr.yml","hooks/topic_markdown_fixes.py","docs/assets/javascripts/math-progress-dashboard-v1.js","docs/assets/stylesheets/math-progress-dashboard-v1.css","docs/tien-do-hoc-tap/index.md","docs/ban-do-ky-nang/index.md","scripts/test-math-learner-nav-library-r2-browser.py"];
+          assert.deepEqual(git("diff","--no-renames","--name-only",prior,"HEAD").split("\n").sort(),expected.sort());
+          const hook="hooks/topic_markdown_fixes.py",before=git("show",prior+":"+hook),after=git("show","HEAD:"+hook);
+          const a=after.indexOf("def _thcs_progress_index():"),b=after.indexOf("def on_post_page",a);
+          assert(a>=0&&b>a);
+          const without=after.slice(0,a)+after.slice(b);
+          const c=without.indexOf('    if src in ("tien-do-hoc-tap/index.md","ban-do-ky-nang/index.md")'),d=without.indexOf("    match=re.fullmatch",c);
+          assert(c>=0&&d>c);assert.equal(without.slice(0,c)+without.slice(d),before);
+          const browser="scripts/test-math-learner-nav-library-r2-browser.py",old=git("show",prior+":"+browser),next=git("show","HEAD:"+browser),i=next.indexOf('if "--thcs-journey" in sys.argv:'),j=next.indexOf('if "--sgk-g6" in sys.argv:',i);
+          assert(i>=0&&j>i);assert.equal(next.slice(0,i)+next.slice(j),old);
+          console.log("PASS prior SGK/library/Topic browser input equivalence; prior runs 47982548639 and 47984985718 retained; production FULL unchanged");
+          NODE
+            python scripts/test-math-learner-nav-library-r2-browser.py --thcs-journey
+            python scripts/test-math-progress-backup-v1-browser.py
+            echo "THCS SGK normal READY integration preview: exact head $GITHUB_SHA; production FULL gates remain; no deployment" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          # Route plan is cumulative; the shared adapter is globally loaded,
+          # so entry routes remain a cheap compatibility smoke, not a full suite.
+          if node -e 'process.exit(JSON.parse(process.env.SLM_UI_PLAN).routes.some(r=>r==="thcs/"||r==="hoc-theo-lop/")?0:1)'; then
+            SLM_UI_PLAN="$(node -e 'const p=JSON.parse(process.env.SLM_UI_PLAN);p.routes=p.routes.filter(r=>r==="thcs/"||r==="hoc-theo-lop/");console.log(JSON.stringify(p))')" python scripts/test-math-learner-nav-library-r2-browser.py --entry-only
+          fi
+          echo "Local UI pilot PASS: exact head $GITHUB_SHA; no deployment" >> "$GITHUB_STEP_SUMMARY"

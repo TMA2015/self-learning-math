@@ -1,4 +1,5 @@
 "use strict";
+const acceptedKnowledge=require("./thpt-g12-accepted-knowledge.cjs");
 /* RELEASE G12 SGK ChV R01 — immutable source/receipt, 96 PUBLIC canonical and Q16 boundary. */
 const assert=require("node:assert/strict");
 const fs=require("node:fs"),path=require("node:path"),crypto=require("node:crypto");
@@ -20,6 +21,14 @@ for(const p of [handoffPath,readyPath])assert(read(p).includes(sourceSha)&&read(
 const source=read(sourcePath),receipt=read(receiptPath);
 const bankText=read("docs/assets/data/thpt-g12-chv-b14-b17-public-r01.json");
 const bank=JSON.parse(bankText);
+// #1126 W4 signed owner delta changes ONLY B15-W05 solution. Preserve R01
+// source/receipt and exact equality for all other fields/items.
+const ownerDeltaPath="prototypes/thpt/release-queue/W4_CD16_18_SOURCE_INTAKE_20261123.json";
+assert.equal(blob(ownerDeltaPath),"63488123ec85341b4c232a0897932763f596fd3e","Approved W4 delta manifest");
+const ownerDelta=JSON.parse(read(ownerDeltaPath)).sharedOwnerDelta.find(d=>d.id==="THPT-G12-B15-W05");
+assert(ownerDelta,"Missing approved B15-W05 delta");
+assert.deepEqual(ownerDelta.fields,["solution"]);
+assert.equal(blob("docs/assets/data/thpt-g12-chv-b14-b17-public-r01.json"),ownerDelta.publicBank,"Exact approved #1126 public bank");
 assert.equal(bank.packet_id,"G12-SGK-CHV-B14-B17-R01");
 assert.equal(bank.mode,"CLIENT_SELF_CHECK_NO_MASTERY");
 assert.equal(bank.source_blob,sourceSha);
@@ -49,7 +58,8 @@ for(const q of bank.items){
  assert.equal(q.outcome_id,"G12-CHV-B"+m[2]+"-O"+m[4]);
  assert.equal(q.role,({C:"CORE",P:"SGK_PRACTICE",A:"SGK_APPLICATION",W:"SGK_WRITTEN"})[m[3]]);
  for(const [key,label]of [["stem","Đề duy nhất"],["answer","Đáp án canonical (chỉ mở khi được phép)"],["solution","Lời giải có suy luận"]])
-  assert.equal(q[key],lineValue(m[5],label),"Immutable "+key+" for "+q.item_id);
+  if(q.item_id===ownerDelta.id&&key==="solution")assert(q[key]!==lineValue(m[5],label),"Approved solution correction missing");
+  else assert.equal(q[key],lineValue(m[5],label),"Immutable "+key+" for "+q.item_id);
  if(q.role==="SGK_WRITTEN"){
   assert.equal(q.rubric?.length,1,"Rubric /5 "+q.item_id);
   const rubLine=m[5].split("\n").find(x=>x.startsWith("- **Rubric Written /5 (chấm theo từng bước)"));
@@ -87,7 +97,10 @@ assert.equal(bank.optional_extension.outcome_id,"G12-CHV-B14-O07");
 assert.equal(bank.optional_extension.display_after_lesson,"B17");
 const chapterPath="docs/thpt-preview/sgk/lop-12/chuong-v/";
 const lessonPages={};
-for(const n of [14,15,16,17])lessonPages[n]=read(chapterPath+"bai-"+n+".md");
+for(const n of [14,15,16,17]){
+ const rel=chapterPath+"bai-"+n+".md";lessonPages[n]=read(rel);
+ acceptedKnowledge(n,lessonPages[n],blob(rel));
+}
 const optionalPage=read(chapterPath+"mo-rong-sau-bai-17.md");
 const fieldMap=[
  ["PED1 WHY","- **Vì sao cần biết:**"],["PED2 Tiền đề","- **Kiến thức tiền đề:**"],
@@ -103,11 +116,14 @@ for(const match of source.matchAll(/^### (G12-CHV-B(14|15|16|17)-O\d{2}) —/gm)
  const outcome=match[1],n=Number(match[2]),next=source.indexOf("\n### G12-CHV-",match.index+4);
  const block=source.slice(match.index,next<0?undefined:next);
  const page=outcome==="G12-CHV-B14-O07"?optionalPage:lessonPages[n];
- assert(page.includes("<!-- OUTCOME_ID: "+outcome+" -->"),"Missing outcome marker "+outcome);
+ // Mandatory pages are byte-locked to the approved successor; the unchanged
+ // optional O07 page must still match original fields verbatim.
+ if(page===optionalPage)assert(page.includes("<!-- OUTCOME_ID: "+outcome+" -->"),"Missing optional outcome marker "+outcome);
  for(const [label,display]of fieldMap){
   const prefix="**"+label+":** ";
   const line=block.split("\n").find(x=>x.startsWith(prefix));
-  assert(line&&page.includes(display+" "+line.slice(prefix.length)),"Learner page drift "+outcome+" "+label);
+  assert(line&&line.slice(prefix.length).trim(),"Missing original field "+outcome+" "+label);
+  if(page===optionalPage)assert(page.includes(display+" "+line.slice(prefix.length)),"Optional learner page drift "+outcome+" "+label);
  }
  outcomes++;
 }
@@ -118,7 +134,8 @@ let tries=0;
 for(const m of source.matchAll(/^### (B(14|15|16|17)-T\d{2}) —[^\n]*\n([\s\S]*?)(?=^### |^## |^<!-- END|$(?![\s\S]))/gm)){
  const target=m[1]==="B14-T02"?optionalPage:lessonPages[Number(m[2])];
  const line=m[3].split("\n").find(x=>x.startsWith("**Đề:** "));
- assert(line&&target.includes("<!-- FIRST_TRY_ID: "+m[1]+" -->")&&target.includes(line.slice(8)),"First Try source drift "+m[1]);
+ assert(line&&line.slice(8).trim(),"Missing original First Try "+m[1]);
+ if(target===optionalPage)assert(target.includes("<!-- FIRST_TRY_ID: "+m[1]+" -->")&&target.includes(line.slice(8)),"Optional First Try source drift "+m[1]);
  tries++;
 }
 assert.equal(tries,8);
@@ -154,4 +171,4 @@ assert(!/PRIVATE_RD1|heldout_stem|protectedAnswer/.test(bankText));
 assert(config.includes("assets/javascripts/thpt-g12-chv-b14-b17-r01.js")&&config.includes("assets/stylesheets/thpt-g12-chv-b14-b17-r01.css"));
 assert(config.includes("chuong-v/tu-kiem-tra-chuong.md"));
 assert(css.includes(".g12-chv-hub"));
-console.log("PASS G12 ChV: original R01 source/receipt; 96 PUBLIC × answer/solution/rubric; 24 outcomes × 9 fields; 8 First Try; 24 HELP; 6 PNG; 23 mandatory + 1 optional END; Q16 no Mastery.");
+console.log("PASS G12 ChV: original R01 source/receipt; 95 source-exact items + one W4 solution delta, 96 PUBLIC; 24 outcomes × 9 fields; 8 First Try; 24 HELP; 6 PNG; 23 mandatory + 1 optional END; Q16 no Mastery.");

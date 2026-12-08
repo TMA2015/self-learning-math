@@ -1,0 +1,595 @@
+[
+  {
+    "collection": "SGK:G6:CHIX:B38:CORE",
+    "role": "SGK_CORE",
+    "order": 1,
+    "item_id": "STA21MICRO_001",
+    "skill_id": "du-lieu",
+    "source_ref": {
+      "path": "docs/assets/data/practice/21-thong-ke-micro-v1.json",
+      "blob": "96b5bb27b4aec62ed69a1f591681032d5b74e507"
+    }
+  },
+  {
+    "collection": "SGK:G6:CHIX:B38:CORE",
+    "role": "SGK_CORE",
+    "order": 2,
+    "item_id": "STA21MICRO_016",
+    "skill_id": "thu-thap-du-lieu",
+    "source_ref": {
+      "path": "docs/assets/data/practice/21-thong-ke-micro-v1.json",
+      "blob": "96b5bb27b4aec62ed69a1f591681032d5b74e507"
+    }
+  },
+  {
+    "collection": "SGK:G6:CHIX:B38:CORE",
+    "role": "SGK_CORE",
+    "order": 3,
+    "item_id": "STA21MICRO_018",
+    "skill_id": "du-lieu",
+    "source_ref": {
+      "path": "docs/assets/data/practice/21-thong-ke-micro-v1.json",
+      "blob": "96b5bb27b4aec62ed69a1f591681032d5b74e507"
+    }
+  },
+  {
+    "collection": "SGK:G6:CHIX:B38:CORE",
+    "role": "SGK_CORE",
+    "order": 4,
+    "item_id": "THCS-G6-CHIX-B38-C01",
+    "skill_id": "du-lieu"
+  },
+  {
+    "collection": "SGK:G6:CHIX:B38:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 1,
+    "item_id": "THCS-G6-CHIX-B38-P01",
+    "skill_id": "du-lieu"
+  },
+  {
+    "collection": "SGK:G6:CHIX:B38:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 2,
+    "item_id": "THCS-G6-CHIX-B38-P02",
+    "skill_id": "thu-thap-du-lieu"
+  },
+  {
+    "collection": "SGK:G6:CHIX:B38:WRITTEN",
+    "role": "SGK_WRITTEN",
+    "order": 1,
+    "item_id": "THCS-G6-CHIX-B38-W01",
+    "skill_id": "thu-thap-du-lieu"
+  },
+  {
+    "collection": "SGK:G6:CHIX:B39:CORE",
+    "role": "SGK_CORE",
+    "order": 1,
+    "item_id": "STA21MICRO_019",
+    "skill_id": "bang-thong-ke",
+    "source_ref": {
+      "path": "docs/assets/data/practice/21-thong-ke-micro-v1.json",
+      "blob": "96b5bb27b4aec62ed69a1f591681032d5b74e507"
+    }
+  },
+  {
+    "collection": "SGK:G6:CHIX:B39:CORE",
+    "role": "SGK_CORE",
+    "order": 2,
+    "item_id": "STA21MICRO_020",
+    "skill_id": "bieu-do-tranh",
+    "source_ref": {
+      "path": "docs/assets/data/practice/21-thong-ke-micro-v1.json",
+      "blob": "96b5bb27b4aec62ed69a1f591681032d5b74e507"
+    }
+  },
+  {
+    "collection": "SGK:G6:CHIX:B39:CORE",
+    "role": "SGK_CORE",
+    "order": 3,
+    "item_id": "THCS-G6-CHIX-B39-C01",
+    "skill_id": "bang-thong-ke"
+  },
+  {
+    "collection": "SGK:G6:CHIX:B39:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 1,
+    "item_id": "THCS-G6-CHIX-B39-P01",
+    "skill_id": "bieu-do-tranh"
+  },
+  {
+    "collection": "SGK:G6:CHIX:B39:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 2,
+    "item_id": "THCS-G6-CHIX-B39-P02",
+    "skill_id": "bieu-do-tranh"
+  },
+  {
+    "collection": "SGK:G6:CHIX:B39:WRITTEN",
+    "role": "SGK_WRITTEN",
+    "order": 1,
+    "item_id": "THCS-G6-CHIX-B39-W01",
+    "skill_id": "bieu-do-tranh"
+  },
+  {
+    "collection": "SGK:G6:CHIX:B40:CORE",
+    "role": "SGK_CORE",
+    "order": 1,
+    "item_id": "STA21MICRO_004",
+    "skill_id": "doc-bieu-do-cot",
+    "source_ref": {
+      "path": "docs/assets/data/practice/21-thong-ke-micro-v1.json",
+      "blob": "96b5bb27b4aec62ed69a1f591681032d5b74e507"
+    }
+  },
+  {
+    "collection": "SGK:G6:CHIX:B40:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 1,
+    "item_id": "STA21MICRO_013",
+    "skill_id": "nhan-xet-du-lieu",
+    "source_ref": {
+      "path": "docs/assets/data/practice/21-thong-ke-micro-v1.json",
+      "blob": "96b5bb27b4aec62ed69a1f591681032d5b74e507"
+    }
+  },
+  {
+    "collection": "SGK:G6:CHIX:B40:CORE",
+    "role": "SGK_CORE",
+    "order": 2,
+    "item_id": "THCS-G6-CHIX-B40-C01",
+    "skill_id": "doc-bieu-do-cot"
+  },
+  {
+    "collection": "SGK:G6:CHIX:B40:CORE",
+    "role": "SGK_CORE",
+    "order": 3,
+    "item_id": "THCS-G6-CHIX-B40-C02",
+    "skill_id": "doc-bieu-do-cot"
+  },
+  {
+    "collection": "SGK:G6:CHIX:B40:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 2,
+    "item_id": "THCS-G6-CHIX-B40-P01",
+    "skill_id": "doc-bieu-do-cot"
+  },
+  {
+    "collection": "SGK:G6:CHIX:B40:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 3,
+    "item_id": "THCS-G6-CHIX-B40-P02",
+    "skill_id": "nhan-xet-du-lieu"
+  },
+  {
+    "collection": "SGK:G6:CHIX:B40:WRITTEN",
+    "role": "SGK_WRITTEN",
+    "order": 1,
+    "item_id": "THCS-G6-CHIX-B40-W01",
+    "skill_id": "doc-bieu-do-cot"
+  },
+  {
+    "collection": "SGK:G6:CHIX:B41:CORE",
+    "role": "SGK_CORE",
+    "order": 1,
+    "item_id": "STA21MICRO_017",
+    "skill_id": "doc-bieu-do-cot-kep",
+    "source_ref": {
+      "path": "docs/assets/data/practice/21-thong-ke-micro-v1.json",
+      "blob": "96b5bb27b4aec62ed69a1f591681032d5b74e507"
+    }
+  },
+  {
+    "collection": "SGK:G6:CHIX:B41:CORE",
+    "role": "SGK_CORE",
+    "order": 2,
+    "item_id": "THCS-G6-CHIX-B41-C01",
+    "skill_id": "doc-bieu-do-cot-kep"
+  },
+  {
+    "collection": "SGK:G6:CHIX:B41:CORE",
+    "role": "SGK_CORE",
+    "order": 3,
+    "item_id": "THCS-G6-CHIX-B41-C02",
+    "skill_id": "doc-bieu-do-cot-kep"
+  },
+  {
+    "collection": "SGK:G6:CHIX:B41:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 1,
+    "item_id": "THCS-G6-CHIX-B41-P01",
+    "skill_id": "doc-bieu-do-cot-kep"
+  },
+  {
+    "collection": "SGK:G6:CHIX:B41:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 2,
+    "item_id": "THCS-G6-CHIX-B41-P02",
+    "skill_id": "nhan-xet-du-lieu"
+  },
+  {
+    "collection": "SGK:G6:CHIX:B41:WRITTEN",
+    "role": "SGK_WRITTEN",
+    "order": 1,
+    "item_id": "THCS-G6-CHIX-B41-W01",
+    "skill_id": "doc-bieu-do-cot-kep"
+  },
+  {
+    "collection": "SGK:G6:CHIX:B42:CORE",
+    "role": "SGK_CORE",
+    "order": 1,
+    "item_id": "PRO23MICRO_018",
+    "skill_id": "ket-qua-co-the",
+    "source_ref": {
+      "path": "docs/assets/data/practice/23-xac-suat-micro-v1.json",
+      "blob": "d1c0d3dfc71418688811ab54e593707cef716162"
+    }
+  },
+  {
+    "collection": "SGK:G6:CHIX:B42:CORE",
+    "role": "SGK_CORE",
+    "order": 2,
+    "item_id": "PRO23MICRO_019",
+    "skill_id": "su-kien-don-gian",
+    "source_ref": {
+      "path": "docs/assets/data/practice/23-xac-suat-micro-v1.json",
+      "blob": "d1c0d3dfc71418688811ab54e593707cef716162"
+    }
+  },
+  {
+    "collection": "SGK:G6:CHIX:B42:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 1,
+    "item_id": "PRO23MICRO_020",
+    "skill_id": "su-kien-don-gian",
+    "source_ref": {
+      "path": "docs/assets/data/practice/23-xac-suat-micro-v1.json",
+      "blob": "d1c0d3dfc71418688811ab54e593707cef716162"
+    }
+  },
+  {
+    "collection": "SGK:G6:CHIX:B42:CORE",
+    "role": "SGK_CORE",
+    "order": 3,
+    "item_id": "THCS-G6-CHIX-B42-C01",
+    "skill_id": "ket-qua-co-the"
+  },
+  {
+    "collection": "SGK:G6:CHIX:B42:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 2,
+    "item_id": "THCS-G6-CHIX-B42-P01",
+    "skill_id": "su-kien-don-gian"
+  },
+  {
+    "collection": "SGK:G6:CHIX:B42:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 3,
+    "item_id": "THCS-G6-CHIX-B42-P02",
+    "skill_id": "ket-qua-co-the"
+  },
+  {
+    "collection": "SGK:G6:CHIX:B42:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 4,
+    "item_id": "THCS-G6-CHIX-B42-P03",
+    "skill_id": "su-kien-don-gian"
+  },
+  {
+    "collection": "SGK:G6:CHIX:B43:CORE",
+    "role": "SGK_CORE",
+    "order": 1,
+    "item_id": "PRO23MICRO_001",
+    "skill_id": "xac-suat-thuc-nghiem",
+    "source_ref": {
+      "path": "docs/assets/data/practice/23-xac-suat-micro-v1.json",
+      "blob": "d1c0d3dfc71418688811ab54e593707cef716162"
+    }
+  },
+  {
+    "collection": "SGK:G6:CHIX:B43:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 1,
+    "item_id": "PRO23MICRO_002",
+    "skill_id": "xac-suat-thuc-nghiem",
+    "source_ref": {
+      "path": "docs/assets/data/practice/23-xac-suat-micro-v1.json",
+      "blob": "d1c0d3dfc71418688811ab54e593707cef716162"
+    }
+  },
+  {
+    "collection": "SGK:G6:CHIX:B43:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 2,
+    "item_id": "PRO23MICRO_003",
+    "skill_id": "xac-suat-thuc-nghiem",
+    "source_ref": {
+      "path": "docs/assets/data/practice/23-xac-suat-micro-v1.json",
+      "blob": "d1c0d3dfc71418688811ab54e593707cef716162"
+    }
+  },
+  {
+    "collection": "SGK:G6:CHIX:B43:CORE",
+    "role": "SGK_CORE",
+    "order": 2,
+    "item_id": "THCS-G6-CHIX-B43-C01",
+    "skill_id": "xac-suat-thuc-nghiem"
+  },
+  {
+    "collection": "SGK:G6:CHIX:B43:CORE",
+    "role": "SGK_CORE",
+    "order": 3,
+    "item_id": "THCS-G6-CHIX-B43-C02",
+    "skill_id": "xac-suat-thuc-nghiem"
+  },
+  {
+    "collection": "SGK:G6:CHIX:B43:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 3,
+    "item_id": "THCS-G6-CHIX-B43-P01",
+    "skill_id": "xac-suat-thuc-nghiem"
+  },
+  {
+    "collection": "SGK:G6:CHIX:B43:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 4,
+    "item_id": "THCS-G6-CHIX-B43-P02",
+    "skill_id": "xac-suat-thuc-nghiem"
+  },
+  {
+    "collection": "SGK:G6:CHIX:B43:WRITTEN",
+    "role": "SGK_WRITTEN",
+    "order": 1,
+    "item_id": "THCS-G6-CHIX-B43-W01",
+    "skill_id": "xac-suat-thuc-nghiem"
+  },
+  {
+    "collection": "SGK:G6:CHIX:B38:FIRST_TRY",
+    "role": "SGK_FIRST_TRY",
+    "order": 1,
+    "item_id": "THCS-G6-CHIX-B38-C01",
+    "skill_id": "du-lieu"
+  },
+  {
+    "collection": "SGK:G6:CHIX:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 1,
+    "item_id": "THCS-G6-CHIX-B38-P01",
+    "skill_id": "du-lieu",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G6:CHIX:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 2,
+    "item_id": "THCS-G6-CHIX-B38-P02",
+    "skill_id": "thu-thap-du-lieu",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G6:CHIX:B39:FIRST_TRY",
+    "role": "SGK_FIRST_TRY",
+    "order": 1,
+    "item_id": "THCS-G6-CHIX-B39-C01",
+    "skill_id": "bang-thong-ke"
+  },
+  {
+    "collection": "SGK:G6:CHIX:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 3,
+    "item_id": "THCS-G6-CHIX-B39-P01",
+    "skill_id": "bieu-do-tranh",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G6:CHIX:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 4,
+    "item_id": "THCS-G6-CHIX-B39-P02",
+    "skill_id": "bieu-do-tranh",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G6:CHIX:B40:FIRST_TRY",
+    "role": "SGK_FIRST_TRY",
+    "order": 1,
+    "item_id": "THCS-G6-CHIX-B40-C01",
+    "skill_id": "doc-bieu-do-cot"
+  },
+  {
+    "collection": "SGK:G6:CHIX:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 5,
+    "item_id": "THCS-G6-CHIX-B40-C02",
+    "skill_id": "doc-bieu-do-cot",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G6:CHIX:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 6,
+    "item_id": "THCS-G6-CHIX-B40-P01",
+    "skill_id": "doc-bieu-do-cot",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G6:CHIX:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 7,
+    "item_id": "THCS-G6-CHIX-B40-P02",
+    "skill_id": "nhan-xet-du-lieu",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G6:CHIX:B41:FIRST_TRY",
+    "role": "SGK_FIRST_TRY",
+    "order": 1,
+    "item_id": "THCS-G6-CHIX-B41-C01",
+    "skill_id": "doc-bieu-do-cot-kep"
+  },
+  {
+    "collection": "SGK:G6:CHIX:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 8,
+    "item_id": "THCS-G6-CHIX-B41-C02",
+    "skill_id": "doc-bieu-do-cot-kep",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G6:CHIX:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 9,
+    "item_id": "THCS-G6-CHIX-B41-P01",
+    "skill_id": "doc-bieu-do-cot-kep",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G6:CHIX:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 10,
+    "item_id": "THCS-G6-CHIX-B41-P02",
+    "skill_id": "nhan-xet-du-lieu",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G6:CHIX:B42:FIRST_TRY",
+    "role": "SGK_FIRST_TRY",
+    "order": 1,
+    "item_id": "THCS-G6-CHIX-B42-C01",
+    "skill_id": "ket-qua-co-the"
+  },
+  {
+    "collection": "SGK:G6:CHIX:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 11,
+    "item_id": "THCS-G6-CHIX-B42-P01",
+    "skill_id": "su-kien-don-gian",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G6:CHIX:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 12,
+    "item_id": "THCS-G6-CHIX-B42-P02",
+    "skill_id": "ket-qua-co-the",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G6:CHIX:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 13,
+    "item_id": "THCS-G6-CHIX-B42-P03",
+    "skill_id": "su-kien-don-gian",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G6:CHIX:B43:FIRST_TRY",
+    "role": "SGK_FIRST_TRY",
+    "order": 1,
+    "item_id": "THCS-G6-CHIX-B43-C01",
+    "skill_id": "xac-suat-thuc-nghiem"
+  },
+  {
+    "collection": "SGK:G6:CHIX:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 14,
+    "item_id": "THCS-G6-CHIX-B43-C02",
+    "skill_id": "xac-suat-thuc-nghiem",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G6:CHIX:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 15,
+    "item_id": "THCS-G6-CHIX-B43-P01",
+    "skill_id": "xac-suat-thuc-nghiem",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G6:CHIX:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 16,
+    "item_id": "THCS-G6-CHIX-B43-P02",
+    "skill_id": "xac-suat-thuc-nghiem",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G6:CHIX:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 17,
+    "item_id": "PRO23MICRO_003",
+    "skill_id": "xac-suat-thuc-nghiem",
+    "source_ref": {
+      "path": "docs/assets/data/practice/23-xac-suat-micro-v1.json",
+      "blob": "d1c0d3dfc71418688811ab54e593707cef716162"
+    },
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  }
+]
