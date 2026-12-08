@@ -41,6 +41,45 @@ function canonicalEndOnly(html,rel){
  for(const p of rows){const q=b.items[p.item_id];assert.equal(q.item_id,p.item_id);assert.equal(q.exercise_type,"INTERACTIVE");assert.equal(p.role,"SGK_PUBLIC_SELF_CHECK");assert.equal(p.candidate_use.reveal,"AFTER_WHOLE_SUBMISSION");assert.equal(p.candidate_use.hints_before_submission,false);}
  assert(!id.test(html.replace(matches[0][0],"")),"Public IDs leaked outside exact canonical projection "+rel);
 }
+// Current published R3 progress/skill pages have a read-only ID index,
+// not a question bank. Permit only exact public IDs in their SGK G11 CHI
+// chapter/skill memberships; all other paths and all question fields fail closed.
+const progressRoutes=["thpt-preview/tien-do/index.html","thpt-preview/thu-vien/ban-do-ky-nang/index.html"];
+const progressRx=/<script type="application\/json" id="slm-r3-progress-index">([\s\S]*?)<\/script>/g;
+const isProgressRoute=rel=>["site","site-thpt-preview"].some(root=>progressRoutes.some(route=>rel===root+"/"+route));
+function canonicalProgressOnly(html,rel){
+ const matches=[...html.matchAll(progressRx)];
+ assert.equal(matches.length,1,"Exactly one read-only progress index "+rel);
+ const raw=matches[0][1], p=JSON.parse(raw);
+ assert(!privateArchive.test(raw),"Private archive marker in progress index "+rel);
+ assert(!id.test(html.replace(matches[0][0],"")),"RD1 outside read-only progress index "+rel);
+ const keys=(o,k)=>{assert(o&&typeof o==="object"&&!Array.isArray(o));assert.deepEqual(Object.keys(o).sort(),k.split(" ").sort());};
+ const str=v=>assert(typeof v==="string"&&!id.test(v)&&!privateArchive.test(v),"RD1 or archive marker outside ID membership");
+ const arr=v=>assert(Array.isArray(v));
+ let chapterSeen=0, occurrences=0;
+ function members(list,allow){
+  arr(list);assert.equal(new Set(list).size,list.length,"Duplicate membership");
+  const found=[];
+  for(const v of list){assert(typeof v==="string");if(id.test(v)){assert(allow&&publicIds.includes(v),"Unexpected RD1 membership "+rel);found.push(v);occurrences++;}else str(v);}
+  return found;
+ }
+ function skills(list,allow){arr(list);for(const s of list){keys(s,"ids title");str(s.title);members(s.ids,allow);}}
+ keys(p,"sgk topic");arr(p.sgk);arr(p.topic);
+ assert.deepEqual(p.sgk.map(g=>g.grade),[10,11,12]);
+ for(const g of p.sgk){keys(g,"chapters grade");arr(g.chapters);
+  for(const c of g.chapters){keys(c,"ids key lessons route skills title");str(c.key);str(c.route);str(c.title);
+   const allow=g.grade===11&&c.key==="CHI";
+   const found=members(c.ids,allow);
+   if(allow){chapterSeen++;assert.deepEqual([...found].sort(),[...publicIds].sort(),"Exact public chapter membership");}
+   skills(c.skills,allow);arr(c.lessons);
+   for(const l of c.lessons){keys(l,"ids number route title");assert(Number.isInteger(l.number));str(l.route);str(l.title);members(l.ids,false);}
+  }
+ }
+ for(const t of p.topic){keys(t,"ids key route skills title");str(t.key);str(t.route);str(t.title);members(t.ids,false);skills(t.skills,false);}
+ assert.equal(chapterSeen,1,"Exact G11 CHI chapter");
+ assert.equal(occurrences,[...raw.matchAll(new RegExp(id.source,"gi"))].length,"RD1 references must be exact ID memberships");
+}
+
 let examined=0,allowed=0;
 function scan(root){
   assert(exists(root),"Missing client tree: "+root);
@@ -55,6 +94,7 @@ function scan(root){
       const sanctioned=rel.endsWith("/"+publicBank);
       if(id.test(content)){
         if(canonicalCurrent&&rel.endsWith("/"+endRoute)&&["site/"+endRoute,"site-thpt-preview/"+endRoute].includes(rel))canonicalEndOnly(content,rel);
+        else if(canonicalCurrent&&isProgressRoute(rel))canonicalProgressOnly(content,rel);
         else assert(sanctioned,"RD1 answer/ID unexpectedly copied outside reviewed public client boundary: "+rel);
         allowed++;
       }
@@ -71,8 +111,8 @@ for(const site of ["site","site-thpt-preview"]){
   assert(exists(site+"/assets/javascripts/thpt-g11-reviewed-selfcheck-v1.js"),"Selfcheck runtime missing from site");
   const html=read(site+"/thpt-preview/sgk/lop-11/chuong-i/tu-kiem-tra-chuong/index.html");
   assert(html.includes('data-g11-chapter-selfcheck="CHI"'),"Built selfcheck route missing");
-  if(canonicalCurrent)canonicalEndOnly(html,site+"/"+endRoute);
+  if(canonicalCurrent){canonicalEndOnly(html,site+"/"+endRoute);for(const route of progressRoutes)canonicalProgressOnly(read(site+"/"+route),site+"/"+route); }
   else assert(!html.includes("THPT-G11-CHI-RD1-01"),"Answer IDs pre-rendered in HTML");
 }
-assert.equal(allowed,canonicalCurrent?5:3,"Exact sanctioned JSON and current route-bound projections only");
-console.log("PASS G11 ChI voluntary selfcheck: exactly 20 reviewed client questions; raw private archive absent, controlled JSON and current END-only canonical projection per client; no independent Readiness or Mastery credit. Inspected "+examined+" files.");
+assert.equal(allowed,canonicalCurrent?9:3,"Exact sanctioned JSON, END and read-only progress projections only");
+console.log("PASS G11 ChI voluntary selfcheck: exactly 20 reviewed client questions; raw private archive absent, controlled JSON, current END and read-only public ID projections per client; no independent Readiness or Mastery credit. Inspected "+examined+" files.");
