@@ -689,3 +689,8 @@ html.home-guide-modal-open,html.home-guide-modal-open body{overflow:hidden}
 .md-top.slm-topic-back-top[hidden]{display:none!important}
 body:has(.floating-ai.is-open) .md-top.slm-topic-back-top{visibility:hidden;pointer-events:none}
 @media print{.md-top.slm-topic-back-top{display:none!important}}
+
+/* THCS quick navigation: the same compact two-column dialog as THPT. */
+.roadmap-topic-dialog[data-roadmap-topic-dialog]{width:min(19rem,calc(100vw - 1.25rem));max-width:19rem;overflow-y:auto}
+.roadmap-topic-dialog[data-roadmap-topic-dialog] .roadmap-main-quick__links{grid-template-columns:repeat(2,minmax(0,1fr))}
+.roadmap-topic-dialog[data-roadmap-topic-dialog] .roadmap-main-quick__links a{min-height:2.8rem}

@@ -16,12 +16,42 @@
   if(desc)foot.append(el("small","",desc));foot.append(el("span","slm-r3-catalog-cta",cta));a.replaceChildren(head,foot);
  }
  const mark=()=>article.dataset.slmR3Catalog="1";
+ // The same grade rail design as the SGK catalog, with native buttons and
+ // roving keyboard focus. Grade filtering changes visibility only.
+ function writtenGradeRail(grid,cards,grades){
+  const rail=el("div","slm-r3-catalog-tabs");rail.dataset.slmWrittenGradeRail="1";
+  rail.setAttribute("role","group");rail.setAttribute("aria-label","Chọn lớp");
+  let active=String(grades[0]);
+  const sync=()=>{for(const a of cards)a.hidden=a.dataset.slmWrittenGrade!==active;
+   for(const b of rail.children){const on=b.dataset.grade===active;b.setAttribute("aria-pressed",String(on));b.tabIndex=on?0:-1}};
+  for(const g of grades){
+   const b=el("button","","Lớp "+g);b.type="button";b.dataset.grade=String(g);b.onclick=()=>{active=b.dataset.grade;sync()};
+   b.onkeydown=e=>{if(!["ArrowLeft","ArrowRight","Home","End"].includes(e.key))return;e.preventDefault();const bs=[...rail.children],i=bs.indexOf(b),n=e.key==="Home"?0:e.key==="End"?bs.length-1:(i+(e.key==="ArrowLeft"?-1:1)+bs.length)%bs.length;bs[n].click();bs[n].focus()};
+   rail.append(b);
+  }
+  grid.before(rail);sync();
+ }
+ function cleanWrittenOpening(grid){
+  const title=article.querySelector(":scope > h1");if(!title)return;
+  // Remove only the obsolete introductory chrome before the grade grid.
+  for(let n=title.nextElementSibling;n&&n!==grid;){
+   const next=n.nextElementSibling;
+   if(n.matches("p")&&(n.querySelector(":scope > strong")?.textContent.trim()==="Cách làm:"||[...n.querySelectorAll("a")].some(a=>a.textContent.includes("Giới thiệu thư viện"))))n.remove();
+   else if(n.matches("h2")&&n.textContent.trim()==="Theo SGK KNTT")n.remove();
+   n=next;
+  }
+ }
  // Owner 05/12 R3 supplement R3: one learning-page header across both paths.
  const sgkLesson=/^sgk\/(?:lop-([6-9]|11|12)\/)?chuong-[ivx]+\/bai-\d+$/.exec(route);
  const topicLesson=/^chuyen-de\/cd(?:0[1-9]|1[0-9]|2[0-2])\/kien-thuc$/.test(route);
  if(sgkLesson||topicLesson){
   article.dataset.slmR3LessonHeader="1";
   const sync=()=>{
+   // Presentation-only wording. Keep the signed source, prompt and original
+   // disclosure, math DOM and all IDs intact.
+   if(sgkLesson)for(const label of article.querySelectorAll("p > strong:first-child")){
+    if(/^Vận dụng trên giấy[.:]?$/u.test(label.textContent.trim()))label.textContent=label.textContent.replace("Vận dụng trên giấy","Vận dụng");
+   }
    const nav=article.querySelector(sgkLesson?"nav[data-sgk-lesson-nav]":".topic01-release-nav nav.thpt-sgk-lesson-nav,.topic-w1-release-nav nav.thpt-sgk-lesson-nav");
    const hero=nav?.closest(".thpt-r4-screen");
    const title=[...article.querySelectorAll(":scope > h1")].find(n=>sgkLesson?/^(?:Toán (?:[6-9]|10|11|12)\s*·\s*)?Bài \d+/u.test(n.textContent.trim()):/^Chuyên đề \d{2}\s*·/u.test(n.textContent.trim()));
@@ -230,7 +260,9 @@
   }
  }else if(lower&&route==="thu-vien/tu-luan"){
   const cards=[...article.querySelectorAll("a[data-thcs-sgk-written]")];if(!cards.length)return;mark();
-  for(const a of cards){const [g,ch]=a.dataset.thcsSgkWritten.split(":");tile(a,ch.toUpperCase(),"Toán "+g,txt(a,"span").replace(/ · Làm bài →$/,""),"Tự luận","Làm bài");}
+  const grid=cards[0].parentElement;cleanWrittenOpening(grid);
+  for(const a of cards){const [g,ch]=a.dataset.thcsSgkWritten.split(":");a.dataset.slmWrittenGrade=g;tile(a,ch.toUpperCase(),"Toán "+g,txt(a,"span").replace(/ · Làm bài →$/,""),"Tự luận","Làm bài");}
+  writtenGradeRail(grid,cards,[6,7,8,9]);
  }else if(lower&&route==="thu-vien"){
   const grid=article.querySelector(".math-library-entry-grid");if(!grid)return;mark();
   const meta=[["≡","Bài tập tự luận","Làm bài"],["✦","Bài mẫu tiêu biểu","Xem mẫu"],["▦","Bản đồ kỹ năng","Xem bản đồ"]];
@@ -287,8 +319,20 @@
   const source=document.getElementById("slm-r3-written-index");if(!source)return;mark();
   const rows=JSON.parse(source.textContent),grid=el("div","thpt-r4-grid"),heading=article.querySelector("h1");
   grid.dataset.slmR3WrittenIndex="1";
-  for(const entry of rows){const a=el("a","thpt-r4-tile");a.href=entry.route;tile(a,entry.number,entry.kind,entry.title,entry.count+" bài tự luận","Làm bài");grid.append(a)}
-  heading.after(grid);
+  const topicGrid=el("div","thpt-r4-grid"),topicHeading=el("h2","","Chuyên đề"),cards=[];
+  topicGrid.dataset.slmWrittenTopicGrid="1";
+  for(const entry of rows){const a=el("a","thpt-r4-tile");a.href=entry.route;tile(a,entry.number,entry.kind,entry.title,entry.count+" bài tự luận","Làm bài");
+   const g=/^SGK · Toán (10|11|12)$/.exec(entry.kind);
+   if(g){a.dataset.slmWrittenGrade=g[1];grid.append(a);cards.push(a)}
+   else if(entry.kind==="Chuyên đề")topicGrid.append(a);
+   else throw Error("Unknown Written index kind "+entry.kind);
+  }
+  // Retain the original fallback markup/anchors and its existing display
+  // policy; the canonical index is the actual learner-facing catalog.
+  heading.after(grid);cleanWrittenOpening(grid);
+  for(const p of article.querySelectorAll(":scope > p"))if(p.querySelector(":scope > strong")?.textContent.trim()==="Cách làm:")p.remove();
+  writtenGradeRail(grid,cards,[10,11,12]);
+  if(topicGrid.children.length)grid.after(topicHeading,topicGrid);
  }else if(route==="thu-vien"||route==="thu-vien/bai-mau-tieu-bieu"){
   const grid=article.querySelector(".math-library-entry-grid");if(!grid)return;mark();const library=route==="thu-vien";
   const as=[...grid.querySelectorAll(":scope > a")];as.forEach((a,i)=>tile(a,i?"✦":"≡",library?(i?"Bài mẫu":"Tự luận"):"Bài mẫu",library?(i?"Bài mẫu tiêu biểu":"Bài tập tự luận"):txt(a,"strong"),library?(i?"Bài mỏ neo":"SGK và Chuyên đề"):txt(a,"span"),i||!library?"Xem mẫu":"Làm bài"));
