@@ -15,6 +15,7 @@ function signedChviBlob(name){
 }
 const {chromium}=require("playwright");
 // Run the same no-duplicate / assessment-exposure contract on every THPT QA run.
+if(!process.argv.includes("--thcs-ui")){
 require("./test-thpt-shared-item-placement.cjs").run();
 require("./test-thpt-chvi-draft-item-bank.cjs");
 require("./test-thpt-g10-chvii-chviii-draft-bank.cjs");
@@ -22,6 +23,7 @@ require("./test-thpt-chvi-review-receipt.cjs");
 require("./test-thpt-chvi-reviewed-formative.cjs");
 require("./test-thpt-chvi-reviewed-knowledge-parity.cjs");
 require("./test-thpt-g10-chvii-reviewed-stage1.cjs");
+}
 const base="http://127.0.0.1:8765/thpt-preview/";
 async function ready(page,path){
  const response=await page.goto(base+path,{waitUntil:"networkidle"});
@@ -32,7 +34,95 @@ async function ready(page,path){
  assert((await label.textContent()).includes("6 + 1"),"THPT 6+1 absent");
  assert(await page.locator("[data-roadmap-topic-launcher]").isHidden(),"THCS 7+25 visible on THPT");
 }
+async function thcsUi(browser,engine){
+ fs.mkdirSync("thpt-r4-visual-qa",{recursive:true});
+  // Owner-approved THCS R2: validate the final assembled native R3 presentation.
+  // No account, remote writes or real learner data. Exercise the actual shared controls.
+  for(const width of [390,820,1440]){
+   const ctx=await browser.newContext({viewport:{width,height:960}});
+   await ctx.route("**/*",r=>{const u=new URL(r.request().url());if(u.origin==="http://127.0.0.1:8765")return r.continue();if(u.href.includes("/npm/mathjax@")&&u.pathname.includes("/es5/")){const file=require("node:path").resolve("node_modules/mathjax/es5",u.pathname.split("/es5/")[1]);if(fs.existsSync(file))return r.fulfill({path:file});}return r.abort()});
+   const lower=await ctx.newPage(),errors=[];lower.on("pageerror",e=>errors.push(e.message));
+   const go=async(route)=>{assert((await lower.goto("http://127.0.0.1:8765/"+route,{waitUntil:"domcontentloaded"}))?.ok(),route);assert.equal(await lower.locator("body").getAttribute("data-slm-r3-thcs"),"1",route);};
+   const fit=async()=>assert(await lower.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),"THCS overflow "+width+" "+lower.url());
+   const scheme=async(s)=>lower.locator("body").evaluate((b,s)=>b.dataset.mdColorScheme=s,s);
+   for(const theme of ["default","slate"]){
+    await go("hoc-theo-lop/");await lower.locator('[data-class-hub][data-class-ready="1"]').waitFor();
+    await lower.locator('[data-slm-r3-catalog-card]:visible').first().waitFor();await scheme(theme);
+    assert.equal(await lower.locator("a[data-class-sgk-chapter]").count(),39);
+    for(const [g,n] of [[6,9],[7,10],[8,10],[9,10]]){
+     await lower.locator('[data-grade-select="'+g+'"]').click();
+     assert.equal(await lower.locator("a[data-class-sgk-chapter]:visible").count(),n);
+    }
+    await lower.locator("[data-class-search]").fill("lớp 6 bài 3");
+    assert.equal(await lower.locator("a[data-class-sgk-chapter]:visible").count(),1);
+    await fit();await lower.screenshot({path:"thpt-r4-visual-qa/thcs-sgk-"+width+"-"+theme+"-"+engine+".png"});
+    await lower.locator("a[data-class-sgk-chapter]:visible").click();
+    await lower.waitForURL("**/hoc-theo-lop/lop-6/chuong-i/");
+    await lower.locator("[data-slm-r3-catalog-card]").first().waitFor();await scheme(theme);
+    assert.equal(await lower.locator("a[data-slm-r3-catalog-card]").count(),7);
+    await fit();await lower.screenshot({path:"thpt-r4-visual-qa/thcs-chapter-"+width+"-"+theme+"-"+engine+".png"});
+    await lower.locator('a[data-slm-r3-catalog-card][href="bai-3/"]').click();
+    await lower.locator("[data-sgk-bank-ready='1']").waitFor();await lower.locator("[data-slm-r3-lesson-title]").waitFor();await scheme(theme);
+    const labels=lower.locator(".tabbed-set > .tabbed-labels > label");
+    assert.equal(await labels.count(),4);
+    for(let i=0;i<4;i++){await labels.nth(i).click();assert.equal(await lower.locator(".tabbed-block:visible").count(),1);await fit();}
+    await lower.screenshot({path:"thpt-r4-visual-qa/thcs-lesson-"+width+"-"+theme+"-"+engine+".png"});
+    await go("hoc-theo-lop/lop-6/chuong-i/luyen-tap/");await lower.locator("[data-slm-r3-exercise-page=practice]").waitFor();await scheme(theme);
+    const trigger=lower.locator("[data-thpt-open-quiz]").first();await trigger.click();
+    const dialog=lower.locator("dialog[data-sgk-bank-dialog]");await dialog.waitFor();
+    await dialog.getByRole("button",{name:"Nộp đáp án",exact:true}).waitFor();
+    assert(await dialog.evaluate(d=>d.scrollWidth<=d.clientWidth+2),"modal overflow");
+    await lower.screenshot({path:"thpt-r4-visual-qa/thcs-modal-"+width+"-"+theme+"-"+engine+".png"});
+    const before=await lower.evaluate(()=>Object.keys(JSON.parse(localStorage.getItem("toan-thcs-practice-v1")||"{}").thpt_submission_receipts||{}).length);
+    const q=await dialog.locator("[data-thpt-canonical-item]").getAttribute("data-thpt-canonical-item");
+    const bank=await lower.locator("#slm-sgk-public-bank").evaluate(n=>JSON.parse(n.textContent));
+    const item=bank.items[q];assert(item,"exact modal item");
+    if(item.interaction.type==="NUMERIC_INPUT")await dialog.locator('input[inputmode="decimal"]').fill(item.answer_key);
+    else for(const k of item.interaction.correct_option_ids)await dialog.locator('label:has(input[value="'+k+'"])').click();
+    await dialog.getByRole("button",{name:"Nộp đáp án",exact:true}).click();
+    await dialog.getByText("Đúng!",{exact:true}).waitFor();
+    assert.equal(await lower.evaluate(()=>Object.keys(JSON.parse(localStorage.getItem("toan-thcs-practice-v1")||"{}").thpt_submission_receipts||{}).length),before+1,"one genuine modal receipt");
+    await dialog.locator("[data-thpt-modal-close]").click();await dialog.waitFor({state:"hidden"});
+    assert(await trigger.evaluate(e=>document.activeElement===e));await fit();
+    await go("hoc-theo-lop/lop-6/chuong-i/tu-kiem-tra-chuong/");await lower.locator("[data-slm-r3-end-surface]").waitFor();await scheme(theme);
+    const end=lower.locator("[data-slm-r3-end-surface]");
+    assert.equal(await end.locator("[data-slm-r3-end-question]:visible").count(),1);
+    await end.getByRole("button",{name:"Nộp bài",exact:true}).click();
+    assert.equal(await end.locator("[data-cd01-bank-review]").count(),0,"END early disclosure");await fit();
+    await lower.screenshot({path:"thpt-r4-visual-qa/thcs-end-"+width+"-"+theme+"-"+engine+".png"});
+    await go("hoc-theo-lop/lop-6/chuong-i/tu-luan/");await lower.locator("[data-sgk-bank-ready='1']").waitFor();await scheme(theme);
+    const card=lower.locator("[data-thpt-written-canonical]").first();
+    await card.locator('details[data-cd01-disclosure="solution"] summary').click();
+    await card.locator('[data-cd01-written-section="rubric"]').waitFor();await fit();
+    const typography=await card.evaluate(c=>{
+     const stem=c.querySelector("[data-cd01-written-stem]"),reveal=c.querySelector(".thpt-r4-formative-reveal");
+     const nodes=[reveal,...reveal.querySelectorAll("p,li,strong,h3,h4,h5"),...stem.querySelectorAll("p,li,strong")].filter(n=>n.getClientRects().length);
+     return {stem:parseFloat(getComputedStyle(stem).fontSize),sizes:nodes.map(n=>parseFloat(getComputedStyle(n).fontSize))};
+    });
+    assert(typography.sizes.length>0&&typography.sizes.every(v=>Math.abs(v-typography.stem)<0.5),"Written font mismatch "+JSON.stringify(typography));
+    await lower.screenshot({path:"thpt-r4-visual-qa/thcs-written-"+width+"-"+theme+"-"+engine+".png"});
+    await go("luyen-tap/");await lower.locator("[data-slm-r3-catalog-card]").first().waitFor();await scheme(theme);
+    assert.equal(await lower.locator(".math-library-entry[data-slm-r3-catalog-card]").count(),3);await fit();
+    await lower.screenshot({path:"thpt-r4-visual-qa/thcs-library-"+width+"-"+theme+"-"+engine+".png"});
+    await go("huong-dan/phuong-phap-tu-hoc-va-danh-gia/");await scheme(theme);
+    assert.equal(await lower.locator(".md-sidebar--primary").getByText("Toán THPT · Chương VI (học thử)",{exact:true}).count(),0,"retired THPT trial menu");
+    assert.equal(await lower.locator(".md-sidebar--primary").getByText("Hướng dẫn AI Tutor",{exact:true}).count()>0,true,"real guide navigation retained");
+    await fit();await lower.screenshot({path:"thpt-r4-visual-qa/thcs-guide-"+width+"-"+theme+"-"+engine+".png"});
+   }
+   assert.deepEqual(errors,[]);await ctx.close();
+   console.log("PASS actual assembled THCS R3 catalog/lesson/modal/END/Written/library",width);
+  }
+
+
+}
 (async()=>{
+ if(process.argv.includes("--thcs-ui")){
+  const engine=process.env.SLM_UI_ENGINE||"chromium";
+  assert(["chromium","webkit"].includes(engine),"supported browser");
+  const b=await require("playwright")[engine].launch({headless:true});
+  try{await thcsUi(b,engine);}finally{await b.close();}
+  return;
+ }
  const browser=await chromium.launch({headless:true,args:["--no-sandbox"]});
  try{
   fs.mkdirSync("thpt-r4-visual-qa",{recursive:true});
@@ -107,7 +197,7 @@ async function ready(page,path){
     await desktop.screenshot({path:"thpt-r4-visual-qa/programme-selector-desktop-"+width+".png"});
     await links.nth(1).click();
     assert(new URL(desktop.url()).pathname.endsWith("/thcs/"),"Desktop THCS programme path broken");
-    assert((await desktop.locator(".md-tabs__list").innerText()).includes("Học theo lớp"),
+    assert((await desktop.locator(".md-tabs__list").innerText()).includes("Học theo SGK KNTT"),
      "THCS native Golden tabs were replaced outside root");
     await desktop.goto("http://127.0.0.1:8765/",{waitUntil:"networkidle"});
     await desktop.locator('.md-tabs .md-tabs__link[href="thpt-preview/home/"]').click();
@@ -117,6 +207,8 @@ async function ready(page,path){
     await desktop.locator("body.thpt-r4-home").waitFor({state:"attached"});
    }finally{await desktop.close()}
   }
+
+  await thcsUi(browser,"chromium");
 
   // Programme-switch QA for the ONE GitHub Pages site.
   // Neutral root is the programme selector; THCS Golden home is at /thcs/.

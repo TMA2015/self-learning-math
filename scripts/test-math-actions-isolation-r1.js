@@ -33,13 +33,10 @@ for (const name of names) {
   assert(!/\b(?:upload-artifact|upload-pages-artifact|save-cache|restore-cache)@/i.test(yaml),
     name + ": upload/cache action requires an explicit quota-safe design");
 }
-const prQa = fs.readFileSync(path.join(workflows, "qa-pr.yml"), "utf8");
-assert(prQa.includes("python scripts/test-math-progress-backup-v1-browser.py"),
-  "Existing Math browser QA unexpectedly removed");
-assert(prQa.includes("python scripts/test-b1-save-failure-r2-browser.py"),
-  "B1 R2 Math storage QA unexpectedly removed");
-assert(prQa.includes("python scripts/capture-ui-previews.py"),
-  "Keep visual capture locally in CI without uploading artifacts");
+const currentQA=fs.readFileSync(path.join(ROOT,"scripts/qa-current-product.cjs"),"utf8");
+assert(currentQA.includes("scripts/test-math-progress-backup-v1-browser.py"),"Retain backup data protection");
+assert(currentQA.includes("scripts/test-b1-save-failure-r2-browser.py"),"Retain storage failure protection");
+assert(currentQA.includes("scripts/test-thpt-r4-preview-browser.js"),"Retain runner-local current UI capture");
 console.log("PASS Math Actions isolation: "+names.length+
   " Math-only standard-runner workflows; no shared artifact/cache uploads.");
 console.log("BOUNDARY: this verifies the repository workflow source only, not an account billing statement.");

@@ -267,6 +267,38 @@ def on_files(files, config):
             if files.get_file_from_path(uri):
                 raise RuntimeError("THCS virtual page collision "+uri)
             files.append(File.generated(config,uri,content=markdown))
+    # Keep the canonical config and THPT inventory intact. The main build
+    # renders a THCS navigation tree; the dedicated THPT build is overlaid later.
+    # Drop only the retired menu section, never its underlying route inventory.
+    if config.nav and any(entry == {"Học theo lớp": "hoc-theo-lop/index.md"} for entry in config.nav):
+        for entry in config.nav:
+            if isinstance(entry, dict) and isinstance(entry.get("Hướng dẫn"), list):
+                guide = entry["Hướng dẫn"]
+                guide[:] = [node for node in guide if not (isinstance(node, dict) and "Toán THPT · Chương VI (học thử)" in node)]
+    # Native MkDocs navigation must use the same READY inventory as the pages.
+    # THPT has its own explicit nav; only replace the old THCS entry.
+    profiles = _thcs_active_profiles()
+    if profiles and config.nav:
+        for i, entry in enumerate(config.nav):
+            if entry != {"Học theo lớp": "hoc-theo-lop/index.md"}:
+                continue
+            groups = [{"Tổng quan SGK": "hoc-theo-lop/index.md"}]
+            for grade in sorted({g for g, _ in profiles}):
+                chapters = []
+                for (g, roman), profile in sorted(profiles.items(), key=lambda row: (row[0][0], row[1]["number"])):
+                    if g != grade:
+                        continue
+                    root = f"hoc-theo-lop/lop-{g}/chuong-{roman}/"
+                    children = [{"Tổng quan chương": root + "index.md"}]
+                    pages, _ = _thcs_preview(g, roman)
+                    for n in profile["lessons"]:
+                        title = pages[f"bai-{n}"].splitlines()[0].lstrip("# ").split(" · ")[-1]
+                        children.append({title: root + f"bai-{n}.md"})
+                    children.extend([{"Core và Luyện tập": root + "luyen-tap.md"}, {"Tự luận": root + "tu-luan.md"}, {"Tự kiểm tra": root + "tu-kiem-tra-chuong.md"}])
+                    chapters.append({f"Chương {roman.upper()} · {profile['title']}": children})
+                groups.append({f"Toán {grade}": chapters})
+            config.nav[i] = {"Học theo SGK KNTT": groups}
+            break
     return files
 
 def on_page_markdown(markdown, page, config, files):
@@ -289,8 +321,19 @@ def on_page_markdown(markdown, page, config, files):
             anchor=f'<article class="class-chapter" id="lop-{grade}-chuong-{profile["number"]}"'
             if markdown.count(anchor)!=1:
                 raise RuntimeError("THCS chapter catalog boundary")
-            end=markdown.index("</article>",markdown.index(anchor))
-            markdown=markdown[:end]+f'<a class="md-button thpt-r4-practice-open" href="lop-{grade}/chuong-{roman}/">Học Chương {roman.upper()} →</a>'+markdown[end:]
+            from html import escape, unescape
+            start=markdown.index(anchor)
+            end=markdown.index("</article>",start)+len("</article>")
+            # Retain legacy search terms without presenting a second learning route.
+            old_text=escape(" ".join(unescape(re.sub(r"<[^>]+>", " ", markdown[start:end])).split()),quote=True)
+            lessons=profile["lessons"]
+            first,last=lessons[0],lessons[-1]
+            title=escape(profile["title"])
+            card=(f'<a class="class-chapter thpt-r4-tile" id="lop-{grade}-chuong-{profile["number"]}" '
+                  f'data-class-sgk-chapter="1" data-class-lesson-start="{first}" data-class-lesson-end="{last}" '
+                  f'data-class-search-text="{old_text}" href="lop-{grade}/chuong-{roman}/">'
+                  f'<span>{roman.upper()}</span><strong>{title}</strong><small>Bài {first}–{last}</small><em>Mở chương</em></a>')
+            markdown=markdown[:start]+card+markdown[end:]
         return markdown
     if _is_thpt_knowledge_page(src_path):
         import os

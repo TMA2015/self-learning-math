@@ -6,7 +6,12 @@
     if (loaded.has(name) || document.querySelector('script[data-route-module="'+name+'"]')) return;
     loaded.add(name);
     const script = document.createElement("script");
-    script.src = new URL(name, scriptBase).href;
+    const url = new URL(name, scriptBase);
+    if(name==="class-learning-v1.js"&&document.body.hasAttribute("data-slm-r3-thcs")){
+      const version=document.currentScript?.src&&new URL(document.currentScript.src).searchParams.get("v");
+      if(version)url.searchParams.set("v",version);
+    }
+    script.src = url.href;
     script.dataset.routeModule = name;
     script.async = false;
     document.head.appendChild(script);

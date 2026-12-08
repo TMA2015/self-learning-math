@@ -1,0 +1,217 @@
+#!/usr/bin/env node
+"use strict";
+// SLM current-product QA. Select from actual diff, never from batch/PR IDs.
+// An unimplemented or protected scope is HOLD, not a successful skipped test.
+const assert=require("node:assert/strict"),fs=require("node:fs"),cp=require("node:child_process"),path=require("node:path");
+const root=path.resolve(__dirname,"..");
+const UI=new Set([
+ "docs/assets/javascripts/class-learning-v1.js","docs/assets/javascripts/route-module-loader-v2.js",
+ "docs/assets/javascripts/thpt-r3-catalog-v1.js","docs/assets/javascripts/thpt-topic01-release-tabs-v1.js",
+ "docs/assets/stylesheets/thpt-r3-catalog-v1.css","hooks/topic_markdown_fixes.py",
+ "scripts/assemble-thpt-site.cjs","scripts/build-thpt-shared-exercise-projection.py"
+]);
+const META=new Set(["AGENTS.md","governance/SLM_TECHNICAL_STANDARD.md","governance/SLM_TRANSITION.md","governance/SLM_PROJECT_INSTRUCTIONS.md","governance/SLM_CONTENT_STANDARD.md","governance/TOAN_THCS_MASTER_PLAN.md"]);
+const ACTIVE=new Set([".github/workflows/qa-pr.yml",".github/workflows/thpt-scoped-release-qa.yml",".github/workflows/deploy.yml"]);
+const QA=new Set(["scripts/qa-current-product.cjs","scripts/test-math-actions-isolation-r1.js","scripts/test-math-learner-nav-library-r2-browser.py","scripts/test-thpt-r4-preview-browser.js",...ACTIVE]);
+const retiredWorkflow=p=>/^\.github\/workflows\/[^/]+\.ya?ml$/.test(p)&&!ACTIVE.has(p);
+function classify(rows){
+ const seen=new Set();let ui=false,controls=false;
+ if(!rows.length)return {scope:"METADATA",deploy:false};
+ for(const [status,p] of rows){
+  if(!p||seen.has(p)||!["A","M","D"].includes(status))return {scope:"HOLD",deploy:false,reason:"unknown status or duplicate"};
+  seen.add(p);
+  if(META.has(p)&&status==="M")continue;
+  if(UI.has(p)&&status==="M"){ui=true;continue;}
+  if(QA.has(p)&&(status==="M"||status==="A"&&p==="scripts/qa-current-product.cjs")){controls=true;continue;}
+  if(retiredWorkflow(p)&&status==="D"){controls=true;continue;}
+  // Source is not academic re-review. V2 and a compatible current product
+  // projection/affected-route profile must be wired before release.
+  if(/^(?:prototypes\/(?:thcs|thpt)\/|docs\/thpt-preview\/|docs\/hoc-theo-lop\/)/.test(p))return {scope:"HOLD_SOURCE",deploy:false,reason:p};
+  return {scope:"HOLD",deploy:false,reason:p};
+ }
+ return {scope:ui?"SHARED_UI":controls?"QA_CONTROL":"METADATA",deploy:ui};
+}
+function git(...args){return cp.execFileSync("git",args,{cwd:root,encoding:"utf8",maxBuffer:64*1024*1024}).trimEnd()}
+function run(cmd,args,env=process.env){cp.execFileSync(cmd,args,{cwd:root,stdio:"inherit",env})}
+function plan(base,head="HEAD"){
+ assert(/^[a-f0-9]{40}$/.test(base||""),"Missing exact base");
+ const sha=git("rev-parse",head).trim();git("merge-base","--is-ancestor",base,sha);
+ const fields=git("diff","--no-renames","--name-status","-z",base,sha).split("\0");if(fields.at(-1)==="")fields.pop();
+ assert(fields.length%2===0,"Malformed diff");
+ const rows=[];for(let i=0;i<fields.length;i+=2)rows.push([fields[i],fields[i+1]]);
+ const p=classify(rows);assert(!p.scope.startsWith("HOLD"),"QA HOLD: "+JSON.stringify(p));
+ console.log("CURRENT_QA_PLAN "+JSON.stringify({base,head:sha,...p,rows}));
+ return {...p,base,head:sha};
+}
+function checkWorkflowInventory(){
+ const files=fs.readdirSync(path.join(root,".github/workflows")).filter(x=>/\.ya?ml$/.test(x)).map(x=>".github/workflows/"+x).sort();
+ assert.deepEqual(files,[...ACTIVE].sort(),"Only current product workflows may be active");
+}
+function selfTest(){
+ const ui=[["M","docs/assets/stylesheets/thpt-r3-catalog-v1.css"]];
+ assert.deepEqual(classify([["M","AGENTS.md"]]),{scope:"METADATA",deploy:false});
+ assert.deepEqual(classify(ui),{scope:"SHARED_UI",deploy:true});
+ assert.equal(classify([["M",".github/workflows/qa-pr.yml"]]).scope,"QA_CONTROL");
+ assert.equal(classify([...ui,["D",".github/workflows/obsolete-example.yml"]]).scope,"SHARED_UI");
+ for(const row of [["D",ui[0][1]],["A","unknown"],["M","docs/assets/javascripts/learner-evidence-v1.js"],["M","docs/assets/data/assessment/private.json"],["M","docs/assets/javascripts/thpt-golden-runtime-v1.js"],["M","mkdocs.yml"],["M","docs/tien-do-hoc-tap/index.md"],["M","scripts/guard-w9-candidate-publication-r1.js"],ui[0]])assert.equal(classify([...ui,row]).scope,"HOLD");
+ assert.equal(classify([["A","prototypes/thcs/content-drafts/new.md"]]).scope,"HOLD_SOURCE");
+ assert.equal(classify([["M","docs/thpt-preview/sgk/chuong-i/bai-1.md"]]).scope,"HOLD_SOURCE");
+ console.log("PASS QA plan metadata, shared UI, control and fail-closed source/protected/unknown/delete/duplicate");
+}
+function source(base,head){
+ const p=plan(base,head);checkWorkflowInventory();
+ run("node",["scripts/test-math-actions-isolation-r1.js"]);
+ run("node",["scripts/test-thpt-release-queue.cjs"]);
+ run("node",["scripts/test-thpt-handoff-gate-v2.cjs","--self-test"]);
+ run("node",["scripts/test-thpt-handoff-gate-v2.cjs"],{...process.env,BASE_SHA:base,HEAD_SHA:p.head});
+ // All published source inputs are unchanged for the presently supported
+ // presentation/control scope. This is source custody, not academic review.
+ run("node",["scripts/test-thpt-q18-release-test-router.cjs","--published-source"]);
+ console.log("PASS source custody, current READY manifests and V2 handoffs");
+}
+const artifactCheck=`import json,pathlib,re,subprocess
+site=pathlib.Path("site")
+old=subprocess.check_output(["git","rev-parse","origin/gh-pages"],text=True).strip()
+rx=re.compile(r'<script\\b(?=[^>]*\\bid="(slm-(?:sgk|cd01|topic)-public-bank|slm-(?:thcs|r3)-progress-index)")[^>]*>([\\s\\S]*?)</script>')
+def extract(raw):
+    pairs=rx.findall(raw)
+    assert len(pairs)==len({k for k,v in pairs}), "duplicate public payload"
+    return {k:json.loads(v) for k,v in pairs}
+prior_routes=[p for p in subprocess.check_output(["git","ls-tree","-r","--name-only",old],text=True).splitlines() if p.endswith("/index.html") or p=="index.html"]
+assert prior_routes
+for route in prior_routes:
+    assert (site/route).is_file(), ("released route removed",route)
+old_matches=subprocess.check_output(["git","grep","-l","-E",'id="slm-(sgk|cd01|topic)-public-bank"|id="slm-(thcs|r3)-progress-index"',old,"--","*index.html"],text=True).splitlines()
+old_payload_routes={v.split(":",1)[1] for v in old_matches}
+seen={}
+new_payload_routes=set()
+for p in site.rglob("index.html"):
+    cur=extract(p.read_text(encoding="utf-8"))
+    if not cur: continue
+    route=p.relative_to(site).as_posix()
+    new_payload_routes.add(route)
+    before=subprocess.check_output(["git","show",old+":"+route],text=True)
+    assert cur==extract(before), ("published payload changed",route)
+    for k in cur: seen[k]=seen.get(k,0)+1
+assert new_payload_routes==old_payload_routes, ("published payload route inventory changed",sorted(old_payload_routes-new_payload_routes),sorted(new_payload_routes-old_payload_routes))
+assert seen.get("slm-sgk-public-bank",0)>=400 and seen.get("slm-topic-public-bank",0)==63
+assert seen.get("slm-thcs-progress-index",0)==2
+import importlib.util
+spec=importlib.util.spec_from_file_location("projection","scripts/build-thpt-shared-exercise-projection.py")
+m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
+profiles=m.thcs_sgk_ready_profiles()
+assert profiles==m.thcs_sgk_profiles()==m.thcs_sgk_active_profiles()
+assert len(profiles)==39 and sum(len(p["lessons"]) for p in profiles)==151
+routes=[]
+for p in profiles:
+    base=site/"hoc-theo-lop"/f'lop-{p["grade"]}'/f'chuong-{p["roman"]}'
+    routes.extend([base/"index.html",*[base/f"bai-{n}"/"index.html" for n in p["lessons"]],*[base/part/"index.html" for part in ("luyen-tap","tu-luan","tu-kiem-tra-chuong")]])
+assert len(routes)==len(set(routes))==307 and all(p.is_file() for p in routes)
+print("PASS actual 39 chapters/151 lessons/307 routes, all prior routes present, exact public payloads and progress",old,seen)
+`;
+function build(base,head,dir){
+ const p=plan(base,head);assert(p.scope!=="METADATA","No build for metadata");
+ run("node",["scripts/qa-thpt-exercise-release.cjs","generate",dir]);
+ run("node",["scripts/qa-thpt-exercise-release.cjs","build",dir]);
+ run("node",["scripts/test-thpt-g11-chi-public-private-boundary.cjs","--canonical-current"]);
+ run("node",["scripts/guard-w9-candidate-publication-r1.js","--release-check"]);
+ for(const f of ["thpt-protected-readiness-v1.js","thpt-formative-exposure-v1.js"])assert(!fs.existsSync(path.join(root,"site/assets/javascripts",f)),"Private JS in artifact "+f);
+ run("python3",["-c",artifactCheck]);
+ console.log("PASS current assembled product and publication boundary");
+}
+const lowerProjection=`import importlib.util,json,sys
+spec=importlib.util.spec_from_file_location("projection","scripts/build-thpt-shared-exercise-projection.py")
+m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
+profiles=m.thcs_sgk_ready_profiles()
+assert len(profiles)==39
+with open(sys.argv[1],"w",encoding="utf-8") as f:
+    json.dump({str(p["grade"])+":"+p["roman"]:m.build_thcs_sgk(p["grade"],p["roman"])[1] for p in profiles},f,ensure_ascii=False)
+`;
+async function currentTutor(){
+ const {chromium}=require("playwright"),b=await chromium.launch({headless:true,args:["--no-sandbox"]});
+ const base="http://127.0.0.1:8765/";
+ try{
+  for(const width of [390,820,1440]){
+   const ctx=await b.newContext({viewport:{width,height:960},serviceWorkers:"block"});
+   await ctx.route("**/*",r=>{const u=new URL(r.request().url());if(u.origin==="http://127.0.0.1:8765")return r.continue();if(u.href.includes("/npm/mathjax@")&&u.pathname.includes("/es5/")){const f=path.resolve("node_modules/mathjax/es5",u.pathname.split("/es5/")[1]);if(fs.existsSync(f))return r.fulfill({path:f})}return r.abort()});
+   const page=await ctx.newPage();
+   const go=async r=>assert((await page.goto(base+r,{waitUntil:"domcontentloaded"}))?.ok(),r);
+   for(const route of ["thpt-preview/sgk/chuong-ii/bai-3/","thpt-preview/sgk/lop-11/chuong-i/bai-1/","thpt-preview/sgk/lop-12/chuong-i/bai-1/","thpt-preview/chuyen-de/cd07/kien-thuc/","kien-thuc/04-bieu-thuc-dai-so/","kien-thuc/04-bieu-thuc-dai-so/core/"]){
+    await go(route);const ai=page.locator("[data-floating-ai]");await ai.locator(".floating-ai-launcher").click();
+    assert.equal(await ai.count(),1);assert(await ai.locator(".floating-ai-panel").isVisible());
+    assert.equal(await ai.locator(".floating-ai-chip").count(),4);
+    await ai.locator(".floating-ai-close").click();
+   }
+   // The actual current modal, not an historical adapter's data attributes.
+   await go("thpt-preview/sgk/lop-12/chuong-i/luyen-tap/");
+   await page.locator("[data-slm-practice-tile] button").first().click();
+   const dialog=page.locator("dialog[open]"),ai=dialog.locator("[data-floating-ai]");
+   await ai.locator(".floating-ai-launcher").click();
+   assert(await ai.locator(".floating-ai-panel").isVisible(),"Public modal Tutor");
+   await ai.locator(".floating-ai-close").click();await page.keyboard.press("Escape");
+   for(const route of ["hoc-theo-lop/lop-6/chuong-i/tu-kiem-tra-chuong/","thpt-preview/sgk/chuong-i/tu-kiem-tra-chuong/","thpt-preview/sgk/lop-11/chuong-i/tu-kiem-tra-chuong/","thpt-preview/sgk/lop-12/chuong-i/tu-kiem-tra-chuong/","thpt-preview/chuyen-de/cd22/tu-kiem-tra/","kien-thuc/04-bieu-thuc-dai-so/tu-kiem-tra/"]){
+    await go(route);await page.waitForLoadState("load");
+    assert.equal(await page.locator("[data-floating-ai]").count(),0,"Protected route Tutor "+route);
+   }
+   await ctx.close();console.log("PASS actual current public/protected Tutor routes "+width);
+  }
+ }finally{await b.close()}
+}
+
+async function browser(base,head,dir){
+ const p=plan(base,head);assert(p.scope!=="METADATA");
+ const projection=path.join(dir,"lower-bank.json");
+ run("python3",["-c",lowerProjection,projection]);
+ run("node",["scripts/test-thpt-shared-bank-scoring.cjs"],{...process.env,SLM_THCS_G6_PROJECTION:projection});
+ run("node",["scripts/test-thpt-golden-shared-runtime.cjs"]);
+ run("node",["scripts/test-floating-ai-tutor-v1.js"]);
+ run("node",["scripts/test-math-progress-backup-v1.js"]);
+ for(const engine of ["chromium","webkit"]){
+  run("node",["scripts/test-thpt-r4-preview-browser.js","--thcs-ui"],{...process.env,SLM_UI_ENGINE:engine});
+  run("node",["scripts/qa-thpt-exercise-release.cjs","canonical-boundary",engine]);
+ }
+ // The current product contract is not a historic source-locked batch test.
+ // Check actual representative Topic rendering using current assembled site.
+ run("python3",["scripts/test-thpt-topic-rw1-math-browser.py","--site","--topics=01,07,22"]);
+ await currentTutor();
+ run("python3",["scripts/test-math-learner-nav-library-r2-browser.py","--thcs-journey"]);
+ run("python3",["scripts/test-math-progress-backup-v1-browser.py"]);
+ run("python3",["scripts/test-b1-save-failure-r2-browser.py"]);
+ console.log("PASS current learner UI, actual submission and no-write/private/backup protection");
+}
+function requireStep(j,name){assert(j?.status==="completed"&&j.conclusion==="success","Required job failed/missing");assert(j.steps?.some(s=>s.name===name&&s.status==="completed"&&s.conclusion==="success"),"Required actual step missing "+name)}
+function receipt(api,base,head){
+ const prs=api("commits/"+head+"/pulls").filter(p=>p.merged_at&&p.merge_commit_sha===head&&p.base.ref==="main"&&p.base.sha===base&&p.head.repo.full_name===process.env.GITHUB_REPOSITORY);
+ assert.equal(prs.length,1,"Expected exact merged PR");
+ const pr=prs[0],sha=pr.head.sha;
+ assert.equal(git("rev-parse",sha+"^{tree}"),git("rev-parse",head+"^{tree}"),"Wrong tested tree");
+ assert.equal(git("merge-base",base,sha),base);
+ const data=api("actions/runs?head_sha="+sha+"&event=pull_request&per_page=100");assert(data.total_count<=100,"Incomplete runs");
+ const check=(file,jobName,steps)=>{
+  const r=data.workflow_runs.filter(r=>r.path===".github/workflows/"+file&&r.event==="pull_request"&&r.head_sha===sha).sort((a,b)=>b.id-a.id)[0];
+  assert(r?.status==="completed"&&r.conclusion==="success","Required exact PR workflow "+file);
+  const jobs=api("actions/runs/"+r.id+"/jobs?per_page=100");assert(jobs.total_count<=100);
+  const j=jobs.jobs.find(x=>x.name===jobName);
+  for(const s of steps)requireStep(j,s);
+ };
+ const p=plan(base,head);
+ check("qa-pr.yml","Classify PR and validate authoring/manifest integrity",["Current scope and source custody"]);
+ check("thpt-scoped-release-qa.yml","Canonical source/Q16 and risk scope (always on)",p.scope==="METADATA"?["Resolve same current QA plan"]:["Resolve same current QA plan","Build and verify actual current product","Exercise actual learner and data-protection flows"]);
+ console.log("PASS exact PR source/QA jobs, steps and merged tree",pr.number,sha);
+}
+function receiptSelfTest(){
+ const good={status:"completed",conclusion:"success",steps:[{name:"required",status:"completed",conclusion:"success"}]};requireStep(good,"required");
+ for(const s of ["skipped","failure","cancelled"])assert.throws(()=>requireStep({...good,steps:[{...good.steps[0],conclusion:s}]},"required"));
+ assert.throws(()=>requireStep(good,"absent"));assert.throws(()=>requireStep({...good,conclusion:"failure"},"required"));console.log("PASS missing/failed/skipped evidence rejected");
+}
+module.exports={classify};
+if(require.main===module){
+ const [mode,dir]=process.argv.slice(2),base=process.env.BASE_SHA,head=process.env.HEAD_SHA||"HEAD";
+ if(mode==="self-test"){selfTest();receiptSelfTest()}
+ else if(mode==="plan"){const p=plan(base,head);if(process.env.GITHUB_OUTPUT)fs.appendFileSync(process.env.GITHUB_OUTPUT,"scope="+p.scope+"\ndeploy="+p.deploy+"\n")}
+ else if(mode==="source")source(base,head);
+ else if(mode==="build")build(base,head,dir);
+ else if(mode==="browser")browser(base,head,dir).catch(e=>{console.error(e);process.exitCode=1});
+ else if(mode==="receipt"){const api=p=>JSON.parse(cp.execFileSync("gh",["api","repos/"+process.env.GITHUB_REPOSITORY+"/"+p],{encoding:"utf8",maxBuffer:16*1024*1024}));receipt(api,base,git("rev-parse",head));}
+ else throw Error("Unknown QA command");
+}

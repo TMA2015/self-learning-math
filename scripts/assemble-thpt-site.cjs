@@ -26,12 +26,12 @@ fs.cpSync(source,target,{recursive:true,force:true});
 const crypto=require("node:crypto");
 const r3Assets=["assets/javascripts/sticky-nav-v1.js","assets/stylesheets/site-design-system.css"];
 const r3Versions=r3Assets.map(p=>crypto.createHash("sha256").update(fs.readFileSync(path.join(main,p))).digest("hex").slice(0,16));
-let r3Pages=0,r3Standalone=0;
-function applyR3(dir){
+let r3Pages=0,r3Standalone=0,r3LowerPages=0;
+function applyR3(dir,lower=false,accept=()=>true){
  for(const entry of fs.readdirSync(dir,{withFileTypes:true})){
   const p=path.join(dir,entry.name);
-  if(entry.isDirectory()){applyR3(p);continue}
-  if(!entry.isFile()||!p.endsWith(".html"))continue;
+  if(entry.isDirectory()){applyR3(p,lower,accept);continue}
+  if(!entry.isFile()||!p.endsWith(".html")||!accept(path.relative(main,p).split(path.sep).join("/")))continue;
   const original=fs.readFileSync(p,"utf8");
   const matches=[...original.matchAll(/<button\b(?=[^>]*\bdata-md-component="top")[^>]*>[\s\S]*?<\/button>/g)];
   if(!matches.length){r3Standalone++;continue}
@@ -45,7 +45,7 @@ function applyR3(dir){
   const assets=["assets/stylesheets/thpt-r3-catalog-v1.css","assets/javascripts/thpt-r3-catalog-v1.js"];
   const version=asset=>crypto.createHash("sha256").update(fs.readFileSync(path.join(main,asset))).digest("hex").slice(0,16);
   assert(output.includes("</head>")&&output.includes("</body>")&&/<body\b/.test(output),"R3 native shell boundary "+p);
-  output=output.replace(/<body\b/,'<body data-slm-r3-shell="1"');
+  output=output.replace(/<body\b/,'<body data-slm-r3-shell="1"'+(lower?' data-slm-r3-thcs="1"':''));
   output=output.replace("</head>",'<link rel="stylesheet" href="'+rel+'/'+assets[0]+'?v='+version(assets[0])+'"></head>');
   output=output.replace("</body>",'<script defer src="'+rel+'/'+assets[1]+'?v='+version(assets[1])+'"></script></body>');
   for(let i=0;i<r3Assets.length;i++){
@@ -54,11 +54,29 @@ function applyR3(dir){
    assert.equal([...output.matchAll(rx)].length,1,"Missing or duplicate R3 asset: "+p+" "+asset);
    output=output.replace(rx,(_,prefix)=>prefix+'?v='+r3Versions[i]+'"');
   }
-  fs.writeFileSync(p,output,"utf8");r3Pages++;
+  if(lower){
+   // Cache the same newly committed adapters with the new shell, not old live JS.
+   for(const asset of ["assets/javascripts/route-module-loader-v2.js","assets/javascripts/thpt-topic01-release-tabs-v1.js"]){
+    const rx=new RegExp('(src="[^"]*'+asset.replaceAll(".","\\.")+')(?:\\?v=[a-f0-9]{16})?"',"g");
+    const count=[...output.matchAll(rx)].length;
+    assert(count<=1,"Duplicate THCS presentation asset "+p+" "+asset);
+    if(count)output=output.replace(rx,(_,prefix)=>prefix+'?v='+version(asset)+'"');
+   }
+  }
+  fs.writeFileSync(p,output,"utf8");if(lower)r3LowerPages++;else r3Pages++;
  }
 }
 applyR3(target);
 assert(r3Pages>=150,"Unexpected THPT native page coverage");
+// Apply the same R3 layer to the actual THCS SGK routes and library/guide.
+// Do not touch Topic routes, progress, the root selector or study-scene home.
+const lowerSgk=/^hoc-theo-lop\/(?:index\.html|lop-[6-9]\/chuong-[ivx]+\/(?:index\.html|(?:bai-\d+|luyen-tap|tu-luan|tu-kiem-tra-chuong)\/index\.html))$/;
+applyR3(path.join(main,"hoc-theo-lop"),true,p=>lowerSgk.test(p));
+applyR3(path.join(main,"luyen-tap"),true,p=>/^luyen-tap\/(?:index\.html|tu-luan\/index\.html|bai-mau-tieu-bieu\/index\.html)$/.test(p));
+applyR3(path.join(main,"huong-dan"),true);
+applyR3(path.join(main,"ai"),true);
+applyR3(path.join(main,"roadmap"),true,p=>p==="roadmap/index.html");
+console.log("R3 native THCS presentation: "+r3LowerPages+" pages");
 console.log("PASS R3 first paint: "+r3Pages+" native THPT pages; "+r3Standalone+" standalone HTML pages unchanged; versioned JS/CSS "+r3Versions.join(" "));
 // End R3 first paint.
 // BEGIN WRITTEN LIBRARY UI: use actual Core declarations, only in library HTML.

@@ -117,3 +117,8 @@ PR #153, #155, #565 đã đóng unmerged; ba lỗi CĐ24 nêu ở phần kiểm 
 ## Điều kiện kích hoạt tài liệu
 
 #1157/#1164 là tiền lệ dùng lại bằng chứng PR đúng bản đã phát hành. Kiểm tra cục bộ trên bảy đường dẫn Markdown RC cho kết quả PR `FULL / SHARED_OR_UNRECOGNIZED_CHANGE` và push `DEPLOY_REQUIRED / SITE_OR_UNKNOWN_CHANGE_REQUIRES_FULL_DEPLOY_QA` mặc dù không chạm website. Lô kích hoạt sửa định tuyến PR/push dùng chung danh sách đường dẫn quản trị non-site, giữ fail-closed; yêu cầu kiểm thử ca âm runtime/đường dẫn lạ, kiểm manifest/V2 và QA reader, không build/deploy website nếu chỉ thay quản trị. Không nới gate sản phẩm. Giữ Q01–Q18/V2/REGISTER và bằng chứng tương thích; đồng bộ điểm vào Project sau khi main được kích hoạt. Chỉ tuyên bố cơ chế QA sản phẩm chung đã thay thế khi có một lô sản phẩm thật đi từ PR đến LIVE, không dùng PASS cũ cho thay đổi khác. Với lô quản trị, xác minh main và gh-pages không đổi, không phát hành lại website.
+
+
+## RESET thực thi QA — 08/12/2026
+
+Candidate thay thế theo Issue #1207: ba workflow hiện hữu qa-pr, thpt-scoped-release-qa, deploy; một entrypoint scripts/qa-current-product.cjs. Hai required context giữ nguyên. Không chạy lại workflow lịch sử theo chương/wave; Git history giữ chứng cứ. Metadata được nhận diện rõ không phát hành; shared UI và QA control kiểm trên sản phẩm hiện hành. Source/authoring, protected runtime/dữ liệu và scope chưa chứng minh tương đương HOLD cho tới khi profile kiểm chứng phù hợp được triển khai, không tự cấp PASS. Đây là phạm vi kích hoạt đầu tiên để sửa UI SGK THCS, chưa tuyên bố toàn bộ RESET nghiệm thu. Chỉ có hiệu lực sau phê duyệt và kiểm chứng exact PR, deploy và LIVE. Rollback dùng revert có kiểm chứng, giữ dữ liệu học sinh.
