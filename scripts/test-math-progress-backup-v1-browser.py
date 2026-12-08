@@ -89,7 +89,7 @@ with sync_playwright() as pw:
     assert a.get_by_role("heading",name="Sao lưu và khôi phục tiến độ",exact=True).count()==1
     links={
         "Học theo lớp 6–9":"/hoc-theo-lop/",
-        "Luyện tập tương tác":"/luyen-tap/",
+        "Luyện tập theo Chuyên đề":"/kien-thuc/",
         "Bản đồ kỹ năng":"/ban-do-ky-nang/"
     }
     for label,suffix in links.items():
