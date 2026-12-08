@@ -143,3 +143,40 @@ body[data-slm-r3-shell] .md-typeset[data-slm-r3-supplement] [data-slm-r3-supp-wr
 body[data-slm-r3-shell] .md-typeset[data-slm-r3-supplement] [data-slm-r3-end-question] > .g12-xp-end-card{box-sizing:border-box!important;margin:0!important;padding:0!important;min-width:0!important;width:100%!important;border:0!important;box-shadow:none!important;background:transparent!important}
 body[data-slm-r3-shell] .md-typeset[data-slm-r3-supplement] [data-slm-r3-end-question] :is([data-slm-r3-supp-question-number],.g12-xp-question-number){font-size:17px!important;font-weight:650!important;line-height:1.45!important;color:var(--r3-strong)!important;margin:0 0 12px!important}
 body[data-slm-r3-shell] .md-typeset[data-slm-r3-supplement] [data-slm-r3-end-pager]>button[aria-current=step]{background:var(--r3-active)!important;border-color:var(--r3-primary)!important;font-weight:650!important}
+
+/* THCS uses the same R3 shell/cards, with its native four-grade filter.
+   These adapters are restricted to the released lower-school screens. */
+body[data-slm-r3-thcs] [data-slm-r3-catalog] .class-chapter-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;align-items:stretch;gap:14px!important;margin:0 0 16px!important}
+body[data-slm-r3-thcs] [data-slm-r3-catalog] .class-grade-tabs{display:flex;max-width:none;gap:4px}
+body[data-slm-r3-thcs] [data-slm-r3-catalog] .class-grade-tabs button{font:inherit;font-size:13px;font-weight:500;color:var(--r3-muted);background:transparent;border:1px solid transparent;box-shadow:none}
+body[data-slm-r3-thcs] [data-slm-r3-catalog] .class-grade-tabs button[aria-pressed=true]{color:var(--r3-primary);background:var(--r3-surface);border-color:var(--r3-line);font-weight:650}
+body[data-slm-r3-thcs] [data-slm-r3-catalog] :is(.class-hub-note,.class-grade-intro,.class-hub-footer,.thpt-r4-search>small)[hidden]{display:none!important}
+body[data-slm-r3-thcs] .md-header [data-roadmap-topic-launcher]{color:var(--r3-primary)!important;background:var(--r3-active)!important;border:1px solid var(--r3-line)!important}
+@media(max-width:760px){body[data-slm-r3-thcs] [data-slm-r3-catalog] .class-chapter-grid{grid-template-columns:minmax(0,1fr)!important}}
+
+/* THCS SGK: reuse the approved neutral R3 controls, retain live bank events. */
+body[data-slm-r3-thcs] .md-typeset :is(.class-chapter,.class-grade-panel,.thpt-r4-screen,[data-slm-r3-exercise-legacy])[hidden]{display:none!important}
+body[data-slm-r3-thcs] dialog[data-sgk-bank-dialog]{box-sizing:border-box;width:min(760px,calc(100vw - 24px))!important;max-width:calc(100vw - 24px)!important;max-height:calc(100dvh - 32px)!important;border:1px solid var(--r3-line)!important;border-radius:12px!important;background:var(--r3-surface)!important;color:var(--r3-ink)!important;padding:0!important;box-shadow:0 12px 40px #0003!important}
+body[data-slm-r3-thcs] dialog[data-sgk-bank-dialog] .thpt-r4-modal-top{padding:12px 16px!important;background:var(--r3-surface)!important;border-bottom:1px solid var(--r3-line)!important;color:var(--r3-strong)!important}
+body[data-slm-r3-thcs] dialog[data-sgk-bank-dialog] :is(.thpt-r4-modal-lesson-badge,.thpt-r4-modal-meta,.thpt-r4-modal-progress){display:none!important}
+body[data-slm-r3-thcs] dialog[data-sgk-bank-dialog] .thpt-r4-modal-heading h2{font-size:16px!important;font-weight:650!important;color:var(--r3-strong)!important}
+body[data-slm-r3-thcs] dialog[data-sgk-bank-dialog] .thpt-r4-modal-main{padding:16px!important;background:var(--r3-surface)!important}
+body[data-slm-r3-thcs] dialog[data-sgk-bank-dialog] .topic-w1-question-body{padding:0!important;border:0!important;box-shadow:none!important;font-size:16px!important}
+body[data-slm-r3-thcs] dialog[data-sgk-bank-dialog] .topic-w1-question-body>h3:first-child,body[data-slm-r3-thcs] dialog[data-sgk-bank-dialog] .topic-w1-stem-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0!important;padding:0!important}
+body[data-slm-r3-thcs] dialog[data-sgk-bank-dialog] [data-slm-r3-choice-instruction=single]{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+body[data-slm-r3-thcs] dialog[data-sgk-bank-dialog] [data-slm-r3-answer-badge]{display:grid;place-items:center;flex:none;width:24px;height:24px;border:1px solid var(--r3-line);border-radius:6px;color:var(--r3-muted);font-size:12px}
+body[data-slm-r3-thcs] dialog[data-sgk-bank-dialog] label:has([data-slm-r3-answer-badge]){position:relative;background:var(--r3-surface)!important;border:1px solid var(--r3-line)!important;border-radius:8px!important;color:var(--r3-ink)!important}
+body[data-slm-r3-thcs] dialog[data-sgk-bank-dialog] label:has([data-slm-r3-answer-badge])>input{position:absolute!important;width:1px!important;height:1px!important;opacity:0!important;clip-path:inset(50%)}
+body[data-slm-r3-thcs] dialog[data-sgk-bank-dialog] label:has(input:checked){background:var(--r3-active)!important;border-color:var(--r3-primary)!important}
+body[data-slm-r3-thcs] dialog[data-sgk-bank-dialog] label:has(input:focus-visible){outline:3px solid var(--r3-focus);outline-offset:2px}
+body[data-slm-r3-thcs] dialog[data-sgk-bank-dialog] label:has(input:checked) [data-slm-r3-answer-badge]{background:var(--r3-fill);color:white}
+body[data-slm-r3-thcs] dialog[data-sgk-bank-dialog] :is(.thpt-r4-modal-question-nav button,.thpt-r4-modal-buttons button,[data-thpt-modal-close],.thpt-r4-formative-actions summary){background:var(--r3-surface)!important;border:1px solid var(--r3-line)!important;border-radius:8px!important;color:var(--r3-primary)!important;font-size:14px!important}
+body[data-slm-r3-thcs] dialog[data-sgk-bank-dialog] .thpt-r4-modal-question-nav button[aria-current=true]{background:var(--r3-active)!important;border-color:var(--r3-primary)!important}
+body[data-slm-r3-thcs] dialog[data-sgk-bank-dialog] .thpt-r4-formative-submit,body[data-slm-r3-thcs] [data-slm-r3-end-actions]>button:not([data-slm-r3-end-step]){background:var(--r3-fill)!important;color:white!important;border:1px solid var(--r3-fill)!important;border-radius:8px!important;font-weight:600!important}
+/* Written: one explicit type scale, not inherited from MkDocs details (.8em).
+   Include section headings, paragraphs, nested lists and rubric, while leaving
+   MathJax internals and the existing disclosure controls alone. */
+body[data-slm-r3-thcs] .md-typeset[data-slm-r3-exercise-page=written] [data-thpt-written-canonical]{--slm-written-font:16px;--slm-written-leading:1.65}
+body[data-slm-r3-thcs] .md-typeset[data-slm-r3-exercise-page=written] [data-thpt-written-canonical] :is([data-cd01-written-stem],.thpt-r4-formative-reveal),
+body[data-slm-r3-thcs] .md-typeset[data-slm-r3-exercise-page=written] [data-thpt-written-canonical] :is([data-cd01-written-stem],.thpt-r4-formative-reveal) :is(p,ul,ol,li,div,section,strong,b,h3,h4,h5,table,thead,tbody,tr,th,td){font-size:var(--slm-written-font)!important;line-height:var(--slm-written-leading)!important}
+body[data-slm-r3-thcs] .md-typeset[data-slm-r3-exercise-page=written] [data-thpt-written-canonical] [data-cd01-written-section]>:is(p:first-child,h3,h4,h5){font-weight:650!important;margin:0 0 4px!important}

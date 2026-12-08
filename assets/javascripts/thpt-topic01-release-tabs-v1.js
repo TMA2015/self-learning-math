@@ -288,7 +288,7 @@ const bankChoiceLayout=group=>{
     return size;
    });
    const max=Math.max(...widths),gap=7,phone=window.innerWidth<=480;
-   if(max+2<=(width-3*gap)/4)cols=4;
+   if(!document.body.hasAttribute("data-slm-r3-thcs")&&max+2<=(width-3*gap)/4)cols=4;
    else if(max+2<=(width-gap)/2&&(!phone||max<=124))cols=2;
   }
   if(group.style.getPropertyValue("--slm-answer-cols")!==String(cols))
@@ -311,9 +311,12 @@ const bankChoices=(root,item,selected,onChange,disabled=false,sgkEnd=false)=>{
   const label=el("label","","Kết quả"),input=el("input");input.type="text";input.inputMode="decimal";input.autocomplete="off";input.maxLength=120;input.value=selected[0]||"";input.disabled=disabled;label.append(input);group.append(label);root.append(group);input.addEventListener("input",()=>onChange(input.value.trim()?[input.value]:[]));return group;
  }
  group.append(el(sgkEnd?"p":"legend","",item.interaction.type==="MULTIPLE_CHOICE"?"Chọn tất cả đáp án đúng":"Chọn một đáp án"));
- const r3End=(root.hasAttribute("data-slm-r3-end-question")||root.matches(".g12-xp-end-card"))&&/\/thpt-preview\/(?:sgk\/(?:lop-1[12]\/)?chuong-[ivx]+\/tu-kiem-tra-chuong|chuyen-de\/cd\d{2}\/tu-kiem-tra|sgk\/lop-1[12]\/(?:bo-sung|on-tap-cuoi-nam)\/tu-kiem-tra(?:-trai-nghiem)?)\/(?:index\.html)?$/.test(location.pathname);
- if(r3End&&item.interaction.type!=="MULTIPLE_CHOICE")group.firstElementChild.dataset.slmR3ChoiceInstruction="single";
- for(const o of item.options){const label=el("label",sgkEnd?"g10sc-choice":"thpt-r4-formative-choice"),input=el("input");input.type=item.interaction.type==="MULTIPLE_CHOICE"?"checkbox":"radio";input.name="cd01-"+item.item_id;input.value=o.id;input.checked=selected.includes(o.id);input.disabled=disabled;const text=el("div","cd01-choice-text");bankRich(text,r3End?o.text:o.id+". "+o.text);label.append(input);if(r3End){const badge=el("span","",o.id);badge.dataset.slmR3AnswerBadge="1";label.append(badge)}label.append(text);group.append(label);input.addEventListener("change",()=>onChange([...group.querySelectorAll("input:checked")].map(n=>n.value)))}
+ const r3Lower=sgkActive()&&sgkRoute.grade<=9&&document.body.hasAttribute("data-slm-r3-thcs");
+ const r3End=(root.hasAttribute("data-slm-r3-end-question")||root.matches(".g12-xp-end-card"))&&(r3Lower||/\/thpt-preview\/(?:sgk\/(?:lop-1[12]\/)?chuong-[ivx]+\/tu-kiem-tra-chuong|chuyen-de\/cd\d{2}\/tu-kiem-tra|sgk\/lop-1[12]\/(?:bo-sung|on-tap-cuoi-nam)\/tu-kiem-tra(?:-trai-nghiem)?)\/(?:index\.html)?$/.test(location.pathname));
+ const r3Modal=r3Lower&&root.matches(".topic-w1-question-body")&&sgkRoute.mode==="practice";
+ const r3Badge=r3End||r3Modal;
+ if(r3Badge&&item.interaction.type!=="MULTIPLE_CHOICE")group.firstElementChild.dataset.slmR3ChoiceInstruction="single";
+ for(const o of item.options){const label=el("label",sgkEnd?"g10sc-choice":"thpt-r4-formative-choice"),input=el("input");input.type=item.interaction.type==="MULTIPLE_CHOICE"?"checkbox":"radio";input.name="cd01-"+item.item_id;input.value=o.id;input.checked=selected.includes(o.id);input.disabled=disabled;const text=el("div","cd01-choice-text");bankRich(text,r3Badge?o.text:o.id+". "+o.text);label.append(input);if(r3Badge){const badge=el("span","",o.id);badge.dataset.slmR3AnswerBadge="1";label.append(badge)}label.append(text);group.append(label);input.addEventListener("change",()=>onChange([...group.querySelectorAll("input:checked")].map(n=>n.value)))}
  root.append(group);bankChoiceLayout(group);return group;
 };
 // R3 display numbering: retain signed source headings, outcome IDs and old anchors.
@@ -431,7 +434,7 @@ const bankPracticeCard=(card,item,state,rerender,placement=null,reviewExtras=[])
  }
  const a=state[item.item_id]??=({selected:[],hints:0,viewed:false,result:null,id:bankSubmissionId(),done:false});
  const group=bankChoices(card,item,a.selected,v=>{a.selected=v},a.done);
- const submitRow=el("div","cd01-submit-row"),submit=el("button","thpt-r4-formative-submit",a.done?"Làm lại":"Nộp"),feedback=el("span","thpt-r4-formative-feedback");
+ const submitRow=el("div","cd01-submit-row"),submit=el("button","thpt-r4-formative-submit",a.done?"Làm lại":sgkActive()&&sgkRoute.grade<=9&&document.body.hasAttribute("data-slm-r3-thcs")&&card.matches(".topic-w1-question-body")?"Nộp đáp án":"Nộp"),feedback=el("span","thpt-r4-formative-feedback");
  submit.type="button";feedback.setAttribute("role","status");
  const showResult=()=>{feedback.textContent=a.done?(a.result?"Đúng!":"Sai."):"";feedback.dataset.result=a.done?(a.result?"correct":"incorrect"):"";};
  showResult();
@@ -1183,7 +1186,7 @@ function initSgkBank(){
   const body=el("div","thpt-r4-modal-main");dialog.append(bar,body);document.body.append(dialog);
   let group=groups[0],cursor=0,pager;
   const lifecycle=golden.bindDialog({dialog,closeButton:close,getReturnFocus:()=>group.trigger});
-  const prev=el("button","","← Bài trước"),next=el("button","","Bài tiếp →");prev.type=next.type="button";
+  const prev=el("button","",grade<=9?"← Câu trước":"← Bài trước"),next=el("button","",grade<=9?"Câu sau →":"Bài tiếp →");prev.type=next.type="button";
   const render=()=>{
    const p=group.rows[cursor];clearMath(body);body.replaceChildren();badge.textContent=group.lesson;
    title.textContent=(group.role==="CORE"?"Core":"Luyện tập")+" · "+group.trigger.closest(".thpt-r4-practice-lesson").querySelector("h2").textContent;

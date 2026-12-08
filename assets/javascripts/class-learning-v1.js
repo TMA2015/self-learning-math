@@ -50,7 +50,7 @@
         let total = 0;
         for (const card of panel.querySelectorAll(".class-chapter")) {
           const chapter = Number(card.id.split("-").pop());
-          const hay = fold(card.textContent);
+          const hay = fold(card.textContent + " " + (card.dataset.classSearchText || ""));
           const match = (!q.grade || grade === q.grade) && (q.chapter === null || chapter === q.chapter) &&
             (q.lesson === null || (q.lesson >= Number(card.dataset.classLessonStart) && q.lesson <= Number(card.dataset.classLessonEnd))) &&
             q.words.every(word => hay.split(" ").some(token => token.includes(word)));
@@ -68,6 +68,7 @@
       if (empty) empty.hidden = (totals[active] || 0) > 0;
     };
     for(const card of chapterCards){
+      if(card.dataset.classSgkChapter==="1")continue; // READY chapter is a real route.
       const grade=card.closest("[data-grade-panel]").dataset.gradePanel,chapter=card.id.split("-").pop();
       const link=document.createElement("a");link.className="md-button thpt-r4-practice-open";link.href=chapterUrl(grade,chapter);link.textContent="Mở chương →";
       link.addEventListener("click",event=>{if(event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;event.preventDefault();showChapter(card,true)});
@@ -75,7 +76,7 @@
     }
     back.addEventListener("click",()=>{leaveChapter();history.pushState(null,"",chapterUrl(active,null));refresh(false);});
     buttons.forEach(button => button.addEventListener("click", () => {leaveChapter();select(button.dataset.gradeSelect, true);refresh(false);}));
-    const restore=()=>{const params=new URLSearchParams(location.search),grade=grades.includes(params.get("lop"))?params.get("lop"):"6";leaveChapter();select(grade,false);const chapter=params.get("chuong");const card=chapterCards.find(c=>c.id==="lop-"+grade+"-chuong-"+chapter);if(card)showChapter(card,false);else refresh(false);};
+    const restore=()=>{const params=new URLSearchParams(location.search),grade=grades.includes(params.get("lop"))?params.get("lop"):"6";leaveChapter();select(grade,false);const chapter=params.get("chuong");const card=chapterCards.find(c=>c.id==="lop-"+grade+"-chuong-"+chapter);if(card?.dataset.classSgkChapter==="1"){location.replace(card.href);return;}if(card)showChapter(card,false);else refresh(false);};
     if(input)input.addEventListener("input",()=>{if(activeChapter){leaveChapter();history.replaceState(null,"",chapterUrl(active,null));}refresh(true);});
     window.addEventListener("popstate",restore);restore();
   };
