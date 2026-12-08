@@ -669,7 +669,7 @@ jobs:
             node - "$RUNNER_TEMP/ui-status.txt" "$base" <<'NODE'
           const fs=require("fs"),assert=require("assert/strict");
           const rows=fs.readFileSync(process.argv[2],"utf8").trim().split("\n").map(x=>x.split("\t"));
-          const allowed=new Set(["scripts/test-thpt-g12-chii-release-source.cjs","docs/luyen-tap/index.md","docs/luyen-tap/tu-luan.md","docs/roadmap/index.md","scripts/test-thpt-handoff-gate-v2.cjs","prototypes/thpt/release-queue/REGISTER.md",".github/workflows/qa-pr.yml","docs/thcs/index.md","docs/hoc-theo-lop/index.md","docs/assets/javascripts/class-learning-v1.js","docs/assets/javascripts/thpt-r4-preview.js","docs/assets/javascripts/learner-evidence-v1.js","docs/assets/javascripts/thpt-golden-runtime-v1.js","docs/assets/javascripts/thpt-topic01-release-tabs-v1.js","hooks/sgk_golden_first_paint.py","hooks/topic_markdown_fixes.py","scripts/build-thpt-shared-exercise-projection.py","scripts/test-thpt-shared-bank-scoring.cjs","scripts/test-thpt-release-impact.cjs","scripts/test-home-style-v1.js","scripts/test-math-learner-nav-library-r2-browser.py","scripts/test-math-knowledge-r30-ux-browser.py","scripts/test-root-program-selector-v1.cjs","scripts/test-thpt-topic01-release-intake.cjs","scripts/test-thpt-q18-release-test-router.cjs","scripts/test-thpt-g12-chi-release-source.cjs","scripts/test-thpt-academic-presentation-browser.cjs",".github/workflows/thpt-scoped-release-qa.yml","scripts/test-thpt-topic-rw1-math-browser.py","scripts/test-thpt-topic01-release-browser.py","scripts/qa-thpt-exercise-release.cjs","scripts/test-site-navigation-v1.js"]);
+          const allowed=new Set(["docs/assets/javascripts/math-progress-dashboard-v1.js","docs/assets/stylesheets/math-progress-dashboard-v1.css","docs/tien-do-hoc-tap/index.md","docs/ban-do-ky-nang/index.md","scripts/test-thpt-g12-chii-release-source.cjs","docs/luyen-tap/index.md","docs/luyen-tap/tu-luan.md","docs/roadmap/index.md","scripts/test-thpt-handoff-gate-v2.cjs","prototypes/thpt/release-queue/REGISTER.md",".github/workflows/qa-pr.yml","docs/thcs/index.md","docs/hoc-theo-lop/index.md","docs/assets/javascripts/class-learning-v1.js","docs/assets/javascripts/thpt-r4-preview.js","docs/assets/javascripts/learner-evidence-v1.js","docs/assets/javascripts/thpt-golden-runtime-v1.js","docs/assets/javascripts/thpt-topic01-release-tabs-v1.js","hooks/sgk_golden_first_paint.py","hooks/topic_markdown_fixes.py","scripts/build-thpt-shared-exercise-projection.py","scripts/test-thpt-shared-bank-scoring.cjs","scripts/test-thpt-release-impact.cjs","scripts/test-home-style-v1.js","scripts/test-math-learner-nav-library-r2-browser.py","scripts/test-math-knowledge-r30-ux-browser.py","scripts/test-root-program-selector-v1.cjs","scripts/test-thpt-topic01-release-intake.cjs","scripts/test-thpt-q18-release-test-router.cjs","scripts/test-thpt-g12-chi-release-source.cjs","scripts/test-thpt-academic-presentation-browser.cjs",".github/workflows/thpt-scoped-release-qa.yml","scripts/test-thpt-topic-rw1-math-browser.py","scripts/test-thpt-topic01-release-browser.py","scripts/qa-thpt-exercise-release.cjs","scripts/test-site-navigation-v1.js"]);
           const cp=require("node:child_process"),source="bbc55d6cd17bfc0502889cc3410747b861232145",authoring="e891354f270f04a679815abc38f0d9a156b9e794",metadata="9bd1d066821cb4d916b1d6f2c989405b9c377073";
           const pattern=/^prototypes\/thcs\/content-drafts\/THCS_G[6-9]_CH(?:I|II|III|IV|V|VI|VII|VIII|IX|X)_(?:B\d{2}_CANONICAL\.md|ITEMS\.json|PLACEMENTS\.json|AUTHOR_SELF_QA\.md)$/;
           const receiptPattern=/_AUTHOR_SELF_QA\.md$/;
@@ -796,27 +796,26 @@ jobs:
           for i in {1..25}; do curl -fsS http://127.0.0.1:8765/ >/dev/null && break; sleep 0.2; done
           curl -fsS http://127.0.0.1:8765/ >/dev/null
           if [[ "${SLM_G6_PILOT_CI:-}" == 1 ]]; then
-            # Prior integrated SGK run 47982548639 checked all 36 browser configurations.
-            # Reuse it only for the exact non-SGK delta: unchanged canonical files,
-            # runtime, styles, browser SGK code and all other hook branches.
+            # Exact input proof: retain SGK and previous library/Topic browser PASS.
             node - <<'NODE'
           const cp=require("node:child_process"),assert=require("node:assert/strict");
-          const prior="51faa20cfc8136df594ec3ba6875f7ce16126b05";
+          const prior="115ce83719ab084db4c359f9af8d5851fc465cdc";
           const git=(...a)=>cp.execFileSync("git",a,{encoding:"utf8"}).trim();
           git("merge-base","--is-ancestor",prior,"HEAD");
-          const expected=[".github/workflows/qa-pr.yml","docs/luyen-tap/index.md","docs/luyen-tap/tu-luan.md","docs/roadmap/index.md","hooks/topic_markdown_fixes.py","scripts/test-math-learner-nav-library-r2-browser.py","scripts/test-thpt-g12-chii-release-source.cjs","scripts/test-thpt-topic-rw1-math-browser.py"];
+          const expected=[".github/workflows/qa-pr.yml","hooks/topic_markdown_fixes.py","docs/assets/javascripts/math-progress-dashboard-v1.js","docs/assets/stylesheets/math-progress-dashboard-v1.css","docs/tien-do-hoc-tap/index.md","docs/ban-do-ky-nang/index.md","scripts/test-math-learner-nav-library-r2-browser.py"];
           assert.deepEqual(git("diff","--no-renames","--name-only",prior,"HEAD").split("\n").sort(),expected.sort());
           const hook="hooks/topic_markdown_fixes.py",before=git("show",prior+":"+hook),after=git("show","HEAD:"+hook);
-          const start=after.indexOf('    if src_path=="luyen-tap/tu-luan.md":'),end=after.indexOf('    if _thcs_active_profiles() and src_path=="hoc-theo-lop/index.md":',start);
-          assert(start>=0&&end>start);assert.equal(after.slice(0,start)+after.slice(end),before);
-          const browser="scripts/test-math-learner-nav-library-r2-browser.py";
-          const marker='with sync_playwright() as pw:\n    browser=pw.chromium.launch(executable_path=CHROME,headless=True,args=["--no-sandbox","--disable-dev-shm-usage"])\n    for width,height in [(1365,900),(390,844)]:';
-          const split=text=>{const i=text.lastIndexOf(marker);assert(i>=0);return text.slice(0,i)};
-          assert.equal(split(git("show",prior+":"+browser)),split(git("show","HEAD:"+browser)));
-          console.log("PASS prior SGK browser input equivalence; prior run 47982548639 retained; production FULL unchanged");
+          const a=after.indexOf("def _thcs_progress_index():"),b=after.indexOf("def on_post_page",a);
+          assert(a>=0&&b>a);
+          const without=after.slice(0,a)+after.slice(b);
+          const c=without.indexOf('    if src in ("tien-do-hoc-tap/index.md","ban-do-ky-nang/index.md")'),d=without.indexOf("    match=re.fullmatch",c);
+          assert(c>=0&&d>c);assert.equal(without.slice(0,c)+without.slice(d),before);
+          const browser="scripts/test-math-learner-nav-library-r2-browser.py",old=git("show",prior+":"+browser),next=git("show","HEAD:"+browser),i=next.indexOf('if "--thcs-journey" in sys.argv:'),j=next.indexOf('if "--sgk-g6" in sys.argv:',i);
+          assert(i>=0&&j>i);assert.equal(next.slice(0,i)+next.slice(j),old);
+          console.log("PASS prior SGK/library/Topic browser input equivalence; prior runs 47982548639 and 47984985718 retained; production FULL unchanged");
           NODE
-            python scripts/test-math-learner-nav-library-r2-browser.py
-            python scripts/test-thpt-topic-rw1-math-browser.py --site --topics=01,09,17
+            python scripts/test-math-learner-nav-library-r2-browser.py --thcs-journey
+            python scripts/test-math-progress-backup-v1-browser.py
             echo "THCS SGK normal READY integration preview: exact head $GITHUB_SHA; production FULL gates remain; no deployment" >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi

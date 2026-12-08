@@ -10,6 +10,54 @@ BASE="http://127.0.0.1:8765/"
 # The default suite below remains unchanged for broader navigation changes.
 import sys
 
+if "--thcs-journey" in sys.argv:
+    import json
+    with sync_playwright() as pw:
+        browser=pw.chromium.launch(executable_path=CHROME,headless=True,args=["--no-sandbox","--disable-dev-shm-usage"])
+        for width,height in [(1365,900),(390,844)]:
+            for scheme in ("default","slate"):
+                ctx=browser.new_context(viewport={"width":width,"height":height})
+                page=ctx.new_page()
+                errors=[]
+                page.on("pageerror",lambda err:errors.append(str(err)))
+                page.goto(BASE+"tien-do-hoc-tap/",wait_until="domcontentloaded")
+                root=page.locator('[data-thcs-journey-read][data-journey-ready="true"]')
+                root.wait_for()
+                index=page.evaluate('JSON.parse(document.getElementById("slm-thcs-progress-index").textContent)')
+                assert len(index["chapters"])==39 and sum(len(c["lessons"]) for c in index["chapters"])==151
+                assert all(set(q)=={"id","version","skills"} for c in index["chapters"] for l in c["lessons"] for q in l["items"])
+                assert root.locator('[data-progress-metric="units"] strong').inner_text()=="0/151"
+                c=index["chapters"][0];l=c["lessons"][0];q=l["items"][0]
+                prefix=f'thpt-sgk-g{c["grade"]}-{c["chapter"].lower()}-'
+                receipt=lambda version,correct: {"submitted_at":"2026-12-08T00:00:00Z","items":[{"id":q["id"],"version":version,"correct":correct}]}
+                data={"questions":{q["id"]:{"attempted":5,"correct":3}},"tags":{},"thpt_submission_receipts":{prefix+"one":receipt(q["version"],True),prefix+"two":receipt(q["version"],False),prefix+"old":receipt("older-version",True),"thpt-cd01-foreign":receipt(q["version"],True),"thpt-sgk-g10-chi-foreign":receipt(q["version"],True)}}
+                raw=json.dumps(data,ensure_ascii=False,separators=(",",":"))
+                page.evaluate("(raw)=>{localStorage.setItem('toan-thcs-practice-v1',raw);document.body.dataset.mdColorScheme='"+scheme+"';document.dispatchEvent(new Event('math-progress-restored'));}",raw)
+                assert root.locator('[data-progress-metric="units"] strong').inner_text()=="1/151"
+                assert root.locator('[data-progress-metric="ratio"] strong').inner_text()=="1/2"
+                assert root.locator('[data-progress-metric="accuracy"] strong').inner_text()=="50%"
+                assert "1 lượt SGK thuộc phiên bản" in root.inner_text()
+                assert root.locator('[data-thcs-journey="topic"]').inner_text().find("chưa thể tách chính xác")>=0
+                assert root.locator('[data-thcs-journey="sgk"] a').get_attribute("href")==l["route"]
+                assert page.evaluate("localStorage.getItem('toan-thcs-practice-v1')")==raw
+                assert page.locator("[data-math-progress-backup]").count()==1
+                assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+2")
+                page.goto(BASE+"ban-do-ky-nang/",wait_until="domcontentloaded")
+                root=page.locator('[data-thcs-journey-read][data-journey-ready="true"]')
+                root.wait_for()
+                page.locator('[data-skill-map-v2-controlled][data-skill-map-ready="true"]').wait_for(timeout=30000)
+                assert root.locator('[data-thcs-journey="sgk"]').count()==1 and root.locator('[data-thcs-journey="topic"]').count()==1
+                root.locator("summary",has_text="Lớp 6").first.click()
+                root.locator("summary",has_text="Chương I ·").first.click()
+                assert root.get_by_text("1/2 lượt đúng",exact=True).first.is_visible()
+                assert page.evaluate("localStorage.getItem('toan-thcs-practice-v1')")==raw
+                assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+2")
+                assert not errors,(width,scheme,errors)
+                print("PASS THCS journey readback, 151 lessons, exact receipt scope/version, legacy and backup unchanged",width,scheme,flush=True)
+                ctx.close()
+        browser.close()
+    sys.exit(0)
+
 if "--sgk-g6" in sys.argv:
     import json
     import os

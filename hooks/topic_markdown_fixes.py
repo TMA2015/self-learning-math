@@ -730,7 +730,16 @@ def _thcs_progress_index():
             title=pages[f"bai-{n}"].splitlines()[0].split(" · ",1)[1]
             lessons.append({"number":n,"title":title,"route":f"../hoc-theo-lop/lop-{grade}/chuong-{roman}/bai-{n}/","items":items})
         result.append({"grade":grade,"chapter":profile["chapter"],"title":profile["title"],"lessons":lessons})
-    return {"schema":"slm-thcs-progress-read-v1","chapters":result}
+    # Reuse exact legacy display labels; never infer a Family from a tag.
+    import json
+    from pathlib import Path
+    registry=Path(__file__).resolve().parents[1]/"docs/assets/data/curriculum/skill-taxonomy-v2-registry-r1.json"
+    candidates={}
+    for row in json.loads(registry.read_text(encoding="utf-8")).get("legacy_mappings",[]):
+        if row.get("legacy_id") and row.get("label"):
+            candidates.setdefault(row["legacy_id"],set()).add(row["label"])
+    labels={k:next(iter(v)) for k,v in candidates.items() if len(v)==1}
+    return {"schema":"slm-thcs-progress-read-v1","chapters":result,"skill_labels":labels}
 
 
 def on_post_page(output, page, config, **kwargs):

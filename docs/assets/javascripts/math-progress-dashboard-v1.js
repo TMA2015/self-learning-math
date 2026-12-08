@@ -73,7 +73,7 @@
         if(Number.isFinite(at)&&(!latest||at>latest.at))latest={at,title:l.title,route:l.route};
       }
     }
-    return {state:parsed.state,chapters,attempts,right,latest,unmatched,done:chapters.flatMap(c=>c.lessons).filter(l=>l.attempts).length,total:chapters.flatMap(c=>c.lessons).length};
+    return {state:parsed.state,chapters,attempts,right,latest,unmatched,skillLabels:safeObj(index.skill_labels),done:chapters.flatMap(c=>c.lessons).filter(l=>l.attempts).length,total:chapters.flatMap(c=>c.lessons).length};
   };
   const api=Object.freeze({summarize,summarizeSgk});
   if(typeof module!=="undefined"&&module.exports)module.exports=api;
@@ -176,7 +176,7 @@
     root.replaceChildren();
     if(["invalid","unavailable"].includes(result.state)){root.append(el("p","mpd-warning","Không đọc được dữ liệu học tập. Dữ liệu cũ không bị thay đổi."));return;}
     const link=(title,href)=>{const a=el("a","mpd-action mpd-primary",title);a.href=href;return a;};
-    const grid=el("div","mpd-columns");
+    const grid=el("div","mpd-journey-columns");
     const sgk=el("section","mpd-panel"),topic=el("section","mpd-panel");
     sgk.dataset.thcsJourney="sgk";topic.dataset.thcsJourney="topic";
     sgk.append(el("h2","",skillsOnly?"Theo SGK":"Tiến độ theo SGK"));
@@ -200,7 +200,14 @@
           const row=el("div","mpd-journey-row"),name=el("a","",l.title);name.href=l.route;
           row.append(name,el("span","",l.attempts?l.right+"/"+l.attempts+" lượt đúng":"Chưa có kết quả"));
           if(skillsOnly&&Object.keys(l.skills).length){
-            const ul=el("ul");for(const [id,s] of Object.entries(l.skills))ul.append(el("li","",id+" · "+s.right+"/"+s.attempts+" lượt đúng"));row.append(ul);
+            const ul=el("ul");let unnamed=0;
+            for(const [id,s] of Object.entries(l.skills)){
+              const label=Object.hasOwn(result.skillLabels,id)?result.skillLabels[id]:null;
+              if(typeof label==="string"&&label.trim())ul.append(el("li","",label+" · "+s.right+"/"+s.attempts+" lượt đúng"));
+              else unnamed++;
+            }
+            if(unnamed)ul.append(el("li","",unnamed+" nhóm kỹ năng đã luyện chưa có tên hiển thị; xem nội dung bài học."));
+            row.append(ul);
           }
           cd.append(row);
         }gd.append(cd);
