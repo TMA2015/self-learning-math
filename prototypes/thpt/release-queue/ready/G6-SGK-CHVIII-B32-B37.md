@@ -54,5 +54,5 @@ Gói nguồn tự kiểm; không phải RELEASE_READY hay LIVE. Giữ các giớ
 - [ ] R5_OWNER_APPROVAL — Chưa có quyền merge/deploy.
 
 ## P — sau phát hành
-- [ ] P1_DEPLOY_RECEIPT — Chưa LIVE.
+- [ ] P1_DEPLOY_RECEIPT — Chưa merge/deploy và chưa xác minh URL LIVE đúng bản được phép phát hành.
 - [ ] P2_DEVICE_UAT — Chưa nghiệm thu thiết bị thật.
