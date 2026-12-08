@@ -156,3 +156,26 @@ body[data-slm-r3-thcs] .md-typeset[data-slm-r3-exercise-page=written] [data-thpt
 body[data-slm-r3-thcs] .md-typeset[data-slm-r3-exercise-page=written] [data-thpt-written-canonical] .thpt-r4-formative-reveal :is(p,ul,ol,li,div,strong,b){font-size:inherit!important;line-height:inherit}
 body[data-slm-r3-thcs] .md-typeset[data-slm-r3-exercise-page=written] [data-thpt-written-canonical] .thpt-r4-formative-reveal [data-cd01-written-section]>p:first-child{font-size:inherit!important;font-weight:650;line-height:inherit}
 @media(max-width:760px){body[data-slm-r3-thcs] [data-slm-r3-catalog] .class-chapter-grid{grid-template-columns:minmax(0,1fr)!important}}
+
+/* THCS SGK: reuse the approved neutral R3 controls, retain live bank events. */
+body[data-slm-r3-thcs] [hidden]{display:none!important}
+body[data-slm-r3-thcs] dialog[data-sgk-bank-dialog]{box-sizing:border-box;width:min(760px,calc(100vw - 24px))!important;max-width:calc(100vw - 24px)!important;max-height:calc(100dvh - 32px)!important;border:1px solid var(--r3-line)!important;border-radius:12px!important;background:var(--r3-surface)!important;color:var(--r3-ink)!important;padding:0!important;box-shadow:0 12px 40px #0003!important}
+body[data-slm-r3-thcs] dialog[data-sgk-bank-dialog] .thpt-r4-modal-top{padding:12px 16px!important;background:var(--r3-surface)!important;border-bottom:1px solid var(--r3-line)!important;color:var(--r3-strong)!important}
+body[data-slm-r3-thcs] dialog[data-sgk-bank-dialog] :is(.thpt-r4-modal-lesson-badge,.thpt-r4-modal-meta,.thpt-r4-modal-progress){display:none!important}
+body[data-slm-r3-thcs] dialog[data-sgk-bank-dialog] .thpt-r4-modal-heading h2{font-size:16px!important;font-weight:650!important;color:var(--r3-strong)!important}
+body[data-slm-r3-thcs] dialog[data-sgk-bank-dialog] .thpt-r4-modal-main{padding:16px!important;background:var(--r3-surface)!important}
+body[data-slm-r3-thcs] dialog[data-sgk-bank-dialog] .topic-w1-question-body{padding:0!important;border:0!important;box-shadow:none!important;font-size:16px!important}
+body[data-slm-r3-thcs] dialog[data-sgk-bank-dialog] .topic-w1-question-body>h3:first-child,body[data-slm-r3-thcs] dialog[data-sgk-bank-dialog] .topic-w1-stem-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0!important;padding:0!important}
+body[data-slm-r3-thcs] dialog[data-sgk-bank-dialog] [data-slm-r3-choice-instruction=single]{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+body[data-slm-r3-thcs] dialog[data-sgk-bank-dialog] [data-slm-r3-answer-badge]{display:grid;place-items:center;flex:none;width:24px;height:24px;border:1px solid var(--r3-line);border-radius:6px;color:var(--r3-muted);font-size:12px}
+body[data-slm-r3-thcs] dialog[data-sgk-bank-dialog] label:has([data-slm-r3-answer-badge]){position:relative;background:var(--r3-surface)!important;border:1px solid var(--r3-line)!important;border-radius:8px!important;color:var(--r3-ink)!important}
+body[data-slm-r3-thcs] dialog[data-sgk-bank-dialog] label:has([data-slm-r3-answer-badge])>input{position:absolute!important;width:1px!important;height:1px!important;opacity:0!important;clip-path:inset(50%)}
+body[data-slm-r3-thcs] dialog[data-sgk-bank-dialog] label:has(input:checked){background:var(--r3-active)!important;border-color:var(--r3-primary)!important}
+body[data-slm-r3-thcs] dialog[data-sgk-bank-dialog] label:has(input:focus-visible){outline:3px solid var(--r3-focus);outline-offset:2px}
+body[data-slm-r3-thcs] dialog[data-sgk-bank-dialog] label:has(input:checked) [data-slm-r3-answer-badge]{background:var(--r3-fill);color:white}
+body[data-slm-r3-thcs] dialog[data-sgk-bank-dialog] :is(.thpt-r4-modal-question-nav button,.thpt-r4-modal-buttons button,[data-thpt-modal-close],.thpt-r4-formative-actions summary){background:var(--r3-surface)!important;border:1px solid var(--r3-line)!important;border-radius:8px!important;color:var(--r3-primary)!important;font-size:14px!important}
+body[data-slm-r3-thcs] dialog[data-sgk-bank-dialog] .thpt-r4-modal-question-nav button[aria-current=true]{background:var(--r3-active)!important;border-color:var(--r3-primary)!important}
+body[data-slm-r3-thcs] dialog[data-sgk-bank-dialog] .thpt-r4-formative-submit,body[data-slm-r3-thcs] [data-slm-r3-end-actions]>button:not([data-slm-r3-end-step]){background:var(--r3-fill)!important;color:white!important;border:1px solid var(--r3-fill)!important;border-radius:8px!important;font-weight:600!important}
+body[data-slm-r3-thcs] [data-thpt-written-canonical] :is([data-cd01-written-stem],.thpt-r4-formative-reveal){font-size:16px!important;line-height:1.65!important}
+body[data-slm-r3-thcs] [data-thpt-written-canonical] :is([data-cd01-written-stem],.thpt-r4-formative-reveal) :is(p,ul,ol,li,div,section,strong,b){font-size:inherit!important;line-height:inherit!important}
+body[data-slm-r3-thcs] [data-thpt-written-canonical] [data-cd01-written-section]>p:first-child{font-size:inherit!important;font-weight:650!important;line-height:inherit!important}

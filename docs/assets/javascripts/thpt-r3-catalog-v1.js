@@ -63,14 +63,14 @@
   const rawNode=document.querySelector("#slm-sgk-public-bank,#slm-cd01-public-bank,#slm-topic-public-bank");
   if(!rawNode)return;
   const raw=JSON.parse(rawNode.textContent),practice=(exSgk?exSgk[3]:exTopic[2])==="luyen-tap";
-  const roman=["i","ii","iii","iv","v","vi","vii","viii","ix"],grade=exSgk?Number(exSgk[1]||10):null;
+  const roman=["i","ii","iii","iv","v","vi","vii","viii","ix","x"],grade=exSgk?Number(exSgk[1]||10):null;
   const number=exSgk?exSgk[2].toUpperCase():exTopic[1],scope=exSgk?"Chương "+number:"CĐ"+number;
   // pathname may include a repository prefix, not just a domain root.
   const site=lower?lower[1]:location.pathname.slice(0,location.pathname.indexOf("/thpt-preview/"))+"/thpt-preview/";
   const part=practice?"luyen-tap":exSgk?"tu-kiem-tra-chuong":"tu-kiem-tra";
   const sgkBase=lower?"hoc-theo-lop/lop-"+grade+"/":grade===10?"sgk/":"sgk/lop-"+grade+"/";
   const here=(lower?native:route).replace(/[^/]+$/,""),target=(n)=>exSgk?site+sgkBase+"chuong-"+roman[n]+"/"+part+"/":site+"chuyen-de/cd"+String(n+1).padStart(2,"0")+"/"+part+"/";
-  const index=exSgk?roman.indexOf(exSgk[2]):Number(exTopic[1])-1,total=exSgk?(grade===12?6:9):22;
+  const index=exSgk?roman.indexOf(exSgk[2]):Number(exTopic[1])-1,total=exSgk?(grade===12?6:grade>=7&&grade<=9?10:9):22;
   const hide=n=>{if(n&&!n.hidden){n.dataset.slmR3ExerciseLegacy="1";n.hidden=true}};
   const makeLink=(text,href)=>{const n=el(href?"a":"span","slm-r3-exercise-btn",text);if(href)n.href=href;else n.setAttribute("aria-disabled","true");return n};
   const sync=()=>{
