@@ -434,7 +434,7 @@ const bankPracticeCard=(card,item,state,rerender,placement=null,reviewExtras=[])
  }
  const a=state[item.item_id]??=({selected:[],hints:0,viewed:false,result:null,id:bankSubmissionId(),done:false});
  const group=bankChoices(card,item,a.selected,v=>{a.selected=v},a.done);
- const submitRow=el("div","cd01-submit-row"),submit=el("button","thpt-r4-formative-submit",a.done?"Làm lại":sgkActive()&&sgkRoute.grade<=9?"Nộp đáp án":"Nộp"),feedback=el("span","thpt-r4-formative-feedback");
+ const submitRow=el("div","cd01-submit-row"),submit=el("button","thpt-r4-formative-submit",a.done?"Làm lại":sgkActive()&&sgkRoute.grade<=9&&document.body.hasAttribute("data-slm-r3-thcs")&&card.matches(".topic-w1-question-body")?"Nộp đáp án":"Nộp"),feedback=el("span","thpt-r4-formative-feedback");
  submit.type="button";feedback.setAttribute("role","status");
  const showResult=()=>{feedback.textContent=a.done?(a.result?"Đúng!":"Sai."):"";feedback.dataset.result=a.done?(a.result?"correct":"incorrect"):"";};
  showResult();

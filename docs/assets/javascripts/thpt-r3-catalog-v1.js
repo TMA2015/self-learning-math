@@ -1,7 +1,7 @@
 /* R3 presentation adapter, native THPT only. Existing routes and filter engines retain ownership. */
 (()=>{"use strict";
  const m=location.pathname.match(/\/thpt-preview\/(.*?)(?:index\.html)?$/),article=document.querySelector("article.md-typeset");
- const lower=!m&&document.body.hasAttribute("data-slm-r3-thcs")&&location.pathname.match(/^(.*?\/)(hoc-theo-lop|luyen-tap|huong-dan|ai)(\/.*)?$/);
+ const lower=!m&&document.body.hasAttribute("data-slm-r3-thcs")&&location.pathname.match(/^(.*?\/)(hoc-theo-lop|luyen-tap|huong-dan|ai|roadmap)(\/.*)?$/);
  if((!m&&!lower)||!article)return;
  const native=lower?(lower[2]+(lower[3]||"")).replace(/\/index\.html$/,"").replace(/\/$/,""):"";
  const route=lower?native.replace(/^hoc-theo-lop/,"sgk").replace(/^luyen-tap/,"thu-vien"):m[1].replace(/\/$/,""),root=article.querySelector("[data-thpt-r4]")||article;
@@ -228,6 +228,9 @@
   if(ready.length===hub.querySelectorAll(".class-chapter").length){
    for(const n of hub.querySelectorAll(".class-hub-note,.class-grade-intro,.class-hub-footer,.thpt-r4-search>small"))n.hidden=true;
   }
+ }else if(lower&&route==="thu-vien/tu-luan"){
+  const cards=[...article.querySelectorAll("a[data-thcs-sgk-written]")];if(!cards.length)return;mark();
+  for(const a of cards){const [g,ch]=a.dataset.thcsSgkWritten.split(":");tile(a,ch.toUpperCase(),"Toán "+g,txt(a,"span").replace(/ · Làm bài →$/,""),"Tự luận","Làm bài");}
  }else if(lower&&route==="thu-vien"){
   const grid=article.querySelector(".math-library-entry-grid");if(!grid)return;mark();
   const meta=[["≡","Bài tập tự luận","Làm bài"],["✦","Bài mẫu tiêu biểu","Xem mẫu"],["▦","Bản đồ kỹ năng","Xem bản đồ"]];

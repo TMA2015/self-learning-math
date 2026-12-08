@@ -56,7 +56,7 @@ function applyR3(dir,lower=false,accept=()=>true){
   }
   if(lower){
    // Cache the same newly committed adapters with the new shell, not old live JS.
-   for(const asset of ["assets/javascripts/class-learning-v1.js","assets/javascripts/thpt-topic01-release-tabs-v1.js"]){
+   for(const asset of ["assets/javascripts/route-module-loader-v2.js","assets/javascripts/thpt-topic01-release-tabs-v1.js"]){
     const rx=new RegExp('(src="[^"]*'+asset.replaceAll(".","\\.")+')(?:\\?v=[a-f0-9]{16})?"',"g");
     const count=[...output.matchAll(rx)].length;
     assert(count<=1,"Duplicate THCS presentation asset "+p+" "+asset);
@@ -75,6 +75,7 @@ applyR3(path.join(main,"hoc-theo-lop"),true,p=>lowerSgk.test(p));
 applyR3(path.join(main,"luyen-tap"),true,p=>/^luyen-tap\/(?:index\.html|tu-luan\/index\.html|bai-mau-tieu-bieu\/index\.html)$/.test(p));
 applyR3(path.join(main,"huong-dan"),true);
 applyR3(path.join(main,"ai"),true);
+applyR3(path.join(main,"roadmap"),true,p=>p==="roadmap/index.html");
 console.log("R3 native THCS presentation: "+r3LowerPages+" pages");
 console.log("PASS R3 first paint: "+r3Pages+" native THPT pages; "+r3Standalone+" standalone HTML pages unchanged; versioned JS/CSS "+r3Versions.join(" "));
 // End R3 first paint.
