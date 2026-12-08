@@ -119,6 +119,7 @@ function requireJob(run,head,event,job,steps,api,allowFailedRun=false){
  for(const name of steps)assert(j.steps.some(s=>s.name===name&&s.status==="completed"&&s.conclusion==="success"),"Missing actual gate "+name);
 }
 function thcsReuseProof(git,api,base,head="HEAD",manual=false){
+ if(manual)return false; // preserve original explicit FULL/manual dispatch
  assert(/^[a-f0-9]{40}$/.test(base),"Missing base");
  const status=splitRows(git("diff","--no-renames","--name-status",base,head));
  if(!thcsReleaseScope(status,manual))return false;
@@ -177,7 +178,7 @@ function proveThcsPr(git,api,base,head="HEAD"){
 }
 function thcsReleaseSelfTest(){
  const rows=["A\tprototypes/thcs/content-drafts/THCS_G6_CHI_B01_CANONICAL.md","A\tprototypes/thpt/release-queue/ready/G6-SGK-CHI-B01-B07.md","M\tdocs/assets/javascripts/learner-evidence-v1.js"];
- assert(thcsReleaseScope(rows));assert(!thcsReleaseScope(rows,true));assert(!thcsReleaseScope(rows.slice(2)));
+ assert(thcsReleaseScope(rows));assert(!thcsReleaseScope(rows,true));assert.equal(thcsReuseProof(()=>{throw Error("must not run git for manual FULL")},()=>{throw Error("must not fetch receipt for manual FULL")},"origin/main","HEAD",true),false);assert(!thcsReleaseScope(rows.slice(2)));
  for(const p of ["docs/assets/data/assessment/private.json","docs/assets/javascripts/firebase-gemini-v1.js","mkdocs.yml","docs/thpt-preview/sgk/chuong-i/bai-1.md","unknown"])assert(!thcsReleaseScope([...rows,"M\t"+p]));
  assert(!thcsReleaseScope([...rows,"D\t"+rows[0].split("\t")[1]]));assert(!thcsReleaseScope([...rows,rows[0]]));
  const a={head_sha:"a".repeat(40),event:"push",status:"completed",conclusion:"success"},j={run_id:1,status:"completed",conclusion:"success",steps:[{name:"required",status:"completed",conclusion:"success"}]};
