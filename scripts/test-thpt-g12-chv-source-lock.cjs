@@ -21,6 +21,14 @@ for(const p of [handoffPath,readyPath])assert(read(p).includes(sourceSha)&&read(
 const source=read(sourcePath),receipt=read(receiptPath);
 const bankText=read("docs/assets/data/thpt-g12-chv-b14-b17-public-r01.json");
 const bank=JSON.parse(bankText);
+// #1126 W4 signed owner delta changes ONLY B15-W05 solution. Preserve R01
+// source/receipt and exact equality for all other fields/items.
+const ownerDeltaPath="prototypes/thpt/release-queue/W4_CD16_18_SOURCE_INTAKE_20261123.json";
+assert.equal(blob(ownerDeltaPath),"63488123ec85341b4c232a0897932763f596fd3e","Approved W4 delta manifest");
+const ownerDelta=JSON.parse(read(ownerDeltaPath)).sharedOwnerDelta.find(d=>d.id==="THPT-G12-B15-W05");
+assert(ownerDelta,"Missing approved B15-W05 delta");
+assert.deepEqual(ownerDelta.fields,["solution"]);
+assert.equal(blob("docs/assets/data/thpt-g12-chv-b14-b17-public-r01.json"),ownerDelta.publicBank,"Exact approved #1126 public bank");
 assert.equal(bank.packet_id,"G12-SGK-CHV-B14-B17-R01");
 assert.equal(bank.mode,"CLIENT_SELF_CHECK_NO_MASTERY");
 assert.equal(bank.source_blob,sourceSha);
@@ -50,7 +58,8 @@ for(const q of bank.items){
  assert.equal(q.outcome_id,"G12-CHV-B"+m[2]+"-O"+m[4]);
  assert.equal(q.role,({C:"CORE",P:"SGK_PRACTICE",A:"SGK_APPLICATION",W:"SGK_WRITTEN"})[m[3]]);
  for(const [key,label]of [["stem","Đề duy nhất"],["answer","Đáp án canonical (chỉ mở khi được phép)"],["solution","Lời giải có suy luận"]])
-  assert.equal(q[key],lineValue(m[5],label),"Immutable "+key+" for "+q.item_id);
+  if(q.item_id===ownerDelta.id&&key==="solution")assert(q[key]!==lineValue(m[5],label),"Approved solution correction missing");
+  else assert.equal(q[key],lineValue(m[5],label),"Immutable "+key+" for "+q.item_id);
  if(q.role==="SGK_WRITTEN"){
   assert.equal(q.rubric?.length,1,"Rubric /5 "+q.item_id);
   const rubLine=m[5].split("\n").find(x=>x.startsWith("- **Rubric Written /5 (chấm theo từng bước)"));
@@ -162,4 +171,4 @@ assert(!/PRIVATE_RD1|heldout_stem|protectedAnswer/.test(bankText));
 assert(config.includes("assets/javascripts/thpt-g12-chv-b14-b17-r01.js")&&config.includes("assets/stylesheets/thpt-g12-chv-b14-b17-r01.css"));
 assert(config.includes("chuong-v/tu-kiem-tra-chuong.md"));
 assert(css.includes(".g12-chv-hub"));
-console.log("PASS G12 ChV: original R01 source/receipt; 96 PUBLIC × answer/solution/rubric; 24 outcomes × 9 fields; 8 First Try; 24 HELP; 6 PNG; 23 mandatory + 1 optional END; Q16 no Mastery.");
+console.log("PASS G12 ChV: original R01 source/receipt; 95 source-exact items + one W4 solution delta, 96 PUBLIC; 24 outcomes × 9 fields; 8 First Try; 24 HELP; 6 PNG; 23 mandatory + 1 optional END; Q16 no Mastery.");
