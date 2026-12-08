@@ -2,78 +2,7 @@
 /* R19 official Knowledge reading: semantics are authored in source-backed MkDocs tabs;
    here only accessible controls/reading ergonomics. Never write learner evidence. */
 (()=>{"use strict";
-  // THCS Golden: adapt the already-rendered, reviewed source DOM.
-  // No copied math, generated questions, scoring or evidence changes.
-  const pilotRoute=()=>location.pathname.match(/^(.*\/kien-thuc\/)(\d\d-[a-z0-9-]+)\/(?:(bai-tap|tu-kiem-tra)\/)?(?:index\.html)?$/);
-  function pilotNav(){
-    const m=pilotRoute();if(!m)return;
-    const root=document.querySelector(".md-content__inner.md-typeset");
-    if(!root||root.querySelector("[data-thcs-golden-nav]"))return;
-    const h1=root.querySelector("h1");if(!h1)return;
-    const [base,slug,part]=[m[1],m[2],m[3]||""];
-    const routes=window.RoadmapTopicRoutes?.slugs;
-    if(!routes)return;
-    // Core routes intentionally exclude 01 and 22; both still have real
-    // Knowledge, Practice and Readiness pages in the canonical topic catalog.
-    const order=["01-ban-do-chuong-trinh",...routes,"22-dai-luong-dac-trung"].sort();
-    const index=order.indexOf(slug);if(index<0)return;
-    const nav=document.createElement("nav");nav.className="thpt-sgk-lesson-nav";
-    nav.dataset.thcsGoldenNav="1";nav.setAttribute("aria-label","Điều hướng chuyên đề");
-    const add=(label,target,mode)=>{
-      const a=document.createElement(target?"a":"span");a.textContent=label;
-      if(target)a.href=base+target+"/"+(mode?mode+"/":"");
-      else{a.className="thpt-sgk-nav-unavailable";a.setAttribute("aria-disabled","true")}
-      nav.append(a);
-    };
-    add("← Chuyên đề trước",order[index-1],part);
-    add("Chuyên đề sau →",order[index+1],part);
-    for(const [mode,label] of [["","Kiến thức"],["bai-tap","Luyện tập"],["tu-kiem-tra","Tự kiểm tra"]])if(mode!==part)add(label,slug,mode);
-    // On the knowledge page the existing topic workspace owns the hero.
-    (h1.closest(".topic-workspace-hero")||h1).after(nav);
-  }
-  function pilotNestedKnowledge(core){
-    if(!pilotRoute()||!core)return;
-    const set=core.querySelector(".tabbed-set");
-    if(!set)return;
-    const blocks=[...set.querySelectorAll(":scope > .tabbed-content > .tabbed-block")];
-    const labels=set.querySelector(":scope > .tabbed-labels");
-    if(!labels||blocks.length<2)return;
-    labels.classList.add("thpt-r4-knowledge-modules");
-    labels.querySelectorAll(":scope > label").forEach(label=>label.classList.add("thpt-r4-knowledge-module-tab"));
-    blocks.forEach((block,i)=>{
-      if(block.querySelector("[data-thcs-pilot-subgroup]"))return;
-      const heads=[...block.children].filter(node=>node.tagName==="H3"&&/^3\.\d+[A-Z]?\.\s/.test(node.textContent.trim()));
-      // The approved semantic outer group may contain a single source unit.
-      if(heads.length<2)return;
-      const group=document.createElement("div");
-      group.className="thpt-r4-knowledge-subgroup";
-      group.dataset.thptKnowledgeLayout="1";group.dataset.thcsPilotSubgroup="1";
-      const tabs=document.createElement("nav");tabs.className="thpt-r4-knowledge-tabs thpt-r4-knowledge-subtabs";tabs.setAttribute("role","tablist");tabs.setAttribute("aria-label","Kiến thức trong mảng");
-      const stem="thcs-"+pilotRoute()[2].slice(0,2)+"-module-"+(i+1);
-      block.insertBefore(group,heads[0]);group.append(tabs);
-      heads.forEach((heading,j)=>{
-        const id=stem+"-"+(j+1);
-        const button=document.createElement("button");button.type="button";button.className="thpt-r4-knowledge-tab";
-        button.id=id+"-tab";button.dataset.thptKnowledgeTab=id;button.setAttribute("role","tab");button.setAttribute("aria-controls",id);
-        button.textContent=heading.textContent.trim().replace(/^3\.\d+[A-Z]?\.\s*/,"");
-        const panel=document.createElement("section");panel.id=id;panel.className="thpt-r4-knowledge-panel thpt-r4-knowledge-content-panel";panel.dataset.thptKnowledgePanel=id;
-        panel.setAttribute("role","tabpanel");panel.setAttribute("aria-labelledby",button.id);
-        let node=heading;
-        const stop=heads[j+1]||null;
-        while(node&&node!==stop&&!(node.nodeType===1&&node.matches(".mk-tab-footer"))){const next=node.nextSibling;panel.append(node);node=next;}
-        tabs.append(button);group.append(panel);
-      });
-    });
-  }
-  function revealPilotNested(target){
-    const panel=target?.closest("[data-thcs-pilot-subgroup] > [data-thpt-knowledge-panel]");
-    if(!panel)return;
-    const group=panel.parentElement;
-    const button=[...group.querySelectorAll(":scope > nav > button")].find(b=>b.dataset.thptKnowledgeTab===panel.dataset.thptKnowledgePanel);
-    if(group.dataset.knowledgeReady==="1"&&button?.getAttribute("aria-selected")!=="true")button?.click();
-  }
   function setup(){
-    pilotNav();
     const m=location.pathname.match(/(?:^|\/)kien-thuc\/(\d\d-[^/]+)\/(?:index\.html)?$/);
     if(!m||m[1].startsWith("01-"))return;
     const root=document.querySelector(".md-content__inner.md-typeset");
@@ -138,7 +67,6 @@
           event.preventDefault();
           event.stopPropagation(); // source heading navigation is ours, not Material's
           openSourceTab(labels[idx]);
-          revealPilotNested(node);
           const sourceHash="#"+encodeURIComponent(id);
           // Preserve the previous entry's URL and selected tab even if
           // Material synchronously replaced the native #__tabbed_* hash.
@@ -165,7 +93,6 @@
         const idx=[...block.parentElement.children].indexOf(block);
         const label=block.closest(".tabbed-set")?.querySelectorAll(".tabbed-labels label")[idx];
         if(label)openSourceTab(label);
-        revealPilotNested(target);
       }
     }
     window.addEventListener("hashchange",revealSourceHash);
@@ -259,9 +186,6 @@
         restore();
       }
     }
-    // CT10 owns a separate proven two-group native tab controller.
-    // Do not put a second controller on its teaching panels.
-    if(!ct10Pilot)pilotNestedKnowledge(core);
     if(ct10Pilot){
       // CT10 owns its controller. Wait for its deferred initialization before
       // revealing direct legacy heading hashes; never synthesize a label click.

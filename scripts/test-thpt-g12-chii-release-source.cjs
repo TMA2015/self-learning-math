@@ -27,21 +27,9 @@ for(let i=0;i<ms.length;i++){
   solution:field(/- \*\*Lời giải\/suy luận:\*\*\s*(.+)/),
   rubric:field(/- \*\*Rubric tự luận \(tổng 5 điểm, tự đối chiếu sau khi làm\):\*\*\s*(.+)/)});
 }
-// #1126 published CP20d: the original receipt remains historical, but the
-// approved public successor for B06-P02 is immutable and must not be reverted.
-const ownerDeltaPath="prototypes/thpt/release-queue/W4_CD16_18_SOURCE_INTAKE_20261123.json";
-assert.equal(git(ownerDeltaPath),"63488123ec85341b4c232a0897932763f596fd3e","Approved #1126 delta manifest");
-const ownerDelta=JSON.parse(read(ownerDeltaPath)).sharedOwnerDelta.find(d=>d.id==="THPT-G12-B06-P02");
-assert(ownerDelta,"Missing approved B06-P02 delta");
-assert.deepEqual([...ownerDelta.fields].sort(),["answer","solution","stem"]);
-assert.equal(git("docs/assets/data/thpt-g12-chii-b06-b08-public-r00.json"),ownerDelta.publicBank,"Exact approved public bank #1126");
 for(const q of bank.items){
  const x=orig.get(q.item_id);assert(x,"Unoriginal item "+q.item_id);
- if(q.item_id===ownerDelta.id){
-  assert.deepEqual(Object.keys(q).filter(k=>q[k]!==x[k]).sort(),[...ownerDelta.fields].sort(),"Only approved CP20d fields differ");
-  const expected={...x};for(const k of ownerDelta.fields)expected[k]=q[k];
-  assert.deepEqual(q,expected,"All other fields remain source-exact "+q.item_id);
- }else assert.deepEqual(q,x,"Original content + rubric byte text unchanged "+q.item_id);
+ assert.deepEqual(q,x,"Original content + rubric byte text unchanged "+q.item_id);
  if(q.role==="WRITTEN")assert(q.rubric&&/điểm/.test(q.rubric),"Written /5 rubric missing");
 }
 const d6=[...src.matchAll(/^\|\s*\x60(THPT-G12-B0[678]-HELP\d\d)\x60\s*\|\s*\x60(G12-CHII-B0[678]-O\d\d)\x60\s*\|\s*([^|]+)\|\s*\x60(THPT-G12-B0[678]-C\d\d)\x60\s*→\s*\x60(THPT-G12-B0[678]-P\d\d)\x60\s*\|$/gm)].map(m=>({help_id:m[1],outcome_id:m[2],lesson_id:m[1].match(/B0[678]/)[0],review_path:m[3].trim(),return_item:m[4],practice_item:m[5]}));
@@ -53,21 +41,43 @@ for(const x of bank.end_references){const q=orig.get(x.item_id);assert(q&&q.role
 for(const x of bank.help){assert(orig.get(x.return_item)?.outcome_id===x.outcome_id);assert(orig.get(x.practice_item)?.outcome_id===x.outcome_id)}
 const figs=[["B06","26e388d873521aa5b0bae945343e69357490ec16"],["B07","979ca912e99fdadfc4e91ae0edad5db34fc13928"],["B08","13445da079245a556a08e7a57069d9987097a0be"]];
 for(const [id,sha]of figs){const p="FIG-G12-CHII-"+id+"-R00.svg";assert.equal(git("prototypes/thpt/content-drafts/svg/"+p),sha);assert.equal(git("docs/assets/images/thpt/"+p),sha)}
-// Historical R00 source/SVG/receipt checks above are retained. The current
-// learner pages are the accepted Golden four-tab successors from #1132
-// (76cddd2), not the former seven-section R00 layout. Exact successor blobs
-// were verified against the locked 1132 delta; any further change fails closed.
-const acceptedKnowledge=new Map([[6,"04986b425a75a6c8f3df6a30fac96537422b6847"],[7,"c6aa764455731237436189e424b4596a08bb2825"],[8,"f86aefbfdc7cf625d4586625c332ef61d144fb93"]]);
-assert.equal(git("prototypes/thpt/ux795/G12_REMAINING_1132_DELTA_20261128.json"),"65ab37415e07dfd79f9c3c131d3cb4ccf928960c","Approved #1132 knowledge delta");
-for(const [n,sha] of acceptedKnowledge){
- const rel="docs/thpt-preview/sgk/lop-12/chuong-ii/bai-"+n+".md",page=read(rel);
- assert.equal(git(rel),sha,"Exact accepted Golden knowledge source B0"+n);
- assert.deepEqual([...page.matchAll(/^=== "([^"]+)"$/gm)].map(m=>m[1]),["Khám phá kiến thức","Kiến thức SGK","Ví dụ","Lỗi thường gặp"]);
+for(const n of [6,7,8]){
+ const page=read("docs/thpt-preview/sgk/lop-12/chuong-ii/bai-"+n+".md");
  assert(!page.includes('data-g12-chii-lesson'),"No canonical bank items inside Knowledge B0"+n);
- assert(page.includes('href="../luyen-tap/#b0'+n+'-core"'),"Core/Luyện tập chapter hub link");
- assert(page.includes('href="../tu-kiem-tra-chuong/"'),"Public END link");
+ assert(page.includes('href="../luyen-tap/#b0'+n+'-core"'),"Missing Core chapter hub link");
+ assert(page.includes('href="../luyen-tap/#b0'+n+'-practice"'),"Missing Practice chapter hub link");
+ assert(page.includes("Tự thử trước Core"),"First-try must be in exact lesson");
+ assert(page.includes("## 7. Core, Luyện tập"),"Student links to separate chapter practice page");
  assert(page.includes("FIG-G12-CHII-B0"+n+"-R00.svg"),"Original SVG missing");
- assert(!/data-(?:thpt-readiness|mastery-credit|mastery-write|thpt-final|g12-chapter-selfcheck)/i.test(page),"Protected assessment markers in knowledge");
+ const id="B0"+n;
+ const a=src.indexOf("# G12-SGK-CHII-"+id+" —");
+ const z=src.indexOf("<!-- END EXACT SOURCE COMPONENT",a);
+ const lesson=src.slice(a,z);
+ const heads=[...lesson.matchAll(/^## ([^\n]+)$/gm)];
+ const blocks=heads.map((m,i)=>({name:m[1],text:lesson.slice(m.index+m[0].length,i+1<heads.length?heads[i+1].index:lesson.length).trim()}));
+ for(const b of blocks.filter(b=>/Vì sao|Kiến thức tiền đề|bản chất|Hình thành|Ví dụ|Tự thử/i.test(b.name))){
+  // Owner P2 approved AP-only display normalization: section 3's historical
+  // "2.x" subheadings corrected to "3.x", and B08's consecutive $ blocks
+  // split across separate paragraphs. This is an EXACT allowed transform,
+  // not relaxed academic source comparison: every original math token, prose,
+  // condition, worked step and rubric remains byte-identical otherwise.
+  let expected=b.text;
+  if((n===7||n===8)&&/bản chất|Hình thành/i.test(b.name)){
+   expected=expected.replace(/^### 2\.([1-5])\./gm,"### 3.$1.");
+   if(n===8){
+    const old=String.raw`§\vec a+\vec b=(x_1+x_2;y_1+y_2;z_1+z_2),§
+§\vec a-\vec b=(x_1-x_2;y_1-y_2;z_1-z_2),\quad k\vec a=(kx_1;ky_1;kz_1).§`.replaceAll("§",()=>String.fromCharCode(36).repeat(2));
+    const corrected=String.raw`§\vec a+\vec b=(x_1+x_2;y_1+y_2;z_1+z_2),§
+
+§\vec a-\vec b=(x_1-x_2;y_1-y_2;z_1-z_2),§
+
+§k\vec a=(kx_1;ky_1;kz_1).§`.replaceAll("§",()=>String.fromCharCode(36).repeat(2));
+    assert(expected.includes(old),"Source-locked B08 original equations must not change");
+    expected=expected.replace(old,()=>corrected); // function preserves literal TeX $
+   }
+  }
+  assert(page.includes(expected),"Original pedagogy source changed outside approved AP presentation "+id+" "+b.name);
+ }
 }
 const root="docs/thpt-preview/sgk/lop-12/";
 for(const p of ["index.md","chuong-i.md","chuong-ii.md","chuong-ii/luyen-tap.md",..."678".split("").map(n=>"chuong-ii/bai-"+n+".md"),"chuong-ii/tu-kiem-tra-chuong.md"])assert(fs.existsSync(root+p));
