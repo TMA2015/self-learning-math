@@ -657,12 +657,18 @@ with sync_playwright() as pw:
                     tab_check(module,width)
                     group=page.locator(".thpt-r4-knowledge-module-panel:visible")
                     assert group.count()==1,(engine,topic,width,"visible module count",group.count(),errors)
+                    # R3 puts the reviewed singleton marker on the module itself,
+                    # not a descendant; only the two signed singleton cases may hide a subtab.
+                    singleton=(group.get_attribute("data-slm-singleton-knowledge")=="1"
+                               and {"02":"1","18":"8"}.get(topic)==group.get_attribute("data-topic-w1-module-panel")
+                               and group.locator(SUB).count()==1
+                               and group.locator(".thpt-r4-knowledge-content-panel").count()==1)
                     for sub in group.locator(SUB).all():
                         if sub.is_visible():
                             sub.click()
                             tab_check(sub,width)
                         else:
-                            assert bindings and group.locator("[data-slm-singleton-knowledge]").count()==1,(topic,"unexpected hidden tab")
+                            assert bindings and singleton,(topic,"unexpected hidden tab")
                         panel=page.locator(PANEL)
                         expect(panel).to_have_count(1)
                         heading=panel.locator("h3").first.inner_text()
@@ -671,7 +677,7 @@ with sync_playwright() as pw:
                             key=match.group()
                         else:
                             card=panel.locator("[data-cd01-first-try]")
-                            assert group.locator("[data-slm-singleton-knowledge]").count()==1 and card.count()==1,(topic,heading)
+                            assert bindings and singleton and card.count()==1,(topic,heading)
                             keys=[k for k,b in bindings.items() if b["placement"]["outcome_id"]==card.get_attribute("data-cd01-first-try")]
                             assert len(keys)==1,(topic,heading,keys)
                             key=keys[0]
