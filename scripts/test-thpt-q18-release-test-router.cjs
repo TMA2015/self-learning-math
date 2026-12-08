@@ -90,9 +90,121 @@ function publishedSourceSelfTest(){
  console.log("PASS current published content custody: altered/deleted/new source, bank, asset, receipt, unavailable baseline rejected; THCS additions separate");
 }
 
-module.exports={provePublishedSource,isPublishedInput,PUBLISHED_SOURCE};
+
+// Reuse only the independently verified SGK THCS release inputs.
+// This is a product-equivalence proof, NOT a new general narrow classifier.
+// The existing FULL classifiers and required jobs are retained. Any unknown,
+// protected, deleted, or changed product input keeps the original FULL route.
+const THCS_ROUTING_CONTROLS=new Set(["scripts/test-thpt-q18-release-test-router.cjs",".github/workflows/qa-pr.yml",".github/workflows/thpt-r4-preview-quality.yml",".github/workflows/deploy.yml",".github/workflows/thpt-topic-rw1-math-qa.yml"]);
+const THCS_KNOWN_CHANGES=new Set([".github/workflows/thpt-scoped-release-qa.yml","docs/assets/javascripts/class-learning-v1.js","docs/assets/javascripts/learner-evidence-v1.js","docs/assets/javascripts/math-progress-dashboard-v1.js","docs/assets/javascripts/thpt-golden-runtime-v1.js","docs/assets/javascripts/thpt-r4-preview.js","docs/assets/javascripts/thpt-topic01-release-tabs-v1.js","docs/assets/stylesheets/math-progress-dashboard-v1.css","docs/ban-do-ky-nang/index.md","docs/hoc-theo-lop/index.md","docs/luyen-tap/index.md","docs/luyen-tap/tu-luan.md","docs/roadmap/index.md","docs/thcs/index.md","docs/tien-do-hoc-tap/index.md","hooks/sgk_golden_first_paint.py","hooks/topic_markdown_fixes.py","prototypes/thpt/release-queue/REGISTER.md","scripts/build-thpt-shared-exercise-projection.py","scripts/test-home-style-v1.js","scripts/test-math-knowledge-r30-ux-browser.py","scripts/test-math-learner-nav-library-r2-browser.py","scripts/test-root-program-selector-v1.cjs","scripts/test-site-navigation-v1.js","scripts/test-thpt-academic-presentation-browser.cjs","scripts/test-thpt-g12-chi-release-source.cjs","scripts/test-thpt-g12-chii-release-source.cjs","scripts/test-thpt-handoff-gate-v2.cjs","scripts/test-thpt-release-impact.cjs","scripts/test-thpt-shared-bank-scoring.cjs","scripts/test-thpt-topic01-release-browser.py","scripts/test-thpt-topic01-release-intake.cjs","scripts/qa-thpt-exercise-release.cjs","scripts/test-math-learner-nav-library-r2.js","scripts/test-math-progress-backup-v1-browser.py","scripts/test-release-readiness-r1.js","scripts/test-thpt-g10-chiii-full-r03-release.cjs","scripts/test-thpt-g12-chiii-source-lock.cjs","scripts/test-thpt-g12-chiv-source-lock.cjs","scripts/test-thpt-g12-chv-source-lock.cjs","scripts/test-thpt-g12-chvi-release-source.cjs","scripts/test-thpt-topic-rw1-math-browser.py","scripts/test-written-anchor-discovery-r1.js","scripts/test-written-exercise-library-v1.js","scripts/thpt-g12-accepted-knowledge.cjs","scripts/test-thpt-q18-release-test-router.cjs",".github/workflows/qa-pr.yml",".github/workflows/thpt-r4-preview-quality.yml",".github/workflows/deploy.yml",".github/workflows/thpt-topic-rw1-math-qa.yml"]);
+const THCS_PROVEN_TREE="c18c6778895feeb4a01dd11497745f572e704364";
+const THCS_PRIOR_QA=["scripts/qa-thpt-exercise-release.cjs","scripts/test-math-learner-nav-library-r2.js","scripts/test-math-progress-backup-v1-browser.py","scripts/test-release-readiness-r1.js","scripts/test-thpt-g10-chiii-full-r03-release.cjs","scripts/test-thpt-g12-chiii-source-lock.cjs","scripts/test-thpt-g12-chiv-source-lock.cjs","scripts/test-thpt-g12-chv-source-lock.cjs","scripts/test-thpt-g12-chvi-release-source.cjs","scripts/test-thpt-topic-rw1-math-browser.py","scripts/test-written-anchor-discovery-r1.js","scripts/test-written-exercise-library-v1.js","scripts/thpt-g12-accepted-knowledge.cjs","scripts/test-thpt-q18-release-test-router.cjs",".github/workflows/qa-pr.yml"];
+const THCS_PROGRESS_DELTA=["docs/assets/javascripts/math-progress-dashboard-v1.js","docs/assets/stylesheets/math-progress-dashboard-v1.css","docs/ban-do-ky-nang/index.md","docs/tien-do-hoc-tap/index.md","hooks/topic_markdown_fixes.py","scripts/test-math-learner-nav-library-r2-browser.py",".github/workflows/qa-pr.yml"];
+const thcsSource=/^prototypes\/thcs\/content-drafts\/THCS_G[6-9]_CH(?:I|II|III|IV|V|VI|VII|VIII|IX|X)_(?:B\d{2}_CANONICAL\.md|ITEMS\.json|PLACEMENTS\.json|AUTHOR_SELF_QA\.md)$/;
+const thcsV2=/^prototypes\/thpt\/(?:release-queue\/ready\/G[6-9]-SGK-CH[IVX]+-B\d{2}-B\d{2}\.md|release-handoffs\/G[6-9]-SGK-CH[IVX]+-B\d{2}-B\d{2}_HANDOFF_V2_\d{8}\.md)$/;
+const splitRows=s=>s.trim().split(/\r?\n/).filter(Boolean);
+const sort=a=>[...a].sort();
+function thcsReleaseScope(status,manual=false){
+ if(manual||!status.length)return false;
+ const rows=status.map(l=>l.split("\t")),names=rows.map(r=>r[1]);
+ if(new Set(names).size!==names.length||rows.some(r=>r.length!==2||!r[1]||r[1].includes("..")||r[1].includes("\\")))return false;
+ if(!rows.every(([k,p])=>(k==="A"&&(thcsSource.test(p)||thcsV2.test(p)||p==="scripts/thpt-g12-accepted-knowledge.cjs"))||(k==="M"&&THCS_KNOWN_CHANGES.has(p))))return false;
+ return names.some(p=>thcsSource.test(p))&&names.some(p=>thcsV2.test(p));
+}
+function requireJob(run,head,event,job,steps,api,allowFailedRun=false){
+ const r=api("actions/runs/"+run),j=api("actions/jobs/"+job);
+ assert.equal(r.head_sha,head);assert.equal(r.event,event);assert.equal(r.status,"completed");
+ assert.equal(r.conclusion,allowFailedRun?"failure":"success");
+ assert.equal(j.run_id,run);assert.equal(j.status,"completed");assert.equal(j.conclusion,"success");
+ for(const name of steps)assert(j.steps.some(s=>s.name===name&&s.status==="completed"&&s.conclusion==="success"),"Missing actual gate "+name);
+}
+function thcsReuseProof(git,api,base,head="HEAD",manual=false){
+ assert(/^[a-f0-9]{40}$/.test(base),"Missing base");
+ const status=splitRows(git("diff","--no-renames","--name-status",base,head));
+ if(!thcsReleaseScope(status,manual))return false;
+ if(git("merge-base",base,head).trim()!==base)return false;
+ const delta=(a,b)=>splitRows(git("diff","--no-renames","--name-only",a,b));
+ const routing=delta(THCS_PROVEN_TREE,head);
+ if(!routing.every(p=>THCS_ROUTING_CONTROLS.has(p)))return false;
+ provePublishedSource(git,head);
+ // Do not trust a green workflow with its meaningful jobs skipped.
+ requireJob(48001136553,"76408e66cbe40c4cec4ab80b9a73af384c25faa6","push",147256249777,["Prove current source custody and actual static regressions","Current canonical product scoring and strict assembled build (no deploy)","Real current learner and fail-closed canonical boundaries (Chromium and WebKit)"],api);
+ assert.deepEqual(sort(delta("76408e66cbe40c4cec4ab80b9a73af384c25faa6",THCS_PROVEN_TREE)),sort([".github/workflows/qa-pr.yml","scripts/qa-thpt-exercise-release.cjs"]));
+ for(const [job,grade] of [[147267245526,10],[147267245760,11],[147267245806,12]]){
+  requireJob(48004468120,THCS_PROVEN_TREE,"push",job,["Verify exact candidate and coverage selection","Build exact current canonical site for browser","Cover all current SGK routes and every practice role on real Chromium"],api);
+  assert(api("actions/jobs/"+job).name.endsWith("G"+grade),"Wrong coverage shard");
+ }
+ // Real THCS six-chapter browser proof and library/Topic regression.
+ const pilotSteps=["Lock exact pilot scope and prove fail-closed classification","Run source contracts for the affected route owners","Build once and smoke-test affected entry routes"];
+ requireJob(47982548639,"51faa20cfc8136df594ec3ba6875f7ce16126b05","push",147195065742,pilotSteps,api);
+ requireJob(47984985718,"115ce83719ab084db4c359f9af8d5851fc465cdc","push",147203136623,pilotSteps,api);
+ assert(delta("115ce83719ab084db4c359f9af8d5851fc465cdc","5704ab3070c619b9f40bfee9a4f9031a8aaef626").every(p=>THCS_PROGRESS_DELTA.includes(p)),"unexpected progress delta");
+ assert(delta("5704ab3070c619b9f40bfee9a4f9031a8aaef626",THCS_PROVEN_TREE).every(p=>THCS_PRIOR_QA.includes(p)),"changed product since THCS proof");
+ // The progress hook addition is scoped ONLY to dashboard/skill map; preserve
+ // prior browser coverage of SGK, library and Topics. The new progress and
+ // backup tests must actually run on this PR, not be inferred from an old FAIL.
+ const hook="hooks/topic_markdown_fixes.py",old=git("show","115ce83719ab084db4c359f9af8d5851fc465cdc:"+hook).trimEnd(),next=git("show",head+":"+hook).trimEnd();
+ let i=next.indexOf("def _thcs_progress_index():"),j=next.indexOf("def on_post_page",i);
+ assert(i>=0&&j>i);const without=next.slice(0,i)+next.slice(j);
+ i=without.indexOf('    if src in ("tien-do-hoc-tap/index.md","ban-do-ky-nang/index.md")');j=without.indexOf("    match=re.fullmatch",i);
+ assert(i>=0&&j>i);assert.equal(without.slice(0,i)+without.slice(j),old,"non-progress hook changed");
+ const browser="scripts/test-math-learner-nav-library-r2-browser.py",oldBrowser=git("show","115ce83719ab084db4c359f9af8d5851fc465cdc:"+browser).trimEnd(),newBrowser=git("show",head+":"+browser).trimEnd();
+ i=newBrowser.indexOf('if "--thcs-journey" in sys.argv:');j=newBrowser.indexOf('if "--sgk-g6" in sys.argv:',i);assert(i>=0&&j>i);assert.equal(newBrowser.slice(0,i)+newBrowser.slice(j),oldBrowser);
+ console.log("PASS THCS SGK exact current product/source/browser proof; only routing controls changed; remaining PR checks are mandatory");
+ return true;
+}
+function proveTopicPrior(api,wave){
+ const job={rw1:147218918196,rw2:147218918494}[wave];assert(job,"No prior PASS for requested Topic shard");
+ requireJob(47989768471,"6e867d1cd2f1c0471f2b876e04befc2b04674633","pull_request",job,["Exact source and protected scope gate","Strict build (not full-site browser audit)","Published Topic navigation source preflight","Knowledge outcomes — Markdown/HTML/MathJax, Chromium/WebKit, 390/820/1440"],api,true);
+ console.log("PASS exact prior Topic shard "+wave+"; product inputs unchanged, binding fix is separately tested by the remaining shard");
+}
+function proveThcsPr(git,api,base,head="HEAD"){
+ const sha=git("rev-parse",head).trim(),prs=api("commits/"+sha+"/pulls").filter(p=>p.merged_at&&p.merge_commit_sha===sha&&p.base.ref==="main"&&p.base.sha===base&&p.head.repo.full_name===process.env.GITHUB_REPOSITORY);
+ assert.equal(prs.length,1,"Expected one merged same-repository PR with exact base");const p=prs[0],prHead=p.head.sha;
+ assert.equal(git("rev-parse",prHead+"^{tree}").trim(),git("rev-parse",sha+"^{tree}").trim(),"Production tree differs from checked PR");
+ assert.equal(git("merge-base",base,prHead).trim(),base);
+ const all=api("actions/runs?head_sha="+prHead+"&event=pull_request&per_page=100");assert(all.total_count<=100,"Incomplete run list");
+ const latest=new Map();for(const r of all.workflow_runs.filter(r=>r.head_sha===prHead&&r.event==="pull_request").sort((a,b)=>b.id-a.id))if(!latest.has(r.name))latest.set(r.name,r);
+ const required=["Roadmap PR Quality","THPT R4 MkDocs Preview QA (no deploy)","THPT Topic Knowledge shared math and tab QA (no deploy)","THPT SGK 79 single active learner source (no deploy)","THPT One Standard Governance QA (no release)","THPT Shared Bank Topic Intake (no deploy)","THPT Topic V2 Intake and Source-Scope QA (no deploy)","THPT Safe Main Push Deploy Scope QA (no deploy)","G Learning branding QA","Scoped SGK Lesson Release QA (no deploy)","Skill assessment pilot QA","Math Lab 25 RELEASE intake QA (NO DEPLOY)","THPT Topic01 source-locked release QA (NO DEPLOY)","SGK Golden First Paint QA (no deploy)"];
+ for(const name of required)assert(latest.get(name)?.status==="completed"&&latest.get(name)?.conclusion==="success","Required exact PR workflow missing or failed: "+name);
+ for(const r of latest.values())assert(r.status==="completed"&&r.conclusion==="success",r.name);
+ const requireSteps=(workflow,jobName,steps)=>{const r=latest.get(workflow),data=api("actions/runs/"+r.id+"/jobs?per_page=100");assert(data.total_count<=100);const j=data.jobs.find(j=>j.name===jobName);assert(j?.conclusion==="success",jobName);for(const name of steps)assert(j.steps.some(s=>s.name===name&&s.conclusion==="success"),"Mandatory PR step missing "+name)};
+ requireSteps("Roadmap PR Quality","Classify PR and validate authoring/manifest integrity",["Enforce V2 source-locked handoff for newly added READY manifests","Decide whether expensive all-site Roadmap QA is actually relevant"]);
+ requireSteps("Roadmap PR Quality","verify",["Select verified current THCS SGK release","Verify THCS current source and route contract","Actual THCS progress and backup protection"]);
+ requireSteps("THPT R4 MkDocs Preview QA (no deploy)","Build R4 preview without deployment",["Select verified current THCS SGK release","Verify current canonical publication artifact"]);
+ for(const wave of ["rw1","rw2","tail"])requireSteps("THPT Topic Knowledge shared math and tab QA (no deploy)","topic-rw1 ("+wave+")",["Select verified current THCS SGK release",wave==="tail"?"Knowledge outcomes — Markdown/HTML/MathJax, Chromium/WebKit, 390/820/1440":"Reuse actual successful Topic shard"]);
+ console.log("PASS exact merged PR tree, actual required workflows and current gate steps");
+}
+function thcsReleaseSelfTest(){
+ const rows=["A\tprototypes/thcs/content-drafts/THCS_G6_CHI_B01_CANONICAL.md","A\tprototypes/thpt/release-queue/ready/G6-SGK-CHI-B01-B07.md","M\tdocs/assets/javascripts/learner-evidence-v1.js"];
+ assert(thcsReleaseScope(rows));assert(!thcsReleaseScope(rows,true));assert(!thcsReleaseScope(rows.slice(2)));
+ for(const p of ["docs/assets/data/assessment/private.json","docs/assets/javascripts/firebase-gemini-v1.js","mkdocs.yml","docs/thpt-preview/sgk/chuong-i/bai-1.md","unknown"])assert(!thcsReleaseScope([...rows,"M\t"+p]));
+ assert(!thcsReleaseScope([...rows,"D\t"+rows[0].split("\t")[1]]));assert(!thcsReleaseScope([...rows,rows[0]]));
+ const a={head_sha:"a".repeat(40),event:"push",status:"completed",conclusion:"success"},j={run_id:1,status:"completed",conclusion:"success",steps:[{name:"required",status:"completed",conclusion:"success"}]};
+ const api=(r)=>r.includes("/runs/")?a:j;
+ requireJob(1,a.head_sha,"push",2,["required"],api);
+ for(const state of ["skipped","failure","cancelled"]){assert.throws(()=>requireJob(1,a.head_sha,"push",2,["required"],r=>r.includes("/runs/")?a:{...j,steps:[{...j.steps[0],conclusion:state}]}))}
+ assert.throws(()=>requireJob(1,"b".repeat(40),"push",2,["required"],api));
+ console.log("PASS THCS release scope and exact evidence negative fixtures");
+}
+
+module.exports={provePublishedSource,isPublishedInput,PUBLISHED_SOURCE,thcsReleaseScope,thcsReuseProof,requireJob};
 if(require.main===module){
-if(process.argv.includes("--self-test-published-source"))publishedSourceSelfTest();
+if(process.argv.includes("--self-test-thcs-release"))thcsReleaseSelfTest();
+else if(process.argv.includes("--thcs-release-plan")||process.argv.includes("--thcs-prove-pr")||process.argv.includes("--thcs-topic-prior")){
+ const cp=require("node:child_process"),git=(...a)=>cp.execFileSync("git",a,{cwd:root,encoding:"utf8",maxBuffer:32*1024*1024});
+ const api=p=>JSON.parse(cp.execFileSync("gh",["api","repos/"+process.env.GITHUB_REPOSITORY+"/"+p],{encoding:"utf8",maxBuffer:16*1024*1024}));
+ if(process.argv.includes("--thcs-release-plan")){
+  const verified=thcsReuseProof(git,api,process.env.BASE_SHA,"HEAD",process.env.GITHUB_EVENT_NAME==="workflow_dispatch");
+  if(process.env.GITHUB_OUTPUT)fs.appendFileSync(process.env.GITHUB_OUTPUT,"verified="+verified+"\n");
+  console.log("THCS_RELEASE_PLAN "+JSON.stringify({verified}));
+ }else{
+  assert(thcsReuseProof(git,api,process.env.BASE_SHA),"Current product proof unavailable");
+  if(process.argv.includes("--thcs-topic-prior"))proveTopicPrior(api,process.argv.at(-1));
+  else proveThcsPr(git,api,process.env.BASE_SHA);
+ }
+}
+else if(process.argv.includes("--self-test-published-source"))publishedSourceSelfTest();
 else if(process.argv.includes("--published-source")){
  const git=(...args)=>require("node:child_process").execFileSync("git",args,{cwd:root,encoding:"utf8",maxBuffer:16*1024*1024});
  console.log("PASS PUBLISHED_SOURCE_CUSTODY "+JSON.stringify(provePublishedSource(git)));

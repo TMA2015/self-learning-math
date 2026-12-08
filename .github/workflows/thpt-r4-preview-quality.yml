@@ -37,6 +37,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
 
 # New commits supersede obsolete preview runs on the SAME pull request only.
 # Never cancel checks belonging to another PR or to a published main commit.
@@ -97,24 +98,51 @@ jobs:
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - name: Install MkDocs Material
         run: python -m pip install 'mkdocs-material>=9,<10'
+      - name: Select verified current THCS SGK release
+        id: current
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || 'origin/main' }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          node scripts/test-thpt-q18-release-test-router.cjs --self-test-thcs-release
+          node scripts/test-thpt-q18-release-test-router.cjs --thcs-release-plan
+      - name: Verify current canonical publication artifact
+        if: steps.current.outputs.verified == 'true'
+        run: |
+          set -euo pipefail
+          node scripts/test-thpt-q18-release-test-router.cjs --published-source
+          node scripts/test-thpt-sgk-79-current-source.cjs
+          node scripts/test-thpt-knowledge-model-v3.cjs --require-grade=10 --require-grade=11 --require-grade=12
+          node scripts/test-thpt-topic-knowledge-tabs-v3.cjs
+          node scripts/qa-thpt-exercise-release.cjs generate "$RUNNER_TEMP/current-product"
+          node scripts/qa-thpt-exercise-release.cjs build "$RUNNER_TEMP/current-product"
+          node scripts/guard-w9-candidate-publication-r1.js --release-check
+          test ! -e site/assets/javascripts/thpt-protected-readiness-v1.js
+          test ! -e site/assets/javascripts/thpt-formative-exposure-v1.js
       - name: Check Model B 4-tab learner Knowledge source and negative layout fixtures
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: |
           node --check scripts/test-thpt-knowledge-model-v3.cjs
           node scripts/test-thpt-knowledge-model-v3.cjs --self-test
           node scripts/test-thpt-knowledge-model-v3.cjs
       - name: Topic 3-page navigation, horizontal Knowledge tabs and negative UX fixtures
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: |
           node --check scripts/test-thpt-topic-knowledge-tabs-v3.cjs
           node scripts/test-thpt-topic-knowledge-tabs-v3.cjs --self-test
           node scripts/test-thpt-topic-knowledge-tabs-v3.cjs
       - name: Check concise THPT Knowledge titles and protected route scope
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: python scripts/test_thpt_knowledge_short_labels.py
       - name: Validate scoped THPT JavaScript syntax
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: |
           node --check docs/assets/javascripts/thpt-g11-chv-b15-b17-source-locked-formative-r03.js
           node --check scripts/test-thpt-g11-chv-release-integration.cjs
@@ -175,6 +203,7 @@ jobs:
           node --check scripts/test-thpt-g12-exp01-exp02-release-source.cjs
           node --check scripts/test-thpt-g12-exp01-exp02-release-browser.cjs
       - name: Validate updated interactive THPT browser test syntax
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: |
           node --check scripts/test-thpt-interactive-compact-browser.cjs
           node --check scripts/test-thpt-formative-actions-ui-browser.cjs
@@ -188,137 +217,189 @@ jobs:
           node --check scripts/test-thpt-g10-chiv-b07-b08-browser-smoke.cjs
           node --check scripts/test-thpt-g10-chiv-b09-b11-browser-smoke.cjs
       - name: Verify future Self-Learning Math rename compatibility (no rename/deploy)
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: |
           node scripts/test-root-program-selector-v1.cjs
           node scripts/test-site-navigation-v1.js
           node scripts/test-self-learning-math-rename-preflight.cjs
           for js in             docs/assets/javascripts/sticky-nav-v1.js             docs/assets/javascripts/anchor-library-v1.js             docs/assets/javascripts/anchor-topic-related-v1.js             docs/assets/javascripts/model-examples-library-v1.js             docs/assets/javascripts/written-exercise-library-v1.js             docs/assets/javascripts/topic25-exam-engine-v1.js             docs/assets/javascripts/route-module-loader-v1.js             docs/assets/javascripts/route-module-loader-v2.js; do node --check "$js"; done
       - name: Guard AP presentation pilot source math and teaching content (no deploy)
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-thpt-academic-presentation-pilot.cjs
       - name: Guard G11 all SGK learner headings, numbering and math UI — existing and future chapters (no deploy)
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-thpt-g11-learner-presentation-source.cjs
       - name: Audit 359 G11 B01–B33 PUBLIC Core/Practice canonical source and math rendering scope
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-thpt-g11-core-practice-math-source.cjs
       - name: Guard G11 SGK pp99–109 original locked academic source and public canonical release
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-thpt-g11-supplement-release-source.cjs
       - name: Guard G12 SGK ChI original Academic/PED SOURCE SHA and 78 PUBLIC canonical learner records
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-thpt-g12-chi-release-source.cjs
       - name: Guard G12 SGK ChII original V2 receipt, 64 PUBLIC canonical, 16 END references and 3 original SVG
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-thpt-g12-chii-release-source.cjs
       - name: Guard G12 ChIII V2 Academic/PED source receipt, 48 canonical and 12 reused END refs
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-thpt-g12-chiii-source-lock.cjs
       - name: Guard G12 sidebar versus SGK overview, published chapter and lesson route parity
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-thpt-g12-overview-sidebar-parity.cjs
       - name: Enforce existing Golden R4 learner UI, no inline bulk questions and AI Tutor/Q16 boundary
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-thpt-golden-ui-release-boundary.cjs
       - name: Guard Golden G12 Core/Practice modal, source math and no Mastery across ChI-IV
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-thpt-g12-golden-modal-source.cjs
       - name: Guard G12 ChIV immutable Academic/PED receipt, 88 source-verbatim items, 6 original PNG and 22 END
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-thpt-g12-chiv-source-lock.cjs
       - name: Guard G12 ChV composite R01 receipt, 96 immutable items, 24 outcome/HELP, 6 PNG, optional O07
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-thpt-g12-chv-source-lock.cjs
       - name: Guard G12 ChVI Academic/PED source, 56 canonical, 5 PNG, private RD1 exclusion and Q16
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-thpt-g12-chvi-release-source.cjs
       - name: Guard G12 SGK EXP01–EXP02 R01 original 40 items, 5 PNG, 10 D6 and client-only Q16
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-thpt-g12-exp01-exp02-release-source.cjs
       - name: Guard G12 SGK Year-end R00 31 original items, six stations/D6, four original PNG and Q16
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: |
           node --check docs/assets/javascripts/thpt-g12-yearend-r00.js
           node scripts/test-thpt-g12-yearend-release-source.cjs
       - name: Guard G11 B01 source-locked Knowledge presentation (no deploy)
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-thpt-g11-b01-ap-parity.cjs
       - name: Guard G10 B03 Knowledge AP source parity (no deploy)
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-thpt-g10-b03-ap-parity.cjs
       - name: Guard AP vector source lock G10 B07/B08/B10 (no deploy)
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-thpt-ap-vector-knowledge-parity.cjs
       - name: Verify Topic/SGK V2 effective normative version and private RD1 compatibility (no deploy)
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-thpt-handoff-gate-v2.cjs --self-test
       - name: Validate THPT academic-to-release checklist (no deploy)
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-thpt-release-queue.cjs
       - name: Check THPT no-account static release contract
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-thpt-static-release.cjs
       - name: Guard one Golden VII chapter overview across all published SGK chapters
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-thpt-chapter-overview-golden-vii.cjs
       - name: Guard G10 SGK example headings and display math source
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-thpt-g10-sgk-display-ui.cjs
       - name: Guard ChVII–VIII scoped public formative bank and reviewed R02 recovery
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: |
           node scripts/test-thpt-g10-chvii-reviewed-stage1.cjs
           node scripts/test-thpt-g10-chviii-reviewed-stage2.cjs
           node scripts/test-thpt-g10-d6-release-integration.cjs
       - name: Guard G10 ChI B01–B02 reviewed canonical, D5/D6 and private-assessment boundary
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-thpt-g10-chi-release-integration.cjs
       - name: Guard G10 ChII original MCQ and D5/D6/Written
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: |
           node scripts/test-thpt-g10-chii-release-integration.cjs
           node scripts/test-thpt-r4-public-formative-interaction.cjs
       - name: Guard G10 ChIII B05/B06 source-locked MCQ and short-answer, D5/D6/Written
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-thpt-g10-chiii-release-integration.cjs
       - name: Guard G10 ChIV B07/B08 source-locked original items, SVG, Written and D6
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-thpt-g10-chiv-b07-b08-release-integration.cjs
       - name: Guard G10 ChIV B09–B11 exact source and canonical uniqueness
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: |
           git fetch --no-tags --depth=1 origin 214a117fb2e17595bad64ddde6e0fa656fee856e # signed B10 R01 runtime baseline
           node scripts/test-thpt-g10-chiv-b09-b11-release-integration.cjs
       - name: Guard G10 ChV B12 R02 academic source, exact SVG, 8 canonical, 2 HELP
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: |
           node --check docs/assets/javascripts/thpt-chv-b12-reviewed-formative-r02.js
           node --check scripts/test-thpt-g10-chv-b12-reviewed-r02-integration.cjs
           node scripts/test-thpt-g10-chv-b12-reviewed-r02-integration.cjs
       - name: Guard G10 ChV B13-B14 source parity · 16 canonical, 2 SVG, 2 Written, 4 D6
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: |
           node --check docs/assets/javascripts/thpt-chv-b13-b14-reviewed-formative-v1.js
           node --check scripts/test-thpt-g10-chv-b13-b14-release-integration.cjs
           node scripts/test-thpt-g10-chv-b13-b14-release-integration.cjs
       - name: Guard G10 ChV FULL R03 exactly 14 reviewed pedagogical outcomes, First Try / D6 and unchanged R01/R02
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-thpt-g10-chv-full-r03-release.cjs
       - name: Guard G10 ChVI FULL R04 19 concept-first, original four S1 lessons, two SVG and 20 Q16 public selfchecks
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-thpt-g10-chvi-full-r04-release.cjs
       - name: Guard G10 ChVIII FULL R02 12 source-verbatim First Try/D6 and unchanged 3 SGK lessons/banks
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: |
           node --check scripts/test-thpt-g10-chviii-full-r02-release.cjs
           node scripts/test-thpt-g10-chviii-full-r02-release.cjs
       - name: Guard G10 ChIX FULL R02 10 source-verbatim PED First Try/D6 and original 2 SGK lessons/banks
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: |
           node --check scripts/test-thpt-g10-chix-full-r02-release.cjs
           node scripts/test-thpt-g10-chix-full-r02-release.cjs
       - name: Guard G10 ChII FULL R03 10 reviewed First Try shared D6 and exact unchanged 14 Q16
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: |
           node --check scripts/test-thpt-g10-chii-full-r03-release.cjs
           node scripts/test-thpt-g10-chii-full-r03-release.cjs
       - name: Guard G10 ChVII FULL R03 23 old +2 transfer pedagogy, 2 Written/D5 and frozen Q16
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: |
           node --check scripts/test-thpt-g10-chvii-full-r03-release.cjs
           node scripts/test-thpt-g10-chvii-full-r03-release.cjs
       - name: Guard G10 ChIV FULL R04 24 source-approved PED +2 transfer, corrected R01 D5 and 21 frozen Q16
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: |
           node --check scripts/test-thpt-g10-chiv-full-r04-release.cjs
           node scripts/test-thpt-g10-chiv-full-r04-release.cjs
       - name: Guard G11 ChI original 16 source-locked items, 2 SVG, Written/Anchor and D6
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-thpt-g11-chi-b01-b02-release-integration.cjs
       - name: Guard G11 ChI B03/B04 additional 26 canonical and D1-D6 source lock
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-thpt-g11-chi-b03-b04-release-integration.cjs
       - name: Guard G11 B03/B04 AP1 section layout preserves source mathematics
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-thpt-g11-chi-ap1-layout-parity.cjs
       - name: Guard G11 ChI PED/AP HOLD and chapter self-check release boundary
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-thpt-g11-chi-ped-release-gates.cjs
       - name: Guard G11 ChII R03 exact source, canonical D6 and client-only Q16 self-check
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-thpt-g11-chii-release-integration.cjs
       - name: Guard G11 ChIII R03 exact source, original SVG and Q16 public-only selfcheck
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-thpt-g11-chiii-release-integration.cjs
       - name: Guard G11 ChIV R03 exact source, original SVG and public-only Q16
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-thpt-g11-chiv-release-integration.cjs
       - name: Guard G11 ChV R03 exact original source, SVG and Q16 public-only refs
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-thpt-g11-chv-release-integration.cjs
       - name: Guard G11 ChVI R01 exact original source, SVG and public Q16 refs
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-thpt-g11-chvi-release-integration.cjs
       - name: Guard G11 ChVII R01 exact original source, SVG and Q16 public refs
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-thpt-g11-chvii-release-integration.cjs
       - name: Guard G11 ChVIII R00 exact original source, SVG and Q16 public refs
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-thpt-g11-chviii-release-integration.cjs
       - name: Guard G11 ChIX R00 exact source, five SVG, canonical bank and voluntary Q16
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-thpt-g11-chix-release-integration.cjs
       - name: Guard owner P2 SGK UI-only source parity, 79 lessons, G11 math and supplement
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: |
           node --check docs/assets/javascripts/thpt-sgk-lesson-nav-v1.js
           node --check docs/assets/javascripts/thpt-g11-reviewed-selfcheck-v1.js
@@ -327,10 +408,12 @@ jobs:
           node --check scripts/test-thpt-sgk-selfcheck-p2-browser.cjs
           node scripts/test-thpt-sgk-owner-p2-ui-source.cjs
       - name: Guard G10 ChIX source-locked public formative and reviewed D5/D6
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: |
           node scripts/test-thpt-g10-chix-reviewed-stage3.cjs
           node scripts/test-thpt-g10-chix-release-integration.cjs
       - name: Guard Chapter VI academic-snapshot scope and shared canonical items
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: |
           node scripts/test-thpt-chvi-review-receipt.cjs
           node scripts/test-thpt-chvi-reviewed-formative.cjs
@@ -340,6 +423,7 @@ jobs:
           node scripts/test-thpt-shared-item-placement.cjs
           node scripts/test-floating-ai-tutor-v1.js
       - name: Validate local preview PowerShell script syntax
+        if: ${{ steps.current.outputs.verified != 'true' }}
         shell: pwsh
         run: |
           $tokens = $null
@@ -352,8 +436,10 @@ jobs:
           Write-Host "PASS: PowerShell LAN preview runner parses"
 
       - name: Build alternate THPT preview config (never main config)
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: mkdocs build -f mkdocs.thpt-preview.yml --clean
       - name: Verify R4 preview pages and assets exist
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: |
           test -f site-thpt-preview/thpt-preview/index.html
           test -f site-thpt-preview/thpt-preview/home/index.html
@@ -376,6 +462,7 @@ jobs:
           echo 'PASS: THPT R4 MkDocs preview paths built. No deployment, academic approval or browser QA implied.'
 
       - name: Build and verify one-site THCS + THPT candidate (never deploy)
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: |
           mkdocs build --strict
           node scripts/assemble-thpt-site.cjs
@@ -395,8 +482,10 @@ jobs:
           node scripts/test-thpt-g11-chi-b01-b02-release-integration.cjs --built
           node scripts/test-thpt-chvi-student-notes.cjs --built
       - name: Guard G11 ChI protected RD1 exclusion in both built clients
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-thpt-g11-chi-public-private-boundary.cjs
       - name: Verify combined build has no backend
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: |
           test -f site/index.html
           test -f site/thcs/index.html
@@ -405,122 +494,176 @@ jobs:
           test ! -e site/assets/javascripts/thpt-protected-readiness-v1.js
           test ! -e site/assets/javascripts/thpt-formative-exposure-v1.js
       - name: Install isolated Chromium test dependency
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: |
           npm install --no-save playwright@1.56.1
           npx playwright install chromium
       - name: Issue 662 QA-only self-check · Final Submit / formats / no evidence writes
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-thpt-self-check-qa-browser.cjs
       - name: G10 9-chapter RD1 source and route integrity · 141 canonical
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-thpt-g10-reviewed-selfcheck-data.cjs
       - name: G10 9-chapter source-locked Final Submit · phone/tablet/desktop
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-thpt-g10-reviewed-selfcheck-browser.cjs
       - name: G11 ChI R03 source-locked Final Submit · 20 Written / three viewports
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: |
           node --check docs/assets/javascripts/thpt-g11-reviewed-selfcheck-v1.js
           node --check scripts/test-thpt-g11-chi-selfcheck-browser.cjs
           node scripts/test-thpt-g11-chi-selfcheck-browser.cjs
       - name: Browser smoke test · desktop / iPhone / iPad simulation
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: |
           python -m http.server 8765 --directory site > /tmp/thpt-r4-combined-http.log 2>&1 &
           sleep 2
           node scripts/test-thpt-r4-preview-browser.js
       - name: G10 all 9 chapters Core and Self-check math · 390 / 820 / 1440 · no Q16 leak
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-thpt-g10-all9-math-presentation-browser.cjs
       - name: Shared AI Tutor launcher G10/G11/G12 · 390 / 820 / 1440 · no Q16 leak
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-floating-ai-thpt-route-browser.cjs
       - name: Chapter overview Golden VII cards · phone tablet desktop browser QA
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-thpt-chapter-overview-golden-vii-browser.cjs
       - name: SGK and Chuyên đề search QA · class/chapter/lesson · mobile / iPad / desktop
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-thpt-r4-search-browser.cjs
       - name: THPT desktop contextual sidebar · SGK and Topic lesson / summary · phone untouched
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-thpt-r4-sidebar-context-browser.cjs
       - name: Integrated PR651/652 question-first compact and interactive browser QA
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: |
           node scripts/test-thpt-formative-actions-ui-browser.cjs
           node scripts/test-thpt-interactive-compact-browser.cjs
       - name: ChVI D6 Academic PASS source lock and formative modal QA · desktop/mobile emulation
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-thpt-chvi-d6-browser-smoke.cjs
       - name: ChI B01/B02 original canonical/D6/D5 browser QA · mobile / iPad / desktop
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-thpt-g10-chi-browser-smoke.cjs
       - name: ChII B03/B04 browser QA mobile / iPad / desktop
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-thpt-g10-chii-browser-smoke.cjs
       - name: ChIII B05/B06 browser QA mobile / iPad / desktop
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-thpt-g10-chiii-browser-smoke.cjs
       - name: ChIV B07/B08 browser QA mobile / iPad / desktop
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-thpt-g10-chiv-b07-b08-browser-smoke.cjs
       - name: ChIV B09/B10/B11 browser QA mobile / iPad / desktop
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-thpt-g10-chiv-b09-b11-browser-smoke.cjs
       - name: G10 ChV B12 R02 reviewed SVG and canonical browser QA · 390 820 1440
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-thpt-g10-chv-b12-reviewed-r02-browser.cjs
       - name: G10 ChV B13/B14 reviewed browser QA · 390 820 1440
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-thpt-g10-chv-b13-b14-browser-smoke.cjs
       - name: G10 ChV FULL R03 14 source-locked First Try and original Golden/Q16 browser · 390 820 1440
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-thpt-g10-chv-full-r03-browser.cjs
       - name: G10 ChVI FULL R04 19 First Try 2 SVG 2 new Written post-Final browser · 390 820 1440
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-thpt-g10-chvi-full-r04-browser.cjs
       - name: G10 ChVIII FULL R02 12 Golden First Try/D6 and 14 Q16 original · 390 820 1440
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-thpt-g10-chviii-full-r02-browser.cjs
       - name: G10 ChIX FULL R02 10 canonical First Try/D6 and original 6 Q16 · 390 820 1440
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-thpt-g10-chix-full-r02-browser.cjs
       - name: G10 ChII FULL R03 10 First Try share four D6 and original 14 Q16 · 390 820 1440
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-thpt-g10-chii-full-r03-browser.cjs
       - name: G10 ChVII FULL R03 25 First Try, 2 D5/Written, original 22 Q16 · 390 820 1440
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-thpt-g10-chvii-full-r03-browser.cjs
       - name: G10 ChIV FULL R04 26 First Try, 2 corrected R01 D5, 2 new Written/21 Q16 · 390 820 1440
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-thpt-g10-chiv-full-r04-browser.cjs
       - name: G11 ChI B01/B02 browser QA mobile / tablet / desktop
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-thpt-g11-chi-b01-b02-browser-smoke.cjs
       - name: G11 ChI B03/B04 reviewed browser QA · mobile tablet desktop
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-thpt-g11-chi-b03-b04-browser-smoke.cjs
       - name: G11 ChII B05–B07 learner AP browser QA · 390 820 1440
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-thpt-g11-chii-browser-smoke.cjs
       - name: G11 ChIII B08–B09 learner browser AP QA · 390 820 1440
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-thpt-g11-chiii-browser-smoke.cjs
       - name: G11 ChIV B10–B14 browser learner AP QA · 390 820 1440
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-thpt-g11-chiv-browser-smoke.cjs
       - name: G11 ChV B15–B17 browser learner AP QA · 390 820 1440
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-thpt-g11-chv-browser-smoke.cjs
       - name: G11 ChVI B18–B21 browser learner AP QA · 390 820 1440
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-thpt-g11-chvi-browser-smoke.cjs
       - name: G11 ChVII B22–B27 browser learner AP QA · 390 820 1440
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-thpt-g11-chvii-browser-smoke.cjs
       - name: G11 ChVIII B28–B30 browser learner AP QA · 390 820 1440
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-thpt-g11-chviii-browser-smoke.cjs
       - name: G11 ChIX B31–B33 browser learner AP / Final Submit · 390 820 1440
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-thpt-g11-chix-browser-smoke.cjs
       - name: Audit every G11 Core/Practice PUBLIC question math · 390 / 820 / 1440
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-thpt-g11-core-practice-math-browser.cjs
       - name: G11 SGK pp99–109 E01/E02 year-end AP and Q16 browser · 390 / 820 / 1440
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-thpt-g11-supplement-release-browser.cjs
       - name: G12 SGK ChI B01–B05 and Final Submit AP/Q16 browser · 390 / 820 / 1440
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-thpt-g12-chi-release-browser.cjs
       - name: G12 SGK ChII B06–B08 and reused 16-item Final Submit AP/Q16 browser · 390 / 820 / 1440
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-thpt-g12-chii-release-browser.cjs
       - name: G12 SGK ChIII B09–B10, 48 PUBLIC and Q16 12-item Final Submit · 390 / 820 / 1440
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-thpt-g12-chiii-release-browser.cjs
       - name: G12 SGK ChIV B11–B13 Golden and Q16 22-item Final Submit · 390 / 820 / 1440
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-thpt-g12-chiv-release-browser.cjs
       - name: G12 SGK ChV B14–B17 Golden, optional post-B17, Q16 23+1 Final Submit · 390 / 820 / 1440
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-thpt-g12-chv-release-browser.cjs
       - name: G12 SGK ChVI B18–B19 Golden, 56 canonical, 14 D6, 14 Q16 END · 390 / 820 / 1440
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-thpt-g12-chvi-release-browser.cjs
       - name: Owner P2 SGK 79 knowledge lesson unified navigation · 390 / 820 / 1440
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-thpt-sgk-lesson-nav-p2-browser.cjs
       - name: Owner P2 SGK 24 chapter self-check math & Q16 screenshot sweep · 390 / 820 / 1440
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-thpt-sgk-selfcheck-p2-browser.cjs
       - name: G12 SGK experiential R01 two lesson pages, Golden one-question modal, 10 END Q16 · 390 / 820 / 1440
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-thpt-g12-exp01-exp02-release-browser.cjs
       - name: G12 SGK year-end R00 six stations, 31 public MCQ/Written and guarded Final Submit · 390 / 820 / 1440
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-thpt-g12-yearend-release-browser.cjs
       - name: Academic Presentation QA pilot · MathJax overflow / 390 820 1440
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-thpt-academic-presentation-browser.cjs
       - name: Academic Presentation QA G10 B03 · 390 820 1440
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-thpt-g10-b03-ap-browser.cjs
       - name: Academic Presentation QA G10 vectors · 390 820 1440
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-thpt-ap-vector-knowledge-browser.cjs
       - name: ChIX reviewed D5/D6 browser smoke · mobile / iPad / desktop
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-thpt-g10-chix-browser-smoke.cjs
       - name: Emulate old and new GitHub Pages paths, without renaming the repo
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: |
           mkdir -p rename-path-smoke
           ln -s ../site rename-path-smoke/roadmap-toan-thcs

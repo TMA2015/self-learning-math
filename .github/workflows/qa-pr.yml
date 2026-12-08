@@ -11,6 +11,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
 
 # Cancel superseded checks on the same PR; each final PR head still receives full QA.
 concurrency:
@@ -113,60 +114,143 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: '3.x'
       - name: Install MkDocs
         run: pip install mkdocs-material
+      - name: Select verified current THCS SGK release
+        id: current
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || 'origin/main' }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          node scripts/test-thpt-q18-release-test-router.cjs --self-test-thcs-release
+          node scripts/test-thpt-q18-release-test-router.cjs --thcs-release-plan
+      - name: Verify THCS current source and route contract
+        if: steps.current.outputs.verified == 'true'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || 'origin/main' }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set -euo pipefail
+          node scripts/test-math-actions-isolation-r1.js
+          node scripts/test-thpt-release-queue.cjs
+          node scripts/test-thpt-handoff-gate-v2.cjs
+          python check_roadmap_dependencies.py
+          node scripts/test-release-readiness-r1.js
+          node scripts/test-home-style-v1.js
+          node scripts/test-class-learning-entry.js
+          node scripts/test-site-navigation-v1.js
+          node scripts/test-root-program-selector-v1.cjs
+          node scripts/test-math-learner-nav-library-r2.js
+          node scripts/test-written-anchor-discovery-r1.js
+          node scripts/test-written-exercise-library-v1.js
+          node scripts/test-math-progress-backup-v1.js
+          node scripts/test-floating-ai-tutor-v1.js
+          node scripts/test-thpt-golden-shared-runtime.cjs
+          mkdocs build --strict
+          python - <<'PY'
+          import importlib.util,pathlib
+          spec=importlib.util.spec_from_file_location("projection","scripts/build-thpt-shared-exercise-projection.py")
+          m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
+          profiles=m.thcs_sgk_ready_profiles()
+          assert profiles==m.thcs_sgk_profiles()==m.thcs_sgk_active_profiles()
+          assert len(profiles)==39 and sum(len(p["lessons"]) for p in profiles)==151
+          routes=[]
+          for p in profiles:
+              base=pathlib.Path("site/hoc-theo-lop")/f'lop-{p["grade"]}'/f'chuong-{p["roman"]}'
+              routes.extend([base/"index.html",*[base/f"bai-{n}"/"index.html" for n in p["lessons"]],*[base/part/"index.html" for part in ("luyen-tap","tu-luan","tu-kiem-tra-chuong")]])
+          assert len(routes)==len(set(routes))==307 and all(p.is_file() for p in routes)
+          print("PASS THCS 39 chapters /151 lessons /307 actual routes")
+          PY
+      - name: Actual THCS progress and backup protection
+        if: steps.current.outputs.verified == 'true'
+        run: |
+          set -euo pipefail
+          python -m pip install playwright==1.56.0
+          python -m http.server 8765 --bind 127.0.0.1 --directory site >/tmp/thcs-release-http.log 2>&1 &
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:8765/ >/dev/null && break; sleep 1; done
+          curl -fsS http://127.0.0.1:8765/ >/dev/null
+          python scripts/test-math-learner-nav-library-r2-browser.py --thcs-journey
+          python scripts/test-math-progress-backup-v1-browser.py
+          node scripts/guard-w9-candidate-publication-r1.js --release-check
       - name: Validate THPT academic-to-release checklist
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-thpt-release-queue.cjs
       - name: Validate Math-only GitHub Actions isolation
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-math-actions-isolation-r1.js
       - name: Validate curriculum dependencies
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: python check_roadmap_dependencies.py
       - name: Guard G11 student-facing numbering and THPT math presentation (owner 03/11)
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-thpt-g11-learner-presentation-source.cjs
       - name: Audit G11 B01–B33 reviewed PUBLIC Core/Practice math source and modal formatting
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-thpt-g11-core-practice-math-source.cjs
       - name: Guard G11 SGK pp99–109 immutable handoff and 68 PUBLIC canonical items
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-thpt-g11-supplement-release-source.cjs
       - name: Guard G12 SGK experiential V2 source, 40 canonical, 5 original PNG and 10 Q16 END
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-thpt-g12-exp01-exp02-release-source.cjs
       - name: Guard G12 SGK ChI source/receipt/78 PUBLIC canonical and original SVG provenance
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-thpt-g12-chi-release-source.cjs
       - name: Guard G12 SGK ChII V2 SOURCE SHA, 64 canonical, 16 public END and original 3 SVG
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-thpt-g12-chii-release-source.cjs
       - name: Guard G12 ChVI source/receipt SHA, 56 public canonical and private RD1 Q16 boundary
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-thpt-g12-chvi-release-source.cjs
       - name: Validate KNTT Coverage Matrix 6-9
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-kntt-coverage-matrix-6-9-v1.js
       - name: Audit live KNTT lesson D1-D6 source evidence (78 rows, no content changes)
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/audit-post87-kntt-lesson-evidence-r1.js --verify-snapshot
       - name: Validate Grade 6 KNTT reconciliation R1
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-kntt-grade6-reconciliation-r1.js
       - name: Validate Grade 7 KNTT reconciliation R2
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-kntt-grade7-reconciliation-r2.js
       - name: Validate Grade 8 KNTT reconciliation R3
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-kntt-grade8-reconciliation-r3.js
       - name: Validate Grade 9 KNTT reconciliation R4
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-kntt-grade9-reconciliation-r4.js
       - name: Validate Grade 6 KNTT dimension coverage audit v1
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-kntt-dimension-coverage-g6-v1.js
       - name: Validate Grade 6 non-Learn dimension rerank R1
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-kntt-g6-nonlearn-rerank-r1.js
       - name: Validate Grade 6 Written placement R1
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-kntt-g6-written-placement-r1.js
       - name: Validate Grade 6 Written gap priority R1
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-kntt-g6-written-gap-priority-r1.js
       - name: Validate Grade 6 Written Wave 1 R1
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-kntt-g6-written-wave1-r1.js
       - name: Validate Grade 6 Written lesson42 R1
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-kntt-g6-written-bai42-r1.js
       - name: Validate Grade 6 Topic20 exact placement R1
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-kntt-g6-topic20-placement-r1.js
       - name: Validate Grade 6 shared-skill density R1
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-kntt-g6-shared-skill-density-r1.js
       - name: Validate new CĐ23 readiness and CĐ24–25 learning
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: |
           node --check docs/assets/javascripts/topic-workspace-v1.js
           node scripts/test-prob23-ready-001.js
@@ -183,11 +267,13 @@ jobs:
           node scripts/test-prob23-layer-001.js
           node scripts/test-learning-card-micro-practice.js docs/assets/data/curriculum/topic23-learning-workspace.json docs/assets/data/practice/23-xac-suat-micro-v1.json
       - name: Validate study scene interaction
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: |
           node --check docs/assets/javascripts/study-scene-v1.js
           node scripts/test-study-scene-v1.js
           node scripts/test-home-style-v1.js
       - name: Validate tutoring depth and evidence integrity
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: |
           node --check docs/assets/javascripts/tutor-runtime-v1.js
           node --check docs/assets/javascripts/learner-evidence-v1.js
@@ -213,11 +299,13 @@ jobs:
           node scripts/test-floating-ai-tutor-v1.js
           node --check docs/assets/javascripts/written-self-check-v1.js
       - name: Validate grade-six Topic02 Golden pilot
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: |
           node scripts/test-topic02-grade6-golden.js
           node scripts/test-learning-card-micro-practice.js docs/assets/data/curriculum/topic02-learning-workspace.json docs/assets/data/practice/02-so-va-phep-tinh-micro-v1.json
           node scripts/test-learning-card-micro-practice.js docs/assets/data/curriculum/topic03-learning-workspace.json docs/assets/data/practice/03-ti-le-ti-le-thuc-micro-v1.json
       - name: Validate existing learner workflows
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: |
           node scripts/test-sta21-ready-001.js
           node scripts/test-golden-template.js
@@ -241,85 +329,107 @@ jobs:
           node scripts/test-core07-teaching-coverage.js
           node scripts/test-learning-card-micro-practice.js
       - name: Validate canonical evidence Beta v4
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: |
           node --check docs/assets/javascripts/canonical-evidence-pilot-v1.js
           node scripts/test-canonical-evidence-pilot-v1.js
       - name: Validate canonical evidence Beta v5
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: |
           node --check docs/assets/javascripts/canonical-evidence-pilot-v2.js
           node scripts/test-canonical-evidence-pilot-v2.js
       - name: Validate canonical evidence G2 shadow
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: |
           node --check docs/assets/javascripts/canonical-evidence-observer-v2.js
           node --check docs/assets/javascripts/practice-engine-v2.js
           node scripts/test-canonical-evidence-g1.js
           node scripts/test-canonical-evidence-g2.js
       - name: Validate Skill Taxonomy v2 I0 registry
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-skill-taxonomy-v2-registry.js
       - name: Validate Skill Taxonomy v2 I1 topic policies
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-skill-taxonomy-v2-i1-policies.js
       - name: Validate Skill Taxonomy v2 I2 historical canary invariants
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: |
           node --check docs/assets/javascripts/taxonomy-v2-evidence-observer-v1.js
           node --check docs/assets/javascripts/practice-engine-v2.js
           node scripts/test-skill-taxonomy-v2-i2-canary.js
       - name: Validate Skill Taxonomy v2 I3A historical full CT02 shadow
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: |
           node --check docs/assets/javascripts/taxonomy-v2-evidence-observer-v1.js
           node scripts/test-skill-taxonomy-v2-i3a-full-ct02.js
       - name: Validate Skill Taxonomy v2 I3B CT02-CT03 shadow
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: |
           node --check docs/assets/javascripts/taxonomy-v2-evidence-observer-v1.js
           node scripts/test-skill-taxonomy-v2-i3b-ct02-03.js
       - name: Validate Skill Taxonomy v2 I3C CT02-CT04 shadow
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: |
           node --check docs/assets/javascripts/taxonomy-v2-evidence-observer-v1.js
           node scripts/test-skill-taxonomy-v2-i3c-ct02-04.js
       - name: Validate Skill Taxonomy v2 I3D CT02-CT07 shadow
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: |
           node --check docs/assets/javascripts/taxonomy-v2-evidence-observer-v1.js
           node scripts/test-skill-taxonomy-v2-i3d-ct02-07.js
       - name: Validate Skill Taxonomy v2 I3E CT02-CT12 shadow
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: |
           node --check docs/assets/javascripts/taxonomy-v2-evidence-observer-v1.js
           node scripts/test-skill-taxonomy-v2-i3e-ct02-12.js
       - name: Validate Skill Taxonomy v2 I3F CT02-CT20 shadow
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: |
           node --check docs/assets/javascripts/taxonomy-v2-evidence-observer-v1.js
           node scripts/test-skill-taxonomy-v2-i3f-ct02-20.js
       - name: Validate Skill Taxonomy v2 I3G full CT02-CT25 shadow
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: |
           node --check docs/assets/javascripts/taxonomy-v2-evidence-observer-v1.js
           node scripts/test-skill-taxonomy-v2-i3g-ct02-25.js
       - name: Validate Skill Taxonomy v2 I4 owner preview
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: |
           node --check docs/assets/javascripts/skill-map-v2-preview.js
           node scripts/test-skill-map-v2-preview.js
       - name: Validate Skill Taxonomy v2 I6 controlled learner release
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: |
           node scripts/test-skill-map-v2-i6-controlled.js
       - name: Validate Skill Taxonomy v2 I6B public learner release
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: |
           node scripts/test-skill-map-v2-i6b-public.js
       - name: Validate one live Practice counter cutover
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: |
           node --check docs/assets/javascripts/practice-engine-v2.js
           node --check docs/assets/javascripts/skill-map-v2-preview.js
           node scripts/test-math-one-practice-counter-20261019.js
       - name: Validate CT13 lesson accordion hierarchy
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: |
           node scripts/test-topic13-learning-accordion-hierarchy-20261019.js
       - name: Validate read-only Skill Priority R1 owner preview
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: |
           node --check docs/assets/javascripts/skill-priority-preview-r1.js
           node scripts/test-skill-priority-preview-r1.js
       - name: Audit family-use release readiness R1 (no learner mutation)
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-release-readiness-r1.js
       - name: Validate assets and practice
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: |
           python check_svg_integrity.py
           python audit_practice_quality.py
       - name: Validate navigation and library cards
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: |
           node --check docs/assets/javascripts/sticky-nav-v1.js
           node scripts/test-site-navigation-v1.js
@@ -375,34 +485,44 @@ jobs:
           node scripts/test-math-ct07-p1-domain-release-r1.js
           node scripts/test-math-w3a-wr-verdict-gate-r1.js
       - name: Validate CT08 Academic Depth P1-A
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: |
           node --check docs/assets/javascripts/topic-workspace-v1.js
           node scripts/test-topic08-academic-depth-p1a.js
       - name: Validate CT09 Academic Depth P1-A
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-topic09-academic-depth-p1a.js
       - name: Validate CT09 Academic Depth P1-C1
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: |
           node --check docs/assets/javascripts/practice-engine-v2.js
           node scripts/test-topic09-p1c1-variant-groups.js
       - name: Validate CT09 Academic Depth P1-C2
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: |
           node --check docs/assets/javascripts/taxonomy-v2-evidence-observer-v1.js
           node scripts/test-topic09-p1c2-integration.js
       - name: Validate Topic 22 shared workspace alignment
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-topic22-workspace-alignment.js
       - name: Validate official Hanoi exam-frequency seed R1
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-exam-frequency-hanoi-seed-r1.js
 
       - name: Validate Practice Implementation Wave 1 candidate
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-practice-implementation-wave1-r1.js
 
       - name: Validate practice coverage priority R1 review
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-practice-coverage-priority-r1.js
 
       - name: Validate Written implementation Wave 1 R1
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-written-implementation-wave1-r1.js
 
       - name: Validate W9 source-preserving reviewed Written and NUM-ABS candidate
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: |
           node --check docs/assets/javascripts/written-exercise-library-v1.js
           node scripts/test-w9-reviewed-written-numabs-candidate-r1.js
@@ -410,52 +530,67 @@ jobs:
           node scripts/guard-w9-candidate-publication-r1.js --deploy
 
       - name: Validate Written coverage priority R1 review
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-written-coverage-priority-r1.js
 
       - name: Validate Written coverage post-Wave1 reconciliation R1
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-written-coverage-post-wave1-r1.js
 
       - name: Validate Readiness coverage audit R1
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/build-readiness-coverage-audit-r1.js
 
       - name: Validate Readiness coverage priority R1 review
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-readiness-coverage-priority-r1.js
 
       - name: Validate Readiness implementation Wave 1 R1
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-readiness-implementation-wave1-r1.js
 
       - name: Validate Readiness coverage post-Wave1 reconciliation R1
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-readiness-coverage-post-wave1-r1.js
 
       - name: Validate Skill Priority Matrix R1 review prep
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-skill-priority-matrix-r1.js
 
       - name: Validate priority coverage reconciliation R1
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-priority-coverage-reconciliation-r1.js
 
       - name: Validate Written coverage audit R1
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/build-written-coverage-audit-r1.js /tmp/written-coverage-audit-r1.json
 
       - name: Validate whole-project practice coverage audit R1
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/build-practice-coverage-audit-r1.js /tmp/practice-coverage-audit-r1.json
 
       - name: Validate learner-focused skill metadata
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-learner-focus-skill-metadata.js
       - name: Validate local Math dashboard and backup contract
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: |
           node --check docs/assets/javascripts/local-progress-backup-v1.js
           node --check docs/assets/javascripts/local-progress-backup-ui-v1.js
           node --check docs/assets/javascripts/math-progress-dashboard-v1.js
           node scripts/test-math-progress-backup-v1.js
       - name: Validate unified evidence projection R1 (read-only)
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: |
           node --check scripts/prototypes/math-unified-evidence-projection-r1.js
           node scripts/test-math-unified-evidence-projection-r1.js
       - name: Validate canonical v2 shadow counter R1 (no learner writes)
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: |
           node --check scripts/prototypes/math-unified-counter-v2-shadow-r1.js
           node scripts/test-math-unified-counter-v2-shadow-r1.js
       - name: Validate Phase4 v2 event storage canary R3 (test-only)
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: |
           node --check scripts/prototypes/math-v2-event-store-canary-r1.js
           node scripts/test-math-v2-event-store-canary-r1.js
@@ -525,8 +660,10 @@ jobs:
           node scripts/test-math-v2-r34-notebooklm-verdict-reconciliation.js
           node --check scripts/prototypes/math-v2-real-journal-bridge-r7.js
       - name: Validate CĐ25 display math source
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-topic25-math-render.js
       - name: Validate CĐ25 student journey
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: |
           node --check docs/assets/javascripts/topic-workspace-v1.js
           node --check docs/assets/javascripts/practice-auto-loader.js
@@ -534,25 +671,33 @@ jobs:
           node scripts/test-topic25-student-journey.js
           node scripts/test-topic25-paper-exam-v1.js
       - name: Validate SHA-locked Math Knowledge original Markdown
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-math-knowledge-r17-original-source-integrity.js
       - name: Build strict static site
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: mkdocs build --strict
       - name: Validate all 25 knowledge source and image receipts
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-math-knowledge-all-25-source-integrity-r14.js
 
       - name: Validate native Knowledge previews (math, visuals, real asset links)
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-math-knowledge-native-render-r3.js
       - name: Validate Entrance10 exact practice and Written links (R20)
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-math-knowledge-entrance10-r20.js
 
       - name: Validate CĐ25 built display math
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: node scripts/test-topic25-math-render.js --built
       - name: Validate built topic navigation
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: |
           python scripts/test-topic-roadmap-navigation.py --built
           node scripts/test-thpt-chvi-math-block-render.cjs --built
           node scripts/test-thpt-chvi-student-notes.cjs --built
       - name: Browser interaction QA and visual previews
+        if: ${{ steps.current.outputs.verified != 'true' }}
         run: |
           python -m pip install playwright
           mkdir -p previews
