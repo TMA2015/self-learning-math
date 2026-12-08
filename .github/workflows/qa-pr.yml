@@ -644,184 +644,45 @@ jobs:
   # Shadow proof for a reusable local UI scope. This does not activate a new
   # release classifier, modify required PR checks or authorize a main push.
   local-ui-pilot:
-    name: Local route UI pilot (no deploy)
-    if: github.event_name == 'push' && (startsWith(github.ref, 'refs/heads/pilot/ui/') || startsWith(github.ref, 'refs/heads/pilot/sgk/'))
+    name: Local route UI pilot (no deploy) — canonical current SGK coverage G${{ matrix.grade }}
+    if: github.event_name == 'push' && github.ref == 'refs/heads/pilot/sgk/g6-chi-preview'
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        grade: [10, 11, 12]
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
           persist-credentials: false
-      - name: Lock exact pilot scope and prove fail-closed classification
-        run: |
-          set -euo pipefail
-          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-          base="$(git merge-base origin/main HEAD)"
-          test "$base" = "$(git rev-parse origin/main)"
-          git diff --no-renames --name-status "$base" HEAD > "$RUNNER_TEMP/ui-status.txt"
-          test -s "$RUNNER_TEMP/ui-status.txt"
-          cut -f2 "$RUNNER_TEMP/ui-status.txt" > "$RUNNER_TEMP/ui-paths.txt"
-          node scripts/test-thpt-release-impact.cjs --self-test-local-ui
-          if [[ "$GITHUB_REF" == refs/heads/pilot/sgk/* ]]; then
-            # Isolated product preview only. Production must still use FULL
-            # for the protected writer/shared runtime changes; no PR/deploy gate is relaxed.
-            node - "$RUNNER_TEMP/ui-status.txt" "$base" <<'NODE'
-          const fs=require("fs"),assert=require("assert/strict");
-          const rows=fs.readFileSync(process.argv[2],"utf8").trim().split("\n").map(x=>x.split("\t"));
-          const allowed=new Set(["scripts/test-math-progress-backup-v1-browser.py","docs/assets/javascripts/math-progress-dashboard-v1.js","docs/assets/stylesheets/math-progress-dashboard-v1.css","docs/tien-do-hoc-tap/index.md","docs/ban-do-ky-nang/index.md","scripts/test-thpt-g12-chii-release-source.cjs","docs/luyen-tap/index.md","docs/luyen-tap/tu-luan.md","docs/roadmap/index.md","scripts/test-thpt-handoff-gate-v2.cjs","prototypes/thpt/release-queue/REGISTER.md",".github/workflows/qa-pr.yml","docs/thcs/index.md","docs/hoc-theo-lop/index.md","docs/assets/javascripts/class-learning-v1.js","docs/assets/javascripts/thpt-r4-preview.js","docs/assets/javascripts/learner-evidence-v1.js","docs/assets/javascripts/thpt-golden-runtime-v1.js","docs/assets/javascripts/thpt-topic01-release-tabs-v1.js","hooks/sgk_golden_first_paint.py","hooks/topic_markdown_fixes.py","scripts/build-thpt-shared-exercise-projection.py","scripts/test-thpt-shared-bank-scoring.cjs","scripts/test-thpt-release-impact.cjs","scripts/test-home-style-v1.js","scripts/test-math-learner-nav-library-r2-browser.py","scripts/test-math-knowledge-r30-ux-browser.py","scripts/test-root-program-selector-v1.cjs","scripts/test-thpt-topic01-release-intake.cjs","scripts/test-thpt-q18-release-test-router.cjs","scripts/test-thpt-g12-chi-release-source.cjs","scripts/test-thpt-academic-presentation-browser.cjs",".github/workflows/thpt-scoped-release-qa.yml","scripts/test-thpt-topic-rw1-math-browser.py","scripts/test-thpt-topic01-release-browser.py","scripts/qa-thpt-exercise-release.cjs","scripts/test-site-navigation-v1.js"]);
-          const cp=require("node:child_process"),source="bbc55d6cd17bfc0502889cc3410747b861232145",authoring="e891354f270f04a679815abc38f0d9a156b9e794",metadata="9bd1d066821cb4d916b1d6f2c989405b9c377073";
-          const pattern=/^prototypes\/thcs\/content-drafts\/THCS_G[6-9]_CH(?:I|II|III|IV|V|VI|VII|VIII|IX|X)_(?:B\d{2}_CANONICAL\.md|ITEMS\.json|PLACEMENTS\.json|AUTHOR_SELF_QA\.md)$/;
-          const receiptPattern=/_AUTHOR_SELF_QA\.md$/;
-          const v2Pattern=/^prototypes\/thpt\/(?:release-queue\/ready\/G[6-9]-SGK-CH[IVX]+-B\d{2}-B\d{2}\.md|release-handoffs\/G[6-9]-SGK-CH[IVX]+-B\d{2}-B\d{2}_HANDOFF_V2_202612(?:06|08)\.md)$/;
-          const git=(...args)=>cp.execFileSync("git",args,{encoding:"utf8"}).trim();
-          const treeMap=(ref,paths,filter)=>new Map(git("ls-tree","-r",ref,"--",...paths).split("\n").filter(Boolean).map(l=>{const [meta,path]=l.split("\t");return [path,meta.split(" ")[2]]}).filter(([p])=>filter.test(p)));
-          const locked=treeMap(source,["prototypes/thcs/content-drafts"],pattern);
-          const oldSource=treeMap(authoring,["prototypes/thcs/content-drafts"],pattern);
-          assert.equal(locked.size,268);assert.equal(oldSource.size,268);
-          assert.deepEqual([...locked.keys()].sort(),[...oldSource.keys()].sort(),"authoring inventory preserved");
-          const delta=[...locked].filter(([p,sha])=>oldSource.get(p)!==sha);
-          assert.equal(delta.length,37);assert(delta.every(([p])=>receiptPattern.test(p)),"only self-QA metadata may change");
-          for(const [p] of delta){
-            const before=git("show",authoring+":"+p),after=git("show",source+":"+p);
-            assert(after.startsWith(before+"\n\n## Đối chiếu metadata V2 — 08/12/2026"),"receipt must append existing evidence "+p);
-          }
-          const v2=treeMap(metadata,["prototypes/thpt/release-queue/ready","prototypes/thpt/release-handoffs"],v2Pattern);
-          assert.equal(v2.size,78,"exact 39 SGK manifests + 39 handoffs");
-          const added=new Set(rows.filter(r=>r[0]==="A"&&pattern.test(r[1])).map(r=>r[1]));
-          const addedV2=new Set(rows.filter(r=>r[0]==="A"&&v2Pattern.test(r[1])).map(r=>r[1]));
-          assert.deepEqual([...added].sort(),[...locked.keys()].sort(),"pilot source inventory");
-          assert.deepEqual([...addedV2].sort(),[...v2.keys()].sort(),"V2 metadata inventory");
-          for(const [status,path] of rows){
-            assert(status==="M"&&allowed.has(path)||status==="A"&&(v2.has(path)||locked.has(path)),status+" "+path);
-            if(locked.has(path))assert.equal(git("rev-parse","HEAD:"+path),locked.get(path),"pilot source lock "+path);
-            if(v2.has(path))assert.equal(git("rev-parse","HEAD:"+path),v2.get(path),"V2 metadata lock "+path);
-          }
-          const register="prototypes/thpt/release-queue/REGISTER.md";
-          assert.equal(git("rev-parse","HEAD:"+register),git("rev-parse",metadata+":"+register),"exact REGISTER lock");
-          const paths=rows.map(r=>r[1]),mod=require("./scripts/test-thpt-release-impact.cjs");
-          const pr=mod.classify(paths,{base:process.argv[3],sgkPilot:true}),deploy=mod.classify(paths,{base:process.argv[3]});
-          assert.equal(pr.full_suite,"true");assert.equal(deploy.full_suite,"true");
-          console.log("Protected production QA retained",JSON.stringify({pr,deploy}));
-          NODE
-            echo "SLM_G6_PILOT_CI=1" >> "$GITHUB_ENV"
-          else
-            awk -F '\t' '$1 != "M" {exit 1}' "$RUNNER_TEMP/ui-status.txt"
-            node scripts/test-thpt-release-impact.cjs --plan-local-ui "$RUNNER_TEMP/ui-paths.txt" > "$RUNNER_TEMP/ui-plan.json"
-            cat "$RUNNER_TEMP/ui-plan.json"
-            echo "SLM_UI_PLAN=$(cat "$RUNNER_TEMP/ui-plan.json")" >> "$GITHUB_ENV"
-          fi
-          echo "base=$base head=$GITHUB_SHA"
-          cat "$RUNNER_TEMP/ui-paths.txt"
-          node scripts/test-thpt-pr-scope.cjs --self-test
-          node scripts/test-thpt-push-deploy-scope.cjs --self-test
-          node scripts/test-thpt-release-impact.cjs --self-test
-          node scripts/test-thpt-release-queue.cjs
-          node scripts/test-math-actions-isolation-r1.js
-      - name: Run source contracts for the affected route owners
-        run: |
-          set -euo pipefail
-          if [[ "${SLM_G6_PILOT_CI:-}" == 1 ]]; then
-            node scripts/test-thpt-g12-chii-release-source.cjs
-            node scripts/test-thpt-golden-shared-runtime.cjs
-            node scripts/test-thpt-handoff-gate-v2.cjs --self-test
-            BASE_SHA="$(git merge-base origin/main HEAD)" HEAD_SHA="$GITHUB_SHA" node scripts/test-thpt-handoff-gate-v2.cjs
-            node scripts/test-home-style-v1.js
-            node scripts/test-class-learning-entry.js
-            node scripts/test-math-knowledge-r17-original-source-integrity.js
-          else
-            node - <<'NODE'
-          const {execFileSync}=require("node:child_process");
-          const plan=JSON.parse(process.env.SLM_UI_PLAN);
-          for(const test of plan.tests) execFileSync(process.execPath,[test],{stdio:"inherit"});
-          NODE
-          fi
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Build once and smoke-test affected entry routes
+      - name: Verify exact candidate and coverage selection
         run: |
           set -euo pipefail
-          python -m pip install mkdocs-material playwright==1.56.0
-          if [[ "${SLM_G6_PILOT_CI:-}" == 1 ]]; then
-            python - <<'PY'
-          import importlib.util,json,os
-          spec=importlib.util.spec_from_file_location("slm_bank_projection","scripts/build-thpt-shared-exercise-projection.py")
-          module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
-          assert not os.environ.get("SLM_SGK_G6_PREVIEW"),"Do not activate legacy override"
-          assert not os.environ.get("SLM_SGK_THCS_PILOT"),"Normal READY inventory first"
-          ready=module.thcs_sgk_ready_profiles()
-          profiles=module.thcs_sgk_profiles()
-          assert len(profiles)==39 and sum(len(p["lessons"]) for p in profiles)==151
-          assert ready==profiles and module.thcs_sgk_active_profiles()==profiles,"All 39 READY profiles must activate without override"
-          all_payloads={}
-          primary=0
-          for p in profiles:
-              grade,roman=p["grade"],p["roman"]
-              pages,payloads=module.build_thcs_sgk(grade,roman)
-              assert len(pages)==len(p["lessons"])+4 and len(payloads)==len(pages)-1
-              primary+=len(payloads["luyen-tap"]["items"])+len(payloads["tu-luan"]["items"])
-              all_payloads[f"{grade}:{roman}"]=payloads
-              print("PASS exact canonical multi-blob source lock and projection",grade,roman,len(pages),len(payloads))
-          assert primary==1545
-          path=os.path.join(os.environ["RUNNER_TEMP"],"sgk-g6-projection.json")
-          with open(path,"w",encoding="utf-8") as f:json.dump(all_payloads,f,ensure_ascii=False)
-          pilot={"6:i","6:ii","6:viii","7:i","8:ix","9:i"}
-          assert pilot <= set(all_payloads)
-          with open(os.path.join(os.environ["RUNNER_TEMP"],"sgk-pilot-browser.json"),"w",encoding="utf-8") as f:json.dump({k:v for k,v in all_payloads.items() if k in pilot},f,ensure_ascii=False)
-          PY
-            export SLM_THCS_G6_PROJECTION="$RUNNER_TEMP/sgk-g6-projection.json"
-            node scripts/test-thpt-shared-bank-scoring.cjs
-            # Normal READY activation changes product routing; do not reuse the pilot browser configurations.
-            export SLM_THCS_G6_PROJECTION="$RUNNER_TEMP/sgk-pilot-browser.json"
-          fi
-          mkdocs build --strict
-          if [[ "${SLM_G6_PILOT_CI:-}" == 1 ]]; then
-            python - <<'PY'
-          import importlib.util,pathlib
-          spec=importlib.util.spec_from_file_location("slm_bank_projection","scripts/build-thpt-shared-exercise-projection.py")
-          module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
-          profiles=module.thcs_sgk_ready_profiles()
-          routes=[]
-          for p in profiles:
-              base=pathlib.Path("site/hoc-theo-lop")/f'lop-{p["grade"]}'/f'chuong-{p["roman"]}'
-              routes.extend([base/"index.html",*[base/f"bai-{n}"/"index.html" for n in p["lessons"]],*[base/part/"index.html" for part in ("luyen-tap","tu-luan","tu-kiem-tra-chuong")]])
-          assert len(routes)==307 and len(set(routes))==307
-          missing=[str(p) for p in routes if not p.is_file()]
-          assert not missing,missing
-          print("PASS 307 normal-build SGK chapter/lesson/practice/written/END routes")
-          PY
-          fi
-          python -m http.server 8765 --bind 127.0.0.1 --directory site > "$RUNNER_TEMP/ui-server.log" 2>&1 &
-          for i in {1..25}; do curl -fsS http://127.0.0.1:8765/ >/dev/null && break; sleep 0.2; done
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD^)" = "3a4e61d05db865ecb6241607274493ccc799383d"
+          test "$(git diff --name-only HEAD^ HEAD)" = ".github/workflows/qa-pr.yml"
+          test "$(git diff --name-only 93c1050a13011daf945ba33a3ee91da5be429ce0 HEAD^)" = "scripts/qa-thpt-exercise-release.cjs"
+          node --check scripts/qa-thpt-exercise-release.cjs
+          node scripts/qa-thpt-exercise-release.cjs self-test-current-coverage
+      - name: Build exact current canonical site for browser
+        run: |
+          set -euo pipefail
+          python -m pip install 'mkdocs-material>=9,<10'
+          node scripts/qa-thpt-exercise-release.cjs generate "$RUNNER_TEMP/current-product"
+          node scripts/qa-thpt-exercise-release.cjs build "$RUNNER_TEMP/current-product"
+      - name: Cover all current SGK routes and every practice role on real Chromium
+        env:
+          SLM_CURRENT_GRADE: ${{ matrix.grade }}
+        run: |
+          set -euo pipefail
+          npm install --no-save playwright@1.56.1 mathjax@3.2.2
+          npx playwright install --with-deps chromium
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory site >/tmp/current-product-http.log 2>&1 &
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:8765/ >/dev/null && break; sleep 1; done
           curl -fsS http://127.0.0.1:8765/ >/dev/null
-          if [[ "${SLM_G6_PILOT_CI:-}" == 1 ]]; then
-            # Exact input proof: retain SGK and previous library/Topic browser PASS.
-            node - <<'NODE'
-          const cp=require("node:child_process"),assert=require("node:assert/strict");
-          const prior="115ce83719ab084db4c359f9af8d5851fc465cdc";
-          const git=(...a)=>cp.execFileSync("git",a,{encoding:"utf8"}).trim();
-          git("merge-base","--is-ancestor",prior,"HEAD");
-          const expected=["scripts/test-math-progress-backup-v1-browser.py",".github/workflows/qa-pr.yml","hooks/topic_markdown_fixes.py","docs/assets/javascripts/math-progress-dashboard-v1.js","docs/assets/stylesheets/math-progress-dashboard-v1.css","docs/tien-do-hoc-tap/index.md","docs/ban-do-ky-nang/index.md","scripts/test-math-learner-nav-library-r2-browser.py"];
-          assert.deepEqual(git("diff","--no-renames","--name-only",prior,"HEAD").split("\n").sort(),expected.sort());
-          const hook="hooks/topic_markdown_fixes.py",before=git("show",prior+":"+hook),after=git("show","HEAD:"+hook);
-          const a=after.indexOf("def _thcs_progress_index():"),b=after.indexOf("def on_post_page",a);
-          assert(a>=0&&b>a);
-          const without=after.slice(0,a)+after.slice(b);
-          const c=without.indexOf('    if src in ("tien-do-hoc-tap/index.md","ban-do-ky-nang/index.md")'),d=without.indexOf("    match=re.fullmatch",c);
-          assert(c>=0&&d>c);assert.equal(without.slice(0,c)+without.slice(d),before);
-          const browser="scripts/test-math-learner-nav-library-r2-browser.py",old=git("show",prior+":"+browser),next=git("show","HEAD:"+browser),i=next.indexOf('if "--thcs-journey" in sys.argv:'),j=next.indexOf('if "--sgk-g6" in sys.argv:',i);
-          assert(i>=0&&j>i);assert.equal(next.slice(0,i)+next.slice(j),old);
-          console.log("PASS prior SGK/library/Topic browser input equivalence; prior runs 47982548639 and 47984985718 retained; production FULL unchanged");
-          NODE
-            python scripts/test-math-learner-nav-library-r2-browser.py --thcs-journey
-            python scripts/test-math-progress-backup-v1-browser.py
-            echo "THCS SGK normal READY integration preview: exact head $GITHUB_SHA; production FULL gates remain; no deployment" >> "$GITHUB_STEP_SUMMARY"
-            exit 0
-          fi
-          # Route plan is cumulative; the shared adapter is globally loaded,
-          # so entry routes remain a cheap compatibility smoke, not a full suite.
-          if node -e 'process.exit(JSON.parse(process.env.SLM_UI_PLAN).routes.some(r=>r==="thcs/"||r==="hoc-theo-lop/")?0:1)'; then
-            SLM_UI_PLAN="$(node -e 'const p=JSON.parse(process.env.SLM_UI_PLAN);p.routes=p.routes.filter(r=>r==="thcs/"||r==="hoc-theo-lop/");console.log(JSON.stringify(p))')" python scripts/test-math-learner-nav-library-r2-browser.py --entry-only
-          fi
-          echo "Local UI pilot PASS: exact head $GITHUB_SHA; no deployment" >> "$GITHUB_STEP_SUMMARY"
+          node scripts/qa-thpt-exercise-release.cjs current-full "$RUNNER_TEMP/current-product" "$RUNNER_TEMP/current-product" chromium
