@@ -47,12 +47,12 @@ Gói nguồn tự kiểm; candidate cần V2 và QA exact-head; không phải RE
 - [x] PED6_FIRST_TRY_REMEDIATION — 4 Vận dụng reuse, Đối chiếu tự chọn, Lỗi thường gặp và đường ôn về bài nguồn.
 
 ## R — phát hành
-- [ ] R1_INTEGRATED_CURRENT_MAIN — Chưa merge.
+- [ ] R1_INTEGRATED_CURRENT_MAIN — Chưa merge; xác minh bản tích hợp thường trên candidate cuối trước quyền phát hành.
 - [ ] R2_EXACT_HEAD_CI — Pilot 47975658294; cần gate cuối.
-- [ ] R3_CLEAN_STUDENT_UI — Kiểm bản dựng cuối.
-- [ ] R4_ASSESSMENT_SAFETY — Kiểm END và dữ liệu.
+- [ ] R3_CLEAN_STUDENT_UI — Chưa kiểm bản dựng tích hợp cuối, giữ yêu cầu Golden và các route bị tác động.
+- [ ] R4_ASSESSMENT_SAFETY — Chưa kiểm an toàn END và bảo toàn dữ liệu trên exact-head candidate cuối.
 - [ ] R5_OWNER_APPROVAL — Chưa quyền merge/deploy.
 
 ## P — sau phát hành
-- [ ] P1_DEPLOY_RECEIPT — Chưa LIVE.
+- [ ] P1_DEPLOY_RECEIPT — Chưa merge/deploy và chưa xác minh URL LIVE đúng bản được phép phát hành.
 - [ ] P2_DEVICE_UAT — Chưa nghiệm thu thiết bị thật.
