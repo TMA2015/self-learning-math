@@ -271,6 +271,19 @@ def on_files(files, config):
 
 def on_page_markdown(markdown, page, config, files):
     src_path = getattr(getattr(page, "file", None), "src_path", "") or ""
+    if src_path=="luyen-tap/tu-luan.md":
+        # Link the existing READY Written consumers; no second exercise bank.
+        from html import escape
+        marker="<!-- THCS_SGK_WRITTEN_INDEX -->"
+        if markdown.count(marker)!=1:
+            raise RuntimeError("THCS Written library index boundary")
+        cards=[]
+        for (grade,roman),profile in _thcs_active_profiles().items():
+            title=escape(profile["title"])
+            route=f"../../hoc-theo-lop/lop-{grade}/chuong-{roman}/tu-luan/"
+            cards.append(f'<a class="math-library-entry" data-thcs-sgk-written="{grade}:{roman}" href="{route}"><strong>Toán {grade} · Chương {roman.upper()}</strong><span>{title} · Làm bài →</span></a>')
+        section="## Theo SGK KNTT\n\n"+'<div class="math-library-entry-grid">'+"\n".join(cards)+'</div>' if cards else ""
+        return markdown.replace(marker,section)
     if _thcs_active_profiles() and src_path=="hoc-theo-lop/index.md":
         for (grade,roman),profile in _thcs_active_profiles().items():
             anchor=f'<article class="class-chapter" id="lop-{grade}-chuong-{profile["number"]}"'

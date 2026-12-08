@@ -277,13 +277,20 @@ with sync_playwright() as pw:
         page.on("pageerror",lambda err:errors.append(str(err)))
         page.goto(BASE+"luyen-tap/",wait_until="domcontentloaded")
         page.evaluate("localStorage.setItem('library-r2-qa-sentinel','untouched')")
-        assert page.locator(".math-library-entry").count()==4
+        assert page.locator(".math-library-entry").count()==3
+        assert page.locator('a.math-library-entry[href="../ban-do-ky-nang/"]').count()==1
         assert page.locator("[data-written-exercise-library]").count()==0
-        assert page.locator('a.math-library-entry[href="tu-luan/"]').count()==2
+        assert page.locator('a.math-library-entry[href="tu-luan/"]').count()==1
+        assert page.locator('a.math-library-entry[href="bai-mau-tieu-bieu/"]').count()==1
         page.locator('a.math-library-entry[href="tu-luan/"]').first.click()
         page.wait_for_url("**/luyen-tap/tu-luan/")
         page.wait_for_function("document.querySelector('[data-written-exercise-library]')?.dataset.ready==='1'",timeout=18000)
         assert page.locator(".written-exercise-card").count()==87, "84 protected historical plus three newly owner-approved GAP3 Written"
+        # The canonical generated chapter links are additional navigation, not copied items.
+        cards=page.locator("[data-thcs-sgk-written]")
+        if cards.count():
+            assert len(set(cards.evaluate_all("ns=>ns.map(n=>n.href)")))==cards.count()
+            assert all("/hoc-theo-lop/lop-" in href and href.endswith("/tu-luan/") for href in cards.evaluate_all("ns=>ns.map(n=>n.href)"))
         for id in ("wx08-eqi-003","wx09-sys-009","wx10-fun-003","wx11-rad-004","wx12-qua-003"):
             assert page.locator(".written-exercise-card#"+id).count()==1, "missing W4 authored card "+id
         assert page.locator(".written-exercise-card#wx05-ent-001").count()==1

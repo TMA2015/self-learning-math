@@ -4,9 +4,11 @@
 
 [← Giới thiệu thư viện](index.md) · [Học bài mẫu tiêu biểu](bai-mau-tieu-bieu.md) · [Bản đồ kỹ năng](../ban-do-ky-nang/index.md)
 
-## Chọn bài tập
+<!-- THCS_SGK_WRITTEN_INDEX -->
 
-Thư viện được **mở rộng dần theo từng chuyên đề**. Dùng bộ lọc theo **chuyên đề**, **dạng bài**, **mức độ** hoặc từ khóa. Em có thể chọn bài theo chương trình đang học mà không phải làm hết cả thư viện.
+## Theo Chuyên đề
+
+Dùng bộ lọc theo **chuyên đề**, **dạng bài**, **mức độ** hoặc từ khóa. Em có thể chọn bài theo chương trình đang học mà không phải làm hết cả thư viện.
 
 <div data-written-exercise-library>
   <p>Đang tải bài tập tự luận…</p>

@@ -1,37 +1,27 @@
 # Bản đồ học tập Toán THCS
 
-Em có **hai cách học** trên Self-Learning Math. Cả hai cùng dùng một hệ thống bài học và bài tập, nên em không cần học lại cùng một nội dung chỉ vì đi theo lối khác.
+## Chọn cách học
 
-## Hôm nay em muốn học gì?
+Học theo SGK KNTT để theo đúng bài đang học trên lớp, hoặc học theo Chuyên đề để củng cố và kết nối kiến thức qua nhiều lớp. Hai hành trình học độc lập; chọn phần phù hợp với kiến thức em đã học.
 
 <div class="math-library-entry-grid">
-  <a class="math-library-entry" href="../hoc-theo-lop/"><strong>📘 Học theo lớp</strong><span>Em đang học một bài ở trường: chọn Lớp 6, 7, 8 hoặc 9 → Chương → Bài, rồi mở Core phù hợp.</span></a>
-  <a class="math-library-entry" href="../kien-thuc/"><strong>🧭 Học theo chuyên đề</strong><span>Em muốn ôn kiến thức nền, kết nối nhiều lớp hoặc luyện một dạng toán: chọn một trong 25 chuyên đề.</span></a>
+  <a class="math-library-entry" href="../hoc-theo-lop/"><strong>📘 Học theo SGK</strong><span>Lớp → Chương → Bài · Học</span></a>
+  <a class="math-library-entry" href="../kien-thuc/"><strong>🧭 Học theo Chuyên đề</strong><span>25 chuyên đề · Học</span></a>
 </div>
 
-## Trong một bài, em học thế nào?
+## Luyện tập và tự kiểm tra
 
-**Học / Core theo chặng → Luyện tập tương tác → Tự kiểm tra → Ôn lại nếu cần.**
+| Hoạt động | Cách học |
+|---|---|
+| Kiến thức SGK | Khám phá, kiến thức SGK, ví dụ và lỗi thường gặp |
+| Vận dụng / Core / Luyện tập | Trả lời, nhận phản hồi sau lượt làm; Core thuộc nhánh SGK |
+| Tự kiểm tra | Tự làm, xem kết quả sau khi nộp toàn lượt |
+| Tự luận | Tự giải trên giấy rồi đối chiếu lời giải và rubric |
 
-- **Core theo chặng:** học khái niệm, điều kiện và xem ví dụ; có câu nhỏ để luyện ngay.
-- **Luyện tập tương tác:** trả lời trên website, nhận phản hồi, xem gợi ý và luyện lại.
-- **Tự kiểm tra:** làm độc lập, xem kết quả sau khi nộp; không dùng gợi ý trong lúc kiểm tra.
-- **Bài tập tự luận:** nếu bài cần trình bày lập luận đầy đủ, mở [Thư viện bài tập](../luyen-tap/) để làm trên giấy rồi tự đối chiếu lời giải.
-
-## Nếu cần làm bài tự luận
-
-Vào **[Thư viện bài tập](../luyen-tap/)** để chọn bài tự giải trên giấy hoặc học từ bài mẫu. Hãy thử trình bày trước rồi mới mở gợi ý, lời giải và bảng tự chấm. Phần tự chấm trên giấy không tự cộng điểm Tự kiểm tra.
+Mở lời giải không tự tạo điểm. Lượt trả lời được chấm là bằng chứng học tập, không phải kết luận đã thành thạo.
 
 ## Xem tiến độ và nhờ trợ giúp
 
-- **[Tiến độ học tập](../tien-do-hoc-tap/):** xem hoạt động đã lưu trên thiết bị và sao lưu dữ liệu khi cần.
-- **[Bản đồ kỹ năng](../ban-do-ky-nang/):** xem các kỹ năng đã có lượt luyện. Chưa có dữ liệu không có nghĩa là em yếu.
-- **[AI Tutor](../ai/):** hỏi thêm khi chưa hiểu một bước. Không có AI, em vẫn học, làm bài và xem lời giải có sẵn.
-
-## Học xuyên lớp có gì khác?
-
-Trong một chuyên đề có thể có kiến thức của nhiều lớp. Em chỉ cần chọn phần **đúng với bài mình đã học**; không phải làm mọi câu hỏi trong chuyên đề.
-
-Nếu chưa nhớ kiến thức nền, em có thể quay lại thẻ Core liên quan. Khi đã hiểu hơn, tiếp tục bài đang học ở trường.
-
-[**Bắt đầu học theo lớp →**](../hoc-theo-lop/) · [**Mở 25 chuyên đề →**](../kien-thuc/) · [**Xem hướng dẫn học →**](../huong-dan/)
+- [Thư viện bài tập](../luyen-tap/): tự luận, bài mẫu và bản đồ kỹ năng.
+- [Tiến độ học tập](../tien-do-hoc-tap/): xem hoạt động trên thiết bị, sao lưu và khôi phục khi cần.
+- [AI Tutor](../ai/): hỏi thêm khi chưa hiểu. Em vẫn có thể học và làm bài mà không cần AI.
