@@ -1,0 +1,1052 @@
+[
+  {
+    "item_id": "THCS-G8-CHVIII-B30-C01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Một hộp chứa 4 thẻ đỏ, 2 thẻ xanh và 3 thẻ vàng. Rút một thẻ và chỉ ghi màu. Có bao nhiêu kết quả có thể khác nhau?",
+    "options": [
+      {
+        "id": "A",
+        "text": "9"
+      },
+      {
+        "id": "B",
+        "text": "3"
+      },
+      {
+        "id": "C",
+        "text": "4"
+      },
+      {
+        "id": "D",
+        "text": "2"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Đề chỉ ghi màu, không ghi từng thẻ."
+    ],
+    "worked_solution": "Có ba màu khác nhau: đỏ, xanh, vàng. Có 3 kết quả.",
+    "skill_ids": [
+      "ket-qua-co-the"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHVIII_B30_CANONICAL.md",
+      "blob": "14dafe041eb9af590cea9539dcfcd8c3a096e132",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHVIII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 30, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHVIII-B30-C02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Rút một thẻ trong 10 thẻ được đánh số từ 1 đến 10. Biến cố E: “số trên thẻ lớn hơn 7”. Các kết quả thuận lợi là",
+    "options": [
+      {
+        "id": "A",
+        "text": "{7;8;9;10}"
+      },
+      {
+        "id": "B",
+        "text": "{1;2;3;4;5;6;7}"
+      },
+      {
+        "id": "C",
+        "text": "{8;9;10}"
+      },
+      {
+        "id": "D",
+        "text": "{8;9}"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Lớn hơn 7 không bao gồm 7."
+    ],
+    "worked_solution": "Các số 8,9,10 thỏa điều kiện; có 3 kết quả.",
+    "skill_ids": [
+      "ket-qua-thuan-loi"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHVIII_B30_CANONICAL.md",
+      "blob": "14dafe041eb9af590cea9539dcfcd8c3a096e132",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHVIII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 30, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHVIII-B30-P01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Hộp có 3 thẻ xanh ghi A, B, C và 2 thẻ đỏ ghi A, B. Rút một thẻ và ghi cả màu lẫn chữ. Có bao nhiêu kết quả khác nhau?",
+    "options": [
+      {
+        "id": "A",
+        "text": "5"
+      },
+      {
+        "id": "B",
+        "text": "3"
+      },
+      {
+        "id": "C",
+        "text": "2"
+      },
+      {
+        "id": "D",
+        "text": "6"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "Một thẻ xanh A khác thẻ đỏ A."
+    ],
+    "worked_solution": "Có XA, XB, XC, ĐA, ĐB; tổng 5.",
+    "skill_ids": [
+      "ket-qua-co-the"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHVIII_B30_CANONICAL.md",
+      "blob": "14dafe041eb9af590cea9539dcfcd8c3a096e132",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHVIII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 30, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHVIII-B30-P02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Chọn một số nguyên từ 1 đến 15. Kết quả thuận lợi cho biến cố “số chia hết cho 2 hoặc chia hết cho 5” có bao nhiêu?",
+    "options": [
+      {
+        "id": "A",
+        "text": "10"
+      },
+      {
+        "id": "B",
+        "text": "7"
+      },
+      {
+        "id": "C",
+        "text": "3"
+      },
+      {
+        "id": "D",
+        "text": "9"
+      }
+    ],
+    "answer_key": "D",
+    "hints": [
+      "Liệt kê cả hai nhóm và đếm số 10 một lần."
+    ],
+    "worked_solution": "Các số là 2,4,5,6,8,10,12,14,15. Có 9 kết quả.",
+    "skill_ids": [
+      "ket-qua-thuan-loi"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHVIII_B30_CANONICAL.md",
+      "blob": "14dafe041eb9af590cea9539dcfcd8c3a096e132",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHVIII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "D"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 30, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHVIII-B30-P03",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Rút một thẻ từ 12 thẻ ghi số 1 đến 12. Biến cố “số ghi trên thẻ là số chính phương và không chia hết cho 2” có các kết quả thuận lợi nào?",
+    "options": [
+      {
+        "id": "A",
+        "text": "{1;4;9}"
+      },
+      {
+        "id": "B",
+        "text": "{1;9}"
+      },
+      {
+        "id": "C",
+        "text": "{4}"
+      },
+      {
+        "id": "D",
+        "text": "{9}"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Liệt kê số chính phương trước, giữ số lẻ."
+    ],
+    "worked_solution": "Các số chính phương là 1,4,9; chỉ 1 và 9 là lẻ.",
+    "skill_ids": [
+      "ket-qua-thuan-loi"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHVIII_B30_CANONICAL.md",
+      "blob": "14dafe041eb9af590cea9539dcfcd8c3a096e132",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHVIII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 30, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHVIII-B30-W01",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Một hộp có 4 thẻ xanh đánh số 1,2,3,4 và 3 thẻ vàng đánh số 2,3,4. Rút một thẻ, ghi cả màu lẫn số. a) Liệt kê mọi kết quả có thể. b) Liệt kê kết quả thuận lợi cho E: “thẻ vàng hoặc số chẵn”. c) Liệt kê kết quả thuận lợi cho F: “thẻ xanh và số lẻ”.",
+    "answer_key": "7 kết quả; E: X2,X4,V2,V3,V4; F: X1,X3.",
+    "worked_solution": "Kí hiệu X là xanh, V là vàng. Danh sách X1,X2,X3,X4,V2,V3,V4 gồm 7 kết quả. E nhận cả ba thẻ vàng và hai thẻ xanh số chẵn, không đếm lặp V2,V4. F nhận X1,X3.",
+    "rubric": [
+      {
+        "criterion": "Liệt kê đủ 7 kết quả có thể",
+        "points": 1
+      },
+      {
+        "criterion": "Liệt kê chính xác 5 kết quả E, không đếm lặp",
+        "points": 1
+      },
+      {
+        "criterion": "Liệt kê đúng hai kết quả F",
+        "points": 1
+      }
+    ],
+    "rubric_total": 3,
+    "skill_ids": [
+      "ket-qua-thuan-loi"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHVIII_B30_CANONICAL.md",
+      "blob": "14dafe041eb9af590cea9539dcfcd8c3a096e132",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHVIII"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 30, mục 2.2; chấp nhận cách giải tương đương đúng; rubric chỉ để tự đối chiếu."
+  },
+  {
+    "item_id": "THCS-G8-CHVIII-B31-C01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Khi nào có thể tính xác suất bằng cách lấy số kết quả thuận lợi chia tổng số kết quả có thể?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Khi chỉ có hai kết quả"
+      },
+      {
+        "id": "B",
+        "text": "Khi số kết quả thuận lợi lớn hơn 0"
+      },
+      {
+        "id": "C",
+        "text": "Khi có hữu hạn, ít nhất một kết quả và mọi kết quả đồng khả năng"
+      },
+      {
+        "id": "D",
+        "text": "Trong mọi thực nghiệm"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Điều kiện quan trọng là đồng khả năng."
+    ],
+    "worked_solution": "Công thức đếm áp dụng khi có hữu hạn kết quả đồng khả năng và tổng số kết quả khác 0.",
+    "skill_ids": [
+      "xac-suat-co-dien"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHVIII_B31_CANONICAL.md",
+      "blob": "b27ed61d8bf08029cee00d08c9c5b420e41e4f8d",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHVIII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 31, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHVIII-B31-C02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Gieo một xúc xắc cân đối sáu mặt. Xác suất số chấm nhỏ hơn 3 là",
+    "options": [
+      {
+        "id": "A",
+        "text": "1/3"
+      },
+      {
+        "id": "B",
+        "text": "1/2"
+      },
+      {
+        "id": "C",
+        "text": "2/3"
+      },
+      {
+        "id": "D",
+        "text": "1/6"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "Hai kết quả thuận lợi là 1 và 2."
+    ],
+    "worked_solution": "Có 6 mặt đồng khả năng, 2 mặt thuận lợi. P=2/6=1/3.",
+    "skill_ids": [
+      "xac-suat-co-dien"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHVIII_B31_CANONICAL.md",
+      "blob": "b27ed61d8bf08029cee00d08c9c5b420e41e4f8d",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHVIII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 31, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHVIII-B31-P01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Vòng quay có 10 ô đồng khả năng: 4 ô ghi A, 1 ô ghi B, 3 ô ghi C, 2 ô ghi D. Xác suất kim chỉ ô B hoặc D là",
+    "options": [
+      {
+        "id": "A",
+        "text": "1/2"
+      },
+      {
+        "id": "B",
+        "text": "2/5"
+      },
+      {
+        "id": "C",
+        "text": "1/5"
+      },
+      {
+        "id": "D",
+        "text": "3/10"
+      }
+    ],
+    "answer_key": "D",
+    "hints": [
+      "Đếm từng ô chứ không đếm từng nhãn."
+    ],
+    "worked_solution": "Có 1+2=3 ô thuận lợi trong 10 ô đồng khả năng. P=3/10.",
+    "skill_ids": [
+      "xac-suat-co-dien"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHVIII_B31_CANONICAL.md",
+      "blob": "b27ed61d8bf08029cee00d08c9c5b420e41e4f8d",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHVIII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "D"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 31, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHVIII-B31-P02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Một hộp có 30 thẻ đồng khả năng khi rút một thẻ. Xác suất rút thẻ xanh là 2/5. Có bao nhiêu thẻ xanh?",
+    "options": [
+      {
+        "id": "A",
+        "text": "18"
+      },
+      {
+        "id": "B",
+        "text": "12"
+      },
+      {
+        "id": "C",
+        "text": "15"
+      },
+      {
+        "id": "D",
+        "text": "6"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Nhân tổng số thẻ với xác suất."
+    ],
+    "worked_solution": "Số thẻ xanh =30·2/5=12.",
+    "skill_ids": [
+      "xac-suat-co-dien"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHVIII_B31_CANONICAL.md",
+      "blob": "b27ed61d8bf08029cee00d08c9c5b420e41e4f8d",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHVIII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 31, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHVIII-B31-P03",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Có 12 thẻ đồng khả năng khi rút. Bạn An tính xác suất rút thẻ đỏ là 5/8. Nhận xét nào đúng?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Không thể đúng vì số thẻ đỏ sẽ là 7,5"
+      },
+      {
+        "id": "B",
+        "text": "Đúng vì 5/8 nằm trong [0;1]"
+      },
+      {
+        "id": "C",
+        "text": "Đúng vì có thể làm tròn số thẻ đỏ thành 8"
+      },
+      {
+        "id": "D",
+        "text": "Sai vì xác suất luôn phải bằng 1/2"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "Số kết quả thuận lợi phải là số nguyên."
+    ],
+    "worked_solution": "12·5/8=7,5 không là số nguyên nên không thể là xác suất trong mô hình 12 thẻ đồng khả năng.",
+    "skill_ids": [
+      "kiem-tra-xac-suat"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHVIII_B31_CANONICAL.md",
+      "blob": "b27ed61d8bf08029cee00d08c9c5b420e41e4f8d",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHVIII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 31, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHVIII-B31-P04",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Một vòng quay có 4 ô khác kích thước, mỗi ô có một nhãn A,B,C,D. Không có dữ kiện về khả năng dừng ở mỗi ô. Phát biểu nào đúng?",
+    "options": [
+      {
+        "id": "A",
+        "text": "P(A)=1/4"
+      },
+      {
+        "id": "B",
+        "text": "P(A)=0"
+      },
+      {
+        "id": "C",
+        "text": "P(A)=1"
+      },
+      {
+        "id": "D",
+        "text": "Chưa đủ dữ kiện để khẳng định P(A)=1/4"
+      }
+    ],
+    "answer_key": "D",
+    "hints": [
+      "Không được mặc định các ô đồng khả năng."
+    ],
+    "worked_solution": "Có 4 kết quả khác nhau nhưng chưa có căn cứ rằng chúng đồng khả năng; chưa thể áp dụng tỉ số 1/4.",
+    "skill_ids": [
+      "kiem-tra-xac-suat"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHVIII_B31_CANONICAL.md",
+      "blob": "b27ed61d8bf08029cee00d08c9c5b420e41e4f8d",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHVIII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "D"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 31, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHVIII-B31-W01",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Trong hộp có 28 thẻ đồng khả năng khi rút một thẻ, chỉ gồm đỏ và xanh. Số thẻ xanh gấp 3 lần số thẻ đỏ. a) Tính xác suất rút thẻ đỏ. b) Thêm 4 thẻ đỏ cùng loại rồi trộn đều; tính xác suất rút thẻ xanh mới.",
+    "answer_key": "a) 1/4; b) 21/32.",
+    "worked_solution": "Gọi x là số thẻ đỏ, x nguyên dương. x+3x=28 nên x=7, số xanh 21. Xác suất đỏ là 7/28=1/4. Thêm 4 đỏ làm tổng thành 32, số xanh vẫn 21; mỗi thẻ đồng khả năng nên P(xanh)=21/32.",
+    "rubric": [
+      {
+        "criterion": "Lập và giải quan hệ số lượng",
+        "points": 1
+      },
+      {
+        "criterion": "Tính đúng xác suất ban đầu",
+        "points": 1
+      },
+      {
+        "criterion": "Tính đúng tổng mới và giữ số thẻ xanh",
+        "points": 1
+      },
+      {
+        "criterion": "Tính xác suất mới, nêu căn cứ đồng khả năng",
+        "points": 1
+      }
+    ],
+    "rubric_total": 4,
+    "skill_ids": [
+      "xac-suat-co-dien"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHVIII_B31_CANONICAL.md",
+      "blob": "b27ed61d8bf08029cee00d08c9c5b420e41e4f8d",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHVIII"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 31, mục 2.2; chấp nhận cách giải tương đương đúng; rubric chỉ để tự đối chiếu."
+  },
+  {
+    "item_id": "THCS-G8-CHVIII-B32-C01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Thực hiện 80 lượt quan sát, biến cố E xảy ra 18 lượt. Xác suất thực nghiệm của E là",
+    "options": [
+      {
+        "id": "A",
+        "text": "18"
+      },
+      {
+        "id": "B",
+        "text": "9/31"
+      },
+      {
+        "id": "C",
+        "text": "31/40"
+      },
+      {
+        "id": "D",
+        "text": "9/40"
+      }
+    ],
+    "answer_key": "D",
+    "hints": [
+      "Chia số lượt xảy ra cho tổng số lượt."
+    ],
+    "worked_solution": "18/80=9/40.",
+    "skill_ids": [
+      "xac-suat-thuc-nghiem"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHVIII_B32_CANONICAL.md",
+      "blob": "893bcc2cb1056843949b30dd056726d4bdc45282",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHVIII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "D"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 32, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHVIII-B32-C02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Theo dõi 60 ngày: 24 ngày không có lỗi, 18 ngày có 1 lỗi, 12 ngày có 2 lỗi, 6 ngày có 3 lỗi. Xác suất thực nghiệm ngày có ít nhất 2 lỗi là",
+    "options": [
+      {
+        "id": "A",
+        "text": "1/5"
+      },
+      {
+        "id": "B",
+        "text": "3/10"
+      },
+      {
+        "id": "C",
+        "text": "3/5"
+      },
+      {
+        "id": "D",
+        "text": "2/3"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Cộng số ngày của hai nhóm 2 và 3 lỗi."
+    ],
+    "worked_solution": "Có 12+6=18 ngày trong 60 ngày, nên tỉ số 18/60=3/10.",
+    "skill_ids": [
+      "xac-suat-thuc-nghiem"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHVIII_B32_CANONICAL.md",
+      "blob": "893bcc2cb1056843949b30dd056726d4bdc45282",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHVIII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 32, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHVIII-B32-P01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Hai đợt thử cùng điều kiện: 40 lượt có 14 lần thành công và 60 lượt có 27 lần thành công. Xác suất thực nghiệm chung là",
+    "options": [
+      {
+        "id": "A",
+        "text": "41%"
+      },
+      {
+        "id": "B",
+        "text": "40%"
+      },
+      {
+        "id": "C",
+        "text": "45%"
+      },
+      {
+        "id": "D",
+        "text": "27%"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "Cộng số lần thành công rồi chia tổng lượt."
+    ],
+    "worked_solution": "(14+27)/(40+60)=41/100=41%.",
+    "skill_ids": [
+      "xac-suat-thuc-nghiem"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHVIII_B32_CANONICAL.md",
+      "blob": "893bcc2cb1056843949b30dd056726d4bdc45282",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHVIII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 32, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHVIII-B32-P02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Kiểm tra ngẫu nhiên 250 linh kiện cùng dây chuyền, thấy 8 linh kiện lỗi. Ước lượng xác suất một linh kiện lỗi là",
+    "options": [
+      {
+        "id": "A",
+        "text": "32%"
+      },
+      {
+        "id": "B",
+        "text": "8%"
+      },
+      {
+        "id": "C",
+        "text": "3,2%"
+      },
+      {
+        "id": "D",
+        "text": "0,32%"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Tính 8/250 rồi đổi sang phần trăm."
+    ],
+    "worked_solution": "8/250=0,032=3,2%. Đây là ước lượng xác suất trong điều kiện tương tự.",
+    "skill_ids": [
+      "xac-suat-thuc-nghiem"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHVIII_B32_CANONICAL.md",
+      "blob": "893bcc2cb1056843949b30dd056726d4bdc45282",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHVIII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 32, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHVIII-B32-P03",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Trong 200 lượt vận hành có 14 lượt phải dừng máy. Dự báo trong 350 lượt tương tự có khoảng bao nhiêu lượt phải dừng?",
+    "options": [
+      {
+        "id": "A",
+        "text": "14"
+      },
+      {
+        "id": "B",
+        "text": "70"
+      },
+      {
+        "id": "C",
+        "text": "7"
+      },
+      {
+        "id": "D",
+        "text": "25"
+      }
+    ],
+    "answer_key": "D",
+    "hints": [
+      "Nhân số lượt mới với tỉ số 14/200, rồi làm tròn."
+    ],
+    "worked_solution": "350·14/200=24,5, khoảng 25 lượt (làm tròn đến số nguyên gần nhất).",
+    "skill_ids": [
+      "xac-suat-thuc-nghiem"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHVIII_B32_CANONICAL.md",
+      "blob": "893bcc2cb1056843949b30dd056726d4bdc45282",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHVIII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "D"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 32, mục 2.3; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHVIII-B32-P04",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Một đồng xu cân đối được tung 20 lần, có 8 lần ngửa. Nhận xét đúng là",
+    "options": [
+      {
+        "id": "A",
+        "text": "Xác suất mô hình bằng 2/5"
+      },
+      {
+        "id": "B",
+        "text": "Xác suất thực nghiệm là 2/5, xác suất mô hình là 1/2"
+      },
+      {
+        "id": "C",
+        "text": "Đồng xu chắc chắn không cân đối"
+      },
+      {
+        "id": "D",
+        "text": "20 lần tiếp theo chắc chắn có 12 lần ngửa"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Phân biệt mô hình với kết quả quan sát."
+    ],
+    "worked_solution": "Tỉ số thực nghiệm 8/20=2/5, xác suất của mặt ngửa theo mô hình xu cân đối vẫn là 1/2. Không bắt buộc bù số lượt.",
+    "skill_ids": [
+      "kiem-tra-xac-suat"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHVIII_B32_CANONICAL.md",
+      "blob": "893bcc2cb1056843949b30dd056726d4bdc45282",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHVIII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 32, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHVIII-B32-P05",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Kiểm tra 100 sản phẩm chỉ từ một máy đang trục trặc, có 20 sản phẩm lỗi. Có nên lấy 20% để dự báo lỗi cho mọi máy của nhà máy không?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Không mặc định; mẫu có thể không đại diện cho mọi máy"
+      },
+      {
+        "id": "B",
+        "text": "Có, luôn đúng 20%"
+      },
+      {
+        "id": "C",
+        "text": "Có, nếu làm tròn thành 1/5"
+      },
+      {
+        "id": "D",
+        "text": "Không, vì xác suất thực nghiệm luôn vô nghĩa"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "Điều kiện của máy được chọn khác các máy khác."
+    ],
+    "worked_solution": "20/100 đúng cho mẫu đó; máy đang trục trặc có thể không đại diện toàn nhà máy nên chưa đủ căn cứ để dự báo chung.",
+    "skill_ids": [
+      "kiem-tra-xac-suat"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHVIII_B32_CANONICAL.md",
+      "blob": "893bcc2cb1056843949b30dd056726d4bdc45282",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHVIII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 32, mục 2.3; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G8-CHVIII-B32-W01",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Kiểm tra ngẫu nhiên 160 sản phẩm: 112 không lỗi, 40 đúng 1 lỗi, 8 từ 2 lỗi trở lên. a) Tính xác suất thực nghiệm của từng nhóm. b) Ước lượng số sản phẩm từng nhóm trong 240 sản phẩm khác cùng điều kiện. c) Giải thích vì sao kết quả chỉ gần đúng.",
+    "answer_key": "a) 70%,25%,5%; b) khoảng 168,60,12; c) dự báo từ mẫu, không bảo đảm số thực tế.",
+    "worked_solution": "Tổng 160. Các tỉ số 112/160=0,7;40/160=0,25;8/160=0,05. Nhân 240 được 168,60,12. Chúng có tổng 240 và là dự báo khi điều kiện tương tự; số thực tế có thể khác.",
+    "rubric": [
+      {
+        "criterion": "Tính đúng cả ba tỉ số",
+        "points": 1
+      },
+      {
+        "criterion": "Dự báo đúng ba số lượng",
+        "points": 1
+      },
+      {
+        "criterion": "Kiểm tổng",
+        "points": 1
+      },
+      {
+        "criterion": "Nêu điều kiện và tính ước lượng",
+        "points": 1
+      }
+    ],
+    "rubric_total": 4,
+    "skill_ids": [
+      "xac-suat-thuc-nghiem"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHVIII_B32_CANONICAL.md",
+      "blob": "893bcc2cb1056843949b30dd056726d4bdc45282",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHVIII"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 32, mục 2.3; chấp nhận cách giải tương đương đúng; rubric chỉ để tự đối chiếu."
+  },
+  {
+    "item_id": "THCS-G8-CHVIII-B32-W02",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Một vòng quay công bằng có 8 ô bằng nhau, 3 ô mang nhãn A. Đợt 1 quay 40 lượt có 12 lần A, đợt 2 quay 80 lượt có 34 lần A. a) Tính xác suất theo mô hình của A. b) Tính xác suất thực nghiệm chung. c) Dự báo khoảng số lần A trong 160 lượt tiếp theo theo tỉ số thực nghiệm; giải thích sự khác nhau với dự báo theo mô hình.",
+    "answer_key": "a) 3/8; b) 23/60; c) khoảng 61 theo tỉ số thực nghiệm, 60 theo mô hình.",
+    "worked_solution": "Các ô đồng khả năng nên P(A)=3/8. Tổng 120 lượt, 46 lần A nên tỉ số 46/120=23/60. Dự báo theo thực nghiệm 160·23/60≈61,33, khoảng 61; theo mô hình 160·3/8=60. Cả hai chỉ là dự báo; mẫu hữu hạn có thể cho tỉ số khác mô hình.",
+    "rubric": [
+      {
+        "criterion": "Tính xác suất mô hình",
+        "points": 1
+      },
+      {
+        "criterion": "Gộp số lượt và tính tỉ số đúng",
+        "points": 1
+      },
+      {
+        "criterion": "Dự báo hai số lượng",
+        "points": 1
+      },
+      {
+        "criterion": "Giải thích khác biệt và không chắc chắn",
+        "points": 1
+      }
+    ],
+    "rubric_total": 4,
+    "skill_ids": [
+      "kiem-tra-xac-suat"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G8_CHVIII_B32_CANONICAL.md",
+      "blob": "893bcc2cb1056843949b30dd056726d4bdc45282",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G8_CHVIII"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 32, mục 2.2; chấp nhận cách giải tương đương đúng; rubric chỉ để tự đối chiếu."
+  }
+]

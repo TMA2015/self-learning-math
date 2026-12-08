@@ -1,0 +1,583 @@
+[
+  {
+    "collection": "SGK:G9:CHII:B04:CORE",
+    "role": "SGK_CORE",
+    "order": 1,
+    "item_id": "EQ08MICRO_004",
+    "skill_id": "pt-tich",
+    "source_ref": {
+      "path": "docs/assets/data/practice/08-phuong-trinh-bat-phuong-trinh-micro-v1.json",
+      "blob": "f2800e5f3e5823e29ae903438fcf4917b358dce1"
+    }
+  },
+  {
+    "collection": "SGK:G9:CHII:B04:CORE",
+    "role": "SGK_CORE",
+    "order": 2,
+    "item_id": "EQ08MICRO_005",
+    "skill_id": "dkxd-phuong-trinh-mau",
+    "source_ref": {
+      "path": "docs/assets/data/practice/08-phuong-trinh-bat-phuong-trinh-micro-v1.json",
+      "blob": "f2800e5f3e5823e29ae903438fcf4917b358dce1"
+    }
+  },
+  {
+    "collection": "SGK:G9:CHII:B04:CORE",
+    "role": "SGK_CORE",
+    "order": 3,
+    "item_id": "EQ08MICRO_006",
+    "skill_id": "doi-chieu-nghiem",
+    "source_ref": {
+      "path": "docs/assets/data/practice/08-phuong-trinh-bat-phuong-trinh-micro-v1.json",
+      "blob": "f2800e5f3e5823e29ae903438fcf4917b358dce1"
+    }
+  },
+  {
+    "collection": "SGK:G9:CHII:B04:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 1,
+    "item_id": "EQ08MICRO_016",
+    "skill_id": "khu-mau-phuong-trinh",
+    "source_ref": {
+      "path": "docs/assets/data/practice/08-phuong-trinh-bat-phuong-trinh-micro-v1.json",
+      "blob": "f2800e5f3e5823e29ae903438fcf4917b358dce1"
+    }
+  },
+  {
+    "collection": "SGK:G9:CHII:B05:CORE",
+    "role": "SGK_CORE",
+    "order": 1,
+    "item_id": "EQ08MICRO_007",
+    "skill_id": "bat-dang-thuc",
+    "source_ref": {
+      "path": "docs/assets/data/practice/08-phuong-trinh-bat-phuong-trinh-micro-v1.json",
+      "blob": "f2800e5f3e5823e29ae903438fcf4917b358dce1"
+    }
+  },
+  {
+    "collection": "SGK:G9:CHII:B05:CORE",
+    "role": "SGK_CORE",
+    "order": 2,
+    "item_id": "EQ08MICRO_008",
+    "skill_id": "tinh-chat-thu-tu-phep-cong",
+    "source_ref": {
+      "path": "docs/assets/data/practice/08-phuong-trinh-bat-phuong-trinh-micro-v1.json",
+      "blob": "f2800e5f3e5823e29ae903438fcf4917b358dce1"
+    }
+  },
+  {
+    "collection": "SGK:G9:CHII:B05:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 1,
+    "item_id": "EQ08MICRO_009",
+    "skill_id": "tinh-chat-thu-tu-phep-nhan",
+    "source_ref": {
+      "path": "docs/assets/data/practice/08-phuong-trinh-bat-phuong-trinh-micro-v1.json",
+      "blob": "f2800e5f3e5823e29ae903438fcf4917b358dce1"
+    }
+  },
+  {
+    "collection": "SGK:G9:CHII:B06:CORE",
+    "role": "SGK_CORE",
+    "order": 1,
+    "item_id": "EQ08MICRO_010",
+    "skill_id": "bpt-bac-nhat",
+    "source_ref": {
+      "path": "docs/assets/data/practice/08-phuong-trinh-bat-phuong-trinh-micro-v1.json",
+      "blob": "f2800e5f3e5823e29ae903438fcf4917b358dce1"
+    }
+  },
+  {
+    "collection": "SGK:G9:CHII:B06:CORE",
+    "role": "SGK_CORE",
+    "order": 2,
+    "item_id": "EQ08MICRO_011",
+    "skill_id": "doi-chieu-bpt",
+    "source_ref": {
+      "path": "docs/assets/data/practice/08-phuong-trinh-bat-phuong-trinh-micro-v1.json",
+      "blob": "f2800e5f3e5823e29ae903438fcf4917b358dce1"
+    }
+  },
+  {
+    "collection": "SGK:G9:CHII:B06:CORE",
+    "role": "SGK_CORE",
+    "order": 3,
+    "item_id": "EQ08MICRO_012",
+    "skill_id": "bieu-dien-tap-nghiem",
+    "source_ref": {
+      "path": "docs/assets/data/practice/08-phuong-trinh-bat-phuong-trinh-micro-v1.json",
+      "blob": "f2800e5f3e5823e29ae903438fcf4917b358dce1"
+    }
+  },
+  {
+    "collection": "SGK:G9:CHII:B04:CORE",
+    "role": "SGK_CORE",
+    "order": 4,
+    "item_id": "THCS-G9-CHII-B04-C01",
+    "skill_id": "pt-tich"
+  },
+  {
+    "collection": "SGK:G9:CHII:B04:FIRST_TRY",
+    "role": "SGK_FIRST_TRY",
+    "order": 1,
+    "item_id": "THCS-G9-CHII-B04-C01",
+    "skill_id": "pt-tich"
+  },
+  {
+    "collection": "SGK:G9:CHII:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 1,
+    "item_id": "THCS-G9-CHII-B04-C01",
+    "skill_id": "pt-tich",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G9:CHII:B04:CORE",
+    "role": "SGK_CORE",
+    "order": 5,
+    "item_id": "THCS-G9-CHII-B04-C02",
+    "skill_id": "dkxd-phuong-trinh-mau"
+  },
+  {
+    "collection": "SGK:G9:CHII:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 2,
+    "item_id": "THCS-G9-CHII-B04-C02",
+    "skill_id": "dkxd-phuong-trinh-mau",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G9:CHII:B04:CORE",
+    "role": "SGK_CORE",
+    "order": 6,
+    "item_id": "THCS-G9-CHII-B04-C03",
+    "skill_id": "pt-tich"
+  },
+  {
+    "collection": "SGK:G9:CHII:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 3,
+    "item_id": "THCS-G9-CHII-B04-C03",
+    "skill_id": "pt-tich",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G9:CHII:B04:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 2,
+    "item_id": "THCS-G9-CHII-B04-P01",
+    "skill_id": "pt-tich"
+  },
+  {
+    "collection": "SGK:G9:CHII:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 4,
+    "item_id": "THCS-G9-CHII-B04-P01",
+    "skill_id": "pt-tich",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G9:CHII:B04:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 3,
+    "item_id": "THCS-G9-CHII-B04-P02",
+    "skill_id": "doi-chieu-nghiem"
+  },
+  {
+    "collection": "SGK:G9:CHII:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 5,
+    "item_id": "THCS-G9-CHII-B04-P02",
+    "skill_id": "doi-chieu-nghiem",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G9:CHII:B04:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 4,
+    "item_id": "THCS-G9-CHII-B04-P03",
+    "skill_id": "khu-mau-phuong-trinh"
+  },
+  {
+    "collection": "SGK:G9:CHII:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 6,
+    "item_id": "THCS-G9-CHII-B04-P03",
+    "skill_id": "khu-mau-phuong-trinh",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G9:CHII:B04:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 5,
+    "item_id": "THCS-G9-CHII-B04-P04",
+    "skill_id": "pt-tich"
+  },
+  {
+    "collection": "SGK:G9:CHII:B04:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 6,
+    "item_id": "THCS-G9-CHII-B04-P05",
+    "skill_id": "doi-chieu-nghiem"
+  },
+  {
+    "collection": "SGK:G9:CHII:B04:WRITTEN",
+    "role": "SGK_WRITTEN",
+    "order": 1,
+    "item_id": "THCS-G9-CHII-B04-W01",
+    "skill_id": "doi-chieu-nghiem"
+  },
+  {
+    "collection": "SGK:G9:CHII:B04:WRITTEN",
+    "role": "SGK_WRITTEN",
+    "order": 2,
+    "item_id": "THCS-G9-CHII-B04-W02",
+    "skill_id": "pt-tich"
+  },
+  {
+    "collection": "SGK:G9:CHII:B05:CORE",
+    "role": "SGK_CORE",
+    "order": 3,
+    "item_id": "THCS-G9-CHII-B05-C01",
+    "skill_id": "bat-dang-thuc"
+  },
+  {
+    "collection": "SGK:G9:CHII:B05:FIRST_TRY",
+    "role": "SGK_FIRST_TRY",
+    "order": 1,
+    "item_id": "THCS-G9-CHII-B05-C01",
+    "skill_id": "bat-dang-thuc"
+  },
+  {
+    "collection": "SGK:G9:CHII:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 7,
+    "item_id": "THCS-G9-CHII-B05-C01",
+    "skill_id": "bat-dang-thuc",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G9:CHII:B05:CORE",
+    "role": "SGK_CORE",
+    "order": 4,
+    "item_id": "THCS-G9-CHII-B05-C02",
+    "skill_id": "bat-dang-thuc"
+  },
+  {
+    "collection": "SGK:G9:CHII:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 8,
+    "item_id": "THCS-G9-CHII-B05-C02",
+    "skill_id": "bat-dang-thuc",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G9:CHII:B05:CORE",
+    "role": "SGK_CORE",
+    "order": 5,
+    "item_id": "THCS-G9-CHII-B05-C03",
+    "skill_id": "tinh-chat-thu-tu-phep-nhan"
+  },
+  {
+    "collection": "SGK:G9:CHII:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 9,
+    "item_id": "THCS-G9-CHII-B05-C03",
+    "skill_id": "tinh-chat-thu-tu-phep-nhan",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G9:CHII:B05:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 2,
+    "item_id": "THCS-G9-CHII-B05-P01",
+    "skill_id": "tinh-chat-thu-tu-phep-cong"
+  },
+  {
+    "collection": "SGK:G9:CHII:B05:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 3,
+    "item_id": "THCS-G9-CHII-B05-P02",
+    "skill_id": "tinh-chat-thu-tu-phep-nhan"
+  },
+  {
+    "collection": "SGK:G9:CHII:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 10,
+    "item_id": "THCS-G9-CHII-B05-P02",
+    "skill_id": "tinh-chat-thu-tu-phep-nhan",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G9:CHII:B05:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 4,
+    "item_id": "THCS-G9-CHII-B05-P03",
+    "skill_id": "bat-dang-thuc"
+  },
+  {
+    "collection": "SGK:G9:CHII:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 11,
+    "item_id": "THCS-G9-CHII-B05-P03",
+    "skill_id": "bat-dang-thuc",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G9:CHII:B05:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 5,
+    "item_id": "THCS-G9-CHII-B05-P04",
+    "skill_id": "tinh-chat-thu-tu-phep-nhan"
+  },
+  {
+    "collection": "SGK:G9:CHII:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 12,
+    "item_id": "THCS-G9-CHII-B05-P04",
+    "skill_id": "tinh-chat-thu-tu-phep-nhan",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G9:CHII:B05:WRITTEN",
+    "role": "SGK_WRITTEN",
+    "order": 1,
+    "item_id": "THCS-G9-CHII-B05-W01",
+    "skill_id": "tinh-chat-thu-tu-phep-cong"
+  },
+  {
+    "collection": "SGK:G9:CHII:B05:WRITTEN",
+    "role": "SGK_WRITTEN",
+    "order": 2,
+    "item_id": "THCS-G9-CHII-B05-W02",
+    "skill_id": "bat-dang-thuc"
+  },
+  {
+    "collection": "SGK:G9:CHII:B06:CORE",
+    "role": "SGK_CORE",
+    "order": 4,
+    "item_id": "THCS-G9-CHII-B06-C01",
+    "skill_id": "bpt-bac-nhat"
+  },
+  {
+    "collection": "SGK:G9:CHII:B06:FIRST_TRY",
+    "role": "SGK_FIRST_TRY",
+    "order": 1,
+    "item_id": "THCS-G9-CHII-B06-C01",
+    "skill_id": "bpt-bac-nhat"
+  },
+  {
+    "collection": "SGK:G9:CHII:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 13,
+    "item_id": "THCS-G9-CHII-B06-C01",
+    "skill_id": "bpt-bac-nhat",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G9:CHII:B06:CORE",
+    "role": "SGK_CORE",
+    "order": 5,
+    "item_id": "THCS-G9-CHII-B06-C02",
+    "skill_id": "doi-chieu-bpt"
+  },
+  {
+    "collection": "SGK:G9:CHII:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 14,
+    "item_id": "THCS-G9-CHII-B06-C02",
+    "skill_id": "doi-chieu-bpt",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G9:CHII:B06:CORE",
+    "role": "SGK_CORE",
+    "order": 6,
+    "item_id": "THCS-G9-CHII-B06-C03",
+    "skill_id": "bpt-bac-nhat"
+  },
+  {
+    "collection": "SGK:G9:CHII:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 15,
+    "item_id": "THCS-G9-CHII-B06-C03",
+    "skill_id": "bpt-bac-nhat",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G9:CHII:B06:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 1,
+    "item_id": "THCS-G9-CHII-B06-P01",
+    "skill_id": "bpt-bac-nhat"
+  },
+  {
+    "collection": "SGK:G9:CHII:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 16,
+    "item_id": "THCS-G9-CHII-B06-P01",
+    "skill_id": "bpt-bac-nhat",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G9:CHII:B06:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 2,
+    "item_id": "THCS-G9-CHII-B06-P02",
+    "skill_id": "bpt-bac-nhat"
+  },
+  {
+    "collection": "SGK:G9:CHII:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 17,
+    "item_id": "THCS-G9-CHII-B06-P02",
+    "skill_id": "bpt-bac-nhat",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G9:CHII:B06:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 3,
+    "item_id": "THCS-G9-CHII-B06-P03",
+    "skill_id": "bieu-dien-tap-nghiem"
+  },
+  {
+    "collection": "SGK:G9:CHII:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 18,
+    "item_id": "THCS-G9-CHII-B06-P03",
+    "skill_id": "bieu-dien-tap-nghiem",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G9:CHII:B06:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 4,
+    "item_id": "THCS-G9-CHII-B06-P04",
+    "skill_id": "doi-chieu-bpt"
+  },
+  {
+    "collection": "SGK:G9:CHII:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 19,
+    "item_id": "THCS-G9-CHII-B06-P04",
+    "skill_id": "doi-chieu-bpt",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G9:CHII:B06:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 5,
+    "item_id": "THCS-G9-CHII-B06-P05",
+    "skill_id": "doi-chieu-bpt"
+  },
+  {
+    "collection": "SGK:G9:CHII:B06:PRACTICE",
+    "role": "SGK_PRACTICE",
+    "order": 6,
+    "item_id": "THCS-G9-CHII-B06-P06",
+    "skill_id": "bpt-bac-nhat"
+  },
+  {
+    "collection": "SGK:G9:CHII:SELF_CHECK",
+    "role": "SGK_CHAPTER_READINESS",
+    "order": 20,
+    "item_id": "THCS-G9-CHII-B06-P06",
+    "skill_id": "bpt-bac-nhat",
+    "candidate_use": {
+      "mode": "INTERACTIVE_SELF_CHECK",
+      "reveal": "AFTER_WHOLE_SUBMISSION",
+      "hints_before_submission": false
+    }
+  },
+  {
+    "collection": "SGK:G9:CHII:B06:WRITTEN",
+    "role": "SGK_WRITTEN",
+    "order": 1,
+    "item_id": "THCS-G9-CHII-B06-W01",
+    "skill_id": "doi-chieu-bpt"
+  },
+  {
+    "collection": "SGK:G9:CHII:B06:WRITTEN",
+    "role": "SGK_WRITTEN",
+    "order": 2,
+    "item_id": "THCS-G9-CHII-B06-W02",
+    "skill_id": "bpt-bac-nhat"
+  }
+]

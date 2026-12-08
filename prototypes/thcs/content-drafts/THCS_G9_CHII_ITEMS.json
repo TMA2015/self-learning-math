@@ -1,0 +1,1432 @@
+[
+  {
+    "item_id": "THCS-G9-CHII-B04-C01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Tập nghiệm của \\(x(3x-6)=0\\) là",
+    "options": [
+      {
+        "id": "A",
+        "text": "{2}"
+      },
+      {
+        "id": "B",
+        "text": "{0;2}"
+      },
+      {
+        "id": "C",
+        "text": "{0;−2}"
+      },
+      {
+        "id": "D",
+        "text": "{−2}"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Cho từng nhân tử bằng 0."
+    ],
+    "worked_solution": "x=0 hoặc 3x−6=0 ⇒ x=2. Tập nghiệm {0;2}.",
+    "skill_ids": [
+      "pt-tich"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHII_B04_CANONICAL.md",
+      "blob": "09f708e3e6dc02cae1da67d4f792410aaef89a02",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 4, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHII-B04-C02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "ĐKXĐ của \\(\\dfrac{x}{x^2-16}=\\dfrac{2}{x+4}\\) là",
+    "options": [
+      {
+        "id": "A",
+        "text": "x≠4"
+      },
+      {
+        "id": "B",
+        "text": "x≠−4"
+      },
+      {
+        "id": "C",
+        "text": "x≠0"
+      },
+      {
+        "id": "D",
+        "text": "x≠4 và x≠−4"
+      }
+    ],
+    "answer_key": "D",
+    "hints": [
+      "Phân tích x²−16 thành tích."
+    ],
+    "worked_solution": "x²−16=(x−4)(x+4), cả hai mẫu đều phải khác 0. Loại x=±4.",
+    "skill_ids": [
+      "dkxd-phuong-trinh-mau"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHII_B04_CANONICAL.md",
+      "blob": "09f708e3e6dc02cae1da67d4f792410aaef89a02",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "D"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 4, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHII-B04-C03",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Giải \\((2x-1)(4x-2)=0\\).",
+    "options": [
+      {
+        "id": "A",
+        "text": "S={1/2}"
+      },
+      {
+        "id": "B",
+        "text": "S={1/2;2}"
+      },
+      {
+        "id": "C",
+        "text": "S={−1/2}"
+      },
+      {
+        "id": "D",
+        "text": "S={1;2}"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "Hai thừa số đều bằng 0 tại cùng một giá trị."
+    ],
+    "worked_solution": "2x−1=0 và 4x−2=0 đều cho x=1/2. Chỉ ghi nghiệm một lần.",
+    "skill_ids": [
+      "pt-tich"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHII_B04_CANONICAL.md",
+      "blob": "09f708e3e6dc02cae1da67d4f792410aaef89a02",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 4, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHII-B04-P01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Giải \\(x^2-6x=7x-42\\).",
+    "options": [
+      {
+        "id": "A",
+        "text": "S={−6;7}"
+      },
+      {
+        "id": "B",
+        "text": "S={6;−7}"
+      },
+      {
+        "id": "C",
+        "text": "S={6;7}"
+      },
+      {
+        "id": "D",
+        "text": "S={13;42}"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Chuyển vế và nhóm x(x−6)−7(x−6)."
+    ],
+    "worked_solution": "(x−7)(x−6)=0 ⇒ x=6 hoặc x=7.",
+    "skill_ids": [
+      "pt-tich"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHII_B04_CANONICAL.md",
+      "blob": "09f708e3e6dc02cae1da67d4f792410aaef89a02",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 4, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHII-B04-P02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Giải \\(\\dfrac{x+4}{x-2}=\\dfrac6{x-2}\\).",
+    "options": [
+      {
+        "id": "A",
+        "text": "S={2}"
+      },
+      {
+        "id": "B",
+        "text": "S=∅"
+      },
+      {
+        "id": "C",
+        "text": "S={−2}"
+      },
+      {
+        "id": "D",
+        "text": "S={0}"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "ĐKXĐ x≠2; kiểm giá trị thu được sau khử mẫu."
+    ],
+    "worked_solution": "Khử mẫu: x+4=6 ⇒ x=2. Không thỏa ĐKXĐ nên vô nghiệm.",
+    "skill_ids": [
+      "doi-chieu-nghiem"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHII_B04_CANONICAL.md",
+      "blob": "09f708e3e6dc02cae1da67d4f792410aaef89a02",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 4, mục 2.3; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHII-B04-P03",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Giải \\(\\dfrac{3}{x+1}+\\dfrac2{x-1}=\\dfrac{9}{x^2-1}\\).",
+    "options": [
+      {
+        "id": "A",
+        "text": "S={1}"
+      },
+      {
+        "id": "B",
+        "text": "S={−2}"
+      },
+      {
+        "id": "C",
+        "text": "S=∅"
+      },
+      {
+        "id": "D",
+        "text": "S={2}"
+      }
+    ],
+    "answer_key": "D",
+    "hints": [
+      "Nhân với (x+1)(x−1), với x khác ±1."
+    ],
+    "worked_solution": "ĐKXĐ x≠±1. Khử mẫu: 3(x−1)+2(x+1)=9 ⇒ 5x=10 ⇒ x=2, thỏa ĐKXĐ. Kiểm 3/3+2/1=9/3.",
+    "skill_ids": [
+      "khu-mau-phuong-trinh"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHII_B04_CANONICAL.md",
+      "blob": "09f708e3e6dc02cae1da67d4f792410aaef89a02",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "D"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 4, mục 2.3; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHII-B04-P04",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Giải \\((3x-1)^2-16x^2=0\\).",
+    "options": [
+      {
+        "id": "A",
+        "text": "S={−1;1/7}"
+      },
+      {
+        "id": "B",
+        "text": "S={1;−1/7}"
+      },
+      {
+        "id": "C",
+        "text": "S={−1;−1/7}"
+      },
+      {
+        "id": "D",
+        "text": "S={1;1/7}"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "Dùng hiệu hai bình phương."
+    ],
+    "worked_solution": "(−x−1)(7x−1)=0 ⇒ x=−1 hoặc x=1/7.",
+    "skill_ids": [
+      "pt-tich"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHII_B04_CANONICAL.md",
+      "blob": "09f708e3e6dc02cae1da67d4f792410aaef89a02",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 4, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHII-B04-P05",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Giải \\(\\dfrac{x^2-9}{x-3}=x+3\\).",
+    "options": [
+      {
+        "id": "A",
+        "text": "S={3}"
+      },
+      {
+        "id": "B",
+        "text": "S=∅"
+      },
+      {
+        "id": "C",
+        "text": "Mọi số thực trừ 3"
+      },
+      {
+        "id": "D",
+        "text": "Mọi số thực"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "ĐKXĐ x≠3; phân tích tử x²−9."
+    ],
+    "worked_solution": "Với x≠3, (x²−9)/(x−3)=x+3 luôn đúng. Mọi số thực khác 3 là nghiệm.",
+    "skill_ids": [
+      "doi-chieu-nghiem"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHII_B04_CANONICAL.md",
+      "blob": "09f708e3e6dc02cae1da67d4f792410aaef89a02",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 4, mục 2.3; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHII-B04-W01",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Giải \\(\\dfrac{x}{x-4}+\\dfrac3{x+4}=\\dfrac{8x}{x^2-16}\\).",
+    "answer_key": "S={−3}.",
+    "worked_solution": "ĐKXĐ x≠±4. Nhân với (x−4)(x+4): x(x+4)+3(x−4)=8x ⇒ x²−x−12=0 ⇒ (x−4)(x+3)=0. x=4 bị loại, x=−3 thỏa ĐKXĐ. Thay lại: 3/7+3=24/7; vế phải cũng 24/7.",
+    "rubric": [
+      {
+        "criterion": "Tìm đúng ĐKXĐ",
+        "points": 1
+      },
+      {
+        "criterion": "Khử mẫu và thu gọn đúng",
+        "points": 1
+      },
+      {
+        "criterion": "Phân tích thành tích và tìm hai giá trị",
+        "points": 1
+      },
+      {
+        "criterion": "Đối chiếu, loại 4 và kết luận",
+        "points": 1
+      }
+    ],
+    "rubric_total": 4,
+    "skill_ids": [
+      "doi-chieu-nghiem"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHII_B04_CANONICAL.md",
+      "blob": "09f708e3e6dc02cae1da67d4f792410aaef89a02",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHII"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 4, mục 2.3; chấp nhận cách giải tương đương đúng; rubric chỉ để tự đối chiếu."
+  },
+  {
+    "item_id": "THCS-G9-CHII-B04-W02",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Một hình chữ nhật có chiều dài hơn chiều rộng 5 m và diện tích 84 m². Tìm kích thước bằng cách lập phương trình và đưa về phương trình tích.",
+    "answer_key": "Rộng 7 m; dài 12 m.",
+    "worked_solution": "Gọi chiều rộng x>0 (m), chiều dài x+5. Lập x(x+5)=84 ⇒ x²+5x−84=0 ⇒ (x−7)(x+12)=0. x=7 hoặc x=−12. Chọn x=7, chiều dài 12. Kiểm 7·12=84.",
+    "rubric": [
+      {
+        "criterion": "Chọn ẩn, điều kiện và lập phương trình",
+        "points": 1
+      },
+      {
+        "criterion": "Đưa về tích đúng",
+        "points": 1
+      },
+      {
+        "criterion": "Giải hai nhân tử",
+        "points": 1
+      },
+      {
+        "criterion": "Chọn nghiệm phù hợp và kết luận",
+        "points": 1
+      }
+    ],
+    "rubric_total": 4,
+    "skill_ids": [
+      "pt-tich"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHII_B04_CANONICAL.md",
+      "blob": "09f708e3e6dc02cae1da67d4f792410aaef89a02",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHII"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 4, mục 2.1; chấp nhận cách giải tương đương đúng; rubric chỉ để tự đối chiếu."
+  },
+  {
+    "item_id": "THCS-G9-CHII-B05-C01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Cụm từ “nhiệt độ t không thấp hơn −5°C” được biểu diễn bởi",
+    "options": [
+      {
+        "id": "A",
+        "text": "t≤−5"
+      },
+      {
+        "id": "B",
+        "text": "t>−5"
+      },
+      {
+        "id": "C",
+        "text": "t≥−5"
+      },
+      {
+        "id": "D",
+        "text": "t<−5"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Không thấp hơn bao gồm bằng."
+    ],
+    "worked_solution": "t≥−5, nhận cả t=−5.",
+    "skill_ids": [
+      "bat-dang-thuc"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHII_B05_CANONICAL.md",
+      "blob": "a10bc4cc048e04644d66232e3bc985d5e98cf2c3",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 5, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHII-B05-C02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Nếu a≤b và b<c thì kết luận chắc chắn là",
+    "options": [
+      {
+        "id": "A",
+        "text": "a<c"
+      },
+      {
+        "id": "B",
+        "text": "a=c"
+      },
+      {
+        "id": "C",
+        "text": "a>c"
+      },
+      {
+        "id": "D",
+        "text": "a≥c"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "Nối các quan hệ qua b; có ít nhất một dấu nghiêm ngặt."
+    ],
+    "worked_solution": "Theo bắc cầu, a≤b<c nên a<c.",
+    "skill_ids": [
+      "bat-dang-thuc"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHII_B05_CANONICAL.md",
+      "blob": "a10bc4cc048e04644d66232e3bc985d5e98cf2c3",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 5, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHII-B05-C03",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Nếu a>b, nhân cả hai vế với −4 cho",
+    "options": [
+      {
+        "id": "A",
+        "text": "−4a>−4b"
+      },
+      {
+        "id": "B",
+        "text": "4a<4b"
+      },
+      {
+        "id": "C",
+        "text": "−4a=−4b"
+      },
+      {
+        "id": "D",
+        "text": "−4a<−4b"
+      }
+    ],
+    "answer_key": "D",
+    "hints": [
+      "Nhân với số âm phải đổi chiều."
+    ],
+    "worked_solution": "−4<0 nên a>b suy −4a<−4b.",
+    "skill_ids": [
+      "tinh-chat-thu-tu-phep-nhan"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHII_B05_CANONICAL.md",
+      "blob": "a10bc4cc048e04644d66232e3bc985d5e98cf2c3",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "D"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 5, mục 2.3; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHII-B05-P01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Cho a>b. So sánh a−12 và b−12.",
+    "options": [
+      {
+        "id": "A",
+        "text": "a−12<b−12"
+      },
+      {
+        "id": "B",
+        "text": "a−12>b−12"
+      },
+      {
+        "id": "C",
+        "text": "a−12=b−12"
+      },
+      {
+        "id": "D",
+        "text": "Không thể so sánh"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Cộng cùng −12 không đổi chiều."
+    ],
+    "worked_solution": "a>b ⇒ a−12>b−12.",
+    "skill_ids": [
+      "tinh-chat-thu-tu-phep-cong"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHII_B05_CANONICAL.md",
+      "blob": "a10bc4cc048e04644d66232e3bc985d5e98cf2c3",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 5, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHII-B05-P02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Cho a<b. Khẳng định nào luôn đúng?",
+    "options": [
+      {
+        "id": "A",
+        "text": "−3a+4<−3b+4"
+      },
+      {
+        "id": "B",
+        "text": "a²<b²"
+      },
+      {
+        "id": "C",
+        "text": "−3a+4>−3b+4"
+      },
+      {
+        "id": "D",
+        "text": "ac<bc với mọi c thực"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Nhân với −3 rồi cộng 4."
+    ],
+    "worked_solution": "Nhân số âm đổi chiều; cộng cùng 4 giữ chiều. B sai khi a,b âm; D sai khi c≤0.",
+    "skill_ids": [
+      "tinh-chat-thu-tu-phep-nhan"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHII_B05_CANONICAL.md",
+      "blob": "a10bc4cc048e04644d66232e3bc985d5e98cf2c3",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 5, mục 2.3; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHII-B05-P03",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "So sánh 52/51 và 48/49 mà không quy đồng.",
+    "options": [
+      {
+        "id": "A",
+        "text": "52/51>48/49"
+      },
+      {
+        "id": "B",
+        "text": "52/51<48/49"
+      },
+      {
+        "id": "C",
+        "text": "52/51=48/49"
+      },
+      {
+        "id": "D",
+        "text": "Không đủ dữ kiện"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "So sánh từng phân số với 1."
+    ],
+    "worked_solution": "52/51>1>48/49 nên 52/51>48/49.",
+    "skill_ids": [
+      "bat-dang-thuc"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHII_B05_CANONICAL.md",
+      "blob": "a10bc4cc048e04644d66232e3bc985d5e98cf2c3",
+      "heading": "§2.4",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 5, mục 2.4; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHII-B05-P04",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Cho 0<a<b. Chuỗi so sánh nào đúng?",
+    "options": [
+      {
+        "id": "A",
+        "text": "b²<ab<a²"
+      },
+      {
+        "id": "B",
+        "text": "a²>b²>ab"
+      },
+      {
+        "id": "C",
+        "text": "a²=ab=b²"
+      },
+      {
+        "id": "D",
+        "text": "a²<ab<b²"
+      }
+    ],
+    "answer_key": "D",
+    "hints": [
+      "Nhân a<b lần lượt với a>0 và b>0."
+    ],
+    "worked_solution": "a²<ab; ab<b², nên a²<ab<b².",
+    "skill_ids": [
+      "tinh-chat-thu-tu-phep-nhan"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHII_B05_CANONICAL.md",
+      "blob": "a10bc4cc048e04644d66232e3bc985d5e98cf2c3",
+      "heading": "§2.4",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "D"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 5, mục 2.4; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHII-B05-W01",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Cho a>b. Chứng minh 4a−1>4b−3 và −2a+5<−2b+7.",
+    "answer_key": "Hai bất đẳng thức đều đúng.",
+    "worked_solution": "a>b ⇒ 4a>4b ⇒ 4a−1>4b−1>4b−3. Nhân a>b với −2: −2a<−2b ⇒ −2a+5<−2b+5<−2b+7. Dùng tính bắc cầu.",
+    "rubric": [
+      {
+        "criterion": "Nhân dương giữ chiều",
+        "points": 1
+      },
+      {
+        "criterion": "Cộng và bắc cầu đúng bất đẳng thức thứ nhất",
+        "points": 1
+      },
+      {
+        "criterion": "Nhân âm đổi chiều",
+        "points": 1
+      },
+      {
+        "criterion": "Cộng và bắc cầu đúng bất đẳng thức thứ hai",
+        "points": 1
+      }
+    ],
+    "rubric_total": 4,
+    "skill_ids": [
+      "tinh-chat-thu-tu-phep-cong"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHII_B05_CANONICAL.md",
+      "blob": "a10bc4cc048e04644d66232e3bc985d5e98cf2c3",
+      "heading": "§2.4",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHII"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 5, mục 2.4; chấp nhận cách giải tương đương đúng; rubric chỉ để tự đối chiếu."
+  },
+  {
+    "item_id": "THCS-G9-CHII-B05-W02",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Chứng minh \\(x^2-6x+10\\ge1\\) với mọi x thực. Tìm x để xảy ra dấu bằng.",
+    "answer_key": "Đúng với mọi x; dấu bằng khi x=3.",
+    "worked_solution": "x²−6x+10=(x−3)²+1. Bình phương không âm, nên biểu thức ≥1. Dấu bằng khi x−3=0 ⇒ x=3.",
+    "rubric": [
+      {
+        "criterion": "Biến đổi về bình phương đúng",
+        "points": 1
+      },
+      {
+        "criterion": "Dùng tính không âm và kết luận",
+        "points": 1
+      },
+      {
+        "criterion": "Xác định đúng điều kiện dấu bằng",
+        "points": 1
+      }
+    ],
+    "rubric_total": 3,
+    "skill_ids": [
+      "bat-dang-thuc"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHII_B05_CANONICAL.md",
+      "blob": "a10bc4cc048e04644d66232e3bc985d5e98cf2c3",
+      "heading": "§2.4",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHII"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 5, mục 2.4; chấp nhận cách giải tương đương đúng; rubric chỉ để tự đối chiếu."
+  },
+  {
+    "item_id": "THCS-G9-CHII-B06-C01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Bất phương trình nào là bậc nhất một ẩn?",
+    "options": [
+      {
+        "id": "A",
+        "text": "x²−1>0"
+      },
+      {
+        "id": "B",
+        "text": "−7x+2≤0"
+      },
+      {
+        "id": "C",
+        "text": "0x−3≥0"
+      },
+      {
+        "id": "D",
+        "text": "1/x<2"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Dạng ax+b so với 0, hệ số a khác 0."
+    ],
+    "worked_solution": "−7x+2≤0 có a=−7 khác 0.",
+    "skill_ids": [
+      "bpt-bac-nhat"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHII_B06_CANONICAL.md",
+      "blob": "ada39e04fb60c324b8039bed311c5816e0c92909",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 6, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHII-B06-C02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Số nào không là nghiệm của 5x−2≥8?",
+    "options": [
+      {
+        "id": "A",
+        "text": "2"
+      },
+      {
+        "id": "B",
+        "text": "3"
+      },
+      {
+        "id": "C",
+        "text": "5"
+      },
+      {
+        "id": "D",
+        "text": "1"
+      }
+    ],
+    "answer_key": "D",
+    "hints": [
+      "Thay từng số; x=2 là điểm biên được nhận."
+    ],
+    "worked_solution": "5x−2≥8 ⇒ x≥2; x=1 không thỏa.",
+    "skill_ids": [
+      "doi-chieu-bpt"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHII_B06_CANONICAL.md",
+      "blob": "ada39e04fb60c324b8039bed311c5816e0c92909",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "D"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 6, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHII-B06-C03",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Giải \\(-6x+9<0\\).",
+    "options": [
+      {
+        "id": "A",
+        "text": "x>3/2"
+      },
+      {
+        "id": "B",
+        "text": "x<3/2"
+      },
+      {
+        "id": "C",
+        "text": "x≥3/2"
+      },
+      {
+        "id": "D",
+        "text": "x>−3/2"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "Chuyển 9 rồi chia cho −6; đổi chiều."
+    ],
+    "worked_solution": "−6x<−9 ⇒ x>3/2.",
+    "skill_ids": [
+      "bpt-bac-nhat"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHII_B06_CANONICAL.md",
+      "blob": "ada39e04fb60c324b8039bed311c5816e0c92909",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 6, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHII-B06-P01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Giải \\(3(2x-1)\\le2x+9\\).",
+    "options": [
+      {
+        "id": "A",
+        "text": "x≥3"
+      },
+      {
+        "id": "B",
+        "text": "x<3"
+      },
+      {
+        "id": "C",
+        "text": "x≤3"
+      },
+      {
+        "id": "D",
+        "text": "x≤2"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Khai triển, chuyển hạng tử x sang trái."
+    ],
+    "worked_solution": "6x−3≤2x+9 ⇒ 4x≤12 ⇒ x≤3.",
+    "skill_ids": [
+      "bpt-bac-nhat"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHII_B06_CANONICAL.md",
+      "blob": "ada39e04fb60c324b8039bed311c5816e0c92909",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 6, mục 2.3; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHII-B06-P02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Giải \\(5x^2-3x+1>5x^2+2x-9\\).",
+    "options": [
+      {
+        "id": "A",
+        "text": "x>2"
+      },
+      {
+        "id": "B",
+        "text": "x<2"
+      },
+      {
+        "id": "C",
+        "text": "x≤2"
+      },
+      {
+        "id": "D",
+        "text": "x<−2"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Trừ 5x² ở hai vế, rồi khử −5."
+    ],
+    "worked_solution": "−5x>−10 ⇒ x<2.",
+    "skill_ids": [
+      "bpt-bac-nhat"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHII_B06_CANONICAL.md",
+      "blob": "ada39e04fb60c324b8039bed311c5816e0c92909",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 6, mục 2.3; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHII-B06-P03",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Nghiệm của \\(-2x-6\\ge0\\) được mô tả trên trục số như thế nào?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Điểm −3 rỗng, tô phải"
+      },
+      {
+        "id": "B",
+        "text": "Điểm −3 đặc, tô phải"
+      },
+      {
+        "id": "C",
+        "text": "Điểm 3 đặc, tô trái"
+      },
+      {
+        "id": "D",
+        "text": "Điểm −3 đặc, tô trái"
+      }
+    ],
+    "answer_key": "D",
+    "hints": [
+      "Chia cho −2 và giữ dấu bằng khi đổi chiều."
+    ],
+    "worked_solution": "−2x≥6 ⇒ x≤−3; nhận −3 và các số bên trái.",
+    "skill_ids": [
+      "bieu-dien-tap-nghiem"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHII_B06_CANONICAL.md",
+      "blob": "ada39e04fb60c324b8039bed311c5816e0c92909",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "D"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 6, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHII-B06-P04",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Một xe chở tối đa 510 kg. Hàng có sẵn 184 kg; mỗi bao thêm 27 kg. Không có tải khác. Xe chở thêm tối đa bao nhiêu bao?",
+    "options": [
+      {
+        "id": "A",
+        "text": "12"
+      },
+      {
+        "id": "B",
+        "text": "13"
+      },
+      {
+        "id": "C",
+        "text": "11"
+      },
+      {
+        "id": "D",
+        "text": "14"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "Giải 184+27n≤510, n nguyên không âm."
+    ],
+    "worked_solution": "27n≤326 ⇒ n≤326/27≈12,07; tối đa 12 bao. Kiểm 508≤510, 535>510.",
+    "skill_ids": [
+      "doi-chieu-bpt"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHII_B06_CANONICAL.md",
+      "blob": "ada39e04fb60c324b8039bed311c5816e0c92909",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 6, mục 2.3; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHII-B06-P05",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Cần mua ít nhất bao nhiêu vé giá 18 nghìn đồng/vé để tổng tiền vé vượt 200 nghìn đồng?",
+    "options": [
+      {
+        "id": "A",
+        "text": "10 vé"
+      },
+      {
+        "id": "B",
+        "text": "11 vé"
+      },
+      {
+        "id": "C",
+        "text": "12 vé"
+      },
+      {
+        "id": "D",
+        "text": "13 vé"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Từ “vượt” cho dấu >; n nguyên."
+    ],
+    "worked_solution": "18n>200 ⇒ n>100/9≈11,11. Ít nhất 12 vé; 11 vé chỉ 198 nghìn.",
+    "skill_ids": [
+      "doi-chieu-bpt"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHII_B06_CANONICAL.md",
+      "blob": "ada39e04fb60c324b8039bed311c5816e0c92909",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 6, mục 2.3; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHII-B06-P06",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Giải \\(\\dfrac{x-1}{3}-\\dfrac{x+2}{2}\\ge1\\).",
+    "options": [
+      {
+        "id": "A",
+        "text": "x≥−14"
+      },
+      {
+        "id": "B",
+        "text": "x≤−14"
+      },
+      {
+        "id": "C",
+        "text": "x≤−8"
+      },
+      {
+        "id": "D",
+        "text": "x≥14"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Nhân cả hai vế với 6, là số dương."
+    ],
+    "worked_solution": "2(x−1)−3(x+2)≥6 ⇒ −x−8≥6 ⇒ x≤−14.",
+    "skill_ids": [
+      "bpt-bac-nhat"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHII_B06_CANONICAL.md",
+      "blob": "ada39e04fb60c324b8039bed311c5816e0c92909",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHII"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 6, mục 2.3; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHII-B06-W01",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Một câu lạc bộ có quỹ 950 nghìn đồng, chi phí thuê phòng cố định 260 nghìn đồng, và chi phí 38 nghìn đồng cho mỗi người. Hỏi có thể tổ chức cho nhiều nhất bao nhiêu người? Giả sử không có khoản chi khác.",
+    "answer_key": "18 người.",
+    "worked_solution": "Gọi n nguyên không âm là số người. Điều kiện 260+38n≤950 ⇒ 38n≤690 ⇒ n≤345/19≈18,16. Chọn n=18. Kiểm tổng 944 nghìn đồng; 19 người cần 982 nghìn đồng, vượt quỹ.",
+    "rubric": [
+      {
+        "criterion": "Chọn ẩn, đơn vị và điều kiện",
+        "points": 1
+      },
+      {
+        "criterion": "Lập bất phương trình đúng",
+        "points": 1
+      },
+      {
+        "criterion": "Giải đúng miền nghiệm",
+        "points": 1
+      },
+      {
+        "criterion": "Chọn số nguyên lớn nhất và kiểm tra",
+        "points": 1
+      }
+    ],
+    "rubric_total": 4,
+    "skill_ids": [
+      "doi-chieu-bpt"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHII_B06_CANONICAL.md",
+      "blob": "ada39e04fb60c324b8039bed311c5816e0c92909",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHII"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 6, mục 2.3; chấp nhận cách giải tương đương đúng; rubric chỉ để tự đối chiếu."
+  },
+  {
+    "item_id": "THCS-G9-CHII-B06-W02",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Giải \\(3(x-2)(x+2)>3x^2-5x+8\\). Biểu diễn tập nghiệm trên trục số và kiểm tra x=4 có là nghiệm không.",
+    "answer_key": "x>4; điểm 4 rỗng, tô phải; x=4 không là nghiệm.",
+    "worked_solution": "Khai triển 3x²−12>3x²−5x+8 ⇒ 5x>20 ⇒ x>4. Trục số: đầu mút 4 rỗng, tô phải. Tại x=4 hai vế đều bằng 36, không thỏa dấu >.",
+    "rubric": [
+      {
+        "criterion": "Khai triển đúng và triệt tiêu bậc hai",
+        "points": 1
+      },
+      {
+        "criterion": "Giải đúng bất phương trình",
+        "points": 1
+      },
+      {
+        "criterion": "Biểu diễn đúng miền nghiệm",
+        "points": 1
+      },
+      {
+        "criterion": "Kiểm x=4 và giải thích",
+        "points": 1
+      }
+    ],
+    "rubric_total": 4,
+    "skill_ids": [
+      "bpt-bac-nhat"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHII_B06_CANONICAL.md",
+      "blob": "ada39e04fb60c324b8039bed311c5816e0c92909",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHII"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 6, mục 2.3; chấp nhận cách giải tương đương đúng; rubric chỉ để tự đối chiếu."
+  }
+]

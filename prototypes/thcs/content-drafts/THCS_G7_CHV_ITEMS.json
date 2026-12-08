@@ -1,0 +1,921 @@
+[
+  {
+    "item_id": "THCS-G7-CHV-B17-C01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Dãy nào là dữ liệu không là số nhưng có thứ tự về mức độ?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Tên các loài hoa"
+      },
+      {
+        "id": "B",
+        "text": "Mức hài lòng: thấp, trung bình, cao"
+      },
+      {
+        "id": "C",
+        "text": "Số bông hoa trong chậu"
+      },
+      {
+        "id": "D",
+        "text": "Mã các chậu hoa"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Tìm các mức đánh giá có thể xếp từ thấp đến cao."
+    ],
+    "worked_solution": "Mức hài lòng là định tính có thứ tự. Tên và mã là nhãn; số bông là định lượng.",
+    "skill_ids": [
+      "du-lieu-phan-loai"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHV_B17_CANONICAL.md",
+      "blob": "31404e8d4e8a092217a3634d19c287c0a2505002",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHV"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 17, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHV-B17-C02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Muốn khảo sát sở thích ăn trưa của toàn bộ học sinh khối 7, cách nào hợp lí hơn?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Chỉ hỏi lớp 7A vì gần phòng ăn"
+      },
+      {
+        "id": "B",
+        "text": "Chỉ hỏi những bạn thích ăn ở trường"
+      },
+      {
+        "id": "C",
+        "text": "Chọn ngẫu nhiên học sinh từ tất cả các lớp khối 7"
+      },
+      {
+        "id": "D",
+        "text": "Hỏi học sinh của khối khác"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Đối tượng là cả khối 7, không phải một nhóm nhỏ đặc thù."
+    ],
+    "worked_solution": "Chọn từ tất cả các lớp giúp bao quát đối tượng và hạn chế thiên lệch.",
+    "skill_ids": [
+      "thu-thap-du-lieu"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHV_B17_CANONICAL.md",
+      "blob": "31404e8d4e8a092217a3634d19c287c0a2505002",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHV"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 17, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHV-B17-P01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Muốn thu thập số phút đọc sách trong ngày hôm qua, câu hỏi nào rõ nhất?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Bạn có đọc sách nhiều không?"
+      },
+      {
+        "id": "B",
+        "text": "Bạn thích sách chứ?"
+      },
+      {
+        "id": "C",
+        "text": "Hôm qua bạn dành bao nhiêu phút để đọc sách?"
+      },
+      {
+        "id": "D",
+        "text": "Bạn có phải người chăm đọc sách không?"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Câu hỏi cần rõ đại lượng, thời gian và đơn vị."
+    ],
+    "worked_solution": "Câu C hỏi đúng số phút trong khoảng thời gian đã xác định, không dùng nhận xét mơ hồ.",
+    "skill_ids": [
+      "thu-thap-du-lieu"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHV_B17_CANONICAL.md",
+      "blob": "31404e8d4e8a092217a3634d19c287c0a2505002",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHV"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 17, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHV-B17-P02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Giả định 18 trong 24 thành viên câu lạc bộ cờ vua thích chơi cờ. Kết luận nào có căn cứ?",
+    "options": [
+      {
+        "id": "A",
+        "text": "75% thành viên được hỏi thích chơi cờ"
+      },
+      {
+        "id": "B",
+        "text": "75% học sinh toàn trường thích chơi cờ"
+      },
+      {
+        "id": "C",
+        "text": "Câu lạc bộ làm 75% học sinh thích cờ"
+      },
+      {
+        "id": "D",
+        "text": "Mọi học sinh thích cờ"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "Xác định mẫu đã khảo sát và tổng số người được hỏi."
+    ],
+    "worked_solution": "18/24 = 75%. Chỉ có dữ liệu của 24 thành viên, chưa đủ để suy rộng hay kết luận nguyên nhân.",
+    "skill_ids": [
+      "nhan-xet-du-lieu"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHV_B17_CANONICAL.md",
+      "blob": "31404e8d4e8a092217a3634d19c287c0a2505002",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHV"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 17, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHV-B17-P03",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Trong phiếu hỏi số cuốn sách đọc tháng trước, một bạn ghi 0, một bạn để trống. Cách ghi dữ liệu nào đúng?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Đều ghi 0"
+      },
+      {
+        "id": "B",
+        "text": "Đều ghi chưa trả lời"
+      },
+      {
+        "id": "C",
+        "text": "Ghi 0 cho bạn đầu; ghi thiếu dữ liệu cho bạn sau"
+      },
+      {
+        "id": "D",
+        "text": "Bỏ cả hai và kết luận cả hai không đọc"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "0 là câu trả lời có nghĩa; bỏ trống là chưa biết."
+    ],
+    "worked_solution": "Chỉ bạn đầu cung cấp giá trị 0. Không được tự thay câu trả lời thiếu bằng 0.",
+    "skill_ids": [
+      "du-lieu-phan-loai"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHV_B17_CANONICAL.md",
+      "blob": "31404e8d4e8a092217a3634d19c287c0a2505002",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHV"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 17, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHV-B17-W01",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Nhà trường muốn tìm hiểu thói quen đến trường của học sinh khối 7. (a) Soạn ba câu hỏi thu dữ liệu về thời gian di chuyển (phút), phương tiện chính và mức hài lòng theo ba mức. (b) Phân loại ba dãy dữ liệu. (c) Đề xuất cách chọn người khảo sát hạn chế thiên lệch. (d) Nêu vì sao chỉ hỏi những bạn đi xe đạp không phù hợp.",
+    "answer_key": "Ba câu hỏi rõ ràng; định lượng, định tính không thứ tự, định tính có thứ tự; chọn ngẫu nhiên từ các lớp; chỉ hỏi người đi xe đạp gây thiên lệch.",
+    "worked_solution": "Ví dụ: Hôm nay bạn đến trường mất bao nhiêu phút? Bạn dùng phương tiện chính nào (đi bộ, xe đạp, xe buýt, khác; chọn một)? Bạn hài lòng thế nào (thấp, vừa, cao)? Thời gian là định lượng, phương tiện là định tính không thứ tự mức độ, hài lòng là định tính có thứ tự. Chọn ngẫu nhiên học sinh ở các lớp, chú ý sĩ số. Chỉ hỏi người đi xe đạp bỏ qua người dùng phương tiện khác, không đại diện cho cả khối.",
+    "rubric": [
+      {
+        "criterion": "Ba câu hỏi đúng đại lượng, đơn vị/mức và đối tượng.",
+        "points": 1
+      },
+      {
+        "criterion": "Phân loại đủ ba dãy.",
+        "points": 1
+      },
+      {
+        "criterion": "Cách chọn người bao quát, ngẫu nhiên.",
+        "points": 1
+      },
+      {
+        "criterion": "Giải thích đúng thiên lệch.",
+        "points": 1
+      }
+    ],
+    "rubric_total": 4,
+    "skill_ids": [
+      "thu-thap-du-lieu",
+      "du-lieu-phan-loai",
+      "nhan-xet-du-lieu"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHV_B17_CANONICAL.md",
+      "blob": "31404e8d4e8a092217a3634d19c287c0a2505002",
+      "heading": "§2.1–2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHV"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 17; chấp nhận cách giải tương đương đúng; rubric chỉ để tự đối chiếu."
+  },
+  {
+    "item_id": "THCS-G7-CHV-B18-C01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Một hình quạt bằng một nửa hình tròn biểu diễn tỉ lệ nào?",
+    "options": [
+      {
+        "id": "A",
+        "text": "25%"
+      },
+      {
+        "id": "B",
+        "text": "50%"
+      },
+      {
+        "id": "C",
+        "text": "100%"
+      },
+      {
+        "id": "D",
+        "text": "180%"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Toàn hình tròn tương ứng 100%."
+    ],
+    "worked_solution": "Một nửa của 100% là 50%.",
+    "skill_ids": [
+      "bieu-do-quat-tron"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHV_B18_CANONICAL.md",
+      "blob": "01617b10ae3454fad5568c35a03c3695f190b62a",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHV"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 18, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHV-B18-C02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Khung hình tròn chia sẵn 20 phần bằng nhau. Nhóm chiếm 35% cần tô bao nhiêu phần?",
+    "options": [
+      {
+        "id": "A",
+        "text": "5"
+      },
+      {
+        "id": "B",
+        "text": "7"
+      },
+      {
+        "id": "C",
+        "text": "10"
+      },
+      {
+        "id": "D",
+        "text": "14"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Mỗi phần chiếm 100% : 20."
+    ],
+    "worked_solution": "Mỗi phần là 5%; 35% : 5% = 7 phần.",
+    "skill_ids": [
+      "chuyen-bang-bieu-do"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHV_B18_CANONICAL.md",
+      "blob": "01617b10ae3454fad5568c35a03c3695f190b62a",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHV"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 18, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHV-B18-P01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Giả định biểu đồ của 160 lượt mượn sách có các nhóm 30%, 25%, 15% và phần còn lại. Nhóm còn lại có bao nhiêu lượt?",
+    "options": [
+      {
+        "id": "A",
+        "text": "30"
+      },
+      {
+        "id": "B",
+        "text": "48"
+      },
+      {
+        "id": "C",
+        "text": "56"
+      },
+      {
+        "id": "D",
+        "text": "112"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Tìm phần trăm còn lại rồi nhân với tổng."
+    ],
+    "worked_solution": "100% − 30% − 25% − 15% = 30%; 160 × 0,30 = 48.",
+    "skill_ids": [
+      "bieu-do-quat-tron"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHV_B18_CANONICAL.md",
+      "blob": "01617b10ae3454fad5568c35a03c3695f190b62a",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHV"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 18, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHV-B18-P02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Giả định nhóm A có 50 người, 40% chọn X; nhóm B có 80 người, 30% chọn X. Nhóm nào có số người chọn X nhiều hơn?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A nhiều hơn 10 người"
+      },
+      {
+        "id": "B",
+        "text": "A nhiều hơn 4 người"
+      },
+      {
+        "id": "C",
+        "text": "B nhiều hơn 4 người"
+      },
+      {
+        "id": "D",
+        "text": "Hai nhóm bằng nhau"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Tính số người của mỗi nhóm, không chỉ so phần trăm."
+    ],
+    "worked_solution": "A: 50 × 0,4 = 20; B: 80 × 0,3 = 24; B nhiều hơn 4.",
+    "skill_ids": [
+      "nhan-xet-du-lieu"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHV_B18_CANONICAL.md",
+      "blob": "01617b10ae3454fad5568c35a03c3695f190b62a",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHV"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 18, mục 2.3; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHV-B18-P03",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Giả định mỗi người có thể chọn nhiều môn thể thao yêu thích; 60% chọn bơi, 55% chọn chạy. Có nên đưa trực tiếp hai tỉ lệ này vào cùng một biểu đồ quạt tròn biểu diễn số người không?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Có, tổng luôn bằng 100%"
+      },
+      {
+        "id": "B",
+        "text": "Có, vì mỗi tỉ lệ dưới 100%"
+      },
+      {
+        "id": "C",
+        "text": "Không, các nhóm có thể chồng lặp và tổng 115%"
+      },
+      {
+        "id": "D",
+        "text": "Không, vì không được dùng phần trăm"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Xem các nhóm có chia toàn bộ người thành những phần riêng không."
+    ],
+    "worked_solution": "60% + 55% = 115%, do có thể chọn cả hai. Hai nhóm không phải các phần không chồng lặp của một tổng.",
+    "skill_ids": [
+      "chon-bieu-do"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHV_B18_CANONICAL.md",
+      "blob": "01617b10ae3454fad5568c35a03c3695f190b62a",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHV"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 18, mục 2.3; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHV-B18-W01",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Giả định 80 học sinh mỗi em chọn đúng một hoạt động: vẽ 28, đọc 20, thể thao 24, khác 8. (a) Tính tỉ lệ từng nhóm. (b) Trên hình tròn chia 20 hình quạt bằng nhau, hoàn thiện biểu đồ bằng số phần tô, nhãn và chú giải. (c) Nhóm nào lớn nhất? Hai nhóm đọc và thể thao có bao nhiêu học sinh và chiếm bao nhiêu phần trăm?",
+    "answer_key": "35%,25%,30%,10%; tô 7,5,6,2 phần; vẽ lớn nhất; đọc và thể thao: 44 em, 55%.",
+    "worked_solution": "Tổng 28+20+24+8=80. Tỉ lệ lần lượt 28/80=35%, 20/80=25%, 24/80=30%, 8/80=10%. Mỗi quạt nhỏ chiếm 5%; tô 7,5,6,2 quạt liền nhau theo từng nhóm, ghi nhãn và chú giải. Vẽ chiếm 35%, lớn nhất. Đọc và thể thao: 20+24=44 em, 25%+30%=55%.",
+    "rubric": [
+      {
+        "criterion": "Tính đúng bốn tỉ lệ, tổng 100%.",
+        "points": 1
+      },
+      {
+        "criterion": "Hoàn thiện số quạt đúng.",
+        "points": 1
+      },
+      {
+        "criterion": "Tiêu đề, nhãn, chú giải rõ.",
+        "points": 1
+      },
+      {
+        "criterion": "Nhận xét và tính nhóm gộp đúng.",
+        "points": 1
+      }
+    ],
+    "rubric_total": 4,
+    "skill_ids": [
+      "bieu-do-quat-tron",
+      "chuyen-bang-bieu-do",
+      "nhan-xet-du-lieu"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHV_B18_CANONICAL.md",
+      "blob": "01617b10ae3454fad5568c35a03c3695f190b62a",
+      "heading": "§2.1–2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHV"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 18; chấp nhận cách giải tương đương đúng; rubric chỉ để tự đối chiếu."
+  },
+  {
+    "item_id": "THCS-G7-CHV-B19-C01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Trong biểu đồ đoạn thẳng số sách mượn theo ngày, trục ngang và trục đứng lần lượt biểu diễn gì?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Số sách và ngày"
+      },
+      {
+        "id": "B",
+        "text": "Ngày và số sách"
+      },
+      {
+        "id": "C",
+        "text": "Cả hai đều là ngày"
+      },
+      {
+        "id": "D",
+        "text": "Cả hai đều là số sách"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Thời gian nằm trên trục ngang."
+    ],
+    "worked_solution": "Trục ngang biểu diễn ngày; trục đứng biểu diễn số cuốn sách.",
+    "skill_ids": [
+      "doc-bieu-do-doan-thang"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHV_B19_CANONICAL.md",
+      "blob": "abb19f93852817151db4281d3e0751b3a02e0ba3",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHV"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 19, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHV-B19-C02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Hai điểm liên tiếp trên biểu đồ đoạn thẳng có cùng giá trị. Đoạn nối chúng có đặc điểm gì?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Đi lên"
+      },
+      {
+        "id": "B",
+        "text": "Đi xuống"
+      },
+      {
+        "id": "C",
+        "text": "Nằm ngang"
+      },
+      {
+        "id": "D",
+        "text": "Thẳng đứng"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Hai điểm có độ cao bằng nhau."
+    ],
+    "worked_solution": "Giá trị tại hai mốc bằng nhau nên đoạn nối nằm ngang.",
+    "skill_ids": [
+      "doc-bieu-do-doan-thang"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHV_B19_CANONICAL.md",
+      "blob": "abb19f93852817151db4281d3e0751b3a02e0ba3",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHV"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 19, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHV-B19-P01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Dữ liệu giả định của biểu đồ số trang đọc theo ngày 1–5: 12, 17, 14, 14, 21. Khoảng nào tăng nhiều nhất?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Ngày 1–2"
+      },
+      {
+        "id": "B",
+        "text": "Ngày 2–3"
+      },
+      {
+        "id": "C",
+        "text": "Ngày 3–4"
+      },
+      {
+        "id": "D",
+        "text": "Ngày 4–5"
+      }
+    ],
+    "answer_key": "D",
+    "hints": [
+      "Tính giá trị sau trừ giá trị trước cho từng khoảng."
+    ],
+    "worked_solution": "Các mức thay đổi: +5, −3, 0, +7 trang. Tăng nhiều nhất ngày 4–5.",
+    "skill_ids": [
+      "doc-bieu-do-doan-thang"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHV_B19_CANONICAL.md",
+      "blob": "abb19f93852817151db4281d3e0751b3a02e0ba3",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHV"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "D"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 19, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHV-B19-P02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Giả định trong 4 tuần, nhóm A hoàn thành 6, 8, 10, 12 sản phẩm; nhóm B hoàn thành 12, 10, 10, 8. Tuần nào A và B bằng nhau?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Tuần 1"
+      },
+      {
+        "id": "B",
+        "text": "Tuần 2"
+      },
+      {
+        "id": "C",
+        "text": "Tuần 3"
+      },
+      {
+        "id": "D",
+        "text": "Tuần 4"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "So từng cặp tại cùng mốc tuần."
+    ],
+    "worked_solution": "Tuần 3 cả hai cùng 10 sản phẩm.",
+    "skill_ids": [
+      "nhan-xet-du-lieu"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHV_B19_CANONICAL.md",
+      "blob": "abb19f93852817151db4281d3e0751b3a02e0ba3",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHV"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 19, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHV-B19-P03",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Hai biểu đồ đoạn thẳng cùng ghi nhiệt độ 72, 74, 76°C qua ba ngày. Trục đứng hình thứ nhất từ 0 đến 80°C; hình thứ hai từ 70 đến 78°C. Nhận xét đúng?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Hình hai cho mức tăng thực lớn hơn"
+      },
+      {
+        "id": "B",
+        "text": "Mức tăng trong cả hai bằng 2°C mỗi ngày; hình hai có thể trông dốc hơn"
+      },
+      {
+        "id": "C",
+        "text": "Hình một có mức tăng bằng 80°C"
+      },
+      {
+        "id": "D",
+        "text": "Hình hai chắc chắn sai vì trục không từ 0"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Đọc chênh lệch số liệu, không dựa vào vẻ dốc."
+    ],
+    "worked_solution": "74−72=2 và 76−74=2°C; thang trục thu hẹp có thể làm đoạn nối nhìn dốc hơn mà không đổi dữ liệu.",
+    "skill_ids": [
+      "doc-bieu-do-doan-thang"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHV_B19_CANONICAL.md",
+      "blob": "abb19f93852817151db4281d3e0751b3a02e0ba3",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHV"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 19, mục 2.3; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHV-B19-P04",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Muốn thấy số lượt khách giả định của cửa hàng qua 7 ngày thay đổi thế nào, biểu đồ nào phù hợp nhất?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Hình quạt tròn của tổng lượt"
+      },
+      {
+        "id": "B",
+        "text": "Đoạn thẳng theo ngày"
+      },
+      {
+        "id": "C",
+        "text": "Hình tròn không có nhãn"
+      },
+      {
+        "id": "D",
+        "text": "Sơ đồ phân loại dữ liệu"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Mục tiêu là theo dõi biến động theo thời gian."
+    ],
+    "worked_solution": "Biểu đồ đoạn thẳng nối giá trị ở các ngày liên tiếp, làm rõ xu hướng.",
+    "skill_ids": [
+      "chon-bieu-do"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHV_B19_CANONICAL.md",
+      "blob": "abb19f93852817151db4281d3e0751b3a02e0ba3",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHV"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 19, mục 2.3; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G7-CHV-B19-W01",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Dữ liệu giả định về số chai nước thu gom của hai nhóm trong 5 ngày: A: 8, 12, 12, 16, 20; B: 16, 14, 12, 10, 8. (a) Vẽ biểu đồ đoạn thẳng hai dãy, ghi tên, đơn vị, chú giải. (b) Nêu ngày hai nhóm bằng nhau. (c) Tính mức thay đổi từ ngày 1 đến 5 của mỗi nhóm. (d) Nhận xét xu hướng và giải thích vì sao không thể chắc chắn dự báo ngày 6.",
+    "answer_key": "Hai dãy đúng, ngày 3 cùng 12; A tăng 12 chai, B giảm 8 chai; A không giảm, B giảm đều; chưa đủ dữ liệu dự báo chắc chắn.",
+    "worked_solution": "Trục ngang ngày 1–5; trục đứng số chai, có thể chia vạch 4 chai từ 0–24. Đánh dấu A: (1;8),(2;12),(3;12),(4;16),(5;20); B: (1;16),(2;14),(3;12),(4;10),(5;8). Nối theo ngày, dùng ký hiệu/màu khác nhau và chú giải. Ngày 3 cùng 12. A:20−8=12, B:8−16=−8. A tăng hoặc không đổi, B giảm 2 chai mỗi ngày trong dữ liệu. Chưa biết điều kiện ngày 6 nên không chắc chắn.",
+    "rubric": [
+      {
+        "criterion": "Hai trục, điểm và đoạn nối đúng.",
+        "points": 1
+      },
+      {
+        "criterion": "Tiêu đề, đơn vị, chú giải đủ.",
+        "points": 1
+      },
+      {
+        "criterion": "Ngày bằng nhau và mức thay đổi đúng.",
+        "points": 1
+      },
+      {
+        "criterion": "Nhận xét có căn cứ, không dự báo chắc chắn.",
+        "points": 1
+      }
+    ],
+    "rubric_total": 4,
+    "skill_ids": [
+      "doc-bieu-do-doan-thang",
+      "chuyen-bang-bieu-do",
+      "nhan-xet-du-lieu"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G7_CHV_B19_CANONICAL.md",
+      "blob": "abb19f93852817151db4281d3e0751b3a02e0ba3",
+      "heading": "§2.1–2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G7_CHV"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 19; chấp nhận cách giải tương đương đúng; rubric chỉ để tự đối chiếu."
+  }
+]

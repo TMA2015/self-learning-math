@@ -1,0 +1,1718 @@
+[
+  {
+    "item_id": "THCS-G9-CHIX-B27-C01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Điều kiện nào bảo đảm góc BAC là góc nội tiếp của (O)?",
+    "options": [
+      {
+        "id": "A",
+        "text": "A là tâm O, B và C thuộc (O)"
+      },
+      {
+        "id": "B",
+        "text": "A, B, C là ba điểm phân biệt trên (O)"
+      },
+      {
+        "id": "C",
+        "text": "A nằm ngoài (O), B và C thuộc (O)"
+      },
+      {
+        "id": "D",
+        "text": "A thuộc (O), AB là tiếp tuyến tại A, AC là dây"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Xét vị trí đỉnh và hai cạnh chứa dây."
+    ],
+    "worked_solution": "A, B, C cùng thuộc đường tròn và phân biệt, nên đỉnh A trên đường tròn và hai cạnh chứa hai dây AB, AC.",
+    "skill_ids": [
+      "goc-noi-tiep"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHIX_B27_CANONICAL.md",
+      "blob": "68108018e3f362289d54b02f7cdf7869c0c7bfe2",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHIX"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 27, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHIX-B27-C02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Một góc nội tiếp có số đo 124°. Cung bị chắn có số đo bao nhiêu?",
+    "options": [
+      {
+        "id": "A",
+        "text": "62°"
+      },
+      {
+        "id": "B",
+        "text": "124°"
+      },
+      {
+        "id": "C",
+        "text": "112°"
+      },
+      {
+        "id": "D",
+        "text": "248°"
+      }
+    ],
+    "answer_key": "D",
+    "hints": [
+      "Cung bị chắn có số đo gấp đôi góc nội tiếp."
+    ],
+    "worked_solution": "2·124°=248°. Đây là cung lớn.",
+    "skill_ids": [
+      "goc-noi-tiep"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHIX_B27_CANONICAL.md",
+      "blob": "68108018e3f362289d54b02f7cdf7869c0c7bfe2",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHIX"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "D"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 27, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHIX-B27-P01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Cung nhỏ BC có số đo 136°. Điểm A thuộc cung nhỏ BC và khác B,C. Góc BAC bằng",
+    "options": [
+      {
+        "id": "A",
+        "text": "112°"
+      },
+      {
+        "id": "B",
+        "text": "68°"
+      },
+      {
+        "id": "C",
+        "text": "136°"
+      },
+      {
+        "id": "D",
+        "text": "44°"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "Chọn cung BC không chứa A."
+    ],
+    "worked_solution": "BAC chắn cung lớn BC có số đo 360°−136°=224°. Góc bằng 112°.",
+    "skill_ids": [
+      "goc-noi-tiep"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHIX_B27_CANONICAL.md",
+      "blob": "68108018e3f362289d54b02f7cdf7869c0c7bfe2",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHIX"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 27, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHIX-B27-P02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "A,D là hai điểm phân biệt trên cung lớn BC của (O), góc ở tâm BOC=84°. Góc BAC và BDC lần lượt bằng",
+    "options": [
+      {
+        "id": "A",
+        "text": "84°,84°"
+      },
+      {
+        "id": "B",
+        "text": "42°,138°"
+      },
+      {
+        "id": "C",
+        "text": "42°,42°"
+      },
+      {
+        "id": "D",
+        "text": "96°,96°"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Cả hai góc đều chắn cung nhỏ BC."
+    ],
+    "worked_solution": "Cung nhỏ BC có số đo 84°; hai góc nội tiếp cùng chắn cung này đều bằng 42°.",
+    "skill_ids": [
+      "goc-noi-tiep"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHIX_B27_CANONICAL.md",
+      "blob": "68108018e3f362289d54b02f7cdf7869c0c7bfe2",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHIX"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 27, mục 2.3; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHIX-B27-P03",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "AB là đường kính của (O), C thuộc (O) khác A,B. Nếu góc BAC=43° thì góc ABC bằng",
+    "options": [
+      {
+        "id": "A",
+        "text": "43°"
+      },
+      {
+        "id": "B",
+        "text": "47°"
+      },
+      {
+        "id": "C",
+        "text": "90°"
+      },
+      {
+        "id": "D",
+        "text": "137°"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Tam giác ABC vuông tại C."
+    ],
+    "worked_solution": "ACB=90° vì chắn nửa đường tròn; ABC=180°−90°−43°=47°.",
+    "skill_ids": [
+      "goc-noi-tiep"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHIX_B27_CANONICAL.md",
+      "blob": "68108018e3f362289d54b02f7cdf7869c0c7bfe2",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHIX"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 27, mục 2.3; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHIX-B27-P04",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Trong (O;R), dây BC dài R. A nằm trên cung nhỏ BC, khác B,C. Góc BAC có số đo",
+    "options": [
+      {
+        "id": "A",
+        "text": "30°"
+      },
+      {
+        "id": "B",
+        "text": "60°"
+      },
+      {
+        "id": "C",
+        "text": "120°"
+      },
+      {
+        "id": "D",
+        "text": "150°"
+      }
+    ],
+    "answer_key": "D",
+    "hints": [
+      "Tam giác OBC đều; chú ý vị trí A trên cung nhỏ."
+    ],
+    "worked_solution": "OB=OC=BC=R nên BOC=60°. BAC chắn cung lớn BC 300°, bằng 150°.",
+    "skill_ids": [
+      "goc-noi-tiep"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHIX_B27_CANONICAL.md",
+      "blob": "68108018e3f362289d54b02f7cdf7869c0c7bfe2",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHIX"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "D"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 27, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHIX-B27-P05",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Ba cung AB, BC, CA theo thứ tự trên (O), không chứa đỉnh còn lại, có số đo 70°,110°,180°. Số đo góc A,B,C lần lượt là",
+    "options": [
+      {
+        "id": "A",
+        "text": "55°,90°,35°"
+      },
+      {
+        "id": "B",
+        "text": "35°,55°,90°"
+      },
+      {
+        "id": "C",
+        "text": "70°,55°,55°"
+      },
+      {
+        "id": "D",
+        "text": "90°,35°,55°"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "Mỗi góc chắn cung nối hai đỉnh còn lại."
+    ],
+    "worked_solution": "Góc A chắn BC:55°; B chắn CA:90°; C chắn AB:35°.",
+    "skill_ids": [
+      "goc-noi-tiep"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHIX_B27_CANONICAL.md",
+      "blob": "68108018e3f362289d54b02f7cdf7869c0c7bfe2",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHIX"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 27, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHIX-B27-W01",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Tam giác ABC nội tiếp (O) có góc A=40°, B=65°. Tính góc C và số đo ba cung AB, BC, CA không chứa đỉnh còn lại. Cho biết cung nào có số đo lớn nhất.",
+    "answer_key": "C=75°; cung AB=150°, BC=80°, CA=130°; cung AB lớn nhất.",
+    "worked_solution": "Tổng góc tam giác 180° nên C=75°. Theo định lí góc nội tiếp, cung AB không chứa C bằng 2·75°=150°; BC không chứa A bằng 2·40°=80°; CA không chứa B bằng 2·65°=130°. Tổng 360°, lớn nhất là 150°.",
+    "rubric": [
+      {
+        "criterion": "Tính C đúng",
+        "points": 1
+      },
+      {
+        "criterion": "Tính cung AB và BC đúng",
+        "points": 1
+      },
+      {
+        "criterion": "Tính cung CA đúng",
+        "points": 1
+      },
+      {
+        "criterion": "So sánh số đo và kiểm tổng 360°",
+        "points": 1
+      }
+    ],
+    "rubric_total": 4,
+    "skill_ids": [
+      "goc-noi-tiep"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHIX_B27_CANONICAL.md",
+      "blob": "68108018e3f362289d54b02f7cdf7869c0c7bfe2",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHIX"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 27, mục 2.2; chấp nhận cách giải tương đương đúng; rubric chỉ để tự đối chiếu."
+  },
+  {
+    "item_id": "THCS-G9-CHIX-B27-W02",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "A,B,C,D là bốn điểm phân biệt theo thứ tự trên một đường tròn. Biết AB=AD. Chứng minh tia CA là tia phân giác của góc BCD.",
+    "answer_key": "Góc BCA=ACD, tia CA nằm trong góc BCD.",
+    "worked_solution": "Do AB=AD, hai cung AB và AD không chứa C có cùng số đo (hai dây bằng nhau cho hai cung nhỏ bằng nhau; hai cung liên tiếp AB, AD không thể một lớn một nhỏ vì tổng của chúng nhỏ hơn 360°). Hai góc BCA và ACD chắn hai cung đó, nên bằng nhau. Vì A,B,C,D theo thứ tự trên đường tròn, tia CA nằm trong góc BCD. Vậy CA là tia phân giác.",
+    "rubric": [
+      {
+        "criterion": "Suy ra hai cung tương ứng không chứa C bằng nhau từ AB=AD",
+        "points": 1
+      },
+      {
+        "criterion": "Xác định đúng hai góc nội tiếp và cung bị chắn",
+        "points": 1
+      },
+      {
+        "criterion": "Chứng minh tia CA ở bên trong góc BCD",
+        "points": 1
+      },
+      {
+        "criterion": "Kết luận phân giác",
+        "points": 1
+      }
+    ],
+    "rubric_total": 4,
+    "skill_ids": [
+      "goc-noi-tiep"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHIX_B27_CANONICAL.md",
+      "blob": "68108018e3f362289d54b02f7cdf7869c0c7bfe2",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHIX"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 27, mục 2.3; chấp nhận cách giải tương đương đúng; rubric chỉ để tự đối chiếu."
+  },
+  {
+    "item_id": "THCS-G9-CHIX-B28-C01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Tam giác ABC vuông tại A, BC=14 cm. Bán kính đường tròn ngoại tiếp tam giác bằng",
+    "options": [
+      {
+        "id": "A",
+        "text": "14 cm"
+      },
+      {
+        "id": "B",
+        "text": "7 cm"
+      },
+      {
+        "id": "C",
+        "text": "28 cm"
+      },
+      {
+        "id": "D",
+        "text": "3,5 cm"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Cạnh huyền là đường kính."
+    ],
+    "worked_solution": "Tâm là trung điểm BC; R=BC/2=7 cm.",
+    "skill_ids": [
+      "duong-tron-ngoai-tiep-tam-giac"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHIX_B28_CANONICAL.md",
+      "blob": "5a577a327c43039ca1c7871ba8d54310746f74d4",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHIX"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 28, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHIX-B28-C02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Tam giác đều cạnh 12 cm có bán kính đường tròn nội tiếp bằng",
+    "options": [
+      {
+        "id": "A",
+        "text": "4√3 cm"
+      },
+      {
+        "id": "B",
+        "text": "6 cm"
+      },
+      {
+        "id": "C",
+        "text": "2√3 cm"
+      },
+      {
+        "id": "D",
+        "text": "12√3 cm"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Dùng r=a√3/6."
+    ],
+    "worked_solution": "r=12√3/6=2√3 cm.",
+    "skill_ids": [
+      "duong-tron-noi-tiep-tam-giac"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHIX_B28_CANONICAL.md",
+      "blob": "5a577a327c43039ca1c7871ba8d54310746f74d4",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHIX"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 28, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHIX-B28-P01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Tam giác vuông có hai cạnh góc vuông 7 cm,24 cm. Bán kính đường tròn nội tiếp là",
+    "options": [
+      {
+        "id": "A",
+        "text": "3 cm"
+      },
+      {
+        "id": "B",
+        "text": "6 cm"
+      },
+      {
+        "id": "C",
+        "text": "12,5 cm"
+      },
+      {
+        "id": "D",
+        "text": "84 cm"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "Tính cạnh huyền, diện tích và nửa chu vi."
+    ],
+    "worked_solution": "Cạnh huyền 25 cm, S=84 cm², p=28 cm; r=84/28=3 cm.",
+    "skill_ids": [
+      "duong-tron-noi-tiep-tam-giac"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHIX_B28_CANONICAL.md",
+      "blob": "5a577a327c43039ca1c7871ba8d54310746f74d4",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHIX"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 28, mục 2.3; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHIX-B28-P02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Tam giác đều nội tiếp đường tròn bán kính 10√3/3 cm. Độ dài cạnh bằng",
+    "options": [
+      {
+        "id": "A",
+        "text": "5 cm"
+      },
+      {
+        "id": "B",
+        "text": "10√3 cm"
+      },
+      {
+        "id": "C",
+        "text": "20 cm"
+      },
+      {
+        "id": "D",
+        "text": "10 cm"
+      }
+    ],
+    "answer_key": "D",
+    "hints": [
+      "Từ R=a√3/3 suy a=R√3."
+    ],
+    "worked_solution": "a=(10√3/3)√3=10 cm.",
+    "skill_ids": [
+      "duong-tron-ngoai-tiep-tam-giac"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHIX_B28_CANONICAL.md",
+      "blob": "5a577a327c43039ca1c7871ba8d54310746f74d4",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHIX"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "D"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 28, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHIX-B28-P03",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "I là tâm nội tiếp tam giác ABC, góc BAC=74°. Góc BIC bằng",
+    "options": [
+      {
+        "id": "A",
+        "text": "106°"
+      },
+      {
+        "id": "B",
+        "text": "127°"
+      },
+      {
+        "id": "C",
+        "text": "143°"
+      },
+      {
+        "id": "D",
+        "text": "37°"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "BI, CI là phân giác trong; tính góc trong tam giác BIC."
+    ],
+    "worked_solution": "BIC=180°−(B+C)/2=180°−(180°−74°)/2=127°.",
+    "skill_ids": [
+      "duong-tron-noi-tiep-tam-giac"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHIX_B28_CANONICAL.md",
+      "blob": "5a577a327c43039ca1c7871ba8d54310746f74d4",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHIX"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 28, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHIX-B28-P04",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Tam giác có ba cạnh 13 cm,14 cm,15 cm và đường cao ứng với cạnh 14 cm dài 12 cm. Bán kính nội tiếp bằng",
+    "options": [
+      {
+        "id": "A",
+        "text": "2 cm"
+      },
+      {
+        "id": "B",
+        "text": "6 cm"
+      },
+      {
+        "id": "C",
+        "text": "4 cm"
+      },
+      {
+        "id": "D",
+        "text": "7 cm"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Tính S bằng đáy nhân đường cao chia 2; tính nửa chu vi."
+    ],
+    "worked_solution": "S=14·12/2=84 cm², p=(13+14+15)/2=21 cm. r=84/21=4 cm.",
+    "skill_ids": [
+      "duong-tron-noi-tiep-tam-giac"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHIX_B28_CANONICAL.md",
+      "blob": "5a577a327c43039ca1c7871ba8d54310746f74d4",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHIX"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 28, mục 2.3; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHIX-B28-P05",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Tam giác ABC ngoại tiếp (I), tiếp điểm F thuộc AB, E thuộc AC, D thuộc BC. Biết AB=11 cm, BC=13 cm, CA=16 cm. AF bằng",
+    "options": [
+      {
+        "id": "A",
+        "text": "7 cm"
+      },
+      {
+        "id": "B",
+        "text": "4 cm"
+      },
+      {
+        "id": "C",
+        "text": "9 cm"
+      },
+      {
+        "id": "D",
+        "text": "13 cm"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "Đặt AF=AE=x, BF=BD=y, CD=CE=z."
+    ],
+    "worked_solution": "x+y=11, y+z=13, z+x=16. Suy 2x=11+16−13=14, x=7 cm.",
+    "skill_ids": [
+      "duong-tron-noi-tiep-tam-giac"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHIX_B28_CANONICAL.md",
+      "blob": "5a577a327c43039ca1c7871ba8d54310746f74d4",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHIX"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 28, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHIX-B28-W01",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Tam giác ABC vuông tại A, AB=8 cm, AC=15 cm. Xác định tâm ngoại tiếp, bán kính ngoại tiếp và bán kính nội tiếp. Giải thích vì sao công thức S=pr áp dụng được.",
+    "answer_key": "Tâm ngoại tiếp là trung điểm BC; R=8,5 cm, r=3 cm.",
+    "worked_solution": "BC=√(8²+15²)=17 cm, trung điểm BC cách đều ba đỉnh nên R=17/2=8,5 cm. Tâm nội tiếp cách đều ba cạnh, chia ABC thành ba tam giác có chung chiều cao r ứng với ba cạnh, nên S=r(AB+AC+BC)/2=pr. S=8·15/2=60 cm²; p=(8+15+17)/2=20 cm; r=60/20=3 cm.",
+    "rubric": [
+      {
+        "criterion": "Tính đúng cạnh huyền và xác định tâm",
+        "points": 1
+      },
+      {
+        "criterion": "Tính R đúng",
+        "points": 1
+      },
+      {
+        "criterion": "Giải thích hệ thức S=pr",
+        "points": 1
+      },
+      {
+        "criterion": "Tính p,S,r đúng đơn vị",
+        "points": 1
+      }
+    ],
+    "rubric_total": 4,
+    "skill_ids": [
+      "duong-tron-noi-tiep-tam-giac"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHIX_B28_CANONICAL.md",
+      "blob": "5a577a327c43039ca1c7871ba8d54310746f74d4",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHIX"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 28, mục 2.3; chấp nhận cách giải tương đương đúng; rubric chỉ để tự đối chiếu."
+  },
+  {
+    "item_id": "THCS-G9-CHIX-B28-W02",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Cho tam giác ABC có góc A=48°, B=62°, I là tâm nội tiếp. Tính ba góc BIC, CIA, AIB. Trình bày cách dựng đường tròn nội tiếp bằng thước và compa.",
+    "answer_key": "C=70°; BIC=114°, CIA=121°, AIB=125°; dựng hai phân giác trong và đường vuông góc từ I tới một cạnh.",
+    "worked_solution": "C=180°−48°−62°=70°. Vì I là giao phân giác trong nên BIC=180°−31°−35°=114°, CIA=180°−35°−24°=121°, AIB=180°−24°−31°=125°. Dựng phân giác hai góc bằng hai điểm cách đều đỉnh trên hai cạnh rồi giao hai cung cùng bán kính; giao hai phân giác là I. Hạ ID vuông góc BC, vẽ (I;ID).",
+    "rubric": [
+      {
+        "criterion": "Tính góc C",
+        "points": 1
+      },
+      {
+        "criterion": "Tính ba góc qua các nửa góc tam giác",
+        "points": 1
+      },
+      {
+        "criterion": "Dựng đúng hai phân giác trong",
+        "points": 1
+      },
+      {
+        "criterion": "Xác định bán kính và vẽ đường tròn",
+        "points": 1
+      }
+    ],
+    "rubric_total": 4,
+    "skill_ids": [
+      "duong-tron-noi-tiep-tam-giac"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHIX_B28_CANONICAL.md",
+      "blob": "5a577a327c43039ca1c7871ba8d54310746f74d4",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHIX"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 28, mục 2.2; chấp nhận cách giải tương đương đúng; rubric chỉ để tự đối chiếu."
+  },
+  {
+    "item_id": "THCS-G9-CHIX-B29-C01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Một tứ giác ABCD có A,B,C thuộc (O), D nằm trong (O). Kết luận nào đúng?",
+    "options": [
+      {
+        "id": "A",
+        "text": "ABCD chắc chắn nội tiếp (O)"
+      },
+      {
+        "id": "B",
+        "text": "D là tâm (O)"
+      },
+      {
+        "id": "C",
+        "text": "ABCD không nội tiếp được đường tròn nào"
+      },
+      {
+        "id": "D",
+        "text": "Chỉ cần ba đỉnh để kết luận ABCD nội tiếp"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Ba điểm không thẳng hàng xác định duy nhất một đường tròn."
+    ],
+    "worked_solution": "Đường tròn duy nhất đi qua A,B,C là (O); D không thuộc (O), nên không có đường tròn đi qua cả bốn đỉnh.",
+    "skill_ids": [
+      "tu-giac-noi-tiep"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHIX_B29_CANONICAL.md",
+      "blob": "652517d87bfd86394138c559198d7696357e808a",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHIX"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 29, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHIX-B29-C02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "ABCD nội tiếp, góc A=88°, B=102°. Hai góc C,D lần lượt bằng",
+    "options": [
+      {
+        "id": "A",
+        "text": "92°,78°"
+      },
+      {
+        "id": "B",
+        "text": "88°,102°"
+      },
+      {
+        "id": "C",
+        "text": "102°,88°"
+      },
+      {
+        "id": "D",
+        "text": "78°,92°"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "Hai cặp góc đối bù nhau."
+    ],
+    "worked_solution": "C=180°−88°=92°, D=180°−102°=78°.",
+    "skill_ids": [
+      "tu-giac-noi-tiep"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHIX_B29_CANONICAL.md",
+      "blob": "652517d87bfd86394138c559198d7696357e808a",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHIX"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 29, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHIX-B29-P01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Tứ giác lồi ABCD có góc BAD=BCD=90°. Đường tròn ngoại tiếp tứ giác có đường kính là đoạn nào?",
+    "options": [
+      {
+        "id": "A",
+        "text": "AC"
+      },
+      {
+        "id": "B",
+        "text": "AB"
+      },
+      {
+        "id": "C",
+        "text": "CD"
+      },
+      {
+        "id": "D",
+        "text": "BD"
+      }
+    ],
+    "answer_key": "D",
+    "hints": [
+      "Hai tam giác vuông BAD và BCD có cạnh huyền chung."
+    ],
+    "worked_solution": "Cả A và C đều nằm trên đường tròn đường kính BD. Do đó BD là đường kính của đường tròn ngoại tiếp.",
+    "skill_ids": [
+      "dau-hieu-noi-tiep"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHIX_B29_CANONICAL.md",
+      "blob": "652517d87bfd86394138c559198d7696357e808a",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHIX"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "D"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 29, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHIX-B29-P02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Hình chữ nhật có hai cạnh 7 cm và 24 cm. Bán kính ngoại tiếp bằng",
+    "options": [
+      {
+        "id": "A",
+        "text": "25 cm"
+      },
+      {
+        "id": "B",
+        "text": "12,5 cm"
+      },
+      {
+        "id": "C",
+        "text": "15,5 cm"
+      },
+      {
+        "id": "D",
+        "text": "7 cm"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Tính đường chéo bằng Pythagore rồi chia 2."
+    ],
+    "worked_solution": "Đường chéo √(49+576)=25 cm; R=12,5 cm.",
+    "skill_ids": [
+      "tu-giac-noi-tiep"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHIX_B29_CANONICAL.md",
+      "blob": "652517d87bfd86394138c559198d7696357e808a",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHIX"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 29, mục 2.3; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHIX-B29-P03",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Hình vuông cạnh 6 cm. Diện tích hình tròn ngoại tiếp hình vuông bằng",
+    "options": [
+      {
+        "id": "A",
+        "text": "36π cm²"
+      },
+      {
+        "id": "B",
+        "text": "9π cm²"
+      },
+      {
+        "id": "C",
+        "text": "18π cm²"
+      },
+      {
+        "id": "D",
+        "text": "72π cm²"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "R bằng nửa đường chéo hình vuông."
+    ],
+    "worked_solution": "R=6√2/2=3√2 cm; S=πR²=18π cm².",
+    "skill_ids": [
+      "tu-giac-noi-tiep"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHIX_B29_CANONICAL.md",
+      "blob": "652517d87bfd86394138c559198d7696357e808a",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHIX"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 29, mục 2.3; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHIX-B29-P04",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "ABCD là tứ giác nội tiếp. Kéo dài DC qua C đến X. Biết góc BAD=73°. Góc BCX bằng",
+    "options": [
+      {
+        "id": "A",
+        "text": "73°"
+      },
+      {
+        "id": "B",
+        "text": "107°"
+      },
+      {
+        "id": "C",
+        "text": "146°"
+      },
+      {
+        "id": "D",
+        "text": "90°"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "Tính góc BCD đối diện BAD rồi dùng góc kề bù."
+    ],
+    "worked_solution": "BCD=107°. Vì CX đối CD, BCX=180°−107°=73°.",
+    "skill_ids": [
+      "tu-giac-noi-tiep"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHIX_B29_CANONICAL.md",
+      "blob": "652517d87bfd86394138c559198d7696357e808a",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHIX"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 29, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHIX-B29-P05",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Hình thang ABCD có AB song song CD, nội tiếp một đường tròn và góc A=65°. Góc B,C,D lần lượt là",
+    "options": [
+      {
+        "id": "A",
+        "text": "115°,65°,115°"
+      },
+      {
+        "id": "B",
+        "text": "65°,65°,115°"
+      },
+      {
+        "id": "C",
+        "text": "115°,115°,65°"
+      },
+      {
+        "id": "D",
+        "text": "65°,115°,115°"
+      }
+    ],
+    "answer_key": "D",
+    "hints": [
+      "Góc đối bù nhau; góc kề cạnh bên cũng bù nhau do hai đáy song song."
+    ],
+    "worked_solution": "D=180°−65°=115°, C=180°−65°=115°, B=180°−D=65°. Hình thang nội tiếp là hình thang cân.",
+    "skill_ids": [
+      "tu-giac-noi-tiep"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHIX_B29_CANONICAL.md",
+      "blob": "652517d87bfd86394138c559198d7696357e808a",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHIX"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "D"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 29, mục 2.3; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHIX-B29-W01",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Tam giác ABC nhọn, AD và BE là hai đường cao (D thuộc BC, E thuộc AC). Hai đường cao cắt nhau tại H. Chứng minh CDHE nội tiếp và xác định tâm đường tròn đó.",
+    "answer_key": "CDHE nội tiếp đường tròn đường kính CH, tâm là trung điểm CH.",
+    "worked_solution": "Vì AD vuông góc BC và H thuộc AD, góc CDH=90°. Vì BE vuông góc AC và H thuộc BE, góc CEH=90°. Do đó D,E thuộc đường tròn đường kính CH (cùng với C,H). Tâm là trung điểm CH. Các điểm phân biệt vì tam giác nhọn không suy biến.",
+    "rubric": [
+      {
+        "criterion": "Xác định góc CDH vuông",
+        "points": 1
+      },
+      {
+        "criterion": "Xác định góc CEH vuông",
+        "points": 1
+      },
+      {
+        "criterion": "Dùng đường tròn đường kính chung CH",
+        "points": 1
+      },
+      {
+        "criterion": "Nêu tâm ngoại tiếp",
+        "points": 1
+      }
+    ],
+    "rubric_total": 4,
+    "skill_ids": [
+      "dau-hieu-noi-tiep"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHIX_B29_CANONICAL.md",
+      "blob": "652517d87bfd86394138c559198d7696357e808a",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHIX"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 29, mục 2.2; chấp nhận cách giải tương đương đúng; rubric chỉ để tự đối chiếu."
+  },
+  {
+    "item_id": "THCS-G9-CHIX-B29-W02",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Một hình chữ nhật nội tiếp đường tròn bán kính 13 cm. Một cạnh dài 10 cm. Tìm độ dài cạnh kia và diện tích hình chữ nhật. Giải thích vì sao đường chéo là đường kính.",
+    "answer_key": "Cạnh kia 24 cm; diện tích 240 cm².",
+    "worked_solution": "Giao điểm hai đường chéo là tâm ngoại tiếp vì chúng bằng nhau và cắt nhau tại trung điểm. Mỗi đường chéo đi qua tâm, nối hai điểm trên đường tròn nên là đường kính 26 cm. Cạnh còn lại √(26²−10²)=24 cm. Diện tích 10·24=240 cm².",
+    "rubric": [
+      {
+        "criterion": "Giải thích tâm là giao hai đường chéo",
+        "points": 1
+      },
+      {
+        "criterion": "Tính đúng đường chéo 26 cm",
+        "points": 1
+      },
+      {
+        "criterion": "Áp dụng Pythagore tìm cạnh 24 cm",
+        "points": 1
+      },
+      {
+        "criterion": "Tính diện tích 240 cm²",
+        "points": 1
+      }
+    ],
+    "rubric_total": 4,
+    "skill_ids": [
+      "tu-giac-noi-tiep"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHIX_B29_CANONICAL.md",
+      "blob": "652517d87bfd86394138c559198d7696357e808a",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHIX"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 29, mục 2.3; chấp nhận cách giải tương đương đúng; rubric chỉ để tự đối chiếu."
+  },
+  {
+    "item_id": "THCS-G9-CHIX-B30-C01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Hình nào sau đây chắc chắn là đa giác đều?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Hình thoi bất kỳ"
+      },
+      {
+        "id": "B",
+        "text": "Hình chữ nhật bất kỳ"
+      },
+      {
+        "id": "C",
+        "text": "Ngũ giác lồi bất kỳ"
+      },
+      {
+        "id": "D",
+        "text": "Hình vuông"
+      }
+    ],
+    "answer_key": "D",
+    "hints": [
+      "Cần vừa đều cạnh vừa đều góc, đồng thời lồi."
+    ],
+    "worked_solution": "Hình vuông có bốn cạnh bằng nhau, bốn góc vuông và là đa giác lồi.",
+    "skill_ids": [
+      "da-giac-deu"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHIX_B30_CANONICAL.md",
+      "blob": "0ac9b75d0e49b6e853baee8313334a7859bc12ff",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHIX"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "D"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 30, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHIX-B30-C02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Trong đa giác đều 9 cạnh, góc ở tâm giữa hai đỉnh liên tiếp bằng",
+    "options": [
+      {
+        "id": "A",
+        "text": "40°"
+      },
+      {
+        "id": "B",
+        "text": "20°"
+      },
+      {
+        "id": "C",
+        "text": "140°"
+      },
+      {
+        "id": "D",
+        "text": "160°"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "Chia 360° cho số cạnh."
+    ],
+    "worked_solution": "360°/9=40°.",
+    "skill_ids": [
+      "da-giac-deu"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHIX_B30_CANONICAL.md",
+      "blob": "0ac9b75d0e49b6e853baee8313334a7859bc12ff",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHIX"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 30, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHIX-B30-P01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Một đa giác đều có mỗi góc trong bằng 150°. Đa giác có bao nhiêu cạnh?",
+    "options": [
+      {
+        "id": "A",
+        "text": "6"
+      },
+      {
+        "id": "B",
+        "text": "10"
+      },
+      {
+        "id": "C",
+        "text": "12"
+      },
+      {
+        "id": "D",
+        "text": "15"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Góc ở tâm bằng 180° trừ góc trong."
+    ],
+    "worked_solution": "Góc ở tâm 180°−150°=30°. Số cạnh 360°/30°=12.",
+    "skill_ids": [
+      "da-giac-deu"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHIX_B30_CANONICAL.md",
+      "blob": "0ac9b75d0e49b6e853baee8313334a7859bc12ff",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHIX"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 30, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHIX-B30-P02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Lục giác đều nội tiếp đường tròn bán kính 7 cm. Chu vi lục giác bằng",
+    "options": [
+      {
+        "id": "A",
+        "text": "21 cm"
+      },
+      {
+        "id": "B",
+        "text": "42 cm"
+      },
+      {
+        "id": "C",
+        "text": "49 cm"
+      },
+      {
+        "id": "D",
+        "text": "14π cm"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Tam giác tạo bởi tâm và hai đỉnh liên tiếp là tam giác đều."
+    ],
+    "worked_solution": "Góc ở tâm 60°, hai bán kính bằng nhau nên cạnh lục giác bằng 7 cm. Chu vi 6·7=42 cm.",
+    "skill_ids": [
+      "da-giac-deu"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHIX_B30_CANONICAL.md",
+      "blob": "0ac9b75d0e49b6e853baee8313334a7859bc12ff",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHIX"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 30, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHIX-B30-P03",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "ABCDE là ngũ giác đều, các đỉnh được đặt tên theo chiều kim đồng hồ. Phép quay thuận chiều 144° quanh tâm biến A và E lần lượt thành",
+    "options": [
+      {
+        "id": "A",
+        "text": "C và B"
+      },
+      {
+        "id": "B",
+        "text": "D và C"
+      },
+      {
+        "id": "C",
+        "text": "B và A"
+      },
+      {
+        "id": "D",
+        "text": "E và D"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "Mỗi bước chuyển một đỉnh ứng với 72°."
+    ],
+    "worked_solution": "144°=2·72°, quay thuận chiều tiến hai đỉnh: A→C, E→B.",
+    "skill_ids": [
+      "da-giac-deu"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHIX_B30_CANONICAL.md",
+      "blob": "0ac9b75d0e49b6e853baee8313334a7859bc12ff",
+      "heading": "§2.4",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHIX"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 30, mục 2.4; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHIX-B30-P04",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "ABCD là hình vuông, các đỉnh theo chiều kim đồng hồ. Quay ngược chiều 270° quanh tâm, A biến thành",
+    "options": [
+      {
+        "id": "A",
+        "text": "D"
+      },
+      {
+        "id": "B",
+        "text": "C"
+      },
+      {
+        "id": "C",
+        "text": "A"
+      },
+      {
+        "id": "D",
+        "text": "B"
+      }
+    ],
+    "answer_key": "D",
+    "hints": [
+      "Ngược 270° tương đương thuận 90°."
+    ],
+    "worked_solution": "Một bước thuận chiều 90° đưa A đến B; quay ngược 270° cho cùng ảnh.",
+    "skill_ids": [
+      "da-giac-deu"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHIX_B30_CANONICAL.md",
+      "blob": "0ac9b75d0e49b6e853baee8313334a7859bc12ff",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHIX"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "D"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 30, mục 2.3; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHIX-B30-P05",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Phép quay nào dưới đây KHÔNG giữ nguyên bát giác đều quanh tâm?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Thuận 45°"
+      },
+      {
+        "id": "B",
+        "text": "Thuận 60°"
+      },
+      {
+        "id": "C",
+        "text": "Ngược 135°"
+      },
+      {
+        "id": "D",
+        "text": "Thuận 180°"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Góc quay giữ nguyên hình phải là bội của 360°/8."
+    ],
+    "worked_solution": "Bước quay 45°. 45°,135°,180° là bội của 45°; 60° không phải.",
+    "skill_ids": [
+      "da-giac-deu"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHIX_B30_CANONICAL.md",
+      "blob": "0ac9b75d0e49b6e853baee8313334a7859bc12ff",
+      "heading": "§2.4",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHIX"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 30, mục 2.4; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHIX-B30-W01",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Một tam giác đều và một lục giác đều cùng nội tiếp đường tròn bán kính 6 cm. Tính độ dài cạnh và chu vi mỗi đa giác. Giải thích vì sao cạnh lục giác đều bằng bán kính.",
+    "answer_key": "Tam giác đều cạnh 6√3 cm, chu vi 18√3 cm; lục giác đều cạnh 6 cm, chu vi 36 cm.",
+    "worked_solution": "Tam giác đều có R=a√3/3, suy a=R√3=6√3 cm, P=18√3 cm. Lục giác đều có mỗi góc ở tâm 360°/6=60°. Hai cạnh bán kính bằng nhau nên tam giác tạo bởi tâm và hai đỉnh liên tiếp có ba góc 60°, là tam giác đều. Do đó cạnh lục giác bằng R=6 cm, chu vi 36 cm.",
+    "rubric": [
+      {
+        "criterion": "Tính cạnh tam giác đều từ R",
+        "points": 1
+      },
+      {
+        "criterion": "Tính chu vi tam giác",
+        "points": 1
+      },
+      {
+        "criterion": "Chứng minh tam giác tạo bởi tâm và hai đỉnh liên tiếp đều",
+        "points": 1
+      },
+      {
+        "criterion": "Tính cạnh, chu vi lục giác",
+        "points": 1
+      }
+    ],
+    "rubric_total": 4,
+    "skill_ids": [
+      "da-giac-deu"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHIX_B30_CANONICAL.md",
+      "blob": "0ac9b75d0e49b6e853baee8313334a7859bc12ff",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHIX"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 30, mục 2.2; chấp nhận cách giải tương đương đúng; rubric chỉ để tự đối chiếu."
+  },
+  {
+    "item_id": "THCS-G9-CHIX-B30-W02",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Một đu quay có tám cabin A,B,C,D,E,F,G,H cách đều nhau trên một đường tròn tâm O, đặt tên theo chiều kim đồng hồ. Sau khi quay thuận chiều 135°, cabin A và G lần lượt đến vị trí ban đầu của cabin nào? Liệt kê tám phép quay thuận chiều giữ nguyên tập vị trí cabin, kể cả phép giữ nguyên mọi điểm.",
+    "answer_key": "A→D; G→B. Các góc 45°,90°,135°,180°,225°,270°,315°,360° (hoặc dùng 0° thay 360°).",
+    "worked_solution": "Mỗi bước giữa hai vị trí bằng 360°/8=45°. Quay 135°=3 bước theo chiều thuận. A đi qua B,C đến D; G đi qua H,A đến B. Mỗi góc k·45° với k=1,…,8 hoán chuyển toàn bộ tám vị trí; các góc khác không đưa A đến một vị trí cabin, nên không giữ nguyên tập.",
+    "rubric": [
+      {
+        "criterion": "Tính bước quay 45°",
+        "points": 1
+      },
+      {
+        "criterion": "Xác định A→D",
+        "points": 1
+      },
+      {
+        "criterion": "Xác định G→B",
+        "points": 1
+      },
+      {
+        "criterion": "Liệt kê đủ tám góc không đếm trùng 0° và 360°",
+        "points": 1
+      }
+    ],
+    "rubric_total": 4,
+    "skill_ids": [
+      "da-giac-deu"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHIX_B30_CANONICAL.md",
+      "blob": "0ac9b75d0e49b6e853baee8313334a7859bc12ff",
+      "heading": "§2.4",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHIX"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 30, mục 2.4; chấp nhận cách giải tương đương đúng; rubric chỉ để tự đối chiếu."
+  }
+]

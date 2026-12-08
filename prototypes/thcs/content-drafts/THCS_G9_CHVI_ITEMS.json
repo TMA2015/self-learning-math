@@ -1,0 +1,1669 @@
+[
+  {
+    "item_id": "THCS-G9-CHVI-B18-C01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Với y=−3x², khi x=−2 thì y bằng",
+    "options": [
+      {
+        "id": "A",
+        "text": "12"
+      },
+      {
+        "id": "B",
+        "text": "−12"
+      },
+      {
+        "id": "C",
+        "text": "−6"
+      },
+      {
+        "id": "D",
+        "text": "6"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Bình phương −2 trước rồi nhân −3."
+    ],
+    "worked_solution": "y=−3·(−2)²=−12.",
+    "skill_ids": [
+      "ham-y-ax2"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHVI_B18_CANONICAL.md",
+      "blob": "3012f0fd141f8586c64865bfa8378e515887ed9e",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHVI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 18, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHVI-B18-C02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Đồ thị y=4x² có đặc điểm nào?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Trục Ox, đỉnh O"
+      },
+      {
+        "id": "B",
+        "text": "Trục Oy, O là điểm cao nhất"
+      },
+      {
+        "id": "C",
+        "text": "Trục Oy, không qua O"
+      },
+      {
+        "id": "D",
+        "text": "Trục Oy, O là điểm thấp nhất"
+      }
+    ],
+    "answer_key": "D",
+    "hints": [
+      "a dương nên parabol mở lên."
+    ],
+    "worked_solution": "y=4x²≥0, bằng 0 khi x=0; trục đối xứng Oy, đỉnh O thấp nhất.",
+    "skill_ids": [
+      "doi-xung-parabol"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHVI_B18_CANONICAL.md",
+      "blob": "3012f0fd141f8586c64865bfa8378e515887ed9e",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHVI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "D"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 18, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHVI-B18-P01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Parabol y=ax² đi qua điểm (−3;18). Giá trị a là",
+    "options": [
+      {
+        "id": "A",
+        "text": "2"
+      },
+      {
+        "id": "B",
+        "text": "−2"
+      },
+      {
+        "id": "C",
+        "text": "6"
+      },
+      {
+        "id": "D",
+        "text": "−6"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "Thay x=−3,y=18."
+    ],
+    "worked_solution": "18=9a nên a=2.",
+    "skill_ids": [
+      "diem-thuoc-parabol"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHVI_B18_CANONICAL.md",
+      "blob": "3012f0fd141f8586c64865bfa8378e515887ed9e",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHVI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 18, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHVI-B18-P02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Các điểm thuộc y=−2x² có tung độ −8 là",
+    "options": [
+      {
+        "id": "A",
+        "text": "(4;−8), (−4;−8)"
+      },
+      {
+        "id": "B",
+        "text": "(2;8), (−2;8)"
+      },
+      {
+        "id": "C",
+        "text": "(2;−8), (−2;−8)"
+      },
+      {
+        "id": "D",
+        "text": "Chỉ (2;−8)"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Giải −2x²=−8."
+    ],
+    "worked_solution": "x²=4 nên x=±2. Cả hai điểm có tung độ −8.",
+    "skill_ids": [
+      "diem-thuoc-parabol"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHVI_B18_CANONICAL.md",
+      "blob": "3012f0fd141f8586c64865bfa8378e515887ed9e",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHVI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 18, mục 2.3; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHVI-B18-P03",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Điểm A(−5;25) nằm trên parabol y=x². Điểm đối xứng của A qua Oy là",
+    "options": [
+      {
+        "id": "A",
+        "text": "(−5;−25)"
+      },
+      {
+        "id": "B",
+        "text": "(5;25)"
+      },
+      {
+        "id": "C",
+        "text": "(25;5)"
+      },
+      {
+        "id": "D",
+        "text": "(5;−25)"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Giữ tung độ, đổi dấu hoành độ."
+    ],
+    "worked_solution": "A′(5;25), 5²=25 nên cũng thuộc đồ thị.",
+    "skill_ids": [
+      "doi-xung-parabol"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHVI_B18_CANONICAL.md",
+      "blob": "3012f0fd141f8586c64865bfa8378e515887ed9e",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHVI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 18, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHVI-B18-P04",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Một lăng trụ đứng cao 7 cm có đáy hình vuông cạnh x. Nếu cạnh đáy tăng gấp 3 lần, chiều cao giữ nguyên thì thể tích tăng gấp",
+    "options": [
+      {
+        "id": "A",
+        "text": "3 lần"
+      },
+      {
+        "id": "B",
+        "text": "6 lần"
+      },
+      {
+        "id": "C",
+        "text": "27 lần"
+      },
+      {
+        "id": "D",
+        "text": "9 lần"
+      }
+    ],
+    "answer_key": "D",
+    "hints": [
+      "Thể tích V=7x²."
+    ],
+    "worked_solution": "V(3x)=7·9x²=9V(x).",
+    "skill_ids": [
+      "ham-y-ax2"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHVI_B18_CANONICAL.md",
+      "blob": "3012f0fd141f8586c64865bfa8378e515887ed9e",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHVI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "D"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 18, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHVI-B18-W01",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Cho parabol y=−x²/2. a) Lập bảng với x=−4,−2,0,2,4 và vẽ đồ thị. b) Tìm hai điểm có tung độ −18. c) Nêu trục đối xứng và đỉnh.",
+    "answer_key": "a) y=−8,−2,0,−2,−8; b) (−6;−18),(6;−18); c) Oy, O.",
+    "worked_solution": "Lập bảng bằng y=−x²/2, biểu diễn năm điểm, nối bằng đường cong trơn mở xuống. −x²/2=−18 ⇒ x²=36 ⇒ x=±6. Hai điểm đối xứng qua Oy; đỉnh O(0;0) là điểm cao nhất.",
+    "rubric": [
+      {
+        "criterion": "Tính đúng bảng",
+        "points": 1
+      },
+      {
+        "criterion": "Vẽ đúng năm điểm và parabol trơn",
+        "points": 1
+      },
+      {
+        "criterion": "Tìm đúng hai điểm",
+        "points": 1
+      },
+      {
+        "criterion": "Nêu trục và đỉnh",
+        "points": 1
+      }
+    ],
+    "rubric_total": 4,
+    "skill_ids": [
+      "diem-thuoc-parabol"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHVI_B18_CANONICAL.md",
+      "blob": "3012f0fd141f8586c64865bfa8378e515887ed9e",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHVI"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 18, mục 2.2; chấp nhận cách giải tương đương đúng; rubric chỉ để tự đối chiếu."
+  },
+  {
+    "item_id": "THCS-G9-CHVI-B18-W02",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Tìm giao điểm của parabol y=x² và đường thẳng y=2x+3 bằng đại số; kiểm tọa độ trên cả hai đồ thị.",
+    "answer_key": "M(−1;1), N(3;9).",
+    "worked_solution": "Điểm chung thỏa x²=2x+3 ⇒ x²−2x−3=(x−3)(x+1)=0 ⇒ x=3 hoặc −1. Tung độ lần lượt 9 và 1, thỏa cả y=x² và y=2x+3.",
+    "rubric": [
+      {
+        "criterion": "Lập phương trình hoành độ giao điểm",
+        "points": 1
+      },
+      {
+        "criterion": "Phân tích và giải đúng",
+        "points": 1
+      },
+      {
+        "criterion": "Tính đúng hai tung độ",
+        "points": 1
+      },
+      {
+        "criterion": "Kiểm hai đồ thị và kết luận",
+        "points": 1
+      }
+    ],
+    "rubric_total": 4,
+    "skill_ids": [
+      "diem-thuoc-parabol"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHVI_B18_CANONICAL.md",
+      "blob": "3012f0fd141f8586c64865bfa8378e515887ed9e",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHVI"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 18, mục 2.3; chấp nhận cách giải tương đương đúng; rubric chỉ để tự đối chiếu."
+  },
+  {
+    "item_id": "THCS-G9-CHVI-B19-C01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Đưa 3x²+2=4x về dạng ax²+bx+c=0. Bộ (a;b;c) là",
+    "options": [
+      {
+        "id": "A",
+        "text": "(3;4;2)"
+      },
+      {
+        "id": "B",
+        "text": "(3;−4;2)"
+      },
+      {
+        "id": "C",
+        "text": "(3;−4;−2)"
+      },
+      {
+        "id": "D",
+        "text": "(−3;−4;2)"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Chuyển 4x sang vế trái."
+    ],
+    "worked_solution": "3x²−4x+2=0, a=3,b=−4,c=2.",
+    "skill_ids": [
+      "he-so-abc"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHVI_B19_CANONICAL.md",
+      "blob": "b4ff531e92d0a412e0d96454469365417a7f3aa1",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHVI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 19, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHVI-B19-C02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Giải 4x²+12x=0.",
+    "options": [
+      {
+        "id": "A",
+        "text": "x=3"
+      },
+      {
+        "id": "B",
+        "text": "x=−3"
+      },
+      {
+        "id": "C",
+        "text": "x=0 hoặc 3"
+      },
+      {
+        "id": "D",
+        "text": "x=0 hoặc −3"
+      }
+    ],
+    "answer_key": "D",
+    "hints": [
+      "Đặt 4x làm nhân tử chung, không chia cho x."
+    ],
+    "worked_solution": "4x(x+3)=0 ⇒ x=0 hoặc −3.",
+    "skill_ids": [
+      "giai-pt-bac-hai"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHVI_B19_CANONICAL.md",
+      "blob": "b4ff531e92d0a412e0d96454469365417a7f3aa1",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHVI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "D"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 19, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHVI-B19-P01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Giải (x+4)²=7.",
+    "options": [
+      {
+        "id": "A",
+        "text": "x=−4±√7"
+      },
+      {
+        "id": "B",
+        "text": "x=4±√7"
+      },
+      {
+        "id": "C",
+        "text": "x=−4+7"
+      },
+      {
+        "id": "D",
+        "text": "x=±√7"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "Lấy cả hai giá trị của x+4."
+    ],
+    "worked_solution": "x+4=±√7 ⇒ x=−4±√7.",
+    "skill_ids": [
+      "giai-pt-bac-hai"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHVI_B19_CANONICAL.md",
+      "blob": "b4ff531e92d0a412e0d96454469365417a7f3aa1",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHVI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 19, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHVI-B19-P02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Phương trình 9x²−6x+1=0 có",
+    "options": [
+      {
+        "id": "A",
+        "text": "Hai nghiệm phân biệt"
+      },
+      {
+        "id": "B",
+        "text": "Vô nghiệm"
+      },
+      {
+        "id": "C",
+        "text": "Nghiệm kép x=1/3"
+      },
+      {
+        "id": "D",
+        "text": "Nghiệm kép x=−1/3"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Tính Δ=36−36."
+    ],
+    "worked_solution": "Δ=0, x=6/18=1/3.",
+    "skill_ids": [
+      "so-nghiem-delta"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHVI_B19_CANONICAL.md",
+      "blob": "b4ff531e92d0a412e0d96454469365417a7f3aa1",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHVI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 19, mục 2.3; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHVI-B19-P03",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Giải 2x²+8x−10=0 bằng công thức nghiệm thu gọn.",
+    "options": [
+      {
+        "id": "A",
+        "text": "x=−1 hoặc 5"
+      },
+      {
+        "id": "B",
+        "text": "x=1 hoặc −5"
+      },
+      {
+        "id": "C",
+        "text": "x=2 hoặc −10"
+      },
+      {
+        "id": "D",
+        "text": "x=−2 hoặc 10"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "b′=4, Δ′=16+20."
+    ],
+    "worked_solution": "Δ′=36; x=(−4±6)/2 ⇒ 1,−5.",
+    "skill_ids": [
+      "delta-phay"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHVI_B19_CANONICAL.md",
+      "blob": "b4ff531e92d0a412e0d96454469365417a7f3aa1",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHVI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 19, mục 2.3; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHVI-B19-P04",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Giải 3x²+x−2=0.",
+    "options": [
+      {
+        "id": "A",
+        "text": "x=2/3 hoặc 1"
+      },
+      {
+        "id": "B",
+        "text": "x=−2/3 hoặc −1"
+      },
+      {
+        "id": "C",
+        "text": "x=−2 hoặc 1/3"
+      },
+      {
+        "id": "D",
+        "text": "x=2/3 hoặc −1"
+      }
+    ],
+    "answer_key": "D",
+    "hints": [
+      "Δ=1+24=25."
+    ],
+    "worked_solution": "x=(−1±5)/6 ⇒ 2/3 hoặc −1.",
+    "skill_ids": [
+      "giai-pt-bac-hai"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHVI_B19_CANONICAL.md",
+      "blob": "b4ff531e92d0a412e0d96454469365417a7f3aa1",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHVI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "D"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 19, mục 2.3; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHVI-B19-P05",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Không giải cụ thể, phương trình 4x²+7x−9=0 có bao nhiêu nghiệm thực?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Hai nghiệm phân biệt"
+      },
+      {
+        "id": "B",
+        "text": "Một nghiệm kép"
+      },
+      {
+        "id": "C",
+        "text": "Không có nghiệm"
+      },
+      {
+        "id": "D",
+        "text": "Không đủ dữ kiện"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "a,c trái dấu nên Δ dương."
+    ],
+    "worked_solution": "ac=−36<0; Δ=49+144=193>0, có hai nghiệm phân biệt.",
+    "skill_ids": [
+      "so-nghiem-delta"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHVI_B19_CANONICAL.md",
+      "blob": "b4ff531e92d0a412e0d96454469365417a7f3aa1",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHVI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 19, mục 2.3; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHVI-B19-P06",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Dùng MTCT tìm nghiệm dương của 2x²−3x−1=0, làm tròn đến hàng phần trăm.",
+    "options": [
+      {
+        "id": "A",
+        "text": "1,50"
+      },
+      {
+        "id": "B",
+        "text": "1,78"
+      },
+      {
+        "id": "C",
+        "text": "0,28"
+      },
+      {
+        "id": "D",
+        "text": "−0,28"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Nhập hệ số 2, −3, −1; đọc nghiệm dương."
+    ],
+    "worked_solution": "x=(3+√17)/4≈1,780776, làm tròn 1,78.",
+    "skill_ids": [
+      "giai-pt-bac-hai"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHVI_B19_CANONICAL.md",
+      "blob": "b4ff531e92d0a412e0d96454469365417a7f3aa1",
+      "heading": "§2.4",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHVI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 19, mục 2.4; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHVI-B19-W01",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Giải x²−4x−2=0 bằng hoàn thành bình phương, rồi kiểm kết quả bằng công thức nghiệm.",
+    "answer_key": "x=2±√6.",
+    "worked_solution": "Chuyển vế x²−4x=2. Cộng 4: (x−2)²=6 ⇒ x=2±√6. Δ=16+8=24, công thức nghiệm cho (4±√24)/2=2±√6.",
+    "rubric": [
+      {
+        "criterion": "Chuyển vế và thêm đúng số",
+        "points": 1
+      },
+      {
+        "criterion": "Viết bình phương đúng",
+        "points": 1
+      },
+      {
+        "criterion": "Tìm hai nghiệm",
+        "points": 1
+      },
+      {
+        "criterion": "Kiểm bằng công thức nghiệm",
+        "points": 1
+      }
+    ],
+    "rubric_total": 4,
+    "skill_ids": [
+      "giai-pt-bac-hai"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHVI_B19_CANONICAL.md",
+      "blob": "b4ff531e92d0a412e0d96454469365417a7f3aa1",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHVI"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 19, mục 2.3; chấp nhận cách giải tương đương đúng; rubric chỉ để tự đối chiếu."
+  },
+  {
+    "item_id": "THCS-G9-CHVI-B19-W02",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Theo mô hình, vật có độ cao h=−4t²+24t (m) trong khoảng 0≤t≤6 giây. Khi nào vật cao 20 m? Vật có lúc nào cao 40 m không?",
+    "answer_key": "t=1 hoặc 5 giây; không đạt 40 m.",
+    "worked_solution": "h=20 ⇒ t²−6t+5=0 ⇒ t=1 hoặc 5, đều trong miền. h=40 ⇒ t²−6t+10=0, Δ=36−40=−4<0 nên không có thời điểm.",
+    "rubric": [
+      {
+        "criterion": "Lập phương trình cho 20 m",
+        "points": 1
+      },
+      {
+        "criterion": "Tìm và kiểm hai thời điểm",
+        "points": 1
+      },
+      {
+        "criterion": "Lập phương trình cho 40 m",
+        "points": 1
+      },
+      {
+        "criterion": "Kết luận vô nghiệm",
+        "points": 1
+      }
+    ],
+    "rubric_total": 4,
+    "skill_ids": [
+      "giai-pt-bac-hai"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHVI_B19_CANONICAL.md",
+      "blob": "b4ff531e92d0a412e0d96454469365417a7f3aa1",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHVI"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 19, mục 2.3; chấp nhận cách giải tương đương đúng; rubric chỉ để tự đối chiếu."
+  },
+  {
+    "item_id": "THCS-G9-CHVI-B20-C01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Hai nghiệm của 2x²+7x−4=0 có tổng và tích là",
+    "options": [
+      {
+        "id": "A",
+        "text": "S=7/2, P=−2"
+      },
+      {
+        "id": "B",
+        "text": "S=−7/2, P=2"
+      },
+      {
+        "id": "C",
+        "text": "S=−7/2, P=−2"
+      },
+      {
+        "id": "D",
+        "text": "S=−7, P=−4"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Tính Δ rồi dùng S=−b/a, P=c/a."
+    ],
+    "worked_solution": "Δ=49+32=81>0; S=−7/2, P=−2.",
+    "skill_ids": [
+      "tong-tich-nghiem"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHVI_B20_CANONICAL.md",
+      "blob": "aac232cd03f7423088af6fa0a537555d77ae3282",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHVI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 20, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHVI-B20-C02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Nhẩm nghiệm 5x²−8x+3=0.",
+    "options": [
+      {
+        "id": "A",
+        "text": "1 và 3/5"
+      },
+      {
+        "id": "B",
+        "text": "−1 và −3/5"
+      },
+      {
+        "id": "C",
+        "text": "1 và 5/3"
+      },
+      {
+        "id": "D",
+        "text": "−1 và 3/5"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "a+b+c=0."
+    ],
+    "worked_solution": "x₁=1, x₂=c/a=3/5.",
+    "skill_ids": [
+      "nham-nghiem"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHVI_B20_CANONICAL.md",
+      "blob": "aac232cd03f7423088af6fa0a537555d77ae3282",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHVI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 20, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHVI-B20-P01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Nhẩm nghiệm 4x²+7x+3=0.",
+    "options": [
+      {
+        "id": "A",
+        "text": "1 và 3/4"
+      },
+      {
+        "id": "B",
+        "text": "−1 và 3/4"
+      },
+      {
+        "id": "C",
+        "text": "1 và −3/4"
+      },
+      {
+        "id": "D",
+        "text": "−1 và −3/4"
+      }
+    ],
+    "answer_key": "D",
+    "hints": [
+      "a−b+c=0."
+    ],
+    "worked_solution": "x₁=−1, x₂=−c/a=−3/4.",
+    "skill_ids": [
+      "nham-nghiem"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHVI_B20_CANONICAL.md",
+      "blob": "aac232cd03f7423088af6fa0a537555d77ae3282",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHVI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "D"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 20, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHVI-B20-P02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Có thể áp dụng Viète để tính tổng, tích hai nghiệm thực của x²−2x+5=0 không?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Có, S=2,P=5"
+      },
+      {
+        "id": "B",
+        "text": "Không, Δ<0"
+      },
+      {
+        "id": "C",
+        "text": "Có, S=−2,P=5"
+      },
+      {
+        "id": "D",
+        "text": "Có, vì a=1"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Kiểm biệt thức trước."
+    ],
+    "worked_solution": "Δ=4−20=−16<0, phương trình không có nghiệm thực.",
+    "skill_ids": [
+      "tong-tich-nghiem"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHVI_B20_CANONICAL.md",
+      "blob": "aac232cd03f7423088af6fa0a537555d77ae3282",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHVI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 20, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHVI-B20-P03",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Hai số thực có tổng 4, tích 5. Kết luận đúng là",
+    "options": [
+      {
+        "id": "A",
+        "text": "Hai số 1 và 3"
+      },
+      {
+        "id": "B",
+        "text": "Hai số 2 và 2"
+      },
+      {
+        "id": "C",
+        "text": "Không tồn tại hai số thực như vậy"
+      },
+      {
+        "id": "D",
+        "text": "Hai số 5 và −1"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Xét t²−4t+5=0."
+    ],
+    "worked_solution": "Δ=16−20=−4<0 nên không tồn tại.",
+    "skill_ids": [
+      "lap-pt-tu-nghiem"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHVI_B20_CANONICAL.md",
+      "blob": "aac232cd03f7423088af6fa0a537555d77ae3282",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHVI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 20, mục 2.3; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHVI-B20-P04",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Hai nghiệm của 2x²−8x+3=0 là x₁,x₂. Giá trị x₁²+x₂² bằng",
+    "options": [
+      {
+        "id": "A",
+        "text": "13"
+      },
+      {
+        "id": "B",
+        "text": "16"
+      },
+      {
+        "id": "C",
+        "text": "19"
+      },
+      {
+        "id": "D",
+        "text": "10"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "S=4, P=3/2; dùng S²−2P."
+    ],
+    "worked_solution": "Δ=64−24>0; S²−2P=16−3=13.",
+    "skill_ids": [
+      "bieu-thuc-doi-xung"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHVI_B20_CANONICAL.md",
+      "blob": "aac232cd03f7423088af6fa0a537555d77ae3282",
+      "heading": "§2.4",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHVI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 20, mục 2.4; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHVI-B20-W01",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Không giải phương trình 2x²−10x+4=0, tính x₁³+x₂³, |x₁−x₂|, 1/x₁+1/x₂ với x₁,x₂ là hai nghiệm.",
+    "answer_key": "95; √17; 5/2.",
+    "worked_solution": "Δ=100−32=68>0; S=5,P=2 khác 0. Tổng lập phương S³−3PS=125−30=95. Hiệu tuyệt đối √(S²−4P)=√17. Tổng nghịch đảo S/P=5/2.",
+    "rubric": [
+      {
+        "criterion": "Kiểm điều kiện và tính S,P",
+        "points": 1
+      },
+      {
+        "criterion": "Tính tổng lập phương",
+        "points": 1
+      },
+      {
+        "criterion": "Tính trị tuyệt đối hiệu",
+        "points": 1
+      },
+      {
+        "criterion": "Tính tổng nghịch đảo và kiểm mẫu",
+        "points": 1
+      }
+    ],
+    "rubric_total": 4,
+    "skill_ids": [
+      "bieu-thuc-doi-xung"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHVI_B20_CANONICAL.md",
+      "blob": "aac232cd03f7423088af6fa0a537555d77ae3282",
+      "heading": "§2.4",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHVI"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 20, mục 2.4; chấp nhận cách giải tương đương đúng; rubric chỉ để tự đối chiếu."
+  },
+  {
+    "item_id": "THCS-G9-CHVI-B20-W02",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Hai số u,v có u−v=3 và uv=40. Tìm tất cả cặp (u;v).",
+    "answer_key": "(8;5), (−5;−8).",
+    "worked_solution": "u=v+3. Thế vào tích: v²+3v−40=0 ⇒ (v−5)(v+8)=0. v=5 ⇒ u=8; v=−8 ⇒ u=−5. Cả hai thỏa hiệu và tích.",
+    "rubric": [
+      {
+        "criterion": "Biểu diễn u qua v",
+        "points": 1
+      },
+      {
+        "criterion": "Lập phương trình và tìm hai nghiệm",
+        "points": 1
+      },
+      {
+        "criterion": "Tìm hai cặp",
+        "points": 1
+      },
+      {
+        "criterion": "Kiểm cả hai quan hệ",
+        "points": 1
+      }
+    ],
+    "rubric_total": 4,
+    "skill_ids": [
+      "lap-pt-tu-nghiem"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHVI_B20_CANONICAL.md",
+      "blob": "aac232cd03f7423088af6fa0a537555d77ae3282",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHVI"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 20, mục 2.3; chấp nhận cách giải tương đương đúng; rubric chỉ để tự đối chiếu."
+  },
+  {
+    "item_id": "THCS-G9-CHVI-B21-C01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Một hình chữ nhật có chiều dài hơn chiều rộng 4 m, diện tích 96 m². Gọi x là chiều rộng (m), phương trình và điều kiện đúng là",
+    "options": [
+      {
+        "id": "A",
+        "text": "x(x+4)=96, x>0"
+      },
+      {
+        "id": "B",
+        "text": "x+x+4=96, x>0"
+      },
+      {
+        "id": "C",
+        "text": "x(x−4)=96, x>4"
+      },
+      {
+        "id": "D",
+        "text": "x²+4=96, x>0"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "Diện tích bằng chiều rộng nhân chiều dài."
+    ],
+    "worked_solution": "Chiều dài x+4; x>0. x(x+4)=96.",
+    "skill_ids": [
+      "giai-pt-bac-hai"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHVI_B21_CANONICAL.md",
+      "blob": "ae213767bb3f2e79118f3fadb2c48de9872925db",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHVI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 21, mục 2.1; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHVI-B21-C02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Một ca nô có vận tốc riêng v km/h, dòng nước chảy 3 km/h. Điều kiện để ca nô đi được cả xuôi và ngược dòng là",
+    "options": [
+      {
+        "id": "A",
+        "text": "v≥0"
+      },
+      {
+        "id": "B",
+        "text": "v>3"
+      },
+      {
+        "id": "C",
+        "text": "v=3"
+      },
+      {
+        "id": "D",
+        "text": "v<3"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Vận tốc ngược dòng v−3 phải dương."
+    ],
+    "worked_solution": "v−3>0 ⇒ v>3.",
+    "skill_ids": [
+      "giai-pt-bac-hai"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHVI_B21_CANONICAL.md",
+      "blob": "ae213767bb3f2e79118f3fadb2c48de9872925db",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHVI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 21, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHVI-B21-P01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Một phòng có chiều dài hơn chiều rộng 2 m, diện tích 48 m². Chiều rộng là",
+    "options": [
+      {
+        "id": "A",
+        "text": "8 m"
+      },
+      {
+        "id": "B",
+        "text": "4 m"
+      },
+      {
+        "id": "C",
+        "text": "6 m"
+      },
+      {
+        "id": "D",
+        "text": "12 m"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Gọi rộng x>0; x(x+2)=48."
+    ],
+    "worked_solution": "x²+2x−48=0 ⇒ x=6 hoặc −8. Nhận x=6.",
+    "skill_ids": [
+      "giai-pt-bac-hai"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHVI_B21_CANONICAL.md",
+      "blob": "ae213767bb3f2e79118f3fadb2c48de9872925db",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHVI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 21, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHVI-B21-P02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Một khoản tiền 50 triệu đồng gửi theo lãi kép hai năm, lãi suất năm dương không đổi, không rút/thêm tiền. Sau hai năm được 60,5 triệu. Lãi suất năm là",
+    "options": [
+      {
+        "id": "A",
+        "text": "21%"
+      },
+      {
+        "id": "B",
+        "text": "20%"
+      },
+      {
+        "id": "C",
+        "text": "11%"
+      },
+      {
+        "id": "D",
+        "text": "10%"
+      }
+    ],
+    "answer_key": "D",
+    "hints": [
+      "Lập 50(1+r)²=60,5."
+    ],
+    "worked_solution": "(1+r)²=1,21 ⇒ 1+r=1,1 ⇒ r=10%.",
+    "skill_ids": [
+      "giai-pt-bac-hai"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHVI_B21_CANONICAL.md",
+      "blob": "ae213767bb3f2e79118f3fadb2c48de9872925db",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHVI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "D"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 21, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHVI-B21-P03",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Hai xe chạy cùng quãng đường 100 km. Xe thứ hai nhanh hơn xe thứ nhất 10 km/h nên thời gian chạy ít hơn 30 phút. Vận tốc xe thứ nhất là",
+    "options": [
+      {
+        "id": "A",
+        "text": "40 km/h"
+      },
+      {
+        "id": "B",
+        "text": "50 km/h"
+      },
+      {
+        "id": "C",
+        "text": "30 km/h"
+      },
+      {
+        "id": "D",
+        "text": "60 km/h"
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "Đặt v>0, lập 100/v−100/(v+10)=1/2."
+    ],
+    "worked_solution": "Khử mẫu: v(v+10)=2000 ⇒ (v−40)(v+50)=0. Chọn v=40. Kiểm 100/40−100/50=0,5 giờ.",
+    "skill_ids": [
+      "giai-pt-bac-hai"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHVI_B21_CANONICAL.md",
+      "blob": "ae213767bb3f2e79118f3fadb2c48de9872925db",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHVI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 21, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHVI-B21-P04",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Giá bán p=70−x nghìn đồng/sản phẩm với x nguyên, 10≤x≤60. Để doanh thu bằng 1000 nghìn đồng, số sản phẩm bán là",
+    "options": [
+      {
+        "id": "A",
+        "text": "Chỉ 20"
+      },
+      {
+        "id": "B",
+        "text": "20 hoặc 50"
+      },
+      {
+        "id": "C",
+        "text": "Chỉ 50"
+      },
+      {
+        "id": "D",
+        "text": "10 hoặc 60"
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Lập x(70−x)=1000 và kiểm miền."
+    ],
+    "worked_solution": "x²−70x+1000=(x−20)(x−50)=0; cả 20 và 50 thỏa miền và cùng cho doanh thu 1000.",
+    "skill_ids": [
+      "giai-pt-bac-hai"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHVI_B21_CANONICAL.md",
+      "blob": "ae213767bb3f2e79118f3fadb2c48de9872925db",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHVI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 21, mục 2.3; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHVI-B21-P05",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Hai vòi cùng chảy đầy bể trong 4 giờ. Nếu vòi A chảy riêng nhanh hơn B 6 giờ thì thời gian A chảy riêng là",
+    "options": [
+      {
+        "id": "A",
+        "text": "4 giờ"
+      },
+      {
+        "id": "B",
+        "text": "12 giờ"
+      },
+      {
+        "id": "C",
+        "text": "6 giờ"
+      },
+      {
+        "id": "D",
+        "text": "8 giờ"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Gọi thời gian A là x>0; 1/x+1/(x+6)=1/4."
+    ],
+    "worked_solution": "x(x+6)=4(2x+6) ⇒ x²−2x−24=0 ⇒ x=6 hoặc −4. Nhận 6; B mất 12 giờ. Kiểm 1/6+1/12=1/4.",
+    "skill_ids": [
+      "giai-pt-bac-hai"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHVI_B21_CANONICAL.md",
+      "blob": "ae213767bb3f2e79118f3fadb2c48de9872925db",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHVI"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 21, mục 2.2; thử lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G9-CHVI-B21-W01",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Một tổ dự định làm 180 sản phẩm trong một số ngày. Thực tế mỗi ngày làm hơn dự kiến 3 sản phẩm nên hoàn thành sớm 2 ngày. Tính sản lượng mỗi ngày theo kế hoạch.",
+    "answer_key": "15 sản phẩm/ngày.",
+    "worked_solution": "Gọi x nguyên dương là sản lượng kế hoạch. 180/x−180/(x+3)=2 ⇒ x(x+3)=270 ⇒ x²+3x−270=(x−15)(x+18)=0. Chọn 15. Kiểm 180/15=12 ngày, 180/18=10 ngày.",
+    "rubric": [
+      {
+        "criterion": "Chọn ẩn và điều kiện",
+        "points": 1
+      },
+      {
+        "criterion": "Lập phương trình thời gian",
+        "points": 1
+      },
+      {
+        "criterion": "Khử mẫu và giải",
+        "points": 1
+      },
+      {
+        "criterion": "Kiểm điều kiện, thời gian và kết luận",
+        "points": 1
+      }
+    ],
+    "rubric_total": 4,
+    "skill_ids": [
+      "giai-pt-bac-hai"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHVI_B21_CANONICAL.md",
+      "blob": "ae213767bb3f2e79118f3fadb2c48de9872925db",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHVI"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 21, mục 2.2; chấp nhận cách giải tương đương đúng; rubric chỉ để tự đối chiếu."
+  },
+  {
+    "item_id": "THCS-G9-CHVI-B21-W02",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Một mảnh đất 18 m × 12 m có lối đi rộng đều x m sát bốn mép phía trong. Phần còn lại có diện tích 112 m². Tìm x.",
+    "answer_key": "2 m.",
+    "worked_solution": "Điều kiện 0<x<6. (18−2x)(12−2x)=112 ⇒ 4x²−60x+104=0 ⇒ x²−15x+26=(x−2)(x−13)=0. Nhận x=2, loại 13. Kiểm 14·8=112.",
+    "rubric": [
+      {
+        "criterion": "Nêu điều kiện kích thước",
+        "points": 1
+      },
+      {
+        "criterion": "Lập đúng phương trình diện tích",
+        "points": 1
+      },
+      {
+        "criterion": "Giải đúng hai nghiệm",
+        "points": 1
+      },
+      {
+        "criterion": "Chọn nghiệm phù hợp và kiểm",
+        "points": 1
+      }
+    ],
+    "rubric_total": 4,
+    "skill_ids": [
+      "giai-pt-bac-hai"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G9_CHVI_B21_CANONICAL.md",
+      "blob": "ae213767bb3f2e79118f3fadb2c48de9872925db",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_SBT_KNTT_G9_CHVI"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 21, mục 2.2; chấp nhận cách giải tương đương đúng; rubric chỉ để tự đối chiếu."
+  }
+]

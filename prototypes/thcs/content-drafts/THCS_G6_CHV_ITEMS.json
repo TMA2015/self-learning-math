@@ -1,0 +1,807 @@
+[
+  {
+    "item_id": "THCS-G6-CHV-B21-C01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Mọi đường thẳng đi qua điểm nào đều là trục đối xứng của một hình tròn?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Một điểm bất kì trong hình tròn."
+      },
+      {
+        "id": "B",
+        "text": "Tâm của hình tròn."
+      },
+      {
+        "id": "C",
+        "text": "Một điểm bất kì trên đường tròn."
+      },
+      {
+        "id": "D",
+        "text": "Trung điểm của một bán kính."
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Hãy nghĩ đến các nếp gấp chia hình tròn thành hai nửa bằng nhau."
+    ],
+    "worked_solution": "Mọi đường thẳng qua tâm đều là trục đối xứng của hình tròn. Có vô số đường như vậy.",
+    "skill_ids": [
+      "truc-doi-xung"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHV_B21_CANONICAL.md",
+      "blob": "ed9cc78ac843f3527da0eb90c2816e53fe256e68",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHV"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 21, tab Kiến thức SGK, mục 2.2; làm lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHV-B21-C02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Hình thoi không phải hình vuông có những đường nào là trục đối xứng?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Hai đường chéo."
+      },
+      {
+        "id": "B",
+        "text": "Bốn đường thẳng chứa bốn cạnh."
+      },
+      {
+        "id": "C",
+        "text": "Một đường chéo duy nhất."
+      },
+      {
+        "id": "D",
+        "text": "Hai đường qua trung điểm các cặp cạnh đối."
+      }
+    ],
+    "answer_key": "A",
+    "hints": [
+      "Tưởng tượng gấp theo từng đường chéo."
+    ],
+    "worked_solution": "Hai đường chéo là hai trục. Vì hình thoi này không vuông nên không có thêm hai trục qua trung điểm các cạnh đối.",
+    "skill_ids": [
+      "truc-doi-xung"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHV_B21_CANONICAL.md",
+      "blob": "ed9cc78ac843f3527da0eb90c2816e53fe256e68",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHV"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "A"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 21, tab Kiến thức SGK, mục 2.2; làm lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHV-B21-C03",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Hình thang cân có hai đáy dài khác nhau có bao nhiêu trục đối xứng?",
+    "options": [
+      {
+        "id": "A",
+        "text": "0"
+      },
+      {
+        "id": "B",
+        "text": "2"
+      },
+      {
+        "id": "C",
+        "text": "1"
+      },
+      {
+        "id": "D",
+        "text": "4"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Đường qua trung điểm hai đáy chia hình thành hai nửa chồng khít."
+    ],
+    "worked_solution": "Hình thang cân có hai đáy khác nhau có đúng một trục, đi qua trung điểm hai đáy.",
+    "skill_ids": [
+      "truc-doi-xung"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHV_B21_CANONICAL.md",
+      "blob": "ed9cc78ac843f3527da0eb90c2816e53fe256e68",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHV"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 21, tab Kiến thức SGK, mục 2.2; làm lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHV-B21-P01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Chọn tất cả nhận xét đúng.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Tam giác đều có 3 trục đối xứng."
+      },
+      {
+        "id": "B",
+        "text": "Hình lục giác đều có 6 trục đối xứng."
+      },
+      {
+        "id": "C",
+        "text": "Hình chữ nhật không vuông có 4 trục đối xứng."
+      },
+      {
+        "id": "D",
+        "text": "Mọi hình có ít nhất một trục đối xứng."
+      }
+    ],
+    "answer_key": "A,B",
+    "hints": [
+      "So sánh các hình đều, hình chữ nhật và hình bất đối xứng."
+    ],
+    "worked_solution": "Tam giác đều có 3 trục và lục giác đều có 6 trục. Hình chữ nhật không vuông chỉ có 2 trục. Có những hình không có trục nào.",
+    "skill_ids": [
+      "truc-doi-xung"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHV_B21_CANONICAL.md",
+      "blob": "ed9cc78ac843f3527da0eb90c2816e53fe256e68",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHV"
+    },
+    "interaction": {
+      "type": "MULTIPLE_CHOICE",
+      "correct_option_ids": [
+        "A",
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 21, tab Kiến thức SGK, mục 2.2; làm lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHV-B21-P02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Trên giấy ô vuông có đường d nằm ngang. Điểm P nằm cách d 3 ô về phía trên. Điểm đối xứng với P qua d ở đâu?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Cùng hàng với P, sang phải 3 ô."
+      },
+      {
+        "id": "B",
+        "text": "Cùng cột với P, cách d 3 ô về phía dưới."
+      },
+      {
+        "id": "C",
+        "text": "Cùng cột với P, cách d 6 ô về phía dưới."
+      },
+      {
+        "id": "D",
+        "text": "Nằm ngay trên đường d."
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Từ điểm P đi theo hướng vuông góc với d qua phía đối diện."
+    ],
+    "worked_solution": "Trục nằm ngang nên hai điểm cùng cột, ở hai bên trục và cách trục cùng 3 ô.",
+    "skill_ids": [
+      "truc-doi-xung"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHV_B21_CANONICAL.md",
+      "blob": "ed9cc78ac843f3527da0eb90c2816e53fe256e68",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHV"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 21, tab Kiến thức SGK, mục 2.3; làm lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHV-B21-P03",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Một bảng hình chữ nhật có chiều dài 9 dm, chiều rộng 5 dm. Bạn An nói đường chéo là một trục đối xứng vì chia bảng thành hai phần có diện tích bằng nhau. Nhận xét nào đúng?",
+    "options": [
+      {
+        "id": "A",
+        "text": "An đúng, diện tích bằng nhau là đủ."
+      },
+      {
+        "id": "B",
+        "text": "An đúng vì mọi đường qua tâm hình chữ nhật đều là trục."
+      },
+      {
+        "id": "C",
+        "text": "An sai vì hai phần không chồng khít khi gấp theo đường chéo."
+      },
+      {
+        "id": "D",
+        "text": "An sai vì hai tam giác tạo thành có diện tích khác nhau."
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Phân biệt bằng diện tích với chồng khít qua nếp gấp."
+    ],
+    "worked_solution": "Hai tam giác có diện tích bằng nhau nhưng không chồng khít khi gấp theo đường chéo của hình chữ nhật không vuông.",
+    "skill_ids": [
+      "truc-doi-xung"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHV_B21_CANONICAL.md",
+      "blob": "ed9cc78ac843f3527da0eb90c2816e53fe256e68",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHV"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 21, tab Kiến thức SGK, mục 2.2; làm lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHV-B21-P04",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Một tấm bìa vuông có một chấm nhỏ ở chính giữa cạnh trên, không có dấu nào khác. Xét cả tấm bìa và chấm đó. Có bao nhiêu trục đối xứng?",
+    "options": [
+      {
+        "id": "A",
+        "text": "4"
+      },
+      {
+        "id": "B",
+        "text": "2"
+      },
+      {
+        "id": "C",
+        "text": "0"
+      },
+      {
+        "id": "D",
+        "text": "1"
+      }
+    ],
+    "answer_key": "D",
+    "hints": [
+      "Một trục của hình có chấm phải giữ chấm ở nguyên vị trí."
+    ],
+    "worked_solution": "Chỉ đường thẳng đứng qua tâm và trung điểm cạnh trên giữ chấm không đổi. Ba trục còn lại chuyển chấm đến vị trí khác.",
+    "skill_ids": [
+      "truc-doi-xung"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHV_B21_CANONICAL.md",
+      "blob": "ed9cc78ac843f3527da0eb90c2816e53fe256e68",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHV"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "D"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 21, tab Kiến thức SGK, mục 2.1; làm lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHV-B21-W01",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Vẽ một lưới ô vuông, chọn đường d thẳng đứng. Lấy A trên d, B cách d 2 ô sang trái và thấp hơn A 2 ô, C cách d 4 ô sang trái và thấp hơn A 3 ô. (a) Nối A, B, C thành tam giác. (b) Vẽ phần đối xứng qua d; ghi tên B′, C′. (c) Giải thích vì sao A không cần vẽ lại.",
+    "answer_key": "B′ cách d 2 ô bên phải, thấp hơn A 2 ô; C′ cách d 4 ô bên phải, thấp hơn A 3 ô; A giữ nguyên.",
+    "worked_solution": "B′ cùng hàng B và ở phía bên kia d với khoảng cách 2 ô. C′ cùng hàng C và cách d 4 ô về bên phải. Nối AB′, B′C′, C′A. A nằm trên nếp gấp nên khi gấp vẫn trùng chính A; không tạo một đỉnh A khác.",
+    "rubric": [
+      {
+        "criterion": "Đặt d và ba đỉnh A, B, C đúng vị trí.",
+        "points": 1
+      },
+      {
+        "criterion": "Vẽ B′, C′ đúng hàng và khoảng cách đến d.",
+        "points": 1
+      },
+      {
+        "criterion": "Nối đúng các cạnh tương ứng.",
+        "points": 1
+      },
+      {
+        "criterion": "Giải thích đúng vì A thuộc trục.",
+        "points": 1
+      }
+    ],
+    "rubric_total": 4,
+    "skill_ids": [
+      "truc-doi-xung"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHV_B21_CANONICAL.md",
+      "blob": "ed9cc78ac843f3527da0eb90c2816e53fe256e68",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHV"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 21; chấp nhận cách dựng hoặc cách giải khác đúng; rubric chỉ tự đối chiếu."
+  },
+  {
+    "item_id": "THCS-G6-CHV-B21-W02",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Dùng một tờ giấy chữ nhật và kéo để tạo chữ T dạng khối đối xứng. (a) Chọn đường gấp và giải thích. (b) Vẽ nửa chữ trên giấy đã gấp, nêu phần giấy cần giữ khi cắt. (c) Mở giấy và kiểm tra trục đối xứng.",
+    "answer_key": "Gấp theo đường giữa dọc thân chữ; giữ phần nửa chữ có cạnh dính nếp gấp; mở ra hai nửa chồng khít.",
+    "worked_solution": "Gấp hai cạnh dọc đối diện trùng nhau. Trên phần giấy gấp, vẽ nửa thanh ngang trên và nửa thân dọc tiếp giáp nếp gấp; cắt bỏ phần ngoài đường biên, giữ nếp gấp nối hai nửa. Mở ra, kiểm tra gấp lại theo nếp cũ: cả hai bên của chữ phải trùng nhau.",
+    "rubric": [
+      {
+        "criterion": "Chọn đúng nếp gấp dọc.",
+        "points": 1
+      },
+      {
+        "criterion": "Vẽ/cắt được nửa chữ T nối với nếp gấp.",
+        "points": 1
+      },
+      {
+        "criterion": "Mở ra chữ cân đối, kiểm tra bằng gấp lại.",
+        "points": 1
+      }
+    ],
+    "rubric_total": 3,
+    "skill_ids": [
+      "truc-doi-xung"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHV_B21_CANONICAL.md",
+      "blob": "ed9cc78ac843f3527da0eb90c2816e53fe256e68",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHV"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 21; chấp nhận cách dựng hoặc cách giải khác đúng; rubric chỉ tự đối chiếu."
+  },
+  {
+    "item_id": "THCS-G6-CHV-B22-C01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Muốn kiểm tra điểm O có phải tâm đối xứng của hình không, ta quay hình quanh O bao nhiêu?",
+    "options": [
+      {
+        "id": "A",
+        "text": "\\(90^\\circ\\)"
+      },
+      {
+        "id": "B",
+        "text": "\\(120^\\circ\\)"
+      },
+      {
+        "id": "C",
+        "text": "\\(180^\\circ\\)"
+      },
+      {
+        "id": "D",
+        "text": "\\(360^\\circ\\)"
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Tâm đối xứng gắn với đúng nửa vòng."
+    ],
+    "worked_solution": "Nửa vòng tương ứng 180 độ. Nếu toàn bộ hình chồng khít vị trí ban đầu sau lần quay này thì O là tâm đối xứng.",
+    "skill_ids": [
+      "tam-doi-xung"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHV_B22_CANONICAL.md",
+      "blob": "3ba581a2dfeb337e3a10c01eecbd3cae727ecf58",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHV"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 22, tab Kiến thức SGK, mục 2.1; làm lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHV-B22-C02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Chọn tất cả các hình có tâm đối xứng.",
+    "options": [
+      {
+        "id": "A",
+        "text": "Đoạn thẳng AB với A và B phân biệt."
+      },
+      {
+        "id": "B",
+        "text": "Hình tròn."
+      },
+      {
+        "id": "C",
+        "text": "Tam giác đều."
+      },
+      {
+        "id": "D",
+        "text": "Hình thoi."
+      }
+    ],
+    "answer_key": "A,B,D",
+    "hints": [
+      "Xét phép quay nửa vòng, không xét nếp gấp."
+    ],
+    "worked_solution": "Đoạn thẳng có tâm tại trung điểm, hình tròn có tâm tại tâm hình, hình thoi có tâm tại giao hai đường chéo. Tam giác đều không có tâm đối xứng.",
+    "skill_ids": [
+      "tam-doi-xung"
+    ],
+    "difficulty": "UNDERSTAND",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHV_B22_CANONICAL.md",
+      "blob": "3ba581a2dfeb337e3a10c01eecbd3cae727ecf58",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHV"
+    },
+    "interaction": {
+      "type": "MULTIPLE_CHOICE",
+      "correct_option_ids": [
+        "A",
+        "B",
+        "D"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 22, tab Kiến thức SGK, mục 2.2; làm lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHV-B22-P01",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Trên giấy ô vuông, từ O đi sang trái 3 ô và lên trên 2 ô đến M. Sau khi quay nửa vòng quanh O, M đến vị trí nào?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Sang trái 3 ô và xuống 2 ô từ O."
+      },
+      {
+        "id": "B",
+        "text": "Sang phải 3 ô và lên 2 ô từ O."
+      },
+      {
+        "id": "C",
+        "text": "Sang phải 3 ô và xuống 2 ô từ O."
+      },
+      {
+        "id": "D",
+        "text": "Sang phải 2 ô và xuống 3 ô từ O."
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Đảo cả hai hướng dịch chuyển ngang và dọc."
+    ],
+    "worked_solution": "Sau nửa vòng, điểm ở phía đối diện O với cùng độ dịch chuyển: sang phải 3 ô, xuống 2 ô.",
+    "skill_ids": [
+      "tam-doi-xung"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHV_B22_CANONICAL.md",
+      "blob": "3ba581a2dfeb337e3a10c01eecbd3cae727ecf58",
+      "heading": "§2.3",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHV"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 22, tab Kiến thức SGK, mục 2.3; làm lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHV-B22-P02",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Hình bình hành có hai cạnh kề dài khác nhau và không có góc vuông. Nhận xét nào đúng?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Có trục đối xứng nhưng không có tâm."
+      },
+      {
+        "id": "B",
+        "text": "Có tâm đối xứng nhưng không có trục."
+      },
+      {
+        "id": "C",
+        "text": "Có cả bốn trục và một tâm."
+      },
+      {
+        "id": "D",
+        "text": "Không có cả trục lẫn tâm."
+      }
+    ],
+    "answer_key": "B",
+    "hints": [
+      "Hai đường chéo cắt nhau tại trung điểm; hình không phải hình vuông, chữ nhật hay thoi."
+    ],
+    "worked_solution": "Quay nửa vòng quanh giao hai đường chéo, hình trùng khít. Hình bình hành đã cho không có trục đối xứng.",
+    "skill_ids": [
+      "tam-doi-xung"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHV_B22_CANONICAL.md",
+      "blob": "3ba581a2dfeb337e3a10c01eecbd3cae727ecf58",
+      "heading": "§2.2",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHV"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "B"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 22, tab Kiến thức SGK, mục 2.2; làm lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHV-B22-P03",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Một chong chóng có 3 cánh giống hệt nhau, phân bố cách đều quanh O, mỗi cánh có hình dáng riêng biệt với khoảng trống giữa các cánh. Quay một nửa vòng quanh O cho kết quả nào?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Luôn trùng hình ban đầu."
+      },
+      {
+        "id": "B",
+        "text": "Mỗi cánh đổi đúng vị trí với một cánh đối diện."
+      },
+      {
+        "id": "C",
+        "text": "Không trùng hình ban đầu."
+      },
+      {
+        "id": "D",
+        "text": "Không quay được."
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Ba hướng cách nhau 120 độ; có hướng nào đối diện đúng 180 độ không?"
+    ],
+    "worked_solution": "Quay 180 độ đưa các cánh sang hướng giữa các hướng ban đầu; không có cánh đối diện tương ứng, hình không trùng.",
+    "skill_ids": [
+      "tam-doi-xung"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHV_B22_CANONICAL.md",
+      "blob": "3ba581a2dfeb337e3a10c01eecbd3cae727ecf58",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHV"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 22, tab Kiến thức SGK, mục 2.1; làm lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHV-B22-P04",
+    "content_version": "1.0.0",
+    "exercise_type": "INTERACTIVE",
+    "stem": "Một hình vuông có một dấu chấm nhỏ duy nhất tại đỉnh trên bên trái. Xét cả hình vuông và dấu chấm. Giao điểm O của hai đường chéo có phải tâm đối xứng của toàn bộ hình không?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Có, vì hình vuông có tâm đối xứng."
+      },
+      {
+        "id": "B",
+        "text": "Có, vì chấm nằm trong hình vuông."
+      },
+      {
+        "id": "C",
+        "text": "Không, vì dấu chấm chuyển sang đỉnh đối diện không có dấu."
+      },
+      {
+        "id": "D",
+        "text": "Không, vì O không nằm trên cạnh."
+      }
+    ],
+    "answer_key": "C",
+    "hints": [
+      "Quay cả hình và dấu chấm."
+    ],
+    "worked_solution": "Khi quay nửa vòng, hình vuông trùng khít nhưng dấu chấm chuyển sang đỉnh dưới bên phải; toàn bộ hình không trùng.",
+    "skill_ids": [
+      "tam-doi-xung"
+    ],
+    "difficulty": "APPLY",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHV_B22_CANONICAL.md",
+      "blob": "3ba581a2dfeb337e3a10c01eecbd3cae727ecf58",
+      "heading": "§2.1",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHV"
+    },
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "correct_option_ids": [
+        "C"
+      ],
+      "scoring_rule": "EXACT_OPTION_SET",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "remediation": "Ôn Bài 22, tab Kiến thức SGK, mục 2.1; làm lại sau khi hiểu lời giải."
+  },
+  {
+    "item_id": "THCS-G6-CHV-B22-W01",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Trên lưới ô vuông, chọn điểm O làm tâm. Từ O, A ở trái 4 ô và trên 1 ô; B ở trái 2 ô và trên 3 ô; C ở trái 1 ô và trên 1 ô. (a) Vẽ tam giác ABC và hình còn lại để hợp của hai tam giác nhận O làm tâm đối xứng. (b) Ghi vị trí A′, B′, C′ so với O. (c) Giải thích cách kiểm tra hình.",
+    "answer_key": "A′ phải 4, dưới 1; B′ phải 2, dưới 3; C′ phải 1, dưới 1 (ô). Nối A′B′C′; O là trung điểm mỗi cặp điểm tương ứng.",
+    "worked_solution": "Quay nửa vòng quanh O làm đảo đồng thời hướng ngang và dọc. Đặt A′, B′, C′ như đáp án rồi nối theo thứ tự. Mỗi cặp A và A′, B và B′, C và C′ nằm trên một đường thẳng qua O, ở hai phía, cách O bằng nhau. Quay cả hình nửa vòng, hai tam giác đổi chỗ và toàn bộ hình trùng khít.",
+    "rubric": [
+      {
+        "criterion": "Vẽ đúng O và tam giác ban đầu.",
+        "points": 1
+      },
+      {
+        "criterion": "Xác định đúng cả ba đỉnh tương ứng.",
+        "points": 1
+      },
+      {
+        "criterion": "Nối đúng ba cạnh của tam giác mới.",
+        "points": 1
+      },
+      {
+        "criterion": "Giải thích bằng trung điểm hoặc phép quay nửa vòng.",
+        "points": 1
+      }
+    ],
+    "rubric_total": 4,
+    "skill_ids": [
+      "tam-doi-xung"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHV_B22_CANONICAL.md",
+      "blob": "3ba581a2dfeb337e3a10c01eecbd3cae727ecf58",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHV"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 22; chấp nhận cách dựng hoặc cách giải khác đúng; rubric chỉ tự đối chiếu."
+  },
+  {
+    "item_id": "THCS-G6-CHV-B22-W02",
+    "content_version": "1.0.0",
+    "exercise_type": "WRITTEN",
+    "stem": "Một tờ giấy vuông được gấp đôi hai lần theo hai đường giữa vuông góc. Cắt một họa tiết cong trong phần tư giấy, giữ phần nối với cả hai nếp gấp và mở ra. (a) Nêu vị trí tâm đối xứng của họa tiết mở ra. (b) Giải thích vì sao họa tiết có tâm đối xứng và ít nhất hai trục. (c) Hãy phác một hình có trục đối xứng nhưng không có tâm đối xứng để so sánh.",
+    "answer_key": "Tâm là giao điểm hai nếp gấp; hai nếp gấp là hai trục. Ví dụ so sánh: tam giác đều.",
+    "worked_solution": "Gọi O là giao điểm hai nếp gấp. Mỗi phần tư có phần tương ứng qua hai nếp gấp; phần đối diện qua O là hình thu được khi quay nửa vòng. Vì vậy họa tiết có tâm tại O. Mỗi nếp gấp là một trục vì hai nửa tạo ra bằng mở giấy. Tam giác đều có ba trục nhưng quay nửa vòng không trùng vị trí ban đầu.",
+    "rubric": [
+      {
+        "criterion": "Xác định đúng giao điểm O.",
+        "points": 1
+      },
+      {
+        "criterion": "Giải thích được hai nếp gấp tạo hai trục.",
+        "points": 1
+      },
+      {
+        "criterion": "Giải thích các phần đối diện đổi chỗ khi quay nửa vòng.",
+        "points": 1
+      },
+      {
+        "criterion": "Phác và giải thích đúng một phản ví dụ.",
+        "points": 1
+      }
+    ],
+    "rubric_total": 4,
+    "skill_ids": [
+      "tam-doi-xung",
+      "truc-doi-xung"
+    ],
+    "difficulty": "SYNTHESIS",
+    "source": {
+      "path": "prototypes/thcs/content-drafts/THCS_G6_CHV_B22_CANONICAL.md",
+      "blob": "3ba581a2dfeb337e3a10c01eecbd3cae727ecf58",
+      "provenance": "ORIGINAL_AUTHORING_SGK_KNTT_G6_CHV"
+    },
+    "interaction": {
+      "type": "SELF_COMPARE",
+      "auto_grade": false
+    },
+    "status": "AUTHOR_WRITTEN_CANDIDATE",
+    "remediation": "Ôn Bài 22; chấp nhận cách dựng hoặc cách giải khác đúng; rubric chỉ tự đối chiếu."
+  }
+]
