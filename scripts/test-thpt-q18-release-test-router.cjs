@@ -189,20 +189,105 @@ function thcsReleaseSelfTest(){
  console.log("PASS THCS release scope and exact evidence negative fixtures");
 }
 
-module.exports={provePublishedSource,isPublishedInput,PUBLISHED_SOURCE,thcsReleaseScope,thcsReuseProof,requireJob};
+
+// Verified shared presentation: reuse actual product evidence, not historical
+// source fixtures. Unknown and protected changes retain the existing FULL route.
+const SHARED_UI_PRODUCT=new Set([
+ "docs/assets/javascripts/class-learning-v1.js","docs/assets/javascripts/route-module-loader-v2.js",
+ "docs/assets/javascripts/thpt-r3-catalog-v1.js","docs/assets/javascripts/thpt-topic01-release-tabs-v1.js",
+ "docs/assets/stylesheets/thpt-r3-catalog-v1.css","hooks/topic_markdown_fixes.py",
+ "scripts/assemble-thpt-site.cjs","scripts/build-thpt-shared-exercise-projection.py"
+]);
+const SHARED_UI_TESTS=new Set(["scripts/test-math-learner-nav-library-r2-browser.py","scripts/test-thpt-r4-preview-browser.js"]);
+const SHARED_UI_ROUTING=new Set(["scripts/test-thpt-q18-release-test-router.cjs",".github/workflows/qa-pr.yml",".github/workflows/thpt-r4-preview-quality.yml",".github/workflows/deploy.yml"]);
+function sharedUiScope(rows,proof=false){
+ const seen=new Set();
+ return rows.length>0&&rows.every(row=>{
+  const [s,p,...extra]=row.split("\t");
+  if(s!=="M"||!p||extra.length||seen.has(p))return false;
+  seen.add(p);
+  return SHARED_UI_PRODUCT.has(p)||SHARED_UI_TESTS.has(p)||(proof?p===".github/workflows/qa-pr.yml":SHARED_UI_ROUTING.has(p));
+ })&&[...seen].some(p=>SHARED_UI_PRODUCT.has(p));
+}
+function sharedUiProof(git,api,base,head="HEAD",manual=false){
+ if(manual)return null;
+ assert(/^[a-f0-9]{40}$/.test(base),"Missing exact base");
+ const sha=git("rev-parse",head).trim(),delta=(a,b)=>splitRows(git("diff","--no-renames","--name-status",a,b));
+ if(!sharedUiScope(delta(base,sha)))return null;
+ assert.equal(git("merge-base",base,sha).trim(),base,"Shared UI base must be ancestor");
+ provePublishedSource(git,sha);
+ for(const proof of splitRows(git("rev-list","--max-count=16",sha,"^"+base))){
+  assert(/^[a-f0-9]{40}$/.test(proof));
+  if(!sharedUiScope(delta(base,proof),true))continue;
+  if(delta(proof,sha).some(row=>{const [s,p,...extra]=row.split("\t");return s!=="M"||extra.length||!SHARED_UI_ROUTING.has(p)}))continue;
+  const data=api("actions/runs?head_sha="+proof+"&event=push&per_page=100");
+  assert(data.total_count<=100,"Incomplete preview evidence");
+  for(const run of data.workflow_runs.filter(r=>r.head_sha===proof&&r.event==="push"&&r.path===".github/workflows/qa-pr.yml"&&r.head_branch?.startsWith("pilot/ui/shared/")&&r.status==="completed"&&r.conclusion==="success")){
+   const jobs=api("actions/runs/"+run.id+"/jobs?per_page=100");
+   assert(jobs.total_count<=100,"Incomplete preview jobs");
+   const j=jobs.jobs.find(j=>j.name==="Local route UI pilot (no deploy)"&&j.conclusion==="success");
+   if(!j)continue;
+   requireJob(run.id,proof,"push",j.id,["Lock exact pilot scope and prove fail-closed classification","Run source contracts for the affected route owners","Build once and smoke-test affected entry routes"],api);
+   console.log("PASS shared presentation exact product/test equivalence",JSON.stringify({base,head:sha,proof,run:run.id,job:j.id}));
+   return {proof,run:run.id,job:j.id};
+  }
+ }
+ throw Error("SHARED_UI_HOLD: no equivalent successful actual preview; do not replay historical source fixtures");
+}
+function sharedUiPrProof(git,api,base,head="HEAD"){
+ const sha=git("rev-parse",head).trim(),prs=api("commits/"+sha+"/pulls").filter(p=>p.merged_at&&p.merge_commit_sha===sha&&p.base.ref==="main"&&p.base.sha===base&&p.head.repo.full_name===process.env.GITHUB_REPOSITORY);
+ assert.equal(prs.length,1,"Expected one exact same-repository merged PR");
+ const prHead=prs[0].head.sha;
+ assert.equal(git("rev-parse",prHead+"^{tree}").trim(),git("rev-parse",sha+"^{tree}").trim(),"Published tree differs from checked PR");
+ assert.equal(git("merge-base",base,prHead).trim(),base);
+ assert(sharedUiProof(git,api,base,prHead),"Missing equivalent preview");
+ const data=api("actions/runs?head_sha="+prHead+"&event=pull_request&per_page=100");
+ assert(data.total_count<=100,"Incomplete PR runs");
+ const latest=new Map();
+ for(const r of data.workflow_runs.filter(r=>r.head_sha===prHead&&r.event==="pull_request").sort((a,b)=>b.id-a.id))if(!latest.has(r.name))latest.set(r.name,r);
+ const gate=(workflow,name,steps)=>{
+  const r=latest.get(workflow);assert(r?.status==="completed"&&r?.conclusion==="success","Missing/failed PR "+workflow);
+  const jobs=api("actions/runs/"+r.id+"/jobs?per_page=100");assert(jobs.total_count<=100);
+  const j=jobs.jobs.find(j=>j.name===name);
+  assert(j,"Missing PR job "+name);requireJob(r.id,prHead,"pull_request",j.id,steps,api);
+ };
+ gate("Roadmap PR Quality","Classify PR and validate authoring/manifest integrity",["Enforce V2 source-locked handoff for newly added READY manifests","Decide whether expensive all-site Roadmap QA is actually relevant"]);
+ gate("Roadmap PR Quality","verify",["Select verified current THCS SGK release","Verify THCS current source and route contract","Actual THCS progress and backup protection"]);
+ gate("Scoped SGK Lesson Release QA (no deploy)","Canonical source/Q16 and risk scope (always on)",["Protect source manifests and new V2 academic handoffs"]);
+ gate("THPT R4 MkDocs Preview QA (no deploy)","Build R4 preview without deployment",["Select verified current THCS SGK release","Verify current canonical publication artifact"]);
+ for(const wave of ["rw1","rw2","tail"])gate("THPT Topic Knowledge shared math and tab QA (no deploy)","topic-rw1 ("+wave+")",["Exact source and protected scope gate","Knowledge outcomes — Markdown/HTML/MathJax, Chromium/WebKit, 390/820/1440"]);
+ for(const r of latest.values())assert(r.status==="completed"&&r.conclusion==="success","Failed/incomplete PR workflow "+r.name);
+ console.log("PASS exact merged tree, shared UI preview, actual required PR steps");
+}
+function sharedUiSelfTest(){
+ const ui="docs/assets/stylesheets/thpt-r3-catalog-v1.css",control="scripts/test-thpt-q18-release-test-router.cjs";
+ assert(sharedUiScope(["M\t"+ui]));assert(sharedUiScope(["M\t"+ui,"M\t"+control]));
+ assert(!sharedUiScope(["M\t"+ui,"M\t"+control],true));
+ for(const row of ["A\t"+ui,"D\t"+ui,"M\t"+ui,"R100\t"+ui+"\tother","M\tdocs/assets/javascripts/learner-evidence-v1.js","M\tdocs/assets/data/assessment/private.json","M\tmkdocs.yml","M\tdocs/thpt-preview/sgk/chuong-i/bai-1.md","M\tunknown"])assert(!sharedUiScope(["M\t"+ui,row]),row);
+ assert(!sharedUiScope(["M\t"+control]));assert(!sharedUiScope([]));
+ assert.equal(sharedUiProof(()=>{throw Error("manual must not reuse")},()=>{},"origin/main","HEAD",true),null);
+ console.log("PASS shared UI scope: protected, unknown, delete, duplicate, manual cases");
+}
+
+module.exports={provePublishedSource,isPublishedInput,PUBLISHED_SOURCE,thcsReleaseScope,thcsReuseProof,requireJob,sharedUiScope,sharedUiProof};
 if(require.main===module){
-if(process.argv.includes("--self-test-thcs-release"))thcsReleaseSelfTest();
+if(process.argv.includes("--self-test-thcs-release")){thcsReleaseSelfTest();sharedUiSelfTest();}
 else if(process.argv.includes("--thcs-release-plan")||process.argv.includes("--thcs-prove-pr")||process.argv.includes("--thcs-topic-prior")){
  const cp=require("node:child_process"),git=(...a)=>cp.execFileSync("git",a,{cwd:root,encoding:"utf8",maxBuffer:32*1024*1024});
  const api=p=>JSON.parse(cp.execFileSync("gh",["api","repos/"+process.env.GITHUB_REPOSITORY+"/"+p],{encoding:"utf8",maxBuffer:16*1024*1024}));
  if(process.argv.includes("--thcs-release-plan")){
-  const verified=thcsReuseProof(git,api,process.env.BASE_SHA,"HEAD",process.env.GITHUB_EVENT_NAME==="workflow_dispatch");
-  if(process.env.GITHUB_OUTPUT)fs.appendFileSync(process.env.GITHUB_OUTPUT,"verified="+verified+"\n");
-  console.log("THCS_RELEASE_PLAN "+JSON.stringify({verified}));
+  const manual=process.env.GITHUB_EVENT_NAME==="workflow_dispatch";
+  const shared_ui=process.argv.includes("--allow-shared-ui")?!!sharedUiProof(git,api,process.env.BASE_SHA,"HEAD",manual):false;
+  const verified=shared_ui||thcsReuseProof(git,api,process.env.BASE_SHA,"HEAD",manual);
+  if(process.env.GITHUB_OUTPUT)fs.appendFileSync(process.env.GITHUB_OUTPUT,"verified="+verified+"\nshared_ui="+shared_ui+"\n");
+  console.log("THCS_RELEASE_PLAN "+JSON.stringify({verified,shared_ui}));
  }else{
-  assert(thcsReuseProof(git,api,process.env.BASE_SHA),"Current product proof unavailable");
-  if(process.argv.includes("--thcs-topic-prior"))proveTopicPrior(api,process.argv.at(-1));
-  else proveThcsPr(git,api,process.env.BASE_SHA);
+  if(process.argv.includes("--allow-shared-ui")&&sharedUiProof(git,api,process.env.BASE_SHA))sharedUiPrProof(git,api,process.env.BASE_SHA);
+  else{
+   assert(thcsReuseProof(git,api,process.env.BASE_SHA),"Current product proof unavailable");
+   if(process.argv.includes("--thcs-topic-prior"))proveTopicPrior(api,process.argv.at(-1));
+   else proveThcsPr(git,api,process.env.BASE_SHA);
+  }
  }
 }
 else if(process.argv.includes("--self-test-published-source"))publishedSourceSelfTest();

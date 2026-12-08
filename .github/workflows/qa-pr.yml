@@ -128,7 +128,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           node scripts/test-thpt-q18-release-test-router.cjs --self-test-thcs-release
-          node scripts/test-thpt-q18-release-test-router.cjs --thcs-release-plan
+          node scripts/test-thpt-q18-release-test-router.cjs --thcs-release-plan --allow-shared-ui
       - name: Verify THCS current source and route contract
         if: steps.current.outputs.verified == 'true'
         env:
@@ -799,6 +799,8 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
       - name: Lock exact pilot scope and prove fail-closed classification
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
@@ -808,7 +810,12 @@ jobs:
           test -s "$RUNNER_TEMP/ui-status.txt"
           cut -f2 "$RUNNER_TEMP/ui-status.txt" > "$RUNNER_TEMP/ui-paths.txt"
           node scripts/test-thpt-release-impact.cjs --self-test-local-ui
-          if [[ "$GITHUB_REF" == refs/heads/pilot/ui/shared/* ]]; then
+          if [[ "$GITHUB_REF" == refs/heads/pilot/ui/shared/* ]] && grep -Fxq 'scripts/test-thpt-q18-release-test-router.cjs' "$RUNNER_TEMP/ui-paths.txt"; then
+            node scripts/test-thpt-q18-release-test-router.cjs --self-test-thcs-release
+            BASE_SHA="$base" node scripts/test-thpt-q18-release-test-router.cjs --thcs-release-plan --allow-shared-ui
+            grep -Fxq 'shared_ui=true' "$GITHUB_OUTPUT"
+            echo "SLM_SHARED_UI_ROUTING_PROOF=1" >> "$GITHUB_ENV"
+          elif [[ "$GITHUB_REF" == refs/heads/pilot/ui/shared/* ]]; then
             # Shared presentation preview: no release authorization. Prove the
             # diff excludes source, bank, scoring/writer and private data changes.
             node - "$RUNNER_TEMP/ui-status.txt" <<'NODE'
@@ -880,7 +887,10 @@ jobs:
       - name: Run source contracts for the affected route owners
         run: |
           set -euo pipefail
-          if [[ "${SLM_SHARED_UI_PILOT:-}" == 1 ]]; then
+          if [[ "${SLM_SHARED_UI_ROUTING_PROOF:-}" == 1 ]]; then
+            node --check scripts/test-thpt-q18-release-test-router.cjs
+            node scripts/test-thpt-q18-release-test-router.cjs --self-test-thcs-release
+          elif [[ "${SLM_SHARED_UI_PILOT:-}" == 1 ]]; then
             while IFS= read -r p; do case "$p" in *.js|*.cjs) node --check "$p";; *.py) python3 -m py_compile "$p";; esac; done < "$RUNNER_TEMP/ui-paths.txt"
             BASE_SHA="$(git merge-base origin/main HEAD)" HEAD_SHA="$GITHUB_SHA" node scripts/test-thpt-handoff-gate-v2.cjs
             node scripts/test-thpt-golden-shared-runtime.cjs
@@ -903,6 +913,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Build once and smoke-test affected entry routes
+        if: env.SLM_SHARED_UI_ROUTING_PROOF != '1'
         run: |
           set -euo pipefail
           python -m pip install mkdocs-material playwright==1.56.0

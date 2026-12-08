@@ -112,7 +112,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           node scripts/test-thpt-q18-release-test-router.cjs --self-test-thcs-release
-          node scripts/test-thpt-q18-release-test-router.cjs --thcs-release-plan
+          node scripts/test-thpt-q18-release-test-router.cjs --thcs-release-plan --allow-shared-ui
       - name: Verify current canonical publication artifact
         if: steps.current.outputs.verified == 'true'
         run: |
