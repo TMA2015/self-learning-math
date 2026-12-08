@@ -151,10 +151,7 @@ for(const x of data.exercises.filter(x=>x.topic_id==="CT14"&&x.academic_review?.
   ok(x.figure_uri&&fs.existsSync(path.join("docs",x.figure_uri.replace(/^\.\.\//,""))),"historical geometry figure "+x.exercise_id);
 }
 const page=read("docs/luyen-tap/tu-luan.md");
-ok(page.includes("data-written-exercise-library"),"library page mount");
-ok(!page.includes("Pilot v1"),"library intro no longer pilot-labelled");
-ok(!page.includes("Hiện pilot có"),"library intro has no stale fixed pilot count");
-ok(page.includes("mở rộng dần theo từng chuyên đề"),"library intro uses durable expansion copy");
+require("./test-math-learner-nav-library-r2.js").verifyWrittenIntro(page);
 const pendingWritten=data.candidate_scope?.new_exercise_count||0;
 ok(!data.candidate_scope,"Owner approved W9: no unpublished candidates remain");
 ok(data.published_scope.exercise_count===87,"GAP3 87 owner-approved Written now published");
