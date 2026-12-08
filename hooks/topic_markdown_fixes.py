@@ -715,10 +715,34 @@ def _r3_progress_index():
     return result
 
 
+def _thcs_progress_index():
+    # Read-only projection from the same canonical READY pages and placements.
+    # Never publish stems, options, keys, rubrics or a second question bank.
+    result=[]
+    for (grade,roman),profile in _thcs_active_profiles().items():
+        pages,payloads=_thcs_preview(grade,roman)
+        bank=payloads["luyen-tap"]
+        lessons=[]
+        for n in profile["lessons"]:
+            rows=[p for ps in bank["placements"].values() for p in ps if p["remediation_lesson"]==n]
+            items=[{"id":p["item_id"],"version":bank["items"][p["item_id"]]["content_version"],
+                    "skills":bank["items"][p["item_id"]]["skill_ids"]} for p in rows]
+            title=pages[f"bai-{n}"].splitlines()[0].split(" · ",1)[1]
+            lessons.append({"number":n,"title":title,"route":f"../hoc-theo-lop/lop-{grade}/chuong-{roman}/bai-{n}/","items":items})
+        result.append({"grade":grade,"chapter":profile["chapter"],"title":profile["title"],"lessons":lessons})
+    return {"schema":"slm-thcs-progress-read-v1","chapters":result}
+
+
 def on_post_page(output, page, config, **kwargs):
     """Generated public exercise projection, not an editable learner source."""
     import json
     src = page.file.src_uri
+    if src in ("tien-do-hoc-tap/index.md","ban-do-ky-nang/index.md") and _thcs_active_profiles():
+        payload=json.dumps(_thcs_progress_index(),ensure_ascii=False,sort_keys=True,separators=(",",":"))
+        payload=payload.replace("<","\\u003c").replace(">","\\u003e").replace("&","\\u0026")
+        if output.count("</head>")!=1 or 'id="slm-thcs-progress-index"' in output:
+            raise RuntimeError("THCS progress read index boundary")
+        return output.replace("</head>",'<script type="application/json" id="slm-thcs-progress-index">'+payload+'</script></head>',1)
     match=re.fullmatch(r"hoc-theo-lop/lop-([6-9])/chuong-(i|ii|iii|iv|v|vi|vii|viii|ix|x)/(bai-\d+|luyen-tap|tu-kiem-tra-chuong|tu-luan)\.md",src)
     if match:
         grade,roman,part=int(match.group(1)),match.group(2),match.group(3)
