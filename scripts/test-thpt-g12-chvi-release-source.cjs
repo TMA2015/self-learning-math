@@ -1,4 +1,5 @@
 "use strict";
+const acceptedKnowledge=require("./thpt-g12-accepted-knowledge.cjs");
 /* G12 ChVI RELEASE source-lock & Q15/Q16 preflight: no private RD1 imported. */
 const assert=require("node:assert/strict"),fs=require("node:fs"),path=require("node:path"),crypto=require("node:crypto");
 const root=path.resolve(__dirname,".."),read=p=>fs.readFileSync(path.join(root,p));
@@ -37,9 +38,9 @@ for(const [name,sha] of Object.entries(png)){
   assert.equal(gitblob(read(prefix+name)),sha,"5 original reviewed figure blobs "+name);
 }
 for(const n of [18,19]){
- const content=text("docs/thpt-preview/sgk/lop-12/chuong-vi/bai-"+n+".md");
- assert.equal((content.match(/^### (?:[^#\n]+)/gm)||[]).length,7,"Seven outcome lessons B"+n);
- assert.equal((content.match(/<details class="thpt-r4-try-reveal">/g)||[]).length,2,"Two voluntary after-try disclosures");
+ const rel="docs/thpt-preview/sgk/lop-12/chuong-vi/bai-"+n+".md",content=text(rel);
+ acceptedKnowledge(n,content,gitblob(read(rel)));
+ assert.equal((content.match(/^ {4}\?\?\? question "Đối chiếu"/gm)||[]).length,3,"Three accepted voluntary disclosures B"+n);
  assert(!/REVIEW_CANDIDATE_NOT_PASS|NOTEBOOKLM|PRIVATE_RD1|SOURCE_RECEIPT/.test(content),"No author metadata in learner lesson");
 }
 const modal=text("docs/assets/javascripts/thpt-g12-golden-formative-modal-v1.js");

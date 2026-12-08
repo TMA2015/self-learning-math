@@ -1,4 +1,5 @@
 "use strict";
+const acceptedKnowledge=require("./thpt-g12-accepted-knowledge.cjs");
 /* RELEASE SOURCE/Q15/Q16: byte-locked canonical PUBLIC R00; no RD1. */
 const assert=require("node:assert/strict"),fs=require("node:fs"),crypto=require("node:crypto"),path=require("node:path");
 const root=path.resolve(__dirname,".."),at=p=>path.join(root,p),read=p=>fs.readFileSync(at(p),"utf8");
@@ -18,8 +19,8 @@ assert.equal(bank.items.filter(q=>q.anchor_tag).length,4);
 const bt=String.fromCharCode(96);
 for(const [i,lesson] of ["B09","B10"].entries()){
  const subset=bank.items.filter(q=>q.lesson_id===lesson);assert.equal(subset.length,24);
- const page=read("docs/thpt-preview/sgk/lop-12/chuong-iii/bai-"+(i+9)+".md");
- assert(page.includes("Tự thử trước Core"));assert(!page.includes("#### Item THPT-"));assert(!page.includes("#### HELP-G12-"));
+ const rel="docs/thpt-preview/sgk/lop-12/chuong-iii/bai-"+(i+9)+".md",page=read(rel);
+ acceptedKnowledge(i+9,page,sha(rel));assert(!page.includes("#### Item THPT-"));assert(!page.includes("#### HELP-G12-"));
  for(let j=1;j<=6;j++){
   assert(page.includes("G12-CHIII-"+lesson+"-O"+String(j).padStart(2,"0")));
   assert(page.includes("EX-G12-B"+String(i+9).padStart(2,"0")+"-"+String(j).padStart(2,"0")));
