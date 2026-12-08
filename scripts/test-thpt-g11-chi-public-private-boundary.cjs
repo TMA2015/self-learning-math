@@ -28,6 +28,19 @@ assert(!/CHƯA KÍCH HOẠT|Skill Mastery.*được ghi/.test(read(page)));
 const js=read("docs/assets/javascripts/thpt-g11-reviewed-selfcheck-v1.js");
 assert(!/localStorage\.setItem|sessionStorage\.setItem|firebase\.database|masteryCredit\s*:\s*true/.test(js));
 assert(js.includes("independent_readiness_credit!==false"));
+const canonicalCurrent=process.argv.includes("--canonical-current");
+const endRoute="thpt-preview/sgk/lop-11/chuong-i/tu-kiem-tra-chuong/index.html";
+const publicIds=book.items.map(q=>q.item_id);
+const payloadRx=/<script type="application\/json" id="slm-sgk-public-bank">([\s\S]*?)<\/script>/g;
+function canonicalEndOnly(html,rel){
+ const matches=[...html.matchAll(payloadRx)];assert.equal(matches.length,1,"Exactly one current public projection "+rel);
+ const b=JSON.parse(matches[0][1]);assert.equal(b.schema,"slm-thpt-shared-exercise-projection-v1");assert.equal(b.status,"SGK_PUBLIC_BANK");assert.equal(b.grade,11);assert.equal(b.chapter,"CHI");assert.equal(b.source_route,page);
+ assert.deepEqual(Object.keys(b.placements),["SGK:G11:CHI:SELF_CHECK"]);
+ const rows=b.placements["SGK:G11:CHI:SELF_CHECK"];
+ assert.deepEqual(rows.map(p=>p.item_id),publicIds,"Only the 20 Owner-approved public IDs");assert.deepEqual(Object.keys(b.items).sort(),[...publicIds].sort());
+ for(const p of rows){const q=b.items[p.item_id];assert.equal(q.item_id,p.item_id);assert.equal(q.exercise_type,"INTERACTIVE");assert.equal(p.role,"SGK_PUBLIC_SELF_CHECK");assert.equal(p.candidate_use.reveal,"AFTER_WHOLE_SUBMISSION");assert.equal(p.candidate_use.hints_before_submission,false);}
+ assert(!id.test(html.replace(matches[0][0],"")),"Public IDs leaked outside exact canonical projection "+rel);
+}
 let examined=0,allowed=0;
 function scan(root){
   assert(exists(root),"Missing client tree: "+root);
@@ -41,7 +54,8 @@ function scan(root){
       const content=read(full);
       const sanctioned=rel.endsWith("/"+publicBank);
       if(id.test(content)){
-        assert(sanctioned,"RD1 answer/ID unexpectedly copied outside single reviewed public client selfcheck book: "+rel);
+        if(canonicalCurrent&&rel.endsWith("/"+endRoute)&&["site/"+endRoute,"site-thpt-preview/"+endRoute].includes(rel))canonicalEndOnly(content,rel);
+        else assert(sanctioned,"RD1 answer/ID unexpectedly copied outside reviewed public client boundary: "+rel);
         allowed++;
       }
       examined++;
@@ -57,7 +71,8 @@ for(const site of ["site","site-thpt-preview"]){
   assert(exists(site+"/assets/javascripts/thpt-g11-reviewed-selfcheck-v1.js"),"Selfcheck runtime missing from site");
   const html=read(site+"/thpt-preview/sgk/lop-11/chuong-i/tu-kiem-tra-chuong/index.html");
   assert(html.includes('data-g11-chapter-selfcheck="CHI"'),"Built selfcheck route missing");
-  assert(!html.includes("THPT-G11-CHI-RD1-01"),"Answer IDs pre-rendered in HTML");
+  if(canonicalCurrent)canonicalEndOnly(html,site+"/"+endRoute);
+  else assert(!html.includes("THPT-G11-CHI-RD1-01"),"Answer IDs pre-rendered in HTML");
 }
-assert.equal(allowed,3,"Exactly one sanctioned source JSON and one per built site may expose 20 question IDs");
-console.log("PASS G11 ChI voluntary selfcheck: exactly 20 reviewed client questions; raw private archive absent, only one controlled JSON per client; no independent Readiness or Mastery credit. Inspected "+examined+" files.");
+assert.equal(allowed,canonicalCurrent?5:3,"Exact sanctioned JSON and current route-bound projections only");
+console.log("PASS G11 ChI voluntary selfcheck: exactly 20 reviewed client questions; raw private archive absent, controlled JSON and current END-only canonical projection per client; no independent Readiness or Mastery credit. Inspected "+examined+" files.");

@@ -122,6 +122,7 @@ jobs:
           node scripts/test-thpt-q18-release-test-router.cjs --thcs-prove-pr
           node scripts/qa-thpt-exercise-release.cjs generate "$RUNNER_TEMP/current-product"
           node scripts/qa-thpt-exercise-release.cjs build "$RUNNER_TEMP/current-product"
+          node scripts/test-thpt-g11-chi-public-private-boundary.cjs --canonical-current
           node scripts/guard-w9-candidate-publication-r1.js --deploy
           test ! -e site/assets/javascripts/thpt-protected-readiness-v1.js
           test ! -e site/assets/javascripts/thpt-formative-exposure-v1.js
