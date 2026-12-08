@@ -96,7 +96,7 @@ async function thcsUi(browser,engine){
     await card.locator('[data-cd01-written-section="rubric"]').waitFor();await fit();
     const typography=await card.evaluate(c=>{
      const stem=c.querySelector("[data-cd01-written-stem]"),reveal=c.querySelector(".thpt-r4-formative-reveal");
-     const nodes=[...reveal.querySelectorAll("p,li,strong")].filter(n=>n.getClientRects().length);
+     const nodes=[reveal,...reveal.querySelectorAll("p,li,strong,h3,h4,h5"),...stem.querySelectorAll("p,li,strong")].filter(n=>n.getClientRects().length);
      return {stem:parseFloat(getComputedStyle(stem).fontSize),sizes:nodes.map(n=>parseFloat(getComputedStyle(n).fontSize))};
     });
     assert(typography.sizes.length>0&&typography.sizes.every(v=>Math.abs(v-typography.stem)<0.5),"Written font mismatch "+JSON.stringify(typography));

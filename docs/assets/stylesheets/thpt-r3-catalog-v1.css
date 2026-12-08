@@ -152,9 +152,6 @@ body[data-slm-r3-thcs] [data-slm-r3-catalog] .class-grade-tabs button{font:inher
 body[data-slm-r3-thcs] [data-slm-r3-catalog] .class-grade-tabs button[aria-pressed=true]{color:var(--r3-primary);background:var(--r3-surface);border-color:var(--r3-line);font-weight:650}
 body[data-slm-r3-thcs] [data-slm-r3-catalog] :is(.class-hub-note,.class-grade-intro,.class-hub-footer,.thpt-r4-search>small)[hidden]{display:none!important}
 body[data-slm-r3-thcs] .md-header [data-roadmap-topic-launcher]{color:var(--r3-primary)!important;background:var(--r3-active)!important;border:1px solid var(--r3-line)!important}
-body[data-slm-r3-thcs] .md-typeset[data-slm-r3-exercise-page=written] [data-thpt-written-canonical] .thpt-r4-formative-reveal,
-body[data-slm-r3-thcs] .md-typeset[data-slm-r3-exercise-page=written] [data-thpt-written-canonical] .thpt-r4-formative-reveal :is(p,ul,ol,li,div,strong,b){font-size:inherit!important;line-height:inherit}
-body[data-slm-r3-thcs] .md-typeset[data-slm-r3-exercise-page=written] [data-thpt-written-canonical] .thpt-r4-formative-reveal [data-cd01-written-section]>p:first-child{font-size:inherit!important;font-weight:650;line-height:inherit}
 @media(max-width:760px){body[data-slm-r3-thcs] [data-slm-r3-catalog] .class-chapter-grid{grid-template-columns:minmax(0,1fr)!important}}
 
 /* THCS SGK: reuse the approved neutral R3 controls, retain live bank events. */
@@ -176,6 +173,10 @@ body[data-slm-r3-thcs] dialog[data-sgk-bank-dialog] label:has(input:checked) [da
 body[data-slm-r3-thcs] dialog[data-sgk-bank-dialog] :is(.thpt-r4-modal-question-nav button,.thpt-r4-modal-buttons button,[data-thpt-modal-close],.thpt-r4-formative-actions summary){background:var(--r3-surface)!important;border:1px solid var(--r3-line)!important;border-radius:8px!important;color:var(--r3-primary)!important;font-size:14px!important}
 body[data-slm-r3-thcs] dialog[data-sgk-bank-dialog] .thpt-r4-modal-question-nav button[aria-current=true]{background:var(--r3-active)!important;border-color:var(--r3-primary)!important}
 body[data-slm-r3-thcs] dialog[data-sgk-bank-dialog] .thpt-r4-formative-submit,body[data-slm-r3-thcs] [data-slm-r3-end-actions]>button:not([data-slm-r3-end-step]){background:var(--r3-fill)!important;color:white!important;border:1px solid var(--r3-fill)!important;border-radius:8px!important;font-weight:600!important}
-body[data-slm-r3-thcs] [data-thpt-written-canonical] :is([data-cd01-written-stem],.thpt-r4-formative-reveal){font-size:16px!important;line-height:1.65!important}
-body[data-slm-r3-thcs] [data-thpt-written-canonical] :is([data-cd01-written-stem],.thpt-r4-formative-reveal) :is(p,ul,ol,li,div,section,strong,b){font-size:inherit!important;line-height:inherit!important}
-body[data-slm-r3-thcs] [data-thpt-written-canonical] [data-cd01-written-section]>p:first-child{font-size:inherit!important;font-weight:650!important;line-height:inherit!important}
+/* Written: one explicit type scale, not inherited from MkDocs details (.8em).
+   Include section headings, paragraphs, nested lists and rubric, while leaving
+   MathJax internals and the existing disclosure controls alone. */
+body[data-slm-r3-thcs] .md-typeset[data-slm-r3-exercise-page=written] [data-thpt-written-canonical]{--slm-written-font:16px;--slm-written-leading:1.65}
+body[data-slm-r3-thcs] .md-typeset[data-slm-r3-exercise-page=written] [data-thpt-written-canonical] :is([data-cd01-written-stem],.thpt-r4-formative-reveal),
+body[data-slm-r3-thcs] .md-typeset[data-slm-r3-exercise-page=written] [data-thpt-written-canonical] :is([data-cd01-written-stem],.thpt-r4-formative-reveal) :is(p,ul,ol,li,div,section,strong,b,h3,h4,h5,table,thead,tbody,tr,th,td){font-size:var(--slm-written-font)!important;line-height:var(--slm-written-leading)!important}
+body[data-slm-r3-thcs] .md-typeset[data-slm-r3-exercise-page=written] [data-thpt-written-canonical] [data-cd01-written-section]>:is(p:first-child,h3,h4,h5){font-weight:650!important;margin:0 0 4px!important}
