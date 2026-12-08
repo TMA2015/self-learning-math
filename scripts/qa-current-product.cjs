@@ -13,7 +13,7 @@ const UI=new Set([
 const META=new Set(["AGENTS.md","governance/SLM_TECHNICAL_STANDARD.md","governance/SLM_TRANSITION.md","governance/SLM_PROJECT_INSTRUCTIONS.md","governance/SLM_CONTENT_STANDARD.md","governance/TOAN_THCS_MASTER_PLAN.md"]);
 const ACTIVE=new Set([".github/workflows/qa-pr.yml",".github/workflows/thpt-scoped-release-qa.yml",".github/workflows/deploy.yml"]);
 const QA=new Set(["scripts/qa-current-product.cjs","scripts/test-math-actions-isolation-r1.js","scripts/test-math-learner-nav-library-r2-browser.py","scripts/test-thpt-r4-preview-browser.js",...ACTIVE]);
-const REMOVED=new Set([".github/workflows/g-learning-brand-qa.yml",".github/workflows/g10-b01-b06-editorial-numbering-qa.yml",".github/workflows/g10-chiv-golden-qa.yml",".github/workflows/g10-chv-golden-preview-qa.yml",".github/workflows/g10-chvi-s1-editorial-golden-qa.yml",".github/workflows/g10-chvii-s1-golden-qa.yml",".github/workflows/math-lab-25-release-intake-qa.yml",".github/workflows/primary-skill-overlay-04-07-qa.yml",".github/workflows/sgk-golden-first-paint-qa.yml",".github/workflows/skill-assessment-pilot-qa.yml",".github/workflows/thpt-deploy-scope-safety-qa.yml",".github/workflows/thpt-r4-preview-quality.yml",".github/workflows/thpt-sgk-canonical-cleanup-qa.yml",".github/workflows/thpt-sgk-editorial-governance-audit.yml",".github/workflows/thpt-shared-bank-topic-intake.yml",".github/workflows/thpt-shared-editorial-source-equivalent-qa.yml",".github/workflows/thpt-topic-intake-qa.yml",".github/workflows/thpt-topic-rw1-math-qa.yml",".github/workflows/thpt-topic-w1-golden-release-qa.yml",".github/workflows/thpt-topic-w2-golden-release-qa.yml",".github/workflows/thpt-topic-w3-golden-release-qa.yml",".github/workflows/thpt-topic-w4-golden-release-qa.yml",".github/workflows/thpt-topic-w5-golden-release-qa.yml",".github/workflows/thpt-topic-w5-source-intake-qa.yml",".github/workflows/thpt-topic01-source-locked-release-qa.yml",".github/workflows/thpt-unified-content-standard-governance-qa.yml",".github/workflows/thpt-visual-r3-pilot-qa.yml",".github/workflows/ux795-g10-draft-render-qa.yml"]);
+const retiredWorkflow=p=>/^\.github\/workflows\/[^/]+\.ya?ml$/.test(p)&&!ACTIVE.has(p);
 function classify(rows){
  const seen=new Set();let ui=false,controls=false;
  if(!rows.length)return {scope:"METADATA",deploy:false};
@@ -23,7 +23,7 @@ function classify(rows){
   if(META.has(p)&&status==="M")continue;
   if(UI.has(p)&&status==="M"){ui=true;continue;}
   if(QA.has(p)&&(status==="M"||status==="A"&&p==="scripts/qa-current-product.cjs")){controls=true;continue;}
-  if(REMOVED.has(p)&&status==="D"){controls=true;continue;}
+  if(retiredWorkflow(p)&&status==="D"){controls=true;continue;}
   // Source is not academic re-review. V2 and a compatible current product
   // projection/affected-route profile must be wired before release.
   if(/^(?:prototypes\/(?:thcs|thpt)\/|docs\/thpt-preview\/|docs\/hoc-theo-lop\/)/.test(p))return {scope:"HOLD_SOURCE",deploy:false,reason:p};
@@ -52,7 +52,7 @@ function selfTest(){
  assert.deepEqual(classify([["M","AGENTS.md"]]),{scope:"METADATA",deploy:false});
  assert.deepEqual(classify(ui),{scope:"SHARED_UI",deploy:true});
  assert.equal(classify([["M",".github/workflows/qa-pr.yml"]]).scope,"QA_CONTROL");
- assert.equal(classify([...ui,["D",[...REMOVED][0]]]).scope,"SHARED_UI");
+ assert.equal(classify([...ui,["D",".github/workflows/obsolete-example.yml"]]).scope,"SHARED_UI");
  for(const row of [["D",ui[0][1]],["A","unknown"],["M","docs/assets/javascripts/learner-evidence-v1.js"],["M","docs/assets/data/assessment/private.json"],["M","docs/assets/javascripts/thpt-golden-runtime-v1.js"],["M","mkdocs.yml"],["M","docs/tien-do-hoc-tap/index.md"],["M","scripts/guard-w9-candidate-publication-r1.js"],ui[0]])assert.equal(classify([...ui,row]).scope,"HOLD");
  assert.equal(classify([["A","prototypes/thcs/content-drafts/new.md"]]).scope,"HOLD_SOURCE");
  assert.equal(classify([["M","docs/thpt-preview/sgk/chuong-i/bai-1.md"]]).scope,"HOLD_SOURCE");
@@ -81,14 +81,19 @@ prior_routes=[p for p in subprocess.check_output(["git","ls-tree","-r","--name-o
 assert prior_routes
 for route in prior_routes:
     assert (site/route).is_file(), ("released route removed",route)
+old_matches=subprocess.check_output(["git","grep","-l","-E",'id="slm-(sgk|cd01|topic)-public-bank"|id="slm-(thcs|r3)-progress-index"',old,"--","*index.html"],text=True).splitlines()
+old_payload_routes={v.split(":",1)[1] for v in old_matches}
 seen={}
+new_payload_routes=set()
 for p in site.rglob("index.html"):
     cur=extract(p.read_text(encoding="utf-8"))
     if not cur: continue
     route=p.relative_to(site).as_posix()
+    new_payload_routes.add(route)
     before=subprocess.check_output(["git","show",old+":"+route],text=True)
     assert cur==extract(before), ("published payload changed",route)
     for k in cur: seen[k]=seen.get(k,0)+1
+assert new_payload_routes==old_payload_routes, ("published payload route inventory changed",sorted(old_payload_routes-new_payload_routes),sorted(new_payload_routes-old_payload_routes))
 assert seen.get("slm-sgk-public-bank",0)>=400 and seen.get("slm-topic-public-bank",0)==63
 assert seen.get("slm-thcs-progress-index",0)==2
 import importlib.util
@@ -122,7 +127,38 @@ assert len(profiles)==39
 with open(sys.argv[1],"w",encoding="utf-8") as f:
     json.dump({str(p["grade"])+":"+p["roman"]:m.build_thcs_sgk(p["grade"],p["roman"])[1] for p in profiles},f,ensure_ascii=False)
 `;
-function browser(base,head,dir){
+async function currentTutor(){
+ const {chromium}=require("playwright"),b=await chromium.launch({headless:true,args:["--no-sandbox"]});
+ const base="http://127.0.0.1:8765/";
+ try{
+  for(const width of [390,820,1440]){
+   const ctx=await b.newContext({viewport:{width,height:960},serviceWorkers:"block"});
+   await ctx.route("**/*",r=>{const u=new URL(r.request().url());if(u.origin==="http://127.0.0.1:8765")return r.continue();if(u.href.includes("/npm/mathjax@")&&u.pathname.includes("/es5/")){const f=path.resolve("node_modules/mathjax/es5",u.pathname.split("/es5/")[1]);if(fs.existsSync(f))return r.fulfill({path:f})}return r.abort()});
+   const page=await ctx.newPage();
+   const go=async r=>assert((await page.goto(base+r,{waitUntil:"domcontentloaded"}))?.ok(),r);
+   for(const route of ["thpt-preview/sgk/chuong-ii/bai-3/","thpt-preview/sgk/lop-11/chuong-i/bai-1/","thpt-preview/sgk/lop-12/chuong-i/bai-1/","thpt-preview/chuyen-de/cd07/kien-thuc/","kien-thuc/04-bieu-thuc-dai-so/","kien-thuc/04-bieu-thuc-dai-so/core/"]){
+    await go(route);const ai=page.locator("[data-floating-ai]");await ai.locator(".floating-ai-launcher").click();
+    assert.equal(await ai.count(),1);assert(await ai.locator(".floating-ai-panel").isVisible());
+    assert.equal(await ai.locator(".floating-ai-chip").count(),4);
+    await ai.locator(".floating-ai-close").click();
+   }
+   // The actual current modal, not an historical adapter's data attributes.
+   await go("thpt-preview/sgk/lop-12/chuong-i/luyen-tap/");
+   await page.locator("[data-slm-practice-tile] button").first().click();
+   const dialog=page.locator("dialog[open]"),ai=dialog.locator("[data-floating-ai]");
+   await ai.locator(".floating-ai-launcher").click();
+   assert(await ai.locator(".floating-ai-panel").isVisible(),"Public modal Tutor");
+   await ai.locator(".floating-ai-close").click();await page.keyboard.press("Escape");
+   for(const route of ["hoc-theo-lop/lop-6/chuong-i/tu-kiem-tra-chuong/","thpt-preview/sgk/chuong-i/tu-kiem-tra-chuong/","thpt-preview/sgk/lop-11/chuong-i/tu-kiem-tra-chuong/","thpt-preview/sgk/lop-12/chuong-i/tu-kiem-tra-chuong/","thpt-preview/chuyen-de/cd22/tu-kiem-tra/","kien-thuc/04-bieu-thuc-dai-so/tu-kiem-tra/"]){
+    await go(route);await page.waitForLoadState("load");
+    assert.equal(await page.locator("[data-floating-ai]").count(),0,"Protected route Tutor "+route);
+   }
+   await ctx.close();console.log("PASS actual current public/protected Tutor routes "+width);
+  }
+ }finally{await b.close()}
+}
+
+async function browser(base,head,dir){
  const p=plan(base,head);assert(p.scope!=="METADATA");
  const projection=path.join(dir,"lower-bank.json");
  run("python3",["-c",lowerProjection,projection]);
@@ -137,7 +173,7 @@ function browser(base,head,dir){
  // The current product contract is not a historic source-locked batch test.
  // Check actual representative Topic rendering using current assembled site.
  run("python3",["scripts/test-thpt-topic-rw1-math-browser.py","--site","--topics=01,07,22"]);
- run("node",["scripts/test-floating-ai-thpt-route-browser.cjs"]);
+ await currentTutor();
  run("python3",["scripts/test-math-learner-nav-library-r2-browser.py","--thcs-journey"]);
  run("python3",["scripts/test-math-progress-backup-v1-browser.py"]);
  run("python3",["scripts/test-b1-save-failure-r2-browser.py"]);
@@ -175,7 +211,7 @@ if(require.main===module){
  else if(mode==="plan"){const p=plan(base,head);if(process.env.GITHUB_OUTPUT)fs.appendFileSync(process.env.GITHUB_OUTPUT,"scope="+p.scope+"\ndeploy="+p.deploy+"\n")}
  else if(mode==="source")source(base,head);
  else if(mode==="build")build(base,head,dir);
- else if(mode==="browser")browser(base,head,dir);
+ else if(mode==="browser")browser(base,head,dir).catch(e=>{console.error(e);process.exitCode=1});
  else if(mode==="receipt"){const api=p=>JSON.parse(cp.execFileSync("gh",["api","repos/"+process.env.GITHUB_REPOSITORY+"/"+p],{encoding:"utf8",maxBuffer:16*1024*1024}));receipt(api,base,git("rev-parse",head));}
  else throw Error("Unknown QA command");
 }
