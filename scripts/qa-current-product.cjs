@@ -88,7 +88,11 @@ old_payload_routes={v.split(":",1)[1] for v in old_matches}
 seen={}
 new_payload_routes=set()
 for p in site.rglob("index.html"):
-    cur=extract(p.read_text(encoding="utf-8"))
+    raw=p.read_text(encoding="utf-8")
+    route=p.relative_to(site).as_posix()
+    if re.fullmatch(r"(?:hoc-theo-lop/lop-[6-9]|thpt-preview/sgk(?:/lop-1[12])?)/chuong-[ivx]+/bai-\\d+/index\\.html",route):
+        assert not re.search(r"<strong\\b[^>]*>\\s*Vận dụng trên giấy[.:]?\\s*</strong>",raw), ("obsolete application label",route)
+    cur=extract(raw)
     if not cur: continue
     route=p.relative_to(site).as_posix()
     new_payload_routes.add(route)

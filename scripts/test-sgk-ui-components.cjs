@@ -21,7 +21,7 @@ async function revealApplication(page){
 async function controls(card,item){
  return card.evaluate((c,q)=>{
   const button=c.querySelector(".thpt-r4-formative-submit"),actions=[...c.querySelectorAll(".thpt-r4-formative-actions > details > summary,.thpt-r4-formative-actions > a.thpt-r4-remediation-link")],labels=[...c.querySelectorAll("[data-slm-answer-layout]>label")];
-  const style=n=>{const s=getComputedStyle(n);return [s.backgroundColor,s.color,s.borderColor,s.borderRadius,s.fontSize,s.fontWeight,s.lineHeight,s.paddingTop,s.paddingRight,s.paddingBottom,s.paddingLeft,s.boxSizing,Math.round(n.getBoundingClientRect().height)]};
+  const style=n=>{const s=getComputedStyle(n);return [s.backgroundColor,s.color,s.borderColor,s.borderRadius,s.fontSize,s.fontWeight,s.lineHeight,s.fontFamily,s.paddingTop,s.paddingRight,s.paddingBottom,s.paddingLeft,s.boxSizing,Math.round(n.getBoundingClientRect().height)]};
   return {button:style(button),text:button.textContent,actions:actions.map(style),labels:labels.map(n=>({badge:n.querySelector("[data-slm-r3-answer-badge]")?.textContent||null,id:n.querySelector("input")?.value,type:n.querySelector("input")?.type})),cols:Number(c.querySelector("[data-slm-answer-layout]")?.style.getPropertyValue("--slm-answer-cols")||1),review:c.querySelector(".thpt-r4-remediation-link")?.getAttribute("href")};
  },item)
 }
@@ -32,6 +32,18 @@ function compareStyle(v){
  assert.equal(v.actions[0].at(-1),42,"Secondary button height");
  assert(v.cols<=2,"Core/Application choice grid exceeds two columns");
  assert(v.review,"Remediation destination lost");
+}
+async function inspectDisclosures(page,card){
+ const before=await receipts(page);
+ for(const kind of ["hint","solution"]){
+  const d=card.locator('details[data-cd01-disclosure="'+kind+'"]');
+  if(!await d.count())continue;
+  await d.locator("summary").click();
+  await d.locator(".thpt-r4-formative-reveal").waitFor();
+  assert(await d.evaluate(n=>n.open),"Disclosure not open");
+  assert.equal(await receipts(page),before,"Reading disclosure must not write learner evidence");
+  await d.locator("summary").click();
+ }
 }
 async function submit(page,card,item){
  const before=await receipts(page);
@@ -71,7 +83,7 @@ async function submit(page,card,item){
    const modalItem=(await bank(p)).items[await card.getAttribute("data-thpt-canonical-item")],signatures={};
    for(const theme of ["default","slate"]){await scheme(theme);const v=await controls(card,modalItem);compareStyle(v);
     assert(v.labels.every(x=>x.badge===x.id&&x.type==="radio"),"Core native choice badges");signatures[theme]=v;await fit();}
-   await submit(p,card,modalItem);await p.keyboard.press("Escape");await modal.waitFor({state:"hidden"});
+   await inspectDisclosures(p,card);await submit(p,card,modalItem);await p.keyboard.press("Escape");await modal.waitFor({state:"hidden"});
    await go(lesson(grade));
    const app=await revealApplication(p),item=(await bank(p)).items[await app.getAttribute("data-thpt-canonical-item")];
    assert(item,"Application exact bank record");assert.equal(await p.locator("article.md-typeset p>strong").evaluateAll(ns=>ns.filter(n=>/^Vận dụng trên giấy[.:]?$/u.test(n.textContent.trim())).length),0,"Obsolete application label");
@@ -79,7 +91,7 @@ async function submit(page,card,item){
     assert.deepEqual(v.button,signatures[theme].button,"Core/Application submit style G"+grade);
     assert.deepEqual(v.actions[0],signatures[theme].actions[0],"Core/Application secondary style G"+grade);
     assert(v.labels.every(x=>x.badge===x.id&&x.type==="radio"),"Application native choice badges");await fit();}
-   await submit(p,app,item);
+   await inspectDisclosures(p,app);await submit(p,app,item);
   }
   // Exercise each actual canonical interaction type, not a mock fixture.
   if(width===820){
