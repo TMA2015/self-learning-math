@@ -23,7 +23,7 @@
   rail.setAttribute("role","group");rail.setAttribute("aria-label","Chọn lớp");
   let active=String(grades[0]);
   const sync=()=>{for(const a of cards)a.hidden=a.dataset.slmWrittenGrade!==active;
-   for(const b of rail.children){const on=b.dataset.grade===active;b.setAttribute("aria-selected",String(on));b.setAttribute("aria-pressed",String(on));b.tabIndex=on?0:-1}};
+   for(const b of rail.children){const on=b.dataset.grade===active;b.setAttribute("aria-pressed",String(on));b.tabIndex=on?0:-1}};
   for(const g of grades){
    const b=el("button","","Lớp "+g);b.type="button";b.dataset.grade=String(g);b.onclick=()=>{active=b.dataset.grade;sync()};
    b.onkeydown=e=>{if(!["ArrowLeft","ArrowRight","Home","End"].includes(e.key))return;e.preventDefault();const bs=[...rail.children],i=bs.indexOf(b),n=e.key==="Home"?0:e.key==="End"?bs.length-1:(i+(e.key==="ArrowLeft"?-1:1)+bs.length)%bs.length;bs[n].click();bs[n].focus()};

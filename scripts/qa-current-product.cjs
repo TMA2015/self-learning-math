@@ -8,11 +8,12 @@ const UI=new Set([
  "docs/assets/javascripts/class-learning-v1.js","docs/assets/javascripts/route-module-loader-v2.js",
  "docs/assets/javascripts/thpt-r3-catalog-v1.js","docs/assets/javascripts/thpt-topic01-release-tabs-v1.js",
  "docs/assets/stylesheets/thpt-r3-catalog-v1.css","hooks/topic_markdown_fixes.py",
- "scripts/assemble-thpt-site.cjs","scripts/build-thpt-shared-exercise-projection.py"
+ "scripts/assemble-thpt-site.cjs","scripts/build-thpt-shared-exercise-projection.py",
+ "docs/assets/javascripts/sticky-nav-v1.js","docs/assets/stylesheets/site-design-system.css"
 ]);
 const META=new Set(["AGENTS.md","governance/SLM_TECHNICAL_STANDARD.md","governance/SLM_TRANSITION.md","governance/SLM_PROJECT_INSTRUCTIONS.md","governance/SLM_CONTENT_STANDARD.md","governance/TOAN_THCS_MASTER_PLAN.md"]);
 const ACTIVE=new Set([".github/workflows/qa-pr.yml",".github/workflows/thpt-scoped-release-qa.yml",".github/workflows/deploy.yml"]);
-const QA=new Set(["scripts/qa-current-product.cjs","scripts/test-math-actions-isolation-r1.js","scripts/test-math-learner-nav-library-r2-browser.py","scripts/test-thpt-r4-preview-browser.js",...ACTIVE]);
+const QA=new Set(["scripts/qa-current-product.cjs","scripts/test-math-actions-isolation-r1.js","scripts/test-math-learner-nav-library-r2-browser.py","scripts/test-thpt-r4-preview-browser.js","scripts/test-sgk-ui-components.cjs",...ACTIVE]);
 const retiredWorkflow=p=>/^\.github\/workflows\/[^/]+\.ya?ml$/.test(p)&&!ACTIVE.has(p);
 function classify(rows){
  const seen=new Set();let ui=false,controls=false;
@@ -22,7 +23,7 @@ function classify(rows){
   seen.add(p);
   if(META.has(p)&&status==="M")continue;
   if(UI.has(p)&&status==="M"){ui=true;continue;}
-  if(QA.has(p)&&(status==="M"||status==="A"&&p==="scripts/qa-current-product.cjs")){controls=true;continue;}
+  if(QA.has(p)&&(status==="M"||status==="A"&&["scripts/qa-current-product.cjs","scripts/test-sgk-ui-components.cjs"].includes(p))){controls=true;continue;}
   if(retiredWorkflow(p)&&status==="D"){controls=true;continue;}
   // Source is not academic re-review. V2 and a compatible current product
   // projection/affected-route profile must be wired before release.
@@ -41,7 +42,7 @@ function plan(base,head="HEAD"){
  const rows=[];for(let i=0;i<fields.length;i+=2)rows.push([fields[i],fields[i+1]]);
  const p=classify(rows);assert(!p.scope.startsWith("HOLD"),"QA HOLD: "+JSON.stringify(p));
  console.log("CURRENT_QA_PLAN "+JSON.stringify({base,head:sha,...p,rows}));
- return {...p,base,head:sha};
+ return {...p,base,head:sha,rows};
 }
 function checkWorkflowInventory(){
  const files=fs.readdirSync(path.join(root,".github/workflows")).filter(x=>/\.ya?ml$/.test(x)).map(x=>".github/workflows/"+x).sort();
@@ -52,6 +53,7 @@ function selfTest(){
  assert.deepEqual(classify([["M","AGENTS.md"]]),{scope:"METADATA",deploy:false});
  assert.deepEqual(classify(ui),{scope:"SHARED_UI",deploy:true});
  assert.equal(classify([["M",".github/workflows/qa-pr.yml"]]).scope,"QA_CONTROL");
+ assert.equal(classify([["M","docs/assets/javascripts/sticky-nav-v1.js"],["M","docs/assets/stylesheets/site-design-system.css"],["A","scripts/test-sgk-ui-components.cjs"]]).scope,"SHARED_UI");
  assert.equal(classify([...ui,["D",".github/workflows/obsolete-example.yml"]]).scope,"SHARED_UI");
  for(const row of [["D",ui[0][1]],["A","unknown"],["M","docs/assets/javascripts/learner-evidence-v1.js"],["M","docs/assets/data/assessment/private.json"],["M","docs/assets/javascripts/thpt-golden-runtime-v1.js"],["M","mkdocs.yml"],["M","docs/tien-do-hoc-tap/index.md"],["M","scripts/guard-w9-candidate-publication-r1.js"],ui[0]])assert.equal(classify([...ui,row]).scope,"HOLD");
  assert.equal(classify([["A","prototypes/thcs/content-drafts/new.md"]]).scope,"HOLD_SOURCE");
@@ -160,6 +162,10 @@ async function currentTutor(){
 
 async function browser(base,head,dir){
  const p=plan(base,head);assert(p.scope!=="METADATA");
+ // Test the affected component contract first. No historical lesson fixture
+ // or new workflow is needed for a shared UI change.
+ const uiComponents=new Set(["docs/assets/javascripts/sticky-nav-v1.js","docs/assets/stylesheets/site-design-system.css","docs/assets/javascripts/thpt-r3-catalog-v1.js","docs/assets/stylesheets/thpt-r3-catalog-v1.css","docs/assets/javascripts/thpt-topic01-release-tabs-v1.js","scripts/assemble-thpt-site.cjs","scripts/test-sgk-ui-components.cjs"]);
+ if(p.rows.some(([,f])=>uiComponents.has(f)))for(const engine of ["chromium","webkit"])run("node",["scripts/test-sgk-ui-components.cjs",engine]);
  const projection=path.join(dir,"lower-bank.json");
  run("python3",["-c",lowerProjection,projection]);
  run("node",["scripts/test-thpt-shared-bank-scoring.cjs"],{...process.env,SLM_THCS_G6_PROJECTION:projection});
