@@ -92,6 +92,7 @@ async function submit(page,card,item){
     assert.deepEqual(v.actions[0],signatures[theme].actions[0],"Core/Application secondary style G"+grade);
     assert(v.labels.every(x=>x.badge===x.id&&x.type==="radio"),"Application native choice badges");await fit();}
    await inspectDisclosures(p,app);await submit(p,app,item);
+   console.log("PASS real Core/Application controls and receipts",engine,width,grade);
   }
   // Exercise each actual canonical interaction type, not a mock fixture.
   if(width===820){
