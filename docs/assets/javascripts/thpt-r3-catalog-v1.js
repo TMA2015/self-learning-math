@@ -22,6 +22,11 @@
  if(sgkLesson||topicLesson){
   article.dataset.slmR3LessonHeader="1";
   const sync=()=>{
+   // Presentation-only wording. Keep the signed source, prompt and original
+   // disclosure, math DOM and all IDs intact.
+   if(sgkLesson)for(const label of article.querySelectorAll("p > strong:first-child")){
+    if(/^Vận dụng trên giấy[.:]?$/u.test(label.textContent.trim()))label.textContent=label.textContent.replace("Vận dụng trên giấy","Vận dụng");
+   }
    const nav=article.querySelector(sgkLesson?"nav[data-sgk-lesson-nav]":".topic01-release-nav nav.thpt-sgk-lesson-nav,.topic-w1-release-nav nav.thpt-sgk-lesson-nav");
    const hero=nav?.closest(".thpt-r4-screen");
    const title=[...article.querySelectorAll(":scope > h1")].find(n=>sgkLesson?/^(?:Toán (?:[6-9]|10|11|12)\s*·\s*)?Bài \d+/u.test(n.textContent.trim()):/^Chuyên đề \d{2}\s*·/u.test(n.textContent.trim()));
