@@ -1024,10 +1024,3 @@ jobs:
           fi
           echo "Local UI pilot PASS: exact head $GITHUB_SHA; no deployment" >> "$GITHUB_STEP_SUMMARY"
 
-      - name: Retain shared presentation screenshots
-        if: always() && startsWith(github.ref, 'refs/heads/pilot/ui/shared/')
-        uses: actions/upload-artifact@v4
-        with:
-          name: shared-ui-screenshots
-          path: thpt-r4-visual-qa/thcs-*.png
-          if-no-files-found: ignore
