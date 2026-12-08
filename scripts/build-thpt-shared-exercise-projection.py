@@ -2103,6 +2103,8 @@ def build_thcs_sgk(grade, roman):
             for i,p in enumerate(rows,1):
                 q=bank[p["item_id"]]
                 row={**p,"collection":k,"order":i,"remediation_lesson":lessons[p["item_id"]]}
+                if p["item_id"] not in new_ids:
+                    row["source_ref"]=q["source"]
                 if part=="tu-kiem-tra-chuong":
                     if q["exercise_type"]!="INTERACTIVE" or q["interaction"]["type"] not in ("SINGLE_CHOICE","MULTIPLE_CHOICE"):
                         raise RuntimeError("THCS END requires choice questions")
@@ -2122,7 +2124,7 @@ def build_thcs_sgk(grade, roman):
         if len(ids)!=len(set(ids)):
             raise RuntimeError("THCS duplicate route item")
         return {"schema":"slm-thpt-shared-exercise-projection-v1","status":"SGK_PUBLIC_BANK","grade":grade,
-                "chapter":chapter,"source_route":route,"placements":projection,"items":{i:bank[i] for i in ids}}
+                "chapter":chapter,"lesson_numbers":lesson_numbers,"source_route":route,"placements":projection,"items":{i:bank[i] for i in ids}}
     payloads={}
     for n in lesson_numbers:
         k=prefix+f"B{n:02d}:FIRST_TRY"

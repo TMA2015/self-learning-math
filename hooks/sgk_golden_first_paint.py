@@ -23,13 +23,34 @@ _LEAD = re.compile(r'\s*<p class="thpt-r4-lead">[^<]*</p>')
 _OLD_NAV = re.compile(r'<nav class="thpt-r4-lesson-tabs">[\s\S]*?</nav>')
 _G11_ENDS = [4, 7, 9, 14, 17, 21, 27, 30, 33]
 
-# Explicit staged route boundaries; mirrored by the Golden runtime contract.
-_G6_LESSONS = {"i":range(1,8),"ii":range(8,13)}
+# The same registered chapter inventory that creates virtual pages owns
+# the lower-school first-paint navigation. Do not maintain a second map.
+from functools import lru_cache
 
-def _g6_lesson(uri):
-    m=re.fullmatch(r"hoc-theo-lop/lop-6/chuong-(i|ii)/bai-(\d+)\.md",uri)
-    if m and int(m.group(2)) in _G6_LESSONS[m.group(1)]:
-        return m.group(1),int(m.group(2))
+@lru_cache(maxsize=1)
+def _thcs_lessons():
+    import importlib.util
+    import os
+    from pathlib import Path
+    path=Path(__file__).resolve().parents[1]/"scripts/build-thpt-shared-exercise-projection.py"
+    spec=importlib.util.spec_from_file_location("slm_sgk_first_paint_projection",path)
+    module=importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    profiles=module.thcs_sgk_ready_profiles()
+    if os.environ.get("SLM_SGK_G6_PREVIEW")=="1":
+        for roman in ("i","ii"):
+            p=module.thcs_sgk_profile(6,roman)
+            if p not in profiles:
+                profiles.append(p)
+    return {(p["grade"],p["roman"]):p["lessons"] for p in profiles}
+
+def _thcs_lesson(uri):
+    m=re.fullmatch(r"hoc-theo-lop/lop-([6-9])/chuong-([ivx]+)/bai-(\d+)\.md",uri)
+    if not m:
+        return None
+    grade,roman,num=int(m.group(1)),m.group(2),int(m.group(3))
+    if num in _thcs_lessons().get((grade,roman),()):
+        return grade,roman,num
     return None
 
 
@@ -39,19 +60,19 @@ def _nav_markup(src_uri: str):
     Relative URLs work both under GitHub project prefix and local MkDocs
     preview. No canonical lesson URLs, user state or assessment are changed.
     """
-    lower = _g6_lesson(src_uri)
+    lower = _thcs_lesson(src_uri)
     if lower:
-        roman,num=lower
+        grade,roman,num=lower
         def href(neighbor):
-            for ch,ns in _G6_LESSONS.items():
-                if neighbor in ns:
+            for (g,ch),ns in _thcs_lessons().items():
+                if g==grade and neighbor in ns:
                     return ("../" if ch==roman else "../../chuong-"+ch+"/")+"bai-"+str(neighbor)+"/"
             return None
         def choice(label, kind, dest):
             if dest is None:
                 return '<span class="thpt-sgk-nav-unavailable" aria-disabled="true">' + label + '</span>'
             return '<a href="' + dest + '" data-sgk-lesson-link="' + kind + '">' + label + '</a>'
-        return ('<nav class="thpt-r4-lesson-tabs thpt-sgk-lesson-nav" data-sgk-lesson-nav="6-B' + str(num) + '" aria-label="Điều hướng bài học theo SGK">' +
+        return ('<nav class="thpt-r4-lesson-tabs thpt-sgk-lesson-nav" data-sgk-lesson-nav="' + str(grade) + '-B' + str(num) + '" aria-label="Điều hướng bài học theo SGK">' +
                 choice("← Bài trước", "previous", href(num-1)) +
                 choice("Bài sau →", "next", href(num+1)) +
                 choice("Core và Luyện tập", "practice", "../luyen-tap/") + choice("Tự kiểm tra", "selfcheck", "../tu-kiem-tra-chuong/") + "</nav>")
@@ -117,7 +138,7 @@ def _hero_first_paint(html: str, src_uri: str) -> str:
 
 
 def _classes(src_uri: str):
-    if _g6_lesson(src_uri):
+    if _thcs_lesson(src_uri):
         return ("thpt-g10-knowledge-ap1", "thpt-g10-chiv-golden")
     match = _ROUTE.fullmatch(src_uri)
     if not match:
@@ -1053,7 +1074,7 @@ def on_post_page(output, page, config):
     # Published G10 B01-B27 and G11 B01 are known four-tab Golden routes.
     # Make a broken initial-HTML contract fail during MkDocs build, not after
     # deployment; the older G11 B02 is intentionally skipped until upgraded.
-    required = bool(_g6_lesson(uri)) or uri.startswith("thpt-preview/sgk/chuong-") or (
+    required = bool(_thcs_lesson(uri)) or uri.startswith("thpt-preview/sgk/chuong-") or (
         uri in {f"thpt-preview/sgk/lop-11/chuong-i/bai-{n}.md" for n in range(1, 5)}
     )
     if required and (

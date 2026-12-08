@@ -236,47 +236,53 @@ def _sgk_preview_enabled(flag: str) -> bool:
 
 
 # Existing build hook owns the opt-in source projection, not a second renderer.
-_THCS_G6_PREVIEW = {}
-_THCS_G6_ENABLED = None
-def _thcs_g6_preview_enabled():
-    # A normal candidate build uses the registered V2 source-index batch.
-    # This is not authorization to merge/deploy. No inherited THPT flag.
-    import os
-    global _THCS_G6_ENABLED
-    if _THCS_G6_ENABLED is None:
-        profiles = _topic_bank_module().thcs_sgk_g6_ready_profiles()
-        _THCS_G6_ENABLED = bool(profiles) or os.environ.get("SLM_SGK_G6_PREVIEW") == "1"
-    return _THCS_G6_ENABLED
+_THCS_PREVIEW = {}
+_THCS_PROFILES = None
 
-def _thcs_g6_preview(roman):
-    if roman not in _THCS_G6_PREVIEW:
-        _THCS_G6_PREVIEW[roman] = _topic_bank_module().build_thcs_sgk_g6(roman)
-    return _THCS_G6_PREVIEW[roman]
+def _thcs_active_profiles():
+    # Only explicit source-locked ready manifests generate ordinary pages.
+    # Preserve the old isolated two-chapter preview flag for existing tests.
+    import os
+    global _THCS_PROFILES
+    if _THCS_PROFILES is None:
+        module=_topic_bank_module()
+        profiles=module.thcs_sgk_ready_profiles()
+        if os.environ.get("SLM_SGK_G6_PREVIEW")=="1":
+            for roman in ("i","ii"):
+                p=module.thcs_sgk_profile(6,roman)
+                if p not in profiles:
+                    profiles.append(p)
+        _THCS_PROFILES={(p["grade"],p["roman"]):p for p in profiles}
+    return _THCS_PROFILES
+
+def _thcs_preview(grade,roman):
+    key=(grade,roman)
+    if key not in _thcs_active_profiles():
+        raise RuntimeError("THCS route not registered")
+    if key not in _THCS_PREVIEW:
+        _THCS_PREVIEW[key]=_topic_bank_module().build_thcs_sgk(grade,roman)
+    return _THCS_PREVIEW[key]
 
 def on_files(files, config):
-    if not _thcs_g6_preview_enabled():
-        return files
     from mkdocs.structure.files import File
-    for roman in ("i","ii"):
-        pages, _ = _thcs_g6_preview(roman)
-        for part, markdown in pages.items():
-            uri = f"hoc-theo-lop/lop-6/chuong-{roman}/" + part + ".md"
+    for grade,roman in _thcs_active_profiles():
+        pages,_=_thcs_preview(grade,roman)
+        for part,markdown in pages.items():
+            uri=f"hoc-theo-lop/lop-{grade}/chuong-{roman}/"+part+".md"
             if files.get_file_from_path(uri):
-                raise RuntimeError("THCS virtual page collision " + uri)
-            files.append(File.generated(config, uri, content=markdown))
+                raise RuntimeError("THCS virtual page collision "+uri)
+            files.append(File.generated(config,uri,content=markdown))
     return files
-
 
 def on_page_markdown(markdown, page, config, files):
     src_path = getattr(getattr(page, "file", None), "src_path", "") or ""
-    if _thcs_g6_preview_enabled() and src_path == "hoc-theo-lop/index.md":
-        for roman in ("i","ii"):
-            profile=_topic_bank_module().thcs_sgk_g6_profile(roman)
-            anchor = f'<article class="class-chapter" id="lop-6-chuong-{profile["number"]}"'
-            if markdown.count(anchor) != 1:
+    if _thcs_active_profiles() and src_path=="hoc-theo-lop/index.md":
+        for (grade,roman),profile in _thcs_active_profiles().items():
+            anchor=f'<article class="class-chapter" id="lop-{grade}-chuong-{profile["number"]}"'
+            if markdown.count(anchor)!=1:
                 raise RuntimeError("THCS chapter catalog boundary")
-            end = markdown.index("</article>",markdown.index(anchor))
-            markdown=markdown[:end]+f'<a class="md-button thpt-r4-practice-open" href="lop-6/chuong-{roman}/">Học Chương {roman.upper()} →</a>'+markdown[end:]
+            end=markdown.index("</article>",markdown.index(anchor))
+            markdown=markdown[:end]+f'<a class="md-button thpt-r4-practice-open" href="lop-{grade}/chuong-{roman}/">Học Chương {roman.upper()} →</a>'+markdown[end:]
         return markdown
     if _is_thpt_knowledge_page(src_path):
         import os
@@ -705,14 +711,17 @@ def on_post_page(output, page, config, **kwargs):
     """Generated public exercise projection, not an editable learner source."""
     import json
     src = page.file.src_uri
-    if _thcs_g6_preview_enabled():
-        match = re.fullmatch(r"hoc-theo-lop/lop-6/chuong-(i|ii)/(bai-\d+|luyen-tap|tu-kiem-tra-chuong|tu-luan)\.md", src)
-        if match:
-            record = _thcs_g6_preview(match.group(1))[1][match.group(2)]
-            payload = json.dumps(record, ensure_ascii=False, sort_keys=True, separators=(",", ":")).replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
-            if output.count("</body>") != 1 or 'id="slm-sgk-public-bank"' in output:
+    match=re.fullmatch(r"hoc-theo-lop/lop-([6-9])/chuong-(i|ii|iii|iv|v|vi|vii|viii|ix|x)/(bai-\d+|luyen-tap|tu-kiem-tra-chuong|tu-luan)\.md",src)
+    if match:
+        grade,roman,part=int(match.group(1)),match.group(2),match.group(3)
+        if (grade,roman) in _thcs_active_profiles():
+            record=_thcs_preview(grade,roman)[1][part]
+            payload=json.dumps(record,ensure_ascii=False,sort_keys=True,separators=(",",":")).replace("<","\\u003c").replace(">","\\u003e").replace("&","\\u0026")
+            # The route contract reads generated metadata before footer JS
+            # runs. Public self-check disclosure is still controlled by Submit.
+            if output.count("</head>")!=1 or 'id="slm-sgk-public-bank"' in output:
                 raise RuntimeError("THCS SGK projection boundary mismatch")
-            return output.replace("</body>", '\n<script type="application/json" id="slm-sgk-public-bank">' + payload + '</script>\n</body>', 1)
+            return output.replace("</head>", '\n<script type="application/json" id="slm-sgk-public-bank">'+payload+'</script>\n</head>',1)
     # Isolated SGK pilot build only until exact consumer/QA and publish scope
     # are approved. Production and other SGK chapters remain unchanged.
     import os
