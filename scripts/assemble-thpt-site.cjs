@@ -40,6 +40,9 @@ function applyR3(dir,lower=false,accept=()=>true){
   assert(svg&&old.includes('class="md-top md-icon"')&&old.includes("Trở lại mục lục"),"Unexpected native button markup: "+p);
   const button='<button type="button" class="md-top md-icon slm-topic-back-top" data-md-component="top" aria-label="Về đầu trang" title="Về đầu trang" hidden>'+svg[0]+'</button>';
   let output=original.replace(old,button);
+  const publicPath=path.relative(main,p).split(path.sep).join("/");
+  if(/^(?:hoc-theo-lop\/lop-[6-9]|thpt-preview\/sgk(?:\/lop-1[12])?)\/chuong-[ivx]+\/bai-\d+\/index\.html$/.test(publicPath))
+   output=output.replace(/(<strong\b[^>]*>\s*)Vận dụng trên giấy(?=[.:]?\s*<\/strong>)/gu,"$1Vận dụng");
   // Only native THPT pages; signed standalone model engines are untouched.
   const rel=path.relative(path.dirname(p),main).split(path.sep).join("/")||".";
   const assets=["assets/stylesheets/thpt-r3-catalog-v1.css","assets/javascripts/thpt-r3-catalog-v1.js"];
@@ -251,3 +254,23 @@ assert(fs.readFileSync(path.join(main,"thcs/index.html")).equals(thcsBefore),"As
 assert(fs.readFileSync(path.join(main,"kien-thuc/index.html")).equals(thcsTopicBefore),
  "Assemble must not change THCS knowledge route bytes");
 console.log("PASS assembled ONE GitHub Pages site: shared MkDocs/Gemini assets, separate THPT navigation, THCS bytes preserved.");
+
+ // Global native THCS navigation is shared with the new R3 pages; change only
+ // asset URL versions on native pages that did not receive the R3 shell.
+function versionThcsNavigation(dir){
+ for(const entry of fs.readdirSync(dir,{withFileTypes:true})){
+  if(entry.name==="thpt-preview"||entry.name==="assets")continue;
+  const p=path.join(dir,entry.name);
+  if(entry.isDirectory()){versionThcsNavigation(p);continue}
+  if(!entry.isFile()||!p.endsWith(".html"))continue;
+  let html=fs.readFileSync(p,"utf8");if(!html.includes("md-header__inner")||html.includes('data-slm-r3-shell="1"'))continue;
+  const original=html;
+  for(let i=0;i<r3Assets.length;i++){
+   const asset=r3Assets[i],attr=i===0?"src":"href";
+   const rx=new RegExp('('+attr+'="[^"]*'+asset.replaceAll(".","\\.")+')(?:\\?v=[a-f0-9]{16})?"',"g");
+   html=html.replace(rx,(_,prefix)=>prefix+'?v='+r3Versions[i]+'"');
+  }
+  if(html!==original)fs.writeFileSync(p,html,"utf8");
+ }
+}
+versionThcsNavigation(main);
