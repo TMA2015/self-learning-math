@@ -38,9 +38,69 @@ function selfTest(){
  assert.notEqual(blob(Buffer.from("one")),blob(Buffer.from("one ")));
  console.log("PASS Q18 route selector self-test; no version/FNV/formula-count coupling");
 }
-if(process.argv.includes("--self-test"))selfTest();
+
+// Current published content custody is independent of runtime QA. This is the
+// accepted THPT 1.0 release snapshot, not a task/batch classifier. No historical
+// chapter test may impose its retired learner layout on this source. A changed
+// source, bank, receipt or asset requires the appropriate new source approval;
+// this proof never authorizes a runtime change or replaces product/browser QA.
+const PUBLISHED_SOURCE="b331317064c84c405c5de8d0a6da9d41e43cc7eb";
+function isPublishedInput(p){
+ return /^(?:docs\/thpt-preview\/|docs\/assets\/(?:data\/thpt[-/]|images\/thpt\/)|prototypes\/thpt\/(?:content-drafts\/|review-packets\/|shared-items\/|ux795\/))/.test(p) ||
+ /^(?:prototypes\/thpt\/release-(?:queue\/ready|handoffs)\/)(?!G[6-9]-SGK-).+/.test(p);
+}
+function protectedTree(rows){
+ const entries=new Map();
+ for(const row of rows.split("\0").filter(Boolean)){
+  const tab=row.indexOf("\t");assert(tab>0,"Malformed ls-tree record");
+  const meta=row.slice(0,tab),p=row.slice(tab+1);
+  assert(/^[0-9]{6} blob [a-f0-9]{40}$/.test(meta),"Unexpected tree object "+p);
+  if(!isPublishedInput(p))continue;
+  assert(!entries.has(p),"Duplicate protected input "+p);entries.set(p,meta);
+ }
+ assert(entries.size>1000,"Current THPT source inventory incomplete");
+ return [...entries].sort((a,b)=>a[0].localeCompare(b[0]));
+}
+function provePublishedSource(git,head="HEAD"){
+ assert(head==="HEAD"||/^[a-f0-9]{40}$/.test(head),"Invalid candidate ref");
+ git("merge-base","--is-ancestor",PUBLISHED_SOURCE,head);
+ const prior=protectedTree(git("ls-tree","-r","-z",PUBLISHED_SOURCE));
+ const now=protectedTree(git("ls-tree","-r","-z",head));
+ assert.deepEqual(now,prior,"Published THPT source/asset/receipt/bank changed: route to source approval, do not reuse prior source verdict");
+ return {snapshot:PUBLISHED_SOURCE,head:git("rev-parse",head).trim(),inputs:now.length};
+}
+function publishedSourceSelfTest(){
+ assert(isPublishedInput("docs/thpt-preview/sgk/lop-12/chuong-vi/bai-18.md"));
+ assert(isPublishedInput("docs/assets/data/thpt-g12-chvi-b18-b19-public-r00.json"));
+ assert(isPublishedInput("docs/assets/images/thpt/a.svg"));
+ assert(isPublishedInput("prototypes/thpt/shared-items/exercise-bank/items/g10-chiii.json"));
+ assert(isPublishedInput("prototypes/thpt/release-queue/ready/G12-SGK-CHVI-B18-B19-END-R00.md"));
+ assert(isPublishedInput("prototypes/thpt/release-handoffs/TOPIC-CD20-R00.md"));
+ assert(!isPublishedInput("prototypes/thpt/release-queue/ready/G6-SGK-CHI-B01-B07.md"));
+ assert(!isPublishedInput("docs/assets/javascripts/thpt-golden-runtime-v1.js"),"Runtime still needs separate product QA");
+ const hash="a".repeat(40),other="b".repeat(40),row=(p,h=hash)=>"100644 blob "+h+"\t"+p+"\0";
+ const source=Array.from({length:1001},(_,i)=>row("docs/thpt-preview/fixture-"+i+".md")).join("");
+ const paths=["docs/thpt-preview/fixture-0.md","docs/assets/data/thpt-new.json","docs/assets/images/thpt/figure.svg","prototypes/thpt/shared-items/exercise-bank/items/a.json","prototypes/thpt/release-queue/ready/G12-SGK-a.md"];
+ const adapter=next=>(...a)=>a[0]==="ls-tree"?(a[3]===PUBLISHED_SOURCE?source:next):a[0]==="rev-parse"?hash:"";
+ assert.equal(provePublishedSource(adapter(source+row("prototypes/thpt/release-queue/ready/G6-SGK-CHI-B01-B07.md"))).inputs,1001);
+ assert.throws(()=>provePublishedSource(adapter(source.replace(row(paths[0]),row(paths[0],other)))),"source byte change");
+ assert.throws(()=>provePublishedSource(adapter(source.replace(row(paths[0]),""))),"source deletion");
+ for(const p of paths.slice(1))assert.throws(()=>provePublishedSource(adapter(source+row(p))),"new protected input "+p);
+ assert.throws(()=>provePublishedSource(()=>{throw Error("git ancestry unavailable")}),"missing baseline must fail closed");
+ console.log("PASS current published content custody: altered/deleted/new source, bank, asset, receipt, unavailable baseline rejected; THCS additions separate");
+}
+
+module.exports={provePublishedSource,isPublishedInput,PUBLISHED_SOURCE};
+if(require.main===module){
+if(process.argv.includes("--self-test-published-source"))publishedSourceSelfTest();
+else if(process.argv.includes("--published-source")){
+ const git=(...args)=>require("node:child_process").execFileSync("git",args,{cwd:root,encoding:"utf8",maxBuffer:16*1024*1024});
+ console.log("PASS PUBLISHED_SOURCE_CUSTODY "+JSON.stringify(provePublishedSource(git)));
+}
+else if(process.argv.includes("--self-test"))selfTest();
 else{
  const x=detect();
  console.log("Q18_RELEASE_TEST_ROUTE "+JSON.stringify(x));
  if(process.env.GITHUB_OUTPUT)fs.appendFileSync(process.env.GITHUB_OUTPUT,"candidate="+(x.mode==="KNOWLEDGE_MODEL_B"?"true":"false")+"\n");
+}
 }
