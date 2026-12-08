@@ -670,18 +670,35 @@ jobs:
           const fs=require("fs"),assert=require("assert/strict");
           const rows=fs.readFileSync(process.argv[2],"utf8").trim().split("\n").map(x=>x.split("\t"));
           const allowed=new Set(["scripts/test-thpt-handoff-gate-v2.cjs","prototypes/thpt/release-queue/REGISTER.md",".github/workflows/qa-pr.yml","docs/thcs/index.md","docs/hoc-theo-lop/index.md","docs/assets/javascripts/class-learning-v1.js","docs/assets/javascripts/thpt-r4-preview.js","docs/assets/javascripts/learner-evidence-v1.js","docs/assets/javascripts/thpt-golden-runtime-v1.js","docs/assets/javascripts/thpt-topic01-release-tabs-v1.js","hooks/sgk_golden_first_paint.py","hooks/topic_markdown_fixes.py","scripts/build-thpt-shared-exercise-projection.py","scripts/test-thpt-shared-bank-scoring.cjs","scripts/test-thpt-release-impact.cjs","scripts/test-home-style-v1.js","scripts/test-math-learner-nav-library-r2-browser.py","scripts/test-math-knowledge-r30-ux-browser.py","scripts/test-root-program-selector-v1.cjs","scripts/test-thpt-topic01-release-intake.cjs","scripts/test-thpt-q18-release-test-router.cjs","scripts/test-thpt-g12-chi-release-source.cjs","scripts/test-thpt-academic-presentation-browser.cjs",".github/workflows/thpt-scoped-release-qa.yml","scripts/test-thpt-topic-rw1-math-browser.py","scripts/test-thpt-topic01-release-browser.py","scripts/qa-thpt-exercise-release.cjs","scripts/test-site-navigation-v1.js"]);
-          const v2Paths=new Set(["prototypes/thpt/release-queue/ready/G6-SGK-CHI-B01-B07.md","prototypes/thpt/release-queue/ready/G6-SGK-CHII-B08-B12.md","prototypes/thpt/release-handoffs/G6-SGK-CHI-B01-B07_HANDOFF_V2_20261206.md","prototypes/thpt/release-handoffs/G6-SGK-CHII-B08-B12_HANDOFF_V2_20261206.md"]);
-          const cp=require("node:child_process"),source="e891354f270f04a679815abc38f0d9a156b9e794";
+          const cp=require("node:child_process"),source="bbc55d6cd17bfc0502889cc3410747b861232145",authoring="e891354f270f04a679815abc38f0d9a156b9e794",metadata="9bd1d066821cb4d916b1d6f2c989405b9c377073";
           const pattern=/^prototypes\/thcs\/content-drafts\/THCS_G[6-9]_CH(?:I|II|III|IV|V|VI|VII|VIII|IX|X)_(?:B\d{2}_CANONICAL\.md|ITEMS\.json|PLACEMENTS\.json|AUTHOR_SELF_QA\.md)$/;
+          const receiptPattern=/_AUTHOR_SELF_QA\.md$/;
+          const v2Pattern=/^prototypes\/thpt\/(?:release-queue\/ready\/G[6-9]-SGK-CH[IVX]+-B\d{2}-B\d{2}\.md|release-handoffs\/G[6-9]-SGK-CH[IVX]+-B\d{2}-B\d{2}_HANDOFF_V2_202612(?:06|08)\.md)$/;
           const git=(...args)=>cp.execFileSync("git",args,{encoding:"utf8"}).trim();
-          const locked=new Map(git("ls-tree","-r",source,"--","prototypes/thcs/content-drafts").split("\n").filter(Boolean).map(l=>{const [meta,path]=l.split("\t");return [path,meta.split(" ")[2]]}).filter(([p])=>pattern.test(p)));
-          assert.equal(locked.size,268);
-          const added=new Set(rows.filter(r=>r[0]==="A"&&pattern.test(r[1])).map(r=>r[1]));
-          assert.deepEqual([...added].sort(),[...locked.keys()].sort(),"pilot source inventory");
-          for(const [status,path] of rows){
-            assert(status==="M"&&allowed.has(path)||status==="A"&&(v2Paths.has(path)||locked.has(path)),status+" "+path);
-            if(locked.has(path))assert.equal(git("rev-parse","HEAD:"+path),locked.get(path),"pilot source lock "+path);
+          const treeMap=(ref,paths,filter)=>new Map(git("ls-tree","-r",ref,"--",...paths).split("\n").filter(Boolean).map(l=>{const [meta,path]=l.split("\t");return [path,meta.split(" ")[2]]}).filter(([p])=>filter.test(p)));
+          const locked=treeMap(source,["prototypes/thcs/content-drafts"],pattern);
+          const oldSource=treeMap(authoring,["prototypes/thcs/content-drafts"],pattern);
+          assert.equal(locked.size,268);assert.equal(oldSource.size,268);
+          assert.deepEqual([...locked.keys()].sort(),[...oldSource.keys()].sort(),"authoring inventory preserved");
+          const delta=[...locked].filter(([p,sha])=>oldSource.get(p)!==sha);
+          assert.equal(delta.length,37);assert(delta.every(([p])=>receiptPattern.test(p)),"only self-QA metadata may change");
+          for(const [p] of delta){
+            const before=git("show",authoring+":"+p),after=git("show",source+":"+p);
+            assert(after.startsWith(before+"\n\n## Đối chiếu metadata V2 — 08/12/2026"),"receipt must append existing evidence "+p);
           }
+          const v2=treeMap(metadata,["prototypes/thpt/release-queue/ready","prototypes/thpt/release-handoffs"],v2Pattern);
+          assert.equal(v2.size,78,"exact 39 SGK manifests + 39 handoffs");
+          const added=new Set(rows.filter(r=>r[0]==="A"&&pattern.test(r[1])).map(r=>r[1]));
+          const addedV2=new Set(rows.filter(r=>r[0]==="A"&&v2Pattern.test(r[1])).map(r=>r[1]));
+          assert.deepEqual([...added].sort(),[...locked.keys()].sort(),"pilot source inventory");
+          assert.deepEqual([...addedV2].sort(),[...v2.keys()].sort(),"V2 metadata inventory");
+          for(const [status,path] of rows){
+            assert(status==="M"&&allowed.has(path)||status==="A"&&(v2.has(path)||locked.has(path)),status+" "+path);
+            if(locked.has(path))assert.equal(git("rev-parse","HEAD:"+path),locked.get(path),"pilot source lock "+path);
+            if(v2.has(path))assert.equal(git("rev-parse","HEAD:"+path),v2.get(path),"V2 metadata lock "+path);
+          }
+          const register="prototypes/thpt/release-queue/REGISTER.md";
+          assert.equal(git("rev-parse","HEAD:"+register),git("rev-parse",metadata+":"+register),"exact REGISTER lock");
           const paths=rows.map(r=>r[1]),mod=require("./scripts/test-thpt-release-impact.cjs");
           const pr=mod.classify(paths,{base:process.argv[3],sgkPilot:true}),deploy=mod.classify(paths,{base:process.argv[3]});
           assert.equal(pr.full_suite,"true");assert.equal(deploy.full_suite,"true");
@@ -733,9 +750,9 @@ jobs:
           assert not os.environ.get("SLM_SGK_G6_PREVIEW"),"Do not activate legacy override"
           assert not os.environ.get("SLM_SGK_THCS_PILOT"),"Normal READY inventory first"
           ready=module.thcs_sgk_ready_profiles()
-          assert [(p["grade"],p["roman"]) for p in ready]==[(6,"i"),(6,"ii")]
           profiles=module.thcs_sgk_profiles()
           assert len(profiles)==39 and sum(len(p["lessons"]) for p in profiles)==151
+          assert ready==profiles and module.thcs_sgk_active_profiles()==profiles,"All 39 READY profiles must activate without override"
           all_payloads={}
           primary=0
           for p in profiles:
@@ -748,30 +765,32 @@ jobs:
           assert primary==1545
           path=os.path.join(os.environ["RUNNER_TEMP"],"sgk-g6-projection.json")
           with open(path,"w",encoding="utf-8") as f:json.dump(all_payloads,f,ensure_ascii=False)
-          os.environ["SLM_SGK_THCS_PILOT"]="1"
-          pilot={f'{p["grade"]}:{p["roman"]}' for p in module.thcs_sgk_active_profiles()}
-          assert pilot=={"6:i","6:ii","6:viii","7:i","8:ix","9:i"}
+          pilot={"6:i","6:ii","6:viii","7:i","8:ix","9:i"}
+          assert pilot <= set(all_payloads)
           with open(os.path.join(os.environ["RUNNER_TEMP"],"sgk-pilot-browser.json"),"w",encoding="utf-8") as f:json.dump({k:v for k,v in all_payloads.items() if k in pilot},f,ensure_ascii=False)
           PY
             export SLM_THCS_G6_PROJECTION="$RUNNER_TEMP/sgk-g6-projection.json"
             node scripts/test-thpt-shared-bank-scoring.cjs
-            export SLM_SGK_THCS_PILOT=1
+            # Normal READY activation changes product routing; do not reuse the pilot browser configurations.
             export SLM_THCS_G6_PROJECTION="$RUNNER_TEMP/sgk-pilot-browser.json"
-            # Recover only the unchanged product tree: run 47974393550
-            # already passed 24 browser configurations. Normal PR/deploy
-            # gates are not affected; changed product trees run all six.
-            if git diff --quiet f4aa867e04e0239f6604ab456b0b63859ec66c2d HEAD -- . ':(exclude)scripts/test-math-learner-nav-library-r2-browser.py' ':(exclude).github/workflows/qa-pr.yml'; then
-              python - <<'PY'
-          import json,os
-          path=os.environ["SLM_THCS_G6_PROJECTION"]
-          with open(path,encoding="utf-8") as f: payloads=json.load(f)
-          assert set(payloads)=={"6:i","6:ii","6:viii","7:i","8:ix","9:i"}
-          with open(path,"w",encoding="utf-8") as f:json.dump({k:v for k,v in payloads.items() if k in {"8:ix","9:i"}},f,ensure_ascii=False)
-          print("Retain exact-product browser PASS: run 47974393550, 24 configurations; check remaining 12 + Topic regression.")
-          PY
-            fi
           fi
           mkdocs build --strict
+          if [[ "${SLM_G6_PILOT_CI:-}" == 1 ]]; then
+            python - <<'PY'
+          import importlib.util,pathlib
+          spec=importlib.util.spec_from_file_location("slm_bank_projection","scripts/build-thpt-shared-exercise-projection.py")
+          module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+          profiles=module.thcs_sgk_ready_profiles()
+          routes=[]
+          for p in profiles:
+              base=pathlib.Path("site/hoc-theo-lop")/f'lop-{p["grade"]}'/f'chuong-{p["roman"]}'
+              routes.extend([base/"index.html",*[base/f"bai-{n}"/"index.html" for n in p["lessons"]],*[base/part/"index.html" for part in ("luyen-tap","tu-luan","tu-kiem-tra-chuong")]])
+          assert len(routes)==307 and len(set(routes))==307
+          missing=[str(p) for p in routes if not p.is_file()]
+          assert not missing,missing
+          print("PASS 307 normal-build SGK chapter/lesson/practice/written/END routes")
+          PY
+          fi
           python -m http.server 8765 --bind 127.0.0.1 --directory site > "$RUNNER_TEMP/ui-server.log" 2>&1 &
           for i in {1..25}; do curl -fsS http://127.0.0.1:8765/ >/dev/null && break; sleep 0.2; done
           curl -fsS http://127.0.0.1:8765/ >/dev/null
@@ -779,7 +798,7 @@ jobs:
             python scripts/test-math-learner-nav-library-r2-browser.py --sgk-g6
             # Owner 08/12: preserve Topic UI; representative existing-behavior regression only.
             python scripts/test-math-knowledge-r30-ux-browser.py --sgk-regression
-            echo "THCS SGK integration preview: exact head $GITHUB_SHA; production FULL gates remain; no deployment" >> "$GITHUB_STEP_SUMMARY"
+            echo "THCS SGK normal READY integration preview: exact head $GITHUB_SHA; production FULL gates remain; no deployment" >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
           # Route plan is cumulative; the shared adapter is globally loaded,
