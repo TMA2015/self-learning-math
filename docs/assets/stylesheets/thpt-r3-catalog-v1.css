@@ -194,3 +194,8 @@ body[data-slm-r3-shell] [data-slm-public-formative] .cd01-submit-row .thpt-r4-fo
 body[data-slm-r3-shell] [data-slm-public-formative] .thpt-r4-formative-actions :is(details>summary,a.thpt-r4-remediation-link){display:inline-flex!important;box-sizing:border-box;align-items:center;justify-content:center;gap:6px;height:42px!important;min-height:42px!important;max-height:42px!important;padding:0 12px!important;margin:0!important;border:1px solid var(--r3-line)!important;border-radius:8px!important;color:var(--r3-primary)!important;background:var(--r3-surface)!important;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;font-size:14px!important;font-weight:400!important;line-height:1.25!important;white-space:nowrap;text-decoration:none!important;box-shadow:none!important;transition:none!important}
 body[data-slm-r3-shell] [data-slm-public-formative] .thpt-r4-formative-actions :is(details>summary,a.thpt-r4-remediation-link):focus-visible{outline:3px solid var(--r3-focus);outline-offset:2px}
 @media(max-width:480px){body[data-slm-r3-shell] [data-slm-public-formative] .thpt-r4-formative-actions :is(details>summary,a.thpt-r4-remediation-link){padding:0 9px!important}}
+
+/* The retained THCS Topic Written library has eight filters. Fit tracks to
+ * the actual available content width, not the viewport's legacy breakpoint. */
+body[data-slm-r3-thcs] .md-typeset[data-slm-r3-catalog] [data-written-exercise-library] .written-library-controls{grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr))}
+body[data-slm-r3-thcs] .md-typeset[data-slm-r3-catalog] [data-written-exercise-library] :is(.written-library-search,.written-library-select){min-width:0;max-width:100%}
