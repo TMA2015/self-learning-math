@@ -792,7 +792,7 @@ jobs:
     name: Local route UI pilot (no deploy)
     if: github.event_name == 'push' && (startsWith(github.ref, 'refs/heads/pilot/ui/') || startsWith(github.ref, 'refs/heads/pilot/sgk/'))
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
         with:
@@ -808,7 +808,21 @@ jobs:
           test -s "$RUNNER_TEMP/ui-status.txt"
           cut -f2 "$RUNNER_TEMP/ui-status.txt" > "$RUNNER_TEMP/ui-paths.txt"
           node scripts/test-thpt-release-impact.cjs --self-test-local-ui
-          if [[ "$GITHUB_REF" == refs/heads/pilot/sgk/* ]]; then
+          if [[ "$GITHUB_REF" == refs/heads/pilot/ui/shared/* ]]; then
+            # Shared presentation preview: no release authorization. Prove the
+            # diff excludes source, bank, scoring/writer and private data changes.
+            node - "$RUNNER_TEMP/ui-status.txt" <<'NODE'
+          const fs=require("node:fs"),assert=require("node:assert/strict");
+          const rows=fs.readFileSync(process.argv[2],"utf8").trim().split("\n").map(x=>x.split("\t"));
+          const presentation=new Set(["docs/assets/javascripts/class-learning-v1.js","docs/assets/javascripts/route-module-loader-v2.js","docs/assets/javascripts/thpt-r3-catalog-v1.js","docs/assets/javascripts/thpt-topic01-release-tabs-v1.js","docs/assets/stylesheets/thpt-r3-catalog-v1.css","hooks/topic_markdown_fixes.py","scripts/assemble-thpt-site.cjs","scripts/build-thpt-shared-exercise-projection.py"]);
+          const checks=new Set(["scripts/test-math-learner-nav-library-r2-browser.py","scripts/test-thpt-r4-preview-browser.js",".github/workflows/qa-pr.yml"]);
+          assert(rows.some(([s,p])=>presentation.has(p)));
+          assert(rows.every(([s,p])=>s==="M"&&(presentation.has(p)||checks.has(p))),"Unexpected source/protected or unknown diff");
+          assert.equal(new Set(rows.map(r=>r[1])).size,rows.length);
+          console.log("Shared UI preview only; production classification remains FULL",JSON.stringify(rows));
+          NODE
+            echo "SLM_SHARED_UI_PILOT=1" >> "$GITHUB_ENV"
+          elif [[ "$GITHUB_REF" == refs/heads/pilot/sgk/* ]]; then
             # Isolated product preview only. Production must still use FULL
             # for the protected writer/shared runtime changes; no PR/deploy gate is relaxed.
             node - "$RUNNER_TEMP/ui-status.txt" "$base" <<'NODE'
@@ -866,7 +880,11 @@ jobs:
       - name: Run source contracts for the affected route owners
         run: |
           set -euo pipefail
-          if [[ "${SLM_G6_PILOT_CI:-}" == 1 ]]; then
+          if [[ "${SLM_SHARED_UI_PILOT:-}" == 1 ]]; then
+            while IFS= read -r p; do case "$p" in *.js|*.cjs) node --check "$p";; *.py) python3 -m py_compile "$p";; esac; done < "$RUNNER_TEMP/ui-paths.txt"
+            BASE_SHA="$(git merge-base origin/main HEAD)" HEAD_SHA="$GITHUB_SHA" node scripts/test-thpt-handoff-gate-v2.cjs
+            node scripts/test-thpt-golden-shared-runtime.cjs
+          elif [[ "${SLM_G6_PILOT_CI:-}" == 1 ]]; then
             node scripts/test-thpt-g12-chii-release-source.cjs
             node scripts/test-thpt-golden-shared-runtime.cjs
             node scripts/test-thpt-handoff-gate-v2.cjs --self-test
@@ -888,6 +906,41 @@ jobs:
         run: |
           set -euo pipefail
           python -m pip install mkdocs-material playwright==1.56.0
+          if [[ "${SLM_SHARED_UI_PILOT:-}" == 1 ]]; then
+            node scripts/qa-thpt-exercise-release.cjs generate "$RUNNER_TEMP/current-product"
+            node scripts/qa-thpt-exercise-release.cjs build "$RUNNER_TEMP/current-product"
+            node scripts/test-thpt-g11-chi-public-private-boundary.cjs --canonical-current
+            # Verify all canonical payloads against published bytes. UI-only
+            # changes must not alter items, keys, placements or progress index.
+            python - <<'PY'
+          import json,pathlib,re,subprocess
+          site=pathlib.Path("site")
+          old=subprocess.check_output(["git","rev-parse","origin/gh-pages"],text=True).strip()
+          rx=re.compile(r'<script\b(?=[^>]*\bid="(slm-(?:sgk|cd01|topic)-public-bank|slm-(?:thcs|r3)-progress-index)")[^>]*>([\s\S]*?)</script>')
+          seen={}
+          for p in site.rglob("index.html"):
+              cur=rx.findall(p.read_text(encoding="utf-8"))
+              if not cur: continue
+              route=p.relative_to(site).as_posix()
+              before=subprocess.check_output(["git","show",old+":"+route],text=True)
+              assert {k:json.loads(v) for k,v in cur}=={k:json.loads(v) for k,v in rx.findall(before)},route
+              for k,v in cur: seen[k]=seen.get(k,0)+1
+          assert seen.get("slm-sgk-public-bank",0)>=400 and seen.get("slm-topic-public-bank",0)==63
+          assert seen.get("slm-thcs-progress-index",0)>=1
+          print("PASS exact published public payloads and progress indexes unchanged",old,seen)
+          PY
+            npm install --no-save playwright@1.56.1 mathjax@3.2.2
+            npx playwright install --with-deps chromium webkit
+            python -m http.server 8765 --bind 127.0.0.1 --directory site > "$RUNNER_TEMP/shared-ui-server.log" 2>&1 &
+            for i in {1..25}; do curl -fsS http://127.0.0.1:8765/ >/dev/null && break; sleep 0.2; done
+            curl -fsS http://127.0.0.1:8765/ >/dev/null
+            for engine in chromium webkit; do
+              SLM_UI_ENGINE="$engine" node scripts/test-thpt-r4-preview-browser.js --thcs-ui
+              node scripts/qa-thpt-exercise-release.cjs canonical-boundary "$engine"
+            done
+            echo "Shared presentation preview PASS; exact assembled product, not release authorization" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
           if [[ "${SLM_G6_PILOT_CI:-}" == 1 ]]; then
             python - <<'PY'
           import importlib.util,json,os
@@ -970,3 +1023,11 @@ jobs:
             SLM_UI_PLAN="$(node -e 'const p=JSON.parse(process.env.SLM_UI_PLAN);p.routes=p.routes.filter(r=>r==="thcs/"||r==="hoc-theo-lop/");console.log(JSON.stringify(p))')" python scripts/test-math-learner-nav-library-r2-browser.py --entry-only
           fi
           echo "Local UI pilot PASS: exact head $GITHUB_SHA; no deployment" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Retain shared presentation screenshots
+        if: always() && startsWith(github.ref, 'refs/heads/pilot/ui/shared/')
+        uses: actions/upload-artifact@v4
+        with:
+          name: shared-ui-screenshots
+          path: thpt-r4-visual-qa/thcs-*.png
+          if-no-files-found: ignore
