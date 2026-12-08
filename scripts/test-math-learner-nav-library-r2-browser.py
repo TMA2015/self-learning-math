@@ -13,7 +13,19 @@ import sys
 if "--sgk-g6" in sys.argv:
     import json
     import os
+    import re
+    from pathlib import Path
     chapters=json.load(open(os.environ["SLM_THCS_G6_PROJECTION"],encoding="utf-8"))
+    def canonical_math_tab(grade, chapter, lesson):
+        # Choose a tab containing authored TeX in Markdown, not a fixed
+        # discovery tab (geometry may use plain text there).
+        path=Path("prototypes/thcs/content-drafts")/f"THCS_G{grade}_{chapter}_B{lesson:02d}_CANONICAL.md"
+        sections=re.split(r'^=== "[^"]+"\s*$',path.read_text(encoding="utf-8"),flags=re.M)[1:]
+        assert len(sections)==4, (grade,chapter,lesson,"source tabs")
+        for i,section in enumerate(sections):
+            if any(re.search(r"\\(?:\(|\[)",line) for line in section.splitlines() if not line.lstrip().startswith("<")):
+                return i
+        raise AssertionError((grade,chapter,lesson,"representative source must contain Markdown TeX"))
     for profile,payloads in chapters.items():
         grade=payloads["luyen-tap"]["grade"]
         chapter=payloads["luyen-tap"]["chapter"]
@@ -78,7 +90,11 @@ if "--sgk-g6" in sys.argv:
                             card.get_by_text("Đúng!",exact=True).wait_for()
                             assert receipts()==before+1
                         if n==lessons[-1]:
-                            page.locator(".tabbed-block:visible mjx-container").first.wait_for(state="attached",timeout=25000)
+                            math_tab=canonical_math_tab(grade,chapter,n)
+                            labels.nth(math_tab).click()
+                            root.locator(".tabbed-block:visible mjx-container").first.wait_for(state="visible",timeout=25000)
+                            fit()
+                            labels.first.click()
                     go("luyen-tap")
                     hub=page.locator("[data-thpt-practice-hub]")
                     buttons=hub.locator("[data-thpt-open-quiz]")

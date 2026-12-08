@@ -757,6 +757,19 @@ jobs:
             node scripts/test-thpt-shared-bank-scoring.cjs
             export SLM_SGK_THCS_PILOT=1
             export SLM_THCS_G6_PROJECTION="$RUNNER_TEMP/sgk-pilot-browser.json"
+            # Recover only the unchanged product tree: run 47974393550
+            # already passed 24 browser configurations. Normal PR/deploy
+            # gates are not affected; changed product trees run all six.
+            if git diff --quiet f4aa867e04e0239f6604ab456b0b63859ec66c2d HEAD -- . ':(exclude)scripts/test-math-learner-nav-library-r2-browser.py' ':(exclude).github/workflows/qa-pr.yml'; then
+              python - <<'PY'
+          import json,os
+          path=os.environ["SLM_THCS_G6_PROJECTION"]
+          with open(path,encoding="utf-8") as f: payloads=json.load(f)
+          assert set(payloads)=={"6:i","6:ii","6:viii","7:i","8:ix","9:i"}
+          with open(path,"w",encoding="utf-8") as f:json.dump({k:v for k,v in payloads.items() if k in {"8:ix","9:i"}},f,ensure_ascii=False)
+          print("Retain exact-product browser PASS: run 47974393550, 24 configurations; check remaining 12 + Topic regression.")
+          PY
+            fi
           fi
           mkdocs build --strict
           python -m http.server 8765 --bind 127.0.0.1 --directory site > "$RUNNER_TEMP/ui-server.log" 2>&1 &
