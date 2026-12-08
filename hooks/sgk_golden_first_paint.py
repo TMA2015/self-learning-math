@@ -36,12 +36,7 @@ def _thcs_lessons():
     spec=importlib.util.spec_from_file_location("slm_sgk_first_paint_projection",path)
     module=importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
-    profiles=module.thcs_sgk_ready_profiles()
-    if os.environ.get("SLM_SGK_G6_PREVIEW")=="1":
-        for roman in ("i","ii"):
-            p=module.thcs_sgk_profile(6,roman)
-            if p not in profiles:
-                profiles.append(p)
+    profiles=module.thcs_sgk_active_profiles()
     return {(p["grade"],p["roman"]):p["lessons"] for p in profiles}
 
 def _thcs_lesson(uri):

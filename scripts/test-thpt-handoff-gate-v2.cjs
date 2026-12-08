@@ -289,16 +289,16 @@ function multiSgkFormat(data) {
 }
 function verifyMultiIndexIdentity(data,rel,blob,reviewRel,reviewBlob,lane) {
   assert.equal(lane,"SGK_CHAPTER","Multi-blob source limited to SGK");
-  const match=/^prototypes\/thcs\/content-drafts\/THCS_G6_(CHI{1,2})_AUTHOR_SELF_QA\.md$/.exec(rel);
+  const match=/^prototypes\/thcs\/content-drafts\/THCS_G([6-9])_(CH(?:I|II|III|IV|V|VI|VII|VIII|IX|X))_AUTHOR_SELF_QA\.md$/.exec(rel);
   assert(match,"Unapproved THCS source index");
-  const chapter=match[1],roman=chapter.slice(2).toLowerCase();
+  const grade=Number(match[1]),chapter=match[2],roman=chapter.slice(2).toLowerCase();
   assert.equal(reviewRel,rel,"Review must be the same signed multi-blob source index");
   assert.equal(reviewBlob,blob,"Review/index blob mismatch");
   assert.equal(field(data,"Q18_VERIFICATION_MODE"),"AUTHOR_SELF_VERIFIED");
   for(const [key,value] of [["PRIVATE_RD1_COUNT","0"],["OFFICIAL_READINESS","NOT_CLAIMED"],["RELEASE_AUTHORIZATION","NO"]])
     assert.equal(field(data,key),value,"Unsafe multi-blob metadata "+key);
   assert(/^[a-f0-9]{40}$/.test(field(data,"SOURCE_COMMIT")),"Invalid source commit");
-  return {chapter,roman};
+  return {grade,chapter,roman};
 }
 function verifyMultiRegister(meta,lessons,outcomes,items,matrix) {
   const exact=(actual,expected,label)=>assert.deepEqual([...actual].sort(),[...expected].sort(),label);
@@ -312,7 +312,7 @@ function verifyMultiRegister(meta,lessons,outcomes,items,matrix) {
   assert(rows.filter(r=>r[0]!=="Item"&&!/^-+$/.test(r[0])).every(r=>items.includes(r[0])),"THCS unregistered mapping");
 }
 function resolveMultiSgkSource(data,rel,blob,reviewRel,reviewBlob,lane) {
-  const {chapter,roman}=verifyMultiIndexIdentity(data,rel,blob,reviewRel,reviewBlob,lane);
+  const {grade,chapter,roman}=verifyMultiIndexIdentity(data,rel,blob,reviewRel,reviewBlob,lane);
   assert.equal(runGit("rev-parse",field(data,"SOURCE_COMMIT")+":"+rel),blob,"THCS source commit/index mismatch");
   // The same resolver checks every underlying Markdown/JSON/legacy source hash
   // and type/role boundary as the renderer. No new data bank or second parser.
@@ -320,14 +320,14 @@ function resolveMultiSgkSource(data,rel,blob,reviewRel,reviewBlob,lane) {
     "import importlib.util,json,sys",
     "spec=importlib.util.spec_from_file_location('slm_projection','scripts/build-thpt-shared-exercise-projection.py')",
     "m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)",
-    "roman=sys.argv[1];profile=m.thcs_sgk_g6_profile(roman);pages,payloads=m.build_thcs_sgk_g6(roman)",
+    "grade,roman=int(sys.argv[1]),sys.argv[2];profile=m.thcs_sgk_profile(grade,roman);pages,payloads=m.build_thcs_sgk(grade,roman)",
     "places=[p for part in ('luyen-tap','tu-luan') for rows in payloads[part]['placements'].values() for p in rows]",
     "matrix=[[p['item_id'],f'B{p[\"remediation_lesson\"]:02d}.'+p['skill_id'],p['role']] for p in places]",
     "print(json.dumps({'lessons':[f'B{n:02d}' for n in profile['lessons']], 'outcomes':sorted(set(r[1] for r in matrix)), 'items':[r[0] for r in matrix], 'matrix':matrix}))"
   ].join("\n");
-  const meta=JSON.parse(cp.execFileSync("python3",["-c",program,roman],{cwd:root,encoding:"utf8"}));
+  const meta=JSON.parse(cp.execFileSync("python3",["-c",program,String(grade),roman],{cwd:root,encoding:"utf8"}));
   assert(meta.items.length&&new Set(meta.items).size===meta.items.length,"THCS primary item identity");
-  assert.equal(field(data,"PACKET_ID"),"G6-SGK-"+chapter+"-"+meta.lessons[0]+"-"+meta.lessons.at(-1),"THCS packet/route mismatch");
+  assert.equal(field(data,"PACKET_ID"),"G"+grade+"-SGK-"+chapter+"-"+meta.lessons[0]+"-"+meta.lessons.at(-1),"THCS packet/route mismatch");
   return meta;
 }
 
@@ -434,7 +434,9 @@ function selfTest() {
   assert(multiSgkFormat(multi));assert(!multiSgkFormat("LEGACY: YES"));
   assert.throws(()=>multiSgkFormat(multi.replace("MULTI_BLOB_SGK","OTHER")));
   assert.throws(()=>multiSgkFormat(multi+"\nACADEMIC_SOURCE_FORMAT: MULTI_BLOB_SGK"));
-  assert.deepEqual(verifyMultiIndexIdentity(multi,rel,blob,rel,blob,"SGK_CHAPTER"),{chapter:"CHI",roman:"i"});
+  assert.deepEqual(verifyMultiIndexIdentity(multi,rel,blob,rel,blob,"SGK_CHAPTER"),{grade:6,chapter:"CHI",roman:"i"});
+  assert.deepEqual(verifyMultiIndexIdentity(multi,rel.replace("G6_CHI","G9_CHX"),blob,rel.replace("G6_CHI","G9_CHX"),blob,"SGK_CHAPTER"),{grade:9,chapter:"CHX",roman:"x"});
+  assert.throws(()=>verifyMultiIndexIdentity(multi,rel.replace("G6","G5"),blob,rel.replace("G6","G5"),blob,"SGK_CHAPTER"));
   assert.throws(()=>verifyMultiIndexIdentity(multi,rel,blob,rel,"b".repeat(40),"SGK_CHAPTER"));
   assert.throws(()=>verifyMultiIndexIdentity(multi,rel,blob,rel,blob,"TOPIC"));
   assert.throws(()=>verifyMultiIndexIdentity(multi.replace("PRIVATE_RD1_COUNT: 0","PRIVATE_RD1_COUNT: 1"),rel,blob,rel,blob,"SGK_CHAPTER"));

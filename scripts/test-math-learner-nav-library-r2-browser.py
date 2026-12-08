@@ -14,10 +14,12 @@ if "--sgk-g6" in sys.argv:
     import json
     import os
     chapters=json.load(open(os.environ["SLM_THCS_G6_PROJECTION"],encoding="utf-8"))
-    for roman,payloads in chapters.items():
-        root_url=BASE+"hoc-theo-lop/lop-6/chuong-"+roman+"/"
-        chapter="CH"+roman.upper()
-        number=("i","ii").index(roman)+1
+    for profile,payloads in chapters.items():
+        grade=payloads["luyen-tap"]["grade"]
+        chapter=payloads["luyen-tap"]["chapter"]
+        roman=chapter[2:].lower()
+        root_url=BASE+f"hoc-theo-lop/lop-{grade}/chuong-{roman}/"
+        number="i ii iii iv v vi vii viii ix x".split().index(roman)+1
         lessons=sorted(int(k[4:]) for k in payloads if k.startswith("bai-"))
         count_written=len(payloads["tu-luan"]["items"])
         count_end=len(payloads["tu-kiem-tra-chuong"]["items"])
@@ -45,11 +47,11 @@ if "--sgk-g6" in sys.argv:
                         return page.evaluate("localStorage.getItem('toan-thcs-practice-v1')")
                     def receipts():
                         return len(json.loads(raw() or "{}").get("thpt_submission_receipts",{}))
-                    page.goto(BASE+f"hoc-theo-lop/?lop=6&chuong={number}",wait_until="domcontentloaded")
-                    page.locator(f"#lop-6-chuong-{number}").get_by_text(f"Học Chương {roman.upper()} →",exact=True).click()
-                    page.wait_for_url("**/hoc-theo-lop/lop-6/chuong-"+roman+"/")
+                    page.goto(BASE+f"hoc-theo-lop/?lop={grade}&chuong={number}",wait_until="domcontentloaded")
+                    page.locator(f"#lop-{grade}-chuong-{number}").get_by_text(f"Học Chương {roman.upper()} →",exact=True).click()
+                    page.wait_for_url(f"**/hoc-theo-lop/lop-{grade}/chuong-{roman}/")
                     assert page.locator(".md-content__inner a.thpt-r4-practice-open").count()==len(lessons)
-                    lesson_numbers=lessons if width==390 and scheme=="default" else ((3,7) if roman=="i" else (9,12))
+                    lesson_numbers=lessons if width==390 and scheme=="default" else ((3,7) if grade==6 and roman=="i" else (9,12) if grade==6 and roman=="ii" else (35,37) if grade==6 and roman=="viii" else (lessons[0],lessons[-1]))
                     for n in lesson_numbers:
                         go("bai-"+str(n))
                         root=page.locator("article[data-sgk-golden-first-paint='true']")
@@ -63,8 +65,10 @@ if "--sgk-g6" in sys.argv:
                         labels.first.click()
                         card=root.locator("[data-sgk-first-try]")
                         assert card.count()==1
-                        if n==3:
+                        if grade==6 and n==3:
                             assert root.locator('svg[aria-label^="Tia số"]').count()==1
+                        if grade==6 and n==35:
+                            assert root.locator("svg[role=img]").count()>=2
                         if n==lessons[0] and width==390 and scheme=="default":
                             before=receipts()
                             q=next(iter(payloads["bai-"+str(n)]["items"].values()))
@@ -101,7 +105,7 @@ if "--sgk-g6" in sys.argv:
                         dialog.get_by_role("button",name="Đóng bài luyện tập").click()
                         dialog.wait_for(state="hidden")
                         assert trigger.evaluate("(el)=>document.activeElement===el")
-                    if roman=="i" and width==390 and scheme=="default":
+                    if grade==6 and roman=="i" and width==390 and scheme=="default":
                         page.goto(root_url+"luyen-tap/?item=NUM02-RICH-W1-01-V1",wait_until="domcontentloaded")
                         dialog=page.locator("dialog[data-sgk-bank-dialog]")
                         dialog.wait_for(state="visible")
@@ -130,7 +134,7 @@ if "--sgk-g6" in sys.argv:
                     end.get_by_role("button",name="Nộp bài",exact=True).click()
                     assert raw()==before
                     assert end.locator("[data-cd01-bank-review]").count()==0
-                    rows=payloads["tu-kiem-tra-chuong"]["placements"]["SGK:G6:"+chapter+":SELF_CHECK"]
+                    rows=payloads["tu-kiem-tra-chuong"]["placements"][f"SGK:G{grade}:{chapter}:SELF_CHECK"]
                     for i,row in enumerate(rows):
                         end.locator(".g10sc-jump-button").nth(i).click()
                         q=payloads["tu-kiem-tra-chuong"]["items"][row["item_id"]]
@@ -146,7 +150,7 @@ if "--sgk-g6" in sys.argv:
                     assert end.locator("[data-cd01-bank-review]").count()==1
                     fit()
                     assert not errors,(width,scheme,errors)
-                    print("PASS THCS G6",chapter,"Golden source routes, 4 tabs, practice, Written, END",width,scheme,flush=True)
+                    print("PASS THCS G"+str(grade),chapter,"Golden source routes, 4 tabs, practice, Written, END",width,scheme,flush=True)
                     ctx.close()
             browser.close()
     sys.exit(0)

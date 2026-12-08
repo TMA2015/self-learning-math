@@ -155,8 +155,8 @@ if(process.env.SLM_THCS_G6_PROJECTION){
  // Same production scorer and evidence writer; actual generated route payloads,
  // not synthetic question keys. Tests do not write to a real learner account.
  const chapters=JSON.parse(fs.readFileSync(process.env.SLM_THCS_G6_PROJECTION,"utf8"));
- for(const [roman,all] of Object.entries(chapters)){
- const root="/hoc-theo-lop/lop-6/chuong-"+roman+"/",chapter="CH"+roman.toUpperCase();
+ for(const [profile,all] of Object.entries(chapters)){
+ const grade=all["luyen-tap"].grade,chapter=all["luyen-tap"].chapter,roman=chapter.slice(2).toLowerCase(),root="/hoc-theo-lop/lop-"+grade+"/chuong-"+roman+"/";
  const store=new Map(),loc={pathname:root+"luyen-tap/"};
  let projection=null,serial=0;
  const browser={window:{},location:loc,document:{getElementById:id=>id==="slm-sgk-public-bank"&&projection?{textContent:JSON.stringify(projection)}:null},localStorage:{getItem:k=>store.get(k)??null,setItem:(k,v)=>store.set(k,v)}};
@@ -171,7 +171,7 @@ if(process.env.SLM_THCS_G6_PROJECTION){
  const lessonNumbers=Object.keys(all).filter(k=>/^bai-\d+$/.test(k)).map(k=>Number(k.slice(4))).sort((a,b)=>a-b);
  assert.equal(JSON.stringify(practiceContract.lessons),JSON.stringify(lessonNumbers));
  assert.equal(rt.sgkRouteContract(root+"bai-99/"),null);
- assert.equal(rt.sgkRouteContract(root+"bai-"+(roman==="i"?8:7)+"/"),null);
+ assert.equal(rt.sgkRouteContract(root+"bai-"+(lessonNumbers.at(-1)+1)+"/"),null);
  for(const [collection,rows] of Object.entries(projection.placements))for(const row of rows){
   const q=projection.items[row.item_id],correct=key(q),wrong=q.interaction.type==="NUMERIC_INPUT"?["19"]:q.options.filter(o=>!correct.includes(o.id)).slice(0,1).map(o=>o.id);
   const before=writer.load(),input={mode:"practice",collection,submissionId:attempt(),responses:{[q.item_id]:correct}};
@@ -200,8 +200,8 @@ if(process.env.SLM_THCS_G6_PROJECTION){
  assert(rt.submitSgkChoices(input).duplicate);
  noWrite(()=>rt.submitTopicChoices(input));noWrite(()=>rt.publicOnly());
  loc.pathname="/kien-thuc/02-so-va-phep-tinh/core/";noWrite(()=>rt.submitSgkChoices(input));
- const prior=store.get(storage);assert.equal(writer.recordTHPTSubmission({scope:"SGK:G6:"+chapter,submissionId:attempt(),entries:[]}).saved,false);assert.equal(store.get(storage),prior);
+ const prior=store.get(storage);assert.equal(writer.recordTHPTSubmission({scope:"SGK:G"+grade+":"+chapter,submissionId:attempt(),entries:[]}).saved,false);assert.equal(store.get(storage),prior);
  use("tu-kiem-tra-chuong");projection={...projection,chapter:roman==="i"?"CHII":"CHI"};noWrite(()=>rt.submitSgkChoices({...input,submissionId:attempt()}));
- console.log("PASS THCS "+chapter+" exact generated route projection: "+n+" formative, "+lessonNumbers.length+" applications, "+Object.keys(responses).length+" whole-submit; old evidence, lesson-local no skill escalation, numeric, dedup, route mismatch and protected guards.");
+ console.log("PASS THCS G"+grade+" "+chapter+" exact generated route projection: "+n+" formative, "+lessonNumbers.length+" applications, "+Object.keys(responses).length+" whole-submit; old evidence, lesson-local no skill escalation, numeric, dedup, route mismatch and protected guards.");
  }
 }

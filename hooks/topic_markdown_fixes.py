@@ -246,12 +246,7 @@ def _thcs_active_profiles():
     global _THCS_PROFILES
     if _THCS_PROFILES is None:
         module=_topic_bank_module()
-        profiles=module.thcs_sgk_ready_profiles()
-        if os.environ.get("SLM_SGK_G6_PREVIEW")=="1":
-            for roman in ("i","ii"):
-                p=module.thcs_sgk_profile(6,roman)
-                if p not in profiles:
-                    profiles.append(p)
+        profiles=module.thcs_sgk_active_profiles()
         _THCS_PROFILES={(p["grade"],p["roman"]):p for p in profiles}
     return _THCS_PROFILES
 

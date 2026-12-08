@@ -1958,6 +1958,25 @@ def thcs_sgk_ready_profiles():
         active.append(p)
     return active
 
+def thcs_sgk_active_profiles():
+    """Normal builds use READY only; isolated push runner renders pilot
+    representatives without promoting authoring status."""
+    import os
+    profiles=thcs_sgk_ready_profiles()
+    if os.environ.get("SLM_SGK_THCS_PILOT")=="1":
+        if os.environ.get("GITHUB_EVENT_NAME")!="push" or not os.environ.get("GITHUB_REF","").startswith("refs/heads/pilot/sgk/"):
+            raise RuntimeError("THCS pilot override outside isolated push")
+        for grade,roman in ((6,"i"),(6,"ii"),(6,"viii"),(7,"i"),(8,"ix"),(9,"i")):
+            profile=thcs_sgk_profile(grade,roman)
+            if profile not in profiles:
+                profiles.append(profile)
+    elif os.environ.get("SLM_SGK_G6_PREVIEW")=="1":
+        for roman in ("i","ii"):
+            profile=thcs_sgk_profile(6,roman)
+            if profile not in profiles:
+                profiles.append(profile)
+    return profiles
+
 def thcs_sgk_g6_ready_profiles():
     # Keep the two already-registered pilot chapters atomic; no unregistered
     # chapter is activated by the existence of authoring files alone.

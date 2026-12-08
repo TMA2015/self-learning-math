@@ -151,9 +151,9 @@ function assemble(dir,site){
  const lower=JSON.parse(require("node:child_process").execFileSync("python3",["-c",`import importlib.util,json
 spec=importlib.util.spec_from_file_location("slm_bank_projection","scripts/build-thpt-shared-exercise-projection.py")
 m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
-print(json.dumps({p["roman"]:m.build_thcs_sgk_g6(p["roman"])[1] for p in m.thcs_sgk_g6_ready_profiles()},ensure_ascii=False))`],{encoding:"utf8",maxBuffer:64*1024*1024}));
- for(const [roman,banks] of Object.entries(lower))for(const [part,b] of Object.entries(banks)){
-  const route="hoc-theo-lop/lop-6/chuong-"+roman+"/"+part;
+print(json.dumps({str(p["grade"])+":"+p["roman"]:m.build_thcs_sgk(p["grade"],p["roman"])[1] for p in m.thcs_sgk_ready_profiles()},ensure_ascii=False))`],{encoding:"utf8",maxBuffer:64*1024*1024}));
+ for(const [profile,banks] of Object.entries(lower))for(const [part,b] of Object.entries(banks)){
+  const route="hoc-theo-lop/lop-"+b.grade+"/chuong-"+b.chapter.slice(2).toLowerCase()+"/"+part;
   assert.equal(b.source_route,"docs/"+route+".md","THCS SGK route");
   const f=path.join(site,route,"index.html");assert.deepEqual(payload(runtime(f,"utf8"),"slm-sgk-public-bank"),b,route);expected.add(path.resolve(f));
  }
