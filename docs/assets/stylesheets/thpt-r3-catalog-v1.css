@@ -143,3 +143,16 @@ body[data-slm-r3-shell] .md-typeset[data-slm-r3-supplement] [data-slm-r3-supp-wr
 body[data-slm-r3-shell] .md-typeset[data-slm-r3-supplement] [data-slm-r3-end-question] > .g12-xp-end-card{box-sizing:border-box!important;margin:0!important;padding:0!important;min-width:0!important;width:100%!important;border:0!important;box-shadow:none!important;background:transparent!important}
 body[data-slm-r3-shell] .md-typeset[data-slm-r3-supplement] [data-slm-r3-end-question] :is([data-slm-r3-supp-question-number],.g12-xp-question-number){font-size:17px!important;font-weight:650!important;line-height:1.45!important;color:var(--r3-strong)!important;margin:0 0 12px!important}
 body[data-slm-r3-shell] .md-typeset[data-slm-r3-supplement] [data-slm-r3-end-pager]>button[aria-current=step]{background:var(--r3-active)!important;border-color:var(--r3-primary)!important;font-weight:650!important}
+
+/* THCS uses the same R3 shell/cards, with its native four-grade filter.
+   These adapters are restricted to the released lower-school screens. */
+body[data-slm-r3-thcs] [data-slm-r3-catalog] .class-chapter-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;align-items:stretch;gap:14px!important;margin:0 0 16px!important}
+body[data-slm-r3-thcs] [data-slm-r3-catalog] .class-grade-tabs{display:flex;max-width:none;gap:4px}
+body[data-slm-r3-thcs] [data-slm-r3-catalog] .class-grade-tabs button{font:inherit;font-size:13px;font-weight:500;color:var(--r3-muted);background:transparent;border:1px solid transparent;box-shadow:none}
+body[data-slm-r3-thcs] [data-slm-r3-catalog] .class-grade-tabs button[aria-pressed=true]{color:var(--r3-primary);background:var(--r3-surface);border-color:var(--r3-line);font-weight:650}
+body[data-slm-r3-thcs] [data-slm-r3-catalog] :is(.class-hub-note,.class-grade-intro,.class-hub-footer,.thpt-r4-search>small)[hidden]{display:none!important}
+body[data-slm-r3-thcs] .md-header [data-roadmap-topic-launcher]{color:var(--r3-primary)!important;background:var(--r3-active)!important;border:1px solid var(--r3-line)!important}
+body[data-slm-r3-thcs] .md-typeset[data-slm-r3-exercise-page=written] [data-thpt-written-canonical] .thpt-r4-formative-reveal,
+body[data-slm-r3-thcs] .md-typeset[data-slm-r3-exercise-page=written] [data-thpt-written-canonical] .thpt-r4-formative-reveal :is(p,ul,ol,li,div,strong,b){font-size:inherit!important;line-height:inherit}
+body[data-slm-r3-thcs] .md-typeset[data-slm-r3-exercise-page=written] [data-thpt-written-canonical] .thpt-r4-formative-reveal [data-cd01-written-section]>p:first-child{font-size:inherit!important;font-weight:650;line-height:inherit}
+@media(max-width:760px){body[data-slm-r3-thcs] [data-slm-r3-catalog] .class-chapter-grid{grid-template-columns:minmax(0,1fr)!important}}

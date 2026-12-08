@@ -2167,19 +2167,28 @@ def build_thcs_sgk(grade, roman):
             raise RuntimeError("THCS knowledge tab boundary")
         pages[f"bai-{n}"]=text.replace(boundary,"\n"+marker+"\n\n"+boundary,1)
     label=roman.upper()
-    cards=[f'# Toán {grade} · Chương {label} · {profile["title"]}',
-           f'<div class="thpt-r4-screen" data-thpt-r4><p class="thpt-r4-eyebrow">TOÁN {grade} · SGK KNTT</p><nav class="thpt-r4-lesson-tabs"><a href="../../">Tổng quan SGK</a><a href="luyen-tap/">Core và Luyện tập</a><a href="tu-luan/">Tự luận</a><a href="tu-kiem-tra-chuong/">Tự kiểm tra cuối chương</a></nav></div>',
-           '<div class="thpt-r4-practice-sections">']
+    from html import escape
+    available={p["number"]:p["roman"] for p in thcs_sgk_active_profiles() if p["grade"]==grade}
+    def chapter_link(number, text):
+        target=available.get(number)
+        return f'<a href="../chuong-{target}/">{text}</a>' if target else f'<span aria-disabled="true">{text}</span>'
+    chapter_nav=(f'<nav class="thpt-r4-lesson-tabs"><a href="../../?lop={grade}">← Tổng quan lớp</a>'
+                 +chapter_link(profile["number"]-1,"← Chương trước")
+                 +chapter_link(profile["number"]+1,"Chương sau →")
+                 +'<a href="luyen-tap/">Core và Luyện tập</a><a href="tu-kiem-tra-chuong/">Tự kiểm tra</a></nav>')
+    cards=[f'# Lớp {grade} · Chương {label} — {profile["title"]}',
+           '<div class="thpt-r4-screen" data-thpt-r4>'+chapter_nav,
+           '<div class="thpt-r4-grid">']
     for n,title in titles.items():
-        cards.append(f'<section class="thpt-r4-practice-card"><div><p class="thpt-r4-practice-card-kind">Bài {n}</p><strong>{title}</strong></div><a class="thpt-r4-practice-open" href="bai-{n}/">Kiến thức →</a></section>')
-    cards.append('</div>')
+        cards.append(f'<a class="thpt-r4-tile" href="bai-{n}/"><span>{n}</span><strong>Bài {n} · {escape(title)}</strong><small>Kiến thức</small><em>Học</em></a>')
+    cards.append('</div></div>')
     pages["index"]="\n\n".join(cards)
     practice=[f'# Chương {label} · Core và Luyện tập',f'<div class="thpt-r4-screen" data-thpt-r4><p class="thpt-r4-eyebrow">TOÁN {grade} · CHƯƠNG {label}</p><p class="thpt-r4-lead">Core và Luyện tập</p>'+nav+'</div>','<div class="thpt-r4-practice-sections" data-thpt-practice-hub>']
     for n,title in titles.items():
         practice.append(f'<section class="thpt-r4-practice-lesson" data-thpt-grade="{grade}"><div class="thpt-r4-practice-lesson-header"><span class="thpt-r4-lesson-number">{n}</span><div><h2>Bài {n}. {title}</h2></div></div><div class="thpt-r4-practice-card-grid">')
-        for role,label in (("CORE","Core"),("PRACTICE","Luyện tập")):
+        for role,role_label in (("CORE","Core"),("PRACTICE","Luyện tập")):
             count=len(groups[prefix+f"B{n:02d}:{role}"])
-            practice.append(f'<section class="thpt-r4-practice-card" data-thpt-grade="{grade}"><div><p class="thpt-r4-practice-card-kind">{label}</p><strong>{title}</strong><p>{count} câu</p><small>Tự luyện</small></div><button type="button" class="thpt-r4-practice-open" data-thpt-open-quiz="b{n}-{role.lower()}" aria-label="Mở {label} Bài {n}">Luyện tập</button></section>')
+            practice.append(f'<section class="thpt-r4-practice-card" data-thpt-grade="{grade}"><div><p class="thpt-r4-practice-card-kind">{role_label}</p><strong>{title}</strong><p>{count} câu</p><small>Tự luyện</small></div><button type="button" class="thpt-r4-practice-open" data-thpt-open-quiz="b{n}-{role.lower()}" aria-label="Mở {role_label} Bài {n}">Luyện tập</button></section>')
         practice.append('</div></section>')
     practice.append('</div>')
     pages["luyen-tap"]="\n".join(practice)
