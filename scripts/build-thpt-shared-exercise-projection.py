@@ -1880,61 +1880,120 @@ def write_sgk_g10_chi_candidate(out, chapter="CHI"):
 
 # THCS chapter preview uses the same Golden route-specific projection. Canonical
 # source remains in the authoring bundle; never copy legacy question bodies.
-def thcs_sgk_g6_profile(roman):
-    # Only explicitly staged chapters. Curriculum ranges come from the reviewed
-    # map, not the presence of a draft or a guessed chapter number.
-    if roman not in ("i","ii"):
-        raise RuntimeError("THCS chapter not staged")
-    number=("i","ii").index(roman)+1
-    mapping=load(ROOT/"docs/assets/data/curriculum/kntt-grade6-map.json")
-    chapter=next(c for c in mapping["chapters"] if c["chapter"]==number)
-    lessons=[]
-    for row in chapter["lessons"]:
-        m=re.fullmatch(r"Bài (\d+)(?:-(\d+))?",row["lessons"])
-        if not m:
-            raise RuntimeError("THCS lesson map boundary")
-        lessons.extend(range(int(m.group(1)),int(m.group(2) or m.group(1))+1))
-    if lessons!=sorted(set(lessons)) or not lessons:
-        raise RuntimeError("THCS invalid chapter map")
-    return {"roman":roman,"chapter":"CH"+roman.upper(),"number":number,"lessons":lessons,"title":chapter["title"]}
+_THCS_ROMANS = tuple("i ii iii iv v vi vii viii ix x".split())
 
-
-def thcs_sgk_g6_ready_profiles():
-    """Normal build only activates the explicitly registered chapter batch.
-    V2 remains the release gate; a manifest is not deployment authorization.
-    Preview can still run isolated against unregistered, source-locked drafts.
+def thcs_sgk_profiles():
+    """One inventory, from the existing SGK catalog and reviewed grade maps.
+    Source availability is not release permission; ready manifests are separate.
     """
-    profiles=[thcs_sgk_g6_profile(roman) for roman in ("i","ii")]
+    catalog = (ROOT / "docs/hoc-theo-lop/index.md").read_text(encoding="utf-8")
+    rows = re.findall(r'<article class="class-chapter" id="lop-([6-9])-chuong-(\d+)" data-class-lesson-start="(\d+)" data-class-lesson-end="(\d+)"', catalog)
+    expected_counts = {6: (9,43), 7: (10,37), 8: (10,39), 9: (10,32)}
+    result = []
+    for grade, (chapter_count, lesson_count) in expected_counts.items():
+        mapping = load(ROOT / f"docs/assets/data/curriculum/kntt-grade{grade}-map.json")
+        maps = {c["chapter"]: c for c in mapping["chapters"]}
+        grade_rows = [(int(c),int(first),int(last)) for g,c,first,last in rows if int(g)==grade]
+        if len(grade_rows)!=chapter_count or sorted(maps)!=list(range(1,chapter_count+1)):
+            raise RuntimeError("THCS catalog/map chapter coverage")
+        previous = 0
+        for number, first, last in sorted(grade_rows):
+            if number!=len([p for p in result if p["grade"]==grade])+1 or first!=previous+1 or last<first:
+                raise RuntimeError("THCS catalog chapter/lesson boundary")
+            lessons = list(range(first,last+1))
+            chapter = maps[number]
+            if "lessons" in chapter:
+                mapped = []
+                for row in chapter["lessons"]:
+                    for index, part in enumerate(row["lessons"].split(",")):
+                        m = re.fullmatch(r"(?:Bài\s+)?(\d+)(?:-(\d+))?",part.strip())
+                        if not m or (index==0 and not part.strip().startswith("Bài ")):
+                            raise RuntimeError("THCS lesson map boundary")
+                        a,b=int(m.group(1)),int(m.group(2) or m.group(1))
+                        if b<a:
+                            raise RuntimeError("THCS reversed lesson range")
+                        mapped.extend(range(a,b+1))
+                if sorted(mapped)!=lessons:
+                    raise RuntimeError("THCS catalog/map lesson mismatch")
+            roman=_THCS_ROMANS[number-1]
+            result.append({"grade":grade,"roman":roman,"chapter":"CH"+roman.upper(),"number":number,"lessons":lessons,"title":chapter["title"]})
+            previous=last
+        if previous!=lesson_count:
+            raise RuntimeError("THCS catalog lesson coverage")
+    return result
+
+def thcs_sgk_profile(grade, roman):
+    matches=[p for p in thcs_sgk_profiles() if p["grade"]==grade and p["roman"]==roman]
+    if len(matches)!=1:
+        raise RuntimeError("THCS chapter outside reviewed catalog")
+    return matches[0]
+
+def thcs_sgk_g6_profile(roman):
+    # Existing consumer compatibility; the same generic profile is used.
+    return thcs_sgk_profile(6,roman)
+
+def thcs_sgk_ready_profiles():
+    """Only exact registered V2 manifests activate normal candidate pages."""
     ready=ROOT/"prototypes/thpt/release-queue/ready"
-    paths=[ready/f'G6-SGK-{p["chapter"]}-B{p["lessons"][0]:02d}-B{p["lessons"][-1]:02d}.md' for p in profiles]
-    exists=[path.is_file() for path in paths]
-    if not any(exists):
-        return []
-    if not all(exists):
-        raise RuntimeError("THCS chapter batch incomplete")
-    for profile,path in zip(profiles,paths):
-        source=f'prototypes/thcs/content-drafts/THCS_G6_{profile["chapter"]}_AUTHOR_SELF_QA.md'
+    profiles=thcs_sgk_profiles()
+    expected_paths={f'G{p["grade"]}-SGK-{p["chapter"]}-B{p["lessons"][0]:02d}-B{p["lessons"][-1]:02d}.md':p for p in profiles}
+    registered={p.name for p in ready.glob("G[6-9]-SGK-*.md")}
+    if not registered <= expected_paths.keys():
+        raise RuntimeError("THCS unrecognized ready manifest")
+    active=[]
+    for name,p in expected_paths.items():
+        if name not in registered:
+            continue
+        path=ready/name
+        source=f'prototypes/thcs/content-drafts/THCS_G{p["grade"]}_{p["chapter"]}_AUTHOR_SELF_QA.md'
         raw=(ROOT/source).read_bytes()
         digest=hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\0"+raw).hexdigest()
         text=path.read_text(encoding="utf-8")
         expected={"PACKET_ID":path.stem,"HANDOFF_PROTOCOL":"THPT-TWO-LANE-V2","ACADEMIC_SOURCE_FORMAT":"MULTI_BLOB_SGK","LEARNING_PATH":"SGK_CHAPTER","RELEASE_SCOPE":"FULL_LEARNING_PATH","ACADEMIC_SOURCE_PATH":source,"ACADEMIC_SOURCE_BLOB":digest,"REVIEW_RECEIPT_PATH":source,"REVIEW_RECEIPT_BLOB":digest,"PRIVATE_RD1_COUNT":"0","OFFICIAL_READINESS":"NOT_CLAIMED","RELEASE_AUTHORIZATION":"NO","BLOCKERS":"NONE"}
         for key,value in expected.items():
-            values=re.findall(r"^"+key+r": (.+)$",text,re.M)
-            if values!=[value]:
+            if re.findall(r"^"+key+r": (.+)$",text,re.M)!=[value]:
                 raise RuntimeError("THCS ready/index mismatch: "+str(path)+" "+key)
         if re.findall(r"^STATE: (.+)$",text,re.M) not in (["CONTENT_READY"],["RELEASE_READY"]):
             raise RuntimeError("THCS manifest not ready")
+        active.append(p)
+    return active
+
+def thcs_sgk_g6_ready_profiles():
+    # Keep the two already-registered pilot chapters atomic; no unregistered
+    # chapter is activated by the existence of authoring files alone.
+    profiles=[p for p in thcs_sgk_ready_profiles() if p["grade"]==6]
+    romans={p["roman"] for p in profiles}
+    if bool(romans & {"i","ii"}) and not {"i","ii"}<=romans:
+        raise RuntimeError("THCS chapter batch incomplete")
     return profiles
 
-def build_thcs_sgk_g6(roman):
-    profile=thcs_sgk_g6_profile(roman)
+def _thcs_source_lock(receipt, name):
+    # Existing authoring receipts use either a Markdown table or bullet list.
+    escaped=re.escape(name)
+    matches=re.findall(r"^\| "+escaped+r" \| ([0-9a-f]{40}) \|$",receipt,re.M)
+    matches+=re.findall(r"^- "+escaped+r": \x60([0-9a-f]{40})\x60\s*$",receipt,re.M)
+    if len(matches)!=1:
+        raise RuntimeError("THCS missing or duplicate receipt lock "+name)
+    return matches[0]
+
+def _thcs_legacy_lock(receipt, path, blob):
+    # Restrict to public learning banks, never private assessment sources.
+    if not re.fullmatch(r"docs/assets/data/practice/\d{2}-[a-z0-9-]+\.json",path):
+        return False
+    hits=re.findall(re.escape(path)+r"(?:\s*—\s*|:\s*)\x60?([0-9a-f]{40})\x60?",receipt)
+    return bool(hits) and set(hits)=={blob}
+
+def build_thcs_sgk(grade, roman):
+    profile=thcs_sgk_profile(grade,roman)
     chapter=profile["chapter"]
     lesson_numbers=profile["lessons"]
-    source_prefix="THCS_G6_"+chapter
+    source_prefix=f"THCS_G{grade}_"+chapter
     folder = ROOT / "prototypes/thcs/content-drafts"
     receipt = (folder / (source_prefix+"_AUTHOR_SELF_QA.md")).read_text(encoding="utf-8")
-    if "AUTHOR_SELF_QA_RECEIPT" not in receipt or "Q18_VERIFICATION_MODE: AUTHOR_SELF_VERIFIED" not in receipt:
+    if grade==6 and ("AUTHOR_SELF_QA_RECEIPT" not in receipt or "Q18_VERIFICATION_MODE: AUTHOR_SELF_VERIFIED" not in receipt):
         raise RuntimeError("THCS author receipt missing")
+    if not receipt.strip():
+        raise RuntimeError("THCS empty author receipt")
     def checked(path, expected):
         raw = path.read_bytes()
         actual = hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest()
@@ -1942,15 +2001,12 @@ def build_thcs_sgk_g6(roman):
             raise RuntimeError("THCS source-lock mismatch: " + str(path))
         return raw.decode("utf-8")
     def locked(name):
-        m = re.search(r"^\| " + re.escape(name) + r" \| ([0-9a-f]{40}) \|$", receipt, re.M)
-        if not m:
-            raise RuntimeError("THCS receipt missing " + name)
-        return checked(folder / name, m.group(1))
+        return checked(folder / name, _thcs_source_lock(receipt,name))
     items = json.loads(locked(source_prefix+"_ITEMS.json"))
     places = json.loads(locked(source_prefix+"_PLACEMENTS.json"))
     knowledge = {n: locked(f"{source_prefix}_B{n:02d}_CANONICAL.md") for n in lesson_numbers}
     for q in items:
-        m=re.fullmatch(r"THCS-G6-"+chapter+r"-B(\d{2})-[CPW]\d{2}",q["item_id"])
+        m=re.fullmatch(rf"THCS-G{grade}-"+chapter+r"-B(\d{2})-[CPW]\d{2}",q["item_id"])
         if not m or int(m.group(1)) not in lesson_numbers or not q.get("content_version"):
             raise RuntimeError("THCS invalid canonical item ID/version")
         n=int(m.group(1))
@@ -1984,7 +2040,7 @@ def build_thcs_sgk_g6(roman):
                 raise RuntimeError("THCS missing item")
             continue
         path, blob = ref["path"], ref["blob"]
-        if not re.fullmatch(r"docs/assets/data/practice/02-so-va-phep-tinh-(?:micro-v1|v1-01|rich-w1-v1)\.json", path) or f"- {path} — {blob}" not in receipt:
+        if not _thcs_legacy_lock(receipt,path,blob):
             raise RuntimeError("THCS unapproved legacy source")
         if p["item_id"] in new_ids or (path in old_locks and old_locks[path]!=blob):
             raise RuntimeError("THCS conflicting legacy source")
@@ -2026,7 +2082,7 @@ def build_thcs_sgk_g6(roman):
     lessons = {p["item_id"]:int(re.search(r":B(\d+):",p["collection"]).group(1)) for p in primary}
     def rows_for(collection):
         return sorted((p for p in places if p["collection"]==collection),key=lambda p:p["order"])
-    prefix = "SGK:G6:"+chapter+":"
+    prefix = f"SGK:G{grade}:"+chapter+":"
     expected={prefix+f"B{n:02d}:{role}":"SGK_"+role for n in lesson_numbers for role in ("CORE","PRACTICE","WRITTEN","FIRST_TRY")}
     expected[prefix+"SELF_CHECK"]="SGK_CHAPTER_READINESS"
     for collection, rows in ((k,rows_for(k)) for k in {p["collection"] for p in places}):
@@ -2061,11 +2117,11 @@ def build_thcs_sgk_g6(roman):
             if not out:
                 raise RuntimeError("THCS empty projection collection")
             projection[k]=out
-        route=f"docs/hoc-theo-lop/lop-6/chuong-{roman}/"+part+".md"
+        route=f"docs/hoc-theo-lop/lop-{grade}/chuong-{roman}/"+part+".md"
         ids=[p["item_id"] for rows in projection.values() for p in rows]
         if len(ids)!=len(set(ids)):
             raise RuntimeError("THCS duplicate route item")
-        return {"schema":"slm-thpt-shared-exercise-projection-v1","status":"SGK_PUBLIC_BANK","grade":6,
+        return {"schema":"slm-thpt-shared-exercise-projection-v1","status":"SGK_PUBLIC_BANK","grade":grade,
                 "chapter":chapter,"source_route":route,"placements":projection,"items":{i:bank[i] for i in ids}}
     payloads={}
     for n in lesson_numbers:
@@ -2090,29 +2146,33 @@ def build_thcs_sgk_g6(roman):
             raise RuntimeError("THCS knowledge tab boundary")
         pages[f"bai-{n}"]=text.replace(boundary,"\n"+marker+"\n\n"+boundary,1)
     label=roman.upper()
-    cards=[f'# Toán 6 · Chương {label} · {profile["title"]}',
-           '<div class="thpt-r4-screen" data-thpt-r4><p class="thpt-r4-eyebrow">TOÁN 6 · SGK KNTT</p><nav class="thpt-r4-lesson-tabs"><a href="../../">Tổng quan SGK</a><a href="luyen-tap/">Core và Luyện tập</a><a href="tu-luan/">Tự luận</a><a href="tu-kiem-tra-chuong/">Tự kiểm tra cuối chương</a></nav></div>',
+    cards=[f'# Toán {grade} · Chương {label} · {profile["title"]}',
+           f'<div class="thpt-r4-screen" data-thpt-r4><p class="thpt-r4-eyebrow">TOÁN {grade} · SGK KNTT</p><nav class="thpt-r4-lesson-tabs"><a href="../../">Tổng quan SGK</a><a href="luyen-tap/">Core và Luyện tập</a><a href="tu-luan/">Tự luận</a><a href="tu-kiem-tra-chuong/">Tự kiểm tra cuối chương</a></nav></div>',
            '<div class="thpt-r4-practice-sections">']
     for n,title in titles.items():
         cards.append(f'<section class="thpt-r4-practice-card"><div><p class="thpt-r4-practice-card-kind">Bài {n}</p><strong>{title}</strong></div><a class="thpt-r4-practice-open" href="bai-{n}/">Kiến thức →</a></section>')
     cards.append('</div>')
     pages["index"]="\n\n".join(cards)
-    practice=[f'# Chương {label} · Core và Luyện tập',f'<div class="thpt-r4-screen" data-thpt-r4><p class="thpt-r4-eyebrow">TOÁN 6 · CHƯƠNG {label}</p><p class="thpt-r4-lead">Core và Luyện tập</p>'+nav+'</div>','<div class="thpt-r4-practice-sections" data-thpt-practice-hub>']
+    practice=[f'# Chương {label} · Core và Luyện tập',f'<div class="thpt-r4-screen" data-thpt-r4><p class="thpt-r4-eyebrow">TOÁN {grade} · CHƯƠNG {label}</p><p class="thpt-r4-lead">Core và Luyện tập</p>'+nav+'</div>','<div class="thpt-r4-practice-sections" data-thpt-practice-hub>']
     for n,title in titles.items():
-        practice.append(f'<section class="thpt-r4-practice-lesson" data-thpt-grade="6"><div class="thpt-r4-practice-lesson-header"><span class="thpt-r4-lesson-number">{n}</span><div><h2>Bài {n}. {title}</h2></div></div><div class="thpt-r4-practice-card-grid">')
+        practice.append(f'<section class="thpt-r4-practice-lesson" data-thpt-grade="{grade}"><div class="thpt-r4-practice-lesson-header"><span class="thpt-r4-lesson-number">{n}</span><div><h2>Bài {n}. {title}</h2></div></div><div class="thpt-r4-practice-card-grid">')
         for role,label in (("CORE","Core"),("PRACTICE","Luyện tập")):
             count=len(groups[prefix+f"B{n:02d}:{role}"])
-            practice.append(f'<section class="thpt-r4-practice-card" data-thpt-grade="6"><div><p class="thpt-r4-practice-card-kind">{label}</p><strong>{title}</strong><p>{count} câu</p><small>Tự luyện</small></div><button type="button" class="thpt-r4-practice-open" data-thpt-open-quiz="b{n}-{role.lower()}" aria-label="Mở {label} Bài {n}">Luyện tập</button></section>')
+            practice.append(f'<section class="thpt-r4-practice-card" data-thpt-grade="{grade}"><div><p class="thpt-r4-practice-card-kind">{label}</p><strong>{title}</strong><p>{count} câu</p><small>Tự luyện</small></div><button type="button" class="thpt-r4-practice-open" data-thpt-open-quiz="b{n}-{role.lower()}" aria-label="Mở {label} Bài {n}">Luyện tập</button></section>')
         practice.append('</div></section>')
     practice.append('</div>')
     pages["luyen-tap"]="\n".join(practice)
-    pages["tu-kiem-tra-chuong"]=f'# Chương {label} · Tự kiểm tra cuối chương\n\n<div class="thpt-r4-screen" data-thpt-r4><p class="thpt-r4-eyebrow">TOÁN 6 · CHƯƠNG {label}</p><p class="thpt-r4-lead">Chọn đáp án và nộp toàn bài.</p>'+nav+f'</div>\n\n<div data-g6-chapter-selfcheck="{chapter}" aria-live="polite"></div>'
+    pages["tu-kiem-tra-chuong"]=f'# Chương {label} · Tự kiểm tra cuối chương\n\n<div class="thpt-r4-screen" data-thpt-r4><p class="thpt-r4-eyebrow">TOÁN {grade} · CHƯƠNG {label}</p><p class="thpt-r4-lead">Chọn đáp án và nộp toàn bài.</p>'+nav+f'</div>\n\n<div data-g{grade}-chapter-selfcheck="{chapter}" aria-live="polite"></div>'
     written=[f'# Chương {label} · Tự luận','<div class="thpt-r4-screen" data-thpt-r4>'+nav+'</div>']
     for p in payloads["tu-luan"]["placements"][prefix+"WRITTEN"]:
         ident=p["item_id"]
         written.append(f'<section data-thpt-written-canonical="{ident}" id="{ident.lower()}" class="thpt-r4-practice-card"><h2>Bài {p["order"]}</h2><details><summary>Lời giải</summary></details></section>')
     pages["tu-luan"]="\n\n".join(written)
     return pages,payloads
+
+
+def build_thcs_sgk_g6(roman):
+    return build_thcs_sgk(6,roman)
 
 
 def main():
