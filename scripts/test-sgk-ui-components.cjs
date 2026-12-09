@@ -127,16 +127,28 @@ async function submit(page,card,item){
    console.log("PASS all 151 THCS mistake-tab source shapes, "+count+" error headings/disclosures");
   }
   const visualDir="thpt-r4-visual-qa";fs.mkdirSync(visualDir,{recursive:true});
+  // Keep complete captures on the disposable runner. For visual inspection
+  // return only a few bounded, public-page crops through the normal QA log;
+  // never upload to account-shared artifact or cache storage.
+  const visualSample=async(name,locator,theme)=>{
+   if(engine!=="chromium"||width!==820||theme!=="default")return;
+   const jpeg=await locator.screenshot({type:"jpeg",quality:28,animations:"disabled",scale:"css"});
+   if(jpeg.length>80000){console.log("GOLDEN_VISUAL_LOCAL_ONLY "+name+" "+jpeg.length);return;}
+   const encoded=jpeg.toString("base64"),chunks=encoded.match(/.{1,4096}/g);
+   console.log("GOLDEN_VISUAL_START "+name+" "+chunks.length);
+   for(let i=0;i<chunks.length;i++)console.log("GOLDEN_VISUAL_CHUNK "+name+" "+i+" "+chunks[i]);
+   console.log("GOLDEN_VISUAL_END "+name);
+  };
   for(const theme of ["default","slate"]){
    await go("thpt-preview/home/");await p.locator("[data-slm-r3-home-illustration] svg").waitFor();await scheme(theme);
    assert.equal(await p.locator("[data-slm-r3-home-illustration] svg").count(),1);
    assert.equal(await p.locator(".thpt-r4-home-hero").count(),0,"Retired hero chrome");
    assert.equal(await p.locator("article [data-slm-r3-catalog-card]").count(),6);
-   await fit();await p.screenshot({path:visualDir+"/golden-home-"+engine+"-"+width+"-"+theme+".png"});
+   await fit();await p.screenshot({path:visualDir+"/golden-home-"+engine+"-"+width+"-"+theme+".png"});await visualSample("home",p.locator("[data-slm-r3-home-illustration]"),theme);
    await go("hoc-theo-lop/");await p.locator('[data-class-hub][data-class-ready="1"]').waitFor();await scheme(theme);
    assert.equal(await p.locator("[data-class-hub] button").filter({hasText:"Tổng quan SGK"}).count(),0);
    assert.equal(await p.locator("a[data-class-sgk-chapter]").count(),39);await fit();
-   await p.screenshot({path:visualDir+"/golden-overview-"+engine+"-"+width+"-"+theme+".png"});
+   await p.screenshot({path:visualDir+"/golden-overview-"+engine+"-"+width+"-"+theme+".png"});await visualSample("overview",p.locator("[data-class-hub] header"),theme);
    for(const route of ["hoc-theo-lop/lop-6/chuong-i/bai-1/","hoc-theo-lop/lop-6/chuong-viii/bai-35/","hoc-theo-lop/lop-7/chuong-ii/bai-5/"]){
     await go(route);await scheme(theme);
     const pane=p.locator("[data-slm-r3-mistake-pane]");await pane.waitFor({state:"attached"});
@@ -152,16 +164,25 @@ async function submit(page,card,item){
     assert.equal(await receipts(p),before,"Read-only disclosure");
     await p.screenshot({path:visualDir+"/golden-mistakes-"+route.replaceAll("/","-")+engine+"-"+width+"-"+theme+".png"});
     if(route.includes("lop-7/")){
+     await visualSample("mistakes-thcs",pane,theme);
      await summary.click();assert(await details.first().evaluate(d=>d.open));
      await p.screenshot({path:visualDir+"/golden-mistake-open-"+engine+"-"+width+"-"+theme+".png"});
-     await go(route+"#"+encodeURIComponent(anchor));await p.reload({waitUntil:"domcontentloaded"});await p.locator("details[data-slm-r3-mistake][open]").first().waitFor();
+     // A fragment-only navigation has no HTTP response. Test the actual
+     // fragment handler and then a separate full document load.
+     await summary.click();assert(!await details.first().evaluate(d=>d.open));
+     const fragment=route+"#"+encodeURIComponent(anchor);
+     await p.goto(base+fragment,{waitUntil:"domcontentloaded"});
+     await p.locator("details[data-slm-r3-mistake][open]").first().waitFor();
+     assert.equal(await p.locator("[data-slm-r3-mistake-pane]:visible").count(),1,"Legacy same-document error link");
+     assert((await p.reload({waitUntil:"domcontentloaded"}))?.ok(),"Reload error deep link");
+     await p.locator("details[data-slm-r3-mistake][open]").first().waitFor();
      assert.equal(await p.locator("[data-slm-r3-mistake-pane]:visible").count(),1,"Legacy error deep link");
     }
    }
    await go("thpt-preview/sgk/chuong-ii/bai-4/");await scheme(theme);
    await p.locator("article .tabbed-labels > label").filter({hasText:"Lỗi thường gặp"}).first().click();
    const reference=p.locator("article .tabbed-block:visible > details.tip");assert(await reference.count()>0);await fit();
-   await p.screenshot({path:visualDir+"/golden-mistakes-reference-"+engine+"-"+width+"-"+theme+".png"});
+   await p.screenshot({path:visualDir+"/golden-mistakes-reference-"+engine+"-"+width+"-"+theme+".png"});await visualSample("mistakes-thpt",p.locator("article .tabbed-block:visible"),theme);
   }
   console.log("PASS Golden THPT illustration, SGK overview, THCS mistake disclosures and legacy hash",engine,width);
   // All actual Written grade cards and links retained, filter exact inventory.
