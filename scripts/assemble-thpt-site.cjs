@@ -223,6 +223,115 @@ function addLibraryGroup(route,kind,number,title){
  });
  if(group.items.length)libraryGroups.push(group);
 }
+// C3: same accepted pilot projection, now all released chapter routes.
+// Only metadata is derived. No copied answer/solution payload.
+const lowerSkillLabels={"tap-hop":"Tập hợp","nhan-chia-so-tu-nhien":"Nhân và chia số tự nhiên","thu-tu-phep-tinh":"Thứ tự thực hiện phép tính","uoc-chung-ucln":"Ước chung và ƯCLN","boi-chung-bcnn":"Bội chung và BCNN","quy-tac-dau-ngoac":"Quy tắc dấu ngoặc","uoc-boi-so-nguyen":"Ước và bội của số nguyên","nhan-biet-tam-giac-deu":"Nhận biết tam giác đều","nhan-biet-tu-giac-dac-biet":"Nhận biết tứ giác đặc biệt","do-luong-thuc-te":"Đo lường thực tế","truc-doi-xung":"Trục đối xứng","tam-doi-xung":"Tâm đối xứng","cong-tru-phan-so":"Cộng, trừ phân số","nhan-chia-phan-so":"Nhân, chia phân số","tim-so-khi-biet-gia-tri-phan-so":"Tìm số khi biết giá trị phân số","phep-tinh-so-thap-phan":"Phép tính với số thập phân","uoc-luong":"Ước lượng","bai-toan-phan-tram":"Bài toán phần trăm","diem-thuoc-duong":"Điểm và đường thẳng","doan-thang-do-dai":"Đoạn thẳng và độ dài","trung-diem":"Trung điểm","khai-niem-goc":"Nhận biết góc","do-goc":"Số đo góc","thu-thap-du-lieu":"Thu thập dữ liệu","bieu-do-tranh":"Biểu đồ tranh","doc-bieu-do-cot":"Đọc biểu đồ cột","doc-bieu-do-cot-kep":"Đọc biểu đồ cột kép","xac-suat-thuc-nghiem":"Xác suất thực nghiệm","so-huu-ti-thap-phan":"Số hữu tỉ và số thập phân","phep-tinh-so-huu-ti":"Phép tính số hữu tỉ","luy-thua":"Lũy thừa","can-bac-hai-so-hoc":"Căn bậc hai số học","so-vo-ti":"Số vô tỉ","goc-phu-bu":"Góc phụ, góc bù","goc-so-le-trong":"Góc so le trong","tinh-chat-song-song":"Tính chất đường thẳng song song","gia-thiet-ket-luan":"Giả thiết và kết luận","tong-goc-tam-giac":"Tổng các góc của tam giác","bang-nhau-ccc":"Tam giác bằng nhau c.c.c","bang-nhau-cgc":"Tam giác bằng nhau c.g.c","bang-nhau-tam-giac-vuong":"Tam giác vuông bằng nhau","tam-giac-can":"Tam giác cân","tinh-chat-duong-trung-truc":"Tính chất đường trung trực","bieu-do-quat-tron":"Biểu đồ hình quạt tròn","doc-bieu-do-doan-thang":"Đọc biểu đồ đoạn thẳng","ti-le-thuc":"Tỉ lệ thức","day-ti-so-bang-nhau":"Dãy tỉ số bằng nhau","ti-le-thuan":"Đại lượng tỉ lệ thuận","ti-le-nghich":"Đại lượng tỉ lệ nghịch","tinh-gia-tri-bieu-thuc":"Tính giá trị biểu thức","thu-gon-da-thuc":"Thu gọn đa thức","cong-tru-da-thuc":"Cộng và trừ đa thức","nhan-bieu-thuc":"Nhân biểu thức","chia-da-thuc-mot-bien":"Chia đa thức một biến","bien-co":"Biến cố","xac-suat-co-dien":"Tính xác suất","so-sanh-canh-goc":"Quan hệ giữa cạnh và góc","duong-vuong-goc-duong-xien":"Đường vuông góc và đường xiên","bat-dang-thuc-tam-giac":"Bất đẳng thức tam giác","ti-so-trong-tam":"Tỉ số đoạn thẳng qua trọng tâm","nhan-biet-trung-truc":"Nhận biết đường trung trực","tam-ngoai-tiep":"Tâm đường tròn ngoại tiếp","dien-tich-xung-quanh-hop-chu-nhat":"Diện tích xung quanh hình hộp chữ nhật","nhan-biet-hinh-hop-lap-phuong":"Nhận biết hình hộp, hình lập phương","dien-tich-xung-quanh-lang-tru":"Diện tích xung quanh lăng trụ","nhan-biet-lang-tru-dung":"Nhận biết lăng trụ đứng","he-so-bac":"Hệ số và bậc","chia-da-thuc-cho-don-thuc":"Chia đa thức cho đơn thức","binh-phuong-hoan-chinh":"Bình phương hoàn chỉnh","lap-phuong-tong":"Lập phương của tổng","tong-hai-lap-phuong":"Tổng hai lập phương","nhom-hang-tu":"Nhóm hạng tử","phoi-hop-phuong-phap":"Phối hợp phương pháp phân tích nhân tử","tong-goc-tu-giac":"Tổng các góc của tứ giác","hinh-thang":"Hình thang cân","hbh-dau-hieu":"Dấu hiệu hình bình hành","hcn-dau-hieu":"Dấu hiệu hình chữ nhật","hthoi-dau-hieu":"Hình thoi và hình vuông","thales-thuan":"Định lí Thalès","duong-trung-binh":"Đường trung bình","tinh-chat-duong-phan-giac":"Tính chất đường phân giác","chon-bieu-do":"Chọn biểu đồ","nhan-xet-du-lieu":"Nhận xét dữ liệu","dieu-kien-xac-dinh":"Điều kiện xác định","rut-gon-phan-thuc":"Rút gọn phân thức","quy-dong-mau-thuc":"Quy đồng mẫu thức","cong-tru-phan-thuc":"Cộng và trừ phân thức","chia-phan-thuc":"Chia phân thức","bien-doi-pt-nhieu-buoc":"Biến đổi phương trình nhiều bước","lap-phuong-trinh":"Lập phương trình","bang-gia-tri":"Bảng giá trị","ve-do-thi-ham-bac-nhat":"Vẽ đồ thị hàm số bậc nhất","vi-tri-hai-duong-thang":"Vị trí hai đường thẳng","he-so-goc":"Hệ số góc","ket-qua-thuan-loi":"Kết quả thuận lợi","kiem-tra-xac-suat":"Kiểm tra xác suất","tinh-do-dai-dong-dang":"Tính độ dài bằng đồng dạng","dong-dang-cgc":"Tam giác đồng dạng c.g.c","pythagore":"Định lí Pythagore","hinh-dong-dang":"Hình đồng dạng","the-tich-hinh-chop":"Thể tích hình chóp","dien-tich-xung-quanh-hinh-chop":"Diện tích xung quanh hình chóp","nghiem-pt-hai-an":"Nghiệm của phương trình hai ẩn","giai-he-cong":"Giải hệ bằng cộng đại số","so-nghiem-he":"Số nghiệm của hệ phương trình","chuyen-dong-he":"Bài toán chuyển động","nang-suat-he":"Bài toán năng suất","doi-chieu-nghiem":"Đối chiếu nghiệm","pt-tich":"Phương trình tích","tinh-chat-thu-tu-phep-cong":"Tính chất thứ tự và phép cộng","bat-dang-thuc":"Bất đẳng thức","doi-chieu-bpt":"Đối chiếu nghiệm bất phương trình","bpt-bac-nhat":"Bất phương trình bậc nhất","can-binh-phuong":"Căn bậc hai của bình phương","nhan-chia-can":"Nhân và chia căn thức","truc-can-lien-hop":"Trục căn thức bằng liên hợp","can-dong-dang":"Căn thức đồng dạng","can-bac-ba":"Căn bậc ba","tan":"Tỉ số tang","cot":"Tỉ số côtang","tim-canh-luong-giac":"Tìm cạnh bằng tỉ số lượng giác","chieu-cao-khoang-cach":"Tính chiều cao và khoảng cách","day-va-tam":"Dây và tâm đường tròn","dien-tich-quat-tron":"Diện tích hình quạt tròn","dien-tich-vanh-khuyen":"Diện tích hình vành khuyên","vi-tri-tuong-doi-duong-thang-duong-tron":"Vị trí đường thẳng và đường tròn","vi-tri-tuong-doi-hai-duong-tron":"Vị trí hai đường tròn","diem-thuoc-parabol":"Điểm thuộc parabol","giai-pt-bac-hai":"Giải phương trình bậc hai","bieu-thuc-doi-xung":"Biểu thức đối xứng của nghiệm","lap-pt-tu-nghiem":"Lập phương trình từ nghiệm","bang-tan-so":"Bảng tần số","bieu-do-tan-so":"Biểu đồ tần số","bieu-do-tan-so-tuong-doi":"Biểu đồ tần số tương đối","tan-suat":"Tần suất","bang-tan-so-ghep-nhom":"Bảng tần số ghép nhóm","du-lieu-ghep-nhom":"Dữ liệu ghép nhóm","khong-gian-mau":"Không gian mẫu","goc-noi-tiep":"Góc nội tiếp","duong-tron-noi-tiep-tam-giac":"Đường tròn nội tiếp tam giác","dau-hieu-noi-tiep":"Dấu hiệu nội tiếp","tu-giac-noi-tiep":"Tứ giác nội tiếp","da-giac-deu":"Đa giác đều","dien-tich-xung-quanh-hinh-tru":"Diện tích xung quanh hình trụ","the-tich-hinh-non":"Thể tích hình nón","the-tich-hinh-tru":"Thể tích hình trụ","nhan-biet-hinh-cau":"Nhận biết hình cầu","the-tich-hinh-cau":"Thể tích hình cầu"};
+const lowerRomans=["I","II","III","IV","V","VI","VII","VIII","IX","X"];
+function lowerStable(value){
+ if(Array.isArray(value))return "["+value.map(lowerStable).join(",")+"]";
+ if(value&&typeof value==="object")return "{"+Object.keys(value).sort().map(k=>JSON.stringify(k)+":"+lowerStable(value[k])).join(",")+"}";
+ return JSON.stringify(value);
+}
+function lowerTopicFor(grade,chapter,lesson){
+ const fail=msg=>{throw Error("THCS_LIBRARY_MAPPING "+msg)};
+ if(grade<=8){
+  const matches=chapter.lessons.filter(row=>{
+   const ranges=row.lessons.replace(/^Bài /u,"").split(/,\s*/u);
+   return ranges.map(range=>{
+    const m=/^(\d+)(?:[-–](\d+))?$/u.exec(range);
+    if(!m)fail("unrecognized lesson range "+row.lessons);
+    return lesson>=Number(m[1])&&lesson<=Number(m[2]||m[1]);
+   }).some(Boolean);
+  });
+  if(matches.length!==1)fail("lesson "+grade+"/"+chapter.chapter+"/"+lesson);
+  const primary=matches[0].roadmap.filter(x=>x.relation==="PRIMARY");
+  if(primary.length!==1)fail("primary "+grade+"/"+lesson);
+  return primary[0].topic_id.slice(0,2);
+ }
+ // C1 reviewed G9 multi-topic navigation: context CT24 is not placement.
+ const primary=chapter.roadmap.length===1?chapter.roadmap[0].slice(0,2):
+  ({1:"09",4:"18",6:lesson===18?"10":"12",10:"20"})[chapter.chapter];
+ if(!primary||!chapter.roadmap.some(x=>x.startsWith(primary+"-")))fail("G9 chapter "+chapter.chapter);
+ return primary;
+}
+function projectLowerLibrary(chapters,legacy,anchors,digest,exists){
+ const check=(ok,msg)=>{if(!ok)throw Error("THCS_LIBRARY "+msg)};
+ const records=new Map(),groups=[],topicGroups=new Map();
+ const topics=new Map(legacy.exercises.map(x=>[x.topic_id.slice(2),x.topic_title]));
+ topics.set("25","Tổng hợp và ôn thi vào lớp 10");
+ for(let n=1;n<=25;n++){const number=String(n).padStart(2,"0");topicGroups.set(number,{kind:"Chuyên đề",number,title:topics.get(number)||"Chuyên đề "+number,items:[]});}
+ const safeId=id=>typeof id==="string"&&/^[A-Z0-9-]+$/.test(id);
+ const register=q=>{check(safeId(q.id)&&!records.has(q.id),"duplicate/invalid "+q.id);records.set(q.id,q);return q};
+ const addTopic=(number,q)=>{
+  const g=topicGroups.get(number);check(g&&!g.items.some(x=>x.id===q.id),"duplicate/invalid topic "+q.id);g.items.push(q);
+ };
+ const asset=p=>{if(p){const route=p.replace(/^(?:\.\.\/)+/,"");check(route.startsWith("assets/")&&!route.includes("..")&&exists(route),"missing asset "+route)}};
+ const destination=href=>{const route=href.replace(/^\.\.\/\.\.\//,"").split(/[?#]/)[0];check(!route.includes("..")&&exists(route+"index.html"),"missing destination "+href)};
+ const primaryCounts={};
+ for(const ch of chapters){
+  const {grade,roman,title,raw,chapter,canonical,placements}=ch;
+  const collection="SGK:G"+grade+":CH"+roman+":WRITTEN";
+  const route="../../hoc-theo-lop/lop-"+grade+"/chuong-"+roman.toLowerCase()+"/tu-luan/";
+  const g={kind:"SGK · Toán "+grade,number:roman,title,route,items:[]};
+  check(raw?.status==="SGK_PUBLIC_BANK"&&raw.schema==="slm-thpt-shared-exercise-projection-v1"&&raw.grade===grade&&raw.chapter==="CH"+roman&&Object.keys(raw.placements||{}).length===1&&Array.isArray(raw.placements[collection]),"chapter "+collection);
+  const canon=new Map(canonical.filter(q=>q.exercise_type==="WRITTEN").map(q=>[q.item_id,q]));
+  const declared=placements.filter(p=>p.role==="SGK_WRITTEN");
+  check(canon.size===declared.length&&declared.length===raw.placements[collection].length&&Object.keys(raw.items).length===canon.size,"source coverage "+collection);
+  for(const p of raw.placements[collection]){
+   const q=raw.items[p.item_id],original=canon.get(p.item_id),sourcePlacement=declared.find(s=>s.item_id===p.item_id);
+   check(p.role==="SGK_WRITTEN"&&p.collection===collection&&q?.item_id===p.item_id&&q.exercise_type==="WRITTEN"&&q.interaction?.auto_grade===false&&q.interaction.type==="SELF_COMPARE"&&q.content_version&&q.stem&&q.worked_solution&&q.rubric?.length,"non-public Written "+p.item_id);
+   check(original&&lowerStable(q)===lowerStable(original)&&sourcePlacement?.skill_id===p.skill_id,"source/placement drift "+p.item_id);
+   check(Number.isInteger(p.remediation_lesson)&&raw.lesson_numbers.includes(p.remediation_lesson)&&Number(sourcePlacement.collection.match(/:B(\d+):WRITTEN$/)?.[1])===p.remediation_lesson,"lesson "+p.item_id);
+   check(q.rubric.reduce((n,x)=>n+Number(x.points),0)===q.rubric_total,"rubric "+q.item_id);
+   check(lowerSkillLabels[p.skill_id],"unlabelled native skill "+p.skill_id);
+   const topic=lowerTopicFor(grade,chapter,p.remediation_lesson);
+   const row=register({id:q.item_id,version:q.content_version,digest:digest(lowerStable(q)),role:"written",model:false,origin:"sgk",href:route+"?pilotItem="+q.item_id+"#"+q.item_id.toLowerCase(),title:"Bài "+p.remediation_lesson+" · Tự luận "+p.order,groupKey:"sgk:"+p.skill_id,groupTitle:lowerSkillLabels[p.skill_id],difficulty:q.difficulty,primaryTopic:topic});
+   destination(row.href);g.items.push(row);addTopic(topic,row);primaryCounts[topic]=(primaryCounts[topic]||0)+1;
+  }
+  check(g.items.length>0,"empty chapter");groups.push(g);
+ }
+ let placementEntries=0,placedIds=0;
+ for(const x of legacy.exercises){
+  check(x.academic_review?.status==="APPROVED"&&(x.exercise_kind==="anchor"||x.exercise_kind==="standard"),"legacy role "+x.exercise_id);
+  check(x.problem_markdown&&x.rubric?.length&&x.problem_type_title&&x.rubric.reduce((n,p)=>n+Number(p.points),0)===x.rubric_total&&(x.full_solution_markdown||x.solution_steps?.length),"legacy source "+x.exercise_id);
+  asset(x.figure_uri);
+  const row=register({id:x.exercise_id,version:legacy.schema_version,versionScope:"catalog",digest:digest(lowerStable(x)),origin:"legacy",role:x.exercise_kind==="anchor"?"anchor":"written",model:x.exercise_kind==="anchor",href:"../../luyen-tap/tu-luan/?topic="+x.topic_id+"&pilotItem="+x.exercise_id+"#"+x.exercise_id.toLowerCase(),title:x.title,groupKey:x.problem_type_id,groupTitle:x.problem_type_title,difficulty:x.level,primaryTopic:x.topic_id.slice(2)});
+  destination(row.href);addTopic(x.topic_id.slice(2),row);
+  if(x.kntt_placements?.length)placedIds++;
+  for(const p of x.kntt_placements||[]){
+   const ch=chapters.find(c=>c.grade===p.grade&&lowerRomans[p.chapter-1]===c.roman);
+   check(ch&&["CORE_BASE","CORE_APPLY"].includes(x.level),"unverified grade placement "+x.exercise_id);
+   placementEntries++;
+   const g=groups.find(g=>g.kind==="SGK · Toán "+ch.grade&&g.number===ch.roman);
+   // One card/ID within chapter even if two reviewed lesson placements.
+   if(!g.items.some(q=>q.id===row.id))g.items.push(row);
+  }
+ }
+ const anchorBase="../../kien-thuc/25-tong-hop-on-thi-10/";
+ for(const x of anchors.anchors){
+  check(x.publication_status==="published"&&x.learning_layer==="Entrance10"&&["full_solution_with_variants","overview_pending_deep_solution"].includes(x.content_depth),"anchor boundary "+x.id);
+  const uri=x.deep_dive_uri||x.source_uri;
+  check(typeof uri==="string"&&/^(?:anchor-25-\d+\/|bai-toan-kinh-dien\/#anchor-25-\d+)$/.test(uri),"anchor URI "+x.id);
+  for(const p of x.figure_uris||[])asset(p);
+  if(x.source_uri)destination(anchorBase+x.source_uri);
+  if(x.deep_dive_uri)destination(anchorBase+x.deep_dive_uri);
+  const row=register({id:x.id,version:anchors.schema_version,versionScope:"catalog",digest:digest(lowerStable(x)),origin:"anchor25",role:"anchor",model:true,href:anchorBase+uri,title:x.title,groupKey:"entrance10",groupTitle:"Ôn thi vào lớp 10",difficulty:x.learning_layer,depth:x.content_depth,representative:x.representative});
+  addTopic("25",row);
+ }
+ groups.push(...topicGroups.values());
+ for(const g of groups){
+  check(new Set(g.items.map(q=>q.id)).size===g.items.length,"duplicate group");
+  check(g.items.every(q=>records.get(q.id)===q),"identity divergence");
+ }
+ const all=[...records.values()],native=all.filter(q=>q.origin==="sgk"),wx=all.filter(q=>q.origin==="legacy"),a25=all.filter(q=>q.origin==="anchor25");
+ check(chapters.length===39&&native.length===196&&wx.length===87&&a25.length===11&&all.length===294&&placedIds===38&&placementEntries===39,"released inventory");
+ check(wx.filter(q=>q.model).length===33&&a25.filter(q=>q.depth==="full_solution_with_variants").length===7&&a25.filter(q=>q.representative).length===10&&anchors.representative_ids.length===10&&anchors.representative_ids.every(id=>a25.some(q=>q.id===id&&q.representative)),"model roles");
+ check(lowerStable(primaryCounts)===lowerStable({"02":19,"03":7,"04":12,"05":3,"06":2,"07":6,"08":9,"09":5,"10":6,"11":6,"12":6,"13":10,"14":10,"15":3,"16":7,"17":10,"18":5,"19":16,"20":21,"21":19,"23":14}),"C1 primary coverage");
+ check(groups.filter(g=>g.kind.startsWith("SGK")).reduce((n,g)=>n+g.items.length,0)===234,"chapter placement coverage");
+ check(groups.filter(g=>g.kind==="Chuyên đề").reduce((n,g)=>n+g.items.length,0)===294,"topic coverage");
+ return {program:"THCS",groups};
+}
+
 const writtenIndex=[];
 const seenWritten=new Set();
 const progressHtml=fs.readFileSync(path.join(target,"tien-do/index.html"),"utf8");
@@ -309,6 +418,51 @@ for(const page of ["thu-vien/tu-luan/index.html","thu-vien/bai-mau-tieu-bieu/ind
  assert(!html.includes('id="slm-r3-library-projection"'),"Duplicate library projection "+page);
  fs.writeFileSync(p,html.replace("</body>",'<script type="application/json" id="slm-r3-library-projection">'+libraryProjection+'</script></body>'),"utf8");
 }
+
+// C3: derive the whole public library from the actual assembled Written
+// routes and their canonical source records. Read reviewed maps, not overlays.
+const lowerCanonicalAsset=p=>{
+ const data=file(p);
+ assert.equal(data,fs.readFileSync(path.join(root,"docs",p),"utf8"),"Published source bytes changed "+p);
+ return JSON.parse(data);
+};
+const lowerChapters=[6,7,8,9].flatMap(grade=>{
+ const map=lowerCanonicalAsset("assets/data/curriculum/kntt-grade"+grade+"-map.json");
+ assert.equal(map.grade,grade);assert.equal(map.status,"reviewed");
+ return map.chapters.map(chapter=>{
+  const roman=lowerRomans[chapter.chapter-1],stem="prototypes/thcs/content-drafts/THCS_G"+grade+"_CH"+roman;
+  const raw=publicPayload(file("hoc-theo-lop/lop-"+grade+"/chuong-"+roman.toLowerCase()+"/tu-luan/index.html"));
+  return {grade,roman,title:chapter.title,chapter,raw,
+   canonical:JSON.parse(fs.readFileSync(path.join(root,stem+"_ITEMS.json"),"utf8")),
+   placements:JSON.parse(fs.readFileSync(path.join(root,stem+"_PLACEMENTS.json"),"utf8"))};
+ });
+});
+const lowerLibraryProjection=projectLowerLibrary(lowerChapters,
+ lowerCanonicalAsset("assets/data/written-exercises/written-exercise-library-v1.json"),
+ lowerCanonicalAsset("assets/data/anchors/anchor-catalog-v1.json"),
+ s=>crypto.createHash("sha256").update(s).digest("hex"),
+ p=>fs.existsSync(path.join(main,p)));
+// CĐ25 original deep links and overview fragments are retained, including
+// the non-representative 011 deep source; do not require nonexistent overview.
+for(const q of lowerCanonicalAsset("assets/data/anchors/anchor-catalog-v1.json").anchors){
+ for(const uri of [q.source_uri,q.deep_dive_uri].filter(Boolean)){
+  const [route,hash]=uri.split("#"),html=file("kien-thuc/25-tong-hop-on-thi-10/"+route+"index.html");
+  if(hash)assert(html.includes('id="'+hash+'"')||html.includes('name="'+hash+'"'),"Missing CĐ25 fragment "+q.id);
+ }
+}
+for(const page of ["luyen-tap/tu-luan/index.html","luyen-tap/bai-mau-tieu-bieu/index.html"]){
+ const p=path.join(main,page),html=fs.readFileSync(p,"utf8");
+ assert(!html.includes('id="slm-r3-library-projection"'),"Duplicate THCS library projection "+page);
+ fs.writeFileSync(p,html.replace("</body>",()=>'<script type="application/json" id="slm-r3-library-projection">'+JSON.stringify(lowerLibraryProjection).replace(/</g,"\\u003c")+'</script></body>'),"utf8");
+}
+for(const g of lowerLibraryProjection.groups.filter(g=>g.kind.startsWith("SGK"))){
+ const grade=g.kind.match(/\d+$/)[0],p=path.join(main,"hoc-theo-lop","lop-"+grade,"chuong-"+g.number.toLowerCase(),"tu-luan","index.html");
+ const html=fs.readFileSync(p,"utf8"),data={items:g.items};
+ assert(!html.includes('id="slm-r3-lower-chapter-projection"'),"Duplicate THCS chapter projection");
+ for(const q of g.items.filter(q=>q.origin==="sgk"))assert(html.includes('id="'+q.id.toLowerCase()+'"'),"Missing native Written deep link "+q.id);
+ fs.writeFileSync(p,html.replace("</body>",()=>'<script type="application/json" id="slm-r3-lower-chapter-projection">'+JSON.stringify(data).replace(/</g,"\\u003c")+'</script></body>'),"utf8");
+}
+console.log("PASS THCS library metadata: 39 chapters, 25 topics, 294 unique source records, 528 navigation placements, 44 models; source/version/digest/rubric/asset/route verified");
 console.log("PASS THPT library metadata: "+libraryGroups.length+" groups, "+eligible.size+" canonical Written, "+libraryModels.size+" selected examples");
 assert(writtenIndex.length>=22&&writtenIndex.every(r=>r.count>0),"Written navigation inventory");
 // Existing canonical Written index also supplies exact G10/G11 chapter-level
