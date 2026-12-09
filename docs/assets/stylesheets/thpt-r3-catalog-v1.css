@@ -199,3 +199,6 @@ body[data-slm-r3-shell] [data-slm-public-formative] .thpt-r4-formative-actions :
  * the actual available content width, not the viewport's legacy breakpoint. */
 body[data-slm-r3-thcs] .md-typeset[data-slm-r3-catalog] [data-written-exercise-library] .written-library-controls{grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr))}
 body[data-slm-r3-thcs] .md-typeset[data-slm-r3-catalog] [data-written-exercise-library] :is(.written-library-search,.written-library-select){min-width:0;max-width:100%}
+
+/* Retain the original THPT orbit illustration without restoring retired hero chrome. */
+body[data-slm-r3-shell] [data-slm-r3-home-illustration]{box-sizing:border-box;width:min(100%,540px);max-width:100%;margin:0 auto 18px}
