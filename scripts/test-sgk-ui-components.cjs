@@ -277,10 +277,20 @@ async function submit(page,card,item){
      const link=catalog.locator("[data-slm-library-item='"+id+"']:visible");
      assert.equal(await link.count(),1,"SGK representative "+id);
      const before=await receipts(p);await link.click();
+     // The static source card precedes the canonical runtime replacement.
+     // Bind to the actual post-initialization disclosure, not the temporary
+     // <details> from assembled HTML that may be removed during a click.
      const original=p.locator("[data-thpt-written-canonical='"+id+"']");await original.waitFor();
      assert.equal(await original.count(),1);
-     const solution=original.locator("details").last();assert(!await solution.evaluate(n=>n.open));
-     await solution.locator("summary").click();assert(await solution.evaluate(n=>n.open));
+     await p.locator('article.md-typeset[data-sgk-bank-ready="1"]').waitFor({state:"attached"});
+     const rendered=original.locator("[data-thpt-canonical-item='"+id+"']");
+     await rendered.waitFor();assert.equal(await rendered.count(),1);
+     const solution=rendered.locator('details[data-cd01-disclosure="solution"]');
+     assert.equal(await solution.count(),1,"Canonical solution "+id);
+     assert(!await solution.evaluate(n=>n.open),"Default closed "+id);
+     await solution.locator("summary").click();
+     await solution.locator("[data-cd01-bank-review]").waitFor({state:"visible"});
+     assert(await solution.evaluate(n=>n.open),"Actual opened solution "+id);
      assert.equal(await receipts(p),before);
      await go(route);await catalog.waitFor();
      await pathRail.getByRole("button",{name:"Chuyên đề",exact:true}).click();
