@@ -9,19 +9,24 @@
   const isTHPTReadingPage = () => {
     const path=currentPath();
     return /^\/(?:(?:roadmap-toan-thcs|self-learning-math)\/)?(?:thpt-preview|thpt)\/(?:sgk|chuyen-de|thu-vien)\//.test(path)
-      && !/\/(?:tu-kiem-tra(?:-[^/]+)?|readiness|tu-danh-gia-ky-nang-thi)\//.test(path);
+      && !/\/(?:tu-kiem-tra(?:-[^/]+)?|readiness|tu-danh-gia-ky-nang-thi)(?:\/|$)/.test(path);
   };
   const isReadingPage = () => {
     // Keep self-contained; the THCS route contract tests evaluate this in VM.
     const path = location.pathname.replace(/\/index\.html$/, "/");
     // Fail CLOSED on all self-check/readiness routes across BOTH journeys,
     // including all 25 THCS topics, SGK grades 10–12 and THPT Topic.
-    if (/\/(?:tu-kiem-tra(?:-[^/]+)?|readiness|tu-danh-gia-ky-nang-thi)\//.test(path)) return false;
+    if (/\/(?:tu-kiem-tra(?:-[^/]+)?|readiness|tu-danh-gia-ky-nang-thi)(?:\/|$)/.test(path)) return false;
     if (/^\/(?:(?:roadmap-toan-thcs|self-learning-math)\/)?(?:thpt-preview|thpt)\/(?:sgk|chuyen-de|thu-vien)\//.test(path)) return true;
+    // Published THCS SGK: the same public lesson/practice/Written boundary.
+    if (/^\/(?:(?:roadmap-toan-thcs|self-learning-math)\/)?hoc-theo-lop\/(?:lop-[6-9]\/chuong-[ivx]+\/(?:(?:bai-\d+|luyen-tap|tu-luan)\/)?)?$/.test(path)) return true;
+    if (/^\/(?:(?:roadmap-toan-thcs|self-learning-math)\/)?luyen-tap\/(?:tu-luan|bai-mau-tieu-bieu)\/$/.test(path)) return true;
     // THCS: every Golden Knowledge, Core, practice, Written, Anchor, example
     // and public exercise page in all 25 topics; not just their index.
     return /^\/(?:(?:roadmap-toan-thcs|self-learning-math)\/)?kien-thuc\/[^/]+(?:\/[^/]+)*\/$/.test(path);
   };
+  const lowerSgk = () => currentPath().match(/\/hoc-theo-lop\/lop-([6-9])\/chuong-[ivx]+\//);
+  const lowerPublicLibrary = () => /\/luyen-tap\/(?:tu-luan|bai-mau-tieu-bieu)\/$/.test(currentPath()) && !isTHPTReadingPage();
   const thptGrade = () => {
     // Legacy unqualified THPT SGK route is grade 10.
     const match = currentPath().match(/\/sgk\/lop-(10|11|12)\//);
@@ -31,6 +36,7 @@
   const topicSlug = () => {
     const match = location.pathname.match(/\/kien-thuc\/([^/]+)/);
     if (match) return match[1];
+    if (lowerSgk()) return "thcs-" + currentPath().replace(/^.*?\/hoc-theo-lop\//, "").replace(/[^a-z0-9]+/gi, "-").replace(/-$/, "");
     if (isTHPTReadingPage())
       return "thpt-" + currentPath().replace(/^.*?\/(?:thpt-preview|thpt)\//, "").replace(/[^a-z0-9]+/gi, "-").replace(/-$/, "");
     return "lesson";
@@ -90,7 +96,7 @@
       const card=modal.querySelector("[data-thpt-canonical-item],.thpt-r4-reviewed-formative-card,.topic-micro-panel");
       const prompt=modal.matches(".topic-core-dialog")
         ? card?.querySelector(".topic-micro-question")
-        : card?.querySelector("h3");
+        : card?.querySelector("[data-slm-tutor-public-stem]") || card?.querySelector("h3");
       const title=clean(modal.querySelector(".thpt-r4-modal-heading h2,.topic-core-dialog__head h2")?.textContent || document.title);
       const selected=prompt?selectedText(prompt):"";
       return {
@@ -109,6 +115,20 @@
     // was made, never scrape the full bank or complete practice DOM.
     const isPublicExercise=/\/(?:luyen-tap|bai-tap|tu-luan|core)(?:\/|$)/.test(currentPath());
     const safeSelection = selected && !String(selected).match(/Đáp án\s*\/\s*Lời giải|Tiêu chí tự đối chiếu/i);
+    if (lowerSgk() || lowerPublicLibrary()) {
+      // The new SGK pages have hidden tabs and embedded public banks.
+      // Read only visible, non-interactive text from the active knowledge pane.
+      // Outside a question modal the library/practice hub sends its title only.
+      const pane = [...root.querySelectorAll(".tabbed-block")].find(n => n.getClientRects().length);
+      if (isPublicExercise || !pane) return {title:pageTitle,section:pageTitle,text:pageTitle,selected:false};
+      const nodes = [...pane.children].filter(n =>
+        n.matches("h2,h3,p,ul,ol,blockquote,table") && n.getClientRects().length &&
+        !n.matches("[hidden],[data-sgk-first-try],[data-thpt-canonical-item]") &&
+        !n.querySelector("input,textarea,button,script,details,[hidden],[data-thpt-canonical-item],[data-sgk-first-try]"));
+      const chosen = nodes.map(n => selectedText(n)).find(Boolean);
+      const section = clean(nodes.find(n => n.matches("h2,h3"))?.innerText || pageTitle);
+      return {title:pageTitle,section,text:(chosen || nodes.map(n=>clean(n.innerText)).filter(Boolean).join("\n") || section).slice(0,2400),selected:Boolean(chosen)};
+    }
     return {
       title:pageTitle,
       section:clean(heading?.textContent || pageTitle),
@@ -233,7 +253,7 @@
 
     async function ask(request, trigger = send) {
       const questionText = clean(request || input.value);
-      if (!questionText || pending) return;
+      if (!isReadingPage() || !questionText || pending) return;
       const page = lessonContext();
       if (!page.text) return;
       pending = true;
@@ -256,7 +276,7 @@
         const context = window.RoadmapTutor.buildContext({
           projectContextVersion: "1.0.17",
           layer: lessonLayer,
-          gradeOverlay: isTHPTReadingPage() && /\/sgk\//.test(currentPath()) ? thptGrade() : null,
+          gradeOverlay: lowerSgk() ? Number(lowerSgk()[1]) : (isTHPTReadingPage() && /\/sgk\//.test(currentPath()) ? thptGrade() : null),
           skill: "reading-" + topicSlug(),
           question,
           learnerRequest: questionText,
