@@ -24,7 +24,7 @@ const thcsTopicBefore=fs.readFileSync(path.join(main,"kien-thuc/index.html"));
 fs.cpSync(source,target,{recursive:true,force:true});
 // R3 first paint: native markup and versioned assets.
 const crypto=require("node:crypto");
-const r3Assets=["assets/javascripts/sticky-nav-v1.js","assets/stylesheets/site-design-system.css"];
+const r3Assets=["assets/javascripts/sticky-nav-v1.js","assets/stylesheets/site-design-system.css","assets/javascripts/floating-ai-tutor-v1.js"];
 const r3Versions=r3Assets.map(p=>crypto.createHash("sha256").update(fs.readFileSync(path.join(main,p))).digest("hex").slice(0,16));
 let r3Pages=0,r3Standalone=0,r3LowerPages=0;
 function applyR3(dir,lower=false,accept=()=>true){
@@ -52,7 +52,7 @@ function applyR3(dir,lower=false,accept=()=>true){
   output=output.replace("</head>",'<link rel="stylesheet" href="'+rel+'/'+assets[0]+'?v='+version(assets[0])+'"></head>');
   output=output.replace("</body>",'<script defer src="'+rel+'/'+assets[1]+'?v='+version(assets[1])+'"></script></body>');
   for(let i=0;i<r3Assets.length;i++){
-   const asset=r3Assets[i],attr=i===0?"src":"href";
+   const asset=r3Assets[i],attr=asset.endsWith(".js")?"src":"href";
    const rx=new RegExp('('+attr+'="[^"]*'+asset.replaceAll(".","\\.")+')"' ,"g");
    assert.equal([...output.matchAll(rx)].length,1,"Missing or duplicate R3 asset: "+p+" "+asset);
    output=output.replace(rx,(_,prefix)=>prefix+'?v='+r3Versions[i]+'"');
@@ -266,7 +266,7 @@ function versionThcsNavigation(dir){
   let html=fs.readFileSync(p,"utf8");if(!html.includes("md-header__inner")||html.includes('data-slm-r3-shell="1"'))continue;
   const original=html;
   for(let i=0;i<r3Assets.length;i++){
-   const asset=r3Assets[i],attr=i===0?"src":"href";
+   const asset=r3Assets[i],attr=asset.endsWith(".js")?"src":"href";
    const rx=new RegExp('('+attr+'="[^"]*'+asset.replaceAll(".","\\.")+')(?:\\?v=[a-f0-9]{16})?"',"g");
    html=html.replace(rx,(_,prefix)=>prefix+'?v='+r3Versions[i]+'"');
   }
