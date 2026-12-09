@@ -228,6 +228,7 @@ function projectLowerLibraryPilot(chapters,legacy,anchors) {
  const check=(ok,msg)=>{if(!ok)throw Error("THCS_LIBRARY_PILOT "+msg)};
  const romans=["I","II","III","IV","V","VI","VII","VIII","IX","X"];
  const records=new Map(),groups=[],topicGroups=new Map();
+ const skillLabels={"tong-goc-tu-giac":"Tổng các góc của tứ giác","hinh-thang":"Hình thang cân","hbh-dau-hieu":"Dấu hiệu hình bình hành","hcn-dau-hieu":"Dấu hiệu hình chữ nhật","hthoi-dau-hieu":"Hình thoi và hình vuông","nghiem-pt-hai-an":"Nghiệm của phương trình hai ẩn","giai-he-cong":"Giải hệ bằng cộng đại số","so-nghiem-he":"Số nghiệm của hệ phương trình","chuyen-dong-he":"Bài toán chuyển động","nang-suat-he":"Bài toán năng suất"};
  const safeId=id=>typeof id==="string"&&/^[A-Z0-9-]+$/.test(id);
  const register=q=>{check(safeId(q.id)&&!records.has(q.id),"duplicate/invalid "+q.id);records.set(q.id,q);return q};
  const addTopic=(number,title,q)=>{
@@ -239,12 +240,12 @@ function projectLowerLibraryPilot(chapters,legacy,anchors) {
   const collection="SGK:G"+grade+":CH"+roman+":WRITTEN";
   const route="../../hoc-theo-lop/lop-"+grade+"/chuong-"+roman.toLowerCase()+"/tu-luan/";
   const g={kind:"SGK · Toán "+grade,number:roman,title,route,items:[]};
-  check(raw?.grade===grade&&raw.chapter==="CH"+roman&&Array.isArray(raw.placements?.[collection]),"chapter "+collection);
+  check(raw?.status==="SGK_PUBLIC_BANK"&&raw.schema==="slm-thpt-shared-exercise-projection-v1"&&raw.grade===grade&&raw.chapter==="CH"+roman&&Object.keys(raw.placements||{}).length===1&&Array.isArray(raw.placements[collection]),"chapter "+collection);
   for(const p of raw.placements[collection]){
    const q=raw.items[p.item_id];
    check(p.role==="SGK_WRITTEN"&&p.collection===collection&&q?.item_id===p.item_id&&q.exercise_type==="WRITTEN"&&q.interaction?.auto_grade===false&&q.interaction.type==="SELF_COMPARE"&&q.content_version&&q.stem&&q.worked_solution&&q.rubric?.length,"non-public Written "+p.item_id);
    check(Number.isInteger(p.remediation_lesson)&&raw.lesson_numbers.includes(p.remediation_lesson),"lesson "+p.item_id);
-   const row=register({id:q.item_id,version:q.content_version,role:"written",model:false,origin:"sgk",href:route+"#"+q.item_id.toLowerCase(),title:"Bài "+p.remediation_lesson+" · Tự luận "+p.order,groupKey:"lesson:"+p.remediation_lesson,groupTitle:"Bài "+p.remediation_lesson,difficulty:q.difficulty});
+   const row=register({id:q.item_id,version:q.content_version,role:"written",model:false,origin:"sgk",href:route+"?pilotItem="+q.item_id+"#"+q.item_id.toLowerCase(),title:"Bài "+p.remediation_lesson+" · Tự luận "+p.order,groupKey:"sgk:"+p.skill_id,groupTitle:skillLabels[p.skill_id]||"Bài "+p.remediation_lesson,difficulty:q.difficulty});
    g.items.push(row);addTopic(topic,topicTitle,row);
   }
   check(g.items.length>0,"empty chapter");groups.push(g);
@@ -254,7 +255,7 @@ function projectLowerLibraryPilot(chapters,legacy,anchors) {
   if(!selectedTopics.has(x.topic_id))continue;
   check(x.exercise_kind==="anchor"||x.exercise_kind==="standard","legacy role "+x.exercise_id);
   check(x.problem_markdown&&x.rubric?.length&&x.problem_type_title,"legacy source "+x.exercise_id);
-  const row=register({id:x.exercise_id,version:legacy.schema_version,versionScope:"catalog",origin:"legacy",role:x.exercise_kind==="anchor"?"anchor":"written",model:x.exercise_kind==="anchor",href:"../../luyen-tap/tu-luan/?topic="+x.topic_id+"#"+x.exercise_id.toLowerCase(),title:x.title,groupKey:x.problem_type_id,groupTitle:x.problem_type_title,difficulty:x.level});
+  const row=register({id:x.exercise_id,version:legacy.schema_version,versionScope:"catalog",origin:"legacy",role:x.exercise_kind==="anchor"?"anchor":"written",model:x.exercise_kind==="anchor",href:"../../luyen-tap/tu-luan/?topic="+x.topic_id+"&pilotItem="+x.exercise_id+"#"+x.exercise_id.toLowerCase(),title:x.title,groupKey:x.problem_type_id,groupTitle:x.problem_type_title,difficulty:x.level});
   addTopic(x.topic_id.slice(2),selectedTopics.get(x.topic_id),row);
   for(const p of x.kntt_placements||[]){
    const ch=chapters.find(c=>c.grade===p.grade&&romans[p.chapter-1]===c.roman);
@@ -378,6 +379,12 @@ for(const page of ["luyen-tap/tu-luan/index.html","luyen-tap/bai-mau-tieu-bieu/i
  const p=path.join(main,page),html=fs.readFileSync(p,"utf8");
  assert(!html.includes('id="slm-r3-library-projection"'),"Duplicate THCS pilot projection "+page);
  fs.writeFileSync(p,html.replace("</body>",()=>'<script type="application/json" id="slm-r3-library-projection">'+JSON.stringify(lowerPilotProjection).replace(/</g,"\\u003c")+'</script></body>'),"utf8");
+}
+for(const g of lowerPilotProjection.groups.filter(g=>g.kind.startsWith("SGK"))){
+ const grade=g.kind.match(/\d+$/)[0],p=path.join(main,"hoc-theo-lop","lop-"+grade,"chuong-"+g.number.toLowerCase(),"tu-luan","index.html");
+ const html=fs.readFileSync(p,"utf8"),data={items:g.items};
+ assert(!html.includes('id="slm-r3-lower-chapter-projection"'),"Duplicate THCS chapter projection");
+ fs.writeFileSync(p,html.replace("</body>",()=>'<script type="application/json" id="slm-r3-lower-chapter-projection">'+JSON.stringify(data).replace(/</g,"\\u003c")+'</script></body>'),"utf8");
 }
 console.log("THCS C2 pilot navigation metadata: "+lowerPilotProjection.groups.length+" groups; no exercise bodies copied");
 
