@@ -202,3 +202,7 @@ body[data-slm-r3-thcs] .md-typeset[data-slm-r3-catalog] [data-written-exercise-l
 
 /* Retain the original THPT orbit illustration without restoring retired hero chrome. */
 body[data-slm-r3-shell] [data-slm-r3-home-illustration]{box-sizing:border-box;width:min(100%,540px);max-width:100%;margin:0 auto 18px}
+
+/* Progress/skill-map folds already have Material's disclosure chevron.
+   Remove only its redundant leading note icon; keep native summary behavior. */
+body[data-slm-r3-shell] .md-typeset .slm-r3-progress-fold>summary::before{content:none!important;display:none!important}
