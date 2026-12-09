@@ -110,7 +110,7 @@
    if(models){g.items.filter(q=>q.model).forEach(q=>add(g,q));return}
    if(!lowerPilot){add(g);return}
    const sets=new Map();
-   for(const q of g.items){if(!sets.has(q.groupKey))sets.set(q.groupKey,[]);sets.get(q.groupKey).push(q)}
+   for(const q of g.items){if(q.depth==="overview_pending_deep_solution")continue;if(!sets.has(q.groupKey))sets.set(q.groupKey,[]);sets.get(q.groupKey).push(q)}
    for(const items of sets.values())add(g,null,items);
   }
   for(const g of [...sgk].sort((a,b)=>Number(gradeOf(a))-Number(gradeOf(b))||order(a.number)-order(b.number)))renderGroup(g);
@@ -183,7 +183,7 @@
    const dialog=el("dialog","thpt-r4-practice-dialog"),bar=el("div","thpt-r4-modal-top"),head=el("div","thpt-r4-modal-heading"),h=el("h2","","Bài tự luận"),close=el("button","topic01-close","Đóng ×"),body=el("div","thpt-r4-modal-main");
    dialog.dataset.slmLowerItemModal=id;dialog.setAttribute("aria-label","Bài tự luận");
    close.type="button";close.dataset.thptModalClose="";close.setAttribute("aria-label","Đóng bài");
-   head.append(h);bar.append(head,close);dialog.append(bar,body);document.body.append(dialog);
+   h.textContent="Bài tự luận · "+(card.querySelector("h2")?.textContent.trim()||"");head.append(h);bar.append(head,close);dialog.append(bar,body);document.body.append(dialog);
    const trigger=el("button","thpt-r4-practice-open","Mở bài tự luận");trigger.type="button";card.before(trigger);
    const marker=document.createComment("canonical Written position");card.before(marker);
    card.dataset.slmLowerModalMounted="1";
