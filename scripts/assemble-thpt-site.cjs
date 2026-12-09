@@ -236,9 +236,12 @@ function lowerTopicFor(grade,chapter,lesson){
  const fail=msg=>{throw Error("THCS_LIBRARY_MAPPING "+msg)};
  if(grade<=8){
   const matches=chapter.lessons.filter(row=>{
-   const m=/^Bài (\d+)(?:[-–](\d+))?$/u.exec(row.lessons);
-   if(!m)fail("unrecognized lesson range "+row.lessons);
-   return lesson>=Number(m[1])&&lesson<=Number(m[2]||m[1]);
+   const ranges=row.lessons.replace(/^Bài /u,"").split(/,\s*/u);
+   return ranges.map(range=>{
+    const m=/^(\d+)(?:[-–](\d+))?$/u.exec(range);
+    if(!m)fail("unrecognized lesson range "+row.lessons);
+    return lesson>=Number(m[1])&&lesson<=Number(m[2]||m[1]);
+   }).some(Boolean);
   });
   if(matches.length!==1)fail("lesson "+grade+"/"+chapter.chapter+"/"+lesson);
   const primary=matches[0].roadmap.filter(x=>x.relation==="PRIMARY");
@@ -418,8 +421,13 @@ for(const page of ["thu-vien/tu-luan/index.html","thu-vien/bai-mau-tieu-bieu/ind
 
 // C3: derive the whole public library from the actual assembled Written
 // routes and their canonical source records. Read reviewed maps, not overlays.
+const lowerCanonicalAsset=p=>{
+ const data=file(p);
+ assert.equal(data,fs.readFileSync(path.join(root,"docs",p),"utf8"),"Published source bytes changed "+p);
+ return JSON.parse(data);
+};
 const lowerChapters=[6,7,8,9].flatMap(grade=>{
- const map=JSON.parse(file("assets/data/curriculum/kntt-grade"+grade+"-map.json"));
+ const map=lowerCanonicalAsset("assets/data/curriculum/kntt-grade"+grade+"-map.json");
  assert.equal(map.grade,grade);assert.equal(map.status,"reviewed");
  return map.chapters.map(chapter=>{
   const roman=lowerRomans[chapter.chapter-1],stem="prototypes/thcs/content-drafts/THCS_G"+grade+"_CH"+roman;
@@ -430,10 +438,18 @@ const lowerChapters=[6,7,8,9].flatMap(grade=>{
  });
 });
 const lowerLibraryProjection=projectLowerLibrary(lowerChapters,
- JSON.parse(file("assets/data/written-exercises/written-exercise-library-v1.json")),
- JSON.parse(file("assets/data/anchors/anchor-catalog-v1.json")),
+ lowerCanonicalAsset("assets/data/written-exercises/written-exercise-library-v1.json"),
+ lowerCanonicalAsset("assets/data/anchors/anchor-catalog-v1.json"),
  s=>crypto.createHash("sha256").update(s).digest("hex"),
  p=>fs.existsSync(path.join(main,p)));
+// CĐ25 original deep links and overview fragments are retained, including
+// the non-representative 011 deep source; do not require nonexistent overview.
+for(const q of lowerCanonicalAsset("assets/data/anchors/anchor-catalog-v1.json").anchors){
+ for(const uri of [q.source_uri,q.deep_dive_uri].filter(Boolean)){
+  const [route,hash]=uri.split("#"),html=file("kien-thuc/25-tong-hop-on-thi-10/"+route+"index.html");
+  if(hash)assert(html.includes('id="'+hash+'"')||html.includes('name="'+hash+'"'),"Missing CĐ25 fragment "+q.id);
+ }
+}
 for(const page of ["luyen-tap/tu-luan/index.html","luyen-tap/bai-mau-tieu-bieu/index.html"]){
  const p=path.join(main,page),html=fs.readFileSync(p,"utf8");
  assert(!html.includes('id="slm-r3-library-projection"'),"Duplicate THCS library projection "+page);

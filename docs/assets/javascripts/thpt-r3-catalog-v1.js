@@ -94,6 +94,7 @@
   }
   const add=(g,q,groupItems=null)=>{
    const a=el("a","thpt-r4-tile"),isTopic=g.kind==="Chuyên đề";
+   if(lowerPilot&&groupItems)a.dataset.slmLowerGroupCount=String(groupItems.length);
    const regular=g.items.filter(i=>!i.legacy),legacyCount=g.items.length-regular.length;
    // Written groups use their original group page, not the mixed-practice
    // modal of an arbitrary first record. The root ChVI still needs its hash.
@@ -137,15 +138,15 @@
    gradeRail.hidden=gradeGrid.hidden=mode!=="sgk";chapterSlot.hidden=(!models&&!lowerPilot)||mode!=="sgk";topicRail.hidden=topicGrid.hidden=mode!=="topic";
    for(const a of gradeGrid.children)a.hidden=a.dataset.slmWrittenGrade!==grade||((models||lowerPilot)&&chapter!=="all"&&a.dataset.slmLibraryChapter!==chapter);
    for(const a of topicGrid.children)a.hidden=a.dataset.slmLibraryTopic!==topic;
-   const count=[...(mode==="sgk"?gradeGrid:topicGrid).children].filter(a=>!a.hidden).length;
-   status.textContent=count?count+(models?" bài mẫu":" nhóm bài tự luận"):(models?"Chưa có bài mẫu được tuyển chọn trong mục này.":"Chưa có bài tự luận trong mục này.");
+   const visible=[...(mode==="sgk"?gradeGrid:topicGrid).children].filter(a=>!a.hidden),count=visible.length;
+   status.textContent=count?count+(models?" bài mẫu":" nhóm bài tự luận")+(lowerPilot&&!models?" · "+visible.reduce((n,a)=>n+Number(a.dataset.slmLowerGroupCount),0)+" bài":""):(models?"Chưa có bài mẫu được tuyển chọn trong mục này.":"Chưa có bài tự luận trong mục này.");
   }
   controls.append(pathRail,gradeRail,chapterSlot,topicRail);section.append(controls,status,gradeGrid,topicGrid);
   if(lowerPilot){
    // Default unified catalog; the original source views and explicit legacy
    // filters/hash URLs remain available without copying records.
    for(const n of [...article.children])if(n!==heading){n.dataset.slmLibraryLegacy="1";n.hidden=true}
-   const compatibility=el("a","","Tra cứu theo bộ lọc cũ");compatibility.href="?legacy=1";const oldLink=el("p","");oldLink.append(compatibility);
+   const compatibility=el("a","","Tra cứu theo bộ lọc cũ");compatibility.href="?legacy=1"+(requestedTopic?"&topic=CT"+requestedTopic:"");const oldLink=el("p","");oldLink.append(compatibility);
    heading.after(section);section.after(oldLink);mark();chapters();render();return;
   }
   const oldScreen=models?article.querySelector(":scope > .math-library-entry-grid"):article.querySelector(":scope > .thpt-r4-screen[data-thpt-r4]");
@@ -534,7 +535,7 @@
    const title=txt(a,"strong"),lesson=/^Bài (\d+)\s*[·.—]\s*(.+)$/u.exec(title);
    tile(a,txt(a,":scope > span"),lesson?"Bài "+lesson[1]:"",lesson?lesson[2]:title,lesson?"Kiến thức":txt(a,"small"),lesson?"Học":txt(a,"em").replace(/\s*→$/,"")||"Mở");
   }
- }else if(route==="thu-vien/tu-luan"||route==="thu-vien/bai-mau-tieu-bieu"){
+ }else if(!lower&&(route==="thu-vien/tu-luan"||route==="thu-vien/bai-mau-tieu-bieu")){
   const source=document.getElementById("slm-r3-library-projection");if(!source)return;
   mountLibraryCatalog(source,route.endsWith("bai-mau-tieu-bieu"));
  }else if(route==="thu-vien"){
