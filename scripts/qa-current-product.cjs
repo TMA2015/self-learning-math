@@ -6,6 +6,7 @@ const assert=require("node:assert/strict"),fs=require("node:fs"),cp=require("nod
 const root=path.resolve(__dirname,"..");
 const UI=new Set([
  "docs/assets/javascripts/class-learning-v1.js","docs/assets/javascripts/route-module-loader-v2.js",
+ "docs/assets/javascripts/floating-ai-tutor-v1.js",
  "docs/assets/javascripts/thpt-r3-catalog-v1.js","docs/assets/javascripts/thpt-topic01-release-tabs-v1.js",
  "docs/assets/stylesheets/thpt-r3-catalog-v1.css","hooks/topic_markdown_fixes.py",
  "scripts/assemble-thpt-site.cjs","scripts/build-thpt-shared-exercise-projection.py",
@@ -13,7 +14,7 @@ const UI=new Set([
 ]);
 const META=new Set(["AGENTS.md","governance/SLM_TECHNICAL_STANDARD.md","governance/SLM_TRANSITION.md","governance/SLM_PROJECT_INSTRUCTIONS.md","governance/SLM_CONTENT_STANDARD.md","governance/TOAN_THCS_MASTER_PLAN.md"]);
 const ACTIVE=new Set([".github/workflows/qa-pr.yml",".github/workflows/thpt-scoped-release-qa.yml",".github/workflows/deploy.yml"]);
-const QA=new Set(["scripts/qa-current-product.cjs","scripts/test-math-actions-isolation-r1.js","scripts/test-math-learner-nav-library-r2-browser.py","scripts/test-thpt-r4-preview-browser.js","scripts/test-sgk-ui-components.cjs",...ACTIVE]);
+const QA=new Set(["scripts/qa-current-product.cjs","scripts/test-math-actions-isolation-r1.js","scripts/test-math-learner-nav-library-r2-browser.py","scripts/test-thpt-r4-preview-browser.js","scripts/test-sgk-ui-components.cjs","scripts/test-floating-ai-tutor-v1.js",...ACTIVE]);
 const retiredWorkflow=p=>/^\.github\/workflows\/[^/]+\.ya?ml$/.test(p)&&!ACTIVE.has(p);
 function classify(rows){
  const seen=new Set();let ui=false,controls=false;
@@ -142,20 +143,28 @@ async function currentTutor(){
    await ctx.route("**/*",r=>{const u=new URL(r.request().url());if(u.origin==="http://127.0.0.1:8765")return r.continue();if(u.href.includes("/npm/mathjax@")&&u.pathname.includes("/es5/")){const f=path.resolve("node_modules/mathjax/es5",u.pathname.split("/es5/")[1]);if(fs.existsSync(f))return r.fulfill({path:f})}return r.abort()});
    const page=await ctx.newPage();
    const go=async r=>assert((await page.goto(base+r,{waitUntil:"domcontentloaded"}))?.ok(),r);
-   for(const route of ["thpt-preview/sgk/chuong-ii/bai-3/","thpt-preview/sgk/lop-11/chuong-i/bai-1/","thpt-preview/sgk/lop-12/chuong-i/bai-1/","thpt-preview/chuyen-de/cd07/kien-thuc/","kien-thuc/04-bieu-thuc-dai-so/","kien-thuc/04-bieu-thuc-dai-so/core/"]){
+   for(const route of ["hoc-theo-lop/lop-6/chuong-i/bai-3/","hoc-theo-lop/lop-7/chuong-ii/bai-5/","hoc-theo-lop/lop-8/chuong-i/luyen-tap/","hoc-theo-lop/lop-9/chuong-i/tu-luan/","thpt-preview/sgk/chuong-ii/bai-3/","thpt-preview/sgk/lop-11/chuong-i/bai-1/","thpt-preview/sgk/lop-12/chuong-i/bai-1/","thpt-preview/chuyen-de/cd07/kien-thuc/","kien-thuc/04-bieu-thuc-dai-so/","kien-thuc/04-bieu-thuc-dai-so/core/"]){
     await go(route);const ai=page.locator("[data-floating-ai]");await ai.locator(".floating-ai-launcher").click();
     assert.equal(await ai.count(),1);assert(await ai.locator(".floating-ai-panel").isVisible());
     assert.equal(await ai.locator(".floating-ai-chip").count(),4);
     await ai.locator(".floating-ai-close").click();
    }
    // The actual current modal, not an historical adapter's data attributes.
-   await go("thpt-preview/sgk/lop-12/chuong-i/luyen-tap/");
-   await page.locator("[data-slm-practice-tile] button").first().click();
-   const dialog=page.locator("dialog[open]"),ai=dialog.locator("[data-floating-ai]");
-   await ai.locator(".floating-ai-launcher").click();
-   assert(await ai.locator(".floating-ai-panel").isVisible(),"Public modal Tutor");
-   await ai.locator(".floating-ai-close").click();await page.keyboard.press("Escape");
-   for(const route of ["hoc-theo-lop/lop-6/chuong-i/tu-kiem-tra-chuong/","thpt-preview/sgk/chuong-i/tu-kiem-tra-chuong/","thpt-preview/sgk/lop-11/chuong-i/tu-kiem-tra-chuong/","thpt-preview/sgk/lop-12/chuong-i/tu-kiem-tra-chuong/","thpt-preview/chuyen-de/cd22/tu-kiem-tra/","kien-thuc/04-bieu-thuc-dai-so/tu-kiem-tra/"]){
+   for(const route of ["hoc-theo-lop/lop-6/chuong-i/luyen-tap/","thpt-preview/sgk/lop-12/chuong-i/luyen-tap/"]){
+    await go(route);await page.locator("[data-slm-practice-tile] button").first().click();
+    const dialog=page.locator("dialog[open]"),ai=dialog.locator("[data-floating-ai]");
+    await ai.locator(".floating-ai-launcher").click();
+    assert(await ai.locator(".floating-ai-panel").isVisible(),"Public modal Tutor");
+    if(route.startsWith("hoc-theo-lop/")){
+     const stem=dialog.locator("[data-slm-tutor-public-stem]");
+     await stem.waitFor();assert((await stem.innerText()).trim(),"Actual public question stem");
+     const expected=(await stem.textContent()).replace(/\s+/g," ").trim().slice(0,180);
+     assert((await ai.locator(".floating-ai-head small").innerText()).includes(expected),"Tutor must identify the active question stem");
+    }
+    await ai.locator(".floating-ai-close").click();await page.keyboard.press("Escape");
+    assert.equal(await page.locator("[data-floating-ai]").count(),1,"Return same Tutor to page");
+   }
+   for(const route of ["hoc-theo-lop/lop-6/chuong-i/tu-kiem-tra-chuong/","hoc-theo-lop/lop-7/chuong-i/tu-kiem-tra-chuong/","hoc-theo-lop/lop-8/chuong-i/tu-kiem-tra-chuong/","hoc-theo-lop/lop-9/chuong-i/tu-kiem-tra-chuong/","thpt-preview/sgk/chuong-i/tu-kiem-tra-chuong/","thpt-preview/sgk/lop-11/chuong-i/tu-kiem-tra-chuong/","thpt-preview/sgk/lop-12/chuong-i/tu-kiem-tra-chuong/","thpt-preview/chuyen-de/cd22/tu-kiem-tra/","kien-thuc/04-bieu-thuc-dai-so/tu-kiem-tra/"]){
     await go(route);await page.waitForLoadState("load");
     assert.equal(await page.locator("[data-floating-ai]").count(),0,"Protected route Tutor "+route);
    }
