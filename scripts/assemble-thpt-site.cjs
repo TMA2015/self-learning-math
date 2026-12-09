@@ -169,7 +169,7 @@ function projectLibraryGroup(html,raw,route,kind,number,title,refs,roles) {
  for(const m of html.matchAll(/<section\b[^>]*class="thpt-r4-written-card"[^>]*>/g)){
   const tag=m[0],id=tag.match(/data-thpt-written-canonical="([^"]+)"/)?.[1],hash=tag.match(/ id="([^"]+)"/)?.[1],role=tag.match(/data-thpt-kind="([^"]+)"/)?.[1];
   if(!id||!hash||cards.has(id))fail("invalid legacy identity");
-  const heading=html.slice(m.index+tag.length).match(/^\s*<h2[^>]*>([\s\S]*?)<\/h2>/)?.[1]?.replace(/<[^>]*>/g,"").trim();
+  const heading=html.slice(m.index+tag.length).split("</section>",1)[0].match(/<h2[^>]*>([\s\S]*?)<\/h2>/)?.[1]?.replace(/<[^>]*>/g,"").trim();
   cards.set(id,{hash,role,title:heading});
  }
  const result=[],seen=new Set(),base="../../"+route+"/";
@@ -295,7 +295,7 @@ for(const t of progressData.topic)consumeWritten("chuyen-de/"+t.key.toLowerCase(
 // Selection follows explicit public source role or existing selected demo, not
 // ID suffix or difficulty. A shared model keeps one identity across paths.
 const libraryModels=new Set(libraryGroups.flatMap(g=>g.items.filter(q=>q.role==="anchor"||q.role==="legacy_example").map(q=>q.id)));
-for(const g of libraryGroups)for(const q of g.items)q.model=libraryModels.has(q.id);
+for(const g of libraryGroups)for(const q of g.items){q.model=libraryModels.has(q.id);if(q.model&&q.role==="written")q.role="anchor";}
 const eligible=new Set(libraryGroups.flatMap(g=>g.items.filter(q=>!q.legacy).map(q=>q.id)));
 assert([...eligible].every(id=>libraryRefs.has(id)&&libraryRoles.get(id)!=="protected"),"Library source/END boundary");
 assert([...libraryRefs.keys()].every(id=>eligible.has(id)||libraryRoles.get(id)==="protected"),"Missing canonical Written coverage");

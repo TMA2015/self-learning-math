@@ -189,7 +189,7 @@ async function submit(page,card,item){
   for(const lower of [true,false]){
    await go(lower?"luyen-tap/tu-luan/":"thpt-preview/thu-vien/tu-luan/");
    const rail=p.locator("[data-slm-written-grade-rail]");await rail.waitFor();
-   const grades=lower?[6,7,8,9]:[10,11,12],counts=lower?[9,10,10,10]:[9,9,6];
+   const grades=lower?[6,7,8,9]:[10,11,12],counts=lower?[9,10,10,10]:[10,11,8];
    const all=p.locator("[data-slm-written-grade]");assert.equal(await all.count(),counts.reduce((a,b)=>a+b,0));
    assert.deepEqual(await rail.locator("button").allTextContents(),grades.map(g=>"Lớp "+g));
    assert.equal(await p.locator("article.md-typeset > p > strong").evaluateAll(ns=>ns.filter(n=>n.textContent.trim()==="Cách làm:").length),0);
@@ -203,6 +203,63 @@ async function submit(page,card,item){
    const first=p.locator("[data-slm-written-grade]:visible").first();const target=await first.evaluate(a=>a.href);
    assert((await p.request.get(target)).ok(),"Written destination unavailable "+target);
   }
+  // New library catalog consumes the exact derived source inventory on both pages.
+  for(const models of [false,true]){
+   const route="thpt-preview/thu-vien/"+(models?"bai-mau-tieu-bieu/":"tu-luan/");
+   await go(route);
+   const catalog=p.locator("[data-slm-library-catalog]");await catalog.waitFor();
+   const {groups}=await p.locator("#slm-r3-library-projection").evaluate(n=>JSON.parse(n.textContent));
+   const items=groups.flatMap(g=>g.items),sgk=groups.filter(g=>g.kind.startsWith("SGK")),topics=groups.filter(g=>g.kind==="Chuyên đề");
+   assert.equal(sgk.length,29);assert.equal(topics.length,22);
+   assert.equal(new Set(items.filter(q=>!q.legacy).map(q=>q.id)).size,323);
+   assert.equal(new Set(items.filter(q=>q.model).map(q=>q.id)).size,70);
+   assert(!items.some(q=>/^THPT-G12-CHI-END-W0[12]$/.test(q.id)||/tu-kiem-tra|readiness|rd1/i.test(q.href)));
+   const rail=catalog.locator("[data-slm-library-topic-rail]"),pathRail=catalog.locator("[data-slm-library-path-rail]");
+   const count=gs=>models?gs.reduce((n,g)=>n+g.items.filter(q=>q.model).length,0):gs.length;
+   for(const theme of ["default","slate"]){
+    await scheme(theme);await pathRail.getByRole("button",{name:"SGK",exact:true}).click();
+    for(const grade of [10,11,12]){
+     await catalog.getByRole("button",{name:"Lớp "+grade,exact:true}).click();
+     const selected=sgk.filter(g=>g.kind==="SGK · Toán "+grade);
+     assert.equal(await catalog.locator("[data-slm-written-grade]:visible").count(),count(selected));await fit();
+     if(models)for(const ch of [...new Set(selected.map(g=>g.number))]){
+      await catalog.locator("[data-slm-library-chapter-rail] button[data-value='"+ch+"']").click();
+      assert.equal(await catalog.locator("[data-slm-written-grade]:visible").count(),count(selected.filter(g=>g.number===ch)));
+     }
+    }
+    await pathRail.getByRole("button",{name:"Chuyên đề",exact:true}).click();assert(await catalog.locator("[data-slm-written-grade-rail]").isHidden());
+    assert.equal(await rail.locator("button").count(),22);
+    await rail.getByRole("button",{name:"CĐ01",exact:true}).focus();await p.keyboard.press("End");
+    assert.equal(await rail.getByRole("button",{name:"CĐ22",exact:true}).getAttribute("aria-pressed"),"true");
+    for(const g of topics){
+     await rail.getByRole("button",{name:"CĐ"+g.number,exact:true}).click();
+     assert.equal(await catalog.locator("[data-slm-written-topic-grid] a:visible").count(),count([g]));
+     await fit();
+    }
+    await rail.getByRole("button",{name:"CĐ12",exact:true}).click();
+    await p.screenshot({path:visualDir+"/library-"+(models?"models":"written")+"-"+engine+"-"+width+"-"+theme+".png"});
+    await visualSample(models?"library-models":"library-written",catalog,theme);
+   }
+   if(models){
+    const id="THPT-G10-CHIII-W06-ANCHOR",link=catalog.locator("[data-slm-library-item='"+id+"']:visible");
+    assert.equal(await link.count(),1);
+    const before=await receipts(p);await link.click();
+    const modal=p.locator("dialog[open]");await modal.waitFor();
+    assert.equal(await modal.locator("[data-thpt-canonical-item='"+id+"']").count(),1);
+    const details=modal.locator("details").first();if(await details.count())await details.locator("summary").click();
+    assert.equal(await receipts(p),before);await p.keyboard.press("Escape");assert(await modal.isHidden());
+   }else{
+    await pathRail.getByRole("button",{name:"SGK",exact:true}).click();
+    await catalog.getByRole("button",{name:"Lớp 10",exact:true}).click();
+    await catalog.locator("[data-slm-library-chapter=VI]").click();
+    const original=p.locator("#hpt-g10-chvi-wri-15-01");await original.waitFor();
+    assert.equal(await p.locator("[data-thpt-written-canonical]").count(),10);
+    for(const id of ["tu-luan-thuong-demo","bai-mo-neo-demo"]){
+     await p.goto(base+route+"#"+id,{waitUntil:"domcontentloaded"});await p.locator("#"+id).waitFor();
+    }
+   }
+  }
+  console.log("PASS library projection/filter, public Golden model link, legacy Written targets",engine,width);
   // Eight destinations + a separate programme selector, with no 25-list.
   await go("luyen-tap/tu-luan/");const launch=p.locator("[data-roadmap-topic-launcher]");await launch.click();
   const dialog=p.locator("[data-roadmap-topic-dialog]");await dialog.waitFor();

@@ -206,3 +206,11 @@ body[data-slm-r3-shell] [data-slm-r3-home-illustration]{box-sizing:border-box;wi
 /* Progress/skill-map folds already have Material's disclosure chevron.
    Remove only its redundant leading note icon; keep native summary behavior. */
 body[data-slm-r3-shell] .md-typeset .slm-r3-progress-fold>summary::before{content:none!important;display:none!important}
+
+/* Shared library path, grade, chapter and topic rails. */
+body[data-slm-r3-shell] .slm-library-catalog{min-width:0;max-width:100%}
+body[data-slm-r3-shell] .slm-library-scroll{position:relative;overflow-x:auto;max-width:100%;min-width:0;scrollbar-width:thin}
+body[data-slm-r3-shell] .slm-library-scroll button{flex:0 0 auto;white-space:nowrap}
+body[data-slm-r3-shell] .slm-library-scroll button:focus-visible{outline:2px solid var(--r3-focus);outline-offset:-2px}
+body[data-slm-r3-shell] :is(.slm-library-catalog .thpt-r4-grid,[data-slm-library-legacy])[hidden]{display:none!important}
+body[data-slm-r3-shell] .slm-library-status{font-size:14px;color:var(--r3-muted)}
