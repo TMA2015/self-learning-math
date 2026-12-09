@@ -113,7 +113,9 @@
    if(!models)window.addEventListener("hashchange",syncLegacy);syncLegacy();
   }
   const oldHeading=models?article.querySelector("#bai-tieu-bieu-trong-thu-vien"):null;
-  (oldHeading||heading).after(section);mark();cleanWrittenOpening(section);chapters();render();
+  // Clean the original opening before inserting the new catalog immediately after h1.
+  cleanWrittenOpening(oldScreen||oldHeading||null);
+  (oldHeading||heading).after(section);mark();chapters();render();
  }
  // SGK THCS only: adapt the existing error headings to the Golden disclosure
  // contract. Move original DOM nodes, not re-rendered math or rewritten text.

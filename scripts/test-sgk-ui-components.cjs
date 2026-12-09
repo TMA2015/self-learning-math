@@ -192,7 +192,7 @@ async function submit(page,card,item){
    const grades=lower?[6,7,8,9]:[10,11,12],counts=lower?[9,10,10,10]:[10,11,8];
    const all=p.locator("[data-slm-written-grade]");assert.equal(await all.count(),counts.reduce((a,b)=>a+b,0));
    assert.deepEqual(await rail.locator("button").allTextContents(),grades.map(g=>"Lớp "+g));
-   assert.equal(await p.locator("article.md-typeset > p > strong").evaluateAll(ns=>ns.filter(n=>n.textContent.trim()==="Cách làm:").length),0);
+   assert.equal(await p.locator("article.md-typeset > p > strong").evaluateAll(ns=>ns.filter(n=>n.textContent.trim()==="Cách làm:").length),0,"Obsolete Written opening on "+p.url());
    if(lower)assert.equal(await p.locator("article.md-typeset > h2").evaluateAll(ns=>ns.filter(n=>n.textContent.trim()==="Theo SGK KNTT").length),0);
    else assert.equal(await p.locator("[data-slm-written-topic-grid] a").count(),22,"Topic Written links must survive");
    for(const theme of ["default","slate"]){await scheme(theme);for(let i=0;i<grades.length;i++){
@@ -241,13 +241,27 @@ async function submit(page,card,item){
     await visualSample(models?"library-models":"library-written",catalog,theme);
    }
    if(models){
-    const id="THPT-G10-CHIII-W06-ANCHOR",link=catalog.locator("[data-slm-library-item='"+id+"']:visible");
-    assert.equal(await link.count(),1);
-    const before=await receipts(p);await link.click();
-    const modal=p.locator("dialog[open]");await modal.waitFor();
-    assert.equal(await modal.locator("[data-thpt-canonical-item='"+id+"']").count(),1);
-    const details=modal.locator("details").first();if(await details.count())await details.locator("summary").click();
-    assert.equal(await receipts(p),before);await p.keyboard.press("Escape");assert(await modal.isHidden());
+    for(const [chapter,topic,id] of [["I","01","THPT-G10-CHI-W02-ANCHOR"],["III","12","THPT-G10-CHIII-W06-ANCHOR"]]){
+     await go(route);await catalog.waitFor();
+     await catalog.locator("[data-slm-library-chapter-rail] button[data-value='"+chapter+"']").click();
+     const link=catalog.locator("[data-slm-library-item='"+id+"']:visible");
+     assert.equal(await link.count(),1,"SGK representative "+id);
+     const before=await receipts(p);await link.click();
+     const original=p.locator("[data-thpt-written-canonical='"+id+"']");await original.waitFor();
+     assert.equal(await original.count(),1);
+     const solution=original.locator("details").last();assert(!await solution.evaluate(n=>n.open));
+     await solution.locator("summary").click();assert(await solution.evaluate(n=>n.open));
+     assert.equal(await receipts(p),before);
+     await go(route);await catalog.waitFor();
+     await pathRail.getByRole("button",{name:"Chuyên đề",exact:true}).click();
+     await rail.getByRole("button",{name:"CĐ"+topic,exact:true}).click();
+     const topicLink=catalog.locator("[data-slm-library-item='"+id+"']:visible");assert.equal(await topicLink.count(),1,"Topic representative "+id);
+     await topicLink.click();
+     const modal=p.locator("dialog[open]");await modal.waitFor();
+     assert.equal(await modal.locator("[data-thpt-canonical-item='"+id+"']").count(),1);
+     const details=modal.locator("details").first();if(await details.count())await details.locator("summary").click();
+     assert.equal(await receipts(p),before);await p.keyboard.press("Escape");await modal.waitFor({state:"hidden"});
+    }
    }else{
     await pathRail.getByRole("button",{name:"SGK",exact:true}).click();
     await catalog.getByRole("button",{name:"Lớp 10",exact:true}).click();
