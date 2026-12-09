@@ -515,7 +515,7 @@ async function thcsUi(browser,engine){
   await page.locator('[data-thpt-final]').click();
   assert((await page.locator('[data-thpt-readiness] [data-thpt-feedback]').textContent()).includes("1 / 2"),"Readiness final grade incorrect");
   assert(await page.locator('[data-thpt-readiness] [data-thpt-solution]').isVisible(),"Readiness did not reveal after submit");
-  await ready(page,"thu-vien/tu-luan/");
+  await ready(page,"thu-vien/tu-luan/#bai-mo-neo-demo");
   await page.locator('#thpt-written-search').fill("diện tích");
   assert(await page.locator("#bai-mo-neo-demo").isVisible(),"Written anchor filter missing");
   assert(await page.locator("#tu-luan-thuong-demo").isHidden(),"Written filter not applied");

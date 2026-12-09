@@ -10,6 +10,14 @@ const routeSource=ui.match(/const isReadingPage = \(\) => \{[\s\S]*?\n  \};/)?.[
 ok(routeSource,"route function remains independently testable");
 const mayMount = pathname => require("vm").runInNewContext(routeSource+"\nisReadingPage();",{location:{pathname}});
 for(const pathname of [
+  "/self-learning-math/hoc-theo-lop/",
+  "/self-learning-math/hoc-theo-lop/lop-6/chuong-i/",
+  "/self-learning-math/hoc-theo-lop/lop-6/chuong-i/bai-3/",
+  "/hoc-theo-lop/lop-7/chuong-ii/bai-5/index.html",
+  "/roadmap-toan-thcs/hoc-theo-lop/lop-8/chuong-vi/luyen-tap/",
+  "/self-learning-math/hoc-theo-lop/lop-9/chuong-i/tu-luan/",
+  "/self-learning-math/luyen-tap/tu-luan/",
+  "/self-learning-math/luyen-tap/bai-mau-tieu-bieu/",
   "/roadmap-toan-thcs/kien-thuc/04-bieu-thuc-dai-so/",
   "/roadmap-toan-thcs/kien-thuc/04-bieu-thuc-dai-so/bai-tap/",
   "/roadmap-toan-thcs/kien-thuc/04-bieu-thuc-dai-so/core/",
@@ -41,6 +49,13 @@ for(const pathname of [
   "/self-learning-math/thpt-preview/chuyen-de/ham-so/kien-thuc/"
 ])ok(mayMount(pathname),"reading route needs contextual Tutor: "+pathname);
 for(const pathname of [
+  "/self-learning-math/hoc-theo-lop/lop-6/chuong-i/tu-kiem-tra-chuong/",
+  "/hoc-theo-lop/lop-7/chuong-ii/tu-kiem-tra-chuong/index.html",
+  "/hoc-theo-lop/lop-8/chuong-vi/tu-kiem-tra-chuong",
+  "/hoc-theo-lop/lop-9/chuong-i/tu-kiem-tra-chuong/",
+  "/hoc-theo-lop/lop-6/chuong-i/bai-3/readiness/",
+  "/hoc-theo-lop/lop-6/chuong-i/unknown/",
+  "/thpt-preview/sgk/chuong-i/tu-kiem-tra-chuong",
   "/roadmap-toan-thcs/kien-thuc/04-bieu-thuc-dai-so/tu-kiem-tra/",
   "/roadmap-toan-thcs/kien-thuc/02-so-va-phep-tinh/tu-kiem-tra-tu-luan/",
   "/roadmap-toan-thcs/kien-thuc/25-tong-hop-on-thi-10/tu-danh-gia-ky-nang-thi/",
@@ -63,7 +78,7 @@ ok(ui.includes("tutor-girl-awake.webp")&&ui.includes("floating-ai-head-face"),"a
 ok(ui.includes("Giải thích dễ hơn")&&ui.includes("Cho ví dụ khác")&&ui.includes("Vì sao lại đúng?")&&ui.includes("Em cần nhớ gì?"),"four reading quick actions");
 ok(ui.includes('provider: "gemini"')&&ui.includes("RoadmapRichMath"),"real Gemini through existing validated tutor and math renderer");
 ok(ui.includes("maxLength = 500")&&ui.includes("Không nhập thông tin cá nhân"),"bounded free question and privacy cue");
-ok(ui.includes("const thptGrade = () =>") && ui.includes("thptGrade() : null,"),
+ok(ui.includes("const thptGrade = () =>") && ui.includes("thptGrade() : null)")&&ui.includes("lowerSgk() ? Number(lowerSgk()[1])"),
   "G11/G12 Tutor context must be grade-specific without changing THCS");
 ok(prompt.includes('activity === "learning"')&&prompt.includes("NGỮ CẢNH ĐỌC BÀI HỌC"),"provider distinguishes learning from exercise");
 ok(mk.includes("floating-ai-tutor-v1.js"),"global script registered");
@@ -72,5 +87,6 @@ ok(ui.includes("THPT-SGK-KNTT")&&ui.includes("THPT-TOPIC-KNTT")&&ui.includes("ac
 ok(prompt.includes('String(context.current_layer || "").startsWith("THPT-")'),
   "Gemini system prompt must distinguish THPT from THCS without changing THCS teaching");
 
+ok(ui.includes("[data-slm-tutor-public-stem]")&&ui.includes("nodes.map(n=>clean(n.innerText))"),"new THCS uses public modal stem and visible active pane only");
 ok(!ui.includes("innerHTML = response")&&!ui.includes("insertAdjacentHTML"),"AI response not injected as HTML");
 console.log("PASS: Gemini on public SGK/Topic/THCS Core, Practice, Written, Anchor and Golden modals; not on Q16.");

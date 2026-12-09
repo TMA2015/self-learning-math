@@ -424,7 +424,7 @@ const bankPracticeCard=(card,item,state,rerender,placement=null,reviewExtras=[])
  // END has a separate renderer and never enters this method.
  const sharedSkin=sgkActive()&&item.exercise_type==="INTERACTIVE"&&document.body.hasAttribute("data-slm-r3-shell");
  if(sharedSkin)card.dataset.slmPublicFormative="1";
- const stem=el("div");if(item.exercise_type==="WRITTEN")stem.dataset.cd01WrittenStem="1";
+ const stem=el("div");stem.dataset.slmTutorPublicStem="1";if(item.exercise_type==="WRITTEN")stem.dataset.cd01WrittenStem="1";
  if(sgkActive()&&sgkRoute.supplement)stem.dataset.sgkSupplementStem="1";
  if(bankTopic==="CD01"&&item.exercise_type==="INTERACTIVE")stem.dataset.cd01ExerciseStem="1";
  card.append(bankRich(stem,item.exercise_type==="WRITTEN"?writtenLayout(item.stem):bankTopic==="CD01"?writtenLayout(item.stem,false,true):item.stem));

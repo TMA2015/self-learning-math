@@ -24,7 +24,7 @@ const thcsTopicBefore=fs.readFileSync(path.join(main,"kien-thuc/index.html"));
 fs.cpSync(source,target,{recursive:true,force:true});
 // R3 first paint: native markup and versioned assets.
 const crypto=require("node:crypto");
-const r3Assets=["assets/javascripts/sticky-nav-v1.js","assets/stylesheets/site-design-system.css"];
+const r3Assets=["assets/javascripts/sticky-nav-v1.js","assets/stylesheets/site-design-system.css","assets/javascripts/floating-ai-tutor-v1.js"];
 const r3Versions=r3Assets.map(p=>crypto.createHash("sha256").update(fs.readFileSync(path.join(main,p))).digest("hex").slice(0,16));
 let r3Pages=0,r3Standalone=0,r3LowerPages=0;
 function applyR3(dir,lower=false,accept=()=>true){
@@ -52,7 +52,7 @@ function applyR3(dir,lower=false,accept=()=>true){
   output=output.replace("</head>",'<link rel="stylesheet" href="'+rel+'/'+assets[0]+'?v='+version(assets[0])+'"></head>');
   output=output.replace("</body>",'<script defer src="'+rel+'/'+assets[1]+'?v='+version(assets[1])+'"></script></body>');
   for(let i=0;i<r3Assets.length;i++){
-   const asset=r3Assets[i],attr=i===0?"src":"href";
+   const asset=r3Assets[i],attr=asset.endsWith(".js")?"src":"href";
    const rx=new RegExp('('+attr+'="[^"]*'+asset.replaceAll(".","\\.")+')"' ,"g");
    assert.equal([...output.matchAll(rx)].length,1,"Missing or duplicate R3 asset: "+p+" "+asset);
    output=output.replace(rx,(_,prefix)=>prefix+'?v='+r3Versions[i]+'"');
@@ -147,6 +147,82 @@ for(const route of bankRoutes){
 console.log("PASS bank asset cache version: "+bankRoutes.length+" routes");
 // R3 written index is a read-only navigation projection of actual assembled
 // consumers. No copy of exercise bodies, answers, keys or canonical IDs.
+// Library navigation metadata derived from the existing public routes and signed
+// reference bank; no duplicate exercise body or assessment payload.
+function sourceRoleIndex(sources) {
+ const roles=new Map();
+ const walk=o=>{
+  if(!o||typeof o!=="object")return;
+  if(typeof o.item_id==="string"&&(o.stem||o.prompt)){
+   if(/^CLIENT_SELF_CHECK|SELF_CHECK|RD1/.test(o.role||"")||/SELF_CHECK|RD1/.test(o.placement||""))roles.set(o.item_id,"protected");
+   else if((o.anchor_tag===true||o.role==="ANCHOR_TAG")&&roles.get(o.item_id)!=="protected")roles.set(o.item_id,"anchor");
+   return;
+  }
+  Object.values(o).forEach(walk);
+ };
+ sources.forEach(walk);return roles;
+}
+function projectLibraryGroup(html,raw,route,kind,number,title,refs,roles) {
+ const fail=m=>{throw Error("THPT library "+route+": "+m)};
+ const legacyRoute=route.startsWith("thu-vien/tu-luan"),topic=kind==="Chuyên đề";
+ const cards=new Map();
+ for(const m of html.matchAll(/<section\b[^>]*class="thpt-r4-written-card"[^>]*>/g)){
+  const tag=m[0],id=tag.match(/data-thpt-written-canonical="([^"]+)"/)?.[1],hash=tag.match(/ id="([^"]+)"/)?.[1],role=tag.match(/data-thpt-kind="([^"]+)"/)?.[1];
+  if(!id||!hash||cards.has(id))fail("invalid legacy identity");
+  const heading=html.slice(m.index+tag.length).split("</section>",1)[0].match(/<h2[^>]*>([\s\S]*?)<\/h2>/)?.[1]?.replace(/<[^>]*>/g,"").trim();
+  cards.set(id,{hash,role,title:heading});
+ }
+ const result=[],seen=new Set(),base="../../"+route+"/";
+ const add=(q,p)=>{
+  if(!q||q.exercise_type!=="WRITTEN"||seen.has(q.item_id))return;
+  seen.add(q.item_id);
+  if(roles.get(q.item_id)==="protected")return;
+  const ref=refs.get(q.item_id);
+  if(!ref||ref.content_version!==q.content_version||q.auto_grade!==false||!q.stem||!q.worked_solution)fail("source/version mismatch "+q.item_id);
+  const card=cards.get(q.item_id);
+  if(legacyRoute&&!card)fail("missing legacy target "+q.item_id);
+  const anchor=card?.role==="anchor"||roles.get(q.item_id)==="anchor";
+  // G12 supplementary Written groups retain their native public practice
+  // destination. Their existing practice controllers do not consume ?item.
+  // A selected example must still resolve to an individual record (gate below).
+  const groupTarget=route==="sgk/lop-12/bo-sung/luyen-tap-trai-nghiem"||route==="sgk/lop-12/on-tap-cuoi-nam/luyen-tap";
+  const href=card?base+"#"+card.hash:route.startsWith("sgk/lop-11/bo-sung/")?base+"#"+q.item_id.toLowerCase().replace(/[^a-z0-9-]/g,"-"):groupTarget?base:base+"?item="+encodeURIComponent(q.item_id);
+  result.push({id:q.item_id,version:q.content_version,role:anchor?"anchor":"written",href,title:card?.title||(p?.group_title||title)+" · Bài tự luận "+(p?.order||q.order||result.length+1)});
+ };
+ for(const [key,ps] of Object.entries(raw.placements||{})){
+  if(!(topic?key.endsWith(":PRACTICE"):key.endsWith(":WRITTEN")))continue;
+  for(const p of ps)add(raw.items[p.item_id],p);
+ }
+ if(!topic)for(const q of Object.values(raw.written_records||{})){
+  if(q.collection?.endsWith(":WRITTEN")&&!/SELF_CHECK|RD1|END/.test(q.collection))add(q,null);
+ }
+ if(route==="thu-vien/tu-luan"){
+  const demos=[["HPT-WRI-DEMO-01","tu-luan-thuong-demo"],["HPT-WRI-DEMO-ANCHOR-01","bai-mo-neo-demo"]];
+  for(const [id,hash] of demos){
+   const card=cards.get(id);
+   if(!card||card.hash!==hash||refs.has(id))fail("legacy demo boundary "+id);
+   result.push({id,version:null,role:"legacy_example",href:base+"#"+hash,title:card.title||id,legacy:true});
+  }
+ }
+ if(!result.length)fail("empty group");
+ return {route:base,kind,number,title,items:result};
+}
+
+const libraryRefs=new Map(JSON.parse(fs.readFileSync(path.join(root,"prototypes/thpt/shared-items/exercise-bank/written-references.json"),"utf8")).map(q=>[q.item_id,q]));
+const librarySourcePaths=[...new Set([...libraryRefs.values()].map(q=>q.existing_library_projection?.path).filter(p=>/^docs\/assets\/data\/thpt-.*-public-r\d+\.json$/.test(p||"")))];
+const libraryRoles=sourceRoleIndex(librarySourcePaths.map(p=>JSON.parse(fs.readFileSync(path.join(root,p),"utf8"))));
+const libraryGroups=[];
+const librarySeen=new Set();
+function addLibraryGroup(route,kind,number,title){
+ const html=fs.readFileSync(path.join(target,route,"index.html"),"utf8"),raw=publicPayload(html);
+ if(!raw)throw Error("Library missing public source "+route);
+ const group=projectLibraryGroup(html,raw,route,kind,number,title,libraryRefs,libraryRoles);
+ const namespace=kind==="Chuyên đề"?route.split("/")[1]:kind;
+ group.items=group.items.filter(q=>{
+  const key=namespace+":"+q.id;if(librarySeen.has(key))return false;librarySeen.add(key);return true;
+ });
+ if(group.items.length)libraryGroups.push(group);
+}
 const writtenIndex=[];
 const seenWritten=new Set();
 const progressHtml=fs.readFileSync(path.join(target,"tien-do/index.html"),"utf8");
@@ -199,6 +275,7 @@ const consumeWritten=(route,kind,number,title)=>{
  const fresh=[...ids].filter(id=>!seenWritten.has(namespace+":"+id));
  if(!fresh.length)return;
  fresh.forEach(id=>seenWritten.add(namespace+":"+id));writtenIndex.push({route:"../../"+route+"/",kind,number,title,count:fresh.length});
+ addLibraryGroup(route,kind,number,title);
 };
 for(const entry of fs.readdirSync(path.join(target,"thu-vien"),{withFileTypes:true}).filter(e=>e.isDirectory()&&e.name.startsWith("tu-luan-")).sort((a,b)=>a.name.localeCompare(b.name))){
  const route="thu-vien/"+entry.name,html=fs.readFileSync(path.join(target,route,"index.html"),"utf8"),raw=publicPayload(html);if(!raw?.grade)continue;
@@ -209,7 +286,30 @@ for(const g of progressData.sgk)for(const ch of g.chapters.filter(c=>/^CH[IVX]+$
  const route="sgk/"+(g.grade===10?"":"lop-"+g.grade+"/")+"chuong-"+ch.key.slice(2).toLowerCase()+"/luyen-tap";
  if(fs.existsSync(path.join(target,route,"index.html")))consumeWritten(route,"SGK · Toán "+g.grade,ch.key.slice(2),ch.title);
 }
+// Root ChVI and supplementary practice were absent from the old navigation
+// index; add them to the derived catalog without moving legacy URLs or bodies.
+addLibraryGroup("thu-vien/tu-luan","SGK · Toán 10","VI","Chương VI");
+for(const [route,grade,number,title] of [
+ ["sgk/lop-11/bo-sung/luyen-tap-trai-nghiem",11,"EXP","Hoạt động thực hành và trải nghiệm"],
+ ["sgk/lop-11/bo-sung/luyen-tap-on-tap-cuoi-nam",11,"YEAR","Ôn tập cuối năm"],
+ ["sgk/lop-12/bo-sung/luyen-tap-trai-nghiem",12,"EXP","Hoạt động thực hành và trải nghiệm"],
+ ["sgk/lop-12/on-tap-cuoi-nam/luyen-tap",12,"YEAR","Ôn tập cuối năm"]
+])addLibraryGroup(route,"SGK · Toán "+grade,number,title);
 for(const t of progressData.topic)consumeWritten("chuyen-de/"+t.key.toLowerCase()+"/luyen-tap","Chuyên đề",t.key.slice(2),t.title);
+// Selection follows explicit public source role or existing selected demo, not
+// ID suffix or difficulty. A shared model keeps one identity across paths.
+const libraryModels=new Set(libraryGroups.flatMap(g=>g.items.filter(q=>q.role==="anchor"||q.role==="legacy_example").map(q=>q.id)));
+for(const g of libraryGroups)for(const q of g.items){q.model=libraryModels.has(q.id);if(q.model&&q.role==="written")q.role="anchor";assert(!q.model||q.href!==g.route,"Selected example must resolve to its own public record "+q.id);}
+const eligible=new Set(libraryGroups.flatMap(g=>g.items.filter(q=>!q.legacy).map(q=>q.id)));
+assert([...eligible].every(id=>libraryRefs.has(id)&&libraryRoles.get(id)!=="protected"),"Library source/END boundary");
+assert([...libraryRefs.keys()].every(id=>eligible.has(id)||libraryRoles.get(id)==="protected"),"Missing canonical Written coverage");
+const libraryProjection=JSON.stringify({groups:libraryGroups}).replace(/</g,"\\u003c");
+for(const page of ["thu-vien/tu-luan/index.html","thu-vien/bai-mau-tieu-bieu/index.html"]){
+ const p=path.join(target,page),html=fs.readFileSync(p,"utf8");
+ assert(!html.includes('id="slm-r3-library-projection"'),"Duplicate library projection "+page);
+ fs.writeFileSync(p,html.replace("</body>",'<script type="application/json" id="slm-r3-library-projection">'+libraryProjection+'</script></body>'),"utf8");
+}
+console.log("PASS THPT library metadata: "+libraryGroups.length+" groups, "+eligible.size+" canonical Written, "+libraryModels.size+" selected examples");
 assert(writtenIndex.length>=22&&writtenIndex.every(r=>r.count>0),"Written navigation inventory");
 // Existing canonical Written index also supplies exact G10/G11 chapter-level
 // library destinations/counts to the approved Practice tile; no exercise content copied.
@@ -266,7 +366,7 @@ function versionThcsNavigation(dir){
   let html=fs.readFileSync(p,"utf8");if(!html.includes("md-header__inner")||html.includes('data-slm-r3-shell="1"'))continue;
   const original=html;
   for(let i=0;i<r3Assets.length;i++){
-   const asset=r3Assets[i],attr=i===0?"src":"href";
+   const asset=r3Assets[i],attr=asset.endsWith(".js")?"src":"href";
    const rx=new RegExp('('+attr+'="[^"]*'+asset.replaceAll(".","\\.")+')(?:\\?v=[a-f0-9]{16})?"',"g");
    html=html.replace(rx,(_,prefix)=>prefix+'?v='+r3Versions[i]+'"');
   }
