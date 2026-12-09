@@ -26,7 +26,8 @@
     const chapterNav=document.createElement("nav");chapterNav.className="thpt-sgk-lesson-nav";chapterNav.hidden=true;
     chapterNav.setAttribute("aria-label","Điều hướng chương SGK");
     const back=document.createElement("button");back.type="button";back.className="md-button";back.textContent="← Tổng quan SGK";chapterNav.append(back);
-    hub.querySelector("header").after(chapterNav);
+    // All published chapters are real routes; the legacy in-page chapter back button is unnecessary.
+    if(chapterCards.some(card=>card.dataset.classSgkChapter!=="1"))hub.querySelector("header").after(chapterNav);
     const chapterLinks=new Map();
     const chapterUrl=(g,c)=>{const url=new URL(location.href);url.searchParams.set("lop",g);if(c)url.searchParams.set("chuong",c);else url.searchParams.delete("chuong");url.hash="";return url};
     const leaveChapter=()=>{activeChapter=null;chapterNav.hidden=true;for(const card of chapterCards){card.classList.remove("thpt-r4-chapter-open");const link=chapterLinks.get(card);if(link)link.hidden=false;}};

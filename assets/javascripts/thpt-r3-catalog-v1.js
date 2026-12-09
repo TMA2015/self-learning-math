@@ -41,6 +41,40 @@
    n=next;
   }
  }
+ // SGK THCS only: adapt the existing error headings to the Golden disclosure
+ // contract. Move original DOM nodes, not re-rendered math or rewritten text.
+ function normalizeLowerMistakes(){
+  const set=article.querySelector(".tabbed-set");
+  const labels=[...(set?.querySelectorAll(":scope > .tabbed-labels > label")||[])];
+  const panes=[...(set?.querySelectorAll(":scope > .tabbed-content > .tabbed-block")||[])];
+  if(labels.length!==4||panes.length!==4||labels[3].textContent.trim()!=="Lỗi thường gặp")return;
+  const pane=panes[3];
+  for(const h of [...pane.querySelectorAll(":scope > h3")]){
+   const d=el("details","tip"),summary=el("summary","");
+   d.dataset.slmR3Mistake="1";
+   for(const attr of [...h.attributes])if(attr.name!=="class")summary.setAttribute(attr.name,attr.value);
+   summary.append(...h.childNodes);
+   h.before(d);d.append(summary);
+   let n=h.nextSibling;h.remove();
+   while(n){
+    if(n.nodeType===1&&(n.matches("h2,h3")||n.matches("details.tip")))break;
+    const next=n.nextSibling;d.append(n);n=next;
+   }
+  }
+  pane.dataset.slmR3MistakePane="1";
+ }
+ function openMistakeHash(){
+  if(!location.hash)return;
+  let id;try{id=decodeURIComponent(location.hash.slice(1));}catch{return;}
+  const target=document.getElementById(id),d=target?.closest("details[data-slm-r3-mistake]");
+  if(!d||!article.contains(d))return;
+  const pane=d.closest(".tabbed-block"),set=pane?.closest(".tabbed-set");
+  const panes=[...(set?.querySelectorAll(":scope > .tabbed-content > .tabbed-block")||[])];
+  const input=set?.querySelectorAll(":scope > input[type=radio]")[panes.indexOf(pane)];
+  d.open=true;
+  if(input&&!input.checked)input.click();
+  requestAnimationFrame(()=>target.scrollIntoView({block:"start"}));
+ }
  // Owner 05/12 R3 supplement R3: one learning-page header across both paths.
  const sgkLesson=/^sgk\/(?:lop-([6-9]|11|12)\/)?chuong-[ivx]+\/bai-\d+$/.exec(route);
  const topicLesson=/^chuyen-de\/cd(?:0[1-9]|1[0-9]|2[0-2])\/kien-thuc$/.test(route);
@@ -83,6 +117,7 @@
    }
   };
   sync();
+  if(lower&&sgkLesson){normalizeLowerMistakes();openMistakeHash();window.addEventListener("hashchange",openMistakeHash);}
   const observer=new MutationObserver(sync);observer.observe(article,{childList:true,subtree:true,attributes:true,attributeFilter:["data-slm-r3-tab-rail"]});
   return;
  }
@@ -271,7 +306,10 @@
   const title=article.querySelector(":scope > h1");if(title){article.dataset.slmR3ExercisePage="written";title.dataset.slmR3ExerciseTitle="1";}
  }else if(route==="home"){
   const hero=root.querySelector(".thpt-r4-home-hero"),grid=root.querySelector(".thpt-r4-grid"),as=[...grid?.querySelectorAll(":scope > a.thpt-r4-tile")||[]],h=hero?.querySelector("h1");
-  if(as.length!==6||!h)return;mark();h.textContent="Hiểu sâu kiến thức. Vững vàng từng chương.";root.prepend(h);hero.remove();
+  if(as.length!==6||!h)return;mark();h.textContent="Hiểu sâu kiến thức. Vững vàng từng chương.";root.prepend(h);
+  const illustration=hero.querySelector(".thpt-r4-home-illustration");
+  if(illustration){illustration.dataset.slmR3HomeIllustration="1";h.after(illustration);}
+  hero.remove();
   root.querySelector(".thpt-r4-home-stats")?.remove();root.querySelector(".thpt-r4-home-subheading")?.remove();
   const meta=[["01","Hành trình học","Lớp → Chương → Bài","Học"],["02","Hành trình học","Kiến thức · Luyện tập · Tự kiểm tra","Học"],["≡","Tài nguyên","Tự luận · Bài mẫu · Bản đồ kỹ năng","Mở thư viện"],["ƒ","Tài nguyên","Mô hình tương tác","Khám phá"],["◷","Theo dõi","Toán THPT","Xem tiến độ"],["?","Hỗ trợ","Cách sử dụng SLM","Mở hướng dẫn"]];
   as.forEach((a,i)=>{const [n,k,d,c]=meta[i];tile(a,n,k,txt(a,"strong"),d,c)});
