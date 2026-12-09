@@ -61,3 +61,11 @@ jobs:
           for i in {1..25}; do curl -fsS http://127.0.0.1:8765/ >/dev/null && break; sleep 0.2; done
           curl -fsS http://127.0.0.1:8765/ >/dev/null
           node scripts/qa-current-product.cjs browser "$RUNNER_TEMP/current-product"
+      - name: Retain affected Golden visual evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: golden-ui-visual-evidence
+          path: thpt-r4-visual-qa/golden-*.png
+          if-no-files-found: ignore
+          retention-days: 7
