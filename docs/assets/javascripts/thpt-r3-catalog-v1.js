@@ -43,7 +43,7 @@
  }
  function mountLibraryCatalog(source,models,lowerPilot=false){
   const data=JSON.parse(source.textContent),{groups}=data;
-  if(lowerPilot&&(data.program!=="THCS"||data.pilot!==true))throw Error("THCS_LIBRARY_PROJECTION");
+  if(lowerPilot&&(data.program!=="THCS"||groups.length!==64))throw Error("THCS_LIBRARY_PROJECTION");
   if(!Array.isArray(groups)||!groups.length)throw Error("THPT_LIBRARY_PROJECTION");
   const heading=article.querySelector(":scope > h1");if(!heading)throw Error("THPT_LIBRARY_HEADING");
   const grades=lowerPilot?[6,7,8,9]:[10,11,12];
@@ -55,7 +55,8 @@
   gradeGrid.dataset.slmR3WrittenIndex="1";topicGrid.dataset.slmWrittenTopicGrid="1";
   const status=el("p","slm-library-status");status.setAttribute("role","status");
   const controls=el("div","slm-library-controls"),chapterSlot=el("div","");
-  let mode="sgk",grade=String(lowerPilot?8:10),topic=topics[0].number,chapter="all";
+  const requestedTopic=lowerPilot?new URLSearchParams(location.search).get("topic")?.match(/^CT(\d{2})$/)?.[1]:null;
+  let mode=requestedTopic&&topics.some(g=>g.number===requestedTopic)?"topic":"sgk",grade=String(lowerPilot?6:10),topic=mode==="topic"?requestedTopic:topics[0].number,chapter="all";
   const order=n=>["I","II","III","IV","V","VI","VII","VIII","IX","X","EXP","YEAR"].indexOf(n);
   const safeHref=href=>{
    const url=new URL(href,location.href),base=location.pathname.slice(0,location.pathname.indexOf("/thpt-preview/")+13);
@@ -141,10 +142,11 @@
   }
   controls.append(pathRail,gradeRail,chapterSlot,topicRail);section.append(controls,status,gradeGrid,topicGrid);
   if(lowerPilot){
-   // Only the explicit isolated ?pilot=1 view changes. Preserve all original
-   // routes, old filters, hash targets and original UI without that parameter.
+   // Default unified catalog; the original source views and explicit legacy
+   // filters/hash URLs remain available without copying records.
    for(const n of [...article.children])if(n!==heading){n.dataset.slmLibraryLegacy="1";n.hidden=true}
-   heading.after(section);mark();chapters();render();return;
+   const compatibility=el("a","","Tra cứu theo bộ lọc cũ");compatibility.href="?legacy=1";const oldLink=el("p","");oldLink.append(compatibility);
+   heading.after(section);section.after(oldLink);mark();chapters();render();return;
   }
   const oldScreen=models?article.querySelector(":scope > .math-library-entry-grid"):article.querySelector(":scope > .thpt-r4-screen[data-thpt-r4]");
   if(oldScreen){oldScreen.dataset.slmLibraryLegacy="1";
@@ -166,7 +168,7 @@
   cleanWrittenOpening(oldScreen||oldHeading||null);
   (oldHeading||heading).after(section);mark();chapters();render();
  }
- // C2 only: open the actual already-rendered native card. Moving, rather than
+ // Open the actual already-rendered native card. Moving, rather than
  // cloning or rebuilding, preserves reviewed text, MathJax and legacy controls.
  function lowerPilotItemModal(id,legacy){
   if(!id||!/^([A-Z0-9-]+)$/.test(id))return;
@@ -449,7 +451,7 @@
   if(ready.length===hub.querySelectorAll(".class-chapter").length){
    for(const n of hub.querySelectorAll(".class-hub-note,.class-grade-intro,.class-hub-footer,.thpt-r4-search>small"))n.hidden=true;
   }
- }else if(lower&&["thu-vien/tu-luan","thu-vien/bai-mau-tieu-bieu"].includes(route)&&new URLSearchParams(location.search).get("pilot")==="1"&&document.getElementById("slm-r3-library-projection")){
+ }else if(lower&&["thu-vien/tu-luan","thu-vien/bai-mau-tieu-bieu"].includes(route)&&document.getElementById("slm-r3-library-projection")&&!location.hash&&[...new URLSearchParams(location.search).keys()].every(k=>["pilot","topic"].includes(k))){
   mountLibraryCatalog(document.getElementById("slm-r3-library-projection"),route.endsWith("bai-mau-tieu-bieu"),true);
  }else if(lower&&route==="thu-vien/tu-luan"){
   const item=new URLSearchParams(location.search).get("pilotItem"),projection=document.getElementById("slm-r3-library-projection");
@@ -468,7 +470,7 @@
  }else if(lower&&/^sgk\/lop-[6-9]\/chuong-[ivx]+\/tu-luan$/.test(route)){
   const title=article.querySelector(":scope > h1");if(title){article.dataset.slmR3ExercisePage="written";title.dataset.slmR3ExerciseTitle="1";}
   const params=new URLSearchParams(location.search),projection=document.getElementById("slm-r3-lower-chapter-projection");
-  if(projection&&(params.get("pilot")==="1"||params.has("pilotItem"))){
+  if(projection){
    const {items}=JSON.parse(projection.textContent),item=params.get("pilotItem");
    const raw=JSON.parse(document.getElementById("slm-sgk-public-bank").textContent);
    if(item&&items.some(q=>q.id===item&&q.origin==="sgk")&&raw.items[item]?.exercise_type==="WRITTEN"&&raw.items[item]?.interaction?.auto_grade===false)lowerPilotItemModal(item,false);
