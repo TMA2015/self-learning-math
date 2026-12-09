@@ -265,7 +265,11 @@ async function submit(page,card,item){
    }else{
     await pathRail.getByRole("button",{name:"SGK",exact:true}).click();
     await catalog.getByRole("button",{name:"Lớp 10",exact:true}).click();
-    await catalog.locator("[data-slm-library-chapter=VI]").click();
+    const chapterVI=catalog.locator('[data-slm-written-grade="10"][data-slm-library-chapter="VI"]:visible');
+    assert.equal(await chapterVI.count(),1,"Exactly one visible G10 ChVI group");
+    const destination=await chapterVI.evaluate(a=>a.href);
+    assert.equal(new URL(destination).hash,"#hpt-g10-chvi-wri-15-01","Preserve original G10 ChVI target");
+    await chapterVI.click();
     const original=p.locator("#hpt-g10-chvi-wri-15-01");await original.waitFor();
     assert.equal(await p.locator("[data-thpt-written-canonical]").count(),10);
     for(const id of ["tu-luan-thuong-demo","bai-mo-neo-demo"]){
