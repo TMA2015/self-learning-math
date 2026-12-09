@@ -223,6 +223,61 @@ function addLibraryGroup(route,kind,number,title){
  });
  if(group.items.length)libraryGroups.push(group);
 }
+// C2 pilot: read-only navigation metadata from existing public Written sources.
+function projectLowerLibraryPilot(chapters,legacy,anchors) {
+ const check=(ok,msg)=>{if(!ok)throw Error("THCS_LIBRARY_PILOT "+msg)};
+ const romans=["I","II","III","IV","V","VI","VII","VIII","IX","X"];
+ const records=new Map(),groups=[],topicGroups=new Map();
+ const safeId=id=>typeof id==="string"&&/^[A-Z0-9-]+$/.test(id);
+ const register=q=>{check(safeId(q.id)&&!records.has(q.id),"duplicate/invalid "+q.id);records.set(q.id,q);return q};
+ const addTopic=(number,title,q)=>{
+  if(!topicGroups.has(number))topicGroups.set(number,{kind:"Chuyên đề",number,title,items:[]});
+  const g=topicGroups.get(number);check(!g.items.some(x=>x.id===q.id),"duplicate topic "+q.id);g.items.push(q);
+ };
+ for(const ch of chapters){
+  const {grade,roman,topic,title,topicTitle,raw}=ch;
+  const collection="SGK:G"+grade+":CH"+roman+":WRITTEN";
+  const route="../../hoc-theo-lop/lop-"+grade+"/chuong-"+roman.toLowerCase()+"/tu-luan/";
+  const g={kind:"SGK · Toán "+grade,number:roman,title,route,items:[]};
+  check(raw?.grade===grade&&raw.chapter==="CH"+roman&&Array.isArray(raw.placements?.[collection]),"chapter "+collection);
+  for(const p of raw.placements[collection]){
+   const q=raw.items[p.item_id];
+   check(p.role==="SGK_WRITTEN"&&p.collection===collection&&q?.item_id===p.item_id&&q.exercise_type==="WRITTEN"&&q.interaction?.auto_grade===false&&q.interaction.type==="SELF_COMPARE"&&q.content_version&&q.stem&&q.worked_solution&&q.rubric?.length,"non-public Written "+p.item_id);
+   check(Number.isInteger(p.remediation_lesson)&&raw.lesson_numbers.includes(p.remediation_lesson),"lesson "+p.item_id);
+   const row=register({id:q.item_id,version:q.content_version,role:"written",model:false,origin:"sgk",href:route+"#"+q.item_id.toLowerCase(),title:"Bài "+p.remediation_lesson+" · Tự luận "+p.order,groupKey:"lesson:"+p.remediation_lesson,groupTitle:"Bài "+p.remediation_lesson,difficulty:q.difficulty});
+   g.items.push(row);addTopic(topic,topicTitle,row);
+  }
+  check(g.items.length>0,"empty chapter");groups.push(g);
+ }
+ const selectedTopics=new Map(chapters.map(ch=>["CT"+ch.topic,ch.topicTitle]));
+ for(const x of legacy.exercises){
+  if(!selectedTopics.has(x.topic_id))continue;
+  check(x.exercise_kind==="anchor"||x.exercise_kind==="standard","legacy role "+x.exercise_id);
+  check(x.problem_markdown&&x.rubric?.length&&x.problem_type_title,"legacy source "+x.exercise_id);
+  const row=register({id:x.exercise_id,version:legacy.schema_version,versionScope:"catalog",origin:"legacy",role:x.exercise_kind==="anchor"?"anchor":"written",model:x.exercise_kind==="anchor",href:"../../luyen-tap/tu-luan/?topic="+x.topic_id+"#"+x.exercise_id.toLowerCase(),title:x.title,groupKey:x.problem_type_id,groupTitle:x.problem_type_title,difficulty:x.level});
+  addTopic(x.topic_id.slice(2),selectedTopics.get(x.topic_id),row);
+  for(const p of x.kntt_placements||[]){
+   const ch=chapters.find(c=>c.grade===p.grade&&romans[p.chapter-1]===c.roman);
+   if(ch){const g=groups.find(g=>g.kind==="SGK · Toán "+ch.grade&&g.number===ch.roman);check(!g.items.some(q=>q.id===row.id),"duplicate SGK placement "+row.id);g.items.push(row);}
+  }
+ }
+ const anchorBase="../../kien-thuc/25-tong-hop-on-thi-10/";
+ for(const x of anchors.anchors.filter(x=>["A25-003","A25-009","A25-011"].includes(x.id))){
+  check(x.publication_status==="published"&&x.learning_layer==="Entrance10"&&["full_solution_with_variants","overview_pending_deep_solution"].includes(x.content_depth),"anchor boundary "+x.id);
+  const uri=x.deep_dive_uri||x.source_uri;
+  check(typeof uri==="string"&&/^(?:anchor-25-\d+\/|bai-toan-kinh-dien\/#anchor-25-\d+)$/.test(uri),"anchor URI "+x.id);
+  const row=register({id:x.id,version:anchors.schema_version,versionScope:"catalog",origin:"anchor25",role:"anchor",model:true,href:anchorBase+uri,title:x.title,groupKey:"entrance10",groupTitle:"Ôn thi vào lớp 10",difficulty:x.learning_layer,depth:x.content_depth,representative:x.representative});
+  addTopic("25","Tổng hợp và ôn thi vào lớp 10",row);
+ }
+ groups.push(...[...topicGroups.values()].sort((a,b)=>Number(a.number)-Number(b.number)));
+ for(const g of groups){
+  check(g.items.length>0,"empty group");
+  check(new Set(g.items.map(q=>q.id)).size===g.items.length,"duplicate group");
+  check(g.items.every(q=>records.get(q.id)===q),"identity divergence");
+ }
+ return {program:"THCS",pilot:true,groups};
+}
+
 const writtenIndex=[];
 const seenWritten=new Set();
 const progressHtml=fs.readFileSync(path.join(target,"tien-do/index.html"),"utf8");
@@ -309,6 +364,23 @@ for(const page of ["thu-vien/tu-luan/index.html","thu-vien/bai-mau-tieu-bieu/ind
  assert(!html.includes('id="slm-r3-library-projection"'),"Duplicate library projection "+page);
  fs.writeFileSync(p,html.replace("</body>",'<script type="application/json" id="slm-r3-library-projection">'+libraryProjection+'</script></body>'),"utf8");
 }
+
+// C2 is deliberately limited to the two representative chapters; keep this
+// candidate isolated until Owner acceptance, then derive full inventory in C3.
+const lowerPilotChapters=[
+ {grade:8,roman:"III",topic:"16",title:"Tứ giác",topicTitle:"Tứ giác và các hình đặc biệt"},
+ {grade:9,roman:"I",topic:"09",title:"Phương trình và hệ hai phương trình bậc nhất hai ẩn",topicTitle:"Hệ phương trình bậc nhất hai ẩn"}
+].map(ch=>({...ch,raw:publicPayload(fs.readFileSync(path.join(main,"hoc-theo-lop","lop-"+ch.grade,"chuong-"+ch.roman.toLowerCase(),"tu-luan","index.html"),"utf8"))}));
+const lowerPilotProjection=projectLowerLibraryPilot(lowerPilotChapters,
+ JSON.parse(fs.readFileSync(path.join(main,"assets/data/written-exercises/written-exercise-library-v1.json"),"utf8")),
+ JSON.parse(fs.readFileSync(path.join(main,"assets/data/anchors/anchor-catalog-v1.json"),"utf8")));
+for(const page of ["luyen-tap/tu-luan/index.html","luyen-tap/bai-mau-tieu-bieu/index.html"]){
+ const p=path.join(main,page),html=fs.readFileSync(p,"utf8");
+ assert(!html.includes('id="slm-r3-library-projection"'),"Duplicate THCS pilot projection "+page);
+ fs.writeFileSync(p,html.replace("</body>",()=>'<script type="application/json" id="slm-r3-library-projection">'+JSON.stringify(lowerPilotProjection).replace(/</g,"\\u003c")+'</script></body>'),"utf8");
+}
+console.log("THCS C2 pilot navigation metadata: "+lowerPilotProjection.groups.length+" groups; no exercise bodies copied");
+
 console.log("PASS THPT library metadata: "+libraryGroups.length+" groups, "+eligible.size+" canonical Written, "+libraryModels.size+" selected examples");
 assert(writtenIndex.length>=22&&writtenIndex.every(r=>r.count>0),"Written navigation inventory");
 // Existing canonical Written index also supplies exact G10/G11 chapter-level
