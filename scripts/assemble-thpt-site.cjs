@@ -182,7 +182,11 @@ function projectLibraryGroup(html,raw,route,kind,number,title,refs,roles) {
   const card=cards.get(q.item_id);
   if(legacyRoute&&!card)fail("missing legacy target "+q.item_id);
   const anchor=card?.role==="anchor"||roles.get(q.item_id)==="anchor";
-  const href=card?base+"#"+card.hash:route.startsWith("sgk/lop-11/bo-sung/")?base+"#"+q.item_id.toLowerCase().replace(/[^a-z0-9-]/g,"-"):base+"?item="+encodeURIComponent(q.item_id);
+  // G12 supplementary Written groups retain their native public practice
+  // destination. Their existing practice controllers do not consume ?item.
+  // A selected example must still resolve to an individual record (gate below).
+  const groupTarget=route==="sgk/lop-12/bo-sung/luyen-tap-trai-nghiem"||route==="sgk/lop-12/on-tap-cuoi-nam/luyen-tap";
+  const href=card?base+"#"+card.hash:route.startsWith("sgk/lop-11/bo-sung/")?base+"#"+q.item_id.toLowerCase().replace(/[^a-z0-9-]/g,"-"):groupTarget?base:base+"?item="+encodeURIComponent(q.item_id);
   result.push({id:q.item_id,version:q.content_version,role:anchor?"anchor":"written",href,title:card?.title||(p?.group_title||title)+" · Bài tự luận "+(p?.order||q.order||result.length+1)});
  };
  for(const [key,ps] of Object.entries(raw.placements||{})){
@@ -295,7 +299,7 @@ for(const t of progressData.topic)consumeWritten("chuyen-de/"+t.key.toLowerCase(
 // Selection follows explicit public source role or existing selected demo, not
 // ID suffix or difficulty. A shared model keeps one identity across paths.
 const libraryModels=new Set(libraryGroups.flatMap(g=>g.items.filter(q=>q.role==="anchor"||q.role==="legacy_example").map(q=>q.id)));
-for(const g of libraryGroups)for(const q of g.items){q.model=libraryModels.has(q.id);if(q.model&&q.role==="written")q.role="anchor";}
+for(const g of libraryGroups)for(const q of g.items){q.model=libraryModels.has(q.id);if(q.model&&q.role==="written")q.role="anchor";assert(!q.model||q.href!==g.route,"Selected example must resolve to its own public record "+q.id);}
 const eligible=new Set(libraryGroups.flatMap(g=>g.items.filter(q=>!q.legacy).map(q=>q.id)));
 assert([...eligible].every(id=>libraryRefs.has(id)&&libraryRoles.get(id)!=="protected"),"Library source/END boundary");
 assert([...libraryRefs.keys()].every(id=>eligible.has(id)||libraryRoles.get(id)==="protected"),"Missing canonical Written coverage");

@@ -214,6 +214,36 @@ async function submit(page,card,item){
    assert.equal(new Set(items.filter(q=>!q.legacy).map(q=>q.id)).size,323);
    assert.equal(new Set(items.filter(q=>q.model).map(q=>q.id)).size,70);
    assert(!items.some(q=>/^THPT-G12-CHI-END-W0[12]$/.test(q.id)||/tu-kiem-tra|readiness|rd1/i.test(q.href)));
+   // Whole inventory: real assembled targets, individual model destinations,
+   // legacy literal hashes, and canonical payload identity where a query is used.
+   if(!models&&engine==="chromium"&&width===390){
+    const files=new Map();
+    const target=href=>{
+     const url=new URL(href,base+route);
+     assert(url.origin===new URL(base).origin&&url.pathname.startsWith("/thpt-preview/"),"Foreign destination "+href);
+     const file=path.join("site",url.pathname.slice(1),"index.html");
+     if(!files.has(file)){assert(fs.existsSync(file),"Missing library target "+file);files.set(file,fs.readFileSync(file,"utf8"))}
+     return {url,html:files.get(file)};
+    };
+    for(const g of groups){
+     target(g.route);
+     for(const q of g.items){
+      const {url,html}=target(q.href);
+      if(q.model)assert(url.hash||url.searchParams.get("item")===q.id,"Model needs individual target "+q.id);
+      if(url.pathname.includes("/thu-vien/tu-luan")&&url.hash)assert(html.includes('id="'+decodeURIComponent(url.hash.slice(1))+'"'),"Missing legacy hash "+q.id);
+      if(url.searchParams.has("item")){
+       assert.equal(url.searchParams.get("item"),q.id);
+       const m=html.match(/<script type="application\/json" id="slm-(?:sgk|cd01|topic)-public-bank">([\s\S]*?)<\/script>/);
+       assert(m,"Missing public destination payload "+q.id);const raw=JSON.parse(m[1]);
+       assert([...Object.values(raw.items||{}),...Object.values(raw.written_records||{})].some(x=>x.item_id===q.id&&x.content_version===q.version&&x.exercise_type==="WRITTEN"),"Wrong destination identity "+q.id);
+      }
+     }
+    }
+    const supplementary=sgk.filter(g=>g.kind==="SGK · Toán 12"&&["EXP","YEAR"].includes(g.number));
+    assert.equal(supplementary.flatMap(g=>g.items).length,26);
+    assert(supplementary.every(g=>g.items.every(q=>q.href===g.route&&!q.model)),"G12 supplementary group contract");
+    console.log("PASS all library route files, canonical query targets and legacy hashes",files.size);
+   }
    const rail=catalog.locator("[data-slm-library-topic-rail]"),pathRail=catalog.locator("[data-slm-library-path-rail]");
    const count=gs=>models?gs.reduce((n,g)=>n+g.items.filter(q=>q.model).length,0):gs.length;
    for(const theme of ["default","slate"]){
@@ -275,9 +305,59 @@ async function submit(page,card,item){
     for(const id of ["tu-luan-thuong-demo","bai-mo-neo-demo"]){
      await p.goto(base+route+"#"+id,{waitUntil:"domcontentloaded"});await p.locator("#"+id).waitFor();
     }
+    // Group entries land on existing public practice and open the native
+    // Written tile, never the first record of an unrelated mixed group.
+    if(width===820){
+     const before=await receipts(p);
+     await go(route);await catalog.waitFor();
+     await pathRail.getByRole("button",{name:"Chuyên đề",exact:true}).click();
+     await rail.getByRole("button",{name:"CĐ12",exact:true}).click();
+     const topicGroup=catalog.locator('[data-slm-library-topic="12"]:visible');
+     assert.equal(await topicGroup.count(),1);assert.equal(new URL(await topicGroup.evaluate(a=>a.href)).search,"");
+     await topicGroup.click();await p.locator("[data-slm-r3-written-open]").click();
+     const modal=p.locator("dialog[open]");await modal.waitFor();
+     const current=await modal.locator("[data-thpt-canonical-item]").first().getAttribute("data-thpt-canonical-item");
+     assert(topics.find(g=>g.number==="12").items.some(q=>q.id===current),"Topic Written group source");
+     await p.keyboard.press("Escape");await modal.waitFor({state:"hidden"});
+     for(const [chapter,button,id] of [["EXP",'[data-g12-xp-open="EXP01-SGK_WRITTEN"]',"THPT-G12-EXP01-W01"],["YEAR",'[data-g12-ye-open="WRITTEN"]',"THPT-G12-YE-W01"]]){
+      await go(route);await catalog.waitFor();await catalog.getByRole("button",{name:"Lớp 12",exact:true}).click();
+      const group=catalog.locator('[data-slm-written-grade="12"][data-slm-library-chapter="'+chapter+'"]:visible');
+      assert.equal(await group.count(),1);await group.click();await p.locator(button).click();
+      await modal.waitFor();assert.equal(await modal.locator('[data-thpt-canonical-item="'+id+'"]').count(),1,"Actual supplementary Written");
+      await p.keyboard.press("Escape");await modal.waitFor({state:"hidden"});
+     }
+     assert.equal(await receipts(p),before,"Opening public Written groups must not write receipts");
+    }
    }
   }
   console.log("PASS library projection/filter, public Golden model link, legacy Written targets",engine,width);
+  // Landing and shared summary icon: test actual built UI, not a mock.
+  await go("thpt-preview/thu-vien/");
+  const entries=p.locator(".math-library-entry-grid > [data-slm-r3-catalog-card]");await entries.first().waitFor();
+  assert.equal(await entries.count(),3);assert.deepEqual(await entries.locator(".slm-r3-catalog-copy strong").allTextContents(),["Bài tập tự luận","Bài mẫu tiêu biểu","Bản đồ kỹ năng"]);
+  for(const a of await entries.all())assert((await p.request.get(await a.evaluate(n=>n.href))).ok(),"Library landing link");
+  for(const theme of ["default","slate"]){
+   await scheme(theme);await fit();await p.screenshot({path:visualDir+"/library-landing-"+engine+"-"+width+"-"+theme+".png"});
+   await visualSample("library-landing",p.locator(".math-library-entry-grid"),theme);
+  }
+  for(const [name,route] of [["skill-map","thpt-preview/thu-vien/ban-do-ky-nang/"],["progress","thpt-preview/tien-do/"]]){
+   await go(route);const panel=p.locator("[data-slm-r3-progress]");await panel.waitFor();
+   const before=await p.evaluate(()=>localStorage.getItem("toan-thcs-practice-v1"));
+   const fold=panel.locator(".slm-r3-progress-fold").first(),summary=fold.locator(":scope > summary");
+   const nested=fold.locator(":scope > .slm-r3-progress-tree > .slm-r3-progress-fold").first(),sub=nested.locator(":scope > summary");
+   for(const theme of ["default","slate"]){
+    await scheme(theme);
+    assert.equal(await summary.evaluate(n=>getComputedStyle(n,"::before").content),"none","Leading decorative icon");
+    assert(!await fold.evaluate(n=>n.open));await summary.click();assert(await fold.evaluate(n=>n.open));
+    await sub.waitFor();assert.equal(await sub.evaluate(n=>getComputedStyle(n,"::before").content),"none","Nested icon");
+    assert(!await nested.evaluate(n=>n.open));await sub.focus();await p.keyboard.press("Enter");assert(await nested.evaluate(n=>n.open));
+    await fit();await p.screenshot({path:visualDir+"/library-"+name+"-"+engine+"-"+width+"-"+theme+".png"});
+    await visualSample("library-"+name,fold,theme);
+    await sub.click();assert(!await nested.evaluate(n=>n.open));await summary.click();assert(!await fold.evaluate(n=>n.open));
+    assert.equal(await p.evaluate(()=>localStorage.getItem("toan-thcs-practice-v1")),before,"Summary navigation must not mutate evidence");
+   }
+  }
+  console.log("PASS library landing and read-only skill-map/progress folds",engine,width);
   // Eight destinations + a separate programme selector, with no 25-list.
   await go("luyen-tap/tu-luan/");const launch=p.locator("[data-roadmap-topic-launcher]");await launch.click();
   const dialog=p.locator("[data-roadmap-topic-dialog]");await dialog.waitFor();
