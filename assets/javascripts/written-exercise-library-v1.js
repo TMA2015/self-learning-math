@@ -161,9 +161,60 @@
     wrap.append(actions,panels);return wrap;
   };
 
+  const placements=x=>Array.isArray(x.kntt_placements)?x.kntt_placements.filter(p=>Number.isInteger(p.grade)&&Number.isInteger(p.chapter)&&typeof p.lesson==="string"):[];
+  // One renderer for the original catalog and a single source item in the
+  // current Golden library dialog. Compact mode does not copy management
+  // chips or repeat the title; all reviewed help and remediation stay intact.
+  const makeCard=(x,compact=false)=>{
+    const card=el("article","written-exercise-card");card.id=x.exercise_id.toLowerCase();
+    const top=el("div","written-exercise-head");
+    const meta=el("div","written-exercise-meta");
+    const metaValues=x.learner_label?[x.exercise_id,x.topic_id,x.learner_label]:[x.exercise_id,x.topic_id,x.learning_layer,x.level];
+    metaValues.forEach(t=>meta.appendChild(el("span","written-chip",t)));
+    if(x.exercise_kind==="anchor")meta.appendChild(el("span","written-chip","Bài mỏ neo · giải sâu"));
+    if(placements(x).length){
+      const p=placements(x)[0];meta.appendChild(el("span","written-chip","KNTT lớp "+p.grade+" · Chương "+p.chapter));
+    }
+    top.append(meta,el("h2","",x.title),el("p","written-exercise-type",x.problem_type_title));
+
+    const prompt=el("div","written-exercise-problem");
+    prompt.appendChild(el("div","written-exercise-kicker","ĐỀ BÀI"));
+    const rich=el("div","written-rich");renderRich(rich,x.problem_markdown);prompt.appendChild(rich);
+    if(x.figure_uri){
+      const fig=document.createElement("figure");fig.className="written-exercise-figure";
+      const img=document.createElement("img");img.src=base()+x.figure_uri.replace(/^\.\.\//,"");img.alt=x.figure_alt||"";img.loading="lazy";
+      fig.append(img,el("figcaption","","Hình minh họa theo giả thiết; không dùng hình để suy thêm dữ kiện."));prompt.appendChild(fig);
+    }
+
+    const reminder=el("p","written-paper-reminder","✍️ Tự giải trên giấy trước khi mở hướng dẫn.");
+    const help=makeHelpPanel(card,x);
+    const links=el("div","written-exercise-links");
+    x.remediation_links.forEach(l=>{const a=el("a","",l.label+" →");a.href=base()+l.href.replace(/^\.\.\//,"");links.appendChild(a);});
+
+    if(compact){
+      card.dataset.thptCanonicalItem=x.exercise_id;
+      rich.dataset.slmTutorPublicStem="1";
+      card.setAttribute("aria-label",x.title);
+      card.append(prompt,reminder,help,links);
+    }else card.append(top,prompt,reminder,help,links);
+    return card;
+  };
+  let publicDataPromise=null;
+  window.SLMWrittenLibraryV1=Object.freeze({
+    async renderItem(id,host){
+      if(!/^WX[A-Z0-9-]+$/.test(id)||!(host instanceof HTMLElement)||
+        !/\/(?:luyen-tap\/(?:tu-luan|bai-mau-tieu-bieu)|hoc-theo-lop\/lop-[6-9]\/chuong-[ivx]+\/tu-luan|kien-thuc\/\d{2}-[a-z0-9-]+\/bai-tap)\/(?:index\.html)?$/.test(location.pathname))throw Error("WRITTEN_PUBLIC_ITEM");
+      if(!publicDataPromise)publicDataPromise=loadLibraryData().catch(err=>{publicDataPromise=null;throw err});
+      const data=await publicDataPromise,x=data.exercises.find(q=>q.exercise_id===id&&q.academic_review?.status==="APPROVED");
+      if(!x)throw Error("WRITTEN_PUBLIC_ID");
+      const topic=location.pathname.match(/\/kien-thuc\/(\d{2})-[a-z0-9-]+\/bai-tap\//)?.[1];
+      if(topic&&x.topic_id!=="CT"+topic)throw Error("WRITTEN_TOPIC_PLACEMENT");
+      const card=makeCard(x,true);host.replaceChildren(card);return card;
+    }
+  });
   const initLibrary=async()=>{
     const root=document.querySelector("[data-written-exercise-library]");
-    if(!root||root.dataset.ready==="1"||root.dataset.ready==="loading")return;
+    if(!root||document.getElementById("slm-r3-library-projection")||root.dataset.ready==="1"||root.dataset.ready==="loading")return;
     root.dataset.ready="loading";
     let data;
     try{data=await loadLibraryData();}
@@ -178,7 +229,7 @@
     // Only academically reviewed kntt_placements define school-grade discovery.
     // grade_overlay is advisory and MUST NEVER become a classroom placement.
     let grade=params.get("grade")||"all",chapter=params.get("chapter")||"all",lesson=params.get("lesson")||"all";
-    const placements=x=>Array.isArray(x.kntt_placements)?x.kntt_placements.filter(p=>Number.isInteger(p.grade)&&Number.isInteger(p.chapter)&&typeof p.lesson==="string"):[];
+
 
     const shell=el("div","written-library-shell");
     const intro=el("div","written-library-note");
@@ -256,32 +307,7 @@
       if(!list.length){results.appendChild(el("p","","Chưa có bài mẫu phù hợp với bộ lọc hiện tại."));return;}
 
       for(const x of list){
-        const card=el("article","written-exercise-card");card.id=x.exercise_id.toLowerCase();
-        const top=el("div","written-exercise-head");
-        const meta=el("div","written-exercise-meta");
-        const metaValues=x.learner_label?[x.exercise_id,x.topic_id,x.learner_label]:[x.exercise_id,x.topic_id,x.learning_layer,x.level];
-        metaValues.forEach(t=>meta.appendChild(el("span","written-chip",t)));
-        if(x.exercise_kind==="anchor")meta.appendChild(el("span","written-chip","Bài mỏ neo · giải sâu"));
-        if(placements(x).length){
-          const p=placements(x)[0];meta.appendChild(el("span","written-chip","KNTT lớp "+p.grade+" · Chương "+p.chapter));
-        }
-        top.append(meta,el("h2","",x.title),el("p","written-exercise-type",x.problem_type_title));
-
-        const prompt=el("div","written-exercise-problem");
-        prompt.appendChild(el("div","written-exercise-kicker","ĐỀ BÀI"));
-        const rich=el("div","written-rich");renderRich(rich,x.problem_markdown);prompt.appendChild(rich);
-        if(x.figure_uri){
-          const fig=document.createElement("figure");fig.className="written-exercise-figure";
-          const img=document.createElement("img");img.src=base()+x.figure_uri.replace(/^\.\.\//,"");img.alt=x.figure_alt||"";img.loading="lazy";
-          fig.append(img,el("figcaption","","Hình minh họa theo giả thiết; không dùng hình để suy thêm dữ kiện."));prompt.appendChild(fig);
-        }
-
-        const reminder=el("p","written-paper-reminder","✍️ Tự giải trên giấy trước khi mở hướng dẫn.");
-        const help=makeHelpPanel(card,x);
-        const links=el("div","written-exercise-links");
-        x.remediation_links.forEach(l=>{const a=el("a","",l.label+" →");a.href=base()+l.href.replace(/^\.\.\//,"");links.appendChild(a);});
-
-        card.append(top,prompt,reminder,help,links);results.appendChild(card);
+        results.appendChild(makeCard(x,false));
       }
       typeset(results);
     };
