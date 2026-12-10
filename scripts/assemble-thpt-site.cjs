@@ -201,7 +201,8 @@ function projectLibraryGroup(html,raw,route,kind,number,title,refs,roles) {
   for(const [id,hash] of demos){
    const card=cards.get(id);
    if(!card||card.hash!==hash||refs.has(id))fail("legacy demo boundary "+id);
-   result.push({id,version:null,role:"legacy_example",href:base+"#"+hash,title:card.title||id,legacy:true});
+   if(!["normal","anchor"].includes(card.role))fail("unclassified legacy demo "+id);
+   result.push({id,version:null,role:card.role==="anchor"?"anchor":"written",href:base+"#"+hash,title:card.title||id,legacy:true});
   }
  }
  if(!result.length)fail("empty group");
@@ -308,7 +309,9 @@ function projectLowerLibrary(chapters,legacy,anchors,digest,exists,topicRoutes){
    if(!g.items.some(q=>q.id===row.id))g.items.push(row);
   }
  }
- const anchorBase="../../kien-thuc/25-tong-hop-on-thi-10/";
+ const anchorTopic=anchors.source_topic?.match(/^(\d{2})-[a-z0-9-]+$/)?.[1];
+ check(anchorTopic==="25"&&topicRoutes.get(anchorTopic)==="kien-thuc/"+anchors.source_topic+"/bai-tap/","anchor catalog topic boundary");
+ const anchorBase="../../kien-thuc/"+anchors.source_topic+"/";
  for(const x of anchors.anchors){
   check(x.publication_status==="published"&&x.learning_layer==="Entrance10"&&["full_solution_with_variants","overview_pending_deep_solution"].includes(x.content_depth),"anchor boundary "+x.id);
   const uri=x.deep_dive_uri||x.source_uri;
@@ -316,15 +319,18 @@ function projectLowerLibrary(chapters,legacy,anchors,digest,exists,topicRoutes){
   for(const p of x.figure_uris||[])asset(p);
   if(x.source_uri)destination(anchorBase+x.source_uri);
   if(x.deep_dive_uri)destination(anchorBase+x.deep_dive_uri);
-  const row=register({id:x.id,version:anchors.schema_version,versionScope:"catalog",digest:digest(lowerStable(x)),origin:"anchor25",role:"anchor",model:true,href:anchorBase+uri,title:x.title,groupKey:"entrance10",groupTitle:"Ôn thi vào lớp 10",difficulty:x.learning_layer,depth:x.content_depth,representative:x.representative});
-  addTopic("25",row);
+  const row=register({id:x.id,version:anchors.schema_version,versionScope:"catalog",digest:digest(lowerStable(x)),origin:"anchor25",role:"anchor",model:true,href:anchorBase+uri,title:x.title,groupKey:"entrance10",groupTitle:"Ôn thi vào lớp 10",difficulty:x.learning_layer,depth:x.content_depth,representative:x.representative,primaryTopic:anchorTopic});
+  addTopic(anchorTopic,row);
  }
  groups.push(...topicGroups.values());
  for(const g of groups){
   check(new Set(g.items.map(q=>q.id)).size===g.items.length,"duplicate group");
   check(g.items.every(q=>records.get(q.id)===q),"identity divergence");
+  if(g.kind==="Chuyên đề")check(g.items.every(q=>q.primaryTopic===g.number),"primary topic consumer mismatch "+g.number);
  }
  const all=[...records.values()],native=all.filter(q=>q.origin==="sgk"),wx=all.filter(q=>q.origin==="legacy"),a25=all.filter(q=>q.origin==="anchor25");
+ check(all.every(q=>["written","anchor"].includes(q.role)&&q.model===(q.role==="anchor")),"exclusive learner role");
+ check(a25.every(q=>q.role==="anchor")&&native.every(q=>q.role==="written"),"source role boundary");
  check(chapters.length===39&&native.length===196&&wx.length===87&&a25.length===11&&all.length===294&&placedIds===38&&placementEntries===39,"released inventory");
  check(wx.filter(q=>q.model).length===33&&a25.filter(q=>q.depth==="full_solution_with_variants").length===7&&a25.filter(q=>q.representative).length===10&&anchors.representative_ids.length===10&&anchors.representative_ids.every(id=>a25.some(q=>q.id===id&&q.representative)),"model roles");
  check(lowerStable(primaryCounts)===lowerStable({"02":19,"03":7,"04":12,"05":3,"06":2,"07":6,"08":9,"09":5,"10":6,"11":6,"12":6,"13":10,"14":10,"15":3,"16":7,"17":10,"18":5,"19":16,"20":21,"21":19,"23":14}),"C1 primary coverage");
@@ -408,8 +414,40 @@ for(const [route,grade,number,title] of [
 for(const t of progressData.topic)consumeWritten("chuyen-de/"+t.key.toLowerCase()+"/luyen-tap","Chuyên đề",t.key.slice(2),t.title);
 // Selection follows explicit public source role or existing selected demo, not
 // ID suffix or difficulty. A shared model keeps one identity across paths.
-const libraryModels=new Set(libraryGroups.flatMap(g=>g.items.filter(q=>q.role==="anchor"||q.role==="legacy_example").map(q=>q.id)));
-for(const g of libraryGroups)for(const q of g.items){q.model=libraryModels.has(q.id);if(q.model&&q.role==="written")q.role="anchor";assert(!q.model||q.href!==g.route,"Selected example must resolve to its own public record "+q.id);}
+const libraryModels=new Set(libraryGroups.flatMap(g=>g.items.filter(q=>q.role==="anchor").map(q=>q.id)));
+for(const g of libraryGroups)for(const q of g.items){
+ assert(["written","anchor"].includes(q.role),"Unclassified THPT Written "+q.id);
+ q.role=libraryModels.has(q.id)?"anchor":"written";q.model=q.role==="anchor";
+ assert(!q.model||q.href!==g.route,"Selected example must resolve to its own public record "+q.id);
+}
+// One source-derived role map for the actual destination controllers.
+const libraryRoleRoutes=new Map();
+for(const g of libraryGroups){
+ const route=g.route.replace(/^\.\.\/\.\.\//,"");
+ assert(!route.includes("..")&&route.endsWith("/"),"Invalid library role route "+route);
+ const roles=libraryRoleRoutes.get(route)||{};libraryRoleRoutes.set(route,roles);
+ for(const q of g.items){assert(!roles[q.id]||roles[q.id]===q.role,"Role drift "+q.id);roles[q.id]=q.role;}
+ if(g.kind==="Chuyên đề"){
+  const raw=publicPayload(fs.readFileSync(path.join(target,route,"index.html"),"utf8"));
+  assert(raw,"Topic public bank missing "+route);
+  for(const [key,placements] of Object.entries(raw.placements||{})){
+   if(!key.endsWith(":PRACTICE"))continue;
+   for(const p of placements){
+    const q=raw.items[p.item_id];if(q?.exercise_type!=="WRITTEN")continue;
+    // An existing protected-source/public-practice placement is not eligible
+    // for a new library entry. This is an exclusion status, not a third role.
+    if(libraryRoles.get(q.item_id)==="protected"){
+     assert(!roles[q.item_id],"Protected source entered library "+q.item_id);roles[q.item_id]="protected";
+    }else assert(["written","anchor"].includes(roles[q.item_id]),"Unclassified public Written "+q.item_id);
+   }
+  }
+ }
+}
+for(const [route,roles] of libraryRoleRoutes){
+ const p=path.join(target,route,"index.html"),html=fs.readFileSync(p,"utf8");
+ assert(html.includes("</body>")&&!html.includes('id="slm-r3-library-role-map"'),"Role consumer boundary "+route);
+ fs.writeFileSync(p,html.replace("</body>",()=>'<script type="application/json" id="slm-r3-library-role-map">'+JSON.stringify(roles).replace(/</g,"\\u003c")+'</script></body>'),"utf8");
+}
 const eligible=new Set(libraryGroups.flatMap(g=>g.items.filter(q=>!q.legacy).map(q=>q.id)));
 assert([...eligible].every(id=>libraryRefs.has(id)&&libraryRoles.get(id)!=="protected"),"Library source/END boundary");
 assert([...libraryRefs.keys()].every(id=>eligible.has(id)||libraryRoles.get(id)==="protected"),"Missing canonical Written coverage");
@@ -481,8 +519,9 @@ for(const g of lowerLibraryProjection.groups.filter(g=>g.kind==="Chuyên đề"&
  const version=asset=>crypto.createHash("sha256").update(fs.readFileSync(path.join(main,asset))).digest("hex").slice(0,16);
  const rel=path.relative(path.dirname(p),main).split(path.sep).join("/");
  assert(html.includes("</article>")&&html.includes("</body>")&&html.includes("</head>"),"Topic practice markup");
- const items=g.items.filter(q=>q.depth!=="overview_pending_deep_solution");
- const section='<section data-slm-lower-topic-written="1" id="bai-tu-luan"><h2>Bài tập tự luận</h2><div data-slm-lower-topic-items></div></section>';
+ const items=g.items;
+ const section='<section data-slm-lower-topic-written="1" id="bai-tu-luan"><h2>Bài tập tự luận</h2><div data-slm-lower-topic-items></div></section>'+
+ (items.some(q=>q.role==="anchor")?'<section data-slm-lower-topic-models="1" id="slm-bai-mo-neo"><h2>Bài mẫu tiêu biểu</h2><div data-slm-lower-topic-items></div></section>':"");
  html=html.replace("</article>",()=>section+"</article>");
  const rendererRx=new RegExp('(src="[^"]*'+renderer.replaceAll(".","\\.")+')(?:\\?v=[a-f0-9]{16})?"',"g");
  assert.equal([...html.matchAll(rendererRx)].length,1,"Missing Written renderer "+route);

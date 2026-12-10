@@ -555,7 +555,9 @@ function sgkR3WrittenChrome(article,jobs){
  const title=el("label","md-nav__title","Mục lục");title.htmlFor="__toc";title.prepend(el("span","md-nav__icon md-icon"));
  const list=el("ul","md-nav__list");list.dataset.mdComponent="toc";list.setAttribute("data-md-scrollfix","");
  for(const {p,card,h} of jobs){
-  const label="Bài "+p.order;
+  const roleMap=document.getElementById("slm-r3-library-role-map");
+  const role=roleMap?JSON.parse(roleMap.textContent)[p.item_id]:null;
+  const label=((role?role==="anchor":card.dataset.thptKind==="anchor")?"Bài mỏ neo ":"Bài ")+p.order;
   card.dataset.slmR3Written="1";h.dataset.slmR3SourceTitle=h.textContent.trim();h.textContent=label;
   const eyebrow=card.querySelector(":scope > .thpt-r4-eyebrow");if(eyebrow)eyebrow.hidden=true;
   const li=el("li","md-nav__item"),a=el("a","md-nav__link");a.href="#"+card.id;a.append(el("span","md-ellipsis",label));li.append(a);list.append(li);
@@ -761,7 +763,7 @@ function initTopic01Practice(){
   const inner=el("div","thpt-r4-practice-card-grid topic01-single-card"),card=el("section","thpt-r4-practice-card"),content=el("div","");content.append(el("p","",descriptions[i]),el("p","",g.items.length+" bài luyện tập"));
   const button=el("button","thpt-r4-practice-open","✎ Luyện tập");button.type="button";button.dataset.topic01PracticeCard=String(i+1);card.append(content,button);inner.append(card);wrap.append(header,inner);grid.append(wrap);if(preview){grid.dataset.slmPracticeHub="1";bankPracticeTile(card,button,String(i+1),"CĐ01 · Nhóm "+(i+1),g.title.replace(/^\d+\.\s*/,""),g.items.length)}return button;
  });
- if(preview){const writtenItems=groups.flatMap(g=>g.items).filter(q=>q.record.exercise_type==="WRITTEN");if(writtenItems.length){groups.push({title:"Bài tự luận CĐ01",items:writtenItems,written:true});cards.push(bankWrittenTile(grid,"CĐ01",writtenItems.length));}}
+ if(preview)appendWrittenRoleGroups(groups,cards,grid,"CĐ01");
  const dialog=el("dialog","thpt-r4-practice-dialog topic01-practice-dialog");dialog.dataset.topic01GoldenDialog="1";dialog.setAttribute("aria-label","Luyện tập Chuyên đề 01");
  const bar=el("div","thpt-r4-modal-top"),badge=el("span","thpt-r4-modal-lesson-badge","1"),heading=el("div","thpt-r4-modal-heading"),title=el("h2","");
  heading.append(el("p","thpt-r4-modal-meta","CĐ01 · LUYỆN TẬP"),title);
@@ -771,7 +773,7 @@ function initTopic01Practice(){
  const lifecycle=golden.bindDialog({dialog,closeButton:close,getReturnFocus:()=>cards[activeGroup]});
  const prev=el("button","","← Bài trước"),next=el("button","","Bài tiếp →");prev.type=next.type="button";
  const render=()=>{
-  const g=groups[activeGroup],q=g.items[cursor];clearMath(body);body.replaceChildren();badge.textContent=g.written?"≡":String(activeGroup+1);title.textContent=g.title.replace(/^\d+\.\s*/,"");
+  const g=groups[activeGroup],q=g.items[cursor];clearMath(body);body.replaceChildren();badge.textContent=g.written?(g.libraryRole==="anchor"?"✦":"≡"):String(activeGroup+1);title.textContent=g.title.replace(/^\d+\.\s*/,"");
   body.append(el("p","thpt-r4-modal-progress","Câu "+(cursor+1)+" / "+g.items.length));
   const nav=el("div","thpt-r4-modal-question-nav");golden.renderNav({container:nav,count:g.items.length,index:cursor,label:i=>String(i+1),onSelect:i=>{cursor=i;render()}});body.append(nav);
   const card=el("article","md-typeset thpt-r4-reviewed-formative-card topic01-question-body");card.dataset.topic01CurrentItem=String(q.number);card.dataset.thptCanonicalItem=q.itemId;card.append(el("h3","","Bài "+q.number+"."));
@@ -787,7 +789,7 @@ function initTopic01Practice(){
  };
  pager=golden.bindPager({prev,next,getIndex:()=>cursor,getCount:()=>groups[activeGroup].items.length,go:i=>{cursor=i;render()}});
  cards.forEach((button,i)=>button.addEventListener("click",()=>{activeGroup=i;cursor=0;render();lifecycle.open(button)}));
- if(preview){const requested=new URLSearchParams(location.search).get("item");if(requested){const gi=groups.findIndex(g=>g.items.some(q=>q.itemId===requested));if(gi>=0){activeGroup=gi;cursor=groups[gi].items.findIndex(q=>q.itemId===requested);render();lifecycle.open(cards[gi]);}}}
+ if(preview){const requested=new URLSearchParams(location.search).get("item");if(requested){const own=groups.findIndex(g=>g.written&&g.items.some(q=>q.itemId===requested)),gi=own>=0?own:groups.findIndex(g=>g.items.some(q=>q.itemId===requested));if(gi>=0){activeGroup=gi;cursor=groups[gi].items.findIndex(q=>q.itemId===requested);render();lifecycle.open(cards[gi]);}}}
  topic01Ready("practice");
 }
 function initTopic01Selfcheck(){
@@ -875,13 +877,26 @@ function bankPracticeTile(card,button,number,label,title,count){
  if(header)header.hidden=true; // Keep original heading for modal title/legacy references.
 }
 // One Written entry: same public canonical items and same existing modal; never a second bank.
-function bankWrittenTile(grid,title,count){
+function appendWrittenRoleGroups(groups,buttons,grid,label){
+ const raw=document.getElementById("slm-r3-library-role-map");
+ const source=[...new Map(groups.flatMap(g=>g.items).filter(q=>q.record.exercise_type==="WRITTEN").map(q=>[q.record.item_id,q])).values()];if(!source.length)return;
+ if(!raw)throw Error("TOPIC_WRITTEN_ROLE_MAP_MISSING");
+ const roles=JSON.parse(raw.textContent);
+ if(source.some(q=>!["written","anchor","protected"].includes(roles[q.record.item_id])))throw Error("TOPIC_WRITTEN_ROLE_UNCLASSIFIED");
+ for(const role of ["written","anchor"]){
+  const items=source.filter(q=>roles[q.record.item_id]===role);if(!items.length)continue;
+  groups.push({title:(role==="anchor"?"Bài mẫu tiêu biểu ":"Bài tự luận ")+label,items,written:true,libraryRole:role});buttons.push(bankWrittenTile(grid,label,items.length,role));
+ }
+}
+function bankWrittenTile(grid,title,count,role="written"){
  if(!grid||!Number.isInteger(count)||count<1)throw Error("R3_WRITTEN_TILE_INPUT");
  const card=el("section","slm-r3-written-entry"),head=el("div","slm-r3-written-head"),copy=el("div","");
  card.dataset.slmR3WrittenEntry="1";card.dataset.slmR3WrittenCount=String(count);
- copy.append(el("small","","Thư viện"),el("h3","","Bài tự luận "+title));head.append(el("span","slm-r3-written-num","≡"),copy);
- const foot=el("div","slm-r3-written-foot"),links=el("div","slm-r3-written-links"),button=el("button","","Mở bài tự luận");
- button.type="button";button.dataset.slmR3WrittenOpen="1";links.append(button);foot.append(el("span","",count+" bài"),links);card.append(head,foot);grid.after(card);return button;
+ const model=role==="anchor";card.dataset.slmLibraryRole=role;
+ copy.append(el("small","","Thư viện"),el("h3","",(model?"Bài mẫu tiêu biểu ":"Bài tự luận ")+title));head.append(el("span","slm-r3-written-num",model?"✦":"≡"),copy);
+ const foot=el("div","slm-r3-written-foot"),links=el("div","slm-r3-written-links"),button=el("button","",model?"Xem mẫu":"Mở bài tự luận");
+ button.type="button";button.setAttribute(model?"data-slm-r3-model-open":"data-slm-r3-written-open","1");links.append(button);foot.append(el("span","",count+" bài"),links);card.append(head,foot);
+ const previous=[...grid.parentElement.querySelectorAll(":scope > .slm-r3-written-entry")].at(-1)||grid;previous.after(card);return button;
 }
 window.SLMR3PracticePresentation=Object.freeze({tile:bankPracticeTile,writtenTile:bankWrittenTile});
 function bankMountPractice({first,last,nodes,renderSourceDisclosure}){
@@ -931,8 +946,7 @@ function bankMountPractice({first,last,nodes,renderSourceDisclosure}){
   const open=el("button","thpt-r4-practice-open","✎ Luyện tập");open.type="button";open.dataset.topicW1PracticeCard=String(i+1);
   card.append(desc,open);inner.append(card);wrap.append(header,inner);grid.append(wrap);grid.dataset.slmPracticeHub="1";bankPracticeTile(card,open,String(i+1),bankTopic+" · Nhóm "+(i+1),g.title.replace(/^\d+\.\s*/,""),g.items.length);return open;
  });
- const writtenItems=groups.flatMap(g=>g.items).filter(q=>q.record.exercise_type==="WRITTEN");
- if(writtenItems.length){const label="CĐ"+bankTopic.slice(2);groups.push({title:"Bài tự luận "+label,items:writtenItems,written:true});buttons.push(bankWrittenTile(grid,label,writtenItems.length));}
+ appendWrittenRoleGroups(groups,buttons,grid,"CĐ"+bankTopic.slice(2));
  const dialog=el("dialog","thpt-r4-practice-dialog topic01-practice-dialog topic-w1-practice-dialog");
  dialog.dataset.topicW1Dialog="1";dialog.setAttribute("aria-label","Luyện tập Chuyên đề "+bankTopic.slice(2));
  const bar=el("div","thpt-r4-modal-top"),badge=el("span","thpt-r4-modal-lesson-badge","1"),heading=el("div","thpt-r4-modal-heading"),title=el("h2","");
@@ -944,7 +958,7 @@ function bankMountPractice({first,last,nodes,renderSourceDisclosure}){
  const prev=el("button","","← Bài trước"),next=el("button","","Bài tiếp →");prev.type=next.type="button";
  const render=()=>{
   const g=groups[group],q=g.items[cursor];clearMath(body);body.replaceChildren();
-  badge.textContent=g.written?"≡":String(group+1);title.textContent=g.title.replace(/^\d+\.\s*/,"");
+  badge.textContent=g.written?(g.libraryRole==="anchor"?"✦":"≡"):String(group+1);title.textContent=g.title.replace(/^\d+\.\s*/,"");
   body.append(el("p","thpt-r4-modal-progress","Câu "+(cursor+1)+" / "+g.items.length));
   const nav=el("div","thpt-r4-modal-question-nav");golden.renderNav({container:nav,count:g.items.length,index:cursor,label:i=>String(i+1),onSelect:i=>{cursor=i;render()}});body.append(nav);
   const card=el("article","md-typeset thpt-r4-reviewed-formative-card topic-w1-question-body");card.dataset.topicW1CurrentItem=String(q.placement.order);card.dataset.thptCanonicalItem=q.record.item_id;card.append(el("h3","","Bài "+q.placement.order+"."));
@@ -956,7 +970,7 @@ function bankMountPractice({first,last,nodes,renderSourceDisclosure}){
  pager=golden.bindPager({prev,next,getIndex:()=>cursor,getCount:()=>groups[group].items.length,go:i=>{cursor=i;render()}});
  buttons.forEach((button,i)=>button.addEventListener("click",()=>{group=i;cursor=0;render();lifecycle.open(button)}));
  const request=new URLSearchParams(location.search).get("item");
- if(request){const i=groups.findIndex(g=>g.items.some(q=>q.record.item_id===request));if(i>=0){group=i;cursor=groups[i].items.findIndex(q=>q.record.item_id===request);render();lifecycle.open(buttons[i])}}
+ if(request){const own=groups.findIndex(g=>g.written&&g.items.some(q=>q.record.item_id===request)),i=own>=0?own:groups.findIndex(g=>g.items.some(q=>q.record.item_id===request));if(i>=0){group=i;cursor=groups[i].items.findIndex(q=>q.record.item_id===request);render();lifecycle.open(buttons[i])}}
 }
 function bankMountSelfcheck({first,last,nodes}){
  const ps=bankPlacements("SELF_CHECK"),items=ps.map(p=>bankRecord(p.item_id));

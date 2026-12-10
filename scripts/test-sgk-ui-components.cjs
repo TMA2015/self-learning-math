@@ -235,7 +235,11 @@ async function submit(page,card,item){
    const items=groups.flatMap(g=>g.items),sgk=groups.filter(g=>g.kind.startsWith("SGK")),topics=groups.filter(g=>g.kind==="Chuyên đề");
    assert.equal(sgk.length,29);assert.equal(topics.length,22);
    assert.equal(new Set(items.filter(q=>!q.legacy).map(q=>q.id)).size,323);
-   assert.equal(new Set(items.filter(q=>q.model).map(q=>q.id)).size,70);
+   const unique=new Map(items.map(q=>[q.id,q]));
+   assert(items.every(q=>["written","anchor"].includes(q.role)&&q.role===unique.get(q.id).role&&q.model===(q.role==="anchor")),"Exclusive stable THPT role");
+   assert.equal([...unique.values()].filter(q=>q.role==="anchor").length,69);
+   assert.equal([...unique.values()].filter(q=>q.role==="written").length,256);
+   assert.equal(unique.get("HPT-WRI-DEMO-01").role,"written");assert.equal(unique.get("HPT-WRI-DEMO-ANCHOR-01").role,"anchor");
    assert(!items.some(q=>/^THPT-G12-CHI-END-W0[12]$/.test(q.id)||/tu-kiem-tra|readiness|rd1/i.test(q.href)));
    // Whole inventory: real assembled targets, individual model destinations,
    // legacy literal hashes, and canonical payload identity where a query is used.
@@ -248,9 +252,26 @@ async function submit(page,card,item){
      if(!files.has(file)){assert(fs.existsSync(file),"Missing library target "+file);files.set(file,fs.readFileSync(file,"utf8"))}
      return {url,html:files.get(file)};
     };
+    // Independent oracle: read explicit anchor roles from signed source
+    // JSON and actual legacy card markup, never from the model filter.
+    const refs=JSON.parse(fs.readFileSync("prototypes/thpt/shared-items/exercise-bank/written-references.json","utf8"));
+    const anchorSources=new Set(),protectedSources=new Set();
+    const collect=o=>{if(!o||typeof o!=="object")return;
+     if(typeof o.item_id==="string"&&(o.stem||o.prompt)){
+      if(o.anchor_tag===true||o.role==="ANCHOR_TAG")anchorSources.add(o.item_id);
+      if(/^CLIENT_SELF_CHECK|SELF_CHECK|RD1/.test(o.role||"")||/SELF_CHECK|RD1/.test(o.placement||""))protectedSources.add(o.item_id);
+     }
+     Object.values(o).forEach(collect);
+    };
+    for(const source of new Set(refs.map(q=>q.existing_library_projection?.path).filter(p=>/^docs\/assets\/data\/thpt-.*-public-r\d+\.json$/.test(p||""))))collect(JSON.parse(fs.readFileSync(source,"utf8")));
     for(const g of groups){
-     target(g.route);
+     const dest=target(g.route),roleScript=dest.html.match(/id="slm-r3-library-role-map">([\s\S]*?)<\/script>/);
+     assert(roleScript,"Missing consumer role map "+g.route);
+     const roles=JSON.parse(roleScript[1]);
+     for(const [id,role] of Object.entries(roles))if(role==="protected")assert(protectedSources.has(id)&&!unique.has(id),"Unproved exclusion or protected library exposure "+id);
+     for(const tag of dest.html.matchAll(/<section\b[^>]*data-thpt-written-canonical="([^"]+)"[^>]*>/g))if(tag[0].includes('data-thpt-kind="anchor"'))anchorSources.add(tag[1]);
      for(const q of g.items){
+      assert.equal(roles[q.id],q.role,"Wrong consumer role "+q.id);
       const {url,html}=target(q.href);
       if(q.model)assert(url.hash||url.searchParams.get("item")===q.id,"Model needs individual target "+q.id);
       if(url.pathname.includes("/thu-vien/tu-luan")&&url.hash)assert(html.includes('id="'+decodeURIComponent(url.hash.slice(1))+'"'),"Missing legacy hash "+q.id);
@@ -262,13 +283,17 @@ async function submit(page,card,item){
       }
      }
     }
+    for(const q of unique.values()){
+     assert(!protectedSources.has(q.id),"Protected source in library "+q.id);
+     assert.equal(q.role,anchorSources.has(q.id)?"anchor":"written","Source-derived role "+q.id);
+    }
     const supplementary=sgk.filter(g=>g.kind==="SGK · Toán 12"&&["EXP","YEAR"].includes(g.number));
     assert.equal(supplementary.flatMap(g=>g.items).length,26);
     assert(supplementary.every(g=>g.items.every(q=>q.href===g.route&&!q.model)),"G12 supplementary group contract");
     console.log("PASS all library route files, canonical query targets and legacy hashes",files.size);
    }
    const rail=catalog.locator("[data-slm-library-topic-rail]"),pathRail=catalog.locator("[data-slm-library-path-rail]");
-   const count=gs=>models?gs.reduce((n,g)=>n+g.items.filter(q=>q.model).length,0):gs.length;
+   const count=gs=>models?gs.reduce((n,g)=>n+g.items.filter(q=>q.role==="anchor").length,0):gs.filter(g=>g.items.some(q=>q.role==="written")).length;
    for(const theme of ["default","slate"]){
     await scheme(theme);await pathRail.getByRole("button",{name:"SGK",exact:true}).click();
     for(const grade of [10,11,12]){
@@ -336,6 +361,7 @@ async function submit(page,card,item){
     await chapterVI.click();
     const original=p.locator("#hpt-g10-chvi-wri-15-01");await original.waitFor();
     assert.equal(await p.locator("[data-thpt-written-canonical]").count(),10);
+    assert.equal(await p.locator('[data-slm-written-role="anchor"]:visible').count(),0,"Ordinary native group must not expose models");
     for(const id of ["tu-luan-thuong-demo","bai-mo-neo-demo"]){
      await settled();await p.goto(base+route+"#"+id,{waitUntil:"domcontentloaded"});await settled();await p.locator("#"+id).waitFor();
     }
@@ -351,7 +377,13 @@ async function submit(page,card,item){
      await topicGroup.click();await p.locator("[data-slm-r3-written-open]").click();
      const modal=p.locator("dialog[open]");await modal.waitFor();
      const current=await modal.locator("[data-thpt-canonical-item]").first().getAttribute("data-thpt-canonical-item");
-     assert(topics.find(g=>g.number==="12").items.some(q=>q.id===current),"Topic Written group source");
+     assert(topics.find(g=>g.number==="12").items.some(q=>q.id===current&&q.role==="written"),"Topic ordinary Written group source");
+     await p.keyboard.press("Escape");await modal.waitFor({state:"hidden"});
+     await go("thpt-preview/sgk/lop-11/bo-sung/luyen-tap-trai-nghiem/");
+     await p.locator('[data-g11-supp-open="E01-SGK_WRITTEN"]').waitFor();
+     await p.locator('[data-g11-supp-open="E01-SGK_ANCHOR"]').click();await modal.waitFor();
+     assert.equal(await modal.locator("#thpt-g11-supp-e01-w01").count(),1,"G11 model native group");
+     assert.equal(await modal.locator("#thpt-g11-supp-e01-w02").count(),0,"G11 model excludes ordinary Written");
      await p.keyboard.press("Escape");await modal.waitFor({state:"hidden"});
      for(const [chapter,button,id] of [["EXP",'[data-g12-xp-open="EXP01-SGK_WRITTEN"]',"THPT-G12-EXP01-W01"],["YEAR",'[data-g12-ye-open="WRITTEN"]',"THPT-G12-YE-W01"]]){
       await go(route);await catalog.waitFor();await catalog.getByRole("button",{name:"Lớp 12",exact:true}).click();
@@ -402,7 +434,12 @@ async function submit(page,card,item){
   const lowerRows=lowerData.groups.flatMap(g=>g.items),lowerIds=new Map();
   for(const q of lowerRows){if(lowerIds.has(q.id))assert.deepEqual(q,lowerIds.get(q.id),"Cross-path record drift");lowerIds.set(q.id,q);}
   assert.equal(lowerRows.length,528);assert.equal(lowerIds.size,294);
-  assert.equal([...lowerIds.values()].filter(q=>q.model).length,44);
+  assert.equal([...lowerIds.values()].filter(q=>q.role==="anchor").length,44);
+  assert.equal([...lowerIds.values()].filter(q=>q.role==="written").length,250);
+  const wxSource=JSON.parse(fs.readFileSync("docs/assets/data/written-exercises/written-exercise-library-v1.json","utf8"));
+  for(const x of wxSource.exercises)assert.equal(lowerIds.get(x.exercise_id).role,x.exercise_kind==="anchor"?"anchor":"written","Source role "+x.exercise_id);
+  assert(lowerRows.every(q=>q.model===(q.role==="anchor")&&(["written","anchor"].includes(q.role))));
+  assert([...lowerIds.values()].filter(q=>q.origin==="anchor25").every(q=>q.role==="anchor"));
   assert([...lowerIds.values()].every(q=>/^[a-f0-9]{64}$/.test(q.digest)));
   assert.equal(lowerData.groups.filter(g=>g.kind==="Chuyên đề").reduce((n,g)=>n+g.items.length,0),294);
   assert.equal(lowerData.groups.filter(g=>g.kind.startsWith("SGK")).reduce((n,g)=>n+g.items.length,0),234);
@@ -467,7 +504,7 @@ async function submit(page,card,item){
   const wxGroup=lowerCat.locator('[data-slm-lower-group="'+lowerIds.get("WX16-QUAD-001").groupKey+'"]:visible');
   assert.equal(await wxGroup.count(),1);
   await wxGroup.click();
-  if(lowerData.groups.find(g=>g.kind==="Chuyên đề"&&g.number==="16").items.filter(q=>q.groupKey===lowerIds.get("WX16-QUAD-001").groupKey&&q.depth!=="overview_pending_deep_solution").length>1){await chooser.waitFor();await chooser.locator('[data-slm-library-item="WX16-QUAD-001"]').click();}
+  if(lowerData.groups.find(g=>g.kind==="Chuyên đề"&&g.number==="16").items.filter(q=>q.groupKey===lowerIds.get("WX16-QUAD-001").groupKey&&q.role==="written").length>1){await chooser.waitFor();await chooser.locator('[data-slm-library-item="WX16-QUAD-001"]').click();}
   await topicWritten.waitFor();await legacyGeomCard.waitFor();assert.equal(p.url(),supplementHref);
   assert.equal(await p.locator("[data-slm-lower-item-modal]").count(),0);
   await back();await lowerCat.waitFor();assert.equal(new URL(p.url()).searchParams.get("topic"),"CT16");
@@ -485,6 +522,11 @@ async function submit(page,card,item){
   await lowerModels.locator('[data-slm-library-topic-rail] button[data-value="25"]').click();
   assert.equal(await lowerModels.locator("[data-slm-library-item]:visible").count(),11);
   assert((await lowerModels.locator('[data-slm-library-item="A25-003"]').innerText()).includes("chưa có lời giải sâu"));
+  if(width===820&&engine==="chromium"){
+   await lowerModels.locator('[data-slm-library-item="A25-004"]:visible').click();
+   await p.locator("article.md-typeset h1").filter({hasText:"Bài mỏ neo A25-004"}).waitFor();
+   await back();await lowerModels.waitFor();
+  }
   for(const theme of ["default","slate"]){await scheme(theme);await fit();await p.screenshot({path:visualDir+"/lower-pilot-models-"+engine+"-"+width+"-"+theme+".png"});await visualSample("lower-c3-models",lowerModels,theme);await visualSample("lower-c3-topic-rail",lowerModels.locator(".slm-library-controls"),theme);}
   await lowerModels.locator('[data-slm-library-topic-rail] button[data-value="09"]').click();
   const modelPage=p.url(),modelTrigger=lowerModels.locator('[data-slm-library-item="WX09-SYS-003"]:visible');
@@ -532,7 +574,7 @@ async function submit(page,card,item){
    for(const models of [false,true]){
     await go("luyen-tap/"+(models?"bai-mau-tieu-bieu/":"tu-luan/"));
     const catalog=p.locator("[data-slm-library-catalog]");await catalog.waitFor();
-    const expected=g=>models?g.items.filter(q=>q.model):g.items.filter(q=>q.depth!=="overview_pending_deep_solution");
+    const expected=g=>g.items.filter(q=>q.role===(models?"anchor":"written"));
     const checkVisible=async(g)=>{
      const items=expected(g),visible=catalog.locator(models?"[data-slm-library-item]:visible":"[data-slm-lower-group]:visible");
      if(models){assert.deepEqual((await visible.evaluateAll(ns=>ns.map(n=>n.dataset.slmLibraryItem))).sort(),items.map(q=>q.id).sort());}
@@ -551,6 +593,7 @@ async function submit(page,card,item){
     await catalog.locator('[data-slm-library-path-rail] button[data-value="topic"]').click();
     for(const g of lowerData.groups.filter(g=>g.kind==="Chuyên đề")){
      await catalog.locator('[data-slm-library-topic-rail] button[data-value="'+g.number+'"]').click();await checkVisible(g);
+     if(!models&&g.number==="25")assert.equal(await catalog.locator(".slm-library-status").textContent(),"Chưa có bài tự luận trong mục này.");
     }
    }
    for(const q of lowerIds.values()){
@@ -567,19 +610,27 @@ async function submit(page,card,item){
    // Old direct links resolve to actual topic practice, not an old library or modal.
    const wx09Url=new URL(lowerIds.get("WX09-SYS-003").href,base+"luyen-tap/tu-luan/").href;
    await settled();await p.goto(base+"luyen-tap/tu-luan/?topic=CT09#wx09-sys-003",{waitUntil:"commit"});await p.waitForURL(wx09Url,{waitUntil:"domcontentloaded"});await settled();
-   await topicWritten.waitFor();await topicWritten.locator("#wx09-sys-003").waitFor();assert.equal(await p.locator("[data-slm-lower-item-modal],[data-written-exercise-library]").count(),0);
+   await p.locator('[data-slm-lower-topic-models][data-ready="1"] #wx09-sys-003').waitFor();assert.equal(await p.locator("[data-slm-lower-item-modal],[data-written-exercise-library]").count(),0);
    // All topic metadata/anchors are checked against actual built pages;
    // exercise all 23 nonempty practice sections in one representative engine.
    for(const g of lowerData.groups.filter(g=>g.kind==="Chuyên đề"&&g.items.length)){
     const files=fs.readdirSync("site/kien-thuc").filter(n=>n.startsWith(g.number+"-")&&fs.existsSync(path.join("site/kien-thuc",n,"bai-tap/index.html")));
     assert.equal(files.length,1);await go("kien-thuc/"+files[0]+"/bai-tap/");
+    const topicPayload=await p.locator("#slm-r3-lower-topic-projection").evaluate(n=>JSON.parse(n.textContent));
+    assert.equal(topicPayload.topic,g.number,"Topic route identity "+g.number);
+    assert(topicPayload.items.every(q=>q.primaryTopic===g.number),"Missing or mismatched primary topic "+g.number);
     await topicWritten.waitFor();assert(await p.locator('article.md-typeset a[href="#bai-tu-luan"]').count()>0,"Direct topic Written entry "+g.number);
-    const expected=g.items.filter(q=>q.origin==="legacy").map(q=>q.id).sort();
-    const actual=await topicWritten.locator("[data-thpt-canonical-item]").evaluateAll(ns=>ns.map(n=>n.dataset.thptCanonicalItem).sort());
-    assert.deepEqual(actual,expected,"CĐ inline coverage "+g.number);
-    const related=await topicWritten.locator("[data-slm-library-item]").evaluateAll(ns=>ns.map(n=>n.dataset.slmLibraryItem).sort());
-    assert.deepEqual(related,g.items.filter(q=>q.origin!=="legacy"&&q.depth!=="overview_pending_deep_solution").map(q=>q.id).sort());
-    assert.equal(await topicWritten.locator("input,.thpt-r4-formative-submit").count(),0,"Written no fake submit");
+    for(const role of ["written","anchor"]){
+     const section=role==="written"?topicWritten:p.locator('[data-slm-lower-topic-models][data-ready="1"]');
+     const records=g.items.filter(q=>q.role===role);
+     if(role==="anchor"&&!records.length){assert.equal(await p.locator("[data-slm-lower-topic-models]").count(),0);continue;}
+     await section.waitFor();
+     const actual=await section.locator("[data-thpt-canonical-item]").evaluateAll(ns=>ns.map(n=>n.dataset.thptCanonicalItem).sort());
+     assert.deepEqual(actual,records.filter(q=>q.origin==="legacy").map(q=>q.id).sort(),"CĐ exclusive inline role "+g.number+"/"+role);
+     const related=await section.locator("[data-slm-library-item]").evaluateAll(ns=>ns.map(n=>n.dataset.slmLibraryItem).sort());
+     assert.deepEqual(related,records.filter(q=>q.origin!=="legacy").map(q=>q.id).sort(),"CĐ exclusive linked role "+g.number+"/"+role);
+     assert.equal(await section.locator("input,.thpt-r4-formative-submit,.written-paper-reminder").count(),0,"Written no fake submit or redundant reminder");
+    }
    }
    await go("luyen-tap/tu-luan/?legacy=1");await p.locator("[data-slm-library-path-rail]").waitFor();assert.equal(await p.locator("[data-written-exercise-library]").count(),0);
   }

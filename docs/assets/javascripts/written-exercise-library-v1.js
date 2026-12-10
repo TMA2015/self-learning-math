@@ -186,8 +186,7 @@
       fig.append(img,el("figcaption","","Hình minh họa theo giả thiết; không dùng hình để suy thêm dữ kiện."));prompt.appendChild(fig);
     }
 
-    const reminder=el("p","written-paper-reminder","✍️ Tự giải trên giấy trước khi mở hướng dẫn.");
-    const help=makeHelpPanel(card,x);
+     const help=makeHelpPanel(card,x);
     const links=el("div","written-exercise-links");
     x.remediation_links.forEach(l=>{const a=el("a","",l.label+" →");a.href=base()+l.href.replace(/^\.\.\//,"");links.appendChild(a);});
 
@@ -195,8 +194,8 @@
       card.dataset.thptCanonicalItem=x.exercise_id;
       rich.dataset.slmTutorPublicStem="1";
       card.setAttribute("aria-label",x.title);
-      card.append(prompt,reminder,help,links);
-    }else card.append(top,prompt,reminder,help,links);
+      card.append(prompt,help,links);
+    }else card.append(top,prompt,help,links);
     return card;
   };
   let publicDataPromise=null;
@@ -232,9 +231,7 @@
 
 
     const shell=el("div","written-library-shell");
-    const intro=el("div","written-library-note");
-    intro.innerHTML="<strong>Làm trên giấy trước.</strong> Chỉ mở hướng dẫn khi em đã tự thử. Rubric dùng để tự đối chiếu, không tạo điểm Readiness.";
-    const controls=el("div","written-library-controls");
+     const controls=el("div","written-library-controls");
     const select=(name)=>{const x=document.createElement("select");x.className="written-library-select";x.setAttribute("aria-label",name);return x;};
     const fillOptions=(node,entries,value)=>{
       node.replaceChildren();
@@ -320,7 +317,7 @@
     typeSelect.addEventListener("change",()=>{type=typeSelect.value;render();});
     levelSelect.addEventListener("change",()=>{level=levelSelect.value;render();});
     kindSelect.addEventListener("change",()=>{kind=kindSelect.value;render();});
-    shell.append(intro,controls,curriculumNote,count,results);
+    shell.append(controls,curriculumNote,count,results);
     root.replaceChildren(shell);root.dataset.ready="1";render();
     // New library example-page deep links target the existing WX source card.
     // The catalog is asynchronous, so browser-native initial hash scrolling alone is not enough.
