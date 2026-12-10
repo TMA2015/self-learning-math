@@ -324,16 +324,19 @@ const submitFormative=(card,q,kind)=>{
  });
  card.append(input,button,status,result);
 };
+const writtenRole=q=>{if(q.role==="ANCHOR_TAG")return "anchor";if(q.role==="WRITTEN")return "written";throw Error("G11_WRITTEN_ROLE_UNCLASSIFIED "+q.item_id);};
 const exerciseCard=(q,kind,number=1,help=null)=>{
  const card=mk("section","g11-supp-exercise");
  card.id=idAnchor(q.item_id);
  card.dataset.canonicalItem=q.item_id;
  card.dataset.thptCanonicalItem=q.item_id; // PUBLIC single active Golden question for Gemini stem-only context
  card.dataset.exposureRole=q.role;
- card.append(mk("p","thpt-r4-eyebrow",kind==="written"?"BÀI TẬP TỰ LUẬN":
+ const model=kind==="written"&&writtenRole(q)==="anchor";
+ if(kind==="written")card.dataset.slmWrittenRole=writtenRole(q);
+ card.append(mk("p","thpt-r4-eyebrow",kind==="written"?(model?"BÀI MỎ NEO":"BÀI TẬP TỰ LUẬN"):
   q.role==="SGK_CORE"?"CORE":q.role==="SGK_APPLICATION"?"VẬN DỤNG":"LUYỆN TẬP"));
  const publicStem=mk("h3","g11-supp-question-stem");const bridge=window.SLMG11SupplementBank;if(kind==="written"&&bridge?.mode==="practice")bridge.renderWrittenStem(publicStem,q.item_id);else addText(publicStem,q.stem);
- card.append(mk("h4","",kind==="written"?"Bài tự luận "+number:"Câu "+number),publicStem);
+ card.append(mk("h4","",kind==="written"?(model?"Bài mỏ neo ":"Bài tự luận ")+number:"Câu "+number),publicStem);
  submitFormative(card,q,kind);
  if(help){
   const details=mk("details","g11-supp-help g11-supp-modal-help");
@@ -353,9 +356,11 @@ const practice=(root,bank,kind)=>{
   const section=mk("section","g11-supp-topic");
   section.id="g11-supp-group-"+group.toLowerCase();
   section.append(mk("h2","",topicName[group]||group));
-  const cards=items.filter(x=>groupOf(x)===group).map((q,i)=>exerciseCard(q,kind,i+1));
-   cards.forEach(card=>section.append(card));
-   compactDeck(section,cards,kind==="written"?"Tự luận":"Core và Luyện tập");
+  for(const role of kind==="written"?["written","anchor"]:["formative"]){
+   const rows=items.filter(x=>groupOf(x)===group&&(kind!=="written"||writtenRole(x)===role));if(!rows.length)continue;
+   const deck=mk("section","g11-supp-role-panel"),label=role==="anchor"?"Bài mẫu tiêu biểu":role==="written"?"Tự luận":"Core và Luyện tập";
+   const cards=rows.map((q,i)=>exerciseCard(q,kind,i+1));deck.append(mk("h3","",label),...cards);compactDeck(deck,cards,label);section.append(deck);
+  }
   root.append(section);
  }
  typeset(root);
@@ -367,10 +372,14 @@ const practiceHub=(root,bank,unit)=>{
  const golden=window.THPT_GOLDEN_RUNTIME,bridge=window.SLMG11SupplementBank;if(!golden)throw Error("GOLDEN_RUNTIME_MISSING: G11 supplement");
  miniNav(root);
  const experience=unit==="EXPERIENCE";
+ const roleSource=document.getElementById("slm-r3-library-role-map");
+ const writtenRoles=roleSource?JSON.parse(roleSource.textContent):null;
+ if(document.body.hasAttribute("data-slm-r3-shell")&&!writtenRoles)throw Error("G11_WRITTEN_ROLE_MAP_MISSING");
  const topics=experience?["E01","E02"]:bank.year.map(x=>x.id);
+ if(writtenRoles&&bank.written.filter(q=>topics.includes(groupOf(q))).some(q=>writtenRoles[q.item_id]!==writtenRole(q)))throw Error("G11_WRITTEN_ROLE_DRIFT");
  header(root,experience?"SGK TRANG 99–104 · HOẠT ĐỘNG THỰC HÀNH":"SGK TRANG 105–109 · ÔN TẬP CUỐI NĂM",
-   experience?"Core, Luyện tập, Vận dụng và Tự luận · Hai hoạt động":"Core, Luyện tập, Vận dụng và Tự luận · Mười chủ điểm");
- root.append(paragraph(bridge?"Chọn chủ điểm và thẻ Core, Luyện tập, Vận dụng hoặc Tự luận. Mỗi lần một câu; bài tương tác được chấm và ghi nhận kết quả, tự luận tự đối chiếu.":"Chọn chủ điểm và thẻ Core, Luyện tập, Vận dụng hoặc Tự luận. Mỗi lần một câu trong cửa sổ Golden; tự làm rồi nộp để đối chiếu. Không ghi điểm hoặc Skill Mastery."));
+   experience?"Luyện tập · Hai hoạt động":"Luyện tập · Mười chủ điểm");
+ 
  const dialog=mk("dialog","thpt-r4-practice-dialog g11-supp-dialog");
  dialog.setAttribute("aria-label","Luyện tập Toán 11");
  const top=mk("header","thpt-r4-modal-top g11-supp-modal-head");
@@ -390,7 +399,7 @@ const practiceHub=(root,bank,unit)=>{
   if(tabs)tabs.activate(entry.topic);
   if(current)current.button.setAttribute("aria-expanded","false");
   current=entry;entry.button.setAttribute("aria-expanded","true");
-  dialog.toggleAttribute("data-sgk-supplement-golden",!!bridge&&entry.role!=="SGK_WRITTEN");
+  dialog.toggleAttribute("data-sgk-supplement-golden",!!bridge&&!entry.written);
   title.textContent=(experience?"Hoạt động thực hành":"Ôn tập cuối năm")+" · "+(topicName[entry.topic]||entry.topic)+" · "+entry.label;
   stage.replaceChildren(entry.panel);
   lifecycle.open(entry.button);
@@ -410,7 +419,8 @@ const practiceHub=(root,bank,unit)=>{
    ["SGK_CORE","Core",topicFor(topic,bank).filter(q=>q.role==="SGK_CORE"),"formative"],
    ["SGK_PRACTICE","Luyện tập",topicFor(topic,bank).filter(q=>q.role==="SGK_PRACTICE"),"formative"],
    ["SGK_APPLICATION","Vận dụng",topicFor(topic,bank).filter(q=>q.role==="SGK_APPLICATION"),"formative"],
-   ["SGK_WRITTEN","Tự luận",bank.written.filter(q=>groupOf(q)===topic),"written"]
+   ["SGK_WRITTEN","Tự luận",bank.written.filter(q=>groupOf(q)===topic&&writtenRole(q)==="written"),"written"],
+   ["SGK_ANCHOR","Bài mỏ neo",bank.written.filter(q=>groupOf(q)===topic&&writtenRole(q)==="anchor"),"written"]
   ];
   for(const [role,label,oldItems,itemKind]of roles){
    const items=bridge&&itemKind==="formative"?bridge.collection(topic,role.replace(/^SGK_/,"")).map(id=>{const q=bank.items.find(q=>q.item_id===id);if(!q)throw Error("SGK G11 missing legacy identity "+id);return q}):oldItems;
@@ -419,7 +429,7 @@ const practiceHub=(root,bank,unit)=>{
    const copy=mk("div");
    copy.append(mk("p","thpt-r4-practice-card-kind",label),
     mk("strong","",(topicName[topic]||topic)+" · "+label),
-    mk("small","",items.length+" câu · "+(role==="SGK_WRITTEN"?"Rubric /4":"Một câu mỗi lần")+(bridge&&itemKind==="formative"?" · Chấm điểm":" · Tự đối chiếu")));
+    mk("small","",items.length+" câu · "+(itemKind==="written"?"Rubric /4":"Một câu mỗi lần")+(bridge&&itemKind==="formative"?" · Chấm điểm":" · Tự đối chiếu")));
    const button=mk("button","thpt-r4-practice-open","✎ Mở "+label);
    button.type="button";button.dataset.g11SuppOpen=topic+"-"+role;
    button.setAttribute("aria-haspopup","dialog");button.setAttribute("aria-expanded","false");
@@ -434,7 +444,7 @@ const practiceHub=(root,bank,unit)=>{
    });
    questions.forEach(q=>panel.append(q));
    compactDeck(panel,questions,label);
-   const entry={topic,label,role,button,panel,questions};
+   const entry={topic,label,role,button,panel,questions,written:itemKind==="written"};
    panels.push(entry);button.addEventListener("click",()=>openPanel(entry));
   }
   const back=mk("a","g11-supp-return",experience?"Về kiến thức hoạt động này":"Về kiến thức chủ điểm này");
