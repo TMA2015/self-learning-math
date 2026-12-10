@@ -616,6 +616,9 @@ async function submit(page,card,item){
    for(const g of lowerData.groups.filter(g=>g.kind==="Chuyên đề"&&g.items.length)){
     const files=fs.readdirSync("site/kien-thuc").filter(n=>n.startsWith(g.number+"-")&&fs.existsSync(path.join("site/kien-thuc",n,"bai-tap/index.html")));
     assert.equal(files.length,1);await go("kien-thuc/"+files[0]+"/bai-tap/");
+    const topicPayload=await p.locator("#slm-r3-lower-topic-projection").evaluate(n=>JSON.parse(n.textContent));
+    assert.equal(topicPayload.topic,g.number,"Topic route identity "+g.number);
+    assert(topicPayload.items.every(q=>q.primaryTopic===g.number),"Missing or mismatched primary topic "+g.number);
     await topicWritten.waitFor();assert(await p.locator('article.md-typeset a[href="#bai-tu-luan"]').count()>0,"Direct topic Written entry "+g.number);
     for(const role of ["written","anchor"]){
      const section=role==="written"?topicWritten:p.locator('[data-slm-lower-topic-models][data-ready="1"]');

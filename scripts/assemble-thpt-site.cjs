@@ -309,7 +309,9 @@ function projectLowerLibrary(chapters,legacy,anchors,digest,exists,topicRoutes){
    if(!g.items.some(q=>q.id===row.id))g.items.push(row);
   }
  }
- const anchorBase="../../kien-thuc/25-tong-hop-on-thi-10/";
+ const anchorTopic=anchors.source_topic?.match(/^(\d{2})-[a-z0-9-]+$/)?.[1];
+ check(anchorTopic==="25"&&topicRoutes.get(anchorTopic)==="kien-thuc/"+anchors.source_topic+"/bai-tap/","anchor catalog topic boundary");
+ const anchorBase="../../kien-thuc/"+anchors.source_topic+"/";
  for(const x of anchors.anchors){
   check(x.publication_status==="published"&&x.learning_layer==="Entrance10"&&["full_solution_with_variants","overview_pending_deep_solution"].includes(x.content_depth),"anchor boundary "+x.id);
   const uri=x.deep_dive_uri||x.source_uri;
@@ -317,13 +319,14 @@ function projectLowerLibrary(chapters,legacy,anchors,digest,exists,topicRoutes){
   for(const p of x.figure_uris||[])asset(p);
   if(x.source_uri)destination(anchorBase+x.source_uri);
   if(x.deep_dive_uri)destination(anchorBase+x.deep_dive_uri);
-  const row=register({id:x.id,version:anchors.schema_version,versionScope:"catalog",digest:digest(lowerStable(x)),origin:"anchor25",role:"anchor",model:true,href:anchorBase+uri,title:x.title,groupKey:"entrance10",groupTitle:"Ôn thi vào lớp 10",difficulty:x.learning_layer,depth:x.content_depth,representative:x.representative});
-  addTopic("25",row);
+  const row=register({id:x.id,version:anchors.schema_version,versionScope:"catalog",digest:digest(lowerStable(x)),origin:"anchor25",role:"anchor",model:true,href:anchorBase+uri,title:x.title,groupKey:"entrance10",groupTitle:"Ôn thi vào lớp 10",difficulty:x.learning_layer,depth:x.content_depth,representative:x.representative,primaryTopic:anchorTopic});
+  addTopic(anchorTopic,row);
  }
  groups.push(...topicGroups.values());
  for(const g of groups){
   check(new Set(g.items.map(q=>q.id)).size===g.items.length,"duplicate group");
   check(g.items.every(q=>records.get(q.id)===q),"identity divergence");
+  if(g.kind==="Chuyên đề")check(g.items.every(q=>q.primaryTopic===g.number),"primary topic consumer mismatch "+g.number);
  }
  const all=[...records.values()],native=all.filter(q=>q.origin==="sgk"),wx=all.filter(q=>q.origin==="legacy"),a25=all.filter(q=>q.origin==="anchor25");
  check(all.every(q=>["written","anchor"].includes(q.role)&&q.model===(q.role==="anchor")),"exclusive learner role");
