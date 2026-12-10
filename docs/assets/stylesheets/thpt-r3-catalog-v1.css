@@ -224,3 +224,9 @@ body[data-slm-r3-thcs] dialog[data-slm-lower-item-modal] .written-help-action{fl
 
 [data-slm-lower-topic-written] .thpt-r4-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:0 0 16px}
 @media(max-width:760px){[data-slm-lower-topic-written] .thpt-r4-grid{grid-template-columns:minmax(0,1fr)}}
+
+body[data-slm-r3-thcs] dialog[data-slm-lower-item-modal] .written-exercise-problem{padding:0}
+body[data-slm-r3-thcs] dialog[data-slm-lower-item-modal] .written-rich{font-size:16px;line-height:1.65}
+body[data-slm-r3-thcs] dialog[data-slm-lower-item-modal] .written-paper-reminder{margin:12px 0;padding:8px 12px}
+body[data-slm-r3-thcs] dialog[data-slm-lower-item-modal] .written-help{margin:12px 0}
+body[data-slm-r3-thcs] dialog[data-slm-lower-item-modal] .written-exercise-links{padding:12px 0 0}

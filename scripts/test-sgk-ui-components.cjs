@@ -89,6 +89,14 @@ async function submit(page,card,item){
   const back=async()=>{await settled();await p.goBack({waitUntil:"domcontentloaded"});await settled();};
   const scheme=async theme=>p.locator("body").evaluate((b,t)=>b.dataset.mdColorScheme=t,theme);
   const fit=async()=>assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),"Overflow "+p.url());
+  // Compare the actual public learning dialog across adapters and programs.
+  const frameSignatures={};
+  const frameSignature=modal=>modal.evaluate(d=>{
+   const head=d.querySelector(".thpt-r4-modal-top,.topic-core-dialog__head"),main=d.querySelector(".thpt-r4-modal-main,.topic-core-dialog__body"),title=head.querySelector("h2"),close=head.querySelector("[data-thpt-modal-close],.topic-core-dialog__close");
+   const get=(n,keys)=>keys.map(k=>getComputedStyle(n)[k]);
+   return {frame:get(d,["width","maxHeight","borderRadius","borderTopWidth","borderTopColor","backgroundColor","color"]),header:get(head,["backgroundColor","paddingTop","paddingRight","paddingBottom","paddingLeft","borderBottomColor"]),title:get(title,["fontSize","fontWeight","lineHeight","color"]),main:get(main,["backgroundColor","paddingTop","paddingRight","paddingBottom","paddingLeft","overflowY"]),close:get(close,["minHeight","borderRadius","borderColor","backgroundColor","color","fontSize","fontWeight"])};
+  });
+  const checkFrame=async(modal,theme)=>{const signature=await frameSignature(modal);if(frameSignatures[theme])assert.deepEqual(signature,frameSignatures[theme],"Shared Golden modal "+p.url());else frameSignatures[theme]=signature;};
   // Both representative programmes in each viewport/theme; additional grade
   // adapters at tablet width, with actual public bank records.
   for(const grade of width===820?[6,7,8,9,10,11,12]:[6,10]){
@@ -96,7 +104,7 @@ async function submit(page,card,item){
    const trigger=p.locator("[data-slm-practice-tile] button").first();await trigger.click();
    const modal=p.locator("dialog[open]"),card=modal.locator("[data-slm-public-formative]").first();await card.waitFor();
    const modalItem=(await bank(p)).items[await card.getAttribute("data-thpt-canonical-item")],signatures={};
-   for(const theme of ["default","slate"]){await scheme(theme);const v=await controls(card,modalItem);compareStyle(v);
+   for(const theme of ["default","slate"]){await scheme(theme);const v=await controls(card,modalItem);compareStyle(v);await checkFrame(modal,theme);
     assert(v.labels.every(x=>x.badge===x.id&&x.type==="radio"),"Core native choice badges");signatures[theme]=v;await fit();}
    await inspectDisclosures(p,card);await submit(p,card,modalItem);await p.keyboard.press("Escape");await modal.waitFor({state:"hidden"});
    await go(lesson(grade));
@@ -313,6 +321,7 @@ async function submit(page,card,item){
      const topicLink=catalog.locator("[data-slm-library-item='"+id+"']:visible");assert.equal(await topicLink.count(),1,"Topic representative "+id);
      await topicLink.click();
      const modal=p.locator("dialog[open]");await modal.waitFor();
+     for(const theme of ["default","slate"]){await scheme(theme);await checkFrame(modal,theme);}
      assert.equal(await modal.locator("[data-thpt-canonical-item='"+id+"']").count(),1);
      const details=modal.locator("details").first();if(await details.count())await details.locator("summary").click();
      assert.equal(await receipts(p),before);await p.keyboard.press("Escape");await modal.waitFor({state:"hidden"});
@@ -440,19 +449,33 @@ async function submit(page,card,item){
   for(const theme of ["default","slate"]){await scheme(theme);await fit();await p.screenshot({path:visualDir+"/lower-c3-inline-geometry-"+engine+"-"+width+"-"+theme+".png"});await visualSample("lower-c3-inline-geometry",geomCard,theme);}
   const chapterUrl=p.url();
   const supplement=p.locator('[data-slm-lower-written-supplement] [data-slm-library-item="WX16-QUAD-001"]');
-  await supplement.click();const legacyGeom=p.locator('dialog[data-slm-lower-item-modal="WX16-QUAD-001"][open]');await legacyGeom.waitFor();
-  const legacyGeomCard=legacyGeom.locator("#wx16-quad-001");await legacyGeomCard.waitFor();
+  const supplementHref=await supplement.evaluate(n=>n.href);
+  assert.equal(supplementHref,new URL(lowerIds.get("WX16-QUAD-001").href,base+"luyen-tap/tu-luan/").href);
+  await supplement.click();
+  const topicWritten=p.locator('[data-slm-lower-topic-written][data-ready="1"]');await topicWritten.waitFor();
+  const legacyGeomCard=topicWritten.locator("#wx16-quad-001");await legacyGeomCard.waitFor();
+  assert.equal(p.url(),supplementHref);assert.equal(await legacyGeomCard.count(),1);
   assert.equal(await legacyGeomCard.getAttribute("data-thpt-canonical-item"),"WX16-QUAD-001");
+  assert.equal(await p.locator("[data-slm-lower-item-modal]").count(),0,"CĐ Written must be inline");
   assert(await legacyGeomCard.locator('[data-help-target="hints"]').count(),"Reviewed hint overlay retained");
   await legacyGeomCard.locator('[data-help-target="solution"]').click();await legacyGeomCard.locator('[data-help-panel="solution"]:visible').waitFor();
   assert.equal(await p.evaluate(()=>localStorage.getItem("toan-thcs-practice-v1")),lowerBefore);
-  await p.keyboard.press("Escape");await legacyGeom.waitFor({state:"hidden"});assert.equal(p.url(),chapterUrl,"Supplement must close in chapter");assert.equal(await p.locator(".written-exercise-card:visible").count(),0);
+  for(const theme of ["default","slate"]){await scheme(theme);await fit();await visualSample("lower-c3-topic-written",legacyGeomCard,theme);}
+  await back();await p.locator('[data-thpt-canonical-item="'+nativeGeom+'"]').waitFor();assert.equal(p.url(),chapterUrl);
   await back();await lowerCat.waitFor();assert.equal(new URL(p.url()).searchParams.get("topic"),"CT16");assert.equal(await lowerCat.locator('[data-slm-library-topic-rail] button[data-value="16"]').getAttribute("aria-pressed"),"true");assert.equal(await p.locator("dialog[data-slm-lower-library-chooser][open]").count(),0);
+  // CĐ tab points at the same actual Written item, not a content modal.
+  const wxGroup=lowerCat.locator('[data-slm-lower-group]:visible').filter({hasText:lowerIds.get("WX16-QUAD-001").groupTitle});
+  assert.equal(await wxGroup.count(),1);
+  await wxGroup.click();
+  if(await chooser.count())await chooser.locator('[data-slm-library-item="WX16-QUAD-001"]').click();
+  await topicWritten.waitFor();await legacyGeomCard.waitFor();assert.equal(p.url(),supplementHref);
+  assert.equal(await p.locator("[data-slm-lower-item-modal]").count(),0);
+  await back();await lowerCat.waitFor();assert.equal(new URL(p.url()).searchParams.get("topic"),"CT16");
   await go("luyen-tap/bai-mau-tieu-bieu/");const lowerModels=p.locator("[data-slm-library-catalog]");await lowerModels.waitFor();
   assert.equal(await lowerModels.locator("[data-slm-library-topic-rail] button").count(),25);
   await lowerModels.locator('[data-slm-written-grade-rail] button[data-grade="9"]').click();
   const modelLink=lowerModels.locator('[data-slm-library-item="WX09-SYS-003"]:visible');assert.equal(await modelLink.count(),1);
-  const modelHref=new URL(lowerIds.get("WX09-SYS-003").href,base+"luyen-tap/tu-luan/");modelHref.pathname=new URL(base+"luyen-tap/bai-mau-tieu-bieu/").pathname;
+  const modelHref=new URL(lowerIds.get("WX09-SYS-003").href,base+"luyen-tap/tu-luan/");modelHref.pathname=new URL(base+"luyen-tap/bai-mau-tieu-bieu/").pathname;modelHref.searchParams.set("topic","CT09");modelHref.searchParams.set("pilotItem","WX09-SYS-003");
   assert.equal(await modelLink.evaluate(n=>n.href),modelHref.href);
   await lowerModels.locator('[data-slm-library-path-rail] button[data-value="topic"]').click();
   await lowerModels.locator('[data-slm-library-topic-rail] button[data-value="01"]').click();
@@ -482,7 +505,7 @@ async function submit(page,card,item){
   const ownerCard=ownerModal.locator('#wx02-num-004');await ownerCard.waitFor();
   assert.equal(await ownerCard.locator(".written-exercise-head,.written-chip").count(),0);
   assert.equal((await ownerModal.locator(".thpt-r4-modal-heading h2").innerText()),lowerIds.get("WX02-NUM-004").title);
-  for(const theme of ["default","slate"]){await scheme(theme);await fit();await p.screenshot({path:visualDir+"/lower-c3-owner-model-"+engine+"-"+width+"-"+theme+".png"});await visualSample("lower-c3-owner-model",ownerModal,theme);}
+  for(const theme of ["default","slate"]){await scheme(theme);await fit();await checkFrame(ownerModal,theme);await p.screenshot({path:visualDir+"/lower-c3-owner-model-"+engine+"-"+width+"-"+theme+".png"});await visualSample("lower-c3-owner-model",ownerModal,theme);}
   await ownerModal.locator("[data-thpt-modal-close]").click();await ownerModal.waitFor({state:"hidden"});
   assert.equal(p.url(),ownerPage);assert(await ownerModel.isVisible());
   const algebraId="THCS-G9-CHIII-B09-W01",algebraUrl=new URL(lowerIds.get(algebraId).href,base+"luyen-tap/tu-luan/");
@@ -541,12 +564,30 @@ async function submit(page,card,item){
    const figure=p.locator('dialog[data-slm-lower-item-modal="WX16-QUAD-005"][open] .written-exercise-figure img');await figure.waitFor();
    await figure.scrollIntoViewIfNeeded();await p.waitForFunction(()=>{const n=document.querySelector('dialog[open] .written-exercise-figure img');return n?.complete&&n.naturalWidth>0;});
    await p.keyboard.press("Escape");
-   await go("luyen-tap/tu-luan/?topic=CT09#wx09-sys-003");
-   const oldModal=p.locator('dialog[data-slm-lower-item-modal="WX09-SYS-003"][open]');await oldModal.locator("#wx09-sys-003").waitFor();await p.keyboard.press("Escape");await oldModal.waitFor({state:"hidden"});
-   await p.locator("[data-slm-library-catalog]").waitFor();assert.equal(await p.locator("[data-written-exercise-library],[data-model-examples-library]").count(),0);
-   assert.equal(new URL(p.url()).searchParams.get("topic"),"CT09");assert.equal(new URL(p.url()).hash,"");
+   // Old direct links resolve to actual topic practice, not an old library or modal.
+   const wx09Url=new URL(lowerIds.get("WX09-SYS-003").href,base+"luyen-tap/tu-luan/").href;
+   await settled();await p.goto(base+"luyen-tap/tu-luan/?topic=CT09#wx09-sys-003",{waitUntil:"commit"});await p.waitForURL(wx09Url,{waitUntil:"domcontentloaded"});await settled();
+   await topicWritten.waitFor();await topicWritten.locator("#wx09-sys-003").waitFor();assert.equal(await p.locator("[data-slm-lower-item-modal],[data-written-exercise-library]").count(),0);
+   // All topic metadata/anchors are checked against actual built pages;
+   // exercise all 23 nonempty practice sections in one representative engine.
+   for(const g of lowerData.groups.filter(g=>g.kind==="Chuyên đề"&&g.items.length)){
+    const files=fs.readdirSync("site/kien-thuc").filter(n=>n.startsWith(g.number+"-")&&fs.existsSync(path.join("site/kien-thuc",n,"bai-tap/index.html")));
+    assert.equal(files.length,1);await go("kien-thuc/"+files[0]+"/bai-tap/");
+    await topicWritten.waitFor();
+    const expected=g.items.filter(q=>q.origin==="legacy").map(q=>q.id).sort();
+    const actual=await topicWritten.locator("[data-thpt-canonical-item]").evaluateAll(ns=>ns.map(n=>n.dataset.thptCanonicalItem).sort());
+    assert.deepEqual(actual,expected,"CĐ inline coverage "+g.number);
+    const related=await topicWritten.locator("[data-slm-library-item]").evaluateAll(ns=>ns.map(n=>n.dataset.slmLibraryItem).sort());
+    assert.deepEqual(related,g.items.filter(q=>q.origin!=="legacy"&&q.depth!=="overview_pending_deep_solution").map(q=>q.id).sort());
+    assert.equal(await topicWritten.locator("input,.thpt-r4-formative-submit").count(),0,"Written no fake submit");
+   }
    await go("luyen-tap/tu-luan/?legacy=1");await p.locator("[data-slm-library-path-rail]").waitFor();assert.equal(await p.locator("[data-written-exercise-library]").count(),0);
   }
+  await go("kien-thuc/09-he-phuong-trinh/core/");
+  const coreTrigger=p.locator(".topic-micro-start").first();await coreTrigger.waitFor();await coreTrigger.click();
+  const oldCore=p.locator("dialog.topic-core-dialog[open]");await oldCore.waitFor();
+  for(const theme of ["default","slate"]){await scheme(theme);await checkFrame(oldCore,theme);await fit();await visualSample("lower-c3-core-modal",oldCore,theme);}
+  await p.keyboard.press("Escape");await oldCore.waitFor({state:"hidden"});
   await go("hoc-theo-lop/lop-9/chuong-iii/tu-kiem-tra-chuong/?pilotItem="+algebraId);
   await p.locator("[data-slm-r3-end-question]").waitFor();
   assert.equal(await p.locator("[data-slm-lower-item-modal],[data-floating-ai]").count(),0,"Protected END isolation");

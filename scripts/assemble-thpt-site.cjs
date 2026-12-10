@@ -476,7 +476,7 @@ for(const g of lowerLibraryProjection.groups.filter(g=>g.kind.startsWith("SGK"))
 for(const g of lowerLibraryProjection.groups.filter(g=>g.kind==="Chuyên đề"&&g.items.length)){
  const route=lowerTopicRoutes.get(g.number),p=path.join(main,route,"index.html");
  let html=fs.readFileSync(p,"utf8");
- assert(!html.includes('id="slm-r3-lower-topic-projection"'),"Duplicate topic Written section");
+ assert(!html.includes('id="slm-r3-lower-topic-projection"')&&!html.includes('id="bai-tu-luan"'),"Duplicate topic Written section");
  const script="assets/javascripts/thpt-r3-catalog-v1.js",style="assets/stylesheets/thpt-r3-catalog-v1.css",renderer="assets/javascripts/written-exercise-library-v1.js";
  const version=asset=>crypto.createHash("sha256").update(fs.readFileSync(path.join(main,asset))).digest("hex").slice(0,16);
  const rel=path.relative(path.dirname(p),main).split(path.sep).join("/");
