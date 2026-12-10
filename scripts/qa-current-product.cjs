@@ -8,6 +8,7 @@ const UI=new Set([
  "docs/assets/javascripts/class-learning-v1.js","docs/assets/javascripts/route-module-loader-v2.js",
  "docs/assets/javascripts/floating-ai-tutor-v1.js","docs/assets/javascripts/written-exercise-library-v1.js",
  "docs/assets/javascripts/thpt-r3-catalog-v1.js","docs/assets/javascripts/thpt-topic01-release-tabs-v1.js",
+ "docs/assets/javascripts/thpt-g11-supplement-p99-p109-r00.js",
  "docs/assets/stylesheets/thpt-r3-catalog-v1.css","hooks/topic_markdown_fixes.py",
  "scripts/assemble-thpt-site.cjs","scripts/build-thpt-shared-exercise-projection.py",
  "docs/assets/javascripts/sticky-nav-v1.js","docs/assets/stylesheets/site-design-system.css"
@@ -54,6 +55,7 @@ function selfTest(){
  assert.deepEqual(classify([["M","AGENTS.md"]]),{scope:"METADATA",deploy:false});
  assert.deepEqual(classify(ui),{scope:"SHARED_UI",deploy:true});
  assert.deepEqual(classify([["M","docs/assets/javascripts/written-exercise-library-v1.js"]]),{scope:"SHARED_UI",deploy:true});
+ assert.deepEqual(classify([["M","docs/assets/javascripts/thpt-g11-supplement-p99-p109-r00.js"]]),{scope:"SHARED_UI",deploy:true});
  assert.equal(classify([["D","docs/assets/javascripts/written-exercise-library-v1.js"]]).scope,"HOLD");
  assert.equal(classify([["A","docs/assets/javascripts/written-exercise-library-v1.js"]]).scope,"HOLD");
  assert.equal(classify([["M",".github/workflows/qa-pr.yml"]]).scope,"QA_CONTROL");
@@ -180,7 +182,7 @@ async function browser(base,head,dir){
  const p=plan(base,head);assert(p.scope!=="METADATA");
  // Test the affected component contract first. No historical lesson fixture
  // or new workflow is needed for a shared UI change.
- const uiComponents=new Set(["docs/assets/javascripts/written-exercise-library-v1.js","docs/assets/javascripts/sticky-nav-v1.js","docs/assets/stylesheets/site-design-system.css","docs/assets/javascripts/thpt-r3-catalog-v1.js","docs/assets/stylesheets/thpt-r3-catalog-v1.css","docs/assets/javascripts/thpt-topic01-release-tabs-v1.js","scripts/assemble-thpt-site.cjs","scripts/test-sgk-ui-components.cjs"]);
+ const uiComponents=new Set(["docs/assets/javascripts/written-exercise-library-v1.js","docs/assets/javascripts/sticky-nav-v1.js","docs/assets/stylesheets/site-design-system.css","docs/assets/javascripts/thpt-r3-catalog-v1.js","docs/assets/stylesheets/thpt-r3-catalog-v1.css","docs/assets/javascripts/thpt-topic01-release-tabs-v1.js","docs/assets/javascripts/thpt-g11-supplement-p99-p109-r00.js","scripts/assemble-thpt-site.cjs","scripts/test-sgk-ui-components.cjs"]);
  if(p.rows.some(([,f])=>uiComponents.has(f)))for(const engine of ["chromium","webkit"])run("node",["scripts/test-sgk-ui-components.cjs",engine]);
  const projection=path.join(dir,"lower-bank.json");
  run("python3",["-c",lowerProjection,projection]);

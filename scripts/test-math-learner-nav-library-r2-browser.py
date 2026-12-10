@@ -337,7 +337,7 @@ with sync_playwright() as pw:
         assert catalog.locator('[data-slm-library-topic-rail] button[data-value="02"]').get_attribute("aria-pressed")=="true"
         page.goto(BASE+"luyen-tap/?kind=anchor#wx09-sys-003",wait_until="domcontentloaded")
         page.wait_for_url("**/kien-thuc/09-he-phuong-trinh/bai-tap/#wx09-sys-003",timeout=18000)
-        section=page.locator("[data-slm-lower-topic-written][data-ready='1']")
+        section=page.locator("[data-slm-lower-topic-models][data-ready='1']")
         section.locator(".written-exercise-card#wx09-sys-003").wait_for(state="visible",timeout=18000)
         assert page.locator("[data-slm-lower-item-modal],[data-written-exercise-library],[data-model-examples-library]").count()==0
         assert page.evaluate("localStorage.getItem('library-r2-qa-sentinel')")=="untouched"
