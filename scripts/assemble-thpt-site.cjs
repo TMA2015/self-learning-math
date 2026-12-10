@@ -254,7 +254,7 @@ function lowerTopicFor(grade,chapter,lesson){
  if(!primary||!chapter.roadmap.some(x=>x.startsWith(primary+"-")))fail("G9 chapter "+chapter.chapter);
  return primary;
 }
-function projectLowerLibrary(chapters,legacy,anchors,digest,exists){
+function projectLowerLibrary(chapters,legacy,anchors,digest,exists,topicRoutes){
  const check=(ok,msg)=>{if(!ok)throw Error("THCS_LIBRARY "+msg)};
  const records=new Map(),groups=[],topicGroups=new Map();
  const topics=new Map(legacy.exercises.map(x=>[x.topic_id.slice(2),x.topic_title]));
@@ -295,7 +295,8 @@ function projectLowerLibrary(chapters,legacy,anchors,digest,exists){
   check(x.academic_review?.status==="APPROVED"&&(x.exercise_kind==="anchor"||x.exercise_kind==="standard"),"legacy role "+x.exercise_id);
   check(x.problem_markdown&&x.rubric?.length&&x.problem_type_title&&x.rubric.reduce((n,p)=>n+Number(p.points),0)===x.rubric_total&&(x.full_solution_markdown||x.solution_steps?.length),"legacy source "+x.exercise_id);
   asset(x.figure_uri);
-  const row=register({id:x.exercise_id,version:legacy.schema_version,versionScope:"catalog",digest:digest(lowerStable(x)),origin:"legacy",role:x.exercise_kind==="anchor"?"anchor":"written",model:x.exercise_kind==="anchor",href:"../../luyen-tap/tu-luan/?topic="+x.topic_id+"&pilotItem="+x.exercise_id+"#"+x.exercise_id.toLowerCase(),title:x.title,groupKey:x.problem_type_id,groupTitle:x.problem_type_title,difficulty:x.level,primaryTopic:x.topic_id.slice(2),legacyPlacements:x.kntt_placements||[]});
+  const topicRoute=topicRoutes.get(x.topic_id.slice(2));check(topicRoute,"missing topic route "+x.topic_id);
+  const row=register({id:x.exercise_id,version:legacy.schema_version,versionScope:"catalog",digest:digest(lowerStable(x)),origin:"legacy",role:x.exercise_kind==="anchor"?"anchor":"written",model:x.exercise_kind==="anchor",href:"../../"+topicRoute+"#"+x.exercise_id.toLowerCase(),title:x.title,groupKey:x.problem_type_id,groupTitle:x.problem_type_title,difficulty:x.level,primaryTopic:x.topic_id.slice(2),legacyPlacements:x.kntt_placements||[]});
   destination(row.href);addTopic(x.topic_id.slice(2),row);
   if(x.kntt_placements?.length)placedIds++;
   for(const p of x.kntt_placements||[]){
@@ -437,11 +438,20 @@ const lowerChapters=[6,7,8,9].flatMap(grade=>{
    placements:JSON.parse(fs.readFileSync(path.join(root,stem+"_PLACEMENTS.json"),"utf8"))};
  });
 });
+const lowerTopicRoutes=new Map();
+for(const e of fs.readdirSync(path.join(main,"kien-thuc"),{withFileTypes:true})){
+ const match=e.name.match(/^(\d{2})-/);
+ if(!e.isDirectory()||!match)continue;
+ const route="kien-thuc/"+e.name+"/bai-tap/";
+ if(!fs.existsSync(path.join(main,route,"index.html")))continue;
+ assert(!lowerTopicRoutes.has(match[1]),"Duplicate topic practice "+match[1]);lowerTopicRoutes.set(match[1],route);
+}
+assert.equal(lowerTopicRoutes.size,25);
 const lowerLibraryProjection=projectLowerLibrary(lowerChapters,
  lowerCanonicalAsset("assets/data/written-exercises/written-exercise-library-v1.json"),
  lowerCanonicalAsset("assets/data/anchors/anchor-catalog-v1.json"),
  s=>crypto.createHash("sha256").update(s).digest("hex"),
- p=>fs.existsSync(path.join(main,p)));
+ p=>fs.existsSync(path.join(main,p)),lowerTopicRoutes);
 // CĐ25 original deep links and overview fragments are retained, including
 // the non-representative 011 deep source; do not require nonexistent overview.
 for(const q of lowerCanonicalAsset("assets/data/anchors/anchor-catalog-v1.json").anchors){
@@ -461,6 +471,26 @@ for(const g of lowerLibraryProjection.groups.filter(g=>g.kind.startsWith("SGK"))
  assert(!html.includes('id="slm-r3-lower-chapter-projection"'),"Duplicate THCS chapter projection");
  for(const q of g.items.filter(q=>q.origin==="sgk"))assert(html.includes('id="'+q.id.toLowerCase()+'"'),"Missing native Written deep link "+q.id);
  fs.writeFileSync(p,html.replace("</body>",()=>'<script type="application/json" id="slm-r3-lower-chapter-projection">'+JSON.stringify(data).replace(/</g,"\\u003c")+'</script></body>'),"utf8");
+}
+// CĐ practice is the learner-facing home of reviewed WX, not a second bank.
+for(const g of lowerLibraryProjection.groups.filter(g=>g.kind==="Chuyên đề"&&g.items.length)){
+ const route=lowerTopicRoutes.get(g.number),p=path.join(main,route,"index.html");
+ let html=fs.readFileSync(p,"utf8");
+ assert(!html.includes('id="slm-r3-lower-topic-projection"'),"Duplicate topic Written section");
+ const script="assets/javascripts/thpt-r3-catalog-v1.js",style="assets/stylesheets/thpt-r3-catalog-v1.css",renderer="assets/javascripts/written-exercise-library-v1.js";
+ const version=asset=>crypto.createHash("sha256").update(fs.readFileSync(path.join(main,asset))).digest("hex").slice(0,16);
+ const rel=path.relative(path.dirname(p),main).split(path.sep).join("/");
+ assert(html.includes("</article>")&&html.includes("</body>")&&html.includes("</head>"),"Topic practice markup");
+ const items=g.items.filter(q=>q.depth!=="overview_pending_deep_solution");
+ const section='<section data-slm-lower-topic-written="1" id="bai-tu-luan"><h2>Bài tập tự luận</h2><div data-slm-lower-topic-items></div></section>';
+ html=html.replace("</article>",()=>section+"</article>");
+ const rendererRx=new RegExp('(src="[^"]*'+renderer.replaceAll(".","\\.")+')(?:\\?v=[a-f0-9]{16})?"',"g");
+ assert.equal([...html.matchAll(rendererRx)].length,1,"Missing Written renderer "+route);
+ html=html.replace(rendererRx,(_,prefix)=>prefix+'?v='+version(renderer)+'"');
+ // No R3 shell takeover of existing CĐ practice engine or assessment.
+ html=html.replace("</head>",()=>'<link rel="stylesheet" href="'+rel+'/'+style+'?v='+version(style)+'"></head>');
+ html=html.replace("</body>",()=>'<script type="application/json" id="slm-r3-lower-topic-projection">'+JSON.stringify({topic:g.number,items}).replace(/</g,"\\u003c")+'</script><script defer src="'+rel+'/'+script+'?v='+version(script)+'"></script></body>');
+ fs.writeFileSync(p,html,"utf8");
 }
 console.log("PASS THCS library metadata: 39 chapters, 25 topics, 294 unique source records, 528 navigation placements, 44 models; source/version/digest/rubric/asset/route verified");
 console.log("PASS THPT library metadata: "+libraryGroups.length+" groups, "+eligible.size+" canonical Written, "+libraryModels.size+" selected examples");

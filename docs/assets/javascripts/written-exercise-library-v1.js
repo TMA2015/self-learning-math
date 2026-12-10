@@ -203,10 +203,12 @@
   window.SLMWrittenLibraryV1=Object.freeze({
     async renderItem(id,host){
       if(!/^WX[A-Z0-9-]+$/.test(id)||!(host instanceof HTMLElement)||
-        !/\/(?:luyen-tap\/(?:tu-luan|bai-mau-tieu-bieu)|hoc-theo-lop\/lop-[6-9]\/chuong-[ivx]+\/tu-luan)\/(?:index\.html)?$/.test(location.pathname))throw Error("WRITTEN_PUBLIC_ITEM");
+        !/\/(?:luyen-tap\/(?:tu-luan|bai-mau-tieu-bieu)|hoc-theo-lop\/lop-[6-9]\/chuong-[ivx]+\/tu-luan|kien-thuc\/\d{2}-[a-z0-9-]+\/bai-tap)\/(?:index\.html)?$/.test(location.pathname))throw Error("WRITTEN_PUBLIC_ITEM");
       if(!publicDataPromise)publicDataPromise=loadLibraryData().catch(err=>{publicDataPromise=null;throw err});
       const data=await publicDataPromise,x=data.exercises.find(q=>q.exercise_id===id&&q.academic_review?.status==="APPROVED");
       if(!x)throw Error("WRITTEN_PUBLIC_ID");
+      const topic=location.pathname.match(/\/kien-thuc\/(\d{2})-[a-z0-9-]+\/bai-tap\//)?.[1];
+      if(topic&&x.topic_id!=="CT"+topic)throw Error("WRITTEN_TOPIC_PLACEMENT");
       const card=makeCard(x,true);host.replaceChildren(card);return card;
     }
   });
