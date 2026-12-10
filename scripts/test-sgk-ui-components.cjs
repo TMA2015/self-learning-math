@@ -70,8 +70,23 @@ async function submit(page,card,item){
  for(const width of [390,820,1440]){
   const ctx=await browser.newContext({viewport:{width,height:960},serviceWorkers:"block"});
   await ctx.route("**/*",r=>{const u=new URL(r.request().url());if(u.origin==="http://127.0.0.1:8765")return r.continue();if(u.href.includes("/npm/mathjax@")&&u.pathname.includes("/es5/")){const f=path.resolve("node_modules/mathjax/es5",u.pathname.split("/es5/")[1]);if(fs.existsSync(f))return r.fulfill({path:f})}return r.abort()});
-  const p=await ctx.newPage(),errors=[];p.on("pageerror",e=>errors.push(e.message));
-  const go=async route=>{assert((await p.goto(base+route,{waitUntil:"domcontentloaded"}))?.ok(),route);};
+  const p=await ctx.newPage(),errors=[];p.on("pageerror",e=>errors.push({url:p.url(),message:e.message}));
+  // Global taxonomy initialization fetches its base and extension in sequence.
+  // Complete the real startup contract before navigating away, including
+  // after real browser Back and fragment reload. Do not ignore page errors.
+  const settled=async()=>{
+   const snapshot=await p.evaluate(async()=>{
+    const observer=window.RoadmapTaxonomyV2Observer;
+    if(!observer)return {installed:false,expected:[...document.scripts].some(s=>s.src.includes("taxonomy-v2-evidence-observer-v1.js"))};
+    await observer.ready;
+    const d=observer.debugSnapshot();
+    return {installed:true,policy_ready:d.policy_ready,policy_error:d.policy_error,extension_error:d.ct09_p1c2_extension_error,extension:Boolean(d.ct09_p1c2_extension)};
+   });
+   if(snapshot.installed)assert(snapshot.policy_ready&&!snapshot.policy_error&&!snapshot.extension_error&&snapshot.extension,"Taxonomy initialization "+p.url()+" "+JSON.stringify(snapshot));
+   else assert(!snapshot.expected,"Missing taxonomy runtime "+p.url());
+  };
+  const go=async route=>{await settled();assert((await p.goto(base+route,{waitUntil:"domcontentloaded"}))?.ok(),route);await settled();};
+  const back=async()=>{await settled();await p.goBack({waitUntil:"domcontentloaded"});await settled();};
   const scheme=async theme=>p.locator("body").evaluate((b,t)=>b.dataset.mdColorScheme=t,theme);
   const fit=async()=>assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),"Overflow "+p.url());
   // Both representative programmes in each viewport/theme; additional grade
@@ -171,10 +186,10 @@ async function submit(page,card,item){
      // fragment handler and then a separate full document load.
      await summary.click();assert(!await details.first().evaluate(d=>d.open));
      const fragment=route+"#"+encodeURIComponent(anchor);
-     await p.goto(base+fragment,{waitUntil:"domcontentloaded"});
+     await settled();await p.goto(base+fragment,{waitUntil:"domcontentloaded"});await settled();
      await p.locator("details[data-slm-r3-mistake][open]").first().waitFor();
      assert.equal(await p.locator("[data-slm-r3-mistake-pane]:visible").count(),1,"Legacy same-document error link");
-     assert((await p.reload({waitUntil:"domcontentloaded"}))?.ok(),"Reload error deep link");
+     await settled();assert((await p.reload({waitUntil:"domcontentloaded"}))?.ok(),"Reload error deep link");await settled();
      await p.locator("details[data-slm-r3-mistake][open]").first().waitFor();
      assert.equal(await p.locator("[data-slm-r3-mistake-pane]:visible").count(),1,"Legacy error deep link");
     }
@@ -313,7 +328,7 @@ async function submit(page,card,item){
     const original=p.locator("#hpt-g10-chvi-wri-15-01");await original.waitFor();
     assert.equal(await p.locator("[data-thpt-written-canonical]").count(),10);
     for(const id of ["tu-luan-thuong-demo","bai-mo-neo-demo"]){
-     await p.goto(base+route+"#"+id,{waitUntil:"domcontentloaded"});await p.locator("#"+id).waitFor();
+     await settled();await p.goto(base+route+"#"+id,{waitUntil:"domcontentloaded"});await settled();await p.locator("#"+id).waitFor();
     }
     // Group entries land on existing public practice and open the native
     // Written tile, never the first record of an unrelated mixed group.
@@ -432,7 +447,7 @@ async function submit(page,card,item){
   await legacyGeomCard.locator('[data-help-target="solution"]').click();await legacyGeomCard.locator('[data-help-panel="solution"]:visible').waitFor();
   assert.equal(await p.evaluate(()=>localStorage.getItem("toan-thcs-practice-v1")),lowerBefore);
   await p.keyboard.press("Escape");await legacyGeom.waitFor({state:"hidden"});assert.equal(p.url(),chapterUrl,"Supplement must close in chapter");assert.equal(await p.locator(".written-exercise-card:visible").count(),0);
-  await p.goBack({waitUntil:"domcontentloaded"});await lowerCat.waitFor();assert.equal(new URL(p.url()).searchParams.get("topic"),"CT16");assert.equal(await lowerCat.locator('[data-slm-library-topic-rail] button[data-value="16"]').getAttribute("aria-pressed"),"true");assert.equal(await p.locator("dialog[data-slm-lower-library-chooser][open]").count(),0);
+  await back();await lowerCat.waitFor();assert.equal(new URL(p.url()).searchParams.get("topic"),"CT16");assert.equal(await lowerCat.locator('[data-slm-library-topic-rail] button[data-value="16"]').getAttribute("aria-pressed"),"true");assert.equal(await p.locator("dialog[data-slm-lower-library-chooser][open]").count(),0);
   await go("luyen-tap/bai-mau-tieu-bieu/");const lowerModels=p.locator("[data-slm-library-catalog]");await lowerModels.waitFor();
   assert.equal(await lowerModels.locator("[data-slm-library-topic-rail] button").count(),25);
   await lowerModels.locator('[data-slm-written-grade-rail] button[data-grade="9"]').click();
@@ -477,7 +492,7 @@ async function submit(page,card,item){
   const ownerNative=p.locator('[data-thpt-canonical-item="THCS-G9-CHIII-B08-W01"]');await ownerNative.waitFor();
   assert.equal(new URL(p.url()).hash,"#thcs-g9-chiii-b08-w01");
   assert.equal(await p.locator("[data-slm-lower-item-modal],button.thpt-r4-practice-open").count(),0);
-  await p.goBack({waitUntil:"domcontentloaded"});await lowerCat.waitFor();
+  await back();await lowerCat.waitFor();
   assert.equal(await lowerCat.locator('[data-slm-library-chapter-rail] button[data-value="III"]').getAttribute("aria-pressed"),"true");
   await go(algebraUrl.pathname.slice(1)+algebraUrl.search+algebraUrl.hash);
   const algebraCard=p.locator('[data-thpt-canonical-item="'+algebraId+'"]'),algebraStem=algebraCard.locator("[data-slm-tutor-public-stem]");
@@ -555,7 +570,7 @@ async function submit(page,card,item){
   const upper=p.locator("[data-thpt-r4-shortcut-dialog]");await upper.waitFor();
   assert.equal(await upper.locator("[data-thpt-math-lab-shortcut]").evaluate(a=>a.href),lab,"One shared Math Lab destination");
   assert.equal(await upper.locator("details nav a").count(),6,"THPT shortcut regression");
-  await p.keyboard.press("Escape");await fit();assert.deepEqual(errors,[]);
+  await p.keyboard.press("Escape");await fit();await settled();assert.deepEqual(errors,[]);
   await ctx.close();console.log("PASS SGK shared controls, Written grade filters, THCS 8+1 and shared Math Lab",engine,width);
  }
  }finally{await browser.close()}
