@@ -107,12 +107,46 @@ Bước 0 đã được Owner chấp thuận trong cuộc trao đổi đánh gi�
 2. **Áp dụng Golden THPT 1.0 cho THCS.** Kế thừa shell/nút/tab/thẻ/nhãn, điều hướng, modal, typography và hành vi đã nghiệm thu; mẫu HTML thống nhất chỉ để xác nhận các màn hình THCS và đặc thù cần giữ, không phát minh giao diện khác. Owner duyệt mẫu; pilot tích hợp đại diện số học và hình học trên môi trường cô lập, kiểm luồng SGK/CĐ, công thức, hình, tương tác, dữ liệu thử và responsive trước nhân rộng. Chưa chọn bài/chương pilot tại bước 1.
 3. **Soạn Kiến thức SGK theo Lớp → Chương → Bài** (mặc định lớp 6, 7, 8, 9). Mỗi bài bám khung SGK KNTT; đúng bốn tab, Kiến thức SGK tổng hợp trung thành kiến thức cốt lõi, tập trung chất lượng diễn giải Khám phá kiến thức, Ví dụ và Lỗi thường gặp. Tự giải và tự kiểm toán/sư phạm; NotebookLM chỉ khi cần hoặc Owner yêu cầu, không mặc định review từng bài. Notebook THCS hiện có 8 SGK và 5 permanent nguồn cũ 01–05 theo ảnh Owner; thêm SBT và cập nhật permanent đúng phiên bản canonical trước review liên quan, không tuyên bố đã đồng bộ. Chỉ nội dung phục vụ học sinh. Nối Core/Luyện tập đã có theo ID/kỹ năng/phạm vi; bổ sung bài tập khi có thiếu hụt thực chất và quyền tương ứng. Dùng chương làm đơn vị hoàn thiện, không yêu cầu một PR/CI mỗi bài.
 4. **Phát hành SGK** theo lô chương/nhóm tương thích khi nguồn đủ, không chờ đủ bốn lớp; giữ URL/dữ liệu và quyền Owner. Xác định hợp đồng Tự kiểm tra cuối chương sớm; chỉ hiển thị hoạt động sẵn sàng, không suy PASS từ manifest theo CĐ.
-5. **Chuẩn hóa rồi phát hành lại 25 CĐ.** Một bản thảo Kiến thức mỗi CĐ; tái dùng nội dung tốt, tổ chức lại mạch và bỏ phần trùng/thừa, giữ ranh giới CĐ22/CĐ24/CĐ25 và các lớp kiến thức. Đúng ba trang; không Core riêng trong hành trình CĐ mới, giữ deep link/URL Core lịch sử hoặc chuyển hướng đúng nội dung. Không nhân bản bài tập.
+5. **Chuẩn hóa rồi phát hành lại 25 CĐ — Owner 10/12/2026, [#1217](https://github.com/TMA2015/self-learning-math/issues/1217).** Dọn bản thảo và xác lập một nguồn/CĐ → đánh giá chương trình 25 CĐ và chốt bố cục với Owner (tham chiếu THPT, xét giá trị từng mục cũ) → chuẩn hóa/bổ sung Kiến thức và Golden UI (pilot trước nhân rộng) → tổ chức Luyện tập chỉ INTERACTIVE và tự luận thường, Core cũ là cấp độ đầu tiên → chuẩn hóa Tự kiểm tra → kế hoạch lô, QA đúng phạm vi, quyền phát hành và LIVE mẫu. Giữ đặc thù CĐ01/22/24/25, lớp kiến thức, ID, deep link và lịch sử; không nhân bản bài tập. Bài mỏ neo chỉ tổ chức tại Thư viện → Bài mẫu tiêu biểu; đích mở bài từ thư viện phải giữ đúng nguồn, không tạo nhóm bài mỏ neo trong Luyện tập. Đây là đích nâng cấp, không tuyên bố UI hiện tại đã đạt hoặc tự sửa THPT ngoài #1217.
 6. **Hoàn thiện kho bài tập chung và Tự kiểm tra cuối chương.** Kiểm ID/nguồn/version/placement, giữ lịch sử và nguồn duy nhất; không nhập câu Readiness riêng tư hoặc chưa được phép. Bổ sung đúng phần thiếu; không đổi schema, điểm hoặc Mastery chỉ để đồng nhất.
 7. **Nghiệm thu THCS 1.0** (tên mốc quản trị, không đổi version runtime): hai hành trình hoàn chỉnh, đúng chuẩn, trải nghiệm thực, bảo toàn dữ liệu/chức năng, quyền riêng tư và tương thích THPT; kiểm đúng bản được phép phát hành.
 8. **Nghiên cứu tương tác** sau mốc trên, ưu tiên hình học nếu có ích; không tự đổi engine.
 
 PR #153, #155, #565 đã đóng unmerged; ba lỗi CĐ24 nêu ở phần kiểm kê chưa được coi đã sửa. Phân số không phải chương được chọn để biên soạn trước; ví dụ cũ chỉ minh họa một ca nghiệm thu có thể dùng khi phù hợp.
+
+## Điểm vào bản thảo Kiến thức CĐ THCS — #1217
+
+Owner 10/12/2026 chốt dọn bản thảo trước nghiên cứu bố cục. Snapshot main `c517cd7e0b0013180dcfcc2ce18e8d6a1cc4b887`, gh-pages `3d6bb985404502902cc32abc31093653bdc97804`: cây đầy đủ, 25/25 nguồn index.md trong nav và 25/25 route đã phát hành. **Chỉ sửa trực tiếp đúng 25 tệp dưới đây.** Không chép sang prototypes/content-drafts hay tạo bản R1/R2 cạnh tranh. SHA blob dưới đây là mốc kiểm kê, không là pin bất biến cho lần biên soạn sau.
+
+| CĐ | Nguồn Kiến thức duy nhất | Blob tại mốc |
+|---|---|---|
+| 01 | [`01-ban-do-chuong-trinh/index.md`](../docs/kien-thuc/01-ban-do-chuong-trinh/index.md) | `e18d6c8ca6160b71552e4ac61f622c2add8cbda0` |
+| 02 | [`02-so-va-phep-tinh/index.md`](../docs/kien-thuc/02-so-va-phep-tinh/index.md) | `a5ab9fe7e0fbf8186928e6bb7357578b485b67b3` |
+| 03 | [`03-ti-le-ti-le-thuc/index.md`](../docs/kien-thuc/03-ti-le-ti-le-thuc/index.md) | `8276948e101e99ad73e5d3282b79678320a1e976` |
+| 04 | [`04-bieu-thuc-dai-so/index.md`](../docs/kien-thuc/04-bieu-thuc-dai-so/index.md) | `44f9bad016397ea7bdca398be050b9608adbcfc2` |
+| 05 | [`05-7-hang-dang-thuc/index.md`](../docs/kien-thuc/05-7-hang-dang-thuc/index.md) | `6e34411e59ebf8589ba8ee14f2464edd5c0e822f` |
+| 06 | [`06-phan-tich-da-thuc/index.md`](../docs/kien-thuc/06-phan-tich-da-thuc/index.md) | `866420ac8cda089354b3d0ef7b673828ae34313c` |
+| 07 | [`07-phan-thuc-dai-so/index.md`](../docs/kien-thuc/07-phan-thuc-dai-so/index.md) | `9479a2528dc28f00d90caf3050b667404ae4dfbf` |
+| 08 | [`08-phuong-trinh-bat-phuong-trinh/index.md`](../docs/kien-thuc/08-phuong-trinh-bat-phuong-trinh/index.md) | `f17b2d4ddee59fd096760b4bc3df0b8698899223` |
+| 09 | [`09-he-phuong-trinh/index.md`](../docs/kien-thuc/09-he-phuong-trinh/index.md) | `48775e9882404d9a0f7d6fa73d745f8425a7f92b` |
+| 10 | [`10-ham-so-do-thi/index.md`](../docs/kien-thuc/10-ham-so-do-thi/index.md) | `bbba2357371803f641410ad8b5cf61980d7c3081` |
+| 11 | [`11-can-thuc/index.md`](../docs/kien-thuc/11-can-thuc/index.md) | `dbee35c82c1c65ee0b439bde2e453c8ab6bd9d61` |
+| 12 | [`12-phuong-trinh-bac-hai-viete/index.md`](../docs/kien-thuc/12-phuong-trinh-bac-hai-viete/index.md) | `5fac90056006eaf52bc52c28ca83152c30c27c0a` |
+| 13 | [`13-goc-va-duong-thang/index.md`](../docs/kien-thuc/13-goc-va-duong-thang/index.md) | `3438f2fa81dfaf9be6e48b0c71035386c09c0b73` |
+| 14 | [`14-tam-giac/index.md`](../docs/kien-thuc/14-tam-giac/index.md) | `f9fae782453f7126b39f123d728188d49787c149` |
+| 15 | [`15-duong-dong-quy/index.md`](../docs/kien-thuc/15-duong-dong-quy/index.md) | `3a478a322abfbb1530802d2c1afe54046ee22eb5` |
+| 16 | [`16-tu-giac/index.md`](../docs/kien-thuc/16-tu-giac/index.md) | `524b376bd6cc0004e2b4353604f8ac1551b2382b` |
+| 17 | [`17-thales-dong-dang/index.md`](../docs/kien-thuc/17-thales-dong-dang/index.md) | `8cb5a8ff770e91c8282980e4b1dc216170d5db25` |
+| 18 | [`18-he-thuc-luong/index.md`](../docs/kien-thuc/18-he-thuc-luong/index.md) | `10ccdd5acb458ee7485420b7093954b47ac497a8` |
+| 19 | [`19-duong-tron/index.md`](../docs/kien-thuc/19-duong-tron/index.md) | `b8c3a27f1fc7358ee7da5aeca3235e8fd1433e56` |
+| 20 | [`20-hinh-hoc-tong-hop/index.md`](../docs/kien-thuc/20-hinh-hoc-tong-hop/index.md) | `60f16771736ba62bd697c224bd43eaed469e1692` |
+| 21 | [`21-thong-ke/index.md`](../docs/kien-thuc/21-thong-ke/index.md) | `27b0938c5ee263a8c60dd73cf6d42d3d52d0d89a` |
+| 22 | [`22-dai-luong-dac-trung/index.md`](../docs/kien-thuc/22-dai-luong-dac-trung/index.md) | `bf5fe34b54ce07294c97beb9a4209ff0a543e0db` |
+| 23 | [`23-xac-suat/index.md`](../docs/kien-thuc/23-xac-suat/index.md) | `1b69ae97f0597a3c7b521ecb315cf2a5d3d82187` |
+| 24 | [`24-bai-toan-thuc-te/index.md`](../docs/kien-thuc/24-bai-toan-thuc-te/index.md) | `3c8f72939420855938396860dedbd02434edbb9d` |
+| 25 | [`25-tong-hop-on-thi-10/index.md`](../docs/kien-thuc/25-tong-hop-on-thi-10/index.md) | `2e1cdaa20d577b822fe1098772a94f931a0cb1c0` |
+
+**Bản thử ngừng dùng để biên soạn:** 35 tệp `docs/kien-thuc/*/preview-composition-r*.md` hoặc `preview-tabs-r*.md` (mỗi CĐ có một bản thử cuối; CĐ05/10/14/21/23 có thêm hai bản vòng trước) và `prototypes/math-knowledge/cd10-full-source-native-mkdocs-tabs-r2.md`. Xem [R14 source/image ledger](../docs/collaboration/math-knowledge-r14-all-25-source-image-release-ledger-20261024.md) xác nhận preview chưa đè index chính thức; [R17 source-safe](../docs/collaboration/math-knowledge-r17-source-sha-safe-presentation-pilot-20261024.md) xác nhận renderer dùng source gốc. Kiểm nội dung đại diện CĐ05/10/25 và prototype CĐ10: bản thử có nhãn chưa phát hành, khác cấu trúc/hình/điều hướng; không nhập nguyên bản thử hoặc suy nội dung tương đương. Không dùng chúng như nguồn canonical hoặc baseline thiết kế mới. 35/35 preview còn có route công khai trên gh-pages; test lịch sử R14/native-render còn tham chiếu. Giữ bytes lịch sử ở cây hiện tại, không sửa thêm; chỉ gỡ vật lý khi đã đối chiếu phần nội dung duy nhất, consumer thực và phương án giữ/chuyển hướng route đúng. Gộp việc xử lý route lịch sử vào lô UI khi có quyền và QA tương thích; không tạo archive sao chép. Không dùng hồ sơ review/receipt, Core, Luyện tập, Tự kiểm tra, đề luyện hay bài mỏ neo làm bản thảo Kiến thức thứ hai. Chúng có vai trò riêng, không xóa chỉ vì dọn bản thảo. Không kết luận đã kiểm toán học thuật từng preview hoặc tìm mọi bản sao ngoài GitHub.
 
 ## Điều kiện kích hoạt tài liệu
 

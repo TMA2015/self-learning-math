@@ -89,7 +89,7 @@ Ngoài trang Kiến thức, SGK có Core (củng cố kiến thức cơ bản c�
 | Trang | Chức năng |
 |---|---|
 | Kiến thức | Tổ chức theo mạch toán học, đủ các kiến thức SGK trong phạm vi, dẫn dắt bản chất, phát biểu chính thức, ví dụ, Vận dụng và lỗi thường gặp đặt tại nội dung phù hợp. |
-| Luyện tập | Các nhóm bài thật, từ củng cố cơ bản đến vận dụng, phối hợp và nâng cao; dùng lại bài Core SGK phù hợp ở cấp độ luyện tập cơ bản nhất. |
+| Luyện tập | Bài tương tác và tự luận thông thường, từ củng cố cơ bản đến vận dụng, phối hợp và nâng cao; Core là cấp đầu tiên, dùng lại bài Core phù hợp. Bài mỏ neo chỉ tổ chức trong Thư viện. |
 | Tự kiểm tra | Đánh giá toàn phạm vi CĐ; tự làm, nộp, nhận kết quả và lời giải theo quy tắc đánh giá. |
 
 CĐ không có trang Core riêng. Lỗi thường gặp có thể tích hợp tại mảng kiến thức thích hợp, không ép thêm trang/tab riêng. Mạch CĐ tiến từ nền đến kiến thức mới hoặc từ vấn đề đến công cụ, giải thích mối liên hệ giữa các mảng. Golden CĐ tổ chức tab ngang tối đa hai cấp theo nội dung thực; không ép số mảng/subtab.
@@ -124,7 +124,7 @@ Hình phục vụ việc hiểu hoặc hệ thống hóa kiến thức. Chọn h
 
 Bài tập có đề rõ, đúng toán, đáp án/rule và lời giải được kiểm tra, phân tầng phù hợp; nhiễu có ý nghĩa, không đánh đố bằng mơ hồ. Written có đề, lời giải đủ bước, rubric đúng tổng điểm và chấp nhận phương pháp khác đúng; học sinh có thể làm trên giấy. Không bắt gõ lời giải dài hay nộp ảnh nếu không có nhu cầu thực và năng lực đánh giá đáng tin cậy.
 
-Bài mỏ neo là bài tuyển chọn giải sâu, có nhận dạng, lý do chọn phương pháp, tư duy suy ngược khi phù hợp, gợi ý, lập luận và biến thể; không đồng nhất với mọi bài Written. Bảo toàn chuẩn chuyên biệt hiện hữu của bài mỏ neo, đề luyện THCS cho tới khi được thay thế có chủ đích. Phân biệt đề chính thức, mô phỏng có nguồn và đề tự biên soạn; không suy tần suất thi từ đề tự viết. Bài mới có giá trị suy luận, không chỉ thay số.
+Bài mỏ neo là bài tuyển chọn giải sâu, có nhận dạng, lý do chọn phương pháp, tư duy suy ngược khi phù hợp, gợi ý, lập luận và biến thể; không đồng nhất với mọi bài Written. Theo quyết định Owner 10/12/2026, bài mỏ neo được tổ chức tại Thư viện → Bài mẫu tiêu biểu, không phải nhóm bài Luyện tập SGK/CĐ; giữ liên kết đúng vai trò và một nguồn nội dung. Bảo toàn chuẩn chuyên biệt hiện hữu của bài mỏ neo, đề luyện THCS cho tới khi được thay thế có chủ đích. Phân biệt đề chính thức, mô phỏng có nguồn và đề tự biên soạn; không suy tần suất thi từ đề tự viết. Bài mới có giá trị suy luận, không chỉ thay số.
 
 ### 4.5. Xây dựng chuẩn học liệu từ sản phẩm
 
