@@ -66,18 +66,19 @@
    const ch=params.get("chapter"),roman=romans[Number(ch)-1]||ch;
    if(sgk.some(g=>gradeOf(g)===grade&&g.number===roman))chapter=roman;
   }
-  let linkedFilters=lowerPilot&&["kind","level","type","lesson"].some(k=>params.get(k)&&params.get(k)!=="all");
+  let linkedFilters=lowerPilot&&(["kind","level","type","lesson"].some(k=>params.get(k)&&params.get(k)!=="all")||Boolean(requestedGrade&&requestedTopic));
   const legacyFilter=q=>!linkedFilters||q.origin==="legacy"&&
    (!params.get("kind")||params.get("kind")==="all"||q.role===(params.get("kind")==="anchor"?"anchor":"written"))&&
    (!params.get("level")||params.get("level")==="all"||q.difficulty===params.get("level"))&&
    (!params.get("type")||params.get("type")==="all"||q.groupKey===params.get("type"))&&
-   (!params.get("lesson")||params.get("lesson")==="all"||q.legacyPlacements?.some(p=>String(p.grade)===grade&&(!params.get("chapter")||String(p.chapter)===params.get("chapter"))&&p.lesson===params.get("lesson")));
+   (!requestedGrade||!requestedTopic||q.legacyPlacements?.some(p=>String(p.grade)===requestedGrade&&(!params.get("chapter")||params.get("chapter")==="all"||[String(p.chapter),romans[p.chapter-1]].includes(params.get("chapter")))))&&
+   (!params.get("lesson")||params.get("lesson")==="all"||q.legacyPlacements?.some(p=>String(p.grade)===grade&&(!params.get("chapter")||[String(p.chapter),romans[p.chapter-1]].includes(params.get("chapter")))&&p.lesson===params.get("lesson")));
   if(linkedFilters&&!requestedGrade&&!requestedTopic){const first=topics.find(g=>g.items.some(legacyFilter));if(first){mode="topic";topic=first.number;}}
   const saveSelection=()=>{
    if(!lowerPilot)return;
    const u=new URL(location.href);u.hash="";for(const k of ["pilot","pilotItem","legacy","grade","chapter","topic"])u.searchParams.delete(k);
    if(mode==="sgk"){u.searchParams.set("grade",grade);if(chapter!=="all")u.searchParams.set("chapter",chapter);}
-   else u.searchParams.set("topic","CT"+topic);
+   else {u.searchParams.set("topic","CT"+topic);if(linkedFilters&&requestedGrade){u.searchParams.set("grade",requestedGrade);if(params.get("chapter"))u.searchParams.set("chapter",params.get("chapter"));}}
    if(!linkedFilters)for(const k of ["kind","level","type","lesson"])u.searchParams.delete(k);
    history.replaceState(history.state,"",u.href);
   };
@@ -237,10 +238,10 @@
    close.type="button";close.dataset.thptModalClose="";close.setAttribute("aria-label","Đóng bài");
    head.append(h);bar.append(head,close);dialog.append(bar,body);document.body.append(dialog);
    const d={dialog,h,body,sequence:0,after:null};
-   d.lifecycle=runtime.bindDialog({dialog,closeButton:close,onClose:()=>{d.sequence++;window.MathJax?.typesetClear?.([body]);body.replaceChildren();const fn=d.after;d.after=null;fn?.();}});
+   d.lifecycle=runtime.bindDialog({dialog,closeButton:close,onClose:()=>{d.sequence++;try{window.MathJax?.typesetClear?.([body]);}catch{}body.replaceChildren();const fn=d.after;d.after=null;fn?.();}});
    lowerWrittenDialog=d;
   }
-  const d=lowerWrittenDialog,token=++d.sequence;
+  const d=lowerWrittenDialog;if(d.dialog.open)throw Error("THCS_WRITTEN_ALREADY_OPEN");const token=++d.sequence;
   d.after=onClose;d.dialog.dataset.slmLowerItemModal=q.id;
   d.dialog.setAttribute("aria-label",models?"Bài mẫu tiêu biểu":"Bài tự luận");
   d.h.textContent=q.title;d.body.replaceChildren(el("p","","Đang tải bài…"));d.lifecycle.open(trigger);
@@ -249,7 +250,7 @@
   const host=el("div");
   renderer.renderItem(q.id,host).then(card=>{
    if(d.sequence!==token||!d.dialog.open)return;
-   d.body.replaceChildren(card);window.MathJax?.typesetPromise?.([card]).catch(()=>{});
+   d.body.replaceChildren(card);if(window.MathJax?.typesetPromise)window.MathJax.typesetPromise([card]).catch(()=>{});
   }).catch(()=>{if(d.sequence===token&&d.dialog.open)d.body.replaceChildren(el("p","","Không tải được bài. Đóng cửa sổ và thử lại."));});
  }
  function scrollNativeWritten(id){

@@ -186,8 +186,8 @@ async function submit(page,card,item){
   }
   console.log("PASS Golden THPT illustration, SGK overview, THCS mistake disclosures and legacy hash",engine,width);
   // All actual Written grade cards and links retained, filter exact inventory.
-  for(const lower of [true,false]){
-   await go(lower?"luyen-tap/tu-luan/?legacy=1":"thpt-preview/thu-vien/tu-luan/");
+  for(const lower of [false]){
+   await go("thpt-preview/thu-vien/tu-luan/");
    const rail=p.locator("[data-slm-written-grade-rail]");await rail.waitFor();
    const grades=lower?[6,7,8,9]:[10,11,12],counts=lower?[9,10,10,10]:[10,11,8];
    const all=p.locator("[data-slm-written-grade]");assert.equal(await all.count(),counts.reduce((a,b)=>a+b,0));
@@ -398,7 +398,8 @@ async function submit(page,card,item){
   await geomGroup.click();const chooser=p.locator("dialog[data-slm-lower-library-chooser][open]");await chooser.waitFor();
   assert.equal(await chooser.locator("[data-slm-library-item]").count(),2);
   const nativeGeom="THCS-G8-CHIII-B12-W01";
-  assert.equal(await chooser.locator('[data-slm-library-item="'+nativeGeom+'"]').getAttribute("href"),lowerIds.get(nativeGeom).href);
+  const canonicalNativeHref=q=>{const u=new URL(q.href,base+"luyen-tap/tu-luan/");u.searchParams.delete("pilotItem");return u.href;};
+  assert.equal(await chooser.locator('[data-slm-library-item="'+nativeGeom+'"]').evaluate(n=>n.href),canonicalNativeHref(lowerIds.get(nativeGeom)));
   await p.keyboard.press("Escape");await chooser.waitFor({state:"hidden"});assert(await geomGroup.evaluate(n=>document.activeElement===n));
   await lowerCat.locator('[data-slm-library-path-rail] button[data-value="topic"]').click();
   const lowerTopics=lowerCat.locator("[data-slm-library-topic-rail] button");
@@ -408,17 +409,21 @@ async function submit(page,card,item){
   const lowerTopicRail=lowerCat.locator("[data-slm-library-topic-rail]");
   if(width===390)assert(await lowerTopicRail.evaluate(n=>n.scrollWidth>n.clientWidth&&n.scrollLeft>0),"Independent horizontal topic scroll");
   await lowerTopicRail.locator('button[data-value="16"]').click();const topicGeom=lowerCat.locator('[data-slm-lower-group="sgk:hbh-dau-hieu"]:visible');await topicGeom.click();
-  await chooser.waitFor();assert.equal(await chooser.locator('[data-slm-library-item="'+nativeGeom+'"]').getAttribute("href"),lowerIds.get(nativeGeom).href);
+  await chooser.waitFor();assert.equal(await chooser.locator('[data-slm-library-item="'+nativeGeom+'"]').evaluate(n=>n.href),canonicalNativeHref(lowerIds.get(nativeGeom)));
   await chooser.locator('[data-slm-library-item="'+nativeGeom+'"]').click();
-  const geomModal=p.locator('dialog[data-slm-lower-item-modal="'+nativeGeom+'"][open]');await geomModal.waitFor();
-  const geomCard=geomModal.locator('[data-thpt-canonical-item="'+nativeGeom+'"]');await geomCard.waitFor();
+  // Native Written already has a full chapter page; no duplicate trigger/modal.
+  const geomCard=p.locator('[data-thpt-canonical-item="'+nativeGeom+'"]');await geomCard.waitFor();
+  assert.equal(new URL(p.url()).hash,"#"+nativeGeom.toLowerCase());
+  assert.equal(new URL(p.url()).searchParams.has("pilotItem"),false);
+  assert.equal(await geomCard.count(),1);assert.equal(await p.locator("[data-slm-lower-item-modal],button.thpt-r4-practice-open").count(),0);
   assert.equal(await geomCard.getAttribute("data-cd01-bank-version"),lowerIds.get(nativeGeom).version);
   assert.equal(await geomCard.locator(".thpt-r4-formative-submit,input").count(),0);
+  await p.waitForFunction(id=>{const n=document.getElementById(id.toLowerCase()),r=n?.getBoundingClientRect();return r&&r.top>=0&&r.top<innerHeight/2},nativeGeom);
   const geomSolution=geomCard.locator('[data-cd01-disclosure="solution"]');
   assert(!await geomSolution.evaluate(n=>n.open));await geomSolution.locator("summary").click();
   await geomSolution.locator("[data-cd01-bank-review]").waitFor();assert((await geomSolution.innerText()).includes("Rubric tự đối chiếu"));
-  for(const theme of ["default","slate"]){await scheme(theme);await fit();await p.screenshot({path:visualDir+"/lower-pilot-geometry-"+engine+"-"+width+"-"+theme+".png"});await visualSample("lower-c3-geometry",geomModal,theme);}
-  await p.keyboard.press("Escape");await geomModal.waitFor({state:"hidden"});assert(await p.locator("#"+nativeGeom.toLowerCase()).evaluate(n=>!!n.closest("article.md-typeset")));
+  for(const theme of ["default","slate"]){await scheme(theme);await fit();await p.screenshot({path:visualDir+"/lower-c3-inline-geometry-"+engine+"-"+width+"-"+theme+".png"});await visualSample("lower-c3-inline-geometry",geomCard,theme);}
+  const chapterUrl=p.url();
   const supplement=p.locator('[data-slm-lower-written-supplement] [data-slm-library-item="WX16-QUAD-001"]');
   await supplement.click();const legacyGeom=p.locator('dialog[data-slm-lower-item-modal="WX16-QUAD-001"][open]');await legacyGeom.waitFor();
   const legacyGeomCard=legacyGeom.locator("#wx16-quad-001");await legacyGeomCard.waitFor();
@@ -426,7 +431,8 @@ async function submit(page,card,item){
   assert(await legacyGeomCard.locator('[data-help-target="hints"]').count(),"Reviewed hint overlay retained");
   await legacyGeomCard.locator('[data-help-target="solution"]').click();await legacyGeomCard.locator('[data-help-panel="solution"]:visible').waitFor();
   assert.equal(await p.evaluate(()=>localStorage.getItem("toan-thcs-practice-v1")),lowerBefore);
-  await p.keyboard.press("Escape");await legacyGeom.waitFor({state:"hidden"});
+  await p.keyboard.press("Escape");await legacyGeom.waitFor({state:"hidden"});assert.equal(p.url(),chapterUrl,"Supplement must close in chapter");assert.equal(await p.locator(".written-exercise-card:visible").count(),0);
+  await p.goBack({waitUntil:"domcontentloaded"});await lowerCat.waitFor();assert.equal(new URL(p.url()).searchParams.get("topic"),"CT16");assert.equal(await lowerCat.locator('[data-slm-library-topic-rail] button[data-value="16"]').getAttribute("aria-pressed"),"true");assert.equal(await chooser.isVisible(),false);
   await go("luyen-tap/bai-mau-tieu-bieu/");const lowerModels=p.locator("[data-slm-library-catalog]");await lowerModels.waitFor();
   assert.equal(await lowerModels.locator("[data-slm-library-topic-rail] button").count(),25);
   await lowerModels.locator('[data-slm-written-grade-rail] button[data-grade="9"]').click();
@@ -442,26 +448,37 @@ async function submit(page,card,item){
   assert((await lowerModels.locator('[data-slm-library-item="A25-003"]').innerText()).includes("chưa có lời giải sâu"));
   for(const theme of ["default","slate"]){await scheme(theme);await fit();await p.screenshot({path:visualDir+"/lower-pilot-models-"+engine+"-"+width+"-"+theme+".png"});await visualSample("lower-c3-models",lowerModels,theme);await visualSample("lower-c3-topic-rail",lowerModels.locator(".slm-library-controls"),theme);}
   await lowerModels.locator('[data-slm-library-topic-rail] button[data-value="09"]').click();
-  await lowerModels.locator('[data-slm-library-item="WX09-SYS-003"]:visible').click();
+  const modelPage=p.url(),modelTrigger=lowerModels.locator('[data-slm-library-item="WX09-SYS-003"]:visible');
+  await modelTrigger.click();
   const anchorModal=p.locator('dialog[data-slm-lower-item-modal="WX09-SYS-003"][open]');await anchorModal.waitFor();
   const anchorCard=anchorModal.locator("#wx09-sys-003"),anchorStem=anchorCard.locator("[data-slm-tutor-public-stem]");
-  await anchorStem.waitFor();
+  await anchorStem.waitFor();assert.equal(p.url(),modelPage,"Model must stay on same catalog");assert.equal(await anchorCard.locator(".written-exercise-meta,.written-exercise-head").count(),0);assert.equal(await p.locator("[data-written-exercise-library],[data-model-examples-library]").count(),0);
   const tutor=anchorModal.locator("[data-floating-ai]");await tutor.locator(".floating-ai-launcher").click();
   assert((await tutor.locator(".floating-ai-head small").innerText()).includes((await anchorStem.textContent()).replace(/\s+/g," ").trim().slice(0,180)));
   await tutor.locator(".floating-ai-close").click();
   await anchorCard.locator('[data-help-target="solution"]').click();await anchorCard.locator('[data-help-panel="solution"]:visible').waitFor();
   assert.equal(await p.evaluate(()=>localStorage.getItem("toan-thcs-practice-v1")),lowerBefore);
-  await p.keyboard.press("Escape");await anchorModal.waitFor({state:"hidden"});
-  const algebraId="THCS-G9-CHI-B02-W01",algebraUrl=new URL(lowerIds.get(algebraId).href,base+"luyen-tap/tu-luan/");
+  await p.keyboard.press("Escape");await anchorModal.waitFor({state:"hidden"});assert.equal(p.url(),modelPage);assert(await lowerModels.isVisible());assert.equal(await lowerModels.locator('[data-slm-library-topic-rail] button[data-value="09"]').getAttribute("aria-pressed"),"true");await p.waitForFunction(()=>document.activeElement?.dataset.slmLibraryItem==="WX09-SYS-003");
+  // Owner's real iPhone cases: model in G6 and native G9 ChIII.
+  await go("luyen-tap/bai-mau-tieu-bieu/?grade=6");
+  const ownerModel=lowerModels.locator('[data-slm-library-item="WX02-NUM-004"]:visible');await ownerModel.waitFor();
+  const ownerPage=p.url();await ownerModel.click();const ownerModal=p.locator('dialog[data-slm-lower-item-modal="WX02-NUM-004"][open]');await ownerModal.waitFor();
+  const ownerCard=ownerModal.locator('#wx02-num-004');await ownerCard.waitFor();
+  assert.equal(await ownerCard.locator(".written-exercise-head,.written-chip").count(),0);
+  assert.equal((await ownerModal.locator(".thpt-r4-modal-heading h2").innerText()),lowerIds.get("WX02-NUM-004").title);
+  for(const theme of ["default","slate"]){await scheme(theme);await fit();await p.screenshot({path:visualDir+"/lower-c3-owner-model-"+engine+"-"+width+"-"+theme+".png"});await visualSample("lower-c3-owner-model",ownerModal,theme);}
+  await ownerModal.locator("[data-thpt-modal-close]").click();await ownerModal.waitFor({state:"hidden"});
+  assert.equal(p.url(),ownerPage);assert(await ownerModel.isVisible());
+  const algebraId="THCS-G9-CHIII-B09-W01",algebraUrl=new URL(lowerIds.get(algebraId).href,base+"luyen-tap/tu-luan/");
   await go(algebraUrl.pathname.slice(1)+algebraUrl.search+algebraUrl.hash);
-  const algebraModal=p.locator('dialog[data-slm-lower-item-modal="'+algebraId+'"][open]');await algebraModal.waitFor();
-  const algebraCard=algebraModal.locator('[data-thpt-canonical-item="'+algebraId+'"]'),algebraStem=algebraCard.locator("[data-slm-tutor-public-stem]");
+  const algebraCard=p.locator('[data-thpt-canonical-item="'+algebraId+'"]'),algebraStem=algebraCard.locator("[data-slm-tutor-public-stem]");
   await algebraStem.locator("mjx-container").first().waitFor({timeout:20000});
+  assert.equal(await p.locator("[data-slm-lower-item-modal],button.thpt-r4-practice-open").count(),0);
+  assert.equal(await algebraCard.count(),1);
   await algebraCard.locator('[data-cd01-disclosure="solution"] summary').click();
   await algebraCard.locator("[data-cd01-bank-review]").waitFor();
   assert.equal(await p.evaluate(()=>localStorage.getItem("toan-thcs-practice-v1")),lowerBefore);
-  for(const theme of ["default","slate"]){await scheme(theme);await fit();await p.screenshot({path:visualDir+"/lower-pilot-algebra-"+engine+"-"+width+"-"+theme+".png"});await visualSample("lower-c3-algebra",algebraModal,theme);}
-  await p.keyboard.press("Escape");await algebraModal.waitFor({state:"hidden"});
+  for(const theme of ["default","slate"]){await scheme(theme);await fit();await p.screenshot({path:visualDir+"/lower-c3-inline-algebra-"+engine+"-"+width+"-"+theme+".png"});await visualSample("lower-c3-inline-algebra",algebraCard,theme);}
   if(width===820&&engine==="chromium"){
    // Machine verify every group/count/filter against the exact built projection.
    // Browser exercises the actual shared component, not alternate fixtures.
@@ -501,9 +518,12 @@ async function submit(page,card,item){
    await figure.scrollIntoViewIfNeeded();await p.waitForFunction(()=>{const n=document.querySelector('dialog[open] .written-exercise-figure img');return n?.complete&&n.naturalWidth>0;});
    await p.keyboard.press("Escape");
    await go("luyen-tap/tu-luan/?topic=CT09#wx09-sys-003");
-   await p.locator("#wx09-sys-003").waitFor();assert.equal(await p.locator("[data-slm-lower-item-modal]").count(),0,"Legacy hash must not be intercepted");
+   const oldModal=p.locator('dialog[data-slm-lower-item-modal="WX09-SYS-003"][open]');await oldModal.locator("#wx09-sys-003").waitFor();await p.keyboard.press("Escape");await oldModal.waitFor({state:"hidden"});
+   await p.locator("[data-slm-library-catalog]").waitFor();assert.equal(await p.locator("[data-written-exercise-library],[data-model-examples-library]").count(),0);
+   assert.equal(new URL(p.url()).searchParams.get("topic"),"CT09");assert.equal(new URL(p.url()).hash,"");
+   await go("luyen-tap/tu-luan/?legacy=1");await p.locator("[data-slm-library-path-rail]").waitFor();assert.equal(await p.locator("[data-written-exercise-library]").count(),0);
   }
-  await go("hoc-theo-lop/lop-9/chuong-i/tu-kiem-tra-chuong/?pilotItem="+algebraId);
+  await go("hoc-theo-lop/lop-9/chuong-iii/tu-kiem-tra-chuong/?pilotItem="+algebraId);
   await p.locator("[data-slm-r3-end-question]").waitFor();
   assert.equal(await p.locator("[data-slm-lower-item-modal],[data-floating-ai]").count(),0,"Protected END isolation");
   assert.equal(await p.evaluate(()=>localStorage.getItem("toan-thcs-practice-v1")),lowerBefore);
