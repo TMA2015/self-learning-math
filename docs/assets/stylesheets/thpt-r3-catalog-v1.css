@@ -214,3 +214,9 @@ body[data-slm-r3-shell] .slm-library-scroll button{flex:0 0 auto;white-space:now
 body[data-slm-r3-shell] .slm-library-scroll button:focus-visible{outline:2px solid var(--r3-focus);outline-offset:-2px}
 body[data-slm-r3-shell] :is(.slm-library-catalog .thpt-r4-grid,[data-slm-library-legacy])[hidden]{display:none!important}
 body[data-slm-r3-shell] .slm-library-status{font-size:14px;color:var(--r3-muted)}
+
+/* Compact Written modal uses the existing Golden frame, with one title. */
+body[data-slm-r3-thcs] dialog[data-slm-lower-item-modal] .thpt-r4-modal-heading{min-width:0}
+body[data-slm-r3-thcs] dialog[data-slm-lower-item-modal] .thpt-r4-modal-heading h2{font-size:16px!important;line-height:1.4!important;overflow-wrap:anywhere}
+body[data-slm-r3-thcs] dialog[data-slm-lower-item-modal] .written-exercise-card{margin:0;min-width:0;max-width:100%}
+body[data-slm-r3-thcs] [data-thpt-written-canonical]{scroll-margin-top:88px}

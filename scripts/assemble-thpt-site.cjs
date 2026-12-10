@@ -59,7 +59,7 @@ function applyR3(dir,lower=false,accept=()=>true){
   }
   if(lower){
    // Cache the same newly committed adapters with the new shell, not old live JS.
-   for(const asset of ["assets/javascripts/route-module-loader-v2.js","assets/javascripts/thpt-topic01-release-tabs-v1.js"]){
+   for(const asset of ["assets/javascripts/route-module-loader-v2.js","assets/javascripts/thpt-topic01-release-tabs-v1.js","assets/javascripts/written-exercise-library-v1.js"]){
     const rx=new RegExp('(src="[^"]*'+asset.replaceAll(".","\\.")+')(?:\\?v=[a-f0-9]{16})?"',"g");
     const count=[...output.matchAll(rx)].length;
     assert(count<=1,"Duplicate THCS presentation asset "+p+" "+asset);
@@ -295,7 +295,7 @@ function projectLowerLibrary(chapters,legacy,anchors,digest,exists){
   check(x.academic_review?.status==="APPROVED"&&(x.exercise_kind==="anchor"||x.exercise_kind==="standard"),"legacy role "+x.exercise_id);
   check(x.problem_markdown&&x.rubric?.length&&x.problem_type_title&&x.rubric.reduce((n,p)=>n+Number(p.points),0)===x.rubric_total&&(x.full_solution_markdown||x.solution_steps?.length),"legacy source "+x.exercise_id);
   asset(x.figure_uri);
-  const row=register({id:x.exercise_id,version:legacy.schema_version,versionScope:"catalog",digest:digest(lowerStable(x)),origin:"legacy",role:x.exercise_kind==="anchor"?"anchor":"written",model:x.exercise_kind==="anchor",href:"../../luyen-tap/tu-luan/?topic="+x.topic_id+"&pilotItem="+x.exercise_id+"#"+x.exercise_id.toLowerCase(),title:x.title,groupKey:x.problem_type_id,groupTitle:x.problem_type_title,difficulty:x.level,primaryTopic:x.topic_id.slice(2)});
+  const row=register({id:x.exercise_id,version:legacy.schema_version,versionScope:"catalog",digest:digest(lowerStable(x)),origin:"legacy",role:x.exercise_kind==="anchor"?"anchor":"written",model:x.exercise_kind==="anchor",href:"../../luyen-tap/tu-luan/?topic="+x.topic_id+"&pilotItem="+x.exercise_id+"#"+x.exercise_id.toLowerCase(),title:x.title,groupKey:x.problem_type_id,groupTitle:x.problem_type_title,difficulty:x.level,primaryTopic:x.topic_id.slice(2),legacyPlacements:x.kntt_placements||[]});
   destination(row.href);addTopic(x.topic_id.slice(2),row);
   if(x.kntt_placements?.length)placedIds++;
   for(const p of x.kntt_placements||[]){
