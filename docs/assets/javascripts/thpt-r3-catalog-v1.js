@@ -522,9 +522,15 @@
   if(!renderer?.renderItem)throw Error("THCS_WRITTEN_RENDERER");
   const base=location.origin+lower[1]+"luyen-tap/tu-luan/",linked=data.items.filter(q=>q.origin!=="legacy"),own=data.items.filter(q=>q.origin==="legacy");
   const content=el("div","slm-topic-written-cards");host.append(content);
+  let shortcut=false;
   for(const a of article.querySelectorAll("a[href]")){
    const u=new URL(a.href,location.href);
-   if(u.origin===location.origin&&u.pathname===lower[1]+"luyen-tap/tu-luan/"&&u.searchParams.get("topic")==="CT"+topic&&!u.hash){a.href="#bai-tu-luan";a.textContent="Bài tập tự luận";}
+   if(u.origin===location.origin&&u.pathname===lower[1]+"luyen-tap/tu-luan/"&&u.searchParams.get("topic")==="CT"+topic&&!u.hash){a.href="#bai-tu-luan";a.textContent="Bài tập tự luận";shortcut=true;}
+   if(a.getAttribute("href")==="#bai-tu-luan")shortcut=true;
+  }
+  if(!shortcut){
+   const p=el("p",""),a=el("a","md-button","Bài tập tự luận");a.href="#bai-tu-luan";p.append(a);
+   article.querySelector(":scope > h1")?.after(p);
   }
   if(linked.length){
    const h=el("h3","","Bài tự luận liên quan"),grid=el("div","thpt-r4-grid");host.append(h,grid);
@@ -539,11 +545,14 @@
    const slot=el("div","slm-topic-written-slot");slot.dataset.slmTopicWrittenId=q.id;content.append(slot);
    const h=el("h3","",q.title);slot.append(h);const cardHost=el("div");slot.append(cardHost);
    return renderer.renderItem(q.id,cardHost);
-  })).then(cards=>{
+  })).then(async cards=>{
+   if(window.MathJax?.typesetPromise&&cards.length)await window.MathJax.typesetPromise(cards).catch(()=>{});
    section.dataset.ready="1";
-   if(window.MathJax?.typesetPromise)window.MathJax.typesetPromise(cards).catch(()=>{});
-   const id=location.hash.slice(1).toLowerCase(),target=cards.find(n=>n.id===id);
-   if(target)requestAnimationFrame(()=>target.closest(".slm-topic-written-slot").scrollIntoView({block:"start"}));
+   const scroll=()=>{
+    const id=location.hash.slice(1).toLowerCase(),target=cards.find(n=>n.id===id);
+    if(target)requestAnimationFrame(()=>target.closest(".slm-topic-written-slot").scrollIntoView({block:"start"}));
+   };
+   scroll();window.addEventListener("hashchange",scroll);
   }).catch(()=>{section.dataset.ready="error";content.replaceChildren(el("p","","Không tải được bài tự luận. Vui lòng tải lại trang."));});
   return;
  }

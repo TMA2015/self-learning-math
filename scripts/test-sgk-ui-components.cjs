@@ -464,10 +464,10 @@ async function submit(page,card,item){
   await back();await p.locator('[data-thpt-canonical-item="'+nativeGeom+'"]').waitFor();assert.equal(p.url(),chapterUrl);
   await back();await lowerCat.waitFor();assert.equal(new URL(p.url()).searchParams.get("topic"),"CT16");assert.equal(await lowerCat.locator('[data-slm-library-topic-rail] button[data-value="16"]').getAttribute("aria-pressed"),"true");assert.equal(await p.locator("dialog[data-slm-lower-library-chooser][open]").count(),0);
   // CĐ tab points at the same actual Written item, not a content modal.
-  const wxGroup=lowerCat.locator('[data-slm-lower-group]:visible').filter({hasText:lowerIds.get("WX16-QUAD-001").groupTitle});
+  const wxGroup=lowerCat.locator('[data-slm-lower-group="'+lowerIds.get("WX16-QUAD-001").groupKey+'"]:visible');
   assert.equal(await wxGroup.count(),1);
   await wxGroup.click();
-  if(await chooser.count())await chooser.locator('[data-slm-library-item="WX16-QUAD-001"]').click();
+  if(lowerData.groups.find(g=>g.kind==="Chuyên đề"&&g.number==="16").items.filter(q=>q.groupKey===lowerIds.get("WX16-QUAD-001").groupKey&&q.depth!=="overview_pending_deep_solution").length>1){await chooser.waitFor();await chooser.locator('[data-slm-library-item="WX16-QUAD-001"]').click();}
   await topicWritten.waitFor();await legacyGeomCard.waitFor();assert.equal(p.url(),supplementHref);
   assert.equal(await p.locator("[data-slm-lower-item-modal]").count(),0);
   await back();await lowerCat.waitFor();assert.equal(new URL(p.url()).searchParams.get("topic"),"CT16");
@@ -573,7 +573,7 @@ async function submit(page,card,item){
    for(const g of lowerData.groups.filter(g=>g.kind==="Chuyên đề"&&g.items.length)){
     const files=fs.readdirSync("site/kien-thuc").filter(n=>n.startsWith(g.number+"-")&&fs.existsSync(path.join("site/kien-thuc",n,"bai-tap/index.html")));
     assert.equal(files.length,1);await go("kien-thuc/"+files[0]+"/bai-tap/");
-    await topicWritten.waitFor();
+    await topicWritten.waitFor();assert(await p.locator('article.md-typeset a[href="#bai-tu-luan"]').count()>0,"Direct topic Written entry "+g.number);
     const expected=g.items.filter(q=>q.origin==="legacy").map(q=>q.id).sort();
     const actual=await topicWritten.locator("[data-thpt-canonical-item]").evaluateAll(ns=>ns.map(n=>n.dataset.thptCanonicalItem).sort());
     assert.deepEqual(actual,expected,"CĐ inline coverage "+g.number);
