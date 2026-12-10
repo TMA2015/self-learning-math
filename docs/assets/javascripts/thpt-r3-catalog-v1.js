@@ -543,7 +543,7 @@
    section.dataset.ready="1";
    if(window.MathJax?.typesetPromise)window.MathJax.typesetPromise(cards).catch(()=>{});
    const id=location.hash.slice(1).toLowerCase(),target=cards.find(n=>n.id===id);
-   if(target)requestAnimationFrame(()=>target.scrollIntoView({block:"start"}));
+   if(target)requestAnimationFrame(()=>target.closest(".slm-topic-written-slot").scrollIntoView({block:"start"}));
   }).catch(()=>{section.dataset.ready="error";content.replaceChildren(el("p","","Không tải được bài tự luận. Vui lòng tải lại trang."));});
   return;
  }
