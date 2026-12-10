@@ -321,26 +321,29 @@ with sync_playwright() as pw:
         assert page.locator('a.math-library-entry[href="bai-mau-tieu-bieu/"]').count()==1
         page.locator('a.math-library-entry[href="tu-luan/"]').first.click()
         page.wait_for_url("**/luyen-tap/tu-luan/")
-        page.wait_for_function("document.querySelector('[data-written-exercise-library]')?.dataset.ready==='1'",timeout=18000)
-        assert page.locator(".written-exercise-card").count()==87, "84 protected historical plus three newly owner-approved GAP3 Written"
-        # The canonical generated chapter links are additional navigation, not copied items.
-        cards=page.locator("[data-thcs-sgk-written]")
-        if cards.count():
-            assert cards.count()==39, "full READY Written inventory"
-            assert len(set(cards.evaluate_all("ns=>ns.map(n=>n.href)")))==cards.count()
-            assert all("/hoc-theo-lop/lop-" in href and href.endswith("/tu-luan/") for href in cards.evaluate_all("ns=>ns.map(n=>n.href)"))
-        for id in ("wx08-eqi-003","wx09-sys-009","wx10-fun-003","wx11-rad-004","wx12-qua-003"):
-            assert page.locator(".written-exercise-card#"+id).count()==1, "missing W4 authored card "+id
-        assert page.locator(".written-exercise-card#wx05-ent-001").count()==1
-        assert page.locator(".written-exercise-card#wx06-ch-001").count()==1
-        assert page.locator('select[aria-label="Lọc theo chuyên đề"]').count()==1
+        catalog=page.locator("[data-slm-library-catalog]")
+        catalog.wait_for(timeout=18000)
+        projection=page.locator("#slm-r3-library-projection").evaluate("n=>JSON.parse(n.textContent)")
+        groups=projection["groups"]
+        items={q["id"]:q for g in groups for q in g["items"]}
+        assert len(items)==294 and sum(q["origin"]=="legacy" for q in items.values())==87
+        assert len([g for g in groups if g["kind"].startswith("SGK")])==39
+        for id in ("wx08-eqi-003","wx09-sys-009","wx10-fun-003","wx11-rad-004","wx12-qua-003","wx05-ent-001","wx06-ch-001"):
+            assert items[id.upper()]["origin"]=="legacy", "missing canonical item "+id
+        assert page.locator("[data-written-exercise-library],[data-model-examples-library]").count()==0
         page.goto(BASE+"luyen-tap/?topic=CT02",wait_until="domcontentloaded")
         page.wait_for_url("**/luyen-tap/tu-luan/?topic=CT02",timeout=18000)
-        page.wait_for_function("document.querySelector('[data-written-exercise-library]')?.dataset.ready==='1'",timeout=18000)
-        assert page.locator('select[aria-label="Lọc theo chuyên đề"]').input_value()=="CT02"
+        catalog.wait_for(timeout=18000)
+        assert catalog.locator('[data-slm-library-topic-rail] button[data-value="02"]').get_attribute("aria-pressed")=="true"
         page.goto(BASE+"luyen-tap/?kind=anchor#wx09-sys-003",wait_until="domcontentloaded")
         page.wait_for_url("**/luyen-tap/tu-luan/?kind=anchor#wx09-sys-003",timeout=18000)
-        page.locator(".written-exercise-card#wx09-sys-003").wait_for(state="visible",timeout=18000)
+        modal=page.locator('dialog[data-slm-lower-item-modal="WX09-SYS-003"][open]')
+        modal.locator(".written-exercise-card#wx09-sys-003").wait_for(state="visible",timeout=18000)
+        modal.locator("[data-thpt-modal-close]").click()
+        modal.wait_for(state="hidden")
+        assert catalog.is_visible()
+        assert catalog.locator('[data-slm-library-topic-rail] button[data-value="09"]').get_attribute("aria-pressed")=="true"
+        assert page.locator("[data-written-exercise-library],[data-model-examples-library]").count()==0
         assert page.evaluate("localStorage.getItem('library-r2-qa-sentinel')")=="untouched"
         page.goto(BASE+"roadmap/",wait_until="domcontentloaded")
         assert page.get_by_role("heading",name="Bản đồ học tập Toán THCS").count()==1
@@ -350,6 +353,6 @@ with sync_playwright() as pw:
         page.wait_for_url("**/roadmap/",timeout=10000)
         assert page.get_by_role("heading",name="Bản đồ học tập Toán THCS").count()==1
         assert not errors,(width,errors)
-        print("PASS learner navigation/library R2",width,"px, preserved 74 published source records + one W9 gated candidate and legacy redirects")
+        print("PASS unified learner navigation/library",width,"px, 294 canonical items, 87 WX and legacy redirects")
         ctx.close()
     browser.close()

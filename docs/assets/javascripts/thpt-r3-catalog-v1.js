@@ -58,7 +58,7 @@
   const params=new URLSearchParams(location.search);
   const requestId=lowerPilot?(params.get("pilotItem")||location.hash.slice(1).toUpperCase()):null;
   const linked=lowerPilot?groups.flatMap(g=>g.items).find(q=>q.id===requestId&&q.origin==="legacy"):null;
-  const requestedTopic=lowerPilot?(params.get("topic")?.match(/^CT(\d{2})$/)?.[1]||linked?.primaryTopic):null;
+  const requestedTopic=lowerPilot?(linked?.primaryTopic||params.get("topic")?.match(/^CT(\d{2})$/)?.[1]):null;
   const romans=["I","II","III","IV","V","VI","VII","VIII","IX","X"];
   const requestedGrade=lowerPilot&&grades.includes(Number(params.get("grade")))?params.get("grade"):null;
   let mode=requestedTopic&&topics.some(g=>g.number===requestedTopic)?"topic":"sgk",grade=String(requestedGrade||(lowerPilot?6:10)),topic=mode==="topic"?requestedTopic:topics[0].number,chapter="all";
@@ -104,6 +104,11 @@
   function nativeHref(q){
    const u=new URL(safeHref(q.href),location.href);
    if(q.origin==="sgk")u.searchParams.delete("pilotItem");
+   if(q.origin==="legacy"&&models){
+    // Copied links/new tabs open the same model catalog, not Written.
+    u.pathname=location.pathname.replace(/\/index\.html$/,"/");
+    return u.href;
+   }
    return q.origin==="sgk"?u.href:q.href;
   }
   function followItem(a,q,trigger){
@@ -199,7 +204,7 @@
    // records are obtained from the existing renderer, not an old screen.
    for(const n of [...article.children])if(n!==heading)n.remove();
    heading.after(section);mark();chapters();render();
-   if(linkedFilters){const clear=el("button","slm-r3-exercise-btn","Bỏ lọc từ liên kết cũ");clear.type="button";status.after(clear);
+   if(linkedFilters){const clear=el("button","slm-r3-exercise-btn","Xem tất cả bài");clear.type="button";status.after(clear);
     clear.onclick=()=>{linkedFilters=false;clear.remove();rebuild();render();saveSelection();};}
    if(linked){
     const target=[...topicGrid.children].find(n=>!n.hidden&&n.dataset.slmLibraryItem===linked.id)||[...topicGrid.children].find(n=>!n.hidden&&n.dataset.slmLowerGroup===linked.groupKey)||topicRail.querySelector('[aria-pressed="true"]');
