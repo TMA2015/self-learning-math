@@ -758,7 +758,8 @@
         });
       }
 
-      const tutorBtn = createButton(this.levels?"Trợ giúp":"🤖 Chọn cách được giúp", "practice-btn-secondary");
+      const tutorBtn = createButton(this.levels?"Trợ giúp":"🤖 Chọn cách được giúp", this.levels?"":"practice-btn-secondary");
+      if(this.levels)tutorBtn.dataset.slmR3StandardAction="1";
       tutorBtn.setAttribute("aria-expanded", "false");
       tutorBtn.addEventListener("click", () => this.toggleTutorMenu(question, tutorBtn));
       this.actionsEl.appendChild(tutorBtn);
@@ -1371,7 +1372,8 @@
         this.feedbackEl.appendChild(assisted);
       }
       this.actionsEl.innerHTML = "";
-      const reviewBtn = createButton(this.levels?"Trợ giúp":"📘 Xem hướng dẫn / lời giải", "practice-btn-secondary");
+      const reviewBtn = createButton(this.levels?"Trợ giúp":"📘 Xem hướng dẫn / lời giải", this.levels?"":"practice-btn-secondary");
+      if(this.levels)reviewBtn.dataset.slmR3StandardAction="1";
       reviewBtn.setAttribute("aria-expanded", "false");
       reviewBtn.addEventListener("click", () => this.toggleTutorMenu(question, reviewBtn));
       this.actionsEl.appendChild(reviewBtn);
