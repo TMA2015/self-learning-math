@@ -21,7 +21,7 @@ Một công thức cho biết hai đại lượng liên hệ thế nào; bảng 
 <span id="phuong-phap"></span>
 <span id="vi-du"></span>
 
-Một dịch vụ giao hàng thu 12 nghìn đồng phí cố định và 4 nghìn đồng cho mỗi kilômét. Nếu quãng đường là \(x\) km thì số tiền là \(y=4x+12\) nghìn đồng. Mỗi quãng đường hợp lệ cho đúng một số tiền; quãng đường âm không phù hợp với tình huống. Trong công thức toán học, ta có thể xét mọi số thực \(x\). Cần phân biệt miền giá trị có nghĩa trong tình huống với tập xác định của công thức.
+Một dịch vụ giao hàng thu 12 nghìn đồng phí cố định và 4 nghìn đồng cho mỗi kilômét. Nếu quãng đường là \(x\) km thì số tiền là \(y=4x+12\) nghìn đồng. Mỗi quãng đường hợp lệ cho đúng một số tiền; quãng đường âm không phù hợp với tình huống. Trong công thức toán học, ta có thể xét mọi số thực \(x\). Trong bài toán giao hàng, chỉ xét \(x\ge0\); còn hàm số \(y=4x+12\) xét riêng về mặt toán học xác định với mọi số thực \(x\).
 
 > **ĐỊNH NGHĨA**
 >
@@ -252,7 +252,7 @@ Chọn hai điểm:
 - \(O(0; 0)\)
 - \(A(1; 2)\)
 
-Nối hai điểm ta được đồ thị.
+Vẽ đường thẳng đi qua hai điểm ta được đồ thị.
 
 **Cách vẽ đồ thị \(y = ax + b\)**
 
@@ -262,7 +262,7 @@ Nối hai điểm ta được đồ thị.
 
 Khi \(b\ne0\), hai giao điểm với các trục là hai điểm phân biệt. Ta có thể chọn chúng để vẽ.
 
-**Cách 1 – Cho \(x = 0\)**
+**Bước 1 – Cho \(x = 0\)**
 
 Ta được:
 
@@ -272,7 +272,7 @@ Ta được:
 
 \(A(0; b)\)
 
-**Cách 2 – Cho \(y = 0\)**
+**Bước 2 – Cho \(y = 0\)**
 
 Giải:
 
@@ -284,7 +284,7 @@ Giải:
 
 \(B(-b/a; 0)\)
 
-Sau đó nối hai điểm A và B bằng đường thẳng.
+Sau đó vẽ đường thẳng đi qua A và B, không chỉ vẽ đoạn AB.
 
 **Lưu ý.** Nếu \(b=0\), hai giao điểm này cùng là \(O(0;0)\); không được dùng chúng như hai điểm phân biệt. Chọn \(O(0;0)\) và \(A(1;a)\), hoặc chọn hai hoành độ khác nhau dễ tính. Nếu \(a=0\), công thức \(y=b\) là hàm hằng, không phải hàm số bậc nhất.
 
@@ -552,7 +552,7 @@ Ta có:
 Với dạng đặc biệt \(y = ax^2\):
 
 - dấu của \(a\) quyết định parabol mở **lên** hay **xuống**;
-- với cùng dấu, \(\lvert a\rvert\) lớn hơn làm parabol **hẹp hơn**;
+- trên cùng hệ trục và cùng tỉ lệ đơn vị, với cùng dấu, \(\lvert a\rvert\) lớn hơn làm parabol **hẹp hơn**;
 - mọi đồ thị dạng này đều đi qua \(O(0;0)\) và đối xứng qua \(Oy\).
 
 Ví dụ:
@@ -569,7 +569,7 @@ Ta thấy các giá trị tại \(x\) và \(-x\) bằng nhau.
 
 Với mọi \(x\in\mathbb R\), \(y=ax^2\) xác định. Nếu \(a>0\), mọi điểm khác O nằm phía trên Ox; nếu \(a<0\), mọi điểm khác O nằm phía dưới Ox. Để vẽ, chọn O và ít nhất hai cặp điểm có hoành độ đối nhau, biểu diễn rồi nối bằng đường cong trơn; không nối bằng đường gấp khúc.
 
-**Ví dụ.** Điểm \(M(2;8)\) thuộc đồ thị \(y=ax^2\). Ta có \(8=4a\), suy ra \(a=2\). Biết \(y=18\) thì \(2x^2=18\), nên \(x=3\) hoặc \(x=-3\). Hai điểm tương ứng là \((3;18),(-3;18)\). Nếu biết mỗi điểm O thì không thể xác định a. Tổng quát, khi \(x_0\ne0\), \(a=y_0/x_0^2\); khi tìm x từ y, xét dấu \(y/a\) trước khi lấy căn.
+**Ví dụ.** Điểm \(M(2;8)\) thuộc đồ thị \(y=ax^2\). Ta có \(8=4a\), suy ra \(a=2\). Biết \(y=18\) thì \(2x^2=18\), nên \(x=3\) hoặc \(x=-3\). Hai điểm tương ứng là \((3;18),(-3;18)\). Nếu chỉ biết đồ thị đi qua O thì không thể xác định a. Tổng quát, khi \(x_0\ne0\), \(a=y_0/x_0^2\); khi tìm x từ y, xét dấu \(y/a\) trước khi lấy căn.
 
 **Lỗi thường gặp.** Không nhầm hai hoành độ đối nhau có cùng tung độ với hai giá trị y ứng với một x; đồ thị vẫn là đồ thị hàm số.
 
