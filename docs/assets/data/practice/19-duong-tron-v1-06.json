@@ -20,11 +20,10 @@
       "tags": {
         "topic": "19-duong-tron",
         "skill": [
-          "day-va-tam",
-          "cung-va-day"
+          "day-va-tam"
         ],
         "type": "day-tam",
-        "layer": "Core-Support"
+        "layer": "KNTT-Core"
       },
       "difficulty": "intermediate",
       "explanation": "Hạ \\(OM\\perp AB\\), M là trung điểm AB nên \\(AM=8\\). Theo Pythagore, \\(R=\\sqrt{8^2+6^2}=10\\) cm. Chu vi \\(C=2\\pi R=20\\pi\\) cm."
@@ -46,7 +45,7 @@
           "dien-tich-quat-tron"
         ],
         "type": "dien-tich-quat-tron",
-        "layer": "Core-Support"
+        "layer": "KNTT-Core"
       },
       "difficulty": "intermediate",
       "explanation": "Từ \\(S=lR/2\\) suy ra \\(R=2S/l=9\\) cm. Dùng \\(l=n\\pi R/180\\), ta được \\(n=6\\cdot180/9=120^\\circ\\)."
@@ -68,7 +67,7 @@
           "duong-tron-ngoai-tiep-tam-giac"
         ],
         "type": "duong-tron-noi-tiep-tam-giac",
-        "layer": "Core-Support"
+        "layer": "KNTT-Core"
       },
       "difficulty": "intermediate",
       "explanation": "Cạnh huyền là \\(\\sqrt{9^2+12^2}=15\\) cm, nên \\(R=7{,}5\\) cm. Diện tích 54 cm², nửa chu vi 18 cm, suy ra \\(r=54/18=3\\) cm. Tổng \\(R+r=10{,}5\\) cm."
@@ -108,11 +107,10 @@
       "tags": {
         "topic": "19-duong-tron",
         "skill": [
-          "da-giac-deu",
-          "goc-noi-tiep"
+          "da-giac-deu"
         ],
         "type": "da-giac-deu",
-        "layer": "Core-Support"
+        "layer": "KNTT-Core"
       },
       "difficulty": "intermediate",
       "explanation": "Góc ở tâm giữa hai đỉnh liên tiếp bằng 180°−150°=30°, suy ra đa giác có 360/30=12 cạnh. Phép quay dương nhỏ nhất giữ nguyên đa giác là 30°."
