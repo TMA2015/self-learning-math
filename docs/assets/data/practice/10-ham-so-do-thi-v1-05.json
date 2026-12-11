@@ -1,0 +1,145 @@
+{
+  "version": 2,
+  "schema": "practice-question-chunk-v1",
+  "bank_id": "FUN10-V1-04",
+  "topic": {
+    "id": "10-ham-so-do-thi",
+    "title": "Hàm số và đồ thị"
+  },
+  "questions": [
+    {
+      "id": "FUN10V1_121",
+      "question": "Hai dịch vụ có giá thuê xe (nghìn đồng) theo số giờ x: A là 30x+60, B là 45x+15, với x≥0. Từ sau thời điểm nào dịch vụ A rẻ hơn B?",
+      "options": [
+        "Sau 2 giờ",
+        "Sau 3 giờ",
+        "Sau 4 giờ",
+        "Không có thời điểm như vậy"
+      ],
+      "answer": 1,
+      "tags": {
+        "topic": "10-ham-so-do-thi",
+        "skill": [
+          "giao-diem-do-thi",
+          "lien-he-he-phuong-trinh"
+        ],
+        "type": "giao-diem-do-thi",
+        "layer": "Core-Support"
+      },
+      "difficulty": "intermediate",
+      "explanation": "Hiệu giá A−B=45−15x. Hai giá bằng nhau khi x=3. Khi x>3, hiệu âm nên A rẻ hơn B."
+    },
+    {
+      "id": "FUN10V1_122",
+      "question": "Parabol \\(y=ax^2\\) đi qua \\(M(-2;12)\\). Đường thẳng \\(y=27\\) cắt parabol tại hai điểm. Khoảng cách giữa hai điểm là bao nhiêu?",
+      "options": [
+        "3",
+        "6",
+        "9",
+        "18"
+      ],
+      "answer": 1,
+      "tags": {
+        "topic": "10-ham-so-do-thi",
+        "skill": [
+          "ham-y-ax2",
+          "diem-thuoc-parabol"
+        ],
+        "type": "diem-thuoc-parabol",
+        "layer": "Core-Support"
+      },
+      "difficulty": "intermediate",
+      "explanation": "Từ \\(12=4a\\) suy ra \\(a=3\\). Giải \\(3x^2=27\\) được \\(x=\\pm3\\). Hai điểm cùng tung độ 27 nên khoảng cách là \\(3-(-3)=6\\)."
+    },
+    {
+      "id": "FUN10V1_123",
+      "question": "Sau khi học phương trình bậc hai: Với \\((P):y=x^2\\) và \\(d:y=6x+m\\), điều kiện nào để hai đồ thị có đúng một điểm chung?",
+      "options": [
+        "\\(m=9\\)",
+        "\\(m=-9\\)",
+        "\\(m> -9\\)",
+        "\\(m<-9\\)"
+      ],
+      "answer": 1,
+      "tags": {
+        "topic": "10-ham-so-do-thi",
+        "skill": [
+          "ham-y-ax2",
+          "giao-diem-do-thi"
+        ],
+        "type": "giao-diem-do-thi",
+        "layer": "Entrance10"
+      },
+      "difficulty": "advanced",
+      "explanation": "Phương trình hoành độ là \\(x^2-6x-m=0\\), hay \\((x-3)^2=m+9\\). Có đúng một nghiệm khi \\(m+9=0\\), tức \\(m=-9\\); điểm chung là \\((3;9)\\)."
+    },
+    {
+      "id": "FUN10V1_124",
+      "question": "Đường thẳng \\(d:y=mx+n\\) cắt parabol \\(y=2x^2\\) tại hai điểm có hoành độ \\(-1\\) và \\(3\\). Phương trình của d là gì?",
+      "options": [
+        "\\(y=2x+6\\)",
+        "\\(y=4x-6\\)",
+        "\\(y=4x+6\\)",
+        "\\(y=8x+6\\)"
+      ],
+      "answer": 2,
+      "tags": {
+        "topic": "10-ham-so-do-thi",
+        "skill": [
+          "ham-y-ax2",
+          "giao-diem-do-thi",
+          "ve-do-thi-ham-bac-nhat"
+        ],
+        "type": "giao-diem-do-thi",
+        "layer": "Entrance10"
+      },
+      "difficulty": "advanced",
+      "explanation": "Hai điểm chung là \\((-1;2)\\) và \\((3;18)\\). Hệ số góc \\(m=(18-2)/(3-(-1))=4\\). Thay điểm \\((-1;2)\\) được \\(n=6\\). Hai điểm phân biệt xác định duy nhất đường thẳng \\(y=4x+6\\)."
+    },
+    {
+      "id": "FUN10V1_125",
+      "question": "Sau khi học phương trình bậc hai: Đường thẳng \\(y=2x+m\\) và parabol \\(y=x^2\\) có hai điểm chung nằm ở hai phía của trục Oy. Điều kiện của m là gì?",
+      "options": [
+        "\\(m>0\\)",
+        "\\(m\\ge0\\)",
+        "\\(m>-1\\)",
+        "\\(m<-1\\)"
+      ],
+      "answer": 0,
+      "tags": {
+        "topic": "10-ham-so-do-thi",
+        "skill": [
+          "ham-y-ax2",
+          "giao-diem-do-thi",
+          "lien-he-he-phuong-trinh"
+        ],
+        "type": "giao-diem-do-thi",
+        "layer": "Entrance10"
+      },
+      "difficulty": "advanced",
+      "explanation": "Hoành độ giao điểm là nghiệm của \\(x^2-2x-m=0\\), tức \\((x-1)^2=1+m\\). Hai nghiệm là \\(1\\pm\\sqrt{1+m}\\). Để nghiệm nhỏ âm và nghiệm lớn dương cần \\(\\sqrt{1+m}>1\\), tương đương \\(m>0\\). Khi đó hai nghiệm luôn phân biệt."
+    },
+    {
+      "id": "FUN10V1_126",
+      "question": "Sau khi học phương trình bậc hai: \\(A,B\\) là hai giao điểm của \\(y=x^2\\) và \\(y=4x-3\\). Với gốc tọa độ O, diện tích tam giác OAB bằng bao nhiêu (đơn vị diện tích)?",
+      "options": [
+        "2",
+        "3",
+        "4",
+        "6"
+      ],
+      "answer": 1,
+      "tags": {
+        "topic": "10-ham-so-do-thi",
+        "skill": [
+          "ham-y-ax2",
+          "giao-diem-do-thi"
+        ],
+        "type": "giao-diem-do-thi",
+        "layer": "Entrance10"
+      },
+      "difficulty": "advanced",
+      "explanation": "Giải \\(x^2-4x+3=0\\) được \\(x=1,3\\), nên \\(A(1;1),B(3;9)\\). Gọi \\(H(1;0),K(3;0)\\). Diện tích hình thang HABK là \\((1+9)\\cdot2/2=10\\); tam giác OKB có diện tích \\(3\\cdot9/2=13{,}5\\), tam giác OHA có diện tích \\(1/2\\). Vì đường OB nằm trên AB giữa H và K, \\(S_{OAB}=13{,}5-10-0{,}5=3\\)."
+    }
+  ]
+}
