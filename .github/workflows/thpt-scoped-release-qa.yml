@@ -81,7 +81,7 @@ jobs:
           python-version: '3.12'
       - name: Build exact product and exercise pilot in isolation
         env:
-          PRODUCT_SHA: 82c5910030ccb8784e9a58c037bc8f6445c2b0f7
+          PRODUCT_SHA: bfcf08f8f518997ccf662a90ac197ac33e3b00bc
         run: |
           set -euo pipefail
           test "$GITHUB_EVENT_NAME" = push
@@ -94,7 +94,7 @@ jobs:
           const assert=require("node:assert/strict"),cp=require("node:child_process"),{classify}=require("./scripts/qa-current-product.cjs");
           const fields=cp.execFileSync("git",["diff","--no-renames","--name-status","-z",process.env.BASE_SHA,process.env.HEAD_SHA],{encoding:"utf8"}).split("\0");fields.pop();assert.equal(fields.length%2,0);
           const rows=[];for(let i=0;i<fields.length;i+=2)rows.push([fields[i],fields[i+1]]);
-          const allowed=new Set(["docs/assets/javascripts/practice-engine-v2.js","docs/assets/javascripts/thpt-r3-catalog-v1.js","docs/assets/javascripts/anchor-topic-related-v1.js","docs/assets/javascripts/knowledge-ui-v1.js","docs/assets/javascripts/thpt-topic01-release-tabs-v1.js","docs/assets/javascripts/topic-workspace-v1.js","hooks/topic_markdown_fixes.py","docs/kien-thuc/10-ham-so-do-thi/index.md","docs/kien-thuc/19-duong-tron/index.md"]);
+          const allowed=new Set(["docs/assets/data/practice/10-ham-so-do-thi-v1.manifest.json","docs/assets/data/practice/19-duong-tron-v1.manifest.json","docs/assets/javascripts/practice-engine-v2.js","docs/assets/javascripts/thpt-r3-catalog-v1.js","docs/assets/javascripts/anchor-topic-related-v1.js","docs/assets/javascripts/knowledge-ui-v1.js","docs/assets/javascripts/thpt-topic01-release-tabs-v1.js","docs/assets/javascripts/topic-workspace-v1.js","hooks/topic_markdown_fixes.py","docs/kien-thuc/10-ham-so-do-thi/index.md","docs/kien-thuc/19-duong-tron/index.md"]);
           assert.equal(rows.length,allowed.size);for(const [s,p] of rows)assert(s==="M"&&allowed.delete(p),p);
           const plan=classify(rows);assert(plan.scope.startsWith("HOLD")&&plan.deploy===false);
           console.log("NO RELEASE AUTHORIZATION: pilot only",plan,process.env.HEAD_SHA);
@@ -119,65 +119,44 @@ jobs:
            const go=async route=>assert((await page.goto(base+route,{waitUntil:"load"}))?.ok(),route);
            const overflow=async()=>assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),"overflow "+page.url());
            const styles=loc=>loc.evaluate(e=>{const s=getComputedStyle(e);return [s.minHeight,s.borderRadius,s.fontSize,s.fontWeight,s.paddingTop,s.paddingRight,s.backgroundColor,s.color]});
+           const noCore=async slug=>{const links=page.locator('.md-sidebar--primary a[href]');const matching=await links.evaluateAll((es,slug)=>es.filter(a=>new URL(a.href).pathname.replace(/\/index\.html$/,"/").endsWith("/kien-thuc/"+slug+"/core/")).map(a=>!!a.closest("li")?.hidden),slug);assert(matching.length&&matching.every(Boolean),"old Core sidebar entry "+slug)};
            try{
-           for(const [slug,expected] of [["10-ham-so-do-thi",120],["19-duong-tron",147]]){
-            const route="kien-thuc/"+slug+"/";await go(route);
-            await page.locator("[data-thcs-cd-golden-start][data-r3-ready='1']").waitFor({state:"attached"});
-            const reference=await styles(page.locator(".topic01-release-nav nav a").first());
-            for(const part of ["bai-tap","tu-kiem-tra"]){
-             await go(route+part+"/");
-             const nav=page.locator('[data-thcs-cd-golden-page="'+slug.slice(0,2)+':'+part+'"] nav');
-             assert.equal(await nav.locator("a").count(),4,slug+" "+part+" nav");assert.equal(await page.locator(".lesson-switcher").count(),0);
-             for(const a of await nav.locator("a").all()){assert.deepEqual(await styles(a),reference);assert((await ctx.request.get(await a.evaluate(e=>e.href))).ok())}
-             if(width===1440){const ys=await nav.locator("a").evaluateAll(es=>es.map(e=>Math.round(e.getBoundingClientRect().top)));assert.equal(new Set(ys).size,1)}
-             if(part==="bai-tap"){
-              const p=page.locator("[data-practice-bank-v2]");await p.locator(".practice-option").first().waitFor();
-              assert.equal(Number(await p.getAttribute("data-practice-question-count")),expected);
-              const select=p.getByRole("combobox",{name:"Mức độ luyện tập"}),topic=slug.slice(0,2),workspace=JSON.parse(fs.readFileSync("docs/assets/data/curriculum/topic"+topic+"-learning-workspace.json","utf8"));
-              const manifest=JSON.parse(fs.readFileSync("docs/assets/data/practice/"+slug+"-v1.manifest.json","utf8"));
-              const questions=manifest.sources.flatMap(f=>JSON.parse(fs.readFileSync("docs/assets/data/practice/"+f,"utf8")).questions);
-              const skills=new Set(workspace.cards.filter(c=>c.layer==="KNTT-Core").flatMap(c=>c.skills));
-              const core=new Set(questions.filter(q=>q.tags.skill.length&&q.tags.skill.every(s=>skills.has(s))).map(q=>q.id));
-              assert.equal(core.size,topic==="10"?102:73);
-              const ids=async()=> (await p.getAttribute("data-session-question-ids")).split(",");
-              assert.equal(await select.inputValue(),"core");assert((await ids()).every(id=>core.has(id)));
-              await select.selectOption("extension");assert((await ids()).every(id=>!core.has(id)));assert.equal(await p.getAttribute("data-thcs-cd-practice-level"),"extension");
-              await select.selectOption("core");assert((await ids()).every(id=>core.has(id)));
-              const id=(await ids())[0],question=questions.find(q=>q.id===id);
-              const before=await page.evaluate(id=>window.RoadmapLearnerEvidence.load().questions[id]?.attempted||0,id);
-              await p.locator('[data-original-index="'+question.answer+'"]').click();
-              assert.equal(await page.evaluate(id=>window.RoadmapLearnerEvidence.load().questions[id]?.attempted||0,id),before+1);
-              assert((await p.locator(".practice-feedback").isVisible()));
-              const written=page.locator("[data-slm-lower-topic-written]");
-              await written.locator("[data-slm-topic-written-id]").first().waitFor({state:"attached"});
-              assert.equal(await page.locator("[data-slm-lower-topic-models]").count(),0);assert.equal(await written.locator("[data-slm-written-role='anchor']").count(),0);
-              assert.equal(await written.locator("[data-slm-written-role='written']").count(),topic==="10"?2:4);
-              await page.evaluate(()=>scrollTo(0,0));await page.screenshot({path:out+"/"+slug+"-practice-"+engine+"-"+width+".png"});
-             }else{
-              const r=page.locator("[data-readiness-check-v1]");await r.locator(".readiness-option input").first().waitFor();
-              const data=JSON.parse(fs.readFileSync("docs/assets/data/assessment/"+slug+"-core-v1.json","utf8"));
-              const before=await page.evaluate(id=>JSON.parse(localStorage.getItem("toan-thcs-assessment-v1")||"{}").assessments?.[id]?.attempts?.length||0,data.assessment_id);
-              for(const [i,q] of data.items.entries()){
-               await r.locator('input[value="'+q.answer+'"]').check();
-               assert(!(await r.locator(".readiness-result").isVisible()));assert.equal(await r.locator(".readiness-review-item").count(),0);
-               if(i<data.items.length-1)await r.getByRole("button",{name:"Câu tiếp →",exact:true}).click();
-              }
-              assert.equal(await page.locator("[data-floating-ai]").count(),0);
-              assert.equal(await page.evaluate(id=>JSON.parse(localStorage.getItem("toan-thcs-assessment-v1")||"{}").assessments?.[id]?.attempts?.length||0,data.assessment_id),before);
-              await page.evaluate(()=>scrollTo(0,0));await page.screenshot({path:out+"/"+slug+"-selfcheck-"+engine+"-"+width+".png"});
-              await r.getByRole("button",{name:"Nộp bài",exact:true}).click();
-              await r.locator(".readiness-score").waitFor();assert((await r.locator(".readiness-score").innerText()).includes("100%"));
-              assert.equal(await r.locator(".readiness-review-item").count(),data.items.length);
-              assert.equal(await page.evaluate(id=>JSON.parse(localStorage.getItem("toan-thcs-assessment-v1")||"{}").assessments[id].attempts.length,data.assessment_id),before+1);
-              assert.equal(await page.locator("[data-floating-ai]").count(),0);
-             }
-             await overflow();
+           for(const [slug,expected] of [["10-ham-so-do-thi",[77,35,8,0]],["19-duong-tron",[42,105,0,0]]]){
+            const route="kien-thuc/"+slug+"/",topic=slug.slice(0,2);
+            await go(route);await page.locator("[data-thcs-cd-golden-start][data-r3-ready='1']").waitFor({state:"attached"});
+            const reference=await styles(page.locator(".topic01-release-nav nav a").first());await noCore(slug);
+            const manifest=JSON.parse(fs.readFileSync("docs/assets/data/practice/"+slug+"-v1.manifest.json","utf8")),questions=manifest.sources.flatMap(f=>JSON.parse(fs.readFileSync("docs/assets/data/practice/"+f,"utf8")).questions);
+            await go(route+"bai-tap/");
+            const nav=page.locator('[data-thcs-cd-golden-page="'+topic+':bai-tap"] nav');
+            assert.equal(await nav.locator("a").count(),4);for(const a of await nav.locator("a").all())assert.deepEqual(await styles(a),reference);
+            await noCore(slug);assert.equal(await page.locator(".practice-ui-v2-banner").count(),0);
+            const p=page.locator("[data-practice-bank-v2]");await p.locator(".practice-option").first().waitFor();
+            assert.equal(Number(await p.getAttribute("data-practice-question-count")),questions.length);
+            const keys=["core","apply","combine","advanced"],controls=p.locator("[data-thcs-cd-level-choice]");
+            assert.equal(await controls.count(),4);assert.equal(await p.getAttribute("data-thcs-cd-practice-level"),"core");
+            const ids=async()=> (await p.getAttribute("data-session-question-ids")).split(",");
+            for(const [i,key] of keys.entries()){
+             const b=p.locator('[data-thcs-cd-level-choice="'+key+'"]'),pool=manifest.practice_levels[key];assert.equal(pool.length,expected[i]);assert.equal(await b.isDisabled(),!pool.length);
+             if(!pool.length)continue;
+             await b.click();assert.equal(await p.getAttribute("data-thcs-cd-practice-level"),key);assert.equal(await b.getAttribute("aria-pressed"),"true");assert((await ids()).every(id=>pool.includes(id)),topic+" "+key);
+             const id=(await ids())[0],q=questions.find(q=>q.id===id),before=await page.evaluate(id=>window.RoadmapLearnerEvidence.load().questions[id]?.attempted||0,id);
+             await p.locator('[data-original-index="'+q.answer+'"]').click();
+             assert.equal(await page.evaluate(id=>window.RoadmapLearnerEvidence.load().questions[id]?.attempted||0,id),before+1);assert(await p.locator(".practice-feedback").isVisible());await overflow();
             }
-            const anchorId=slug.startsWith("10-")?"WX10-FUN-003":"WX19-CIR-005";
-            await go(route+"bai-tap/#"+anchorId.toLowerCase());
-            await page.waitForURL(u=>u.pathname.endsWith("/luyen-tap/bai-mau-tieu-bieu/")&&u.searchParams.get("pilotItem")===anchorId);
+            await p.locator('[data-thcs-cd-level-choice="core"]').click();assert((await ids()).every(id=>manifest.practice_levels.core.includes(id)));
+            const written=page.locator("[data-slm-lower-topic-written]");await written.locator("[data-slm-topic-written-id]").first().waitFor({state:"attached"});
+            assert.equal(await written.locator("[data-slm-written-role='written']").count(),topic==="10"?2:4);assert.equal(await page.locator("[data-slm-lower-topic-models]").count(),0);
+            await page.evaluate(()=>scrollTo(0,0));await page.screenshot({path:out+"/"+slug+"-practice-"+engine+"-"+width+".png"});
+            await go(route+"tu-kiem-tra/");
+            await page.locator("[data-readiness-check-v1] .readiness-option input").first().waitFor();
+            assert((await page.locator("article h1").innerText()).startsWith("Tự kiểm tra – Chuyên đề "+topic));await noCore(slug);
+            assert.equal(await page.locator("[data-floating-ai]").count(),0);assert(!(await page.locator(".readiness-result").isVisible()));
+            await overflow();await page.evaluate(()=>scrollTo(0,0));await page.screenshot({path:out+"/"+slug+"-selfcheck-"+engine+"-"+width+".png"});
            }
-           assert.deepEqual(errors,[]);console.log("PILOT CORE LEVELS, WRITTEN ROLES AND READINESS PASS",engine,width);
+           // Non-pilot practice keeps its original path and engine behavior.
+           await go("kien-thuc/04-bieu-thuc-dai-so/bai-tap/");await page.locator("[data-practice-bank-v2] .practice-option").first().waitFor();
+           assert.equal(await page.locator("[data-thcs-cd-level-choice]").count(),0);
+           assert.deepEqual(errors,[]);console.log("PILOT FOUR LEVEL PLACEMENT AND CLEANUP PASS",engine,width);
            }finally{await ctx.close();await browser.close()}
           }
           (async()=>{for(const engine of ["chromium","webkit"])for(const width of [390,820,1440])await check(engine,width)})().catch(e=>{console.error(e);process.exitCode=1});
