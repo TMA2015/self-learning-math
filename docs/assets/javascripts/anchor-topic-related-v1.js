@@ -14,6 +14,8 @@
   const init = async () => {
     const main = article();
     if (!main || main.querySelector("[data-a25-topic-related]")) return;
+    // Golden knowledge pilot has its own reading surface; anchor browsing stays in the library.
+    if (["10","19"].includes(match[1]) && main.querySelector(`[data-thcs-cd-golden-start="${match[1]}"]`)) return;
     try {
       const response = await fetch(catalogUrl);
       if (!response.ok) return;
