@@ -4,8 +4,6 @@
 <span id="2-muc-tieu-can-at"></span>
 <span id="3-kien-thuc-cot-loi"></span>
 <span id="4-kien-thuc-lien-quan"></span>
-<span id="5-cac-dang-bai-can-nam-vung"></span>
-<span id="6-dang-bai-thi-vao-lop-10"></span>
 <span id="7-loi-sai-thuong-gap"></span>
 
 Một công thức cho biết hai đại lượng liên hệ thế nào; bảng giá trị và đồ thị giúp nhìn thấy mối liên hệ ấy. Chuyên đề nối hàm số lớp 8 với parabol lớp 9, rồi dùng phương trình để tìm điểm chung. Có thể chọn trực tiếp phần cần ôn.
@@ -651,3 +649,44 @@ Do đó, số nghiệm thực của phương trình thu được sau khi cho hai
 **Ôn lại:** [Tỉ lệ](../03-ti-le-ti-le-thuc/index.md) · [Phương trình](../08-phuong-trinh-bat-phuong-trinh/index.md) · [Hệ phương trình](../09-he-phuong-trinh/index.md) · [Phương trình bậc hai và Viète](../12-phuong-trinh-bac-hai-viete/index.md) · [Mô hình hóa](../24-bai-toan-thuc-te/index.md).
 
 [Luyện tập](bai-tap.md) · [Tự kiểm tra mức độ sẵn sàng](tu-kiem-tra.md) · [Chuyên đề trước](../09-he-phuong-trinh/index.md) · [Chuyên đề sau](../11-can-thuc/index.md).
+
+## Các dạng bài cần nắm vững { #5-cac-dang-bai-can-nam-vung }
+
+Chọn tên dạng để xem cách giải và ví dụ trong mảng kiến thức tương ứng.
+
+| Dạng bài | Cách nhận dạng và giải |
+|---|---|
+| [Dạng 1 – Tính giá trị hàm số](#dang-1-tinh-gia-tri-ham-so) | Thay giá trị x vào f(x). |
+| [Dạng 2 – Kiểm tra điểm thuộc đồ thị](#dang-2-kiem-tra-iem-thuoc-o-thi) | So sánh f(x₀) với y₀ của điểm đã cho. |
+| [Dạng 3 – Tìm tham số để điểm thuộc đồ thị](#dang-3-tim-tham-so-e-iem-thuoc-o-thi) | Thay tọa độ vào phương trình, giải tham số và kiểm điều kiện hệ số. |
+| [Dạng 4 – Vẽ đồ thị hàm số bậc nhất](#dang-4-ve-o-thi-ham-so-bac-nhat) | Chọn hai điểm phân biệt thuộc đường thẳng, nối chúng. |
+| [Dạng 5 – Tìm giao điểm với các trục](#dang-5-tim-giao-iem-voi-cac-truc) | Cho x=0 để tìm giao với Oy; cho y=0 để tìm giao với Ox. |
+| [Dạng 6 – Xét đồng biến, nghịch biến](#dang-6-xet-ong-bien-nghich-bien) | Xét dấu hệ số của x trong hàm bậc nhất. |
+| [Dạng 7 – Xét vị trí hai đường thẳng](#dang-7-xet-vi-tri-hai-uong-thang) | So sánh hệ số góc và tung độ gốc để phân biệt song song, trùng và cắt. |
+| [Dạng 8 – Tìm giao điểm hai đường thẳng](#dang-8-tim-giao-iem-hai-uong-thang) | Cho hai biểu thức y bằng nhau, giải x rồi tính y. |
+| [Dạng 9 – Tìm tham số để hai đường thẳng song song](#dang-9-tim-tham-so-e-hai-uong-thang-song-song) | Cho hệ số góc bằng nhau, tung độ gốc khác nhau; kiểm điều kiện đề. |
+| [Dạng 10 – Tìm tham số để hai đường thẳng cắt nhau](#dang-10-tim-tham-so-e-hai-uong-thang-cat-nhau) | Cho hệ số góc khác nhau; kiểm các điều kiện của dạng hàm đã cho. |
+| [Dạng 11 – Mở rộng: giao điểm đường thẳng và parabol y = ax²](#dang-11-mo-rong-giao-iem-uong-thang-va-parabol-y-ax2) | Sau CĐ12: lập phương trình hoành độ, xét số nghiệm thực và tính tọa độ. |
+
+## 6. Dạng bài thi vào lớp 10 { #6-dang-bai-thi-vao-lop-10 }
+
+Các dạng được giới thiệu để định hướng ôn tập. **Chọn đúng hoạt động đã có trên website**; phần nào chưa có bài đại diện sẽ được ghi rõ, không dẫn sang bài chỉ gần giống.
+
+<div class="math-topic-exam-table-wrap">
+<table class="math-topic-exam-table">
+<thead><tr><th scope="col">Dạng bài</th><th scope="col">Ưu tiên</th><th scope="col">Vị trí bài luyện</th><th scope="col">Mở bài</th></tr></thead>
+<tbody>
+
+<tr><th scope="row">Tính giá trị hàm số</th><td data-label="Ưu tiên" class="math-topic-stars" aria-label="3 trên 5">★★★</td><td data-label="Vị trí">Luyện kỹ năng · CĐ10</td><td data-label="Thực hành"><div class="math-topic-exam-actions"><a class="math-topic-exam-link practice" href="bai-tap/?mode=remediation&amp;focus=tinh-gia-tri-ham">Luyện ngay →</a></div></td></tr>
+<tr><th scope="row">Kiểm tra điểm thuộc đồ thị</th><td data-label="Ưu tiên" class="math-topic-stars" aria-label="4 trên 5">★★★★</td><td data-label="Vị trí">Luyện kỹ năng · CĐ10</td><td data-label="Thực hành"><div class="math-topic-exam-actions"><a class="math-topic-exam-link practice" href="bai-tap/?mode=remediation&amp;focus=diem-thuoc-do-thi">Luyện ngay →</a></div></td></tr>
+<tr><th scope="row">Vẽ đường thẳng</th><td data-label="Ưu tiên" class="math-topic-stars" aria-label="4 trên 5">★★★★</td><td data-label="Vị trí">Luyện kỹ năng + Tự luận</td><td data-label="Thực hành"><div class="math-topic-exam-actions"><a class="math-topic-exam-link practice" href="bai-tap/?mode=remediation&amp;focus=ve-do-thi-ham-bac-nhat">Luyện ngay →</a><a class="math-topic-exam-link written" href="../../luyen-tap/tu-luan/?topic=CT10#wx10-fun-001">Làm tự luận →</a></div></td></tr>
+<tr><th scope="row">Tìm giao điểm hai đường thẳng</th><td data-label="Ưu tiên" class="math-topic-stars" aria-label="5 trên 5">★★★★★</td><td data-label="Vị trí">Luyện kỹ năng + Bài mỏ neo</td><td data-label="Thực hành"><div class="math-topic-exam-actions"><a class="math-topic-exam-link practice" href="bai-tap/?mode=remediation&amp;focus=giao-diem-do-thi">Luyện ngay →</a><a class="math-topic-exam-link written" href="../../luyen-tap/bai-mau-tieu-bieu/?topic=CT10&amp;pilotItem=WX10-FUN-003">Bài mẫu tiêu biểu →</a></div></td></tr>
+<tr><th scope="row">Tìm tham số để đường thẳng qua điểm</th><td data-label="Ưu tiên" class="math-topic-stars" aria-label="5 trên 5">★★★★★</td><td data-label="Vị trí">Chưa có bài đúng dạng</td><td data-label="Thực hành"><div class="math-topic-exam-actions"><span class="math-topic-exam-pending">Chờ kiểm định bài đại diện</span></div></td></tr>
+<tr><th scope="row">Song song / cắt nhau / trùng nhau</th><td data-label="Ưu tiên" class="math-topic-stars" aria-label="5 trên 5">★★★★★</td><td data-label="Vị trí">Luyện kỹ năng · CĐ10</td><td data-label="Thực hành"><div class="math-topic-exam-actions"><a class="math-topic-exam-link practice" href="bai-tap/?mode=remediation&amp;focus=vi-tri-hai-duong-thang">Luyện ngay →</a></div></td></tr>
+<tr><th scope="row">Bài toán tham số với hệ số góc</th><td data-label="Ưu tiên" class="math-topic-stars" aria-label="5 trên 5">★★★★★</td><td data-label="Vị trí">Chưa có bài đúng dạng</td><td data-label="Thực hành"><div class="math-topic-exam-actions"><span class="math-topic-exam-pending">Chờ kiểm định bài đại diện</span></div></td></tr>
+<tr><th scope="row">Liên hệ giao điểm với hệ phương trình</th><td data-label="Ưu tiên" class="math-topic-stars" aria-label="5 trên 5">★★★★★</td><td data-label="Vị trí">Luyện kỹ năng + Bài mỏ neo</td><td data-label="Thực hành"><div class="math-topic-exam-actions"><a class="math-topic-exam-link practice" href="bai-tap/?mode=remediation&amp;focus=lien-he-he-phuong-trinh">Luyện ngay →</a><a class="math-topic-exam-link written" href="../../luyen-tap/bai-mau-tieu-bieu/?topic=CT10&amp;pilotItem=WX10-FUN-003">Bài mẫu tiêu biểu →</a></div></td></tr>
+<tr><th scope="row">Đường thẳng và parabol</th><td data-label="Ưu tiên" class="math-topic-stars" aria-label="5 trên 5">★★★★★</td><td data-label="Vị trí">Chưa có bài đúng dạng · mở rộng</td><td data-label="Thực hành"><div class="math-topic-exam-actions"><span class="math-topic-exam-pending">Chờ kiểm định bài đại diện</span></div></td></tr>
+<tr><th scope="row">Mô hình hóa bằng đồ thị</th><td data-label="Ưu tiên" class="math-topic-stars" aria-label="4 trên 5">★★★★</td><td data-label="Vị trí">Chưa có bài đúng dạng</td><td data-label="Thực hành"><div class="math-topic-exam-actions"><span class="math-topic-exam-pending">Chờ kiểm định bài đại diện</span></div></td></tr>
+</tbody></table></div>
+
+> **Cách hiểu bảng:** Cột ưu tiên kế thừa mức đánh giá ôn tập hiện có của Roadmap, không phải xác suất xuất hiện trong đề thi chính thức. Nút **Luyện kỹ năng** mở đúng nhóm câu tương tác đang có; liên kết tự luận và bài mẫu mở đúng thư viện. Các dạng chứa tham số, đường thẳng–parabol và mô hình hóa bằng đồ thị đang chờ bài đại diện được kiểm định học thuật. Phần mở rộng không tính vào Core Readiness.
