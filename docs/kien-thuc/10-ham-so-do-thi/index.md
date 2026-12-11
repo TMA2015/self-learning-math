@@ -1,84 +1,25 @@
-# Chuyên đề 10 – Hàm số và đồ thị
+# Chuyên đề 10 – Hàm số và đồ thị { #chuyen-e-10-ham-so-va-o-thi }
 
+<span id="1-ban-o-kien-thuc"></span>
+<span id="2-muc-tieu-can-at"></span>
+<span id="3-kien-thuc-cot-loi"></span>
+<span id="4-kien-thuc-lien-quan"></span>
+<span id="5-cac-dang-bai-can-nam-vung"></span>
+<span id="6-dang-bai-thi-vao-lop-10"></span>
+<span id="7-loi-sai-thuong-gap"></span>
 
-> **Phạm vi:** Hàm số lớp 8–9, kết nối đại số và đồ thị.
->
-> **Lớp trọng tâm:** 7–9
-> **Mạch kiến thức:** Đại số
-> **Mức ưu tiên:** ⭐⭐⭐⭐⭐
+Một công thức cho biết hai đại lượng liên hệ thế nào; bảng giá trị và đồ thị giúp nhìn thấy mối liên hệ ấy. Chuyên đề nối hàm số lớp 8 với parabol lớp 9, rồi dùng phương trình để tìm điểm chung. Có thể chọn trực tiếp phần cần ôn.
 
-> **Vai trò trong Roadmap:** cầu nối giữa đại số và hình học tọa độ; giúp học sinh hiểu quan hệ giữa công thức, bảng giá trị, điểm trên mặt phẳng và hình dạng đồ thị.
->
+## 1. Hàm số và tọa độ
 
----
+### 1.1. Khái niệm và bảng giá trị
 
-## 🧭 1. Bản đồ kiến thức
-
-### Infographic tổng quan
-
-![Infographic tổng quan Chuyên đề 10 – Hàm số và đồ thị](../../assets/infographics/10/10-01-tong-quan.svg)
-
-```text
-HÀM SỐ VÀ ĐỒ THỊ
-│
-├── 1. Quan hệ giữa hai đại lượng
-│   ├── Biến số
-│   ├── Giá trị của hàm số
-│   └── Bảng giá trị
-│
-├── 2. Mặt phẳng tọa độ
-│   ├── Trục Ox, Oy
-│   ├── Tọa độ điểm M(x; y)
-│   └── Biểu diễn điểm
-│
-├── 3. Hàm số bậc nhất
-│   ├── y = ax + b
-│   ├── Hệ số góc a
-│   ├── Tung độ gốc b
-│   └── Đồ thị là đường thẳng
-│
-├── 4. Quan hệ hai đường thẳng
-│   ├── Cắt nhau
-│   ├── Song song
-│   └── Trùng nhau
-│
-├── 5. Giao điểm đồ thị
-│   ├── Giải hệ phương trình
-│   └── Ý nghĩa hình học
-│
-└── 6. Hàm số lớp 9
-    ├── y = ax² (a ≠ 0)
-    ├── Parabol
-    └── Chuẩn bị cho phương trình bậc hai
-```
-
----
-
-## 🎯 2. Mục tiêu cần đạt
-
-Sau khi hoàn thành chuyên đề, học sinh cần có thể:
-
-- [ ] Hiểu khái niệm hàm số theo nghĩa một đại lượng phụ thuộc vào đại lượng khác.
-- [ ] Tính được giá trị của hàm số tại một giá trị cho trước của biến.
-- [ ] Đọc và lập được bảng giá trị đơn giản.
-- [ ] Xác định và biểu diễn đúng tọa độ của điểm trên mặt phẳng.
-- [ ] Nhận biết hàm số bậc nhất `y = ax + b` với `a ≠ 0`.
-- [ ] Vẽ được đồ thị hàm số bậc nhất bằng hai điểm phù hợp.
-- [ ] Hiểu ý nghĩa của hệ số góc `a` và tung độ gốc `b`.
-- [ ] Nhận biết hai đường thẳng cắt nhau, song song hoặc trùng nhau từ hệ số.
-- [ ] Tìm giao điểm của hai đồ thị bằng phương pháp đại số.
-- [ ] Hiểu sự liên hệ giữa giao điểm đồ thị và nghiệm của hệ phương trình.
-- [ ] Lập bảng giá trị, vẽ và đọc đồ thị `y = ax²` (kiến thức lớp 9).
-
----
-
-## 📖 3. Kiến thức cốt lõi
-
-### Infographic – Tọa độ và hàm số
-
-![Infographic tọa độ và hàm số](../../assets/infographics/10/10-02-toa-do-ham-so.svg)
-
-### 3.1. Khái niệm hàm số
+<span id="31-khai-niem-ham-so"></span>
+<span id="32-bang-gia-tri"></span>
+<span id="dang-1-tinh-gia-tri-ham-so"></span>
+<span id="dau-hieu"></span>
+<span id="phuong-phap"></span>
+<span id="vi-du"></span>
 
 Một dịch vụ giao hàng thu 12 nghìn đồng phí cố định và 4 nghìn đồng cho mỗi kilômét. Nếu quãng đường là \(x\) km thì số tiền là \(y=4x+12\) nghìn đồng. Mỗi quãng đường hợp lệ cho đúng một số tiền; quãng đường âm không phù hợp với tình huống. Trong công thức toán học, ta có thể xét mọi số thực \(x\). Cần phân biệt miền giá trị có nghĩa trong tình huống với tập xác định của công thức.
 
@@ -104,9 +45,7 @@ Khi đó:
 
 > **Điểm cốt lõi:** với mỗi `x` thuộc tập xác định, hàm số chỉ gán **một** giá trị `y` tương ứng.
 
----
-
-### 3.2. Bảng giá trị
+**3.2. Bảng giá trị**
 
 Với hàm số:
 
@@ -122,9 +61,34 @@ Bảng giá trị giúp chuyển từ **công thức đại số** sang **các �
 
 **Ví dụ.** Với \(f(x)=-x+4\), tìm giá trị ứng với \(x=-2,0,2\). Thay lần lượt: \(f(-2)=6,\ f(0)=4,\ f(2)=2\). Ba cặp tương ứng là \((-2;6),(0;4),(2;2)\). Dấu trừ trước \(x\) phải được giữ khi thay số âm.
 
----
+**Dấu hiệu**
 
-### 3.3. Mặt phẳng tọa độ
+Đề cho công thức `y = f(x)` và yêu cầu tính `f(a)`.
+
+**Phương pháp**
+
+Thay `x = a` vào công thức.
+
+**Ví dụ**
+
+Cho `f(x) = 3x - 2`.
+
+Tính `f(4)`.
+
+`f(4) = 3·4 - 2 = 10`.
+
+### 1.2. Tọa độ và đồ thị
+
+<span id="33-mat-phang-toa-o"></span>
+<span id="bon-goc-phan-tu"></span>
+<span id="34-iem-thuoc-o-thi"></span>
+<span id="truc-quan-iem-thuoc-va-khong-thuoc-o-thi"></span>
+<span id="dang-2-kiem-tra-iem-thuoc-o-thi"></span>
+<span id="dau-hieu_1"></span>
+<span id="phuong-phap_1"></span>
+<span id="vi-du_1"></span>
+<span id="loi-1-ao-toa-o"></span>
+<span id="loi-6-thay-toa-o-sai-vi-tri"></span>
 
 Mặt phẳng tọa độ gồm hai trục vuông góc:
 
@@ -140,7 +104,7 @@ Ví dụ:
 
 `A(2; 3)` nghĩa là từ gốc `O` đi 2 đơn vị theo chiều dương `Ox`, rồi 3 đơn vị theo chiều dương `Oy`.
 
-### Bốn góc phần tư
+**Bốn góc phần tư**
 
 - Góc phần tư I: `x > 0, y > 0`
 - Góc phần tư II: `x < 0, y > 0`
@@ -149,9 +113,7 @@ Ví dụ:
 
 > ⚠️ Không đảo thứ tự `(x; y)` thành `(y; x)`.
 
----
-
-### 3.4. Điểm thuộc đồ thị
+**3.4. Điểm thuộc đồ thị**
 
 Điểm `M(x₀; y₀)` thuộc đồ thị của hàm số `y = f(x)` khi và chỉ khi `x₀` thuộc tập xác định của hàm số và:
 
@@ -169,21 +131,47 @@ Xét `y = 2x + 1`.
 
 `2·2 + 1 ≠ 4`
 
-#### Trực quan – điểm thuộc và không thuộc đồ thị
+**Trực quan – điểm thuộc và không thuộc đồ thị**
 
 ![Mặt phẳng tọa độ và ví dụ điểm thuộc, không thuộc đường thẳng](../../assets/infographics/10/10-05-mat-phang-toa-do-diem.svg)
 
 Điểm nằm “gần” đường thẳng chưa đủ. Muốn kết luận một điểm thuộc đồ thị, tọa độ của nó phải thỏa **đúng phương trình** của đồ thị.
 
----
+**Dấu hiệu**
 
-### Infographic – Hàm số bậc nhất và đường thẳng
+Đề cho điểm `M(x₀; y₀)` và hàm số.
 
-![Infographic hàm số bậc nhất và đường thẳng](../../assets/infographics/10/10-03-ham-bac-nhat-duong-thang.svg)
+**Phương pháp**
 
-### 3.5. Hàm số bậc nhất
+Tính `f(x₀)` rồi so sánh với `y₀`.
 
-#### Dạng tổng quát
+**Ví dụ**
+
+Điểm `A(2; 7)` có thuộc `y = 3x + 1` không?
+
+`3·2 + 1 = 7`.
+
+Vậy có.
+
+**Ví dụ.** Kiểm tra \(A(-1;5)\) có thuộc đồ thị \(y=-2x+3\) không.
+
+**Lời giải.** Bước 1: Hoành độ của \(A\) là \(x=-1\). Bước 2: Tính \(f(-1)=-2(-1)+3=5\). Bước 3: Tung độ \(A\) cũng bằng 5, nên \(A\) thuộc đồ thị.
+
+**Lỗi thường gặp.** Viết hoành độ trước, tung độ sau; các điểm trên trục không thuộc góc phần tư. Thay hoành độ vào công thức, không thay tung độ.
+
+## 2. Hàm số bậc nhất
+
+### 2.1. Nhận dạng và ý nghĩa hệ số
+
+<span id="35-ham-so-bac-nhat"></span>
+<span id="dang-tong-quat"></span>
+<span id="y-nghia-cua-b"></span>
+<span id="truc-quan-vai-tro-cua-a-va-b"></span>
+<span id="dang-6-xet-ong-bien-nghich-bien"></span>
+<span id="loi-3-quen-rang-a-ne-0"></span>
+<span id="loi-7-nham-ong-bien-va-nghich-bien"></span>
+
+**Dạng tổng quát**
 
 Hàm số bậc nhất có dạng:
 
@@ -196,9 +184,50 @@ Trong đó:
 
 Đồ thị là một **đường thẳng**.
 
----
+**Ý nghĩa của `b`**
 
-#### Trường hợp đặc biệt `y = ax`
+Trong `y = ax + b`, khi `x = 0`:
+
+`y = b`
+
+Do đó đồ thị luôn cắt trục `Oy` tại:
+
+`(0; b)`
+
+Ví dụ:
+
+`y = 2x - 5`
+
+cắt `Oy` tại `(0; -5)`.
+
+**Trực quan – vai trò của `a` và `b`**
+
+![So sánh ảnh hưởng của hệ số a và b trong hàm số y=ax+b](../../assets/infographics/10/10-06-he-so-a-b.svg)
+
+Đọc hình theo hai câu hỏi:
+
+1. **Giữ `b` cố định, đổi `a`:** các đường thẳng vẫn đi qua cùng điểm trên `Oy`, nhưng độ dốc và chiều tăng/giảm thay đổi.
+2. **Giữ `a` cố định, đổi `b`:** các đường thẳng song song với nhau và chỉ dịch lên/xuống.
+
+Cách nhìn này giúp tránh học thuộc rời rạc “`a` là hệ số góc, `b` là tung độ gốc”.
+
+Khi \(a>0\), hàm số đồng biến; khi \(a<0\), hàm số nghịch biến. Khi \(a=0\), hàm hằng không phải hàm số bậc nhất.
+
+**Lỗi thường gặp.** Dấu của a, không phải b, quyết định chiều biến thiên.
+
+### 2.2. Vẽ đồ thị
+
+<span id="truong-hop-ac-biet-y-ax"></span>
+<span id="cach-ve-o-thi-yaxb"></span>
+<span id="vi-du-ve-uong-thang-y2x-4"></span>
+<span id="dang-4-ve-o-thi-ham-so-bac-nhat"></span>
+<span id="quy-trinh"></span>
+<span id="dang-5-tim-giao-iem-voi-cac-truc"></span>
+<span id="giao-voi-oy"></span>
+<span id="giao-voi-ox"></span>
+<span id="loi-2-ve-uong-thang-chi-bang-mot-iem"></span>
+
+**Trường hợp đặc biệt `y = ax`**
 
 Khi `b = 0`:
 
@@ -217,15 +246,13 @@ Chọn hai điểm:
 
 Nối hai điểm ta được đồ thị.
 
----
-
-#### Cách vẽ đồ thị `y = ax + b`
+**Cách vẽ đồ thị `y = ax + b`**
 
 Vì đồ thị là đường thẳng, chỉ cần xác định **hai điểm phân biệt**.
 
 Khi \(b\ne0\), hai giao điểm với các trục là hai điểm phân biệt. Ta có thể chọn chúng để vẽ.
 
-##### Cách 1 – Cho `x = 0`
+**Cách 1 – Cho `x = 0`**
 
 Ta được:
 
@@ -235,7 +262,7 @@ Ta được:
 
 `A(0; b)`
 
-##### Cách 2 – Cho `y = 0`
+**Cách 2 – Cho `y = 0`**
 
 Giải:
 
@@ -251,7 +278,7 @@ Sau đó nối hai điểm A và B bằng đường thẳng.
 
 **Lưu ý.** Nếu \(b=0\), hai giao điểm này cùng là \(O(0;0)\); không được dùng chúng như hai điểm phân biệt. Chọn \(O(0;0)\) và \(A(1;a)\), hoặc chọn hai hoành độ khác nhau dễ tính. Nếu \(a=0\), công thức \(y=b\) là hàm hằng, không phải hàm số bậc nhất.
 
-##### Ví dụ
+**Ví dụ**
 
 Vẽ đồ thị:
 
@@ -271,9 +298,30 @@ Ta có `B(2; 0)`.
 
 Đường thẳng `AB` là đồ thị cần vẽ.
 
----
+**Ví dụ.** Với \(y=-3x+6\), xác định hệ số góc và giao điểm hai trục.
 
-#### Ý nghĩa của hệ số góc `a`
+**Lời giải.** Bước 1: \(a=-3\ne0\), \(b=6\), nên hệ số góc bằng \(-3\). Bước 2: Cho \(x=0\), được \(A(0;6)\) trên trục \(Oy\). Bước 3: Cho \(y=0\), \(-3x+6=0\Rightarrow x=2\), được \(B(2;0)\) trên trục \(Ox\).
+
+**Ví dụ.** Vẽ \(y=-x+2\) bằng hai điểm và cho biết tính biến thiên.
+
+**Lời giải.** Bước 1: Cho \(x=0\), được \(A(0;2)\). Bước 2: Cho \(y=0\), được \(x=2\), \(B(2;0)\). Bước 3: Nối A và B để được đồ thị. Vì \(a=-1<0\), hàm số nghịch biến.
+
+**Quy trình**
+
+1. Chọn hai giá trị `x` thuận tiện.
+2. Tính `y` tương ứng.
+3. Xác định hai điểm.
+4. Nối hai điểm bằng đường thẳng.
+
+> Khi có thể, ưu tiên hai giao điểm với các trục tọa độ.
+
+![Cách vẽ đồ thị và ý nghĩa các hệ số](../../assets/infographics/10/10-03-ham-bac-nhat-duong-thang.svg)
+
+## 3. Hệ số góc và vị trí tương đối
+
+### 3.1. Hệ số góc
+
+<span id="y-nghia-cua-he-so-goc-a"></span>
 
 Gọi \(A\) là giao điểm của đường thẳng với \(Ox\). Lấy \(T\) trên đường thẳng và ở phía trên \(Ox\). Góc tạo bởi đường thẳng với \(Ox\) là góc giữa tia từ \(A\) hướng theo chiều dương của \(Ox\) và tia \(AT\). Với \(a>0\) góc này nhọn; với \(a<0\) góc này tù. Hệ số góc mô tả hướng và độ dốc của đường thẳng; không phải số đo góc.
 
@@ -292,38 +340,17 @@ Ví dụ:
 - `y = 3x + 1`: tăng
 - `y = -2x + 1`: giảm
 
----
+### 3.2. Ba vị trí của hai đường thẳng
 
-#### Ý nghĩa của `b`
-
-Trong `y = ax + b`, khi `x = 0`:
-
-`y = b`
-
-Do đó đồ thị luôn cắt trục `Oy` tại:
-
-`(0; b)`
-
-Ví dụ:
-
-`y = 2x - 5`
-
-cắt `Oy` tại `(0; -5)`.
-
-#### Trực quan – vai trò của `a` và `b`
-
-![So sánh ảnh hưởng của hệ số a và b trong hàm số y=ax+b](../../assets/infographics/10/10-06-he-so-a-b.svg)
-
-Đọc hình theo hai câu hỏi:
-
-1. **Giữ `b` cố định, đổi `a`:** các đường thẳng vẫn đi qua cùng điểm trên `Oy`, nhưng độ dốc và chiều tăng/giảm thay đổi.
-2. **Giữ `a` cố định, đổi `b`:** các đường thẳng song song với nhau và chỉ dịch lên/xuống.
-
-Cách nhìn này giúp tránh học thuộc rời rạc “`a` là hệ số góc, `b` là tung độ gốc”.
-
----
-
-### 3.6. Vị trí tương đối của hai đường thẳng { #36-mo-rong-entrance10-vi-tri-tuong-oi-cua-hai-uong-thang }
+<span id="36-mo-rong-entrance10-vi-tri-tuong-oi-cua-hai-uong-thang"></span>
+<span id="hai-uong-thang-cat-nhau"></span>
+<span id="hai-uong-thang-song-song"></span>
+<span id="hai-uong-thang-trung-nhau"></span>
+<span id="bang-ghi-nho"></span>
+<span id="dang-7-xet-vi-tri-hai-uong-thang"></span>
+<span id="dang-9-tim-tham-so-e-hai-uong-thang-song-song"></span>
+<span id="dang-10-tim-tham-so-e-hai-uong-thang-cat-nhau"></span>
+<span id="loi-4-nham-ieu-kien-song-song"></span>
 
 Xét:
 
@@ -331,7 +358,7 @@ Xét:
 
 `d₂: y = a₂x + b₂`
 
-#### Hai đường thẳng cắt nhau
+**Hai đường thẳng cắt nhau**
 
 Nếu:
 
@@ -339,9 +366,7 @@ Nếu:
 
 thì hai đường thẳng cắt nhau tại đúng một điểm.
 
----
-
-#### Hai đường thẳng song song
+**Hai đường thẳng song song**
 
 Nếu:
 
@@ -353,9 +378,7 @@ và:
 
 thì hai đường thẳng song song.
 
----
-
-#### Hai đường thẳng trùng nhau
+**Hai đường thẳng trùng nhau**
 
 Nếu:
 
@@ -367,7 +390,7 @@ và:
 
 thì hai đường thẳng trùng nhau.
 
-##### Bảng ghi nhớ
+**Bảng ghi nhớ**
 
 | Quan hệ | Điều kiện |
 |---|---|
@@ -379,9 +402,50 @@ Vì điểm chung phải thỏa cả hai công thức, hoành độ của nó th
 
 **Ví dụ.** Cho \(d:y=(m-1)x+2\) và \(e:y=4x-3\). Muốn \(d\) là đồ thị hàm số bậc nhất thì \(m\ne1\). Muốn hai đường song song, \(m-1=4\) và \(2\ne-3\). Vậy \(m=5\), thỏa điều kiện. Các bài tham số đơn giản như vậy thuộc mạch hệ số góc lớp 8.
 
----
+Ví dụ:
 
-### 3.7. Giao điểm của hai đồ thị { #37-mo-rong-entrance10-giao-iem-cua-hai-o-thi }
+`d₁: y = (m + 1)x + 2`
+
+`d₂: y = 3x - 5`
+
+Để song song:
+
+`m + 1 = 3`
+
+`m = 2`
+
+và hai tung độ gốc phải khác nhau, ở đây `2 ≠ -5`. Điều kiện hàm số bậc nhất là `m + 1 ≠ 0`; `m = 2` thỏa mãn.
+
+**Dạng 10 – Tìm tham số để hai đường thẳng cắt nhau**
+
+Với hai đường thẳng viết dưới dạng `y = a₁x + b₁` và `y = a₂x + b₂`, điều kiện để chúng cắt nhau tại đúng một điểm là:
+
+`a₁ ≠ a₂`
+
+Ví dụ:
+
+`y = (m - 2)x + 1`
+
+và:
+
+`y = 3x + 4`
+
+Cắt nhau khi:
+
+`m - 2 ≠ 3`
+
+\(m\ne5\).
+
+Nếu đề yêu cầu cả hai là đồ thị hàm số bậc nhất thì còn cần \(m\ne2\); kết luận \(m\ne2,\ m\ne5\). Nếu đề chỉ xét hai đường thẳng dạng đã cho, \(m=2\) cho đường ngang \(y=1\), vẫn cắt đường còn lại.
+
+### 3.3. Giao điểm và tham số
+
+<span id="37-mo-rong-entrance10-giao-iem-cua-hai-o-thi"></span>
+<span id="lien-he-voi-he-phuong-trinh"></span>
+<span id="truc-quan-nghiem-he-la-giao-iem-o-thi"></span>
+<span id="dang-3-tim-tham-so-e-iem-thuoc-o-thi"></span>
+<span id="dang-8-tim-giao-iem-hai-uong-thang"></span>
+<span id="loi-5-tim-giao-iem-nhung-chi-tim-x"></span>
 
 Giả sử:
 
@@ -407,7 +471,7 @@ Vậy giao điểm là:
 
 `I(1; 3)`
 
-##### Liên hệ với hệ phương trình
+**Liên hệ với hệ phương trình**
 
 Giao điểm trên chính là nghiệm của hệ:
 
@@ -420,7 +484,7 @@ Hay viết dưới dạng chuẩn của hệ hai phương trình bậc nhất ha
 
 > Đây là cầu nối trực tiếp với [Chuyên đề 09 – Hệ phương trình bậc nhất hai ẩn](../09-he-phuong-trinh/index.md).
 
-#### Trực quan – nghiệm hệ là giao điểm đồ thị
+**Trực quan – nghiệm hệ là giao điểm đồ thị**
 
 ![Hai đường thẳng y=2x+1 và y=-x+4 cắt nhau tại I(1;3)](../../assets/infographics/10/10-07-giao-diem-hai-duong-thang.svg)
 
@@ -431,9 +495,31 @@ Hình cho thấy cùng một kết quả theo hai ngôn ngữ:
 
 Vì vậy, giải hệ và tìm giao điểm thực chất là hai cách mô tả cùng một bài toán.
 
----
+> Khi tham số xuất hiện trong hệ số của `x`, sau khi tìm được tham số cần kiểm tra điều kiện của dạng hàm đang xét, chẳng hạn `a ≠ 0` nếu đề yêu cầu hàm số bậc nhất.
 
-### 3.8. Đồ thị `y = ax²` { #38-mo-rong-o-thi-y-ax2 }
+Ví dụ:
+
+Điểm `A(2; 5)` thuộc đường thẳng:
+
+`y = mx + 1`
+
+Ta có:
+
+`5 = 2m + 1`
+
+`2m = 4`
+
+`m = 2`.
+
+**Lỗi thường gặp.** Tìm được hoành độ chưa đủ; thay vào công thức để tìm tung độ và kiểm lại ở cả hai đường.
+
+## 4. Parabol
+
+### 4.1. Hàm số và đồ thị y = ax²
+
+<span id="38-mo-rong-o-thi-y-ax2"></span>
+<span id="mot-so-tinh-chat-quan-trong"></span>
+<span id="truc-quan-dau-va-o-lon-cua-a"></span>
 
 Với `a ≠ 0`, hàm số:
 
@@ -441,14 +527,14 @@ Với `a ≠ 0`, hàm số:
 
 có đồ thị là một **parabol**.
 
-#### Một số tính chất quan trọng
+**Một số tính chất quan trọng**
 
 - có đỉnh tại `O(0; 0)`;
 - nhận trục `Oy` làm trục đối xứng;
 - nếu `a > 0`, parabol mở lên;
 - nếu `a < 0`, parabol mở xuống.
 
-#### Trực quan – dấu và độ lớn của `a`
+**Trực quan – dấu và độ lớn của `a`**
 
 ![So sánh các parabol y=ax² khi thay đổi dấu và độ lớn của a](../../assets/infographics/10/10-08-parabol-y-ax2.svg)
 
@@ -480,180 +566,16 @@ Với mọi \(x\in\mathbb R\), \(y=ax^2\) xác định. Nếu \(a>0\), mọi đi
 
 > **Phạm vi:** các tính chất “đỉnh tại `O`” và “trục đối xứng là `Oy`” ở trên chỉ áp dụng cho dạng đặc biệt `y = ax²`. Không được suy rộng chúng cho mọi hàm bậc hai `y = ax² + bx + c`; dạng tổng quát được dùng như nội dung kết nối ở Chuyên đề 12 và sẽ học sâu hơn ở THPT.
 
----
+**Ví dụ.** Cho \(y=-2x^2\). Tính \(y\) tại \(x=-2,0,2\) và nêu đặc điểm đồ thị.
 
+**Lời giải.** Bước 1: Khi \(x=-2\) và \(x=2\), \(y=-2\cdot4=-8\). Bước 2: Khi \(x=0\), \(y=0\). Bước 3: Parabol đi qua \((-2;-8),(0;0),(2;-8)\), có đỉnh O, trục đối xứng Oy và mở xuống.
 
-## 🔗 4. Kiến thức liên quan
+## 5. Kết nối đường thẳng và parabol
 
-- **Cần nắm trước:** [03 – Tỉ lệ, tỉ lệ thức](../03-ti-le-ti-le-thuc/index.md), [08 – Phương trình và bất phương trình](../08-phuong-trinh-bat-phuong-trinh/index.md), [09 – Hệ phương trình](../09-he-phuong-trinh/index.md).
-- **Liên hệ mạnh:** mặt phẳng tọa độ, quan hệ giữa hai đại lượng và ý nghĩa hình học của nghiệm hệ phương trình.
-- **Sử dụng tiếp:** [12 – Phương trình bậc hai và Viète](../12-phuong-trinh-bac-hai-viete/index.md), [24 – Bài toán thực tế và mô hình hóa](../24-bai-toan-thuc-te/index.md).
+### 5.1. Phương trình hoành độ giao điểm
 
-## 🧩 5. Các dạng bài cần nắm vững
-
-### Infographic – Giao điểm, parabol và lỗi sai
-
-![Infographic giao điểm, parabol và lỗi sai](../../assets/infographics/10/10-04-giao-diem-parabol-loi-sai.svg)
-
-### Dạng 1 – Tính giá trị hàm số
-
-#### Dấu hiệu
-
-Đề cho công thức `y = f(x)` và yêu cầu tính `f(a)`.
-
-#### Phương pháp
-
-Thay `x = a` vào công thức.
-
-#### Ví dụ
-
-Cho `f(x) = 3x - 2`.
-
-Tính `f(4)`.
-
-`f(4) = 3·4 - 2 = 10`.
-
----
-
-### Dạng 2 – Kiểm tra điểm thuộc đồ thị
-
-#### Dấu hiệu
-
-Đề cho điểm `M(x₀; y₀)` và hàm số.
-
-#### Phương pháp
-
-Tính `f(x₀)` rồi so sánh với `y₀`.
-
-#### Ví dụ
-
-Điểm `A(2; 7)` có thuộc `y = 3x + 1` không?
-
-`3·2 + 1 = 7`.
-
-Vậy có.
-
----
-
-### Dạng 3 – Tìm tham số để điểm thuộc đồ thị
-
-> Khi tham số xuất hiện trong hệ số của `x`, sau khi tìm được tham số cần kiểm tra điều kiện của dạng hàm đang xét, chẳng hạn `a ≠ 0` nếu đề yêu cầu hàm số bậc nhất.
-
-Ví dụ:
-
-Điểm `A(2; 5)` thuộc đường thẳng:
-
-`y = mx + 1`
-
-Ta có:
-
-`5 = 2m + 1`
-
-`2m = 4`
-
-`m = 2`.
-
----
-
-### Dạng 4 – Vẽ đồ thị hàm số bậc nhất
-
-#### Quy trình
-
-1. Chọn hai giá trị `x` thuận tiện.
-2. Tính `y` tương ứng.
-3. Xác định hai điểm.
-4. Nối hai điểm bằng đường thẳng.
-
-> Khi có thể, ưu tiên hai giao điểm với các trục tọa độ.
-
----
-
-### Dạng 5 – Tìm giao điểm với các trục
-
-Với:
-
-`y = ax + b`
-
-#### Giao với `Oy`
-
-Cho `x = 0`.
-
-#### Giao với `Ox`
-
-Cho `y = 0`.
-
----
-
-### Dạng 6 – Xét đồng biến, nghịch biến
-
-Với `y = ax + b`:
-
-- `a > 0` → đồng biến
-- `a < 0` → nghịch biến
-
----
-
-### Dạng 7 – Xét vị trí hai đường thẳng
-
-So sánh `a₁, a₂` và `b₁, b₂`.
-
-Không cần vẽ hình nếu đề chỉ hỏi quan hệ song song/cắt nhau/trùng nhau.
-
----
-
-### Dạng 8 – Tìm giao điểm hai đường thẳng
-
-Giải phương trình:
-
-`a₁x + b₁ = a₂x + b₂`
-
-Sau đó tính `y`.
-
----
-
-### Dạng 9 – Tìm tham số để hai đường thẳng song song
-
-Ví dụ:
-
-`d₁: y = (m + 1)x + 2`
-
-`d₂: y = 3x - 5`
-
-Để song song:
-
-`m + 1 = 3`
-
-`m = 2`
-
-và hai tung độ gốc phải khác nhau, ở đây `2 ≠ -5`. Điều kiện hàm số bậc nhất là `m + 1 ≠ 0`; `m = 2` thỏa mãn.
-
----
-
-### Dạng 10 – Tìm tham số để hai đường thẳng cắt nhau
-
-Với hai đường thẳng viết dưới dạng `y = a₁x + b₁` và `y = a₂x + b₂`, điều kiện để chúng cắt nhau tại đúng một điểm là:
-
-`a₁ ≠ a₂`
-
-Ví dụ:
-
-`y = (m - 2)x + 1`
-
-và:
-
-`y = 3x + 4`
-
-Cắt nhau khi:
-
-`m - 2 ≠ 3`
-
-\(m\ne5\).
-
-Nếu đề yêu cầu cả hai là đồ thị hàm số bậc nhất thì còn cần \(m\ne2\); kết luận \(m\ne2,\ m\ne5\). Nếu đề chỉ xét hai đường thẳng dạng đã cho, \(m=2\) cho đường ngang \(y=1\), vẫn cắt đường còn lại.
-
----
-
-### Dạng 11 – Mở rộng: giao điểm đường thẳng và parabol `y = ax²`
+<span id="dang-11-mo-rong-giao-iem-uong-thang-va-parabol-y-ax2"></span>
+<span id="truc-quan-uong-thang-va-parabol"></span>
 
 > Nên quay lại dạng này sau khi đã học Chuyên đề 12 về phương trình bậc hai.
 
@@ -695,7 +617,7 @@ nên có hai giao điểm \((2;4)\) và \((-1;1)\). Thay lại vào cả hai cô
 
 Đây là cầu nối trực tiếp giữa **đồ thị** và **phương trình bậc hai**, không phải một kỹ thuật tách rời.
 
-#### Trực quan – đường thẳng và parabol
+**Trực quan – đường thẳng và parabol**
 
 ![Đường thẳng y=x+2 cắt parabol y=x² tại hai điểm](../../assets/infographics/10/10-09-duong-thang-parabol.svg)
 
@@ -705,192 +627,17 @@ nên có hai giao điểm \((2;4)\) và \((-1;1)\). Thay lại vào cả hai cô
 
 Do đó, số nghiệm thực của phương trình thu được sau khi cho hai biểu thức bằng nhau chính là số giao điểm của hai đồ thị. Đây là cầu nối quan trọng sang Chuyên đề 12.
 
-## 🚀 6. Dạng bài thi vào lớp 10
-
-| Dạng bài | Mức ưu tiên |
-|---|:---:|
-| Tính giá trị hàm số | ⭐⭐⭐ |
-| Kiểm tra điểm thuộc đồ thị | ⭐⭐⭐⭐ |
-| Vẽ đường thẳng | ⭐⭐⭐⭐ |
-| Tìm giao điểm hai đường thẳng | ⭐⭐⭐⭐⭐ |
-| Tìm tham số để đường thẳng qua điểm | ⭐⭐⭐⭐⭐ |
-| Song song / cắt nhau / trùng nhau | ⭐⭐⭐⭐⭐ |
-| Bài toán tham số với hệ số góc | ⭐⭐⭐⭐⭐ |
-| Liên hệ giao điểm với hệ phương trình | ⭐⭐⭐⭐⭐ |
-| Đường thẳng và parabol | ⭐⭐⭐⭐⭐ |
-| Mô hình hóa bằng đồ thị | ⭐⭐⭐⭐ |
-
-> Mức sao thể hiện mức ưu tiên ôn tập trong Roadmap, không phải cam kết dạng bài xuất hiện trong mọi đề thi.
-
----
-
-## ⚠️ 7. Lỗi sai thường gặp
-
-### ❌ Lỗi 1 – Đảo tọa độ
-
-Điểm `A(2; -3)` không phải `A(-3; 2)`.
-
-Luôn nhớ:
-
-`(hoành độ; tung độ)`.
-
----
-
-### ❌ Lỗi 2 – Vẽ đường thẳng chỉ bằng một điểm
-
-Một điểm chưa xác định duy nhất một đường thẳng.
-
-Cần ít nhất **hai điểm phân biệt**.
-
----
-
-### ❌ Lỗi 3 – Quên rằng `a ≠ 0`
-
-Trong hàm bậc nhất:
-
-`y = ax + b`
-
-phải có:
-
-`a ≠ 0`.
-
-Nếu `a = 0` thì `y = b` là hàm hằng.
-
----
-
-### ❌ Lỗi 4 – Nhầm điều kiện song song
-
-Chỉ `a₁ = a₂` chưa đủ để kết luận song song.
-
-Nếu thêm `b₁ = b₂`, hai đường thẳng trùng nhau.
-
----
-
-### ❌ Lỗi 5 – Tìm giao điểm nhưng chỉ tìm `x`
-
-Giao điểm phải có dạng:
-
-`I(x; y)`.
-
-Sau khi tìm `x`, phải tính tiếp `y`.
-
----
-
-### ❌ Lỗi 6 – Thay tọa độ sai vị trí
-
-Với điểm `M(x₀; y₀)` thuộc `y = ax + b`, phải thay:
-
-`y₀ = ax₀ + b`.
-
----
-
-### ❌ Lỗi 7 – Nhầm đồng biến và nghịch biến
-
-Dấu của `a` quyết định:
-
-- `a > 0`: đồng biến
-- `a < 0`: nghịch biến
-
-Không dùng dấu của `b` để kết luận.
-
----
-
-## 📝 8. Luyện tập tiếp theo
-
-Micro-practice trong các Learning Cards dùng để kiểm tra nhanh ngay sau khi học. Khi muốn luyện sâu hơn, luyện từng skill hoặc làm bài tự luận, hãy chuyển sang **Practice Room**.
-
-[🎯 Mở Practice Room – Chuyên đề 10](bai-tap.md){ .md-button .md-button--primary }
-
-Trong Practice Room:
-
-- **Luyện nhanh tương tác:** Practice Engine chọn câu từ ngân hàng lớn, có feedback, gợi ý và Tutor.
-- **Luyện tự luận & trình bày:** tự giải trên giấy/vở rồi mở gợi ý hoặc lời giải để tự đối chiếu.
-- Core / Entrance10 / Challenge được tách rõ.
-
-!!! info "Phân biệt mục đích"
-    Micro-practice kiểm tra hiểu ngay; Practice Room dùng để **rèn kỹ năng**. Kết quả luyện tập là formative evidence, không phải điểm kiểm tra cuối chuyên đề.
-
----
-
-## ✅ 9. Tự kiểm tra mức độ sẵn sàng
-
-Khi đã luyện tương đối chắc, hãy làm **Core Readiness Check**.
-
-[✅ Bắt đầu Core Readiness Check](tu-kiem-tra.md){ .md-button .md-button--primary }
-
-Trong Readiness Check:
-
-- không hint và không Tutor khi đang làm;
-- không báo đúng/sai từng câu;
-- chỉ chấm sau khi bấm **Nộp bài**;
-- kết quả phân tích theo assessed skill;
-- là **Soft Mastery**: không khóa chuyên đề tiếp theo;
-- Entrance10 / Challenge không tính vào Core readiness.
-
----
-
-## 🔄 10. Liên kết Roadmap
-
-- **→ Tiếp theo:** [11 – Căn thức và biến đổi căn thức](../11-can-thuc/index.md)
-
-### Kiến thức nên ôn trước
-
-- [03. Tỉ lệ – Tỉ lệ thức – Đại lượng tỉ lệ](../03-ti-le-ti-le-thuc/index.md)
-- [08. Phương trình và bất phương trình](../08-phuong-trinh-bat-phuong-trinh/index.md)
-- [09. Hệ phương trình bậc nhất hai ẩn](../09-he-phuong-trinh/index.md)
-
-### Chuyên đề sử dụng tiếp
-
-- [12. Phương trình bậc hai & Viète](../12-phuong-trinh-bac-hai-viete/index.md)
-- [24. Bài toán thực tế và mô hình hóa](../24-bai-toan-thuc-te/index.md)
-
-### Mạch chính
-
-```text
-08. Phương trình
-        ↓
-09. Hệ phương trình
-        ↓
-10. HÀM SỐ VÀ ĐỒ THỊ
-        ↓
-12. Phương trình bậc hai & Viète
-        ↓
-25. Tổng hợp ôn thi vào 10
-```
-
-- **✏️ Luyện tập:** [Bài tập Chuyên đề 10](bai-tap.md)
-- **✅ Tự kiểm tra:** [Tự kiểm tra Chuyên đề 10](tu-kiem-tra.md)
-
-Xem toàn bộ hệ thống tại [Blueprint 25 chuyên đề](../../roadmap/blueprint-25-chuyen-de.md).
-
----
-
-## 🏁 11. Điều kiện hoàn thành
-
-Chuyên đề được xem là **đủ sẵn sàng để học tiếp** khi học sinh có phần lớn các bằng chứng sau:
-
-- [ ] Hiểu và giải thích được các quy tắc Core của chuyên đề.
-- [ ] Làm tương đối ổn định các skill Core trong Practice Room.
-- [ ] Không lặp lại ổn định cùng một lỗi nền tảng sau khi đã được chữa.
-- [ ] Core Readiness Check đạt khoảng **80%** hoặc học sinh đã hiểu và chữa được các lỗi còn lại.
-- [ ] Có thể trình bày ít nhất một số bài tự luận Core mà không mở lời giải trước.
-
-!!! note "Soft Mastery"
-    Không cần đạt 100% mới được học tiếp. Nếu Readiness Check cho thấy một vài kỹ năng còn yếu, hệ thống khuyến nghị luyện lại đúng kỹ năng đó; học sinh vẫn có thể chuyển sang chuyên đề tiếp theo.
-
-!!! warning "Core độc lập Extension"
-    Entrance10 và Specialized-Challenge không phải điều kiện để hoàn thành KNTT Core.
-
----
-
-## ➡️ Tiếp tục học
-
-<div class="topic-workspace-actions" markdown>
-
-[🎯 Sang Phòng Luyện Tập](bai-tap.md){ .md-button .md-button--primary }
-
-[✅ Kiểm Tra Độ Sẵn Sàng](tu-kiem-tra.md){ .md-button }
-
-[→ 11 – Căn thức và biến đổi căn thức](../11-can-thuc/index.md){ .md-button }
-
-</div>
+**Kết nối mở rộng.** Với \(y=ax^2\) và \(y=mx+n\), số nghiệm của phương trình hoành độ cho biết số điểm chung. Học phần tổng hợp này sau khi đã biết giải phương trình bậc hai.
+
+<span id="10-lien-ket-roadmap"></span>
+<span id="kien-thuc-nen-on-truoc"></span>
+<span id="chuyen-e-su-dung-tiep"></span>
+<span id="mach-chinh"></span>
+<span id="11-ieu-kien-hoan-thanh"></span>
+<span id="tiep-tuc-hoc"></span>
+<span id="8-luyen-tap-tiep-theo"></span>
+<span id="9-tu-kiem-tra-muc-o-san-sang"></span>
+
+**Ôn lại:** [Tỉ lệ](../03-ti-le-ti-le-thuc/index.md) · [Phương trình](../08-phuong-trinh-bat-phuong-trinh/index.md) · [Hệ phương trình](../09-he-phuong-trinh/index.md) · [Phương trình bậc hai và Viète](../12-phuong-trinh-bac-hai-viete/index.md) · [Mô hình hóa](../24-bai-toan-thuc-te/index.md).
+
+[Luyện tập](bai-tap.md) · [Tự kiểm tra mức độ sẵn sàng](tu-kiem-tra.md) · [Chuyên đề trước](../09-he-phuong-trinh/index.md) · [Chuyên đề sau](../11-can-thuc/index.md).
