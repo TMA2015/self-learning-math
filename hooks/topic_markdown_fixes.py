@@ -432,6 +432,7 @@ def on_page_markdown(markdown, page, config, files):
     expanded_knowledge = {
         "kien-thuc/01-ban-do-chuong-trinh/index.md": ("01", "", "02-so-va-phep-tinh"),
         "kien-thuc/02-so-va-phep-tinh/index.md": ("02", "01-ban-do-chuong-trinh", "03-ti-le-ti-le-thuc"),
+        "kien-thuc/03-ti-le-ti-le-thuc/index.md": ("03", "02-so-va-phep-tinh", "04-bieu-thuc-dai-so"),
     }
     if os.environ.get("SLM_THCS_CD_GOLDEN_PILOT") == "1" and src_path in expanded_knowledge:
         topic, previous, following = expanded_knowledge[src_path]
