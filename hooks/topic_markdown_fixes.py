@@ -369,6 +369,30 @@ def on_page_markdown(markdown, page, config, files):
         return _interactive_only_pilot(markdown, src_path)
     if src_path in _NEXT_PILOT_PRACTICE:
         return _interactive_only_next_pilot(src_path)
+    # Isolated CĐ10/CĐ19 Golden pilot: canonical index, not retired preview.
+    # Explicit preview flag is separate from the SGK public-bank switch.
+    import os
+    pilot_topics = {
+        "kien-thuc/10-ham-so-do-thi/index.md": ("10", "09-he-phuong-trinh", "11-can-thuc"),
+        "kien-thuc/19-duong-tron/index.md": ("19", "18-he-thuc-luong", "20-hinh-hoc-tong-hop"),
+    }
+    if os.environ.get("SLM_THCS_CD_GOLDEN_PILOT") == "1" and src_path in pilot_topics:
+        topic, previous, following = pilot_topics[src_path]
+        start = "\n## 1. "
+        finish = "\n**Ôn lại:**"
+        if markdown.count(start) != 1 or markdown.count(finish) != 1:
+            raise RuntimeError("THCS CĐ Golden canonical boundary: " + src_path)
+        nav = (
+            '<nav class="thpt-sgk-lesson-nav" aria-label="Điều hướng chuyên đề">'
+            f'<a href="../{previous}/">← Chuyên đề trước</a>'
+            f'<a href="../{following}/">Chuyên đề sau →</a>'
+            '<a href="bai-tap/">Luyện tập</a>'
+            '<a href="tu-kiem-tra/">Tự kiểm tra</a></nav>'
+        )
+        # Leave the readable original DOM as fallback; never clone bank content.
+        begin = f'\n\n{nav}\n\n<div data-thcs-cd-golden-start="{topic}" hidden></div>\n'
+        end = f'\n\n<div data-thcs-cd-golden-end="{topic}" hidden></div>\n'
+        return markdown.replace(start, begin + start, 1).replace(finish, end + finish, 1)
     if re.fullmatch(r"kien-thuc/\d\d-[^/]+/index\.md", src_path):
         # MkDocs loads hooks by absolute filepath, without exposing the hooks package.
         # Load sibling editor by explicit file location (keeps source documents intact).

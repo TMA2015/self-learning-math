@@ -65,36 +65,58 @@ function solutionContent(details){
  out.append(...clone.childNodes);
  return out;
 }
-function knowledgeStyle(root){
+function knowledgeStyle(root,pilot=false){
  for(const q of root.querySelectorAll("blockquote")){
   const label=(q.querySelector("strong")?.textContent||"").trim().toLocaleUpperCase("vi");
   const roles={"ĐỊNH NGHĨA":["concept","thpt-r4-knowledge-conclusion thpt-r4-concept-card"],"TÍNH CHẤT":["rule","thpt-r4-knowledge-conclusion thpt-r4-rule-card"],"CÔNG THỨC":["formula","thpt-r4-key-formula"],"KIẾN THỨC CẦN GHI NHỚ":["recap","thpt-r4-knowledge-conclusion"]};
+  if(pilot){roles["QUY TẮC"]=roles["TÍNH CHẤT"];roles["HỆ THỨC"]=roles["CÔNG THỨC"];}
   if(!roles[label])continue;const [role,cls]=roles[label],box=el("div",cls);box.dataset.topic01Callout=role;box.setAttribute("role","note");box.append(...q.childNodes);q.replaceWith(box)
  }
  // R-W1: retain complete inline paragraphs and recover source TeX for Knowledge only.
- if(!rw1Math())throw Error("TOPIC_RW1_MATH_HELPER_MISSING");
- rw1Math().prepare(root);
+ if(!pilot){if(!rw1Math())throw Error("TOPIC_RW1_MATH_HELPER_MISSING");rw1Math().prepare(root);}
  for(const p of root.querySelectorAll("p")){if(p.querySelector(":scope > strong")?.textContent.trim()!=="Lời giải.")continue;const box=el("div","thpt-g10-example-solution");p.before(box);box.append(p);let n=box.nextElementSibling;while(n&&!n.matches("h2,h3,h4,details,.thpt-r4-knowledge-conclusion,.thpt-r4-key-formula")&&!/^(Vận dụng|Kiểm lại|Ví dụ|Kiểm lỗi|Khám phá kiến thức)/.test(n.textContent.trim())){const following=n.nextElementSibling;box.append(n);n=following}}
 }
 
+const thcsPilotRoute=()=>{
+ const match=location.pathname.match(/\/kien-thuc\/(10-ham-so-do-thi|19-duong-tron)\/(?:index\.html)?$/);
+ const marker=document.querySelector("[data-thcs-cd-golden-start]");
+ return match&&marker?.dataset.thcsCdGoldenStart===match[1].slice(0,2)?marker:null;
+};
 const init=()=>{
- const start=document.querySelector("[data-topic01-knowledge-start]");
+ const pilotStart=thcsPilotRoute(),pilot=!!pilotStart;
+ const start=pilotStart||document.querySelector("[data-topic01-knowledge-start]");
  if(!start||start.dataset.ready==="1")return;
- const article=start.closest(".md-typeset"),end=article?.querySelector("[data-topic01-knowledge-end]");
+ const article=start.closest(".md-typeset"),end=article?.querySelector(pilot?"[data-thcs-cd-golden-end]":"[data-topic01-knowledge-end]");
  if(!article||!end)return;
- const groups=[...article.children].filter(el=>el.tagName==="H2"&&/^[123]\.\s/.test(el.textContent));
- if(groups.length!==3)return; // progressive enhancement: no learner content hidden on failure
+ let groups;
+ if(pilot){
+  if(start.parentElement!==article||end.parentElement!==article||end.dataset.thcsCdGoldenEnd!==start.dataset.thcsCdGoldenStart)return;
+  const nodes=[];let cursor=start.nextElementSibling;
+  while(cursor&&cursor!==end){nodes.push(cursor);cursor=cursor.nextElementSibling}
+  if(cursor!==end)return;
+  groups=nodes.filter(n=>n.tagName==="H2"&&/^\d+\.\s/.test(n.textContent));
+  const expected=start.dataset.thcsCdGoldenStart==="10"?[2,2,3,1,1]:[2,3,1,1,2,2,2];
+  if(groups.length!==expected.length||!groups.every((g,i)=>g.textContent.trim().startsWith((i+1)+". ")))return;
+  for(let i=0;i<groups.length;i++){
+   const g=groups[i],limit=groups[i+1]||end,subs=[];let n=g.nextElementSibling;
+   while(n&&n!==limit){if(n.tagName==="H3")subs.push(n);n=n.nextElementSibling}
+   if(n!==limit||subs.length!==expected[i]||!subs.every((h,j)=>h.textContent.trim().startsWith((i+1)+"."+(j+1)+". ")))return;
+  }
+ }else{
+  groups=[...article.children].filter(el=>el.tagName==="H2"&&/^[123]\.\s/.test(el.textContent));
+  if(groups.length!==3)return; // progressive enhancement: no learner content hidden on failure
+ }
  start.dataset.ready="1";
  article.classList.add("thpt-g10-knowledge-ap1","thpt-g10-first-six-golden","topic01-golden-knowledge");
  document.body.classList.add("thpt-r4-topic-knowledge");
  const root=document.createElement("div");root.className="topic01-knowledge-layout";root.setAttribute("data-topic01-module-layout","true");
  const tabs=document.createElement("nav");tabs.className="thpt-r4-knowledge-tabs thpt-r4-knowledge-modules";
- tabs.setAttribute("role","tablist");tabs.setAttribute("aria-label","Ba mảng kiến thức Chuyên đề 01");
+ tabs.setAttribute("role","tablist");tabs.setAttribute("aria-label",pilot?"Mảng kiến thức chuyên đề":"Ba mảng kiến thức Chuyên đề 01");
  article.insertBefore(root,groups[0]);root.appendChild(tabs);
  const outerButtons=[],outerPanels=[];let rw1Prepared=false;
  function activate(buttons,panels,n){
   buttons.forEach((b,i)=>{const selected=i===n;b.classList.toggle("is-active",selected);b.setAttribute("aria-selected",String(selected));b.tabIndex=selected?0:-1;panels[i].hidden=!selected;});
-  const active=panels[n];if(active&&rw1Prepared&&rw1Math())rw1Math().typeset(active);
+  const active=panels[n];if(active&&rw1Prepared){if(pilot)typeset(active);else if(rw1Math())rw1Math().typeset(active);}
  }
  function bind(buttons,panels){
   buttons.forEach((b,i)=>{
@@ -108,7 +130,7 @@ const init=()=>{
   button.className="thpt-r4-knowledge-tab thpt-r4-knowledge-module-tab";
   button.id="topic01-group-tab-"+id;button.setAttribute("role","tab");
   button.dataset.topic01ModuleTab=id;button.setAttribute("aria-controls","topic01-group-"+id);
-  displayShortTopic01(button,topic01TabNames.modules[n],heading.textContent);
+  if(pilot){button.textContent=heading.textContent.trim();button.setAttribute("aria-label",button.textContent);}else displayShortTopic01(button,topic01TabNames.modules[n],heading.textContent);
   const panel=document.createElement("section");panel.className="thpt-r4-knowledge-panel thpt-r4-knowledge-module-panel";heading.classList.add("thpt-g10-section-heading");
   panel.id="topic01-group-"+id;panel.dataset.topic01ModulePanel=id;
   panel.setAttribute("role","tabpanel");panel.setAttribute("aria-labelledby",button.id);
@@ -127,13 +149,34 @@ const init=()=>{
    const b=document.createElement("button");b.type="button";b.className="thpt-r4-knowledge-tab";
    b.dataset.topic01Subtab=tabId;b.id="topic01-subtab-"+tabId;b.setAttribute("role","tab");
    b.setAttribute("aria-controls","topic01-content-"+tabId);
-   displayShortTopic01(b,topic01TabNames.subs[n]?.[j],header.textContent);
+   if(pilot){b.textContent=header.textContent.trim();b.setAttribute("aria-label",b.textContent);}else displayShortTopic01(b,topic01TabNames.subs[n]?.[j],header.textContent);
    const p=document.createElement("section");p.className="thpt-r4-knowledge-panel thpt-r4-knowledge-content-panel";
    p.id="topic01-content-"+tabId;p.setAttribute("role","tabpanel");p.setAttribute("aria-labelledby",b.id);
    let child=header;while(child&&child!==until){const nextChild=child.nextSibling;p.appendChild(child);child=nextChild;}
    subTabs.appendChild(b);wrapper.appendChild(p);buttons.push(b);panels.push(p);
   }
   bind(buttons,panels);
+ }
+ if(pilot){
+  // Same Golden controller and classes; no THPT bank, model, scoring or storage.
+  knowledgeStyle(root,true);
+  for(const rail of root.querySelectorAll(".thpt-r4-knowledge-tabs")){
+   if(rail.children.length>1){rail.dataset.slmR3TabRail=rail.classList.contains("thpt-r4-knowledge-subtabs")?"secondary":"primary";r3RailColors(rail);}
+  }
+  rw1Prepared=true;bind(outerButtons,outerPanels);
+  const reveal=()=>{
+   let id;try{id=decodeURIComponent(location.hash.slice(1))}catch(_){return}
+   if(!id)return;
+   const target=document.getElementById(id);
+   if(!target||!root.contains(target))return;
+   const module=target.closest(".thpt-r4-knowledge-module-panel");
+   if(module)outerButtons[outerPanels.indexOf(module)]?.click();
+   const sub=target.closest(".thpt-r4-knowledge-content-panel");
+   if(sub)root.querySelector('[aria-controls="'+sub.id+'"]')?.click();
+   requestAnimationFrame(()=>target.scrollIntoView({block:"start"}));
+  };
+  window.addEventListener("hashchange",reveal);
+  reveal();typeset(root);return;
  }
  // Optional model is additional practice of the visible logic ideas, never a replacement for knowledge.
  const note=document.createElement("aside");note.className="thpt-r4-knowledge-note topic01-model-note";
@@ -1296,6 +1339,6 @@ function initSgkBank(){
  article.dataset.sgkBankReady="1";
 }
 
- const launch=()=>{if(sgkActive()){initSgkBank();return}initTopic01Selfcheck();initTopic01Practice();init();bankProgress();};
+ const launch=()=>{if(thcsPilotRoute()){init();return}if(sgkActive()){initSgkBank();return}initTopic01Selfcheck();initTopic01Practice();init();bankProgress();};
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",launch,{once:true});else launch();
 })();

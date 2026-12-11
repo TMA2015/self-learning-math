@@ -43,6 +43,7 @@
     if (!m) return;
     const host = document.querySelector(".md-content__inner");
     if (!host || host.dataset.lessonShellReady === "1") return;
+    if (!m[2] && ["10-ham-so-do-thi","19-duong-tron"].includes(m[1]) && host.querySelector(`[data-thcs-cd-golden-start="${m[1].slice(0,2)}"]`)) return;
     const heading = host.querySelector(".topic-workspace-hero h1, h1");
     if (!heading) return;
     host.dataset.lessonShellReady = "1";
@@ -143,6 +144,7 @@
     if (!match) return;
     const host = document.querySelector(".md-content__inner");
     if (!host || host.querySelector("[data-skill-connections]")) return;
+    if (["10-ham-so-do-thi","19-duong-tron"].includes(match[1]) && host.querySelector(`[data-thcs-cd-golden-start="${match[1].slice(0,2)}"]`)) return;
     const root = location.pathname.slice(0, location.pathname.indexOf(match[1]) + match[1].length + 1);
     const panel = document.createElement("details");
     panel.className = "skill-connections";
