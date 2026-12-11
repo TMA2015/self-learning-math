@@ -590,7 +590,7 @@
    }
    if(a.getAttribute("href")==="#bai-tu-luan")shortcut=true;
   }
-  if(!shortcut||sections.anchor){
+  if(!pilot&&(!shortcut||sections.anchor)){
    const p=el("p","");
    if(!shortcut){const a=el("a","md-button","Bài tập tự luận");a.href="#bai-tu-luan";p.append(a);}
    if(sections.anchor){const a=el("a","md-button","Bài mẫu tiêu biểu");a.href="#slm-bai-mo-neo";p.append(a);}
