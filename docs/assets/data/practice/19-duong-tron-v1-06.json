@@ -1,0 +1,208 @@
+{
+  "version": 2,
+  "schema": "practice-question-chunk-v1",
+  "bank_id": "CIR19-V1-05",
+  "topic": {
+    "id": "19-duong-tron",
+    "title": "Đường tròn"
+  },
+  "questions": [
+    {
+      "id": "CIR19V1_148",
+      "question": "Dây AB dài 16 cm và cách tâm O của đường tròn 6 cm. Chu vi đường tròn bằng bao nhiêu?",
+      "options": [
+        "\\(20\\pi\\) cm",
+        "\\(16\\pi\\) cm",
+        "\\(28\\pi\\) cm",
+        "\\(10\\pi\\) cm"
+      ],
+      "answer": 0,
+      "tags": {
+        "topic": "19-duong-tron",
+        "skill": [
+          "day-va-tam",
+          "cung-va-day"
+        ],
+        "type": "day-tam",
+        "layer": "Core-Support"
+      },
+      "difficulty": "intermediate",
+      "explanation": "Hạ \\(OM\\perp AB\\), M là trung điểm AB nên \\(AM=8\\). Theo Pythagore, \\(R=\\sqrt{8^2+6^2}=10\\) cm. Chu vi \\(C=2\\pi R=20\\pi\\) cm."
+    },
+    {
+      "id": "CIR19V1_149",
+      "question": "Một hình quạt tròn có độ dài cung \\(6\\pi\\) cm và diện tích \\(27\\pi\\) cm². Số đo góc ở tâm của quạt là bao nhiêu?",
+      "options": [
+        "60°",
+        "90°",
+        "120°",
+        "180°"
+      ],
+      "answer": 2,
+      "tags": {
+        "topic": "19-duong-tron",
+        "skill": [
+          "do-dai-cung",
+          "dien-tich-quat-tron"
+        ],
+        "type": "dien-tich-quat-tron",
+        "layer": "Core-Support"
+      },
+      "difficulty": "intermediate",
+      "explanation": "Từ \\(S=lR/2\\) suy ra \\(R=2S/l=9\\) cm. Dùng \\(l=n\\pi R/180\\), ta được \\(n=6\\cdot180/9=120^\\circ\\)."
+    },
+    {
+      "id": "CIR19V1_150",
+      "question": "Tam giác vuông có hai cạnh góc vuông 9 cm và 12 cm. Tổng bán kính đường tròn nội tiếp và ngoại tiếp bằng bao nhiêu?",
+      "options": [
+        "9 cm",
+        "10,5 cm",
+        "12 cm",
+        "15 cm"
+      ],
+      "answer": 1,
+      "tags": {
+        "topic": "19-duong-tron",
+        "skill": [
+          "duong-tron-noi-tiep-tam-giac",
+          "duong-tron-ngoai-tiep-tam-giac"
+        ],
+        "type": "duong-tron-noi-tiep-tam-giac",
+        "layer": "Core-Support"
+      },
+      "difficulty": "intermediate",
+      "explanation": "Cạnh huyền là \\(\\sqrt{9^2+12^2}=15\\) cm, nên \\(R=7{,}5\\) cm. Diện tích 54 cm², nửa chu vi 18 cm, suy ra \\(r=54/18=3\\) cm. Tổng \\(R+r=10{,}5\\) cm."
+    },
+    {
+      "id": "CIR19V1_151",
+      "question": "Từ điểm P ngoài đường tròn tâm O kẻ hai tiếp tuyến PA, PB tại A, B. Biết ∠APB=70°. Điểm C nằm trên cung lớn AB. Số đo ∠ACB bằng bao nhiêu?",
+      "options": [
+        "35°",
+        "55°",
+        "70°",
+        "110°"
+      ],
+      "answer": 1,
+      "tags": {
+        "topic": "19-duong-tron",
+        "skill": [
+          "hai-tiep-tuyen",
+          "goc-noi-tiep"
+        ],
+        "type": "goc-cung",
+        "layer": "Core-Support"
+      },
+      "difficulty": "intermediate",
+      "explanation": "OA⊥PA và OB⊥PB, nên trong tứ giác OAPB, ∠AOB=180°−70°=110°. C nằm trên cung lớn AB, do đó ∠ACB chắn cung nhỏ 110° và bằng 55°."
+    },
+    {
+      "id": "CIR19V1_152",
+      "question": "Một đa giác đều có góc trong mỗi đỉnh bằng 150°. Phép quay quanh tâm theo chiều kim đồng hồ với góc dương nhỏ nhất giữ nguyên đa giác có số đo bao nhiêu?",
+      "options": [
+        "15°",
+        "30°",
+        "45°",
+        "60°"
+      ],
+      "answer": 1,
+      "tags": {
+        "topic": "19-duong-tron",
+        "skill": [
+          "da-giac-deu",
+          "goc-noi-tiep"
+        ],
+        "type": "da-giac-deu",
+        "layer": "Core-Support"
+      },
+      "difficulty": "intermediate",
+      "explanation": "Góc ở tâm giữa hai đỉnh liên tiếp bằng 180°−150°=30°, suy ra đa giác có 360/30=12 cạnh. Phép quay dương nhỏ nhất giữ nguyên đa giác là 30°."
+    },
+    {
+      "id": "CIR19V1_153",
+      "question": "Hai dây AB, CD cắt nhau tại I bên trong đường tròn. Biết \\(IA=x-1\\), \\(IB=x+4\\), \\(IC=3\\), \\(ID=8\\) (cm). Tính độ dài AB.",
+      "options": [
+        "7 cm",
+        "9 cm",
+        "11 cm",
+        "13 cm"
+      ],
+      "answer": 2,
+      "tags": {
+        "topic": "19-duong-tron",
+        "skill": [
+          "hai-day-cat-nhau"
+        ],
+        "type": "tich-doan",
+        "layer": "Entrance10"
+      },
+      "difficulty": "advanced",
+      "explanation": "Điều kiện \\(x>1\\). Hệ thức tích cho \\((x-1)(x+4)=24\\), hay \\(x^2+3x-28=0\\). Phân tích \\((x-4)(x+7)=0\\), chọn \\(x=4\\). Khi đó \\(AB=IA+IB=3+8=11\\) cm."
+    },
+    {
+      "id": "CIR19V1_154",
+      "question": "Từ P ngoài đường tròn kẻ tiếp tuyến PT=12 cm và cát tuyến qua A, B, A gần P hơn B. Biết AB=7 cm. Độ dài đoạn PA bằng bao nhiêu?",
+      "options": [
+        "7 cm",
+        "8 cm",
+        "9 cm",
+        "16 cm"
+      ],
+      "answer": 2,
+      "tags": {
+        "topic": "19-duong-tron",
+        "skill": [
+          "tiep-tuyen-cat-tuyen"
+        ],
+        "type": "do-dai",
+        "layer": "Entrance10"
+      },
+      "difficulty": "advanced",
+      "explanation": "Đặt \\(PA=x>0\\), \\(PB=x+7\\). Từ \\(PT^2=PA\\cdot PB\\) suy ra \\(x(x+7)=144\\), hay \\((x-9)(x+16)=0\\). Chỉ \\(x=9\\) thỏa mãn, nên PA=9 cm."
+    },
+    {
+      "id": "CIR19V1_155",
+      "question": "Cho đường tròn tâm O bán kính 5 cm và điểm P với OP=13 cm. Hai tiếp tuyến từ P tiếp xúc tại A, B. Độ dài dây AB bằng bao nhiêu?",
+      "options": [
+        "\\(60/13\\) cm",
+        "\\(120/13\\) cm",
+        "\\(10\\) cm",
+        "\\(12\\) cm"
+      ],
+      "answer": 1,
+      "tags": {
+        "topic": "19-duong-tron",
+        "skill": [
+          "hai-tiep-tuyen",
+          "day-va-tam",
+          "tiep-tuyen-ban-kinh"
+        ],
+        "type": "do-dai-tiep-tuyen",
+        "layer": "Entrance10"
+      },
+      "difficulty": "advanced",
+      "explanation": "Tam giác OAP vuông tại A, nên \\(PA=\\sqrt{13^2-5^2}=12\\). Gọi H là giao điểm OP và AB. OP là đường trung trực AB, nên \\(AH\\perp OP\\), \\(AB=2AH\\). Tính diện tích tam giác OAP theo hai cách: \\(5\\cdot12/2=13\\cdot AH/2\\). Suy ra \\(AH=60/13\\), \\(AB=120/13\\) cm."
+    },
+    {
+      "id": "CIR19V1_156",
+      "question": "Hai đường tròn tâm O và O′ có bán kính lần lượt 13 cm, 15 cm, với OO′=14 cm. Hai đường tròn cắt nhau tại A, B. Gọi H là giao điểm của AB và đoạn OO′. Tính AB.",
+      "options": [
+        "12 cm",
+        "20 cm",
+        "24 cm",
+        "26 cm"
+      ],
+      "answer": 2,
+      "tags": {
+        "topic": "19-duong-tron",
+        "skill": [
+          "vi-tri-tuong-doi-hai-duong-tron",
+          "day-va-tam"
+        ],
+        "type": "vi-tri-tuong-doi-hai-duong-tron",
+        "layer": "Entrance10"
+      },
+      "difficulty": "advanced",
+      "explanation": "OO′ là đường trung trực của AB. Đặt \\(OH=x\\), \\(O'H=14-x\\). Hai tam giác vuông OHA và O′HA cho \\(AH^2=169-x^2=225-(14-x)^2\\). Suy ra \\(28x=140\\), \\(x=5\\). Vậy \\(AH=\\sqrt{169-25}=12\\) cm và \\(AB=24\\) cm."
+    }
+  ]
+}
