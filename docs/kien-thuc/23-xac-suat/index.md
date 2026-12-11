@@ -9,7 +9,7 @@ Xác suất mô tả khả năng xảy ra khi kết quả phép thử chưa bi�
 <span id="31-phep-thu-ngau-nhien"></span>
 <span id="32-khong-gian-mau"></span>
 
-Phép thử ngẫu nhiên là một thao tác mà ta biết các kết quả có thể xảy ra nhưng **không biết chắc kết quả nào sẽ xuất hiện trước khi thực hiện**.
+Phép thử ngẫu nhiên có thể gồm một hoặc nhiều thao tác thực hiện liên tiếp hay đồng thời. Ta liệt kê được các kết quả có thể xảy ra nhưng **không biết chắc kết quả nào sẽ xuất hiện trước khi thực hiện**.
 
 Ví dụ:
 - tung đồng xu;
@@ -140,11 +140,17 @@ Ví dụ tung đồng xu hai lần:
 
 `Ω = {NN, NS, SN, SS}`
 
-Nếu đồng xu cân đối thì mỗi kết quả có xác suất `1/4`.
+Nếu hai lần tung độc lập và đồng xu cân đối thì mỗi kết quả có xác suất `1/4`.
 
 ![Sơ đồ cây đồng xu hai lần](../../assets/probability/23/23-so-do-cay.svg)
 
-Hai lần tung độc lập đồng xu cân đối: NN,NS,SN,SS đồng khả năng. Đúng một lần ngửa có xác suất 2/4. Với k thẻ phân biệt rút hai lần không hoàn lại, có k(k−1) cặp có thứ tự hợp lệ; nếu chỉ ghi tập hai thẻ, cặp đổi chỗ là cùng kết quả. Nếu chọn đều ở từng lượt, các cặp có thứ tự hợp lệ đồng khả năng; đếm theo thẻ, không theo màu.
+Hai lần tung độc lập đồng xu cân đối: NN, NS, SN, SS đồng khả năng. Đúng một lần ngửa có xác suất 2/4. Với k thẻ phân biệt (k ≥ 2) rút hai lần không hoàn lại, có k(k−1) cặp có thứ tự hợp lệ; nếu chỉ ghi tập hai thẻ, cặp đổi chỗ là cùng kết quả. Nếu chọn đều ở từng lượt, các cặp có thứ tự hợp lệ đồng khả năng; đếm theo thẻ, không theo màu.
+
+**Ví dụ.** Chọn ngẫu nhiên một trong hai thẻ A, B và một trong ba thẻ 1, 2, 3, độc lập và đều trong từng nhóm. Không gian mẫu gồm (A;1), (A;2), (A;3), (B;1), (B;2), (B;3), tức 6 kết quả đồng khả năng. Có 2 kết quả mang số 2 nên xác suất chọn được số 2 là 2/6 = 1/3.
+
+**Ví dụ.** Xếp ngẫu nhiên và đồng đều ba quyển sách A, B, C trên một hàng. Có 6 thứ tự ABC, ACB, BAC, BCA, CAB, CBA. Hai quyển A và B đứng cạnh nhau trong 4 thứ tự ABC, BAC, CAB, CBA, nên xác suất là 4/6 = 2/3.
+
+Khi tính xác suất bằng cách đếm, thực hiện bốn bước: mô tả không gian mẫu, xác nhận các kết quả đồng khả năng, xác định các kết quả thuận lợi rồi lấy tỉ số giữa số kết quả thuận lợi và tổng số kết quả.
 
 <div data-thcs-cd-application="PRO23MICRO_024">Vận dụng chưa tải.</div>
 
@@ -208,7 +214,7 @@ Hộp 3 đỏ,2 xanh; hai lần rút không hoàn lại: P(cả hai đỏ)=(3/5)
 | “Cả hai” | Xét nhánh thỏa đồng thời hai điều kiện |
 
 
-Lớp 9 Bài 25–26 có phép thử liên tiếp/đồng thời, không gian mẫu, đếm cặp hợp lệ và tính xác suất đồng khả năng, kể cả rút thẻ không hoàn lại bằng đếm. Phân biệt nội dung SGK lớp 9 này với quy tắc nhân xác suất có điều kiện và kỹ thuật nâng cao ở phần mở rộng. Mapping lớp 9 chưa có PRIMARY CĐ23; không tự đổi Core Readiness hiện hữu, cần đối chiếu SGK gốc và sửa mapping/độ phủ đúng phạm vi sau.
+Ở lớp 9, hãy nắm chắc cách liệt kê không gian mẫu và đếm kết quả thuận lợi trong các phép thử liên tiếp hoặc đồng thời, kể cả rút thẻ không hoàn lại. Quy tắc nhân theo điều kiện ở phần này là kiến thức mở rộng; không cần dùng quy tắc đó khi có thể đếm các kết quả đồng khả năng.
 
 **Ôn lại:**
 
