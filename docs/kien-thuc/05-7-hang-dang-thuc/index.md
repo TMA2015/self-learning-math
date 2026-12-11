@@ -1,297 +1,188 @@
-# Chuyên đề 05 – 7 Hằng đẳng thức đáng nhớ
+# Chuyên đề 05 – 7 Hằng đẳng thức đáng nhớ { #chuyen-e-05-7-hang-ang-thuc-ang-nho }
 
+<span id="1-ban-o-kien-thuc"></span>
+<span id="2-muc-tieu-can-at"></span>
+<span id="3-kien-thuc-cot-loi"></span>
+<span id="7-loi-sai-thuong-gap"></span>
+<span id="infographic-1-tong-quan-chuyen-e"></span>
 
-> **Trạng thái:** Đã kiểm định nội dung học thuật; cấu trúc Roadmap chuẩn 11 mục.
+Khi nhân hai đa thức ở CĐ04, em thường phải viết nhiều tích rồi thu gọn. Một số mẫu phép nhân xuất hiện rất thường xuyên. Nhớ và hiểu các mẫu đó giúp em khai triển nhanh hơn, đồng thời nhận ra cách đưa một tổng về dạng tích.
+
+## 1. Nhóm bình phương
+
+### 1.1. Bình phương của một tổng
+
+<span id="31-binh-phuong-cua-mot-tong"></span>
+<span id="41-vi-sao-ab2-co-hang-tu-2ab"></span>
+<span id="loi-1-binh-phuong-cua-tong-thanh-tong-binh-phuong"></span>
+<span id="infographic-2-nhom-binh-phuong"></span>
+
+> **ĐỊNH NGHĨA — Hằng đẳng thức**
 >
-> **Lớp trọng tâm:** 8
-> **Mạch kiến thức:** Đại số
-> **Mức ưu tiên:** ⭐⭐⭐⭐⭐
+> Hằng đẳng thức là đẳng thức đúng với mọi giá trị của biến làm cho hai vế có nghĩa. Trong bảy công thức sau, \(A,B\) có thể là số, đơn thức hoặc biểu thức đại số.
 
-> **Vai trò trong Roadmap:** cầu nối trực tiếp từ phép nhân đa thức sang phân tích đa thức thành nhân tử, rút gọn biểu thức và giải phương trình.
+Nhân \((A+B)(A+B)\) theo quy tắc phân phối, ta được \(A^2+AB+AB+B^2\). Hai tích \(AB\) giống nhau nên gộp thành \(2AB\).
+
+![Mô hình diện tích bình phương của tổng khi a và b dương](../../assets/infographics/05/05-05-mo-hinh-dien-tich-binh-phuong-r2.svg)
+
+Mô hình diện tích chỉ minh họa khi hai độ dài dương; phép nhân đại số chứng minh công thức với mọi số thực.
+
+> **CÔNG THỨC — Bình phương của một tổng**
 >
+> \((A+B)^2=A^2+2AB+B^2\).
 
----
+Ví dụ, \((3x+2)^2=9x^2+12x+4\). Phải bình phương cả hệ số của \(3x\), không chỉ biến. Bình phương một tổng không phải tổng hai bình phương: với \(A=B=1\), vế trái bằng 4 còn \(A^2+B^2=2\).
 
-## 🧭 1. Bản đồ kiến thức
+<div data-thcs-cd-application="ID05MICRO_001">Vận dụng chưa tải.</div>
 
-### Infographic 1 – Tổng quan chuyên đề
+### 1.2. Bình phương của một hiệu
 
-![Infographic tổng quan Chuyên đề 05 – 7 Hằng đẳng thức đáng nhớ](../../assets/infographics/05/05-01-tong-quan.svg)
+<span id="32-binh-phuong-cua-mot-hieu"></span>
+<span id="loi-2-sai-dau-o-a-b2"></span>
 
-```text
-7 HẰNG ĐẲNG THỨC ĐÁNG NHỚ
-│
-├── Nhóm bình phương
-│   ├── (A + B)²
-│   ├── (A - B)²
-│   └── A² - B²
-│
-├── Nhóm lập phương
-│   ├── (A + B)³
-│   ├── (A - B)³
-│   ├── A³ + B³
-│   └── A³ - B³
-│
-├── Hai chiều sử dụng
-│   ├── Khai triển: dạng tích → dạng tổng
-│   └── Nhận dạng: dạng tổng → dạng tích
-│
-└── Ứng dụng
-    ├── Tính nhanh
-    ├── Rút gọn biểu thức
-    ├── Phân tích đa thức
-    ├── Chứng minh đẳng thức
-    └── Chuẩn bị giải phương trình
-```
+Thay \(B\) bằng \(-B\) trong công thức trên. Vì \((-B)^2=B^2\), chỉ hạng tử giữa đổi dấu.
 
-Điều quan trọng nhất của chuyên đề không phải là học thuộc bảy dòng công thức rời rạc, mà là **nhìn ra cấu trúc** của biểu thức.
+> **CÔNG THỨC — Bình phương của một hiệu**
+>
+> \((A-B)^2=A^2-2AB+B^2\).
 
----
+Ví dụ \((2x-5)^2=4x^2-20x+25\). Hạng tử cuối luôn là \(+B^2\), không phải \(-B^2\). Cũng có \((A-B)^2=(B-A)^2\).
 
-## 🎯 2. Mục tiêu cần đạt
+Vì bình phương một số thực không âm, \(x^2-6x+11=(x-3)^2+2\ge2\). Giá trị nhỏ nhất là 2 và đạt được khi \(x=3\).
 
-Sau khi hoàn thành chuyên đề, học sinh cần có thể:
+<div data-thcs-cd-application="ID05MICRO_002">Vận dụng chưa tải.</div>
 
-- [ ] Viết đúng cả 7 hằng đẳng thức theo hai chiều.
-- [ ] Phân biệt được bình phương của một tổng và tổng các bình phương.
-- [ ] Nhận dạng được `A`, `B` ngay cả khi chúng là đơn thức hoặc biểu thức phức tạp.
-- [ ] Khai triển biểu thức bằng hằng đẳng thức thay vì nhân dài dòng khi phù hợp.
-- [ ] Nhận dạng biểu thức để đưa từ dạng tổng về dạng tích.
-- [ ] Vận dụng hằng đẳng thức để tính nhanh, rút gọn và chứng minh.
-- [ ] Biết kiểm tra dấu ở các công thức có phép trừ.
-- [ ] Phân biệt được tổng hai lập phương với hiệu hai lập phương.
-- [ ] Kết nối kiến thức này với phân tích đa thức thành nhân tử và phương trình.
+### 1.3. Hiệu hai bình phương
 
----
+<span id="33-hieu-hai-binh-phuong"></span>
+<span id="loi-4-nhin-thay-hai-so-chinh-phuong-la-ap-dung-hieu-hai-binh-phuong"></span>
 
-## 📖 3. Kiến thức cốt lõi
+> **CÔNG THỨC — Hiệu hai bình phương**
+>
+> \(A^2-B^2=(A-B)(A+B)\).
 
-> **Ghi nhớ:** hằng đẳng thức là đẳng thức đúng với mọi giá trị của các biến làm cho hai vế có nghĩa. Trong các công thức dưới đây, `A` và `B` có thể là số, đơn thức hoặc biểu thức đại số.
+Nhân hai ngoặc ở vế phải, hai tích \(AB,-AB\) triệt tiêu. Ví dụ \(9x^2-25=(3x-5)(3x+5)\). Nhận dạng đúng hai bình phương và dấu trừ. Tổng \(A^2+B^2\) không có công thức tương tự trong bảy hằng đẳng thức.
 
-### Infographic 2 – Nhóm bình phương
+<div data-thcs-cd-application="ID05MICRO_005">Vận dụng chưa tải.</div>
 
-![Infographic nhóm bình phương](../../assets/infographics/05/05-02-nhom-binh-phuong.svg)
+## 2. Nhóm lập phương
 
-### 3.1. Bình phương của một tổng
+### 2.1. Lập phương của một tổng
 
-$$
-(A+B)^2=A^2+2AB+B^2
-$$
+<span id="34-lap-phuong-cua-mot-tong"></span>
+<span id="infographic-3-nhom-lap-phuong"></span>
 
-**Cách đọc:** bình phương biểu thức thứ nhất + hai lần tích hai biểu thức + bình phương biểu thức thứ hai.
+Nhân bình phương của tổng với chính tổng đó, rồi gộp các tích đồng dạng.
 
-Ví dụ:
+> **CÔNG THỨC — Lập phương của một tổng**
+>
+> \((A+B)^3=A^3+3A^2B+3AB^2+B^3\).
 
-$$
-(x+3)^2=x^2+6x+9
-$$
+Hệ số lần lượt là 1, 3, 3, 1; số mũ của \(A\) giảm từ 3 đến 0, còn số mũ của \(B\) tăng từ 0 đến 3. Ví dụ \((x+2)^3=x^3+6x^2+12x+8\).
 
-Vì:
+<div data-thcs-cd-application="ID05MICRO_007">Vận dụng chưa tải.</div>
 
-- `A = x`
-- `B = 3`
-- `2AB = 2·x·3 = 6x`
+### 2.2. Lập phương của một hiệu
 
----
+<span id="35-lap-phuong-cua-mot-hieu"></span>
+<span id="loi-5-khong-at-ngoac-khi-a-hoac-b-la-bieu-thuc"></span>
 
-### 3.2. Bình phương của một hiệu
+> **CÔNG THỨC — Lập phương của một hiệu**
+>
+> \((A-B)^3=A^3-3A^2B+3AB^2-B^3\).
 
-$$
-(A-B)^2=A^2-2AB+B^2
-$$
+Dấu theo thứ tự \(+,-,+,-\). Ví dụ \((2x-1)^3=8x^3-12x^2+6x-1\), không được viết \((2x)^3=2x^3\). Khi đổi thứ tự, \((B-A)^3=-(A-B)^3\), khác với bình phương.
 
-Ví dụ:
+<div data-thcs-cd-application="ID05MICRO_008">Vận dụng chưa tải.</div>
 
-$$
-(2x-5)^2=4x^2-20x+25
-$$
+### 2.3. Tổng hai lập phương
 
-> ⚠️ Hạng tử cuối vẫn là `+B²`, không phải `-B²`.
+<span id="36-tong-hai-lap-phuong"></span>
+<span id="loi-3-nham-cong-thuc-tong-hai-lap-phuong"></span>
 
----
+> **CÔNG THỨC — Tổng hai lập phương**
+>
+> \(A^3+B^3=(A+B)(A^2-AB+B^2)\).
 
-### 3.3. Hiệu hai bình phương
+Ví dụ \(27x^3+8=(3x+2)(9x^2-6x+4)\). Đừng nhầm tổng hai lập phương với lập phương của một tổng. Kiểm bằng nhân ngược: hai cặp hạng tử chéo phải triệt tiêu.
 
-$$
-A^2-B^2=(A-B)(A+B)
-$$
+<div data-thcs-cd-application="ID05MICRO_010">Vận dụng chưa tải.</div>
 
-Ví dụ:
+### 2.4. Hiệu hai lập phương
 
-$$
-x^2-16=(x-4)(x+4)
-$$
+<span id="37-hieu-hai-lap-phuong"></span>
 
-Đây là một trong những công thức quan trọng nhất khi học **phân tích đa thức thành nhân tử**.
+> **CÔNG THỨC — Hiệu hai lập phương**
+>
+> \(A^3-B^3=(A-B)(A^2+AB+B^2)\).
 
----
+Ví dụ \(8x^3-27=(2x-3)(4x^2+6x+9)\). Hai công thức tổng và hiệu lập phương đều có ngoặc thứ nhất giữ dấu của đề, còn dấu của \(AB\) trong ngoặc thứ hai ngược lại.
 
-### Infographic 3 – Nhóm lập phương
+<div data-thcs-cd-application="ID05MICRO_011">Vận dụng chưa tải.</div>
 
-![Infographic nhóm lập phương](../../assets/infographics/05/05-03-nhom-lap-phuong.svg)
+## 3. Nhận dạng và áp dụng hai chiều
 
-### 3.4. Lập phương của một tổng
+### 3.1. Nhận dạng cấu trúc
 
-$$
-(A+B)^3=A^3+3A^2B+3AB^2+B^3
-$$
+<span id="38-bang-tong-hop-7-cong-thuc"></span>
+<span id="42-hang-ang-thuc-dung-theo-hai-chieu"></span>
+<span id="loi-6-hoc-thuoc-cong-thuc-nhung-khong-nhan-dang-uoc"></span>
+<span id="infographic-4-dang-bai-trong-tam-loi-sai"></span>
 
-Ví dụ:
+| Dấu hiệu | Kiểm tra để chọn công thức |
+| --- | --- |
+| Ba hạng tử | Hai bình phương và hạng tử giữa bằng \(\pm2AB\) |
+| Hai bình phương có dấu trừ | Hiệu hai bình phương |
+| Bốn hạng tử | Đủ mẫu hệ số và lũy thừa của lập phương tổng/hiệu |
+| Hai lập phương | Tổng hoặc hiệu hai lập phương |
 
-$$
-(x+2)^3=x^3+6x^2+12x+8
-$$
+Bảng giúp chọn công thức, không thay thế việc kiểm tra từng hạng tử. Ví dụ \(4x^2+12xy+9y^2=(2x+3y)^2\), vì hạng tử giữa bằng \(2\cdot2x\cdot3y\).
 
-Một cách nhớ theo hệ số:
+Với hệ số phân số, cách nhận dạng không đổi: \(\frac{x^2}{4}-x+1=(\frac x2-1)^2\), vì \(-x=-2\cdot\frac x2\cdot1\). Bình phương \(\frac x2\) phải được \(\frac{x^2}{4}\), không phải \(\frac{x^2}{2}\).
 
-```text
-1 – 3 – 3 – 1
-```
+<div data-thcs-cd-application="ID05MICRO_003">Vận dụng chưa tải.</div>
 
----
+### 3.2. Tính nhanh và rút gọn
 
-### 3.5. Lập phương của một hiệu
+Chọn \(A=100,B=3\) để tính \(103\cdot97=100^2-3^2=9991\). Với \(99^2=(100-1)^2=9801\), dùng bình phương của hiệu.
 
-$$
-(A-B)^3=A^3-3A^2B+3AB^2-B^3
-$$
+Rút gọn \(S=(x+3)^2-(x-3)^2\). Có thể khai triển cả hai bình phương, nhưng nhìn hai ngoặc như \(A,B\) sẽ ngắn hơn:
+\[
+S=[(x+3)-(x-3)][(x+3)+(x-3)]=6\cdot2x=12x.
+\]
 
-Ví dụ:
+<div data-thcs-cd-application="ID05MICRO_014">Vận dụng chưa tải.</div>
 
-$$
-(x-2)^3=x^3-6x^2+12x-8
-$$
+### 3.3. Chứng minh và tìm giá trị
 
-Dấu của bốn hạng tử lần lượt là:
+Để chứng minh một đẳng thức, biến đổi một vế về vế còn lại hoặc đưa cả hai về cùng biểu thức:
+\[
+(a+b)^2+(a-b)^2=2a^2+2b^2.
+\]
+Hai hạng tử \(2ab,-2ab\) triệt tiêu. Thử vài giá trị có thể phát hiện sai, nhưng không chứng minh được đẳng thức đúng với mọi giá trị.
 
-```text
-+   −   +   −
-```
+Cho \(x+y=10,xy=21\). Không cần tìm riêng \(x,y\), vì \(x^2+y^2=(x+y)^2-2xy=100-42=58\). Hằng đẳng thức đúng với mọi giá trị thích hợp, còn phương trình chỉ đúng với các giá trị thỏa mãn nó.
 
----
+**Ôn lại:**
 
-### 3.6. Tổng hai lập phương
+<span id="4-kien-thuc-lien-quan"></span>
+<span id="43-kien-thuc-can-biet-truoc"></span>
+<span id="44-kien-thuc-se-dung-tiep"></span>
+<span id="8-luyen-tap-tiep-theo"></span>
+<span id="9-tu-kiem-tra-muc-o-san-sang"></span>
+<span id="10-lien-ket-roadmap"></span>
+<span id="11-ieu-kien-hoan-thanh"></span>
+<span id="tiep-tuc-hoc"></span>
 
-$$
-A^3+B^3=(A+B)(A^2-AB+B^2)
-$$
+[CĐ04 – Biểu thức đại số](../04-bieu-thuc-dai-so/index.md) · [CĐ06 – Phân tích đa thức](../06-phan-tich-da-thuc/index.md) · [CĐ07 – Phân thức](../07-phan-thuc-dai-so/index.md) · [CĐ08 – Phương trình](../08-phuong-trinh-bat-phuong-trinh/index.md).
 
-Ví dụ:
+## Các dạng bài cần nắm vững { #5-cac-dang-bai-can-nam-vung }
 
-$$
-x^3+8=x^3+2^3=(x+2)(x^2-2x+4)
-$$
-
----
-
-### 3.7. Hiệu hai lập phương
-
-$$
-A^3-B^3=(A-B)(A^2+AB+B^2)
-$$
-
-Ví dụ:
-
-$$
-8x^3-27=(2x)^3-3^3=(2x-3)(4x^2+6x+9)
-$$
-
----
-
-### 3.8. Bảng tổng hợp 7 công thức
-
-| # | Hằng đẳng thức |
-|---:|---|
-| 1 | `(A + B)² = A² + 2AB + B²` |
-| 2 | `(A − B)² = A² − 2AB + B²` |
-| 3 | `A² − B² = (A − B)(A + B)` |
-| 4 | `(A + B)³ = A³ + 3A²B + 3AB² + B³` |
-| 5 | `(A − B)³ = A³ − 3A²B + 3AB² − B³` |
-| 6 | `A³ + B³ = (A + B)(A² − AB + B²)` |
-| 7 | `A³ − B³ = (A − B)(A² + AB + B²)` |
-
----
-
-## 🔗 4. Kiến thức liên quan
-
-### 4.1. Vì sao `(A+B)²` có hạng tử `2AB`?
-
-Từ phép nhân đa thức:
-
-$$
-(A+B)^2=(A+B)(A+B)
-$$
-
-Khai triển:
-
-$$
-=A^2+AB+AB+B^2
-$$
-
-Do đó:
-
-$$
-=A^2+2AB+B^2
-$$
-
-Vì vậy:
-
-> **Bình phương của một tổng không bằng tổng các bình phương.**
-
-Sai:
-
-$$
-(A+B)^2=A^2+B^2
-$$
-
-Đúng:
-
-$$
-(A+B)^2=A^2+2AB+B^2
-$$
-
-### 4.2. Hằng đẳng thức dùng theo hai chiều
-
-**Chiều khai triển:**
-
-```text
-(A + B)² → A² + 2AB + B²
-```
-
-**Chiều nhận dạng / phân tích:**
-
-```text
-A² + 2AB + B² → (A + B)²
-```
-
-Học sinh cần thành thạo cả hai chiều. Chỉ biết khai triển là chưa đủ.
-
-### 4.3. Kiến thức cần biết trước
-
-- Phép nhân đơn thức và đa thức.
-- Thu gọn hạng tử đồng dạng.
-- Lũy thừa.
-- Quy tắc dấu.
-
-Xem lại [Chuyên đề 04 – Biểu thức và biến đổi đại số](../04-bieu-thuc-dai-so/index.md).
-
-### 4.4. Kiến thức sẽ dùng tiếp
-
-Hằng đẳng thức là công cụ trực tiếp cho:
-
-- [Chuyên đề 06 – Phân tích đa thức thành nhân tử](../06-phan-tich-da-thuc/index.md)
-- [Chuyên đề 07 – Phân thức đại số](../07-phan-thuc-dai-so/index.md)
-- [Chuyên đề 08 – Phương trình và bất phương trình](../08-phuong-trinh-bat-phuong-trinh/index.md)
-
----
-
-## 🧩 5. Các dạng bài cần nắm vững
-
-### Infographic 4 – Dạng bài trọng tâm & lỗi sai
+**Infographic 4 – Dạng bài trọng tâm & lỗi sai**
 
 ![Infographic dạng bài trọng tâm và lỗi sai](../../assets/infographics/05/05-04-dang-bai-loi-sai.svg)
 
-### Dạng 1 – Khai triển bằng hằng đẳng thức
+### Dạng 1 – Khai triển bằng hằng đẳng thức { #dang-1-khai-trien-bang-hang-ang-thuc }
 
 **Dấu hiệu nhận biết:** biểu thức có dạng bình phương hoặc lập phương của một tổng/hiệu.
 
@@ -316,7 +207,7 @@ $$
 
 ---
 
-### Dạng 2 – Nhận dạng bình phương hoàn chỉnh
+### Dạng 2 – Nhận dạng bình phương hoàn chỉnh { #dang-2-nhan-dang-binh-phuong-hoan-chinh }
 
 **Dấu hiệu:** biểu thức có ba hạng tử, trong đó:
 
@@ -344,7 +235,7 @@ $$
 
 ---
 
-### Dạng 2A – Nhận diện hằng đẳng thức khi có hệ số phân số (mở rộng)
+### Dạng 2A – Nhận diện hằng đẳng thức khi có hệ số phân số (mở rộng) { #dang-2a-nhan-dien-hang-ang-thuc-khi-co-he-so-phan-so-mo-rong }
 
 Khi \(A\) hoặc \(B\) là một phân số chứa biến, **cách nhận diện không đổi**: trước hết xác định hai bình phương ở hai đầu, sau đó kiểm tra hạng tử giữa có bằng \(\pm2AB\) không.
 
@@ -359,7 +250,7 @@ Khi \(A\) hoặc \(B\) là một phân số chứa biến, **cách nhận diện
 
 > Đừng bỏ ngoặc quanh \(x/2\) khi bình phương: \((x/2)^2=x^2/4\), không phải \(x^2/2\). Ví dụ này dùng để **hiểu cấu trúc và tự kiểm tra**, không phải thêm một hằng đẳng thức thứ tám.
 
-### Dạng 3 – Phân tích hiệu hai bình phương
+### Dạng 3 – Phân tích hiệu hai bình phương { #dang-3-phan-tich-hieu-hai-binh-phuong }
 
 **Dấu hiệu:** hai hạng tử đều là bình phương và ở giữa là dấu trừ.
 
@@ -373,7 +264,7 @@ $$
 
 ---
 
-### Dạng 4 – Tổng hoặc hiệu hai lập phương
+### Dạng 4 – Tổng hoặc hiệu hai lập phương { #dang-4-tong-hoac-hieu-hai-lap-phuong }
 
 **Dấu hiệu:** hai hạng tử đều viết được dưới dạng lập phương.
 
@@ -391,7 +282,7 @@ $$
 
 ---
 
-### Dạng 5 – Tính nhanh
+### Dạng 5 – Tính nhanh { #dang-5-tinh-nhanh }
 
 **Dấu hiệu:** các số gần số tròn chục, tròn trăm hoặc tạo được cấu trúc hằng đẳng thức.
 
@@ -413,7 +304,7 @@ $$
 
 ---
 
-### Dạng 6 – Rút gọn biểu thức
+### Dạng 6 – Rút gọn biểu thức { #dang-6-rut-gon-bieu-thuc }
 
 Ví dụ:
 
@@ -435,7 +326,7 @@ $$
 
 ---
 
-### Dạng 7 – Chứng minh đẳng thức
+### Dạng 7 – Chứng minh đẳng thức { #dang-7-chung-minh-ang-thuc }
 
 **Nguyên tắc:** biến đổi một vế về vế còn lại, hoặc biến đổi cả hai vế về cùng một biểu thức bằng các phép biến đổi tương đương.
 
@@ -463,7 +354,7 @@ $$
 
 ---
 
-### Dạng 8 – Tìm giá trị chưa biết nhờ cấu trúc
+### Dạng 8 – Tìm giá trị chưa biết nhờ cấu trúc { #dang-8-tim-gia-tri-chua-biet-nho-cau-truc }
 
 Ví dụ:
 
@@ -483,7 +374,7 @@ $$
 
 ---
 
-## 🚀 6. Dạng bài thi vào lớp 10
+## 6. Dạng bài thi vào lớp 10 { #6-dang-bai-thi-vao-lop-10 }
 
 | Dạng | Mức ưu tiên Roadmap | Vai trò |
 |---|:---:|---|
@@ -499,194 +390,4 @@ $$
 
 ---
 
-## ⚠️ 7. Lỗi sai thường gặp
-
-### ❌ Lỗi 1 – Bình phương của tổng thành tổng bình phương
-
-Sai:
-
-$$
-(a+b)^2=a^2+b^2
-$$
-
-Đúng:
-
-$$
-(a+b)^2=a^2+2ab+b^2
-$$
-
-**Cách tự kiểm tra:** thử `a = b = 1`. Vế trái bằng `4`, còn biểu thức sai chỉ bằng `2`.
-
----
-
-### ❌ Lỗi 2 – Sai dấu ở `(A-B)²`
-
-Sai:
-
-$$
-(A-B)^2=A^2-2AB-B^2
-$$
-
-Đúng:
-
-$$
-(A-B)^2=A^2-2AB+B^2
-$$
-
-Vì `(-B)² = B²`.
-
----
-
-### ❌ Lỗi 3 – Nhầm công thức tổng hai lập phương
-
-Sai:
-
-$$
-A^3+B^3=(A+B)(A^2+AB+B^2)
-$$
-
-Đúng:
-
-$$
-A^3+B^3=(A+B)(A^2-AB+B^2)
-$$
-
-Mẹo kiểm tra: nhân ngược lại để xem hai hạng tử giữa có triệt tiêu hay không.
-
----
-
-### ❌ Lỗi 4 – Nhìn thấy hai số chính phương là áp dụng hiệu hai bình phương
-
-Công thức:
-
-$$
-A^2-B^2=(A-B)(A+B)
-$$
-
-chỉ dùng cho **hiệu**, không dùng trực tiếp cho `A² + B²`.
-
----
-
-### ❌ Lỗi 5 – Không đặt ngoặc khi `A` hoặc `B` là biểu thức
-
-Nếu `A = 2x`, thì:
-
-$$
-A^2=(2x)^2=4x^2
-$$
-
-không phải `2x²`.
-
----
-
-### ❌ Lỗi 6 – Học thuộc công thức nhưng không nhận dạng được
-
-Ví dụ:
-
-$$
-4x^2+12xy+9y^2
-$$
-
-Phải nhìn ra:
-
-- `4x² = (2x)²`
-- `9y² = (3y)²`
-- `12xy = 2·2x·3y`
-
-nên:
-
-$$
-4x^2+12xy+9y^2=(2x+3y)^2
-$$
-
----
-
-## 📝 8. Luyện tập tiếp theo
-
-Micro-practice trong các Learning Cards dùng để kiểm tra nhanh ngay sau khi học. Khi muốn luyện sâu hơn, luyện từng skill hoặc làm bài tự luận, hãy chuyển sang **Practice Room**.
-
-[🎯 Mở Practice Room – Chuyên đề 05](bai-tap.md){ .md-button .md-button--primary }
-
-Trong Practice Room:
-
-- **Luyện nhanh tương tác:** Practice Engine chọn câu từ ngân hàng lớn, có feedback, gợi ý và Tutor.
-- **Luyện tự luận & trình bày:** tự giải trên giấy/vở rồi mở gợi ý hoặc lời giải để tự đối chiếu.
-- Core / Entrance10 / Challenge được tách rõ.
-
-!!! info "Phân biệt mục đích"
-    Micro-practice kiểm tra hiểu ngay; Practice Room dùng để **rèn kỹ năng**. Kết quả luyện tập là formative evidence, không phải điểm kiểm tra cuối chuyên đề.
-
----
-
-## ✅ 9. Tự kiểm tra mức độ sẵn sàng
-
-Khi đã luyện tương đối chắc, hãy làm **Core Readiness Check**.
-
-[✅ Bắt đầu Core Readiness Check](tu-kiem-tra.md){ .md-button .md-button--primary }
-
-Trong Readiness Check:
-
-- không hint và không Tutor khi đang làm;
-- không báo đúng/sai từng câu;
-- chỉ chấm sau khi bấm **Nộp bài**;
-- kết quả phân tích theo assessed skill;
-- là **Soft Mastery**: không khóa chuyên đề tiếp theo;
-- Entrance10 / Challenge không tính vào Core readiness.
-
----
-
-## 🔄 10. Liên kết Roadmap
-
-```text
-04. Biểu thức và biến đổi đại số
-                 │
-                 ↓
-       05. 7 HẰNG ĐẲNG THỨC
-                 │
-          ┌──────┴──────┐
-          ↓             ↓
-06. Phân tích       07. Phân thức
-    đa thức             đại số
-          └──────┬──────┘
-                 ↓
-08. Phương trình và bất phương trình
-```
-
-- **← Trước:** [04. Biểu thức và biến đổi đại số](../04-bieu-thuc-dai-so/index.md)
-- **→ Tiếp theo:** [06. Phân tích đa thức thành nhân tử](../06-phan-tich-da-thuc/index.md)
-- **Liên hệ:** [07. Phân thức đại số](../07-phan-thuc-dai-so/index.md)
-- **Ứng dụng tiếp:** [08. Phương trình và bất phương trình](../08-phuong-trinh-bat-phuong-trinh/index.md)
-
-Xem toàn bộ hệ thống tại [Blueprint 25 chuyên đề](../../roadmap/blueprint-25-chuyen-de.md).
-
----
-
-## 🏁 11. Điều kiện hoàn thành
-
-Chuyên đề được xem là **đủ sẵn sàng để học tiếp** khi học sinh có phần lớn các bằng chứng sau:
-
-- [ ] Hiểu và giải thích được các quy tắc Core của chuyên đề.
-- [ ] Làm tương đối ổn định các skill Core trong Practice Room.
-- [ ] Không lặp lại ổn định cùng một lỗi nền tảng sau khi đã được chữa.
-- [ ] Core Readiness Check đạt khoảng **80%** hoặc học sinh đã hiểu và chữa được các lỗi còn lại.
-- [ ] Có thể trình bày ít nhất một số bài tự luận Core mà không mở lời giải trước.
-
-!!! note "Soft Mastery"
-    Không cần đạt 100% mới được học tiếp. Nếu Readiness Check cho thấy một vài kỹ năng còn yếu, hệ thống khuyến nghị luyện lại đúng kỹ năng đó; học sinh vẫn có thể chuyển sang chuyên đề tiếp theo.
-
-!!! warning "Core độc lập Extension"
-    Entrance10 và Specialized-Challenge không phải điều kiện để hoàn thành KNTT Core.
-
----
-
-## ➡️ Tiếp tục học
-
-<div class="topic-workspace-actions" markdown>
-
-[🎯 Sang Phòng Luyện Tập](bai-tap.md){ .md-button .md-button--primary }
-
-[✅ Kiểm Tra Độ Sẵn Sàng](tu-kiem-tra.md){ .md-button }
-
-[→ 06 – Phân tích đa thức thành nhân tử](../06-phan-tich-da-thuc/index.md){ .md-button }
-
-</div>
+Tham chiếu vị trí bài luyện: giữ mapping CT05 trong hooks/entrance10_links_r20.py (7 dòng, gồm WX05-IDN-002, WX05-IDN-001, WX05-ENT-001). Kiểm lại nội dung thực, role và đích mở ở bước coverage; không suy mức sao thành tần suất đề thi.

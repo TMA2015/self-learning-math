@@ -15,7 +15,7 @@
     const main = article();
     if (!main || main.querySelector("[data-a25-topic-related]")) return;
     // Golden knowledge pilot has its own reading surface; anchor browsing stays in the library.
-    if (["01","02","03","04","10","19"].includes(match[1]) && main.querySelector(`[data-thcs-cd-golden-start="${match[1]}"]`)) return;
+    if (["01","02","03","04","05","06","10","19"].includes(match[1]) && main.querySelector(`[data-thcs-cd-golden-start="${match[1]}"]`)) return;
     try {
       const response = await fetch(catalogUrl);
       if (!response.ok) return;

@@ -1,379 +1,190 @@
-# Chuyên đề 06 – Phân tích đa thức thành nhân tử
+# Chuyên đề 06 – Phân tích đa thức thành nhân tử { #chuyen-e-06-phan-tich-a-thuc-thanh-nhan-tu }
 
+<span id="1-ban-o-kien-thuc"></span>
+<span id="2-muc-tieu-can-at"></span>
+<span id="3-kien-thuc-cot-loi"></span>
+<span id="7-loi-sai-thuong-gap"></span>
 
-> **Trạng thái:** Đã kiểm định nội dung học thuật; cấu trúc Roadmap chuẩn 11 mục.
+Ở CĐ04 và CĐ05, em đã biết khai triển một tích thành tổng. Bây giờ ta đi theo chiều ngược lại: từ các hạng tử của một đa thức, tìm những thừa số tạo ra nó. Dạng tích giúp nhìn rõ cấu trúc, chuẩn bị cho rút gọn phân thức và giải phương trình.
+
+## 1. Từ tổng sang tích
+
+### 1.1. Ý nghĩa của phân tích thành nhân tử
+
+<span id="tu-duy-cot-loi"></span>
+<span id="31-phan-tich-a-thuc-thanh-nhan-tu-la-gi"></span>
+<span id="32-vi-sao-can-dang-tich"></span>
+
+> **ĐỊNH NGHĨA — Phân tích đa thức thành nhân tử**
 >
-> **Lớp trọng tâm:** 8
-> **Mạch kiến thức:** Đại số
-> **Mức ưu tiên:** ⭐⭐⭐⭐⭐
+> Phân tích đa thức thành nhân tử là biến đổi đa thức thành tích của các đa thức bằng các phép biến đổi không làm thay đổi giá trị.
 
-> **Vai trò trong Roadmap:** cầu nối trực tiếp từ biến đổi đại số và hằng đẳng thức sang phân thức, phương trình và nhiều bài toán tổng hợp.
+Ví dụ \(6x^2-9x=3x(2x-3)\). Hai cách viết biểu diễn cùng một đa thức, nhưng ở dạng tích ta thấy ngay nhân tử \(3x\). Nhân trở lại sẽ thu được đúng đa thức ban đầu.
+
+Trong bài toán có \(x^2-5x=0\), dạng tích \(x(x-5)=0\) giúp nhận ra \(x=0\) hoặc \(x=5\). Đây là ứng dụng kết nối sang [CĐ08](../08-phuong-trinh-bat-phuong-trinh/index.md), không phải yêu cầu tự kiểm tra Core của CĐ06. Dạng tích cũng hữu ích khi tính nhanh, chứng minh chia hết và rút gọn.
+
+## 2. Đặt nhân tử chung
+
+### 2.1. Nhân tử chung của các đơn thức
+
+<span id="33-phuong-phap-1-at-nhan-tu-chung"></span>
+<span id="cach-tim-nhan-tu-chung-hop-ly"></span>
+<span id="loi-1-khong-lay-het-nhan-tu-chung"></span>
+
+> **QUY TẮC — Đặt nhân tử chung**
 >
+> \(MA+MB=M(A+B)\). Chọn nhân tử chung khác đa thức 0, chia từng hạng tử cho nhân tử chung, rồi viết các thương vào ngoặc.
 
----
+Nếu hệ số là các số nguyên, thường chọn ƯCLN các trị tuyệt đối của hệ số; với mỗi biến xuất hiện ở mọi hạng tử khác 0, lấy số mũ nhỏ nhất. Nếu một biến không xuất hiện ở một hạng tử, số mũ của biến ấy trong hạng tử đó là 0.
 
-## 🧭 1. Bản đồ kiến thức
-
-### Infographic 1 – Tổng quan chuyên đề
-
-![Infographic tổng quan Chuyên đề 06 – Phân tích đa thức thành nhân tử](../../assets/infographics/06/06-01-tong-quan.svg)
-
-```text
-PHÂN TÍCH ĐA THỨC THÀNH NHÂN TỬ
-│
-├── 1. Đặt nhân tử chung
-│   ├── Nhân tử số
-│   ├── Nhân tử chứa biến
-│   └── Đổi dấu để xuất hiện nhân tử chung
-│
-├── 2. Dùng hằng đẳng thức
-│   ├── Hiệu hai bình phương
-│   ├── Bình phương một tổng / hiệu
-│   └── Tổng / hiệu hai lập phương
-│
-├── 3. Nhóm hạng tử
-│   ├── Nhóm để xuất hiện nhân tử chung
-│   ├── Nhóm để xuất hiện hằng đẳng thức
-│   └── Đổi thứ tự hạng tử trước khi nhóm
-│
-├── 4. Phối hợp nhiều phương pháp
-│   ├── Đặt nhân tử chung trước
-│   ├── Sau đó dùng HĐT hoặc nhóm
-│   └── Kiểm tra xem có thể phân tích tiếp không
-│
-└── 5. Vận dụng
-    ├── Rút gọn biểu thức
-    ├── Tính nhanh
-    ├── Chứng minh chia hết
-    ├── Tìm x
-    └── Chuẩn bị cho phân thức và phương trình
-```
-
-### Tư duy cốt lõi
-
-Phân tích đa thức thành nhân tử nghĩa là biến một **tổng hoặc hiệu** thành một **tích**.
-
-Ví dụ:
-
-`6x² - 9x = 3x(2x - 3)`
-
-Hai biểu thức ở hai vế bằng nhau, nhưng dạng tích thường hữu ích hơn vì có thể:
-
-- rút gọn phân thức;
-- giải phương trình tích;
-- nhận ra cấu trúc hằng đẳng thức;
-- chứng minh chia hết;
-- tính nhanh.
-
----
-
-## 🎯 2. Mục tiêu cần đạt
-
-Sau khi hoàn thành chuyên đề, học sinh cần có thể:
-
-- [ ] Hiểu đúng ý nghĩa của việc phân tích đa thức thành nhân tử.
-- [ ] Nhận ra và đặt được nhân tử chung lớn nhất hợp lý.
-- [ ] Nhận dạng được các hằng đẳng thức thường dùng khi phân tích.
-- [ ] Biết nhóm hạng tử để tạo nhân tử chung hoặc hằng đẳng thức; ở mức vận dụng, biết tách một hạng tử phù hợp để tạo nhóm.
-- [ ] Phối hợp nhiều phương pháp trong một bài.
-- [ ] Kiểm tra được kết quả bằng cách nhân trở lại.
-- [ ] Dùng dạng tích để rút gọn và tính nhanh; nhận biết **giải phương trình bằng nhân tử** là ứng dụng kết nối sang Entrance10 / Chuyên đề 08.
-- [ ] Nhận biết khi nào đa thức còn có thể tiếp tục phân tích bằng các phương pháp đã học trong phạm vi THCS.
-
----
-
-## 📖 3. Kiến thức cốt lõi
-
-### Infographic 2 – Sơ đồ chọn phương pháp
-
-![Infographic sơ đồ chọn phương pháp phân tích đa thức](../../assets/infographics/06/06-02-so-do-chon-phuong-phap.svg)
-
-### 3.1. Phân tích đa thức thành nhân tử là gì?
-
-Phân tích đa thức thành nhân tử là biến đổi đa thức thành một tích của các nhân tử đa thức có giá trị bằng đa thức ban đầu.
-
-Ví dụ:
-
-`x² - 5x = x(x - 5)`
-
-`x² - 9 = (x - 3)(x + 3)`
-
-### 3.2. Vì sao cần dạng tích?
-
-Một đa thức ở dạng tổng có thể khó xử lý, còn dạng tích giúp nhìn thấy các nhân tử rõ ràng.
-
-Ví dụ:
-
-`x² - 5x = 0`
-
-Phân tích:
-
-`x(x - 5) = 0`
-
-Từ đó:
-
-`x = 0` hoặc `x = 5`.
-
-> **Nguyên tắc:** khi mục tiêu bài toán liên quan đến nghiệm, chia hết hoặc rút gọn, hãy nghĩ đến việc đưa biểu thức về dạng tích.
-
----
-
-### 3.3. Phương pháp 1 – Đặt nhân tử chung
-
-Nếu mọi hạng tử đều chứa một nhân tử giống nhau, đưa nhân tử đó ra ngoài ngoặc.
-
-Dạng tổng quát:
-
-`AB + AC = A(B + C)`
-
-Ví dụ:
-
-`6x² + 9x = 3x(2x + 3)`
-
-#### Cách tìm nhân tử chung hợp lý
-
-1. Tìm ước chung lớn nhất của các hệ số.
-2. Với mỗi biến, lấy số mũ nhỏ nhất xuất hiện ở tất cả các hạng tử.
-
-Ví dụ:
-
-`12x³y² - 18x²y³`
-
-- ƯCLN của `12` và `18` là `6`.
-- Với `x`: số mũ nhỏ nhất là `2`.
-- Với `y`: số mũ nhỏ nhất là `2`.
-
-Do đó:
-
-`12x³y² - 18x²y³ = 6x²y²(2x - 3y)`
-
-#### Đổi dấu để tạo nhân tử chung
-
-Nhớ rằng:
-
-`a - b = -(b - a)`
-
-Ví dụ:
-
-`x(a - b) + y(b - a)`
-
-Vì `b - a = -(a - b)` nên:
-
-`= x(a - b) - y(a - b)`
-
-`= (a - b)(x - y)`
-
----
-
-### 3.4. Phương pháp 2 – Dùng hằng đẳng thức
-
-Các hằng đẳng thức thường gặp nhất khi phân tích đa thức:
-
-#### Hiệu hai bình phương
-
-`A² - B² = (A - B)(A + B)`
-
-Ví dụ:
-
-`x² - 25 = (x - 5)(x + 5)`
-
-`9x² - 4y² = (3x - 2y)(3x + 2y)`
-
-#### Bình phương một tổng
-
-`A² + 2AB + B² = (A + B)²`
-
-Ví dụ:
-
-`x² + 6x + 9 = (x + 3)²`
-
-#### Bình phương một hiệu
-
-`A² - 2AB + B² = (A - B)²`
-
-Ví dụ:
-
-`4x² - 12x + 9 = (2x - 3)²`
-
-#### Tổng hai lập phương
-
-`A³ + B³ = (A + B)(A² - AB + B²)`
-
-Ví dụ:
-
-`x³ + 8 = (x + 2)(x² - 2x + 4)`
-
-#### Hiệu hai lập phương
-
-`A³ - B³ = (A - B)(A² + AB + B²)`
-
-Ví dụ:
-
-`8x³ - 27 = (2x - 3)(4x² + 6x + 9)`
-
-> Khi dùng hằng đẳng thức, việc khó nhất không phải nhớ công thức mà là **nhìn ra A và B**.
-
----
-
-### 3.5. Phương pháp 3 – Nhóm hạng tử
-
-Dùng khi toàn bộ đa thức chưa có nhân tử chung, nhưng có thể chia thành các nhóm để tạo nhân tử chung.
-
-Ví dụ:
-
-`ax + ay + bx + by`
-
-Nhóm:
-
-`= a(x + y) + b(x + y)`
-
-`= (x + y)(a + b)`
-
-#### Có thể cần đổi thứ tự trước khi nhóm
-
-Ví dụ:
-
-`x² + 3x + 2x + 6`
-
-`= (x² + 3x) + (2x + 6)`
-
-`= x(x + 3) + 2(x + 3)`
-
-`= (x + 3)(x + 2)`
-
-> Không có một cách nhóm duy nhất. Mục tiêu là tạo được **cùng một nhân tử** ở các nhóm.
-
----
-
-### 3.6. Mở rộng – Tách hạng tử để tạo nhóm
-
-Đây là kỹ thuật **vận dụng**, hữu ích với một số tam thức bậc hai chưa xuất hiện nhân tử chung hay hằng đẳng thức ngay lập tức.
-
-Với biểu thức dạng:
-
-```text
-x^2 + bx + c
-```
-
-nếu tìm được hai số `p`, `q` sao cho:
-
-```text
-p + q = b
-pq = c
-```
-
-thì có thể tách:
-
-```text
-bx = px + qx
-```
-
-rồi nhóm hạng tử.
-
-Ví dụ:
-
-```text
-x^2 - 5x + 6
-= x^2 - 2x - 3x + 6
-= x(x - 2) - 3(x - 2)
-= (x - 2)(x - 3)
-```
-
-vì `-2 + (-3) = -5` và `(-2)(-3) = 6`.
-
-> Không nên thử cặp số một cách máy móc trong mọi bài. Kỹ thuật này chỉ nên dùng khi cặp `p, q` dễ nhận ra; sau khi phân tích phải nhân trở lại để kiểm tra.
-
-### 3.6A. Tách hạng tử khi hệ số của \(x^2\) khác 1 (mở rộng)
-
-Mục 3.6 đã hướng dẫn dạng \(x^2+bx+c\). Với tam thức \(ax^2+bx+c\), \(a\ne0\), nếu tìm được hai số \(p,q\) sao cho:
-
+Ví dụ \(12x^3y^2-18x^2y^3\). ƯCLN của 12 và 18 là 6; số mũ nhỏ nhất của \(x,y\) đều bằng 2.
 \[
-p+q=b,\qquad pq=ac,
+12x^3y^2-18x^2y^3=6x^2y^2(2x-3y).
 \]
+Kiểm bằng nhân \(6x^2y^2\) trở lại từng hạng tử. Với \(12x^2-18x\), viết \(2x(6x-9)\) không sai nhưng còn nhân tử chung 3; dạng gọn hơn là \(6x(2x-3)\).
 
-thì có thể tách \(bx=px+qx\) rồi **nhóm để xuất hiện một nhân tử chung**. Hãy hiểu đây là cách tìm phép nhóm phù hợp, **không phải công thức tự động phân tích được mọi tam thức**.
+<div data-thcs-cd-application="FAC06MICRO_001">Vận dụng chưa tải.</div>
 
-**Ví dụ từng bước:** Phân tích \(6x^2+11x+3\) thành nhân tử.
+### 2.2. Đặt ngoặc chung và đổi dấu
 
-1. Xác định \(a=6,\ b=11,\ c=3\) và \(ac=18\).
-2. Tìm hai số có **tổng 11, tích 18**: chọn \(p=9,\ q=2\).
-3. Tách hạng tử giữa: \(6x^2+11x+3=6x^2+9x+2x+3\).
-4. Nhóm: \(3x(2x+3)+(2x+3)\).
-5. Đặt nhân tử chung: **\((3x+1)(2x+3)\)**.
+<span id="oi-dau-e-tao-nhan-tu-chung"></span>
+<span id="loi-6-sai-dau-khi-oi-thu-tu"></span>
 
-**Kiểm tra bằng nhân ngược:** \((3x+1)(2x+3)=6x^2+9x+2x+3=6x^2+11x+3\), đúng biểu thức ban đầu.
-
-**Vì sao quy tắc \(pq=ac\) có ích?** Ta đang tìm cách viết \(ax^2+px+qx+c\) thành hai nhóm có **cùng nhị thức**. Nếu không tìm được \(p,q\) phù hợp, đừng thử số mãi: hãy xem có nhân tử chung hoặc hằng đẳng thức hay không và chọn phương pháp khác.
-
-> Đây là kỹ thuật **bổ trợ/vận dụng**, không phải yêu cầu rằng mọi tam thức đều phải phân tích được thành nhân tử với hệ số nguyên.
-
-### 3.7. Phương pháp 4 – Phối hợp nhiều phương pháp
-
-Nhiều bài không thể giải chỉ bằng một bước.
-
-Quy trình nên thử:
-
-```text
-Bước 1: Có nhân tử chung không?
-        ↓
-Bước 2: Có hằng đẳng thức không?
-        ↓
-Bước 3: Có thể nhóm hạng tử không?
-        ↓
-Bước 4: Sau khi phân tích, còn phân tích tiếp được không?
-```
+Nhân tử chung không nhất thiết là một đơn thức. Hai hạng tử có thể cùng chứa một đa thức trong ngoặc. Nếu hai ngoặc đối nhau, dùng \(a-b=-(b-a)\) trước khi đặt chung.
 
 Ví dụ:
+\[
+\begin{aligned}
+x(a-b)+y(b-a)&=x(a-b)-y(a-b)\\
+&=(a-b)(x-y).
+\end{aligned}
+\]
+Dấu trừ xuất hiện do đổi thứ tự \(b-a\), không được tự bỏ đi. Với \(6x(x-3)+9(3-x)\), đổi dấu rồi đặt chung được \(3(x-3)(2x-3)\).
 
-`2x³ - 18x`
+<div data-thcs-cd-application="FAC06MICRO_002">Vận dụng chưa tải.</div>
 
-Đặt nhân tử chung:
+## 3. Hằng đẳng thức và nhóm
 
-`= 2x(x² - 9)`
+### 3.1. Nhận dạng bình phương
 
-Dùng hiệu hai bình phương:
+<span id="34-phuong-phap-2-dung-hang-ang-thuc"></span>
+<span id="hieu-hai-binh-phuong"></span>
+<span id="binh-phuong-mot-tong"></span>
+<span id="binh-phuong-mot-hieu"></span>
+<span id="loi-3-nham-hieu-hai-binh-phuong-voi-tong-hai-binh-phuong"></span>
+<span id="loi-4-nhan-sai-binh-phuong-hoan-chinh"></span>
 
-`= 2x(x - 3)(x + 3)`
+> **CÔNG THỨC — Đưa bình phương về tích**
+>
+> \(A^2-B^2=(A-B)(A+B)\).
+>
+> \(A^2+2AB+B^2=(A+B)^2\).
+>
+> \(A^2-2AB+B^2=(A-B)^2\).
 
-Không nên dừng ở `2x(x² - 9)` nếu đề yêu cầu tiếp tục phân tích bằng các phương pháp đã học.
+Với \(9x^2-4y^2\), nhận ra \(A=3x,B=2y\), nên kết quả là \((3x-2y)(3x+2y)\). Tổng \(x^2+9\) không áp dụng được hiệu hai bình phương trong phạm vi số thực.
 
----
+Với \(4x^2-12x+9\), hai bình phương là \((2x)^2,3^2\) và hạng tử giữa là \(-2\cdot2x\cdot3\), nên được \((2x-3)^2\). Không thể viết \(x^2+6x+8=(x+3)^2\), vì hạng tử tự do phải là 9.
 
-## 🔗 4. Kiến thức liên quan
+<div data-thcs-cd-application="FAC06MICRO_004">Vận dụng chưa tải.</div>
 
-### Cần biết trước
+### 3.2. Nhận dạng lập phương
 
-- [04. Biểu thức và biến đổi đại số](../04-bieu-thuc-dai-so/index.md)
-- [05. 7 Hằng đẳng thức đáng nhớ](../05-7-hang-dang-thuc/index.md)
+<span id="tong-hai-lap-phuong"></span>
+<span id="hieu-hai-lap-phuong"></span>
 
-### Sẽ dùng tiếp
+> **CÔNG THỨC — Tổng và hiệu hai lập phương**
+>
+> \(A^3+B^3=(A+B)(A^2-AB+B^2)\).
+>
+> \(A^3-B^3=(A-B)(A^2+AB+B^2)\).
 
-- [07. Phân thức đại số](../07-phan-thuc-dai-so/index.md)
-- [08. Phương trình và bất phương trình](../08-phuong-trinh-bat-phuong-trinh/index.md)
+Ví dụ \(x^3+8=(x+2)(x^2-2x+4)\) và \(8x^3-27=(2x-3)(4x^2+6x+9)\). Nhận đúng \(A,B\) rồi kiểm dấu của hạng tử giữa trong ngoặc thứ hai. Với bốn hạng tử, có thể nhận ra lập phương hoàn chỉnh, chẳng hạn \(x^3+3x^2+3x+1=(x+1)^3\). Xem đủ bảy công thức tại [CĐ05](../05-7-hang-dang-thuc/index.md).
 
-### Mạch tư duy
+<div data-thcs-cd-application="FAC06MICRO_006">Vận dụng chưa tải.</div>
 
-```text
-04. Biến đổi đại số
-        ↓
-05. Hằng đẳng thức
-        ↓
-06. PHÂN TÍCH ĐA THỨC THÀNH NHÂN TỬ
-        ↓
-   ┌────┴────┐
-   ↓         ↓
-07. Phân thức   08. Phương trình
-```
+### 3.3. Nhóm hạng tử
 
----
+<span id="35-phuong-phap-3-nhom-hang-tu"></span>
+<span id="co-the-can-oi-thu-tu-truoc-khi-nhom"></span>
+<span id="loi-5-nhom-hang-tu-nhung-khong-tao-uoc-cung-nhan-tu"></span>
 
-## 🧩 5. Các dạng bài cần nắm vững
+Khi toàn bộ đa thức chưa có nhân tử chung, thử nhóm một số hạng tử để các nhóm có chung một nhân tử. Có thể đổi thứ tự, nhưng giữ nguyên dấu từng hạng tử.
 
-### Infographic 3 – Dạng bài trọng tâm & lỗi sai
+Ví dụ:
+\[
+\begin{aligned}
+ax+ay+bx+by&=a(x+y)+b(x+y)\\
+&=(a+b)(x+y).
+\end{aligned}
+\]
+Với \(x^2+3x+2x+6\), nhóm \((x^2+3x)+(2x+6)\), được \(x(x+3)+2(x+3)=(x+2)(x+3)\). Nhóm chỉ hữu ích nếu tạo được chung một nhân tử hoặc hằng đẳng thức; không ép đặt chung hai ngoặc khác nhau.
+
+<div data-thcs-cd-application="FAC06MICRO_008">Vận dụng chưa tải.</div>
+
+## 4. Phối hợp phương pháp
+
+### 4.1. Chọn phương pháp và kiểm tra
+
+<span id="infographic-2-so-o-chon-phuong-phap"></span>
+<span id="37-phuong-phap-4-phoi-hop-nhieu-phuong-phap"></span>
+<span id="loi-2-dung-qua-som"></span>
+<span id="loi-7-khong-kiem-tra-bang-phep-nhan-nguoc"></span>
+
+![Sơ đồ chọn phương pháp phân tích đa thức](../../assets/infographics/06/06-02-so-do-chon-phuong-phap.svg)
+
+Trước tiên tìm nhân tử chung. Sau đó xem có hằng đẳng thức hoặc cách nhóm phù hợp không. Kiểm tra từng nhân tử còn có thể phân tích bằng các phương pháp đã học hay không.
+
+Ví dụ \(2x^3-18x=2x(x^2-9)=2x(x-3)(x+3)\). Nếu đề yêu cầu phân tích tiếp thì không dừng ở \(2x(x^2-9)\).
+
+Với \(x^3+2x^2-9x-18\), nhóm được \(x^2(x+2)-9(x+2)=(x+2)(x^2-9)=(x+2)(x-3)(x+3)\). Nhân ngược để xác nhận kết quả. Không yêu cầu chứng minh bất khả quy trong phạm vi bài học này.
+
+<div data-thcs-cd-application="FAC06MICRO_010">Vận dụng chưa tải.</div>
+
+### 4.2. Tách hạng tử để tạo nhóm (mở rộng)
+
+<span id="36-mo-rong-tach-hang-tu-e-tao-nhom"></span>
+<span id="36a-tach-hang-tu-khi-he-so-cua-x2-khac-1-mo-rong"></span>
+
+Đôi khi một hạng tử phải tách thành hai hạng tử để tạo nhóm. Với \(x^2+bx+c\), nếu tìm được \(p+q=b,pq=c\) thì có thể tách \(bx=px+qx\).
+
+Ví dụ \(x^2-5x+6=x^2-2x-3x+6=x(x-2)-3(x-2)=(x-2)(x-3)\). Hai số \(-2,-3\) có tổng \(-5\), tích 6.
+
+Với \(ax^2+bx+c\), \(a\ne0\), tìm \(p+q=b,pq=ac\) khi cặp số dễ nhận ra. Ví dụ \(6x^2+11x+3\): chọn \(p=9,q=2\) vì tổng 11, tích 18.
+\[
+6x^2+9x+2x+3=3x(2x+3)+(2x+3)=(3x+1)(2x+3).
+\]
+Kiểm lại bằng nhân. Đây là kỹ thuật bổ trợ; không phải mọi tam thức đều có thể phân tích với hệ số nguyên, không thử cặp số máy móc và không tính nội dung mở rộng này vào Core readiness.
+
+### 4.3. Ứng dụng của dạng tích
+
+Tính nhanh \(99^2-1=(99-1)(99+1)=98\cdot100=9800\).
+
+Chứng minh \(n^2-n\) chia hết cho 2 với mọi số nguyên \(n\): viết thành \(n(n-1)\). Hai số nguyên liên tiếp luôn có một số chẵn, nên tích chia hết cho 2.
+
+Với phương trình \(x^2-7x=0\), đưa về \(x(x-7)=0\). Tích bằng 0 khi ít nhất một nhân tử bằng 0, nên \(x=0\) hoặc \(x=7\). Không chia hai vế cho \(x\) vì có thể mất nghiệm 0. Đây là ví dụ kết nối sang CĐ08.
+
+**Ôn lại:**
+
+<span id="4-kien-thuc-lien-quan"></span>
+<span id="can-biet-truoc"></span>
+<span id="se-dung-tiep"></span>
+<span id="mach-tu-duy"></span>
+<span id="8-luyen-tap-tiep-theo"></span>
+<span id="9-tu-kiem-tra-muc-o-san-sang"></span>
+<span id="10-lien-ket-roadmap"></span>
+<span id="11-ieu-kien-hoan-thanh"></span>
+<span id="tiep-tuc-hoc"></span>
+
+[CĐ04 – Biểu thức đại số](../04-bieu-thuc-dai-so/index.md) · [CĐ05 – Hằng đẳng thức](../05-7-hang-dang-thuc/index.md) · [CĐ07 – Phân thức](../07-phan-thuc-dai-so/index.md) · [CĐ08 – Phương trình](../08-phuong-trinh-bat-phuong-trinh/index.md).
+
+## Các dạng bài cần nắm vững { #5-cac-dang-bai-can-nam-vung }
+
+**Infographic 3 – Dạng bài trọng tâm & lỗi sai**
 
 ![Infographic dạng bài trọng tâm và lỗi sai Chuyên đề 06](../../assets/infographics/06/06-03-dang-bai-loi-sai.svg)
 
-### Dạng 1 – Đặt nhân tử chung trực tiếp
+### Dạng 1 – Đặt nhân tử chung trực tiếp { #dang-1-at-nhan-tu-chung-truc-tiep }
 
 **Dấu hiệu:** mọi hạng tử đều có một phần giống nhau.
 
@@ -389,7 +200,7 @@ Ta có:
 
 ---
 
-### Dạng 2 – Đổi dấu rồi đặt nhân tử chung
+### Dạng 2 – Đổi dấu rồi đặt nhân tử chung { #dang-2-oi-dau-roi-at-nhan-tu-chung }
 
 Ví dụ:
 
@@ -407,7 +218,7 @@ nên:
 
 ---
 
-### Dạng 3 – Nhận dạng hiệu hai bình phương
+### Dạng 3 – Nhận dạng hiệu hai bình phương { #dang-3-nhan-dang-hieu-hai-binh-phuong }
 
 Ví dụ:
 
@@ -421,7 +232,7 @@ Ví dụ:
 
 ---
 
-### Dạng 4 – Nhận dạng bình phương hoàn chỉnh
+### Dạng 4 – Nhận dạng bình phương hoàn chỉnh { #dang-4-nhan-dang-binh-phuong-hoan-chinh }
 
 Ví dụ:
 
@@ -439,7 +250,7 @@ Do đó:
 
 ---
 
-### Dạng 5 – Nhóm hạng tử
+### Dạng 5 – Nhóm hạng tử { #dang-5-nhom-hang-tu }
 
 Ví dụ:
 
@@ -451,7 +262,7 @@ Ví dụ:
 
 ---
 
-### Dạng 6 – Đặt nhân tử chung rồi dùng hằng đẳng thức
+### Dạng 6 – Đặt nhân tử chung rồi dùng hằng đẳng thức { #dang-6-at-nhan-tu-chung-roi-dung-hang-ang-thuc }
 
 Ví dụ:
 
@@ -465,7 +276,7 @@ Ví dụ:
 
 ---
 
-### Dạng 7 – Nhóm rồi tiếp tục phân tích
+### Dạng 7 – Nhóm rồi tiếp tục phân tích { #dang-7-nhom-roi-tiep-tuc-phan-tich }
 
 Ví dụ:
 
@@ -483,7 +294,7 @@ Tiếp tục:
 
 ---
 
-### Dạng 8 – Dùng dạng tích để tính nhanh
+### Dạng 8 – Dùng dạng tích để tính nhanh { #dang-8-dung-dang-tich-e-tinh-nhanh }
 
 Ví dụ:
 
@@ -495,7 +306,7 @@ Ví dụ:
 
 ---
 
-### Dạng 9 – Dùng dạng tích để chứng minh chia hết
+### Dạng 9 – Dùng dạng tích để chứng minh chia hết { #dang-9-dung-dang-tich-e-chung-minh-chia-het }
 
 Ví dụ: chứng minh `n² - n` chia hết cho `2` với mọi số nguyên `n`.
 
@@ -507,7 +318,7 @@ Hai số nguyên liên tiếp `n` và `n - 1` luôn có một số chẵn, nên 
 
 ---
 
-### Dạng 10 – Kết nối Entrance10: Dùng phân tích nhân tử để tìm x
+### Dạng 10 – Kết nối Entrance10: Dùng phân tích nhân tử để tìm x { #dang-10-ket-noi-entrance10-dung-phan-tich-nhan-tu-e-tim-x }
 
 > **Không tính vào KNTT Core readiness của CĐ06.** Đây là phần kết nối sang Chuyên đề 08. Sau khi đưa phương trình về dạng tích bằng 0, dùng tính chất: nếu `A·B = 0` thì `A = 0` hoặc `B = 0`.
 
@@ -525,7 +336,7 @@ Suy ra:
 
 ---
 
-## 🚀 6. Dạng bài thi vào lớp 10
+## 6. Dạng bài thi vào lớp 10 { #6-dang-bai-thi-vao-lop-10 }
 
 Mức sao dưới đây thể hiện **mức ưu tiên ôn tập của Roadmap**.
 
@@ -539,7 +350,7 @@ Mức sao dưới đây thể hiện **mức ưu tiên ôn tập của Roadmap**
 | Giải phương trình bằng đưa về tích | ⭐⭐⭐⭐⭐ |
 | Chứng minh chia hết / tính nhanh | ⭐⭐⭐⭐ |
 
-### Kỹ năng cần ưu tiên
+### Kỹ năng cần ưu tiên { #ky-nang-can-uu-tien }
 
 Trong bài thi tổng hợp, phân tích nhân tử có thể xuất hiện như **một bước trung gian** trong quá trình biến đổi biểu thức hoặc giải phương trình.
 
@@ -559,151 +370,4 @@ Do đó, học sinh cần đạt mức **nhận dạng nhanh phương pháp**, k
 
 ---
 
-## ⚠️ 7. Lỗi sai thường gặp
-
-### ❌ Lỗi 1 – Không lấy hết nhân tử chung
-
-Ví dụ:
-
-`12x² - 18x`
-
-Viết:
-
-`= 2x(6x - 9)`
-
-là đúng, nhưng còn có thể tiếp tục đặt nhân tử chung.
-
-Dạng gọn hơn:
-
-`= 6x(2x - 3)`
-
----
-
-### ❌ Lỗi 2 – Dừng quá sớm
-
-`x³ - 9x = x(x² - 9)`
-
-Nếu yêu cầu phân tích hoàn toàn thì phải tiếp tục:
-
-`= x(x - 3)(x + 3)`
-
----
-
-### ❌ Lỗi 3 – Nhầm hiệu hai bình phương với tổng hai bình phương
-
-`x² - 9 = (x - 3)(x + 3)`
-
-nhưng:
-
-`x² + 9`
-
-không thể áp dụng công thức hiệu hai bình phương trong phạm vi số thực THCS.
-
----
-
-### ❌ Lỗi 4 – Nhận sai bình phương hoàn chỉnh
-
-`x² + 6x + 8`
-
-không phải `(x + 3)²` vì `(x + 3)² = x² + 6x + 9`.
-
-Cần kiểm tra đủ cả ba hạng tử.
-
----
-
-### ❌ Lỗi 5 – Nhóm hạng tử nhưng không tạo được cùng nhân tử
-
-Nhóm chỉ có ý nghĩa nếu sau khi đặt nhân tử chung ở từng nhóm, xuất hiện cùng một biểu thức.
-
----
-
-### ❌ Lỗi 6 – Sai dấu khi đổi thứ tự
-
-Nhớ:
-
-`a - b = -(b - a)`
-
-Một dấu âm bị quên có thể làm sai toàn bộ kết quả.
-
----
-
-### ❌ Lỗi 7 – Không kiểm tra bằng phép nhân ngược
-
-Sau khi có kết quả dạng tích, hãy nhân nhanh trở lại để kiểm tra, đặc biệt khi có nhiều dấu âm.
-
----
-
-## 📝 8. Luyện tập tiếp theo
-
-Micro-practice trong các Learning Cards dùng để kiểm tra nhanh ngay sau khi học. Khi muốn luyện sâu hơn, luyện từng skill hoặc làm bài tự luận, hãy chuyển sang **Practice Room**.
-
-[🎯 Mở Practice Room – Chuyên đề 06](bai-tap.md){ .md-button .md-button--primary }
-
-Trong Practice Room:
-
-- **Luyện nhanh tương tác:** Practice Engine chọn câu từ ngân hàng lớn, có feedback, gợi ý và Tutor.
-- **Luyện tự luận & trình bày:** tự giải trên giấy/vở rồi mở gợi ý hoặc lời giải để tự đối chiếu.
-- Core / Entrance10 / Challenge được tách rõ.
-
-!!! info "Phân biệt mục đích"
-    Micro-practice kiểm tra hiểu ngay; Practice Room dùng để **rèn kỹ năng**. Kết quả luyện tập là formative evidence, không phải điểm kiểm tra cuối chuyên đề.
-
----
-
-## ✅ 9. Tự kiểm tra mức độ sẵn sàng
-
-Khi đã luyện tương đối chắc, hãy làm **Core Readiness Check**.
-
-[✅ Bắt đầu Core Readiness Check](tu-kiem-tra.md){ .md-button .md-button--primary }
-
-Trong Readiness Check:
-
-- không hint và không Tutor khi đang làm;
-- không báo đúng/sai từng câu;
-- chỉ chấm sau khi bấm **Nộp bài**;
-- kết quả phân tích theo assessed skill;
-- là **Soft Mastery**: không khóa chuyên đề tiếp theo;
-- Entrance10 / Challenge không tính vào Core readiness.
-
----
-
-## 🔄 10. Liên kết Roadmap
-
-- **← Trước:** [04. Biểu thức và biến đổi đại số](../04-bieu-thuc-dai-so/index.md)
-- **← Trực tiếp:** [05. 7 Hằng đẳng thức đáng nhớ](../05-7-hang-dang-thuc/index.md)
-- **→ Tiếp theo:** [07. Phân thức đại số](../07-phan-thuc-dai-so/index.md)
-- **→ Ứng dụng quan trọng:** [08. Phương trình và bất phương trình](../08-phuong-trinh-bat-phuong-trinh/index.md)
-
-Xem toàn bộ hệ thống tại [Blueprint 25 chuyên đề](../../roadmap/blueprint-25-chuyen-de.md).
-
----
-
-## 🏁 11. Điều kiện hoàn thành
-
-Chuyên đề được xem là **đủ sẵn sàng để học tiếp** khi học sinh có phần lớn các bằng chứng sau:
-
-- [ ] Hiểu và giải thích được các quy tắc Core của chuyên đề.
-- [ ] Làm tương đối ổn định các skill Core trong Practice Room.
-- [ ] Không lặp lại ổn định cùng một lỗi nền tảng sau khi đã được chữa.
-- [ ] Core Readiness Check đạt khoảng **80%** hoặc học sinh đã hiểu và chữa được các lỗi còn lại.
-- [ ] Có thể trình bày ít nhất một số bài tự luận Core mà không mở lời giải trước.
-
-!!! note "Soft Mastery"
-    Không cần đạt 100% mới được học tiếp. Nếu Readiness Check cho thấy một vài kỹ năng còn yếu, hệ thống khuyến nghị luyện lại đúng kỹ năng đó; học sinh vẫn có thể chuyển sang chuyên đề tiếp theo.
-
-!!! warning "Core độc lập Extension"
-    Entrance10 và Specialized-Challenge không phải điều kiện để hoàn thành KNTT Core.
-
----
-
-## ➡️ Tiếp tục học
-
-<div class="topic-workspace-actions" markdown>
-
-[🎯 Sang Phòng Luyện Tập](bai-tap.md){ .md-button .md-button--primary }
-
-[✅ Kiểm Tra Độ Sẵn Sàng](tu-kiem-tra.md){ .md-button }
-
-[→ 07 – Phân thức đại số](../07-phan-thuc-dai-so/index.md){ .md-button }
-
-</div>
+Tham chiếu vị trí bài luyện: giữ mapping CT06 trong hooks/entrance10_links_r20.py (7 dòng, WX06-FAC-001, WX06-FAC-002); dạng chứng minh chia hết/tính nhanh chưa có bài đại diện được xác minh trong mapping. Kiểm lại nội dung thực, role và đích mở ở bước coverage; không suy mức sao thành tần suất đề thi.
