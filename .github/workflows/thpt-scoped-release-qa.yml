@@ -81,7 +81,7 @@ jobs:
           python-version: '3.12'
       - name: Build exact product and exercise pilot in isolation
         env:
-          PRODUCT_SHA: 5b073ecbf4fabbd9fbb69c2e1ea62847760db88f
+          PRODUCT_SHA: 690b39904bcdf9ad55cba2f696b7d5206b492882
         run: |
           set -euo pipefail
           test "$GITHUB_EVENT_NAME" = push
@@ -116,45 +116,20 @@ jobs:
            const browser=await pw[engine].launch({headless:true}),ctx=await browser.newContext({viewport:{width,height:900},serviceWorkers:"block"});
            await ctx.route("**/*",r=>{const u=new URL(r.request().url());if(u.origin===new URL(base).origin)return r.continue();if(u.origin==="https://cdn.jsdelivr.net"&&u.pathname.startsWith("/npm/mathjax@3/es5/")){const root=path.resolve("node_modules/mathjax/es5"),f=path.resolve(root,u.pathname.split("/es5/")[1]);if(f.startsWith(root+path.sep)&&fs.existsSync(f)&&fs.statSync(f).isFile())return r.fulfill({path:f})}return r.abort()});
            const page=await ctx.newPage(),errors=[];page.on("pageerror",e=>errors.push(e.message));
-           const go=async route=>assert((await page.goto(base+route,{waitUntil:"load"}))?.ok(),route);
-           const shot=async name=>{await page.evaluate(()=>scrollTo(0,0));await page.screenshot({path:out+"/"+name+"-"+engine+"-"+width+".png"})};
-           const overflow=async()=>assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),"overflow "+page.url());
-           const titleStyle=loc=>loc.evaluate(e=>{const s=getComputedStyle(e);return [s.fontSize,s.fontWeight,s.lineHeight]});
+           const style=loc=>loc.evaluate(e=>{const s=getComputedStyle(e);return Object.fromEntries(["height","minHeight","fontSize","fontWeight","lineHeight","borderRadius","paddingTop","paddingBottom","paddingLeft","paddingRight","backgroundColor","color","borderTopWidth","borderTopColor","boxSizing"].map(k=>[k,s[k]]))});
            try{
-           await go("thpt-preview/chuyen-de/cd01/luyen-tap/");await page.locator(".topic01-golden-hub").waitFor();await shot("THPT-CD01-practice-hub");
-           const refTitle=await titleStyle(page.locator("article h1"));
-           await page.locator(".topic01-golden-hub .thpt-r4-practice-open").first().click();await page.locator("dialog[open][data-topic01-golden-dialog] .thpt-r4-modal-question-nav button").first().waitFor();await shot("THPT-CD01-practice-question");
-           await go("thpt-preview/chuyen-de/cd01/tu-kiem-tra/");await page.locator("[data-slm-r3-end-pager] button").first().waitFor();await shot("THPT-CD01-selfcheck");
            for(const slug of ["10-ham-so-do-thi","19-duong-tron"]){
-            const topic=slug.slice(0,2),route="kien-thuc/"+slug+"/";
-            await go(route+"bai-tap/");
-            const p=page.locator("[data-thcs-cd-golden-practice]");
-            await p.locator(".practice-option").first().waitFor();
-            await page.locator("[data-slm-lower-topic-written][data-ready='1']").waitFor({state:"attached"});
-            await shot(topic+"-practice");
-            assert.equal(await page.locator('article a[href="#bai-tu-luan"]').count(),0,"duplicate Written shortcut");
-            const h=page.locator("article h1");assert.equal(await h.innerText(),"Luyện tập · CĐ"+topic);assert.deepEqual(await titleStyle(h),refTitle);
-            assert.equal(await p.locator("[data-slm-r3-end-pager] button").count(),10);
-            assert.equal(await p.getByRole("combobox",{name:"Mức độ"}).inputValue(),"mixed");
-            assert.equal(await page.locator("[data-slm-lower-topic-models]").count(),0);
-            await overflow();
-            await go(route+"tu-kiem-tra/");
-            const r=page.locator("[data-readiness-check-v1]"),nav=r.locator("[data-slm-r3-end-pager] button"),opts=r.locator(".readiness-options");
-            await opts.locator("[data-slm-r3-answer-badge]").first().waitFor();
-            await page.waitForFunction(()=>!!document.querySelector(".readiness-options")?.style.getPropertyValue("--slm-answer-cols"));
-            await shot(topic+"-selfcheck");
-            assert.equal(await page.locator("article h1").innerText(),"Tự kiểm tra · CĐ"+topic);
-            assert.deepEqual(await titleStyle(page.locator("article h1")),refTitle);
-            assert.equal(await r.locator("[data-slm-r3-end-progress]").evaluate(e=>getComputedStyle(e).clipPath),"inset(50%)");
-            const data=JSON.parse(fs.readFileSync("docs/assets/data/assessment/"+slug+"-core-v1.json","utf8"));
-            assert.equal(await nav.count(),data.items.length);
-            const cols=await opts.evaluate(e=>Number(e.style.getPropertyValue("--slm-answer-cols")));assert([1,2].includes(cols));
-            if(topic==="10"&&width===1440)assert.equal(cols,2);
-            const choice=opts.locator('input[value="'+data.items[0].answer+'"]');
-            await choice.locator("..").click();await nav.last().click();await nav.first().click();assert(await choice.isChecked());assert(!(await r.locator(".readiness-result").isVisible()));assert.equal(await page.locator("[data-floating-ai]").count(),0);
-            await overflow();
+            const route="kien-thuc/"+slug+"/bai-tap/",topic=slug.slice(0,2);assert((await page.goto(base+route,{waitUntil:"load"}))?.ok(),route);
+            const p=page.locator("[data-thcs-cd-golden-practice]"),help=p.getByRole("button",{name:"Trợ giúp",exact:true}),next=p.getByRole("button",{name:"Câu tiếp",exact:true});
+            await help.waitFor();await next.waitFor();
+            const compare=async phase=>{const a=await style(help),b=await style(next);assert.deepEqual(a,b,topic+" "+phase);assert.equal(a.minHeight,"42px");assert.equal(a.borderRadius,"8px");console.log("STANDARD ACTION PARITY",topic,phase,engine,width,JSON.stringify(a));};
+            await compare("before answer");
+            await help.click();assert.equal(await help.getAttribute("aria-expanded"),"true");await help.click();assert.equal(await help.getAttribute("aria-expanded"),"false");
+            await p.locator(".practice-option").first().click();await p.locator(".practice-feedback").waitFor();await compare("after answer");
+            await page.evaluate(()=>scrollTo(0,0));await page.screenshot({path:out+"/"+topic+"-help-"+engine+"-"+width+".png"});
+            assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
            }
-           assert.deepEqual(errors,[]);console.log("PILOT VISUAL DELTA PASS",engine,width);
+           assert.deepEqual(errors,[]);console.log("PILOT STANDARD BUTTON PASS",engine,width);
            }finally{await ctx.close();await browser.close()}
           }
           (async()=>{for(const engine of ["chromium","webkit"])for(const width of [1440,390])await check(engine,width)})().catch(e=>{console.error(e);process.exitCode=1});
