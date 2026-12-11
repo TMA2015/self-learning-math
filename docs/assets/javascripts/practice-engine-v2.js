@@ -509,9 +509,11 @@
 
       if (this.levels) {
         this.root.dataset.thcsCdGoldenPractice="1";
+        this.root.dataset.slmR3EndSurface="1";
         this.root.closest("article")?.setAttribute("data-slm-r3-exercise-page","");
         const toolbar=this.root.querySelector(".practice-toolbar");
         toolbar.querySelector(".practice-title").textContent="Luyện tập tương tác";
+        toolbar.querySelector(".practice-title").hidden=true;
         this.subtitleEl.hidden=true;
         const select=document.createElement("select");
         select.setAttribute("aria-label","Mức độ");
@@ -533,11 +535,15 @@
           this.startNewOnlySession();
         });
         this.toolbarActionsEl.append(label,fresh);
+        // The new-only contract still returns a shorter set when fewer than ten unseen items remain.
+        const retry=createButton("Luyện lại","practice-btn-secondary");retry.hidden=true;retry.onclick=()=>{if(!this.geminiPending&&!this.__r15Busy)this.startNormalSession()};this.toolbarActionsEl.append(retry);this.emptyRetry=retry;
         this.jumpEl=document.createElement("div");this.jumpEl.className="thpt-r4-modal-question-nav";this.jumpEl.dataset.slmR3EndPager="1";this.jumpEl.setAttribute("aria-label","Chọn câu hỏi");
         this.cardEl.before(this.jumpEl);
-        this.pagerEl=document.createElement("div");this.pagerEl.className="thpt-r4-modal-buttons";this.cardEl.after(this.pagerEl);
+        this.pagerEl=document.createElement("div");this.pagerEl.className="g10sc-controls";this.pagerEl.dataset.slmR3EndActions="1";this.cardEl.after(this.pagerEl);
         this.cardEl.dataset.slmR3EndQuestion="1";
         this.metaEl.hidden=true;
+        this.progressEl.hidden=true;
+        const number=document.createElement("h3");number.className="practice-question-number";this.cardEl.prepend(number);
         this.root.querySelector(".practice-stats-note").hidden=true;
         this.cardTemplate=this.cardEl.innerHTML;
         return;
@@ -680,11 +686,13 @@
     pilotPager(){
       if(!this.levels||!this.session.length||this.summaryShown)return;
       this.progressEl.textContent="Câu "+(this.index+1)+" / "+this.session.length;
+      this.cardEl.querySelector(".practice-question-number").textContent="Câu "+(this.index+1);
       const golden=window.THPT_GOLDEN_RUNTIME;
       if(!golden?.renderNav)throw Error("Golden question navigation unavailable");
       const buttons=golden.renderNav({container:this.jumpEl,count:this.session.length,index:this.index,label:i=>String(i+1),onSelect:i=>this.selectQuestion(i)});
       buttons.forEach((b,i)=>{b.dataset.answered=String(i===this.index?this.answered:!!this.questionViews.get(i)?.answered)});
       const prev=createButton("Câu trước",""),next=createButton("Câu tiếp","");
+      prev.dataset.slmR3EndStep="1";next.dataset.slmR3EndStep="1";
       prev.disabled=this.index===0;next.disabled=this.index===this.session.length-1;
       prev.onclick=()=>this.selectQuestion(this.index-1);next.onclick=()=>this.selectQuestion(this.index+1);
       this.pagerEl.replaceChildren(prev,next);
@@ -707,8 +715,9 @@
         }
       }
       if (!this.session.length) {
+        if(this.levels&&this.emptyRetry)this.emptyRetry.hidden=false;
         this.cardEl.textContent = this.mode === "new"
-          ? "Không còn câu chưa làm. Chọn Luyện điểm yếu hoặc mở một bộ luyện thích ứng."
+          ? (this.levels?"Đã làm hết câu chưa làm ở mức độ này. Chọn mức độ khác hoặc luyện lại.":"Không còn câu chưa làm. Chọn Luyện điểm yếu hoặc mở một bộ luyện thích ứng.")
           : "Chưa có câu hỏi phù hợp trong ngân hàng.";
         return;
       }
@@ -740,9 +749,10 @@
         this.renderRichAnswerFields(question);
       } else {
         const displayOptions = shuffle(question.options.map((text, originalIndex) => ({ text, originalIndex })));
-        displayOptions.forEach(({ text, originalIndex }) => {
+        displayOptions.forEach(({ text, originalIndex },displayIndex) => {
           const button = createButton(text, "practice-option");
           button.dataset.originalIndex = String(originalIndex);
+          if(this.levels){const badge=document.createElement("span");badge.dataset.slmR3AnswerBadge="1";badge.textContent=String.fromCharCode(65+displayIndex);const label=document.createElement("span");label.className="cd01-choice-text";label.textContent=text;button.replaceChildren(badge,label);}
           button.addEventListener("click", () => this.answer(originalIndex));
           this.optionsEl.appendChild(button);
         });
@@ -1361,7 +1371,7 @@
         this.feedbackEl.appendChild(assisted);
       }
       this.actionsEl.innerHTML = "";
-      const reviewBtn = createButton("📘 Xem hướng dẫn / lời giải", "practice-btn-secondary");
+      const reviewBtn = createButton(this.levels?"Trợ giúp":"📘 Xem hướng dẫn / lời giải", "practice-btn-secondary");
       reviewBtn.setAttribute("aria-expanded", "false");
       reviewBtn.addEventListener("click", () => this.toggleTutorMenu(question, reviewBtn));
       this.actionsEl.appendChild(reviewBtn);
@@ -1661,9 +1671,9 @@
       this.optionsEl.innerHTML = "";
       this.feedbackEl.hidden = false;
       this.feedbackEl.className = `practice-feedback ${percent >= 80 ? "is-correct" : "is-wrong"}`;
-      this.feedbackEl.textContent = percent >= 80
+      this.feedbackEl.textContent = this.levels ? `Đúng ${this.score}/${this.session.length} câu.` : percent >= 80
         ? "Nền tảng khá chắc. Có thể làm một bộ mới hoặc chọn kỹ năng khác trong bảng tiến độ."
-        : "Hãy xem bảng tiến độ, chọn kỹ năng cần luyện hoặc dùng “Luyện điểm yếu”.";
+        : "Hãy xem bảng tiến độ, chọn kỹ năng cần luyện hoặc dùng “Luyện điểm yếu”. ";
       this.actionsEl.innerHTML = "";
 
       const restartBtn = createButton("Luyện tiếp · ưu tiên điểm yếu", "practice-btn-primary");
@@ -1673,6 +1683,7 @@
       const weakBtn = createButton("Luyện điểm yếu", "practice-btn-secondary");
       weakBtn.addEventListener("click", () => this.startWeakSession());
       if(!this.levels)this.actionsEl.append(restartBtn, newBtn, weakBtn);
+      else{restartBtn.textContent="Luyện lại";this.actionsEl.append(restartBtn);this.cardEl.querySelector(".practice-question-number").textContent="Kết quả";}
       this.renderStats();
       this.renderRemediation(this.focusSkills);
     }
