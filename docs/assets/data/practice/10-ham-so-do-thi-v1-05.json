@@ -46,7 +46,7 @@
           "diem-thuoc-parabol"
         ],
         "type": "diem-thuoc-parabol",
-        "layer": "Core-Support"
+        "layer": "KNTT-Core"
       },
       "difficulty": "intermediate",
       "explanation": "Từ \\(12=4a\\) suy ra \\(a=3\\). Giải \\(3x^2=27\\) được \\(x=\\pm3\\). Hai điểm cùng tung độ 27 nên khoảng cách là \\(3-(-3)=6\\)."
