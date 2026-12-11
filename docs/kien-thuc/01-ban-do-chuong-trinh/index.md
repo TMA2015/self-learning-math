@@ -32,7 +32,6 @@ Xem [danh mục 25 chuyên đề](../../roadmap/blueprint-25-chuyen-de.md) để
 <span id="33-mach-hinh-hoc"></span>
 <span id="34-mach-thong-ke-xac-suat"></span>
 <span id="35-mach-van-dung-on-thi"></span>
-<span id="6-dang-bai-thi-vao-lop-10"></span>
 
 **Số và đại số**
 
@@ -126,7 +125,6 @@ Không cần đọc lại toàn bộ Roadmap mỗi khi gặp khó. Hãy tìm đ�
 
 <span id="37-ba-trang-thai-hoc"></span>
 <span id="38-cach-dung-roadmap-hieu-qua"></span>
-<span id="5-cac-dang-bai-can-nam-vung"></span>
 <span id="dang-3-tao-lo-trinh-ca-nhan"></span>
 <span id="dang-5-lap-ke-hoach-on-tap"></span>
 <span id="7-loi-sai-thuong-gap"></span>
@@ -149,3 +147,27 @@ Chẳng hạn, nếu sai nhiều bài hệ phương trình do biến đổi bi�
 <span id="10-lien-ket-roadmap"></span>
 
  [Luyện tập định hướng](bai-tap.md) · [Tự kiểm tra](tu-kiem-tra.md) · [Bắt đầu CĐ02](../02-so-va-phep-tinh/index.md).
+
+## Các dạng bài cần nắm vững { #5-cac-dang-bai-can-nam-vung }
+
+Năm kỹ năng định hướng dưới đây giúp em chọn đúng đường học, không phải các dạng bài chấm điểm Toán.
+
+| Dạng bài | Cách nhận dạng và giải |
+|---|---|
+| [Dạng 1. Xác định vị trí kiến thức](#dang-1-xac-inh-vi-tri-kien-thuc) | Xác định nội dung thuộc mạch và chuyên đề nào. |
+| [Dạng 2. Xác định kiến thức tiên quyết](#dang-2-xac-inh-kien-thuc-tien-quyet) | Tìm kiến thức cần chắc trước khi học phần mới, chẳng hạn góc và tam giác trước đồng dạng. |
+| [Dạng 3. Tạo lộ trình cá nhân](#dang-3-tao-lo-trinh-ca-nhan) | Chọn nhóm cần học mới, củng cố hoặc đã nắm vững. |
+| [Dạng 4. Truy nguyên lỗi](#dang-4-truy-nguyen-loi) | Tìm chuyên đề gốc gây lỗi, thay vì chỉ sửa câu vừa sai. |
+| [Dạng 5. Lập kế hoạch ôn tập](#dang-5-lap-ke-hoach-on-tap) | Cân đối điểm yếu, thời gian còn lại và cấu trúc đề địa phương. |
+
+## 6. Dạng bài thi vào lớp 10 { #6-dang-bai-thi-vao-lop-10 }
+
+Chuyên đề 01 không trực tiếp tạo một câu thi riêng. Vai trò của nó là giúp tổ chức toàn bộ quá trình chuẩn bị thi.
+
+Khi ôn vào 10, dùng bản đồ này để:
+1. xác định câu sai thuộc chuyên đề nào;
+2. tìm kiến thức tiên quyết cần ôn lại;
+3. tránh học dàn trải;
+4. kết nối với [Chuyên đề 25 – Chiến lược ôn thi](../25-tong-hop-on-thi-10/index.md).
+
+Mức ưu tiên: **⭐⭐⭐⭐⭐** vì đây là bản đồ điều hướng toàn bộ hệ thống.
