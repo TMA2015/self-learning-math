@@ -427,6 +427,25 @@ def on_page_markdown(markdown, page, config, files):
             if count != 1:
                 raise RuntimeError("THCS CĐ Golden page title boundary: " + src_path)
             return view
+    # Canonical sources upgraded after the two approved pilots. At this
+    # stage only Knowledge is enabled; Practice and END keep their old routes.
+    expanded_knowledge = {
+        "kien-thuc/01-ban-do-chuong-trinh/index.md": ("01", "", "02-so-va-phep-tinh"),
+        "kien-thuc/02-so-va-phep-tinh/index.md": ("02", "01-ban-do-chuong-trinh", "03-ti-le-ti-le-thuc"),
+    }
+    if os.environ.get("SLM_THCS_CD_GOLDEN_PILOT") == "1" and src_path in expanded_knowledge:
+        topic, previous, following = expanded_knowledge[src_path]
+        start, finish = "\n## 1. ", "\n**Ôn lại:**"
+        if markdown.count(start) != 1 or markdown.count(finish) != 1:
+            raise RuntimeError("THCS CĐ Golden canonical boundary: " + src_path)
+        links = (f'<a href="../{previous}/">← Chuyên đề trước</a>' if previous else '')
+        links += (f'<a href="../{following}/">Chuyên đề sau →</a>'
+                  '<a href="bai-tap/">Luyện tập</a><a href="tu-kiem-tra/">Tự kiểm tra</a>')
+        nav = ('<div class="topic01-release-nav"><nav class="thpt-sgk-lesson-nav" aria-label="Điều hướng chuyên đề">'
+               + links + '</nav></div>')
+        begin = f'\n\n{nav}\n\n<div data-thcs-cd-golden-start="{topic}" hidden></div>\n'
+        end = f'\n\n<div data-thcs-cd-golden-end="{topic}" hidden></div>\n'
+        return markdown.replace(start, begin + start, 1).replace(finish, end + finish, 1)
     if os.environ.get("SLM_THCS_CD_GOLDEN_PILOT") == "1" and src_path in pilot_topics:
         topic, previous, following = pilot_topics[src_path]
         start = "\n## 1. "
