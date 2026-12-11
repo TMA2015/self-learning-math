@@ -1,7 +1,7 @@
 # Chuyên đề 10 – Hàm số và đồ thị
 
 
-> **Trạng thái:** Đã kiểm định nội dung học thuật; cấu trúc Roadmap chuẩn 11 mục.
+> **Phạm vi:** Hàm số lớp 8–9, kết nối đại số và đồ thị.
 >
 > **Lớp trọng tâm:** 7–9
 > **Mạch kiến thức:** Đại số
@@ -46,7 +46,7 @@ HÀM SỐ VÀ ĐỒ THỊ
 │   ├── Giải hệ phương trình
 │   └── Ý nghĩa hình học
 │
-└── 6. Mở rộng lớp 9
+└── 6. Hàm số lớp 9
     ├── y = ax² (a ≠ 0)
     ├── Parabol
     └── Chuẩn bị cho phương trình bậc hai
@@ -68,7 +68,7 @@ Sau khi hoàn thành chuyên đề, học sinh cần có thể:
 - [ ] Nhận biết hai đường thẳng cắt nhau, song song hoặc trùng nhau từ hệ số.
 - [ ] Tìm giao điểm của hai đồ thị bằng phương pháp đại số.
 - [ ] Hiểu sự liên hệ giữa giao điểm đồ thị và nghiệm của hệ phương trình.
-- [ ] Nhận biết đồ thị `y = ax²` và hình dạng parabol ở mức chuẩn bị cho lớp 9.
+- [ ] Lập bảng giá trị, vẽ và đọc đồ thị `y = ax²` (kiến thức lớp 9).
 
 ---
 
@@ -79,6 +79,8 @@ Sau khi hoàn thành chuyên đề, học sinh cần có thể:
 ![Infographic tọa độ và hàm số](../../assets/infographics/10/10-02-toa-do-ham-so.svg)
 
 ### 3.1. Khái niệm hàm số
+
+Một dịch vụ giao hàng thu 12 nghìn đồng phí cố định và 4 nghìn đồng cho mỗi kilômét. Nếu quãng đường là \(x\) km thì số tiền là \(y=4x+12\) nghìn đồng. Mỗi quãng đường hợp lệ cho đúng một số tiền; quãng đường âm không phù hợp với tình huống. Trong công thức toán học, ta có thể xét mọi số thực \(x\). Cần phân biệt miền giá trị có nghĩa trong tình huống với tập xác định của công thức.
 
 Nếu với mỗi giá trị `x` thuộc tập xác định ta xác định được **duy nhất một giá trị tương ứng của `y`**, thì `y` được gọi là hàm số của `x`.
 
@@ -117,6 +119,8 @@ Ta có thể lập bảng:
 | y | -3 | -1 | 1 | 3 |
 
 Bảng giá trị giúp chuyển từ **công thức đại số** sang **các điểm trên đồ thị**.
+
+**Ví dụ.** Với \(f(x)=-x+4\), tìm giá trị ứng với \(x=-2,0,2\). Thay lần lượt: \(f(-2)=6,\ f(0)=4,\ f(2)=2\). Ba cặp tương ứng là \((-2;6),(0;4),(2;2)\). Dấu trừ trước \(x\) phải được giữ khi thay số âm.
 
 ---
 
@@ -219,7 +223,7 @@ Nối hai điểm ta được đồ thị.
 
 Vì đồ thị là đường thẳng, chỉ cần xác định **hai điểm phân biệt**.
 
-Cách thường dùng:
+Khi \(b\ne0\), hai giao điểm với các trục là hai điểm phân biệt. Ta có thể chọn chúng để vẽ.
 
 ##### Cách 1 – Cho `x = 0`
 
@@ -243,7 +247,9 @@ Giải:
 
 `B(-b/a; 0)`
 
-Sau đó nối `A` và `B`.
+Sau đó nối hai điểm A và B bằng đường thẳng.
+
+**Lưu ý.** Nếu \(b=0\), hai giao điểm này cùng là \(O(0;0)\); không được dùng chúng như hai điểm phân biệt. Chọn \(O(0;0)\) và \(A(1;a)\), hoặc chọn hai hoành độ khác nhau dễ tính. Nếu \(a=0\), công thức \(y=b\) là hàm hằng, không phải hàm số bậc nhất.
 
 ##### Ví dụ
 
@@ -268,6 +274,8 @@ Ta có `B(2; 0)`.
 ---
 
 #### Ý nghĩa của hệ số góc `a`
+
+Gọi \(A\) là giao điểm của đường thẳng với \(Ox\). Lấy \(T\) trên đường thẳng và ở phía trên \(Ox\). Góc tạo bởi đường thẳng với \(Ox\) là góc giữa tia từ \(A\) hướng theo chiều dương của \(Ox\) và tia \(AT\). Với \(a>0\) góc này nhọn; với \(a<0\) góc này tù. Hệ số góc mô tả hướng và độ dốc của đường thẳng; không phải số đo góc.
 
 Trong `y = ax + b`:
 
@@ -315,7 +323,7 @@ Cách nhìn này giúp tránh học thuộc rời rạc “`a` là hệ số gó
 
 ---
 
-### 3.6. Mở rộng / Entrance10 – Vị trí tương đối của hai đường thẳng
+### 3.6. Vị trí tương đối của hai đường thẳng { #36-mo-rong-entrance10-vi-tri-tuong-oi-cua-hai-uong-thang }
 
 Xét:
 
@@ -367,9 +375,13 @@ thì hai đường thẳng trùng nhau.
 | Song song | `a₁ = a₂`, `b₁ ≠ b₂` |
 | Trùng nhau | `a₁ = a₂`, `b₁ = b₂` |
 
+Vì điểm chung phải thỏa cả hai công thức, hoành độ của nó thỏa \((a_1-a_2)x=b_2-b_1\). Khi hai hệ số góc khác nhau phương trình có đúng một nghiệm; khi bằng nhau, số nghiệm phụ thuộc vào hai tung độ gốc. Điều này giải thích cả ba trường hợp trong bảng, thay vì chỉ học thuộc điều kiện.
+
+**Ví dụ.** Cho \(d:y=(m-1)x+2\) và \(e:y=4x-3\). Muốn \(d\) là đồ thị hàm số bậc nhất thì \(m\ne1\). Muốn hai đường song song, \(m-1=4\) và \(2\ne-3\). Vậy \(m=5\), thỏa điều kiện. Các bài tham số đơn giản như vậy thuộc mạch hệ số góc lớp 8.
+
 ---
 
-### 3.7. Mở rộng / Entrance10 – Giao điểm của hai đồ thị
+### 3.7. Giao điểm của hai đồ thị { #37-mo-rong-entrance10-giao-iem-cua-hai-o-thi }
 
 Giả sử:
 
@@ -421,7 +433,7 @@ Vì vậy, giải hệ và tìm giao điểm thực chất là hai cách mô t�
 
 ---
 
-### 3.8. Mở rộng – Đồ thị `y = ax²`
+### 3.8. Đồ thị `y = ax²` { #38-mo-rong-o-thi-y-ax2 }
 
 Với `a ≠ 0`, hàm số:
 
@@ -457,6 +469,12 @@ Bảng giá trị:
 | y | 4 | 1 | 0 | 1 | 4 |
 
 Ta thấy các giá trị tại `x` và `-x` bằng nhau.
+
+Với mọi \(x\in\mathbb R\), \(y=ax^2\) xác định. Nếu \(a>0\), mọi điểm khác O nằm phía trên Ox; nếu \(a<0\), mọi điểm khác O nằm phía dưới Ox. Để vẽ, chọn O và ít nhất hai cặp điểm có hoành độ đối nhau, biểu diễn rồi nối bằng đường cong trơn; không nối bằng đường gấp khúc.
+
+**Ví dụ.** Điểm \(M(2;8)\) thuộc đồ thị \(y=ax^2\). Ta có \(8=4a\), suy ra \(a=2\). Biết \(y=18\) thì \(2x^2=18\), nên \(x=3\) hoặc \(x=-3\). Hai điểm tương ứng là \((3;18),(-3;18)\). Nếu biết mỗi điểm O thì không thể xác định a. Tổng quát, khi \(x_0\ne0\), \(a=y_0/x_0^2\); khi tìm x từ y, xét dấu \(y/a\) trước khi lấy căn.
+
+**Lỗi thường gặp.** Không nhầm hai hoành độ đối nhau có cùng tung độ với hai giá trị y ứng với một x; đồ thị vẫn là đồ thị hàm số.
 
 > Phần này là bước chuẩn bị trực tiếp cho [Chuyên đề 12 – Phương trình bậc hai & Viète](../12-phuong-trinh-bac-hai-viete/index.md).
 
@@ -607,7 +625,7 @@ Ví dụ:
 
 `m = 2`
 
-và hai tung độ gốc phải khác nhau, ở đây `2 ≠ -5`, nên thỏa mãn.
+và hai tung độ gốc phải khác nhau, ở đây `2 ≠ -5`. Điều kiện hàm số bậc nhất là `m + 1 ≠ 0`; `m = 2` thỏa mãn.
 
 ---
 
@@ -629,7 +647,9 @@ Cắt nhau khi:
 
 `m - 2 ≠ 3`
 
-`m ≠ 5`.
+\(m\ne5\).
+
+Nếu đề yêu cầu cả hai là đồ thị hàm số bậc nhất thì còn cần \(m\ne2\); kết luận \(m\ne2,\ m\ne5\). Nếu đề chỉ xét hai đường thẳng dạng đã cho, \(m=2\) cho đường ngang \(y=1\), vẫn cắt đường còn lại.
 
 ---
 
@@ -671,7 +691,7 @@ x² = x + 2
 ⇔ (x - 2)(x + 1) = 0
 ```
 
-nên có hai giao điểm ứng với `x = 2` và `x = -1`.
+nên có hai giao điểm \((2;4)\) và \((-1;1)\). Thay lại vào cả hai công thức đều đúng.
 
 Đây là cầu nối trực tiếp giữa **đồ thị** và **phương trình bậc hai**, không phải một kỹ thuật tách rời.
 
