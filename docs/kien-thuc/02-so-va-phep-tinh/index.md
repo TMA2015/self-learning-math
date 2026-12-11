@@ -37,7 +37,7 @@ Trong hệ thập phân, giá trị của một chữ số phụ thuộc vào h�
 
 Trong tập số tự nhiên, cộng và nhân luôn cho số tự nhiên. Phép trừ \(a-b\) cần \(a\ge b\). Khi chia \(a\) cho \(b\ne0\), ta có \(a=bq+r\), với \(q,r\) là số tự nhiên và \(0\le r<b\); nếu \(r=0\) thì chia hết.
 
-> **TÍNH CHẤT**
+> **TÍNH CHẤT — Giao hoán, kết hợp và phân phối**
 >
 > Cộng và nhân có tính giao hoán, kết hợp; phép nhân phân phối đối với phép cộng: \(a(b+c)=ab+ac\). Không đổi chỗ tùy ý trong phép trừ hoặc phép chia.
 
@@ -45,7 +45,7 @@ Trong tập số tự nhiên, cộng và nhân luôn cho số tự nhiên. Phép
 
 Lũy thừa \(a^n\) với \(n\) nguyên dương là tích của \(n\) thừa số bằng \(a\). Với số mũ tự nhiên và các biểu thức xác định:
 
-> **CÔNG THỨC**
+> **CÔNG THỨC — Các phép tính với lũy thừa**
 >
 > \(a^m a^n=a^{m+n}\), \((a^m)^n=a^{mn}\), \((ab)^n=a^nb^n\).
 >
@@ -69,7 +69,7 @@ Khi tính biểu thức, thực hiện trong ngoặc trước, sau đó lũy th�
 
 Với hai số tự nhiên \(a,b\), \(b\ne0\), nếu có số tự nhiên \(q\) sao cho \(a=bq\), ta nói \(a\) chia hết cho \(b\). Khi đó \(b\) là ước của \(a\), \(a\) là bội của \(b\).
 
-> **TÍNH CHẤT**
+> **TÍNH CHẤT — Chia hết của tổng và hiệu**
 >
 > Nếu hai số đều chia hết cho cùng một số khác 0 thì tổng của chúng cũng chia hết cho số đó. Hiệu không âm của hai số ấy cũng chia hết cho số đó.
 
@@ -89,7 +89,7 @@ Với hai số tự nhiên \(a,b\), \(b\ne0\), nếu có số tự nhiên \(q\) 
 
 <span id="37-so-nguyen-to-va-phan-tich-ra-thua-so-nguyen-to"></span>
 
-> **ĐỊNH NGHĨA**
+> **ĐỊNH NGHĨA — Số nguyên tố và hợp số**
 >
 > Số nguyên tố là số tự nhiên lớn hơn 1 có đúng hai ước dương: 1 và chính nó. Hợp số là số tự nhiên lớn hơn 1 có nhiều hơn hai ước dương. Số 0 và số 1 không phải số nguyên tố, cũng không phải hợp số.
 
@@ -105,7 +105,7 @@ Phân tích một số tự nhiên lớn hơn 1 ra thừa số nguyên tố là 
 
 Ước chung lớn nhất (ƯCLN) của hai số dương là ước chung lớn nhất của chúng. Bội chung nhỏ nhất (BCNN) là bội chung dương nhỏ nhất.
 
-> **QUY TẮC**
+> **QUY TẮC — Tìm ƯCLN và BCNN**
 >
 > Sau khi phân tích các số ra thừa số nguyên tố, tìm ƯCLN bằng cách lấy các thừa số chung với số mũ nhỏ nhất; tìm BCNN bằng cách lấy tất cả các thừa số xuất hiện với số mũ lớn nhất.
 
@@ -127,7 +127,7 @@ Cùng xét hai số 24 và 36. Nếu cần chia 24 bút xanh và 36 bút đỏ t
 
 Số nguyên gồm số nguyên âm, số 0 và số nguyên dương; tập hợp các số nguyên kí hiệu \(\mathbb Z\). Trên trục số, số bên trái nhỏ hơn số bên phải. Ví dụ, \(-5<-2\). Hai số có tổng bằng 0 gọi là hai số đối nhau; số đối của 0 là 0.
 
-> **ĐỊNH NGHĨA**
+> **ĐỊNH NGHĨA — Giá trị tuyệt đối**
 >
 > Giá trị tuyệt đối của số \(a\), kí hiệu \(|a|\), là khoảng cách từ điểm biểu diễn \(a\) đến 0 trên trục số.
 
@@ -146,7 +146,7 @@ Cộng hai số nguyên cùng dấu bằng cách cộng hai giá trị tuyệt �
 
 Ví dụ: \((-4)+(-7)=-11\); \(8+(-13)=-5\).
 
-> **QUY TẮC**
+> **QUY TẮC — Trừ số nguyên và bỏ ngoặc**
 >
 > Muốn trừ một số nguyên, cộng với số đối của nó: \(a-b=a+(-b)\). Khi bỏ ngoặc có dấu trừ ở trước, đổi dấu từng số hạng trong ngoặc.
 
@@ -169,7 +169,7 @@ Trong tập số nguyên, \(b\ne0\) là ước của \(a\) nếu \(a=bq\) với 
 
 Phân số có dạng \(\frac ab\), với \(a,b\) là số nguyên, \(b\ne0\).
 
-> **TÍNH CHẤT**
+> **TÍNH CHẤT — Phân số bằng nhau**
 >
 > Hai phân số \(\frac ab,\frac cd\) bằng nhau khi và chỉ khi \(ad=bc\), với \(b,d\ne0\). Nhân cả tử và mẫu với cùng một số nguyên khác 0, hoặc chia cả tử và mẫu cho một ước chung khác 0, ta được phân số bằng phân số ban đầu.
 
@@ -177,7 +177,7 @@ Ví dụ: \(\frac{18}{24}=\frac34\). Để so sánh các phân số, có thể �
 
 Hỗn số dương gồm phần nguyên và phần phân số dương nhỏ hơn 1. Ví dụ, \(2\frac13=\frac73\).
 
-<div data-thcs-cd-application="NUM02MICRO_041">Vận dụng chưa tải.</div>
+<div data-thcs-cd-application="NUM02MICRO_020">Vận dụng chưa tải.</div>
 
 ### 4.2. Phép tính và hai bài toán về phân số
 
@@ -187,7 +187,7 @@ Hỗn số dương gồm phần nguyên và phần phân số dương nhỏ hơn
 <span id="loi-3-cong-ca-tu-va-mau"></span>
 <span id="loi-4-chia-phan-so-nhung-khong-nghich-ao-so-chia"></span>
 
-> **CÔNG THỨC**
+> **CÔNG THỨC — Cộng, trừ, nhân, chia phân số**
 >
 > \(\frac am\pm\frac bm=\frac{a\pm b}{m}\).
 >
@@ -201,7 +201,7 @@ Hai bài toán về phân số cần phân biệt: muốn tìm \(\frac mn\) củ
 
 **Ví dụ.** \(\frac35\) của 40 bằng 24. Nếu \(\frac34\) số cây theo kế hoạch bằng 18 cây thì số cây theo kế hoạch bằng \(18:\frac34=24\) cây.
 
-<div data-thcs-cd-application="NUM02MICRO_031">Vận dụng chưa tải.</div>
+<div data-thcs-cd-application="NUM02MICRO_049">Vận dụng chưa tải.</div>
 
 ### 4.3. Số thập phân và phần trăm
 
@@ -216,7 +216,7 @@ Khi cộng hoặc trừ số thập phân, đặt dấu phẩy thẳng cột. Kh
 
 Ví dụ: \(3{,}70-1{,}85=1{,}85\); \(1{,}2\cdot0{,}5=0{,}6\); \(4{,}2:0{,}6=42:6=7\).
 
-> **CÔNG THỨC**
+> **CÔNG THỨC — Tính phần trăm**
 >
 > \(p\%=\frac p{100}\). Tìm \(p\%\) của \(A\): \(A\cdot\frac p{100}\).
 >
@@ -233,7 +233,7 @@ Ví dụ: giá 800 000 đồng giảm 15% thì số tiền giảm là 120 000 đ
 <span id="310-so-huu-ti"></span>
 <span id="dang-8-tim-so-chua-biet"></span>
 
-> **ĐỊNH NGHĨA**
+> **ĐỊNH NGHĨA — Số hữu tỉ**
 >
 > Số hữu tỉ là số viết được dưới dạng \(\frac ab\), với \(a,b\in\mathbb Z\), \(b\ne0\). Tập hợp số hữu tỉ kí hiệu \(\mathbb Q\).
 
@@ -255,7 +255,7 @@ Trong một đẳng thức, khi chuyển một số hạng từ vế này sang v
 
 Số vô tỉ không viết được dưới dạng phân số với tử và mẫu nguyên, mẫu khác 0; biểu diễn thập phân của nó là vô hạn không tuần hoàn. Ví dụ: \(\sqrt2,\sqrt3,\pi\). Tập số thực \(\mathbb R\) gồm tất cả số hữu tỉ và số vô tỉ; \(\mathbb N\subset\mathbb Z\subset\mathbb Q\subset\mathbb R\). Mỗi số thực tương ứng với một điểm trên trục số.
 
-> **ĐỊNH NGHĨA**
+> **ĐỊNH NGHĨA — Căn bậc hai số học**
 >
 > Với \(a\ge0\), căn bậc hai số học của \(a\) là số không âm có bình phương bằng \(a\), kí hiệu \(\sqrt a\).
 
