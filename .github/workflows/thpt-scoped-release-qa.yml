@@ -81,7 +81,7 @@ jobs:
           python-version: '3.12'
       - name: Build exact product and exercise pilot in isolation
         env:
-          PRODUCT_SHA: b834a47a9736dcdaedae8a097716185f78a9eb46
+          PRODUCT_SHA: 99a0d388b420e958baf0b7aa80f5d2e1af2ab817
         run: |
           set -euo pipefail
           test "$GITHUB_EVENT_NAME" = push
@@ -101,6 +101,25 @@ jobs:
           NODE
           python -m pip install mkdocs-material playwright==1.56.0
           export SLM_THCS_CD_GOLDEN_PILOT=1
+          python - <<'PY'
+          import importlib.util, pathlib, re, subprocess, types
+          spec=importlib.util.spec_from_file_location("topic_hook","hooks/topic_markdown_fixes.py")
+          mod=importlib.util.module_from_spec(spec);spec.loader.exec_module(mod)
+          slugs=["01-ban-do-chuong-trinh","02-so-va-phep-tinh","03-ti-le-ti-le-thuc","10-ham-so-do-thi","19-duong-tron"]
+          for slug in slugs:
+              src="kien-thuc/"+slug+"/index.md"
+              p=pathlib.Path("docs")/src
+              original=p.read_bytes()
+              assert original==subprocess.check_output(["git","show","b834a47a9736dcdaedae8a097716185f78a9eb46:"+p.as_posix()]),slug
+              source=original.decode()
+              page=types.SimpleNamespace(file=types.SimpleNamespace(src_path=src))
+              result=mod.on_page_markdown(source,page,None,None)
+              for label in ("5-cac-dang-bai-can-nam-vung","6-dang-bai-thi-vao-lop-10"):
+                  assert result.count('<span id="'+label+'"></span>')==1,slug
+              assert "## Các dạng bài cần nắm vững" not in result and "## 6. Dạng bài thi vào lớp 10" not in result,slug
+              assert 'class="math-topic-exam-table"' not in result,slug
+              print("SOURCE UNCHANGED / EXACT HOOK PASS",slug)
+          PY
           node scripts/qa-thpt-exercise-release.cjs generate "$RUNNER_TEMP/topic-pilot"
           node scripts/qa-thpt-exercise-release.cjs build "$RUNNER_TEMP/topic-pilot"
           npm install --no-save playwright@1.56.1 mathjax@3.2.2
@@ -116,18 +135,21 @@ jobs:
            const browser=await pw[engine].launch({headless:true}),ctx=await browser.newContext({viewport:{width,height:900},serviceWorkers:"block"});
            await ctx.route("**/*",r=>{const u=new URL(r.request().url());if(u.origin===new URL(base).origin)return r.continue();if(u.origin==="https://cdn.jsdelivr.net"&&u.pathname.startsWith("/npm/mathjax@3/es5/")){const root=path.resolve("node_modules/mathjax/es5"),f=path.resolve(root,u.pathname.split("/es5/")[1]);if(f.startsWith(root+path.sep)&&fs.existsSync(f)&&fs.statSync(f).isFile())return r.fulfill({path:f})}return r.abort()});
            const page=await ctx.newPage(),errors=[];page.on("pageerror",e=>errors.push(e.message));
-           const checkGuidance=async topic=>{
-            const method=page.locator('h2[id="5-cac-dang-bai-can-nam-vung"]'),exam=page.locator('h2[id="6-dang-bai-thi-vao-lop-10"]');
-            assert.equal(await method.count(),1);assert.equal(await exam.count(),1);
-            const methods=method.locator("xpath=following-sibling::table[1]");
-            assert.equal(await methods.locator("tbody tr").count(),{"01":5,"02":10,"03":10,"10":11,"19":8}[topic]);
-            for(const a of await methods.locator('a[href^="#"]').all()){const id=(await a.getAttribute("href")).slice(1);assert.equal(await page.locator('[id="'+id+'"]').count(),1)}
-            const links=await exam.evaluate(e=>{const out=[];for(let n=e.nextElementSibling;n&&n.tagName!=="H2";n=n.nextElementSibling)out.push(...[...n.querySelectorAll("a[href]")].map(a=>a.href));return out});
-            assert(links.length>0,topic+" exam links");
-            for(const url of links)assert((await ctx.request.get(url.split("#")[0])).ok(),url);
-            if(topic==="10"){assert.equal(await page.locator(".math-topic-exam-table tbody tr").count(),10);assert.equal(await page.locator(".math-topic-exam-table .math-topic-exam-pending").count(),4)}
-            if(["10","19"].includes(topic))assert(links.some(u=>u.includes("/bai-mau-tieu-bieu/")&&u.includes("pilotItem=WX"+topic)));
-            console.log("RESTORED METHOD AND EXAM GUIDANCE PASS",topic,engine,width,links.length);
+           const checkDraftBoundary=async (slug)=>{
+            const source=fs.readFileSync("docs/kien-thuc/"+slug+"/index.md","utf8"),marker="\n## Các dạng bài cần nắm vững { #5-cac-dang-bai-can-nam-vung }";
+            const parts=source.split(marker);assert.equal(parts.length,2,slug+" canonical §5");
+            assert(parts[1].includes("\n## 6. Dạng bài thi vào lớp 10 { #6-dang-bai-thi-vao-lop-10 }"),slug+" canonical §6");
+            const sourceIds=[...source.matchAll(/(?:id="([^"]+)"|\{ #([^ }]+) \})/g)].map(m=>m[1]||m[2]);
+            assert.equal(sourceIds.length,{"01":31,"02":54,"03":52,"10":69,"19":39}[slug.slice(0,2)]);
+            assert.deepEqual(await page.evaluate(ids=>ids.filter(id=>document.querySelectorAll('[id="'+id+'"]').length!==1),sourceIds),[],slug+" historical IDs");
+            const removedIds=["5-cac-dang-bai-can-nam-vung",...[...parts[1].matchAll(/^#{1,6} [^\n]*\{ #([^ }]+) \}$/gm)].map(m=>m[1])];
+            assert(removedIds.includes("6-dang-bai-thi-vao-lop-10"));
+            for(const id of removedIds){const alias=page.locator('[id="'+id+'"]');assert.equal(await alias.count(),1);assert.equal(await alias.evaluate(e=>e.tagName),"SPAN");assert.equal(await alias.textContent(),"");}
+            assert.equal(await page.locator(".md-typeset .math-topic-exam-table,.md-typeset .math-topic-exam-actions").count(),0,slug+" reference DOM");
+            assert.equal(await page.locator(".md-typeset h2,.md-typeset h3").filter({hasText:/^(?:6\. )?(?:Các dạng bài cần nắm vững|Dạng bài thi vào lớp 10)$/}).count(),0);
+            const html=fs.readFileSync("site/kien-thuc/"+slug+"/index.html","utf8");
+            assert(!html.includes('class="math-topic-exam-table"'),slug+" reference HTML");
+            console.log("DRAFT REFERENCE NOT PUBLISHED PASS",slug,engine,width,sourceIds.length,removedIds.length);
           };
           try{
            for(const [slug,counts,boxCount,appCount,aliases] of [["01-ban-do-chuong-trinh",[2,1,2],0,0,31],["02-so-va-phep-tinh",[2,3,2,3,3],12,13,54],["03-ti-le-ti-le-thuc",[2,2,2,3],9,8,52]]){
@@ -135,7 +157,7 @@ jobs:
            assert((await page.goto(base+route,{waitUntil:"load"}))?.ok(),route);
            await page.locator('[data-thcs-cd-golden-start][data-r3-ready="1"]').waitFor({state:"attached"});
            const root=page.locator("[data-topic01-module-layout]"),modules=root.locator("[data-topic01-module-tab]");
-            await checkGuidance(topic);
+            await checkDraftBoundary(slug);
            assert.equal(await modules.count(),counts.length);assert.equal(await root.locator("[data-slm-r3-knowledge]").count(),boxCount);
            const source=fs.readFileSync("docs/kien-thuc/"+slug+"/index.md","utf8"),ids=[...source.matchAll(/(?:id="([^"]+)"|\{ #([^ }]+) \})/g)].map(m=>m[1]||m[2]);
            assert.equal(ids.length,aliases);
@@ -166,7 +188,7 @@ jobs:
            assert.deepEqual(errors,[]);console.log("SCALE KNOWLEDGE PASS",topic,engine,width,aliases,boxCount,appCount);
            }
            // Existing two pilot knowledge structures stay intact.
-           for(const [slug,groups] of [["10-ham-so-do-thi",5],["19-duong-tron",7]]){await page.goto(base+"kien-thuc/"+slug+"/");await page.locator('[data-thcs-cd-golden-start][data-r3-ready="1"]').waitFor({state:"attached"});assert.equal(await page.locator("[data-topic01-module-tab]").count(),groups);await checkGuidance(slug.slice(0,2))}
+           for(const [slug,groups] of [["10-ham-so-do-thi",5],["19-duong-tron",7]]){await page.goto(base+"kien-thuc/"+slug+"/");await page.locator('[data-thcs-cd-golden-start][data-r3-ready="1"]').waitFor({state:"attached"});assert.equal(await page.locator("[data-topic01-module-tab]").count(),groups);await checkDraftBoundary(slug)}
            assert.deepEqual(errors,[]);
            }finally{await ctx.close();await browser.close()}
           }
