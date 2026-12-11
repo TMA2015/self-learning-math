@@ -120,7 +120,6 @@ Không được đổi \(2x+3y=26\) thành \(x+y=26\). Đây là cách vận d�
 
 **Tìm công thức từ dữ kiện.** Nếu \(y\) tỉ lệ thuận với \(x\) và \(y=15\) khi \(x=3\), thì \(k=15:3=5\), nên \(y=5x\).
 
-<span id="trong-tam-2-ham-so"></span>
 
 > **ĐỊNH NGHĨA — Đại lượng tỉ lệ thuận**
 >
@@ -164,9 +163,6 @@ Mọi tỉ số \(y/x\) trong bảng đều bằng 4, nên công thức là \(y=
 
 <span id="311-phan-biet-ti-le-thuan-va-ti-le-nghich"></span>
 <span id="dang-10-bai-toan-nhieu-buoc"></span>
-<span id="trong-tam-1-bai-toan-thuc-te"></span>
-<span id="trong-tam-3-hinh-hoc-ong-dang"></span>
-<span id="trong-tam-4-mo-hinh-hoa"></span>
 <span id="loi-3-nham-ti-le-thuan-voi-ti-le-nghich"></span>
 <span id="loi-5-dung-quy-tac-tam-suat-may-moc"></span>
 <span id="loi-7-khong-kiem-tra-ket-qua-bang-truc-giac"></span>
@@ -220,7 +216,7 @@ Chọn tên dạng để xem cách giải và ví dụ trong mảng kiến thứ
 
 ## 6. Dạng bài thi vào lớp 10 { #6-dang-bai-thi-vao-lop-10 }
 
-### Trọng tâm 1 – Bài toán thực tế ⭐⭐⭐⭐⭐
+### Trọng tâm 1 – Bài toán thực tế ⭐⭐⭐⭐⭐ { #trong-tam-1-bai-toan-thuc-te }
 
 Tư duy tỉ lệ là công cụ thường dùng trong các bài:
 
@@ -231,7 +227,7 @@ Tư duy tỉ lệ là công cụ thường dùng trong các bài:
 - tăng giảm;
 - chi phí và sản lượng.
 
-### Trọng tâm 2 – Hàm số ⭐⭐⭐⭐⭐
+### Trọng tâm 2 – Hàm số ⭐⭐⭐⭐⭐ { #trong-tam-2-ham-so }
 
 Tỉ lệ thuận là nền trực tiếp của hàm số dạng:
 
@@ -241,10 +237,10 @@ y = ax
 
 và giúp học sinh chuyển từ bảng số liệu sang công thức.
 
-### Trọng tâm 3 – Hình học đồng dạng ⭐⭐⭐⭐
+### Trọng tâm 3 – Hình học đồng dạng ⭐⭐⭐⭐ { #trong-tam-3-hinh-hoc-ong-dang }
 
 Các bài tam giác đồng dạng và Thales sử dụng tỉ số các đoạn thẳng liên tục.
 
-### Trọng tâm 4 – Mô hình hóa ⭐⭐⭐⭐
+### Trọng tâm 4 – Mô hình hóa ⭐⭐⭐⭐ { #trong-tam-4-mo-hinh-hoa }
 
 Nhiều bài không cho sẵn công thức; học sinh phải nhận ra quan hệ tỉ lệ từ ngữ cảnh.
