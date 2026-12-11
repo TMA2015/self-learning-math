@@ -81,7 +81,7 @@ jobs:
           python-version: '3.12'
       - name: Build exact product and exercise pilot in isolation
         env:
-          PRODUCT_SHA: 299c4042af56a2eb27df08957456e00bff723bbb
+          PRODUCT_SHA: 803e6141d8284f8b55598cb32d883daf3e3280ac
         run: |
           set -euo pipefail
           test "$GITHUB_EVENT_NAME" = push
@@ -132,7 +132,7 @@ jobs:
            assert.equal(reference.button.minHeight,"42px");assert.equal(reference.button.fontSize,width<=760?"13px":"14px");
            for(const [slug,expected] of Object.entries(specs)){
             await go("kien-thuc/"+slug+"/");
-            await page.locator("[data-thcs-cd-golden-start][data-ready='1']").waitFor({state:"attached"});
+            await page.locator("[data-thcs-cd-golden-start][data-r3-ready='1']").waitFor({state:"attached"});
             await page.locator("[data-thcs-cd-applications='ready']").waitFor({state:"attached"});
             const root=page.locator("article.md-typeset"),nav=root.locator(".topic01-release-nav nav[aria-label='Điều hướng chuyên đề']");
             assert.equal(await nav.locator("a").count(),4);assert.deepEqual(await styles(nav,navProps),reference.nav);
@@ -140,7 +140,7 @@ jobs:
             if(width===1440){const ys=await nav.locator("a").evaluateAll(es=>es.map(e=>Math.round(e.getBoundingClientRect().top)));assert.equal(new Set(ys).size,1,"four buttons in one row")}
             assert.equal(await root.locator("[data-a25-topic-related]").count(),0);
             assert(!(await root.innerText()).includes("Tự kiểm tra mức độ sẵn sàng · Chuyên đề trước"));
-            const boxes=root.locator("[data-slm-r3-knowledge]");assert.equal(await boxes.count(),Object.values(expected).reduce((a,b)=>a+b,0));
+            const boxes=root.locator("[data-slm-r3-knowledge]");assert.deepEqual(errors,[],"pilot runtime");assert.equal(await boxes.count(),Object.values(expected).reduce((a,b)=>a+b,0),slug+" card count");
             for(const [kind,n] of Object.entries(expected))assert.equal(await root.locator('[data-slm-r3-knowledge="'+kind+'"]').count(),n);
             for(const [i,box] of (await boxes.all()).entries()){
              const ids=await box.evaluate(e=>[e.closest("[data-topic01-module-panel]")?.id,e.closest(".thpt-r4-knowledge-content-panel")?.id]);
