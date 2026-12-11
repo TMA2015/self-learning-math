@@ -1,765 +1,201 @@
-# Chuyên đề 03 – Tỉ lệ – Tỉ lệ thức – Đại lượng tỉ lệ
+# Chuyên đề 03 – Tỉ lệ – Tỉ lệ thức – Đại lượng tỉ lệ { #chuyen-e-03-ti-le-ti-le-thuc-ai-luong-ti-le }
 
+<span id="1-ban-o-kien-thuc"></span>
+<span id="2-muc-tieu-can-at"></span>
+<span id="3-kien-thuc-cot-loi"></span>
+<span id="4-kien-thuc-lien-quan"></span>
+<span id="5-cac-dang-bai-can-nam-vung"></span>
+<span id="6-dang-bai-thi-vao-lop-10"></span>
+<span id="7-loi-sai-thuong-gap"></span>
 
-> **Trạng thái:** Đã kiểm định nội dung học thuật; cấu trúc Roadmap chuẩn 11 mục.
+Khi mua nhiều gạo hơn, số tiền thay đổi thế nào? Khi nhiều người cùng làm một công việc, thời gian có nhất thiết giảm theo cùng tỉ lệ không? Tỉ số giúp so sánh; tỉ lệ thức và đại lượng tỉ lệ giúp tìm giá trị chưa biết trong các tình huống ấy.
+
+## 1. Tỉ số và phần trăm
+
+### 1.1. Tỉ số và tỉ số phần trăm
+
+<span id="31-ti-so"></span>
+<span id="310-ti-so-phan-tram"></span>
+<span id="dang-6-bai-toan-phan-tram"></span>
+<span id="loi-1-chua-oi-ve-cung-on-vi"></span>
+<span id="loi-6-nham-phan-tram-tang-va-gia-tri-moi"></span>
+
+> **ĐỊNH NGHĨA — Tỉ số của hai số**
 >
-> **Lớp trọng tâm:** 6–7
-> **Mạch kiến thức:** Số / Đại số
-> **Mức ưu tiên:** ⭐⭐⭐⭐
+> Tỉ số của \(a\) và \(b\), với \(b\ne0\), là thương \(\frac ab\), cũng viết là \(a:b\).
 
-> **Vai trò trong Roadmap:** cầu nối từ số học sang đại số và bài toán thực tế; là nền cho hàm số, mô hình hóa, phần trăm, chuyển động và các bài toán năng suất.
+Một lớp có 12 học sinh nam và 18 học sinh nữ. Tỉ số nam so với nữ là \(\frac{12}{18}=\frac23\), nhưng tỉ số nam so với cả lớp là \(\frac{12}{30}=\frac25\). Cần xác định đúng hai đại lượng đang so sánh.
+
+Khi so sánh hai đại lượng cùng loại, đổi về cùng đơn vị: \(2\,\text{m}:50\,\text{cm}=200:50=4\), không phải \(2:50\).
+
+> **CÔNG THỨC — Tỉ số phần trăm**
 >
-> **Phạm vi học:** kiến thức cốt lõi tập trung ở lớp 6–7; các ví dụ chuyển động, năng suất, đồng dạng và mô hình hóa được dùng để kết nối với những chuyên đề học sau.
+> Tỉ số phần trăm của \(A\) so với \(B\ne0\) là \(\frac AB\cdot100\%\).
 
-> **Học theo chặng:** [Mở 5 thẻ Core lớp 6–7 →](core/index.md). Kỹ năng đổi đơn vị trong thẻ lớp 6 là phần hỗ trợ/tiền đề, không tính vào Core Readiness.
+Ví dụ: 14 trong 40 học sinh tham gia câu lạc bộ chiếm \(14:40\cdot100\%=35\%\). Một số tăng từ 80 lên 92 thì tăng \(\frac{92-80}{80}\cdot100\%=15\%\), tức giá trị mới bằng 115% giá trị cũ.
 
----
+<div data-thcs-cd-application="RAT03MICRO_003">Vận dụng chưa tải.</div>
 
-## 🧭 1. Bản đồ kiến thức
+### 1.2. Tỉ lệ bản đồ
 
-![Infographic tổng quan Chuyên đề 03](../../assets/infographics/03/03-01-tong-quan.svg)
+<span id="39-ti-le-ban-o"></span>
+<span id="dang-7-ti-le-ban-o"></span>
 
-> **Xem nhanh:** infographic trên giúp xác định các nhánh chính và phân biệt sớm tỉ lệ thuận với tỉ lệ nghịch. Phần bên dưới giữ vai trò bản đồ chữ chi tiết để tra cứu.
+Tỉ lệ \(1:n\) của bản đồ nghĩa là một đơn vị độ dài trên bản đồ tương ứng với \(n\) đơn vị cùng loại ngoài thực tế.
 
-```text
-TỈ LỆ – TỈ LỆ THỨC – ĐẠI LƯỢNG TỈ LỆ
-│
-├── 1. Tỉ số
-│   ├── So sánh hai đại lượng
-│   ├── Tỉ số phần trăm
-│   └── Tỉ lệ bản đồ / thực tế
-│
-├── 2. Tỉ lệ thức
-│   ├── a/b = c/d
-│   ├── ad = bc
-│   ├── Tìm số chưa biết
-│   └── Dãy tỉ số bằng nhau
-│
-├── 3. Đại lượng tỉ lệ thuận
-│   ├── y = kx
-│   ├── Hệ số tỉ lệ
-│   └── Bảng giá trị
-│
-├── 4. Đại lượng tỉ lệ nghịch
-│   ├── xy = a
-│   ├── y = a/x
-│   └── Bảng giá trị
-│
-└── 5. Bài toán thực tế
-    ├── Năng suất
-    ├── Chuyển động
-    ├── Chia theo tỉ lệ
-    ├── Bản đồ – kích thước
-    └── Mô hình hóa
-```
+**Ví dụ.** Hai điểm cách nhau 6 cm trên bản đồ tỉ lệ \(1:50\,000\). Khoảng cách thực tế là \(6\cdot50\,000=300\,000\) cm, tức 3 km. Có thể xem thêm cách đổi đơn vị tại [CĐ02](../02-so-va-phep-tinh/index.md).
 
----
+## 2. Tỉ lệ thức
 
-## 🎯 2. Mục tiêu cần đạt
+### 2.1. Tỉ lệ thức và tính chất
 
-Sau khi hoàn thành chuyên đề, học sinh cần có thể:
+<span id="32-ti-le-thuc"></span>
+<span id="dang-1-lap-va-kiem-tra-ti-le-thuc"></span>
 
-- [ ] Hiểu tỉ số của hai số; khi dùng tỉ số để so sánh hai đại lượng cùng loại thì biết đưa về cùng đơn vị trước khi tính.
-- [ ] Lập và biến đổi đúng tỉ lệ thức.
-- [ ] Sử dụng tính chất `ad = bc` để tìm số chưa biết.
-- [ ] Vận dụng dãy tỉ số bằng nhau để giải bài toán chia theo tỉ lệ.
-- [ ] Nhận biết được đại lượng tỉ lệ thuận và tỉ lệ nghịch.
-- [ ] Xác định hệ số tỉ lệ từ bảng hoặc dữ kiện.
-- [ ] Lập công thức giữa hai đại lượng.
-- [ ] Giải được các bài toán thực tế bằng tỉ lệ và mô hình hóa đơn giản.
+> **ĐỊNH NGHĨA — Tỉ lệ thức**
+>
+> Tỉ lệ thức là đẳng thức của hai tỉ số \(\frac ab=\frac cd\), với \(b,d\ne0\).
 
----
+> **TÍNH CHẤT — Đẳng thức tích**
+>
+> Với \(b,d\ne0\), \(\frac ab=\frac cd\Leftrightarrow ad=bc\).
 
-## 📖 3. Kiến thức cốt lõi
+Nhân cả hai vế với \(bd\) cho ta đẳng thức tích; ngược lại, chia hai vế của \(ad=bc\) cho \(bd\) cho ta tỉ lệ thức ban đầu.
 
-![Infographic kiến thức cốt lõi Chuyên đề 03](../../assets/infographics/03/03-02-kien-thuc-cot-loi.svg)
+Ví dụ: \(\frac69=\frac{10}{15}\) vì \(6\cdot15=9\cdot10=90\). Khi các số \(a,b,c,d\) đều khác 0, từ \(ad=bc\) còn lập được các tỉ lệ thức \(\frac ac=\frac bd,\frac db=\frac ca,\frac dc=\frac ba\).
 
-> Dùng infographic này để ôn nhanh công thức và dấu hiệu nhận biết. Khi chưa hiểu bản chất, đọc tiếp từng mục 3.1–3.11 bên dưới.
+<div data-thcs-cd-application="RAT03MICRO_006">Vận dụng chưa tải.</div>
 
-### 3.1. Tỉ số
+### 2.2. Tìm số chưa biết
 
-Tỉ số của hai số `a` và `b` (`b ≠ 0`) là thương:
+<span id="33-tim-so-chua-biet-trong-ti-le-thuc"></span>
+<span id="dang-2-tim-so-chua-biet"></span>
+<span id="loi-2-nhan-cheo-sai-vi-tri"></span>
 
-```text
-a/b
-```
+**Ví dụ.** Tìm \(x\) biết \(\frac46=\frac{10}{x}\). Điều kiện \(x\ne0\). Nhân chéo được \(4x=60\), nên \(x=15\); nghiệm thỏa điều kiện và \(\frac46=\frac{10}{15}\).
 
-Ví dụ: lớp có 12 học sinh nam và 18 học sinh nữ.
+Nếu \(\frac x6=\frac59\), ta có \(9x=30\), suy ra \(x=\frac{10}3\). Không nhân hai tử hoặc hai mẫu với nhau thay cho tích chéo.
 
-Tỉ số số học sinh nam so với nữ là:
+<div data-thcs-cd-application="RAT03MICRO_005">Vận dụng chưa tải.</div>
 
-```text
-12/18 = 2/3
-```
+## 3. Dãy tỉ số bằng nhau
 
-Tỉ số nữ so với tổng số học sinh là:
+### 3.1. Tính chất và chia theo tỉ lệ
 
-```text
-18/30 = 3/5 = 60%
-```
+<span id="34-day-ti-so-bang-nhau"></span>
+<span id="dang-3-chia-mot-so-theo-ti-le"></span>
+<span id="loi-4-chia-theo-ti-le-nhung-quen-cong-tong-so-phan"></span>
 
-> Khi so sánh hai đại lượng có đơn vị, cần đưa về **cùng đơn vị** trước khi lập tỉ số.
+> **TÍNH CHẤT — Dãy tỉ số bằng nhau**
+>
+> Nếu \(\frac xa=\frac yb=\frac zc=k\), với \(a,b,c\ne0\), thì \(x=ak,y=bk,z=ck\).
+>
+> Khi \(a+b+c\ne0\), ta có \(\frac xa=\frac yb=\frac zc=\frac{x+y+z}{a+b+c}\). Tương tự, \(\frac xa=\frac yb=\frac{x-y}{a-b}\) nếu \(a-b\ne0\).
 
-Ví dụ:
+Cộng hoặc trừ tương ứng các tử và các mẫu; luôn kiểm tra mẫu mới. Công thức xuất phát từ việc thay \(x=ak,y=bk,z=ck\), không phải phép cộng hai phân số thông thường.
 
-```text
-2 m : 50 cm = 200 cm : 50 cm = 4
-```
+**Ví dụ.** Chia 180 thành ba phần tỉ lệ \(2:3:4\). Đặt ba phần là \(2k,3k,4k\). Tổng là \(9k=180\) nên \(k=20\); ba phần lần lượt là 40, 60, 80. Tổng đúng 180 và tỉ số đúng yêu cầu.
 
-không phải `2:50`.
+<div data-thcs-cd-application="RAT03MICRO_008">Vận dụng chưa tải.</div>
 
-### 3.2. Tỉ lệ thức
+### 3.2. Kết hợp với điều kiện có hệ số
 
-Tỉ lệ thức là đẳng thức của hai tỉ số:
+<span id="34a-day-ti-so-bang-nhau-khi-e-cho-tong-co-he-so-mo-rong"></span>
 
-```text
-a/b = c/d
-```
+Trong bài vận dụng, điều kiện đôi khi không phải tổng đơn giản. Nếu \(\frac xa=\frac yb=k\), thì \(mx+ny=(ma+nb)k\). Chỉ chia cho \(ma+nb\) khi biểu thức này khác 0.
 
-với `b ≠ 0`, `d ≠ 0`.
+**Ví dụ.** Cho \(\frac x2=\frac y3\) và \(2x+3y=26\). Đặt \(x=2k,y=3k\), thay vào điều kiện được \(13k=26\), nên \(k=2\), \(x=4,y=6\). Kiểm tra \(4/2=6/3=2\) và \(2\cdot4+3\cdot6=26\).
 
-Tính chất cơ bản:
+Không được đổi \(2x+3y=26\) thành \(x+y=26\). Đây là cách vận dụng phép thế, không cần học thêm một công thức riêng.
 
-```text
-a/b = c/d  ⇔  ad = bc
-```
+<div data-thcs-cd-application="RAT03MICRO_009">Vận dụng chưa tải.</div>
 
-Ví dụ:
+## 4. Tỉ lệ thuận và nghịch
 
-```text
-3/5 = 12/20
-```
+### 4.1. Đại lượng tỉ lệ thuận
 
-vì:
+<span id="35-ai-luong-ti-le-thuan"></span>
+<span id="36-tinh-chat-ti-le-thuan"></span>
+<span id="dang-4-ai-luong-ti-le-thuan"></span>
+<span id="dang-8-nhan-dang-tu-bang-so-lieu"></span>
+<span id="dang-9-tim-cong-thuc-lien-he"></span>
+<span id="trong-tam-2-ham-so"></span>
 
-```text
-3·20 = 5·12 = 60
-```
+> **ĐỊNH NGHĨA — Đại lượng tỉ lệ thuận**
+>
+> Nếu \(y=kx\) với hằng số \(k\ne0\), thì \(y\) tỉ lệ thuận với \(x\) theo hệ số \(k\).
 
-### 3.3. Tìm số chưa biết trong tỉ lệ thức
+> **TÍNH CHẤT — Tỉ số tương ứng**
+>
+> Với các giá trị \(x_1,x_2\ne0\), \(\frac{y_1}{x_1}=\frac{y_2}{x_2}=k\) và \(\frac{y_1}{y_2}=\frac{x_1}{x_2}\).
 
-Ví dụ:
+Nếu \(x=0\) thì \(y=0\), nhưng không viết \(y/x\). Khi một đại lượng tỉ lệ thuận với đại lượng kia, chiều ngược lại cũng tỉ lệ thuận, với hệ số \(1/k\).
 
-```text
-x/6 = 5/9
-```
+| \(x\) | 2 | 3 | 5 |
+|---|---:|---:|---:|
+| \(y\) | 8 | 12 | 20 |
 
-Suy ra:
+Mọi tỉ số \(y/x\) trong bảng đều bằng 4, nên công thức là \(y=4x\).
 
-```text
-9x = 30
-x = 10/3
-```
+**Ví dụ.** 3 m vải giá 240 000 đồng. Nếu giá mỗi mét không đổi, 1 m giá 80 000 đồng và 5 m giá 400 000 đồng.
 
-Quy tắc quan trọng: luôn kiểm tra mẫu khác 0 trước khi nhân chéo.
+<div data-thcs-cd-application="RAT03MICRO_011">Vận dụng chưa tải.</div>
 
-### 3.4. Dãy tỉ số bằng nhau
+### 4.2. Đại lượng tỉ lệ nghịch
 
-Với `a, b, c ≠ 0`, nếu:
+<span id="37-ai-luong-ti-le-nghich"></span>
+<span id="38-tinh-chat-ti-le-nghich"></span>
+<span id="dang-5-ai-luong-ti-le-nghich"></span>
 
-```text
-x/a = y/b = z/c = k
-```
+> **ĐỊNH NGHĨA — Đại lượng tỉ lệ nghịch**
+>
+> Nếu \(xy=a\) với hằng số \(a\ne0\), thì \(y\) tỉ lệ nghịch với \(x\) theo hệ số \(a\). Khi đó \(x,y\ne0\) và \(y=\frac ax\).
 
-thì:
+> **TÍNH CHẤT — Tích tương ứng**
+>
+> \(x_1y_1=x_2y_2=a\), và \(\frac{y_1}{y_2}=\frac{x_2}{x_1}\).
 
-```text
-x = ak
-y = bk
-z = ck
-```
+**Ví dụ.** 12 người làm xong một công việc trong 10 ngày. Nếu khối lượng công việc không đổi và mọi người có cùng năng suất không đổi, số người và thời gian tỉ lệ nghịch. Với 15 người, thời gian là \(120:15=8\) ngày.
 
-Và khi `a + b + c ≠ 0`:
+<div data-thcs-cd-application="RAT03MICRO_015">Vận dụng chưa tải.</div>
 
-```text
-x/a = y/b = z/c = (x+y+z)/(a+b+c)
-```
+### 4.3. Phân biệt và lập mô hình
 
-Ngoài công thức cộng, có thể dùng dạng hiệu khi mẫu mới khác `0`. Chẳng hạn nếu
-
-```text
-x/a = y/b = k
-```
-
-thì, với `a - b ≠ 0`:
-
-```text
-(x - y)/(a - b) = k
-```
-
-Điểm quan trọng là các phép cộng/trừ ở tử và mẫu phải được thực hiện **tương ứng** và mẫu mới không được bằng `0`.
-
-Ví dụ: chia 120 thành ba phần tỉ lệ `2:3:5`.
-
-Đặt:
-
-```text
-x/2 = y/3 = z/5 = k
-```
-
-Khi đó:
-
-```text
-x+y+z = 10k = 120
-k = 12
-```
-
-nên:
-
-```text
-x = 24, y = 36, z = 60
-```
-
-### 3.4A. Dãy tỉ số bằng nhau khi đề cho tổng có hệ số (mở rộng)
-
-Công thức dãy tỉ số ở mục 3.4 không chỉ dùng khi biết \(x+y\). Nếu
-
-\[
-\frac{x}{a}=\frac{y}{b}=k\quad (a,b\ne0),
-\]
-
-thì \(x=ak,\ y=bk\). Với các hệ số \(m,n\), ta có **\(mx+ny=(ma+nb)k\)**. Nếu \(ma+nb\ne0\), có thể tìm \(k\) từ biểu thức ghép hệ số đó.
-
-**Ví dụ từng bước:** Cho \(x/2=y/3\) và \(2x+3y=26\). Tìm \(x,y\).
-
-1. Đặt \(x/2=y/3=k\), suy ra \(x=2k\), \(y=3k\).
-2. Thay vào điều kiện còn lại: \(2(2k)+3(3k)=26\), tức \(13k=26\).
-3. Suy ra \(k=2\), nên **\(x=4,\ y=6\)**.
-4. Kiểm tra: \(4/2=6/3=2\) và \(2\cdot4+3\cdot6=26\).
-
-**Vì sao phải giữ hệ số?** Điều kiện \(2x+3y=26\) **không phải** \(x+y=26\). Không được tự đổi một tổng có hệ số thành tổng không có hệ số rồi dùng công thức dãy tỉ số.
-
-> Đây là một cách **vận dụng đại số từ kiến thức tỉ lệ thức**, không cần ghi nhớ một quy tắc mới. Nếu hệ số trước \(k\) bằng 0, phải xét lại điều kiện thay vì chia cho 0.
-
-### 3.5. Đại lượng tỉ lệ thuận
-
-Hai đại lượng `x` và `y` tỉ lệ thuận nếu:
-
-```text
-y = kx
-```
-
-với `k ≠ 0` là hệ số tỉ lệ.
-
-Khi `x` tăng gấp `m` lần thì `y` cũng tăng gấp `m` lần.
-
-Ví dụ: giá 1 kg táo là 40 000 đồng.
-
-```text
-Tiền = 40000 · khối lượng
-```
-
-Khối lượng tăng gấp đôi thì số tiền cũng tăng gấp đôi.
-
-### 3.6. Tính chất tỉ lệ thuận
-
-Nếu `y = kx`, thì với các cặp giá trị tương ứng có `x1 ≠ 0`, `x2 ≠ 0`:
-
-```text
-y1/x1 = y2/x2 = k
-```
-
-và khi các tỉ số có nghĩa:
-
-```text
-y1/y2 = x1/x2
-```
-
-Trường hợp `x = 0` vẫn thuộc quan hệ `y = kx` và khi đó `y = 0`; chỉ là không được viết tỉ số `y/x` vì mẫu bằng `0`.
-
-Ví dụ:
-
-```text
-x:  2   3   5
-y:  8  12  20
-```
-
-Ta có:
-
-```text
-y/x = 4
-```
-
-nên `y = 4x`.
-
-### 3.7. Đại lượng tỉ lệ nghịch
-
-Hai đại lượng `x` và `y` tỉ lệ nghịch nếu:
-
-```text
-xy = a
-```
-
-với `a ≠ 0`. Khi `x ≠ 0`, có thể viết tương đương:
-
-```text
-y = a/x
-```
-
-Khi `x` tăng gấp `m` lần thì `y` giảm `m` lần.
-
-> **Kiểm tra mô hình:** không phải cứ một đại lượng tăng còn đại lượng kia giảm thì chúng tỉ lệ nghịch. Muốn kết luận tỉ lệ nghịch, tích `xy` phải giữ nguyên bằng một hằng số khác `0` trên các cặp giá trị đang xét.
-
-Ví dụ: cùng một quãng đường, vận tốc và thời gian tỉ lệ nghịch:
-
-```text
-s = vt
-```
-
-Nếu `s` cố định:
-
-```text
-v·t = s
-```
-
-### 3.8. Tính chất tỉ lệ nghịch
-
-Nếu `x` và `y` tỉ lệ nghịch:
-
-```text
-x1y1 = x2y2 = a
-```
-
-và:
-
-```text
-y1/y2 = x2/x1
-```
-
-Ví dụ: một công việc cần 12 người làm trong 10 ngày, năng suất mỗi người như nhau.
-
-Nếu có 15 người thì:
-
-```text
-12·10 = 15·t
-```
-
-suy ra:
-
-```text
-t = 8 ngày
-```
-
-### 3.9. Tỉ lệ bản đồ
-
-Tỉ lệ `1:n` nghĩa là 1 đơn vị độ dài trên bản đồ ứng với `n` đơn vị cùng loại ngoài thực tế.
-
-Ví dụ: bản đồ tỉ lệ `1:100000`.
-
-1 cm trên bản đồ ứng với:
-
-```text
-100000 cm = 1 km
-```
-
-### 3.10. Tỉ số phần trăm
-
-Tỉ số phần trăm của `A` so với `B` (`B ≠ 0`) là:
-
-```text
-A/B · 100%
-```
-
-Ví dụ: 18 học sinh đạt loại tốt trong 30 học sinh:
-
-```text
-18/30 · 100% = 60%
-```
-
-### 3.11. Phân biệt tỉ lệ thuận và tỉ lệ nghịch
+<span id="311-phan-biet-ti-le-thuan-va-ti-le-nghich"></span>
+<span id="dang-10-bai-toan-nhieu-buoc"></span>
+<span id="trong-tam-1-bai-toan-thuc-te"></span>
+<span id="trong-tam-3-hinh-hoc-ong-dang"></span>
+<span id="trong-tam-4-mo-hinh-hoa"></span>
+<span id="loi-3-nham-ti-le-thuan-voi-ti-le-nghich"></span>
+<span id="loi-5-dung-quy-tac-tam-suat-may-moc"></span>
+<span id="loi-7-khong-kiem-tra-ket-qua-bang-truc-giac"></span>
 
 ![So sánh trực quan tỉ lệ thuận y = 2x và tỉ lệ nghịch xy = 8](../../assets/infographics/03/03-04-ti-le-thuan-nghich.svg)
 
-> Nhìn nhanh: nếu `x` gấp đôi mà `y` cũng gấp đôi thì nghĩ đến **tỉ lệ thuận**; nếu `x` gấp đôi mà `y` còn một nửa thì nghĩ đến **tỉ lệ nghịch**. Sau đó vẫn phải kiểm tra đại lượng bất biến: `y/x` hoặc `xy`.
-
-| Dấu hiệu | Tỉ lệ thuận | Tỉ lệ nghịch |
+| | Tỉ lệ thuận | Tỉ lệ nghịch |
 |---|---|---|
-| Công thức | `y = kx` | `xy = a` |
-| Khi `x` gấp đôi | `y` gấp đôi | `y` còn một nửa |
-| Đại lượng bất biến | `y/x` | `xy` |
-| Ví dụ | tiền và số lượng | vận tốc và thời gian khi quãng đường cố định |
-
----
-
-## 🔗 4. Kiến thức liên quan
-
-- [02. Số và phép tính](../02-so-va-phep-tinh/index.md)
-- [04. Biểu thức và biến đổi đại số](../04-bieu-thuc-dai-so/index.md)
-- [10. Hàm số và đồ thị](../10-ham-so-do-thi/index.md)
-- [24. Bài toán thực tế và mô hình hóa](../24-bai-toan-thuc-te/index.md)
-
-Tư duy tỉ lệ cũng xuất hiện trong:
-
-- chuyển động;
-- năng suất;
-- phần trăm;
-- hình học đồng dạng;
-- xác suất và thống kê;
-- biểu đồ và dữ liệu.
-
----
-
-## 🧩 5. Các dạng bài cần nắm vững
-
-![Infographic dạng bài trọng tâm Chuyên đề 03](../../assets/infographics/03/03-03-dang-bai-trong-tam.svg)
-
-> Trước khi tính, hãy xác định bài thuộc **tỉ lệ thức**, **chia theo tỉ lệ**, **tỉ lệ thuận** hay **tỉ lệ nghịch**. Nhận đúng mô hình thường quan trọng hơn thao tác tính toán.
-
-### Dạng 1 – Lập và kiểm tra tỉ lệ thức
-
-Ví dụ: kiểm tra `6/9 = 10/15`.
-
-```text
-6·15 = 90
-9·10 = 90
-```
-
-nên tỉ lệ thức đúng.
-
-### Dạng 2 – Tìm số chưa biết
-
-Ví dụ:
-
-```text
-4/x = 6/15
-```
-
-Suy ra:
-
-```text
-6x = 60
-x = 10
-```
-
-### Dạng 3 – Chia một số theo tỉ lệ
-
-Ví dụ: chia 180 theo tỉ lệ `2:3:4`.
-
-Tổng phần:
-
-```text
-2 + 3 + 4 = 9
-```
-
-Mỗi phần:
-
-```text
-180:9 = 20
-```
-
-Ba số là:
-
-```text
-40, 60, 80
-```
-
-### Dạng 4 – Đại lượng tỉ lệ thuận
-
-Ví dụ: 3 m vải giá 240 000 đồng. Hỏi 5 m cùng loại giá bao nhiêu?
-
-Giá 1 m:
-
-```text
-240000:3 = 80000
-```
-
-5 m:
-
-```text
-80000·5 = 400000 đồng
-```
-
-### Dạng 5 – Đại lượng tỉ lệ nghịch
-
-> Chỉ mô hình hóa tỉ lệ nghịch khi **khối lượng công việc không đổi** và các máy có **cùng năng suất**.
-
-Ví dụ: 6 máy làm xong cùng một công việc trong 15 giờ. Nếu 10 máy cùng năng suất thì cần bao lâu?
-
-```text
-6·15 = 10·t
-```
-
-suy ra:
-
-```text
-t = 9 giờ
-```
-
-### Dạng 6 – Bài toán phần trăm
-
-Ví dụ: lớp có 40 học sinh, 14 học sinh tham gia câu lạc bộ.
-
-Tỉ lệ:
-
-```text
-14/40·100% = 35%
-```
-
-### Dạng 7 – Tỉ lệ bản đồ
-
-Bản đồ tỉ lệ `1:50000`, hai điểm cách nhau 6 cm.
-
-Khoảng cách thực tế:
-
-```text
-6·50000 = 300000 cm = 3 km
-```
-
-### Dạng 8 – Nhận dạng từ bảng số liệu
-
-Cho:
-
-```text
-x: 1   2   4   5
-y: 6  12  24  30
-```
-
-Vì `y/x = 6` không đổi nên `y` tỉ lệ thuận với `x` theo hệ số 6.
-
-### Dạng 9 – Tìm công thức liên hệ
-
-Nếu `y` tỉ lệ thuận với `x` và `y = 15` khi `x = 3`:
-
-```text
-15 = 3k
-k = 5
-```
-
-nên:
-
-```text
-y = 5x
-```
-
-### Dạng 10 – Bài toán nhiều bước
-
-Ví dụ: một ô tô đi 180 km trong 3 giờ với vận tốc không đổi. Nếu tăng vận tốc 20% thì thời gian đi cùng quãng đường bằng bao nhiêu?
-
-Vận tốc ban đầu:
-
-```text
-180:3 = 60 km/h
-```
-
-Vận tốc mới:
-
-```text
-60·1,2 = 72 km/h
-```
-
-Thời gian mới:
-
-```text
-180:72 = 2,5 giờ
-```
-
----
-
-## 🚀 6. Dạng bài thi vào lớp 10
-
-### Trọng tâm 1 – Bài toán thực tế ⭐⭐⭐⭐⭐
-
-Tư duy tỉ lệ là công cụ thường dùng trong các bài:
-
-- chuyển động;
-- năng suất;
-- phần trăm;
-- pha trộn;
-- tăng giảm;
-- chi phí và sản lượng.
-
-### Trọng tâm 2 – Hàm số ⭐⭐⭐⭐⭐
-
-Tỉ lệ thuận là nền trực tiếp của hàm số dạng:
-
-```text
-y = ax
-```
-
-và giúp học sinh chuyển từ bảng số liệu sang công thức.
-
-### Trọng tâm 3 – Hình học đồng dạng ⭐⭐⭐⭐
-
-Các bài tam giác đồng dạng và Thales sử dụng tỉ số các đoạn thẳng liên tục.
-
-### Trọng tâm 4 – Mô hình hóa ⭐⭐⭐⭐
-
-Nhiều bài không cho sẵn công thức; học sinh phải nhận ra quan hệ tỉ lệ từ ngữ cảnh.
-
----
-
-## ⚠️ 7. Lỗi sai thường gặp
-
-### ❌ Lỗi 1: Chưa đổi về cùng đơn vị
-
-Sai:
-
-```text
-2 m : 50 cm = 2/50
-```
-
-Đúng:
-
-```text
-200 cm : 50 cm = 4
-```
-
-### ❌ Lỗi 2: Nhân chéo sai vị trí
-
-Từ:
-
-```text
-a/b = c/d
-```
-
-phải suy ra:
-
-```text
-ad = bc
-```
-
-### ❌ Lỗi 3: Nhầm tỉ lệ thuận với tỉ lệ nghịch
-
-Nếu số người tăng mà thời gian hoàn thành cùng một công việc giảm, đó thường là tỉ lệ nghịch, không phải tỉ lệ thuận.
-
-### ❌ Lỗi 4: Chia theo tỉ lệ nhưng quên cộng tổng số phần
-
-Chia 120 theo `2:3:5` không phải lấy `120:2`, `120:3`, `120:5`.
-
-Phải dùng tổng:
-
-```text
-2+3+5 = 10
-```
-
-### ❌ Lỗi 5: Dùng quy tắc tam suất máy móc
-
-Trước khi nhân chéo cần xác định quan hệ là thuận hay nghịch.
-
-### ❌ Lỗi 6: Nhầm phần trăm tăng và giá trị mới
-
-Tăng 15% không có nghĩa giá trị mới bằng 15% giá trị cũ.
-
-Giá trị mới bằng:
-
-```text
-115% giá trị cũ
-```
-
-### ❌ Lỗi 7: Không kiểm tra kết quả bằng trực giác
-
-Nếu số công nhân tăng mà kết quả lại cho thời gian tăng trong một bài cùng khối lượng công việc, cần kiểm tra lại mô hình.
-
----
-
-## 📝 8. Luyện tập
-
-👉 [Mở Practice Room](bai-tap.md) để luyện tương tác, tự luận và theo dõi kỹ năng.
-
-
-### Mức 1 – Nhận biết
-
-1. Rút gọn tỉ số `18:24`.
-2. Kiểm tra `4/7 = 12/21` có phải tỉ lệ thức không.
-3. Tìm `x`: `x/8 = 3/4`.
-4. Cho `y = 5x`. Tính `y` khi `x = 7`.
-5. Cho `xy = 36`. Tính `y` khi `x = 9`.
-
-### Mức 2 – Thông hiểu
-
-1. Chia 150 theo tỉ lệ `2:3`.
-2. Ba số tỉ lệ `2:3:5` và có tổng 200. Tìm ba số.
-3. 4 kg gạo giá 96 000 đồng. Tính giá 7 kg cùng loại.
-4. 8 người làm xong một việc trong 12 ngày. Tính thời gian nếu có 6 người, giả sử năng suất như nhau.
-5. Bản đồ tỉ lệ `1:200000`, hai điểm cách nhau 3,5 cm. Tính khoảng cách thực tế.
-
-### Mức 3 – Vận dụng
-
-1. Một xe đi 240 km trong 4 giờ. Nếu vận tốc tăng 25%, tính thời gian đi cùng quãng đường.
-2. 12 máy sản xuất 3600 sản phẩm trong 5 giờ. Với cùng năng suất, 15 máy trong 8 giờ sản xuất bao nhiêu sản phẩm?
-3. Một số tăng từ 80 lên 92. Tính tỉ lệ phần trăm tăng.
-4. Tìm `x, y` biết `x:y = 3:5` và `2x + y = 88`.
-5. Cho `y` tỉ lệ nghịch với `x`. Biết `x = 4` thì `y = 15`. Tính `y` khi `x = 10`.
-
-### Mức 4 – Nâng cao / tổng hợp
-
-1. Ba đội có số công nhân tỉ lệ `2:3:4`. Tổng số công nhân là 108. Sau khi chuyển 6 người từ đội 3 sang đội 1, tính tỉ lệ mới.
-2. Một công việc theo kế hoạch cần 18 người làm 20 ngày. Sau 5 ngày, bổ sung thêm 6 người có cùng năng suất. Hỏi công việc hoàn thành sau tổng cộng bao nhiêu ngày?
-3. Một cửa hàng tăng giá 10% rồi giảm giá 10%. So sánh giá cuối với giá ban đầu.
-4. Hai đại lượng `x, y` tỉ lệ thuận. Khi `x` tăng 20% thì `y` thay đổi thế nào? Nếu chúng tỉ lệ nghịch thì sao?
-5. Từ một bảng số liệu, xác định đại lượng là tỉ lệ thuận, tỉ lệ nghịch hay không thuộc hai loại trên và giải thích.
-
----
-
-## ✅ 9. Tự kiểm tra
-
-👉 [Mở Core Readiness Check](tu-kiem-tra.md) để làm bài đánh giá độc lập sau khi đã học các phần liên quan.
-
-
-### Mini quiz ôn tập (không tính Readiness)
-
-1. `12:18` rút gọn thành tỉ số nào?
-2. Nếu `x/6 = 4/9`, tính `x`.
-3. Chia 100 theo tỉ lệ `2:3`, phần lớn hơn bằng bao nhiêu?
-4. Nếu `y = 4x`, `x = 6` thì `y = ?`
-5. Nếu `xy = 30`, `x = 5` thì `y = ?`
-6. 5 kg hàng giá 150 000 đồng, 8 kg giá bao nhiêu nếu giá/kg không đổi?
-7. 10 người làm việc trong 6 ngày; 12 người cùng năng suất cần bao nhiêu ngày?
-8. 15 trên 60 bằng bao nhiêu phần trăm?
-9. Bản đồ `1:100000`, 2 cm ứng với bao nhiêu km?
-10. Khi `x` tăng gấp đôi và `y` giảm một nửa, quan hệ thường là tỉ lệ gì?
-
-### Đáp án
-
-1. `2:3`
-2. `8/3`
-3. `60`
-4. `24`
-5. `6`
-6. `240 000 đồng`
-7. `5 ngày`
-8. `25%`
-9. `2 km`
-10. Tỉ lệ nghịch
-
-### Tự đánh giá
-
-- **9–10 câu đúng:** nắm chắc tư duy tỉ lệ.
-- **7–8 câu đúng:** đạt yêu cầu, nên luyện thêm bài thực tế.
-- **5–6 câu đúng:** cần phân biệt lại tỉ lệ thuận và nghịch.
-- **Dưới 5 câu:** nên ôn lại kiến thức cốt lõi trước khi học hàm số và mô hình hóa.
-
----
-
-## 🔄 10. Liên kết Roadmap
-
-```text
-02. SỐ VÀ PHÉP TÍNH
-          ↓
-03. TỈ LỆ – TỈ LỆ THỨC
-     ┌────┼───────────┐
-     ↓    ↓           ↓
-    04    10          24
- Biểu thức Hàm số  Bài toán thực tế
-```
-
-- **← Trước:** [02. Số và phép tính](../02-so-va-phep-tinh/index.md)
-- **→ Đại số:** [04. Biểu thức và biến đổi đại số](../04-bieu-thuc-dai-so/index.md)
-- **→ Hàm số:** [10. Hàm số và đồ thị](../10-ham-so-do-thi/index.md)
-- **→ Ứng dụng:** [24. Bài toán thực tế và mô hình hóa](../24-bai-toan-thuc-te/index.md)
-
-Xem toàn bộ hệ thống tại [Blueprint 25 chuyên đề](../../roadmap/blueprint-25-chuyen-de.md).
-
----
-
-## 🏁 11. Điều kiện hoàn thành
-
-Chuyên đề được xem là hoàn thành khi học sinh:
-
-- [ ] Lập và biến đổi đúng tỉ lệ thức.
-- [ ] Tìm được số chưa biết bằng tính chất nhân chéo.
-- [ ] Giải được bài chia theo tỉ lệ và dãy tỉ số bằng nhau.
-- [ ] Phân biệt chắc tỉ lệ thuận và tỉ lệ nghịch.
-- [ ] Lập được công thức liên hệ giữa hai đại lượng từ dữ kiện.
-- [ ] Giải được bài thực tế về giá tiền, chuyển động, năng suất và bản đồ.
-- [ ] Đạt ít nhất **8/10** ở phần tự kiểm tra.
+| Công thức | \(y=kx\) | \(xy=a\) |
+| Khi \(x\) gấp đôi | \(y\) gấp đôi | \(y\) còn một nửa |
+| Đại lượng bất biến | \(y/x\), khi \(x\ne0\) | \(xy\) |
+
+Hai đại lượng cùng tăng chưa chắc tỉ lệ thuận; một tăng một giảm chưa chắc tỉ lệ nghịch. Cần xác định đại lượng bất biến và điều kiện của tình huống. Ví dụ, cước xe gồm phí cố định và phí theo quãng đường không tỉ lệ thuận với quãng đường.
+
+**Ví dụ.** Một ô tô đi 180 km trong 3 giờ với vận tốc không đổi. Vận tốc ban đầu \(60\) km/h. Nếu tăng vận tốc 20%, vận tốc mới \(72\) km/h; thời gian đi cùng quãng đường là \(180:72=2{,}5\) giờ. Kết quả nhỏ hơn 3 giờ, phù hợp với quan hệ nghịch.
+
+<div data-thcs-cd-application="RAT03MICRO_019">Vận dụng chưa tải.</div>
+
+**Ôn lại:**
+
+<span id="8-luyen-tap"></span>
+<span id="muc-1-nhan-biet"></span>
+<span id="muc-2-thong-hieu"></span>
+<span id="muc-3-van-dung"></span>
+<span id="muc-4-nang-cao-tong-hop"></span>
+<span id="9-tu-kiem-tra"></span>
+<span id="mini-quiz-on-tap-khong-tinh-readiness"></span>
+<span id="ap-an"></span>
+<span id="tu-anh-gia"></span>
+<span id="10-lien-ket-roadmap"></span>
+<span id="11-ieu-kien-hoan-thanh"></span>
+
+[Luyện tập](bai-tap.md) · [Tự kiểm tra](tu-kiem-tra.md). Tư duy tỉ lệ còn dùng trong [CĐ10 – Hàm số](../10-ham-so-do-thi/index.md), [CĐ17 – Đồng dạng](../17-thales-dong-dang/index.md) và [CĐ24 – Mô hình hóa](../24-bai-toan-thuc-te/index.md).
