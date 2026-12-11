@@ -182,7 +182,7 @@ def _with_bullets(block, plan, topic):
     return before.rstrip() + "\n\n" + "\n".join(lines) + "\n\n" + after.lstrip()
 
 
-def augment_exam_links(markdown, topic):
+def augment_exam_links(markdown, topic, *, end_of_document=False):
     """Return only a §6 annotated view; reject changed/missing row counts."""
     if topic == "CT10":  # R4 already has six true, verified Entrance10 actions and four honest pending rows.
         return markdown
@@ -192,12 +192,13 @@ def augment_exam_links(markdown, topic):
     if not a:
         raise ValueError("R20 §6 heading missing: " + topic)
     b = _HEAD7.search(markdown, a.end())
-    if not b:
+    if not b and not end_of_document:
         raise ValueError("R20 §7 boundary missing: " + topic)
-    block = markdown[a.start():b.start()]
+    end = b.start() if b else len(markdown)
+    block = markdown[a.start():end]
     kind, plan = PLANS[topic]
     transform = {"table": _with_table, "h3": _with_h3, "list": _with_bullets}[kind]
     changed = transform(block, plan, topic)
     if changed == block:
         raise ValueError("R20 §6 annotation had no effect: " + topic)
-    return markdown[:a.start()] + changed + markdown[b.start():]
+    return markdown[:a.start()] + changed + markdown[end:]
