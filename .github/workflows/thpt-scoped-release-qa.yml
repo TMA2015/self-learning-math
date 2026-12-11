@@ -81,7 +81,7 @@ jobs:
           python-version: '3.12'
       - name: Build exact product and exercise pilot in isolation
         env:
-          PRODUCT_SHA: 54e80fb5ac95981d289d22d1a4481b2933438826
+          PRODUCT_SHA: de09781581782d67f39353a8419288003e8f2676
         run: |
           set -euo pipefail
           test "$GITHUB_EVENT_NAME" = push
