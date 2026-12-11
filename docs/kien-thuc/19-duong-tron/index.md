@@ -8,8 +8,6 @@
 <span id="2-muc-tieu-can-at"></span>
 <span id="3-kien-thuc-cot-loi"></span>
 <span id="4-kien-thuc-lien-quan"></span>
-<span id="5-cac-dang-bai-can-nam-vung"></span>
-<span id="6-dang-bai-thi-vao-lop-10"></span>
 <span id="7-loi-sai-thuong-gap"></span>
 
 Từ một đường tròn, ta có thể suy ra quan hệ giữa dây, cung, góc và tiếp tuyến. Khi giải hình, nhận dạng cấu hình trước rồi chọn định lý, không suy dữ kiện từ hình vẽ. Các phần cuối kết nối những công cụ nâng cao.
@@ -313,3 +311,32 @@ Từ điểm P ngoài đường tròn, kẻ tiếp tuyến PT và cát tuyến q
 **Ôn lại:** [Tam giác](../14-tam-giac/index.md) · [Thalès và đồng dạng](../17-thales-dong-dang/index.md) · [Hệ thức lượng](../18-he-thuc-luong/index.md) · [Hình học tổng hợp](../20-hinh-hoc-tong-hop/index.md) · [Tổng hợp ôn thi vào 10](../25-tong-hop-on-thi-10/index.md).
 
 [Luyện tập](bai-tap.md) · [Tự kiểm tra mức độ sẵn sàng](tu-kiem-tra.md) · [Chuyên đề trước](../18-he-thuc-luong/index.md) · [Chuyên đề sau](../20-hinh-hoc-tong-hop/index.md).
+
+## Các dạng bài cần nắm vững { #5-cac-dang-bai-can-nam-vung }
+
+Chọn tên dạng để xem cách giải và ví dụ trong mảng kiến thức tương ứng.
+
+| Dạng bài | Cách nhận dạng và giải |
+|---|---|
+| [Dạng 1. Tính góc trong đường tròn](#dang-1-tinh-goc-trong-uong-tron) | Xác định cung bị chắn; dùng góc ở tâm, nội tiếp và góc cùng chắn cung. |
+| [Dạng 2. Chứng minh tiếp tuyến](#dang-2-chung-minh-tiep-tuyen) | Chứng minh bán kính vuông góc đường thẳng tại điểm thuộc đường tròn. |
+| [Dạng 3. Hai tiếp tuyến từ một điểm ngoài](#dang-3-hai-tiep-tuyen-tu-mot-iem-ngoai) | Dùng PA=PB và khai thác tam giác cân hoặc đối xứng. |
+| [Dạng 4. Chứng minh tứ giác nội tiếp](#dang-4-chung-minh-tu-giac-noi-tiep) | Dùng tổng hai góc đối 180°, hoặc dấu hiệu góc cùng nhìn đoạn thẳng với đúng điều kiện vị trí. |
+| [Dạng 5. Tính độ dài bằng hai dây cắt nhau](#dang-5-tinh-o-dai-bang-hai-day-cat-nhau) | Kiểm hai dây cắt trong đường tròn rồi dùng tích hai đoạn trên mỗi dây. |
+| [Dạng 6. Tính độ dài bằng tiếp tuyến – cát tuyến](#dang-6-tinh-o-dai-bang-tiep-tuyen-cat-tuyen) | Kiểm điểm ngoài, tiếp điểm, thứ tự hai giao điểm rồi dùng hệ thức tiếp tuyến–cát tuyến. |
+| [Dạng 7. Độ dài cung, diện tích quạt tròn và vành khuyên](#dang-7-o-dai-cung-dien-tich-quat-tron-va-vanh-khuyen) | Xác định bán kính, góc/cung; dùng công thức độ dài, diện tích và hiệu hai diện tích. |
+| [Dạng 8. Bài tổng hợp đường tròn](#dang-8-bai-tong-hop-uong-tron) | Kết hợp tiếp tuyến, nội tiếp, đồng dạng, hệ thức tích, lượng giác và đo lường khi phù hợp. |
+
+## 6. Dạng bài thi vào lớp 10 { #6-dang-bai-thi-vao-lop-10 }
+
+Trong Roadmap ôn thi vào lớp 10, đây là chuyên đề có mức ưu tiên rất cao.
+
+Các kỹ năng cần chắc:
+1. Chứng minh tứ giác nội tiếp.
+2. Chứng minh tiếp tuyến.
+3. Chứng minh hai tam giác đồng dạng trong cấu hình đường tròn.
+4. Chứng minh hệ thức tích đoạn thẳng.
+5. Tính góc, độ dài hoặc bán kính.
+6. Kết hợp nhiều bước để giải bài hình tổng hợp.
+
+Mức ưu tiên ôn thi: **⭐⭐⭐⭐⭐**.
