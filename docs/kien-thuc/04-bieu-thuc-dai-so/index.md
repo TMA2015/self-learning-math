@@ -1,311 +1,225 @@
-# Chuyên đề 04 – Biểu thức và biến đổi đại số
+# Chuyên đề 04 – Biểu thức và biến đổi đại số { #chuyen-e-04-bieu-thuc-va-bien-oi-ai-so }
 
+<span id="1-ban-o-kien-thuc"></span>
+<span id="2-muc-tieu-can-at"></span>
+<span id="3-kien-thuc-cot-loi"></span>
+<span id="7-loi-sai-thuong-gap"></span>
 
-> **Trạng thái:** Đã kiểm định nội dung học thuật; cấu trúc Roadmap chuẩn 11 mục.
+Từ công thức tính tiền, diện tích đến bài toán có ẩn, ta dùng chữ để biểu diễn các số và mối quan hệ giữa chúng. Khi thu gọn hoặc khai triển một biểu thức, ta thay cách viết chứ không tùy ý thay giá trị. Chuyên đề nối đại số một biến lớp 7 với đa thức nhiều biến lớp 8, tạo nền cho hằng đẳng thức, phân thức và phương trình.
+
+## 1. Biểu thức và giá trị
+
+### 1.1. Dùng chữ để lập biểu thức
+
+Một quyển vở giá 8 nghìn đồng, một chiếc bút giá 5 nghìn đồng. Mua \(x\) quyển vở và \(y\) chiếc bút hết \(8x+5y\) nghìn đồng, với \(x,y\) là số nguyên không âm. Chữ \(x,y\) là biến; 8 và 5 là những số đã biết. Biểu thức đại số gồm các số, biến và phép toán.
+
+Phải viết đúng quan hệ: nửa tổng hai số là \(\frac{a+b}{2}\), không phải \(a+\frac b2\). Hai số nguyên liên tiếp có thể viết \(n,n+1\). Với hình chữ nhật rộng \(x>0\) cm, dài \(x+4\) cm, chu vi là \(2[x+(x+4)]\) cm, diện tích là \(x(x+4)\) cm².
+
+### 1.2. Tính giá trị và điều kiện thay số
+
+<span id="34-ieu-kien-xac-inh-va-gia-tri-bieu-thuc"></span>
+<span id="vi-du-3-tinh-gia-tri"></span>
+<span id="loi-4-quen-ieu-kien-xac-inh"></span>
+<span id="loi-5-thay-so-qua-som"></span>
+
+> **QUY TẮC — Tính giá trị của biểu thức**
 >
-> **Lớp trọng tâm:** 7–8
-> **Mạch kiến thức:** Đại số
-> **Mức ưu tiên:** ⭐⭐⭐⭐⭐
+> Thay biến bằng số đã cho, đặt số âm trong ngoặc, rồi thực hiện phép tính đúng thứ tự. Nếu biểu thức có mẫu chứa biến, chỉ thay giá trị làm mẫu khác 0.
 
-> **Vai trò trong Roadmap:** nền tảng trực tiếp cho Chuyên đề 05 → 06 → 07 → 08.
+Ví dụ \(P=x^2-3x+2\), tại \(x=2\) ta có \(P=4-6+2=0\). Với \(A=3x^2-2x\), tại \(x=-2\) được \(A=3(-2)^2-2(-2)=16\).
+
+Với \(B=\frac{x+1}{x-2}\), điều kiện xác định là \(x\ne2\). Nếu biểu thức dài, thu gọn hợp lệ trước khi thay số giúp giảm sai sót, nhưng không được bỏ điều kiện ban đầu.
+
+## 2. Đa thức một biến
+
+### 2.1. Đơn thức một biến
+
+> **ĐỊNH NGHĨA — Đơn thức một biến**
 >
-> **Mục tiêu:** học sinh không chỉ biết thực hiện phép biến đổi mà phải hiểu **vì sao biến đổi được**, biết điều kiện xác định và biết chọn phương pháp phù hợp.
+> Đơn thức một biến có dạng \(ax^n\), với \(a\) là số thực, \(n\) là số nguyên không âm. Khi \(a\ne0\), hệ số là \(a\), bậc là \(n\). Đơn thức 0 không có bậc.
 
----
+Chẳng hạn \(-5x^3\) có hệ số \(-5\), bậc 3; số 7 có bậc 0. Biểu thức \(\frac1x\) không phải đơn thức vì biến ở mẫu.
 
-## 🧭 1. Bản đồ kiến thức
+Nhân đơn thức bằng cách nhân hệ số, cộng số mũ của cùng biến: \((-2x^2)(3x^4)=-6x^6\). Cộng hoặc trừ các đơn thức cùng bậc: \(5x^3-8x^3=-3x^3\). Không thể gộp \(2x^2+3x\) thành một đơn thức.
 
-### Infographic 1 – Tổng quan chuyên đề
+### 2.2. Đa thức, thu gọn và bậc
 
-![Infographic tổng quan Chuyên đề 04 – Biểu thức đại số](../../assets/infographics/04/04-01-tong-quan.svg)
+<span id="32-a-thuc"></span>
+<span id="bac-cua-a-thuc"></span>
+<span id="32a-vi-sao-phai-thu-gon-truoc-khi-xac-inh-bac"></span>
 
-```text
-BIỂU THỨC VÀ BIẾN ĐỔI ĐẠI SỐ
-│
-├── 1. Ngôn ngữ đại số
-│   ├── Biến, hằng số, hệ số
-│   ├── Đơn thức
-│   └── Đa thức
-│
-├── 2. Phép tính với biểu thức
-│   ├── Thu gọn
-│   ├── Cộng – trừ
-│   ├── Nhân đơn thức với đa thức
-│   ├── Nhân đa thức với đa thức
-│   └── Chia đơn thức / đa thức trong trường hợp phù hợp
-│
-├── 3. Giá trị của biểu thức
-│   ├── Thay giá trị của biến
-│   ├── Tính giá trị
-│   └── Biểu thức có điều kiện xác định
-│
-└── 4. Biến đổi đại số
-    ├── Nhóm hạng tử
-    ├── Đưa về dạng tích
-    ├── Khai triển
-    └── Chuẩn bị cho hằng đẳng thức và phân tích đa thức
-```
+> **ĐỊNH NGHĨA — Đa thức một biến**
+>
+> Đa thức một biến là tổng các đơn thức của cùng một biến; mỗi đơn thức trong tổng là một hạng tử. Một đơn thức cũng là đa thức.
 
----
+> **QUY TẮC — Bậc và hệ số**
+>
+> Thu gọn trước, rồi sắp theo lũy thừa tăng hoặc giảm của biến. Bậc của đa thức khác 0 là bậc của hạng tử cao nhất còn lại. Hệ số của hạng tử đó là hệ số cao nhất; hệ số tự do là số hạng không chứa biến, bằng 0 nếu khuyết.
 
-## 🎯 2. Mục tiêu cần đạt
+Với \(P(x)=4x^3-4x^3+3x^2-2x+1\), hai hạng tử bậc 3 triệt tiêu. Còn \(P(x)=3x^2-2x+1\), bậc 2, hệ số cao nhất 3 và hệ số tự do 1. Đa thức 0 không có bậc và không có hệ số cao nhất; đa thức hằng khác 0 có bậc 0.
 
-Sau khi hoàn thành chuyên đề, học sinh cần có thể:
+<div data-thcs-cd-application="ALG04MICRO_002">Vận dụng chưa tải.</div>
 
-- [ ] Nhận diện đúng đơn thức, đa thức và bậc của chúng.
-- [ ] Thu gọn biểu thức mà không làm thay đổi giá trị.
-- [ ] Thực hiện thành thạo cộng, trừ và nhân các đa thức cơ bản.
-- [ ] Thay giá trị biến và tính giá trị biểu thức chính xác.
-- [ ] Nhận biết khi nào biểu thức có điều kiện xác định.
-- [ ] Trình bày biến đổi theo từng bước, hạn chế nhảy bước gây sai dấu.
-- [ ] Nhìn thấy cấu trúc biểu thức để chuẩn bị cho hằng đẳng thức và phân tích đa thức.
+### 2.3. Giá trị và nghiệm của đa thức
 
----
+> **ĐỊNH NGHĨA — Nghiệm của đa thức**
+>
+> Số \(r\) là nghiệm của đa thức \(P(x)\) khi \(P(r)=0\).
 
-## 📖 3. Kiến thức cốt lõi
+Ví dụ \(F(x)=x^2-9\). Ta có \(F(3)=F(-3)=0\), nên 3 và \(-3\) đều là nghiệm; \(F(2)=-5\ne0\), nên 2 không phải nghiệm. Để kiểm một số là nghiệm, chỉ cần thay số đó vào đa thức. Đa thức hằng khác 0 không có nghiệm; đa thức 0 có mọi số thực là nghiệm.
 
-### Infographic 2 – Kiến thức cốt lõi
+Giá trị \(P(0)\) là hệ số tự do. Nếu \(P(x)=(x-r)Q(x)\) thì \(P(r)=0\). Đây là mối liên hệ với phân tích đa thức thành nhân tử.
 
-![Infographic kiến thức cốt lõi Chuyên đề 04 – Biểu thức đại số](../../assets/infographics/04/04-02-kien-thuc-cot-loi.svg)
+## 3. Đơn thức và đa thức nhiều biến
 
-### 3.1. Đơn thức
+### 3.1. Đơn thức, phần biến và đồng dạng
 
-Đơn thức là biểu thức đại số chỉ gồm một tích của một số với các biến có số mũ nguyên không âm.
+<span id="31-on-thuc"></span>
+<span id="he-so-va-phan-bien"></span>
+<span id="thu-gon-on-thuc"></span>
+<span id="quy-tac-vang"></span>
+<span id="loi-1-gop-hang-tu-khong-ong-dang"></span>
 
-Ví dụ:
+> **ĐỊNH NGHĨA — Đơn thức nhiều biến**
+>
+> Đơn thức là tích của một số với các biến có số mũ nguyên không âm. Thu gọn bằng cách nhân thừa số số và gộp lũy thừa cùng biến. Bậc của đơn thức khác 0 là tổng số mũ của các biến.
 
-- `3x²`
-- `-5xy³`
-- `7`
+Với \(-5x^2y\), hệ số là \(-5\), phần biến là \(x^2y\), bậc \(2+1=3\). Khi nhân \(2x^2\cdot(-3x^3y)\), kết quả \(-6x^5y\), bậc 6.
 
-#### Hệ số và phần biến
+> **QUY TẮC — Đơn thức đồng dạng**
+>
+> Hai đơn thức khác 0 đồng dạng nếu có cùng phần biến, với số mũ từng biến giống nhau. Khi cộng hoặc trừ, gộp hệ số và giữ nguyên phần biến.
 
-Với `-5x²y`, ta có:
+Ví dụ \(4x^2y-7x^2y=-3x^2y\). Hai đơn thức \(x^2y\) và \(xy^2\) cùng bậc 3 nhưng không đồng dạng. Không được viết \(2x+3x^2=5x^3\).
 
-- Hệ số: `-5`
-- Phần biến: `x²y`
-- Bậc: `2 + 1 = 3`
+<div data-thcs-cd-application="ALG04MICRO_004">Vận dụng chưa tải.</div>
 
----
+### 3.2. Đa thức nhiều biến và thu gọn
 
-### 3.2. Đa thức
+<span id="thu-gon-a-thuc"></span>
+<span id="vi-du-1-thu-gon"></span>
 
-Đa thức là tổng của các đơn thức.
+Đa thức nhiều biến là tổng các đơn thức; dấu trừ thuộc về hạng tử đứng sau. Sau khi thu gọn, bậc của đa thức khác 0 là bậc lớn nhất của các hạng tử còn lại.
 
 Ví dụ:
+\[
+4x^2y-xy^2-4x^2y+2xy+3=-xy^2+2xy+3.
+\]
+Đa thức có bậc 3. Với \(x=2,y=-1\), giá trị của \(2xy+y^2\) là \(2\cdot2\cdot(-1)+(-1)^2=-3\). Nếu biểu thức mô tả diện tích, phải giữ điều kiện độ dài dương.
 
-`P(x) = 3x³ - 2x² + 5x - 7`
+Với đa thức một biến \(3x^2-2x+5-x^2+7x-3\), thu gọn được \(2x^2+5x+2\); nguyên tắc nhóm đúng phần biến không thay đổi.
 
-#### Bậc của đa thức
+<div data-thcs-cd-application="ALG04MICRO_005">Vận dụng chưa tải.</div>
 
-Bậc của đa thức khác 0 là bậc lớn nhất của các hạng tử sau khi đã thu gọn.
+## 4. Phép toán và biến đổi
 
-> ⚠️ **Lưu ý:** phải thu gọn trước khi xác định bậc nếu các hạng tử đồng dạng có thể triệt tiêu nhau. Đa thức `0` không có bậc theo quy ước dùng trong chương trình phổ thông.
+### 4.1. Cộng, trừ đa thức
 
----
+<span id="33-cac-phep-bien-oi-quan-trong"></span>
+<span id="cong-tru-a-thuc"></span>
+<span id="loi-2-quen-oi-dau-khi-bo-ngoac"></span>
 
-### 3.2A. Vì sao phải thu gọn trước khi xác định bậc?
-
-Định nghĩa bậc của đa thức ở mục 3.2 có một điều kiện rất quan trọng: **xét đa thức sau khi gộp các hạng tử đồng dạng**. Bậc cao nhất nhìn thấy lúc đầu có thể biến mất.
-
-**Ví dụ:** Xét \(P(x)=4x^3-4x^3+3x^2-2x+1\).
-
-1. Nhận ra hai hạng tử \(4x^3\) và \(-4x^3\) triệt tiêu.
-2. Thu gọn: \(P(x)=3x^2-2x+1\).
-3. Hạng tử có bậc lớn nhất lúc này là \(3x^2\), nên **bậc của \(P\) là 2, không phải 3**.
-
-**Trường hợp đặc biệt:** \(Q(x)=(x+1)-(x+1)=0\) là **đa thức không**. Không thể kết luận \(Q\) có bậc 1 chỉ vì trước khi thu gọn có hạng tử \(x\); theo quy ước đang dùng, đa thức không **không có bậc**.
-
-**Tự kiểm tra:** Khi đề hỏi bậc, hãy tự hỏi: “Đã mở ngoặc và thu gọn hoàn toàn chưa? Hạng tử có số mũ cao nhất có còn hệ số khác 0 không?”
-
-### 3.3. Các phép biến đổi quan trọng
-
-#### Thu gọn đơn thức
-
-Gộp các thừa số số với nhau và các lũy thừa cùng biến.
+> **QUY TẮC — Cộng và trừ đa thức**
+>
+> Bỏ ngoặc đúng dấu rồi thu gọn các hạng tử đồng dạng. Trừ một đa thức là cộng với đa thức đối của nó: mọi hạng tử bị trừ đều đổi dấu.
 
 Ví dụ:
+\[
+\begin{aligned}
+(2x^2-3x+1)-(x^2+2x-4)
+&=2x^2-3x+1-x^2-2x+4\\
+&=x^2-5x+5.
+\end{aligned}
+\]
+Có thể đặt tính theo cột với đa thức một biến, xếp các hạng tử cùng bậc thẳng cột, chừa vị trí khuyết. Với nhiều biến, chỉ gộp hạng tử cùng phần biến. Chẳng hạn \((4x^2+3xy-2)-(x^2-5xy+4)=3x^2+8xy-6\).
 
-`2x² · (-3x³y) = -6x⁵y`
+<div data-thcs-cd-application="ALG04MICRO_008">Vận dụng chưa tải.</div>
 
----
+### 4.2. Nhân đa thức
 
-#### Thu gọn đa thức
+<span id="nhan-on-thuc-voi-a-thuc"></span>
+<span id="nhan-a-thuc-voi-a-thuc"></span>
+<span id="35-vi-du-mau"></span>
+<span id="vi-du-2-nhan-va-thu-gon"></span>
+<span id="loi-3-nhan-thieu-hang-tu"></span>
 
-Chỉ cộng hoặc trừ được **các hạng tử đồng dạng**.
+> **QUY TẮC — Nhân đa thức**
+>
+> Dùng tính phân phối \(A(B+C)=AB+AC\). Khi nhân hai đa thức, nhân mỗi hạng tử của đa thức thứ nhất với từng hạng tử của đa thức thứ hai, sau đó thu gọn.
 
-Ví dụ:
+Ví dụ \(2x(3x^2-x+4)=6x^3-2x^2+8x\). Với hai đa thức:
+\[
+(x+2)(x+3)=x^2+3x+2x+6=x^2+5x+6.
+\]
+Có đủ bốn tích, không bỏ sót \(2x\) hoặc 6. Nhân đa thức có tính giao hoán, kết hợp, phân phối; bậc tích hai đa thức một biến khác 0 bằng tổng bậc của chúng.
 
-`3x² + 5x - 2x² + 7 = x² + 5x + 7`
+Khi phối hợp nhiều phép tính, làm từng ngoặc rồi thu gọn:
+\[
+2x(x-3)+(x+1)(x-2)=2x^2-6x+x^2-x-2=3x^2-7x-2.
+\]
+Có thể đọc phép phân phối theo chiều ngược: \(ax+ay=a(x+y)\), mở đường cho [CĐ06](../06-phan-tich-da-thuc/index.md).
 
-##### Quy tắc vàng
+<div data-thcs-cd-application="ALG04MICRO_011">Vận dụng chưa tải.</div>
 
-> **Đồng dạng mới được gộp.**
+### 4.3. Chia cho đơn thức
 
-`x²` và `x` **không** đồng dạng.
+<span id="chia-on-thuc-va-a-thuc-trong-truong-hop-chia-het"></span>
 
----
+> **QUY TẮC — Chia đơn thức và đa thức cho đơn thức**
+>
+> Với hai đơn thức khác 0, chia hệ số và trừ số mũ từng biến khi mọi số mũ ở số bị chia không nhỏ hơn số mũ tương ứng ở số chia. Muốn chia hết đa thức đã thu gọn cho đơn thức khác 0, mỗi hạng tử khác 0 phải chia hết cho đơn thức đó; chia từng hạng tử rồi cộng các thương.
 
-#### Cộng – trừ đa thức
+Ví dụ \(12x^5y^3:3x^2y=4x^3y^2\).
+\[
+(6x^3-9x^2+3x):3x=2x^2-3x+1.
+\]
+Kiểm bằng phép nhân. Đa thức 0 chia hết cho đơn thức khác 0, thương 0. Hệ số thương có thể là phân số.
 
-Thực hiện theo hai bước:
+Phân biệt phép chia đa thức và tính giá trị phân thức. Trong phép chia hết trên, \(3x\) là đa thức khác 0; nếu tính giá trị phân thức ban đầu, phải giữ \(x\ne0\). Không được rút gọn xuyên qua dấu cộng: \(\frac{x+2}{x}\) không đồng nhất với \(2\). Xem [CĐ07](../07-phan-thuc-dai-so/index.md).
 
-1. Bỏ ngoặc đúng dấu.
-2. Thu gọn các hạng tử đồng dạng.
+<div data-thcs-cd-application="ALG04MICRO_013">Vận dụng chưa tải.</div>
 
-Ví dụ:
+### 4.4. Chia đa thức một biến, chia có dư
 
-`(2x² - 3x + 1) - (x² + 2x - 4)`
+> **TÍNH CHẤT — Thương và dư**
+>
+> Với đa thức một biến \(B\) khác đa thức 0, phép chia \(A\) cho \(B\) cho thương \(Q\) và dư \(R\), thỏa \(A=BQ+R\), trong đó \(R=0\) hoặc bậc của \(R\) nhỏ hơn bậc của \(B\). Nếu \(R=0\), phép chia là chia hết.
 
-`= 2x² - 3x + 1 - x² - 2x + 4`
+Sắp xếp theo lũy thừa giảm; lấy hạng tử bậc cao nhất của phần đang chia chia cho hạng tử bậc cao nhất của số chia. Nhân hạng tử thương vừa tìm với toàn bộ số chia, trừ đi tích đó rồi lặp lại. Dừng khi dư bằng 0 hoặc bậc dư nhỏ hơn bậc số chia.
 
-`= x² - 5x + 5`
+**Ví dụ.** Chia \(x^2+5x+6\) cho \(x+2\):
 
-> ⚠️ Khi trước ngoặc là dấu `−`, **tất cả các dấu trong ngoặc phải đổi**.
+| Phần đang chia | Hạng tử thương | Tích cần trừ | Phần còn lại |
+| --- | --- | --- | --- |
+| \(x^2+5x+6\) | \(x\) | \(x^2+2x\) | \(3x+6\) |
+| \(3x+6\) | \(3\) | \(3x+6\) | \(0\) |
 
----
+Thương \(x+3\), dư 0. Kiểm \((x+2)(x+3)=x^2+5x+6\).
 
-#### Nhân đơn thức với đa thức
+**Ví dụ chia có dư.** Chia \(3x^2+4x+2\) cho \(x+1\). Lấy \(3x^2:x=3x\), nhân rồi trừ còn \(x+2\). Lấy \(x:x=1\), nhân rồi trừ còn 1. Dư bậc 0 nhỏ hơn bậc 1 của số chia, nên dừng:
+\[
+3x^2+4x+2=(x+1)(3x+1)+1.
+\]
+Nếu số bị chia khác 0 và có bậc nhỏ hơn bậc số chia, thương 0, dư là số bị chia. Nếu số chia là hằng khác 0, chia từng hệ số, dư 0. Với \(A=0\), thương và dư đều bằng 0.
 
-Dùng tính phân phối:
+<div data-thcs-cd-application="ALG04MICRO_017">Vận dụng chưa tải.</div>
 
-`A(B + C) = AB + AC`
+**Ôn lại:** 
 
-Ví dụ:
+<span id="4-kien-thuc-lien-quan"></span>
+<span id="lien-ket-truc-tiep"></span>
+<span id="8-luyen-tap-tiep-theo"></span>
+<span id="9-tu-kiem-tra-muc-o-san-sang"></span>
+<span id="10-lien-ket-roadmap"></span>
+<span id="muc-o-uu-tien"></span>
+<span id="11-ieu-kien-hoan-thanh"></span>
+<span id="tiep-tuc-hoc"></span>
 
-`2x(3x² - x + 4) = 6x³ - 2x² + 8x`
+[CĐ03 – Tỉ lệ](../03-ti-le-ti-le-thuc/index.md) · [CĐ05 – Hằng đẳng thức](../05-7-hang-dang-thuc/index.md) · [CĐ06 – Phân tích đa thức](../06-phan-tich-da-thuc/index.md) · [CĐ07 – Phân thức](../07-phan-thuc-dai-so/index.md) · [CĐ08 – Phương trình](../08-phuong-trinh-bat-phuong-trinh/index.md).
 
----
+## Các dạng bài cần nắm vững { #5-cac-dang-bai-can-nam-vung }
 
-#### Nhân đa thức với đa thức
-
-Mỗi hạng tử của đa thức thứ nhất phải nhân với **từng hạng tử** của đa thức thứ hai.
-
-Ví dụ:
-
-`(x + 2)(x + 3)`
-
-`= x² + 3x + 2x + 6`
-
-`= x² + 5x + 6`
-
-Đây là kỹ năng nền tảng để học **7 hằng đẳng thức đáng nhớ** ở Chuyên đề 05.
-
----
-
-#### Chia đơn thức và đa thức trong trường hợp chia hết
-
-Với đơn thức, phép chia thực hiện được trong phạm vi đa thức khi phần biến của số bị chia chứa đủ các lũy thừa của phần biến ở số chia.
-
-Ví dụ:
-
-```text
-12x^5y^3 : 3x^2y = 4x^3y^2
-```
-
-Với đa thức chia cho đơn thức, nếu **mỗi hạng tử** đều chia hết cho đơn thức đó thì chia từng hạng tử rồi cộng các thương:
-
-```text
-(6x^3 - 9x^2 + 3x) : 3x
-= 2x^2 - 3x + 1
-```
-
-Ở đây `3x` được hiểu là một đơn thức khác đa thức `0`. Nếu biểu thức được viết dưới dạng phân thức và thay một giá trị cụ thể cho `x`, vẫn phải giữ điều kiện mẫu khác `0`.
-
-> Không được “chia/rút gọn” xuyên qua dấu cộng hoặc trừ. Chẳng hạn `(x + 2)/x` không thể rút `x` với riêng hạng tử `x` ở tử. Đây là cầu nối quan trọng sang Chuyên đề 07.
-
-### 3.4. Điều kiện xác định và giá trị biểu thức
-
-Ở mức kết nối sang Chuyên đề 07, khi biểu thức có mẫu chứa biến, cần tìm điều kiện để mẫu khác 0 **trước khi biến đổi**.
-
-Ví dụ:
-
-`A = (x + 1)/(x - 2)`
-
-Điều kiện:
-
-`x - 2 ≠ 0 ⇒ x ≠ 2`
-
-> ⚠️ Không được quên điều kiện xác định rồi mới kết luận kết quả.
-
----
-
-### 3.5. Ví dụ mẫu
-
-#### Ví dụ 1 – Thu gọn
-
-Rút gọn:
-
-`A = 3x² - 2x + 5 - x² + 7x - 3`
-
-**Giải:**
-
-`A = (3x² - x²) + (-2x + 7x) + (5 - 3)`
-
-`A = 2x² + 5x + 2`
-
----
-
-#### Ví dụ 2 – Nhân và thu gọn
-
-Rút gọn:
-
-`B = 2x(x - 3) + (x + 1)(x - 2)`
-
-`= 2x² - 6x + x² - x - 2`
-
-`= 3x² - 7x - 2`
-
----
-
-#### Ví dụ 3 – Tính giá trị
-
-Cho:
-
-`P = x² - 3x + 2`
-
-Tính `P` tại `x = 2`.
-
-`P = 2² - 3·2 + 2 = 4 - 6 + 2 = 0`
-
----
-
-## 🔗 4. Kiến thức liên quan
-
-```text
-03. Tỉ lệ – Tỉ lệ thức
-          │
-          ↓
-04. BIỂU THỨC & BIẾN ĐỔI ĐẠI SỐ
-          │
-     ┌────┼────────┐
-     ↓    ↓        ↓
-    05    06       07
-  HĐT   PTĐT     PTĐS
-     │    │        │
-     └────┼────────┘
-          ↓
-08. PHƯƠNG TRÌNH & BẤT PHƯƠNG TRÌNH
-          │
-      ┌───┴────┐
-      ↓        ↓
-     09       10
-    HPT    Hàm số
-```
-
-#### Liên kết trực tiếp
-
-- ← [03. Tỉ lệ – Tỉ lệ thức – Đại lượng tỉ lệ](../03-ti-le-ti-le-thuc/index.md)
-- → [05. 7 Hằng đẳng thức đáng nhớ](../05-7-hang-dang-thuc/index.md)
-- → [06. Phân tích đa thức thành nhân tử](../06-phan-tich-da-thuc/index.md)
-- → [07. Phân thức đại số](../07-phan-thuc-dai-so/index.md)
-- → [08. Phương trình và bất phương trình](../08-phuong-trinh-bat-phuong-trinh/index.md)
-
----
-
-## 🧩 5. Các dạng bài cần nắm vững
-
-### Infographic 3 – Dạng bài trọng tâm
+**Infographic 3 – Dạng bài trọng tâm**
 
 ![Infographic dạng bài trọng tâm Chuyên đề 04 – Biểu thức đại số](../../assets/infographics/04/04-03-dang-bai-trong-tam.svg)
 
@@ -325,9 +239,9 @@ Tính `P` tại `x = 2`.
 
 ---
 
-## 🚀 6. Dạng bài thi vào lớp 10
+## 6. Dạng bài thi vào lớp 10 { #6-dang-bai-thi-vao-lop-10 }
 
-### Dạng 1 – Biến đổi nhiều lớp
+### Dạng 1 – Biến đổi nhiều lớp { #dang-1-bien-oi-nhieu-lop }
 
 Học sinh phải kết hợp:
 
@@ -335,7 +249,7 @@ Học sinh phải kết hợp:
 
 Mục tiêu không phải tính thật nhanh mà là **kiểm soát dấu và cấu trúc**.
 
-### Dạng 2 – Bài toán có tham số
+### Dạng 2 – Bài toán có tham số { #dang-2-bai-toan-co-tham-so }
 
 Một dạng luyện nền có thể gặp trong các bài tổng hợp là xác định tham số từ điều kiện của biểu thức.
 
@@ -343,7 +257,7 @@ Ví dụ:
 
 > Cho biểu thức `P(x)`. Tìm `m` để hệ số của `x²` bằng một giá trị cho trước.
 
-### Dạng 3 – Nhìn cấu trúc để chuẩn bị phân tích nhân tử
+### Dạng 3 – Nhìn cấu trúc để chuẩn bị phân tích nhân tử { #dang-3-nhin-cau-truc-e-chuan-bi-phan-tich-nhan-tu }
 
 Ví dụ:
 
@@ -353,121 +267,4 @@ Ví dụ:
 
 ---
 
-## ⚠️ 7. Lỗi sai thường gặp
-
-#### ❌ Lỗi 1: Gộp hạng tử không đồng dạng
-
-Sai:
-
-`2x + 3x² = 5x³`
-
-Đúng:
-
-`2x + 3x²` đã ở dạng thu gọn.
-
-#### ❌ Lỗi 2: Quên đổi dấu khi bỏ ngoặc
-
-Sai:
-
-`5 - (2x - 3) = 5 - 2x - 3`
-
-Đúng:
-
-`5 - (2x - 3) = 5 - 2x + 3`
-
-#### ❌ Lỗi 3: Nhân thiếu hạng tử
-
-Khi tính `(x + 2)(x + 3)`, không được bỏ sót `2·x` hoặc `2·3`.
-
-#### ❌ Lỗi 4: Quên điều kiện xác định
-
-Với phân thức, phải kiểm tra mẫu khác 0 trước khi kết luận.
-
-#### ❌ Lỗi 5: Thay số quá sớm
-
-Với bài có nhiều biến đổi, nên thu gọn trước rồi mới thay giá trị nếu cách đó giúp giảm sai sót.
-
----
-
-## 📝 8. Luyện tập tiếp theo
-
-Micro-practice trong các Learning Cards dùng để kiểm tra nhanh ngay sau khi học. Khi muốn luyện sâu hơn, luyện từng skill hoặc làm bài tự luận, hãy chuyển sang **Practice Room**.
-
-[🎯 Mở Practice Room – Chuyên đề 04](bai-tap.md){ .md-button .md-button--primary }
-
-Trong Practice Room:
-
-- **Luyện nhanh tương tác:** Practice Engine chọn câu từ ngân hàng lớn, có feedback, gợi ý và Tutor.
-- **Luyện tự luận & trình bày:** tự giải trên giấy/vở rồi mở gợi ý hoặc lời giải để tự đối chiếu.
-- Core / Entrance10 / Challenge được tách rõ.
-
-!!! info "Phân biệt mục đích"
-    Micro-practice kiểm tra hiểu ngay; Practice Room dùng để **rèn kỹ năng**. Kết quả luyện tập là formative evidence, không phải điểm kiểm tra cuối chuyên đề.
-
----
-
-## ✅ 9. Tự kiểm tra mức độ sẵn sàng
-
-Khi đã luyện tương đối chắc, hãy làm **Core Readiness Check**.
-
-[✅ Bắt đầu Core Readiness Check](tu-kiem-tra.md){ .md-button .md-button--primary }
-
-Trong Readiness Check:
-
-- không hint và không Tutor khi đang làm;
-- không báo đúng/sai từng câu;
-- chỉ chấm sau khi bấm **Nộp bài**;
-- kết quả phân tích theo assessed skill;
-- là **Soft Mastery**: không khóa chuyên đề tiếp theo;
-- Entrance10 / Challenge không tính vào Core readiness.
-
----
-
-## 🔄 10. Liên kết Roadmap
-
-- **← Trước:** [03 – Tỉ lệ, tỉ lệ thức, đại lượng tỉ lệ](../03-ti-le-ti-le-thuc/index.md)
-- **→ Tiếp theo:** [05 – 7 Hằng đẳng thức đáng nhớ](../05-7-hang-dang-thuc/index.md)
-
-**Mạch nội dung:**
-
-`03 – Tỉ lệ, tỉ lệ thức, đại lượng tỉ lệ`
-→ `04 – Biểu thức và biến đổi đại số`
-→ `05 – 7 Hằng đẳng thức đáng nhớ`
-
-#### ⭐ Mức độ ưu tiên
-
-**⭐⭐⭐⭐⭐ – Nền tảng rất quan trọng**
-
-Chuyên đề này xuất hiện dưới dạng kỹ năng nền trong rất nhiều bài Đại số THCS và là tiền đề trực tiếp cho các chuyên đề 05–12.
-
----
-
-## 🏁 11. Điều kiện hoàn thành
-
-Chuyên đề được xem là **đủ sẵn sàng để học tiếp** khi học sinh có phần lớn các bằng chứng sau:
-
-- [ ] Hiểu và giải thích được các quy tắc Core của chuyên đề.
-- [ ] Làm tương đối ổn định các skill Core trong Practice Room.
-- [ ] Không lặp lại ổn định cùng một lỗi nền tảng sau khi đã được chữa.
-- [ ] Core Readiness Check đạt khoảng **80%** hoặc học sinh đã hiểu và chữa được các lỗi còn lại.
-- [ ] Có thể trình bày ít nhất một số bài tự luận Core mà không mở lời giải trước.
-
-!!! note "Soft Mastery"
-    Không cần đạt 100% mới được học tiếp. Nếu Readiness Check cho thấy một vài kỹ năng còn yếu, hệ thống khuyến nghị luyện lại đúng kỹ năng đó; học sinh vẫn có thể chuyển sang chuyên đề tiếp theo.
-
-!!! warning "Core độc lập Extension"
-    Entrance10 và Specialized-Challenge không phải điều kiện để hoàn thành KNTT Core.
-
----
-
-## ➡️ Tiếp tục học
-
-<div class="topic-workspace-actions" markdown>
-
-[🎯 Sang Phòng Luyện Tập](bai-tap.md){ .md-button .md-button--primary }
-
-[✅ Kiểm Tra Độ Sẵn Sàng](tu-kiem-tra.md){ .md-button }
-
-[→ 05 – 7 Hằng đẳng thức đáng nhớ](../05-7-hang-dang-thuc/index.md){ .md-button }
-
-</div>
+Tham chiếu độ phủ: giữ mapping CT04 hiện hữu trong hooks/entrance10_links_r20.py. Dạng 1: biến đổi nhiều bước và bài WX04-ALG-003; dạng 2: chưa có bài đại diện được xác minh; dạng 3: CĐ06 – đặt nhân tử chung. Kiểm nội dung thực, role và đích mở ở bước coverage; không diễn giải mức ưu tiên sao thành tần suất đề thi.
