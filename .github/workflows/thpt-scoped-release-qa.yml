@@ -81,7 +81,7 @@ jobs:
           python-version: '3.12'
       - name: Build exact product and exercise pilot in isolation
         env:
-          PRODUCT_SHA: 89c45d54ea1f592bf00ad071b77110731b933f78
+          PRODUCT_SHA: 17d2c747a7ce995c318f0d691def135a40fb5762
         run: |
           set -euo pipefail
           test "$GITHUB_EVENT_NAME" = push
@@ -94,7 +94,7 @@ jobs:
           const assert=require("node:assert/strict"),cp=require("node:child_process"),{classify}=require("./scripts/qa-current-product.cjs");
           const fields=cp.execFileSync("git",["diff","--no-renames","--name-status","-z",process.env.BASE_SHA,process.env.HEAD_SHA],{encoding:"utf8"}).split("\0");fields.pop();assert.equal(fields.length%2,0);
           const rows=[];for(let i=0;i<fields.length;i+=2)rows.push([fields[i],fields[i+1]]);
-          const allowed=new Set(["docs/assets/data/practice/10-ham-so-do-thi-v1-05.json","docs/assets/data/practice/19-duong-tron-v1-06.json","docs/assets/data/practice/10-ham-so-do-thi-v1.manifest.json","docs/assets/data/practice/19-duong-tron-v1.manifest.json","docs/assets/javascripts/practice-engine-v2.js","docs/assets/javascripts/thpt-r3-catalog-v1.js","docs/assets/javascripts/anchor-topic-related-v1.js","docs/assets/javascripts/knowledge-ui-v1.js","docs/assets/javascripts/thpt-topic01-release-tabs-v1.js","docs/assets/javascripts/topic-workspace-v1.js","hooks/topic_markdown_fixes.py","docs/kien-thuc/10-ham-so-do-thi/index.md","docs/kien-thuc/19-duong-tron/index.md"]);
+          const allowed=new Set(["docs/assets/javascripts/assessment-engine-v1.js","docs/assets/stylesheets/thpt-r3-catalog-v1.css","docs/assets/data/practice/10-ham-so-do-thi-v1-05.json","docs/assets/data/practice/19-duong-tron-v1-06.json","docs/assets/data/practice/10-ham-so-do-thi-v1.manifest.json","docs/assets/data/practice/19-duong-tron-v1.manifest.json","docs/assets/javascripts/practice-engine-v2.js","docs/assets/javascripts/thpt-r3-catalog-v1.js","docs/assets/javascripts/anchor-topic-related-v1.js","docs/assets/javascripts/knowledge-ui-v1.js","docs/assets/javascripts/thpt-topic01-release-tabs-v1.js","docs/assets/javascripts/topic-workspace-v1.js","hooks/topic_markdown_fixes.py","docs/kien-thuc/10-ham-so-do-thi/index.md","docs/kien-thuc/19-duong-tron/index.md"]);
           assert.equal(rows.length,allowed.size);for(const [s,p] of rows)assert(s===(/\/practice\/(10-ham-so-do-thi-v1-05|19-duong-tron-v1-06)\.json$/.test(p)?"A":"M")&&allowed.delete(p),p);
           const plan=classify(rows);assert(plan.scope.startsWith("HOLD")&&plan.deploy===false);
           console.log("NO RELEASE AUTHORIZATION: pilot only",plan,process.env.HEAD_SHA);
@@ -116,41 +116,71 @@ jobs:
            const browser=await pw[engine].launch({headless:true}),ctx=await browser.newContext({viewport:{width,height:900},serviceWorkers:"block"});
            await ctx.route("**/*",r=>{const u=new URL(r.request().url());if(u.origin===new URL(base).origin)return r.continue();if(u.origin==="https://cdn.jsdelivr.net"&&u.pathname.startsWith("/npm/mathjax@3/es5/")){const root=path.resolve("node_modules/mathjax/es5"),f=path.resolve(root,u.pathname.split("/es5/")[1]);if(f.startsWith(root+path.sep)&&fs.existsSync(f)&&fs.statSync(f).isFile())return r.fulfill({path:f})}return r.abort()});
            const page=await ctx.newPage(),errors=[];page.on("pageerror",e=>errors.push(e.message));
+           const go=async route=>assert((await page.goto(base+route,{waitUntil:"load"}))?.ok(),route);
+           const shot=async name=>{await page.evaluate(()=>scrollTo(0,0));await page.screenshot({path:out+"/"+name+"-"+engine+"-"+width+".png"})};
+           const overflow=async()=>assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),"overflow "+page.url());
+           const props=["minWidth","minHeight","borderRadius","fontSize","paddingTop","paddingRight","borderTopWidth"];
+           const styles=(loc,p=props)=>loc.evaluate((e,p)=>Object.fromEntries(p.map(k=>[k,getComputedStyle(e)[k]])),p);
            try{
-           for(const [slug,expected] of [["10-ham-so-do-thi",[77,35,10,4]],["19-duong-tron",[42,105,5,4]]]){
-            const route="kien-thuc/"+slug+"/bai-tap/",topic=slug.slice(0,2);
+           // Capture the actual approved THPT pages in the same product build, not a mock.
+           await go("thpt-preview/chuyen-de/cd01/luyen-tap/");
+           await page.locator(".topic01-golden-hub").waitFor();
+           await shot("THPT-CD01-practice-hub");
+           const open=page.locator(".topic01-golden-hub .thpt-r4-practice-open").first();await open.waitFor();await open.click();
+           const dialog=page.locator("dialog[open][data-topic01-golden-dialog]");await dialog.locator(".thpt-r4-modal-question-nav button").first().waitFor();
+           await shot("THPT-CD01-practice-question");
+           await go("thpt-preview/chuyen-de/cd01/tu-kiem-tra/");
+           const refJump=page.locator("[data-slm-r3-end-pager] button").first();await refJump.waitFor();
+           const refStyle=await styles(refJump),refBox=await styles(page.locator("[data-slm-r3-end-question]").first(),["borderRadius","paddingTop","paddingRight","borderTopWidth"]);
+           await shot("THPT-CD01-selfcheck");
+           for(const slug of ["10-ham-so-do-thi","19-duong-tron"]){
+            const route="kien-thuc/"+slug+"/",topic=slug.slice(0,2);
             const manifest=JSON.parse(fs.readFileSync("docs/assets/data/practice/"+slug+"-v1.manifest.json","utf8")),questions=manifest.sources.flatMap(f=>JSON.parse(fs.readFileSync("docs/assets/data/practice/"+f,"utf8")).questions);
-            const newIds=JSON.parse(fs.readFileSync("docs/assets/data/practice/"+manifest.sources.at(-1),"utf8")).questions.map(q=>q.id);
-            assert((await page.goto(base+route,{waitUntil:"load"}))?.ok(),route);
-            const p=page.locator("[data-practice-bank-v2]");await p.locator(".practice-option").first().waitFor();
-            assert.equal(Number(await p.getAttribute("data-practice-question-count")),questions.length);
-            assert.equal(await p.getAttribute("data-thcs-cd-practice-level"),"core");
-            const keys=["core","apply","combine","advanced"];
-            for(const [i,key] of keys.entries()){
-             const b=p.locator('[data-thcs-cd-level-choice="'+key+'"]');assert.equal(manifest.practice_levels[key].length,expected[i]);assert(!(await b.isDisabled()));
-            }
-            const seen=new Set();
-            for(const key of ["combine","advanced"]){
-             const b=p.locator('[data-thcs-cd-level-choice="'+key+'"]');await b.click();
-             const ids=(await p.getAttribute("data-session-question-ids")).split(",");
-             assert.deepEqual([...ids].sort(),[...manifest.practice_levels[key]].sort());
-             await page.evaluate(()=>scrollTo(0,0));await page.screenshot({path:out+"/"+slug+"-"+key+"-"+engine+"-"+width+".png"});
-             for(const [i,id] of ids.entries()){
-              const q=questions.find(q=>q.id===id);
-              assert((await p.locator(".practice-progress").innerText()).includes("Câu "+(i+1)+"/"+ids.length));
-              const before=await page.evaluate(id=>window.RoadmapLearnerEvidence.load().questions[id]?.attempted||0,id);
-              await p.locator('[data-original-index="'+q.answer+'"]').click();
-              assert(await p.locator(".practice-feedback").isVisible());
-              assert.equal(await page.evaluate(id=>window.RoadmapLearnerEvidence.load().questions[id]?.attempted||0,id),before+1);
-              assert((await p.locator(".practice-progress").innerText()).includes("Đúng "+(i+1)));
-              if(newIds.includes(id))seen.add(id);
-              assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),"overflow "+id);
-              if(i+1<ids.length)await p.getByRole("button",{name:"Câu tiếp theo",exact:true}).click();
-             }
-            }
-            assert.deepEqual([...seen].sort(),[...newIds].sort());console.log("NEW ITEM COVERAGE",slug,seen.size,engine,width);
+            const byId=new Map(questions.map(q=>[q.id,q]));
+            await go(route+"bai-tap/");
+            const p=page.locator("[data-practice-bank-v2][data-thcs-cd-golden-practice]");
+            await p.locator(".practice-option").first().waitFor();
+            const jump=p.locator("[data-slm-r3-end-pager] button"),select=p.getByRole("combobox",{name:"Mức độ"}),fresh=p.getByRole("button",{name:"Bộ 10 câu mới",exact:true});
+            const ids=async()=> (await p.getAttribute("data-session-question-ids")).split(",").filter(Boolean);
+            const evidence=id=>page.evaluate(id=>window.RoadmapLearnerEvidence.load().questions[id]?.attempted||0,id);
+            assert.equal(await jump.count(),10);assert.equal(await select.inputValue(),"mixed");assert.equal(await fresh.count(),1);assert.equal(await p.locator("[data-thcs-cd-level-choice]").count(),0);
+            assert.equal(await p.getAttribute("data-thcs-cd-practice-level"),"mixed");assert.equal(Number(await p.getAttribute("data-practice-question-count")),questions.length);
+            assert.deepEqual(await styles(jump.first()),refStyle);
+            assert.deepEqual(await styles(p.locator("[data-slm-r3-end-question]"),["borderRadius","paddingTop","paddingRight","borderTopWidth"]),refBox);
+            assert.equal(await page.locator(".practice-ui-v2-banner").count(),0);
+            const initial=await ids(),q=byId.get(initial[0]),before=await evidence(q.id),options=await p.locator(".practice-option").allTextContents();
+            await shot(topic+"-practice-mixed");
+            await p.locator('[data-original-index="'+q.answer+'"]').click();
+            assert.equal(await evidence(q.id),before+1);assert.equal(await jump.first().getAttribute("data-answered"),"true");
+            await jump.nth(9).click();assert.equal(await jump.nth(9).getAttribute("aria-current"),"true");
+            await jump.first().click();
+            assert.deepEqual(await p.locator(".practice-option").allTextContents(),options);assert(await p.locator(".practice-feedback").isVisible());
+            assert(await p.locator('[data-original-index="'+q.answer+'"]').isDisabled());assert.equal(await evidence(q.id),before+1);
+            assert(!(await p.getByRole("button",{name:"Xem kết quả",exact:true}).count()),"partial set must not finish");
+            await select.selectOption("core");assert.deepEqual(await ids(),initial);await fresh.click();
+            const core=await ids();assert.equal(core.length,10);assert(core.every(id=>manifest.practice_levels.core.includes(id)));assert(!core.includes(q.id));assert.equal(await jump.count(),10);
+            await select.selectOption("advanced");assert.deepEqual(await ids(),core);await fresh.click();
+            const higher=await ids();assert(higher.length>0&&higher.length<=4);assert(higher.every(id=>manifest.practice_levels.advanced.includes(id)));assert.equal(await jump.count(),higher.length);
+            for(const [i,id] of higher.entries()){await jump.nth(i).click();const b=await evidence(id);await p.locator('[data-original-index="'+byId.get(id).answer+'"]').click();assert.equal(await evidence(id),b+1);}
+            await p.getByRole("button",{name:"Xem kết quả",exact:true}).click();assert((await p.locator(".practice-feedback").innerText()).includes("Đúng "+higher.length+"/"+higher.length));
+            await select.selectOption("mixed");await fresh.click();assert.equal((await ids()).length,10);assert.equal(await jump.count(),10);await overflow();
+            const written=page.locator("[data-slm-lower-topic-written]");await written.locator("[data-slm-topic-written-id]").first().waitFor({state:"attached"});assert.equal(await page.locator("[data-slm-lower-topic-models]").count(),0);
+            await go(route+"tu-kiem-tra/");
+            const r=page.locator("[data-readiness-check-v1]"),nav=r.locator("[data-slm-r3-end-pager] button");
+            await r.locator(".readiness-option input").first().waitFor();
+            const data=JSON.parse(fs.readFileSync("docs/assets/data/assessment/"+slug+"-core-v1.json","utf8"));
+            assert.equal(await nav.count(),data.items.length);assert.deepEqual(await styles(nav.first()),refStyle);
+            assert.deepEqual(await styles(r.locator("[data-slm-r3-end-question]"),["borderRadius","paddingTop","paddingRight","borderTopWidth"]),refBox);
+            const attempts=()=>page.evaluate(id=>JSON.parse(localStorage.getItem("toan-thcs-assessment-v1")||"{}").assessments?.[id]?.attempts?.length||0,data.assessment_id);
+            const n=await attempts();await shot(topic+"-selfcheck");
+            const choice=r.locator('input[value="'+data.items[0].answer+'"]');await choice.check();
+            await nav.last().click();await nav.first().click();assert(await choice.isChecked());assert.equal(await nav.first().getAttribute("data-answered"),"true");
+            for(const [i,q] of data.items.entries()){await nav.nth(i).click();await r.locator('input[value="'+q.answer+'"]').check();assert(!(await r.locator(".readiness-result").isVisible()));assert.equal(await r.locator(".readiness-review-item").count(),0);assert.equal(await page.locator("[data-floating-ai]").count(),0);}
+            assert.equal(await attempts(),n);
+            await r.getByRole("button",{name:"Nộp bài",exact:true}).click();await r.locator(".readiness-score").waitFor();assert((await r.locator(".readiness-score").innerText()).includes("100%"));assert.equal(await attempts(),n+1);assert.equal(await page.locator("[data-floating-ai]").count(),0);await overflow();
+            await shot(topic+"-selfcheck-result");
            }
-           assert.deepEqual(errors,[]);console.log("PILOT HIGHER LEVEL ITEMS PASS",engine,width);
+           assert.deepEqual(errors,[]);console.log("PILOT OWNER REVISED SESSION AND FINAL SUBMIT PASS",engine,width);
            }finally{await ctx.close();await browser.close()}
           }
           (async()=>{for(const engine of ["chromium","webkit"])for(const width of [390,1440])await check(engine,width)})().catch(e=>{console.error(e);process.exitCode=1});
