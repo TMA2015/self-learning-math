@@ -434,6 +434,32 @@ def on_page_markdown(markdown, page, config, files):
         "kien-thuc/02-so-va-phep-tinh/index.md": ("02", "01-ban-do-chuong-trinh", "03-ti-le-ti-le-thuc"),
         "kien-thuc/03-ti-le-ti-le-thuc/index.md": ("03", "02-so-va-phep-tinh", "04-bieu-thuc-dai-so"),
     }
+    def restore_exam_actions(view, topic):
+        # The upgraded canonical source contains the original §6 guidance at
+        # the end, outside the two-level knowledge tabs. Use the existing
+        # validated link map only on this section.
+        if topic not in ("02", "03", "19"):
+            return view
+        marker = "\n## 6. Dạng bài thi vào lớp 10 { #6-dang-bai-thi-vao-lop-10 }"
+        if view.count(marker) != 1:
+            raise RuntimeError("THCS CĐ exam guidance boundary: " + src_path)
+        first, last = view.split(marker, 1)
+        import importlib.util
+        from pathlib import Path
+        spec = importlib.util.spec_from_file_location(
+            "math_entrance10_links_r20", Path(__file__).with_name("entrance10_links_r20.py"))
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        last = module.augment_exam_links(marker + last, "CT" + topic, end_of_document=True)
+        # The pilot's role-aware library is authoritative for the anchor.
+        if topic == "19":
+            old = 'href="../../luyen-tap/tu-luan/?topic=CT19#wx19-cir-005"'
+            new = 'href="../../luyen-tap/bai-mau-tieu-bieu/?topic=CT19&amp;pilotItem=WX19-CIR-005"'
+            if last.count(old) != 2:
+                raise RuntimeError("THCS CĐ exam anchor route")
+            last = last.replace(old, new).replace("Tự luận · WX19-CIR-005", "Bài mẫu tiêu biểu")
+        return first + last
+
     if os.environ.get("SLM_THCS_CD_GOLDEN_PILOT") == "1" and src_path in expanded_knowledge:
         topic, previous, following = expanded_knowledge[src_path]
         start, finish = "\n## 1. ", "\n**Ôn lại:**"
@@ -446,7 +472,14 @@ def on_page_markdown(markdown, page, config, files):
                + links + '</nav></div>')
         begin = f'\n\n{nav}\n\n<div data-thcs-cd-golden-start="{topic}" hidden></div>\n'
         end = f'\n\n<div data-thcs-cd-golden-end="{topic}" hidden></div>\n'
-        return markdown.replace(start, begin + start, 1).replace(finish, end + finish, 1)
+        view = markdown.replace(start, begin + start, 1).replace(finish, end + finish, 1)
+        # Same Markdown block-boundary treatment as the approved pilot.
+        view, _ = re.subn(
+            r"(?m)(^>[^\n]*\n)\n(?=>)",
+            r'\1\n<div hidden data-thcs-cd-quote-boundary="1"></div>\n\n',
+            view,
+        )
+        return restore_exam_actions(view, topic)
     if os.environ.get("SLM_THCS_CD_GOLDEN_PILOT") == "1" and src_path in pilot_topics:
         topic, previous, following = pilot_topics[src_path]
         start = "\n## 1. "
@@ -484,7 +517,7 @@ def on_page_markdown(markdown, page, config, files):
         view, count = re.subn(footer, "", view)
         if count != 1:
             raise RuntimeError("THCS CĐ Golden navigation boundary: " + src_path)
-        return view
+        return restore_exam_actions(view, topic)
     if src_path in _NEXT_PILOT_PRACTICE:
         return _interactive_only_next_pilot(src_path)
     if re.fullmatch(r"kien-thuc/\d\d-[^/]+/index\.md", src_path):
