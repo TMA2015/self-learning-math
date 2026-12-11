@@ -81,7 +81,7 @@ jobs:
           python-version: '3.12'
       - name: Build exact product and exercise pilot in isolation
         env:
-          PRODUCT_SHA: 16d96d4d07fb2b1fe4495862bef279e5b44c832b
+          PRODUCT_SHA: 08f3dc0055e1fc8915ef6234e754f71201617ede
         run: |
           set -euo pipefail
           test "$GITHUB_EVENT_NAME" = push
@@ -94,7 +94,7 @@ jobs:
           const assert=require("node:assert/strict"),cp=require("node:child_process"),{classify}=require("./scripts/qa-current-product.cjs");
           const fields=cp.execFileSync("git",["diff","--no-renames","--name-status","-z",process.env.BASE_SHA,process.env.HEAD_SHA],{encoding:"utf8"}).split("\0");fields.pop();assert.equal(fields.length%2,0);
           const rows=[];for(let i=0;i<fields.length;i+=2)rows.push([fields[i],fields[i+1]]);
-          const allowed=new Set(["docs/kien-thuc/01-ban-do-chuong-trinh/index.md","docs/kien-thuc/02-so-va-phep-tinh/index.md","docs/assets/stylesheets/site-design-system.css","scripts/assemble-thpt-site.cjs","docs/assets/javascripts/assessment-engine-v1.js","docs/assets/stylesheets/thpt-r3-catalog-v1.css","docs/assets/data/practice/10-ham-so-do-thi-v1-05.json","docs/assets/data/practice/19-duong-tron-v1-06.json","docs/assets/data/practice/10-ham-so-do-thi-v1.manifest.json","docs/assets/data/practice/19-duong-tron-v1.manifest.json","docs/assets/javascripts/practice-engine-v2.js","docs/assets/javascripts/thpt-r3-catalog-v1.js","docs/assets/javascripts/anchor-topic-related-v1.js","docs/assets/javascripts/knowledge-ui-v1.js","docs/assets/javascripts/thpt-topic01-release-tabs-v1.js","docs/assets/javascripts/topic-workspace-v1.js","hooks/topic_markdown_fixes.py","docs/kien-thuc/10-ham-so-do-thi/index.md","docs/kien-thuc/19-duong-tron/index.md"]);
+          const allowed=new Set(["docs/kien-thuc/03-ti-le-ti-le-thuc/index.md","docs/kien-thuc/01-ban-do-chuong-trinh/index.md","docs/kien-thuc/02-so-va-phep-tinh/index.md","docs/assets/stylesheets/site-design-system.css","scripts/assemble-thpt-site.cjs","docs/assets/javascripts/assessment-engine-v1.js","docs/assets/stylesheets/thpt-r3-catalog-v1.css","docs/assets/data/practice/10-ham-so-do-thi-v1-05.json","docs/assets/data/practice/19-duong-tron-v1-06.json","docs/assets/data/practice/10-ham-so-do-thi-v1.manifest.json","docs/assets/data/practice/19-duong-tron-v1.manifest.json","docs/assets/javascripts/practice-engine-v2.js","docs/assets/javascripts/thpt-r3-catalog-v1.js","docs/assets/javascripts/anchor-topic-related-v1.js","docs/assets/javascripts/knowledge-ui-v1.js","docs/assets/javascripts/thpt-topic01-release-tabs-v1.js","docs/assets/javascripts/topic-workspace-v1.js","hooks/topic_markdown_fixes.py","docs/kien-thuc/10-ham-so-do-thi/index.md","docs/kien-thuc/19-duong-tron/index.md"]);
           assert.equal(rows.length,allowed.size);for(const [s,p] of rows)assert(s===(/\/practice\/(10-ham-so-do-thi-v1-05|19-duong-tron-v1-06)\.json$/.test(p)?"A":"M")&&allowed.delete(p),p);
           const plan=classify(rows);assert(plan.scope.startsWith("HOLD")&&plan.deploy===false);
           console.log("NO RELEASE AUTHORIZATION: pilot only",plan,process.env.HEAD_SHA);
@@ -117,7 +117,7 @@ jobs:
            await ctx.route("**/*",r=>{const u=new URL(r.request().url());if(u.origin===new URL(base).origin)return r.continue();if(u.origin==="https://cdn.jsdelivr.net"&&u.pathname.startsWith("/npm/mathjax@3/es5/")){const root=path.resolve("node_modules/mathjax/es5"),f=path.resolve(root,u.pathname.split("/es5/")[1]);if(f.startsWith(root+path.sep)&&fs.existsSync(f)&&fs.statSync(f).isFile())return r.fulfill({path:f})}return r.abort()});
            const page=await ctx.newPage(),errors=[];page.on("pageerror",e=>errors.push(e.message));
            try{
-           for(const [slug,counts,boxCount,appCount,aliases] of [["01-ban-do-chuong-trinh",[2,1,2],0,0,31],["02-so-va-phep-tinh",[2,3,2,3,3],12,13,54]]){
+           for(const [slug,counts,boxCount,appCount,aliases] of [["01-ban-do-chuong-trinh",[2,1,2],0,0,31],["02-so-va-phep-tinh",[2,3,2,3,3],12,13,54],["03-ti-le-ti-le-thuc",[2,2,2,3],9,8,52]]){
            const topic=slug.slice(0,2),route="kien-thuc/"+slug+"/";
            assert((await page.goto(base+route,{waitUntil:"load"}))?.ok(),route);
            await page.locator('[data-thcs-cd-golden-start][data-r3-ready="1"]').waitFor({state:"attached"});
@@ -140,13 +140,13 @@ jobs:
            for(const a of await apps.all()){
            const panel=await a.evaluate(e=>({mod:e.closest("[data-topic01-module-panel]").dataset.topic01ModulePanel,sub:e.closest(".thpt-r4-knowledge-content-panel").id}));
            await modules.nth(Number(panel.mod)-1).click();await root.locator('[aria-controls="'+panel.sub+'"]').click();
-           const id=await a.getAttribute("data-thcs-cd-application"),q=bank.questions.find(x=>x.id===id),choice=a.getByRole("button").filter({hasText:q.options[q.answer]}).first();
+           const id=await a.getAttribute("data-thcs-cd-application"),q=bank.questions.find(x=>x.id===id),choice=a.locator(".topic-micro-option").nth((q.answer-Number(id.slice(-3))%q.options.length+q.options.length)%q.options.length);
            const before=await page.evaluate(id=>window.RoadmapLearnerEvidence.load().questions[id]?.attempted||0,id);
-           await choice.click();assert.equal(await page.evaluate(id=>window.RoadmapLearnerEvidence.load().questions[id]?.attempted||0,id),before+1);
+           await choice.click();assert.equal(await page.evaluate(id=>window.RoadmapLearnerEvidence.load().questions[id]?.attempted||0,id),before+1);assert.equal(await choice.getAttribute("aria-pressed"),"true");assert((await choice.getAttribute("class")).includes("is-correct"));
            const review=a.getByRole("button",{name:"Đối chiếu",exact:true});await review.click();assert.equal(await review.getAttribute("aria-expanded"),"true");await review.click();assert.equal(await review.getAttribute("aria-expanded"),"false");
            }
            }
-           const target=topic==="01"?"38a-tra-cuu-nguoc-khi-chua-hieu-nen-mo-chuyen-e-nao":"312-can-bac-hai-muc-nen-tang";
+           const target={"01":"38a-tra-cuu-nguoc-khi-chua-hieu-nen-mo-chuyen-e-nao","02":"312-can-bac-hai-muc-nen-tang","03":"311-phan-biet-ti-le-thuan-va-ti-le-nghich"}[topic];
            await page.evaluate(id=>location.hash=id,target);await page.waitForFunction(id=>!document.getElementById(id)?.closest("[hidden]"),target);
            await modules.first().click();await root.locator("[data-topic01-subtab]").first().click();await page.evaluate(()=>scrollTo(0,0));await page.screenshot({path:out+"/"+topic+"-knowledge-"+engine+"-"+width+".png"});
            assert.deepEqual(errors,[]);console.log("SCALE KNOWLEDGE PASS",topic,engine,width,aliases,boxCount,appCount);
