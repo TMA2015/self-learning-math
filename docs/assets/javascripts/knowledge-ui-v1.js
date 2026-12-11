@@ -43,7 +43,11 @@
     if (!m) return;
     const host = document.querySelector(".md-content__inner");
     if (!host || host.dataset.lessonShellReady === "1") return;
-    if (!m[2] && ["10-ham-so-do-thi","19-duong-tron"].includes(m[1]) && host.querySelector(`[data-thcs-cd-golden-start="${m[1].slice(0,2)}"]`)) return;
+    if (["10-ham-so-do-thi","19-duong-tron"].includes(m[1])) {
+      const part=m[2]?.replace("/", "");
+      if ((!part && host.querySelector(`[data-thcs-cd-golden-start="${m[1].slice(0,2)}"]`)) ||
+          (["bai-tap","tu-kiem-tra"].includes(part) && host.querySelector(`[data-thcs-cd-golden-page="${m[1].slice(0,2)}:${part}"]`))) return;
+    }
     const heading = host.querySelector(".topic-workspace-hero h1, h1");
     if (!heading) return;
     host.dataset.lessonShellReady = "1";
