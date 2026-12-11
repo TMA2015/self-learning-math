@@ -78,7 +78,7 @@ function knowledgeStyle(root,pilot=false){
 }
 
 const thcsPilotRoute=()=>{
- const match=location.pathname.match(/\/kien-thuc\/(10-ham-so-do-thi|19-duong-tron)\/(?:index\.html)?$/);
+ const match=location.pathname.match(/\/kien-thuc\/(01-ban-do-chuong-trinh|02-so-va-phep-tinh|10-ham-so-do-thi|19-duong-tron)\/(?:index\.html)?$/);
  const marker=document.querySelector("[data-thcs-cd-golden-start]");
  return match&&marker?.dataset.thcsCdGoldenStart===match[1].slice(0,2)?marker:null;
 };
@@ -95,7 +95,7 @@ const init=()=>{
   while(cursor&&cursor!==end){nodes.push(cursor);cursor=cursor.nextElementSibling}
   if(cursor!==end)return;
   groups=nodes.filter(n=>n.tagName==="H2"&&/^\d+\.\s/.test(n.textContent));
-  const expected=start.dataset.thcsCdGoldenStart==="10"?[2,2,3,1,1]:[2,3,1,1,2,2,2];
+  const expected={"01":[2,1,2],"02":[2,3,2,3,3],"10":[2,2,3,1,1],"19":[2,3,1,1,2,2,2]}[start.dataset.thcsCdGoldenStart];
   if(groups.length!==expected.length||!groups.every((g,i)=>g.textContent.trim().startsWith((i+1)+". ")))return;
   for(let i=0;i<groups.length;i++){
    const g=groups[i],limit=groups[i+1]||end,subs=[];let n=g.nextElementSibling;
@@ -162,12 +162,21 @@ const init=()=>{
   knowledgeStyle(root,true);
   // Reuse the approved R3 3+1 shell rather than the old flat callout.
   // Titles are display-only names of the existing mathematical statements.
+  const explicit=["01","02"].includes(start.dataset.thcsCdGoldenStart);
   const pilotTitles=start.dataset.thcsCdGoldenStart==="10"?{
    "1-1":["Hàm số"],"1-2":["Đồ thị của hàm số"],"2-1":["Hàm số bậc nhất"],"2-2":["Vẽ đồ thị hàm số bậc nhất"],"4-1":["Hàm số y = ax²","Đỉnh, trục đối xứng và hướng mở"]
   }:{
    "1-1":["Đường tròn"],"2-2":["Tiếp tuyến và bán kính"],"3-1":["Độ dài cung và diện tích hình quạt","Diện tích vành khuyên"],"4-1":["Góc nội tiếp"],"5-2":["Hai góc đối của tứ giác nội tiếp"],"7-2":["Hai dây cắt nhau","Tiếp tuyến và cát tuyến"]
   };
   for(const panel of root.querySelectorAll(".thpt-r4-knowledge-content-panel")){
+   if(explicit){
+    for(const quote of panel.querySelectorAll("blockquote")){
+     const label=quote.querySelector(":scope > p:first-child > strong:first-child");
+     if(label&&/^(ĐỊNH NGHĨA|TÍNH CHẤT|QUY TẮC|CÔNG THỨC) — /.test(label.textContent)&&!r3ExplicitKnowledge(quote))
+      throw Error("THCS_CD_R3_EXPLICIT_BOX");
+    }
+    continue;
+   }
    const key=panel.id.replace("topic01-content-",""),titles=pilotTitles[key]||[];
    const boxes=[...panel.querySelectorAll("[data-topic01-callout]")];
    if(boxes.length!==titles.length)throw Error("THCS_CD_R3_BOX_COUNT "+key);
