@@ -1,354 +1,198 @@
-# Chuyên đề 17 – Định lý Thales và tam giác đồng dạng
+# Chuyên đề 17 – Định lý Thales và tam giác đồng dạng { #chuyen-e-17-inh-ly-thales-va-tam-giac-ong-dang }
 
-> **Trạng thái:** Đã kiểm định nội dung học thuật; cấu trúc Roadmap chuẩn 11 mục.
+Từ một đường song song trong tam giác, ta có thể tìm được các đoạn tỉ lệ mà không đo trực tiếp. Từ tỉ lệ và góc, ta còn nhận ra những tam giác có cùng hình dạng dù kích thước khác nhau.
+
+## 1. Định lí Thales
+
+### 1.1. Tỉ số và Thales thuận
+<span id="31-inh-ly-thales-thuan"></span>
+<span id="1-inh-ly-thales-trong-tam-giac"></span>
+
+Tỉ số hai đoạn thẳng là tỉ số độ dài khi đã đổi về cùng đơn vị. Chẳng hạn 3 cm và 60 mm có tỉ số 1:2.
+
+![Định lí Thales trong tam giác](../../assets/geometry/17/17-thales-v1.svg)
+
+> **TÍNH CHẤT — Thales thuận**
 >
-> **Lớp trọng tâm:** 8
-> **Mạch kiến thức:** Hình học
-> **Mức ưu tiên:** ⭐⭐⭐⭐⭐
+> Trong tam giác ABC, D nằm trong cạnh AB, E nằm trong cạnh AC và \(DE\parallel BC\), thì
+> \[
+> \frac{AD}{AB}=\frac{AE}{AC},\quad \frac{AD}{DB}=\frac{AE}{EC},\quad \frac{DB}{AB}=\frac{EC}{AC}.
+> \]
 
----
+Ví dụ AD=3 cm, AB=5 cm, AC=10 cm. Từ song song suy ra \(AE/10=3/5\), nên AE=6 cm, EC=4 cm. Kiểm \(AD/DB=3/2=AE/EC\). Có thể đảo cả hai phân số, nhưng không đảo chỉ một vế.
 
-## 🧭 1. Bản đồ kiến thức
+<div data-thcs-cd-application="GEO17MICRO_003">Vận dụng chưa tải.</div>
 
-```text
-THALES & TAM GIÁC ĐỒNG DẠNG
-│
-├── Định lý Thales thuận
-│   └── Đường song song → các đoạn tương ứng tỉ lệ
-│
-├── Định lý Thales đảo
-│   └── Các đoạn tương ứng tỉ lệ → suy ra song song
-│
-├── Đường trung bình tam giác
-│   ├── Song song với cạnh thứ ba
-│   └── Bằng một nửa cạnh thứ ba
-│
-└── Tam giác đồng dạng
-    ├── g-g
-    ├── c-g-c
-    └── c-c-c
-```
+### 1.2. Thales đảo
+<span id="32-inh-ly-thales-ao"></span>
 
-Mạch tư duy trọng tâm:
+> **QUY TẮC — Nhận biết song song**
+>
+> Với D,E nằm trong hai cạnh AB,AC của tam giác, nếu \(AD/AB=AE/AC\) hoặc \(AD/DB=AE/EC\) thì \(DE\parallel BC\).
 
-**song song ↔ tỉ lệ → đồng dạng → suy ra góc, độ dài và các hệ thức hình học.**
+Ví dụ AD=2, DB=3, AE=4, EC=6 (cùng đơn vị). Hai tỉ số đều bằng 2/3, suy ra DE song song BC. Tỉ số phải đúng các đoạn tương ứng và các mẫu khác 0. Đây là chiều đảo, không cần biết trước song song.
 
-### Infographic – Tổng quan chuyên đề
+<div data-thcs-cd-application="GEO17MICRO_002">Vận dụng chưa tải.</div>
 
-![Tổng quan Chuyên đề 17 – Thales và tam giác đồng dạng](../../assets/infographics/17/17-01-tong-quan.svg)
+## 2. Trung bình và phân giác
 
----
+### 2.1. Đường trung bình
+<span id="33-uong-trung-binh-cua-tam-giac"></span>
+<span id="2-uong-trung-binh-trong-tam-giac"></span>
 
-## Minh họa trực quan
+![Đường trung bình](../../assets/geometry/17/17-duong-trung-binh-v1.svg)
 
-### 1. Định lý Thales trong tam giác
+> **TÍNH CHẤT — Đường trung bình tam giác**
+>
+> Nếu M,N là trung điểm AB,AC thì MN song song BC và \(MN=BC/2\).
 
-<p align="center">
-  <img src="../../assets/geometry/17/17-thales-v1.svg"
-       alt="Minh họa định lý Thales trong tam giác"
-       width="500">
-</p>
+Thales đảo cho song song vì hai tỉ số đều bằng 1/2. Lấy P là trung điểm BC; NP song song AB, nên BMNP là hình bình hành, MN=BP=BC/2. Nếu BC=14 cm thì MN=7 cm.
 
-> Nếu một đường thẳng song song với một cạnh của tam giác và cắt hai cạnh còn lại, thì nó tạo ra các đoạn thẳng tương ứng tỉ lệ.
+Ngược lại, qua trung điểm M của AB kẻ đường song song BC, cắt AC tại N. Thales thuận cho AN/AC=AM/AB=1/2, nên N là trung điểm AC.
 
-Với `DE ∥ BC` trong tam giác `ABC`:
+<div data-thcs-cd-application="GEO17MICRO_004">Vận dụng chưa tải.</div>
 
-`AD/AB = AE/AC = DE/BC`
+### 2.2. Đường phân giác trong
+<span id="33a-tinh-chat-uong-phan-giac-trong-tam-giac"></span>
 
-Ngoài ra:
+> **TÍNH CHẤT — Phân giác chia cạnh đối diện**
+>
+> Với D nằm trong cạnh BC, AD là phân giác trong góc A khi và chỉ khi \(\frac{BD}{DC}=\frac{AB}{AC}\).
 
-`AD/DB = AE/EC`
+Ví dụ AB=6 cm, AC=9 cm, BC=10 cm. Vì AD là phân giác, BD:DC=2:3; lại có BD+DC=10 cm, nên BD=4 cm, DC=6 cm.
 
----
+Giải thích chiều thuận: qua C kẻ đường song song AD, cắt tia BA tại E (A nằm giữa B,E). Góc ACE bằng CAD và góc CEA bằng DAB. Do AD là phân giác, hai góc ấy bằng nhau, nên tam giác ACE cân tại A, AE=AC. Thales trong tam giác BCE cho BD/DC=BA/AE=BA/AC. Chiều đảo: phân giác trong thực sự cắt BC tại một điểm có đúng tỉ số đó; điểm chia trong với tỉ số dương cho trước là duy nhất. Không áp dụng máy móc cho phân giác ngoài.
 
-### 2. Đường trung bình trong tam giác
+<div data-thcs-cd-application="GEO17MICRO_005">Vận dụng chưa tải.</div>
 
-<p align="center">
-  <img src="../../assets/geometry/17/17-duong-trung-binh-v1.svg"
-       alt="Minh họa đường trung bình trong tam giác"
-       width="500">
-</p>
+## 3. Hai tam giác đồng dạng
 
-> Đường trung bình của tam giác là đoạn thẳng nối trung điểm của hai cạnh.
+### 3.1. Định nghĩa và thứ tự
+<span id="34-tam-giac-ong-dang"></span>
+<span id="3-tam-giac-ong-dang"></span>
 
-Nếu `M`, `N` lần lượt là trung điểm của `AB`, `AC` thì:
+![Hai tam giác đồng dạng](../../assets/geometry/17/17-tam-giac-dong-dang-v1.svg)
 
-`MN ∥ BC`
+> **ĐỊNH NGHĨA — Tam giác đồng dạng**
+>
+> Hai tam giác đồng dạng khi các góc tương ứng bằng nhau và các cạnh tương ứng tỉ lệ. Viết \(\triangle ABC\sim\triangle DEF\) nghĩa là A ứng D, B ứng E, C ứng F, và \(AB/DE=BC/EF=CA/FD=k>0\).
 
-và:
+Đổi thứ tự hai tam giác thì tỉ số là 1/k. Hai tam giác bằng nhau đồng dạng với k=1. Đồng dạng có tính bắc cầu, tỉ số nhân với nhau. Nếu k=2/3 và BC=8 cm thì EF=12 cm.
 
-`MN = 1/2 BC`
+<div data-thcs-cd-application="GEO17MICRO_008">Vận dụng chưa tải.</div>
 
-Đây có thể xem là một hệ quả rất quan trọng của định lý Thales.
+### 3.2. Đường song song tạo tam giác đồng dạng
+<span id="moi-lien-he-giua-thales-va-ong-dang"></span>
 
----
+Nếu D,E nằm trong AB,AC và DE song song BC, các góc tương ứng của ADE và ABC bằng nhau. Kẻ qua E đường song song AB cắt BC tại P. BDEP là hình bình hành, DE=BP. Theo Thales, \(CP/CB=CE/CA\); suy ra \(DE/BC=BP/BC=1-CE/CA=AE/AC=AD/AB\). Vậy \(\triangle ADE\sim\triangle ABC\) theo định nghĩa và
+\[
+AD/AB=AE/AC=DE/BC.
+\]
+Kết luận đồng dạng còn đúng nếu đường song song cắt hai tia kéo dài tương ứng hoặc hai tia đối qua A, miễn tạo thành tam giác không suy biến. Không dùng tỉ số đoạn chia trong khi điểm nằm ngoài cạnh.
 
-### 3. Tam giác đồng dạng
+<div data-thcs-cd-application="GEO17MICRO_001">Vận dụng chưa tải.</div>
 
-<p align="center">
-  <img src="../../assets/geometry/17/17-tam-giac-dong-dang-v1.svg"
-       alt="Minh họa hai tam giác đồng dạng"
-       width="520">
-</p>
+### 3.3. Ba trường hợp đồng dạng
+<span id="35-ba-truong-hop-ong-dang"></span>
+<span id="ba-truong-hop-ong-dang-can-nho"></span>
 
-> Hai tam giác đồng dạng có các góc tương ứng bằng nhau và các cạnh tương ứng tỉ lệ.
+> **QUY TẮC — Ba tiêu chuẩn**
+>
+> c.c.c: ba cặp cạnh tương ứng tỉ lệ. c.g.c: hai cặp cạnh tương ứng tỉ lệ và góc xen giữa bằng nhau. g.g: hai cặp góc tương ứng bằng nhau.
 
-Nếu:
+Ví dụ hai tam giác có cạnh 3,4,5 và 6,8,10 đồng dạng c.c.c với tỉ số 1/2. Nếu AB/DE=AC/DF và góc BAC bằng EDF, dùng c.g.c. Nếu góc A bằng D và góc B bằng E, dùng g.g; góc thứ ba tự bằng nhau. Không dùng hai cạnh và một góc không xen giữa như tiêu chuẩn chung.
 
-`△ABC ∼ △A'B'C'`
+<div data-thcs-cd-application="GEO17MICRO_010">Vận dụng chưa tải.</div>
 
-thì:
+<div data-thcs-cd-application="GEO17MICRO_011">Vận dụng chưa tải.</div>
 
-`AB/A'B' = BC/B'C' = AC/A'C'`
+<div data-thcs-cd-application="GEO17MICRO_012">Vận dụng chưa tải.</div>
 
-và:
+### 3.4. Tam giác vuông đồng dạng
 
-`∠A = ∠A'`, `∠B = ∠B'`, `∠C = ∠C'`
+Hai tam giác vuông đồng dạng khi có một cặp góc nhọn bằng nhau (g.g), hoặc hai cặp cạnh góc vuông tỉ lệ (c.g.c). Nếu cạnh huyền và một cạnh góc vuông tương ứng tỉ lệ k, theo Pythagore, cạnh góc vuông còn lại cũng tỉ lệ k, nên đồng dạng. Ví dụ hai tam giác vuông có cạnh huyền 5,10 và cạnh góc vuông tương ứng 3,6 thì đồng dạng. Phải xác nhận cả hai đều vuông.
 
----
+## 4. Hệ quả và ứng dụng
 
-### Ba trường hợp đồng dạng cần nhớ
+### 4.1. Tỉ số chu vi, diện tích
+<span id="35a-ti-so-ong-dang-va-cac-he-qua-o-luong"></span>
 
-| Trường hợp | Điều kiện nhận biết | Viết tắt |
-|---|---|---|
-| Góc – góc | Hai góc của tam giác này bằng hai góc tương ứng của tam giác kia | `g-g` |
-| Cạnh – góc – cạnh | Hai cặp cạnh tương ứng tỉ lệ và góc xen giữa bằng nhau | `c-g-c` |
-| Cạnh – cạnh – cạnh | Ba cặp cạnh tương ứng tỉ lệ | `c-c-c` |
+> **CÔNG THỨC — Tỉ số đo lường**
+>
+> Hai tam giác đồng dạng theo k có tỉ số chu vi, đường cao, trung tuyến và phân giác tương ứng bằng k; tỉ số diện tích bằng \(k^2\).
 
----
+Chu vi là tổng các cạnh; diện tích là nửa tích đáy và chiều cao, cả hai độ dài cùng thay đổi theo k. Ví dụ k=2/3, diện tích tam giác thứ hai 45 cm² thì diện tích tam giác thứ nhất là 20 cm².
 
-### Mối liên hệ giữa Thales và đồng dạng
+<div data-thcs-cd-application="GEO17MICRO_013">Vận dụng chưa tải.</div>
 
-Một cách nhìn rất quan trọng là Thales và tam giác đồng dạng **liên hệ chặt chẽ** qua cấu hình đường thẳng song song:
+### 4.2. Hình đồng dạng và tỉ lệ bản vẽ
 
-```text
-DE ∥ BC
-   ↓
-Các góc tương ứng bằng nhau
-   ↓
-△ADE ∼ △ABC
-   ↓
-Các cạnh tương ứng tỉ lệ
-```
+Hình đồng dạng phối cảnh qua tâm O với tỉ số k>0 được tạo bằng cách lấy M' trên tia OM sao cho OM'=kOM, điểm O giữ nguyên. k>1 là phóng to, 0<k<1 là thu nhỏ. Hai hình đồng dạng nếu một hình bằng một hình đồng dạng phối cảnh của hình kia; có thể quay, dịch chuyển hoặc lật mà vẫn giữ hình dạng. Mọi hình vuông đều đồng dạng với nhau; hai hình chữ nhật chỉ đồng dạng khi tỉ số hai kích thước tương ứng bằng nhau.
 
-Trong Roadmap, sơ đồ trên dùng để kết nối hai công cụ; không nhằm thay thế cách phát biểu hay chứng minh riêng của định lý Thales.
+Bản vẽ tỉ lệ 1:100, đoạn 3 cm biểu diễn 300 cm=3 m thực tế. Kéo dãn một chiều không bảo toàn hình dạng.
 
-Vì vậy, khi gặp bài toán có **đường thẳng song song trong tam giác**, nên nghĩ ngay đến hai hướng:
+<div data-thcs-cd-application="GEO17MICRO_014">Vận dụng chưa tải.</div>
 
-- dùng định lý Thales;
-- chứng minh hai tam giác đồng dạng.
+<div data-thcs-cd-application="GEO17MICRO_015">Vận dụng chưa tải.</div>
 
----
+### 4.3. Chọn công cụ
+<span id="36-quy-trinh-chon-cong-cu"></span>
+<span id="meo-giai-bai"></span>
 
-### Mẹo giải bài
+Có song song thì xét Thales hoặc đồng dạng; có tỉ lệ đúng thì xét Thales đảo; có trung điểm thì xét đường trung bình; có hai góc tương ứng bằng nhau thì xét g.g. Muốn chứng minh tích, đưa về tỉ số với mẫu dương rồi tìm đúng tam giác. Ví dụ ADE đồng dạng ABC cho AD/AB=AE/AC, suy ra AD·AC=AE·AB. Không suy tỉ số từ hình vẽ.
 
-- Thấy `∥` → nghĩ đến **Thales** hoặc **góc bằng nhau**.
-- Thấy nhiều tỉ số cạnh → nghĩ đến **tam giác đồng dạng**.
-- Thấy trung điểm hai cạnh → nghĩ đến **đường trung bình**.
-- Khi viết đồng dạng, phải ghi **đúng thứ tự các đỉnh tương ứng**.
+**Ôn lại:**
 
-Ví dụ:
+<span id="1-ban-o-kien-thuc"></span>
+<span id="minh-hoa-truc-quan"></span>
+<span id="2-muc-tieu-can-at"></span>
+<span id="3-kien-thuc-cot-loi"></span>
+<span id="4-kien-thuc-lien-quan"></span>
+<span id="7-loi-sai-thuong-gap"></span>
+<span id="8-luyen-tap"></span>
+<span id="9-tu-kiem-tra"></span>
+<span id="10-lien-ket-roadmap"></span>
+<span id="11-ieu-kien-hoan-thanh"></span>
 
-`△ABC ∼ △DEF`
+[CĐ14 – Tam giác](../14-tam-giac/index.md) · [CĐ16 – Tứ giác](../16-tu-giac/index.md) · [CĐ18 – Hệ thức lượng](../18-he-thuc-luong/index.md).
 
-thì phải hiểu:
+## Các dạng bài cần nắm vững { #5-cac-dang-bai-can-nam-vung }
 
-`A ↔ D`, `B ↔ E`, `C ↔ F`.
-
----
-
-## 🎯 2. Mục tiêu cần đạt
-
-Sau khi hoàn thành chuyên đề, học sinh cần:
-
-- [ ] Phát biểu và vận dụng được định lý Thales thuận và đảo.
-- [ ] Nhận biết và sử dụng được đường trung bình trong tam giác.
-- [ ] Nắm chắc ba trường hợp đồng dạng `g-g`, `c-g-c`, `c-c-c`.
-- [ ] Viết đúng thứ tự các đỉnh tương ứng khi lập hai tam giác đồng dạng.
-- [ ] Dùng đồng dạng để tính độ dài, chứng minh tỉ số/hệ thức và xử lý tỉ số chu vi, diện tích.
-- [ ] Biết chuyển đổi linh hoạt giữa song song, góc bằng nhau và tỉ lệ cạnh.
-
----
-
-## 📖 3. Kiến thức cốt lõi
-
-### 3.1. Định lý Thales thuận
-
-Trong tam giác `ABC`, nếu `D ∈ AB`, `E ∈ AC` và `DE ∥ BC` thì:
-
-`AD/AB = AE/AC = DE/BC`
-
-và:
-
-`AD/DB = AE/EC`
-
-Từ đây có thể tính một đoạn chưa biết khi biết các đoạn còn lại.
-
-### 3.2. Định lý Thales đảo
-
-Trong tam giác `ABC`, nếu `D` nằm trên cạnh `AB`, `E` nằm trên cạnh `AC` và:
-
-`AD/DB = AE/EC`
-
-thì:
-
-`DE ∥ BC`
-
-Ở đây đang xét cấu hình các điểm nằm **trên hai cạnh của tam giác**, nên các độ dài đều là độ dài đoạn thẳng dương.
-
-Đây là công cụ rất mạnh để **chứng minh hai đường thẳng song song**.
-
-### 3.3. Đường trung bình của tam giác
-
-Nếu `M`, `N` lần lượt là trung điểm của `AB`, `AC` thì:
-
-`MN ∥ BC`
-
-và:
-
-`MN = 1/2 BC`
-
-Một dạng đảo thường dùng:
-
-- nếu một đường thẳng đi qua trung điểm của một cạnh của tam giác, song song với cạnh thứ hai và cắt cạnh còn lại, thì giao điểm đó là trung điểm của cạnh còn lại.
-
-### Infographic – Thales và đường trung bình
-
-![Định lý Thales và đường trung bình trong tam giác](../../assets/infographics/17/17-02-thales-duong-trung-binh.svg)
-
-### 3.3A. Tính chất đường phân giác trong tam giác
-
-Trong tam giác `ABC`, lấy `D` **nằm trên cạnh `BC`**. Nếu `AD` là tia phân giác của góc `BAC`, thì:
-
-`BD/DC = AB/AC`
-
-Nói cách khác, **đường phân giác chia cạnh đối diện theo tỉ lệ hai cạnh kề**. Đây là mối liên hệ giữa kiến thức về góc (CĐ13) và tỉ lệ đoạn thẳng (CĐ17).
-
-**Ví dụ từng bước.** Cho `AB = 6 cm`, `AC = 9 cm`, `BC = 10 cm`, `AD` là đường phân giác góc `A` với `D ∈ BC`. Tính `BD`, `DC`.
-
-1. Vì `AD` là phân giác nên `BD/DC = AB/AC = 6/9 = 2/3`.
-2. Đồng thời `BD + DC = BC = 10`.
-3. Chia `BC` thành `2 + 3 = 5` phần bằng nhau: `BD = 10 × 2/5 = 4 cm`, `DC = 10 × 3/5 = 6 cm`.
-4. Kiểm tra: `4/6 = 6/9` và `4 + 6 = 10`.
-
-**Vì sao đúng?** Có thể chứng minh từ định lý Thales: qua `C` kẻ đường thẳng song song với `AD`, cắt tia `BA` tại `E` (với `A` nằm giữa `B`, `E`). Khi đó `∠ACE = ∠CAD`, `∠CEA = ∠DAB`. Vì `AD` là phân giác nên tam giác `ACE` cân tại `A`, suy ra `AE = AC`. Áp dụng Thales trong tam giác `BCE` với `AD ∥ CE`: `BD/DC = BA/AE = BA/AC`.
-
-> **Điều kiện trước khi áp dụng:** Phải có `D` trên cạnh `BC` và `AD` là phân giác của **góc trong** tại `A`. Không lấy tỉ lệ từ hình vẽ chỉ vì đoạn thẳng trông giống đường phân giác. Phân giác ngoài là cấu hình khác, không dùng ngay công thức này.
-
-### 3.4. Tam giác đồng dạng
-
-Nếu `△ABC ∼ △DEF` thì:
-
-`∠A = ∠D`, `∠B = ∠E`, `∠C = ∠F`
-
-và:
-
-`AB/DE = BC/EF = AC/DF`
-
-Điểm rất quan trọng là thứ tự ký hiệu:
-
-`△ABC ∼ △DEF`
-
-nghĩa là:
-
-`A ↔ D`, `B ↔ E`, `C ↔ F`.
-
-### 3.5. Ba trường hợp đồng dạng
-
-**Góc – góc (`g-g`)**
-
-Hai góc tương ứng bằng nhau.
-
-**Cạnh – góc – cạnh (`c-g-c`)**
-
-Hai cặp cạnh tương ứng tỉ lệ và góc xen giữa bằng nhau.
-
-**Cạnh – cạnh – cạnh (`c-c-c`)**
-
-Ba cặp cạnh tương ứng tỉ lệ.
-
-### 3.5A. Tỉ số đồng dạng và các hệ quả đo lường
-
-Nếu `△ABC ∼ △DEF` và:
-
-`AB/DE = BC/EF = CA/FD = k`
-
-thì `k` gọi là **tỉ số đồng dạng** của tam giác `ABC` đối với tam giác `DEF`. Khi đó:
-
-- tỉ số chu vi bằng `k`;
-- tỉ số các đường cao tương ứng bằng `k`;
-- tỉ số các trung tuyến tương ứng bằng `k`;
-- tỉ số các đường phân giác tương ứng bằng `k`;
-- tỉ số diện tích bằng `k²`.
-
-Đặc biệt:
-
-`S_ABC / S_DEF = k²`
-
-> Lỗi hay gặp: hai tam giác có tỉ số cạnh bằng `k` **không** có tỉ số diện tích bằng `k`; diện tích thay đổi theo bình phương tỉ số đồng dạng.
-
-### Infographic – Tam giác đồng dạng
-
-![Ba trường hợp đồng dạng và thứ tự đỉnh tương ứng](../../assets/infographics/17/17-03-tam-giac-dong-dang.svg)
-
-### 3.6. Quy trình chọn công cụ
-
-| Dấu hiệu | Nên nghĩ tới |
-|---|---|
-| Có đường song song trong tam giác | Thales hoặc đồng dạng |
-| Có nhiều tỉ số đoạn thẳng | Thales đảo hoặc đồng dạng |
-| Có hai góc bằng nhau | Đồng dạng `g-g` |
-| Có trung điểm hai cạnh | Đường trung bình |
-| Cần chứng minh song song | Thales đảo |
-| Cần tính độ dài | Tỉ lệ từ Thales / đồng dạng |
-
----
-
-## 🔗 4. Kiến thức liên quan
-
-- **Kiến thức nên ôn trước:** [14 – Tam giác](../14-tam-giac/index.md), [16 – Tứ giác](../16-tu-giac/index.md)
-- **Liên hệ mạnh:** góc so le trong, đồng vị, song song, trung điểm.
-- **Chuyên đề sử dụng tiếp:** [18 – Hệ thức lượng](../18-he-thuc-luong/index.md), [19 – Đường tròn](../19-duong-tron/index.md), [20 – Hình học tổng hợp](../20-hinh-hoc-tong-hop/index.md)
-
----
-
-## 🧩 5. Các dạng bài cần nắm vững
-
-### Infographic – Dạng bài, hệ thức và lỗi sai
+**Infographic – Dạng bài, hệ thức và lỗi sai**
 
 ![Dạng bài trọng tâm, hệ thức tích và lỗi sai Chuyên đề 17](../../assets/infographics/17/17-04-dang-bai-he-thuc-loi-sai.svg)
 
-### Dạng 1. Tính độ dài bằng định lý Thales
+### Dạng 1. Tính độ dài bằng định lý Thales { #dang-1-tinh-o-dai-bang-inh-ly-thales }
 
 Lập đúng tỉ lệ giữa các đoạn tương ứng rồi giải phương trình.
 
-### Dạng 2. Chứng minh hai đường thẳng song song
+### Dạng 2. Chứng minh hai đường thẳng song song { #dang-2-chung-minh-hai-uong-thang-song-song }
 
 Dùng Thales đảo sau khi chứng minh được các tỉ số cần thiết.
 
-### Dạng 3. Đường trung bình
+### Dạng 3. Đường trung bình { #dang-3-uong-trung-binh }
 
 Khai thác trung điểm để suy ra song song và độ dài bằng nửa cạnh thứ ba.
 
-### Dạng 4. Chứng minh hai tam giác đồng dạng
+### Dạng 4. Chứng minh hai tam giác đồng dạng { #dang-4-chung-minh-hai-tam-giac-ong-dang }
 
 Chọn một trong ba tiêu chuẩn `g-g`, `c-g-c`, `c-c-c`.
 
-### Dạng 5. Tính độ dài bằng đồng dạng
+### Dạng 5. Tính độ dài bằng đồng dạng { #dang-5-tinh-o-dai-bang-ong-dang }
 
 Sau khi có đồng dạng, viết đúng tỉ số các cạnh tương ứng.
 
-### Dạng 6. Chứng minh hệ thức tích
+### Dạng 6. Chứng minh hệ thức tích { #dang-6-chung-minh-he-thuc-tich }
 
 Biến hệ thức tích thành tỉ số, sau đó tìm hai tam giác đồng dạng thích hợp.
 
-### Dạng 7. Bài tổng hợp
+### Dạng 7. Bài tổng hợp { #dang-7-bai-tong-hop }
 
 Kết hợp song song → góc bằng nhau → đồng dạng → tỉ lệ → kết luận.
 
 ---
 
-## 🚀 6. Dạng bài thi vào lớp 10
+## 6. Dạng bài thi vào lớp 10 { #6-dang-bai-thi-vao-lop-10 }
 
 Trong Roadmap ôn thi vào lớp 10, đây là một chuyên đề nền tảng có mức ưu tiên rất cao.
 
@@ -363,54 +207,4 @@ Mức ưu tiên ôn thi: **⭐⭐⭐⭐⭐**.
 
 ---
 
-## ⚠️ 7. Lỗi sai thường gặp
-
-| Lỗi sai | Cách tránh |
-|---|---|
-| Viết sai thứ tự tam giác đồng dạng | Ghép đúng các đỉnh tương ứng trước khi viết |
-| Lập tỉ lệ cạnh không tương ứng | Viết sơ đồ `A↔D, B↔E, C↔F` |
-| Dùng Thales khi chưa có song song | Kiểm tra giả thiết hoặc chứng minh song song trước |
-| Dùng Thales đảo nhưng chọn sai tỉ lệ | Hai điểm phải nằm trên hai cạnh tương ứng |
-| Quên điều kiện góc xen giữa trong `c-g-c` | Phải là góc nằm giữa hai cạnh đang xét |
-| Tính đúng nhưng kết luận sai đơn vị | Ghi đơn vị ở bước cuối |
-
----
-
-## 📝 8. Luyện tập
-
-Phần luyện tập chính đã chuyển sang **Practice Room** để tách rõ Core với Entrance10/Challenge và ghi learner evidence theo skill.
-
-- **→ [Mở Practice Room](bai-tap.md)**
-
----
-
-## ✅ 9. Tự kiểm tra
-
-Sau khi luyện, làm **Core Readiness Check** 10 câu. Kết quả là **soft mastery**: dùng để gợi ý ôn lại, không khóa lộ trình.
-
-- **→ [Mở Core Readiness Check](tu-kiem-tra.md)**
-
----
-
-## 🔄 10. Liên kết Roadmap
-
-- **← Trước:** [14 – Tam giác](../14-tam-giac/index.md), [16 – Tứ giác](../16-tu-giac/index.md)
-- **→ Tiếp theo:** [18 – Hệ thức lượng](../18-he-thuc-luong/index.md)
-- **→ Liên hệ:** [19 – Đường tròn](../19-duong-tron/index.md), [20 – Hình học tổng hợp](../20-hinh-hoc-tong-hop/index.md)
-
-- **✏️ Luyện tập:** [Bài tập Chuyên đề 17](bai-tap.md)
-- **✅ Tự kiểm tra:** [Tự kiểm tra Chuyên đề 17](tu-kiem-tra.md)
-
-Xem toàn bộ hệ thống tại [Blueprint 25 chuyên đề](../../roadmap/blueprint-25-chuyen-de.md).
-
----
-
-## 🏁 11. Điều kiện hoàn thành
-
-- [ ] Đã học đủ 5 chặng KNTT Core ở đầu trang.
-- [ ] Đã luyện Practice Room và chữa lại các câu sai.
-- [ ] Đã làm Core Readiness Check; khoảng 80% trở lên là tín hiệu sẵn sàng.
-- [ ] Mọi kết luận hình học dựa trên giả thiết/định lí, không dựa vào hình vẽ.
-
-!!! note "Soft Mastery"
-    Kết quả không khóa chuyên đề tiếp theo; evidence yếu chỉ tạo gợi ý ôn đúng skill.
+Tham chiếu vị trí bài luyện: giữ mapping CT17 hiện hữu trong hooks/entrance10_links_r20.py; kiểm nội dung thực, dạng thiếu đại diện và đích mở ở bước coverage. Mức ưu tiên là Roadmap, không suy thành tần suất đề thi.

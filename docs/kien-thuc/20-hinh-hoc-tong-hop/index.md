@@ -1,505 +1,291 @@
-# Chuyên đề 20 – Hình học tổng hợp, đo lường và hình khối
+# Chuyên đề 20 – Hình học tổng hợp, đo lường và hình khối { #chuyen-e-20-hinh-hoc-tong-hop-o-luong-va-hinh-khoi }
 
-> **Trạng thái:** Đã kiểm định nội dung học thuật; cấu trúc Roadmap chuẩn 11 mục.
+Một bài hình học tổng hợp thường nối nhiều kết quả đã học. Chuyên đề này giúp chọn công cụ theo mục tiêu chứng minh, đồng thời hệ thống hóa hình phẳng, đối xứng, đo lường và hình khối của lớp 6–9. Các định lí chuyên sâu được học ở CĐ13–19; ở đây ta dùng chúng đúng điều kiện.
+
+## 1. Hình phẳng, đo lường và đối xứng
+
+### 1.1. Nhận dạng hình phẳng
+<span id="30-kntt-core-nen-tang-hinh-phang-va-oi-xung"></span>
+
+Tam giác đều có ba cạnh bằng nhau, mỗi góc 60°. Hình vuông có bốn cạnh bằng nhau, bốn góc vuông. Lục giác đều có sáu cạnh bằng nhau, sáu góc bằng nhau (120°), ba đường chéo chính bằng nhau và dài gấp đôi cạnh. Nối tâm lục giác với sáu đỉnh tạo sáu tam giác đều. Các tứ giác đặc biệt xem [CĐ16](../16-tu-giac/index.md).
+
+<div data-thcs-cd-application="GEO20MICRO_001">Vận dụng chưa tải.</div>
+
+### 1.2. Chu vi và diện tích
+
+> **CÔNG THỨC — Các hình phẳng**
 >
-> **Lớp trọng tâm:** 6–9
-> **Mạch kiến thức:** Hình học/Đo lường
-> **Mức ưu tiên:** ⭐⭐⭐⭐
+> Chu vi là tổng độ dài đường bao (với đường tròn \(C=2\pi r\)); diện tích đo phần mặt hình.
 
----
+| Hình | Chu vi | Diện tích |
+| --- | --- | --- |
+| Tam giác | a+b+c | \(ah/2\) |
+| Hình vuông | 4a | \(a^2\) |
+| Hình chữ nhật | 2(a+b) | ab |
+| Hình bình hành | 2(a+b) | ah |
+| Hình thang | a+b+c+d | \((a+b)h/2\) |
+| Hình thoi | 4a | \(d_1d_2/2\) hoặc ah |
+| Hình tròn | \(2\pi r\) | \(\pi r^2\) |
 
-## 🧭 1. Bản đồ kiến thức
+Trong tam giác và hình bình hành, h ứng với đáy a; trong hình thang, a,b là hai đáy, h là chiều cao; trong hình thoi, \(d_1,d_2\) là hai đường chéo. Ví dụ sàn dài 2,5 m, rộng 120 cm=1,2 m, diện tích 3 m². Hình ghép thì cộng diện tích các phần không chồng nhau, trừ phần khoét; chu vi chỉ tính đường bao cần đo, không cộng cạnh chung bên trong.
 
-```text
-HÌNH HỌC TỔNG HỢP
-│
-├── Góc và đường thẳng
-│   └── song song • vuông góc • góc bằng nhau
-│
-├── Tam giác
-│   ├── bằng nhau
-│   ├── đồng dạng
-│   └── đường đặc biệt
-│
-├── Tứ giác
-│   └── bình hành • chữ nhật • thoi • vuông • nội tiếp
-│
-├── Tam giác vuông
-│   └── Pythagore • hệ thức lượng • lượng giác
-│
-├── Đường tròn
-│   └── góc nội tiếp • tiếp tuyến • hệ thức tích
-│
-└── Hình khối & đo lường
-    └── diện tích • thể tích • bài toán thực tế
-```
+<div data-thcs-cd-application="GEO20MICRO_003">Vận dụng chưa tải.</div>
 
-Mạch tư duy trọng tâm:
+### 1.3. Trục và tâm đối xứng
 
-**đọc giả thiết → đánh dấu quan hệ → tìm cấu hình quen thuộc → tạo kết quả trung gian → nối các kết quả thành chuỗi chứng minh.**
+> **ĐỊNH NGHĨA — Hai loại đối xứng**
+>
+> Trục đối xứng là đường thẳng mà khi gấp hình theo đó, hai phần chồng khít. Tâm đối xứng là điểm mà khi quay hình nửa vòng (180°) quanh đó, hình trùng với chính nó.
 
-### Infographic tổng quan
+| Hình | Số trục | Tâm đối xứng |
+| --- | ---: | --- |
+| Tam giác đều | 3 | Không |
+| Hình vuông | 4 | Giao hai đường chéo |
+| Chữ nhật không vuông | 2 | Giao hai đường chéo |
+| Hình thoi không vuông | 2 | Giao hai đường chéo |
+| Lục giác đều | 6 | Tâm hình |
+| Hình thang cân có hai đáy khác nhau | 1 | Không |
+| Hình tròn | Vô số | Tâm |
 
-![Infographic tổng quan Chuyên đề 20 – Hình học tổng hợp](../../assets/infographics/20/20-01-tong-quan.svg)
+Trên lưới ô vuông, để vẽ điểm đối xứng qua trục, lấy điểm bên kia theo đường vuông góc và cùng khoảng cách đến trục; điểm trên trục giữ nguyên. Đối xứng qua O: với A khác O, lấy A' sao cho O là trung điểm AA'. Hai phần có diện tích bằng nhau chưa đủ kết luận đối xứng.
 
----
+<div data-thcs-cd-application="GEO20MICRO_002">Vận dụng chưa tải.</div>
 
-## Minh họa trực quan
+## 2. Phương pháp chứng minh tổng hợp
 
-### 1. Tứ giác nội tiếp
+### 2.1. Đọc đề và chọn mục tiêu
+<span id="31-nguyen-tac-giai-bai-hinh-hoc-tong-hop"></span>
+<span id="quy-trinh-giai-bai-hinh-hoc-tong-hop"></span>
+<span id="bang-chien-luoc-nhan-dang"></span>
+<span id="meo-trinh-bay-bai-chung-minh"></span>
+<span id="37-bang-chon-chien-luoc"></span>
 
-<p align="center">
-  <img src="../../assets/geometry/20/20-tu-giac-noi-tiep-v1.svg"
-       alt="Minh họa tứ giác nội tiếp"
-       width="500">
-</p>
+![Các hướng chọn chiến lược](../../assets/infographics/20/20-02-chon-chien-luoc.svg)
 
-> Một tứ giác có bốn đỉnh cùng nằm trên một đường tròn được gọi là **tứ giác nội tiếp**.
+Đọc GT, KL; đánh dấu đúng dữ kiện song song, vuông góc, trung điểm, đường kính. Tìm mục tiêu trung gian có thể chứng minh. Mỗi bước ghi mệnh đề và căn cứ; không dùng trước kết luận. Với bài nhiều ý, tận dụng kết quả ý trước.
 
-Tính chất rất quan trọng:
+| Đích | Công cụ nên xét |
+| --- | --- |
+| Góc hoặc cạnh bằng nhau | Tam giác bằng nhau, đồng dạng, góc nội tiếp |
+| Song song | Góc so le trong, Thales đảo |
+| Vuông góc | Góc 90°, tiếp tuyến và bán kính |
+| Bốn điểm cùng đường tròn | Góc đối bù, đường kính chung |
+| Hệ thức tích | Đồng dạng hoặc hệ thức đường tròn |
+| Độ dài | Pythagore, đồng dạng, lượng giác |
 
-`∠A + ∠C = 180°`
+### 2.2. Từ song song đến đồng dạng và hệ thức
+<span id="32-cac-cau-noi-thuong-gap"></span>
+<span id="2-tam-giac-ong-dang-trong-bai-toan-tong-hop"></span>
+<span id="35-chien-luoc-chung-minh-he-thuc-o-dai"></span>
 
-`∠B + ∠D = 180°`
+![Hai tam giác đồng dạng](../../assets/geometry/20/20-tam-giac-dong-dang-v1.svg)
 
-Các dấu hiệu thường dùng để chứng minh một tứ giác nội tiếp:
+Trong ABC, D,E nằm trong AB,AC và DE song song BC. Ta có góc ADE bằng ABC, góc AED bằng ACB, nên \(\triangle ADE\sim\triangle ABC\) (g.g). Suy \(AD/AB=AE/AC\), rồi \(AD\cdot AC=AE\cdot AB\). Nếu AD=3, AB=5, AC=10 cm, AE=6 cm; hai tích đều bằng 30 cm². Muốn chứng minh một tích, hãy viết thành tỉ số có mẫu khác 0 rồi tìm đúng cặp tam giác.
 
-- tổng hai góc đối bằng `180°`;
-- nếu hai đỉnh nằm cùng phía đối với đường thẳng chứa một đoạn và cùng nhìn đoạn đó dưới hai góc bằng nhau, thì bốn điểm tương ứng cùng thuộc một đường tròn;
-- nếu hai góc cùng bằng `90°` và cùng nhìn một đoạn thẳng, thì các đỉnh của hai góc nằm trên đường tròn có đường kính là đoạn ấy.
+### 2.3. Nội tiếp và tiếp tuyến
+<span id="1-tu-giac-noi-tiep"></span>
+<span id="33-chien-luoc-chung-minh-tu-giac-noi-tiep"></span>
+<span id="34-chien-luoc-chung-minh-tiep-tuyen"></span>
 
----
+![Tứ giác nội tiếp](../../assets/geometry/20/20-tu-giac-noi-tiep-v1.svg)
 
-### 2. Tam giác đồng dạng trong bài toán tổng hợp
+Với tứ giác lồi, hai góc đối bù nhau là dấu hiệu nội tiếp. Nếu hai điểm C,D khác A,B, cùng phía đối với AB và góc ACB bằng ADB (không suy biến), bốn điểm cùng thuộc một đường tròn. Nếu hai góc AEB và AFB đều vuông, E,F khác A,B và khác nhau thì cùng thuộc đường tròn đường kính AB, không cần chúng cùng phía.
 
-<p align="center">
-  <img src="../../assets/geometry/20/20-tam-giac-dong-dang-v1.svg"
-       alt="Minh họa hai tam giác đồng dạng"
-       width="540">
-</p>
+Ví dụ ABC là tam giác nhọn, D,E lần lượt là chân đường cao từ B xuống AC và từ C xuống AB. Vì góc BDC và BEC đều vuông, B,C,D,E cùng thuộc đường tròn đường kính BC. Khi dùng tiếp các góc nội tiếp, phải kiểm đúng cung và vị trí của các đỉnh; không tự coi mọi góc nhìn cùng dây đều bằng nhau.
 
-Tam giác đồng dạng thường là “cầu nối” giữa phần góc và phần độ dài.
+Để chứng minh d là tiếp tuyến tại A của đường tròn tâm O, xác nhận A thuộc đường tròn, d đi qua A và OA vuông góc d. Chỉ vuông góc một bán kính mà không đi qua đầu bán kính chưa đủ.
 
-Nếu:
+### 2.4. Đồng dạng trong tam giác vuông
+<span id="3-ong-dang-trong-tam-giac-vuong"></span>
+<span id="mot-chuoi-suy-luan-mau"></span>
 
-`△ABC ∼ △DEF`
+![Đồng dạng trong tam giác vuông](../../assets/geometry/20/20-dong-dang-tam-giac-vuong-v1.svg)
 
-thì:
+ABC vuông A, AH là đường cao xuống BC. Từ các cặp góc bằng nhau, \(\triangle AHB\sim\triangle CHA\). Suy \(AH/CH=BH/AH\), nên \(AH^2=BH\cdot CH\). Với BH=4 cm, CH=9 cm, AH=6 cm. Đây là một chuỗi góc → đồng dạng → tỉ lệ → hệ thức, không dựa vào đo hình. Xem [CĐ18](../18-he-thuc-luong/index.md) cho các hệ thức còn lại.
 
-`AB/DE = BC/EF = AC/DF`
+### 2.5. Thẳng hàng và đồng quy
+<span id="35a-tu-muc-tieu-chung-minh-en-chuoi-can-cu-thang-hang-va-ong-quy"></span>
 
-và các góc tương ứng bằng nhau.
+Cho A,B,C phân biệt, d không qua A, AB và AC cùng song song d. Theo tiên đề Euclid, qua A chỉ có một đường song song d, nên AB và AC trùng nhau; ba điểm thẳng hàng.
 
-Trong bài hình học tổng hợp, đồng dạng thường được dùng để:
+Trong ABC, O là giao hai trung trực AB,AC. Ta có OA=OB, OA=OC, suy OB=OC. Vì thế O thuộc trung trực BC và ba đường trung trực đồng quy tại O. Cả hai ví dụ đều xác định mục tiêu trước rồi tìm căn cứ; không khẳng định thẳng hàng hoặc đồng quy chỉ từ hình.
 
-- suy ra tỉ số đoạn thẳng;
-- chứng minh hai tích đoạn thẳng bằng nhau;
-- chứng minh một hệ thức độ dài;
-- tạo bước trung gian để chứng minh tiếp tuyến hoặc nội tiếp.
+## 3. Hộp chữ nhật, lập phương và lăng trụ đứng
 
----
+### 3.1. Hộp chữ nhật và lập phương
+<span id="36-o-luong-va-hinh-khoi"></span>
+<span id="hinh-hop-chu-nhat"></span>
 
-### 3. Đồng dạng trong tam giác vuông
+![Hộp chữ nhật](../../assets/geometry/20/20-hinh-hop-chu-nhat.svg)
 
-<p align="center">
-  <img src="../../assets/geometry/20/20-dong-dang-tam-giac-vuong-v1.svg"
-       alt="Minh họa các tam giác đồng dạng trong tam giác vuông"
-       width="520">
-</p>
+Hộp chữ nhật có 6 mặt chữ nhật, 8 đỉnh, 12 cạnh; lập phương có 6 mặt vuông bằng nhau. Hình khai triển gồm sáu mặt ghép đúng cạnh, gấp lại không chồng lặp. Với đáy a×b, cao h:
 
-Khi từ góc vuông hạ đường cao xuống cạnh huyền, thường xuất hiện ba tam giác đồng dạng.
+> **CÔNG THỨC — Hộp chữ nhật và lập phương**
+>
+> Hộp: \(S_{xq}=2(a+b)h,\ S_{tp}=2(ab+ah+bh),\ V=abh\).
+>
+> Lập phương cạnh a: \(S_{xq}=4a^2,\ S_{tp}=6a^2,\ V=a^3\).
 
-Đây là cấu hình đặc biệt quan trọng vì từ đồng dạng có thể suy ra các hệ thức lượng như:
+Ví dụ hộp 4×3×2 cm, thể tích 24 cm³, xung quanh 28 cm², toàn phần 52 cm². Hộp không nắp thì trừ diện tích nắp, không dùng nguyên công thức toàn phần.
 
-`AH² = BH × CH`
+<div data-thcs-cd-application="GEO20MICRO_004">Vận dụng chưa tải.</div>
 
-`AB² = BH × BC`
+<div data-thcs-cd-application="GEO20MICRO_005">Vận dụng chưa tải.</div>
 
-`AC² = CH × BC`
+### 3.2. Lăng trụ đứng
+<span id="lang-tru-ung"></span>
 
-Vì vậy, khi gặp tam giác vuông có đường cao xuống cạnh huyền, nên kiểm tra ngay các cặp tam giác đồng dạng.
+![Lăng trụ đứng](../../assets/geometry/20/20-lang-tru-dung.svg)
 
----
+Hai đáy là đa giác bằng nhau nằm trên hai mặt phẳng song song; các mặt bên là hình chữ nhật, cạnh bên vuông góc đáy và dài bằng chiều cao. Lăng trụ đứng tam giác có 6 đỉnh,9 cạnh,5 mặt; lăng trụ đứng tứ giác có 8 đỉnh,12 cạnh,6 mặt.
 
-### Quy trình giải bài hình học tổng hợp
+> **CÔNG THỨC — Lăng trụ đứng**
+>
+> \(S_{xq}=P_{\text{đáy}}h,\ S_{tp}=S_{xq}+2S_{\text{đáy}},\ V=S_{\text{đáy}}h\).
 
-```text
-Đọc kỹ giả thiết
-      ↓
-Đánh dấu góc bằng nhau, vuông góc, song song
-      ↓
-Tìm tam giác đồng dạng
-      ↓
-Suy ra góc hoặc tỉ số đoạn thẳng
-      ↓
-Kiểm tra khả năng có tứ giác nội tiếp / tiếp tuyến
-      ↓
-Kết hợp các kết quả trung gian
-      ↓
-Hoàn thành chứng minh hoặc tính toán
-```
+Ví dụ chu vi đáy 12 cm, diện tích đáy 6 cm², cao 5 cm thì xung quanh 60 cm², toàn phần 72 cm², thể tích 30 cm³. Phân biệt chiều cao của hình đáy với chiều cao lăng trụ.
 
----
+<div data-thcs-cd-application="GEO20MICRO_006">Vận dụng chưa tải.</div>
 
-### Bảng chiến lược nhận dạng
+## 4. Hình chóp đều
 
-| Dấu hiệu trong hình | Hướng suy nghĩ ưu tiên |
-|---|---|
-| Có nhiều góc bằng nhau | Tam giác đồng dạng |
-| Có hai góc vuông | Tứ giác nội tiếp |
-| Có tổng hai góc đối bằng `180°` | Tứ giác nội tiếp |
-| Có tiếp tuyến | Bán kính vuông góc tiếp tuyến, góc tạo bởi tiếp tuyến và dây |
-| Có đường tròn + nhiều đoạn cắt nhau | Tích đoạn thẳng, đồng dạng |
-| Có đường cao trong tam giác vuông | Đồng dạng + hệ thức lượng |
-| Có song song | Thales + góc bằng nhau + đồng dạng |
+### 4.1. Thành phần và khai triển
+<span id="hinh-chop-tam-giac-eu-va-hinh-chop-tu-giac-eu"></span>
 
----
+![Hình chóp đều](../../assets/geometry/20/20-hinh-chop-deu.svg)
 
-### Mẹo trình bày bài chứng minh
+Hình chóp tam giác đều có đáy tam giác đều, ba mặt bên là tam giác cân bằng nhau; hình chóp tứ giác đều có đáy vuông, bốn mặt bên là tam giác cân bằng nhau. Chân đường cao ở tâm đáy. Hình khai triển gồm đáy và các tam giác cân gắn vào từng cạnh đáy. Trung đoạn d là chiều cao của mặt bên từ đỉnh chóp đến trung điểm cạnh đáy; h là chiều cao vuông góc mặt đáy, không phải d.
 
-1. Mỗi kết luận nên có lý do ngay sau đó.
-2. Khi chứng minh hai tam giác đồng dạng, ghi đúng thứ tự các đỉnh tương ứng.
-3. Không viết tỉ số trước khi xác định đúng cặp cạnh tương ứng.
-4. Nếu cần chứng minh một tích đoạn thẳng, thử biến đổi về tỉ số rồi tìm tam giác đồng dạng.
-5. Nếu cần chứng minh bốn điểm cùng thuộc một đường tròn, ưu tiên tìm hai góc đối bù nhau; hoặc tìm hai góc bằng nhau cùng nhìn một đoạn với điều kiện vị trí phù hợp.
+<div data-thcs-cd-application="GEO20MICRO_007">Vận dụng chưa tải.</div>
 
----
+### 4.2. Diện tích và thể tích
 
-### Một chuỗi suy luận mẫu
+> **CÔNG THỨC — Hình chóp đều**
+>
+> Với p là nửa chu vi đáy, d là trung đoạn, h là chiều cao: \(S_{xq}=pd,\ S_{tp}=pd+S_{\text{đáy}},\ V=S_{\text{đáy}}h/3\).
 
-Ví dụ trong một bài có đường tròn và tam giác:
+Ví dụ chóp tứ giác đều cạnh đáy 6 cm, chiều cao 4 cm. Trung đoạn \(d=\sqrt{4^2+3^2}=5\) cm; p=12 cm. Sxq=60 cm², Stp=96 cm², V=48 cm³. Với đáy tam giác đều cạnh a, diện tích đáy \(a^2\sqrt3/4\), suy từ Pythagore và công thức diện tích tam giác. Đừng dùng chiều cao h thay trung đoạn d khi tính diện tích bên.
 
-```text
-∠ABC = ∠ADC
-      ↓
-A, B, C, D cùng thuộc một đường tròn
-      ↓
-Khai thác các góc nội tiếp cùng chắn một cung
-      ↓
-Tìm được hai tam giác đồng dạng
-      ↓
-Suy ra tỉ số cạnh
-      ↓
-Chứng minh hệ thức cần tìm
-```
+<div data-thcs-cd-application="GEO20MICRO_008">Vận dụng chưa tải.</div>
 
-> Hình học tổng hợp không yêu cầu nhớ một “công thức duy nhất”. Quan trọng nhất là nhận ra **chuỗi liên kết giữa các kiến thức**.
+<div data-thcs-cd-application="GEO20MICRO_009">Vận dụng chưa tải.</div>
 
----
+## 5. Hình trụ, nón, cầu
 
-## 🎯 2. Mục tiêu cần đạt
+### 5.1. Hình trụ
+<span id="hinh-tru"></span>
 
-Sau khi hoàn thành chuyên đề, học sinh cần:
+![Hình trụ](../../assets/geometry/20/20-hinh-tru.svg)
 
-- [ ] Nhận ra được cấu hình hình học quen thuộc trong một bài tổng hợp.
-- [ ] Biết chọn công cụ phù hợp giữa đồng dạng, nội tiếp, tiếp tuyến, Thales và hệ thức lượng.
-- [ ] Xây dựng được chuỗi suy luận gồm nhiều bước trung gian.
-- [ ] Chứng minh được quan hệ góc, song song, vuông góc, đồng dạng, nội tiếp.
-- [ ] Chứng minh và tính được các hệ thức độ dài.
-- [ ] Giải được bài đo lường và hình khối cơ bản, gồm lăng trụ đứng, hình chóp đều, hình trụ, hình nón và hình cầu.
-- [ ] Trình bày bài chứng minh có lý do rõ ràng ở từng bước.
+Quay hình chữ nhật quanh một cạnh được hình trụ, hai đáy tròn bằng nhau và song song. Đường sinh bằng chiều cao h. Khai triển mặt xung quanh là hình chữ nhật dài \(2\pi r\), rộng h.
 
----
+> **CÔNG THỨC — Hình trụ**
+>
+> \(S_{xq}=2\pi rh,\ S_{tp}=2\pi rh+2\pi r^2,\ V=\pi r^2h\).
 
-## 📖 3. Kiến thức cốt lõi
+Ví dụ r=3 cm, h=4 cm: Sxq=24π cm², Stp=42π cm², V=36π cm³.
 
-### 3.0. KNTT Core nền tảng hình phẳng và đối xứng
+<div data-thcs-cd-application="GEO20MICRO_012">Vận dụng chưa tải.</div>
 
-Trước phần tổng hợp, cần chắc các nội dung Core lớp 6:
+### 5.2. Hình nón
+<span id="hinh-non"></span>
 
-- nhận biết tam giác đều, hình vuông, lục giác đều và các tứ giác đặc biệt;
-- tính chu vi, diện tích các hình phẳng quen thuộc trong bài đo lường thực tế;
-- **trục đối xứng:** đường thẳng mà phép đối xứng qua đó biến hình thành chính nó;
-- **tâm đối xứng:** điểm mà phép đối xứng tâm qua đó biến hình thành chính nó.
+![Hình nón](../../assets/geometry/20/20-hinh-non.svg)
 
-### 3.1. Nguyên tắc giải bài hình học tổng hợp
+Quay tam giác vuông quanh một cạnh góc vuông được hình nón tròn xoay. Có một đáy tròn và một đỉnh. Đường sinh l, bán kính r và chiều cao h thỏa \(l^2=r^2+h^2\). Mặt bên khai triển thành hình quạt bán kính l, độ dài cung \(2\pi r\); góc ở tâm quạt bằng \(360^\circ r/l\).
 
-Một bài tổng hợp thường không dùng một định lý duy nhất. Cần ghép nhiều mảnh kiến thức.
+> **CÔNG THỨC — Hình nón**
+>
+> \(S_{xq}=\pi rl,\ S_{tp}=\pi rl+\pi r^2,\ V=\pi r^2h/3\).
 
-Quy trình nên dùng:
+Ví dụ r=3 cm, h=4 cm thì l=5 cm, Sxq=15π cm², Stp=24π cm², V=12π cm³. Không dùng l thay h trong thể tích.
 
-1. Đọc kỹ giả thiết và kết luận.
-2. Đánh dấu song song, vuông góc, trung điểm, tiếp tuyến, đường kính.
-3. Tìm tam giác có khả năng đồng dạng.
-4. Kiểm tra khả năng xuất hiện tứ giác nội tiếp.
-5. Tìm các tỉ số hoặc hệ thức trung gian.
-6. Chỉ sau đó mới hướng tới kết luận cuối.
+<div data-thcs-cd-application="GEO20MICRO_011">Vận dụng chưa tải.</div>
 
-### Infographic – Chọn chiến lược
+### 5.3. Mặt cầu và hình cầu
+<span id="hinh-cau"></span>
 
-![Infographic chọn chiến lược giải hình học tổng hợp](../../assets/infographics/20/20-02-chon-chien-luoc.svg)
+![Hình cầu](../../assets/geometry/20/20-hinh-cau.svg)
 
-### 3.2. Các “cầu nối” thường gặp
+Quay nửa đường tròn quanh đường kính tạo mặt cầu; quay nửa hình tròn tạo hình cầu. Mọi điểm trên mặt cầu cách tâm O đúng r; trong hình cầu, khoảng cách không vượt quá r. Mặt phẳng qua tâm cắt mặt cầu theo đường tròn lớn bán kính r. Nếu cách tâm một khoảng d<r, bán kính đường tròn giao tuyến là \(\sqrt{r^2-d^2}\).
 
-**Từ song song đến đồng dạng**
+> **CÔNG THỨC — Mặt cầu và hình cầu**
+>
+> \(S=4\pi r^2,\ V=4\pi r^3/3\).
 
-`DE ∥ BC`
+Với r=3 cm, S=36π cm², V=36π cm³. Nửa hình cầu có thể tích bằng nửa thể tích cầu; nếu tính bề mặt kín của bán cầu đặc, cộng mặt tròn đáy vào phần mặt cong, được \(3\pi r^2\).
 
-→ góc tương ứng bằng nhau
+<div data-thcs-cd-application="GEO20MICRO_013">Vận dụng chưa tải.</div>
 
-→ hai tam giác đồng dạng
+<div data-thcs-cd-application="GEO20MICRO_015">Vận dụng chưa tải.</div>
 
-→ suy ra tỉ số cạnh.
+## 6. Đo lường thực tế
 
-**Từ hai góc vuông đến nội tiếp**
+### 6.1. Khối ghép và phần rỗng
 
-Nếu:
+Tách khối thành các phần quen thuộc không chồng lấn. Cộng thể tích phần ghép hoặc trừ phần bị khoét nằm trong khối. Khi tính diện tích ngoài, không tính mặt chung nằm bên trong. Ví dụ trụ bán kính 3 cm, cao 4 cm ghép với nón cùng đáy, cao 4 cm: tổng thể tích 36π+12π=48π cm³. Nếu mặt dưới kín, diện tích ngoài gồm mặt xung quanh trụ 24π, mặt bên nón 15π và đáy dưới 9π, tổng 48π cm².
 
-`∠AEB = ∠AFB = 90°`
+### 6.2. Đổi đơn vị và kiểm kết quả
+<span id="kiem-tra-on-vi"></span>
 
-thì `E`, `F` cùng nằm trên đường tròn đường kính `AB`.
+Cùng đơn vị độ dài trước khi tính. \(1\text{ m}^2=10000\text{ cm}^2,\ 1\text{ m}^3=1000\text{ dm}^3=1000\) lít, \(1\text{ dm}^3=1\) lít, \(1\text{ cm}^3=1\) mL. Ví dụ 2,5 m³ bằng 2500 lít. Với vật chìm hoàn toàn không hút nước, bình không tràn, thể tích nước dâng bằng thể tích phần vật chìm; bể hộp có đáy 100 cm² và vật 200 cm³ làm nước dâng 2 cm. Giữ π hoặc độ chính xác trung gian, làm tròn cuối.
 
-**Từ đồng dạng đến hệ thức tích**
+**Ôn lại:**
 
-Nếu:
+<span id="1-ban-o-kien-thuc"></span>
+<span id="minh-hoa-truc-quan"></span>
+<span id="2-muc-tieu-can-at"></span>
+<span id="3-kien-thuc-cot-loi"></span>
+<span id="4-kien-thuc-lien-quan"></span>
+<span id="7-loi-sai-thuong-gap"></span>
+<span id="8-luyen-tap"></span>
+<span id="9-tu-kiem-tra"></span>
+<span id="10-lien-ket-roadmap"></span>
+<span id="11-ieu-kien-hoan-thanh"></span>
 
-`AB/AC = AD/AE`
+[CĐ17 – Thales](../17-thales-dong-dang/index.md) · [CĐ18 – Hệ thức lượng](../18-he-thuc-luong/index.md) · [CĐ19 – Đường tròn](../19-duong-tron/index.md) · [CĐ24 – Bài toán thực tế](../24-bai-toan-thuc-te/index.md).
 
-thì có thể biến đổi thành:
+## Các dạng bài cần nắm vững { #5-cac-dang-bai-can-nam-vung }
 
-`AB × AE = AC × AD`
-
-### 3.3. Chiến lược chứng minh tứ giác nội tiếp
-
-Các dấu hiệu ưu tiên:
-
-- tổng hai góc đối bằng `180°`;
-- hai góc bằng nhau cùng nhìn một đoạn, với hai đỉnh góc nằm cùng phía đối với đường thẳng chứa đoạn đó;
-- hai góc vuông cùng nhìn một đoạn, từ đó nhận ra đường tròn có đường kính là đoạn ấy;
-- bốn điểm cùng nằm trên một đường tròn đã xác định.
-
-### 3.4. Chiến lược chứng minh tiếp tuyến
-
-Muốn chứng minh đường thẳng `d` là tiếp tuyến tại `A`, thường chứng minh:
-
-`OA ⟂ d`
-
-với `A` thuộc đường tròn tâm `O`.
-
-Trong bài khó, quan hệ vuông góc này thường được suy ra từ:
-- góc nội tiếp;
-- tam giác đồng dạng;
-- tổng góc;
-- tứ giác nội tiếp.
-
-### 3.5. Chiến lược chứng minh hệ thức độ dài
-
-Nếu cần chứng minh dạng:
-
-`AB × CD = EF × GH`
-
-hãy thử:
-
-1. biến thành một tỉ lệ;
-2. tìm hai tam giác đồng dạng tạo ra tỉ lệ đó;
-3. hoặc kiểm tra cấu hình hai dây cắt nhau / tiếp tuyến – cát tuyến.
-
-### 3.5A. Từ mục tiêu chứng minh đến chuỗi căn cứ: thẳng hàng và đồng quy
-
-Bên cạnh các chuỗi nội tiếp → đồng dạng → hệ thức tích, hãy xác định **đích cần chứng minh** trước khi chọn công cụ:
-
-| Mục tiêu | Cách tìm căn cứ |
-|---|---|
-| Ba điểm thẳng hàng | Chứng minh hai đường qua cùng một điểm trùng nhau; hoặc chứng minh một góc bẹt |
-| Ba đường đồng quy | Lấy giao điểm của hai đường rồi chứng minh điểm đó cũng nằm trên đường thứ ba |
-
-**Ví dụ 1 — Chứng minh thẳng hàng bằng tính duy nhất của đường song song.** Cho `d` là một đường thẳng không đi qua `A`, ba điểm `A, B, C` phân biệt, `AB ∥ d` và `AC ∥ d`. Qua `A` chỉ có **một** đường thẳng song song với `d` (tiên đề Euclid). Vì thế `AB` và `AC` là cùng một đường thẳng, suy ra `A, B, C` thẳng hàng.
-
-**Ví dụ 2 — Chứng minh đồng quy bằng tính chất đường trung trực.** Trong tam giác `ABC`, gọi `O` là giao điểm đường trung trực của `AB` và đường trung trực của `AC`.
-
-1. Vì `O` thuộc trung trực `AB` nên `OA = OB`.
-2. Vì `O` thuộc trung trực `AC` nên `OA = OC`.
-3. Suy ra `OB = OC`, nên `O` cũng thuộc trung trực `BC`.
-4. Vậy ba đường trung trực của tam giác **đồng quy tại `O`**.
-
-**Tự kiểm tra lời chứng minh:** Căn cứ nào được cho sẵn? Kết quả trung gian nào đã chứng minh? Bước cuối có thật sự suy ra đúng điều phải chứng minh, hay chỉ là điều nhìn thấy trên hình?
-
-### Infographic – Chuỗi suy luận
-
-![Infographic các chuỗi suy luận mẫu trong hình học tổng hợp](../../assets/infographics/20/20-03-chuoi-suy-luan.svg)
-
-### 3.6. Đo lường và hình khối
-
-Phần hình khối cần được học như một mạch xuyên suốt lớp 6–9, không chỉ là một công thức thể tích.
-
-**Hình chữ nhật**
-
-`S = a × b`
-
-**Tam giác**
-
-`S = 1/2 × a × h`
-
-**Hình tròn**
-
-`S = πr²`
-
-`C = 2πr`
-
-#### Hình hộp chữ nhật
-
-<p align="center">
-  <img src="../../assets/geometry/20/20-hinh-hop-chu-nhat.svg"
-       alt="Hình hộp chữ nhật với ba kích thước a, b, c"
-       width="520">
-</p>
-
-Nếu ba kích thước của hình hộp chữ nhật là `a`, `b`, `c` thì:
-
-`V = a × b × c`
-
-> Ba kích thước phải được đổi về **cùng đơn vị độ dài** trước khi tính thể tích.
-
-#### Lăng trụ đứng
-
-<p align="center">
-  <img src="../../assets/geometry/20/20-lang-tru-dung.svg"
-       alt="Lăng trụ đứng với chu vi đáy P_đáy, diện tích đáy S_đáy và chiều cao h"
-       width="520">
-</p>
-
-Với chu vi đáy `P_đáy`, diện tích đáy `S_đáy`, chiều cao `h`:
-
-`S_xq = P_đáy × h`
-
-`V = S_đáy × h`
-
-> Hình hộp chữ nhật là một trường hợp của lăng trụ đứng; công thức `V = S_đáy × h` vẫn áp dụng.
-
-#### Hình chóp tam giác đều và hình chóp tứ giác đều
-
-<p align="center">
-  <img src="../../assets/geometry/20/20-hinh-chop-deu.svg"
-       alt="Hình chóp đều với nửa chu vi đáy p, diện tích đáy S_đáy, chiều cao h và trung đoạn d"
-       width="520">
-</p>
-
-Với `p` là **nửa chu vi đáy**, `d` là trung đoạn của hình chóp đều, `h` là chiều cao:
-
-`S_xq = p × d`
-
-`V = 1/3 × S_đáy × h`
-
-> Không nhầm `d` (trung đoạn nằm trên mặt bên) với `h` (đường cao vuông góc với mặt đáy).
-
-#### Hình trụ
-
-<p align="center">
-  <img src="../../assets/geometry/20/20-hinh-tru.svg"
-       alt="Hình trụ với bán kính đáy r và chiều cao h"
-       width="500">
-</p>
-
-Với bán kính đáy `r`, chiều cao `h`:
-
-`S_xq = 2πrh`
-
-`S_tp = 2πrh + 2πr² = 2πr(h + r)`
-
-`V = πr²h`
-
-#### Hình nón
-
-<p align="center">
-  <img src="../../assets/geometry/20/20-hinh-non.svg"
-       alt="Hình nón với bán kính đáy r, chiều cao h và đường sinh l"
-       width="500">
-</p>
-
-Với bán kính đáy `r`, chiều cao `h`, đường sinh `l`:
-
-`S_xq = πrl`
-
-`S_tp = πrl + πr² = πr(l + r)`
-
-`V = 1/3 πr²h`
-
-Trong hình nón tròn xoay vuông, `l² = r² + h²`.
-
-#### Hình cầu
-
-<p align="center">
-  <img src="../../assets/geometry/20/20-hinh-cau.svg"
-       alt="Hình cầu tâm O với bán kính r"
-       width="480">
-</p>
-
-Với bán kính `r`:
-
-`S_mặt cầu = 4πr²`
-
-`V_hình cầu = 4/3 πr³`
-
-#### Kiểm tra đơn vị
-
-- độ dài: `cm`, `m`, ...;
-- diện tích: `cm²`, `m²`, ...;
-- thể tích: `cm³`, `m³`, ... .
-
-Khi bài cho nhiều đơn vị khác nhau, phải đổi về cùng một đơn vị **trước khi** thay vào công thức.
-
-### 3.7. Bảng chọn chiến lược
-
-| Mục tiêu | Hướng ưu tiên |
-|---|---|
-| Chứng minh hai góc bằng nhau | Nội tiếp, đồng dạng |
-| Chứng minh song song | Góc so le trong, Thales đảo |
-| Chứng minh vuông góc | Góc 90°, bán kính – tiếp tuyến |
-| Chứng minh nội tiếp | Hai góc đối bù / hai góc bằng nhau cùng nhìn một đoạn với điều kiện vị trí phù hợp |
-| Chứng minh hệ thức tích | Đồng dạng / hai dây / tiếp tuyến–cát tuyến |
-| Tính độ dài | Đồng dạng / Pythagore / lượng giác |
-| Tính diện tích, thể tích | Chọn đúng công thức và đơn vị |
-
----
-
-## 🔗 4. Kiến thức liên quan
-
-- **Kiến thức nên ôn trước:** [14 – Tam giác](../14-tam-giac/index.md), [15 – Các đường đồng quy](../15-duong-dong-quy/index.md), [16 – Tứ giác](../16-tu-giac/index.md), [17 – Thales và đồng dạng](../17-thales-dong-dang/index.md), [18 – Hệ thức lượng](../18-he-thuc-luong/index.md), [19 – Đường tròn](../19-duong-tron/index.md)
-- **Chuyên đề sử dụng tiếp:** [24 – Bài toán thực tế](../24-bai-toan-thuc-te/index.md), [25 – Tổng hợp ôn thi vào 10](../25-tong-hop-on-thi-10/index.md)
-
----
-
-## 🧩 5. Các dạng bài cần nắm vững
-
-### Infographic – Đo lường, trình bày và lỗi sai
+**Infographic – Đo lường, trình bày và lỗi sai**
 
 ![Infographic đo lường, trình bày và lỗi sai Chuyên đề 20](../../assets/infographics/20/20-04-do-luong-trinh-bay-loi-sai.svg)
 
-### Dạng 1. Chứng minh tứ giác nội tiếp
+### Dạng 1. Chứng minh tứ giác nội tiếp { #dang-1-chung-minh-tu-giac-noi-tiep }
 
 Tìm hai góc đối bù; hoặc hai góc bằng nhau cùng nhìn một đoạn với điều kiện vị trí phù hợp; hoặc hai góc vuông cùng nhìn một đoạn để nhận ra đường tròn có đường kính chung.
 
-### Dạng 2. Chứng minh hai tam giác đồng dạng
+### Dạng 2. Chứng minh hai tam giác đồng dạng { #dang-2-chung-minh-hai-tam-giac-ong-dang }
 
 Thường xuất hiện sau khi đã có các góc bằng nhau từ nội tiếp hoặc song song.
 
-### Dạng 3. Chứng minh tiếp tuyến
+### Dạng 3. Chứng minh tiếp tuyến { #dang-3-chung-minh-tiep-tuyen }
 
 Đưa bài toán về chứng minh vuông góc với bán kính tại tiếp điểm.
 
-### Dạng 4. Chứng minh hệ thức tích
+### Dạng 4. Chứng minh hệ thức tích { #dang-4-chung-minh-he-thuc-tich }
 
 Đưa tích về tỉ số và tìm cặp tam giác đồng dạng.
 
-### Dạng 5. Chứng minh song song / vuông góc
+### Dạng 5. Chứng minh song song / vuông góc { #dang-5-chung-minh-song-song-vuong-goc }
 
 Dùng góc bằng nhau, Thales đảo, tính chất tiếp tuyến hoặc nội tiếp.
 
-### Dạng 6. Tính độ dài và góc
+### Dạng 6. Tính độ dài và góc { #dang-6-tinh-o-dai-va-goc }
 
 Kết hợp đồng dạng, Pythagore, lượng giác, hệ thức đường tròn.
 
-### Dạng 7. Đo lường và hình khối
+### Dạng 7. Đo lường và hình khối { #dang-7-o-luong-va-hinh-khoi }
 
 Tính diện tích xung quanh, diện tích toàn phần, thể tích và đổi đơn vị cho lăng trụ đứng, hình chóp đều, hình trụ, hình nón và hình cầu. Với hình ghép, tách vật thể thành các khối quen thuộc rồi cộng/trừ thể tích hoặc diện tích phù hợp.
 
-### Dạng 8. Bài hình tổng hợp nhiều ý
+### Dạng 8. Bài hình tổng hợp nhiều ý { #dang-8-bai-hinh-tong-hop-nhieu-y }
 
 Mỗi ý thường tạo dữ kiện cho ý sau. Cần tận dụng kết quả đã chứng minh thay vì làm lại từ đầu.
 
 ---
 
-## 🚀 6. Dạng bài thi vào lớp 10
+## 6. Dạng bài thi vào lớp 10 { #6-dang-bai-thi-vao-lop-10 }
 
 Trong Roadmap ôn thi vào lớp 10, đây là chuyên đề tổng hợp giúp kết nối các công cụ hình học đã học.
 
@@ -515,57 +301,4 @@ Mức ưu tiên ôn thi: **⭐⭐⭐⭐**.
 
 ---
 
-## ⚠️ 7. Lỗi sai thường gặp
-
-| Lỗi sai | Cách tránh |
-|---|---|
-| Lao ngay vào kết luận cuối | Tìm các kết quả trung gian trước |
-| Viết tam giác đồng dạng sai thứ tự | Đánh dấu đỉnh tương ứng |
-| Dùng kết quả chưa chứng minh | Mỗi bước cần lý do |
-| Thấy hai góc vuông nhưng không nghĩ đến nội tiếp | Kiểm tra đường tròn đường kính chung |
-| Chứng minh tiếp tuyến thiếu điều kiện điểm thuộc đường tròn | Phải đủ cả hai điều kiện |
-| Biến đổi hệ thức tích không nhất quán | Viết về một tỉ lệ rõ ràng trước |
-| Sai đơn vị diện tích / thể tích | Ghi `cm²`, `m²`, `cm³`, `m³` đúng loại |
-
----
-
-## 📝 8. Luyện tập
-
-Phần luyện tập chính đã chuyển sang **Practice Room** để tách rõ KNTT Core với Entrance10/Challenge và ghi learner evidence theo skill.
-
-- **→ [Mở Practice Room](bai-tap.md)**
-
----
-
-## ✅ 9. Tự kiểm tra
-
-Sau khi luyện, làm **Core Readiness Check**. Kết quả là **soft mastery**: dùng để gợi ý ôn lại, không khóa lộ trình.
-
-- **→ [Mở Core Readiness Check](tu-kiem-tra.md)**
-
----
-
-## 🔄 10. Liên kết Roadmap
-
-- **→ Tiếp theo:** [21 – Thống kê và thu thập dữ liệu](../21-thong-ke/index.md)
-
-- **← Kiến thức nền:** [14 – Tam giác](../14-tam-giac/index.md) → [19 – Đường tròn](../19-duong-tron/index.md)
-- **→ Ứng dụng tiếp:** [24 – Bài toán thực tế](../24-bai-toan-thuc-te/index.md)
-- **→ Tổng hợp cuối:** [25 – Ôn thi vào 10](../25-tong-hop-on-thi-10/index.md)
-
-- **✏️ Luyện tập:** [Bài tập Chuyên đề 20](bai-tap.md)
-- **✅ Tự kiểm tra:** [Tự kiểm tra Chuyên đề 20](tu-kiem-tra.md)
-
-Xem toàn bộ hệ thống tại [Blueprint 25 chuyên đề](../../roadmap/blueprint-25-chuyen-de.md).
-
----
-
-## 🏁 11. Điều kiện hoàn thành
-
-- [ ] Đã học đủ 5 chặng KNTT Core ở đầu trang.
-- [ ] Đã luyện Practice Room và chữa lại các câu sai.
-- [ ] Đã làm Core Readiness Check; khoảng 80% trở lên là tín hiệu sẵn sàng.
-- [ ] Không suy dữ kiện từ hình vẽ; công thức đo lường dùng đúng đại lượng và đơn vị.
-
-!!! note "Soft Mastery"
-    Kết quả không khóa chuyên đề tiếp theo; evidence yếu chỉ tạo gợi ý ôn đúng skill.
+Tham chiếu vị trí bài luyện: giữ mapping CT20 hiện hữu trong hooks/entrance10_links_r20.py; kiểm nội dung thực, dạng thiếu đại diện và đích mở ở bước coverage. Mức ưu tiên là Roadmap, không suy thành tần suất đề thi.

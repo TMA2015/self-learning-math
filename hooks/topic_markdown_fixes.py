@@ -445,6 +445,9 @@ def on_page_markdown(markdown, page, config, files):
         "kien-thuc/14-tam-giac/index.md": ("14", "13-goc-va-duong-thang", "15-duong-dong-quy"),
         "kien-thuc/15-duong-dong-quy/index.md": ("15", "14-tam-giac", "16-tu-giac"),
         "kien-thuc/16-tu-giac/index.md": ("16", "15-duong-dong-quy", "17-thales-dong-dang"),
+        "kien-thuc/17-thales-dong-dang/index.md": ("17", "16-tu-giac", "18-he-thuc-luong"),
+        "kien-thuc/18-he-thuc-luong/index.md": ("18", "17-thales-dong-dang", "19-duong-tron"),
+        "kien-thuc/20-hinh-hoc-tong-hop/index.md": ("20", "19-duong-tron", "21-thong-ke"),
     }
     def project_knowledge_without_draft_reference(markdown):
         # Owner 11/12: retain both reference sections verbatim in the
@@ -460,7 +463,7 @@ def on_page_markdown(markdown, page, config, files):
         # All historical explicit heading IDs remain valid page destinations.
         # Do not retain the removed headings, tables, guidance or action links
         # in HTML, including hidden DOM accessible to Tutor or navigation.
-        ids = re.findall(r'(?m)^#{1,6} [^\n]*\{\s*#([a-z0-9_-]+)\s*\}[ \t]*, reference)
+        ids = re.findall(r'(?m)^#{1,6} [^\n]*\{\s*#([a-z0-9_-]+)\s*\}[ \t]*$', reference)
         headings = re.findall(r'(?m)^#{1,6} [^\n]*$', reference)
         raw_ids = re.findall(r"""(?i)\bid\s*=\s*["']([^"']+)["']""", reference)
         if len(ids) != len(headings) or raw_ids or len(set(ids)) != len(ids):

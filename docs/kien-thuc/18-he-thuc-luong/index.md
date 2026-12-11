@@ -1,350 +1,208 @@
-# Chuyên đề 18 – Hệ thức lượng trong tam giác vuông
+# Chuyên đề 18 – Hệ thức lượng trong tam giác vuông { #chuyen-e-18-he-thuc-luong-trong-tam-giac-vuong }
 
-> **Trạng thái:** Đã kiểm định nội dung học thuật; cấu trúc Roadmap chuẩn 11 mục.
+Muốn đo chiều cao một tòa nhà mà không leo lên đỉnh, ta có thể đo góc nhìn và khoảng cách ngang. Những hệ thức trong tam giác vuông kết nối độ dài với góc, giúp giải cả bài hình học và đo đạc thực tế.
+
+## 1. Tam giác vuông và Pythagore
+
+### 1.1. Cạnh và định lí thuận
+<span id="31-inh-ly-pythagore"></span>
+
+> **CÔNG THỨC — Pythagore**
 >
-> **Lớp trọng tâm:** 9
-> **Mạch kiến thức:** Hình học/Đo lường
-> **Mức ưu tiên:** ⭐⭐⭐⭐⭐
+> Nếu tam giác ABC vuông tại A thì \(BC^2=AB^2+AC^2\). BC đối diện góc vuông là cạnh huyền, dài nhất.
 
----
+Ví dụ AB=6 cm, AC=8 cm thì BC=\(\sqrt{36+64}=10\) cm. Nếu biết BC=13 cm, AB=5 cm thì AC=\(\sqrt{169-25}=12\) cm. Độ dài lấy căn số học dương.
 
-## 🧭 1. Bản đồ kiến thức
+<div data-thcs-cd-application="GEO18MICRO_001">Vận dụng chưa tải.</div>
 
-```text
-HỆ THỨC LƯỢNG TRONG TAM GIÁC VUÔNG
-│
-├── Định lý Pythagore
-│   └── a² + b² = c²
-│
-├── Đường cao xuống cạnh huyền
-│   ├── cạnh góc vuông² = hình chiếu × cạnh huyền
-│   ├── đường cao² = tích hai hình chiếu
-│   └── tích hai cạnh góc vuông = đường cao × cạnh huyền
-│
-├── Tỉ số lượng giác
-│   ├── sin = đối / huyền
-│   ├── cos = kề / huyền
-│   ├── tan = đối / kề
-│   └── cot = kề / đối
-│
-└── Bài toán thực tế
-    └── góc nâng, góc hạ, chiều cao, khoảng cách
-```
+### 1.2. Định lí đảo
 
-Mạch tư duy trọng tâm:
+Nếu ABC là tam giác và \(BC^2=AB^2+AC^2\), thì ABC vuông tại A. Kiểm 5,12,13 là ba cạnh tam giác và \(25+144=169\), nên tam giác vuông. Chọn cạnh dài nhất làm cạnh huyền dự kiến. Không dùng định lí thuận nếu chưa biết vuông.
 
-**nhận ra tam giác vuông → chọn hệ thức phù hợp → lập công thức đúng → kiểm tra đơn vị và tính hợp lý.**
+<div data-thcs-cd-application="GEO18MICRO_003">Vận dụng chưa tải.</div>
 
-### Infographic – Tổng quan chuyên đề
+## 2. Đường cao xuống cạnh huyền
 
-![Tổng quan Chuyên đề 18 – Hệ thức lượng trong tam giác vuông](../../assets/infographics/18/18-01-tong-quan.svg)
+### 2.1. Hình chiếu và đồng dạng
+<span id="1-uong-cao-trong-tam-giac-vuong"></span>
+<span id="32-he-thuc-voi-uong-cao-xuong-canh-huyen"></span>
 
----
+![Tam giác vuông và đường cao](../../assets/geometry/18/18-duong-cao-canh-huyen-v1.svg)
 
-## Minh họa trực quan
+Với ABC vuông tại A, AH vuông góc BC, H nằm trong BC. Theo g.g, \(\triangle ABC\sim\triangle HBA\), \(\triangle ABC\sim\triangle HAC\), \(\triangle AHB\sim\triangle CHA\).
 
-### 1. Đường cao trong tam giác vuông
+> **CÔNG THỨC — Hệ thức hình chiếu**
+>
+> \(AB^2=BH\cdot BC,\quad AC^2=CH\cdot BC,\quad AH^2=BH\cdot CH,\quad BH+CH=BC.\)
 
-<p align="center">
-  <img src="../../assets/geometry/18/18-duong-cao-canh-huyen-v1.svg"
-       alt="Tam giác ABC vuông tại A, AH vuông góc BC tại H; BH=p, HC=q, AH=h"
-       width="500">
-</p>
+Từ cặp đầu, AB/BC=BH/AB, suy ra hệ thức thứ nhất. Từ cặp cuối, AH/CH=BH/AH, suy ra hệ thức đường cao. Ví dụ BH=4 cm, CH=9 cm, BC=13 cm, AH=6 cm, AB=\(\sqrt{52}\) cm, AC=\(\sqrt{117}\) cm. Kiểm bình phương hai cạnh góc vuông có tổng 169.
 
-Xét tam giác vuông `ABC`, vuông tại `A`, đường cao `AH` hạ xuống cạnh huyền `BC`.
+![Đường cao bình phương bằng tích hai hình chiếu](../../assets/geometry/18/18-he-thuc-duong-cao-pq-v1.svg)
 
-Các hệ thức quan trọng:
+### 2.2. Diện tích và đường cao
+<span id="32a-hieu-va-suy-ra-he-thuc-uong-cao-mo-rong"></span>
 
-`AB² = BH × BC`
+> **CÔNG THỨC — Hai cách tính diện tích**
+>
+> \(AB\cdot AC=AH\cdot BC\), suy ra \(AH=AB\cdot AC/BC\).
 
-`AC² = CH × BC`
+Nếu AB=6, AC=8, BC=10 cm, AH=4,8 cm. Có thể suy thêm (mở rộng)
+\[
+\frac1{AH^2}=\frac{BC^2}{AB^2AC^2}=\frac1{AB^2}+\frac1{AC^2}.
+\]
+Kiểm \(1/4{,}8^2=25/576=1/36+1/64\). Chỉ dùng các hệ thức này trong đúng cấu hình tam giác vuông, đường cao xuống cạnh huyền; không coi công thức nghịch đảo là yêu cầu Core mới.
 
-`AH² = BH × CH`
+## 3. Tỉ số lượng giác
 
-`AB × AC = AH × BC`
+### 3.1. Sin và cos
+<span id="2-ti-so-luong-giac-cua-goc-nhon"></span>
+<span id="33-ti-so-luong-giac-cua-goc-nhon"></span>
 
-> Khi bài toán có tam giác vuông và đường cao xuống cạnh huyền, nên nghĩ ngay đến nhóm hệ thức này.
+![Cạnh đối, kề và huyền](../../assets/geometry/18/18-tam-giac-vuong-doi-ke-huyen-v1.svg)
 
-![Minh họa hệ thức AH² = BH × HC](../../assets/geometry/18/18-he-thuc-duong-cao-pq-v1.svg)
+> **ĐỊNH NGHĨA — Sin và cos**
+>
+> Với góc nhọn \(\alpha\) trong tam giác vuông, \(\sin\alpha=\text{đối}/\text{huyền}\), \(\cos\alpha=\text{kề}/\text{huyền}\).
 
----
+Trong ABC vuông A, xét góc C, AB là đối, AC là kề, BC là huyền. Đổi sang góc B thì đối và kề đổi vai, cạnh huyền vẫn là BC. Các tỉ số chỉ phụ thuộc góc nhờ đồng dạng. Nếu cạnh kề 12 cm, huyền 13 cm thì cos bằng 12/13. Sin và cos của góc nhọn nằm giữa 0 và 1.
 
-### 2. Tỉ số lượng giác của góc nhọn
+<div data-thcs-cd-application="GEO18MICRO_006">Vận dụng chưa tải.</div>
 
-<p align="center">
-  <img src="../../assets/geometry/18/18-tam-giac-vuong-doi-ke-huyen-v1.svg"
-       alt="Tam giác ABC vuông tại A, xét góc alpha ở C: AB đối, AC kề, BC huyền"
-       width="520">
-</p>
+### 3.2. Tan và cot
 
-Với một góc nhọn `α` trong tam giác vuông:
+> **ĐỊNH NGHĨA — Tan và cot**
+>
+> \(\tan\alpha=\text{đối}/\text{kề}\), \(\cot\alpha=\text{kề}/\text{đối}\) với góc nhọn \(\alpha\).
 
-| Tỉ số | Công thức |
-|---|---|
-| Sin | `sin α = cạnh đối / cạnh huyền` |
-| Cos | `cos α = cạnh kề / cạnh huyền` |
-| Tan | `tan α = cạnh đối / cạnh kề` |
-| Cot | `cot α = cạnh kề / cạnh đối` |
+Cả hai tỉ số dương và không dùng cạnh huyền. Nếu đối=3, kề=4 thì tan=3/4, cot=4/3.
 
-Mẹo nhớ:
+<div data-thcs-cd-application="GEO18MICRO_009">Vận dụng chưa tải.</div>
 
-- `sin` → đối / huyền;
-- `cos` → kề / huyền;
-- `tan` → đối / kề;
-- `cot` → kề / đối.
+### 3.3. Góc phụ nhau và hệ thức
+<span id="34-quan-he-giua-cac-ti-so"></span>
 
----
+> **TÍNH CHẤT — Quan hệ lượng giác**
+>
+> Với hai góc nhọn \(\alpha+\beta=90^\circ\), \(\sin\alpha=\cos\beta,\ \cos\alpha=\sin\beta,\ \tan\alpha=\cot\beta,\ \cot\alpha=\tan\beta\).
 
-### 3. Góc nâng và góc hạ
+Từ Pythagore chia cho bình phương cạnh huyền, suy \(\sin^2\alpha+\cos^2\alpha=1\). Chia sin cho cos, suy \(\tan\alpha=\sin\alpha/\cos\alpha\); đổi vai được cot=cos/sin và tan·cot=1. Vì góc nhọn, các mẫu dương. Ví dụ sin 72°=cos 18°.
 
-![Góc nâng so với phương ngang, với khoảng cách ngang d và chiều cao h](../../assets/geometry/18/18-goc-nang-v1.svg)
+### 3.4. Góc đặc biệt
+<span id="34a-gia-tri-luong-giac-cua-cac-goc-ac-biet"></span>
 
-<p align="center">
-  <img src="../../assets/geometry/18/18-goc-nang-goc-ha-v1.svg"
-       alt="Từ O, góc nâng α giữa phương ngang và tia nhìn lên OA; góc hạ β giữa phương ngang và tia nhìn xuống OB"
-       width="520">
-</p>
+| Góc | Sin | Cos | Tan | Cot |
+| --- | --- | --- | --- | --- |
+| 30° | 1/2 | \(\sqrt3/2\) | \(\sqrt3/3\) | \(\sqrt3\) |
+| 45° | \(\sqrt2/2\) | \(\sqrt2/2\) | 1 | 1 |
+| 60° | \(\sqrt3/2\) | 1/2 | \(\sqrt3\) | \(\sqrt3/3\) |
 
-> Góc nâng là góc tạo bởi tia nhìn lên và phương ngang. Góc hạ là góc tạo bởi tia nhìn xuống và phương ngang.
+Tam giác vuông cân cho hàng 45°. Chia tam giác đều cạnh 2 bằng đường cao tạo tam giác vuông có cạnh 1, \(\sqrt3\), 2 và góc 30°,60°, cho hai hàng còn lại. Kiểm bằng góc phụ nhau.
 
-Dạng bài thường gặp:
+<div data-thcs-cd-application="GEO18MICRO_010">Vận dụng chưa tải.</div>
 
-- tính chiều cao của tòa nhà, cây, cột;
-- tính khoảng cách từ người quan sát đến vật;
-- tính độ cao khi biết góc nâng và khoảng cách ngang.
+## 4. Giải tam giác vuông
 
-Ví dụ, nếu khoảng cách ngang đến chân tòa nhà là `d`, chiều cao cần tìm là `h`, góc nâng là `α` thì:
+### 4.1. Hệ thức giữa cạnh và góc
 
-`tan α = h / d`
+> **CÔNG THỨC — Tìm cạnh góc vuông**
+>
+> Một cạnh góc vuông bằng cạnh huyền nhân sin góc đối hoặc cos góc kề; cũng bằng cạnh góc vuông kia nhân tan góc đối hoặc cot góc kề.
 
-suy ra:
+Với ABC vuông A, đặt a=BC, b=AC, c=AB:
+\[
+b=a\sin B=a\cos C=c\tan B=c\cot C,\qquad
+c=a\sin C=a\cos B=b\tan C=b\cot B.
+\]
+Ví dụ c=20 cm và tan B=3/4 thì b=15 cm, a=25 cm. Các công thức suy trực tiếp từ định nghĩa, không cần học thuộc nhiều công thức rời.
 
-`h = d × tan α`
+<div data-thcs-cd-application="GEO18MICRO_012">Vận dụng chưa tải.</div>
 
----
+### 4.2. Tìm góc và dùng máy tính
 
-### Bảng chọn công cụ nhanh
+Biết hai cạnh, chọn tỉ số chứa hai cạnh ấy. Ví dụ b=3, c=4, tan B=3/4; ở chế độ DEG, \(B=\tan^{-1}(3/4)\approx36{,}87^\circ\), \(C\approx53{,}13^\circ\). Phím lượng giác ngược tìm góc, không phải phép lấy nghịch đảo. Nếu cot B=k>0 thì B=tan⁻¹(1/k). \(1^\circ=60'\), \(1'=60''\); 24°18'=24,3°. Giữ chính xác trung gian, làm tròn cuối.
 
-| Dấu hiệu trong đề | Công cụ nên nghĩ tới |
-|---|---|
-| Tam giác vuông có đường cao xuống cạnh huyền | Các hệ thức lượng |
-| Biết góc và một cạnh, tìm cạnh khác | `sin`, `cos`, `tan` |
-| Biết hai cạnh của tam giác vuông | Pythagore |
-| Bài toán chiều cao / khoảng cách | Góc nâng, góc hạ + lượng giác |
+<div data-thcs-cd-application="GEO18MICRO_011">Vận dụng chưa tải.</div>
 
----
+### 4.3. Chọn trình tự
+<span id="36-bang-chon-cong-cu"></span>
+<span id="bang-chon-cong-cu-nhanh"></span>
 
-### Mẹo giải bài
+| Đã biết | Cách tìm phần còn lại |
+| --- | --- |
+| Hai cạnh góc vuông | Pythagore, tan |
+| Cạnh huyền và cạnh góc vuông | Pythagore, sin hoặc cos |
+| Cạnh huyền và góc nhọn | Sin, cos |
+| Một cạnh góc vuông và góc nhọn | Tan/cot, sin/cos |
+ 
+Góc nhọn còn lại bằng 90° trừ góc đã biết. Kiểm cạnh huyền dài nhất và hai góc nhọn phụ nhau.
 
-- Vẽ hình trước khi thay số.
-- Xác định rõ cạnh nào là **đối**, **kề**, **huyền** so với góc đang xét.
-- Không dùng nhầm cạnh kề với cạnh huyền.
-- Kiểm tra máy tính đang ở chế độ **DEG** khi góc cho theo độ.
-- Với bài thực tế, nhớ cộng hoặc trừ chiều cao mắt người quan sát nếu đề có cho.
+## 5. Đo chiều cao và khoảng cách
 
----
+### 5.1. Góc nâng và góc hạ
+<span id="3-goc-nang-va-goc-ha"></span>
+<span id="35-goc-nang-va-goc-ha"></span>
 
-## 🎯 2. Mục tiêu cần đạt
+![Góc nâng và góc hạ so với phương ngang](../../assets/geometry/18/18-goc-nang-goc-ha-v1.svg)
 
-Sau khi hoàn thành chuyên đề, học sinh cần:
+Góc nâng đo từ phương ngang lên tia nhìn; góc hạ đo từ phương ngang xuống tia nhìn. Với độ chênh cao h và khoảng cách ngang d, \(\tan\alpha=h/d\). Nếu biết chiều dài tia nhìn l, \(h=l\sin\alpha,\ d=l\cos\alpha\).
 
-- [ ] Nhớ và vận dụng được các hệ thức trong tam giác vuông có đường cao xuống cạnh huyền.
-- [ ] Phân biệt đúng cạnh đối, cạnh kề, cạnh huyền theo góc đang xét.
-- [ ] Dùng đúng `sin`, `cos`, `tan`, `cot` và quan hệ hai góc phụ nhau để tìm cạnh hoặc góc.
-- [ ] Kết hợp Pythagore và lượng giác trong cùng một bài.
-- [ ] Giải được bài toán chiều cao, khoảng cách, góc nâng và góc hạ.
-- [ ] Biết kiểm tra đơn vị và chế độ DEG trên máy tính.
+<div data-thcs-cd-application="GEO18MICRO_013">Vận dụng chưa tải.</div>
 
----
+### 5.2. Mô hình thực tế
+<span id="meo-giai-bai"></span>
 
-## 📖 3. Kiến thức cốt lõi
+Người đứng cách chân tháp 30 m trên mặt đất ngang, góc nâng đến đỉnh 45°, mắt cao 1,6 m. Độ chênh cao so với mắt là \(30\tan45^\circ=30\) m, chiều cao tháp 31,6 m. Nếu quan sát từ hai vị trí, vẽ hai tam giác chung độ chênh cao rồi lập hệ thức; không lấy khoảng cách nghiêng thay khoảng cách ngang. Với góc hạ, độ chênh cao là phần giảm độ cao so với điểm quan sát.
 
-### 3.1. Định lý Pythagore
+<div data-thcs-cd-application="GEO18MICRO_015">Vận dụng chưa tải.</div>
 
-Trong tam giác vuông có hai cạnh góc vuông `a`, `b` và cạnh huyền `c`:
+**Ôn lại:**
 
-`a² + b² = c²`
+<span id="1-ban-o-kien-thuc"></span>
+<span id="minh-hoa-truc-quan"></span>
+<span id="2-muc-tieu-can-at"></span>
+<span id="3-kien-thuc-cot-loi"></span>
+<span id="4-kien-thuc-lien-quan"></span>
+<span id="7-loi-sai-thuong-gap"></span>
+<span id="8-luyen-tap"></span>
+<span id="9-tu-kiem-tra"></span>
+<span id="10-lien-ket-roadmap"></span>
+<span id="11-ieu-kien-hoan-thanh"></span>
 
-Định lý Pythagore đảo: nếu một tam giác có ba cạnh `a`, `b`, `c`, trong đó `c` là cạnh lớn nhất, và:
+[CĐ17 – Thales và đồng dạng](../17-thales-dong-dang/index.md) · [CĐ19 – Đường tròn](../19-duong-tron/index.md) · [CĐ24 – Bài toán thực tế](../24-bai-toan-thuc-te/index.md).
 
-`a² + b² = c²`
+## Các dạng bài cần nắm vững { #5-cac-dang-bai-can-nam-vung }
 
-thì tam giác đó vuông, với `c` là cạnh huyền.
-
-### 3.2. Hệ thức với đường cao xuống cạnh huyền
-
-Xét `△ABC` vuông tại `A`, `AH ⟂ BC`.
-
-Ta có:
-
-`AB² = BH × BC`
-
-`AC² = CH × BC`
-
-`AH² = BH × CH`
-
-`AB × AC = AH × BC`
-
-Ngoài ra:
-
-`BH + CH = BC`
-
-Đây là nhóm công thức cần thuộc và nhận ra nhanh.
-
-![Hệ thức giữa mỗi cạnh góc vuông và hình chiếu của nó trên cạnh huyền](../../assets/geometry/18/18-he-thuc-canh-hinh-chieu-v1.svg)
-
-### 3.2A. Hiểu và suy ra hệ thức đường cao (mở rộng)
-
-Trong tam giác `ABC` vuông tại `A`, `AH` là đường cao xuống cạnh huyền `BC`. Ngoài các hệ thức ở mục 3.2, ta có thể **tự suy ra**:
-
-`1/AH² = 1/AB² + 1/AC²`.
-
-**Vì sao đúng?** Diện tích tam giác vuông có thể tính theo hai cách, vì thế:
-
-`AB × AC / 2 = AH × BC / 2`, tức `AH = AB × AC / BC`.
-
-Suy ra:
-
-`1/AH² = BC²/(AB² × AC²)`.
-
-Áp dụng Pythagore `BC² = AB² + AC²`:
-
-`1/AH² = (AB² + AC²)/(AB² × AC²) = 1/AB² + 1/AC²`.
-
-**Ví dụ có kiểm tra.** Nếu `AB = 6 cm`, `AC = 8 cm` thì `BC = 10 cm` và `AH = 6 × 8 / 10 = 4,8 cm`. Kiểm tra:
-
-`1/AH² = 1/4,8² = 25/576` và `1/AB² + 1/AC² = 1/36 + 1/64 = 25/576`.
-
-**Khi nào nên dùng?** Khi biết hai cạnh góc vuông và cần đường cao, công thức `AH = AB × AC / BC` thường thuận tiện hơn; công thức nghịch đảo giúp liên hệ ba độ dài và tự kiểm tra kết quả. Đây là **hệ quả suy ra từ kiến thức đã học**, không phải công thức bắt buộc phải học thuộc thêm.
-
-> Điều kiện không thể bỏ: tam giác phải **vuông tại `A`** và `AH` phải là **đường cao xuống cạnh huyền**, nên các độ dài `AB`, `AC`, `AH` đều dương.
-
-### Infographic – Hệ thức đường cao
-
-![Hệ thức đường cao trong tam giác vuông](../../assets/infographics/18/18-02-he-thuc-duong-cao.svg)
-
-### 3.3. Tỉ số lượng giác của góc nhọn
-
-![Phân biệt cạnh đối, kề, huyền trong sin và cos tại góc C](../../assets/geometry/18/18-ti-so-sin-cos-v1.svg)
-
-Với góc nhọn `α`:
-
-`sin α = cạnh đối / cạnh huyền`
-
-`cos α = cạnh kề / cạnh huyền`
-
-`tan α = cạnh đối / cạnh kề`
-
-Từ đó có thể:
-- biết góc và một cạnh → tìm cạnh;
-- biết hai cạnh → tìm góc.
-
-### 3.4. Quan hệ giữa các tỉ số
-
-![Tan và cot theo cạnh đối, kề của góc C](../../assets/geometry/18/18-ti-so-tan-cot-v1.svg)
-
-Với góc nhọn `α`:
-
-`sin² α + cos² α = 1`
-
-và khi `cos α ≠ 0`:
-
-`tan α = sin α / cos α`
-
-`cot α = cos α / sin α`
-
-`tan α · cot α = 1`
-
-Nếu `α + β = 90°` thì:
-
-- `sin α = cos β`, `cos α = sin β`;
-- `tan α = cot β`, `cot α = tan β`.
-
-### 3.4A. Giá trị lượng giác của các góc đặc biệt
-
-| Góc | `sin` | `cos` | `tan` | `cot` |
-|---:|---:|---:|---:|---:|
-| `30°` | `1/2` | `√3/2` | `√3/3` | `√3` |
-| `45°` | `√2/2` | `√2/2` | `1` | `1` |
-| `60°` | `√3/2` | `1/2` | `√3` | `√3/3` |
-
-Không nhất thiết học bảng như bốn dòng công thức rời rạc: dùng quan hệ hai góc phụ nhau để kiểm tra chéo `sin ↔ cos` và `tan ↔ cot`.
-
-### Infographic – Tỉ số lượng giác
-
-![Tỉ số lượng giác trong tam giác vuông](../../assets/infographics/18/18-03-ti-so-luong-giac.svg)
-
-### 3.5. Góc nâng và góc hạ
-
-![Góc hạ β được đo tại người quan sát O so với phương ngang](../../assets/geometry/18/18-goc-ha-v1.svg)
-
-Trong bài toán thực tế:
-- góc nâng: tia nhìn hướng lên so với phương ngang;
-- góc hạ: tia nhìn hướng xuống so với phương ngang.
-
-Ví dụ, với khoảng cách ngang `d`, chiều cao `h`, góc nâng `α`:
-
-`tan α = h/d`
-
-suy ra:
-
-`h = d × tan α`
-
-Nếu điểm quan sát cao hơn mặt đất, cần cộng hoặc trừ chiều cao mắt theo tình huống.
-
-### 3.6. Bảng chọn công cụ
-
-| Dấu hiệu | Công cụ |
-|---|---|
-| Biết 2 cạnh tam giác vuông | Pythagore |
-| Có đường cao xuống cạnh huyền | Nhóm hệ thức lượng |
-| Biết góc + 1 cạnh | `sin`, `cos`, `tan` |
-| Biết 2 cạnh, cần tìm góc | Lập tỉ số lượng giác rồi dùng phím nghịch đảo (`sin⁻¹`, `cos⁻¹`, `tan⁻¹`) trên máy tính |
-| Bài chiều cao / khoảng cách | Góc nâng, góc hạ + lượng giác |
-
----
-
-## 🔗 4. Kiến thức liên quan
-
-- **Kiến thức nên ôn trước:** [14 – Tam giác](../14-tam-giac/index.md), [17 – Thales và tam giác đồng dạng](../17-thales-dong-dang/index.md)
-- **Liên hệ mạnh:** tam giác vuông, Pythagore, đồng dạng.
-- **Chuyên đề sử dụng tiếp:** [19 – Đường tròn](../19-duong-tron/index.md), [20 – Hình học tổng hợp](../20-hinh-hoc-tong-hop/index.md), [24 – Bài toán thực tế](../24-bai-toan-thuc-te/index.md)
-
----
-
-## 🧩 5. Các dạng bài cần nắm vững
-
-### Infographic – Bài toán thực tế và lỗi sai
+**Infographic – Bài toán thực tế và lỗi sai**
 
 ![Bài toán thực tế và lỗi sai Chuyên đề 18](../../assets/infographics/18/18-04-bai-toan-thuc-te-loi-sai.svg)
 
-### Dạng 1. Tính cạnh bằng Pythagore
+### Dạng 1. Tính cạnh bằng Pythagore { #dang-1-tinh-canh-bang-pythagore }
 
-### Dạng 2. Tính đoạn bằng hệ thức đường cao
+### Dạng 2. Tính đoạn bằng hệ thức đường cao { #dang-2-tinh-oan-bang-he-thuc-uong-cao }
 
 Nhận ra ngay cấu hình `AH ⟂ BC` trong tam giác vuông.
 
-### Dạng 3. Tính cạnh bằng `sin`, `cos`, `tan`
+### Dạng 3. Tính cạnh bằng `sin`, `cos`, `tan` { #dang-3-tinh-canh-bang-sin-cos-tan }
 
 Chọn tỉ số chứa đúng cạnh đã biết và cạnh cần tìm.
 
-### Dạng 4. Tìm góc
+### Dạng 4. Tìm góc { #dang-4-tim-goc }
 
 Lập tỉ số lượng giác phù hợp, sau đó dùng phím nghịch đảo tương ứng (`sin⁻¹`, `cos⁻¹` hoặc `tan⁻¹`) trên máy tính ở chế độ DEG.
 
 > Ký hiệu `sin⁻¹`, `cos⁻¹`, `tan⁻¹` ở đây chỉ **hàm lượng giác ngược**, không phải nghịch đảo theo nghĩa `1/sin`, `1/cos`, `1/tan`.
 
-### Dạng 5. Bài góc nâng – góc hạ
+### Dạng 5. Bài góc nâng – góc hạ { #dang-5-bai-goc-nang-goc-ha }
 
 Vẽ lại tam giác vuông từ tình huống thực tế rồi mới thay số.
 
-### Dạng 6. Bài tổng hợp
+### Dạng 6. Bài tổng hợp { #dang-6-bai-tong-hop }
 
 Kết hợp Pythagore, đồng dạng và lượng giác để tìm nhiều đại lượng liên tiếp.
 
 ---
 
-## 🚀 6. Dạng bài thi vào lớp 10
+## 6. Dạng bài thi vào lớp 10 { #6-dang-bai-thi-vao-lop-10 }
 
 Trong Roadmap ôn thi vào lớp 10, đây là chuyên đề có mức ưu tiên rất cao cho cả hình học và các bài toán thực tế có mô hình tam giác vuông.
 
@@ -359,55 +217,4 @@ Mức ưu tiên ôn thi: **⭐⭐⭐⭐⭐**.
 
 ---
 
-## ⚠️ 7. Lỗi sai thường gặp
-
-| Lỗi sai | Cách tránh |
-|---|---|
-| Nhầm cạnh đối và cạnh kề | Xác định theo **góc đang xét** |
-| Dùng cạnh huyền trong `tan` | `tan = đối/kề`, không có cạnh huyền |
-| Dùng sai hình chiếu trong hệ thức | Gắn đúng cạnh góc vuông với hình chiếu của nó |
-| Quên `BH + CH = BC` | Ghi cấu hình đầy đủ trước khi tính |
-| Máy tính để RAD | Chuyển sang **DEG** |
-| Quên chiều cao mắt | Đọc kỹ mô hình thực tế |
-| Làm tròn quá sớm | Giữ đủ số đến bước cuối |
-
----
-
-## 📝 8. Luyện tập
-
-Phần luyện tập chính đã chuyển sang **Practice Room** để tách rõ Core với Entrance10/Challenge và ghi learner evidence theo skill.
-
-- **→ [Mở Practice Room](bai-tap.md)**
-
----
-
-## ✅ 9. Tự kiểm tra
-
-Sau khi luyện, làm **Core Readiness Check** 10 câu. Kết quả là **soft mastery**: dùng để gợi ý ôn lại, không khóa lộ trình.
-
-- **→ [Mở Core Readiness Check](tu-kiem-tra.md)**
-
----
-
-## 🔄 10. Liên kết Roadmap
-
-- **← Trước:** [14 – Tam giác](../14-tam-giac/index.md), [17 – Thales và đồng dạng](../17-thales-dong-dang/index.md)
-- **→ Tiếp theo:** [19 – Đường tròn](../19-duong-tron/index.md)
-- **→ Liên hệ:** [20 – Hình học tổng hợp](../20-hinh-hoc-tong-hop/index.md), [24 – Bài toán thực tế](../24-bai-toan-thuc-te/index.md)
-
-- **✏️ Luyện tập:** [Bài tập Chuyên đề 18](bai-tap.md)
-- **✅ Tự kiểm tra:** [Tự kiểm tra Chuyên đề 18](tu-kiem-tra.md)
-
-Xem toàn bộ hệ thống tại [Blueprint 25 chuyên đề](../../roadmap/blueprint-25-chuyen-de.md).
-
----
-
-## 🏁 11. Điều kiện hoàn thành
-
-- [ ] Đã học đủ 5 chặng KNTT Core ở đầu trang.
-- [ ] Đã luyện Practice Room và chữa lại các câu sai.
-- [ ] Đã làm Core Readiness Check; khoảng 80% trở lên là tín hiệu sẵn sàng.
-- [ ] Mọi kết luận hình học dựa trên giả thiết/định lí, không dựa vào hình vẽ.
-
-!!! note "Soft Mastery"
-    Kết quả không khóa chuyên đề tiếp theo; evidence yếu chỉ tạo gợi ý ôn đúng skill.
+Tham chiếu vị trí bài luyện: giữ mapping CT18 hiện hữu trong hooks/entrance10_links_r20.py; kiểm nội dung thực, dạng thiếu đại diện và đích mở ở bước coverage. Mức ưu tiên là Roadmap, không suy thành tần suất đề thi.
