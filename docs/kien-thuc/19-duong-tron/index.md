@@ -67,17 +67,15 @@ Gọi \(h\) là khoảng cách từ tâm O đến đường thẳng d. Khi \(h<R
 <span id="dang-2-chung-minh-tiep-tuyen"></span>
 <span id="dang-3-hai-tiep-tuyen-tu-mot-iem-ngoai"></span>
 
-`OA ⟂ d`
+> **TÍNH CHẤT**
+>
+> Nếu d là tiếp tuyến của đường tròn tâm O tại A thì \(OA\perp d\). Ngược lại, đường thẳng đi qua điểm A thuộc đường tròn và vuông góc với OA là tiếp tuyến tại A.
 
-Dấu hiệu nhận biết:
+Nếu từ điểm \(P\) ngoài đường tròn kẻ hai tiếp tuyến \(PA\), \(PB\) tại \(A\), \(B\), thì:
 
-> Một đường thẳng đi qua điểm `A` thuộc đường tròn và vuông góc với bán kính `OA` thì là tiếp tuyến tại `A`.
+\(PA = PB\)
 
-Nếu từ điểm `P` ngoài đường tròn kẻ hai tiếp tuyến `PA`, `PB` tại `A`, `B`, thì:
-
-`PA = PB`
-
-Ngoài ra, `OP` là đường trung trực của `AB` và là phân giác của `∠APB`. Đây là các tính chất rất hữu ích khi khai thác cấu hình hai tiếp tuyến.
+Ngoài ra, \(OP\) là đường trung trực của \(AB\) và là phân giác của \(\angle APB\). Đây là các tính chất rất hữu ích khi khai thác cấu hình hai tiếp tuyến.
 
 <p align="center">
   <img src="../../assets/geometry/19/19-tiep-tuyen-v1.svg"
@@ -91,7 +89,7 @@ Ngoài ra, `OP` là đường trung trực của `AB` và là phân giác của 
 
 ### 2.3. Hai đường tròn
 
-**Hai đường tròn.** gọi bán kính lần lượt là \(R\ge r>0\), khoảng cách hai tâm là \(d\). Hai đường tròn phân biệt có các vị trí sau:
+**Hai đường tròn.** Gọi bán kính lần lượt là \(R\ge r>0\), khoảng cách hai tâm là \(d\). Hai đường tròn phân biệt có các vị trí sau:
 
 | Điều kiện | Vị trí | Số điểm chung |
 |---|---|---:|
@@ -118,23 +116,21 @@ Nếu \(d=0\) và \(R\ne r\), hai đường tròn đồng tâm khác bán kính,
 
 Chu vi đường tròn bán kính R là \(C=2\pi R\). Cung có số đo \(n^\circ\) chiếm \(n/360\) của một vòng tròn; hình quạt tương ứng chiếm cùng tỉ lệ diện tích hình tròn.
 
-Với đường tròn bán kính `R`, cung có số đo `n°`:
+Với đường tròn bán kính \(R\), cung có số đo \(n^\circ \):
 
-`l = n/360 · 2πR = nπR/180`
+> **CÔNG THỨC**
+>
+> \[
+> l=\frac{n\pi R}{180},\qquad S_{\text{quạt}}=\frac{n\pi R^2}{360}=\frac{lR}{2}.
+> \]
 
-Diện tích hình quạt tương ứng:
+Với hình vành khuyên tạo bởi hai đường tròn đồng tâm bán kính \(R>r\):
 
-`S_quạt = n/360 · πR²`
+> **CÔNG THỨC**
+>
+> \[S_{\text{vành}}=\pi(R^2-r^2).\]
 
-Nếu biết độ dài cung `l` thì cũng có:
-
-`S_quạt = lR/2`
-
-Với hình vành khuyên tạo bởi hai đường tròn đồng tâm bán kính `R > r`:
-
-`S_vành = π(R² - r²)`
-
-> Cả độ dài cung và diện tích hình quạt đều tỉ lệ với số đo cung `n°`; đây là cách kiểm tra nhanh tính hợp lý của kết quả.
+> Cả độ dài cung và diện tích hình quạt đều tỉ lệ với số đo cung \(n^\circ \); đây là cách kiểm tra nhanh tính hợp lý của kết quả.
 
 **Ví dụ.** Với \(R=6\) cm, cung 120° dài \(4\pi\) cm; quạt tròn tương ứng có diện tích \(12\pi\) cm². Hình vành khuyên bán kính ngoài 6 cm, trong 4 cm có diện tích \(20\pi\) cm². Cần phân biệt đơn vị độ dài với đơn vị diện tích.
 
@@ -148,7 +144,7 @@ Với hình vành khuyên tạo bởi hai đường tròn đồng tâm bán kín
 
 Góc nội tiếp có đỉnh nằm trên đường tròn, hai cạnh chứa hai dây. Cung bị chắn là cung nối hai đầu dây không chứa đỉnh của góc.
 
-Nếu `∠AOB` là góc ở tâm và `∠ACB` là góc nội tiếp cùng chắn cung `AB`, thì:
+Nếu \(\angle AOB\) là góc ở tâm và \(\angle ACB\) là góc nội tiếp cùng chắn cung \(AB\), thì:
 
 \( \angle ACB=\tfrac12\operatorname{sđ}\widehat{AB}\).
 
@@ -156,9 +152,9 @@ Khi cung bị chắn là cung nhỏ hoặc nửa đường tròn, số đo cung 
 
 **Ví dụ.** Cung nhỏ AB có số đo \(110^\circ\), C nằm trên cung lớn AB. Khi đó \(\angle ACB=55^\circ\). Nếu D nằm trên cung nhỏ AB (khác A, B), góc ADB chắn cung lớn \(250^\circ\), nên \(\angle ADB=125^\circ\).
 
-Hệ quả rất quan trọng:
-
-> Góc nội tiếp chắn nửa đường tròn bằng `90°`.
+> **TÍNH CHẤT**
+>
+> Góc nội tiếp chắn nửa đường tròn bằng \(90^\circ\). Các góc nội tiếp cùng chắn một cung bằng nhau.
 
 <p align="center">
   <img src="../../assets/geometry/19/19-goc-noi-tiep-goc-o-tam-v1.svg"
@@ -185,19 +181,17 @@ Gọi \(p=(AB+BC+CA)/2\), \(S\) là diện tích tam giác. Chia tam giác ABC t
 <span id="34-tu-giac-noi-tiep"></span>
 <span id="dang-4-chung-minh-tu-giac-noi-tiep"></span>
 
-Với tứ giác lồi ABCD nội tiếp, hai góc đối chắn hai cung bù nhau thành một đường tròn, nên tổng hai góc đối bằng \(180^\circ\). Ngược lại, tứ giác lồi có tổng hai góc đối bằng \(180^\circ\) là tứ giác nội tiếp. Hình chữ nhật nội tiếp đường tròn có tâm là giao hai đường chéo và bán kính bằng nửa đường chéo; hình vuông cũng vậy.
+Tứ giác nội tiếp có bốn đỉnh cùng nằm trên một đường tròn. Với tứ giác lồi ABCD nội tiếp, hai góc đối chắn hai cung có tổng số đo 360°, nên tổng hai góc đối bằng \(180^\circ\). Ngược lại, tứ giác lồi có tổng hai góc đối bằng \(180^\circ\) là tứ giác nội tiếp. Hình chữ nhật nội tiếp đường tròn có tâm là giao hai đường chéo và bán kính bằng nửa đường chéo; hình vuông cũng vậy.
 
-Tính chất quan trọng:
-
-`∠A + ∠C = 180°`
-
-`∠B + ∠D = 180°`
+> **TÍNH CHẤT**
+>
+> Trong tứ giác nội tiếp lồi, \(\angle A+\angle C=180^\circ\), \(\angle B+\angle D=180^\circ\).
 
 Một số dấu hiệu thường dùng để chứng minh tứ giác nội tiếp:
 
-- tổng hai góc đối bằng `180°`;
-- nếu hai điểm `C`, `D` nằm cùng phía đối với đường thẳng `AB` và `∠ACB = ∠ADB`, thì bốn điểm `A, B, C, D` cùng thuộc một đường tròn;
-- nếu `∠AMB = ∠ANB = 90°` thì `A, M, B, N` cùng thuộc đường tròn có đường kính `AB`.
+- tổng hai góc đối bằng \(180^\circ \);
+- nếu hai điểm \(C\), \(D\) nằm cùng phía đối với đường thẳng \(AB\) và \(\angle ACB = \angle ADB\), thì bốn điểm \(A, B, C, D\) cùng thuộc một đường tròn;
+- nếu \(\angle AMB = \angle ANB = 90^\circ \) thì \(A, M, B, N\) cùng thuộc đường tròn có đường kính \(AB\).
 
 **Ví dụ.** Tứ giác lồi ABCD có ∠BAD=68°, ∠BCD=112°. Kết luận tính nội tiếp.
 
@@ -211,7 +205,7 @@ Một số dấu hiệu thường dùng để chứng minh tứ giác nội ti�
 
 Đa giác đều là đa giác lồi có tất cả các cạnh bằng nhau và tất cả các góc bằng nhau.
 
-**Đa giác và phép quay.** Một đa giác là đường gấp khúc khép kín không tự cắt; hai cạnh kề không cùng nằm trên một đường thẳng. Đa giác lồi nằm về cùng một phía của đường thẳng chứa mỗi cạnh. Mọi đỉnh của đa giác đều cùng thuộc một đường tròn; tâm đường tròn là tâm đa giác. Nối tâm với các đỉnh, ta được n tam giác cân bằng nhau. Mỗi góc ở tâm giữa hai đỉnh liên tiếp bằng \(360^\circ/n\); mỗi góc trong bằng \(180^\circ-360^\circ/n\).
+**Đa giác và phép quay.** Đa giác là hình gồm các đoạn thẳng liên tiếp tạo thành một đường gấp khúc khép kín không tự cắt; hai cạnh kề không cùng nằm trên một đường thẳng. Đa giác lồi nằm về cùng một phía của đường thẳng chứa mỗi cạnh. Mọi đỉnh của đa giác đều cùng thuộc một đường tròn; tâm đường tròn là tâm đa giác. Nối tâm với các đỉnh, ta được n tam giác cân bằng nhau. Mỗi góc ở tâm giữa hai đỉnh liên tiếp bằng \(360^\circ/n\); mỗi góc trong bằng \(180^\circ-360^\circ/n\).
 
 ### 6.2. Phép quay giữ nguyên đa giác
 
@@ -228,11 +222,11 @@ Phép quay tâm O, góc \(\alpha\) theo một chiều xác định giữ O cố 
 
 **Kết nối mở rộng.**
 
-Góc tạo bởi tiếp tuyến tại `A` và dây `AB` có số đo bằng **một nửa số đo cung bị chắn `AB`**. Vì vậy nó bằng góc nội tiếp cùng chắn cung `AB`.
+Góc tạo bởi tiếp tuyến tại \(A\) và dây \(AB\) có số đo bằng **một nửa số đo cung bị chắn \(AB\)**. Vì vậy nó bằng góc nội tiếp cùng chắn cung \(AB\).
 
 Đây là cầu nối rất quan trọng:
 
-`tiếp tuyến + dây cung → góc bằng góc nội tiếp → đồng dạng / nội tiếp`
+tiếp tuyến + dây cung → góc bằng góc nội tiếp → đồng dạng / nội tiếp
 
 > Khi áp dụng phải xác định đúng cung nằm trong góc đang xét; không chỉ nhìn hai đầu mút của dây rồi chọn tùy ý cung lớn hay cung nhỏ.
 
@@ -241,12 +235,12 @@ Không phải mọi góc có hai cạnh cắt đường tròn đều là **góc 
 | Vị trí đỉnh góc | Cấu hình | Công thức số đo |
 |---|---|---|
 | **Trên đường tròn** | Góc nội tiếp | Bằng **một nửa** số đo cung bị chắn |
-| **Bên trong đường tròn** | Hai dây `AB`, `CD` cắt nhau tại `I` | `∠AIC = (sđ cung AC + sđ cung BD)/2` |
-| **Bên ngoài đường tròn** | Hai cát tuyến `PAB`, `PCD`, trong đó `A, C` là giao điểm gần `P` | `∠APC = (sđ cung BD − sđ cung AC)/2`, với cung xa `BD` lớn hơn cung gần `AC` |
+| **Bên trong đường tròn** | Hai dây \(AB\), \(CD\) cắt nhau tại \(I\) | \(\angle AIC=\frac{\operatorname{sđ}\widehat{AC}+\operatorname{sđ}\widehat{BD}}2\) |
+| **Bên ngoài đường tròn** | Hai cát tuyến \(PAB\), \(PCD\), trong đó \(A, C\) là giao điểm gần \(P\) | \(\angle APC=\frac{\operatorname{sđ}\widehat{BD}-\operatorname{sđ}\widehat{AC}}2\), với cung xa \(BD\) lớn hơn cung gần \(AC\) |
 
-**Ví dụ 1 — Giao điểm ở trong.** Nếu hai dây `AB`, `CD` cắt tại `I`, hai cung `AC` và `BD` bị chắn bởi góc `AIC` và góc đối đỉnh có số đo lần lượt là `100°`, `60°`, thì `∠AIC = (100° + 60°)/2 = 80°`.
+**Ví dụ 1 — Giao điểm ở trong.** Nếu hai dây \(AB\), \(CD\) cắt tại \(I\), hai cung \(AC\) và \(BD\) bị chắn bởi góc \(AIC\) và góc đối đỉnh có số đo lần lượt là \(100^\circ \), \(60^\circ \), thì \(\angle AIC = (100^\circ  + 60^\circ )/2 = 80^\circ \).
 
-**Ví dụ 2 — Giao điểm ở ngoài.** Từ `P` kẻ hai cát tuyến qua `A,B` và `C,D`, với `A,C` gần `P` hơn. Nếu cung xa `BD` bằng `140°` và cung gần `AC` bằng `40°`, thì `∠APC = (140° − 40°)/2 = 50°`.
+**Ví dụ 2 — Giao điểm ở ngoài.** Từ \(P\) kẻ hai cát tuyến qua \(A,B\) và \(C,D\), với \(A,C\) gần \(P\) hơn. Nếu cung xa \(BD\) bằng \(140^\circ \) và cung gần \(AC\) bằng \(40^\circ \), thì \(\angle APC = (140^\circ  - 40^\circ )/2 = 50^\circ \).
 
 **Tự kiểm tra:** Công thức **tổng hai cung** dành cho đỉnh *bên trong*; công thức **hiệu hai cung** dành cho đỉnh *bên ngoài*. Phải xác định đúng cung bị chắn của góc đang xét và góc đối đỉnh, không chọn cung theo cảm tính. Đây là **công cụ mở rộng** khi gặp cấu hình phù hợp, không phải yêu cầu mới của phần kiến thức nền tảng.
 
@@ -263,9 +257,11 @@ Không phải mọi góc có hai cạnh cắt đường tròn đều là **góc 
 
 **Kết nối mở rộng.**
 
-Nếu hai dây `AB`, `CD` cắt nhau tại `I` bên trong đường tròn:
+Nếu hai dây AB, CD cắt nhau tại I bên trong đường tròn:
 
-`IA × IB = IC × ID`
+> **HỆ THỨC**
+>
+> \[IA\cdot IB=IC\cdot ID.\]
 
 <p align="center">
   <img src="../../assets/geometry/19/19-hai-day-cat-nhau-v1.svg"
@@ -275,9 +271,11 @@ Nếu hai dây `AB`, `CD` cắt nhau tại `I` bên trong đường tròn:
 
 **Kết nối mở rộng.**
 
-Từ điểm `P` ngoài đường tròn, tiếp tuyến `PT` và cát tuyến `PAB` cho:
+Từ điểm P ngoài đường tròn, kẻ tiếp tuyến PT và cát tuyến qua A, B (A gần P hơn B). Khi đó:
 
-`PT² = PA × PB`
+> **HỆ THỨC**
+>
+> \[PT^2=PA\cdot PB.\]
 
 <p align="center">
   <img src="../../assets/geometry/19/19-tiep-tuyen-cat-tuyen-v1.svg"

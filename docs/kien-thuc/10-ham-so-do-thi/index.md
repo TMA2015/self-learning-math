@@ -23,33 +23,35 @@ Một công thức cho biết hai đại lượng liên hệ thế nào; bảng 
 
 Một dịch vụ giao hàng thu 12 nghìn đồng phí cố định và 4 nghìn đồng cho mỗi kilômét. Nếu quãng đường là \(x\) km thì số tiền là \(y=4x+12\) nghìn đồng. Mỗi quãng đường hợp lệ cho đúng một số tiền; quãng đường âm không phù hợp với tình huống. Trong công thức toán học, ta có thể xét mọi số thực \(x\). Cần phân biệt miền giá trị có nghĩa trong tình huống với tập xác định của công thức.
 
-Nếu với mỗi giá trị `x` thuộc tập xác định ta xác định được **duy nhất một giá trị tương ứng của `y`**, thì `y` được gọi là hàm số của `x`.
+> **ĐỊNH NGHĨA**
+>
+> Nếu mỗi giá trị \(x\) thuộc tập xác định cho đúng một giá trị \(y\) tương ứng thì \(y\) được gọi là hàm số của \(x\).
 
 Ví dụ:
 
-`y = 2x + 3`
+\(y = 2x + 3\)
 
 Khi:
 
-- `x = 0` thì `y = 3`
-- `x = 1` thì `y = 5`
-- `x = -2` thì `y = -1`
+- \(x = 0\) thì \(y = 3\)
+- \(x = 1\) thì \(y = 5\)
+- \(x = -2\) thì \(y = -1\)
 
 Có thể viết:
 
-`f(x) = 2x + 3`
+\(f(x) = 2x + 3\)
 
 Khi đó:
 
-`f(1) = 5`
+\(f(1) = 5\)
 
-> **Điểm cốt lõi:** với mỗi `x` thuộc tập xác định, hàm số chỉ gán **một** giá trị `y` tương ứng.
+Hai giá trị x khác nhau có thể cho cùng một y; điều không được phép là một x cho hai y khác nhau.
 
-**3.2. Bảng giá trị**
+**Bảng giá trị**
 
 Với hàm số:
 
-`y = 2x - 1`
+\(y = 2x - 1\)
 
 Ta có thể lập bảng:
 
@@ -63,19 +65,19 @@ Bảng giá trị giúp chuyển từ **công thức đại số** sang **các �
 
 **Dấu hiệu**
 
-Đề cho công thức `y = f(x)` và yêu cầu tính `f(a)`.
+Đề cho công thức \(y = f(x)\) và yêu cầu tính \(f(a)\).
 
 **Phương pháp**
 
-Thay `x = a` vào công thức.
+Thay \(x = a\) vào công thức.
 
 **Ví dụ**
 
-Cho `f(x) = 3x - 2`.
+Cho \(f(x) = 3x - 2\).
 
-Tính `f(4)`.
+Tính \(f(4)\).
 
-`f(4) = 3·4 - 2 = 10`.
+\(f(4) = 3\cdot 4 - 2 = 10\).
 
 ### 1.2. Tọa độ và đồ thị
 
@@ -90,46 +92,46 @@ Tính `f(4)`.
 <span id="loi-1-ao-toa-o"></span>
 <span id="loi-6-thay-toa-o-sai-vi-tri"></span>
 
-Mặt phẳng tọa độ gồm hai trục vuông góc:
+Mặt phẳng tọa độ gồm hai trục số vuông góc tại gốc tọa độ O. Hai trục có chiều dương và đơn vị độ dài được quy ước trên hình:
 
-- trục hoành `Ox`
-- trục tung `Oy`
+- trục hoành \(Ox\)
+- trục tung \(Oy\)
 
-Một điểm `M(x; y)` có:
+Một điểm \(M(x; y)\) có:
 
-- `x`: hoành độ
-- `y`: tung độ
+- \(x\): hoành độ
+- \(y\): tung độ
 
 Ví dụ:
 
-`A(2; 3)` nghĩa là từ gốc `O` đi 2 đơn vị theo chiều dương `Ox`, rồi 3 đơn vị theo chiều dương `Oy`.
+\(A(2; 3)\) nghĩa là từ gốc \(O\) đi 2 đơn vị theo chiều dương \(Ox\), rồi 3 đơn vị theo chiều dương \(Oy\).
 
 **Bốn góc phần tư**
 
-- Góc phần tư I: `x > 0, y > 0`
-- Góc phần tư II: `x < 0, y > 0`
-- Góc phần tư III: `x < 0, y < 0`
-- Góc phần tư IV: `x > 0, y < 0`
+- Góc phần tư I: \(x > 0, y > 0\)
+- Góc phần tư II: \(x < 0, y > 0\)
+- Góc phần tư III: \(x < 0, y < 0\)
+- Góc phần tư IV: \(x > 0, y < 0\)
 
-> ⚠️ Không đảo thứ tự `(x; y)` thành `(y; x)`.
+> ⚠️ Không đảo thứ tự \((x; y)\) thành \((y; x)\).
 
-**3.4. Điểm thuộc đồ thị**
+**Điểm thuộc đồ thị**
 
-Điểm `M(x₀; y₀)` thuộc đồ thị của hàm số `y = f(x)` khi và chỉ khi `x₀` thuộc tập xác định của hàm số và:
-
-`y₀ = f(x₀)`
+> **ĐỊNH NGHĨA**
+>
+> Đồ thị của hàm số \(y=f(x)\) là tập hợp tất cả các điểm \((x;f(x))\) khi x chạy qua tập xác định. Điểm \(M(x_0;y_0)\) thuộc đồ thị khi và chỉ khi \(x_0\) thuộc tập xác định và \(y_0=f(x_0)\).
 
 Ví dụ:
 
-Xét `y = 2x + 1`.
+Xét \(y = 2x + 1\).
 
-Điểm `A(2; 5)` thuộc đồ thị vì:
+Điểm \(A(2; 5)\) thuộc đồ thị vì:
 
-`2·2 + 1 = 5`
+\(2\cdot 2 + 1 = 5\)
 
-Điểm `B(2; 4)` không thuộc đồ thị vì:
+Điểm \(B(2; 4)\) không thuộc đồ thị vì:
 
-`2·2 + 1 ≠ 4`
+\(2\cdot 2 + 1 \ne  4\)
 
 **Trực quan – điểm thuộc và không thuộc đồ thị**
 
@@ -139,17 +141,17 @@ Xét `y = 2x + 1`.
 
 **Dấu hiệu**
 
-Đề cho điểm `M(x₀; y₀)` và hàm số.
+Đề cho điểm \(M(x_0; y_0)\) và hàm số.
 
 **Phương pháp**
 
-Tính `f(x₀)` rồi so sánh với `y₀`.
+Tính \(f(x_0)\) rồi so sánh với \(y_0\).
 
 **Ví dụ**
 
-Điểm `A(2; 7)` có thuộc `y = 3x + 1` không?
+Điểm \(A(2; 7)\) có thuộc \(y = 3x + 1\) không?
 
-`3·2 + 1 = 7`.
+\(3\cdot 2 + 1 = 7\).
 
 Vậy có.
 
@@ -173,43 +175,43 @@ Vậy có.
 
 **Dạng tổng quát**
 
-Hàm số bậc nhất có dạng:
-
-`y = ax + b`, với `a ≠ 0`.
+> **ĐỊNH NGHĨA**
+>
+> Hàm số bậc nhất có dạng \(y=ax+b\), với a, b là các số thực và \(a\ne0\).
 
 Trong đó:
 
-- `a` là hệ số góc
-- `b` là tung độ gốc
+- \(a\) là hệ số góc
+- \(b\) là tung độ gốc
 
 Đồ thị là một **đường thẳng**.
 
-**Ý nghĩa của `b`**
+**Ý nghĩa của \(b\)**
 
-Trong `y = ax + b`, khi `x = 0`:
+Trong \(y = ax + b\), khi \(x = 0\):
 
-`y = b`
+\(y = b\)
 
-Do đó đồ thị luôn cắt trục `Oy` tại:
+Do đó đồ thị luôn cắt trục \(Oy\) tại:
 
-`(0; b)`
+\((0; b)\)
 
 Ví dụ:
 
-`y = 2x - 5`
+\(y = 2x - 5\)
 
-cắt `Oy` tại `(0; -5)`.
+cắt \(Oy\) tại \((0; -5)\).
 
-**Trực quan – vai trò của `a` và `b`**
+**Trực quan – vai trò của \(a\) và \(b\)**
 
 ![So sánh ảnh hưởng của hệ số a và b trong hàm số y=ax+b](../../assets/infographics/10/10-06-he-so-a-b.svg)
 
 Đọc hình theo hai câu hỏi:
 
-1. **Giữ `b` cố định, đổi `a`:** các đường thẳng vẫn đi qua cùng điểm trên `Oy`, nhưng độ dốc và chiều tăng/giảm thay đổi.
-2. **Giữ `a` cố định, đổi `b`:** các đường thẳng song song với nhau và chỉ dịch lên/xuống.
+1. **Giữ \(b\) cố định, đổi \(a\):** các đường thẳng vẫn đi qua cùng điểm trên \(Oy\), nhưng độ dốc và chiều tăng/giảm thay đổi.
+2. **Giữ \(a\) cố định, đổi \(b\):** các đường thẳng song song với nhau và chỉ dịch lên/xuống.
 
-Cách nhìn này giúp tránh học thuộc rời rạc “`a` là hệ số góc, `b` là tung độ gốc”.
+Cách nhìn này giúp tránh học thuộc rời rạc “\(a\) là hệ số góc, \(b\) là tung độ gốc”.
 
 Khi \(a>0\), hàm số đồng biến; khi \(a<0\), hàm số nghịch biến. Khi \(a=0\), hàm hằng không phải hàm số bậc nhất.
 
@@ -227,52 +229,54 @@ Khi \(a>0\), hàm số đồng biến; khi \(a<0\), hàm số nghịch biến. K
 <span id="giao-voi-ox"></span>
 <span id="loi-2-ve-uong-thang-chi-bang-mot-iem"></span>
 
-**Trường hợp đặc biệt `y = ax`**
+**Trường hợp đặc biệt \(y = ax\)**
 
-Khi `b = 0`:
+Khi \(b = 0\):
 
-`y = ax`
+\(y = ax\)
 
-Đồ thị luôn đi qua gốc tọa độ `O(0; 0)`.
+Đồ thị luôn đi qua gốc tọa độ \(O(0; 0)\).
 
 Ví dụ:
 
-`y = 2x`
+\(y = 2x\)
 
 Chọn hai điểm:
 
-- `O(0; 0)`
-- `A(1; 2)`
+- \(O(0; 0)\)
+- \(A(1; 2)\)
 
 Nối hai điểm ta được đồ thị.
 
-**Cách vẽ đồ thị `y = ax + b`**
+**Cách vẽ đồ thị \(y = ax + b\)**
 
-Vì đồ thị là đường thẳng, chỉ cần xác định **hai điểm phân biệt**.
+> **QUY TẮC**
+>
+> Vì đồ thị là đường thẳng, chỉ cần xác định hai điểm phân biệt thuộc đồ thị rồi vẽ đường thẳng đi qua chúng.
 
 Khi \(b\ne0\), hai giao điểm với các trục là hai điểm phân biệt. Ta có thể chọn chúng để vẽ.
 
-**Cách 1 – Cho `x = 0`**
+**Cách 1 – Cho \(x = 0\)**
 
 Ta được:
 
-`y = b`
+\(y = b\)
 
 Điểm thứ nhất là:
 
-`A(0; b)`
+\(A(0; b)\)
 
-**Cách 2 – Cho `y = 0`**
+**Cách 2 – Cho \(y = 0\)**
 
 Giải:
 
-`ax + b = 0`
+\(ax + b = 0\)
 
-`x = -b/a`
+\(x = -b/a\)
 
 Điểm thứ hai là:
 
-`B(-b/a; 0)`
+\(B(-b/a; 0)\)
 
 Sau đó nối hai điểm A và B bằng đường thẳng.
 
@@ -282,21 +286,21 @@ Sau đó nối hai điểm A và B bằng đường thẳng.
 
 Vẽ đồ thị:
 
-`y = 2x - 4`
+\(y = 2x - 4\)
 
-Cho `x = 0`:
+Cho \(x = 0\):
 
-`y = -4`
+\(y = -4\)
 
-Ta có `A(0; -4)`.
+Ta có \(A(0; -4)\).
 
-Cho `y = 0`:
+Cho \(y = 0\):
 
-`2x - 4 = 0 ⇒ x = 2`
+\(2x - 4 = 0 \Rightarrow  x = 2\)
 
-Ta có `B(2; 0)`.
+Ta có \(B(2; 0)\).
 
-Đường thẳng `AB` là đồ thị cần vẽ.
+Đường thẳng \(AB\) là đồ thị cần vẽ.
 
 **Ví dụ.** Với \(y=-3x+6\), xác định hệ số góc và giao điểm hai trục.
 
@@ -308,8 +312,8 @@ Ta có `B(2; 0)`.
 
 **Quy trình**
 
-1. Chọn hai giá trị `x` thuận tiện.
-2. Tính `y` tương ứng.
+1. Chọn hai giá trị \(x\) thuận tiện.
+2. Tính \(y\) tương ứng.
 3. Xác định hai điểm.
 4. Nối hai điểm bằng đường thẳng.
 
@@ -325,20 +329,20 @@ Ta có `B(2; 0)`.
 
 Gọi \(A\) là giao điểm của đường thẳng với \(Ox\). Lấy \(T\) trên đường thẳng và ở phía trên \(Ox\). Góc tạo bởi đường thẳng với \(Ox\) là góc giữa tia từ \(A\) hướng theo chiều dương của \(Ox\) và tia \(AT\). Với \(a>0\) góc này nhọn; với \(a<0\) góc này tù. Hệ số góc mô tả hướng và độ dốc của đường thẳng; không phải số đo góc.
 
-Trong `y = ax + b`:
+Trong \(y = ax + b\):
 
-- nếu `a > 0`: hàm số đồng biến
-- nếu `a < 0`: hàm số nghịch biến
+- nếu \(a > 0\): hàm số đồng biến
+- nếu \(a < 0\): hàm số nghịch biến
 
 Trên cùng một hệ trục tọa độ và cùng tỉ lệ đơn vị, có thể hiểu trực quan:
 
-- với `a > 0`, `a` càng lớn thì đường thẳng càng dốc lên;
-- với `a < 0`, `|a|` càng lớn thì đường thẳng càng dốc xuống.
+- với \(a > 0\), \(a\) càng lớn thì đường thẳng càng dốc lên;
+- với \(a < 0\), \(\lvert a\rvert\) càng lớn thì đường thẳng càng dốc xuống.
 
 Ví dụ:
 
-- `y = 3x + 1`: tăng
-- `y = -2x + 1`: giảm
+- \(y = 3x + 1\): tăng
+- \(y = -2x + 1\): giảm
 
 ### 3.2. Ba vị trí của hai đường thẳng
 
@@ -354,15 +358,15 @@ Ví dụ:
 
 Xét:
 
-`d₁: y = a₁x + b₁`
+\(d_1: y = a_1x + b_1\)
 
-`d₂: y = a₂x + b₂`
+\(d_2: y = a_2x + b_2\)
 
 **Hai đường thẳng cắt nhau**
 
 Nếu:
 
-`a₁ ≠ a₂`
+\(a_1 \ne  a_2\)
 
 thì hai đường thẳng cắt nhau tại đúng một điểm.
 
@@ -370,11 +374,11 @@ thì hai đường thẳng cắt nhau tại đúng một điểm.
 
 Nếu:
 
-`a₁ = a₂`
+\(a_1 = a_2\)
 
 và:
 
-`b₁ ≠ b₂`
+\(b_1 \ne  b_2\)
 
 thì hai đường thẳng song song.
 
@@ -382,11 +386,11 @@ thì hai đường thẳng song song.
 
 Nếu:
 
-`a₁ = a₂`
+\(a_1 = a_2\)
 
 và:
 
-`b₁ = b₂`
+\(b_1 = b_2\)
 
 thì hai đường thẳng trùng nhau.
 
@@ -394,9 +398,9 @@ thì hai đường thẳng trùng nhau.
 
 | Quan hệ | Điều kiện |
 |---|---|
-| Cắt nhau | `a₁ ≠ a₂` |
-| Song song | `a₁ = a₂`, `b₁ ≠ b₂` |
-| Trùng nhau | `a₁ = a₂`, `b₁ = b₂` |
+| Cắt nhau | \(a_1\ne a_2\) |
+| Song song | \(a_1=a_2,\ b_1\ne b_2\) |
+| Trùng nhau | \(a_1=a_2,\ b_1=b_2\) |
 
 Vì điểm chung phải thỏa cả hai công thức, hoành độ của nó thỏa \((a_1-a_2)x=b_2-b_1\). Khi hai hệ số góc khác nhau phương trình có đúng một nghiệm; khi bằng nhau, số nghiệm phụ thuộc vào hai tung độ gốc. Điều này giải thích cả ba trường hợp trong bảng, thay vì chỉ học thuộc điều kiện.
 
@@ -404,35 +408,35 @@ Vì điểm chung phải thỏa cả hai công thức, hoành độ của nó th
 
 Ví dụ:
 
-`d₁: y = (m + 1)x + 2`
+\(d_1: y = (m + 1)x + 2\)
 
-`d₂: y = 3x - 5`
+\(d_2: y = 3x - 5\)
 
 Để song song:
 
-`m + 1 = 3`
+\(m + 1 = 3\)
 
-`m = 2`
+\(m = 2\)
 
-và hai tung độ gốc phải khác nhau, ở đây `2 ≠ -5`. Điều kiện hàm số bậc nhất là `m + 1 ≠ 0`; `m = 2` thỏa mãn.
+và hai tung độ gốc phải khác nhau, ở đây \(2 \ne  -5\). Điều kiện hàm số bậc nhất là \(m + 1 \ne  0\); \(m = 2\) thỏa mãn.
 
-**Dạng 10 – Tìm tham số để hai đường thẳng cắt nhau**
+**Tìm tham số để hai đường thẳng cắt nhau**
 
-Với hai đường thẳng viết dưới dạng `y = a₁x + b₁` và `y = a₂x + b₂`, điều kiện để chúng cắt nhau tại đúng một điểm là:
+Với hai đường thẳng viết dưới dạng \(y = a_1x + b_1\) và \(y = a_2x + b_2\), điều kiện để chúng cắt nhau tại đúng một điểm là:
 
-`a₁ ≠ a₂`
+\(a_1 \ne  a_2\)
 
 Ví dụ:
 
-`y = (m - 2)x + 1`
+\(y = (m - 2)x + 1\)
 
 và:
 
-`y = 3x + 4`
+\(y = 3x + 4\)
 
 Cắt nhau khi:
 
-`m - 2 ≠ 3`
+\(m - 2 \ne  3\)
 
 \(m\ne5\).
 
@@ -449,36 +453,38 @@ Nếu đề yêu cầu cả hai là đồ thị hàm số bậc nhất thì còn
 
 Giả sử:
 
-`d₁: y = 2x + 1`
+\(d_1: y = 2x + 1\)
 
-`d₂: y = -x + 4`
+\(d_2: y = -x + 4\)
 
-Tại giao điểm, cùng một `x` phải cho cùng một `y`.
+Tại giao điểm, cùng một \(x\) phải cho cùng một \(y\).
 
 Do đó:
 
-`2x + 1 = -x + 4`
+\(2x + 1 = -x + 4\)
 
-`3x = 3`
+\(3x = 3\)
 
-`x = 1`
+\(x = 1\)
 
 Thay vào:
 
-`y = 3`
+\(y = 3\)
 
 Vậy giao điểm là:
 
-`I(1; 3)`
+\(I(1; 3)\)
 
 **Liên hệ với hệ phương trình**
 
 Giao điểm trên chính là nghiệm của hệ:
 
-```text
-y = 2x + 1
-y = -x + 4
-```
+\[
+\begin{cases}
+y=2x+1\\
+y=-x+4
+\end{cases}
+\]
 
 Hay viết dưới dạng chuẩn của hệ hai phương trình bậc nhất hai ẩn.
 
@@ -490,26 +496,26 @@ Hay viết dưới dạng chuẩn của hệ hai phương trình bậc nhất ha
 
 Hình cho thấy cùng một kết quả theo hai ngôn ngữ:
 
-- **đại số:** giải `2x + 1 = -x + 4` được `x = 1`, rồi `y = 3`;
-- **hình học:** hai đường thẳng gặp nhau tại `I(1; 3)`.
+- **đại số:** giải \(2x + 1 = -x + 4\) được \(x = 1\), rồi \(y = 3\);
+- **hình học:** hai đường thẳng gặp nhau tại \(I(1; 3)\).
 
 Vì vậy, giải hệ và tìm giao điểm thực chất là hai cách mô tả cùng một bài toán.
 
-> Khi tham số xuất hiện trong hệ số của `x`, sau khi tìm được tham số cần kiểm tra điều kiện của dạng hàm đang xét, chẳng hạn `a ≠ 0` nếu đề yêu cầu hàm số bậc nhất.
+> Khi tham số xuất hiện trong hệ số của \(x\), sau khi tìm được tham số cần kiểm tra điều kiện của dạng hàm đang xét, chẳng hạn \(a \ne  0\) nếu đề yêu cầu hàm số bậc nhất.
 
 Ví dụ:
 
-Điểm `A(2; 5)` thuộc đường thẳng:
+Điểm \(A(2; 5)\) thuộc đường thẳng:
 
-`y = mx + 1`
+\(y = mx + 1\)
 
 Ta có:
 
-`5 = 2m + 1`
+\(5 = 2m + 1\)
 
-`2m = 4`
+\(2m = 4\)
 
-`m = 2`.
+\(m = 2\).
 
 **Lỗi thường gặp.** Tìm được hoành độ chưa đủ; thay vào công thức để tìm tung độ và kiểm lại ở cả hai đường.
 
@@ -521,32 +527,27 @@ Ta có:
 <span id="mot-so-tinh-chat-quan-trong"></span>
 <span id="truc-quan-dau-va-o-lon-cua-a"></span>
 
-Với `a ≠ 0`, hàm số:
+> **ĐỊNH NGHĨA**
+>
+> Hàm số \(y=ax^2\), với a là hằng số khác 0, xác định với mọi số thực x. Đồ thị của nó là một parabol.
 
-`y = ax²`
+> **TÍNH CHẤT**
+>
+> Parabol \(y=ax^2\) có đỉnh O(0;0), trục đối xứng Oy. Khi \(a>0\), parabol mở lên; khi \(a<0\), parabol mở xuống.
 
-có đồ thị là một **parabol**.
-
-**Một số tính chất quan trọng**
-
-- có đỉnh tại `O(0; 0)`;
-- nhận trục `Oy` làm trục đối xứng;
-- nếu `a > 0`, parabol mở lên;
-- nếu `a < 0`, parabol mở xuống.
-
-**Trực quan – dấu và độ lớn của `a`**
+**Trực quan – dấu và độ lớn của \(a\)**
 
 ![So sánh các parabol y=ax² khi thay đổi dấu và độ lớn của a](../../assets/infographics/10/10-08-parabol-y-ax2.svg)
 
-Với dạng đặc biệt `y = ax²`:
+Với dạng đặc biệt \(y = ax^2\):
 
-- dấu của `a` quyết định parabol mở **lên** hay **xuống**;
-- với cùng dấu, `|a|` lớn hơn làm parabol **hẹp hơn**;
-- mọi đồ thị dạng này đều đi qua `O(0;0)` và đối xứng qua `Oy`.
+- dấu của \(a\) quyết định parabol mở **lên** hay **xuống**;
+- với cùng dấu, \(\lvert a\rvert\) lớn hơn làm parabol **hẹp hơn**;
+- mọi đồ thị dạng này đều đi qua \(O(0;0)\) và đối xứng qua \(Oy\).
 
 Ví dụ:
 
-`y = x²`
+\(y = x^2\)
 
 Bảng giá trị:
 
@@ -554,7 +555,7 @@ Bảng giá trị:
 |---:|---:|---:|---:|---:|---:|
 | y | 4 | 1 | 0 | 1 | 4 |
 
-Ta thấy các giá trị tại `x` và `-x` bằng nhau.
+Ta thấy các giá trị tại \(x\) và \(-x\) bằng nhau.
 
 Với mọi \(x\in\mathbb R\), \(y=ax^2\) xác định. Nếu \(a>0\), mọi điểm khác O nằm phía trên Ox; nếu \(a<0\), mọi điểm khác O nằm phía dưới Ox. Để vẽ, chọn O và ít nhất hai cặp điểm có hoành độ đối nhau, biểu diễn rồi nối bằng đường cong trơn; không nối bằng đường gấp khúc.
 
@@ -564,7 +565,7 @@ Với mọi \(x\in\mathbb R\), \(y=ax^2\) xác định. Nếu \(a>0\), mọi đi
 
 > Phần này là bước chuẩn bị trực tiếp cho [Chuyên đề 12 – Phương trình bậc hai & Viète](../12-phuong-trinh-bac-hai-viete/index.md).
 
-> **Phạm vi:** các tính chất “đỉnh tại `O`” và “trục đối xứng là `Oy`” ở trên chỉ áp dụng cho dạng đặc biệt `y = ax²`. Không được suy rộng chúng cho mọi hàm bậc hai `y = ax² + bx + c`; dạng tổng quát được dùng như nội dung kết nối ở Chuyên đề 12 và sẽ học sâu hơn ở THPT.
+> **Phạm vi:** các tính chất “đỉnh tại \(O\)” và “trục đối xứng là \(Oy\)” ở trên chỉ áp dụng cho dạng đặc biệt \(y = ax^2\). Không được suy rộng chúng cho mọi hàm bậc hai \(y = ax^2 + bx + c\); dạng tổng quát được dùng như nội dung kết nối ở Chuyên đề 12 và sẽ học sâu hơn ở THPT.
 
 **Ví dụ.** Cho \(y=-2x^2\). Tính \(y\) tại \(x=-2,0,2\) và nêu đặc điểm đồ thị.
 
@@ -581,37 +582,34 @@ Với mọi \(x\in\mathbb R\), \(y=ax^2\) xác định. Nếu \(a>0\), mọi đi
 
 Giả sử cần tìm giao điểm của:
 
-```text
-(P): y = ax²      (a ≠ 0)
-(d): y = mx + n
-```
+\[
+(P):y=ax^2\ (a\ne0),\qquad (d):y=mx+n
+\]
 
-Tại giao điểm, hai giá trị `y` bằng nhau nên:
+Tại giao điểm, hai giá trị \(y\) bằng nhau nên:
 
-```text
-ax² = mx + n
-```
+\[ax^2=mx+n\]
 
 hay:
 
-```text
-ax² - mx - n = 0
-```
+\[ax^2-mx-n=0\]
 
 Vì vậy:
 
-- mỗi nghiệm thực `x` cho một giao điểm;
+- mỗi nghiệm thực \(x\) cho một giao điểm;
 - phương trình có hai nghiệm phân biệt → đường thẳng cắt parabol tại hai điểm;
 - có nghiệm kép → đường thẳng tiếp xúc parabol tại một điểm;
 - vô nghiệm thực → hai đồ thị không có điểm chung.
 
-Ví dụ với `y = x²` và `y = x + 2`:
+Ví dụ với \(y = x^2\) và \(y = x + 2\):
 
-```text
-x² = x + 2
-⇔ x² - x - 2 = 0
-⇔ (x - 2)(x + 1) = 0
-```
+\[
+\begin{aligned}
+x^2&=x+2\\
+\Leftrightarrow x^2-x-2&=0\\
+\Leftrightarrow (x-2)(x+1)&=0.
+\end{aligned}
+\]
 
 nên có hai giao điểm \((2;4)\) và \((-1;1)\). Thay lại vào cả hai công thức đều đúng.
 
@@ -623,7 +621,7 @@ nên có hai giao điểm \((2;4)\) và \((-1;1)\). Thay lại vào cả hai cô
 
 Ở ví dụ trên, hai giao điểm xuất hiện đúng tại hai nghiệm của:
 
-`x² = x + 2`.
+\(x^2 = x + 2\).
 
 Do đó, số nghiệm thực của phương trình thu được sau khi cho hai biểu thức bằng nhau chính là số giao điểm của hai đồ thị. Đây là cầu nối quan trọng sang Chuyên đề 12.
 
