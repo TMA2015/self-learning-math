@@ -421,13 +421,21 @@
   };
 
   class PracticeEngineV2 {
-    constructor(root, bank) {
+    constructor(root, bank, levels = null) {
       this.root = root;
       this.bank = bank;
+      this.levels = levels;
       this.questions = bank.questions || [];
+      if (levels) {
+        const params = new URLSearchParams(location.search), focus = params.get("mode") === "remediation" && params.get("focus");
+        this.level = focus && !levels.core.some(q => questionSkills(q).includes(focus)) && levels.extension.some(q => questionSkills(q).includes(focus)) ? "extension" : "core";
+        this.questions = levels[this.level];
+        root.dataset.thcsCdPracticeLevel = this.level;
+      }
       this.sessionSize = Number(root.dataset.sessionSize || bank.session_size || 10);
       this.skillLabels = bank.skill_labels || {};
       this.bankSkills = Object.keys(this.skillLabels);
+      if (levels) this.bankSkills = this.bankSkills.filter(skill => this.questions.some(q => questionSkills(q).includes(skill)));
       if (!this.bankSkills.length) {
         this.bankSkills = [...new Set(this.questions.flatMap(questionSkills))];
       }
@@ -499,6 +507,22 @@
       this.remediationEl = this.root.querySelector(".practice-remediation");
       this.tutorEl = this.root.querySelector(".practice-tutor");
 
+      if (this.levels) {
+        const label=document.createElement("label");label.textContent="Mức độ luyện tập ";
+        const select=document.createElement("select");select.setAttribute("aria-label","Mức độ luyện tập");
+        for(const [key,title] of [["core","1. Kiến thức cốt lõi"],["extension","2. Bổ trợ và mở rộng"]]){
+          const option=document.createElement("option");option.value=key;option.textContent=title+" ("+this.levels[key].length+")";select.append(option);
+        }
+        select.value=this.level;
+        select.addEventListener("change",()=>{
+          if(this.geminiPending){select.value=this.level;return;}
+          this.level=select.value;this.root.dataset.thcsCdPracticeLevel=this.level;this.questions=this.levels[this.level];
+          this.bankSkills=[...new Set(this.questions.flatMap(questionSkills))];
+          this.skillGroups=buildSkillGroups(this.bank,this.bankSkills);this.skillOrder=this.skillGroups.flatMap(g=>g.skills);
+          this.renderShell();this.startNormalSession();
+        });
+        label.append(select);this.toolbarActionsEl.append(label);
+      }
       const normalBtn = createButton("Bộ 10 câu mới", "practice-btn-secondary");
       normalBtn.addEventListener("click", () => this.startNewOnlySession());
       const weakBtn = createButton("Luyện điểm yếu", "practice-btn-secondary");
@@ -517,6 +541,7 @@
     }
 
     setSession(session, mode, focusSkills, subtitle) {
+      if(this.levels && !this.cardEl.contains(this.questionEl))this.renderShell();
       this.session = session;
       this.mode = mode;
       this.focusSkills = focusSkills;
@@ -1610,7 +1635,20 @@
       try {
         const bank = await loadBank(root.dataset.practiceBankV2);
         root.dataset.practiceQuestionCount = String(bank.questions.length);
-        new PracticeEngineV2(root, bank);
+        let levels=null;
+        const profile=root.dataset.thcsCdCoreWorkspace;
+        if(profile){
+          const slug=location.pathname.match(/\/kien-thuc\/(10-ham-so-do-thi|19-duong-tron)\/bai-tap\/(?:index\.html)?$/)?.[1];
+          if(!slug||profile!==`topic${slug.slice(0,2)}-learning-workspace.json`||bank.topic?.id!==slug)throw Error("THCS_CD_LEVEL_ROUTE");
+          const workspace=await fetchJson(`${siteRootFromPath()}/assets/data/curriculum/${profile}`);
+          if(workspace.topic!==slug||!Array.isArray(workspace.cards))throw Error("THCS_CD_LEVEL_SOURCE");
+          const coreSkills=new Set(workspace.cards.filter(c=>c.layer==="KNTT-Core").flatMap(c=>c.skills));
+          const core=bank.questions.filter(q=>questionSkills(q).length&&questionSkills(q).every(s=>coreSkills.has(s)));
+          const ids=new Set(core.map(q=>q.id));const extension=bank.questions.filter(q=>!ids.has(q.id));
+          if(!core.length||!extension.length||extension.some(q=>q.tags?.layer==="KNTT-Core"))throw Error("THCS_CD_LEVEL_COVERAGE");
+          levels={core,extension};
+        }
+        new PracticeEngineV2(root, bank, levels);
       } catch (error) {
         root.classList.add("practice-engine", "practice-load-error");
         root.textContent = `Không tải được ngân hàng câu hỏi (${error.message}).`;
