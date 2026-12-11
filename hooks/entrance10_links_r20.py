@@ -84,8 +84,14 @@ def _render_actions(spec, home):
             if not item or item.get("academic_review", {}).get("status") != "APPROVED":
                 raise ValueError("R20 nonexistent/unapproved Written item: " + token)
             topic = item["topic_id"]
-            label = "Tự luận · " + token
-            href = "../../luyen-tap/tu-luan/?topic=" + topic + "#" + token.lower()
+            if item.get("exercise_kind") == "anchor":
+                label = "Bài mẫu tiêu biểu · " + token
+                href = "../../luyen-tap/bai-mau-tieu-bieu/?topic=" + topic + "&pilotItem=" + token
+            elif item.get("exercise_kind") == "standard":
+                label = "Tự luận · " + token
+                href = "../../luyen-tap/tu-luan/?topic=" + topic + "#" + token.lower()
+            else:
+                raise ValueError("R20 unknown Written role: " + token)
             html.append('<a class="math-topic-exam-link written" href="' + escape(href, quote=True)
                         + '" aria-label="' + escape(label, quote=True) + '">' + escape(label) + ' →</a>')
             continue
@@ -134,9 +140,13 @@ def _with_table(block, plan, topic):
                     location = "Chưa có bài đúng dạng"
                 else:
                     has_skill = any(not token.startswith("WX") for token in spec)
-                    has_written = any(token.startswith("WX") for token in spec)
-                    location = ("Luyện kỹ năng + Tự luận" if has_skill and has_written
-                                else "Tự luận" if has_written else "Luyện kỹ năng")
+                    roles = {_written_bank()[token]["exercise_kind"] for token in spec if token.startswith("WX")}
+                    locations = (["Luyện kỹ năng"] if has_skill else [])
+                    if "standard" in roles:
+                        locations.append("Tự luận")
+                    if "anchor" in roles:
+                        locations.append("Bài mẫu tiêu biểu")
+                    location = " + ".join(locations)
                 extras = " " + location + " | " + actions + " |"
             else:
                 extras = " " + actions + " |"
