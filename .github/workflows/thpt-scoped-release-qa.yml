@@ -81,7 +81,7 @@ jobs:
           python-version: '3.12'
       - name: Build exact product and exercise pilot in isolation
         env:
-          PRODUCT_SHA: 08f3dc0055e1fc8915ef6234e754f71201617ede
+          PRODUCT_SHA: b834a47a9736dcdaedae8a097716185f78a9eb46
         run: |
           set -euo pipefail
           test "$GITHUB_EVENT_NAME" = push
@@ -94,7 +94,7 @@ jobs:
           const assert=require("node:assert/strict"),cp=require("node:child_process"),{classify}=require("./scripts/qa-current-product.cjs");
           const fields=cp.execFileSync("git",["diff","--no-renames","--name-status","-z",process.env.BASE_SHA,process.env.HEAD_SHA],{encoding:"utf8"}).split("\0");fields.pop();assert.equal(fields.length%2,0);
           const rows=[];for(let i=0;i<fields.length;i+=2)rows.push([fields[i],fields[i+1]]);
-          const allowed=new Set(["docs/kien-thuc/03-ti-le-ti-le-thuc/index.md","docs/kien-thuc/01-ban-do-chuong-trinh/index.md","docs/kien-thuc/02-so-va-phep-tinh/index.md","docs/assets/stylesheets/site-design-system.css","scripts/assemble-thpt-site.cjs","docs/assets/javascripts/assessment-engine-v1.js","docs/assets/stylesheets/thpt-r3-catalog-v1.css","docs/assets/data/practice/10-ham-so-do-thi-v1-05.json","docs/assets/data/practice/19-duong-tron-v1-06.json","docs/assets/data/practice/10-ham-so-do-thi-v1.manifest.json","docs/assets/data/practice/19-duong-tron-v1.manifest.json","docs/assets/javascripts/practice-engine-v2.js","docs/assets/javascripts/thpt-r3-catalog-v1.js","docs/assets/javascripts/anchor-topic-related-v1.js","docs/assets/javascripts/knowledge-ui-v1.js","docs/assets/javascripts/thpt-topic01-release-tabs-v1.js","docs/assets/javascripts/topic-workspace-v1.js","hooks/topic_markdown_fixes.py","docs/kien-thuc/10-ham-so-do-thi/index.md","docs/kien-thuc/19-duong-tron/index.md"]);
+          const allowed=new Set(["hooks/entrance10_links_r20.py","docs/kien-thuc/03-ti-le-ti-le-thuc/index.md","docs/kien-thuc/01-ban-do-chuong-trinh/index.md","docs/kien-thuc/02-so-va-phep-tinh/index.md","docs/assets/stylesheets/site-design-system.css","scripts/assemble-thpt-site.cjs","docs/assets/javascripts/assessment-engine-v1.js","docs/assets/stylesheets/thpt-r3-catalog-v1.css","docs/assets/data/practice/10-ham-so-do-thi-v1-05.json","docs/assets/data/practice/19-duong-tron-v1-06.json","docs/assets/data/practice/10-ham-so-do-thi-v1.manifest.json","docs/assets/data/practice/19-duong-tron-v1.manifest.json","docs/assets/javascripts/practice-engine-v2.js","docs/assets/javascripts/thpt-r3-catalog-v1.js","docs/assets/javascripts/anchor-topic-related-v1.js","docs/assets/javascripts/knowledge-ui-v1.js","docs/assets/javascripts/thpt-topic01-release-tabs-v1.js","docs/assets/javascripts/topic-workspace-v1.js","hooks/topic_markdown_fixes.py","docs/kien-thuc/10-ham-so-do-thi/index.md","docs/kien-thuc/19-duong-tron/index.md"]);
           assert.equal(rows.length,allowed.size);for(const [s,p] of rows)assert(s===(/\/practice\/(10-ham-so-do-thi-v1-05|19-duong-tron-v1-06)\.json$/.test(p)?"A":"M")&&allowed.delete(p),p);
           const plan=classify(rows);assert(plan.scope.startsWith("HOLD")&&plan.deploy===false);
           console.log("NO RELEASE AUTHORIZATION: pilot only",plan,process.env.HEAD_SHA);
@@ -116,12 +116,26 @@ jobs:
            const browser=await pw[engine].launch({headless:true}),ctx=await browser.newContext({viewport:{width,height:900},serviceWorkers:"block"});
            await ctx.route("**/*",r=>{const u=new URL(r.request().url());if(u.origin===new URL(base).origin)return r.continue();if(u.origin==="https://cdn.jsdelivr.net"&&u.pathname.startsWith("/npm/mathjax@3/es5/")){const root=path.resolve("node_modules/mathjax/es5"),f=path.resolve(root,u.pathname.split("/es5/")[1]);if(f.startsWith(root+path.sep)&&fs.existsSync(f)&&fs.statSync(f).isFile())return r.fulfill({path:f})}return r.abort()});
            const page=await ctx.newPage(),errors=[];page.on("pageerror",e=>errors.push(e.message));
-           try{
+           const checkGuidance=async topic=>{
+            const method=page.locator('h2[id="5-cac-dang-bai-can-nam-vung"]'),exam=page.locator('h2[id="6-dang-bai-thi-vao-lop-10"]');
+            assert.equal(await method.count(),1);assert.equal(await exam.count(),1);
+            const methods=method.locator("xpath=following-sibling::table[1]");
+            assert.equal(await methods.locator("tbody tr").count(),{"01":5,"02":10,"03":10,"10":11,"19":8}[topic]);
+            for(const a of await methods.locator('a[href^="#"]').all()){const id=(await a.getAttribute("href")).slice(1);assert.equal(await page.locator('[id="'+id+'"]').count(),1)}
+            const links=await exam.evaluate(e=>{const out=[];for(let n=e.nextElementSibling;n&&n.tagName!=="H2";n=n.nextElementSibling)out.push(...[...n.querySelectorAll("a[href]")].map(a=>a.href));return out});
+            assert(links.length>0,topic+" exam links");
+            for(const url of links)assert((await ctx.request.get(url.split("#")[0])).ok(),url);
+            if(topic==="10"){assert.equal(await page.locator(".math-topic-exam-table tbody tr").count(),10);assert.equal(await page.locator(".math-topic-exam-table .math-topic-exam-pending").count(),4)}
+            if(["10","19"].includes(topic))assert(links.some(u=>u.includes("/bai-mau-tieu-bieu/")&&u.includes("pilotItem=WX"+topic)));
+            console.log("RESTORED METHOD AND EXAM GUIDANCE PASS",topic,engine,width,links.length);
+          };
+          try{
            for(const [slug,counts,boxCount,appCount,aliases] of [["01-ban-do-chuong-trinh",[2,1,2],0,0,31],["02-so-va-phep-tinh",[2,3,2,3,3],12,13,54],["03-ti-le-ti-le-thuc",[2,2,2,3],9,8,52]]){
            const topic=slug.slice(0,2),route="kien-thuc/"+slug+"/";
            assert((await page.goto(base+route,{waitUntil:"load"}))?.ok(),route);
            await page.locator('[data-thcs-cd-golden-start][data-r3-ready="1"]').waitFor({state:"attached"});
            const root=page.locator("[data-topic01-module-layout]"),modules=root.locator("[data-topic01-module-tab]");
+            await checkGuidance(topic);
            assert.equal(await modules.count(),counts.length);assert.equal(await root.locator("[data-slm-r3-knowledge]").count(),boxCount);
            const source=fs.readFileSync("docs/kien-thuc/"+slug+"/index.md","utf8"),ids=[...source.matchAll(/(?:id="([^"]+)"|\{ #([^ }]+) \})/g)].map(m=>m[1]||m[2]);
            assert.equal(ids.length,aliases);
@@ -152,7 +166,7 @@ jobs:
            assert.deepEqual(errors,[]);console.log("SCALE KNOWLEDGE PASS",topic,engine,width,aliases,boxCount,appCount);
            }
            // Existing two pilot knowledge structures stay intact.
-           for(const [slug,groups] of [["10-ham-so-do-thi",5],["19-duong-tron",7]]){await page.goto(base+"kien-thuc/"+slug+"/");await page.locator('[data-thcs-cd-golden-start][data-r3-ready="1"]').waitFor({state:"attached"});assert.equal(await page.locator("[data-topic01-module-tab]").count(),groups)}
+           for(const [slug,groups] of [["10-ham-so-do-thi",5],["19-duong-tron",7]]){await page.goto(base+"kien-thuc/"+slug+"/");await page.locator('[data-thcs-cd-golden-start][data-r3-ready="1"]').waitFor({state:"attached"});assert.equal(await page.locator("[data-topic01-module-tab]").count(),groups);await checkGuidance(slug.slice(0,2))}
            assert.deepEqual(errors,[]);
            }finally{await ctx.close();await browser.close()}
           }
