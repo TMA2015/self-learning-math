@@ -151,6 +151,7 @@
         this.root.querySelector(".readiness-intro").hidden=true;
         const progress=this.root.querySelector(".readiness-progress");
         progress.classList.add("g10sc-progress");
+        this.root.dataset.slmR3EndMixed="false";progress.dataset.slmR3EndProgress="1";
         const jump=document.createElement("div");jump.className="g10sc-jump";jump.dataset.slmR3EndPager="1";jump.setAttribute("aria-label","Chọn câu hỏi");
         progress.after(jump);this.jumpEl=jump;
         const card=this.root.querySelector(".readiness-card");card.classList.add("g10sc-body");card.dataset.slmR3EndQuestion="1";
@@ -225,6 +226,10 @@
         this.optionsEl.appendChild(label);
       });
 
+      if(this.golden&&!this.optionsEl.dataset.goldenLayoutBound){
+        if(typeof window.SLMTopicPilotAnswerLayout!=="function")throw Error("Golden answer layout unavailable");
+        window.SLMTopicPilotAnswerLayout(this.optionsEl);this.optionsEl.dataset.goldenLayoutBound="1";
+      }
       this.navEl.innerHTML = "";
       const prev = createButton("← Câu trước", "readiness-btn-secondary");
       prev.disabled = this.index === 0;
