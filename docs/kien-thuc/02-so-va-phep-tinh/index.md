@@ -5,8 +5,6 @@
 <span id="2-muc-tieu-can-at"></span>
 <span id="3-kien-thuc-cot-loi"></span>
 <span id="4-kien-thuc-lien-quan"></span>
-<span id="5-cac-dang-bai-can-nam-vung"></span>
-<span id="6-dang-bai-thi-vao-lop-10"></span>
 <span id="7-loi-sai-thuong-gap"></span>
 
 Từ việc đếm đồ vật đến tính tiền, đo nhiệt độ hay đọc số liệu, ta luôn cần chọn đúng loại số và phép tính. Chuyên đề đi từ số tự nhiên lớp 6 đến số hữu tỉ và số thực lớp 7; đây cũng là nền tảng của đại số. Em có thể chọn trực tiếp mảng cần ôn.
@@ -123,6 +121,9 @@ Cùng xét hai số 24 và 36. Nếu cần chia 24 bút xanh và 36 bút đỏ t
 
 <span id="32-so-oi-va-gia-tri-tuyet-oi"></span>
 <span id="dang-9-gia-tri-tuyet-oi"></span>
+
+**Mở rộng – Tìm số từ giá trị tuyệt đối.** Ví dụ, \(|x|=5\) có hai nghiệm \(x=5\) và \(x=-5\), vì cả hai điểm đều cách 0 đúng 5 đơn vị. Đây không phải yêu cầu cốt lõi của mọi lớp THCS.
+
 <span id="trong-tam-3-gia-tri-tuyet-oi-va-can-bac-hai"></span>
 
 Số nguyên gồm số nguyên âm, số 0 và số nguyên dương; tập hợp các số nguyên kí hiệu \(\mathbb Z\). Trên trục số, số bên trái nhỏ hơn số bên phải. Ví dụ, \(-5<-2\). Hai số có tổng bằng 0 gọi là hai số đối nhau; số đối của 0 là 0.
@@ -283,3 +284,40 @@ Ví dụ: \(3{,}146\approx3{,}15\) khi làm tròn đến hàng phần trăm; \(7
 <span id="tiep-tuc-hoc"></span>
 
  [Luyện tập](bai-tap.md) · [Tự kiểm tra mức độ sẵn sàng](tu-kiem-tra.md). Bài tự kiểm tra hiện có chỉ đo nền số học lớp 6; không phải đánh giá toàn bộ nội dung xuyên lớp. Có thể học tiếp [CĐ03](../03-ti-le-ti-le-thuc/index.md), [CĐ04](../04-bieu-thuc-dai-so/index.md) hoặc [CĐ11](../11-can-thuc/index.md) theo nhu cầu.
+
+## Các dạng bài cần nắm vững { #5-cac-dang-bai-can-nam-vung }
+
+Chọn tên dạng để xem cách giải và ví dụ trong mảng kiến thức tương ứng.
+
+| Dạng bài | Cách nhận dạng và giải |
+|---|---|
+| [Dạng 1 – Thực hiện phép tính](#dang-1-thuc-hien-phep-tinh) | Xử lý ngoặc, lũy thừa, nhân/chia, cộng/trừ; kiểm dấu và ước lượng. |
+| [Dạng 2 – Tính nhanh, tính hợp lí](#dang-2-tinh-nhanh-tinh-hop-li) | Nhóm thừa số hoặc số hạng nhờ giao hoán, kết hợp, phân phối. |
+| [Dạng 3 – Bài toán chia hết](#dang-3-bai-toan-chia-het) | Dùng dấu hiệu chia hết, quan hệ ước–bội; tìm chữ số, số dư hoặc chứng minh chia hết. |
+| [Dạng 4 – ƯCLN, BCNN và bài toán thực tế](#dang-4-ucln-bcnn-va-bai-toan-thuc-te) | Tìm số nhóm giống nhau lớn nhất bằng ƯCLN; tìm thời điểm cùng lặp bằng BCNN. |
+| [Dạng 5 – Rút gọn và so sánh phân số](#dang-5-rut-gon-va-so-sanh-phan-so) | Rút gọn, quy đồng mẫu dương rồi so sánh. |
+| [Dạng 6 – Biểu thức phân số nhiều bước](#dang-6-bieu-thuc-phan-so-nhieu-buoc) | Chọn đúng thứ tự phép tính, rút gọn trước khi nhân. |
+| [Dạng 7 – Phần trăm](#dang-7-phan-tram) | Phân biệt phần trăm của số gốc và giá trị sau tăng/giảm. |
+| [Dạng 8 – Tìm số chưa biết](#dang-8-tim-so-chua-biet) | Dùng phép toán ngược hoặc biến đổi đẳng thức, thay lại nghiệm. |
+| [Dạng 9 – Giá trị tuyệt đối](#dang-9-gia-tri-tuyet-oi) | Dùng khoảng cách đến 0; bài tìm x từ giá trị tuyệt đối là mở rộng. |
+| [Dạng 10 – Ước lượng và kiểm tra kết quả](#dang-10-uoc-luong-va-kiem-tra-ket-qua) | Làm tròn để ước lượng độ lớn và phát hiện kết quả vô lí. |
+
+## 6. Dạng bài thi vào lớp 10 { #6-dang-bai-thi-vao-lop-10 }
+
+Chuyên đề số học thường không đứng riêng thành một câu lớn nhưng xuất hiện xuyên suốt trong mọi phần tính toán.
+
+### Trọng tâm 1 – Tính chính xác biểu thức ⭐⭐⭐⭐⭐
+
+Sai số học có thể làm sai toàn bộ bài đại số hoặc hình học sau đó.
+
+### Trọng tâm 2 – Phân số, tỉ số, phần trăm ⭐⭐⭐⭐
+
+Thường xuất hiện trong bài toán thực tế, thống kê và mô hình hóa.
+
+### Trọng tâm 3 – Giá trị tuyệt đối và căn bậc hai ⭐⭐⭐⭐
+
+Là nền cho số thực ở lớp 7 và căn thức ở lớp 9.
+
+### Trọng tâm 4 – Chia hết, số nguyên ⭐⭐⭐
+
+Có thể xuất hiện trong các bài số học nâng cao hoặc bài chứng minh.
