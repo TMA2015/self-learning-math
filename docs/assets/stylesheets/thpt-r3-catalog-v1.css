@@ -230,3 +230,19 @@ body[data-slm-r3-thcs] dialog[data-slm-lower-item-modal] .written-rich{font-size
 body[data-slm-r3-thcs] dialog[data-slm-lower-item-modal] .written-paper-reminder{margin:12px 0;padding:8px 12px}
 body[data-slm-r3-thcs] dialog[data-slm-lower-item-modal] .written-help{margin:12px 0}
 body[data-slm-r3-thcs] dialog[data-slm-lower-item-modal] .written-exercise-links{padding:12px 0 0}
+
+/* Lower Topic pilot: the same R3 question/pager surface, adapting only the
+   existing immediate-score button and compact new-set control. */
+body[data-slm-r3-shell] [data-thcs-cd-golden-practice] .practice-toolbar{padding:0;margin:12px 0;background:transparent;border:0;align-items:center}
+body[data-slm-r3-shell] [data-thcs-cd-golden-practice] .practice-toolbar>div:first-child{display:none}
+body[data-slm-r3-shell] [data-thcs-cd-golden-practice] .practice-toolbar-actions{align-items:center;gap:8px}
+body[data-slm-r3-shell] [data-thcs-cd-golden-practice] .practice-toolbar-actions select{min-height:42px;border:1px solid var(--r3-line);border-radius:8px;padding:8px;color:var(--r3-primary);background:var(--r3-surface);font:inherit}
+body[data-slm-r3-shell] [data-thcs-cd-golden-practice] .practice-toolbar-actions .practice-btn{min-height:42px;border:1px solid var(--r3-line);border-radius:8px;color:var(--r3-primary);background:var(--r3-surface);font-size:14px}
+body[data-slm-r3-shell] [data-thcs-cd-golden-practice] .practice-option{display:flex;align-items:center;gap:10px;min-height:44px;padding:8px 10px;border:1px solid var(--r3-line);border-radius:8px;color:var(--r3-ink);background:var(--r3-surface);font:inherit}
+body[data-slm-r3-shell] [data-thcs-cd-golden-practice] .practice-option.is-correct{border-color:#2e7d32;background:color-mix(in srgb,#2e7d32 10%,var(--r3-surface))}
+body[data-slm-r3-shell] [data-thcs-cd-golden-practice] .practice-option.is-wrong{border-color:#c62828;background:color-mix(in srgb,#c62828 10%,var(--r3-surface))}
+body[data-slm-r3-shell] [data-thcs-cd-golden-practice] .practice-question{font:inherit;margin:0 0 12px;overflow-wrap:anywhere}
+body[data-slm-r3-shell] [data-thcs-cd-golden-practice] .practice-stats-panel{padding:8px 0;margin-top:14px;border:0}
+body[data-slm-r3-shell] [data-thcs-cd-golden-practice] .practice-toolbar-actions [hidden],body[data-slm-r3-shell] [data-thcs-cd-golden-page$=":tu-kiem-tra"]~[data-readiness-check-v1] .readiness-intro[hidden]{display:none!important}
+body[data-slm-r3-shell] [data-readiness-check-v1][data-slm-r3-end-surface] .readiness-intro[hidden],body[data-slm-r3-shell] [data-readiness-check-v1][data-slm-r3-end-surface] .readiness-card[hidden]{display:none!important}
+body[data-slm-r3-shell] [data-readiness-check-v1][data-slm-r3-end-surface] .readiness-question{font:inherit;margin:0 0 12px;overflow-wrap:anywhere}
