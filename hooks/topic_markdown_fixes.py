@@ -393,6 +393,16 @@ def on_page_markdown(markdown, page, config, files):
         begin = f'\n\n{nav}\n\n<div data-thcs-cd-golden-start="{topic}" hidden></div>\n'
         end = f'\n\n<div data-thcs-cd-golden-end="{topic}" hidden></div>\n'
         view = markdown.replace(start, begin + start, 1).replace(finish, end + finish, 1)
+        # Markdown merges adjacent quote paragraphs across an empty line.
+        # Preserve each source block as a separate semantic card before rendering.
+        # A hidden raw HTML block is a real Markdown block boundary.
+        view, quote_boundaries = re.subn(
+            r"(?m)(^>[^\n]*\n)\n(?=>)",
+            r'\1\n<div hidden data-thcs-cd-quote-boundary="1"></div>\n\n',
+            view,
+        )
+        if quote_boundaries != {"10": 2, "19": 1}[topic]:
+            raise RuntimeError("THCS CĐ Golden quote boundary: " + src_path)
         # The four Golden navigation links already cover this historical footer.
         footer = (
             r"(?m)^\[Luyện tập\]\(bai-tap\.md\) · "
