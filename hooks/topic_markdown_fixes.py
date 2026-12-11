@@ -367,8 +367,6 @@ def on_page_markdown(markdown, page, config, files):
         return _roadmap_topic_intro()
     if src_path in _PILOT_PRACTICE:
         return _interactive_only_pilot(markdown, src_path)
-    if src_path in _NEXT_PILOT_PRACTICE:
-        return _interactive_only_next_pilot(src_path)
     # Isolated CĐ10/CĐ19 Golden pilot: canonical index, not retired preview.
     # Explicit preview flag is separate from the SGK public-bank switch.
     import os
@@ -384,6 +382,8 @@ def on_page_markdown(markdown, page, config, files):
         if profile:
             topic, previous, following = profile
             part = route[2]
+            if part == "bai-tap":
+                markdown = _interactive_only_next_pilot(src_path)
             links = ('<a href="../">Kiến thức</a>' +
                      ('<a href="../tu-kiem-tra/">Tự kiểm tra</a>' if part == "bai-tap"
                       else '<a href="../bai-tap/">Luyện tập</a>'))
@@ -436,6 +436,8 @@ def on_page_markdown(markdown, page, config, files):
         if count != 1:
             raise RuntimeError("THCS CĐ Golden navigation boundary: " + src_path)
         return view
+    if src_path in _NEXT_PILOT_PRACTICE:
+        return _interactive_only_next_pilot(src_path)
     if re.fullmatch(r"kien-thuc/\d\d-[^/]+/index\.md", src_path):
         # MkDocs loads hooks by absolute filepath, without exposing the hooks package.
         # Load sibling editor by explicit file location (keeps source documents intact).
