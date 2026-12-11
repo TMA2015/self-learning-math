@@ -1,186 +1,13 @@
-# Chuyên đề 21 – Thống kê và thu thập dữ liệu
+# Chuyên đề 21 – Thống kê và thu thập dữ liệu { #chuyen-e-21-thong-ke-va-thu-thap-du-lieu }
 
-> **Trạng thái:** Đã kiểm định nội dung học thuật; cấu trúc Roadmap chuẩn 11 mục.
->
-> **Lớp trọng tâm:** 6–9
-> **Mạch kiến thức:** Thống kê
-> **Mức ưu tiên:** ⭐⭐⭐⭐
->
-> **Lưu ý tầng học:** Năm Learning Cards KNTT Core trong [trang học theo chặng](core/index.md) là lộ trình nền tảng lớp 6–8. Các mục tổng hợp, tần suất và dữ liệu ghép nhóm bên dưới cần học đúng bài/lớp phù hợp; không tự động tính vào Core Readiness.
+Thống kê bắt đầu từ câu hỏi cần trả lời: thu thập đúng đối tượng, tổ chức dữ liệu, chọn biểu đồ và kết luận có căn cứ. Kiến thức tần số và ghép nhóm lớp 9 không tự động thay đổi chuẩn Core Readiness lớp 6–8.
 
----
+## 1. Thu thập và phân loại
 
-## 🧭 1. Bản đồ kiến thức
+### 1.1. Dữ liệu và cách thu thập
 
-### Infographic tổng quan
-
-![Infographic tổng quan Chuyên đề 21 – Thống kê và thu thập dữ liệu](../../assets/infographics/21/21-01-tong-quan.svg)
-
-```text
-THỐNG KÊ & THU THẬP DỮ LIỆU
-│
-├── Thu thập dữ liệu
-│   ├── xác định đối tượng
-│   ├── chọn cách thu thập
-│   └── kiểm tra tính hợp lý
-│
-├── Tổ chức dữ liệu
-│   ├── bảng dữ liệu
-│   ├── bảng tần số
-│   ├── bảng tần suất / tần số tương đối
-│   └── bảng tần số ghép nhóm
-│
-├── Biểu diễn dữ liệu
-│   ├── biểu đồ cột / cột kép
-│   ├── biểu đồ đoạn thẳng
-│   ├── biểu đồ hình quạt tròn
-│   └── biểu đồ cho dữ liệu ghép nhóm
-│
-└── Đọc và phân tích
-    ├── lớn nhất / nhỏ nhất
-    ├── xu hướng
-    └── kết luận từ dữ liệu
-```
-
-Mạch tư duy trọng tâm:
-
-**thu thập đúng → tổ chức gọn → biểu diễn phù hợp → đọc chính xác → kết luận có căn cứ.**
-
----
-
-## Minh họa trực quan
-
-### 1. Bảng tần số
-
-<p align="center">
-  <img src="../../assets/statistics/21/21-bang-tan-so.svg"
-       alt="Minh họa bảng tần số"
-       width="560">
-</p>
-
-> Bảng tần số giúp ta sắp xếp dữ liệu theo từng giá trị và đếm số lần xuất hiện của mỗi giá trị.
-
-Các khái niệm cần nhớ:
-
-- **Dữ liệu**: các số liệu hoặc thông tin thu thập được;
-- **Giá trị dữ liệu**: các giá trị cụ thể xuất hiện trong bộ dữ liệu;
-- **Tần số**: số lần một giá trị xuất hiện;
-- **Tần suất**: tỉ lệ giữa tần số và tổng số quan sát.
-
-Ví dụ trong bảng trên:
-
-- điểm `8` xuất hiện `5` lần;
-- tổng số quan sát là `14`;
-- tần suất của điểm `8` là `5/14 ≈ 35,7%`.
-
----
-
-### 2. Biểu đồ cột
-
-<p align="center">
-  <img src="../../assets/statistics/21/21-bieu-do-cot.svg"
-       alt="Minh họa biểu đồ cột"
-       width="560">
-</p>
-
-> Biểu đồ cột thường dùng để so sánh số lượng hoặc tần số giữa các nhóm giá trị khác nhau.
-
-Cách đọc:
-
-1. nhìn tên các cột trên trục ngang;
-2. nhìn chiều cao cột;
-3. đối chiếu với trục dọc để đọc giá trị;
-4. so sánh cột cao nhất, thấp nhất và chênh lệch giữa các cột.
-
-Trong ví dụ:
-
-- cột `8 điểm` cao nhất, nghĩa là xuất hiện nhiều nhất;
-- cột `6 điểm` thấp nhất, nghĩa là xuất hiện ít nhất.
-
----
-
-### 3. Biểu đồ đoạn thẳng
-
-<p align="center">
-  <img src="../../assets/statistics/21/21-bieu-do-doan-thang.svg"
-       alt="Minh họa biểu đồ đoạn thẳng"
-       width="560">
-</p>
-
-> Biểu đồ đoạn thẳng phù hợp khi ta muốn theo dõi sự thay đổi của dữ liệu theo thời gian.
-
-Cách đọc:
-
-- xác định từng mốc thời gian trên trục ngang;
-- đọc giá trị tương ứng trên trục dọc;
-- quan sát xu hướng tăng, giảm hoặc giữ nguyên.
-
-Trong ví dụ:
-
-- nhiệt độ tăng từ ngày 1 đến ngày 3;
-- giảm ở ngày 4;
-- tăng mạnh ở ngày 5.
-
----
-
-### Khi nào dùng dạng biểu diễn nào?
-
-| Dạng biểu diễn | Phù hợp khi nào? | Điểm mạnh |
-|---|---|---|
-| Bảng tần số | Cần thống kê dữ liệu gốc | Gọn, dễ tính toán |
-| Biểu đồ cột | Cần so sánh các nhóm | Dễ nhìn, trực quan |
-| Biểu đồ cột kép | Cần so sánh hai dãy số liệu theo cùng các nhóm | Thấy chênh lệch giữa hai đối tượng |
-| Biểu đồ đoạn thẳng | Cần theo dõi sự thay đổi theo thời gian | Thể hiện xu hướng rõ |
-| Biểu đồ hình quạt tròn | Cần mô tả cơ cấu các phần trong một tổng thể | Thấy nhanh tỉ trọng của từng phần |
-| Bảng/biểu đồ ghép nhóm | Có nhiều số liệu số cần gom theo khoảng | Gọn và dễ nhìn phân bố theo nhóm |
-
----
-
-### Mẹo làm bài thống kê
-
-- Đọc kỹ đề để xác định **dữ liệu là gì**.
-- Khi lập bảng, phải kiểm tra **tổng tần số** có đúng bằng số quan sát hay không.
-- Khi đọc biểu đồ, luôn xem rõ **trục ngang**, **trục dọc** và **đơn vị**.
-- Không chỉ đọc từng giá trị riêng lẻ, mà còn nên nhận xét **lớn nhất**, **nhỏ nhất**, **xu hướng chung**.
-- Với bài thực tế, nên viết kết luận bằng lời sau khi đọc xong số liệu.
-
----
-
-### Quy trình xử lý dữ liệu cơ bản
-
-```text
-Thu thập dữ liệu
-      ↓
-Sắp xếp dữ liệu
-      ↓
-Lập bảng tần số / tần suất
-      ↓
-Vẽ biểu đồ phù hợp
-      ↓
-Đọc, nhận xét và rút ra kết luận
-```
-
----
-
-## 🎯 2. Mục tiêu cần đạt
-
-Sau khi hoàn thành chuyên đề, học sinh cần:
-
-- [ ] Phân biệt được dữ liệu, giá trị, tần số và tần suất.
-- [ ] Biết thu thập và kiểm tra dữ liệu cơ bản.
-- [ ] Lập được bảng tần số và tần suất.
-- [ ] Đọc và lập được biểu đồ cột kép, biểu đồ hình quạt tròn trong tình huống phù hợp.
-- [ ] Nhận biết được dữ liệu ghép nhóm; lập được bảng tần số và tần số tương đối ghép nhóm ở mức THCS.
-- [ ] Đọc chính xác biểu đồ cột và biểu đồ đoạn thẳng.
-- [ ] Chọn được dạng biểu diễn phù hợp với mục tiêu.
-- [ ] Nhận xét được xu hướng, giá trị lớn nhất, nhỏ nhất và chênh lệch.
-- [ ] Viết được kết luận bằng lời từ dữ liệu đã cho.
-
----
-
-## 📖 3. Kiến thức cốt lõi
-
-### 3.1. Dữ liệu và giá trị dữ liệu
+<span id="31-du-lieu-va-gia-tri-du-lieu"></span>
+<span id="37-chat-luong-du-lieu"></span>
 
 **Dữ liệu** là thông tin thu thập được từ quan sát, đo đạc, khảo sát hoặc ghi chép.
 
@@ -192,7 +19,23 @@ Ví dụ:
 
 Một dữ liệu có thể là số hoặc phân loại.
 
-### 3.1A. Nhận diện kiểu dữ liệu trước khi lập bảng và biểu đồ
+Khi đánh giá dữ liệu cần xem xét:
+- dữ liệu có đúng đối tượng và đúng mục tiêu khảo sát hay không;
+- cách chọn đối tượng có hợp lý, tránh thiên lệch rõ ràng hay không;
+- số lượng quan sát có phù hợp với mục tiêu mô tả hay không;
+- cách đo, hỏi và ghi chép có nhất quán hay không;
+- đơn vị có thống nhất hay không;
+- có bỏ sót, đếm trùng hoặc ghi sai dữ liệu hay không.
+
+> Một bảng số liệu được ghi đúng chưa chắc đã đại diện tốt cho toàn bộ nhóm cần nghiên cứu nếu cách chọn mẫu bị thiên lệch.
+
+**Ví dụ.** Muốn biết cỡ áo cần dùng, hỏi từng người; muốn biết nhiệt độ lúc 8 giờ, đo bằng nhiệt kế đúng giờ trong từng ngày. Không suy sở thích cả trường từ mẫu chỉ gồm câu lạc bộ bóng đá.
+
+<div data-thcs-cd-application="STA21MICRO_003">Vận dụng chưa tải.</div>
+
+### 1.2. Kiểu dữ liệu
+
+<span id="31a-nhan-dien-kieu-du-lieu-truoc-khi-lap-bang-va-bieu-o"></span>
 
 Không phải cứ nhìn thấy chữ số thì dữ liệu đã là một **đại lượng đo được**. Cần hỏi: *Giá trị này dùng để phân loại, đếm hay đo lường?*
 
@@ -212,39 +55,19 @@ Không phải cứ nhìn thấy chữ số thì dữ liệu đã là một **đ�
 
 > **Tự kiểm tra:** “Số” trên nhãn có thật sự mang nghĩa độ lớn không? Nếu đổi mã học sinh từ `12` thành `120` mà không thay đổi người được ghi nhận, đó không phải sự tăng gấp 10 lần một đại lượng đo.
 
-### 3.2. Tần số
+<div data-thcs-cd-application="STA21MICRO_002">Vận dụng chưa tải.</div>
 
-**Tần số** của một giá trị là số lần giá trị đó xuất hiện.
+## 2. Bảng và biểu đồ cơ bản
 
-Nếu giá trị `8` xuất hiện `5` lần thì tần số của `8` là:
+### 2.1. Bảng thống kê và biểu đồ tranh
 
-`n = 5`
+> **QUY TẮC — Đọc biểu đồ tranh**
+>
+> Đọc chú giải trước khi đếm hình. Nếu mỗi sao đại diện 2 quyển sách thì 4 sao biểu diễn 8 quyển. Với bảng thống kê, ghi tên nhóm, số lượng, đơn vị và kiểm tổng; không cộng nhãn định danh.
 
-Tổng các tần số phải bằng tổng số quan sát.
+### 2.2. Biểu đồ cột
 
-### 3.3. Tần suất (tần số tương đối)
-
-Tần suất, hay **tần số tương đối**, cho biết một giá trị chiếm bao nhiêu phần trong toàn bộ dữ liệu:
-
-`tần suất = tần số / tổng số quan sát`
-
-Nếu muốn biểu diễn theo phần trăm:
-
-`tần suất (%) = tần số / tổng số quan sát × 100%`
-
-### 3.4. Bảng tần số và bảng tần suất
-
-Quy trình:
-1. liệt kê các giá trị khác nhau;
-2. đếm số lần xuất hiện;
-3. kiểm tra tổng tần số;
-4. nếu cần, tính tần suất.
-
-### Infographic – Tần số và tần suất
-
-![Infographic tần số và tần suất Chuyên đề 21](../../assets/infographics/21/21-02-tan-so-tan-suat.svg)
-
-### 3.5. Biểu đồ cột
+<span id="35-bieu-o-cot"></span>
 
 Phù hợp khi cần:
 - so sánh các nhóm;
@@ -258,15 +81,17 @@ Khi đọc biểu đồ cột phải kiểm tra:
 - đơn vị;
 - thang chia.
 
-<p align="center">
-  <img src="../../assets/statistics/21/21-bieu-do-cot-cau-truc.svg"
-       alt="Cấu trúc biểu đồ cột với trục ngang, trục dọc, thang chia và chiều cao cột"
-       width="650">
-</p>
+![Cấu trúc biểu đồ cột với trục ngang, trục dọc, thang chia và chiều cao cột](../../assets/statistics/21/21-bieu-do-cot-cau-truc.svg)
 
 > Khi đọc một cột, hãy dóng chiều cao của cột sang **thang chia trên trục dọc** thay vì ước lượng bằng mắt.
 
-### 3.6. Biểu đồ đoạn thẳng
+**Ví dụ.** Số sách 120,150,180,150, mỗi vạch 30 cuốn: cột cao lần lượt 4,5,6,5 vạch.
+
+<div data-thcs-cd-application="STA21MICRO_012">Vận dụng chưa tải.</div>
+
+### 2.3. Biểu đồ đoạn thẳng
+
+<span id="36-bieu-o-oan-thang"></span>
 
 Phù hợp khi dữ liệu thay đổi theo thời gian.
 
@@ -276,23 +101,21 @@ Cần quan sát:
 - điểm cao nhất, thấp nhất;
 - đoạn thay đổi mạnh.
 
-<p align="center">
-  <img src="../../assets/statistics/21/21-bieu-do-doan-thang-xu-huong.svg"
-       alt="Biểu đồ đoạn thẳng minh họa đoạn tăng, đoạn giảm và điểm cao nhất"
-       width="650">
-</p>
+![Biểu đồ đoạn thẳng minh họa đoạn tăng, đoạn giảm và điểm cao nhất](../../assets/statistics/21/21-bieu-do-doan-thang-xu-huong.svg)
 
 > Không chỉ đọc từng điểm riêng lẻ; mục tiêu chính của biểu đồ đoạn thẳng là nhìn được **xu hướng thay đổi theo thời gian**.
 
-### 3.6A. Biểu đồ cột kép và biểu đồ hình quạt tròn
+**Ví dụ.** 6h,9h,12h có nhiệt độ 20,24,29°C; tăng lần lượt 4°C và 5°C. Không suy giá trị ngoài các mốc. Khi so tốc độ tăng, xét cả khoảng thời gian; đọc đúng thang trục, không so độ dốc trên hai biểu đồ có thang khác nhau.
+
+<div data-thcs-cd-application="STA21MICRO_021">Vận dụng chưa tải.</div>
+
+### 2.4. Cột kép và hình quạt tròn
+
+<span id="36a-bieu-o-cot-kep-va-bieu-o-hinh-quat-tron"></span>
 
 **Biểu đồ cột kép** phù hợp khi cần so sánh **hai dãy số liệu theo cùng các nhóm**. Khi đọc phải đối chiếu đúng chú giải, vì hai cột đứng cạnh nhau nhưng biểu diễn hai đối tượng khác nhau.
 
-<p align="center">
-  <img src="../../assets/statistics/21/21-bieu-do-cot-kep.svg"
-       alt="Biểu đồ cột kép so sánh hai dãy số liệu theo cùng các nhóm và có chú giải"
-       width="650">
-</p>
+![Biểu đồ cột kép so sánh hai dãy số liệu theo cùng các nhóm và có chú giải](../../assets/statistics/21/21-bieu-do-cot-kep.svg)
 
 > Với mỗi nhóm, hãy so sánh **hai cột cùng vị trí** và luôn đọc chú giải trước khi kết luận.
 
@@ -302,15 +125,101 @@ Nếu một nhóm chiếm `p%` thì góc ở tâm của hình quạt tương ứ
 
 `góc = p/100 × 360° = 3,6p°`
 
-<p align="center">
-  <img src="../../assets/statistics/21/21-bieu-do-quat-tron.svg"
-       alt="Biểu đồ quạt tròn minh họa các tỉ lệ phần trăm và góc ở tâm tương ứng"
-       width="650">
-</p>
+![Biểu đồ quạt tròn minh họa các tỉ lệ phần trăm và góc ở tâm tương ứng](../../assets/statistics/21/21-bieu-do-quat-tron.svg)
 
 > Chỉ dùng biểu đồ quạt tròn khi các phần thuộc cùng một tổng thể. Tổng các tỉ lệ phải bằng `100%` (sai khác rất nhỏ có thể xuất hiện do làm tròn).
 
-### 3.6B. Dữ liệu ghép nhóm, tần số và tần số tương đối ghép nhóm
+**Ví dụ.** 300 học sinh, 40% chọn bóng đá: 120 học sinh, góc 144°. Đọc đúng chú giải khi so sánh cột kép.
+
+<div data-thcs-cd-application="STA21MICRO_005">Vận dụng chưa tải.</div>
+
+<div data-thcs-cd-application="STA21MICRO_008">Vận dụng chưa tải.</div>
+
+## 3. Đọc, phân tích và chọn biểu đồ
+
+### 3.1. Chọn cách biểu diễn
+
+<span id="38-bang-chon-cach-bieu-dien"></span>
+
+| Mục tiêu | Cách biểu diễn phù hợp |
+|---|---|
+| Đếm số lần xuất hiện | Bảng tần số |
+| So sánh các nhóm | Biểu đồ cột |
+| So sánh hai dãy trên cùng nhóm | Biểu đồ cột kép |
+| Theo dõi theo thời gian | Biểu đồ đoạn thẳng |
+| Mô tả cơ cấu trong một tổng thể | Biểu đồ hình quạt tròn |
+| Nhiều số liệu số cần gom theo khoảng | Bảng/biểu đồ tần số ghép nhóm |
+| So sánh theo tỉ lệ | Bảng tần suất / tần số tương đối / phần trăm |
+
+
+<div data-thcs-cd-application="STA21MICRO_011">Vận dụng chưa tải.</div>
+
+### 3.2. Kết luận có căn cứ
+
+> **QUY TẮC — Giới hạn của kết luận**
+>
+> Đọc đúng đơn vị, trục và chú giải; so sánh chênh lệch, tỉ lệ nếu quy mô khác nhau. Số tivi bán ra tăng không chứng minh khách hài lòng hơn. Bảng số liệu không tự chứng minh quan hệ nguyên nhân.
+
+<div data-thcs-cd-application="STA21MICRO_014">Vận dụng chưa tải.</div>
+
+## 4. Tần số và tần số tương đối
+
+### 4.1. Tần số và lập bảng
+
+<span id="32-tan-so"></span>
+<span id="34-bang-tan-so-va-bang-tan-suat"></span>
+
+**Tần số** của một giá trị là số lần giá trị đó xuất hiện.
+
+Nếu giá trị `8` xuất hiện `5` lần thì tần số của `8` là:
+
+`n = 5`
+
+Tổng các tần số phải bằng tổng số quan sát.
+
+Quy trình:
+1. liệt kê các giá trị khác nhau;
+2. đếm số lần xuất hiện;
+3. kiểm tra tổng tần số;
+4. nếu cần, tính tần suất.
+
+**Infographic – Tần số và tần suất**
+
+![Infographic tần số và tần suất Chuyên đề 21](../../assets/infographics/21/21-02-tan-so-tan-suat.svg)
+
+> **ĐỊNH NGHĨA — Tần số**
+>
+> Số lần một giá trị xuất hiện; tổng tần số bằng số quan sát N.
+
+Dãy 6,7,7,8,8,8,9,9 có tần số tương ứng 1,2,3,2; tổng 8. Biểu đồ tần số cột biểu diễn các số đếm này; dạng đoạn thẳng nối các điểm (giá trị; tần số) theo thứ tự. Với cột kép dùng thang đo chung và chiều rộng cột bằng nhau.
+
+<div data-thcs-cd-application="STA21MICRO_025">Vận dụng chưa tải.</div>
+
+### 4.2. Tần số tương đối
+
+<span id="33-tan-suat-tan-so-tuong-oi"></span>
+
+Tần suất, hay **tần số tương đối**, cho biết một giá trị chiếm bao nhiêu phần trong toàn bộ dữ liệu:
+
+`tần suất = tần số / tổng số quan sát`
+
+Nếu muốn biểu diễn theo phần trăm:
+
+`tần suất (%) = tần số / tổng số quan sát × 100%`
+
+> **CÔNG THỨC — Tỉ lệ**
+>
+> Với N>0, tần số n cho tần số tương đối n/N, hoặc 100n/N%. Tổng các tỉ lệ là 1 trước làm tròn.
+
+Giá trị 8 trong dãy trên chiếm 3/8=37,5%. Trục đứng của biểu đồ tần số tương đối dùng tỉ lệ hoặc phần trăm.
+
+<div data-thcs-cd-application="STA21MICRO_026">Vận dụng chưa tải.</div>
+
+## 5. Dữ liệu ghép nhóm (lớp 9)
+
+### 5.1. Chọn nhóm và đếm
+
+<span id="36b-du-lieu-ghep-nhom-tan-so-va-tan-so-tuong-oi-ghep-nhom"></span>
 
 Khi có nhiều số liệu số và cần trình bày gọn, có thể chia dữ liệu thành các **nhóm không chồng lấn** như:
 
@@ -333,95 +242,92 @@ Khi cần biểu diễn dữ liệu ghép nhóm bằng biểu đồ đoạn th�
 
 `xᵢ = (aᵢ + aᵢ₊₁)/2`
 
-<p align="center">
-  <img src="../../assets/statistics/21/21-du-lieu-ghep-nhom.svg"
-       alt="Dữ liệu chiều cao được chia thành các khoảng không chồng lấn với bảng tần số ghép nhóm"
-       width="690">
-</p>
+![Dữ liệu chiều cao được chia thành các khoảng không chồng lấn với bảng tần số ghép nhóm](../../assets/statistics/21/21-du-lieu-ghep-nhom.svg)
 
 > Các nhóm phải bao phủ toàn bộ dữ liệu và quy ước đầu mút phải nhất quán; nếu nhóm bị chồng lấn, một giá trị ở biên có thể bị đếm hai lần.
 
-### 3.7. Chất lượng dữ liệu
+> **QUY TẮC — Đầu mút khoảng**
+>
+> Khoảng [a;b) lấy a, không lấy b; các khoảng không chồng lấn và phải phủ hết dữ liệu.
 
-Khi đánh giá dữ liệu cần xem xét:
-- dữ liệu có đúng đối tượng và đúng mục tiêu khảo sát hay không;
-- cách chọn đối tượng có hợp lý, tránh thiên lệch rõ ràng hay không;
-- số lượng quan sát có phù hợp với mục tiêu mô tả hay không;
-- cách đo, hỏi và ghi chép có nhất quán hay không;
-- đơn vị có thống nhất hay không;
-- có bỏ sót, đếm trùng hoặc ghi sai dữ liệu hay không.
+Dãy 3,5,7,10,11 theo [0;5),[5;10),[10;15) có tần số 1,2,2 và tần số tương đối 20%,40%,40%.
 
-> Một bảng số liệu được ghi đúng chưa chắc đã đại diện tốt cho toàn bộ nhóm cần nghiên cứu nếu cách chọn mẫu bị thiên lệch.
+<div data-thcs-cd-application="STA21MICRO_029">Vận dụng chưa tải.</div>
 
-### 3.8. Bảng chọn cách biểu diễn
+### 5.2. Biểu diễn và phân tích
 
-| Mục tiêu | Cách biểu diễn phù hợp |
-|---|---|
-| Đếm số lần xuất hiện | Bảng tần số |
-| So sánh các nhóm | Biểu đồ cột |
-| So sánh hai dãy trên cùng nhóm | Biểu đồ cột kép |
-| Theo dõi theo thời gian | Biểu đồ đoạn thẳng |
-| Mô tả cơ cấu trong một tổng thể | Biểu đồ hình quạt tròn |
-| Nhiều số liệu số cần gom theo khoảng | Bảng/biểu đồ tần số ghép nhóm |
-| So sánh theo tỉ lệ | Bảng tần suất / tần số tương đối / phần trăm |
+Biểu đồ cột ghép nhóm cùng độ rộng thể hiện tần số bằng chiều cao, hoặc tần số tương đối bằng tỉ lệ. Với đường nối điểm đại diện, trung điểm khoảng là hoành độ, tần số là tung độ. Không suy giá trị cá nhân chính xác từ bảng ghép nhóm. Với các khoảng bằng nhau, cột ghép nhóm liền nhau. Nếu độ rộng khác nhau và diện tích cột biểu thị tần số tương đối, chiều cao phải bằng tần số tương đối chia độ rộng nhóm. Tỉ lệ 82% lên 84% tăng 2 điểm phần trăm, nhưng mức tăng tương đối là (84−82)/82≈2,44%.
 
----
+<div data-thcs-cd-application="STA21MICRO_032">Vận dụng chưa tải.</div>
 
-## 🔗 4. Kiến thức liên quan
+**Ôn lại:**
 
-- **Kiến thức nên ôn trước:** tỉ số, phần trăm và kỹ năng đọc bảng số liệu; có thể xem lại [03 – Tỉ lệ và tỉ lệ thức](../03-ti-le-ti-le-thuc/index.md).
-- **Liên hệ mạnh:** phần trăm, đọc bảng, biểu đồ và diễn giải dữ liệu.
-- **Chuyên đề sử dụng tiếp:** [22 – Các đại lượng đặc trưng của dữ liệu](../22-dai-luong-dac-trung/index.md), [24 – Bài toán thực tế](../24-bai-toan-thuc-te/index.md)
+<span id="1-ban-o-kien-thuc"></span>
+<span id="minh-hoa-truc-quan"></span>
+<span id="1-bang-tan-so"></span>
+<span id="2-bieu-o-cot"></span>
+<span id="3-bieu-o-oan-thang"></span>
+<span id="khi-nao-dung-dang-bieu-dien-nao"></span>
+<span id="meo-lam-bai-thong-ke"></span>
+<span id="quy-trinh-xu-ly-du-lieu-co-ban"></span>
+<span id="2-muc-tieu-can-at"></span>
+<span id="3-kien-thuc-cot-loi"></span>
+<span id="4-kien-thuc-lien-quan"></span>
+<span id="7-loi-sai-thuong-gap"></span>
+<span id="8-luyen-tap"></span>
+<span id="9-tu-kiem-tra"></span>
+<span id="10-lien-ket-roadmap"></span>
+<span id="11-ieu-kien-hoan-thanh"></span>
 
----
+[CĐ03 – Tỉ lệ](../03-ti-le-ti-le-thuc/index.md) · [CĐ22 – Đại lượng đặc trưng (tự chọn)](../22-dai-luong-dac-trung/index.md) · [CĐ24 – Mô hình hóa](../24-bai-toan-thuc-te/index.md).
 
-## 🧩 5. Các dạng bài cần nắm vững
+## Các dạng bài cần nắm vững { #5-cac-dang-bai-can-nam-vung }
 
-### Infographic – Biểu đồ, chất lượng dữ liệu và lỗi sai
+**Infographic – Biểu đồ, chất lượng dữ liệu và lỗi sai**
 
 ![Infographic biểu đồ, chất lượng dữ liệu và lỗi sai Chuyên đề 21](../../assets/infographics/21/21-03-bieu-do-chat-luong-loi-sai.svg)
 
-### Dạng 1. Đọc bảng dữ liệu
+### Dạng 1. Đọc bảng dữ liệu { #dang-1-oc-bang-du-lieu }
 
 Xác định số quan sát, giá trị lớn nhất, nhỏ nhất và số lần xuất hiện.
 
-### Dạng 2. Lập bảng tần số
+### Dạng 2. Lập bảng tần số { #dang-2-lap-bang-tan-so }
 
 Đếm chính xác số lần mỗi giá trị xuất hiện và kiểm tra tổng.
 
-### Dạng 3. Tính tần suất
+### Dạng 3. Tính tần suất { #dang-3-tinh-tan-suat }
 
 Dùng:
 
 `tần suất = tần số / tổng số quan sát`
 
-### Dạng 4. Đọc biểu đồ cột
+### Dạng 4. Đọc biểu đồ cột { #dang-4-oc-bieu-o-cot }
 
 So sánh các nhóm, tính chênh lệch và rút ra nhận xét.
 
-### Dạng 5. Đọc biểu đồ đoạn thẳng
+### Dạng 5. Đọc biểu đồ đoạn thẳng { #dang-5-oc-bieu-o-oan-thang }
 
 Mô tả xu hướng theo thời gian và xác định các giai đoạn tăng/giảm.
 
-### Dạng 6. Chuyển đổi giữa bảng và biểu đồ
+### Dạng 6. Chuyển đổi giữa bảng và biểu đồ { #dang-6-chuyen-oi-giua-bang-va-bieu-o }
 
 Từ bảng → vẽ biểu đồ, hoặc từ biểu đồ → lập lại bảng.
 
-### Dạng 6A. Biểu đồ cột kép và biểu đồ hình quạt tròn
+### Dạng 6A. Biểu đồ cột kép và biểu đồ hình quạt tròn { #dang-6a-bieu-o-cot-kep-va-bieu-o-hinh-quat-tron }
 
 So sánh đúng hai dãy số liệu trên cột kép; với quạt tròn, kiểm tra tổng tỉ lệ và đổi `p% ↔ 3,6p°` khi cần.
 
-### Dạng 6B. Dữ liệu ghép nhóm
+### Dạng 6B. Dữ liệu ghép nhóm { #dang-6b-du-lieu-ghep-nhom }
 
 Chọn các khoảng nhóm không chồng lấn, đếm tần số từng nhóm, tính tần số tương đối và đọc/vẽ biểu đồ tương ứng.
 
-### Dạng 7. Bài toán thực tế từ dữ liệu
+### Dạng 7. Bài toán thực tế từ dữ liệu { #dang-7-bai-toan-thuc-te-tu-du-lieu }
 
 Đọc dữ liệu, tính toán rồi viết kết luận phù hợp với ngữ cảnh.
 
 ---
 
-## 🚀 6. Dạng bài thi vào lớp 10
+## 6. Dạng bài thi vào lớp 10 { #6-dang-bai-thi-vao-lop-10 }
 
 Trong Roadmap ôn thi vào lớp 10, thống kê được xếp ở mức ưu tiên cao vừa phải và cần chắc kỹ năng đọc, tính toán và diễn giải dữ liệu.
 
@@ -436,59 +342,4 @@ Mức ưu tiên ôn thi: **⭐⭐⭐⭐**.
 
 ---
 
-## ⚠️ 7. Lỗi sai thường gặp
-
-| Lỗi sai | Cách tránh |
-|---|---|
-| Đếm sai tần số | Đánh dấu từng dữ liệu khi đếm |
-| Tổng tần số không bằng số quan sát | Luôn kiểm tra dòng tổng |
-| Quên nhân `100%` khi tính tần suất phần trăm | Phân biệt tần suất dạng số và dạng % |
-| Đọc sai trục biểu đồ | Xem kỹ đơn vị và thang chia |
-| Nhầm biểu đồ cột với biểu đồ theo thời gian | Xác định mục tiêu dữ liệu trước |
-| Đọc cột kép nhưng quên chú giải | Xác định rõ mỗi màu/cột thuộc dãy số liệu nào |
-| Chia nhóm bị chồng lấn hoặc bỏ hở | Dùng các khoảng liên tiếp và thống nhất quy ước đầu mút |
-| Biểu đồ quạt tròn có tổng tỉ lệ khác xa `100%` | Kiểm tra lại phần trăm trước khi vẽ/đọc |
-| Chỉ nêu số mà không kết luận | Viết một câu nhận xét theo ngữ cảnh |
-
----
-
-## 📝 8. Luyện tập
-
-Thực hiện 15 câu **micro-practice** trong [5 Learning Cards ở trang Core riêng](core/index.md) (Base → Trap → Apply) để nhận phản hồi ngay. Sau đó mở Practice Room để luyện sâu và theo dõi lượt làm theo skill. Practice là **formative evidence**, không gộp cơ học với Core Readiness.
-
-- **→ [Mở Practice Room CĐ21](bai-tap.md)**
-
----
-
-## ✅ 9. Tự kiểm tra
-
-**Core Readiness tương tác** gồm 12 câu trắc nghiệm theo các kỹ năng nền tảng lớp 6–8. Không gợi ý/Tutor; chỉ chấm sau khi nộp và không khóa tiến độ. Học sinh chưa học phần lớp 7–8 không dùng điểm toàn bài để đánh giá riêng mức độ lớp 6.
-
-- **→ [Làm Core Readiness CĐ21](tu-kiem-tra.md)**
-- [Bài tự luận cũ (luyện bổ sung, không tính vào Core Readiness)](tu-kiem-tra-tu-luan.md)
-
----
-
-## 🔄 10. Liên kết Roadmap
-
-- **← Trước:** [20 – Hình học tổng hợp, đo lường và hình khối](../20-hinh-hoc-tong-hop/index.md)
-- **→ Tiếp theo:** [22 – Các đại lượng đặc trưng](../22-dai-luong-dac-trung/index.md)
-- **→ Kiến thức nền liên hệ:** [03 – Tỉ lệ và tỉ lệ thức](../03-ti-le-ti-le-thuc/index.md)
-- **→ Liên hệ:** [24 – Bài toán thực tế](../24-bai-toan-thuc-te/index.md)
-
-- **✏️ Luyện tập:** [Bài tập Chuyên đề 21](bai-tap.md)
-- **✅ Tự kiểm tra:** [Tự kiểm tra Chuyên đề 21](tu-kiem-tra.md)
-
-Xem toàn bộ hệ thống tại [Blueprint 25 chuyên đề](../../roadmap/blueprint-25-chuyen-de.md).
-
----
-
-## 🏁 11. Điều kiện hoàn thành
-
-- [ ] Học đủ năm chặng KNTT Core đúng lớp đã học; đọc ví dụ và chữa lại câu micro-practice sai.
-- [ ] Làm Practice Room và ôn lại đúng skill còn yếu.
-- [ ] Đọc đúng dữ liệu, đơn vị, chú giải; viết nhận xét có căn cứ trong phạm vi khảo sát.
-- [ ] Làm Core Readiness sau khi học phần lớp 6–8 tương ứng; chữa các câu sai nhưng vẫn có thể học tiếp.
-
-!!! note "Soft Mastery"
-    Không lấy bài mở rộng hoặc điểm tự luận làm cổng khóa tiến độ. Kết quả là tín hiệu để học sinh lựa chọn nội dung cần củng cố.
+Tham chiếu vị trí bài luyện: đối chiếu mapping CT21 hiện hữu trong hooks/entrance10_links_r20.py; kiểm nội dung, dạng thiếu đại diện và đích mở ở bước coverage. Mức ưu tiên Roadmap không phải tần suất đề thi.

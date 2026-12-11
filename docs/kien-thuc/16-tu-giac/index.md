@@ -52,10 +52,9 @@ Chỉ biết hai cạnh bên bằng nhau chưa đủ để kết luận hình th
 
 Ví dụ AB=6 cm, CD=10 cm thì MN=8 cm. Nếu MN=9 cm và AB=7 cm, CD=11 cm. Khác đường trung bình tam giác, ở đây lấy nửa tổng hai đáy. Có thể giải thích bằng kẻ đường chéo rồi nối trung điểm, áp dụng đường trung bình của hai tam giác. Đây là kiến thức kết nối, không thay đổi Core Readiness.
 
-## 2. Hình bình hành
+## 2. Hình bình hành { #2-hinh-binh-hanh }
 
 ### 2.1. Định nghĩa và tính chất
-<span id="2-hinh-binh-hanh"></span>
 <span id="33-hinh-binh-hanh"></span>
 
 ![Hình bình hành](../../assets/geometry/16/16-hinh-binh-hanh-v1.svg)
@@ -82,10 +81,9 @@ Ví dụ O là trung điểm cả AC và BD, suy ra ABCD là hình bình hành. 
 
 <div data-thcs-cd-application="GEO16MICRO_005">Vận dụng chưa tải.</div>
 
-## 3. Hình chữ nhật
+## 3. Hình chữ nhật { #3-hinh-chu-nhat }
 
 ### 3.1. Tính chất và dấu hiệu
-<span id="3-hinh-chu-nhat"></span>
 <span id="34-hinh-chu-nhat"></span>
 
 ![Hình chữ nhật](../../assets/geometry/16/16-hinh-chu-nhat-v1.svg)

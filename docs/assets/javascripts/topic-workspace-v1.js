@@ -817,7 +817,7 @@ const init=()=>{
  }
  if(!location.pathname.endsWith(topicRoot) && !location.pathname.endsWith(topicRoot+"index.html"))return;
  const content=document.querySelector(".md-content__inner");if(!content)return;
- if(["02-so-va-phep-tinh","03-ti-le-ti-le-thuc","04-bieu-thuc-dai-so","05-7-hang-dang-thuc","06-phan-tich-da-thuc","07-phan-thuc-dai-so","08-phuong-trinh-bat-phuong-trinh","09-he-phuong-trinh","10-ham-so-do-thi","11-can-thuc","12-phuong-trinh-bac-hai-viete","13-goc-va-duong-thang","14-tam-giac","15-duong-dong-quy","16-tu-giac","17-thales-dong-dang","18-he-thuc-luong","19-duong-tron","20-hinh-hoc-tong-hop"].includes(config.slug)&&content.querySelector(`[data-thcs-cd-golden-start="${config.number}"]`)){mountGoldenApplications(content,config);return;}
+ if(["02-so-va-phep-tinh","03-ti-le-ti-le-thuc","04-bieu-thuc-dai-so","05-7-hang-dang-thuc","06-phan-tich-da-thuc","07-phan-thuc-dai-so","08-phuong-trinh-bat-phuong-trinh","09-he-phuong-trinh","10-ham-so-do-thi","11-can-thuc","12-phuong-trinh-bac-hai-viete","13-goc-va-duong-thang","14-tam-giac","15-duong-dong-quy","16-tu-giac","17-thales-dong-dang","18-he-thuc-luong","19-duong-tron","20-hinh-hoc-tong-hop","21-thong-ke","22-dai-luong-dac-trung","23-xac-suat","24-bai-toan-thuc-te","25-tong-hop-on-thi-10"].includes(config.slug)&&content.querySelector(`[data-thcs-cd-golden-start="${config.number}"]`)){mountGoldenApplications(content,config);return;}
  const h1=content.querySelector("h1");if(!h1)return;
  const pct=progress(config.progressSkills);
  const observed=config.progressSkills.some(s=>{const rec=loadStats().tags?.[s];return Boolean(rec?.attempted);});

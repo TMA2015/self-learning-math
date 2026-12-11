@@ -2,10 +2,9 @@
 
 Trong một tam giác, mỗi đỉnh hoặc cạnh có thể xác định một đường đặc biệt. Bốn họ đường khác nhau dẫn đến bốn tâm G, H, I, O. Biết đường nào đi qua điểm nào và có tính chất gì giúp em chọn đúng cách chứng minh.
 
-## 1. Trung tuyến và trọng tâm
+## 1. Trung tuyến và trọng tâm { #1-trung-tuyen-va-trong-tam }
 
 ### 1.1. Nhận dạng trung tuyến
-<span id="1-trung-tuyen-va-trong-tam"></span>
 <span id="31-trung-tuyen-va-trong-tam"></span>
 
 > **ĐỊNH NGHĨA — Trung tuyến**
@@ -28,10 +27,9 @@ Ví dụ AM=12 cm thì AG=8 cm, GM=4 cm. Nếu biết GM=5 cm thì AG=10 cm, AM=
 
 <div data-thcs-cd-application="GEO15MICRO_003">Vận dụng chưa tải.</div>
 
-## 2. Đường cao và trực tâm
+## 2. Đường cao và trực tâm { #2-uong-cao-va-truc-tam }
 
 ### 2.1. Đường cao và chân đường cao
-<span id="2-uong-cao-va-truc-tam"></span>
 <span id="32-uong-cao-va-truc-tam"></span>
 
 > **ĐỊNH NGHĨA — Đường cao**
@@ -64,10 +62,9 @@ Trong tam giác nhọn, H nằm bên trong. Trong tam giác vuông tại A, AB v
 
 Ví dụ BC=8 cm, chân đường cao K thuộc BC, BK=3 cm, KC=5 cm. AK là đường cao, nhưng không phải trung trực vì K không là trung điểm. Trung trực phải đi qua M với BM=MC=4 cm. Hai đường chỉ trùng khi đường cao đi qua trung điểm cạnh đối diện.
 
-## 3. Phân giác và tâm nội tiếp
+## 3. Phân giác và tâm nội tiếp { #3-phan-giac-va-tam-noi-tiep }
 
 ### 3.1. Đường phân giác trong
-<span id="3-phan-giac-va-tam-noi-tiep"></span>
 <span id="33-phan-giac-va-tam-noi-tiep"></span>
 <span id="dau-hieu-qua-khoang-cach-en-hai-canh-cua-mot-goc"></span>
 
@@ -91,10 +88,9 @@ Từ I hạ các đường vuông góc đến các cạnh; ba độ dài bằng 
 
 <div data-thcs-cd-application="GEO15MICRO_009">Vận dụng chưa tải.</div>
 
-## 4. Trung trực và tâm ngoại tiếp
+## 4. Trung trực và tâm ngoại tiếp { #4-trung-truc-va-tam-ngoai-tiep }
 
 ### 4.1. Đường trung trực
-<span id="4-trung-truc-va-tam-ngoai-tiep"></span>
 <span id="34-trung-truc-va-tam-ngoai-tiep"></span>
 <span id="dau-hieu-qua-khoang-cach-en-hai-au-oan-thang"></span>
 

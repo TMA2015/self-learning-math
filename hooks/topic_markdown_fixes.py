@@ -448,12 +448,19 @@ def on_page_markdown(markdown, page, config, files):
         "kien-thuc/17-thales-dong-dang/index.md": ("17", "16-tu-giac", "18-he-thuc-luong"),
         "kien-thuc/18-he-thuc-luong/index.md": ("18", "17-thales-dong-dang", "19-duong-tron"),
         "kien-thuc/20-hinh-hoc-tong-hop/index.md": ("20", "19-duong-tron", "21-thong-ke"),
+        "kien-thuc/21-thong-ke/index.md": ("21", "20-hinh-hoc-tong-hop", "22-dai-luong-dac-trung"),
+        "kien-thuc/22-dai-luong-dac-trung/index.md": ("22", "21-thong-ke", "23-xac-suat"),
+        "kien-thuc/23-xac-suat/index.md": ("23", "22-dai-luong-dac-trung", "24-bai-toan-thuc-te"),
+        "kien-thuc/24-bai-toan-thuc-te/index.md": ("24", "23-xac-suat", "25-tong-hop-on-thi-10"),
+        "kien-thuc/25-tong-hop-on-thi-10/index.md": ("25", "24-bai-toan-thuc-te", ""),
     }
     def project_knowledge_without_draft_reference(markdown):
         # Owner 11/12: retain both reference sections verbatim in the
         # canonical draft, but do not publish them in the Golden learner view.
         marker = "\n## Các dạng bài cần nắm vững { #5-cac-dang-bai-can-nam-vung }"
         exam = "\n## 6. Dạng bài thi vào lớp 10 { #6-dang-bai-thi-vao-lop-10 }"
+        if src_path == "kien-thuc/22-dai-luong-dac-trung/index.md":
+            exam = "\n## 6. Bài tập chuyển tiếp lên Toán 10 { #6-bai-tap-chuyen-tiep-len-toan-10 }"
         if markdown.count(marker) != 1 or markdown.count(exam) != 1:
             raise RuntimeError("THCS CĐ draft reference boundary: " + src_path)
         view, reference = markdown.split(marker, 1)
