@@ -53,6 +53,8 @@ Trong một đường tròn:
 
 Chu vi đường tròn bán kính 5 cm trong ví dụ trên là \(10\pi\) cm.
 
+<div data-thcs-cd-application="GEO19MICRO_002">Vận dụng chưa tải.</div>
+
 ## 2. Vị trí tương đối
 
 ### 2.1. Đường thẳng và đường tròn
@@ -60,6 +62,8 @@ Chu vi đường tròn bán kính 5 cm trong ví dụ trên là \(10\pi\) cm.
 <span id="33-tiep-tuyen"></span>
 
 Gọi \(h\) là khoảng cách từ tâm O đến đường thẳng d. Khi \(h<R\), d cắt đường tròn ở hai điểm; khi \(h=R\), d có đúng một điểm chung và là tiếp tuyến; khi \(h>R\), d không có điểm chung. Nếu H là chân đường vuông góc từ O xuống d thì \(OH=h\); mọi điểm trên d khác H có khoảng cách đến O lớn hơn h. Đó là lý do trường hợp tiếp xúc chỉ có một điểm chung.
+
+<div data-thcs-cd-application="GEO19MICRO_004">Vận dụng chưa tải.</div>
 
 ### 2.2. Tiếp tuyến và hai tiếp tuyến
 
@@ -107,6 +111,8 @@ Nếu \(d=0\) và \(R\ne r\), hai đường tròn đồng tâm khác bán kính,
 
 **Lời giải.** a cắt (O) tại hai điểm vì 3<5. Hai đường tròn cắt nhau tại hai điểm vì |5−3|=2<4<8=5+3.
 
+<div data-thcs-cd-application="GEO19MICRO_006">Vận dụng chưa tải.</div>
+
 ## 3. Đo lường đường tròn
 
 ### 3.1. Độ dài cung, hình quạt và vành khuyên
@@ -133,6 +139,8 @@ Với hình vành khuyên tạo bởi hai đường tròn đồng tâm bán kín
 > Cả độ dài cung và diện tích hình quạt đều tỉ lệ với số đo cung \(n^\circ \); đây là cách kiểm tra nhanh tính hợp lý của kết quả.
 
 **Ví dụ.** Với \(R=6\) cm, cung 120° dài \(4\pi\) cm; quạt tròn tương ứng có diện tích \(12\pi\) cm². Hình vành khuyên bán kính ngoài 6 cm, trong 4 cm có diện tích \(20\pi\) cm². Cần phân biệt đơn vị độ dài với đơn vị diện tích.
+
+<div data-thcs-cd-application="GEO19MICRO_014">Vận dụng chưa tải.</div>
 
 ## 4. Góc nội tiếp
 
@@ -164,6 +172,8 @@ Khi cung bị chắn là cung nhỏ hoặc nửa đường tròn, số đo cung 
 
 Các góc nội tiếp cùng chắn một cung thì bằng nhau. Trước khi dùng công thức, xác định đỉnh góc và cung không chứa đỉnh; không nhầm cung nhỏ với cung lớn.
 
+<div data-thcs-cd-application="GEO19MICRO_007">Vận dụng chưa tải.</div>
+
 ## 5. Nội tiếp và ngoại tiếp
 
 ### 5.1. Đường tròn ngoại tiếp và nội tiếp tam giác
@@ -175,6 +185,8 @@ Giao hai đường phân giác trong là I. Khoảng cách từ I đến ba cạ
 Gọi \(p=(AB+BC+CA)/2\), \(S\) là diện tích tam giác. Chia tam giác ABC thành ba tam giác IAB, IBC, ICA, mỗi đường cao từ I bằng bán kính nội tiếp r. Do đó \(S=pr\), hay \(r=S/p\). Với tam giác đều cạnh a, hai tâm trùng trọng tâm, bán kính ngoại tiếp \(R=a\sqrt3/3\), bán kính nội tiếp \(r=a\sqrt3/6\).
 
 **Ví dụ.** Tam giác vuông có hai cạnh góc vuông 6 cm, 8 cm. Cạnh huyền 10 cm, nên \(R=5\) cm. Diện tích 24 cm², nửa chu vi 12 cm, suy ra \(r=2\) cm.
+
+<div data-thcs-cd-application="GEO19MICRO_012">Vận dụng chưa tải.</div>
 
 ### 5.2. Tứ giác nội tiếp
 
@@ -199,6 +211,8 @@ Một số dấu hiệu thường dùng để chứng minh tứ giác nội ti�
 
 **Lỗi thường gặp.** Một góc vuông chưa đủ chứng minh bốn điểm nội tiếp. Nếu dùng hai góc bằng nhau cùng nhìn một đoạn, kiểm tra hai đỉnh góc nằm cùng phía của đường thẳng chứa đoạn ấy.
 
+<div data-thcs-cd-application="GEO19MICRO_017">Vận dụng chưa tải.</div>
+
 ## 6. Đa giác đều và phép quay
 
 ### 6.1. Đa giác đều và các góc
@@ -206,6 +220,8 @@ Một số dấu hiệu thường dùng để chứng minh tứ giác nội ti�
 Đa giác đều là đa giác lồi có tất cả các cạnh bằng nhau và tất cả các góc bằng nhau.
 
 **Đa giác và phép quay.** Đa giác là hình gồm các đoạn thẳng liên tiếp tạo thành một đường gấp khúc khép kín không tự cắt; hai cạnh kề không cùng nằm trên một đường thẳng. Đa giác lồi nằm về cùng một phía của đường thẳng chứa mỗi cạnh. Mọi đỉnh của đa giác đều cùng thuộc một đường tròn; tâm đường tròn là tâm đa giác. Nối tâm với các đỉnh, ta được n tam giác cân bằng nhau. Mỗi góc ở tâm giữa hai đỉnh liên tiếp bằng \(360^\circ/n\); mỗi góc trong bằng \(180^\circ-360^\circ/n\).
+
+<div data-thcs-cd-application="GEO19MICRO_013">Vận dụng chưa tải.</div>
 
 ### 6.2. Phép quay giữ nguyên đa giác
 

@@ -79,6 +79,8 @@ Tính \(f(4)\).
 
 \(f(4) = 3\cdot 4 - 2 = 10\).
 
+<div data-thcs-cd-application="FUN10MICRO_002">Vận dụng chưa tải.</div>
+
 ### 1.2. Tọa độ và đồ thị
 
 <span id="33-mat-phang-toa-o"></span>
@@ -161,6 +163,8 @@ Vậy có.
 
 **Lỗi thường gặp.** Viết hoành độ trước, tung độ sau; các điểm trên trục không thuộc góc phần tư. Thay hoành độ vào công thức, không thay tung độ.
 
+<div data-thcs-cd-application="FUN10MICRO_006">Vận dụng chưa tải.</div>
+
 ## 2. Hàm số bậc nhất
 
 ### 2.1. Nhận dạng và ý nghĩa hệ số
@@ -216,6 +220,8 @@ Cách nhìn này giúp tránh học thuộc rời rạc “\(a\) là hệ số g
 Khi \(a>0\), hàm số đồng biến; khi \(a<0\), hàm số nghịch biến. Khi \(a=0\), hàm hằng không phải hàm số bậc nhất.
 
 **Lỗi thường gặp.** Dấu của a, không phải b, quyết định chiều biến thiên.
+
+<div data-thcs-cd-application="FUN10MICRO_007">Vận dụng chưa tải.</div>
 
 ### 2.2. Vẽ đồ thị
 
@@ -321,6 +327,8 @@ Ta có \(B(2; 0)\).
 
 ![Cách vẽ đồ thị và ý nghĩa các hệ số](../../assets/infographics/10/10-03-ham-bac-nhat-duong-thang.svg)
 
+<div data-thcs-cd-application="FUN10MICRO_012">Vận dụng chưa tải.</div>
+
 ## 3. Hệ số góc và vị trí tương đối
 
 ### 3.1. Hệ số góc
@@ -343,6 +351,8 @@ Ví dụ:
 
 - \(y = 3x + 1\): tăng
 - \(y = -2x + 1\): giảm
+
+<div data-thcs-cd-application="FUN10MICRO_008">Vận dụng chưa tải.</div>
 
 ### 3.2. Ba vị trí của hai đường thẳng
 
@@ -570,6 +580,8 @@ Với mọi \(x\in\mathbb R\), \(y=ax^2\) xác định. Nếu \(a>0\), mọi đi
 **Ví dụ.** Cho \(y=-2x^2\). Tính \(y\) tại \(x=-2,0,2\) và nêu đặc điểm đồ thị.
 
 **Lời giải.** Bước 1: Khi \(x=-2\) và \(x=2\), \(y=-2\cdot4=-8\). Bước 2: Khi \(x=0\), \(y=0\). Bước 3: Parabol đi qua \((-2;-8),(0;0),(2;-8)\), có đỉnh O, trục đối xứng Oy và mở xuống.
+
+<div data-thcs-cd-application="FUN10MICRO_014">Vận dụng chưa tải.</div>
 
 ## 5. Kết nối đường thẳng và parabol
 

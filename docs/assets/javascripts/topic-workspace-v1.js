@@ -475,9 +475,9 @@ const showMicroLearning=(panel,card,q,showAnswer=false,submitted=false)=>{
  typeset(panel);
 };
 
-const mountMicro=(host,card,questions,graph)=>{
+const mountMicro=(host,card,questions,graph,application=false)=>{
  host.replaceChildren();host.className="topic-micro-panel";
- const records=questions.map(()=>({selected:null,hintsUsed:0,hintsCollapsed:false,fullSolutionViewed:false,signal:null}));
+ const records=questions.map(()=>({selected:null,hintsUsed:0,hintsCollapsed:false,fullSolutionViewed:false,signal:null,saved:null}));
  let index=0;
  const make=(text,cls="",action)=>{
   const b=document.createElement("button");b.type="button";b.className="practice-btn "+cls;b.textContent=text;
@@ -521,12 +521,16 @@ const mountMicro=(host,card,questions,graph)=>{
    clearExpanded();tutor.dataset.mode=mode;button.setAttribute("aria-expanded","true");
    showMicroLearning(tutor,card,q,mode==="answer",submitted);
   };
-  q.options.forEach((value,i)=>{
-   const b=make(value,"topic-micro-option",()=>{
+  // Rotate display order only in the single-item Golden application. Writer and
+  // option evidence still receive the original canonical index.
+  const offset=application?(Number(q.id.slice(-3))%3+1):0;
+  const indices=q.options.map((_,i)=>(i+offset)%q.options.length);
+  indices.forEach(i=>{
+   const b=make(q.options[i],"topic-micro-option",()=>{
     if(st.selected!==null)return;
     st.selected=i;
     const result=window.RoadmapLearnerEvidence?.recordAnswer?.({question:q,correct:i===q.answer,selectedIndex:i,hintsUsed:st.hintsUsed,fullSolutionViewed:st.fullSolutionViewed})||{signal:null};
-    st.signal=result.signal||null;render();
+    st.signal=result.signal||null;st.saved=result.saved===true;render();
    });
    if(st.selected!==null){
     b.disabled=true;if(i===q.answer)b.classList.add("is-correct");
@@ -567,10 +571,11 @@ const mountMicro=(host,card,questions,graph)=>{
    const heading=document.createElement("strong");heading.textContent=correct?"✓ Chính xác":"✗ Chưa đúng";
    const explanation=document.createElement("div");explanation.className="topic-micro-explanation";explanation.textContent=q.explanation||"";
    feedback.append(heading,explanation);
+   if(application&&!st.saved){const warning=document.createElement("p");warning.textContent="Đã chấm câu trả lời, nhưng chưa lưu được kết quả.";feedback.appendChild(warning)}
    if(st.signal?.feedback_hint){const signal=document.createElement("div");signal.className="topic-micro-signal";signal.textContent="🔎 "+st.signal.feedback_hint;feedback.appendChild(signal)}
    if(st.fullSolutionViewed){const note=document.createElement("div");note.className="practice-help-assisted";note.textContent="Đã xem lời giải trước khi trả lời · có trợ giúp, không phải tự làm độc lập.";feedback.appendChild(note)}
-   const review=make("📖 Xem kiến thức & lời giải","topic-micro-review",()=>toggle("answer",review,true));review.setAttribute("aria-expanded","false");feedback.appendChild(review);
-   if(!correct&&window.RoadmapTutor&&q.tags?.layer==="KNTT-Core")feedback.appendChild(make("🧭 Gợi ý theo tiến độ · QA offline","",()=>renderTutor(tutor,q,q.options[st.selected],graph)));
+   const review=make(application?"Đối chiếu":"📖 Xem kiến thức & lời giải","topic-micro-review",()=>toggle("answer",review,true));review.setAttribute("aria-expanded","false");if(!application)feedback.appendChild(review);
+   if(!application&&!correct&&window.RoadmapTutor&&q.tags?.layer==="KNTT-Core")feedback.appendChild(make("🧭 Gợi ý theo tiến độ · QA offline","",()=>renderTutor(tutor,q,q.options[st.selected],graph)));
   }
   const prev=make("← Câu trước","",()=>{index--;render()});prev.disabled=index===0;
   const next=make(index===questions.length-1?"Xem kết quả":"Câu tiếp theo →","practice-btn-primary",()=>{
@@ -582,10 +587,59 @@ const mountMicro=(host,card,questions,graph)=>{
   if(index===questions.length-1&&answered()<questions.length){
    const note=document.createElement("small");note.textContent="Chưa trả lời "+(questions.length-answered())+" câu. Bỏ qua không bị tính sai.";controls.appendChild(note);
   }
-  host.append(meta,skillOverview(card,questions),pager,skill,prompt,opts,tools,feedback,tutor,controls);typeset(host);
+  if(application){const label=document.createElement("strong");label.textContent="Vận dụng";host.append(label,prompt,opts,feedback,tutor);}
+  else host.append(meta,skillOverview(card,questions),pager,skill,prompt,opts,tools,feedback,tutor,controls);typeset(host);
  };
  render();
 };
+
+ // Golden CĐ pilot: bind source references to the existing Micro bank and
+ // mountMicro scoring/writer. Do not generate another exercise or storage path.
+ const resolveGoldenApplications=(config,data,bank,ids)=>{
+  if(data.schema!=="roadmap-topic-learning-workspace-v1"||data.topic!==config.slug||
+     bank.schema!=="practice-question-chunk-v1"||bank.version!==1||bank.topic?.id!==config.slug||
+     data.micro_practice_bank!=="assets/data/practice/"+config.slug+"-micro-v1.json"||
+     !Array.isArray(data.cards)||!Array.isArray(bank.questions)||!ids.length||
+     new Set(ids).size!==ids.length)throw Error("Golden application source contract");
+  return ids.map(id=>{
+   const matches=bank.questions.filter(q=>q.id===id);
+   const cards=data.cards.filter(c=>c.micro_practice?.includes(id));
+   if(matches.length!==1||cards.length!==1)throw Error("Golden application ambiguous source "+id);
+   const q=matches[0],card=cards[0];
+   if(q.card_id!==card.id||typeof q.question!=="string"||!q.question.trim()||
+      !Array.isArray(q.options)||q.options.length!==4||q.options.some(x=>typeof x!=="string"||!x.trim())||
+      !Number.isInteger(q.answer)||q.answer<0||q.answer>=q.options.length||
+      typeof q.explanation!=="string"||!q.explanation.trim()||
+      !Array.isArray(q.tags?.skill)||q.tags.skill.length!==1||!card.skills?.includes(q.tags.skill[0]))
+    throw Error("Golden application invalid source "+id);
+   return {q,card};
+  });
+ };
+ const mountGoldenApplications=async(content,config)=>{
+  const hosts=[...content.querySelectorAll("[data-thcs-cd-application]")];
+  if(!hosts.length||content.dataset.thcsCdApplications)return;
+  content.dataset.thcsCdApplications="loading";
+  try{
+   const expectedPath=location.pathname;
+   const dataResponse=await fetch(siteAsset(config.data));
+   if(!dataResponse.ok)throw Error("Golden application workspace unavailable");
+   const data=await dataResponse.json();
+   if(data.micro_practice_bank!=="assets/data/practice/"+config.slug+"-micro-v1.json")throw Error("Golden application bank path");
+   const bankResponse=await fetch(siteAsset(data.micro_practice_bank));
+   if(!bankResponse.ok)throw Error("Golden application bank unavailable");
+   const bank=await bankResponse.json();
+   const rows=resolveGoldenApplications(config,data,bank,hosts.map(h=>h.dataset.thcsCdApplication));
+   if(!content.isConnected||location.pathname!==expectedPath)return;
+   if(typeof window.RoadmapLearnerEvidence?.recordAnswer!=="function")throw Error("Golden application writer unavailable");
+   hosts.forEach((host,i)=>mountMicro(host,rows[i].card,[rows[i].q],null,true));
+   content.dataset.thcsCdApplications="ready";
+  }catch(error){
+   console.error("THCS_CD_APPLICATION_HOLD",error);
+   for(const host of hosts)host.textContent="Vận dụng chưa tải được. Em vẫn có thể đọc kiến thức và mở trang Luyện tập.";
+   content.dataset.thcsCdApplications="hold";
+  }
+ };
+
 const cardGradeBand=card=>{
  const explicit=(card.grades||[]).map(Number).filter(g=>g>=6&&g<=9);
  const parsed=[];
@@ -756,7 +810,7 @@ const init=()=>{
  }
  if(!location.pathname.endsWith(topicRoot) && !location.pathname.endsWith(topicRoot+"index.html"))return;
  const content=document.querySelector(".md-content__inner");if(!content)return;
- if(["10-ham-so-do-thi","19-duong-tron"].includes(config.slug)&&content.querySelector(`[data-thcs-cd-golden-start="${config.number}"]`))return;
+ if(["10-ham-so-do-thi","19-duong-tron"].includes(config.slug)&&content.querySelector(`[data-thcs-cd-golden-start="${config.number}"]`)){mountGoldenApplications(content,config);return;}
  const h1=content.querySelector("h1");if(!h1)return;
  const pct=progress(config.progressSkills);
  const observed=config.progressSkills.some(s=>{const rec=loadStats().tags?.[s];return Boolean(rec?.attempted);});
