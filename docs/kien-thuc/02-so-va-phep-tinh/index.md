@@ -29,7 +29,6 @@ Trong hệ thập phân, giá trị của một chữ số phụ thuộc vào h�
 <span id="35-luy-thua"></span>
 <span id="dang-1-thuc-hien-phep-tinh"></span>
 <span id="dang-2-tinh-nhanh-tinh-hop-li"></span>
-<span id="trong-tam-1-tinh-chinh-xac-bieu-thuc"></span>
 <span id="loi-1-sai-thu-tu-phep-tinh"></span>
 <span id="loi-5-nham-22-voi-22"></span>
 
@@ -63,7 +62,6 @@ Khi tính biểu thức, thực hiện trong ngoặc trước, sau đó lũy th�
 
 <span id="36-dau-hieu-chia-het-co-ban"></span>
 <span id="dang-3-bai-toan-chia-het"></span>
-<span id="trong-tam-4-chia-het-so-nguyen"></span>
 
 Với hai số tự nhiên \(a,b\), \(b\ne0\), nếu có số tự nhiên \(q\) sao cho \(a=bq\), ta nói \(a\) chia hết cho \(b\). Khi đó \(b\) là ước của \(a\), \(a\) là bội của \(b\).
 
@@ -124,7 +122,6 @@ Cùng xét hai số 24 và 36. Nếu cần chia 24 bút xanh và 36 bút đỏ t
 
 **Mở rộng – Tìm số từ giá trị tuyệt đối.** Ví dụ, \(|x|=5\) có hai nghiệm \(x=5\) và \(x=-5\), vì cả hai điểm đều cách 0 đúng 5 đơn vị. Đây không phải yêu cầu cốt lõi của mọi lớp THCS.
 
-<span id="trong-tam-3-gia-tri-tuyet-oi-va-can-bac-hai"></span>
 
 Số nguyên gồm số nguyên âm, số 0 và số nguyên dương; tập hợp các số nguyên kí hiệu \(\mathbb Z\). Trên trục số, số bên trái nhỏ hơn số bên phải. Ví dụ, \(-5<-2\). Hai số có tổng bằng 0 gọi là hai số đối nhau; số đối của 0 là 0.
 
@@ -208,7 +205,6 @@ Hai bài toán về phân số cần phân biệt: muốn tìm \(\frac mn\) củ
 
 <span id="311-phan-tram"></span>
 <span id="dang-7-phan-tram"></span>
-<span id="trong-tam-2-phan-so-ti-so-phan-tram"></span>
 <span id="loi-7-nham-phan-tram-voi-iem-phan-tram"></span>
 
 Số thập phân hữu hạn biểu diễn một phân số có mẫu là lũy thừa của 10. Ví dụ, \(0{,}25=\frac{25}{100}=\frac14\).
@@ -306,18 +302,18 @@ Chọn tên dạng để xem cách giải và ví dụ trong mảng kiến thứ
 
 Chuyên đề số học thường không đứng riêng thành một câu lớn nhưng xuất hiện xuyên suốt trong mọi phần tính toán.
 
-### Trọng tâm 1 – Tính chính xác biểu thức ⭐⭐⭐⭐⭐
+### Trọng tâm 1 – Tính chính xác biểu thức ⭐⭐⭐⭐⭐ { #trong-tam-1-tinh-chinh-xac-bieu-thuc }
 
 Sai số học có thể làm sai toàn bộ bài đại số hoặc hình học sau đó.
 
-### Trọng tâm 2 – Phân số, tỉ số, phần trăm ⭐⭐⭐⭐
+### Trọng tâm 2 – Phân số, tỉ số, phần trăm ⭐⭐⭐⭐ { #trong-tam-2-phan-so-ti-so-phan-tram }
 
 Thường xuất hiện trong bài toán thực tế, thống kê và mô hình hóa.
 
-### Trọng tâm 3 – Giá trị tuyệt đối và căn bậc hai ⭐⭐⭐⭐
+### Trọng tâm 3 – Giá trị tuyệt đối và căn bậc hai ⭐⭐⭐⭐ { #trong-tam-3-gia-tri-tuyet-oi-va-can-bac-hai }
 
 Là nền cho số thực ở lớp 7 và căn thức ở lớp 9.
 
-### Trọng tâm 4 – Chia hết, số nguyên ⭐⭐⭐
+### Trọng tâm 4 – Chia hết, số nguyên ⭐⭐⭐ { #trong-tam-4-chia-het-so-nguyen }
 
 Có thể xuất hiện trong các bài số học nâng cao hoặc bài chứng minh.
