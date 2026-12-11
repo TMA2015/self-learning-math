@@ -1,95 +1,17 @@
-# Chuyên đề 01 – Bản đồ chương trình Toán THCS
+# Chuyên đề 01 – Bản đồ chương trình Toán THCS { #chuyen-e-01-ban-o-chuong-trinh-toan-thcs }
 
-> **Trạng thái:** Roadmap 25/25 chuyên đề đã hoàn tất kiểm định học thuật và tổng kiểm cấu trúc.
->
-> **Lớp trọng tâm:** 6–9
-> **Mạch kiến thức:** Tổng hợp
-> **Mức ưu tiên:** ⭐⭐⭐⭐⭐
+Chuyên đề này giúp em tìm đúng kiến thức cần học, biết nên ôn gì trước và chọn đường học phù hợp. Không cần học lần lượt cả 25 chuyên đề hoặc đạt một mức điểm mới được chuyển sang phần khác.
 
----
+## 1. Bản đồ chương trình
 
-## 🧭 1. Bản đồ kiến thức
+### 1.1. Bốn mạch kiến thức
 
-```text
-TOÁN THCS – BẢN ĐỒ 25 CHUYÊN ĐỀ
-│
-├── A. SỐ & ĐẠI SỐ
-│   ├── 02. Số và phép tính
-│   ├── 03. Tỉ lệ – Tỉ lệ thức – Đại lượng tỉ lệ
-│   ├── 04. Biểu thức và biến đổi đại số
-│   ├── 05. 7 Hằng đẳng thức đáng nhớ
-│   ├── 06. Phân tích đa thức thành nhân tử
-│   ├── 07. Phân thức đại số
-│   ├── 08. Phương trình và bất phương trình
-│   ├── 09. Hệ phương trình bậc nhất hai ẩn
-│   ├── 10. Hàm số và đồ thị
-│   ├── 11. Căn thức và biến đổi căn thức
-│   └── 12. Phương trình bậc hai & Viète – chuẩn bị THPT
-│
-├── B. HÌNH HỌC
-│   ├── 13. Góc và quan hệ giữa các đường thẳng
-│   ├── 14. Tam giác
-│   ├── 15. Các đường đồng quy trong tam giác
-│   ├── 16. Tứ giác và các hình đặc biệt
-│   ├── 17. Định lý Thales và tam giác đồng dạng
-│   ├── 18. Hệ thức lượng trong tam giác vuông
-│   ├── 19. Đường tròn
-│   └── 20. Hình học tổng hợp, đo lường và hình khối
-│
-├── C. THỐNG KÊ & XÁC SUẤT
-│   ├── 21. Thống kê và thu thập dữ liệu
-│   ├── 22. Các đại lượng đặc trưng của dữ liệu
-│   └── 23. Xác suất
-│
-└── D. VẬN DỤNG & ÔN THI
-    ├── 24. Bài toán thực tế và mô hình hóa
-    └── 25. Bản đồ tổng hợp & chiến lược ôn thi vào 10
-```
-
-Roadmap không nên được học như 25 bài tách rời. Mạch chính là:
-
-```text
-Nền số học
-   ↓
-Biểu thức và biến đổi đại số
-   ↓
-Phương trình – hệ – hàm số
-   ↓
-Hình học nền
-   ↓
-Đồng dạng – lượng giác – đường tròn
-   ↓
-Thống kê – xác suất
-   ↓
-Mô hình hóa thực tế
-   ↓
-Tổng hợp ôn thi vào 10
-```
-
-> Chuyên đề 01 là **bản đồ định hướng**. Khi chưa rõ nên học gì tiếp theo, hãy quay lại đây để xác định vị trí hiện tại trong toàn bộ hệ thống.
-
-### Infographic – Tổng quan Roadmap Toán THCS
-
-![Infographic tổng quan Chuyên đề 01 – Bản đồ chương trình Toán THCS](../../assets/infographics/01/01-overview.svg)
-
----
-
-## 🎯 2. Mục tiêu cần đạt
-
-Sau khi hoàn thành chuyên đề, học sinh cần:
-
-- [ ] Nhìn được toàn cảnh các mạch kiến thức Toán THCS.
-- [ ] Biết mỗi chuyên đề nằm ở đâu trong Roadmap 25 chuyên đề.
-- [ ] Hiểu quan hệ tiên quyết giữa các nhóm kiến thức.
-- [ ] Biết chọn chuyên đề tiếp theo dựa trên kiến thức đã có.
-- [ ] Phân biệt giai đoạn học nền, luyện chuyên đề và tổng hợp ôn thi.
-- [ ] Biết quay lại đúng chuyên đề khi phát hiện một lỗ hổng kiến thức.
-
----
-
-## 📖 3. Kiến thức cốt lõi
-
-### 3.1. Cấu trúc toàn bộ Roadmap
+<span id="1-ban-o-kien-thuc"></span>
+<span id="2-muc-tieu-can-at"></span>
+<span id="3-kien-thuc-cot-loi"></span>
+<span id="31-cau-truc-toan-bo-roadmap"></span>
+<span id="infographic-tong-quan-roadmap-toan-thcs"></span>
+<span id="dang-1-xac-inh-vi-tri-kien-thuc"></span>
 
 Roadmap gồm bốn mạch lớn:
 
@@ -100,7 +22,19 @@ Roadmap gồm bốn mạch lớn:
 | Thống kê & Xác suất | 21–23 | Đọc dữ liệu, đại lượng đặc trưng, xác suất |
 | Vận dụng & Ôn thi | 24–25 | Mô hình hóa và tổng hợp kiến thức |
 
-### 3.2. Mạch Số & Đại số
+![Infographic tổng quan Chuyên đề 01 – Bản đồ chương trình Toán THCS](../../assets/infographics/01/01-overview.svg)
+
+Xem [danh mục 25 chuyên đề](../../roadmap/blueprint-25-chuyen-de.md) để mở phần cần học.
+
+### 1.2. Mạch kiến thức phát triển như thế nào?
+
+<span id="32-mach-so-ai-so"></span>
+<span id="33-mach-hinh-hoc"></span>
+<span id="34-mach-thong-ke-xac-suat"></span>
+<span id="35-mach-van-dung-on-thi"></span>
+<span id="6-dang-bai-thi-vao-lop-10"></span>
+
+**Số và đại số**
 
 Thứ tự tư duy nên đi từ nền tới tổng hợp:
 
@@ -111,7 +45,7 @@ Thứ tự tư duy nên đi từ nền tới tổng hợp:
 - phương trình và hệ là nền cho nhiều bài toán thực tế;
 - hàm số và bậc hai là phần trọng tâm ở lớp 9.
 
-### 3.3. Mạch Hình học
+**Hình học**
 
 Thứ tự phát triển:
 
@@ -123,7 +57,7 @@ Thứ tự phát triển:
 - đường tròn thường kết hợp đồng dạng, nội tiếp và tiếp tuyến;
 - hình học tổng hợp đòi hỏi nối nhiều chuyên đề cùng lúc.
 
-### 3.4. Mạch Thống kê & Xác suất
+**Thống kê và xác suất**
 
 Thứ tự:
 
@@ -134,18 +68,24 @@ Mạch này cần:
 - biết chọn đại lượng đại diện;
 - hiểu cách đếm kết quả và xác suất đơn giản.
 
-### 3.5. Mạch Vận dụng & Ôn thi
+**Vận dụng và ôn thi**
 
 Chuyên đề 24 dùng kiến thức từ nhiều mạch để mô hình hóa tình huống thực tế.
 
-Chuyên đề 25 dùng toàn bộ Roadmap để:
+[Chuyên đề 25](../25-tong-hop-on-thi-10/index.md) dùng toàn bộ Roadmap để:
 - hệ thống hóa;
 - xác định ưu tiên;
 - luyện đề;
 - chữa lỗi;
 - xây chiến lược thi.
 
-### 3.6. Quan hệ tiên quyết quan trọng
+## 2. Quan hệ tiên quyết
+
+### 2.1. Kiến thức nền cần ôn
+
+<span id="36-quan-he-tien-quyet-quan-trong"></span>
+<span id="dang-2-xac-inh-kien-thuc-tien-quyet"></span>
+<span id="4-kien-thuc-lien-quan"></span>
 
 | Nếu đang yếu ở... | Nên quay lại |
 |---|---|
@@ -158,37 +98,14 @@ Chuyên đề 25 dùng toàn bộ Roadmap để:
 | Bài toán thực tế | Phương trình/hệ, phần trăm, lượng giác |
 | Ôn thi tổng hợp | Chuyên đề đang gây lỗi trong đề luyện |
 
-### 3.7. Ba trạng thái học
+Nếu đã vững kiến thức nền, em có thể đi thẳng đến chuyên đề cần học. Nếu mới bắt đầu, [CĐ02 – Số và phép tính](../02-so-va-phep-tinh/index.md) là một điểm vào phù hợp.
 
-**Chưa học**
-- đọc mục tiêu;
-- học kiến thức cốt lõi;
-- làm bài nhận biết.
+## 3. Tra cứu và chọn đường học
 
-**Đang củng cố**
-- luyện dạng bài;
-- sửa lỗi;
-- làm tự kiểm tra.
+### 3.1. Tìm lại kiến thức khi gặp khó
 
-**Đã hoàn thành**
-- đạt tiêu chí cuối chuyên đề;
-- chuyển sang chuyên đề tiếp theo;
-- vẫn quay lại nếu lỗi tái xuất hiện.
-
-### 3.8. Cách dùng Roadmap hiệu quả
-
-Không nhất thiết lúc nào cũng học đúng số thứ tự tuyệt đối.
-
-Nguyên tắc:
-1. bảo đảm kiến thức tiên quyết;
-2. học chuyên đề hiện tại;
-3. tự kiểm tra;
-4. nếu chưa đạt, quay lại lỗ hổng;
-5. nếu đạt, chuyển tiếp;
-6. khi vào giai đoạn thi, ưu tiên theo đề địa phương và kết quả luyện đề.
-
-
-### 3.8A. Tra cứu ngược — khi chưa hiểu, nên mở chuyên đề nào?
+<span id="38a-tra-cuu-nguoc-khi-chua-hieu-nen-mo-chuyen-e-nao"></span>
+<span id="dang-4-truy-nguyen-loi"></span>
 
 Không cần đọc lại toàn bộ Roadmap mỗi khi gặp khó. Hãy tìm đúng **thao tác đang vướng**, mở chuyên đề giải thích thao tác đó, rồi quay lại kiến thức nền **chỉ khi cần**.
 
@@ -205,141 +122,30 @@ Không cần đọc lại toàn bộ Roadmap mỗi khi gặp khó. Hãy tìm đ�
 
 > Đây là **gợi ý tra cứu**, không phải chẩn đoán tự động hay thứ tự học bắt buộc. Một lỗi có thể do nhiều nguyên nhân; chỉ quay lại kiến thức nền mà mình thực sự chưa hiểu.
 
----
+### 3.2. Chọn lộ trình cá nhân
 
-## 🔗 4. Kiến thức liên quan
+<span id="37-ba-trang-thai-hoc"></span>
+<span id="38-cach-dung-roadmap-hieu-qua"></span>
+<span id="5-cac-dang-bai-can-nam-vung"></span>
+<span id="dang-3-tao-lo-trinh-ca-nhan"></span>
+<span id="dang-5-lap-ke-hoach-on-tap"></span>
+<span id="7-loi-sai-thuong-gap"></span>
+<span id="11-ieu-kien-hoan-thanh"></span>
 
-- **Kiến thức nên ôn trước:** không yêu cầu; đây là điểm bắt đầu của hệ thống.
-- **Chuyên đề sử dụng tiếp:** bắt đầu từ [02 – Số và phép tính](../02-so-va-phep-tinh/index.md), sau đó đi theo mạch phù hợp trong [Blueprint 25 chuyên đề](../../roadmap/blueprint-25-chuyen-de.md).
+Em có thể tự ghi lại những phần chưa học, đang củng cố và đã nắm vững. Khi ôn thi, ưu tiên những nội dung thường gặp mà mình còn yếu, nhưng vẫn duy trì các kiến thức đã học.
 
----
+Chẳng hạn, nếu sai nhiều bài hệ phương trình do biến đổi biểu thức, hãy xem lại [CĐ04](../04-bieu-thuc-dai-so/index.md) trước khi luyện tiếp [CĐ09](../09-he-phuong-trinh/index.md). Nếu chưa nhận ra các góc bằng nhau trong bài đường tròn, hãy kiểm tra lại [CĐ13](../13-goc-va-duong-thang/index.md) và [CĐ17](../17-thales-dong-dang/index.md).
 
-## 🧩 5. Các dạng bài cần nắm vững
+**Tự đối chiếu.** Chọn một chuyên đề em đang cần học, xác định nó thuộc mạch nào, kiến thức nền cần dùng và phần nên luyện tiếp. Đối chiếu với bảng quan hệ tiên quyết ở trên. Đây là hoạt động định hướng, không phải bài chấm năng lực Toán.
 
-Chuyên đề 01 không tập trung vào một dạng toán riêng mà vào **kỹ năng định hướng học tập**.
+**Ôn lại:**
 
-### Dạng 1. Xác định vị trí kiến thức
+<span id="8-luyen-tap"></span>
+<span id="muc-1-nhan-biet"></span>
+<span id="muc-2-thong-hieu"></span>
+<span id="muc-3-van-dung"></span>
+<span id="muc-4-tong-hop"></span>
+<span id="9-tu-kiem-tra"></span>
+<span id="10-lien-ket-roadmap"></span>
 
-Cho một nội dung như “phương trình”, “đường tròn”, “trung vị”; xác định nó thuộc mạch và chuyên đề nào.
-
-### Dạng 2. Xác định kiến thức tiên quyết
-
-Ví dụ:
-- muốn học đồng dạng → cần chắc góc và tam giác;
-- muốn học hệ thức lượng → cần chắc tam giác vuông và đồng dạng.
-
-### Dạng 3. Tạo lộ trình cá nhân
-
-Dựa vào kết quả hiện tại, chọn nhóm chuyên đề:
-- cần học mới;
-- cần củng cố;
-- đã hoàn thành.
-
-### Dạng 4. Truy nguyên lỗi
-
-Khi sai một câu, không chỉ sửa câu đó mà xác định chuyên đề gốc gây lỗi.
-
-### Dạng 5. Lập kế hoạch ôn tập
-
-Chọn chuyên đề theo:
-- mức độ yếu;
-- mức độ xuất hiện trong đề;
-- thời gian còn lại;
-- cấu trúc đề địa phương.
-
----
-
-## 🚀 6. Dạng bài thi vào lớp 10
-
-Chuyên đề 01 không trực tiếp tạo một câu thi riêng. Vai trò của nó là giúp tổ chức toàn bộ quá trình chuẩn bị thi.
-
-Khi ôn vào 10, dùng bản đồ này để:
-1. xác định câu sai thuộc chuyên đề nào;
-2. tìm kiến thức tiên quyết cần ôn lại;
-3. tránh học dàn trải;
-4. kết nối với [Chuyên đề 25 – Chiến lược ôn thi](../25-tong-hop-on-thi-10/index.md).
-
-Mức ưu tiên: **⭐⭐⭐⭐⭐** vì đây là bản đồ điều hướng toàn bộ hệ thống.
-
----
-
-## ⚠️ 7. Lỗi sai thường gặp
-
-| Lỗi sai | Cách tránh |
-|---|---|
-| Học từng bài rời rạc | Luôn xác định bài thuộc mạch nào |
-| Học phần nâng cao khi nền còn yếu | Kiểm tra kiến thức tiên quyết |
-| Sai phương trình nhưng chỉ luyện thêm đề | Quay lại biểu thức và biến đổi nếu cần |
-| Sai hình tổng hợp nhưng không biết thiếu gì | Truy ngược về góc, đồng dạng, đường tròn |
-| Cố học theo đúng thứ tự dù đã có nền | Có thể bỏ qua phần đã đạt tiêu chí |
-| Ôn thi dàn trải | Dùng Chuyên đề 25 và kết quả đề luyện để ưu tiên |
-
----
-
-## 📝 8. Luyện tập
-
-### Mức 1 – Nhận biết
-
-1. Roadmap có mấy mạch kiến thức lớn?
-2. Chuyên đề 17 thuộc mạch nào?
-3. Chuyên đề 21–23 thuộc nhóm kiến thức nào?
-4. Chuyên đề nào dùng để tổng hợp chiến lược ôn thi?
-
-### Mức 2 – Thông hiểu
-
-5. Vì sao nên học biểu thức trước phương trình?
-6. Vì sao đồng dạng là kiến thức quan trọng trước hình học tổng hợp?
-7. Nếu yếu bài phần trăm thực tế, nên kiểm tra lại những chuyên đề nào?
-
-### Mức 3 – Vận dụng
-
-8. Một học sinh sai nhiều bài hệ phương trình do biến đổi đại số yếu. Hãy đề xuất đường quay lại Roadmap.
-9. Một học sinh yếu đường tròn vì không nhận ra các cặp góc bằng nhau. Nên củng cố gì trước?
-10. Tạo danh sách 5 chuyên đề cần ưu tiên dựa trên một đề thi thử.
-
-### Mức 4 – Tổng hợp
-
-11. Tự đánh dấu 25 chuyên đề thành ba nhóm: chưa học / đang củng cố / đã hoàn thành.
-12. Từ kết quả trên, lập lộ trình 4 tuần có thứ tự và lý do rõ ràng.
-
----
-
-## ✅ 9. Tự kiểm tra
-
-Hãy tự trả lời không nhìn tài liệu:
-
-1. Bốn mạch lớn của Roadmap là gì?
-2. Nhóm chuyên đề 02–12 tập trung vào mạch nào?
-3. Nhóm 13–20 tập trung vào mạch nào?
-4. Vì sao kiến thức tiên quyết quan trọng?
-5. Nếu sai bài đường tròn do đồng dạng yếu, nên làm gì?
-6. Chuyên đề 24 có vai trò gì?
-7. Chuyên đề 25 có vai trò gì?
-8. Khi nào nên quay lại một chuyên đề đã học?
-
-**Tiêu chí đạt:** đúng ít nhất `7/8` câu và tự xây được một lộ trình học/ôn ngắn dựa trên trạng thái kiến thức hiện tại.
-
----
-
-## 🔄 10. Liên kết Roadmap
-
-- **← Trước:** không có; đây là điểm bắt đầu.
-- **→ Bắt đầu học:** [02 – Số và phép tính](../02-so-va-phep-tinh/index.md)
-- **→ Bản thiết kế đầy đủ:** [Blueprint 25 chuyên đề](../../roadmap/blueprint-25-chuyen-de.md)
-- **→ Điểm kết thúc:** [25 – Tổng hợp & chiến lược ôn thi vào 10](../25-tong-hop-on-thi-10/index.md)
-
-Xem toàn bộ hệ thống tại [Blueprint 25 chuyên đề](../../roadmap/blueprint-25-chuyen-de.md).
-
----
-
-## 🏁 11. Điều kiện hoàn thành
-
-Chuyên đề được xem là hoàn thành khi học sinh:
-
-- [ ] Kể được bốn mạch lớn của Roadmap.
-- [ ] Xác định được vị trí của một chuyên đề bất kỳ.
-- [ ] Biết ít nhất ba quan hệ tiên quyết quan trọng.
-- [ ] Biết cách quay lại chuyên đề gốc khi gặp lỗi.
-- [ ] Tự phân loại được trạng thái học của các chuyên đề.
-- [ ] Lập được một lộ trình học hoặc ôn tập ngắn.
-- [ ] Đạt ít nhất `7/8` câu tự kiểm tra.
+ [Luyện tập định hướng](bai-tap.md) · [Tự kiểm tra](tu-kiem-tra.md) · [Bắt đầu CĐ02](../02-so-va-phep-tinh/index.md).
