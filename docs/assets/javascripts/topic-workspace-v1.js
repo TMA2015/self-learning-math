@@ -523,7 +523,7 @@ const mountMicro=(host,card,questions,graph,application=false)=>{
   };
   // Rotate display order only in the single-item Golden application. Writer and
   // option evidence still receive the original canonical index.
-  const offset=application?(Number(q.id.slice(-3))%3+1):0;
+  const offset=application?Number(q.id.slice(-3))%q.options.length:0;
   const indices=q.options.map((_,i)=>(i+offset)%q.options.length);
   indices.forEach(i=>{
    const b=make(q.options[i],"topic-micro-option",()=>{
