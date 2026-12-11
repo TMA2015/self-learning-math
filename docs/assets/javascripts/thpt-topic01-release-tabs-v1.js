@@ -372,6 +372,10 @@ const bankChoiceLayout=group=>{
  document.fonts?.ready.then(schedule);
  schedule();
 };
+// Expose only the existing presentation policy to the exact lower Topic END pilot.
+if(/\/kien-thuc\/(10-ham-so-do-thi|19-duong-tron)\/tu-kiem-tra\/(?:index\.html)?$/.test(location.pathname)&&document.querySelector('[data-thcs-cd-golden-page$=":tu-kiem-tra"]')){
+ window.SLMTopicPilotAnswerLayout=bankChoiceLayout;
+}
 const bankChoices=(root,item,selected,onChange,disabled=false,sgkEnd=false)=>{
  // The existing SGK END shell uses its own answer and choice styling,
  // not the Golden Practice modal fieldset. The canonical input and scorer stay shared.
