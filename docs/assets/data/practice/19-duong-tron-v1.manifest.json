@@ -41,7 +41,8 @@
         "goc-noi-tiep",
         "nua-duong-tron",
         "day-va-tam",
-        "goc-cung"
+        "goc-cung",
+        "cung-va-day"
       ]
     },
     {
@@ -72,14 +73,25 @@
     },
     {
       "id": "kntt-core-bo-sung",
-      "label": "E. KNTT Core bổ sung lớp 9",
+      "label": "E. Độ dài cung và diện tích",
       "skills": [
-        "cung-va-day",
         "do-dai-cung",
         "dien-tich-quat-tron",
-        "dien-tich-vanh-khuyen",
+        "dien-tich-vanh-khuyen"
+      ]
+    },
+    {
+      "id": "vi-tri-tuong-doi",
+      "label": "F. Vị trí tương đối",
+      "skills": [
         "vi-tri-tuong-doi-duong-thang-duong-tron",
-        "vi-tri-tuong-doi-hai-duong-tron",
+        "vi-tri-tuong-doi-hai-duong-tron"
+      ]
+    },
+    {
+      "id": "duong-tron-tam-giac-da-giac",
+      "label": "G. Đường tròn trong tam giác và đa giác đều",
+      "skills": [
         "duong-tron-ngoai-tiep-tam-giac",
         "duong-tron-noi-tiep-tam-giac",
         "da-giac-deu"
