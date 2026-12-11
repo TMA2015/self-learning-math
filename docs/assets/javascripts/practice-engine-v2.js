@@ -428,7 +428,7 @@
       this.questions = bank.questions || [];
       if (levels) {
         const params = new URLSearchParams(location.search), focus = params.get("mode") === "remediation" && params.get("focus");
-        this.level = focus && !levels.core.some(q => questionSkills(q).includes(focus)) && levels.extension.some(q => questionSkills(q).includes(focus)) ? "extension" : "core";
+        this.level = (focus && Object.keys(levels).find(key => levels[key].some(q => questionSkills(q).includes(focus)))) || "core";
         this.questions = levels[this.level];
         root.dataset.thcsCdPracticeLevel = this.level;
       }
@@ -508,20 +508,23 @@
       this.tutorEl = this.root.querySelector(".practice-tutor");
 
       if (this.levels) {
-        const label=document.createElement("label");label.textContent="Mức độ luyện tập ";
-        const select=document.createElement("select");select.setAttribute("aria-label","Mức độ luyện tập");
-        for(const [key,title] of [["core","1. Kiến thức cốt lõi"],["extension","2. Bổ trợ và mở rộng"]]){
-          const option=document.createElement("option");option.value=key;option.textContent=title+" ("+this.levels[key].length+")";select.append(option);
+        const rail=document.createElement("div");rail.className="practice-toolbar-actions";rail.setAttribute("role","group");rail.setAttribute("aria-label","Mức độ luyện tập");
+        for(const [key,title] of Object.entries(TOPIC_PRACTICE_LEVELS)){
+          const count=this.levels[key].length;
+          const button=createButton(title+" ("+count+")",this.level===key?"practice-btn-primary":"practice-btn-secondary");
+          button.dataset.thcsCdLevelChoice=key;button.setAttribute("aria-pressed",String(this.level===key));
+          button.disabled=!count;if(!count)button.title="Chưa có bài phù hợp";
+          button.addEventListener("click",()=>{
+            if(this.geminiPending||this.level===key||!count)return;
+            this.level=key;this.root.dataset.thcsCdPracticeLevel=key;this.questions=this.levels[key];
+            this.bankSkills=[...new Set(this.questions.flatMap(questionSkills))];
+            this.skillGroups=buildSkillGroups(this.bank,this.bankSkills);this.skillOrder=this.skillGroups.flatMap(g=>g.skills);
+            this.renderShell();this.startNormalSession();
+            this.root.querySelector(`[data-thcs-cd-level-choice="${key}"]`)?.focus();
+          });
+          rail.append(button);
         }
-        select.value=this.level;
-        select.addEventListener("change",()=>{
-          if(this.geminiPending){select.value=this.level;return;}
-          this.level=select.value;this.root.dataset.thcsCdPracticeLevel=this.level;this.questions=this.levels[this.level];
-          this.bankSkills=[...new Set(this.questions.flatMap(questionSkills))];
-          this.skillGroups=buildSkillGroups(this.bank,this.bankSkills);this.skillOrder=this.skillGroups.flatMap(g=>g.skills);
-          this.renderShell();this.startNormalSession();
-        });
-        label.append(select);this.toolbarActionsEl.append(label);
+        this.root.querySelector(".practice-toolbar").before(rail);
       }
       const normalBtn = createButton("Bộ 10 câu mới", "practice-btn-secondary");
       normalBtn.addEventListener("click", () => this.startNewOnlySession());
@@ -663,7 +666,7 @@
       this.fullSolutionViewed = false;
       this.hintButton = null;
       this.progressEl.textContent = `Câu ${this.index + 1}/${this.session.length} · Đúng ${this.score}`;
-      this.metaEl.textContent = [question?.tags?.layer && question.tags.layer !== "KNTT-Core" ? question.tags.layer : null, this.difficultyLabel(question.difficulty), this.skillLabel(question)].filter(Boolean).join(" · ");
+      this.metaEl.textContent = [question?.tags?.layer && question.tags.layer !== "KNTT-Core" ? question.tags.layer : null, this.levels ? TOPIC_PRACTICE_LEVELS[this.level] : this.difficultyLabel(question.difficulty), this.skillLabel(question)].filter(Boolean).join(" · ");
       this.questionEl.textContent = question.question;
       this.renderDiagram(question);
       this.optionsEl.innerHTML = "";
@@ -1627,6 +1630,23 @@
     }
   }
 
+  const TOPIC_PRACTICE_LEVELS={core:"1. Cơ bản (Core)",apply:"2. Vận dụng",combine:"3. Phối hợp",advanced:"4. Nâng cao"};
+  const resolveTopicPracticeLevels=(bank,workspace)=>{
+    const placements=bank.practice_levels,keys=Object.keys(TOPIC_PRACTICE_LEVELS);
+    if(!placements||Object.keys(placements).length!==keys.length||keys.some(k=>!Array.isArray(placements[k])))throw Error("THCS_CD_LEVEL_METADATA");
+    const byId=new Map(bank.questions.map(q=>[q.id,q])),used=new Set(),levels={};
+    const coreSkills=new Set(workspace.cards.filter(c=>c.layer==="KNTT-Core").flatMap(c=>c.skills));
+    for(const key of keys){
+      levels[key]=placements[key].map(id=>{
+        const q=byId.get(id);if(!q||used.has(id))throw Error("THCS_CD_LEVEL_ID "+id);
+        if(key==="core"&&(!questionSkills(q).length||!questionSkills(q).every(s=>coreSkills.has(s))))throw Error("THCS_CD_CORE_SCOPE "+id);
+        used.add(id);return q;
+      });
+    }
+    if(!levels.core.length||used.size!==bank.questions.length)throw Error("THCS_CD_LEVEL_COVERAGE");
+    return levels;
+  };
+
   const init = async () => {
     const roots = [...document.querySelectorAll("[data-practice-bank-v2]")];
     for (const root of roots) {
@@ -1642,11 +1662,7 @@
           if(!slug||profile!==`topic${slug.slice(0,2)}-learning-workspace.json`||bank.topic?.id!==slug)throw Error("THCS_CD_LEVEL_ROUTE");
           const workspace=await fetchJson(`${siteRootFromPath()}/assets/data/curriculum/${profile}`);
           if(workspace.topic!==slug||!Array.isArray(workspace.cards))throw Error("THCS_CD_LEVEL_SOURCE");
-          const coreSkills=new Set(workspace.cards.filter(c=>c.layer==="KNTT-Core").flatMap(c=>c.skills));
-          const core=bank.questions.filter(q=>questionSkills(q).length&&questionSkills(q).every(s=>coreSkills.has(s)));
-          const ids=new Set(core.map(q=>q.id));const extension=bank.questions.filter(q=>!ids.has(q.id));
-          if(!core.length||!extension.length||extension.some(q=>q.tags?.layer==="KNTT-Core"))throw Error("THCS_CD_LEVEL_COVERAGE");
-          levels={core,extension};
+          levels=resolveTopicPracticeLevels(bank,workspace);
         }
         new PracticeEngineV2(root, bank, levels);
       } catch (error) {
