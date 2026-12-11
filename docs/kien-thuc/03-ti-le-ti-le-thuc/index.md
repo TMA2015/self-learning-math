@@ -4,8 +4,6 @@
 <span id="2-muc-tieu-can-at"></span>
 <span id="3-kien-thuc-cot-loi"></span>
 <span id="4-kien-thuc-lien-quan"></span>
-<span id="5-cac-dang-bai-can-nam-vung"></span>
-<span id="6-dang-bai-thi-vao-lop-10"></span>
 <span id="7-loi-sai-thuong-gap"></span>
 
 Khi mua nhiều gạo hơn, số tiền thay đổi thế nào? Khi nhiều người cùng làm một công việc, thời gian có nhất thiết giảm theo cùng tỉ lệ không? Tỉ số giúp so sánh; tỉ lệ thức và đại lượng tỉ lệ giúp tìm giá trị chưa biết trong các tình huống ấy.
@@ -119,6 +117,9 @@ Không được đổi \(2x+3y=26\) thành \(x+y=26\). Đây là cách vận d�
 <span id="dang-4-ai-luong-ti-le-thuan"></span>
 <span id="dang-8-nhan-dang-tu-bang-so-lieu"></span>
 <span id="dang-9-tim-cong-thuc-lien-he"></span>
+
+**Tìm công thức từ dữ kiện.** Nếu \(y\) tỉ lệ thuận với \(x\) và \(y=15\) khi \(x=3\), thì \(k=15:3=5\), nên \(y=5x\).
+
 <span id="trong-tam-2-ham-so"></span>
 
 > **ĐỊNH NGHĨA — Đại lượng tỉ lệ thuận**
@@ -199,3 +200,51 @@ Hai đại lượng cùng tăng chưa chắc tỉ lệ thuận; một tăng mộ
 <span id="11-ieu-kien-hoan-thanh"></span>
 
 [Luyện tập](bai-tap.md) · [Tự kiểm tra](tu-kiem-tra.md). Tư duy tỉ lệ còn dùng trong [CĐ10 – Hàm số](../10-ham-so-do-thi/index.md), [CĐ17 – Đồng dạng](../17-thales-dong-dang/index.md) và [CĐ24 – Mô hình hóa](../24-bai-toan-thuc-te/index.md).
+
+## Các dạng bài cần nắm vững { #5-cac-dang-bai-can-nam-vung }
+
+Chọn tên dạng để xem cách giải và ví dụ trong mảng kiến thức tương ứng.
+
+| Dạng bài | Cách nhận dạng và giải |
+|---|---|
+| [Dạng 1 – Lập và kiểm tra tỉ lệ thức](#dang-1-lap-va-kiem-tra-ti-le-thuc) | Kiểm tra điều kiện mẫu và tích chéo. |
+| [Dạng 2 – Tìm số chưa biết](#dang-2-tim-so-chua-biet) | Lập đẳng thức tích, tìm ẩn rồi kiểm điều kiện. |
+| [Dạng 3 – Chia một số theo tỉ lệ](#dang-3-chia-mot-so-theo-ti-le) | Đặt các phần là bội của cùng một số, dùng tổng hoặc điều kiện đã cho. |
+| [Dạng 4 – Đại lượng tỉ lệ thuận](#dang-4-ai-luong-ti-le-thuan) | Tìm hệ số không đổi y/x khi x khác 0. |
+| [Dạng 5 – Đại lượng tỉ lệ nghịch](#dang-5-ai-luong-ti-le-nghich) | Kiểm điều kiện khối lượng cố định, năng suất như nhau; dùng tích xy không đổi. |
+| [Dạng 6 – Bài toán phần trăm](#dang-6-bai-toan-phan-tram) | So sánh với đúng số gốc, nhân 100%. |
+| [Dạng 7 – Tỉ lệ bản đồ](#dang-7-ti-le-ban-o) | Đổi về cùng đơn vị rồi dùng tỉ lệ bản đồ. |
+| [Dạng 8 – Nhận dạng từ bảng số liệu](#dang-8-nhan-dang-tu-bang-so-lieu) | Tính tỉ số hoặc tích tương ứng để nhận dạng mô hình. |
+| [Dạng 9 – Tìm công thức liên hệ](#dang-9-tim-cong-thuc-lien-he) | Từ một cặp giá trị xác định hệ số và viết công thức. |
+| [Dạng 10 – Bài toán nhiều bước](#dang-10-bai-toan-nhieu-buoc) | Chọn mô hình, chia bước và kiểm kết quả theo ngữ cảnh. |
+
+## 6. Dạng bài thi vào lớp 10 { #6-dang-bai-thi-vao-lop-10 }
+
+### Trọng tâm 1 – Bài toán thực tế ⭐⭐⭐⭐⭐
+
+Tư duy tỉ lệ là công cụ thường dùng trong các bài:
+
+- chuyển động;
+- năng suất;
+- phần trăm;
+- pha trộn;
+- tăng giảm;
+- chi phí và sản lượng.
+
+### Trọng tâm 2 – Hàm số ⭐⭐⭐⭐⭐
+
+Tỉ lệ thuận là nền trực tiếp của hàm số dạng:
+
+```text
+y = ax
+```
+
+và giúp học sinh chuyển từ bảng số liệu sang công thức.
+
+### Trọng tâm 3 – Hình học đồng dạng ⭐⭐⭐⭐
+
+Các bài tam giác đồng dạng và Thales sử dụng tỉ số các đoạn thẳng liên tục.
+
+### Trọng tâm 4 – Mô hình hóa ⭐⭐⭐⭐
+
+Nhiều bài không cho sẵn công thức; học sinh phải nhận ra quan hệ tỉ lệ từ ngữ cảnh.
