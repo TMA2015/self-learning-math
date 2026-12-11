@@ -7,7 +7,7 @@
     "title": "Hàm số và đồ thị"
   },
   "session_size": 10,
-  "question_count": 120,
+  "question_count": 126,
   "skill_labels": {
     "khai-niem-ham-so": "Khái niệm hàm số",
     "tinh-gia-tri-ham": "Tính giá trị hàm số",
@@ -72,7 +72,8 @@
     "10-ham-so-do-thi-v1-01.json",
     "10-ham-so-do-thi-v1-02.json",
     "10-ham-so-do-thi-v1-03.json",
-    "10-ham-so-do-thi-v1-04.json"
+    "10-ham-so-do-thi-v1-04.json",
+    "10-ham-so-do-thi-v1-05.json"
   ],
   "practice_levels": {
     "core": [
@@ -199,8 +200,15 @@
       "FUN10V1_107",
       "FUN10V1_108",
       "FUN10V1_109",
-      "FUN10V1_110"
+      "FUN10V1_110",
+      "FUN10V1_121",
+      "FUN10V1_122"
     ],
-    "advanced": []
+    "advanced": [
+      "FUN10V1_123",
+      "FUN10V1_124",
+      "FUN10V1_125",
+      "FUN10V1_126"
+    ]
   }
 }
