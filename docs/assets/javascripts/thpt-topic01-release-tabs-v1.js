@@ -160,6 +160,33 @@ const init=()=>{
  if(pilot){
   // Same Golden controller and classes; no THPT bank, model, scoring or storage.
   knowledgeStyle(root,true);
+  // Reuse the approved R3 3+1 shell rather than the old flat callout.
+  // Titles are display-only names of the existing mathematical statements.
+  const pilotTitles=start.dataset.thcsCdGoldenStart==="10"?{
+   "1-1":["Hàm số"],"1-2":["Đồ thị của hàm số"],"2-1":["Hàm số bậc nhất"],"2-2":["Vẽ đồ thị hàm số bậc nhất"],"4-1":["Hàm số y = ax²","Đỉnh, trục đối xứng và hướng mở"]
+  }:{
+   "1-1":["Đường tròn"],"2-2":["Tiếp tuyến và bán kính"],"3-1":["Độ dài cung và diện tích hình quạt","Diện tích vành khuyên"],"4-1":["Góc nội tiếp"],"5-2":["Hai góc đối của tứ giác nội tiếp"],"7-2":["Hai dây cắt nhau","Tiếp tuyến và cát tuyến"]
+  };
+  for(const panel of root.querySelectorAll(".thpt-r4-knowledge-content-panel")){
+   const key=panel.id.replace("topic01-content-",""),titles=pilotTitles[key]||[];
+   const boxes=[...panel.querySelectorAll("[data-topic01-callout]")];
+   if(boxes.length!==titles.length)throw Error("THCS_CD_R3_BOX_COUNT "+key);
+   for(const [i,box] of boxes.entries()){
+    const label=box.querySelector(":scope > p:first-child > strong:first-child,:scope > strong:first-child");
+    const source=label?.textContent.trim(),role=source&&r3Kinds[source.toLocaleLowerCase("vi")];
+    if(!role||label.children.length)throw Error("THCS_CD_R3_BOX_LABEL "+key);
+    label.textContent=titles[i];r3KnowledgeShell(box,role[0],role[1],label,source);
+   }
+   // Two existing plain notes, not additional instructional content.
+   for(const quote of panel.querySelectorAll("blockquote")){
+    const label=quote.querySelector(":scope > p:first-child > strong:first-child");
+    if(key==="4-1"&&start.dataset.thcsCdGoldenStart==="10"&&label?.textContent.trim()==="Phạm vi:"){
+     label.remove();r3KnowledgeShell(quote,"recap","Lưu ý",el("strong","","Phạm vi áp dụng"),"Phạm vi:");
+    }else if(key==="3-1"&&start.dataset.thcsCdGoldenStart==="19"&&!label&&quote.textContent.trim().startsWith("Cả độ dài cung và diện tích hình quạt")){
+     r3KnowledgeShell(quote,"recap","Kiến thức cần nhớ",el("strong","","Độ dài cung và diện tích hình quạt"),"Ghi nhớ");
+    }
+   }
+  }
   for(const rail of root.querySelectorAll(".thpt-r4-knowledge-tabs")){
    if(rail.children.length>1){rail.dataset.slmR3TabRail=rail.classList.contains("thpt-r4-knowledge-subtabs")?"secondary":"primary";r3RailColors(rail);}
   }
