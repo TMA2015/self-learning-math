@@ -47,6 +47,16 @@
       const part=m[2]?.replace("/", "");
       if ((!part && host.querySelector(`[data-thcs-cd-golden-start="${m[1].slice(0,2)}"]`)) ||
           (["bai-tap","tu-kiem-tra"].includes(part) && host.querySelector(`[data-thcs-cd-golden-page="${m[1].slice(0,2)}:${part}"]`))) {
+        // Match the approved compact R3 exercise heading; keep the source
+        // heading ID/URL and the Knowledge heading untouched.
+        if(["bai-tap","tu-kiem-tra"].includes(part)){
+          const heading=host.querySelector(":scope > h1");
+          if(heading){
+            heading.title=heading.textContent;
+            heading.textContent=(part==="bai-tap"?"Luyện tập":"Tự kiểm tra")+" · CĐ"+m[1].slice(0,2);
+            heading.dataset.slmR3ExerciseTitle="1";
+          }
+        }
         // Three learner-facing pages; keep old Core route for deep links.
         const corePath=location.pathname.split("/kien-thuc/")[0]+"/kien-thuc/"+m[1]+"/core/";
         for(const link of document.querySelectorAll(".md-sidebar--primary a[href]")){
