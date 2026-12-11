@@ -81,7 +81,7 @@ jobs:
           python-version: '3.12'
       - name: Build exact product and exercise pilot in isolation
         env:
-          PRODUCT_SHA: 803e6141d8284f8b55598cb32d883daf3e3280ac
+          PRODUCT_SHA: b4386bb18fe48ad5074d546081ec509458b027ae
         run: |
           set -euo pipefail
           test "$GITHUB_EVENT_NAME" = push
@@ -112,60 +112,50 @@ jobs:
           const assert=require("node:assert/strict"),fs=require("node:fs"),path=require("node:path");
           const pw=require("playwright"),base="http://127.0.0.1:8765/",out=process.env.RUNNER_TEMP+"/topic-pilot-screens";
           fs.mkdirSync(out,{recursive:true});
-          const specs={"10-ham-so-do-thi":{definition:4,rule:2,recap:1},"19-duong-tron":{definition:1,rule:3,formula:4,recap:1}};
           async function check(engine,width){
            const browser=await pw[engine].launch({headless:true}),ctx=await browser.newContext({viewport:{width,height:900},serviceWorkers:"block"});
            await ctx.route("**/*",r=>{const u=new URL(r.request().url());if(u.origin===new URL(base).origin)return r.continue();if(u.origin==="https://cdn.jsdelivr.net"&&u.pathname.startsWith("/npm/mathjax@3/es5/")){const root=path.resolve("node_modules/mathjax/es5"),f=path.resolve(root,u.pathname.split("/es5/")[1]);if(f.startsWith(root+path.sep)&&fs.existsSync(f)&&fs.statSync(f).isFile())return r.fulfill({path:f})}return r.abort()});
            const page=await ctx.newPage(),errors=[];page.on("pageerror",e=>errors.push(e.message));
            const go=async route=>assert((await page.goto(base+route,{waitUntil:"load"}))?.ok(),route);
-           const styles=(loc,props)=>loc.evaluate((e,p)=>Object.fromEntries(p.map(k=>[k,getComputedStyle(e)[k]])),props);
            const overflow=async()=>assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),"overflow "+page.url());
-           const navProps=["display","flexWrap","gap"],buttonProps=["minHeight","borderRadius","fontSize","fontWeight","paddingTop","paddingRight","alignItems","justifyContent","backgroundColor","color"];
-           const headProps=["minHeight","display","fontSize","backgroundColor"],boxProps=["borderRadius","paddingTop","borderLeftWidth","backgroundColor"],bodyProps=["paddingTop","paddingRight","backgroundColor"];
+           const styles=loc=>loc.evaluate(e=>{const s=getComputedStyle(e);return [s.minHeight,s.borderRadius,s.fontSize,s.fontWeight,s.paddingTop,s.paddingRight,s.backgroundColor,s.color]});
            try{
-           await go("thpt-preview/chuyen-de/cd01/kien-thuc/");
-           const refNav=page.locator(".topic01-release-nav nav.thpt-sgk-lesson-nav").first();
-           await refNav.waitFor({state:"visible"});
-           await page.locator("[data-slm-r3-knowledge='definition']:visible").first().waitFor();
-           const refBox=page.locator("[data-slm-r3-knowledge='definition']:visible").first();
-           const reference={nav:await styles(refNav,navProps),button:await styles(refNav.locator("a").first(),buttonProps),box:await styles(refBox,boxProps),head:await styles(refBox.locator(".slm-r3-box-head"),headProps),body:await styles(refBox.locator(".slm-r3-box-body"),bodyProps)};
-           assert.equal(reference.button.minHeight,"42px");assert.equal(reference.button.fontSize,width<=760?"13px":"14px");
-           for(const [slug,expected] of Object.entries(specs)){
-            await go("kien-thuc/"+slug+"/");
+           for(const [slug,expected] of [["10-ham-so-do-thi",120],["19-duong-tron",147]]){
+            const route="kien-thuc/"+slug+"/";await go(route);
             await page.locator("[data-thcs-cd-golden-start][data-r3-ready='1']").waitFor({state:"attached"});
-            await page.locator("[data-thcs-cd-applications='ready']").waitFor({state:"attached"});
-            const root=page.locator("article.md-typeset"),nav=root.locator(".topic01-release-nav nav[aria-label='Điều hướng chuyên đề']");
-            assert.equal(await nav.locator("a").count(),4);assert.deepEqual(await styles(nav,navProps),reference.nav);
-            for(const a of await nav.locator("a").all()){assert.deepEqual(await styles(a,buttonProps),reference.button);assert((await ctx.request.get(await a.evaluate(e=>e.href))).ok())}
-            if(width===1440){const ys=await nav.locator("a").evaluateAll(es=>es.map(e=>Math.round(e.getBoundingClientRect().top)));assert.equal(new Set(ys).size,1,"four buttons in one row")}
-            assert.equal(await root.locator("[data-a25-topic-related]").count(),0);
-            assert(!(await root.innerText()).includes("Tự kiểm tra mức độ sẵn sàng · Chuyên đề trước"));
-            const boxes=root.locator("[data-slm-r3-knowledge]");assert.deepEqual(errors,[],"pilot runtime");assert.equal(await boxes.count(),Object.values(expected).reduce((a,b)=>a+b,0),slug+" card count");
-            for(const [kind,n] of Object.entries(expected))assert.equal(await root.locator('[data-slm-r3-knowledge="'+kind+'"]').count(),n);
-            for(const [i,box] of (await boxes.all()).entries()){
-             const ids=await box.evaluate(e=>[e.closest("[data-topic01-module-panel]")?.id,e.closest(".thpt-r4-knowledge-content-panel")?.id]);
-             for(const id of ids.filter(Boolean))await page.locator('button[aria-controls="'+id+'"]').click();
-             const head=box.locator(":scope > .slm-r3-box-head"),body=box.locator(":scope > .slm-r3-box-body");
-             assert(await head.isVisible());assert(await body.isVisible());assert((await head.locator(".slm-r3-box-title").innerText()).trim());assert((await head.locator(".slm-r3-box-type").innerText()).trim());
-             assert.deepEqual(await styles(box,boxProps),reference.box);assert.deepEqual(await styles(head,headProps),reference.head);
-             const kind=await box.getAttribute("data-slm-r3-knowledge"),fill={definition:"rgb(229, 243, 237)",rule:"rgb(232, 239, 251)",recap:"rgb(252, 243, 220)",formula:"rgb(255, 255, 255)"}[kind];
-             const b=await styles(body,bodyProps);assert.deepEqual(b,{...reference.body,backgroundColor:fill});
+            const reference=await styles(page.locator(".topic01-release-nav nav a").first());
+            for(const part of ["bai-tap","tu-kiem-tra"]){
+             await go(route+part+"/");
+             const nav=page.locator('[data-thcs-cd-golden-page="'+slug.slice(0,2)+':'+part+'"] nav');
+             assert.equal(await nav.locator("a").count(),4);assert.equal(await page.locator(".lesson-switcher").count(),0);
+             for(const a of await nav.locator("a").all()){assert.deepEqual(await styles(a),reference);assert((await ctx.request.get(await a.evaluate(e=>e.href))).ok())}
+             if(width===1440){const ys=await nav.locator("a").evaluateAll(es=>es.map(e=>Math.round(e.getBoundingClientRect().top)));assert.equal(new Set(ys).size,1)}
+             if(part==="bai-tap"){
+              const p=page.locator("[data-practice-bank-v2]");await p.locator(".practice-option").first().waitFor();
+              assert.equal(Number(await p.getAttribute("data-practice-question-count")),expected);
+              await page.evaluate(()=>scrollTo(0,0));await page.screenshot({path:out+"/"+slug+"-practice-"+engine+"-"+width+".png"});
+             }else{
+              const r=page.locator("[data-readiness-check-v1]");await r.locator(".readiness-option input").first().waitFor();
+              const data=JSON.parse(fs.readFileSync("docs/assets/data/assessment/"+slug+"-core-v1.json","utf8"));
+              const before=await page.evaluate(id=>JSON.parse(localStorage.getItem("toan-thcs-assessment-v1")||"{}").assessments?.[id]?.attempts?.length||0,data.assessment_id);
+              for(const [i,q] of data.items.entries()){
+               await r.locator('input[value="'+q.answer+'"]').check();
+               assert(!(await r.locator(".readiness-result").isVisible()));assert.equal(await r.locator(".readiness-review-item").count(),0);
+               if(i<data.items.length-1)await r.getByRole("button",{name:"Câu tiếp →",exact:true}).click();
+              }
+              assert.equal(await page.locator("[data-floating-ai]").count(),0);
+              assert.equal(await page.evaluate(id=>JSON.parse(localStorage.getItem("toan-thcs-assessment-v1")||"{}").assessments?.[id]?.attempts?.length||0,data.assessment_id),before);
+              await page.evaluate(()=>scrollTo(0,0));await page.screenshot({path:out+"/"+slug+"-selfcheck-"+engine+"-"+width+".png"});
+              await r.getByRole("button",{name:"Nộp bài",exact:true}).click();
+              await r.locator(".readiness-score").waitFor();assert((await r.locator(".readiness-score").innerText()).includes("100%"));
+              assert.equal(await r.locator(".readiness-review-item").count(),data.items.length);
+              assert.equal(await page.evaluate(id=>JSON.parse(localStorage.getItem("toan-thcs-assessment-v1")||"{}").assessments[id].attempts.length,data.assessment_id),before+1);
+              assert.equal(await page.locator("[data-floating-ai]").count(),0);
+             }
              await overflow();
-             if(engine==="chromium"&&width===1440)await box.screenshot({path:out+"/"+slug+"-box-"+String(i+1).padStart(2,"0")+".png"});
             }
-            assert.equal(await root.locator("[data-topic01-callout]:not([data-slm-r3-knowledge])").count(),0);
-            await root.locator("[data-topic01-module-tab]").first().click();
-            await root.locator("[data-topic01-module-panel]:visible [data-topic01-subtab]").first().click();
-            await page.waitForFunction(()=>!!document.querySelector(".thpt-r4-knowledge-content-panel:not([hidden]) mjx-container"));
-            await page.evaluate(()=>scrollTo(0,0));await page.screenshot({path:out+"/"+slug+"-"+engine+"-"+width+".png"});
-            // Exercise actual component slate selectors without modifying user preferences.
-            await page.evaluate(()=>document.body.setAttribute("data-md-color-scheme","slate"));
-            const def=root.locator("[data-slm-r3-knowledge='definition']:visible").first();
-            assert.equal((await styles(def.locator(".slm-r3-box-body"),["backgroundColor"])).backgroundColor,"rgb(32, 59, 50)");
-            assert.equal((await styles(nav.locator("a").first(),["backgroundColor"])).backgroundColor,"rgb(28, 41, 56)");
-            if(engine==="chromium"&&width===1440)await page.screenshot({path:out+"/"+slug+"-slate.png"});
            }
-           assert.deepEqual(errors,[]);console.log("PILOT R3 COMPONENT PARITY PASS",engine,width);
+           assert.deepEqual(errors,[]);console.log("PILOT THREE-PAGE NAV AND READINESS PASS",engine,width);
            }finally{await ctx.close();await browser.close()}
           }
           (async()=>{for(const engine of ["chromium","webkit"])for(const width of [390,820,1440])await check(engine,width)})().catch(e=>{console.error(e);process.exitCode=1});
