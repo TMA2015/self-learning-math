@@ -79,6 +79,14 @@ applyR3(path.join(main,"luyen-tap"),true,p=>/^luyen-tap\/(?:index\.html|tu-luan\
 applyR3(path.join(main,"huong-dan"),true);
 applyR3(path.join(main,"ai"),true);
 applyR3(path.join(main,"roadmap"),true,p=>p==="roadmap/index.html");
+ // The Owner-approved Topic pilot must receive the actual R3 shell, not
+ // just legacy practice styling plus a pager class. Leave Knowledge and
+ // every other Topic route untouched.
+ if(process.env.SLM_THCS_CD_GOLDEN_PILOT==="1"){
+  const pilot=/^kien-thuc\/(?:10-ham-so-do-thi|19-duong-tron)\/(?:bai-tap|tu-kiem-tra)\/index\.html$/;
+  applyR3(path.join(main,"kien-thuc"),true,p=>pilot.test(p));
+ }
+
 console.log("R3 native THCS presentation: "+r3LowerPages+" pages");
 console.log("PASS R3 first paint: "+r3Pages+" native THPT pages; "+r3Standalone+" standalone HTML pages unchanged; versioned JS/CSS "+r3Versions.join(" "));
 // End R3 first paint.
@@ -527,8 +535,10 @@ for(const g of lowerLibraryProjection.groups.filter(g=>g.kind==="Chuyên đề"&
  assert.equal([...html.matchAll(rendererRx)].length,1,"Missing Written renderer "+route);
  html=html.replace(rendererRx,(_,prefix)=>prefix+'?v='+version(renderer)+'"');
  // No R3 shell takeover of existing CĐ practice engine or assessment.
- html=html.replace("</head>",()=>'<link rel="stylesheet" href="'+rel+'/'+style+'?v='+version(style)+'"></head>');
- html=html.replace("</body>",()=>'<script type="application/json" id="slm-r3-lower-topic-projection">'+JSON.stringify({topic:g.number,items}).replace(/</g,"\\u003c")+'</script><script defer src="'+rel+'/'+script+'?v='+version(script)+'"></script></body>');
+ const pilotShell=html.includes('data-slm-r3-shell="1"');
+ if(!pilotShell)html=html.replace("</head>",()=>'<link rel="stylesheet" href="'+rel+'/'+style+'?v='+version(style)+'"></head>');
+ const catalog=pilotShell?"":'<script defer src="'+rel+'/'+script+'?v='+version(script)+'"></script>';
+ html=html.replace("</body>",()=>'<script type="application/json" id="slm-r3-lower-topic-projection">'+JSON.stringify({topic:g.number,items}).replace(/</g,"\\u003c")+'</script>'+catalog+'</body>');
  fs.writeFileSync(p,html,"utf8");
 }
 console.log("PASS THCS library metadata: 39 chapters, 25 topics, 294 unique source records, 528 navigation placements, 44 models; source/version/digest/rubric/asset/route verified");
