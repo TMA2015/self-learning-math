@@ -376,6 +376,28 @@ def on_page_markdown(markdown, page, config, files):
         "kien-thuc/10-ham-so-do-thi/index.md": ("10", "09-he-phuong-trinh", "11-can-thuc"),
         "kien-thuc/19-duong-tron/index.md": ("19", "18-he-thuc-luong", "20-hinh-hoc-tong-hop"),
     }
+    # Same approved four-button navigation for all three learner pages.
+    # Retain the original Practice/Readiness body, engine marker and legacy IDs.
+    route = re.fullmatch(r"(kien-thuc/[^/]+)/(bai-tap|tu-kiem-tra)\.md", src_path)
+    if os.environ.get("SLM_THCS_CD_GOLDEN_PILOT") == "1" and route:
+        profile = pilot_topics.get(route[1] + "/index.md")
+        if profile:
+            topic, previous, following = profile
+            part = route[2]
+            links = ('<a href="../">Kiến thức</a>' +
+                     ('<a href="../tu-kiem-tra/">Tự kiểm tra</a>' if part == "bai-tap"
+                      else '<a href="../bai-tap/">Luyện tập</a>'))
+            nav = (
+                f'<div class="topic01-release-nav" data-thcs-cd-golden-page="{topic}:{part}">'
+                '<nav class="thpt-sgk-lesson-nav" aria-label="Điều hướng chuyên đề">'
+                f'<a href="../../{previous}/">← Chuyên đề trước</a>'
+                f'<a href="../../{following}/">Chuyên đề sau →</a>'
+                + links + '</nav></div>'
+            )
+            view, count = re.subn(r"(?m)^# [^\n]+$", lambda m: m[0] + "\n\n" + nav, markdown)
+            if count != 1:
+                raise RuntimeError("THCS CĐ Golden page title boundary: " + src_path)
+            return view
     if os.environ.get("SLM_THCS_CD_GOLDEN_PILOT") == "1" and src_path in pilot_topics:
         topic, previous, following = pilot_topics[src_path]
         start = "\n## 1. "
