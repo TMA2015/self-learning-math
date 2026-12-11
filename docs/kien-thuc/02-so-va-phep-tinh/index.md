@@ -1,724 +1,285 @@
-# Chuyên đề 02 – Số và phép tính
+# Chuyên đề 02 – Số và phép tính { #chuyen-e-02-so-va-phep-tinh }
 
+<span id="core-journey"></span>
+<span id="1-ban-o-kien-thuc"></span>
+<span id="2-muc-tieu-can-at"></span>
+<span id="3-kien-thuc-cot-loi"></span>
+<span id="4-kien-thuc-lien-quan"></span>
+<span id="5-cac-dang-bai-can-nam-vung"></span>
+<span id="6-dang-bai-thi-vao-lop-10"></span>
+<span id="7-loi-sai-thuong-gap"></span>
 
-> **Trạng thái:** Đã kiểm định nội dung học thuật; cấu trúc Roadmap chuẩn 11 mục.
+Từ việc đếm đồ vật đến tính tiền, đo nhiệt độ hay đọc số liệu, ta luôn cần chọn đúng loại số và phép tính. Chuyên đề đi từ số tự nhiên lớp 6 đến số hữu tỉ và số thực lớp 7; đây cũng là nền tảng của đại số. Em có thể chọn trực tiếp mảng cần ôn.
+
+## 1. Tập hợp và số tự nhiên
+
+### 1.1. Ghi số và so sánh số tự nhiên
+
+<span id="31-cac-tap-hop-so"></span>
+
+Tập hợp số tự nhiên \(\mathbb N=\{0;1;2;3;\ldots\}\) dùng để đếm và sắp thứ tự. Có thể mô tả tập hợp bằng cách liệt kê phần tử hoặc nêu tính chất đặc trưng. Ví dụ, tập hợp các số tự nhiên nhỏ hơn 4 là \(A=\{0;1;2;3\}\). Ta viết \(2\in A\), \(4\notin A\).
+
+Trong hệ thập phân, giá trị của một chữ số phụ thuộc vào hàng của nó. Số 35 407 có chữ số 5 ở hàng nghìn nên chữ số này có giá trị 5 000. Trên tia số, số bên trái nhỏ hơn số bên phải. Khi so sánh hai số tự nhiên, số có nhiều chữ số hơn lớn hơn; nếu cùng số chữ số, so sánh lần lượt từ hàng cao nhất.
+
+**Ví dụ.** So sánh 58 203 và 58 230. Hai số bằng nhau ở các hàng chục nghìn, nghìn và trăm; tại hàng chục, \(0<3\), nên \(58\,203<58\,230\).
+
+<div data-thcs-cd-application="NUM02MICRO_001">Vận dụng chưa tải.</div>
+
+### 1.2. Phép tính, lũy thừa và thứ tự thực hiện
+
+<span id="34-thu-tu-thuc-hien-phep-tinh"></span>
+<span id="35-luy-thua"></span>
+<span id="dang-1-thuc-hien-phep-tinh"></span>
+<span id="dang-2-tinh-nhanh-tinh-hop-li"></span>
+<span id="trong-tam-1-tinh-chinh-xac-bieu-thuc"></span>
+<span id="loi-1-sai-thu-tu-phep-tinh"></span>
+<span id="loi-5-nham-22-voi-22"></span>
+
+Trong tập số tự nhiên, cộng và nhân luôn cho số tự nhiên. Phép trừ \(a-b\) cần \(a\ge b\). Khi chia \(a\) cho \(b\ne0\), ta có \(a=bq+r\), với \(q,r\) là số tự nhiên và \(0\le r<b\); nếu \(r=0\) thì chia hết.
+
+> **TÍNH CHẤT**
 >
-> **Lớp trọng tâm:** 6–9
-> **Mạch kiến thức:** Số
-> **Mức ưu tiên:** ⭐⭐⭐⭐⭐
+> Cộng và nhân có tính giao hoán, kết hợp; phép nhân phân phối đối với phép cộng: \(a(b+c)=ab+ac\). Không đổi chỗ tùy ý trong phép trừ hoặc phép chia.
 
-> **Vai trò trong Roadmap:** nền tảng số học xuyên suốt THCS, làm cơ sở cho tỉ lệ, biểu thức đại số, căn thức, xác suất và các bài toán thực tế.
+**Ví dụ.** \(37\cdot25+63\cdot25=(37+63)\cdot25=2500\).
+
+Lũy thừa \(a^n\) với \(n\) nguyên dương là tích của \(n\) thừa số bằng \(a\). Với số mũ tự nhiên và các biểu thức xác định:
+
+> **CÔNG THỨC**
 >
+> \(a^m a^n=a^{m+n}\), \((a^m)^n=a^{mn}\), \((ab)^n=a^nb^n\).
+>
+> Nếu \(a\ne0\), \(m\ge n\), thì \(a^m:a^n=a^{m-n}\); \(a^0=1\).
 
-!!! info "Học từ lớp 6"
-    Em nên bắt đầu bằng [**5 chặng học tương tác**](core/index.md) trên trang Core riêng, theo SGK KNTT lớp 6 (Bài 1–17, 23–31). Phần kiến thức trong bài dài này còn có nội dung lớp 7 và các liên hệ học sau: em chỉ cần học đúng phần phù hợp với lớp của mình. Nếu muốn học trước, hãy hỏi AI Tutor về kiến thức nền cần thiết.
+Khi tính biểu thức, thực hiện trong ngoặc trước, sau đó lũy thừa, nhân và chia, cuối cùng cộng và trừ. Các phép cùng mức thực hiện từ trái sang phải.
 
----
+**Ví dụ.** \(24-3\cdot2^2+18:3=24-12+6=18\).
 
-<a id="core-journey"></a>
+**Lỗi thường gặp.** \(8+2\cdot3=14\), không phải 30. \((-2)^4=16\), còn \(-2^4=-16\), vì dấu trừ ở ngoài lũy thừa.
 
-## 🧭 1. Bản đồ kiến thức
+<div data-thcs-cd-application="NUM02MICRO_002">Vận dụng chưa tải.</div>
 
-### Infographic 1 – Tổng quan chuyên đề
+## 2. Chia hết
 
-![Infographic tổng quan Chuyên đề 02 – Số và phép tính](../../assets/infographics/02/02-01-tong-quan.svg)
+### 2.1. Quan hệ chia hết và dấu hiệu
 
-> Dùng infographic này để nhìn nhanh **chuyên đề học gì, nằm ở đâu trong Roadmap, kiến thức nào cần nhớ nhất và lỗi nào cần tránh**.
+<span id="36-dau-hieu-chia-het-co-ban"></span>
+<span id="dang-3-bai-toan-chia-het"></span>
+<span id="trong-tam-4-chia-het-so-nguyen"></span>
 
-```text
-SỐ VÀ PHÉP TÍNH
-│
-├── 1. Các tập hợp số
-│   ├── Số tự nhiên
-│   ├── Số nguyên
-│   ├── Số hữu tỉ
-│   └── Số thực
-│
-├── 2. Phép tính
-│   ├── Cộng – trừ
-│   ├── Nhân – chia
-│   ├── Lũy thừa
-│   └── Thứ tự thực hiện phép tính
-│
-├── 3. Chia hết
-│   ├── Dấu hiệu chia hết
-│   ├── Số nguyên tố – hợp số
-│   ├── ƯCLN
-│   └── BCNN
-│
-├── 4. Phân số – số hữu tỉ
-│   ├── Rút gọn
-│   ├── Quy đồng
-│   ├── So sánh
-│   └── Phép tính
-│
-├── 5. Số thập phân – phần trăm
-│   ├── Chuyển đổi dạng số
-│   ├── Tỉ số phần trăm
-│   └── Bài toán tăng – giảm
-│
-└── 6. Giá trị tuyệt đối – căn bậc hai
-    ├── Khoảng cách trên trục số
-    ├── So sánh số
-    └── Chuẩn bị cho căn thức lớp 9
-```
+Với hai số tự nhiên \(a,b\), \(b\ne0\), nếu có số tự nhiên \(q\) sao cho \(a=bq\), ta nói \(a\) chia hết cho \(b\). Khi đó \(b\) là ước của \(a\), \(a\) là bội của \(b\).
 
----
+> **TÍNH CHẤT**
+>
+> Nếu hai số đều chia hết cho cùng một số khác 0 thì tổng của chúng cũng chia hết cho số đó. Hiệu không âm của hai số ấy cũng chia hết cho số đó.
 
-## 🎯 2. Mục tiêu cần đạt
+| Chia hết cho | Dấu hiệu |
+|---|---|
+| 2 | Chữ số tận cùng chẵn |
+| 5 | Chữ số tận cùng là 0 hoặc 5 |
+| 10 | Chữ số tận cùng là 0 |
+| 3 | Tổng các chữ số chia hết cho 3 |
+| 9 | Tổng các chữ số chia hết cho 9 |
 
-Sau khi hoàn thành chuyên đề, học sinh cần có thể:
+**Ví dụ.** Số có ba chữ số \(\overline{35a}\) chia hết cho 3 khi \(3+5+a=8+a\) chia hết cho 3. Các chữ số phù hợp là 1, 4, 7.
 
-- [ ] Phân biệt được các tập hợp số thường gặp trong THCS.
-- [ ] Thực hiện đúng các phép tính với số nguyên, phân số và số hữu tỉ; nhận biết, so sánh và ước lượng số thực ở mức nền tảng.
-- [ ] Vận dụng đúng thứ tự thực hiện phép tính.
-- [ ] Sử dụng thành thạo dấu hiệu chia hết, ƯCLN và BCNN.
-- [ ] Rút gọn, quy đồng và so sánh phân số chính xác.
-- [ ] Chuyển đổi linh hoạt giữa phân số, số thập phân và phần trăm.
-- [ ] Hiểu ý nghĩa của giá trị tuyệt đối trên trục số.
-- [ ] Biết làm tròn, ước lượng và kiểm tra tính hợp lí của kết quả.
+<div data-thcs-cd-application="NUM02MICRO_004">Vận dụng chưa tải.</div>
 
----
+### 2.2. Số nguyên tố và phân tích thừa số
 
-## 📖 3. Kiến thức cốt lõi
+<span id="37-so-nguyen-to-va-phan-tich-ra-thua-so-nguyen-to"></span>
 
-### Infographic 2 – Kiến thức cốt lõi
+> **ĐỊNH NGHĨA**
+>
+> Số nguyên tố là số tự nhiên lớn hơn 1 có đúng hai ước dương: 1 và chính nó. Hợp số là số tự nhiên lớn hơn 1 có nhiều hơn hai ước dương. Số 0 và số 1 không phải số nguyên tố, cũng không phải hợp số.
 
-![Infographic kiến thức cốt lõi Chuyên đề 02 – Số và phép tính](../../assets/infographics/02/02-02-kien-thuc-cot-loi.svg)
+Phân tích một số tự nhiên lớn hơn 1 ra thừa số nguyên tố là viết số đó dưới dạng tích các thừa số nguyên tố. Chẳng hạn, \(60=2^2\cdot3\cdot5\), \(84=2^2\cdot3\cdot7\).
 
-> Dùng infographic này để ôn nhanh **loại số, thứ tự phép tính, quy tắc dấu, phân số, ước–bội, ƯCLN–BCNN và phần trăm** trước khi làm bài.
+<div data-thcs-cd-application="NUM02MICRO_005">Vận dụng chưa tải.</div>
 
-### 3.1. Các tập hợp số
+### 2.3. Ước chung lớn nhất và bội chung nhỏ nhất
 
-Các tập hợp số quan trọng:
+<span id="38-ucln-va-bcnn"></span>
+<span id="38a-chon-ucln-hay-bcnn-hieu-qua-cung-hai-so"></span>
+<span id="dang-4-ucln-bcnn-va-bai-toan-thuc-te"></span>
 
-- `N`: số tự nhiên.
-- `Z`: số nguyên.
-- `Q`: số hữu tỉ.
-- `R`: số thực.
+Ước chung lớn nhất (ƯCLN) của hai số dương là ước chung lớn nhất của chúng. Bội chung nhỏ nhất (BCNN) là bội chung dương nhỏ nhất.
 
-Quan hệ bao hàm:
+> **QUY TẮC**
+>
+> Sau khi phân tích các số ra thừa số nguyên tố, tìm ƯCLN bằng cách lấy các thừa số chung với số mũ nhỏ nhất; tìm BCNN bằng cách lấy tất cả các thừa số xuất hiện với số mũ lớn nhất.
 
-```text
-N ⊂ Z ⊂ Q ⊂ R
-```
+Với \(60=2^2\cdot3\cdot5\), \(84=2^2\cdot3\cdot7\), ta có \(\operatorname{ƯCLN}(60,84)=12\), \(\operatorname{BCNN}(60,84)=420\).
 
-Ví dụ:
+Cùng xét hai số 24 và 36. Nếu cần chia 24 bút xanh và 36 bút đỏ thành nhiều túi giống nhau nhất thì số túi là \(\operatorname{ƯCLN}(24,36)=12\). Mỗi túi có 2 bút xanh và 3 bút đỏ. Nếu hai đèn vừa nháy cùng lúc, rồi nháy theo chu kì 24 và 36 giây, thời gian ngắn nhất để chúng lại cùng nháy là \(\operatorname{BCNN}(24,36)=72\) giây.
 
-- `5 ∈ N, Z, Q, R`
-- `-3 ∈ Z, Q, R`
-- `2/7 ∈ Q, R`
-- `√2 ∈ R` nhưng `√2 ∉ Q`
+**Lỗi thường gặp.** Không chọn ƯCLN hay BCNN chỉ dựa vào từ khóa. Hãy xác định đại lượng đang tìm là ước chung hay bội chung.
 
-### 3.2. Số đối và giá trị tuyệt đối
+<div data-thcs-cd-application="NUM02MICRO_018">Vận dụng chưa tải.</div>
 
-Hai số có tổng bằng 0 gọi là hai số đối nhau.
+## 3. Số nguyên
 
-Ví dụ: `5` và `-5`.
+### 3.1. Trục số, số đối và giá trị tuyệt đối
 
-Giá trị tuyệt đối của `a`, kí hiệu `|a|`, là khoảng cách từ điểm biểu diễn `a` đến 0 trên trục số.
+<span id="32-so-oi-va-gia-tri-tuyet-oi"></span>
+<span id="dang-9-gia-tri-tuyet-oi"></span>
+<span id="trong-tam-3-gia-tri-tuyet-oi-va-can-bac-hai"></span>
+
+Số nguyên gồm số nguyên âm, số 0 và số nguyên dương; tập hợp các số nguyên kí hiệu \(\mathbb Z\). Trên trục số, số bên trái nhỏ hơn số bên phải. Ví dụ, \(-5<-2\). Hai số có tổng bằng 0 gọi là hai số đối nhau; số đối của 0 là 0.
+
+> **ĐỊNH NGHĨA**
+>
+> Giá trị tuyệt đối của số \(a\), kí hiệu \(|a|\), là khoảng cách từ điểm biểu diễn \(a\) đến 0 trên trục số.
 
 ![Trục số minh họa hai số đối −5 và 5 có cùng khoảng cách 5 đơn vị đến 0](../../assets/infographics/02/02-04-truc-so-gia-tri-tuyet-do.svg)
 
-> Trên trục số, `−5` và `5` nằm đối xứng qua `0`. Hai điểm đều cách `0` đúng `5` đơn vị, nên `|−5| = |5| = 5`.
+Vì \(-5\) và \(5\) đều cách 0 đúng 5 đơn vị, \(|-5|=|5|=5\). Nếu \(a\ge0\) thì \(|a|=a\); nếu \(a<0\) thì \(|a|=-a\).
 
-```text
-|5| = 5
-|-5| = 5
-|0| = 0
-```
+<div data-thcs-cd-application="NUM02MICRO_019">Vận dụng chưa tải.</div>
 
-Quy tắc:
+### 3.2. Phép tính với số nguyên
 
-- nếu `a ≥ 0` thì `|a| = a`;
-- nếu `a < 0` thì `|a| = -a`.
+<span id="33-quy-tac-dau-voi-so-nguyen"></span>
+<span id="loi-2-nham-dau-khi-nhan-so-am"></span>
 
-### 3.3. Quy tắc dấu với số nguyên
+Cộng hai số nguyên cùng dấu bằng cách cộng hai giá trị tuyệt đối rồi giữ dấu chung. Khi cộng hai số khác dấu, lấy giá trị tuyệt đối lớn trừ giá trị tuyệt đối nhỏ và giữ dấu của số có giá trị tuyệt đối lớn hơn; nếu hai giá trị tuyệt đối bằng nhau, tổng bằng 0.
 
-#### Cộng hai số cùng dấu
+Ví dụ: \((-4)+(-7)=-11\); \(8+(-13)=-5\).
 
-Cộng hai giá trị tuyệt đối rồi giữ nguyên dấu.
+> **QUY TẮC**
+>
+> Muốn trừ một số nguyên, cộng với số đối của nó: \(a-b=a+(-b)\). Khi bỏ ngoặc có dấu trừ ở trước, đổi dấu từng số hạng trong ngoặc.
 
-```text
-(-4) + (-7) = -11
-```
+Ví dụ: \(6-(-9)=15\); \(8-(3-5)=10\).
 
-#### Cộng hai số khác dấu
+Khi nhân hoặc chia hai số nguyên khác 0 (với phép chia cho kết quả nguyên), cùng dấu cho kết quả dương, khác dấu cho kết quả âm. Tích với 0 bằng 0, không chia cho 0. Ví dụ: \((-3)(-4)=12\), \((-24):6=-4\).
 
-Lấy giá trị tuyệt đối lớn trừ giá trị tuyệt đối nhỏ và giữ dấu của số có giá trị tuyệt đối lớn hơn.
+Trong tập số nguyên, \(b\ne0\) là ước của \(a\) nếu \(a=bq\) với \(q\) nguyên; chẳng hạn \(3\) là ước của \(-12\) vì \(-12=3(-4)\).
 
-```text
-8 + (-13) = -5
-```
+<div data-thcs-cd-application="NUM02MICRO_009">Vận dụng chưa tải.</div>
 
-#### Nhân và chia
+## 4. Phân số và số thập phân
 
-- cùng dấu → kết quả dương;
-- khác dấu → kết quả âm.
+### 4.1. Phân số, rút gọn và so sánh
 
-```text
-(-3)·(-5) = 15
-(-18):6 = -3
-```
+<span id="39-phan-so"></span>
+<span id="rut-gon"></span>
+<span id="dang-5-rut-gon-va-so-sanh-phan-so"></span>
+<span id="loi-6-quen-rut-gon-ket-qua"></span>
 
-### 3.4. Thứ tự thực hiện phép tính
+Phân số có dạng \(\frac ab\), với \(a,b\) là số nguyên, \(b\ne0\).
 
-Không có ngoặc:
+> **TÍNH CHẤT**
+>
+> Hai phân số \(\frac ab,\frac cd\) bằng nhau khi và chỉ khi \(ad=bc\), với \(b,d\ne0\). Nhân cả tử và mẫu với cùng một số nguyên khác 0, hoặc chia cả tử và mẫu cho một ước chung khác 0, ta được phân số bằng phân số ban đầu.
 
-```text
-Lũy thừa → Nhân/Chia → Cộng/Trừ
-```
+Ví dụ: \(\frac{18}{24}=\frac34\). Để so sánh các phân số, có thể đưa chúng về mẫu dương chung rồi so sánh tử số.
 
-Có ngoặc:
+Hỗn số dương gồm phần nguyên và phần phân số dương nhỏ hơn 1. Ví dụ, \(2\frac13=\frac73\).
 
-```text
-( ) → [ ] → { }
-```
+<div data-thcs-cd-application="NUM02MICRO_041">Vận dụng chưa tải.</div>
 
-Các phép cùng mức ưu tiên thực hiện từ trái sang phải.
+### 4.2. Phép tính và hai bài toán về phân số
 
-Ví dụ:
+<span id="cong-tru"></span>
+<span id="nhan-chia"></span>
+<span id="dang-6-bieu-thuc-phan-so-nhieu-buoc"></span>
+<span id="loi-3-cong-ca-tu-va-mau"></span>
+<span id="loi-4-chia-phan-so-nhung-khong-nghich-ao-so-chia"></span>
 
-```text
-18 - 2·3² = 18 - 18 = 0
-```
+> **CÔNG THỨC**
+>
+> \(\frac am\pm\frac bm=\frac{a\pm b}{m}\).
+>
+> \(\frac ab\cdot\frac cd=\frac{ac}{bd}\), \(\frac ab:\frac cd=\frac ab\cdot\frac dc\).
+>
+> Các mẫu khác 0; khi chia còn cần \(c\ne0\).
 
-### 3.5. Lũy thừa
+Khi cộng hoặc trừ hai phân số khác mẫu, quy đồng trước. Ví dụ: \(\frac12+\frac13=\frac36+\frac26=\frac56\), không phải \(\frac25\). Khi nhân, có thể rút gọn trước để tính nhanh: \(\frac{14}{15}\cdot\frac{25}{28}=\frac12\cdot\frac53=\frac56\).
 
-Với số mũ tự nhiên, các quy tắc cơ bản:
+Hai bài toán về phân số cần phân biệt: muốn tìm \(\frac mn\) của số \(b\), tính \(b\cdot\frac mn\); muốn tìm số ban đầu khi \(\frac mn\) của nó bằng \(a\), tính \(a:\frac mn\) (phân số khác 0).
 
-```text
-a^m · a^n = a^(m+n)
-(a^m)^n = a^(mn)
-(ab)^n = a^n b^n
-```
+**Ví dụ.** \(\frac35\) của 40 bằng 24. Nếu \(\frac34\) số cây theo kế hoạch bằng 18 cây thì số cây theo kế hoạch bằng \(18:\frac34=24\) cây.
 
-Riêng phép chia cần `a ≠ 0`; khi `m ≥ n`:
+<div data-thcs-cd-application="NUM02MICRO_031">Vận dụng chưa tải.</div>
 
-```text
-a^m : a^n = a^(m-n)
-```
+### 4.3. Số thập phân và phần trăm
 
-Ngoài ra, với `a ≠ 0`:
+<span id="311-phan-tram"></span>
+<span id="dang-7-phan-tram"></span>
+<span id="trong-tam-2-phan-so-ti-so-phan-tram"></span>
+<span id="loi-7-nham-phan-tram-voi-iem-phan-tram"></span>
 
-```text
-a^0 = 1
-```
+Số thập phân hữu hạn biểu diễn một phân số có mẫu là lũy thừa của 10. Ví dụ, \(0{,}25=\frac{25}{100}=\frac14\).
 
-Cần đặc biệt phân biệt:
+Khi cộng hoặc trừ số thập phân, đặt dấu phẩy thẳng cột. Khi nhân, tính như số tự nhiên rồi đặt dấu phẩy theo tổng số chữ số ở phần thập phân. Khi chia cho số thập phân khác 0, dịch dấu phẩy của cả số bị chia và số chia cùng số chữ số để số chia trở thành số nguyên; xử lí dấu âm theo quy tắc số nguyên.
 
-```text
-(-2)^4 = 16
--2^4 = -16
-```
+Ví dụ: \(3{,}70-1{,}85=1{,}85\); \(1{,}2\cdot0{,}5=0{,}6\); \(4{,}2:0{,}6=42:6=7\).
 
-vì dấu âm trong biểu thức thứ hai không nằm trong cơ số lũy thừa.
+> **CÔNG THỨC**
+>
+> \(p\%=\frac p{100}\). Tìm \(p\%\) của \(A\): \(A\cdot\frac p{100}\).
+>
+> Tăng \(p\%\): \(A_{\text{mới}}=A(1+\frac p{100})\); giảm \(p\%\): \(A_{\text{mới}}=A(1-\frac p{100})\).
 
-### 3.6. Dấu hiệu chia hết cơ bản
+Ví dụ: giá 800 000 đồng giảm 15% thì số tiền giảm là 120 000 đồng, giá mới là 680 000 đồng. Tăng 20% rồi giảm 20% không trở về giá ban đầu; kết quả bằng \(1{,}2\cdot0{,}8=0{,}96\) lần giá cũ. Từ 20% lên 25% là tăng 5 điểm phần trăm, hay tăng tương đối 25%.
 
-Một số chia hết cho:
+<div data-thcs-cd-application="NUM02MICRO_015">Vận dụng chưa tải.</div>
 
-- `2` nếu chữ số tận cùng chẵn;
-- `5` nếu chữ số tận cùng là `0` hoặc `5`;
-- `10` nếu chữ số tận cùng là `0`;
-- `3` nếu tổng các chữ số chia hết cho `3`;
-- `9` nếu tổng các chữ số chia hết cho `9`.
+## 5. Số hữu tỉ và số thực
 
-### 3.7. Số nguyên tố và phân tích ra thừa số nguyên tố
+### 5.1. Số hữu tỉ và các phép tính
 
-Số nguyên tố là số tự nhiên lớn hơn 1 chỉ có đúng hai ước dương: `1` và chính nó.
+<span id="310-so-huu-ti"></span>
+<span id="dang-8-tim-so-chua-biet"></span>
 
-Ví dụ:
+> **ĐỊNH NGHĨA**
+>
+> Số hữu tỉ là số viết được dưới dạng \(\frac ab\), với \(a,b\in\mathbb Z\), \(b\ne0\). Tập hợp số hữu tỉ kí hiệu \(\mathbb Q\).
 
-```text
-60 = 2²·3·5
-84 = 2²·3·7
-```
+Mọi số nguyên đều là số hữu tỉ. Số thập phân hữu hạn và số thập phân vô hạn tuần hoàn cũng là số hữu tỉ; chẳng hạn \(0{,}25=\frac14\) và \(0{,}(3)=\frac13\).
 
-Phân tích ra thừa số nguyên tố là công cụ quan trọng để tìm ƯCLN, BCNN và rút gọn phân số.
+Các phép tính hữu tỉ dùng quy tắc phân số và quy tắc dấu. Chẳng hạn, \(-\frac34+\frac56=\frac{-9+10}{12}=\frac1{12}\), \((-\frac23):\frac49=-\frac32\).
 
-### 3.8. ƯCLN và BCNN
+Trong một đẳng thức, khi chuyển một số hạng từ vế này sang vế kia, ta đổi dấu số hạng đó. Quy tắc này là hệ quả của việc cộng cùng một số vào hai vế.
 
-Với hai số dương:
+**Ví dụ.** \(x+\frac35=\frac7{10}\) nên \(x=\frac7{10}-\frac35=\frac1{10}\). Thay lại cho \(\frac1{10}+\frac6{10}=\frac7{10}\).
 
-- ƯCLN: lấy các thừa số nguyên tố chung với số mũ nhỏ nhất.
-- BCNN: lấy tất cả thừa số nguyên tố xuất hiện với số mũ lớn nhất.
+<div data-thcs-cd-application="NUM02MICRO_055">Vận dụng chưa tải.</div>
 
-Ví dụ:
+### 5.2. Số vô tỉ, số thực và căn bậc hai số học
 
-```text
-60 = 2²·3·5
-84 = 2²·3·7
-```
+<span id="so-vo-ti-va-so-thuc"></span>
+<span id="312-can-bac-hai-muc-nen-tang"></span>
+<span id="loi-8-viet-25-5"></span>
 
-nên:
+Số vô tỉ không viết được dưới dạng phân số với tử và mẫu nguyên, mẫu khác 0; biểu diễn thập phân của nó là vô hạn không tuần hoàn. Ví dụ: \(\sqrt2,\sqrt3,\pi\). Tập số thực \(\mathbb R\) gồm tất cả số hữu tỉ và số vô tỉ; \(\mathbb N\subset\mathbb Z\subset\mathbb Q\subset\mathbb R\). Mỗi số thực tương ứng với một điểm trên trục số.
 
-```text
-ƯCLN(60,84) = 2²·3 = 12
-BCNN(60,84) = 2²·3·5·7 = 420
-```
+> **ĐỊNH NGHĨA**
+>
+> Với \(a\ge0\), căn bậc hai số học của \(a\) là số không âm có bình phương bằng \(a\), kí hiệu \(\sqrt a\).
 
-### 3.8A. Chọn ƯCLN hay BCNN — hiểu qua cùng hai số
+Ví dụ: \(\sqrt{25}=5\), \(\sqrt{49}=7\). Không viết \(\sqrt{25}=\pm5\); phương trình \(x^2=25\) mới có hai nghiệm \(x=\pm5\). Không phải mọi số chứa dấu căn đều vô tỉ.
 
-**Câu hỏi quyết định không phải là có hai số nào, mà là đang tìm “lớn nhất để chia đều” hay “nhỏ nhất để cùng lặp lại”.**
+<div data-thcs-cd-application="NUM02MICRO_057">Vận dụng chưa tải.</div>
 
-Cùng dùng hai số \(24\) và \(36\):
+### 5.3. Làm tròn và kiểm tra kết quả
 
-| Tình huống | Vì sao dùng công cụ đó? | Kết quả |
-|---|---|---|
-| Có 24 bút xanh và 36 bút đỏ. Chia thành **nhiều túi giống nhau nhất**, không dư bút, mỗi túi đều có cả hai màu. | Số túi phải là **ước chung** của 24 và 36; để số túi lớn nhất, lấy **ƯCLN**. | \(\operatorname{ƯCLN}(24,36)=12\) túi; mỗi túi có 2 bút xanh và 3 bút đỏ. |
-| Hai đèn nháy sau mỗi 24 giây và 36 giây, vừa nháy cùng lúc. Hỏi sau ít nhất bao nhiêu giây lại cùng nháy? | Thời điểm cùng nháy phải là **bội chung dương** của 24 và 36; để sớm nhất, lấy **BCNN**. | \(\operatorname{BCNN}(24,36)=72\) giây. |
+<span id="lam-tron-va-gia-tri-gan-ung"></span>
+<span id="dang-10-uoc-luong-va-kiem-tra-ket-qua"></span>
 
-**Tự kiểm tra bằng phân tích thừa số nguyên tố:**
+Khi làm tròn đến một hàng đã cho, xét chữ số ngay bên phải hàng đó. Với số không âm, nếu chữ số ấy nhỏ hơn 5 thì giữ nguyên; nếu từ 5 trở lên thì tăng chữ số hàng làm tròn thêm 1 (thực hiện nhớ sang hàng trước khi cần). Với số âm, làm tròn giá trị tuyệt đối rồi đặt lại dấu âm.
 
-- \(24=2^3\cdot3\), \(36=2^2\cdot3^2\).
-- ƯCLN lấy **số mũ nhỏ nhất** của các thừa số chung: \(2^2\cdot3=12\).
-- BCNN lấy **số mũ lớn nhất** của tất cả thừa số xuất hiện: \(2^3\cdot3^2=72\).
-- Kiểm tra: **12 là ước chung** vì cả 24 và 36 đều chia hết cho 12; **72 là bội chung** vì 72 chia hết cho cả 24 và 36.
+Ví dụ: \(3{,}146\approx3{,}15\) khi làm tròn đến hàng phần trăm; \(7{,}84\approx7{,}8\) khi làm tròn đến hàng phần mười. Ước lượng \(49{,}8\cdot2{,}01\approx50\cdot2=100\) giúp phát hiện kết quả vô lí. Không nên làm tròn quá sớm trong bài nhiều bước.
 
-> **Bẫy hay gặp:** “Chia thành các nhóm” chưa tự động có nghĩa là ƯCLN. Phải xem đề hỏi **số nhóm lớn nhất**, kích thước mỗi nhóm, hay một đại lượng khác. Trước khi tính, hãy nói rõ đáp số sẽ là **số túi**, **số giây**, hay một đại lượng gì.
+<div data-thcs-cd-application="NUM02MICRO_023">Vận dụng chưa tải.</div>
 
-### 3.9. Phân số
+**Ôn lại:**
 
-Hai phân số bằng nhau nếu:
+<span id="8-luyen-tap-tiep-theo"></span>
+<span id="9-tu-kiem-tra-muc-o-san-sang"></span>
+<span id="10-lien-ket-roadmap"></span>
+<span id="11-ieu-kien-hoan-thanh"></span>
+<span id="tiep-tuc-hoc"></span>
 
-```text
-a/b = c/d  ⇔  ad = bc
-```
-
-với `b ≠ 0`, `d ≠ 0`.
-
-#### Rút gọn
-
-Chia cả tử và mẫu cho một ước chung khác 1.
-
-```text
-18/24 = 3/4
-```
-
-#### Cộng – trừ
-
-Cùng mẫu:
-
-```text
-a/m ± b/m = (a ± b)/m
-```
-
-Khác mẫu: quy đồng trước.
-
-#### Nhân – chia
-
-```text
-a/b · c/d = ac/bd
-
-a/b : c/d = a/b · d/c
-```
-
-với các mẫu và số chia khác 0.
-
-### 3.10. Số hữu tỉ
-
-Số hữu tỉ là số viết được dưới dạng `a/b` với `a, b ∈ Z`, `b ≠ 0`.
-
-Số thập phân hữu hạn và số thập phân vô hạn tuần hoàn đều là số hữu tỉ.
-
-Ví dụ:
-
-```text
-0,25 = 1/4
-0,333... = 1/3
-```
-
-#### Số vô tỉ và số thực
-
-Ngoài số hữu tỉ còn có **số vô tỉ**: các số không viết được dưới dạng `a/b` với `a, b ∈ Z`, `b ≠ 0`.
-
-Ví dụ:
-
-```text
-√2, √3, π
-```
-
-Dạng thập phân của một số vô tỉ là **vô hạn không tuần hoàn**. Tập hợp số thực `R` gồm toàn bộ số hữu tỉ và số vô tỉ.
-
-Trên trục số, mỗi số thực tương ứng với một điểm; vì vậy có thể dùng vị trí trên trục số để so sánh và ước lượng các số thực.
-
-> Không được kết luận một số là vô tỉ chỉ vì phần thập phân viết ra rất dài; cần dựa vào bản chất hoặc dữ kiện đã biết của số đó.
-
-#### Làm tròn và giá trị gần đúng
-
-Trong đo lường và bài toán thực tế, kết quả thường cần làm tròn đến một hàng xác định.
-
-Ví dụ:
-
-```text
-3,146 ≈ 3,15  (làm tròn đến hàng phần trăm)
-7,84  ≈ 7,8   (làm tròn đến hàng phần mười)
-```
-
-Quy tắc cơ bản: nhìn chữ số ngay bên phải hàng cần làm tròn; nếu chữ số đó từ `5` trở lên thì tăng chữ số ở hàng làm tròn thêm `1`, nếu nhỏ hơn `5` thì giữ nguyên.
-
-Khi dùng số gần đúng, cần phân biệt **giá trị chính xác** với **giá trị đã làm tròn**, và không nên làm tròn quá sớm trong một phép tính nhiều bước vì sai số có thể tích lũy.
-
-### 3.11. Phần trăm
-
-```text
-p% = p/100
-```
-
-Ví dụ:
-
-```text
-25% = 0,25 = 1/4
-```
-
-Tìm `p%` của `A`:
-
-```text
-A·p/100
-```
-
-Tăng `p%`:
-
-```text
-A mới = A(1 + p/100)
-```
-
-Giảm `p%`:
-
-```text
-A mới = A(1 - p/100)
-```
-
-> Tăng 20% rồi giảm 20% **không** trở lại giá trị ban đầu vì hai lần tính phần trăm trên hai cơ sở khác nhau.
-
-### 3.12. Căn bậc hai – mức nền tảng
-
-Với `a ≥ 0`, `√a` là số không âm có bình phương bằng `a`.
-
-```text
-√25 = 5
-√49 = 7
-```
-
-Không viết `√25 = ±5`; kí hiệu `√25` chỉ giá trị không âm.
-
----
-
-## 🔗 4. Kiến thức liên quan
-
-- [01. Bản đồ chương trình Toán THCS](../01-ban-do-chuong-trinh/index.md)
-- [03. Tỉ lệ – Tỉ lệ thức – Đại lượng tỉ lệ](../03-ti-le-ti-le-thuc/index.md)
-- [04. Biểu thức và biến đổi đại số](../04-bieu-thuc-dai-so/index.md)
-- [11. Căn thức và biến đổi căn thức](../11-can-thuc/index.md)
-- [23. Xác suất](../23-xac-suat/index.md)
-- [24. Bài toán thực tế và mô hình hóa](../24-bai-toan-thuc-te/index.md)
-
----
-
-## 🧩 5. Các dạng bài cần nắm vững
-
-### Infographic 3 – Dạng bài trọng tâm
-
-![Infographic dạng bài trọng tâm Chuyên đề 02 – Số và phép tính](../../assets/infographics/02/02-03-dang-bai-trong-tam.svg)
-
-> Dùng infographic này trước khi luyện tập để nhận dạng nhanh **dạng bài → quy tắc cần dùng → lỗi cần kiểm tra**.
-
-### Dạng 1 – Thực hiện phép tính
-
-**Dấu hiệu:** biểu thức chỉ chứa số và các phép toán.
-
-**Quy trình:**
-
-1. Xác định ngoặc và lũy thừa.
-2. Thực hiện nhân/chia.
-3. Thực hiện cộng/trừ.
-4. Kiểm tra dấu và ước lượng kết quả.
-
-Ví dụ:
-
-```text
-A = 24 - 3·2² + 18:3
-  = 24 - 12 + 6
-  = 18
-```
-
-### Dạng 2 – Tính nhanh, tính hợp lí
-
-Tận dụng tính chất giao hoán, kết hợp, phân phối.
-
-Ví dụ:
-
-```text
-37·25 + 63·25
-= (37 + 63)·25
-= 100·25
-= 2500
-```
-
-### Dạng 3 – Bài toán chia hết
-
-Thường yêu cầu tìm chữ số, chứng minh chia hết hoặc xác định số dư.
-
-Ví dụ: tìm chữ số `a` để số `35a` chia hết cho 3.
-
-Ta có:
-
-```text
-3 + 5 + a = 8 + a
-```
-
-phải chia hết cho 3, nên `a ∈ {1,4,7}`.
-
-### Dạng 4 – ƯCLN, BCNN và bài toán thực tế
-
-Nhận dạng:
-
-- chia thành các nhóm lớn nhất giống nhau → ƯCLN;
-- các chu kì gặp lại → BCNN.
-
-Ví dụ: hai đèn chớp theo chu kì 6 giây và 8 giây. Sau bao lâu cùng chớp lại?
-
-```text
-BCNN(6,8) = 24
-```
-
-Sau 24 giây.
-
-### Dạng 5 – Rút gọn và so sánh phân số
-
-Nên rút gọn trước nếu có thể.
-
-Ví dụ:
-
-```text
-18/24 = 3/4
-15/20 = 3/4
-```
-
-nên hai phân số bằng nhau.
-
-### Dạng 6 – Biểu thức phân số nhiều bước
-
-Ưu tiên rút gọn trước khi nhân.
-
-Ví dụ:
-
-```text
-14/15 · 25/28
-= 1/2 · 5/3
-= 5/6
-```
-
-### Dạng 7 – Phần trăm
-
-Ví dụ: giá 800 000 đồng giảm 15%.
-
-```text
-Số tiền giảm = 800000·15% = 120000
-Giá mới = 680000 đồng
-```
-
-### Dạng 8 – Tìm số chưa biết
-
-Ví dụ:
-
-```text
-x + 3/5 = 7/10
-x = 7/10 - 6/10 = 1/10
-```
-
-Đây là cầu nối sang phương trình.
-
-### Dạng 9 – Giá trị tuyệt đối
-
-> **Mức mở rộng:** bài toán tìm `x` từ biểu thức giá trị tuyệt đối dùng để rèn tư duy và chuẩn bị cho đại số; không nên hiểu là yêu cầu cốt lõi của mọi lớp THCS.
-
-Ví dụ:
-
-```text
-|x| = 5  ⇒  x = 5 hoặc x = -5
-```
-
-### Dạng 10 – Ước lượng và kiểm tra kết quả
-
-Nếu:
-
-```text
-49,8·2,01
-```
-
-thì có thể ước lượng gần:
-
-```text
-50·2 = 100
-```
-
-Kết quả chính xác phải xấp xỉ 100. Nếu máy tính cho 10 hoặc 1000 thì cần kiểm tra lại thao tác.
-
----
-
-## 🚀 6. Dạng bài thi vào lớp 10
-
-Chuyên đề số học thường không đứng riêng thành một câu lớn nhưng xuất hiện xuyên suốt trong mọi phần tính toán.
-
-### Trọng tâm 1 – Tính chính xác biểu thức ⭐⭐⭐⭐⭐
-
-Sai số học có thể làm sai toàn bộ bài đại số hoặc hình học sau đó.
-
-### Trọng tâm 2 – Phân số, tỉ số, phần trăm ⭐⭐⭐⭐
-
-Thường xuất hiện trong bài toán thực tế, thống kê và mô hình hóa.
-
-### Trọng tâm 3 – Giá trị tuyệt đối và căn bậc hai ⭐⭐⭐⭐
-
-Là nền cho số thực ở lớp 7 và căn thức ở lớp 9.
-
-### Trọng tâm 4 – Chia hết, số nguyên ⭐⭐⭐
-
-Có thể xuất hiện trong các bài số học nâng cao hoặc bài chứng minh.
-
----
-
-## ⚠️ 7. Lỗi sai thường gặp
-
-### ❌ Lỗi 1: Sai thứ tự phép tính
-
-Sai:
-
-```text
-8 + 2·3 = 10·3 = 30
-```
-
-Đúng:
-
-```text
-8 + 2·3 = 8 + 6 = 14
-```
-
-### ❌ Lỗi 2: Nhầm dấu khi nhân số âm
-
-```text
-(-3)(-4) = 12
-```
-
-không phải `-12`.
-
-### ❌ Lỗi 3: Cộng cả tử và mẫu
-
-Sai:
-
-```text
-1/2 + 1/3 = 2/5
-```
-
-Đúng:
-
-```text
-1/2 + 1/3 = 3/6 + 2/6 = 5/6
-```
-
-### ❌ Lỗi 4: Chia phân số nhưng không nghịch đảo số chia
-
-```text
-2/3 : 4/5 = 2/3 · 5/4 = 5/6
-```
-
-### ❌ Lỗi 5: Nhầm `-2²` với `(-2)²`
-
-```text
--2² = -4
-(-2)² = 4
-```
-
-### ❌ Lỗi 6: Quên rút gọn kết quả
-
-Kết quả phân số nên đưa về dạng tối giản nếu đề không yêu cầu khác.
-
-### ❌ Lỗi 7: Nhầm phần trăm với điểm phần trăm
-
-Từ 20% lên 25% là tăng 5 **điểm phần trăm**, nhưng tăng tương đối 25% so với mức 20% ban đầu.
-
-### ❌ Lỗi 8: Viết `√25 = ±5`
-
-Đúng là:
-
-```text
-√25 = 5
-```
-
-Còn phương trình `x² = 25` mới có hai nghiệm `x = ±5`.
-
----
-
-## 📝 8. Luyện tập tiếp theo
-
-Bộ [**5 chặng học lớp 6**](core/index.md) trên trang riêng có 15 câu kiểm tra nhanh (Base → Trap → Apply), cho phản hồi và gợi ý. Nếu muốn luyện thêm theo dạng bài hoặc tự trình bày trên vở, hãy vào **Practice Room**.
-
-[🎯 Mở Practice Room – Chuyên đề 02](bai-tap.md){ .md-button .md-button--primary }
-
-!!! info "Phạm vi lớp 6 và lớp 7"
-    5 chặng và bài Readiness mới chỉ đo **Core số học lớp 6**. Ngân hàng 120 câu của CĐ02 là ngân hàng xuyên lớp chưa phân loại chính xác từng câu theo lớp; không mặc định cả ngân hàng thuộc lớp 6. Phần số hữu tỉ, số thực và căn bậc hai được học ở lớp 7, không phải điều kiện hoàn thành lớp 6.
-
----
-
-## ✅ 9. Tự kiểm tra mức độ sẵn sàng
-
-Khi đã luyện, em làm **Core Readiness Check – phần lớp 6**: 10 câu độc lập, không gợi ý/Tutor trong khi làm, chỉ phản hồi sau khi nộp bài.
-
-[✅ Bắt đầu Core Readiness lớp 6](tu-kiem-tra.md){ .md-button .md-button--primary }
-
-Kết quả giúp em nhận ra nhóm kỹ năng cần ôn, không phải chứng nhận hoàn thành toàn bộ CĐ02 lớp 6–9 và **không khóa quyền học tiếp**.
-
-Bài tự luận cũ được giữ thành [bài kiểm tra tự luận bổ sung](tu-kiem-tra-tu-luan.md), không cộng vào điểm Readiness tương tác.
-
----
-
-## 🔄 10. Liên kết Roadmap
-
-```text
-01. Bản đồ chương trình
-          ↓
-02. SỐ VÀ PHÉP TÍNH
-     ┌────┼────────────┐
-     ↓    ↓            ↓
-    03    04           11
- Tỉ lệ  Biểu thức    Căn thức
-     │    │            │
-     └────┴──────┬─────┘
-                 ↓
-          Đại số THCS nâng cao
-```
-
-- **← Trước:** [01. Bản đồ chương trình Toán THCS](../01-ban-do-chuong-trinh/index.md)
-- **→ Tiếp theo:** [03. Tỉ lệ – Tỉ lệ thức](../03-ti-le-ti-le-thuc/index.md)
-- **→ Liên hệ mạnh:** [04. Biểu thức đại số](../04-bieu-thuc-dai-so/index.md)
-- **→ Liên hệ lớp 9:** [11. Căn thức](../11-can-thuc/index.md)
-
-Xem toàn bộ hệ thống tại [Blueprint 25 chuyên đề](../../roadmap/blueprint-25-chuyen-de.md).
-
----
-
-## 🏁 11. Điều kiện hoàn thành
-
-Chuyên đề được xem là hoàn thành khi học sinh:
-
-- [ ] Thực hiện đúng phép tính với số nguyên, phân số và số hữu tỉ.
-- [ ] Không còn sai thường xuyên về thứ tự phép tính và quy tắc dấu.
-- [ ] Tìm được ƯCLN, BCNN và biết khi nào cần dùng mỗi công cụ.
-- [ ] Chuyển đổi được giữa phân số, số thập phân và phần trăm.
-- [ ] Giải được các bài phần trăm cơ bản và thực tế.
-- [ ] Hiểu giá trị tuyệt đối và căn bậc hai ở mức nền tảng.
-- [ ] Đã làm **Core Readiness – phần lớp 6**, hiểu và sửa được những lỗi còn lại; không cần đạt 100% mới được học tiếp.
-
-## ➡️ Tiếp tục học
-
-<div class="topic-workspace-actions" markdown>
-
-[🎯 Sang Phòng Luyện Tập](bai-tap.md){ .md-button .md-button--primary }
-
-[✅ Kiểm Tra Độ Sẵn Sàng](tu-kiem-tra.md){ .md-button }
-
-[→ CĐ03 – Tỉ số và phần trăm](../03-ti-le-ti-le-thuc/index.md){ .md-button }
-
-</div>
+ [Luyện tập](bai-tap.md) · [Tự kiểm tra mức độ sẵn sàng](tu-kiem-tra.md). Bài tự kiểm tra hiện có chỉ đo nền số học lớp 6; không phải đánh giá toàn bộ nội dung xuyên lớp. Có thể học tiếp [CĐ03](../03-ti-le-ti-le-thuc/index.md), [CĐ04](../04-bieu-thuc-dai-so/index.md) hoặc [CĐ11](../11-can-thuc/index.md) theo nhu cầu.
