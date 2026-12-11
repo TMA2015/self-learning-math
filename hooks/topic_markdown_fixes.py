@@ -392,7 +392,18 @@ def on_page_markdown(markdown, page, config, files):
         # Leave the readable original DOM as fallback; never clone bank content.
         begin = f'\n\n{nav}\n\n<div data-thcs-cd-golden-start="{topic}" hidden></div>\n'
         end = f'\n\n<div data-thcs-cd-golden-end="{topic}" hidden></div>\n'
-        return markdown.replace(start, begin + start, 1).replace(finish, end + finish, 1)
+        view = markdown.replace(start, begin + start, 1).replace(finish, end + finish, 1)
+        # The four Golden navigation links already cover this historical footer.
+        footer = (
+            r"(?m)^\[Luyện tập\]\(bai-tap\.md\) · "
+            r"\[Tự kiểm tra mức độ sẵn sàng\]\(tu-kiem-tra\.md\) · "
+            r"\[Chuyên đề trước\]\(\.\./" + re.escape(previous) + r"/index\.md\) · "
+            r"\[Chuyên đề sau\]\(\.\./" + re.escape(following) + r"/index\.md\)\.[ \t]*$"
+        )
+        view, count = re.subn(footer, "", view)
+        if count != 1:
+            raise RuntimeError("THCS CĐ Golden navigation boundary: " + src_path)
+        return view
     if re.fullmatch(r"kien-thuc/\d\d-[^/]+/index\.md", src_path):
         # MkDocs loads hooks by absolute filepath, without exposing the hooks package.
         # Load sibling editor by explicit file location (keeps source documents intact).
