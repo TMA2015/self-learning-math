@@ -81,7 +81,7 @@ jobs:
           python-version: '3.12'
       - name: Build exact product and exercise pilot in isolation
         env:
-          PRODUCT_SHA: 17d2c747a7ce995c318f0d691def135a40fb5762
+          PRODUCT_SHA: b001692b365bbe200f6509b299f5e419e122b700
         run: |
           set -euo pipefail
           test "$GITHUB_EVENT_NAME" = push
@@ -94,7 +94,7 @@ jobs:
           const assert=require("node:assert/strict"),cp=require("node:child_process"),{classify}=require("./scripts/qa-current-product.cjs");
           const fields=cp.execFileSync("git",["diff","--no-renames","--name-status","-z",process.env.BASE_SHA,process.env.HEAD_SHA],{encoding:"utf8"}).split("\0");fields.pop();assert.equal(fields.length%2,0);
           const rows=[];for(let i=0;i<fields.length;i+=2)rows.push([fields[i],fields[i+1]]);
-          const allowed=new Set(["docs/assets/javascripts/assessment-engine-v1.js","docs/assets/stylesheets/thpt-r3-catalog-v1.css","docs/assets/data/practice/10-ham-so-do-thi-v1-05.json","docs/assets/data/practice/19-duong-tron-v1-06.json","docs/assets/data/practice/10-ham-so-do-thi-v1.manifest.json","docs/assets/data/practice/19-duong-tron-v1.manifest.json","docs/assets/javascripts/practice-engine-v2.js","docs/assets/javascripts/thpt-r3-catalog-v1.js","docs/assets/javascripts/anchor-topic-related-v1.js","docs/assets/javascripts/knowledge-ui-v1.js","docs/assets/javascripts/thpt-topic01-release-tabs-v1.js","docs/assets/javascripts/topic-workspace-v1.js","hooks/topic_markdown_fixes.py","docs/kien-thuc/10-ham-so-do-thi/index.md","docs/kien-thuc/19-duong-tron/index.md"]);
+          const allowed=new Set(["scripts/assemble-thpt-site.cjs","docs/assets/javascripts/assessment-engine-v1.js","docs/assets/stylesheets/thpt-r3-catalog-v1.css","docs/assets/data/practice/10-ham-so-do-thi-v1-05.json","docs/assets/data/practice/19-duong-tron-v1-06.json","docs/assets/data/practice/10-ham-so-do-thi-v1.manifest.json","docs/assets/data/practice/19-duong-tron-v1.manifest.json","docs/assets/javascripts/practice-engine-v2.js","docs/assets/javascripts/thpt-r3-catalog-v1.js","docs/assets/javascripts/anchor-topic-related-v1.js","docs/assets/javascripts/knowledge-ui-v1.js","docs/assets/javascripts/thpt-topic01-release-tabs-v1.js","docs/assets/javascripts/topic-workspace-v1.js","hooks/topic_markdown_fixes.py","docs/kien-thuc/10-ham-so-do-thi/index.md","docs/kien-thuc/19-duong-tron/index.md"]);
           assert.equal(rows.length,allowed.size);for(const [s,p] of rows)assert(s===(/\/practice\/(10-ham-so-do-thi-v1-05|19-duong-tron-v1-06)\.json$/.test(p)?"A":"M")&&allowed.delete(p),p);
           const plan=classify(rows);assert(plan.scope.startsWith("HOLD")&&plan.deploy===false);
           console.log("NO RELEASE AUTHORIZATION: pilot only",plan,process.env.HEAD_SHA);
@@ -145,11 +145,12 @@ jobs:
             const evidence=id=>page.evaluate(id=>window.RoadmapLearnerEvidence.load().questions[id]?.attempted||0,id);
             assert.equal(await jump.count(),10);assert.equal(await select.inputValue(),"mixed");assert.equal(await fresh.count(),1);assert.equal(await p.locator("[data-thcs-cd-level-choice]").count(),0);
             assert.equal(await p.getAttribute("data-thcs-cd-practice-level"),"mixed");assert.equal(Number(await p.getAttribute("data-practice-question-count")),questions.length);
+            await shot(topic+"-practice-mixed");
             assert.deepEqual(await styles(jump.first()),refStyle);
             assert.deepEqual(await styles(p.locator("[data-slm-r3-end-question]"),["borderRadius","paddingTop","paddingRight","borderTopWidth"]),refBox);
             assert.equal(await page.locator(".practice-ui-v2-banner").count(),0);
             const initial=await ids(),q=byId.get(initial[0]),before=await evidence(q.id),options=await p.locator(".practice-option").allTextContents();
-            await shot(topic+"-practice-mixed");
+            // already captured before parity assertions
             await p.locator('[data-original-index="'+q.answer+'"]').click();
             assert.equal(await evidence(q.id),before+1);assert.equal(await jump.first().getAttribute("data-answered"),"true");
             await jump.nth(9).click();assert.equal(await jump.nth(9).getAttribute("aria-current"),"true");
@@ -169,13 +170,14 @@ jobs:
             const r=page.locator("[data-readiness-check-v1]"),nav=r.locator("[data-slm-r3-end-pager] button");
             await r.locator(".readiness-option input").first().waitFor();
             const data=JSON.parse(fs.readFileSync("docs/assets/data/assessment/"+slug+"-core-v1.json","utf8"));
+            await shot(topic+"-selfcheck");
             assert.equal(await nav.count(),data.items.length);assert.deepEqual(await styles(nav.first()),refStyle);
             assert.deepEqual(await styles(r.locator("[data-slm-r3-end-question]"),["borderRadius","paddingTop","paddingRight","borderTopWidth"]),refBox);
             const attempts=()=>page.evaluate(id=>JSON.parse(localStorage.getItem("toan-thcs-assessment-v1")||"{}").assessments?.[id]?.attempts?.length||0,data.assessment_id);
-            const n=await attempts();await shot(topic+"-selfcheck");
-            const choice=r.locator('input[value="'+data.items[0].answer+'"]');await choice.check();
+            const n=await attempts();
+            const choice=r.locator('input[value="'+data.items[0].answer+'"]');await choice.locator("..").click();
             await nav.last().click();await nav.first().click();assert(await choice.isChecked());assert.equal(await nav.first().getAttribute("data-answered"),"true");
-            for(const [i,q] of data.items.entries()){await nav.nth(i).click();await r.locator('input[value="'+q.answer+'"]').check();assert(!(await r.locator(".readiness-result").isVisible()));assert.equal(await r.locator(".readiness-review-item").count(),0);assert.equal(await page.locator("[data-floating-ai]").count(),0);}
+            for(const [i,q] of data.items.entries()){await nav.nth(i).click();await r.locator('input[value="'+q.answer+'"]').locator("..").click();assert(!(await r.locator(".readiness-result").isVisible()));assert.equal(await r.locator(".readiness-review-item").count(),0);assert.equal(await page.locator("[data-floating-ai]").count(),0);}
             assert.equal(await attempts(),n);
             await r.getByRole("button",{name:"Nộp bài",exact:true}).click();await r.locator(".readiness-score").waitFor();assert((await r.locator(".readiness-score").innerText()).includes("100%"));assert.equal(await attempts(),n+1);assert.equal(await page.locator("[data-floating-ai]").count(),0);await overflow();
             await shot(topic+"-selfcheck-result");
@@ -183,10 +185,10 @@ jobs:
            assert.deepEqual(errors,[]);console.log("PILOT OWNER REVISED SESSION AND FINAL SUBMIT PASS",engine,width);
            }finally{await ctx.close();await browser.close()}
           }
-          (async()=>{for(const engine of ["chromium","webkit"])for(const width of [390,1440])await check(engine,width)})().catch(e=>{console.error(e);process.exitCode=1});
+          (async()=>{for(const engine of ["chromium","webkit"])for(const width of [1440,390])await check(engine,width)})().catch(e=>{console.error(e);process.exitCode=1});
           NODE
       - uses: actions/upload-artifact@v4
-        if: success()
+        if: always()
         with:
           name: topic-knowledge-pilot-screens
           path: ${{ runner.temp }}/topic-pilot-screens/*.png
