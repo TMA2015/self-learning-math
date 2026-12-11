@@ -561,6 +561,23 @@
   const data=JSON.parse(topicWritten.textContent),topic=route.match(/^kien-thuc\/(\d{2})-[a-z0-9-]+\/bai-tap$/)?.[1];
   const sections={written:article.querySelector("[data-slm-lower-topic-written]"),anchor:article.querySelector("[data-slm-lower-topic-models]")};
   if(!sections.written||topic!==data.topic||!Array.isArray(data.items)||!data.items.every(q=>q.primaryTopic===topic&&["written","anchor"].includes(q.role)&&q.model===(q.role==="anchor")))throw Error("THCS_TOPIC_WRITTEN_ROUTE");
+  const pilot=Boolean(article.querySelector(`[data-thcs-cd-golden-page="${topic}:bai-tap"]`))&&["10","19"].includes(topic);
+  if(pilot){
+   // Keep the existing catalog as the only place where models are organized.
+   // Old links into a model open the exact same item in the model library.
+   const anchors=data.items.filter(q=>q.role==="anchor");
+   const redirectModel=()=>{
+    const hash=location.hash.slice(1).toLowerCase(),item=anchors.find(q=>q.id.toLowerCase()===hash&&q.origin==="legacy");
+    if(!item&&hash!=="slm-bai-mo-neo")return false;
+    const u=new URL(lower[1]+"luyen-tap/bai-mau-tieu-bieu/",location.origin);
+    u.searchParams.set("topic","CT"+topic);if(item)u.searchParams.set("pilotItem",item.id);
+    location.replace(u.href);return true;
+   };
+   if(redirectModel())return;
+   window.addEventListener("hashchange",redirectModel);
+   sections.anchor?.remove();sections.anchor=null;
+   data.items=data.items.filter(q=>q.role==="written");
+  }
   const renderer=window.SLMWrittenLibraryV1;
   if(!renderer?.renderItem)throw Error("THCS_WRITTEN_RENDERER");
   const base=location.origin+lower[1]+"luyen-tap/tu-luan/";
