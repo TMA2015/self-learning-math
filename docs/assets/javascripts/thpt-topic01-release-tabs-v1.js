@@ -78,7 +78,7 @@ function knowledgeStyle(root,pilot=false){
 }
 
 const thcsPilotRoute=()=>{
- const match=location.pathname.match(/\/kien-thuc\/(01-ban-do-chuong-trinh|02-so-va-phep-tinh|03-ti-le-ti-le-thuc|04-bieu-thuc-dai-so|05-7-hang-dang-thuc|06-phan-tich-da-thuc|07-phan-thuc-dai-so|08-phuong-trinh-bat-phuong-trinh|09-he-phuong-trinh|10-ham-so-do-thi|11-can-thuc|12-phuong-trinh-bac-hai-viete|19-duong-tron)\/(?:index\.html)?$/);
+ const match=location.pathname.match(/\/kien-thuc\/(01-ban-do-chuong-trinh|02-so-va-phep-tinh|03-ti-le-ti-le-thuc|04-bieu-thuc-dai-so|05-7-hang-dang-thuc|06-phan-tich-da-thuc|07-phan-thuc-dai-so|08-phuong-trinh-bat-phuong-trinh|09-he-phuong-trinh|10-ham-so-do-thi|11-can-thuc|12-phuong-trinh-bac-hai-viete|13-goc-va-duong-thang|14-tam-giac|15-duong-dong-quy|16-tu-giac|19-duong-tron)\/(?:index\.html)?$/);
  const marker=document.querySelector("[data-thcs-cd-golden-start]");
  return match&&marker?.dataset.thcsCdGoldenStart===match[1].slice(0,2)?marker:null;
 };
@@ -95,7 +95,7 @@ const init=()=>{
   while(cursor&&cursor!==end){nodes.push(cursor);cursor=cursor.nextElementSibling}
   if(cursor!==end)return;
   groups=nodes.filter(n=>n.tagName==="H2"&&/^\d+\.\s/.test(n.textContent));
-  const expected={"01":[2,1,2],"02":[2,3,2,3,3],"03":[2,2,2,3],"04":[2,3,2,4],"05":[3,4,3],"06":[1,2,3,3],"07":[2,3,2,3],"08":[3,2,2,3,2],"09":[2,4,4,3],"10":[2,2,3,1,1],"11":[3,3,3,2,1],"12":[3,4,3,3,1],"19":[2,3,1,1,2,2,2]}[start.dataset.thcsCdGoldenStart];
+  const expected={"01":[2,1,2],"02":[2,3,2,3,3],"03":[2,2,2,3],"04":[2,3,2,4],"05":[3,4,3],"06":[1,2,3,3],"07":[2,3,2,3],"08":[3,2,2,3,2],"09":[2,4,4,3],"10":[2,2,3,1,1],"11":[3,3,3,2,1],"12":[3,4,3,3,1],"13":[3,4,3,2],"14":[2,3,2,4],"15":[2,3,2,2,2],"16":[4,2,2,2,2],"19":[2,3,1,1,2,2,2]}[start.dataset.thcsCdGoldenStart];
   if(groups.length!==expected.length||!groups.every((g,i)=>g.textContent.trim().startsWith((i+1)+". ")))return;
   for(let i=0;i<groups.length;i++){
    const g=groups[i],limit=groups[i+1]||end,subs=[];let n=g.nextElementSibling;
@@ -162,7 +162,7 @@ const init=()=>{
   knowledgeStyle(root,true);
   // Reuse the approved R3 3+1 shell rather than the old flat callout.
   // Titles are display-only names of the existing mathematical statements.
-  const explicit=["01","02","03","04","05","06","07","08","09","11","12"].includes(start.dataset.thcsCdGoldenStart);
+  const explicit=["01","02","03","04","05","06","07","08","09","11","12","13","14","15","16"].includes(start.dataset.thcsCdGoldenStart);
   const pilotTitles=start.dataset.thcsCdGoldenStart==="10"?{
    "1-1":["Hàm số"],"1-2":["Đồ thị của hàm số"],"2-1":["Hàm số bậc nhất"],"2-2":["Vẽ đồ thị hàm số bậc nhất"],"4-1":["Hàm số y = ax²","Đỉnh, trục đối xứng và hướng mở"]
   }:{

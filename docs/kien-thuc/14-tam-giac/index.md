@@ -1,432 +1,219 @@
-# Chuyên đề 14 – Tam giác
+# Chuyên đề 14 – Tam giác { #chuyen-e-14-tam-giac }
 
+Tam giác là hình cơ bản để phân tích nhiều hình phức tạp. Khi muốn chứng minh hai đoạn hoặc góc bằng nhau, hãy tìm hai tam giác chứa chúng rồi kiểm tra đúng điều kiện bằng nhau.
 
-> **Trạng thái:** Đã kiểm định nội dung học thuật; cấu trúc Roadmap chuẩn 11 mục.
+## 1. Tam giác và góc
+
+### 1.1. Thành phần và phân loại
+<span id="31-tam-giac-va-ky-hieu"></span>
+<span id="32-phan-loai-tam-giac"></span>
+<span id="theo-canh"></span>
+<span id="theo-goc"></span>
+
+Tam giác ABC có ba đỉnh không thẳng hàng, ba cạnh AB, BC, CA. Góc A đối diện BC, góc B đối diện CA, góc C đối diện AB. Chu vi bằng tổng ba cạnh; diện tích bằng \(\frac12 ah\), với a là đáy và h là chiều cao tương ứng.
+
+Tam giác nhọn có ba góc nhọn; tam giác vuông có một góc vuông; tam giác tù có một góc tù. Theo cạnh, tam giác cân có hai cạnh bằng nhau, tam giác đều có ba cạnh bằng nhau.
+
+### 1.2. Tổng góc và góc ngoài
+<span id="33-tong-ba-goc-trong-tam-giac"></span>
+<span id="vi-du"></span>
+<span id="34-goc-ngoai-cua-tam-giac"></span>
+
+> **TÍNH CHẤT — Tổng ba góc**
 >
-> **Lớp trọng tâm:** 7
-> **Mạch kiến thức:** Hình học
-> **Mức ưu tiên:** ⭐⭐⭐⭐⭐
+> \(\angle A+\angle B+\angle C=180^\circ\).
 
-> **Vai trò trong Roadmap:** nền tảng trung tâm của Hình học THCS, nối trực tiếp từ Chuyên đề 13 sang các chuyên đề 15, 17, 18 và 19.
+Vẽ qua A đường song song BC. Hai góc ở B,C bằng các góc so le trong tại A; ghép với góc A thành góc bẹt. Vì vậy nếu A bằng \(50^\circ\), B bằng \(60^\circ\), C bằng \(70^\circ\). Tam giác vuông tại A có B+C bằng \(90^\circ\).
+
+> **TÍNH CHẤT — Góc ngoài**
 >
+> Góc ngoài tại một đỉnh bằng tổng hai góc trong không kề với nó.
 
----
+Kéo dài BC qua C đến D. \(\angle ACD=180^\circ-\angle ACB=\angle A+\angle B\); do đó góc ngoài lớn hơn từng góc trong không kề.
 
-## 🧭 1. Bản đồ kiến thức
+<div data-thcs-cd-application="GEO14MICRO_001">Vận dụng chưa tải.</div>
 
-![Infographic tổng quan Chuyên đề 14](../../assets/infographics/14/14-01-tong-quan.svg)
+## 2. Quan hệ cạnh và khoảng cách
 
-> **Xem nhanh:** dùng infographic để nhìn toàn cảnh các mạch góc, cạnh, tam giác đặc biệt và hai tam giác bằng nhau trước khi học chi tiết.
+### 2.1. Cạnh và góc đối diện
+<span id="35-quan-he-giua-canh-va-goc-oi-dien"></span>
+<span id="loi-1-ghep-sai-canh-va-goc-oi-dien"></span>
 
-```text
-TAM GIÁC
-│
-├── 1. Thành phần cơ bản
-│   ├── Đỉnh – cạnh – góc
-│   ├── Chu vi – diện tích
-│   └── Phân loại tam giác
-│
-├── 2. Quan hệ góc
-│   ├── Tổng ba góc bằng 180°
-│   ├── Góc ngoài
-│   └── So sánh góc – cạnh
-│
-├── 3. Quan hệ cạnh
-│   ├── Bất đẳng thức tam giác
-│   ├── So sánh cạnh – góc đối diện
-│   └── Điều kiện tồn tại tam giác
-│
-├── 4. Tam giác đặc biệt
-│   ├── Tam giác cân
-│   ├── Tam giác đều
-│   └── Tam giác vuông
-│
-└── 5. Hai tam giác bằng nhau
-    ├── c.c.c
-    ├── c.g.c
-    ├── g.c.g
-    └── Trường hợp tam giác vuông
-```
+> **TÍNH CHẤT — So sánh cạnh và góc**
+>
+> Trong cùng một tam giác, cạnh dài hơn đối diện góc lớn hơn và ngược lại. Hai cạnh bằng nhau khi và chỉ khi hai góc đối diện bằng nhau.
 
----
+Ví dụ A bằng \(45^\circ\), B bằng \(60^\circ\), C bằng \(75^\circ\) thì \(BC<CA<AB\). Cạnh huyền của tam giác vuông luôn dài nhất.
 
-### Minh họa trực quan
+<div data-thcs-cd-application="GEO14MICRO_016">Vận dụng chưa tải.</div>
 
-#### 1. Tam giác cân
+### 2.2. Bất đẳng thức tam giác
+<span id="36-bat-ang-thuc-tam-giac"></span>
+<span id="vi-du_1"></span>
+<span id="loi-2-dung-bat-ang-thuc-tam-giac-thieu-ieu-kien"></span>
 
-<p align="center">
-  <img src="../../assets/geometry/14/14-tam-giac-can-v1.svg" alt="Minh họa tam giác cân" width="520">
-</p>
+> **TÍNH CHẤT — Điều kiện ba cạnh**
+>
+> Với ba cạnh dương a,b,c của tam giác, \(|a-b|<c<a+b\).
 
-> Trong tam giác cân, hai góc ở đáy bằng nhau. Đặc biệt, **đường trung tuyến kẻ từ đỉnh cân xuống đáy** đồng thời là đường cao và đường phân giác của góc ở đỉnh.
+Nếu a,b,c dương và c lớn nhất, chỉ cần kiểm a+b>c. Ba đoạn 3,4,8 không tạo thành tam giác; 3,4,7 cũng không vì tổng bằng cạnh lớn nhất. Nếu hai cạnh là 5 và 8 cm, cạnh còn lại x phải thỏa \(3<x<13\) cm.
 
-#### 2. Định lý Pythagore
+<div data-thcs-cd-application="GEO14MICRO_002">Vận dụng chưa tải.</div>
 
-<p align="center">
-  <img src="../../assets/geometry/14/14-pythagore-v1.svg" alt="Minh họa định lý Pythagore" width="540">
-</p>
+### 2.3. Đường vuông góc, đường xiên và trung trực
+<span id="36a-uong-vuong-goc-uong-xien-va-uong-trung-truc"></span>
+<span id="loi-5-quen-ieu-kien-thuoc-oan-khi-chung-minh-trung-iem"></span>
 
-> Với tam giác `ABC` vuông tại `A`, cạnh huyền là `BC` và định lý Pythagore cho: `BC² = AB² + AC²`.
+> **TÍNH CHẤT — Khoảng cách đến đường thẳng**
+>
+> Từ A ngoài đường thẳng d, AH vuông góc d tại H; nếu B thuộc d và B khác H thì \(AH<AB\).
 
----
+Trong tam giác AHB vuông tại H, AB là cạnh huyền nên dài hơn AH. AH là khoảng cách từ A đến d; nếu A thuộc d thì khoảng cách bằng 0.
 
-## 🎯 2. Mục tiêu cần đạt
+> **ĐỊNH NGHĨA — Đường trung trực**
+>
+> Đường trung trực của đoạn AB đi qua trung điểm và vuông góc AB. Một điểm thuộc trung trực khi và chỉ khi cách đều A và B.
 
-Sau khi hoàn thành chuyên đề, học sinh cần:
+Nếu PA=PB, P thuộc trung trực AB, không nhất thiết là trung điểm. Dựng bằng hai cung tròn tâm A,B cùng bán kính lớn hơn AB/2, lấy đường thẳng qua hai giao điểm.
 
-- [ ] Nhận biết và phân loại được các loại tam giác.
-- [ ] Sử dụng thành thạo tổng ba góc trong tam giác và góc ngoài.
-- [ ] Hiểu và áp dụng bất đẳng thức tam giác.
-- [ ] Biết so sánh cạnh dựa vào góc và ngược lại.
-- [ ] Nắm chắc tính chất và dấu hiệu nhận biết tam giác cân, đều, vuông.
-- [ ] Nhận dạng đúng các trường hợp bằng nhau của hai tam giác.
-- [ ] Biết chọn cặp tam giác thích hợp để chứng minh hai đoạn thẳng hoặc hai góc bằng nhau.
-- [ ] Trình bày được một chứng minh hình học theo chuỗi giả thiết → lập luận → kết luận.
+<div data-thcs-cd-application="GEO14MICRO_003">Vận dụng chưa tải.</div>
 
----
+<div data-thcs-cd-application="GEO14MICRO_006">Vận dụng chưa tải.</div>
 
-## 📖 3. Kiến thức cốt lõi
+## 3. Tam giác đặc biệt
 
-![Infographic góc, cạnh và bất đẳng thức tam giác](../../assets/infographics/14/14-02-goc-canh-bat-dang-thuc.svg)
+### 3.1. Tam giác cân và đều
+<span id="37-tam-giac-ac-biet"></span>
+<span id="tam-giac-can"></span>
+<span id="dau-hieu-nhan-biet"></span>
+<span id="tam-giac-eu"></span>
+<span id="dau-hieu-thuong-dung"></span>
+<span id="1-tam-giac-can"></span>
 
-> Infographic này tóm tắt ba công cụ nền: tổng góc, quan hệ cạnh–góc đối diện và điều kiện tồn tại tam giác.
+![Tam giác cân và hai cạnh bên bằng nhau](../../assets/geometry/14/14-tam-giac-can-v1.svg)
 
-### 3.1. Tam giác và ký hiệu
+> **TÍNH CHẤT — Tam giác cân**
+>
+> Tam giác ABC cân tại A khi AB=AC; khi đó \(\angle B=\angle C\). Ngược lại, hai góc bằng nhau thì tam giác cân tại đỉnh còn lại.
 
-Tam giác `ABC` được tạo bởi ba điểm `A, B, C` không thẳng hàng và ba đoạn thẳng:
+Nếu M là trung điểm BC, hai tam giác ABM và ACM bằng nhau theo c.c.c (AB=AC, BM=CM, AM chung). Suy ra góc BAM=MAC, và hai góc AMB, AMC kề bù bằng nhau, nên mỗi góc bằng \(90^\circ\). Vậy trung tuyến từ đỉnh cân đồng thời là phân giác, đường cao và đường trung trực đáy (xét đường thẳng chứa nó).
 
-- `AB`
-- `BC`
-- `CA`
+Tam giác đều có ba cạnh bằng nhau, tương đương ba góc \(60^\circ\). Tam giác cân có một góc \(60^\circ\) là tam giác đều. Tam giác vuông cân có hai góc nhọn \(45^\circ\).
 
-Ba góc tương ứng là:
+<div data-thcs-cd-application="GEO14MICRO_004">Vận dụng chưa tải.</div>
 
-- `∠A = ∠BAC`
-- `∠B = ∠ABC`
-- `∠C = ∠ACB`
+### 3.2. Tam giác vuông và Pythagore
+<span id="tam-giac-vuong"></span>
+<span id="inh-ly-pythagore"></span>
+<span id="inh-ly-pythagore-ao"></span>
+<span id="vi-du_2"></span>
+<span id="2-inh-ly-pythagore"></span>
+<span id="loi-6-dung-pythagore-cho-tam-giac-chua-chung-minh-vuong"></span>
 
-Chu vi:
+![Tam giác vuông và định lí Pythagore](../../assets/geometry/14/14-pythagore-v1.svg)
 
-`P = AB + BC + CA`
+> **CÔNG THỨC — Pythagore (kết nối CĐ18)**
+>
+> Nếu ABC vuông tại A thì \(BC^2=AB^2+AC^2\). Ngược lại, nếu tam giác có đẳng thức này thì vuông tại A.
 
-Diện tích:
+Ví dụ tam giác có cạnh 3,4,5 cm vuông vì \(3^2+4^2=5^2\). Nếu biết hai cạnh góc vuông 6 và 8 cm thì cạnh huyền bằng 10 cm. Đây là kiến thức liên hệ CĐ18, không thay chuẩn Core Readiness CĐ14.
 
-`S = 1/2 · a · h`
+## 4. Hai tam giác bằng nhau
 
-trong đó `a` là độ dài đáy và `h` là chiều cao tương ứng.
+### 4.1. Tương ứng và c.c.c
+<span id="38-hai-tam-giac-bang-nhau"></span>
+<span id="38a-thu-tu-inh-tuong-ung"></span>
+<span id="truong-hop-canh-canh-canh-ccc"></span>
+<span id="loi-4-viet-sai-thu-tu-hai-tam-giac-bang-nhau"></span>
 
----
+> **ĐỊNH NGHĨA — Hai tam giác bằng nhau**
+>
+> Các cạnh tương ứng và góc tương ứng của chúng lần lượt bằng nhau. Viết \(\triangle ABC=\triangle DEF\) nghĩa là A tương ứng D, B tương ứng E, C tương ứng F.
 
-### 3.2. Phân loại tam giác
+> **QUY TẮC — Cạnh – cạnh – cạnh**
+>
+> Ba cặp cạnh tương ứng bằng nhau thì hai tam giác bằng nhau.
 
-#### Theo cạnh
+Ví dụ AB=DE, BC=EF, CA=FD thì \(\triangle ABC=\triangle DEF\) (c.c.c), suy ra góc B bằng góc E. Chú ý thứ tự đỉnh. Có thể dựng phân giác góc xOy bằng compa: lấy A,B trên hai tia sao cho OA=OB>0; hai đường tròn tâm A,B bán kính OA gặp nhau tại O và M trong góc không suy biến; OAM và OBM bằng nhau theo c.c.c nên OM là phân giác.
 
-- **Tam giác thường:** ba cạnh không có quan hệ đặc biệt.
-- **Tam giác cân:** có hai cạnh bằng nhau.
-- **Tam giác đều:** có ba cạnh bằng nhau.
+<div data-thcs-cd-application="GEO14MICRO_009">Vận dụng chưa tải.</div>
 
-#### Theo góc
+### 4.2. C.g.c và g.c.g
+<span id="truong-hop-canh-goc-canh-cgc"></span>
+<span id="truong-hop-goc-canh-goc-gcg"></span>
+<span id="loi-3-dung-cgc-nhung-goc-khong-xen-giua"></span>
 
-- **Tam giác nhọn:** ba góc đều nhỏ hơn `90°`.
-- **Tam giác vuông:** có một góc bằng `90°`.
-- **Tam giác tù:** có một góc lớn hơn `90°`.
+> **QUY TẮC — Cạnh – góc – cạnh**
+>
+> Hai cặp cạnh và góc xen giữa tương ứng bằng nhau thì hai tam giác bằng nhau.
 
-> Một tam giác không thể có hai góc vuông hoặc hai góc tù vì tổng ba góc chỉ bằng `180°`.
+Ví dụ AB=DE, AC=DF, góc A bằng góc D, suy ra ABC và DEF bằng nhau. Góc không xen giữa chưa đủ cho tiêu chuẩn tổng quát.
 
----
+> **QUY TẮC — Góc – cạnh – góc**
+>
+> Một cặp cạnh và hai góc kề cạnh ấy tương ứng bằng nhau thì hai tam giác bằng nhau.
 
-### 3.3. Tổng ba góc trong tam giác
+Ví dụ BC=EF, góc B bằng E, góc C bằng F, suy ra ABC và DEF bằng nhau. Nếu biết hai góc và cạnh không nằm giữa, tính góc thứ ba trước rồi chọn g.c.g.
 
-Với mọi tam giác `ABC`:
+<div data-thcs-cd-application="GEO14MICRO_010">Vận dụng chưa tải.</div>
 
-`∠A + ∠B + ∠C = 180°`
+<div data-thcs-cd-application="GEO14MICRO_011">Vận dụng chưa tải.</div>
 
-#### Ví dụ
+### 4.3. Các trường hợp tam giác vuông
+<span id="truong-hop-tam-giac-vuong"></span>
+<span id="hai-truong-hop-thuong-dung-them-cho-tam-giac-vuong"></span>
 
-Nếu `∠A = 50°`, `∠B = 60°` thì:
+> **QUY TẮC — Bằng nhau của tam giác vuông**
+>
+> Hai tam giác vuông bằng nhau nếu có hai cạnh góc vuông tương ứng bằng nhau; hoặc cạnh góc vuông và góc nhọn kề; hoặc cạnh huyền và góc nhọn; hoặc cạnh huyền và một cạnh góc vuông tương ứng bằng nhau.
 
-`∠C = 180° - 50° - 60° = 70°`
+| Dữ kiện | Căn cứ |
+| --- | --- |
+| Hai cạnh góc vuông | c.g.c |
+| Cạnh góc vuông và góc nhọn kề | g.c.g |
+| Cạnh huyền và góc nhọn | Suy góc nhọn còn lại rồi g.c.g |
+| Cạnh huyền và cạnh góc vuông | Trường hợp riêng |
 
----
+Ví dụ ABC vuông A, DEF vuông D, BC=EF và AB=DE, suy ra \(\triangle ABC=\triangle DEF\) theo cạnh huyền – cạnh góc vuông. Không cần dùng Pythagore để áp dụng tiêu chuẩn này.
 
-### 3.4. Góc ngoài của tam giác
+<div data-thcs-cd-application="GEO14MICRO_013">Vận dụng chưa tải.</div>
 
-Góc ngoài tại một đỉnh bằng tổng hai góc trong không kề với nó.
+### 4.4. Chọn tam giác để chứng minh
 
-Ví dụ, kéo dài `BC` qua `C` đến `D`:
+Muốn chứng minh hai đoạn hoặc góc bằng nhau, chọn hai tam giác chứa chúng, xác định tương ứng, tìm dữ kiện đủ rồi kết luận bằng nhau. Cuối cùng suy ra đúng cạnh hoặc góc cần chứng minh. Ví dụ chứng minh trung điểm cần cả thuộc đoạn và cách đều hai đầu; chứng minh phân giác cần cả nằm trong góc và hai góc bằng nhau. Hình vẽ chỉ minh họa.
 
-`∠ACD = ∠A + ∠B`
+**Ôn lại:**
 
-Do đó góc ngoài luôn lớn hơn mỗi góc trong không kề với nó.
+<span id="1-ban-o-kien-thuc"></span>
+<span id="minh-hoa-truc-quan"></span>
+<span id="2-muc-tieu-can-at"></span>
+<span id="3-kien-thuc-cot-loi"></span>
+<span id="4-kien-thuc-lien-quan"></span>
+<span id="kien-thuc-can-truoc"></span>
+<span id="kien-thuc-su-dung-tiep"></span>
+<span id="7-loi-sai-thuong-gap"></span>
+<span id="8-luyen-tap-tiep-theo"></span>
+<span id="9-tu-kiem-tra-muc-o-san-sang"></span>
+<span id="10-lien-ket-roadmap"></span>
+<span id="11-ieu-kien-hoan-thanh"></span>
 
----
+[CĐ13 – Góc](../13-goc-va-duong-thang/index.md) · [CĐ15 – Các đường đồng quy](../15-duong-dong-quy/index.md) · [CĐ18 – Hệ thức lượng](../18-he-thuc-luong/index.md).
 
-### 3.5. Quan hệ giữa cạnh và góc đối diện
+## Các dạng bài cần nắm vững { #5-cac-dang-bai-can-nam-vung }
 
-Trong một tam giác:
+### Dạng 1 – Tính góc trong tam giác { #dang-1-tinh-goc-trong-tam-giac }
 
-- Góc lớn hơn đối diện cạnh lớn hơn.
-- Cạnh lớn hơn đối diện góc lớn hơn.
-
-Ví dụ:
-
-Nếu `∠A > ∠B` thì `BC > AC`.
-
-Ngược lại, nếu `BC > AC` thì `∠A > ∠B`.
-
-> ⚠️ Khi so sánh phải ghép **đúng cạnh với góc đối diện**.
-
----
-
-### 3.6. Bất đẳng thức tam giác
-
-Trong một tam giác, tổng độ dài hai cạnh bất kỳ lớn hơn cạnh còn lại:
-
-`AB + AC > BC`
-
-`AB + BC > AC`
-
-`AC + BC > AB`
-
-Tương đương, nếu ba độ dài là `a, b, c`, điều kiện tồn tại tam giác có thể viết gọn:
-
-`|a - b| < c < a + b`
-
-#### Ví dụ
-
-Ba đoạn `3 cm, 4 cm, 8 cm` không lập thành tam giác vì:
-
-`3 + 4 < 8`
-
----
-
-### 3.6A. Đường vuông góc, đường xiên và đường trung trực
-
-Từ điểm \(A\) ngoài đường thẳng \(d\), nếu \(AH\perp d\) và \(B\in d, B\ne H\), thì:
-
-\[
-AH<AB.
-\]
-
-Nói cách khác, đoạn vuông góc là đoạn ngắn nhất từ một điểm đến một đường thẳng.
-
-**Đường trung trực** của đoạn \(AB\) là đường thẳng vuông góc với \(AB\) tại trung điểm của \(AB\).
-
-Tính chất hai chiều:
-
-- nếu \(P\) nằm trên trung trực \(AB\) thì \(PA=PB\);
-- nếu \(PA=PB\) thì \(P\) nằm trên trung trực \(AB\).
-
-> Đây là Core lớp 7; không được thay bằng việc nhìn hình thấy hai đoạn “có vẻ bằng nhau”.
-
-![Infographic tam giác đặc biệt và Pythagore](../../assets/infographics/14/14-03-tam-giac-dac-biet-pythagore.svg)
-
-> Dùng bản này để phân biệt nhanh tam giác cân, đều, vuông và hai chiều của định lý Pythagore.
-
-### 3.7. Tam giác đặc biệt
-
-#### Tam giác cân
-
-Tam giác `ABC` cân tại `A` nếu:
-
-`AB = AC`
-
-Khi đó:
-
-`∠B = ∠C`
-
-Nếu `M` là trung điểm của đáy `BC` thì trong tam giác cân tại `A`, đường trung tuyến `AM` đồng thời là đường cao và đường phân giác:
-
-`AM ⟂ BC`
-
-và:
-
-`∠BAM = ∠MAC`
-
-##### Dấu hiệu nhận biết
-
-Nếu trong một tam giác có hai góc bằng nhau thì tam giác đó cân.
-
-Tức là:
-
-`∠B = ∠C ⇒ AB = AC`
-
----
-
-#### Tam giác đều
-
-Tam giác đều có ba cạnh bằng nhau:
-
-`AB = BC = CA`
-
-Suy ra:
-
-`∠A = ∠B = ∠C = 60°`
-
-##### Dấu hiệu thường dùng
-
-- Ba cạnh bằng nhau.
-- Ba góc bằng nhau.
-- Một tam giác cân có một góc bằng `60°` thì là tam giác đều.
-
----
-
-#### Tam giác vuông
-
-Tam giác vuông có một góc bằng `90°`.
-
-Nếu `∠A = 90°` thì:
-
-- `BC` là cạnh huyền.
-- `AB`, `AC` là hai cạnh góc vuông.
-
-> **Core-Support / kết nối CĐ18:** Pythagore được giữ trên trang này như kiến thức liên hệ, nhưng không tính vào Core Readiness CĐ14 theo mapping KNTT hiện tại.
-
-##### Định lý Pythagore
-
-Trong tam giác vuông:
-
-`BC² = AB² + AC²`
-
-##### Định lý Pythagore đảo
-
-Nếu một tam giác có:
-
-`BC² = AB² + AC²`
-
-thì tam giác vuông tại `A`.
-
-##### Ví dụ
-
-Tam giác có các cạnh `3, 4, 5` là tam giác vuông vì:
-
-`3² + 4² = 5²`
-
----
-
-![Infographic hai tam giác bằng nhau](../../assets/infographics/14/14-04-hai-tam-giac-bang-nhau.svg)
-
-> Trước khi chứng minh, hãy xác định cặp tam giác chứa hai yếu tố cần so sánh rồi chọn đúng trường hợp bằng nhau.
-
-### 3.8. Hai tam giác bằng nhau
-
-Hai tam giác bằng nhau khi các cạnh và góc tương ứng bằng nhau.
-
-Ký hiệu:
-
-`ΔABC = ΔDEF`
-
-thì thứ tự chữ cái phải thể hiện đúng sự tương ứng:
-
-- `A ↔ D`
-- `B ↔ E`
-- `C ↔ F`
-
----
-
-### 3.8A. Thứ tự đỉnh tương ứng
-
-Khi viết \(\triangle ABC=\triangle DEF\), thứ tự chữ phải biểu diễn đúng:
-
-\[
-A\leftrightarrow D,\quad B\leftrightarrow E,\quad C\leftrightarrow F.
-\]
-
-Từ đó mới suy ra đúng các cạnh/góc tương ứng. Viết sai thứ tự có thể làm toàn bộ phần suy luận sau sai dù tiêu chuẩn bằng nhau được chọn đúng.
-
-#### Trường hợp cạnh – cạnh – cạnh (c.c.c)
-
-Nếu ba cạnh của tam giác này lần lượt bằng ba cạnh của tam giác kia thì hai tam giác bằng nhau.
-
-`AB = DE`
-
-`BC = EF`
-
-`CA = FD`
-
-⇒ `ΔABC = ΔDEF`
-
----
-
-#### Trường hợp cạnh – góc – cạnh (c.g.c)
-
-Nếu hai cạnh và góc xen giữa của tam giác này lần lượt bằng hai cạnh và góc xen giữa của tam giác kia thì hai tam giác bằng nhau.
-
-> Từ khóa quan trọng: **góc xen giữa**.
-
----
-
-#### Trường hợp góc – cạnh – góc (g.c.g)
-
-Nếu một cạnh và hai góc kề cạnh ấy của tam giác này lần lượt bằng một cạnh và hai góc kề cạnh tương ứng của tam giác kia thì hai tam giác bằng nhau.
-
----
-
-#### Trường hợp tam giác vuông
-
-Một trường hợp quan trọng:
-
-Hai tam giác vuông có cạnh huyền và một cạnh góc vuông tương ứng bằng nhau thì bằng nhau.
-
-Đây là công cụ rất hay dùng trong các bài chứng minh trung điểm, phân giác và vuông góc.
-
----
-
-#### Hai trường hợp thường dùng thêm cho tam giác vuông
-
-Xét hai tam giác `ABC`, `DEF` **vuông lần lượt tại `A` và `D`**. Ngoài trường hợp cạnh huyền – cạnh góc vuông đã học, có hai cách nhận biết thuận tiện:
-
-> **Gợi ý tự phác hình:** Vẽ riêng hai tam giác vuông `ABC` và `DEF`, đánh dấu góc vuông tại `A`, `D`. Với **cạnh huyền – góc nhọn**, đánh dấu `BC = EF` và `∠B = ∠E`. Với **cạnh góc vuông – góc nhọn kề**, dùng một hình khác và đánh dấu `AB = DE` cùng `∠B = ∠E`. **Chỉ đánh dấu dữ kiện của từng trường hợp**, không gộp cả hai bộ điều kiện lên một hình.
-
-| Dữ kiện tương ứng | Vì sao đủ để kết luận bằng nhau? |
-|---|---|
-| `BC = EF` (cạnh huyền) và `∠B = ∠E` (góc nhọn) | Hai góc vuông đã bằng nhau; thêm một góc nhọn và cạnh huyền tương ứng xác định được hai tam giác bằng nhau |
-| `AB = DE` (cạnh góc vuông) và `∠B = ∠E` (góc nhọn kề cạnh ấy) | `∠A = ∠D = 90°`, `∠B = ∠E`, cạnh `AB` nằm giữa hai góc tương ứng ⇒ áp dụng `g.c.g` |
-
-**Ví dụ chọn dấu hiệu.** Hai tam giác vuông có `BC = EF` và `∠B = ∠E` thì bằng nhau theo **cạnh huyền – góc nhọn**, không cần đo thêm cạnh góc vuông còn lại. Kết luận theo đúng đỉnh tương ứng: `ΔABC = ΔDEF`.
-
-**Tự kiểm tra:** Có xác nhận hai góc vuông không? Cạnh và góc nhọn được ghép **đúng vị trí tương ứng** chưa? Không kết luận bằng nhau chỉ vì hình vẽ trông giống nhau.
-
----
-
-## 🔗 4. Kiến thức liên quan
-
-### Kiến thức cần trước
-
-- [13. Góc và quan hệ giữa các đường thẳng](../13-goc-va-duong-thang/index.md)
-
-Học sinh cần chắc:
-
-- góc đối đỉnh;
-- góc kề bù;
-- song song;
-- vuông góc;
-- so le trong, đồng vị.
-
-### Kiến thức sử dụng tiếp
-
-- [15. Các đường đồng quy trong tam giác](../15-duong-dong-quy/index.md)
-- [17. Định lý Thales và tam giác đồng dạng](../17-thales-dong-dang/index.md)
-- [18. Hệ thức lượng trong tam giác vuông](../18-he-thuc-luong/index.md)
-- [19. Đường tròn](../19-duong-tron/index.md)
-
----
-
-## 🧩 5. Các dạng bài cần nắm vững
-
-### Dạng 1 – Tính góc trong tam giác
-
-#### Dấu hiệu
+#### Dấu hiệu { #dau-hieu }
 
 Biết hai góc, hoặc biết quan hệ giữa các góc.
 
-#### Phương pháp
+#### Phương pháp { #phuong-phap }
 
 Dùng:
 
 `∠A + ∠B + ∠C = 180°`
 
-#### Ví dụ
+#### Ví dụ { #vi-du_3 }
 
 Tam giác `ABC` có:
 
@@ -444,7 +231,7 @@ Ta có:
 
 ---
 
-### Dạng 2 – Tính góc ngoài
+### Dạng 2 – Tính góc ngoài { #dang-2-tinh-goc-ngoai }
 
 Dùng một trong hai cách:
 
@@ -453,7 +240,7 @@ Dùng một trong hai cách:
 
 ---
 
-### Dạng 3 – Kiểm tra ba đoạn có tạo thành tam giác không
+### Dạng 3 – Kiểm tra ba đoạn có tạo thành tam giác không { #dang-3-kiem-tra-ba-oan-co-tao-thanh-tam-giac-khong }
 
 Sắp xếp `a ≤ b ≤ c`, chỉ cần kiểm tra:
 
@@ -463,7 +250,7 @@ Nếu không thỏa, không tồn tại tam giác.
 
 ---
 
-### Dạng 4 – Tìm khoảng giá trị của một cạnh
+### Dạng 4 – Tìm khoảng giá trị của một cạnh { #dang-4-tim-khoang-gia-tri-cua-mot-canh }
 
 Nếu biết hai cạnh `a, b`, cạnh thứ ba `x` phải thỏa:
 
@@ -475,7 +262,7 @@ Ví dụ với hai cạnh `5` và `8`:
 
 ---
 
-### Dạng 5 – So sánh cạnh và góc
+### Dạng 5 – So sánh cạnh và góc { #dang-5-so-sanh-canh-va-goc }
 
 Muốn so sánh cạnh → tìm góc đối diện.
 
@@ -483,16 +270,16 @@ Muốn so sánh góc → tìm cạnh đối diện.
 
 ---
 
-### Dạng 6 – Nhận biết tam giác cân hoặc đều
+### Dạng 6 – Nhận biết tam giác cân hoặc đều { #dang-6-nhan-biet-tam-giac-can-hoac-eu }
 
-#### Chứng minh tam giác cân
+#### Chứng minh tam giác cân { #chung-minh-tam-giac-can }
 
 Có thể chứng minh:
 
 - hai cạnh bằng nhau;
 - hoặc hai góc bằng nhau.
 
-#### Chứng minh tam giác đều
+#### Chứng minh tam giác đều { #chung-minh-tam-giac-eu }
 
 Có thể chứng minh:
 
@@ -502,15 +289,15 @@ Có thể chứng minh:
 
 ---
 
-### Dạng 7 – Dùng Pythagore
+### Dạng 7 – Dùng Pythagore { #dang-7-dung-pythagore }
 
-#### Tính cạnh
+#### Tính cạnh { #tinh-canh }
 
 Nếu vuông tại `A`:
 
 `BC² = AB² + AC²`
 
-#### Nhận biết tam giác vuông
+#### Nhận biết tam giác vuông { #nhan-biet-tam-giac-vuong }
 
 Nếu cạnh lớn nhất là `c` và:
 
@@ -520,7 +307,7 @@ thì tam giác vuông.
 
 ---
 
-### Dạng 8 – Chứng minh hai tam giác bằng nhau
+### Dạng 8 – Chứng minh hai tam giác bằng nhau { #dang-8-chung-minh-hai-tam-giac-bang-nhau }
 
 Quy trình:
 
@@ -530,13 +317,13 @@ Quy trình:
 4. Kết luận hai tam giác bằng nhau.
 5. Suy ra cặp cạnh/góc cần chứng minh.
 
-#### Mẹo quan trọng
+#### Mẹo quan trọng { #meo-quan-trong }
 
 Nếu cần chứng minh `AM = AN`, hãy tìm hai tam giác chứa `AM` và `AN` rồi thử chứng minh chúng bằng nhau.
 
 ---
 
-### Dạng 9 – Chứng minh trung điểm
+### Dạng 9 – Chứng minh trung điểm { #dang-9-chung-minh-trung-iem }
 
 Muốn chứng minh `M` là trung điểm của `AB`, cần hai điều kiện:
 
@@ -547,7 +334,7 @@ Không được chỉ chứng minh `MA = MB`.
 
 ---
 
-### Dạng 10 – Chứng minh phân giác hoặc vuông góc
+### Dạng 10 – Chứng minh phân giác hoặc vuông góc { #dang-10-chung-minh-phan-giac-hoac-vuong-goc }
 
 Thường dùng hai tam giác bằng nhau để suy ra:
 
@@ -556,7 +343,7 @@ Thường dùng hai tam giác bằng nhau để suy ra:
 
 ---
 
-## 🚀 6. Dạng bài thi vào lớp 10
+## 6. Dạng bài thi vào lớp 10 { #6-dang-bai-thi-vao-lop-10 }
 
 | Dạng | Mức ưu tiên |
 |---|:---:|
@@ -573,93 +360,4 @@ Trong Roadmap ôn thi vào lớp 10, kiến thức tam giác được xem là n�
 
 ---
 
-## ⚠️ 7. Lỗi sai thường gặp
-
-#### ❌ Lỗi 1 – Ghép sai cạnh và góc đối diện
-
-Trong `ΔABC`:
-
-- cạnh `BC` đối diện `∠A`;
-- cạnh `CA` đối diện `∠B`;
-- cạnh `AB` đối diện `∠C`.
-
----
-
-#### ❌ Lỗi 2 – Dùng bất đẳng thức tam giác thiếu điều kiện
-
-Không được chỉ kiểm tra một tổng bất kỳ nếu chưa xác định cạnh lớn nhất.
-
----
-
-#### ❌ Lỗi 3 – Dùng c.g.c nhưng góc không xen giữa
-
-Hai cạnh và một góc bất kỳ chưa đủ để kết luận hai tam giác bằng nhau.
-
----
-
-#### ❌ Lỗi 4 – Viết sai thứ tự hai tam giác bằng nhau
-
-Nếu `A ↔ D`, `B ↔ E`, `C ↔ F` thì phải viết:
-
-`ΔABC = ΔDEF`
-
-Thứ tự sai sẽ dẫn đến suy luận cạnh/góc tương ứng sai.
-
----
-
-#### ❌ Lỗi 5 – Quên điều kiện thuộc đoạn khi chứng minh trung điểm
-
-`MA = MB` chưa đủ để kết luận `M` là trung điểm của `AB`.
-
----
-
-#### ❌ Lỗi 6 – Dùng Pythagore cho tam giác chưa chứng minh vuông
-
-Định lý Pythagore chỉ được dùng sau khi biết tam giác vuông.
-
----
-
-## 📝 8. Luyện tập tiếp theo
-
-Micro-practice trong Learning Cards kiểm tra nhanh ngay sau khi học. Luyện sâu tại **Practice Room**.
-
-[🎯 Mở Practice Room](bai-tap.md){ .md-button .md-button--primary }
-
-!!! info "Geometry Architecture v1"
-    Hình vẽ chỉ minh họa; mọi quan hệ dùng trong lời giải phải đến từ giả thiết, dựng hình hợp lệ hoặc bước đã chứng minh.
-
-## ✅ 9. Tự kiểm tra mức độ sẵn sàng
-
-[✅ Bắt đầu Core Readiness Check](tu-kiem-tra.md){ .md-button .md-button--primary }
-
-Readiness chỉ tính KNTT Core, chấm sau khi nộp và dùng Soft Mastery.
-
-## 🔄 10. Liên kết Roadmap
-
-- **← Trước:** [13. Góc và quan hệ giữa các đường thẳng](../13-goc-va-duong-thang/index.md)
-- **→ Tiếp theo:** [15. Các đường đồng quy trong tam giác](../15-duong-dong-quy/index.md)
-- **→ Liên hệ mạnh:** [17. Định lý Thales và tam giác đồng dạng](../17-thales-dong-dang/index.md)
-- **→ Liên hệ mạnh:** [18. Hệ thức lượng trong tam giác vuông](../18-he-thuc-luong/index.md)
-
-- **✏️ Luyện tập:** [Bài tập Chuyên đề 14](bai-tap.md)
-- **✅ Tự kiểm tra:** [Tự kiểm tra Chuyên đề 14](tu-kiem-tra.md)
-
-Xem toàn bộ hệ thống tại [Blueprint 25 chuyên đề](../../roadmap/blueprint-25-chuyen-de.md).
-
----
-
-## 🏁 11. Điều kiện hoàn thành
-
-- [ ] Nắm chắc tổng góc, cạnh–góc và bất đẳng thức tam giác.
-- [ ] Biết đường vuông góc ngắn hơn đường xiên.
-- [ ] Dùng đúng hai chiều của tính chất đường trung trực.
-- [ ] Viết đúng thứ tự đỉnh tương ứng khi chứng minh hai tam giác bằng nhau.
-- [ ] Dùng đúng c.c.c, c.g.c, g.c.g và trường hợp tam giác vuông.
-- [ ] Core Readiness đạt khoảng **80%** hoặc đã chữa hiểu các lỗi còn lại.
-
-!!! note "Soft Mastery"
-    Không cần đạt 100% mới được học tiếp.
-
-[🎯 Practice Room](bai-tap.md){ .md-button .md-button--primary }
-[✅ Core Readiness](tu-kiem-tra.md){ .md-button }
-[→ 15 – Các đường đồng quy](../15-duong-dong-quy/index.md){ .md-button }
+Tham chiếu vị trí bài luyện: giữ mapping CT14 hiện hữu trong hooks/entrance10_links_r20.py; kiểm nội dung thực, bài đại diện còn thiếu và đích mở ở bước coverage. Mức ưu tiên là Roadmap, không suy thành tần suất đề thi.

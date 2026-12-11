@@ -1,369 +1,220 @@
-# Chuyên đề 16 – Tứ giác và các hình đặc biệt
+# Chuyên đề 16 – Tứ giác và các hình đặc biệt { #chuyen-e-16-tu-giac-va-cac-hinh-ac-biet }
 
-> **Trạng thái:** Đã kiểm định nội dung học thuật; cấu trúc Roadmap chuẩn 11 mục.
+Từ tam giác, ta chuyển sang tứ giác. Hình thang, hình bình hành, hình chữ nhật, hình thoi và hình vuông có những quan hệ bao hàm. Để chứng minh một hình đặc biệt, em cần chọn đúng dấu hiệu; sau khi xác định loại hình mới dùng tính chất của nó.
+
+## 1. Tứ giác và hình thang
+
+### 1.1. Tứ giác lồi và tổng góc
+<span id="31-tong-cac-goc-trong-mot-tu-giac"></span>
+
+Tứ giác ABCD gồm các cạnh AB, BC, CD, DA, không có hai cạnh cùng nằm trên một đường thẳng. Xét tứ giác lồi: với mỗi cạnh, hai đỉnh còn lại ở cùng một phía của đường thẳng chứa cạnh. Hai đường chéo là AC, BD; trong tứ giác lồi chúng cắt nhau tại một điểm nằm giữa hai đầu của mỗi đường.
+
+> **TÍNH CHẤT — Tổng góc tứ giác**
 >
-> **Lớp trọng tâm:** 8
-> **Mạch kiến thức:** Hình học
-> **Mức ưu tiên:** ⭐⭐⭐⭐⭐
+> Tổng bốn góc trong của tứ giác lồi bằng \(360^\circ\).
 
----
+Kẻ AC, tứ giác được chia thành hai tam giác, tổng góc bằng \(180^\circ+180^\circ\). Ví dụ ba góc bằng \(80^\circ,95^\circ,105^\circ\), góc còn lại bằng \(80^\circ\).
 
-## 🧭 1. Bản đồ kiến thức
+<div data-thcs-cd-application="GEO16MICRO_001">Vận dụng chưa tải.</div>
 
-```text
-TỨ GIÁC
-│
-├── Hình thang
-│   ├── Một cặp cạnh đối song song
-│   └── Hình thang cân
-│
-├── Hình bình hành
-│   ├── Hai cặp cạnh đối song song
-│   ├── Cạnh đối bằng nhau
-│   └── Hai đường chéo cắt nhau tại trung điểm
-│
-├── Hình chữ nhật
-│   ├── Hình bình hành có 4 góc vuông
-│   └── Hai đường chéo bằng nhau
-│
-├── Hình thoi
-│   ├── Hình bình hành có 4 cạnh bằng nhau
-│   └── Hai đường chéo vuông góc, phân giác góc
-│
-└── Hình vuông
-    └── Vừa là hình chữ nhật, vừa là hình thoi
-```
+### 1.2. Hình thang
+<span id="1-hinh-thang"></span>
+<span id="32-hinh-thang"></span>
 
-Mạch tư duy trọng tâm:
+![Hình thang](../../assets/geometry/16/16-hinh-thang-v1.svg)
 
-**nhận dạng dấu hiệu → gọi đúng tên hình → dùng tính chất → suy ra cạnh, góc, đường chéo hoặc chứng minh hình đặc biệt.**
+> **ĐỊNH NGHĨA — Hình thang**
+>
+> Hình thang là tứ giác có ít nhất một cặp cạnh đối song song.
 
-### Infographic 1 – Tổng quan chuyên đề
+Nếu AB song song CD, AB và CD là hai đáy, AD và BC là hai cạnh bên. Hai góc kề một cạnh bên bù nhau, chẳng hạn \(\angle A+\angle D=180^\circ\). Đường cao nối hai đường thẳng chứa đáy và vuông góc với chúng. Theo định nghĩa này, hình bình hành cũng là hình thang.
 
-![Infographic tổng quan Chuyên đề 16 – Tứ giác và các hình đặc biệt](../../assets/infographics/16/16-01-tong-quan.svg)
+<div data-thcs-cd-application="GEO16MICRO_002">Vận dụng chưa tải.</div>
 
----
+### 1.3. Hình thang cân
 
-## Minh họa trực quan
+> **ĐỊNH NGHĨA — Hình thang cân**
+>
+> Hình thang cân có hai góc kề một đáy bằng nhau. Hai cạnh bên bằng nhau và hai đường chéo bằng nhau.
 
-### 1. Hình thang
+Ngược lại, hình thang có hai đường chéo bằng nhau là hình thang cân. Ví dụ với hình thang ABCD có AB song song CD, nếu AC=BD thì hình thang cân. Nếu góc A bằng \(70^\circ\) thì góc B cũng bằng \(70^\circ\), hai góc C,D đều bằng \(110^\circ\).
 
-<p align="center">
-  <img src="../../assets/geometry/16/16-hinh-thang-v1.svg"
-       alt="Minh họa hình thang"
-       width="430">
-</p>
+Chỉ biết hai cạnh bên bằng nhau chưa đủ để kết luận hình thang cân theo quy ước bao hàm: một hình bình hành xiên có hai cạnh bên bằng nhau nhưng hai góc kề một đáy không bằng nhau.
 
-> Hình thang là tứ giác có **một cặp cạnh đối song song**.
+<div data-thcs-cd-application="GEO16MICRO_003">Vận dụng chưa tải.</div>
 
-Hai cạnh song song được gọi là **hai đáy**; hai cạnh còn lại là **hai cạnh bên**.
+### 1.4. Đường trung bình hình thang
+<span id="32a-uong-trung-binh-cua-hinh-thang"></span>
 
-> Theo cách hiểu “có một cặp cạnh đối song song”, điều kiện này không loại trừ trường hợp tứ giác còn có thêm một cặp cạnh đối song song. Trong Roadmap, hình bình hành vẫn được tách thành mục riêng để học các tính chất và dấu hiệu đặc trưng.
+> **CÔNG THỨC — Đường trung bình hình thang (kết nối)**
+>
+> Với AB song song CD, M,N lần lượt là trung điểm AD, BC thì MN song song hai đáy và \(MN=\frac{AB+CD}2\).
 
----
+Ví dụ AB=6 cm, CD=10 cm thì MN=8 cm. Nếu MN=9 cm và AB=7 cm, CD=11 cm. Khác đường trung bình tam giác, ở đây lấy nửa tổng hai đáy. Có thể giải thích bằng kẻ đường chéo rồi nối trung điểm, áp dụng đường trung bình của hai tam giác. Đây là kiến thức kết nối, không thay đổi Core Readiness.
 
-### 2. Hình bình hành
+## 2. Hình bình hành
 
-<p align="center">
-  <img src="../../assets/geometry/16/16-hinh-binh-hanh-v1.svg"
-       alt="Minh họa hình bình hành"
-       width="430">
-</p>
+### 2.1. Định nghĩa và tính chất
+<span id="2-hinh-binh-hanh"></span>
+<span id="33-hinh-binh-hanh"></span>
 
-> Hình bình hành là tứ giác có **hai cặp cạnh đối song song**.
+![Hình bình hành](../../assets/geometry/16/16-hinh-binh-hanh-v1.svg)
 
-Các tính chất quan trọng:
+> **ĐỊNH NGHĨA — Hình bình hành**
+>
+> Hình bình hành là tứ giác có hai cặp cạnh đối song song.
 
-- các cạnh đối bằng nhau;
-- các góc đối bằng nhau;
-- hai đường chéo cắt nhau tại trung điểm của mỗi đường.
+> **TÍNH CHẤT — Cạnh, góc và đường chéo**
+>
+> Các cạnh đối bằng nhau, các góc đối bằng nhau, hai góc kề bù nhau; hai đường chéo cắt nhau tại trung điểm mỗi đường.
 
----
+Ví dụ ABCD là hình bình hành, O là giao AC,BD. Nếu AC=12 cm, AO=OC=6 cm. Nếu góc A bằng \(65^\circ\), góc C bằng \(65^\circ\) và B,D bằng \(115^\circ\).
 
-### 3. Hình chữ nhật
+<div data-thcs-cd-application="GEO16MICRO_004">Vận dụng chưa tải.</div>
 
-<p align="center">
-  <img src="../../assets/geometry/16/16-hinh-chu-nhat-v1.svg"
-       alt="Minh họa hình chữ nhật"
-       width="430">
-</p>
+### 2.2. Dấu hiệu và mẫu chứng minh
 
-> Hình chữ nhật là hình bình hành có **bốn góc vuông**.
+> **QUY TẮC — Nhận biết hình bình hành**
+>
+> Tứ giác là hình bình hành nếu có hai cặp cạnh đối song song; hai cặp cạnh đối bằng nhau; một cặp cạnh đối vừa song song vừa bằng nhau; hai cặp góc đối bằng nhau; hoặc hai đường chéo cắt nhau tại trung điểm mỗi đường.
 
-Ngoài các tính chất của hình bình hành, hình chữ nhật còn có:
+Ví dụ O là trung điểm cả AC và BD, suy ra ABCD là hình bình hành. Từ đó mới kết luận AB song song CD và AD song song BC. Nếu chỉ biết AB song song CD và AD=BC, hai dữ kiện thuộc hai cặp cạnh khác nhau, chưa đủ.
 
-- hai đường chéo bằng nhau;
-- hai đường chéo cắt nhau tại trung điểm của mỗi đường.
+<div data-thcs-cd-application="GEO16MICRO_005">Vận dụng chưa tải.</div>
 
----
+## 3. Hình chữ nhật
 
-### 4. Hình thoi
+### 3.1. Tính chất và dấu hiệu
+<span id="3-hinh-chu-nhat"></span>
+<span id="34-hinh-chu-nhat"></span>
 
-<p align="center">
-  <img src="../../assets/geometry/16/16-hinh-thoi-v1.svg"
-       alt="Minh họa hình thoi"
-       width="430">
-</p>
+![Hình chữ nhật](../../assets/geometry/16/16-hinh-chu-nhat-v1.svg)
 
-> Hình thoi là hình bình hành có **bốn cạnh bằng nhau**.
+> **ĐỊNH NGHĨA — Hình chữ nhật**
+>
+> Hình chữ nhật là tứ giác có bốn góc vuông. Nó có mọi tính chất hình bình hành và hình thang cân.
 
-Các tính chất nổi bật:
+Hai đường chéo bằng nhau và cắt nhau tại trung điểm mỗi đường. Nhận biết bằng tứ giác có ba góc vuông, hoặc hình bình hành có một góc vuông, hoặc hình bình hành có hai đường chéo bằng nhau. Ví dụ hình bình hành ABCD có AC=BD thì là hình chữ nhật; nếu AC=14 cm, mỗi nửa đường chéo bằng 7 cm. Không suy vuông góc hai đường chéo chỉ từ định nghĩa chữ nhật.
 
-- hai đường chéo vuông góc với nhau;
-- mỗi đường chéo là phân giác của các góc mà nó đi qua;
-- hai đường chéo cắt nhau tại trung điểm của mỗi đường.
+<div data-thcs-cd-application="GEO16MICRO_008">Vận dụng chưa tải.</div>
 
----
+### 3.2. Trung tuyến ứng với cạnh huyền
+<span id="36a-trung-tuyen-ung-voi-canh-huyen-lien-ket-voi-hinh-chu-nhat"></span>
 
-### 5. Hình vuông
+> **TÍNH CHẤT — Trung tuyến trong tam giác vuông**
+>
+> Nếu ABC vuông tại A và M là trung điểm BC thì \(AM=BM=CM=BC/2\). Ngược lại, nếu trung tuyến AM bằng nửa BC thì ABC vuông tại A.
 
-<p align="center">
-  <img src="../../assets/geometry/16/16-hinh-vuong-v1.svg"
-       alt="Minh họa hình vuông"
-       width="400">
-</p>
+Chứng minh: lấy D đối xứng A qua M. Hai đường chéo AD,BC của tứ giác ABDC cắt nhau tại trung điểm, nên ABDC là hình bình hành. Góc BAC vuông nên là hình chữ nhật, suy ra AD=BC và AM=BC/2. Chiều đảo: AD=2AM=BC nên hình bình hành ABDC có đường chéo bằng nhau, là hình chữ nhật, suy ra góc BAC vuông.
 
-> Hình vuông vừa là **hình chữ nhật**, vừa là **hình thoi**.
+Ví dụ cạnh huyền 10 cm, trung tuyến từ đỉnh vuông dài 5 cm. Nếu BM=CM=AM=5 cm thì tam giác vuông tại A.
 
-Vì vậy hình vuông có đồng thời:
+## 4. Hình thoi và hình vuông
 
-- bốn cạnh bằng nhau;
-- bốn góc vuông;
-- hai đường chéo bằng nhau;
-- hai đường chéo vuông góc;
-- hai đường chéo cắt nhau tại trung điểm;
-- hai đường chéo là các đường phân giác của góc.
+### 4.1. Hình thoi
+<span id="4-hinh-thoi"></span>
+<span id="35-hinh-thoi"></span>
 
----
+![Hình thoi](../../assets/geometry/16/16-hinh-thoi-v1.svg)
 
-### Quan hệ giữa các tứ giác đặc biệt
+> **ĐỊNH NGHĨA — Hình thoi**
+>
+> Hình thoi là tứ giác có bốn cạnh bằng nhau, do đó là hình bình hành.
 
-Theo quy ước của Roadmap, **hình thang là tứ giác có ít nhất một cặp cạnh đối song song**. Vì vậy hình bình hành là một trường hợp đặc biệt của hình thang.
+Hai đường chéo vuông góc, cắt nhau tại trung điểm mỗi đường và là đường phân giác các góc tương ứng. Dấu hiệu: tứ giác có bốn cạnh bằng nhau, hoặc hình bình hành có hai cạnh kề bằng nhau, hai đường chéo vuông góc, hay một đường chéo là phân giác một góc.
 
-```text
-TỨ GIÁC
-   |
-   v
-HÌNH THANG
-   |
-   v
-HÌNH BÌNH HÀNH
-   |          \
-   v           v
-HÌNH CHỮ NHẬT  HÌNH THOI
-        \       /
-         \     /
-          v   v
-        HÌNH VUÔNG
-```
+Ví dụ hình thoi ABCD có AC=12 cm, BD=8 cm và O là giao hai đường chéo. Tam giác AOB vuông tại O, AO=6 cm, BO=4 cm, suy ra \(AB=\sqrt{52}=2\sqrt{13}\) cm theo Pythagore. Hai đường chéo hình thoi không nhất thiết bằng nhau.
 
-Điểm cần nhớ:
+<div data-thcs-cd-application="GEO16MICRO_012">Vận dụng chưa tải.</div>
 
-- Mọi hình bình hành đều là hình thang theo định nghĩa “ít nhất một cặp cạnh đối song song”.
-- Một hình vuông luôn là hình chữ nhật và hình thoi.
-- Một hình chữ nhật hoặc hình thoi chưa chắc là hình vuông.
+### 4.2. Hình vuông
+<span id="5-hinh-vuong"></span>
+<span id="36-hinh-vuong"></span>
 
----
+![Hình vuông](../../assets/geometry/16/16-hinh-vuong-v1.svg)
 
-### Bảng so sánh nhanh
+> **ĐỊNH NGHĨA — Hình vuông**
+>
+> Hình vuông là tứ giác có bốn cạnh bằng nhau và bốn góc vuông, vừa là hình chữ nhật vừa là hình thoi.
 
-| Hình | Cạnh đối song song | Cạnh bằng nhau | Góc vuông | Đường chéo |
-|---|---|---|---|---|
-| Hình thang | Ít nhất 1 cặp | Không nhất thiết | Không nhất thiết | Không có tính chất chung đặc biệt |
-| Hình bình hành | 2 cặp | Các cạnh đối bằng nhau | Không nhất thiết | Cắt nhau tại trung điểm |
-| Hình chữ nhật | 2 cặp | Các cạnh đối bằng nhau | 4 góc | Bằng nhau và cắt nhau tại trung điểm |
-| Hình thoi | 2 cặp | 4 cạnh bằng nhau | Không nhất thiết | Vuông góc, cắt nhau tại trung điểm; mỗi đường chéo phân giác hai góc đối |
-| Hình vuông | 2 cặp | 4 cạnh bằng nhau | 4 góc | Bằng nhau, vuông góc, cắt nhau tại trung điểm |
+Hai đường chéo bằng nhau, vuông góc, cắt nhau tại trung điểm và phân giác góc. Hình chữ nhật là hình vuông nếu hai cạnh kề bằng nhau, hai đường chéo vuông góc, hoặc một đường chéo là phân giác một góc. Hình thoi là hình vuông nếu có một góc vuông hoặc hai đường chéo bằng nhau.
 
----
+Ví dụ hình bình hành có hai đường chéo vừa bằng nhau vừa vuông góc. Tính chất thứ nhất cho hình chữ nhật, thứ hai cho hình thoi; do đó là hình vuông.
 
-### Mẹo nhận dạng
+<div data-thcs-cd-application="GEO16MICRO_015">Vận dụng chưa tải.</div>
 
-- Có **ít nhất một cặp cạnh đối song song** → nghĩ đến hình thang.
-- Có **hai cặp cạnh đối song song** → nghĩ đến hình bình hành.
-- Hình bình hành + **4 góc vuông** → hình chữ nhật.
-- Hình bình hành + **4 cạnh bằng nhau** → hình thoi.
-- Có cả **4 góc vuông + 4 cạnh bằng nhau** → hình vuông.
+## 5. So sánh và chứng minh
 
----
+### 5.1. Quan hệ bao hàm
+<span id="quan-he-giua-cac-tu-giac-ac-biet"></span>
+<span id="bang-so-sanh-nhanh"></span>
+<span id="meo-nhan-dang"></span>
+<span id="37-bang-chon-tinh-chat-nhanh"></span>
 
-## 🎯 2. Mục tiêu cần đạt
+| Hình | Tính chất nổi bật của đường chéo |
+| --- | --- |
+| Hình thang cân | Bằng nhau |
+| Hình bình hành | Cùng trung điểm |
+| Hình chữ nhật | Cùng trung điểm, bằng nhau |
+| Hình thoi | Cùng trung điểm, vuông góc, phân giác |
+| Hình vuông | Cùng trung điểm, bằng nhau, vuông góc, phân giác |
 
-Sau khi hoàn thành chuyên đề, học sinh cần:
+Mọi hình vuông đều là hình chữ nhật và hình thoi. Mọi hình chữ nhật và hình thoi đều là hình bình hành. Mọi hình bình hành đều là hình thang theo định nghĩa đang dùng, nhưng các chiều đảo không đúng nói chung.
 
-- [ ] Phân biệt được hình thang, hình bình hành, hình chữ nhật, hình thoi, hình vuông.
-- [ ] Nắm được các tính chất về cạnh, góc và đường chéo của từng hình.
-- [ ] Nhận biết được các dấu hiệu để chứng minh một tứ giác là hình đặc biệt.
-- [ ] Vận dụng được đường trung bình hình thang và tính chất đường chéo để tính độ dài, chứng minh.
-- [ ] Biết dùng quan hệ bao hàm giữa các hình để suy luận nhanh.
-- [ ] Giải được các bài chứng minh tứ giác đặc biệt trong hình học tổng hợp.
+<div data-thcs-cd-application="GEO16MICRO_014">Vận dụng chưa tải.</div>
 
----
+### 5.2. Chọn dấu hiệu đúng
 
-## 📖 3. Kiến thức cốt lõi
+Ví dụ tứ giác ABCD có hai đường chéo cùng trung điểm và AC=BD. Đầu tiên suy ra hình bình hành từ cùng trung điểm; sau đó dùng hai đường chéo bằng nhau để kết luận hình chữ nhật. Nếu có thêm AC vuông góc BD, hình chữ nhật này là hình vuông. Không dùng tính chất của hình vuông trước khi chứng minh đủ.
 
-### 3.1. Tổng các góc trong một tứ giác
+Khi cần chứng minh trung điểm, song song hay góc bằng nhau, có thể dùng các tam giác bằng nhau đã học ở CĐ14; khi đề cho tỉ lệ và song song, xem CĐ17. Hình chỉ để minh họa.
 
-Tổng bốn góc trong mọi tứ giác bằng:
+**Ôn lại:**
 
-`360°`
+<span id="1-ban-o-kien-thuc"></span>
+<span id="minh-hoa-truc-quan"></span>
+<span id="2-muc-tieu-can-at"></span>
+<span id="3-kien-thuc-cot-loi"></span>
+<span id="4-kien-thuc-lien-quan"></span>
+<span id="7-loi-sai-thuong-gap"></span>
+<span id="8-luyen-tap"></span>
+<span id="9-tu-kiem-tra"></span>
+<span id="10-lien-ket-roadmap"></span>
+<span id="11-ieu-kien-hoan-thanh"></span>
 
-Nếu biết ba góc, có thể tính góc còn lại bằng:
+[CĐ13 – Góc](../13-goc-va-duong-thang/index.md) · [CĐ14 – Tam giác](../14-tam-giac/index.md) · [CĐ17 – Thales](../17-thales-dong-dang/index.md) · [CĐ20 – Hình học tổng hợp](../20-hinh-hoc-tong-hop/index.md).
 
-`góc còn lại = 360° - tổng ba góc đã biết`
+## Các dạng bài cần nắm vững { #5-cac-dang-bai-can-nam-vung }
 
-### 3.2. Hình thang
-
-Hình thang là tứ giác có **ít nhất một cặp cạnh đối song song**.
-
-Nếu `AB ∥ CD`, thì `ABCD` là hình thang.
-
-**Hình thang cân** có hai góc kề một đáy bằng nhau.
-
-Tính chất quan trọng của hình thang cân:
-- hai cạnh bên bằng nhau;
-- hai đường chéo bằng nhau.
-
-### 3.2A. Đường trung bình của hình thang
-
-Cho hình thang `ABCD` với `AB ∥ CD`. Nếu `M`, `N` lần lượt là trung điểm của hai cạnh bên `AD`, `BC` thì `MN` là đường trung bình của hình thang và:
-
-`MN ∥ AB ∥ CD`
-
-`MN = (AB + CD)/2`
-
-Hệ quả này đặc biệt hữu ích khi đề cho trung điểm hai cạnh bên hoặc cần tính tổng hai đáy.
-
-> Không nhầm với đường trung bình của tam giác: trong tam giác độ dài bằng **một nửa cạnh thứ ba**, còn trong hình thang bằng **nửa tổng hai đáy**.
-
-### 3.3. Hình bình hành
-
-Dấu hiệu nhận biết thường dùng:
-- hai cặp cạnh đối song song;
-- hai cặp cạnh đối bằng nhau;
-- một cặp cạnh đối vừa song song vừa bằng nhau;
-- hai đường chéo cắt nhau tại trung điểm của mỗi đường.
-
-Tính chất:
-- cạnh đối bằng nhau;
-- góc đối bằng nhau;
-- hai góc kề bù nhau;
-- hai đường chéo cắt nhau tại trung điểm.
-
-### Infographic 2 – Hình thang và hình bình hành
-
-![Infographic hình thang và hình bình hành – Chuyên đề 16](../../assets/infographics/16/16-02-hinh-thang-binh-hanh.svg)
-
-### 3.4. Hình chữ nhật
-
-Hình chữ nhật là hình bình hành có bốn góc vuông.
-
-Dấu hiệu nhận biết:
-- tứ giác có ba góc vuông;
-- hình bình hành có một góc vuông;
-- hình bình hành có hai đường chéo bằng nhau.
-
-Tính chất đặc trưng:
-- hai đường chéo bằng nhau;
-- hai đường chéo cắt nhau tại trung điểm.
-
-### 3.5. Hình thoi
-
-Hình thoi là hình bình hành có bốn cạnh bằng nhau.
-
-Dấu hiệu nhận biết:
-- tứ giác có bốn cạnh bằng nhau;
-- hình bình hành có hai cạnh kề bằng nhau;
-- hình bình hành có hai đường chéo vuông góc;
-- hình bình hành có một đường chéo là phân giác một góc.
-
-Tính chất:
-- hai đường chéo vuông góc;
-- mỗi đường chéo là phân giác của hai góc đối mà nó đi qua;
-- hai đường chéo cắt nhau tại trung điểm.
-
-### 3.6. Hình vuông
-
-Hình vuông vừa là hình chữ nhật vừa là hình thoi.
-
-Dấu hiệu nhận biết:
-- hình chữ nhật có hai cạnh kề bằng nhau;
-- hình chữ nhật có hai đường chéo vuông góc;
-- hình thoi có một góc vuông;
-- hình thoi có hai đường chéo bằng nhau.
-
-### 3.6A. Trung tuyến ứng với cạnh huyền — liên kết với hình chữ nhật
-
-Cho tam giác `ABC` vuông tại `A`, `M` là **trung điểm cạnh huyền `BC`**. Khi đó:
-
-`AM = BM = CM = BC/2`.
-
-**Vì sao đúng?** Lấy điểm `D` đối xứng với `A` qua `M`. Trong tứ giác `ABDC`, hai đường chéo `AD` và `BC` cắt nhau tại trung điểm mỗi đường, nên `ABDC` là hình bình hành. Vì `∠BAC = 90°`, đây là **hình chữ nhật**, nên hai đường chéo bằng nhau: `AD = BC`. Do đó `AM = AD/2 = BC/2`.
-
-**Định lý đảo:** Nếu `M` là trung điểm `BC` và `AM = BC/2`, thì tam giác `ABC` vuông tại `A`. Có thể kiểm tra bằng cách dựng `D` như trên: hình bình hành `ABDC` có hai đường chéo bằng nhau (`AD = 2AM = BC`) nên là hình chữ nhật.
-
-**Ví dụ nhanh:** Nếu `ABC` vuông tại `A`, `BC = 10 cm` và `M` là trung điểm `BC`, thì `AM = 5 cm`. Ngược lại, nếu tam giác `ABC` có `BM = MC = 5 cm` và `AM = 5 cm`, thì `∠A = 90°`.
-
-> **Bẫy nhận biết hình thang cân:** Với quy ước hình thang có **ít nhất một cặp cạnh đối song song** đang dùng trong bài, hình bình hành xiên (không phải hình chữ nhật) cũng có hai cạnh bên bằng nhau nhưng **hai góc kề một đáy không bằng nhau**. Vì thế, không được kết luận hình thang cân chỉ từ “hai cạnh bên bằng nhau”; cần kiểm tra đúng dấu hiệu nhận biết.
-
-### Infographic 3 – Hình chữ nhật, hình thoi và hình vuông
-
-![Infographic hình chữ nhật, hình thoi và hình vuông – Chuyên đề 16](../../assets/infographics/16/16-03-chu-nhat-thoi-vuong.svg)
-
-### 3.7. Bảng chọn tính chất nhanh
-
-| Dấu hiệu | Hình nên nghĩ tới |
-|---|---|
-| Có ít nhất một cặp cạnh đối song song | Hình thang |
-| 2 cặp cạnh đối song song | Hình bình hành |
-| Hình bình hành + góc vuông | Hình chữ nhật |
-| Hình bình hành + hai cạnh kề bằng nhau | Hình thoi |
-| Hình chữ nhật + hai cạnh kề bằng nhau | Hình vuông |
-| Hai đường chéo cắt nhau tại trung điểm | Hình bình hành |
-| Hai đường chéo bằng nhau trong hình bình hành | Hình chữ nhật |
-| Hai đường chéo vuông góc trong hình bình hành | Hình thoi |
-
----
-
-## 🔗 4. Kiến thức liên quan
-
-- **Kiến thức nên ôn trước:** [13 – Góc và quan hệ giữa các đường thẳng](../13-goc-va-duong-thang/index.md), [14 – Tam giác](../14-tam-giac/index.md)
-- **Liên hệ mạnh:** song song, vuông góc, trung điểm, phân giác.
-- **Chuyên đề sử dụng tiếp:** [17 – Thales và tam giác đồng dạng](../17-thales-dong-dang/index.md), [20 – Hình học tổng hợp](../20-hinh-hoc-tong-hop/index.md)
-
----
-
-## 🧩 5. Các dạng bài cần nắm vững
-
-### Infographic 4 – Chứng minh, dạng bài và lỗi sai
+**Infographic 4 – Chứng minh, dạng bài và lỗi sai**
 
 ![Infographic chiến lược chứng minh, dạng bài và lỗi sai – Chuyên đề 16](../../assets/infographics/16/16-04-chung-minh-dang-bai-loi-sai.svg)
 
-### Dạng 1. Tính góc trong tứ giác
+### Dạng 1. Tính góc trong tứ giác { #dang-1-tinh-goc-trong-tu-giac }
 
 Dùng tổng bốn góc bằng `360°`.
 
-### Dạng 2. Chứng minh hình bình hành
+### Dạng 2. Chứng minh hình bình hành { #dang-2-chung-minh-hinh-binh-hanh }
 
 Ưu tiên chọn dấu hiệu phù hợp nhất với giả thiết: song song, bằng nhau hoặc đường chéo.
 
-### Dạng 3. Chứng minh hình chữ nhật
+### Dạng 3. Chứng minh hình chữ nhật { #dang-3-chung-minh-hinh-chu-nhat }
 
 Thường đi theo hướng:
 - chứng minh hình bình hành;
 - sau đó chứng minh có một góc vuông hoặc hai đường chéo bằng nhau.
 
-### Dạng 4. Chứng minh hình thoi
+### Dạng 4. Chứng minh hình thoi { #dang-4-chung-minh-hinh-thoi }
 
 Thường chứng minh:
 - hình bình hành có hai cạnh kề bằng nhau;
 - hoặc đường chéo vuông góc.
 
-### Dạng 5. Chứng minh hình vuông
+### Dạng 5. Chứng minh hình vuông { #dang-5-chung-minh-hinh-vuong }
 
 Thường chứng minh một hình vừa là hình chữ nhật vừa là hình thoi.
 
-### Dạng 6. Bài toán đường chéo
+### Dạng 6. Bài toán đường chéo { #dang-6-bai-toan-uong-cheo }
 
 Khai thác:
 - trung điểm;
@@ -371,13 +222,13 @@ Khai thác:
 - vuông góc;
 - phân giác.
 
-### Dạng 7. Bài tổng hợp
+### Dạng 7. Bài tổng hợp { #dang-7-bai-tong-hop }
 
 Kết hợp trung điểm, song song, tam giác bằng nhau, Thales hoặc đồng dạng để chứng minh tứ giác đặc biệt.
 
 ---
 
-## 🚀 6. Dạng bài thi vào lớp 10
+## 6. Dạng bài thi vào lớp 10 { #6-dang-bai-thi-vao-lop-10 }
 
 Trong Roadmap ôn thi vào lớp 10, các tính chất và dấu hiệu của tứ giác đặc biệt được xem là **công cụ nền cho nhiều bài hình học tổng hợp**, thường được dùng như một bước trung gian trong chuỗi chứng minh.
 
@@ -391,56 +242,4 @@ Mức ưu tiên ôn thi: **⭐⭐⭐⭐⭐**.
 
 ---
 
-## ⚠️ 7. Lỗi sai thường gặp
-
-| Lỗi sai | Cách tránh |
-|---|---|
-| Thấy 1 cặp cạnh song song rồi kết luận hình bình hành | Hình bình hành cần đủ dấu hiệu |
-| Nhầm đường chéo hình chữ nhật luôn vuông góc | Hình chữ nhật chỉ có đường chéo **bằng nhau**, không nhất thiết vuông góc |
-| Nhầm đường chéo hình thoi luôn bằng nhau | Hình thoi có đường chéo **vuông góc**, không nhất thiết bằng nhau |
-| Chứng minh hình vuông quá dài | Tìm cách chứng minh vừa là chữ nhật vừa là thoi |
-| Dùng tính chất trước khi chứng minh loại hình | Phải xác định hình trước rồi mới dùng tính chất |
-| Quên tổng góc tứ giác là `360°` | Ghi công thức ngay khi bài yêu cầu tính góc |
-
----
-
-## 📝 8. Luyện tập
-
-Phần luyện tập chính đã chuyển sang **Practice Room** để tách rõ Core với Entrance10/Challenge và ghi learner evidence theo skill.
-
-- **→ [Mở Practice Room](bai-tap.md)**
-
----
-
-## ✅ 9. Tự kiểm tra
-
-Sau khi luyện, làm **Core Readiness Check** 10 câu. Kết quả là **soft mastery**: dùng để gợi ý ôn lại, không khóa lộ trình.
-
-- **→ [Mở Core Readiness Check](tu-kiem-tra.md)**
-
----
-
-## 🔄 10. Liên kết Roadmap
-
-- **← Trước:** [15 – Các đường đồng quy trong tam giác](../15-duong-dong-quy/index.md)
-
-- **← Kiến thức nền:** [13 – Góc và đường thẳng](../13-goc-va-duong-thang/index.md), [14 – Tam giác](../14-tam-giac/index.md)
-- **→ Tiếp theo:** [17 – Thales và tam giác đồng dạng](../17-thales-dong-dang/index.md)
-- **→ Liên hệ:** [20 – Hình học tổng hợp](../20-hinh-hoc-tong-hop/index.md)
-
-- **✏️ Luyện tập:** [Bài tập Chuyên đề 16](bai-tap.md)
-- **✅ Tự kiểm tra:** [Tự kiểm tra Chuyên đề 16](tu-kiem-tra.md)
-
-Xem toàn bộ hệ thống tại [Blueprint 25 chuyên đề](../../roadmap/blueprint-25-chuyen-de.md).
-
----
-
-## 🏁 11. Điều kiện hoàn thành
-
-- [ ] Đã học đủ 5 chặng KNTT Core ở đầu trang.
-- [ ] Đã luyện Practice Room và chữa lại các câu sai.
-- [ ] Đã làm Core Readiness Check; khoảng 80% trở lên là tín hiệu sẵn sàng.
-- [ ] Mọi kết luận hình học dựa trên giả thiết/định lí, không dựa vào hình vẽ.
-
-!!! note "Soft Mastery"
-    Kết quả không khóa chuyên đề tiếp theo; evidence yếu chỉ tạo gợi ý ôn đúng skill.
+Tham chiếu vị trí bài luyện: giữ mapping CT16 hiện hữu trong hooks/entrance10_links_r20.py; kiểm nội dung thực, bài đại diện còn thiếu và đích mở ở bước coverage. Mức ưu tiên là Roadmap, không suy thành tần suất đề thi.

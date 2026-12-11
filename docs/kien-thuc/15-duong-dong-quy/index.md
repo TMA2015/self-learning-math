@@ -1,298 +1,200 @@
-# Chuyên đề 15 – Các đường đồng quy trong tam giác
+# Chuyên đề 15 – Các đường đồng quy trong tam giác { #chuyen-e-15-cac-uong-ong-quy-trong-tam-giac }
 
-> **Trạng thái:** Đã kiểm định nội dung học thuật; cấu trúc Roadmap chuẩn 11 mục.
+Trong một tam giác, mỗi đỉnh hoặc cạnh có thể xác định một đường đặc biệt. Bốn họ đường khác nhau dẫn đến bốn tâm G, H, I, O. Biết đường nào đi qua điểm nào và có tính chất gì giúp em chọn đúng cách chứng minh.
+
+## 1. Trung tuyến và trọng tâm
+
+### 1.1. Nhận dạng trung tuyến
+<span id="1-trung-tuyen-va-trong-tam"></span>
+<span id="31-trung-tuyen-va-trong-tam"></span>
+
+> **ĐỊNH NGHĨA — Trung tuyến**
 >
-> **Lớp trọng tâm:** 7
-> **Mạch kiến thức:** Hình học
-> **Mức ưu tiên:** ⭐⭐⭐⭐
+> Đường trung tuyến của tam giác là đoạn nối một đỉnh với trung điểm cạnh đối diện.
 
----
+![Ba đường trung tuyến và trọng tâm](../../assets/geometry/15/15-trong-tam-v1.svg)
 
-## 🧭 1. Bản đồ kiến thức
+Nếu M là trung điểm BC, AM là trung tuyến từ A. Chỉ biết AM đi qua A chưa đủ; phải xác nhận M thuộc BC và BM=CM. Mỗi tam giác có ba trung tuyến.
 
-```text
-Các đường đặc biệt trong tam giác
-│
-├── Trung tuyến
-│   └── Ba trung tuyến đồng quy tại trọng tâm G
-│       └── G chia trung tuyến theo tỉ số 2 : 1
-│
-├── Đường cao
-│   └── Ba đường cao đồng quy tại trực tâm H
-│
-├── Phân giác
-│   └── Ba phân giác trong đồng quy tại tâm nội tiếp I
-│       └── I cách đều ba cạnh
-│
-└── Trung trực
-    └── Ba trung trực đồng quy tại tâm ngoại tiếp O
-        └── O cách đều ba đỉnh
-```
+<div data-thcs-cd-application="GEO15MICRO_001">Vận dụng chưa tải.</div>
 
-### Infographic 1 – Tổng quan bốn đường đặc biệt
+### 1.2. Định lí trọng tâm
 
-![Infographic tổng quan Chuyên đề 15 – Các đường đồng quy trong tam giác](../../assets/infographics/15/15-01-tong-quan.svg)
+> **TÍNH CHẤT — Ba trung tuyến đồng quy**
+>
+> Ba trung tuyến đồng quy tại trọng tâm G nằm trong tam giác. Trên trung tuyến AM, \(AG=\frac23 AM=2GM,\ GM=\frac13 AM\).
 
-Mạch tư duy trọng tâm của chuyên đề:
+Ví dụ AM=12 cm thì AG=8 cm, GM=4 cm. Nếu biết GM=5 cm thì AG=10 cm, AM=15 cm. Tỉ số 2:1 tính từ đỉnh, không đảo lại. Khi hai trung tuyến cắt nhau tại G, trung tuyến thứ ba cũng đi qua G.
 
-**nhận dạng đường đặc biệt → xác định tâm tương ứng → dùng tính chất đặc trưng → suy ra độ dài, khoảng cách hoặc quan hệ hình học.**
+<div data-thcs-cd-application="GEO15MICRO_003">Vận dụng chưa tải.</div>
 
----
+## 2. Đường cao và trực tâm
 
-## Minh họa trực quan
+### 2.1. Đường cao và chân đường cao
+<span id="2-uong-cao-va-truc-tam"></span>
+<span id="32-uong-cao-va-truc-tam"></span>
 
-### 1. Trung tuyến và trọng tâm
+> **ĐỊNH NGHĨA — Đường cao**
+>
+> Đường cao từ A vuông góc với đường thẳng chứa cạnh BC tại chân đường cao. Chân có thể nằm trên cạnh hoặc trên phần kéo dài của cạnh.
 
-<p align="center">
-  <img src="../../assets/geometry/15/15-trong-tam-v1.svg"
-       alt="Minh họa ba đường trung tuyến và trọng tâm của tam giác"
-       width="500">
-</p>
+![Ba đường cao và trực tâm](../../assets/geometry/15/15-truc-tam-v1.svg)
 
-> Ba đường trung tuyến của một tam giác đồng quy tại một điểm gọi là **trọng tâm**, thường ký hiệu là `G`.
+Chiều cao là độ dài đoạn vuông góc. Chẳng hạn nếu K thuộc đường thẳng BC và AK vuông góc BC thì AK là đường cao, không cần BK=KC.
 
-Một tính chất rất quan trọng:
+<div data-thcs-cd-application="GEO15MICRO_004">Vận dụng chưa tải.</div>
 
-> Trọng tâm chia mỗi đường trung tuyến theo tỉ số `2 : 1`, tính từ đỉnh.
+### 2.2. Vị trí trực tâm
 
-Ví dụ, nếu `AM` là trung tuyến và `G` là trọng tâm thì:
+> **TÍNH CHẤT — Ba đường cao đồng quy**
+>
+> Ba đường thẳng chứa đường cao của một tam giác đồng quy tại trực tâm H.
 
-`AG = 2GM`
+Trong tam giác nhọn, H nằm bên trong. Trong tam giác vuông tại A, AB và AC là hai đường cao, giao tại A, nên H=A. Trong tam giác tù, H ở ngoài; khi đó có thể phải kéo dài cạnh và đường cao để tìm giao điểm.
 
----
+<div data-thcs-cd-application="GEO15MICRO_006">Vận dụng chưa tải.</div>
 
-### 2. Đường cao và trực tâm
+### 2.3. Phân biệt đường cao và trung trực
+<span id="phan-biet-uong-cao-va-uong-trung-truc-cung-vuong-goc-nhung-khac-iem-i-qua"></span>
 
-<p align="center">
-  <img src="../../assets/geometry/15/15-truc-tam-v1.svg"
-       alt="Minh họa ba đường cao và trực tâm của tam giác"
-       width="500">
-</p>
+| Điều kiện | Đường cao từ A | Trung trực BC |
+| --- | --- | --- |
+| Vuông góc | Đường thẳng BC | Đường thẳng BC |
+| Đi qua | Đỉnh A | Trung điểm BC |
 
-> Ba đường cao của một tam giác đồng quy tại một điểm gọi là **trực tâm**, thường ký hiệu là `H`.
+Ví dụ BC=8 cm, chân đường cao K thuộc BC, BK=3 cm, KC=5 cm. AK là đường cao, nhưng không phải trung trực vì K không là trung điểm. Trung trực phải đi qua M với BM=MC=4 cm. Hai đường chỉ trùng khi đường cao đi qua trung điểm cạnh đối diện.
 
-Vị trí của trực tâm phụ thuộc vào loại tam giác:
+## 3. Phân giác và tâm nội tiếp
 
-- tam giác nhọn: `H` nằm bên trong tam giác;
-- tam giác vuông: `H` chính là đỉnh góc vuông;
-- tam giác tù: `H` nằm bên ngoài tam giác.
+### 3.1. Đường phân giác trong
+<span id="3-phan-giac-va-tam-noi-tiep"></span>
+<span id="33-phan-giac-va-tam-noi-tiep"></span>
+<span id="dau-hieu-qua-khoang-cach-en-hai-canh-cua-mot-goc"></span>
 
----
+> **ĐỊNH NGHĨA — Phân giác trong**
+>
+> Đường phân giác từ một đỉnh nối đỉnh đó với giao điểm của tia phân giác trong và cạnh đối diện.
 
-### 3. Phân giác và tâm nội tiếp
+Nếu AD là phân giác của góc A và D thuộc BC, thì góc BAD bằng góc DAC. Điểm nằm trên phân giác trong cách đều hai đường thẳng chứa hai cạnh góc; ngược lại, điểm trong góc và cách đều hai đường ấy thuộc tia phân giác trong. Khoảng cách được đo bằng đoạn vuông góc, không phải khoảng cách đến hai đỉnh.
 
-<p align="center">
-  <img src="../../assets/geometry/15/15-tam-noi-tiep-v1.svg"
-       alt="Minh họa ba đường phân giác và tâm nội tiếp của tam giác"
-       width="500">
-</p>
+<div data-thcs-cd-application="GEO15MICRO_007">Vận dụng chưa tải.</div>
 
-> Ba đường phân giác trong của tam giác đồng quy tại một điểm gọi là **tâm nội tiếp**, thường ký hiệu là `I`.
+### 3.2. Tâm nội tiếp
 
-Điểm `I` cách đều ba cạnh của tam giác.
+> **TÍNH CHẤT — Ba phân giác trong đồng quy**
+>
+> Ba phân giác trong đồng quy tại I nằm trong tam giác và cách đều ba cạnh: \(d(I,AB)=d(I,BC)=d(I,CA)\).
 
-Vì vậy, `I` là tâm của đường tròn tiếp xúc với cả ba cạnh của tam giác.
+![Tâm nội tiếp và ba phân giác](../../assets/geometry/15/15-tam-noi-tiep-v1.svg)
 
----
+Từ I hạ các đường vuông góc đến các cạnh; ba độ dài bằng nhau là bán kính đường tròn nội tiếp. Nếu khoảng cách từ I đến AB bằng 3 cm, bán kính nội tiếp bằng 3 cm. Nếu điểm P nằm trong tam giác và cách đều ba cạnh thì P thuộc các phân giác trong, nên P=I. Chỉ cách đều ba đường thẳng mà không có điều kiện nằm trong tam giác chưa đủ.
 
-### 4. Trung trực và tâm ngoại tiếp
+<div data-thcs-cd-application="GEO15MICRO_009">Vận dụng chưa tải.</div>
 
-<p align="center">
-  <img src="../../assets/geometry/15/15-tam-ngoai-tiep-v1.svg"
-       alt="Minh họa các đường trung trực và tâm ngoại tiếp của tam giác"
-       width="500">
-</p>
+## 4. Trung trực và tâm ngoại tiếp
 
-> Ba đường trung trực của ba cạnh tam giác đồng quy tại một điểm gọi là **tâm ngoại tiếp**, thường ký hiệu là `O`.
+### 4.1. Đường trung trực
+<span id="4-trung-truc-va-tam-ngoai-tiep"></span>
+<span id="34-trung-truc-va-tam-ngoai-tiep"></span>
+<span id="dau-hieu-qua-khoang-cach-en-hai-au-oan-thang"></span>
 
-Điểm `O` cách đều ba đỉnh:
+> **ĐỊNH NGHĨA — Trung trực của một cạnh**
+>
+> Trung trực của đoạn AB đi qua trung điểm AB và vuông góc AB. Một điểm nằm trên trung trực khi và chỉ khi cách đều A,B.
 
-`OA = OB = OC`
+Một điểm P có PA=PB thì thuộc trung trực AB. P không nhất thiết nằm trên AB. Từ đó có thể dựng trung trực bằng hai cung tròn có cùng bán kính lớn hơn AB/2, lấy đường qua hai giao điểm.
 
-Do đó, `O` là tâm của đường tròn đi qua ba đỉnh của tam giác.
+<div data-thcs-cd-application="GEO15MICRO_010">Vận dụng chưa tải.</div>
 
----
+### 4.2. Tâm ngoại tiếp
 
-### Bảng phân biệt bốn tâm quan trọng
+> **TÍNH CHẤT — Ba trung trực đồng quy**
+>
+> Ba trung trực của các cạnh đồng quy tại O, với \(OA=OB=OC\). O là tâm đường tròn ngoại tiếp.
 
-| Loại đường | Điểm đồng quy | Ký hiệu | Tính chất nổi bật |
-|---|---|---|---|
-| Trung tuyến | Trọng tâm | `G` | Chia trung tuyến theo tỉ số `2 : 1` |
-| Đường cao | Trực tâm | `H` | Giao điểm của ba đường cao |
-| Phân giác | Tâm nội tiếp | `I` | Cách đều ba cạnh |
-| Trung trực | Tâm ngoại tiếp | `O` | Cách đều ba đỉnh |
+![Tâm ngoại tiếp và các đường trung trực](../../assets/geometry/15/15-tam-ngoai-tiep-v1.svg)
 
-### Mẹo ghi nhớ
+Nếu hai trung trực AB, AC gặp nhau tại O thì OA=OB và OA=OC; suy ra OB=OC, nên O cũng thuộc trung trực BC. Nếu điểm P cách đều ba đỉnh thì P chính là O.
 
-- `G` → trọng tâm → trung tuyến.
-- `H` → trực tâm → đường cao.
-- `I` → nội tiếp → đường tròn nằm trong tam giác.
-- `O` → ngoại tiếp → đường tròn đi qua ba đỉnh.
+Trong tam giác nhọn, O ở trong; trong tam giác vuông, O là trung điểm cạnh huyền; trong tam giác tù, O ở ngoài. Ví dụ tam giác vuông có cạnh huyền 10 cm, bán kính đường tròn ngoại tiếp bằng 5 cm.
 
----
+<div data-thcs-cd-application="GEO15MICRO_012">Vận dụng chưa tải.</div>
 
-## 🎯 2. Mục tiêu cần đạt
+## 5. Phân biệt bốn tâm
 
-Sau khi hoàn thành chuyên đề, học sinh cần:
+### 5.1. Chọn đúng tính chất
+<span id="bang-phan-biet-bon-tam-quan-trong"></span>
+<span id="meo-ghi-nho"></span>
+<span id="35-cach-chon-ung-tinh-chat"></span>
 
-- [ ] Phân biệt được trung tuyến, đường cao, phân giác và trung trực.
-- [ ] Nhận biết đúng trọng tâm `G`, trực tâm `H`, tâm nội tiếp `I`, tâm ngoại tiếp `O`.
-- [ ] Vận dụng được tính chất `AG = 2GM` của trọng tâm.
-- [ ] Dùng được tính chất cách đều của tâm nội tiếp và tâm ngoại tiếp.
-- [ ] Xác định được vị trí trực tâm, tâm ngoại tiếp trong các loại tam giác cơ bản.
-- [ ] Giải được các bài chứng minh đồng quy và bài tính độ dài liên quan.
-- [ ] Kết nối chuyên đề với tam giác đồng dạng và đường tròn.
+| Họ đường | Điểm đồng quy | Tính chất |
+| --- | --- | --- |
+| Trung tuyến | G | Tỉ số 2:1 từ đỉnh |
+| Đường cao | H | Vuông góc cạnh đối diện |
+| Phân giác trong | I | Cách đều ba cạnh |
+| Trung trực | O | Cách đều ba đỉnh |
 
----
+G,I luôn trong tam giác. H,O phụ thuộc loại tam giác. Đề cho một điểm cách đều hai đầu đoạn thẳng thì nghĩ tới trung trực; cho khoảng cách đến các cạnh bằng nhau và điểm trong góc thì nghĩ tới phân giác.
 
-## 📖 3. Kiến thức cốt lõi
+<div data-thcs-cd-application="GEO15MICRO_013">Vận dụng chưa tải.</div>
 
-### 3.1. Trung tuyến và trọng tâm
+### 5.2. Đồng quy và trường hợp đặc biệt
+<span id="36a-bon-inh-li-ong-quy-hieu-ung"></span>
 
-**Trung tuyến** của tam giác là đoạn thẳng nối một đỉnh với trung điểm của cạnh đối diện.
+Có bốn định lí đồng quy cho bốn họ ba đường, không phải mười hai đường luôn đồng quy một điểm. Trong tam giác cân, trung tuyến từ đỉnh cân cũng là đường cao, phân giác và nằm trên trung trực đáy; bốn tâm cùng thuộc đường thẳng này nhưng không nhất thiết trùng nhau. Trong tam giác đều, bốn tâm G,H,I,O trùng nhau.
 
-Ba đường trung tuyến của tam giác đồng quy tại **trọng tâm** `G`.
+Ví dụ muốn chứng minh ba đường cao cùng đi qua một điểm P, chỉ cần xác định P là giao của hai đường cao; định lí đồng quy cho đường cao còn lại đi qua P. Không dùng hình vẽ như căn cứ.
 
-Nếu `AM` là trung tuyến của tam giác `ABC`, `G ∈ AM` là trọng tâm thì:
+<div data-thcs-cd-application="GEO15MICRO_015">Vận dụng chưa tải.</div>
 
-`AG = 2GM`
+**Ôn lại:**
 
-hay:
+<span id="1-ban-o-kien-thuc"></span>
+<span id="minh-hoa-truc-quan"></span>
+<span id="2-muc-tieu-can-at"></span>
+<span id="3-kien-thuc-cot-loi"></span>
+<span id="4-kien-thuc-lien-quan"></span>
+<span id="7-loi-sai-thuong-gap"></span>
+<span id="8-luyen-tap-tiep-theo"></span>
+<span id="9-tu-kiem-tra-muc-o-san-sang"></span>
+<span id="10-lien-ket-roadmap"></span>
+<span id="11-ieu-kien-hoan-thanh"></span>
 
-`AG = 2/3 AM`
+[CĐ14 – Tam giác](../14-tam-giac/index.md) · [CĐ17 – Thales](../17-thales-dong-dang/index.md) · [CĐ19 – Đường tròn](../19-duong-tron/index.md).
 
-`GM = 1/3 AM`
+## Các dạng bài cần nắm vững { #5-cac-dang-bai-can-nam-vung }
 
-### 3.2. Đường cao và trực tâm
-
-**Đường cao** đi qua một đỉnh và vuông góc với cạnh đối diện hoặc đường thẳng chứa cạnh đối diện.
-
-Ba đường cao đồng quy tại **trực tâm** `H`.
-
-Vị trí của `H`:
-- tam giác nhọn: nằm trong tam giác;
-- tam giác vuông: tại đỉnh góc vuông;
-- tam giác tù: nằm ngoài tam giác.
-
-#### Phân biệt đường cao và đường trung trực — cùng vuông góc nhưng khác điểm đi qua
-
-| Tiêu chí | Đường cao từ `A` trong tam giác `ABC` | Đường trung trực của `BC` |
-|---|---|---|
-| Vuông góc với | Đường thẳng `BC` | Đường thẳng `BC` |
-| Bắt buộc đi qua | **Đỉnh `A`** | **Trung điểm `M` của `BC`** |
-| Có nhất thiết trùng nhau? | Không | Không; chỉ trùng nếu đường cao đi qua trung điểm của `BC` |
-
-**Ví dụ phân biệt.** Cho `BC = 8 cm`; chân đường cao từ `A` là `H ∈ BC`, với `BH = 3 cm` và `HC = 5 cm`. Vì `AH ⟂ BC`, nên `AH` là đường cao. Nhưng `BH ≠ HC`, nên `H` **không phải trung điểm** của `BC`. Đường trung trực của `BC` phải vuông góc `BC` tại `M` với `BM = MC = 4 cm`. Vì `H ≠ M`, đường thẳng `AH` không phải đường trung trực.
-
-**Mẹo tự kiểm tra:** Chỉ thấy vuông góc là chưa đủ. Muốn kết luận *đường cao*, hỏi “có đi qua đỉnh không?”; muốn kết luận *đường trung trực*, hỏi “có đi qua trung điểm không?”.
-
-### Infographic 2 – Trọng tâm và trực tâm
-
-![Infographic trọng tâm và trực tâm Chuyên đề 15](../../assets/infographics/15/15-02-trong-tam-truc-tam.svg)
-
-### 3.3. Phân giác và tâm nội tiếp
-
-Ba đường phân giác trong đồng quy tại **tâm nội tiếp** `I`.
-
-`d(I, AB) = d(I, BC) = d(I, CA)`
-
-Do đó `I` là tâm đường tròn nội tiếp tam giác.
-
-#### Dấu hiệu qua khoảng cách đến hai cạnh của một góc
-
-Nếu một điểm nằm **bên trong một góc** và cách đều hai cạnh của góc thì điểm đó nằm trên tia phân giác của góc. Ngược lại, mọi điểm nằm trên tia phân giác và ở bên trong góc đều cách đều hai cạnh.
-
-> Khi dùng khoảng cách từ điểm đến cạnh của góc, khoảng cách được hiểu là độ dài đoạn vuông góc từ điểm đến **đường thẳng chứa cạnh**.
-
-### 3.4. Trung trực và tâm ngoại tiếp
-
-Ba đường trung trực của ba cạnh tam giác đồng quy tại **tâm ngoại tiếp** `O`.
-
-`OA = OB = OC`
-
-Do đó `O` là tâm đường tròn ngoại tiếp tam giác `ABC`.
-
-#### Dấu hiệu qua khoảng cách đến hai đầu đoạn thẳng
-
-Một điểm nằm trên đường trung trực của đoạn `AB` thì cách đều `A`, `B`. Ngược lại, nếu `MA = MB` thì `M` nằm trên đường trung trực của `AB`.
-
-Dấu hiệu đảo này thường giúp chuyển một đẳng thức độ dài thành kết luận về vị trí của điểm.
-
-Vị trí của `O`:
-- tam giác nhọn: trong tam giác;
-- tam giác vuông: trung điểm cạnh huyền;
-- tam giác tù: ngoài tam giác.
-
-### Infographic 3 – Tâm nội tiếp và tâm ngoại tiếp
-
-![Infographic tâm nội tiếp và tâm ngoại tiếp Chuyên đề 15](../../assets/infographics/15/15-03-tam-noi-tiep-ngoai-tiep.svg)
-
-### 3.5. Cách chọn đúng tính chất
-
-| Nếu đề cho / cần chứng minh | Nên nghĩ tới |
-|---|---|
-| Trung điểm một cạnh | Trung tuyến |
-| Tỉ số `2 : 1` trên trung tuyến | Trọng tâm |
-| Vuông góc từ đỉnh | Đường cao / trực tâm |
-| Điểm nằm trong tam giác và cách đều ba cạnh | Tâm nội tiếp |
-| Cách đều các đỉnh | Tâm ngoại tiếp |
-| Điểm nằm trên phân giác | Khoảng cách tới hai cạnh của góc |
-| Điểm nằm trên trung trực | Cách đều hai đầu đoạn thẳng |
-
----
-
-### 3.6A. Bốn định lí đồng quy – hiểu đúng
-
-Trong một tam giác:
-
-- ba **trung tuyến** đồng quy tại trọng tâm \(G\);
-- ba **đường cao** đồng quy tại trực tâm \(H\);
-- ba **phân giác trong** đồng quy tại tâm nội tiếp \(I\);
-- ba **đường trung trực** của các cạnh đồng quy tại tâm ngoại tiếp \(O\).
-
-> ⚠️ Đây là **bốn họ đường riêng biệt**. Không được hiểu rằng cả mười hai đường luôn đi qua một điểm. Nói chung \(G,H,I,O\) là bốn điểm khác nhau. Trong các tam giác đặc biệt có thể có sự trùng nhau; với tam giác đều, bốn tâm trùng nhau.
-
-## 🔗 4. Kiến thức liên quan
-
-- **Kiến thức nên ôn trước:** [14 – Tam giác](../14-tam-giac/index.md)
-- **Liên hệ mạnh:** đường trung trực, phân giác, trung điểm, vuông góc.
-- **Chuyên đề sử dụng tiếp:** [17 – Thales và tam giác đồng dạng](../17-thales-dong-dang/index.md), [19 – Đường tròn](../19-duong-tron/index.md).
-
----
-
-## 🧩 5. Các dạng bài cần nắm vững
-
-### Infographic 4 – Nhận dạng, dạng bài và lỗi sai
+**Infographic 4 – Nhận dạng, dạng bài và lỗi sai**
 
 ![Infographic nhận dạng, dạng bài và lỗi sai Chuyên đề 15](../../assets/infographics/15/15-04-nhan-dang-dang-bai-loi-sai.svg)
 
-### Dạng 1. Nhận dạng đường đặc biệt và tâm
+### Dạng 1. Nhận dạng đường đặc biệt và tâm { #dang-1-nhan-dang-uong-ac-biet-va-tam }
 
-### Dạng 2. Tính độ dài bằng tính chất trọng tâm
+### Dạng 2. Tính độ dài bằng tính chất trọng tâm { #dang-2-tinh-o-dai-bang-tinh-chat-trong-tam }
 
 Ví dụ: biết `AM = 12 cm`, `G` là trọng tâm:
 
 `AG = 8 cm`, `GM = 4 cm`.
 
-### Dạng 3. Chứng minh một điểm là tâm nội tiếp
+### Dạng 3. Chứng minh một điểm là tâm nội tiếp { #dang-3-chung-minh-mot-iem-la-tam-noi-tiep }
 
 Có thể chứng minh điểm đó là giao của hai đường phân giác trong. Nếu dùng tính chất cách đều, cần biết điểm **nằm trong tam giác** và cách đều ba cạnh; khi đó điểm nằm trên các phân giác trong và là tâm nội tiếp.
 
-### Dạng 4. Chứng minh một điểm là tâm ngoại tiếp
+### Dạng 4. Chứng minh một điểm là tâm ngoại tiếp { #dang-4-chung-minh-mot-iem-la-tam-ngoai-tiep }
 
 Chứng minh `OA = OB = OC` hoặc điểm nằm trên hai đường trung trực.
 
-### Dạng 5. Xác định vị trí trực tâm / tâm ngoại tiếp
+### Dạng 5. Xác định vị trí trực tâm / tâm ngoại tiếp { #dang-5-xac-inh-vi-tri-truc-tam-tam-ngoai-tiep }
 
 Dựa vào loại tam giác: nhọn, vuông, tù.
 
-### Dạng 6. Bài tổng hợp nhiều đường đặc biệt
+### Dạng 6. Bài tổng hợp nhiều đường đặc biệt { #dang-6-bai-tong-hop-nhieu-uong-ac-biet }
 
 Kết hợp trung điểm, vuông góc, phân giác, đường tròn hoặc đồng dạng.
 
 ---
 
-## 🚀 6. Dạng bài thi vào lớp 10
+## 6. Dạng bài thi vào lớp 10 { #6-dang-bai-thi-vao-lop-10 }
 
 Trong Roadmap ôn thi vào lớp 10, chuyên đề này được xem là **kiến thức nền của nhiều bài hình học tổng hợp**.
 
@@ -307,60 +209,4 @@ Mức ưu tiên ôn thi: **⭐⭐⭐⭐**.
 
 ---
 
-## ⚠️ 7. Lỗi sai thường gặp
-
-| Lỗi sai | Cách tránh |
-|---|---|
-| Nhầm trung tuyến với trung trực | Trung tuyến đi từ **đỉnh**; trung trực không nhất thiết đi qua đỉnh |
-| Nhầm đường cao với trung trực | Đường cao đi qua **đỉnh** và vuông góc cạnh đối |
-| Viết sai tỉ số trọng tâm | Từ đỉnh đến trọng tâm dài gấp đôi từ trọng tâm đến trung điểm |
-| Cho rằng trực tâm luôn nằm trong tam giác | Kiểm tra tam giác nhọn / vuông / tù |
-| Cho rằng tâm ngoại tiếp luôn nằm trong tam giác | Tam giác tù có tâm ngoại tiếp ở ngoài |
-| Nhầm `I` cách đều đỉnh | `I` cách đều **cạnh**; `O` cách đều **đỉnh** |
-
----
-
-## 📝 8. Luyện tập tiếp theo
-
-Micro-practice trong Learning Cards kiểm tra nhanh ngay sau khi học. Luyện sâu tại **Practice Room**.
-
-[🎯 Mở Practice Room](bai-tap.md){ .md-button .md-button--primary }
-
-!!! info "Geometry Architecture v1"
-    Hình vẽ chỉ minh họa; mọi quan hệ dùng trong lời giải phải đến từ giả thiết, dựng hình hợp lệ hoặc bước đã chứng minh.
-
-## ✅ 9. Tự kiểm tra mức độ sẵn sàng
-
-[✅ Bắt đầu Core Readiness Check](tu-kiem-tra.md){ .md-button .md-button--primary }
-
-Readiness chỉ tính KNTT Core, chấm sau khi nộp và dùng Soft Mastery.
-
-## 🔄 10. Liên kết Roadmap
-
-- **← Trước:** [14 – Tam giác](../14-tam-giac/index.md)
-- **→ Tiếp theo:** [16 – Tứ giác và các hình đặc biệt](../16-tu-giac/index.md)
-- **→ Liên hệ:** [17 – Thales và tam giác đồng dạng](../17-thales-dong-dang/index.md)
-- **→ Liên hệ:** [19 – Đường tròn](../19-duong-tron/index.md)
-
-- **✏️ Luyện tập:** [Bài tập Chuyên đề 15](bai-tap.md)
-- **✅ Tự kiểm tra:** [Tự kiểm tra Chuyên đề 15](tu-kiem-tra.md)
-
-Xem toàn bộ hệ thống tại [Blueprint 25 chuyên đề](../../roadmap/blueprint-25-chuyen-de.md).
-
----
-
-## 🏁 11. Điều kiện hoàn thành
-
-- [ ] Phân biệt đúng trung tuyến, đường cao, phân giác trong và trung trực.
-- [ ] Nhớ đúng G, H, I, O.
-- [ ] Dùng đúng tỉ số trọng tâm 2:1.
-- [ ] Hiểu đúng: mỗi họ ba đường đồng quy tại một tâm riêng.
-- [ ] Không nói “mười hai đường luôn đồng quy tại một điểm”.
-- [ ] Core Readiness đạt khoảng **80%** hoặc đã chữa hiểu các lỗi còn lại.
-
-!!! note "Soft Mastery"
-    Không cần đạt 100% mới được học tiếp.
-
-[🎯 Practice Room](bai-tap.md){ .md-button .md-button--primary }
-[✅ Core Readiness](tu-kiem-tra.md){ .md-button }
-[→ 16 – Tứ giác](../16-tu-giac/index.md){ .md-button }
+Tham chiếu vị trí bài luyện: giữ mapping CT15 hiện hữu trong hooks/entrance10_links_r20.py; kiểm nội dung thực, bài đại diện còn thiếu và đích mở ở bước coverage. Mức ưu tiên là Roadmap, không suy thành tần suất đề thi.
