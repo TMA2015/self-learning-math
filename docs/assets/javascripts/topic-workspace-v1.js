@@ -817,7 +817,7 @@ const init=()=>{
  }
  if(!location.pathname.endsWith(topicRoot) && !location.pathname.endsWith(topicRoot+"index.html"))return;
  const content=document.querySelector(".md-content__inner");if(!content)return;
- if(["02-so-va-phep-tinh","10-ham-so-do-thi","19-duong-tron"].includes(config.slug)&&content.querySelector(`[data-thcs-cd-golden-start="${config.number}"]`)){mountGoldenApplications(content,config);return;}
+ if(["02-so-va-phep-tinh","03-ti-le-ti-le-thuc","10-ham-so-do-thi","19-duong-tron"].includes(config.slug)&&content.querySelector(`[data-thcs-cd-golden-start="${config.number}"]`)){mountGoldenApplications(content,config);return;}
  const h1=content.querySelector("h1");if(!h1)return;
  const pct=progress(config.progressSkills);
  const observed=config.progressSkills.some(s=>{const rec=loadStats().tags?.[s];return Boolean(rec?.attempted);});
