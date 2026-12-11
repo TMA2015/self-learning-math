@@ -570,11 +570,18 @@ const mountMicro=(host,card,questions,graph,application=false)=>{
    feedback.classList.add(correct?"is-correct":"is-wrong");
    const heading=document.createElement("strong");heading.textContent=correct?"✓ Chính xác":"✗ Chưa đúng";
    const explanation=document.createElement("div");explanation.className="topic-micro-explanation";explanation.textContent=q.explanation||"";
-   feedback.append(heading,explanation);
+   feedback.appendChild(heading);
+   if(!application)feedback.appendChild(explanation);
    if(application&&!st.saved){const warning=document.createElement("p");warning.textContent="Đã chấm câu trả lời, nhưng chưa lưu được kết quả.";feedback.appendChild(warning)}
    if(st.signal?.feedback_hint){const signal=document.createElement("div");signal.className="topic-micro-signal";signal.textContent="🔎 "+st.signal.feedback_hint;feedback.appendChild(signal)}
    if(st.fullSolutionViewed){const note=document.createElement("div");note.className="practice-help-assisted";note.textContent="Đã xem lời giải trước khi trả lời · có trợ giúp, không phải tự làm độc lập.";feedback.appendChild(note)}
-   const review=make(application?"Đối chiếu":"📖 Xem kiến thức & lời giải","topic-micro-review",()=>toggle("answer",review,true));review.setAttribute("aria-expanded","false");if(!application)feedback.appendChild(review);
+   const review=make(application?"Đối chiếu":"📖 Xem kiến thức & lời giải","topic-micro-review",()=>{
+    if(!application){toggle("answer",review,true);return}
+    const opening=explanation.hidden;
+    explanation.hidden=!opening;review.setAttribute("aria-expanded",String(opening));
+    if(opening)typeset(explanation);
+   });review.setAttribute("aria-expanded","false");feedback.appendChild(review);
+   if(application){explanation.hidden=true;feedback.appendChild(explanation)}
    if(!application&&!correct&&window.RoadmapTutor&&q.tags?.layer==="KNTT-Core")feedback.appendChild(make("🧭 Gợi ý theo tiến độ · QA offline","",()=>renderTutor(tutor,q,q.options[st.selected],graph)));
   }
   const prev=make("← Câu trước","",()=>{index--;render()});prev.disabled=index===0;
