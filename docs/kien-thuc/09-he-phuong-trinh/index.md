@@ -1,448 +1,214 @@
-# Chuyên đề 09 – Hệ phương trình bậc nhất hai ẩn
+# Chuyên đề 09 – Hệ phương trình bậc nhất hai ẩn { #chuyen-e-09-he-phuong-trinh-bac-nhat-hai-an }
 
+<span id="1-ban-o-kien-thuc"></span>
+<span id="2-muc-tieu-can-at"></span>
+<span id="3-kien-thuc-cot-loi"></span>
+<span id="7-loi-sai-thuong-gap"></span>
 
-> **Trạng thái:** Đã kiểm định nội dung học thuật; cấu trúc Roadmap chuẩn 11 mục.
+Một cửa hàng biết tổng số món hàng và tổng số tiền nhưng chưa biết số lượng từng loại. Một phương trình thường chưa đủ để tìm hai đại lượng chưa biết. Hệ hai phương trình kết hợp hai quan hệ để tìm cặp số thỏa mãn đồng thời cả hai.
+
+## 1. Phương trình hai ẩn và tập nghiệm
+
+### 1.1. Phương trình bậc nhất hai ẩn
+
+<span id="31-phuong-trinh-bac-nhat-hai-an"></span>
+
+> **ĐỊNH NGHĨA — Phương trình bậc nhất hai ẩn**
 >
-> **Lớp trọng tâm:** 9
-> **Mạch kiến thức:** Đại số
-> **Mức ưu tiên:** ⭐⭐⭐⭐⭐
+> Phương trình có dạng \(ax+by=c\), với \(a,b,c\) là các số đã biết, \(a,b\) không đồng thời bằng 0. Cặp \((x_0;y_0)\) là nghiệm nếu \(ax_0+by_0=c\).
 
-> **Vai trò trong Roadmap:** kết nối trực tiếp từ phương trình một ẩn sang bài toán có hai đại lượng chưa biết; là nền tảng cho bài toán thực tế, hàm số và ôn thi vào lớp 10.
+Ví dụ \(2x+y=5\) có nghiệm \((2;1)\) vì \(2\cdot2+1=5\). Cặp \((1;3)\) cũng là nghiệm. Thứ tự hai số trong cặp nghiệm có ý nghĩa: số thứ nhất ứng với \(x\), số thứ hai ứng với \(y\).
 
----
+<div data-thcs-cd-application="SYS09MICRO_001">Vận dụng chưa tải.</div>
 
-## 🧭 1. Bản đồ kiến thức
+### 1.2. Nghiệm tổng quát và đường thẳng
 
-### Infographic tổng quan
+> **TÍNH CHẤT — Nghiệm của một phương trình hai ẩn**
+>
+> Một phương trình bậc nhất hai ẩn có vô số nghiệm thực. Tập hợp các điểm biểu diễn nghiệm là một đường thẳng.
 
-![Infographic tổng quan Chuyên đề 09 – Hệ phương trình bậc nhất hai ẩn](../../assets/infographics/09/09-01-tong-quan.svg)
+Nếu \(b\ne0\), viết \(y=\frac{c-ax}{b}\). Nghiệm tổng quát là \((t;\frac{c-at}{b})\) với \(t\) thực tùy ý. Nếu \(b=0\), thì \(a\ne0\), nghiệm là \((\frac ca;t)\). Nếu \(a=0\), nghiệm là \((t;\frac cb)\).
 
-```text
-HỆ PHƯƠNG TRÌNH BẬC NHẤT HAI ẨN
-│
-├── 1. Phương trình bậc nhất hai ẩn
-│   ├── Dạng ax + by = c
-│   ├── Nghiệm (x; y)
-│   └── Biểu diễn hình học bằng đường thẳng
-│
-├── 2. Hệ hai phương trình bậc nhất hai ẩn
-│   ├── Một nghiệm
-│   ├── Vô nghiệm
-│   └── Vô số nghiệm
-│
-├── 3. Phương pháp giải
-│   ├── Thế
-│   ├── Cộng đại số
-│   └── Chọn phương pháp phù hợp
-│
-├── 4. Vận dụng và mở rộng
-│   ├── Nhận biết số nghiệm
-│   ├── Tham số nhẹ / hệ số chưa biết
-│   └── Biện luận tham số mở rộng
-│
-└── 5. Bài toán thực tế
-    ├── Chọn ẩn
-    ├── Lập hệ
-    ├── Giải hệ
-    └── Đối chiếu điều kiện thực tế
-```
+Chẳng hạn \(2x+y=5\) có nghiệm \((t;5-2t)\). Chọn \(t=0,2\) được hai điểm \((0;5),(2;1)\); nối hai điểm để vẽ đường thẳng. Phương trình \(x=3\) biểu diễn đường thẳng đứng, \(y=2\) biểu diễn đường ngang. Nếu đường thẳng đi qua gốc tọa độ, phải chọn thêm một điểm khác gốc.
 
----
+## 2. Hệ phương trình và ý nghĩa hình học
 
-## 🎯 2. Mục tiêu cần đạt
+### 2.1. Nghiệm chung
 
-Sau khi hoàn thành chuyên đề, học sinh cần có thể:
+<span id="32-he-hai-phuong-trinh-bac-nhat-hai-an"></span>
+<span id="loi-1-chi-kiem-tra-mot-phuong-trinh"></span>
+<span id="loi-5-quen-ket-luan-cap-nghiem"></span>
 
-- [ ] Hiểu khái niệm phương trình bậc nhất hai ẩn và nghiệm của phương trình.
-- [ ] Hiểu nghiệm của hệ là cặp số thỏa mãn đồng thời cả hai phương trình.
-- [ ] Giải thành thạo hệ bằng phương pháp thế.
-- [ ] Giải thành thạo hệ bằng phương pháp cộng đại số.
-- [ ] Biết chọn phương pháp ngắn gọn thay vì giải máy móc.
-- [ ] Kiểm tra nghiệm bằng cách thay ngược vào hệ ban đầu.
-- [ ] Nhận biết trường hợp hệ có một nghiệm, vô nghiệm hoặc vô số nghiệm.
-- [ ] Lập được hệ từ bài toán thực tế đơn giản và trung bình.
-- [ ] Làm được bài tham số nhẹ ở mức củng cố; nhận biết bài biện luận tham số đầy đủ là phần ôn thi vào 10.
+> **ĐỊNH NGHĨA — Hệ hai phương trình bậc nhất hai ẩn**
+>
+> Hệ gồm hai phương trình bậc nhất hai ẩn. Nghiệm của hệ là cặp số thỏa mãn đồng thời cả hai phương trình.
 
----
+Xét hệ \(\begin{cases}x+y=5\\x-y=1\end{cases}\). Cặp \((3;2)\) là nghiệm vì \(3+2=5\) và \(3-2=1\). Cặp \((4;1)\) chỉ thỏa phương trình đầu nên không phải nghiệm của hệ.
 
-## 📖 3. Kiến thức cốt lõi
+<div data-thcs-cd-application="SYS09MICRO_002">Vận dụng chưa tải.</div>
 
-### Infographic – Phương pháp thế và cộng đại số
+### 2.2. Số nghiệm nhìn từ đồ thị
 
-![Infographic phương pháp thế và cộng đại số Chuyên đề 09](../../assets/infographics/09/09-02-the-va-cong-dai-so.svg)
+<span id="33-y-nghia-hinh-hoc"></span>
+<span id="truc-quan-so-nghiem-cua-he"></span>
+<span id="vi-du-sau-nhin-nghiem-he-tren-o-thi-roi-kiem-tra-lai-bang-ai-so"></span>
+<span id="35-so-nghiem-cua-he"></span>
+<span id="mot-nghiem"></span>
+<span id="vo-nghiem"></span>
+<span id="vo-so-nghiem"></span>
 
-### 3.1. Phương trình bậc nhất hai ẩn
+![Ba trường hợp hình học của hệ phương trình](../../assets/infographics/09/09-04-y-nghia-hinh-hoc-he.svg)
 
-Phương trình bậc nhất hai ẩn có dạng:
+Mỗi phương trình biểu diễn một đường thẳng. Nghiệm chung ứng với điểm chung của hai đường thẳng: cắt nhau tại một điểm thì có một nghiệm; song song phân biệt thì vô nghiệm; trùng nhau thì vô số nghiệm.
 
-$$
-ax + by = c
-$$
+Xét hệ \(\begin{cases}x+y=4\\x-y=0\end{cases}\). Viết lại \(y=4-x\) và \(y=x\).
 
-trong đó `a`, `b` không đồng thời bằng 0.
+| Đường thẳng | Điểm thứ nhất | Điểm thứ hai |
+| --- | --- | --- |
+| \(y=4-x\) | \((0;4)\) | \((4;0)\) |
+| \(y=x\) | \((0;0)\) | \((3;3)\) |
 
-Một cặp số `(x_0; y_0)` là nghiệm nếu:
+Vẽ trên cùng hệ trục, hai đường cắt tại \((2;2)\). Kiểm \(2+2=4,\ 2-2=0\). Đó là cùng một nghiệm nhìn theo hai cách, không phải hai loại nghiệm khác nhau.
 
-$$
-a x_0 + b y_0 = c.
-$$
+<div data-thcs-cd-application="SYS09MICRO_003">Vận dụng chưa tải.</div>
 
-Ví dụ:
+### 2.3. Nhận biết hệ vô nghiệm hoặc vô số nghiệm
 
-$$
-2x + y = 5
-$$
+Với hệ \(\begin{cases}x+y=2\\2x+2y=5\end{cases}\), lấy phương trình thứ hai trừ hai lần phương trình thứ nhất được \(0=1\), nên vô nghiệm.
 
-có nghiệm `(2;1)` vì:
+Nếu vế phải của phương trình thứ hai là 4 thì phép trừ cho \(0=0\). Hai phương trình tương đương; mọi nghiệm của \(x+y=2\) đều là nghiệm của hệ, viết \((t;2-t)\) với \(t\) thực tùy ý.
 
-$$
-2\cdot2 + 1 = 5.
-$$
+<div data-thcs-cd-application="SYS09MICRO_016">Vận dụng chưa tải.</div>
 
-Trên tập số thực, một phương trình bậc nhất hai ẩn có **vô số nghiệm**.
+### 2.4. Kiểm tra số nghiệm theo hệ số (mở rộng)
 
----
+<span id="mo-rong-kiem-tra-nhanh-so-nghiem-ma-khong-can-chia-he-so"></span>
 
-### 3.2. Hệ hai phương trình bậc nhất hai ẩn
+Với hai phương trình \(a_1x+b_1y=c_1,\ a_2x+b_2y=c_2\), trong đó mỗi phương trình thực sự là bậc nhất hai ẩn, đặt \(D=a_1b_2-a_2b_1\).
 
-Hệ có dạng:
+- \(D\ne0\): một nghiệm.
+- \(D=0\) và cả \(a_1c_2-a_2c_1=0,\ b_1c_2-b_2c_1=0\): vô số nghiệm.
+- \(D=0\) nhưng ít nhất một trong hai biểu thức sau khác 0: vô nghiệm.
 
-$$
-\begin{cases}
-a_1x+b_1y=c_1\\
-a_2x+b_2y=c_2
-\end{cases}
-$$
+Cách này tránh chia cho hệ số có thể bằng 0. Với tham số, phải xét riêng các giá trị làm một phương trình không còn bậc nhất; không áp dụng máy móc các kết luận hình học. Đây là phần kiểm tra mở rộng, không thay phương pháp thế hoặc cộng đại số.
 
-Nghiệm của hệ là cặp `(x;y)` thỏa mãn **đồng thời cả hai phương trình**.
+## 3. Phương pháp thế và cộng đại số
 
-Ví dụ:
+### 3.1. Phép biến đổi tương đương
 
-$$
-\begin{cases}
-x+y=5\\
-x-y=1
-\end{cases}
-$$
+<span id="33a-cac-phep-bien-oi-tuong-uong-cua-he"></span>
+<span id="34-hai-phuong-phap-giai-co-ban"></span>
+<span id="loi-3-nhan-mot-phuong-trinh-nhung-khong-nhan-toan-bo-hai-ve"></span>
 
-có nghiệm `(3;2)`.
+> **QUY TẮC — Biến đổi tương đương của hệ**
+>
+> Đổi thứ tự hai phương trình; nhân cả hai vế của một phương trình với số khác 0; hoặc thay một phương trình bằng chính nó cộng một bội của phương trình còn lại, đồng thời giữ phương trình còn lại. Các thao tác đó giữ nguyên tập nghiệm của hệ.
 
----
+Không được bỏ cả hai phương trình để chỉ giữ một phương trình tổng. Nếu hệ có ngoặc, bỏ ngoặc và thu gọn; nếu có hệ số phân số, nhân hai vế của từng phương trình với mẫu chung là số khác 0. Ví dụ \(\frac x2+\frac y3=2\) tương đương \(3x+2y=12\). Nếu mẫu chứa biến, cần điều kiện và không mặc nhiên coi là hệ bậc nhất.
 
-### 3.3. Ý nghĩa hình học
+<div data-thcs-cd-application="SYS09MICRO_009">Vận dụng chưa tải.</div>
 
-Mỗi phương trình bậc nhất hai ẩn biểu diễn một đường thẳng trên mặt phẳng tọa độ.
+### 3.2. Phương pháp thế
 
-Vì vậy:
+<span id="phuong-phap-the"></span>
+<span id="loi-2-sai-dau-khi-the"></span>
 
-- Hai đường thẳng cắt nhau → hệ có **một nghiệm**.
-- Hai đường thẳng song song → hệ **vô nghiệm**.
-- Hai đường thẳng trùng nhau → hệ có **vô số nghiệm**.
+> **QUY TẮC — Giải hệ bằng thế**
+>
+> Biểu diễn một ẩn theo ẩn kia từ một phương trình, thế vào phương trình còn lại, giải phương trình một ẩn rồi tìm ẩn kia. Kiểm tra và kết luận nghiệm của hệ.
 
-#### Trực quan – số nghiệm của hệ
+Xét \(\begin{cases}x+y=5\\2x-y=4\end{cases}\). Từ phương trình đầu, \(y=5-x\). Thế vào phương trình sau được \(2x-(5-x)=4\), tức \(3x=9\), \(x=3\). Thế lại được \(y=2\). Kiểm \(3+2=5,\ 6-2=4\), kết luận \((x;y)=(3;2)\).
 
-![Ba trường hợp hình học của hệ phương trình: cắt nhau, song song và trùng nhau](../../assets/infographics/09/09-04-y-nghia-hinh-hoc-he.svg)
+Nên chọn ẩn có hệ số 1 hoặc \(-1\) nếu thuận tiện. Giữ ngoặc khi thế một biểu thức sau dấu trừ.
 
-Có thể đọc hình theo một quy tắc duy nhất:
+<div data-thcs-cd-application="SYS09MICRO_006">Vận dụng chưa tải.</div>
 
-**số nghiệm của hệ = số điểm chung của hai đường thẳng**.
+### 3.3. Phương pháp cộng đại số
 
-- cắt nhau tại một điểm → một nghiệm;
-- không có điểm chung → vô nghiệm;
-- trùng nhau → mọi điểm trên đường thẳng đều là điểm chung, nên có vô số nghiệm.
+<span id="phuong-phap-cong-ai-so"></span>
+<span id="loi-4-cong-ai-so-nhung-khu-sai-an"></span>
 
-> Đây không phải một quy tắc mới tách biệt với đại số: nó là cách nhìn hình học của chính điều kiện “một cặp `(x; y)` phải thỏa đồng thời cả hai phương trình”.
+> **QUY TẮC — Giải hệ bằng cộng đại số**
+>
+> Nếu cần, nhân hai vế của các phương trình với các số khác 0 để hệ số của cùng một ẩn đối nhau hoặc bằng nhau. Cộng hoặc trừ từng vế để khử ẩn, giải phương trình một ẩn và tìm ẩn còn lại.
 
-#### Ví dụ sâu – nhìn nghiệm hệ trên đồ thị rồi kiểm tra lại bằng đại số
+Giải lại hệ \(\begin{cases}x+y=5\\2x-y=4\end{cases}\) bằng cộng đại số. Cộng hai phương trình được \(3x=9\), tức \(x=3\); thế vào phương trình đầu được \(y=2\). Nghiệm vẫn là \((3;2)\).
 
-Xét hệ:
+Khi hệ số chưa đối nhau, chẳng hạn \(\begin{cases}2x+y=5\\3x+2y=8\end{cases}\), lấy phương trình thứ hai trừ hai lần phương trình đầu được \(-x=-2\), nên \(x=2,y=1\). Kiểm \(4+1=5,\ 6+2=8\).
 
-$$
-\begin{cases}
-x+y=4\\
-x-y=0
-\end{cases}
-$$
+<div data-thcs-cd-application="SYS09MICRO_008">Vận dụng chưa tải.</div>
 
-**Bước 1 – Viết mỗi phương trình dưới dạng dễ vẽ.**
+### 3.4. Chọn phương pháp và kiểm nghiệm
 
-- Đường thẳng thứ nhất: `y=4-x`.
-- Đường thẳng thứ hai: `y=x`.
+<span id="chon-phuong-phap-nhanh"></span>
+<span id="34a-cung-mot-he-so-sanh-phuong-phap-the-va-cong-ai-so"></span>
+<span id="loi-7-khong-kiem-tra-lai"></span>
 
-**Bước 2 – Chọn hai điểm cho mỗi đường thẳng.**
+![So sánh phương pháp thế và cộng đại số](../../assets/infographics/09/09-02-the-va-cong-dai-so.svg)
 
-| Đường thẳng | Điểm 1 | Điểm 2 |
-|---|---|---|
-| `y=4-x` | `(0;4)` | `(4;0)` |
-| `y=x` | `(0;0)` | `(3;3)` |
+Với hệ \(x+y=5,\ 2x-y=4\), cả hai phương pháp đều đúng, nhưng cộng trực tiếp ít bước hơn. Nếu một phương trình đã viết \(y=2x+1\), thế thường gọn hơn.
 
-Khi biểu diễn trên cùng hệ trục, hai đường thẳng cắt nhau tại `(2;2)`.
+Nếu sau khi khử một ẩn được đẳng thức sai thì vô nghiệm; nếu được \(0=0\) thì dùng phương trình còn lại biểu diễn nghiệm tổng quát. Khi có một cặp nghiệm, thay vào cả hai phương trình ban đầu. Máy tính cầm tay nếu được phép có thể dùng để kiểm tra hệ đã lập, không thay việc lập hệ và hiểu phương pháp. Đọc đúng cả hai nghiệm và kiểm lại bằng đại số.
 
-**Bước 3 – Đọc ý nghĩa của giao điểm.**
+<div data-thcs-cd-application="SYS09MICRO_010">Vận dụng chưa tải.</div>
 
-Giao điểm `(2;2)` là nghiệm của hệ vì cùng nằm trên **cả hai** đường thẳng.
+## 4. Lập hệ từ bài toán
 
-**Bước 4 – Kiểm tra bằng đại số.**
+### 4.1. Chọn ẩn và lập quan hệ
 
-$$
-2+2=4,\qquad 2-2=0.
-$$
+<span id="loi-6-lap-he-nhung-quen-ieu-kien-cua-an"></span>
 
-Vì `(2;2)` thỏa đồng thời hai phương trình nên nghiệm đọc từ đồ thị là đúng.
+> **QUY TẮC — Giải bài toán bằng lập hệ**
+>
+> Chọn hai ẩn, đơn vị và điều kiện; lập hai phương trình từ hai quan hệ độc lập; giải hệ; kiểm tra với điều kiện và dữ kiện thực tế; kết luận đúng đại lượng đề hỏi.
 
-!!! tip "Điều cần hiểu"
-    Đồ thị không tạo ra một loại nghiệm mới. Nó cho ta **một cách nhìn khác của cùng nghiệm đại số**. Khi hai đường song song sẽ không có giao điểm; khi hai đường trùng nhau sẽ có vô số điểm chung.
+Một câu lạc bộ mua 28 quyển sổ và bút chì, sổ giá 15 000 đồng, bút chì 5 000 đồng; tổng tiền 300 000 đồng. Gọi \(x,y\) là số sổ, bút chì, nguyên không âm.
 
-Đây là cầu nối quan trọng sang [Chuyên đề 10 – Hàm số và đồ thị](../10-ham-so-do-thi/index.md).
+| Đại lượng | Sổ | Bút chì | Tổng |
+| --- | ---: | ---: | ---: |
+| Số lượng | \(x\) | \(y\) | 28 |
+| Đơn giá (đồng) | 15 000 | 5 000 | |
+| Thành tiền (đồng) | \(15000x\) | \(5000y\) | 300 000 |
 
----
+Từ hai quan hệ được \(x+y=28,\ 15000x+5000y=300000\). Chia phương trình tiền cho 5000, được \(3x+y=60\). Trừ phương trình số lượng, \(2x=32\), nên \(x=16,y=12\). Kiểm tổng 28 và \(16\cdot15000+12\cdot5000=300000\). Vậy mua 16 sổ và 12 bút chì. Không viết phương trình tiền bằng 28 vì hai vế khác đơn vị.
 
-### 3.3A. Các phép biến đổi tương đương của hệ
+<div data-thcs-cd-application="SYS09MICRO_013">Vận dụng chưa tải.</div>
 
-Những thao tác sau giữ nguyên tập nghiệm của hệ:
+### 4.2. Mô hình số, chuyển động và năng suất
 
-1. đổi thứ tự hai phương trình;
-2. nhân **cả hai vế của một phương trình** với cùng một số khác `0`;
-3. thay một phương trình bằng tổng của chính phương trình đó với một bội của phương trình còn lại.
+Số có hai chữ số \(10x+y\), với \(x\) nguyên từ 1 đến 9 và \(y\) nguyên từ 0 đến 9. Số đổi chỗ là \(10y+x\), nếu cũng có hai chữ số thì \(y\ne0\). Với phép chia có dư, số bị chia bằng số chia nhân thương cộng dư, với \(0\le r<\) số chia.
 
-Phương pháp cộng đại số dựa trực tiếp vào thao tác thứ ba. Ví dụ, nếu cộng hai phương trình để khử `y`, ta không tạo ra nghiệm mới và cũng không làm mất nghiệm cũ, miễn là các phép biến đổi được thực hiện trên toàn bộ hai vế.
+Chuyển động đều: quãng đường bằng vận tốc nhân thời gian; đi về phía nhau và gặp nhau thì tổng quãng đường bằng khoảng cách ban đầu, đuổi kịp cùng chiều thì hiệu quãng đường bằng khoảng cách ban đầu. Tính đúng thời gian thực mỗi vật.
 
-> Không được chỉ cộng/trừ riêng các hạng tử thuận mắt hoặc nhân một vế mà quên vế còn lại.
+Năng suất: hai đội làm riêng với năng suất \(u,v\) sản phẩm/giờ. Cùng làm 3 giờ được 180 sản phẩm, đội thứ nhất làm 1 giờ và đội thứ hai làm 2 giờ được 100 sản phẩm. Ta có \(3u+3v=180,\ u+2v=100\); suy ra \(u=20,v=40\), thỏa cả hai dữ kiện. Nếu chọn thời gian làm riêng thay năng suất, mô hình có thể cần ẩn phụ. Với hỗn hợp, dùng bảo toàn lượng chất tan khi không thất thoát. Xem thêm [CĐ24](../24-bai-toan-thuc-te/index.md).
 
-### 3.4. Hai phương pháp giải cơ bản
+<div data-thcs-cd-application="SYS09MICRO_015">Vận dụng chưa tải.</div>
 
-#### Phương pháp thế
+### 4.3. Tham số và điều kiện của mô hình (mở rộng)
 
-Quy trình:
+Để tìm hệ số chưa biết khi một cặp số là nghiệm, thay cặp số vào cả hai phương trình. Ví dụ với \(mx+y=5,\ x-y=1\), yêu cầu \((2;1)\) là nghiệm: phương trình thứ hai đúng, phương trình đầu cho \(2m+1=5\), suy ra \(m=2\).
 
-1. Rút một ẩn theo ẩn còn lại từ một phương trình.
-2. Thế vào phương trình kia.
-3. Giải phương trình một ẩn.
-4. Tìm ẩn còn lại.
-5. Kết luận nghiệm của hệ.
+Biện luận đầy đủ theo tham số hoặc đặt ẩn phụ để đưa hệ không tuyến tính về hệ tuyến tính là phần mở rộng. Sau khi giải phải trở lại biến ban đầu và kiểm tra điều kiện, không gán thêm chuẩn Core readiness.
 
-Ví dụ:
+**Ôn lại:**
 
-$$
-\begin{cases}
-x+y=5\\
-2x-y=4
-\end{cases}
-$$
+<span id="4-kien-thuc-lien-quan"></span>
+<span id="6-lien-he-voi-thi-vao-lop-10"></span>
+<span id="8-luyen-tap-tiep-theo"></span>
+<span id="9-tu-kiem-tra"></span>
+<span id="10-lien-ket-roadmap"></span>
+<span id="11-ieu-kien-hoan-thanh"></span>
+<span id="tiep-tuc-hoc"></span>
 
-Từ phương trình đầu:
+[CĐ08 – Phương trình](../08-phuong-trinh-bat-phuong-trinh/index.md) · [CĐ10 – Hàm số và đồ thị](../10-ham-so-do-thi/index.md) · [CĐ24 – Mô hình hóa](../24-bai-toan-thuc-te/index.md).
 
-$$
-y=5-x.
-$$
+## Các dạng bài cần nắm vững { #5-cac-dang-bai-can-nam-vung }
 
-Thế vào phương trình hai:
-
-$$
-2x-(5-x)=4
-$$
-
-$$
-3x=9 \Rightarrow x=3.
-$$
-
-Suy ra:
-
-$$
-y=2.
-$$
-
-Vậy hệ có nghiệm:
-
-$$
-(x;y)=(3;2).
-$$
-
-!!! tip "Khi nào nên dùng thế?"
-    Ưu tiên phương pháp thế khi một phương trình đã có hệ số `1` hoặc `-1` ở một ẩn, hoặc có thể dễ dàng rút một ẩn.
-
----
-
-#### Phương pháp cộng đại số
-
-Mục tiêu là làm cho hệ số của một ẩn trở thành hai số đối nhau hoặc bằng nhau để khử ẩn đó.
-
-Ví dụ:
-
-$$
-\begin{cases}
-2x+3y=7\\
-3x-3y=8
-\end{cases}
-$$
-
-Cộng hai phương trình:
-
-$$
-5x=15 \Rightarrow x=3.
-$$
-
-Thế vào phương trình đầu:
-
-$$
-6+3y=7 \Rightarrow y=\frac13.
-$$
-
-Vậy:
-
-$$
-(x;y)=\left(3;\frac13\right).
-$$
-
-!!! tip "Khi nào nên dùng cộng đại số?"
-    Ưu tiên khi hệ số của một ẩn đã đối nhau, bằng nhau, hoặc chỉ cần nhân một phương trình với số nhỏ để khử ẩn.
-
----
-
-#### Chọn phương pháp nhanh
-
-| Dấu hiệu | Phương pháp nên ưu tiên |
-|---|---|
-| Có hệ số `1` hoặc `-1` | Thế |
-| Hệ số một ẩn đối nhau | Cộng đại số |
-| Hệ số một ẩn bằng nhau | Trừ hai phương trình |
-| Chỉ cần nhân một phương trình với 2, 3,... | Cộng đại số |
-| Rút ẩn tạo phân số phức tạp | Tránh thế nếu có lựa chọn khác |
-
-Không có quy định bắt buộc phải dùng một phương pháp cố định. Mục tiêu là **đúng, rõ và gọn**.
-
-??? info "🧮 Máy tính cầm tay – mở khi cần"
-    Tùy quy định của trường, giáo viên và bài kiểm tra, máy tính có thể được cho phép nhưng **nên hạn chế khi đang học phương pháp**, để em thật sự nắm được cách thế và cộng đại số.
-
-    Khi được phép sử dụng, nên dùng máy chủ yếu để **kiểm tra kết quả**:
-
-    1. nhập đúng các hệ số;
-    2. đọc nghiệm;
-    3. thay nghiệm vào hệ ban đầu để kiểm tra.
-
-    Máy tính chỉ giải **hệ em đã nhập**. Nếu em lập sai hệ từ bài toán thực tế thì máy vẫn có thể cho ra đáp án của chính hệ sai đó.
-
----
-
-### 3.4A. Cùng một hệ, so sánh phương pháp thế và cộng đại số
-
-Ở phần **Phương pháp thế** ngay phía trên, ta đã giải hệ \(x+y=5,\ 2x-y=4\) và tìm được \((x;y)=(3;2)\). Hãy **giải lại chính hệ đó bằng phương pháp cộng đại số**, rồi so sánh:
-
-1. Hai hệ số của \(y\) là \(1\) và \(-1\), nên khi cộng **toàn bộ hai vế** của hai phương trình, ẩn \(y\) bị khử:
-   \[
-   (x+y)+(2x-y)=5+4\quad\Rightarrow\quad 3x=9.
-   \]
-2. Suy ra \(x=3\). Thế vào \(x+y=5\), được \(y=2\).
-3. **Kiểm tra trên hệ ban đầu:** \(3+2=5\) và \(2\cdot3-2=4\).
-
-| Cần so sánh | Dùng phương pháp thế (ví dụ trước) | Dùng phương pháp cộng đại số (ở đây) |
-|---|---|---|
-| Bước đầu tiên | Từ \(x+y=5\), rút \(y=5-x\) | Cộng hai phương trình để khử \(y\) |
-| Kết quả | \((3;2)\) | \((3;2)\) |
-| Khi nào thuận tiện? | Khi dễ biểu diễn một ẩn theo ẩn kia | Khi hệ số một ẩn dễ triệt tiêu |
-
-**Điểm cần hiểu:** Hai phương pháp không phải hai loại nghiệm khác nhau; cả hai chỉ là những phép biến đổi đúng để tìm **cùng một cặp số thỏa đồng thời cả hai phương trình**. Với hệ này, cộng đại số ít bước hơn, nhưng dùng thế vẫn hoàn toàn đúng.
-
-### 3.5. Số nghiệm của hệ
-
-Xét hệ:
-
-$$
-\begin{cases}
-a_1x+b_1y=c_1\\
-a_2x+b_2y=c_2
-\end{cases}
-$$
-
-Ở mức THCS, có thể nhận biết qua biến đổi hoặc qua vị trí tương đối của hai đường thẳng.
-
-#### Một nghiệm
-
-Ví dụ:
-
-$$
-\begin{cases}
-x+y=3\\
-x-y=1
-\end{cases}
-$$
-
-Hai phương trình độc lập và hệ giải được một cặp duy nhất.
-
-#### Vô nghiệm
-
-Ví dụ:
-
-$$
-\begin{cases}
-x+y=2\\
-2x+2y=5
-\end{cases}
-$$
-
-Nhân phương trình đầu với 2 được:
-
-$$
-2x+2y=4,
-$$
-
-mâu thuẫn với `2x+2y=5`.
-
-Vậy hệ vô nghiệm.
-
-#### Vô số nghiệm
-
-Ví dụ:
-
-$$
-\begin{cases}
-x+y=2\\
-2x+2y=4
-\end{cases}
-$$
-
-Phương trình thứ hai chính là hai lần phương trình thứ nhất.
-
-Vì vậy hai phương trình tương đương và hệ có vô số nghiệm.
-
-#### Mở rộng – kiểm tra nhanh số nghiệm mà không cần chia hệ số
-
-Với hệ
-
-```text
-a1 x + b1 y = c1
-a2 x + b2 y = c2
-```
-
-trong đó mỗi phương trình thực sự là phương trình bậc nhất hai ẩn, đặt:
-
-```text
-D = a1*b2 - a2*b1
-```
-
-- `D ≠ 0` → hai đường thẳng cắt nhau, hệ có đúng một nghiệm;
-- `D = 0`, đồng thời `a1*c2 - a2*c1 = 0` và `b1*c2 - b2*c1 = 0` → hai phương trình biểu diễn cùng một đường thẳng, hệ có vô số nghiệm;
-- `D = 0` nhưng ít nhất một trong hai biểu thức còn lại khác `0` → hai đường thẳng song song phân biệt, hệ vô nghiệm.
-
-Cách viết này đặc biệt hữu ích khi một số hệ số bằng `0`, vì tránh việc chia cho một hệ số có thể bằng `0`. Đây là **công cụ kiểm tra/mở rộng**, không bắt buộc phải dùng thay cho thế hoặc cộng đại số.
-
----
-
-## 🔗 4. Kiến thức liên quan
-
-- **Cần nắm trước:** [08. Phương trình và bất phương trình](../08-phuong-trinh-bat-phuong-trinh/index.md).
-- **Hỗ trợ biến đổi:** [04. Biểu thức đại số](../04-bieu-thuc-dai-so/index.md), [06. Phân tích đa thức thành nhân tử](../06-phan-tich-da-thuc/index.md), [07. Phân thức đại số](../07-phan-thuc-dai-so/index.md).
-- **Dùng tiếp:** [10. Hàm số và đồ thị](../10-ham-so-do-thi/index.md), [24. Bài toán thực tế và mô hình hóa](../24-bai-toan-thuc-te/index.md).
-
----
-
-## 🧩 5. Các dạng bài cần nắm vững
-
-### Infographic – Bài toán thực tế và lỗi sai
+**Infographic – Bài toán thực tế và lỗi sai**
 
 ![Infographic bài toán thực tế và lỗi sai Chuyên đề 09](../../assets/infographics/09/09-03-bai-toan-thuc-te-loi-sai.svg)
 
-### Dạng 1 – Kiểm tra một cặp số có là nghiệm không
+### Dạng 1 – Kiểm tra một cặp số có là nghiệm không { #dang-1-kiem-tra-mot-cap-so-co-la-nghiem-khong }
 
 Thay trực tiếp `(x;y)` vào từng phương trình.
 
@@ -450,7 +216,7 @@ Nếu thỏa mãn **cả hai** thì là nghiệm của hệ.
 
 ---
 
-### Dạng 2 – Giải hệ bằng phương pháp thế
+### Dạng 2 – Giải hệ bằng phương pháp thế { #dang-2-giai-he-bang-phuong-phap-the }
 
 Ví dụ:
 
@@ -491,7 +257,7 @@ $$
 
 ---
 
-### Dạng 3 – Giải hệ bằng cộng đại số
+### Dạng 3 – Giải hệ bằng cộng đại số { #dang-3-giai-he-bang-cong-ai-so }
 
 Ví dụ:
 
@@ -522,7 +288,7 @@ $$
 
 ---
 
-### Dạng 4 – Hệ cần biến đổi trước
+### Dạng 4 – Hệ cần biến đổi trước { #dang-4-he-can-bien-oi-truoc }
 
 Ví dụ:
 
@@ -546,7 +312,7 @@ Suy ra hệ vô nghiệm.
 
 ---
 
-### Dạng 5 – Hệ có hệ số phân số hoặc biểu thức cần khử mẫu
+### Dạng 5 – Hệ có hệ số phân số hoặc biểu thức cần khử mẫu { #dang-5-he-co-he-so-phan-so-hoac-bieu-thuc-can-khu-mau }
 
 Với hệ bậc nhất hai ẩn có **hệ số phân số**, có thể:
 
@@ -559,7 +325,7 @@ Với hệ bậc nhất hai ẩn có **hệ số phân số**, có thể:
 
 ---
 
-### Dạng 6 – Tham số nhẹ / hệ số chưa biết (Củng cố nền tảng)
+### Dạng 6 – Tham số nhẹ / hệ số chưa biết (Củng cố nền tảng) { #dang-6-tham-so-nhe-he-so-chua-biet-cung-co-nen-tang }
 
 Ví dụ: tìm `m` để `(2;1)` là nghiệm của hệ.
 
@@ -572,7 +338,7 @@ Phương pháp:
 
 ---
 
-### Dạng 7 – Biện luận hệ theo tham số (Ôn thi vào 10)
+### Dạng 7 – Biện luận hệ theo tham số (Ôn thi vào 10) { #dang-7-bien-luan-he-theo-tham-so-on-thi-vao-10 }
 
 > **Mức học:** Mở rộng để ôn thi vào 10. Không bắt buộc nếu em đang học phần nền tảng.
 >
@@ -588,7 +354,7 @@ Cần đặc biệt chú ý các giá trị tham số làm mất bậc hoặc l�
 
 ---
 
-### Dạng 8 – Bài toán bằng cách lập hệ phương trình
+### Dạng 8 – Bài toán bằng cách lập hệ phương trình { #dang-8-bai-toan-bang-cach-lap-he-phuong-trinh }
 
 Quy trình 5 bước:
 
@@ -598,7 +364,7 @@ Quy trình 5 bước:
 4. Giải hệ.
 5. Đối chiếu điều kiện và trả lời bằng lời.
 
-#### Ví dụ sâu – từ dữ kiện thực tế đến hai phương trình
+#### Ví dụ sâu – từ dữ kiện thực tế đến hai phương trình { #vi-du-sau-tu-du-kien-thuc-te-en-hai-phuong-trinh }
 
 Một câu lạc bộ mua tổng cộng **28 quyển sổ và bút chì**. Mỗi quyển sổ giá **15 000 đồng**, mỗi bút chì giá **5 000 đồng**. Tổng số tiền là **300 000 đồng**. Hỏi câu lạc bộ mua bao nhiêu quyển sổ và bao nhiêu bút chì?
 
@@ -677,11 +443,11 @@ Vậy câu lạc bộ mua **16 quyển sổ và 12 bút chì**.
 
 ---
 
-## 🚀 6. Liên hệ với thi vào lớp 10
+## 6. Dạng bài thi vào lớp 10 { #6-dang-bai-thi-vao-lop-10 }
 
 Khi ôn thi vào 10, em nên ưu tiên **hiểu cách lập và giải hệ**, thay vì cố nhớ thật nhiều mẫu đề.
 
-### Nền tảng cần chắc: giải hệ bằng thế và cộng đại số
+### Nền tảng cần chắc: giải hệ bằng thế và cộng đại số { #nen-tang-can-chac-giai-he-bang-the-va-cong-ai-so }
 
 Hai phương pháp này là công cụ chính để:
 - giải hệ trực tiếp;
@@ -689,7 +455,7 @@ Hai phương pháp này là công cụ chính để:
 - giải bài toán thực tế sau khi đã lập được hệ;
 - kiểm tra và trình bày lời giải tự luận.
 
-### Dạng rất đáng luyện: bài toán thực tế lập hệ hai ẩn
+### Dạng rất đáng luyện: bài toán thực tế lập hệ hai ẩn { #dang-rat-ang-luyen-bai-toan-thuc-te-lap-he-hai-an }
 
 Những bài kiểu **số lượng – giá trị**, **giá – giảm giá**, **chuyển động**, **năng suất**, **hỗn hợp** đều có chung một kỹ năng quan trọng:
 
@@ -699,7 +465,7 @@ Những bài kiểu **số lượng – giá trị**, **giá – giảm giá**, 
 4. lập hệ;
 5. giải và kiểm tra kết quả trong bối cảnh bài toán.
 
-### Dạng mở rộng: biến đổi rồi đưa về hệ tuyến tính
+### Dạng mở rộng: biến đổi rồi đưa về hệ tuyến tính { #dang-mo-rong-bien-oi-roi-ua-ve-he-tuyen-tinh }
 
 Một số bài khó hơn không cho sẵn hệ ở dạng quen thuộc. Em có thể phải:
 
@@ -708,125 +474,13 @@ Một số bài khó hơn không cho sẵn hệ ở dạng quen thuộc. Em có 
 - đưa bài toán về hệ bậc nhất hai ẩn;
 - giải hệ rồi quay lại biến ban đầu.
 
-### Hệ có tham số
+### Hệ có tham số { #he-co-tham-so }
 
 - **Mức củng cố:** thay giá trị tham số hoặc tìm hệ số để một cặp số là nghiệm.
 - **Mức ôn thi vào 10:** biện luận số nghiệm hoặc thêm điều kiện về nghiệm.
 
-### Kết nối với hàm số
+### Kết nối với hàm số { #ket-noi-voi-ham-so }
 
 Nghiệm của hệ là giao điểm của hai đường thẳng. Hiểu mối liên hệ này sẽ giúp em học Chuyên đề 10 dễ hơn và nhìn rõ vì sao hệ có một nghiệm, vô nghiệm hoặc vô số nghiệm.
 
-
-## ⚠️ 7. Lỗi sai thường gặp
-
-### ❌ Lỗi 1 – Chỉ kiểm tra một phương trình
-
-Một cặp số là nghiệm của hệ khi nó thỏa **cả hai phương trình**.
-
-### ❌ Lỗi 2 – Sai dấu khi thế
-
-Ví dụ có `y=5-x`, khi thế cần giữ ngoặc nếu biểu thức nằm sau dấu trừ.
-
-### ❌ Lỗi 3 – Nhân một phương trình nhưng không nhân toàn bộ hai vế
-
-Nếu nhân phương trình với `-2`, phải nhân **mọi hạng tử ở cả hai vế**.
-
-### ❌ Lỗi 4 – Cộng đại số nhưng khử sai ẩn
-
-Chỉ khử được khi hệ số của ẩn cần khử là hai số đối nhau sau biến đổi.
-
-### ❌ Lỗi 5 – Quên kết luận cặp nghiệm
-
-Không chỉ viết `x=...` và `y=...`; nên kết luận:
-
-$$
-(x;y)=(...;...).
-$$
-
-### ❌ Lỗi 6 – Lập hệ nhưng quên điều kiện của ẩn
-
-Trong bài toán thực tế, nghiệm đại số có thể không phù hợp thực tế.
-
-### ❌ Lỗi 7 – Không kiểm tra lại
-
-Thay nghiệm vào hệ ban đầu là cách phát hiện rất nhanh lỗi tính toán.
-
----
-
-## 📝 8. Luyện tập tiếp theo
-
-Các câu hỏi ngắn ngay trong bài giúp em kiểm tra nhanh sau khi học. Khi muốn luyện nhiều hơn hoặc làm bài tự luận, hãy mở phần **Luyện tập** của chuyên đề.
-
-[🎯 Mở Luyện tập – Chuyên đề 09](bai-tap.md){ .md-button .md-button--primary }
-
-Trong phần Luyện tập:
-
-- **Luyện nhanh tương tác:** làm câu hỏi và xem giải thích khi cần.
-- **Luyện tự luận & trình bày:** tự giải trên giấy/vở rồi mở gợi ý hoặc lời giải để đối chiếu.
-- Phần nền tảng, ôn thi vào 10 và thử thách được tách riêng để em chọn mức phù hợp.
-
-!!! info "Cách dùng phần luyện tập"
-    Câu hỏi ngắn giúp em kiểm tra ngay sau khi học. Phần Luyện tập dùng để **luyện sâu hơn** và xem giải thích khi cần.
-
----
-
-## ✅ 9. Tự kiểm tra
-
-Khi đã luyện tương đối chắc, hãy làm **bài tự kiểm tra**.
-
-[✅ Bắt đầu bài tự kiểm tra](tu-kiem-tra.md){ .md-button .md-button--primary }
-
-Trong bài tự kiểm tra:
-
-- không mở gợi ý hoặc lời giải khi đang làm;
-- không báo đúng/sai từng câu;
-- chỉ chấm sau khi bấm **Nộp bài**;
-- kết quả giúp em biết phần nào nên ôn lại;
-- bài kiểm tra không khóa việc học chuyên đề tiếp theo.
-
----
-
-## 🔄 10. Liên kết Roadmap
-
-- **← Trước:** [08. Phương trình và bất phương trình](../08-phuong-trinh-bat-phuong-trinh/index.md)
-- **→ Tiếp theo:** [10. Hàm số và đồ thị](../10-ham-so-do-thi/index.md)
-- **Ứng dụng mạnh:** [24. Bài toán thực tế và mô hình hóa](../24-bai-toan-thuc-te/index.md)
-- **Nền tảng biến đổi:** [04. Biểu thức đại số](../04-bieu-thuc-dai-so/index.md), [06. Phân tích đa thức](../06-phan-tich-da-thuc/index.md), [07. Phân thức đại số](../07-phan-thuc-dai-so/index.md)
-
-- **✏️ Luyện tập:** [Bài tập Chuyên đề 09](bai-tap.md)
-- **✅ Tự kiểm tra:** [Tự kiểm tra Chuyên đề 09](tu-kiem-tra.md)
-
-Xem toàn bộ hệ thống tại [Blueprint 25 chuyên đề](../../roadmap/blueprint-25-chuyen-de.md).
-
----
-
-## 🏁 11. Điều kiện hoàn thành
-
-Chuyên đề được xem là **đủ sẵn sàng để học tiếp** khi học sinh có phần lớn các bằng chứng sau:
-
-- [ ] Hiểu và giải thích được các kiến thức nền tảng của chuyên đề.
-- [ ] Làm tương đối ổn định các dạng bài cơ bản trong phần Luyện tập.
-- [ ] Không lặp lại cùng một lỗi nền tảng sau khi đã được chữa.
-- [ ] Bài tự kiểm tra đạt khoảng **80%** hoặc em đã hiểu và chữa được các lỗi còn lại.
-- [ ] Có thể trình bày một số bài tự luận nền tảng mà không mở lời giải trước.
-
-!!! note "Không cần hoàn hảo mới học tiếp"
-    Không cần đạt 100% mới chuyển sang chuyên đề sau. Nếu còn phần chưa chắc, em có thể đánh dấu để quay lại luyện thêm.
-
-!!! warning "Phần mở rộng là tùy chọn"
-    Nội dung ôn thi vào 10 và bài thử thách không phải điều kiện bắt buộc để hoàn thành phần kiến thức nền tảng.
-
----
-
-## ➡️ Tiếp tục học
-
-<div class="topic-workspace-actions" markdown>
-
-[🎯 Sang phần Luyện tập](bai-tap.md){ .md-button .md-button--primary }
-
-[✅ Tự kiểm tra](tu-kiem-tra.md){ .md-button }
-
-[→ 10 – Hàm số và đồ thị](../10-ham-so-do-thi/index.md){ .md-button }
-
-</div>
+Tham chiếu vị trí bài luyện: giữ mapping CT09 trong hooks/entrance10_links_r20.py (5 dòng, WX09-SYS-001/002/007/008). Kiểm nội dung thực, role và đích mở ở bước coverage; không suy mức ưu tiên thành tần suất đề thi.

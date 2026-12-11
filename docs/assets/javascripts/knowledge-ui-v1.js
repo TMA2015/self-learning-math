@@ -43,7 +43,7 @@
     if (!m) return;
     const host = document.querySelector(".md-content__inner");
     if (!host || host.dataset.lessonShellReady === "1") return;
-    if (["01-ban-do-chuong-trinh","02-so-va-phep-tinh","03-ti-le-ti-le-thuc","04-bieu-thuc-dai-so","05-7-hang-dang-thuc","06-phan-tich-da-thuc","10-ham-so-do-thi","19-duong-tron"].includes(m[1])) {
+    if (["01-ban-do-chuong-trinh","02-so-va-phep-tinh","03-ti-le-ti-le-thuc","04-bieu-thuc-dai-so","05-7-hang-dang-thuc","06-phan-tich-da-thuc","07-phan-thuc-dai-so","08-phuong-trinh-bat-phuong-trinh","09-he-phuong-trinh","10-ham-so-do-thi","19-duong-tron"].includes(m[1])) {
       const part=m[2]?.replace("/", "");
       if ((!part && host.querySelector(`[data-thcs-cd-golden-start="${m[1].slice(0,2)}"]`)) ||
           (["bai-tap","tu-kiem-tra"].includes(part) && host.querySelector(`[data-thcs-cd-golden-page="${m[1].slice(0,2)}:${part}"]`))) {
@@ -168,7 +168,7 @@
     if (!match) return;
     const host = document.querySelector(".md-content__inner");
     if (!host || host.querySelector("[data-skill-connections]")) return;
-    if (["01-ban-do-chuong-trinh","02-so-va-phep-tinh","03-ti-le-ti-le-thuc","04-bieu-thuc-dai-so","05-7-hang-dang-thuc","06-phan-tich-da-thuc","10-ham-so-do-thi","19-duong-tron"].includes(match[1]) && host.querySelector(`[data-thcs-cd-golden-start="${match[1].slice(0,2)}"]`)) return;
+    if (["01-ban-do-chuong-trinh","02-so-va-phep-tinh","03-ti-le-ti-le-thuc","04-bieu-thuc-dai-so","05-7-hang-dang-thuc","06-phan-tich-da-thuc","07-phan-thuc-dai-so","08-phuong-trinh-bat-phuong-trinh","09-he-phuong-trinh","10-ham-so-do-thi","19-duong-tron"].includes(match[1]) && host.querySelector(`[data-thcs-cd-golden-start="${match[1].slice(0,2)}"]`)) return;
     const root = location.pathname.slice(0, location.pathname.indexOf(match[1]) + match[1].length + 1);
     const panel = document.createElement("details");
     panel.className = "skill-connections";

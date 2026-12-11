@@ -604,7 +604,7 @@ const mountMicro=(host,card,questions,graph,application=false)=>{
  // mountMicro scoring/writer. Do not generate another exercise or storage path.
  const resolveGoldenApplications=(config,data,bank,ids)=>{
   if(data.schema!=="roadmap-topic-learning-workspace-v1"||data.topic!==config.slug||
-     bank.schema!=="practice-question-chunk-v1"||bank.version!==1||bank.topic?.id!==config.slug||
+     bank.schema!=="practice-question-chunk-v1"||bank.version!==(config.slug==="07-phan-thuc-dai-so"?2:1)||bank.topic?.id!==config.slug||
      data.micro_practice_bank!=="assets/data/practice/"+config.slug+"-micro-v1.json"||
      !Array.isArray(data.cards)||!Array.isArray(bank.questions)||!ids.length||
      new Set(ids).size!==ids.length)throw Error("Golden application source contract");
@@ -817,7 +817,7 @@ const init=()=>{
  }
  if(!location.pathname.endsWith(topicRoot) && !location.pathname.endsWith(topicRoot+"index.html"))return;
  const content=document.querySelector(".md-content__inner");if(!content)return;
- if(["02-so-va-phep-tinh","03-ti-le-ti-le-thuc","04-bieu-thuc-dai-so","05-7-hang-dang-thuc","06-phan-tich-da-thuc","10-ham-so-do-thi","19-duong-tron"].includes(config.slug)&&content.querySelector(`[data-thcs-cd-golden-start="${config.number}"]`)){mountGoldenApplications(content,config);return;}
+ if(["02-so-va-phep-tinh","03-ti-le-ti-le-thuc","04-bieu-thuc-dai-so","05-7-hang-dang-thuc","06-phan-tich-da-thuc","07-phan-thuc-dai-so","08-phuong-trinh-bat-phuong-trinh","09-he-phuong-trinh","10-ham-so-do-thi","19-duong-tron"].includes(config.slug)&&content.querySelector(`[data-thcs-cd-golden-start="${config.number}"]`)){mountGoldenApplications(content,config);return;}
  const h1=content.querySelector("h1");if(!h1)return;
  const pct=progress(config.progressSkills);
  const observed=config.progressSkills.some(s=>{const rec=loadStats().tags?.[s];return Boolean(rec?.attempted);});

@@ -436,6 +436,9 @@ def on_page_markdown(markdown, page, config, files):
         "kien-thuc/04-bieu-thuc-dai-so/index.md": ("04", "03-ti-le-ti-le-thuc", "05-7-hang-dang-thuc"),
         "kien-thuc/05-7-hang-dang-thuc/index.md": ("05", "04-bieu-thuc-dai-so", "06-phan-tich-da-thuc"),
         "kien-thuc/06-phan-tich-da-thuc/index.md": ("06", "05-7-hang-dang-thuc", "07-phan-thuc-dai-so"),
+        "kien-thuc/07-phan-thuc-dai-so/index.md": ("07", "06-phan-tich-da-thuc", "08-phuong-trinh-bat-phuong-trinh"),
+        "kien-thuc/08-phuong-trinh-bat-phuong-trinh/index.md": ("08", "07-phan-thuc-dai-so", "09-he-phuong-trinh"),
+        "kien-thuc/09-he-phuong-trinh/index.md": ("09", "08-phuong-trinh-bat-phuong-trinh", "10-ham-so-do-thi"),
     }
     def project_knowledge_without_draft_reference(markdown):
         # Owner 11/12: retain both reference sections verbatim in the
