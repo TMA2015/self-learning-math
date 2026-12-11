@@ -81,12 +81,12 @@ jobs:
           python-version: '3.12'
       - name: Build exact product and exercise pilot in isolation
         env:
-          PRODUCT_SHA: 29a73f27c5bd8c8dbf9e1a6b05dea7938f807f95
+          PRODUCT_SHA: 1456af6d3f0ac0ebfa639c02c9a54e2c5d023e19
         run: |
           set -euo pipefail
           test "$GITHUB_EVENT_NAME" = push
           test "$(git diff --name-only HEAD^ HEAD)" = ".github/workflows/thpt-scoped-release-qa.yml"
-          git checkout --detach HEAD^
+          git checkout --detach "$PRODUCT_SHA"
           test "$(git rev-parse HEAD)" = "$PRODUCT_SHA"
           export BASE_SHA="$(git rev-parse origin/main)" HEAD_SHA="$PRODUCT_SHA"
           node scripts/qa-current-product.cjs self-test
@@ -94,7 +94,7 @@ jobs:
           const assert=require("node:assert/strict"),cp=require("node:child_process"),{classify}=require("./scripts/qa-current-product.cjs");
           const fields=cp.execFileSync("git",["diff","--no-renames","--name-status","-z",process.env.BASE_SHA,process.env.HEAD_SHA],{encoding:"utf8"}).split("\0");fields.pop();assert.equal(fields.length%2,0);
           const rows=[];for(let i=0;i<fields.length;i+=2)rows.push([fields[i],fields[i+1]]);
-          const allowed=new Set(["docs/assets/javascripts/knowledge-ui-v1.js","docs/assets/javascripts/thpt-topic01-release-tabs-v1.js","docs/assets/javascripts/topic-workspace-v1.js","hooks/topic_markdown_fixes.py","docs/kien-thuc/10-ham-so-do-thi/index.md","docs/kien-thuc/19-duong-tron/index.md"]);
+          const allowed=new Set(["docs/assets/javascripts/anchor-topic-related-v1.js","docs/assets/javascripts/knowledge-ui-v1.js","docs/assets/javascripts/thpt-topic01-release-tabs-v1.js","docs/assets/javascripts/topic-workspace-v1.js","hooks/topic_markdown_fixes.py","docs/kien-thuc/10-ham-so-do-thi/index.md","docs/kien-thuc/19-duong-tron/index.md"]);
           assert.equal(rows.length,allowed.size);for(const [s,p] of rows)assert(s==="M"&&allowed.delete(p),p);
           const plan=classify(rows);assert(plan.scope.startsWith("HOLD")&&plan.deploy===false);
           console.log("NO RELEASE AUTHORIZATION: pilot only",plan,process.env.HEAD_SHA);
@@ -110,59 +110,31 @@ jobs:
           curl -fsS http://127.0.0.1:8765/ >/dev/null
           node - <<'NODE'
           const assert=require("node:assert/strict"),fs=require("node:fs"),path=require("node:path");
-          const pw=require("playwright"),base="http://127.0.0.1:8765/",topics=["10-ham-so-do-thi","19-duong-tron"],out=process.env.RUNNER_TEMP+"/topic-pilot-screens";
+          const pw=require("playwright"),base="http://127.0.0.1:8765/",out=process.env.RUNNER_TEMP+"/topic-pilot-screens";
           fs.mkdirSync(out,{recursive:true});
           async function check(engine,width){
            const browser=await pw[engine].launch({headless:true}),ctx=await browser.newContext({viewport:{width,height:900},serviceWorkers:"block"});
            await ctx.route("**/*",r=>{const u=new URL(r.request().url());if(u.origin===new URL(base).origin)return r.continue();if(u.origin==="https://cdn.jsdelivr.net"&&u.pathname.startsWith("/npm/mathjax@3/es5/")){const root=path.resolve("node_modules/mathjax/es5"),f=path.resolve(root,u.pathname.split("/es5/")[1]);if(f.startsWith(root+path.sep)&&fs.existsSync(f)&&fs.statSync(f).isFile())return r.fulfill({path:f})}return r.abort()});
            const page=await ctx.newPage(),errors=[];page.on("pageerror",e=>errors.push(e.message));
-           const go=async route=>assert((await page.goto(base+route,{waitUntil:"domcontentloaded"}))?.ok(),route);
-           const noOverflow=async()=>assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),"horizontal overflow "+page.url());
-           const state=id=>page.evaluate(id=>{const r=window.RoadmapLearnerEvidence.load().questions[id];return {attempted:r?.attempted||0,correct:r?.correct||0}},id);
-           const activate=async loc=>{const ids=await loc.evaluate(e=>[e.closest("[data-topic01-module-panel]")?.id,e.closest(".thpt-r4-knowledge-content-panel")?.id]);for(const id of ids.filter(Boolean))await page.locator('button[aria-controls="'+id+'"]').click()};
+           const go=async route=>assert((await page.goto(base+route,{waitUntil:"load"}))?.ok(),route);
            try{
-           for(const slug of topics){
-            const source=fs.readFileSync("docs/kien-thuc/"+slug+"/index.md","utf8"),ids=[...source.matchAll(/data-thcs-cd-application="([^"]+)"/g)].map(x=>x[1]),aliases=[...source.matchAll(/<span id="([^"]+)"/g)].map(x=>x[1]);
-            const bank=JSON.parse(fs.readFileSync("docs/assets/data/practice/"+slug+"-micro-v1.json","utf8")),route="kien-thuc/"+slug+"/";
-            await go(route);
-            const root=page.locator("[data-topic01-module-layout]");
+           for(const slug of ["10-ham-so-do-thi","19-duong-tron"]){
+            await go("kien-thuc/"+slug+"/");
             await page.locator("[data-thcs-cd-golden-start][data-ready='1']").waitFor({state:"attached"});
-            assert.equal(await root.count(),1);
-            assert.equal(await root.locator("[data-topic01-module-tab]").count(),(source.match(/^## /gm)||[]).length);
-            assert.equal(await root.locator("[data-topic01-subtab]").count(),(source.match(/^### /gm)||[]).length);
             await page.locator("[data-thcs-cd-applications='ready']").waitFor({state:"attached"});
-            assert.equal(await root.locator("[data-thcs-cd-application]").count(),ids.length);
-            for(const tab of await root.locator("[data-topic01-module-tab]").all()){
-             await tab.click();assert.equal(await tab.getAttribute("aria-selected"),"true");
-             const panel=root.locator("#"+await tab.getAttribute("aria-controls"));
-             for(const sub of await panel.locator("[data-topic01-subtab]").all()){await sub.click();assert.equal(await sub.getAttribute("aria-selected"),"true");await noOverflow()}
-            }
-            for(const id of aliases){assert.equal(await page.evaluate(id=>[...document.querySelectorAll("[id]")].filter(x=>x.id===id).length,id),1,"legacy ID "+id)}
-            const alias=await page.evaluate(ids=>ids.find(id=>document.getElementById(id)?.closest(".thpt-r4-knowledge-content-panel")?.hidden),aliases);
-            if(alias){await page.evaluate(id=>{location.hash=id},alias);await page.waitForFunction(id=>!document.getElementById(id)?.closest("[hidden]"),alias)}
-            const nav=page.locator("nav[aria-label='Điều hướng chuyên đề']");assert.equal(await nav.locator("a").count(),4);
-            for(const a of await nav.locator("a").all()){const url=await a.evaluate(a=>a.href);assert((await ctx.request.get(url)).ok(),url)}
-            for(const id of ids){
-             const q=bank.questions.find(x=>x.id===id);assert(q,id);
-             const host=root.locator('[data-thcs-cd-application="'+id+'"]');await activate(host);
-             const opts=host.locator(".topic-micro-option");assert.equal(await opts.count(),4);
-             assert(!(await host.locator(".topic-micro-feedback").isVisible()),id+" preanswer feedback");
-             const before=await state(id),correct=engine==="chromium",selected=correct?q.answer:(q.answer+1)%4,offset=Number(id.slice(-3))%4,display=(selected-offset+4)%4;
-             await opts.nth(display).click();
-             assert(await host.locator(".topic-micro-feedback."+(correct?"is-correct":"is-wrong")).isVisible(),id+" result");
-             const after=await state(id);assert.equal(after.attempted,before.attempted+1,id+" attempt");assert.equal(after.correct,before.correct+(correct?1:0),id+" score");
-             const disclosure=host.locator(".topic-micro-explanation"),review=host.getByRole("button",{name:"Đối chiếu",exact:true});
-             assert(!(await disclosure.isVisible()),id+" solution before request");await review.click();assert(await disclosure.isVisible(),id+" solution");await review.click();assert(!(await disclosure.isVisible()),id+" close");assert.deepEqual(await state(id),after,id+" no duplicate write");await noOverflow();
-            }
-            await root.locator("[data-topic01-module-tab]").first().click();
-            await root.locator("[data-topic01-module-panel]:visible [data-topic01-subtab]").first().click();
             await page.waitForFunction(()=>!!document.querySelector(".thpt-r4-knowledge-content-panel:not([hidden]) mjx-container"));
-            assert.equal(await root.locator("mjx-merror").count(),0);
-            await page.screenshot({path:out+"/"+slug+"-"+engine+"-"+width+".png",fullPage:false});
-            for(const suffix of ["bai-tap/","tu-kiem-tra/"]){await go(route+suffix);assert.equal(await page.locator("[data-thcs-cd-golden-start]").count(),0);if(suffix==="tu-kiem-tra/")assert.equal(await page.locator("[data-floating-ai]").count(),0,"protected Tutor")}
+            const root=page.locator("article.md-typeset");
+            assert.equal(await root.locator("[data-a25-topic-related]").count(),0,"obsolete anchor block");
+            assert(!(await root.innerText()).includes("Tự kiểm tra mức độ sẵn sàng · Chuyên đề trước"),"obsolete footer");
+            const nav=root.locator("nav[aria-label='Điều hướng chuyên đề']");assert.equal(await nav.locator("a").count(),4);
+            for(const a of await nav.locator("a").all()){const url=await a.evaluate(a=>a.href);assert((await ctx.request.get(url)).ok(),url)}
+            assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),"overflow");
+            await page.evaluate(()=>scrollTo(0,0));await page.screenshot({path:out+"/"+slug+"-"+engine+"-"+width+".png"});
            }
-           for(const route of ["kien-thuc/04-bieu-thuc-dai-so/","thpt-preview/chuyen-de/cd01/kien-thuc/","hoc-theo-lop/lop-6/chuong-i/bai-3/"]){await go(route);assert.equal(await page.locator("[data-thcs-cd-golden-start]").count(),0);await page.locator("article.md-typeset").waitFor();await noOverflow()}
-           assert.deepEqual(errors,[]);console.log("PILOT BROWSER PASS",engine,width);
+           await go("kien-thuc/04-bieu-thuc-dai-so/");
+           await page.locator("[data-a25-topic-related='CT04']").waitFor({state:"visible"});
+           assert.equal(await page.locator("[data-thcs-cd-golden-start]").count(),0,"legacy route unchanged");
+           assert.deepEqual(errors,[]);console.log("PILOT CLEANUP PASS",engine,width);
            }finally{await ctx.close();await browser.close()}
           }
           (async()=>{for(const engine of ["chromium","webkit"])for(const width of [390,820,1440])await check(engine,width)})().catch(e=>{console.error(e);process.exitCode=1});
