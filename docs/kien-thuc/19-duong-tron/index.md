@@ -36,11 +36,9 @@ Từ một đường tròn, ta có thể suy ra quan hệ giữa dây, cung, gó
 
 **Dây, đường kính, cung.** Đoạn thẳng nối hai điểm phân biệt của đường tròn là dây. Dây đi qua O là đường kính, dài \(2R\). Với hai đầu dây A và B, bất đẳng thức tam giác cho \(AB\le OA+OB=2R\); dấu bằng khi O nằm giữa A và B. Do đó đường kính là dây dài nhất.
 
-Hai điểm A, B chia đường tròn thành hai cung. Nếu AB không là đường kính, cung nhỏ có số đo bằng góc ở tâm \(AOB\), cung lớn có số đo bằng \(360^\circ\) trừ số đo cung nhỏ. Nếu AB là đường kính, mỗi cung là nửa đường tròn, có số đo \(180^\circ\). Hai cung bằng nhau trong cùng một đường tròn chắn hai dây bằng nhau và ngược lại, khi xét các cung tương ứng.
+Hai điểm phân biệt A, B trên đường tròn chia đường tròn thành hai cung. Góc có đỉnh tại tâm O và hai cạnh OA, OB được gọi là góc ở tâm. Nếu AB không là đường kính, cung nhỏ có số đo bằng góc ở tâm \(AOB\), cung lớn có số đo bằng \(360^\circ\) trừ số đo cung nhỏ. Nếu AB là đường kính, mỗi cung là nửa đường tròn, có số đo \(180^\circ\). Hai cung bằng nhau trong cùng một đường tròn chắn hai dây bằng nhau và ngược lại, khi xét các cung tương ứng.
 
 **Ví dụ.** Góc ở tâm chắn cung nhỏ AB là \(110^\circ\). Cung nhỏ AB có số đo \(110^\circ\), cung lớn AB có số đo \(250^\circ\). Phân biệt số đo cung (độ) với độ dài cung (đơn vị độ dài).
-
-- **Cung và dây:** trong cùng một đường tròn, hai dây bằng nhau chắn hai cung nhỏ bằng nhau và ngược lại.
 
 Trong một đường tròn:
 
@@ -152,7 +150,7 @@ Với hình vành khuyên tạo bởi hai đường tròn đồng tâm bán kín
 
 Góc nội tiếp có đỉnh nằm trên đường tròn, hai cạnh chứa hai dây. Cung bị chắn là cung nối hai đầu dây không chứa đỉnh của góc.
 
-Nếu \(\angle AOB\) là góc ở tâm và \(\angle ACB\) là góc nội tiếp cùng chắn cung \(AB\), thì:
+Với A, B, C là ba điểm phân biệt trên đường tròn, số đo góc nội tiếp \(\angle ACB\) bằng một nửa số đo cung AB không chứa C:
 
 \( \angle ACB=\tfrac12\operatorname{sđ}\widehat{AB}\).
 
@@ -170,7 +168,7 @@ Khi cung bị chắn là cung nhỏ hoặc nửa đường tròn, số đo cung 
        width="520">
 </p>
 
-Các góc nội tiếp cùng chắn một cung thì bằng nhau. Trước khi dùng công thức, xác định đỉnh góc và cung không chứa đỉnh; không nhầm cung nhỏ với cung lớn.
+Trong hình, C nằm trên cung lớn AB nên góc ACB chắn cung nhỏ AB và bằng một nửa góc ở tâm AOB. Trước khi dùng công thức, xác định đỉnh góc và cung không chứa đỉnh; không nhầm cung nhỏ với cung lớn.
 
 <div data-thcs-cd-application="GEO19MICRO_007">Vận dụng chưa tải.</div>
 
@@ -258,7 +256,7 @@ Không phải mọi góc có hai cạnh cắt đường tròn đều là **góc 
 
 **Ví dụ 2 — Giao điểm ở ngoài.** Từ \(P\) kẻ hai cát tuyến qua \(A,B\) và \(C,D\), với \(A,C\) gần \(P\) hơn. Nếu cung xa \(BD\) bằng \(140^\circ \) và cung gần \(AC\) bằng \(40^\circ \), thì \(\angle APC = (140^\circ  - 40^\circ )/2 = 50^\circ \).
 
-**Tự kiểm tra:** Công thức **tổng hai cung** dành cho đỉnh *bên trong*; công thức **hiệu hai cung** dành cho đỉnh *bên ngoài*. Phải xác định đúng cung bị chắn của góc đang xét và góc đối đỉnh, không chọn cung theo cảm tính. Đây là **công cụ mở rộng** khi gặp cấu hình phù hợp, không phải yêu cầu mới của phần kiến thức nền tảng.
+**Lưu ý:** Công thức **tổng hai cung** dành cho đỉnh *bên trong*; công thức **hiệu hai cung** dành cho đỉnh *bên ngoài*. Phải xác định đúng cung bị chắn của góc đang xét và góc đối đỉnh, không chọn cung theo cảm tính. Đây là **công cụ mở rộng** khi gặp cấu hình phù hợp, không phải yêu cầu mới của phần kiến thức nền tảng.
 
 ### 7.2. Hệ thức độ dài
 
@@ -284,6 +282,8 @@ Nếu hai dây AB, CD cắt nhau tại I bên trong đường tròn:
        alt="Minh họa định lý hai dây cắt nhau trong đường tròn"
        width="500">
 </p>
+
+Trong hình, điểm giao được kí hiệu P thay cho I; hệ thức vẫn là tích hai đoạn trên dây thứ nhất bằng tích hai đoạn trên dây thứ hai.
 
 **Kết nối mở rộng.**
 
