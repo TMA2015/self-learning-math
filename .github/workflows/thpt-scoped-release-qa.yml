@@ -81,7 +81,7 @@ jobs:
           python-version: '3.12'
       - name: Build exact product and exercise pilot in isolation
         env:
-          PRODUCT_SHA: 6d5816f75a1e800186349c123bd5940cc1023b41
+          PRODUCT_SHA: eb555b177351584e1eb9c014f99e3acb50364983
         run: |
           set -euo pipefail
           test "$GITHUB_EVENT_NAME" = push
@@ -94,7 +94,7 @@ jobs:
           const assert=require("node:assert/strict"),cp=require("node:child_process"),{classify}=require("./scripts/qa-current-product.cjs");
           const fields=cp.execFileSync("git",["diff","--no-renames","--name-status","-z",process.env.BASE_SHA,process.env.HEAD_SHA],{encoding:"utf8"}).split("\0");fields.pop();assert.equal(fields.length%2,0);
           const rows=[];for(let i=0;i<fields.length;i+=2)rows.push([fields[i],fields[i+1]]);
-          const allowed=new Set(["docs/kien-thuc/11-can-thuc/index.md","docs/kien-thuc/12-phuong-trinh-bac-hai-viete/index.md","docs/kien-thuc/07-phan-thuc-dai-so/index.md","docs/kien-thuc/08-phuong-trinh-bat-phuong-trinh/index.md","docs/kien-thuc/09-he-phuong-trinh/index.md","docs/kien-thuc/05-7-hang-dang-thuc/index.md","docs/kien-thuc/06-phan-tich-da-thuc/index.md","docs/kien-thuc/04-bieu-thuc-dai-so/index.md","hooks/entrance10_links_r20.py","docs/kien-thuc/03-ti-le-ti-le-thuc/index.md","docs/kien-thuc/01-ban-do-chuong-trinh/index.md","docs/kien-thuc/02-so-va-phep-tinh/index.md","docs/assets/stylesheets/site-design-system.css","scripts/assemble-thpt-site.cjs","docs/assets/javascripts/assessment-engine-v1.js","docs/assets/stylesheets/thpt-r3-catalog-v1.css","docs/assets/data/practice/10-ham-so-do-thi-v1-05.json","docs/assets/data/practice/19-duong-tron-v1-06.json","docs/assets/data/practice/10-ham-so-do-thi-v1.manifest.json","docs/assets/data/practice/19-duong-tron-v1.manifest.json","docs/assets/javascripts/practice-engine-v2.js","docs/assets/javascripts/thpt-r3-catalog-v1.js","docs/assets/javascripts/anchor-topic-related-v1.js","docs/assets/javascripts/knowledge-ui-v1.js","docs/assets/javascripts/thpt-topic01-release-tabs-v1.js","docs/assets/javascripts/topic-workspace-v1.js","hooks/topic_markdown_fixes.py","docs/kien-thuc/10-ham-so-do-thi/index.md","docs/kien-thuc/19-duong-tron/index.md"]);
+          const allowed=new Set(["docs/kien-thuc/13-goc-va-duong-thang/index.md","docs/kien-thuc/14-tam-giac/index.md","docs/kien-thuc/15-duong-dong-quy/index.md","docs/kien-thuc/16-tu-giac/index.md","docs/kien-thuc/11-can-thuc/index.md","docs/kien-thuc/12-phuong-trinh-bac-hai-viete/index.md","docs/kien-thuc/07-phan-thuc-dai-so/index.md","docs/kien-thuc/08-phuong-trinh-bat-phuong-trinh/index.md","docs/kien-thuc/09-he-phuong-trinh/index.md","docs/kien-thuc/05-7-hang-dang-thuc/index.md","docs/kien-thuc/06-phan-tich-da-thuc/index.md","docs/kien-thuc/04-bieu-thuc-dai-so/index.md","hooks/entrance10_links_r20.py","docs/kien-thuc/03-ti-le-ti-le-thuc/index.md","docs/kien-thuc/01-ban-do-chuong-trinh/index.md","docs/kien-thuc/02-so-va-phep-tinh/index.md","docs/assets/stylesheets/site-design-system.css","scripts/assemble-thpt-site.cjs","docs/assets/javascripts/assessment-engine-v1.js","docs/assets/stylesheets/thpt-r3-catalog-v1.css","docs/assets/data/practice/10-ham-so-do-thi-v1-05.json","docs/assets/data/practice/19-duong-tron-v1-06.json","docs/assets/data/practice/10-ham-so-do-thi-v1.manifest.json","docs/assets/data/practice/19-duong-tron-v1.manifest.json","docs/assets/javascripts/practice-engine-v2.js","docs/assets/javascripts/thpt-r3-catalog-v1.js","docs/assets/javascripts/anchor-topic-related-v1.js","docs/assets/javascripts/knowledge-ui-v1.js","docs/assets/javascripts/thpt-topic01-release-tabs-v1.js","docs/assets/javascripts/topic-workspace-v1.js","hooks/topic_markdown_fixes.py","docs/kien-thuc/10-ham-so-do-thi/index.md","docs/kien-thuc/19-duong-tron/index.md"]);
           assert.equal(rows.length,allowed.size);for(const [s,p] of rows)assert(s===(/\/practice\/(10-ham-so-do-thi-v1-05|19-duong-tron-v1-06)\.json$/.test(p)?"A":"M")&&allowed.delete(p),p);
           const plan=classify(rows);assert(plan.scope.startsWith("HOLD")&&plan.deploy===false);
           console.log("NO RELEASE AUTHORIZATION: pilot only",plan,process.env.HEAD_SHA);
@@ -105,15 +105,15 @@ jobs:
           import importlib.util, pathlib, re, subprocess, types
           spec=importlib.util.spec_from_file_location("topic_hook","hooks/topic_markdown_fixes.py")
           mod=importlib.util.module_from_spec(spec);spec.loader.exec_module(mod)
-          slugs=["01-ban-do-chuong-trinh","02-so-va-phep-tinh","03-ti-le-ti-le-thuc","04-bieu-thuc-dai-so","05-7-hang-dang-thuc","06-phan-tich-da-thuc","07-phan-thuc-dai-so","08-phuong-trinh-bat-phuong-trinh","09-he-phuong-trinh","10-ham-so-do-thi","11-can-thuc","12-phuong-trinh-bac-hai-viete","19-duong-tron"]
+          slugs=["01-ban-do-chuong-trinh","02-so-va-phep-tinh","03-ti-le-ti-le-thuc","04-bieu-thuc-dai-so","05-7-hang-dang-thuc","06-phan-tich-da-thuc","07-phan-thuc-dai-so","08-phuong-trinh-bat-phuong-trinh","09-he-phuong-trinh","10-ham-so-do-thi","11-can-thuc","12-phuong-trinh-bac-hai-viete","13-goc-va-duong-thang","14-tam-giac","15-duong-dong-quy","16-tu-giac","19-duong-tron"]
           for slug in slugs:
               src="kien-thuc/"+slug+"/index.md"
               p=pathlib.Path("docs")/src
               original=p.read_bytes()
-              if not slug.startswith(("11-","12-")):
-                  assert original==subprocess.check_output(["git","show","f6832827e3bd7b14f645242db000cfab42e4ffdc:"+p.as_posix()]),slug
+              if not slug.startswith(("13-","14-","15-","16-")):
+                  assert original==subprocess.check_output(["git","show","6d5816f75a1e800186349c123bd5940cc1023b41:"+p.as_posix()]),slug
               else:
-                  expected={"11":"82c22938e0fdb9468236a449d5d77c469bb1320f","12":"7ecd19a4315c6c1783aca08c5632760319063e0b"}[slug[:2]]
+                  expected={"13":"43375db601375881c6adc27aff9cbe3cb3ea8923","14":"c9ac048dc384ceaa1e561478cc4e95b659b7c6f1","15":"1d69e323d79f94ca66fc5048f1de81fddd39944a","16":"a8c1de34d2211138985bb53cbe469d3f7974bf06"}[slug[:2]]
                   assert subprocess.check_output(["git","hash-object",p.as_posix()],text=True).strip()==expected,slug
               source=original.decode()
               page=types.SimpleNamespace(file=types.SimpleNamespace(src_path=src))
@@ -144,7 +144,7 @@ jobs:
             const parts=source.split(marker);assert.equal(parts.length,2,slug+" canonical §5");
             assert(parts[1].includes("\n## 6. Dạng bài thi vào lớp 10 { #6-dang-bai-thi-vao-lop-10 }"),slug+" canonical §6");
             const sourceIds=[...source.matchAll(/(?:id="([^"]+)"|\{ #([^ }]+) \})/g)].map(m=>m[1]||m[2]);
-            assert.equal(sourceIds.length,{"01":31,"02":54,"03":52,"04":41,"05":44,"06":52,"07":41,"08":32,"09":51,"10":69,"11":39,"12":40,"19":39}[slug.slice(0,2)]);
+            assert.equal(sourceIds.length,{"01":31,"02":54,"03":52,"04":41,"05":44,"06":52,"07":41,"08":32,"09":51,"10":69,"11":39,"12":40,"13":80,"14":68,"15":34,"16":37,"19":39}[slug.slice(0,2)]);
             assert.deepEqual(await page.evaluate(ids=>ids.filter(id=>document.querySelectorAll('[id="'+id+'"]').length!==1),sourceIds),[],slug+" historical IDs");
             const removedIds=["5-cac-dang-bai-can-nam-vung",...[...parts[1].matchAll(/^#{1,6} [^\n]*\{ #([^ }]+) \}$/gm)].map(m=>m[1])];
             assert(removedIds.includes("6-dang-bai-thi-vao-lop-10"));
@@ -156,7 +156,7 @@ jobs:
             console.log("DRAFT REFERENCE NOT PUBLISHED PASS",slug,engine,width,sourceIds.length,removedIds.length);
           };
           try{
-           for(const [slug,counts,boxCount,appCount,aliases] of [["11-can-thuc",[3,3,3,2,1],10,12,39],["12-phuong-trinh-bac-hai-viete",[3,4,3,3,1],8,10,40]]){
+           for(const [slug,counts,boxCount,appCount,aliases] of [["13-goc-va-duong-thang",[3,4,3,2],10,12,80],["14-tam-giac",[2,3,2,4],13,10,68],["15-duong-dong-quy",[2,3,2,2,2],8,10,34],["16-tu-giac",[4,2,2,2,2],11,9,37]]){
            const topic=slug.slice(0,2),route="kien-thuc/"+slug+"/";
            assert((await page.goto(base+route,{waitUntil:"load"}))?.ok(),route);
            await page.locator('[data-thcs-cd-golden-start][data-r3-ready="1"]').waitFor({state:"attached"});
@@ -175,7 +175,7 @@ jobs:
            await modules.nth(i).click();const panel=root.locator('[data-topic01-module-panel="'+(i+1)+'"]'),subs=panel.locator("[data-topic01-subtab]");assert.equal(await subs.count(),n);
            for(const sub of await subs.all()){await sub.click();assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),"overflow "+topic);}
            }
-           const imgs=root.locator("img");assert.equal(await imgs.count(),1,topic+" teaching figure");
+           const imgs=root.locator("img");assert.equal(await imgs.count(),{"13":3,"14":2,"15":4,"16":5}[topic],topic+" teaching figure");
            for(const img of await imgs.all()){assert(await img.evaluate(e=>e.complete&&e.naturalWidth>0),topic+" image loaded");assert((await ctx.request.get(await img.evaluate(e=>e.src))).ok(),topic+" image route");}
            if(appCount){
            const bank=JSON.parse(fs.readFileSync("docs/assets/data/practice/"+slug+"-micro-v1.json","utf8"));
@@ -188,13 +188,13 @@ jobs:
            const review=a.getByRole("button",{name:"Đối chiếu",exact:true});await review.click();assert.equal(await review.getAttribute("aria-expanded"),"true");await review.click();assert.equal(await review.getAttribute("aria-expanded"),"false");
            }
            }
-           const target={"01":"38a-tra-cuu-nguoc-khi-chua-hieu-nen-mo-chuyen-e-nao","02":"312-can-bac-hai-muc-nen-tang","03":"311-phan-biet-ti-le-thuan-va-ti-le-nghich","04":"chia-on-thuc-va-a-thuc-trong-truong-hop-chia-het","05":"infographic-3-nhom-lap-phuong","06":"36a-tach-hang-tu-khi-he-so-cua-x2-khac-1-mo-rong","07":"loi-7-bo-quen-ieu-kien-cua-so-chia","08":"truc-quan-giao-cac-tap-nghiem","09":"34a-cung-mot-he-so-sanh-phuong-phap-the-va-cong-ai-so","11":"loi-5-truc-can-bang-cach-nhan-sai-lien-hop","12":"loi-6-ket-luan-dau-nghiem-chi-tu-tich"}[topic];
+           const target={"01":"38a-tra-cuu-nguoc-khi-chua-hieu-nen-mo-chuyen-e-nao","02":"312-can-bac-hai-muc-nen-tang","03":"311-phan-biet-ti-le-thuan-va-ti-le-nghich","04":"chia-on-thuc-va-a-thuc-trong-truong-hop-chia-het","05":"infographic-3-nhom-lap-phuong","06":"36a-tach-hang-tu-khi-he-so-cua-x2-khac-1-mo-rong","07":"loi-7-bo-quen-ieu-kien-cua-so-chia","08":"truc-quan-giao-cac-tap-nghiem","09":"34a-cung-mot-he-so-sanh-phuong-phap-the-va-cong-ai-so","11":"loi-5-truc-can-bang-cach-nhan-sai-lien-hop","12":"loi-6-ket-luan-dau-nghiem-chi-tu-tich","13":"311-tien-e-euclid-ve-uong-thang-song-song","14":"38a-thu-tu-inh-tuong-ung","15":"34-trung-truc-va-tam-ngoai-tiep","16":"36a-trung-tuyen-ung-voi-canh-huyen-lien-ket-voi-hinh-chu-nhat"}[topic];
            await page.evaluate(id=>location.hash=id,target);await page.waitForFunction(id=>!document.getElementById(id)?.closest("[hidden]"),target);
            await modules.first().click();await root.locator("[data-topic01-subtab]").first().click();await page.evaluate(()=>scrollTo(0,0));await page.screenshot({path:out+"/"+topic+"-knowledge-"+engine+"-"+width+".png"});
            assert.deepEqual(errors,[]);console.log("SCALE KNOWLEDGE PASS",topic,engine,width,aliases,boxCount,appCount);
            }
            // Existing two pilot knowledge structures stay intact.
-           for(const [slug,groups] of [["01-ban-do-chuong-trinh",3],["02-so-va-phep-tinh",5],["03-ti-le-ti-le-thuc",4],["04-bieu-thuc-dai-so",4],["05-7-hang-dang-thuc",3],["06-phan-tich-da-thuc",4],["07-phan-thuc-dai-so",4],["08-phuong-trinh-bat-phuong-trinh",5],["09-he-phuong-trinh",4],["10-ham-so-do-thi",5],["19-duong-tron",7]]){await page.goto(base+"kien-thuc/"+slug+"/");await page.locator('[data-thcs-cd-golden-start][data-r3-ready="1"]').waitFor({state:"attached"});assert.equal(await page.locator("[data-topic01-module-tab]").count(),groups);await checkDraftBoundary(slug)}
+           for(const [slug,groups] of [["01-ban-do-chuong-trinh",3],["02-so-va-phep-tinh",5],["03-ti-le-ti-le-thuc",4],["04-bieu-thuc-dai-so",4],["05-7-hang-dang-thuc",3],["06-phan-tich-da-thuc",4],["07-phan-thuc-dai-so",4],["08-phuong-trinh-bat-phuong-trinh",5],["09-he-phuong-trinh",4],["10-ham-so-do-thi",5],["11-can-thuc",5],["12-phuong-trinh-bac-hai-viete",5],["19-duong-tron",7]]){await page.goto(base+"kien-thuc/"+slug+"/");await page.locator('[data-thcs-cd-golden-start][data-r3-ready="1"]').waitFor({state:"attached"});assert.equal(await page.locator("[data-topic01-module-tab]").count(),groups);await checkDraftBoundary(slug)}
            assert.deepEqual(errors,[]);
            }finally{await ctx.close();await browser.close()}
           }
