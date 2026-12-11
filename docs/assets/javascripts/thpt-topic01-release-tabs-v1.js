@@ -203,7 +203,7 @@ const init=()=>{
    requestAnimationFrame(()=>target.scrollIntoView({block:"start"}));
   };
   window.addEventListener("hashchange",reveal);
-  reveal();typeset(root);return;
+  reveal();typeset(root);start.dataset.r3Ready="1";return;
  }
  // Optional model is additional practice of the visible logic ideas, never a replacement for knowledge.
  const note=document.createElement("aside");note.className="thpt-r4-knowledge-note topic01-model-note";
