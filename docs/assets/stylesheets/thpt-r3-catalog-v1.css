@@ -55,7 +55,7 @@ body[data-slm-r3-shell] .md-typeset [data-slm-r3-end-pager]>button[data-answered
 body[data-slm-r3-shell] .md-typeset [data-slm-r3-end-pager]>button[aria-current=true]{background:var(--r3-active)!important;border-color:var(--r3-primary)!important;font-weight:650!important}
 body[data-slm-r3-shell] .md-typeset [data-slm-r3-end-question]{background:var(--r3-surface)!important;border:1px solid var(--r3-line)!important;border-radius:10px!important;padding:16px!important;margin:0 0 14px!important;min-width:0!important}
 body[data-slm-r3-shell] .md-typeset [data-slm-r3-end-actions]{display:flex!important;gap:12px!important;flex-wrap:wrap!important;margin:14px 0!important}
-body[data-slm-r3-shell] .md-typeset [data-slm-r3-end-step]{min-height:42px!important;border:1px solid var(--r3-line)!important;border-radius:8px!important;background:var(--r3-surface)!important;color:var(--r3-primary)!important;padding:8px 13px!important}
+body[data-slm-r3-shell] .md-typeset :is([data-slm-r3-end-step],[data-slm-r3-standard-action]){min-height:42px!important;border:1px solid var(--r3-line)!important;border-radius:8px!important;background:var(--r3-surface)!important;color:var(--r3-primary)!important;padding:8px 13px!important}
 body[data-slm-r3-shell] .md-typeset .slm-r3-progress-table th:first-child{width:50%}
 body[data-slm-r3-shell] .md-typeset .slm-r3-progress-panel>details{width:100%;box-sizing:border-box}
 @media(max-width:760px){body[data-slm-r3-shell] .md-header__title{font-size:13px!important}body[data-slm-r3-shell] .md-typeset [data-slm-r3-end-question]{padding:12px!important}}
