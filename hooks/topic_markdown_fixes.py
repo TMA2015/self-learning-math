@@ -384,11 +384,29 @@ def on_page_markdown(markdown, page, config, files):
             part = route[2]
             if part == "bai-tap":
                 markdown = _interactive_only_next_pilot(src_path)
+                # The four Golden links and live player already explain
+                # the actions; keep the jump to ordinary Written.
+                markdown, banner_count = re.subn(
+                    r'(?s)<section class="practice-ui-v2-banner"[^>]*>.*?</section>',
+                    '<p><a class="md-button" href="#bai-tu-luan">Bài tập tự luận</a></p>',
+                    markdown,
+                )
+                if banner_count != 1:
+                    raise RuntimeError("THCS CĐ Golden practice banner boundary")
                 # Use the reviewed workspace's Core skill map at runtime.
                 marker = '<div data-practice-bank-v2='
                 if markdown.count(marker) != 1:
                     raise RuntimeError("THCS CĐ Golden practice engine boundary")
                 markdown = markdown.replace(marker, f'<div data-thcs-cd-core-workspace="topic{topic}-learning-workspace.json" data-practice-bank-v2=', 1)
+            else:
+                title = _NEXT_PILOT_PRACTICE[route[1] + "/bai-tap.md"][2]
+                markdown, heading_count = re.subn(
+                    r"(?m)^# Core Readiness Check[^\n]*$",
+                    f"# Tự kiểm tra – Chuyên đề {topic}: {title}",
+                    markdown,
+                )
+                if heading_count != 1:
+                    raise RuntimeError("THCS CĐ Golden self-check title boundary")
             links = ('<a href="../">Kiến thức</a>' +
                      ('<a href="../tu-kiem-tra/">Tự kiểm tra</a>' if part == "bai-tap"
                       else '<a href="../bai-tap/">Luyện tập</a>'))
