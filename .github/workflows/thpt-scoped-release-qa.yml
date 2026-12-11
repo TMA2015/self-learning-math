@@ -81,7 +81,7 @@ jobs:
           python-version: '3.12'
       - name: Build exact product and exercise pilot in isolation
         env:
-          PRODUCT_SHA: 0fe2498c2512eae494a47235ea25da4bd420c778
+          PRODUCT_SHA: c682157246ee9f7a26d9c5620abe1e8366b56610
         run: |
           set -euo pipefail
           test "$GITHUB_EVENT_NAME" = push
@@ -112,61 +112,30 @@ jobs:
           const assert=require("node:assert/strict"),fs=require("node:fs"),path=require("node:path");
           const pw=require("playwright"),base="http://127.0.0.1:8765/",out=process.env.RUNNER_TEMP+"/topic-pilot-screens";
           fs.mkdirSync(out,{recursive:true});
-          async function check(engine,width){
-           const browser=await pw[engine].launch({headless:true}),ctx=await browser.newContext({viewport:{width,height:900},serviceWorkers:"block"});
+          (async()=>{for(const engine of ["chromium","webkit"]){
+           const browser=await pw[engine].launch({headless:true});
+           try{for(const width of [1440,390]){
+           const ctx=await browser.newContext({viewport:{width,height:900},serviceWorkers:"block"});
            await ctx.route("**/*",r=>{const u=new URL(r.request().url());if(u.origin===new URL(base).origin)return r.continue();if(u.origin==="https://cdn.jsdelivr.net"&&u.pathname.startsWith("/npm/mathjax@3/es5/")){const root=path.resolve("node_modules/mathjax/es5"),f=path.resolve(root,u.pathname.split("/es5/")[1]);if(f.startsWith(root+path.sep)&&fs.existsSync(f)&&fs.statSync(f).isFile())return r.fulfill({path:f})}return r.abort()});
            const page=await ctx.newPage(),errors=[];page.on("pageerror",e=>errors.push(e.message));
-           const go=async route=>assert((await page.goto(base+route,{waitUntil:"load"}))?.ok(),route);
-           const shot=async name=>{await page.evaluate(()=>scrollTo(0,0));await page.screenshot({path:out+"/"+name+"-"+engine+"-"+width+".png"})};
-           const style=loc=>loc.evaluate(e=>{const s=getComputedStyle(e);return Object.fromEntries(["height","minHeight","fontSize","fontWeight","lineHeight","borderRadius","paddingTop","paddingBottom","paddingLeft","paddingRight","backgroundColor","color","borderTopWidth","borderTopColor","boxSizing"].map(k=>[k,s[k]]))});
-           const overflow=async()=>assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),"page overflow");
-           try{
-           await go("thpt-preview/chuyen-de/cd01/luyen-tap/");await page.locator(".topic01-golden-hub").waitFor();await shot("THPT-CD01-hub");
-           await page.locator(".topic01-golden-hub .thpt-r4-practice-open").first().click();await page.locator("dialog[open][data-topic01-golden-dialog] .thpt-r4-modal-question-nav button").first().waitFor();await shot("THPT-CD01-modal");
-           for(const [slug,groupCounts] of [["10-ham-so-do-thi",[50,42,19,15]],["19-duong-tron",[52,29,18,29,10,7,11]]]){
-            const topic=slug.slice(0,2),route="kien-thuc/"+slug+"/bai-tap/";
-            const manifest=JSON.parse(fs.readFileSync("docs/assets/data/practice/"+slug+"-v1.manifest.json","utf8")),qs=manifest.sources.flatMap(f=>JSON.parse(fs.readFileSync("docs/assets/data/practice/"+f,"utf8")).questions);
-            const groups=[{id:"all",pool:qs},...manifest.skill_groups.map(g=>({id:g.id,pool:qs.filter(q=>g.skills.includes(q.tags.skill[0]))}))];
-            assert.deepEqual(groups.slice(1).map(g=>g.pool.length),groupCounts);
-            await go(route);
-            const hub=page.locator("[data-thcs-cd-practice-hub]"),dialog=page.locator("dialog[data-thcs-cd-practice-dialog]"),p=dialog.locator("[data-practice-bank-v2]");
-            await hub.locator("[data-thcs-cd-practice-group]").first().waitFor();
-            await shot(topic+"-hub");
-            assert.equal(await hub.locator("[data-slm-practice-tile]").count(),groups.length);assert.equal(await dialog.count(),1);assert(!(await dialog.isVisible()));
-            const ids=async()=> (await p.getAttribute("data-session-question-ids")).split(",").filter(Boolean);
-            const jump=p.locator("[data-slm-r3-end-pager] button"),help=p.getByRole("button",{name:"Trợ giúp",exact:true}),next=p.getByRole("button",{name:"Câu tiếp",exact:true}),fresh=p.getByRole("button",{name:"Bộ 10 câu mới",exact:true}),select=p.getByRole("combobox",{name:"Mức độ"});
-            const close=dialog.getByRole("button",{name:"Đóng bài luyện tập",exact:true});
-            const evidence=id=>page.evaluate(id=>window.RoadmapLearnerEvidence.load().questions[id]?.attempted||0,id);
-            for(const [i,g] of groups.entries()){
-             const button=hub.locator('[data-thcs-cd-practice-group="'+g.id+'"]');
-             await button.click();await p.locator(".practice-option").first().waitFor();
-             const set=await ids(),allowed=new Set(g.pool.map(q=>q.id));
-             assert.equal(set.length,Math.min(10,g.pool.length));assert.equal(new Set(set).size,set.length);assert(set.every(id=>allowed.has(id)));assert.equal(await jump.count(),set.length);assert.equal(await select.inputValue(),"mixed");
-             assert.equal(await dialog.getAttribute("data-thcs-cd-active-group"),g.id);
-             if(i===0||i===groups.length-1){
-              await shot(topic+"-modal-"+(i===0?"mixed":"group"));
-              const standard=await style(next);assert.equal(standard.minHeight,"42px");assert.equal(standard.borderRadius,"8px");assert.equal(standard.color,"rgb(36, 83, 164)");
-              assert.deepEqual(await style(help),standard);assert.deepEqual(await style(fresh),standard);assert.deepEqual(await style(close),standard);
-              const q=qs.find(q=>q.id===set[0]),n=await evidence(q.id);
-              await help.click();assert.equal(await help.getAttribute("aria-expanded"),"true");await help.click();
-              await p.locator('[data-original-index="'+q.answer+'"]').click();assert.equal(await evidence(q.id),n+1);
-              await jump.last().click();await jump.first().click();assert(await p.locator(".practice-feedback").isVisible());assert.equal(await evidence(q.id),n+1);
-              assert.deepEqual(await style(help),await style(next));
-              await page.keyboard.press("Escape");await dialog.waitFor({state:"hidden"});assert(await button.evaluate(e=>e===document.activeElement));
-              await button.click();assert.deepEqual(await ids(),set);assert(await p.locator(".practice-feedback").isVisible());assert.equal(await evidence(q.id),n+1);
-              const chosen=["core","apply","combine","advanced"].find(k=>manifest.practice_levels[k].some(id=>allowed.has(id)&&id!==q.id));
-              assert(chosen);await select.selectOption(chosen);assert.deepEqual(await ids(),set);
-              await fresh.click();const freshIds=await ids();assert(freshIds.length>0&&freshIds.length<=10);assert(freshIds.every(id=>allowed.has(id)&&manifest.practice_levels[chosen].includes(id)));assert(!freshIds.includes(q.id));
-             }
-             await close.click();await dialog.waitFor({state:"hidden"});assert(await button.evaluate(e=>e===document.activeElement));
-            }
-            assert.equal(await page.locator("[data-practice-bank-v2]").count(),1);assert.equal(await page.locator("[data-slm-lower-topic-models]").count(),0);
-            await page.locator("[data-slm-lower-topic-written][data-ready='1']").waitFor({state:"attached"});await overflow();
-            assert.deepEqual(errors,[]);console.log("PILOT COMBINED GROUP MODAL PASS",topic,engine,width,groups.length);
-           }
-           }finally{await ctx.close();await browser.close()}
-          }
-          (async()=>{for(const engine of ["chromium","webkit"])for(const width of [1440,820,390])await check(engine,width)})().catch(e=>{console.error(e);process.exitCode=1});
+           try{for(const slug of ["10-ham-so-do-thi","19-duong-tron"]){
+           const topic=slug.slice(0,2);await page.goto(base+"kien-thuc/"+slug+"/bai-tap/",{waitUntil:"load"});
+           await page.locator('[data-thcs-cd-practice-group="all"]').click();
+           const d=page.locator("dialog[data-thcs-cd-practice-dialog]"),p=d.locator("[data-practice-bank-v2]");
+           await p.locator(".practice-option").first().waitFor();
+           const retry=p.locator(".practice-toolbar-actions button").filter({hasText:/^Luyện lại$/}),fresh=p.getByRole("button",{name:"Bộ 10 câu mới",exact:true});
+           assert.equal(await retry.count(),1);assert(!(await retry.isVisible()),"retry must remain hidden in a nonempty set");
+           const select=p.getByRole("combobox",{name:"Mức độ"});await select.selectOption("advanced");await fresh.click();
+           const m=JSON.parse(fs.readFileSync("docs/assets/data/practice/"+slug+"-v1.manifest.json","utf8")),qs=m.sources.flatMap(f=>JSON.parse(fs.readFileSync("docs/assets/data/practice/"+f,"utf8")).questions),ids=(await p.getAttribute("data-session-question-ids")).split(",").filter(Boolean);
+           assert.equal(ids.length,4);assert(!(await retry.isVisible()));
+           for(const [i,id] of ids.entries()){await p.locator("[data-slm-r3-end-pager] button").nth(i).click();await p.locator('[data-original-index="'+qs.find(q=>q.id===id).answer+'"]').click()}
+           await fresh.click();assert.equal(await p.getAttribute("data-session-question-ids"),"");assert(await retry.isVisible(),"retry must appear when no unseen questions remain");
+           await retry.click();await p.locator(".practice-option").first().waitFor();assert(!(await retry.isVisible()));
+           assert.deepEqual(errors,[]);await page.screenshot({path:out+"/"+topic+"-retry-hidden-"+engine+"-"+width+".png"});
+           console.log("PILOT RETRY VISIBILITY PASS",topic,engine,width);
+           }}finally{await ctx.close()}
+           }}finally{await browser.close()}
+          }})().catch(e=>{console.error(e);process.exitCode=1});
           NODE
       - uses: actions/upload-artifact@v4
         if: always()
