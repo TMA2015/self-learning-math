@@ -7,7 +7,7 @@
     "title": "Đường tròn"
   },
   "session_size": 10,
-  "question_count": 147,
+  "question_count": 156,
   "skill_labels": {
     "goc-o-tam": "Góc ở tâm",
     "goc-noi-tiep": "Góc nội tiếp",
@@ -91,7 +91,8 @@
     "19-duong-tron-v1-02.json",
     "19-duong-tron-v1-03.json",
     "19-duong-tron-v1-04.json",
-    "19-duong-tron-v1-05.json"
+    "19-duong-tron-v1-05.json",
+    "19-duong-tron-v1-06.json"
   ],
   "practice_levels": {
     "core": [
@@ -245,7 +246,18 @@
       "CIR19V1_138",
       "CIR19V1_146"
     ],
-    "combine": [],
-    "advanced": []
+    "combine": [
+      "CIR19V1_148",
+      "CIR19V1_149",
+      "CIR19V1_150",
+      "CIR19V1_151",
+      "CIR19V1_152"
+    ],
+    "advanced": [
+      "CIR19V1_153",
+      "CIR19V1_154",
+      "CIR19V1_155",
+      "CIR19V1_156"
+    ]
   }
 }
