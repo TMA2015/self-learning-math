@@ -388,7 +388,7 @@ def on_page_markdown(markdown, page, config, files):
                 # the actions; keep the jump to ordinary Written.
                 markdown, banner_count = re.subn(
                     r'(?s)<section class="practice-ui-v2-banner"[^>]*>.*?</section>',
-                    '<p><a class="md-button" href="#bai-tu-luan">Bài tập tự luận</a></p>',
+                    '',
                     markdown,
                 )
                 if banner_count != 1:
@@ -407,6 +407,12 @@ def on_page_markdown(markdown, page, config, files):
                 )
                 if heading_count != 1:
                     raise RuntimeError("THCS CĐ Golden self-check title boundary")
+                # One instruction and one actual assessment; retain the
+                # original engine source and discard duplicated legacy chrome.
+                assessment = re.search(r'<div data-readiness-check-v1="[^"]+"></div>', markdown)
+                if not assessment:
+                    raise RuntimeError("THCS CĐ Golden self-check engine boundary")
+                markdown = markdown.split("\n", 1)[0] + "\n\nChỉ hiển thị kết quả sau khi nộp bài.\n\n" + assessment[0] + "\n"
             links = ('<a href="../">Kiến thức</a>' +
                      ('<a href="../tu-kiem-tra/">Tự kiểm tra</a>' if part == "bai-tap"
                       else '<a href="../bai-tap/">Luyện tập</a>'))
