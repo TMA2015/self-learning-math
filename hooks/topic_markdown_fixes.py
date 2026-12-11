@@ -383,11 +383,11 @@ def on_page_markdown(markdown, page, config, files):
         if markdown.count(start) != 1 or markdown.count(finish) != 1:
             raise RuntimeError("THCS CĐ Golden canonical boundary: " + src_path)
         nav = (
-            '<nav class="thpt-sgk-lesson-nav" aria-label="Điều hướng chuyên đề">'
+            '<div class="topic01-release-nav"><nav class="thpt-sgk-lesson-nav" aria-label="Điều hướng chuyên đề">'
             f'<a href="../{previous}/">← Chuyên đề trước</a>'
             f'<a href="../{following}/">Chuyên đề sau →</a>'
             '<a href="bai-tap/">Luyện tập</a>'
-            '<a href="tu-kiem-tra/">Tự kiểm tra</a></nav>'
+            '<a href="tu-kiem-tra/">Tự kiểm tra</a></nav></div>'
         )
         # Leave the readable original DOM as fallback; never clone bank content.
         begin = f'\n\n{nav}\n\n<div data-thcs-cd-golden-start="{topic}" hidden></div>\n'
