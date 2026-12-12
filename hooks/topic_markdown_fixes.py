@@ -301,8 +301,40 @@ def on_files(files, config):
             break
     return files
 
+def on_config(config):
+    import os
+    if os.environ.get("SLM_THCS_CD_GOLDEN_PILOT") != "1" or not config.nav:
+        return config
+    # Keep legacy pages in the build; remove only their duplicate discovery entries.
+    retired = {"kien-thuc/25-tong-hop-on-thi-10/kho-bai-mo-neo.md", "kien-thuc/25-tong-hop-on-thi-10/bai-toan-kinh-dien.md"}
+    removed = set()
+    def prune(entries):
+        result = []
+        for entry in entries:
+            if isinstance(entry, dict):
+                kept = {}
+                for label, target in entry.items():
+                    if isinstance(target, str) and target in retired:
+                        removed.add(target)
+                    else:
+                        kept[label] = prune(target) if isinstance(target, list) else target
+                if kept:
+                    result.append(kept)
+            else:
+                result.append(entry)
+        return result
+    config.nav = prune(config.nav)
+    if removed and removed != retired:
+        raise RuntimeError("THCS A25 navigation boundary")
+    return config
+
+
 def on_page_markdown(markdown, page, config, files):
+    import os
     src_path = getattr(getattr(page, "file", None), "src_path", "") or ""
+    if os.environ.get("SLM_THCS_CD_GOLDEN_PILOT") == "1" and src_path == "kien-thuc/25-tong-hop-on-thi-10/kho-bai-mo-neo.md":
+        # Keep original fallback and links for non-JS clients; the existing catalog adapter forwards discovery.
+        return '<div hidden data-slm-a25-legacy="1"></div>\n\n' + markdown
     if src_path=="luyen-tap/tu-luan.md":
         # Link the existing READY Written consumers; no second exercise bank.
         from html import escape
@@ -405,6 +437,11 @@ def on_page_markdown(markdown, page, config, files):
             part = route[2]
             if part == "bai-tap":
                 markdown = _interactive_only_next_pilot(src_path)
+                if topic == "25":
+                    old = '<a href="../bai-toan-kinh-dien/">Bài toán kinh điển</a> · <a href="../kho-bai-mo-neo/">Bài mỏ neo A25</a> · '
+                    if markdown.count(old) != 1:
+                        raise RuntimeError("THCS A25 practice discovery boundary")
+                    markdown = markdown.replace(old, '<a href="../../../luyen-tap/bai-mau-tieu-bieu/?topic=CT25">Bài mẫu tiêu biểu</a> · ')
                 # The four Golden links and live player already explain
                 # the actions; keep the jump to ordinary Written.
                 markdown, banner_count = re.subn(

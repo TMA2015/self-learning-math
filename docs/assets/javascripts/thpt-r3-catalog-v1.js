@@ -57,9 +57,11 @@
   const status=el("p","slm-library-status");status.setAttribute("role","status");
   const controls=el("div","slm-library-controls"),chapterSlot=el("div","");
   const params=new URLSearchParams(location.search);
+  const a25Consolidated=lowerPilot&&models&&data.a25Consolidated===true;
+  let a25Mode=a25Consolidated&&["representative","all"].includes(params.get("a25"))?params.get("a25"):"";
   const requestId=lowerPilot?(params.get("pilotItem")||location.hash.slice(1).toUpperCase()):null;
   const linked=lowerPilot?groups.flatMap(g=>g.items).find(q=>q.id===requestId&&q.origin==="legacy"):null;
-  const requestedTopic=lowerPilot?(linked?.primaryTopic||params.get("topic")?.match(/^CT(\d{2})$/)?.[1]):null;
+  const requestedTopic=lowerPilot?(linked?.primaryTopic||params.get("topic")?.match(/^CT(\d{2})$/)?.[1]||(a25Mode?"25":null)):null;
   if(lowerPilot&&models&&linked?.role==="written"){location.replace(new URL(linked.href,location.href).href);return;}
   if(lowerPilot&&!models&&!linked&&params.get("kind")==="anchor"){
    const u=new URL(location.href);u.pathname=u.pathname.replace(/tu-luan\/(?:index\.html)?$/,"bai-mau-tieu-bieu/");location.replace(u.href);return;
@@ -85,6 +87,7 @@
    if(mode==="sgk"){u.searchParams.set("grade",grade);if(chapter!=="all")u.searchParams.set("chapter",chapter);}
    else {u.searchParams.set("topic","CT"+topic);if(linkedFilters&&requestedGrade){u.searchParams.set("grade",requestedGrade);if(params.get("chapter"))u.searchParams.set("chapter",params.get("chapter"));}}
    if(!linkedFilters)for(const k of ["kind","level","type","lesson"])u.searchParams.delete(k);
+   if(a25Consolidated){if(mode==="topic"&&a25Mode)u.searchParams.set("a25",a25Mode);else u.searchParams.delete("a25");}
    history.replaceState(history.state,"",u.href);
   };
   const order=n=>["I","II","III","IV","V","VI","VII","VIII","IX","X","EXP","YEAR"].indexOf(n);
@@ -160,7 +163,10 @@
    }
    if(lowerPilot&&groupItems)a.dataset.slmLowerGroup=groupItems[0].groupKey;
    if(isTopic)a.dataset.slmLibraryTopic=g.number;else{a.dataset.slmWrittenGrade=gradeOf(g);a.dataset.slmLibraryChapter=g.number;}
-   if(q){a.dataset.slmLibraryItem=q.id;tile(a,isTopic?"CĐ"+g.number:g.number,g.kind,q.title,g.title+" · "+(q.depth==="overview_pending_deep_solution"?"Tổng quan · chưa có lời giải sâu":q.role==="anchor"?"Bài mỏ neo":"Bài mẫu"),"Xem mẫu");}
+   if(q){a.dataset.slmLibraryItem=q.id;
+    if(a25Consolidated&&q.origin==="anchor25"){if(!Array.isArray(q.relatedTopics)||!q.relatedTopics.length)throw Error("THCS_LIBRARY_A25_RELATIONS");a.dataset.slmA25Related=q.relatedTopics.join(",");a.dataset.slmA25Representative=String(q.representative);}
+    const a25Label=a25Consolidated&&q.origin==="anchor25"?" · "+(q.representative?"Bài tiêu biểu":"Bài bổ sung"):"";
+    tile(a,isTopic?"CĐ"+g.number:g.number,g.kind,q.title,g.title+" · "+(q.depth==="overview_pending_deep_solution"?"Tổng quan · chưa có lời giải sâu":q.role==="anchor"?"Bài mỏ neo":"Bài mẫu")+a25Label,"Xem mẫu");}
    else if(lowerPilot)tile(a,isTopic?"CĐ"+g.number:g.number,g.kind,groupItems[0].groupTitle,g.title+" · "+groupItems.length+" bài tự luận","Làm bài");
    else tile(a,isTopic?"CĐ"+g.number:g.number,g.kind,g.title,g.items.length+" bài tự luận","Làm bài");
    (isTopic?topicGrid:gradeGrid).append(a);
@@ -192,6 +198,7 @@
   const gradeRail=rail("Chọn lớp",grades.map(g=>[String(g),"Lớp "+g]),grade,v=>{grade=v;chapter="all";chapters();render();saveSelection()},"data-slm-written-grade-rail");
   const topicRail=rail("Chọn chuyên đề",topics.map(g=>[g.number,"CĐ"+g.number]),topic,v=>{topic=v;render();saveSelection()},"data-slm-library-topic-rail");
   const pathRail=rail("Học theo",[["sgk","SGK"],["topic","Chuyên đề"]],mode,v=>{mode=v;render();saveSelection()},"data-slm-library-path-rail");
+  const a25Rail=a25Consolidated?rail("Bài mẫu ôn thi",[["","Tất cả bài mẫu"],["representative","A25 tiêu biểu"],["all","Toàn bộ A25"]],a25Mode,v=>{a25Mode=v;render();saveSelection()},"data-slm-a25-rail"):null;
   function chapters(){
    if(!models&&!lowerPilot)return;
    const options=[...new Set(sgk.filter(g=>gradeOf(g)===grade).map(g=>g.number))].sort((a,b)=>order(a)-order(b));
@@ -200,11 +207,18 @@
   function render(){
    gradeRail.hidden=gradeGrid.hidden=mode!=="sgk";chapterSlot.hidden=(!models&&!lowerPilot)||mode!=="sgk";topicRail.hidden=topicGrid.hidden=mode!=="topic";
    for(const a of gradeGrid.children)a.hidden=a.dataset.slmWrittenGrade!==grade||((models||lowerPilot)&&chapter!=="all"&&a.dataset.slmLibraryChapter!==chapter);
-   for(const a of topicGrid.children)a.hidden=a.dataset.slmLibraryTopic!==topic;
+   let relatedA25=false;
+   for(const a of topicGrid.children){
+    const isA25=a25Consolidated&&a.hasAttribute("data-slm-a25-related");
+    const belongs=a.dataset.slmLibraryTopic===topic||(isA25&&a.dataset.slmA25Related.split(",").includes(topic));
+    if(isA25&&belongs)relatedA25=true;
+    a.hidden=!belongs||Boolean(a25Mode&&(!isA25||(a25Mode==="representative"&&a.dataset.slmA25Representative!=="true")));
+   }
+   if(a25Rail)a25Rail.hidden=mode!=="topic"||(!relatedA25&&!a25Mode);
    const visible=[...(mode==="sgk"?gradeGrid:topicGrid).children].filter(a=>!a.hidden),count=visible.length;
    status.textContent=count?count+(models?" bài mẫu":" nhóm bài tự luận")+(lowerPilot&&!models?" · "+visible.reduce((n,a)=>n+Number(a.dataset.slmLowerGroupCount),0)+" bài":""):(models?"Chưa có bài mẫu được tuyển chọn trong mục này.":"Chưa có bài tự luận trong mục này.");
   }
-  controls.append(pathRail,gradeRail,chapterSlot,topicRail);section.append(controls,status,gradeGrid,topicGrid);
+  controls.append(pathRail,gradeRail,chapterSlot,topicRail);if(a25Rail)controls.append(a25Rail);section.append(controls,status,gradeGrid,topicGrid);
   if(lowerPilot){
    // Only one learner catalog. Old query/hash entries resolve here; source
    // records are obtained from the existing renderer, not an old screen.

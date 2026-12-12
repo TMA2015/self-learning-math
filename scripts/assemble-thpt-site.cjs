@@ -333,7 +333,8 @@ function projectLowerLibrary(chapters,legacy,anchors,digest,exists,topicRoutes){
   for(const p of x.figure_uris||[])asset(p);
   if(x.source_uri)destination(anchorBase+x.source_uri);
   if(x.deep_dive_uri)destination(anchorBase+x.deep_dive_uri);
-  const row=register({id:x.id,version:anchors.schema_version,versionScope:"catalog",digest:digest(lowerStable(x)),origin:"anchor25",role:"anchor",model:true,href:anchorBase+uri,title:x.title,groupKey:"entrance10",groupTitle:"Ôn thi vào lớp 10",difficulty:x.learning_layer,depth:x.content_depth,representative:x.representative,primaryTopic:anchorTopic});
+  check(Array.isArray(x.topic_ids)&&x.topic_ids.length>0&&new Set(x.topic_ids).size===x.topic_ids.length&&x.topic_ids.every(id=>/^CT\d{2}$/.test(id)&&topicGroups.has(id.slice(2))&&id!=="CT25"),"anchor related topics "+x.id);
+  const row=register({id:x.id,version:anchors.schema_version,versionScope:"catalog",digest:digest(lowerStable(x)),origin:"anchor25",role:"anchor",model:true,href:anchorBase+uri,title:x.title,groupKey:"entrance10",groupTitle:"Ôn thi vào lớp 10",difficulty:x.learning_layer,depth:x.content_depth,representative:x.representative,primaryTopic:anchorTopic,relatedTopics:x.topic_ids.map(id=>id.slice(2))});
   addTopic(anchorTopic,row);
  }
  groups.push(...topicGroups.values());
@@ -350,7 +351,7 @@ function projectLowerLibrary(chapters,legacy,anchors,digest,exists,topicRoutes){
  check(lowerStable(primaryCounts)===lowerStable({"02":19,"03":7,"04":12,"05":3,"06":2,"07":6,"08":9,"09":5,"10":6,"11":6,"12":6,"13":10,"14":10,"15":3,"16":7,"17":10,"18":5,"19":16,"20":21,"21":19,"23":14}),"C1 primary coverage");
  check(groups.filter(g=>g.kind.startsWith("SGK")).reduce((n,g)=>n+g.items.length,0)===234,"chapter placement coverage");
  check(groups.filter(g=>g.kind==="Chuyên đề").reduce((n,g)=>n+g.items.length,0)===294,"topic coverage");
- return {program:"THCS",groups};
+ return {program:"THCS",groups,a25Consolidated:process.env.SLM_THCS_CD_GOLDEN_PILOT==="1"};
 }
 
 const writtenIndex=[];
