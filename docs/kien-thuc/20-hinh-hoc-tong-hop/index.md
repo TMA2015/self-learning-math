@@ -7,7 +7,16 @@ Một bài hình học tổng hợp thường nối nhiều kết quả đã h�
 ### 1.1. Nhận dạng hình phẳng
 <span id="30-kntt-core-nen-tang-hinh-phang-va-oi-xung"></span>
 
-Tam giác đều có ba cạnh bằng nhau, mỗi góc 60°. Hình vuông có bốn cạnh bằng nhau, bốn góc vuông. Lục giác đều có sáu cạnh bằng nhau, sáu góc bằng nhau (120°), ba đường chéo chính bằng nhau và dài gấp đôi cạnh. Nối tâm lục giác với sáu đỉnh tạo sáu tam giác đều. Các tứ giác đặc biệt xem [CĐ16](../16-tu-giac/index.md).
+Tam giác đều có ba cạnh bằng nhau, mỗi góc 60°. Hình vuông có bốn cạnh bằng nhau, bốn góc vuông. Lục giác đều có sáu cạnh bằng nhau, sáu góc bằng nhau (120°), ba đường chéo chính bằng nhau và dài gấp đôi cạnh. Nối tâm lục giác với sáu đỉnh tạo sáu tam giác đều. Hình vuông có hai đường chéo bằng nhau. Các tứ giác đặc biệt xem [CĐ16](../16-tu-giac/index.md); ở lớp 6, trước hết nhận dạng bằng quan sát, đo và kiểm tra cạnh, góc, đường chéo, chưa cần chứng minh bằng định lí lớp trên.
+
+**Thực hành vẽ và ghép hình.** Dùng thước thẳng, ê ke hoặc thước đo góc:
+
+- Tam giác đều cạnh 4 cm: vẽ AB dài 4 cm; dựng hai tia tại A, B tạo với AB, BA các góc 60° về cùng một phía; giao điểm là C. Đo kiểm ba cạnh.
+- Hình vuông hoặc hình chữ nhật: vẽ AB; dựng hai đường vuông góc với AB tại A và B về cùng một phía. Lấy AD và BC bằng chiều rộng đã cho rồi nối C với D. Với hình vuông, chiều rộng bằng AB. Đo kiểm các cạnh và đường chéo.
+- Hình bình hành: vẽ hai cạnh kề AB, BC theo kích thước đề cho; qua A kẻ đường song song BC, qua C kẻ đường song song AB, giao nhau tại D. Nếu hai cạnh kề bằng nhau, ta dựng được hình thoi.
+- Lục giác đều: ghép sáu tam giác đều cùng kích thước quanh một đỉnh chung O. Đường chéo chính nối hai đỉnh đối diện, đi qua O; sáu đoạn từ O tới các đỉnh bằng nhau. Vì vậy O là vị trí cách đều sáu đỉnh.
+
+Khi đếm hình trong một hình ghép, xét lần lượt các kích thước và hướng, không chỉ đếm các hình nhỏ nhất. Ví dụ lưới vuông 2×2 có 4 hình vuông đơn vị và 1 hình vuông lớn. Nếu tính mọi hình chữ nhật (kể cả hình vuông), chọn hai đường ngang và hai đường dọc trong ba đường mỗi hướng: có \(3\cdot3=9\) hình; trong đó 5 hình vuông và 4 hình chữ nhật không vuông.
 
 <div data-thcs-cd-application="GEO20MICRO_001">Vận dụng chưa tải.</div>
 
@@ -27,7 +36,15 @@ Tam giác đều có ba cạnh bằng nhau, mỗi góc 60°. Hình vuông có b�
 | Hình thoi | 4a | \(d_1d_2/2\) hoặc ah |
 | Hình tròn | \(2\pi r\) | \(\pi r^2\) |
 
-Trong tam giác và hình bình hành, h ứng với đáy a; trong hình thang, a,b là hai đáy, h là chiều cao; trong hình thoi, \(d_1,d_2\) là hai đường chéo. Ví dụ sàn dài 2,5 m, rộng 120 cm=1,2 m, diện tích 3 m². Hình ghép thì cộng diện tích các phần không chồng nhau, trừ phần khoét; chu vi chỉ tính đường bao cần đo, không cộng cạnh chung bên trong.
+Trong tam giác và hình bình hành, h ứng với đáy a; trong hình thang, a,b là hai đáy, h là chiều cao; trong hình thoi, \(d_1,d_2\) là hai đường chéo. Ví dụ sàn dài 2,5 m, rộng 120 cm=1,2 m, diện tích 3 m². Hình ghép thì cộng diện tích các phần không chồng nhau, trừ phần khoét; chu vi chỉ tính đường bao cần đo, không cộng cạnh chung bên trong. Nếu đề yêu cầu làm khung có cả thanh giằng bên trong, tính thêm đúng các thanh cần dùng, mỗi thanh một lần.
+
+**Ví dụ – Tìm kích thước rồi tính.** Một hình thang có hai đáy 8 m, 14 m, chiều cao bằng chiều rộng của hình chữ nhật có diện tích 40 m² và chiều dài 8 m. Chiều cao là \(40:8=5\) m, diện tích hình thang là \((8+14)\cdot5:2=55\) m².
+
+**Ví dụ – Lối đi và phần còn lại.** Vườn dài 20 m, rộng 12 m, có hai lối đi rộng 1 m, vuông góc nhau và chạy hết hai chiều. Diện tích lối đi là \(20\cdot1+12\cdot1-1\cdot1=31\) m² (trừ phần giao đã tính hai lần). Đất còn lại \(20\cdot12-31=209\) m². Nếu mỗi mét vuông cần 2 cây giống thì cần 418 cây.
+
+**Ví dụ – Vật liệu, chi phí.** Phòng dài 6 m, rộng 4 m; gạch vuông cạnh 50 cm=0,5 m, lát vừa khít, bỏ qua mạch vữa. Số gạch là \(24:0{,}25=96\) viên. Nếu tổng tiền 1 920 000 đồng thì mỗi viên giá 20 000 đồng. Với bài tính chi phí theo diện tích, nhân diện tích cần làm với đơn giá trên một đơn vị diện tích; nếu đơn giá mỗi phần khác nhau, tính riêng rồi cộng.
+
+**Ví dụ – Lục giác đều.** Lục giác đều được ghép từ ba hình thoi bằng nhau (mỗi hình thoi gồm hai tam giác đều chung cạnh). Nếu hai đường chéo của mỗi hình thoi dài 4 cm và 6,9 cm theo số đo, diện tích lục giác xấp xỉ \(3\cdot4\cdot6{,}9:2=41{,}4\) cm². Không cần dùng công thức lượng giác ở lớp 6.
 
 <div data-thcs-cd-application="GEO20MICRO_003">Vận dụng chưa tải.</div>
 
@@ -277,7 +294,7 @@ Kết hợp đồng dạng, Pythagore, lượng giác, hệ thức đường tr�
 
 ### Dạng 7. Đo lường và hình khối { #dang-7-o-luong-va-hinh-khoi }
 
-Tính diện tích xung quanh, diện tích toàn phần, thể tích và đổi đơn vị cho lăng trụ đứng, hình chóp đều, hình trụ, hình nón và hình cầu. Với hình ghép, tách vật thể thành các khối quen thuộc rồi cộng/trừ thể tích hoặc diện tích phù hợp.
+Ở lớp 6, nhận dạng, vẽ và ghép hình phẳng; tính chu vi, diện tích tứ giác, hình ghép và phần còn lại; tìm kích thước từ diện tích, đổi đơn vị rồi tính số vật liệu, chi phí hoặc sản lượng. Ở các lớp sau, tính diện tích xung quanh, diện tích toàn phần, thể tích và đổi đơn vị cho lăng trụ đứng, hình chóp đều, hình trụ, hình nón và hình cầu. Với hình ghép, tách vật thể thành các khối quen thuộc rồi cộng/trừ thể tích hoặc diện tích phù hợp.
 
 ### Dạng 8. Bài hình tổng hợp nhiều ý { #dang-8-bai-hinh-tong-hop-nhieu-y }
 
