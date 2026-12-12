@@ -22,7 +22,7 @@ Roadmap gồm bốn mạch lớn:
 | Thống kê & Xác suất | 21–23 | Đọc dữ liệu, đại lượng đặc trưng, xác suất |
 | Vận dụng & Ôn thi | 24–25 | Mô hình hóa và tổng hợp kiến thức |
 
-![Infographic tổng quan Chuyên đề 01 – Bản đồ chương trình Toán THCS](../../assets/infographics/01/01-overview.svg)
+![Infographic tổng quan Chuyên đề 01 – Bản đồ chương trình Toán THCS](../../assets/infographics/01/01-overview-r2.svg)
 
 Xem [danh mục 25 chuyên đề](../../roadmap/blueprint-25-chuyen-de.md) để mở phần cần học.
 
