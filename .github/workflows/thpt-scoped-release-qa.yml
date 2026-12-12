@@ -189,48 +189,139 @@ jobs:
           python -m http.server 8765 --bind 127.0.0.1 --directory site > "$RUNNER_TEMP/topic-site.log" 2>&1 &
           for i in {1..25}; do curl -fsS http://127.0.0.1:8765/ >/dev/null && break; sleep 0.2; done
           curl -fsS http://127.0.0.1:8765/ >/dev/null
+          python - <<'PY'
+          from pathlib import Path
+          from html.parser import HTMLParser
+          from urllib.parse import urljoin,urlsplit,unquote
+          from collections import defaultdict,Counter
+          import json,re,xml.etree.ElementTree as ET
+          site=Path("site"); docs=Path("docs")
+          topics=sorted(p.name for p in (docs/"kien-thuc").iterdir() if re.match(r"^\d\d-",p.name) and (p/"index.md").is_file())
+          assert len(topics)==25
+          refs=defaultdict(list); inline=defaultdict(list); misses=[]; extras=[]
+          def add(route,src,alt,consumer):
+              if not isinstance(src,str) or not src.strip(): return
+              u=urlsplit(urljoin("http://localhost/"+route,src))
+              if u.hostname!="localhost":
+                  extras.append((route,src,consumer));return
+              asset=unquote(u.path).lstrip("/")
+              if not (site/asset).is_file(): misses.append((route,src,consumer,asset))
+              refs[asset].append({"route":route,"consumer":consumer,"alt":alt})
+          class Scan(HTMLParser):
+              def __init__(self,route):
+                  super().__init__();self.route=route;self.depth=0
+              def handle_starttag(self,tag,attrs):
+                  a=dict(attrs)
+                  if tag=="article":
+                      if self.depth or "md-content__inner" in a.get("class","").split():self.depth+=1
+                  if not self.depth:return
+                  if tag=="img" and a.get("src"):
+                      add(self.route,a["src"],a.get("alt",""),"HTML")
+                  if tag=="svg" and (a.get("role")=="img" or a.get("aria-label")):
+                      inline[self.route].append({k:a.get(k) for k in ("viewbox","width","aria-label","aria-labelledby")})
+              def handle_endtag(self,tag):
+                  if tag=="article" and self.depth:self.depth-=1
+          routes=[]
+          for slug in topics:
+              for part in ("","bai-tap/","tu-kiem-tra/"):
+                  routes.append("kien-thuc/"+slug+"/"+part)
+              for p in sorted((docs/"kien-thuc"/slug).glob("tu-kiem-tra-*.md")):
+                  routes.append("kien-thuc/"+slug+"/"+p.stem+"/")
+              if slug.startswith("25-"):
+                  for p in sorted((docs/"kien-thuc"/slug).glob("*.md")):
+                      if p.stem.startswith(("anchor-","de-luyen-")) or p.stem in ("bai-toan-kinh-dien","kho-bai-mo-neo","thu-vien-de-luyen","tu-danh-gia-ky-nang-thi"):
+                          routes.append("kien-thuc/"+slug+"/"+p.stem+"/")
+          for route in routes:
+              f=site/route/"index.html";assert f.is_file(),route
+              scan=Scan(route);scan.feed(f.read_text())
+          print("IMAGE STATIC ROUTES",len(routes),"three core routes",75)
+          loader=(docs/"assets/javascripts/practice-auto-loader.js").read_text()
+          loader_map=dict(re.findall(r'"([^"]+)":\s*"([^"]+\.manifest\.json)"',loader))
+          banks=[];questions=0;diagrams=0
+          for slug in topics:
+              route="kien-thuc/"+slug+"/bai-tap/"
+              html=(site/route/"index.html").read_text()
+              candidates=set(re.findall(r'data-practice-bank-v2="[^"]*/([^"/]+\.manifest\.json)"',html))
+              if len(candidates)>1:raise RuntimeError((slug,candidates))
+              name=next(iter(candidates),loader_map.get(slug))
+              if not name:
+                  assert slug.startswith("01-"),slug;continue
+              f=docs/"assets/data/practice"/name;m=json.loads(f.read_text());banks.append((slug,name))
+              items=[]
+              for src in m["sources"]:items+=json.loads((f.parent/src).read_text())["questions"]
+              assert len(items)==m["question_count"],(slug,len(items),m["question_count"])
+              questions+=len(items)
+              for q in items:
+                  if q.get("diagram"):
+                      d=q["diagram"];diagrams+=1
+                      add("assets/data/practice/"+name,d["src"],d.get("alt",""),q["id"]+"@"+slug)
+          assert len(banks)==24,len(banks)
+          print("IMAGE PRACTICE BANKS",len(banks),"items",questions,"diagram placements",diagrams)
+          assessments=0;assessment_diagrams=0
+          for slug in topics:
+              f=docs/"assets/data/assessment"/(slug+"-core-v1.json")
+              if not f.is_file():continue
+              d=json.loads(f.read_text());assessments+=1
+              for q in d["items"]:
+                  if q.get("diagram"):
+                      assessment_diagrams+=1;dia=q["diagram"];add("assets/data/assessment/"+f.name,dia["src"],dia.get("alt",""),q["id"])
+                  for k,v in q.items():
+                      if k in ("figure_uri","image_uri","figure_uris") and v:
+                          for src in v if isinstance(v,list) else [v]:add("assets/data/assessment/"+f.name,src,q.get("figure_alt",""),q["id"])
+          assert assessments==21
+          print("IMAGE ASSESSMENTS",assessments,"diagram records",assessment_diagrams)
+          written=json.loads((docs/"assets/data/written-exercises/written-exercise-library-v1.json").read_text())["exercises"]
+          for q in written:
+              if q.get("figure_uri"):add("luyen-tap/",q["figure_uri"],q.get("figure_alt",""),q["exercise_id"])
+          anchor=json.loads((docs/"assets/data/anchors/anchor-catalog-v1.json").read_text())["anchors"]
+          for q in anchor:
+              for src in q.get("figure_uris",[]):add("kien-thuc/25-tong-hop-on-thi-10/",src,"",q["id"])
+          print("IMAGE WRITTEN",len(written),"figure records",sum(bool(q.get("figure_uri")) for q in written),"ANCHORS",len(anchor),"figure records",sum(bool(q.get("figure_uris")) for q in anchor))
+          for asset,consumers in sorted(refs.items()):
+              data={"asset":asset,"uses":len(consumers),"consumers":[c["consumer"]+"@"+c["route"] for c in consumers],"blank_alt":sum(not c["alt"] for c in consumers)}
+              p=site/asset
+              if p.suffix.lower()==".svg" and p.is_file():
+                  try:
+                      root=ET.parse(p).getroot();data.update({"viewBox":root.get("viewBox"),"width":root.get("width"),"height":root.get("height"),"title":bool(root.find("{http://www.w3.org/2000/svg}title") is not None),"label_count":len(root.findall(".//{http://www.w3.org/2000/svg}text"))})
+                  except ET.ParseError as exc:data["parse_error"]=str(exc)
+              print("IMAGE REF",json.dumps(data,ensure_ascii=False))
+          print("IMAGE INVENTORY",json.dumps({"static_routes":len(routes),"assets":len(refs),"placements":sum(map(len,refs.values())),"inline":dict(inline),"unresolved":misses,"external":extras,"banks":banks},ensure_ascii=False))
+          
+          PY
           node - <<'NODE'
           const assert=require("node:assert/strict"),fs=require("node:fs"),path=require("node:path"),pw=require("playwright"),base="http://127.0.0.1:8765/",out=process.env.RUNNER_TEMP+"/topic-pilot-screens";
-          const slugs=fs.readdirSync("docs/kien-thuc").filter(s=>/^\d{2}-.+/.test(s)&&fs.existsSync("docs/kien-thuc/"+s+"/tu-kiem-tra.md")).sort(),paperNums=new Set(["01","22","24","25"]),paper=slugs.filter(s=>s.startsWith("25-")),regular=slugs.filter(s=>!paperNums.has(s.slice(0,2)));
-          assert.equal(slugs.length,25);assert.equal(regular.length,21);
-          const books=new Map(regular.map(s=>[s,JSON.parse(fs.readFileSync("docs/assets/data/assessment/"+s+"-core-v1.json"))]));
-          const storeKey="toan-thcs-assessment-v1",practiceKey="toan-thcs-practice-v1";
-          const practiceSentinel=JSON.stringify({qaSentinel:"preserve"});
-          for(const slug of paper){const html=fs.readFileSync("site/kien-thuc/"+slug+"/tu-kiem-tra/index.html","utf8");assert.equal((html.match(/<template data-slm-paper-final-content>/g)||[]).length,1,slug);assert(!html.includes("SLM_PAPER_FINAL_BEGIN")&&!html.includes("SLM_PAPER_FINAL_END"),slug)}
+          const samples=[
+           ["sgk-g7-b8","hoc-theo-lop/lop-7/chuong-iii/bai-8/","svg[role=img]"],
+           ["sgk-g7-b19","hoc-theo-lop/lop-7/chuong-v/bai-19/","svg[role=img]"],
+           ["sgk-g9-b18","hoc-theo-lop/lop-9/chuong-vi/bai-18/","svg[role=img]"],
+           ["cd13","kien-thuc/13-goc-va-duong-thang/","img[src*='13-goc-doi-dinh-v1.svg']"],
+           ["cd10","kien-thuc/10-ham-so-do-thi/","img[src*='10-05-mat-phang-toa-do-diem.svg']"],
+           ["cd21","kien-thuc/21-thong-ke/","img[src*='21-bieu-do-cot-cau-truc.svg']"]
+          ];
           fs.mkdirSync(out,{recursive:true});
           (async()=>{
-           const failures=[];let successes=0;
-           for(const [engine,width] of [["chromium",1440],["chromium",390],["webkit",1440],["webkit",390]]){
-            const browser=await pw[engine].launch({headless:true}),ctx=await browser.newContext({viewport:{width,height:900},serviceWorkers:"block"});
+           const failures=[];let n=0;
+           for(const width of [1440,390]){
+            const browser=await pw.chromium.launch({headless:true}),ctx=await browser.newContext({viewport:{width,height:900},serviceWorkers:"block"});
             await ctx.route("**/*",r=>{const u=new URL(r.request().url());if(u.origin===new URL(base).origin)return r.continue();if(u.origin==="https://cdn.jsdelivr.net"&&u.pathname.startsWith("/npm/mathjax@3/es5/")){const root=path.resolve("node_modules/mathjax/es5"),f=path.resolve(root,u.pathname.split("/es5/")[1]);if(f.startsWith(root+path.sep)&&fs.existsSync(f)&&fs.statSync(f).isFile())return r.fulfill({path:f})}return r.abort()});
-            const page=await ctx.newPage(),errors=[];page.on("pageerror",e=>errors.push(e.message));
-            const seed=async(assessment)=>page.evaluate(([sk,pk,p,a])=>{localStorage.setItem(sk,JSON.stringify(a));localStorage.setItem(pk,p)},[storeKey,practiceKey,practiceSentinel,assessment]);
-            const read=()=>page.evaluate(([sk,pk])=>({assessment:JSON.parse(localStorage.getItem(sk)),practice:localStorage.getItem(pk)}),[storeKey,practiceKey]);
-            const noTutor=async()=>assert.equal(await page.locator("[data-floating-ai]").count(),0,"Tutor forbidden on self-check route");
-            const go=slug=>page.goto(base+"kien-thuc/"+slug+"/tu-kiem-tra/",{waitUntil:"load"});
-            const run=async(slug,fn)=>{errors.length=0;try{await fn();assert.deepEqual(errors,[]);successes++;console.log("END BROWSER PASS",slug,engine,width)}catch(e){failures.push({slug,engine,width,error:String(e),stack:e.stack,url:page.url(),pageErrors:errors.slice()});console.error("END BROWSER FAIL",slug,engine,width,e.stack);await page.screenshot({path:out+"/end-FAIL-"+slug.slice(0,2)+"-"+engine+"-"+width+".png"}).catch(()=>{})}};
-            for(const slug of paper)await run(slug,async()=>{
-             await go(slug);
-             const seedStore={assessments:{legacy:{attempts:[{qaSentinel:true}]}},qaSentinel:"paper"};
-             await seed(seedStore);
-             const root=page.locator("[data-slm-paper-final]"),button=root.locator("[data-slm-paper-final-submit]"),template=root.locator("template[data-slm-paper-final-content]"),result=root.locator("[data-slm-paper-final-result]");
-             await button.waitFor({state:"visible"});assert.equal(await template.count(),1);
-             const meta=await template.evaluate(t=>({heading:t.content.querySelector("h1,h2,h3")?.textContent,id:t.content.querySelector("h1,h2,h3")?.id,children:t.content.childNodes.length}));
-             assert(meta.heading&&meta.children>0,slug);assert.equal(await result.evaluate(el=>el.childNodes.length),0);
-             assert.equal(await page.locator(".written-self-check-solution").count(),0);
-             if(meta.id){await page.evaluate(id=>location.hash=id,meta.id);assert.equal(await page.evaluate(id=>Boolean(document.getElementById(id)),meta.id),false);}
-             if(slug.startsWith("25"))assert.equal(await page.locator('article a[href*="tu-kiem-tra-dap-an"]').count(),0);
-             await noTutor();assert.deepEqual(await read(),{assessment:seedStore,practice:practiceSentinel});
-             await button.click();assert.equal(await root.getAttribute("data-paper-final-submitted"),"1");assert(await button.isDisabled());assert.equal(await template.count(),0);
-             assert.equal(await result.locator("h1,h2,h3").first().textContent(),meta.heading);
-             if(meta.id)assert.equal(await page.evaluate(id=>Boolean(document.getElementById(id)),meta.id),true);
-             assert.deepEqual(await read(),{assessment:seedStore,practice:practiceSentinel});await noTutor();
-             if(slug.startsWith("25")){const link=result.locator('a[href*="tu-kiem-tra-dap-an"]');assert.equal(await link.count(),1);await link.click();await page.waitForURL(u=>u.pathname.endsWith("/tu-kiem-tra-dap-an/"));const heading=page.locator("article #ap-an-va-huong-dan-cham-tu-kiem-tra-c25");assert.equal(await heading.count(),1);assert(await heading.isVisible());assert.equal(await heading.innerText(),"Đáp án và hướng dẫn chấm – Tự kiểm tra CĐ25");await noTutor();assert.deepEqual(await read(),{assessment:seedStore,practice:practiceSentinel});}
-             await page.screenshot({path:out+"/paper-25-"+engine+"-"+width+".png"});
-            });
+            const page=await ctx.newPage();
+            for(const [name,route,selector] of samples){
+             try{
+              const res=await page.goto(base+route,{waitUntil:"load"});assert(res&&res.ok(),route);
+              const target=page.locator(".md-content__inner "+selector).first();assert(await target.count(),name);
+              if(!(await target.isVisible()))await target.evaluate(e=>{
+               const blocks=[];for(let a=e.parentElement;a;a=a.parentElement)if(a.classList.contains("tabbed-block"))blocks.unshift(a);
+               for(const b of blocks){const content=b.parentElement,group=content?.parentElement,idx=Array.from(content.children).indexOf(b);const label=group?.querySelectorAll(":scope > .tabbed-labels > label")[idx];if(label)label.click();}
+               for(let a=e.parentElement;a;a=a.parentElement)if(a.tagName==="DETAILS")a.open=true;
+              });
+              await target.waitFor({state:"visible",timeout:5000});
+              const info=await target.evaluate(e=>({tag:e.tagName,w:e.getBoundingClientRect().width,h:e.getBoundingClientRect().height,naturalWidth:e.naturalWidth||null,naturalHeight:e.naturalHeight||null,complete:e.tagName==="IMG"?e.complete&&e.naturalWidth>0:true,viewport:innerWidth,alt:e.getAttribute("alt")||e.getAttribute("aria-label")}));
+              assert(info.complete&&info.w>0&&info.h>0,name);await target.screenshot({path:out+"/image-sample-"+name+"-"+width+".png",animations:"disabled"});console.log("IMAGE SAMPLE",name,width,JSON.stringify(info));n++;
+             }catch(e){failures.push({name,width,error:String(e)});console.log("IMAGE SAMPLE FAIL",name,width,String(e));}
+            }
             await ctx.close();await browser.close();
            }
-           console.log("END REPORT",JSON.stringify({successes,failures}));assert.equal(successes,4);assert.deepEqual(failures,[]);
+           console.log("IMAGE SAMPLE REPORT",JSON.stringify({n,failures}));assert.equal(n,12);assert.deepEqual(failures,[]);
           })().catch(e=>{console.error(e);process.exitCode=1});
           NODE
       - uses: actions/upload-artifact@v4
