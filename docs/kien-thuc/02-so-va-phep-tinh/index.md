@@ -157,7 +157,13 @@ Cùng xét hai số 24 và 36. Nếu cần chia 24 bút xanh và 36 bút đỏ t
 **Mở rộng – Tìm số từ giá trị tuyệt đối.** Ví dụ, \(|x|=5\) có hai nghiệm \(x=5\) và \(x=-5\), vì cả hai điểm đều cách 0 đúng 5 đơn vị. Đây không phải yêu cầu cốt lõi của mọi lớp THCS.
 
 
-Số nguyên gồm số nguyên âm, số 0 và số nguyên dương; tập hợp các số nguyên kí hiệu \(\mathbb Z\). Trên trục số, số bên trái nhỏ hơn số bên phải. Ví dụ, \(-5<-2\). Hai số có tổng bằng 0 gọi là hai số đối nhau; số đối của 0 là 0.
+Số nguyên gồm số nguyên âm, số 0 và số nguyên dương; tập hợp các số nguyên kí hiệu \(\mathbb Z=\{\ldots;-2;-1;0;1;2;\ldots\}\). Số 0 không âm, không dương. Số nguyên dương có thể viết thêm dấu cộng.
+
+Dùng dấu âm và dấu dương để chỉ hai hướng hoặc hai trạng thái đối lập so với mốc đã chọn: chẳng hạn độ cao 12 m dưới mực nước biển là \(-12\) m; tiền nhận 50 000 đồng ghi \(+50\,000\), tiền chi 20 000 đồng ghi \(-20\,000\).
+
+Trục số có gốc 0, đơn vị độ dài và chiều dương. Trên trục nằm ngang, chiều dương thường hướng sang phải; trên trục thẳng đứng, hướng lên trên. Số đứng trước theo chiều dương nhỏ hơn số đứng sau. Ví dụ, \(-5<-2\). Khi liệt kê số nguyên theo điều kiện, chú ý lấy cả số âm, 0 và số dương nếu thỏa mãn: \(\{x\in\mathbb Z\mid -2<x\le2\}=\{-1;0;1;2\}\).
+
+Hai số có tổng bằng 0 gọi là hai số đối nhau; số đối của \(a\) là \(-a\), số đối của 0 là 0. Lấy số đối hai lần trở lại số ban đầu: \(-(-a)=a\).
 
 > **ĐỊNH NGHĨA — Giá trị tuyệt đối**
 >
@@ -178,15 +184,23 @@ Cộng hai số nguyên cùng dấu bằng cách cộng hai giá trị tuyệt �
 
 Ví dụ: \((-4)+(-7)=-11\); \(8+(-13)=-5\).
 
+Phép cộng số nguyên có tính giao hoán, kết hợp. Khi tính tổng nhiều số hạng, ghép các số đối nhau hoặc các số có tổng tròn chục. Chẳng hạn tổng các số nguyên từ \(-4\) đến 4 bằng 0 vì ghép \(-4\) với 4, \(-3\) với 3, \(-2\) với 2, \(-1\) với 1, còn 0.
+
 > **QUY TẮC — Trừ số nguyên và bỏ ngoặc**
 >
-> Muốn trừ một số nguyên, cộng với số đối của nó: \(a-b=a+(-b)\). Khi bỏ ngoặc có dấu trừ ở trước, đổi dấu từng số hạng trong ngoặc.
+> Muốn trừ một số nguyên, cộng với số đối của nó: \(a-b=a+(-b)\). Khi bỏ ngoặc có dấu cộng ở trước, giữ nguyên dấu từng số hạng; khi bỏ ngoặc có dấu trừ ở trước, đổi dấu từng số hạng trong ngoặc. Khi đặt ngoặc có dấu trừ ở trước, cũng phải đổi dấu tất cả số hạng được đưa vào ngoặc. Khi đổi chỗ, chuyển cả số hạng cùng dấu của nó.
 
-Ví dụ: \(6-(-9)=15\); \(8-(3-5)=10\).
+Ví dụ: \(6-(-9)=15\); \(8-(3-5)=10\). Tính hợp lí \(137-48-37+18=(137-37)-(48-18)=100-30=70\).
 
-Khi nhân hoặc chia hai số nguyên khác 0 (với phép chia cho kết quả nguyên), cùng dấu cho kết quả dương, khác dấu cho kết quả âm. Tích với 0 bằng 0, không chia cho 0. Ví dụ: \((-3)(-4)=12\), \((-24):6=-4\).
+Độ chênh lệch nhiệt độ hoặc khoảng cách giữa hai vị trí trên trục số không mang dấu âm. Chẳng hạn nhiệt độ tăng từ \(-7^\circ\text{C}\) lên \(5^\circ\text{C}\) thì tăng \(5-(-7)=12^\circ\text{C}\); hai điểm có tọa độ \(-7\) và 5 cũng cách nhau 12 đơn vị.
 
-Trong tập số nguyên, \(b\ne0\) là ước của \(a\) nếu \(a=bq\) với \(q\) nguyên; chẳng hạn \(3\) là ước của \(-12\) vì \(-12=3(-4)\).
+Khi nhân hoặc chia hai số nguyên khác 0 (với phép chia cho kết quả nguyên), cùng dấu cho kết quả dương, khác dấu cho kết quả âm. Tích với 0 bằng 0, không chia cho 0. Ví dụ: \((-3)(-4)=12\), \((-24):6=-4\). Với nhiều thừa số khác 0, đếm số thừa số âm: chẵn thì tích dương, lẻ thì tích âm. Có thừa số 0 thì tích bằng 0.
+
+Phép nhân số nguyên có tính giao hoán, kết hợp và phân phối đối với phép cộng, phép trừ. Ví dụ \((-6)\cdot42+(-6)\cdot58=(-6)\cdot100=-600\). Trong bài tính điểm hoặc thu chi, nhân số lần với mức điểm hoặc mức tiền có dấu tương ứng. Ví dụ đúng 8 câu được 5 điểm/câu, sai 3 câu bị trừ 2 điểm/câu thì tổng điểm là \(8\cdot5+3\cdot(-2)=34\).
+
+Trong tập số nguyên, \(b\ne0\) là ước của \(a\) nếu \(a=bq\) với \(q\) nguyên; khi đó \(a\) là bội của \(b\). Chẳng hạn \(3\) là ước của \(-12\) vì \(-12=3(-4)\). Nếu một số là ước thì số đối của nó cũng là ước; tìm ước của một số khác 0 bằng cách tìm ước dương của phần số tự nhiên rồi thêm các số đối. Ví dụ \(\text{Ư}(-12)=\{-12;-6;-4;-3;-2;-1;1;2;3;4;6;12\}\). Ước chung của \(-12\) và 8 là \(\{-4;-2;-1;1;2;4\}\).
+
+Tìm bội bằng cách nhân với mọi số nguyên, kể cả 0. Các bội của \(-3\) thỏa \(-7<x\le6\) là \(-6;-3;0;3;6\). Số 0 là bội của mọi số nguyên khác 0, có mọi số nguyên khác 0 là ước, nhưng không là ước của bất kì số nào. Tổng và hiệu hai bội của cùng một số khác 0 vẫn là bội của số đó: \(bm\pm bn=b(m\pm n)\).
 
 <div data-thcs-cd-application="NUM02MICRO_009">Vận dụng chưa tải.</div>
 
