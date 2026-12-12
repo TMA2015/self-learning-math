@@ -79,6 +79,8 @@ Với hai số tự nhiên \(a,b\), \(b\ne0\), nếu có số tự nhiên \(q\) 
 
 Kí hiệu \(\text{Ư}(a)\) là tập các ước của \(a\), \(\text{B}(b)\) là tập các bội của \(b\). Với \(a>0\), tìm ước bằng cách thử các số từ 1 đến \(a\), hoặc ghép cặp thừa số. Ví dụ \(18=1\cdot18=2\cdot9=3\cdot6\), nên \(\text{Ư}(18)=\{1;2;3;6;9;18\}\). Với \(b>0\), tìm bội bằng cách nhân \(b\) lần lượt với \(0,1,2,\ldots\); chẳng hạn các bội của 7 nhỏ hơn 25 là 0, 7, 14, 21. Số 1 là ước của mọi số tự nhiên; 0 là bội của mọi số tự nhiên khác 0, nhưng không dùng 0 làm số chia.
 
+Nếu đề cho tổng hoặc hiệu chứa số chưa biết, dùng tính chất chia hết để chuyển thành điều kiện của số đó. Ví dụ tìm \(n\in\mathbb N,\ n\le15\), sao cho \(60-n\) chia hết cho 6. Vì 60 chia hết cho 6, \(n\) phải là bội của 6, nên \(n\in\{0;6;12\}\).
+
 > **TÍNH CHẤT — Chia hết của tổng và hiệu**
 >
 > Nếu hai số đều chia hết cho cùng một số khác 0 thì tổng của chúng cũng chia hết cho số đó. Hiệu không âm của hai số ấy cũng chia hết cho số đó.
@@ -119,7 +121,11 @@ Có hai cách phân tích: theo sơ đồ cây (tách thành tích, tiếp tục
 <span id="38a-chon-ucln-hay-bcnn-hieu-qua-cung-hai-so"></span>
 <span id="dang-4-ucln-bcnn-va-bai-toan-thuc-te"></span>
 
-Ước chung lớn nhất (ƯCLN) của hai số dương là ước chung lớn nhất của chúng. Bội chung nhỏ nhất (BCNN) là bội chung dương nhỏ nhất.
+Ước chung của hai hay nhiều số tự nhiên khác 0 là ước của tất cả các số ấy; ước chung lớn nhất (ƯCLN) là số lớn nhất trong tập ước chung. Bội chung của các số ấy là bội của tất cả các số; bội chung nhỏ nhất (BCNN) là bội chung dương nhỏ nhất.
+
+Kí hiệu \(\text{ƯC}(a,b)\), \(\text{BC}(a,b)\) chỉ các tập hợp; \(\text{ƯCLN}(a,b)\), \(\text{BCNN}(a,b)\) chỉ các số. Hai số có ƯCLN bằng 1 gọi là nguyên tố cùng nhau, không nhất thiết là hai số nguyên tố; ví dụ 8 và 9.
+
+Nếu số nhỏ nhất là ước của tất cả các số còn lại thì ƯCLN là số nhỏ nhất. Nếu số lớn nhất là bội của tất cả các số còn lại thì BCNN là số lớn nhất. Với \(a>0\), \(\text{ƯCLN}(a,1)=1\), \(\text{BCNN}(a,1)=a\).
 
 > **QUY TẮC — Tìm ƯCLN và BCNN**
 >
@@ -127,9 +133,17 @@ Có hai cách phân tích: theo sơ đồ cây (tách thành tích, tiếp tục
 
 Với \(60=2^2\cdot3\cdot5\), \(84=2^2\cdot3\cdot7\), ta có \(\operatorname{ƯCLN}(60,84)=12\), \(\operatorname{BCNN}(60,84)=420\).
 
+Tìm tất cả ước chung bằng cách tìm các ước của ƯCLN; tìm tất cả bội chung bằng cách tìm các bội của BCNN (kể cả 0). Ví dụ \(\text{ƯC}(60,84)=\{1;2;3;4;6;12\}\), còn \(\text{BC}(60,84)=\{0;420;840;\ldots\}\).
+
+Với hai số nguyên dương, \(\text{ƯCLN}(a,b)\cdot\text{BCNN}(a,b)=ab\). Ví dụ nếu ƯCLN là 6, BCNN là 72 và một số là 18 thì số kia bằng \(6\cdot72:18=24\). Kiểm lại ƯCLN và BCNN của 18 và 24. Không áp dụng công thức tích này cho ba số.
+
 Cùng xét hai số 24 và 36. Nếu cần chia 24 bút xanh và 36 bút đỏ thành nhiều túi giống nhau nhất thì số túi là \(\operatorname{ƯCLN}(24,36)=12\). Mỗi túi có 2 bút xanh và 3 bút đỏ. Nếu hai đèn vừa nháy cùng lúc, rồi nháy theo chu kì 24 và 36 giây, thời gian ngắn nhất để chúng lại cùng nháy là \(\operatorname{BCNN}(24,36)=72\) giây.
 
-**Lỗi thường gặp.** Không chọn ƯCLN hay BCNN chỉ dựa vào từ khóa. Hãy xác định đại lượng đang tìm là ước chung hay bội chung.
+**Ví dụ – Liệt kê cách chia.** Có 48 học sinh xếp thành các hàng ngang bằng nhau, mỗi hàng từ 5 đến 10 bạn. Số bạn mỗi hàng phải là ước của 48 trong khoảng đã cho, nên có hai cách: 6 bạn/hàng (8 hàng), 8 bạn/hàng (6 hàng). Không chỉ tìm ƯCLN nếu đề hỏi tất cả các khả năng.
+
+**Ví dụ – Bội chung trong khoảng.** Một nhóm có từ 50 đến 80 người, xếp hàng 6 hoặc 8 đều vừa đủ. BCNN của 6 và 8 là 24; chỉ có bội 72 nằm trong khoảng đó. Nếu cả hai cách xếp đều dư 2 người thì xét số người bớt 2: các khả năng trong khoảng là 50 và 74; cần thêm điều kiện nếu đề đòi một đáp số duy nhất.
+
+**Lỗi thường gặp.** Không chọn ƯCLN hay BCNN chỉ dựa vào từ khóa. Hãy xác định đại lượng đang tìm là ước chung hay bội chung. Với bài chu kì, sau khi tính thời gian chờ, cộng vào mốc xuất phát nếu đề hỏi thời điểm trên đồng hồ.
 
 <div data-thcs-cd-application="NUM02MICRO_018">Vận dụng chưa tải.</div>
 
@@ -191,7 +205,9 @@ Phân số có dạng \(\frac ab\), với \(a,b\) là số nguyên, \(b\ne0\).
 >
 > Hai phân số \(\frac ab,\frac cd\) bằng nhau khi và chỉ khi \(ad=bc\), với \(b,d\ne0\). Nhân cả tử và mẫu với cùng một số nguyên khác 0, hoặc chia cả tử và mẫu cho một ước chung khác 0, ta được phân số bằng phân số ban đầu.
 
-Ví dụ: \(\frac{18}{24}=\frac34\). Để so sánh các phân số, có thể đưa chúng về mẫu dương chung rồi so sánh tử số.
+Ví dụ: \(\frac{18}{24}=\frac34\) vì chia cả tử và mẫu cho \(\text{ƯCLN}(18,24)=6\). Phân số tối giản có giá trị tuyệt đối của tử và mẫu nguyên tố cùng nhau; riêng phân số có tử 0 rút về \(0/1\).
+
+Khi quy đồng, đưa các mẫu về số dương rồi lấy BCNN của các mẫu làm mẫu chung nhỏ nhất. Chia mẫu chung cho từng mẫu cũ để tìm thừa số phụ, nhân cả tử và mẫu tương ứng với thừa số đó. Ví dụ quy đồng \(\frac34,\frac56,\frac7{10}\): BCNN của 4, 6, 10 là 60, nên được \(\frac{45}{60},\frac{50}{60},\frac{42}{60}\). Để so sánh các phân số, sau khi cùng mẫu dương chỉ cần so sánh các tử số.
 
 Hỗn số dương gồm phần nguyên và phần phân số dương nhỏ hơn 1. Ví dụ, \(2\frac13=\frac73\).
 
