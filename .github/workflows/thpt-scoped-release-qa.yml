@@ -81,14 +81,14 @@ jobs:
           python-version: '3.12'
       - name: Build exact product and exercise pilot in isolation
         env:
-          PRODUCT_SHA: 8644f5835510736a6f7f78d3db4bb8b190544406
+          PRODUCT_SHA: fcfd7999ee6529535aecca25aa8912a0ebf3013e
         run: |
           set -euo pipefail
           test "$GITHUB_EVENT_NAME" = push
           test "$(git diff --name-only HEAD^ HEAD)" = ".github/workflows/thpt-scoped-release-qa.yml"
           git checkout --detach "$PRODUCT_SHA"
           test "$(git rev-parse HEAD)" = "$PRODUCT_SHA"
-          test "$(git diff --name-only e2d7e2b721bff7d4ea04bb72abbd1c8d25878cc5 HEAD)" = "$(printf '%s\n' docs/assets/data/practice/16-tu-giac-v1-04.json docs/assets/data/practice/16-tu-giac-v1.manifest.json docs/assets/data/practice/17-thales-dong-dang-v1-05.json docs/assets/data/practice/17-thales-dong-dang-v1.manifest.json docs/assets/data/practice/18-he-thuc-luong-v1-01.json docs/assets/data/practice/18-he-thuc-luong-v1-02.json docs/assets/data/practice/18-he-thuc-luong-v1-03.json docs/assets/data/practice/18-he-thuc-luong-v1-04.json docs/assets/data/practice/18-he-thuc-luong-v1.manifest.json)"
+          test "$(git diff --name-only 8644f5835510736a6f7f78d3db4bb8b190544406 HEAD)" = "$(printf '%s\n' docs/assets/data/practice/20-hinh-hoc-tong-hop-v1-01.json docs/assets/data/practice/20-hinh-hoc-tong-hop-v1-02.json docs/assets/data/practice/20-hinh-hoc-tong-hop-v1-03.json docs/assets/data/practice/20-hinh-hoc-tong-hop-v1-04.json docs/assets/data/practice/20-hinh-hoc-tong-hop-v1-05.json docs/assets/data/practice/20-hinh-hoc-tong-hop-v1.manifest.json docs/assets/data/practice/21-thong-ke-v2.manifest.json docs/assets/data/practice/23-xac-suat-v1-02.json docs/assets/data/practice/23-xac-suat-v1-03.json docs/assets/data/practice/23-xac-suat-v1-04.json docs/assets/data/practice/23-xac-suat-v1.manifest.json)"
           export BASE_SHA="$(git rev-parse origin/main)" HEAD_SHA="$PRODUCT_SHA"
           node scripts/qa-current-product.cjs self-test
           node - <<'NODE'
@@ -101,6 +101,7 @@ jobs:
           allowed.add("docs/assets/data/practice/07-phan-thuc-dai-so-v1.manifest.json");allowed.add("docs/assets/data/practice/08-phuong-trinh-bat-phuong-trinh-v1.manifest.json");
           allowed.add("docs/assets/data/practice/09-he-phuong-trinh-v1.manifest.json");allowed.add("docs/assets/data/practice/11-can-thuc-v1.manifest.json");allowed.add("docs/assets/data/practice/12-phuong-trinh-bac-hai-viete-v1-04.json");allowed.add("docs/assets/data/practice/12-phuong-trinh-bac-hai-viete-v1.manifest.json");allowed.add("docs/assets/data/practice/13-goc-va-duong-thang-v1-05.json");allowed.add("docs/assets/data/practice/13-goc-va-duong-thang-v1.manifest.json");allowed.add("docs/assets/data/practice/14-tam-giac-v1-05.json");allowed.add("docs/assets/data/practice/14-tam-giac-v1.manifest.json");allowed.add("docs/assets/data/practice/15-duong-dong-quy-v1-02.json");allowed.add("docs/assets/data/practice/15-duong-dong-quy-v1.manifest.json");
           allowed.add("docs/assets/data/practice/16-tu-giac-v1-04.json");allowed.add("docs/assets/data/practice/16-tu-giac-v1.manifest.json");allowed.add("docs/assets/data/practice/17-thales-dong-dang-v1-05.json");allowed.add("docs/assets/data/practice/17-thales-dong-dang-v1.manifest.json");allowed.add("docs/assets/data/practice/18-he-thuc-luong-v1-01.json");allowed.add("docs/assets/data/practice/18-he-thuc-luong-v1-02.json");allowed.add("docs/assets/data/practice/18-he-thuc-luong-v1-03.json");allowed.add("docs/assets/data/practice/18-he-thuc-luong-v1-04.json");allowed.add("docs/assets/data/practice/18-he-thuc-luong-v1.manifest.json");
+          allowed.add("docs/assets/data/practice/20-hinh-hoc-tong-hop-v1-01.json");allowed.add("docs/assets/data/practice/20-hinh-hoc-tong-hop-v1-02.json");allowed.add("docs/assets/data/practice/20-hinh-hoc-tong-hop-v1-03.json");allowed.add("docs/assets/data/practice/20-hinh-hoc-tong-hop-v1-04.json");allowed.add("docs/assets/data/practice/20-hinh-hoc-tong-hop-v1-05.json");allowed.add("docs/assets/data/practice/20-hinh-hoc-tong-hop-v1.manifest.json");allowed.add("docs/assets/data/practice/21-thong-ke-v2.manifest.json");allowed.add("docs/assets/data/practice/23-xac-suat-v1-02.json");allowed.add("docs/assets/data/practice/23-xac-suat-v1-03.json");allowed.add("docs/assets/data/practice/23-xac-suat-v1-04.json");allowed.add("docs/assets/data/practice/23-xac-suat-v1.manifest.json");
           assert.equal(rows.length,allowed.size);for(const [s,p] of rows)assert(s===(/\/practice\/(10-ham-so-do-thi-v1-05|19-duong-tron-v1-06)\.json$/.test(p)?"A":"M")&&allowed.delete(p),p);
           const plan=classify(rows);assert(plan.scope.startsWith("HOLD")&&plan.deploy===false);
           console.log("NO RELEASE AUTHORIZATION: pilot only",plan,process.env.HEAD_SHA);
@@ -143,27 +144,28 @@ jobs:
           curl -fsS http://127.0.0.1:8765/ >/dev/null
           node - <<'NODE'
           const assert=require("node:assert/strict"),fs=require("node:fs"),path=require("node:path"),cp=require("node:child_process"),pw=require("playwright"),base="http://127.0.0.1:8765/",out=process.env.RUNNER_TEMP+"/topic-pilot-screens";
-          const changed=new Set(["16-tu-giac","17-thales-dong-dang","18-he-thuc-luong"]),slugs=["05-7-hang-dang-thuc","06-phan-tich-da-thuc","07-phan-thuc-dai-so","08-phuong-trinh-bat-phuong-trinh","10-ham-so-do-thi","19-duong-tron",...["09-he-phuong-trinh","11-can-thuc","12-phuong-trinh-bac-hai-viete","13-goc-va-duong-thang","14-tam-giac","15-duong-dong-quy"],...changed],keys=["core","apply","combine","advanced"];
+          const changed=new Set(["20-hinh-hoc-tong-hop","21-thong-ke","23-xac-suat"]),slugs=["05-7-hang-dang-thuc","06-phan-tich-da-thuc","07-phan-thuc-dai-so","08-phuong-trinh-bat-phuong-trinh","10-ham-so-do-thi","19-duong-tron",...["09-he-phuong-trinh","11-can-thuc","12-phuong-trinh-bac-hai-viete","13-goc-va-duong-thang","14-tam-giac","15-duong-dong-quy","16-tu-giac","17-thales-dong-dang","18-he-thuc-luong"],...changed],keys=["core","apply","combine","advanced"];
           const code=fs.readFileSync("docs/assets/javascripts/practice-engine-v2.js","utf8");
           const slice=(a,b)=>{const i=code.indexOf(a),j=code.indexOf(b,i+1);assert(i>=0&&j>i);return code.slice(i,j)};
           const resolve=new Function(slice("  const questionSkills =","  const questionVariantGroup")+slice("  const TOPIC_PRACTICE_LEVELS=","  const init = async () =>")+"return resolveTopicPracticeLevels;")();
           const groupsFn=new Function(slice("  const questionSkills =","  const questionVariantGroup")+slice("  const buildSkillGroups =","  const rankWeakSkills")+slice("  const buildTopicPracticeGroups=","  class PracticeEngineV2")+"return buildTopicPracticeGroups;")();
           const banks=new Map();
           for(const slug of slugs){
-           const f="docs/assets/data/practice/"+slug+"-v1.manifest.json",bank=JSON.parse(fs.readFileSync(f)),workspace=JSON.parse(fs.readFileSync("docs/assets/data/curriculum/topic"+slug.slice(0,2)+"-learning-workspace.json"));
+           const f="docs/assets/data/practice/"+slug+"-v"+(slug.startsWith("21")?"2":"1")+".manifest.json",bank=JSON.parse(fs.readFileSync(f)),workspace=JSON.parse(fs.readFileSync("docs/assets/data/curriculum/topic"+slug.slice(0,2)+"-learning-workspace.json"));
            bank.questions=bank.sources.flatMap(p=>JSON.parse(fs.readFileSync(path.resolve(path.dirname(f),p))).questions);
            const levels=resolve(bank,workspace),groups=groupsFn(bank);
            const counts=Object.fromEntries(keys.map(k=>[k,levels[k].length]));
            if(!/^(10|19)-/.test(slug)){
-            const old=JSON.parse(cp.execFileSync("git",["show",(changed.has(slug)?"e2d7e2b721bff7d4ea04bb72abbd1c8d25878cc5":"20b4e0e289809da5bfa04c5d4c1651f214ff036f")+":"+f]));
+            const old=JSON.parse(cp.execFileSync("git",["show",(changed.has(slug)?"8644f5835510736a6f7f78d3db4bb8b190544406":"20b4e0e289809da5bfa04c5d4c1651f214ff036f")+":"+f]));
             const {questions,practice_levels,...rest}=bank;assert.deepEqual(rest,old);
             assert.equal(bank.questions.length,bank.question_count);assert.equal(counts.advanced,0);
            }
+           if(slug.startsWith("21")){assert.equal(levels.core.filter(q=>q.id.startsWith("STA21-RICH-")).length,2);}
            banks.set(slug,{bank,levels,groups});console.log("LEVEL SOURCE PASS",slug,JSON.stringify(counts));
           }
-          const repaired={"16-tu-giac-v1-04.json":["QUAD16V1_115","QUAD16V1_116","QUAD16V1_117","QUAD16V1_118","QUAD16V1_119","QUAD16V1_120"],"17-thales-dong-dang-v1-05.json":["SIM17V1_121","SIM17V1_122","SIM17V1_123","SIM17V1_124","SIM17V1_125","SIM17V1_126"],"18-he-thuc-luong-v1-01.json":["GEO18V1_015","GEO18V1_030"],"18-he-thuc-luong-v1-02.json":["GEO18V1_045","GEO18V1_060"],"18-he-thuc-luong-v1-03.json":["GEO18V1_075","GEO18V1_090"],"18-he-thuc-luong-v1-04.json":["GEO18V1_105","GEO18V1_120"]};
+          const repaired={"20-hinh-hoc-tong-hop-v1-01.json":["GEO20V1_003","GEO20V1_016","GEO20V1_029"],"20-hinh-hoc-tong-hop-v1-02.json":["GEO20V1_042","GEO20V1_055"],"20-hinh-hoc-tong-hop-v1-03.json":["GEO20V1_068","GEO20V1_081"],"20-hinh-hoc-tong-hop-v1-04.json":["GEO20V1_094","GEO20V1_107","GEO20V1_120"],"20-hinh-hoc-tong-hop-v1-05.json":["SYN20V1_147","SYN20V1_180"],"23-xac-suat-v1-02.json":["PRO23V1__053","PRO23V1__054"],"23-xac-suat-v1-03.json":["PRO23V1__061","PRO23V1__062","PRO23V1__064","PRO23V1__065","PRO23V1__066","PRO23V1__068","PRO23V1__069","PRO23V1__071","PRO23V1__072","PRO23V1__073","PRO23V1__074","PRO23V1__075","PRO23V1__076","PRO23V1__077","PRO23V1__078","PRO23V1__079"],"23-xac-suat-v1-04.json":["PRO23V1__105","PRO23V1__117","PRO23V1__118"]};
           for(const [file,ids] of Object.entries(repaired)){
-           const f="docs/assets/data/practice/"+file,before=JSON.parse(cp.execFileSync("git",["show","e2d7e2b721bff7d4ea04bb72abbd1c8d25878cc5:"+f])),after=JSON.parse(fs.readFileSync(f));
+           const f="docs/assets/data/practice/"+file,before=JSON.parse(cp.execFileSync("git",["show","8644f5835510736a6f7f78d3db4bb8b190544406:"+f])),after=JSON.parse(fs.readFileSync(f));
            for(const id of ids){
             const x=before.questions.find(q=>q.id===id),y=after.questions.find(q=>q.id===id);assert(x&&y&&x.question!==y.question);x.question=y.question;
             assert.deepEqual(x,y);
