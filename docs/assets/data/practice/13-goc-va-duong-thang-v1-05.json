@@ -42,7 +42,7 @@
     },
     {
       "id": "GEO13V1_122",
-      "question": "A, M, B thẳng hàng và AM+MB=AB. Kết luận phù hợp là:",
+      "question": "A, M, B là ba điểm phân biệt, thẳng hàng và AM+MB=AB. Kết luận phù hợp là:",
       "options": [
         "M nằm giữa A và B",
         "A nằm giữa M và B",
@@ -108,7 +108,7 @@
     },
     {
       "id": "GEO13V1_124",
-      "question": "Điều nào KHÔNG đủ để kết luận M nằm giữa A và B?",
+      "question": "Cho ba điểm phân biệt A, M, B. Điều nào KHÔNG đủ để kết luận M nằm giữa A và B?",
       "options": [
         "Chỉ biết AM<AB",
         "A,M,B thẳng hàng và AM+MB=AB",
