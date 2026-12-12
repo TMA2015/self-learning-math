@@ -363,16 +363,37 @@ def on_page_markdown(markdown, page, config, files):
             placements = [p for p in first_tries if p["collection"] == f"TOPIC:{topic}:KNOWLEDGE_FIRST_TRY"]
             return module.bind_topic_first_try_labels(view, topic, placements)
         return view
-    if src_path == "kien-thuc/01-ban-do-chuong-trinh/bai-tap.md":
-        return _roadmap_topic_intro()
-    if src_path in _PILOT_PRACTICE:
-        return _interactive_only_pilot(markdown, src_path)
     # Isolated CĐ10/CĐ19 Golden pilot: canonical index, not retired preview.
     # Explicit preview flag is separate from the SGK public-bank switch.
     import os
     pilot_topics = {
         "kien-thuc/10-ham-so-do-thi/index.md": ("10", "09-he-phuong-trinh", "11-can-thuc"),
         "kien-thuc/19-duong-tron/index.md": ("19", "18-he-thuc-luong", "20-hinh-hoc-tong-hop"),
+    }
+    expanded_knowledge = {
+        "kien-thuc/01-ban-do-chuong-trinh/index.md": ("01", "", "02-so-va-phep-tinh"),
+        "kien-thuc/02-so-va-phep-tinh/index.md": ("02", "01-ban-do-chuong-trinh", "03-ti-le-ti-le-thuc"),
+        "kien-thuc/03-ti-le-ti-le-thuc/index.md": ("03", "02-so-va-phep-tinh", "04-bieu-thuc-dai-so"),
+        "kien-thuc/04-bieu-thuc-dai-so/index.md": ("04", "03-ti-le-ti-le-thuc", "05-7-hang-dang-thuc"),
+        "kien-thuc/05-7-hang-dang-thuc/index.md": ("05", "04-bieu-thuc-dai-so", "06-phan-tich-da-thuc"),
+        "kien-thuc/06-phan-tich-da-thuc/index.md": ("06", "05-7-hang-dang-thuc", "07-phan-thuc-dai-so"),
+        "kien-thuc/07-phan-thuc-dai-so/index.md": ("07", "06-phan-tich-da-thuc", "08-phuong-trinh-bat-phuong-trinh"),
+        "kien-thuc/08-phuong-trinh-bat-phuong-trinh/index.md": ("08", "07-phan-thuc-dai-so", "09-he-phuong-trinh"),
+        "kien-thuc/09-he-phuong-trinh/index.md": ("09", "08-phuong-trinh-bat-phuong-trinh", "10-ham-so-do-thi"),
+        "kien-thuc/11-can-thuc/index.md": ("11", "10-ham-so-do-thi", "12-phuong-trinh-bac-hai-viete"),
+        "kien-thuc/12-phuong-trinh-bac-hai-viete/index.md": ("12", "11-can-thuc", "13-goc-va-duong-thang"),
+        "kien-thuc/13-goc-va-duong-thang/index.md": ("13", "12-phuong-trinh-bac-hai-viete", "14-tam-giac"),
+        "kien-thuc/14-tam-giac/index.md": ("14", "13-goc-va-duong-thang", "15-duong-dong-quy"),
+        "kien-thuc/15-duong-dong-quy/index.md": ("15", "14-tam-giac", "16-tu-giac"),
+        "kien-thuc/16-tu-giac/index.md": ("16", "15-duong-dong-quy", "17-thales-dong-dang"),
+        "kien-thuc/17-thales-dong-dang/index.md": ("17", "16-tu-giac", "18-he-thuc-luong"),
+        "kien-thuc/18-he-thuc-luong/index.md": ("18", "17-thales-dong-dang", "19-duong-tron"),
+        "kien-thuc/20-hinh-hoc-tong-hop/index.md": ("20", "19-duong-tron", "21-thong-ke"),
+        "kien-thuc/21-thong-ke/index.md": ("21", "20-hinh-hoc-tong-hop", "22-dai-luong-dac-trung"),
+        "kien-thuc/22-dai-luong-dac-trung/index.md": ("22", "21-thong-ke", "23-xac-suat"),
+        "kien-thuc/23-xac-suat/index.md": ("23", "22-dai-luong-dac-trung", "24-bai-toan-thuc-te"),
+        "kien-thuc/24-bai-toan-thuc-te/index.md": ("24", "23-xac-suat", "25-tong-hop-on-thi-10"),
+        "kien-thuc/25-tong-hop-on-thi-10/index.md": ("25", "24-bai-toan-thuc-te", ""),
     }
     # Same approved four-button navigation for all three learner pages.
     # Retain the original Practice/Readiness body, engine marker and legacy IDs.
@@ -427,33 +448,50 @@ def on_page_markdown(markdown, page, config, files):
             if count != 1:
                 raise RuntimeError("THCS CĐ Golden page title boundary: " + src_path)
             return view
-    # Canonical sources upgraded after the two approved pilots. At this
-    # stage only Knowledge is enabled; Practice and END keep their old routes.
-    expanded_knowledge = {
-        "kien-thuc/01-ban-do-chuong-trinh/index.md": ("01", "", "02-so-va-phep-tinh"),
-        "kien-thuc/02-so-va-phep-tinh/index.md": ("02", "01-ban-do-chuong-trinh", "03-ti-le-ti-le-thuc"),
-        "kien-thuc/03-ti-le-ti-le-thuc/index.md": ("03", "02-so-va-phep-tinh", "04-bieu-thuc-dai-so"),
-        "kien-thuc/04-bieu-thuc-dai-so/index.md": ("04", "03-ti-le-ti-le-thuc", "05-7-hang-dang-thuc"),
-        "kien-thuc/05-7-hang-dang-thuc/index.md": ("05", "04-bieu-thuc-dai-so", "06-phan-tich-da-thuc"),
-        "kien-thuc/06-phan-tich-da-thuc/index.md": ("06", "05-7-hang-dang-thuc", "07-phan-thuc-dai-so"),
-        "kien-thuc/07-phan-thuc-dai-so/index.md": ("07", "06-phan-tich-da-thuc", "08-phuong-trinh-bat-phuong-trinh"),
-        "kien-thuc/08-phuong-trinh-bat-phuong-trinh/index.md": ("08", "07-phan-thuc-dai-so", "09-he-phuong-trinh"),
-        "kien-thuc/09-he-phuong-trinh/index.md": ("09", "08-phuong-trinh-bat-phuong-trinh", "10-ham-so-do-thi"),
-        "kien-thuc/11-can-thuc/index.md": ("11", "10-ham-so-do-thi", "12-phuong-trinh-bac-hai-viete"),
-        "kien-thuc/12-phuong-trinh-bac-hai-viete/index.md": ("12", "11-can-thuc", "13-goc-va-duong-thang"),
-        "kien-thuc/13-goc-va-duong-thang/index.md": ("13", "12-phuong-trinh-bac-hai-viete", "14-tam-giac"),
-        "kien-thuc/14-tam-giac/index.md": ("14", "13-goc-va-duong-thang", "15-duong-dong-quy"),
-        "kien-thuc/15-duong-dong-quy/index.md": ("15", "14-tam-giac", "16-tu-giac"),
-        "kien-thuc/16-tu-giac/index.md": ("16", "15-duong-dong-quy", "17-thales-dong-dang"),
-        "kien-thuc/17-thales-dong-dang/index.md": ("17", "16-tu-giac", "18-he-thuc-luong"),
-        "kien-thuc/18-he-thuc-luong/index.md": ("18", "17-thales-dong-dang", "19-duong-tron"),
-        "kien-thuc/20-hinh-hoc-tong-hop/index.md": ("20", "19-duong-tron", "21-thong-ke"),
-        "kien-thuc/21-thong-ke/index.md": ("21", "20-hinh-hoc-tong-hop", "22-dai-luong-dac-trung"),
-        "kien-thuc/22-dai-luong-dac-trung/index.md": ("22", "21-thong-ke", "23-xac-suat"),
-        "kien-thuc/23-xac-suat/index.md": ("23", "22-dai-luong-dac-trung", "24-bai-toan-thuc-te"),
-        "kien-thuc/24-bai-toan-thuc-te/index.md": ("24", "23-xac-suat", "25-tong-hop-on-thi-10"),
-        "kien-thuc/25-tong-hop-on-thi-10/index.md": ("25", "24-bai-toan-thuc-te", ""),
-    }
+        profile = expanded_knowledge.get(route[1] + "/index.md")
+        if profile:
+            topic, previous, following = profile
+            part = route[2]
+            if part == "bai-tap":
+                if topic == "01":
+                    markdown = _roadmap_topic_intro().replace(
+                        "Core → Luyện tập tương tác → Tự kiểm tra",
+                        "Kiến thức → Luyện tập → Tự kiểm tra")
+                else:
+                    markdown = (_interactive_only_pilot(markdown, src_path)
+                                if src_path in _PILOT_PRACTICE else _interactive_only_next_pilot(src_path))
+                    markdown, banner_count = re.subn(
+                        r'(?s)<section class="practice-ui-v2-banner"[^>]*>.*?</section>', '', markdown)
+                    if banner_count != 1 or markdown.count('<div data-practice-bank-v2=') != 1:
+                        raise RuntimeError("THCS CĐ Golden practice boundary: " + src_path)
+                    # Keep the existing bank/anchor and the special paper/Bridge
+                    # links. The shared engine hub is enabled only after the
+                    # reviewed level/group placements are ready.
+                    if topic == "22":
+                        markdown = markdown.replace(
+                            '<div data-practice-bank-v2=',
+                            'Đây là phần cầu nối tự chọn chuẩn bị Toán 10, không tính vào Core Readiness THCS.\n\n<div data-practice-bank-v2=', 1)
+            # END retains source scope and original paper/assessment content.
+            # Only actual Readiness engines receive the Golden pager. Paper
+            # special cases remain paper; their answer boundary is handled
+            # in the existing Tự kiểm tra task, not by a fake scorer.
+            links = (f'<a href="../../{previous}/">← Chuyên đề trước</a>' if previous else '')
+            links += (f'<a href="../../{following}/">Chuyên đề sau →</a>' if following else '')
+            links += '<a href="../">Kiến thức</a>'
+            links += ('<a href="../tu-kiem-tra/">Tự kiểm tra</a>' if part == "bai-tap"
+                      else '<a href="../bai-tap/">Luyện tập</a>')
+            nav = (f'<div class="topic01-release-nav" data-thcs-cd-golden-page="{topic}:{part}">'
+                   '<nav class="thpt-sgk-lesson-nav" aria-label="Điều hướng chuyên đề">'
+                   + links + '</nav></div>')
+            view, count = re.subn(r"(?m)^# [^\n]+$", lambda m: m[0] + "\n\n" + nav,
+                                  markdown, count=1)
+            if count != 1:
+                raise RuntimeError("THCS CĐ Golden page title boundary: " + src_path)
+            return view
+    if src_path == "kien-thuc/01-ban-do-chuong-trinh/bai-tap.md":
+        return _roadmap_topic_intro()
+    if src_path in _PILOT_PRACTICE:
+        return _interactive_only_pilot(markdown, src_path)
     def project_knowledge_without_draft_reference(markdown):
         # Owner 11/12: retain both reference sections verbatim in the
         # canonical draft, but do not publish them in the Golden learner view.

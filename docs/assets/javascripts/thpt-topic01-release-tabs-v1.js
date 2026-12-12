@@ -381,8 +381,9 @@ const bankChoiceLayout=group=>{
  document.fonts?.ready.then(schedule);
  schedule();
 };
-// Expose only the existing presentation policy to the exact lower Topic END pilot.
-if(/\/kien-thuc\/(10-ham-so-do-thi|19-duong-tron)\/tu-kiem-tra\/(?:index\.html)?$/.test(location.pathname)&&document.querySelector('[data-thcs-cd-golden-page$=":tu-kiem-tra"]')){
+// Expose the existing layout only on the canonical lower Topic END engines.
+const lowerTopicEndRoute=location.pathname.match(/\/kien-thuc\/(02-so-va-phep-tinh|03-ti-le-ti-le-thuc|04-bieu-thuc-dai-so|05-7-hang-dang-thuc|06-phan-tich-da-thuc|07-phan-thuc-dai-so|08-phuong-trinh-bat-phuong-trinh|09-he-phuong-trinh|10-ham-so-do-thi|11-can-thuc|12-phuong-trinh-bac-hai-viete|13-goc-va-duong-thang|14-tam-giac|15-duong-dong-quy|16-tu-giac|17-thales-dong-dang|18-he-thuc-luong|19-duong-tron|20-hinh-hoc-tong-hop|21-thong-ke|23-xac-suat)\/tu-kiem-tra\/(?:index\.html)?$/);
+if(lowerTopicEndRoute&&document.querySelector(`[data-thcs-cd-golden-page="${lowerTopicEndRoute[1].slice(0,2)}:tu-kiem-tra"]`)&&document.querySelector("[data-readiness-check-v1]")){
  window.SLMTopicPilotAnswerLayout=bankChoiceLayout;
 }
 const bankChoices=(root,item,selected,onChange,disabled=false,sgkEnd=false)=>{

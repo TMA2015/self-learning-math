@@ -111,7 +111,8 @@
   class ReadinessAssessment {
     constructor(root, data) {
       this.root = root;
-      this.golden=Boolean(root.closest("article")?.querySelector('[data-thcs-cd-golden-page$=":tu-kiem-tra"]'))&&/\/kien-thuc\/(10-ham-so-do-thi|19-duong-tron)\/tu-kiem-tra\/(?:index\.html)?$/.test(location.pathname);
+      const topicRoute=location.pathname.match(/\/kien-thuc\/(02-so-va-phep-tinh|03-ti-le-ti-le-thuc|04-bieu-thuc-dai-so|05-7-hang-dang-thuc|06-phan-tich-da-thuc|07-phan-thuc-dai-so|08-phuong-trinh-bat-phuong-trinh|09-he-phuong-trinh|10-ham-so-do-thi|11-can-thuc|12-phuong-trinh-bac-hai-viete|13-goc-va-duong-thang|14-tam-giac|15-duong-dong-quy|16-tu-giac|17-thales-dong-dang|18-he-thuc-luong|19-duong-tron|20-hinh-hoc-tong-hop|21-thong-ke|23-xac-suat)\/tu-kiem-tra\/(?:index\.html)?$/);
+      this.golden=Boolean(topicRoute&&root.closest("article")?.querySelector(`[data-thcs-cd-golden-page="${topicRoute[1].slice(0,2)}:tu-kiem-tra"]`));
       this.data = data;
       this.items = data.items;
       this.answers = new Map();

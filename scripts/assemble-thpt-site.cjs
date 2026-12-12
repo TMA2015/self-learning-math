@@ -79,12 +79,18 @@ applyR3(path.join(main,"luyen-tap"),true,p=>/^luyen-tap\/(?:index\.html|tu-luan\
 applyR3(path.join(main,"huong-dan"),true);
 applyR3(path.join(main,"ai"),true);
 applyR3(path.join(main,"roadmap"),true,p=>p==="roadmap/index.html");
- // The Owner-approved Topic pilot must receive the actual R3 shell, not
- // just legacy practice styling plus a pager class. Leave Knowledge and
- // every other Topic route untouched.
+ // The same native R3 shell on the 25 canonical Topic Practice and END
+ // pages; never apply it to retired previews, Core routes or exam subpages.
  if(process.env.SLM_THCS_CD_GOLDEN_PILOT==="1"){
-  const pilot=/^kien-thuc\/(?:10-ham-so-do-thi|19-duong-tron)\/(?:bai-tap|tu-kiem-tra)\/index\.html$/;
-  applyR3(path.join(main,"kien-thuc"),true,p=>pilot.test(p));
+  const expected=new Set(["01-ban-do-chuong-trinh","02-so-va-phep-tinh","03-ti-le-ti-le-thuc","04-bieu-thuc-dai-so","05-7-hang-dang-thuc","06-phan-tich-da-thuc","07-phan-thuc-dai-so","08-phuong-trinh-bat-phuong-trinh","09-he-phuong-trinh","10-ham-so-do-thi","11-can-thuc","12-phuong-trinh-bac-hai-viete","13-goc-va-duong-thang","14-tam-giac","15-duong-dong-quy","16-tu-giac","17-thales-dong-dang","18-he-thuc-luong","19-duong-tron","20-hinh-hoc-tong-hop","21-thong-ke","22-dai-luong-dac-trung","23-xac-suat","24-bai-toan-thuc-te","25-tong-hop-on-thi-10"]);
+  const seen=new Set();
+  applyR3(path.join(main,"kien-thuc"),true,p=>{
+   const match=p.match(/^kien-thuc\/([^/]+)\/(bai-tap|tu-kiem-tra)\/index\.html$/);
+   if(!match||!expected.has(match[1]))return false;
+   assert(file(p).includes('data-thcs-cd-golden-page="'+match[1].slice(0,2)+':'+match[2]+'"'),"Missing Golden Topic route marker "+p);
+   seen.add(p);return true;
+  });
+  assert.equal(seen.size,50,"Golden Topic Practice/END coverage");
  }
 
 console.log("R3 native THCS presentation: "+r3LowerPages+" pages");
