@@ -134,24 +134,41 @@ jobs:
           import json, os
           from urllib.parse import urljoin
           anchors=[];pending=0;targets={}
+          @r20.lru_cache(maxsize=None)
+          def bank_for(slug):
+              topic="CT"+slug[:2]
+              assert r20._slug(topic)==slug
+              # Resolve the very same manifest version as the canonical R20 hook.
+              manifest_path=pathlib.Path("docs/assets/data/practice",slug+"-"+r20.VERSIONS.get(topic,"v1")+".manifest.json")
+              manifest=json.loads(manifest_path.read_text())
+              assert manifest["schema"]=="practice-bank-manifest-v1" and manifest["topic"]["id"]==slug
+              items=[q for src in manifest["sources"] for q in json.loads((manifest_path.parent/src).read_text())["questions"]]
+              assert len(items)==manifest["question_count"] and len({q["id"] for q in items})==len(items),slug
+              assert manifest["skill_labels"]==r20._skill_labels(topic),slug
+              print("R20 canonical bank",slug,manifest_path.name,len(items))
+              return items
+          def collect(home,rendered):
+              homeurl="/kien-thuc/"+r20._slug(home)+"/"
+              for href in re.findall(r'href="([^"]+)"',unescape(rendered)):
+                  full=urljoin(homeurl,href)
+                  parsed=urlsplit(full);params=parse_qs(parsed.query)
+                  if "focus" in params:
+                      skill=params["focus"][0];slug=parsed.path.split("/")[2]
+                      assert skill in r20._skill_labels("CT"+slug[:2]),full
+                      items=bank_for(slug)
+                      pool=[q["id"] for q in items if not q.get("response_type") and skill in (q.get("tags",{}).get("skill",[]) if isinstance(q.get("tags",{}).get("skill"),list) else [q.get("tags",{}).get("skill")])]
+                      targets[full]={"kind":"practice","skill":skill,"pool":pool,"slug":slug}
+                  elif "pilotItem" in params or parsed.fragment:
+                      itemid=params["pilotItem"][0] if "pilotItem" in params else parsed.fragment.upper()
+                      item=r20._written_bank()[itemid]
+                      assert item["academic_review"]["status"]=="APPROVED" and params.get("topic")==[item["topic_id"]],full
+                      assert (item["exercise_kind"]=="anchor" and parsed.path.endswith("/bai-mau-tieu-bieu/") and params.get("pilotItem")==[itemid]) or (item["exercise_kind"]=="standard" and parsed.path.endswith("/tu-luan/") and parsed.fragment==itemid.lower()),full
+                      targets[full]={"kind":item["exercise_kind"],"id":itemid}
+                  else: raise ValueError("Unclassified R20 target "+full)
           for home,(_,rows) in r20.PLANS.items():
               for row in rows:
                   rendered=unescape(r20._render_actions(row,home))
-                  homeurl="/kien-thuc/"+r20._slug(home)+"/"
-                  for href in re.findall(r'href="([^"]+)"',rendered):
-                      full=urljoin(homeurl,href)
-                      parsed=urlsplit(full);params=parse_qs(parsed.query)
-                      if "focus" in params:
-                          skill=params["focus"][0];slug=parsed.path.split("/")[2]
-                          manifest=json.loads(pathlib.Path("docs/assets/data/practice",slug+"-v1.manifest.json").read_text())
-                          items=[q for src in manifest["sources"] for q in json.loads(pathlib.Path("docs/assets/data/practice",src).read_text())["questions"]]
-                          pool=[q["id"] for q in items if not q.get("response_type") and skill in (q.get("tags",{}).get("skill",[]) if isinstance(q.get("tags",{}).get("skill"),list) else [q.get("tags",{}).get("skill")])]
-                          targets[full]={"kind":"practice","skill":skill,"pool":pool,"slug":slug}
-                      elif "pilotItem" in params or parsed.fragment:
-                          itemid=params["pilotItem"][0] if "pilotItem" in params else parsed.fragment.upper()
-                          item=r20._written_bank()[itemid]
-                          targets[full]={"kind":item["exercise_kind"],"id":itemid}
-                      else: raise ValueError("Unclassified R20 target "+full)
+                  collect(home,rendered)
                   if row==("-",):
                       assert "Chưa có bài đúng dạng" in rendered
                       pending+=1
@@ -166,6 +183,10 @@ jobs:
                               assert any(h.path.endswith("/tu-luan/") and h.fragment==token.lower() for h in hrefs),token
           assert len(anchors)==9 and len(set(anchors))==8 and pending==11,(anchors,pending)
           print("R20 EXACT ROLE/LINK CONTRACT PASS",len(anchors),pending)
+          cd10=pathlib.Path("docs/kien-thuc/10-ham-so-do-thi/index.md").read_text().split("\n## 6. Dạng bài thi vào lớp 10",1)[1]
+          assert cd10.count('<tr><th scope="row">')==10 and cd10.count('class="math-topic-exam-pending"')==4
+          collect("CT10",cd10)
+          print("CD10 canonical table PASS 10 rows / 4 pending")
           pathlib.Path(os.environ["RUNNER_TEMP"],"r20-targets.json").write_text(json.dumps(targets))
           print("R20 unique destinations",len(targets),"empty MCQ pools",[u for u,t in targets.items() if t["kind"]=="practice" and not t["pool"]])
           PY
@@ -246,8 +267,9 @@ jobs:
            }
            console.log("24 unchanged topic Knowledge routes: retain prior evidence from 48832472899 and preceding exact runs");
            if(engine==="chromium"&&width===1440){
-            const targets=JSON.parse(fs.readFileSync(process.env.RUNNER_TEMP+"/r20-targets.json","utf8")),seenTopics=new Set(),missing=[];
+            const targets=JSON.parse(fs.readFileSync(process.env.RUNNER_TEMP+"/r20-targets.json","utf8")),seenTopics=new Set(),missing=[],failures=[];
             for(const [url,t] of Object.entries(targets)){
+             try{
              const absolute=new URL(url,base);assert((await ctx.request.get(absolute.href)).ok(),url+" target route");
              if(t.kind==="practice"){
               if(!t.pool.length){missing.push(url);continue;}
@@ -255,28 +277,30 @@ jobs:
               seenTopics.add(t.slug);
               await page.goto(absolute.href,{waitUntil:"load"});
               const engineRoot=page.locator("[data-practice-bank-v2][data-session-question-ids]");
-              await engineRoot.waitFor({state:"attached"});
+              await engineRoot.waitFor({state:"attached",timeout:15000});
               const ids=(await engineRoot.getAttribute("data-session-question-ids")).split(",").filter(Boolean);
               assert(ids.length&&ids.every(id=>t.pool.includes(id)),url+" exact skill focus");
               console.log("R20 ACTUAL FOCUS PASS",t.slug,t.skill,ids.length);
              }else{
               await page.goto(absolute.href,{waitUntil:"load"});
               const dialog=page.locator('dialog[open][data-slm-lower-item-modal="'+t.id+'"]');
-              await dialog.waitFor({state:"visible"});
-              await dialog.locator('[data-thpt-canonical-item="'+t.id+'"]').waitFor({state:"visible"});
+              await dialog.waitFor({state:"visible",timeout:15000});
+              await dialog.locator('[data-thpt-canonical-item="'+t.id+'"]').waitFor({state:"visible",timeout:15000});
               assert.equal(await dialog.getAttribute("aria-label"),t.kind==="anchor"?"Bài mẫu tiêu biểu":"Bài tự luận",url);
               await dialog.getByRole("button",{name:"Đóng bài",exact:true}).click();
               await dialog.waitFor({state:"hidden"});
               console.log("R20 ACTUAL WRITTEN PASS",t.id,t.kind);
              }
+             }catch(e){failures.push({url,error:String(e)});console.error("R20 TARGET FAIL",url,String(e));}
             }
-            console.log("R20 LINK TARGET REPORT",Object.keys(targets).length,seenTopics.size,JSON.stringify(missing));
+            console.log("R20 LINK TARGET REPORT",Object.keys(targets).length,seenTopics.size,JSON.stringify(missing),JSON.stringify(failures));
+            assert.deepEqual(failures,[],"R20 incorrect actual destinations");
             assert.deepEqual(missing,[],"R20 links without actual matching MCQ");
            }
            assert.deepEqual(errors,[]);
            }finally{await ctx.close();await browser.close()}
           }
-          (async()=>{for(const engine of ["chromium","webkit"])for(const width of [1440,390])await check(engine,width)})().catch(e=>{console.error(e);process.exitCode=1});
+          (async()=>{for(const [engine,width] of [["chromium",390],["webkit",1440],["webkit",390],["chromium",1440]])await check(engine,width)})().catch(e=>{console.error(e);process.exitCode=1});
           NODE
       - uses: actions/upload-artifact@v4
         if: always()
