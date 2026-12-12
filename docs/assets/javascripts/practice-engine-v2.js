@@ -508,7 +508,14 @@
         g.button=button;button.onclick=()=>this.openTopicGroup(g);
       });
     }
+    topicLevelAvailable(level){
+      if(level==="mixed")return true;
+      const pool=this.levels?.[level];if(!Array.isArray(pool)||!pool.length)return false;
+      const ids=new Set(pool.map(q=>q.id));
+      return this.topicGroup.pool.some(q=>ids.has(q.id));
+    }
     setTopicPool(level){
+      if(!this.topicLevelAvailable(level))throw Error("THCS_CD_LEVEL_UNAVAILABLE "+level);
       const base=this.topicGroup.pool,allowed=level==="mixed"?null:new Set(this.levels[level].map(q=>q.id));
       this.questions=allowed?base.filter(q=>allowed.has(q.id)):base;
       this.bankSkills=[...new Set(this.questions.flatMap(questionSkills))];
@@ -582,10 +589,10 @@
           select.setAttribute("aria-label","Mức độ");
           select.dataset.thcsCdLevelSelect="1";
           for(const [key,title] of [["mixed","Hỗn hợp"],...Object.entries(TOPIC_PRACTICE_LEVELS).map(([k,v])=>[k,v.replace(/^\d\. /,"")])]){
-            const option=document.createElement("option");option.value=key;option.textContent=title;option.disabled=key!=="mixed"&&!this.levels[key].some(q=>this.topicGroup.pool.includes(q));select.append(option);
+            const option=document.createElement("option");option.value=key;option.textContent=title;option.toggleAttribute("disabled",!this.topicLevelAvailable(key));select.append(option);
           }
           select.value=this.pendingLevel;
-          select.addEventListener("change",()=>{this.pendingLevel=select.value});
+          select.addEventListener("change",()=>{if(this.topicLevelAvailable(select.value))this.pendingLevel=select.value;else select.value=this.pendingLevel;});
           const label=document.createElement("label");label.textContent="Mức độ ";label.append(select);
           this.toolbarActionsEl.append(label);
         }
