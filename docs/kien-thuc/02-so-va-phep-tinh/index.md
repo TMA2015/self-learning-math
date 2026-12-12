@@ -276,11 +276,17 @@ Hai bài toán về phân số cần phân biệt: muốn tìm \(\frac mn\) củ
 <span id="dang-7-phan-tram"></span>
 <span id="loi-7-nham-phan-tram-voi-iem-phan-tram"></span>
 
-Số thập phân hữu hạn biểu diễn một phân số có mẫu là lũy thừa của 10. Ví dụ, \(0{,}25=\frac{25}{100}=\frac14\).
+Phân số thập phân có tử nguyên và mẫu là \(10,100,1000,\ldots\). Viết phân số thập phân thành số thập phân bằng cách đặt dấu phẩy để có đúng số chữ số sau dấu phẩy tương ứng với mẫu; ngược lại, bỏ dấu phẩy rồi dùng mẫu tương ứng. Ví dụ \(0{,}25=\frac{25}{100}=\frac14\), \(\frac{-7}{1000}=-0{,}007\).
+
+Trong số \(-12{,}305\), bên trái dấu phẩy là phần số nguyên viết \(-12\), bên phải là phần thập phân gồm 3 phần mười, 0 phần trăm, 5 phần nghìn. Số đối là \(12{,}305\). Thêm chữ số 0 ở tận cùng phần thập phân không đổi giá trị: \(2{,}7=2{,}70\).
+
+Khi so sánh hai số thập phân dương, so sánh phần nguyên rồi lần lượt từng hàng thập phân. Số âm nhỏ hơn 0 và mọi số dương. Với hai số âm, số có độ lớn lớn hơn lại nhỏ hơn: \(-2{,}7<-2{,}09\) vì \(2{,}70>2{,}09\).
 
 Khi cộng hoặc trừ số thập phân, đặt dấu phẩy thẳng cột. Khi nhân, tính như số tự nhiên rồi đặt dấu phẩy theo tổng số chữ số ở phần thập phân. Khi chia cho số thập phân khác 0, dịch dấu phẩy của cả số bị chia và số chia cùng số chữ số để số chia trở thành số nguyên; xử lí dấu âm theo quy tắc số nguyên.
 
-Ví dụ: \(3{,}70-1{,}85=1{,}85\); \(1{,}2\cdot0{,}5=0{,}6\); \(4{,}2:0{,}6=42:6=7\).
+Ví dụ: \(3{,}70-1{,}85=1{,}85\); \(1{,}2\cdot0{,}5=0{,}6\); \(4{,}2:0{,}6=42:6=7\). Với số âm, chẳng hạn \((-4{,}8)+2{,}35=-2{,}45\), \((-0{,}24):(-0{,}06)=4\). Nhân với \(0{,}1;0{,}01;0{,}001\) dịch dấu phẩy sang trái tương ứng 1, 2, 3 hàng; chia cho các số đó dịch sang phải. Ví dụ \((-3{,}25):0{,}01=-325\).
+
+Tính giao hoán, kết hợp, phân phối và quy tắc dấu ngoặc cũng áp dụng cho số thập phân. Ví dụ \(2{,}4\cdot1{,}7+2{,}4\cdot0{,}3=2{,}4\cdot2=4{,}8\). Khi thay số vào biểu thức, đặt số âm trong ngoặc, chẳng hạn với \(x=-1{,}5\), \(2x+0{,}4=2\cdot(-1{,}5)+0{,}4=-2{,}6\).
 
 > **CÔNG THỨC — Tính phần trăm**
 >
@@ -334,9 +340,11 @@ Ví dụ: \(\sqrt{25}=5\), \(\sqrt{49}=7\). Không viết \(\sqrt{25}=\pm5\); ph
 <span id="lam-tron-va-gia-tri-gan-ung"></span>
 <span id="dang-10-uoc-luong-va-kiem-tra-ket-qua"></span>
 
-Khi làm tròn đến một hàng đã cho, xét chữ số ngay bên phải hàng đó. Với số không âm, nếu chữ số ấy nhỏ hơn 5 thì giữ nguyên; nếu từ 5 trở lên thì tăng chữ số hàng làm tròn thêm 1 (thực hiện nhớ sang hàng trước khi cần). Với số âm, làm tròn giá trị tuyệt đối rồi đặt lại dấu âm.
+Khi làm tròn đến một hàng đã cho, xét chữ số ngay bên phải hàng đó. Với số không âm, nếu chữ số ấy nhỏ hơn 5 thì giữ nguyên; nếu từ 5 trở lên thì tăng chữ số hàng làm tròn thêm 1 (thực hiện nhớ sang hàng trước khi cần). Với số âm, làm tròn giá trị tuyệt đối rồi đặt lại dấu âm. Bỏ các chữ số sau hàng làm tròn ở phần thập phân, thay bằng 0 ở phần nguyên. Ví dụ \(12\,648\approx12\,600\) đến hàng trăm, \(-6{,}85\approx-6{,}9\) đến hàng phần mười. Giữ số 0 cuối nếu cần thể hiện độ chính xác: \(24{,}037\approx24{,}0\) đến hàng phần mười. Luôn làm tròn từ số ban đầu, không làm tròn nhiều lần: \(4{,}549\approx4{,}5\) đến hàng phần mười.
 
 Ví dụ: \(3{,}146\approx3{,}15\) khi làm tròn đến hàng phần trăm; \(7{,}84\approx7{,}8\) khi làm tròn đến hàng phần mười. Ước lượng \(49{,}8\cdot2{,}01\approx50\cdot2=100\) giúp phát hiện kết quả vô lí. Không nên làm tròn quá sớm trong bài nhiều bước.
+
+Khi ước lượng để quyết định có đủ tiền hoặc có vượt giới hạn không, cần chọn cận phù hợp. Ví dụ có 100 000 đồng, mua 6 món giá 15 600 đồng/món: mỗi món dưới 16 000 đồng nên tổng dưới 96 000 đồng, chắc chắn đủ. Ngược lại xe và hàng nặng 12,48 tấn, giới hạn cầu là 12 tấn: tuy làm tròn đến hàng đơn vị được 12, vẫn không được kết luận xe đủ điều kiện; số chính xác vượt 0,48 tấn, tức 480 kg.
 
 <div data-thcs-cd-application="NUM02MICRO_023">Vận dụng chưa tải.</div>
 
