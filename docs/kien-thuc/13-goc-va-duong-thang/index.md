@@ -12,14 +12,20 @@
 >
 > Qua hai điểm phân biệt có đúng một đường thẳng.
 
-Viết \(A\in d\) khi A thuộc đường thẳng d, \(B\notin d\) khi B không thuộc d. Ba điểm cùng thuộc một đường thẳng gọi là thẳng hàng. Hai đường thẳng phân biệt trong mặt phẳng hoặc cắt nhau tại đúng một điểm, hoặc song song; hai đường trùng nhau có mọi điểm chung.
+Viết \(A\in d\) khi A thuộc đường thẳng d, \(B\notin d\) khi B không thuộc d. Ba điểm cùng thuộc một đường thẳng gọi là thẳng hàng. Hai đường thẳng phân biệt trong mặt phẳng hoặc cắt nhau tại đúng một điểm, hoặc song song; hai đường trùng nhau có mọi điểm chung. Kí hiệu \(a\parallel b\) chỉ hai đường thẳng song song; chúng không có điểm chung. Điểm thường đặt tên bằng chữ in hoa; đường thẳng có thể gọi bằng một chữ thường, hai chữ thường hoặc hai điểm phân biệt thuộc đường đó. Đường AB và BA là cùng một đường.
+
+**Ví dụ – Đếm đường thẳng.** Cho bốn điểm A, B, C, D không có ba điểm nào thẳng hàng. Liệt kê theo cặp không lặp: AB, AC, AD, BC, BD, CD. Có 6 đường thẳng phân biệt và 6 đoạn thẳng có hai đầu trong bốn điểm đã cho. Nếu A, B, C thẳng hàng thì ba tên AB, AC, BC chỉ cùng một đường; cần loại các tên trùng khi đếm đường thẳng, nhưng ba đoạn AB, AC, BC vẫn khác nhau.
+
+**Ví dụ – Tìm điểm thẳng hàng.** Muốn tìm C thuộc d sao cho A, B, C thẳng hàng (A, B phân biệt, không thuộc d), vẽ đường AB. Nếu AB cắt d, C là giao điểm duy nhất; nếu AB song song d thì không có điểm C. Căng dây qua hai cọc phân biệt để vạch một đường thẳng cũng dựa vào tính duy nhất của đường thẳng qua hai điểm.
 
 <div data-thcs-cd-application="GEO13MICRO_001">Vận dụng chưa tải.</div>
 
 ### 1.2. Tia và điểm nằm giữa
 <span id="tia"></span>
 
-Tia OA có gốc O, đi qua A khác O và kéo dài vô hạn về phía A. Hai tia chung gốc, cùng hướng là hai tia trùng nhau; chung gốc và ngược hướng trên cùng đường thẳng là hai tia đối nhau. Trong ba điểm phân biệt thẳng hàng có đúng một điểm nằm giữa hai điểm còn lại. Nếu O nằm giữa A và B thì OA, OB đối nhau.
+Tia OA có gốc O, đi qua A khác O và kéo dài vô hạn về phía A. Hai tia chung gốc, cùng hướng là hai tia trùng nhau; chung gốc và ngược hướng trên cùng đường thẳng là hai tia đối nhau. Trong ba điểm phân biệt thẳng hàng có đúng một điểm nằm giữa hai điểm còn lại. Nếu O nằm giữa A và B thì OA, OB đối nhau; A và B khác phía đối với O. O và A cùng phía đối với B; O và B cùng phía đối với A.
+
+**Ví dụ – Đọc và đếm tia.** Ba điểm A, B, C thẳng hàng theo thứ tự A–B–C. Tia AB trùng tia AC; tia CA trùng tia CB; tia BA đối tia BC. Tia AC và CA không đối nhau vì khác gốc. Trên đường thẳng xy chứa ba điểm này, mỗi điểm là gốc của hai tia theo hai hướng, nên có 6 tia nếu xét cả hai hướng của từng gốc. Khi đề chỉ yêu cầu tia đi qua một điểm khác trong ba điểm đã cho, có 4 tia phân biệt: AB, BA, BC, CA.
 
 <div data-thcs-cd-application="GEO13MICRO_017">Vận dụng chưa tải.</div>
 
@@ -31,13 +37,19 @@ Tia OA có gốc O, đi qua A khác O và kéo dài vô hạn về phía A. Hai 
 >
 > Nếu M nằm giữa A và B thì \(AM+MB=AB\). Ngược lại, nếu M khác A, B và đẳng thức đúng thì M nằm giữa A và B.
 
-Đoạn AB gồm hai đầu mút và các điểm nằm giữa chúng; độ dài AB là khoảng cách giữa hai đầu mút. Nếu A, B khác O và cùng thuộc tia Ox, \(OA=3\) cm, \(OB=7\) cm thì \(AB=4\) cm. Nếu chúng nằm trên hai tia đối nhau thì \(AB=10\) cm.
+Đoạn AB gồm hai đầu mút và các điểm nằm giữa chúng; độ dài AB là khoảng cách giữa hai đầu mút. Hai đầu mút phân biệt thì độ dài dương; hai điểm trùng nhau có khoảng cách 0. Đoạn AB cũng gọi là BA. Đo bằng thước chia vạch: nếu hai đầu ở vạch 2 cm và 9,5 cm thì độ dài là \(9{,}5-2=7{,}5\) cm, không đọc riêng số 9,5. Đo vật dài hơn thước bằng cách chia thành các đoạn liên tiếp rồi cộng độ dài; đổi về cùng đơn vị trước khi tính.
+
+**Ví dụ – Nối các điểm.** Có 5 đảo, mỗi cầu nối đúng hai đảo, đã có một cầu nối A và B. Muốn từ mỗi đảo đi được tới mọi đảo khác (có thể qua nhiều cầu), nối thêm C với B, D với C, E với D. Cần ít nhất 3 cầu nữa: ban đầu có 4 nhóm đảo chưa nối với nhau; mỗi cầu mới nối được nhiều nhất hai nhóm thành một, nên phải giảm từ 4 nhóm xuống 1 nhóm. Nếu A, B khác O và cùng thuộc tia Ox, \(OA=3\) cm, \(OB=7\) cm thì \(AB=4\) cm. Nếu chúng nằm trên hai tia đối nhau thì \(AB=10\) cm.
 
 > **ĐỊNH NGHĨA — Trung điểm**
 >
 > M là trung điểm AB khi M nằm giữa A, B và \(MA=MB\); khi đó \(AM=MB=AB/2\).
 
-Nếu AB dài 10 cm, trung điểm cách mỗi đầu 5 cm. Chỉ có MA=MB chưa đủ: M còn phải thuộc đoạn AB.
+Nếu AB dài 10 cm, trung điểm cách mỗi đầu 5 cm. Chỉ có MA=MB chưa đủ: M còn phải thuộc đoạn AB. Mỗi đoạn thẳng có đúng một trung điểm.
+
+**Ví dụ – Trung điểm liên tiếp.** Cho AB dài 16 cm, M là trung điểm AB, N là trung điểm AM. Khi đó AM=MB=8 cm, AN=NM=4 cm, NB=12 cm. Ngược lại, nếu biết NM=4 cm thì AM=8 cm và AB=16 cm.
+
+**Vận dụng.** Điểm cao nhất của vòng quay ở độ cao 54 m, thấp nhất ở độ cao 6 m (cùng mốc mặt đất). Trục ở giữa hai mức, nên cao \(6+(54-6):2=30\) m; không lấy riêng nửa hiệu 24 m làm độ cao trục. Có thể xác định trung điểm thanh thẳng bằng dây: lấy đoạn dây dài bằng thanh, gấp cho hai đầu trùng nhau rồi áp nửa dây từ một đầu thanh.
 
 <div data-thcs-cd-application="GEO13MICRO_003">Vận dụng chưa tải.</div>
 
@@ -51,7 +63,13 @@ Nếu AB dài 10 cm, trung điểm cách mỗi đầu 5 cm. Chỉ có MA=MB chư
 >
 > Góc là hình gồm hai tia chung gốc. Gốc chung là đỉnh, hai tia là hai cạnh.
 
-Góc xOy có đỉnh O; nếu A thuộc Ox và B thuộc Oy, khác O, có thể gọi là góc AOB. Điểm trong góc không bẹt nằm giữa hai cạnh và không nằm trên cạnh. Đo góc bằng cách đặt tâm thước tại O, đặt một cạnh qua vạch 0, đọc cạnh còn lại theo đúng dãy số.
+Góc xOy có đỉnh O, hai cạnh Ox và Oy; cũng gọi là yOx. Nếu A thuộc Ox và B thuộc Oy, khác O, có thể gọi là góc AOB. Chữ chỉ đỉnh luôn nằm giữa; chỉ gọi góc O khi không gây nhầm với góc khác. Điểm trong góc không bẹt có hai cạnh phân biệt nằm giữa hai cạnh và không nằm trên cạnh, kể cả đỉnh không phải điểm trong.
+
+**Ví dụ – Đếm góc.** Bốn tia OA, OB, OC, OD phân biệt cùng gốc O cho 6 góc theo từng cặp cạnh: AOB, AOC, AOD, BOC, BOD, COD. Không đếm AOB thêm lần nữa dưới tên BOA.
+
+Đo góc bằng cách đặt tâm thước tại O, đặt một cạnh qua vạch 0, đọc cạnh còn lại theo đúng dãy số bắt đầu ở vạch 0 đó. Nếu tại cạnh thứ hai có hai số 40 và 140, chọn 40 khi dãy bắt đầu tại cạnh thứ nhất chỉ 40. Dùng ê ke để nhận biết góc vuông và so sánh sơ bộ với góc vuông trước khi đo. Hai góc có cùng số đo thì bằng nhau, không phụ thuộc đoạn vẽ của các tia dài hay ngắn.
+
+**Ví dụ – Mặt đồng hồ.** Đúng giờ, mỗi khoảng giữa hai vạch giờ ứng với \(360^\circ:12=30^\circ\). Lúc 2 giờ góc nhỏ giữa hai kim là \(60^\circ\) (nhọn), lúc 3 giờ là \(90^\circ\), lúc 5 giờ là \(150^\circ\) (tù), lúc 6 giờ là \(180^\circ\) (bẹt), lúc 12 giờ là \(0^\circ\) (góc không). Với thời điểm không đúng giờ, kim giờ đã dịch khỏi vạch giờ; không mặc định nó đứng nguyên tại vạch.
 
 | Góc | Số đo |
 | --- | --- |
@@ -209,6 +227,8 @@ Cho \(a\parallel b,\ c\perp a\). Chứng minh \(c\perp b\). Vẽ c cắt a tại
 [CĐ14 – Tam giác](../14-tam-giac/index.md) · [CĐ15 – Các đường đồng quy](../15-duong-dong-quy/index.md) · [CĐ16 – Tứ giác](../16-tu-giac/index.md).
 
 ## Các dạng bài cần nắm vững { #5-cac-dang-bai-can-nam-vung }
+
+Ở lớp 6, luyện trước các dạng tại mục 1–2.1: nhận biết và đếm điểm/đường/tia/đoạn/góc, tìm điểm nằm giữa, cộng trừ độ dài, trung điểm, đo và phân loại góc. Các dạng chứng minh, góc kề bù, phân giác và song song qua đường cắt bên dưới kết nối kiến thức lớp sau.
 
 **Infographic 3 – Dạng bài và chuỗi suy luận**
 
