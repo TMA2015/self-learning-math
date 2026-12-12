@@ -7,7 +7,8 @@
   .txt{font:16px system-ui,sans-serif;fill:#222}
   .small{font:14px system-ui,sans-serif;fill:#444}
 </style>
-<path class="g" d="M75 225 L75 55 L380 225 Z"/><path class="thin" d="M75 207 L93 207 L93 225"/>
-<path class="thin" d="M337 225 A43 43 0 0 0 346 199"/>
-<text class="txt" x="55" y="48">A</text><text class="txt" x="54" y="248">B</text><text class="txt" x="386" y="248">C</text>
-<text class="txt" x="330" y="205">B</text><text class="small" x="93" y="135">đối</text><text class="small" x="205" y="244">kề</text><text class="small" x="235" y="125">huyền</text></svg>
+<path class="g" d="M80 235 L80 25 L360 235 Z"/><path class="thin" d="M80 218 L97 218 L97 235"/>
+<path class="thin" d="M80 65 A40 40 0 0 0 112 49" stroke="#367aa8"/>
+<text class="txt" x="62" y="247">A</text><text class="txt" x="62" y="24">B</text><text class="txt" x="368" y="247">C</text>
+<text class="small" x="41" y="139">3k</text><text class="small" x="215" y="260">4k</text><text class="small" x="238" y="126">5k</text>
+</svg>
