@@ -81,16 +81,16 @@ jobs:
           python-version: '3.12'
       - name: Build exact product and exercise pilot in isolation
         env:
-          PRODUCT_SHA: 5e7d1220e1951d7d00102bd857e0e1173e06bf4d
+          PRODUCT_SHA: dd6b7f1b2ee9ad21aea134359044ccfb0bed3680
         run: |
           set -euo pipefail
           test "$GITHUB_EVENT_NAME" = push
           test "$(git diff --name-only HEAD^ HEAD)" = ".github/workflows/thpt-scoped-release-qa.yml"
           git checkout --detach "$PRODUCT_SHA"
           test "$(git rev-parse HEAD)" = "$PRODUCT_SHA"
-          test "$(git diff --name-only 8f9245d5b1e4da967db96ee16d91d98b3aa78211 HEAD)" = "$(printf '%s\n' docs/assets/diagrams/practice/15/CTR15V1_017.svg docs/assets/diagrams/practice/18/GEO18V1_007.svg docs/assets/diagrams/practice/18/GEO18V1_008.svg docs/assets/diagrams/practice/18/GEO18V1_037.svg docs/assets/diagrams/practice/18/GEO18V1_053.svg docs/assets/diagrams/practice/18/GEO18V1_067.svg docs/assets/diagrams/practice/18/GEO18V1_097.svg docs/assets/diagrams/practice/18/GEO18V1_098.svg docs/assets/statistics/21/21-bieu-do-cot-kep.svg docs/assets/statistics/21/21-bieu-do-doan-thang-xu-huong.svg docs/assets/statistics/21/21-bieu-do-quat-tron.svg docs/kien-thuc/19-duong-tron/index.md)"
-          git diff --quiet 8f9245d5b1e4da967db96ee16d91d98b3aa78211 HEAD -- docs/assets/data/ docs/assets/javascripts/ docs/kien-thuc/ prototypes/ ':!docs/kien-thuc/19-duong-tron/index.md'
-          for asset in docs/assets/diagrams/practice/15/CTR15V1_017.svg docs/assets/diagrams/practice/18/GEO18V1_007.svg docs/assets/diagrams/practice/18/GEO18V1_008.svg docs/assets/diagrams/practice/18/GEO18V1_037.svg docs/assets/diagrams/practice/18/GEO18V1_053.svg docs/assets/diagrams/practice/18/GEO18V1_067.svg docs/assets/diagrams/practice/18/GEO18V1_097.svg docs/assets/diagrams/practice/18/GEO18V1_098.svg docs/assets/statistics/21/21-bieu-do-cot-kep.svg docs/assets/statistics/21/21-bieu-do-doan-thang-xu-huong.svg docs/assets/statistics/21/21-bieu-do-quat-tron.svg; do
+          test "$(git diff --name-only 5e7d1220e1951d7d00102bd857e0e1173e06bf4d HEAD)" = "$(printf '%s\n' docs/assets/diagrams/practice/17/GEO17V1_001.svg docs/assets/diagrams/practice/17/GEO17V1_002.svg docs/assets/diagrams/practice/17/GEO17V1_004.svg docs/assets/diagrams/practice/17/GEO17V1_014.svg docs/assets/diagrams/practice/17/GEO17V1_029.svg docs/assets/diagrams/practice/17/GEO17V1_030.svg docs/assets/diagrams/practice/17/GEO17V1_032.svg docs/assets/diagrams/practice/17/GEO17V1_042.svg docs/assets/diagrams/practice/17/GEO17V1_057.svg docs/assets/diagrams/practice/17/GEO17V1_058.svg docs/assets/diagrams/practice/17/GEO17V1_060.svg docs/assets/diagrams/practice/17/GEO17V1_070.svg docs/assets/diagrams/practice/17/GEO17V1_085.svg docs/assets/diagrams/practice/17/GEO17V1_086.svg docs/assets/diagrams/practice/17/GEO17V1_088.svg docs/assets/diagrams/practice/17/GEO17V1_098.svg docs/assets/diagrams/practice/17/GEO17V1_113.svg docs/assets/diagrams/practice/17/GEO17V1_114.svg docs/assets/diagrams/practice/17/GEO17V1_116.svg docs/assets/diagrams/practice/19/GEO19V1_010.svg docs/assets/diagrams/practice/20/GEO20V1_009.svg docs/assets/diagrams/practice/20/GEO20V1_048.svg docs/assets/diagrams/practice/20/GEO20V1_087.svg docs/assets/infographics/01/01-overview-r2.svg docs/assets/infographics/02/02-04-truc-so-gia-tri-tuyet-do.svg docs/assets/infographics/03/03-04-ti-le-thuan-nghich.svg docs/assets/infographics/05/05-05-mo-hinh-dien-tich-binh-phuong-r2.svg docs/assets/infographics/06/06-02-so-do-chon-phuong-phap.svg docs/assets/infographics/07/07-02-dieu-kien-rut-gon.svg docs/assets/infographics/08/08-05-truc-so-bat-phuong-trinh.svg docs/assets/infographics/08/08-06-giao-tap-nghiem.svg docs/assets/infographics/09/09-02-the-va-cong-dai-so.svg docs/assets/infographics/09/09-04-y-nghia-hinh-hoc-he.svg docs/assets/infographics/10/10-03-ham-bac-nhat-duong-thang.svg docs/assets/infographics/10/10-06-he-so-a-b.svg docs/assets/infographics/10/10-08-parabol-y-ax2.svg docs/assets/infographics/11/11-02-can-bac-hai-dieu-kien.svg docs/assets/infographics/12/12-05-delta-va-giao-ox.svg docs/assets/infographics/19/19-03-tiep-tuyen.svg docs/assets/infographics/19/19-04-he-thuc-do-dai-loi-sai.svg docs/assets/infographics/20/20-02-chon-chien-luoc.svg docs/assets/infographics/21/21-02-tan-so-tan-suat.svg docs/assets/infographics/22/22-02-trung-binh-trung-vi-mot.svg docs/assets/infographics/23/23-02-khong-gian-mau-bien-co.svg docs/assets/infographics/24/24-02-chuyen-dong-nang-suat-phan-tram.svg docs/assets/infographics/24/24-03-chon-mo-hinh.svg docs/assets/infographics/25/25-02-giai-doan-ma-tran-uu-tien.svg docs/assets/infographics/25/25-03-luyen-de-so-loi.svg docs/assets/infographics/25/25-04-phong-thi-theo-doi-tien-bo.svg docs/assets/modeling/24/24-quang-duong-van-toc-thoi-gian.svg docs/assets/probability/23/23-khong-gian-mau-xuc-xac.svg docs/assets/probability/23/23-so-do-cay.svg docs/assets/probability/23/23-xac-suat-thuc-nghiem-on-dinh.svg docs/assets/review/25/25-ban-do-tong-hop.svg)"
+          git diff --quiet 5e7d1220e1951d7d00102bd857e0e1173e06bf4d HEAD -- docs/assets/data/ docs/assets/javascripts/ docs/kien-thuc/ prototypes/
+          for asset in docs/assets/diagrams/practice/17/GEO17V1_001.svg docs/assets/diagrams/practice/17/GEO17V1_002.svg docs/assets/diagrams/practice/17/GEO17V1_004.svg docs/assets/diagrams/practice/17/GEO17V1_014.svg docs/assets/diagrams/practice/17/GEO17V1_029.svg docs/assets/diagrams/practice/17/GEO17V1_030.svg docs/assets/diagrams/practice/17/GEO17V1_032.svg docs/assets/diagrams/practice/17/GEO17V1_042.svg docs/assets/diagrams/practice/17/GEO17V1_057.svg docs/assets/diagrams/practice/17/GEO17V1_058.svg docs/assets/diagrams/practice/17/GEO17V1_060.svg docs/assets/diagrams/practice/17/GEO17V1_070.svg docs/assets/diagrams/practice/17/GEO17V1_085.svg docs/assets/diagrams/practice/17/GEO17V1_086.svg docs/assets/diagrams/practice/17/GEO17V1_088.svg docs/assets/diagrams/practice/17/GEO17V1_098.svg docs/assets/diagrams/practice/17/GEO17V1_113.svg docs/assets/diagrams/practice/17/GEO17V1_114.svg docs/assets/diagrams/practice/17/GEO17V1_116.svg docs/assets/diagrams/practice/19/GEO19V1_010.svg docs/assets/diagrams/practice/20/GEO20V1_009.svg docs/assets/diagrams/practice/20/GEO20V1_048.svg docs/assets/diagrams/practice/20/GEO20V1_087.svg docs/assets/infographics/01/01-overview-r2.svg docs/assets/infographics/02/02-04-truc-so-gia-tri-tuyet-do.svg docs/assets/infographics/03/03-04-ti-le-thuan-nghich.svg docs/assets/infographics/05/05-05-mo-hinh-dien-tich-binh-phuong-r2.svg docs/assets/infographics/06/06-02-so-do-chon-phuong-phap.svg docs/assets/infographics/07/07-02-dieu-kien-rut-gon.svg docs/assets/infographics/08/08-05-truc-so-bat-phuong-trinh.svg docs/assets/infographics/08/08-06-giao-tap-nghiem.svg docs/assets/infographics/09/09-02-the-va-cong-dai-so.svg docs/assets/infographics/09/09-04-y-nghia-hinh-hoc-he.svg docs/assets/infographics/10/10-03-ham-bac-nhat-duong-thang.svg docs/assets/infographics/10/10-06-he-so-a-b.svg docs/assets/infographics/10/10-08-parabol-y-ax2.svg docs/assets/infographics/11/11-02-can-bac-hai-dieu-kien.svg docs/assets/infographics/12/12-05-delta-va-giao-ox.svg docs/assets/infographics/19/19-03-tiep-tuyen.svg docs/assets/infographics/19/19-04-he-thuc-do-dai-loi-sai.svg docs/assets/infographics/20/20-02-chon-chien-luoc.svg docs/assets/infographics/21/21-02-tan-so-tan-suat.svg docs/assets/infographics/22/22-02-trung-binh-trung-vi-mot.svg docs/assets/infographics/23/23-02-khong-gian-mau-bien-co.svg docs/assets/infographics/24/24-02-chuyen-dong-nang-suat-phan-tram.svg docs/assets/infographics/24/24-03-chon-mo-hinh.svg docs/assets/infographics/25/25-02-giai-doan-ma-tran-uu-tien.svg docs/assets/infographics/25/25-03-luyen-de-so-loi.svg docs/assets/infographics/25/25-04-phong-thi-theo-doi-tien-bo.svg docs/assets/modeling/24/24-quang-duong-van-toc-thoi-gian.svg docs/assets/probability/23/23-khong-gian-mau-xuc-xac.svg docs/assets/probability/23/23-so-do-cay.svg docs/assets/probability/23/23-xac-suat-thuc-nghiem-on-dinh.svg docs/assets/review/25/25-ban-do-tong-hop.svg; do
             if git grep -l -F "$(basename "$asset")" -- prototypes/thcs docs/hoc-theo-lop; then
               echo "Protected SGK consumer found for $asset"; exit 1
             fi
@@ -113,6 +113,60 @@ jobs:
           allowed.add("docs/assets/data/practice/22-dai-luong-dac-trung-v1.manifest.json");allowed.add("docs/assets/data/practice/24-bai-toan-thuc-te-v1.manifest.json");allowed.add("docs/assets/data/practice/25-tong-hop-on-thi-10-v1.manifest.json");allowed.add("docs/assets/data/practice/24-bai-toan-thuc-te-v1-01.json");allowed.add("docs/assets/data/practice/24-bai-toan-thuc-te-v1-02.json");allowed.add("docs/assets/data/practice/24-bai-toan-thuc-te-v1-03.json");allowed.add("docs/assets/data/practice/24-bai-toan-thuc-te-v1-04.json");allowed.add("docs/assets/data/practice/25-tong-hop-on-thi-10-v1-02.json");allowed.add("docs/assets/data/practice/25-tong-hop-on-thi-10-v1-03.json");
           allowed.add("docs/assets/javascripts/anchor-library-v1.js");
           allowed.add("docs/assets/javascripts/written-self-check-v1.js");
+          allowed.add("docs/assets/diagrams/practice/17/GEO17V1_001.svg");
+          allowed.add("docs/assets/diagrams/practice/17/GEO17V1_002.svg");
+          allowed.add("docs/assets/diagrams/practice/17/GEO17V1_004.svg");
+          allowed.add("docs/assets/diagrams/practice/17/GEO17V1_014.svg");
+          allowed.add("docs/assets/diagrams/practice/17/GEO17V1_029.svg");
+          allowed.add("docs/assets/diagrams/practice/17/GEO17V1_030.svg");
+          allowed.add("docs/assets/diagrams/practice/17/GEO17V1_032.svg");
+          allowed.add("docs/assets/diagrams/practice/17/GEO17V1_042.svg");
+          allowed.add("docs/assets/diagrams/practice/17/GEO17V1_057.svg");
+          allowed.add("docs/assets/diagrams/practice/17/GEO17V1_058.svg");
+          allowed.add("docs/assets/diagrams/practice/17/GEO17V1_060.svg");
+          allowed.add("docs/assets/diagrams/practice/17/GEO17V1_070.svg");
+          allowed.add("docs/assets/diagrams/practice/17/GEO17V1_085.svg");
+          allowed.add("docs/assets/diagrams/practice/17/GEO17V1_086.svg");
+          allowed.add("docs/assets/diagrams/practice/17/GEO17V1_088.svg");
+          allowed.add("docs/assets/diagrams/practice/17/GEO17V1_098.svg");
+          allowed.add("docs/assets/diagrams/practice/17/GEO17V1_113.svg");
+          allowed.add("docs/assets/diagrams/practice/17/GEO17V1_114.svg");
+          allowed.add("docs/assets/diagrams/practice/17/GEO17V1_116.svg");
+          allowed.add("docs/assets/diagrams/practice/19/GEO19V1_010.svg");
+          allowed.add("docs/assets/diagrams/practice/20/GEO20V1_009.svg");
+          allowed.add("docs/assets/diagrams/practice/20/GEO20V1_048.svg");
+          allowed.add("docs/assets/diagrams/practice/20/GEO20V1_087.svg");
+          allowed.add("docs/assets/infographics/01/01-overview-r2.svg");
+          allowed.add("docs/assets/infographics/02/02-04-truc-so-gia-tri-tuyet-do.svg");
+          allowed.add("docs/assets/infographics/03/03-04-ti-le-thuan-nghich.svg");
+          allowed.add("docs/assets/infographics/05/05-05-mo-hinh-dien-tich-binh-phuong-r2.svg");
+          allowed.add("docs/assets/infographics/06/06-02-so-do-chon-phuong-phap.svg");
+          allowed.add("docs/assets/infographics/07/07-02-dieu-kien-rut-gon.svg");
+          allowed.add("docs/assets/infographics/08/08-05-truc-so-bat-phuong-trinh.svg");
+          allowed.add("docs/assets/infographics/08/08-06-giao-tap-nghiem.svg");
+          allowed.add("docs/assets/infographics/09/09-02-the-va-cong-dai-so.svg");
+          allowed.add("docs/assets/infographics/09/09-04-y-nghia-hinh-hoc-he.svg");
+          allowed.add("docs/assets/infographics/10/10-03-ham-bac-nhat-duong-thang.svg");
+          allowed.add("docs/assets/infographics/10/10-06-he-so-a-b.svg");
+          allowed.add("docs/assets/infographics/10/10-08-parabol-y-ax2.svg");
+          allowed.add("docs/assets/infographics/11/11-02-can-bac-hai-dieu-kien.svg");
+          allowed.add("docs/assets/infographics/12/12-05-delta-va-giao-ox.svg");
+          allowed.add("docs/assets/infographics/19/19-03-tiep-tuyen.svg");
+          allowed.add("docs/assets/infographics/19/19-04-he-thuc-do-dai-loi-sai.svg");
+          allowed.add("docs/assets/infographics/20/20-02-chon-chien-luoc.svg");
+          allowed.add("docs/assets/infographics/21/21-02-tan-so-tan-suat.svg");
+          allowed.add("docs/assets/infographics/22/22-02-trung-binh-trung-vi-mot.svg");
+          allowed.add("docs/assets/infographics/23/23-02-khong-gian-mau-bien-co.svg");
+          allowed.add("docs/assets/infographics/24/24-02-chuyen-dong-nang-suat-phan-tram.svg");
+          allowed.add("docs/assets/infographics/24/24-03-chon-mo-hinh.svg");
+          allowed.add("docs/assets/infographics/25/25-02-giai-doan-ma-tran-uu-tien.svg");
+          allowed.add("docs/assets/infographics/25/25-03-luyen-de-so-loi.svg");
+          allowed.add("docs/assets/infographics/25/25-04-phong-thi-theo-doi-tien-bo.svg");
+          allowed.add("docs/assets/modeling/24/24-quang-duong-van-toc-thoi-gian.svg");
+          allowed.add("docs/assets/probability/23/23-khong-gian-mau-xuc-xac.svg");
+          allowed.add("docs/assets/probability/23/23-so-do-cay.svg");
+          allowed.add("docs/assets/probability/23/23-xac-suat-thuc-nghiem-on-dinh.svg");
+          allowed.add("docs/assets/review/25/25-ban-do-tong-hop.svg");
           allowed.add("docs/assets/diagrams/practice/15/CTR15V1_017.svg");
           allowed.add("docs/assets/diagrams/practice/18/GEO18V1_007.svg");
           allowed.add("docs/assets/diagrams/practice/18/GEO18V1_008.svg");
@@ -357,7 +411,10 @@ jobs:
           assert len(refs["assets/statistics/21/21-du-lieu-ghep-nhom.svg"])==11
           old_svg=docs/"assets/infographics/01/01-overview.svg"
           new_svg=docs/"assets/infographics/01/01-overview-r2.svg"
-          assert old_svg.read_text().replace("Đạt ≥ 80% → đi tiếp","Đạt tiêu chí → đi tiếp")==new_svg.read_text()
+          import subprocess
+          assert old_svg.read_bytes()==subprocess.check_output(["git","show","5e7d1220e1951d7d00102bd857e0e1173e06bf4d:"+old_svg.as_posix()])
+          assert subprocess.check_output(["git","hash-object",new_svg.as_posix()]).decode().strip()=="d2fd172417f771b6409b568c20424326058f2f38"
+          assert "80%" not in new_svg.read_text() and "Không cần học tuần tự" in new_svg.read_text()
           table=ET.parse(site/"assets/statistics/21/21-du-lieu-ghep-nhom.svg").getroot()
           labels=[x.text for x in table.findall(".//{http://www.w3.org/2000/svg}text")]
           for label in ("[140;150)","[150;160)","[160;170)","[170;180)","171, 174, 176, 178"):assert label in labels,label
@@ -369,11 +426,11 @@ jobs:
           PY
           node - <<'NODE'
           const assert=require("node:assert/strict"),fs=require("node:fs"),path=require("node:path"),pw=require("playwright"),base="http://127.0.0.1:8765/",out=process.env.RUNNER_TEMP+"/topic-pilot-screens",refs=JSON.parse(fs.readFileSync(out+"/asset-review/references.json"));
-          const geometry=["assets/geometry/19/19-goc-noi-tiep-goc-o-tam-v1.svg","assets/geometry/19/19-hai-day-cat-nhau-v1.svg","assets/geometry/19/19-tiep-tuyen-cat-tuyen-v1.svg","assets/geometry/19/19-tiep-tuyen-v1.svg","assets/statistics/21/21-bieu-do-cot-kep.svg","assets/statistics/21/21-bieu-do-doan-thang-xu-huong.svg","assets/statistics/21/21-bieu-do-quat-tron.svg"];
+          const geometry=["assets/infographics/01/01-overview-r2.svg","assets/infographics/02/02-04-truc-so-gia-tri-tuyet-do.svg","assets/infographics/03/03-04-ti-le-thuan-nghich.svg","assets/infographics/05/05-05-mo-hinh-dien-tich-binh-phuong-r2.svg","assets/infographics/06/06-02-so-do-chon-phuong-phap.svg","assets/infographics/07/07-02-dieu-kien-rut-gon.svg","assets/infographics/08/08-05-truc-so-bat-phuong-trinh.svg","assets/infographics/08/08-06-giao-tap-nghiem.svg","assets/infographics/09/09-02-the-va-cong-dai-so.svg","assets/infographics/09/09-04-y-nghia-hinh-hoc-he.svg","assets/infographics/10/10-03-ham-bac-nhat-duong-thang.svg","assets/infographics/10/10-06-he-so-a-b.svg","assets/infographics/10/10-08-parabol-y-ax2.svg","assets/infographics/11/11-02-can-bac-hai-dieu-kien.svg","assets/infographics/12/12-05-delta-va-giao-ox.svg","assets/infographics/19/19-03-tiep-tuyen.svg","assets/infographics/19/19-04-he-thuc-do-dai-loi-sai.svg","assets/infographics/20/20-02-chon-chien-luoc.svg","assets/infographics/21/21-02-tan-so-tan-suat.svg","assets/infographics/22/22-02-trung-binh-trung-vi-mot.svg","assets/infographics/23/23-02-khong-gian-mau-bien-co.svg","assets/infographics/24/24-02-chuyen-dong-nang-suat-phan-tram.svg","assets/infographics/24/24-03-chon-mo-hinh.svg","assets/infographics/25/25-02-giai-doan-ma-tran-uu-tien.svg","assets/infographics/25/25-03-luyen-de-so-loi.svg","assets/infographics/25/25-04-phong-thi-theo-doi-tien-bo.svg","assets/modeling/24/24-quang-duong-van-toc-thoi-gian.svg","assets/probability/23/23-khong-gian-mau-xuc-xac.svg","assets/probability/23/23-so-do-cay.svg","assets/probability/23/23-xac-suat-thuc-nghiem-on-dinh.svg","assets/review/25/25-ban-do-tong-hop.svg"];
           const grouped=new Map();
           for(const asset of geometry){const entry=refs[asset]?.filter(x=>x.consumer==="HTML");assert(entry?.length===1,asset);const route=entry[0].route;if(!grouped.has(route))grouped.set(route,[]);grouped.get(route).push(asset);}
-          assert.equal(geometry.length,7);
-          const targets=[["15-duong-dong-quy","CTR15V1_017","CTR15V1_017.svg"],["18-he-thuc-luong","GEO18V1_007","GEO18V1_007.svg"],["18-he-thuc-luong","GEO18V1_008","GEO18V1_008.svg"],["18-he-thuc-luong","GEO18V1_037","GEO18V1_037.svg"],["18-he-thuc-luong","GEO18V1_053","GEO18V1_053.svg"],["18-he-thuc-luong","GEO18V1_067","GEO18V1_067.svg"],["18-he-thuc-luong","GEO18V1_097","GEO18V1_097.svg"],["18-he-thuc-luong","GEO18V1_098","GEO18V1_098.svg"],["21-thong-ke","STA21V1_129","21-bieu-do-quat-tron.svg"],["25-tong-hop-on-thi-10","REV25V1_123","21-bieu-do-cot-kep.svg"]];
+          assert.equal(geometry.length,31);
+          const targets=[["17-thales-dong-dang","GEO17V1_001","GEO17V1_001.svg"],["17-thales-dong-dang","GEO17V1_002","GEO17V1_002.svg"],["17-thales-dong-dang","GEO17V1_004","GEO17V1_004.svg"],["17-thales-dong-dang","GEO17V1_014","GEO17V1_014.svg"],["17-thales-dong-dang","GEO17V1_029","GEO17V1_029.svg"],["17-thales-dong-dang","GEO17V1_030","GEO17V1_030.svg"],["17-thales-dong-dang","GEO17V1_032","GEO17V1_032.svg"],["17-thales-dong-dang","GEO17V1_042","GEO17V1_042.svg"],["17-thales-dong-dang","GEO17V1_057","GEO17V1_057.svg"],["17-thales-dong-dang","GEO17V1_058","GEO17V1_058.svg"],["17-thales-dong-dang","GEO17V1_060","GEO17V1_060.svg"],["17-thales-dong-dang","GEO17V1_070","GEO17V1_070.svg"],["17-thales-dong-dang","GEO17V1_085","GEO17V1_085.svg"],["17-thales-dong-dang","GEO17V1_086","GEO17V1_086.svg"],["17-thales-dong-dang","GEO17V1_088","GEO17V1_088.svg"],["17-thales-dong-dang","GEO17V1_098","GEO17V1_098.svg"],["17-thales-dong-dang","GEO17V1_113","GEO17V1_113.svg"],["17-thales-dong-dang","GEO17V1_114","GEO17V1_114.svg"],["17-thales-dong-dang","GEO17V1_116","GEO17V1_116.svg"],["19-duong-tron","GEO19V1_010","GEO19V1_010.svg"],["20-hinh-hoc-tong-hop","GEO20V1_009","GEO20V1_009.svg"],["20-hinh-hoc-tong-hop","GEO20V1_048","GEO20V1_048.svg"],["20-hinh-hoc-tong-hop","GEO20V1_087","GEO20V1_087.svg"]];
           const banks=new Map();
           for(const [slug,id] of targets){if(!banks.has(slug)){const dir="docs/assets/data/practice/",manifest=JSON.parse(fs.readFileSync(dir+slug+(slug.startsWith("21")?"-v2":"-v1")+".manifest.json"));banks.set(slug,manifest.sources.flatMap(src=>JSON.parse(fs.readFileSync(dir+src)).questions));}assert(banks.get(slug).some(q=>q.id===id),id);}
           fs.mkdirSync(out,{recursive:true});
@@ -415,7 +472,13 @@ jobs:
               const info=await img.evaluate(e=>({url:e.currentSrc,alt:e.alt,w:e.getBoundingClientRect().width,h:e.getBoundingClientRect().height,nw:e.naturalWidth,nh:e.naturalHeight}));
               assert(info.url.endsWith("/"+name)&&info.alt&&info.nw>0&&info.nh>0&&info.w>0&&info.h>0&&info.w<=width,id);
               const relative=new URL(info.url).pathname.slice(1),svg=fs.readFileSync("site/"+relative,"utf8");
-              if(slug.startsWith("15")){assert(!svg.includes("AG = 2GM"));}else if(slug.startsWith("18")){assert(svg.includes("M80 235 L80 25 L360 235 Z"));assert(svg.includes("M80 218 L97 218 L97 235"));assert(!svg.includes("Đối:")&&!svg.includes("Kề:"));}else if(slug.startsWith("21")){assert(!svg.includes("144°")&&!svg.includes("108°")&&svg.includes("40%"));}else{assert(svg.includes("Lớp C")&&svg.includes("Kỳ 2"));}
+              if(slug.startsWith("17")){
+                const n=Number(id.split("_")[1]);
+                if([2,30,58,86,114].includes(n)){assert(!svg.includes("DE ∥ BC")&&!svg.includes("DE song song BC"));assert(svg.includes('x="356" y="185"'));}
+                else if([4,32,60,88,116].includes(n)){assert(svg.includes('M137.5 135 L302.5 135')&&svg.includes('>M</text>')&&svg.includes('>N</text>'));assert(!svg.includes('>D</text>')&&!svg.includes('>E</text>'));}
+                else assert(svg.includes("DE song song BC"));
+              }else if(slug.startsWith("19"))assert(svg.includes('x="330" y="195" text-anchor="middle">PAB cát tuyến'));
+              else assert(svg.includes('x="339" y="224">rộng'));
               await img.screenshot({path:out+"/practice-image-"+id+"-"+engine+"-"+width+".png",animations:"disabled"});
               const read=()=>page.evaluate(id=>JSON.parse(localStorage.getItem("toan-thcs-practice-v1")||"{}").questions?.[id]?.attempted||0,id);assert.equal(await read(),0);
               await root.locator('.practice-option[data-original-index="'+q.answer+'"]').click();await root.locator(".practice-feedback.is-correct").waitFor({state:"visible"});assert.equal(await read(),1);
@@ -424,7 +487,7 @@ jobs:
             }
             await ctx.close();await browser.close();
            }
-           console.log("GEOMETRY IMAGE REPORT",JSON.stringify({n,pn,failures}));assert.equal(n,28);assert.equal(pn,20);assert.deepEqual(failures,[]);
+           console.log("GEOMETRY IMAGE REPORT",JSON.stringify({n,pn,failures}));assert.equal(n,124);assert.equal(pn,46);assert.deepEqual(failures,[]);
           })().catch(e=>{console.error(e);process.exitCode=1});
           NODE
       - uses: actions/upload-artifact@v4
