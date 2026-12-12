@@ -81,13 +81,14 @@ jobs:
           python-version: '3.12'
       - name: Build exact product and exercise pilot in isolation
         env:
-          PRODUCT_SHA: 7a844acf54c46b39668b8b4cabc9061c54d88681
+          PRODUCT_SHA: 53d56d6aeb008aaa9487b201dbefe8c84b604f28
         run: |
           set -euo pipefail
           test "$GITHUB_EVENT_NAME" = push
           test "$(git diff --name-only HEAD^ HEAD)" = ".github/workflows/thpt-scoped-release-qa.yml"
           git checkout --detach "$PRODUCT_SHA"
           test "$(git rev-parse HEAD)" = "$PRODUCT_SHA"
+          test "$(git diff --name-only 7a844acf54c46b39668b8b4cabc9061c54d88681 HEAD)" = "docs/assets/javascripts/thpt-r3-catalog-v1.js"
           export BASE_SHA="$(git rev-parse origin/main)" HEAD_SHA="$PRODUCT_SHA"
           node scripts/qa-current-product.cjs self-test
           node - <<'NODE'
@@ -203,22 +204,25 @@ jobs:
           fs.mkdirSync(out,{recursive:true});
           (async()=>{
            const targets=JSON.parse(fs.readFileSync(process.env.RUNNER_TEMP+"/r20-targets.json","utf8"));
-           const standards=Object.entries(targets).filter(([,t])=>t.kind==="standard");
+           const priority=new Set(["WX17-SIM-002","WX19-CIR-002","WX19-CIR-001"]);
+           const standards=Object.entries(targets).filter(([,t])=>t.kind==="standard").sort((a,b)=>Number(priority.has(b[1].id))-Number(priority.has(a[1].id)));
            assert.equal(Object.keys(targets).length,182);assert.equal(standards.length,38);
            assert(Object.values(targets).filter(t=>t.kind==="practice").every(t=>t.pool.length));
-           // Exact same product SHA 7a844acf: retain 4 CĐ23 browser passes,
-           // all 182 HTTP checks, 24 focus representatives and 9 anchor modal
-           // passes from run 48934889018. Standard link follows a different
-           // canonical learner flow: library alias -> topic native card.
-           console.log("RETAIN EXACT EVIDENCE 48934889018: 4 Knowledge, 182 HTTP, 24 focus, 9 anchor");
-           const browser=await pw.chromium.launch({headless:true}),ctx=await browser.newContext({viewport:{width:1440,height:900},serviceWorkers:"block"});
+           // One changed branch of the catalog adapter: native topic hash alignment.
+           // Retain 25 Knowledge, 182 HTTP, 24 focus and 9 anchor evidence; verify
+           // all 38 native links again because the alignment mechanism is shared.
+           console.log("RETAIN UNAFFECTED EVIDENCE 48934889018 and prior Knowledge runs");
+           const failures=[];
+           for(const [engine,width] of [["chromium",1440],["chromium",390],["webkit",1440],["webkit",390]]){
+           const cases=engine==="chromium"&&width===1440?standards:standards.filter(([,t])=>priority.has(t.id)||["WX02-NUM-001","WX10-FUN-001"].includes(t.id));
+           const browser=await pw[engine].launch({headless:true}),ctx=await browser.newContext({viewport:{width,height:900},serviceWorkers:"block"});
            await ctx.route("**/*",r=>{const u=new URL(r.request().url());if(u.origin===new URL(base).origin)return r.continue();if(u.origin==="https://cdn.jsdelivr.net"&&u.pathname.startsWith("/npm/mathjax@3/es5/")){const root=path.resolve("node_modules/mathjax/es5"),f=path.resolve(root,u.pathname.split("/es5/")[1]);if(f.startsWith(root+path.sep)&&fs.existsSync(f)&&fs.statSync(f).isFile())return r.fulfill({path:f})}return r.abort()});
-           const page=await ctx.newPage(),errors=[],failures=[];page.on("pageerror",e=>errors.push(e.message));
+           const page=await ctx.newPage(),errors=[];page.on("pageerror",e=>errors.push(e.message));
            try{
             const html=fs.readFileSync("site/luyen-tap/tu-luan/index.html","utf8");
             const projection=JSON.parse(html.match(/<script type="application\/json" id="slm-r3-library-projection">([\s\S]*?)<\/script>/)[1]);
             assert.equal(projection.program,"THCS");
-            for(const [url,t] of standards){
+            for(const [url,t] of cases){
              try{
               const source=new URL(url,base),topic=source.searchParams.get("topic").slice(2),group=projection.groups.find(g=>g.kind==="Chuyên đề"&&g.number===topic);
               const item=group.items.find(q=>q.id===t.id);
@@ -238,13 +242,15 @@ jobs:
               assert((await card.locator(".written-exercise-problem .written-rich").textContent()).trim().length>0,url+" empty stem");
               await page.waitForFunction(id=>{const e=document.getElementById(id);if(!e)return false;const r=e.closest(".slm-topic-written-slot").getBoundingClientRect();return r.top<innerHeight&&r.bottom>0;},t.id.toLowerCase(),{timeout:15000});
               assert.equal(await page.locator('dialog[open][data-slm-lower-item-modal]').count(),0);
-              console.log("R20 NATIVE WRITTEN PASS",t.id,dest.pathname+dest.hash);
-              if(["WX02-NUM-001","WX10-FUN-001"].includes(t.id))await page.screenshot({path:out+"/"+t.id+"-native.png"});
-             }catch(e){failures.push({url,error:String(e),actual:page.url()});console.error("R20 NATIVE WRITTEN FAIL",url,String(e),page.url());}
+              console.log("R20 NATIVE WRITTEN PASS",engine,width,t.id,dest.pathname+dest.hash);
+              if(priority.has(t.id))await page.screenshot({path:out+"/"+t.id+"-native-"+engine+"-"+width+".png"});
+             }catch(e){const geometry=await page.evaluate(id=>{const card=document.getElementById(id),slot=card?.closest(".slm-topic-written-slot"),r=slot?.getBoundingClientRect();return {hash:location.hash,scrollY,innerHeight,rect:r?{top:r.top,bottom:r.bottom,height:r.height}:null,ready:document.querySelector("[data-slm-lower-topic-written]")?.dataset.ready}},t.id.toLowerCase()).catch(()=>null);failures.push({engine,width,url,error:String(e),actual:page.url(),geometry});console.error("R20 NATIVE WRITTEN FAIL",engine,width,url,String(e),JSON.stringify(geometry));await page.screenshot({path:out+"/"+t.id+"-FAIL-"+engine+"-"+width+".png"}).catch(()=>{});}
             }
-            console.log("R20 NATIVE WRITTEN REPORT",standards.length-failures.length,standards.length,JSON.stringify(failures));
-            assert.deepEqual(failures,[]);assert.deepEqual(errors,[]);
+            console.log("R20 NATIVE WRITTEN ENGINE REPORT",engine,width,cases.length,JSON.stringify(errors));
+            if(errors.length)failures.push({engine,width,errors});
            }finally{await ctx.close();await browser.close();}
+           }
+           console.log("R20 NATIVE WRITTEN REPORT",53,JSON.stringify(failures));assert.deepEqual(failures,[]);
           })().catch(e=>{console.error(e);process.exitCode=1});
           NODE
       - uses: actions/upload-artifact@v4
