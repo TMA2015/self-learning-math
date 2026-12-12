@@ -81,14 +81,14 @@ jobs:
           python-version: '3.12'
       - name: Build exact product and exercise pilot in isolation
         env:
-          PRODUCT_SHA: 5e137e6fbeeeadbf41682bf901561ed9e3e7a43f
+          PRODUCT_SHA: e2d7e2b721bff7d4ea04bb72abbd1c8d25878cc5
         run: |
           set -euo pipefail
           test "$GITHUB_EVENT_NAME" = push
           test "$(git diff --name-only HEAD^ HEAD)" = ".github/workflows/thpt-scoped-release-qa.yml"
           git checkout --detach "$PRODUCT_SHA"
           test "$(git rev-parse HEAD)" = "$PRODUCT_SHA"
-          test "$(git diff --name-only b42ce5a22622bf83b1c1d6d9a595d1e14eaebdc6 HEAD)" = "$(printf '%s\n' docs/assets/data/practice/07-phan-thuc-dai-so-v1.manifest.json docs/assets/data/practice/08-phuong-trinh-bat-phuong-trinh-v1.manifest.json docs/assets/javascripts/practice-engine-v2.js)"
+          test "$(git diff --name-only 5e137e6fbeeeadbf41682bf901561ed9e3e7a43f HEAD)" = "$(printf '%s\n' docs/assets/data/practice/09-he-phuong-trinh-v1.manifest.json docs/assets/data/practice/11-can-thuc-v1.manifest.json docs/assets/data/practice/12-phuong-trinh-bac-hai-viete-v1-04.json docs/assets/data/practice/12-phuong-trinh-bac-hai-viete-v1.manifest.json docs/assets/data/practice/13-goc-va-duong-thang-v1-05.json docs/assets/data/practice/13-goc-va-duong-thang-v1.manifest.json docs/assets/data/practice/14-tam-giac-v1-05.json docs/assets/data/practice/14-tam-giac-v1.manifest.json docs/assets/data/practice/15-duong-dong-quy-v1-02.json docs/assets/data/practice/15-duong-dong-quy-v1.manifest.json)"
           export BASE_SHA="$(git rev-parse origin/main)" HEAD_SHA="$PRODUCT_SHA"
           node scripts/qa-current-product.cjs self-test
           node - <<'NODE'
@@ -99,6 +99,7 @@ jobs:
           allowed.add("docs/assets/javascripts/practice-role-consolidation-pilot-v2.js");
           allowed.add("docs/assets/data/practice/05-7-hang-dang-thuc-v1.manifest.json");allowed.add("docs/assets/data/practice/06-phan-tich-da-thuc-v1.manifest.json");
           allowed.add("docs/assets/data/practice/07-phan-thuc-dai-so-v1.manifest.json");allowed.add("docs/assets/data/practice/08-phuong-trinh-bat-phuong-trinh-v1.manifest.json");
+          allowed.add("docs/assets/data/practice/09-he-phuong-trinh-v1.manifest.json");allowed.add("docs/assets/data/practice/11-can-thuc-v1.manifest.json");allowed.add("docs/assets/data/practice/12-phuong-trinh-bac-hai-viete-v1-04.json");allowed.add("docs/assets/data/practice/12-phuong-trinh-bac-hai-viete-v1.manifest.json");allowed.add("docs/assets/data/practice/13-goc-va-duong-thang-v1-05.json");allowed.add("docs/assets/data/practice/13-goc-va-duong-thang-v1.manifest.json");allowed.add("docs/assets/data/practice/14-tam-giac-v1-05.json");allowed.add("docs/assets/data/practice/14-tam-giac-v1.manifest.json");allowed.add("docs/assets/data/practice/15-duong-dong-quy-v1-02.json");allowed.add("docs/assets/data/practice/15-duong-dong-quy-v1.manifest.json");
           assert.equal(rows.length,allowed.size);for(const [s,p] of rows)assert(s===(/\/practice\/(10-ham-so-do-thi-v1-05|19-duong-tron-v1-06)\.json$/.test(p)?"A":"M")&&allowed.delete(p),p);
           const plan=classify(rows);assert(plan.scope.startsWith("HOLD")&&plan.deploy===false);
           console.log("NO RELEASE AUTHORIZATION: pilot only",plan,process.env.HEAD_SHA);
@@ -141,7 +142,7 @@ jobs:
           curl -fsS http://127.0.0.1:8765/ >/dev/null
           node - <<'NODE'
           const assert=require("node:assert/strict"),fs=require("node:fs"),path=require("node:path"),cp=require("node:child_process"),pw=require("playwright"),base="http://127.0.0.1:8765/",out=process.env.RUNNER_TEMP+"/topic-pilot-screens";
-          const slugs=["05-7-hang-dang-thuc","06-phan-tich-da-thuc","07-phan-thuc-dai-so","08-phuong-trinh-bat-phuong-trinh","10-ham-so-do-thi","19-duong-tron"],keys=["core","apply","combine","advanced"];
+          const changed=new Set(["09-he-phuong-trinh","11-can-thuc","12-phuong-trinh-bac-hai-viete","13-goc-va-duong-thang","14-tam-giac","15-duong-dong-quy"]),slugs=["05-7-hang-dang-thuc","06-phan-tich-da-thuc","07-phan-thuc-dai-so","08-phuong-trinh-bat-phuong-trinh","10-ham-so-do-thi","19-duong-tron",...changed],keys=["core","apply","combine","advanced"];
           const code=fs.readFileSync("docs/assets/javascripts/practice-engine-v2.js","utf8");
           const slice=(a,b)=>{const i=code.indexOf(a),j=code.indexOf(b,i+1);assert(i>=0&&j>i);return code.slice(i,j)};
           const resolve=new Function(slice("  const questionSkills =","  const questionVariantGroup")+slice("  const TOPIC_PRACTICE_LEVELS=","  const init = async () =>")+"return resolveTopicPracticeLevels;")();
@@ -152,12 +153,21 @@ jobs:
            bank.questions=bank.sources.flatMap(p=>JSON.parse(fs.readFileSync(path.resolve(path.dirname(f),p))).questions);
            const levels=resolve(bank,workspace),groups=groupsFn(bank);
            const counts=Object.fromEntries(keys.map(k=>[k,levels[k].length]));
-           if(/^0[5-8]-/.test(slug)){
-            const old=JSON.parse(cp.execFileSync("git",["show","20b4e0e289809da5bfa04c5d4c1651f214ff036f:"+f]));
+           if(/^0[5-8]-/.test(slug)||changed.has(slug)){
+            const old=JSON.parse(cp.execFileSync("git",["show",(changed.has(slug)?"5e137e6fbeeeadbf41682bf901561ed9e3e7a43f":"20b4e0e289809da5bfa04c5d4c1651f214ff036f")+":"+f]));
             const {questions,practice_levels,...rest}=bank;assert.deepEqual(rest,old);
             assert.equal(bank.questions.length,bank.question_count);assert.equal(counts.advanced,0);
            }
            banks.set(slug,{bank,levels,groups});console.log("LEVEL SOURCE PASS",slug,JSON.stringify(counts));
+          }
+          const repaired={"12-phuong-trinh-bac-hai-viete-v1-04.json":["QUA12V1_095"],"13-goc-va-duong-thang-v1-05.json":["GEO13V1_122","GEO13V1_124"],"14-tam-giac-v1-05.json":["TRI14V1_139","TRI14V1_140"],"15-duong-dong-quy-v1-02.json":["CTR15V1_039","CTR15V1_040"]};
+          for(const [file,ids] of Object.entries(repaired)){
+           const f="docs/assets/data/practice/"+file,before=JSON.parse(cp.execFileSync("git",["show","5e137e6fbeeeadbf41682bf901561ed9e3e7a43f:"+f])),after=JSON.parse(fs.readFileSync(f));
+           for(const id of ids){
+            const x=before.questions.find(q=>q.id===id),y=after.questions.find(q=>q.id===id);assert(x&&y&&x.question!==y.question);x.question=y.question;
+            if(id==="QUA12V1_095"){assert(y.question.includes("x^2-x-1=0"));assert(y.explanation.includes("5>0"));x.explanation=y.explanation;}
+           }
+           assert.deepEqual(before,after);console.log("CORRECTED ITEM SOURCE PASS",ids.join(","));
           }
           fs.mkdirSync(out,{recursive:true});
           (async()=>{
@@ -167,6 +177,7 @@ jobs:
             await ctx.route("**/*",r=>{const u=new URL(r.request().url());if(u.origin===new URL(base).origin)return r.continue();if(u.origin==="https://cdn.jsdelivr.net"&&u.pathname.startsWith("/npm/mathjax@3/es5/")){const root=path.resolve("node_modules/mathjax/es5"),f=path.resolve(root,u.pathname.split("/es5/")[1]);if(f.startsWith(root+path.sep)&&fs.existsSync(f)&&fs.statSync(f).isFile())return r.fulfill({path:f})}return r.abort()});
             const page=await ctx.newPage(),errors=[];page.on("pageerror",e=>errors.push(e.message));
             for(const [slug,{bank,levels,groups}] of banks){
+             if(!changed.has(slug))continue;
              try{
               await page.goto(base+"kien-thuc/"+slug+"/bai-tap/",{waitUntil:"load"});
               const hub=page.locator("[data-thcs-cd-practice-hub]"),root=page.locator("[data-practice-bank-v2]"),dialog=page.locator("dialog[data-thcs-cd-practice-dialog]");
@@ -198,14 +209,35 @@ jobs:
               console.log("LEVEL BROWSER PASS",engine,width,slug,groups.length);
              }catch(e){failures.push({engine,width,slug,error:String(e)});console.error("LEVEL BROWSER FAIL",engine,width,slug,String(e));await page.screenshot({path:out+"/"+slug+"-FAIL-"+engine+"-"+width+".png"}).catch(()=>{});}
             }
-            for(const slug of ["02-so-va-phep-tinh","22-dai-luong-dac-trung"]){
-             try{
-              await page.goto(base+"kien-thuc/"+slug+"/bai-tap/",{waitUntil:"load"});
-              const hub=page.locator("[data-thcs-cd-practice-hub]");await hub.waitFor({state:"visible"});await hub.locator('[data-thcs-cd-practice-group="all"]').click();
-              assert.equal(await page.locator("[data-thcs-cd-level-select]").count(),0);
-              assert.equal(await page.locator(".practice-load-error").count(),0);
-              console.log("NO LEVEL REGRESSION PASS",engine,width,slug);
-             }catch(e){failures.push({engine,width,slug,error:String(e)});}
+            if(engine==="chromium"&&width===1440){
+             for(const [slug,{bank}] of banks){
+              const targets=Object.values(repaired).flat().filter(id=>bank.questions.some(q=>q.id===id));
+              if(!targets.length)continue;
+              try{
+               const url=base+"kien-thuc/"+slug+"/bai-tap/";
+               await page.goto(url,{waitUntil:"load"});
+               await page.locator("[data-thcs-cd-practice-hub]").waitFor({state:"visible"});
+               await page.evaluate(ids=>localStorage.setItem("toan-thcs-practice-v1",JSON.stringify({questions:Object.fromEntries(ids.map(id=>[id,{attempted:1,correct:1}])),tags:{},observed_signals:[]})),bank.questions.filter(q=>!targets.includes(q.id)).map(q=>q.id));
+               await page.reload({waitUntil:"load"});
+               const hub=page.locator("[data-thcs-cd-practice-hub]"),root=page.locator("[data-practice-bank-v2]");
+               await hub.waitFor({state:"visible"});await hub.locator('[data-thcs-cd-practice-group="all"]').click();
+               await root.getByRole("button",{name:"Bộ 10 câu mới",exact:true}).click();
+               const ids=(await root.getAttribute("data-session-question-ids")).split(",");
+               assert.deepEqual([...ids].sort(),[...targets].sort());
+               const pager=root.locator("[data-slm-r3-end-pager] button");
+               const read=id=>page.evaluate(id=>JSON.parse(localStorage.getItem("toan-thcs-practice-v1")||"{}").questions?.[id]?.attempted||0,id);
+               for(const id of targets){
+                await pager.nth(ids.indexOf(id)).click();
+                const q=bank.questions.find(q=>q.id===id);
+                assert.equal(await read(id),0);
+                await root.locator('.practice-option[data-original-index="'+q.answer+'"]').click();
+                await root.locator(".practice-feedback.is-correct").waitFor({state:"visible"});
+                assert.equal(await read(id),1);
+                await pager.nth(ids.indexOf(id)).click();assert.equal(await read(id),1);
+                console.log("CORRECTED ITEM BROWSER PASS",id);
+               }
+              }catch(e){failures.push({engine,width,slug,corrected:String(e)});console.error("CORRECTED ITEM FAIL",slug,String(e));}
+             }
             }
             if(errors.length)failures.push({engine,width,pageErrors:errors});
             await ctx.close();await browser.close();
