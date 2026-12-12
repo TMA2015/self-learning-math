@@ -450,7 +450,7 @@
     },
     {
       "id": "PRO23V1__053",
-      "question": "Tung đồng xu cân đối 3 lần. Xác suất có ít nhất một lần ngửa là:",
+      "question": "Tung đồng xu cân đối 3 lần độc lập. Xác suất có ít nhất một lần ngửa là:",
       "options": [
         "7/8",
         "1/8",
@@ -471,7 +471,7 @@
     },
     {
       "id": "PRO23V1__054",
-      "question": "Gieo xúc xắc 2 lần độc lập. Xác suất có ít nhất một lần ra 6 là:",
+      "question": "Gieo xúc xắc sáu mặt cân đối 2 lần độc lập. Xác suất có ít nhất một lần ra 6 là:",
       "options": [
         "11/36",
         "1/36",

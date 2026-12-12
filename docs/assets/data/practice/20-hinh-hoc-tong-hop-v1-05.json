@@ -867,7 +867,7 @@
     },
     {
       "id": "SYN20V1_147",
-      "question": "Đối xứng tâm O biến điểm A thành A' khi:",
+      "question": "Cho A khác O. Đối xứng tâm O biến điểm A thành A' khi:",
       "options": [
         "O là trung điểm AA'",
         "OA vuông góc OA'",
@@ -1956,7 +1956,7 @@
     },
     {
       "id": "SYN20V1_180",
-      "question": "Trong nón tròn xoay vuông, r,h,l thỏa:",
+      "question": "Trong hình nón tròn xoay, bán kính đáy r, chiều cao h và đường sinh l thỏa:",
       "options": [
         "l²=r²+h²",
         "h²=r²+l²",

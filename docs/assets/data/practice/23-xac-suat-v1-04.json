@@ -282,7 +282,7 @@
     },
     {
       "id": "PRO23V1__105",
-      "question": "Túi có 2 trắng, 3 đen. Nếu lần đầu đã rút đen, xác suất lần hai rút trắng là:",
+      "question": "Túi có 2 viên bi trắng, 3 viên bi đen cùng kích thước. Rút ngẫu nhiên hai lần, mỗi lần một viên, không hoàn lại. Nếu lần đầu đã rút đen, xác suất lần hai rút trắng là:",
       "options": [
         "1/2",
         "2/5",
@@ -534,7 +534,7 @@
     },
     {
       "id": "PRO23V1__117",
-      "question": "Nếu P(A)=0 thì A theo mô hình xác suất THCS đơn giản là:",
+      "question": "Trong không gian mẫu hữu hạn, không rỗng với các kết quả đồng khả năng, nếu P(A)=0 thì A là:",
       "options": [
         "biến cố không thể",
         "biến cố chắc chắn",
@@ -555,7 +555,7 @@
     },
     {
       "id": "PRO23V1__118",
-      "question": "Nếu P(A)=1 thì A là:",
+      "question": "Trong không gian mẫu hữu hạn, không rỗng với các kết quả đồng khả năng, nếu P(A)=1 thì A là:",
       "options": [
         "biến cố chắc chắn",
         "biến cố không thể",
