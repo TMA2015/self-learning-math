@@ -16,7 +16,11 @@ Ví dụ:
 - gieo xúc xắc;
 - rút một thẻ từ hộp.
 
-Không gian mẫu, ký hiệu `Ω`, là tập hợp tất cả các kết quả có thể xảy ra.
+Ở lớp 6, trước hết xác định rõ thao tác và điều cần ghi nhận. Một túi có 3 bi đỏ, 2 bi xanh và 1 bi vàng: lấy một bi và chỉ ghi màu thì có ba kết quả có thể (đỏ, xanh, vàng), không phải sáu. Quay vòng có các ô ghi A, B, A, C, nếu chỉ ghi chữ thì có ba kết quả A, B, C; không suy rằng ba chữ đồng khả năng.
+
+Cần phân biệt kết quả có thể với kết quả đã quan sát. Gieo xúc xắc 5 lần được 1, 4, 1, 5, 3 không có nghĩa là 2 và 6 không thể xuất hiện.
+
+Ở chặng lớp sau, gọi tập hợp tất cả các kết quả có thể xảy ra là không gian mẫu, ký hiệu `Ω`.
 
 Ví dụ gieo một xúc xắc:
 
@@ -38,7 +42,13 @@ Do đó:
 
 <span id="33-bien-co"></span>
 
-Biến cố là một tập con của không gian mẫu.
+Ở lớp 6, sự kiện là điều được mô tả mà ta kiểm tra xem có xảy ra hay không dựa vào kết quả thu được. Ví dụ gieo xúc xắc được 4: sự kiện “ra số chẵn” xảy ra, sự kiện “ra số lớn hơn 4” không xảy ra. Một kết quả có thể làm nhiều sự kiện cùng xảy ra.
+
+**Ví dụ – Liệt kê và kiểm tra sự kiện.** Với các thẻ ghi 1, 2, 3, 4, 5, 6, sự kiện “số nguyên tố” xảy ra khi rút được 2, 3 hoặc 5. Nếu rút được 5 thì cả sự kiện “số nguyên tố” và “số lẻ” xảy ra. Với hai lần tung đồng xu, ghi theo thứ tự (S là sấp, N là ngửa), có SS, SN, NS, NN; sự kiện “đúng một mặt ngửa” xảy ra ở SN hoặc NS.
+
+**Ví dụ – Tính điểm theo luật chơi.** Mỗi người chọn một số trên xúc xắc, gieo 5 lần; đúng số đã chọn được 10 điểm, khác số bị trừ 5 điểm. Bạn A chọn 2, thu được 2, 4, 2, 1, 2; điểm là 3×10−2×5=20. Bạn B chọn 5, thu được 5, 5, 2, 6, 3; điểm là 2×10−3×5=5. Theo luật ai nhiều điểm hơn thắng, sự kiện A thắng xảy ra. Trước khi thực hiện, không thể khẳng định A chắc chắn thắng.
+
+Ở chặng lớp sau, diễn đạt bằng tập hợp: biến cố là một tập con của không gian mẫu.
 
 Ví dụ:
 - `A`: “ra số chẵn”
@@ -82,7 +92,19 @@ Khi một thí nghiệm ổn định được lặp lại nhiều lần, tần s
 
 > **CÔNG THỨC — Thực nghiệm**
 >
-> Trong n>0 lần thử, sự kiện xảy ra m lần thì xác suất thực nghiệm m/n. Gộp hai đợt bằng cách cộng số lần xảy ra và số lần thử.
+> Trong n>0 lần thử, sự kiện xảy ra m lần thì xác suất thực nghiệm m/n, với \(0\le m\le n\). Kết quả nằm từ 0 đến 1 (0% đến 100%); nếu chưa thử lần nào thì chưa tính được. Gộp hai đợt cùng cách ghi bằng cách cộng số lần xảy ra và số lần thử, không lấy trung bình hai tỉ số khi số lượt khác nhau.
+
+**Ví dụ – Từ bảng kết quả.** Gieo xúc xắc 40 lần, số lần xuất hiện từng mặt là:
+
+| Số chấm | 1 | 2 | 3 | 4 | 5 | 6 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Số lần | 5 | 6 | 7 | 8 | 9 | 5 |
+
+Tổng 40. Sự kiện “số chấm chẵn” xảy ra \(6+8+5=19\) lần nên xác suất thực nghiệm là \(19/40=47{,}5\%\). Sự kiện “không ra 5” xảy ra \(40-9=31\) lần nên xác suất thực nghiệm là \(31/40=77{,}5\%\).
+
+**Ví dụ – Thực hiện và ghi kết quả.** Lấy một bi từ túi, ghi màu rồi trả lại trước lượt sau. Thực hiện 20 lần; chẳng hạn ghi được 8 xanh, 7 đỏ, 5 vàng. Lập bảng, kiểm tổng và tính các tỉ số tương ứng 8/20, 7/20, 5/20. Nếu đợt khác 30 lần có 12 đỏ, tỉ số đỏ chung hai đợt là \((7+12)/(20+30)=19/50=0{,}38\). Dữ liệu minh họa này là giả định, không phải kết quả thí nghiệm đã tiến hành.
+
+Nếu trong một loạt thử không có lần nào xảy ra sự kiện thì xác suất thực nghiệm bằng 0 trong loạt đó; không suy sự kiện là không thể. Tương tự, tỉ số thực nghiệm bằng 1 không chứng minh chắc chắn lượt sau sẽ xảy ra.
 
 <div data-thcs-cd-application="PRO23MICRO_015">Vận dụng chưa tải.</div>
 
