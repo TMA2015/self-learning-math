@@ -75,6 +75,7 @@ _NEXT_PILOT_PRACTICE = {
 
 
 def _interactive_only_next_pilot(src_path: str) -> str:
+    import os
     topic, manifest, title = _NEXT_PILOT_PRACTICE[src_path]
     # Match the approved first-paint layout on CT02/03/04/21 but do not
     # generate a second H2 above the player's native toolbar heading.
@@ -88,8 +89,11 @@ def _interactive_only_next_pilot(src_path: str) -> str:
         'Kết quả tự chấm không ghi đè điểm Tự kiểm tra.</p>'
         if topic == "CT23" else
         '<p class="practice-extra-route"><strong>Ôn thi theo đề:</strong> '
-        '<a href="../bai-toan-kinh-dien/">Bài toán kinh điển</a> · '
-        '<a href="../kho-bai-mo-neo/">Bài mỏ neo A25</a> · '
+        + ('<a href="../../../luyen-tap/bai-mau-tieu-bieu/?topic=CT25">Bài mẫu tiêu biểu</a> · '
+           if os.environ.get("SLM_THCS_CD_GOLDEN_PILOT") == "1" else
+           '<a href="../bai-toan-kinh-dien/">Bài toán kinh điển</a> · '
+           '<a href="../kho-bai-mo-neo/">Bài mỏ neo A25</a> · ')
+        + 
         '<a href="../thu-vien-de-luyen/">Thư viện đề luyện</a> · '
         '<a href="../tu-danh-gia-ky-nang-thi/">Kỹ năng làm bài</a>.</p>'
         if topic == "CT25" else ""
@@ -437,11 +441,6 @@ def on_page_markdown(markdown, page, config, files):
             part = route[2]
             if part == "bai-tap":
                 markdown = _interactive_only_next_pilot(src_path)
-                if topic == "25":
-                    old = '<a href="../bai-toan-kinh-dien/">Bài toán kinh điển</a> · <a href="../kho-bai-mo-neo/">Bài mỏ neo A25</a> · '
-                    if markdown.count(old) != 1:
-                        raise RuntimeError("THCS A25 practice discovery boundary")
-                    markdown = markdown.replace(old, '<a href="../../../luyen-tap/bai-mau-tieu-bieu/?topic=CT25">Bài mẫu tiêu biểu</a> · ')
                 # The four Golden links and live player already explain
                 # the actions; keep the jump to ordinary Written.
                 markdown, banner_count = re.subn(

@@ -4,7 +4,7 @@
   const create=(tag,cls,text)=>{const x=document.createElement(tag);if(cls)x.className=cls;if(text!==undefined)x.textContent=text;return x;};
   const app=()=>document.querySelector("[data-anchor-browser]");
   const init=async()=>{
-    const root=app();if(!root||root.dataset.ready==="1")return;
+    const root=app();if(!root||["1","loading","redirecting"].includes(root.dataset.ready))return;
     root.dataset.ready="loading";
     const base=originPrefix();
     if(document.querySelector("[data-slm-a25-legacy]")){
@@ -13,7 +13,7 @@
         const target=new URL(base+"luyen-tap/bai-mau-tieu-bieu/",location.origin);
         target.searchParams.set("topic",requested||"CT25");
         target.searchParams.set("a25",requested||location.hash==="#bai-bo-sung-ngoai-bo-10"?"all":"representative");
-        location.replace(target.href);return;
+        root.dataset.ready="redirecting";location.replace(target.href);return;
       }
     }
     let library;
