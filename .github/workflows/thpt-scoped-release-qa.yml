@@ -81,14 +81,14 @@ jobs:
           python-version: '3.12'
       - name: Build exact product and exercise pilot in isolation
         env:
-          PRODUCT_SHA: 20b4e0e289809da5bfa04c5d4c1651f214ff036f
+          PRODUCT_SHA: b42ce5a22622bf83b1c1d6d9a595d1e14eaebdc6
         run: |
           set -euo pipefail
           test "$GITHUB_EVENT_NAME" = push
           test "$(git diff --name-only HEAD^ HEAD)" = ".github/workflows/thpt-scoped-release-qa.yml"
           git checkout --detach "$PRODUCT_SHA"
           test "$(git rev-parse HEAD)" = "$PRODUCT_SHA"
-          test "$(git diff --name-only 371383e5ac7995e6cec2ce51f70d5c468ef09f2a HEAD)" = "docs/assets/javascripts/practice-role-consolidation-pilot-v2.js"
+          test "$(git diff --name-only 20b4e0e289809da5bfa04c5d4c1651f214ff036f HEAD)" = "$(printf '%s\n' docs/assets/data/practice/05-7-hang-dang-thuc-v1.manifest.json docs/assets/data/practice/06-phan-tich-da-thuc-v1.manifest.json docs/assets/javascripts/practice-engine-v2.js)"
           export BASE_SHA="$(git rev-parse origin/main)" HEAD_SHA="$PRODUCT_SHA"
           node scripts/qa-current-product.cjs self-test
           node - <<'NODE'
@@ -97,6 +97,7 @@ jobs:
           const rows=[];for(let i=0;i<fields.length;i+=2)rows.push([fields[i],fields[i+1]]);
           const allowed=new Set(["docs/kien-thuc/21-thong-ke/index.md","docs/kien-thuc/22-dai-luong-dac-trung/index.md","docs/kien-thuc/23-xac-suat/index.md","docs/kien-thuc/24-bai-toan-thuc-te/index.md","docs/kien-thuc/25-tong-hop-on-thi-10/index.md","docs/kien-thuc/17-thales-dong-dang/index.md","docs/kien-thuc/18-he-thuc-luong/index.md","docs/kien-thuc/20-hinh-hoc-tong-hop/index.md","docs/kien-thuc/13-goc-va-duong-thang/index.md","docs/kien-thuc/14-tam-giac/index.md","docs/kien-thuc/15-duong-dong-quy/index.md","docs/kien-thuc/16-tu-giac/index.md","docs/kien-thuc/11-can-thuc/index.md","docs/kien-thuc/12-phuong-trinh-bac-hai-viete/index.md","docs/kien-thuc/07-phan-thuc-dai-so/index.md","docs/kien-thuc/08-phuong-trinh-bat-phuong-trinh/index.md","docs/kien-thuc/09-he-phuong-trinh/index.md","docs/kien-thuc/05-7-hang-dang-thuc/index.md","docs/kien-thuc/06-phan-tich-da-thuc/index.md","docs/kien-thuc/04-bieu-thuc-dai-so/index.md","hooks/entrance10_links_r20.py","docs/kien-thuc/03-ti-le-ti-le-thuc/index.md","docs/kien-thuc/01-ban-do-chuong-trinh/index.md","docs/kien-thuc/02-so-va-phep-tinh/index.md","docs/assets/stylesheets/site-design-system.css","scripts/assemble-thpt-site.cjs","docs/assets/javascripts/assessment-engine-v1.js","docs/assets/stylesheets/thpt-r3-catalog-v1.css","docs/assets/data/practice/10-ham-so-do-thi-v1-05.json","docs/assets/data/practice/19-duong-tron-v1-06.json","docs/assets/data/practice/10-ham-so-do-thi-v1.manifest.json","docs/assets/data/practice/19-duong-tron-v1.manifest.json","docs/assets/javascripts/practice-engine-v2.js","docs/assets/javascripts/thpt-r3-catalog-v1.js","docs/assets/javascripts/anchor-topic-related-v1.js","docs/assets/javascripts/knowledge-ui-v1.js","docs/assets/javascripts/thpt-topic01-release-tabs-v1.js","docs/assets/javascripts/topic-workspace-v1.js","hooks/topic_markdown_fixes.py","docs/kien-thuc/10-ham-so-do-thi/index.md","docs/kien-thuc/19-duong-tron/index.md"]);
           allowed.add("docs/assets/javascripts/practice-role-consolidation-pilot-v2.js");
+          allowed.add("docs/assets/data/practice/05-7-hang-dang-thuc-v1.manifest.json");allowed.add("docs/assets/data/practice/06-phan-tich-da-thuc-v1.manifest.json");
           assert.equal(rows.length,allowed.size);for(const [s,p] of rows)assert(s===(/\/practice\/(10-ham-so-do-thi-v1-05|19-duong-tron-v1-06)\.json$/.test(p)?"A":"M")&&allowed.delete(p),p);
           const plan=classify(rows);assert(plan.scope.startsWith("HOLD")&&plan.deploy===false);
           console.log("NO RELEASE AUTHORIZATION: pilot only",plan,process.env.HEAD_SHA);
@@ -138,31 +139,70 @@ jobs:
           for i in {1..25}; do curl -fsS http://127.0.0.1:8765/ >/dev/null && break; sleep 0.2; done
           curl -fsS http://127.0.0.1:8765/ >/dev/null
           node - <<'NODE'
-          const assert=require("node:assert/strict"),fs=require("node:fs"),path=require("node:path"),pw=require("playwright"),base="http://127.0.0.1:8765/",out=process.env.RUNNER_TEMP+"/topic-pilot-screens";
+          const assert=require("node:assert/strict"),fs=require("node:fs"),path=require("node:path"),cp=require("node:child_process"),pw=require("playwright"),base="http://127.0.0.1:8765/",out=process.env.RUNNER_TEMP+"/topic-pilot-screens";
+          const slugs=["05-7-hang-dang-thuc","06-phan-tich-da-thuc","10-ham-so-do-thi","19-duong-tron"],keys=["core","apply","combine","advanced"];
+          const code=fs.readFileSync("docs/assets/javascripts/practice-engine-v2.js","utf8");
+          const slice=(a,b)=>{const i=code.indexOf(a),j=code.indexOf(b,i+1);assert(i>=0&&j>i);return code.slice(i,j)};
+          const resolve=new Function(slice("  const questionSkills =","  const questionVariantGroup")+slice("  const TOPIC_PRACTICE_LEVELS=","  const init = async () =>")+"return resolveTopicPracticeLevels;")();
+          const groupsFn=new Function(slice("  const questionSkills =","  const questionVariantGroup")+slice("  const buildSkillGroups =","  const rankWeakSkills")+slice("  const buildTopicPracticeGroups=","  class PracticeEngineV2")+"return buildTopicPracticeGroups;")();
+          const banks=new Map();
+          for(const slug of slugs){
+           const f="docs/assets/data/practice/"+slug+"-v1.manifest.json",bank=JSON.parse(fs.readFileSync(f)),workspace=JSON.parse(fs.readFileSync("docs/assets/data/curriculum/topic"+slug.slice(0,2)+"-learning-workspace.json"));
+           bank.questions=bank.sources.flatMap(p=>JSON.parse(fs.readFileSync(path.resolve(path.dirname(f),p))).questions);
+           const levels=resolve(bank,workspace),groups=groupsFn(bank);
+           const counts=Object.fromEntries(keys.map(k=>[k,levels[k].length]));
+           if(slug.startsWith("05-")||slug.startsWith("06-")){
+            const old=JSON.parse(cp.execFileSync("git",["show","20b4e0e289809da5bfa04c5d4c1651f214ff036f:"+f]));
+            const {questions,practice_levels,...rest}=bank;assert.deepEqual(rest,old);
+            assert.equal(bank.question_count,120);assert.equal(counts.advanced,0);
+           }
+           banks.set(slug,{bank,levels,groups});console.log("LEVEL SOURCE PASS",slug,JSON.stringify(counts));
+          }
           fs.mkdirSync(out,{recursive:true});
-          const slugs=["02-so-va-phep-tinh","03-ti-le-ti-le-thuc","04-bieu-thuc-dai-so","21-thong-ke"];
           (async()=>{
+           const failures=[];
            for(const [engine,width] of [["chromium",1440],["chromium",390],["webkit",1440],["webkit",390]]){
             const browser=await pw[engine].launch({headless:true}),ctx=await browser.newContext({viewport:{width,height:900},serviceWorkers:"block"});
             await ctx.route("**/*",r=>{const u=new URL(r.request().url());if(u.origin===new URL(base).origin)return r.continue();if(u.origin==="https://cdn.jsdelivr.net"&&u.pathname.startsWith("/npm/mathjax@3/es5/")){const root=path.resolve("node_modules/mathjax/es5"),f=path.resolve(root,u.pathname.split("/es5/")[1]);if(f.startsWith(root+path.sep)&&fs.existsSync(f)&&fs.statSync(f).isFile())return r.fulfill({path:f})}return r.abort()});
             const page=await ctx.newPage(),errors=[];page.on("pageerror",e=>errors.push(e.message));
-            for(const slug of slugs){
-             const loaded=page.waitForResponse(r=>r.url().includes("/practice-role-consolidation-pilot-v2.js")&&r.ok());
-             await page.goto(base+"kien-thuc/"+slug+"/bai-tap/",{waitUntil:"load"});await loaded;
-             const hub=page.locator("[data-thcs-cd-practice-hub]"),nav=page.locator("[data-thcs-cd-golden-page] nav");
-             await hub.waitFor({state:"visible"});await nav.waitFor({state:"visible"});
-             // Wait for the dynamically loaded legacy module to finish execution.
-             await page.waitForLoadState("networkidle");
-             assert.equal(await page.locator(".practice-role-summary,[data-practice-role-pilot],.practice-role-legacy").count(),0);
-             assert.equal(await page.locator("[data-thcs-cd-practice-hub]").count(),1);
-             await page.screenshot({path:out+"/"+slug+"-hub-"+engine+"-"+width+".png"});
-             await hub.locator('[data-thcs-cd-practice-group="all"]').click();
-             await page.locator("dialog[data-thcs-cd-practice-dialog][open]").waitFor({state:"visible"});
-             await page.locator('dialog[data-thcs-cd-practice-dialog]').getByRole("button",{name:"Đóng bài luyện tập"}).click();
-             console.log("GOLDEN LEGACY SUMMARY PASS",engine,width,slug);
+            for(const [slug,{bank,levels,groups}] of banks){
+             try{
+              await page.goto(base+"kien-thuc/"+slug+"/bai-tap/",{waitUntil:"load"});
+              const hub=page.locator("[data-thcs-cd-practice-hub]"),root=page.locator("[data-practice-bank-v2]"),dialog=page.locator("dialog[data-thcs-cd-practice-dialog]");
+              await hub.waitFor({state:"visible"});
+              for(const group of groups){
+               const tile=hub.locator('[data-thcs-cd-practice-group="'+group.id+'"]');await tile.click();await dialog.waitFor({state:"visible"});
+               const select=root.locator("[data-thcs-cd-level-select]");await select.waitFor({state:"visible"});assert.equal(await select.inputValue(),"mixed");
+               assert.deepEqual(await select.locator("option").evaluateAll(a=>a.map(x=>x.value)),["mixed",...keys]);
+               const ids=()=>root.getAttribute("data-session-question-ids");
+               for(const k of keys){
+                const pool=levels[k].filter(q=>group.pool.some(p=>p.id===q.id)),option=select.locator('option[value="'+k+'"]');
+                assert.equal(await option.isDisabled(),pool.length===0,slug+" "+group.id+" "+k);
+                if(!pool.length)continue;
+                const prior=await ids();await select.selectOption(k);assert.equal(await ids(),prior,"selector must not regenerate");
+                await root.getByRole("button",{name:"Bộ 10 câu mới",exact:true}).click();
+                const selected=(await ids()).split(",").filter(Boolean);assert.equal(selected.length,Math.min(10,pool.length));
+                assert(selected.every(id=>pool.some(q=>q.id===id)));assert.equal(await root.getAttribute("data-thcs-cd-practice-level"),k);
+               }
+               if(group.id==="all")await page.screenshot({path:out+"/"+slug+"-level-"+engine+"-"+width+".png"});
+               await dialog.getByRole("button",{name:"Đóng bài luyện tập"}).click();
+              }
+              console.log("LEVEL BROWSER PASS",engine,width,slug,groups.length);
+             }catch(e){failures.push({engine,width,slug,error:String(e)});console.error("LEVEL BROWSER FAIL",engine,width,slug,String(e));await page.screenshot({path:out+"/"+slug+"-FAIL-"+engine+"-"+width+".png"}).catch(()=>{});}
             }
-            assert.deepEqual(errors,[]);await ctx.close();await browser.close();
+            for(const slug of ["02-so-va-phep-tinh","22-dai-luong-dac-trung"]){
+             try{
+              await page.goto(base+"kien-thuc/"+slug+"/bai-tap/",{waitUntil:"load"});
+              const hub=page.locator("[data-thcs-cd-practice-hub]");await hub.waitFor({state:"visible"});await hub.locator('[data-thcs-cd-practice-group="all"]').click();
+              assert.equal(await page.locator("[data-thcs-cd-level-select]").count(),0);
+              assert.equal(await page.locator(".practice-load-error").count(),0);
+              console.log("NO LEVEL REGRESSION PASS",engine,width,slug);
+             }catch(e){failures.push({engine,width,slug,error:String(e)});}
+            }
+            if(errors.length)failures.push({engine,width,pageErrors:errors});
+            await ctx.close();await browser.close();
            }
+           console.log("LEVEL REPORT",JSON.stringify(failures));assert.deepEqual(failures,[]);
           })().catch(e=>{console.error(e);process.exitCode=1});
           NODE
       - uses: actions/upload-artifact@v4
