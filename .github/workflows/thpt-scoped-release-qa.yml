@@ -81,20 +81,20 @@ jobs:
           python-version: '3.12'
       - name: Build exact product and exercise pilot in isolation
         env:
-          PRODUCT_SHA: 925b2aca7e9bba9a39f71ab6e97c0936c38bd396
+          PRODUCT_SHA: 990402dcec4e7e38404195b675a90028b00a91ff
         run: |
           set -euo pipefail
           test "$GITHUB_EVENT_NAME" = push
           test "$(git diff --name-only HEAD^ HEAD)" = ".github/workflows/thpt-scoped-release-qa.yml"
           git checkout --detach "$PRODUCT_SHA"
           test "$(git rev-parse HEAD)" = "$PRODUCT_SHA"
-          test "$(git diff --name-only 4eb125bba486306071d14a695e79867bf25b8e2b HEAD)" = "$(printf '%s\n' docs/assets/geometry/13/13-goc-doi-dinh-v1.svg docs/assets/infographics/10/10-05-mat-phang-toa-do-diem.svg docs/assets/statistics/21/21-bieu-do-cot-cau-truc.svg)"
-          for asset in docs/assets/geometry/13/13-goc-doi-dinh-v1.svg docs/assets/infographics/10/10-05-mat-phang-toa-do-diem.svg docs/assets/statistics/21/21-bieu-do-cot-cau-truc.svg; do
+          test "$(git diff --name-only 4eb125bba486306071d14a695e79867bf25b8e2b HEAD)" = "$(printf '%s\n' docs/assets/geometry/13/13-goc-doi-dinh-v1.svg docs/assets/infographics/10/10-05-mat-phang-toa-do-diem.svg docs/assets/infographics/10/10-07-giao-diem-hai-duong-thang.svg docs/assets/infographics/10/10-09-duong-thang-parabol.svg docs/assets/statistics/21/21-bieu-do-cot-cau-truc.svg docs/assets/statistics/21/21-du-lieu-ghep-nhom.svg docs/kien-thuc/01-ban-do-chuong-trinh/index.md)"
+          for asset in docs/assets/geometry/13/13-goc-doi-dinh-v1.svg docs/assets/infographics/10/10-05-mat-phang-toa-do-diem.svg docs/assets/infographics/10/10-07-giao-diem-hai-duong-thang.svg docs/assets/infographics/10/10-09-duong-thang-parabol.svg docs/assets/statistics/21/21-bieu-do-cot-cau-truc.svg docs/assets/statistics/21/21-du-lieu-ghep-nhom.svg; do
             if git grep -l -F "$(basename "$asset")" -- prototypes/thcs docs/hoc-theo-lop; then
               echo "Protected SGK consumer found for $asset"; exit 1
             fi
           done
-          git diff --quiet 80395df937d0c70214078253ebac66c04f5c9fd8 HEAD -- docs/assets/data/assessment/ docs/kien-thuc/ docs/assets/javascripts/assessment-engine-v1.js docs/assets/javascripts/floating-ai-tutor-v1.js
+          git diff --quiet 80395df937d0c70214078253ebac66c04f5c9fd8 HEAD -- docs/assets/data/assessment/ docs/kien-thuc/ docs/assets/javascripts/assessment-engine-v1.js docs/assets/javascripts/floating-ai-tutor-v1.js ':!docs/kien-thuc/01-ban-do-chuong-trinh/index.md'
           export BASE_SHA="$(git rev-parse origin/main)" HEAD_SHA="$PRODUCT_SHA"
           node scripts/qa-current-product.cjs self-test
           node - <<'NODE'
@@ -112,6 +112,9 @@ jobs:
           allowed.add("docs/assets/data/practice/22-dai-luong-dac-trung-v1.manifest.json");allowed.add("docs/assets/data/practice/24-bai-toan-thuc-te-v1.manifest.json");allowed.add("docs/assets/data/practice/25-tong-hop-on-thi-10-v1.manifest.json");allowed.add("docs/assets/data/practice/24-bai-toan-thuc-te-v1-01.json");allowed.add("docs/assets/data/practice/24-bai-toan-thuc-te-v1-02.json");allowed.add("docs/assets/data/practice/24-bai-toan-thuc-te-v1-03.json");allowed.add("docs/assets/data/practice/24-bai-toan-thuc-te-v1-04.json");allowed.add("docs/assets/data/practice/25-tong-hop-on-thi-10-v1-02.json");allowed.add("docs/assets/data/practice/25-tong-hop-on-thi-10-v1-03.json");
           allowed.add("docs/assets/javascripts/anchor-library-v1.js");
           allowed.add("docs/assets/javascripts/written-self-check-v1.js");
+          allowed.add("docs/assets/infographics/10/10-07-giao-diem-hai-duong-thang.svg");
+          allowed.add("docs/assets/infographics/10/10-09-duong-thang-parabol.svg");
+          allowed.add("docs/assets/statistics/21/21-du-lieu-ghep-nhom.svg");
           allowed.add("docs/assets/geometry/13/13-goc-doi-dinh-v1.svg");
           allowed.add("docs/assets/infographics/10/10-05-mat-phang-toa-do-diem.svg");
           allowed.add("docs/assets/statistics/21/21-bieu-do-cot-cau-truc.svg");
@@ -130,7 +133,11 @@ jobs:
           for slug in slugs:
               for part in ("index","bai-tap","tu-kiem-tra"):
                   src="kien-thuc/"+slug+"/"+part+".md";p=pathlib.Path("docs")/src
-                  data=p.read_bytes();assert data==subprocess.check_output(["git","show","53d56d6aeb008aaa9487b201dbefe8c84b604f28:"+p.as_posix()]),src
+                  data=p.read_bytes();expected_source=subprocess.check_output(["git","show","53d56d6aeb008aaa9487b201dbefe8c84b604f28:"+p.as_posix()])
+                  if src=="kien-thuc/01-ban-do-chuong-trinh/index.md":
+                      assert expected_source.count(b"01-overview.svg")==1
+                      expected_source=expected_source.replace(b"01-overview.svg",b"01-overview-r2.svg")
+                  assert data==expected_source,src
                   page=types.SimpleNamespace(file=types.SimpleNamespace(src_path=src))
                   view=mod.on_page_markdown(data.decode(),page,None,None)
                   if part=="index":
@@ -187,7 +194,7 @@ jobs:
           for roman in ("i","ii"):
               assert view.count('href="../../../hoc-theo-lop/lop-7/chuong-'+roman+'/tu-kiem-tra-chuong/"')==1
           assert "không cộng vào Readiness lớp 6" in view
-          print("GOLDEN SOURCE ROUTES PASS 50; 25 Knowledge sources unchanged; 21 public Readiness banks/237 items, 8 paper answer boundaries, CT02 grade 7 links")
+          print("GOLDEN SOURCE ROUTES PASS 50; 25 Knowledge sources exact except CĐ01 approved neutral artwork reference; 21 public Readiness banks/237 items, 8 paper answer boundaries, CT02 grade 7 links")
           PY
           node scripts/test-readiness-coverage-post-wave1-r1.js
           node scripts/qa-thpt-exercise-release.cjs generate "$RUNNER_TEMP/topic-pilot"
@@ -301,13 +308,28 @@ jobs:
           (pack/"references.json").write_text(json.dumps(dict(refs),ensure_ascii=False,indent=2))
           for asset in refs:
               dest=pack/asset;dest.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(site/asset,dest)
+          assert "assets/infographics/01/01-overview-r2.svg" in refs and "assets/infographics/01/01-overview.svg" not in refs
+          assert len(refs["assets/statistics/21/21-du-lieu-ghep-nhom.svg"])==11
+          old_svg=docs/"assets/infographics/01/01-overview.svg"
+          new_svg=docs/"assets/infographics/01/01-overview-r2.svg"
+          assert old_svg.read_text().replace("Đạt ≥ 80% → đi tiếp","Đạt tiêu chí → đi tiếp")==new_svg.read_text()
+          table=ET.parse(site/"assets/statistics/21/21-du-lieu-ghep-nhom.svg").getroot()
+          labels=[x.text for x in table.findall(".//{http://www.w3.org/2000/svg}text")]
+          for label in ("[140;150)","[150;160)","[160;170)","[170;180)","171, 174, 176, 178"):assert label in labels,label
+          assert labels.count("3/14")==2 and labels.count("4/14")==2
+          shutil.make_archive(str(pack.parent/"asset-review"),"zip",pack)
+          assert (pack.parent/"asset-review.zip").is_file()
           print("IMAGE REVIEW SNAPSHOT",len(refs),"existing assets; exact sources only, no new catalog")
           
           PY
           node - <<'NODE'
           const assert=require("node:assert/strict"),fs=require("node:fs"),path=require("node:path"),pw=require("playwright"),base="http://127.0.0.1:8765/",out=process.env.RUNNER_TEMP+"/topic-pilot-screens";
           const samples=[
-           ["cd13","kien-thuc/13-goc-va-duong-thang/","assets/geometry/13/13-goc-doi-dinh-v1.svg",330,192],
+           ["cd01","kien-thuc/01-ban-do-chuong-trinh/","assets/infographics/01/01-overview-r2.svg",1200,1500],
+           ["cd10-lines","kien-thuc/10-ham-so-do-thi/","assets/infographics/10/10-07-giao-diem-hai-duong-thang.svg",360,354],
+           ["cd10-parabola","kien-thuc/10-ham-so-do-thi/","assets/infographics/10/10-09-duong-thang-parabol.svg",360,352],
+           ["cd21-table","kien-thuc/21-thong-ke/","assets/statistics/21/21-du-lieu-ghep-nhom.svg",380,277]
+          ],previous=[
            ["cd10","kien-thuc/10-ham-so-do-thi/","assets/infographics/10/10-05-mat-phang-toa-do-diem.svg",360,304],
            ["cd21","kien-thuc/21-thong-ke/","assets/statistics/21/21-bieu-do-cot-cau-truc.svg",360,250]
           ];
@@ -318,7 +340,7 @@ jobs:
             const browser=await pw[engine].launch({headless:true}),ctx=await browser.newContext({viewport:{width,height:900},serviceWorkers:"block"});
             await ctx.route("**/*",r=>{const u=new URL(r.request().url());if(u.origin===new URL(base).origin)return r.continue();if(u.origin==="https://cdn.jsdelivr.net"&&u.pathname.startsWith("/npm/mathjax@3/es5/")){const root=path.resolve("node_modules/mathjax/es5"),f=path.resolve(root,u.pathname.split("/es5/")[1]);if(f.startsWith(root+path.sep)&&fs.existsSync(f)&&fs.statSync(f).isFile())return r.fulfill({path:f})}return r.abort()});
             const page=await ctx.newPage();
-            for(const [name,route,asset,w,h] of samples){
+            for(const [name,route,asset,w,h] of [...samples,...(engine==="webkit"&&width===390?previous:[])]){
              try{
               const res=await page.goto(base+route,{waitUntil:"load"});assert(res&&res.ok(),route);
               await page.locator("[data-thcs-cd-golden-start][data-r3-ready='1']").waitFor({state:"attached",timeout:10000});
@@ -327,20 +349,22 @@ jobs:
               assert(panels.outer&&panels.sub,name);
               await page.locator('button[aria-controls="'+panels.outer+'"]').click();
               await page.locator('button[aria-controls="'+panels.sub+'"]').click();
-              await target.waitFor({state:"visible",timeout:5000});await target.scrollIntoViewIfNeeded();
-              await target.evaluate(e=>e.decode());
+              await target.waitFor({state:"visible",timeout:5000});await target.scrollIntoViewIfNeeded();await target.evaluate(e=>e.decode());
               const info=await target.evaluate(e=>({w:e.getBoundingClientRect().width,h:e.getBoundingClientRect().height,naturalWidth:e.naturalWidth,naturalHeight:e.naturalHeight,alt:e.alt,viewport:innerWidth,articleWidth:e.closest("article").getBoundingClientRect().width}));
-              assert.equal(info.naturalWidth,w);assert.equal(info.naturalHeight,h);assert(info.w>0&&info.h>0&&info.w<=info.articleWidth+1&&info.alt,name);
-              await target.screenshot({path:out+"/image-pilot-"+name+"-"+engine+"-"+width+".png",animations:"disabled"});
+              assert(info.naturalWidth>0&&info.naturalHeight>0&&info.w>0&&info.h>0&&info.w<=Math.min(w,info.articleWidth)+1&&info.alt,name);
+              assert(Math.abs(info.h-info.w*h/w)<=1.1,name+" rendered aspect ratio "+JSON.stringify(info));
+              await target.screenshot({path:out+"/image-delta-"+name+"-"+engine+"-"+width+".png",animations:"disabled"});
               const standalone=await page.goto(base+asset,{waitUntil:"load"});assert(standalone&&standalone.ok(),asset);
-              const clipped=await page.locator("svg").evaluate(s=>{const v=s.viewBox.baseVal;return [...s.querySelectorAll("text")].map(t=>({label:t.textContent,b:t.getBBox()})).filter(({b})=>b.x<v.x-.5||b.y<v.y-.5||b.x+b.width>v.x+v.width+.5||b.y+b.height>v.y+v.height+.5).map(x=>x.label)});
-              assert.deepEqual(clipped,[],name);
-              console.log("IMAGE PILOT PASS",name,engine,width,JSON.stringify(info));n++;
-             }catch(e){failures.push({name,engine,width,error:String(e)});console.log("IMAGE PILOT FAIL",name,engine,width,String(e));await page.screenshot({path:out+"/image-pilot-FAIL-"+name+"-"+engine+"-"+width+".png"}).catch(()=>{});}
+              const actual=await page.locator("svg").evaluate(s=>{const v=s.viewBox.baseVal;return {width:s.getAttribute("width"),height:s.getAttribute("height"),viewBox:[v.x,v.y,v.width,v.height],labels:[...s.querySelectorAll("text")].map(t=>t.textContent),clipped:[...s.querySelectorAll("text")].map(t=>({label:t.textContent,b:t.getBBox()})).filter(({b})=>b.x<v.x-.5||b.y<v.y-.5||b.x+b.width>v.x+v.width+.5||b.y+b.height>v.y+v.height+.5).map(x=>x.label)}});
+              assert.equal(actual.width,String(w));assert.equal(actual.height,String(h));assert.deepEqual(actual.viewBox,[0,0,w,h]);assert.deepEqual(actual.clipped,[],name);
+              if(name==="cd01"){assert(actual.labels.includes("Đạt tiêu chí → đi tiếp"));assert(!actual.labels.some(t=>t.includes("80%")));}
+              if(name==="cd21-table"){assert(actual.labels.includes("[170;180)"));assert.equal(actual.labels.filter(t=>t==="4/14").length,2);}
+              console.log("IMAGE DELTA PASS",name,engine,width,JSON.stringify(info));n++;
+             }catch(e){failures.push({name,engine,width,error:String(e)});console.log("IMAGE DELTA FAIL",name,engine,width,String(e));await page.screenshot({path:out+"/image-delta-FAIL-"+name+"-"+engine+"-"+width+".png"}).catch(()=>{});}
             }
             await ctx.close();await browser.close();
            }
-           console.log("IMAGE PILOT REPORT",JSON.stringify({n,failures}));assert.equal(n,12);assert.deepEqual(failures,[]);
+           console.log("IMAGE DELTA REPORT",JSON.stringify({n,failures}));assert.equal(n,18);assert.deepEqual(failures,[]);
           })().catch(e=>{console.error(e);process.exitCode=1});
           NODE
       - uses: actions/upload-artifact@v4
@@ -348,4 +372,12 @@ jobs:
         with:
           name: topic-knowledge-pilot-screens
           path: ${{ runner.temp }}/topic-pilot-screens/*.png
+          retention-days: 3
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: topic-image-review-source
+          path: ${{ runner.temp }}/topic-pilot-screens/asset-review.zip
+          if-no-files-found: error
           retention-days: 3
