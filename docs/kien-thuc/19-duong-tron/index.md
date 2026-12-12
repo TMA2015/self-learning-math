@@ -80,7 +80,7 @@ Ngoài ra, \(OP\) là đường trung trực của \(AB\) và là phân giác c�
 <p align="center">
   <img src="../../assets/geometry/19/19-tiep-tuyen-v1.svg"
        alt="Minh họa tiếp tuyến của đường tròn"
-       width="500">
+       width="440">
 </p>
 
 ![Tiếp tuyến và bán kính](../../assets/infographics/19/19-03-tiep-tuyen.svg)
@@ -163,7 +163,7 @@ Khi cung bị chắn là cung nhỏ hoặc nửa đường tròn, số đo cung 
 <p align="center">
   <img src="../../assets/geometry/19/19-goc-noi-tiep-goc-o-tam-v1.svg"
        alt="Minh họa góc ở tâm và góc nội tiếp cùng chắn một cung"
-       width="520">
+       width="440">
 </p>
 
 Trong hình, C nằm trên cung lớn AB nên góc ACB chắn cung nhỏ AB và bằng một nửa góc ở tâm AOB. Trước khi dùng công thức, xác định đỉnh góc và cung không chứa đỉnh; không nhầm cung nhỏ với cung lớn.
@@ -278,7 +278,7 @@ Nếu hai dây AB, CD cắt nhau tại I bên trong đường tròn:
 <p align="center">
   <img src="../../assets/geometry/19/19-hai-day-cat-nhau-v1.svg"
        alt="Minh họa định lý hai dây cắt nhau trong đường tròn"
-       width="500">
+       width="440">
 </p>
 
 Trong hình, điểm giao được kí hiệu P thay cho I; hệ thức vẫn là tích hai đoạn trên dây thứ nhất bằng tích hai đoạn trên dây thứ hai.
@@ -294,7 +294,7 @@ Từ điểm P ngoài đường tròn, kẻ tiếp tuyến PT và cát tuyến q
 <p align="center">
   <img src="../../assets/geometry/19/19-tiep-tuyen-cat-tuyen-v1.svg"
        alt="Minh họa định lý tiếp tuyến và cát tuyến"
-       width="500">
+       width="440">
 </p>
 
 ![Hệ thức độ dài và lỗi sai](../../assets/infographics/19/19-04-he-thuc-do-dai-loi-sai.svg)
