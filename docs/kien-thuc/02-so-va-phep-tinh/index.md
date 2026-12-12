@@ -17,9 +17,17 @@ Từ việc đếm đồ vật đến tính tiền, đo nhiệt độ hay đọc
 
 Tập hợp số tự nhiên \(\mathbb N=\{0;1;2;3;\ldots\}\) dùng để đếm và sắp thứ tự. Có thể mô tả tập hợp bằng cách liệt kê phần tử hoặc nêu tính chất đặc trưng. Ví dụ, tập hợp các số tự nhiên nhỏ hơn 4 là \(A=\{0;1;2;3\}\). Ta viết \(2\in A\), \(4\notin A\).
 
-Trong hệ thập phân, giá trị của một chữ số phụ thuộc vào hàng của nó. Số 35 407 có chữ số 5 ở hàng nghìn nên chữ số này có giá trị 5 000. Trên tia số, số bên trái nhỏ hơn số bên phải. Khi so sánh hai số tự nhiên, số có nhiều chữ số hơn lớn hơn; nếu cùng số chữ số, so sánh lần lượt từ hàng cao nhất.
+Khi liệt kê, viết mỗi phần tử đúng một lần; đổi thứ tự các phần tử không làm thay đổi tập hợp. Tập hợp số tự nhiên khác 0 là \(\mathbb N^*=\{1;2;3;\ldots\}\). Chẳng hạn \(\{n\in\mathbb N^*\mid n\le3\}=\{1;2;3\}\); nếu dùng \(\mathbb N\) thay cho \(\mathbb N^*\) thì có thêm 0.
+
+Trong hệ thập phân, giá trị của một chữ số phụ thuộc vào hàng của nó. Số 35 407 có chữ số 5 ở hàng nghìn nên chữ số này có giá trị 5 000. Mười đơn vị của một hàng bằng một đơn vị của hàng ngay bên trái. Chẳng hạn \(40\,306=4\cdot10\,000+3\cdot100+6\). Khi lập một số có nhiều chữ số, chữ số đầu tiên không được là 0. Với các chữ số 0, 2, 8 dùng mỗi chữ số một lần, số có ba chữ số nhỏ nhất là 208.
+
+Số La Mã trong phạm vi 1–30 dùng I, V, X với giá trị 1, 5, 10; IV biểu diễn 4 và IX biểu diễn 9. Các số 1–10 lần lượt viết I, II, III, IV, V, VI, VII, VIII, IX, X. Thêm X hoặc XX trước cách ghi 1–10 để được 11–20 hoặc 21–30. Ví dụ XIX là 19, còn 27 viết XXVII.
+
+Trên tia số, số bên trái nhỏ hơn số bên phải. Khi so sánh hai số tự nhiên, số có nhiều chữ số hơn lớn hơn; nếu cùng số chữ số, so sánh lần lượt từ hàng cao nhất.
 
 **Ví dụ.** So sánh 58 203 và 58 230. Hai số bằng nhau ở các hàng chục nghìn, nghìn và trăm; tại hàng chục, \(0<3\), nên \(58\,203<58\,230\).
+
+Số liền sau của \(a\) là \(a+1\); với \(a>0\), số liền trước là \(a-1\). Số 0 không có số tự nhiên liền trước. Nếu \(a<b\) và \(b<c\) thì \(a<c\) (tính chất bắc cầu). Dấu \(\le\) và \(\ge\) cho phép trường hợp bằng nhau: chẳng hạn \(4<n\le7\), với \(n\in\mathbb N\), cho ba số 5, 6, 7.
 
 <div data-thcs-cd-application="NUM02MICRO_001">Vận dụng chưa tải.</div>
 
@@ -34,13 +42,15 @@ Trong hệ thập phân, giá trị của một chữ số phụ thuộc vào h�
 
 Trong tập số tự nhiên, cộng và nhân luôn cho số tự nhiên. Phép trừ \(a-b\) cần \(a\ge b\). Khi chia \(a\) cho \(b\ne0\), ta có \(a=bq+r\), với \(q,r\) là số tự nhiên và \(0\le r<b\); nếu \(r=0\) thì chia hết.
 
+**Ví dụ.** Có 86 quyển sách, mỗi hộp chứa tối đa 12 quyển. Vì \(86=12\cdot7+2\), đóng được 7 hộp đầy và còn 2 quyển; cần ít nhất 8 hộp để chứa hết. Phân biệt câu hỏi số hộp đầy với số hộp tối thiểu.
+
 > **TÍNH CHẤT — Giao hoán, kết hợp và phân phối**
 >
-> Cộng và nhân có tính giao hoán, kết hợp; phép nhân phân phối đối với phép cộng: \(a(b+c)=ab+ac\). Không đổi chỗ tùy ý trong phép trừ hoặc phép chia.
+> Cộng và nhân có tính giao hoán, kết hợp; phép nhân phân phối đối với phép cộng: \(a(b+c)=ab+ac\). Không đổi chỗ tùy ý trong phép trừ hoặc phép chia. Ta có \(a+0=a\), \(a\cdot1=a\), \(a\cdot0=0\). Nếu \(b\ge c\), tính thuận tiện bằng \(a(b-c)=ab-ac\), ví dụ \(19\cdot49=19(50-1)=950-19=931\).
 
 **Ví dụ.** \(37\cdot25+63\cdot25=(37+63)\cdot25=2500\).
 
-Lũy thừa \(a^n\) với \(n\) nguyên dương là tích của \(n\) thừa số bằng \(a\). Với số mũ tự nhiên và các biểu thức xác định:
+Lũy thừa \(a^n\) với \(n\) nguyên dương là tích của \(n\) thừa số bằng \(a\); \(a\) là cơ số, \(n\) là số mũ. Ta có \(a^1=a\); \(a^2\) gọi là bình phương, \(a^3\) gọi là lập phương. Các số 0, 1, 4, 9, 16, ... là số chính phương. Lũy thừa của 10 giúp viết gọn giá trị các chữ số, chẳng hạn \(52\,084=5\cdot10^4+2\cdot10^3+8\cdot10+4\). Với số mũ tự nhiên và các biểu thức xác định:
 
 > **CÔNG THỨC — Các phép tính với lũy thừa**
 >
@@ -51,6 +61,8 @@ Lũy thừa \(a^n\) với \(n\) nguyên dương là tích của \(n\) thừa s�
 Khi tính biểu thức, thực hiện trong ngoặc trước, sau đó lũy thừa, nhân và chia, cuối cùng cộng và trừ. Các phép cùng mức thực hiện từ trái sang phải.
 
 **Ví dụ.** \(24-3\cdot2^2+18:3=24-12+6=18\).
+
+Nếu biểu thức có chứa chữ, thay đúng số đã cho rồi tính theo thứ tự trên. Ví dụ với \(a=6\), \(b=4\), ta có \(2(a+b)-3^2=2\cdot10-9=11\). Khi lập biểu thức từ đề thực tế, ghi từng đại lượng theo dữ kiện rồi ghép các phép tính; chẳng hạn mua 4 vở giá 7 000 đồng và 2 bút giá 5 000 đồng, đưa 50 000 đồng thì tiền thừa là \(50\,000-(4\cdot7\,000+2\cdot5\,000)=12\,000\) đồng.
 
 **Lỗi thường gặp.** \(8+2\cdot3=14\), không phải 30. \((-2)^4=16\), còn \(-2^4=-16\), vì dấu trừ ở ngoài lũy thừa.
 
