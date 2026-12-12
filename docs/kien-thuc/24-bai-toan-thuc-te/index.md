@@ -90,6 +90,14 @@ Cần đặc biệt chú ý **giá trị gốc** mà phần trăm được tính
 
 Với 800 000 đồng giảm 15%, trả 680 000 đồng. Nếu sau giảm 20% còn 960 000 đồng, giá ban đầu 960 000/0,8=1 200 000 đồng. Khi giá một đơn vị cố định, tổng tiền tỉ lệ thuận số lượng; với quãng đường cố định và vận tốc dương, thời gian tỉ lệ nghịch vận tốc.
 
+Nếu đơn giá thay đổi theo từng bậc, hãy chia số lượng thành các phần theo đúng giới hạn của từng bậc, tính tiền mỗi phần rồi cộng lại. Không lấy toàn bộ số lượng nhân với đơn giá của bậc cuối.
+
+**Ví dụ.** Một bảng giá nước giả định tính 10 m³ đầu tiên với giá 6 000 đồng/m³, 10 m³ tiếp theo với giá 8 000 đồng/m³ và phần vượt 20 m³ với giá 10 000 đồng/m³. Với 23 m³, tiền nước (chưa tính phụ phí) là
+\[
+10\cdot6\,000+10\cdot8\,000+3\cdot10\,000=170\,000
+\]
+đồng. Kiểm tra \(10+10+3=23\) m³.
+
 <div data-thcs-cd-application="MOD24MICRO_007">Vận dụng chưa tải.</div>
 
 <div data-thcs-cd-application="MOD24MICRO_009">Vận dụng chưa tải.</div>
@@ -169,6 +177,8 @@ Quy trình:
 4. kiểm tra điều kiện;
 5. kết luận.
 
+Với bài toán lớp 6 có thể tìm trực tiếp bằng phép tính ngược, không cần lập phương trình. Ví dụ, một quầy bán vé đồng giá 25 000 đồng/vé. Buổi sáng bán được 40 vé, cả ngày thu 1 750 000 đồng. Cả ngày bán \(1\,750\,000:25\,000=70\) vé; buổi chiều bán \(70-40=30\) vé. Kiểm tra \((40+30)\cdot25\,000=1\,750\,000\) đồng.
+
 Một số cộng 7 bằng 25: x+7=25, x=18. Bài giới hạn ngân sách: có 100 000 đồng, mỗi quyển 12 000 đồng, số quyển n nguyên không âm thỏa 12 000n≤100 000; mua nhiều nhất 8 quyển. Kiểm 9 quyển vượt ngân sách.
 
 <div data-thcs-cd-application="MOD24MICRO_010">Vận dụng chưa tải.</div>
@@ -208,6 +218,10 @@ Có thể cần:
 - tính phần trăm;
 - so sánh dữ liệu;
 - đưa ra nhận xét.
+
+Muốn tìm trung bình theo thời gian của nhiều giai đoạn, tính tổng lượng ở tất cả giai đoạn rồi chia cho tổng thời gian. Nếu chỉ biết trung bình của mỗi giai đoạn, nhân trung bình đó với thời gian tương ứng để tìm tổng lượng.
+
+**Ví dụ.** Trong 3 tháng đầu, một cửa hàng bán trung bình 120 quyển vở/tháng; trong 2 tháng tiếp theo, trung bình 170 quyển/tháng. Trung bình cả 5 tháng là \((3\cdot120+2\cdot170):5=140\) quyển/tháng, không phải \((120+170):2=145\), vì hai giai đoạn dài khác nhau.
 
 Khảo sát 40 bạn, 16 chọn cầu lông: tỉ lệ 40%. Không suy kết quả của cả trường nếu lớp không đại diện. Hộp có 4 thẻ đỏ,6 xanh, trộn đều, rút một thẻ: xác suất đỏ 4/10=2/5; nếu thử 20 lần có 9 đỏ, tần số thực nghiệm 9/20. Phân biệt mô hình và quan sát.
 
