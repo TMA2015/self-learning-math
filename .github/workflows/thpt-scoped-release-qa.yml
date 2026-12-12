@@ -81,14 +81,14 @@ jobs:
           python-version: '3.12'
       - name: Build exact product and exercise pilot in isolation
         env:
-          PRODUCT_SHA: a3f909f0b33d3d62ccf6e88da9b9f5ed4fdb5796
+          PRODUCT_SHA: 80395df937d0c70214078253ebac66c04f5c9fd8
         run: |
           set -euo pipefail
           test "$GITHUB_EVENT_NAME" = push
           test "$(git diff --name-only HEAD^ HEAD)" = ".github/workflows/thpt-scoped-release-qa.yml"
           git checkout --detach "$PRODUCT_SHA"
           test "$(git rev-parse HEAD)" = "$PRODUCT_SHA"
-          test "$(git diff --name-only 12237ca366f816e51e400a64d00c658db960bbab HEAD)" = "$(printf '%s\n' docs/assets/javascripts/anchor-library-v1.js docs/assets/javascripts/thpt-r3-catalog-v1.js hooks/topic_markdown_fixes.py scripts/assemble-thpt-site.cjs)"
+          test "$(git diff --name-only a3f909f0b33d3d62ccf6e88da9b9f5ed4fdb5796 HEAD)" = "$(printf '%s\n' docs/assets/javascripts/anchor-library-v1.js hooks/topic_markdown_fixes.py)"
           export BASE_SHA="$(git rev-parse origin/main)" HEAD_SHA="$PRODUCT_SHA"
           node scripts/qa-current-product.cjs self-test
           node - <<'NODE'
@@ -134,6 +134,10 @@ jobs:
                   if part=="bai-tap":
                       assert view.count('data-practice-bank-v2=')==(0 if i==0 else 1),src
                       assert 'class="practice-ui-v2-banner"' not in view,src
+                      if slug[:2]=="25":
+                          assert view.count('href="../../../luyen-tap/bai-mau-tieu-bieu/?topic=CT25"')==1,src
+                          assert 'href="../kho-bai-mo-neo/"' not in view and 'href="../bai-toan-kinh-dien/"' not in view,src
+                          assert 'href="../thu-vien-de-luyen/"' in view and 'href="../tu-danh-gia-ky-nang-thi/"' in view,src
                   else:
                       assert view.count('data-readiness-check-v1=')==(0 if slug[:2] in ('01','22','24','25') else 1),src
           print("GOLDEN SOURCE ROUTES PASS 50; 25 Knowledge sources unchanged")
@@ -167,6 +171,8 @@ jobs:
           }
           assert.equal(a25.filter(q=>q.representative).length,10);
           assert(fs.readFileSync("site/"+legacy+"index.html","utf8").includes("data-slm-a25-legacy"));
+          const practiceHTML=fs.readFileSync("site/"+practice+"index.html","utf8");
+          assert(practiceHTML.includes('luyen-tap/bai-mau-tieu-bieu/?topic=CT25'),"actual CĐ25 Practice link missing");
           console.log("A25 ASSEMBLED SOURCE PASS 11 identities, 10 representative, native deep links, 294 unique records, 44 models");
           fs.mkdirSync(out,{recursive:true});
           (async()=>{
@@ -181,7 +187,7 @@ jobs:
             const waitModels=async()=>{await section().waitFor({state:"visible"});await page.locator("[data-slm-a25-rail]").waitFor({state:"visible"});};
             const redirect=async(query,topic,mode)=>{
              await page.goto(base+legacy+query,{waitUntil:"domcontentloaded"}).catch(e=>{if(!/ERR_ABORTED|interrupted|cancelled/i.test(String(e)))throw e;});
-             await page.waitForURL(u=>u.pathname==="/"+models&&u.searchParams.get("topic")===topic&&u.searchParams.get("a25")===mode);
+             await page.waitForURL(u=>u.pathname==="/"+models&&u.searchParams.get("topic")===topic&&u.searchParams.get("a25")===mode,{waitUntil:"domcontentloaded"});
              await waitModels();
             };
             try{
@@ -215,7 +221,7 @@ jobs:
              assert.equal(await page.locator("#anchor-25-002").count(),1);
              await page.goto(base+practice,{waitUntil:"load"});
              const link=page.locator('article.md-typeset .practice-extra-route a[href*="luyen-tap/bai-mau-tieu-bieu/"]');
-             assert.equal(await link.count(),1);assert.equal(await page.locator('article.md-typeset .practice-extra-route a[href*="kho-bai-mo-neo"]').count(),0);
+             await link.waitFor({state:"visible"});assert.equal(await link.count(),1,"one canonical CĐ25 discovery link");assert.equal(await page.locator('article.md-typeset .practice-extra-route a[href*="kho-bai-mo-neo"]').count(),0);
              const oldNav=await page.locator(".md-sidebar--primary a[href]").evaluateAll(a=>a.filter(x=>/\/kien-thuc\/25-tong-hop-on-thi-10\/(?:kho-bai-mo-neo|bai-toan-kinh-dien)\/(?:index\.html)?$/.test(x.pathname)).length);
              assert.equal(oldNav,0);
              await link.click();await page.waitForURL(u=>u.pathname==="/"+models&&u.searchParams.get("topic")==="CT25");await waitModels();
@@ -227,7 +233,7 @@ jobs:
              assert.equal(await page.evaluate(()=>localStorage.getItem("a25-navigation-sentinel")),"do-not-change");
              assert.deepEqual(errors,[]);
              console.log("A25 BROWSER PASS",engine,width,"representative, supplemental, related, legacy redirect, native routes, sidebar, Written regression");
-            }catch(e){failures.push({engine,width,error:String(e),pageErrors:errors});console.error("A25 BROWSER FAIL",engine,width,String(e));await page.screenshot({path:out+"/a25-FAIL-"+engine+"-"+width+".png"}).catch(()=>{});}
+            }catch(e){failures.push({engine,width,error:String(e),stack:e.stack,url:page.url(),pageErrors:errors});console.error("A25 BROWSER FAIL",engine,width,e.stack,page.url());await page.screenshot({path:out+"/a25-FAIL-"+engine+"-"+width+".png"}).catch(()=>{});}
             await ctx.close();await browser.close();
            }
            console.log("A25 REPORT",JSON.stringify(failures));assert.deepEqual(failures,[]);
