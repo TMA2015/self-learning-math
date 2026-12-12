@@ -428,6 +428,15 @@
     const untagged=all.filter(q=>!questionSkills(q).length);
     if(untagged.length)groups.push({id:"legacy-untagged",title:"Bài luyện bổ sung",pool:untagged});
     if(new Set(["all",...groups.map(g=>g.id)]).size!==groups.length+1)throw Error("Topic practice group identity");
+    if(bank.topic?.id==="25-tong-hop-on-thi-10"){
+      const strategy=groups.find(g=>g.id==="chien-luoc-thi");
+      const strategySkills=new Set(["quan-ly-thoi-gian","phan-loai-loi","checklist-chua-de"]);
+      const strategyPool=all.filter(q=>questionSkills(q).some(skill=>strategySkills.has(skill)));
+      if(!strategy||!strategyPool.length||strategy.pool.length!==strategyPool.length||strategyPool.some(q=>!strategy.pool.includes(q)))throw Error("THCS_CD25_ROLE_SCOPE");
+      const academic=all.filter(q=>!strategyPool.includes(q));
+      if(!academic.length)throw Error("THCS_CD25_ACADEMIC_EMPTY");
+      return [{id:"all",title:"Luyện tập tổng hợp Toán",pool:academic},...groups];
+    }
     return [{id:"all",title:"Luyện tập tổng hợp",pool:all},...groups];
   };
 
@@ -436,6 +445,7 @@
       this.root = root;
       this.bank = bank;
       this.levels = levels;
+      this.levelLabels = topicLevelLabels(bank);
       this.golden = golden;
       this.questions = bank.questions || [];
       if (golden) {
@@ -588,7 +598,7 @@
           const select=document.createElement("select");
           select.setAttribute("aria-label","Mức độ");
           select.dataset.thcsCdLevelSelect="1";
-          for(const [key,title] of [["mixed","Hỗn hợp"],...Object.entries(TOPIC_PRACTICE_LEVELS).map(([k,v])=>[k,v.replace(/^\d\. /,"")])]){
+          for(const [key,title] of [["mixed","Hỗn hợp"],...Object.entries(this.levelLabels).map(([k,v])=>[k,v.replace(/^\d\. /,"")])]){
             const option=document.createElement("option");option.value=key;option.textContent=title;option.toggleAttribute("disabled",!this.topicLevelAvailable(key));select.append(option);
           }
           select.value=this.pendingLevel;
@@ -803,7 +813,7 @@
       this.fullSolutionViewed = false;
       this.hintButton = null;
       this.progressEl.textContent = `Câu ${this.index + 1}/${this.session.length} · Đúng ${this.score}`;
-      this.metaEl.textContent = [question?.tags?.layer && question.tags.layer !== "KNTT-Core" ? question.tags.layer : null, this.levels ? TOPIC_PRACTICE_LEVELS[this.level] : this.difficultyLabel(question.difficulty), this.skillLabel(question)].filter(Boolean).join(" · ");
+      this.metaEl.textContent = [question?.tags?.layer && question.tags.layer !== "KNTT-Core" ? question.tags.layer : null, this.levels ? this.levelLabels[this.level] : this.difficultyLabel(question.difficulty), this.skillLabel(question)].filter(Boolean).join(" · ");
       this.questionEl.textContent = question.question;
       this.renderDiagram(question);
       this.optionsEl.innerHTML = "";
@@ -1777,11 +1787,19 @@
   }
 
   const TOPIC_PRACTICE_LEVELS={core:"1. Cơ bản (Core)",apply:"2. Vận dụng",combine:"3. Phối hợp",advanced:"4. Nâng cao"};
+  const TOPIC_NON_CORE_LEVELS={basic:"1. Cơ bản",apply:"2. Vận dụng",combine:"3. Phối hợp",advanced:"4. Nâng cao"};
+  const nonCoreTopic=bank=>["22-dai-luong-dac-trung","24-bai-toan-thuc-te","25-tong-hop-on-thi-10"].includes(bank.topic?.id);
+  const topicLevelLabels=bank=>nonCoreTopic(bank)?TOPIC_NON_CORE_LEVELS:TOPIC_PRACTICE_LEVELS;
   const resolveTopicPracticeLevels=(bank,workspace)=>{
-    const placements=bank.practice_levels,keys=Object.keys(TOPIC_PRACTICE_LEVELS);
+    const special=nonCoreTopic(bank),first=special?"basic":"core";
+    const placements=bank.practice_levels,keys=Object.keys(topicLevelLabels(bank));
+    if(special){
+      if(bank.topic.id==="22-dai-luong-dac-trung"){if(workspace!==null)throw Error("THCS_CD_BRIDGE_SCOPE");}
+      else if(!workspace||workspace.topic!==bank.topic.id||!Array.isArray(workspace.cards)||workspace.cards.some(c=>c.layer==="KNTT-Core"))throw Error("THCS_CD_SPECIAL_SCOPE");
+    }else if(!workspace||workspace.topic!==bank.topic.id||!Array.isArray(workspace.cards))throw Error("THCS_CD_LEVEL_SOURCE");
     if(!placements||Object.keys(placements).length!==keys.length||keys.some(k=>!Array.isArray(placements[k])))throw Error("THCS_CD_LEVEL_METADATA");
     const byId=new Map(bank.questions.map(q=>[q.id,q])),used=new Set(),levels={};
-    const coreSkills=new Set(workspace.cards.filter(c=>c.layer==="KNTT-Core").flatMap(c=>c.skills));
+    const coreSkills=new Set((workspace?.cards||[]).filter(c=>c.layer==="KNTT-Core").flatMap(c=>c.skills));
     for(const key of keys){
       levels[key]=placements[key].map(id=>{
         const q=byId.get(id);if(!q||used.has(id))throw Error("THCS_CD_LEVEL_ID "+id);
@@ -1789,7 +1807,7 @@
         used.add(id);return q;
       });
     }
-    if(!levels.core.length||used.size!==bank.questions.length)throw Error("THCS_CD_LEVEL_COVERAGE");
+    if(!levels[first].length||used.size!==bank.questions.length)throw Error("THCS_CD_LEVEL_COVERAGE");
     return levels;
   };
 
@@ -1809,8 +1827,9 @@
           if(!golden||!route)throw Error("THCS_CD_LEVEL_ROUTE");
           const workspaceName=`topic${route[1].slice(0,2)}-learning-workspace.json`;
           if(profile&&profile!==workspaceName)throw Error("THCS_CD_LEVEL_ROUTE");
-          const workspace=await fetchJson(`${siteRootFromPath()}/assets/data/curriculum/${workspaceName}`);
-          if(workspace.topic!==route[1]||!Array.isArray(workspace.cards))throw Error("THCS_CD_LEVEL_SOURCE");
+          const bridge=route[1]==="22-dai-luong-dac-trung";
+          if(bridge&&profile)throw Error("THCS_CD_BRIDGE_SCOPE");
+          const workspace=bridge?null:await fetchJson(`${siteRootFromPath()}/assets/data/curriculum/${workspaceName}`);
           levels=resolveTopicPracticeLevels(bank,workspace);
         }
         new PracticeEngineV2(root, bank, levels, golden||Boolean(levels));
