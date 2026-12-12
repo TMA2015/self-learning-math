@@ -81,15 +81,14 @@ jobs:
           python-version: '3.12'
       - name: Build exact product and exercise pilot in isolation
         env:
-          PRODUCT_SHA: 94aec1cb8eaa7aef765fded56bea0298bc638ad8
+          PRODUCT_SHA: 371383e5ac7995e6cec2ce51f70d5c468ef09f2a
         run: |
           set -euo pipefail
           test "$GITHUB_EVENT_NAME" = push
           test "$(git diff --name-only HEAD^ HEAD)" = ".github/workflows/thpt-scoped-release-qa.yml"
           git checkout --detach "$PRODUCT_SHA"
           test "$(git rev-parse HEAD)" = "$PRODUCT_SHA"
-          test "$(git diff --name-only 53d56d6aeb008aaa9487b201dbefe8c84b604f28 HEAD | wc -l)" = 4
-          git diff --name-only 53d56d6aeb008aaa9487b201dbefe8c84b604f28 HEAD
+          test "$(git diff --name-only 94aec1cb8eaa7aef765fded56bea0298bc638ad8 HEAD)" = "$(printf '%s\n' docs/assets/javascripts/practice-engine-v2.js docs/assets/javascripts/thpt-r3-catalog-v1.js)"
           export BASE_SHA="$(git rev-parse origin/main)" HEAD_SHA="$PRODUCT_SHA"
           node scripts/qa-current-product.cjs self-test
           node - <<'NODE'
@@ -139,8 +138,24 @@ jobs:
           curl -fsS http://127.0.0.1:8765/ >/dev/null
           node - <<'NODE'
           const assert=require("node:assert/strict"),fs=require("node:fs"),path=require("node:path"),pw=require("playwright"),base="http://127.0.0.1:8765/",out=process.env.RUNNER_TEMP+"/topic-pilot-screens";
-          const slugs=fs.readdirSync("docs/kien-thuc").filter(x=>/^\d{2}-/.test(x)&&fs.existsSync("docs/kien-thuc/"+x+"/index.md")).sort();
-          const special=new Set(["01","22","24","25"]),representative=new Set(["01","02","10","17","19","21","22","23","24","25"]);
+          const slugs=fs.readdirSync("docs/kien-thuc").filter(x=>/^\d{2}-/.test(x)&&fs.existsSync("docs/kien-thuc/"+x+"/index.md")&&!x.startsWith("01-")).sort();
+          const code=fs.readFileSync("docs/assets/javascripts/practice-engine-v2.js","utf8");
+          const slice=(a,b)=>{const i=code.indexOf(a),j=code.indexOf(b,i+1);assert(i>=0&&j>i);return code.slice(i,j)};
+          const buildGroups=new Function(slice("  const questionSkills =","  const questionVariantGroup")+slice("  const buildSkillGroups =","  const rankWeakSkills")+slice("  const buildTopicPracticeGroups=","  class PracticeEngineV2")+"return buildTopicPracticeGroups;")();
+          const banks=new Map(),richCases=new Map();
+          for(const slug of slugs){
+           const version=({"02":"v4","03":"v4","04":"v6","21":"v2"})[slug.slice(0,2)]||"v1";
+           const file="docs/assets/data/practice/"+slug+"-"+version+".manifest.json",bank=JSON.parse(fs.readFileSync(file,"utf8"));
+           bank.questions=bank.sources.flatMap(p=>JSON.parse(fs.readFileSync(path.resolve(path.dirname(file),p),"utf8")).questions);
+           assert.equal(bank.questions.length,bank.question_count);const groups=buildGroups(bank);
+           assert.equal(groups[0].pool.length,bank.question_count);
+           assert.deepEqual(groups.slice(1).flatMap(g=>g.pool.map(q=>q.id)).sort(),bank.questions.map(q=>q.id).sort());
+           banks.set(slug,{bank,groups});
+           for(const q of bank.questions.filter(q=>q.response_type)){if(!richCases.has(q.response_type))richCases.set(q.response_type,{slug,q});}
+           console.log("GROUP SOURCE PASS",slug,bank.question_count,groups.map(g=>g.id+":"+g.pool.length).join(","),bank.questions.filter(q=>q.response_type).length);
+          }
+          assert.equal(banks.size,24);console.log("RICH TYPES",JSON.stringify([...richCases].map(([type,x])=>[type,x.slug,x.q.id])));
+          const representative=new Set(["02","04","10","17","19","21","22","23","25",...[...richCases.values()].map(x=>x.slug.slice(0,2))]);
           fs.mkdirSync(out,{recursive:true});
           (async()=>{
            const failures=[];
@@ -148,52 +163,90 @@ jobs:
             const browser=await pw[engine].launch({headless:true}),ctx=await browser.newContext({viewport:{width,height:900},serviceWorkers:"block"});
             await ctx.route("**/*",r=>{const u=new URL(r.request().url());if(u.origin===new URL(base).origin)return r.continue();if(u.origin==="https://cdn.jsdelivr.net"&&u.pathname.startsWith("/npm/mathjax@3/es5/")){const root=path.resolve("node_modules/mathjax/es5"),f=path.resolve(root,u.pathname.split("/es5/")[1]);if(f.startsWith(root+path.sep)&&fs.existsSync(f)&&fs.statSync(f).isFile())return r.fulfill({path:f})}return r.abort()});
             const page=await ctx.newPage(),errors=[];page.on("pageerror",e=>errors.push(e.message));
+            const readAttempt=id=>page.evaluate(id=>JSON.parse(localStorage.getItem("toan-thcs-practice-v1")||"{}").questions?.[id]?.attempted||0,id);
             try{
-             for(const slug of slugs.filter(x=>engine==="chromium"&&width===1440||representative.has(x.slice(0,2)))){
-              const topic=slug.slice(0,2);
-              for(const part of ["bai-tap","tu-kiem-tra"]){
-               const route="kien-thuc/"+slug+"/"+part+"/";
-               try{
-                assert((await page.goto(base+route,{waitUntil:"load"})).ok());
-                await page.locator('body[data-slm-r3-shell="1"][data-slm-r3-thcs="1"]').waitFor({state:"attached"});
-                const nav=page.locator('[data-thcs-cd-golden-page="'+topic+':'+part+'"] nav');
-                await nav.waitFor({state:"visible"});
-                assert.equal(await nav.locator("a").count(),topic==="01"||topic==="25"?3:4);
-                const style=await nav.locator("a").first().evaluate(a=>({height:a.getBoundingClientRect().height,display:getComputedStyle(a).display}));
-                assert(style.height>=36,JSON.stringify(style));
-                assert.equal(await page.locator(".lesson-switcher").count(),0);
-                await page.locator("h1[data-slm-r3-exercise-title]").waitFor({state:"visible"});
-                if(part==="bai-tap"&&topic!=="01"){
-                 const root=page.locator("[data-practice-bank-v2][data-practice-ready-v2='true']");
-                 await root.waitFor({state:"attached"});
-                 await page.waitForFunction(()=>Number(document.querySelector("[data-practice-bank-v2]")?.dataset.practiceQuestionCount)>0);
-                 assert.equal(await page.locator(".practice-load-error").count(),0);
-                 if(["10","19"].includes(topic))await page.locator("[data-thcs-cd-practice-hub]").waitFor({state:"visible"});
+             for(const [slug,{bank,groups}] of banks){
+              if(!(engine==="chromium"&&width===1440)&&!representative.has(slug.slice(0,2)))continue;
+              const topic=slug.slice(0,2),url=base+"kien-thuc/"+slug+"/bai-tap/";
+              try{
+               assert((await page.goto(url,{waitUntil:"load"})).ok());
+               const hub=page.locator("[data-thcs-cd-practice-hub]"),root=page.locator("[data-practice-bank-v2]"),dialog=page.locator("dialog[data-thcs-cd-practice-dialog]");
+               await hub.waitFor({state:"visible",timeout:15000});
+               assert.equal(Number(await root.getAttribute("data-practice-question-count")),bank.question_count);
+               const tiles=hub.locator("[data-thcs-cd-practice-group]");
+               assert.equal(await tiles.count(),groups.length);
+               for(const group of groups){
+                const tile=hub.locator('[data-thcs-cd-practice-group="'+group.id+'"]');
+                await tile.click();await dialog.waitFor({state:"visible"});
+                const ids=(await root.getAttribute("data-session-question-ids")).split(",").filter(Boolean);
+                assert(ids.length>0&&ids.length<=10&&new Set(ids).size===ids.length&&ids.every(id=>group.pool.some(q=>q.id===id)),slug+" pool "+group.id);
+                const pager=root.locator("[data-slm-r3-end-pager] button");
+                assert.equal(await pager.count(),ids.length);
+                if(group.id==="all"){
+                 assert.equal(await root.locator("[data-thcs-cd-level-select]").count(),bank.practice_levels?1:0);
+                 const q=bank.questions.find(q=>q.id===ids[0]),before=await readAttempt(q.id);
+                 if(q.response_type){
+                  const fields=q.response_type==="numeric_fields"?q.answer_contract.fields:[q.answer_contract];
+                  const inputs=root.locator(".practice-rich-input");assert.equal(await inputs.count(),fields.length);
+                  await root.locator("button[type=submit]").click();assert.equal(await readAttempt(q.id),before);
+                  for(let i=0;i<fields.length;i++)await inputs.nth(i).fill(String(fields[i].expected));
+                  await root.locator("button[type=submit]").click();
+                 }else await root.locator('.practice-option[data-original-index="'+q.answer+'"]').click();
+                 await root.locator(".practice-feedback.is-correct").waitFor({state:"visible"});
+                 assert.equal(await readAttempt(q.id),before+1);
+                 if(ids.length>1){await pager.nth(1).click();await pager.first().click();assert.equal(await readAttempt(q.id),before+1);await root.locator(".practice-feedback.is-correct").waitFor({state:"visible"});}
+                 await page.screenshot({path:out+"/"+topic+"-modal-"+engine+"-"+width+".png"});
                 }
-                if(part==="tu-kiem-tra"&&!special.has(topic)){
-                 const root=page.locator("[data-readiness-check-v1][data-slm-r3-end-surface]");
-                 const jump=root.locator(".g10sc-jump");
-                 await jump.waitFor({state:"visible"});
-                 const buttons=jump.getByRole("button");assert(await buttons.count()>0);
-                 const n=await buttons.count();
-                 await root.locator(".readiness-option").first().click();
-                 const chosen=await root.locator("input:checked").getAttribute("value");
-                 await buttons.nth(n-1).click();await buttons.first().click();
-                 assert.equal(await root.locator("input:checked").getAttribute("value"),chosen);
-                 assert.equal(await root.locator(".readiness-result:visible").count(),0);
-                 assert.equal(await root.locator(".readiness-review-item").count(),0);
-                }else if(part==="tu-kiem-tra"){
-                 assert.equal(await page.locator("[data-readiness-check-v1]").count(),0);
-                }
-                if(representative.has(topic)&&width===1440)await page.screenshot({path:out+"/"+topic+"-"+part+"-"+engine+".png"});
-                console.log("GOLDEN ROUTE PASS",engine,width,topic,part);
-               }catch(e){failures.push({engine,width,topic,part,error:String(e)});console.error("GOLDEN ROUTE FAIL",engine,width,topic,part,String(e));await page.screenshot({path:out+"/"+topic+"-"+part+"-"+engine+"-"+width+"-FAIL.png"}).catch(()=>{});}
-              }
+                await dialog.getByRole("button",{name:"Đóng bài luyện tập"}).click();
+                await dialog.waitFor({state:"hidden"});
+                assert.equal(await tile.evaluate(x=>x===document.activeElement),true);
+               }
+               assert.equal(await page.locator("[data-slm-lower-topic-models]").count(),0);
+               console.log("GOLDEN PRACTICE PASS",engine,width,slug,groups.length);
+              }catch(e){failures.push({engine,width,slug,error:String(e)});console.error("GOLDEN PRACTICE FAIL",engine,width,slug,String(e));await page.screenshot({path:out+"/"+topic+"-FAIL-"+engine+"-"+width+".png"}).catch(()=>{});}
              }
+             // Force each actual rich-answer type into a fresh set by marking other
+             // questions attempted only in this isolated test browser. No live data.
+             for(const [type,{slug,q}] of richCases){
+              if(engine!=="chromium"||width!==1440)continue;
+              try{
+               const {bank}=banks.get(slug),url=base+"kien-thuc/"+slug+"/bai-tap/";
+               await page.goto(url,{waitUntil:"load"});
+               const hub=page.locator("[data-thcs-cd-practice-hub]"),root=page.locator("[data-practice-bank-v2]");
+               await hub.waitFor({state:"visible"});
+               const tile=hub.locator('[data-thcs-cd-practice-group="all"]');await tile.click();
+               const other=bank.questions.find(x=>x.id!==q.id&&!x.response_type);
+               await page.evaluate(ids=>localStorage.setItem("toan-thcs-practice-v1",JSON.stringify({questions:Object.fromEntries(ids.map(id=>[id,{attempted:1,correct:1}])),tags:{},observed_signals:[]})),bank.questions.filter(x=>x.id!==q.id&&x.id!==other.id).map(x=>x.id));
+               await root.getByRole("button",{name:"Bộ 10 câu mới",exact:true}).click();
+               const ids=(await root.getAttribute("data-session-question-ids")).split(",");
+               assert(ids.includes(q.id)&&ids.includes(other.id)&&ids.length===2);
+               const pager=root.locator("[data-slm-r3-end-pager] button");await pager.nth(ids.indexOf(q.id)).click();
+               const fields=q.response_type==="numeric_fields"?q.answer_contract.fields:[q.answer_contract],inputs=root.locator(".practice-rich-input");
+               await root.locator("button[type=submit]").click();assert.equal(await readAttempt(q.id),0);
+               for(let i=0;i<fields.length;i++)await inputs.nth(i).fill(String(fields[i].expected));
+               await root.locator("button[type=submit]").click();await root.locator(".practice-feedback.is-correct").waitFor({state:"visible"});
+               assert.equal(await readAttempt(q.id),1);await pager.nth(ids.indexOf(other.id)).click();await pager.nth(ids.indexOf(q.id)).click();
+               assert.equal(await readAttempt(q.id),1);assert(await inputs.first().isDisabled());
+               console.log("RICH ACTUAL PASS",type,q.id);
+              }catch(e){failures.push({type,slug,error:String(e)});console.error("RICH ACTUAL FAIL",type,slug,String(e));}
+             }
+             for(const [slug,id] of [["17-thales-dong-dang","WX17-SIM-002"],["19-duong-tron","WX19-CIR-001"],["19-duong-tron","WX19-CIR-002"]]){
+              try{await page.goto(base+"luyen-tap/tu-luan/?topic=CT"+slug.slice(0,2)+"#"+id.toLowerCase(),{waitUntil:"load"});
+               await page.waitForURL(base+"kien-thuc/"+slug+"/bai-tap/#"+id.toLowerCase());
+               const card=page.locator('[data-slm-topic-written-id="'+id+'"] [data-thpt-canonical-item="'+id+'"]');
+               await card.waitFor({state:"visible"});await page.waitForFunction(id=>{const e=document.getElementById(id);if(!e)return false;const r=e.closest(".slm-topic-written-slot").getBoundingClientRect();return r.top<innerHeight&&r.bottom>0},id.toLowerCase(),{timeout:15000});
+               console.log("WRITTEN REGRESSION PASS",engine,width,id);
+              }catch(e){failures.push({engine,width,id,error:String(e)});}
+             }
+             try{await page.goto(base+"kien-thuc/05-7-hang-dang-thuc/bai-tap/#wx05-ent-001",{waitUntil:"load"});
+              await page.waitForURL(u=>u.pathname.endsWith("/luyen-tap/bai-mau-tieu-bieu/")&&u.searchParams.get("pilotItem")==="WX05-ENT-001");
+              await page.locator('dialog[open][data-slm-lower-item-modal="WX05-ENT-001"]').waitFor({state:"visible"});
+              console.log("ANCHOR LEGACY PASS",engine,width);
+             }catch(e){failures.push({engine,width,anchor:String(e)});}
              if(errors.length)failures.push({engine,width,pageErrors:errors});
             }finally{await ctx.close();await browser.close()}
            }
-           console.log("GOLDEN ROUTE REPORT",JSON.stringify(failures));assert.deepEqual(failures,[]);
+           console.log("GOLDEN PRACTICE REPORT",JSON.stringify(failures));assert.deepEqual(failures,[]);
           })().catch(e=>{console.error(e);process.exitCode=1});
           NODE
       - uses: actions/upload-artifact@v4
