@@ -77,9 +77,15 @@ Nếu biểu thức có chứa chữ, thay đúng số đã cho rồi tính theo
 
 Với hai số tự nhiên \(a,b\), \(b\ne0\), nếu có số tự nhiên \(q\) sao cho \(a=bq\), ta nói \(a\) chia hết cho \(b\). Khi đó \(b\) là ước của \(a\), \(a\) là bội của \(b\).
 
+Kí hiệu \(\text{Ư}(a)\) là tập các ước của \(a\), \(\text{B}(b)\) là tập các bội của \(b\). Với \(a>0\), tìm ước bằng cách thử các số từ 1 đến \(a\), hoặc ghép cặp thừa số. Ví dụ \(18=1\cdot18=2\cdot9=3\cdot6\), nên \(\text{Ư}(18)=\{1;2;3;6;9;18\}\). Với \(b>0\), tìm bội bằng cách nhân \(b\) lần lượt với \(0,1,2,\ldots\); chẳng hạn các bội của 7 nhỏ hơn 25 là 0, 7, 14, 21. Số 1 là ước của mọi số tự nhiên; 0 là bội của mọi số tự nhiên khác 0, nhưng không dùng 0 làm số chia.
+
 > **TÍNH CHẤT — Chia hết của tổng và hiệu**
 >
 > Nếu hai số đều chia hết cho cùng một số khác 0 thì tổng của chúng cũng chia hết cho số đó. Hiệu không âm của hai số ấy cũng chia hết cho số đó.
+>
+> Nếu đúng một số hạng không chia hết cho số đang xét, còn tất cả số hạng khác đều chia hết, thì tổng không chia hết; tính chất tương tự áp dụng cho hiệu không âm. Một tích có ít nhất một thừa số chia hết cho một số khác 0 thì tích chia hết cho số đó.
+
+**Ví dụ.** \(42+14-9\) không chia hết cho 7 vì 42 và 14 chia hết cho 7, nhưng 9 không chia hết cho 7. Không suy rằng tổng hai số cùng không chia hết thì không chia hết: 3 và 4 không chia hết cho 7, nhưng \(3+4=7\) chia hết cho 7.
 
 | Chia hết cho | Dấu hiệu |
 |---|---|
@@ -89,7 +95,7 @@ Với hai số tự nhiên \(a,b\), \(b\ne0\), nếu có số tự nhiên \(q\) 
 | 3 | Tổng các chữ số chia hết cho 3 |
 | 9 | Tổng các chữ số chia hết cho 9 |
 
-**Ví dụ.** Số có ba chữ số \(\overline{35a}\) chia hết cho 3 khi \(3+5+a=8+a\) chia hết cho 3. Các chữ số phù hợp là 1, 4, 7.
+**Ví dụ.** Số có ba chữ số \(\overline{35a}\) chia hết cho 3 khi \(3+5+a=8+a\) chia hết cho 3. Các chữ số phù hợp là 1, 4, 7. Khi đề yêu cầu lập số từ một bộ chữ số, xét chữ số đầu khác 0, chữ số cuối theo điều kiện chia hết cho 2 hoặc 5 và tổng chữ số theo điều kiện chia hết cho 3 hoặc 9. Ví dụ, dùng mỗi chữ số 0, 2, 7 đúng một lần để lập số có ba chữ số chia hết cho 5: chữ số cuối phải là 0, nên được 270 và 720.
 
 <div data-thcs-cd-application="NUM02MICRO_004">Vận dụng chưa tải.</div>
 
@@ -101,7 +107,9 @@ Với hai số tự nhiên \(a,b\), \(b\ne0\), nếu có số tự nhiên \(q\) 
 >
 > Số nguyên tố là số tự nhiên lớn hơn 1 có đúng hai ước dương: 1 và chính nó. Hợp số là số tự nhiên lớn hơn 1 có nhiều hơn hai ước dương. Số 0 và số 1 không phải số nguyên tố, cũng không phải hợp số.
 
-Phân tích một số tự nhiên lớn hơn 1 ra thừa số nguyên tố là viết số đó dưới dạng tích các thừa số nguyên tố. Chẳng hạn, \(60=2^2\cdot3\cdot5\), \(84=2^2\cdot3\cdot7\).
+Phân tích một số tự nhiên lớn hơn 1 ra thừa số nguyên tố là viết số đó dưới dạng tích các thừa số nguyên tố. Chẳng hạn, \(60=2^2\cdot3\cdot5\), \(84=2^2\cdot3\cdot7\). Một số nguyên tố được phân tích thành chính nó. Muốn chứng minh một số là hợp số, chỉ cần tìm một ước khác 1 và chính số đó; chẳng hạn \(91=7\cdot13\).
+
+Có hai cách phân tích: theo sơ đồ cây (tách thành tích, tiếp tục tách các thừa số còn là hợp số) hoặc theo sơ đồ cột (chia liên tiếp cho các số nguyên tố đến khi thương bằng 1). Chẳng hạn, tách \(72=8\cdot9=(2\cdot2\cdot2)(3\cdot3)=2^3\cdot3^2\). Theo cách chia liên tiếp, các thương là 36, 18, 9, 3, 1 khi chia lần lượt cho 2, 2, 2, 3, 3. Cả hai cách cho cùng kết quả; kiểm lại bằng phép nhân. Không dừng ở thừa số 9 vì 9 chưa phải số nguyên tố.
 
 <div data-thcs-cd-application="NUM02MICRO_005">Vận dụng chưa tải.</div>
 
