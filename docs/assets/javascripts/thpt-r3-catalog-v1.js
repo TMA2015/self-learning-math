@@ -561,7 +561,7 @@
   const data=JSON.parse(topicWritten.textContent),topic=route.match(/^kien-thuc\/(\d{2})-[a-z0-9-]+\/bai-tap$/)?.[1];
   const sections={written:article.querySelector("[data-slm-lower-topic-written]"),anchor:article.querySelector("[data-slm-lower-topic-models]")};
   if(!sections.written||topic!==data.topic||!Array.isArray(data.items)||!data.items.every(q=>q.primaryTopic===topic&&["written","anchor"].includes(q.role)&&q.model===(q.role==="anchor")))throw Error("THCS_TOPIC_WRITTEN_ROUTE");
-  const pilot=Boolean(article.querySelector(`[data-thcs-cd-golden-page="${topic}:bai-tap"]`))&&["10","19"].includes(topic);
+  const pilot=Boolean(article.querySelector(`[data-thcs-cd-golden-page="${topic}:bai-tap"]`));
   if(pilot){
    // Keep the existing catalog as the only place where models are organized.
    // Old links into a model open the exact same item in the model library.

@@ -420,13 +420,25 @@
     return shuffle(selected);
   };
 
+  const buildTopicPracticeGroups=bank=>{
+    const all=bank.questions;
+    if(!all.length||!Array.isArray(bank.skill_groups)||!bank.skill_groups.length)throw Error("Topic practice groups missing");
+    const skills=[...new Set(all.flatMap(questionSkills))],configured=buildSkillGroups(bank,skills);
+    const groups=configured.map(g=>({id:g.id,title:g.label.replace(/^[A-Z]\.\s*/,""),pool:all.filter(q=>g.skills.includes(questionSkills(q)[0]))})).filter(g=>g.pool.length);
+    const untagged=all.filter(q=>!questionSkills(q).length);
+    if(untagged.length)groups.push({id:"legacy-untagged",title:"Bài luyện bổ sung",pool:untagged});
+    if(new Set(["all",...groups.map(g=>g.id)]).size!==groups.length+1)throw Error("Topic practice group identity");
+    return [{id:"all",title:"Luyện tập tổng hợp",pool:all},...groups];
+  };
+
   class PracticeEngineV2 {
-    constructor(root, bank, levels = null) {
+    constructor(root, bank, levels = null, golden = Boolean(levels)) {
       this.root = root;
       this.bank = bank;
       this.levels = levels;
+      this.golden = golden;
       this.questions = bank.questions || [];
-      if (levels) {
+      if (golden) {
         this.level="mixed";
         this.pendingLevel="mixed";
         root.dataset.thcsCdPracticeLevel="mixed";
@@ -435,7 +447,7 @@
       this.sessionSize = Number(root.dataset.sessionSize || bank.session_size || 10);
       this.skillLabels = bank.skill_labels || {};
       this.bankSkills = Object.keys(this.skillLabels);
-      if (levels) this.bankSkills = this.bankSkills.filter(skill => this.questions.some(q => questionSkills(q).includes(skill)));
+      if (golden) this.bankSkills = this.bankSkills.filter(skill => this.questions.some(q => questionSkills(q).includes(skill)));
       if (!this.bankSkills.length) {
         this.bankSkills = [...new Set(this.questions.flatMap(questionSkills))];
       }
@@ -455,13 +467,13 @@
       this.mode = "normal";
       this.recentSets = loadRecentSets(bank);
       this.focusSkills = [];
-      if(levels)this.mountTopicPracticeHub();
+      if(golden)this.mountTopicPracticeHub();
       else this.renderShell();
       loadKnowledgeGraph().then((graph) => {
         this.knowledgeGraph = graph;
         this.renderRemediation();
       });
-      if(!levels){if (!this.applyRequestedFocus()) this.startNormalSession();}
+      if(!golden){if (!this.applyRequestedFocus()) this.startNormalSession();}
       else if(new URLSearchParams(location.search).get("mode")==="remediation"){
         this.openTopicGroup(this.topicGroups[0],true);
       }
@@ -474,10 +486,8 @@
       const article=this.root.closest("article");if(!article)throw Error("Topic practice article missing");
       article.dataset.slmR3ExercisePage="practice";
       const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n};
-      const all=this.bank.questions.filter(q=>!q.response_type);
-      const configured=this.bank.skill_groups;
-      if(!Array.isArray(configured)||!configured.length)throw Error("Topic practice groups missing");
-      this.topicGroups=[{id:"all",title:"Luyện tập tổng hợp",pool:all},...configured.map(g=>({id:g.id,title:g.label.replace(/^[A-Z]\.\s*/,""),pool:all.filter(q=>g.skills.includes(questionSkills(q)[0]))}))];
+      const all=this.bank.questions;
+      this.topicGroups=buildTopicPracticeGroups(this.bank);
       const grouped=this.topicGroups.slice(1).flatMap(g=>g.pool.map(q=>q.id));
       if(this.topicGroups.some(g=>!g.pool.length)||new Set(grouped).size!==all.length||grouped.length!==all.length)throw Error("Topic practice group coverage");
       const hub=el("section","topic01-golden-hub"),grid=el("div","thpt-r4-practice-sections topic01-golden-grid");
@@ -559,7 +569,7 @@
       this.remediationEl = this.root.querySelector(".practice-remediation");
       this.tutorEl = this.root.querySelector(".practice-tutor");
 
-      if (this.levels) {
+      if (this.golden) {
         this.root.dataset.thcsCdGoldenPractice="1";
         this.root.dataset.slmR3EndSurface="1";
         this.root.closest("article")?.setAttribute("data-slm-r3-exercise-page","");
@@ -567,22 +577,25 @@
         toolbar.querySelector(".practice-title").textContent="Luyện tập tương tác";
         toolbar.querySelector(".practice-title").hidden=true;
         this.subtitleEl.hidden=true;
-        const select=document.createElement("select");
-        select.setAttribute("aria-label","Mức độ");
-        select.dataset.thcsCdLevelSelect="1";
-        for(const [key,title] of [["mixed","Hỗn hợp"],...Object.entries(TOPIC_PRACTICE_LEVELS).map(([k,v])=>[k,v.replace(/^\d\. /,"")])]){
-          const option=document.createElement("option");option.value=key;option.textContent=title;option.disabled=key!=="mixed"&&!this.levels[key].some(q=>this.topicGroup.pool.includes(q));select.append(option);
+        if(this.levels){
+          const select=document.createElement("select");
+          select.setAttribute("aria-label","Mức độ");
+          select.dataset.thcsCdLevelSelect="1";
+          for(const [key,title] of [["mixed","Hỗn hợp"],...Object.entries(TOPIC_PRACTICE_LEVELS).map(([k,v])=>[k,v.replace(/^\d\. /,"")])]){
+            const option=document.createElement("option");option.value=key;option.textContent=title;option.disabled=key!=="mixed"&&!this.levels[key].some(q=>this.topicGroup.pool.includes(q));select.append(option);
+          }
+          select.value=this.pendingLevel;
+          select.addEventListener("change",()=>{this.pendingLevel=select.value});
+          const label=document.createElement("label");label.textContent="Mức độ ";label.append(select);
+          this.toolbarActionsEl.append(label);
         }
-        select.value=this.pendingLevel;
-        select.addEventListener("change",()=>{this.pendingLevel=select.value});
-        const label=document.createElement("label");label.textContent="Mức độ ";label.append(select);
         const fresh=createButton("Bộ 10 câu mới","");fresh.dataset.slmR3StandardAction="1";
         fresh.addEventListener("click",()=>{
           if(this.geminiPending||this.__r15Busy)return;
           this.setTopicPool(this.pendingLevel);
           this.startNewOnlySession();
         });
-        this.toolbarActionsEl.append(label,fresh);
+        this.toolbarActionsEl.append(fresh);
         // The new-only contract still returns a shorter set when fewer than ten unseen items remain.
         const retry=createButton("Luyện lại","");retry.dataset.slmR3StandardAction="1";retry.hidden=true;retry.onclick=()=>{if(!this.geminiPending&&!this.__r15Busy)this.startNormalSession()};this.toolbarActionsEl.append(retry);this.emptyRetry=retry;
         this.jumpEl=document.createElement("div");this.jumpEl.className="thpt-r4-modal-question-nav";this.jumpEl.dataset.slmR3EndPager="1";this.jumpEl.setAttribute("aria-label","Chọn câu hỏi");
@@ -616,7 +629,7 @@
     }
 
     setSession(session, mode, focusSkills, subtitle) {
-      if(this.levels){this.questionViews.clear();this.viewIndex=null;this.summaryShown=false;this.renderShell();}
+      if(this.golden){this.questionViews.clear();this.viewIndex=null;this.summaryShown=false;this.renderShell();}
       this.session = session;
       this.mode = mode;
       this.focusSkills = focusSkills;
@@ -632,7 +645,7 @@
 
     startNormalSession() {
       this.stats = loadStats();
-      const questions = this.questions.filter(q => !q.response_type);
+      const questions = this.golden?this.questions:this.questions.filter(q => !q.response_type);
       const session = buildAdaptiveSelection(questions, this.stats, this.bank, this.sessionSize, this.recentSets);
       const unseen = questions.filter(q => !(this.stats.questions?.[q.id]?.attempted > 0)).length;
       this.setSession(session, "normal", [], "Bộ đề " + questions.length + " câu");
@@ -640,7 +653,7 @@
 
     startNewOnlySession() {
       this.stats = loadStats();
-      const unseen = this.questions.filter(q => !q.response_type && !(this.stats.questions?.[q.id]?.attempted > 0));
+      const unseen = this.questions.filter(q => (this.golden||!q.response_type) && !(this.stats.questions?.[q.id]?.attempted > 0));
       const session = buildAdaptiveSelection(unseen, this.stats, this.bank, this.sessionSize, this.recentSets);
       this.setSession(session, "new", [],
         session.length
@@ -734,7 +747,7 @@
       for(const [prop,cls] of [["metaEl","meta"],["questionEl","question"],["diagramEl","diagram"],["optionsEl","options"],["hintsEl","hints"],["feedbackEl","feedback"],["actionsEl","actions"]])this[prop]=this.cardEl.querySelector(".practice-"+cls);
     }
     pilotPager(){
-      if(!this.levels||!this.session.length||this.summaryShown)return;
+      if(!this.golden||!this.session.length||this.summaryShown)return;
       this.progressEl.textContent="Câu "+(this.index+1)+" / "+this.session.length;
       this.cardEl.querySelector(".practice-question-number").textContent="Câu "+(this.index+1);
       const golden=window.THPT_GOLDEN_RUNTIME;
@@ -754,7 +767,7 @@
     }
 
     renderQuestion() {
-      if(this.levels&&this.session.length&&this.index<this.session.length){
+      if(this.golden&&this.session.length&&this.index<this.session.length){
         if(this.viewIndex!==this.index){
           this.saveQuestionView();
           const cached=this.questionViews.get(this.index);
@@ -765,9 +778,9 @@
         }
       }
       if (!this.session.length) {
-        if(this.levels&&this.emptyRetry)this.emptyRetry.hidden=false;
+        if(this.golden&&this.emptyRetry)this.emptyRetry.hidden=false;
         this.cardEl.textContent = this.mode === "new"
-          ? (this.levels?"Đã làm hết câu chưa làm ở mức độ này. Chọn mức độ khác hoặc luyện lại.":"Không còn câu chưa làm. Chọn Luyện điểm yếu hoặc mở một bộ luyện thích ứng.")
+          ? (this.golden?(this.levels?"Đã làm hết câu chưa làm ở mức độ này. Chọn mức độ khác hoặc luyện lại.":"Đã làm hết câu chưa làm trong nhóm này. Em có thể luyện lại.") :"Không còn câu chưa làm. Chọn Luyện điểm yếu hoặc mở một bộ luyện thích ứng.")
           : "Chưa có câu hỏi phù hợp trong ngân hàng.";
         return;
       }
@@ -802,14 +815,14 @@
         displayOptions.forEach(({ text, originalIndex },displayIndex) => {
           const button = createButton(text, "practice-option");
           button.dataset.originalIndex = String(originalIndex);
-          if(this.levels){const badge=document.createElement("span");badge.dataset.slmR3AnswerBadge="1";badge.textContent=String.fromCharCode(65+displayIndex);const label=document.createElement("span");label.className="cd01-choice-text";label.textContent=text;button.replaceChildren(badge,label);}
+          if(this.golden){const badge=document.createElement("span");badge.dataset.slmR3AnswerBadge="1";badge.textContent=String.fromCharCode(65+displayIndex);const label=document.createElement("span");label.className="cd01-choice-text";label.textContent=text;button.replaceChildren(badge,label);}
           button.addEventListener("click", () => this.answer(originalIndex));
           this.optionsEl.appendChild(button);
         });
       }
 
-      const tutorBtn = createButton(this.levels?"Trợ giúp":"🤖 Chọn cách được giúp", this.levels?"":"practice-btn-secondary");
-      if(this.levels)tutorBtn.dataset.slmR3StandardAction="1";
+      const tutorBtn = createButton(this.golden?"Trợ giúp":"🤖 Chọn cách được giúp", this.golden?"":"practice-btn-secondary");
+      if(this.golden)tutorBtn.dataset.slmR3StandardAction="1";
       tutorBtn.setAttribute("aria-expanded", "false");
       tutorBtn.addEventListener("click", () => this.toggleTutorMenu(question, tutorBtn));
       this.actionsEl.appendChild(tutorBtn);
@@ -1298,15 +1311,18 @@
         this.feedbackEl.appendChild(info);
       }
       this.actionsEl.innerHTML = "";
-      const help = createButton("📘 Xem hướng dẫn / lời giải", "practice-btn-secondary");
+      const help = createButton(this.golden?"Trợ giúp":"📘 Xem hướng dẫn / lời giải", this.golden?"":"practice-btn-secondary");
+      if(this.golden)help.dataset.slmR3StandardAction="1";
+      help.setAttribute("aria-expanded","false");
       help.addEventListener("click", () => this.toggleTutorMenu(question, help));
       this.actionsEl.appendChild(help);
       const next = createButton(this.index === this.session.length - 1 ? "Xem kết quả" : "Câu tiếp theo", "practice-btn-primary");
       next.addEventListener("click", () => { this.index += 1; this.renderQuestion(); });
-      this.actionsEl.appendChild(next);
+      if(!this.golden)this.actionsEl.appendChild(next);
       this.progressEl.textContent = `Câu ${this.index + 1}/${this.session.length} · Đúng ${this.score}`;
       this.renderStats(questionSkills(question));
       this.renderRemediation(questionSkills(question));
+      this.pilotPager();
       typeset(this.cardEl);
     }
 
@@ -1422,13 +1438,13 @@
         this.feedbackEl.appendChild(assisted);
       }
       this.actionsEl.innerHTML = "";
-      const reviewBtn = createButton(this.levels?"Trợ giúp":"📘 Xem hướng dẫn / lời giải", this.levels?"":"practice-btn-secondary");
-      if(this.levels)reviewBtn.dataset.slmR3StandardAction="1";
+      const reviewBtn = createButton(this.golden?"Trợ giúp":"📘 Xem hướng dẫn / lời giải", this.golden?"":"practice-btn-secondary");
+      if(this.golden)reviewBtn.dataset.slmR3StandardAction="1";
       reviewBtn.setAttribute("aria-expanded", "false");
       reviewBtn.addEventListener("click", () => this.toggleTutorMenu(question, reviewBtn));
       this.actionsEl.appendChild(reviewBtn);
 
-      if (!this.levels && !correct && this.index < this.session.length - 1) {
+      if (!this.golden && !correct && this.index < this.session.length - 1) {
         const similarBtn = createButton("Làm câu tương tự", "practice-btn-primary");
         similarBtn.addEventListener("click", () => this.replaceNextWithSimilar(question));
         this.actionsEl.appendChild(similarBtn);
@@ -1439,7 +1455,7 @@
         this.index += 1;
         this.renderQuestion();
       });
-      if(!this.levels)this.actionsEl.appendChild(nextBtn);
+      if(!this.golden)this.actionsEl.appendChild(nextBtn);
       this.progressEl.textContent = `Câu ${this.index + 1}/${this.session.length} · Đúng ${this.score}`;
       this.renderStats(questionSkills(question));
       this.renderRemediation(questionSkills(question));
@@ -1723,7 +1739,7 @@
       this.optionsEl.innerHTML = "";
       this.feedbackEl.hidden = false;
       this.feedbackEl.className = `practice-feedback ${percent >= 80 ? "is-correct" : "is-wrong"}`;
-      this.feedbackEl.textContent = this.levels ? `Đúng ${this.score}/${this.session.length} câu.` : percent >= 80
+      this.feedbackEl.textContent = this.golden ? `Đúng ${this.score}/${this.session.length} câu.` : percent >= 80
         ? "Nền tảng khá chắc. Có thể làm một bộ mới hoặc chọn kỹ năng khác trong bảng tiến độ."
         : "Hãy xem bảng tiến độ, chọn kỹ năng cần luyện hoặc dùng “Luyện điểm yếu”. ";
       this.actionsEl.innerHTML = "";
@@ -1734,7 +1750,7 @@
       newBtn.addEventListener("click", () => this.startNewOnlySession());
       const weakBtn = createButton("Luyện điểm yếu", "practice-btn-secondary");
       weakBtn.addEventListener("click", () => this.startWeakSession());
-      if(!this.levels)this.actionsEl.append(restartBtn, newBtn, weakBtn);
+      if(!this.golden)this.actionsEl.append(restartBtn, newBtn, weakBtn);
       else{restartBtn.textContent="Luyện lại";this.actionsEl.append(restartBtn);this.cardEl.querySelector(".practice-question-number").textContent="Kết quả";}
       this.renderStats();
       this.renderRemediation(this.focusSkills);
@@ -1787,7 +1803,9 @@
           if(workspace.topic!==slug||!Array.isArray(workspace.cards))throw Error("THCS_CD_LEVEL_SOURCE");
           levels=resolveTopicPracticeLevels(bank,workspace);
         }
-        new PracticeEngineV2(root, bank, levels);
+        const route=location.pathname.match(/\/kien-thuc\/(\d{2}-[a-z0-9-]+)\/bai-tap\/(?:index\.html)?$/);
+        const golden=Boolean(route&&bank.topic?.id===route[1]&&root.closest("article")?.querySelector(`[data-thcs-cd-golden-page="${route[1].slice(0,2)}:bai-tap"]`));
+        new PracticeEngineV2(root, bank, levels, golden||Boolean(levels));
       } catch (error) {
         root.classList.add("practice-engine", "practice-load-error");
         root.textContent = `Không tải được ngân hàng câu hỏi (${error.message}).`;
