@@ -63,8 +63,16 @@ Trong tam giác và hình bình hành, h ứng với đáy a; trong hình thang,
 | Lục giác đều | 6 | Tâm hình |
 | Hình thang cân có hai đáy khác nhau | 1 | Không |
 | Hình tròn | Vô số | Tâm |
+| Đoạn thẳng có hai đầu mút phân biệt | 2 | Trung điểm |
+| Hình bình hành không phải hình chữ nhật hay hình thoi | 0 | Giao hai đường chéo |
 
-Trên lưới ô vuông, để vẽ điểm đối xứng qua trục, lấy điểm bên kia theo đường vuông góc và cùng khoảng cách đến trục; điểm trên trục giữ nguyên. Đối xứng qua O: với A khác O, lấy A' sao cho O là trung điểm AA'. Hai phần có diện tích bằng nhau chưa đủ kết luận đối xứng.
+Cách xác định các trục: hình thoi có hai đường chéo; hình chữ nhật không vuông có hai đường qua trung điểm các cặp cạnh đối; hình vuông có cả hai loại đường này. Lục giác đều có ba đường nối các cặp đỉnh đối diện và ba đường nối trung điểm các cặp cạnh đối diện. Với đoạn thẳng, hai trục là đường chứa đoạn và đường trung trực. Mọi đường thẳng qua tâm hình tròn đều là trục.
+
+Trên lưới ô vuông, để vẽ điểm đối xứng qua trục, lấy điểm bên kia theo đường vuông góc và cùng khoảng cách đến trục; điểm trên trục giữ nguyên. Đối xứng qua O: với A khác O, lấy A' sao cho O là trung điểm AA'. Hai phần có diện tích bằng nhau chưa đủ kết luận đối xứng. Trên lưới, nếu từ O đến A đi sang phải 3 ô, lên 2 ô thì từ O đến A' đi sang trái 3 ô, xuống 2 ô. Để hoàn thành hình, làm tương tự với mọi đỉnh rồi nối theo đúng thứ tự. Nếu trục nghiêng, phải đo khoảng cách theo phương vuông góc với trục, không mặc định đếm ô ngang.
+
+**Kiểm tra hình thực tế.** Xét cả đường bao, chữ, màu và họa tiết được nêu trong đề. Ví dụ một hình vuông có duy nhất một chấm ở giữa cạnh trên chỉ còn trục thẳng đứng qua chấm; không có tâm đối xứng vì quay nửa vòng đưa chấm xuống cạnh dưới. Tam giác đều có trục nhưng không có tâm; hình bình hành xiên có hai cạnh kề khác nhau có tâm nhưng không có trục. Không suy một tính chất từ tính chất kia.
+
+**Thực hành gấp và cắt giấy.** Để tạo chữ T dạng khối cân đối, gấp giấy theo đường giữa dọc thân chữ, vẽ một nửa chữ có phần nối với nếp gấp rồi cắt và mở giấy. Để tạo hoa văn bốn cánh đối xứng, gấp giấy vuông theo hai đường giữa vuông góc; vẽ và cắt một phần tư hoa văn sao cho phần giữ lại nối với cả hai nếp gấp. Khi mở, hai nếp là hai trục; giao điểm của chúng là tâm vì hai lần đối xứng qua hai đường vuông góc tương ứng với quay nửa vòng. Kiểm bằng gấp lại và quay 180°.
 
 <div data-thcs-cd-application="GEO20MICRO_002">Vận dụng chưa tải.</div>
 
