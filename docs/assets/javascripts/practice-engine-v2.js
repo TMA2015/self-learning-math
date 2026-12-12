@@ -1794,17 +1794,18 @@
       try {
         const bank = await loadBank(root.dataset.practiceBankV2);
         root.dataset.practiceQuestionCount = String(bank.questions.length);
-        let levels=null;
-        const profile=root.dataset.thcsCdCoreWorkspace;
-        if(profile){
-          const slug=location.pathname.match(/\/kien-thuc\/(10-ham-so-do-thi|19-duong-tron)\/bai-tap\/(?:index\.html)?$/)?.[1];
-          if(!slug||profile!==`topic${slug.slice(0,2)}-learning-workspace.json`||bank.topic?.id!==slug)throw Error("THCS_CD_LEVEL_ROUTE");
-          const workspace=await fetchJson(`${siteRootFromPath()}/assets/data/curriculum/${profile}`);
-          if(workspace.topic!==slug||!Array.isArray(workspace.cards))throw Error("THCS_CD_LEVEL_SOURCE");
-          levels=resolveTopicPracticeLevels(bank,workspace);
-        }
         const route=location.pathname.match(/\/kien-thuc\/(\d{2}-[a-z0-9-]+)\/bai-tap\/(?:index\.html)?$/);
         const golden=Boolean(route&&bank.topic?.id===route[1]&&root.closest("article")?.querySelector(`[data-thcs-cd-golden-page="${route[1].slice(0,2)}:bai-tap"]`));
+        let levels=null;
+        const profile=root.dataset.thcsCdCoreWorkspace;
+        if(profile||(golden&&bank.practice_levels)){
+          if(!golden||!route)throw Error("THCS_CD_LEVEL_ROUTE");
+          const workspaceName=`topic${route[1].slice(0,2)}-learning-workspace.json`;
+          if(profile&&profile!==workspaceName)throw Error("THCS_CD_LEVEL_ROUTE");
+          const workspace=await fetchJson(`${siteRootFromPath()}/assets/data/curriculum/${workspaceName}`);
+          if(workspace.topic!==route[1]||!Array.isArray(workspace.cards))throw Error("THCS_CD_LEVEL_SOURCE");
+          levels=resolveTopicPracticeLevels(bank,workspace);
+        }
         new PracticeEngineV2(root, bank, levels, golden||Boolean(levels));
       } catch (error) {
         root.classList.add("practice-engine", "practice-load-error");
