@@ -81,14 +81,14 @@ jobs:
           python-version: '3.12'
       - name: Build exact product and exercise pilot in isolation
         env:
-          PRODUCT_SHA: b42ce5a22622bf83b1c1d6d9a595d1e14eaebdc6
+          PRODUCT_SHA: 5e137e6fbeeeadbf41682bf901561ed9e3e7a43f
         run: |
           set -euo pipefail
           test "$GITHUB_EVENT_NAME" = push
           test "$(git diff --name-only HEAD^ HEAD)" = ".github/workflows/thpt-scoped-release-qa.yml"
           git checkout --detach "$PRODUCT_SHA"
           test "$(git rev-parse HEAD)" = "$PRODUCT_SHA"
-          test "$(git diff --name-only 20b4e0e289809da5bfa04c5d4c1651f214ff036f HEAD)" = "$(printf '%s\n' docs/assets/data/practice/05-7-hang-dang-thuc-v1.manifest.json docs/assets/data/practice/06-phan-tich-da-thuc-v1.manifest.json docs/assets/javascripts/practice-engine-v2.js)"
+          test "$(git diff --name-only b42ce5a22622bf83b1c1d6d9a595d1e14eaebdc6 HEAD)" = "$(printf '%s\n' docs/assets/data/practice/07-phan-thuc-dai-so-v1.manifest.json docs/assets/data/practice/08-phuong-trinh-bat-phuong-trinh-v1.manifest.json docs/assets/javascripts/practice-engine-v2.js)"
           export BASE_SHA="$(git rev-parse origin/main)" HEAD_SHA="$PRODUCT_SHA"
           node scripts/qa-current-product.cjs self-test
           node - <<'NODE'
@@ -98,6 +98,7 @@ jobs:
           const allowed=new Set(["docs/kien-thuc/21-thong-ke/index.md","docs/kien-thuc/22-dai-luong-dac-trung/index.md","docs/kien-thuc/23-xac-suat/index.md","docs/kien-thuc/24-bai-toan-thuc-te/index.md","docs/kien-thuc/25-tong-hop-on-thi-10/index.md","docs/kien-thuc/17-thales-dong-dang/index.md","docs/kien-thuc/18-he-thuc-luong/index.md","docs/kien-thuc/20-hinh-hoc-tong-hop/index.md","docs/kien-thuc/13-goc-va-duong-thang/index.md","docs/kien-thuc/14-tam-giac/index.md","docs/kien-thuc/15-duong-dong-quy/index.md","docs/kien-thuc/16-tu-giac/index.md","docs/kien-thuc/11-can-thuc/index.md","docs/kien-thuc/12-phuong-trinh-bac-hai-viete/index.md","docs/kien-thuc/07-phan-thuc-dai-so/index.md","docs/kien-thuc/08-phuong-trinh-bat-phuong-trinh/index.md","docs/kien-thuc/09-he-phuong-trinh/index.md","docs/kien-thuc/05-7-hang-dang-thuc/index.md","docs/kien-thuc/06-phan-tich-da-thuc/index.md","docs/kien-thuc/04-bieu-thuc-dai-so/index.md","hooks/entrance10_links_r20.py","docs/kien-thuc/03-ti-le-ti-le-thuc/index.md","docs/kien-thuc/01-ban-do-chuong-trinh/index.md","docs/kien-thuc/02-so-va-phep-tinh/index.md","docs/assets/stylesheets/site-design-system.css","scripts/assemble-thpt-site.cjs","docs/assets/javascripts/assessment-engine-v1.js","docs/assets/stylesheets/thpt-r3-catalog-v1.css","docs/assets/data/practice/10-ham-so-do-thi-v1-05.json","docs/assets/data/practice/19-duong-tron-v1-06.json","docs/assets/data/practice/10-ham-so-do-thi-v1.manifest.json","docs/assets/data/practice/19-duong-tron-v1.manifest.json","docs/assets/javascripts/practice-engine-v2.js","docs/assets/javascripts/thpt-r3-catalog-v1.js","docs/assets/javascripts/anchor-topic-related-v1.js","docs/assets/javascripts/knowledge-ui-v1.js","docs/assets/javascripts/thpt-topic01-release-tabs-v1.js","docs/assets/javascripts/topic-workspace-v1.js","hooks/topic_markdown_fixes.py","docs/kien-thuc/10-ham-so-do-thi/index.md","docs/kien-thuc/19-duong-tron/index.md"]);
           allowed.add("docs/assets/javascripts/practice-role-consolidation-pilot-v2.js");
           allowed.add("docs/assets/data/practice/05-7-hang-dang-thuc-v1.manifest.json");allowed.add("docs/assets/data/practice/06-phan-tich-da-thuc-v1.manifest.json");
+          allowed.add("docs/assets/data/practice/07-phan-thuc-dai-so-v1.manifest.json");allowed.add("docs/assets/data/practice/08-phuong-trinh-bat-phuong-trinh-v1.manifest.json");
           assert.equal(rows.length,allowed.size);for(const [s,p] of rows)assert(s===(/\/practice\/(10-ham-so-do-thi-v1-05|19-duong-tron-v1-06)\.json$/.test(p)?"A":"M")&&allowed.delete(p),p);
           const plan=classify(rows);assert(plan.scope.startsWith("HOLD")&&plan.deploy===false);
           console.log("NO RELEASE AUTHORIZATION: pilot only",plan,process.env.HEAD_SHA);
@@ -140,7 +141,7 @@ jobs:
           curl -fsS http://127.0.0.1:8765/ >/dev/null
           node - <<'NODE'
           const assert=require("node:assert/strict"),fs=require("node:fs"),path=require("node:path"),cp=require("node:child_process"),pw=require("playwright"),base="http://127.0.0.1:8765/",out=process.env.RUNNER_TEMP+"/topic-pilot-screens";
-          const slugs=["05-7-hang-dang-thuc","06-phan-tich-da-thuc","10-ham-so-do-thi","19-duong-tron"],keys=["core","apply","combine","advanced"];
+          const slugs=["05-7-hang-dang-thuc","06-phan-tich-da-thuc","07-phan-thuc-dai-so","08-phuong-trinh-bat-phuong-trinh","10-ham-so-do-thi","19-duong-tron"],keys=["core","apply","combine","advanced"];
           const code=fs.readFileSync("docs/assets/javascripts/practice-engine-v2.js","utf8");
           const slice=(a,b)=>{const i=code.indexOf(a),j=code.indexOf(b,i+1);assert(i>=0&&j>i);return code.slice(i,j)};
           const resolve=new Function(slice("  const questionSkills =","  const questionVariantGroup")+slice("  const TOPIC_PRACTICE_LEVELS=","  const init = async () =>")+"return resolveTopicPracticeLevels;")();
@@ -151,10 +152,10 @@ jobs:
            bank.questions=bank.sources.flatMap(p=>JSON.parse(fs.readFileSync(path.resolve(path.dirname(f),p))).questions);
            const levels=resolve(bank,workspace),groups=groupsFn(bank);
            const counts=Object.fromEntries(keys.map(k=>[k,levels[k].length]));
-           if(slug.startsWith("05-")||slug.startsWith("06-")){
+           if(/^0[5-8]-/.test(slug)){
             const old=JSON.parse(cp.execFileSync("git",["show","20b4e0e289809da5bfa04c5d4c1651f214ff036f:"+f]));
             const {questions,practice_levels,...rest}=bank;assert.deepEqual(rest,old);
-            assert.equal(bank.question_count,120);assert.equal(counts.advanced,0);
+            assert.equal(bank.questions.length,bank.question_count);assert.equal(counts.advanced,0);
            }
            banks.set(slug,{bank,levels,groups});console.log("LEVEL SOURCE PASS",slug,JSON.stringify(counts));
           }
@@ -177,8 +178,15 @@ jobs:
                const ids=()=>root.getAttribute("data-session-question-ids");
                for(const k of keys){
                 const pool=levels[k].filter(q=>group.pool.some(p=>p.id===q.id)),option=select.locator('option[value="'+k+'"]');
-                assert.equal(await option.isDisabled(),pool.length===0,slug+" "+group.id+" "+k);
-                if(!pool.length)continue;
+                const native=await option.evaluate(e=>({disabled:e.disabled,attr:e.hasAttribute("disabled"),pseudo:e.matches(":disabled")}));
+                assert.deepEqual(native,{disabled:pool.length===0,attr:pool.length===0,pseudo:pool.length===0},slug+" "+group.id+" "+k+" native option");
+                if(!pool.length){
+                 const prior=await select.inputValue(),session=await ids();
+                 await select.evaluate((e,k)=>{e.value=k;e.dispatchEvent(new Event("change",{bubbles:true}));},k);
+                 assert.equal(await select.inputValue(),prior,"unavailable selection rejected");
+                 assert.equal(await ids(),session,"unavailable selection must preserve set");
+                 continue;
+                }
                 const prior=await ids();await select.selectOption(k);assert.equal(await ids(),prior,"selector must not regenerate");
                 await root.getByRole("button",{name:"Bộ 10 câu mới",exact:true}).click();
                 const selected=(await ids()).split(",").filter(Boolean);assert.equal(selected.length,Math.min(10,pool.length));
