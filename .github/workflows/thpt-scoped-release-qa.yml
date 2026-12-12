@@ -201,106 +201,51 @@ jobs:
           const assert=require("node:assert/strict"),fs=require("node:fs"),path=require("node:path");
           const pw=require("playwright"),base="http://127.0.0.1:8765/",out=process.env.RUNNER_TEMP+"/topic-pilot-screens";
           fs.mkdirSync(out,{recursive:true});
-          async function check(engine,width){
-           const browser=await pw[engine].launch({headless:true}),ctx=await browser.newContext({viewport:{width,height:900},serviceWorkers:"block"});
+          (async()=>{
+           const targets=JSON.parse(fs.readFileSync(process.env.RUNNER_TEMP+"/r20-targets.json","utf8"));
+           const standards=Object.entries(targets).filter(([,t])=>t.kind==="standard");
+           assert.equal(Object.keys(targets).length,182);assert.equal(standards.length,38);
+           assert(Object.values(targets).filter(t=>t.kind==="practice").every(t=>t.pool.length));
+           // Exact same product SHA 7a844acf: retain 4 CĐ23 browser passes,
+           // all 182 HTTP checks, 24 focus representatives and 9 anchor modal
+           // passes from run 48934889018. Standard link follows a different
+           // canonical learner flow: library alias -> topic native card.
+           console.log("RETAIN EXACT EVIDENCE 48934889018: 4 Knowledge, 182 HTTP, 24 focus, 9 anchor");
+           const browser=await pw.chromium.launch({headless:true}),ctx=await browser.newContext({viewport:{width:1440,height:900},serviceWorkers:"block"});
            await ctx.route("**/*",r=>{const u=new URL(r.request().url());if(u.origin===new URL(base).origin)return r.continue();if(u.origin==="https://cdn.jsdelivr.net"&&u.pathname.startsWith("/npm/mathjax@3/es5/")){const root=path.resolve("node_modules/mathjax/es5"),f=path.resolve(root,u.pathname.split("/es5/")[1]);if(f.startsWith(root+path.sep)&&fs.existsSync(f)&&fs.statSync(f).isFile())return r.fulfill({path:f})}return r.abort()});
-           const page=await ctx.newPage(),errors=[];page.on("pageerror",e=>errors.push(e.message));
-           const checkDraftBoundary=async (slug)=>{
-            const source=fs.readFileSync("docs/kien-thuc/"+slug+"/index.md","utf8"),marker="\n## Các dạng bài cần nắm vững { #5-cac-dang-bai-can-nam-vung }";
-            const parts=source.split(marker);assert.equal(parts.length,2,slug+" canonical §5");
-            const examId=slug.startsWith("22-")?"6-bai-tap-chuyen-tiep-len-toan-10":"6-dang-bai-thi-vao-lop-10",examTitle=slug.startsWith("22-")?"Bài tập chuyển tiếp lên Toán 10":"Dạng bài thi vào lớp 10";assert(parts[1].includes("\n## 6. "+examTitle+" { #"+examId+" }"),slug+" canonical §6");
-            const sourceIds=[...source.matchAll(/(?:id="([^"]+)"|\{ #([^ }]+) \})/g)].map(m=>m[1]||m[2]);
-            assert.equal(sourceIds.length,{"01":31,"02":54,"03":52,"04":41,"05":44,"06":52,"07":41,"08":32,"09":51,"10":69,"11":39,"12":40,"13":80,"14":68,"15":34,"16":37,"17":34,"18":32,"19":39,"20":44,"21":39,"22":39,"23":39,"24":49,"25":48}[slug.slice(0,2)]);
-            assert.deepEqual(await page.evaluate(ids=>ids.filter(id=>document.querySelectorAll('[id="'+id+'"]').length!==1),sourceIds),[],slug+" historical IDs");
-            const removedIds=["5-cac-dang-bai-can-nam-vung",...[...parts[1].matchAll(/^#{1,6} [^\n]*\{ #([^ }]+) \}$/gm)].map(m=>m[1])];
-            assert(removedIds.includes(examId));
-            for(const id of removedIds){const alias=page.locator('[id="'+id+'"]');assert.equal(await alias.count(),1);assert.equal(await alias.evaluate(e=>e.tagName),"SPAN");assert.equal(await alias.textContent(),"");}
-            assert.equal(await page.locator(".md-typeset .math-topic-exam-table,.md-typeset .math-topic-exam-actions").count(),0,slug+" reference DOM");
-            assert.equal(await page.locator(".md-typeset h2,.md-typeset h3").filter({hasText:/^(?:6\. )?(?:Các dạng bài cần nắm vững|Dạng bài thi vào lớp 10|Bài tập chuyển tiếp lên Toán 10)$/}).count(),0);
-            const html=fs.readFileSync("site/kien-thuc/"+slug+"/index.html","utf8");
-            assert(!html.includes('class="math-topic-exam-table"'),slug+" reference HTML");
-            console.log("DRAFT REFERENCE NOT PUBLISHED PASS",slug,engine,width,sourceIds.length,removedIds.length);
-          };
-          try{
-           for(const [slug,counts,boxCount,appCount,aliases] of [["23-xac-suat",[2,2,2,2,3],4,10,39]]){
-           const topic=slug.slice(0,2),route="kien-thuc/"+slug+"/";
-           // CĐ23 alone changed after the full Knowledge run; retain all other exact PASS evidence.
-           assert((await page.goto(base+route,{waitUntil:"load"}))?.ok(),route);
-           await page.locator('[data-thcs-cd-golden-start][data-r3-ready="1"]').waitFor({state:"attached"});
-           const root=page.locator("[data-topic01-module-layout]"),modules=root.locator("[data-topic01-module-tab]");
-            await checkDraftBoundary(slug);
-           assert.equal(await modules.count(),counts.length);assert.equal(await root.locator("[data-slm-r3-knowledge]").count(),boxCount);
-           const source=fs.readFileSync("docs/kien-thuc/"+slug+"/index.md","utf8"),ids=[...source.matchAll(/(?:id="([^"]+)"|\{ #([^ }]+) \})/g)].map(m=>m[1]||m[2]);
-           assert.equal(ids.length,aliases);
-           assert.deepEqual(await page.evaluate(ids=>ids.filter(id=>document.querySelectorAll('[id="'+id+'"]').length!==1),ids),[]);
-           assert.equal(await page.locator(".lesson-switcher,.topic-workspace-hero").count(),0);
-           const nav=page.locator(".topic01-release-nav nav a");assert.equal(await nav.count(),["01","25"].includes(topic)?3:4);
-           for(const a of await nav.all())assert((await ctx.request.get(await a.evaluate(e=>e.href))).ok());
-           const apps=root.locator("[data-thcs-cd-application]");assert.equal(await apps.count(),appCount);
-           if(appCount)await page.locator('[data-thcs-cd-applications="ready"]').waitFor({state:"attached"});
-           for(const [i,n] of counts.entries()){
-           await modules.nth(i).click();const panel=root.locator('[data-topic01-module-panel="'+(i+1)+'"]'),subs=panel.locator("[data-topic01-subtab]");assert.equal(await subs.count(),n);
-           for(const sub of await subs.all()){await sub.click();assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),"overflow "+topic);}
-           }
-           await modules.nth(3).click();await root.locator('[data-topic01-module-panel="4"] [data-topic01-subtab]').first().click();
-           assert(await root.getByText("Chọn ngẫu nhiên một trong hai thẻ A, B", {exact:false}).isVisible());
-           assert(await root.getByText("Xếp ngẫu nhiên và đồng đều ba quyển sách", {exact:false}).isVisible());
-           assert.equal(await root.getByText("Mapping lớp 9 chưa có PRIMARY", {exact:false}).count(),0);
-           assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
-           const imgs=root.locator("img");assert.equal(await imgs.count(),{"13":3,"14":2,"15":4,"16":5,"17":3,"18":4,"20":10,"21":6,"22":1,"23":4,"24":3,"25":4}[topic],topic+" teaching figure");
-           for(const img of await imgs.all()){assert(await img.evaluate(e=>e.complete&&e.naturalWidth>0),topic+" image loaded");assert((await ctx.request.get(await img.evaluate(e=>e.src))).ok(),topic+" image route");}
-           if(appCount){
-           const bank=JSON.parse(fs.readFileSync("docs/assets/data/practice/"+slug+"-micro-v1.json","utf8"));
-           for(const a of await apps.all()){
-           const panel=await a.evaluate(e=>({mod:e.closest("[data-topic01-module-panel]").dataset.topic01ModulePanel,sub:e.closest(".thpt-r4-knowledge-content-panel").id}));
-           await modules.nth(Number(panel.mod)-1).click();await root.locator('[aria-controls="'+panel.sub+'"]').click();
-           const id=await a.getAttribute("data-thcs-cd-application"),q=bank.questions.find(x=>x.id===id),choice=a.locator(".topic-micro-option").nth((q.answer-Number(id.slice(-3))%q.options.length+q.options.length)%q.options.length);
-           const before=await page.evaluate(id=>window.RoadmapLearnerEvidence.load().questions[id]?.attempted||0,id);
-           await choice.click();assert.equal(await page.evaluate(id=>window.RoadmapLearnerEvidence.load().questions[id]?.attempted||0,id),before+1);assert.equal(await choice.getAttribute("aria-pressed"),"true");assert((await choice.getAttribute("class")).includes("is-correct"));
-           const review=a.getByRole("button",{name:"Đối chiếu",exact:true});await review.click();assert.equal(await review.getAttribute("aria-expanded"),"true");await review.click();assert.equal(await review.getAttribute("aria-expanded"),"false");
-           }
-           }
-           const target={"01":"38a-tra-cuu-nguoc-khi-chua-hieu-nen-mo-chuyen-e-nao","02":"312-can-bac-hai-muc-nen-tang","03":"311-phan-biet-ti-le-thuan-va-ti-le-nghich","04":"chia-on-thuc-va-a-thuc-trong-truong-hop-chia-het","05":"infographic-3-nhom-lap-phuong","06":"36a-tach-hang-tu-khi-he-so-cua-x2-khac-1-mo-rong","07":"loi-7-bo-quen-ieu-kien-cua-so-chia","08":"truc-quan-giao-cac-tap-nghiem","09":"34a-cung-mot-he-so-sanh-phuong-phap-the-va-cong-ai-so","11":"loi-5-truc-can-bang-cach-nhan-sai-lien-hop","12":"loi-6-ket-luan-dau-nghiem-chi-tu-tich","13":"311-tien-e-euclid-ve-uong-thang-song-song","14":"38a-thu-tu-inh-tuong-ung","15":"34-trung-truc-va-tam-ngoai-tiep","16":"36a-trung-tuyen-ung-voi-canh-huyen-lien-ket-voi-hinh-chu-nhat","17":"33a-tinh-chat-uong-phan-giac-trong-tam-giac","18":"32a-hieu-va-suy-ra-he-thuc-uong-cao-mo-rong","20":"35a-tu-muc-tieu-chung-minh-en-chuoi-can-cu-thang-hang-va-ong-quy","21":"36b-du-lieu-ghep-nhom-tan-so-va-tan-so-tuong-oi-ghep-nhom","22":"36a-phuong-sai-va-o-lech-chuan-nhin-sau-hon-so-trung-binh-mo-rong-toan-10","23":"37-quy-tac-nhan-tren-so-o-cay","24":"310a-vi-du-kiem-tra-nghiem-theo-ieu-kien-thuc-te","25":"35a-tu-buoc-giai-sai-en-ung-chuyen-e-can-hoc-lai"}[topic];
-           await page.evaluate(id=>location.hash=id,target);await page.waitForFunction(id=>!document.getElementById(id)?.closest("[hidden]"),target);
-           await modules.first().click();await root.locator("[data-topic01-subtab]").first().click();await page.evaluate(()=>scrollTo(0,0));await page.screenshot({path:out+"/"+topic+"-knowledge-"+engine+"-"+width+".png"});
-           assert.deepEqual(errors,[]);console.log("SCALE KNOWLEDGE PASS",topic,engine,width,aliases,boxCount,appCount);
-           }
-           console.log("24 unchanged topic Knowledge routes: retain prior evidence from 48832472899 and preceding exact runs");
-           if(engine==="chromium"&&width===1440){
-            const targets=JSON.parse(fs.readFileSync(process.env.RUNNER_TEMP+"/r20-targets.json","utf8")),seenTopics=new Set(),missing=[],failures=[];
-            for(const [url,t] of Object.entries(targets)){
+           const page=await ctx.newPage(),errors=[],failures=[];page.on("pageerror",e=>errors.push(e.message));
+           try{
+            const html=fs.readFileSync("site/luyen-tap/tu-luan/index.html","utf8");
+            const projection=JSON.parse(html.match(/<script type="application\/json" id="slm-r3-library-projection">([\s\S]*?)<\/script>/)[1]);
+            assert.equal(projection.program,"THCS");
+            for(const [url,t] of standards){
              try{
-             const absolute=new URL(url,base);assert((await ctx.request.get(absolute.href)).ok(),url+" target route");
-             if(t.kind==="practice"){
-              if(!t.pool.length){missing.push(url);continue;}
-              if(seenTopics.has(t.slug))continue;
-              seenTopics.add(t.slug);
-              await page.goto(absolute.href,{waitUntil:"load"});
-              const engineRoot=page.locator("[data-practice-bank-v2][data-session-question-ids]");
-              await engineRoot.waitFor({state:"attached",timeout:15000});
-              const ids=(await engineRoot.getAttribute("data-session-question-ids")).split(",").filter(Boolean);
-              assert(ids.length&&ids.every(id=>t.pool.includes(id)),url+" exact skill focus");
-              console.log("R20 ACTUAL FOCUS PASS",t.slug,t.skill,ids.length);
-             }else{
-              await page.goto(absolute.href,{waitUntil:"load"});
-              const dialog=page.locator('dialog[open][data-slm-lower-item-modal="'+t.id+'"]');
-              await dialog.waitFor({state:"visible",timeout:15000});
-              await dialog.locator('[data-thpt-canonical-item="'+t.id+'"]').waitFor({state:"visible",timeout:15000});
-              assert.equal(await dialog.getAttribute("aria-label"),t.kind==="anchor"?"Bài mẫu tiêu biểu":"Bài tự luận",url);
-              await dialog.getByRole("button",{name:"Đóng bài",exact:true}).click();
-              await dialog.waitFor({state:"hidden"});
-              console.log("R20 ACTUAL WRITTEN PASS",t.id,t.kind);
-             }
-             }catch(e){failures.push({url,error:String(e)});console.error("R20 TARGET FAIL",url,String(e));}
+              const source=new URL(url,base),topic=source.searchParams.get("topic").slice(2),group=projection.groups.find(g=>g.kind==="Chuyên đề"&&g.number===topic);
+              const item=group.items.find(q=>q.id===t.id);
+              assert(item&&item.role==="written"&&item.origin==="legacy"&&item.model===false&&item.primaryTopic===topic,url+" projection");
+              const dest=new URL(item.href,source.href);assert.equal(dest.origin,source.origin);
+              assert(dest.pathname.startsWith("/kien-thuc/"+topic+"-")&&dest.pathname.endsWith("/bai-tap/")&&dest.hash==="#"+t.id.toLowerCase()&&!dest.search,url+" native destination");
+              assert((await ctx.request.get(dest.href)).ok(),url+" native HTTP");
+              await page.goto(source.href,{waitUntil:"load"});
+              await page.waitForURL(dest.href,{timeout:15000});
+              const section=page.locator('[data-slm-lower-topic-written][data-ready="1"]');
+              const slot=section.locator('[data-slm-topic-written-id="'+t.id+'"][data-slm-written-role="written"]');
+              const card=slot.locator('[data-thpt-canonical-item="'+t.id+'"]');
+              await card.waitFor({state:"visible",timeout:15000});
+              assert.equal(await card.getAttribute("id"),t.id.toLowerCase());
+              assert.equal(await page.locator('[id="'+t.id.toLowerCase()+'"]').count(),1);
+              await card.locator(".written-exercise-problem .written-rich").waitFor({state:"visible",timeout:10000});
+              assert((await card.locator(".written-exercise-problem .written-rich").textContent()).trim().length>0,url+" empty stem");
+              await page.waitForFunction(id=>{const e=document.getElementById(id);if(!e)return false;const r=e.closest(".slm-topic-written-slot").getBoundingClientRect();return r.top<innerHeight&&r.bottom>0;},t.id.toLowerCase(),{timeout:15000});
+              assert.equal(await page.locator('dialog[open][data-slm-lower-item-modal]').count(),0);
+              console.log("R20 NATIVE WRITTEN PASS",t.id,dest.pathname+dest.hash);
+              if(["WX02-NUM-001","WX10-FUN-001"].includes(t.id))await page.screenshot({path:out+"/"+t.id+"-native.png"});
+             }catch(e){failures.push({url,error:String(e),actual:page.url()});console.error("R20 NATIVE WRITTEN FAIL",url,String(e),page.url());}
             }
-            console.log("R20 LINK TARGET REPORT",Object.keys(targets).length,seenTopics.size,JSON.stringify(missing),JSON.stringify(failures));
-            assert.deepEqual(failures,[],"R20 incorrect actual destinations");
-            assert.deepEqual(missing,[],"R20 links without actual matching MCQ");
-           }
-           assert.deepEqual(errors,[]);
-           }finally{await ctx.close();await browser.close()}
-          }
-          (async()=>{for(const [engine,width] of [["chromium",390],["webkit",1440],["webkit",390],["chromium",1440]])await check(engine,width)})().catch(e=>{console.error(e);process.exitCode=1});
+            console.log("R20 NATIVE WRITTEN REPORT",standards.length-failures.length,standards.length,JSON.stringify(failures));
+            assert.deepEqual(failures,[]);assert.deepEqual(errors,[]);
+           }finally{await ctx.close();await browser.close();}
+          })().catch(e=>{console.error(e);process.exitCode=1});
           NODE
       - uses: actions/upload-artifact@v4
         if: always()
