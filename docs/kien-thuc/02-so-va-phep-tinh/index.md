@@ -213,17 +213,21 @@ Tìm bội bằng cách nhân với mọi số nguyên, kể cả 0. Các bội 
 <span id="dang-5-rut-gon-va-so-sanh-phan-so"></span>
 <span id="loi-6-quen-rut-gon-ket-qua"></span>
 
-Phân số có dạng \(\frac ab\), với \(a,b\) là số nguyên, \(b\ne0\).
+Phân số có dạng \(\frac ab\), với \(a,b\) là số nguyên, \(b\ne0\); \(a\) là tử số, \(b\) là mẫu số. Phân số biểu diễn thương \(a:b\). Mọi số nguyên \(a\) viết được thành \(\frac a1\). Chẳng hạn \((-8):3=\frac{-8}{3}\); \(\frac35\) và \(\frac0{-7}\) là phân số, nhưng \(\frac30\) không phải phân số. Đổi dấu cả tử và mẫu không làm thay đổi giá trị, chẳng hạn \(\frac4{-7}=\frac{-4}7\).
 
 > **TÍNH CHẤT — Phân số bằng nhau**
 >
 > Hai phân số \(\frac ab,\frac cd\) bằng nhau khi và chỉ khi \(ad=bc\), với \(b,d\ne0\). Nhân cả tử và mẫu với cùng một số nguyên khác 0, hoặc chia cả tử và mẫu cho một ước chung khác 0, ta được phân số bằng phân số ban đầu.
 
-Ví dụ: \(\frac{18}{24}=\frac34\) vì chia cả tử và mẫu cho \(\text{ƯCLN}(18,24)=6\). Phân số tối giản có giá trị tuyệt đối của tử và mẫu nguyên tố cùng nhau; riêng phân số có tử 0 rút về \(0/1\).
+Ví dụ: \(\frac{18}{24}=\frac34\) vì chia cả tử và mẫu cho \(\text{ƯCLN}(18,24)=6\). Muốn tìm tử hoặc mẫu chưa biết, có thể dùng tích chéo: \(\frac{-6}{x}=\frac35\) nên \(3x=-30\), \(x=-10\) (thỏa \(x\ne0\)). Khi đổi đơn vị thành phân số, xác định đúng toàn thể: 45 phút bằng \(\frac{45}{60}=\frac34\) giờ. Phân số tối giản có giá trị tuyệt đối của tử và mẫu nguyên tố cùng nhau; riêng phân số có tử 0 rút về \(0/1\).
 
 Khi quy đồng, đưa các mẫu về số dương rồi lấy BCNN của các mẫu làm mẫu chung nhỏ nhất. Chia mẫu chung cho từng mẫu cũ để tìm thừa số phụ, nhân cả tử và mẫu tương ứng với thừa số đó. Ví dụ quy đồng \(\frac34,\frac56,\frac7{10}\): BCNN của 4, 6, 10 là 60, nên được \(\frac{45}{60},\frac{50}{60},\frac{42}{60}\). Để so sánh các phân số, sau khi cùng mẫu dương chỉ cần so sánh các tử số.
 
-Hỗn số dương gồm phần nguyên và phần phân số dương nhỏ hơn 1. Ví dụ, \(2\frac13=\frac73\).
+Khi so sánh, có thể dùng số trung gian 0 hoặc 1 để tránh quy đồng không cần thiết. Ví dụ \(\frac{-5}{7}<0<\frac38\), \(\frac{11}{10}>1>\frac79\). Nếu cần tìm tử nguyên thỏa điều kiện, quy đồng hai đầu về mẫu dương đã cho: \(\frac{-1}3<\frac{x}{12}\le\frac14\) tương đương \(-4<x\le3\), nên \(x\in\{-3;-2;-1;0;1;2;3\}\).
+
+**Hỗn số dương.** Phần nguyên là số nguyên dương, phần phân số dương nhỏ hơn 1. Chia tử cho mẫu: \(23=5\cdot4+3\) nên \(\frac{23}{5}=4\frac35\). Ngược lại \(2\frac13=2+\frac13=\frac{2\cdot3+1}{3}=\frac73\). Nếu chia hết thì viết số nguyên, không cần hỗn số. Để so sánh hỗn số, có thể đổi về phân số.
+
+**Ví dụ – So sánh đơn giá.** Một hộp 6 bút giá 42 nghìn đồng, hộp 8 bút cùng loại giá 52 nghìn đồng. So sánh giá một bút: \(\frac{42}{6}=7\) và \(\frac{52}{8}=\frac{13}2=6{,}5\) nghìn đồng. Hộp 8 bút có đơn giá thấp hơn dù giá cả hộp cao hơn.
 
 <div data-thcs-cd-application="NUM02MICRO_020">Vận dụng chưa tải.</div>
 
@@ -243,11 +247,26 @@ Hỗn số dương gồm phần nguyên và phần phân số dương nhỏ hơn
 >
 > Các mẫu khác 0; khi chia còn cần \(c\ne0\).
 
-Khi cộng hoặc trừ hai phân số khác mẫu, quy đồng trước. Ví dụ: \(\frac12+\frac13=\frac36+\frac26=\frac56\), không phải \(\frac25\). Khi nhân, có thể rút gọn trước để tính nhanh: \(\frac{14}{15}\cdot\frac{25}{28}=\frac12\cdot\frac53=\frac56\).
+Số đối của \(\frac ab\) là \(-\frac ab=\frac{-a}{b}=\frac a{-b}\). Hai số đối có tổng bằng 0; trừ một phân số là cộng với số đối của nó. Khi cộng hoặc trừ hai phân số khác mẫu, quy đồng trước. Ví dụ: \(\frac12+\frac13=\frac36+\frac26=\frac56\), không phải \(\frac25\). Khi nhân, có thể rút gọn trước để tính nhanh: \(\frac{14}{15}\cdot\frac{25}{28}=\frac12\cdot\frac53=\frac56\).
 
-Hai bài toán về phân số cần phân biệt: muốn tìm \(\frac mn\) của số \(b\), tính \(b\cdot\frac mn\); muốn tìm số ban đầu khi \(\frac mn\) của nó bằng \(a\), tính \(a:\frac mn\) (phân số khác 0).
+Tính giao hoán, kết hợp của phép cộng và phép nhân, quy tắc dấu ngoặc và tính phân phối vẫn dùng được cho phân số. Chẳng hạn
+\[
+-\frac27+\frac58+\frac27-\frac18=\frac12,\qquad
+\frac{-3}{5}\cdot\frac27+\frac{-3}{5}\cdot\frac57=-\frac35.
+\]
+Nhóm các số đối, cùng mẫu, hoặc đặt thừa số chung để giảm số bước tính.
+
+Hai phân số có tích bằng 1 là nghịch đảo của nhau. Với \(a,b\ne0\), nghịch đảo của \(\frac ab\) là \(\frac ba\); số 0 không có nghịch đảo. Ví dụ nghịch đảo của \(-\frac35\) là \(-\frac53\). Khi chia chỉ đảo số chia: \(\frac{-2}{3}:\frac49=\frac{-2}{3}\cdot\frac94=-\frac32\). Kiểm lại bằng phép nhân thương với số chia. Tìm số chưa biết bằng phép toán ngược, chẳng hạn \(x\cdot\frac35=\frac9{10}\) thì \(x=\frac9{10}:\frac35=\frac32\).
+
+Hai bài toán về phân số cần phân biệt: muốn tìm \(\frac mn\) của số \(b\), tính \(b\cdot\frac mn\); muốn tìm số ban đầu khi \(\frac mn\) của nó bằng \(a\), tính \(a:\frac mn\) (phân số khác 0). Trong hai bài toán ở lớp 6, \(m,n\) là số tự nhiên, \(n>0\); bài tìm số ban đầu còn cần \(m>0\).
 
 **Ví dụ.** \(\frac35\) của 40 bằng 24. Nếu \(\frac34\) số cây theo kế hoạch bằng 18 cây thì số cây theo kế hoạch bằng \(18:\frac34=24\) cây.
+
+**Ví dụ – Xác định toàn thể.** Một bình có 80 lít nước. Nếu dùng \(\frac14\) lượng ban đầu rồi dùng \(\frac25\) lượng còn lại, lần đầu dùng 20 lít, lần sau dùng \(60\cdot\frac25=24\) lít, còn 36 lít. Không cộng trực tiếp \(\frac14+\frac25\) vì hai phân số tính trên hai lượng khác nhau. Nếu chỉ biết cuối cùng còn 36 lít, phần còn lại so với ban đầu là \(\frac34\cdot\frac35=\frac9{20}\), nên ban đầu có \(36:\frac9{20}=80\) lít.
+
+**Ví dụ – Nhiều đại lượng liên hệ.** Một công thức cần lượng bột bằng \(\frac32\) lượng sữa và lượng đường bằng \(\frac15\) lượng sữa (đều tính theo khối lượng). Nếu dùng 450 g bột thì sữa là \(450:\frac32=300\) g; đường là \(300\cdot\frac15=60\) g. Cần tìm đúng đại lượng gốc trước khi tính tiếp.
+
+**Ví dụ – Tìm phần chưa biết.** Hai hộp có cùng loại gạo. Hộp A nặng 1 kg gạo; hộp B chứa \(\frac35\) lượng gạo đó. Lấy toàn thể A là 1, phần chênh lệch là \(1-\frac35=\frac25\), tương ứng 400 g. Với bài cân thăng bằng, nếu chênh lệch giữa một vật và \(\frac35\) vật là 400 g thì khối lượng vật là \(400:\frac25=1000\) g.
 
 <div data-thcs-cd-application="NUM02MICRO_049">Vận dụng chưa tải.</div>
 
