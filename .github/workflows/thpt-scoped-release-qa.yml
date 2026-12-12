@@ -81,14 +81,19 @@ jobs:
           python-version: '3.12'
       - name: Build exact product and exercise pilot in isolation
         env:
-          PRODUCT_SHA: 4eb125bba486306071d14a695e79867bf25b8e2b
+          PRODUCT_SHA: 925b2aca7e9bba9a39f71ab6e97c0936c38bd396
         run: |
           set -euo pipefail
           test "$GITHUB_EVENT_NAME" = push
           test "$(git diff --name-only HEAD^ HEAD)" = ".github/workflows/thpt-scoped-release-qa.yml"
           git checkout --detach "$PRODUCT_SHA"
           test "$(git rev-parse HEAD)" = "$PRODUCT_SHA"
-          test "$(git diff --name-only cb582d12a442c618de8c3d0cee479b499635728f HEAD)" = "hooks/topic_markdown_fixes.py"
+          test "$(git diff --name-only 4eb125bba486306071d14a695e79867bf25b8e2b HEAD)" = "$(printf '%s\n' docs/assets/geometry/13/13-goc-doi-dinh-v1.svg docs/assets/infographics/10/10-05-mat-phang-toa-do-diem.svg docs/assets/statistics/21/21-bieu-do-cot-cau-truc.svg)"
+          for asset in docs/assets/geometry/13/13-goc-doi-dinh-v1.svg docs/assets/infographics/10/10-05-mat-phang-toa-do-diem.svg docs/assets/statistics/21/21-bieu-do-cot-cau-truc.svg; do
+            if git grep -l -F "$(basename "$asset")" -- prototypes/thcs docs/hoc-theo-lop; then
+              echo "Protected SGK consumer found for $asset"; exit 1
+            fi
+          done
           git diff --quiet 80395df937d0c70214078253ebac66c04f5c9fd8 HEAD -- docs/assets/data/assessment/ docs/kien-thuc/ docs/assets/javascripts/assessment-engine-v1.js docs/assets/javascripts/floating-ai-tutor-v1.js
           export BASE_SHA="$(git rev-parse origin/main)" HEAD_SHA="$PRODUCT_SHA"
           node scripts/qa-current-product.cjs self-test
@@ -107,6 +112,9 @@ jobs:
           allowed.add("docs/assets/data/practice/22-dai-luong-dac-trung-v1.manifest.json");allowed.add("docs/assets/data/practice/24-bai-toan-thuc-te-v1.manifest.json");allowed.add("docs/assets/data/practice/25-tong-hop-on-thi-10-v1.manifest.json");allowed.add("docs/assets/data/practice/24-bai-toan-thuc-te-v1-01.json");allowed.add("docs/assets/data/practice/24-bai-toan-thuc-te-v1-02.json");allowed.add("docs/assets/data/practice/24-bai-toan-thuc-te-v1-03.json");allowed.add("docs/assets/data/practice/24-bai-toan-thuc-te-v1-04.json");allowed.add("docs/assets/data/practice/25-tong-hop-on-thi-10-v1-02.json");allowed.add("docs/assets/data/practice/25-tong-hop-on-thi-10-v1-03.json");
           allowed.add("docs/assets/javascripts/anchor-library-v1.js");
           allowed.add("docs/assets/javascripts/written-self-check-v1.js");
+          allowed.add("docs/assets/geometry/13/13-goc-doi-dinh-v1.svg");
+          allowed.add("docs/assets/infographics/10/10-05-mat-phang-toa-do-diem.svg");
+          allowed.add("docs/assets/statistics/21/21-bieu-do-cot-cau-truc.svg");
           assert.equal(rows.length,allowed.size);for(const [s,p] of rows)assert(s===(/\/practice\/(10-ham-so-do-thi-v1-05|19-duong-tron-v1-06)\.json$/.test(p)?"A":"M")&&allowed.delete(p),p);
           const plan=classify(rows);assert(plan.scope.startsWith("HOLD")&&plan.deploy===false);
           console.log("NO RELEASE AUTHORIZATION: pilot only",plan,process.env.HEAD_SHA);
@@ -286,42 +294,53 @@ jobs:
                   except ET.ParseError as exc:data["parse_error"]=str(exc)
               print("IMAGE REF",json.dumps(data,ensure_ascii=False))
           print("IMAGE INVENTORY",json.dumps({"static_routes":len(routes),"assets":len(refs),"placements":sum(map(len,refs.values())),"inline":dict(inline),"unresolved":misses,"external":extras,"banks":banks},ensure_ascii=False))
+          assert len(routes)==97 and len(refs)==209 and sum(map(len,refs.values()))==240 and not misses and not extras
+          import os,shutil
+          pack=Path(os.environ["RUNNER_TEMP"])/"topic-pilot-screens"/"asset-review"
+          pack.mkdir(parents=True,exist_ok=True)
+          (pack/"references.json").write_text(json.dumps(dict(refs),ensure_ascii=False,indent=2))
+          for asset in refs:
+              dest=pack/asset;dest.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(site/asset,dest)
+          print("IMAGE REVIEW SNAPSHOT",len(refs),"existing assets; exact sources only, no new catalog")
           
           PY
           node - <<'NODE'
           const assert=require("node:assert/strict"),fs=require("node:fs"),path=require("node:path"),pw=require("playwright"),base="http://127.0.0.1:8765/",out=process.env.RUNNER_TEMP+"/topic-pilot-screens";
           const samples=[
-           ["sgk-g7-b8","hoc-theo-lop/lop-7/chuong-iii/bai-8/","svg[role=img]"],
-           ["sgk-g7-b19","hoc-theo-lop/lop-7/chuong-v/bai-19/","svg[role=img]"],
-           ["sgk-g9-b18","hoc-theo-lop/lop-9/chuong-vi/bai-18/","svg[role=img]"],
-           ["cd13","kien-thuc/13-goc-va-duong-thang/","img[src*='13-goc-doi-dinh-v1.svg']"],
-           ["cd10","kien-thuc/10-ham-so-do-thi/","img[src*='10-05-mat-phang-toa-do-diem.svg']"],
-           ["cd21","kien-thuc/21-thong-ke/","img[src*='21-bieu-do-cot-cau-truc.svg']"]
+           ["cd13","kien-thuc/13-goc-va-duong-thang/","assets/geometry/13/13-goc-doi-dinh-v1.svg",330,192],
+           ["cd10","kien-thuc/10-ham-so-do-thi/","assets/infographics/10/10-05-mat-phang-toa-do-diem.svg",360,304],
+           ["cd21","kien-thuc/21-thong-ke/","assets/statistics/21/21-bieu-do-cot-cau-truc.svg",360,250]
           ];
           fs.mkdirSync(out,{recursive:true});
           (async()=>{
            const failures=[];let n=0;
-           for(const width of [1440,390]){
-            const browser=await pw.chromium.launch({headless:true}),ctx=await browser.newContext({viewport:{width,height:900},serviceWorkers:"block"});
+           for(const [engine,width] of [["chromium",1440],["chromium",390],["webkit",1440],["webkit",390]]){
+            const browser=await pw[engine].launch({headless:true}),ctx=await browser.newContext({viewport:{width,height:900},serviceWorkers:"block"});
             await ctx.route("**/*",r=>{const u=new URL(r.request().url());if(u.origin===new URL(base).origin)return r.continue();if(u.origin==="https://cdn.jsdelivr.net"&&u.pathname.startsWith("/npm/mathjax@3/es5/")){const root=path.resolve("node_modules/mathjax/es5"),f=path.resolve(root,u.pathname.split("/es5/")[1]);if(f.startsWith(root+path.sep)&&fs.existsSync(f)&&fs.statSync(f).isFile())return r.fulfill({path:f})}return r.abort()});
             const page=await ctx.newPage();
-            for(const [name,route,selector] of samples){
+            for(const [name,route,asset,w,h] of samples){
              try{
               const res=await page.goto(base+route,{waitUntil:"load"});assert(res&&res.ok(),route);
-              const target=page.locator(".md-content__inner "+selector).first();assert(await target.count(),name);
-              if(!(await target.isVisible()))await target.evaluate(e=>{
-               const blocks=[];for(let a=e.parentElement;a;a=a.parentElement)if(a.classList.contains("tabbed-block"))blocks.unshift(a);
-               for(const b of blocks){const content=b.parentElement,group=content?.parentElement,idx=Array.from(content.children).indexOf(b);const label=group?.querySelectorAll(":scope > .tabbed-labels > label")[idx];if(label)label.click();}
-               for(let a=e.parentElement;a;a=a.parentElement)if(a.tagName==="DETAILS")a.open=true;
-              });
-              await target.waitFor({state:"visible",timeout:5000});
-              const info=await target.evaluate(e=>({tag:e.tagName,w:e.getBoundingClientRect().width,h:e.getBoundingClientRect().height,naturalWidth:e.naturalWidth||null,naturalHeight:e.naturalHeight||null,complete:e.tagName==="IMG"?e.complete&&e.naturalWidth>0:true,viewport:innerWidth,alt:e.getAttribute("alt")||e.getAttribute("aria-label")}));
-              assert(info.complete&&info.w>0&&info.h>0,name);await target.screenshot({path:out+"/image-sample-"+name+"-"+width+".png",animations:"disabled"});console.log("IMAGE SAMPLE",name,width,JSON.stringify(info));n++;
-             }catch(e){failures.push({name,width,error:String(e)});console.log("IMAGE SAMPLE FAIL",name,width,String(e));}
+              await page.locator("[data-thcs-cd-golden-start][data-r3-ready='1']").waitFor({state:"attached",timeout:10000});
+              const target=page.locator(".md-content__inner img[src*='"+asset.split("/").at(-1)+"']");assert.equal(await target.count(),1,name);
+              const panels=await target.evaluate(e=>({outer:e.closest(".thpt-r4-knowledge-module-panel")?.id,sub:e.closest(".thpt-r4-knowledge-content-panel")?.id}));
+              assert(panels.outer&&panels.sub,name);
+              await page.locator('button[aria-controls="'+panels.outer+'"]').click();
+              await page.locator('button[aria-controls="'+panels.sub+'"]').click();
+              await target.waitFor({state:"visible",timeout:5000});await target.scrollIntoViewIfNeeded();
+              await target.evaluate(e=>e.decode());
+              const info=await target.evaluate(e=>({w:e.getBoundingClientRect().width,h:e.getBoundingClientRect().height,naturalWidth:e.naturalWidth,naturalHeight:e.naturalHeight,alt:e.alt,viewport:innerWidth,articleWidth:e.closest("article").getBoundingClientRect().width}));
+              assert.equal(info.naturalWidth,w);assert.equal(info.naturalHeight,h);assert(info.w>0&&info.h>0&&info.w<=info.articleWidth+1&&info.alt,name);
+              await target.screenshot({path:out+"/image-pilot-"+name+"-"+engine+"-"+width+".png",animations:"disabled"});
+              const standalone=await page.goto(base+asset,{waitUntil:"load"});assert(standalone&&standalone.ok(),asset);
+              const clipped=await page.locator("svg").evaluate(s=>{const v=s.viewBox.baseVal;return [...s.querySelectorAll("text")].map(t=>({label:t.textContent,b:t.getBBox()})).filter(({b})=>b.x<v.x-.5||b.y<v.y-.5||b.x+b.width>v.x+v.width+.5||b.y+b.height>v.y+v.height+.5).map(x=>x.label)});
+              assert.deepEqual(clipped,[],name);
+              console.log("IMAGE PILOT PASS",name,engine,width,JSON.stringify(info));n++;
+             }catch(e){failures.push({name,engine,width,error:String(e)});console.log("IMAGE PILOT FAIL",name,engine,width,String(e));await page.screenshot({path:out+"/image-pilot-FAIL-"+name+"-"+engine+"-"+width+".png"}).catch(()=>{});}
             }
             await ctx.close();await browser.close();
            }
-           console.log("IMAGE SAMPLE REPORT",JSON.stringify({n,failures}));assert.equal(n,12);assert.deepEqual(failures,[]);
+           console.log("IMAGE PILOT REPORT",JSON.stringify({n,failures}));assert.equal(n,12);assert.deepEqual(failures,[]);
           })().catch(e=>{console.error(e);process.exitCode=1});
           NODE
       - uses: actions/upload-artifact@v4
