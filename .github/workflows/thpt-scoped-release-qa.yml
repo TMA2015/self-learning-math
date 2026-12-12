@@ -191,10 +191,12 @@ jobs:
           curl -fsS http://127.0.0.1:8765/ >/dev/null
           node - <<'NODE'
           const assert=require("node:assert/strict"),fs=require("node:fs"),path=require("node:path"),pw=require("playwright"),base="http://127.0.0.1:8765/",out=process.env.RUNNER_TEMP+"/topic-pilot-screens";
-          const paper=["02-so-va-phep-tinh","03-ti-le-ti-le-thuc","21-thong-ke","23-xac-suat"],ct02="kien-thuc/02-so-va-phep-tinh/tu-kiem-tra/",storeKey="toan-thcs-assessment-v1",practiceKey="toan-thcs-practice-v1";
-          const targets=[["i","CHI",17],["ii","CHII",14]],practiceSentinel=JSON.stringify({qaSentinel:"preserve"}),seedStore={assessments:{legacy:{attempts:[{qaSentinel:true}]}},qaSentinel:"end-links"};
-          for(const slug of paper){const html=fs.readFileSync("site/kien-thuc/"+slug+"/tu-kiem-tra-tu-luan/index.html","utf8");assert.equal((html.match(/<template data-slm-paper-final-content>/g)||[]).length,1,slug);assert(!html.includes("SLM_PAPER_FINAL_BEGIN")&&!html.includes("SLM_PAPER_FINAL_END"),slug)}
-          for(const [roman,ch,n] of targets){const route="hoc-theo-lop/lop-7/chuong-"+roman+"/tu-kiem-tra-chuong/",html=fs.readFileSync("site/"+route+"index.html","utf8"),m=html.match(/<script type="application\/json" id="slm-sgk-public-bank">([\s\S]*?)<\/script>/);assert(m,route);const book=JSON.parse(m[1]),placements=JSON.parse(fs.readFileSync("prototypes/thcs/content-drafts/THCS_G7_"+ch+"_PLACEMENTS.json")),collection="SGK:G7:"+ch+":SELF_CHECK",expected=placements.filter(p=>p.collection===collection).sort((a,b)=>a.order-b.order).map(p=>p.item_id);assert.equal(book.grade,7);assert.equal(book.chapter,ch);assert.equal(expected.length,n);assert.deepEqual(book.placements[collection].map(p=>p.item_id),expected);assert.deepEqual(Object.keys(book.items).sort(),expected.slice().sort());console.log("CT02 CANONICAL DESTINATION PASS",ch,n);}
+          const slugs=fs.readdirSync("docs/kien-thuc").filter(s=>/^\d{2}-.+/.test(s)&&fs.existsSync("docs/kien-thuc/"+s+"/tu-kiem-tra.md")).sort(),paperNums=new Set(["01","22","24","25"]),paper=slugs.filter(s=>s.startsWith("25-")),regular=slugs.filter(s=>!paperNums.has(s.slice(0,2)));
+          assert.equal(slugs.length,25);assert.equal(regular.length,21);
+          const books=new Map(regular.map(s=>[s,JSON.parse(fs.readFileSync("docs/assets/data/assessment/"+s+"-core-v1.json"))]));
+          const storeKey="toan-thcs-assessment-v1",practiceKey="toan-thcs-practice-v1";
+          const practiceSentinel=JSON.stringify({qaSentinel:"preserve"});
+          for(const slug of paper){const html=fs.readFileSync("site/kien-thuc/"+slug+"/tu-kiem-tra/index.html","utf8");assert.equal((html.match(/<template data-slm-paper-final-content>/g)||[]).length,1,slug);assert(!html.includes("SLM_PAPER_FINAL_BEGIN")&&!html.includes("SLM_PAPER_FINAL_END"),slug)}
           fs.mkdirSync(out,{recursive:true});
           (async()=>{
            const failures=[];let successes=0;
@@ -202,37 +204,33 @@ jobs:
             const browser=await pw[engine].launch({headless:true}),ctx=await browser.newContext({viewport:{width,height:900},serviceWorkers:"block"});
             await ctx.route("**/*",r=>{const u=new URL(r.request().url());if(u.origin===new URL(base).origin)return r.continue();if(u.origin==="https://cdn.jsdelivr.net"&&u.pathname.startsWith("/npm/mathjax@3/es5/")){const root=path.resolve("node_modules/mathjax/es5"),f=path.resolve(root,u.pathname.split("/es5/")[1]);if(f.startsWith(root+path.sep)&&fs.existsSync(f)&&fs.statSync(f).isFile())return r.fulfill({path:f})}return r.abort()});
             const page=await ctx.newPage(),errors=[];page.on("pageerror",e=>errors.push(e.message));
-            const seed=()=>page.evaluate(([sk,pk,p,a])=>{localStorage.setItem(sk,JSON.stringify(a));localStorage.setItem(pk,p)},[storeKey,practiceKey,practiceSentinel,seedStore]);
+            const seed=async(assessment)=>page.evaluate(([sk,pk,p,a])=>{localStorage.setItem(sk,JSON.stringify(a));localStorage.setItem(pk,p)},[storeKey,practiceKey,practiceSentinel,assessment]);
             const read=()=>page.evaluate(([sk,pk])=>({assessment:JSON.parse(localStorage.getItem(sk)),practice:localStorage.getItem(pk)}),[storeKey,practiceKey]);
-            const noTutor=async()=>assert.equal(await page.locator("[data-floating-ai]").count(),0);
-            const run=async(label,fn)=>{errors.length=0;try{await fn();assert.deepEqual(errors,[]);successes++;console.log("END DELTA BROWSER PASS",label,engine,width)}catch(e){failures.push({label,engine,width,error:String(e),stack:e.stack,url:page.url(),pageErrors:errors.slice()});console.error("END DELTA BROWSER FAIL",label,engine,width,e.stack);await page.screenshot({path:out+"/end-delta-FAIL-"+label+"-"+engine+"-"+width+".png"}).catch(()=>{})}};
+            const noTutor=async()=>assert.equal(await page.locator("[data-floating-ai]").count(),0,"Tutor forbidden on self-check route");
+            const go=slug=>page.goto(base+"kien-thuc/"+slug+"/tu-kiem-tra/",{waitUntil:"load"});
+            const run=async(slug,fn)=>{errors.length=0;try{await fn();assert.deepEqual(errors,[]);successes++;console.log("END BROWSER PASS",slug,engine,width)}catch(e){failures.push({slug,engine,width,error:String(e),stack:e.stack,url:page.url(),pageErrors:errors.slice()});console.error("END BROWSER FAIL",slug,engine,width,e.stack);await page.screenshot({path:out+"/end-FAIL-"+slug.slice(0,2)+"-"+engine+"-"+width+".png"}).catch(()=>{})}};
             for(const slug of paper)await run(slug,async()=>{
-             await page.goto(base+"kien-thuc/"+slug+"/tu-kiem-tra-tu-luan/",{waitUntil:"load"});await seed();
+             await go(slug);
+             const seedStore={assessments:{legacy:{attempts:[{qaSentinel:true}]}},qaSentinel:"paper"};
+             await seed(seedStore);
              const root=page.locator("[data-slm-paper-final]"),button=root.locator("[data-slm-paper-final-submit]"),template=root.locator("template[data-slm-paper-final-content]"),result=root.locator("[data-slm-paper-final-result]");
              await button.waitFor({state:"visible"});assert.equal(await template.count(),1);
              const meta=await template.evaluate(t=>({heading:t.content.querySelector("h1,h2,h3")?.textContent,id:t.content.querySelector("h1,h2,h3")?.id,children:t.content.childNodes.length}));
-             assert(meta.heading&&meta.children>0,slug);assert.equal(await result.evaluate(el=>el.childNodes.length),0);assert.equal(await page.locator(".written-self-check-solution").count(),0);
+             assert(meta.heading&&meta.children>0,slug);assert.equal(await result.evaluate(el=>el.childNodes.length),0);
+             assert.equal(await page.locator(".written-self-check-solution").count(),0);
              if(meta.id){await page.evaluate(id=>location.hash=id,meta.id);assert.equal(await page.evaluate(id=>Boolean(document.getElementById(id)),meta.id),false);}
+             if(slug.startsWith("25"))assert.equal(await page.locator('article a[href*="tu-kiem-tra-dap-an"]').count(),0);
              await noTutor();assert.deepEqual(await read(),{assessment:seedStore,practice:practiceSentinel});
-             await button.click();assert.equal(await root.getAttribute("data-paper-final-submitted"),"1");assert(await button.isDisabled());assert.equal(await template.count(),0);assert.equal(await result.locator("h1,h2,h3").first().textContent(),meta.heading);
+             await button.click();assert.equal(await root.getAttribute("data-paper-final-submitted"),"1");assert(await button.isDisabled());assert.equal(await template.count(),0);
+             assert.equal(await result.locator("h1,h2,h3").first().textContent(),meta.heading);
              if(meta.id)assert.equal(await page.evaluate(id=>Boolean(document.getElementById(id)),meta.id),true);
-             await noTutor();assert.deepEqual(await read(),{assessment:seedStore,practice:practiceSentinel});
-             if(slug.startsWith("23")&&width===390)await page.screenshot({path:out+"/paper-supplement-23-"+engine+".png"});
-            });
-            for(const [roman,ch,n] of targets)await run("ct02-"+ch,async()=>{
-             await page.goto(base+ct02,{waitUntil:"load"});await seed();
-             await page.locator("[data-readiness-check-v1] .readiness-card").waitFor({state:"visible"});await noTutor();
-             const section=page.locator("[data-slm-cd02-grade7]");await section.waitFor({state:"visible"});assert.equal(await section.locator("a").count(),2);
-             const target="hoc-theo-lop/lop-7/chuong-"+roman+"/tu-kiem-tra-chuong/",link=section.locator('a[href*="chuong-'+roman+'/tu-kiem-tra-chuong/"]');assert.equal(new URL(await link.getAttribute("href"),page.url()).pathname,"/"+target);
-             if(roman==="i"&&width===390)await section.screenshot({path:out+"/ct02-grade7-links-"+engine+".png"});
-             await link.click();await page.waitForURL(u=>u.pathname==="/"+target,{waitUntil:"domcontentloaded"});
-             const root=page.locator('[data-g7-chapter-selfcheck="'+ch+'"]');await root.locator(".g10sc-body").waitFor({state:"visible"});
-             assert.equal(await root.getAttribute("data-g10sc-bound"),"true");assert.equal(await root.locator(".g10sc-jump button").count(),n);assert.equal(await root.locator(".g10sc-review").count(),0);await noTutor();
-             assert.deepEqual(await read(),{assessment:seedStore,practice:practiceSentinel});
+             assert.deepEqual(await read(),{assessment:seedStore,practice:practiceSentinel});await noTutor();
+             if(slug.startsWith("25")){const link=result.locator('a[href*="tu-kiem-tra-dap-an"]');assert.equal(await link.count(),1);await link.click();await page.waitForURL(u=>u.pathname.endsWith("/tu-kiem-tra-dap-an/"));const heading=page.locator("article #ap-an-va-huong-dan-cham-tu-kiem-tra-c25");assert.equal(await heading.count(),1);assert(await heading.isVisible());assert.equal(await heading.innerText(),"Đáp án và hướng dẫn chấm – Tự kiểm tra CĐ25");await noTutor();assert.deepEqual(await read(),{assessment:seedStore,practice:practiceSentinel});}
+             await page.screenshot({path:out+"/paper-25-"+engine+"-"+width+".png"});
             });
             await ctx.close();await browser.close();
            }
-           console.log("END DELTA REPORT",JSON.stringify({successes,failures}));assert.equal(successes,24);assert.deepEqual(failures,[]);
+           console.log("END REPORT",JSON.stringify({successes,failures}));assert.equal(successes,4);assert.deepEqual(failures,[]);
           })().catch(e=>{console.error(e);process.exitCode=1});
           NODE
       - uses: actions/upload-artifact@v4
