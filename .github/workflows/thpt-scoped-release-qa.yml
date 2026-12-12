@@ -81,14 +81,14 @@ jobs:
           python-version: '3.12'
       - name: Build exact product and exercise pilot in isolation
         env:
-          PRODUCT_SHA: 12237ca366f816e51e400a64d00c658db960bbab
+          PRODUCT_SHA: a3f909f0b33d3d62ccf6e88da9b9f5ed4fdb5796
         run: |
           set -euo pipefail
           test "$GITHUB_EVENT_NAME" = push
           test "$(git diff --name-only HEAD^ HEAD)" = ".github/workflows/thpt-scoped-release-qa.yml"
           git checkout --detach "$PRODUCT_SHA"
           test "$(git rev-parse HEAD)" = "$PRODUCT_SHA"
-          test "$(git diff --name-only 0b862a0d2a4c440a56244e4181473eb273a4879c HEAD)" = "$(printf '%s\n' docs/assets/data/practice/22-dai-luong-dac-trung-v1.manifest.json docs/assets/data/practice/24-bai-toan-thuc-te-v1-01.json docs/assets/data/practice/24-bai-toan-thuc-te-v1-02.json docs/assets/data/practice/24-bai-toan-thuc-te-v1-03.json docs/assets/data/practice/24-bai-toan-thuc-te-v1-04.json docs/assets/data/practice/24-bai-toan-thuc-te-v1.manifest.json docs/assets/data/practice/25-tong-hop-on-thi-10-v1-02.json docs/assets/data/practice/25-tong-hop-on-thi-10-v1-03.json docs/assets/data/practice/25-tong-hop-on-thi-10-v1.manifest.json docs/assets/javascripts/practice-engine-v2.js)"
+          test "$(git diff --name-only 12237ca366f816e51e400a64d00c658db960bbab HEAD)" = "$(printf '%s\n' docs/assets/javascripts/anchor-library-v1.js docs/assets/javascripts/thpt-r3-catalog-v1.js hooks/topic_markdown_fixes.py scripts/assemble-thpt-site.cjs)"
           export BASE_SHA="$(git rev-parse origin/main)" HEAD_SHA="$PRODUCT_SHA"
           node scripts/qa-current-product.cjs self-test
           node - <<'NODE'
@@ -104,6 +104,7 @@ jobs:
           allowed.add("docs/assets/data/practice/20-hinh-hoc-tong-hop-v1-01.json");allowed.add("docs/assets/data/practice/20-hinh-hoc-tong-hop-v1-02.json");allowed.add("docs/assets/data/practice/20-hinh-hoc-tong-hop-v1-03.json");allowed.add("docs/assets/data/practice/20-hinh-hoc-tong-hop-v1-04.json");allowed.add("docs/assets/data/practice/02-so-va-phep-tinh-v4.manifest.json");allowed.add("docs/assets/data/practice/03-ti-le-ti-le-thuc-v4.manifest.json");allowed.add("docs/assets/data/practice/04-bieu-thuc-dai-so-v6.manifest.json");allowed.add("docs/assets/data/practice/20-hinh-hoc-tong-hop-v1.manifest.json");allowed.add("docs/assets/data/practice/21-thong-ke-v2.manifest.json");allowed.add("docs/assets/data/practice/23-xac-suat-v1-02.json");allowed.add("docs/assets/data/practice/23-xac-suat-v1-03.json");allowed.add("docs/assets/data/practice/23-xac-suat-v1-04.json");allowed.add("docs/assets/data/practice/23-xac-suat-v1.manifest.json");
           assert.equal(cp.execFileSync("git",["rev-parse","HEAD:docs/assets/data/practice/20-hinh-hoc-tong-hop-v1-05.json"],{encoding:"utf8"}).trim(),"5b124db0c1f4d6a4c7ff6e08b9f1a6cbf0ba2a5d");
           allowed.add("docs/assets/data/practice/22-dai-luong-dac-trung-v1.manifest.json");allowed.add("docs/assets/data/practice/24-bai-toan-thuc-te-v1.manifest.json");allowed.add("docs/assets/data/practice/25-tong-hop-on-thi-10-v1.manifest.json");allowed.add("docs/assets/data/practice/24-bai-toan-thuc-te-v1-01.json");allowed.add("docs/assets/data/practice/24-bai-toan-thuc-te-v1-02.json");allowed.add("docs/assets/data/practice/24-bai-toan-thuc-te-v1-03.json");allowed.add("docs/assets/data/practice/24-bai-toan-thuc-te-v1-04.json");allowed.add("docs/assets/data/practice/25-tong-hop-on-thi-10-v1-02.json");allowed.add("docs/assets/data/practice/25-tong-hop-on-thi-10-v1-03.json");
+          allowed.add("docs/assets/javascripts/anchor-library-v1.js");
           assert.equal(rows.length,allowed.size);for(const [s,p] of rows)assert(s===(/\/practice\/(10-ham-so-do-thi-v1-05|19-duong-tron-v1-06)\.json$/.test(p)?"A":"M")&&allowed.delete(p),p);
           const plan=classify(rows);assert(plan.scope.startsWith("HOLD")&&plan.deploy===false);
           console.log("NO RELEASE AUTHORIZATION: pilot only",plan,process.env.HEAD_SHA);
@@ -145,39 +146,28 @@ jobs:
           for i in {1..25}; do curl -fsS http://127.0.0.1:8765/ >/dev/null && break; sleep 0.2; done
           curl -fsS http://127.0.0.1:8765/ >/dev/null
           node - <<'NODE'
-          const assert=require("node:assert/strict"),fs=require("node:fs"),path=require("node:path"),cp=require("node:child_process"),pw=require("playwright"),base="http://127.0.0.1:8765/",out=process.env.RUNNER_TEMP+"/topic-pilot-screens";
-          const changed=new Set(["22-dai-luong-dac-trung","24-bai-toan-thuc-te","25-tong-hop-on-thi-10"]),slugs=[...["05-7-hang-dang-thuc","06-phan-tich-da-thuc","07-phan-thuc-dai-so","08-phuong-trinh-bat-phuong-trinh","10-ham-so-do-thi","19-duong-tron","09-he-phuong-trinh","11-can-thuc","12-phuong-trinh-bac-hai-viete","13-goc-va-duong-thang","14-tam-giac","15-duong-dong-quy","16-tu-giac","17-thales-dong-dang","18-he-thuc-luong","20-hinh-hoc-tong-hop","21-thong-ke","23-xac-suat","02-so-va-phep-tinh","03-ti-le-ti-le-thuc","04-bieu-thuc-dai-so"],...changed],regression=new Set(["02-so-va-phep-tinh","10-ham-so-do-thi","19-duong-tron"]);
-          const code=fs.readFileSync("docs/assets/javascripts/practice-engine-v2.js","utf8");
-          const slice=(a,b)=>{const i=code.indexOf(a),j=code.indexOf(b,i+1);assert(i>=0&&j>i);return code.slice(i,j)};
-          const resolve=new Function(slice("  const questionSkills =","  const questionVariantGroup")+slice("  const TOPIC_PRACTICE_LEVELS=","  const init = async () =>")+"return resolveTopicPracticeLevels;")();
-          const groupsFn=new Function(slice("  const questionSkills =","  const questionVariantGroup")+slice("  const buildSkillGroups =","  const rankWeakSkills")+slice("  const buildTopicPracticeGroups=","  class PracticeEngineV2")+"return buildTopicPracticeGroups;")();
-          const banks=new Map();
-          for(const slug of slugs){
-           const f="docs/assets/data/practice/"+slug+"-v"+({"02":"4","03":"4","04":"6","21":"2"}[slug.slice(0,2)]||"1")+".manifest.json",bank=JSON.parse(fs.readFileSync(f)),workspace=slug.startsWith("22-")?null:JSON.parse(fs.readFileSync("docs/assets/data/curriculum/topic"+slug.slice(0,2)+"-learning-workspace.json"));
-           bank.questions=bank.sources.flatMap(p=>JSON.parse(fs.readFileSync(path.resolve(path.dirname(f),p))).questions);
-           const levels=resolve(bank,workspace),groups=groupsFn(bank);
-           const keys=changed.has(slug)?["basic","apply","combine","advanced"]:["core","apply","combine","advanced"];assert.deepEqual(Object.keys(levels),keys);const counts=Object.fromEntries(keys.map(k=>[k,levels[k].length]));
-           if(!/^(10|19)-/.test(slug)){
-            const old=JSON.parse(cp.execFileSync("git",["show",(changed.has(slug)?"0b862a0d2a4c440a56244e4181473eb273a4879c":"20b4e0e289809da5bfa04c5d4c1651f214ff036f")+":"+f]));
-            const {questions,practice_levels,...rest}=bank;assert.deepEqual(rest,old);
-            assert.equal(bank.questions.length,bank.question_count);assert.equal(counts.advanced,0);
+          const assert=require("node:assert/strict"),fs=require("node:fs"),path=require("node:path"),pw=require("playwright"),base="http://127.0.0.1:8765/",out=process.env.RUNNER_TEMP+"/topic-pilot-screens";
+          const catalog=JSON.parse(fs.readFileSync("docs/assets/data/anchors/anchor-catalog-v1.json")),models="luyen-tap/bai-mau-tieu-bieu/",legacy="kien-thuc/25-tong-hop-on-thi-10/kho-bai-mo-neo/",native="kien-thuc/25-tong-hop-on-thi-10/",practice=native+"bai-tap/";
+          const assembled=fs.readFileSync("site/"+models+"index.html","utf8"),match=assembled.match(/<script type="application\/json" id="slm-r3-library-projection">([\s\S]*?)<\/script>/);
+          assert(match,"actual assembled library");
+          const data=JSON.parse(match[1]),items=data.groups.flatMap(g=>g.items),a25=items.filter(q=>q.origin==="anchor25"),expected=catalog.anchors.map(q=>q.id).sort();
+          assert.equal(data.a25Consolidated,true);
+          assert.deepEqual(a25.map(q=>q.id).sort(),expected);
+          assert.equal(a25.length,11);
+          assert.equal(new Set(items.map(q=>q.id)).size,294);
+          assert.equal(new Set(items.filter(q=>q.role==="anchor").map(q=>q.id)).size,44);
+          for(const q of a25){
+           const src=catalog.anchors.find(x=>x.id===q.id);
+           assert.equal(q.primaryTopic,"25");assert.equal(q.role,"anchor");assert.deepEqual(q.relatedTopics,src.topic_ids.map(t=>t.slice(2)));assert.equal(q.representative,src.representative);
+           assert.equal(q.href,"../../"+native+(src.deep_dive_uri||src.source_uri));
+           for(const uri of [src.deep_dive_uri,src.source_uri].filter(Boolean)){
+            const [route,hash]=uri.split("#"),html=fs.readFileSync("site/"+native+route+"index.html","utf8");
+            if(hash)assert(html.includes('id="'+hash+'"')||html.includes('name="'+hash+'"'),q.id);
            }
-           if(slug.startsWith("21")){assert.equal(levels.core.filter(q=>q.id.startsWith("STA21-RICH-")).length,2);}
-           const grouped=groups.slice(1).flatMap(g=>g.pool.map(q=>q.id));assert.equal(grouped.length,bank.questions.length);assert.equal(new Set(grouped).size,bank.questions.length);
-           if(slug.startsWith("25-")){const strategy=groups.find(g=>g.id==="chien-luoc-thi");assert.equal(strategy.pool.length,30);assert.equal(groups[0].pool.length,90);assert(groups[0].pool.every(q=>!strategy.pool.includes(q)));}else assert.equal(groups[0].pool.length,bank.questions.length);
-           if(changed.has(slug)){const {basic,...rest}=bank.practice_levels;assert.throws(()=>resolve({...bank,practice_levels:{...rest,core:basic}},workspace));assert.throws(()=>resolve({...bank,practice_levels:{...bank.practice_levels,basic:[]}},workspace));assert.throws(()=>resolve({...bank,practice_levels:{...bank.practice_levels,apply:[...bank.practice_levels.apply,basic[0]]}},workspace));}
-           banks.set(slug,{bank,levels,groups,keys});console.log("LEVEL SOURCE PASS",slug,JSON.stringify(counts));
           }
-          const repaired={"24-bai-toan-thuc-te-v1-01.json":["MOD24V1__024","MOD24V1__026"],"24-bai-toan-thuc-te-v1-02.json":["MOD24V1__040"],"24-bai-toan-thuc-te-v1-03.json":["MOD24V1__069"],"24-bai-toan-thuc-te-v1-04.json":["MOD24V1__105","MOD24V1__106"],"25-tong-hop-on-thi-10-v1-02.json":["REV25V1_056"],"25-tong-hop-on-thi-10-v1-03.json":["REV25V1_074","REV25V1_077","REV25V1_078","REV25V1_079"]};
-          for(const [file,ids] of Object.entries(repaired)){
-           const f="docs/assets/data/practice/"+file,before=JSON.parse(cp.execFileSync("git",["show","0b862a0d2a4c440a56244e4181473eb273a4879c:"+f])),after=JSON.parse(fs.readFileSync(f));
-           for(const id of ids){
-            const x=before.questions.find(q=>q.id===id),y=after.questions.find(q=>q.id===id);assert(x&&y&&x.question!==y.question);x.question=y.question;
-            if(id==="MOD24V1__069"){assert(y.question.includes("298.000đ"));assert.deepEqual(y.options,x.options.map(v=>v.replace("300000","298000")));x.options=y.options;}
-            assert.deepEqual(x,y);
-           }
-           assert.deepEqual(before,after);console.log("CORRECTED ITEM SOURCE PASS",ids.join(","));
-          }
+          assert.equal(a25.filter(q=>q.representative).length,10);
+          assert(fs.readFileSync("site/"+legacy+"index.html","utf8").includes("data-slm-a25-legacy"));
+          console.log("A25 ASSEMBLED SOURCE PASS 11 identities, 10 representative, native deep links, 294 unique records, 44 models");
           fs.mkdirSync(out,{recursive:true});
           (async()=>{
            const failures=[];
@@ -185,75 +175,62 @@ jobs:
             const browser=await pw[engine].launch({headless:true}),ctx=await browser.newContext({viewport:{width,height:900},serviceWorkers:"block"});
             await ctx.route("**/*",r=>{const u=new URL(r.request().url());if(u.origin===new URL(base).origin)return r.continue();if(u.origin==="https://cdn.jsdelivr.net"&&u.pathname.startsWith("/npm/mathjax@3/es5/")){const root=path.resolve("node_modules/mathjax/es5"),f=path.resolve(root,u.pathname.split("/es5/")[1]);if(f.startsWith(root+path.sep)&&fs.existsSync(f)&&fs.statSync(f).isFile())return r.fulfill({path:f})}return r.abort()});
             const page=await ctx.newPage(),errors=[];page.on("pageerror",e=>errors.push(e.message));
-            for(const [slug,{bank,levels,groups,keys}] of banks){
-             if(!changed.has(slug)&&!regression.has(slug))continue;
-             try{
-              await page.goto(base+"kien-thuc/"+slug+"/bai-tap/",{waitUntil:"load"});
-              const hub=page.locator("[data-thcs-cd-practice-hub]"),root=page.locator("[data-practice-bank-v2]"),dialog=page.locator("dialog[data-thcs-cd-practice-dialog]");
-              await hub.waitFor({state:"visible"});
-              for(const group of groups){
-               const tile=hub.locator('[data-thcs-cd-practice-group="'+group.id+'"]');await tile.click();await dialog.waitFor({state:"visible"});
-               const select=root.locator("[data-thcs-cd-level-select]");await select.waitFor({state:"visible"});assert.equal(await select.inputValue(),"mixed");
-               assert.deepEqual(await select.locator("option").evaluateAll(a=>a.map(x=>x.value)),["mixed",...keys]);
-               assert.equal(await select.locator("option").nth(1).textContent(),changed.has(slug)?"Cơ bản":"Cơ bản (Core)");
-               const ids=()=>root.getAttribute("data-session-question-ids");
-               assert((await ids()).split(",").filter(Boolean).every(id=>group.pool.some(q=>q.id===id)));
-               for(const k of keys){
-                const pool=levels[k].filter(q=>group.pool.some(p=>p.id===q.id)),option=select.locator('option[value="'+k+'"]');
-                const native=await option.evaluate(e=>({disabled:e.disabled,attr:e.hasAttribute("disabled"),pseudo:e.matches(":disabled")}));
-                assert.deepEqual(native,{disabled:pool.length===0,attr:pool.length===0,pseudo:pool.length===0},slug+" "+group.id+" "+k+" native option");
-                if(!pool.length){
-                 const prior=await select.inputValue(),session=await ids();
-                 await select.evaluate((e,k)=>{e.value=k;e.dispatchEvent(new Event("change",{bubbles:true}));},k);
-                 assert.equal(await select.inputValue(),prior,"unavailable selection rejected");
-                 assert.equal(await ids(),session,"unavailable selection must preserve set");
-                 continue;
-                }
-                const prior=await ids();await select.selectOption(k);assert.equal(await ids(),prior,"selector must not regenerate");
-                await root.getByRole("button",{name:"Bộ 10 câu mới",exact:true}).click();
-                const selected=(await ids()).split(",").filter(Boolean);assert.equal(selected.length,Math.min(10,pool.length));
-                assert(selected.every(id=>pool.some(q=>q.id===id)));assert.equal(await root.getAttribute("data-thcs-cd-practice-level"),k);
-               }
-               if(group.id==="all")await page.screenshot({path:out+"/"+slug+"-level-"+engine+"-"+width+".png"});
-               await dialog.getByRole("button",{name:"Đóng bài luyện tập"}).click();
+            const section=()=>page.locator('[data-slm-library-catalog="models"]');
+            const cards=()=>section().locator('a[data-slm-library-item]:visible');
+            const visible=async()=>cards().evaluateAll(xs=>xs.map(x=>x.dataset.slmLibraryItem).sort());
+            const waitModels=async()=>{await section().waitFor({state:"visible"});await page.locator("[data-slm-a25-rail]").waitFor({state:"visible"});};
+            const redirect=async(query,topic,mode)=>{
+             await page.goto(base+legacy+query,{waitUntil:"domcontentloaded"}).catch(e=>{if(!/ERR_ABORTED|interrupted|cancelled/i.test(String(e)))throw e;});
+             await page.waitForURL(u=>u.pathname==="/"+models&&u.searchParams.get("topic")===topic&&u.searchParams.get("a25")===mode);
+             await waitModels();
+            };
+            try{
+             await page.goto(base+models+"?topic=CT25",{waitUntil:"load"});await waitModels();
+             await page.evaluate(()=>localStorage.setItem("a25-navigation-sentinel","do-not-change"));
+             assert.deepEqual((await visible()).filter(id=>id.startsWith("A25-")),expected);
+             assert((await section().locator('[data-slm-library-item="A25-011"]').innerText()).includes("Bài bổ sung"));
+             assert((await section().locator('[data-slm-library-item="A25-001"]').innerText()).includes("Bài tiêu biểu"));
+             await redirect("","CT25","representative");
+             assert.deepEqual(await visible(),catalog.representative_ids.slice().sort());
+             await page.locator("[data-slm-a25-rail]").getByRole("button",{name:"Toàn bộ A25",exact:true}).click();
+             assert.deepEqual(await visible(),expected);
+             assert.equal(new URL(page.url()).searchParams.get("a25"),"all");
+             await page.screenshot({path:out+"/a25-catalog-"+engine+"-"+width+".png"});
+             await redirect("?topic=CT03","CT03","all");
+             assert.deepEqual(await visible(),["A25-010"]);
+             const href=await cards().first().getAttribute("href");assert.equal(new URL(href,page.url()).pathname,"/"+native+"anchor-25-010/");
+             await cards().first().click();await page.waitForURL(u=>u.pathname==="/"+native+"anchor-25-010/");
+             assert(await page.locator("article.md-typeset").innerText());
+             await redirect("?topic=CT10","CT10","all");assert.deepEqual(await visible(),["A25-011"]);
+             if(engine==="chromium"&&width===1440){
+              for(const topic of [...new Set(catalog.anchors.flatMap(x=>x.topic_ids))]){
+               await section().locator("[data-slm-library-topic-rail]").getByRole("button",{name:topic.replace("CT","CĐ"),exact:true}).click();
+               assert.deepEqual(await visible(),catalog.anchors.filter(a=>a.topic_ids.includes(topic)).map(a=>a.id).sort(),topic);
               }
-              console.log("LEVEL BROWSER PASS",engine,width,slug,groups.length);
-             }catch(e){failures.push({engine,width,slug,error:String(e)});console.error("LEVEL BROWSER FAIL",engine,width,slug,String(e));await page.screenshot({path:out+"/"+slug+"-FAIL-"+engine+"-"+width+".png"}).catch(()=>{});}
-            }
-            if(engine==="chromium"&&width===1440){
-             for(const [slug,{bank}] of banks){
-              const targets=Object.values(repaired).flat().filter(id=>bank.questions.some(q=>q.id===id));
-              if(!targets.length)continue;
-              for(const target of targets){try{
-               const url=base+"kien-thuc/"+slug+"/bai-tap/";
-               await page.goto(url,{waitUntil:"load"});
-               await page.locator("[data-thcs-cd-practice-hub]").waitFor({state:"visible"});
-               await page.evaluate(ids=>localStorage.setItem("toan-thcs-practice-v1",JSON.stringify({questions:Object.fromEntries(ids.map(id=>[id,{attempted:1,correct:1}])),tags:{},observed_signals:[]})),bank.questions.filter(q=>q.id!==target).map(q=>q.id));
-               await page.reload({waitUntil:"load"});
-               const hub=page.locator("[data-thcs-cd-practice-hub]"),root=page.locator("[data-practice-bank-v2]");
-               await hub.waitFor({state:"visible"});await hub.locator('[data-thcs-cd-practice-group="all"]').click();
-               await root.getByRole("button",{name:"Bộ 10 câu mới",exact:true}).click();
-               const ids=(await root.getAttribute("data-session-question-ids")).split(",");
-               assert.deepEqual(ids,[target]);
-               const pager=root.locator("[data-slm-r3-end-pager] button");
-               const read=id=>page.evaluate(id=>JSON.parse(localStorage.getItem("toan-thcs-practice-v1")||"{}").questions?.[id]?.attempted||0,id);
-               for(const id of [target]){
-                await pager.nth(ids.indexOf(id)).click();
-                const q=bank.questions.find(q=>q.id===id);
-                assert.equal(await read(id),0);
-                await root.locator('.practice-option[data-original-index="'+q.answer+'"]').click();
-                await root.locator(".practice-feedback.is-correct").waitFor({state:"visible"});
-                assert.equal(await read(id),1);
-                await pager.nth(ids.indexOf(id)).click();assert.equal(await read(id),1);
-                console.log("CORRECTED ITEM BROWSER PASS",id);
-               }
-              }catch(e){failures.push({engine,width,slug,target,corrected:String(e)});console.error("CORRECTED ITEM FAIL",slug,target,String(e));}}
+              console.log("A25 BROWSER all related topic filters PASS");
              }
-            }
-            if(errors.length)failures.push({engine,width,pageErrors:errors});
+             await page.goto(base+models+"?topic=CT12&a25=all",{waitUntil:"load"});await waitModels();
+             assert.deepEqual(await visible(),["A25-002","A25-007","A25-011"]);
+             await section().locator('[data-slm-library-item="A25-002"]').click();await page.waitForURL(u=>u.pathname==="/"+native+"bai-toan-kinh-dien/"&&u.hash==="#anchor-25-002");
+             assert.equal(await page.locator("#anchor-25-002").count(),1);
+             await page.goto(base+practice,{waitUntil:"load"});
+             const link=page.locator('article.md-typeset .practice-extra-route a[href*="luyen-tap/bai-mau-tieu-bieu/"]');
+             assert.equal(await link.count(),1);assert.equal(await page.locator('article.md-typeset .practice-extra-route a[href*="kho-bai-mo-neo"]').count(),0);
+             const oldNav=await page.locator(".md-sidebar--primary a[href]").evaluateAll(a=>a.filter(x=>/\/kien-thuc\/25-tong-hop-on-thi-10\/(?:kho-bai-mo-neo|bai-toan-kinh-dien)\/(?:index\.html)?$/.test(x.pathname)).length);
+             assert.equal(oldNav,0);
+             await link.click();await page.waitForURL(u=>u.pathname==="/"+models&&u.searchParams.get("topic")==="CT25");await waitModels();
+             assert.deepEqual((await visible()).filter(id=>id.startsWith("A25-")),expected);
+             await page.goto(base+"luyen-tap/tu-luan/?topic=CT03",{waitUntil:"load"});
+             const written=page.locator('[data-slm-library-catalog="written"]');await written.waitFor({state:"visible"});
+             assert.equal(await written.locator("[data-slm-a25-related]").count(),0);
+             assert(await written.locator("[data-slm-lower-group-count]:visible").count()>0);
+             assert.equal(await page.evaluate(()=>localStorage.getItem("a25-navigation-sentinel")),"do-not-change");
+             assert.deepEqual(errors,[]);
+             console.log("A25 BROWSER PASS",engine,width,"representative, supplemental, related, legacy redirect, native routes, sidebar, Written regression");
+            }catch(e){failures.push({engine,width,error:String(e),pageErrors:errors});console.error("A25 BROWSER FAIL",engine,width,String(e));await page.screenshot({path:out+"/a25-FAIL-"+engine+"-"+width+".png"}).catch(()=>{});}
             await ctx.close();await browser.close();
            }
-           console.log("LEVEL REPORT",JSON.stringify(failures));assert.deepEqual(failures,[]);
+           console.log("A25 REPORT",JSON.stringify(failures));assert.deepEqual(failures,[]);
           })().catch(e=>{console.error(e);process.exitCode=1});
           NODE
       - uses: actions/upload-artifact@v4
