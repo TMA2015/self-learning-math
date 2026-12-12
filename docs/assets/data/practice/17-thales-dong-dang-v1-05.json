@@ -9,7 +9,7 @@
   "questions": [
     {
       "id": "SIM17V1_121",
-      "question": "AD phân giác góc A. Hệ thức:",
+      "question": "Trong tam giác ABC, phân giác trong của góc A cắt BC tại D. Hệ thức nào đúng?",
       "options": [
         "BD/DC=AB/AC",
         "BD/DC=AC/AB",
@@ -42,7 +42,7 @@
     },
     {
       "id": "SIM17V1_122",
-      "question": "AB=8, AC=12. BD:DC=",
+      "question": "Trong tam giác ABC, phân giác trong của góc A cắt BC tại D. Biết AB=8, AC=12. Tính BD:DC.",
       "options": [
         "2:3",
         "3:2",
@@ -75,7 +75,7 @@
     },
     {
       "id": "SIM17V1_123",
-      "question": "BD=6, DC=9, AB=8. AC=",
+      "question": "Trong tam giác ABC, phân giác trong của góc A cắt BC tại D. Biết BD=6, DC=9, AB=8. Tính AC.",
       "options": [
         "12",
         "10",
@@ -108,7 +108,7 @@
     },
     {
       "id": "SIM17V1_124",
-      "question": "AD phân giác, AB=AC. D là:",
+      "question": "Trong tam giác ABC, phân giác trong của góc A cắt BC tại D. Biết AB=AC. D là điểm nào?",
       "options": [
         "Trung điểm BC",
         "Đỉnh A",
@@ -141,7 +141,7 @@
     },
     {
       "id": "SIM17V1_125",
-      "question": "AB/AC=3/5. Khi AD phân giác:",
+      "question": "Trong tam giác ABC, phân giác trong của góc A cắt BC tại D. Biết AB/AC=3/5. Hệ thức nào đúng?",
       "options": [
         "BD/DC=3/5",
         "BD/DC=5/3",
@@ -174,7 +174,7 @@
     },
     {
       "id": "SIM17V1_126",
-      "question": "AB=10, AC=15, BC=20, AD phân giác. BD=",
+      "question": "Trong tam giác ABC, phân giác trong của góc A cắt BC tại D. Biết AB=10, AC=15, BC=20. Tính BD.",
       "options": [
         "8",
         "12",
