@@ -340,6 +340,10 @@ _PAPER_FINAL_ROUTES = {
     "kien-thuc/22-dai-luong-dac-trung/tu-kiem-tra.md": "# Đáp án và hướng dẫn chấm",
     "kien-thuc/24-bai-toan-thuc-te/tu-kiem-tra.md": "# Đáp án và hướng dẫn chấm",
     "kien-thuc/25-tong-hop-on-thi-10/tu-kiem-tra.md": "## Sau khi tự làm xong – đối chiếu và tự chấm",
+    "kien-thuc/02-so-va-phep-tinh/tu-kiem-tra-tu-luan.md": "# Đáp án và hướng dẫn chấm",
+    "kien-thuc/03-ti-le-ti-le-thuc/tu-kiem-tra-tu-luan.md": "# Đáp án và hướng dẫn chấm",
+    "kien-thuc/21-thong-ke/tu-kiem-tra-tu-luan.md": "# Đáp án và hướng dẫn chấm",
+    "kien-thuc/23-xac-suat/tu-kiem-tra-tu-luan.md": "# Đáp án và hướng dẫn chấm",
 }
 
 
@@ -373,6 +377,9 @@ def _paper_final_html(output, src):
 def on_page_markdown(markdown, page, config, files):
     import os
     src_path = getattr(getattr(page, "file", None), "src_path", "") or ""
+    if (os.environ.get("SLM_THCS_CD_GOLDEN_PILOT") == "1"
+            and src_path.endswith("/tu-kiem-tra-tu-luan.md") and src_path in _PAPER_FINAL_ROUTES):
+        return _paper_final_projection(markdown, src_path)
     if os.environ.get("SLM_THCS_CD_GOLDEN_PILOT") == "1" and src_path == "kien-thuc/25-tong-hop-on-thi-10/kho-bai-mo-neo.md":
         # Keep original fallback and links for non-JS clients; the existing catalog adapter forwards discovery.
         return '<div hidden data-slm-a25-legacy="1"></div>\n\n' + markdown
@@ -551,6 +558,17 @@ def on_page_markdown(markdown, page, config, files):
                 # Preserve the original paper source; project only the answer
                 # boundary. No synthetic grading or Readiness attempt.
                 markdown = _paper_final_projection(markdown, src_path)
+            elif topic == "02" and all(key in _thcs_active_profiles() for key in ((7, "i"), (7, "ii"))):
+                # Reuse released SGK self-checks, not new Readiness records or
+                # copies of their items. Their scope matches the remaining CĐ02
+                # knowledge; each submission keeps its original data contract.
+                markdown += ('\n\n<section data-slm-cd02-grade7="1">\n'
+                             '<h2>Phần lớp 7 – Số hữu tỉ và số thực</h2>\n'
+                             '<p>Làm sau khi học phần tương ứng. Mỗi bài tự kiểm tra có kết quả riêng, '
+                             'không cộng vào Readiness lớp 6.</p>\n'
+                             '<p><a class="md-button" href="../../../hoc-theo-lop/lop-7/chuong-i/tu-kiem-tra-chuong/">Số hữu tỉ</a> '
+                             '<a class="md-button" href="../../../hoc-theo-lop/lop-7/chuong-ii/tu-kiem-tra-chuong/">Số thực</a></p>\n'
+                             '</section>\n')
             # Retain source scope on existing public Readiness assessments.
             links = (f'<a href="../../{previous}/">← Chuyên đề trước</a>' if previous else '')
             links += (f'<a href="../../{following}/">Chuyên đề sau →</a>' if following else '')
