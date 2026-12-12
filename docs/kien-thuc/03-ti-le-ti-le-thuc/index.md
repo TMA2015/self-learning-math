@@ -30,7 +30,22 @@ Khi so sánh hai đại lượng cùng loại, đổi về cùng đơn vị: \(2
 >
 > Tỉ số phần trăm của \(A\) so với \(B\ne0\) là \(\frac AB\cdot100\%\).
 
-Ví dụ: 14 trong 40 học sinh tham gia câu lạc bộ chiếm \(14:40\cdot100\%=35\%\). Một số tăng từ 80 lên 92 thì tăng \(\frac{92-80}{80}\cdot100\%=15\%\), tức giá trị mới bằng 115% giá trị cũ.
+Ví dụ: 14 trong 40 học sinh tham gia câu lạc bộ chiếm \(14:40\cdot100\%=35\%\). Một số tăng từ 80 lên 92 thì tăng \(\frac{92-80}{80}\cdot100\%=15\%\), tức giá trị mới bằng 115% giá trị cũ. Tỉ số phần trăm có thể lớn hơn 100%: 15 so với 10 là 150%.
+
+> **CÔNG THỨC — Hai bài toán về phần trăm**
+>
+> Tìm \(m\%\) của số \(a\): \(a\cdot\frac m{100}\).
+>
+> Tìm số ban đầu khi \(m\%\) của số đó bằng \(b\): \(b:\frac m{100}\), với \(m\ne0\).
+
+**Ví dụ.** 36 bạn chiếm 60% số người tham gia, vậy có \(36:0{,}6=60\) người. Ngược lại 60% của 60 là 36. 
+
+**Vận dụng thực tế.** Xác định đúng số gốc trước khi tính:
+
+- Lãi suất một năm (giả định không có phí và không thay đổi vốn): gửi 10 triệu đồng, lãi 6%, tiền lãi là 600 000 đồng; cả vốn và lãi là 10 600 000 đồng.
+- Lợi nhuận: mua vốn 400 000 đồng, bán 460 000 đồng, lãi 60 000 đồng, bằng \(60\,000:400\,000\cdot100\%=15\%\) giá vốn. Nếu biết tiền lãi là 60 000 đồng và bằng 15% giá vốn thì giá vốn là \(60\,000:0{,}15=400\,000\) đồng.
+- Vượt mức: giới hạn 8 tấn, lượng hàng 9,2 tấn, phần vượt là 1,2 tấn, bằng \(1{,}2:8\cdot100\%=15\%\) giới hạn. Không lấy 9,2 tấn làm mẫu.
+- Thuế tính trên giá chưa thuế: trong bài giả định giá hàng 250 000 đồng, thuế 10%, tiền thuế là 25 000 đồng; phải trả 275 000 đồng.
 
 <div data-thcs-cd-application="RAT03MICRO_003">Vận dụng chưa tải.</div>
 
@@ -41,7 +56,7 @@ Ví dụ: 14 trong 40 học sinh tham gia câu lạc bộ chiếm \(14:40\cdot10
 
 Tỉ lệ \(1:n\) của bản đồ nghĩa là một đơn vị độ dài trên bản đồ tương ứng với \(n\) đơn vị cùng loại ngoài thực tế.
 
-**Ví dụ.** Hai điểm cách nhau 6 cm trên bản đồ tỉ lệ \(1:50\,000\). Khoảng cách thực tế là \(6\cdot50\,000=300\,000\) cm, tức 3 km. Có thể xem thêm cách đổi đơn vị tại [CĐ02](../02-so-va-phep-tinh/index.md).
+**Ví dụ.** Hai điểm cách nhau 6 cm trên bản đồ tỉ lệ \(1:50\,000\). Khoảng cách thực tế là \(6\cdot50\,000=300\,000\) cm, tức 3 km. Ngược lại, nếu khoảng cách thực tế là 3 km và bản đồ có tỉ lệ đó, đổi 3 km thành 300 000 cm rồi chia cho 50 000, được 6 cm trên bản đồ. Có thể xem thêm cách đổi đơn vị tại [CĐ02](../02-so-va-phep-tinh/index.md).
 
 ## 2. Tỉ lệ thức
 
