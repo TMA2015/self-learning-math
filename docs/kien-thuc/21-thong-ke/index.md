@@ -29,7 +29,11 @@ Khi đánh giá dữ liệu cần xem xét:
 
 > Một bảng số liệu được ghi đúng chưa chắc đã đại diện tốt cho toàn bộ nhóm cần nghiên cứu nếu cách chọn mẫu bị thiên lệch.
 
-**Ví dụ.** Muốn biết cỡ áo cần dùng, hỏi từng người; muốn biết nhiệt độ lúc 8 giờ, đo bằng nhiệt kế đúng giờ trong từng ngày. Không suy sở thích cả trường từ mẫu chỉ gồm câu lạc bộ bóng đá.
+**Ví dụ.** Muốn biết cỡ áo cần dùng, hỏi từng người; muốn biết nhiệt độ lúc 8 giờ, đo bằng nhiệt kế đúng giờ trong từng ngày. Muốn biết số lần xuất hiện mặt ngửa, làm thí nghiệm rồi ghi từng lượt. Muốn biết diện tích các tỉnh, tra nguồn số liệu có sẵn đáng tin cậy. Không suy sở thích cả trường từ mẫu chỉ gồm câu lạc bộ bóng đá.
+
+**Kiểm tra tính hợp lí.** Dữ liệu có thể sai vì không thuộc loại đang khảo sát (chẳng hạn tên một động vật trong danh sách cây), vì giá trị không phù hợp (số học sinh âm hoặc không nguyên), hoặc vì tổng không khớp. Nếu khảo sát 32 bạn, mỗi bạn chọn đúng một phương án, mà bảng đếm 12, 10, 8, 4 thì tổng 34 vượt số bạn được hỏi. Cần kiểm lại phiếu, không tự sửa một số để ép tổng bằng 32. Nếu được phép chọn nhiều phương án thì tổng lượt chọn có thể lớn hơn số người.
+
+**Thực hành khảo sát.** Nêu câu hỏi cụ thể, chẳng hạn “Em thường đến trường bằng phương tiện chính nào?”. Cho các phương án không trùng nhau: đi bộ, xe đạp, xe buýt, phương tiện khác; mỗi bạn chọn một. Thu phiếu một lần/người, đánh dấu mỗi lượt, kiểm số phiếu, lập bảng rồi vẽ biểu đồ. Chỉ nhận xét về nhóm đã khảo sát.
 
 <div data-thcs-cd-application="STA21MICRO_003">Vận dụng chưa tải.</div>
 
@@ -51,7 +55,7 @@ Không phải cứ nhìn thấy chữ số thì dữ liệu đã là một **đ�
 **Từ loại dữ liệu đến cách trình bày:**
 - Với dữ liệu phân loại, thường dùng bảng tần số, biểu đồ cột hoặc quạt tròn khi các nhóm tạo thành một tổng thể.
 - Với số lượng đếm được, có thể lập bảng tần số theo từng giá trị.
-- Với nhiều số đo liên tục, có thể cần ghép nhóm theo **khoảng không chồng lấn**, như mục 3.6B.
+- Với nhiều số đo liên tục, có thể cần ghép nhóm theo **khoảng không chồng lấn**, như mục 5.1.
 
 > **Tự kiểm tra:** “Số” trên nhãn có thật sự mang nghĩa độ lớn không? Nếu đổi mã học sinh từ `12` thành `120` mà không thay đổi người được ghi nhận, đó không phải sự tăng gấp 10 lần một đại lượng đo.
 
@@ -64,6 +68,16 @@ Không phải cứ nhìn thấy chữ số thì dữ liệu đã là một **đ�
 > **QUY TẮC — Đọc biểu đồ tranh**
 >
 > Đọc chú giải trước khi đếm hình. Nếu mỗi sao đại diện 2 quyển sách thì 4 sao biểu diễn 8 quyển. Với bảng thống kê, ghi tên nhóm, số lượng, đơn vị và kiểm tổng; không cộng nhãn định danh.
+
+**Ví dụ – Từ dữ liệu thô đến bảng.** Tám bạn chọn một trong ba màu X (xanh), Đ (đỏ), V (vàng): X, Đ, X, V, Đ, X, V, X. Đếm mỗi lượt một lần, được:
+
+| Màu | Xanh | Đỏ | Vàng |
+| --- | ---: | ---: | ---: |
+| Số bạn | 4 | 2 | 2 |
+
+Tổng 4+2+2=8, màu xanh được chọn nhiều nhất. Khi phân loại dữ liệu theo khoảng, đọc đúng điều kiện hai đầu: chẳng hạn từ 10 đến dưới 15 lấy 10, không lấy 15; không đếm một giá trị vào hai nhóm.
+
+**Ví dụ – Vẽ và đọc biểu đồ tranh.** Ba tổ thu được 12, 18, 24 vỏ hộp. Chọn mỗi biểu tượng bằng 6 vỏ hộp (ƯCLN của ba số), vẽ lần lượt 2, 3, 4 biểu tượng. Nếu mỗi biểu tượng bằng 4 vỏ hộp thì hàng 18 vỏ hộp có 4,5 biểu tượng; nửa biểu tượng nghĩa là 2 vỏ hộp. Muốn lập lại bảng từ biểu đồ tranh, nhân số hình (kể cả phần lẻ) với giá trị mỗi hình.
 
 ### 2.2. Biểu đồ cột
 
@@ -85,7 +99,9 @@ Khi đọc biểu đồ cột phải kiểm tra:
 
 > Khi đọc một cột, hãy dóng chiều cao của cột sang **thang chia trên trục dọc** thay vì ước lượng bằng mắt.
 
-**Ví dụ.** Số sách 120,150,180,150, mỗi vạch 30 cuốn: cột cao lần lượt 4,5,6,5 vạch.
+**Ví dụ.** Số sách 120,150,180,150, mỗi vạch 30 cuốn: cột cao lần lượt 4,5,6,5 khoảng chia. Khi vẽ từ bảng, đặt tên biểu đồ, ghi tên nhóm ở trục ngang, đơn vị ở trục đứng, chọn thang chia đều, vẽ cột cùng chiều rộng và đúng giá trị. Có thể dùng biểu đồ thanh ngang với vai trò hai trục đổi chỗ.
+
+Nếu biểu diễn thu chi -7, 3, 5 nghìn đồng, cột đầu đi từ 0 xuống -7, hai cột sau hướng lên; tổng là 1 nghìn đồng. Nếu trục có dấu ngắt ở gần gốc, đọc số tại vạch ghi trên trục, không suy giá trị gấp đôi chỉ vì một cột trông cao gấp đôi. Cột không có chiều cao tại nhóm đã ghi và giá trị bằng 0 khác với nhóm không có dữ liệu; kiểm chú thích của biểu đồ.
 
 <div data-thcs-cd-application="STA21MICRO_012">Vận dụng chưa tải.</div>
 
@@ -118,6 +134,8 @@ Cần quan sát:
 ![Biểu đồ cột kép so sánh hai dãy số liệu theo cùng các nhóm và có chú giải](../../assets/statistics/21/21-bieu-do-cot-kep.svg)
 
 > Với mỗi nhóm, hãy so sánh **hai cột cùng vị trí** và luôn đọc chú giải trước khi kết luận.
+
+**Ví dụ – Vẽ cột kép.** Ba tuần có số sách hai lớp A và B lần lượt (8;12), (16;8), (12;20). Vẽ hai cột cạnh nhau cho từng tuần, cùng chiều rộng và thang đo 4 sách/khoảng; chú giải riêng A, B. Các cặp chiều cao là (2;3), (4;2), (3;5) khoảng. Tổng A là 36, tổng B là 40; dù B nhiều hơn tính cả ba tuần, tuần 2 A vẫn nhiều hơn B 8 sách. Tuần 3 cả hai lớp có tổng cao nhất, 32 sách. Chọn cách nhóm theo câu hỏi: ghép A/B trong từng tuần để so hai lớp; ghép các thời điểm trong từng địa điểm nếu muốn so thay đổi tại mỗi nơi.
 
 **Biểu đồ hình quạt tròn** phù hợp khi cần mô tả **cơ cấu các phần trong một tổng thể**. Toàn bộ hình tròn tương ứng `100%` hay `360°`.
 
@@ -282,6 +300,8 @@ Biểu đồ cột ghép nhóm cùng độ rộng thể hiện tần số bằng
 [CĐ03 – Tỉ lệ](../03-ti-le-ti-le-thuc/index.md) · [CĐ22 – Đại lượng đặc trưng (tự chọn)](../22-dai-luong-dac-trung/index.md) · [CĐ24 – Mô hình hóa](../24-bai-toan-thuc-te/index.md).
 
 ## Các dạng bài cần nắm vững { #5-cac-dang-bai-can-nam-vung }
+
+Ở lớp 6, ưu tiên thu thập và kiểm tính hợp lí của dữ liệu, lập bảng, đọc/vẽ biểu đồ tranh, cột và cột kép; dùng tổng, chênh lệch và tỉ số để nhận xét. Các biểu đồ đoạn thẳng, quạt tròn và tần số ghép nhóm được học theo chặng lớp sau.
 
 **Infographic – Biểu đồ, chất lượng dữ liệu và lỗi sai**
 
