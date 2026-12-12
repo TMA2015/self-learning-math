@@ -620,7 +620,44 @@
    section.dataset.ready="1";return cards;
   };
   Promise.all(["written","anchor"].map(renderRole)).then(results=>{
-   const cards=results.flat(),scroll=()=>{const id=location.hash.slice(1).toLowerCase(),target=cards.find(n=>n.id===id);if(target)requestAnimationFrame(()=>target.closest(".slm-topic-written-slot").scrollIntoView({block:"start"}));};
+   const cards=results.flat();
+   let stopHashAlignment=()=>{};
+   const scroll=()=>{
+    stopHashAlignment();
+    const hash=location.hash,id=hash.slice(1).toLowerCase(),target=cards.find(n=>n.id===id),slot=target?.closest(".slm-topic-written-slot");
+    if(!slot)return;
+    // Native hash targets are inserted asynchronously. Practice, MathJax and
+    // fonts can still move the card after renderRole resolves. Avoid competing
+    // smooth animations and align again only if the target leaves the viewport.
+    const inputEvents=["wheel","touchstart","pointerdown","keydown"];
+    let active=true,frame=0,timer=0,observer=null,first=true;
+    const stop=()=>{
+     if(!active)return;active=false;
+     if(frame)cancelAnimationFrame(frame);
+     clearTimeout(timer);observer?.disconnect();
+     for(const event of inputEvents)window.removeEventListener(event,stop,true);
+    };
+    stopHashAlignment=stop;
+    const align=()=>{
+     frame=0;
+     if(!active||location.hash!==hash||!slot.isConnected){stop();return;}
+     const rect=slot.getBoundingClientRect();
+     if(first||rect.top>=innerHeight||rect.bottom<=0){
+      first=false;slot.scrollIntoView({block:"start",behavior:"instant"});
+     }
+    };
+    const schedule=()=>{if(active&&!frame)frame=requestAnimationFrame(align);};
+    // A bounded initial alignment only; any learner interaction cancels it.
+    for(const event of inputEvents)window.addEventListener(event,stop,{capture:true,passive:true});
+    if(typeof ResizeObserver==="function"){
+     observer=new ResizeObserver(schedule);
+     observer.observe(article);observer.observe(slot);observer.observe(document.documentElement);
+    }
+    if(document.fonts?.ready)document.fonts.ready.then(schedule,()=>{});
+    window.MathJax?.startup?.promise?.then(schedule,()=>{});
+    timer=setTimeout(stop,5000);
+    schedule();
+   };
    scroll();window.addEventListener("hashchange",scroll);
   }).catch(()=>{for(const section of Object.values(sections).filter(Boolean)){section.dataset.ready="error";section.querySelector("[data-slm-lower-topic-items]").replaceChildren(el("p","","Không tải được bài tập. Vui lòng tải lại trang."));}});
   return;
