@@ -333,6 +333,43 @@ def on_config(config):
     return config
 
 
+_PAPER_FINAL_BEGIN = "<!-- SLM_PAPER_FINAL_BEGIN -->"
+_PAPER_FINAL_END = "<!-- SLM_PAPER_FINAL_END -->"
+_PAPER_FINAL_ROUTES = {
+    "kien-thuc/01-ban-do-chuong-trinh/tu-kiem-tra.md": "# Đáp án / hướng dẫn chấm",
+    "kien-thuc/22-dai-luong-dac-trung/tu-kiem-tra.md": "# Đáp án và hướng dẫn chấm",
+    "kien-thuc/24-bai-toan-thuc-te/tu-kiem-tra.md": "# Đáp án và hướng dẫn chấm",
+    "kien-thuc/25-tong-hop-on-thi-10/tu-kiem-tra.md": "## Sau khi tự làm xong – đối chiếu và tự chấm",
+}
+
+
+def _paper_final_projection(markdown, src_path):
+    boundary = "\n" + _PAPER_FINAL_ROUTES[src_path] + "\n"
+    if markdown.count(boundary) != 1 or _PAPER_FINAL_BEGIN in markdown or _PAPER_FINAL_END in markdown:
+        raise RuntimeError("THCS CĐ paper Final Submit source boundary: " + src_path)
+    questions, after = markdown.split(boundary, 1)
+    if src_path.startswith("kien-thuc/01-"):
+        questions = questions.replace("# Đề tự kiểm tra", "Đây là bài tự đánh giá cách học, không đo năng lực Toán.\n\n# Đề tự kiểm tra", 1)
+    return (questions.rstrip() + "\n\n" + _PAPER_FINAL_BEGIN + "\n\n" +
+            boundary.lstrip("\n") + after.rstrip() + "\n\n" + _PAPER_FINAL_END + "\n")
+
+
+def _paper_final_html(output, src):
+    if output.count(_PAPER_FINAL_BEGIN) != 1 or output.count(_PAPER_FINAL_END) != 1:
+        raise RuntimeError("THCS CĐ paper Final Submit HTML boundary: " + src)
+    start = output.index(_PAPER_FINAL_BEGIN)
+    end = output.index(_PAPER_FINAL_END)
+    if start >= end or "<article" not in output[:start] or "</article>" not in output[end:]:
+        raise RuntimeError("THCS CĐ paper Final Submit article boundary: " + src)
+    shell = ('<section data-slm-paper-final="1">'
+             '<p>Tự chấm trên giấy; không ghi điểm tự động.</p>'
+             '<button type="button" class="g10sc-button g10sc-final" data-slm-paper-final-submit>'
+             'Xác nhận đã làm xong – Đối chiếu</button>'
+             '<template data-slm-paper-final-content>')
+    return output.replace(_PAPER_FINAL_BEGIN, shell, 1).replace(
+        _PAPER_FINAL_END, '</template><div data-slm-paper-final-result aria-live="polite"></div></section>', 1)
+
+
 def on_page_markdown(markdown, page, config, files):
     import os
     src_path = getattr(getattr(page, "file", None), "src_path", "") or ""
@@ -469,7 +506,10 @@ def on_page_markdown(markdown, page, config, files):
                 assessment = re.search(r'<div data-readiness-check-v1="[^"]+"></div>', markdown)
                 if not assessment:
                     raise RuntimeError("THCS CĐ Golden self-check engine boundary")
-                markdown = markdown.split("\n", 1)[0] + "\n\nChỉ hiển thị kết quả sau khi nộp bài.\n\n" + assessment[0] + "\n"
+                scope = "Phạm vi: KNTT Core của chuyên đề; không gồm phần mở rộng. Kết quả dùng để định hướng ôn tập, không khóa việc học tiếp."
+                if topic == "19":
+                    scope += " Hình vẽ không tạo thêm giả thiết."
+                markdown = markdown.split("\n", 1)[0] + "\n\n" + scope + "\n\nChỉ hiển thị kết quả sau khi nộp bài.\n\n" + assessment[0] + "\n"
             links = ('<a href="../">Kiến thức</a>' +
                      ('<a href="../tu-kiem-tra/">Tự kiểm tra</a>' if part == "bai-tap"
                       else '<a href="../bai-tap/">Luyện tập</a>'))
@@ -507,10 +547,11 @@ def on_page_markdown(markdown, page, config, files):
                         markdown = markdown.replace(
                             '<div data-practice-bank-v2=',
                             'Đây là phần cầu nối tự chọn chuẩn bị Toán 10, không tính vào Core Readiness THCS.\n\n<div data-practice-bank-v2=', 1)
-            # END retains source scope and original paper/assessment content.
-            # Only actual Readiness engines receive the Golden pager. Paper
-            # special cases remain paper; their answer boundary is handled
-            # in the existing Tự kiểm tra task, not by a fake scorer.
+            elif src_path in _PAPER_FINAL_ROUTES:
+                # Preserve the original paper source; project only the answer
+                # boundary. No synthetic grading or Readiness attempt.
+                markdown = _paper_final_projection(markdown, src_path)
+            # Retain source scope on existing public Readiness assessments.
             links = (f'<a href="../../{previous}/">← Chuyên đề trước</a>' if previous else '')
             links += (f'<a href="../../{following}/">Chuyên đề sau →</a>' if following else '')
             links += '<a href="../">Kiến thức</a>'
@@ -1037,6 +1078,9 @@ def on_post_page(output, page, config, **kwargs):
     """Generated public exercise projection, not an editable learner source."""
     import json
     src = page.file.src_uri
+    import os
+    if os.environ.get("SLM_THCS_CD_GOLDEN_PILOT") == "1" and src in _PAPER_FINAL_ROUTES:
+        return _paper_final_html(output, src)
     if src in ("tien-do-hoc-tap/index.md","ban-do-ky-nang/index.md") and _thcs_active_profiles():
         payload=json.dumps(_thcs_progress_index(),ensure_ascii=False,sort_keys=True,separators=(",",":"))
         payload=payload.replace("<","\\u003c").replace(">","\\u003e").replace("&","\\u0026")
