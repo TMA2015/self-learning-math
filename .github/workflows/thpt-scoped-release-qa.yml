@@ -81,14 +81,15 @@ jobs:
           python-version: '3.12'
       - name: Build exact product and exercise pilot in isolation
         env:
-          PRODUCT_SHA: 80395df937d0c70214078253ebac66c04f5c9fd8
+          PRODUCT_SHA: cb582d12a442c618de8c3d0cee479b499635728f
         run: |
           set -euo pipefail
           test "$GITHUB_EVENT_NAME" = push
           test "$(git diff --name-only HEAD^ HEAD)" = ".github/workflows/thpt-scoped-release-qa.yml"
           git checkout --detach "$PRODUCT_SHA"
           test "$(git rev-parse HEAD)" = "$PRODUCT_SHA"
-          test "$(git diff --name-only a3f909f0b33d3d62ccf6e88da9b9f5ed4fdb5796 HEAD)" = "$(printf '%s\n' docs/assets/javascripts/anchor-library-v1.js hooks/topic_markdown_fixes.py)"
+          test "$(git diff --name-only 80395df937d0c70214078253ebac66c04f5c9fd8 HEAD)" = "$(printf '%s\n' docs/assets/javascripts/written-self-check-v1.js hooks/topic_markdown_fixes.py)"
+          git diff --quiet 80395df937d0c70214078253ebac66c04f5c9fd8 HEAD -- docs/assets/data/assessment/ docs/kien-thuc/ docs/assets/javascripts/assessment-engine-v1.js docs/assets/javascripts/floating-ai-tutor-v1.js
           export BASE_SHA="$(git rev-parse origin/main)" HEAD_SHA="$PRODUCT_SHA"
           node scripts/qa-current-product.cjs self-test
           node - <<'NODE'
@@ -105,6 +106,7 @@ jobs:
           assert.equal(cp.execFileSync("git",["rev-parse","HEAD:docs/assets/data/practice/20-hinh-hoc-tong-hop-v1-05.json"],{encoding:"utf8"}).trim(),"5b124db0c1f4d6a4c7ff6e08b9f1a6cbf0ba2a5d");
           allowed.add("docs/assets/data/practice/22-dai-luong-dac-trung-v1.manifest.json");allowed.add("docs/assets/data/practice/24-bai-toan-thuc-te-v1.manifest.json");allowed.add("docs/assets/data/practice/25-tong-hop-on-thi-10-v1.manifest.json");allowed.add("docs/assets/data/practice/24-bai-toan-thuc-te-v1-01.json");allowed.add("docs/assets/data/practice/24-bai-toan-thuc-te-v1-02.json");allowed.add("docs/assets/data/practice/24-bai-toan-thuc-te-v1-03.json");allowed.add("docs/assets/data/practice/24-bai-toan-thuc-te-v1-04.json");allowed.add("docs/assets/data/practice/25-tong-hop-on-thi-10-v1-02.json");allowed.add("docs/assets/data/practice/25-tong-hop-on-thi-10-v1-03.json");
           allowed.add("docs/assets/javascripts/anchor-library-v1.js");
+          allowed.add("docs/assets/javascripts/written-self-check-v1.js");
           assert.equal(rows.length,allowed.size);for(const [s,p] of rows)assert(s===(/\/practice\/(10-ham-so-do-thi-v1-05|19-duong-tron-v1-06)\.json$/.test(p)?"A":"M")&&allowed.delete(p),p);
           const plan=classify(rows);assert(plan.scope.startsWith("HOLD")&&plan.deploy===false);
           console.log("NO RELEASE AUTHORIZATION: pilot only",plan,process.env.HEAD_SHA);
@@ -112,7 +114,7 @@ jobs:
           python -m pip install mkdocs-material playwright==1.56.0
           export SLM_THCS_CD_GOLDEN_PILOT=1
           python - <<'PY'
-          import importlib.util, pathlib, re, subprocess, types
+          import importlib.util, pathlib, re, subprocess, types, json
           spec=importlib.util.spec_from_file_location("topic_hook","hooks/topic_markdown_fixes.py")
           mod=importlib.util.module_from_spec(spec);spec.loader.exec_module(mod)
           slugs=sorted(p.parent.name for p in pathlib.Path("docs/kien-thuc").glob("*/index.md") if re.fullmatch(r"\d{2}-.+",p.parent.name))
@@ -139,8 +141,30 @@ jobs:
                           assert 'href="../kho-bai-mo-neo/"' not in view and 'href="../bai-toan-kinh-dien/"' not in view,src
                           assert 'href="../thu-vien-de-luyen/"' in view and 'href="../tu-danh-gia-ky-nang-thi/"' in view,src
                   else:
-                      assert view.count('data-readiness-check-v1=')==(0 if slug[:2] in ('01','22','24','25') else 1),src
-          print("GOLDEN SOURCE ROUTES PASS 50; 25 Knowledge sources unchanged")
+                      paper=slug[:2] in ('01','22','24','25')
+                      assert view.count('data-readiness-check-v1=')==(0 if paper else 1),src
+                      if paper:
+                          assert view.count(mod._PAPER_FINAL_BEGIN)==view.count(mod._PAPER_FINAL_END)==1,src
+                          assert mod._PAPER_FINAL_ROUTES[src] in view.split(mod._PAPER_FINAL_BEGIN,1)[1],src
+                          assert mod._PAPER_FINAL_ROUTES[src] not in view.split(mod._PAPER_FINAL_BEGIN,1)[0],src
+                          sample=mod._paper_final_html("<article>"+view+"</article>",src)
+                          assert sample.count("<template data-slm-paper-final-content>")==1 and sample.count("</template>")==1,src
+                      else:
+                          assert "KNTT Core" in view or "KNTT lớp" in view,src
+                          assert mod._PAPER_FINAL_BEGIN not in view,src
+          ids=set();assessment_ids=set();count=0
+          for slug in slugs:
+              if slug[:2] in ('01','22','24','25'):continue
+              p=pathlib.Path("docs/assets/data/assessment")/(slug+"-core-v1.json")
+              bank=json.loads(p.read_text())
+              assert bank["topic"]["id"]==slug and bank["layer"]=="KNTT-Core",slug
+              assert bank["assessment_id"] not in assessment_ids;assessment_ids.add(bank["assessment_id"])
+              assert bank["policy"]["feedback"]=="after_submit" and not bank["policy"]["hints"] and not bank["policy"]["tutor"] and not bank["policy"]["hard_gate"],slug
+              for item in bank["items"]:
+                  assert item["id"] not in ids and item["type"]=="mcq" and 0<=item["answer"]<len(item["options"]) and item["skill"] in bank["skill_labels"],item["id"]
+                  ids.add(item["id"]);count+=1
+          assert len(assessment_ids)==21 and count==237
+          print("GOLDEN SOURCE ROUTES PASS 50; 25 Knowledge sources unchanged; 21 public Readiness banks/237 items, 4 paper answer boundaries")
           PY
           node scripts/qa-thpt-exercise-release.cjs generate "$RUNNER_TEMP/topic-pilot"
           node scripts/qa-thpt-exercise-release.cjs build "$RUNNER_TEMP/topic-pilot"
@@ -151,92 +175,68 @@ jobs:
           curl -fsS http://127.0.0.1:8765/ >/dev/null
           node - <<'NODE'
           const assert=require("node:assert/strict"),fs=require("node:fs"),path=require("node:path"),pw=require("playwright"),base="http://127.0.0.1:8765/",out=process.env.RUNNER_TEMP+"/topic-pilot-screens";
-          const catalog=JSON.parse(fs.readFileSync("docs/assets/data/anchors/anchor-catalog-v1.json")),models="luyen-tap/bai-mau-tieu-bieu/",legacy="kien-thuc/25-tong-hop-on-thi-10/kho-bai-mo-neo/",native="kien-thuc/25-tong-hop-on-thi-10/",practice=native+"bai-tap/";
-          const assembled=fs.readFileSync("site/"+models+"index.html","utf8"),match=assembled.match(/<script type="application\/json" id="slm-r3-library-projection">([\s\S]*?)<\/script>/);
-          assert(match,"actual assembled library");
-          const data=JSON.parse(match[1]),items=data.groups.flatMap(g=>g.items),a25=items.filter(q=>q.origin==="anchor25"),expected=catalog.anchors.map(q=>q.id).sort();
-          assert.equal(data.a25Consolidated,true);
-          assert.deepEqual(a25.map(q=>q.id).sort(),expected);
-          assert.equal(a25.length,11);
-          assert.equal(new Set(items.map(q=>q.id)).size,294);
-          assert.equal(new Set(items.filter(q=>q.role==="anchor").map(q=>q.id)).size,44);
-          for(const q of a25){
-           const src=catalog.anchors.find(x=>x.id===q.id);
-           assert.equal(q.primaryTopic,"25");assert.equal(q.role,"anchor");assert.deepEqual(q.relatedTopics,src.topic_ids.map(t=>t.slice(2)));assert.equal(q.representative,src.representative);
-           assert.equal(q.href,"../../"+native+(src.deep_dive_uri||src.source_uri));
-           for(const uri of [src.deep_dive_uri,src.source_uri].filter(Boolean)){
-            const [route,hash]=uri.split("#"),html=fs.readFileSync("site/"+native+route+"index.html","utf8");
-            if(hash)assert(html.includes('id="'+hash+'"')||html.includes('name="'+hash+'"'),q.id);
-           }
-          }
-          assert.equal(a25.filter(q=>q.representative).length,10);
-          assert(fs.readFileSync("site/"+legacy+"index.html","utf8").includes("data-slm-a25-legacy"));
-          const practiceHTML=fs.readFileSync("site/"+practice+"index.html","utf8");
-          assert(practiceHTML.includes('luyen-tap/bai-mau-tieu-bieu/?topic=CT25'),"actual CĐ25 Practice link missing");
-          console.log("A25 ASSEMBLED SOURCE PASS 11 identities, 10 representative, native deep links, 294 unique records, 44 models");
+          const slugs=fs.readdirSync("docs/kien-thuc").filter(s=>/^\d{2}-.+/.test(s)&&fs.existsSync("docs/kien-thuc/"+s+"/tu-kiem-tra.md")).sort(),paperNums=new Set(["01","22","24","25"]),paper=slugs.filter(s=>paperNums.has(s.slice(0,2))),regular=slugs.filter(s=>!paperNums.has(s.slice(0,2)));
+          assert.equal(slugs.length,25);assert.equal(regular.length,21);
+          const books=new Map(regular.map(s=>[s,JSON.parse(fs.readFileSync("docs/assets/data/assessment/"+s+"-core-v1.json"))]));
+          const storeKey="toan-thcs-assessment-v1",practiceKey="toan-thcs-practice-v1";
+          const practiceSentinel=JSON.stringify({qaSentinel:"preserve"});
+          for(const slug of paper){const html=fs.readFileSync("site/kien-thuc/"+slug+"/tu-kiem-tra/index.html","utf8");assert.equal((html.match(/<template data-slm-paper-final-content>/g)||[]).length,1,slug);assert(!html.includes("SLM_PAPER_FINAL_BEGIN")&&!html.includes("SLM_PAPER_FINAL_END"),slug)}
           fs.mkdirSync(out,{recursive:true});
           (async()=>{
-           const failures=[];
+           const failures=[];let successes=0;
            for(const [engine,width] of [["chromium",1440],["chromium",390],["webkit",1440],["webkit",390]]){
             const browser=await pw[engine].launch({headless:true}),ctx=await browser.newContext({viewport:{width,height:900},serviceWorkers:"block"});
             await ctx.route("**/*",r=>{const u=new URL(r.request().url());if(u.origin===new URL(base).origin)return r.continue();if(u.origin==="https://cdn.jsdelivr.net"&&u.pathname.startsWith("/npm/mathjax@3/es5/")){const root=path.resolve("node_modules/mathjax/es5"),f=path.resolve(root,u.pathname.split("/es5/")[1]);if(f.startsWith(root+path.sep)&&fs.existsSync(f)&&fs.statSync(f).isFile())return r.fulfill({path:f})}return r.abort()});
             const page=await ctx.newPage(),errors=[];page.on("pageerror",e=>errors.push(e.message));
-            const section=()=>page.locator('[data-slm-library-catalog="models"]');
-            const cards=()=>section().locator('a[data-slm-library-item]:visible');
-            const visible=async()=>cards().evaluateAll(xs=>xs.map(x=>x.dataset.slmLibraryItem).sort());
-            const waitModels=async()=>{await section().waitFor({state:"visible"});await page.locator("[data-slm-a25-rail]").waitFor({state:"visible"});};
-            const redirect=async(query,topic,mode)=>{
-             await page.goto(base+legacy+query,{waitUntil:"domcontentloaded"}).catch(e=>{if(!/ERR_ABORTED|interrupted|cancelled/i.test(String(e)))throw e;});
-             await page.waitForURL(u=>u.pathname==="/"+models&&u.searchParams.get("topic")===topic&&u.searchParams.get("a25")===mode,{waitUntil:"domcontentloaded"});
-             await waitModels();
-            };
-            try{
-             await page.goto(base+models+"?topic=CT25",{waitUntil:"load"});await waitModels();
-             await page.evaluate(()=>localStorage.setItem("a25-navigation-sentinel","do-not-change"));
-             assert.deepEqual((await visible()).filter(id=>id.startsWith("A25-")),expected);
-             assert((await section().locator('[data-slm-library-item="A25-011"]').innerText()).includes("Bài bổ sung"));
-             assert((await section().locator('[data-slm-library-item="A25-001"]').innerText()).includes("Bài tiêu biểu"));
-             await redirect("","CT25","representative");
-             assert.deepEqual(await visible(),catalog.representative_ids.slice().sort());
-             await page.locator("[data-slm-a25-rail]").getByRole("button",{name:"Toàn bộ A25",exact:true}).click();
-             assert.deepEqual(await visible(),expected);
-             assert.equal(new URL(page.url()).searchParams.get("a25"),"all");
-             await page.screenshot({path:out+"/a25-catalog-"+engine+"-"+width+".png"});
-             await redirect("?topic=CT03","CT03","all");
-             assert.deepEqual(await visible(),["A25-010"]);
-             const href=await cards().first().getAttribute("href");assert.equal(new URL(href,page.url()).pathname,"/"+native+"anchor-25-010/");
-             await cards().first().click();await page.waitForURL(u=>u.pathname==="/"+native+"anchor-25-010/");
-             assert(await page.locator("article.md-typeset").innerText());
-             await redirect("?topic=CT10","CT10","all");assert.deepEqual(await visible(),["A25-011"]);
-             if(engine==="chromium"&&width===1440){
-              for(const topic of [...new Set(catalog.anchors.flatMap(x=>x.topic_ids))]){
-               await section().locator("[data-slm-library-topic-rail]").getByRole("button",{name:topic.replace("CT","CĐ"),exact:true}).click();
-               assert.deepEqual(await visible(),catalog.anchors.filter(a=>a.topic_ids.includes(topic)).map(a=>a.id).sort(),topic);
-              }
-              console.log("A25 BROWSER all related topic filters PASS");
-             }
-             await page.goto(base+models+"?topic=CT12&a25=all",{waitUntil:"load"});await waitModels();
-             assert.deepEqual(await visible(),["A25-002","A25-007","A25-011"]);
-             await section().locator('[data-slm-library-item="A25-002"]').click();await page.waitForURL(u=>u.pathname==="/"+native+"bai-toan-kinh-dien/"&&u.hash==="#anchor-25-002");
-             assert.equal(await page.locator("#anchor-25-002").count(),1);
-             await page.goto(base+practice,{waitUntil:"load"});
-             const link=page.locator('article.md-typeset .practice-extra-route a[href*="luyen-tap/bai-mau-tieu-bieu/"]');
-             await link.waitFor({state:"visible"});assert.equal(await link.count(),1,"one canonical CĐ25 discovery link");assert.equal(await page.locator('article.md-typeset .practice-extra-route a[href*="kho-bai-mo-neo"]').count(),0);
-             const oldNav=await page.locator(".md-sidebar--primary a[href]").evaluateAll(a=>a.filter(x=>/\/kien-thuc\/25-tong-hop-on-thi-10\/(?:kho-bai-mo-neo|bai-toan-kinh-dien)\/(?:index\.html)?$/.test(x.pathname)).length);
-             assert.equal(oldNav,0);
-             await link.click();await page.waitForURL(u=>u.pathname==="/"+models&&u.searchParams.get("topic")==="CT25");await waitModels();
-             assert.deepEqual((await visible()).filter(id=>id.startsWith("A25-")),expected);
-             await page.goto(base+"luyen-tap/tu-luan/?topic=CT03",{waitUntil:"load"});
-             const written=page.locator('[data-slm-library-catalog="written"]');await written.waitFor({state:"visible"});
-             assert.equal(await written.locator("[data-slm-a25-related]").count(),0);
-             assert(await written.locator("[data-slm-lower-group-count]:visible").count()>0);
-             assert.equal(await page.evaluate(()=>localStorage.getItem("a25-navigation-sentinel")),"do-not-change");
-             assert.deepEqual(errors,[]);
-             console.log("A25 BROWSER PASS",engine,width,"representative, supplemental, related, legacy redirect, native routes, sidebar, Written regression");
-            }catch(e){failures.push({engine,width,error:String(e),stack:e.stack,url:page.url(),pageErrors:errors});console.error("A25 BROWSER FAIL",engine,width,e.stack,page.url());await page.screenshot({path:out+"/a25-FAIL-"+engine+"-"+width+".png"}).catch(()=>{});}
+            const seed=async(assessment)=>page.evaluate(([sk,pk,p,a])=>{localStorage.setItem(sk,JSON.stringify(a));localStorage.setItem(pk,p)},[storeKey,practiceKey,practiceSentinel,assessment]);
+            const read=()=>page.evaluate(([sk,pk])=>({assessment:JSON.parse(localStorage.getItem(sk)),practice:localStorage.getItem(pk)}),[storeKey,practiceKey]);
+            const noTutor=async()=>assert.equal(await page.locator("[data-floating-ai]").count(),0,"Tutor forbidden on self-check route");
+            const go=slug=>page.goto(base+"kien-thuc/"+slug+"/tu-kiem-tra/",{waitUntil:"load"});
+            const run=async(slug,fn)=>{errors.length=0;try{await fn();assert.deepEqual(errors,[]);successes++;console.log("END BROWSER PASS",slug,engine,width)}catch(e){failures.push({slug,engine,width,error:String(e),stack:e.stack,url:page.url(),pageErrors:errors.slice()});console.error("END BROWSER FAIL",slug,engine,width,e.stack);await page.screenshot({path:out+"/end-FAIL-"+slug.slice(0,2)+"-"+engine+"-"+width+".png"}).catch(()=>{})}};
+            for(const slug of paper)await run(slug,async()=>{
+             await go(slug);
+             const seedStore={assessments:{legacy:{attempts:[{qaSentinel:true}]}},qaSentinel:"paper"};
+             await seed(seedStore);
+             const root=page.locator("[data-slm-paper-final]"),button=root.locator("[data-slm-paper-final-submit]"),template=root.locator("template[data-slm-paper-final-content]"),result=root.locator("[data-slm-paper-final-result]");
+             await button.waitFor({state:"visible"});assert.equal(await template.count(),1);
+             const meta=await template.evaluate(t=>({heading:t.content.querySelector("h1,h2,h3")?.textContent,id:t.content.querySelector("h1,h2,h3")?.id,children:t.content.childNodes.length}));
+             assert(meta.heading&&meta.children>0,slug);assert.equal(await result.evaluate(el=>el.childNodes.length),0);
+             assert.equal(await page.locator(".written-self-check-solution").count(),0);
+             if(meta.id){await page.evaluate(id=>location.hash=id,meta.id);assert.equal(await page.evaluate(id=>Boolean(document.getElementById(id)),meta.id),false);}
+             if(slug.startsWith("25"))assert.equal(await page.locator('article a[href*="tu-kiem-tra-dap-an"]').count(),0);
+             await noTutor();assert.deepEqual(await read(),{assessment:seedStore,practice:practiceSentinel});
+             await button.click();assert.equal(await root.getAttribute("data-paper-final-submitted"),"1");assert(await button.isDisabled());assert.equal(await template.count(),0);
+             assert.equal(await result.locator("h1,h2,h3").first().textContent(),meta.heading);
+             if(meta.id)assert.equal(await page.evaluate(id=>Boolean(document.getElementById(id)),meta.id),true);
+             assert.deepEqual(await read(),{assessment:seedStore,practice:practiceSentinel});await noTutor();
+             if(slug.startsWith("25")){const link=result.locator('a[href*="tu-kiem-tra-dap-an"]');assert.equal(await link.count(),1);await link.click();await page.waitForURL(u=>u.pathname.endsWith("/tu-kiem-tra-dap-an/"));assert(await page.locator("article h1").innerText());await noTutor();assert.deepEqual(await read(),{assessment:seedStore,practice:practiceSentinel});}
+             else if(slug.startsWith("24")&&width===390)await page.screenshot({path:out+"/paper-24-"+engine+".png"});
+            });
+            const tested=engine==="chromium"&&width===1440?regular:regular.filter(s=>["02","10","19","23"].includes(s.slice(0,2)));
+            for(const slug of tested)await run(slug,async()=>{
+             const book=books.get(slug),n=book.items.length,id=book.assessment_id;
+             await go(slug);const root=page.locator("[data-readiness-check-v1]");
+             await root.locator(".readiness-card").waitFor({state:"visible"});assert.equal(await root.getAttribute("data-slm-r3-end-surface"),"1");
+             const old={assessment_id:id,topic:slug,layer:"KNTT-Core",submitted_at:"2020-01-01T00:00:00.000Z",duration_seconds:30,answered:n,total:n,correct:n,accuracy:1,readiness_state:"READY",skills:{},items:[]},best={accuracy:1,submitted_at:old.submitted_at,readiness_state:"READY"},seedStore={assessments:{[id]:{attempts:[old],latest:old,best},legacy:{attempts:[{qaSentinel:true}]}},qaSentinel:"readiness"};
+             await seed(seedStore);const submit=root.getByRole("button",{name:"Nộp bài",exact:true});
+             await noTutor();assert.equal(await root.locator(".readiness-review-item").count(),0);assert(await root.locator(".readiness-result").isHidden());assert.equal(await root.locator("[data-slm-r3-end-pager] button").count(),n);
+             if(slug.startsWith("02")){page.once("dialog",d=>d.dismiss());await submit.click();assert(await root.locator(".readiness-result").isHidden());assert.deepEqual(await read(),{assessment:seedStore,practice:practiceSentinel});}
+             const choose=async(i,val)=>{const item=book.items[i];const input=root.locator('input[name="readiness-'+item.id+'"][value="'+val+'"]');assert.equal(await input.count(),1,item.id);await input.locator("..").click();assert(await input.isChecked(),item.id);};
+             const jump=i=>root.getByRole("button",{name:"Đến câu "+(i+1),exact:true});
+             const first=book.items[0];await choose(0,(first.answer+1)%first.options.length);await jump(1).click();await jump(0).click();assert(await root.locator('input[value="'+((first.answer+1)%first.options.length)+'"]').isChecked());
+             for(let i=0;i<n;i++){if(i>0)await jump(i).click();const item=book.items[i];await choose(i,i===n-1?(item.answer+1)%item.options.length:item.answer);}
+             assert.equal(await root.locator(".readiness-review-item").count(),0);assert(await root.locator(".readiness-result").isHidden());await noTutor();assert.deepEqual(await read(),{assessment:seedStore,practice:practiceSentinel});
+             await submit.click();await root.locator(".readiness-result").waitFor({state:"visible"});assert.equal(await root.locator(".readiness-review-item").count(),n);
+             assert((await root.locator(".readiness-score").innerText()).includes((n-1)+"/"+n));
+             const actual=await read(),bucket=actual.assessment.assessments[id],attempt=bucket.latest;
+             assert.equal(bucket.attempts.length,2);assert.deepEqual(bucket.attempts[0],old);assert.deepEqual(bucket.best,best);assert.deepEqual(actual.assessment.assessments.legacy,seedStore.assessments.legacy);assert.equal(actual.practice,practiceSentinel);
+             assert.equal(attempt.total,n);assert.equal(attempt.answered,n);assert.equal(attempt.correct,n-1);assert.equal(attempt.layer,"KNTT-Core");assert.deepEqual(attempt.items,book.items.map((q,i)=>({id:q.id,selected:i===n-1?(q.answer+1)%q.options.length:q.answer,correct:i!==n-1})));
+             await root.locator(".readiness-review-item summary").first().click();assert(await root.locator(".readiness-review-item").first().locator("div").isVisible());await noTutor();
+             if(["02","19"].includes(slug.slice(0,2))&&width===390)await page.screenshot({path:out+"/readiness-"+slug.slice(0,2)+"-"+engine+".png"});
+            });
             await ctx.close();await browser.close();
            }
-           console.log("A25 REPORT",JSON.stringify(failures));assert.deepEqual(failures,[]);
+           console.log("END REPORT",JSON.stringify({successes,failures}));assert.equal(successes,49);assert.deepEqual(failures,[]);
           })().catch(e=>{console.error(e);process.exitCode=1});
           NODE
       - uses: actions/upload-artifact@v4
