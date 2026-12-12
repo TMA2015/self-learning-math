@@ -17,6 +17,9 @@
   const init=()=>{
     const root=document.querySelector(".md-content__inner");
     if(!root||root.querySelector("[data-practice-role-pilot]"))return;
+    // Golden pages already have navigation and a single practice hub.
+    // The legacy fallback must not reinsert obsolete chrome or collapse cards.
+    if(root.querySelector(`[data-thcs-cd-golden-page="${slug.slice(0,2)}:bai-tap"]`))return;
     const topicId="CT"+slug.slice(0,2);
     // The top practice entry is shipped in authored HTML for immediate first-paint UX.
     // Keep the DOM fallback for old static builds only.
