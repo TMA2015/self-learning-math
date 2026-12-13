@@ -154,7 +154,7 @@ Cùng xét hai số 24 và 36. Nếu cần chia 24 bút xanh và 36 bút đỏ t
 <span id="32-so-oi-va-gia-tri-tuyet-oi"></span>
 <span id="dang-9-gia-tri-tuyet-oi"></span>
 
-**Mở rộng – Tìm số từ giá trị tuyệt đối.** Ví dụ, \(|x|=5\) có hai nghiệm \(x=5\) và \(x=-5\), vì cả hai điểm đều cách 0 đúng 5 đơn vị. Đây không phải yêu cầu cốt lõi của mọi lớp THCS.
+**Kết nối lớp 7 – Tìm số từ giá trị tuyệt đối.** Ví dụ, \(|x|=5\) có hai nghiệm \(x=5\) và \(x=-5\), vì cả hai điểm đều cách 0 đúng 5 đơn vị. Đây là dạng học chính thức ở lớp 7; không đưa vào Core lớp 6 chỉ vì cùng chuyên đề.
 
 
 Số nguyên gồm số nguyên âm, số 0 và số nguyên dương; tập hợp các số nguyên kí hiệu \(\mathbb Z=\{\ldots;-2;-1;0;1;2;\ldots\}\). Số 0 không âm, không dương. Số nguyên dương có thể viết thêm dấu cộng.
@@ -313,6 +313,10 @@ Mọi số tự nhiên, số nguyên, hỗn số và số thập phân hữu h�
 
 **Biểu diễn và thứ tự trên trục số.** Đưa phân số về mẫu dương \(b\), chia đoạn từ 0 đến 1 thành \(b\) phần bằng nhau. Đi từ 0 sang phải \(a\) phần nếu \(a>0\), sang trái \(-a\) phần nếu \(a<0\); \(a=0\) ở gốc. Ví dụ biểu diễn \(-\frac34,\,0{,}5,\,1\frac14\) trên cùng trục: dùng đơn vị nhỏ \(\frac14\), các điểm lần lượt cách 0 ba vạch về trái, hai vạch và năm vạch về phải. Để đọc ngược tọa độ, xác định giá trị mỗi vạch từ hai mốc đã biết rồi đếm có dấu. Hai số đối khác 0 có điểm biểu diễn ở hai phía và cách đều 0. Với mọi \(a,b\in\mathbb Q\), đúng một trong ba quan hệ \(a<b,\,a=b,\,a>b\); dùng quy đồng hoặc số trung gian để so sánh. Chẳng hạn \(-\frac1{10\,000}<-\frac1{20\,000}\) vì số thứ nhất có độ lớn lớn hơn. Số thập phân hữu hạn và số thập phân vô hạn tuần hoàn cũng là số hữu tỉ; chẳng hạn \(0{,}25=\frac14\) và \(0{,}(3)=\frac13\).
 
+**Chu kì thập phân.** Chia tử cho mẫu, tiếp tục chia phần dư. Nếu dư bằng 0 thì được số thập phân hữu hạn; nếu số dư khác 0 lặp lại thì các chữ số sau đó lặp lại. Nhóm chữ số lặp ngắn nhất gọi là chu kì, viết trong ngoặc: \(\frac{5}{11}=0{,}4545\ldots=0{,}(45)\); \(\frac16=0{,}1666\ldots=0{,}1(6)\). Ví dụ chữ số thập phân thứ 8 của \(2{,}1(35)\): bỏ chữ số 1 đầu tiên, còn 7 vị trí trong chu kì hai chữ số; vị trí 7 là chữ số đầu chu kì, tức 3. Việc nhận dạng tuần hoàn cần biết quy luật lặp vô hạn, không chỉ thấy một đoạn hữu hạn giống nhau.
+
+**Mở rộng theo SGK.** Sau khi rút gọn về mẫu dương, phân số có biểu diễn thập phân hữu hạn khi mẫu chỉ có thừa số nguyên tố 2, 5 (kể cả mẫu 1); nếu còn thừa số nguyên tố khác thì biểu diễn vô hạn tuần hoàn. Ví dụ \(\frac{6}{24}=\frac14=0{,}25\), còn \(\frac7{12}\) có mẫu tối giản chứa 3 nên vô hạn tuần hoàn. Có thể viết \(\frac19=0{,}(1)\), \(\frac1{99}=0{,}(01)\), \(\frac1{999}=0{,}(001)\).
+
 Các phép tính hữu tỉ dùng quy tắc phân số và quy tắc dấu ở mục 3–4; nếu cả hai số là thập phân hữu hạn, có thể tính trực tiếp. Chẳng hạn, \(-\frac34+\frac56=\frac{-9+10}{12}=\frac1{12}\), \((-\frac23):\frac49=-\frac32\). Khi gặp nhiều cách viết, chọn dạng thuận tiện trước khi tính: \(1{,}25\cdot\frac37+1\frac34\cdot\frac37=(1{,}25+1{,}75)\cdot\frac37=\frac97\). Với ngoặc lồng, tính từ trong ra ngoài hoặc bỏ ngoặc đúng dấu: \(\frac56-[\frac13-(\frac12-\frac16)]=\frac56\).
 
 **Lũy thừa của số hữu tỉ.** Các quy tắc mục 1.2 áp dụng cho cơ số hữu tỉ khi biểu thức xác định. Nếu cơ số âm, mũ chẵn cho kết quả dương, mũ lẻ cho kết quả âm; \(0^n=0\) với \(n>0\), không dùng \(0^0\). Với \(y\ne0\), \((x/y)^n=x^n/y^n\) (nếu \(n=0\) còn cần \(x\ne0\)). Ví dụ:
@@ -340,13 +344,21 @@ Nếu đã biết \((-2)^7=-128\), suy \((-2)^8=(-128)(-2)=256\), không cần t
 <span id="312-can-bac-hai-muc-nen-tang"></span>
 <span id="loi-8-viet-25-5"></span>
 
-Số vô tỉ không viết được dưới dạng phân số với tử và mẫu nguyên, mẫu khác 0; biểu diễn thập phân của nó là vô hạn không tuần hoàn. Ví dụ: \(\sqrt2,\sqrt3,\pi\). Tập số thực \(\mathbb R\) gồm tất cả số hữu tỉ và số vô tỉ; \(\mathbb N\subset\mathbb Z\subset\mathbb Q\subset\mathbb R\). Mỗi số thực tương ứng với một điểm trên trục số.
+Số vô tỉ không viết được dưới dạng phân số với tử và mẫu nguyên, mẫu khác 0; biểu diễn thập phân của nó là vô hạn không tuần hoàn. Ví dụ: \(\sqrt2,\sqrt3,\pi\). Tập số thực \(\mathbb R\) gồm tất cả số hữu tỉ và số vô tỉ; \(\mathbb N\subset\mathbb Z\subset\mathbb Q\subset\mathbb R\). Mỗi số thực tương ứng với đúng một điểm trên trục số, và mỗi điểm trên trục số biểu diễn một số thực. Tập hợp số vô tỉ kí hiệu \(\mathbb I\), không có phần tử chung với \(\mathbb Q\).
+
+Một số thập phân vô hạn không tuần hoàn như \(0{,}1010010001\ldots\) (số chữ số 0 giữa các chữ số 1 tăng dần) là số vô tỉ. Mọi số thực đều có số đối; các quy tắc phép tính, tính chất và thứ tự của số hữu tỉ áp dụng tương tự cho số thực. Ví dụ \(-1{,}(8)>-1{,}89\) vì \(1{,}888\ldots<1{,}89\). Trên trục số, \(-\sqrt2<-1<0<\sqrt2<2\). Để biểu diễn \(\sqrt2\), dựng hình vuông cạnh 1 có một đỉnh ở O, một cạnh theo chiều dương; đường chéo từ O dài \(\sqrt2\). Dùng compa tâm O, bán kính đường chéo, đánh dấu giao với tia dương; điểm đối xứng qua O biểu diễn \(-\sqrt2\).
 
 > **ĐỊNH NGHĨA — Căn bậc hai số học**
 >
 > Với \(a\ge0\), căn bậc hai số học của \(a\) là số không âm có bình phương bằng \(a\), kí hiệu \(\sqrt a\).
 
-Ví dụ: \(\sqrt{25}=5\), \(\sqrt{49}=7\). Không viết \(\sqrt{25}=\pm5\); phương trình \(x^2=25\) mới có hai nghiệm \(x=\pm5\). Không phải mọi số chứa dấu căn đều vô tỉ.
+Ví dụ: \(\sqrt{25}=5\), \(\sqrt{49}=7\), \(\sqrt{0}=0\). Không viết \(\sqrt{25}=\pm5\); phương trình \(x^2=25\) mới có hai nghiệm \(x=\pm5\). Không phải mọi số chứa dấu căn đều vô tỉ. Căn bậc hai số học của một số tự nhiên không chính phương là số vô tỉ. Với \(a\ge0\), \((\sqrt a)^2=a\); với \(b\ge0\), \(\sqrt{b^2}=b\). Trong tập số thực, không lấy căn bậc hai của số âm.
+
+**Tính chính xác hoặc gần đúng.** Phân tích \(3600=2^4\cdot3^2\cdot5^2=(2^2\cdot3\cdot5)^2\), nên \(\sqrt{3600}=60\). Với số không chính phương, dùng phím căn bậc hai trên máy tính rồi làm tròn theo yêu cầu: \(\sqrt{37}\approx6{,}08\) với độ chính xác 0,005. Màn hình chỉ có hữu hạn chữ số; không dùng dấu bằng cho kết quả đã làm tròn.
+
+**So sánh và vận dụng.** Nếu \(0\le a<b\) thì \(\sqrt a<\sqrt b\). Ví dụ \(3{,}2^2=10{,}24>10\) nên \(\sqrt{10}<3{,}2\); \(-\sqrt{10}>-3{,}2\). Sân vuông diện tích 225 m² có cạnh \(\sqrt{225}=15\) m, chu vi 60 m. Nếu biết bình phương độ dài đường chéo hình chữ nhật cạnh 4 dm và 7 dm bằng \(4^2+7^2=65\), đường chéo dài \(\sqrt{65}\approx8{,}1\) dm đến hàng phần mười.
+
+**Giá trị tuyệt đối của số thực.** Quy tắc mục 3.1 dùng cho mọi số thực: \(|-\sqrt7|=\sqrt7\), \(|-2{,}(3)|=2{,}(3)\), \(|0|=0\). Với hai số âm, số có giá trị tuyệt đối lớn hơn nhỏ hơn. Nếu \(|x|=2{,}5\), hai số thực phù hợp là \(2{,}5\) và \(-2{,}5\). Nếu \(|x|=0\), chỉ có \(x=0\). Đề yêu cầu liệt kê các số nguyên \(|x|<3\) thì có \(-2,-1,0,1,2\); không lấy hai đầu \(\pm3\).
 
 <div data-thcs-cd-application="NUM02MICRO_057">Vận dụng chưa tải.</div>
 
@@ -356,6 +368,19 @@ Ví dụ: \(\sqrt{25}=5\), \(\sqrt{49}=7\). Không viết \(\sqrt{25}=\pm5\); ph
 <span id="dang-10-uoc-luong-va-kiem-tra-ket-qua"></span>
 
 Khi làm tròn đến một hàng đã cho, xét chữ số ngay bên phải hàng đó. Với số không âm, nếu chữ số ấy nhỏ hơn 5 thì giữ nguyên; nếu từ 5 trở lên thì tăng chữ số hàng làm tròn thêm 1 (thực hiện nhớ sang hàng trước khi cần). Với số âm, làm tròn giá trị tuyệt đối rồi đặt lại dấu âm. Bỏ các chữ số sau hàng làm tròn ở phần thập phân, thay bằng 0 ở phần nguyên. Ví dụ \(12\,648\approx12\,600\) đến hàng trăm, \(-6{,}85\approx-6{,}9\) đến hàng phần mười. Giữ số 0 cuối nếu cần thể hiện độ chính xác: \(24{,}037\approx24{,}0\) đến hàng phần mười. Luôn làm tròn từ số ban đầu, không làm tròn nhiều lần: \(4{,}549\approx4{,}5\) đến hàng phần mười.
+
+**Làm tròn với độ chính xác cho trước (lớp 7).** Nếu làm tròn đến hàng có đơn vị \(u\), chênh lệch giữa kết quả và số ban đầu không vượt quá \(u/2\).
+
+| Hàng làm tròn | Độ chính xác |
+| --- | ---: |
+| Trăm | 50 |
+| Chục | 5 |
+| Đơn vị | 0,5 |
+| Phần mười | 0,05 |
+| Phần trăm | 0,005 |
+| Phần nghìn | 0,0005 |
+
+Ví dụ làm tròn \(8\,764{,}32\) với độ chính xác 50, chọn hàng trăm, được \(8\,800\); với độ chính xác 0,05, chọn hàng phần mười, được \(8\,764{,}3\). Với \(-2{,}1(6)\), độ chính xác 0,005 cho kết quả \(-2{,}17\). Khi so sánh phép đo với kết quả tính gần đúng, cần thống nhất độ chính xác và đơn vị. Chẳng hạn dây 10 m chia 3 đoạn bằng nhau, mỗi đoạn \(3{,}(3)\) m, làm tròn đến cm được 3,33 m; nhân 3 được 9,99 m, chênh 0,01 m do làm tròn.
 
 Ví dụ: \(3{,}146\approx3{,}15\) khi làm tròn đến hàng phần trăm; \(7{,}84\approx7{,}8\) khi làm tròn đến hàng phần mười. Ước lượng \(49{,}8\cdot2{,}01\approx50\cdot2=100\) giúp phát hiện kết quả vô lí. Không nên làm tròn quá sớm trong bài nhiều bước.
 
@@ -387,7 +412,7 @@ Chọn tên dạng để xem cách giải và ví dụ trong mảng kiến thứ
 | [Dạng 6 – Biểu thức phân số nhiều bước](#dang-6-bieu-thuc-phan-so-nhieu-buoc) | Chọn đúng thứ tự phép tính, rút gọn trước khi nhân. |
 | [Dạng 7 – Phần trăm](#dang-7-phan-tram) | Phân biệt phần trăm của số gốc và giá trị sau tăng/giảm. |
 | [Dạng 8 – Tìm số chưa biết](#dang-8-tim-so-chua-biet) | Dùng phép toán ngược hoặc biến đổi đẳng thức, thay lại nghiệm. |
-| [Dạng 9 – Giá trị tuyệt đối](#dang-9-gia-tri-tuyet-oi) | Dùng khoảng cách đến 0; bài tìm x từ giá trị tuyệt đối là mở rộng. |
+| [Dạng 9 – Giá trị tuyệt đối](#dang-9-gia-tri-tuyet-oi) | Dùng khoảng cách đến 0; tìm số từ giá trị tuyệt đối ở lớp 7, không tính vào Core lớp 6. |
 | [Dạng 10 – Ước lượng và kiểm tra kết quả](#dang-10-uoc-luong-va-kiem-tra-ket-qua) | Làm tròn để ước lượng độ lớn và phát hiện kết quả vô lí. |
 
 ## 6. Dạng bài thi vào lớp 10 { #6-dang-bai-thi-vao-lop-10 }
