@@ -143,7 +143,11 @@ Trong ABC, O là giao hai trung trực AB,AC. Ta có OA=OB, OA=OC, suy OB=OC. V�
 
 ![Hộp chữ nhật](../../assets/geometry/20/20-hinh-hop-chu-nhat.svg)
 
-Hộp chữ nhật có 6 mặt chữ nhật, 8 đỉnh, 12 cạnh; lập phương có 6 mặt vuông bằng nhau. Hình khai triển gồm sáu mặt ghép đúng cạnh, gấp lại không chồng lặp. Với đáy a×b, cao h:
+Hộp chữ nhật có 6 mặt chữ nhật, 8 đỉnh, 12 cạnh và 4 đường chéo khối; lập phương có 6 mặt vuông bằng nhau. Với hộp ABCD.A'B'C'D', các cạnh bên AA',BB',CC',DD' song song và bằng nhau; bốn đường chéo khối là AC',BD',CA',DB'. Đừng nhầm đường chéo của một mặt với đường chéo nối hai đỉnh đối diện của khối.
+
+**Hình khai triển.** Với đáy 5 × 3 cm, cao 2 cm, vẽ dải bốn hình chữ nhật liên tiếp rộng 5,3,5,3 cm và cùng cao 2 cm. Gắn hai đáy 5 × 3 cm ở hai phía đối nhau của dải, theo đúng cạnh dài 5 cm. Khi gấp, sáu mặt phải khớp cạnh và không chồng nhau. Lập phương cạnh 4 cm có thể dùng dải bốn hình vuông 4 × 4, gắn thêm hai hình vuông vào hai cạnh đối của một hình trong dải. Cắt theo viền, gấp theo nếp; mép dán nếu cần được tính riêng.
+
+**Đếm khối.** Một hộp có ba hàng, mỗi hàng bốn khối lập phương đơn vị và xếp ba lớp kín: mỗi lớp 12 khối, tổng 36 khối. Với khối bậc thang, đếm từng lớp (kể cả viên bị che có căn cứ từ hình), không chỉ đếm các mặt nhìn thấy. Ví dụ lớp dưới 9, lớp giữa 4, lớp trên 1 viên thì tổng 14 viên. Với đáy a×b, cao h:
 
 > **CÔNG THỨC — Hộp chữ nhật và lập phương**
 >
@@ -152,6 +156,14 @@ Hộp chữ nhật có 6 mặt chữ nhật, 8 đỉnh, 12 cạnh; lập phươn
 > Lập phương cạnh a: \(S_{xq}=4a^2,\ S_{tp}=6a^2,\ V=a^3\).
 
 Ví dụ hộp 4×3×2 cm, thể tích 24 cm³, xung quanh 28 cm², toàn phần 52 cm². Hộp không nắp thì trừ diện tích nắp, không dùng nguyên công thức toàn phần.
+
+**Tìm ngược kích thước.** Hộp kín dung tích 1,2 lít=1200 cm³, dài 12 cm, cao 10 cm. Chiều rộng bằng \(1200/(12\cdot10)=10\) cm; diện tích bìa bỏ qua mép dán bằng \(2(12\cdot10+12\cdot10+10\cdot10)=680\) cm². Lập phương có diện tích xung quanh 144 cm² thì \(4a^2=144\), cạnh dương a=6 cm và thể tích 216 cm³.
+
+**Diện tích vật liệu và chi phí.** Phòng dài 6 m, rộng 4 m, cao 3 m; sơn bốn tường và trần, không sơn cửa tổng diện tích 5 m². Diện tích cần sơn là \(2(6+4)\cdot3+6\cdot4-5=79\) m². Nếu đơn giá 25 000 đồng/m², chi phí giả định là 1 975 000 đồng. Khi làm khung hộp bằng thanh nối theo cạnh, độ dài khung bằng \(4(a+b+h)\), không phải diện tích xung quanh. Hộp có kích thước ngoài khác lòng trong thì dùng kích thước lòng trong để tính dung tích; dùng mặt cần phủ để tính vật liệu.
+
+**Mực nước và thể tích.** Bể đáy 80 × 50 cm, mực nước tăng từ 25 lên 28 cm khi nhúng chìm hoàn toàn một vật đặc không hút nước, nước không tràn. Thể tích vật bằng \(80\cdot50\cdot3=12000\) cm³, tức 12 lít. Nếu bể cao 35 cm, đang đầy, thả một vật chìm hoàn toàn thể tích 250 cm³ thì 250 cm³ nước tràn ra. Nếu ban đầu còn khoảng trống, lượng tràn chỉ bằng phần thể tích chìm vượt thể tích khoảng trống (nếu có). Với bể rỗng dài 2 m, rót 600 lít=0,6 m³ thì nước sâu 0,3 m; chiều rộng \(0{,}6/(2\cdot0{,}3)=1\) m. Rót thêm 200 lít nếu chưa đầy thì mực nước tăng 0,1 m.
+
+**Ghép các viên.** Khối lập phương cạnh 24 cm được xếp kín từ các viên hộp chữ nhật giống nhau, theo 3 viên dọc, 2 viên ngang, 4 lớp cao. Mỗi viên có kích thước \(8\times12\times6\) cm; có 24 viên, tổng thể tích \(24\cdot8\cdot12\cdot6=24^3\) cm³. Không nhầm tổng diện tích các viên rời với diện tích ngoài của khối ghép.
 
 <div data-thcs-cd-application="GEO20MICRO_004">Vận dụng chưa tải.</div>
 
@@ -169,6 +181,12 @@ Hai đáy là đa giác bằng nhau nằm trên hai mặt phẳng song song; cá
 > \(S_{xq}=P_{\text{đáy}}h,\ S_{tp}=S_{xq}+2S_{\text{đáy}},\ V=S_{\text{đáy}}h\).
 
 Ví dụ chu vi đáy 12 cm, diện tích đáy 6 cm², cao 5 cm thì xung quanh 60 cm², toàn phần 72 cm², thể tích 30 cm³. Phân biệt chiều cao của hình đáy với chiều cao lăng trụ.
+
+**Nhận dạng và khai triển.** Lăng trụ tam giác ABC.A'B'C' có đáy ABC, A'B'C', cạnh bên AA',BB',CC', mặt bên ABB'A', BCC'B', CAA'C'. Với đáy tam giác cạnh 5,5,6 cm và cạnh bên 8 cm, vẽ dải ba hình chữ nhật 5×8, 5×8, 6×8, gắn hai tam giác 5–5–6 ở hai phía đối nhau, cạnh gắn khớp chiều rộng tương ứng. Khi gấp, các cạnh tự do của tam giác phải khớp với các cạnh ngắn của hai hình chữ nhật còn lại. Lăng trụ tứ giác làm tương tự với bốn hình chữ nhật; hình hộp chữ nhật và lập phương là trường hợp riêng.
+
+**Ví dụ – Giá lịch và lều.** Giá lịch có mặt cắt tam giác cân cạnh 13,13,10 cm, dài 20 cm. Chỉ làm ba mặt bên, diện tích bìa \((13+13+10)\cdot20=720\) cm². Một lều lăng trụ đứng có mặt cắt tam giác cân hai cạnh mái 2,5 m, cạnh đáy 3 m, chiều cao tam giác 2 m, chiều dài lều 4 m. Thể tích là \(3\cdot2/2\cdot4=12\) m³. Hai mái cần \(2\cdot2{,}5\cdot4=20\) m² bạt; nếu phủ thêm cả hai đầu tam giác thì cộng \(2\cdot3\cdot2/2=6\) m², tổng 26 m². Nếu trải đáy lều, cộng thêm \(3\cdot4=12\) m². Xác định mặt được phủ, không mặc định luôn dùng toàn phần.
+
+**Ví dụ – Mương, máng và khối ghép.** Mương dài 15 m, mặt cắt hình thang có hai đáy 2 m và 1 m, sâu 1,2 m; diện tích mặt cắt \( (2+1)\cdot1{,}2/2=1{,}8\) m²; đất đào 27 m³. Một bể đáy ngang kích thước 8×3 m, độ sâu ở phần nông 1 m và có đoạn đáy dốc dài 4 m, sâu thêm 1 m về đầu sâu (phần còn lại sâu 1 m), khi đầy tách thành hộp 8×3×1 m và lăng trụ đáy tam giác vuông cạnh 4 m, 1 m, cạnh bên 3 m; tổng \(24+4\cdot1/2\cdot3=30\) m³. Không dùng trung bình hai độ sâu trên toàn bộ chiều dài nếu đoạn dốc chỉ chiếm một phần bể.
 
 <div data-thcs-cd-application="GEO20MICRO_006">Vận dụng chưa tải.</div>
 
