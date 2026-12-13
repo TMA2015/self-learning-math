@@ -731,7 +731,7 @@
   const as=[...root.querySelectorAll(".thpt-r4-cover > a")];if(as.length!==2)return;mark();const h=root.querySelector("h1");if(h)h.textContent="Chọn chương trình";
   root.querySelector(".thpt-r4-eyebrow")?.remove();root.querySelector(".thpt-r4-lead")?.remove();
   as.forEach((a,i)=>tile(a,i?"THPT":"THCS","Chương trình",txt(a,"strong"),i?"Lớp 10–12":"Lớp 6–9",i?"Mở THPT":"Mở THCS"));
- }else if(route==="sgk"||route==="chuyen-de"){
+ }else if(route==="sgk"||route==="chuyen-de"||(lower&&route==="kien-thuc")){
   const sgk=route==="sgk",list=root.querySelector("[data-thpt-filter-list]"),input=root.querySelector("[data-thpt-filter-input]");if(!list||!input)return;mark();
   root.querySelector(".thpt-r4-lead")?.remove();root.querySelector(".thpt-r4-search > small")?.remove();
   for(const group of list.querySelectorAll("[data-thpt-filter-group]")){
@@ -755,7 +755,7 @@
    // The native filter retains the same item nodes/attributes/search text.
    // Group labels have already been copied into each card by tile().
    const cards=[...list.querySelectorAll("a[data-thpt-filter-item]")];
-   if(cards.length===22&&cards.every((card,i)=>Number(card.dataset.thptTopic)===i+1)){
+   if(cards.length===(lower?25:22)&&cards.every((card,i)=>Number(card.dataset.thptTopic)===i+1)){
     list.dataset.slmR3TopicList="1";list.replaceChildren(...cards);
    }
   }

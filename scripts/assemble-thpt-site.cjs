@@ -20,7 +20,9 @@ assert(fs.existsSync(path.join(source,"sgk/chuong-vi/bai-16/index.html")),
  "THPT dedicated MkDocs build is missing Chapter VI.");
 const coverBefore=fs.readFileSync(path.join(main,"index.html"));
 const thcsBefore=fs.readFileSync(path.join(main,"thcs/index.html"));
-const thcsTopicBefore=fs.readFileSync(path.join(main,"kien-thuc/index.html"));
+const thcsTopicBefore=fs.readFileSync(path.join(main,"kien-thuc/index.html"),"utf8");
+const thcsTopicLinks=html=>[...html.matchAll(/<a\b(?=[^>]*\bdata-thpt-filter-item\b)[^>]*\bhref="([^"]+)"/g)].map(x=>x[1]);
+assert.equal(new Set(thcsTopicLinks(thcsTopicBefore)).size,25,"THCS catalog source routes");
 fs.cpSync(source,target,{recursive:true,force:true});
 // R3 first paint: native markup and versioned assets.
 const crypto=require("node:crypto");
@@ -79,6 +81,7 @@ applyR3(path.join(main,"luyen-tap"),true,p=>/^luyen-tap\/(?:index\.html|tu-luan\
 applyR3(path.join(main,"huong-dan"),true);
 applyR3(path.join(main,"ai"),true);
 applyR3(path.join(main,"roadmap"),true,p=>p==="roadmap/index.html");
+applyR3(path.join(main,"kien-thuc"),true,p=>p==="kien-thuc/index.html");
  // The same native R3 shell on the 25 canonical Topic Practice and END
  // pages; never apply it to retired previews, Core routes or exam subpages.
  if((process.env.SLM_THCS_CD_GOLDEN_PILOT??"1")==="1"){
@@ -591,8 +594,9 @@ assert(!html.includes("25 chuyên đề xuyên lớp")||html.includes("Trang ch�
  "THPT pages must use THPT-specific navigation, not THCS top menu");
 assert(fs.readFileSync(path.join(main,"index.html")).equals(coverBefore),"Assemble must not change root cover bytes");
 assert(fs.readFileSync(path.join(main,"thcs/index.html")).equals(thcsBefore),"Assemble must not change THCS homepage bytes");
-assert(fs.readFileSync(path.join(main,"kien-thuc/index.html")).equals(thcsTopicBefore),
- "Assemble must not change THCS knowledge route bytes");
+const thcsTopicAfter=file("kien-thuc/index.html");
+assert(thcsTopicAfter.includes('data-slm-r3-thcs="1"'),"THCS topic catalog R3 shell missing");
+assert.deepEqual(thcsTopicLinks(thcsTopicAfter),thcsTopicLinks(thcsTopicBefore),"Assemble changed THCS topic catalog routes");
 console.log("PASS assembled ONE GitHub Pages site: shared MkDocs/Gemini assets, separate THPT navigation, THCS bytes preserved.");
 
  // Global native THCS navigation is shared with the new R3 pages; change only
