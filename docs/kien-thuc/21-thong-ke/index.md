@@ -33,7 +33,9 @@ Khi đánh giá dữ liệu cần xem xét:
 
 **Kiểm tra tính hợp lí.** Dữ liệu có thể sai vì không thuộc loại đang khảo sát (chẳng hạn tên một động vật trong danh sách cây), vì giá trị không phù hợp (số học sinh âm hoặc không nguyên), hoặc vì tổng không khớp. Nếu khảo sát 32 bạn, mỗi bạn chọn đúng một phương án, mà bảng đếm 12, 10, 8, 4 thì tổng 34 vượt số bạn được hỏi. Cần kiểm lại phiếu, không tự sửa một số để ép tổng bằng 32. Nếu được phép chọn nhiều phương án thì tổng lượt chọn có thể lớn hơn số người.
 
-**Thực hành khảo sát.** Nêu câu hỏi cụ thể, chẳng hạn “Em thường đến trường bằng phương tiện chính nào?”. Cho các phương án không trùng nhau: đi bộ, xe đạp, xe buýt, phương tiện khác; mỗi bạn chọn một. Thu phiếu một lần/người, đánh dấu mỗi lượt, kiểm số phiếu, lập bảng rồi vẽ biểu đồ. Chỉ nhận xét về nhóm đã khảo sát.
+**Thực hành khảo sát.** Nêu câu hỏi cụ thể, chẳng hạn “Em thường đến trường bằng phương tiện chính nào?”. Cho các phương án không trùng nhau: đi bộ, xe đạp, xe buýt, phương tiện khác; mỗi bạn chọn một. Thu phiếu một lần/người, đánh dấu mỗi lượt, kiểm số phiếu, lập bảng rồi vẽ biểu đồ. Chỉ nhận xét về nhóm đã khảo sát nếu chưa có căn cứ về tính đại diện.
+
+**Tính đại diện (lớp 7).** Trước khi thu thập, xác định toàn bộ đối tượng quan tâm. Ví dụ muốn biết học sinh khối 7 có thường đến thư viện không, chỉ phát phiếu tại thư viện sẽ bỏ sót các bạn ít đến. Chọn ngẫu nhiên học sinh ở tất cả các lớp trong khối, với số lượng phù hợp quy mô từng lớp, kể cả người không đến thư viện. Một cách khác khi có danh sách: xếp danh sách theo thứ tự ngẫu nhiên rồi chọn mỗi người thứ 10; nếu danh sách có quy luật trùng chu kì chọn thì cách đó có thể thiên lệch. Phân biệt cỡ mẫu với tính đại diện: hỏi rất nhiều người trong một nhóm có đặc điểm liên quan vẫn có thể không đại diện toàn trường. Khi câu trả lời bị bỏ trống, ghi nhận dữ liệu thiếu, không tự coi là 0 hoặc không đồng ý.
 
 <div data-thcs-cd-application="STA21MICRO_003">Vận dụng chưa tải.</div>
 
@@ -49,6 +51,8 @@ Không phải cứ nhìn thấy chữ số thì dữ liệu đã là một **đ�
 | **Định lượng rời rạc** | Số anh chị em: `0, 1, 2, ...` | Thu được bằng **đếm**; chỉ có những giá trị phù hợp đơn vị đếm |
 | **Định lượng liên tục** | Chiều cao `151,5 cm`, khối lượng `42,3 kg` | Thu được bằng **đo lường**; phép đo thực tế được ghi với độ chính xác nhất định |
 | **Mã định danh** | Số áo cầu thủ, mã học sinh | Dù viết bằng chữ số, nó chỉ dùng **nhận diện**, không phải số lượng để cộng hay tính trung bình |
+
+Trong dữ liệu định tính, phân biệt loại có thể sắp xếp theo mức độ (chưa đạt, đạt, tốt) và loại không có thứ tự mức độ tự nhiên (tên tỉnh, môn thể thao, mã tuyến xe). Mã có thể được xếp theo thứ tự chữ/số để tra cứu, nhưng thứ tự đó không mang nghĩa mức độ của đối tượng.
 
 **Ví dụ phân biệt:** Khảo sát một lớp về **phương tiện đi học** và **thời gian đi học (phút)**. Phương tiện là dữ liệu định tính; thời gian là dữ liệu định lượng. Vì vậy, ta có thể lập bảng tần số cho *xe đạp, đi bộ, xe buýt*, nhưng **không được tính thời gian đi học trung bình từ các nhãn phương tiện**.
 
@@ -123,6 +127,17 @@ Cần quan sát:
 
 **Ví dụ.** 6h,9h,12h có nhiệt độ 20,24,29°C; tăng lần lượt 4°C và 5°C. Không suy giá trị ngoài các mốc. Khi so tốc độ tăng, xét cả khoảng thời gian; đọc đúng thang trục, không so độ dốc trên hai biểu đồ có thang khác nhau.
 
+**Vẽ và đọc hai dãy.** Dữ liệu giả định về lượng sách mượn của hai tổ:
+
+| Tuần | 1 | 2 | 3 | 4 |
+| --- | ---: | ---: | ---: | ---: |
+| Tổ A (cuốn) | 8 | 12 | 12 | 16 |
+| Tổ B (cuốn) | 16 | 14 | 12 | 10 |
+
+Vẽ trục ngang ghi tuần, trục đứng ghi số sách, mỗi vạch 2 cuốn từ 0 đến 18. Đánh dấu (1;8), (2;12), (3;12), (4;16) cho A, nối lần lượt; làm tương tự cho B bằng nét khác và thêm chú giải. Tuần 3 hai dãy gặp nhau tại 12 cuốn. A tăng tổng cộng 8, B giảm tổng cộng 6; A không đổi giữa tuần 2 và 3. Nếu trục ngang biểu diễn đúng độ dài thời gian, các khoảng thời gian khác nhau phải có khoảng cách tương ứng. Không coi đường nối là số đo thực tế tại mọi điểm giữa hai mốc.
+
+**Đọc ý nghĩa của xu hướng.** Thời gian chạy giảm từ 12,4 xuống 11,8 giây nghĩa là thành tích cải thiện (giảm 0,6 giây), không phải thành tích kém đi. Nếu dữ liệu có tăng có giảm, mô tả từng giai đoạn; không gọi toàn bộ dãy tăng liên tục chỉ vì điểm cuối cao hơn điểm đầu. Với đồ thị dự báo, phân biệt mốc đã quan sát với mốc ước tính; giao nhau của hai đường dự báo chỉ cho biết thời điểm xấp xỉ theo mô hình, không phải một sự kiện chắc chắn.
+
 <div data-thcs-cd-application="STA21MICRO_021">Vận dụng chưa tải.</div>
 
 ### 2.4. Cột kép và hình quạt tròn
@@ -147,7 +162,13 @@ Nếu một nhóm chiếm `p%` thì góc ở tâm của hình quạt tương ứ
 
 > Chỉ dùng biểu đồ quạt tròn khi các phần thuộc cùng một tổng thể. Tổng các tỉ lệ phải bằng `100%` (sai khác rất nhỏ có thể xuất hiện do làm tròn).
 
-**Ví dụ.** 300 học sinh, 40% chọn bóng đá: 120 học sinh, góc 144°. Đọc đúng chú giải khi so sánh cột kép.
+**Ví dụ.** 300 học sinh, 40% chọn bóng đá: 120 học sinh, góc 144°. Hai hình quạt cùng kích thước biểu diễn cùng tỉ lệ; nửa hình tròn là 50%, một phần tư là 25%.
+
+**Hoàn thiện hình quạt cho sẵn.** Khảo sát 80 bạn, mỗi bạn chọn một hoạt động: 28 vẽ, 20 đọc, 24 thể thao, 8 khác. Tổng 80; tỉ lệ lần lượt 35%, 25%, 30%, 10%. Nếu hình tròn chia sẵn 20 phần bằng nhau thì mỗi phần là 5%; tô 7, 5, 6, 2 phần và ghi chú giải. Nếu đã cho bốn quạt kích thước khác nhau, ghép tỉ lệ lớn nhất vào quạt lớn nhất rồi đối chiếu các quạt còn lại; nếu có hai quạt bằng nhau, chỉ phân biệt được nhãn bằng thông tin bổ sung. Không làm tròn số phần tô tùy ý nếu tỉ lệ không khớp khung chia.
+
+**Ví dụ – So sánh hai tổng khác nhau.** Lớp A có 30 bạn, 60% thích một hoạt động; lớp B có 40 bạn, 50% thích hoạt động đó. A có 18 bạn, B có 20 bạn. A có tỉ lệ cao hơn 10 điểm phần trăm nhưng B có nhiều hơn 2 bạn. Nếu hai nhóm không chồng lấp, tỉ lệ chung là 38/70, xấp xỉ 54,3%, không phải trung bình cộng 55%.
+
+**Ứng dụng để dự đoán.** Một mẫu đại diện giả định cho thấy 30% học sinh chọn đọc sách. Với 250 học sinh thuộc nhóm tương tự, ước lượng khoảng 250 × 30% = 75 học sinh chọn đọc sách. Nếu chỉ hỏi câu lạc bộ đọc sách hoặc chuyển sang nhóm đối tượng khác, dự đoán có thể không phù hợp. Dùng từ “khoảng”, không khẳng định đúng 75 người. Nếu các phần trăm đã làm tròn, số lượng tính từ chúng cũng chỉ gần đúng.
 
 <div data-thcs-cd-application="STA21MICRO_005">Vận dụng chưa tải.</div>
 
@@ -177,6 +198,10 @@ Nếu một nhóm chiếm `p%` thì góc ở tâm của hình quạt tương ứ
 > **QUY TẮC — Giới hạn của kết luận**
 >
 > Đọc đúng đơn vị, trục và chú giải; so sánh chênh lệch, tỉ lệ nếu quy mô khác nhau. Số tivi bán ra tăng không chứng minh khách hài lòng hơn. Bảng số liệu không tự chứng minh quan hệ nguyên nhân.
+
+**Ví dụ – Kết hợp hai biểu đồ.** Một cửa hàng giả định có tổng doanh thu năm 1, 2, 3 lần lượt 120, 150, 200 triệu đồng (biểu đồ đoạn thẳng). Biểu đồ quạt tròn năm 3 cho cơ cấu: sách 45%, đồ dùng 35%, khác 20%. Lấy tổng đúng năm 3, doanh thu từng nhóm là 90, 70, 40 triệu đồng; kiểm tổng 200. Tổng doanh thu năm 3 tăng 50 triệu so với năm 2. Không suy doanh thu sách năm 2 từ tỉ lệ 45% của năm 3 nếu chưa biết cơ cấu năm 2. Đây là dạng đọc kết hợp tổng theo thời gian với tỉ lệ thành phần tại cùng mốc.
+
+Khi dùng xu hướng để đề xuất hành động (chẳng hạn nhập thêm mặt hàng có số bán tăng), nêu rõ đề xuất dựa trên số liệu đã ghi nhận; cần xét thêm yếu tố khác trước khi quyết định. Không biến đề xuất thành dự báo chắc chắn.
 
 <div data-thcs-cd-application="STA21MICRO_014">Vận dụng chưa tải.</div>
 
@@ -301,7 +326,7 @@ Biểu đồ cột ghép nhóm cùng độ rộng thể hiện tần số bằng
 
 ## Các dạng bài cần nắm vững { #5-cac-dang-bai-can-nam-vung }
 
-Ở lớp 6, ưu tiên thu thập và kiểm tính hợp lí của dữ liệu, lập bảng, đọc/vẽ biểu đồ tranh, cột và cột kép; dùng tổng, chênh lệch và tỉ số để nhận xét. Các biểu đồ đoạn thẳng, quạt tròn và tần số ghép nhóm được học theo chặng lớp sau.
+Ở lớp 6, ưu tiên thu thập và kiểm tính hợp lí của dữ liệu, lập bảng, đọc/vẽ biểu đồ tranh, cột và cột kép; dùng tổng, chênh lệch và tỉ số để nhận xét. Ở lớp 7, bổ sung tính đại diện, đọc/vẽ biểu đồ đoạn thẳng và hoàn thiện biểu đồ hình quạt tròn cho sẵn; so sánh đúng tổng, ước lượng có điều kiện và đọc kết hợp nhiều biểu đồ. Tần số ghép nhóm được học ở lớp 9.
 
 **Infographic – Biểu đồ, chất lượng dữ liệu và lỗi sai**
 
