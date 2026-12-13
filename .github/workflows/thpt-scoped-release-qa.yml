@@ -79,428 +79,104 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Build exact product and exercise pilot in isolation
+      - name: Build exact product and verify coverage delta
         env:
-          PRODUCT_SHA: dd6b7f1b2ee9ad21aea134359044ccfb0bed3680
+          PRODUCT_SHA: 076ec7e12756baa2a8d344af7607c638a27426a7
+          COVERAGE_BASE: f1e2b5f64cbf54ce0f9f6abfc46e9aad67410de5
         run: |
           set -euo pipefail
           test "$GITHUB_EVENT_NAME" = push
           test "$(git diff --name-only HEAD^ HEAD)" = ".github/workflows/thpt-scoped-release-qa.yml"
           git checkout --detach "$PRODUCT_SHA"
           test "$(git rev-parse HEAD)" = "$PRODUCT_SHA"
-          test "$(git diff --name-only 5e7d1220e1951d7d00102bd857e0e1173e06bf4d HEAD)" = "$(printf '%s\n' docs/assets/diagrams/practice/17/GEO17V1_001.svg docs/assets/diagrams/practice/17/GEO17V1_002.svg docs/assets/diagrams/practice/17/GEO17V1_004.svg docs/assets/diagrams/practice/17/GEO17V1_014.svg docs/assets/diagrams/practice/17/GEO17V1_029.svg docs/assets/diagrams/practice/17/GEO17V1_030.svg docs/assets/diagrams/practice/17/GEO17V1_032.svg docs/assets/diagrams/practice/17/GEO17V1_042.svg docs/assets/diagrams/practice/17/GEO17V1_057.svg docs/assets/diagrams/practice/17/GEO17V1_058.svg docs/assets/diagrams/practice/17/GEO17V1_060.svg docs/assets/diagrams/practice/17/GEO17V1_070.svg docs/assets/diagrams/practice/17/GEO17V1_085.svg docs/assets/diagrams/practice/17/GEO17V1_086.svg docs/assets/diagrams/practice/17/GEO17V1_088.svg docs/assets/diagrams/practice/17/GEO17V1_098.svg docs/assets/diagrams/practice/17/GEO17V1_113.svg docs/assets/diagrams/practice/17/GEO17V1_114.svg docs/assets/diagrams/practice/17/GEO17V1_116.svg docs/assets/diagrams/practice/19/GEO19V1_010.svg docs/assets/diagrams/practice/20/GEO20V1_009.svg docs/assets/diagrams/practice/20/GEO20V1_048.svg docs/assets/diagrams/practice/20/GEO20V1_087.svg docs/assets/infographics/01/01-overview-r2.svg docs/assets/infographics/02/02-04-truc-so-gia-tri-tuyet-do.svg docs/assets/infographics/03/03-04-ti-le-thuan-nghich.svg docs/assets/infographics/05/05-05-mo-hinh-dien-tich-binh-phuong-r2.svg docs/assets/infographics/06/06-02-so-do-chon-phuong-phap.svg docs/assets/infographics/07/07-02-dieu-kien-rut-gon.svg docs/assets/infographics/08/08-05-truc-so-bat-phuong-trinh.svg docs/assets/infographics/08/08-06-giao-tap-nghiem.svg docs/assets/infographics/09/09-02-the-va-cong-dai-so.svg docs/assets/infographics/09/09-04-y-nghia-hinh-hoc-he.svg docs/assets/infographics/10/10-03-ham-bac-nhat-duong-thang.svg docs/assets/infographics/10/10-06-he-so-a-b.svg docs/assets/infographics/10/10-08-parabol-y-ax2.svg docs/assets/infographics/11/11-02-can-bac-hai-dieu-kien.svg docs/assets/infographics/12/12-05-delta-va-giao-ox.svg docs/assets/infographics/19/19-03-tiep-tuyen.svg docs/assets/infographics/19/19-04-he-thuc-do-dai-loi-sai.svg docs/assets/infographics/20/20-02-chon-chien-luoc.svg docs/assets/infographics/21/21-02-tan-so-tan-suat.svg docs/assets/infographics/22/22-02-trung-binh-trung-vi-mot.svg docs/assets/infographics/23/23-02-khong-gian-mau-bien-co.svg docs/assets/infographics/24/24-02-chuyen-dong-nang-suat-phan-tram.svg docs/assets/infographics/24/24-03-chon-mo-hinh.svg docs/assets/infographics/25/25-02-giai-doan-ma-tran-uu-tien.svg docs/assets/infographics/25/25-03-luyen-de-so-loi.svg docs/assets/infographics/25/25-04-phong-thi-theo-doi-tien-bo.svg docs/assets/modeling/24/24-quang-duong-van-toc-thoi-gian.svg docs/assets/probability/23/23-khong-gian-mau-xuc-xac.svg docs/assets/probability/23/23-so-do-cay.svg docs/assets/probability/23/23-xac-suat-thuc-nghiem-on-dinh.svg docs/assets/review/25/25-ban-do-tong-hop.svg)"
-          git diff --quiet 5e7d1220e1951d7d00102bd857e0e1173e06bf4d HEAD -- docs/assets/data/ docs/assets/javascripts/ docs/kien-thuc/ prototypes/
-          for asset in docs/assets/diagrams/practice/17/GEO17V1_001.svg docs/assets/diagrams/practice/17/GEO17V1_002.svg docs/assets/diagrams/practice/17/GEO17V1_004.svg docs/assets/diagrams/practice/17/GEO17V1_014.svg docs/assets/diagrams/practice/17/GEO17V1_029.svg docs/assets/diagrams/practice/17/GEO17V1_030.svg docs/assets/diagrams/practice/17/GEO17V1_032.svg docs/assets/diagrams/practice/17/GEO17V1_042.svg docs/assets/diagrams/practice/17/GEO17V1_057.svg docs/assets/diagrams/practice/17/GEO17V1_058.svg docs/assets/diagrams/practice/17/GEO17V1_060.svg docs/assets/diagrams/practice/17/GEO17V1_070.svg docs/assets/diagrams/practice/17/GEO17V1_085.svg docs/assets/diagrams/practice/17/GEO17V1_086.svg docs/assets/diagrams/practice/17/GEO17V1_088.svg docs/assets/diagrams/practice/17/GEO17V1_098.svg docs/assets/diagrams/practice/17/GEO17V1_113.svg docs/assets/diagrams/practice/17/GEO17V1_114.svg docs/assets/diagrams/practice/17/GEO17V1_116.svg docs/assets/diagrams/practice/19/GEO19V1_010.svg docs/assets/diagrams/practice/20/GEO20V1_009.svg docs/assets/diagrams/practice/20/GEO20V1_048.svg docs/assets/diagrams/practice/20/GEO20V1_087.svg docs/assets/infographics/01/01-overview-r2.svg docs/assets/infographics/02/02-04-truc-so-gia-tri-tuyet-do.svg docs/assets/infographics/03/03-04-ti-le-thuan-nghich.svg docs/assets/infographics/05/05-05-mo-hinh-dien-tich-binh-phuong-r2.svg docs/assets/infographics/06/06-02-so-do-chon-phuong-phap.svg docs/assets/infographics/07/07-02-dieu-kien-rut-gon.svg docs/assets/infographics/08/08-05-truc-so-bat-phuong-trinh.svg docs/assets/infographics/08/08-06-giao-tap-nghiem.svg docs/assets/infographics/09/09-02-the-va-cong-dai-so.svg docs/assets/infographics/09/09-04-y-nghia-hinh-hoc-he.svg docs/assets/infographics/10/10-03-ham-bac-nhat-duong-thang.svg docs/assets/infographics/10/10-06-he-so-a-b.svg docs/assets/infographics/10/10-08-parabol-y-ax2.svg docs/assets/infographics/11/11-02-can-bac-hai-dieu-kien.svg docs/assets/infographics/12/12-05-delta-va-giao-ox.svg docs/assets/infographics/19/19-03-tiep-tuyen.svg docs/assets/infographics/19/19-04-he-thuc-do-dai-loi-sai.svg docs/assets/infographics/20/20-02-chon-chien-luoc.svg docs/assets/infographics/21/21-02-tan-so-tan-suat.svg docs/assets/infographics/22/22-02-trung-binh-trung-vi-mot.svg docs/assets/infographics/23/23-02-khong-gian-mau-bien-co.svg docs/assets/infographics/24/24-02-chuyen-dong-nang-suat-phan-tram.svg docs/assets/infographics/24/24-03-chon-mo-hinh.svg docs/assets/infographics/25/25-02-giai-doan-ma-tran-uu-tien.svg docs/assets/infographics/25/25-03-luyen-de-so-loi.svg docs/assets/infographics/25/25-04-phong-thi-theo-doi-tien-bo.svg docs/assets/modeling/24/24-quang-duong-van-toc-thoi-gian.svg docs/assets/probability/23/23-khong-gian-mau-xuc-xac.svg docs/assets/probability/23/23-so-do-cay.svg docs/assets/probability/23/23-xac-suat-thuc-nghiem-on-dinh.svg docs/assets/review/25/25-ban-do-tong-hop.svg; do
-            if git grep -l -F "$(basename "$asset")" -- prototypes/thcs docs/hoc-theo-lop; then
-              echo "Protected SGK consumer found for $asset"; exit 1
-            fi
-          done
-          git diff --quiet 80395df937d0c70214078253ebac66c04f5c9fd8 HEAD -- docs/assets/data/assessment/ docs/kien-thuc/ docs/assets/javascripts/assessment-engine-v1.js docs/assets/javascripts/floating-ai-tutor-v1.js ':!docs/kien-thuc/01-ban-do-chuong-trinh/index.md' ':!docs/kien-thuc/19-duong-tron/index.md'
+          git diff --quiet "$COVERAGE_BASE" HEAD -- prototypes/ docs/assets/data/assessment/ docs/assets/javascripts/ .github/workflows/
           export BASE_SHA="$(git rev-parse origin/main)" HEAD_SHA="$PRODUCT_SHA"
           node scripts/qa-current-product.cjs self-test
           node - <<'NODE'
-          const assert=require("node:assert/strict"),cp=require("node:child_process"),{classify}=require("./scripts/qa-current-product.cjs");
-          const fields=cp.execFileSync("git",["diff","--no-renames","--name-status","-z",process.env.BASE_SHA,process.env.HEAD_SHA],{encoding:"utf8"}).split("\0");fields.pop();assert.equal(fields.length%2,0);
-          const rows=[];for(let i=0;i<fields.length;i+=2)rows.push([fields[i],fields[i+1]]);
-          const allowed=new Set(["docs/kien-thuc/21-thong-ke/index.md","docs/kien-thuc/22-dai-luong-dac-trung/index.md","docs/kien-thuc/23-xac-suat/index.md","docs/kien-thuc/24-bai-toan-thuc-te/index.md","docs/kien-thuc/25-tong-hop-on-thi-10/index.md","docs/kien-thuc/17-thales-dong-dang/index.md","docs/kien-thuc/18-he-thuc-luong/index.md","docs/kien-thuc/20-hinh-hoc-tong-hop/index.md","docs/kien-thuc/13-goc-va-duong-thang/index.md","docs/kien-thuc/14-tam-giac/index.md","docs/kien-thuc/15-duong-dong-quy/index.md","docs/kien-thuc/16-tu-giac/index.md","docs/kien-thuc/11-can-thuc/index.md","docs/kien-thuc/12-phuong-trinh-bac-hai-viete/index.md","docs/kien-thuc/07-phan-thuc-dai-so/index.md","docs/kien-thuc/08-phuong-trinh-bat-phuong-trinh/index.md","docs/kien-thuc/09-he-phuong-trinh/index.md","docs/kien-thuc/05-7-hang-dang-thuc/index.md","docs/kien-thuc/06-phan-tich-da-thuc/index.md","docs/kien-thuc/04-bieu-thuc-dai-so/index.md","hooks/entrance10_links_r20.py","docs/kien-thuc/03-ti-le-ti-le-thuc/index.md","docs/kien-thuc/01-ban-do-chuong-trinh/index.md","docs/kien-thuc/02-so-va-phep-tinh/index.md","docs/assets/stylesheets/site-design-system.css","scripts/assemble-thpt-site.cjs","docs/assets/javascripts/assessment-engine-v1.js","docs/assets/stylesheets/thpt-r3-catalog-v1.css","docs/assets/data/practice/10-ham-so-do-thi-v1-05.json","docs/assets/data/practice/19-duong-tron-v1-06.json","docs/assets/data/practice/10-ham-so-do-thi-v1.manifest.json","docs/assets/data/practice/19-duong-tron-v1.manifest.json","docs/assets/javascripts/practice-engine-v2.js","docs/assets/javascripts/thpt-r3-catalog-v1.js","docs/assets/javascripts/anchor-topic-related-v1.js","docs/assets/javascripts/knowledge-ui-v1.js","docs/assets/javascripts/thpt-topic01-release-tabs-v1.js","docs/assets/javascripts/topic-workspace-v1.js","hooks/topic_markdown_fixes.py","docs/kien-thuc/10-ham-so-do-thi/index.md","docs/kien-thuc/19-duong-tron/index.md"]);
-          allowed.add("docs/assets/javascripts/practice-role-consolidation-pilot-v2.js");
-          allowed.add("docs/assets/data/practice/05-7-hang-dang-thuc-v1.manifest.json");allowed.add("docs/assets/data/practice/06-phan-tich-da-thuc-v1.manifest.json");
-          allowed.add("docs/assets/data/practice/07-phan-thuc-dai-so-v1.manifest.json");allowed.add("docs/assets/data/practice/08-phuong-trinh-bat-phuong-trinh-v1.manifest.json");
-          allowed.add("docs/assets/data/practice/09-he-phuong-trinh-v1.manifest.json");allowed.add("docs/assets/data/practice/11-can-thuc-v1.manifest.json");allowed.add("docs/assets/data/practice/12-phuong-trinh-bac-hai-viete-v1-04.json");allowed.add("docs/assets/data/practice/12-phuong-trinh-bac-hai-viete-v1.manifest.json");allowed.add("docs/assets/data/practice/13-goc-va-duong-thang-v1-05.json");allowed.add("docs/assets/data/practice/13-goc-va-duong-thang-v1.manifest.json");allowed.add("docs/assets/data/practice/14-tam-giac-v1-05.json");allowed.add("docs/assets/data/practice/14-tam-giac-v1.manifest.json");allowed.add("docs/assets/data/practice/15-duong-dong-quy-v1-02.json");allowed.add("docs/assets/data/practice/15-duong-dong-quy-v1.manifest.json");
-          allowed.add("docs/assets/data/practice/16-tu-giac-v1-04.json");allowed.add("docs/assets/data/practice/16-tu-giac-v1.manifest.json");allowed.add("docs/assets/data/practice/17-thales-dong-dang-v1-05.json");allowed.add("docs/assets/data/practice/17-thales-dong-dang-v1.manifest.json");allowed.add("docs/assets/data/practice/18-he-thuc-luong-v1-01.json");allowed.add("docs/assets/data/practice/18-he-thuc-luong-v1-02.json");allowed.add("docs/assets/data/practice/18-he-thuc-luong-v1-03.json");allowed.add("docs/assets/data/practice/18-he-thuc-luong-v1-04.json");allowed.add("docs/assets/data/practice/18-he-thuc-luong-v1.manifest.json");
-          allowed.add("docs/assets/data/practice/20-hinh-hoc-tong-hop-v1-01.json");allowed.add("docs/assets/data/practice/20-hinh-hoc-tong-hop-v1-02.json");allowed.add("docs/assets/data/practice/20-hinh-hoc-tong-hop-v1-03.json");allowed.add("docs/assets/data/practice/20-hinh-hoc-tong-hop-v1-04.json");allowed.add("docs/assets/data/practice/02-so-va-phep-tinh-v4.manifest.json");allowed.add("docs/assets/data/practice/03-ti-le-ti-le-thuc-v4.manifest.json");allowed.add("docs/assets/data/practice/04-bieu-thuc-dai-so-v6.manifest.json");allowed.add("docs/assets/data/practice/20-hinh-hoc-tong-hop-v1.manifest.json");allowed.add("docs/assets/data/practice/21-thong-ke-v2.manifest.json");allowed.add("docs/assets/data/practice/23-xac-suat-v1-02.json");allowed.add("docs/assets/data/practice/23-xac-suat-v1-03.json");allowed.add("docs/assets/data/practice/23-xac-suat-v1-04.json");allowed.add("docs/assets/data/practice/23-xac-suat-v1.manifest.json");
-          assert.equal(cp.execFileSync("git",["rev-parse","HEAD:docs/assets/data/practice/20-hinh-hoc-tong-hop-v1-05.json"],{encoding:"utf8"}).trim(),"5b124db0c1f4d6a4c7ff6e08b9f1a6cbf0ba2a5d");
-          allowed.add("docs/assets/data/practice/22-dai-luong-dac-trung-v1.manifest.json");allowed.add("docs/assets/data/practice/24-bai-toan-thuc-te-v1.manifest.json");allowed.add("docs/assets/data/practice/25-tong-hop-on-thi-10-v1.manifest.json");allowed.add("docs/assets/data/practice/24-bai-toan-thuc-te-v1-01.json");allowed.add("docs/assets/data/practice/24-bai-toan-thuc-te-v1-02.json");allowed.add("docs/assets/data/practice/24-bai-toan-thuc-te-v1-03.json");allowed.add("docs/assets/data/practice/24-bai-toan-thuc-te-v1-04.json");allowed.add("docs/assets/data/practice/25-tong-hop-on-thi-10-v1-02.json");allowed.add("docs/assets/data/practice/25-tong-hop-on-thi-10-v1-03.json");
-          allowed.add("docs/assets/javascripts/anchor-library-v1.js");
-          allowed.add("docs/assets/javascripts/written-self-check-v1.js");
-          allowed.add("docs/assets/diagrams/practice/17/GEO17V1_001.svg");
-          allowed.add("docs/assets/diagrams/practice/17/GEO17V1_002.svg");
-          allowed.add("docs/assets/diagrams/practice/17/GEO17V1_004.svg");
-          allowed.add("docs/assets/diagrams/practice/17/GEO17V1_014.svg");
-          allowed.add("docs/assets/diagrams/practice/17/GEO17V1_029.svg");
-          allowed.add("docs/assets/diagrams/practice/17/GEO17V1_030.svg");
-          allowed.add("docs/assets/diagrams/practice/17/GEO17V1_032.svg");
-          allowed.add("docs/assets/diagrams/practice/17/GEO17V1_042.svg");
-          allowed.add("docs/assets/diagrams/practice/17/GEO17V1_057.svg");
-          allowed.add("docs/assets/diagrams/practice/17/GEO17V1_058.svg");
-          allowed.add("docs/assets/diagrams/practice/17/GEO17V1_060.svg");
-          allowed.add("docs/assets/diagrams/practice/17/GEO17V1_070.svg");
-          allowed.add("docs/assets/diagrams/practice/17/GEO17V1_085.svg");
-          allowed.add("docs/assets/diagrams/practice/17/GEO17V1_086.svg");
-          allowed.add("docs/assets/diagrams/practice/17/GEO17V1_088.svg");
-          allowed.add("docs/assets/diagrams/practice/17/GEO17V1_098.svg");
-          allowed.add("docs/assets/diagrams/practice/17/GEO17V1_113.svg");
-          allowed.add("docs/assets/diagrams/practice/17/GEO17V1_114.svg");
-          allowed.add("docs/assets/diagrams/practice/17/GEO17V1_116.svg");
-          allowed.add("docs/assets/diagrams/practice/19/GEO19V1_010.svg");
-          allowed.add("docs/assets/diagrams/practice/20/GEO20V1_009.svg");
-          allowed.add("docs/assets/diagrams/practice/20/GEO20V1_048.svg");
-          allowed.add("docs/assets/diagrams/practice/20/GEO20V1_087.svg");
-          allowed.add("docs/assets/infographics/01/01-overview-r2.svg");
-          allowed.add("docs/assets/infographics/02/02-04-truc-so-gia-tri-tuyet-do.svg");
-          allowed.add("docs/assets/infographics/03/03-04-ti-le-thuan-nghich.svg");
-          allowed.add("docs/assets/infographics/05/05-05-mo-hinh-dien-tich-binh-phuong-r2.svg");
-          allowed.add("docs/assets/infographics/06/06-02-so-do-chon-phuong-phap.svg");
-          allowed.add("docs/assets/infographics/07/07-02-dieu-kien-rut-gon.svg");
-          allowed.add("docs/assets/infographics/08/08-05-truc-so-bat-phuong-trinh.svg");
-          allowed.add("docs/assets/infographics/08/08-06-giao-tap-nghiem.svg");
-          allowed.add("docs/assets/infographics/09/09-02-the-va-cong-dai-so.svg");
-          allowed.add("docs/assets/infographics/09/09-04-y-nghia-hinh-hoc-he.svg");
-          allowed.add("docs/assets/infographics/10/10-03-ham-bac-nhat-duong-thang.svg");
-          allowed.add("docs/assets/infographics/10/10-06-he-so-a-b.svg");
-          allowed.add("docs/assets/infographics/10/10-08-parabol-y-ax2.svg");
-          allowed.add("docs/assets/infographics/11/11-02-can-bac-hai-dieu-kien.svg");
-          allowed.add("docs/assets/infographics/12/12-05-delta-va-giao-ox.svg");
-          allowed.add("docs/assets/infographics/19/19-03-tiep-tuyen.svg");
-          allowed.add("docs/assets/infographics/19/19-04-he-thuc-do-dai-loi-sai.svg");
-          allowed.add("docs/assets/infographics/20/20-02-chon-chien-luoc.svg");
-          allowed.add("docs/assets/infographics/21/21-02-tan-so-tan-suat.svg");
-          allowed.add("docs/assets/infographics/22/22-02-trung-binh-trung-vi-mot.svg");
-          allowed.add("docs/assets/infographics/23/23-02-khong-gian-mau-bien-co.svg");
-          allowed.add("docs/assets/infographics/24/24-02-chuyen-dong-nang-suat-phan-tram.svg");
-          allowed.add("docs/assets/infographics/24/24-03-chon-mo-hinh.svg");
-          allowed.add("docs/assets/infographics/25/25-02-giai-doan-ma-tran-uu-tien.svg");
-          allowed.add("docs/assets/infographics/25/25-03-luyen-de-so-loi.svg");
-          allowed.add("docs/assets/infographics/25/25-04-phong-thi-theo-doi-tien-bo.svg");
-          allowed.add("docs/assets/modeling/24/24-quang-duong-van-toc-thoi-gian.svg");
-          allowed.add("docs/assets/probability/23/23-khong-gian-mau-xuc-xac.svg");
-          allowed.add("docs/assets/probability/23/23-so-do-cay.svg");
-          allowed.add("docs/assets/probability/23/23-xac-suat-thuc-nghiem-on-dinh.svg");
-          allowed.add("docs/assets/review/25/25-ban-do-tong-hop.svg");
-          allowed.add("docs/assets/diagrams/practice/15/CTR15V1_017.svg");
-          allowed.add("docs/assets/diagrams/practice/18/GEO18V1_007.svg");
-          allowed.add("docs/assets/diagrams/practice/18/GEO18V1_008.svg");
-          allowed.add("docs/assets/diagrams/practice/18/GEO18V1_037.svg");
-          allowed.add("docs/assets/diagrams/practice/18/GEO18V1_053.svg");
-          allowed.add("docs/assets/diagrams/practice/18/GEO18V1_067.svg");
-          allowed.add("docs/assets/diagrams/practice/18/GEO18V1_097.svg");
-          allowed.add("docs/assets/diagrams/practice/18/GEO18V1_098.svg");
-          allowed.add("docs/assets/statistics/21/21-bieu-do-cot-kep.svg");
-          allowed.add("docs/assets/statistics/21/21-bieu-do-doan-thang-xu-huong.svg");
-          allowed.add("docs/assets/statistics/21/21-bieu-do-quat-tron.svg");
-          allowed.add("docs/assets/diagrams/practice/17/GEO17V1_006.svg");
-          allowed.add("docs/assets/diagrams/practice/17/GEO17V1_048.svg");
-          allowed.add("docs/assets/diagrams/practice/17/GEO17V1_090.svg");
-          allowed.add("docs/assets/geometry/13/13-goc-so-le-trong-v1.svg");
-          allowed.add("docs/assets/geometry/13/13-hai-duong-song-song-duong-cat-v1.svg");
-          allowed.add("docs/assets/geometry/14/14-pythagore-v1.svg");
-          allowed.add("docs/assets/geometry/14/14-tam-giac-can-v1.svg");
-          allowed.add("docs/assets/geometry/15/15-tam-ngoai-tiep-v1.svg");
-          allowed.add("docs/assets/geometry/15/15-tam-noi-tiep-v1.svg");
-          allowed.add("docs/assets/geometry/15/15-trong-tam-v1.svg");
-          allowed.add("docs/assets/geometry/15/15-truc-tam-v1.svg");
-          allowed.add("docs/assets/geometry/16/16-hinh-binh-hanh-v1.svg");
-          allowed.add("docs/assets/geometry/16/16-hinh-chu-nhat-v1.svg");
-          allowed.add("docs/assets/geometry/16/16-hinh-thang-v1.svg");
-          allowed.add("docs/assets/geometry/16/16-hinh-thoi-v1.svg");
-          allowed.add("docs/assets/geometry/16/16-hinh-vuong-v1.svg");
-          allowed.add("docs/assets/geometry/17/17-duong-trung-binh-v1.svg");
-          allowed.add("docs/assets/geometry/17/17-tam-giac-dong-dang-v1.svg");
-          allowed.add("docs/assets/geometry/17/17-thales-v1.svg");
-          allowed.add("docs/assets/geometry/18/18-duong-cao-canh-huyen-v1.svg");
-          allowed.add("docs/assets/geometry/18/18-goc-nang-goc-ha-v1.svg");
-          allowed.add("docs/assets/geometry/18/18-he-thuc-duong-cao-pq-v1.svg");
-          allowed.add("docs/assets/geometry/18/18-tam-giac-vuong-doi-ke-huyen-v1.svg");
-          allowed.add("docs/assets/geometry/19/19-goc-noi-tiep-goc-o-tam-v1.svg");
-          allowed.add("docs/assets/geometry/19/19-hai-day-cat-nhau-v1.svg");
-          allowed.add("docs/assets/geometry/19/19-tiep-tuyen-cat-tuyen-v1.svg");
-          allowed.add("docs/assets/geometry/19/19-tiep-tuyen-v1.svg");
-          allowed.add("docs/assets/geometry/20/20-dong-dang-tam-giac-vuong-v1.svg");
-          allowed.add("docs/assets/geometry/20/20-tam-giac-dong-dang-v1.svg");
-          allowed.add("docs/assets/geometry/20/20-tu-giac-noi-tiep-v1.svg");
-          allowed.add("docs/assets/infographics/10/10-07-giao-diem-hai-duong-thang.svg");
-          allowed.add("docs/assets/infographics/10/10-09-duong-thang-parabol.svg");
-          allowed.add("docs/assets/statistics/21/21-du-lieu-ghep-nhom.svg");
-          allowed.add("docs/assets/geometry/13/13-goc-doi-dinh-v1.svg");
-          allowed.add("docs/assets/infographics/10/10-05-mat-phang-toa-do-diem.svg");
-          allowed.add("docs/assets/statistics/21/21-bieu-do-cot-cau-truc.svg");
-          assert.equal(rows.length,allowed.size);for(const [s,p] of rows)assert(s===(/\/practice\/(10-ham-so-do-thi-v1-05|19-duong-tron-v1-06)\.json$/.test(p)?"A":"M")&&allowed.delete(p),p);
-          const plan=classify(rows);assert(plan.scope.startsWith("HOLD")&&plan.deploy===false);
-          console.log("NO RELEASE AUTHORIZATION: pilot only",plan,process.env.HEAD_SHA);
+          const assert=require("node:assert/strict"),fs=require("node:fs"),cp=require("node:child_process"),{classify}=require("./scripts/qa-current-product.cjs");
+          const diff=(base)=>cp.execFileSync("git",["diff","--no-renames","--name-status",base,"HEAD"],{encoding:"utf8"}).trim().split("\n").map(s=>s.split("\t"));
+          const slugs={"04-bieu-thuc-dai-so":"v6","10-ham-so-do-thi":"v1","11-can-thuc":"v1","12-phuong-trinh-bac-hai-viete":"v1","21-thong-ke":"v2","24-bai-toan-thuc-te":"v1"};
+          const root="docs/assets/data/practice/",allowed=new Map([["hooks/entrance10_links_r20.py","M"],["scripts/test-math-knowledge-entrance10-r20.js","M"],["scripts/test-math-knowledge-entrance10-r20-browser.py","M"]]);
+          const read=p=>JSON.parse(fs.readFileSync(p,"utf8")),prev=p=>JSON.parse(cp.execFileSync("git",["show",process.env.COVERAGE_BASE+":"+p],{encoding:"utf8"}));
+          const seen=new Set(),groups=[];
+          for(const [slug,v] of Object.entries(slugs)){
+            const mf=root+slug+"-"+v+".manifest.json",nf=slug+"-coverage-1217-v1.json",cf=root+nf,kf="docs/kien-thuc/"+slug+"/index.md";
+            allowed.set(mf,"M");allowed.set(cf,"A");allowed.set(kf,"M");
+            const old=prev(mf),m=read(mf),q=read(cf).questions;
+            assert.deepEqual(m.sources,[...old.sources,nf]);assert.equal(m.question_count,old.question_count+q.length);
+            for(const f of old.sources)assert.equal(cp.execFileSync("git",["diff",process.env.COVERAGE_BASE,"HEAD","--",root+f],{encoding:"utf8"}),"",f);
+            for(const [k,v] of Object.entries(old.practice_levels))assert.deepEqual(m.practice_levels[k].slice(0,v.length),v);
+            for(const [k,v] of Object.entries(old.skill_labels))assert.equal(m.skill_labels[k],v);
+            for(const g of old.skill_groups){const ng=m.skill_groups.find(x=>x.id===g.id);assert.deepEqual(ng.skills.slice(0,g.skills.length),g.skills);}
+            const all=m.sources.flatMap(f=>read(root+f).questions),levels=Object.values(m.practice_levels).flat();
+            assert.equal(all.length,m.question_count);assert.equal(new Set(all.map(x=>x.id)).size,all.length);
+            assert.equal(levels.length,all.length);assert.equal(new Set(levels).size,all.length);assert.deepEqual(new Set(levels),new Set(all.map(x=>x.id)));
+            for(const item of q){
+              assert(!seen.has(item.id));seen.add(item.id);assert.equal(item.authoring_review.status,"AUTHOR_SELF_VERIFIED");assert.equal(item.auto_readiness_credit,false);assert(["Core-Support","Entrance10"].includes(item.tags.layer));
+              assert.equal(item.options.length,4);assert.equal(new Set(item.options).size,4);assert(Number.isInteger(item.answer)&&item.answer>=0&&item.answer<4&&item.explanation);
+              assert(!m.practice_levels.core?.includes(item.id));assert(!m.practice_levels.basic?.includes(item.id));
+              const [p,anchor]=item.authoring_review.source_ref.split("#");assert.equal(p,kf);assert(fs.readFileSync(p,"utf8").includes("#"+anchor),item.id+" source");
+              const skill=item.tags.skill[0];assert(m.skill_labels[skill]);assert(m.skill_groups.some(g=>g.skills.includes(skill)));
+              assert(all.filter(x=>x.tags.skill.includes(skill)).every(x=>q.some(y=>y.id===x.id)),"focus not exact "+skill);
+              let g=groups.find(x=>x.slug===slug&&x.skill===skill);if(!g){g={slug,skill,items:[]};groups.push(g);}g.items.push({id:item.id,answer:item.answer});
+            }
+          }
+          const rows=diff(process.env.COVERAGE_BASE);assert.equal(rows.length,allowed.size);for(const [status,p] of rows){assert.equal(status,allowed.get(p),p);allowed.delete(p);}
+          assert.equal(seen.size,16);assert.equal(allowed.size,0);
+          const plan=classify(diff(process.env.BASE_SHA));assert(plan.scope.startsWith("HOLD")&&plan.deploy===false);console.log("NO RELEASE AUTHORIZATION: isolated preview only",plan);
+          fs.writeFileSync(process.env.RUNNER_TEMP+"/coverage-groups.json",JSON.stringify(groups));console.log("COVERAGE SOURCE PASS",seen.size,groups.length,"prior source chunks and levels preserved");
           NODE
           python -m pip install mkdocs-material playwright==1.56.0
           export SLM_THCS_CD_GOLDEN_PILOT=1
           python - <<'PY'
-          import importlib.util, pathlib, re, subprocess, types, json
-          spec=importlib.util.spec_from_file_location("topic_hook","hooks/topic_markdown_fixes.py")
-          mod=importlib.util.module_from_spec(spec);spec.loader.exec_module(mod)
-          slugs=sorted(p.parent.name for p in pathlib.Path("docs/kien-thuc").glob("*/index.md") if re.fullmatch(r"\d{2}-.+",p.parent.name))
-          assert len(slugs)==25
-          for slug in slugs:
-              for part in ("index","bai-tap","tu-kiem-tra"):
-                  src="kien-thuc/"+slug+"/"+part+".md";p=pathlib.Path("docs")/src
-                  data=p.read_bytes();expected_source=subprocess.check_output(["git","show","53d56d6aeb008aaa9487b201dbefe8c84b604f28:"+p.as_posix()])
-                  if src=="kien-thuc/01-ban-do-chuong-trinh/index.md":
-                      assert expected_source.count(b"01-overview.svg")==1
-                      expected_source=expected_source.replace(b"01-overview.svg",b"01-overview-r2.svg")
-                  if src=="kien-thuc/19-duong-tron/index.md":
-                      expected_source,count=re.subn(rb'(<img src="\.\./\.\./assets/geometry/19/[^"]+\.svg"\s+alt="[^"]+"\s+width=")(500|520)(">)',lambda m:m[1]+b"440"+m[3],expected_source)
-                      assert count==4
-                  assert data==expected_source,src
-                  page=types.SimpleNamespace(file=types.SimpleNamespace(src_path=src))
-                  view=mod.on_page_markdown(data.decode(),page,None,None)
-                  if part=="index":
-                      assert 'data-thcs-cd-golden-start="'+slug[:2]+'"' in view,src
-                      continue
-                  assert view.count('data-thcs-cd-golden-page="'+slug[:2]+':'+part+'"')==1,src
-                  nav=re.search(r'<nav class="thpt-sgk-lesson-nav"[^>]*>(.*?)</nav>',view,re.S)[1]
-                  i=int(slug[:2])-1
-                  expected=(['../../'+slugs[i-1]+'/'] if i else [])+(['../../'+slugs[i+1]+'/'] if i<24 else [])+['../','../'+('tu-kiem-tra' if part=='bai-tap' else 'bai-tap')+'/']
-                  assert re.findall(r'href="([^"]+)"',nav)==expected,(src,nav)
-                  if part=="bai-tap":
-                      assert view.count('data-practice-bank-v2=')==(0 if i==0 else 1),src
-                      assert 'class="practice-ui-v2-banner"' not in view,src
-                      if slug[:2]=="25":
-                          assert view.count('href="../../../luyen-tap/bai-mau-tieu-bieu/?topic=CT25"')==1,src
-                          assert 'href="../kho-bai-mo-neo/"' not in view and 'href="../bai-toan-kinh-dien/"' not in view,src
-                          assert 'href="../thu-vien-de-luyen/"' in view and 'href="../tu-danh-gia-ky-nang-thi/"' in view,src
-                  else:
-                      paper=slug[:2] in ('01','22','24','25')
-                      assert view.count('data-readiness-check-v1=')==(0 if paper else 1),src
-                      if paper:
-                          assert view.count(mod._PAPER_FINAL_BEGIN)==view.count(mod._PAPER_FINAL_END)==1,src
-                          assert mod._PAPER_FINAL_ROUTES[src] in view.split(mod._PAPER_FINAL_BEGIN,1)[1],src
-                          assert mod._PAPER_FINAL_ROUTES[src] not in view.split(mod._PAPER_FINAL_BEGIN,1)[0],src
-                          sample=mod._paper_final_html("<article>"+view+"</article>",src)
-                          assert sample.count("<template data-slm-paper-final-content>")==1 and sample.count("</template>")==1,src
-                      else:
-                          assert "KNTT Core" in view or "KNTT lớp" in view,src
-                          assert mod._PAPER_FINAL_BEGIN not in view,src
-          ids=set();assessment_ids=set();count=0
-          for slug in slugs:
-              if slug[:2] in ('01','22','24','25'):continue
-              p=pathlib.Path("docs/assets/data/assessment")/(slug+"-core-v1.json")
-              bank=json.loads(p.read_text())
-              assert bank["topic"]["id"]==slug and bank["layer"]=="KNTT-Core",slug
-              assert bank["assessment_id"] not in assessment_ids;assessment_ids.add(bank["assessment_id"])
-              assert bank["policy"]["feedback"]=="after_submit" and not bank["policy"]["hints"] and not bank["policy"]["tutor"] and not bank["policy"]["hard_gate"],slug
-              for item in bank["items"]:
-                  assert item["id"] not in ids and item["type"]=="mcq" and 0<=item["answer"]<len(item["options"]) and item["skill"] in bank["skill_labels"],item["id"]
-                  ids.add(item["id"]);count+=1
-          assert len(assessment_ids)==21 and count==237
-          for src in mod._PAPER_FINAL_ROUTES:
-              if not src.endswith("/tu-kiem-tra-tu-luan.md"):continue
-              p=pathlib.Path("docs")/src
-              data=p.read_bytes();assert data==subprocess.check_output(["git","show","cb582d12a442c618de8c3d0cee479b499635728f:"+p.as_posix()]),src
-              view=mod.on_page_markdown(data.decode(),types.SimpleNamespace(file=types.SimpleNamespace(src_path=src)),None,None)
-              assert view.count(mod._PAPER_FINAL_BEGIN)==view.count(mod._PAPER_FINAL_END)==1,src
-              assert mod._PAPER_FINAL_ROUTES[src] not in view.split(mod._PAPER_FINAL_BEGIN,1)[0],src
-              assert mod._PAPER_FINAL_ROUTES[src] in view.split(mod._PAPER_FINAL_BEGIN,1)[1],src
-          src="kien-thuc/02-so-va-phep-tinh/tu-kiem-tra.md"
-          raw=(pathlib.Path("docs")/src).read_text()
-          view=mod.on_page_markdown(raw,types.SimpleNamespace(file=types.SimpleNamespace(src_path=src)),None,None)
-          assert view.count('data-slm-cd02-grade7="1"')==1
-          for roman in ("i","ii"):
-              assert view.count('href="../../../hoc-theo-lop/lop-7/chuong-'+roman+'/tu-kiem-tra-chuong/"')==1
-          assert "không cộng vào Readiness lớp 6" in view
-          print("GOLDEN SOURCE ROUTES PASS 50; 25 Knowledge sources exact except CĐ01 artwork reference and four CĐ19 image display widths; 21 public Readiness banks/237 items, 8 paper answer boundaries, CT02 grade 7 links")
+          import sys
+          sys.path.insert(0,"hooks")
+          import entrance10_links_r20 as r
+          for topic in r.PLANS:
+              for plan in r.PLANS[topic][1]:
+                  r._render_actions(plan,topic)
+          print("R20 SOURCE ACTIONS PASS",len(r.PLANS))
           PY
           node scripts/test-readiness-coverage-post-wave1-r1.js
           node scripts/qa-thpt-exercise-release.cjs generate "$RUNNER_TEMP/topic-pilot"
           node scripts/qa-thpt-exercise-release.cjs build "$RUNNER_TEMP/topic-pilot"
+          node scripts/guard-w9-candidate-publication-r1.js --release-check
           npm install --no-save playwright@1.56.1 mathjax@3.2.2
           npx playwright install --with-deps chromium webkit
           python -m http.server 8765 --bind 127.0.0.1 --directory site > "$RUNNER_TEMP/topic-site.log" 2>&1 &
           for i in {1..25}; do curl -fsS http://127.0.0.1:8765/ >/dev/null && break; sleep 0.2; done
           curl -fsS http://127.0.0.1:8765/ >/dev/null
-          python - <<'PY'
-          from pathlib import Path
-          from html.parser import HTMLParser
-          from urllib.parse import urljoin,urlsplit,unquote
-          from collections import defaultdict,Counter
-          import json,re,xml.etree.ElementTree as ET
-          site=Path("site"); docs=Path("docs")
-          topics=sorted(p.name for p in (docs/"kien-thuc").iterdir() if re.match(r"^\d\d-",p.name) and (p/"index.md").is_file())
-          assert len(topics)==25
-          refs=defaultdict(list); inline=defaultdict(list); misses=[]; extras=[]
-          def add(route,src,alt,consumer):
-              if not isinstance(src,str) or not src.strip(): return
-              u=urlsplit(urljoin("http://localhost/"+route,src))
-              if u.hostname!="localhost":
-                  extras.append((route,src,consumer));return
-              asset=unquote(u.path).lstrip("/")
-              if not (site/asset).is_file(): misses.append((route,src,consumer,asset))
-              refs[asset].append({"route":route,"consumer":consumer,"alt":alt})
-          class Scan(HTMLParser):
-              def __init__(self,route):
-                  super().__init__();self.route=route;self.depth=0
-              def handle_starttag(self,tag,attrs):
-                  a=dict(attrs)
-                  if tag=="article":
-                      if self.depth or "md-content__inner" in a.get("class","").split():self.depth+=1
-                  if not self.depth:return
-                  if tag=="img" and a.get("src"):
-                      add(self.route,a["src"],a.get("alt",""),"HTML")
-                  if tag=="svg" and (a.get("role")=="img" or a.get("aria-label")):
-                      inline[self.route].append({k:a.get(k) for k in ("viewbox","width","aria-label","aria-labelledby")})
-              def handle_endtag(self,tag):
-                  if tag=="article" and self.depth:self.depth-=1
-          routes=[]
-          for slug in topics:
-              for part in ("","bai-tap/","tu-kiem-tra/"):
-                  routes.append("kien-thuc/"+slug+"/"+part)
-              for p in sorted((docs/"kien-thuc"/slug).glob("tu-kiem-tra-*.md")):
-                  routes.append("kien-thuc/"+slug+"/"+p.stem+"/")
-              if slug.startswith("25-"):
-                  for p in sorted((docs/"kien-thuc"/slug).glob("*.md")):
-                      if p.stem.startswith(("anchor-","de-luyen-")) or p.stem in ("bai-toan-kinh-dien","kho-bai-mo-neo","thu-vien-de-luyen","tu-danh-gia-ky-nang-thi"):
-                          routes.append("kien-thuc/"+slug+"/"+p.stem+"/")
-          for route in routes:
-              f=site/route/"index.html";assert f.is_file(),route
-              scan=Scan(route);scan.feed(f.read_text())
-          print("IMAGE STATIC ROUTES",len(routes),"three core routes",75)
-          loader=(docs/"assets/javascripts/practice-auto-loader.js").read_text()
-          loader_map=dict(re.findall(r'"([^"]+)":\s*"([^"]+\.manifest\.json)"',loader))
-          banks=[];questions=0;diagrams=0
-          for slug in topics:
-              route="kien-thuc/"+slug+"/bai-tap/"
-              html=(site/route/"index.html").read_text()
-              candidates=set(re.findall(r'data-practice-bank-v2="[^"]*/([^"/]+\.manifest\.json)"',html))
-              if len(candidates)>1:raise RuntimeError((slug,candidates))
-              name=next(iter(candidates),loader_map.get(slug))
-              if not name:
-                  assert slug.startswith("01-"),slug;continue
-              f=docs/"assets/data/practice"/name;m=json.loads(f.read_text());banks.append((slug,name))
-              items=[]
-              for src in m["sources"]:items+=json.loads((f.parent/src).read_text())["questions"]
-              assert len(items)==m["question_count"],(slug,len(items),m["question_count"])
-              questions+=len(items)
-              for q in items:
-                  if q.get("diagram"):
-                      d=q["diagram"];diagrams+=1
-                      add("assets/data/practice/"+name,d["src"],d.get("alt",""),q["id"]+"@"+slug)
-          assert len(banks)==24,len(banks)
-          print("IMAGE PRACTICE BANKS",len(banks),"items",questions,"diagram placements",diagrams)
-          assessments=0;assessment_diagrams=0
-          for slug in topics:
-              f=docs/"assets/data/assessment"/(slug+"-core-v1.json")
-              if not f.is_file():continue
-              d=json.loads(f.read_text());assessments+=1
-              for q in d["items"]:
-                  if q.get("diagram"):
-                      assessment_diagrams+=1;dia=q["diagram"];add("assets/data/assessment/"+f.name,dia["src"],dia.get("alt",""),q["id"])
-                  for k,v in q.items():
-                      if k in ("figure_uri","image_uri","figure_uris") and v:
-                          for src in v if isinstance(v,list) else [v]:add("assets/data/assessment/"+f.name,src,q.get("figure_alt",""),q["id"])
-          assert assessments==21
-          print("IMAGE ASSESSMENTS",assessments,"diagram records",assessment_diagrams)
-          written=json.loads((docs/"assets/data/written-exercises/written-exercise-library-v1.json").read_text())["exercises"]
-          for q in written:
-              if q.get("figure_uri"):add("luyen-tap/",q["figure_uri"],q.get("figure_alt",""),q["exercise_id"])
-          anchor=json.loads((docs/"assets/data/anchors/anchor-catalog-v1.json").read_text())["anchors"]
-          for q in anchor:
-              for src in q.get("figure_uris",[]):add("kien-thuc/25-tong-hop-on-thi-10/",src,"",q["id"])
-          print("IMAGE WRITTEN",len(written),"figure records",sum(bool(q.get("figure_uri")) for q in written),"ANCHORS",len(anchor),"figure records",sum(bool(q.get("figure_uris")) for q in anchor))
-          for asset,consumers in sorted(refs.items()):
-              data={"asset":asset,"uses":len(consumers),"consumers":[c["consumer"]+"@"+c["route"] for c in consumers],"blank_alt":sum(not c["alt"] for c in consumers)}
-              p=site/asset
-              if p.suffix.lower()==".svg" and p.is_file():
-                  try:
-                      root=ET.parse(p).getroot();data.update({"viewBox":root.get("viewBox"),"width":root.get("width"),"height":root.get("height"),"title":bool(root.find("{http://www.w3.org/2000/svg}title") is not None),"label_count":len(root.findall(".//{http://www.w3.org/2000/svg}text"))})
-                  except ET.ParseError as exc:data["parse_error"]=str(exc)
-              print("IMAGE REF",json.dumps(data,ensure_ascii=False))
-          print("IMAGE INVENTORY",json.dumps({"static_routes":len(routes),"assets":len(refs),"placements":sum(map(len,refs.values())),"inline":dict(inline),"unresolved":misses,"external":extras,"banks":banks},ensure_ascii=False))
-          assert len(routes)==97 and len(refs)==209 and sum(map(len,refs.values()))==240 and not misses and not extras
-          import os,shutil
-          pack=Path(os.environ["RUNNER_TEMP"])/"topic-pilot-screens"/"asset-review"
-          pack.mkdir(parents=True,exist_ok=True)
-          (pack/"references.json").write_text(json.dumps(dict(refs),ensure_ascii=False,indent=2))
-          for asset in refs:
-              dest=pack/asset;dest.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(site/asset,dest)
-          assert "assets/infographics/01/01-overview-r2.svg" in refs and "assets/infographics/01/01-overview.svg" not in refs
-          assert len(refs["assets/statistics/21/21-du-lieu-ghep-nhom.svg"])==11
-          old_svg=docs/"assets/infographics/01/01-overview.svg"
-          new_svg=docs/"assets/infographics/01/01-overview-r2.svg"
-          import subprocess
-          assert old_svg.read_bytes()==subprocess.check_output(["git","show","5e7d1220e1951d7d00102bd857e0e1173e06bf4d:"+old_svg.as_posix()])
-          assert subprocess.check_output(["git","hash-object",new_svg.as_posix()]).decode().strip()=="d2fd172417f771b6409b568c20424326058f2f38"
-          assert "80%" not in new_svg.read_text() and "Không cần học tuần tự" in new_svg.read_text()
-          table=ET.parse(site/"assets/statistics/21/21-du-lieu-ghep-nhom.svg").getroot()
-          labels=[x.text for x in table.findall(".//{http://www.w3.org/2000/svg}text")]
-          for label in ("[140;150)","[150;160)","[160;170)","[170;180)","171, 174, 176, 178"):assert label in labels,label
-          assert labels.count("3/14")==2 and labels.count("4/14")==2
-          shutil.make_archive(str(pack.parent/"asset-review"),"zip",pack)
-          assert (pack.parent/"asset-review.zip").is_file()
-          print("IMAGE REVIEW SNAPSHOT",len(refs),"existing assets; exact sources only, no new catalog")
-          
-          PY
           node - <<'NODE'
-          const assert=require("node:assert/strict"),fs=require("node:fs"),path=require("node:path"),pw=require("playwright"),base="http://127.0.0.1:8765/",out=process.env.RUNNER_TEMP+"/topic-pilot-screens",refs=JSON.parse(fs.readFileSync(out+"/asset-review/references.json"));
-          const geometry=["assets/infographics/01/01-overview-r2.svg","assets/infographics/02/02-04-truc-so-gia-tri-tuyet-do.svg","assets/infographics/03/03-04-ti-le-thuan-nghich.svg","assets/infographics/05/05-05-mo-hinh-dien-tich-binh-phuong-r2.svg","assets/infographics/06/06-02-so-do-chon-phuong-phap.svg","assets/infographics/07/07-02-dieu-kien-rut-gon.svg","assets/infographics/08/08-05-truc-so-bat-phuong-trinh.svg","assets/infographics/08/08-06-giao-tap-nghiem.svg","assets/infographics/09/09-02-the-va-cong-dai-so.svg","assets/infographics/09/09-04-y-nghia-hinh-hoc-he.svg","assets/infographics/10/10-03-ham-bac-nhat-duong-thang.svg","assets/infographics/10/10-06-he-so-a-b.svg","assets/infographics/10/10-08-parabol-y-ax2.svg","assets/infographics/11/11-02-can-bac-hai-dieu-kien.svg","assets/infographics/12/12-05-delta-va-giao-ox.svg","assets/infographics/19/19-03-tiep-tuyen.svg","assets/infographics/19/19-04-he-thuc-do-dai-loi-sai.svg","assets/infographics/20/20-02-chon-chien-luoc.svg","assets/infographics/21/21-02-tan-so-tan-suat.svg","assets/infographics/22/22-02-trung-binh-trung-vi-mot.svg","assets/infographics/23/23-02-khong-gian-mau-bien-co.svg","assets/infographics/24/24-02-chuyen-dong-nang-suat-phan-tram.svg","assets/infographics/24/24-03-chon-mo-hinh.svg","assets/infographics/25/25-02-giai-doan-ma-tran-uu-tien.svg","assets/infographics/25/25-03-luyen-de-so-loi.svg","assets/infographics/25/25-04-phong-thi-theo-doi-tien-bo.svg","assets/modeling/24/24-quang-duong-van-toc-thoi-gian.svg","assets/probability/23/23-khong-gian-mau-xuc-xac.svg","assets/probability/23/23-so-do-cay.svg","assets/probability/23/23-xac-suat-thuc-nghiem-on-dinh.svg","assets/review/25/25-ban-do-tong-hop.svg"];
-          const grouped=new Map();
-          for(const asset of geometry){const entry=refs[asset]?.filter(x=>x.consumer==="HTML");assert(entry?.length===1,asset);const route=entry[0].route;if(!grouped.has(route))grouped.set(route,[]);grouped.get(route).push(asset);}
-          assert.equal(geometry.length,31);
-          const targets=[["17-thales-dong-dang","GEO17V1_001","GEO17V1_001.svg"],["17-thales-dong-dang","GEO17V1_002","GEO17V1_002.svg"],["17-thales-dong-dang","GEO17V1_004","GEO17V1_004.svg"],["17-thales-dong-dang","GEO17V1_014","GEO17V1_014.svg"],["17-thales-dong-dang","GEO17V1_029","GEO17V1_029.svg"],["17-thales-dong-dang","GEO17V1_030","GEO17V1_030.svg"],["17-thales-dong-dang","GEO17V1_032","GEO17V1_032.svg"],["17-thales-dong-dang","GEO17V1_042","GEO17V1_042.svg"],["17-thales-dong-dang","GEO17V1_057","GEO17V1_057.svg"],["17-thales-dong-dang","GEO17V1_058","GEO17V1_058.svg"],["17-thales-dong-dang","GEO17V1_060","GEO17V1_060.svg"],["17-thales-dong-dang","GEO17V1_070","GEO17V1_070.svg"],["17-thales-dong-dang","GEO17V1_085","GEO17V1_085.svg"],["17-thales-dong-dang","GEO17V1_086","GEO17V1_086.svg"],["17-thales-dong-dang","GEO17V1_088","GEO17V1_088.svg"],["17-thales-dong-dang","GEO17V1_098","GEO17V1_098.svg"],["17-thales-dong-dang","GEO17V1_113","GEO17V1_113.svg"],["17-thales-dong-dang","GEO17V1_114","GEO17V1_114.svg"],["17-thales-dong-dang","GEO17V1_116","GEO17V1_116.svg"],["19-duong-tron","GEO19V1_010","GEO19V1_010.svg"],["20-hinh-hoc-tong-hop","GEO20V1_009","GEO20V1_009.svg"],["20-hinh-hoc-tong-hop","GEO20V1_048","GEO20V1_048.svg"],["20-hinh-hoc-tong-hop","GEO20V1_087","GEO20V1_087.svg"]];
-          const banks=new Map();
-          for(const [slug,id] of targets){if(!banks.has(slug)){const dir="docs/assets/data/practice/",manifest=JSON.parse(fs.readFileSync(dir+slug+(slug.startsWith("21")?"-v2":"-v1")+".manifest.json"));banks.set(slug,manifest.sources.flatMap(src=>JSON.parse(fs.readFileSync(dir+src)).questions));}assert(banks.get(slug).some(q=>q.id===id),id);}
-          fs.mkdirSync(out,{recursive:true});
+          const fs=require("node:fs"),path=require("node:path"),assert=require("node:assert/strict"),pw=require("playwright");
+          const groups=JSON.parse(fs.readFileSync(process.env.RUNNER_TEMP+"/coverage-groups.json","utf8")),base="http://127.0.0.1:8765/";
           (async()=>{
-           const failures=[];let n=0,pn=0;
-           for(const [engine,width] of [["chromium",1440],["chromium",390],["webkit",1440],["webkit",390]]){
-            const browser=await pw[engine].launch({headless:true}),ctx=await browser.newContext({viewport:{width,height:900},serviceWorkers:"block"});
-            await ctx.route("**/*",r=>{const u=new URL(r.request().url());if(u.origin===new URL(base).origin)return r.continue();if(u.origin==="https://cdn.jsdelivr.net"&&u.pathname.startsWith("/npm/mathjax@3/es5/")){const root=path.resolve("node_modules/mathjax/es5"),f=path.resolve(root,u.pathname.split("/es5/")[1]);if(f.startsWith(root+path.sep)&&fs.existsSync(f)&&fs.statSync(f).isFile())return r.fulfill({path:f})}return r.abort()});
-            const page=await ctx.newPage();
-            for(const [route,assets] of grouped){
-             try{const res=await page.goto(base+route,{waitUntil:"load"});assert(res&&res.ok());await page.locator("[data-thcs-cd-golden-start][data-r3-ready='1']").waitFor({state:"attached",timeout:10000});}
-             catch(e){failures.push({route,engine,width,error:String(e)});continue;}
-             for(const asset of assets){
-              try{
-               const target=page.locator(".md-content__inner img[src*='"+asset.split("/").at(-1)+"']");assert.equal(await target.count(),1,asset);
-               const panels=await target.evaluate(e=>({outer:e.closest(".thpt-r4-knowledge-module-panel")?.id,sub:e.closest(".thpt-r4-knowledge-content-panel")?.id}));
-               assert(panels.outer&&panels.sub,asset);
-               await page.locator('button[aria-controls="'+panels.outer+'"]').click();await page.locator('button[aria-controls="'+panels.sub+'"]').click();
-               await target.waitFor({state:"visible",timeout:5000});await target.evaluate(e=>e.decode());
-               const info=await target.evaluate(e=>({w:e.getBoundingClientRect().width,h:e.getBoundingClientRect().height,nw:e.naturalWidth,nh:e.naturalHeight,alt:e.alt,articleWidth:e.closest("article").getBoundingClientRect().width}));
-               const src=fs.readFileSync("site/"+asset,"utf8"),m=src.match(/viewBox="0 0 (\d+) (\d+)"/),max=asset.includes("/geometry/")?440:360;assert(m&&src.includes('width="'+max+'"'),asset);
-               if(asset.includes("/geometry/"))assert.equal(await target.getAttribute("width"),"440",asset);
-               assert(info.w>0&&info.h>0&&info.nw>0&&info.nh>0&&info.w<=Math.min(max,info.articleWidth)+1&&info.alt,asset);
-               assert(Math.abs(info.h-info.w*Number(m[2])/Number(m[1]))<=1.1,asset+" aspect");
-               if(width===390||asset===assets[0])await target.screenshot({path:out+"/geo-"+asset.split("/").at(-1).replace(".svg","")+"-"+engine+"-"+width+".png",animations:"disabled"});
-               console.log("GEO RENDER PASS",asset,engine,width);n++;
-              }catch(e){failures.push({asset,engine,width,error:String(e)});console.log("GEO RENDER FAIL",asset,engine,width,String(e));}
-             }
+            let n=0,failures=[];
+            for(const engine of ["chromium","webkit"])for(const width of [390,1440]){
+              const browser=await pw[engine].launch({headless:true}),ctx=await browser.newContext({viewport:{width,height:900},serviceWorkers:"block"});
+              await ctx.route("**/*",route=>{const u=new URL(route.request().url());if(u.origin===new URL(base).origin)return route.continue();if(u.origin==="https://cdn.jsdelivr.net"&&u.pathname.startsWith("/npm/mathjax@3/es5/")){const root=path.resolve("node_modules/mathjax/es5"),f=path.resolve(root,u.pathname.split("/es5/")[1]);if(f.startsWith(root+path.sep)&&fs.existsSync(f)&&fs.statSync(f).isFile())return route.fulfill({path:f});}return route.abort();});
+              const page=await ctx.newPage();await page.goto(base,{waitUntil:"domcontentloaded"});
+              await page.evaluate(()=>localStorage.setItem("toan-thcs-practice-v1",JSON.stringify({questions:{LEGACY_SENTINEL:{attempted:3,correct:2}},tags:{},observed_signals:[]})));
+              const read=id=>page.evaluate(id=>JSON.parse(localStorage.getItem("toan-thcs-practice-v1")||"{}").questions?.[id]||{},id);
+              for(const g of groups){
+                try{
+                  const response=await page.goto(base+"kien-thuc/"+g.slug+"/bai-tap/?mode=remediation&focus="+encodeURIComponent(g.skill),{waitUntil:"load"});assert(response&&response.ok());
+                  const root=page.locator("[data-practice-bank-v2]");await root.locator(".practice-option").first().waitFor({state:"visible",timeout:15000});
+                  const order=(await root.getAttribute("data-session-question-ids")).split(",");
+                  assert.deepEqual(new Set(order),new Set(g.items.map(q=>q.id)),g.skill+" incorrect focus");assert.equal(order.length,g.items.length);
+                  for(let i=0;i<order.length;i++){
+                    const item=g.items.find(q=>q.id===order[i]);assert.equal((await read(item.id)).attempted||0,0);
+                    await root.locator('.practice-option[data-original-index="'+item.answer+'"]').click();
+                    await root.locator(".practice-feedback.is-correct").waitFor({state:"visible",timeout:10000});
+                    const saved=await read(item.id);assert.equal(saved.attempted,1);assert.equal(saved.correct,1);
+                    assert.equal((await read("LEGACY_SENTINEL")).attempted,3);assert.equal((await read("LEGACY_SENTINEL")).correct,2);
+                    console.log("COVERAGE ITEM PASS",item.id,engine,width);n++;
+                    if(i+1<order.length)await root.getByRole("button",{name:"Câu tiếp",exact:true}).click();
+                  }
+                  if(order.length>1){await root.getByRole("button",{name:"Câu trước",exact:true}).click();await root.locator(".practice-feedback.is-correct").waitFor({state:"visible"});assert.equal((await read(order[0])).attempted,1);}
+                }catch(e){failures.push({slug:g.slug,skill:g.skill,engine,width,error:String(e)});console.log("COVERAGE FAIL",JSON.stringify(failures.at(-1)));}
+              }
+              await ctx.close();await browser.close();
             }
-            for(const [slug,id,name] of targets.filter((x,i)=>width===390)){
-             try{
-              const url=base+"kien-thuc/"+slug+"/bai-tap/";await page.goto(url,{waitUntil:"load"});
-              const bank=banks.get(slug),q=bank.find(q=>q.id===id);await page.locator("[data-thcs-cd-practice-hub]").waitFor({state:"visible"});
-              await page.evaluate(ids=>localStorage.setItem("toan-thcs-practice-v1",JSON.stringify({questions:Object.fromEntries(ids.map(id=>[id,{attempted:1,correct:1}])),tags:{},observed_signals:[]})),bank.filter(q=>q.id!==id).map(q=>q.id));
-              await page.reload({waitUntil:"load"});const hub=page.locator("[data-thcs-cd-practice-hub]"),root=page.locator("[data-practice-bank-v2]");
-              await hub.waitFor({state:"visible"});await hub.locator('[data-thcs-cd-practice-group="all"]').click();await root.getByRole("button",{name:"Bộ 10 câu mới",exact:true}).click();
-              assert.deepEqual((await root.getAttribute("data-session-question-ids")).split(","),[id]);
-              const img=root.locator(".practice-diagram img");await img.waitFor({state:"visible"});await img.evaluate(e=>e.decode());
-              const info=await img.evaluate(e=>({url:e.currentSrc,alt:e.alt,w:e.getBoundingClientRect().width,h:e.getBoundingClientRect().height,nw:e.naturalWidth,nh:e.naturalHeight}));
-              assert(info.url.endsWith("/"+name)&&info.alt&&info.nw>0&&info.nh>0&&info.w>0&&info.h>0&&info.w<=width,id);
-              const relative=new URL(info.url).pathname.slice(1),svg=fs.readFileSync("site/"+relative,"utf8");
-              if(slug.startsWith("17")){
-                const n=Number(id.split("_")[1]);
-                if([2,30,58,86,114].includes(n)){assert(!svg.includes("DE ∥ BC")&&!svg.includes("DE song song BC"));assert(svg.includes('x="356" y="185"'));}
-                else if([4,32,60,88,116].includes(n)){assert(svg.includes('M137.5 135 L302.5 135')&&svg.includes('>M</text>')&&svg.includes('>N</text>'));assert(!svg.includes('>D</text>')&&!svg.includes('>E</text>'));}
-                else assert(svg.includes("DE song song BC"));
-              }else if(slug.startsWith("19"))assert(svg.includes('x="330" y="195" text-anchor="middle">PAB cát tuyến'));
-              else assert(svg.includes('x="339" y="224">rộng'));
-              await img.screenshot({path:out+"/practice-image-"+id+"-"+engine+"-"+width+".png",animations:"disabled"});
-              const read=()=>page.evaluate(id=>JSON.parse(localStorage.getItem("toan-thcs-practice-v1")||"{}").questions?.[id]?.attempted||0,id);assert.equal(await read(),0);
-              await root.locator('.practice-option[data-original-index="'+q.answer+'"]').click();await root.locator(".practice-feedback.is-correct").waitFor({state:"visible"});assert.equal(await read(),1);
-              console.log("PRACTICE IMAGE PASS",id,engine,width);pn++;
-             }catch(e){failures.push({id,engine,width,error:String(e)});console.log("PRACTICE IMAGE FAIL",id,engine,width,String(e));await page.screenshot({path:out+"/practice-image-FAIL-"+id+"-"+engine+"-"+width+".png"}).catch(()=>{});}
-            }
-            await ctx.close();await browser.close();
-           }
-           console.log("GEOMETRY IMAGE REPORT",JSON.stringify({n,pn,failures}));assert.equal(n,124);assert.equal(pn,46);assert.deepEqual(failures,[]);
+            console.log("COVERAGE BROWSER REPORT",JSON.stringify({n,failures}));assert.equal(n,64);assert.deepEqual(failures,[]);
           })().catch(e=>{console.error(e);process.exitCode=1});
           NODE
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: topic-knowledge-pilot-screens
-          path: ${{ runner.temp }}/topic-pilot-screens/*.png
-          retention-days: 3
-
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: topic-image-review-source
-          path: ${{ runner.temp }}/topic-pilot-screens/asset-review.zip
-          if-no-files-found: error
-          retention-days: 3
