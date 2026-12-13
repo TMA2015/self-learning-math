@@ -114,6 +114,10 @@ Ví dụ tăng `10%` rồi giảm `10%`:
 
 Vì vậy giá cuối thấp hơn giá đầu `1%`, không trở lại đúng giá ban đầu.
 
+**Bài toán ngược.** Một sản phẩm giảm 20%, rồi giảm thêm 5% trên giá đã giảm, người mua trả 456 nghìn đồng. Gọi x là giá niêm yết (nghìn đồng, x>0): \(0{,}8\cdot0{,}95x=456\), suy x=600. Tổng mức giảm là 24%, không phải 25%.
+
+**Hai khoản tiền có mức thay đổi khác nhau.** Hai khoản gửi giả định có tổng vốn 200 triệu đồng, lãi đơn trong một năm lần lượt 4% và 6%, tổng lãi 10,4 triệu. Gọi x triệu đồng là khoản hưởng 6%, \(0\le x\le200\), khoản còn lại 200−x. Lập \(0{,}06x+0{,}04(200-x)=10{,}4\), suy x=120. Kiểm lãi hai khoản: 7,2+3,2=10,4. Bài hai mặt hàng có mức giảm khác nhau cũng lập tương tự, nhưng dùng hệ số giá sau giảm, không dùng hệ số lãi.
+
 ![Infographic chuyển động, năng suất và phần trăm](../../assets/infographics/24/24-02-chuyen-dong-nang-suat-phan-tram.svg)
 
 ## 3. Chuyển động và năng suất
@@ -136,7 +140,13 @@ Luôn đổi đơn vị trước khi lập phương trình.
 
 ![Quãng đường, vận tốc, thời gian](../../assets/modeling/24/24-quang-duong-van-toc-thoi-gian.svg)
 
-Hai xe đi ngược chiều, gặp nhau: tổng quãng đường bằng khoảng cách ban đầu. Đi cùng chiều, đuổi kịp: hiệu quãng đường bằng khoảng cách ban đầu. Chẳng hạn cách nhau 120 km, đi về phía nhau với 40 và 60 km/h, cùng xuất phát, gặp sau 120/(40+60)=1,2 giờ.
+Hai xe đi ngược chiều, gặp nhau: tổng quãng đường bằng khoảng cách ban đầu. Đi cùng chiều, đuổi kịp: hiệu quãng đường bằng khoảng cách ban đầu.
+
+**Ví dụ – Xuất phát lệch giờ.** Xe A chạy 36 km/h, xuất phát trước xe B 30 phút. Xe B xuất phát cùng nơi, cùng hướng, chạy 54 km/h. Gọi t là số giờ tính từ lúc B xuất phát. Khi đuổi kịp, \(54t=36(t+0{,}5)\), nên t=1 giờ; hai xe đi được 54 km. Nếu chọn thời gian kể từ A xuất phát thì phải đổi thời gian của B thành t−0,5 và yêu cầu t≥0,5.
+
+**Ví dụ – Đến nơi lệch giờ.** Hai xe đi cùng quãng đường, cùng xuất phát; xe nhanh đi 2 giờ, xe chậm đi 2,5 giờ; vận tốc chênh 10 km/h. Gọi v>0 là vận tốc xe chậm. Lập \(2(v+10)=2{,}5v\), suy v=40 km/h, xe nhanh 50 km/h, quãng đường 100 km.
+
+Với xuôi/ngược dòng, vận tốc thực là vận tốc riêng cộng/trừ vận tốc dòng, cần vận tốc riêng lớn hơn vận tốc dòng để đi ngược. Nếu nghỉ dọc đường, thời gian hành trình gồm cả thời gian nghỉ. Chẳng hạn cách nhau 120 km, đi về phía nhau với 40 và 60 km/h, cùng xuất phát, gặp sau 120/(40+60)=1,2 giờ.
 
 ### 3.2. Năng suất và công việc
 
@@ -160,6 +170,8 @@ Ví dụ, nếu một người làm việc với năng suất không đổi và 
 
 Một người làm xong trong 6 giờ, người kia 3 giờ: mỗi giờ cùng làm 1/6+1/3=1/2 công việc, xong sau 2 giờ. Không cộng hai thời gian hoàn thành riêng.
 
+**Ví dụ – Sớm hạn và vượt kế hoạch.** Một tổ dự kiến làm trong 20 ngày với x sản phẩm/ngày; thực tế mỗi ngày làm thêm 3 sản phẩm, hoàn thành sau 18 ngày và vượt kế hoạch 12 sản phẩm. Lập \(18(x+3)=20x+12\), suy x=21. Kế hoạch 420 sản phẩm; thực tế 432. Không dùng phương trình 18(x+3)=20x nếu đề nói vượt kế hoạch.
+
 ## 4. Phương trình và hệ phương trình
 
 ### 4.1. Một ẩn và ràng buộc
@@ -179,7 +191,13 @@ Quy trình:
 
 Với bài toán lớp 6 có thể tìm trực tiếp bằng phép tính ngược, không cần lập phương trình. Ví dụ, một quầy bán vé đồng giá 25 000 đồng/vé. Buổi sáng bán được 40 vé, cả ngày thu 1 750 000 đồng. Cả ngày bán \(1\,750\,000:25\,000=70\) vé; buổi chiều bán \(70-40=30\) vé. Kiểm tra \((40+30)\cdot25\,000=1\,750\,000\) đồng.
 
-Một số cộng 7 bằng 25: x+7=25, x=18. Bài giới hạn ngân sách: có 100 000 đồng, mỗi quyển 12 000 đồng, số quyển n nguyên không âm thỏa 12 000n≤100 000; mua nhiều nhất 8 quyển. Kiểm 9 quyển vượt ngân sách.
+Một số cộng 7 bằng 25: x+7=25, x=18.
+
+**Pha trộn và bảo toàn lượng chất.** Trộn dung dịch muối 10% và 25% để có 300 g dung dịch 16%. Gọi x là số gam loại 25%, \(0<x<300\), lượng loại 10% là 300−x. Tổng lượng muối không đổi: \(0{,}25x+0{,}10(300-x)=0{,}16\cdot300\). Giải x=120 g, còn 180 g loại 10%. Kiểm 30+18=48 g. Nếu thêm nước vào 200 g dung dịch 15%, lượng muối vẫn 30 g; muốn nồng độ 10% thì \(30=0{,}10(200+x)\), x=100 g nước. Phải dùng khối lượng sau khi thêm, không lấy trung bình cộng nồng độ.
+
+**Chi phí và điểm hòa vốn.** Gói A có phí cố định 40 nghìn đồng và 2 nghìn đồng mỗi phút; gói B có phí 16 nghìn đồng và 3 nghìn đồng mỗi phút. Với x phút không âm, \(40+2x=16+3x\) cho x=24; cả hai giá 88 nghìn đồng. Đây là điểm hai mô hình chi phí bằng nhau. Nếu yêu cầu chọn gói rẻ hơn, xét hiệu hai chi phí hoặc so sánh đồ thị trong miền thực tế.
+
+**Tìm ngược đơn giá theo bậc.** Giả định 50 đơn vị đầu tính giá p đồng/đơn vị, 30 đơn vị tiếp theo giá p+200; dùng 80 đơn vị, tổng hóa đơn sau thuế giả định 10% là 182 600 đồng. Phương trình \(1{,}1[50p+30(p+200)]=182600\), suy \(80p+6000=166000\), p=2000 đồng. Đây chỉ là số liệu mô hình bài toán, không phải biểu giá thực tế. Kiểm hóa đơn bằng cách tính từng bậc. Bài giới hạn ngân sách: có 100 000 đồng, mỗi quyển 12 000 đồng, số quyển n nguyên không âm thỏa 12 000n≤100 000; mua nhiều nhất 8 quyển. Kiểm 9 quyển vượt ngân sách.
 
 <div data-thcs-cd-application="MOD24MICRO_010">Vận dụng chưa tải.</div>
 
