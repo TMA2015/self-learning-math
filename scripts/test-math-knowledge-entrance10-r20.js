@@ -67,9 +67,11 @@ for(const {topic,kind,size} of plans){
  assert(!html.includes("Đọc bản mới"),"Old dual version chooser was reintroduced "+topic);
 }
 const ct10=htmlFor("CT10");
-assert.equal((ct10.match(/class="math-topic-exam-pending"/g)||[]).length,4,"CT10 four honest pending exam types changed");
+assert.equal((ct10.match(/class="math-topic-exam-pending"/g)||[]).length,3,"CT10 remaining honest pending exam types changed");
 const ct10Actions=(ct10.match(/class="math-topic-exam-actions"/g)||[]).length;
 assert.equal(ct10Actions,10,"CT10 R4 exam row count changed");
 const ct10Practice=(ct10.match(/class="math-topic-exam-link practice"/g)||[]).length;
-assert.equal(ct10Practice,6,"CT10 should retain six verified exam Practice actions");
+assert.equal(ct10Practice,7,"CT10 must retain six prior actions plus verified CT12 parabol practice");
+assert(ct10.includes('../12-phuong-trinh-bac-hai-viete/bai-tap/?mode=remediation&amp;focus=lien-he-do-thi'),"CT10 missing exact cross-topic parabol practice");
+assert(manifest("CT12")["lien-he-do-thi"],"CT12 parabol skill missing");
 console.log("PASS R20 §6 exam/transfer exact links:",plans.length,"topics + CT10 R4;",counted,"rows;",verifiedPractice,"validated Practice;",verifiedWritten,"approved Written;",pending,"honest pending");

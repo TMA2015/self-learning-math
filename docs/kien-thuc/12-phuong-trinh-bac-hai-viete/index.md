@@ -467,4 +467,4 @@ với trục `Ox`.
 
 ---
 
-Tham chiếu vị trí bài luyện: giữ mapping CT12 hiện hữu trong hooks/entrance10_links_r20.py; rà nội dung thực, role, dạng thiếu đại diện và đích mở ở bước coverage. Không suy mức sao thành tần suất đề thi.
+Dạng Viète – tìm tham số có [Bài mẫu tiêu biểu A25-007 – Tham số, biệt thức và Viète](../25-tong-hop-on-thi-10/anchor-25-007.md) để học phương pháp; chưa xác minh bài tự luyện độc lập đúng dạng trong kho CĐ12. Dạng biến đổi nghiệm vẫn cần bài đại diện. Dạng liên hệ đồ thị có [bài luyện tương tác](bai-tap/?mode=remediation&focus=lien-he-do-thi) và [Bài mẫu A25-011](../25-tong-hop-on-thi-10/anchor-25-011.md). Mức sao là ưu tiên Roadmap, không phải tần suất đề thi.

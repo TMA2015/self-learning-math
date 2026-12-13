@@ -26,7 +26,7 @@ CT07|table|dieu-kien-xac-dinh,WX07-RAT-001;phan-tich-tu-mau;rut-gon-phan-thuc,WX
 CT08|table|pt-bac-nhat,pt-tich,dkxd-phuong-trinh-mau;bpt-bac-nhat,WX08-EQI-002;lap-phuong-trinh;lap-bat-phuong-trinh;giao-tap-nghiem;tham-so-co-ban
 CT09|h3|giai-he-the,giai-he-cong,WX09-SYS-001;lap-he-bai-toan,WX09-SYS-002;bien-doi-truoc-giai,WX09-SYS-007;tham-so-he,WX09-SYS-008;y-nghia-hinh-hoc
 CT11|table|dkxd-can,WX11-RAD-001;can-dong-dang,WX11-RAD-003;WX11-RAD-001;truc-can-mau-don,truc-can-lien-hop,WX11-RAD-002;-;so-sanh-can;-;-
-CT12|table|giai-pt-bac-hai,WX12-QUA-001;tham-so-so-nghiem;bieu-thuc-doi-xung;tong-tich-nghiem;dau-nghiem,WX12-QUA-003;lap-pt-tu-nghiem,WX12-QUA-002;-;lien-he-do-thi
+CT12|table|giai-pt-bac-hai,WX12-QUA-001;tham-so-so-nghiem;bieu-thuc-doi-xung;-;dau-nghiem,WX12-QUA-003;lap-pt-tu-nghiem,WX12-QUA-002;-;lien-he-do-thi
 CT13|table|goc-phu-bu;goc-so-le-trong,WX13-LIN-001;duong-vuong-goc,WX13-LIN-002;tia-phan-giac;lap-luan-chung-minh-ngan,WX13-LIN-002;WX14-TRI-004
 CT14|table|tong-goc-tam-giac;tam-giac-can,tam-giac-deu,WX14-TRI-001;bang-nhau-ccc,bang-nhau-cgc,WX14-TRI-002;bang-nhau-ccc,WX14-TRI-002;bang-nhau-cgc,WX14-TRI-002;pythagore;WX19-CIR-004,WX19-CIR-005;CT17:dong-dang-gg
 CT15|list|ti-so-trong-tam,WX15-CEN-001;truc-tam;tam-noi-tiep,tam-ngoai-tiep,WX15-CEN-002;tam-ngoai-tiep;CT17:dong-dang-gg

@@ -9,7 +9,7 @@ if not CHROME: raise RuntimeError("Chrome/Chromium required")
 BASE="http://127.0.0.1:8765/kien-thuc/"
 TOPICS=[
   "05-7-hang-dang-thuc",    # seven-row Markdown exam table
-  "10-ham-so-do-thi",       # preserve R4 six active/four pending exam table
+  "10-ham-so-do-thi",       # retain six prior actions plus verified CT12 parabol practice
   "14-tam-giac",           # eight-row geometry exam table
   "21-thong-ke",           # five annotated numbered exam competencies
   "23-xac-suat",           # seven annotated numbered exam competencies
@@ -30,8 +30,10 @@ with sync_playwright() as pw:
             active=exam.locator("a.math-topic-exam-link.practice")
             assert active.count()>=1,(slug,device,"no exam CTA")
             if slug=="10-ham-so-do-thi":
-                assert active.count()==6,(slug,device,"R4 original six exam practice CTAs changed")
-                assert exam.locator(".math-topic-exam-pending").count()==4,(slug,device,"R4 pending CTAs changed")
+                assert active.count()==7,(slug,device,"six original CTAs plus exact CT12 parabol CTA required")
+                assert exam.locator(".math-topic-exam-pending").count()==3,(slug,device,"remaining pending CTAs changed")
+                target=active.filter(has_text="Luyện ngay").and_(exam.locator('a[href*="12-phuong-trinh-bac-hai-viete/bai-tap/"][href*="focus=lien-he-do-thi"]'))
+                assert target.count()==1,(slug,device,"missing exact parabol CTA")
             assert page.evaluate("document.documentElement.scrollWidth<=document.documentElement.clientWidth+2"),(slug,device,"horizontal document overflow")
             first=active.first
             href=first.get_attribute("href")
