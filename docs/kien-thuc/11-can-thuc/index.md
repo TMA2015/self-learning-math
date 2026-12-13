@@ -343,4 +343,4 @@ Sau khi rút gọn, đưa biểu thức về dạng thuận lợi để xét tí
 
 ---
 
-Tham chiếu vị trí bài luyện: giữ mapping CT11 hiện hữu trong hooks/entrance10_links_r20.py; rà nội dung thực, role, bài đại diện còn thiếu và đích mở ở bước coverage. Không suy mức sao thành tần suất đề thi.
+Với dạng tính nguyên, [Bài mẫu tiêu biểu A25-006 – Căn thức và tính nguyên](../25-tong-hop-on-thi-10/anchor-25-006.md) minh họa cách tách phần nguyên, liệt kê ước của tử và lọc điều kiện. Đây là bài mẫu để học phương pháp, chưa thay cho bài tự luyện độc lập. Dạng bài tham số kết hợp điều kiện cần bài đại diện riêng.
