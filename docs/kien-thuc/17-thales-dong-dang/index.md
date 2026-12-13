@@ -121,6 +121,10 @@ Kết luận đồng dạng còn đúng nếu đường song song cắt hai tia 
 
 Ví dụ hai tam giác có cạnh 3,4,5 và 6,8,10 đồng dạng c.c.c với tỉ số 1/2. Nếu AB/DE=AC/DF và góc BAC bằng EDF, dùng c.g.c. Nếu góc A bằng D và góc B bằng E, dùng g.g; góc thứ ba tự bằng nhau. Không dùng hai cạnh và một góc không xen giữa như tiêu chuẩn chung.
 
+**Tìm cạnh còn thiếu trước khi chứng minh.** Tam giác ABC có chu vi 24 cm, AB=6 cm, BC=8 cm; tam giác DEF có chu vi 36 cm, DE=9 cm, EF=12 cm. Tính AC=10 cm, DF=15 cm; ba tỉ số tương ứng đều bằng 2/3 nên hai tam giác đồng dạng theo c.c.c.
+
+**Hai tam giác có cạnh tương ứng đổi thứ tự.** D thuộc AB, E thuộc AC; nếu AD/AC=AE/AB thì góc DAE bằng góc CAB, suy ra \(\triangle ADE\sim\triangle ACB\) theo c.g.c. Không mặc định D tương ứng B chỉ vì D nằm trên AB.
+
 <div data-thcs-cd-application="GEO17MICRO_010">Vận dụng chưa tải.</div>
 
 <div data-thcs-cd-application="GEO17MICRO_011">Vận dụng chưa tải.</div>
@@ -140,7 +144,7 @@ Hai tam giác vuông đồng dạng khi có một cặp góc nhọn bằng nhau 
 >
 > Hai tam giác đồng dạng theo k có tỉ số chu vi, đường cao, trung tuyến và phân giác tương ứng bằng k; tỉ số diện tích bằng \(k^2\).
 
-Chu vi là tổng các cạnh; diện tích là nửa tích đáy và chiều cao, cả hai độ dài cùng thay đổi theo k. Ví dụ k=2/3, diện tích tam giác thứ hai 45 cm² thì diện tích tam giác thứ nhất là 20 cm².
+Chu vi là tổng các cạnh. Để chứng minh tỉ số trung tuyến, lấy M, N lần lượt là trung điểm BC, EF trong hai tam giác ABC và DEF đồng dạng theo k. Khi đó BM/EN=BC/EF=k và AB/DE=k, góc ABM bằng góc DEN. Theo c.g.c, ABM đồng dạng DEN, suy ra AM/DN=k. Với phân giác, hai góc ở đỉnh tương ứng bằng nhau nên các nửa góc cũng bằng nhau; dùng g.g cho hai tam giác nhỏ chứa phân giác. Với đường cao, hai tam giác vuông tạo bởi các đường cao tương ứng đồng dạng vì có thêm một cặp góc nhọn bằng nhau (chẳng hạn khi chân đường cao nằm trong cạnh). Diện tích là nửa tích đáy và chiều cao, cả hai độ dài cùng thay đổi theo k. Ví dụ k=2/3, diện tích tam giác thứ hai 45 cm² thì diện tích tam giác thứ nhất là 20 cm².
 
 <div data-thcs-cd-application="GEO17MICRO_013">Vận dụng chưa tải.</div>
 
@@ -148,7 +152,7 @@ Chu vi là tổng các cạnh; diện tích là nửa tích đáy và chiều ca
 
 Hình đồng dạng phối cảnh qua tâm O với tỉ số k>0 được tạo bằng cách lấy M' trên tia OM sao cho OM'=kOM, điểm O giữ nguyên. k>1 là phóng to, 0<k<1 là thu nhỏ. Hai hình đồng dạng nếu một hình bằng một hình đồng dạng phối cảnh của hình kia; có thể quay, dịch chuyển hoặc lật mà vẫn giữ hình dạng. Mọi hình vuông đều đồng dạng với nhau; hai hình chữ nhật chỉ đồng dạng khi tỉ số hai kích thước tương ứng bằng nhau.
 
-Bản vẽ tỉ lệ 1:100, đoạn 3 cm biểu diễn 300 cm=3 m thực tế. Kéo dãn một chiều không bảo toàn hình dạng.
+Bản vẽ tỉ lệ 1:100, đoạn 3 cm biểu diễn 300 cm=3 m thực tế. Kéo dãn một chiều không bảo toàn hình dạng. Muốn kiểm tra đồng dạng phối cảnh, nối các điểm tương ứng, tìm tâm chung O và kiểm tra cùng tỉ số dương OM'/OM trên các tia tương ứng. Hai tam giác đều bất kì đồng dạng, nhưng nếu đặt lệch hướng thì không nhất thiết đồng dạng phối cảnh theo vị trí đang cho.
 
 <div data-thcs-cd-application="GEO17MICRO_014">Vận dụng chưa tải.</div>
 
@@ -159,6 +163,10 @@ Bản vẽ tỉ lệ 1:100, đoạn 3 cm biểu diễn 300 cm=3 m thực tế. K
 <span id="meo-giai-bai"></span>
 
 Có song song thì xét Thales hoặc đồng dạng; có tỉ lệ đúng thì xét Thales đảo; có trung điểm thì xét đường trung bình; có hai góc tương ứng bằng nhau thì xét g.g. Muốn chứng minh tích, đưa về tỉ số với mẫu dương rồi tìm đúng tam giác. Ví dụ ADE đồng dạng ABC cho AD/AB=AE/AC, suy ra AD·AC=AE·AB. Không suy tỉ số từ hình vẽ.
+
+**Đo chiều cao và khoảng cách bằng đồng dạng.** Một cọc thẳng đứng cao 1,5 m có bóng 2 m, cùng lúc bóng cây thẳng đứng trên nền ngang dài 8 m. Hai tam giác vuông có tia sáng song song nên đồng dạng, chiều cao cây là 1,5 × 8/2 = 6 m. Nếu đo bằng đường ngắm, phải lấy chênh lệch chiều cao so với mắt: mắt cao 1,5 m, cọc cao 2 m cách mắt theo phương ngang 1 m, cây cách mắt 12 m; đỉnh cọc và đỉnh cây cùng trên tia ngắm. Từ đồng dạng, phần chiều cao cây trên tầm mắt là (2−1,5)×12/1=6 m, cây cao 7,5 m.
+
+**Hai dây chéo giữa hai cột.** Hai cột cao 4 m và 6 m đặt trên cùng mặt đất ngang, nối đỉnh mỗi cột với chân cột kia. Gọi giao điểm hai dây là I, chân đường vuông góc từ I xuống đất là H, khoảng cách hai chân cột là L. Gọi h=IH; đồng dạng theo g.g cho hai đoạn từ H đến hai chân cột có độ dài lần lượt hL/6 và hL/4. Tổng bằng L nên h/6+h/4=1, suy ra h=12/5 m. Cần xác định đúng hai tam giác vuông có chung chiều cao h.
 
 **Ôn lại:**
 
