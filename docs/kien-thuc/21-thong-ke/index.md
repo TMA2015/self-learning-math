@@ -50,6 +50,8 @@ Không phải cứ nhìn thấy chữ số thì dữ liệu đã là một **đ�
 | **Định tính** (phân loại) | Màu áo: xanh, đỏ; mức xếp loại: tốt, khá, đạt | Mô tả **nhóm hoặc loại**; một số loại có thể sắp theo thứ tự, nhưng không cộng/trừ các nhãn |
 | **Định lượng rời rạc** | Số anh chị em: `0, 1, 2, ...` | Thu được bằng **đếm**; chỉ có những giá trị phù hợp đơn vị đếm |
 | **Định lượng liên tục** | Chiều cao `151,5 cm`, khối lượng `42,3 kg` | Thu được bằng **đo lường**; phép đo thực tế được ghi với độ chính xác nhất định |
+
+Dữ liệu rời rạc có các giá trị tách biệt, không nhất thiết chỉ là số nguyên: điểm theo thang 0; 0,5; 1; …; 10 là rời rạc. Dữ liệu liên tục có thể nhận mọi giá trị trong một khoảng; chiều cao đo rồi làm tròn đến centimét vẫn là dữ liệu về đại lượng liên tục. Không phân loại chỉ bằng cách nhìn dấu phẩy thập phân.
 | **Mã định danh** | Số áo cầu thủ, mã học sinh | Dù viết bằng chữ số, nó chỉ dùng **nhận diện**, không phải số lượng để cộng hay tính trung bình |
 
 Trong dữ liệu định tính, phân biệt loại có thể sắp xếp theo mức độ (chưa đạt, đạt, tốt) và loại không có thứ tự mức độ tự nhiên (tên tỉnh, môn thể thao, mã tuyến xe). Mã có thể được xếp theo thứ tự chữ/số để tra cứu, nhưng thứ tự đó không mang nghĩa mức độ của đối tượng.
@@ -105,7 +107,7 @@ Khi đọc biểu đồ cột phải kiểm tra:
 
 **Ví dụ.** Số sách 120,150,180,150, mỗi vạch 30 cuốn: cột cao lần lượt 4,5,6,5 khoảng chia. Khi vẽ từ bảng, đặt tên biểu đồ, ghi tên nhóm ở trục ngang, đơn vị ở trục đứng, chọn thang chia đều, vẽ cột cùng chiều rộng và đúng giá trị. Có thể dùng biểu đồ thanh ngang với vai trò hai trục đổi chỗ.
 
-Nếu biểu diễn thu chi -7, 3, 5 nghìn đồng, cột đầu đi từ 0 xuống -7, hai cột sau hướng lên; tổng là 1 nghìn đồng. Nếu trục có dấu ngắt ở gần gốc, đọc số tại vạch ghi trên trục, không suy giá trị gấp đôi chỉ vì một cột trông cao gấp đôi. Cột không có chiều cao tại nhóm đã ghi và giá trị bằng 0 khác với nhóm không có dữ liệu; kiểm chú thích của biểu đồ.
+Nếu biểu diễn thu chi -7, 3, 5 nghìn đồng, cột đầu đi từ 0 xuống -7, hai cột sau hướng lên; tổng là 1 nghìn đồng. Nếu trục có dấu ngắt ở gần gốc, đọc số tại vạch ghi trên trục, không suy giá trị gấp đôi chỉ vì một cột trông cao gấp đôi. Ví dụ trục đứng bắt đầu từ 80, hai cột ghi 81 và 82; chiều cao phần vẽ là 1 và 2, nhưng tỉ số số liệu là 82/81, không phải 2. Nếu số liệu là phần trăm, chênh lệch là 1 điểm phần trăm; mức tăng tương đối là 1/81, khoảng 1,23%. Cột không có chiều cao tại nhóm đã ghi và giá trị bằng 0 khác với nhóm không có dữ liệu; kiểm chú thích của biểu đồ.
 
 <div data-thcs-cd-application="STA21MICRO_012">Vận dụng chưa tải.</div>
 
@@ -126,6 +128,8 @@ Cần quan sát:
 > Không chỉ đọc từng điểm riêng lẻ; mục tiêu chính của biểu đồ đoạn thẳng là nhìn được **xu hướng thay đổi theo thời gian**.
 
 **Ví dụ.** 6h,9h,12h có nhiệt độ 20,24,29°C; tăng lần lượt 4°C và 5°C. Không suy giá trị ngoài các mốc. Khi so tốc độ tăng, xét cả khoảng thời gian; đọc đúng thang trục, không so độ dốc trên hai biểu đồ có thang khác nhau.
+
+Ví dụ ngày 1, 2, 6 có số lượt truy cập 30, 36, 52. Mức tăng trung bình ở khoảng đầu là 6 lượt/ngày, ở khoảng sau là 16/4=4 lượt/ngày. Nếu vẽ các mốc cách đều nhau dù khoảng thời gian khác nhau, độ dốc nhìn thấy không phản ánh đúng mức tăng theo ngày. Cùng một dãy số, hai cách chọn thang đứng có thể tạo cảm giác biến động mạnh hoặc nhẹ khác nhau; cần đọc giá trị và khoảng thời gian thực.
 
 **Vẽ và đọc hai dãy.** Dữ liệu giả định về lượng sách mượn của hai tổ:
 
@@ -161,6 +165,8 @@ Nếu một nhóm chiếm `p%` thì góc ở tâm của hình quạt tương ứ
 ![Biểu đồ quạt tròn minh họa các tỉ lệ phần trăm và góc ở tâm tương ứng](../../assets/statistics/21/21-bieu-do-quat-tron.svg)
 
 > Chỉ dùng biểu đồ quạt tròn khi các phần thuộc cùng một tổng thể. Tổng các tỉ lệ phải bằng `100%` (sai khác rất nhỏ có thể xuất hiện do làm tròn).
+
+Các nhóm phải không chồng lặp và bao phủ toàn bộ tổng thể. Ví dụ khảo sát 100 học sinh được chọn nhiều môn: 70 chọn Toán, 55 chọn Văn, 30 chọn Anh. Tỉ lệ theo số học sinh lần lượt là 70%, 55%, 30%, tổng 155%; dùng biểu đồ cột để so sánh, không vẽ quạt tròn theo ba tỉ lệ này. Nếu muốn biểu diễn cơ cấu **lượt chọn**, tổng là 155 lượt, khi đó có thể tính ba tỉ lệ trên tổng 155 và ghi rõ đơn vị là lượt chọn, không phải học sinh.
 
 **Ví dụ.** 300 học sinh, 40% chọn bóng đá: 120 học sinh, góc 144°. Hai hình quạt cùng kích thước biểu diễn cùng tỉ lệ; nửa hình tròn là 50%, một phần tư là 25%.
 
