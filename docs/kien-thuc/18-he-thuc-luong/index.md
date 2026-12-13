@@ -93,7 +93,7 @@ Cả hai tỉ số dương và không dùng cạnh huyền. Nếu đối=3, kề
 >
 > Với hai góc nhọn \(\alpha+\beta=90^\circ\), \(\sin\alpha=\cos\beta,\ \cos\alpha=\sin\beta,\ \tan\alpha=\cot\beta,\ \cot\alpha=\tan\beta\).
 
-Từ Pythagore chia cho bình phương cạnh huyền, suy \(\sin^2\alpha+\cos^2\alpha=1\). Chia sin cho cos, suy \(\tan\alpha=\sin\alpha/\cos\alpha\); đổi vai được cot=cos/sin và tan·cot=1. Vì góc nhọn, các mẫu dương. Ví dụ sin 72°=cos 18°.
+Từ Pythagore chia cho bình phương cạnh huyền, suy \(\sin^2\alpha+\cos^2\alpha=1\). Chia sin cho cos, suy \(\tan\alpha=\sin\alpha/\cos\alpha\); đổi vai được cot=cos/sin và tan·cot=1. Vì góc nhọn, các mẫu dương. Ví dụ sin 72°=cos 18°. Vì \(\tan25^\circ=\cot65^\circ\) và \(\tan34^\circ\cot34^\circ=1\), biểu thức \(\dfrac{\tan25^\circ}{\cot65^\circ}-\tan34^\circ\cot34^\circ=0\). Nếu biết \(\sin\alpha=5/13\), dùng hệ thức bình phương và \(\cos\alpha>0\) được \(\cos\alpha=12/13,\ \tan\alpha=5/12,\ \cot\alpha=12/5\).
 
 ### 3.4. Góc đặc biệt
 <span id="34a-gia-tri-luong-giac-cua-cac-goc-ac-biet"></span>
@@ -127,7 +127,7 @@ Ví dụ c=20 cm và tan B=3/4 thì b=15 cm, a=25 cm. Các công thức suy tr�
 
 ### 4.2. Tìm góc và dùng máy tính
 
-Biết hai cạnh, chọn tỉ số chứa hai cạnh ấy. Ví dụ b=3, c=4, tan B=3/4; ở chế độ DEG, \(B=\tan^{-1}(3/4)\approx36{,}87^\circ\), \(C\approx53{,}13^\circ\). Phím lượng giác ngược tìm góc, không phải phép lấy nghịch đảo. Nếu cot B=k>0 thì B=tan⁻¹(1/k). \(1^\circ=60'\), \(1'=60''\); 24°18'=24,3°. Giữ chính xác trung gian, làm tròn cuối.
+Biết hai cạnh, chọn tỉ số chứa hai cạnh ấy. Ví dụ b=3, c=4, tan B=3/4; ở chế độ DEG, \(B=\tan^{-1}(3/4)\approx36{,}87^\circ\), \(C\approx53{,}13^\circ\). Phím lượng giác ngược tìm góc, không phải phép lấy nghịch đảo. Nếu cot B=k>0 thì B=tan⁻¹(1/k). \(1^\circ=60'\), \(1'=60''\); 24°18'=24,3°. Giữ chính xác trung gian, làm tròn cuối. Ví dụ \(\cos47^\circ18'\approx0{,}678\); nếu \(\cot\alpha=2\) thì \(\alpha\approx26{,}565051^\circ=26^\circ33'54''\), làm tròn đến phút là \(26^\circ34'\). Nếu số phút làm tròn thành 60, tăng số độ thêm 1.
 
 <div data-thcs-cd-application="GEO18MICRO_011">Vận dụng chưa tải.</div>
 
@@ -142,7 +142,7 @@ Biết hai cạnh, chọn tỉ số chứa hai cạnh ấy. Ví dụ b=3, c=4, t
 | Cạnh huyền và góc nhọn | Sin, cos |
 | Một cạnh góc vuông và góc nhọn | Tan/cot, sin/cos |
  
-Góc nhọn còn lại bằng 90° trừ góc đã biết. Kiểm cạnh huyền dài nhất và hai góc nhọn phụ nhau.
+Góc nhọn còn lại bằng 90° trừ góc đã biết. Kiểm cạnh huyền dài nhất và hai góc nhọn phụ nhau. Nếu biết góc B=30° và cạnh đối b=6 cm, tìm \(a=b/\sin30^\circ=12\) cm, \(c=b/\tan30^\circ=6\sqrt3\) cm; C=60°. Có thể giải không dùng Pythagore bằng cách tìm góc từ hai cạnh rồi dùng sin hoặc cos. Hình thoi có hai đường chéo dài \(6\) và \(2\sqrt3\) cm: nửa đường chéo tạo tam giác vuông có hai cạnh \(3,\sqrt3\). Góc giữa đường chéo dài và cạnh là 30°, nên các góc hình thoi là 60° và 120°.
 
 ## 5. Đo chiều cao và khoảng cách
 
@@ -160,6 +160,14 @@ Góc nâng đo từ phương ngang lên tia nhìn; góc hạ đo từ phương n
 <span id="meo-giai-bai"></span>
 
 Người đứng cách chân tháp 30 m trên mặt đất ngang, góc nâng đến đỉnh 45°, mắt cao 1,6 m. Độ chênh cao so với mắt là \(30\tan45^\circ=30\) m, chiều cao tháp 31,6 m. Nếu quan sát từ hai vị trí, vẽ hai tam giác chung độ chênh cao rồi lập hệ thức; không lấy khoảng cách nghiêng thay khoảng cách ngang. Với góc hạ, độ chênh cao là phần giảm độ cao so với điểm quan sát.
+
+**Ví dụ — hai vị trí quan sát.** Hai điểm N,M,A thẳng hàng theo thứ tự đó, A là chân tháp, NM=12 m; góc nâng tại M là 60°, tại N là 45°, máy ngắm cao 1,5 m. Đặt MA=x; độ chênh cao \(h=x\sqrt3=x+12\), suy ra \(x=12/(\sqrt3-1)\approx16{,}39\) m. Chiều cao là \(h+1{,}5\approx29{,}9\) m.
+
+**Ví dụ — dốc, chiều dài nghiêng và vận tốc.** Dốc dài 5 m, nâng cao 0,4 m: \(\sin\alpha=0{,}4/5\), nên \(\alpha\approx4{,}59^\circ\); nếu yêu cầu góc nhỏ hơn 6° thì đạt. Một vật chuyển động thẳng đều 300 km/h theo hướng nghiêng 30° lên trên trong 2 phút đi được 10 km; độ tăng cao là \(10\sin30^\circ=5\) km. Ngược lại, biết cần tăng cao 3 km, quãng đường nghiêng là \(3/\sin30^\circ=6\) km, thời gian 1,2 phút.
+
+**Ví dụ — đưa hình không vuông về tam giác vuông.** Tam giác ABC có BC=12 cm, B=45°, C=30°. Hạ AH xuống BC, đặt AH=h. Khi đó BH=h, CH=\(h\sqrt3\), nên \(h=12/(1+\sqrt3)=6(\sqrt3-1)\) cm. Nếu C tù, chân H nằm ngoài đoạn BC: chẳng hạn CA=10 cm, BC=12 cm, C=120°, H nằm trên tia đối của CB, CH=\(10\cos60^\circ=5\), AH=\(5\sqrt3\); BH=17, nên AB=\(\sqrt{17^2+75}=\sqrt{364}\) cm.
+
+**Ví dụ — phản chiếu, cây gãy và mặt cắt.** Trên đất ngang, gương đặt giữa người và cây; mắt cao 1,6 m, cách gương 2 m, gương cách cây 9 m. Hai tam giác vuông đồng dạng (góc tới bằng góc phản xạ), nên cây cao \(1{,}6\cdot9/2=7{,}2\) m. Cây gãy, ngọn chạm đất cách gốc 6 m, tạo góc 30° với đất: chiều cao ban đầu \(6\tan30^\circ+6/\cos30^\circ=6\sqrt3\) m. Mặt cắt đập hình thang có mặt trên rộng 4 m, cao 3 m, hai độ dốc tan lần lượt 1 và 1,5: hai phần nhô ngang là 3 và 2 m, đáy rộng 9 m; hai sườn dài \(3\sqrt2,\sqrt{13}\) m.
 
 <div data-thcs-cd-application="GEO18MICRO_015">Vận dụng chưa tải.</div>
 
