@@ -198,6 +198,12 @@ Khi tính xác suất bằng cách đếm, thực hiện bốn bước: mô tả
 
 Hai xúc xắc phân biệt, cân đối, gieo độc lập có 36 cặp có thứ tự. Tổng 2 chỉ có (1;1), tổng 7 có sáu cặp: (1;6),(2;5),(3;4),(4;3),(5;2),(6;1). Xác suất 1/36 và 1/6, không phải 1/11.
 
+**So sánh hai người chơi.** A chọn đều một thẻ trong {1,3,5}, B chọn đều một thẻ trong {2,3,4}, độc lập. Trong 9 cặp đồng khả năng, A thắng (số lớn hơn) ở (3;2),(5;2),(5;3),(5;4), B thắng ở (1;2),(1;3),(1;4),(3;4), hòa ở (3;3). Xác suất lần lượt 4/9, 4/9, 1/9. Không bỏ kết quả hòa khi so sánh khả năng thắng.
+
+**Ghép chữ số.** Từ ba thẻ 1,2,3, rút hai thẻ không hoàn lại và ghép theo thứ tự thành số có hai chữ số. Sáu số đồng khả năng là 12,13,21,23,31,32; hai số chẵn 12,32 nên xác suất là 1/3. Nếu có thẻ 0 thì phải xét điều kiện hàng chục khác 0 và quy tắc lấy thẻ trước khi kết luận đồng khả năng.
+
+**Biến cố hoặc.** Gieo hai xúc xắc như trên, biến cố “ít nhất một con ra 6” có 6+6−1=11 cặp thuận lợi, vì (6;6) được đếm hai lần. Xác suất 11/36. Biến cố “đúng một con ra 6” có 10 cặp, xác suất 5/18.
+
 <div data-thcs-cd-application="PRO23MICRO_022">Vận dụng chưa tải.</div>
 
 ## 5. Mở rộng và chọn chiến lược
