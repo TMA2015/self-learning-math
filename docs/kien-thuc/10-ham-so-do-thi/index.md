@@ -43,7 +43,9 @@ Khi đó:
 
 \(f(1) = 5\)
 
-Hai giá trị x khác nhau có thể cho cùng một y; điều không được phép là một x cho hai y khác nhau.
+Hai giá trị x khác nhau có thể cho cùng một y; điều không được phép là một x cho hai y khác nhau. Ví dụ bảng có các cặp (1;4), (2;4), (3;4) mô tả hàm hằng trên ba đầu vào; bảng (1;4), (2;4), (1;5) không mô tả hàm số của x. Nếu hàm cho bằng bảng chỉ có ba đầu vào thì đồ thị chỉ có ba điểm, không tự nối thành đường thẳng dù các điểm thẳng hàng.
+
+**Điền bảng theo cả hai chiều.** Với \(f(x)=6/x,\ x\ne0\), \(f(-2)=-3\). Biết \(f(x)=4\), giải \(6/x=4\) được x=3/2, thỏa điều kiện. Không phải mọi y đều có x tương ứng: chẳng hạn f(x) không thể bằng 0.
 
 **Bảng giá trị**
 
@@ -92,7 +94,7 @@ Tính \(f(4)\).
 <span id="loi-1-ao-toa-o"></span>
 <span id="loi-6-thay-toa-o-sai-vi-tri"></span>
 
-Mặt phẳng tọa độ gồm hai trục số vuông góc tại gốc tọa độ O. Hai trục có chiều dương và đơn vị độ dài được quy ước trên hình:
+Mặt phẳng tọa độ gồm hai trục số vuông góc tại gốc tọa độ O. Hai trục có chiều dương và đơn vị độ dài được quy ước trên hình. Đơn vị hai trục có thể khác nhau nếu được ghi rõ: trục hoành mỗi ô 1 giờ, trục tung mỗi ô 5°C, điểm cách O hai ô sang phải và bốn ô lên trên có tọa độ (2;20), không phải (2;4). Đọc từng thang riêng:
 
 - trục hoành \(Ox\)
 - trục tung \(Oy\)
@@ -136,6 +138,8 @@ Xét \(y = 2x + 1\).
 **Trực quan – điểm thuộc và không thuộc đồ thị**
 
 ![Mặt phẳng tọa độ và ví dụ điểm thuộc, không thuộc đường thẳng](../../assets/infographics/10/10-05-mat-phang-toa-do-diem.svg)
+
+**Đọc đồ thị đã cho.** Trên đồ thị \(y=f(x)\), muốn tìm f(2), từ 2 trên Ox dóng song song Oy đến đồ thị rồi đọc tung độ. Muốn tìm mọi x sao cho f(x)=3, kẻ đường ngang y=3 và đọc hoành độ của mọi giao điểm; có thể không có, có một hoặc nhiều giá trị. Ví dụ đồ thị một hàm chỉ gồm các điểm (0;5), (1;7), (2;5), (3;4), thì f(1)=7 và f(x)=5 có hai nghiệm x=0,2; không suy giá trị f(1,5) nếu bảng không cho. Khi đồ thị là đường cong liên tục biểu diễn số đo, đọc giá trị gần đúng theo thang chia, phân biệt thời điểm đúng bằng một mức với khoảng thời gian cao hơn mức đó.
 
 Điểm nằm “gần” đường thẳng chưa đủ. Muốn kết luận một điểm thuộc đồ thị, tọa độ của nó phải thỏa **đúng phương trình** của đồ thị.
 
@@ -186,7 +190,7 @@ Trong đó:
 - \(a\) là hệ số góc
 - \(b\) là tung độ gốc
 
-Đồ thị là một **đường thẳng**.
+Đồ thị là một **đường thẳng**. Ví dụ \(y=(4-6x)/2=-3x+2\) là hàm số bậc nhất; \(y=0x+2\) không phải. Đổi công thức về đúng dạng rồi mới đọc a, b. Nếu có tham số m, chẳng hạn \(y=(m-2)x+1\), cần m khác 2 để là hàm số bậc nhất.
 
 **Ý nghĩa của \(b\)**
 
@@ -218,6 +222,8 @@ Cách nhìn này giúp tránh học thuộc rời rạc “\(a\) là hệ số g
 Khi \(a>0\), hàm số đồng biến; khi \(a<0\), hàm số nghịch biến. Khi \(a=0\), hàm hằng không phải hàm số bậc nhất.
 
 **Lỗi thường gặp.** Dấu của a, không phải b, quyết định chiều biến thiên.
+
+**Vận dụng hàm bậc nhất theo miền.** Một dịch vụ giả định tính 10 nghìn đồng cho kilômét đầu và 12 nghìn cho mỗi kilômét tiếp theo, chỉ xét \(1\le x\le20\). Chi phí \(T(x)=10+12(x-1)=12x-2\) nghìn đồng. T(6)=70; nếu T(x)=118 thì x=10, nằm trong miền. Nếu T(x)=250 thì x=21, không phù hợp với công thức trong miền đã cho. Không kéo dài công thức ra ngoài miền mà đề quy định. Một thiết bị giá ban đầu 30 triệu, giảm giá trị 6 triệu mỗi năm theo mô hình khấu hao đều: \(V(t)=30-6t\), \(0\le t\le5\). Sau 2 năm V=18; V=12 khi t=3, không dùng công thức để kết luận giá trị âm sau 5 năm.
 
 <div data-thcs-cd-application="FUN10MICRO_007">Vận dụng chưa tải.</div>
 
@@ -526,6 +532,12 @@ Ta có:
 \(m = 2\).
 
 **Lỗi thường gặp.** Tìm được hoành độ chưa đủ; thay vào công thức để tìm tung độ và kiểm lại ở cả hai đường.
+
+**Ví dụ – Viết công thức từ điểm và hệ số góc.** Đường thẳng song song \(y=-3x+1\), đi qua (2;5), có dạng \(y=-3x+b\). Thay điểm được \(5=-6+b\), b=11. Vì 11 khác 1 nên hai đường thẳng song song, không trùng. Nếu đề cho cắt Ox tại (4;0) và a=2 thì \(0=8+b\), b=-8.
+
+**Ví dụ – Giao trên một trục.** Hai đồ thị \(y=(m+2)x+2m-1\), \(y=x+3\) cắt nhau tại một điểm thuộc Oy khi tung độ gốc bằng nhau: \(2m-1=3\) nên m=2. Kiểm m+2=4 khác 0 và khác 1; giao điểm (0;3). Nếu yêu cầu giao điểm thuộc Ox, đặt cả hai vế y=0 rồi so hoành độ. Không chỉ kiểm hai tung độ gốc mà quên trường hợp trùng nhau.
+
+**Ví dụ – Kết hợp hình học.** Hai đường \(y=x+1\) và \(y=-x+3\) cắt nhau tại A(1;2). Giao điểm với Ox lần lượt B(-1;0), C(3;0). BC=4, chiều cao từ A xuống Ox bằng 2, diện tích ABC bằng 4 (đơn vị diện tích). Khi cần chứng minh hai đường vuông góc trong bài lớp 8, có thể dùng Pythagore đảo: \(AB^2=8,\ AC^2=8,\ BC^2=16\), suy góc BAC vuông. Các bình phương độ dài ở đây tính từ chênh lệch tọa độ ngang và dọc theo Pythagore; không cần dùng trước định lí tổng quát về tích hệ số góc.
 
 ## 4. Parabol
 
