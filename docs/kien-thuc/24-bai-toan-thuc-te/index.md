@@ -118,6 +118,8 @@ Vì vậy giá cuối thấp hơn giá đầu `1%`, không trở lại đúng gi
 
 **Hai khoản tiền có mức thay đổi khác nhau.** Hai khoản gửi giả định có tổng vốn 200 triệu đồng, lãi đơn trong một năm lần lượt 4% và 6%, tổng lãi 10,4 triệu. Gọi x triệu đồng là khoản hưởng 6%, \(0\le x\le200\), khoản còn lại 200−x. Lập \(0{,}06x+0{,}04(200-x)=10{,}4\), suy x=120. Kiểm lãi hai khoản: 7,2+3,2=10,4. Bài hai mặt hàng có mức giảm khác nhau cũng lập tương tự, nhưng dùng hệ số giá sau giảm, không dùng hệ số lãi.
 
+**Lãi kép và khoản gửi thêm (mô hình giả định).** Gửi 100 triệu đồng, sau một năm nhập lãi rồi gửi thêm 50 triệu, cuối năm thứ hai có 176 triệu. Giả sử cùng lãi suất dương mỗi năm và không có phí, đặt \(t=1+r>1\), r là lãi suất viết dạng thập phân. Phương trình \((100t+50)t=176\) có nghiệm 1,1 và −1,6. Lấy t=1,1, tức 10%/năm. Kiểm: năm đầu 110 triệu, thêm 50 triệu, năm sau 176 triệu. Không lấy 150 triệu nhân cùng một hệ số hai năm vì khoản gửi thêm chỉ hưởng lãi một năm.
+
 ![Infographic chuyển động, năng suất và phần trăm](../../assets/infographics/24/24-02-chuyen-dong-nang-suat-phan-tram.svg)
 
 ## 3. Chuyển động và năng suất
@@ -148,6 +150,8 @@ Hai xe đi ngược chiều, gặp nhau: tổng quãng đường bằng khoảng
 
 Với xuôi/ngược dòng, vận tốc thực là vận tốc riêng cộng/trừ vận tốc dòng, cần vận tốc riêng lớn hơn vận tốc dòng để đi ngược. Nếu nghỉ dọc đường, thời gian hành trình gồm cả thời gian nghỉ. Chẳng hạn cách nhau 120 km, đi về phía nhau với 40 và 60 km/h, cùng xuất phát, gặp sau 120/(40+60)=1,2 giờ.
 
+**Tìm vận tốc qua thời gian đi và về.** Ca nô đi 48 km xuôi dòng rồi về 48 km ngược dòng, dòng chảy 2 km/h, tổng thời gian chạy 7 giờ. Gọi v là vận tốc riêng (km/h), \(v>2\). Lập \(48/(v+2)+48/(v-2)=7\); khử mẫu được \(7v^2-96v-28=0\). Nghiệm 14 và \(-2/7\); lấy 14. Kiểm thời gian 3+4=7 giờ. Nếu tổng thời gian gồm cả nghỉ thì trừ thời gian nghỉ trước khi lập phương trình.
+
 ### 3.2. Năng suất và công việc
 
 <span id="35-bai-toan-nang-suat"></span>
@@ -171,6 +175,10 @@ Ví dụ, nếu một người làm việc với năng suất không đổi và 
 Một người làm xong trong 6 giờ, người kia 3 giờ: mỗi giờ cùng làm 1/6+1/3=1/2 công việc, xong sau 2 giờ. Không cộng hai thời gian hoàn thành riêng.
 
 **Ví dụ – Sớm hạn và vượt kế hoạch.** Một tổ dự kiến làm trong 20 ngày với x sản phẩm/ngày; thực tế mỗi ngày làm thêm 3 sản phẩm, hoàn thành sau 18 ngày và vượt kế hoạch 12 sản phẩm. Lập \(18(x+3)=20x+12\), suy x=21. Kế hoạch 420 sản phẩm; thực tế 432. Không dùng phương trình 18(x+3)=20x nếu đề nói vượt kế hoạch.
+
+**Cùng tổng khối lượng, thay đổi số đơn vị.** Dự kiến dùng n xe chở đều 96 tấn hàng. Bớt hai xe thì mỗi xe còn lại phải chở thêm 4 tấn, giả sử đủ tải. Điều kiện n nguyên, n>2. Lập \(96/(n-2)-96/n=4\), được \(n^2-2n-48=0\); nghiệm 8 và −6, chỉ nhận 8 xe. Kiểm: trước 12 tấn/xe, sau 16 tấn/xe. Bài năng suất cố định tổng số sản phẩm cũng dùng hai thương tương tự.
+
+**Hai người cùng làm, biết chênh thời gian riêng.** Người thứ nhất làm riêng nhanh hơn người thứ hai 3 giờ; cùng làm xong trong 2 giờ. Gọi x>0 là thời gian riêng của người thứ nhất, thời gian thứ hai x+3. Lập \(1/x+1/(x+3)=1/2\), được \(x^2-x-6=0\), nghiệm 3 và −2. Lấy 3 giờ và 6 giờ, kiểm \(1/3+1/6=1/2\).
 
 ## 4. Phương trình và hệ phương trình
 
