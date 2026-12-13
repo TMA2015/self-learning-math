@@ -16,14 +16,32 @@ const UI=new Set([
 const META=new Set(["AGENTS.md","governance/SLM_TECHNICAL_STANDARD.md","governance/SLM_TRANSITION.md","governance/SLM_PROJECT_INSTRUCTIONS.md","governance/SLM_CONTENT_STANDARD.md","governance/TOAN_THCS_MASTER_PLAN.md"]);
 const ACTIVE=new Set([".github/workflows/qa-pr.yml",".github/workflows/thpt-scoped-release-qa.yml",".github/workflows/deploy.yml"]);
 const QA=new Set(["scripts/qa-current-product.cjs","scripts/test-math-actions-isolation-r1.js","scripts/test-math-learner-nav-library-r2-browser.py","scripts/test-thpt-r4-preview-browser.js","scripts/test-sgk-ui-components.cjs","scripts/test-floating-ai-tutor-v1.js",...ACTIVE]);
+// Canonical THCS Topic public inputs, not a batch allowlist. Shared
+// topic adapters retain all current learner and data-protection tests.
+const TOPICS=["01-ban-do-chuong-trinh","02-so-va-phep-tinh","03-ti-le-ti-le-thuc","04-bieu-thuc-dai-so","05-7-hang-dang-thuc","06-phan-tich-da-thuc","07-phan-thuc-dai-so","08-phuong-trinh-bat-phuong-trinh","09-he-phuong-trinh","10-ham-so-do-thi","11-can-thuc","12-phuong-trinh-bac-hai-viete","13-goc-va-duong-thang","14-tam-giac","15-duong-dong-quy","16-tu-giac","17-thales-dong-dang","18-he-thuc-luong","19-duong-tron","20-hinh-hoc-tong-hop","21-thong-ke","22-dai-luong-dac-trung","23-xac-suat","24-bai-toan-thuc-te","25-tong-hop-on-thi-10"];
+const topicAdapters=new Set(["hooks/entrance10_links_r20.py","docs/assets/javascripts/anchor-library-v1.js","docs/assets/javascripts/anchor-topic-related-v1.js","docs/assets/javascripts/assessment-engine-v1.js","docs/assets/javascripts/knowledge-ui-v1.js","docs/assets/javascripts/practice-engine-v2.js","docs/assets/javascripts/practice-role-consolidation-pilot-v2.js","docs/assets/javascripts/topic-workspace-v1.js","docs/assets/javascripts/written-self-check-v1.js"]);
+const topicQA=new Set(["scripts/test-math-knowledge-entrance10-r20.js","scripts/test-math-knowledge-entrance10-r20-browser.py"]);
+const bankRoot="docs/assets/data/practice/";
+const topicVersion=slug=>({"02":"v4","03":"v4","04":"v6","21":"v2"}[slug.slice(0,2)]||"v1");
+const topicManifest=slug=>slug+"-"+topicVersion(slug)+".manifest.json";
+function topicInput(status,p){
+ if(status==="M"&&(topicAdapters.has(p)||TOPICS.some(s=>p==="docs/kien-thuc/"+s+"/index.md")))return true;
+ if(["A","M"].includes(status)&&p.startsWith(bankRoot)){
+  const name=p.slice(bankRoot.length);
+  return TOPICS.slice(1).some(s=>name===topicManifest(s)?status==="M":name.startsWith(s+"-")&&/^[a-z0-9-]+\.json$/.test(name)&&!name.includes(".manifest."));
+ }
+ return status==="M"&&/^docs\/assets\/(?:(?:geometry|infographics|modeling|probability|review|statistics)\/(?:0[1-9]|1[0-9]|2[0-5])\/[a-z0-9-]+|diagrams\/practice\/(?:0[1-9]|1[0-9]|2[0-5])\/[A-Za-z0-9_-]+)\.svg$/.test(p);
+}
 const retiredWorkflow=p=>/^\.github\/workflows\/[^/]+\.ya?ml$/.test(p)&&!ACTIVE.has(p);
 function classify(rows){
- const seen=new Set();let ui=false,controls=false;
+ const seen=new Set();let ui=false,controls=false,topic=false;
  if(!rows.length)return {scope:"METADATA",deploy:false};
  for(const [status,p] of rows){
   if(!p||seen.has(p)||!["A","M","D"].includes(status))return {scope:"HOLD",deploy:false,reason:"unknown status or duplicate"};
   seen.add(p);
   if(META.has(p)&&status==="M")continue;
+  if(topicInput(status,p)){topic=true;continue;}
+  if(topicQA.has(p)&&status==="M"){controls=true;continue;}
   if(UI.has(p)&&status==="M"){ui=true;continue;}
   if(QA.has(p)&&(status==="M"||status==="A"&&["scripts/qa-current-product.cjs","scripts/test-sgk-ui-components.cjs"].includes(p))){controls=true;continue;}
   if(retiredWorkflow(p)&&status==="D"){controls=true;continue;}
@@ -32,7 +50,7 @@ function classify(rows){
   if(/^(?:prototypes\/(?:thcs|thpt)\/|docs\/thpt-preview\/|docs\/hoc-theo-lop\/)/.test(p))return {scope:"HOLD_SOURCE",deploy:false,reason:p};
   return {scope:"HOLD",deploy:false,reason:p};
  }
- return {scope:ui?"SHARED_UI":controls?"QA_CONTROL":"METADATA",deploy:ui};
+ return {scope:topic?"THCS_TOPIC":ui?"SHARED_UI":controls?"QA_CONTROL":"METADATA",deploy:topic||ui};
 }
 function git(...args){return cp.execFileSync("git",args,{cwd:root,encoding:"utf8",maxBuffer:64*1024*1024}).trimEnd()}
 function run(cmd,args,env=process.env){cp.execFileSync(cmd,args,{cwd:root,stdio:"inherit",env})}
@@ -64,7 +82,74 @@ function selfTest(){
  for(const row of [["D",ui[0][1]],["A","unknown"],["M","docs/assets/javascripts/learner-evidence-v1.js"],["M","docs/assets/data/assessment/private.json"],["M","docs/assets/javascripts/thpt-golden-runtime-v1.js"],["M","mkdocs.yml"],["M","docs/tien-do-hoc-tap/index.md"],["M","scripts/guard-w9-candidate-publication-r1.js"],ui[0]])assert.equal(classify([...ui,row]).scope,"HOLD");
  assert.equal(classify([["A","prototypes/thcs/content-drafts/new.md"]]).scope,"HOLD_SOURCE");
  assert.equal(classify([["M","docs/thpt-preview/sgk/chuong-i/bai-1.md"]]).scope,"HOLD_SOURCE");
- console.log("PASS QA plan metadata, shared UI, control and fail-closed source/protected/unknown/delete/duplicate");
+ const topic=[["M","docs/kien-thuc/10-ham-so-do-thi/index.md"],["M",bankRoot+topicManifest(TOPICS[9])],["A",bankRoot+TOPICS[9]+"-supplement-v1.json"]];
+ assert.deepEqual(classify([...topic,...ui]),{scope:"THCS_TOPIC",deploy:true});
+ for(const row of [["D",topic[0][1]],["M","docs/kien-thuc/99-unknown/index.md"],["A",bankRoot+"unknown-v1.json"],["M",bankRoot+"10-ham-so-do-thi-v99.manifest.json"],["M","docs/assets/data/assessment/private.json"],["M","docs/assets/javascripts/learner-evidence-v1.js"],["M","docs/assets/javascripts/thpt-golden-runtime-v1.js"],["A","docs/assets/geometry/13/unknown.svg"],["M","docs/assets/data/written-exercises/written-exercise-library-v1.json"]])assert(classify([...topic,row]).scope.startsWith("HOLD"),row.join(" "));
+ console.log("PASS QA plan metadata, shared UI, THCS topic, control and fail-closed source/protected/unknown/delete/duplicate");
+}
+// Validate the actual current bank contract and preserve historical source
+// identity, key indexes and rich answer rules. This is not academic approval.
+function topicSource(base,rows){
+ const read=p=>JSON.parse(fs.readFileSync(path.join(root,p),"utf8"));
+ const before=p=>JSON.parse(git("show",base+":"+p));
+ const referenced=new Set(),globalIds=new Set(),priorIds=new Set();
+ let total=0,added=0;
+ const mutable=new Set(["question","options","explanation"]);
+ for(const slug of TOPICS.slice(1)){
+  const p=bankRoot+topicManifest(slug),m=read(p),old=before(p);
+  referenced.add(p);
+  assert.equal(m.schema,"practice-bank-manifest-v1");assert.equal(m.topic.id,slug);
+  for(const k of Object.keys(old))if(!["sources","question_count","skill_labels","skill_groups","practice_levels"].includes(k))assert.deepEqual(m[k],old[k],p+" identity "+k);
+  assert.deepEqual(m.sources.slice(0,old.sources.length),old.sources,p+" historical sources");
+  for(const [k,v] of Object.entries(old.skill_labels))assert.equal(m.skill_labels[k],v,p+" historical skill");
+  for(const g of old.skill_groups){const n=m.skill_groups.find(x=>x.id===g.id);assert(n,p+" removed group");assert.equal(n.label,g.label);assert.deepEqual(n.skills.slice(0,g.skills.length),g.skills);}
+  assert.equal(new Set(m.sources).size,m.sources.length,p+" repeated chunk");
+  const all=m.sources.flatMap(name=>{assert(name.startsWith(slug+"-")&&/^[a-z0-9-]+\.json$/.test(name),name);referenced.add(bankRoot+name);const c=read(bankRoot+name);assert(Array.isArray(c.questions),name);return c.questions;});
+  const previous=old.sources.flatMap(name=>before(bankRoot+name).questions),byId=new Map(all.map(q=>[q.id,q]));
+  assert.equal(previous.length,old.question_count,p+" baseline count");assert.equal(all.length,m.question_count,p+" count");assert.equal(byId.size,all.length,p+" repeated ID");
+  for(const q of previous){assert(!priorIds.has(q.id),q.id+" duplicate prior ID");priorIds.add(q.id);const n=byId.get(q.id);assert(n,q.id+" removed");
+   for(const k of new Set([...Object.keys(q),...Object.keys(n)]))if(!mutable.has(k))assert.deepEqual(n[k],q[k],q.id+" changed protected field "+k);
+   if(q.response_type)assert.deepEqual(n.options,q.options,q.id+" rich answer options");
+  }
+  const prior=new Set(previous.map(q=>q.id));
+  const levelNames=["22","24","25"].includes(slug.slice(0,2))?["basic","apply","combine","advanced"]:["core","apply","combine","advanced"];
+  assert.deepEqual(Object.keys(m.practice_levels).sort(),levelNames.slice().sort(),p+" levels");
+  const levels=Object.values(m.practice_levels).flat();assert.equal(levels.length,all.length);assert.equal(new Set(levels).size,all.length);assert.deepEqual(new Set(levels),new Set(byId.keys()));
+  const core=m.practice_levels.core||[],coreSkills=new Set(core.length?read("docs/assets/data/curriculum/topic"+slug.slice(0,2)+"-learning-workspace.json").cards.filter(c=>c.layer==="KNTT-Core").flatMap(c=>c.skills):[]);
+  assert(m.practice_levels[levelNames[0]].length,p+" empty first level");
+  for(const q of all){
+   assert(q.id&&!globalIds.has(q.id),q.id+" duplicate global ID");globalIds.add(q.id);
+   const skills=Array.isArray(q.tags?.skill)?q.tags.skill:[q.tags?.skill].filter(Boolean);
+   if(core.includes(q.id))assert(skills.length&&skills.every(s=>coreSkills.has(s)),q.id+" outside Core");
+   if(!q.response_type)assert(Array.isArray(q.options)&&q.options.length>=2&&Number.isInteger(q.answer)&&q.answer>=0&&q.answer<q.options.length,q.id+" invalid MCQ");
+   if(!prior.has(q.id)){assert(!q.response_type&&skills.length&&skills.every(s=>m.skill_labels[s])&&q.explanation,q.id+" unbound new item");assert(q.auto_readiness_credit!==true,q.id+" forbidden readiness credit");added++;}
+  }
+  total+=all.length;
+ }
+ for(const [status,p] of rows)if(p.startsWith(bankRoot))assert(referenced.has(p),p+" not an active canonical bank input");
+ console.log("PASS THCS topic bank custody",TOPICS.length-1,total,added,"new IDs; unchanged historical keys, source identity and Core boundary");
+}
+function topicArtifact(){
+ const read=p=>fs.readFileSync(path.join(root,p));
+ const paper=new Set(["01:tu-kiem-tra","22:tu-kiem-tra","24:tu-kiem-tra","25:tu-kiem-tra","02:tu-kiem-tra-tu-luan","03:tu-kiem-tra-tu-luan","21:tu-kiem-tra-tu-luan","23:tu-kiem-tra-tu-luan"]);
+ for(const slug of TOPICS){
+  const id=slug.slice(0,2),prefix="site/kien-thuc/"+slug+"/";
+  const html=read(prefix+"index.html").toString("utf8");
+  assert(html.includes('data-thcs-cd-golden-start="'+id+'"')&&html.includes('data-thcs-cd-golden-end="'+id+'"'),slug+" missing Golden knowledge");
+  for(const part of ["bai-tap","tu-kiem-tra"]){
+   const html=read(prefix+part+"/index.html").toString("utf8");
+   assert(html.includes('data-thcs-cd-golden-page="'+id+':'+part+'"'),slug+" "+part+" missing Golden navigation");
+   if(part==="bai-tap"&&id!=="01")assert(html.includes(topicManifest(slug)),slug+" wrong practice bank");
+  }
+  for(const part of ["tu-kiem-tra","tu-kiem-tra-tu-luan"])if(paper.has(id+":"+part)){
+   const html=read(prefix+part+"/index.html").toString("utf8");
+   assert(html.includes('data-slm-paper-final="1"')&&html.includes("<template data-slm-paper-final-content>")&&html.includes("data-slm-paper-final-submit"),slug+" "+part+" paper boundary");
+  }
+  if(id!=="01"){const mf=topicManifest(slug),manifest=JSON.parse(read(bankRoot+mf));
+   for(const name of [mf,...manifest.sources])assert(read(bankRoot+name).equals(read("site/assets/data/practice/"+name)),name+" artifact source mismatch");
+  }
+ }
+ console.log("PASS Golden THCS topic publication: 75 routes, 8 paper boundaries, 24 exact active public banks");
 }
 function source(base,head){
  const p=plan(base,head);checkWorkflowInventory();
@@ -75,6 +160,7 @@ function source(base,head){
  // All published source inputs are unchanged for the presently supported
  // presentation/control scope. This is source custody, not academic review.
  run("node",["scripts/test-thpt-q18-release-test-router.cjs","--published-source"]);
+ if(p.scope==="THCS_TOPIC")topicSource(base,p.rows);
  console.log("PASS source custody, current READY manifests and V2 handoffs");
 }
 const artifactCheck=`import json,pathlib,re,subprocess
@@ -123,12 +209,15 @@ print("PASS actual 39 chapters/151 lessons/307 routes, all prior routes present,
 `;
 function build(base,head,dir){
  const p=plan(base,head);assert(p.scope!=="METADATA","No build for metadata");
+ assert(process.env.SLM_THCS_CD_GOLDEN_PILOT===undefined||process.env.SLM_THCS_CD_GOLDEN_PILOT==="1","Publication must use Golden THCS Topic");
  run("node",["scripts/qa-thpt-exercise-release.cjs","generate",dir]);
  run("node",["scripts/qa-thpt-exercise-release.cjs","build",dir]);
  run("node",["scripts/test-thpt-g11-chi-public-private-boundary.cjs","--canonical-current"]);
  run("node",["scripts/guard-w9-candidate-publication-r1.js","--release-check"]);
  for(const f of ["thpt-protected-readiness-v1.js","thpt-formative-exposure-v1.js"])assert(!fs.existsSync(path.join(root,"site/assets/javascripts",f)),"Private JS in artifact "+f);
  run("python3",["-c",artifactCheck]);
+ topicArtifact();
+ if(p.scope==="THCS_TOPIC"){run("node",["scripts/test-math-knowledge-entrance10-r20.js"]);run("node",["scripts/test-readiness-coverage-post-wave1-r1.js"]);}
  console.log("PASS current assembled product and publication boundary");
 }
 const lowerProjection=`import importlib.util,json,sys
@@ -198,6 +287,7 @@ async function browser(base,head,dir){
  // Check actual representative Topic rendering using current assembled site.
  run("python3",["scripts/test-thpt-topic-rw1-math-browser.py","--site","--topics=01,07,22"]);
  await currentTutor();
+ if(p.scope==="THCS_TOPIC")run("python3",["scripts/test-math-knowledge-entrance10-r20-browser.py"]);
  run("python3",["scripts/test-math-learner-nav-library-r2-browser.py","--thcs-journey"]);
  run("python3",["scripts/test-math-progress-backup-v1-browser.py"]);
  run("python3",["scripts/test-b1-save-failure-r2-browser.py"]);

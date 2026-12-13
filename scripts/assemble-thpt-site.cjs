@@ -81,7 +81,7 @@ applyR3(path.join(main,"ai"),true);
 applyR3(path.join(main,"roadmap"),true,p=>p==="roadmap/index.html");
  // The same native R3 shell on the 25 canonical Topic Practice and END
  // pages; never apply it to retired previews, Core routes or exam subpages.
- if(process.env.SLM_THCS_CD_GOLDEN_PILOT==="1"){
+ if((process.env.SLM_THCS_CD_GOLDEN_PILOT??"1")==="1"){
   const expected=new Set(["01-ban-do-chuong-trinh","02-so-va-phep-tinh","03-ti-le-ti-le-thuc","04-bieu-thuc-dai-so","05-7-hang-dang-thuc","06-phan-tich-da-thuc","07-phan-thuc-dai-so","08-phuong-trinh-bat-phuong-trinh","09-he-phuong-trinh","10-ham-so-do-thi","11-can-thuc","12-phuong-trinh-bac-hai-viete","13-goc-va-duong-thang","14-tam-giac","15-duong-dong-quy","16-tu-giac","17-thales-dong-dang","18-he-thuc-luong","19-duong-tron","20-hinh-hoc-tong-hop","21-thong-ke","22-dai-luong-dac-trung","23-xac-suat","24-bai-toan-thuc-te","25-tong-hop-on-thi-10"]);
   const seen=new Set();
   applyR3(path.join(main,"kien-thuc"),true,p=>{
@@ -351,7 +351,7 @@ function projectLowerLibrary(chapters,legacy,anchors,digest,exists,topicRoutes){
  check(lowerStable(primaryCounts)===lowerStable({"02":19,"03":7,"04":12,"05":3,"06":2,"07":6,"08":9,"09":5,"10":6,"11":6,"12":6,"13":10,"14":10,"15":3,"16":7,"17":10,"18":5,"19":16,"20":21,"21":19,"23":14}),"C1 primary coverage");
  check(groups.filter(g=>g.kind.startsWith("SGK")).reduce((n,g)=>n+g.items.length,0)===234,"chapter placement coverage");
  check(groups.filter(g=>g.kind==="Chuyên đề").reduce((n,g)=>n+g.items.length,0)===294,"topic coverage");
- return {program:"THCS",groups,a25Consolidated:process.env.SLM_THCS_CD_GOLDEN_PILOT==="1"};
+ return {program:"THCS",groups,a25Consolidated:(process.env.SLM_THCS_CD_GOLDEN_PILOT??"1")==="1"};
 }
 
 const writtenIndex=[];

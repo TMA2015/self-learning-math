@@ -90,7 +90,7 @@ def _interactive_only_next_pilot(src_path: str) -> str:
         if topic == "CT23" else
         '<p class="practice-extra-route"><strong>Ôn thi theo đề:</strong> '
         + ('<a href="../../../luyen-tap/bai-mau-tieu-bieu/?topic=CT25">Bài mẫu tiêu biểu</a> · '
-           if os.environ.get("SLM_THCS_CD_GOLDEN_PILOT") == "1" else
+           if os.environ.get("SLM_THCS_CD_GOLDEN_PILOT", "1") == "1" else
            '<a href="../bai-toan-kinh-dien/">Bài toán kinh điển</a> · '
            '<a href="../kho-bai-mo-neo/">Bài mỏ neo A25</a> · ')
         + 
@@ -307,7 +307,7 @@ def on_files(files, config):
 
 def on_config(config):
     import os
-    if os.environ.get("SLM_THCS_CD_GOLDEN_PILOT") != "1" or not config.nav:
+    if os.environ.get("SLM_THCS_CD_GOLDEN_PILOT", "1") != "1" or not config.nav:
         return config
     # Keep legacy pages in the build; remove only their duplicate discovery entries.
     retired = {"kien-thuc/25-tong-hop-on-thi-10/kho-bai-mo-neo.md", "kien-thuc/25-tong-hop-on-thi-10/bai-toan-kinh-dien.md"}
@@ -377,10 +377,10 @@ def _paper_final_html(output, src):
 def on_page_markdown(markdown, page, config, files):
     import os
     src_path = getattr(getattr(page, "file", None), "src_path", "") or ""
-    if (os.environ.get("SLM_THCS_CD_GOLDEN_PILOT") == "1"
+    if (os.environ.get("SLM_THCS_CD_GOLDEN_PILOT", "1") == "1"
             and src_path.endswith("/tu-kiem-tra-tu-luan.md") and src_path in _PAPER_FINAL_ROUTES):
         return _paper_final_projection(markdown, src_path)
-    if os.environ.get("SLM_THCS_CD_GOLDEN_PILOT") == "1" and src_path == "kien-thuc/25-tong-hop-on-thi-10/kho-bai-mo-neo.md":
+    if os.environ.get("SLM_THCS_CD_GOLDEN_PILOT", "1") == "1" and src_path == "kien-thuc/25-tong-hop-on-thi-10/kho-bai-mo-neo.md":
         # Keep original fallback and links for non-JS clients; the existing catalog adapter forwards discovery.
         return '<div hidden data-slm-a25-legacy="1"></div>\n\n' + markdown
     if src_path=="luyen-tap/tu-luan.md":
@@ -478,7 +478,7 @@ def on_page_markdown(markdown, page, config, files):
     # Same approved four-button navigation for all three learner pages.
     # Retain the original Practice/Readiness body, engine marker and legacy IDs.
     route = re.fullmatch(r"(kien-thuc/[^/]+)/(bai-tap|tu-kiem-tra)\.md", src_path)
-    if os.environ.get("SLM_THCS_CD_GOLDEN_PILOT") == "1" and route:
+    if os.environ.get("SLM_THCS_CD_GOLDEN_PILOT", "1") == "1" and route:
         profile = pilot_topics.get(route[1] + "/index.md")
         if profile:
             topic, previous, following = profile
@@ -614,7 +614,7 @@ def on_page_markdown(markdown, page, config, files):
         aliases = "\n".join(f'<span id="{i}"></span>' for i in ids)
         return view.rstrip() + "\n\n" + aliases + "\n"
 
-    if os.environ.get("SLM_THCS_CD_GOLDEN_PILOT") == "1" and src_path in expanded_knowledge:
+    if os.environ.get("SLM_THCS_CD_GOLDEN_PILOT", "1") == "1" and src_path in expanded_knowledge:
         topic, previous, following = expanded_knowledge[src_path]
         markdown = project_knowledge_without_draft_reference(markdown)
         start, finish = "\n## 1. ", "\n**Ôn lại:**"
@@ -635,7 +635,7 @@ def on_page_markdown(markdown, page, config, files):
             view,
         )
         return view
-    if os.environ.get("SLM_THCS_CD_GOLDEN_PILOT") == "1" and src_path in pilot_topics:
+    if os.environ.get("SLM_THCS_CD_GOLDEN_PILOT", "1") == "1" and src_path in pilot_topics:
         topic, previous, following = pilot_topics[src_path]
         markdown = project_knowledge_without_draft_reference(markdown)
         start = "\n## 1. "
@@ -1097,7 +1097,7 @@ def on_post_page(output, page, config, **kwargs):
     import json
     src = page.file.src_uri
     import os
-    if os.environ.get("SLM_THCS_CD_GOLDEN_PILOT") == "1" and src in _PAPER_FINAL_ROUTES:
+    if os.environ.get("SLM_THCS_CD_GOLDEN_PILOT", "1") == "1" and src in _PAPER_FINAL_ROUTES:
         return _paper_final_html(output, src)
     if src in ("tien-do-hoc-tap/index.md","ban-do-ky-nang/index.md") and _thcs_active_profiles():
         payload=json.dumps(_thcs_progress_index(),ensure_ascii=False,sort_keys=True,separators=(",",":"))

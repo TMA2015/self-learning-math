@@ -1,64 +1,78 @@
 #!/usr/bin/env python3
-"""R20 real-user browser smoke: §6 exam links in both table and bullet Knowledge."""
-import shutil
+"""Current Golden Topic release: actual exam destinations and Final Submit boundary."""
+from pathlib import Path
 from urllib.parse import urlparse, parse_qs
 from playwright.sync_api import sync_playwright
+import re
 
-CHROME=shutil.which("google-chrome") or shutil.which("chromium")
-if not CHROME: raise RuntimeError("Chrome/Chromium required")
-BASE="http://127.0.0.1:8765/kien-thuc/"
-TOPICS=[
-  "05-7-hang-dang-thuc",    # seven-row Markdown exam table
-  "10-ham-so-do-thi",       # retain six prior actions plus verified CT12 parabol practice
-  "14-tam-giac",           # eight-row geometry exam table
-  "21-thong-ke",           # five annotated numbered exam competencies
-  "23-xac-suat",           # seven annotated numbered exam competencies
-  "25-tong-hop-on-thi-10"  # cross-strand entrance exam planning
-]
+BASE="http://127.0.0.1:8765/"
+SLUGS=sorted(p.name for p in Path("docs/kien-thuc").iterdir() if p.is_dir() and re.match(r"^\d\d-",p.name))
+assert len(SLUGS)==25
+PAPERS={1:"tu-kiem-tra",22:"tu-kiem-tra",24:"tu-kiem-tra",25:"tu-kiem-tra",2:"tu-kiem-tra-tu-luan",3:"tu-kiem-tra-tu-luan",21:"tu-kiem-tra-tu-luan",23:"tu-kiem-tra-tu-luan"}
+
+def go(page,route):
+    response=page.goto(BASE+route,wait_until="domcontentloaded",timeout=30000)
+    assert response and response.ok,route
+
+def reveal(page,link):
+    panels=link.evaluate("""e=>({outer:e.closest('.thpt-r4-knowledge-module-panel')?.id,sub:e.closest('.thpt-r4-knowledge-content-panel')?.id})""")
+    for id in (panels["outer"],panels["sub"]):
+        if id: page.locator(f'button[aria-controls="{id}"]').click()
+    if not link.is_visible():
+        link.evaluate("""e=>{for(let p=e.parentElement;p;p=p.parentElement)if(p.tagName==='DETAILS')p.open=true}""")
+    link.wait_for(state="visible")
+
 with sync_playwright() as pw:
-    browser=pw.chromium.launch(executable_path=CHROME,headless=True,args=["--no-sandbox","--disable-dev-shm-usage"])
-    for device,width in [("desktop",1365),("phone",390)]:
-        context=browser.new_context(viewport={"width":width,"height":900})
-        for slug in TOPICS:
-            page=context.new_page()
-            response=page.goto(BASE+slug+"/",wait_until="domcontentloaded",timeout=30000)
-            assert response and response.status==200,(slug,device,"lesson route")
-            exam=page.locator("details.topic-learning-card#exam")
-            assert exam.count()==1,(slug,device,"missing §6 learning section")
-            exam.locator(":scope > summary").click()
-            assert exam.is_visible() and exam.get_attribute("open") is not None,(slug,device,"exam not open")
-            active=exam.locator("a.math-topic-exam-link.practice")
-            assert active.count()>=1,(slug,device,"no exam CTA")
-            if slug=="10-ham-so-do-thi":
-                assert active.count()==10,(slug,device,"all ten exact Practice actions required")
-                assert exam.locator(".math-topic-exam-pending").count()==0,(slug,device,"CT10 has ten representative practice routes")
-                for skill in ("tham-so-duong-thang-qua-diem","tham-so-he-so-goc","mo-hinh-do-thi-thuc-te"):
-                    assert active.and_(exam.locator(f'a[href*="focus={skill}"]')).count()==1,(slug,device,skill)
-                target=active.filter(has_text="Luyện ngay").and_(exam.locator('a[href*="12-phuong-trinh-bac-hai-viete/bai-tap/"][href*="focus=lien-he-do-thi"]'))
-                assert target.count()==1,(slug,device,"missing exact parabol CTA")
-            assert page.evaluate("document.documentElement.scrollWidth<=document.documentElement.clientWidth+2"),(slug,device,"horizontal document overflow")
-            first=active.first
-            href=first.get_attribute("href")
-            assert "mode=remediation" in href and "focus=" in href,(slug,device,href)
-            first.click()
-            page.wait_for_url("**/bai-tap/**",timeout=15000)
-            current=urlparse(page.url)
-            assert parse_qs(current.query).get("mode")==["remediation"],(slug,device,page.url)
-            assert parse_qs(current.query).get("focus"),(slug,device,"missing skill filter")
-            page.close()
-        # A canonical approved Written link opens the actual paper library, not a fabricated topic page.
-        page=context.new_page()
-        page.goto(BASE+"14-tam-giac/",wait_until="domcontentloaded")
-        exam=page.locator("details.topic-learning-card#exam")
-        exam.locator(":scope > summary").click()
-        written=exam.locator("a.math-topic-exam-link.written")
-        assert written.count()>=1,(device,"no canonical Written exam link")
-        written.first.click()
-        page.wait_for_url("**/luyen-tap/tu-luan/**",timeout=15000)
-        url=urlparse(page.url)
-        assert parse_qs(url.query).get("topic")==["CT14"],(device,url)
-        assert url.fragment.startswith("wx14-tri-"),(device,url)
-        page.close()
-        context.close()
-        print("PASS R20 learner §6 Practice/Written navigation",device,len(TOPICS),flush=True)
-    browser.close()
+    count=0
+    for engine in ("chromium","webkit"):
+        browser=getattr(pw,engine).launch(headless=True)
+        for width in (390,820,1440):
+            ctx=browser.new_context(viewport={"width":width,"height":900},service_workers="block")
+            def route(request):
+                u=urlparse(request.request.url)
+                if u.netloc=="127.0.0.1:8765": return request.continue_()
+                if u.netloc=="cdn.jsdelivr.net" and "/es5/" in u.path:
+                    f=Path("node_modules/mathjax/es5")/u.path.split("/es5/",1)[1]
+                    if f.is_file(): return request.fulfill(path=str(f))
+                return request.abort()
+            ctx.route("**/*",route)
+            page=ctx.new_page()
+            go(page,"kien-thuc/")
+            page.evaluate("""()=>localStorage.setItem('topic-release-sentinel','untouched')""")
+            sample=SLUGS if engine=="chromium" and width==390 else [SLUGS[i-1] for i in (1,4,10,19,21,25)]
+            for slug in sample:
+                go(page,"kien-thuc/"+slug+"/")
+                page.locator("[data-thcs-cd-golden-start][data-r3-ready='1']").wait_for(state="attached",timeout=15000)
+                assert page.locator("[data-topic01-module-layout]").count()==1,slug
+                assert page.evaluate("document.documentElement.scrollWidth<=document.documentElement.clientWidth+2"),slug
+                if slug.startswith(("04-","10-","11-","12-","21-","24-")):
+                    link=page.locator("a.math-topic-exam-link.practice").first
+                    reveal(page,link)
+                    href=link.get_attribute("href")
+                    assert "focus=" in href and "mode=remediation" in href,href
+                    link.click()
+                    page.wait_for_url("**/bai-tap/**",timeout=15000)
+                    skill=parse_qs(urlparse(page.url).query)["focus"][0]
+                    root=page.locator("[data-practice-bank-v2]")
+                    root.locator(".practice-option").first.wait_for(state="visible",timeout=15000)
+                    ids=(root.get_attribute("data-session-question-ids") or "").split(",")
+                    assert ids and ids[0],skill
+                count+=1
+            for n,part in PAPERS.items():
+                if width==820 and n not in (1,25):continue
+                go(page,"kien-thuc/"+SLUGS[n-1]+"/"+part+"/")
+                shell=page.locator("[data-slm-paper-final]")
+                assert shell.count()==1 and shell.locator("template[data-slm-paper-final-content]").count()==1
+                assert shell.locator("[data-slm-paper-final-result]").inner_text()==""
+                assert page.locator("[data-floating-ai]").count()==0
+                state=page.evaluate("JSON.stringify(localStorage)")
+                shell.locator("[data-slm-paper-final-submit]").click()
+                assert shell.get_attribute("data-paper-final-submitted")=="1"
+                assert shell.locator("[data-slm-paper-final-result]").inner_text().strip()
+                assert page.evaluate("JSON.stringify(localStorage)")==state
+                assert page.locator("[data-floating-ai]").count()==0
+            assert page.evaluate("localStorage.getItem('topic-release-sentinel')")=="untouched"
+            print("PASS Golden topic navigation and paper boundary",engine,width,flush=True)
+            ctx.close()
+        browser.close()
+    print("PASS actual Golden Knowledge route samples",count,flush=True)
