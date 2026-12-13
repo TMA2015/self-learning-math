@@ -262,6 +262,10 @@ Nếu muốn biểu diễn theo phần trăm:
 
 Giá trị 8 trong dãy trên chiếm 3/8=37,5%. Trục đứng của biểu đồ tần số tương đối dùng tỉ lệ hoặc phần trăm.
 
+**Tìm số đếm và kiểm dữ liệu.** Mẫu có 80 quan sát, nhóm A chiếm đúng 35% nên có 28 quan sát. Nếu ba nhóm loại trừ nhau và phủ hết mẫu có tỉ lệ 35%, 40%, p% thì p=25%. Góc quạt của nhóm A là 126°. Nếu một người được chọn nhiều phương án, các tỉ lệ trên tổng số người có thể cộng vượt 100%; khi đó dùng biểu đồ cột thay vì quạt tròn. Ba nhóm có tỉ lệ chính xác bằng 1/3 mỗi nhóm, làm tròn 33,3% thì tổng hiển thị 99,9%; không tự thay đổi số liệu gốc.
+
+**Phân biệt biểu đồ tần số.** Trục ngang ghi các giá trị của đặc điểm khảo sát, trục đứng ghi số lần xuất hiện của chúng. Biểu đồ nhiệt độ theo ngày không phải biểu đồ tần số nhiệt độ. Nếu biểu đồ tranh có 3, 5 và 2 biểu tượng, mỗi biểu tượng tương ứng 4 lượt, tổng số lượt là 40 và các tần số là 12, 20, 8.
+
 <div data-thcs-cd-application="STA21MICRO_026">Vận dụng chưa tải.</div>
 
 ## 5. Dữ liệu ghép nhóm (lớp 9)
