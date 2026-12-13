@@ -26,7 +26,7 @@ Từ một đường tròn, ta có thể suy ra quan hệ giữa dây, cung, gó
 
 Điểm có \(OM<R\) nằm bên trong; điểm có \(OM>R\) nằm bên ngoài. Đường tròn là đường bao, không phải toàn bộ hình tròn. Nếu M thuộc đường tròn, điểm đối xứng của M qua O hoặc qua một đường thẳng đi qua O vẫn cách O một khoảng R. Vì vậy O là tâm đối xứng duy nhất, và mỗi đường thẳng qua O là một trục đối xứng.
 
-**Ví dụ.** Với \((O;4\text{ cm})\), \(OA=3,\ OB=4,\ OC=5\) cm, A ở trong, B thuộc đường tròn, C ở ngoài.
+**Ví dụ.** Với \((O;4\text{ cm})\), \(OA=3,\ OB=4,\ OC=5\) cm, A ở trong, B thuộc đường tròn, C ở ngoài. Trên hệ trục Oxy, điểm \(M(3;4)\) thuộc \((O;5)\) vì \(OM=\sqrt{3^2+4^2}=5\). Điểm đối xứng qua O là \((-3;-4)\), qua Oy là \((-3;4)\), đều thuộc đường tròn. Muốn tìm tâm của một hình tròn bằng giấy, gấp theo hai đường kính khác nhau; giao hai nếp gấp là tâm. Hoặc dựng trung trực của hai dây không song song.
 
 ### 1.2. Dây, đường kính và số đo cung
 
@@ -47,6 +47,8 @@ Trong một đường tròn:
 
 **Ví dụ.** Trong đường tròn \((O;5\text{ cm})\), dây AB không là đường kính. Hạ \(OM\perp AB\) tại M, \(OM=3\) cm. M là trung điểm AB. Tam giác OMA vuông tại M, nên \(MA=\sqrt{5^2-3^2}=4\) cm và \(AB=8\) cm. Không suy ra vuông góc chỉ từ trung điểm một dây nếu dây đó là đường kính.
 
+**Tính ngược bán kính và góc.** Dây dài 8 cm và khoảng cách tâm đến dây 3 cm cho \(R=\sqrt{4^2+3^2}=5\) cm. Nếu góc ở tâm chắn cung nhỏ là \(2\alpha\), thì \(\tan\alpha=4/3\) trong tam giác vuông OMA. Với một đoạn cung nhỏ có dây dài 6 m và chiều cao phần cong từ trung điểm dây đến cung là 1 m, đặt bán kính R; \(R^2=(R-1)^2+3^2\) cho R=5 m. Kiểm lại \(R-1=4\) m. Kim phút quay 25 phút quét \(25\cdot6^\circ=150^\circ\); kim giờ quét \(25\cdot0{,}5^\circ=12{,}5^\circ\).
+
 Chu vi đường tròn bán kính 5 cm trong ví dụ trên là \(10\pi\) cm.
 
 <div data-thcs-cd-application="GEO19MICRO_002">Vận dụng chưa tải.</div>
@@ -57,7 +59,7 @@ Chu vi đường tròn bán kính 5 cm trong ví dụ trên là \(10\pi\) cm.
 
 <span id="33-tiep-tuyen"></span>
 
-Gọi \(h\) là khoảng cách từ tâm O đến đường thẳng d. Khi \(h<R\), d cắt đường tròn ở hai điểm; khi \(h=R\), d có đúng một điểm chung và là tiếp tuyến; khi \(h>R\), d không có điểm chung. Nếu H là chân đường vuông góc từ O xuống d thì \(OH=h\); mọi điểm trên d khác H có khoảng cách đến O lớn hơn h. Đó là lý do trường hợp tiếp xúc chỉ có một điểm chung.
+Gọi \(h\) là khoảng cách từ tâm O đến đường thẳng d. Khi \(h<R\), d cắt đường tròn ở hai điểm; khi \(h=R\), d có đúng một điểm chung và là tiếp tuyến; khi \(h>R\), d không có điểm chung. Nếu H là chân đường vuông góc từ O xuống d thì \(OH=h\); mọi điểm trên d khác H có khoảng cách đến O lớn hơn h. Đó là lý do trường hợp tiếp xúc chỉ có một điểm chung. Ví dụ hai đường thẳng song song cách O lần lượt 2 cm và 5 cm: để đường tròn tâm O cắt cả hai cần R>5 cm; nếu R=2 cm, nó tiếp xúc đường thứ nhất và không giao đường thứ hai. Trên Oxy, đường tròn tâm M(3;−4), bán kính 4 có khoảng cách đến Ox bằng 4, đến Oy bằng 3; tiếp xúc Ox và cắt Oy.
 
 <div data-thcs-cd-application="GEO19MICRO_004">Vận dụng chưa tải.</div>
 
@@ -75,7 +77,9 @@ Nếu từ điểm \(P\) ngoài đường tròn kẻ hai tiếp tuyến \(PA\), 
 
 \(PA = PB\)
 
-Ngoài ra, \(OP\) là đường trung trực của \(AB\) và là phân giác của \(\angle APB\). Đây là các tính chất rất hữu ích khi khai thác cấu hình hai tiếp tuyến.
+Ngoài ra, \(OP\) là đường trung trực của \(AB\) và là phân giác của \(\angle APB\). Tia OP còn là phân giác của góc AOB. Đây là các tính chất rất hữu ích khi khai thác cấu hình hai tiếp tuyến.
+
+**Dựng hai tiếp tuyến từ P ngoài đường tròn.** Dựng đường tròn đường kính OP, cắt (O) tại A, B. Khi đó \(\angle OAP=\angle OBP=90^\circ\), nên PA, PB là hai tiếp tuyến. Với OP=13 cm, R=5 cm, PA=PB=12 cm. Nếu tiếp tuyến thứ ba tại M trên cung nhỏ AB cắt PA, PB tại E, F nằm trên các đoạn PA, PB thì EA=EM, FB=FM, do đó chu vi tam giác PEF là \(PE+EA+PF+FB=PA+PB\).
 
 <p align="center">
   <img src="../../assets/geometry/19/19-tiep-tuyen-v1.svg"
@@ -101,7 +105,7 @@ Ngoài ra, \(OP\) là đường trung trực của \(AB\) và là phân giác c�
 
 Nếu \(d=0\) và \(R\ne r\), hai đường tròn đồng tâm khác bán kính, không giao. Nếu \(d=0\) và \(R=r\), chúng trùng nhau, có vô số điểm chung; đây không phải tiếp xúc trong. Các điều kiện xuất phát từ bất đẳng thức tam giác của hai bán kính nối đến một điểm chung.
 
-**Ví dụ.** Hai bán kính 5 cm và 3 cm, hai tâm cách 4 cm. Vì \(2<4<8\), hai đường tròn cắt nhau tại hai điểm. Nếu hai tâm cách 2 cm, chúng tiếp xúc trong.
+**Ví dụ.** Hai bán kính 5 cm và 3 cm, hai tâm cách 4 cm. Vì \(2<4<8\), hai đường tròn cắt nhau tại hai điểm. Nếu hai tâm cách 2 cm, chúng tiếp xúc trong. Khi hai đường tròn tiếp xúc, tiếp điểm nằm trên đường nối tâm và hai đường tròn có chung tiếp tuyến tại điểm ấy. Với R=5, khoảng cách tâm d=8 và bán kính còn lại r>0, điều kiện cắt nhau là \(|5-r|<8<5+r\), tức \(3<r<13\); tại r=3 tiếp xúc ngoài, r=13 tiếp xúc trong. Nếu hai đường tròn ngoài nhau có bán kính 5 cm, 2 cm và khoảng cách tâm 10 cm, tiếp tuyến chung ngoài (hai tâm cùng phía) có đoạn giữa hai tiếp điểm dài \(\sqrt{10^2-(5-2)^2}=\sqrt{91}\) cm, bằng cách kẻ đường song song với tiếp tuyến qua tâm nhỏ hơn.
 
 **Ví dụ.** Cho (O;5 cm), đường thẳng a cách O 3 cm và đường tròn thứ hai bán kính 3 cm cách O 4 cm. Tìm vị trí.
 
@@ -134,7 +138,7 @@ Với hình vành khuyên tạo bởi hai đường tròn đồng tâm bán kín
 
 > Cả độ dài cung và diện tích hình quạt đều tỉ lệ với số đo cung \(n^\circ \); đây là cách kiểm tra nhanh tính hợp lý của kết quả.
 
-**Ví dụ.** Với \(R=6\) cm, cung 120° dài \(4\pi\) cm; quạt tròn tương ứng có diện tích \(12\pi\) cm². Hình vành khuyên bán kính ngoài 6 cm, trong 4 cm có diện tích \(20\pi\) cm². Cần phân biệt đơn vị độ dài với đơn vị diện tích.
+**Ví dụ.** Với \(R=6\) cm, cung 120° dài \(4\pi\) cm; quạt tròn tương ứng có diện tích \(12\pi\) cm². Hình vành khuyên bán kính ngoài 6 cm, trong 4 cm có diện tích \(20\pi\) cm². Cần phân biệt đơn vị độ dài với đơn vị diện tích. Chu vi hình quạt (không phải cả hình tròn) bằng \(l+2R\). Hình viên phân giới hạn bởi cung nhỏ và dây tương ứng có diện tích bằng diện tích quạt trừ diện tích tam giác tạo bởi hai bán kính và dây. Ví dụ R=8 cm, cung 90°, diện tích viên phân \(16\pi-32\) cm². Với hình quạt dạng nửa vành khuyên có R=2,5 dm, phần giấy rộng theo bán kính 2 dm, bán kính trong 0,5 dm, diện tích giấy \(\tfrac12\pi(2{,}5^2-0{,}5^2)=3\pi\) dm². Bánh xe đường kính 0,6 m quay 40 vòng không trượt đi được \(40\cdot0{,}6\pi=24\pi\) m. Nếu đĩa xích bán kính 12 cm, líp bán kính 4 cm và xích không trượt, mỗi vòng đĩa làm líp quay 3 vòng; tính số vòng bánh xe rồi nhân chu vi. Với bia tròn bán kính 20 cm, điểm trúng phân bố đều trên mặt bia, xác suất trúng vành giữa bán kính 5 cm và 10 cm là \((10^2-5^2)/20^2=3/16\). Không dùng tỉ số bán kính thay cho tỉ số diện tích.
 
 <div data-thcs-cd-application="GEO19MICRO_014">Vận dụng chưa tải.</div>
 
