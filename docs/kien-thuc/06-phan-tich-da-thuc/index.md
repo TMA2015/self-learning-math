@@ -118,7 +118,7 @@ ax+ay+bx+by&=a(x+y)+b(x+y)\\
 &=(a+b)(x+y).
 \end{aligned}
 \]
-Với \(x^2+3x+2x+6\), nhóm \((x^2+3x)+(2x+6)\), được \(x(x+3)+2(x+3)=(x+2)(x+3)\). Nhóm chỉ hữu ích nếu tạo được chung một nhân tử hoặc hằng đẳng thức; không ép đặt chung hai ngoặc khác nhau.
+Với \(x^2+3x+2x+6\), nhóm \((x^2+3x)+(2x+6)\), được \(x(x+3)+2(x+3)=(x+2)(x+3)\). Nhóm chỉ hữu ích nếu tạo được chung một nhân tử hoặc hằng đẳng thức; không ép đặt chung hai ngoặc khác nhau. Có thể có nhiều cách nhóm: \(xy+2x+3y+6=x(y+2)+3(y+2)=(x+3)(y+2)\), hoặc \(y(x+3)+2(x+3)\) cho cùng kết quả. Nếu nhóm thứ hai có dấu trừ, chẳng hạn \(x^2-xy-3x+3y\), viết \(x(x-y)-3(x-y)=(x-3)(x-y)\).
 
 <div data-thcs-cd-application="FAC06MICRO_008">Vận dụng chưa tải.</div>
 
@@ -138,6 +138,10 @@ Trước tiên tìm nhân tử chung. Sau đó xem có hằng đẳng thức ho�
 Ví dụ \(2x^3-18x=2x(x^2-9)=2x(x-3)(x+3)\). Nếu đề yêu cầu phân tích tiếp thì không dừng ở \(2x(x^2-9)\).
 
 Với \(x^3+2x^2-9x-18\), nhóm được \(x^2(x+2)-9(x+2)=(x+2)(x^2-9)=(x+2)(x-3)(x+3)\). Nhân ngược để xác nhận kết quả. Không yêu cầu chứng minh bất khả quy trong phạm vi bài học này.
+
+**Ví dụ – Tạo hằng đẳng thức trước khi nhóm.** \(x^2-6x+9-y^2=(x-3)^2-y^2=(x-3-y)(x-3+y)\). Trường hợp \(8x^3-27y^3-27y^2-9y-1\) có thể nhận bốn hạng tử cuối là \(-(3y+1)^3\); dùng hiệu lập phương được \((2x-3y-1)[4x^2+2x(3y+1)+(3y+1)^2]\). Với \(x^3-8y^3-2x+4y\), nhóm \((x^3-8y^3)-2(x-2y)\), được \((x-2y)(x^2+2xy+4y^2-2)\). Khi xuất hiện một ngoặc giống nhau sau biến đổi, tiếp tục đặt chung.
+
+**Ví dụ – Hệ số chứa căn.** Trong phạm vi số thực, \(x^2-5=(x-\sqrt5)(x+\sqrt5)\) vì \(5=(\sqrt5)^2\). Nếu đề yêu cầu hệ số nguyên, không dùng các nhân tử chứa căn. Cần đọc đúng phạm vi yêu cầu, không áp đặt một cách phân tích duy nhất.
 
 <div data-thcs-cd-application="FAC06MICRO_010">Vận dụng chưa tải.</div>
 
@@ -162,7 +166,9 @@ Tính nhanh \(99^2-1=(99-1)(99+1)=98\cdot100=9800\).
 
 Chứng minh \(n^2-n\) chia hết cho 2 với mọi số nguyên \(n\): viết thành \(n(n-1)\). Hai số nguyên liên tiếp luôn có một số chẵn, nên tích chia hết cho 2.
 
-Với phương trình \(x^2-7x=0\), đưa về \(x(x-7)=0\). Tích bằng 0 khi ít nhất một nhân tử bằng 0, nên \(x=0\) hoặc \(x=7\). Không chia hai vế cho \(x\) vì có thể mất nghiệm 0. Đây là ví dụ kết nối sang CĐ08.
+Với phương trình \(x^2-7x=0\), đưa về \(x(x-7)=0\). Tích bằng 0 khi ít nhất một nhân tử bằng 0, nên \(x=0\) hoặc \(x=7\). Không chia hai vế cho \(x\) vì có thể mất nghiệm 0. Đây cũng là ứng dụng phân tích nhân tử có trong SGK lớp 8 (tìm x); học sinh có thể giải các trường hợp tích bằng 0 đơn giản, không cần học trước toàn bộ phương trình ở CĐ08. Việc phân tầng Core Readiness giữ nguyên theo hợp đồng hiện hành.
+
+**Vận dụng – Tính giá trị và diện tích viền.** \(x^2-xy+3x-3y=(x-y)(x+3)\). Nếu x=1001, y=999, giá trị là \(2\cdot1004=2008\), không cần khai triển số lớn. Sân vuông cạnh ngoài a m có lối đi rộng b m ở cả bốn phía bên trong, với \(a>2b>0\). Cạnh phần trong là \(a-2b\), diện tích lối đi \(a^2-(a-2b)^2=4b(a-b)\) m². Nếu a=40,b=2 thì được 304 m². Nếu mở rộng ra ngoài sân cũ thay vì làm viền bên trong, phải đổi công thức theo cạnh ngoài mới.
 
 **Ôn lại:**
 
@@ -332,7 +338,7 @@ Suy ra:
 
 `x = 0` hoặc `x = 7`.
 
-> Dạng này là tiền đề trực tiếp cho phương trình tích ở Chuyên đề 08.
+> Dạng tìm x bằng phân tích nhân tử là ứng dụng trong SGK lớp 8; đồng thời là tiền đề trực tiếp cho phương trình tích ở Chuyên đề 08. Giữ phân tầng Core Readiness hiện hành, không vì vậy loại dạng tìm x khỏi học liệu lớp 8.
 
 ---
 
