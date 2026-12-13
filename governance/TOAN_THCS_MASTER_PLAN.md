@@ -82,14 +82,15 @@ Trang Kiến thức gồm đúng bốn tab theo mẫu THPT, dùng cho THPT và �
 
 Hai tab đầu đối ứng đủ các ý kiến thức chính theo thứ tự SGK, không bịa đề mục chính thức. Không bắt hai tab có cùng số mục con/hình/ví dụ. Học sinh chọn tab tùy nhu cầu; các tab vẫn phải làm tròn chức năng riêng.
 
-Ngoài trang Kiến thức, SGK có Core (củng cố kiến thức cơ bản của bài), Luyện tập (rèn dạng toán, vận dụng và phối hợp phương pháp) và Tự kiểm tra cuối chương. Cấu trúc này là tham chiếu THPT; những thay đổi phần bài tập THCS cần khảo sát thực tế, không mặc định xây lại.
+Ngoài trang Kiến thức, SGK có Core (củng cố kiến thức cơ bản của bài), Luyện tập (rèn dạng toán, vận dụng và phối hợp phương pháp) và Tự kiểm tra cuối chương. Cấu trúc này là tham chiếu THPT. Theo quyết định Owner 13/12/2026 tại #1217, SGK THCS có một trang Tự luận mỗi chương; Luyện tập chỉ bài tương tác, tự luận thường đưa về trang Tự luận.
 
 ### 3.2. Học theo Chuyên đề
 
 | Trang | Chức năng |
 |---|---|
 | Kiến thức | Tổ chức theo mạch toán học, đủ các kiến thức SGK trong phạm vi, dẫn dắt bản chất, phát biểu chính thức, ví dụ, Vận dụng và lỗi thường gặp đặt tại nội dung phù hợp. |
-| Luyện tập | Bài tương tác và tự luận thông thường, từ củng cố cơ bản đến vận dụng, phối hợp và nâng cao; Core là cấp đầu tiên, dùng lại bài Core phù hợp. Bài mỏ neo chỉ tổ chức trong Thư viện. |
+| Luyện tập | THPT giữ cấu trúc hiện hành; THCS chỉ bài tương tác. Core là cấp đầu tiên, dùng lại bài Core phù hợp. Bài mỏ neo chỉ tổ chức trong Thư viện. |
+| Tự luận (THCS) | Một trang riêng mỗi CĐ, tập hợp thẻ bài tự luận thường từ nguồn chuẩn theo placement, không nhân bản nội dung. |
 | Tự kiểm tra | Đánh giá toàn phạm vi CĐ; tự làm, nộp, nhận kết quả và lời giải theo quy tắc đánh giá. |
 
 CĐ không có trang Core riêng. Lỗi thường gặp có thể tích hợp tại mảng kiến thức thích hợp, không ép thêm trang/tab riêng. Mạch CĐ tiến từ nền đến kiến thức mới hoặc từ vấn đề đến công cụ, giải thích mối liên hệ giữa các mảng. Golden CĐ tổ chức tab ngang tối đa hai cấp theo nội dung thực; không ép số mảng/subtab.
@@ -214,7 +215,7 @@ Bản THPT đã phát hành sau đợt tích hợp kho bài tập và Visual R3 
 | Kiến thức CĐ | Rà lại mạch diễn giải, dẫn dắt, bố cục và độ đầy đủ; chuẩn hóa phần thực sự cần, giữ phần tốt. |
 | Giao diện | Chuẩn hóa theo Golden THPT, tái sử dụng component, bảo toàn truy cập và dữ liệu. |
 
-THCS đã có 25 Chuyên đề và Core của SGK. Không mặc định viết lại toàn bộ kho bài tập, chuyển ID/schema hoặc hợp nhất graph liên cấp. Khảo sát Core, Luyện tập, Tự kiểm tra và kho chung trước khi đề xuất phạm vi bổ sung; các việc này không tự trở thành điều kiện chặn việc nâng cấp Kiến thức nếu có thể độc lập. Thực hiện tuần tự: đánh giá kỹ lại kế hoạch trên căn cứ hiện trạng, chốt với Owner → dọn hồ sơ và kiểm kê → mẫu giao diện chung được duyệt → soạn Kiến thức SGK, nối Core/Luyện tập sẵn có và phát hành SGK → một bản thảo Kiến thức canonical mỗi CĐ, phát hành lại và tách Luyện tập/Tự kiểm tra → gom bài hiện có thành kho chung và gắn Tự kiểm tra cuối chương → nghiên cứu tương tác theo ích lợi, nhất là hình học. Thứ tự và hiện trạng cụ thể chỉ lưu tại [hồ sơ chuyển tiếp](SLM_TRANSITION.md).
+THCS đã có 25 Chuyên đề và Core của SGK. Không mặc định viết lại toàn bộ kho bài tập, chuyển ID/schema hoặc hợp nhất graph liên cấp. Khảo sát Core, Luyện tập, Tự kiểm tra và kho chung trước khi đề xuất phạm vi bổ sung; các việc này không tự trở thành điều kiện chặn việc nâng cấp Kiến thức nếu có thể độc lập. Thực hiện tuần tự: đánh giá kỹ lại kế hoạch trên căn cứ hiện trạng, chốt với Owner → dọn hồ sơ và kiểm kê → mẫu giao diện chung được duyệt → soạn Kiến thức SGK, nối Core/Luyện tập sẵn có và phát hành SGK → một bản thảo Kiến thức canonical mỗi CĐ, phát hành lại và tách Luyện tập/Tự luận/Tự kiểm tra → gom bài hiện có thành kho chung và gắn Tự kiểm tra cuối chương → nghiên cứu tương tác theo ích lợi, nhất là hình học. Thứ tự và hiện trạng cụ thể chỉ lưu tại [hồ sơ chuyển tiếp](SLM_TRANSITION.md).
 
 **Di sản THCS cần bảo toàn (không phải chuẩn chung):** 25 CĐ hiện hữu (CĐ01 bản đồ, CĐ02–12 Số và Đại số, CĐ13–20 Hình học và Đo lường, CĐ21–23 Thống kê/Xác suất theo cấu trúc cũ; CĐ22 là cầu nối THPT, không tự gán Core; CĐ24 thực tế/mô hình hóa; CĐ25 ôn tổng hợp và thi vào 10). Thứ tự số không bắt buộc là thứ tự học. Giữ ý nghĩa `KNTT-Core`, `Core-Support`, `Entrance10`, `Specialized-Challenge`, `THPT-Bridge` và ranh giới Core/Extension; không áp các tên này sang chương trình khác. Bảo toàn Core Cards, Coverage Matrix, Written Library, bài mỏ neo, rubric, skill, ID, URL và dữ liệu. Lộ trình học trước để cuối lớp 8 hoặc hè sau lớp 8 tổng hợp và lớp 9 ôn thi là lựa chọn, không bắt buộc. Khi thay thế v1.2.1, đưa yêu cầu THCS chuyên biệt còn giá trị về đúng nguồn chuyên môn, không để Master Plan cũ điều hành song song.
 
