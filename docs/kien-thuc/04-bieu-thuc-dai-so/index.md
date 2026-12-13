@@ -11,7 +11,7 @@ Từ công thức tính tiền, diện tích đến bài toán có ẩn, ta dùn
 
 ### 1.1. Dùng chữ để lập biểu thức
 
-Một quyển vở giá 8 nghìn đồng, một chiếc bút giá 5 nghìn đồng. Mua \(x\) quyển vở và \(y\) chiếc bút hết \(8x+5y\) nghìn đồng, với \(x,y\) là số nguyên không âm. Chữ \(x,y\) là biến; 8 và 5 là những số đã biết. Biểu thức đại số gồm các số, biến và phép toán.
+Một quyển vở giá 8 nghìn đồng, một chiếc bút giá 5 nghìn đồng. Mua \(x\) quyển vở và \(y\) chiếc bút hết \(8x+5y\) nghìn đồng, với \(x,y\) là số nguyên không âm. Chữ \(x,y\) là biến; 8 và 5 là những số đã biết. Biểu thức đại số gồm các số, biến và phép toán; biểu thức chỉ có số cũng là biểu thức đại số. Khi viết, bỏ dấu nhân giữa số và chữ hoặc giữa các chữ, viết \(2ab\) thay \(2\cdot a\cdot b\); không viết hệ số 1 trong \(1x\) hay \((-1)x\), mà viết \(x,-x\). Dấu ngoặc thể hiện đúng thứ tự: tích của tổng và hiệu hai số là \((a+b)(a-b)\).
 
 Phải viết đúng quan hệ: nửa tổng hai số là \(\frac{a+b}{2}\), không phải \(a+\frac b2\). Hai số nguyên liên tiếp có thể viết \(n,n+1\). Với hình chữ nhật rộng \(x>0\) cm, dài \(x+4\) cm, chu vi là \(2[x+(x+4)]\) cm, diện tích là \(x(x+4)\) cm².
 
@@ -25,6 +25,8 @@ Phải viết đúng quan hệ: nửa tổng hai số là \(\frac{a+b}{2}\), kh�
 > **QUY TẮC — Tính giá trị của biểu thức**
 >
 > Thay biến bằng số đã cho, đặt số âm trong ngoặc, rồi thực hiện phép tính đúng thứ tự. Nếu biểu thức có mẫu chứa biến, chỉ thay giá trị làm mẫu khác 0.
+
+**Mô hình thực tế.** Hai máy bơm có lưu lượng 12 và 8 lít/phút, chạy lần lượt x,y phút, bể ban đầu có 30 lít: lượng nước là \(30+12x+8y\) lít nếu không thất thoát hay tràn. Tại x=5,y=3 được 114 lít. Nếu cùng chạy t phút rồi máy thứ hai chạy thêm 2 phút, lượng nước là \(30+12t+8(t+2)=20t+46\) lít. Đọc kĩ thời gian hoạt động mỗi máy trước khi lập biểu thức.
 
 Ví dụ \(P=x^2-3x+2\), tại \(x=2\) ta có \(P=4-6+2=0\). Với \(A=3x^2-2x\), tại \(x=-2\) được \(A=3(-2)^2-2(-2)=16\).
 
@@ -56,7 +58,7 @@ Nhân đơn thức bằng cách nhân hệ số, cộng số mũ của cùng bi�
 >
 > Thu gọn trước, rồi sắp theo lũy thừa tăng hoặc giảm của biến. Bậc của đa thức khác 0 là bậc của hạng tử cao nhất còn lại. Hệ số của hạng tử đó là hệ số cao nhất; hệ số tự do là số hạng không chứa biến, bằng 0 nếu khuyết.
 
-Với \(P(x)=4x^3-4x^3+3x^2-2x+1\), hai hạng tử bậc 3 triệt tiêu. Còn \(P(x)=3x^2-2x+1\), bậc 2, hệ số cao nhất 3 và hệ số tự do 1. Đa thức 0 không có bậc và không có hệ số cao nhất; đa thức hằng khác 0 có bậc 0.
+Với \(P(x)=4x^3-4x^3+3x^2-2x+1\), hai hạng tử bậc 3 triệt tiêu. Còn \(P(x)=3x^2-2x+1\), bậc 2, hệ số cao nhất 3 và hệ số tự do 1. Đa thức 0 không có bậc và không có hệ số cao nhất; đa thức hằng khác 0 có bậc 0. Khi đa thức khuyết hạng tử, hệ số của lũy thừa đó bằng 0. Ví dụ \(P(x)=-2x^3+5x-4\) có hệ số bậc 2 bằng 0. Muốn lập đa thức bậc 3 có hệ số cao nhất 4, hệ số bậc 2 bằng hệ số bậc 1 và cùng bằng -2, hệ số tự do 7, viết ngay \(4x^3-2x^2-2x+7\).
 
 <div data-thcs-cd-application="ALG04MICRO_002">Vận dụng chưa tải.</div>
 
@@ -68,7 +70,9 @@ Với \(P(x)=4x^3-4x^3+3x^2-2x+1\), hai hạng tử bậc 3 triệt tiêu. Còn 
 
 Ví dụ \(F(x)=x^2-9\). Ta có \(F(3)=F(-3)=0\), nên 3 và \(-3\) đều là nghiệm; \(F(2)=-5\ne0\), nên 2 không phải nghiệm. Để kiểm một số là nghiệm, chỉ cần thay số đó vào đa thức. Đa thức hằng khác 0 không có nghiệm; đa thức 0 có mọi số thực là nghiệm.
 
-Giá trị \(P(0)\) là hệ số tự do. Nếu \(P(x)=(x-r)Q(x)\) thì \(P(r)=0\). Đây là mối liên hệ với phân tích đa thức thành nhân tử.
+Giá trị \(P(0)\) là hệ số tự do, nên đa thức có hệ số tự do bằng 0 nhận 0 làm nghiệm. Nếu \(P(x)=ax^2+bx+c\) và \(a+b+c=0\), thì \(P(1)=0\), tức 1 là nghiệm. Ví dụ \(P(x)=2x^2-7x+5\) có nghiệm 1. Có thể lập bảng giá trị: với \(F(x)=x^2-x-2\) tại x=-2,-1,0,1,2, giá trị lần lượt 4,0,-2,-2,0. Do đó -1 và 2 là nghiệm; kiểm các giá trị đề cho không đồng nghĩa đã tìm được mọi nghiệm nếu chưa lập luận thêm.
+
+**Nghiệm và ngữ cảnh.** Chiều cao của vật sau t giây trong một mô hình là \(H(t)=12t-4t^2\) (m). \(H(0)=H(3)=0\); tại 0 vật bắt đầu ở mặt đất, tại 3 vật trở về mặt đất. \(H(1)=8,H(2)=8\). Chỉ xét \(0\le t\le3\) trong tình huống này. Với hai xe cùng đường, một xe đi 40 km/h xuất phát trước 1 giờ, xe sau đi 60 km/h: sau t giờ kể từ lúc xe sau xuất phát, chênh quãng đường là \(40(t+1)-60t=40-20t\). Nghiệm t=2 là lúc hai xe gặp nhau, nếu vẫn đang trên đường. Nếu \(P(x)=(x-r)Q(x)\) thì \(P(r)=0\). Đây là mối liên hệ với phân tích đa thức thành nhân tử.
 
 ## 3. Đơn thức và đa thức nhiều biến
 
@@ -131,7 +135,15 @@ Ví dụ:
 &=x^2-5x+5.
 \end{aligned}
 \]
-Có thể đặt tính theo cột với đa thức một biến, xếp các hạng tử cùng bậc thẳng cột, chừa vị trí khuyết. Với nhiều biến, chỉ gộp hạng tử cùng phần biến. Chẳng hạn \((4x^2+3xy-2)-(x^2-5xy+4)=3x^2+8xy-6\).
+Có thể đặt tính theo cột với đa thức một biến, xếp các hạng tử cùng bậc thẳng cột, chừa vị trí khuyết. Ví dụ:
+\[
+\begin{array}{rrrr}
+3x^3&0x^2&-2x&+5\\
+0x^3&4x^2&+x&-3\\ \hline
+3x^3&4x^2&-x&+2
+\end{array}
+\]
+Đây là tổng của hai dòng đầu. Nếu tính hiệu, đổi dấu toàn bộ dòng dưới trước khi cộng. Phép cộng giao hoán, kết hợp, cộng đa thức 0 không đổi đa thức. Nếu \(P+X=Q\) thì \(X=Q-P\); nếu \(P-X=Q\) thì \(X=P-Q\). Ví dụ \(P=2x^2+x-3,\ Q=5x^2-1\), trường hợp thứ hai cho \(X=-3x^2+x-2\), kiểm \(P-X=Q\). Với nhiều biến, chỉ gộp hạng tử cùng phần biến. Chẳng hạn \((4x^2+3xy-2)-(x^2-5xy+4)=3x^2+8xy-6\).
 
 <div data-thcs-cd-application="ALG04MICRO_008">Vận dụng chưa tải.</div>
 
@@ -151,12 +163,16 @@ Ví dụ \(2x(3x^2-x+4)=6x^3-2x^2+8x\). Với hai đa thức:
 \[
 (x+2)(x+3)=x^2+3x+2x+6=x^2+5x+6.
 \]
-Có đủ bốn tích, không bỏ sót \(2x\) hoặc 6. Nhân đa thức có tính giao hoán, kết hợp, phân phối; bậc tích hai đa thức một biến khác 0 bằng tổng bậc của chúng.
+Có đủ bốn tích, không bỏ sót \(2x\) hoặc 6. Khi đặt tính nhân dọc, mỗi hạng tử ở dòng dưới nhân toàn bộ đa thức ở dòng trên; xếp cùng bậc rồi cộng các tích riêng. Ví dụ \((2x^2-x+3)(x-2)\): tích riêng với -2 là \(-4x^2+2x-6\), tích riêng với x là \(2x^3-x^2+3x\), tổng \(2x^3-5x^2+5x-6\). Nhân đa thức có tính giao hoán, kết hợp, phân phối; bậc tích hai đa thức một biến khác 0 bằng tổng bậc của chúng.
 
 Khi phối hợp nhiều phép tính, làm từng ngoặc rồi thu gọn:
 \[
 2x(x-3)+(x+1)(x-2)=2x^2-6x+x^2-x-2=3x^2-7x-2.
 \]
+**Ví dụ – Rút gọn trước khi giải.** \(3x(x+2)-3x^2=6x\), nên nếu biểu thức bằng 24 thì x=4. Để giải thích trò đoán số, \((x+1)(x+1)-(x-1)(x-1)=4x\) sau khi khai triển; lấy kết quả chia 4 tìm x. Không cần dùng trước hằng đẳng thức lớp 8.
+
+**Ví dụ – Lập đa thức hình học.** Hộp chữ nhật có kích thước x, x+1, x+2 (cm), x>0. Thể tích là \(x(x+1)(x+2)=x^3+3x^2+2x\) cm³; diện tích toàn phần \(2[x(x+1)+x(x+2)+(x+1)(x+2)]=6x^2+12x+4\) cm². Nếu mảnh vườn rộng x m, dài x+4 m, bể vuông cạnh x/2 m nằm trong vườn, diện tích phần còn lại \(x(x+4)-x^2/4=3x^2/4+4x\) m². Phân biệt diện tích phần bỏ đi và diện tích toàn phần.
+
 Có thể đọc phép phân phối theo chiều ngược: \(ax+ay=a(x+y)\), mở đường cho [CĐ06](../06-phan-tich-da-thuc/index.md).
 
 <div data-thcs-cd-application="ALG04MICRO_011">Vận dụng chưa tải.</div>
@@ -200,6 +216,10 @@ Thương \(x+3\), dư 0. Kiểm \((x+2)(x+3)=x^2+5x+6\).
 \[
 3x^2+4x+2=(x+1)(3x+1)+1.
 \]
+Khi khuyết bậc, viết hệ số 0 hoặc chừa cột. Ví dụ chia \(x^3-4x\) cho \(x-2\): trừ \(x^2(x-2)\) được \(2x^2-4x\), trừ \(2x(x-2)\) được 0; thương \(x^2+2x\).
+
+**Ví dụ – Dư phụ thuộc tham số.** Chia \(2x^2+3x-m\) cho \(x-2\): trừ \(2x(x-2)\) còn \(7x-m\), trừ \(7(x-2)\) còn \(14-m\). Thương \(2x+7\), dư \(14-m\); muốn chia hết phải có m=14. Kiểm \(2x^2+3x-14=(x-2)(2x+7)\). Nếu chia \(x^3+2x+1\) cho \(x^2+1\), thương x, dư \(x+1\). Khi chia cho đơn thức mà có hạng tử không chia hết, có thể tách phần chia hết và phần dư: \((6x^3+2x+1):(3x^2)\) có thương \(2x\), dư \(2x+1\). Không bỏ các hạng tử đó. 
+
 Nếu số bị chia khác 0 và có bậc nhỏ hơn bậc số chia, thương 0, dư là số bị chia. Nếu số chia là hằng khác 0, chia từng hệ số, dư 0. Với \(A=0\), thương và dư đều bằng 0.
 
 <div data-thcs-cd-application="ALG04MICRO_017">Vận dụng chưa tải.</div>
@@ -235,6 +255,8 @@ Nếu số bị chia khác 0 và có bậc nhỏ hơn bậc số chia, thương 
 | Tính giá trị biểu thức | ⭐⭐ | ⭐⭐⭐⭐⭐ |
 | Biểu thức có điều kiện xác định | ⭐⭐ | ⭐⭐⭐⭐ |
 | Biến đổi nhiều bước | ⭐⭐⭐ | ⭐⭐⭐⭐ |
+| Đa thức một biến: lập theo hệ số, kiểm nghiệm, tìm đa thức chưa biết | ⭐⭐ | ⭐⭐⭐⭐⭐ |
+| Chia đa thức một biến: thương, dư và điều kiện chia hết | ⭐⭐ | ⭐⭐⭐⭐⭐ |
 | Nhận dạng cấu trúc để đưa về dạng tích | ⭐⭐⭐ | ⭐⭐⭐⭐ |
 
 ---
