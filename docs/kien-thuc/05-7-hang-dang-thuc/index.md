@@ -31,7 +31,7 @@ Mô hình diện tích chỉ minh họa khi hai độ dài dương; phép nhân 
 >
 > \((A+B)^2=A^2+2AB+B^2\).
 
-Ví dụ, \((3x+2)^2=9x^2+12x+4\). Phải bình phương cả hệ số của \(3x\), không chỉ biến. Bình phương một tổng không phải tổng hai bình phương: với \(A=B=1\), vế trái bằng 4 còn \(A^2+B^2=2\).
+Ví dụ, \((3x+2)^2=9x^2+12x+4\). Phải bình phương cả hệ số của \(3x\), không chỉ biến. Đọc ngược công thức: \(x^2+8xy+16y^2=(x+4y)^2\). Khi đề khuyết hạng tử, lấy hai bình phương ngoài để xác định A,B rồi kiểm hạng tử giữa. Chẳng hạn \(9x^2+kxy+4y^2=(3x+2y)^2\) với k=12; nếu đề chỉ nói là bình phương hoàn chỉnh, không ấn định dấu, thì k có thể là 12 hoặc -12. Bình phương một tổng không phải tổng hai bình phương: với \(A=B=1\), vế trái bằng 4 còn \(A^2+B^2=2\).
 
 <div data-thcs-cd-application="ID05MICRO_001">Vận dụng chưa tải.</div>
 
@@ -61,7 +61,7 @@ Vì bình phương một số thực không âm, \(x^2-6x+11=(x-3)^2+2\ge2\). Gi
 >
 > \(A^2-B^2=(A-B)(A+B)\).
 
-Nhân hai ngoặc ở vế phải, hai tích \(AB,-AB\) triệt tiêu. Ví dụ \(9x^2-25=(3x-5)(3x+5)\). Nhận dạng đúng hai bình phương và dấu trừ. Tổng \(A^2+B^2\) không có công thức tương tự trong bảy hằng đẳng thức.
+Nhân hai ngoặc ở vế phải, hai tích \(AB,-AB\) triệt tiêu. Ví dụ \(9x^2-25=(3x-5)(3x+5)\). Nhận dạng đúng hai bình phương và dấu trừ. Tổng \(A^2+B^2\) không có công thức tương tự trong bảy hằng đẳng thức. Với a>b>0, phần còn lại khi bỏ hình vuông cạnh b khỏi hình vuông cạnh a có diện tích \(a^2-b^2\); có thể chia phần còn lại thành hai hình chữ nhật \(a(a-b)\) và \(b(a-b)\), ghép thành hình chữ nhật cạnh \(a+b,a-b\). Điều đó minh họa công thức bằng diện tích, còn phép nhân chứng minh công thức cho cả số âm.
 
 <div data-thcs-cd-application="ID05MICRO_005">Vận dụng chưa tải.</div>
 
@@ -78,7 +78,7 @@ Nhân bình phương của tổng với chính tổng đó, rồi gộp các tí
 >
 > \((A+B)^3=A^3+3A^2B+3AB^2+B^3\).
 
-Hệ số lần lượt là 1, 3, 3, 1; số mũ của \(A\) giảm từ 3 đến 0, còn số mũ của \(B\) tăng từ 0 đến 3. Ví dụ \((x+2)^3=x^3+6x^2+12x+8\).
+Hệ số lần lượt là 1, 3, 3, 1; số mũ của \(A\) giảm từ 3 đến 0, còn số mũ của \(B\) tăng từ 0 đến 3. Ví dụ \((x+2)^3=x^3+6x^2+12x+8\). Đọc ngược: \(8x^3+36x^2y+54xy^2+27y^3=(2x+3y)^3\), vì cả hai hạng tử giữa đúng bằng \(3(2x)^2(3y)\) và \(3(2x)(3y)^2\). Nếu A là một biểu thức, giữ ngoặc: \((x^2+2y)^3=x^6+6x^4y+12x^2y^2+8y^3\).
 
 <div data-thcs-cd-application="ID05MICRO_007">Vận dụng chưa tải.</div>
 
@@ -104,7 +104,7 @@ Dấu theo thứ tự \(+,-,+,-\). Ví dụ \((2x-1)^3=8x^3-12x^2+6x-1\), không
 >
 > \(A^3+B^3=(A+B)(A^2-AB+B^2)\).
 
-Ví dụ \(27x^3+8=(3x+2)(9x^2-6x+4)\). Đừng nhầm tổng hai lập phương với lập phương của một tổng. Kiểm bằng nhân ngược: hai cặp hạng tử chéo phải triệt tiêu.
+Ví dụ \(27x^3+8=(3x+2)(9x^2-6x+4)\). Đừng nhầm tổng hai lập phương với lập phương của một tổng. Kiểm bằng nhân ngược: hai cặp hạng tử chéo phải triệt tiêu. Có thể nhận dạng lũy thừa cao: \(x^6+y^6=(x^2+y^2)(x^4-x^2y^2+y^4)\). Đọc ngược tích \((x+3)(x^2-3x+9)=x^3+27\), từ đó trừ \(x^3\) còn 27. Với \(x^3+64=(x+4)(x^2+?+16)\), hạng tử khuyết là \(-4x\).
 
 <div data-thcs-cd-application="ID05MICRO_010">Vận dụng chưa tải.</div>
 
@@ -146,6 +146,10 @@ Với hệ số phân số, cách nhận dạng không đổi: \(\frac{x^2}{4}-x
 
 Chọn \(A=100,B=3\) để tính \(103\cdot97=100^2-3^2=9991\). Với \(99^2=(100-1)^2=9801\), dùng bình phương của hiệu.
 
+**Tính nhẩm số có tận cùng 5.** Viết số nguyên không âm có tận cùng 5 dưới dạng \(10n+5\). Khi đó \((10n+5)^2=100n(n+1)+25\). Ví dụ \(65^2=100\cdot6\cdot7+25=4225\). Với \(x=99{,}5\), biểu thức \(x^2+x+\frac14=(x+\frac12)^2=10000\). Nhận dạng trước khi thay số giúp tránh phép tính dài.
+
+**Phối hợp nhiều công thức.** Với \(A=x+y\), \((x+y+z)^2-(x+y-z)^2=4z(x+y)\). Với hai lập phương đối xứng, \((a+b)^3+(a-b)^3=2a^3+6ab^2\) và hiệu hai lập phương đó bằng \(6a^2b+2b^3\). Cộng hoặc trừ theo đúng dấu; chẳng hạn \((x+2y)^3+(x-2y)^3-24xy^2=2x^3\).
+
 Rút gọn \(S=(x+3)^2-(x-3)^2\). Có thể khai triển cả hai bình phương, nhưng nhìn hai ngoặc như \(A,B\) sẽ ngắn hơn:
 \[
 S=[(x+3)-(x-3)][(x+3)+(x-3)]=6\cdot2x=12x.
@@ -162,6 +166,10 @@ S=[(x+3)-(x-3)][(x+3)+(x-3)]=6\cdot2x=12x.
 Hai hạng tử \(2ab,-2ab\) triệt tiêu. Thử vài giá trị có thể phát hiện sai, nhưng không chứng minh được đẳng thức đúng với mọi giá trị.
 
 Cho \(x+y=10,xy=21\). Không cần tìm riêng \(x,y\), vì \(x^2+y^2=(x+y)^2-2xy=100-42=58\). Hằng đẳng thức đúng với mọi giá trị thích hợp, còn phương trình chỉ đúng với các giá trị thỏa mãn nó.
+
+**Chứng minh chia hết.** Với mọi số nguyên n, \((n+4)^2-n^2=8(n+2)\) chia hết cho 8. Cần chỉ rõ \(n+2\) là số nguyên. Với hằng đẳng thức \((a+b)^3=a^3+b^3+3ab(a+b)\), chuyển vế được \(a^3+b^3=(a+b)^3-3ab(a+b)\). Nếu a+b=5, ab=6 thì \(a^3+b^3=125-90=35\), không cần tìm riêng a,b.
+
+**Ứng dụng – Lãi kép (số liệu giả định).** Gửi 100 triệu đồng trong ba năm, lãi suất mỗi năm r, lãi được nhập vốn cuối mỗi năm, không thêm/rút tiền hoặc tính phí. Tiền cuối ba năm là \(100(1+r)^3\) triệu đồng. Khai triển được \(100+300r+300r^2+100r^3\), là đa thức bậc 3 theo r. Nếu r=4%=0,04, kết quả \(112{,}4864\) triệu đồng. Không nhầm với lãi đơn \(100(1+3r)\).
 
 **Ôn lại:**
 
