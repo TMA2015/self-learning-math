@@ -18,7 +18,7 @@ Ví dụ:
 
 Ở lớp 6, trước hết xác định rõ thao tác và điều cần ghi nhận. Một túi có 3 bi đỏ, 2 bi xanh và 1 bi vàng: lấy một bi và chỉ ghi màu thì có ba kết quả có thể (đỏ, xanh, vàng), không phải sáu. Quay vòng có các ô ghi A, B, A, C, nếu chỉ ghi chữ thì có ba kết quả A, B, C; không suy rằng ba chữ đồng khả năng.
 
-Cần phân biệt kết quả có thể với kết quả đã quan sát. Gieo xúc xắc 5 lần được 1, 4, 1, 5, 3 không có nghĩa là 2 và 6 không thể xuất hiện.
+Cần phân biệt kết quả có thể với kết quả đã quan sát. Khi rút một thẻ và chỉ ghi chữ cái, các thẻ cùng chữ có thể cho cùng một kết quả ghi nhận; nếu ghi vị trí hoặc cả màu và chữ, phải phân biệt các thẻ theo thông tin đó. Gieo xúc xắc 5 lần được 1, 4, 1, 5, 3 không có nghĩa là 2 và 6 không thể xuất hiện.
 
 Ở chặng lớp sau, gọi tập hợp tất cả các kết quả có thể xảy ra là không gian mẫu, ký hiệu `Ω`.
 
@@ -42,7 +42,7 @@ Do đó:
 
 <span id="33-bien-co"></span>
 
-Ở lớp 6, sự kiện là điều được mô tả mà ta kiểm tra xem có xảy ra hay không dựa vào kết quả thu được. Ví dụ gieo xúc xắc được 4: sự kiện “ra số chẵn” xảy ra, sự kiện “ra số lớn hơn 4” không xảy ra. Một kết quả có thể làm nhiều sự kiện cùng xảy ra.
+Ở lớp 6, sự kiện là điều được mô tả mà ta kiểm tra xem có xảy ra hay không dựa vào kết quả thu được. Ví dụ gieo xúc xắc được 4: sự kiện “ra số chẵn” xảy ra, sự kiện “ra số lớn hơn 4” không xảy ra. Một kết quả có thể làm nhiều sự kiện cùng xảy ra. Kết quả thuận lợi cho biến cố là kết quả làm biến cố đó xảy ra. Ví dụ chọn số nguyên từ 1 đến 12: biến cố “chia hết cho 2 hoặc 3” có các kết quả 2, 3, 4, 6, 8, 9, 10, 12 (8 kết quả); 6 và 12 chỉ đếm một lần. Biến cố “chia hết cho cả 2 và 3” chỉ có 6 và 12.
 
 **Ví dụ – Liệt kê và kiểm tra sự kiện.** Với các thẻ ghi 1, 2, 3, 4, 5, 6, sự kiện “số nguyên tố” xảy ra khi rút được 2, 3 hoặc 5. Nếu rút được 5 thì cả sự kiện “số nguyên tố” và “số lẻ” xảy ra. Với hai lần tung đồng xu, ghi theo thứ tự (S là sấp, N là ngửa), có SS, SN, NS, NN; sự kiện “đúng một mặt ngửa” xảy ra ở SN hoặc NS.
 
@@ -116,6 +116,8 @@ Nếu trong một loạt thử không có lần nào xảy ra sự kiện thì x
 
 Đồng xu cân đối có xác suất ngửa 1/2 nhưng trong một loạt 20 lần có thể ra ngửa 7 lần. Tỉ lệ 7/20 không bắt buộc bằng 1/2. Khi lặp độc lập trong điều kiện ổn định, tần số tương đối có xu hướng ổn định quanh xác suất. Nếu 100 lần thử có 32 lần xảy ra A, ước lượng P(A)≈0,32; với 250 lượt tương tự dự báo khoảng 80 lượt A xảy ra, không phải kết quả chắc chắn.
 
+**Đọc đúng đơn vị quan sát.** Trong 50 ngày, số ngày máy dừng 0, 1, 2, 3 lần lần lượt là 28, 12, 6, 4. Xác suất thực nghiệm ngày có ít nhất một lần dừng là (12+6+4)/50 = 44%, không lấy tổng số lần dừng chia cho số ngày. Nếu khảo sát 40 học sinh nhóm A có 10 em chọn đọc sách và 60 học sinh nhóm B có 30 em chọn đọc sách, tỉ lệ chung là 40/100 = 40%; riêng nhóm B là 30/60 = 50%. Phải chọn mẫu số theo đúng tổng thể mà câu hỏi nêu. Chỉ dự báo cho những lượt hoặc nhóm có điều kiện tương tự.
+
 <div data-thcs-cd-application="PRO23MICRO_013">Vận dụng chưa tải.</div>
 
 ## 3. Xác suất đồng khả năng
@@ -150,6 +152,8 @@ Luôn có:
 
 Vòng quay sáu ô bằng nhau ghi 1,1,2,3,3,3: đếm từng ô, không đếm ba nhãn. Xác suất ra 3 là 3/6.
 
+Ví dụ chọn đều một số tự nhiên có hai chữ số: có 90 kết quả đồng khả năng (10 đến 99). Các số chính phương là 16, 25, 36, 49, 64, 81 nên xác suất là 6/90 = 1/15.
+
 <div data-thcs-cd-application="PRO23MICRO_008">Vận dụng chưa tải.</div>
 
 ### 3.2. Kiểm kết quả
@@ -157,6 +161,8 @@ Vòng quay sáu ô bằng nhau ghi 1,1,2,3,3,3: đếm từng ô, không đếm 
 > **TÍNH CHẤT — Giới hạn**
 >
 > 0 ≤ P(A) ≤ 1; biến cố chắc chắn có xác suất 1, không thể có xác suất 0. Nếu các ô không bằng nhau, không mặc nhiên chia số ô thuận lợi cho tổng ô.
+
+**Tìm ngược số lượng.** Hộp có 14 thẻ, thêm 6 thẻ đỏ. Sau khi trộn đều, mỗi thẻ đồng khả năng và xác suất lấy đỏ là 3/5. Sau khi thêm có 20 thẻ, trong đó 20 × 3/5 = 12 thẻ đỏ; ban đầu có 6 thẻ đỏ. Luôn kiểm tra số lượng nguyên, không âm và không vượt tổng. Chẳng hạn 18 thẻ đồng khả năng không thể cho xác suất lấy đỏ bằng 5/8 vì 18 × 5/8 = 11,25 không nguyên.
 
 <div data-thcs-cd-application="PRO23MICRO_016">Vận dụng chưa tải.</div>
 
