@@ -173,6 +173,13 @@ Ví dụ \(x^2-2x+m=0\), \(\Delta=4(1-m)\). Hai nghiệm phân biệt khi \(m<1\
 
 Quay lại mảnh vườn đầu bài: gọi chiều rộng \(x\) mét, \(x>0\); chiều dài \(x+3\) mét. Diện tích 40 m² cho phương trình \(x^2+3x-40=0\). Phân tích \((x-5)(x+8)=0\), thu được 5 và \(-8\). Loại \(-8\) vì chiều rộng phải dương. Kiểm \(5\cdot8=40\). Vậy chiều rộng 5 m, chiều dài 8 m.
 
+**Vận dụng các kiểu mô hình bậc hai.**
+
+- Hình chữ nhật 20 m × 12 m, làm lối đi rộng đều x m phía trong bốn cạnh, phần còn lại 128 m². Điều kiện \(0<x<6\). Lập \((20-2x)(12-2x)=128\), suy \(x^2-16x+28=0\), nghiệm 2 và 14; chỉ lấy 2 m.
+- Cắt bốn góc hình vuông cạnh 2 cm từ một tấm bìa vuông cạnh a cm rồi gấp thành hộp không nắp. Nếu thể tích 200 cm³, lập \(2(a-4)^2=200\), \(a>4\). Hai nghiệm 14 và −6, chỉ nhận 14 cm.
+- Giá bán là \(80-x\) nghìn đồng cho mỗi sản phẩm khi bán x sản phẩm (\(x\) nguyên, \(0<x<80\)). Doanh thu 1200 nghìn đồng dẫn đến \(x(80-x)=1200\), nghiệm 20 và 60; cả hai đều hợp lệ. Không mặc nhiên loại nghiệm lớn.
+- Độ cao vật theo mô hình \(h=-5t^2+30t\) trong \(0\le t\le6\). Khi \(h=25\), giải \(t^2-6t+5=0\), được 1 và 5 giây (lúc đi lên và đi xuống). Vì \(h=45-5(t-3)^2\le45\), vật không đạt 50 m.
+
 Với bài toán chuyển động hoặc năng suất, thống nhất đơn vị, tìm điều kiện mẫu trước khi khử mẫu. Sau khi giải, xét điều kiện dương, số nguyên hoặc các giới hạn thực tế. Không lấy mọi nghiệm đại số làm đáp số. Xem các mô hình tại [CĐ24](../24-bai-toan-thuc-te/index.md).
 
 **Ôn lại:**
