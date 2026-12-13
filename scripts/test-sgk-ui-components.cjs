@@ -654,14 +654,23 @@ async function submit(page,card,item){
      const cross=chapterGroup?.items.find(q=>q.origin==="sgk"&&q.primaryTopic===g.number);
      assert(own&&cross&&chapterGroup,"Pilot needs actual reciprocal placement examples");
      const modal=p.locator("dialog[data-slm-lower-item-modal][open]");
+     const guard=await p.evaluate(async({own,wrong,anchor})=>{
+      const host=document.createElement("div"),renderer=window.SLMWrittenLibraryV1;
+      const result=async id=>{try{const card=await renderer.renderItem(id,host);return card.dataset.thptCanonicalItem;}catch(e){return e.message;}};
+      return [await result(own),await result(wrong),await result(anchor)];
+     },{own:own.id,wrong:lowerRows.find(q=>q.origin==="legacy"&&q.primaryTopic!==g.number&&q.role==="written").id,anchor:g.items.find(q=>q.origin==="legacy"&&q.role==="anchor").id});
+     assert.deepEqual(guard,[own.id,"WRITTEN_TOPIC_PLACEMENT","WRITTEN_TOPIC_ROLE"],"Dedicated Written source boundary");
+     await scheme("default");await visualSample("thcs-written-list-"+g.number,grid,"default");
      await grid.locator('[data-slm-library-item="'+own.id+'"]').click();await modal.waitFor();
      assert.equal(p.url(),origin);
      await modal.locator('[data-thpt-canonical-item="'+own.id+'"]').waitFor();
+     await checkFrame(modal,"default");await fit();await visualSample("thcs-written-own-"+g.number,modal,"default");
      await modal.locator("button[data-thpt-modal-close],button[aria-label='Đóng'],button:has-text('Đóng')").first().click();
      await modal.waitFor({state:"hidden"});assert.equal(p.url(),origin);
      await grid.locator('[data-slm-library-item="'+cross.id+'"]').click();await modal.waitFor();
      assert.notEqual(p.url(),origin);assert.equal(new URL(p.url()).searchParams.get("pilotItem"),cross.id);
      await modal.locator('[data-thpt-canonical-item="'+cross.id+'"]').waitFor();
+     await checkFrame(modal,"default");await fit();await visualSample("thcs-written-cross-"+g.number,modal,"default");
      await modal.locator("button[data-thpt-modal-close],button[aria-label='Đóng'],button:has-text('Đóng')").first().click();
      await p.waitForURL(u=>u.href===origin);await grid.waitFor();
      const sgkUrl=new URL(cross.href,base+"luyen-tap/tu-luan/");sgkUrl.search="";sgkUrl.hash="";
