@@ -607,10 +607,21 @@ async function submit(page,card,item){
    const figure=p.locator('dialog[data-slm-lower-item-modal="WX16-QUAD-005"][open] .written-exercise-figure img');await figure.waitFor();
    await figure.scrollIntoViewIfNeeded();await p.waitForFunction(()=>{const n=document.querySelector('dialog[open] .written-exercise-figure img');return n?.complete&&n.naturalWidth>0;});
    await p.keyboard.press("Escape");
-   // Old direct links resolve to actual topic practice, not an old library or modal.
+   // Current Golden: legacy model deep links open the exact model in the
+   // library, not a model section in Practice. Keep compatibility for the
+   // explicitly isolated pre-Golden build.
    const wx09Url=new URL(lowerIds.get("WX09-SYS-003").href,base+"luyen-tap/tu-luan/").href;
-   await settled();await p.goto(base+"luyen-tap/tu-luan/?topic=CT09#wx09-sys-003",{waitUntil:"commit"});await p.waitForURL(wx09Url,{waitUntil:"domcontentloaded"});await settled();
-   await p.locator('[data-slm-lower-topic-models][data-ready="1"] #wx09-sys-003').waitFor();assert.equal(await p.locator("[data-slm-lower-item-modal],[data-written-exercise-library]").count(),0);
+   const golden=lowerData.a25Consolidated===true;
+   await settled();await p.goto(base+"luyen-tap/tu-luan/?topic=CT09#wx09-sys-003",{waitUntil:"commit"});
+   if(golden){
+    await p.waitForURL(u=>u.pathname.endsWith("/luyen-tap/bai-mau-tieu-bieu/"));
+    await p.locator('dialog[data-slm-lower-item-modal="WX09-SYS-003"][open]').waitFor();
+    assert.equal(await p.locator("[data-slm-lower-topic-models],[data-written-exercise-library]").count(),0);
+    await p.keyboard.press("Escape");
+   }else{
+    await p.waitForURL(wx09Url,{waitUntil:"domcontentloaded"});await settled();
+    await p.locator('[data-slm-lower-topic-models][data-ready="1"] #wx09-sys-003').waitFor();assert.equal(await p.locator("[data-slm-lower-item-modal],[data-written-exercise-library]").count(),0);
+   }
    // All topic metadata/anchors are checked against actual built pages;
    // exercise all 23 nonempty practice sections in one representative engine.
    for(const g of lowerData.groups.filter(g=>g.kind==="Chuyên đề"&&g.items.length)){
@@ -623,7 +634,7 @@ async function submit(page,card,item){
     for(const role of ["written","anchor"]){
      const section=role==="written"?topicWritten:p.locator('[data-slm-lower-topic-models][data-ready="1"]');
      const records=g.items.filter(q=>q.role===role);
-     if(role==="anchor"&&!records.length){assert.equal(await p.locator("[data-slm-lower-topic-models]").count(),0);continue;}
+     if(role==="anchor"&&(golden||!records.length)){assert.equal(await p.locator("[data-slm-lower-topic-models]").count(),0,"Model discovery must remain in library");continue;}
      await section.waitFor();
      const actual=await section.locator("[data-thpt-canonical-item]").evaluateAll(ns=>ns.map(n=>n.dataset.thptCanonicalItem).sort());
      assert.deepEqual(actual,records.filter(q=>q.origin==="legacy").map(q=>q.id).sort(),"CĐ exclusive inline role "+g.number+"/"+role);

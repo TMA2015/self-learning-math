@@ -102,7 +102,12 @@ function topicSource(base,rows){
   for(const k of Object.keys(old))if(!["sources","question_count","skill_labels","skill_groups","practice_levels"].includes(k))assert.deepEqual(m[k],old[k],p+" identity "+k);
   assert.deepEqual(m.sources.slice(0,old.sources.length),old.sources,p+" historical sources");
   for(const [k,v] of Object.entries(old.skill_labels))assert.equal(m.skill_labels[k],v,p+" historical skill");
-  for(const g of old.skill_groups){const n=m.skill_groups.find(x=>x.id===g.id);assert(n,p+" removed group");assert.equal(n.label,g.label);assert.deepEqual(n.skills.slice(0,g.skills.length),g.skills);}
+  // Group names and membership are presentation metadata: regrouping is
+  // allowed, but it must not orphan a historical skill or change an item.
+  assert.equal(new Set(m.skill_groups.map(g=>g.id)).size,m.skill_groups.length,p+" duplicate group");
+  for(const g of old.skill_groups)assert(m.skill_groups.some(n=>n.id===g.id),p+" removed group ID "+g.id);
+  const grouped=new Set(m.skill_groups.flatMap(g=>{assert(typeof g.label==="string"&&g.label.trim()&&Array.isArray(g.skills)&&g.skills.length,p+" invalid group "+g.id);for(const s of g.skills)assert(m.skill_labels[s],p+" unknown grouped skill "+s);return g.skills;}));
+  for(const g of old.skill_groups)for(const s of g.skills)assert(grouped.has(s),p+" orphaned skill "+s);
   assert.equal(new Set(m.sources).size,m.sources.length,p+" repeated chunk");
   const all=m.sources.flatMap(name=>{assert(name.startsWith(slug+"-")&&/^[a-z0-9-]+\.json$/.test(name),name);referenced.add(bankRoot+name);const c=read(bankRoot+name);assert(Array.isArray(c.questions),name);return c.questions;});
   const previous=old.sources.flatMap(name=>before(bankRoot+name).questions),byId=new Map(all.map(q=>[q.id,q]));

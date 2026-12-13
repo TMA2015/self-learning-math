@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Current Golden Topic release: actual exam destinations and Final Submit boundary."""
+"""Current Golden Topic: draft boundary, actual practice destinations and Final Submit."""
 from pathlib import Path
 from urllib.parse import urlparse, parse_qs
 from playwright.sync_api import sync_playwright
 import re
+import json
 
 BASE="http://127.0.0.1:8765/"
 SLUGS=sorted(p.name for p in Path("docs/kien-thuc").iterdir() if p.is_dir() and re.match(r"^\d\d-",p.name))
@@ -13,14 +14,6 @@ PAPERS={1:"tu-kiem-tra",22:"tu-kiem-tra",24:"tu-kiem-tra",25:"tu-kiem-tra",2:"tu
 def go(page,route):
     response=page.goto(BASE+route,wait_until="domcontentloaded",timeout=30000)
     assert response and response.ok,route
-
-def reveal(page,link):
-    panels=link.evaluate("""e=>({outer:e.closest('.thpt-r4-knowledge-module-panel')?.id,sub:e.closest('.thpt-r4-knowledge-content-panel')?.id})""")
-    for id in (panels["outer"],panels["sub"]):
-        if id: page.locator(f'button[aria-controls="{id}"]').click()
-    if not link.is_visible():
-        link.evaluate("""e=>{for(let p=e.parentElement;p;p=p.parentElement)if(p.tagName==='DETAILS')p.open=true}""")
-    link.wait_for(state="visible")
 
 with sync_playwright() as pw:
     count=0
@@ -45,19 +38,28 @@ with sync_playwright() as pw:
                 page.locator("[data-thcs-cd-golden-start][data-r3-ready='1']").wait_for(state="attached",timeout=15000)
                 assert page.locator("[data-topic01-module-layout]").count()==1,slug
                 assert page.evaluate("document.documentElement.scrollWidth<=document.documentElement.clientWidth+2"),slug
-                if slug.startswith(("04-","10-","11-","12-","21-","24-")):
-                    link=page.locator("a.math-topic-exam-link.practice").first
-                    reveal(page,link)
-                    href=link.get_attribute("href")
-                    assert "focus=" in href and "mode=remediation" in href,href
-                    link.click()
-                    page.wait_for_url("**/bai-tap/**",timeout=15000)
-                    skill=parse_qs(urlparse(page.url).query)["focus"][0]
-                    root=page.locator("[data-practice-bank-v2]")
-                    root.locator(".practice-option").first.wait_for(state="visible",timeout=15000)
-                    ids=(root.get_attribute("data-session-question-ids") or "").split(",")
-                    assert ids and ids[0],skill
+                assert page.locator(".math-topic-exam-link,.math-topic-exam-pending,.math-knowledge-exam-actions").count()==0,slug
+                assert page.locator('[id="5-cac-dang-bai-can-nam-vung"]').count()==1,slug
+                assert page.locator('[id="6-dang-bai-thi-vao-lop-10"],[id="6-bai-tap-chuyen-tiep-len-toan-10"]').count()==1,slug
                 count+=1
+            # Use direct remediation destinations from the canonical reference,
+            # not clicks on a reference section which must never render.
+            for n,skill in ((4,"tham-so-da-thuc"),(10,"tham-so-duong-thang-qua-diem"),(11,"tim-x-sau-rut-gon-can"),(12,"viete-tim-tham-so"),(21,"du-doan-tu-mau"),(24,"tom-tat-de-nhieu-rang-buoc")):
+                if width==820 and n not in (10,12): continue
+                slug=SLUGS[n-1]
+                version={4:"v6",21:"v2"}.get(n,"v1")
+                bank=Path("docs/assets/data/practice")
+                manifest=json.loads((bank/(slug+"-"+version+".manifest.json")).read_text())
+                items=[q for chunk in manifest["sources"] for q in json.loads((bank/chunk).read_text())["questions"] if skill in q["tags"]["skill"]]
+                expected={q["id"]:q["answer"] for q in items}
+                assert expected,(slug,skill)
+                go(page,"kien-thuc/"+slug+"/bai-tap/?mode=remediation&focus="+skill)
+                root=page.locator("[data-practice-bank-v2]")
+                root.locator(".practice-option").first.wait_for(state="visible",timeout=15000)
+                ids=(root.get_attribute("data-session-question-ids") or "").split(",")
+                assert set(ids)==set(expected),(slug,skill,ids)
+                root.locator(f'.practice-option[data-original-index="{expected[ids[0]]}"]').click()
+                root.locator(".practice-feedback.is-correct").wait_for(state="visible")
             for n,part in PAPERS.items():
                 if width==820 and n not in (1,25):continue
                 go(page,"kien-thuc/"+SLUGS[n-1]+"/"+part+"/")
