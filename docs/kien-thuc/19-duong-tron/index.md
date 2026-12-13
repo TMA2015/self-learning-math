@@ -180,11 +180,15 @@ Trong hình, C nằm trên cung lớn AB nên góc ACB chắn cung nhỏ AB và 
 
 **Đường tròn ngoại tiếp và nội tiếp tam giác.** Với tam giác ABC không suy biến, giao hai đường trung trực là O. Vì \(OA=OB=OC\), đường tròn \((O;OA)\) đi qua ba đỉnh; đó là đường tròn ngoại tiếp duy nhất. Tam giác vuông có tâm ngoại tiếp là trung điểm cạnh huyền và bán kính bằng nửa cạnh huyền.
 
+**Dựng tâm và bán kính.** Dựng hai đường trung trực của hai cạnh, lấy giao điểm làm O, vẽ đường tròn bán kính OA. O ở trong tam giác nhọn, trên cạnh huyền của tam giác vuông và ngoài tam giác tù. Để dựng đường tròn nội tiếp, lấy giao hai phân giác trong làm I rồi hạ đường vuông góc từ I đến một cạnh để xác định r.
+
 Giao hai đường phân giác trong là I. Khoảng cách từ I đến ba cạnh bằng nhau, nên đường tròn tâm I với bán kính là khoảng cách ấy tiếp xúc cả ba cạnh. Đó là đường tròn nội tiếp duy nhất. Tâm ngoại tiếp cách đều ba **đỉnh**, tâm nội tiếp cách đều ba **cạnh**. Không hoán đổi đường trung trực và đường phân giác.
 
 Gọi \(p=(AB+BC+CA)/2\), \(S\) là diện tích tam giác. Chia tam giác ABC thành ba tam giác IAB, IBC, ICA, mỗi đường cao từ I bằng bán kính nội tiếp r. Do đó \(S=pr\), hay \(r=S/p\). Với tam giác đều cạnh a, hai tâm trùng trọng tâm, bán kính ngoại tiếp \(R=a\sqrt3/3\), bán kính nội tiếp \(r=a\sqrt3/6\).
 
 **Ví dụ.** Tam giác vuông có hai cạnh góc vuông 6 cm, 8 cm. Cạnh huyền 10 cm, nên \(R=5\) cm. Diện tích 24 cm², nửa chu vi 12 cm, suy ra \(r=2\) cm.
+
+**Tính góc và độ dài tiếp tuyến.** Nếu I là tâm nội tiếp thì trong tam giác BIC, \(\angle IBC=B/2,\ \angle ICB=C/2\), do đó \(\angle BIC=90^\circ+A/2\). Ví dụ A=72° cho góc BIC=126°. Gọi F,E,D lần lượt là tiếp điểm trên AB, AC, BC. Từ hai tiếp tuyến kẻ từ cùng một điểm, \(AF=AE,\ BF=BD,\ CE=CD\). Với AB=10, AC=12, BC=14 cm, đặt AF=x; cộng AB+AC rồi trừ BC cho \(2x=8\), suy AF=4 cm. Tương tự BF=6 cm, CE=8 cm.
 
 <div data-thcs-cd-application="GEO19MICRO_012">Vận dụng chưa tải.</div>
 
@@ -209,6 +213,8 @@ Một số dấu hiệu thường dùng để chứng minh tứ giác nội ti�
 
 **Lời giải.** Hai góc A và C đối nhau, 68°+112°=180°. Theo dấu hiệu đảo, bốn đỉnh cùng thuộc một đường tròn.
 
+**Góc ngoài và các tứ giác đặc biệt.** Kéo dài DC qua C đến X thì \(\angle BCX=180^\circ-\angle BCD=\angle BAD\). Hình bình hành nội tiếp có hai góc đối vừa bằng nhau vừa bù nhau, nên mỗi góc bằng 90°: đó là hình chữ nhật. Hình thang lồi có AB song song CD và nội tiếp có \(\angle A+\angle D=180^\circ=\angle B+\angle D\) (dùng cặp góc đối B,D), suy A=B và hình thang cân. Với hai đường cao AD và BE của tam giác nhọn ABC cắt nhau tại H, D thuộc BC, E thuộc AC; \(\angle CDH=\angle CEH=90^\circ\), nên C,D,H,E cùng thuộc đường tròn đường kính CH khi bốn điểm phân biệt.
+
 **Lỗi thường gặp.** Một góc vuông chưa đủ chứng minh bốn điểm nội tiếp. Nếu dùng hai góc bằng nhau cùng nhìn một đoạn, kiểm tra hai đỉnh góc nằm cùng phía của đường thẳng chứa đoạn ấy.
 
 <div data-thcs-cd-application="GEO19MICRO_017">Vận dụng chưa tải.</div>
@@ -228,6 +234,10 @@ Một số dấu hiệu thường dùng để chứng minh tứ giác nội ti�
 Phép quay tâm O, góc \(\alpha\) theo một chiều xác định giữ O cố định và biến điểm A khác O thành điểm B có \(OB=OA\), sao cho tia OA quay đến OB đúng chiều và số đo góc đã cho. Góc \(0^\circ\) và \(360^\circ\) cho cùng phép đồng nhất. Một đa giác đều n cạnh giữ nguyên khi quay quanh tâm theo các góc là bội của \(360^\circ/n\); khi liệt kê n phép quay khác nhau theo một chiều, không đếm 0° và 360° thành hai phép riêng.
 
 **Ví dụ.** Lục giác đều ABCDEF có các đỉnh đánh theo chiều kim đồng hồ. Góc ở tâm giữa A và B là 60°, góc trong bằng 120°. Quay thuận chiều 120° quanh tâm đưa A tới C, B tới D và giữ nguyên lục giác. Quay ngược chiều 60° đưa A tới F. Hình vuông là đa giác đều, nhưng hình chữ nhật không vuông thì không.
+
+**Tìm số cạnh và tính kích thước.** Đa giác đều có góc trong 144° thì góc ở tâm là 36°, do đó có 10 cạnh. Lục giác đều nội tiếp đường tròn bán kính R có góc ở tâm 60°: sáu tam giác tạo bởi tâm và hai đỉnh liên tiếp đều là tam giác đều; cạnh bằng R và chu vi bằng 6R. Tam giác đều nội tiếp cùng đường tròn có cạnh \(R\sqrt3\). Khi nối lần lượt trung điểm các cạnh của một đa giác đều, các trung điểm cách đều tâm và góc ở tâm giữa hai trung điểm liên tiếp vẫn bằng \(360^\circ/n\), nên tạo một đa giác đều mới.
+
+**Phép quay liên tiếp.** Với bát giác đều đánh tên theo chiều kim đồng hồ, mỗi bước giữa hai đỉnh là 45°. Quay thuận 135° rồi ngược 90° quanh cùng tâm tương đương quay thuận 45°, tức dịch đúng một đỉnh. Phép quay 180° giữ nguyên đa giác đều có số cạnh chẵn, không giữ nguyên đa giác đều có số cạnh lẻ.
 
 ## 7. Kết nối nâng cao
 
