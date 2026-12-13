@@ -309,13 +309,28 @@ Ví dụ: giá 800 000 đồng giảm 15% thì số tiền giảm là 120 000 đ
 >
 > Số hữu tỉ là số viết được dưới dạng \(\frac ab\), với \(a,b\in\mathbb Z\), \(b\ne0\). Tập hợp số hữu tỉ kí hiệu \(\mathbb Q\).
 
-Mọi số nguyên đều là số hữu tỉ. Số thập phân hữu hạn và số thập phân vô hạn tuần hoàn cũng là số hữu tỉ; chẳng hạn \(0{,}25=\frac14\) và \(0{,}(3)=\frac13\).
+Mọi số tự nhiên, số nguyên, hỗn số và số thập phân hữu hạn đều là số hữu tỉ. Ta có \(\mathbb N\subset\mathbb Z\subset\mathbb Q\). Chẳng hạn \(2\frac15=\frac{11}{5}\), \(-1{,}25=-\frac54\); cả hai thuộc \(\mathbb Q\). Các phân số bằng nhau biểu diễn cùng một số hữu tỉ, không phải các số khác nhau.
 
-Các phép tính hữu tỉ dùng quy tắc phân số và quy tắc dấu. Chẳng hạn, \(-\frac34+\frac56=\frac{-9+10}{12}=\frac1{12}\), \((-\frac23):\frac49=-\frac32\).
+**Biểu diễn và thứ tự trên trục số.** Đưa phân số về mẫu dương \(b\), chia đoạn từ 0 đến 1 thành \(b\) phần bằng nhau. Đi từ 0 sang phải \(a\) phần nếu \(a>0\), sang trái \(-a\) phần nếu \(a<0\); \(a=0\) ở gốc. Ví dụ biểu diễn \(-\frac34,\,0{,}5,\,1\frac14\) trên cùng trục: dùng đơn vị nhỏ \(\frac14\), các điểm lần lượt cách 0 ba vạch về trái, hai vạch và năm vạch về phải. Để đọc ngược tọa độ, xác định giá trị mỗi vạch từ hai mốc đã biết rồi đếm có dấu. Hai số đối khác 0 có điểm biểu diễn ở hai phía và cách đều 0. Với mọi \(a,b\in\mathbb Q\), đúng một trong ba quan hệ \(a<b,\,a=b,\,a>b\); dùng quy đồng hoặc số trung gian để so sánh. Chẳng hạn \(-\frac1{10\,000}<-\frac1{20\,000}\) vì số thứ nhất có độ lớn lớn hơn. Số thập phân hữu hạn và số thập phân vô hạn tuần hoàn cũng là số hữu tỉ; chẳng hạn \(0{,}25=\frac14\) và \(0{,}(3)=\frac13\).
 
-Trong một đẳng thức, khi chuyển một số hạng từ vế này sang vế kia, ta đổi dấu số hạng đó. Quy tắc này là hệ quả của việc cộng cùng một số vào hai vế.
+Các phép tính hữu tỉ dùng quy tắc phân số và quy tắc dấu ở mục 3–4; nếu cả hai số là thập phân hữu hạn, có thể tính trực tiếp. Chẳng hạn, \(-\frac34+\frac56=\frac{-9+10}{12}=\frac1{12}\), \((-\frac23):\frac49=-\frac32\). Khi gặp nhiều cách viết, chọn dạng thuận tiện trước khi tính: \(1{,}25\cdot\frac37+1\frac34\cdot\frac37=(1{,}25+1{,}75)\cdot\frac37=\frac97\). Với ngoặc lồng, tính từ trong ra ngoài hoặc bỏ ngoặc đúng dấu: \(\frac56-[\frac13-(\frac12-\frac16)]=\frac56\).
 
-**Ví dụ.** \(x+\frac35=\frac7{10}\) nên \(x=\frac7{10}-\frac35=\frac1{10}\). Thay lại cho \(\frac1{10}+\frac6{10}=\frac7{10}\).
+**Lũy thừa của số hữu tỉ.** Các quy tắc mục 1.2 áp dụng cho cơ số hữu tỉ khi biểu thức xác định. Nếu cơ số âm, mũ chẵn cho kết quả dương, mũ lẻ cho kết quả âm; \(0^n=0\) với \(n>0\), không dùng \(0^0\). Với \(y\ne0\), \((x/y)^n=x^n/y^n\) (nếu \(n=0\) còn cần \(x\ne0\)). Ví dụ:
+
+- \((-\frac23)^3=-\frac8{27}\).
+- \((\frac35)^4\cdot5^4=3^4=81\); \((-18)^2:6^2=(-3)^2=9\).
+- \(9^3\cdot3^2=(3^2)^3\cdot3^2=3^8\).
+- \((-\frac12)^5:(-\frac12)^2=(-\frac12)^3=-\frac18\).
+
+Nếu đã biết \((-2)^7=-128\), suy \((-2)^8=(-128)(-2)=256\), không cần tính lại từ đầu. Muốn tính tổng có thừa số lũy thừa chung, đặt nhân tử chung: \(\frac{3^5+3^7}{1+3^2}=3^5=243\). Với dãy mà mỗi lũy thừa là tích hai lũy thừa trước đó, cộng hai số mũ tương ứng: bắt đầu \(2^0,2^1\) thì các số mũ tiếp theo là 1, 2, 3, 5.
+
+**Viết và so sánh số lớn.** \(4\,200\,000=4{,}2\cdot10^6\). Khi so sánh các số dương dạng \(a\cdot10^n\) với \(1\le a<10\), trước hết so số mũ, nếu bằng thì so hệ số. Chẳng hạn \(8{,}1\cdot10^5<2{,}4\cdot10^6\). Tỉ số hai độ dài cùng đơn vị \(6\cdot10^8:1{,}5\cdot10^8=4\). Số mũ âm là kiến thức mở rộng, không cần dùng để giải ví dụ này.
+
+Đẳng thức \(a=b\) có vế trái \(a\), vế phải \(b\); nếu \(a=b\) thì \(b=a\) và \(a+c=b+c\). Trong một đẳng thức, khi chuyển một số hạng từ vế này sang vế kia, ta đổi dấu số hạng đó. Quy tắc này là hệ quả của việc cộng cùng một số vào hai vế. Chỉ chuyển số hạng, không tự đổi dấu thừa số. Với \(2x+\frac14=\frac34\), chuyển \(\frac14\) được \(2x=\frac12\); chia cả hai vế cho 2 được \(x=\frac14\).
+
+**Ví dụ.** \(x+\frac35=\frac7{10}\) nên \(x=\frac7{10}-\frac35=\frac1{10}\). Thay lại cho \(\frac1{10}+\frac6{10}=\frac7{10}\). Nếu ẩn có dấu trừ, chẳng hạn \(\frac58-x=-\frac38\), chuyển \(-x\) và \(-\frac38\) để có \(x=\frac58+\frac38=1\). Kiểm lại \(\frac58-1=-\frac38\).
+
+**Ví dụ – Chọn thứ tự hoặc đặt ngoặc.** Tính phân số có cả tử và mẫu là biểu thức: \(\frac{1+\frac12}{1-\frac14}=\frac32:\frac34=2\), mẫu khác 0. Nếu đề yêu cầu thêm một cặp ngoặc để \(2-5+1+4\) bằng 0, xét dấu của các số hạng: \(2-(5+1)+4=0\); dấu trừ trước ngoặc làm đổi dấu số 1. Với biểu thức chưa có giá trị yêu cầu, luôn tính lại sau đặt ngoặc.
 
 <div data-thcs-cd-application="NUM02MICRO_055">Vận dụng chưa tải.</div>
 
