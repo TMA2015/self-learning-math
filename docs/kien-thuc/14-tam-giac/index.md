@@ -23,13 +23,17 @@ Tam giác nhọn có ba góc nhọn; tam giác vuông có một góc vuông; tam
 >
 > \(\angle A+\angle B+\angle C=180^\circ\).
 
-Vẽ qua A đường song song BC. Hai góc ở B,C bằng các góc so le trong tại A; ghép với góc A thành góc bẹt. Vì vậy nếu A bằng \(50^\circ\), B bằng \(60^\circ\), C bằng \(70^\circ\). Tam giác vuông tại A có B+C bằng \(90^\circ\).
+Vẽ qua A đường song song BC. Hai góc ở B,C bằng các góc so le trong tại A; ghép với góc A thành góc bẹt. Vì vậy nếu A bằng \(50^\circ\), B bằng \(60^\circ\), C bằng \(70^\circ\). Tam giác vuông tại A có B+C bằng \(90^\circ\); AB, AC là hai cạnh góc vuông, BC đối diện góc vuông là cạnh huyền. Để kiểm chứng bằng giấy, cắt ba góc của một tam giác rồi đặt ba đỉnh trùng nhau, ghép các góc kề nhau thành góc bẹt. Việc ghép hình minh họa; căn cứ chứng minh tổng góc là đường song song vừa nêu.
+
+**Ví dụ – Tìm góc theo điều kiện.** Ba góc có số đo \(x^\circ,(x+15)^\circ,(x+30)^\circ\). Tổng bằng \(180^\circ\) nên \(3x+45=180\), \(x=45\). Các góc là \(45^\circ,60^\circ,75^\circ\); tam giác nhọn.
 
 > **TÍNH CHẤT — Góc ngoài**
 >
 > Góc ngoài tại một đỉnh bằng tổng hai góc trong không kề với nó.
 
 Kéo dài BC qua C đến D. \(\angle ACD=180^\circ-\angle ACB=\angle A+\angle B\); do đó góc ngoài lớn hơn từng góc trong không kề.
+
+**Ví dụ – Chuỗi tính góc.** Tam giác ABC có M nằm giữa B,C; biết \(\angle ACB=55^\circ,\angle AMC=80^\circ,\angle BAM=25^\circ\). Vì MB và MC đối nhau, \(\angle AMB=100^\circ\). Trong tam giác ABM, góc ABM bằng \(180^\circ-100^\circ-25^\circ=55^\circ\), chính là góc ABC. Trong tam giác AMC, góc MAC bằng \(180^\circ-80^\circ-55^\circ=45^\circ\). Vậy góc BAC bằng \(25^\circ+45^\circ=70^\circ\); kiểm tổng ba góc ABC là \(180^\circ\). Khi hình có nhiều tam giác, chọn tam giác nhỏ có đủ dữ kiện trước.
 
 <div data-thcs-cd-application="GEO14MICRO_001">Vận dụng chưa tải.</div>
 
@@ -74,7 +78,11 @@ Trong tam giác AHB vuông tại H, AB là cạnh huyền nên dài hơn AH. AH 
 >
 > Đường trung trực của đoạn AB đi qua trung điểm và vuông góc AB. Một điểm thuộc trung trực khi và chỉ khi cách đều A và B.
 
-Nếu PA=PB, P thuộc trung trực AB, không nhất thiết là trung điểm. Dựng bằng hai cung tròn tâm A,B cùng bán kính lớn hơn AB/2, lấy đường thẳng qua hai giao điểm.
+Nếu PA=PB, P thuộc trung trực AB, không nhất thiết là trung điểm. Chứng minh hai chiều: gọi O là trung điểm AB. Nếu P thuộc trung trực và P khác O, hai tam giác vuông POA và POB có OA=OB, PO chung nên bằng nhau; suy ra PA=PB. Ngược lại, nếu PA=PB và P không thuộc AB thì \(\triangle POA=\triangle POB\) (c.c.c), suy ra hai góc POA, POB kề bù bằng nhau, mỗi góc \(90^\circ\). Nếu P thuộc AB và PA=PB thì P chính là O. Vì thế tập hợp điểm cách đều A,B là đường trung trực AB.
+
+Dựng bằng hai cung tròn tâm A,B cùng bán kính lớn hơn AB/2, lấy đường thẳng qua hai giao điểm P,Q. Vì PA=PB và QA=QB nên P,Q cùng thuộc đường trung trực; đường PQ chính là đường trung trực. Giao với AB là trung điểm. Ví dụ AB dài 6 cm, chọn bán kính 4 cm, dựng hai giao điểm phân biệt. Nếu chỉ chọn 3 cm, hai đường tròn tiếp xúc tại trung điểm, không có hai giao điểm để kẻ PQ.
+
+**Vận dụng – Mái nhà đối xứng.** Mặt cắt mái nhà có đáy 6 m, đỉnh cách đều hai đầu đáy và cao 4 m so với đáy. Trên bản vẽ tỉ lệ 1:100, đáy dài 6 cm, dựng trung trực qua trung điểm, lấy đỉnh trên trung trực cách đáy 4 cm về phía mái. Hai cạnh mái bằng nhau do tính chất đường trung trực. Không cần dùng Pythagore để dựng đỉnh.
 
 <div data-thcs-cd-application="GEO14MICRO_003">Vận dụng chưa tải.</div>
 
@@ -98,7 +106,11 @@ Nếu PA=PB, P thuộc trung trực AB, không nhất thiết là trung điểm.
 
 Nếu M là trung điểm BC, hai tam giác ABM và ACM bằng nhau theo c.c.c (AB=AC, BM=CM, AM chung). Suy ra góc BAM=MAC, và hai góc AMB, AMC kề bù bằng nhau, nên mỗi góc bằng \(90^\circ\). Vậy trung tuyến từ đỉnh cân đồng thời là phân giác, đường cao và đường trung trực đáy (xét đường thẳng chứa nó).
 
-Tam giác đều có ba cạnh bằng nhau, tương đương ba góc \(60^\circ\). Tam giác cân có một góc \(60^\circ\) là tam giác đều. Tam giác vuông cân có hai góc nhọn \(45^\circ\).
+Tam giác đều có ba cạnh bằng nhau, tương đương ba góc \(60^\circ\). Tam giác cân có một góc \(60^\circ\) là tam giác đều. Tam giác vuông cân có hai góc nhọn \(45^\circ\); ngược lại, tam giác vuông có một góc nhọn \(45^\circ\) thì góc nhọn kia cũng \(45^\circ\), nên cân tại đỉnh góc vuông.
+
+**Ví dụ – Tính ngược góc và chứng minh cân.** Tam giác ABC cân tại A, góc B bằng \(48^\circ\); góc C cũng \(48^\circ\), góc A bằng \(84^\circ\). Nếu biết góc A bằng \(100^\circ\) và B=C thì mỗi góc đáy bằng \(40^\circ\), suy ra AB=AC. Một tam giác cân có góc đáy \(60^\circ\) thì góc còn lại cũng \(60^\circ\), nên đều.
+
+**Ví dụ – Đảo của tính chất trung tuyến.** M là trung điểm BC. Nếu AM vuông góc BC, hai tam giác vuông AMB và AMC có AM chung, MB=MC, nên bằng nhau (hai cạnh góc vuông); suy ra AB=AC. Nếu AM là phân giác góc A thì cũng suy tam giác cân như sau: lấy D trên tia đối của MA sao cho MD=MA. Hai tam giác AMB và DMC bằng nhau (c.g.c: AM=DM, BM=CM, hai góc tại M đối đỉnh). Suy ra AB=DC và AB song song DC (góc so le trong). Vì A,M,D thẳng hàng, \(\angle MDC=\angle BAM=\angle MAC\) (song song và phân giác), nên tam giác ADC cân tại C, AC=DC. Vậy AB=AC. Cách dùng điểm phụ này không dựa vào định lí đường phân giác của lớp 8.
 
 <div data-thcs-cd-application="GEO14MICRO_004">Vận dụng chưa tải.</div>
 
@@ -134,7 +146,7 @@ Ví dụ tam giác có cạnh 3,4,5 cm vuông vì \(3^2+4^2=5^2\). Nếu biết 
 >
 > Ba cặp cạnh tương ứng bằng nhau thì hai tam giác bằng nhau.
 
-Ví dụ AB=DE, BC=EF, CA=FD thì \(\triangle ABC=\triangle DEF\) (c.c.c), suy ra góc B bằng góc E. Chú ý thứ tự đỉnh. Có thể dựng phân giác góc xOy bằng compa: lấy A,B trên hai tia sao cho OA=OB>0; hai đường tròn tâm A,B bán kính OA gặp nhau tại O và M trong góc không suy biến; OAM và OBM bằng nhau theo c.c.c nên OM là phân giác.
+Ví dụ AB=DE, BC=EF, CA=FD thì \(\triangle ABC=\triangle DEF\) (c.c.c), suy ra góc B bằng góc E. Chú ý thứ tự đỉnh. Có thể dựng tam giác từ ba cạnh, chẳng hạn BC=6 cm, AB=4 cm, AC=5 cm: vẽ BC, dùng compa vẽ hai cung tâm B và C có bán kính tương ứng 4 cm và 5 cm, chọn một giao điểm A, nối AB, AC. Tam giác ở phía bên kia BC nếu dựng được cũng bằng tam giác ban đầu theo c.c.c. Để chứng minh hai tam giác chung cạnh, ghi cạnh chung như một cặp bằng nhau; ví dụ P,Q ở hai phía AB, PA=QA, PB=QB, suy ra \(\triangle PAB=\triangle QAB\) vì có thêm AB chung, rồi suy ra \(\angle PAB=\angle QAB\). Có thể dựng phân giác góc xOy bằng compa: lấy A,B trên hai tia sao cho OA=OB>0; hai đường tròn tâm A,B bán kính OA gặp nhau tại O và M trong góc không suy biến; OAM và OBM bằng nhau theo c.c.c nên OM là phân giác.
 
 <div data-thcs-cd-application="GEO14MICRO_009">Vận dụng chưa tải.</div>
 
@@ -147,13 +159,17 @@ Ví dụ AB=DE, BC=EF, CA=FD thì \(\triangle ABC=\triangle DEF\) (c.c.c), suy r
 >
 > Hai cặp cạnh và góc xen giữa tương ứng bằng nhau thì hai tam giác bằng nhau.
 
-Ví dụ AB=DE, AC=DF, góc A bằng góc D, suy ra ABC và DEF bằng nhau. Góc không xen giữa chưa đủ cho tiêu chuẩn tổng quát.
+Ví dụ AB=DE, AC=DF, góc A bằng góc D, suy ra ABC và DEF bằng nhau. Góc không xen giữa chưa đủ cho tiêu chuẩn tổng quát. Dựng từ hai cạnh và góc xen giữa: vẽ góc A bằng \(65^\circ\), lấy B,C trên hai cạnh sao cho AB=5 cm, AC=3 cm, nối BC. Dữ kiện xác định tam giác đến quan hệ bằng nhau.
+
+**Ví dụ – Tạo dữ kiện trước khi xét tam giác.** Cho A,B,C,D thẳng hàng theo thứ tự đó, AB=CD, OA=OD, \(\angle OAD=\angle ODA\), O ngoài đường AD. Vì AC=AB+BC, DB=DC+CB nên AC=DB. Các góc OAC và ODB bằng nhau theo giả thiết; do đó \(\triangle OAC=\triangle ODB\) (c.g.c), suy ra OC=OB. Phải chứng minh cặp cạnh AC,DB bằng nhau trước khi áp dụng.
 
 > **QUY TẮC — Góc – cạnh – góc**
 >
 > Một cặp cạnh và hai góc kề cạnh ấy tương ứng bằng nhau thì hai tam giác bằng nhau.
 
-Ví dụ BC=EF, góc B bằng E, góc C bằng F, suy ra ABC và DEF bằng nhau. Nếu biết hai góc và cạnh không nằm giữa, tính góc thứ ba trước rồi chọn g.c.g.
+Ví dụ BC=EF, góc B bằng E, góc C bằng F, suy ra ABC và DEF bằng nhau. Nếu biết hai góc và cạnh không nằm giữa, tính góc thứ ba trước rồi chọn g.c.g. Dựng từ một cạnh và hai góc kề: vẽ BC=5 cm, tại B và C vẽ hai tia trong cùng nửa mặt phẳng bờ BC tạo với BC, CB các góc \(50^\circ,60^\circ\). Giao hai tia là A, góc A bằng \(70^\circ\).
+
+**Ví dụ – Từ bằng nhau suy ra song song.** Hai đoạn AC và BD cắt nhau tại O là trung điểm của cả hai. Hai tam giác AOB và COD có OA=OC, OB=OD, góc AOB=COD (đối đỉnh), nên bằng nhau theo c.g.c. Suy ra AB=CD và góc ABO=CDO; hai góc này so le trong đối với đường BD, nên AB song song CD. Không suy song song chỉ từ hai đoạn có cùng độ dài.
 
 <div data-thcs-cd-application="GEO14MICRO_010">Vận dụng chưa tải.</div>
 
@@ -174,13 +190,19 @@ Ví dụ BC=EF, góc B bằng E, góc C bằng F, suy ra ABC và DEF bằng nhau
 | Cạnh huyền và góc nhọn | Suy góc nhọn còn lại rồi g.c.g |
 | Cạnh huyền và cạnh góc vuông | Trường hợp riêng |
 
-Ví dụ ABC vuông A, DEF vuông D, BC=EF và AB=DE, suy ra \(\triangle ABC=\triangle DEF\) theo cạnh huyền – cạnh góc vuông. Không cần dùng Pythagore để áp dụng tiêu chuẩn này.
+Ví dụ ABC vuông A, DEF vuông D, BC=EF và AB=DE, suy ra \(\triangle ABC=\triangle DEF\) theo cạnh huyền – cạnh góc vuông. Không cần dùng Pythagore để áp dụng tiêu chuẩn này. Nếu biết cạnh góc vuông và góc nhọn đối diện, suy góc nhọn kề bằng nhau vì hai góc nhọn phụ nhau; rồi dùng trường hợp cạnh góc vuông – góc nhọn kề.
+
+**Ví dụ – Khoảng cách từ tia phân giác đến hai cạnh.** Cho góc nhọn xOy, M khác O thuộc phân giác trong, H,K là chân các đường vuông góc từ M xuống Ox, Oy. Hai tam giác OHM và OKM vuông tại H,K, OM là cạnh huyền chung, góc HOM=KOM. Bằng nhau theo cạnh huyền – góc nhọn, suy MH=MK và OH=OK.
+
+**Vận dụng – Hai chiếc thang.** Hai thang dài bằng nhau dựa vào một bức tường thẳng đứng trên mặt đất nằm ngang, hai đầu trên ở cùng độ cao. Hai tam giác vuông tạo bởi thang, tường, đất có cạnh huyền và cạnh góc vuông (chiều cao) tương ứng bằng nhau; vì vậy khoảng cách chân thang tới chân tường bằng nhau, các góc thang với mặt đất bằng nhau. Dữ kiện cùng độ cao phải được cho hoặc kiểm, không suy từ hình vẽ.
 
 <div data-thcs-cd-application="GEO14MICRO_013">Vận dụng chưa tải.</div>
 
 ### 4.4. Chọn tam giác để chứng minh
 
 Muốn chứng minh hai đoạn hoặc góc bằng nhau, chọn hai tam giác chứa chúng, xác định tương ứng, tìm dữ kiện đủ rồi kết luận bằng nhau. Cuối cùng suy ra đúng cạnh hoặc góc cần chứng minh. Ví dụ chứng minh trung điểm cần cả thuộc đoạn và cách đều hai đầu; chứng minh phân giác cần cả nằm trong góc và hai góc bằng nhau. Hình vẽ chỉ minh họa.
+
+**Ví dụ – Chuỗi hai lần bằng nhau.** Cho hai tam giác ABC và ABD có C,D ở hai phía đường AB, góc BAC=BAD và ABC=ABD. M nằm giữa A,C, N nằm giữa A,D, AM=AN. Trước hết, hai tam giác ABC và ABD có AB chung và hai cặp góc kề bằng nhau nên bằng nhau (g.c.g), suy AC=AD và BC=BD. Vì AM=AN, suy CM=DN; góc BCM=BDN do góc BCA=BDA. Xét tiếp hai tam giác BCM và BDN, có BC=BD, CM=DN, góc xen giữa bằng nhau; vậy bằng nhau (c.g.c), suy BM=BN. Học sinh cần ghi rõ kết quả của cặp tam giác đầu được dùng làm dữ kiện cho cặp thứ hai.
 
 **Ôn lại:**
 
@@ -327,7 +349,7 @@ Nếu cần chứng minh `AM = AN`, hãy tìm hai tam giác chứa `AM` và `AN`
 
 Muốn chứng minh `M` là trung điểm của `AB`, cần hai điều kiện:
 
-1. `M ∈ AB`
+1. M thuộc đoạn thẳng AB (nằm giữa A và B).
 2. `MA = MB`
 
 Không được chỉ chứng minh `MA = MB`.
@@ -338,7 +360,7 @@ Không được chỉ chứng minh `MA = MB`.
 
 Thường dùng hai tam giác bằng nhau để suy ra:
 
-- hai góc bằng nhau → tia phân giác;
+- tia nằm trong góc và tạo hai góc bằng nhau → tia phân giác;
 - hai góc kề bù bằng nhau → mỗi góc `90°` → vuông góc.
 
 ---
