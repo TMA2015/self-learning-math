@@ -66,7 +66,7 @@ Nếu a,b,c dương và c lớn nhất, chỉ cần kiểm a+b>c. Ba đoạn 3,4
 
 **Chứng minh bất đẳng thức tam giác.** Trên tia đối của AB lấy D sao cho AD=AC. Trong tam giác ACD cân tại A, góc ADC=ACD. Vì A nằm giữa B,D, tia CA nằm trong góc BCD, nên góc BCD lớn hơn ACD, tức lớn hơn BDC. Trong tam giác BCD, cạnh BD>BC; mà BD=BA+AD=BA+AC. Do đó AB+AC>BC.
 
-**Ví dụ – Ghép bất đẳng thức.** M nằm trong tam giác ABC; tia AM cắt BC tại N. Trong tam giác MNB, MB<MN+NB nên MA+MB<MA+MN+NB=AN+NB. Trong tam giác ANC, AN<AC+CN, do đó AN+NB<AC+CN+NB=AC+CB. Suy MA+MB<AC+CB. Cộng ba bất đẳng thức theo từng cặp đỉnh còn cho \(2(MA+MB+MC)>AB+BC+CA\). Nếu biết hai cạnh a,b, chu vi p thỏa \(2\max(a,b)<p<2(a+b)\), do cộng a+b vào hai vế của điều kiện cạnh thứ ba.
+**Ví dụ – Ghép bất đẳng thức.** M nằm trong tam giác ABC; tia AM cắt BC tại N. Trong tam giác MNB, MB<MN+NB nên MA+MB<MA+MN+NB=AN+NB. Trong tam giác ANC, AN<AC+CN, do đó AN+NB<AC+CN+NB=AC+CB. Suy MA+MB<AC+CB. Mặt khác, trong các tam giác MAB, MBC, MCA, cộng ba bất đẳng thức MA+MB>AB, MB+MC>BC, MC+MA>CA cho \(2(MA+MB+MC)>AB+BC+CA\). Nếu biết hai cạnh a,b, chu vi p thỏa \(2\max(a,b)<p<2(a+b)\), do cộng a+b vào hai vế của điều kiện cạnh thứ ba.
 
 **Đường đi ngắn nhất.** Với A,B nằm khác phía đường thẳng d, lấy giao P của AB với d; tổng AP+PB=AB nhỏ nhất, vì mọi M ngoài đoạn AB cho AM+MB>AB. Nếu A,B cùng phía d, dựng B' đối xứng B qua d. Với mọi M trên d, MB=MB' theo trung trực. Đường AB' cắt d tại P, nên AP+PB=AB' nhỏ nhất. Nếu P nằm ngoài phần đường được phép chọn, phải xét ràng buộc riêng; không dùng kết luận trên máy móc.
 
