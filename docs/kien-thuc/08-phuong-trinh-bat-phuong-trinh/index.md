@@ -69,6 +69,8 @@ Ví dụ \(2(x+1)=2x+2\) đúng với mọi \(x\); \(2(x+1)=2x+3\) vô nghiệm.
 
 Ví dụ \(x^2-5x+6=0\). Phân tích vế trái thành \((x-2)(x-3)\), suy ra \(x=2\) hoặc \(x=3\), vậy \(S=\{2,3\}\). Không chia hai vế cho một nhân tử có thể bằng 0. Ví dụ lớp 8: \(x(x+2)=x(x-3)\). Khai triển hai vế rồi trừ \(x^2\), được \(2x=-3x\), hay \(5x=0\), nghiệm x=0. Chia hai vế cho x ngay từ đầu sẽ làm mất nghiệm này. Nếu hai nghiệm trùng nhau chỉ ghi một lần.
 
+**Ví dụ – Nhân tử chung ở hai vế.** Giải \(3(x-2)=(2x+1)(x-2)\). Chuyển hết sang một vế, đặt nhân tử chung: \((x-2)(3-2x-1)=0\). Suy ra \(x=2\) hoặc \(x=1\). Với hiệu hai bình phương, chẳng hạn \((2x+3)^2-(x-1)^2=0\), tách thành \((x+4)(3x+2)=0\), được x=-4 hoặc x=-2/3. Không khai triển dài khi có thể dùng hằng đẳng thức.
+
 <div data-thcs-cd-application="EQ08MICRO_004">Vận dụng chưa tải.</div>
 
 ### 2.2. Điều kiện, khử mẫu và đối chiếu
@@ -82,6 +84,8 @@ Ví dụ \(x^2-5x+6=0\). Phân tích vế trái thành \((x-2)(x-3)\), suy ra \(
 Ví dụ \(\frac{x+1}{x-1}=\frac2{x-1}\). Điều kiện \(x\ne1\). Nhân hai vế với \(x-1\) được \(x+1=2\), tức \(x=1\), nhưng giá trị này bị loại. Vậy \(S=\varnothing\).
 
 Nếu khử mẫu được \(0=0\), mọi giá trị thỏa điều kiện ban đầu đều là nghiệm; nếu được \(0=k\) với \(k\ne0\), phương trình vô nghiệm. Không phục hồi các giá trị đã bị loại.
+
+**Ví dụ – Mẫu bậc ba.** Giải \(\frac1{x+2}+\frac1{x^2-2x+4}=\frac{x+3}{x^3+8}\). Vì \(x^3+8=(x+2)(x^2-2x+4)\) và \(x^2-2x+4=(x-1)^2+3>0\), điều kiện x khác -2. Khử mẫu: \(x^2-2x+4+x+2=x+3\), hay \(x^2-2x+3=0\). Vế trái là \((x-1)^2+2>0\), nên vô nghiệm. Nếu tử vế phải là \(x+6\) thì phương trình sau khử mẫu là \(x^2-2x=0\), hai nghiệm x=0,2 đều hợp lệ. Với mẫu dạng hiệu hai bình phương, chẳng hạn \(\frac{x}{x-2}-\frac{2}{x+2}=\frac{2x+4}{x^2-4}\), điều kiện \(x\ne\pm2\); khử mẫu được \(x(x+2)-2(x-2)=2x+4\), tức \(x(x-2)=0\). Loại x=2, nhận x=0.
 
 <div data-thcs-cd-application="EQ08MICRO_005">Vận dụng chưa tải.</div>
 
@@ -97,7 +101,9 @@ Nếu khử mẫu được \(0=0\), mọi giá trị thỏa điều kiện ban �
 >
 > Hệ thức \(a<b,\ a>b,\ a\le b\) hoặc \(a\ge b\) gọi là bất đẳng thức.
 
-Nếu \(a<b\) và \(b<c\) thì \(a<c\). Tương tự với các dấu còn lại cùng chiều. Chẳng hạn \(a\le b<c\) suy ra \(a<c\).
+Nếu \(a<b\) và \(b<c\) thì \(a<c\). Tương tự với các dấu còn lại cùng chiều. Chẳng hạn \(a\le b<c\) suy ra \(a<c\). Hai bất đẳng thức cùng chiều có dấu cùng hướng, chẳng hạn 2<3 và -5<-1; ngược chiều như 2<3 và 4>1. Vế trái và vế phải được xác định theo vị trí viết, không phải theo số lớn hay nhỏ.
+
+**So sánh qua số trung gian.** \(\frac{21}{20}>1>\frac{19}{20}\) nên 21/20>19/20. Tương tự \(-9/10>-1>-11/10\). Khi hai phân số cùng mẫu dương, so tử; khi mẫu khác nhau có thể nhân cả hai vế với tích các mẫu dương. Ví dụ \(34/11>26/9\) vì \(34\cdot9=306>286=26\cdot11\).
 
 <div data-thcs-cd-application="EQ08MICRO_007">Vận dụng chưa tải.</div>
 
@@ -108,6 +114,12 @@ Nếu \(a<b\) và \(b<c\) thì \(a<c\). Tương tự với các dấu còn lại
 > Cộng hoặc trừ cùng một số ở hai vế giữ chiều. Nhân hoặc chia hai vế cho cùng số dương giữ chiều; với cùng số âm thì đổi chiều. Không chia cho 0.
 
 Ví dụ từ \(a<b\) suy ra \(a+3<b+3\) và \(-2a>-2b\). Với \(a>b>0\), nhân lần lượt với \(a,b\) cho \(a^2>ab>b^2\). Không suy \(a^2>b^2\) nếu chưa biết dấu.
+
+**Ví dụ – Chứng minh bằng nhiều bước.** Cho a<b. Từ a<b suy \(3a<3b\), cộng 2 được \(3a+2<3b+2\). Vì 2<5 nên \(3b+2<3b+5\). Bắc cầu: \(3a+2<3b+5\). Nhân a<b với -2 cho \(-2a>-2b\); cộng 4 rồi dùng 4>1, được \(-2a+4>-2b+1\).
+
+**So sánh hai biểu thức khác dạng.** Cho a>b. Khi đó \(2a+3>(a+b)+3\) vì hiệu bằng a−b>0. Nếu a<b và c<d thì a+c<b+c<b+d. Nếu thêm a,c>0, thì ac<bc<bd. Không kết luận về tích khi chưa biết dấu thích hợp.
+
+**Bình phương không âm (vận dụng).** Với mọi x thực, \(x^2-4x+5=(x-2)^2+1\ge1\); dấu bằng khi x=2. Với a,b không âm, \((\sqrt a-\sqrt b)^2\ge0\) cho \((a+b)/2\ge\sqrt{ab}\), dấu bằng khi a=b. Bất đẳng thức trung bình cộng – trung bình nhân là đọc thêm SGK, dùng sau khi đã học căn bậc hai, không thêm vào Core.
 
 <div data-thcs-cd-application="EQ08MICRO_009">Vận dụng chưa tải.</div>
 
@@ -122,6 +134,10 @@ Ví dụ từ \(a<b\) suy ra \(a+3<b+3\) và \(-2a>-2b\). Với \(a>b>0\), nhân
 > Bất phương trình bậc nhất một ẩn có dạng \(ax+b<0,\ ax+b>0,\ ax+b\le0\) hoặc \(ax+b\ge0\), với \(a\ne0\). Một số là nghiệm nếu thay vào làm bất phương trình trở thành khẳng định đúng.
 
 Ví dụ \(3(x-2)-5x\le4\) dẫn đến \(-2x\le10\). Chia cho \(-2\) phải đổi chiều, được \(x\ge-5\). Dấu bằng vẫn được giữ. Không đổi chiều chỉ vì chuyển vế.
+
+**Ví dụ – Triệt tiêu bậc hai.** Giải \((x+1)(2x-3)>2x^2-5x+1\). Khai triển trái: \(2x^2-x-3\). Trừ \(2x^2\) ở hai vế được \(4x>4\), hay x>1. Với \((x-1)/2-(x+2)/3\le1\), nhân cả hai vế với 6 dương, được \(3(x-1)-2(x+2)\le6\), suy x≤13. Không áp dụng quy tắc phương trình tích cho bất phương trình tích.
+
+**Tìm điều kiện của nghiệm cho trước.** Phương trình \(x+2=m-1\) có nghiệm x=m−3. Để nghiệm lớn hơn 2 thì m−3>2, tức m>5. Đây là dạng vận dụng bất phương trình vào nghiệm phương trình, không cần biện luận tham số đầy đủ.
 
 Nếu hệ số \(x\) bằng 0 sau thu gọn, xét khẳng định còn lại: đúng thì mọi số thực là nghiệm (nếu biểu thức luôn xác định), sai thì vô nghiệm.
 
@@ -165,6 +181,12 @@ Một tổ làm đúng kế hoạch trong 4 ngày, 6 ngày sau mỗi ngày làm 
 
 Khi chuyển động đều dùng \(s=vt\); với năng suất không đổi, sản lượng bằng năng suất nhân thời gian. Thống nhất đơn vị. Không làm tròn tùy ý để biến một nghiệm không phù hợp thành phù hợp.
 
+**Ví dụ – Lối đi trong vườn.** Vườn vuông cạnh 18 m, lối đi đều rộng x m ở bốn phía bên trong, phần đất còn lại là hình vuông diện tích 196 m². Điều kiện 0<x<9. Lập \((18-2x)^2=196\), đưa về \((18-2x-14)(18-2x+14)=0\). Hai nghiệm x=2 và x=16; chỉ x=2 phù hợp. Với lối đi chỉ ở hai cạnh, phải biểu diễn riêng hai kích thước phần còn lại.
+
+**Ví dụ – Công thức chứa mẫu.** Chi phí giả định \(C=20p/(100-p)\) triệu đồng để xử lý p% lượng chất trong mô hình, \(0\le p<100\). Nếu C=80, lập \(20p=80(100-p)\) được p=80, hợp điều kiện. Không nhận p=100 vì mẫu bằng 0.
+
+**Ví dụ – Làm chung rồi làm riêng.** Hai người cùng làm xong việc trong 6 giờ. Sau khi cùng làm 3 giờ, A nghỉ và B làm thêm 8 giờ thì xong. Gọi x>0 là thời gian A làm riêng (giờ), năng suất B là \(1/6-1/x>0\). Phần việc còn lại sau 3 giờ là 1/2, nên \(8(1/6-1/x)=1/2\). Giải được x=48/5 giờ; năng suất B=1/16, B mất 16 giờ. Kiểm tổng hai năng suất bằng 1/6. Có thể chọn ngay năng suất làm ẩn để giảm biến đổi phân thức.
+
 <div data-thcs-cd-application="EQ08MICRO_015">Vận dụng chưa tải.</div>
 
 ### 5.2. Lập bất phương trình
@@ -174,6 +196,14 @@ Khi chuyển động đều dùng \(s=vt\); với năng suất không đổi, s�
 Các từ không vượt quá, ít nhất, tối đa, tối thiểu thường biểu diễn ràng buộc. Một thùng chịu tối đa 18 kg, đã có 6 kg, mỗi hộp thêm vào nặng 1,5 kg. Gọi \(x\) là số hộp thêm, nguyên không âm. Ta có \(6+1{,}5x\le18\), suy ra \(x\le8\). Nhiều nhất thêm 8 hộp.
 
 Nếu cận không nguyên, chọn số nguyên lớn nhất hoặc nhỏ nhất phù hợp đúng dấu, không làm tròn theo thói quen. Đối chiếu tất cả điều kiện thực tế.
+
+**Điểm tối thiểu.** Một trò chơi 20 lượt, đúng +3 điểm, sai −1 điểm, phải thực hiện đủ, điểm khởi đầu 5. Gọi x là số lượt đúng (nguyên, 0≤x≤20). Muốn ít nhất 35 điểm: \(5+3x-(20-x)\ge35\), suy x≥12,5; cần ít nhất 13 lượt đúng. Kiểm 12 lượt cho 33 điểm, 13 lượt cho 37 điểm.
+
+**Ràng buộc chi phí theo bậc.** Gói A thu 30 nghìn đồng gồm 20 phút đầu, mỗi phút tiếp theo 2 nghìn đồng; B thu cố định 40 nghìn và 1 nghìn/phút từ đầu. Với \(0\le t\le20\), A luôn rẻ hơn. Khi t>20, A có giá \(30+2(t-20)=2t-10\), B là \(40+t\). Hai gói bằng giá tại t=50; A rẻ hơn khi t<50, B rẻ hơn khi t>50. Phải xét đúng miền của mỗi công thức.
+
+**Tìm mức nguyên tối thiểu từ trung bình đã làm tròn.** Bốn bài có điểm nguyên từ 0 đến 10. Trung bình ba bài đầu làm tròn đến một chữ số thập phân là 6,7. Tổng điểm nguyên S thỏa \(6{,}65\le S/3<6{,}75\), suy S=20. Muốn trung bình bốn bài sau khi làm tròn đến một chữ số thập phân ít nhất 7,0 thì \((20+x)/4\ge6{,}95\), suy x≥7,8; cần x≥8. Nếu đề yêu cầu trung bình chính xác ít nhất 7 thì cũng cần x≥8 trong ví dụ này. Không coi 6,7 là trung bình chính xác nếu dữ kiện nói đã làm tròn.
+
+**Lãi suất giả định và tải trọng.** Cần lãi đơn ít nhất 12 triệu/năm với lãi suất giả định 5%/năm, vốn x triệu: \(0{,}05x\ge12\), x≥240. Xe tải giới hạn 510 kg, người lái 65 kg, mỗi thùng 27 kg và không có tải khác: \(65+27n\le510\), n nguyên không âm, n≤445/27, tối đa 16 thùng. Tính cả những tải trọng được đề nêu.
 
 **Ôn lại:**
 
