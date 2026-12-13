@@ -21,7 +21,7 @@ CT02|h3|thu-tu-phep-tinh;phep-tinh-phan-so,phan-tram;gia-tri-tuyet-doi,can-bac-h
 CT03|h3|chuyen-dong-ti-le,nang-suat-ti-le;ti-le-thuan;CT17:thales-thuan;mo-hinh-ti-le,WX03-RAT-001
 CT04|h3|bien-doi-nhieu-buoc,WX04-ALG-003;-;CT06:nhan-tu-chung
 CT05|table|rut-gon-hdt;hieu-hai-binh-phuong,WX05-IDN-002;binh-phuong-hoan-chinh,WX05-IDN-001;tong-hai-lap-phuong,hieu-hai-lap-phuong;rut-gon-hdt;tinh-nhanh-hdt;chung-minh-hdt,WX05-ENT-001
-CT06|table|nhan-tu-chung,WX06-FAC-001;hieu-hai-binh-phuong,tong-hieu-lap-phuong;nhom-hang-tu;phoi-hop-phuong-phap,WX06-FAC-002;ung-dung-phan-tich;giai-pt-bang-nhan-tu;-
+CT06|table|nhan-tu-chung,WX06-FAC-001;hieu-hai-binh-phuong,tong-hieu-lap-phuong;nhom-hang-tu;phoi-hop-phuong-phap,WX06-FAC-002;ung-dung-phan-tich;giai-pt-bang-nhan-tu;ung-dung-phan-tich
 CT07|table|dieu-kien-xac-dinh,WX07-RAT-001;phan-tich-tu-mau;rut-gon-phan-thuc,WX07-RAT-001;quy-dong-mau-thuc,cong-tru-phan-thuc,WX07-RAT-002;nhan-phan-thuc,chia-phan-thuc;tinh-gia-tri-phan-thuc;bieu-thuc-nhieu-phep-tinh;tim-gia-tri-nguyen,WX07-ENT-001;CT08:dkxd-phuong-trinh-mau
 CT08|table|pt-bac-nhat,pt-tich,dkxd-phuong-trinh-mau;bpt-bac-nhat,WX08-EQI-002;lap-phuong-trinh;lap-bat-phuong-trinh;giao-tap-nghiem;tham-so-co-ban
 CT09|h3|giai-he-the,giai-he-cong,WX09-SYS-001;lap-he-bai-toan,WX09-SYS-002;bien-doi-truoc-giai,WX09-SYS-007;tham-so-he,WX09-SYS-008;y-nghia-hinh-hoc
