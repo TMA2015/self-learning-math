@@ -397,4 +397,4 @@ Mức ưu tiên ôn thi: **⭐⭐⭐⭐**.
 
 ---
 
-Tham chiếu vị trí bài luyện: đối chiếu mapping CT21 hiện hữu trong hooks/entrance10_links_r20.py; kiểm nội dung, dạng thiếu đại diện và đích mở ở bước coverage. Mức ưu tiên Roadmap không phải tần suất đề thi.
+Luyện thêm [ước lượng từ mẫu đại diện](bai-tap/?mode=remediation&focus=du-doan-tu-mau) và [gộp nhóm, tính lại tần số tương đối](bai-tap/?mode=remediation&focus=doi-nhom-tan-so). Mức ưu tiên Roadmap không phải tần suất đề thi.

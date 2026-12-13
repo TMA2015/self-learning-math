@@ -305,4 +305,4 @@ Ví dụ:
 
 ---
 
-Tham chiếu độ phủ: giữ mapping CT04 hiện hữu trong hooks/entrance10_links_r20.py. Dạng 1: biến đổi nhiều bước và bài WX04-ALG-003; dạng 2: chưa có bài đại diện được xác minh; dạng 3: CĐ06 – đặt nhân tử chung. Kiểm nội dung thực, role và đích mở ở bước coverage; không diễn giải mức ưu tiên sao thành tần suất đề thi.
+Tham chiếu độ phủ: giữ mapping CT04 hiện hữu trong hooks/entrance10_links_r20.py. Dạng 1: biến đổi nhiều bước và bài WX04-ALG-003; dạng 2: [luyện xác định tham số đa thức](bai-tap/?mode=remediation&focus=tham-so-da-thuc), gồm hệ số và phép chia hết; dạng 3: CĐ06 – đặt nhân tử chung. Kiểm nội dung thực, role và đích mở ở bước coverage; không diễn giải mức ưu tiên sao thành tần suất đề thi.

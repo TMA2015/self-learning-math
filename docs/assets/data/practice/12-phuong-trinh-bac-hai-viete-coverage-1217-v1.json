@@ -23,7 +23,7 @@
           "viete-tim-tham-so"
         ],
         "type": "viete-tim-tham-so",
-        "layer": "KNTT-Core-Support"
+        "layer": "Entrance10"
       },
       "difficulty": "advanced",
       "explanation": "Viète cho \\(S=m+2,P=2m\\). Khi đó \\(x_1^2+x_2^2=S^2-2P=m^2+4\\), nên \\(m=\\pm2\\). Biệt thức \\(\\Delta=(m+2)^2-8m=(m-2)^2\\). Với m=2, \\(\\Delta=0\\), loại; với m=−2, \\(\\Delta=16>0\\). Nghiệm tham số duy nhất là −2.",
@@ -51,7 +51,7 @@
           "bien-doi-nghiem-moi"
         ],
         "type": "bien-doi-nghiem-moi",
-        "layer": "KNTT-Core-Support"
+        "layer": "Entrance10"
       },
       "difficulty": "intermediate",
       "explanation": "\\(\\Delta=25>0,\\ P=3/2\\ne0,\\ S=7/2\\). Hai nghiệm mới có tổng \\(S/P=7/3\\) và tích \\(1/P=2/3\\). Phương trình \\(y^2-(7/3)y+2/3=0\\), nhân 3 được \\(3y^2-7y+2=0\\).",

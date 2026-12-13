@@ -30,8 +30,10 @@ with sync_playwright() as pw:
             active=exam.locator("a.math-topic-exam-link.practice")
             assert active.count()>=1,(slug,device,"no exam CTA")
             if slug=="10-ham-so-do-thi":
-                assert active.count()==7,(slug,device,"six original CTAs plus exact CT12 parabol CTA required")
-                assert exam.locator(".math-topic-exam-pending").count()==3,(slug,device,"remaining pending CTAs changed")
+                assert active.count()==10,(slug,device,"all ten exact Practice actions required")
+                assert exam.locator(".math-topic-exam-pending").count()==0,(slug,device,"CT10 has ten representative practice routes")
+                for skill in ("tham-so-duong-thang-qua-diem","tham-so-he-so-goc","mo-hinh-do-thi-thuc-te"):
+                    assert active.and_(exam.locator(f'a[href*="focus={skill}"]')).count()==1,(slug,device,skill)
                 target=active.filter(has_text="Luyện ngay").and_(exam.locator('a[href*="12-phuong-trinh-bac-hai-viete/bai-tap/"][href*="focus=lien-he-do-thi"]'))
                 assert target.count()==1,(slug,device,"missing exact parabol CTA")
             assert page.evaluate("document.documentElement.scrollWidth<=document.documentElement.clientWidth+2"),(slug,device,"horizontal document overflow")

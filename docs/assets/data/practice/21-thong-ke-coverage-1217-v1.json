@@ -23,7 +23,7 @@
           "du-doan-tu-mau"
         ],
         "type": "du-doan-tu-mau",
-        "layer": "KNTT-Core-Support"
+        "layer": "Core-Support"
       },
       "difficulty": "intermediate",
       "explanation": "Tỉ lệ mẫu là 45/120=37,5%. Ước lượng 480×37,5%=180. Đây là dự đoán dựa trên giả định mẫu đại diện, không phải số đếm chính xác.",
@@ -51,7 +51,7 @@
           "doi-nhom-tan-so"
         ],
         "type": "doi-nhom-tan-so",
-        "layer": "KNTT-Core-Support"
+        "layer": "Core-Support"
       },
       "difficulty": "intermediate",
       "explanation": "Tần số nhóm mới là 12+15=27, tổng số quan sát vẫn là 8+12+15+5=40. Tần số tương đối 27/40=0,675=67,5%. Không lấy trung bình hai tỉ lệ nhóm vì ta đang gộp chúng.",

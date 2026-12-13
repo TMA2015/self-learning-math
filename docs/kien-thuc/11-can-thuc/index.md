@@ -343,4 +343,4 @@ Sau khi rút gọn, đưa biểu thức về dạng thuận lợi để xét tí
 
 ---
 
-Với dạng tính nguyên, [Bài mẫu tiêu biểu A25-006 – Căn thức và tính nguyên](../25-tong-hop-on-thi-10/anchor-25-006.md) minh họa cách tách phần nguyên, liệt kê ước của tử và lọc điều kiện. Đây là bài mẫu để học phương pháp, chưa thay cho bài tự luyện độc lập. Dạng bài tham số kết hợp điều kiện cần bài đại diện riêng.
+Với dạng tính nguyên, [Bài mẫu tiêu biểu A25-006 – Căn thức và tính nguyên](../25-tong-hop-on-thi-10/anchor-25-006.md) minh họa cách tách phần nguyên, liệt kê ước của tử và lọc điều kiện. Đây là bài mẫu để học phương pháp. Các nhóm tự luyện riêng: [tìm x sau rút gọn](bai-tap/?mode=remediation&focus=tim-x-sau-rut-gon-can), [giá trị nguyên](bai-tap/?mode=remediation&focus=can-gia-tri-nguyen), [tham số và điều kiện](bai-tap/?mode=remediation&focus=can-tham-so-dieu-kien), [căn thức trong công thức và tỉ số](bai-tap/?mode=remediation&focus=can-mo-hinh-ti-so).

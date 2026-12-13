@@ -392,4 +392,4 @@ Mức ưu tiên ôn thi: **⭐⭐⭐⭐⭐**.
 
 ---
 
-Tham chiếu vị trí bài luyện: đối chiếu mapping CT24 hiện hữu trong hooks/entrance10_links_r20.py; kiểm nội dung, dạng thiếu đại diện và đích mở ở bước coverage. Mức ưu tiên Roadmap không phải tần suất đề thi.
+Luyện thêm [đọc đề và mô hình nhiều ràng buộc](bai-tap/?mode=remediation&focus=tom-tat-de-nhieu-rang-buoc) và [lãi kép có khoản gửi thêm](bai-tap/?mode=remediation&focus=lai-kep-gui-them). Mức ưu tiên Roadmap không phải tần suất đề thi.

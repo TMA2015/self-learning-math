@@ -23,7 +23,7 @@
           "tim-x-sau-rut-gon-can"
         ],
         "type": "tim-x-sau-rut-gon-can",
-        "layer": "KNTT-Core-Support"
+        "layer": "Entrance10"
       },
       "difficulty": "intermediate",
       "explanation": "Điều kiện \\(x\\ge0,x\\ne9\\). Tách \\(x-9=(\\sqrt x-3)(\\sqrt x+3)\\); vế trái bằng \\(\\sqrt x+1\\). Do đó \\(\\sqrt x=4\\), \\(x=16\\), thỏa điều kiện. Thay lại được \\((16-9)/(4-3)-2=5\\).",
@@ -51,7 +51,7 @@
           "can-gia-tri-nguyen"
         ],
         "type": "can-gia-tri-nguyen",
-        "layer": "KNTT-Core-Support"
+        "layer": "Entrance10"
       },
       "difficulty": "advanced",
       "explanation": "Vì \\(\\sqrt x=n\\), biểu thức bằng \\(1+5/(n-1)\\). Để nguyên, \\(n-1\\) là một trong các ước −5, −1, 1, 5 của 5. Suy ra \\(n=-4,0,2,6\\); loại −4 vì n không âm. Vậy \\(x=0,4,36\\). Kiểm các giá trị biểu thức lần lượt là −4, 6, 2.",
@@ -79,7 +79,7 @@
           "can-tham-so-dieu-kien"
         ],
         "type": "can-tham-so-dieu-kien",
-        "layer": "KNTT-Core-Support"
+        "layer": "Entrance10"
       },
       "difficulty": "intermediate",
       "explanation": "Nhân với mẫu khác 0: \\(x-a=(\\sqrt x-4)(\\sqrt x+4)=x-16\\). Vậy \\(a=16\\). Khi đó đẳng thức đúng trên miền đề cho; x=16 vẫn bị loại vì mẫu gốc bằng 0.",
@@ -107,7 +107,7 @@
           "can-mo-hinh-ti-so"
         ],
         "type": "can-mo-hinh-ti-so",
-        "layer": "KNTT-Core-Support"
+        "layer": "Core-Support"
       },
       "difficulty": "intermediate",
       "explanation": "\\(U_{\\mathrm{mới}}/U=\\sqrt{(2P)(8R)/(PR)}=\\sqrt{16}=4\\). Vì P và R dương, U ban đầu khác 0 và phép chia hợp lệ.",

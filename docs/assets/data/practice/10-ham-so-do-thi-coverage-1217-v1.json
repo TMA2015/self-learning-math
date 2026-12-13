@@ -23,7 +23,7 @@
           "tham-so-duong-thang-qua-diem"
         ],
         "type": "tham-so-duong-thang-qua-diem",
-        "layer": "KNTT-Core-Support"
+        "layer": "Core-Support"
       },
       "difficulty": "intermediate",
       "explanation": "Thay tọa độ A: \\(7=3(m-2)+1\\), suy ra \\(m-2=2\\), nên \\(m=4\\). Hệ số góc bằng 2 khác 0, thỏa yêu cầu.",
@@ -51,7 +51,7 @@
           "tham-so-he-so-goc"
         ],
         "type": "tham-so-he-so-goc",
-        "layer": "KNTT-Core-Support"
+        "layer": "Core-Support"
       },
       "difficulty": "intermediate",
       "explanation": "Hai đường song song khi hệ số góc bằng nhau và tung độ gốc khác nhau. \\(2m-1=5\\) nên \\(m=3\\). Khi đó hệ số góc là 5, hai tung độ gốc 4 và −3 khác nhau.",
@@ -79,7 +79,7 @@
           "mo-hinh-do-thi-thuc-te"
         ],
         "type": "mo-hinh-do-thi-thuc-te",
-        "layer": "KNTT-Core-Support"
+        "layer": "Core-Support"
       },
       "difficulty": "intermediate",
       "explanation": "Hai chân cổng có tọa độ \\((-5;-5),(5;-5)\\), nên \\(y=-x^2/5\\). Hai mép xe ở \\(x=\\pm3\\), có tung độ \\(-9/5\\). Mặt đất ở \\(y=-5\\), do đó chiều cao còn lại là \\(5-9/5=16/5=3{,}2\\) m. Thực tế cần khoảng hở an toàn; đây chỉ là mô hình toán học.",
