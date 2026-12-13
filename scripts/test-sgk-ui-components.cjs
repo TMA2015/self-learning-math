@@ -644,6 +644,31 @@ async function submit(page,card,item){
    for(const g of lowerData.groups.filter(g=>g.kind==="Chuyên đề"&&g.items.length)){
     const files=fs.readdirSync("site/kien-thuc").filter(n=>n.startsWith(g.number+"-")&&fs.existsSync(path.join("site/kien-thuc",n,"bai-tap/index.html")));
     assert.equal(files.length,1);await go("kien-thuc/"+files[0]+"/bai-tap/");
+    if(fs.existsSync(path.join("site/kien-thuc",files[0],"tu-luan/index.html"))){
+     const ordinary=g.items.filter(q=>q.role==="written"),topicPath="kien-thuc/"+files[0]+"/tu-luan/";
+     assert.equal(await p.locator("[data-slm-lower-topic-written]").count(),0,"Practice must not contain Written");
+     await go(topicPath);
+     const grid=p.locator("[data-slm-written-uniform]");await grid.waitFor();
+     assert.deepEqual(await grid.locator("[data-slm-library-item]").evaluateAll(ns=>ns.map(n=>n.dataset.slmLibraryItem).sort()),ordinary.map(q=>q.id).sort());
+     const origin=p.url(),own=ordinary.find(q=>q.origin==="legacy"),cross=ordinary.find(q=>q.origin==="sgk");
+     assert(own&&cross,"Pilot needs own and cross-source examples");
+     const modal=p.locator("dialog[data-slm-lower-item-modal][open]");
+     await grid.locator('[data-slm-library-item="'+own.id+'"]').click();await modal.waitFor();
+     assert.equal(p.url(),origin);
+     await modal.locator('[data-thpt-canonical-item="'+own.id+'"]').waitFor();
+     await modal.locator("button[data-thpt-modal-close],button[aria-label='Đóng'],button:has-text('Đóng')").first().click();
+     await modal.waitFor({state:"hidden"});assert.equal(p.url(),origin);
+     await grid.locator('[data-slm-library-item="'+cross.id+'"]').click();await modal.waitFor();
+     assert.notEqual(p.url(),origin);assert.equal(new URL(p.url()).searchParams.get("pilotItem"),cross.id);
+     await modal.locator('[data-thpt-canonical-item="'+cross.id+'"]').waitFor();
+     await modal.locator("button[data-thpt-modal-close],button[aria-label='Đóng'],button:has-text('Đóng')").first().click();
+     await p.waitForURL(u=>u.href===origin);await grid.waitFor();
+     await go("kien-thuc/"+files[0]+"/bai-tap/#"+own.id.toLowerCase());
+     await modal.waitFor();assert.equal(new URL(p.url()).pathname,new URL(origin).pathname);
+     await modal.locator('[data-thpt-canonical-item="'+own.id+'"]').waitFor();
+     continue;
+    }
+
     const topicPayload=await p.locator("#slm-r3-lower-topic-projection").evaluate(n=>JSON.parse(n.textContent));
     assert.equal(topicPayload.topic,g.number,"Topic route identity "+g.number);
     assert(topicPayload.items.every(q=>q.primaryTopic===g.number),"Missing or mismatched primary topic "+g.number);
