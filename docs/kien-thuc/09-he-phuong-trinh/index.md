@@ -31,6 +31,8 @@ Nếu \(b\ne0\), viết \(y=\frac{c-ax}{b}\). Nghiệm tổng quát là \((t;\fr
 
 Chẳng hạn \(2x+y=5\) có nghiệm \((t;5-2t)\). Chọn \(t=0,2\) được hai điểm \((0;5),(2;1)\); nối hai điểm để vẽ đường thẳng. Phương trình \(x=3\) biểu diễn đường thẳng đứng, \(y=2\) biểu diễn đường ngang. Nếu đường thẳng đi qua gốc tọa độ, phải chọn thêm một điểm khác gốc.
 
+**Điền bảng nghiệm theo hai chiều.** Với \(2x-3y=6\), khi x=0 thì y=-2; khi y=2 thì x=6. Khi biết y, có thể biểu diễn \(x=(6+3y)/2\). Hai điểm (0;-2), (6;2) dùng được để vẽ đường thẳng. Phương trình \(0x+4y=8\) biểu diễn đường ngang y=2; \(3x+0y=9\) biểu diễn đường đứng x=3. Hệ thức \(0x+0y=0\) không phải phương trình bậc nhất hai ẩn dù mọi cặp số đều thỏa.
+
 ## 2. Hệ phương trình và ý nghĩa hình học
 
 ### 2.1. Nghiệm chung
@@ -148,7 +150,9 @@ Khi hệ số chưa đối nhau, chẳng hạn \(\begin{cases}2x+y=5\\3x+2y=8\en
 
 Với hệ \(x+y=5,\ 2x-y=4\), cả hai phương pháp đều đúng, nhưng cộng trực tiếp ít bước hơn. Nếu một phương trình đã viết \(y=2x+1\), thế thường gọn hơn.
 
-Nếu sau khi khử một ẩn được đẳng thức sai thì vô nghiệm; nếu được \(0=0\) thì dùng phương trình còn lại biểu diễn nghiệm tổng quát. Khi có một cặp nghiệm, thay vào cả hai phương trình ban đầu. Máy tính cầm tay nếu được phép có thể dùng để kiểm tra hệ đã lập, không thay việc lập hệ và hiểu phương pháp. Đọc đúng cả hai nghiệm và kiểm lại bằng đại số.
+Nếu sau khi khử một ẩn được đẳng thức sai thì vô nghiệm; nếu được \(0=0\) thì dùng phương trình còn lại biểu diễn nghiệm tổng quát. Khi có một cặp nghiệm, thay vào cả hai phương trình ban đầu. Máy tính cầm tay nếu được phép có thể dùng để kiểm tra hệ đã lập, không thay việc lập hệ và hiểu phương pháp. Đọc đúng cả hai giá trị x, y và kiểm lại bằng đại số. Khi dùng máy tính có chế độ giải hệ tuyến tính hai ẩn, đưa từng phương trình về dạng \(ax+by=c\), chọn đúng số ẩn rồi nhập ba hệ số của từng hàng, kể cả hệ số 0. Chẳng hạn \(2x-y+3=0,\ x+2y-4=0\) có hai hàng (2;-1;-3), (1;2;4). Kết quả x=-2/5, y=11/5; thay lại cả hai phương trình. Nếu máy báo vô nghiệm hoặc vô số nghiệm, giải thích bằng phép biến đổi đại số; với vô số nghiệm, viết nghiệm tổng quát. Tên phím và trình đơn tùy mẫu máy.
+
+**Ví dụ – Hệ có hệ số thập phân.** Giải \(0{,}3x+0{,}2y=1{,}8,\ 0{,}5x-0{,}4y=0{,}8\). Nhân mỗi phương trình với 10 được \(3x+2y=18,\ 5x-4y=8\). Nhân phương trình đầu với 2 rồi cộng phương trình sau: \(11x=44\), x=4; y=3. Kiểm 1,2+0,6=1,8 và 2−1,2=0,8.
 
 <div data-thcs-cd-application="SYS09MICRO_010">Vận dụng chưa tải.</div>
 
@@ -176,17 +180,37 @@ Từ hai quan hệ được \(x+y=28,\ 15000x+5000y=300000\). Chia phương trì
 
 ### 4.2. Mô hình số, chuyển động và năng suất
 
-Số có hai chữ số \(10x+y\), với \(x\) nguyên từ 1 đến 9 và \(y\) nguyên từ 0 đến 9. Số đổi chỗ là \(10y+x\), nếu cũng có hai chữ số thì \(y\ne0\). Với phép chia có dư, số bị chia bằng số chia nhân thương cộng dư, với \(0\le r<\) số chia.
+Số có hai chữ số \(10x+y\), với \(x\) nguyên từ 1 đến 9 và \(y\) nguyên từ 0 đến 9. Số đổi chỗ là \(10y+x\), nếu cũng có hai chữ số thì \(y\ne0\). **Ví dụ – Chèn chữ số và đổi thứ tự.** Gọi x,y là chữ số hàng chục, hàng đơn vị của số N, x,y nguyên từ 1 đến 9 (để số đảo cũng có hai chữ số). Chèn chữ số 4 vào giữa được \(100x+40+y\). Nếu số mới lớn hơn 2N đúng 519 và N lớn hơn số đảo 45 thì \(80x-y=479,\ 9(x-y)=45\). Thế y=x−5, được 79x=474, x=6,y=1, N=61. Kiểm 641−122=519, 61−16=45.
+
+Với phép chia có dư, số bị chia bằng số chia nhân thương cộng dư, với \(0\le r<\) số chia.
+
+**Ví dụ – Hai số và phép chia có dư.** Hai số tự nhiên có tổng 127; số lớn chia số bé được thương 3 dư 7. Gọi x là số bé, y là số lớn, x>7, y>x, cả hai nguyên. Hệ \(x+y=127,\ y=3x+7\) cho 4x=120, x=30, y=97. Kiểm 97=3·30+7 và 7<30.
 
 Chuyển động đều: quãng đường bằng vận tốc nhân thời gian; đi về phía nhau và gặp nhau thì tổng quãng đường bằng khoảng cách ban đầu, đuổi kịp cùng chiều thì hiệu quãng đường bằng khoảng cách ban đầu. Tính đúng thời gian thực mỗi vật.
 
-Năng suất: hai đội làm riêng với năng suất \(u,v\) sản phẩm/giờ. Cùng làm 3 giờ được 180 sản phẩm, đội thứ nhất làm 1 giờ và đội thứ hai làm 2 giờ được 100 sản phẩm. Ta có \(3u+3v=180,\ u+2v=100\); suy ra \(u=20,v=40\), thỏa cả hai dữ kiện. Nếu chọn thời gian làm riêng thay năng suất, mô hình có thể cần ẩn phụ. Với hỗn hợp, dùng bảo toàn lượng chất tan khi không thất thoát. Xem thêm [CĐ24](../24-bai-toan-thuc-te/index.md).
+**Ví dụ – Lệch thời điểm xuất phát.** Hai xe đi về phía nhau từ hai nơi cách 160 km. Xe A chạy trước một giờ, xe B chạy sau; sau một giờ kể từ lúc B xuất phát, hai xe gặp nhau. A chạy nhanh hơn B 5 km/h. Gọi x,y>0 là vận tốc A,B (km/h). Hệ \(2x+y=160,\ x-y=5\) cho x=55, y=50. Kiểm 110+50=160.
+
+**Ví dụ – Chuyển động tròn.** Hai vật cùng xuất phát từ một điểm trên đường tròn chu vi 120 m, chạy đều. Nếu đi ngược chiều thì lần gặp tiếp theo sau 6 giây, nếu cùng chiều thì sau 30 giây. Gọi x>y>0 là tốc độ (m/s). Khi ngược chiều tổng quãng đường bằng một vòng, khi cùng chiều hiệu quãng đường bằng một vòng. Hệ \(6(x+y)=120,\ 30(x-y)=120\) cho x=12, y=8. Kiểm tổng tốc độ 20, hiệu 4. Nếu chỉ cho đường kính, tính chu vi trước và giữ \(\pi\) đến bước cuối.
+
+Năng suất: hai đội làm riêng với năng suất \(u,v\) sản phẩm/giờ. Cùng làm 3 giờ được 180 sản phẩm, đội thứ nhất làm 1 giờ và đội thứ hai làm 2 giờ được 100 sản phẩm. Ta có \(3u+3v=180,\ u+2v=100\); suy ra \(u=20,v=40\), thỏa cả hai dữ kiện. Nếu chọn thời gian làm riêng thay năng suất, mô hình có thể cần ẩn phụ. Chẳng hạn hai người cùng làm xong việc trong 10 giờ; nếu A làm 2 giờ và B làm 4 giờ thì hoàn thành 30% việc. Đặt u,v là phần công việc mỗi người làm trong một giờ, u,v>0. Hệ \(u+v=1/10,\ 2u+4v=3/10\) cho u=v=1/20, mỗi người làm riêng 20 giờ. Nếu đặt x,y là thời gian làm riêng, dùng u=1/x, v=1/y và đổi ngược sau khi giải.
+
+**Ví dụ – Hai phương án gieo trồng.** Một vườn có 20 luống, mỗi luống 15 cây theo một phương án; tổng số cây là xy khi có x luống, y cây mỗi luống. Thay đổi thành (x+4) luống, mỗi luống ít hơn 2 cây, số cây tăng 12: \((x+4)(y-2)-xy=12\), rút gọn \(-2x+4y=20\). Nếu giảm 2 luống, tăng 3 cây mỗi luống và số cây tăng 24 thì \((x-2)(y+3)-xy=24\), được \(3x-2y=30\). Giải hệ cho x=20, y=15. Kiểm 24·13−300=12 và 18·18−300=24. Tích xy triệt tiêu, không cần giải hệ bậc hai.
+
+**Ví dụ – Khối lượng và thể tích hỗn hợp.** Một hợp kim gồm hai chất có khối lượng riêng lần lượt 8 và 5 g/cm³; khối lượng tổng 104 g, thể tích 16 cm³, giả sử thể tích cộng được. Gọi x,y là thể tích từng chất (cm³, x,y>0). Hệ \(x+y=16,\ 8x+5y=104\) cho x=8, y=8. Khối lượng từng chất 64 g và 40 g. Nếu đặt ẩn là khối lượng thì dùng thể tích bằng khối lượng chia khối lượng riêng.
+
+**Ví dụ – Hai ô khuyết của bảng điểm.** Trong 40 lượt, có 10 lượt đạt 10 điểm, 12 lượt đạt 9 điểm, x lượt đạt 8 điểm, y lượt đạt 7 điểm; trung bình 8,6. Hệ \(x+y=18,\ 100+108+8x+7y=344\) cho x=10, y=8. Kiểm tổng lượt 40, tổng điểm 344. Không lấy trung bình cộng các mức điểm. Với hỗn hợp, dùng bảo toàn lượng chất tan khi không thất thoát. Xem thêm [CĐ24](../24-bai-toan-thuc-te/index.md).
 
 <div data-thcs-cd-application="SYS09MICRO_015">Vận dụng chưa tải.</div>
 
 ### 4.3. Tham số và điều kiện của mô hình (mở rộng)
 
 Để tìm hệ số chưa biết khi một cặp số là nghiệm, thay cặp số vào cả hai phương trình. Ví dụ với \(mx+y=5,\ x-y=1\), yêu cầu \((2;1)\) là nghiệm: phương trình thứ hai đúng, phương trình đầu cho \(2m+1=5\), suy ra \(m=2\).
+
+**Tìm hai hệ số chưa biết.** Hệ \(ax+by=7,\ ax+(b-2)y=3\) nhận (1;2) làm nghiệm. Thay vào cho \(a+2b=7,\ a+2b-4=3\); hai điều kiện giống nhau nên không xác định duy nhất a,b. Nếu phương trình thứ hai là \(2ax-by=3\), ta được \(a+2b=7,\ 2a-2b=3\), cộng cho \(3a=10\), a=10/3, b=11/6. Kiểm lại từng điều kiện và mỗi phương trình phải thực sự là bậc nhất hai ẩn.
+
+**Tìm đường thẳng qua hai điểm.** Với A(-2;1), B(2;9), lập \(-2a+b=1,\ 2a+b=9\) để tìm a=2,b=5, đường thẳng y=2x+5. Nếu hai điểm phân biệt có cùng hoành độ thì đường thẳng qua chúng là đường đứng, không viết được dưới dạng y=ax+b.
+
+**Ứng dụng cân bằng phản ứng hóa học.** Ví dụ \(4Fe+xO_2\to yFe_2O_3\). Bảo toàn số nguyên tử Fe và O cho \(4=2y,\ 2x=3y\), suy y=2,x=3. Kiểm mỗi vế có 4 Fe và 6 O. Hệ số là số nguyên dương.
 
 Biện luận đầy đủ theo tham số hoặc đặt ẩn phụ để đưa hệ không tuyến tính về hệ tuyến tính là phần mở rộng. Sau khi giải phải trở lại biến ban đầu và kiểm tra điều kiện, không gán thêm chuẩn Core readiness.
 
