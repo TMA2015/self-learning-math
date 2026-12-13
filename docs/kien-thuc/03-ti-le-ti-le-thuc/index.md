@@ -73,6 +73,8 @@ Tỉ lệ \(1:n\) của bản đồ nghĩa là một đơn vị độ dài trên
 >
 > Với \(b,d\ne0\), \(\frac ab=\frac cd\Leftrightarrow ad=bc\).
 
+Tỉ số có thể chứa số thập phân hoặc phân số. Ví dụ −0,6:1,5 = −6:15 = −2:5; (3/4):(5/8) = 6:5. Đổi các tỉ số về dạng tối giản để tìm những tỉ số bằng nhau. Tỉ lệ thức không nhất thiết là đẳng thức giữa hai phân số viết sẵn.
+
 Nhân cả hai vế với \(bd\) cho ta đẳng thức tích; ngược lại, chia hai vế của \(ad=bc\) cho \(bd\) cho ta tỉ lệ thức ban đầu.
 
 Ví dụ: \(\frac69=\frac{10}{15}\) vì \(6\cdot15=9\cdot10=90\). Khi các số \(a,b,c,d\) đều khác 0, từ \(ad=bc\) còn lập được các tỉ lệ thức \(\frac ac=\frac bd,\frac db=\frac ca,\frac dc=\frac ba\).
@@ -86,6 +88,8 @@ Ví dụ: \(\frac69=\frac{10}{15}\) vì \(6\cdot15=9\cdot10=90\). Khi các số 
 <span id="loi-2-nhan-cheo-sai-vi-tri"></span>
 
 **Ví dụ.** Tìm \(x\) biết \(\frac46=\frac{10}{x}\). Điều kiện \(x\ne0\). Nhân chéo được \(4x=60\), nên \(x=15\); nghiệm thỏa điều kiện và \(\frac46=\frac{10}{15}\).
+
+Ví dụ từ \(3\cdot20=5\cdot12\), lập bốn tỉ lệ thức \(3/5=12/20,\ 3/12=5/20,\ 20/5=12/3,\ 20/12=5/3\). Đổi chỗ hai vế không tạo quan hệ mới. Với bốn số cho sẵn, thử các cách ghép thành hai tích bằng nhau; nếu không có thì không lập được tỉ lệ thức dùng mỗi số một lần. Nếu có số 0, không tự đảo tỉ số: \(0/2=0/3\) đúng nhưng \(2/0\) không xác định.
 
 Nếu \(\frac x6=\frac59\), ta có \(9x=30\), suy ra \(x=\frac{10}3\). Không nhân hai tử hoặc hai mẫu với nhau thay cho tích chéo.
 
@@ -119,7 +123,7 @@ Trong bài vận dụng, điều kiện đôi khi không phải tổng đơn gi�
 
 **Ví dụ.** Cho \(\frac x2=\frac y3\) và \(2x+3y=26\). Đặt \(x=2k,y=3k\), thay vào điều kiện được \(13k=26\), nên \(k=2\), \(x=4,y=6\). Kiểm tra \(4/2=6/3=2\) và \(2\cdot4+3\cdot6=26\).
 
-Không được đổi \(2x+3y=26\) thành \(x+y=26\). Đây là cách vận dụng phép thế, không cần học thêm một công thức riêng.
+**Ví dụ – Biết hiệu hoặc tổng có dấu.** Ba số \(x:y:z=2:3:5\), \(x-2y+z=7\). Đặt \(x=2k,y=3k,z=5k\), ta có \((2-6+5)k=7\), nên \(k=7\); ba số 14, 21, 35. Nếu hệ số của k bằng 0 thì phải xét điều kiện: vế phải khác 0 thì vô nghiệm, bằng 0 thì chưa xác định duy nhất k. Với \(x:y=3:5,\ y-x=12\), được \(k=6\), x=18, y=30. Không được đổi \(2x+3y=26\) thành \(x+y=26\). Đây là cách vận dụng phép thế, không cần học thêm một công thức riêng.
 
 <div data-thcs-cd-application="RAT03MICRO_009">Vận dụng chưa tải.</div>
 
@@ -152,7 +156,9 @@ Nếu \(x=0\) thì \(y=0\), nhưng không viết \(y/x\). Khi một đại lư�
 
 Mọi tỉ số \(y/x\) trong bảng đều bằng 4, nên công thức là \(y=4x\).
 
-**Ví dụ.** 3 m vải giá 240 000 đồng. Nếu giá mỗi mét không đổi, 1 m giá 80 000 đồng và 5 m giá 400 000 đồng.
+**Ví dụ.** 3 m vải giá 240 000 đồng. Nếu giá mỗi mét không đổi, 1 m giá 80 000 đồng và 5 m giá 400 000 đồng. Nếu hệ số âm, chẳng hạn \(y=-3x\), tại x=2 có y=-6, tại x=-1 có y=3, khi y=9 thì x=-3. Một bảng x=2,4,6 và y=5,10,14 không tỉ lệ thuận vì \(14/6\ne5/2\).
+
+**Vận dụng.** Hai bể có đáy cùng diện tích, chiều cao bể A bằng 2/3 bể B. Nếu bơm đầy bể A trong 4 giờ với lưu lượng không đổi thì bể B cần 6 giờ, vì thể tích tỉ lệ thuận với chiều cao và thời gian bơm tỉ lệ thuận với thể tích. Hai xưởng có 18 và 24 công nhân, cùng năng suất và thời gian làm việc, xưởng đông hơn làm hơn 30 sản phẩm: số sản phẩm tỉ lệ 18:24=3:4, hiệu một phần là 30, nên hai xưởng làm 90 và 120 sản phẩm.
 
 <div data-thcs-cd-application="RAT03MICRO_011">Vận dụng chưa tải.</div>
 
@@ -170,7 +176,11 @@ Mọi tỉ số \(y/x\) trong bảng đều bằng 4, nên công thức là \(y=
 >
 > \(x_1y_1=x_2y_2=a\), và \(\frac{y_1}{y_2}=\frac{x_2}{x_1}\).
 
+Tỉ lệ nghịch có tính đối xứng: \(y=a/x\) thì \(x=a/y\). Nếu \(x=-2,y=6\) thì a=-12; tại x=3 có y=-4, tại y=-2 có x=6.
+
 **Ví dụ.** 12 người làm xong một công việc trong 10 ngày. Nếu khối lượng công việc không đổi và mọi người có cùng năng suất không đổi, số người và thời gian tỉ lệ nghịch. Với 15 người, thời gian là \(120:15=8\) ngày.
+
+**Chia theo tỉ lệ nghịch.** Ba loại hàng giá 6, 8, 12 nghìn đồng/chiếc, mua mỗi loại cùng số tiền, tổng 36 chiếc. Gọi số chiếc x,y,z: \(6x=8y=12z\). Chia cho BCNN 24 được \(x/4=y/3=z/2\); tổng 9 phần là 36, nên 16,12,8 chiếc, mỗi loại 96 nghìn đồng. Với ba đội làm khối lượng việc bằng nhau trong 3,4,6 ngày, số người tỉ lệ 4:3:2. Nếu đội nhanh nhất hơn đội thứ hai 5 người, mỗi phần bằng 5, số người 20,15,10; tích số người và số ngày đều bằng 60. Khi một đội đã hoàn thành một phần công việc, tính khối lượng còn lại trước khi dùng tích bất biến.
 
 <div data-thcs-cd-application="RAT03MICRO_015">Vận dụng chưa tải.</div>
 
@@ -191,6 +201,8 @@ Mọi tỉ số \(y/x\) trong bảng đều bằng 4, nên công thức là \(y=
 | Đại lượng bất biến | \(y/x\), khi \(x\ne0\) | \(xy\) |
 
 Hai đại lượng cùng tăng chưa chắc tỉ lệ thuận; một tăng một giảm chưa chắc tỉ lệ nghịch. Cần xác định đại lượng bất biến và điều kiện của tình huống. Ví dụ, cước xe gồm phí cố định và phí theo quãng đường không tỉ lệ thuận với quãng đường.
+
+**Kết hợp ba đại lượng.** Với \(a,b\ne0\), nếu \(y=ax,\ x=bz\) thì \(y=abz\); nếu \(y=ax,\ x=b/z\) thì \(y=ab/z\); nếu \(y=a/x,\ x=bz\) thì \(y=(a/b)/z\); nếu \(y=a/x,\ x=b/z\) thì \(y=(a/b)z\) trên miền các biểu thức có nghĩa. Ví dụ \(y=18/x,\ x=6/z\) thì \(y=3z\). Thay từng công thức, không chỉ dựa vào việc hai đại lượng cùng tăng hay giảm.
 
 **Ví dụ.** Một ô tô đi 180 km trong 3 giờ với vận tốc không đổi. Vận tốc ban đầu \(60\) km/h. Nếu tăng vận tốc 20%, vận tốc mới \(72\) km/h; thời gian đi cùng quãng đường là \(180:72=2{,}5\) giờ. Kết quả nhỏ hơn 3 giờ, phù hợp với quan hệ nghịch.
 
