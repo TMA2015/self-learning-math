@@ -603,7 +603,7 @@
     },
     {
       "id": "TRI14V1_139",
-      "question": "AH⊥d, B,C∈d. Nếu HB<HC thì quan hệ đường xiên tương ứng là:",
+      "question": "Từ A ngoài đường thẳng d, kẻ AH⊥d tại H. B,C là hai điểm phân biệt trên d, khác H. Nếu HB<HC thì quan hệ đường xiên tương ứng là:",
       "options": [
         "AB<AC",
         "AB>AC",
@@ -636,7 +636,7 @@
     },
     {
       "id": "TRI14V1_140",
-      "question": "AH⊥d, B,C∈d và AB=AC. Khi đó:",
+      "question": "Từ A ngoài đường thẳng d, kẻ AH⊥d tại H. B,C là hai điểm phân biệt trên d, khác H và AB=AC. Khi đó:",
       "options": [
         "HB=HC",
         "HB>HC",

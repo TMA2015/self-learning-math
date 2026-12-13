@@ -1,231 +1,26 @@
-# Chuyên đề 23 – Xác suất
+# Chuyên đề 23 – Xác suất { #chuyen-e-23-xac-suat }
 
-> **Trạng thái:** Đã kiểm định nội dung học thuật; cấu trúc Roadmap chuẩn 11 mục.
->
-> **Core theo mapping hiện có:** lớp 6–8, học đúng chặng theo lớp; phần nhiều bước là mở rộng không bắt buộc.
-> **Mạch kiến thức:** Xác suất
-> **Mức ưu tiên:** ⭐⭐⭐⭐
+Xác suất mô tả khả năng xảy ra khi kết quả phép thử chưa biết trước. Cần phân biệt dữ liệu thực nghiệm với mô hình đồng khả năng. Học đúng chặng lớp; nội dung mở rộng không tự động tính vào Core Readiness.
 
----
+## 1. Phép thử, kết quả và biến cố
 
-!!! info "Ranh giới Core / bài mở rộng"
-    Toán 6 KNTT Bài 42–43: kết quả có thể, sự kiện và xác suất thực nghiệm. Toán 7 Bài 29–30: biến cố và xác suất đơn giản. Toán 8 Bài 30–32: phép thử và tỉ số xác suất. Các bài nhiều xúc xắc, sơ đồ cây nâng cao, biến cố đối và rút không hoàn lại được luyện bổ sung, **không tự động tính vào KNTT Core Readiness**. Mapping lớp 9 hiện chưa có liên kết PRIMARY tới CĐ23; không suy ra mọi nội dung xác suất lớp 9 đều nằm ngoài chương trình.
+### 1.1. Kết quả có thể
 
-## 🧭 1. Bản đồ kiến thức
+<span id="31-phep-thu-ngau-nhien"></span>
+<span id="32-khong-gian-mau"></span>
 
-```text
-XÁC SUẤT
-│
-├── Phép thử ngẫu nhiên
-│   └── kết quả không biết trước
-│
-├── Không gian mẫu Ω
-│   └── tập hợp mọi kết quả có thể
-│
-├── Biến cố
-│   ├── biến cố chắc chắn
-│   ├── biến cố không thể
-│   └── biến cố ngẫu nhiên
-│
-├── Xác suất thực nghiệm
-│   └── số lần A xảy ra / số lần thử
-│
-├── Xác suất cổ điển
-│   └── P(A) = n(A) / n(Ω) khi đồng khả năng
-│
-└── Thí nghiệm nhiều bước
-    ├── bảng liệt kê
-    └── sơ đồ cây
-```
-
-Mạch tư duy trọng tâm:
-
-**xác định phép thử → liệt kê đúng không gian mẫu → mô tả biến cố → đếm kết quả thuận lợi → tính xác suất → kiểm tra kết quả nằm trong `[0,1]`.**
-
-![Infographic tổng quan Chuyên đề 23](../../assets/infographics/23/23-01-tong-quan.svg)
-
----
-
-## Minh họa trực quan
-
-### 1. Không gian mẫu và biến cố
-
-<p align="center">
-  <img src="../../assets/probability/23/23-khong-gian-mau-xuc-xac.svg"
-       alt="Minh họa không gian mẫu khi gieo xúc xắc"
-       width="560">
-</p>
-
-> **Không gian mẫu** là tập hợp tất cả các kết quả có thể xảy ra của một phép thử ngẫu nhiên.
-
-Ví dụ, khi gieo một con xúc xắc một lần:
-
-`Ω = {1, 2, 3, 4, 5, 6}`
-
-Nếu xét biến cố `A`: “ra số chẵn”, thì:
-
-`A = {2, 4, 6}`
-
-Vì có `3` kết quả thuận lợi trên `6` kết quả có thể, nên:
-
-`P(A) = 3/6 = 1/2`
-
----
-
-### 2. Xác suất của một biến cố đơn giản
-
-<p align="center">
-  <img src="../../assets/probability/23/23-dong-xu.svg"
-       alt="Minh họa xác suất khi tung đồng xu"
-       width="560">
-</p>
-
-> Với một phép thử có các kết quả **đồng khả năng**, xác suất của biến cố được tính bằng:
-
-`P(A) = số kết quả thuận lợi / tổng số kết quả có thể`
-
-Ví dụ, khi tung một đồng xu cân đối:
-
-- không gian mẫu gồm `Ngửa`, `Sấp`;
-- mỗi kết quả có khả năng như nhau;
-- nên:
-
-`P(Ngửa) = 1/2`
-
-`P(Sấp) = 1/2`
-
-Lưu ý quan trọng:
-
-> Xác suất của một biến cố luôn nằm trong khoảng từ `0` đến `1`.
-
----
-
-### 3. Sơ đồ cây cho thí nghiệm nhiều bước
-
-<p align="center">
-  <img src="../../assets/probability/23/23-so-do-cay.svg"
-       alt="Minh họa sơ đồ cây khi tung đồng xu hai lần"
-       width="620">
-</p>
-
-> Khi thí nghiệm có nhiều bước liên tiếp, **sơ đồ cây** là công cụ rất hữu ích để liệt kê kết quả.
-
-Ví dụ, tung đồng xu hai lần:
-
-Không gian mẫu là:
-
-`{NN, NS, SN, SS}`
-
-Nếu đồng xu cân đối, mỗi kết quả có xác suất:
-
-`1/4`
-
-Ví dụ:
-
-- `NN` nghĩa là lần 1 ngửa, lần 2 ngửa;
-- `NS` nghĩa là lần 1 ngửa, lần 2 sấp.
-
-Khi đi theo một nhánh trong sơ đồ cây, ta nhân các xác suất của từng bước trên nhánh đó. Với các bước độc lập, có thể nhân trực tiếp các xác suất riêng của từng bước; nếu các bước phụ thuộc nhau thì phải dùng xác suất phù hợp với điều kiện đã xảy ra trước đó.
-
----
-
-### Các khái niệm cần nhớ
-
-| Khái niệm | Ý nghĩa |
-|---|---|
-| Phép thử ngẫu nhiên | Thao tác có nhiều kết quả không biết trước |
-| Không gian mẫu `Ω` | Tập hợp tất cả các kết quả có thể xảy ra |
-| Biến cố | Một tập con của không gian mẫu |
-| Xác suất của biến cố `A` | Mức độ có thể xảy ra của `A` |
-
----
-
-### Tính chất cơ bản của xác suất
-
-- `0 ≤ P(A) ≤ 1`
-- Biến cố chắc chắn có xác suất bằng `1`
-- Biến cố không thể xảy ra có xác suất bằng `0`
-
-Nếu mọi kết quả đều đồng khả năng:
-
-`P(A) = n(A) / n(Ω)`
-
-trong đó:
-
-- `n(A)` là số kết quả thuận lợi cho biến cố `A`;
-- `n(Ω)` là số phần tử của không gian mẫu.
-
----
-
-### Khi nào nên dùng sơ đồ cây?
-
-Sơ đồ cây đặc biệt hữu ích khi:
-
-- thí nghiệm có **nhiều bước liên tiếp**;
-- cần liệt kê **toàn bộ kết quả**;
-- dễ nhầm nếu chỉ liệt kê bằng lời;
-- cần tính xác suất của các biến cố như “ít nhất một lần”, “cả hai lần”, “đúng một lần”.
-
----
-
-### Mẹo làm bài xác suất
-
-- Luôn xác định **phép thử** trước.
-- Viết rõ **không gian mẫu**.
-- Xác định đúng **biến cố cần tính**.
-- Kiểm tra xem các kết quả có **đồng khả năng** hay không.
-- Với bài nhiều bước, ưu tiên dùng **sơ đồ cây** hoặc bảng liệt kê.
-
----
-
-### Quy trình giải bài xác suất
-
-```text
-Xác định phép thử
-      ↓
-Lập không gian mẫu
-      ↓
-Xác định biến cố cần xét
-      ↓
-Đếm số kết quả thuận lợi
-      ↓
-Áp dụng công thức xác suất
-      ↓
-Kết luận
-```
-
----
-
-## 🎯 2. Mục tiêu cần đạt
-
-Sau khi hoàn thành chuyên đề, học sinh cần:
-
-- [ ] Phân biệt được phép thử ngẫu nhiên, không gian mẫu và biến cố.
-- [ ] Lập đúng không gian mẫu trong các phép thử đơn giản.
-- [ ] Tính được xác suất cổ điển khi các kết quả đồng khả năng.
-- [ ] Tính và diễn giải được xác suất thực nghiệm từ một thí nghiệm lặp lại.
-- [ ] Phân biệt được xác suất thực nghiệm với xác suất theo mô hình đồng khả năng.
-- [ ] Nhận biết biến cố chắc chắn và biến cố không thể.
-- [ ] Dùng được bảng hoặc sơ đồ cây cho thí nghiệm nhiều bước.
-- [ ] Giải được các bài “ít nhất một”, “đúng một”, “cả hai”.
-- [ ] Biết kiểm tra tính hợp lý của kết quả xác suất.
-
----
-
-## 📖 3. Kiến thức cốt lõi
-
-### 3.1. Phép thử ngẫu nhiên
-
-Phép thử ngẫu nhiên là một thao tác mà ta biết các kết quả có thể xảy ra nhưng **không biết chắc kết quả nào sẽ xuất hiện trước khi thực hiện**.
+Phép thử ngẫu nhiên có thể gồm một hoặc nhiều thao tác thực hiện liên tiếp hay đồng thời. Ta liệt kê được các kết quả có thể xảy ra nhưng **không biết chắc kết quả nào sẽ xuất hiện trước khi thực hiện**.
 
 Ví dụ:
 - tung đồng xu;
 - gieo xúc xắc;
 - rút một thẻ từ hộp.
 
-### 3.2. Không gian mẫu
+Ở lớp 6, trước hết xác định rõ thao tác và điều cần ghi nhận. Một túi có 3 bi đỏ, 2 bi xanh và 1 bi vàng: lấy một bi và chỉ ghi màu thì có ba kết quả có thể (đỏ, xanh, vàng), không phải sáu. Quay vòng có các ô ghi A, B, A, C, nếu chỉ ghi chữ thì có ba kết quả A, B, C; không suy rằng ba chữ đồng khả năng.
 
-Không gian mẫu, ký hiệu `Ω`, là tập hợp tất cả các kết quả có thể xảy ra.
+Cần phân biệt kết quả có thể với kết quả đã quan sát. Khi rút một thẻ và chỉ ghi chữ cái, các thẻ cùng chữ có thể cho cùng một kết quả ghi nhận; nếu ghi vị trí hoặc cả màu và chữ, phải phân biệt các thẻ theo thông tin đó. Gieo xúc xắc 5 lần được 1, 4, 1, 5, 3 không có nghĩa là 2 và 6 không thể xuất hiện.
+
+Ở chặng lớp sau, gọi tập hợp tất cả các kết quả có thể xảy ra là không gian mẫu, ký hiệu `Ω`.
 
 Ví dụ gieo một xúc xắc:
 
@@ -235,9 +30,25 @@ Do đó:
 
 `n(Ω) = 6`
 
-### 3.3. Biến cố
+![Không gian mẫu xúc xắc](../../assets/probability/23/23-khong-gian-mau-xuc-xac.svg)
 
-Biến cố là một tập con của không gian mẫu.
+> **ĐỊNH NGHĨA — Không gian mẫu**
+>
+> Tập hợp đầy đủ các kết quả có thể, không đếm trùng.
+
+<div data-thcs-cd-application="PRO23MICRO_010">Vận dụng chưa tải.</div>
+
+### 1.2. Biến cố
+
+<span id="33-bien-co"></span>
+
+Ở lớp 6, sự kiện là điều được mô tả mà ta kiểm tra xem có xảy ra hay không dựa vào kết quả thu được. Ví dụ gieo xúc xắc được 4: sự kiện “ra số chẵn” xảy ra, sự kiện “ra số lớn hơn 4” không xảy ra. Một kết quả có thể làm nhiều sự kiện cùng xảy ra. Kết quả thuận lợi cho biến cố là kết quả làm biến cố đó xảy ra. Ví dụ chọn số nguyên từ 1 đến 12: biến cố “chia hết cho 2 hoặc 3” có các kết quả 2, 3, 4, 6, 8, 9, 10, 12 (8 kết quả); 6 và 12 chỉ đếm một lần. Biến cố “chia hết cho cả 2 và 3” chỉ có 6 và 12.
+
+**Ví dụ – Liệt kê và kiểm tra sự kiện.** Với các thẻ ghi 1, 2, 3, 4, 5, 6, sự kiện “số nguyên tố” xảy ra khi rút được 2, 3 hoặc 5. Nếu rút được 5 thì cả sự kiện “số nguyên tố” và “số lẻ” xảy ra. Với hai lần tung đồng xu, ghi theo thứ tự (S là sấp, N là ngửa), có SS, SN, NS, NN; sự kiện “đúng một mặt ngửa” xảy ra ở SN hoặc NS.
+
+**Ví dụ – Tính điểm theo luật chơi.** Mỗi người chọn một số trên xúc xắc, gieo 5 lần; đúng số đã chọn được 10 điểm, khác số bị trừ 5 điểm. Bạn A chọn 2, thu được 2, 4, 2, 1, 2; điểm là 3×10−2×5=20. Bạn B chọn 5, thu được 5, 5, 2, 6, 3; điểm là 2×10−3×5=5. Theo luật ai nhiều điểm hơn thắng, sự kiện A thắng xảy ra. Trước khi thực hiện, không thể khẳng định A chắc chắn thắng.
+
+Ở chặng lớp sau, diễn đạt bằng tập hợp: biến cố là một tập con của không gian mẫu.
 
 Ví dụ:
 - `A`: “ra số chẵn”
@@ -248,40 +59,19 @@ Có:
 - biến cố không thể: không thể xảy ra;
 - biến cố ngẫu nhiên: có thể xảy ra hoặc không.
 
-### 3.4. Xác suất cổ điển
+**Phân loại ở lớp 7.** Chưa cần tính xác suất để phân loại. Gieo hai xúc xắc thông thường, tổng nằm từ 2 đến 12, tích không vượt 36, hiệu tuyệt đối không vượt 5. Vì vậy “tổng lớn hơn 1” chắc chắn, “tích lớn hơn 36” không thể; “tổng bằng 7” ngẫu nhiên vì (1;6) thỏa còn (1;1) không thỏa. Một biến cố rất dễ xảy ra vẫn là ngẫu nhiên nếu có kết quả làm nó không xảy ra.
 
-Khi không gian mẫu hữu hạn và các kết quả trong không gian mẫu **đồng khả năng**:
+**Thiết kế tình huống.** Hộp I chỉ có bi xanh; lấy một viên từ mỗi hộp I và II không rỗng, mọi viên đều có thể được lấy. Để biến cố “có ít nhất một bi đỏ” chắc chắn, hộp II chỉ chứa bi đỏ; để không thể, hộp II không có bi đỏ; để ngẫu nhiên, hộp II có cả bi đỏ và bi không đỏ. Kiểm bằng một kết quả thỏa và một kết quả không thỏa.
 
-`P(A) = n(A) / n(Ω)`
+<div data-thcs-cd-application="PRO23MICRO_004">Vận dụng chưa tải.</div>
 
-Trong đó:
-- `n(A)` là số kết quả thuận lợi;
-- `n(Ω)` là tổng số kết quả có thể.
+<div data-thcs-cd-application="PRO23MICRO_005">Vận dụng chưa tải.</div>
 
-Luôn có:
+## 2. Xác suất thực nghiệm
 
-`0 ≤ P(A) ≤ 1`
+### 2.1. Số lần quan sát
 
-
-#### Hiểu sâu (mở rộng): Vì sao không thể chia đều cho 11 tổng của hai xúc xắc?
-
-Gieo **hai xúc xắc cân đối và phân biệt**. Tổng số chấm có thể nhận 11 giá trị, từ `2` đến `12`, nhưng **11 giá trị tổng này không đồng khả năng**:
-
-- Tổng bằng `2` chỉ có một cách: `(1;1)`.
-- Tổng bằng `7` có sáu cách: `(1;6)`, `(2;5)`, `(3;4)`, `(4;3)`, `(5;2)`, `(6;1)`.
-
-Nếu coi 11 tổng là 11 kết quả đồng khả năng rồi tính `P(tổng = 2) = 1/11` thì **sai**.
-
-Cách đếm đúng là lấy **cặp có thứ tự (mặt xúc xắc thứ nhất; mặt xúc xắc thứ hai)** làm kết quả. Có `6 × 6 = 36` cặp đồng khả năng, nên:
-
-- `P(tổng = 2) = 1/36`.
-- `P(tổng = 7) = 6/36 = 1/6`.
-
-**Tự kiểm tra:** Trước khi dùng `n(A)/n(Ω)`, hãy hỏi: *Các kết quả mình đang đếm có thực sự đồng khả năng không?*
-
----
-
-### 3.4A. Xác suất thực nghiệm
+<span id="34a-xac-suat-thuc-nghiem"></span>
 
 Thực hiện cùng một phép thử `n` lần. Nếu biến cố `A` xảy ra `m` lần thì **xác suất thực nghiệm** của `A` trong loạt thử đó là:
 
@@ -298,17 +88,129 @@ Cần phân biệt:
 
 Khi một thí nghiệm ổn định được lặp lại nhiều lần, tần số tương đối của biến cố thường có xu hướng ổn định quanh xác suất của biến cố trong mô hình. Tuy nhiên, với một số lần thử hữu hạn, hai giá trị **không bắt buộc bằng nhau**.
 
-<p align="center">
-  <img src="../../assets/probability/23/23-xac-suat-thuc-nghiem-on-dinh.svg"
-       alt="Đồ thị tần số tương đối của mặt Ngửa dao động và dần ổn định quanh xác suất 0,5 khi số lần tung đồng xu tăng"
-       width="820">
-</p>
+![Đồ thị tần số tương đối của mặt Ngửa dao động và dần ổn định quanh xác suất 0,5 khi số lần tung đồng xu tăng](../../assets/probability/23/23-xac-suat-thuc-nghiem-on-dinh.svg)
 
 > Hình trên nhấn mạnh một điểm quan trọng: xác suất thực nghiệm **không cần tiến về 0,5 theo một chiều**. Nó có thể lúc cao hơn, lúc thấp hơn; điều đáng chú ý là khi số lần thử lớn, mức dao động thường nhỏ hơn và giá trị có xu hướng ổn định quanh xác suất của mô hình.
 
 ![Infographic không gian mẫu, biến cố và xác suất cổ điển](../../assets/infographics/23/23-02-khong-gian-mau-bien-co.svg)
 
-### 3.5. Biến cố đối
+> **CÔNG THỨC — Thực nghiệm**
+>
+> Trong n>0 lần thử, sự kiện xảy ra m lần thì xác suất thực nghiệm m/n, với \(0\le m\le n\). Kết quả nằm từ 0 đến 1 (0% đến 100%); nếu chưa thử lần nào thì chưa tính được. Gộp hai đợt cùng cách ghi bằng cách cộng số lần xảy ra và số lần thử, không lấy trung bình hai tỉ số khi số lượt khác nhau.
+
+**Ví dụ – Từ bảng kết quả.** Gieo xúc xắc 40 lần, số lần xuất hiện từng mặt là:
+
+| Số chấm | 1 | 2 | 3 | 4 | 5 | 6 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Số lần | 5 | 6 | 7 | 8 | 9 | 5 |
+
+Tổng 40. Sự kiện “số chấm chẵn” xảy ra \(6+8+5=19\) lần nên xác suất thực nghiệm là \(19/40=47{,}5\%\). Sự kiện “không ra 5” xảy ra \(40-9=31\) lần nên xác suất thực nghiệm là \(31/40=77{,}5\%\).
+
+**Ví dụ – Thực hiện và ghi kết quả.** Lấy một bi từ túi, ghi màu rồi trả lại trước lượt sau. Thực hiện 20 lần; chẳng hạn ghi được 8 xanh, 7 đỏ, 5 vàng. Lập bảng, kiểm tổng và tính các tỉ số tương ứng 8/20, 7/20, 5/20. Nếu đợt khác 30 lần có 12 đỏ, tỉ số đỏ chung hai đợt là \((7+12)/(20+30)=19/50=0{,}38\). Dữ liệu minh họa này là giả định, không phải kết quả thí nghiệm đã tiến hành.
+
+Nếu trong một loạt thử không có lần nào xảy ra sự kiện thì xác suất thực nghiệm bằng 0 trong loạt đó; không suy sự kiện là không thể. Tương tự, tỉ số thực nghiệm bằng 1 không chứng minh chắc chắn lượt sau sẽ xảy ra.
+
+<div data-thcs-cd-application="PRO23MICRO_015">Vận dụng chưa tải.</div>
+
+### 2.2. Đối chiếu mô hình
+
+Đồng xu cân đối có xác suất ngửa 1/2 nhưng trong một loạt 20 lần có thể ra ngửa 7 lần. Tỉ lệ 7/20 không bắt buộc bằng 1/2. Khi lặp độc lập trong điều kiện ổn định, tần số tương đối có xu hướng ổn định quanh xác suất. Nếu 100 lần thử có 32 lần xảy ra A, ước lượng P(A)≈0,32; với 250 lượt tương tự dự báo khoảng 80 lượt A xảy ra, không phải kết quả chắc chắn.
+
+**Đọc đúng đơn vị quan sát.** Trong 50 ngày, số ngày máy dừng 0, 1, 2, 3 lần lần lượt là 28, 12, 6, 4. Xác suất thực nghiệm ngày có ít nhất một lần dừng là (12+6+4)/50 = 44%, không lấy tổng số lần dừng chia cho số ngày. Nếu khảo sát 40 học sinh nhóm A có 10 em chọn đọc sách và 60 học sinh nhóm B có 30 em chọn đọc sách, tỉ lệ chung là 40/100 = 40%; riêng nhóm B là 30/60 = 50%. Phải chọn mẫu số theo đúng tổng thể mà câu hỏi nêu. Chỉ dự báo cho những lượt hoặc nhóm có điều kiện tương tự.
+
+<div data-thcs-cd-application="PRO23MICRO_013">Vận dụng chưa tải.</div>
+
+## 3. Xác suất đồng khả năng
+
+### 3.1. Công thức và điều kiện
+
+**Làm quen xác suất ở lớp 7.** Xác suất là số từ 0 đến 1, có thể viết dạng phân số, thập phân hoặc phần trăm. Càng gần 1, khả năng xảy ra càng lớn; càng gần 0, càng nhỏ. Ví dụ ba dự báo giả định có xác suất mưa lần lượt 3/5, 0,45 và 55%; đổi thành 60%, 45%, 55% để so sánh. Xác suất 60% không có nghĩa chắc chắn sẽ mưa.
+
+Nếu có k biến cố đồng khả năng và mỗi lần thử luôn xảy ra đúng một trong k biến cố đó, xác suất mỗi biến cố là 1/k. Với đồng xu cân đối, hai biến cố ngửa và sấp thỏa điều kiện, mỗi biến cố có xác suất 1/2. Với vòng quay 8 ô bằng nhau ghi 1–8, giả sử mỗi ô đồng khả năng, số 6 có xác suất 1/8. Nếu các ô 1–2 được 100 điểm, 3–4 được 200, 5–6 được 300, 7–8 được 400, bốn nhóm điểm có cùng hai ô và luôn xảy ra đúng một nhóm; mỗi mức điểm có xác suất 1/4.
+
+Không dùng 1/k chỉ vì có k tên biến cố. Hai biến cố “ra số chẵn” và “ra số lớn hơn 3” khi gieo một xúc xắc cân đối có khả năng như nhau, nhưng có thể cùng xảy ra (4) hoặc cùng không xảy ra (1). Lập luận rằng chúng là hai biến cố duy nhất loại trừ nhau là sai. Nếu có 3 bi đỏ, 7 bi xanh cùng kích thước và mỗi viên đồng khả năng, xanh có khả năng xuất hiện nhiều hơn đỏ, dù chỉ có hai màu.
+
+Cách viết không gian mẫu và công thức tổng quát dưới đây nối tiếp sang lớp 8–9; ở lớp 7 ưu tiên lập luận 0, 1 và các nhóm đồng khả năng trong tình huống đơn giản.
+
+<span id="34-xac-suat-co-ien"></span>
+
+Khi không gian mẫu hữu hạn và các kết quả trong không gian mẫu **đồng khả năng**:
+
+`P(A) = n(A) / n(Ω)`
+
+Trong đó:
+- `n(A)` là số kết quả thuận lợi;
+- `n(Ω)` là tổng số kết quả có thể.
+
+Luôn có:
+
+`0 ≤ P(A) ≤ 1`
+
+> **CÔNG THỨC — Xác suất cổ điển**
+>
+> P(A)=n(A)/n(Ω) chỉ khi không gian mẫu hữu hạn, không rỗng và các kết quả đồng khả năng.
+
+Vòng quay sáu ô bằng nhau ghi 1,1,2,3,3,3: đếm từng ô, không đếm ba nhãn. Xác suất ra 3 là 3/6.
+
+Ví dụ chọn đều một số tự nhiên có hai chữ số: có 90 kết quả đồng khả năng (10 đến 99). Các số chính phương là 16, 25, 36, 49, 64, 81 nên xác suất là 6/90 = 1/15.
+
+<div data-thcs-cd-application="PRO23MICRO_008">Vận dụng chưa tải.</div>
+
+### 3.2. Kiểm kết quả
+
+> **TÍNH CHẤT — Giới hạn**
+>
+> 0 ≤ P(A) ≤ 1; biến cố chắc chắn có xác suất 1, không thể có xác suất 0. Nếu các ô không bằng nhau, không mặc nhiên chia số ô thuận lợi cho tổng ô.
+
+**Tìm ngược số lượng.** Hộp có 14 thẻ, thêm 6 thẻ đỏ. Sau khi trộn đều, mỗi thẻ đồng khả năng và xác suất lấy đỏ là 3/5. Sau khi thêm có 20 thẻ, trong đó 20 × 3/5 = 12 thẻ đỏ; ban đầu có 6 thẻ đỏ. Luôn kiểm tra số lượng nguyên, không âm và không vượt tổng. Chẳng hạn 18 thẻ đồng khả năng không thể cho xác suất lấy đỏ bằng 5/8 vì 18 × 5/8 = 11,25 không nguyên.
+
+<div data-thcs-cd-application="PRO23MICRO_016">Vận dụng chưa tải.</div>
+
+## 4. Liệt kê và mô hình nhiều bước
+
+### 4.1. Bảng hoặc sơ đồ cây
+
+<span id="36-thi-nghiem-nhieu-buoc"></span>
+
+Với nhiều bước liên tiếp, có thể dùng:
+- bảng liệt kê;
+- sơ đồ cây.
+
+Ví dụ tung đồng xu hai lần:
+
+`Ω = {NN, NS, SN, SS}`
+
+Nếu hai lần tung độc lập và đồng xu cân đối thì mỗi kết quả có xác suất `1/4`.
+
+![Sơ đồ cây đồng xu hai lần](../../assets/probability/23/23-so-do-cay.svg)
+
+Hai lần tung độc lập đồng xu cân đối: NN, NS, SN, SS đồng khả năng. Đúng một lần ngửa có xác suất 2/4. Với k thẻ phân biệt (k ≥ 2) rút hai lần không hoàn lại, có k(k−1) cặp có thứ tự hợp lệ; nếu chỉ ghi tập hai thẻ, cặp đổi chỗ là cùng kết quả. Nếu chọn đều ở từng lượt, các cặp có thứ tự hợp lệ đồng khả năng; đếm theo thẻ, không theo màu.
+
+**Ví dụ.** Chọn ngẫu nhiên một trong hai thẻ A, B và một trong ba thẻ 1, 2, 3, độc lập và đều trong từng nhóm. Không gian mẫu gồm (A;1), (A;2), (A;3), (B;1), (B;2), (B;3), tức 6 kết quả đồng khả năng. Có 2 kết quả mang số 2 nên xác suất chọn được số 2 là 2/6 = 1/3.
+
+**Ví dụ.** Xếp ngẫu nhiên và đồng đều ba quyển sách A, B, C trên một hàng. Có 6 thứ tự ABC, ACB, BAC, BCA, CAB, CBA. Hai quyển A và B đứng cạnh nhau trong 4 thứ tự ABC, BAC, CAB, CBA, nên xác suất là 4/6 = 2/3.
+
+Khi tính xác suất bằng cách đếm, thực hiện bốn bước: mô tả không gian mẫu, xác nhận các kết quả đồng khả năng, xác định các kết quả thuận lợi rồi lấy tỉ số giữa số kết quả thuận lợi và tổng số kết quả.
+
+<div data-thcs-cd-application="PRO23MICRO_024">Vận dụng chưa tải.</div>
+
+### 4.2. Hai xúc xắc
+
+Hai xúc xắc phân biệt, cân đối, gieo độc lập có 36 cặp có thứ tự. Tổng 2 chỉ có (1;1), tổng 7 có sáu cặp: (1;6),(2;5),(3;4),(4;3),(5;2),(6;1). Xác suất 1/36 và 1/6, không phải 1/11.
+
+**So sánh hai người chơi.** A chọn đều một thẻ trong {1,3,5}, B chọn đều một thẻ trong {2,3,4}, độc lập. Trong 9 cặp đồng khả năng, A thắng (số lớn hơn) ở (3;2),(5;2),(5;3),(5;4), B thắng ở (1;2),(1;3),(1;4),(3;4), hòa ở (3;3). Xác suất lần lượt 4/9, 4/9, 1/9. Không bỏ kết quả hòa khi so sánh khả năng thắng.
+
+**Ghép chữ số.** Từ ba thẻ 1,2,3, rút hai thẻ không hoàn lại và ghép theo thứ tự thành số có hai chữ số. Sáu số đồng khả năng là 12,13,21,23,31,32; hai số chẵn 12,32 nên xác suất là 1/3. Nếu có thẻ 0 thì phải xét điều kiện hàng chục khác 0 và quy tắc lấy thẻ trước khi kết luận đồng khả năng.
+
+**Biến cố hoặc.** Gieo hai xúc xắc như trên, biến cố “ít nhất một con ra 6” có 6+6−1=11 cặp thuận lợi, vì (6;6) được đếm hai lần. Xác suất 11/36. Biến cố “đúng một con ra 6” có 10 cặp, xác suất 5/18.
+
+<div data-thcs-cd-application="PRO23MICRO_022">Vận dụng chưa tải.</div>
+
+## 5. Mở rộng và chọn chiến lược
+
+### 5.1. Biến cố đối
+
+<span id="35-bien-co-oi"></span>
 
 Nếu `A` là một biến cố thì biến cố đối của `A` là biến cố “A không xảy ra”.
 
@@ -322,19 +224,11 @@ Ví dụ:
 
 `P(ít nhất một lần ngửa) = 1 - P(không có lần nào ngửa)`
 
-### 3.6. Thí nghiệm nhiều bước
+Ít nhất một lần ngửa trong hai lần tung độc lập đồng xu cân đối =1−1/4=3/4, khác đúng một lần ngửa.
 
-Với nhiều bước liên tiếp, có thể dùng:
-- bảng liệt kê;
-- sơ đồ cây.
+### 5.2. Không hoàn lại
 
-Ví dụ tung đồng xu hai lần:
-
-`Ω = {NN, NS, SN, SS}`
-
-Nếu đồng xu cân đối thì mỗi kết quả có xác suất `1/4`.
-
-### 3.7. Quy tắc nhân trên sơ đồ cây
+<span id="37-quy-tac-nhan-tren-so-o-cay"></span>
 
 Xác suất của một nhánh nhiều bước được tính bằng tích các xác suất tương ứng trên đường đi.
 
@@ -347,7 +241,13 @@ Ví dụ, khi tung một đồng xu cân đối hai lần độc lập:
 
 `P(NN) = 1/2 × 1/2 = 1/4`
 
-### 3.8. Bảng chọn chiến lược
+Hộp 3 đỏ,2 xanh; hai lần rút không hoàn lại: P(cả hai đỏ)=(3/5)(2/4)=3/10. Nếu hoàn lại và trộn đều, xác suất (3/5)²=9/25.
+
+<div data-thcs-cd-application="PRO23MICRO_025">Vận dụng chưa tải.</div>
+
+### 5.3. Chọn cách giải
+
+<span id="38-bang-chon-chien-luoc"></span>
 
 | Dạng câu hỏi | Hướng xử lý |
 |---|---|
@@ -359,25 +259,42 @@ Ví dụ, khi tung một đồng xu cân đối hai lần độc lập:
 | “Đúng một” | Liệt kê các trường hợp phù hợp |
 | “Cả hai” | Xét nhánh thỏa đồng thời hai điều kiện |
 
----
 
-## 🔗 4. Kiến thức liên quan
+Ở lớp 9, hãy nắm chắc cách liệt kê không gian mẫu và đếm kết quả thuận lợi trong các phép thử liên tiếp hoặc đồng thời, kể cả rút thẻ không hoàn lại. Quy tắc nhân theo điều kiện ở phần này là kiến thức mở rộng; không cần dùng quy tắc đó khi có thể đếm các kết quả đồng khả năng.
 
-- **Kiến thức nên ôn trước:** [22 – Các đại lượng đặc trưng của dữ liệu](../22-dai-luong-dac-trung/index.md); đồng thời cần chắc phân số, tỉ lệ và kỹ năng đếm trường hợp từ [02 – Số và phép tính](../02-so-va-phep-tinh/index.md).
-- **Liên hệ mạnh:** phân số, tỉ lệ, đếm trường hợp.
-- **Chuyên đề sử dụng tiếp:** [24 – Bài toán thực tế](../24-bai-toan-thuc-te/index.md), [25 – Tổng hợp ôn thi vào 10](../25-tong-hop-on-thi-10/index.md)
+**Ôn lại:**
 
----
+<span id="1-ban-o-kien-thuc"></span>
+<span id="minh-hoa-truc-quan"></span>
+<span id="1-khong-gian-mau-va-bien-co"></span>
+<span id="2-xac-suat-cua-mot-bien-co-on-gian"></span>
+<span id="3-so-o-cay-cho-thi-nghiem-nhieu-buoc"></span>
+<span id="cac-khai-niem-can-nho"></span>
+<span id="tinh-chat-co-ban-cua-xac-suat"></span>
+<span id="khi-nao-nen-dung-so-o-cay"></span>
+<span id="meo-lam-bai-xac-suat"></span>
+<span id="quy-trinh-giai-bai-xac-suat"></span>
+<span id="2-muc-tieu-can-at"></span>
+<span id="3-kien-thuc-cot-loi"></span>
+<span id="hieu-sau-mo-rong-vi-sao-khong-the-chia-eu-cho-11-tong-cua-hai-xuc-xac"></span>
+<span id="4-kien-thuc-lien-quan"></span>
+<span id="7-loi-sai-thuong-gap"></span>
+<span id="8-luyen-tap"></span>
+<span id="9-tu-kiem-tra"></span>
+<span id="10-lien-ket-roadmap"></span>
+<span id="11-ieu-kien-hoan-thanh"></span>
 
-## 🧩 5. Các dạng bài cần nắm vững
+[CĐ02 – Số và phép tính](../02-so-va-phep-tinh/index.md) · [CĐ21 – Thống kê](../21-thong-ke/index.md) · [CĐ24 – Mô hình hóa](../24-bai-toan-thuc-te/index.md).
+
+## Các dạng bài cần nắm vững { #5-cac-dang-bai-can-nam-vung }
 
 ![Infographic sơ đồ cây, biến cố đối và lỗi sai](../../assets/infographics/23/23-03-so-do-cay-bien-co-doi-loi-sai.svg)
 
-### Dạng 1. Lập không gian mẫu
+### Dạng 1. Lập không gian mẫu { #dang-1-lap-khong-gian-mau }
 
 Liệt kê đầy đủ, không bỏ sót và không trùng.
 
-### Dạng 2. Tính xác suất một biến cố đơn giản
+### Dạng 2. Tính xác suất một biến cố đơn giản { #dang-2-tinh-xac-suat-mot-bien-co-on-gian }
 
 Dùng:
 
@@ -385,35 +302,35 @@ Dùng:
 
 khi các kết quả đồng khả năng.
 
-### Dạng 2A. Xác suất thực nghiệm
+### Dạng 2A. Xác suất thực nghiệm { #dang-2a-xac-suat-thuc-nghiem }
 
 Từ số lần biến cố xảy ra trong `n` lần thử, tính `m/n` và diễn giải kết quả theo đúng loạt thí nghiệm đã thực hiện.
 
-### Dạng 3. Biến cố chắc chắn và không thể
+### Dạng 3. Biến cố chắc chắn và không thể { #dang-3-bien-co-chac-chan-va-khong-the }
 
-Nhận biết nhanh qua điều kiện của phép thử.
+Nhận biết qua điều kiện của phép thử; ở lớp 7 cần phân loại cả biến cố ngẫu nhiên, nêu được kết quả thỏa và không thỏa, so sánh khả năng và tính 1/k khi k biến cố đồng khả năng, đúng một xảy ra.
 
-### Dạng 4. Tung đồng xu / gieo xúc xắc nhiều lần
+### Dạng 4. Tung đồng xu / gieo xúc xắc nhiều lần { #dang-4-tung-ong-xu-gieo-xuc-xac-nhieu-lan }
 
 Dùng bảng hoặc sơ đồ cây để liệt kê kết quả.
 
-### Dạng 5. Bài “ít nhất một”
+### Dạng 5. Bài “ít nhất một” { #dang-5-bai-it-nhat-mot }
 
 Thường nhanh hơn nếu dùng:
 
 `1 - P(không xảy ra lần nào)`
 
-### Dạng 6. Bài “đúng một”
+### Dạng 6. Bài “đúng một” { #dang-6-bai-ung-mot }
 
 Liệt kê các trường hợp thỏa đúng một điều kiện.
 
-### Dạng 7. Bài toán thực tế
+### Dạng 7. Bài toán thực tế { #dang-7-bai-toan-thuc-te }
 
 Mô hình hóa tình huống thành phép thử, không gian mẫu và biến cố.
 
 ---
 
-## 🚀 6. Dạng bài thi vào lớp 10
+## 6. Dạng bài thi vào lớp 10 { #6-dang-bai-thi-vao-lop-10 }
 
 Trong Roadmap ôn thi vào lớp 10, xác suất được xếp ở mức ưu tiên cao vừa phải và nên luyện cùng các bài đếm trường hợp, sơ đồ cây và tình huống thực tế.
 
@@ -430,62 +347,4 @@ Mức ưu tiên ôn thi: **⭐⭐⭐⭐**.
 
 ---
 
-## ⚠️ 7. Lỗi sai thường gặp
-
-| Lỗi sai | Cách tránh |
-|---|---|
-| Bỏ sót kết quả trong không gian mẫu | Liệt kê có hệ thống |
-| Đếm trùng một kết quả | Dùng ký hiệu rõ từng bước |
-| Dùng `n(A)/n(Ω)` khi kết quả không đồng khả năng | Kiểm tra điều kiện trước |
-| Nhầm xác suất thực nghiệm với xác suất lý thuyết | Xác định giá trị đang đến từ dữ liệu quan sát hay từ mô hình |
-| Rút không hoàn lại nhưng vẫn dùng xác suất ban đầu ở bước sau | Cập nhật số phần tử còn lại trên từng nhánh |
-| Nhầm “ít nhất một” với “đúng một” | Viết lại bằng lời đơn giản |
-| Quên kiểm tra `0 ≤ P ≤ 1` | Kiểm tra sau khi tính |
-| Sơ đồ cây thiếu một nhánh | Mỗi nút phải có đủ khả năng xảy ra |
-
----
-
-## 📝 8. Luyện tập
-
-Học [**5 Learning Cards KNTT Core**](core/index.md) trên trang riêng theo thứ tự lớp 6–8; mỗi thẻ gồm kiến thức, ví dụ mẫu và ba câu kiểm tra nhanh **Base → Trap → Apply**. Làm sai sẽ có giải thích và gợi ý để thử lại.
-
-- **→ [Mở Practice Room CĐ23](bai-tap.md)** để luyện ngân hàng 120 câu; hệ thống hiện nhãn tầng Core / Core-Support / Entrance10.
-- Các câu về biến cố đối, sơ đồ cây, hai xúc xắc và rút không hoàn lại là nội dung bổ trợ/mở rộng, không tính vào Core Readiness.
-
----
-
-## ✅ 9. Tự kiểm tra
-
-Bài tự luận hiện có gồm cả câu về thí nghiệm nhiều bước, được giữ để **tự luyện bổ sung**, không phải bài kiểm tra Core Readiness tương tác. Bài Core Readiness 12 câu được tách riêng và chỉ chấm khi nộp, không khóa chuyên đề tiếp theo.
-
-- **→ [Mở Core Readiness tương tác](tu-kiem-tra.md)** (12 câu, chấm sau khi nộp).
-- **→ [Mở bài tự luận bổ sung](tu-kiem-tra-tu-luan.md)** (có nội dung mở rộng).
-
----
-
-## 🔄 10. Liên kết Roadmap
-
-- **← Trước:** [22 – Các đại lượng đặc trưng của dữ liệu](../22-dai-luong-dac-trung/index.md)
-- **→ Tiếp theo:** [24 – Bài toán thực tế](../24-bai-toan-thuc-te/index.md)
-- **→ Kiến thức nền liên hệ:** [02 – Số và phép tính](../02-so-va-phep-tinh/index.md), [21 – Thống kê](../21-thong-ke/index.md)
-- **→ Tổng hợp:** [25 – Ôn thi vào 10](../25-tong-hop-on-thi-10/index.md)
-
-- **✏️ Luyện tập:** [Bài tập Chuyên đề 23](bai-tap.md)
-- **✅ Tự kiểm tra:** [Tự kiểm tra Chuyên đề 23](tu-kiem-tra.md)
-
-Xem toàn bộ hệ thống tại [Blueprint 25 chuyên đề](../../roadmap/blueprint-25-chuyen-de.md).
-
----
-
-## 🏁 11. Điều kiện hoàn thành
-
-Tự theo dõi tiến độ theo nội dung từng lớp:
-
-- [ ] Lập đúng không gian mẫu.
-- [ ] Xác định đúng biến cố.
-- [ ] Dùng đúng công thức xác suất cổ điển.
-- [ ] Tính và phân biệt được xác suất thực nghiệm.
-- [ ] Nếu học mở rộng, thử bài nhiều bước và sơ đồ cây; không tính vào KNTT Core.
-- [ ] Nếu học mở rộng, tìm hiểu biến cố đối; không tính vào KNTT Core.
-- [ ] Kiểm tra được tính hợp lý của kết quả.
-- [ ] Chữa lại câu micro-practice sai; có thể học tiếp CĐ24 bất kể điểm bài tự luận. Core Readiness tương tác là tín hiệu ôn tập mềm, không khóa việc học tiếp.
+Tham chiếu vị trí bài luyện: đối chiếu mapping CT23 hiện hữu trong hooks/entrance10_links_r20.py; kiểm nội dung, dạng thiếu đại diện và đích mở ở bước coverage. Mức ưu tiên Roadmap không phải tần suất đề thi.

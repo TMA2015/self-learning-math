@@ -12,5 +12,5 @@
 <path class="g" d="M340 95 L281.5 205.5 L398.5 205.5 Z"/>
 <text class="txt" x="145" y="36">A</text><text class="txt" x="43" y="235">B</text><text class="txt" x="244" y="235">C</text>
 <text class="txt" x="335" y="86">D</text><text class="txt" x="266" y="226">E</text><text class="txt" x="401" y="226">F</text>
-<text class="small" x="117" y="256">Hai tam giác được vẽ đồng dạng; kích thước có thể khác nhau.</text>
+<text class="small" x="220" y="256" text-anchor="middle">Hình minh họa, không nhất thiết theo tỉ lệ.</text>
 </svg>

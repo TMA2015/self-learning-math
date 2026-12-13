@@ -111,6 +111,8 @@
   class ReadinessAssessment {
     constructor(root, data) {
       this.root = root;
+      const topicRoute=location.pathname.match(/\/kien-thuc\/(02-so-va-phep-tinh|03-ti-le-ti-le-thuc|04-bieu-thuc-dai-so|05-7-hang-dang-thuc|06-phan-tich-da-thuc|07-phan-thuc-dai-so|08-phuong-trinh-bat-phuong-trinh|09-he-phuong-trinh|10-ham-so-do-thi|11-can-thuc|12-phuong-trinh-bac-hai-viete|13-goc-va-duong-thang|14-tam-giac|15-duong-dong-quy|16-tu-giac|17-thales-dong-dang|18-he-thuc-luong|19-duong-tron|20-hinh-hoc-tong-hop|21-thong-ke|23-xac-suat)\/tu-kiem-tra\/(?:index\.html)?$/);
+      this.golden=Boolean(topicRoute&&root.closest("article")?.querySelector(`[data-thcs-cd-golden-page="${topicRoute[1].slice(0,2)}:tu-kiem-tra"]`));
       this.data = data;
       this.items = data.items;
       this.answers = new Map();
@@ -144,6 +146,21 @@
         </section>
         <section class="readiness-result" hidden aria-live="polite"></section>
       `;
+      if(this.golden){
+        this.root.dataset.slmR3EndSurface="1";
+        this.root.closest("article")?.setAttribute("data-slm-r3-exercise-page","");
+        this.root.querySelector(".readiness-intro").hidden=true;
+        const progress=this.root.querySelector(".readiness-progress");
+        progress.classList.add("g10sc-progress");
+        this.root.dataset.slmR3EndMixed="false";progress.dataset.slmR3EndProgress="1";
+        const jump=document.createElement("div");jump.className="g10sc-jump";jump.dataset.slmR3EndPager="1";jump.setAttribute("aria-label","Chọn câu hỏi");
+        progress.after(jump);this.jumpEl=jump;
+        const card=this.root.querySelector(".readiness-card");card.classList.add("g10sc-body");card.dataset.slmR3EndQuestion="1";
+        const meta=this.root.querySelector(".readiness-meta");meta.hidden=true;
+        const number=document.createElement("h3");card.prepend(number);this.numberEl=number;
+        const options=this.root.querySelector(".readiness-options");options.dataset.slmAnswerLayout="1";
+        const nav=this.root.querySelector(".readiness-nav");nav.dataset.slmR3EndActions="1";nav.classList.add("g10sc-controls");card.after(nav);
+      }
       this.timeEl = this.root.querySelector(".readiness-time");
       this.progressEl = this.root.querySelector(".readiness-progress");
       this.cardEl = this.root.querySelector(".readiness-card");
@@ -166,16 +183,29 @@
       this.timerId = window.setInterval(render, 1000);
     }
 
+    renderJump(){
+      if(!this.golden)return;
+      this.jumpEl.replaceChildren();
+      this.items.forEach((item,i)=>{
+        const b=createButton(String(i+1),"g10sc-jump-button"+(i===this.index?" is-current":""));
+        b.setAttribute("aria-label","Đến câu "+(i+1));if(i===this.index)b.setAttribute("aria-current","true");
+        b.dataset.answered=String(this.answers.has(item.id));
+        b.onclick=()=>{if(!this.submitted){this.index=i;this.renderQuestion()}};
+        this.jumpEl.append(b);
+      });
+    }
+
     renderQuestion() {
       if (this.submitted) return;
       const item = this.items[this.index];
       const answered = this.answers.size;
       this.progressEl.textContent = `Câu ${this.index + 1}/${this.items.length} · Đã trả lời ${answered}/${this.items.length}`;
       this.metaEl.textContent = this.data.skill_labels?.[item.skill] || item.skill;
+      if(this.golden){this.numberEl.textContent="Câu "+(this.index+1);this.renderJump();}
       this.questionEl.textContent = item.question;
       this.optionsEl.innerHTML = "";
       const order = this.optionOrders.get(item.id);
-      order.forEach((originalIndex) => {
+      order.forEach((originalIndex,displayIndex) => {
         const label = document.createElement("label");
         label.className = "readiness-option";
         const input = document.createElement("input");
@@ -185,14 +215,22 @@
         input.checked = this.answers.get(item.id) === originalIndex;
         input.addEventListener("change", () => {
           this.answers.set(item.id, originalIndex);
+          if(this.golden)this.jumpEl.children[this.index].dataset.answered="true";
           this.progressEl.textContent = `Câu ${this.index + 1}/${this.items.length} · Đã trả lời ${this.answers.size}/${this.items.length}`;
         });
         const text = document.createElement("span");
         text.textContent = item.options[originalIndex];
-        label.append(input, text);
+        if(this.golden){
+          const badge=document.createElement("span");badge.dataset.slmR3AnswerBadge="1";badge.textContent=String.fromCharCode(65+displayIndex);
+          text.className="cd01-choice-text";label.append(input,badge,text);
+        }else label.append(input,text);
         this.optionsEl.appendChild(label);
       });
 
+      if(this.golden&&!this.optionsEl.dataset.goldenLayoutBound){
+        if(typeof window.SLMTopicPilotAnswerLayout!=="function")throw Error("Golden answer layout unavailable");
+        window.SLMTopicPilotAnswerLayout(this.optionsEl);this.optionsEl.dataset.goldenLayoutBound="1";
+      }
       this.navEl.innerHTML = "";
       const prev = createButton("← Câu trước", "readiness-btn-secondary");
       prev.disabled = this.index === 0;
@@ -204,6 +242,12 @@
       });
       const submit = createButton("Nộp bài", "readiness-btn-primary");
       submit.addEventListener("click", () => this.submit());
+      if(this.golden){
+        prev.classList.add("g10sc-button");next.classList.add("g10sc-button");
+        prev.dataset.slmR3EndStep="1";next.dataset.slmR3EndStep="1";
+        prev.textContent="Câu trước";next.textContent="Câu tiếp";next.disabled=this.index===this.items.length-1;
+        submit.classList.add("g10sc-final");
+      }
       this.navEl.append(prev, next, submit);
       typeset(this.cardEl);
     }
@@ -285,6 +329,7 @@
 
     renderResult(attempt) {
       this.cardEl.hidden = true;
+      if(this.golden){this.jumpEl.replaceChildren();this.jumpEl.hidden=true;this.navEl.replaceChildren();this.navEl.hidden=true;}
       const copy = stateCopy(attempt.readiness_state);
       const percent = Math.round(attempt.accuracy * 100);
       const minutes = Math.floor(attempt.duration_seconds / 60);
@@ -295,7 +340,7 @@
           <div class="readiness-score">${attempt.correct}/${attempt.total} · ${percent}%</div>
           <h3>${copy.title}</h3>
           <p>${copy.text}</p>
-          <div class="readiness-result-meta">Thời gian: ${minutes}:${seconds} · Core only · không hard gate</div>
+          <div class="readiness-result-meta">Thời gian: ${minutes}:${seconds}${this.golden?"":" · Core only · không hard gate"}</div>
         </div>
         <div class="readiness-skill-results"></div>
         <div class="readiness-result-actions"></div>
@@ -322,7 +367,7 @@
         a.textContent = `🎯 Luyện lại: ${this.data.skill_labels?.[skill] || skill}`;
         actions.appendChild(a);
       });
-      const retry = createButton("Làm lại Readiness Check", "readiness-btn-secondary");
+      const retry = createButton(this.golden?"Làm lại":"Làm lại Readiness Check", "readiness-btn-secondary");
       retry.addEventListener("click", () => window.location.reload());
       actions.appendChild(retry);
 

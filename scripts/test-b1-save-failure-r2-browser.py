@@ -5,6 +5,8 @@ Never loads real learner data; run against a locally built static site only.
 """
 import json
 import shutil
+from pathlib import Path
+from urllib.parse import urlparse
 from playwright.sync_api import sync_playwright
 
 BASE = "http://127.0.0.1:8765"
@@ -19,14 +21,51 @@ VALID_READINESS = json.dumps({"assessments": {}}, separators=(",", ":"))
 BAD_VALUE = "{B1-R2-invalid-json"
 
 def begin(browser, route, key, raw):
-    context = browser.new_context(viewport={"width": 390, "height": 844})
+    context = browser.new_context(viewport={"width": 390, "height": 844}, service_workers="block")
+    def local_assets(r):
+        u = urlparse(r.request.url)
+        if u.netloc == "127.0.0.1:8765":
+            return r.continue_()
+        if u.netloc == "cdn.jsdelivr.net" and "/es5/" in u.path:
+            root = Path("node_modules/mathjax/es5").resolve()
+            asset = (root / u.path.split("/es5/", 1)[1]).resolve()
+            if root in asset.parents and asset.is_file():
+                return r.fulfill(path=str(asset))
+        return r.abort()
+    context.route("**/*", local_assets)
+    # Seed disposable data BEFORE the application reads storage; one page
+    # load per case, no remote assets and no production access.
+    context.add_init_script("if(location.origin===" + json.dumps(BASE) + ") localStorage.setItem(" + json.dumps(key) + "," + json.dumps(raw) + ");")
     page = context.new_page()
     errors = []
     page.on("pageerror", lambda e: errors.append(str(e)))
-    page.goto(BASE + route, wait_until="domcontentloaded")
-    page.evaluate("(kv) => localStorage.setItem(kv[0],kv[1])", [key, raw])
-    page.reload(wait_until="domcontentloaded")
+    response = page.goto(BASE + route, wait_until="load", timeout=30000)
+    assert response and response.ok, route
+    assert page.evaluate("(k)=>localStorage.getItem(k)", key) == raw, (route, "initial bytes")
     return context, page, errors
+
+def practice_option(page):
+    root = page.locator("[data-practice-bank-v2]")
+    # Stable canonical CĐ02 group: all 32 items are MCQ. Never depend
+    # on the random overall pool (which also contains rich responses).
+    if page.locator('[data-thcs-cd-golden-page="02:bai-tap"]').count():
+        group = page.locator('[data-thcs-cd-practice-group="chia-het-so-nguyen-to"]')
+        group.wait_for(state="visible", timeout=15000)
+        group.click()
+        page.locator("dialog[data-thcs-cd-practice-dialog][open]").wait_for(state="visible", timeout=15000)
+    option = root.locator(".practice-option").first
+    option.wait_for(state="visible", timeout=15000)
+    return option
+
+def readiness_option(page, raw):
+    root = page.locator("[data-readiness-check-v1]")
+    root.locator(".readiness-card").wait_for(state="visible", timeout=15000)
+    assert root.locator(".readiness-result").is_hidden(), "Result leaked before submit"
+    assert page.locator("[data-floating-ai]").count() == 0, "Tutor on protected assessment"
+    label = root.locator(".readiness-option").first
+    label.click()
+    assert label.locator('input[type="radio"]').is_checked(), "Answer not selected"
+    assert page.evaluate("(k)=>localStorage.getItem(k)", READINESS) == raw, "Readiness wrote before Final Submit"
 
 def deny_write(page, key):
     page.evaluate("""key => {
@@ -41,8 +80,10 @@ def check_practice(browser, denied):
     original = VALID_PRACTICE if denied else BAD_VALUE
     context, page, errors = begin(browser, "/kien-thuc/02-so-va-phep-tinh/bai-tap/", PRACTICE, original)
     try:
-        option = page.locator("[data-practice-bank-v2] .practice-option").first
-        option.wait_for(timeout=30000)
+        print("B1 case Practice", "denied" if denied else "malformed", flush=True)
+        option = practice_option(page)
+        assert page.evaluate("(k)=>localStorage.getItem(k)", PRACTICE) == original
+        assert not errors, errors
         if denied:
             deny_write(page, PRACTICE)
         errors.clear()
@@ -71,8 +112,9 @@ def check_readiness(browser, denied):
     original = VALID_READINESS if denied else BAD_VALUE
     context, page, errors = begin(browser, "/kien-thuc/02-so-va-phep-tinh/tu-kiem-tra/", READINESS, original)
     try:
-        page.locator("[data-readiness-check-v1] .readiness-card").wait_for(timeout=30000)
-        page.locator("[data-readiness-check-v1] .readiness-option input[type=radio]").first.check()
+        print("B1 case Readiness", "denied" if denied else "malformed", flush=True)
+        readiness_option(page, original)
+        assert not errors, errors
         if denied:
             deny_write(page, READINESS)
         errors.clear()
@@ -80,6 +122,7 @@ def check_readiness(browser, denied):
         page.get_by_role("button", name="Nộp bài", exact=True).click()
         after = page.evaluate("(k)=>localStorage.getItem(k)", READINESS)
         result_visible = page.locator("[data-readiness-check-v1] .readiness-result").is_visible()
+        assert page.locator("[data-floating-ai]").count() == 0, "Tutor after Final Submit"
         if denied:
             assert after == original, "Denied storage write unexpectedly mutated Readiness key"
             assert not errors, errors
@@ -104,18 +147,29 @@ def check_positive_control(browser, readiness):
     context, page, errors = begin(browser, route, key, raw)
     try:
         if readiness:
-            page.locator("[data-readiness-check-v1] .readiness-option input[type=radio]").first.check()
+            readiness_option(page, raw)
+            assert not errors, errors
             page.once("dialog", lambda dialog: dialog.accept())
             page.get_by_role("button", name="Nộp bài", exact=True).click()
             assert page.locator("[data-readiness-check-v1] .readiness-result").is_visible()
             assert page.locator(".readiness-save-warning").count() == 0
         else:
-            page.locator("[data-practice-bank-v2] .practice-option").first.click()
+            option = practice_option(page)
+            assert page.evaluate("(k)=>localStorage.getItem(k)", PRACTICE) == raw
+            assert not errors, errors
+            option.click()
             assert not page.locator("[data-practice-bank-v2] .practice-feedback").is_hidden()
             assert page.locator(".practice-save-warning").count() == 0
         after = page.evaluate("(k)=>localStorage.getItem(k)", key)
         assert after != raw, "Valid new test answer should be saved normally"
-        assert json.loads(after), "Saved JSON should be parseable"
+        saved = json.loads(after)
+        if readiness:
+            attempts = [attempt for record in saved["assessments"].values() for attempt in record["attempts"]]
+            assert len(attempts) == 1, "Exactly one submitted attempt"
+            assert page.locator("[data-floating-ai]").count() == 0
+        else:
+            records = list(saved["questions"].values())
+            assert sum(q.get("attempted", 0) for q in records) == 1, "Exactly one practice answer"
         assert not errors, errors
         print("PASS positive-control: "+("Readiness" if readiness else "Practice")+" normally saves without warning.")
     finally:

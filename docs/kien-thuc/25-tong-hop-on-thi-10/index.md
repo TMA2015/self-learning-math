@@ -1,253 +1,30 @@
-# Chuyên đề 25 – Bản đồ tổng hợp & chiến lược ôn thi vào 10
+# Chuyên đề 25 – Bản đồ tổng hợp & chiến lược ôn thi vào 10 { #chuyen-e-25-ban-o-tong-hop-chien-luoc-on-thi-vao-10 }
 
-> **Trạng thái:** Đã kiểm định nội dung học thuật và chiến lược ôn tập; cấu trúc Roadmap chuẩn 11 mục.
->
-> **Lớp trọng tâm:** 9
-> **Mạch kiến thức:** Tổng hợp/Thi vào 10
-> **Mức ưu tiên:** ⭐⭐⭐⭐⭐
+Đây là chuyên đề tổng hợp, không phải một lớp kiến thức mới hay một bài kiểm tra năng lực độc lập. Hai mạch học thuật và kỹ năng thi được giữ riêng. Cấu trúc, thời lượng, thang điểm và ưu tiên thay đổi theo địa phương và năm; dùng đề minh họa hoặc đề chính thức đúng kỳ thi làm căn cứ.
 
----
+## 1. Tổng hợp mạch kiến thức
 
-## 🧭 1. Bản đồ kiến thức
+### 1.1. Bản đồ số và đại số
 
-```text
-TỔNG HỢP ÔN THI VÀO 10
-│
-├── Số & Đại số
-│   ├── số và phép tính
-│   ├── biểu thức – hằng đẳng thức
-│   ├── phương trình – bất phương trình
-│   ├── hệ phương trình
-│   └── hàm số – đồ thị
-│
-├── Hình học
-│   ├── góc – tam giác – tứ giác
-│   ├── Thales – đồng dạng
-│   ├── hệ thức lượng
-│   ├── đường tròn
-│   └── hình học tổng hợp
-│
-├── Thống kê & xác suất
-│   ├── bảng – biểu đồ – dữ liệu ghép nhóm
-│   ├── đại lượng đặc trưng
-│   └── xác suất thực nghiệm & xác suất theo mô hình
-│
-└── Bài toán thực tế
-    └── mô hình hóa – kiểm tra – kết luận
-```
+![Bản đồ tổng hợp Toán THCS](../../assets/review/25/25-ban-do-tong-hop.svg)
 
-Mạch tư duy trọng tâm:
+Ôn [CĐ02](../02-so-va-phep-tinh/index.md) về số, [CĐ03](../03-ti-le-ti-le-thuc/index.md) về tỉ lệ, [CĐ04](../04-bieu-thuc-dai-so/index.md) về biểu thức, [CĐ05](../05-7-hang-dang-thuc/index.md) về hằng đẳng thức, [CĐ06](../06-phan-tich-da-thuc/index.md) về phân tích nhân tử, [CĐ07](../07-phan-thuc-dai-so/index.md) về phân thức; [CĐ08](../08-phuong-trinh-bat-phuong-trinh/index.md), [CĐ09](../09-he-phuong-trinh/index.md), [CĐ10](../10-ham-so-do-thi/index.md), [CĐ11](../11-can-thuc/index.md), [CĐ12](../12-phuong-trinh-bac-hai-viete/index.md). Khi rút gọn căn, ghi điều kiện trước; ví dụ √50=5√2. Khi tìm giao điểm hai đồ thị, giải hệ phương trình tương ứng, rồi kiểm tọa độ.
 
-**hệ thống hóa kiến thức → xác định ưu tiên → luyện theo chuyên đề → luyện đề có bấm giờ → phân tích lỗi → quay lại đúng chuyên đề yếu.**
+<div data-thcs-cd-application="REV25MICRO_004">Vận dụng chưa tải.</div>
 
-> **Lưu ý:** Cấu trúc đề, thang điểm và mức độ ưu tiên có thể khác theo tỉnh/thành và từng năm. Khi ôn giai đoạn cuối, luôn lấy **đề minh họa hoặc đề chính thức mới nhất của địa phương dự thi** làm căn cứ ưu tiên cuối cùng.
+<div data-thcs-cd-application="REV25MICRO_007">Vận dụng chưa tải.</div>
 
-![Infographic tổng quan Chuyên đề 25 – Bản đồ tổng hợp và chiến lược ôn thi vào 10](../../assets/infographics/25/25-01-tong-quan.svg)
+<div data-thcs-cd-application="REV25MICRO_009">Vận dụng chưa tải.</div>
 
----
+### 1.2. Hình học
 
-## Minh họa trực quan
+Ôn [CĐ13](../13-goc-va-duong-thang/index.md), [CĐ14](../14-tam-giac/index.md), [CĐ15](../15-duong-dong-quy/index.md), [CĐ16](../16-tu-giac/index.md), [CĐ17](../17-thales-dong-dang/index.md), [CĐ18](../18-he-thuc-luong/index.md), [CĐ19](../19-duong-tron/index.md), [CĐ20](../20-hinh-hoc-tong-hop/index.md). Chọn công cụ theo đích: góc bằng nhau → đồng dạng; hai góc đối bù → nội tiếp (tứ giác lồi); đường cao tam giác vuông → hệ thức lượng. Mỗi kết luận phải có căn cứ.
 
-### 1. Bản đồ tổng hợp Toán THCS
+<div data-thcs-cd-application="REV25MICRO_010">Vận dụng chưa tải.</div>
 
-<p align="center">
-  <img src="../../assets/review/25/25-ban-do-tong-hop.svg"
-       alt="Bản đồ tổng hợp Toán THCS"
-       width="620">
-</p>
+### 1.3. Thống kê, xác suất và mô hình hóa
 
-> Đây là bức tranh tổng thể của toàn bộ lộ trình Toán THCS từ lớp 6 đến lớp 9.
-
-Bốn mạch lớn cần nắm:
-
-- **Số và Đại số**: biểu thức, hằng đẳng thức, phương trình, hệ phương trình, hàm số;
-- **Hình học**: góc, tam giác, tứ giác, đường tròn, hệ thức lượng, bài hình tổng hợp;
-- **Thống kê**: bảng tần số/tần số tương đối, biểu đồ, dữ liệu ghép nhóm, số trung bình, trung vị, mốt;
-- **Xác suất và bài toán thực tế**: xác suất thực nghiệm, không gian mẫu, biến cố, xác suất theo mô hình và mô hình hóa.
-
-Mục tiêu cuối cùng không phải chỉ “học hết từng chuyên đề”, mà là:
-
-> kết nối kiến thức giữa các mạch để giải bài tổng hợp và bài thi hoàn chỉnh.
-
----
-
-### 2. Ma trận ưu tiên ôn thi vào 10
-
-<p align="center">
-  <img src="../../assets/review/25/25-ma-tran-uu-tien.svg"
-       alt="Ma trận ưu tiên ôn thi vào 10"
-       width="620">
-</p>
-
-Ma trận này giúp phân bổ thời gian hợp lý.
-
-Nhóm cần ưu tiên rất cao:
-
-- phương trình, hệ phương trình, hàm số;
-- hình học tổng hợp, đường tròn;
-- bài toán thực tế và mô hình hóa.
-
-Nhóm cũng rất quan trọng:
-
-- thống kê;
-- xác suất.
-
-Lưu ý:
-
-> Ưu tiên cao không có nghĩa là bỏ qua phần còn lại. Ý nghĩa của ma trận là giúp phân bổ **nhiều thời gian hơn** cho những phần được đặt trọng số cao trong cấu trúc đề địa phương hoặc những phần học sinh còn yếu.
-
----
-
-### 3. Lộ trình ôn thi 3 giai đoạn
-
-<p align="center">
-  <img src="../../assets/review/25/25-lo-trinh-3-giai-doan.svg"
-       alt="Lộ trình ôn thi 3 giai đoạn"
-       width="620">
-</p>
-
-Ba giai đoạn nên đi theo thứ tự:
-
-#### Giai đoạn 1 – Củng cố nền tảng
-- ôn lại công thức và khái niệm;
-- làm các dạng cơ bản;
-- phát hiện lỗ hổng kiến thức.
-
-#### Giai đoạn 2 – Luyện theo chuyên đề
-- luyện bài trọng tâm của từng mạch;
-- làm bài tổng hợp mức vừa;
-- ghi lại lỗi sai thường gặp.
-
-#### Giai đoạn 3 – Luyện đề hoàn chỉnh
-- làm đề đủ thời gian;
-- rèn chiến lược phân bổ thời gian;
-- phân tích lỗi sau mỗi đề.
-
-Nguyên tắc xuyên suốt:
-
-> học chắc → luyện đúng dạng → luyện đề → sửa lỗi → lặp lại
-
----
-
-### Chiến lược ôn thi vào 10
-
-Một kế hoạch ôn tập hiệu quả thường có 4 trục:
-
-| Trục ôn tập | Mục tiêu |
-|---|---|
-| Kiến thức nền | Nhớ đúng công thức, định lý, quy tắc |
-| Dạng bài | Nhận diện nhanh bài thuộc chuyên đề nào |
-| Kỹ năng trình bày | Làm bài rõ ràng, đủ bước, hạn chế mất điểm |
-| Chiến lược phòng thi | Phân bổ thời gian, chọn câu làm trước |
-
----
-
-### Phân bổ thời gian ôn tập gợi ý
-
-Nếu đang ở giai đoạn ôn tập tổng lực, có thể dùng một **ví dụ phân bổ tham khảo** như sau:
-
-| Mảng nội dung | Tỉ lệ thời gian minh họa |
-|---|---:|
-| Đại số trọng tâm | 30% |
-| Hình học trọng tâm | 30% |
-| Bài toán thực tế / mô hình hóa | 20% |
-| Thống kê và xác suất | 10% |
-| Rà soát lỗi, chữa đề | 10% |
-
-Đây không phải tỉ lệ chuẩn dùng cho mọi học sinh. Cần điều chỉnh theo điểm mạnh – yếu cá nhân, thời gian còn lại và cấu trúc đề của địa phương dự thi.
-
----
-
-### Quy trình luyện một đề thi
-
-```text
-Làm đề trong thời gian thật
-          ↓
-Chấm và đánh dấu lỗi
-          ↓
-Phân loại lỗi:
-- sai kiến thức
-- sai kỹ năng
-- sai do cẩu thả
-          ↓
-Ôn lại chuyên đề liên quan
-          ↓
-Làm lại câu sai
-          ↓
-Ghi vào sổ lỗi cá nhân
-```
-
----
-
-### Cách dùng “sổ lỗi sai”
-
-Sau mỗi buổi học hoặc mỗi đề thi, nên ghi lại:
-
-- câu sai thuộc chuyên đề nào;
-- sai vì không nhớ kiến thức hay vì trình bày;
-- cách sửa đúng;
-- dấu hiệu nhận biết để lần sau tránh lặp lại.
-
-Ví dụ bảng ghi nhanh:
-
-| Câu sai | Chuyên đề | Nguyên nhân | Cách sửa |
-|---|---|---|---|
-| Câu 3 | Hệ phương trình | Thế sai dấu | Viết rõ từng bước biến đổi |
-| Câu 5 | Đường tròn | Quên tính chất tiếp tuyến | Ôn lại bán kính vuông góc tiếp tuyến |
-
----
-
-### Chiến lược làm bài trong phòng thi
-
-1. Đọc nhanh toàn bộ đề để ước lượng độ khó.
-2. Làm trước các câu chắc chắn lấy điểm.
-3. Không dừng quá lâu ở một câu khó.
-4. Với hình học, luôn vẽ hình cẩn thận và ghi giả thiết.
-5. Chừa vài phút cuối để rà soát dấu, đơn vị, điều kiện.
-
----
-
-### Checklist trước kỳ thi
-
-- [ ] Ôn lại toàn bộ công thức trọng tâm.
-- [ ] Làm lại các dạng bài thường sai.
-- [ ] Có ít nhất một sổ lỗi sai cá nhân.
-- [ ] Luyện vài đề hoàn chỉnh có bấm giờ.
-- [ ] Chuẩn bị máy tính, dụng cụ học tập đầy đủ.
-- [ ] Ngủ đủ và giữ tâm lý ổn định trước ngày thi.
-
----
-
-### Điều quan trọng nhất ở chuyên đề cuối
-
-> Chuyên đề 25 không bổ sung quá nhiều kiến thức mới. Vai trò chính là **hệ thống hóa**, **ưu tiên hóa**, và **biến kiến thức đã học thành chiến lược hành động rõ ràng**.
-
-Nếu học sinh thực hiện tốt chuyên đề này, việc ôn thi sẽ:
-
-- bớt rối;
-- có thứ tự rõ ràng;
-- tập trung đúng chỗ;
-- tăng hiệu quả luyện đề.
-
----
-
-## 🎯 2. Mục tiêu cần đạt
-
-Sau khi hoàn thành chuyên đề, học sinh cần:
-
-- [ ] Nhìn được toàn bộ 25 chuyên đề như một hệ thống liên kết.
-- [ ] Xác định được nhóm kiến thức mạnh, yếu và mức ưu tiên ôn tập.
-- [ ] Lập được kế hoạch ôn theo ba giai đoạn.
-- [ ] Nhận diện nhanh dạng bài và chuyên đề liên quan khi đọc đề.
-- [ ] Biết phân bổ thời gian làm bài theo cấu trúc đề thực tế.
-- [ ] Có quy trình chữa đề và sổ lỗi sai cá nhân.
-- [ ] Biết điều chỉnh chiến lược theo đề chính thức của địa phương dự thi.
-
----
-
-## 📖 3. Kiến thức cốt lõi
-
-### 3.1. Bốn mạch kiến thức lớn
+<span id="31-bon-mach-kien-thuc-lon"></span>
 
 **Số và Đại số**
 
@@ -286,7 +63,15 @@ Tập trung vào:
 - kiểm tra nghiệm;
 - trả lời theo ngữ cảnh.
 
-### 3.2. Ba giai đoạn ôn tập
+Ôn [CĐ21](../21-thong-ke/index.md), [CĐ23](../23-xac-suat/index.md), [CĐ24](../24-bai-toan-thuc-te/index.md); CĐ22 là cầu nối tự chọn, không phải yêu cầu ôn thi bắt buộc. Xác suất phải đúng điều kiện đồng khả năng; dữ liệu và mô hình cần kết luận đúng ngữ cảnh.
+
+<div data-thcs-cd-application="REV25MICRO_012">Vận dụng chưa tải.</div>
+
+## 2. Chẩn đoán và ưu tiên
+
+### 2.1. Ba giai đoạn ôn tập
+
+<span id="32-ba-giai-oan-on-tap"></span>
 
 **Giai đoạn 1 – Củng cố nền**
 
@@ -311,7 +96,9 @@ Mục tiêu:
 - phát hiện lỗi hệ thống;
 - điều chỉnh chiến lược.
 
-### 3.3. Ma trận ưu tiên cá nhân
+### 2.2. Ma trận ưu tiên cá nhân
+
+<span id="33-ma-tran-uu-tien-ca-nhan"></span>
 
 Không nên ôn mọi chuyên đề với thời lượng giống nhau.
 
@@ -330,7 +117,36 @@ Khi xếp chuyên đề vào A–B–C–D, nên dựa trên **bằng chứng h�
 
 ![Infographic ba giai đoạn ôn thi và ma trận ưu tiên A B C D – Chuyên đề 25](../../assets/infographics/25/25-02-giai-doan-ma-tran-uu-tien.svg)
 
-### 3.4. Quy trình luyện một đề
+> **QUY TẮC — Ưu tiên có căn cứ**
+>
+> Dựa vào đề đúng địa phương và kết quả học thực, ưu tiên phần vừa quan trọng vừa còn yếu. Không dùng mức sao Roadmap làm tần suất đề.
+
+### 2.3. Theo dõi tiến bộ
+
+<span id="38-chi-so-theo-doi-tien-bo"></span>
+
+Sau mỗi tuần có thể theo dõi:
+
+| Chỉ số | Cách đo |
+|---|---|
+| Điểm trung bình đề | Trung bình 3–5 đề gần nhất |
+| Tỉ lệ câu cơ bản đúng | % câu nền tảng làm đúng |
+| Số lỗi cẩu thả | Đếm mỗi đề |
+| Số chuyên đề yếu | Danh sách A |
+| Thời gian hoàn thành | So với thời gian quy định |
+
+Mục tiêu không chỉ là tăng điểm mà còn là **giảm lỗi lặp lại**.
+
+![Infographic chiến lược phòng thi và theo dõi tiến bộ – Chuyên đề 25](../../assets/infographics/25/25-04-phong-thi-theo-doi-tien-bo.svg)
+
+
+Theo dõi cả lỗi lặp lại và thời gian; các chỉ số ở đây là gợi ý tự theo dõi, không thêm công thức điểm hay Mastery.
+
+## 3. Luyện đề và chữa lỗi
+
+### 3.1. Chu trình làm đề
+
+<span id="34-quy-trinh-luyen-mot-e"></span>
 
 1. Làm đề đúng thời gian quy định.
 2. Chấm theo đáp án, hướng dẫn chấm hoặc thang điểm đáng tin cậy nếu có.
@@ -341,7 +157,13 @@ Khi xếp chuyên đề vào A–B–C–D, nên dựa trên **bằng chứng h�
 7. Ghi vào sổ lỗi.
 8. Sau vài ngày, làm lại một câu tương tự.
 
-### 3.5. Phân loại lỗi
+> **QUY TẮC — Chữa đề**
+>
+> Tự làm đúng thời gian, chấm theo hướng dẫn đáng tin, tìm bước sai đầu tiên, ôn đúng chuyên đề, đóng lời giải và tự làm lại; sau vài ngày làm câu tương tự.
+
+### 3.2. Phân loại lỗi
+
+<span id="35-phan-loai-loi"></span>
 
 Ba nhóm quan trọng:
 
@@ -365,7 +187,11 @@ Mỗi loại lỗi cần một cách sửa khác nhau.
 
 ![Infographic chu trình luyện đề và sổ lỗi sai – Chuyên đề 25](../../assets/infographics/25/25-03-luyen-de-so-loi.svg)
 
-### 3.5A. Từ bước giải sai đến đúng chuyên đề cần học lại
+Quên điều kiện không phải lúc nào là cẩu thả: nếu chưa hiểu tại sao cần điều kiện, phải học lại kiến thức; nếu hiểu nhưng quên, luyện quy trình kiểm tra.
+
+### 3.3. Tra cứu ngược theo bước sai
+
+<span id="35a-tu-buoc-giai-sai-en-ung-chuyen-e-can-hoc-lai"></span>
 
 Khi chữa một đề tổng hợp, hãy ghi rõ **bước đầu tiên mình chưa hiểu hoặc làm sai**, thay vì ghi chung chung “sai đại số” hay “sai hình”. Bảng dưới đây chỉ là **tình huống minh họa để tra cứu**, không phải thống kê về tần suất câu hỏi trong đề thi của bất cứ địa phương nào.
 
@@ -389,7 +215,12 @@ Khi chữa một đề tổng hợp, hãy ghi rõ **bước đầu tiên mình c
 
 **Nguyên tắc:** Một câu tổng hợp có thể sử dụng nhiều chuyên đề. Ưu tiên quay lại **kiến thức liên quan đến bước sai đầu tiên**, hiểu lý do và xem ví dụ mẫu, rồi làm lại câu; không gán tất cả lỗi cho một chuyên đề chỉ vì câu hỏi có tên dạng bài đó.
 
-### 3.6. Chiến lược làm bài
+## 4. Chiến lược làm bài
+
+### 4.1. Phân bổ thời gian
+
+<span id="36-chien-luoc-lam-bai"></span>
+<span id="37-phan-bo-thoi-gian"></span>
 
 Nguyên tắc chung:
 - đọc toàn đề trước;
@@ -399,8 +230,6 @@ Nguyên tắc chung:
 - với hình học, ghi rõ giả thiết và kết luận;
 - với bài thực tế, kiểm tra đơn vị và điều kiện.
 
-### 3.7. Phân bổ thời gian
-
 Tỉ lệ `30% – 30% – 20% – 10% – 10%` trong phần minh họa là **gợi ý tham khảo**, không phải công thức cố định.
 
 Cần điều chỉnh theo:
@@ -409,62 +238,75 @@ Cần điều chỉnh theo:
 - cấu trúc đề địa phương;
 - kết quả các đề luyện gần nhất.
 
-### 3.8. Chỉ số theo dõi tiến bộ
+Không dùng một tỉ lệ cố định cho mọi đề. Chừa thời gian kiểm tra điều kiện, dấu, đơn vị, câu chưa làm và căn cứ hình học.
 
-Sau mỗi tuần có thể theo dõi:
+### 4.2. Tự kiểm trước khi nộp
 
-| Chỉ số | Cách đo |
-|---|---|
-| Điểm trung bình đề | Trung bình 3–5 đề gần nhất |
-| Tỉ lệ câu cơ bản đúng | % câu nền tảng làm đúng |
-| Số lỗi cẩu thả | Đếm mỗi đề |
-| Số chuyên đề yếu | Danh sách A |
-| Thời gian hoàn thành | So với thời gian quy định |
+Đọc lại đề, kiểm các câu chắc điểm, ghi rõ kết luận và đơn vị, xem những bước có thể mất nghiệm hoặc sinh nghiệm ngoại lai. Phần kỹ năng thi không trộn vào điểm học thuật. Các bài luyện học thuật, đề hoàn chỉnh và kỹ năng thi vẫn sử dụng đường dẫn hiện hữu.
 
-Mục tiêu không chỉ là tăng điểm mà còn là **giảm lỗi lặp lại**.
+**Ôn lại:**
 
-![Infographic chiến lược phòng thi và theo dõi tiến bộ – Chuyên đề 25](../../assets/infographics/25/25-04-phong-thi-theo-doi-tien-bo.svg)
+<span id="1-ban-o-kien-thuc"></span>
+<span id="minh-hoa-truc-quan"></span>
+<span id="1-ban-o-tong-hop-toan-thcs"></span>
+<span id="2-ma-tran-uu-tien-on-thi-vao-10"></span>
+<span id="3-lo-trinh-on-thi-3-giai-oan"></span>
+<span id="giai-oan-1-cung-co-nen-tang"></span>
+<span id="giai-oan-2-luyen-theo-chuyen-e"></span>
+<span id="giai-oan-3-luyen-e-hoan-chinh"></span>
+<span id="chien-luoc-on-thi-vao-10"></span>
+<span id="phan-bo-thoi-gian-on-tap-goi-y"></span>
+<span id="quy-trinh-luyen-mot-e-thi"></span>
+<span id="cach-dung-so-loi-sai"></span>
+<span id="chien-luoc-lam-bai-trong-phong-thi"></span>
+<span id="checklist-truoc-ky-thi"></span>
+<span id="ieu-quan-trong-nhat-o-chuyen-e-cuoi"></span>
+<span id="2-muc-tieu-can-at"></span>
+<span id="3-kien-thuc-cot-loi"></span>
+<span id="4-kien-thuc-lien-quan"></span>
+<span id="7-loi-sai-thuong-gap"></span>
+<span id="learning-journey-5-the-hoc-theo-hai-mach-o-trang-rieng"></span>
+<span id="8-luyen-tap"></span>
+<span id="a-luyen-hoc-thuat"></span>
+<span id="b-bai-toan-kinh-ien-hoc-bai-mau"></span>
+<span id="c-e-luyen-hoan-chinh-lam-bai-u-thoi-gian"></span>
+<span id="d-ky-nang-thi-tach-khoi-iem-hoc-thuat"></span>
+<span id="9-tu-kiem-tra"></span>
+<span id="10-lien-ket-roadmap"></span>
+<span id="11-ieu-kien-hoan-thanh"></span>
 
----
+[Bản đồ 25 chuyên đề](../01-ban-do-chuong-trinh/index.md) · [CĐ24 – Mô hình hóa](../24-bai-toan-thuc-te/index.md).
 
-## 🔗 4. Kiến thức liên quan
+## Các dạng bài cần nắm vững { #5-cac-dang-bai-can-nam-vung }
 
-- **Kiến thức nên ôn trước:** toàn bộ hệ thống từ [01 – Bản đồ chương trình](../01-ban-do-chuong-trinh/index.md) đến [24 – Bài toán thực tế](../24-bai-toan-thuc-te/index.md)
-- **Vai trò:** tổng hợp, kết nối và chuyển toàn bộ kiến thức thành chiến lược ôn thi.
-- **Chuyên đề sử dụng tiếp:** không có; đây là chuyên đề kết thúc Roadmap.
-
----
-
-## 🧩 5. Các dạng bài cần nắm vững
-
-### Dạng 1. Rà soát kiến thức nền
+### Dạng 1. Rà soát kiến thức nền { #dang-1-ra-soat-kien-thuc-nen }
 
 Tự kiểm tra công thức, định lý và quy tắc trọng tâm của từng mạch.
 
-### Dạng 2. Nhận diện chuyên đề từ một câu hỏi
+### Dạng 2. Nhận diện chuyên đề từ một câu hỏi { #dang-2-nhan-dien-chuyen-e-tu-mot-cau-hoi }
 
 Đọc đề và xác định:
 - chuyên đề chính;
 - chuyên đề phụ;
 - công cụ cần dùng.
 
-### Dạng 3. Bài tổng hợp Đại số
+### Dạng 3. Bài tổng hợp Đại số { #dang-3-bai-tong-hop-ai-so }
 
 Kết hợp biểu thức, phương trình, hệ, hàm số hoặc bài toán thực tế.
 
-### Dạng 4. Bài tổng hợp Hình học
+### Dạng 4. Bài tổng hợp Hình học { #dang-4-bai-tong-hop-hinh-hoc }
 
 Kết hợp nội tiếp, đồng dạng, tiếp tuyến, hệ thức lượng và chứng minh hệ thức.
 
-### Dạng 5. Thống kê – xác suất
+### Dạng 5. Thống kê – xác suất { #dang-5-thong-ke-xac-suat }
 
 Đọc bảng/biểu đồ và dữ liệu ghép nhóm; tính đại lượng đặc trưng; phân biệt xác suất thực nghiệm với xác suất theo mô hình và giải các bài xác suất phù hợp.
 
-### Dạng 6. Bài toán thực tế
+### Dạng 6. Bài toán thực tế { #dang-6-bai-toan-thuc-te }
 
 Đặt ẩn, lập mô hình, kiểm tra nghiệm và kết luận.
 
-### Dạng 7. Luyện đề hoàn chỉnh
+### Dạng 7. Luyện đề hoàn chỉnh { #dang-7-luyen-e-hoan-chinh }
 
 Mục tiêu:
 - tốc độ;
@@ -472,7 +314,7 @@ Mục tiêu:
 - phân bổ thời gian;
 - chiến lược bỏ qua/tạm hoãn câu khó.
 
-### Dạng 8. Chữa đề và tái luyện
+### Dạng 8. Chữa đề và tái luyện { #dang-8-chua-e-va-tai-luyen }
 
 Không dừng ở việc xem đáp án. Phải:
 - tự làm lại;
@@ -482,7 +324,7 @@ Không dừng ở việc xem đáp án. Phải:
 
 ---
 
-## 🚀 6. Dạng bài thi vào lớp 10
+## 6. Dạng bài thi vào lớp 10 { #6-dang-bai-thi-vao-lop-10 }
 
 Toàn bộ chuyên đề này hướng trực tiếp tới thi vào lớp 10.
 
@@ -508,98 +350,4 @@ Mức ưu tiên tổng thể của chuyên đề: **⭐⭐⭐⭐⭐**.
 
 ---
 
-## ⚠️ 7. Lỗi sai thường gặp
-
-| Lỗi sai | Cách tránh |
-|---|---|
-| Ôn dàn trải, không có ưu tiên | Dùng ma trận A–B–C–D |
-| Chỉ làm đề mà không chữa | Bắt buộc phân loại lỗi sau mỗi đề |
-| Xem lời giải rồi tưởng đã hiểu | Tự làm lại không nhìn lời giải |
-| Dồn quá nhiều thời gian vào câu khó | Có giới hạn thời gian cho từng câu |
-| Học thuộc nhưng không nhận dạng được dạng | Luyện bước “đọc đề → gọi tên chuyên đề” |
-| Lặp lại lỗi cẩu thả | Ghi lỗi vào sổ và kiểm tra trước khi nộp |
-| Dùng một chiến lược cho mọi tỉnh/thành | Điều chỉnh theo cấu trúc đề địa phương |
-| Không theo dõi tiến bộ | Ghi điểm, thời gian và lỗi sau từng đề |
-
----
-
-## Learning Journey · [5 thẻ học theo hai mạch ở trang riêng](core/index.md)
-
-Bộ năm thẻ ở [trang Ôn thi theo chặng](core/index.md) gồm **ba thẻ học thuật** và **hai thẻ kỹ năng thi**. Nội dung học thuật được ôn trước, phần kỹ năng thi dùng sau khi đã làm bài và chữa lỗi.
-
-## 📝 8. Luyện tập
-
-Chuyên đề 25 từ nay tách rõ **ba đường luyện khác nhau** để không trộn “biết Toán” với “biết làm bài thi”:
-
-### A. Luyện học thuật
-
-[**Bộ bài tập học thuật tổng hợp**](bai-tap.md) gồm các bài Đại số, hàm số – Viète, bài toán thực tế, Thống kê – Xác suất và Hình học. Đây là nơi kiểm tra trực tiếp năng lực Toán.
-
-### B. Bài toán kinh điển – học bài mẫu
-
-[**Bộ 10 bài toán kinh điển**](bai-toan-kinh-dien.md) kết nối biểu thức căn và câu hỏi phụ, Viète có tham số, hệ phương trình thực tế, năng suất, đồng dạng, tiếp tuyến–cát tuyến, trực tâm và cực trị.
-
-[**Mở thư viện bài mỏ neo**](kho-bai-mo-neo.md): luôn giữ 10 bài tiêu biểu để định hướng, đồng thời tiếp nhận thêm các bài mới có ID, dạng tư duy và liên kết kiến thức riêng. Hiện đã có bài thứ 11 và các bản giải sâu có hình học chính xác.
-
-Mỗi bài yêu cầu học sinh nhận ra **dấu hiệu → công cụ → chuỗi suy luận → cách biến đổi bài**, rồi tự giải lại biến thể trước khi chuyển sang đề tổng hợp.
-
-### C. Đề luyện hoàn chỉnh – làm bài đủ thời gian
-
-**[Mở thư viện đề luyện →](thu-vien-de-luyen.md)**: chọn đề theo mục tiêu học và mở đáp án sau khi làm trên giấy. Ba đề hiện có là đề tự biên soạn, không phải đề thi chính thức.
-
-
-Ba đề dưới đây là **bộ luyện tự biên soạn, 120 phút, 10 điểm, gồm 5 bài tự luận**; các đề được phân tầng từ củng cố nền đến liên kết kiến thức và chứng minh. Đây là tài liệu luyện tập theo những mạch kiến thức của chúng ta, không phải đề chính thức hay đề dự báo. **Đáp án nằm ở trang riêng**, để học sinh hoàn thành bài trên giấy trước khi mở:
-
-**Cách sử dụng bộ đề:** làm trên giấy, có thể tự bấm giờ 120 phút. Mỗi đề có trang **lời giải chi tiết và rubric theo bước** riêng để đối chiếu sau khi hoàn thành. Website không yêu cầu nhập/nộp bài, không lưu điểm tự luận và không tự chấm. Đây là bộ đề tự biên soạn, không phải đề chính thức hoặc đề dự báo.
-
-<div class="capstone-exam-grid" markdown="1">
-  <a class="capstone-exam-link" href="de-luyen-01/"><strong>Đề 01 · Nền tảng tổng hợp</strong><span>Căn thức, Viète, hệ thực tế, dữ liệu và hình học tam giác vuông.</span><small>120 phút · 10 điểm →</small></a>
-  <a class="capstone-exam-link" href="de-luyen-02/"><strong>Đề 02 · Mạch liên kết</strong><span>Căn thức phụ trợ số nguyên, parabol–đường thẳng, tiếp tuyến–cát tuyến.</span><small>120 phút · 10 điểm →</small></a>
-  <a class="capstone-exam-link" href="de-luyen-03/"><strong>Đề 03 · Lập luận chặt chẽ</strong><span>Năng suất, hàm số, trực tâm, tứ giác nội tiếp và xác suất.</span><small>120 phút · 10 điểm →</small></a>
-</div>
-
-*Trình tự khuyến nghị: làm đề trên giấy → đối chiếu lời giải và rubric → tự nhận diện bước còn sai → mở bài mỏ neo → làm bài biến thể.* Không dùng điểm của lớp kỹ năng thi để cộng vào điểm Toán.
-
-### D. Kỹ năng thi — tách khỏi điểm học thuật
-
-[**Tự đánh giá kỹ năng làm bài**](tu-danh-gia-ky-nang-thi.md) gồm quản lý thời gian, phân loại lỗi, sổ lỗi và quy trình chữa đề.
-
-> Kỹ năng thi giúp bảo toàn điểm số; nó **không thay thế kiến thức Toán** và không được trộn vào điểm tự kiểm tra học thuật.
-
----
-
-## ✅ 9. Tự kiểm tra
-
-[Tự kiểm tra Chuyên đề 25](tu-kiem-tra.md) là **bài Toán học thuật tự làm trên giấy và tự đối chiếu**: Đại số, Viète, Thống kê – Xác suất, Hình học và vận dụng.
-
-Phần hỏi về chiến lược phòng thi đã được chuyển sang [Tự đánh giá kỹ năng làm bài](tu-danh-gia-ky-nang-thi.md).
-
-**Nguyên tắc:** điểm tự kiểm tra phản ánh khả năng giải Toán; kỹ năng thi được theo dõi riêng bằng checklist và sổ lỗi.
-
----
-
-## 🔄 10. Liên kết Roadmap
-
-- **← Hệ thống kiến thức:** [01 – Bản đồ chương trình](../01-ban-do-chuong-trinh/index.md) → [24 – Bài toán thực tế](../24-bai-toan-thuc-te/index.md)
-- **→ Tiếp theo:** quay lại các chuyên đề được xếp nhóm ưu tiên A/B theo kết quả luyện đề.
-- **🏁 Kết thúc Roadmap:** dùng chuyên đề này như bảng điều khiển ôn tập.
-
-- **✏️ Luyện tập:** [Bài tập Chuyên đề 25](bai-tap.md) · [10 bài toán kinh điển](bai-toan-kinh-dien.md) · [Đề 1](de-luyen-01.md) · [Đề 2](de-luyen-02.md) · [Đề 3](de-luyen-03.md)
-- **✅ Tự kiểm tra:** [Tự kiểm tra Chuyên đề 25](tu-kiem-tra.md)
-
-Xem toàn bộ hệ thống tại [Blueprint 25 chuyên đề](../../roadmap/blueprint-25-chuyen-de.md).
-
----
-
-## 🏁 11. Điều kiện hoàn thành
-
-Chuyên đề được xem là hoàn thành khi học sinh:
-
-- [ ] Có bản đồ tổng hợp các mạch kiến thức.
-- [ ] Có ma trận ưu tiên cá nhân.
-- [ ] Có kế hoạch ôn theo ba giai đoạn.
-- [ ] Có sổ lỗi sai và quy trình chữa đề.
-- [ ] Biết phân loại lỗi kiến thức – kỹ năng – cẩu thả.
-- [ ] Biết điều chỉnh chiến lược theo cấu trúc đề địa phương.
-- [ ] Tự làm bài kiểm tra học thuật trên giấy, tự đối chiếu từng bước và chữa xong các câu sai; điểm tự chấm được ghi riêng, không dùng để khóa tiến độ học.
-- [ ] Hoàn thành ít nhất hai đề có bấm giờ và phân tích lại đầy đủ (không yêu cầu làm cả ba ngay từ đầu).
+Tham chiếu vị trí bài luyện: đối chiếu mapping CT25 hiện hữu trong hooks/entrance10_links_r20.py; kiểm nội dung, dạng thiếu đại diện và đích mở ở bước coverage. Mức ưu tiên Roadmap không phải tần suất đề thi.

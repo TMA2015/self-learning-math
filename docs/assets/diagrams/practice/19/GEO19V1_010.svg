@@ -23,6 +23,6 @@
 <text class="txt" x="347" y="155">P</text>
 <text class="txt" x="264" y="171">A</text>
 <text class="txt" x="87" y="171">B</text>
-<text class="small" x="252" y="96">PT tiếp tuyến</text>
-<text class="small" x="271" y="139">PAB cát tuyến</text>
+<text class="small" x="260" y="69">PT tiếp tuyến</text>
+<text class="small" x="330" y="195" text-anchor="middle">PAB cát tuyến</text>
 </svg>

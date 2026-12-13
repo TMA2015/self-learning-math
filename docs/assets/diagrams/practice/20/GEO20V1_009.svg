@@ -8,4 +8,4 @@
   .small{font:14px system-ui,sans-serif;fill:#444}
 </style>
 <path class="g" d="M100 95 L300 95 L360 55 L160 55 Z M100 95 L100 220 L300 220 L300 95 M300 220 L360 180 L360 55 M100 220 L160 180 L360 180 M160 55 L160 180"/>
-<text class="small" x="185" y="242">dài</text><text class="small" x="318" y="212">rộng</text><text class="small" x="70" y="160">cao</text></svg>
+<text class="small" x="185" y="242">dài</text><text class="small" x="339" y="224">rộng</text><text class="small" x="70" y="160">cao</text></svg>

@@ -1,184 +1,12 @@
-# Chuyên đề 22 – Các đại lượng đặc trưng của dữ liệu
+# Chuyên đề 22 – Các đại lượng đặc trưng của dữ liệu { #chuyen-e-22-cac-ai-luong-ac-trung-cua-du-lieu }
 
-> **Vai trò:** THPT-Bridge – kiến thức chuyển tiếp lên Toán 10, tự chọn sau khi vững CĐ21.
->
-> **Nền tảng đã học:** trung bình cộng cơ bản từ Toán 4; tần số và biểu đồ được học theo phần KNTT tương ứng. Toán 10 KNTT Chương V, Bài 13–14 hệ thống hóa các số đặc trưng thống kê.
->
-> **Phân tầng:** không thuộc Core Readiness bắt buộc của Toán THCS; không khóa tiến độ tới CĐ23.
->
-> **Mạch kiến thức:** Thống kê · Chuyển tiếp THPT
+**Nhánh tự chọn chuyển tiếp Toán 10.** Trung bình cộng cơ bản đã học từ tiểu học; các số đặc trưng được hệ thống hóa ở Toán 10. Không tính CĐ22 vào Core Readiness THCS, không khóa CĐ23 và không coi là nội dung bắt buộc của đề thi vào lớp 10.
 
----
+## 1. Trung bình và mốt
 
-!!! info "Không nhầm kiến thức nền với chương thống kê lớp 10"
-    Trung bình cộng cơ bản được học từ Toán 4 KNTT (Bài 46). Tại CĐ22, ta sử dụng số trung bình cùng trung vị, mốt và khoảng biến thiên để phân tích mẫu dữ liệu theo định hướng Toán 10 KNTT (Chương V, Bài 13–14). Không suy từ việc đã học phép tính trung bình cộng rằng cả CĐ22 là nội dung bắt buộc của THCS.
+### 1.1. Trung bình cộng
 
-## 🧭 1. Bản đồ kiến thức
-
-![Infographic tổng quan Chuyên đề 22 – Các đại lượng đặc trưng của dữ liệu](../../assets/infographics/22/22-01-tong-quan.svg)
-
-```text
-ĐẠI LƯỢNG ĐẶC TRƯNG CỦA DỮ LIỆU
-│
-├── Số trung bình cộng
-│   ├── dữ liệu thô
-│   └── dữ liệu có tần số
-│
-├── Trung vị
-│   ├── số phần tử lẻ
-│   └── số phần tử chẵn
-│
-├── Mốt
-│   └── giá trị xuất hiện nhiều nhất
-│
-├── Mức độ phân tán đơn giản
-│   └── khoảng biến thiên = lớn nhất - nhỏ nhất
-│
-└── Chọn đại lượng phù hợp
-    ├── dữ liệu ổn định → trung bình
-    ├── có ngoại lai → cân nhắc trung vị
-    └── cần giá trị phổ biến → mốt
-```
-
-Mạch tư duy trọng tâm:
-
-**sắp xếp dữ liệu → tính đúng đại lượng → so sánh → chọn đại lượng đại diện hợp lý → giải thích bằng ngữ cảnh.**
-
----
-
-## Minh họa trực quan
-
-### 1. Số trung bình cộng
-
-<p align="center">
-  <img src="../../assets/statistics/22/22-trung-binh.svg"
-       alt="Minh họa số trung bình cộng"
-       width="560">
-</p>
-
-> Số trung bình cộng cho biết mức “trung bình” của một bộ dữ liệu.
-
-Công thức:
-
-`Số trung bình = tổng các giá trị / số lượng giá trị`
-
-Ví dụ trong hình:
-
-- tổng các giá trị là `56`;
-- có `7` giá trị;
-- nên số trung bình là `56 / 7 = 8`.
-
----
-
-### 2. Trung vị và mốt
-
-<p align="center">
-  <img src="../../assets/statistics/22/22-trung-vi-mot.svg"
-       alt="Minh họa trung vị và mốt"
-       width="560">
-</p>
-
-> **Trung vị** là giá trị đứng giữa sau khi dữ liệu đã được sắp xếp theo thứ tự.
-
-> **Mốt** là giá trị xuất hiện nhiều nhất trong bộ dữ liệu.
-
-Trong ví dụ:
-
-- dữ liệu đã sắp xếp là `5, 6, 7, 7, 7, 8, 10`;
-- giá trị ở giữa là `7` nên **trung vị = 7**;
-- giá trị xuất hiện nhiều nhất cũng là `7` nên **mốt = 7**.
-
-Lưu ý:
-
-- muốn tìm trung vị, luôn phải **sắp xếp dữ liệu trước**;
-- một bộ dữ liệu có thể có **một hoặc nhiều mốt**; nếu nhiều giá trị cùng đạt tần số lớn nhất thì tất cả các giá trị đó đều là mốt. Khi các tần số bằng nhau, mốt thường không giúp phân biệt giá trị nào là phổ biến hơn.
-
----
-
-### 3. Ảnh hưởng của giá trị ngoại lai
-
-<p align="center">
-  <img src="../../assets/statistics/22/22-ngoai-lai.svg"
-       alt="Minh họa ảnh hưởng của giá trị ngoại lai"
-       width="560">
-</p>
-
-> Trong Roadmap, **giá trị ngoại lai** được hiểu ở mức trực quan là một giá trị khác biệt rõ rệt so với phần lớn các giá trị còn lại. Việc xác định ngoại lai bằng tiêu chí định lượng cụ thể sẽ được xem là nội dung mở rộng.
-
-Trong hình:
-
-- Bộ A: `7, 8, 8, 9, 9` có trung bình `8,2` và trung vị `8`;
-- Bộ B: `7, 8, 8, 9, 30` có trung bình `12,4` nhưng trung vị vẫn là `8`.
-
-Nhận xét quan trọng:
-
-> Giá trị ngoại lai có thể làm **số trung bình thay đổi mạnh**, nhưng thường **ít ảnh hưởng hơn đến trung vị**.
-
----
-
-### Khi nào nên dùng đại lượng nào?
-
-| Đại lượng | Ý nghĩa | Phù hợp khi nào? |
-|---|---|---|
-| Số trung bình cộng | Giá trị trung bình chung | Dữ liệu khá ổn định, không có ngoại lai quá lớn |
-| Trung vị | Giá trị đứng giữa | Dữ liệu có ngoại lai hoặc cần mức “điển hình” |
-| Mốt | Giá trị xuất hiện nhiều nhất | Cần biết giá trị phổ biến nhất |
-
----
-
-### Bảng so sánh nhanh
-
-| Đại lượng | Cách tìm | Ưu điểm | Hạn chế |
-|---|---|---|---|
-| Trung bình | Cộng tất cả rồi chia cho số phần tử | Dễ tính, dùng nhiều | Nhạy với ngoại lai |
-| Trung vị | Sắp xếp rồi lấy giá trị giữa | Ít bị ảnh hưởng bởi ngoại lai | Không phản ánh hết mọi giá trị |
-| Mốt | Tìm giá trị xuất hiện nhiều nhất | Dễ hiểu, trực quan | Có thể có nhiều mốt |
-
----
-
-### Mẹo làm bài
-
-- Với **trung bình**, nhớ tính đúng tổng rồi chia đúng số phần tử.
-- Với **trung vị**, phải sắp xếp dữ liệu trước.
-- Với **mốt**, kiểm tra giá trị nào lặp lại nhiều nhất.
-- Khi đề bài có một giá trị quá lớn hoặc quá nhỏ, hãy nghĩ ngay đến **ngoại lai**.
-- Nếu đề yêu cầu “giá trị đại diện hợp lý hơn”, nhiều khi **trung vị** là lựa chọn tốt hơn trung bình.
-
----
-
-### Quy trình xử lý dữ liệu trong bài toán thực tế
-
-```text
-Thu thập dữ liệu
-      ↓
-Sắp xếp dữ liệu
-      ↓
-Tính trung bình / tìm trung vị / tìm mốt
-      ↓
-So sánh các kết quả
-      ↓
-Chọn đại lượng phù hợp để nhận xét
-```
-
----
-
-## 🎯 2. Mục tiêu cần đạt
-
-Sau khi hoàn thành chuyên đề, học sinh cần:
-
-- [ ] Tính đúng số trung bình cộng của một bộ dữ liệu.
-- [ ] Tính được số trung bình khi dữ liệu được cho bằng bảng tần số.
-- [ ] Tìm đúng trung vị khi số phần tử là lẻ hoặc chẵn.
-- [ ] Xác định đúng mốt của dữ liệu.
-- [ ] Nhận biết ảnh hưởng của giá trị ngoại lai.
-- [ ] Biết dùng khoảng biến thiên để mô tả mức độ phân tán đơn giản.
-- [ ] Chọn và giải thích được đại lượng đại diện phù hợp với tình huống.
-
----
-
-## 📖 3. Kiến thức chuyển tiếp Toán 10
-
-### 3.1. Số trung bình cộng
+<span id="31-so-trung-binh-cong"></span>
 
 Với dữ liệu:
 
@@ -190,7 +18,15 @@ số trung bình cộng là:
 
 Số trung bình sử dụng **tất cả giá trị** trong bộ dữ liệu nên phản ánh mức chung khá tốt khi dữ liệu không có ngoại lai quá mạnh.
 
-### 3.2. Số trung bình từ bảng tần số
+> **CÔNG THỨC — Trung bình**
+>
+> Với n>0 quan sát, lấy tổng chia n.
+
+Dãy 6,7,8,8,9 có trung bình 38/5=7,6; không lấy trung bình mã định danh.
+
+### 1.2. Trung bình từ bảng tần số
+
+<span id="32-so-trung-binh-tu-bang-tan-so"></span>
 
 Nếu giá trị `xᵢ` xuất hiện `nᵢ` lần thì:
 
@@ -206,7 +42,32 @@ Khi đó:
 
 `x̄ = (6×2 + 7×3 + 8×5) / 10 = 7,3`
 
-### 3.3. Trung vị
+Nếu dùng trung điểm của nhóm thay giá trị gốc trong bảng ghép nhóm thì kết quả chỉ là xấp xỉ.
+
+### 1.3. Mốt
+
+<span id="34-mot"></span>
+
+Mốt là giá trị có **tần số lớn nhất** trong bộ dữ liệu.
+
+Một bộ dữ liệu:
+- có thể có một mốt;
+- có thể có nhiều mốt nếu nhiều giá trị cùng có tần số lớn nhất;
+- khi mọi giá trị có cùng tần số, mốt không tạo ra một giá trị nổi bật để đại diện cho mức phổ biến.
+
+![Infographic trung bình, trung vị và mốt](../../assets/infographics/22/22-02-trung-binh-trung-vi-mot.svg)
+
+> **ĐỊNH NGHĨA — Mốt**
+>
+> Giá trị có tần số lớn nhất.
+
+Ví dụ 1,1,3,3,4 có hai mốt 1 và 3. Với nhãn phân loại, có thể tìm mốt nhưng không tính trung bình nhãn.
+
+## 2. Trung vị
+
+### 2.1. Sắp xếp và tìm vị trí giữa
+
+<span id="33-trung-vi"></span>
 
 Trước tiên phải **sắp xếp dữ liệu** theo thứ tự tăng hoặc giảm.
 
@@ -227,18 +88,15 @@ Với:
 
 `(7 + 8)/2 = 7,5`
 
-### 3.4. Mốt
+> **QUY TẮC — Vị trí trung vị**
+>
+> Sau khi sắp xếp, với n lẻ lấy vị trí (n+1)/2; với n chẵn lấy trung bình hai vị trí n/2 và n/2+1. Với bảng tần số, cộng dồn để xác định vị trí.
 
-Mốt là giá trị có **tần số lớn nhất** trong bộ dữ liệu.
+## 3. Độ phân tán và ngoại lai
 
-Một bộ dữ liệu:
-- có thể có một mốt;
-- có thể có nhiều mốt nếu nhiều giá trị cùng có tần số lớn nhất;
-- khi mọi giá trị có cùng tần số, mốt không tạo ra một giá trị nổi bật để đại diện cho mức phổ biến.
+### 3.1. Khoảng biến thiên
 
-![Infographic trung bình, trung vị và mốt](../../assets/infographics/22/22-02-trung-binh-trung-vi-mot.svg)
-
-### 3.5. Khoảng biến thiên
+<span id="35-khoang-bien-thien"></span>
 
 Một cách đơn giản để mô tả độ phân tán của dữ liệu là:
 
@@ -254,7 +112,13 @@ có:
 
 `R = 9 - 5 = 4`
 
-### 3.6. Giá trị ngoại lai
+> **CÔNG THỨC — Khoảng biến thiên**
+>
+> R = lớn nhất − nhỏ nhất. Không cho biết cách phân bố các quan sát ở giữa.
+
+### 3.2. Ngoại lai
+
+<span id="36-gia-tri-ngoai-lai"></span>
 
 Ở mức trực quan, một giá trị khác biệt rõ rệt so với phần lớn dữ liệu có thể được xem là giá trị ngoại lai. Giá trị như vậy có thể làm số trung bình thay đổi mạnh.
 
@@ -266,7 +130,11 @@ trung bình là `12,4`, nhưng trung vị vẫn là `8`.
 
 Vì vậy, trong dữ liệu có ngoại lai, **trung vị thường mô tả mức điển hình tốt hơn trung bình**.
 
-### 3.6A. Phương sai và độ lệch chuẩn — nhìn sâu hơn số trung bình (mở rộng Toán 10)
+Không tự loại giá trị bất thường trước khi kiểm tra nguyên nhân đo, ghi hoặc ngữ cảnh.
+
+### 3.3. Phương sai và độ lệch chuẩn (mở rộng)
+
+<span id="36a-phuong-sai-va-o-lech-chuan-nhin-sau-hon-so-trung-binh-mo-rong-toan-10"></span>
 
 **Khoảng biến thiên** chỉ dùng hai giá trị lớn nhất và nhỏ nhất. Để xét các giá trị phân tán quanh trung bình \(\bar x\) đến đâu, ta có thể dùng **phương sai** và **độ lệch chuẩn**.
 
@@ -290,7 +158,11 @@ Cả hai có **trung bình 6**, nhưng các quan sát trong nhóm B cách trung 
 
 > **Phân tầng:** Đây là kiến thức **tự chọn chuẩn bị Toán 10**, không phải yêu cầu bắt buộc của phần ôn thi vào lớp 10. Công thức chia cho \(n\) dùng để mô tả **toàn bộ bộ dữ liệu đang xét**, không phải công thức ước lượng phương sai mẫu chia \(n-1\).
 
-### 3.7. Chọn đại lượng nào?
+## 4. Chọn số đặc trưng
+
+### 4.1. Chọn theo ngữ cảnh
+
+<span id="37-chon-ai-luong-nao"></span>
 
 | Mục tiêu | Đại lượng ưu tiên |
 |---|---|
@@ -301,53 +173,76 @@ Cả hai có **trung bình 6**, nhưng các quan sát trong nhóm B cách trung 
 
 Không nên chỉ tính toán; cần giải thích vì sao đại lượng đó phù hợp với ngữ cảnh.
 
----
 
-## 🔗 4. Kiến thức liên quan
+Nếu một bạn đi học rất xa, nên báo cả trung bình và trung vị để diễn tả khác biệt.
 
-- **Kiến thức nên ôn trước:** [21 – Thống kê và thu thập dữ liệu](../21-thong-ke/index.md)
-- **Liên hệ mạnh:** bảng tần số, tần suất, phần trăm.
-- **Chuyên đề sử dụng tiếp:** [24 – Bài toán thực tế](../24-bai-toan-thuc-te/index.md), [25 – Tổng hợp ôn thi vào 10](../25-tong-hop-on-thi-10/index.md)
+### 4.2. Tự áp dụng
 
----
+Dãy 2,4,4,6,14: hãy tự tính trung bình, trung vị, mốt và khoảng biến thiên. Đối chiếu sau khi làm: tổng 30, trung bình 6, trung vị 4, mốt 4, R=12. Trung vị hoặc mốt phản ánh mức phổ biến hơn trong ví dụ này. Luyện thêm ở trang Luyện tập hiện hữu; không tạo kho Micro hay yêu cầu Core mới.
 
-## 🧩 5. Các dạng bài cần nắm vững
+**Ôn lại:**
+
+<span id="1-ban-o-kien-thuc"></span>
+<span id="minh-hoa-truc-quan"></span>
+<span id="1-so-trung-binh-cong"></span>
+<span id="2-trung-vi-va-mot"></span>
+<span id="3-anh-huong-cua-gia-tri-ngoai-lai"></span>
+<span id="khi-nao-nen-dung-ai-luong-nao"></span>
+<span id="bang-so-sanh-nhanh"></span>
+<span id="meo-lam-bai"></span>
+<span id="quy-trinh-xu-ly-du-lieu-trong-bai-toan-thuc-te"></span>
+<span id="2-muc-tieu-can-at"></span>
+<span id="3-kien-thuc-chuyen-tiep-toan-10"></span>
+<span id="4-kien-thuc-lien-quan"></span>
+<span id="7-loi-sai-thuong-gap"></span>
+<span id="8-luyen-tap"></span>
+<span id="muc-1-nhan-biet"></span>
+<span id="muc-2-thong-hieu"></span>
+<span id="muc-3-van-dung"></span>
+<span id="muc-4-tong-hop"></span>
+<span id="9-tu-kiem-tra"></span>
+<span id="10-lien-ket-roadmap"></span>
+<span id="11-ieu-kien-hoan-thanh"></span>
+
+[CĐ21 – Thống kê](../21-thong-ke/index.md) · [CĐ23 – Xác suất](../23-xac-suat/index.md).
+
+## Các dạng bài cần nắm vững { #5-cac-dang-bai-can-nam-vung }
 
 ![Infographic phân tán, ngoại lai, chọn đại lượng và lỗi sai](../../assets/infographics/22/22-03-phan-tan-ngoai-lai-loi-sai.svg)
 
-### Dạng 1. Tính số trung bình của dữ liệu thô
+### Dạng 1. Tính số trung bình của dữ liệu thô { #dang-1-tinh-so-trung-binh-cua-du-lieu-tho }
 
 Cộng tất cả giá trị rồi chia đúng số phần tử.
 
-### Dạng 2. Tính số trung bình từ bảng tần số
+### Dạng 2. Tính số trung bình từ bảng tần số { #dang-2-tinh-so-trung-binh-tu-bang-tan-so }
 
 Nhân từng giá trị với tần số trước khi cộng.
 
-### Dạng 3. Tìm trung vị
+### Dạng 3. Tìm trung vị { #dang-3-tim-trung-vi }
 
 Sắp xếp dữ liệu, sau đó xác định vị trí giữa.
 
-### Dạng 4. Tìm mốt
+### Dạng 4. Tìm mốt { #dang-4-tim-mot }
 
 Đếm tần số và chọn giá trị xuất hiện nhiều nhất.
 
-### Dạng 5. Tính khoảng biến thiên
+### Dạng 5. Tính khoảng biến thiên { #dang-5-tinh-khoang-bien-thien }
 
 Dùng:
 
 `R = max - min`
 
-### Dạng 6. So sánh hai bộ dữ liệu
+### Dạng 6. So sánh hai bộ dữ liệu { #dang-6-so-sanh-hai-bo-du-lieu }
 
 So sánh trung bình, trung vị, mốt hoặc khoảng biến thiên tùy câu hỏi.
 
-### Dạng 7. Chọn đại lượng đại diện hợp lý
+### Dạng 7. Chọn đại lượng đại diện hợp lý { #dang-7-chon-ai-luong-ai-dien-hop-ly }
 
 Đặc biệt chú ý dữ liệu có ngoại lai; không mặc định trung bình luôn là lựa chọn tốt nhất.
 
 ---
 
-## 🚀 6. Bài tập chuyển tiếp lên Toán 10
+## 6. Bài tập chuyển tiếp lên Toán 10 { #6-bai-tap-chuyen-tiep-len-toan-10 }
 
 Trong Roadmap ôn thi vào lớp 10, nhóm kiến thức này được xếp ở mức ưu tiên cao vừa phải và nên luyện cùng bảng, biểu đồ và bài toán dữ liệu thực tế.
 
@@ -363,88 +258,4 @@ Các kỹ năng cần chắc:
 
 ---
 
-## ⚠️ 7. Lỗi sai thường gặp
-
-| Lỗi sai | Cách tránh |
-|---|---|
-| Chia tổng cho sai số phần tử | Đếm lại số quan sát hoặc tổng tần số |
-| Tính trung bình từ bảng nhưng quên nhân tần số | Dùng `giá trị × tần số` |
-| Tìm trung vị khi chưa sắp xếp | Luôn sắp xếp trước |
-| Số phần tử chẵn nhưng lấy một giá trị giữa | Phải lấy trung bình của hai giá trị giữa |
-| Nhầm mốt với trung bình | Mốt là giá trị có tần số lớn nhất |
-| Bỏ qua ngoại lai khi nhận xét | So sánh trung bình và trung vị |
-| Chỉ nêu con số mà không giải thích | Kết luận theo ngữ cảnh dữ liệu |
-
----
-
-## 📝 8. Luyện tập
-
-### Mức 1 – Nhận biết
-
-1. Nêu công thức tính số trung bình cộng.
-2. Muốn tìm trung vị phải làm gì trước?
-3. Mốt là gì?
-4. Khoảng biến thiên được tính như thế nào?
-
-### Mức 2 – Thông hiểu
-
-5. Tính trung bình của `6, 7, 8, 8, 9`.
-6. Tìm trung vị của `3, 5, 7, 8, 10`.
-7. Tìm trung vị của `2, 4, 6, 8, 10, 12`.
-8. Tìm mốt của `4, 5, 5, 6, 7, 5, 8`.
-
-### Mức 3 – Vận dụng
-
-9. Bảng tần số có các giá trị `6, 7, 8` với tần số `2, 3, 5`. Tính số trung bình.
-10. So sánh hai bộ dữ liệu có cùng trung bình nhưng khoảng biến thiên khác nhau.
-11. Với dữ liệu `7, 8, 8, 9, 30`, hãy tính trung bình, trung vị và nhận xét đại lượng nào đại diện hợp lý hơn.
-
-### Mức 4 – Tổng hợp
-
-12. Cho bảng điểm của hai lớp. Hãy tính trung bình và trung vị rồi đưa ra nhận xét có căn cứ.
-13. Một bộ dữ liệu bị nhập nhầm một giá trị rất lớn. Hãy phân tích đại lượng nào bị ảnh hưởng mạnh nhất và giải thích.
-
----
-
-## ✅ 9. Tự kiểm tra
-
-Hãy tự trả lời không nhìn tài liệu:
-
-1. Công thức số trung bình là gì?
-2. Khi dữ liệu có tần số, phải tính trung bình như thế nào?
-3. Trung vị của dữ liệu có số phần tử chẵn được xác định ra sao?
-4. Mốt là đại lượng nào?
-5. Khoảng biến thiên cho biết điều gì?
-6. Ngoại lai ảnh hưởng mạnh hơn đến trung bình hay trung vị?
-7. Khi nào trung vị có thể phù hợp hơn trung bình?
-8. Một bộ dữ liệu có thể có nhiều mốt không?
-
-**Tự đánh giá:** nếu còn sai, xem lại ví dụ và luyện thêm; kết quả không tính vào Core Readiness THCS.
-
----
-
-## 🔄 10. Liên kết Roadmap
-
-- **← Trước:** [21 – Thống kê và thu thập dữ liệu](../21-thong-ke/index.md)
-- **→ Tiếp theo:** [23 – Xác suất](../23-xac-suat/index.md)
-- **→ Liên hệ:** [24 – Bài toán thực tế](../24-bai-toan-thuc-te/index.md)
-- **→ Tổng hợp:** [25 – Ôn thi vào 10](../25-tong-hop-on-thi-10/index.md)
-
-- **✏️ Luyện tập:** [Bài tập Chuyên đề 22](bai-tap.md)
-- **✅ Tự kiểm tra:** [Tự kiểm tra Chuyên đề 22](tu-kiem-tra.md)
-
-Xem toàn bộ hệ thống tại [Blueprint 25 chuyên đề](../../roadmap/blueprint-25-chuyen-de.md).
-
----
-
-## 🏁 11. Điều kiện hoàn thành
-
-**Checklist tự chọn cho người học cầu nối Toán 10:**
-
-- [ ] Tính đúng trung bình từ dữ liệu thô và bảng tần số.
-- [ ] Tìm đúng trung vị với cả số phần tử lẻ và chẵn.
-- [ ] Xác định đúng mốt.
-- [ ] Tính được khoảng biến thiên.
-- [ ] Nhận biết được ảnh hưởng của ngoại lai.
-- [ ] Chọn được đại lượng đại diện phù hợp và giải thích được lý do.
-- [ ] Chữa lại câu còn sai; có thể chuyển sang Chuyên đề 23 bất kể kết quả tại đây, vì CĐ22 là nhánh chuyển tiếp không bắt buộc.
+Tham chiếu vị trí bài luyện: đối chiếu mapping CT22 hiện hữu trong hooks/entrance10_links_r20.py; kiểm nội dung, dạng thiếu đại diện và đích mở ở bước coverage. Mức ưu tiên Roadmap không phải tần suất đề thi.

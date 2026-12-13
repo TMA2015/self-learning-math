@@ -79,6 +79,20 @@ applyR3(path.join(main,"luyen-tap"),true,p=>/^luyen-tap\/(?:index\.html|tu-luan\
 applyR3(path.join(main,"huong-dan"),true);
 applyR3(path.join(main,"ai"),true);
 applyR3(path.join(main,"roadmap"),true,p=>p==="roadmap/index.html");
+ // The same native R3 shell on the 25 canonical Topic Practice and END
+ // pages; never apply it to retired previews, Core routes or exam subpages.
+ if((process.env.SLM_THCS_CD_GOLDEN_PILOT??"1")==="1"){
+  const expected=new Set(["01-ban-do-chuong-trinh","02-so-va-phep-tinh","03-ti-le-ti-le-thuc","04-bieu-thuc-dai-so","05-7-hang-dang-thuc","06-phan-tich-da-thuc","07-phan-thuc-dai-so","08-phuong-trinh-bat-phuong-trinh","09-he-phuong-trinh","10-ham-so-do-thi","11-can-thuc","12-phuong-trinh-bac-hai-viete","13-goc-va-duong-thang","14-tam-giac","15-duong-dong-quy","16-tu-giac","17-thales-dong-dang","18-he-thuc-luong","19-duong-tron","20-hinh-hoc-tong-hop","21-thong-ke","22-dai-luong-dac-trung","23-xac-suat","24-bai-toan-thuc-te","25-tong-hop-on-thi-10"]);
+  const seen=new Set();
+  applyR3(path.join(main,"kien-thuc"),true,p=>{
+   const match=p.match(/^kien-thuc\/([^/]+)\/(bai-tap|tu-kiem-tra)\/index\.html$/);
+   if(!match||!expected.has(match[1]))return false;
+   assert(file(p).includes('data-thcs-cd-golden-page="'+match[1].slice(0,2)+':'+match[2]+'"'),"Missing Golden Topic route marker "+p);
+   seen.add(p);return true;
+  });
+  assert.equal(seen.size,50,"Golden Topic Practice/END coverage");
+ }
+
 console.log("R3 native THCS presentation: "+r3LowerPages+" pages");
 console.log("PASS R3 first paint: "+r3Pages+" native THPT pages; "+r3Standalone+" standalone HTML pages unchanged; versioned JS/CSS "+r3Versions.join(" "));
 // End R3 first paint.
@@ -319,7 +333,8 @@ function projectLowerLibrary(chapters,legacy,anchors,digest,exists,topicRoutes){
   for(const p of x.figure_uris||[])asset(p);
   if(x.source_uri)destination(anchorBase+x.source_uri);
   if(x.deep_dive_uri)destination(anchorBase+x.deep_dive_uri);
-  const row=register({id:x.id,version:anchors.schema_version,versionScope:"catalog",digest:digest(lowerStable(x)),origin:"anchor25",role:"anchor",model:true,href:anchorBase+uri,title:x.title,groupKey:"entrance10",groupTitle:"Ôn thi vào lớp 10",difficulty:x.learning_layer,depth:x.content_depth,representative:x.representative,primaryTopic:anchorTopic});
+  check(Array.isArray(x.topic_ids)&&x.topic_ids.length>0&&new Set(x.topic_ids).size===x.topic_ids.length&&x.topic_ids.every(id=>/^CT\d{2}$/.test(id)&&topicGroups.has(id.slice(2))&&id!=="CT25"),"anchor related topics "+x.id);
+  const row=register({id:x.id,version:anchors.schema_version,versionScope:"catalog",digest:digest(lowerStable(x)),origin:"anchor25",role:"anchor",model:true,href:anchorBase+uri,title:x.title,groupKey:"entrance10",groupTitle:"Ôn thi vào lớp 10",difficulty:x.learning_layer,depth:x.content_depth,representative:x.representative,primaryTopic:anchorTopic,relatedTopics:x.topic_ids.map(id=>id.slice(2))});
   addTopic(anchorTopic,row);
  }
  groups.push(...topicGroups.values());
@@ -336,7 +351,7 @@ function projectLowerLibrary(chapters,legacy,anchors,digest,exists,topicRoutes){
  check(lowerStable(primaryCounts)===lowerStable({"02":19,"03":7,"04":12,"05":3,"06":2,"07":6,"08":9,"09":5,"10":6,"11":6,"12":6,"13":10,"14":10,"15":3,"16":7,"17":10,"18":5,"19":16,"20":21,"21":19,"23":14}),"C1 primary coverage");
  check(groups.filter(g=>g.kind.startsWith("SGK")).reduce((n,g)=>n+g.items.length,0)===234,"chapter placement coverage");
  check(groups.filter(g=>g.kind==="Chuyên đề").reduce((n,g)=>n+g.items.length,0)===294,"topic coverage");
- return {program:"THCS",groups};
+ return {program:"THCS",groups,a25Consolidated:(process.env.SLM_THCS_CD_GOLDEN_PILOT??"1")==="1"};
 }
 
 const writtenIndex=[];
@@ -527,8 +542,10 @@ for(const g of lowerLibraryProjection.groups.filter(g=>g.kind==="Chuyên đề"&
  assert.equal([...html.matchAll(rendererRx)].length,1,"Missing Written renderer "+route);
  html=html.replace(rendererRx,(_,prefix)=>prefix+'?v='+version(renderer)+'"');
  // No R3 shell takeover of existing CĐ practice engine or assessment.
- html=html.replace("</head>",()=>'<link rel="stylesheet" href="'+rel+'/'+style+'?v='+version(style)+'"></head>');
- html=html.replace("</body>",()=>'<script type="application/json" id="slm-r3-lower-topic-projection">'+JSON.stringify({topic:g.number,items}).replace(/</g,"\\u003c")+'</script><script defer src="'+rel+'/'+script+'?v='+version(script)+'"></script></body>');
+ const pilotShell=html.includes('data-slm-r3-shell="1"');
+ if(!pilotShell)html=html.replace("</head>",()=>'<link rel="stylesheet" href="'+rel+'/'+style+'?v='+version(style)+'"></head>');
+ const catalog=pilotShell?"":'<script defer src="'+rel+'/'+script+'?v='+version(script)+'"></script>';
+ html=html.replace("</body>",()=>'<script type="application/json" id="slm-r3-lower-topic-projection">'+JSON.stringify({topic:g.number,items}).replace(/</g,"\\u003c")+'</script>'+catalog+'</body>');
  fs.writeFileSync(p,html,"utf8");
 }
 console.log("PASS THCS library metadata: 39 chapters, 25 topics, 294 unique source records, 528 navigation placements, 44 models; source/version/digest/rubric/asset/route verified");

@@ -75,6 +75,7 @@ _NEXT_PILOT_PRACTICE = {
 
 
 def _interactive_only_next_pilot(src_path: str) -> str:
+    import os
     topic, manifest, title = _NEXT_PILOT_PRACTICE[src_path]
     # Match the approved first-paint layout on CT02/03/04/21 but do not
     # generate a second H2 above the player's native toolbar heading.
@@ -88,8 +89,11 @@ def _interactive_only_next_pilot(src_path: str) -> str:
         'Kết quả tự chấm không ghi đè điểm Tự kiểm tra.</p>'
         if topic == "CT23" else
         '<p class="practice-extra-route"><strong>Ôn thi theo đề:</strong> '
-        '<a href="../bai-toan-kinh-dien/">Bài toán kinh điển</a> · '
-        '<a href="../kho-bai-mo-neo/">Bài mỏ neo A25</a> · '
+        + ('<a href="../../../luyen-tap/bai-mau-tieu-bieu/?topic=CT25">Bài mẫu tiêu biểu</a> · '
+           if os.environ.get("SLM_THCS_CD_GOLDEN_PILOT", "1") == "1" else
+           '<a href="../bai-toan-kinh-dien/">Bài toán kinh điển</a> · '
+           '<a href="../kho-bai-mo-neo/">Bài mỏ neo A25</a> · ')
+        + 
         '<a href="../thu-vien-de-luyen/">Thư viện đề luyện</a> · '
         '<a href="../tu-danh-gia-ky-nang-thi/">Kỹ năng làm bài</a>.</p>'
         if topic == "CT25" else ""
@@ -301,8 +305,84 @@ def on_files(files, config):
             break
     return files
 
+def on_config(config):
+    import os
+    if os.environ.get("SLM_THCS_CD_GOLDEN_PILOT", "1") != "1" or not config.nav:
+        return config
+    # Keep legacy pages in the build; remove only their duplicate discovery entries.
+    retired = {"kien-thuc/25-tong-hop-on-thi-10/kho-bai-mo-neo.md", "kien-thuc/25-tong-hop-on-thi-10/bai-toan-kinh-dien.md"}
+    removed = set()
+    def prune(entries):
+        result = []
+        for entry in entries:
+            if isinstance(entry, dict):
+                kept = {}
+                for label, target in entry.items():
+                    if isinstance(target, str) and target in retired:
+                        removed.add(target)
+                    else:
+                        kept[label] = prune(target) if isinstance(target, list) else target
+                if kept:
+                    result.append(kept)
+            else:
+                result.append(entry)
+        return result
+    config.nav = prune(config.nav)
+    if removed and removed != retired:
+        raise RuntimeError("THCS A25 navigation boundary")
+    return config
+
+
+_PAPER_FINAL_BEGIN = "<!-- SLM_PAPER_FINAL_BEGIN -->"
+_PAPER_FINAL_END = "<!-- SLM_PAPER_FINAL_END -->"
+_PAPER_FINAL_ROUTES = {
+    "kien-thuc/01-ban-do-chuong-trinh/tu-kiem-tra.md": "# Đáp án / hướng dẫn chấm",
+    "kien-thuc/22-dai-luong-dac-trung/tu-kiem-tra.md": "# Đáp án và hướng dẫn chấm",
+    "kien-thuc/24-bai-toan-thuc-te/tu-kiem-tra.md": "# Đáp án và hướng dẫn chấm",
+    "kien-thuc/25-tong-hop-on-thi-10/tu-kiem-tra.md": "## Sau khi tự làm xong – đối chiếu và tự chấm",
+    "kien-thuc/02-so-va-phep-tinh/tu-kiem-tra-tu-luan.md": "# Đáp án và hướng dẫn chấm",
+    "kien-thuc/03-ti-le-ti-le-thuc/tu-kiem-tra-tu-luan.md": "# Đáp án và hướng dẫn chấm",
+    "kien-thuc/21-thong-ke/tu-kiem-tra-tu-luan.md": "# Đáp án và hướng dẫn chấm",
+    "kien-thuc/23-xac-suat/tu-kiem-tra-tu-luan.md": "# Đáp án và hướng dẫn chấm",
+}
+
+
+def _paper_final_projection(markdown, src_path):
+    boundary = "\n" + _PAPER_FINAL_ROUTES[src_path] + "\n"
+    if markdown.count(boundary) != 1 or _PAPER_FINAL_BEGIN in markdown or _PAPER_FINAL_END in markdown:
+        raise RuntimeError("THCS CĐ paper Final Submit source boundary: " + src_path)
+    questions, after = markdown.split(boundary, 1)
+    if src_path.startswith("kien-thuc/01-"):
+        questions = questions.replace("# Đề tự kiểm tra", "Đây là bài tự đánh giá cách học, không đo năng lực Toán.\n\n# Đề tự kiểm tra", 1)
+    return (questions.rstrip() + "\n\n" + _PAPER_FINAL_BEGIN + "\n\n" +
+            boundary.lstrip("\n") + after.rstrip() + "\n\n" + _PAPER_FINAL_END + "\n")
+
+
+def _paper_final_html(output, src):
+    if output.count(_PAPER_FINAL_BEGIN) != 1 or output.count(_PAPER_FINAL_END) != 1:
+        raise RuntimeError("THCS CĐ paper Final Submit HTML boundary: " + src)
+    start = output.index(_PAPER_FINAL_BEGIN)
+    end = output.index(_PAPER_FINAL_END)
+    if start >= end or "<article" not in output[:start] or "</article>" not in output[end:]:
+        raise RuntimeError("THCS CĐ paper Final Submit article boundary: " + src)
+    shell = ('<section data-slm-paper-final="1">'
+             '<p>Tự chấm trên giấy; không ghi điểm tự động.</p>'
+             '<button type="button" class="g10sc-button g10sc-final" data-slm-paper-final-submit>'
+             'Xác nhận đã làm xong – Đối chiếu</button>'
+             '<template data-slm-paper-final-content>')
+    return output.replace(_PAPER_FINAL_BEGIN, shell, 1).replace(
+        _PAPER_FINAL_END, '</template><div data-slm-paper-final-result aria-live="polite"></div></section>', 1)
+
+
 def on_page_markdown(markdown, page, config, files):
+    import os
     src_path = getattr(getattr(page, "file", None), "src_path", "") or ""
+    if (os.environ.get("SLM_THCS_CD_GOLDEN_PILOT", "1") == "1"
+            and src_path.endswith("/tu-kiem-tra-tu-luan.md") and src_path in _PAPER_FINAL_ROUTES):
+        return _paper_final_projection(markdown, src_path)
+    if os.environ.get("SLM_THCS_CD_GOLDEN_PILOT", "1") == "1" and src_path == "kien-thuc/25-tong-hop-on-thi-10/kho-bai-mo-neo.md":
+        # Keep original fallback and links for non-JS clients; the existing catalog adapter forwards discovery.
+        return '<div hidden data-slm-a25-legacy="1"></div>\n\n' + markdown
     if src_path=="luyen-tap/tu-luan.md":
         # Link the existing READY Written consumers; no second exercise bank.
         from html import escape
@@ -363,10 +443,237 @@ def on_page_markdown(markdown, page, config, files):
             placements = [p for p in first_tries if p["collection"] == f"TOPIC:{topic}:KNOWLEDGE_FIRST_TRY"]
             return module.bind_topic_first_try_labels(view, topic, placements)
         return view
+    # Isolated CĐ10/CĐ19 Golden pilot: canonical index, not retired preview.
+    # Explicit preview flag is separate from the SGK public-bank switch.
+    import os
+    pilot_topics = {
+        "kien-thuc/10-ham-so-do-thi/index.md": ("10", "09-he-phuong-trinh", "11-can-thuc"),
+        "kien-thuc/19-duong-tron/index.md": ("19", "18-he-thuc-luong", "20-hinh-hoc-tong-hop"),
+    }
+    expanded_knowledge = {
+        "kien-thuc/01-ban-do-chuong-trinh/index.md": ("01", "", "02-so-va-phep-tinh"),
+        "kien-thuc/02-so-va-phep-tinh/index.md": ("02", "01-ban-do-chuong-trinh", "03-ti-le-ti-le-thuc"),
+        "kien-thuc/03-ti-le-ti-le-thuc/index.md": ("03", "02-so-va-phep-tinh", "04-bieu-thuc-dai-so"),
+        "kien-thuc/04-bieu-thuc-dai-so/index.md": ("04", "03-ti-le-ti-le-thuc", "05-7-hang-dang-thuc"),
+        "kien-thuc/05-7-hang-dang-thuc/index.md": ("05", "04-bieu-thuc-dai-so", "06-phan-tich-da-thuc"),
+        "kien-thuc/06-phan-tich-da-thuc/index.md": ("06", "05-7-hang-dang-thuc", "07-phan-thuc-dai-so"),
+        "kien-thuc/07-phan-thuc-dai-so/index.md": ("07", "06-phan-tich-da-thuc", "08-phuong-trinh-bat-phuong-trinh"),
+        "kien-thuc/08-phuong-trinh-bat-phuong-trinh/index.md": ("08", "07-phan-thuc-dai-so", "09-he-phuong-trinh"),
+        "kien-thuc/09-he-phuong-trinh/index.md": ("09", "08-phuong-trinh-bat-phuong-trinh", "10-ham-so-do-thi"),
+        "kien-thuc/11-can-thuc/index.md": ("11", "10-ham-so-do-thi", "12-phuong-trinh-bac-hai-viete"),
+        "kien-thuc/12-phuong-trinh-bac-hai-viete/index.md": ("12", "11-can-thuc", "13-goc-va-duong-thang"),
+        "kien-thuc/13-goc-va-duong-thang/index.md": ("13", "12-phuong-trinh-bac-hai-viete", "14-tam-giac"),
+        "kien-thuc/14-tam-giac/index.md": ("14", "13-goc-va-duong-thang", "15-duong-dong-quy"),
+        "kien-thuc/15-duong-dong-quy/index.md": ("15", "14-tam-giac", "16-tu-giac"),
+        "kien-thuc/16-tu-giac/index.md": ("16", "15-duong-dong-quy", "17-thales-dong-dang"),
+        "kien-thuc/17-thales-dong-dang/index.md": ("17", "16-tu-giac", "18-he-thuc-luong"),
+        "kien-thuc/18-he-thuc-luong/index.md": ("18", "17-thales-dong-dang", "19-duong-tron"),
+        "kien-thuc/20-hinh-hoc-tong-hop/index.md": ("20", "19-duong-tron", "21-thong-ke"),
+        "kien-thuc/21-thong-ke/index.md": ("21", "20-hinh-hoc-tong-hop", "22-dai-luong-dac-trung"),
+        "kien-thuc/22-dai-luong-dac-trung/index.md": ("22", "21-thong-ke", "23-xac-suat"),
+        "kien-thuc/23-xac-suat/index.md": ("23", "22-dai-luong-dac-trung", "24-bai-toan-thuc-te"),
+        "kien-thuc/24-bai-toan-thuc-te/index.md": ("24", "23-xac-suat", "25-tong-hop-on-thi-10"),
+        "kien-thuc/25-tong-hop-on-thi-10/index.md": ("25", "24-bai-toan-thuc-te", ""),
+    }
+    # Same approved four-button navigation for all three learner pages.
+    # Retain the original Practice/Readiness body, engine marker and legacy IDs.
+    route = re.fullmatch(r"(kien-thuc/[^/]+)/(bai-tap|tu-kiem-tra)\.md", src_path)
+    if os.environ.get("SLM_THCS_CD_GOLDEN_PILOT", "1") == "1" and route:
+        profile = pilot_topics.get(route[1] + "/index.md")
+        if profile:
+            topic, previous, following = profile
+            part = route[2]
+            if part == "bai-tap":
+                markdown = _interactive_only_next_pilot(src_path)
+                # The four Golden links and live player already explain
+                # the actions; keep the jump to ordinary Written.
+                markdown, banner_count = re.subn(
+                    r'(?s)<section class="practice-ui-v2-banner"[^>]*>.*?</section>',
+                    '',
+                    markdown,
+                )
+                if banner_count != 1:
+                    raise RuntimeError("THCS CĐ Golden practice banner boundary")
+                # Use the reviewed workspace's Core skill map at runtime.
+                marker = '<div data-practice-bank-v2='
+                if markdown.count(marker) != 1:
+                    raise RuntimeError("THCS CĐ Golden practice engine boundary")
+                markdown = markdown.replace(marker, f'<div data-thcs-cd-core-workspace="topic{topic}-learning-workspace.json" data-practice-bank-v2=', 1)
+            else:
+                title = _NEXT_PILOT_PRACTICE[route[1] + "/bai-tap.md"][2]
+                markdown, heading_count = re.subn(
+                    r"(?m)^# Core Readiness Check[^\n]*$",
+                    f"# Tự kiểm tra – Chuyên đề {topic}: {title}",
+                    markdown,
+                )
+                if heading_count != 1:
+                    raise RuntimeError("THCS CĐ Golden self-check title boundary")
+                # One instruction and one actual assessment; retain the
+                # original engine source and discard duplicated legacy chrome.
+                assessment = re.search(r'<div data-readiness-check-v1="[^"]+"></div>', markdown)
+                if not assessment:
+                    raise RuntimeError("THCS CĐ Golden self-check engine boundary")
+                scope = "Phạm vi: KNTT Core của chuyên đề; không gồm phần mở rộng. Kết quả dùng để định hướng ôn tập, không khóa việc học tiếp."
+                if topic == "19":
+                    scope += " Hình vẽ không tạo thêm giả thiết."
+                markdown = markdown.split("\n", 1)[0] + "\n\n" + scope + "\n\nChỉ hiển thị kết quả sau khi nộp bài.\n\n" + assessment[0] + "\n"
+            links = ('<a href="../">Kiến thức</a>' +
+                     ('<a href="../tu-kiem-tra/">Tự kiểm tra</a>' if part == "bai-tap"
+                      else '<a href="../bai-tap/">Luyện tập</a>'))
+            nav = (
+                f'<div class="topic01-release-nav" data-thcs-cd-golden-page="{topic}:{part}">'
+                '<nav class="thpt-sgk-lesson-nav" aria-label="Điều hướng chuyên đề">'
+                f'<a href="../../{previous}/">← Chuyên đề trước</a>'
+                f'<a href="../../{following}/">Chuyên đề sau →</a>'
+                + links + '</nav></div>'
+            )
+            view, count = re.subn(r"(?m)^# [^\n]+$", lambda m: m[0] + "\n\n" + nav, markdown)
+            if count != 1:
+                raise RuntimeError("THCS CĐ Golden page title boundary: " + src_path)
+            return view
+        profile = expanded_knowledge.get(route[1] + "/index.md")
+        if profile:
+            topic, previous, following = profile
+            part = route[2]
+            if part == "bai-tap":
+                if topic == "01":
+                    markdown = _roadmap_topic_intro().replace(
+                        "Core → Luyện tập tương tác → Tự kiểm tra",
+                        "Kiến thức → Luyện tập → Tự kiểm tra")
+                else:
+                    markdown = (_interactive_only_pilot(markdown, src_path)
+                                if src_path in _PILOT_PRACTICE else _interactive_only_next_pilot(src_path))
+                    markdown, banner_count = re.subn(
+                        r'(?s)<section class="practice-ui-v2-banner"[^>]*>.*?</section>', '', markdown)
+                    if banner_count != 1 or markdown.count('<div data-practice-bank-v2=') != 1:
+                        raise RuntimeError("THCS CĐ Golden practice boundary: " + src_path)
+                    # Keep the existing bank/anchor and the special paper/Bridge
+                    # links. The shared engine hub is enabled only after the
+                    # reviewed level/group placements are ready.
+                    if topic == "22":
+                        markdown = markdown.replace(
+                            '<div data-practice-bank-v2=',
+                            'Đây là phần cầu nối tự chọn chuẩn bị Toán 10, không tính vào Core Readiness THCS.\n\n<div data-practice-bank-v2=', 1)
+            elif src_path in _PAPER_FINAL_ROUTES:
+                # Preserve the original paper source; project only the answer
+                # boundary. No synthetic grading or Readiness attempt.
+                markdown = _paper_final_projection(markdown, src_path)
+            elif topic == "02" and all(key in _thcs_active_profiles() for key in ((7, "i"), (7, "ii"))):
+                # Reuse released SGK self-checks, not new Readiness records or
+                # copies of their items. Their scope matches the remaining CĐ02
+                # knowledge; each submission keeps its original data contract.
+                markdown += ('\n\n<section data-slm-cd02-grade7="1">\n'
+                             '<h2>Phần lớp 7 – Số hữu tỉ và số thực</h2>\n'
+                             '<p>Làm sau khi học phần tương ứng. Mỗi bài tự kiểm tra có kết quả riêng, '
+                             'không cộng vào Readiness lớp 6.</p>\n'
+                             '<p><a class="md-button" href="../../../hoc-theo-lop/lop-7/chuong-i/tu-kiem-tra-chuong/">Số hữu tỉ</a> '
+                             '<a class="md-button" href="../../../hoc-theo-lop/lop-7/chuong-ii/tu-kiem-tra-chuong/">Số thực</a></p>\n'
+                             '</section>\n')
+            # Retain source scope on existing public Readiness assessments.
+            links = (f'<a href="../../{previous}/">← Chuyên đề trước</a>' if previous else '')
+            links += (f'<a href="../../{following}/">Chuyên đề sau →</a>' if following else '')
+            links += '<a href="../">Kiến thức</a>'
+            links += ('<a href="../tu-kiem-tra/">Tự kiểm tra</a>' if part == "bai-tap"
+                      else '<a href="../bai-tap/">Luyện tập</a>')
+            nav = (f'<div class="topic01-release-nav" data-thcs-cd-golden-page="{topic}:{part}">'
+                   '<nav class="thpt-sgk-lesson-nav" aria-label="Điều hướng chuyên đề">'
+                   + links + '</nav></div>')
+            view, count = re.subn(r"(?m)^# [^\n]+$", lambda m: m[0] + "\n\n" + nav,
+                                  markdown, count=1)
+            if count != 1:
+                raise RuntimeError("THCS CĐ Golden page title boundary: " + src_path)
+            return view
     if src_path == "kien-thuc/01-ban-do-chuong-trinh/bai-tap.md":
         return _roadmap_topic_intro()
     if src_path in _PILOT_PRACTICE:
         return _interactive_only_pilot(markdown, src_path)
+    def project_knowledge_without_draft_reference(markdown):
+        # Owner 11/12: retain both reference sections verbatim in the
+        # canonical draft, but do not publish them in the Golden learner view.
+        marker = "\n## Các dạng bài cần nắm vững { #5-cac-dang-bai-can-nam-vung }"
+        exam = "\n## 6. Dạng bài thi vào lớp 10 { #6-dang-bai-thi-vao-lop-10 }"
+        if src_path == "kien-thuc/22-dai-luong-dac-trung/index.md":
+            exam = "\n## 6. Bài tập chuyển tiếp lên Toán 10 { #6-bai-tap-chuyen-tiep-len-toan-10 }"
+        if markdown.count(marker) != 1 or markdown.count(exam) != 1:
+            raise RuntimeError("THCS CĐ draft reference boundary: " + src_path)
+        view, reference = markdown.split(marker, 1)
+        reference = marker + reference
+        if reference.count(exam) != 1:
+            raise RuntimeError("THCS CĐ draft reference order: " + src_path)
+        # All historical explicit heading IDs remain valid page destinations.
+        # Do not retain the removed headings, tables, guidance or action links
+        # in HTML, including hidden DOM accessible to Tutor or navigation.
+        ids = re.findall(r'(?m)^#{1,6} [^\n]*\{\s*#([a-z0-9_-]+)\s*\}[ \t]*$', reference)
+        headings = re.findall(r'(?m)^#{1,6} [^\n]*$', reference)
+        raw_ids = re.findall(r"""(?i)\bid\s*=\s*["']([^"']+)["']""", reference)
+        if len(ids) != len(headings) or raw_ids or len(set(ids)) != len(ids):
+            raise RuntimeError("THCS CĐ draft reference IDs: " + src_path)
+        if any(re.search(r'\{\s*#' + re.escape(i) + r'\s*\}|id=["\']' + re.escape(i) + r'["\']', view)
+               for i in ids):
+            raise RuntimeError("THCS CĐ duplicate reference alias: " + src_path)
+        aliases = "\n".join(f'<span id="{i}"></span>' for i in ids)
+        return view.rstrip() + "\n\n" + aliases + "\n"
+
+    if os.environ.get("SLM_THCS_CD_GOLDEN_PILOT", "1") == "1" and src_path in expanded_knowledge:
+        topic, previous, following = expanded_knowledge[src_path]
+        markdown = project_knowledge_without_draft_reference(markdown)
+        start, finish = "\n## 1. ", "\n**Ôn lại:**"
+        if markdown.count(start) != 1 or markdown.count(finish) != 1:
+            raise RuntimeError("THCS CĐ Golden canonical boundary: " + src_path)
+        links = (f'<a href="../{previous}/">← Chuyên đề trước</a>' if previous else '')
+        links += (f'<a href="../{following}/">Chuyên đề sau →</a>' if following else '')
+        links += '<a href="bai-tap/">Luyện tập</a><a href="tu-kiem-tra/">Tự kiểm tra</a>'
+        nav = ('<div class="topic01-release-nav"><nav class="thpt-sgk-lesson-nav" aria-label="Điều hướng chuyên đề">'
+               + links + '</nav></div>')
+        begin = f'\n\n{nav}\n\n<div data-thcs-cd-golden-start="{topic}" hidden></div>\n'
+        end = f'\n\n<div data-thcs-cd-golden-end="{topic}" hidden></div>\n'
+        view = markdown.replace(start, begin + start, 1).replace(finish, end + finish, 1)
+        # Same Markdown block-boundary treatment as the approved pilot.
+        view, _ = re.subn(
+            r"(?m)(^>[^\n]*\n)\n(?=>)",
+            r'\1\n<div hidden data-thcs-cd-quote-boundary="1"></div>\n\n',
+            view,
+        )
+        return view
+    if os.environ.get("SLM_THCS_CD_GOLDEN_PILOT", "1") == "1" and src_path in pilot_topics:
+        topic, previous, following = pilot_topics[src_path]
+        markdown = project_knowledge_without_draft_reference(markdown)
+        start = "\n## 1. "
+        finish = "\n**Ôn lại:**"
+        if markdown.count(start) != 1 or markdown.count(finish) != 1:
+            raise RuntimeError("THCS CĐ Golden canonical boundary: " + src_path)
+        nav = (
+            '<div class="topic01-release-nav"><nav class="thpt-sgk-lesson-nav" aria-label="Điều hướng chuyên đề">'
+            f'<a href="../{previous}/">← Chuyên đề trước</a>'
+            f'<a href="../{following}/">Chuyên đề sau →</a>'
+            '<a href="bai-tap/">Luyện tập</a>'
+            '<a href="tu-kiem-tra/">Tự kiểm tra</a></nav></div>'
+        )
+        # Leave the readable original DOM as fallback; never clone bank content.
+        begin = f'\n\n{nav}\n\n<div data-thcs-cd-golden-start="{topic}" hidden></div>\n'
+        end = f'\n\n<div data-thcs-cd-golden-end="{topic}" hidden></div>\n'
+        view = markdown.replace(start, begin + start, 1).replace(finish, end + finish, 1)
+        # Markdown merges adjacent quote paragraphs across an empty line.
+        # Preserve each source block as a separate semantic card before rendering.
+        # A hidden raw HTML block is a real Markdown block boundary.
+        view, quote_boundaries = re.subn(
+            r"(?m)(^>[^\n]*\n)\n(?=>)",
+            r'\1\n<div hidden data-thcs-cd-quote-boundary="1"></div>\n\n',
+            view,
+        )
+        if quote_boundaries != {"10": 2, "19": 1}[topic]:
+            raise RuntimeError("THCS CĐ Golden quote boundary: " + src_path)
+        # The four Golden navigation links already cover this historical footer.
+        footer = (
+            r"(?m)^\[Luyện tập\]\(bai-tap\.md\) · "
+            r"\[Tự kiểm tra mức độ sẵn sàng\]\(tu-kiem-tra\.md\) · "
+            r"\[Chuyên đề trước\]\(\.\./" + re.escape(previous) + r"/index\.md\) · "
+            r"\[Chuyên đề sau\]\(\.\./" + re.escape(following) + r"/index\.md\)\.[ \t]*$"
+        )
+        view, count = re.subn(footer, "", view)
+        if count != 1:
+            raise RuntimeError("THCS CĐ Golden navigation boundary: " + src_path)
+        return view
     if src_path in _NEXT_PILOT_PRACTICE:
         return _interactive_only_next_pilot(src_path)
     if re.fullmatch(r"kien-thuc/\d\d-[^/]+/index\.md", src_path):
@@ -789,6 +1096,9 @@ def on_post_page(output, page, config, **kwargs):
     """Generated public exercise projection, not an editable learner source."""
     import json
     src = page.file.src_uri
+    import os
+    if os.environ.get("SLM_THCS_CD_GOLDEN_PILOT", "1") == "1" and src in _PAPER_FINAL_ROUTES:
+        return _paper_final_html(output, src)
     if src in ("tien-do-hoc-tap/index.md","ban-do-ky-nang/index.md") and _thcs_active_profiles():
         payload=json.dumps(_thcs_progress_index(),ensure_ascii=False,sort_keys=True,separators=(",",":"))
         payload=payload.replace("<","\\u003c").replace(">","\\u003e").replace("&","\\u0026")

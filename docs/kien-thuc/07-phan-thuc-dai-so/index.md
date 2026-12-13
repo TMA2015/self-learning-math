@@ -1,241 +1,207 @@
-# Chuyên đề 07 – Phân thức đại số
+# Chuyên đề 07 – Phân thức đại số { #chuyen-e-07-phan-thuc-ai-so }
 
+<span id="1-ban-o-kien-thuc"></span>
+<span id="2-muc-tieu-can-at"></span>
+<span id="3-kien-thuc-cot-loi"></span>
+<span id="7-loi-sai-thuong-gap"></span>
 
-> **Trạng thái:** Đã kiểm định nội dung học thuật; cấu trúc Roadmap chuẩn 11 mục.
+Từ phân số, ta mở rộng sang phép chia hai đa thức. Phân thức cho phép viết các mối quan hệ như vận tốc bằng quãng đường chia thời gian. Mẫu chứa biến có thể bằng 0 tại một số giá trị, vì vậy điều kiện xác định phải đi cùng mọi phép tính.
+
+## 1. Phân thức và điều kiện xác định
+
+### 1.1. Tử thức, mẫu thức và giá trị
+
+<span id="31-phan-thuc-ai-so-la-gi"></span>
+<span id="32-ieu-kien-xac-inh"></span>
+<span id="loi-1-quen-ieu-kien-xac-inh"></span>
+
+> **ĐỊNH NGHĨA — Phân thức đại số**
 >
-> **Lớp trọng tâm:** 8
-> **Mạch kiến thức:** Đại số
-> **Mức ưu tiên:** ⭐⭐⭐⭐⭐
+> Phân thức đại số có dạng \(\frac AB\), với \(A,B\) là đa thức và \(B\) khác đa thức 0. \(A\) là tử thức, \(B\) là mẫu thức.
 
-> **Vai trò trong Roadmap:** cầu nối trực tiếp từ phân tích đa thức thành nhân tử sang phương trình chứa ẩn ở mẫu và các phép biến đổi đại số phức tạp.
+Mỗi đa thức cũng là phân thức có mẫu 1; chẳng hạn \(2x+1=\frac{2x+1}{1}\). Số 0 và 1 đều là phân thức. Với đa thức B khác đa thức 0, \(0/B=0\), \(B/B=1\) (khi xét giá trị, B phải khác 0). Mẫu được xét sau khi thu gọn: \(\frac{x+1}{2x-2x}\) không phải phân thức vì mẫu là đa thức 0. Hai mẫu \(6x-12\) và \(6(x-2)\) là cùng một đa thức. Biểu thức \(\frac{2-x}{1+1/x}\) không có dạng phân thức như đang viết; với \(x\ne0,-1\), biến đổi được \(\frac{x(2-x)}{x+1}\).
+
+> **QUY TẮC — Điều kiện xác định**
 >
+> Khi tính giá trị, chỉ nhận những giá trị biến làm mẫu khác 0. Tìm điều kiện trước khi biến đổi hoặc thay số.
 
----
+Với \(P=\frac{x+2}{x^2-9}\), mẫu là \((x-3)(x+3)\), nên \(x\ne3,\ x\ne-3\). Tại \(x=0\), \(P=-\frac29\). Tại \(x=3\), phân thức không xác định. Với \(\frac{x+y}{xy}\), cần \(x\ne0,\ y\ne0\). Mẫu \(x^2+1\) luôn khác 0 với mọi \(x\) thực.
 
-## 🧭 1. Bản đồ kiến thức
+<div data-thcs-cd-application="RAT07MICRO_002">Vận dụng chưa tải.</div>
 
-### Infographic 1 – Tổng quan chuyên đề
+### 1.2. Hai phân thức bằng nhau
 
-![Infographic tổng quan Chuyên đề 07](../../assets/infographics/07/07-01-tong-quan.svg)
+<span id="33-hai-phan-thuc-bang-nhau"></span>
 
-```text
-PHÂN THỨC ĐẠI SỐ
-│
-├── 1. Khái niệm và điều kiện xác định
-│   ├── Tử thức – mẫu thức
-│   ├── Mẫu khác 0
-│   └── Hai phân thức bằng nhau
-│
-├── 2. Tính chất cơ bản
-│   ├── Nhân cả tử và mẫu với cùng một đa thức khác 0
-│   ├── Chia cả tử và mẫu cho nhân tử chung
-│   └── Đổi dấu
-│
-├── 3. Rút gọn phân thức
-│   ├── Phân tích tử, mẫu thành nhân tử
-│   ├── Tìm nhân tử chung
-│   └── Rút gọn nhưng không làm mất điều kiện xác định
-│
-├── 4. Quy đồng mẫu thức
-│   ├── Phân tích mẫu
-│   ├── Chọn mẫu thức chung
-│   └── Tìm nhân tử phụ
-│
-├── 5. Phép tính
-│   ├── Cộng – trừ
-│   ├── Nhân
-│   ├── Chia
-│   └── Biểu thức nhiều phép tính
-│
-└── 6. Ứng dụng
-    ├── Tính giá trị biểu thức
-    ├── Chứng minh đẳng thức
-    ├── Tìm giá trị nguyên
-    └── Chuẩn bị phương trình chứa ẩn ở mẫu
-```
+> **TÍNH CHẤT — Đẳng thức phân thức**
+>
+> Với \(B,D\) khác đa thức 0, \(\frac AB=\frac CD\) khi và chỉ khi \(AD=BC\) là đẳng thức đa thức.
 
----
+Ví dụ \(\frac{x+1}{x-2}=\frac{2x+2}{2x-4}\) vì \((x+1)(2x-4)=(2x+2)(x-2)\). Khi xét giá trị, đẳng thức đúng trên miền chung \(x\ne2\). Hai phân thức bằng nhau không có nghĩa là hai biểu thức nhất thiết có cùng miền xác định.
 
-## 🎯 2. Mục tiêu cần đạt
+**Ví dụ – Tìm hệ số.** Tìm a sao cho \(\frac{a x(x-2)}{4-x^2}=\frac{3x}{x+2}\) là đẳng thức phân thức. Phân tích \(4-x^2=-(x-2)(x+2)\); vế trái rút gọn thành \(-ax/(x+2)\). So tử hoặc dùng tích chéo, được \(-a=3\), vậy a=-3. Khi xét giá trị, giữ x khác 2 và -2; không chọn một giá trị x=0 để kết luận a tùy ý. Đẳng thức phải đúng với mọi giá trị chung, không chỉ tại một điểm.
 
-Sau khi hoàn thành chuyên đề, học sinh cần có thể:
+<div data-thcs-cd-application="RAT07MICRO_016">Vận dụng chưa tải.</div>
 
-- [ ] Nhận biết đúng phân thức đại số và xác định tử thức, mẫu thức.
-- [ ] Tìm điều kiện xác định trước khi thực hiện các phép biến đổi.
-- [ ] Hiểu và sử dụng đúng tính chất cơ bản của phân thức.
-- [ ] Rút gọn phân thức bằng cách phân tích đa thức thành nhân tử.
-- [ ] Quy đồng mẫu thức của hai hoặc nhiều phân thức.
-- [ ] Thực hiện đúng cộng, trừ, nhân, chia phân thức.
-- [ ] Biến đổi biểu thức hữu tỉ nhiều bước theo thứ tự hợp lý.
-- [ ] Tính giá trị biểu thức sau khi rút gọn và kiểm tra điều kiện.
-- [ ] Nhận diện các lỗi sai do rút gọn sai, đổi dấu sai hoặc quên điều kiện xác định.
-- [ ] Chuẩn bị tốt cho Chuyên đề 08 – Phương trình và bất phương trình.
+## 2. Tính chất, rút gọn và quy đồng
 
----
+### 2.1. Tính chất cơ bản và đổi dấu
 
-## 📖 3. Kiến thức cốt lõi
+<span id="34-tinh-chat-co-ban-cua-phan-thuc"></span>
+<span id="35-quy-tac-oi-dau"></span>
+<span id="loi-4-quen-oi-dau"></span>
 
-### Infographic 2 – Điều kiện xác định và rút gọn
+> **TÍNH CHẤT — Nhân hoặc chia cả tử và mẫu**
+>
+> \(\frac AB=\frac{AM}{BM}\) với \(M\) khác đa thức 0. Nếu \(N\) là nhân tử chung khác đa thức 0 của tử và mẫu, \(\frac{AN}{BN}=\frac AB\).
 
-![Infographic điều kiện xác định và rút gọn phân thức](../../assets/infographics/07/07-02-dieu-kien-rut-gon.svg)
+Khi xét giá trị, mọi mẫu đang sử dụng phải khác 0. Nhân thêm \(M\) có thể làm xuất hiện giá trị bị loại mới; rút gọn không được lấy lại giá trị bị loại từ biểu thức ban đầu.
 
-### Infographic 3 – Quy đồng và các phép tính
+Đổi dấu cả tử và mẫu không đổi phân thức: \(\frac AB=\frac{-A}{-B}\). Chỉ đổi một dấu thì đổi dấu phân thức: \(\frac A{-B}=-\frac AB\). Chẳng hạn \(\frac1{2-x}=-\frac1{x-2}\), với \(x\ne2\).
 
-![Infographic quy đồng và các phép tính phân thức](../../assets/infographics/07/07-03-quy-dong-phep-tinh.svg)
+<div data-thcs-cd-application="RAT07MICRO_006">Vận dụng chưa tải.</div>
 
-### 3.1. Phân thức đại số là gì?
+### 2.2. Rút gọn và tính giá trị
 
-Phân thức đại số có dạng:
+<span id="loi-2-rut-gon-cac-hang-tu-thay-vi-nhan-tu"></span>
+<span id="loi-3-rut-gon-qua-dau-cong-hoac-tru"></span>
+<span id="loi-8-thay-so-truoc-khi-rut-gon"></span>
 
-`A/B`
+> **QUY TẮC — Rút gọn phân thức**
+>
+> Ghi điều kiện xác định, phân tích tử và mẫu thành nhân tử, chia cả tử và mẫu cho nhân tử chung, giữ điều kiện ban đầu.
 
-trong đó `A`, `B` là các đa thức và `B` là **đa thức khác đa thức 0**.
-
-- `A` gọi là **tử thức**.
-- `B` gọi là **mẫu thức**.
-
-Khi thay biến bằng một giá trị cụ thể, còn phải bảo đảm **giá trị của mẫu thức khác 0**.
+![Điều kiện xác định, rút gọn và đổi dấu](../../assets/infographics/07/07-02-dieu-kien-rut-gon.svg)
 
 Ví dụ:
+\[
+P=\frac{x^2-9}{x^2-3x}
+=\frac{(x-3)(x+3)}{x(x-3)}
+=\frac{x+3}{x},\quad x\ne0,\ x\ne3.
+\]
+Tại \(x=6\), \(P=\frac32\); không được tính tại 3 dù biểu thức rút gọn có nghĩa tại 3. Chỉ khử nhân tử chung của toàn bộ tử và mẫu. \(\frac{x^2+x}{x}=x+1\) với \(x\ne0\) nhờ đặt \(x\) chung; không thể khử \(x\) với riêng hạng tử \(x\) trong \(\frac{x+2}{x}\).
 
-- `(x + 1)/(x - 2)`
-- `(2x² - 3x + 1)/(x² - 9)`
-- `5/(x + 4)`
+<div data-thcs-cd-application="RAT07MICRO_018">Vận dụng chưa tải.</div>
 
-Một đa thức cũng có thể xem là một phân thức có mẫu bằng `1`.
+### 2.3. Quy đồng mẫu thức
 
----
+<span id="loi-5-quy-ong-sai-mau-thuc-chung"></span>
 
-### 3.2. Điều kiện xác định
+> **QUY TẮC — Quy đồng**
+>
+> Phân tích các mẫu thành nhân tử, chọn mẫu chung chia hết cho từng mẫu; lấy mẫu chung chia cho từng mẫu để tìm nhân tử phụ. Nhân cả tử và mẫu với nhân tử phụ tương ứng.
 
-Với một giá trị cụ thể của biến, phân thức xác định khi giá trị của mẫu thức khác `0`.
+Với hệ số nguyên, thường chọn BCNN các trị tuyệt đối hệ số và số mũ lớn nhất của mỗi nhân tử. Chẳng hạn \(6x^2,4x^3\) có thể chọn mẫu chung \(12x^3\).
 
-Ví dụ:
+Quy đồng \(\frac1{x(x-1)}\) và \(\frac1{x(x+1)}\) trên miền \(x\ne0,1,-1\). Mẫu chung \(x(x-1)(x+1)\), nhân tử phụ lần lượt \(x+1,x-1\). Hai phân thức mới có tử lần lượt \(x+1,x-1\). Không cần lấy tích nguyên xi của mọi mẫu.
 
-`A = (x + 1)/(x - 3)`
+**Ví dụ – Quy đồng ba mẫu có đổi dấu và lũy thừa.** Quy đồng \(\frac{2}{3x(x-1)^2},\ \frac{1}{2x^2(x-1)},\ \frac{5}{1-x}\) với \(x\ne0,1\). Đổi phân thức cuối thành \(-5/(x-1)\). Chọn mẫu chung \(6x^2(x-1)^2\). Nhân tử phụ lần lượt \(2x,\ 3(x-1),\ 6x^2(x-1)\); ba tử mới là \(4x,\ 3(x-1),\ -30x^2(x-1)\). Nếu đề cho phân thức có nhân tử chung ở tử và mẫu, có thể rút gọn trước để mẫu chung gọn hơn, nhưng giữ điều kiện xác định ban đầu.
 
-Điều kiện xác định:
+<div data-thcs-cd-application="RAT07MICRO_009">Vận dụng chưa tải.</div>
 
-`x - 3 ≠ 0 ⇒ x ≠ 3`
+## 3. Cộng và trừ phân thức
 
-Với:
+### 3.1. Cùng mẫu
 
-`B = (x + 2)/(x² - 9)`
+> **QUY TẮC — Cộng, trừ cùng mẫu**
+>
+> \(\frac AM\pm\frac BM=\frac{A\pm B}{M}\), với \(M\) khác đa thức 0; khi thay số, \(M\ne0\).
 
-Ta có:
+Ví dụ \(\frac{3x+2}{x+1}-\frac{x-1}{x+1}=\frac{3x+2-(x-1)}{x+1}=\frac{2x+3}{x+1}\) với \(x\ne-1\). Đặt cả tử bị trừ trong ngoặc để không quên đổi dấu.
 
-`x² - 9 = (x - 3)(x + 3)`
+<div data-thcs-cd-application="RAT07MICRO_011">Vận dụng chưa tải.</div>
 
-nên:
+### 3.2. Khác mẫu và nhiều phân thức
 
-`x ≠ 3` và `x ≠ -3`.
+Quy đồng trước, cộng hoặc trừ tử thức rồi rút gọn:
+\[
+\frac1x+\frac1{x+1}=\frac{2x+1}{x(x+1)},\quad x\ne0,-1.
+\]
+Phép trừ là cộng với phân thức đối. Chẳng hạn \(\frac1{x-2}+\frac1{2-x}=0\) với \(x\ne2\). Phép cộng giao hoán, kết hợp; có thể nhóm các phân thức thuận tiện sau khi xử lý dấu.
 
-!!! warning "Quy tắc bắt buộc"
-    Với bài có phân thức chứa biến ở mẫu, hãy tìm **điều kiện xác định trước khi rút gọn hoặc biến đổi**.
+**Ví dụ – Triệt tiêu nhiều hạng tử.** Với \(x,y,z\ne0\), 
+\[
+\frac{x-y}{xy}+\frac{y-z}{yz}+\frac{z-x}{zx}
+=\left(\frac1y-\frac1x\right)+\left(\frac1z-\frac1y\right)+\left(\frac1x-\frac1z\right)=0.
+\]
+Với \(x\ne0,-2\), biểu thức \(\frac{4}{x}-[\frac{3}{x+2}-(\frac1x+\frac{3}{x+2})]\) bằng \(5/x\). Bỏ ngoặc từ ngoài vào trong và đổi dấu tất cả hạng tử trong ngoặc có dấu trừ đứng trước.
 
----
+**Ví dụ – Tổng rút gọn liên tiếp.** Từ \(\frac1u-\frac1{u+1}=\frac1{u(u+1)}\), suy ra
+\[
+\frac1{x(x+1)}+\frac1{(x+1)(x+2)}+\frac1{(x+2)(x+3)}
+=\frac1x-\frac1{x+3}=\frac3{x(x+3)}
+\]
+với \(x\ne0,-1,-2,-3\). Các hạng tử ở giữa triệt tiêu; tại x=2, tổng bằng 3/10. Với n nguyên dương, tổng từ \(1/[1\cdot2]\) đến \(1/[n(n+1)]\) bằng \(1-1/(n+1)\). Đây là ứng dụng tổng nhiều phân thức trong phần luyện tập chung.
 
-### 3.3. Hai phân thức bằng nhau
+**Vận dụng thời gian.** Tàu đi 24 km xuôi dòng rồi 24 km ngược dòng. Vận tốc riêng 10 km/h, vận tốc dòng nước v km/h, \(0\le v<10\). Tổng thời gian chạy là \(24/(10+v)+24/(10-v)=480/(100-v^2)\) giờ. Khi v=2, thời gian là 5 giờ. Nếu có thời gian dừng nghỉ, phải cộng riêng sau khi đổi phút về giờ.
 
-Với `B`, `D` là các đa thức khác đa thức `0`, hai phân thức
+<div data-thcs-cd-application="RAT07MICRO_012">Vận dụng chưa tải.</div>
 
-`A/B` và `C/D`
+## 4. Nhân, chia và phối hợp
 
-bằng nhau khi:
+### 4.1. Nhân phân thức
 
-`A·D = B·C`
+> **QUY TẮC — Nhân hai phân thức**
+>
+> \(\frac AB\cdot\frac CD=\frac{AC}{BD}\), với \(B,D\) khác đa thức 0.
 
-như một đẳng thức đa thức. Khi thay biến bằng giá trị cụ thể, chỉ được so sánh trên **miền xác định chung**, tức là các giá trị làm cả `B` và `D` khác `0`.
+Phân tích thành nhân tử và rút gọn trước khi khai triển:
+\[
+\frac{x^2-4}{x^2-x-2}\cdot\frac{x-2}{x+2}
+=\frac{(x-2)(x+2)}{(x-2)(x+1)}\cdot\frac{x-2}{x+2}
+=\frac{x-2}{x+1},
+\]
+với \(x\ne2,-1,-2\). Phép nhân giao hoán, kết hợp và phân phối đối với cộng, trừ trên miền xác định chung.
 
-Ví dụ:
+<div data-thcs-cd-application="RAT07MICRO_013">Vận dụng chưa tải.</div>
 
-`(x + 1)/(x - 2) = (2x + 2)/(2x - 4)`
+### 4.2. Chia phân thức
 
-trên miền xác định `x ≠ 2`.
+<span id="loi-6-chia-nhung-quen-nghich-ao"></span>
+<span id="loi-7-bo-quen-ieu-kien-cua-so-chia"></span>
 
----
+> **QUY TẮC — Chia cho phân thức khác 0**
+>
+> \(\frac AB:\frac CD=\frac AB\cdot\frac DC=\frac{AD}{BC}\), với \(B,C,D\) khác đa thức 0. Khi tính giá trị, cần đồng thời \(B\ne0,\ D\ne0,\ C\ne0\).
 
-### 3.4. Tính chất cơ bản của phân thức
+Ví dụ \(\frac{x^2-1}{x}:\frac{x+1}{2x}=2(x-1)\) với \(x\ne0,-1\). Điều kiện \(x\ne-1\) đến từ số chia phải khác 0. Đảo phân thức thứ hai, không đảo phân thức thứ nhất. Phép chia không giao hoán, không kết hợp nói chung. Chẳng hạn \((8:4):2=1\) nhưng \(8:(4:2)=4\).
 
-Với `M` là một đa thức khác đa thức `0`:
+**Ví dụ – Tìm phân thức chưa biết.** Nếu \(P+\frac1{x+1}=\frac{2x+1}{x(x+1)}\) thì \(P=\frac{2x+1-x}{x(x+1)}=\frac1x\) trên \(x\ne0,-1\). Nếu \(Q\cdot\frac{x-2}{x+1}=\frac{x-2}{x^2-1}\), chia cho phân thức nhân (khác 0) để được \(Q=1/(x-1)\) với \(x\ne-1,1,2\). Nếu \(Q:\frac{x+1}{x-2}=\frac2{x+1}\), nhân với số chia được \(Q=2/(x-2)\), giữ \(x\ne-1,2\). Kiểm bằng thay lại vào đẳng thức; khi tìm đẳng thức phân thức, có thể dùng tích chéo, không đồng nhất miền xác định riêng của Q với miền phép biến đổi.
 
-`A/B = (A·M)/(B·M)`
+<div data-thcs-cd-application="RAT07MICRO_015">Vận dụng chưa tải.</div>
 
-Khi xét giá trị của biểu thức, cần giữ các điều kiện để cả hai mẫu thức đều khác `0`.
+### 4.3. Biểu thức nhiều phép tính
 
-Nếu `N` là nhân tử chung khác đa thức `0` của cả tử và mẫu thì có thể rút gọn:
+Đọc toàn bộ biểu thức ban đầu để tìm điều kiện: mọi mẫu khác 0, mọi số chia xác định và khác 0. Tính trong ngoặc trước, nhân chia rồi cộng trừ; ưu tiên rút gọn cục bộ khi hợp lệ.
 
-`(A·N)/(B·N) = A/B`
+Ví dụ \(\left(\frac1x+\frac1{x+1}\right)\cdot\frac{x(x+1)}{2x+1}=1\) với \(x\ne0,-1,-\frac12\). Điều kiện vẫn giữ dù kết quả chỉ là số 1.
 
-trên các giá trị của biến mà phân thức ban đầu xác định.
+**Vận dụng lập mô hình.** Một xưởng dự kiến làm 720 sản phẩm trong t ngày, thực tế làm 750 sản phẩm trong t−2 ngày. Với t>2, năng suất kế hoạch và thực tế lần lượt \(720/t,\ 750/(t-2)\) sản phẩm/ngày; chênh lệch là \((30t+1440)/[t(t-2)]\). Nếu t=12 thì năng suất tăng từ 60 lên 75, tức tăng 15 sản phẩm/ngày.
 
-Đây là cơ sở của hai thao tác quan trọng:
+Trong mô hình vay trả góp đơn giản giả định, số gốc K triệu đồng chia đều cho n tháng, tiền lãi mỗi tháng tính theo số gốc ban đầu và lãi suất năm r (dạng số thập phân). Số tiền trả mỗi tháng \(m=K/n+Kr/12\), từ đó \(r=12(m-K/n)/K\). Ví dụ K=240, n=24, m=11 thì r=0,05=5%/năm. Điều kiện K,n>0; m≥K/n nếu lãi suất không âm. Đây là bài toán về mô hình được giả định, không phải công thức cho mọi hợp đồng vay thực tế (lãi có thể tính trên dư nợ giảm dần).
 
-- **quy đồng**: nhân thêm nhân tử;
-- **rút gọn**: chia đi nhân tử chung.
+**Vận dụng giá trị nguyên (SGK lớp 8, cuối Chương VI).** Với \(x\) nguyên, muốn \(2+\frac3{x-1}\) nguyên thì \(x-1\) phải là ước nguyên của 3. Từ \(x-1\in\{-3,-1,1,3\}\) suy ra \(x\in\{-2,0,2,4\}\). Với phân thức chưa tách phần nguyên, chẳng hạn \((3x+5)/(x+2)=3-1/(x+2)\), điều kiện x khác -2; giá trị nguyên khi x+2 là ước của -1, tức x=-3 hoặc -1. Kiểm cả ước âm và ước dương. Đây là dạng vận dụng chia hết, không phải yêu cầu cơ bản của mọi bài phân thức.
 
----
+**Ôn lại:**
 
-!!! warning "Miền xác định không tự mở rộng"
-    Khi nhân cả tử và mẫu với một đa thức `M`, biểu thức mới có thể thêm các giá trị bị loại tại nghiệm của `M`. Ngược lại, khi rút gọn một nhân tử chung, không được lấy lại các giá trị đã bị loại ở phân thức ban đầu. Vì vậy mọi đẳng thức biến đổi phân thức phải được hiểu trên **miền xác định chung** của các biểu thức đang so sánh.
+<span id="4-kien-thuc-lien-quan"></span>
+<span id="kien-thuc-can-nam-truoc"></span>
+<span id="kien-thuc-se-su-dung-tiep"></span>
+<span id="8-luyen-tap-tiep-theo"></span>
+<span id="9-tu-kiem-tra-muc-o-san-sang"></span>
+<span id="10-lien-ket-roadmap"></span>
+<span id="11-ieu-kien-hoan-thanh"></span>
+<span id="tiep-tuc-hoc"></span>
 
-### 3.5. Quy tắc đổi dấu
+[CĐ04 – Biểu thức](../04-bieu-thuc-dai-so/index.md) · [CĐ05 – Hằng đẳng thức](../05-7-hang-dang-thuc/index.md) · [CĐ06 – Phân tích nhân tử](../06-phan-tich-da-thuc/index.md) · [CĐ08 – Phương trình](../08-phuong-trinh-bat-phuong-trinh/index.md).
 
-Ta có:
+## Các dạng bài cần nắm vững { #5-cac-dang-bai-can-nam-vung }
 
-`A/B = (-A)/(-B)`
-
-và:
-
-`A/(-B) = (-A)/B = -(A/B)`.
-
-Đặc biệt:
-
-`x - a = -(a - x)`.
-
-Ví dụ:
-
-`1/(x - 2) = -1/(2 - x)`.
-
-Đây là kỹ năng rất quan trọng khi quy đồng mẫu thức.
-
----
-
-## 🔗 4. Kiến thức liên quan
-
-### Kiến thức cần nắm trước
-
-- [Chuyên đề 04 – Biểu thức và biến đổi đại số](../04-bieu-thuc-dai-so/index.md)
-- [Chuyên đề 05 – 7 Hằng đẳng thức đáng nhớ](../05-7-hang-dang-thuc/index.md)
-- [Chuyên đề 06 – Phân tích đa thức thành nhân tử](../06-phan-tich-da-thuc/index.md)
-
-### Kiến thức sẽ sử dụng tiếp
-
-- [Chuyên đề 08 – Phương trình và bất phương trình](../08-phuong-trinh-bat-phuong-trinh/index.md)
-
-Chuỗi kiến thức chính:
-
-```text
-04. Biểu thức đại số
-        ↓
-05. Hằng đẳng thức
-        ↓
-06. Phân tích đa thức thành nhân tử
-        ↓
-07. PHÂN THỨC ĐẠI SỐ
-        ↓
-08. Phương trình và bất phương trình
-```
-
----
-
-## 🧩 5. Các dạng bài cần nắm vững
-
-### Infographic 4 – Dạng bài trọng tâm và lỗi sai
+**Infographic 4 – Dạng bài trọng tâm và lỗi sai**
 
 ![Infographic dạng bài và lỗi sai Chuyên đề 07](../../assets/infographics/07/07-04-dang-bai-loi-sai.svg)
 
-### Dạng 1 – Tìm điều kiện xác định
+### Dạng 1 – Tìm điều kiện xác định { #dang-1-tim-ieu-kien-xac-inh }
 
 **Dấu hiệu:** mẫu thức có chứa biến.
 
@@ -261,7 +227,7 @@ Vậy:
 
 ---
 
-### Dạng 2 – Rút gọn phân thức
+### Dạng 2 – Rút gọn phân thức { #dang-2-rut-gon-phan-thuc }
 
 **Dấu hiệu:** tử và mẫu có thể phân tích thành nhân tử chung.
 
@@ -296,7 +262,7 @@ với **điều kiện ban đầu**:
 
 ---
 
-### Dạng 3 – Đổi dấu để tạo mẫu giống nhau
+### Dạng 3 – Đổi dấu để tạo mẫu giống nhau { #dang-3-oi-dau-e-tao-mau-giong-nhau }
 
 Ví dụ:
 
@@ -318,7 +284,7 @@ với `x ≠ 2`.
 
 ---
 
-### Dạng 4 – Quy đồng mẫu thức
+### Dạng 4 – Quy đồng mẫu thức { #dang-4-quy-ong-mau-thuc }
 
 **Quy trình chuẩn:**
 
@@ -345,15 +311,15 @@ Ta được:
 
 ---
 
-### Dạng 5 – Cộng, trừ phân thức
+### Dạng 5 – Cộng, trừ phân thức { #dang-5-cong-tru-phan-thuc }
 
-#### Cùng mẫu
+#### Cùng mẫu { #cung-mau }
 
 `A/M + B/M = (A + B)/M`
 
 `A/M - B/M = (A - B)/M`
 
-#### Khác mẫu
+#### Khác mẫu { #khac-mau }
 
 Phải quy đồng trước.
 
@@ -373,7 +339,7 @@ Quy đồng:
 
 ---
 
-### Dạng 6 – Nhân phân thức
+### Dạng 6 – Nhân phân thức { #dang-6-nhan-phan-thuc }
 
 Quy tắc:
 
@@ -407,7 +373,7 @@ Ví dụ này cho thấy nên phân tích và rút gọn nhân tử trước khi
 
 ---
 
-### Dạng 7 – Chia phân thức
+### Dạng 7 – Chia phân thức { #dang-7-chia-phan-thuc }
 
 Quy tắc:
 
@@ -429,7 +395,7 @@ vì `C/D` không được bằng `0`.
 
 ---
 
-### Dạng 8 – Biểu thức nhiều phép tính
+### Dạng 8 – Biểu thức nhiều phép tính { #dang-8-bieu-thuc-nhieu-phep-tinh }
 
 **Thứ tự ưu tiên:**
 
@@ -447,7 +413,7 @@ Không nên quy đồng toàn bộ biểu thức quá sớm nếu có thể rút
 
 ---
 
-### Dạng 9 – Tính giá trị biểu thức sau khi rút gọn
+### Dạng 9 – Tính giá trị biểu thức sau khi rút gọn { #dang-9-tinh-gia-tri-bieu-thuc-sau-khi-rut-gon }
 
 **Quy trình:**
 
@@ -472,9 +438,9 @@ Không được tính tại `x = 2`, dù biểu thức rút gọn `x + 2` có ng
 
 ---
 
-### Dạng 10 – Tìm giá trị nguyên của biểu thức
+### Dạng 10 – Tìm giá trị nguyên của biểu thức { #dang-10-tim-gia-tri-nguyen-cua-bieu-thuc }
 
-> **Mức vận dụng:** dạng này dùng để kết nối phân thức với tính chia hết và không phải là yêu cầu cơ bản của mọi bài về phân thức.
+> **Mức vận dụng:** dạng này có trong bài tập cuối Chương VI SGK lớp 8, kết nối phân thức với tính chia hết; giữ phân tầng luyện tập hiện hành, không tự chuyển thành Core Readiness.
 
 Một hướng xử lý là biến đổi biểu thức về dạng:
 
@@ -492,7 +458,7 @@ Nếu `x` nguyên và `A` nguyên thì `x - 1` phải là ước nguyên của `
 
 ---
 
-## 🚀 6. Dạng bài thi vào lớp 10
+## 6. Dạng bài thi vào lớp 10 { #6-dang-bai-thi-vao-lop-10 }
 
 Trong bài toán tổng hợp, kiến thức phân thức đại số có thể được dùng trong **rút gọn biểu thức**, **tính giá trị**, **tìm điều kiện xác định** hoặc làm nền cho **phương trình chứa ẩn ở mẫu**.
 
@@ -508,7 +474,7 @@ Trong bài toán tổng hợp, kiến thức phân thức đại số có thể 
 | Tìm giá trị nguyên / tham số | ⭐⭐⭐⭐ |
 | Chuẩn bị phương trình chứa ẩn ở mẫu | ⭐⭐⭐⭐⭐ |
 
-### Mẫu tư duy cần hình thành
+### Mẫu tư duy cần hình thành { #mau-tu-duy-can-hinh-thanh }
 
 Khi gặp biểu thức hữu tỉ phức tạp, không nên bắt đầu tính ngay. Hãy hỏi:
 
@@ -520,153 +486,4 @@ Khi gặp biểu thức hữu tỉ phức tạp, không nên bắt đầu tính 
 
 ---
 
-## ⚠️ 7. Lỗi sai thường gặp
-
-### ❌ Lỗi 1 – Quên điều kiện xác định
-
-Sai khi chỉ rút gọn mà không ghi giá trị bị loại.
-
-**Cách tránh:** viết điều kiện ngay ở dòng đầu tiên.
-
----
-
-### ❌ Lỗi 2 – Rút gọn các hạng tử thay vì nhân tử
-
-Sai:
-
-`(x + 2)/x` → “rút `x` với `x`”.
-
-Không thể rút gọn vì `x` không phải nhân tử chung của toàn bộ tử `x + 2`.
-
-Chỉ được rút gọn khi tử và mẫu ở dạng tích có nhân tử chung.
-
----
-
-### ❌ Lỗi 3 – Rút gọn qua dấu cộng hoặc trừ
-
-Sai:
-
-`(x² + x)/x = x² + 1`.
-
-Đúng:
-
-`(x² + x)/x = x(x + 1)/x = x + 1`, với `x ≠ 0`.
-
----
-
-### ❌ Lỗi 4 – Quên đổi dấu
-
-`x - a` và `a - x` không giống nhau mà đối nhau:
-
-`a - x = -(x - a)`.
-
----
-
-### ❌ Lỗi 5 – Quy đồng sai mẫu thức chung
-
-Mẫu thức chung không phải lúc nào cũng là tích nguyên xi của mọi mẫu. Hãy phân tích các mẫu trước để tránh lặp thừa nhân tử.
-
----
-
-### ❌ Lỗi 6 – Chia nhưng quên nghịch đảo
-
-Sai:
-
-`A/B : C/D = AC/BD`.
-
-Đúng:
-
-`A/B : C/D = A/B · D/C`.
-
----
-
-### ❌ Lỗi 7 – Bỏ quên điều kiện của số chia
-
-Trong phép chia phân thức, phân thức đứng sau dấu `:` phải khác `0`.
-
----
-
-### ❌ Lỗi 8 – Thay số trước khi rút gọn
-
-Với biểu thức dài, thay số quá sớm thường làm phép tính nặng và tăng nguy cơ sai. Nếu đề cho phép, hãy rút gọn đại số trước.
-
----
-
-## 📝 8. Luyện tập tiếp theo
-
-Phần **micro-practice** trong 5 Learning Cards dùng để kiểm tra nhanh ngay sau khi học. Khi muốn luyện sâu hơn và lặp lại theo kỹ năng, hãy chuyển sang **Practice Room**.
-
-[🎯 Mở Practice Room – Chuyên đề 07](bai-tap.md){ .md-button .md-button--primary }
-
-Trong Practice Room có hai chế độ:
-
-- **Luyện nhanh tương tác:** Practice Engine chọn câu từ ngân hàng lớn, có feedback, gợi ý, Tutor và luyện điểm yếu.
-- **Luyện tự luận & trình bày:** tự giải trên giấy/vở rồi mở gợi ý hoặc lời giải để tự đối chiếu từng bước.
-
-!!! info "Phân biệt mục đích"
-    Micro-practice dùng để kiểm tra hiểu ngay khi học; Practice Room dùng để **rèn kỹ năng**. Kết quả luyện tập là learner evidence dạng formative, không phải một bài thi cuối chuyên đề.
-
----
-
-## ✅ 9. Tự kiểm tra mức độ sẵn sàng
-
-Khi đã luyện tương đối chắc, hãy làm **Core Readiness Check** để xem mình có thể giải độc lập đến đâu.
-
-[✅ Bắt đầu Core Readiness Check](tu-kiem-tra.md){ .md-button .md-button--primary }
-
-Trong Readiness Check:
-
-- không có gợi ý và không có Tutor khi đang làm;
-- không báo đúng/sai từng câu;
-- chỉ chấm sau khi bấm **Nộp bài**;
-- kết quả được phân tích theo kỹ năng;
-- đây là **soft mastery**: kết quả thấp sẽ gợi ý ôn đúng phần yếu, nhưng không khóa chuyên đề tiếp theo.
-
-Phần **Entrance10 / Challenge** không tính vào kết quả hoàn thành KNTT Core.
-
----
-
-## 🔄 10. Liên kết Roadmap
-
-**← Kiến thức nền:**
-
-- [04. Biểu thức và biến đổi đại số](../04-bieu-thuc-dai-so/index.md)
-- [05. 7 Hằng đẳng thức đáng nhớ](../05-7-hang-dang-thuc/index.md)
-- [06. Phân tích đa thức thành nhân tử](../06-phan-tich-da-thuc/index.md)
-
-**→ Tiếp theo:**
-
-- [08. Phương trình và bất phương trình](../08-phuong-trinh-bat-phuong-trinh/index.md)
-
-Xem toàn bộ hệ thống tại [Blueprint 25 chuyên đề](../../roadmap/blueprint-25-chuyen-de.md).
-
----
-
-## 🏁 11. Điều kiện hoàn thành
-
-Chuyên đề được xem là **đủ sẵn sàng để học tiếp** khi học sinh có phần lớn các bằng chứng sau:
-
-- [ ] Hiểu và giải thích được các quy tắc Core của phân thức đại số.
-- [ ] Tìm đúng điều kiện xác định trong các bài Core.
-- [ ] Rút gọn, quy đồng và thực hiện được cộng – trừ – nhân – chia phân thức cơ bản.
-- [ ] Không lặp lại ổn định cùng một lỗi sai nền tảng sau khi đã được chữa.
-- [ ] Practice evidence cho thấy các kỹ năng Core đang tương đối ổn định.
-- [ ] Core Readiness Check đạt khoảng **80%** hoặc học sinh đã hiểu và chữa được các lỗi còn lại.
-
-!!! note "Soft Mastery"
-    Không cần đạt 100% mới được học tiếp. Nếu Readiness Check cho thấy một vài kỹ năng còn yếu, hệ thống sẽ khuyến nghị luyện lại đúng kỹ năng đó; học sinh vẫn có thể chuyển sang chuyên đề tiếp theo.
-
-!!! warning "Core độc lập Extension"
-    Bài Entrance10 hoặc Specialized-Challenge không phải điều kiện để hoàn thành KNTT Core của chuyên đề.
-
----
-
-## ➡️ Tiếp tục học
-
-<div class="topic-workspace-actions" markdown>
-
-[🎯 Sang Phòng Luyện Tập](bai-tap.md){ .md-button .md-button--primary }
-
-[✅ Kiểm Tra Độ Sẵn Sàng](tu-kiem-tra.md){ .md-button }
-
-</div>
+Tham chiếu vị trí bài luyện: giữ mapping CT07 trong hooks/entrance10_links_r20.py (9 dòng; WX07-RAT-001, WX07-RAT-002, WX07-ENT-001 và liên kết CT08). Kiểm nội dung thực và đích mở đúng role ở bước coverage, không suy mức sao thành tần suất đề thi.

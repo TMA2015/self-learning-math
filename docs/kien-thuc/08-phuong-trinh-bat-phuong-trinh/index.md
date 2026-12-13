@@ -1,249 +1,225 @@
-# Chuyên đề 08 – Phương trình và bất phương trình
+# Chuyên đề 08 – Phương trình và bất phương trình { #chuyen-e-08-phuong-trinh-va-bat-phuong-trinh }
 
+<span id="1-ban-o-kien-thuc"></span>
+<span id="2-muc-tieu-can-at"></span>
+<span id="bat-buoc"></span>
+<span id="van-dung"></span>
+<span id="3-kien-thuc-cot-loi"></span>
+<span id="7-loi-sai-thuong-gap"></span>
 
-> **Trạng thái:** Đã kiểm định nội dung học thuật; cấu trúc Roadmap chuẩn 11 mục.
+Khi cần tìm một đại lượng chưa biết, ta dùng phương trình để diễn tả sự bằng nhau, hoặc bất phương trình để diễn tả giới hạn. Mỗi phép biến đổi phải bảo toàn tập nghiệm trên miền đang xét. Đó là mối liên hệ giữa kiến thức đại số và các bài toán thực tế.
+
+## 1. Phương trình bậc nhất
+
+### 1.1. Phương trình và nghiệm
+
+> **ĐỊNH NGHĨA — Nghiệm của phương trình**
 >
-> **Lớp trọng tâm:** 8–9
-> **Mạch kiến thức:** Đại số
-> **Mức ưu tiên:** ⭐⭐⭐⭐⭐
+> Phương trình một ẩn có dạng \(A(x)=B(x)\). Số \(x_0\) là nghiệm nếu cả hai vế xác định và bằng nhau tại \(x_0\). Giải phương trình là tìm tất cả các nghiệm.
 
-> **Vai trò:** Chuyên đề trọng tâm của Đại số THCS, kết nối trực tiếp với hệ phương trình, hàm số và bài toán thực tế.
+Ví dụ \(2x+1=7\) có nghiệm 3 vì \(2\cdot3+1=7\). Số 2 không là nghiệm. Kí hiệu tập nghiệm là \(S\); nếu chỉ có nghiệm 3 thì \(S=\{3\}\), nếu vô nghiệm thì \(S=\varnothing\).
 
----
+<div data-thcs-cd-application="EQ08MICRO_001">Vận dụng chưa tải.</div>
 
-## 🧭 1. Bản đồ kiến thức
+### 1.2. Giải phương trình bậc nhất
 
-### Infographic – Tổng quan chuyên đề
+<span id="31-phuong-trinh-bac-nhat-mot-an"></span>
 
-![Tổng quan Chuyên đề 08 – Phương trình và bất phương trình](../../assets/infographics/08/08-01-tong-quan.svg)
-
-```text
-PHƯƠNG TRÌNH & BẤT PHƯƠNG TRÌNH
-│
-├── Phương trình bậc nhất
-│   ├── Quy tắc biến đổi
-│   └── Biện luận nghiệm cơ bản
-│
-├── Phương trình tích
-│   ├── Đưa về dạng tích
-│   └── Dùng tính chất tích bằng 0
-│
-├── Phương trình chứa ẩn ở mẫu
-│   ├── Điều kiện xác định
-│   ├── Quy đồng / khử mẫu
-│   └── Đối chiếu điều kiện
-│
-├── Bất phương trình bậc nhất
-│   ├── Quy tắc biến đổi
-│   └── Đổi chiều khi nhân/chia số âm
-│
-├── Mở rộng: nhiều bất phương trình cùng điều kiện
-│   └── Giao các tập nghiệm
-│
-└── Bài toán thực tế
-    ├── Lập phương trình
-    └── Lập bất phương trình
-```
-
-## 🎯 2. Mục tiêu cần đạt
-
-### Bắt buộc
-
-- Hiểu nghiệm của phương trình và bất phương trình.
-- Biết các phép biến đổi tương đương cơ bản và điều kiện để phép biến đổi giữ nguyên tập nghiệm.
-- Giải thành thạo phương trình bậc nhất một ẩn.
-- Nhận dạng và giải phương trình tích.
-- Giải phương trình chứa ẩn ở mẫu đúng quy trình.
-- Giải bất phương trình bậc nhất một ẩn.
-- Biết biểu diễn tập nghiệm trên trục số.
-
-### Vận dụng
-
-- Kết hợp nhiều phép biến đổi.
-- Giải bài toán bằng cách lập phương trình/bất phương trình.
-- Kiểm tra điều kiện và loại nghiệm không phù hợp.
-- Chuyển đổi linh hoạt giữa biểu thức, phương trình và bài toán thực tế.
-
----
-
-## 📖 3. Kiến thức cốt lõi
-
-### Infographic – Phương trình
-
-![Phương trình bậc nhất, phương trình tích và phương trình chứa ẩn ở mẫu](../../assets/infographics/08/08-02-phuong-trinh.svg)
-
-### Infographic – Bất phương trình
-
-![Bất phương trình, tập nghiệm và trục số](../../assets/infographics/08/08-03-bat-phuong-trinh.svg)
-
-### 3.1. Phương trình bậc nhất một ẩn
-
-Dạng tổng quát:
-
-$$ax+b=0,\quad a\ne0$$
-
-Nghiệm:
-
-$$x=-\frac ba$$
-
-Các phép biến đổi tương đương thường dùng:
-
-- cộng hoặc trừ cùng một biểu thức vào hai vế;
-- nhân hoặc chia hai vế cho cùng một **số khác 0**.
-
-**Quy trình:** thu gọn → chuyển vế → chia cho hệ số khác 0 của $x$ → kiểm tra nếu cần.
-
-> Nếu xuất hiện tham số làm hệ số của $x$ có thể bằng `0`, phải xét riêng trường hợp đó; không được chia ngay cho một biểu thức chưa biết có khác `0` hay không.
-
-#### Mở rộng / Entrance10 – Khi hệ số của ẩn có thể bằng 0
-
-Trong bài có tham số, sau khi thu gọn thường xuất hiện dạng:
-
-```text
-A x + B = 0
-```
-
-trong đó `A`, `B` có thể phụ thuộc tham số. Phải xét đủ ba trường hợp:
-
-- `A ≠ 0` → có đúng một nghiệm `x = -B/A`;
-- `A = 0` và `B = 0` → phương trình trở thành `0 = 0`, có vô số nghiệm;
-- `A = 0` và `B ≠ 0` → phương trình trở thành một mệnh đề sai như `0 = 3`, nên vô nghiệm.
-
-> **Phân tầng:** biện luận tham số là nội dung Entrance10/Extension trong Golden Template hiện tại, không tính vào Core Readiness. Nguyên tắc dưới đây được giữ làm tài liệu tham khảo.
+> **ĐỊNH NGHĨA — Phương trình bậc nhất một ẩn**
 >
-> Đây là nguyên tắc nền khi biện luận phương trình có tham số; không được dùng công thức `x = -B/A` trước khi biết `A ≠ 0`.
+> Phương trình bậc nhất có dạng \(ax+b=0\), với \(a,b\) là các số đã biết, \(a\ne0\). Phương trình có đúng một nghiệm \(x=-\frac ba\).
 
-### 3.2. Phương trình tích
+> **QUY TẮC — Biến đổi tương đương**
+>
+> Cộng hoặc trừ cùng một biểu thức ở hai vế trên miền xác định, hoặc nhân, chia cả hai vế cho cùng một số khác 0, không làm đổi tập nghiệm. Chuyển vế là cách viết gọn của phép cộng hoặc trừ hai vế.
 
-Nếu:
+Ví dụ \(4x-7=9\). Cộng 7 vào hai vế được \(4x=16\), chia hai vế cho 4, được \(x=4\). Kiểm \(4\cdot4-7=9\), vậy \(S=\{4\}\).
 
-$$A(x)B(x)=0$$
+Nhận biết dạng chuẩn: \(0x+3=0\) không phải phương trình bậc nhất vì hệ số của ẩn bằng 0; \(2x+1=5\) chưa viết ở dạng chuẩn, nhưng đưa được về \(2x-4=0\). Đừng chia riêng một hạng tử: để giải \(2x+6=14\), chia cả hai vế cho 2 thì được \(x+3=7\), không phải \(x+6=7\).
 
-thì:
+Nếu có ngoặc hoặc mẫu số là số khác 0, hãy khai triển, khử mẫu số, thu gọn rồi chuyển vế. Ví dụ \(2(x-1)+3(x+2)=14\) dẫn đến \(5x+4=14\), nên \(x=2\).
 
-$$A(x)=0\quad\text{hoặc}\quad B(x)=0.$$
+**Ví dụ – Khử mẫu số.** Giải \((2x-1)/3-(x+2)/4=1\). Nhân cả hai vế với BCNN(3,4)=12: \(4(2x-1)-3(x+2)=12\). Thu gọn \(5x-10=12\), suy ra \(x=22/5\). Kiểm vế trái tại nghiệm bằng \(13/5-8/5=1\). Nếu có số nguyên ở một vế, vẫn phải nhân số đó với mẫu chung.
 
-Điểm quan trọng là phải **đưa phương trình về dạng tích** trước khi áp dụng tính chất.
+<div data-thcs-cd-application="EQ08MICRO_002">Vận dụng chưa tải.</div>
 
-### 3.3. Phương trình chứa ẩn ở mẫu
+### 1.3. Hệ số của ẩn bằng 0
 
-Quy trình bắt buộc:
+<span id="mo-rong-entrance10-khi-he-so-cua-an-co-the-bang-0"></span>
 
-1. Tìm **điều kiện xác định**.
-2. Quy đồng hoặc nhân hai vế với mẫu chung phù hợp.
-3. Giải phương trình sau khi khử mẫu.
-4. Đối chiếu nghiệm với điều kiện xác định.
-5. Kết luận.
+Khi thu gọn được \(Ax+B=0\), cần xét hệ số \(A\) trước khi chia:
 
-!!! warning "Khử mẫu chỉ tương đương trên miền xác định"
-    Khi nhân hai vế với mẫu chung, phép biến đổi chỉ được hiểu trên các giá trị đã thỏa **điều kiện xác định**. Vì vậy giá trị bị loại từ đầu không được lấy lại dù sau khi khử mẫu biểu thức mới có nghĩa tại giá trị đó.
+| Điều kiện | Kết luận trên tập số thực nếu hai vế luôn xác định |
+| --- | --- |
+| \(A\ne0\) | Một nghiệm \(x=-B/A\) |
+| \(A=0,\ B=0\) | Mọi số thực là nghiệm |
+| \(A=0,\ B\ne0\) | Vô nghiệm |
 
-### 3.4. Bất đẳng thức và tính chất thứ tự
+Ví dụ \(2(x+1)=2x+2\) đúng với mọi \(x\); \(2(x+1)=2x+3\) vô nghiệm. Với phương trình có tham số, xét riêng giá trị làm \(A=0\). Việc nhận ra đồng nhất thức hoặc mâu thuẫn sau thu gọn thuộc mạch phương trình lớp 8; biện luận tham số là nội dung mở rộng. Giữ phân tầng Core Readiness hiện hành.
 
-Bất đẳng thức dùng các dấu (<,>,\le,\ge) để so sánh hai biểu thức. Ba quy tắc cần nhớ:
+## 2. Phương trình tích và phương trình chứa mẫu
 
-- cộng hoặc trừ cùng một biểu thức ở hai vế → **giữ nguyên chiều**;
-- nhân hoặc chia hai vế với một **số dương** → **giữ nguyên chiều**;
-- nhân hoặc chia hai vế với một **số âm** → **đổi chiều**.
+### 2.1. Đưa về dạng tích
 
-Ví dụ, từ (a>b) suy ra (a+3>b+3), nhưng (-2a<-2b).
+<span id="32-phuong-trinh-tich"></span>
 
-> Không nhân/chia hai vế với một biểu thức chưa biết dấu rồi tự quyết định giữ hay đổi chiều. Nếu dấu chưa xác định, phải xét dấu hoặc tách trường hợp.
+> **QUY TẮC — Tích bằng 0**
+>
+> \(A(x)B(x)=0\) khi và chỉ khi ít nhất một nhân tử bằng 0, trên miền xác định. Giải từng phương trình \(A(x)=0\), \(B(x)=0\), rồi lấy tất cả nghiệm.
 
-### 3.5. Bất phương trình bậc nhất một ẩn
+Ví dụ \(x^2-5x+6=0\). Phân tích vế trái thành \((x-2)(x-3)\), suy ra \(x=2\) hoặc \(x=3\), vậy \(S=\{2,3\}\). Không chia hai vế cho một nhân tử có thể bằng 0. Ví dụ lớp 8: \(x(x+2)=x(x-3)\). Khai triển hai vế rồi trừ \(x^2\), được \(2x=-3x\), hay \(5x=0\), nghiệm x=0. Chia hai vế cho x ngay từ đầu sẽ làm mất nghiệm này. Nếu hai nghiệm trùng nhau chỉ ghi một lần.
 
-Khi cộng hoặc trừ cùng một biểu thức vào hai vế, chiều bất phương trình được giữ nguyên. Khi nhân hoặc chia hai vế với một **số dương**, chiều được giữ nguyên; với một **số âm**, phải **đổi chiều bất phương trình**.
+**Ví dụ – Nhân tử chung ở hai vế.** Giải \(3(x-2)=(2x+1)(x-2)\). Chuyển hết sang một vế, đặt nhân tử chung: \((x-2)(3-2x-1)=0\). Suy ra \(x=2\) hoặc \(x=1\). Với hiệu hai bình phương, chẳng hạn \((2x+3)^2-(x-1)^2=0\), tách thành \((x+4)(3x+2)=0\), được x=-4 hoặc x=-2/3. Không khai triển dài khi có thể dùng hằng đẳng thức.
 
-Ví dụ:
+<div data-thcs-cd-application="EQ08MICRO_004">Vận dụng chưa tải.</div>
 
-$$-2x>6\Rightarrow x<-3.$$
+### 2.2. Điều kiện, khử mẫu và đối chiếu
 
-> Nếu nhân hoặc chia hai vế cho một **biểu thức chứa ẩn hoặc tham số** mà chưa biết dấu, không được tự động giữ hay đổi chiều. Trước hết phải xác định dấu của biểu thức đó hoặc chia bài toán thành các trường hợp. Ở mức cốt lõi, chỉ nên nhân/chia bất phương trình với số đã biết dấu.
+<span id="33-phuong-trinh-chua-an-o-mau"></span>
 
-#### Trực quan – biểu diễn tập nghiệm trên trục số
+> **QUY TẮC — Phương trình chứa ẩn ở mẫu**
+>
+> Tìm điều kiện để tất cả mẫu ban đầu khác 0; quy đồng, khử mẫu trên miền đó; giải phương trình thu được; đối chiếu từng nghiệm với điều kiện; kết luận.
 
-![Minh họa bất phương trình trên trục số: điểm rỗng, điểm đặc và hướng của tập nghiệm](../../assets/infographics/08/08-05-truc-so-bat-phuong-trinh.svg)
+Ví dụ \(\frac{x+1}{x-1}=\frac2{x-1}\). Điều kiện \(x\ne1\). Nhân hai vế với \(x-1\) được \(x+1=2\), tức \(x=1\), nhưng giá trị này bị loại. Vậy \(S=\varnothing\).
 
-Hình trên giúp phân biệt nhanh:
+Nếu khử mẫu được \(0=0\), mọi giá trị thỏa điều kiện ban đầu đều là nghiệm; nếu được \(0=k\) với \(k\ne0\), phương trình vô nghiệm. Không phục hồi các giá trị đã bị loại.
 
-- dấu `<`, `>` → **không lấy mốc** nên dùng điểm rỗng;
-- dấu `≤`, `≥` → **có lấy mốc** nên dùng điểm đặc;
-- phần tô về phía nào cho biết các giá trị được nhận về phía đó.
+**Ví dụ – Mẫu bậc ba.** Giải \(\frac1{x+2}+\frac1{x^2-2x+4}=\frac{x+3}{x^3+8}\). Vì \(x^3+8=(x+2)(x^2-2x+4)\) và \(x^2-2x+4=(x-1)^2+3>0\), điều kiện x khác -2. Khử mẫu: \(x^2-2x+4+x+2=x+3\), hay \(x^2-2x+3=0\). Vế trái là \((x-1)^2+2>0\), nên vô nghiệm. Nếu tử vế phải là \(x+6\) thì phương trình sau khử mẫu là \(x^2-2x=0\), hai nghiệm x=0,2 đều hợp lệ. Với mẫu dạng hiệu hai bình phương, chẳng hạn \(\frac{x}{x-2}-\frac{2}{x+2}=\frac{2x+4}{x^2-4}\), điều kiện \(x\ne\pm2\); khử mẫu được \(x(x+2)-2(x-2)=2x+4\), tức \(x(x-2)=0\). Loại x=2, nhận x=0.
 
-> Khi biểu diễn trên trục số, cần kiểm tra đồng thời **mốc biên** và **hướng của tập nghiệm**; chỉ đúng một trong hai vẫn là sai.
+<div data-thcs-cd-application="EQ08MICRO_005">Vận dụng chưa tải.</div>
 
-### 3.5A. Vì sao không được nhân với biểu thức chưa biết dấu? (mở rộng)
+<div data-thcs-cd-application="EQ08MICRO_016">Vận dụng chưa tải.</div>
 
-Quy tắc đổi chiều bất phương trình dựa trên thứ tự số: **nhân với số âm làm đảo chiều**, còn biểu thức chứa ẩn có thể dương hoặc âm tùy giá trị của ẩn.
+## 3. Bất đẳng thức
 
-**Phản ví dụ:** Xét bất phương trình \(\dfrac{x}{x-1}>1\).
+### 3.1. So sánh và tính chất bắc cầu
 
-1. Điều kiện xác định: **\(x\ne1\)**.
-2. Chuyển vế mà **không nhân với \(x-1\)**: \(\dfrac{x}{x-1}-1=\dfrac{1}{x-1}>0\).
-3. Tử số 1 dương, nên phân thức dương khi **\(x-1>0\)**. Kết luận **\(x>1\)**.
-4. Thử lại: với \(x=2\), \(2>1\) đúng; với \(x=0\), \(0>1\) sai.
+<span id="34-bat-ang-thuc-va-tinh-chat-thu-tu"></span>
 
-**Sai lầm:** Nếu nhân hai vế với \(x-1\) và **luôn giữ chiều**, ta được \(x>x-1\), tưởng rằng mọi \(x\ne1\) đều là nghiệm. Nhưng ở \(x=0\), số nhân bằng \(-1\), nên phải **đổi chiều**; cách nhân đó không tương đương.
+> **ĐỊNH NGHĨA — Bất đẳng thức**
+>
+> Hệ thức \(a&lt;b,\ a>b,\ a\le b\) hoặc \(a\ge b\) gọi là bất đẳng thức.
 
-> Đây là **ví dụ mở rộng**. Ở mức cơ bản, hãy chỉ nhân/chia bất phương trình với **số đã biết dấu**. Nếu thừa số chứa ẩn chưa rõ dấu, cần xét dấu hoặc tách trường hợp.
+Nếu \(a&lt;b\) và \(b&lt;c\) thì \(a&lt;c\). Tương tự với các dấu còn lại cùng chiều. Chẳng hạn \(a\le b&lt;c\) suy ra \(a&lt;c\). Hai bất đẳng thức cùng chiều có dấu cùng hướng, chẳng hạn 2&lt;3 và -5&lt;-1; ngược chiều như 2&lt;3 và 4>1. Vế trái và vế phải được xác định theo vị trí viết, không phải theo số lớn hay nhỏ.
 
-### 3.6. Ứng dụng – lập bất phương trình từ bài toán
+**So sánh qua số trung gian.** \(\frac{21}{20}>1>\frac{19}{20}\) nên 21/20>19/20. Tương tự \(-9/10>-1>-11/10\). Khi hai phân số cùng mẫu dương, so tử; khi mẫu khác nhau có thể nhân cả hai vế với tích các mẫu dương. Ví dụ \(34/11>26/9\) vì \(34\cdot9=306>286=26\cdot11\).
 
-Khi một bài toán có các từ như **không vượt quá**, **ít nhất**, **tối đa**, **tối thiểu**, dữ kiện thường dẫn đến một bất phương trình.
+<div data-thcs-cd-application="EQ08MICRO_007">Vận dụng chưa tải.</div>
 
-Ví dụ, một thùng chịu tối đa (18) kg, trong thùng đã có (6) kg. Mỗi hộp hàng thêm vào nặng (1{,}5) kg. Gọi (x) là số hộp thêm vào, với (x\in\mathbb N). Khi đó:
+### 3.2. Cộng, nhân và so sánh
 
-[
-6+1{,}5x\le18
-]
+> **TÍNH CHẤT — Thứ tự và phép tính**
+>
+> Cộng hoặc trừ cùng một số ở hai vế giữ chiều. Nhân hoặc chia hai vế cho cùng số dương giữ chiều; với cùng số âm thì đổi chiều. Không chia cho 0.
 
-suy ra (x\le8). Vì (x) là số hộp nên nhiều nhất có thể thêm **8 hộp**.
+Ví dụ từ \(a&lt;b\) suy ra \(a+3&lt;b+3\) và \(-2a>-2b\). Với \(a>b>0\), nhân lần lượt với \(a,b\) cho \(a^2>ab>b^2\). Không suy \(a^2>b^2\) nếu chưa biết dấu.
 
-> Không dừng ở nghiệm đại số: cần đối chiếu đơn vị, điều kiện nguyên/không âm và ý nghĩa “tối đa / tối thiểu” trong ngữ cảnh.
+**Ví dụ – Chứng minh bằng nhiều bước.** Cho a&lt;b. Từ a&lt;b suy \(3a&lt;3b\), cộng 2 được \(3a+2&lt;3b+2\). Vì 2&lt;5 nên \(3b+2&lt;3b+5\). Bắc cầu: \(3a+2&lt;3b+5\). Nhân a&lt;b với -2 cho \(-2a>-2b\); cộng 4 rồi dùng 4>1, được \(-2a+4>-2b+1\).
 
-### 3.7. Củng cố – nhiều điều kiện đồng thời
+**So sánh hai biểu thức khác dạng.** Cho a>b. Khi đó \(2a+3>(a+b)+3\) vì hiệu bằng a−b>0. Nếu a&lt;b và c&lt;d thì a+c&lt;b+c&lt;b+d. Nếu thêm a,c>0, thì ac&lt;bc&lt;bd. Không kết luận về tích khi chưa biết dấu thích hợp.
 
-Khi cần tìm các giá trị thỏa mãn đồng thời nhiều bất phương trình một ẩn, giải từng bất phương trình rồi lấy **giao** các tập nghiệm.
+**Bình phương không âm (vận dụng).** Với mọi x thực, \(x^2-4x+5=(x-2)^2+1\ge1\); dấu bằng khi x=2. Với a,b không âm, \((\sqrt a-\sqrt b)^2\ge0\) cho \((a+b)/2\ge\sqrt{ab}\), dấu bằng khi a=b. Bất đẳng thức trung bình cộng – trung bình nhân là đọc thêm SGK, dùng sau khi đã học căn bậc hai, không thêm vào Core.
 
-> Đây là phần **Củng cố**: hữu ích cho bài toán có nhiều điều kiện nhưng không tạo thêm một chuẩn đánh giá bắt buộc riêng trong phiên bản hiện tại.
+<div data-thcs-cd-application="EQ08MICRO_009">Vận dụng chưa tải.</div>
 
-#### Trực quan – giao các tập nghiệm
+## 4. Bất phương trình bậc nhất
 
-![Minh họa giao của hai tập nghiệm trên trục số](../../assets/infographics/08/08-06-giao-tap-nghiem.svg)
+### 4.1. Nghiệm và quy tắc giải
 
-Nếu bài toán yêu cầu nhiều điều kiện phải đúng **đồng thời**, ta chỉ giữ phần nằm trong **tất cả** các tập nghiệm. Ví dụ trên:
+<span id="35-bat-phuong-trinh-bac-nhat-mot-an"></span>
 
-`x > -2` và `x ≤ 3`  →  `-2 < x ≤ 3`.
+> **ĐỊNH NGHĨA — Bất phương trình bậc nhất**
+>
+> Bất phương trình bậc nhất một ẩn có dạng \(ax+b&lt;0,\ ax+b>0,\ ax+b\le0\) hoặc \(ax+b\ge0\), với \(a\ne0\). Một số là nghiệm nếu thay vào làm bất phương trình trở thành khẳng định đúng.
 
-Đây chính là ý nghĩa trực quan của phép **giao** các tập nghiệm.
+Ví dụ \(3(x-2)-5x\le4\) dẫn đến \(-2x\le10\). Chia cho \(-2\) phải đổi chiều, được \(x\ge-5\). Dấu bằng vẫn được giữ. Không đổi chiều chỉ vì chuyển vế.
 
----
+**Ví dụ – Triệt tiêu bậc hai.** Giải \((x+1)(2x-3)>2x^2-5x+1\). Khai triển trái: \(2x^2-x-3\). Trừ \(2x^2\) ở hai vế được \(4x>4\), hay x>1. Với \((x-1)/2-(x+2)/3\le1\), nhân cả hai vế với 6 dương, được \(3(x-1)-2(x+2)\le6\), suy x≤13. Không áp dụng quy tắc phương trình tích cho bất phương trình tích.
 
-## 🔗 4. Kiến thức liên quan
+**Tìm điều kiện của nghiệm cho trước.** Phương trình \(x+2=m-1\) có nghiệm x=m−3. Để nghiệm lớn hơn 2 thì m−3>2, tức m>5. Đây là dạng vận dụng bất phương trình vào nghiệm phương trình, không cần biện luận tham số đầy đủ.
 
-**Cần nắm trước:**
+Nếu hệ số \(x\) bằng 0 sau thu gọn, xét khẳng định còn lại: đúng thì mọi số thực là nghiệm (nếu biểu thức luôn xác định), sai thì vô nghiệm.
 
-- [04. Biểu thức và biến đổi đại số](../04-bieu-thuc-dai-so/index.md)
-- [06. Phân tích đa thức thành nhân tử](../06-phan-tich-da-thuc/index.md)
-- [07. Phân thức đại số](../07-phan-thuc-dai-so/index.md)
-- Biến đổi và rút gọn biểu thức
+<div data-thcs-cd-application="EQ08MICRO_011">Vận dụng chưa tải.</div>
 
-**Học tiếp / liên hệ:**
+### 4.2. Biểu diễn tập nghiệm
 
-- [09. Hệ phương trình bậc nhất hai ẩn](../09-he-phuong-trinh/index.md)
-- [10. Hàm số và đồ thị](../10-ham-so-do-thi/index.md)
-- [12. Phương trình bậc hai & Viète](../12-phuong-trinh-bac-hai-viete/index.md)
-- [24. Bài toán thực tế và mô hình hóa](../24-bai-toan-thuc-te/index.md)
+<span id="truc-quan-bieu-dien-tap-nghiem-tren-truc-so"></span>
 
-**Mạch kiến thức:**
+![Điểm rỗng, điểm đặc và hướng của tập nghiệm](../../assets/infographics/08/08-05-truc-so-bat-phuong-trinh.svg)
 
-`04 Biểu thức` → `06 Phân tích đa thức` → **`08 Phương trình & bất phương trình`** → `09 Hệ phương trình` / `10 Hàm số` → `24 Mô hình hóa`.
+Dấu \(&lt;,>\) không lấy mốc biên nên dùng điểm rỗng; \(\le,\ge\) lấy mốc nên dùng điểm đặc. Phần về trái biểu diễn các giá trị nhỏ hơn, phần về phải biểu diễn các giá trị lớn hơn.
 
----
+Ví dụ \(x&lt;-3\) không lấy \(-3\), tô về trái. Còn \(x\ge2\) lấy 2, tô về phải. Kiểm đồng thời mốc và hướng.
 
-## 🧩 5. Các dạng bài cần nắm vững
+<div data-thcs-cd-application="EQ08MICRO_012">Vận dụng chưa tải.</div>
 
-### Infographic – Dạng bài và lỗi sai
+### 4.3. Củng cố và mở rộng
+
+<span id="37-cung-co-nhieu-ieu-kien-ong-thoi"></span>
+<span id="truc-quan-giao-cac-tap-nghiem"></span>
+<span id="35a-vi-sao-khong-uoc-nhan-voi-bieu-thuc-chua-biet-dau-mo-rong"></span>
+
+Nếu nhiều điều kiện phải đúng đồng thời, giải từng bất phương trình và lấy phần chung. Ví dụ \(x>-2\) và \(x\le3\) cho \(-2&lt;x\le3\).
+
+![Giao của hai tập nghiệm trên trục số](../../assets/infographics/08/08-06-giao-tap-nghiem.svg)
+
+Không nhân hoặc chia bất phương trình cho biểu thức chưa biết dấu mà tự quyết định chiều. Ví dụ mở rộng \(\frac{x}{x-1}>1\), điều kiện \(x\ne1\). Chuyển vế được \(\frac1{x-1}>0\), suy ra \(x>1\). Nếu nhân thẳng với \(x-1\) và luôn giữ chiều sẽ nhận sai \(x=0\). Phần này là củng cố/mở rộng, không gán thêm Core readiness.
+
+## 5. Lập mô hình
+
+### 5.1. Lập phương trình
+
+> **QUY TẮC — Giải bài toán bằng phương trình**
+>
+> Chọn ẩn, ghi đơn vị và điều kiện; biểu diễn đại lượng còn lại theo ẩn, lập phương trình từ quan hệ trong đề; giải, kiểm nghiệm và kết luận bằng lời.
+
+Một tổ làm đúng kế hoạch trong 4 ngày, 6 ngày sau mỗi ngày làm thêm 3 sản phẩm; tổng 238 sản phẩm. Gọi \(x\) là số sản phẩm dự định mỗi ngày, \(x\) nguyên dương. Ta có \(4x+6(x+3)=238\), nên \(10x=220\), \(x=22\). Kiểm \(4\cdot22+6\cdot25=238\). Vậy kế hoạch là 22 sản phẩm mỗi ngày.
+
+**Ví dụ – Đổi đại lượng và so sánh.** Công thức đổi nhiệt độ \(C=\frac59(F-32)\). Nếu C=20 thì \(20=\frac59(F-32)\), suy F=68. Bài toán tuổi: mẹ hiện gấp 3 lần tuổi con, sau 8 năm tổng tuổi hai người là 64. Gọi x là tuổi con hiện nay (x nguyên dương nếu tuổi tính tròn năm); lập \(x+8+3x+8=64\), được x=12, mẹ 36 tuổi. Đối chiếu sau 8 năm: 20+44=64.
+
+Khi chuyển động đều dùng \(s=vt\); với năng suất không đổi, sản lượng bằng năng suất nhân thời gian. Thống nhất đơn vị. Không làm tròn tùy ý để biến một nghiệm không phù hợp thành phù hợp.
+
+**Ví dụ – Lối đi trong vườn.** Vườn vuông cạnh 18 m, lối đi đều rộng x m ở bốn phía bên trong, phần đất còn lại là hình vuông diện tích 196 m². Điều kiện 0&lt;x&lt;9. Lập \((18-2x)^2=196\), đưa về \((18-2x-14)(18-2x+14)=0\). Hai nghiệm x=2 và x=16; chỉ x=2 phù hợp. Với lối đi chỉ ở hai cạnh, phải biểu diễn riêng hai kích thước phần còn lại.
+
+**Ví dụ – Công thức chứa mẫu.** Chi phí giả định \(C=20p/(100-p)\) triệu đồng để xử lý p% lượng chất trong mô hình, \(0\le p&lt;100\). Nếu C=80, lập \(20p=80(100-p)\) được p=80, hợp điều kiện. Không nhận p=100 vì mẫu bằng 0.
+
+**Ví dụ – Làm chung rồi làm riêng.** Hai người cùng làm xong việc trong 6 giờ. Sau khi cùng làm 3 giờ, A nghỉ và B làm thêm 8 giờ thì xong. Gọi x>0 là thời gian A làm riêng (giờ), năng suất B là \(1/6-1/x>0\). Phần việc còn lại sau 3 giờ là 1/2, nên \(8(1/6-1/x)=1/2\). Giải được x=48/5 giờ; năng suất B=1/16, B mất 16 giờ. Kiểm tổng hai năng suất bằng 1/6. Có thể chọn ngay năng suất làm ẩn để giảm biến đổi phân thức.
+
+<div data-thcs-cd-application="EQ08MICRO_015">Vận dụng chưa tải.</div>
+
+### 5.2. Lập bất phương trình
+
+<span id="36-ung-dung-lap-bat-phuong-trinh-tu-bai-toan"></span>
+
+Các từ không vượt quá, ít nhất, tối đa, tối thiểu thường biểu diễn ràng buộc. Một thùng chịu tối đa 18 kg, đã có 6 kg, mỗi hộp thêm vào nặng 1,5 kg. Gọi \(x\) là số hộp thêm, nguyên không âm. Ta có \(6+1{,}5x\le18\), suy ra \(x\le8\). Nhiều nhất thêm 8 hộp.
+
+Nếu cận không nguyên, chọn số nguyên lớn nhất hoặc nhỏ nhất phù hợp đúng dấu, không làm tròn theo thói quen. Đối chiếu tất cả điều kiện thực tế.
+
+**Điểm tối thiểu.** Một trò chơi 20 lượt, đúng +3 điểm, sai −1 điểm, phải thực hiện đủ, điểm khởi đầu 5. Gọi x là số lượt đúng (nguyên, 0≤x≤20). Muốn ít nhất 35 điểm: \(5+3x-(20-x)\ge35\), suy x≥12,5; cần ít nhất 13 lượt đúng. Kiểm 12 lượt cho 33 điểm, 13 lượt cho 37 điểm.
+
+**Ràng buộc chi phí theo bậc.** Gói A thu 30 nghìn đồng gồm 20 phút đầu, mỗi phút tiếp theo 2 nghìn đồng; B thu cố định 40 nghìn và 1 nghìn/phút từ đầu. Với \(0\le t\le20\), A luôn rẻ hơn. Khi t>20, A có giá \(30+2(t-20)=2t-10\), B là \(40+t\). Hai gói bằng giá tại t=50; A rẻ hơn khi t&lt;50, B rẻ hơn khi t>50. Phải xét đúng miền của mỗi công thức.
+
+**Tìm mức nguyên tối thiểu từ trung bình đã làm tròn.** Bốn bài có điểm nguyên từ 0 đến 10. Trung bình ba bài đầu làm tròn đến một chữ số thập phân là 6,7. Tổng điểm nguyên S thỏa \(6{,}65\le S/3&lt;6{,}75\), suy S=20. Muốn trung bình bốn bài sau khi làm tròn đến một chữ số thập phân ít nhất 7,0 thì \((20+x)/4\ge6{,}95\), suy x≥7,8; cần x≥8. Nếu đề yêu cầu trung bình chính xác ít nhất 7 thì cũng cần x≥8 trong ví dụ này. Không coi 6,7 là trung bình chính xác nếu dữ kiện nói đã làm tròn.
+
+**Lãi suất giả định và tải trọng.** Cần lãi đơn ít nhất 12 triệu/năm với lãi suất giả định 5%/năm, vốn x triệu: \(0{,}05x\ge12\), x≥240. Xe tải giới hạn 510 kg, người lái 65 kg, mỗi thùng 27 kg và không có tải khác: \(65+27n\le510\), n nguyên không âm, n≤445/27, tối đa 16 thùng. Tính cả những tải trọng được đề nêu.
+
+**Ôn lại:**
+
+<span id="4-kien-thuc-lien-quan"></span>
+<span id="6-on-tap-va-chuyen-giao-thi-vao-lop-10"></span>
+<span id="8-luyen-tap-tiep-theo"></span>
+<span id="9-tu-kiem-tra-muc-o-san-sang"></span>
+<span id="10-lien-ket-roadmap"></span>
+<span id="11-ieu-kien-hoan-thanh"></span>
+<span id="tiep-tuc-hoc"></span>
+
+[CĐ07 – Phân thức](../07-phan-thuc-dai-so/index.md) · [CĐ09 – Hệ phương trình](../09-he-phuong-trinh/index.md) · [CĐ10 – Hàm số](../10-ham-so-do-thi/index.md) · [CĐ24 – Mô hình hóa](../24-bai-toan-thuc-te/index.md).
+
+## Các dạng bài cần nắm vững { #5-cac-dang-bai-can-nam-vung }
+
+**Infographic – Dạng bài và lỗi sai**
 
 ![Dạng bài trọng tâm và lỗi sai Chuyên đề 08](../../assets/infographics/08/08-04-dang-bai-loi-sai.svg)
 
@@ -278,9 +254,9 @@ Nếu bài toán yêu cầu nhiều điều kiện phải đúng **đồng thờ
 
 ---
 
-### Ví dụ mẫu
+### Ví dụ mẫu { #vi-du-mau }
 
-#### Ví dụ 1 — Phương trình bậc nhất
+#### Ví dụ 1 — Phương trình bậc nhất { #vi-du-1-phuong-trinh-bac-nhat }
 
 [
 3x-5=10
@@ -290,7 +266,7 @@ Nếu bài toán yêu cầu nhiều điều kiện phải đúng **đồng thờ
 3x=15\Rightarrow x=5.
 ]
 
-#### Ví dụ 2 — Biến đổi rồi mới dùng tính chất tích bằng (0)
+#### Ví dụ 2 — Biến đổi rồi mới dùng tính chất tích bằng (0) { #vi-du-2-bien-oi-roi-moi-dung-tinh-chat-tich-bang-0 }
 
 Giải:
 
@@ -318,7 +294,7 @@ x=2\quad\text{hoặc}\quad x=3.
 
 > Điểm cần học ở ví dụ này là **tạo được dạng tích**; chỉ sau đó mới dùng tính chất tích bằng (0).
 
-#### Ví dụ 3 — Thu gọn rồi mới giải bất phương trình
+#### Ví dụ 3 — Thu gọn rồi mới giải bất phương trình { #vi-du-3-thu-gon-roi-moi-giai-bat-phuong-trinh }
 
 Giải:
 
@@ -344,7 +320,7 @@ x\ge-5.
 
 > Không đổi chiều ở bước bỏ ngoặc hay chuyển vế; chỉ đổi chiều khi **nhân hoặc chia hai vế cho số âm**.
 
-#### Ví dụ 4 — Mô hình hóa bằng một ẩn
+#### Ví dụ 4 — Mô hình hóa bằng một ẩn { #vi-du-4-mo-hinh-hoa-bang-mot-an }
 
 Một tổ dự định làm cùng một số sản phẩm mỗi ngày. Trong 4 ngày đầu tổ làm đúng kế hoạch; 6 ngày sau, mỗi ngày làm nhiều hơn kế hoạch 3 sản phẩm. Sau 10 ngày tổ làm được 238 sản phẩm. Hỏi theo kế hoạch mỗi ngày tổ làm bao nhiêu sản phẩm?
 
@@ -372,7 +348,7 @@ Kiểm tra: (4\cdot22+6\cdot25=88+150=238). Vậy theo kế hoạch tổ làm **
 
 ---
 
-## 🚀 6. Ôn tập và chuyển giao thi vào lớp 10
+## 6. Dạng bài thi vào lớp 10 { #6-dang-bai-thi-vao-lop-10 }
 
 | Nhóm bài | Vai trò trong lộ trình | Kỹ năng cần đạt |
 |---|---|---|
@@ -387,96 +363,4 @@ Kiểm tra: (4\cdot22+6\cdot25=88+150=238). Vậy theo kế hoạch tổ làm **
 
 ---
 
-## ⚠️ 7. Lỗi sai thường gặp
-
-!!! warning "5 lỗi cần kiểm tra trước khi nộp bài"
-
-    1. Quên điều kiện xác định khi mẫu chứa ẩn.
-    2. Khử mẫu nhưng không kiểm tra nghiệm với điều kiện xác định.
-    3. Quên đổi chiều bất phương trình khi nhân/chia với số âm.
-    4. Phân tích tích sai dấu hoặc bỏ sót nghiệm.
-    5. Lập phương trình đúng nhưng kết luận không phù hợp với điều kiện thực tế.
-
----
-
-## 📝 8. Luyện tập tiếp theo
-
-Micro-practice trong các Learning Cards dùng để kiểm tra nhanh ngay sau khi học. Khi muốn luyện sâu hơn, luyện từng skill hoặc làm bài tự luận, hãy chuyển sang **Practice Room**.
-
-[🎯 Mở Practice Room – Chuyên đề 08](bai-tap.md){ .md-button .md-button--primary }
-
-Trong Practice Room:
-
-- **Luyện nhanh tương tác:** Practice Engine chọn câu từ ngân hàng lớn, có feedback, gợi ý và Tutor.
-- **Luyện tự luận & trình bày:** tự giải trên giấy/vở rồi mở gợi ý hoặc lời giải để tự đối chiếu.
-- Core / Entrance10 / Challenge được tách rõ.
-
-!!! info "Phân biệt mục đích"
-    Micro-practice kiểm tra hiểu ngay; Practice Room dùng để **rèn kỹ năng**. Kết quả luyện tập là formative evidence, không phải điểm kiểm tra cuối chuyên đề.
-
----
-
-## ✅ 9. Tự kiểm tra mức độ sẵn sàng
-
-Khi đã luyện tương đối chắc, hãy làm **Core Readiness Check**.
-
-[✅ Bắt đầu Core Readiness Check](tu-kiem-tra.md){ .md-button .md-button--primary }
-
-Trong Readiness Check:
-
-- không hint và không Tutor khi đang làm;
-- không báo đúng/sai từng câu;
-- chỉ chấm sau khi bấm **Nộp bài**;
-- kết quả phân tích theo assessed skill;
-- là **Soft Mastery**: không khóa chuyên đề tiếp theo;
-- Entrance10 / Challenge không tính vào Core readiness.
-
----
-
-## 🔄 10. Liên kết Roadmap
-
-**← Trước:** [07. Phân thức đại số](../07-phan-thuc-dai-so/index.md)
-
-**→ Tiếp theo:** [09. Hệ phương trình bậc nhất hai ẩn](../09-he-phuong-trinh/index.md)
-
-**Liên hệ gần:**
-
-- [04. Biểu thức và biến đổi đại số](../04-bieu-thuc-dai-so/index.md)
-- [06. Phân tích đa thức thành nhân tử](../06-phan-tich-da-thuc/index.md)
-- [10. Hàm số và đồ thị](../10-ham-so-do-thi/index.md)
-- [24. Bài toán thực tế và mô hình hóa](../24-bai-toan-thuc-te/index.md)
-
-- **✏️ Luyện tập:** [Bài tập Chuyên đề 08](bai-tap.md)
-- **✅ Tự kiểm tra:** [Tự kiểm tra Chuyên đề 08](tu-kiem-tra.md)
-
----
-
-## 🏁 11. Điều kiện hoàn thành
-
-Chuyên đề được xem là **đủ sẵn sàng để học tiếp** khi học sinh có phần lớn các bằng chứng sau:
-
-- [ ] Hiểu và giải thích được các quy tắc Core của chuyên đề.
-- [ ] Làm tương đối ổn định các skill Core trong Practice Room.
-- [ ] Không lặp lại ổn định cùng một lỗi nền tảng sau khi đã được chữa.
-- [ ] Core Readiness Check đạt khoảng **80%** hoặc học sinh đã hiểu và chữa được các lỗi còn lại.
-- [ ] Có thể trình bày ít nhất một số bài tự luận Core mà không mở lời giải trước.
-
-!!! note "Soft Mastery"
-    Không cần đạt 100% mới được học tiếp. Nếu Readiness Check cho thấy một vài kỹ năng còn yếu, hệ thống khuyến nghị luyện lại đúng kỹ năng đó; học sinh vẫn có thể chuyển sang chuyên đề tiếp theo.
-
-!!! warning "Core độc lập Extension"
-    Entrance10 và Specialized-Challenge không phải điều kiện để hoàn thành KNTT Core.
-
----
-
-## ➡️ Tiếp tục học
-
-<div class="topic-workspace-actions" markdown>
-
-[🎯 Sang Phòng Luyện Tập](bai-tap.md){ .md-button .md-button--primary }
-
-[✅ Kiểm Tra Độ Sẵn Sàng](tu-kiem-tra.md){ .md-button }
-
-[→ 09 – Hệ phương trình bậc nhất hai ẩn](../09-he-phuong-trinh/index.md){ .md-button }
-
-</div>
+Tham chiếu vị trí bài luyện: giữ mapping CT08 trong hooks/entrance10_links_r20.py (6 dòng, WX08-EQI-002). Kiểm lại nội dung thực, role và đích mở ở bước coverage; bằng chứng hai đề chỉ là mẫu nhỏ như ghi ở trên.
