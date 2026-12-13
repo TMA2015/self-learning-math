@@ -59,6 +59,10 @@ Có:
 - biến cố không thể: không thể xảy ra;
 - biến cố ngẫu nhiên: có thể xảy ra hoặc không.
 
+**Phân loại ở lớp 7.** Chưa cần tính xác suất để phân loại. Gieo hai xúc xắc thông thường, tổng nằm từ 2 đến 12, tích không vượt 36, hiệu tuyệt đối không vượt 5. Vì vậy “tổng lớn hơn 1” chắc chắn, “tích lớn hơn 36” không thể; “tổng bằng 7” ngẫu nhiên vì (1;6) thỏa còn (1;1) không thỏa. Một biến cố rất dễ xảy ra vẫn là ngẫu nhiên nếu có kết quả làm nó không xảy ra.
+
+**Thiết kế tình huống.** Hộp I chỉ có bi xanh; lấy một viên từ mỗi hộp I và II không rỗng, mọi viên đều có thể được lấy. Để biến cố “có ít nhất một bi đỏ” chắc chắn, hộp II chỉ chứa bi đỏ; để không thể, hộp II không có bi đỏ; để ngẫu nhiên, hộp II có cả bi đỏ và bi không đỏ. Kiểm bằng một kết quả thỏa và một kết quả không thỏa.
+
 <div data-thcs-cd-application="PRO23MICRO_004">Vận dụng chưa tải.</div>
 
 <div data-thcs-cd-application="PRO23MICRO_005">Vận dụng chưa tải.</div>
@@ -117,6 +121,14 @@ Nếu trong một loạt thử không có lần nào xảy ra sự kiện thì x
 ## 3. Xác suất đồng khả năng
 
 ### 3.1. Công thức và điều kiện
+
+**Làm quen xác suất ở lớp 7.** Xác suất là số từ 0 đến 1, có thể viết dạng phân số, thập phân hoặc phần trăm. Càng gần 1, khả năng xảy ra càng lớn; càng gần 0, càng nhỏ. Ví dụ ba dự báo giả định có xác suất mưa lần lượt 3/5, 0,45 và 55%; đổi thành 60%, 45%, 55% để so sánh. Xác suất 60% không có nghĩa chắc chắn sẽ mưa.
+
+Nếu có k biến cố đồng khả năng và mỗi lần thử luôn xảy ra đúng một trong k biến cố đó, xác suất mỗi biến cố là 1/k. Với đồng xu cân đối, hai biến cố ngửa và sấp thỏa điều kiện, mỗi biến cố có xác suất 1/2. Với vòng quay 8 ô bằng nhau ghi 1–8, giả sử mỗi ô đồng khả năng, số 6 có xác suất 1/8. Nếu các ô 1–2 được 100 điểm, 3–4 được 200, 5–6 được 300, 7–8 được 400, bốn nhóm điểm có cùng hai ô và luôn xảy ra đúng một nhóm; mỗi mức điểm có xác suất 1/4.
+
+Không dùng 1/k chỉ vì có k tên biến cố. Hai biến cố “ra số chẵn” và “ra số lớn hơn 3” khi gieo một xúc xắc cân đối có khả năng như nhau, nhưng có thể cùng xảy ra (4) hoặc cùng không xảy ra (1). Lập luận rằng chúng là hai biến cố duy nhất loại trừ nhau là sai. Nếu có 3 bi đỏ, 7 bi xanh cùng kích thước và mỗi viên đồng khả năng, xanh có khả năng xuất hiện nhiều hơn đỏ, dù chỉ có hai màu.
+
+Cách viết không gian mẫu và công thức tổng quát dưới đây nối tiếp sang lớp 8–9; ở lớp 7 ưu tiên lập luận 0, 1 và các nhóm đồng khả năng trong tình huống đơn giản.
 
 <span id="34-xac-suat-co-ien"></span>
 
@@ -284,7 +296,7 @@ Từ số lần biến cố xảy ra trong `n` lần thử, tính `m/n` và di�
 
 ### Dạng 3. Biến cố chắc chắn và không thể { #dang-3-bien-co-chac-chan-va-khong-the }
 
-Nhận biết nhanh qua điều kiện của phép thử.
+Nhận biết qua điều kiện của phép thử; ở lớp 7 cần phân loại cả biến cố ngẫu nhiên, nêu được kết quả thỏa và không thỏa, so sánh khả năng và tính 1/k khi k biến cố đồng khả năng, đúng một xảy ra.
 
 ### Dạng 4. Tung đồng xu / gieo xúc xắc nhiều lần { #dang-4-tung-ong-xu-gieo-xuc-xac-nhieu-lan }
 
