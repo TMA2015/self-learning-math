@@ -12,7 +12,8 @@ assert len(SLUGS)==25
 PAPERS={1:"tu-kiem-tra",22:"tu-kiem-tra",24:"tu-kiem-tra",25:"tu-kiem-tra",2:"tu-kiem-tra-tu-luan",3:"tu-kiem-tra-tu-luan",21:"tu-kiem-tra-tu-luan",23:"tu-kiem-tra-tu-luan"}
 
 def go(page,route):
-    response=page.goto(BASE+route,wait_until="domcontentloaded",timeout=30000)
+    print("GOLDEN CASE",route,flush=True)
+    response=page.goto(BASE+route,wait_until="load",timeout=30000)
     assert response and response.ok,route
 
 with sync_playwright() as pw:
@@ -32,12 +33,26 @@ with sync_playwright() as pw:
             page=ctx.new_page()
             go(page,"kien-thuc/")
             page.evaluate("""()=>localStorage.setItem('topic-release-sentinel','untouched')""")
-            sample=SLUGS if engine=="chromium" and width==390 else [SLUGS[i-1] for i in (1,4,10,19,21,25)]
+            sample=SLUGS if engine=="chromium" and width==390 else [SLUGS[i-1] for i in (1,4,8,10,19,21,25)]
             for slug in sample:
                 go(page,"kien-thuc/"+slug+"/")
+                boundary=page.evaluate("""()=>{const s=document.querySelector('[data-thcs-cd-golden-start]'),e=document.querySelector('[data-thcs-cd-golden-end]');return {ok:!!s&&!!e&&s.parentElement===e.parentElement&&s.parentElement.matches('article.md-typeset'),start:s?.outerHTML,end:e?.outerHTML}}""")
+                assert boundary["ok"],(slug,"invalid rendered article boundary",boundary)
                 page.locator("[data-thcs-cd-golden-start][data-r3-ready='1']").wait_for(state="attached",timeout=15000)
-                assert page.locator("[data-topic01-module-layout]").count()==1,slug
-                assert page.evaluate("document.documentElement.scrollWidth<=document.documentElement.clientWidth+2"),slug
+                layout=page.locator("[data-topic01-module-layout]")
+                assert layout.count()==1,slug
+                source=(Path("docs/kien-thuc")/slug/"index.md").read_text(encoding="utf8").split("\n**Ôn lại:**",1)[0]
+                groups=re.split(r"(?m)^## \d+\. ",source)[1:]
+                modules=layout.locator("[data-topic01-module-tab]")
+                assert modules.count()==len(groups),slug
+                for i,group in enumerate(groups):
+                    modules.nth(i).click()
+                    panel=layout.locator(f'[data-topic01-module-panel="{i+1}"]')
+                    subs=panel.locator("[data-topic01-subtab]")
+                    assert subs.count()==len(re.findall(r"(?m)^### \d+\.\d+\. ",group)),(slug,i)
+                    for j in range(subs.count()):
+                        subs.nth(j).click()
+                        assert page.evaluate("document.documentElement.scrollWidth<=document.documentElement.clientWidth+2"),(slug,i,j)
                 assert page.locator(".math-topic-exam-link,.math-topic-exam-pending,.math-knowledge-exam-actions").count()==0,slug
                 assert page.locator('[id="5-cac-dang-bai-can-nam-vung"]').count()==1,slug
                 assert page.locator('[id="6-dang-bai-thi-vao-lop-10"],[id="6-bai-tap-chuyen-tiep-len-toan-10"]').count()==1,slug

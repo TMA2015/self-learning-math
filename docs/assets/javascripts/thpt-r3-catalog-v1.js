@@ -604,6 +604,15 @@
    }
    if(a.getAttribute("href")==="#bai-tu-luan")shortcut=true;
   }
+  // The Golden banner is intentionally removed. If it held the only
+  // Written entry, restore the ordinary jump (not a fifth navigation
+  // button or a model group) from the actual canonical role projection.
+  if(pilot&&!shortcut&&data.items.some(q=>q.role==="written")){
+   const nav=article.querySelector(".topic01-release-nav");
+   if(!nav)throw Error("THCS_TOPIC_WRITTEN_NAV");
+   const p=el("p",""),a=el("a","","Bài tập tự luận");
+   a.href="#bai-tu-luan";p.append(a);nav.after(p);
+  }
   if(!pilot&&(!shortcut||sections.anchor)){
    const p=el("p","");
    if(!shortcut){const a=el("a","md-button","Bài tập tự luận");a.href="#bai-tu-luan";p.append(a);}

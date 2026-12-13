@@ -66,7 +66,7 @@ Mỗi Chuyên đề có một bản thảo Kiến thức canonical. Chuyên đ�
 | Luyện tập | Chỉ bài tương tác và tự luận thông thường; Core là cấp độ đầu tiên của Luyện tập, tiếp đến vận dụng, phối hợp và nâng cao theo quy cách hiện hành. Không có trang Core riêng; bài mỏ neo tổ chức trong Thư viện. |
 | Tự kiểm tra | Câu hỏi đánh giá phạm vi Chuyên đề, nộp toàn lượt và nhận kết quả đúng mode. |
 
-Không ghép nguyên các bài SGK thành Chuyên đề; tổ chức từ nền đến kiến thức mới, từ dễ đến khái quát hoặc từ vấn đề đến công cụ; mở mảng mới bằng liên hệ có nghĩa với mảng trước khi phù hợp. Đủ kiến thức bắt buộc trong phạm vi. Một bài SGK có thể thuộc nhiều CĐ; xác minh bằng nội dung thực, không chỉ đếm ID. Dùng Golden Adaptive Knowledge Tabs theo số mảng thực tế, không ép mỗi CĐ có cùng số mục.
+Không ghép nguyên các bài SGK thành Chuyên đề; tổ chức từ nền đến kiến thức mới, từ dễ đến khái quát hoặc từ vấn đề đến công cụ; mở mảng mới bằng liên hệ có nghĩa với mảng trước khi phù hợp. Đủ kiến thức bắt buộc trong phạm vi. Một bài SGK có thể thuộc nhiều CĐ; xác minh bằng nội dung thực, không chỉ đếm ID. Dùng Golden Adaptive Knowledge Tabs theo số mảng thực tế, không ép mỗi CĐ có cùng số mục. Với 25 CĐ THCS theo quyết định Owner 11/12/2026 (#1217), hai mục bản thảo “Các dạng bài cần nắm vững” và “Dạng bài thi vào lớp 10” (CĐ22: bài tập chuyển tiếp) giữ đầy đủ tại nguồn canonical để đối chiếu độ phủ; không đưa lại vào tab hoặc DOM ẩn của trang Kiến thức. Bảo toàn ID liên kết lịch sử và kiểm các đích bài tập theo vai trò thực.
 
 - [ ] Đọc các phần SGK liên quan và Golden CĐ phù hợp; xác định kiến thức phải bao phủ và mạch tổ chức.
 - [ ] Viết Kiến thức đủ, liền mạch, tự đứng vững; ví dụ, Vận dụng, lỗi thường gặp và hình phục vụ đúng ý đang học.

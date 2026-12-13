@@ -647,7 +647,13 @@ async function submit(page,card,item){
     const topicPayload=await p.locator("#slm-r3-lower-topic-projection").evaluate(n=>JSON.parse(n.textContent));
     assert.equal(topicPayload.topic,g.number,"Topic route identity "+g.number);
     assert(topicPayload.items.every(q=>q.primaryTopic===g.number),"Missing or mismatched primary topic "+g.number);
-    await topicWritten.waitFor();assert(await p.locator('article.md-typeset a[href="#bai-tu-luan"]').count()>0,"Direct topic Written entry "+g.number);
+    await topicWritten.waitFor();
+    const ordinary=g.items.filter(q=>q.role==="written"),entry=p.locator('article.md-typeset a[href="#bai-tu-luan"]:visible');
+    if(ordinary.length){
+     assert(await entry.count()>0,"Direct topic Written entry "+g.number);
+     await entry.first().click();assert.equal(new URL(p.url()).hash,"#bai-tu-luan");
+     assert.equal(await topicWritten.getAttribute("id"),"bai-tu-luan");
+    }else if(golden){assert.equal(await topicWritten.locator("[data-thpt-canonical-item],[data-slm-library-item]").count(),0,"No invented ordinary Written "+g.number);}
     for(const role of ["written","anchor"]){
      const section=role==="written"?topicWritten:p.locator('[data-slm-lower-topic-models][data-ready="1"]');
      const records=g.items.filter(q=>q.role===role);
