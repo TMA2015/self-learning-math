@@ -88,13 +88,15 @@ Giá trị \(P(0)\) là hệ số tự do, nên đa thức có hệ số tự do
 >
 > Đơn thức là tích của một số với các biến có số mũ nguyên không âm. Thu gọn bằng cách nhân thừa số số và gộp lũy thừa cùng biến. Bậc của đơn thức khác 0 là tổng số mũ của các biến.
 
+Phân biệt đơn thức và đơn thức thu gọn: \(3x^2y(-2xy^3)\) là đơn thức chưa thu gọn; nhân hai hệ số và gộp từng biến được \(-6x^3y^4\), bậc 7. Hệ số có thể là số vô tỉ: \((2+\sqrt3)xy\) là đơn thức vì \(2+\sqrt3\) là một số, còn \(x\sqrt y\) và \(x/y\) không phải đơn thức do biến nằm trong căn hoặc ở mẫu. Số khác 0 là đơn thức bậc 0; số 0 là đơn thức không có bậc. Hệ số của \(xy\) là 1, của \(-xy\) là -1.
+
 Với \(-5x^2y\), hệ số là \(-5\), phần biến là \(x^2y\), bậc \(2+1=3\). Khi nhân \(2x^2\cdot(-3x^3y)\), kết quả \(-6x^5y\), bậc 6.
 
 > **QUY TẮC — Đơn thức đồng dạng**
 >
 > Hai đơn thức khác 0 đồng dạng nếu có cùng phần biến, với số mũ từng biến giống nhau. Khi cộng hoặc trừ, gộp hệ số và giữ nguyên phần biến.
 
-Ví dụ \(4x^2y-7x^2y=-3x^2y\). Hai đơn thức \(x^2y\) và \(xy^2\) cùng bậc 3 nhưng không đồng dạng. Không được viết \(2x+3x^2=5x^3\).
+Ví dụ \(4x^2y-7x^2y=-3x^2y\). Hai đơn thức \(x^2y\) và \(xy^2\) cùng bậc 3 nhưng không đồng dạng. Không được viết \(2x+3x^2=5x^3\). Muốn chia các đơn thức thành nhóm đồng dạng, thu gọn từng đơn thức rồi so phần biến, không so tổng số mũ. Ví dụ \(2a^2b,-3ba^2,\frac12a^2b\) thuộc cùng nhóm và tổng bằng \(-\frac12a^2b\); \(ab^2\) ở nhóm khác. Nếu đề yêu cầu tính giá trị của tổng, tại \(a=-2,b=3\) ta được \(-6\).
 
 <div data-thcs-cd-application="ALG04MICRO_004">Vận dụng chưa tải.</div>
 
@@ -110,6 +112,10 @@ Ví dụ:
 4x^2y-xy^2-4x^2y+2xy+3=-xy^2+2xy+3.
 \]
 Đa thức có bậc 3. Với \(x=2,y=-1\), giá trị của \(2xy+y^2\) là \(2\cdot2\cdot(-1)+(-1)^2=-3\). Nếu biểu thức mô tả diện tích, phải giữ điều kiện độ dài dương.
+
+**Ví dụ – Đếm hạng tử có thể có.** Một đa thức thu gọn hai biến x,y có bậc 2 chỉ có thể chứa các phần biến \(x^2,xy,y^2,x,y\) và hạng tử tự do. Tối đa 3 hạng tử bậc 2, 2 hạng tử bậc 1 và 6 hạng tử khác 0 tất cả. Ví dụ \(x^2+xy+y^2+x+y+1\) đạt cả ba giới hạn. Đa thức thu gọn có thể có nhiều hạng tử cùng bậc nhưng không đồng dạng.
+
+**Ví dụ – Hai cách lập biểu thức.** Hình chữ L được ghép bởi hai hình chữ nhật kề nhau, cùng đáy nằm trên một đường thẳng: bên trái rộng 3y, cao 2x; bên phải rộng y, cao 4x (x,y>0). Cộng hai diện tích được \(6xy+4xy=10xy\). Cũng có thể lấy hình bao rộng 4y, cao 4x rồi trừ phần khuyết rộng 3y, cao 2x: \(16xy-6xy=10xy\). Cả hai cách cho cùng một đa thức.
 
 Với đa thức một biến \(3x^2-2x+5-x^2+7x-3\), thu gọn được \(2x^2+5x+2\); nguyên tắc nhóm đúng phần biến không thay đổi.
 
@@ -143,7 +149,7 @@ Có thể đặt tính theo cột với đa thức một biến, xếp các hạ
 3x^3&4x^2&-x&+2
 \end{array}
 \]
-Đây là tổng của hai dòng đầu. Nếu tính hiệu, đổi dấu toàn bộ dòng dưới trước khi cộng. Phép cộng giao hoán, kết hợp, cộng đa thức 0 không đổi đa thức. Nếu \(P+X=Q\) thì \(X=Q-P\); nếu \(P-X=Q\) thì \(X=P-Q\). Ví dụ \(P=2x^2+x-3,\ Q=5x^2-1\), trường hợp thứ hai cho \(X=-3x^2+x-2\), kiểm \(P-X=Q\). Với nhiều biến, chỉ gộp hạng tử cùng phần biến. Chẳng hạn \((4x^2+3xy-2)-(x^2-5xy+4)=3x^2+8xy-6\).
+Đây là tổng của hai dòng đầu. Nếu tính hiệu, đổi dấu toàn bộ dòng dưới trước khi cộng. Phép cộng giao hoán, kết hợp, cộng đa thức 0 không đổi đa thức. Nếu \(P+X=Q\) thì \(X=Q-P\); nếu \(P-X=Q\) thì \(X=P-Q\). Ví dụ \(P=2x^2+x-3,\ Q=5x^2-1\), trường hợp thứ hai cho \(X=-3x^2+x-2\), kiểm \(P-X=Q\). Với nhiều biến, chỉ gộp hạng tử cùng phần biến. Nếu \(X-P=Q\) thì \(X=P+Q\). Có thể tính nhanh bằng giao hoán và kết hợp: \((x-y)+(y-z)+(z-x)=0\), do mọi hạng tử triệt tiêu. Để kiểm một bảng giá trị của hai đa thức, có thể thu gọn tổng hay hiệu trước rồi tính và so với số đã ghi; nếu tổng luôn bằng 20 mà một cột ghi hai giá trị 7 và 14 thì cột đó sai. Chẳng hạn \((4x^2+3xy-2)-(x^2-5xy+4)=3x^2+8xy-6\).
 
 <div data-thcs-cd-application="ALG04MICRO_008">Vận dụng chưa tải.</div>
 
@@ -173,6 +179,10 @@ Khi phối hợp nhiều phép tính, làm từng ngoặc rồi thu gọn:
 
 **Ví dụ – Lập đa thức hình học.** Hộp chữ nhật có kích thước x, x+1, x+2 (cm), x>0. Thể tích là \(x(x+1)(x+2)=x^3+3x^2+2x\) cm³; diện tích toàn phần \(2[x(x+1)+x(x+2)+(x+1)(x+2)]=6x^2+12x+4\) cm². Nếu mảnh vườn rộng x m, dài x+4 m, bể vuông cạnh x/2 m nằm trong vườn, diện tích phần còn lại \(x(x+4)-x^2/4=3x^2/4+4x\) m². Phân biệt diện tích phần bỏ đi và diện tích toàn phần.
 
+**Ví dụ – Nhân và rút gọn với nhiều biến.** \((2x+y)(x-3y)-2x^2+5xy=-3y^2\), nên giá trị không phụ thuộc x. Để chứng minh một biểu thức chia hết cho 5 với mọi số nguyên u,v, nếu thu gọn được \(5uv-10u=5u(v-2)\), chỉ rõ \(u(v-2)\) là số nguyên. Chẳng hạn \((5u-2)(v+1)+2(v+1)-5u=5uv\). Không suy tính chia hết chỉ từ một vài lần thay số.
+
+**Ví dụ – Mô hình đa thức nhiều biến.** Tấm bìa dài y cm, rộng z cm, cắt bốn góc là hình vuông cạnh x cm rồi gấp thành hộp không nắp. Điều kiện \(x>0,\ y>2x,\ z>2x\). Thể tích \(V=x(y-2x)(z-2x)=xyz-2x^2y-2x^2z+4x^3\) cm³, đa thức bậc 3. Với x=2,y=12,z=10, thể tích 96 cm³. Nếu hai bể hộp có cùng độ sâu 1 m, đáy bể thứ nhất x×y, đáy bể thứ hai có hai kích thước gấp đôi tương ứng, tổng thể tích \(xy+4xy=5xy\) m³. Hai kích thước đều gấp đôi nên diện tích đáy gấp bốn lần.
+
 Có thể đọc phép phân phối theo chiều ngược: \(ax+ay=a(x+y)\), mở đường cho [CĐ06](../06-phan-tich-da-thuc/index.md).
 
 <div data-thcs-cd-application="ALG04MICRO_011">Vận dụng chưa tải.</div>
@@ -190,6 +200,12 @@ Ví dụ \(12x^5y^3:3x^2y=4x^3y^2\).
 (6x^3-9x^2+3x):3x=2x^2-3x+1.
 \]
 Kiểm bằng phép nhân. Đa thức 0 chia hết cho đơn thức khác 0, thương 0. Hệ số thương có thể là phân số.
+
+**Ví dụ – Xét chia hết và tìm số mũ.** Cho \(P=12x^4y^2-8x^2y^5\). P không chia hết cho \(3x^3y\) vì hạng tử thứ hai chỉ chứa \(x^2\). Để P chia hết cho \(4x^my^2\), với m nguyên dương, phải có \(m\le4\) và \(m\le2\); vậy m=1 hoặc 2. Khi m=2, thương \(3x^2-2y^3\). Phải thu gọn P trước khi so số mũ: \((x+6x^2y-x-9xy):(3xy)=2x-3\).
+
+**Ví dụ – Tìm số chia hoặc số bị chia.** Nếu \(12x^3y^2:B=3xy\) thì \(B=4x^2y\), kiểm \(B\cdot3xy=12x^3y^2\). Nếu \(A:(-2xy)=3x^2-y\) thì \(A=-6x^3y+2xy^2\). Với hộp chữ nhật thể tích \(12x^2y\) cm³ và diện tích đáy \(3xy\) cm² (x,y>0), chiều cao bằng \(4x\) cm.
+
+**Ví dụ – Nhìn cả ngoặc như một biến phụ.** Rút gọn \([6x^2(x-1)^2-4x(x-1)^2]:[2x(x-1)^2]\) trong phép chia hết đa thức. Đặt \(t=x-1\), biểu thức có dạng \((6x^2t^2-4xt^2):(2xt^2)=3x-2\); thay lại hoặc nhân để kiểm. Khi tính dưới dạng phân thức, phải có \(x\ne0,1\). Đây là cách đọc cấu trúc, không phải quy tắc chia đa thức nhiều biến có dư.
 
 Phân biệt phép chia đa thức và tính giá trị phân thức. Trong phép chia hết trên, \(3x\) là đa thức khác 0; nếu tính giá trị phân thức ban đầu, phải giữ \(x\ne0\). Không được rút gọn xuyên qua dấu cộng: \(\frac{x+2}{x}\) không đồng nhất với \(2\). Xem [CĐ07](../07-phan-thuc-dai-so/index.md).
 
