@@ -277,6 +277,9 @@ async function browser(base,head,dir){
  // Test the affected component contract first. No historical lesson fixture
  // or new workflow is needed for a shared UI change.
  const uiComponents=new Set(["docs/assets/javascripts/written-exercise-library-v1.js","docs/assets/javascripts/sticky-nav-v1.js","docs/assets/stylesheets/site-design-system.css","docs/assets/javascripts/thpt-r3-catalog-v1.js","docs/assets/stylesheets/thpt-r3-catalog-v1.css","docs/assets/javascripts/thpt-topic01-release-tabs-v1.js","docs/assets/javascripts/thpt-g11-supplement-p99-p109-r00.js","scripts/assemble-thpt-site.cjs","scripts/test-sgk-ui-components.cjs"]);
+ // Check the newly affected Topic contract before the broader shared UI
+ // regression. Keep every required data-protection and shared consumer gate.
+ if(p.scope==="THCS_TOPIC")run("python3",["scripts/test-math-knowledge-entrance10-r20-browser.py"]);
  if(p.rows.some(([,f])=>uiComponents.has(f)))for(const engine of ["chromium","webkit"])run("node",["scripts/test-sgk-ui-components.cjs",engine]);
  const projection=path.join(dir,"lower-bank.json");
  run("python3",["-c",lowerProjection,projection]);
@@ -292,7 +295,6 @@ async function browser(base,head,dir){
  // Check actual representative Topic rendering using current assembled site.
  run("python3",["scripts/test-thpt-topic-rw1-math-browser.py","--site","--topics=01,07,22"]);
  await currentTutor();
- if(p.scope==="THCS_TOPIC")run("python3",["scripts/test-math-knowledge-entrance10-r20-browser.py"]);
  run("python3",["scripts/test-math-learner-nav-library-r2-browser.py","--thcs-journey"]);
  run("python3",["scripts/test-math-progress-backup-v1-browser.py"]);
  run("python3",["scripts/test-b1-save-failure-r2-browser.py"]);

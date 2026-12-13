@@ -574,10 +574,20 @@ async function submit(page,card,item){
    for(const models of [false,true]){
     await go("luyen-tap/"+(models?"bai-mau-tieu-bieu/":"tu-luan/"));
     const catalog=p.locator("[data-slm-library-catalog]");await catalog.waitFor();
-    const expected=g=>g.items.filter(q=>q.role===(models?"anchor":"written"));
-    const checkVisible=async(g)=>{
-     const items=expected(g),visible=catalog.locator(models?"[data-slm-library-item]:visible":"[data-slm-lower-group]:visible");
-     if(models){assert.deepEqual((await visible.evaluateAll(ns=>ns.map(n=>n.dataset.slmLibraryItem))).sort(),items.map(q=>q.id).sort());}
+    // A25 records stay canonical under CT25, with related-topic discovery
+    // in Golden. Verify both native and related records, without duplicating
+    // the source or permitting a model in an unrelated topic.
+    const a25=[...lowerIds.values()].filter(q=>q.origin==="anchor25");
+    const expected=(g,filter="")=>{
+     const own=g.items.filter(q=>q.role===(models?"anchor":"written"));
+     if(!models||!lowerData.a25Consolidated||g.kind!=="Chuyên đề")return own;
+     const byId=new Map(own.map(q=>[q.id,q]));
+     for(const q of a25)if(q.relatedTopics.includes(g.number))byId.set(q.id,q);
+     return [...byId.values()].filter(q=>!filter||(q.origin==="anchor25"&&(filter!=="representative"||q.representative)));
+    };
+    const checkVisible=async(g,filter="")=>{
+     const items=expected(g,filter),visible=catalog.locator(models?"[data-slm-library-item]:visible":"[data-slm-lower-group]:visible");
+     if(models){assert.deepEqual((await visible.evaluateAll(ns=>ns.map(n=>n.dataset.slmLibraryItem))).sort(),items.map(q=>q.id).sort(),"Wrong model filter "+g.kind+"/"+g.number+"/"+filter);}
      else{
       const expectedGroups=new Map();for(const q of items)expectedGroups.set(q.groupKey,(expectedGroups.get(q.groupKey)||0)+1);
       const actual=await visible.evaluateAll(ns=>ns.map(n=>[n.dataset.slmLowerGroup,Number(n.dataset.slmLowerGroupCount)]));
@@ -593,6 +603,13 @@ async function submit(page,card,item){
     await catalog.locator('[data-slm-library-path-rail] button[data-value="topic"]').click();
     for(const g of lowerData.groups.filter(g=>g.kind==="Chuyên đề")){
      await catalog.locator('[data-slm-library-topic-rail] button[data-value="'+g.number+'"]').click();await checkVisible(g);
+     if(models&&lowerData.a25Consolidated&&expected(g).some(q=>q.origin==="anchor25")){
+      const rail=catalog.locator("[data-slm-a25-rail]");
+      assert(await rail.isVisible(),"A25 filter missing "+g.number);
+      for(const filter of ["representative","all",""]){
+       await rail.locator('button[data-value="'+filter+'"]').click();await checkVisible(g,filter);
+      }
+     }
      if(!models&&g.number==="25")assert.equal(await catalog.locator(".slm-library-status").textContent(),"Chưa có bài tự luận trong mục này.");
     }
    }

@@ -50,16 +50,22 @@ with sync_playwright() as pw:
                 version={4:"v6",21:"v2"}.get(n,"v1")
                 bank=Path("docs/assets/data/practice")
                 manifest=json.loads((bank/(slug+"-"+version+".manifest.json")).read_text())
-                items=[q for chunk in manifest["sources"] for q in json.loads((bank/chunk).read_text())["questions"] if skill in q["tags"]["skill"]]
-                expected={q["id"]:q["answer"] for q in items}
-                assert expected,(slug,skill)
+                items=[q for chunk in manifest["sources"] for q in json.loads((bank/chunk).read_text())["questions"] if skill in (q["tags"]["skill"] if isinstance(q["tags"]["skill"],list) else [q["tags"]["skill"]])]
+                expected={q["id"]:q for q in items}
+                assert expected and all(not q.get("response_type") for q in items),(slug,skill,"MCQ focus sample")
                 go(page,"kien-thuc/"+slug+"/bai-tap/?mode=remediation&focus="+skill)
                 root=page.locator("[data-practice-bank-v2]")
                 root.locator(".practice-option").first.wait_for(state="visible",timeout=15000)
                 ids=(root.get_attribute("data-session-question-ids") or "").split(",")
-                assert set(ids)==set(expected),(slug,skill,ids)
-                root.locator(f'.practice-option[data-original-index="{expected[ids[0]]}"]').click()
+                # Remediation chooses up to six unique questions, with priority
+                # and variation based on learner history; not the entire pool.
+                assert len(ids)==len(set(ids))==min(6,len(expected)) and set(ids)<=set(expected),(slug,skill,ids)
+                key=expected[ids[0]]["answer"]
+                before=json.loads(page.evaluate("localStorage.getItem('toan-thcs-practice-v1')") or "{}").get("questions",{}).get(ids[0],{})
+                root.locator(f'.practice-option[data-original-index="{key}"]').click()
                 root.locator(".practice-feedback.is-correct").wait_for(state="visible")
+                after=json.loads(page.evaluate("localStorage.getItem('toan-thcs-practice-v1')") or "{}").get("questions",{}).get(ids[0],{})
+                assert after.get("attempted",0)==before.get("attempted",0)+1 and after.get("correct",0)==before.get("correct",0)+1,(slug,skill,ids[0],"exact write")
             for n,part in PAPERS.items():
                 if width==820 and n not in (1,25):continue
                 go(page,"kien-thuc/"+SLUGS[n-1]+"/"+part+"/")
