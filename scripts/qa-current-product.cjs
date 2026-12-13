@@ -15,7 +15,7 @@ const UI=new Set([
 ]);
 const META=new Set(["AGENTS.md","governance/SLM_TECHNICAL_STANDARD.md","governance/SLM_TRANSITION.md","governance/SLM_PROJECT_INSTRUCTIONS.md","governance/SLM_CONTENT_STANDARD.md","governance/TOAN_THCS_MASTER_PLAN.md"]);
 const ACTIVE=new Set([".github/workflows/qa-pr.yml",".github/workflows/thpt-scoped-release-qa.yml",".github/workflows/deploy.yml"]);
-const QA=new Set(["scripts/qa-current-product.cjs","scripts/test-math-actions-isolation-r1.js","scripts/test-math-learner-nav-library-r2-browser.py","scripts/test-thpt-r4-preview-browser.js","scripts/test-sgk-ui-components.cjs","scripts/test-floating-ai-tutor-v1.js",...ACTIVE]);
+const QA=new Set(["scripts/qa-current-product.cjs","scripts/test-math-actions-isolation-r1.js","scripts/test-math-learner-nav-library-r2-browser.py","scripts/test-thpt-r4-preview-browser.js","scripts/test-sgk-ui-components.cjs","scripts/test-floating-ai-tutor-v1.js","scripts/test-b1-save-failure-r2-browser.py",...ACTIVE]);
 // Canonical THCS Topic public inputs, not a batch allowlist. Shared
 // topic adapters retain all current learner and data-protection tests.
 const TOPICS=["01-ban-do-chuong-trinh","02-so-va-phep-tinh","03-ti-le-ti-le-thuc","04-bieu-thuc-dai-so","05-7-hang-dang-thuc","06-phan-tich-da-thuc","07-phan-thuc-dai-so","08-phuong-trinh-bat-phuong-trinh","09-he-phuong-trinh","10-ham-so-do-thi","11-can-thuc","12-phuong-trinh-bac-hai-viete","13-goc-va-duong-thang","14-tam-giac","15-duong-dong-quy","16-tu-giac","17-thales-dong-dang","18-he-thuc-luong","19-duong-tron","20-hinh-hoc-tong-hop","21-thong-ke","22-dai-luong-dac-trung","23-xac-suat","24-bai-toan-thuc-te","25-tong-hop-on-thi-10"];
@@ -53,7 +53,12 @@ function classify(rows){
  return {scope:topic?"THCS_TOPIC":ui?"SHARED_UI":controls?"QA_CONTROL":"METADATA",deploy:topic||ui};
 }
 function git(...args){return cp.execFileSync("git",args,{cwd:root,encoding:"utf8",maxBuffer:64*1024*1024}).trimEnd()}
-function run(cmd,args,env=process.env){cp.execFileSync(cmd,args,{cwd:root,stdio:"inherit",env})}
+function run(cmd,args,env=process.env){
+ const label=[cmd,...args].filter(a=>String(a).length<200).join(" "),started=Date.now();
+ console.log("QA_BEGIN "+label);
+ try{cp.execFileSync(cmd,args,{cwd:root,stdio:"inherit",env});console.log("QA_END PASS "+(Date.now()-started)+"ms "+label);}
+ catch(e){console.error("QA_END FAIL "+(Date.now()-started)+"ms "+label);throw e;}
+}
 function plan(base,head="HEAD"){
  assert(/^[a-f0-9]{40}$/.test(base||""),"Missing exact base");
  const sha=git("rev-parse",head).trim();git("merge-base","--is-ancestor",base,sha);
@@ -77,6 +82,8 @@ function selfTest(){
  assert.equal(classify([["D","docs/assets/javascripts/written-exercise-library-v1.js"]]).scope,"HOLD");
  assert.equal(classify([["A","docs/assets/javascripts/written-exercise-library-v1.js"]]).scope,"HOLD");
  assert.equal(classify([["M",".github/workflows/qa-pr.yml"]]).scope,"QA_CONTROL");
+ assert.deepEqual(classify([["M","scripts/test-b1-save-failure-r2-browser.py"]]),{scope:"QA_CONTROL",deploy:false});
+ for(const status of ["A","D"])assert.equal(classify([[status,"scripts/test-b1-save-failure-r2-browser.py"]]).scope,"HOLD");
  assert.equal(classify([["M","docs/assets/javascripts/sticky-nav-v1.js"],["M","docs/assets/stylesheets/site-design-system.css"],["A","scripts/test-sgk-ui-components.cjs"]]).scope,"SHARED_UI");
  assert.equal(classify([...ui,["D",".github/workflows/obsolete-example.yml"]]).scope,"SHARED_UI");
  for(const row of [["D",ui[0][1]],["A","unknown"],["M","docs/assets/javascripts/learner-evidence-v1.js"],["M","docs/assets/data/assessment/private.json"],["M","docs/assets/javascripts/thpt-golden-runtime-v1.js"],["M","mkdocs.yml"],["M","docs/tien-do-hoc-tap/index.md"],["M","scripts/guard-w9-candidate-publication-r1.js"],ui[0]])assert.equal(classify([...ui,row]).scope,"HOLD");
@@ -277,16 +284,18 @@ async function browser(base,head,dir){
  // Test the affected component contract first. No historical lesson fixture
  // or new workflow is needed for a shared UI change.
  const uiComponents=new Set(["docs/assets/javascripts/written-exercise-library-v1.js","docs/assets/javascripts/sticky-nav-v1.js","docs/assets/stylesheets/site-design-system.css","docs/assets/javascripts/thpt-r3-catalog-v1.js","docs/assets/stylesheets/thpt-r3-catalog-v1.css","docs/assets/javascripts/thpt-topic01-release-tabs-v1.js","docs/assets/javascripts/thpt-g11-supplement-p99-p109-r00.js","scripts/assemble-thpt-site.cjs","scripts/test-sgk-ui-components.cjs"]);
- // Check the newly affected Topic contract before the broader shared UI
- // regression. Keep every required data-protection and shared consumer gate.
- if(p.scope==="THCS_TOPIC")run("python3",["scripts/test-math-knowledge-entrance10-r20-browser.py"]);
- if(p.rows.some(([,f])=>uiComponents.has(f)))for(const engine of ["chromium","webkit"])run("node",["scripts/test-sgk-ui-components.cjs",engine]);
+ // Run fast contracts and actual data safety before expensive UI regression.
+ // Preserve the same gates and exact candidate; no skip based on historic PASS.
  const projection=path.join(dir,"lower-bank.json");
  run("python3",["-c",lowerProjection,projection]);
  run("node",["scripts/test-thpt-shared-bank-scoring.cjs"],{...process.env,SLM_THCS_G6_PROJECTION:projection});
  run("node",["scripts/test-thpt-golden-shared-runtime.cjs"]);
  run("node",["scripts/test-floating-ai-tutor-v1.js"]);
  run("node",["scripts/test-math-progress-backup-v1.js"]);
+ run("python3",["scripts/test-b1-save-failure-r2-browser.py"]);
+ run("python3",["scripts/test-math-progress-backup-v1-browser.py"]);
+ if(p.scope==="THCS_TOPIC")run("python3",["scripts/test-math-knowledge-entrance10-r20-browser.py"]);
+ if(p.rows.some(([,f])=>uiComponents.has(f)))for(const engine of ["chromium","webkit"])run("node",["scripts/test-sgk-ui-components.cjs",engine]);
  for(const engine of ["chromium","webkit"]){
   run("node",["scripts/test-thpt-r4-preview-browser.js","--thcs-ui"],{...process.env,SLM_UI_ENGINE:engine});
   run("node",["scripts/qa-thpt-exercise-release.cjs","canonical-boundary",engine]);
@@ -296,8 +305,6 @@ async function browser(base,head,dir){
  run("python3",["scripts/test-thpt-topic-rw1-math-browser.py","--site","--topics=01,07,22"]);
  await currentTutor();
  run("python3",["scripts/test-math-learner-nav-library-r2-browser.py","--thcs-journey"]);
- run("python3",["scripts/test-math-progress-backup-v1-browser.py"]);
- run("python3",["scripts/test-b1-save-failure-r2-browser.py"]);
  console.log("PASS current learner UI, actual submission and no-write/private/backup protection");
 }
 function requireStep(j,name){assert(j?.status==="completed"&&j.conclusion==="success","Required job failed/missing");assert(j.steps?.some(s=>s.name===name&&s.status==="completed"&&s.conclusion==="success"),"Required actual step missing "+name)}
