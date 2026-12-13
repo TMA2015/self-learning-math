@@ -1,0 +1,123 @@
+{
+  "version": 2,
+  "schema": "practice-question-chunk-v1",
+  "bank_id": "RAD11-COV1217-V1",
+  "topic": {
+    "id": "11-can-thuc",
+    "title": "Căn thức và biến đổi căn thức"
+  },
+  "questions": [
+    {
+      "id": "RAD11-COV1217-001",
+      "question": "Tìm x để \\(\\dfrac{x-9}{\\sqrt{x}-3}-2=5\\).",
+      "options": [
+        "16",
+        "9",
+        "4",
+        "25"
+      ],
+      "answer": 0,
+      "tags": {
+        "topic": "11-can-thuc",
+        "skill": [
+          "tim-x-sau-rut-gon-can"
+        ],
+        "type": "tim-x-sau-rut-gon-can",
+        "layer": "Entrance10"
+      },
+      "difficulty": "intermediate",
+      "explanation": "Điều kiện \\(x\\ge0,x\\ne9\\). Tách \\(x-9=(\\sqrt x-3)(\\sqrt x+3)\\); vế trái bằng \\(\\sqrt x+1\\). Do đó \\(\\sqrt x=4\\), \\(x=16\\), thỏa điều kiện. Thay lại được \\((16-9)/(4-3)-2=5\\).",
+      "authoring_review": {
+        "status": "AUTHOR_SELF_VERIFIED",
+        "method": "AUTHOR_SELF_QA",
+        "issue": 1217,
+        "source_ref": "docs/kien-thuc/11-can-thuc/index.md#6-dang-bai-thi-vao-lop-10"
+      },
+      "auto_readiness_credit": false
+    },
+    {
+      "id": "RAD11-COV1217-002",
+      "question": "Cho \\(x=n^2\\) với \\(n\\) là số nguyên không âm, \\(n\\ne1\\). Tìm tất cả x để \\(\\dfrac{\\sqrt x+4}{\\sqrt x-1}\\) là số nguyên.",
+      "options": [
+        "0; 4; 36",
+        "4; 36",
+        "0; 1; 4; 36",
+        "4; 16; 36"
+      ],
+      "answer": 0,
+      "tags": {
+        "topic": "11-can-thuc",
+        "skill": [
+          "can-gia-tri-nguyen"
+        ],
+        "type": "can-gia-tri-nguyen",
+        "layer": "Entrance10"
+      },
+      "difficulty": "advanced",
+      "explanation": "Vì \\(\\sqrt x=n\\), biểu thức bằng \\(1+5/(n-1)\\). Để nguyên, \\(n-1\\) là một trong các ước −5, −1, 1, 5 của 5. Suy ra \\(n=-4,0,2,6\\); loại −4 vì n không âm. Vậy \\(x=0,4,36\\). Kiểm các giá trị biểu thức lần lượt là −4, 6, 2.",
+      "authoring_review": {
+        "status": "AUTHOR_SELF_VERIFIED",
+        "method": "AUTHOR_SELF_QA",
+        "issue": 1217,
+        "source_ref": "docs/kien-thuc/11-can-thuc/index.md#dang-10-tim-gia-tri-nguyen-tham-so"
+      },
+      "auto_readiness_credit": false
+    },
+    {
+      "id": "RAD11-COV1217-003",
+      "question": "Tìm a để \\(\\dfrac{x-a}{\\sqrt{x}-4}=\\sqrt{x}+4\\) đúng với mọi \\(x\\ge0,\\ x\\ne16\\).",
+      "options": [
+        "16",
+        "4",
+        "−16",
+        "0"
+      ],
+      "answer": 0,
+      "tags": {
+        "topic": "11-can-thuc",
+        "skill": [
+          "can-tham-so-dieu-kien"
+        ],
+        "type": "can-tham-so-dieu-kien",
+        "layer": "Entrance10"
+      },
+      "difficulty": "intermediate",
+      "explanation": "Nhân với mẫu khác 0: \\(x-a=(\\sqrt x-4)(\\sqrt x+4)=x-16\\). Vậy \\(a=16\\). Khi đó đẳng thức đúng trên miền đề cho; x=16 vẫn bị loại vì mẫu gốc bằng 0.",
+      "authoring_review": {
+        "status": "AUTHOR_SELF_VERIFIED",
+        "method": "AUTHOR_SELF_QA",
+        "issue": 1217,
+        "source_ref": "docs/kien-thuc/11-can-thuc/index.md#dang-10-tim-gia-tri-nguyen-tham-so"
+      },
+      "auto_readiness_credit": false
+    },
+    {
+      "id": "RAD11-COV1217-004",
+      "question": "Hai đại lượng dương P, R liên hệ qua \\(U=\\sqrt{PR}\\). Nếu P tăng gấp 2 và R tăng gấp 8, U mới gấp bao nhiêu lần U ban đầu?",
+      "options": [
+        "4",
+        "16",
+        "10",
+        "8"
+      ],
+      "answer": 0,
+      "tags": {
+        "topic": "11-can-thuc",
+        "skill": [
+          "can-mo-hinh-ti-so"
+        ],
+        "type": "can-mo-hinh-ti-so",
+        "layer": "Core-Support"
+      },
+      "difficulty": "intermediate",
+      "explanation": "\\(U_{\\mathrm{mới}}/U=\\sqrt{(2P)(8R)/(PR)}=\\sqrt{16}=4\\). Vì P và R dương, U ban đầu khác 0 và phép chia hợp lệ.",
+      "authoring_review": {
+        "status": "AUTHOR_SELF_VERIFIED",
+        "method": "AUTHOR_SELF_QA",
+        "issue": 1217,
+        "source_ref": "docs/kien-thuc/11-can-thuc/index.md#6-dang-bai-thi-vao-lop-10"
+      },
+      "auto_readiness_credit": false
+    }
+  ]
+}

@@ -5,6 +5,27 @@
     const host = document.querySelector(".md-content__inner");
     if (!host || host.dataset.writtenSelfCheckReady === "1") return;
     host.dataset.writtenSelfCheckReady = "1";
+    // Golden THCS paper assessments: public answer material is inert until
+    // the learner confirms completion; never create a scored attempt.
+    const paper = host.querySelector("[data-slm-paper-final]");
+    if (paper) {
+      const button = paper.querySelector("[data-slm-paper-final-submit]");
+      const template = paper.querySelector("template[data-slm-paper-final-content]");
+      const result = paper.querySelector("[data-slm-paper-final-result]");
+      if (!button || !template || !result) return; // fail closed
+      button.addEventListener("click", () => {
+        if (paper.dataset.paperFinalSubmitted === "1") return;
+        paper.dataset.paperFinalSubmitted = "1";
+        result.append(template.content.cloneNode(true));
+        template.remove();
+        button.disabled = true;
+        button.textContent = "Đã hoàn thành – Tự đối chiếu";
+        result.tabIndex = -1;
+        result.focus();
+        if (window.MathJax?.typesetPromise) window.MathJax.typesetPromise([result]).catch(() => {});
+      });
+      return; // never auto-open a pre-submit answer via a legacy hash
+    }
     const headings = [...host.querySelectorAll("h1, h2, h3")];
     const heading = headings.find(node => /^Đáp án(?:\b|\s|$)/iu.test(node.textContent.trim()));
     if (!heading || heading.closest("details")) return;

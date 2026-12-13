@@ -1,0 +1,67 @@
+{
+  "version": 2,
+  "schema": "practice-question-chunk-v1",
+  "bank_id": "QUA12-COV1217-V1",
+  "topic": {
+    "id": "12-phuong-trinh-bac-hai-viete",
+    "title": "Phương trình bậc hai & Viète"
+  },
+  "questions": [
+    {
+      "id": "QUA12-COV1217-001",
+      "question": "Cho \\(x^2-(m+2)x+2m=0\\). Tìm m để phương trình có hai nghiệm thực phân biệt \\(x_1,x_2\\) và \\(x_1^2+x_2^2=8\\).",
+      "options": [
+        "−2",
+        "2",
+        "−2 hoặc 2",
+        "0"
+      ],
+      "answer": 0,
+      "tags": {
+        "topic": "12-phuong-trinh-bac-hai-viete",
+        "skill": [
+          "viete-tim-tham-so"
+        ],
+        "type": "viete-tim-tham-so",
+        "layer": "Entrance10"
+      },
+      "difficulty": "advanced",
+      "explanation": "Viète cho \\(S=m+2,P=2m\\). Khi đó \\(x_1^2+x_2^2=S^2-2P=m^2+4\\), nên \\(m=\\pm2\\). Biệt thức \\(\\Delta=(m+2)^2-8m=(m-2)^2\\). Với m=2, \\(\\Delta=0\\), loại; với m=−2, \\(\\Delta=16>0\\). Nghiệm tham số duy nhất là −2.",
+      "authoring_review": {
+        "status": "AUTHOR_SELF_VERIFIED",
+        "method": "AUTHOR_SELF_QA",
+        "issue": 1217,
+        "source_ref": "docs/kien-thuc/12-phuong-trinh-bac-hai-viete/index.md#dang-6-tim-tham-so-tu-ieu-kien-ve-nghiem"
+      },
+      "auto_readiness_credit": false
+    },
+    {
+      "id": "QUA12-COV1217-002",
+      "question": "Phương trình \\(2x^2-7x+3=0\\) có hai nghiệm \\(x_1,x_2\\). Phương trình nào nhận \\(\\dfrac1{x_1},\\dfrac1{x_2}\\) làm hai nghiệm?",
+      "options": [
+        "\\(3y^2-7y+2=0\\)",
+        "\\(2y^2-7y+3=0\\)",
+        "\\(3y^2+7y+2=0\\)",
+        "\\(y^2-7y+6=0\\)"
+      ],
+      "answer": 0,
+      "tags": {
+        "topic": "12-phuong-trinh-bac-hai-viete",
+        "skill": [
+          "bien-doi-nghiem-moi"
+        ],
+        "type": "bien-doi-nghiem-moi",
+        "layer": "Entrance10"
+      },
+      "difficulty": "intermediate",
+      "explanation": "\\(\\Delta=25>0,\\ P=3/2\\ne0,\\ S=7/2\\). Hai nghiệm mới có tổng \\(S/P=7/3\\) và tích \\(1/P=2/3\\). Phương trình \\(y^2-(7/3)y+2/3=0\\), nhân 3 được \\(3y^2-7y+2=0\\).",
+      "authoring_review": {
+        "status": "AUTHOR_SELF_VERIFIED",
+        "method": "AUTHOR_SELF_QA",
+        "issue": 1217,
+        "source_ref": "docs/kien-thuc/12-phuong-trinh-bac-hai-viete/index.md#dang-9-bien-oi-nghiem"
+      },
+      "auto_readiness_credit": false
+    }
+  ]
+}

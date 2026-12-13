@@ -65,36 +65,58 @@ function solutionContent(details){
  out.append(...clone.childNodes);
  return out;
 }
-function knowledgeStyle(root){
+function knowledgeStyle(root,pilot=false){
  for(const q of root.querySelectorAll("blockquote")){
   const label=(q.querySelector("strong")?.textContent||"").trim().toLocaleUpperCase("vi");
   const roles={"ĐỊNH NGHĨA":["concept","thpt-r4-knowledge-conclusion thpt-r4-concept-card"],"TÍNH CHẤT":["rule","thpt-r4-knowledge-conclusion thpt-r4-rule-card"],"CÔNG THỨC":["formula","thpt-r4-key-formula"],"KIẾN THỨC CẦN GHI NHỚ":["recap","thpt-r4-knowledge-conclusion"]};
+  if(pilot){roles["QUY TẮC"]=roles["TÍNH CHẤT"];roles["HỆ THỨC"]=roles["CÔNG THỨC"];}
   if(!roles[label])continue;const [role,cls]=roles[label],box=el("div",cls);box.dataset.topic01Callout=role;box.setAttribute("role","note");box.append(...q.childNodes);q.replaceWith(box)
  }
  // R-W1: retain complete inline paragraphs and recover source TeX for Knowledge only.
- if(!rw1Math())throw Error("TOPIC_RW1_MATH_HELPER_MISSING");
- rw1Math().prepare(root);
+ if(!pilot){if(!rw1Math())throw Error("TOPIC_RW1_MATH_HELPER_MISSING");rw1Math().prepare(root);}
  for(const p of root.querySelectorAll("p")){if(p.querySelector(":scope > strong")?.textContent.trim()!=="Lời giải.")continue;const box=el("div","thpt-g10-example-solution");p.before(box);box.append(p);let n=box.nextElementSibling;while(n&&!n.matches("h2,h3,h4,details,.thpt-r4-knowledge-conclusion,.thpt-r4-key-formula")&&!/^(Vận dụng|Kiểm lại|Ví dụ|Kiểm lỗi|Khám phá kiến thức)/.test(n.textContent.trim())){const following=n.nextElementSibling;box.append(n);n=following}}
 }
 
+const thcsPilotRoute=()=>{
+ const match=location.pathname.match(/\/kien-thuc\/(01-ban-do-chuong-trinh|02-so-va-phep-tinh|03-ti-le-ti-le-thuc|04-bieu-thuc-dai-so|05-7-hang-dang-thuc|06-phan-tich-da-thuc|07-phan-thuc-dai-so|08-phuong-trinh-bat-phuong-trinh|09-he-phuong-trinh|10-ham-so-do-thi|11-can-thuc|12-phuong-trinh-bac-hai-viete|13-goc-va-duong-thang|14-tam-giac|15-duong-dong-quy|16-tu-giac|17-thales-dong-dang|18-he-thuc-luong|19-duong-tron|20-hinh-hoc-tong-hop|21-thong-ke|22-dai-luong-dac-trung|23-xac-suat|24-bai-toan-thuc-te|25-tong-hop-on-thi-10)\/(?:index\.html)?$/);
+ const marker=document.querySelector("[data-thcs-cd-golden-start]");
+ return match&&marker?.dataset.thcsCdGoldenStart===match[1].slice(0,2)?marker:null;
+};
 const init=()=>{
- const start=document.querySelector("[data-topic01-knowledge-start]");
+ const pilotStart=thcsPilotRoute(),pilot=!!pilotStart;
+ const start=pilotStart||document.querySelector("[data-topic01-knowledge-start]");
  if(!start||start.dataset.ready==="1")return;
- const article=start.closest(".md-typeset"),end=article?.querySelector("[data-topic01-knowledge-end]");
+ const article=start.closest(".md-typeset"),end=article?.querySelector(pilot?"[data-thcs-cd-golden-end]":"[data-topic01-knowledge-end]");
  if(!article||!end)return;
- const groups=[...article.children].filter(el=>el.tagName==="H2"&&/^[123]\.\s/.test(el.textContent));
- if(groups.length!==3)return; // progressive enhancement: no learner content hidden on failure
+ let groups;
+ if(pilot){
+  if(start.parentElement!==article||end.parentElement!==article||end.dataset.thcsCdGoldenEnd!==start.dataset.thcsCdGoldenStart)return;
+  const nodes=[];let cursor=start.nextElementSibling;
+  while(cursor&&cursor!==end){nodes.push(cursor);cursor=cursor.nextElementSibling}
+  if(cursor!==end)return;
+  groups=nodes.filter(n=>n.tagName==="H2"&&/^\d+\.\s/.test(n.textContent));
+  const expected={"01":[2,1,2],"02":[2,3,2,3,3],"03":[2,2,2,3],"04":[2,3,2,4],"05":[3,4,3],"06":[1,2,3,3],"07":[2,3,2,3],"08":[3,2,2,3,2],"09":[2,4,4,3],"10":[2,2,3,1,1],"11":[3,3,3,2,1],"12":[3,4,3,3,1],"13":[3,4,3,2],"14":[2,3,2,4],"15":[2,3,2,2,2],"16":[4,2,2,2,2],"17":[2,2,4,3],"18":[2,2,4,3,2],"19":[2,3,1,1,2,2,2],"20":[3,5,2,2,3,2],"21":[2,4,2,2,2],"22":[3,1,3,2],"23":[2,2,2,2,3],"24":[2,2,2,2,2,2],"25":[3,3,3,2]}[start.dataset.thcsCdGoldenStart];
+  if(groups.length!==expected.length||!groups.every((g,i)=>g.textContent.trim().startsWith((i+1)+". ")))return;
+  for(let i=0;i<groups.length;i++){
+   const g=groups[i],limit=groups[i+1]||end,subs=[];let n=g.nextElementSibling;
+   while(n&&n!==limit){if(n.tagName==="H3")subs.push(n);n=n.nextElementSibling}
+   if(n!==limit||subs.length!==expected[i]||!subs.every((h,j)=>h.textContent.trim().startsWith((i+1)+"."+(j+1)+". ")))return;
+  }
+ }else{
+  groups=[...article.children].filter(el=>el.tagName==="H2"&&/^[123]\.\s/.test(el.textContent));
+  if(groups.length!==3)return; // progressive enhancement: no learner content hidden on failure
+ }
  start.dataset.ready="1";
  article.classList.add("thpt-g10-knowledge-ap1","thpt-g10-first-six-golden","topic01-golden-knowledge");
  document.body.classList.add("thpt-r4-topic-knowledge");
  const root=document.createElement("div");root.className="topic01-knowledge-layout";root.setAttribute("data-topic01-module-layout","true");
  const tabs=document.createElement("nav");tabs.className="thpt-r4-knowledge-tabs thpt-r4-knowledge-modules";
- tabs.setAttribute("role","tablist");tabs.setAttribute("aria-label","Ba mảng kiến thức Chuyên đề 01");
+ tabs.setAttribute("role","tablist");tabs.setAttribute("aria-label",pilot?"Mảng kiến thức chuyên đề":"Ba mảng kiến thức Chuyên đề 01");
  article.insertBefore(root,groups[0]);root.appendChild(tabs);
  const outerButtons=[],outerPanels=[];let rw1Prepared=false;
  function activate(buttons,panels,n){
   buttons.forEach((b,i)=>{const selected=i===n;b.classList.toggle("is-active",selected);b.setAttribute("aria-selected",String(selected));b.tabIndex=selected?0:-1;panels[i].hidden=!selected;});
-  const active=panels[n];if(active&&rw1Prepared&&rw1Math())rw1Math().typeset(active);
+  const active=panels[n];if(active&&rw1Prepared){if(pilot)typeset(active);else if(rw1Math())rw1Math().typeset(active);}
  }
  function bind(buttons,panels){
   buttons.forEach((b,i)=>{
@@ -108,7 +130,7 @@ const init=()=>{
   button.className="thpt-r4-knowledge-tab thpt-r4-knowledge-module-tab";
   button.id="topic01-group-tab-"+id;button.setAttribute("role","tab");
   button.dataset.topic01ModuleTab=id;button.setAttribute("aria-controls","topic01-group-"+id);
-  displayShortTopic01(button,topic01TabNames.modules[n],heading.textContent);
+  if(pilot){button.textContent=heading.textContent.trim();button.setAttribute("aria-label",button.textContent);}else displayShortTopic01(button,topic01TabNames.modules[n],heading.textContent);
   const panel=document.createElement("section");panel.className="thpt-r4-knowledge-panel thpt-r4-knowledge-module-panel";heading.classList.add("thpt-g10-section-heading");
   panel.id="topic01-group-"+id;panel.dataset.topic01ModulePanel=id;
   panel.setAttribute("role","tabpanel");panel.setAttribute("aria-labelledby",button.id);
@@ -127,13 +149,70 @@ const init=()=>{
    const b=document.createElement("button");b.type="button";b.className="thpt-r4-knowledge-tab";
    b.dataset.topic01Subtab=tabId;b.id="topic01-subtab-"+tabId;b.setAttribute("role","tab");
    b.setAttribute("aria-controls","topic01-content-"+tabId);
-   displayShortTopic01(b,topic01TabNames.subs[n]?.[j],header.textContent);
+   if(pilot){b.textContent=header.textContent.trim();b.setAttribute("aria-label",b.textContent);}else displayShortTopic01(b,topic01TabNames.subs[n]?.[j],header.textContent);
    const p=document.createElement("section");p.className="thpt-r4-knowledge-panel thpt-r4-knowledge-content-panel";
    p.id="topic01-content-"+tabId;p.setAttribute("role","tabpanel");p.setAttribute("aria-labelledby",b.id);
    let child=header;while(child&&child!==until){const nextChild=child.nextSibling;p.appendChild(child);child=nextChild;}
    subTabs.appendChild(b);wrapper.appendChild(p);buttons.push(b);panels.push(p);
   }
   bind(buttons,panels);
+ }
+ if(pilot){
+  // Same Golden controller and classes; no THPT bank, model, scoring or storage.
+  knowledgeStyle(root,true);
+  // Reuse the approved R3 3+1 shell rather than the old flat callout.
+  // Titles are display-only names of the existing mathematical statements.
+  const explicit=["01","02","03","04","05","06","07","08","09","11","12","13","14","15","16","17","18","20","21","22","23","24","25"].includes(start.dataset.thcsCdGoldenStart);
+  const pilotTitles=start.dataset.thcsCdGoldenStart==="10"?{
+   "1-1":["Hàm số"],"1-2":["Đồ thị của hàm số"],"2-1":["Hàm số bậc nhất"],"2-2":["Vẽ đồ thị hàm số bậc nhất"],"4-1":["Hàm số y = ax²","Đỉnh, trục đối xứng và hướng mở"]
+  }:{
+   "1-1":["Đường tròn"],"2-2":["Tiếp tuyến và bán kính"],"3-1":["Độ dài cung và diện tích hình quạt","Diện tích vành khuyên"],"4-1":["Góc nội tiếp"],"5-2":["Hai góc đối của tứ giác nội tiếp"],"7-2":["Hai dây cắt nhau","Tiếp tuyến và cát tuyến"]
+  };
+  for(const panel of root.querySelectorAll(".thpt-r4-knowledge-content-panel")){
+   if(explicit){
+    for(const quote of panel.querySelectorAll("blockquote")){
+     const label=quote.querySelector(":scope > p:first-child > strong:first-child");
+     if(label&&/^(ĐỊNH NGHĨA|TÍNH CHẤT|QUY TẮC|CÔNG THỨC) — /.test(label.textContent)&&!r3ExplicitKnowledge(quote))
+      throw Error("THCS_CD_R3_EXPLICIT_BOX");
+    }
+    continue;
+   }
+   const key=panel.id.replace("topic01-content-",""),titles=pilotTitles[key]||[];
+   const boxes=[...panel.querySelectorAll("[data-topic01-callout]")];
+   if(boxes.length!==titles.length)throw Error("THCS_CD_R3_BOX_COUNT "+key);
+   for(const [i,box] of boxes.entries()){
+    const label=box.querySelector(":scope > p:first-child > strong:first-child,:scope > strong:first-child");
+    const source=label?.textContent.trim(),role=source&&r3Kinds[source.toLocaleLowerCase("vi")];
+    if(!role||label.children.length)throw Error("THCS_CD_R3_BOX_LABEL "+key);
+    label.textContent=titles[i];r3KnowledgeShell(box,role[0],role[1],label,source);
+   }
+   // Two existing plain notes, not additional instructional content.
+   for(const quote of panel.querySelectorAll("blockquote")){
+    const label=quote.querySelector(":scope > p:first-child > strong:first-child");
+    if(key==="4-1"&&start.dataset.thcsCdGoldenStart==="10"&&label?.textContent.trim()==="Phạm vi:"){
+     label.remove();r3KnowledgeShell(quote,"recap","Lưu ý",el("strong","","Phạm vi áp dụng"),"Phạm vi:");
+    }else if(key==="3-1"&&start.dataset.thcsCdGoldenStart==="19"&&!label&&quote.textContent.trim().startsWith("Cả độ dài cung và diện tích hình quạt")){
+     r3KnowledgeShell(quote,"recap","Kiến thức cần nhớ",el("strong","","Độ dài cung và diện tích hình quạt"),"Ghi nhớ");
+    }
+   }
+  }
+  for(const rail of root.querySelectorAll(".thpt-r4-knowledge-tabs")){
+   if(rail.children.length>1){rail.dataset.slmR3TabRail=rail.classList.contains("thpt-r4-knowledge-subtabs")?"secondary":"primary";r3RailColors(rail);}
+  }
+  rw1Prepared=true;bind(outerButtons,outerPanels);
+  const reveal=()=>{
+   let id;try{id=decodeURIComponent(location.hash.slice(1))}catch(_){return}
+   if(!id)return;
+   const target=document.getElementById(id);
+   if(!target||!root.contains(target))return;
+   const module=target.closest(".thpt-r4-knowledge-module-panel");
+   if(module)outerButtons[outerPanels.indexOf(module)]?.click();
+   const sub=target.closest(".thpt-r4-knowledge-content-panel");
+   if(sub)root.querySelector('[aria-controls="'+sub.id+'"]')?.click();
+   requestAnimationFrame(()=>target.scrollIntoView({block:"start"}));
+  };
+  window.addEventListener("hashchange",reveal);
+  reveal();typeset(root);start.dataset.r3Ready="1";return;
  }
  // Optional model is additional practice of the visible logic ideas, never a replacement for knowledge.
  const note=document.createElement("aside");note.className="thpt-r4-knowledge-note topic01-model-note";
@@ -302,6 +381,11 @@ const bankChoiceLayout=group=>{
  document.fonts?.ready.then(schedule);
  schedule();
 };
+// Expose the existing layout only on the canonical lower Topic END engines.
+const lowerTopicEndRoute=location.pathname.match(/\/kien-thuc\/(02-so-va-phep-tinh|03-ti-le-ti-le-thuc|04-bieu-thuc-dai-so|05-7-hang-dang-thuc|06-phan-tich-da-thuc|07-phan-thuc-dai-so|08-phuong-trinh-bat-phuong-trinh|09-he-phuong-trinh|10-ham-so-do-thi|11-can-thuc|12-phuong-trinh-bac-hai-viete|13-goc-va-duong-thang|14-tam-giac|15-duong-dong-quy|16-tu-giac|17-thales-dong-dang|18-he-thuc-luong|19-duong-tron|20-hinh-hoc-tong-hop|21-thong-ke|23-xac-suat)\/tu-kiem-tra\/(?:index\.html)?$/);
+if(lowerTopicEndRoute&&document.querySelector(`[data-thcs-cd-golden-page="${lowerTopicEndRoute[1].slice(0,2)}:tu-kiem-tra"]`)&&document.querySelector("[data-readiness-check-v1]")){
+ window.SLMTopicPilotAnswerLayout=bankChoiceLayout;
+}
 const bankChoices=(root,item,selected,onChange,disabled=false,sgkEnd=false)=>{
  // The existing SGK END shell uses its own answer and choice styling,
  // not the Golden Practice modal fieldset. The canonical input and scorer stay shared.
@@ -1296,6 +1380,6 @@ function initSgkBank(){
  article.dataset.sgkBankReady="1";
 }
 
- const launch=()=>{if(sgkActive()){initSgkBank();return}initTopic01Selfcheck();initTopic01Practice();init();bankProgress();};
+ const launch=()=>{if(thcsPilotRoute()){init();return}if(sgkActive()){initSgkBank();return}initTopic01Selfcheck();initTopic01Practice();init();bankProgress();};
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",launch,{once:true});else launch();
 })();
