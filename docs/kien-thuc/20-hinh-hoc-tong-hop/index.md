@@ -199,6 +199,10 @@ Ví dụ chu vi đáy 12 cm, diện tích đáy 6 cm², cao 5 cm thì xung quanh
 
 Hình chóp tam giác đều có đáy tam giác đều, ba mặt bên là tam giác cân bằng nhau; hình chóp tứ giác đều có đáy vuông, bốn mặt bên là tam giác cân bằng nhau. Chân đường cao ở tâm đáy. Hình khai triển gồm đáy và các tam giác cân gắn vào từng cạnh đáy. Trung đoạn d là chiều cao của mặt bên từ đỉnh chóp đến trung điểm cạnh đáy; h là chiều cao vuông góc mặt đáy, không phải d.
 
+Với chóp S.ABC, có 4 đỉnh, 6 cạnh, 4 mặt; cạnh bên SA, SB, SC; mặt bên SAB, SBC, SCA. Với chóp S.ABCD đáy vuông, có 5 đỉnh, 8 cạnh, 5 mặt. Tâm O của đáy tam giác đều là trọng tâm, của đáy vuông là giao hai đường chéo. Nếu H là trung điểm một cạnh đáy thì SO=h và SH=d; SH khác cạnh bên.
+
+**Cắt và gấp.** Vẽ tam giác đều cạnh 16 cm, nối ba trung điểm để chia thành bốn tam giác đều cạnh 8 cm. Gấp ba tam giác ngoài quanh tam giác giữa, ghép các cạnh tự do tương ứng để được chóp tam giác đều có mọi cạnh dài 8 cm. Đây là trường hợp đặc biệt; chóp tam giác đều nói chung không bắt buộc cạnh bên bằng cạnh đáy. Với chóp tứ giác đều, vẽ hình vuông cạnh a, gắn bốn tam giác cân giống nhau có đáy a lên bốn cạnh. Trung đoạn phải lớn hơn a/2 để khi gấp được khối có chiều cao dương.
+
 <div data-thcs-cd-application="GEO20MICRO_007">Vận dụng chưa tải.</div>
 
 ### 4.2. Diện tích và thể tích
@@ -208,6 +212,12 @@ Hình chóp tam giác đều có đáy tam giác đều, ba mặt bên là tam g
 > Với p là nửa chu vi đáy, d là trung đoạn, h là chiều cao: \(S_{xq}=pd,\ S_{tp}=pd+S_{\text{đáy}},\ V=S_{\text{đáy}}h/3\).
 
 Ví dụ chóp tứ giác đều cạnh đáy 6 cm, chiều cao 4 cm. Trung đoạn \(d=\sqrt{4^2+3^2}=5\) cm; p=12 cm. Sxq=60 cm², Stp=96 cm², V=48 cm³. Với đáy tam giác đều cạnh a, diện tích đáy \(a^2\sqrt3/4\), suy từ Pythagore và công thức diện tích tam giác. Đừng dùng chiều cao h thay trung đoạn d khi tính diện tích bên.
+
+**Tìm trung đoạn từ cạnh bên.** Với chóp đều cạnh đáy a, cạnh bên l, xét tam giác cân mặt bên: đường cao chia cạnh đáy đôi, nên \(d=\sqrt{l^2-(a/2)^2}\). Ví dụ chóp tam giác đều có a=10 cm, l=13 cm thì d=12 cm, diện tích ba mặt bên là \((3\cdot10/2)\cdot12=180\) cm². Nếu biết chiều cao h thay cho cạnh bên, xét tam giác SOH vuông tại O: \(d^2=h^2+OH^2\). Với đáy vuông OH=a/2, với đáy tam giác đều OH bằng một phần ba đường cao đáy (do tính chất trọng tâm).
+
+**Tìm thể tích và kích thước ngược.** Chóp tam giác đều cạnh đáy 8 cm, cao 9 cm: đường cao đáy \(4\sqrt3\) cm, diện tích đáy \(16\sqrt3\) cm²; thể tích \(48\sqrt3\) cm³, xấp xỉ 83,1 cm³. Nếu biết V=96 cm³ và h=8 cm của chóp đáy vuông thì diện tích đáy \(3V/h=36\) cm², cạnh đáy 6 cm. Công thức thể tích lấy một phần ba thể tích lăng trụ đứng cùng đáy và chiều cao.
+
+**Vật liệu.** Chóp đáy vuông cạnh 4 m, trung đoạn 3 m có bốn mặt bên tổng diện tích 24 m². Nếu chỉ sơn mặt bên với giá giả định 30 000 đồng/m² thì chi phí 720 000 đồng; nếu phủ cả đáy thì diện tích 40 m². Đổi đơn vị trước khi tính tiền, không cộng diện tích đáy nếu đề chỉ yêu cầu mặt bên.
 
 <div data-thcs-cd-application="GEO20MICRO_008">Vận dụng chưa tải.</div>
 
@@ -266,7 +276,7 @@ Với r=3 cm, S=36π cm², V=36π cm³. Nửa hình cầu có thể tích bằng
 
 ### 6.1. Khối ghép và phần rỗng
 
-Tách khối thành các phần quen thuộc không chồng lấn. Cộng thể tích phần ghép hoặc trừ phần bị khoét nằm trong khối. Khi tính diện tích ngoài, không tính mặt chung nằm bên trong. Ví dụ trụ bán kính 3 cm, cao 4 cm ghép với nón cùng đáy, cao 4 cm: tổng thể tích 36π+12π=48π cm³. Nếu mặt dưới kín, diện tích ngoài gồm mặt xung quanh trụ 24π, mặt bên nón 15π và đáy dưới 9π, tổng 48π cm².
+Tách khối thành các phần quen thuộc không chồng lấn. Ví dụ khối gồm lập phương cạnh 6 cm và chóp đáy vuông đặt trên mặt trên, cao toàn khối 15 cm. Chiều cao chóp là 15−6=9 cm, thể tích chung \(6^3+6^2\cdot9/3=324\) cm³. Nếu cắt một lập phương cạnh 12 cm giữ lại chóp có đáy là một mặt của lập phương, đỉnh là tâm mặt đối diện thì thể tích phần giữ lại bằng một phần ba thể tích lập phương; phần bỏ là \(12^3\cdot2/3=1152\) cm³. Mặt tiếp xúc bên trong khối ghép không tính vào diện tích ngoài. Cộng thể tích phần ghép hoặc trừ phần bị khoét nằm trong khối. Khi tính diện tích ngoài, không tính mặt chung nằm bên trong. Ví dụ trụ bán kính 3 cm, cao 4 cm ghép với nón cùng đáy, cao 4 cm: tổng thể tích 36π+12π=48π cm³. Nếu mặt dưới kín, diện tích ngoài gồm mặt xung quanh trụ 24π, mặt bên nón 15π và đáy dưới 9π, tổng 48π cm².
 
 ### 6.2. Đổi đơn vị và kiểm kết quả
 <span id="kiem-tra-on-vi"></span>
