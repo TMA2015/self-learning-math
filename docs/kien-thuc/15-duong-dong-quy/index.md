@@ -23,7 +23,11 @@ Nếu M là trung điểm BC, AM là trung tuyến từ A. Chỉ biết AM đi q
 >
 > Ba trung tuyến đồng quy tại trọng tâm G nằm trong tam giác. Trên trung tuyến AM, \(AG=\frac23 AM=2GM,\ GM=\frac13 AM\).
 
-Ví dụ AM=12 cm thì AG=8 cm, GM=4 cm. Nếu biết GM=5 cm thì AG=10 cm, AM=15 cm. Tỉ số 2:1 tính từ đỉnh, không đảo lại. Khi hai trung tuyến cắt nhau tại G, trung tuyến thứ ba cũng đi qua G.
+Ví dụ AM=12 cm thì AG=8 cm, GM=4 cm. Nếu biết GM=5 cm thì AG=10 cm, AM=15 cm. Tỉ số 2:1 tính từ đỉnh, không đảo lại. Khi hai trung tuyến cắt nhau tại G, trung tuyến thứ ba cũng đi qua G. Có thể dựng G bằng giao hai trung tuyến hoặc lấy điểm cách A đúng 2/3 AM trên một trung tuyến. Chẳng hạn AG=14 cm thì AM=21 cm, GM=7 cm. Với hai trung tuyến BN,CP, \(BG/BN=CG/CP=2/3\) và \(BG/GN=CG/GP=2\).
+
+**Ví dụ – Trung tuyến và tam giác cân.** Nếu ABC cân tại A, N,P lần lượt là trung điểm AC,AB, thì AN=AP và AB=AC. Hai tam giác ABN và ACP có góc tại A bằng nhau (c.g.c), nên BN=CP. Ngược lại, nếu BN=CP thì BG=CG theo tỉ số trọng tâm; tam giác BGC cân tại G, suy góc GBC=GCB. Lại có GN=GP và BG=CG; góc BGP và CGN bằng nhau (mỗi góc kề bù với góc BGC). Do đó \(\triangle BGP=\triangle CGN\) (c.g.c), suy BP=CN. Vì P,N là trung điểm AB,AC nên AB=AC.
+
+**Vận dụng – Diện tích và cân bằng.** Tam giác ABC có diện tích 90 cm², M là trung điểm BC, G là trọng tâm. Tam giác GBC và ABC cùng đáy BC; chiều cao từ G bằng 1/3 chiều cao từ A (vì G nằm trên AM, GM=AM/3; hoặc chia diện tích GBM và ABM theo hai đáy GM, AM trên cùng đường thẳng). Do đó diện tích GBC=30 cm²; tương tự GCA=GAB=30 cm². Ba trung tuyến chia tam giác thành sáu tam giác có diện tích bằng nhau. Với miếng bìa tam giác đồng chất, có thể đặt trên đầu đỡ tại G để kiểm tra cân bằng.
 
 <div data-thcs-cd-application="GEO15MICRO_003">Vận dụng chưa tải.</div>
 
@@ -50,6 +54,10 @@ Chiều cao là độ dài đoạn vuông góc. Chẳng hạn nếu K thuộc đ
 
 Trong tam giác nhọn, H nằm bên trong. Trong tam giác vuông tại A, AB và AC là hai đường cao, giao tại A, nên H=A. Trong tam giác tù, H ở ngoài; khi đó có thể phải kéo dài cạnh và đường cao để tìm giao điểm.
 
+**Ví dụ – Đổi tam giác khi có trực tâm.** ABC không vuông, H là trực tâm. Vì HA vuông góc BC, BA vuông góc CH và CA vuông góc BH, nên A là trực tâm tam giác HBC (hai đường cao từ B,C gặp tại A). Tương tự B là trực tâm HCA và C là trực tâm HAB. Phải kiểm tra các tam giác không suy biến.
+
+**Ví dụ – Dựng ngược.** Cho hai đường b,c không vuông góc, cắt tại A, điểm H không thuộc b,c. Muốn ABC có B thuộc b, C thuộc c và trực tâm H, kẻ qua H đường vuông góc c cắt b tại B, qua H đường vuông góc b cắt c tại C. Nếu hai giao điểm B,C khác A, tam giác ABC tồn tại; hai đường cao đã đi qua H, nên AH cũng vuông góc BC. Nếu H nằm trên đường qua A vuông góc với c hoặc với b thì một giao điểm trùng A, tam giác suy biến; khi đó không có nghiệm theo yêu cầu.
+
 <div data-thcs-cd-application="GEO15MICRO_006">Vận dụng chưa tải.</div>
 
 ### 2.3. Phân biệt đường cao và trung trực
@@ -72,7 +80,7 @@ Ví dụ BC=8 cm, chân đường cao K thuộc BC, BK=3 cm, KC=5 cm. AK là đ�
 >
 > Đường phân giác từ một đỉnh nối đỉnh đó với giao điểm của tia phân giác trong và cạnh đối diện.
 
-Nếu AD là phân giác của góc A và D thuộc BC, thì góc BAD bằng góc DAC. Điểm nằm trên phân giác trong cách đều hai đường thẳng chứa hai cạnh góc; ngược lại, điểm trong góc và cách đều hai đường ấy thuộc tia phân giác trong. Khoảng cách được đo bằng đoạn vuông góc, không phải khoảng cách đến hai đỉnh.
+Nếu AD là phân giác của góc A và D thuộc BC, thì góc BAD bằng góc DAC. Điểm nằm trên phân giác trong cách đều hai đường thẳng chứa hai cạnh góc; ngược lại, điểm trong góc và cách đều hai đường ấy thuộc tia phân giác trong. Khoảng cách được đo bằng đoạn vuông góc, không phải khoảng cách đến hai đỉnh. Chứng minh chiều đảo: M nằm trong góc xOy, H,K là chân vuông góc đến hai đường chứa Ox,Oy. Nếu MH=MK, hai tam giác vuông OHM,OKM có cạnh huyền OM chung và cạnh góc vuông bằng nhau nên bằng nhau. Khi hai chân nằm trên hai tia, suy ngay góc HOM=KOM. Với góc tù, nếu một chân nằm trên tia đối, góc tương ứng giữa OM và cạnh kia là góc tù trong khi góc với tia còn lại nhọn, không thể có khoảng cách bằng nhau (hai góc phụ với góc vuông của hai tam giác bằng nhau phải bằng nhau, suy tổng hai góc trong xOy là góc bẹt). Nếu một chân trùng O thì khoảng cách bằng OM; chân kia cũng phải trùng O để khoảng cách bằng nhau, điều không thể với hai cạnh không thẳng hàng. Vậy hai chân nằm trên hai tia, OM là phân giác trong.
 
 <div data-thcs-cd-application="GEO15MICRO_007">Vận dụng chưa tải.</div>
 
@@ -85,6 +93,10 @@ Nếu AD là phân giác của góc A và D thuộc BC, thì góc BAD bằng gó
 ![Tâm nội tiếp và ba phân giác](../../assets/geometry/15/15-tam-noi-tiep-v1.svg)
 
 Từ I hạ các đường vuông góc đến các cạnh; ba độ dài bằng nhau là bán kính đường tròn nội tiếp. Nếu khoảng cách từ I đến AB bằng 3 cm, bán kính nội tiếp bằng 3 cm. Nếu điểm P nằm trong tam giác và cách đều ba cạnh thì P thuộc các phân giác trong, nên P=I. Chỉ cách đều ba đường thẳng mà không có điều kiện nằm trong tam giác chưa đủ.
+
+**Chứng minh đồng quy.** Lấy giao I của hai phân giác trong từ A và B. Vì I nằm trong tam giác, \(d(I,AB)=d(I,AC)\) và \(d(I,AB)=d(I,BC)\). Suy khoảng cách đến AC,BC bằng nhau, nên I nằm trên phân giác trong của C. Đây là cách chứng minh bằng tính chất cách đều, không phải chỉ nhìn hình.
+
+**Ví dụ – Tính góc tại I.** ABC có góc A bằng \(80^\circ\), I là giao phân giác trong. Trong tam giác BIC, \(\angle IBC+\angle ICB=(180^\circ-80^\circ)/2=50^\circ\); vì vậy \(\angle BIC=130^\circ=90^\circ+\angle A/2\).
 
 <div data-thcs-cd-application="GEO15MICRO_009">Vận dụng chưa tải.</div>
 
@@ -112,6 +124,8 @@ Một điểm P có PA=PB thì thuộc trung trực AB. P không nhất thiết 
 
 Nếu hai trung trực AB, AC gặp nhau tại O thì OA=OB và OA=OC; suy ra OB=OC, nên O cũng thuộc trung trực BC. Nếu điểm P cách đều ba đỉnh thì P chính là O.
 
+**Vận dụng – Dựng điểm cách đều.** Ba nhà A,B,C không thẳng hàng; dựng trung trực AB và AC, giao là vị trí O cách đều cả ba nhà. Nếu cần tìm tâm của một mảnh đĩa tròn bị vỡ, chọn ba điểm không thẳng hàng còn nằm trên cùng cung tròn, dựng trung trực của hai dây nối chúng. Giao hai trung trực là tâm cần tìm; bán kính bằng khoảng cách từ tâm tới một điểm đã chọn. Với ba điểm thẳng hàng phân biệt, không có điểm cách đều cả ba.
+
 Trong tam giác nhọn, O ở trong; trong tam giác vuông, O là trung điểm cạnh huyền; trong tam giác tù, O ở ngoài. Ví dụ tam giác vuông có cạnh huyền 10 cm, bán kính đường tròn ngoại tiếp bằng 5 cm.
 
 <div data-thcs-cd-application="GEO15MICRO_012">Vận dụng chưa tải.</div>
@@ -137,7 +151,7 @@ G,I luôn trong tam giác. H,O phụ thuộc loại tam giác. Đề cho một �
 ### 5.2. Đồng quy và trường hợp đặc biệt
 <span id="36a-bon-inh-li-ong-quy-hieu-ung"></span>
 
-Có bốn định lí đồng quy cho bốn họ ba đường, không phải mười hai đường luôn đồng quy một điểm. Trong tam giác cân, trung tuyến từ đỉnh cân cũng là đường cao, phân giác và nằm trên trung trực đáy; bốn tâm cùng thuộc đường thẳng này nhưng không nhất thiết trùng nhau. Trong tam giác đều, bốn tâm G,H,I,O trùng nhau.
+Có bốn định lí đồng quy cho bốn họ ba đường, không phải mười hai đường luôn đồng quy một điểm. Trong tam giác cân, trung tuyến từ đỉnh cân cũng là đường cao, phân giác và nằm trên trung trực đáy; bốn tâm cùng thuộc đường thẳng này nhưng không nhất thiết trùng nhau. Trong tam giác đều, bốn tâm G,H,I,O trùng nhau. Chứng minh: áp dụng tính chất tam giác cân tại từng đỉnh, mỗi trung tuyến cũng là phân giác, đường cao và đường trung trực tương ứng; các họ đường trùng nhau, nên các điểm đồng quy trùng nhau. Vì G=I=O, trọng tâm tam giác đều cách đều ba cạnh và cũng cách đều ba đỉnh, nhưng khoảng cách đến cạnh không bằng khoảng cách đến đỉnh nói chung.
 
 Ví dụ muốn chứng minh ba đường cao cùng đi qua một điểm P, chỉ cần xác định P là giao của hai đường cao; định lí đồng quy cho đường cao còn lại đi qua P. Không dùng hình vẽ như căn cứ.
 
