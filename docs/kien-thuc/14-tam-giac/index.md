@@ -47,7 +47,9 @@ Kéo dài BC qua C đến D. \(\angle ACD=180^\circ-\angle ACB=\angle A+\angle B
 >
 > Trong cùng một tam giác, cạnh dài hơn đối diện góc lớn hơn và ngược lại. Hai cạnh bằng nhau khi và chỉ khi hai góc đối diện bằng nhau.
 
-Ví dụ A bằng \(45^\circ\), B bằng \(60^\circ\), C bằng \(75^\circ\) thì \(BC<CA<AB\). Cạnh huyền của tam giác vuông luôn dài nhất.
+Ví dụ A bằng \(45^\circ\), B bằng \(60^\circ\), C bằng \(75^\circ\) thì \(BC<CA<AB\). Cạnh huyền của tam giác vuông luôn dài nhất. Trong tam giác tù, cạnh đối diện góc tù dài nhất. Ví dụ tam giác cân có một góc \(110^\circ\): góc này không thể là góc đáy vì hai góc đáy bằng nhau, nên là góc ở đỉnh cân; cạnh đáy dài nhất.
+
+**Ví dụ – So sánh gián tiếp.** Ba điểm B,M,C thẳng hàng theo thứ tự đó; điểm A ngoài BC, góc AMC tù. Trong tam giác AMC, góc AMC lớn nhất nên AC>AM. Không đem so hai cạnh dựa trên hai góc thuộc hai tam giác khác nhau nếu chưa có quan hệ nối chúng.
 
 <div data-thcs-cd-application="GEO14MICRO_016">Vận dụng chưa tải.</div>
 
@@ -60,7 +62,13 @@ Ví dụ A bằng \(45^\circ\), B bằng \(60^\circ\), C bằng \(75^\circ\) th�
 >
 > Với ba cạnh dương a,b,c của tam giác, \(|a-b|<c<a+b\).
 
-Nếu a,b,c dương và c lớn nhất, chỉ cần kiểm a+b>c. Ba đoạn 3,4,8 không tạo thành tam giác; 3,4,7 cũng không vì tổng bằng cạnh lớn nhất. Nếu hai cạnh là 5 và 8 cm, cạnh còn lại x phải thỏa \(3<x<13\) cm.
+Nếu a,b,c dương và c lớn nhất, chỉ cần kiểm a+b>c. Ba đoạn 3,4,8 không tạo thành tam giác; 3,4,7 cũng không vì tổng bằng cạnh lớn nhất. Nếu hai cạnh là 5 và 8 cm, cạnh còn lại x phải thỏa \(3<x<13\) cm. Nếu yêu cầu x nguyên lẻ, có 5,7,9,11 cm. Nếu x còn là cạnh lớn nhất thì x ít nhất bằng 8 (lớn hơn 8 nếu dài hơn hẳn hai cạnh kia). Với tam giác cân có hai độ dài 4 và 9 cm, phải thử hai bộ (4,4,9), (9,9,4); chỉ bộ thứ hai thỏa, chu vi 22 cm. Với chu vi 36 cm và một cạnh dài 10 cm, nếu là tam giác cân, thử đáy 10 thì hai cạnh bên 13; thử cạnh bên 10 thì đáy 16. Cả hai thỏa, không bỏ sót trường hợp.
+
+**Chứng minh bất đẳng thức tam giác.** Trên tia đối của AB lấy D sao cho AD=AC. Trong tam giác ACD cân tại A, góc ADC=ACD. Vì A nằm giữa B,D, tia CA nằm trong góc BCD, nên góc BCD lớn hơn ACD, tức lớn hơn BDC. Trong tam giác BCD, cạnh BD>BC; mà BD=BA+AD=BA+AC. Do đó AB+AC>BC.
+
+**Ví dụ – Ghép bất đẳng thức.** M nằm trong tam giác ABC; tia AM cắt BC tại N. Trong tam giác MNB, MB<MN+NB nên MA+MB<MA+MN+NB=AN+NB. Trong tam giác ANC, AN<AC+CN, do đó AN+NB<AC+CN+NB=AC+CB. Suy MA+MB<AC+CB. Cộng ba bất đẳng thức theo từng cặp đỉnh còn cho \(2(MA+MB+MC)>AB+BC+CA\). Nếu biết hai cạnh a,b, chu vi p thỏa \(2\max(a,b)<p<2(a+b)\), do cộng a+b vào hai vế của điều kiện cạnh thứ ba.
+
+**Đường đi ngắn nhất.** Với A,B nằm khác phía đường thẳng d, lấy giao P của AB với d; tổng AP+PB=AB nhỏ nhất, vì mọi M ngoài đoạn AB cho AM+MB>AB. Nếu A,B cùng phía d, dựng B' đối xứng B qua d. Với mọi M trên d, MB=MB' theo trung trực. Đường AB' cắt d tại P, nên AP+PB=AB' nhỏ nhất. Nếu P nằm ngoài phần đường được phép chọn, phải xét ràng buộc riêng; không dùng kết luận trên máy móc.
 
 <div data-thcs-cd-application="GEO14MICRO_002">Vận dụng chưa tải.</div>
 
@@ -72,13 +80,17 @@ Nếu a,b,c dương và c lớn nhất, chỉ cần kiểm a+b>c. Ba đoạn 3,4
 >
 > Từ A ngoài đường thẳng d, AH vuông góc d tại H; nếu B thuộc d và B khác H thì \(AH<AB\).
 
-Trong tam giác AHB vuông tại H, AB là cạnh huyền nên dài hơn AH. AH là khoảng cách từ A đến d; nếu A thuộc d thì khoảng cách bằng 0.
+Trong tam giác AHB vuông tại H, AB là cạnh huyền nên dài hơn AH. AH là khoảng cách từ A đến d; nếu A thuộc d thì khoảng cách bằng 0. Nếu chân H nằm ngoài đoạn BC, chiều cao của tam giác vẫn là khoảng cách đến đường thẳng BC. Ví dụ góc B tù thì H nằm trên tia đối của BC; không buộc chân đường cao nằm trong đoạn.
+
+**Ví dụ – So sánh hai đường xiên.** H,M,N thẳng hàng theo thứ tự đó, AH vuông góc tại H, A ngoài đường thẳng HM. Trong tam giác AHM vuông tại H, góc AMH nhọn; góc AMN kề bù với AMH nên tù. Trong tam giác AMN, AN đối diện góc tù, do đó AN>AM. Như vậy, trên cùng một tia gốc H, điểm càng xa H thì đoạn xiên càng dài; với hai điểm cách H bằng nhau, hai tam giác vuông có hai cạnh góc vuông bằng nhau, nên hai đường xiên bằng nhau.
+
+**Vận dụng.** Với hình vuông ABCD cạnh 6 cm, khoảng cách từ A đến đường BC là AB=6 cm; mọi điểm M trên BC khác B đều có AM>6 cm. Nếu M trên CD, tương tự AM≥AD=6 cm. Trong tam giác ABC cân tại A, chân đường cao H là trung điểm BC. Với M nằm giữa B,C, HM<HB=HC; dùng đối xứng và so sánh đường xiên suy AM<AB=AC, nhỏ nhất khi M=H. Trong tam giác ABC vuông tại A, M,N nằm trong AB,AC: so hai đường xiên từ N tới đường AB được MN<NB (AM<AB), rồi so từ B tới AC được NB<BC (AN<AC); suy MN<BC.
 
 > **ĐỊNH NGHĨA — Đường trung trực**
 >
 > Đường trung trực của đoạn AB đi qua trung điểm và vuông góc AB. Một điểm thuộc trung trực khi và chỉ khi cách đều A và B.
 
-Nếu PA=PB, P thuộc trung trực AB, không nhất thiết là trung điểm. Chứng minh hai chiều: gọi O là trung điểm AB. Nếu P thuộc trung trực và P khác O, hai tam giác vuông POA và POB có OA=OB, PO chung nên bằng nhau; suy ra PA=PB. Ngược lại, nếu PA=PB và P không thuộc AB thì \(\triangle POA=\triangle POB\) (c.c.c), suy ra hai góc POA, POB kề bù bằng nhau, mỗi góc \(90^\circ\). Nếu P thuộc AB và PA=PB thì P chính là O. Vì thế tập hợp điểm cách đều A,B là đường trung trực AB.
+Nếu PA=PB, P thuộc trung trực AB, không nhất thiết là trung điểm. Chứng minh hai chiều: gọi O là trung điểm AB. Nếu P thuộc trung trực và P khác O, hai tam giác vuông POA và POB có OA=OB, PO chung nên bằng nhau; suy ra PA=PB. Ngược lại, nếu PA=PB và P không thuộc AB thì \(\triangle POA=\triangle POB\) (c.c.c), suy ra hai góc POA, POB kề bù bằng nhau, mỗi góc \(90^\circ\). Nếu P thuộc đường thẳng AB và PA=PB thì P chính là O. Vì thế tập hợp điểm cách đều A,B là đường trung trực AB.
 
 Dựng bằng hai cung tròn tâm A,B cùng bán kính lớn hơn AB/2, lấy đường thẳng qua hai giao điểm P,Q. Vì PA=PB và QA=QB nên P,Q cùng thuộc đường trung trực; đường PQ chính là đường trung trực. Giao với AB là trung điểm. Ví dụ AB dài 6 cm, chọn bán kính 4 cm, dựng hai giao điểm phân biệt. Nếu chỉ chọn 3 cm, hai đường tròn tiếp xúc tại trung điểm, không có hai giao điểm để kẻ PQ.
 
