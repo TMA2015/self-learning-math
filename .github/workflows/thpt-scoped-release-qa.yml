@@ -79,104 +79,75 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Build exact product and verify coverage delta
+      - name: Diagnose exact current Golden candidate independently
         env:
-          PRODUCT_SHA: 076ec7e12756baa2a8d344af7607c638a27426a7
-          COVERAGE_BASE: f1e2b5f64cbf54ce0f9f6abfc46e9aad67410de5
+          PRODUCT_SHA: a9be7757abf083a5ea12543388fe330f3883d091
         run: |
           set -euo pipefail
           test "$GITHUB_EVENT_NAME" = push
           test "$(git diff --name-only HEAD^ HEAD)" = ".github/workflows/thpt-scoped-release-qa.yml"
           git checkout --detach "$PRODUCT_SHA"
           test "$(git rev-parse HEAD)" = "$PRODUCT_SHA"
-          git diff --quiet "$COVERAGE_BASE" HEAD -- prototypes/ docs/assets/data/assessment/ docs/assets/javascripts/ .github/workflows/
-          export BASE_SHA="$(git rev-parse origin/main)" HEAD_SHA="$PRODUCT_SHA"
-          node scripts/qa-current-product.cjs self-test
-          node - <<'NODE'
-          const assert=require("node:assert/strict"),fs=require("node:fs"),cp=require("node:child_process"),{classify}=require("./scripts/qa-current-product.cjs");
-          const diff=(base)=>cp.execFileSync("git",["diff","--no-renames","--name-status",base,"HEAD"],{encoding:"utf8"}).trim().split("\n").map(s=>s.split("\t"));
-          const slugs={"04-bieu-thuc-dai-so":"v6","10-ham-so-do-thi":"v1","11-can-thuc":"v1","12-phuong-trinh-bac-hai-viete":"v1","21-thong-ke":"v2","24-bai-toan-thuc-te":"v1"};
-          const root="docs/assets/data/practice/",allowed=new Map([["hooks/entrance10_links_r20.py","M"],["scripts/test-math-knowledge-entrance10-r20.js","M"],["scripts/test-math-knowledge-entrance10-r20-browser.py","M"]]);
-          const read=p=>JSON.parse(fs.readFileSync(p,"utf8")),prev=p=>JSON.parse(cp.execFileSync("git",["show",process.env.COVERAGE_BASE+":"+p],{encoding:"utf8"}));
-          const seen=new Set(),groups=[];
-          for(const [slug,v] of Object.entries(slugs)){
-            const mf=root+slug+"-"+v+".manifest.json",nf=slug+"-coverage-1217-v1.json",cf=root+nf,kf="docs/kien-thuc/"+slug+"/index.md";
-            allowed.set(mf,"M");allowed.set(cf,"A");allowed.set(kf,"M");
-            const old=prev(mf),m=read(mf),q=read(cf).questions;
-            assert.deepEqual(m.sources,[...old.sources,nf]);assert.equal(m.question_count,old.question_count+q.length);
-            for(const f of old.sources)assert.equal(cp.execFileSync("git",["diff",process.env.COVERAGE_BASE,"HEAD","--",root+f],{encoding:"utf8"}),"",f);
-            for(const [k,v] of Object.entries(old.practice_levels))assert.deepEqual(m.practice_levels[k].slice(0,v.length),v);
-            for(const [k,v] of Object.entries(old.skill_labels))assert.equal(m.skill_labels[k],v);
-            for(const g of old.skill_groups){const ng=m.skill_groups.find(x=>x.id===g.id);assert.deepEqual(ng.skills.slice(0,g.skills.length),g.skills);}
-            const all=m.sources.flatMap(f=>read(root+f).questions),levels=Object.values(m.practice_levels).flat();
-            assert.equal(all.length,m.question_count);assert.equal(new Set(all.map(x=>x.id)).size,all.length);
-            assert.equal(levels.length,all.length);assert.equal(new Set(levels).size,all.length);assert.deepEqual(new Set(levels),new Set(all.map(x=>x.id)));
-            for(const item of q){
-              assert(!seen.has(item.id));seen.add(item.id);assert.equal(item.authoring_review.status,"AUTHOR_SELF_VERIFIED");assert.equal(item.auto_readiness_credit,false);assert(["Core-Support","Entrance10"].includes(item.tags.layer));
-              assert.equal(item.options.length,4);assert.equal(new Set(item.options).size,4);assert(Number.isInteger(item.answer)&&item.answer>=0&&item.answer<4&&item.explanation);
-              assert(!m.practice_levels.core?.includes(item.id));assert(!m.practice_levels.basic?.includes(item.id));
-              const [p,anchor]=item.authoring_review.source_ref.split("#");assert.equal(p,kf);assert(fs.readFileSync(p,"utf8").includes("#"+anchor),item.id+" source");
-              const skill=item.tags.skill[0];assert(m.skill_labels[skill]);assert(m.skill_groups.some(g=>g.skills.includes(skill)));
-              assert(all.filter(x=>x.tags.skill.includes(skill)).every(x=>q.some(y=>y.id===x.id)),"focus not exact "+skill);
-              let g=groups.find(x=>x.slug===slug&&x.skill===skill);if(!g){g={slug,skill,items:[]};groups.push(g);}g.items.push({id:item.id,answer:item.answer});
-            }
-          }
-          const rows=diff(process.env.COVERAGE_BASE);assert.equal(rows.length,allowed.size);for(const [status,p] of rows){assert.equal(status,allowed.get(p),p);allowed.delete(p);}
-          assert.equal(seen.size,16);assert.equal(allowed.size,0);
-          const plan=classify(diff(process.env.BASE_SHA));assert(plan.scope.startsWith("HOLD")&&plan.deploy===false);console.log("NO RELEASE AUTHORIZATION: isolated preview only",plan);
-          fs.writeFileSync(process.env.RUNNER_TEMP+"/coverage-groups.json",JSON.stringify(groups));console.log("COVERAGE SOURCE PASS",seen.size,groups.length,"prior source chunks and levels preserved");
-          NODE
+          export BASE_SHA=484b374b2ab4acc770a067fabf8455dff7fe6836 HEAD_SHA="$PRODUCT_SHA"
           python -m pip install mkdocs-material playwright==1.56.0
-          export SLM_THCS_CD_GOLDEN_PILOT=1
-          python - <<'PY'
-          import sys
-          sys.path.insert(0,"hooks")
-          import entrance10_links_r20 as r
-          for topic in r.PLANS:
-              for plan in r.PLANS[topic][1]:
-                  r._render_actions(plan,topic)
-          print("R20 SOURCE ACTIONS PASS",len(r.PLANS))
-          PY
-          node scripts/test-readiness-coverage-post-wave1-r1.js
-          node scripts/qa-thpt-exercise-release.cjs generate "$RUNNER_TEMP/topic-pilot"
-          node scripts/qa-thpt-exercise-release.cjs build "$RUNNER_TEMP/topic-pilot"
-          node scripts/guard-w9-candidate-publication-r1.js --release-check
+          node scripts/qa-current-product.cjs build "$RUNNER_TEMP/current-product"
           npm install --no-save playwright@1.56.1 mathjax@3.2.2
           npx playwright install --with-deps chromium webkit
-          python -m http.server 8765 --bind 127.0.0.1 --directory site > "$RUNNER_TEMP/topic-site.log" 2>&1 &
+          python -m http.server 8765 --bind 127.0.0.1 --directory site > "$RUNNER_TEMP/current-site.log" 2>&1 &
           for i in {1..25}; do curl -fsS http://127.0.0.1:8765/ >/dev/null && break; sleep 0.2; done
           curl -fsS http://127.0.0.1:8765/ >/dev/null
+          set +e
           node - <<'NODE'
           const fs=require("node:fs"),path=require("node:path"),assert=require("node:assert/strict"),pw=require("playwright");
-          const groups=JSON.parse(fs.readFileSync(process.env.RUNNER_TEMP+"/coverage-groups.json","utf8")),base="http://127.0.0.1:8765/";
+          const base="http://127.0.0.1:8765/",slugs=fs.readdirSync("docs/kien-thuc",{withFileTypes:true}).filter(x=>x.isDirectory()&&/^\d\d-/.test(x.name)).map(x=>x.name).sort();
+          assert.equal(slugs.length,25);
+          const papers={1:"tu-kiem-tra",22:"tu-kiem-tra",24:"tu-kiem-tra",25:"tu-kiem-tra",2:"tu-kiem-tra-tu-luan",3:"tu-kiem-tra-tu-luan",21:"tu-kiem-tra-tu-luan",23:"tu-kiem-tra-tu-luan"};
+          const source=fs.readFileSync("docs/assets/javascripts/thpt-topic01-release-tabs-v1.js","utf8"),counts=JSON.parse(source.match(/const expected=(\{[^\n]+\})\[start.dataset.thcsCdGoldenStart\]/)[1]);
           (async()=>{
-            let n=0,failures=[];
-            for(const engine of ["chromium","webkit"])for(const width of [390,1440]){
-              const browser=await pw[engine].launch({headless:true}),ctx=await browser.newContext({viewport:{width,height:900},serviceWorkers:"block"});
-              await ctx.route("**/*",route=>{const u=new URL(route.request().url());if(u.origin===new URL(base).origin)return route.continue();if(u.origin==="https://cdn.jsdelivr.net"&&u.pathname.startsWith("/npm/mathjax@3/es5/")){const root=path.resolve("node_modules/mathjax/es5"),f=path.resolve(root,u.pathname.split("/es5/")[1]);if(f.startsWith(root+path.sep)&&fs.existsSync(f)&&fs.statSync(f).isFile())return route.fulfill({path:f});}return route.abort();});
-              const page=await ctx.newPage();await page.goto(base,{waitUntil:"domcontentloaded"});
-              await page.evaluate(()=>localStorage.setItem("toan-thcs-practice-v1",JSON.stringify({questions:{LEGACY_SENTINEL:{attempted:3,correct:2}},tags:{},observed_signals:[]})));
-              const read=id=>page.evaluate(id=>JSON.parse(localStorage.getItem("toan-thcs-practice-v1")||"{}").questions?.[id]||{},id);
-              for(const g of groups){
-                try{
-                  const response=await page.goto(base+"kien-thuc/"+g.slug+"/bai-tap/?mode=remediation&focus="+encodeURIComponent(g.skill),{waitUntil:"load"});assert(response&&response.ok());
-                  const root=page.locator("[data-practice-bank-v2]");await root.locator(".practice-option").first().waitFor({state:"visible",timeout:15000});
-                  const order=(await root.getAttribute("data-session-question-ids")).split(",");
-                  assert.deepEqual(new Set(order),new Set(g.items.map(q=>q.id)),g.skill+" incorrect focus");assert.equal(order.length,g.items.length);
-                  for(let i=0;i<order.length;i++){
-                    const item=g.items.find(q=>q.id===order[i]);assert.equal((await read(item.id)).attempted||0,0);
-                    await root.locator('.practice-option[data-original-index="'+item.answer+'"]').click();
-                    await root.locator(".practice-feedback.is-correct").waitFor({state:"visible",timeout:10000});
-                    const saved=await read(item.id);assert.equal(saved.attempted,1);assert.equal(saved.correct,1);
-                    assert.equal((await read("LEGACY_SENTINEL")).attempted,3);assert.equal((await read("LEGACY_SENTINEL")).correct,2);
-                    console.log("COVERAGE ITEM PASS",item.id,engine,width);n++;
-                    if(i+1<order.length)await root.getByRole("button",{name:"Câu tiếp",exact:true}).click();
-                  }
-                  if(order.length>1){await root.getByRole("button",{name:"Câu trước",exact:true}).click();await root.locator(".practice-feedback.is-correct").waitFor({state:"visible"});assert.equal((await read(order[0])).attempted,1);}
-                }catch(e){failures.push({slug:g.slug,skill:g.skill,engine,width,error:String(e)});console.log("COVERAGE FAIL",JSON.stringify(failures.at(-1)));}
-              }
-              await ctx.close();await browser.close();
-            }
-            console.log("COVERAGE BROWSER REPORT",JSON.stringify({n,failures}));assert.equal(n,64);assert.deepEqual(failures,[]);
+          const failures=[],seen=[];
+          for(const engine of ["chromium","webkit"])for(const width of [390,820,1440]){
+           const browser=await pw[engine].launch({headless:true}),ctx=await browser.newContext({viewport:{width,height:900},serviceWorkers:"block"});
+           await ctx.route("**/*",route=>{const u=new URL(route.request().url());if(u.origin===new URL(base).origin)return route.continue();if(u.origin==="https://cdn.jsdelivr.net"&&u.pathname.startsWith("/npm/mathjax@3/es5/")){const root=path.resolve("node_modules/mathjax/es5"),f=path.resolve(root,u.pathname.split("/es5/")[1]);if(f.startsWith(root+path.sep)&&fs.existsSync(f)&&fs.statSync(f).isFile())return route.fulfill({path:f});}return route.abort();});
+           const page=await ctx.newPage(),errors=[],httpErrors=[];
+           page.on("pageerror",e=>errors.push(e.message));page.on("response",r=>{if(r.url().startsWith(base)&&r.status()>=400)httpErrors.push([r.status(),r.url()])});
+           const run=async(kind,route,fn)=>{
+            errors.length=0;httpErrors.length=0;
+            try{assert((await page.goto(base+route,{waitUntil:"load",timeout:30000}))?.ok(),route);await fn();assert.deepEqual(errors,[],"page errors");console.log("CURRENT_DIAG_PASS",kind,engine,width,route);seen.push({kind,engine,width,route});}
+            catch(e){let detail;try{detail=await page.evaluate(()=>{const start=document.querySelector("[data-thcs-cd-golden-start]"),end=document.querySelector("[data-thcs-cd-golden-end]"),nodes=[];let cur=start?.nextElementSibling;while(cur&&cur!==end){if(/^H[23]$/.test(cur.tagName))nodes.push([cur.tagName,cur.textContent.trim().slice(0,180)]);cur=cur.nextElementSibling}return {start:start?.outerHTML,end:end?.outerHTML,sameParent:start?.parentElement===end?.parentElement,parent:start?.parentElement?.className,reachedEnd:cur===end,headings:nodes,layout:document.querySelectorAll("[data-topic01-module-layout]").length,scripts:[...document.scripts].map(x=>x.src).filter(x=>/topic01-release-tabs|route-module-loader/.test(x))}});}catch(_){};const f={kind,route,engine,width,error:String(e),errors:[...errors],httpErrors:[...httpErrors],detail};failures.push(f);console.log("CURRENT_DIAG_FAIL",JSON.stringify(f));}
+           };
+           const sample=engine==="chromium"&&width===390?slugs:[1,4,10,19,21,25].map(i=>slugs[i-1]);
+           for(const slug of sample){
+            const id=slug.slice(0,2);
+            await run("knowledge","kien-thuc/"+slug+"/",async()=>{
+             const start=page.locator('[data-thcs-cd-golden-start][data-r3-ready="1"]');await start.waitFor({state:"attached",timeout:15000});
+             const root=page.locator("[data-topic01-module-layout]"),modules=root.locator("[data-topic01-module-tab]");
+             assert.equal(await root.count(),1);assert.equal(await modules.count(),counts[id].length);
+             for(const [i,n] of counts[id].entries()){await modules.nth(i).click();const panel=root.locator('[data-topic01-module-panel="'+(i+1)+'"]'),subs=panel.locator("[data-topic01-subtab]");assert.equal(await subs.count(),n);for(const s of await subs.all()){await s.click();assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),"overflow");}}
+             for(const name of ["5-cac-dang-bai-can-nam-vung",id==="22"?"6-bai-tap-chuyen-tiep-len-toan-10":"6-dang-bai-thi-vao-lop-10"]){const a=page.locator('[id="'+name+'"]');assert.equal(await a.count(),1);assert.equal(await a.evaluate(e=>e.tagName),"SPAN");}
+             assert.equal(await page.locator(".math-topic-exam-link,.math-topic-exam-pending,.math-knowledge-exam-actions").count(),0);
+            });
+           }
+           for(const [n,skill] of [[4,"tham-so-da-thuc"],[10,"tham-so-duong-thang-qua-diem"],[11,"tim-x-sau-rut-gon-can"],[12,"viete-tim-tham-so"],[21,"du-doan-tu-mau"],[24,"tom-tat-de-nhieu-rang-buoc"]]){
+            if(width===820&&![10,12].includes(n))continue;
+            const slug=slugs[n-1],m=JSON.parse(fs.readFileSync("docs/assets/data/practice/"+slug+"-"+({4:"v6",21:"v2"}[n]||"v1")+".manifest.json","utf8")),items=m.sources.flatMap(s=>JSON.parse(fs.readFileSync("docs/assets/data/practice/"+s,"utf8")).questions).filter(q=>(Array.isArray(q.tags.skill)?q.tags.skill:[q.tags.skill]).includes(skill));
+            await run("practice","kien-thuc/"+slug+"/bai-tap/?mode=remediation&focus="+skill,async()=>{
+             assert(items.length&&items.every(q=>!q.response_type));const root=page.locator("[data-practice-bank-v2]");await root.locator(".practice-option").first().waitFor({state:"visible",timeout:15000});
+             const ids=(await root.getAttribute("data-session-question-ids")).split(",");assert.equal(new Set(ids).size,ids.length);assert.equal(ids.length,Math.min(6,items.length));assert(ids.every(id=>items.some(q=>q.id===id)));
+             const q=items.find(x=>x.id===ids[0]),read=()=>page.evaluate(id=>JSON.parse(localStorage.getItem("toan-thcs-practice-v1")||"{}").questions?.[id]||{},q.id),before=await read();
+             await root.locator('.practice-option[data-original-index="'+q.answer+'"]').click();await root.locator(".practice-feedback.is-correct").waitFor();const after=await read();assert.equal(after.attempted,(before.attempted||0)+1);assert.equal(after.correct,(before.correct||0)+1);
+            });
+           }
+           for(const [n,part] of Object.entries(papers)){if(width===820&&![1,25].includes(Number(n)))continue;await run("paper","kien-thuc/"+slugs[Number(n)-1]+"/"+part+"/",async()=>{
+            const shell=page.locator("[data-slm-paper-final]");assert.equal(await shell.count(),1);assert.equal(await shell.locator("template[data-slm-paper-final-content]").count(),1);assert.equal(await shell.locator("[data-slm-paper-final-result]").innerText(),"");assert.equal(await page.locator("[data-floating-ai]").count(),0);
+            const before=await page.evaluate(()=>JSON.stringify(localStorage));await shell.locator("[data-slm-paper-final-submit]").click();assert.equal(await shell.getAttribute("data-paper-final-submitted"),"1");assert((await shell.locator("[data-slm-paper-final-result]").innerText()).trim());assert.equal(await page.evaluate(()=>JSON.stringify(localStorage)),before);assert.equal(await page.locator("[data-floating-ai]").count(),0);
+           });}
+           await ctx.close();await browser.close();
+          }
+          console.log("CURRENT_DIAG_REPORT",JSON.stringify({pass:seen.length,fail:failures.map(({kind,route,engine,width,error})=>({kind,route,engine,width,error}))}));assert.deepEqual(failures,[]);
           })().catch(e=>{console.error(e);process.exitCode=1});
           NODE
+          diag_status=$?
+          node scripts/test-sgk-ui-components.cjs chromium
+          shared_status=$?
+          echo "CURRENT_DIAG_EXIT=$diag_status SHARED_EXIT=$shared_status"
+          test "$diag_status" = 0 && test "$shared_status" = 0
