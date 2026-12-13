@@ -19,7 +19,7 @@ Từ phân số, ta mở rộng sang phép chia hai đa thức. Phân thức cho
 >
 > Phân thức đại số có dạng \(\frac AB\), với \(A,B\) là đa thức và \(B\) khác đa thức 0. \(A\) là tử thức, \(B\) là mẫu thức.
 
-Mỗi đa thức cũng là phân thức có mẫu 1; chẳng hạn \(2x+1=\frac{2x+1}{1}\).
+Mỗi đa thức cũng là phân thức có mẫu 1; chẳng hạn \(2x+1=\frac{2x+1}{1}\). Số 0 và 1 đều là phân thức. Với đa thức B khác đa thức 0, \(0/B=0\), \(B/B=1\) (khi xét giá trị, B phải khác 0). Mẫu được xét sau khi thu gọn: \(\frac{x+1}{2x-2x}\) không phải phân thức vì mẫu là đa thức 0. Hai mẫu \(6x-12\) và \(6(x-2)\) là cùng một đa thức. Biểu thức \(\frac{2-x}{1+1/x}\) không có dạng phân thức như đang viết; với \(x\ne0,-1\), biến đổi được \(\frac{x(2-x)}{x+1}\).
 
 > **QUY TẮC — Điều kiện xác định**
 >
@@ -38,6 +38,8 @@ Với \(P=\frac{x+2}{x^2-9}\), mẫu là \((x-3)(x+3)\), nên \(x\ne3,\ x\ne-3\)
 > Với \(B,D\) khác đa thức 0, \(\frac AB=\frac CD\) khi và chỉ khi \(AD=BC\) là đẳng thức đa thức.
 
 Ví dụ \(\frac{x+1}{x-2}=\frac{2x+2}{2x-4}\) vì \((x+1)(2x-4)=(2x+2)(x-2)\). Khi xét giá trị, đẳng thức đúng trên miền chung \(x\ne2\). Hai phân thức bằng nhau không có nghĩa là hai biểu thức nhất thiết có cùng miền xác định.
+
+**Ví dụ – Tìm hệ số.** Tìm a sao cho \(\frac{a x(x-2)}{4-x^2}=\frac{3x}{x+2}\) là đẳng thức phân thức. Phân tích \(4-x^2=-(x-2)(x+2)\); vế trái rút gọn thành \(-ax/(x+2)\). So tử hoặc dùng tích chéo, được \(-a=3\), vậy a=-3. Khi xét giá trị, giữ x khác 2 và -2; không chọn một giá trị x=0 để kết luận a tùy ý. Đẳng thức phải đúng với mọi giá trị chung, không chỉ tại một điểm.
 
 <div data-thcs-cd-application="RAT07MICRO_016">Vận dụng chưa tải.</div>
 
@@ -93,6 +95,8 @@ Với hệ số nguyên, thường chọn BCNN các trị tuyệt đối hệ s�
 
 Quy đồng \(\frac1{x(x-1)}\) và \(\frac1{x(x+1)}\) trên miền \(x\ne0,1,-1\). Mẫu chung \(x(x-1)(x+1)\), nhân tử phụ lần lượt \(x+1,x-1\). Hai phân thức mới có tử lần lượt \(x+1,x-1\). Không cần lấy tích nguyên xi của mọi mẫu.
 
+**Ví dụ – Quy đồng ba mẫu có đổi dấu và lũy thừa.** Quy đồng \(\frac{2}{3x(x-1)^2},\ \frac{1}{2x^2(x-1)},\ \frac{5}{1-x}\) với \(x\ne0,1\). Đổi phân thức cuối thành \(-5/(x-1)\). Chọn mẫu chung \(6x^2(x-1)^2\). Nhân tử phụ lần lượt \(2x,\ 3(x-1),\ 6x^2(x-1)\); ba tử mới là \(4x,\ 3(x-1),\ -30x^2(x-1)\). Nếu đề cho phân thức có nhân tử chung ở tử và mẫu, có thể rút gọn trước để mẫu chung gọn hơn, nhưng giữ điều kiện xác định ban đầu.
+
 <div data-thcs-cd-application="RAT07MICRO_009">Vận dụng chưa tải.</div>
 
 ## 3. Cộng và trừ phân thức
@@ -114,6 +118,22 @@ Quy đồng trước, cộng hoặc trừ tử thức rồi rút gọn:
 \frac1x+\frac1{x+1}=\frac{2x+1}{x(x+1)},\quad x\ne0,-1.
 \]
 Phép trừ là cộng với phân thức đối. Chẳng hạn \(\frac1{x-2}+\frac1{2-x}=0\) với \(x\ne2\). Phép cộng giao hoán, kết hợp; có thể nhóm các phân thức thuận tiện sau khi xử lý dấu.
+
+**Ví dụ – Triệt tiêu nhiều hạng tử.** Với \(x,y,z\ne0\), 
+\[
+\frac{x-y}{xy}+\frac{y-z}{yz}+\frac{z-x}{zx}
+=\left(\frac1y-\frac1x\right)+\left(\frac1z-\frac1y\right)+\left(\frac1x-\frac1z\right)=0.
+\]
+Với \(x\ne0,-2\), biểu thức \(\frac{4}{x}-[\frac{3}{x+2}-(\frac1x+\frac{3}{x+2})]\) bằng \(5/x\). Bỏ ngoặc từ ngoài vào trong và đổi dấu tất cả hạng tử trong ngoặc có dấu trừ đứng trước.
+
+**Ví dụ – Tổng rút gọn liên tiếp.** Từ \(\frac1u-\frac1{u+1}=\frac1{u(u+1)}\), suy ra
+\[
+\frac1{x(x+1)}+\frac1{(x+1)(x+2)}+\frac1{(x+2)(x+3)}
+=\frac1x-\frac1{x+3}=\frac3{x(x+3)}
+\]
+với \(x\ne0,-1,-2,-3\). Các hạng tử ở giữa triệt tiêu; tại x=2, tổng bằng 3/10. Với n nguyên dương, tổng từ \(1/[1\cdot2]\) đến \(1/[n(n+1)]\) bằng \(1-1/(n+1)\). Đây là ứng dụng tổng nhiều phân thức trong phần luyện tập chung.
+
+**Vận dụng thời gian.** Tàu đi 24 km xuôi dòng rồi 24 km ngược dòng. Vận tốc riêng 10 km/h, vận tốc dòng nước v km/h, \(0\le v<10\). Tổng thời gian chạy là \(24/(10+v)+24/(10-v)=480/(100-v^2)\) giờ. Khi v=2, thời gian là 5 giờ. Nếu có thời gian dừng nghỉ, phải cộng riêng sau khi đổi phút về giờ.
 
 <div data-thcs-cd-application="RAT07MICRO_012">Vận dụng chưa tải.</div>
 
@@ -144,7 +164,9 @@ với \(x\ne2,-1,-2\). Phép nhân giao hoán, kết hợp và phân phối đ�
 >
 > \(\frac AB:\frac CD=\frac AB\cdot\frac DC=\frac{AD}{BC}\), với \(B,C,D\) khác đa thức 0. Khi tính giá trị, cần đồng thời \(B\ne0,\ D\ne0,\ C\ne0\).
 
-Ví dụ \(\frac{x^2-1}{x}:\frac{x+1}{2x}=2(x-1)\) với \(x\ne0,-1\). Điều kiện \(x\ne-1\) đến từ số chia phải khác 0. Đảo phân thức thứ hai, không đảo phân thức thứ nhất. Phép chia không giao hoán, không kết hợp nói chung.
+Ví dụ \(\frac{x^2-1}{x}:\frac{x+1}{2x}=2(x-1)\) với \(x\ne0,-1\). Điều kiện \(x\ne-1\) đến từ số chia phải khác 0. Đảo phân thức thứ hai, không đảo phân thức thứ nhất. Phép chia không giao hoán, không kết hợp nói chung. Chẳng hạn \((8:4):2=1\) nhưng \(8:(4:2)=4\).
+
+**Ví dụ – Tìm phân thức chưa biết.** Nếu \(P+\frac1{x+1}=\frac{2x+1}{x(x+1)}\) thì \(P=\frac{2x+1-x}{x(x+1)}=\frac1x\) trên \(x\ne0,-1\). Nếu \(Q\cdot\frac{x-2}{x+1}=\frac{x-2}{x^2-1}\), chia cho phân thức nhân (khác 0) để được \(Q=1/(x-1)\) với \(x\ne-1,1,2\). Nếu \(Q:\frac{x+1}{x-2}=\frac2{x+1}\), nhân với số chia được \(Q=2/(x-2)\), giữ \(x\ne-1,2\). Kiểm bằng thay lại vào đẳng thức; khi tìm đẳng thức phân thức, có thể dùng tích chéo, không đồng nhất miền xác định riêng của Q với miền phép biến đổi.
 
 <div data-thcs-cd-application="RAT07MICRO_015">Vận dụng chưa tải.</div>
 
@@ -154,7 +176,11 @@ Ví dụ \(\frac{x^2-1}{x}:\frac{x+1}{2x}=2(x-1)\) với \(x\ne0,-1\). Điều k
 
 Ví dụ \(\left(\frac1x+\frac1{x+1}\right)\cdot\frac{x(x+1)}{2x+1}=1\) với \(x\ne0,-1,-\frac12\). Điều kiện vẫn giữ dù kết quả chỉ là số 1.
 
-**Mở rộng.** Với \(x\) nguyên, muốn \(2+\frac3{x-1}\) nguyên thì \(x-1\) phải là ước nguyên của 3. Từ \(x-1\in\{-3,-1,1,3\}\) suy ra \(x\in\{-2,0,2,4\}\). Đây là dạng vận dụng chia hết, không phải yêu cầu cơ bản của mọi bài phân thức.
+**Vận dụng lập mô hình.** Một xưởng dự kiến làm 720 sản phẩm trong t ngày, thực tế làm 750 sản phẩm trong t−2 ngày. Với t>2, năng suất kế hoạch và thực tế lần lượt \(720/t,\ 750/(t-2)\) sản phẩm/ngày; chênh lệch là \((30t+1440)/[t(t-2)]\). Nếu t=12 thì năng suất tăng từ 60 lên 75, tức tăng 15 sản phẩm/ngày.
+
+Trong mô hình vay trả góp đơn giản giả định, số gốc K triệu đồng chia đều cho n tháng, tiền lãi mỗi tháng tính theo số gốc ban đầu và lãi suất năm r (dạng số thập phân). Số tiền trả mỗi tháng \(m=K/n+Kr/12\), từ đó \(r=12(m-K/n)/K\). Ví dụ K=240, n=24, m=11 thì r=0,05=5%/năm. Điều kiện K,n>0; m≥K/n nếu lãi suất không âm. Đây là bài toán về mô hình được giả định, không phải công thức cho mọi hợp đồng vay thực tế (lãi có thể tính trên dư nợ giảm dần).
+
+**Vận dụng giá trị nguyên (SGK lớp 8, cuối Chương VI).** Với \(x\) nguyên, muốn \(2+\frac3{x-1}\) nguyên thì \(x-1\) phải là ước nguyên của 3. Từ \(x-1\in\{-3,-1,1,3\}\) suy ra \(x\in\{-2,0,2,4\}\). Với phân thức chưa tách phần nguyên, chẳng hạn \((3x+5)/(x+2)=3-1/(x+2)\), điều kiện x khác -2; giá trị nguyên khi x+2 là ước của -1, tức x=-3 hoặc -1. Kiểm cả ước âm và ước dương. Đây là dạng vận dụng chia hết, không phải yêu cầu cơ bản của mọi bài phân thức.
 
 **Ôn lại:**
 
@@ -414,7 +440,7 @@ Không được tính tại `x = 2`, dù biểu thức rút gọn `x + 2` có ng
 
 ### Dạng 10 – Tìm giá trị nguyên của biểu thức { #dang-10-tim-gia-tri-nguyen-cua-bieu-thuc }
 
-> **Mức vận dụng:** dạng này dùng để kết nối phân thức với tính chia hết và không phải là yêu cầu cơ bản của mọi bài về phân thức.
+> **Mức vận dụng:** dạng này có trong bài tập cuối Chương VI SGK lớp 8, kết nối phân thức với tính chia hết; giữ phân tầng luyện tập hiện hành, không tự chuyển thành Core Readiness.
 
 Một hướng xử lý là biến đổi biểu thức về dạng:
 
