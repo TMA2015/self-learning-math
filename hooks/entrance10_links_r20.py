@@ -35,7 +35,7 @@ CT17|list|dong-dang-gg,WX17-SIM-002;tinh-do-dai-dong-dang;he-thuc-tich;thales-da
 CT18|list|pythagore,WX18-TRI-003;he-thuc-duong-cao;tim-canh-luong-giac,tim-goc-luong-giac,WX18-TRI-001;goc-nang-ha,WX18-TRI-002;-
 CT19|list|tu-giac-noi-tiep,WX19-CIR-002;chung-minh-tiep-tuyen;CT17:dong-dang-gg,WX19-CIR-005;hai-day-cat-nhau;goc-noi-tiep,do-dai-cung,WX19-CIR-001;CT20:bai-toan-tong-hop,WX19-CIR-005
 CT20|list|hai-goc-vuong-noi-tiep;song-song-dong-dang;tiep-tuyen-chung-minh;dong-dang-he-thuc-tich;do-luong-thuc-te;bai-toan-tong-hop
-CT21|list|doc-bieu-do-cot;tan-suat,WX21-STA-003;doc-bieu-do-cot-kep,WX21-STA-002;nhan-xet-du-lieu;CT22:trung-binh-tho
+CT21|list|doc-bieu-do-cot,doc-bieu-do-doan-thang,WX21-STA-001;bang-tan-so,tan-suat,WX21-STA-003;doc-bieu-do-cot-kep,bieu-do-quat-tron,du-lieu-ghep-nhom,WX21-STA-002;doc-bieu-do-doan-thang,doc-bieu-do-cot-kep,nhan-xet-du-lieu;CT22:trung-binh-tho
 CT22|list|trung-binh-tho;trung-vi;mot;so-sanh-hai-bo;khoang-bien-thien;chon-dai-luong
 CT23|list|khong-gian-mau,WX23-PRO-002;xac-suat-co-dien,WX23-PRO-002;xac-suat-thuc-nghiem,WX23-PRO-001;xac-suat-co-dien;so-do-cay;-;kiem-tra-xac-suat
 CT24|list|-;lap-phuong-trinh,WX24-MOD-001;CT09:lap-he-bai-toan,WX24-MOD-002;hinh-hoc-do-luong;phan-tram;kiem-tra-ket-luan
