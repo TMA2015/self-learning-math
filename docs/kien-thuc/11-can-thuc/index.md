@@ -19,7 +19,9 @@ Nếu diện tích hình vuông là 18 cm² thì độ dài cạnh là \(\sqrt{1
 
 Ví dụ \(\sqrt9=3\), không viết \(\sqrt9=\pm3\). Phương trình \(x^2=9\) mới có hai nghiệm \(x=\pm3\).
 
-Với \(a\ge0\), \((\sqrt a)^2=a\). Nếu \(0\le a<b\) thì \(\sqrt a<\sqrt b\). Vì \(4<7<9\), ta có \(2<\sqrt7<3\). Khi dùng máy tính, nhập đúng số không âm và làm tròn ở cuối theo yêu cầu.
+Với \(a\ge0\), \((\sqrt a)^2=a\). Nếu \(0\le a<b\) thì \(\sqrt a<\sqrt b\). Vì \(4<7<9\), ta có \(2<\sqrt7<3\). Khi dùng máy tính, nhập đúng số không âm và làm tròn ở cuối theo yêu cầu. Ví dụ \(\sqrt{13}\approx3{,}60555\), nên hai căn bậc hai của 13 làm tròn đến hàng phần trăm là \(3{,}61\) và \(-3{,}61\).
+
+**Ví dụ — tìm độ dài từ công thức.** Hình tròn có diện tích \(5\ \text{m}^2\). Từ \(S=\pi r^2\), bán kính dương là \(\sqrt{5/\pi}\) m, đường kính \(2\sqrt{5/\pi}\approx2{,}52\) m (làm tròn đến hàng phần trăm). Trong mô hình \(s=4t^2\) với \(t\ge0\), quãng đường 100 m cho \(t^2=25\), nên \(t=5\) giây, không lấy nghiệm âm.
 
 <div data-thcs-cd-application="RAD11MICRO_001">Vận dụng chưa tải.</div>
 
@@ -49,7 +51,9 @@ Nếu mẫu là \(\sqrt A+B\), cần \(A\) xác định, \(A\ge0\) và toàn b�
 
 ![Căn bậc hai, điều kiện và giá trị tuyệt đối](../../assets/infographics/11/11-02-can-bac-hai-dieu-kien.svg)
 
-Ví dụ \(\sqrt{(-5)^2}=5\). Với \(\sqrt{(x-3)^2}=|x-3|\), kết quả là \(x-3\) khi \(x\ge3\), là \(3-x\) khi \(x<3\). Chưa biết dấu thì giữ giá trị tuyệt đối.
+Ví dụ \(\sqrt{(-5)^2}=5\). Với \(\sqrt{(x-3)^2}=|x-3|\), kết quả là \(x-3\) khi \(x\ge3\), là \(3-x\) khi \(x<3\). Chưa biết dấu thì giữ giá trị tuyệt đối. Khi cần tính giá trị, chẳng hạn \(\sqrt{7-2x}\) tại \(x=3\), kiểm \(7-2x=1\ge0\) rồi tính được 1; tại \(x=4\) không xác định.
+
+Khi biểu thức dưới căn chưa hiện dạng bình phương, dùng hằng đẳng thức trước: với \(x<2\), \(\sqrt{x^2-4x+4}=\sqrt{(x-2)^2}=2-x\). Với \(x\ge2\), \(\sqrt{x-\sqrt{x^2-4x+4}}=\sqrt{x-(x-2)}=\sqrt2\), nên biểu thức có giá trị không đổi trên miền này. Để chứng minh một giá trị nguyên không cần máy tính, xét dấu từng phần: \(\sqrt{(1+\sqrt3)^2}-\sqrt{(1-\sqrt3)^2}=(1+\sqrt3)-(\sqrt3-1)=2\).
 
 <div data-thcs-cd-application="RAD11MICRO_003">Vận dụng chưa tải.</div>
 
@@ -69,6 +73,10 @@ Ví dụ \(\sqrt{(-5)^2}=5\). Với \(\sqrt{(x-3)^2}=|x-3|\), kết quả là \(
 
 Ví dụ \(\sqrt{12}\sqrt3=\sqrt{36}=6\) và \(\frac{\sqrt{50}}{\sqrt2}=\sqrt{25}=5\). Có thể đọc công thức theo cả hai chiều. Không tách \(\sqrt{(-4)(-9)}\) thành hai căn riêng vì mỗi căn riêng không xác định trong tập số thực. Công thức không áp dụng cho tổng: \(\sqrt{9+16}=5\ne3+4\).
 
+Kết hợp với phân phối: \(\sqrt3(\sqrt{48}-\sqrt{12})=\sqrt{144}-\sqrt{36}=6\). Chiều ngược lại giúp phân tích nhân tử: \(\sqrt{ab}-2\sqrt a=\sqrt a(\sqrt b-2)\) với \(a,b\ge0\). Khi khai căn nhiều bình phương, chẳng hạn \(a<0,b>0\), \(\sqrt{36a^2b^2}=6|a||b|=-6ab\).
+
+**Ví dụ — tỉ số khi đại lượng thay đổi.** Theo công thức \(U=\sqrt{PR}\), với \(P,R>0\), nếu \(P\) gấp 18 lần và \(R\) còn một nửa, thì \(U_{\text{mới}}/U=\sqrt{18/2}=3\). Với công thức dạng \(Q=kI^2\), \(k=20>0,\ I\ge0\), muốn \(Q=180\) thì \(I=\sqrt{180/20}=3\) (theo đơn vị đã cho).
+
 <div data-thcs-cd-application="RAD11MICRO_004">Vận dụng chưa tải.</div>
 
 <div data-thcs-cd-application="RAD11MICRO_005">Vận dụng chưa tải.</div>
@@ -82,7 +90,7 @@ Ví dụ \(\sqrt{12}\sqrt3=\sqrt{36}=6\) và \(\frac{\sqrt{50}}{\sqrt2}=\sqrt{25
 > Với \(B\ge0\) và \(A\) xác định, \(\sqrt{A^2B}=|A|\sqrt B\).
 
 Tách bình phương hoàn chỉnh: \(\sqrt{72}=\sqrt{36\cdot2}=6\sqrt2\).
-Với biến, \(\sqrt{50x^2}=5|x|\sqrt2\), mọi \(x\) thực. Nếu \(x\ge0\) thì bằng \(5x\sqrt2\).
+Với biến, \(\sqrt{50x^2}=5|x|\sqrt2\), mọi \(x\) thực. Nếu \(x\ge0\) thì bằng \(5x\sqrt2\). Nếu thừa số còn lại chứa căn, vẫn tách bình phương như thường: \(\sqrt{36\sqrt5-72}=6\sqrt{\sqrt5-2}\), vì \(\sqrt5>2\).
 
 <div data-thcs-cd-application="RAD11MICRO_007">Vận dụng chưa tải.</div>
 
@@ -96,7 +104,7 @@ Với biến, \(\sqrt{50x^2}=5|x|\sqrt2\), mọi \(x\) thực. Nếu \(x\ge0\) t
 
 Ví dụ \(3\sqrt5=\sqrt{45}\), còn \(-3\sqrt5=-\sqrt{45}\). Để so sánh \(2\sqrt3\) và \(3\sqrt2\), cả hai không âm; bình phương được 12 và 18, nên \(2\sqrt3<3\sqrt2\).
 
-Với \(A\ge0,B>0\), khử mẫu trong biểu thức lấy căn: \(\sqrt{\frac AB}=\frac{\sqrt{AB}}B\). Ví dụ \(\sqrt{\frac23}=\frac{\sqrt6}{3}\).
+Với \(A\ge0,B>0\), khử mẫu trong biểu thức lấy căn: \(\sqrt{\frac AB}=\frac{\sqrt{AB}}B\). Ví dụ \(\sqrt{\frac23}=\frac{\sqrt6}{3}\). Với hệ số âm, chẳng hạn \(-2x\sqrt{3/x}\) (\(x>0\)), ta được \(-2x\sqrt{3x}/x=-2\sqrt{3x}\). Khi so sánh hai số âm, so sánh độ lớn rồi đảo chiều: \(-3\sqrt2<-2\sqrt3\), vì \(18>12\).
 
 <div data-thcs-cd-application="RAD11MICRO_009">Vận dụng chưa tải.</div>
 
@@ -110,7 +118,7 @@ Với \(A\ge0,B>0\), khử mẫu trong biểu thức lấy căn: \(\sqrt{\frac A
 >
 > Với \(A\ge0\), \(m\sqrt A+n\sqrt A=(m+n)\sqrt A\). Rút gọn phần căn trước khi gom.
 
-Ví dụ \(\sqrt{12}+\sqrt{27}=2\sqrt3+3\sqrt3=5\sqrt3\). Không viết \(\sqrt2+\sqrt3=\sqrt5\). Phép nhân, chia căn dùng các quy tắc ở mảng 2.
+Ví dụ \(\sqrt{12}+\sqrt{27}=2\sqrt3+3\sqrt3=5\sqrt3\). Không viết \(\sqrt2+\sqrt3=\sqrt5\). Phép nhân, chia căn dùng các quy tắc ở mảng 2. Khi bình phương một tổng, dùng đủ số hạng giữa: \((\sqrt2+\sqrt5)^2=7+2\sqrt{10}\). Nhân hai biểu thức liên hợp, chẳng hạn \((3+\sqrt7)(3-\sqrt7)=9-7=2\).
 
 <div data-thcs-cd-application="RAD11MICRO_010">Vận dụng chưa tải.</div>
 
@@ -147,6 +155,13 @@ P=\frac{x-4}{\sqrt x-2}-\sqrt x
 \]
 Tại \(x=9\), \(P=2\); tại \(x=4\), biểu thức ban đầu không xác định.
 
+Nhận ra lũy thừa của \(\sqrt x\): với \(x\ge0\), \(\dfrac{x\sqrt x+8}{x-2\sqrt x+4}=\sqrt x+2\), vì tử là tổng hai lập phương và mẫu \((\sqrt x-1)^2+3>0\). Khi hai mẫu là liên hợp, với \(x\ge0,x\ne9\),
+\[
+\frac{\sqrt x}{\sqrt x+3}+\frac{\sqrt x}{\sqrt x-3}
+=\frac{\sqrt x(\sqrt x-3)+\sqrt x(\sqrt x+3)}{x-9}=\frac{2x}{x-9}.
+\]
+Tại \(x=16\), giá trị là \(32/7\).
+
 **Mở rộng — căn lồng căn.**
 
 <span id="33b-nhan-dien-hang-ang-thuc-trong-can-long-can-mo-rong"></span>
@@ -163,7 +178,9 @@ Vì \((\sqrt2+\sqrt3)^2=5+2\sqrt6\) và \(\sqrt2+\sqrt3>0\), nên \(\sqrt{5+2\sq
 >
 > Mỗi số thực \(a\) có duy nhất một căn bậc ba \(\sqrt[3]a\), là số thực có lập phương bằng \(a\). Căn bậc ba của số âm vẫn xác định và mang dấu âm.
 
-Ví dụ \(\sqrt[3]{27}=3,\ \sqrt[3]0=0,\ \sqrt[3]{-64}=-4\). Với \(a<b\), \(\sqrt[3]a<\sqrt[3]b\). Có thể dùng phím căn bậc ba trên máy tính thích hợp để kiểm giá trị gần đúng.
+Ví dụ \(\sqrt[3]{27}=3,\ \sqrt[3]0=0,\ \sqrt[3]{-64}=-4\). Với \(a<b\), \(\sqrt[3]a<\sqrt[3]b\). Có thể dùng phím căn bậc ba trên máy tính thích hợp để kiểm giá trị gần đúng. Ví dụ \(\sqrt[3]{-0{,}008}=-0{,}2\), \(\sqrt[3]{-27/64}=-3/4\), \(\sqrt[3]{35}\approx3{,}27\) đến hàng phần trăm.
+
+**Ví dụ — thể tích và diện tích.** Hộp lập phương không nắp có thể tích \(512\ \text{dm}^3\). Cạnh \(a=\sqrt[3]{512}=8\) dm. Hộp có một đáy và bốn mặt bên, nên cần \(5a^2=320\ \text{dm}^2\) vật liệu (bỏ qua mép nối).
 
 <div data-thcs-cd-application="RAD11MICRO_014">Vận dụng chưa tải.</div>
 
@@ -173,7 +190,7 @@ Ví dụ \(\sqrt[3]{27}=3,\ \sqrt[3]0=0,\ \sqrt[3]{-64}=-4\). Với \(a<b\), \(\
 >
 > Với \(A\) xác định và thực, \((\sqrt[3]A)^3=A\) và \(\sqrt[3]{A^3}=A\). Không cần giá trị tuyệt đối.
 
-Ví dụ \(\sqrt[3]{(-5)^3}=-5\), khác với \(\sqrt{(-5)^2}=5\). Với \(\sqrt[3]{\frac1{x-2}}\), điều kiện duy nhất là \(x\ne2\), không đòi hỏi biểu thức dưới căn không âm. Với \(\sqrt[3]{(x-3)^3}\) kết quả là \(x-3\).
+Ví dụ \(\sqrt[3]{(-5)^3}=-5\), khác với \(\sqrt{(-5)^2}=5\). Với \(\sqrt[3]{\frac1{x-2}}\), điều kiện duy nhất là \(x\ne2\), không đòi hỏi biểu thức dưới căn không âm. Với \(\sqrt[3]{(x-3)^3}\) kết quả là \(x-3\). Tại \(x=-4\), \(\sqrt[3]{2x+1}=\sqrt[3]{-7}\approx-1{,}91\). Khi gặp đa thức bậc ba, nhận diện lập phương trước: \(\sqrt[3]{8x^3-12x^2+6x-1}=2x-1\), vì biểu thức dưới căn là \((2x-1)^3\).
 
 <div data-thcs-cd-application="RAD11MICRO_015">Vận dụng chưa tải.</div>
 
@@ -305,7 +322,7 @@ Kiểm tra lại: đúng.
 
 > **Mức vận dụng:** đây là dạng tổng hợp, không phải yêu cầu cơ bản của mọi bài về căn thức.
 
-Sau khi rút gọn, đưa biểu thức về dạng thuận lợi để xét tính nguyên, dấu hoặc điều kiện tham số.
+Sau khi rút gọn, đưa biểu thức về dạng thuận lợi để xét tính nguyên, dấu hoặc điều kiện tham số. Chẳng hạn với \(x=n^2,\ n\in\mathbb Z_{\ge0},n\ne2\), biểu thức \(\dfrac{\sqrt x+1}{\sqrt x-2}=1+\dfrac3{n-2}\) nguyên khi \(n-2\) là ước nguyên khác 0 của 3. Liệt kê \(-3,-1,1,3\), lọc theo \(n\ge0\) cho \(n=1,3,5\); thử lại được \(-2,4,2\). Nếu chưa có điều kiện \(x\) là bình phương số nguyên, không tự coi \(\sqrt x\) nguyên.
 
 ---
 
