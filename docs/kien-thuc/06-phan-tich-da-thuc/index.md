@@ -376,4 +376,4 @@ Do đó, học sinh cần đạt mức **nhận dạng nhanh phương pháp**, k
 
 ---
 
-Tham chiếu vị trí bài luyện: giữ mapping CT06 trong hooks/entrance10_links_r20.py (7 dòng, WX06-FAC-001, WX06-FAC-002); dạng chứng minh chia hết/tính nhanh chưa có bài đại diện được xác minh trong mapping. Kiểm lại nội dung thực, role và đích mở ở bước coverage; không suy mức sao thành tần suất đề thi.
+Tham chiếu vị trí bài luyện: giữ mapping CT06 trong hooks/entrance10_links_r20.py (7 dòng, WX06-FAC-001, WX06-FAC-002); dạng chứng minh chia hết/tính nhanh dùng kỹ năng ung-dung-phan-tich, có bài đại diện FAC06V1_113–120. Kiểm lại nội dung thực, role và đích mở ở bước coverage; không suy mức sao thành tần suất đề thi.
