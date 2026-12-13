@@ -8,7 +8,7 @@ Từ một đường song song trong tam giác, ta có thể tìm được các 
 <span id="31-inh-ly-thales-thuan"></span>
 <span id="1-inh-ly-thales-trong-tam-giac"></span>
 
-Tỉ số hai đoạn thẳng là tỉ số độ dài khi đã đổi về cùng đơn vị. Chẳng hạn 3 cm và 60 mm có tỉ số 1:2.
+Tỉ số hai đoạn thẳng là tỉ số độ dài khi đã đổi về cùng đơn vị. Chẳng hạn 3 cm và 60 mm có tỉ số 1:2. Hai cặp đoạn thẳng tỉ lệ khi tỉ số của cặp thứ nhất bằng tỉ số của cặp thứ hai, chẳng hạn \(6/9=10/15=2/3\). Cần giữ thứ tự tương ứng; không lấy tỉ số đoạn này với một đoạn không tương ứng ở cặp kia.
 
 ![Định lí Thales trong tam giác](../../assets/geometry/17/17-thales-v1.svg)
 
@@ -21,6 +21,8 @@ Tỉ số hai đoạn thẳng là tỉ số độ dài khi đã đổi về cùn
 
 Ví dụ AD=3 cm, AB=5 cm, AC=10 cm. Từ song song suy ra \(AE/10=3/5\), nên AE=6 cm, EC=4 cm. Kiểm \(AD/DB=3/2=AE/EC\). Có thể đảo cả hai phân số, nhưng không đảo chỉ một vế.
 
+**Đo gián tiếp.** Bố trí tam giác CAB với D thuộc CA, E thuộc CB và DE song song AB; có thể xác nhận song song bằng hai đường cùng vuông góc với một đường thẳng. Nếu CD=18 m, CA=45 m, CE=20 m thì \(CE/CB=CD/CA=2/5\), suy ra CB=50 m, EB=30 m mà không cần đo trực tiếp EB. Khi bố trí thực địa phải bảo đảm đo được ba đoạn đã cho và đúng các quan hệ thẳng hàng, song song.
+
 <div data-thcs-cd-application="GEO17MICRO_003">Vận dụng chưa tải.</div>
 
 ### 1.2. Thales đảo
@@ -31,6 +33,13 @@ Ví dụ AD=3 cm, AB=5 cm, AC=10 cm. Từ song song suy ra \(AE/10=3/5\), nên A
 > Với D,E nằm trong hai cạnh AB,AC của tam giác, nếu \(AD/AB=AE/AC\) hoặc \(AD/DB=AE/EC\) thì \(DE\parallel BC\).
 
 Ví dụ AD=2, DB=3, AE=4, EC=6 (cùng đơn vị). Hai tỉ số đều bằng 2/3, suy ra DE song song BC. Tỉ số phải đúng các đoạn tương ứng và các mẫu khác 0. Đây là chiều đảo, không cần biết trước song song.
+
+**Hai đường song song qua một điểm.** P nằm giữa B, C. Qua P kẻ PD song song AC (D thuộc AB), PE song song AB (E thuộc AC). Từ tam giác BAC và tam giác CAB suy ra
+\[
+\frac{AD}{AB}=\frac{CP}{BC},\qquad
+\frac{AE}{AC}=\frac{BP}{BC}.
+\]
+Cộng hai đẳng thức, được \(AD/AB+AE/AC=1\). Ví dụ AB=20, AC=25, BC=30, BP=12 thì AD=12, AE=10. Tứ giác ADPE là hình bình hành vì có hai cặp cạnh đối song song.
 
 <div data-thcs-cd-application="GEO17MICRO_002">Vận dụng chưa tải.</div>
 
@@ -50,6 +59,12 @@ Thales đảo cho song song vì hai tỉ số đều bằng 1/2. Lấy P là tru
 
 Ngược lại, qua trung điểm M của AB kẻ đường song song BC, cắt AC tại N. Thales thuận cho AN/AC=AM/AB=1/2, nên N là trung điểm AC.
 
+Nối ba trung điểm của một tam giác tạo thành tam giác có các cạnh bằng một nửa ba cạnh ban đầu; chu vi cũng bằng một nửa. Trong hình thang ABCD với AB song song CD, nối trung điểm M của AD và N của BC, gọi K là trung điểm AC. Áp dụng đường trung bình trong ADC và ABC: MK song song CD, KN song song AB, nên M, K, N thẳng hàng. K nằm giữa M và N, do đó \(MN=(AB+CD)/2\). Đây là cách suy ra tính chất đường trung bình hình thang.
+
+**Kết hợp trọng tâm.** G là trọng tâm tam giác ABC, M là trung điểm BC. Qua G kẻ đường song song AB cắt MB tại P. Trong tam giác MAB, \(MP/MB=MG/MA=1/3\), nên \(BP=2MB/3=BC/3\).
+
+**Kết hợp đường cao.** Tam giác ABC vuông tại A, H là chân đường cao từ A xuống BC, I và K là trung điểm AH và HB. IK là đường trung bình tam giác AHB nên IK song song AB, suy ra IK vuông góc AC. Trong tam giác AKC, AH vuông góc KC và KI vuông góc AC; I là giao hai đường cao. Vì vậy CI vuông góc AK.
+
 <div data-thcs-cd-application="GEO17MICRO_004">Vận dụng chưa tải.</div>
 
 ### 2.2. Đường phân giác trong
@@ -62,6 +77,10 @@ Ngược lại, qua trung điểm M của AB kẻ đường song song BC, cắt 
 Ví dụ AB=6 cm, AC=9 cm, BC=10 cm. Vì AD là phân giác, BD:DC=2:3; lại có BD+DC=10 cm, nên BD=4 cm, DC=6 cm.
 
 Giải thích chiều thuận: qua C kẻ đường song song AD, cắt tia BA tại E (A nằm giữa B,E). Góc ACE bằng CAD và góc CEA bằng DAB. Do AD là phân giác, hai góc ấy bằng nhau, nên tam giác ACE cân tại A, AE=AC. Thales trong tam giác BCE cho BD/DC=BA/AE=BA/AC. Chiều đảo: phân giác trong thực sự cắt BC tại một điểm có đúng tỉ số đó; điểm chia trong với tỉ số dương cho trước là duy nhất. Không áp dụng máy móc cho phân giác ngoài.
+
+**Tỉ số diện tích.** Hai tam giác ABD và ACD có cùng chiều cao hạ từ A xuống BC. Nếu AD là phân giác trong thì \(S_{ABD}/S_{ACD}=BD/DC=AB/AC\). Ví dụ AB=12, AC=18, BC=20, ta có BD:DC=2:3; BD=8, DC=12. Nếu diện tích ABC là 75 thì diện tích ABD là 30, ACD là 45.
+
+**Phối hợp Thales đảo.** M thuộc phần trong cạnh BC. Trong tam giác AMB và AMC, lần lượt kẻ phân giác MD, ME của các góc tại M, D thuộc AB, E thuộc AC. Khi đó \(AD/DB=AM/MB\) và \(AE/EC=AM/MC\). Nếu MB=MC, hai tỉ số bằng nhau, suy ra DE song song BC theo Thales đảo. Ngược lại, nếu DE song song BC, Thales thuận cho hai tỉ số bằng nhau, suy ra MB=MC.
 
 <div data-thcs-cd-application="GEO17MICRO_005">Vận dụng chưa tải.</div>
 
