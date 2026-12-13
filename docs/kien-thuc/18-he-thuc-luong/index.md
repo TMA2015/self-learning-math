@@ -13,11 +13,17 @@ Muốn đo chiều cao một tòa nhà mà không leo lên đỉnh, ta có thể
 
 Ví dụ AB=6 cm, AC=8 cm thì BC=\(\sqrt{36+64}=10\) cm. Nếu biết BC=13 cm, AB=5 cm thì AC=\(\sqrt{169-25}=12\) cm. Độ dài lấy căn số học dương.
 
+**Đọc vị trí góc vuông trước khi lập hệ thức.** Nếu AB=5, AC=7 và tam giác ABC vuông tại B, cạnh huyền là AC, nên BC=\(\sqrt{49-25}=\sqrt{24}\) cm; nếu vuông tại A thì BC=\(\sqrt{25+49}=\sqrt{74}\) cm. Không dùng tổng bình phương hai cạnh đã biết trong mọi trường hợp.
+
+**Vận dụng.** Tam giác cân có đáy 12 cm, chiều cao ứng với đáy 8 cm. Đường cao chia đáy thành hai đoạn 6 cm; mỗi cạnh bên bằng \(\sqrt{6^2+8^2}=10\) cm. Hình chữ nhật có chiều rộng 8 m, đường chéo 17 m thì chiều dài là 15 m, diện tích 120 m². Trên lưới ô vuông cạnh 1 cm, hai điểm cách nhau 6 ô theo phương ngang và 8 ô theo phương dọc thì khoảng cách thẳng là 10 cm. Nếu đường đi đổi hướng, cộng độ dời theo từng phương (có xét chiều) rồi áp dụng Pythagore, không cộng độ dài cả lộ trình để tìm khoảng cách thẳng.
+
 <div data-thcs-cd-application="GEO18MICRO_001">Vận dụng chưa tải.</div>
 
 ### 1.2. Định lí đảo
 
-Nếu ABC là tam giác và \(BC^2=AB^2+AC^2\), thì ABC vuông tại A. Kiểm 5,12,13 là ba cạnh tam giác và \(25+144=169\), nên tam giác vuông. Chọn cạnh dài nhất làm cạnh huyền dự kiến. Không dùng định lí thuận nếu chưa biết vuông.
+Nếu ABC là tam giác và \(BC^2=AB^2+AC^2\), thì ABC vuông tại A. Kiểm 5,12,13 là ba cạnh tam giác và \(25+144=169\), nên tam giác vuông. Chọn cạnh dài nhất làm cạnh huyền dự kiến. Không dùng định lí thuận nếu chưa biết vuông. Với hai tam giác đã biết vuông, nếu cạnh huyền và một cạnh góc vuông lần lượt bằng nhau thì cạnh góc vuông còn lại cũng bằng nhau theo Pythagore; suy ra hai tam giác bằng nhau theo c.c.c. Đây là cách chứng minh trường hợp cạnh huyền – cạnh góc vuông.
+
+**So sánh đường xiên.** AH vuông góc đường thẳng chứa B và C. Nếu HB<HC thì \(AB^2=AH^2+HB^2<AH^2+HC^2=AC^2\), nên AB<AC. Với cùng đường cao, hình chiếu dài hơn cho đường xiên dài hơn.
 
 <div data-thcs-cd-application="GEO18MICRO_003">Vận dụng chưa tải.</div>
 
@@ -36,6 +42,8 @@ Với ABC vuông tại A, AH vuông góc BC, H nằm trong BC. Theo g.g, \(\tria
 > \(AB^2=BH\cdot BC,\quad AC^2=CH\cdot BC,\quad AH^2=BH\cdot CH,\quad BH+CH=BC.\)
 
 Từ cặp đầu, AB/BC=BH/AB, suy ra hệ thức thứ nhất. Từ cặp cuối, AH/CH=BH/AH, suy ra hệ thức đường cao. Ví dụ BH=4 cm, CH=9 cm, BC=13 cm, AH=6 cm, AB=\(\sqrt{52}\) cm, AC=\(\sqrt{117}\) cm. Kiểm bình phương hai cạnh góc vuông có tổng 169.
+
+**Tính ngược và kiểm góc vuông.** Tam giác ABC vuông tại A, AB=5 cm, AH=4 cm. Từ tam giác AHB vuông tại H, BH=3 cm; dùng \(AH^2=BH\cdot CH\), được CH=16/3 cm và BC=25/3 cm. Suy ra AC=20/3 cm. Kiểm \(AB^2+AC^2=BC^2\). Ngược lại, nếu AH vuông góc BC, H nằm giữa B,C và \(AH^2=BH\cdot CH\), có thể dùng Pythagore trong AHB, AHC để suy ra \(AB^2+AC^2=(BH+CH)^2=BC^2\), rồi kết luận ABC vuông tại A theo định lí đảo.
 
 ![Đường cao bình phương bằng tích hai hình chiếu](../../assets/geometry/18/18-he-thuc-duong-cao-pq-v1.svg)
 
