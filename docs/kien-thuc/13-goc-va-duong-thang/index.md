@@ -95,7 +95,9 @@ Hai góc kề có chung đỉnh, chung cạnh, hai cạnh còn lại ở hai ph�
 >
 > Nếu Ot nằm giữa Ox và Oy thì \(\angle xOt+\angle tOy=\angle xOy\). Nếu Ox, Oy đối nhau, hai góc kề ấy là kề bù và tổng bằng \(180^\circ\).
 
-Ví dụ góc xOy bằng \(110^\circ\), góc xOt bằng \(35^\circ\) và Ot nằm trong góc xOy, thì góc tOy bằng \(75^\circ\). Nếu một góc kề bù bằng \(125^\circ\), góc kia bằng \(55^\circ\).
+Ví dụ góc xOy bằng \(110^\circ\), góc xOt bằng \(35^\circ\) và Ot nằm trong góc xOy, thì góc tOy bằng \(75^\circ\). Nếu một góc kề bù bằng \(125^\circ\), góc kia bằng \(55^\circ\). Hai góc kề bù có một cạnh chung và hai cạnh còn lại là hai tia đối nhau. Hai góc có số đo \(40^\circ\) và \(140^\circ\) nhưng ở hai đỉnh khác nhau chỉ là hai góc bù, không kề bù.
+
+**Ví dụ – Tính theo tỉ lệ và tổng nhiều góc.** Hai góc kề bù, góc lớn gấp đôi góc nhỏ: chia \(180^\circ\) thành 3 phần bằng nhau, được \(60^\circ\) và \(120^\circ\). Nếu ba góc liên tiếp tạo thành một góc bẹt và hai góc ngoài bằng \(50^\circ,65^\circ\), góc giữa bằng \(180^\circ-50^\circ-65^\circ=65^\circ\). Nếu ba tia chia trọn một vòng quanh O thành ba góc, mỗi góc nhỏ hơn \(180^\circ\), tổng ba góc đó là \(360^\circ\); chẳng hạn hai góc \(115^\circ,125^\circ\) thì góc còn lại \(120^\circ\). Có thể kẻ tia đối của một cạnh để vận dụng tổng góc bẹt.
 
 <div data-thcs-cd-application="GEO13MICRO_019">Vận dụng chưa tải.</div>
 
@@ -107,7 +109,13 @@ Ví dụ góc xOy bằng \(110^\circ\), góc xOt bằng \(35^\circ\) và Ot nằ
 >
 > Tia Oz là phân giác góc xOy nếu nằm giữa Ox, Oy và \(\angle xOz=\angle zOy\). Mỗi góc nhỏ bằng một nửa góc ban đầu.
 
-Ví dụ góc xOy bằng \(84^\circ\), phân giác Oz chia thành hai góc \(42^\circ\). Để vẽ, đo góc rồi đánh dấu nửa số đo từ một cạnh về phía cạnh còn lại. Để chứng minh, ghi cả vị trí tia và hai góc bằng nhau.
+Ví dụ góc xOy bằng \(84^\circ\), phân giác Oz chia thành hai góc \(42^\circ\). Để vẽ, đo góc rồi đánh dấu nửa số đo từ một cạnh về phía cạnh còn lại. Để chứng minh, ghi cả vị trí tia và hai góc bằng nhau. Đường thẳng chứa tia phân giác gọi là đường phân giác của góc. Có thể gấp giấy sao cho hai cạnh góc trùng nhau, nếp gấp từ đỉnh cho hướng tia phân giác nằm trong góc. Nếu biết một nửa góc là \(35^\circ\), góc ban đầu bằng \(70^\circ\).
+
+**Ví dụ – Phân giác hai góc kề bù.** Cho Ox, Oz đối nhau, Oy nằm giữa; Om và On lần lượt là phân giác góc xOy và yOz. GT là vị trí các tia và hai phân giác; KL là góc mOn bằng \(90^\circ\). Vì Oy nằm giữa Om và On,
+\[
+\angle mOn=\angle mOy+\angle yOn=\frac{\angle xOy+\angle yOz}{2}=90^\circ.
+\]
+Đây là chứng minh tổng quát, không phụ thuộc số đo riêng. Ngược lại, chỉ có \(\angle xOt=\angle tOy\) chưa đủ: tia đối của tia phân giác trong một góc không bẹt cũng tạo hai góc bằng nhau với hai cạnh, nhưng không nằm giữa hai cạnh.
 
 <div data-thcs-cd-application="GEO13MICRO_006">Vận dụng chưa tải.</div>
 
@@ -142,7 +150,7 @@ Nếu một góc tại giao điểm bằng \(70^\circ\), góc đối đỉnh cũ
 
 ![Hai đường thẳng và một đường cắt](../../assets/geometry/13/13-hai-duong-song-song-duong-cat-v1.svg)
 
-Khi c cắt hai đường phân biệt a,b tại hai điểm khác nhau, góc so le trong nằm giữa a,b và ở hai phía c; góc đồng vị ở vị trí tương ứng; góc trong cùng phía nằm giữa a,b và cùng phía c. Việc gọi tên vị trí chưa cần biết a,b song song.
+Khi c cắt hai đường phân biệt a,b tại hai điểm khác nhau, góc so le trong nằm giữa a,b và ở hai phía c; góc đồng vị ở vị trí tương ứng; góc trong cùng phía nằm giữa a,b và cùng phía c. Việc gọi tên vị trí chưa cần biết a,b song song. Khi một hình có nhiều đoạn thẳng cắt nhau, trước hết chọn đúng hai đường cần xét và đường cắt; kéo dài đoạn thành đường thẳng nếu cần. Ví dụ tam giác ABC có M trên AB, N trên AC, MN song song BC: với đường cắt AB, góc AMN và ABC là đồng vị; góc BMN và ABC là trong cùng phía. Với đường cắt AC, góc ANM và ACB là đồng vị.
 
 ![Góc so le trong](../../assets/geometry/13/13-goc-so-le-trong-v1.svg)
 
@@ -162,7 +170,11 @@ Khi c cắt hai đường phân biệt a,b tại hai điểm khác nhau, góc so
 >
 > Nếu c cắt a,b phân biệt tại hai điểm khác nhau và có một cặp so le trong bằng nhau, đồng vị bằng nhau hoặc trong cùng phía bù nhau thì \(a\parallel b\).
 
-Ví dụ hai góc đồng vị bằng \(72^\circ\) trên hai đường đã biết song song; góc kề bù bằng \(108^\circ\). Ngược lại, nếu đề cho một cặp so le trong đều \(65^\circ\) thì kết luận song song. Không chỉ viết hai góc bằng nhau mà quên vị trí.
+Ví dụ hai góc đồng vị bằng \(72^\circ\) trên hai đường đã biết song song; góc kề bù bằng \(108^\circ\). Ngược lại, nếu đề cho một cặp so le trong đều \(65^\circ\) thì kết luận song song. Không chỉ viết hai góc bằng nhau mà quên vị trí. Dấu hiệu trong cùng phía bù nhau suy được từ dấu hiệu so le trong: nếu hai góc trong cùng phía là \(110^\circ\) và \(70^\circ\), góc kề bù với góc \(110^\circ\) bằng \(70^\circ\), là góc so le trong với góc kia. Do đó hai đường song song.
+
+**Dựng đường song song bằng êke.** Cho điểm M ngoài đường a. Dùng một cạnh góc vuông của êke vẽ đường c vuông góc a qua M; tiếp tục dùng cạnh góc vuông vẽ đường b qua M vuông góc c. Hai đường a,b phân biệt cùng vuông góc c nên song song. Cũng có thể trượt êke theo thước thẳng mà không xoay để tạo một cặp góc đồng vị bằng nhau.
+
+**Ví dụ – Kẻ đường phụ.** Hai tia Ax, By cùng hướng sang phải, nằm trên hai đường song song, A ở phía trên B. Điểm C ở bên phải cả A và B, giữa hai đường; tia AC hợp với Ax góc \(35^\circ\), tia BC hợp với By góc \(50^\circ\). Kẻ tia Ct hướng sang trái, song song Ax và By. Theo các cặp so le trong, \(\angle ACt=35^\circ,\angle tCB=50^\circ\). Vì Ct nằm trong góc ACB, \(\angle ACB=35^\circ+50^\circ=85^\circ\). Đường phụ biến bài toán góc gấp khúc thành hai quan hệ song song quen thuộc.
 
 <div data-thcs-cd-application="GEO13MICRO_011">Vận dụng chưa tải.</div>
 
@@ -172,7 +184,7 @@ Ví dụ hai góc đồng vị bằng \(72^\circ\) trên hai đường đã bi�
 <span id="tinh-chat-2"></span>
 <span id="311-tien-e-euclid-ve-uong-thang-song-song"></span>
 
-Qua một điểm nằm ngoài đường thẳng a có đúng một đường thẳng song song với a (tiên đề Euclid). Nếu hai đường phân biệt cùng song song với đường thứ ba thì song song với nhau. Một đường cắt một trong hai đường song song cũng cắt đường còn lại.
+Qua một điểm nằm ngoài đường thẳng a có đúng một đường thẳng song song với a (tiên đề Euclid). Nếu hai đường phân biệt cùng song song với đường thứ ba thì song song với nhau. Một đường cắt một trong hai đường song song cũng cắt đường còn lại. Chứng minh: nếu c cắt a tại M mà không cắt b, c song song b; qua M ngoài b có hai đường phân biệt a,c cùng song song b, trái tiên đề Euclid. Vậy c cắt b. Tương tự, nếu hai đường cùng song song với a mà cắt nhau tại M thì trái tính duy nhất. Không phát biểu “chỉ có một đường song song với a” khi chưa cố định điểm ngoài a.
 
 > **TÍNH CHẤT — Song song và vuông góc**
 >
@@ -203,7 +215,13 @@ Cho \(a\parallel b,\ c\perp a\). Chứng minh \(c\perp b\). Vẽ c cắt a tại
 | Góc tại N bằng \(90^\circ\) | Thay số đo |
 | \(c\perp b\) | Định nghĩa vuông góc |
 
-Đây là một chuỗi suy luận có căn cứ, không phải kết luận do đo hình. Khi cần tính nhiều góc, bắt đầu từ dữ kiện gần nhất, ghi căn cứ rồi chuyển sang góc cần tìm.
+Đây là một chuỗi suy luận có căn cứ, không phải kết luận do đo hình.
+
+**Ví dụ – Dùng tiên đề để chứng minh tính chất đồng vị.** Cho a song song b, c cắt a tại A, b tại B. Qua B dựng b' sao cho một góc đồng vị với góc đã chọn tại A bằng góc đó (đúng phía của c). Theo dấu hiệu đồng vị, b' song song a. Qua B ngoài a chỉ có một đường song song a, nên b' trùng b. Suy ra hai góc đồng vị ban đầu bằng nhau. Lập luận dùng dấu hiệu nhận biết và tiên đề Euclid, không dùng trước tính chất cần chứng minh.
+
+**Ví dụ – Phản ví dụ.** Mệnh đề “hai góc đối đỉnh thì bằng nhau” đúng; mệnh đề đảo “hai góc bằng nhau thì đối đỉnh” sai. Hai góc \(45^\circ\) ở hai đỉnh khác nhau là phản ví dụ, vì bằng nhau nhưng không có chung đỉnh. Muốn bác bỏ một mệnh đề dạng nếu–thì, chỉ cần một trường hợp thỏa giả thiết nhưng không thỏa kết luận.
+
+**Ví dụ – Đếm cặp đường.** Ba đường phân biệt a,b,c song song với nhau, hai đường phân biệt m,n cùng vuông góc a. Suy ra m song song n và m,n đều vuông góc b,c. Có 4 cặp song song (ab, ac, bc, mn) và 6 cặp vuông góc (m,n với từng đường a,b,c). Đếm từng cặp một lần. Khi cần tính nhiều góc, bắt đầu từ dữ kiện gần nhất, ghi căn cứ rồi chuyển sang góc cần tìm.
 
 <div data-thcs-cd-application="GEO13MICRO_015">Vận dụng chưa tải.</div>
 
