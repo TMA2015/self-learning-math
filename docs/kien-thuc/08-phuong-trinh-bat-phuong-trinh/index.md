@@ -35,7 +35,11 @@ Ví dụ \(2x+1=7\) có nghiệm 3 vì \(2\cdot3+1=7\). Số 2 không là nghi�
 
 Ví dụ \(4x-7=9\). Cộng 7 vào hai vế được \(4x=16\), chia hai vế cho 4, được \(x=4\). Kiểm \(4\cdot4-7=9\), vậy \(S=\{4\}\).
 
+Nhận biết dạng chuẩn: \(0x+3=0\) không phải phương trình bậc nhất vì hệ số của ẩn bằng 0; \(2x+1=5\) chưa viết ở dạng chuẩn, nhưng đưa được về \(2x-4=0\). Đừng chia riêng một hạng tử: để giải \(2x+6=14\), chia cả hai vế cho 2 thì được \(x+3=7\), không phải \(x+6=7\).
+
 Nếu có ngoặc hoặc mẫu số là số khác 0, hãy khai triển, khử mẫu số, thu gọn rồi chuyển vế. Ví dụ \(2(x-1)+3(x+2)=14\) dẫn đến \(5x+4=14\), nên \(x=2\).
+
+**Ví dụ – Khử mẫu số.** Giải \((2x-1)/3-(x+2)/4=1\). Nhân cả hai vế với BCNN(3,4)=12: \(4(2x-1)-3(x+2)=12\). Thu gọn \(5x-10=12\), suy ra \(x=22/5\). Kiểm vế trái tại nghiệm bằng \(13/5-8/5=1\). Nếu có số nguyên ở một vế, vẫn phải nhân số đó với mẫu chung.
 
 <div data-thcs-cd-application="EQ08MICRO_002">Vận dụng chưa tải.</div>
 
@@ -51,7 +55,7 @@ Khi thu gọn được \(Ax+B=0\), cần xét hệ số \(A\) trước khi chia:
 | \(A=0,\ B=0\) | Mọi số thực là nghiệm |
 | \(A=0,\ B\ne0\) | Vô nghiệm |
 
-Ví dụ \(2(x+1)=2x+2\) đúng với mọi \(x\); \(2(x+1)=2x+3\) vô nghiệm. Với phương trình có tham số, xét riêng giá trị làm \(A=0\). Đây là nội dung mở rộng, không phải yêu cầu mới của Core readiness.
+Ví dụ \(2(x+1)=2x+2\) đúng với mọi \(x\); \(2(x+1)=2x+3\) vô nghiệm. Với phương trình có tham số, xét riêng giá trị làm \(A=0\). Việc nhận ra đồng nhất thức hoặc mâu thuẫn sau thu gọn thuộc mạch phương trình lớp 8; biện luận tham số là nội dung mở rộng. Giữ phân tầng Core Readiness hiện hành.
 
 ## 2. Phương trình tích và phương trình chứa mẫu
 
@@ -63,7 +67,7 @@ Ví dụ \(2(x+1)=2x+2\) đúng với mọi \(x\); \(2(x+1)=2x+3\) vô nghiệm.
 >
 > \(A(x)B(x)=0\) khi và chỉ khi ít nhất một nhân tử bằng 0, trên miền xác định. Giải từng phương trình \(A(x)=0\), \(B(x)=0\), rồi lấy tất cả nghiệm.
 
-Ví dụ \(x^2-5x+6=0\). Phân tích vế trái thành \((x-2)(x-3)\), suy ra \(x=2\) hoặc \(x=3\), vậy \(S=\{2,3\}\). Không chia hai vế cho một nhân tử có thể bằng 0. Nếu hai nghiệm trùng nhau chỉ ghi một lần.
+Ví dụ \(x^2-5x+6=0\). Phân tích vế trái thành \((x-2)(x-3)\), suy ra \(x=2\) hoặc \(x=3\), vậy \(S=\{2,3\}\). Không chia hai vế cho một nhân tử có thể bằng 0. Ví dụ lớp 8: \(x(x+2)=x(x-3)\). Khai triển hai vế rồi trừ \(x^2\), được \(2x=-3x\), hay \(5x=0\), nghiệm x=0. Chia hai vế cho x ngay từ đầu sẽ làm mất nghiệm này. Nếu hai nghiệm trùng nhau chỉ ghi một lần.
 
 <div data-thcs-cd-application="EQ08MICRO_004">Vận dụng chưa tải.</div>
 
@@ -156,6 +160,8 @@ Không nhân hoặc chia bất phương trình cho biểu thức chưa biết d�
 > Chọn ẩn, ghi đơn vị và điều kiện; biểu diễn đại lượng còn lại theo ẩn, lập phương trình từ quan hệ trong đề; giải, kiểm nghiệm và kết luận bằng lời.
 
 Một tổ làm đúng kế hoạch trong 4 ngày, 6 ngày sau mỗi ngày làm thêm 3 sản phẩm; tổng 238 sản phẩm. Gọi \(x\) là số sản phẩm dự định mỗi ngày, \(x\) nguyên dương. Ta có \(4x+6(x+3)=238\), nên \(10x=220\), \(x=22\). Kiểm \(4\cdot22+6\cdot25=238\). Vậy kế hoạch là 22 sản phẩm mỗi ngày.
+
+**Ví dụ – Đổi đại lượng và so sánh.** Công thức đổi nhiệt độ \(C=\frac59(F-32)\). Nếu C=20 thì \(20=\frac59(F-32)\), suy F=68. Bài toán tuổi: mẹ hiện gấp 3 lần tuổi con, sau 8 năm tổng tuổi hai người là 64. Gọi x là tuổi con hiện nay (x nguyên dương nếu tuổi tính tròn năm); lập \(x+8+3x+8=64\), được x=12, mẹ 36 tuổi. Đối chiếu sau 8 năm: 20+44=64.
 
 Khi chuyển động đều dùng \(s=vt\); với năng suất không đổi, sản lượng bằng năng suất nhân thời gian. Thống nhất đơn vị. Không làm tròn tùy ý để biến một nghiệm không phù hợp thành phù hợp.
 
