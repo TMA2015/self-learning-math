@@ -5,6 +5,7 @@
 const assert=require("node:assert/strict"),fs=require("node:fs"),cp=require("node:child_process"),path=require("node:path");
 const root=path.resolve(__dirname,"..");
 const UI=new Set([
+ "docs/kien-thuc/index.md",
  "docs/assets/javascripts/class-learning-v1.js","docs/assets/javascripts/route-module-loader-v2.js",
  "docs/assets/javascripts/floating-ai-tutor-v1.js","docs/assets/javascripts/written-exercise-library-v1.js",
  "docs/assets/javascripts/thpt-r3-catalog-v1.js","docs/assets/javascripts/thpt-topic01-release-tabs-v1.js",
@@ -77,6 +78,8 @@ function selfTest(){
  const ui=[["M","docs/assets/stylesheets/thpt-r3-catalog-v1.css"]];
  assert.deepEqual(classify([["M","AGENTS.md"]]),{scope:"METADATA",deploy:false});
  assert.deepEqual(classify(ui),{scope:"SHARED_UI",deploy:true});
+ assert.deepEqual(classify([["M","docs/kien-thuc/index.md"]]),{scope:"SHARED_UI",deploy:true});
+ for(const status of ["A","D"])assert.equal(classify([[status,"docs/kien-thuc/index.md"]]).scope,"HOLD");
  assert.deepEqual(classify([["M","docs/assets/javascripts/written-exercise-library-v1.js"]]),{scope:"SHARED_UI",deploy:true});
  assert.deepEqual(classify([["M","docs/assets/javascripts/thpt-g11-supplement-p99-p109-r00.js"]]),{scope:"SHARED_UI",deploy:true});
  assert.equal(classify([["D","docs/assets/javascripts/written-exercise-library-v1.js"]]).scope,"HOLD");

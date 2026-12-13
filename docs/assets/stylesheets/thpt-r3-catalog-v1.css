@@ -246,3 +246,6 @@ body[data-slm-r3-shell] [data-thcs-cd-golden-practice] .practice-stats-panel{pad
 body[data-slm-r3-shell] [data-thcs-cd-golden-practice] .practice-toolbar-actions [hidden],body[data-slm-r3-shell] [data-thcs-cd-golden-page$=":tu-kiem-tra"]~[data-readiness-check-v1] .readiness-intro[hidden]{display:none!important}
 body[data-slm-r3-shell] [data-readiness-check-v1][data-slm-r3-end-surface] .readiness-intro[hidden],body[data-slm-r3-shell] [data-readiness-check-v1][data-slm-r3-end-surface] .readiness-card[hidden]{display:none!important}
 body[data-slm-r3-shell] [data-readiness-check-v1][data-slm-r3-end-surface] .readiness-question{font:inherit;margin:0 0 12px;overflow-wrap:anywhere}
+
+/* #1217: equal-height Written tiles using the existing Golden card/grid. */
+body[data-slm-r3-thcs] [data-slm-written-uniform]{grid-auto-rows:1fr;align-items:stretch}

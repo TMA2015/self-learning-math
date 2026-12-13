@@ -88,12 +88,13 @@ applyR3(path.join(main,"kien-thuc"),true,p=>p==="kien-thuc/index.html");
   const expected=new Set(["01-ban-do-chuong-trinh","02-so-va-phep-tinh","03-ti-le-ti-le-thuc","04-bieu-thuc-dai-so","05-7-hang-dang-thuc","06-phan-tich-da-thuc","07-phan-thuc-dai-so","08-phuong-trinh-bat-phuong-trinh","09-he-phuong-trinh","10-ham-so-do-thi","11-can-thuc","12-phuong-trinh-bac-hai-viete","13-goc-va-duong-thang","14-tam-giac","15-duong-dong-quy","16-tu-giac","17-thales-dong-dang","18-he-thuc-luong","19-duong-tron","20-hinh-hoc-tong-hop","21-thong-ke","22-dai-luong-dac-trung","23-xac-suat","24-bai-toan-thuc-te","25-tong-hop-on-thi-10"]);
   const seen=new Set();
   applyR3(path.join(main,"kien-thuc"),true,p=>{
-   const match=p.match(/^kien-thuc\/([^/]+)\/(bai-tap|tu-kiem-tra)\/index\.html$/);
+   const match=p.match(/^kien-thuc\/([^/]+)\/(bai-tap|tu-kiem-tra|tu-luan)\/index\.html$/);
    if(!match||!expected.has(match[1]))return false;
    assert(file(p).includes('data-thcs-cd-golden-page="'+match[1].slice(0,2)+':'+match[2]+'"'),"Missing Golden Topic route marker "+p);
    seen.add(p);return true;
   });
-  assert.equal(seen.size,50,"Golden Topic Practice/END coverage");
+  assert.equal([...seen].filter(p=>!p.endsWith("/tu-luan/index.html")).length,50,"Golden Topic Practice/END coverage");
+  assert.equal([...seen].filter(p=>p.endsWith("/tu-luan/index.html")).length,2,"Golden Written pilot coverage");
  }
 
 console.log("R3 native THCS presentation: "+r3LowerPages+" pages");
@@ -503,6 +504,7 @@ for(const e of fs.readdirSync(path.join(main,"kien-thuc"),{withFileTypes:true}))
  assert(!lowerTopicRoutes.has(match[1]),"Duplicate topic practice "+match[1]);lowerTopicRoutes.set(match[1],route);
 }
 assert.equal(lowerTopicRoutes.size,25);
+const lowerDedicatedTopics=new Set([...lowerTopicRoutes].filter(([,r])=>fs.existsSync(path.join(main,r.replace(/bai-tap\/$/,"tu-luan/"),"index.html"))).map(([n])=>n));
 const lowerLibraryProjection=projectLowerLibrary(lowerChapters,
  lowerCanonicalAsset("assets/data/written-exercises/written-exercise-library-v1.json"),
  lowerCanonicalAsset("assets/data/anchors/anchor-catalog-v1.json"),
@@ -523,7 +525,7 @@ for(const page of ["luyen-tap/tu-luan/index.html","luyen-tap/bai-mau-tieu-bieu/i
 }
 for(const g of lowerLibraryProjection.groups.filter(g=>g.kind.startsWith("SGK"))){
  const grade=g.kind.match(/\d+$/)[0],p=path.join(main,"hoc-theo-lop","lop-"+grade,"chuong-"+g.number.toLowerCase(),"tu-luan","index.html");
- const html=fs.readFileSync(p,"utf8"),data={items:g.items};
+ const html=fs.readFileSync(p,"utf8"),data={items:g.items,dedicatedTopics:[...lowerDedicatedTopics]};
  assert(!html.includes('id="slm-r3-lower-chapter-projection"'),"Duplicate THCS chapter projection");
  for(const q of g.items.filter(q=>q.origin==="sgk"))assert(html.includes('id="'+q.id.toLowerCase()+'"'),"Missing native Written deep link "+q.id);
  fs.writeFileSync(p,html.replace("</body>",()=>'<script type="application/json" id="slm-r3-lower-chapter-projection">'+JSON.stringify(data).replace(/</g,"\\u003c")+'</script></body>'),"utf8");
@@ -538,6 +540,20 @@ for(const g of lowerLibraryProjection.groups.filter(g=>g.kind==="Chuyên đề"&
  const rel=path.relative(path.dirname(p),main).split(path.sep).join("/");
  assert(html.includes("</article>")&&html.includes("</body>")&&html.includes("</head>"),"Topic practice markup");
  const items=g.items;
+ if(lowerDedicatedTopics.has(g.number)){
+  const dedicated=route.replace(/bai-tap\/$/,"tu-luan/"),wp=path.join(main,dedicated,"index.html"),wh=fs.readFileSync(wp,"utf8");
+  assert(wh.includes('data-thcs-cd-golden-page="'+g.number+':tu-luan"')&&wh.includes('data-slm-lower-topic-written="1"')&&wh.includes("</body>"),"Written pilot page boundary "+dedicated);
+  const payload={topic:g.number,dedicated:true,items:items.filter(q=>q.role==="written")};
+  const alias={topic:g.number,items:items.filter(q=>q.origin==="legacy").map(q=>({id:q.id,role:q.role}))};
+  const escaped=data=>JSON.stringify(data).replace(/</g,"\\u003c");
+  const anchors=['bai-tu-luan','slm-bai-mo-neo',...alias.items.map(q=>q.id.toLowerCase())];
+  assert(anchors.every(id=>!html.includes('id="'+id+'"')),"Duplicate historic Written fragment");
+  html=html.replace("</article>",()=>anchors.map(id=>'<span id="'+id+'"></span>').join("")+"</article>");
+  html=html.replace("</body>",()=>'<script type="application/json" id="slm-r3-lower-topic-written-alias">'+escaped(alias)+'</script></body>');
+  fs.writeFileSync(p,html,"utf8");
+  fs.writeFileSync(wp,wh.replace("</body>",()=>'<script type="application/json" id="slm-r3-lower-topic-projection">'+escaped(payload)+'</script></body>'),"utf8");
+  continue;
+ }
  const section='<section data-slm-lower-topic-written="1" id="bai-tu-luan"><h2>Bài tập tự luận</h2><div data-slm-lower-topic-items></div></section>'+
  (items.some(q=>q.role==="anchor")?'<section data-slm-lower-topic-models="1" id="slm-bai-mo-neo"><h2>Bài mẫu tiêu biểu</h2><div data-slm-lower-topic-items></div></section>':"");
  html=html.replace("</article>",()=>section+"</article>");

@@ -262,8 +262,25 @@ def _thcs_preview(grade,roman):
         _THCS_PREVIEW[key]=_topic_bank_module().build_thcs_sgk(grade,roman)
     return _THCS_PREVIEW[key]
 
+_THCS_WRITTEN_PILOT = ('05-7-hang-dang-thuc', '14-tam-giac')
+
+
 def on_files(files, config):
     from mkdocs.structure.files import File
+    import os
+    if os.environ.get('SLM_THCS_CD_GOLDEN_PILOT', '1') == '1':
+        for slug in _THCS_WRITTEN_PILOT:
+            number = slug[:2]
+            uri = f'kien-thuc/{slug}/tu-luan.md'
+            if files.get_file_from_path(uri):
+                raise RuntimeError('THCS Written virtual page collision ' + uri)
+            markdown = (f'# Tự luận · CĐ{number}\n\n'
+                        f'<div class="topic01-release-nav" data-thcs-cd-golden-page="{number}:tu-luan">'
+                        '<nav class="thpt-sgk-lesson-nav" aria-label="Điều hướng chuyên đề">'
+                        '<a href="../../">Tổng quan chuyên đề</a><a href="../">Kiến thức</a>'
+                        '<a href="../bai-tap/">Luyện tập</a><a href="../tu-kiem-tra/">Tự kiểm tra</a></nav></div>\n\n'
+                        '<section data-slm-lower-topic-written="1" id="bai-tu-luan"><div data-slm-lower-topic-items></div></section>\n')
+            files.append(File.generated(config, uri, content=markdown))
     for grade,roman in _thcs_active_profiles():
         pages,_=_thcs_preview(grade,roman)
         for part,markdown in pages.items():
@@ -324,6 +341,9 @@ def on_config(config):
                         kept[label] = prune(target) if isinstance(target, list) else target
                 if kept:
                     result.append(kept)
+                    for slug in _THCS_WRITTEN_PILOT:
+                        if f'kien-thuc/{slug}/bai-tap.md' in kept.values():
+                            result.append({'Tự luận': f'kien-thuc/{slug}/tu-luan.md'})
             else:
                 result.append(entry)
         return result
@@ -569,12 +589,24 @@ def on_page_markdown(markdown, page, config, files):
                              '<p><a class="md-button" href="../../../hoc-theo-lop/lop-7/chuong-i/tu-kiem-tra-chuong/">Số hữu tỉ</a> '
                              '<a class="md-button" href="../../../hoc-theo-lop/lop-7/chuong-ii/tu-kiem-tra-chuong/">Số thực</a></p>\n'
                              '</section>\n')
+            # Pilot Written routes reuse the exact assessment marker; remove repeated learner chrome only.
+            written_pilot = route[1].split("/")[-1] in _THCS_WRITTEN_PILOT
+            if written_pilot and part == "tu-kiem-tra":
+                assessment = re.search(r'<div data-readiness-check-v1="[^"]+"></div>', markdown)
+                if not assessment:
+                    raise RuntimeError("THCS Written pilot assessment boundary: " + src_path)
+                scope = "Phạm vi: kiến thức cơ bản của chuyên đề. Chỉ hiển thị kết quả sau khi nộp bài."
+                if topic == "14":
+                    scope += " Hình vẽ không tạo thêm giả thiết."
+                markdown = markdown.split("\n", 1)[0] + "\n\n" + scope + "\n\n" + assessment[0] + "\n"
             # Retain source scope on existing public Readiness assessments.
             links = (f'<a href="../../{previous}/">← Chuyên đề trước</a>' if previous else '')
             links += (f'<a href="../../{following}/">Chuyên đề sau →</a>' if following else '')
             links += '<a href="../">Kiến thức</a>'
             links += ('<a href="../tu-kiem-tra/">Tự kiểm tra</a>' if part == "bai-tap"
                       else '<a href="../bai-tap/">Luyện tập</a>')
+            if written_pilot:
+                links += '<a href="../tu-luan/">Tự luận</a>'
             nav = (f'<div class="topic01-release-nav" data-thcs-cd-golden-page="{topic}:{part}">'
                    '<nav class="thpt-sgk-lesson-nav" aria-label="Điều hướng chuyên đề">'
                    + links + '</nav></div>')
@@ -622,7 +654,10 @@ def on_page_markdown(markdown, page, config, files):
             raise RuntimeError("THCS CĐ Golden canonical boundary: " + src_path)
         links = (f'<a href="../{previous}/">← Chuyên đề trước</a>' if previous else '')
         links += (f'<a href="../{following}/">Chuyên đề sau →</a>' if following else '')
-        links += '<a href="bai-tap/">Luyện tập</a><a href="tu-kiem-tra/">Tự kiểm tra</a>'
+        links += '<a href="bai-tap/">Luyện tập</a>'
+        if src_path.split('/')[1] in _THCS_WRITTEN_PILOT:
+            links += '<a href="tu-luan/">Tự luận</a>'
+        links += '<a href="tu-kiem-tra/">Tự kiểm tra</a>'
         nav = ('<div class="topic01-release-nav"><nav class="thpt-sgk-lesson-nav" aria-label="Điều hướng chuyên đề">'
                + links + '</nav></div>')
         begin = f'\n\n{nav}\n\n<div data-thcs-cd-golden-start="{topic}" hidden></div>\n'
