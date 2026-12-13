@@ -581,6 +581,10 @@ Với mọi \(x\in\mathbb R\), \(y=ax^2\) xác định. Nếu \(a>0\), mọi đi
 
 **Ví dụ.** Điểm \(M(2;8)\) thuộc đồ thị \(y=ax^2\). Ta có \(8=4a\), suy ra \(a=2\). Biết \(y=18\) thì \(2x^2=18\), nên \(x=3\) hoặc \(x=-3\). Hai điểm tương ứng là \((3;18),(-3;18)\). Nếu chỉ biết đồ thị đi qua O thì không thể xác định a. Tổng quát, khi \(x_0\ne0\), \(a=y_0/x_0^2\); khi tìm x từ y, xét dấu \(y/a\) trước khi lấy căn.
 
+**Vận dụng mô hình bình phương.** Một lăng trụ đứng cao 8 cm có đáy vuông cạnh x cm thì \(V=8x^2\), \(x>0\). Cạnh đáy gấp 3 thì thể tích gấp 9. Nếu \(V=200\) cm³ thì \(x^2=25\), lấy \(x=5\) cm, loại \(-5\). Với mô hình quãng đường rơi \(s=4{,}9t^2\), \(t\ge0\), thời gian gấp đôi thì quãng đường gấp bốn; nếu \(s=19{,}6\) m thì \(t=2\) giây.
+
+**Vận dụng cổng parabol.** Một cổng đối xứng rộng 8 m, cao 4 m; chọn đỉnh làm O, trục Oy thẳng đứng, hai chân cổng \((-4;-4),(4;-4)\). Mô hình \(y=ax^2\) cho \(a=-1/4\). Xe rộng 4 m đi chính giữa: hai mép xe ở \(x=\pm2\), tại đó \(y=-1\), chiều cao thông qua bằng \(-1-(-4)=3\) m. Xe cao 2,8 m đi lọt theo mô hình lý tưởng; cần xét khoảng hở an toàn trong thực tế. Không lấy chiều cao tại đỉnh cổng cho cả bề rộng xe.
+
 **Lỗi thường gặp.** Không nhầm hai hoành độ đối nhau có cùng tung độ với hai giá trị y ứng với một x; đồ thị vẫn là đồ thị hàm số.
 
 > Phần này là bước chuẩn bị trực tiếp cho [Chuyên đề 12 – Phương trình bậc hai & Viète](../12-phuong-trinh-bac-hai-viete/index.md).
