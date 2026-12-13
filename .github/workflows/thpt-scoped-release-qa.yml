@@ -67,7 +67,7 @@ jobs:
     if: github.event_name == 'push' && startsWith(github.ref, 'refs/heads/pilot/topic-knowledge/')
     name: Isolated Topic Knowledge preview (not a release gate)
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:
@@ -79,9 +79,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Diagnose exact current Golden candidate independently
+      - name: Verify B1 protection on exact product with revised entry
         env:
-          PRODUCT_SHA: a9be7757abf083a5ea12543388fe330f3883d091
+          PRODUCT_SHA: 97dd461b9ccecdf66ed659bd0a67dbf21df802ad
         run: |
           set -euo pipefail
           test "$GITHUB_EVENT_NAME" = push
@@ -89,65 +89,207 @@ jobs:
           git checkout --detach "$PRODUCT_SHA"
           test "$(git rev-parse HEAD)" = "$PRODUCT_SHA"
           export BASE_SHA=484b374b2ab4acc770a067fabf8455dff7fe6836 HEAD_SHA="$PRODUCT_SHA"
+          cat > scripts/test-b1-save-failure-r2-browser.py <<'PY'
+          """Verify B1 R2 saved/unsaved feedback in disposable Chromium profiles.
+          
+          FIX mode asserts persisted-data safety and feedback despite storage exceptions.
+          Never loads real learner data; run against a locally built static site only.
+          """
+          import json
+          import shutil
+          from pathlib import Path
+          from urllib.parse import urlparse
+          from playwright.sync_api import sync_playwright
+          
+          BASE = "http://127.0.0.1:8765"
+          CHROME = shutil.which("google-chrome") or shutil.which("chromium")
+          if not CHROME:
+              raise RuntimeError("Google Chrome / Chromium is required")
+          
+          PRACTICE = "toan-thcs-practice-v1"
+          READINESS = "toan-thcs-assessment-v1"
+          VALID_PRACTICE = json.dumps({"questions": {}, "tags": {}, "observed_signals": []}, separators=(",", ":"))
+          VALID_READINESS = json.dumps({"assessments": {}}, separators=(",", ":"))
+          BAD_VALUE = "{B1-R2-invalid-json"
+          
+          def begin(browser, route, key, raw):
+              context = browser.new_context(viewport={"width": 390, "height": 844}, service_workers="block")
+              def local_assets(r):
+                  u = urlparse(r.request.url)
+                  if u.netloc == "127.0.0.1:8765":
+                      return r.continue_()
+                  if u.netloc == "cdn.jsdelivr.net" and "/es5/" in u.path:
+                      root = Path("node_modules/mathjax/es5").resolve()
+                      asset = (root / u.path.split("/es5/", 1)[1]).resolve()
+                      if root in asset.parents and asset.is_file():
+                          return r.fulfill(path=str(asset))
+                  return r.abort()
+              context.route("**/*", local_assets)
+              # Seed disposable data BEFORE the application reads storage; one page
+              # load per case, no remote assets and no production access.
+              context.add_init_script("if(location.origin===" + json.dumps(BASE) + ") localStorage.setItem(" + json.dumps(key) + "," + json.dumps(raw) + ");")
+              page = context.new_page()
+              errors = []
+              page.on("pageerror", lambda e: errors.append(str(e)))
+              response = page.goto(BASE + route, wait_until="load", timeout=30000)
+              assert response and response.ok, route
+              assert page.evaluate("(k)=>localStorage.getItem(k)", key) == raw, (route, "initial bytes")
+              return context, page, errors
+          
+          def practice_option(page):
+              root = page.locator("[data-practice-bank-v2]")
+              # Stable canonical CĐ02 group: all 32 items are MCQ. Never depend
+              # on the random overall pool (which also contains rich responses).
+              if page.locator('[data-thcs-cd-golden-page="02:bai-tap"]').count():
+                  group = page.locator('[data-thcs-cd-practice-group="chia-het-so-nguyen-to"]')
+                  group.wait_for(state="visible", timeout=15000)
+                  group.click()
+                  page.locator("dialog[data-thcs-cd-practice-dialog][open]").wait_for(state="visible", timeout=15000)
+              option = root.locator(".practice-option").first
+              option.wait_for(state="visible", timeout=15000)
+              return option
+          
+          def readiness_option(page, raw):
+              root = page.locator("[data-readiness-check-v1]")
+              root.locator(".readiness-card").wait_for(state="visible", timeout=15000)
+              assert root.locator(".readiness-result").is_hidden(), "Result leaked before submit"
+              assert page.locator("[data-floating-ai]").count() == 0, "Tutor on protected assessment"
+              label = root.locator(".readiness-option").first
+              label.click()
+              assert label.locator('input[type="radio"]').is_checked(), "Answer not selected"
+              assert page.evaluate("(k)=>localStorage.getItem(k)", READINESS) == raw, "Readiness wrote before Final Submit"
+          
+          def deny_write(page, key):
+              page.evaluate("""key => {
+                const native = Storage.prototype.setItem;
+                Storage.prototype.setItem = function(k, v) {
+                  if (k === key) throw new DOMException('B1 R2 synthetic storage denial', 'QuotaExceededError');
+                  return native.call(this, k, v);
+                };
+              }""", key)
+          
+          def check_practice(browser, denied):
+              original = VALID_PRACTICE if denied else BAD_VALUE
+              context, page, errors = begin(browser, "/kien-thuc/02-so-va-phep-tinh/bai-tap/", PRACTICE, original)
+              try:
+                  print("B1 case Practice", "denied" if denied else "malformed", flush=True)
+                  option = practice_option(page)
+                  assert page.evaluate("(k)=>localStorage.getItem(k)", PRACTICE) == original
+                  assert not errors, errors
+                  if denied:
+                      deny_write(page, PRACTICE)
+                  errors.clear()
+                  option.click()
+                  raw_after = page.evaluate("(k)=>localStorage.getItem(k)", PRACTICE)
+                  feedback = page.locator("[data-practice-bank-v2] .practice-feedback")
+                  if denied:
+                      assert raw_after == original, "Denied storage write unexpectedly mutated Practice key"
+                      assert not errors, errors
+                      assert not feedback.is_hidden(), "Practice must still show mathematical feedback on failed save"
+                      assert page.locator(".practice-save-warning[role=alert]").is_visible(), "Missing unsaved warning"
+                      assert "chưa được" in page.locator(".practice-save-warning").inner_text().lower()
+                      assert page.locator(".practice-actions .practice-btn").count() > 0, "No next action"
+                      assert not errors, errors
+                      print("PASS B1-R2-01: Practice renders feedback, warns UNSAVED and preserves prior raw bytes.")
+                  else:
+                      assert raw_after == BAD_VALUE, "Malformed old Practice JSON must never be overwritten"
+                      assert page.locator(".practice-save-warning[role=alert]").is_visible()
+                      assert "không ghi đè" in page.locator(".practice-save-warning").inner_text().lower()
+                      assert not errors, errors
+                      print("PASS B1-R2-03 Practice: prior malformed bytes preserved, no false save claim.")
+              finally:
+                  context.close()
+          
+          def check_readiness(browser, denied):
+              original = VALID_READINESS if denied else BAD_VALUE
+              context, page, errors = begin(browser, "/kien-thuc/02-so-va-phep-tinh/tu-kiem-tra/", READINESS, original)
+              try:
+                  print("B1 case Readiness", "denied" if denied else "malformed", flush=True)
+                  readiness_option(page, original)
+                  assert not errors, errors
+                  if denied:
+                      deny_write(page, READINESS)
+                  errors.clear()
+                  page.once("dialog", lambda dialog: dialog.accept())
+                  page.get_by_role("button", name="Nộp bài", exact=True).click()
+                  after = page.evaluate("(k)=>localStorage.getItem(k)", READINESS)
+                  result_visible = page.locator("[data-readiness-check-v1] .readiness-result").is_visible()
+                  assert page.locator("[data-floating-ai]").count() == 0, "Tutor after Final Submit"
+                  if denied:
+                      assert after == original, "Denied storage write unexpectedly mutated Readiness key"
+                      assert not errors, errors
+                      assert result_visible, "Readiness must render result despite denied save"
+                      assert page.locator(".readiness-save-warning[role=alert]").is_visible(), "Missing unsaved warning"
+                      assert not errors, errors
+                      print("PASS B1-R2-02: Readiness renders result, warns UNSAVED and preserves prior raw bytes.")
+                  else:
+                      assert after == BAD_VALUE, "Malformed old Readiness JSON must never be overwritten"
+                      assert result_visible, "Result should still display with unsaved warning"
+                      assert page.locator(".readiness-save-warning[role=alert]").is_visible()
+                      assert "không ghi đè" in page.locator(".readiness-save-warning").inner_text().lower()
+                      assert not errors, errors
+                      print("PASS B1-R2-03 Readiness: prior malformed bytes preserved, no false save claim.")
+              finally:
+                  context.close()
+          
+          def check_positive_control(browser, readiness):
+              key = READINESS if readiness else PRACTICE
+              raw = VALID_READINESS if readiness else VALID_PRACTICE
+              route = "/kien-thuc/02-so-va-phep-tinh/tu-kiem-tra/" if readiness else "/kien-thuc/02-so-va-phep-tinh/bai-tap/"
+              context, page, errors = begin(browser, route, key, raw)
+              try:
+                  if readiness:
+                      readiness_option(page, raw)
+                      assert not errors, errors
+                      page.once("dialog", lambda dialog: dialog.accept())
+                      page.get_by_role("button", name="Nộp bài", exact=True).click()
+                      assert page.locator("[data-readiness-check-v1] .readiness-result").is_visible()
+                      assert page.locator(".readiness-save-warning").count() == 0
+                  else:
+                      option = practice_option(page)
+                      assert page.evaluate("(k)=>localStorage.getItem(k)", PRACTICE) == raw
+                      assert not errors, errors
+                      option.click()
+                      assert not page.locator("[data-practice-bank-v2] .practice-feedback").is_hidden()
+                      assert page.locator(".practice-save-warning").count() == 0
+                  after = page.evaluate("(k)=>localStorage.getItem(k)", key)
+                  assert after != raw, "Valid new test answer should be saved normally"
+                  saved = json.loads(after)
+                  if readiness:
+                      attempts = [attempt for record in saved["assessments"].values() for attempt in record["attempts"]]
+                      assert len(attempts) == 1, "Exactly one submitted attempt"
+                      assert page.locator("[data-floating-ai]").count() == 0
+                  else:
+                      records = list(saved["questions"].values())
+                      assert sum(q.get("attempted", 0) for q in records) == 1, "Exactly one practice answer"
+                  assert not errors, errors
+                  print("PASS positive-control: "+("Readiness" if readiness else "Practice")+" normally saves without warning.")
+              finally:
+                  context.close()
+          
+          with sync_playwright() as pw:
+              browser = pw.chromium.launch(executable_path=CHROME, headless=True, args=["--no-sandbox", "--disable-dev-shm-usage"])
+              try:
+                  check_practice(browser, denied=True)
+                  check_readiness(browser, denied=True)
+                  check_practice(browser, denied=False)
+                  check_readiness(browser, denied=False)
+                  check_positive_control(browser, readiness=False)
+                  check_positive_control(browser, readiness=True)
+              finally:
+                  browser.close()
+          
+          print("PASS: four isolated B1 R2 safety tests verify failed-save feedback and non-destructive fallback.")
+          print("No production learner data were read, reset, or altered.")
+          PY
+          python -m py_compile scripts/test-b1-save-failure-r2-browser.py
+          git diff --stat
+          test "$(git diff --name-only)" = "scripts/test-b1-save-failure-r2-browser.py"
+          sha256sum scripts/test-b1-save-failure-r2-browser.py
           python -m pip install mkdocs-material playwright==1.56.0
           node scripts/qa-current-product.cjs build "$RUNNER_TEMP/current-product"
-          npm install --no-save playwright@1.56.1 mathjax@3.2.2
-          npx playwright install --with-deps chromium webkit
+          npm install --no-save mathjax@3.2.2
           python -m http.server 8765 --bind 127.0.0.1 --directory site > "$RUNNER_TEMP/current-site.log" 2>&1 &
           for i in {1..25}; do curl -fsS http://127.0.0.1:8765/ >/dev/null && break; sleep 0.2; done
           curl -fsS http://127.0.0.1:8765/ >/dev/null
-          set +e
-          node - <<'NODE'
-          const fs=require("node:fs"),path=require("node:path"),assert=require("node:assert/strict"),pw=require("playwright");
-          const base="http://127.0.0.1:8765/",slugs=fs.readdirSync("docs/kien-thuc",{withFileTypes:true}).filter(x=>x.isDirectory()&&/^\d\d-/.test(x.name)).map(x=>x.name).sort();
-          assert.equal(slugs.length,25);
-          const papers={1:"tu-kiem-tra",22:"tu-kiem-tra",24:"tu-kiem-tra",25:"tu-kiem-tra",2:"tu-kiem-tra-tu-luan",3:"tu-kiem-tra-tu-luan",21:"tu-kiem-tra-tu-luan",23:"tu-kiem-tra-tu-luan"};
-          const source=fs.readFileSync("docs/assets/javascripts/thpt-topic01-release-tabs-v1.js","utf8"),counts=JSON.parse(source.match(/const expected=(\{[^\n]+\})\[start.dataset.thcsCdGoldenStart\]/)[1]);
-          (async()=>{
-          const failures=[],seen=[];
-          for(const engine of ["chromium","webkit"])for(const width of [390,820,1440]){
-           const browser=await pw[engine].launch({headless:true}),ctx=await browser.newContext({viewport:{width,height:900},serviceWorkers:"block"});
-           await ctx.route("**/*",route=>{const u=new URL(route.request().url());if(u.origin===new URL(base).origin)return route.continue();if(u.origin==="https://cdn.jsdelivr.net"&&u.pathname.startsWith("/npm/mathjax@3/es5/")){const root=path.resolve("node_modules/mathjax/es5"),f=path.resolve(root,u.pathname.split("/es5/")[1]);if(f.startsWith(root+path.sep)&&fs.existsSync(f)&&fs.statSync(f).isFile())return route.fulfill({path:f});}return route.abort();});
-           const page=await ctx.newPage(),errors=[],httpErrors=[];
-           page.on("pageerror",e=>errors.push(e.message));page.on("response",r=>{if(r.url().startsWith(base)&&r.status()>=400)httpErrors.push([r.status(),r.url()])});
-           const run=async(kind,route,fn)=>{
-            errors.length=0;httpErrors.length=0;
-            try{assert((await page.goto(base+route,{waitUntil:"load",timeout:30000}))?.ok(),route);await fn();assert.deepEqual(errors,[],"page errors");console.log("CURRENT_DIAG_PASS",kind,engine,width,route);seen.push({kind,engine,width,route});}
-            catch(e){let detail;try{detail=await page.evaluate(()=>{const start=document.querySelector("[data-thcs-cd-golden-start]"),end=document.querySelector("[data-thcs-cd-golden-end]"),nodes=[];let cur=start?.nextElementSibling;while(cur&&cur!==end){if(/^H[23]$/.test(cur.tagName))nodes.push([cur.tagName,cur.textContent.trim().slice(0,180)]);cur=cur.nextElementSibling}return {start:start?.outerHTML,end:end?.outerHTML,sameParent:start?.parentElement===end?.parentElement,parent:start?.parentElement?.className,reachedEnd:cur===end,headings:nodes,layout:document.querySelectorAll("[data-topic01-module-layout]").length,scripts:[...document.scripts].map(x=>x.src).filter(x=>/topic01-release-tabs|route-module-loader/.test(x))}});}catch(_){};const f={kind,route,engine,width,error:String(e),errors:[...errors],httpErrors:[...httpErrors],detail};failures.push(f);console.log("CURRENT_DIAG_FAIL",JSON.stringify(f));}
-           };
-           const sample=engine==="chromium"&&width===390?slugs:[1,4,10,19,21,25].map(i=>slugs[i-1]);
-           for(const slug of sample){
-            const id=slug.slice(0,2);
-            await run("knowledge","kien-thuc/"+slug+"/",async()=>{
-             const start=page.locator('[data-thcs-cd-golden-start][data-r3-ready="1"]');await start.waitFor({state:"attached",timeout:15000});
-             const root=page.locator("[data-topic01-module-layout]"),modules=root.locator("[data-topic01-module-tab]");
-             assert.equal(await root.count(),1);assert.equal(await modules.count(),counts[id].length);
-             for(const [i,n] of counts[id].entries()){await modules.nth(i).click();const panel=root.locator('[data-topic01-module-panel="'+(i+1)+'"]'),subs=panel.locator("[data-topic01-subtab]");assert.equal(await subs.count(),n);for(const s of await subs.all()){await s.click();assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),"overflow");}}
-             for(const name of ["5-cac-dang-bai-can-nam-vung",id==="22"?"6-bai-tap-chuyen-tiep-len-toan-10":"6-dang-bai-thi-vao-lop-10"]){const a=page.locator('[id="'+name+'"]');assert.equal(await a.count(),1);assert.equal(await a.evaluate(e=>e.tagName),"SPAN");}
-             assert.equal(await page.locator(".math-topic-exam-link,.math-topic-exam-pending,.math-knowledge-exam-actions").count(),0);
-            });
-           }
-           for(const [n,skill] of [[4,"tham-so-da-thuc"],[10,"tham-so-duong-thang-qua-diem"],[11,"tim-x-sau-rut-gon-can"],[12,"viete-tim-tham-so"],[21,"du-doan-tu-mau"],[24,"tom-tat-de-nhieu-rang-buoc"]]){
-            if(width===820&&![10,12].includes(n))continue;
-            const slug=slugs[n-1],m=JSON.parse(fs.readFileSync("docs/assets/data/practice/"+slug+"-"+({4:"v6",21:"v2"}[n]||"v1")+".manifest.json","utf8")),items=m.sources.flatMap(s=>JSON.parse(fs.readFileSync("docs/assets/data/practice/"+s,"utf8")).questions).filter(q=>(Array.isArray(q.tags.skill)?q.tags.skill:[q.tags.skill]).includes(skill));
-            await run("practice","kien-thuc/"+slug+"/bai-tap/?mode=remediation&focus="+skill,async()=>{
-             assert(items.length&&items.every(q=>!q.response_type));const root=page.locator("[data-practice-bank-v2]");await root.locator(".practice-option").first().waitFor({state:"visible",timeout:15000});
-             const ids=(await root.getAttribute("data-session-question-ids")).split(",");assert.equal(new Set(ids).size,ids.length);assert.equal(ids.length,Math.min(6,items.length));assert(ids.every(id=>items.some(q=>q.id===id)));
-             const q=items.find(x=>x.id===ids[0]),read=()=>page.evaluate(id=>JSON.parse(localStorage.getItem("toan-thcs-practice-v1")||"{}").questions?.[id]||{},q.id),before=await read();
-             await root.locator('.practice-option[data-original-index="'+q.answer+'"]').click();await root.locator(".practice-feedback.is-correct").waitFor();const after=await read();assert.equal(after.attempted,(before.attempted||0)+1);assert.equal(after.correct,(before.correct||0)+1);
-            });
-           }
-           for(const [n,part] of Object.entries(papers)){if(width===820&&![1,25].includes(Number(n)))continue;await run("paper","kien-thuc/"+slugs[Number(n)-1]+"/"+part+"/",async()=>{
-            const shell=page.locator("[data-slm-paper-final]");assert.equal(await shell.count(),1);assert.equal(await shell.locator("template[data-slm-paper-final-content]").count(),1);assert.equal(await shell.locator("[data-slm-paper-final-result]").innerText(),"");assert.equal(await page.locator("[data-floating-ai]").count(),0);
-            const before=await page.evaluate(()=>JSON.stringify(localStorage));await shell.locator("[data-slm-paper-final-submit]").click();assert.equal(await shell.getAttribute("data-paper-final-submitted"),"1");assert((await shell.locator("[data-slm-paper-final-result]").innerText()).trim());assert.equal(await page.evaluate(()=>JSON.stringify(localStorage)),before);assert.equal(await page.locator("[data-floating-ai]").count(),0);
-           });}
-           await ctx.close();await browser.close();
-          }
-          console.log("CURRENT_DIAG_REPORT",JSON.stringify({pass:seen.length,fail:failures.map(({kind,route,engine,width,error})=>({kind,route,engine,width,error}))}));assert.deepEqual(failures,[]);
-          })().catch(e=>{console.error(e);process.exitCode=1});
-          NODE
-          diag_status=$?
-          node scripts/test-sgk-ui-components.cjs chromium
-          shared_status=$?
-          echo "CURRENT_DIAG_EXIT=$diag_status SHARED_EXIT=$shared_status"
-          test "$diag_status" = 0 && test "$shared_status" = 0
+          python -u scripts/test-b1-save-failure-r2-browser.py
