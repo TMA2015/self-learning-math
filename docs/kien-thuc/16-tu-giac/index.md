@@ -15,6 +15,10 @@ Tứ giác ABCD gồm các cạnh AB, BC, CD, DA, không có hai cạnh cùng n�
 
 Kẻ AC, tứ giác được chia thành hai tam giác, tổng góc bằng \(180^\circ+180^\circ\). Ví dụ ba góc bằng \(80^\circ,95^\circ,105^\circ\), góc còn lại bằng \(80^\circ\).
 
+Khi cho góc ngoài kề bù, đổi về góc trong trước khi cộng: góc ngoài \(125^\circ\) tương ứng góc trong \(55^\circ\). Tứ giác lồi không thể có bốn góc đều nhọn hoặc đều tù, vì tổng sẽ nhỏ hơn hoặc lớn hơn \(360^\circ\).
+
+**Ví dụ hình diều.** Tứ giác lồi ABCD có AB=AD và CB=CD. Hai tam giác ABC, ADC bằng nhau theo c.c.c nên góc B bằng góc D. Cả A và C đều cách đều B, D nên AC là đường trung trực của BD. Nếu góc A bằng \(90^\circ\), góc C bằng \(130^\circ\), thì mỗi góc B, D bằng \(70^\circ\).
+
 <div data-thcs-cd-application="GEO16MICRO_001">Vận dụng chưa tải.</div>
 
 ### 1.2. Hình thang
@@ -40,6 +44,10 @@ Nếu AB song song CD, AB và CD là hai đáy, AD và BC là hai cạnh bên. H
 Ngược lại, hình thang có hai đường chéo bằng nhau là hình thang cân. Ví dụ với hình thang ABCD có AB song song CD, nếu AC=BD thì hình thang cân. Nếu góc A bằng \(70^\circ\) thì góc B cũng bằng \(70^\circ\), hai góc C,D đều bằng \(110^\circ\).
 
 Chỉ biết hai cạnh bên bằng nhau chưa đủ để kết luận hình thang cân theo quy ước bao hàm: một hình bình hành xiên có hai cạnh bên bằng nhau nhưng hai góc kề một đáy không bằng nhau.
+
+Nếu hai đáy **khác độ dài**, hai cạnh bên bằng nhau lại đủ: giả sử AB song song CD, AB<CD và AD=BC. Qua B kẻ đường song song AD, cắt CD tại E. Tứ giác ABED là hình bình hành, nên BE=AD=BC và DE=AB<CD. E nằm giữa D và C. Tam giác BEC cân tại B, suy ra góc BEC bằng góc BCE. Do BE song song AD, góc BEC bằng góc ADC. Hai góc kề đáy CD bằng nhau, vậy ABCD là hình thang cân.
+
+Trong hình thang cân, có thể chứng minh AC=BD bằng hai tam giác ADC và BCD: AD=BC, CD chung, góc ADC bằng góc BCD. Đây là trường hợp c.g.c.
 
 <div data-thcs-cd-application="GEO16MICRO_003">Vận dụng chưa tải.</div>
 
@@ -79,6 +87,10 @@ Ví dụ ABCD là hình bình hành, O là giao AC,BD. Nếu AC=12 cm, AO=OC=6 c
 
 Ví dụ O là trung điểm cả AC và BD, suy ra ABCD là hình bình hành. Từ đó mới kết luận AB song song CD và AD song song BC. Nếu chỉ biết AB song song CD và AD=BC, hai dữ kiện thuộc hai cặp cạnh khác nhau, chưa đủ.
 
+**Dựng và nhận dạng.** Biết ba điểm A, B, D không thẳng hàng là ba đỉnh liên tiếp D–A–B, kẻ qua B đường song song AD, qua D đường song song AB; giao điểm là C. Nếu chỉ cho ba điểm không thẳng hàng mà chưa quy định thứ tự, có ba cách chọn đỉnh chung của hai cạnh kề, tương ứng ba hình bình hành.
+
+Để chứng minh hai đường chéo cắt nhau tại trung điểm, có thể dùng hai tam giác AOB và COD: AB=CD, các góc tương ứng bằng nhau do AB song song CD, nên AO=OC và BO=OD. Khi giải bài có thêm điểm trên đường chéo, hãy tận dụng những đoạn bằng nhau này trước khi dựng thêm đường phụ.
+
 <div data-thcs-cd-application="GEO16MICRO_005">Vận dụng chưa tải.</div>
 
 ## 3. Hình chữ nhật { #3-hinh-chu-nhat }
@@ -94,6 +106,8 @@ Ví dụ O là trung điểm cả AC và BD, suy ra ABCD là hình bình hành. 
 
 Hai đường chéo bằng nhau và cắt nhau tại trung điểm mỗi đường. Nhận biết bằng tứ giác có ba góc vuông, hoặc hình bình hành có một góc vuông, hoặc hình bình hành có hai đường chéo bằng nhau. Ví dụ hình bình hành ABCD có AC=BD thì là hình chữ nhật; nếu AC=14 cm, mỗi nửa đường chéo bằng 7 cm. Không suy vuông góc hai đường chéo chỉ từ định nghĩa chữ nhật.
 
+**Dựng hình và kiểm tra.** Hai đoạn thẳng bằng nhau, cắt nhau tại trung điểm của mỗi đoạn và không cùng đường thẳng, là hai đường chéo của một hình chữ nhật. Khi dựng bằng êke, có thể dựng hai cạnh kề vuông góc rồi dựng hai đường song song với chúng; khi kiểm tra bằng thước, cần kiểm cả trung điểm hai đường chéo, không chỉ độ dài.
+
 <div data-thcs-cd-application="GEO16MICRO_008">Vận dụng chưa tải.</div>
 
 ### 3.2. Trung tuyến ứng với cạnh huyền
@@ -106,6 +120,8 @@ Hai đường chéo bằng nhau và cắt nhau tại trung điểm mỗi đườ
 Chứng minh: lấy D đối xứng A qua M. Hai đường chéo AD,BC của tứ giác ABDC cắt nhau tại trung điểm, nên ABDC là hình bình hành. Góc BAC vuông nên là hình chữ nhật, suy ra AD=BC và AM=BC/2. Chiều đảo: AD=2AM=BC nên hình bình hành ABDC có đường chéo bằng nhau, là hình chữ nhật, suy ra góc BAC vuông.
 
 Ví dụ cạnh huyền 10 cm, trung tuyến từ đỉnh vuông dài 5 cm. Nếu BM=CM=AM=5 cm thì tam giác vuông tại A.
+
+**Điểm chuyển động.** Tam giác ABC vuông tại A. M thuộc đoạn BC; N, P lần lượt là hình chiếu của M lên AB, AC. Khi M nằm trong BC, ANMP là hình chữ nhật nên NP=AM. Tại B hoặc C, hệ thức vẫn đúng bằng cách xét trực tiếp hai hình chiếu. Gọi H là chân đường cao từ A xuống BC; đoạn AM lớn nhất khi M là đầu mút BC xa H hơn (tính chất đường xiên). Do đó giá trị lớn nhất của NP là số lớn hơn trong AB và AC. Nếu chỉ xét M nằm trong BC và không lấy hai đầu mút, giá trị ấy không đạt được.
 
 ## 4. Hình thoi và hình vuông
 
@@ -122,6 +138,8 @@ Ví dụ cạnh huyền 10 cm, trung tuyến từ đỉnh vuông dài 5 cm. Nế
 Hai đường chéo vuông góc, cắt nhau tại trung điểm mỗi đường và là đường phân giác các góc tương ứng. Dấu hiệu: tứ giác có bốn cạnh bằng nhau, hoặc hình bình hành có hai cạnh kề bằng nhau, hai đường chéo vuông góc, hay một đường chéo là phân giác một góc.
 
 Ví dụ hình thoi ABCD có AC=12 cm, BD=8 cm và O là giao hai đường chéo. Tam giác AOB vuông tại O, AO=6 cm, BO=4 cm, suy ra \(AB=\sqrt{52}=2\sqrt{13}\) cm theo Pythagore. Hai đường chéo hình thoi không nhất thiết bằng nhau.
+
+**Dựng bằng compa.** Hai đường tròn cùng bán kính, có hai tâm A, C phân biệt, cắt nhau tại B và D. Khi đó AB=AD=CB=CD, nên tứ giác ABCD là hình thoi. Cả A và C cách đều B, D, vì thế AC vuông góc BD và đi qua trung điểm BD.
 
 <div data-thcs-cd-application="GEO16MICRO_012">Vận dụng chưa tải.</div>
 
@@ -166,6 +184,8 @@ Mọi hình vuông đều là hình chữ nhật và hình thoi. Mọi hình ch�
 Ví dụ tứ giác ABCD có hai đường chéo cùng trung điểm và AC=BD. Đầu tiên suy ra hình bình hành từ cùng trung điểm; sau đó dùng hai đường chéo bằng nhau để kết luận hình chữ nhật. Nếu có thêm AC vuông góc BD, hình chữ nhật này là hình vuông. Không dùng tính chất của hình vuông trước khi chứng minh đủ.
 
 Khi cần chứng minh trung điểm, song song hay góc bằng nhau, có thể dùng các tam giác bằng nhau đã học ở CĐ14; khi đề cho tỉ lệ và song song, xem CĐ17. Hình chỉ để minh họa.
+
+**Kết nối sau khi học đường trung bình tam giác.** E, F, G, H lần lượt là trung điểm các cạnh AB, BC, CD, DA của tứ giác lồi ABCD. Áp dụng đường trung bình trong các tam giác ABC, CDA, BCD, DAB: EF và HG cùng song song AC, dài bằng AC/2; FG và EH cùng song song BD, dài bằng BD/2. Do đó EFGH là hình bình hành. Nếu ABCD là hình chữ nhật thì AC=BD, suy ra EFGH là hình thoi. Nếu ABCD là hình thoi thì AC vuông góc BD, suy ra EFGH là hình chữ nhật. Nếu ABCD là hình vuông, EFGH là hình vuông.
 
 **Ôn lại:**
 
