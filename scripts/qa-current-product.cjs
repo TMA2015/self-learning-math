@@ -146,6 +146,7 @@ function topicSource(base,rows){
 }
 function topicArtifact(){
  const read=p=>fs.readFileSync(path.join(root,p));
+ const dedicatedPilot=new Set(["05","14"]);
  const paper=new Set(["01:tu-kiem-tra","22:tu-kiem-tra","24:tu-kiem-tra","25:tu-kiem-tra","02:tu-kiem-tra-tu-luan","03:tu-kiem-tra-tu-luan","21:tu-kiem-tra-tu-luan","23:tu-kiem-tra-tu-luan"]);
  for(const slug of TOPICS){
   const id=slug.slice(0,2),prefix="site/kien-thuc/"+slug+"/";
@@ -156,6 +157,14 @@ function topicArtifact(){
    assert(html.includes('data-thcs-cd-golden-page="'+id+':'+part+'"'),slug+" "+part+" missing Golden navigation");
    if(part==="bai-tap"&&id!=="01")assert(html.includes(topicManifest(slug)),slug+" wrong practice bank");
   }
+  if(dedicatedPilot.has(id)){
+   const practice=read(prefix+"bai-tap/index.html").toString("utf8"),written=read(prefix+"tu-luan/index.html").toString("utf8");
+   assert(written.includes('data-thcs-cd-golden-page="'+id+':tu-luan"')&&written.includes('id="slm-r3-lower-topic-projection"'),slug+" missing dedicated Written");
+   assert(practice.includes('id="slm-r3-lower-topic-written-alias"')&&!practice.includes('data-slm-lower-topic-written="1"')&&!practice.includes('id="slm-r3-lower-topic-projection"'),slug+" Written remains in Practice");
+   const payload=JSON.parse(written.match(/<script type="application\/json" id="slm-r3-lower-topic-projection">([\s\S]*?)<\/script>/)[1]);
+   assert(payload.dedicated===true&&payload.topic===id&&payload.items.length&&payload.items.every(q=>q.role==="written"&&!q.model&&q.primaryTopic===id),slug+" Written role boundary");
+   assert.equal(new Set(payload.items.map(q=>q.id)).size,payload.items.length,slug+" duplicate Written identity");
+  }
   for(const part of ["tu-kiem-tra","tu-kiem-tra-tu-luan"])if(paper.has(id+":"+part)){
    const html=read(prefix+part+"/index.html").toString("utf8");
    assert(html.includes('data-slm-paper-final="1"')&&html.includes("<template data-slm-paper-final-content>")&&html.includes("data-slm-paper-final-submit"),slug+" "+part+" paper boundary");
@@ -164,7 +173,7 @@ function topicArtifact(){
    for(const name of [mf,...manifest.sources])assert(read(bankRoot+name).equals(read("site/assets/data/practice/"+name)),name+" artifact source mismatch");
   }
  }
- console.log("PASS Golden THCS topic publication: 75 routes, 8 paper boundaries, 24 exact active public banks");
+ console.log("PASS Golden THCS topic publication: 75 original routes + 2 dedicated Written pilot routes, 8 paper boundaries, 24 exact active public banks");
 }
 function source(base,head){
  const p=plan(base,head);checkWorkflowInventory();

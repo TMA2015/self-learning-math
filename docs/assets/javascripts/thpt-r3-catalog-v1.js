@@ -341,21 +341,30 @@
   });
  }
  function closeWrittenReturn(id){
+  // A direct link or reload closes locally and consumes only its item address.
+  const clearAddress=()=>{
+   const u=new URL(location.href),match=u.searchParams.get("pilotItem")===id||u.hash.slice(1).toUpperCase()===id;
+   if(!writtenRoute(u)||!match)return;
+   if(u.searchParams.get("pilotItem")===id)u.searchParams.delete("pilotItem");
+   if(u.hash.slice(1).toUpperCase()===id)u.hash="";
+   u.searchParams.delete("slmReturn");history.replaceState(history.state,"",u.href);
+  };
   try{
    const current=new URL(location.href),token=current.searchParams.get("slmReturn");
-   if(!token||!writtenRoute(current)||!document.referrer||history.length<2||performance.getEntriesByType("navigation")[0]?.type!=="navigate")return;
+   if(!token||!writtenRoute(current)||!document.referrer||history.length<2||performance.getEntriesByType("navigation")[0]?.type!=="navigate"){clearAddress();return;}
    const state=JSON.parse(sessionStorage.getItem(writtenReturnKey)||"null");
-   if(!state||state.token!==token||state.item!==id||state.to!==current.pathname||current.searchParams.get("pilotItem")!==id)return;
+   if(!state||state.token!==token||state.item!==id||state.to!==current.pathname||current.searchParams.get("pilotItem")!==id){clearAddress();return;}
    const origin=new URL(state.from),referrer=new URL(document.referrer);
-   if(!writtenRoute(origin)||origin.origin!==referrer.origin||origin.pathname!==referrer.pathname||origin.search!==referrer.search||origin.pathname===current.pathname)return;
+   if(!writtenRoute(origin)||origin.origin!==referrer.origin||origin.pathname!==referrer.pathname||origin.search!==referrer.search||origin.pathname===current.pathname){clearAddress();return;}
    sessionStorage.removeItem(writtenReturnKey);
    history.back();
-  }catch{} // Direct links, reload and invalid context close at the destination.
+  }catch{try{clearAddress()}catch{}} // Direct links, reload and invalid context close at the destination.
  }
  function restoreWrittenOrigin(grid){
   const restore=e=>{
    const state=history.state?.slmWrittenOrigin;
    if(!state||state.from!==location.href||(!e?.persisted&&performance.getEntriesByType("navigation")[0]?.type!=="back_forward"))return;
+   try{const pending=JSON.parse(sessionStorage.getItem(writtenReturnKey)||"null");if(pending?.token===state.token)sessionStorage.removeItem(writtenReturnKey);}catch{}
    const target=[...grid.querySelectorAll("[data-slm-library-item]")].find(a=>a.dataset.slmLibraryItem===state.item);
    requestAnimationFrame(()=>{target?.focus({preventScroll:true});if(Number.isFinite(state.scroll))scrollTo(0,state.scroll);});
   };

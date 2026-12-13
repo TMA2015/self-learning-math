@@ -650,8 +650,9 @@ async function submit(page,card,item){
      await go(topicPath);
      const grid=p.locator("[data-slm-written-uniform]");await grid.waitFor();
      assert.deepEqual(await grid.locator("[data-slm-library-item]").evaluateAll(ns=>ns.map(n=>n.dataset.slmLibraryItem).sort()),ordinary.map(q=>q.id).sort());
-     const origin=p.url(),own=ordinary.find(q=>q.origin==="legacy"),cross=ordinary.find(q=>q.origin==="sgk");
-     assert(own&&cross,"Pilot needs own and cross-source examples");
+     const origin=p.url(),own=ordinary.find(q=>q.origin==="legacy"&&q.legacyPlacements?.length),chapterGroup=lowerData.groups.find(h=>h.kind.startsWith("SGK")&&h.items.some(q=>q.id===own?.id)&&h.items.some(q=>q.origin==="sgk"&&q.primaryTopic===g.number));
+     const cross=chapterGroup?.items.find(q=>q.origin==="sgk"&&q.primaryTopic===g.number);
+     assert(own&&cross&&chapterGroup,"Pilot needs actual reciprocal placement examples");
      const modal=p.locator("dialog[data-slm-lower-item-modal][open]");
      await grid.locator('[data-slm-library-item="'+own.id+'"]').click();await modal.waitFor();
      assert.equal(p.url(),origin);
@@ -663,9 +664,21 @@ async function submit(page,card,item){
      await modal.locator('[data-thpt-canonical-item="'+cross.id+'"]').waitFor();
      await modal.locator("button[data-thpt-modal-close],button[aria-label='Đóng'],button:has-text('Đóng')").first().click();
      await p.waitForURL(u=>u.href===origin);await grid.waitFor();
+     const sgkUrl=new URL(cross.href,base+"luyen-tap/tu-luan/");sgkUrl.search="";sgkUrl.hash="";
+     await go(sgkUrl.pathname.slice(1));await grid.waitFor();
+     const sgkOrigin=p.url(),reverse=grid.locator('[data-slm-library-item="'+own.id+'"]');
+     await reverse.click();await modal.waitFor();assert.equal(new URL(p.url()).searchParams.get("pilotItem"),own.id);
+     await modal.locator('[data-thpt-canonical-item="'+own.id+'"]').waitFor();
+     await modal.locator("[data-thpt-modal-close]").click();await p.waitForURL(u=>u.href===sgkOrigin);await grid.waitFor();
+     await reverse.click();await modal.waitFor();await p.goBack({waitUntil:"domcontentloaded"});await grid.waitFor();assert.equal(p.url(),sgkOrigin);assert.equal(await modal.count(),0);
+     await reverse.click();await modal.waitFor();await p.reload({waitUntil:"domcontentloaded"});await modal.waitFor();
+     await modal.locator("[data-thpt-modal-close]").click();await modal.waitFor({state:"hidden"});assert.equal(new URL(p.url()).pathname,new URL(origin).pathname,"Reload must close locally");
+     assert(!new URL(p.url()).searchParams.has("slmReturn"),"Consumed navigation context must be cleared");
      await go("kien-thuc/"+files[0]+"/bai-tap/#"+own.id.toLowerCase());
      await modal.waitFor();assert.equal(new URL(p.url()).pathname,new URL(origin).pathname);
      await modal.locator('[data-thpt-canonical-item="'+own.id+'"]').waitFor();
+     await modal.locator("[data-thpt-modal-close]").click();await modal.waitFor({state:"hidden"});assert.equal(p.url(),origin,"Direct legacy link closes locally");
+     assert.equal(await p.evaluate(()=>localStorage.getItem("toan-thcs-practice-v1")),lowerBefore,"Written navigation must not write evidence");
      continue;
     }
 
