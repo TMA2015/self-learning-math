@@ -1,0 +1,95 @@
+{
+  "version": 2,
+  "schema": "practice-question-chunk-v1",
+  "bank_id": "MOD24-COV1217-V1",
+  "topic": {
+    "id": "24-bai-toan-thuc-te",
+    "title": "Bài toán thực tế và mô hình hóa"
+  },
+  "questions": [
+    {
+      "id": "MOD24-COV1217-001",
+      "question": "Một dịch vụ giả định thu phí cố định 12 000 đồng mỗi tháng. 20 đơn vị đầu giá 5 000 đồng/đơn vị, phần vượt 20 giá 7 000 đồng/đơn vị. Khách có ngân sách 182 000 đồng, số đơn vị nguyên không âm. Mô hình nào đúng và số đơn vị tối đa là bao nhiêu?",
+      "options": [
+        "Với n>20: 12 000+20×5 000+7 000(n−20)≤182 000; tối đa 30",
+        "Với n>20: 12 000+7 000n≤182 000; tối đa 24",
+        "Với n>20: 5 000n≤182 000; tối đa 36",
+        "Với n>20: 12 000+20×7 000+5 000(n−20)≤182 000; tối đa 26"
+      ],
+      "answer": 0,
+      "tags": {
+        "topic": "24-bai-toan-thuc-te",
+        "skill": [
+          "tom-tat-de-nhieu-rang-buoc"
+        ],
+        "type": "tom-tat-de-nhieu-rang-buoc",
+        "layer": "KNTT-Core-Support"
+      },
+      "difficulty": "intermediate",
+      "explanation": "Phí cho 20 đơn vị là 112 000 đồng kể cả phí cố định, vẫn trong ngân sách. Với n>20, phần vượt chỉ còn 70 000 đồng, nên n−20≤10, tối đa 30. Kiểm n=30 hết 182 000 đồng; n=31 hết 189 000 đồng. Đây là biểu giá giả định.",
+      "authoring_review": {
+        "status": "AUTHOR_SELF_VERIFIED",
+        "method": "AUTHOR_SELF_QA",
+        "issue": 1217,
+        "source_ref": "docs/kien-thuc/24-bai-toan-thuc-te/index.md#6-dang-bai-thi-vao-lop-10"
+      },
+      "auto_readiness_credit": false
+    },
+    {
+      "id": "MOD24-COV1217-002",
+      "question": "Một hội trường có 18 hàng, mỗi hàng 24 ghế. Ban tổ chức dành 36 ghế cho khách mời. Các nhóm học sinh, mỗi nhóm 8 em, phải ngồi đủ chỗ. Có thể nhận nhiều nhất bao nhiêu nhóm học sinh?",
+      "options": [
+        "49 nhóm",
+        "50 nhóm",
+        "54 nhóm",
+        "45 nhóm"
+      ],
+      "answer": 0,
+      "tags": {
+        "topic": "24-bai-toan-thuc-te",
+        "skill": [
+          "tom-tat-de-nhieu-rang-buoc"
+        ],
+        "type": "tom-tat-de-nhieu-rang-buoc",
+        "layer": "KNTT-Core-Support"
+      },
+      "difficulty": "intermediate",
+      "explanation": "Tổng ghế là 18×24=432. Sau khi dành 36 ghế, còn 396 ghế. Chia 396 cho 8 được 49 dư 4; 50 nhóm cần 400 ghế nên không đủ.",
+      "authoring_review": {
+        "status": "AUTHOR_SELF_VERIFIED",
+        "method": "AUTHOR_SELF_QA",
+        "issue": 1217,
+        "source_ref": "docs/kien-thuc/24-bai-toan-thuc-te/index.md#6-dang-bai-thi-vao-lop-10"
+      },
+      "auto_readiness_credit": false
+    },
+    {
+      "id": "MOD24-COV1217-003",
+      "question": "Một người gửi 80 triệu đồng; cuối năm thứ nhất nhập lãi rồi gửi thêm 20 triệu. Cuối năm thứ hai có 109,2 triệu đồng. Giả sử lãi suất dương, không đổi và không có phí. Lãi suất mỗi năm là bao nhiêu?",
+      "options": [
+        "5%",
+        "10%",
+        "4,6%",
+        "9,2%"
+      ],
+      "answer": 0,
+      "tags": {
+        "topic": "24-bai-toan-thuc-te",
+        "skill": [
+          "lai-kep-gui-them"
+        ],
+        "type": "lai-kep-gui-them",
+        "layer": "KNTT-Core-Support"
+      },
+      "difficulty": "intermediate",
+      "explanation": "Đặt \\(t=1+r>1\\), r là lãi suất dạng thập phân. Ta có \\((80t+20)t=109{,}2\\). Giải được \\(t=1{,}05\\) hoặc \\(t=-1{,}3\\); loại nghiệm âm. Vậy \\(r=5\\%\\). Kiểm: \\(80\\times1{,}05=84\\), thêm 20 được 104, cuối năm thứ hai \\(104\\times1{,}05=109{,}2\\).",
+      "authoring_review": {
+        "status": "AUTHOR_SELF_VERIFIED",
+        "method": "AUTHOR_SELF_QA",
+        "issue": 1217,
+        "source_ref": "docs/kien-thuc/24-bai-toan-thuc-te/index.md#6-dang-bai-thi-vao-lop-10"
+      },
+      "auto_readiness_credit": false
+    }
+  ]
+}

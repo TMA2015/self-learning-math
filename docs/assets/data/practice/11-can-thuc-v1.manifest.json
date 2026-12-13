@@ -7,7 +7,7 @@
     "title": "Căn thức và biến đổi căn thức"
   },
   "session_size": 10,
-  "question_count": 132,
+  "question_count": 136,
   "skill_labels": {
     "can-bac-hai-so-hoc": "Căn bậc hai số học",
     "dkxd-can": "Điều kiện xác định của căn thức",
@@ -22,7 +22,11 @@
     "truc-can-lien-hop": "Trục căn thức bằng liên hợp",
     "tim-x-can": "Tìm x trong phương trình chứa căn",
     "so-sanh-can": "So sánh biểu thức căn",
-    "can-bac-ba": "Căn bậc ba"
+    "can-bac-ba": "Căn bậc ba",
+    "tim-x-sau-rut-gon-can": "Tìm x sau khi rút gọn căn thức",
+    "can-gia-tri-nguyen": "Căn thức và giá trị nguyên",
+    "can-tham-so-dieu-kien": "Tham số và điều kiện của căn thức",
+    "can-mo-hinh-ti-so": "Căn thức trong công thức và tỉ số"
   },
   "skill_groups": [
     {
@@ -60,7 +64,11 @@
       "label": "D. Vận dụng căn thức",
       "skills": [
         "tim-x-can",
-        "so-sanh-can"
+        "so-sanh-can",
+        "tim-x-sau-rut-gon-can",
+        "can-gia-tri-nguyen",
+        "can-tham-so-dieu-kien",
+        "can-mo-hinh-ti-so"
       ]
     }
   ],
@@ -69,7 +77,8 @@
     "11-can-thuc-v1-02.json",
     "11-can-thuc-v1-03.json",
     "11-can-thuc-v1-04.json",
-    "11-can-thuc-v1-05.json"
+    "11-can-thuc-v1-05.json",
+    "11-can-thuc-coverage-1217-v1.json"
   ],
   "practice_levels": {
     "core": [
@@ -206,9 +215,15 @@
       "RAD11V1_117",
       "RAD11V1_118",
       "RAD11V1_119",
-      "RAD11V1_120"
+      "RAD11V1_120",
+      "RAD11-COV1217-004"
     ],
-    "combine": [],
-    "advanced": []
+    "combine": [
+      "RAD11-COV1217-001",
+      "RAD11-COV1217-003"
+    ],
+    "advanced": [
+      "RAD11-COV1217-002"
+    ]
   }
 }

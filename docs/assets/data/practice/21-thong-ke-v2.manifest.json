@@ -7,7 +7,7 @@
     "title": "Thống kê và thu thập dữ liệu"
   },
   "session_size": 10,
-  "question_count": 134,
+  "question_count": 136,
   "skill_labels": {
     "du-lieu-phan-loai": "Dữ liệu và phân loại dữ liệu",
     "thu-thap-du-lieu": "Thu thập dữ liệu",
@@ -23,7 +23,9 @@
     "don-vi-thang-do": "Đơn vị và thang đo",
     "doc-bieu-do-cot-kep": "Đọc và so sánh biểu đồ cột kép",
     "bieu-do-quat-tron": "Biểu đồ hình quạt tròn",
-    "du-lieu-ghep-nhom": "Dữ liệu và tần số ghép nhóm"
+    "du-lieu-ghep-nhom": "Dữ liệu và tần số ghép nhóm",
+    "du-doan-tu-mau": "Ước lượng từ mẫu đại diện",
+    "doi-nhom-tan-so": "Gộp nhóm và tính lại tần số tương đối"
   },
   "skill_groups": [
     {
@@ -42,7 +44,8 @@
       "skills": [
         "bang-tan-so",
         "tan-suat",
-        "du-lieu-ghep-nhom"
+        "du-lieu-ghep-nhom",
+        "doi-nhom-tan-so"
       ]
     },
     {
@@ -62,7 +65,8 @@
       "label": "D. Phân tích và kết luận",
       "skills": [
         "nhan-xet-du-lieu",
-        "don-vi-thang-do"
+        "don-vi-thang-do",
+        "du-doan-tu-mau"
       ]
     }
   ],
@@ -72,7 +76,8 @@
     "21-thong-ke-v1-03.json",
     "21-thong-ke-v1-04.json",
     "21-thong-ke-v1-05.json",
-    "21-thong-ke-rich-w1-wave4-v1.json"
+    "21-thong-ke-rich-w1-wave4-v1.json",
+    "21-thong-ke-coverage-1217-v1.json"
   ],
   "pilot": {
     "status": "SOURCE_W1_R2A_WAVE4_PENDING_OWNER_QA",
@@ -216,14 +221,16 @@
       "STA21V1_118",
       "STA21NEW_005",
       "STA21NEW_007",
-      "STA21NEW_008"
+      "STA21NEW_008",
+      "STA21-COV1217-001"
     ],
     "combine": [
       "STA21V1_127",
       "STA21NEW_009",
       "STA21NEW_010",
       "STA21NEW_011",
-      "STA21NEW_012"
+      "STA21NEW_012",
+      "STA21-COV1217-002"
     ],
     "advanced": []
   }

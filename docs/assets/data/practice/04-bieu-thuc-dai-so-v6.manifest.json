@@ -7,7 +7,7 @@
     "title": "Biểu thức đại số"
   },
   "session_size": 10,
-  "question_count": 142,
+  "question_count": 144,
   "skill_labels": {
     "nhan-biet-don-thuc": "Nhận biết đơn thức",
     "nhan-biet-da-thuc": "Nhận biết đa thức",
@@ -24,7 +24,8 @@
     "lap-bieu-thuc": "Lập biểu thức",
     "bai-toan-thuc-te": "Bài toán thực tế",
     "chia-da-thuc-cho-don-thuc": "Chia đa thức cho đơn thức",
-    "chia-da-thuc-mot-bien": "Chia đa thức một biến"
+    "chia-da-thuc-mot-bien": "Chia đa thức một biến",
+    "tham-so-da-thuc": "Xác định tham số của đa thức"
   },
   "skill_groups": [
     {
@@ -70,7 +71,8 @@
       "skills": [
         "bien-doi-nhieu-buoc",
         "lap-bieu-thuc",
-        "bai-toan-thuc-te"
+        "bai-toan-thuc-te",
+        "tham-so-da-thuc"
       ]
     }
   ],
@@ -84,7 +86,8 @@
     "04-bieu-thuc-dai-so-rich-w1-v1.json",
     "04-bieu-thuc-dai-so-rich-w1-wave3-v1.json",
     "04-bieu-thuc-dai-so-rich-w2a-wave1-v1.json",
-    "04-bieu-thuc-dai-so-rich-w2b-wave1-v1.json"
+    "04-bieu-thuc-dai-so-rich-w2b-wave1-v1.json",
+    "04-bieu-thuc-dai-so-coverage-1217-v1.json"
   ],
   "pilot": {
     "status": "W2B_SOURCE_PASS_FOUR_FIELD_MODE_PENDING_OWNER_QA",
@@ -245,7 +248,9 @@
       "ALG04V2_112",
       "ALG04V2_117",
       "ALG04V2_119",
-      "ALG04-RICH-W2B-01-V1"
+      "ALG04-RICH-W2B-01-V1",
+      "ALG04-COV1217-001",
+      "ALG04-COV1217-002"
     ],
     "advanced": []
   }

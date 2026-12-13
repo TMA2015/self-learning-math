@@ -7,7 +7,7 @@
     "title": "Phương trình bậc hai & Viète"
   },
   "session_size": 10,
-  "question_count": 123,
+  "question_count": 125,
   "skill_labels": {
     "nhan-dang-pt-bac-hai": "Nhận dạng phương trình bậc hai",
     "he-so-abc": "Xác định hệ số a, b, c",
@@ -22,7 +22,9 @@
     "bieu-thuc-doi-xung": "Biểu thức đối xứng theo nghiệm",
     "lap-pt-tu-nghiem": "Lập phương trình từ nghiệm",
     "dau-nghiem": "Xét dấu hai nghiệm",
-    "lien-he-do-thi": "Liên hệ nghiệm với đồ thị"
+    "lien-he-do-thi": "Liên hệ nghiệm với đồ thị",
+    "viete-tim-tham-so": "Viète và tìm tham số",
+    "bien-doi-nghiem-moi": "Biến đổi nghiệm và lập phương trình mới"
   },
   "skill_groups": [
     {
@@ -52,7 +54,9 @@
       "skills": [
         "tong-tich-nghiem",
         "bieu-thuc-doi-xung",
-        "lap-pt-tu-nghiem"
+        "lap-pt-tu-nghiem",
+        "viete-tim-tham-so",
+        "bien-doi-nghiem-moi"
       ]
     },
     {
@@ -69,7 +73,8 @@
     "12-phuong-trinh-bac-hai-viete-v1-02.json",
     "12-phuong-trinh-bac-hai-viete-v1-03.json",
     "12-phuong-trinh-bac-hai-viete-v1-04.json",
-    "12-phuong-trinh-bac-hai-viete-v1-05.json"
+    "12-phuong-trinh-bac-hai-viete-v1-05.json",
+    "12-phuong-trinh-bac-hai-viete-coverage-1217-v1.json"
   ],
   "practice_levels": {
     "core": [
@@ -199,8 +204,11 @@
     ],
     "combine": [
       "QUA12V1_122",
-      "QUA12V1_123"
+      "QUA12V1_123",
+      "QUA12-COV1217-002"
     ],
-    "advanced": []
+    "advanced": [
+      "QUA12-COV1217-001"
+    ]
   }
 }

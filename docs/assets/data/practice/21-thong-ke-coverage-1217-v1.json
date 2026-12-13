@@ -1,0 +1,67 @@
+{
+  "version": 2,
+  "schema": "practice-question-chunk-v1",
+  "bank_id": "STA21-COV1217-V1",
+  "topic": {
+    "id": "21-thong-ke",
+    "title": "Thống kê và thu thập dữ liệu"
+  },
+  "questions": [
+    {
+      "id": "STA21-COV1217-001",
+      "question": "Một mẫu đại diện gồm 120 học sinh, có 45 em chọn xe buýt. Trường có 480 học sinh tương tự mẫu. Kết luận nào hợp lí nhất?",
+      "options": [
+        "Ước lượng khoảng 180 học sinh chọn xe buýt",
+        "Chắc chắn đúng 180 học sinh chọn xe buýt",
+        "Có đúng 45 học sinh chọn xe buýt",
+        "Ước lượng 360 học sinh chọn xe buýt"
+      ],
+      "answer": 0,
+      "tags": {
+        "topic": "21-thong-ke",
+        "skill": [
+          "du-doan-tu-mau"
+        ],
+        "type": "du-doan-tu-mau",
+        "layer": "KNTT-Core-Support"
+      },
+      "difficulty": "intermediate",
+      "explanation": "Tỉ lệ mẫu là 45/120=37,5%. Ước lượng 480×37,5%=180. Đây là dự đoán dựa trên giả định mẫu đại diện, không phải số đếm chính xác.",
+      "authoring_review": {
+        "status": "AUTHOR_SELF_VERIFIED",
+        "method": "AUTHOR_SELF_QA",
+        "issue": 1217,
+        "source_ref": "docs/kien-thuc/21-thong-ke/index.md#6-dang-bai-thi-vao-lop-10"
+      },
+      "auto_readiness_credit": false
+    },
+    {
+      "id": "STA21-COV1217-002",
+      "question": "Bảng tần số chiều dài (cm) có các nhóm [0;10), [10;20), [20;30), [30;40) lần lượt là 8, 12, 15, 5. Gộp hai nhóm giữa thành [10;30), tần số tương đối của nhóm mới là bao nhiêu?",
+      "options": [
+        "67,5%",
+        "27%",
+        "30%",
+        "50%"
+      ],
+      "answer": 0,
+      "tags": {
+        "topic": "21-thong-ke",
+        "skill": [
+          "doi-nhom-tan-so"
+        ],
+        "type": "doi-nhom-tan-so",
+        "layer": "KNTT-Core-Support"
+      },
+      "difficulty": "intermediate",
+      "explanation": "Tần số nhóm mới là 12+15=27, tổng số quan sát vẫn là 8+12+15+5=40. Tần số tương đối 27/40=0,675=67,5%. Không lấy trung bình hai tỉ lệ nhóm vì ta đang gộp chúng.",
+      "authoring_review": {
+        "status": "AUTHOR_SELF_VERIFIED",
+        "method": "AUTHOR_SELF_QA",
+        "issue": 1217,
+        "source_ref": "docs/kien-thuc/21-thong-ke/index.md#dang-6b-du-lieu-ghep-nhom"
+      },
+      "auto_readiness_credit": false
+    }
+  ]
+}

@@ -7,7 +7,7 @@
     "title": "Hàm số và đồ thị"
   },
   "session_size": 10,
-  "question_count": 126,
+  "question_count": 129,
   "skill_labels": {
     "khai-niem-ham-so": "Khái niệm hàm số",
     "tinh-gia-tri-ham": "Tính giá trị hàm số",
@@ -24,7 +24,10 @@
     "lien-he-he-phuong-trinh": "Liên hệ với hệ phương trình",
     "ham-y-ax2": "Hàm số y = ax²",
     "doi-xung-parabol": "Tính đối xứng và hướng mở parabol",
-    "diem-thuoc-parabol": "Điểm thuộc parabol"
+    "diem-thuoc-parabol": "Điểm thuộc parabol",
+    "tham-so-duong-thang-qua-diem": "Tìm tham số để đường thẳng đi qua điểm",
+    "tham-so-he-so-goc": "Tham số và hệ số góc",
+    "mo-hinh-do-thi-thuc-te": "Mô hình hóa bằng đồ thị"
   },
   "skill_groups": [
     {
@@ -55,7 +58,9 @@
       "skills": [
         "vi-tri-hai-duong-thang",
         "giao-diem-do-thi",
-        "lien-he-he-phuong-trinh"
+        "lien-he-he-phuong-trinh",
+        "tham-so-duong-thang-qua-diem",
+        "tham-so-he-so-goc"
       ]
     },
     {
@@ -64,7 +69,8 @@
       "skills": [
         "ham-y-ax2",
         "doi-xung-parabol",
-        "diem-thuoc-parabol"
+        "diem-thuoc-parabol",
+        "mo-hinh-do-thi-thuc-te"
       ]
     }
   ],
@@ -73,7 +79,8 @@
     "10-ham-so-do-thi-v1-02.json",
     "10-ham-so-do-thi-v1-03.json",
     "10-ham-so-do-thi-v1-04.json",
-    "10-ham-so-do-thi-v1-05.json"
+    "10-ham-so-do-thi-v1-05.json",
+    "10-ham-so-do-thi-coverage-1217-v1.json"
   ],
   "practice_levels": {
     "core": [
@@ -190,7 +197,9 @@
       "FUN10V1_113",
       "FUN10V1_115",
       "FUN10V1_117",
-      "FUN10V1_119"
+      "FUN10V1_119",
+      "FUN10-COV1217-001",
+      "FUN10-COV1217-002"
     ],
     "combine": [
       "FUN10V1_103",
@@ -202,7 +211,8 @@
       "FUN10V1_109",
       "FUN10V1_110",
       "FUN10V1_121",
-      "FUN10V1_122"
+      "FUN10V1_122",
+      "FUN10-COV1217-003"
     ],
     "advanced": [
       "FUN10V1_123",

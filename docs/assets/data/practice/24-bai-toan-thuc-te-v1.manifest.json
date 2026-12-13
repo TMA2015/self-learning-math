@@ -7,7 +7,7 @@
     "title": "Bài toán thực tế và mô hình hóa"
   },
   "session_size": 10,
-  "question_count": 120,
+  "question_count": 123,
   "skill_labels": {
     "doc-de-du-kien": "Đọc đề và xác định đại lượng",
     "doi-don-vi": "Đổi và thống nhất đơn vị",
@@ -20,7 +20,9 @@
     "luong-giac-thuc-te": "Lượng giác trong thực tế",
     "thong-ke-thuc-te": "Thống kê trong tình huống thực tế",
     "xac-suat-thuc-te": "Xác suất trong tình huống thực tế",
-    "kiem-tra-ket-luan": "Kiểm tra nghiệm, đơn vị và kết luận"
+    "kiem-tra-ket-luan": "Kiểm tra nghiệm, đơn vị và kết luận",
+    "tom-tat-de-nhieu-rang-buoc": "Đọc đề và chọn mô hình nhiều ràng buộc",
+    "lai-kep-gui-them": "Lãi kép có khoản gửi thêm"
   },
   "skill_groups": [
     {
@@ -28,7 +30,8 @@
       "label": "A. Đọc đề và chuẩn hóa dữ kiện",
       "skills": [
         "doc-de-du-kien",
-        "doi-don-vi"
+        "doi-don-vi",
+        "tom-tat-de-nhieu-rang-buoc"
       ]
     },
     {
@@ -39,7 +42,8 @@
         "nang-suat",
         "phan-tram",
         "lap-phuong-trinh",
-        "lap-he"
+        "lap-he",
+        "lai-kep-gui-them"
       ]
     },
     {
@@ -64,7 +68,8 @@
     "24-bai-toan-thuc-te-v1-01.json",
     "24-bai-toan-thuc-te-v1-02.json",
     "24-bai-toan-thuc-te-v1-03.json",
-    "24-bai-toan-thuc-te-v1-04.json"
+    "24-bai-toan-thuc-te-v1-04.json",
+    "24-bai-toan-thuc-te-coverage-1217-v1.json"
   ],
   "practice_levels": {
     "basic": [
@@ -172,7 +177,8 @@
       "MOD24V1__115",
       "MOD24V1__118",
       "MOD24V1__125",
-      "MOD24V1__126"
+      "MOD24V1__126",
+      "MOD24-COV1217-002"
     ],
     "combine": [
       "MOD24V1__024",
@@ -191,7 +197,9 @@
       "MOD24V1__088",
       "MOD24V1__098",
       "MOD24V1__108",
-      "MOD24V1__110"
+      "MOD24V1__110",
+      "MOD24-COV1217-001",
+      "MOD24-COV1217-003"
     ],
     "advanced": []
   }

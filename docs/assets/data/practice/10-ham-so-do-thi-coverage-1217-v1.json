@@ -1,0 +1,95 @@
+{
+  "version": 2,
+  "schema": "practice-question-chunk-v1",
+  "bank_id": "FUN10-COV1217-V1",
+  "topic": {
+    "id": "10-ham-so-do-thi",
+    "title": "Hàm số và đồ thị"
+  },
+  "questions": [
+    {
+      "id": "FUN10-COV1217-001",
+      "question": "Đồ thị \\(y=(m-2)x+1\\) đi qua điểm \\(A(3;7)\\). Giá trị m là bao nhiêu để đây là đồ thị hàm số bậc nhất?",
+      "options": [
+        "4",
+        "2",
+        "−4",
+        "6"
+      ],
+      "answer": 0,
+      "tags": {
+        "topic": "10-ham-so-do-thi",
+        "skill": [
+          "tham-so-duong-thang-qua-diem"
+        ],
+        "type": "tham-so-duong-thang-qua-diem",
+        "layer": "KNTT-Core-Support"
+      },
+      "difficulty": "intermediate",
+      "explanation": "Thay tọa độ A: \\(7=3(m-2)+1\\), suy ra \\(m-2=2\\), nên \\(m=4\\). Hệ số góc bằng 2 khác 0, thỏa yêu cầu.",
+      "authoring_review": {
+        "status": "AUTHOR_SELF_VERIFIED",
+        "method": "AUTHOR_SELF_QA",
+        "issue": 1217,
+        "source_ref": "docs/kien-thuc/10-ham-so-do-thi/index.md#dang-3-tim-tham-so-e-iem-thuoc-o-thi"
+      },
+      "auto_readiness_credit": false
+    },
+    {
+      "id": "FUN10-COV1217-002",
+      "question": "Cho \\(d:y=(2m-1)x+4\\) và \\(e:y=5x-3\\). Tìm m để d và e là hai đường thẳng song song.",
+      "options": [
+        "3",
+        "2",
+        "−3",
+        "5"
+      ],
+      "answer": 0,
+      "tags": {
+        "topic": "10-ham-so-do-thi",
+        "skill": [
+          "tham-so-he-so-goc"
+        ],
+        "type": "tham-so-he-so-goc",
+        "layer": "KNTT-Core-Support"
+      },
+      "difficulty": "intermediate",
+      "explanation": "Hai đường song song khi hệ số góc bằng nhau và tung độ gốc khác nhau. \\(2m-1=5\\) nên \\(m=3\\). Khi đó hệ số góc là 5, hai tung độ gốc 4 và −3 khác nhau.",
+      "authoring_review": {
+        "status": "AUTHOR_SELF_VERIFIED",
+        "method": "AUTHOR_SELF_QA",
+        "issue": 1217,
+        "source_ref": "docs/kien-thuc/10-ham-so-do-thi/index.md#dang-9-tim-tham-so-e-hai-uong-thang-song-song"
+      },
+      "auto_readiness_credit": false
+    },
+    {
+      "id": "FUN10-COV1217-003",
+      "question": "Một cổng parabol đối xứng rộng 10 m ở mặt đất, cao 5 m tại giữa cổng. Chọn đỉnh cổng làm gốc, trục Oy hướng lên. Một xe rộng 6 m chạy chính giữa cổng. Theo mô hình lý tưởng, chiều cao lớn nhất của xe để không vượt đường cong là bao nhiêu?",
+      "options": [
+        "3,2 m",
+        "5 m",
+        "1,8 m",
+        "2 m"
+      ],
+      "answer": 0,
+      "tags": {
+        "topic": "10-ham-so-do-thi",
+        "skill": [
+          "mo-hinh-do-thi-thuc-te"
+        ],
+        "type": "mo-hinh-do-thi-thuc-te",
+        "layer": "KNTT-Core-Support"
+      },
+      "difficulty": "intermediate",
+      "explanation": "Hai chân cổng có tọa độ \\((-5;-5),(5;-5)\\), nên \\(y=-x^2/5\\). Hai mép xe ở \\(x=\\pm3\\), có tung độ \\(-9/5\\). Mặt đất ở \\(y=-5\\), do đó chiều cao còn lại là \\(5-9/5=16/5=3{,}2\\) m. Thực tế cần khoảng hở an toàn; đây chỉ là mô hình toán học.",
+      "authoring_review": {
+        "status": "AUTHOR_SELF_VERIFIED",
+        "method": "AUTHOR_SELF_QA",
+        "issue": 1217,
+        "source_ref": "docs/kien-thuc/10-ham-so-do-thi/index.md#6-dang-bai-thi-vao-lop-10"
+      },
+      "auto_readiness_credit": false
+    }
+  ]
+}
