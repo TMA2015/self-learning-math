@@ -238,6 +238,8 @@ Quay hình chữ nhật quanh một cạnh được hình trụ, hai đáy tròn
 
 Ví dụ r=3 cm, h=4 cm: Sxq=24π cm², Stp=42π cm², V=36π cm³.
 
+**Cuộn tấm bìa và tìm kích thước ngược.** Tấm bìa 20 cm × 30 cm được cuộn sao cho hai cạnh 20 cm gặp nhau, không chồng mép: chiều cao là 20 cm, chu vi đáy 30 cm, \(r=15/\pi\) cm. Nếu cuộn theo chiều kia thì h=30 cm và \(r=10/\pi\) cm. Hai cách có cùng diện tích xung quanh 600 cm² nhưng thể tích lần lượt \(4500/\pi\) và \(3000/\pi\) cm³. Với trụ có diện tích đáy 25π cm², thể tích 200π cm³, suy r=5 cm, h=8 cm.
+
 <div data-thcs-cd-application="GEO20MICRO_012">Vận dụng chưa tải.</div>
 
 ### 5.2. Hình nón
@@ -252,6 +254,8 @@ Quay tam giác vuông quanh một cạnh góc vuông được hình nón tròn x
 > \(S_{xq}=\pi rl,\ S_{tp}=\pi rl+\pi r^2,\ V=\pi r^2h/3\).
 
 Ví dụ r=3 cm, h=4 cm thì l=5 cm, Sxq=15π cm², Stp=24π cm², V=12π cm³. Không dùng l thay h trong thể tích.
+
+**Từ hình quạt đến hình nón.** Cuộn quạt bán kính 15 cm, góc ở tâm 120° thành mặt bên hình nón (không chồng mép). Đường sinh 15 cm; \(r=15\cdot120/360=5\) cm, \(h=\sqrt{225-25}=10\sqrt2\) cm. Diện tích mặt bên 75π cm². Nếu nón giấy không có đáy, chỉ tính diện tích này; nếu có vành mũ, cộng thêm phần vành khuyên phù hợp, không tính vùng đã khoét.
 
 <div data-thcs-cd-application="GEO20MICRO_011">Vận dụng chưa tải.</div>
 
@@ -282,6 +286,12 @@ Tách khối thành các phần quen thuộc không chồng lấn. Ví dụ kh�
 <span id="kiem-tra-on-vi"></span>
 
 Cùng đơn vị độ dài trước khi tính. \(1\text{ m}^2=10000\text{ cm}^2,\ 1\text{ m}^3=1000\text{ dm}^3=1000\) lít, \(1\text{ dm}^3=1\) lít, \(1\text{ cm}^3=1\) mL. Ví dụ 2,5 m³ bằng 2500 lít. Với vật chìm hoàn toàn không hút nước, bình không tràn, thể tích nước dâng bằng thể tích phần vật chìm; bể hộp có đáy 100 cm² và vật 200 cm³ làm nước dâng 2 cm. Giữ π hoặc độ chính xác trung gian, làm tròn cuối.
+
+**Khối rỗng và bồn ghép.** Một ống trụ cao 12 cm, bán kính ngoài 5 cm, trong 3 cm có thể tích vật liệu \(12\pi(25-9)=192\pi\) cm³. Một bồn kín gồm đoạn trụ dài 5 m, bán kính 2 m và hai bán cầu bán kính 2 m ở hai đầu: thể tích \(20\pi+32\pi/3=92\pi/3\) m³, diện tích mặt ngoài \(20\pi+16\pi=36\pi\) m². Không cộng hai mặt tròn ghép ở hai đầu trụ.
+
+**Quả cầu vừa khít và nước dâng.** Một quả cầu bán kính 3 cm đặt vừa khít trong hình trụ bán kính 3 cm, cao 6 cm. Thể tích trụ 54π cm³, cầu 36π cm³; phần rỗng 18π cm³. Nếu thả chìm hai quả cầu bán kính 2 cm vào bình trụ bán kính trong 8 cm, nước không tràn, mức dâng \(2(4\pi\cdot2^3/3)/(64\pi)=1/3\) cm.
+
+**Tỉ lệ kích thước và vật liệu.** Khi mọi kích thước của khối đồng dạng gấp k lần, diện tích gấp \(k^2\), thể tích gấp \(k^3\). Chẳng hạn cầu có bán kính tăng gấp đôi thì diện tích gấp 4, thể tích gấp 8. Để phủ 5 mặt cầu bán kính 2 cm bằng vật liệu có diện tích phủ 100 cm² mỗi tấm, theo mô hình không hao hụt cần ít nhất \(\lceil80\pi/100\rceil=3\) tấm; nếu có hao hụt, cần tính thêm.
 
 **Ôn lại:**
 
