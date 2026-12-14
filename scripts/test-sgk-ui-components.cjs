@@ -832,6 +832,8 @@ async function submit(page,card,item){
   for(const theme of ["default","slate"]){
    await scheme(theme);await checkFrame(oldCore,theme);await fit();
    assert.equal(await legacySkill.evaluate(n=>getComputedStyle(n).backgroundColor),"rgba(0, 0, 0, 0)");
+   const foldStyle=await legacySkill.locator("summary").evaluate(n=>({font:getComputedStyle(n).fontSize,weight:getComputedStyle(n).fontWeight,before:getComputedStyle(n,"::before").display,after:getComputedStyle(n,"::after").display,right:getComputedStyle(n,"::after").right,padding:getComputedStyle(n).paddingRight}));
+   assert.deepEqual(foldStyle,{font:"14px",weight:"400",before:"none",after:"block",right:"6px",padding:"24px"},"Legacy Core disclosure typography and single chevron");
    await legacySkill.locator("summary").click();
    assert(await legacySkill.locator(".topic-micro-assessed-skill").isVisible());
    assert.equal(await legacySkill.locator(".topic-core-skill-chip").count(),4,"Preserve coverage");

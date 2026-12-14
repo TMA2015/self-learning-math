@@ -200,13 +200,6 @@ body[data-slm-r3-shell] [data-slm-r3-home-illustration]{box-sizing:border-box;wi
 /* Progress/skill-map folds already have Material's disclosure chevron.
    Remove only its redundant leading note icon; keep native summary behavior. */
 body[data-slm-r3-shell] .md-typeset .slm-r3-progress-fold>summary::before{content:none!important;display:none!important}
-/* Legacy Core deep links keep their skill coverage and current question in one
-   native fold, without Material's note panel or a second disclosure. */
-body[data-slm-r3-thcs] dialog.topic-core-dialog .topic-micro-skill-details{background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:0!important}
-body[data-slm-r3-thcs] dialog.topic-core-dialog .topic-micro-skill-details>summary{display:block;background:transparent!important;margin:0!important;padding:8px 24px 8px 0!important;font-size:14px!important;font-weight:400!important;color:var(--r3-muted)!important;opacity:1!important}
-body[data-slm-r3-thcs] dialog.topic-core-dialog .topic-micro-skill-details>summary:focus-visible{outline:3px solid var(--r3-focus);outline-offset:2px}
-body[data-slm-r3-thcs] dialog.topic-core-dialog .topic-micro-skill-details .topic-micro-assessed-skill{grid-column:1/-1;background:transparent;margin:0}
-
 /* Shared library path, grade, chapter and topic rails. */
 body[data-slm-r3-shell] .slm-library-catalog{min-width:0;max-width:100%}
 body[data-slm-r3-shell] .slm-library-scroll{position:relative;overflow-x:auto;max-width:100%;min-width:0;scrollbar-width:thin}
