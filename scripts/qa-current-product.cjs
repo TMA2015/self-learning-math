@@ -159,6 +159,11 @@ function topicArtifact(){
    const html=read(prefix+part+"/index.html").toString("utf8");
    assert(html.includes('data-thcs-cd-golden-page="'+id+':'+part+'"'),slug+" "+part+" missing Golden navigation");
    if(part==="bai-tap"&&id!=="01")assert(html.includes(topicManifest(slug)),slug+" wrong practice bank");
+   if(part==="tu-kiem-tra"&&!paper.has(id+":"+part)){
+    const title=html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/);
+    assert(title&&title[1].includes("Tự kiểm tra")&&!title[1].includes("Core Readiness"),slug+" learner-facing self-check title");
+    if(!["10","19"].includes(id))assert(title[0].includes('id="core-readiness-check-'),slug+" lost historical title anchor");
+   }
   }
   if(dedicatedPilot.has(id)){
    assert(html.includes('data-slm-r3-thcs="1"'),slug+" missing Golden Knowledge shell");
