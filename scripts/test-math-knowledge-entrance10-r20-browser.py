@@ -34,7 +34,7 @@ with sync_playwright() as pw:
             page=ctx.new_page()
             go(page,"kien-thuc/")
             page.evaluate("""()=>localStorage.setItem('topic-release-sentinel','untouched')""")
-            sample=SLUGS if engine=="chromium" and width==390 else [SLUGS[i-1] for i in (1,4,8,10,19,21,25)]
+            sample=SLUGS if engine=="chromium" and width==390 else [SLUGS[i-1] for i in (1,4,8,9,10,19,21,25)]
             for slug in sample:
                 go(page,"kien-thuc/"+slug+"/")
                 boundary=page.evaluate("""()=>{const s=document.querySelector('[data-thcs-cd-golden-start]'),e=document.querySelector('[data-thcs-cd-golden-end]');return {ok:!!s&&!!e&&s.parentElement===e.parentElement&&s.parentElement.matches('article.md-typeset'),start:s?.outerHTML,end:e?.outerHTML}}""")
@@ -54,6 +54,29 @@ with sync_playwright() as pw:
                     for j in range(subs.count()):
                         subs.nth(j).click()
                         assert page.evaluate("document.documentElement.scrollWidth<=document.documentElement.clientWidth+2"),(slug,i,j)
+                        if slug.startswith("09-") and (i,j)==(2,3):
+                            grid=page.locator('.grid[aria-label="So sánh phương pháp thế và cộng đại số"]')
+                            assert grid.count()==1 and grid.is_visible(),(slug,"method comparison not visible")
+                            assert grid.locator(":scope > .card").count()==2
+                            assert [card.locator("ol > li").count() for card in grid.locator(":scope > .card").all()]==[5,5]
+                            assert page.locator('img[src$="/09-02-the-va-cong-dai-so.svg"]').count()==0
+                            sizes=grid.evaluate("""el=>{
+                                const boxes=[...el.children].map(n=>n.getBoundingClientRect());
+                                const css=getComputedStyle(el);
+                                const root=parseFloat(getComputedStyle(document.documentElement).fontSize);
+                                return {width:el.clientWidth,gap:parseFloat(css.columnGap)||0,minimum:16*root,
+                                    sameRow:Math.abs(boxes[0].top-boxes[1].top)<2,
+                                    fits:[...el.children].every(n=>n.scrollWidth<=n.clientWidth+2),
+                                    columns:css.gridTemplateColumns};
+                            }""")
+                            assert sizes["fits"],(slug,engine,width,sizes)
+                            assert sizes["sameRow"]==(sizes["width"]+1>=2*sizes["minimum"]+sizes["gap"]),(slug,engine,width,sizes)
+                            if width==390:
+                                assert not sizes["sameRow"],(slug,engine,width,sizes)
+                            if engine=="chromium" and width==820:
+                                import base64
+                                print("CD09_METHOD_GRID_SCREENSHOT "+base64.b64encode(grid.screenshot()).decode("ascii"),flush=True)
+                            print("PASS actual CĐ09 method grid",engine,width,sizes,flush=True)
                         # Check the real display math, not just tab navigation.
                         # Only explicit multiline display blocks in canonical Knowledge.
                         sub_source=re.split(r"(?m)^### \d+\.\d+\. ",group)[j+1].split("\n## Các dạng bài cần nắm vững",1)[0]

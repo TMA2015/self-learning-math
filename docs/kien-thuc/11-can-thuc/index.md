@@ -49,7 +49,20 @@ Nếu mẫu là \(\sqrt A+B\), cần \(A\) xác định, \(A\ge0\) và toàn b�
 >
 > Với \(A\) xác định và thực, \(\sqrt{A^2}=|A|\). Nếu \(A\ge0\) thì \(|A|=A\); nếu \(A<0\) thì \(|A|=-A\).
 
-![Căn bậc hai, điều kiện và giá trị tuyệt đối](../../assets/infographics/11/11-02-can-bac-hai-dieu-kien.svg)
+**Căn bậc hai và điều kiện cần nhớ**
+
+- Với \(a\ge0\), \(\sqrt a\) là số không âm có bình phương bằng \(a\). Ví dụ \(\sqrt9=3,\ \sqrt{25}=5,\ \sqrt0=0\); không viết \(\sqrt9=\pm3\).
+- \(\sqrt A\) có nghĩa khi \(A\ge0\). Ví dụ \(\sqrt{x-2}\) cần \(x\ge2\).
+- \(\frac1{\sqrt A}\) cần \(A>0\). Ví dụ \(\frac1{\sqrt{x-1}}\) cần \(x>1\).
+- \(\sqrt{A^2}=|A|\). Ví dụ \(\sqrt{(x-3)^2}=|x-3|\); chỉ khi biết \(x\ge3\) mới viết \(|x-3|=x-3\).
+
+**Xét dấu trước khi bỏ giá trị tuyệt đối**
+
+- \(A\ge0\): \(|A|=A\).
+- \(A<0\): \(|A|=-A\).
+- Chưa biết dấu của \(A\): giữ nguyên \(|A|\).
+
+**Lỗi thường gặp:** quên điều kiện \(A\ge0\), nhầm \(\sqrt a\) với nghiệm của phương trình \(x^2=a\), viết \(\sqrt{A^2}=A\) khi \(A\) có thể âm, hoặc dùng điều kiện \(\ge0\) thay vì \(>0\) với căn ở mẫu. Viết điều kiện ngay từ đầu bài.
 
 Ví dụ \(\sqrt{(-5)^2}=5\). Với \(\sqrt{(x-3)^2}=|x-3|\), kết quả là \(x-3\) khi \(x\ge3\), là \(3-x\) khi \(x<3\). Chưa biết dấu thì giữ giá trị tuyệt đối. Khi cần tính giá trị, chẳng hạn \(\sqrt{7-2x}\) tại \(x=3\), kiểm \(7-2x=1\ge0\) rồi tính được 1; tại \(x=4\) không xác định.
 

@@ -85,7 +85,26 @@ Trên lưới ô vuông, để vẽ điểm đối xứng qua trục, lấy đi�
 <span id="meo-trinh-bay-bai-chung-minh"></span>
 <span id="37-bang-chon-chien-luoc"></span>
 
-![Các hướng chọn chiến lược](../../assets/infographics/20/20-02-chon-chien-luoc.svg)
+**Chọn chiến lược theo mục tiêu và dấu hiệu**
+
+Xác định đích: chứng minh góc bằng nhau, song song, vuông góc, nội tiếp, tính độ dài hay chứng minh hệ thức tích?
+
+| Hướng giải | Dấu hiệu nên xét |
+| --- | --- |
+| Nội tiếp | Hai góc đối bù; hai góc bằng nhau cùng nhìn đoạn; hai góc vuông cùng nhìn đoạn. |
+| Đồng dạng | Hai góc bằng nhau; song song tạo góc tương ứng; cần tỉ số hoặc hệ thức tích. |
+| Tiếp tuyến | Bán kính vuông góc đường thẳng tại điểm thuộc đường tròn; có thể suy ra góc vuông qua nội tiếp. |
+| Song song, vuông góc | Góc so le trong, đồng vị; Thales đảo; góc vuông hoặc quan hệ bán kính – tiếp tuyến. |
+| Tính độ dài | Xét đồng dạng, Pythagore, lượng giác rồi hệ thức đường tròn. |
+
+Chọn công cụ có ít ẩn nhất, bám sát dữ kiện đã biết.
+
+**Kiểm tra trước khi viết**
+
+- Đã đủ điều kiện áp dụng định lý chưa?
+- Các đỉnh và cạnh tương ứng đã ghép đúng chưa?
+- Kết quả trung gian có phục vụ kết luận tiếp theo không?
+- Mỗi dòng chứng minh đã có lý do chưa?
 
 Đọc GT, KL; đánh dấu đúng dữ kiện song song, vuông góc, trung điểm, đường kính. Tìm mục tiêu trung gian có thể chứng minh. Mỗi bước ghi mệnh đề và căn cứ; không dùng trước kết luận. Với bài nhiều ý, tận dụng kết quả ý trước.
 

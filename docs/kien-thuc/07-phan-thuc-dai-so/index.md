@@ -71,7 +71,15 @@ Khi xét giá trị, mọi mẫu đang sử dụng phải khác 0. Nhân thêm \
 >
 > Ghi điều kiện xác định, phân tích tử và mẫu thành nhân tử, chia cả tử và mẫu cho nhân tử chung, giữ điều kiện ban đầu.
 
-![Điều kiện xác định, rút gọn và đổi dấu](../../assets/infographics/07/07-02-dieu-kien-rut-gon.svg)
+**Điều kiện xác định và rút gọn**
+
+- Phân thức \(A/B\) xác định khi \(B\ne0\). Ví dụ \(\frac{x+2}{x^2-9}\): vì \(x^2-9=(x-3)(x+3)\), nên \(x\ne3\) và \(x\ne-3\).
+- Tìm điều kiện xác định trước khi biến đổi. Sau khi rút gọn vẫn giữ điều kiện ban đầu; giá trị đã loại không được nhận lại.
+- Phân tích tử và mẫu thành tích trước. Ví dụ \(\frac{x^2-9}{x^2-3x}=\frac{(x-3)(x+3)}{x(x-3)}=\frac{x+3}{x}\), với \(x\ne0,\ x\ne3\).
+- Chỉ rút nhân tử chung: \(\frac{x(x+1)}{x}=x+1\) với \(x\ne0\); không được “rút x” trong \(\frac{x+1}{x}\).
+- Đổi dấu: \(a-x=-(x-a)\), \(\frac1{a-x}=-\frac1{x-a}\) khi các mẫu khác 0.
+
+Ghi điều kiện → phân tích nhân tử → rút gọn → giữ điều kiện ban đầu.
 
 Ví dụ:
 

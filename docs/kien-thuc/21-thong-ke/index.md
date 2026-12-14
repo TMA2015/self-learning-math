@@ -232,9 +232,22 @@ Quy trình:
 3. kiểm tra tổng tần số;
 4. nếu cần, tính tần suất.
 
-**Infographic – Tần số và tần suất**
+**Tần số và tần suất**
 
-![Infographic tần số và tần suất Chuyên đề 21](../../assets/infographics/21/21-02-tan-so-tan-suat.svg)
+| Đại lượng | Cách hiểu và tính |
+| --- | --- |
+| Tần số | Số lần một giá trị xuất hiện. Ví dụ điểm 8 xuất hiện 5 lần thì tần số của 8 là 5. Tổng tần số bằng tổng số quan sát. |
+| Tần suất | Tần số chia cho tổng số quan sát; cho biết giá trị chiếm bao nhiêu phần trong toàn bộ dữ liệu. Nếu cần phần trăm, nhân kết quả với 100%. |
+
+**Quy trình lập bảng**
+
+1. Liệt kê các giá trị khác nhau.
+2. Đếm số lần xuất hiện để tìm tần số.
+3. Cộng toàn bộ tần số để kiểm tra.
+4. Chia cho tổng số quan sát để tính tần suất.
+5. Nếu cần phần trăm, nhân với 100%.
+
+Tránh đếm thiếu hoặc trùng, tính sai tổng tần số, quên nhân 100% khi viết phần trăm, hoặc nhầm tần số với tần suất.
 
 > **ĐỊNH NGHĨA — Tần số**
 >

@@ -329,7 +329,26 @@ Ta có \(B(2; 0)\).
 
 > Khi có thể, ưu tiên hai giao điểm với các trục tọa độ.
 
-![Cách vẽ đồ thị và ý nghĩa các hệ số](../../assets/infographics/10/10-03-ham-bac-nhat-duong-thang.svg)
+**Tóm tắt cách vẽ và đọc đồ thị**
+
+Hàm số \(y=ax+b\) với \(a\ne0\) có đồ thị là đường thẳng; \(a\) là hệ số góc, \(b\) là tung độ gốc. Nếu \(b=0\), đồ thị đi qua \(O(0;0)\).
+
+1. Lấy \(A(0;b)\).
+2. Nếu \(b\ne0\), lấy \(B(-b/a;0)\); nếu \(b=0\), lấy \(B(1;a)\).
+3. Nối hai điểm phân biệt \(A,B\).
+
+**Ý nghĩa của hệ số**
+
+- \(a>0\): đường thẳng đi lên; \(a<0\): đường thẳng đi xuống. \(|a|\) càng lớn, đường thẳng càng dốc.
+- \(b\) là tung độ khi \(x=0\); đồ thị cắt \(Oy\) tại \((0;b)\).
+
+Với \(d_1:y=a_1x+b_1\) và \(d_2:y=a_2x+b_2\):
+
+- Cắt nhau: \(a_1\ne a_2\).
+- Song song: \(a_1=a_2,\ b_1\ne b_2\).
+- Trùng nhau: \(a_1=a_2,\ b_1=b_2\).
+
+**Lỗi cần tránh:** tính sai tọa độ điểm khi vẽ, nhầm \(a\) với \(b\) khi xét vị trí tương đối, hoặc kết luận đồng biến/nghịch biến ngược dấu của \(a\). Hai điểm phân biệt xác định một đường thẳng.
 
 <div data-thcs-cd-application="FUN10MICRO_012">Vận dụng chưa tải.</div>
 

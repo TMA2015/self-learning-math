@@ -87,7 +87,20 @@ Ngoài ra, \(OP\) là đường trung trực của \(AB\) và là phân giác c�
        width="440">
 </p>
 
-![Tiếp tuyến và bán kính](../../assets/infographics/19/19-03-tiep-tuyen.svg)
+**Tính chất và dấu hiệu tiếp tuyến**
+
+- Nếu \(d\) là tiếp tuyến tại \(A\) của đường tròn tâm \(O\), thì \(OA\perp d\). Bán kính vuông góc với tiếp tuyến tại đúng tiếp điểm.
+- Để chứng minh \(d\) là tiếp tuyến tại \(A\), cần chứng minh cả hai điều kiện: \(A\) thuộc đường tròn và \(OA\perp d\). Thiếu một điều kiện thì chưa đủ.
+- Nếu từ \(P\) ngoài đường tròn kẻ hai tiếp tuyến \(PA,PB\), thì \(PA=PB\); \(OP\) là phân giác của \(\angle APB\) và là đường trung trực của \(AB\).
+
+**Khi nào nên nghĩ đến tiếp tuyến?**
+
+- Có vuông góc với bán kính tại một điểm trên đường tròn.
+- Có hai đoạn từ cùng một điểm ngoài đến hai tiếp điểm.
+- Cần tạo tam giác cân hoặc suy ra hai góc bằng nhau.
+- Cần kết hợp với cát tuyến để lập hệ thức độ dài.
+
+Lỗi hay gặp: chứng minh vuông góc nhưng chưa kiểm tra điểm vuông góc có thuộc đường tròn hay không.
 
 **Lỗi thường gặp.** Vuông góc với bán kính chưa đủ: giao điểm phải thuộc đường tròn. Với hai tiếp tuyến từ P, dùng hai tam giác vuông POA và POB có cạnh huyền chung và OA=OB để suy ra hai đoạn tiếp tuyến bằng nhau.
 
@@ -311,7 +324,29 @@ Từ điểm P ngoài đường tròn, kẻ tiếp tuyến PT và cát tuyến q
        width="440">
 </p>
 
-![Hệ thức độ dài và lỗi sai](../../assets/infographics/19/19-04-he-thuc-do-dai-loi-sai.svg)
+**So sánh hai cấu hình**
+
+| Hai dây cắt nhau | Tiếp tuyến – cát tuyến |
+| --- | --- |
+| \(AB,CD\) cắt tại \(I\) bên trong đường tròn. | Từ \(P\) ngoài đường tròn, \(PT\) là tiếp tuyến, \(PAB\) là cát tuyến. |
+| \(IA\cdot IB=IC\cdot ID\) | \(PT^2=PA\cdot PB\) |
+| Điểm giao nằm bên trong. | \(PA\) là đoạn ngoài; \(PB\) là đoạn từ \(P\) đến điểm xa. |
+
+**Dạng bài trọng tâm**
+
+- Tính góc từ cung hoặc góc nội tiếp.
+- Chứng minh tiếp tuyến hoặc tứ giác nội tiếp.
+- Tính độ dài bằng hệ thức tích; khi cần, kết hợp đồng dạng để suy ra hệ thức rồi kết luận.
+
+**Lỗi cần tránh**
+
+- Nhầm góc nội tiếp với góc ở tâm hoặc chọn sai cung bị chắn.
+- Dùng hệ thức hai dây cắt nhau khi điểm giao ở ngoài.
+- Dùng hệ thức tiếp tuyến – cát tuyến khi điểm xuất phát không ở ngoài.
+- Kết luận nội tiếp khi chưa đủ một dấu hiệu hoàn chỉnh.
+- Dùng tính chất tiếp tuyến trước khi chứng minh đường thẳng là tiếp tuyến.
+
+Nhận dạng cấu hình trước, sau đó mới chọn công thức hoặc định lý.
 
 **Ví dụ.** Hai dây AB và CD cắt tại I bên trong đường tròn. Biết IA=2 cm, IB=6 cm, IC=3 cm. Từ \(IA\cdot IB=IC\cdot ID\) suy ra ID=4 cm. Nếu P ở ngoài đường tròn, PA=4 cm, PB=9 cm và PT là tiếp tuyến, thì \(PT=\sqrt{4\cdot9}=6\) cm.
 
