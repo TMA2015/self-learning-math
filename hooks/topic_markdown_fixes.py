@@ -601,7 +601,7 @@ def on_page_markdown(markdown, page, config, files):
                     raise RuntimeError("THCS Written assessment boundary: " + src_path)
                 # Preserve grade-specific scope and supplemental paper entry points.
                 scopes = {
-                    "02": "Phần 1 – Số và phép tính lớp 6: số tự nhiên, chia hết, số nguyên, phân số, số thập phân và phần trăm. Phần số hữu tỉ và số thực ở bên dưới.",
+                    "02": "Số và phép tính lớp 6: số tự nhiên, chia hết, số nguyên, phân số, số thập phân và phần trăm.",
                     "03": "Tỉ số, tỉ lệ thức, chia theo tỉ lệ và đại lượng tỉ lệ (lớp 6–7). Làm sau khi học các phần tương ứng.",
                     "07": "Phân thức đại số cơ bản; chưa gồm bài tìm giá trị nguyên, tham số và nâng cao.",
                     "13": "Góc và đường thẳng (lớp 6–7). Không suy giả thiết từ hình vẽ.",
@@ -620,7 +620,10 @@ def on_page_markdown(markdown, page, config, files):
                 if topic == "02":
                     grade7 = re.search(r'(?s)<section data-slm-cd02-grade7="1">.*?</section>', markdown)
                     if grade7:
+                        scope = "Phần 1 – " + scope[0].lower() + scope[1:] + " Phần số hữu tỉ và số thực ở bên dưới."
                         extra += "\n\n" + grade7[0]
+                    else:
+                        scope += " Chưa kiểm tra phần số hữu tỉ và số thực lớp 7."
                 markdown = markdown.split("\n", 1)[0] + "\n\n" + scope + "\n\n" + assessment[0] + extra + "\n"
             # Retain source scope on existing public Readiness assessments.
             links = (f'<a href="../../{previous}/">← Chuyên đề trước</a>' if previous else '')
