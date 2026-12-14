@@ -268,3 +268,6 @@ body[data-slm-r3-thcs] dialog[data-thcs-cd-practice-dialog] .practice-stats-pane
 /* Written lists: keep the CTA away from the fixed right-hand Tutor launcher.
    Same alignment for every card, no change to Tutor or its modal context. */
 body[data-slm-r3-thcs] [data-slm-written-uniform] [data-slm-r3-catalog-card] .slm-r3-catalog-cta{align-self:flex-start;margin-left:0;margin-right:auto}
+/* Keep established native Written stem/review typography inside the modal. */
+body[data-slm-r3-thcs] dialog[data-slm-dedicated-written] :is([data-cd01-written-stem],.thpt-r4-formative-reveal),
+body[data-slm-r3-thcs] dialog[data-slm-dedicated-written] :is([data-cd01-written-stem],.thpt-r4-formative-reveal) :is(p,ul,ol,li,div,section,strong,b,h3,h4,h5,table,thead,tbody,tr,th,td){font-size:16px!important;line-height:1.65!important}
