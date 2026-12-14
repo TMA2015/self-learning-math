@@ -420,11 +420,22 @@
     return shuffle(selected);
   };
 
+  // Learner-facing display only. The bank labels, group IDs and skill placement stay canonical.
+  const topicGroupTitle=(bank,group)=>{
+    const label=group.label.replace(/^[A-Z]\.\s*/,"");
+    const topic=bank.topic?.id;
+    if(topic==="13-goc-va-duong-thang"&&group.id==="E"&&label==="Core-Support: vuông góc – song song")return "Luyện thêm về vuông góc và song song";
+    if(topic==="14-tam-giac"&&group.id==="S"&&label==="Core-Support / kết nối")return "Luyện thêm về tam giác";
+    if(topic==="15-duong-dong-quy"&&group.id==="S"&&label==="Core-Support")return "Luyện thêm về các đường đồng quy";
+    if(topic==="20-hinh-hoc-tong-hop"&&group.id==="kntt-core-hinh-phang"&&label==="KNTT Core – hình phẳng và đối xứng")return "Hình phẳng và đối xứng";
+    if(topic==="20-hinh-hoc-tong-hop"&&group.id==="kntt-core-hinh-khoi"&&label==="KNTT Core – hình khối")return "Hình khối";
+    return label;
+  };
   const buildTopicPracticeGroups=bank=>{
     const all=bank.questions;
     if(!all.length||!Array.isArray(bank.skill_groups)||!bank.skill_groups.length)throw Error("Topic practice groups missing");
     const skills=[...new Set(all.flatMap(questionSkills))],configured=buildSkillGroups(bank,skills);
-    const groups=configured.map(g=>({id:g.id,title:g.label.replace(/^[A-Z]\.\s*/,""),pool:all.filter(q=>g.skills.includes(questionSkills(q)[0]))})).filter(g=>g.pool.length);
+    const groups=configured.map(g=>({id:g.id,title:topicGroupTitle(bank,g),pool:all.filter(q=>g.skills.includes(questionSkills(q)[0]))})).filter(g=>g.pool.length);
     const untagged=all.filter(q=>!questionSkills(q).length);
     if(untagged.length)groups.push({id:"legacy-untagged",title:"Bài luyện bổ sung",pool:untagged});
     if(new Set(["all",...groups.map(g=>g.id)]).size!==groups.length+1)throw Error("Topic practice group identity");
@@ -1666,7 +1677,7 @@
 
         const heading = document.createElement("div");
         heading.className = "practice-skill-group-title";
-        heading.textContent = group.label;
+        heading.textContent = this.golden ? topicGroupTitle(this.bank,group) : group.label;
         groupEl.appendChild(heading);
 
         group.skills.forEach((skill) => {
