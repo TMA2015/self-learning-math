@@ -86,7 +86,7 @@ applyR3(path.join(main,"kien-thuc"),true,p=>p==="kien-thuc/index.html");
  // pages; never apply it to retired previews, Core routes or exam subpages.
  if((process.env.SLM_THCS_CD_GOLDEN_PILOT??"1")==="1"){
   const expected=new Set(["01-ban-do-chuong-trinh","02-so-va-phep-tinh","03-ti-le-ti-le-thuc","04-bieu-thuc-dai-so","05-7-hang-dang-thuc","06-phan-tich-da-thuc","07-phan-thuc-dai-so","08-phuong-trinh-bat-phuong-trinh","09-he-phuong-trinh","10-ham-so-do-thi","11-can-thuc","12-phuong-trinh-bac-hai-viete","13-goc-va-duong-thang","14-tam-giac","15-duong-dong-quy","16-tu-giac","17-thales-dong-dang","18-he-thuc-luong","19-duong-tron","20-hinh-hoc-tong-hop","21-thong-ke","22-dai-luong-dac-trung","23-xac-suat","24-bai-toan-thuc-te","25-tong-hop-on-thi-10"]);
-  const seen=new Set(),knowledgePilot=new Set(["05-7-hang-dang-thuc","14-tam-giac"]);
+  const seen=new Set(),knowledgePilot=expected;
   const seenKnowledge=new Set();
   applyR3(path.join(main,"kien-thuc"),true,p=>{
    const lesson=p.match(/^kien-thuc\/([^/]+)\/index\.html$/);
@@ -100,8 +100,8 @@ applyR3(path.join(main,"kien-thuc"),true,p=>p==="kien-thuc/index.html");
    seen.add(p);return true;
   });
   assert.equal([...seen].filter(p=>!p.endsWith("/tu-luan/index.html")).length,50,"Golden Topic Practice/END coverage");
-  assert.equal([...seen].filter(p=>p.endsWith("/tu-luan/index.html")).length,2,"Golden Written pilot coverage");
-  assert.equal(seenKnowledge.size,knowledgePilot.size,"Golden Knowledge pilot coverage");
+  assert.equal([...seen].filter(p=>p.endsWith("/tu-luan/index.html")).length,25,"Golden Written coverage");
+  assert.equal(seenKnowledge.size,knowledgePilot.size,"Golden Knowledge coverage");
  }
 
 console.log("R3 native THCS presentation: "+r3LowerPages+" pages");
@@ -512,6 +512,7 @@ for(const e of fs.readdirSync(path.join(main,"kien-thuc"),{withFileTypes:true}))
 }
 assert.equal(lowerTopicRoutes.size,25);
 const lowerDedicatedTopics=new Set([...lowerTopicRoutes].filter(([,r])=>fs.existsSync(path.join(main,r.replace(/bai-tap\/$/,"tu-luan/"),"index.html"))).map(([n])=>n));
+if((process.env.SLM_THCS_CD_GOLDEN_PILOT??"1")==="1")assert.equal(lowerDedicatedTopics.size,25,"All dedicated Written routes");
 const lowerLibraryProjection=projectLowerLibrary(lowerChapters,
  lowerCanonicalAsset("assets/data/written-exercises/written-exercise-library-v1.json"),
  lowerCanonicalAsset("assets/data/anchors/anchor-catalog-v1.json"),
@@ -532,13 +533,13 @@ for(const page of ["luyen-tap/tu-luan/index.html","luyen-tap/bai-mau-tieu-bieu/i
 }
 for(const g of lowerLibraryProjection.groups.filter(g=>g.kind.startsWith("SGK"))){
  const grade=g.kind.match(/\d+$/)[0],p=path.join(main,"hoc-theo-lop","lop-"+grade,"chuong-"+g.number.toLowerCase(),"tu-luan","index.html");
- const html=fs.readFileSync(p,"utf8"),data={items:g.items,dedicatedTopics:[...lowerDedicatedTopics]};
+ const html=fs.readFileSync(p,"utf8"),data={items:g.items,dedicatedTopics:[...lowerDedicatedTopics],dedicated:lowerDedicatedTopics.size===25};
  assert(!html.includes('id="slm-r3-lower-chapter-projection"'),"Duplicate THCS chapter projection");
  for(const q of g.items.filter(q=>q.origin==="sgk"))assert(html.includes('id="'+q.id.toLowerCase()+'"'),"Missing native Written deep link "+q.id);
  fs.writeFileSync(p,html.replace("</body>",()=>'<script type="application/json" id="slm-r3-lower-chapter-projection">'+JSON.stringify(data).replace(/</g,"\\u003c")+'</script></body>'),"utf8");
 }
 // CĐ practice is the learner-facing home of reviewed WX, not a second bank.
-for(const g of lowerLibraryProjection.groups.filter(g=>g.kind==="Chuyên đề"&&g.items.length)){
+for(const g of lowerLibraryProjection.groups.filter(g=>g.kind==="Chuyên đề"&&(g.items.length||lowerDedicatedTopics.has(g.number)))){
  const route=lowerTopicRoutes.get(g.number),p=path.join(main,route,"index.html");
  let html=fs.readFileSync(p,"utf8");
  assert(!html.includes('id="slm-r3-lower-topic-projection"')&&!html.includes('id="bai-tu-luan"'),"Duplicate topic Written section");

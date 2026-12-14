@@ -146,7 +146,7 @@ function topicSource(base,rows){
 }
 function topicArtifact(){
  const read=p=>fs.readFileSync(path.join(root,p));
- const dedicatedPilot=new Set(["05","14"]);
+ const dedicatedPilot=new Set(TOPICS.map(s=>s.slice(0,2))),ordinaryIds=new Set();
  const paper=new Set(["01:tu-kiem-tra","22:tu-kiem-tra","24:tu-kiem-tra","25:tu-kiem-tra","02:tu-kiem-tra-tu-luan","03:tu-kiem-tra-tu-luan","21:tu-kiem-tra-tu-luan","23:tu-kiem-tra-tu-luan"]);
  for(const slug of TOPICS){
   const id=slug.slice(0,2),prefix="site/kien-thuc/"+slug+"/";
@@ -163,8 +163,10 @@ function topicArtifact(){
    assert(written.includes('data-thcs-cd-golden-page="'+id+':tu-luan"')&&written.includes('id="slm-r3-lower-topic-projection"'),slug+" missing dedicated Written");
    assert(practice.includes('id="slm-r3-lower-topic-written-alias"')&&!practice.includes('data-slm-lower-topic-written="1"')&&!practice.includes('id="slm-r3-lower-topic-projection"'),slug+" Written remains in Practice");
    const payload=JSON.parse(written.match(/<script type="application\/json" id="slm-r3-lower-topic-projection">([\s\S]*?)<\/script>/)[1]);
-   assert(payload.dedicated===true&&payload.topic===id&&payload.items.length&&payload.items.every(q=>q.role==="written"&&!q.model&&q.primaryTopic===id),slug+" Written role boundary");
+   assert(payload.dedicated===true&&payload.topic===id&&Array.isArray(payload.items)&&payload.items.every(q=>q.role==="written"&&!q.model&&q.primaryTopic===id),slug+" Written role boundary");
    assert.equal(new Set(payload.items.map(q=>q.id)).size,payload.items.length,slug+" duplicate Written identity");
+   assert.equal(payload.items.length===0,["01","22","25"].includes(id),slug+" empty Written boundary");
+   for(const q of payload.items){assert(!ordinaryIds.has(q.id),"Duplicate primary Written "+q.id);ordinaryIds.add(q.id);}
   }
   for(const part of ["tu-kiem-tra","tu-kiem-tra-tu-luan"])if(paper.has(id+":"+part)){
    const html=read(prefix+part+"/index.html").toString("utf8");
@@ -174,7 +176,11 @@ function topicArtifact(){
    for(const name of [mf,...manifest.sources])assert(read(bankRoot+name).equals(read("site/assets/data/practice/"+name)),name+" artifact source mismatch");
   }
  }
- console.log("PASS Golden THCS topic publication: 75 original routes + 2 dedicated Written pilot routes, 8 paper boundaries, 24 exact active public banks");
+ assert.equal(ordinaryIds.size,250,"Exact ordinary Written coverage");
+ const chapterRoutes=fs.readdirSync(path.join(root,"site/hoc-theo-lop")).filter(n=>/^lop-[6-9]$/.test(n)).flatMap(g=>fs.readdirSync(path.join(root,"site/hoc-theo-lop",g)).filter(n=>/^chuong-[ivx]+$/.test(n)&&fs.existsSync(path.join(root,"site/hoc-theo-lop",g,n,"tu-luan/index.html"))).map(c=>g+"/"+c));
+ assert.equal(chapterRoutes.length,39,"All SGK Written pages");
+ for(const route of chapterRoutes){const html=read("site/hoc-theo-lop/"+route+"/tu-luan/index.html").toString("utf8");const data=JSON.parse(html.match(/<script type="application\/json" id="slm-r3-lower-chapter-projection">([\s\S]*?)<\/script>/)[1]);assert(data.dedicated&&data.dedicatedTopics.length===25,route+" dedicated Written");assert(data.items.filter(q=>q.role==="written").every(q=>ordinaryIds.has(q.id)),route+" canonical Written");}
+ console.log("PASS Golden THCS topic publication: 100 routes, 39 dedicated chapter Written pages, 250 ordinary Written IDs, 8 paper boundaries, 24 exact active public banks");
 }
 function source(base,head){
  const p=plan(base,head);checkWorkflowInventory();
