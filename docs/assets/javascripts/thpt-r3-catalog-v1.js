@@ -62,7 +62,12 @@
   const requestId=lowerPilot?(params.get("pilotItem")||location.hash.slice(1).toUpperCase()):null;
   const linked=lowerPilot?groups.flatMap(g=>g.items).find(q=>q.id===requestId&&q.origin==="legacy"):null;
   const requestedTopic=lowerPilot?(linked?.primaryTopic||params.get("topic")?.match(/^CT(\d{2})$/)?.[1]||(a25Mode?"25":null)):null;
-  if(lowerPilot&&models&&linked?.role==="written"){location.replace(new URL(linked.href,location.href).href);return;}
+  if(lowerPilot&&linked&&linked.role!==(models?"anchor":"written")){
+   const u=new URL(location.href);u.pathname=lower[1]+"luyen-tap/"+(linked.role==="anchor"?"bai-mau-tieu-bieu/":"tu-luan/");
+   for(const key of [...u.searchParams.keys()])u.searchParams.delete(key);
+   u.searchParams.set("topic","CT"+linked.primaryTopic);u.searchParams.set("pilotItem",linked.id);u.hash="";
+   location.replace(u.href);return;
+  }
   if(lowerPilot&&!models&&!linked&&params.get("kind")==="anchor"){
    const u=new URL(location.href);u.pathname=u.pathname.replace(/tu-luan\/(?:index\.html)?$/,"bai-mau-tieu-bieu/");location.replace(u.href);return;
   }
@@ -112,7 +117,7 @@
   function nativeHref(q){
    const u=new URL(safeHref(q.href),location.href);
    if(q.origin==="sgk")u.searchParams.delete("pilotItem");
-   if(q.origin==="legacy"&&!models&&document.body.hasAttribute("data-slm-r3-thcs"))u.pathname=u.pathname.replace(/\/bai-tap\/$/,"/tu-luan/");
+   if(q.origin==="legacy"&&q.role==="written"&&!models&&document.body.hasAttribute("data-slm-r3-thcs"))u.pathname=u.pathname.replace(/\/bai-tap\/$/,"/tu-luan/");
    if(q.origin==="legacy"&&models){
     u.pathname=location.pathname.replace(/\/index\.html$/,"/");u.searchParams.set("topic","CT"+q.primaryTopic);u.searchParams.set("pilotItem",q.id);
     return u.href;

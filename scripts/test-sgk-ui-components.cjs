@@ -644,8 +644,14 @@ async function submit(page,card,item){
     await p.waitForURL(wx09Url,{waitUntil:"domcontentloaded"});await settled();
     await p.locator('[data-slm-lower-topic-models][data-ready="1"] #wx09-sys-003').waitFor();assert.equal(await p.locator("[data-slm-lower-item-modal],[data-written-exercise-library]").count(),0);
    }
-   // All topic metadata/anchors are checked against actual built pages;
-   // exercise all 23 nonempty practice sections in one representative engine.
+   if(golden){
+    await go("luyen-tap/tu-luan/?kind=anchor#wx09-sys-003");
+    await p.waitForURL(u=>u.pathname.endsWith("/luyen-tap/bai-mau-tieu-bieu/"));await p.locator('dialog[data-slm-lower-item-modal="WX09-SYS-003"][open]').waitFor();
+    await go("luyen-tap/bai-mau-tieu-bieu/?kind=anchor&pilotItem=WX16-QUAD-001");
+    await p.waitForURL(u=>u.pathname.endsWith("/kien-thuc/16-tu-giac/tu-luan/"));await p.locator('dialog[data-slm-lower-item-modal="WX16-QUAD-001"][open]').waitFor();
+    await p.keyboard.press("Escape");
+   }
+   // All topic metadata/anchors are checked against actual built pages.
    for(const g of lowerData.groups.filter(g=>g.kind==="Chuyên đề")){
     const files=fs.readdirSync("site/kien-thuc").filter(n=>n.startsWith(g.number+"-")&&fs.existsSync(path.join("site/kien-thuc",n,"bai-tap/index.html")));
     assert.equal(files.length,1);await go("kien-thuc/"+files[0]+"/bai-tap/");
