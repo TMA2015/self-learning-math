@@ -827,6 +827,10 @@ async function submit(page,card,item){
   const coreTrigger=p.locator(".topic-micro-start").first();await coreTrigger.waitFor();await coreTrigger.click();
   const oldCore=p.locator("dialog.topic-core-dialog[open]");await oldCore.waitFor();
   const legacySkill=oldCore.locator(".topic-micro-panel .topic-micro-skill-details");
+  assert.deepEqual(await oldCore.locator(".topic-core-modal-mode").allTextContents(),["Bài giảng","Luyện tập"],"Plain learner-facing Core mode labels");
+  assert.equal(await oldCore.locator(".topic-micro-hint").innerText(),"Gợi ý");
+  assert.equal(await oldCore.locator(".topic-micro-teach").innerText(),"Giảng lại / Xem ví dụ mẫu");
+  assert.equal(await oldCore.locator(".topic-micro-reveal").innerText(),"Xem lời giải câu này");
   assert.equal(await oldCore.locator(".topic-micro-panel .topic-core-skill-overview").count(),1,"One disclosure for legacy Core skills");
   assert.equal(await legacySkill.locator("summary").count(),1);
   for(const theme of ["default","slate"]){

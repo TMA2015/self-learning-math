@@ -859,7 +859,7 @@
       this.actionsEl.appendChild(tutorBtn);
 
       if (Array.isArray(question.hints) && question.hints.length) {
-        const hintBtn = createButton("💡 Xem gợi ý", "practice-btn-secondary");
+        const hintBtn = createButton("Xem gợi ý", "practice-btn-secondary");
         hintBtn.setAttribute("aria-expanded", "false");
         hintBtn.addEventListener("click", () => this.showNextHint(question, hintBtn));
         this.actionsEl.appendChild(hintBtn);
@@ -891,17 +891,17 @@
       panel.hidden = false;
       panel.innerHTML = "";
       const title = document.createElement("strong");
-      title.textContent = "📘 Em muốn được hỗ trợ thế nào?";
+      title.textContent = "Em muốn được hỗ trợ thế nào?";
       const note = document.createElement("p");
       note.className = "practice-tutor-note";
-      note.textContent = window.RoadmapGemini?.isConfigured() ? "Lời giải có sẵn và Gemini là hai nguồn khác nhau. Gemini chỉ gửi bài hiện tại sau khi em chủ động bấm hỏi." : "Bản offline dùng lời giải và gợi ý có trong ngân hàng; Gemini đang chờ hoàn thiện cấu hình.";
+      note.textContent = window.RoadmapGemini?.isConfigured() ? "Lời giải có sẵn và Gemini là hai nguồn khác nhau. Gemini chỉ gửi bài hiện tại sau khi em chủ động bấm hỏi." : "Em có thể dùng các gợi ý và lời giải có sẵn.";
       const choices = document.createElement("div");
       choices.className = "practice-tutor-choices";
       const modes = [
-        ["HINT", "💡 Gợi ý nhỏ", "Chỉ gợi hướng để em tự thử."],
-        ["STEP_BY_STEP", "🪜 Hướng dẫn từng bước", "Xem lần lượt các gợi ý hiện có."],
-        ["FULL_SOLUTION", "📖 Xem lời giải hiện có", "Có thể mở ngay, không phải dùng hết gợi ý."],
-        ["TEACH_FROM_START", "🎓 Giảng lại từ đầu", "Trở về bài học và ví dụ mẫu." ]
+        ["HINT", "Gợi ý nhỏ", "Chỉ gợi hướng để em tự thử."],
+        ["STEP_BY_STEP", "Hướng dẫn từng bước", "Xem lần lượt các gợi ý hiện có."],
+        ["FULL_SOLUTION", "Xem lời giải", "Có thể mở ngay, không phải dùng hết gợi ý."],
+        ["TEACH_FROM_START", "Giảng lại từ đầu", "Trở về bài học và ví dụ mẫu." ]
       ];
       modes.forEach(([mode, label, description]) => {
         const button = createButton(label, "practice-btn-secondary practice-help-choice");
@@ -909,7 +909,7 @@
         button.addEventListener("click", () => this.showHelpMode(question, mode));
         choices.appendChild(button);
       });
-      const diagnosis = createButton("🧭 Gợi ý theo tiến độ · QA offline", "practice-btn-secondary");
+      const diagnosis = createButton("Gợi ý theo tiến độ", "practice-btn-secondary");
       diagnosis.addEventListener("click", () => this.askTutor(question, diagnosis));
       panel.append(title, note, choices, diagnosis);
     }
@@ -922,10 +922,10 @@
       panel.innerHTML = "";
       const title = document.createElement("strong");
       title.textContent = ({
-        HINT: "💡 Gợi ý nhỏ",
-        STEP_BY_STEP: "🪜 Hướng dẫn từng bước",
-        FULL_SOLUTION: "📖 Lời giải từ ngân hàng",
-        TEACH_FROM_START: "🎓 Học lại từ đầu"
+        HINT: "Gợi ý nhỏ",
+        STEP_BY_STEP: "Hướng dẫn từng bước",
+        FULL_SOLUTION: "Lời giải",
+        TEACH_FROM_START: "Học lại từ đầu"
       })[mode];
       panel.appendChild(title);
       const info = document.createElement("p");
@@ -1182,7 +1182,7 @@
         this.hintsEl.hidden = this.hintsCollapsed;
         button.setAttribute("aria-expanded", String(!this.hintsCollapsed));
         button.textContent = this.hintsCollapsed
-          ? `💡 Xem lại gợi ý (${this.hintLevel}/${question.hints.length})`
+          ? `Xem lại gợi ý (${this.hintLevel}/${question.hints.length})`
           : "▴ Thu gọn gợi ý";
         if (!this.hintsCollapsed) typeset(this.hintsEl);
         return;
@@ -1205,7 +1205,7 @@
       if (this.hintLevel >= question.hints.length) {
         button.textContent = "▴ Thu gọn gợi ý";
       } else {
-        button.textContent = `💡 Gợi ý tiếp (${this.hintLevel + 1}/${question.hints.length})`;
+        button.textContent = `Gợi ý tiếp (${this.hintLevel + 1}/${question.hints.length})`;
       }
       typeset(this.hintsEl);
     }
