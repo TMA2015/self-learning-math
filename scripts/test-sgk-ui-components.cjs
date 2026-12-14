@@ -660,9 +660,16 @@ async function submit(page,card,item){
      assert.equal(await p.locator("[data-slm-lower-topic-written]").count(),0,"Practice must not contain Written");
      // All lists are checked; full behavioral assertions on reciprocal examples.
      if(!["05","14"].includes(g.number)){
-      await go(topicPath);const grid=p.locator("[data-slm-written-uniform]");await grid.waitFor();
+      await go(topicPath);
+      const section=p.locator('[data-slm-lower-topic-written][data-ready="1"]'),grid=section.locator("[data-slm-written-uniform]");
+      await section.waitFor({state:"visible"});
+      await grid.waitFor({state:"attached"});
+      if(ordinary.length)await grid.waitFor({state:"visible"});
+      else{
+       assert.equal(await grid.locator("[data-slm-library-item]").count(),0,"No invented Written "+g.number);
+       await section.getByText("Chưa có bài tự luận.",{exact:true}).waitFor({state:"visible"});
+      }
       assert.deepEqual(await grid.locator("[data-slm-library-item]").evaluateAll(ns=>ns.map(n=>n.dataset.slmLibraryItem).sort()),ordinary.map(q=>q.id).sort(),"Written list "+g.number);
-      if(!ordinary.length)assert(await p.getByText("Chưa có bài tự luận.",{exact:true}).isVisible());
       assert.equal(await p.locator("[data-slm-lower-topic-models]").count(),0);
       continue;
      }
