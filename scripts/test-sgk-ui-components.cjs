@@ -30,7 +30,7 @@ function compareStyle(v){
  assert(v.actions.length>=2,"Missing solution/remediation controls");
  assert(v.actions.every(a=>JSON.stringify(a)===JSON.stringify(v.actions[0])),"Disclosure/remediation mismatch "+JSON.stringify(v.actions));
  assert.equal(v.actions[0].at(-1),42,"Secondary button height");
- assert(v.cols<=2,"Core/Application choice grid exceeds two columns");
+ assert([1,2,4].includes(v.cols),"Core/Application choice grid must use 1, 2 or 4 columns");
  assert(v.review,"Remediation destination lost");
 }
 async function inspectDisclosures(page,card){
@@ -116,6 +116,17 @@ async function submit(page,card,item){
     assert(v.labels.every(x=>x.badge===x.id&&x.type==="radio"),"Application native choice badges");await fit();}
    await inspectDisclosures(p,app);await submit(p,app,item);
    console.log("PASS real Core/Application controls and receipts",engine,width,grade);
+  }
+  // Isolate the existing shared presentation policy on the real page stylesheet.
+  // The real canonical bank and scoring checks above remain unchanged.
+  if(width===820){
+   await p.evaluate(()=>{const g=document.createElement("div");g.id="slm-fit-fixture";g.style.cssText="position:fixed;left:-10000px;top:0;width:420px";for(let i=0;i<4;i++){const n=document.createElement("label");n.style.minWidth="88px";n.textContent=String(i+1);g.append(n)}document.body.append(g);window.SLMTopicPilotAnswerLayout(g);});
+   for(const [w,cols] of [[420,4],[220,2],[130,1],[420,4]]){
+    await p.locator("#slm-fit-fixture").evaluate((n,w)=>n.style.width=w+"px",w);
+    await p.waitForFunction(cols=>document.querySelector("#slm-fit-fixture").style.getPropertyValue("--slm-answer-cols")===String(cols),cols);
+    assert.equal(await p.locator("#slm-fit-fixture").evaluate(n=>getComputedStyle(n).gridTemplateColumns.split(" ").length),cols);
+   }
+   await p.locator("#slm-fit-fixture").evaluate(n=>n.remove());
   }
   // Exercise each actual canonical interaction type, not a mock fixture.
   if(width===820){

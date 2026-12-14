@@ -236,13 +236,14 @@ body[data-slm-r3-thcs] dialog[data-slm-lower-item-modal] .written-exercise-links
 body[data-slm-r3-shell] [data-thcs-cd-golden-practice] .practice-toolbar{padding:0;margin:12px 0;background:transparent;border:0;align-items:center}
 body[data-slm-r3-shell] [data-thcs-cd-golden-practice] .practice-toolbar>div:first-child{display:none}
 body[data-slm-r3-shell] [data-thcs-cd-golden-practice] .practice-toolbar-actions{align-items:center;gap:8px}
-body[data-slm-r3-shell] [data-thcs-cd-golden-practice] .practice-toolbar-actions select{min-height:42px;border:1px solid var(--r3-line);border-radius:8px;padding:8px;color:var(--r3-primary);background:var(--r3-surface);font:inherit}
+body[data-slm-r3-shell] [data-thcs-cd-golden-practice] .practice-toolbar-actions label{font:400 16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+body[data-slm-r3-shell] [data-thcs-cd-golden-practice] .practice-toolbar-actions select{box-sizing:border-box;min-height:42px;border:1px solid var(--r3-line);border-radius:8px;padding:8px;color:var(--r3-primary);background:var(--r3-surface);font:400 14px/1.4 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 body[data-slm-r3-shell] [data-thcs-cd-golden-practice] .practice-toolbar-actions .practice-btn{min-height:42px;border:1px solid var(--r3-line);border-radius:8px;color:var(--r3-primary);background:var(--r3-surface);font-size:14px}
-body[data-slm-r3-shell] [data-thcs-cd-golden-practice] .practice-option{display:flex;align-items:center;gap:10px;min-height:44px;padding:8px 10px;border:1px solid var(--r3-line);border-radius:8px;color:var(--r3-ink);background:var(--r3-surface);font:inherit}
+body[data-slm-r3-shell] [data-thcs-cd-golden-practice] .practice-option{display:flex;align-items:center;gap:10px;min-height:44px;padding:8px 10px;border:1px solid var(--r3-line);border-radius:8px;color:var(--r3-ink);background:var(--r3-surface);font:400 16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 body[data-slm-r3-shell] [data-thcs-cd-golden-practice] .practice-option.is-correct{border-color:#2e7d32;background:color-mix(in srgb,#2e7d32 10%,var(--r3-surface))}
 body[data-slm-r3-shell] [data-thcs-cd-golden-practice] .practice-option.is-wrong{border-color:#c62828;background:color-mix(in srgb,#c62828 10%,var(--r3-surface))}
-body[data-slm-r3-shell] [data-thcs-cd-golden-practice] .practice-question{font:inherit;margin:0 0 12px;overflow-wrap:anywhere}
-body[data-slm-r3-shell] [data-thcs-cd-golden-practice] .practice-stats-panel{padding:8px 0;margin-top:14px;border:0}
+body[data-slm-r3-shell] [data-thcs-cd-golden-practice] .practice-question{font:400 16px/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;margin:0 0 12px;overflow-wrap:anywhere}
+body[data-slm-r3-shell] [data-thcs-cd-golden-practice] .practice-stats-panel{padding:0!important;margin-top:14px;border:0!important;background:transparent!important;box-shadow:none!important}
 body[data-slm-r3-shell] [data-thcs-cd-golden-practice] .practice-toolbar-actions [hidden],body[data-slm-r3-shell] [data-thcs-cd-golden-page$=":tu-kiem-tra"]~[data-readiness-check-v1] .readiness-intro[hidden]{display:none!important}
 body[data-slm-r3-shell] [data-readiness-check-v1][data-slm-r3-end-surface] .readiness-intro[hidden],body[data-slm-r3-shell] [data-readiness-check-v1][data-slm-r3-end-surface] .readiness-card[hidden]{display:none!important}
 body[data-slm-r3-shell] [data-readiness-check-v1][data-slm-r3-end-surface] .readiness-question{font:inherit;margin:0 0 12px;overflow-wrap:anywhere}
@@ -271,3 +272,11 @@ body[data-slm-r3-thcs] [data-slm-written-uniform] [data-slm-r3-catalog-card] .sl
 /* Keep established native Written stem/review typography inside the modal. */
 body[data-slm-r3-thcs] dialog[data-slm-dedicated-written] :is([data-cd01-written-stem],.thpt-r4-formative-reveal),
 body[data-slm-r3-thcs] dialog[data-slm-dedicated-written] :is([data-cd01-written-stem],.thpt-r4-formative-reveal) :is(p,ul,ol,li,div,section,strong,b,h3,h4,h5,table,thead,tbody,tr,th,td){font-size:16px!important;line-height:1.65!important}
+
+/* Owner 14/12: CĐ application uses the existing Golden shell and option scale;
+   no change to canonical option index, grading, receipt or feedback. */
+body[data-slm-r3-thcs] [data-thcs-cd-application][data-slm-application] .topic-micro-question{font:400 16px/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;margin:0 0 12px}
+body[data-slm-r3-thcs] [data-thcs-cd-application][data-slm-application] .topic-micro-option{min-height:44px!important;padding:8px 10px!important;gap:10px!important;border:1px solid var(--r3-line);border-radius:8px;color:var(--r3-ink);background:var(--r3-surface);font:400 16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+body[data-slm-r3-thcs] [data-thcs-cd-application][data-slm-application] [data-slm-r3-answer-badge]{display:grid;place-items:center;flex:none;width:24px;height:24px;border:1px solid var(--r3-line);border-radius:6px;background:var(--r3-surface);color:var(--r3-muted);font-size:12px;line-height:1}
+body[data-slm-r3-thcs] [data-thcs-cd-application][data-slm-application] .topic-micro-option.is-correct{border-color:#2e7d32;background:color-mix(in srgb,#2e7d32 10%,var(--r3-surface))}
+body[data-slm-r3-thcs] [data-thcs-cd-application][data-slm-application] .topic-micro-option.is-wrong{border-color:#c62828;background:color-mix(in srgb,#c62828 10%,var(--r3-surface))}

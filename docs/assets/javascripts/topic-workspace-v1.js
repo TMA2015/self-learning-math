@@ -510,7 +510,7 @@ const mountMicro=(host,card,questions,graph,application=false)=>{
    pager.appendChild(b);
   });
   const prompt=document.createElement("div");prompt.className="topic-micro-question";prompt.textContent=q.question;
-  const opts=document.createElement("div");opts.className="topic-micro-options";opts.setAttribute("role","group");opts.setAttribute("aria-label","Các phương án trả lời");
+  const opts=document.createElement("div");opts.className="topic-micro-options";opts.dataset.slmAnswerLayout="1";opts.setAttribute("role","group");opts.setAttribute("aria-label","Các phương án trả lời");
   const feedback=document.createElement("div");feedback.className="topic-micro-feedback";feedback.hidden=st.selected===null;feedback.setAttribute("aria-live","polite");
   const tutor=document.createElement("div");tutor.className="topic-micro-tutor";tutor.hidden=true;
   const tools=document.createElement("div");tools.className="topic-micro-tools";
@@ -525,7 +525,7 @@ const mountMicro=(host,card,questions,graph,application=false)=>{
   // option evidence still receive the original canonical index.
   const offset=application?Number(q.id.slice(-3))%q.options.length:0;
   const indices=q.options.map((_,i)=>(i+offset)%q.options.length);
-  indices.forEach(i=>{
+  indices.forEach((i,displayIndex)=>{
    const b=make(q.options[i],"topic-micro-option",()=>{
     if(st.selected!==null)return;
     st.selected=i;
@@ -537,6 +537,7 @@ const mountMicro=(host,card,questions,graph,application=false)=>{
     if(i===st.selected&&i!==q.answer)b.classList.add("is-wrong");
     if(i===st.selected)b.setAttribute("aria-pressed","true");
    }
+   if(application){const badge=document.createElement("span");badge.dataset.slmR3AnswerBadge="1";badge.textContent=String.fromCharCode(65+displayIndex);const text=document.createElement("span");text.className="cd01-choice-text";text.textContent=q.options[i];b.replaceChildren(badge,text);}
    opts.appendChild(b);
   });
   if(st.hintsUsed&&!st.hintsCollapsed){
@@ -594,8 +595,9 @@ const mountMicro=(host,card,questions,graph,application=false)=>{
   if(index===questions.length-1&&answered()<questions.length){
    const note=document.createElement("small");note.textContent="Chưa trả lời "+(questions.length-answered())+" câu. Bỏ qua không bị tính sai.";controls.appendChild(note);
   }
-  if(application){const label=document.createElement("strong");label.textContent="Vận dụng";host.append(label,prompt,opts,feedback,tutor);}
-  else host.append(meta,skillOverview(card,questions),pager,skill,prompt,opts,tools,feedback,tutor,controls);typeset(host);
+  if(application){const label=document.createElement("p");label.className="slm-r3-app-head";const strong=document.createElement("strong");strong.textContent="Vận dụng";label.append(strong);const body=document.createElement("div");body.className="slm-r3-app-body";body.append(prompt,opts,feedback,tutor);host.classList.add("slm-r3-application");host.dataset.slmApplication="1";host.append(label,body);}
+  else host.append(meta,skillOverview(card,questions),pager,skill,prompt,opts,tools,feedback,tutor,controls);
+  window.SLMTopicPilotAnswerLayout?.(opts);typeset(host);
  };
  render();
 };

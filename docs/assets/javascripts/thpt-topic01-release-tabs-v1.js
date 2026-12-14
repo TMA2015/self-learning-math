@@ -345,13 +345,16 @@ const bankWrittenSection=(part)=>{
 const bankSubmissionId=()=>{const bytes=new Uint8Array(16);crypto.getRandomValues(bytes);return "thpt-"+(sgkActive()?"sgk-g"+sgkRoute.grade+"-"+sgkRoute.chapter.toLowerCase().replace(/_/g,"-"):bankTopic.toLowerCase())+"-"+Array.from(bytes,b=>b.toString(16).padStart(2,"0")).join("")};
 // Visual R3: one presentation policy for canonical public answer groups.
 // Preserve native inputs, option order, callbacks and scorer. No evidence writes.
+const boundChoiceLayouts=new WeakSet();
 const bankChoiceLayout=group=>{
  group.dataset.slmAnswerLayout="1";
+ if(boundChoiceLayouts.has(group))return;
+ boundChoiceLayouts.add(group);
  let frame=0;
- const labels=()=>[...group.children].filter(n=>n.tagName==="LABEL");
+ const labels=()=>[...group.children].filter(n=>n.matches("label,button.practice-option,button.topic-micro-option"));
  const measure=()=>{
   frame=0;
-  if(!group.isConnected){resize.disconnect();mathChanges.disconnect();return}
+  if(!group.isConnected){resize.disconnect();mathChanges.disconnect();boundChoiceLayouts.delete(group);return}
   const width=group.clientWidth,opts=labels();
   if(!width)return;
   let cols=1;
@@ -366,9 +369,10 @@ const bankChoiceLayout=group=>{
     if(original===null)n.removeAttribute("style");else n.setAttribute("style",original);
     return size;
    });
-   const max=Math.max(...widths),gap=7,phone=window.innerWidth<=480;
-   if(!group.closest("[data-slm-public-formative]")&&!document.body.hasAttribute("data-slm-r3-thcs")&&max+2<=(width-3*gap)/4)cols=4;
-   else if(max+2<=(width-gap)/2&&(!phone||max<=124))cols=2;
+   const max=Math.max(...widths),gap=7;
+   // Owner 14/12: same 4 / 2 / 1 fit policy for public choice surfaces.
+   if(max+2<=(width-3*gap)/4)cols=4;
+   else if(max+2<=(width-gap)/2)cols=2;
   }
   if(group.style.getPropertyValue("--slm-answer-cols")!==String(cols))
    group.style.setProperty("--slm-answer-cols",String(cols));
@@ -381,11 +385,8 @@ const bankChoiceLayout=group=>{
  document.fonts?.ready.then(schedule);
  schedule();
 };
-// Expose the existing layout only on the canonical lower Topic END engines.
-const lowerTopicEndRoute=location.pathname.match(/\/kien-thuc\/(02-so-va-phep-tinh|03-ti-le-ti-le-thuc|04-bieu-thuc-dai-so|05-7-hang-dang-thuc|06-phan-tich-da-thuc|07-phan-thuc-dai-so|08-phuong-trinh-bat-phuong-trinh|09-he-phuong-trinh|10-ham-so-do-thi|11-can-thuc|12-phuong-trinh-bac-hai-viete|13-goc-va-duong-thang|14-tam-giac|15-duong-dong-quy|16-tu-giac|17-thales-dong-dang|18-he-thuc-luong|19-duong-tron|20-hinh-hoc-tong-hop|21-thong-ke|23-xac-suat)\/tu-kiem-tra\/(?:index\.html)?$/);
-if(lowerTopicEndRoute&&document.querySelector(`[data-thcs-cd-golden-page="${lowerTopicEndRoute[1].slice(0,2)}:tu-kiem-tra"]`)&&document.querySelector("[data-readiness-check-v1]")){
- window.SLMTopicPilotAnswerLayout=bankChoiceLayout;
-}
+// The existing presentation policy is shared by public SGK, Topic practice, applications and END.
+window.SLMTopicPilotAnswerLayout=bankChoiceLayout;
 const bankChoices=(root,item,selected,onChange,disabled=false,sgkEnd=false)=>{
  // The existing SGK END shell uses its own answer and choice styling,
  // not the Golden Practice modal fieldset. The canonical input and scorer stay shared.
@@ -1380,6 +1381,6 @@ function initSgkBank(){
  article.dataset.sgkBankReady="1";
 }
 
- const launch=()=>{if(thcsPilotRoute()){init();return}if(sgkActive()){initSgkBank();return}initTopic01Selfcheck();initTopic01Practice();init();bankProgress();};
+ const launch=()=>{for(const group of document.querySelectorAll("[data-slm-answer-layout]"))bankChoiceLayout(group);if(thcsPilotRoute()){init();return}if(sgkActive()){initSgkBank();return}initTopic01Selfcheck();initTopic01Practice();init();bankProgress();};
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",launch,{once:true});else launch();
 })();

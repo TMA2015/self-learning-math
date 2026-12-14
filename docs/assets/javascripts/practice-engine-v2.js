@@ -836,7 +836,10 @@
           button.addEventListener("click", () => this.answer(originalIndex));
           this.optionsEl.appendChild(button);
         });
+        if(this.golden){this.optionsEl.dataset.slmAnswerLayout="1";window.SLMTopicPilotAnswerLayout?.(this.optionsEl);}
       }
+      // Rich input is not a choice grid; keep its original full-width form.
+      if(question.response_type)this.optionsEl.removeAttribute("data-slm-answer-layout");
 
       const tutorBtn = createButton(this.golden?"Trợ giúp":"🤖 Chọn cách được giúp", this.golden?"":"practice-btn-secondary");
       if(this.golden)tutorBtn.dataset.slmR3StandardAction="1";
