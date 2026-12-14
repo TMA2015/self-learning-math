@@ -112,9 +112,11 @@ Ví dụ góc xOy bằng \(110^\circ\), góc xOt bằng \(35^\circ\) và Ot nằ
 Ví dụ góc xOy bằng \(84^\circ\), phân giác Oz chia thành hai góc \(42^\circ\). Để vẽ, đo góc rồi đánh dấu nửa số đo từ một cạnh về phía cạnh còn lại. Để chứng minh, ghi cả vị trí tia và hai góc bằng nhau. Đường thẳng chứa tia phân giác gọi là đường phân giác của góc. Có thể gấp giấy sao cho hai cạnh góc trùng nhau, nếp gấp từ đỉnh cho hướng tia phân giác nằm trong góc. Nếu biết một nửa góc là \(35^\circ\), góc ban đầu bằng \(70^\circ\).
 
 **Ví dụ – Phân giác hai góc kề bù.** Cho Ox, Oz đối nhau, Oy nằm giữa; Om và On lần lượt là phân giác góc xOy và yOz. GT là vị trí các tia và hai phân giác; KL là góc mOn bằng \(90^\circ\). Vì Oy nằm giữa Om và On,
-\[
+
+$$
 \angle mOn=\angle mOy+\angle yOn=\frac{\angle xOy+\angle yOz}{2}=90^\circ.
-\]
+$$
+
 Đây là chứng minh tổng quát, không phụ thuộc số đo riêng. Ngược lại, chỉ có \(\angle xOt=\angle tOy\) chưa đủ: tia đối của tia phân giác trong một góc không bẹt cũng tạo hai góc bằng nhau với hai cạnh, nhưng không nằm giữa hai cạnh.
 
 <div data-thcs-cd-application="GEO13MICRO_006">Vận dụng chưa tải.</div>

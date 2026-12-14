@@ -38,9 +38,11 @@ Trong bài toán có \(x^2-5x=0\), dạng tích \(x(x-5)=0\) giúp nhận ra \(x
 Nếu hệ số là các số nguyên, thường chọn ƯCLN các trị tuyệt đối của hệ số; với mỗi biến xuất hiện ở mọi hạng tử khác 0, lấy số mũ nhỏ nhất. Nếu một biến không xuất hiện ở một hạng tử, số mũ của biến ấy trong hạng tử đó là 0.
 
 Ví dụ \(12x^3y^2-18x^2y^3\). ƯCLN của 12 và 18 là 6; số mũ nhỏ nhất của \(x,y\) đều bằng 2.
-\[
+
+$$
 12x^3y^2-18x^2y^3=6x^2y^2(2x-3y).
-\]
+$$
+
 Kiểm bằng nhân \(6x^2y^2\) trở lại từng hạng tử. Với \(12x^2-18x\), viết \(2x(6x-9)\) không sai nhưng còn nhân tử chung 3; dạng gọn hơn là \(6x(2x-3)\).
 
 <div data-thcs-cd-application="FAC06MICRO_001">Vận dụng chưa tải.</div>
@@ -53,12 +55,14 @@ Kiểm bằng nhân \(6x^2y^2\) trở lại từng hạng tử. Với \(12x^2-18
 Nhân tử chung không nhất thiết là một đơn thức. Hai hạng tử có thể cùng chứa một đa thức trong ngoặc. Nếu hai ngoặc đối nhau, dùng \(a-b=-(b-a)\) trước khi đặt chung.
 
 Ví dụ:
-\[
+
+$$
 \begin{aligned}
 x(a-b)+y(b-a)&=x(a-b)-y(a-b)\\
 &=(a-b)(x-y).
 \end{aligned}
-\]
+$$
+
 Dấu trừ xuất hiện do đổi thứ tự \(b-a\), không được tự bỏ đi. Với \(6x(x-3)+9(3-x)\), đổi dấu rồi đặt chung được \(3(x-3)(2x-3)\).
 
 <div data-thcs-cd-application="FAC06MICRO_002">Vận dụng chưa tải.</div>
@@ -112,12 +116,14 @@ Ví dụ \(x^3+8=(x+2)(x^2-2x+4)\) và \(8x^3-27=(2x-3)(4x^2+6x+9)\). Nhận đ�
 Khi toàn bộ đa thức chưa có nhân tử chung, thử nhóm một số hạng tử để các nhóm có chung một nhân tử. Có thể đổi thứ tự, nhưng giữ nguyên dấu từng hạng tử.
 
 Ví dụ:
-\[
+
+$$
 \begin{aligned}
 ax+ay+bx+by&=a(x+y)+b(x+y)\\
 &=(a+b)(x+y).
 \end{aligned}
-\]
+$$
+
 Với \(x^2+3x+2x+6\), nhóm \((x^2+3x)+(2x+6)\), được \(x(x+3)+2(x+3)=(x+2)(x+3)\). Nhóm chỉ hữu ích nếu tạo được chung một nhân tử hoặc hằng đẳng thức; không ép đặt chung hai ngoặc khác nhau. Có thể có nhiều cách nhóm: \(xy+2x+3y+6=x(y+2)+3(y+2)=(x+3)(y+2)\), hoặc \(y(x+3)+2(x+3)\) cho cùng kết quả. Nếu nhóm thứ hai có dấu trừ, chẳng hạn \(x^2-xy-3x+3y\), viết \(x(x-y)-3(x-y)=(x-3)(x-y)\).
 
 <div data-thcs-cd-application="FAC06MICRO_008">Vận dụng chưa tải.</div>
@@ -155,9 +161,11 @@ Với \(x^3+2x^2-9x-18\), nhóm được \(x^2(x+2)-9(x+2)=(x+2)(x^2-9)=(x+2)(x-
 Ví dụ \(x^2-5x+6=x^2-2x-3x+6=x(x-2)-3(x-2)=(x-2)(x-3)\). Hai số \(-2,-3\) có tổng \(-5\), tích 6.
 
 Với \(ax^2+bx+c\), \(a\ne0\), tìm \(p+q=b,pq=ac\) khi cặp số dễ nhận ra. Ví dụ \(6x^2+11x+3\): chọn \(p=9,q=2\) vì tổng 11, tích 18.
-\[
+
+$$
 6x^2+9x+2x+3=3x(2x+3)+(2x+3)=(3x+1)(2x+3).
-\]
+$$
+
 Kiểm lại bằng nhân. Đây là kỹ thuật bổ trợ; không phải mọi tam thức đều có thể phân tích với hệ số nguyên, không thử cặp số máy móc và không tính nội dung mở rộng này vào Core readiness.
 
 ### 4.3. Ứng dụng của dạng tích

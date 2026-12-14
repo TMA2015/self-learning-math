@@ -250,10 +250,12 @@ Khi so sánh, có thể dùng số trung gian 0 hoặc 1 để tránh quy đồn
 Số đối của \(\frac ab\) là \(-\frac ab=\frac{-a}{b}=\frac a{-b}\). Hai số đối có tổng bằng 0; trừ một phân số là cộng với số đối của nó. Khi cộng hoặc trừ hai phân số khác mẫu, quy đồng trước. Ví dụ: \(\frac12+\frac13=\frac36+\frac26=\frac56\), không phải \(\frac25\). Khi nhân, có thể rút gọn trước để tính nhanh: \(\frac{14}{15}\cdot\frac{25}{28}=\frac12\cdot\frac53=\frac56\).
 
 Tính giao hoán, kết hợp của phép cộng và phép nhân, quy tắc dấu ngoặc và tính phân phối vẫn dùng được cho phân số. Chẳng hạn
-\[
+
+$$
 -\frac27+\frac58+\frac27-\frac18=\frac12,\qquad
 \frac{-3}{5}\cdot\frac27+\frac{-3}{5}\cdot\frac57=-\frac35.
-\]
+$$
+
 Nhóm các số đối, cùng mẫu, hoặc đặt thừa số chung để giảm số bước tính.
 
 Hai phân số có tích bằng 1 là nghịch đảo của nhau. Với \(a,b\ne0\), nghịch đảo của \(\frac ab\) là \(\frac ba\); số 0 không có nghịch đảo. Ví dụ nghịch đảo của \(-\frac35\) là \(-\frac53\). Khi chia chỉ đảo số chia: \(\frac{-2}{3}:\frac49=\frac{-2}{3}\cdot\frac94=-\frac32\). Kiểm lại bằng phép nhân thương với số chia. Tìm số chưa biết bằng phép toán ngược, chẳng hạn \(x\cdot\frac35=\frac9{10}\) thì \(x=\frac9{10}:\frac35=\frac32\).

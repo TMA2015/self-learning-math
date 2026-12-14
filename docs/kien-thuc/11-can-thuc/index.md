@@ -131,13 +131,17 @@ Ví dụ \(\sqrt{12}+\sqrt{27}=2\sqrt3+3\sqrt3=5\sqrt3\). Không viết \(\sqrt2
 > Với \(B>0\), \(\frac A{\sqrt B}=\frac{A\sqrt B}{B}\).
 
 Ví dụ \(\frac2{\sqrt5}=\frac{2\sqrt5}{5}\). Với mẫu có tổng hoặc hiệu, dùng hằng đẳng thức hiệu hai bình phương:
-\[
+
+$$
 (\sqrt A+B)(\sqrt A-B)=A-B^2,\quad A\ge0.
-\]
+$$
+
 Khi \(A\ne B^2\), nhân cả tử và mẫu với liên hợp để khử căn. Ví dụ
-\[
+
+$$
 \frac1{\sqrt5+2}=\frac{\sqrt5-2}{5-4}=\sqrt5-2.
-\]
+$$
+
 Tương tự \(\frac C{\sqrt A+\sqrt B}=\frac{C(\sqrt A-\sqrt B)}{A-B}\) với \(A,B\ge0,A\ne B\); với dấu trừ thì đổi liên hợp thành dấu cộng. Nếu liên hợp bằng 0 nhưng mẫu ban đầu khác 0, tính mẫu trực tiếp, không chia cho 0. Chẳng hạn \(\frac1{\sqrt4+2}=\frac14\).
 
 <div data-thcs-cd-application="RAD11MICRO_016">Vận dụng chưa tải.</div>
@@ -149,17 +153,21 @@ Tương tự \(\frac C{\sqrt A+\sqrt B}=\frac{C(\sqrt A-\sqrt B)}{A-B}\) với \
 Ghi điều kiện của toàn bộ biểu thức ban đầu. Rút gọn từng căn, phân tích tử và mẫu, thực hiện phép tính; giữ điều kiện ngay cả khi mẫu mới đã đơn giản hơn.
 
 Ví dụ với \(x\ge0,x\ne4\),
-\[
+
+$$
 P=\frac{x-4}{\sqrt x-2}-\sqrt x
 =\frac{(\sqrt x-2)(\sqrt x+2)}{\sqrt x-2}-\sqrt x=2.
-\]
+$$
+
 Tại \(x=9\), \(P=2\); tại \(x=4\), biểu thức ban đầu không xác định.
 
 Nhận ra lũy thừa của \(\sqrt x\): với \(x\ge0\), \(\dfrac{x\sqrt x+8}{x-2\sqrt x+4}=\sqrt x+2\), vì tử là tổng hai lập phương và mẫu \((\sqrt x-1)^2+3>0\). Khi hai mẫu là liên hợp, với \(x\ge0,x\ne9\),
-\[
+
+$$
 \frac{\sqrt x}{\sqrt x+3}+\frac{\sqrt x}{\sqrt x-3}
 =\frac{\sqrt x(\sqrt x-3)+\sqrt x(\sqrt x+3)}{x-9}=\frac{2x}{x-9}.
-\]
+$$
+
 Tại \(x=16\), giá trị là \(32/7\).
 
 **Mở rộng — căn lồng căn.**

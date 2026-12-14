@@ -35,10 +35,12 @@ Ví dụ AD=3 cm, AB=5 cm, AC=10 cm. Từ song song suy ra \(AE/10=3/5\), nên A
 Ví dụ AD=2, DB=3, AE=4, EC=6 (cùng đơn vị). Hai tỉ số đều bằng 2/3, suy ra DE song song BC. Tỉ số phải đúng các đoạn tương ứng và các mẫu khác 0. Đây là chiều đảo, không cần biết trước song song.
 
 **Hai đường song song qua một điểm.** P nằm giữa B, C. Qua P kẻ PD song song AC (D thuộc AB), PE song song AB (E thuộc AC). Từ tam giác BAC và tam giác CAB suy ra
-\[
+
+$$
 \frac{AD}{AB}=\frac{CP}{BC},\qquad
 \frac{AE}{AC}=\frac{BP}{BC}.
-\]
+$$
+
 Cộng hai đẳng thức, được \(AD/AB+AE/AC=1\). Ví dụ AB=20, AC=25, BC=30, BP=12 thì AD=12, AE=10. Tứ giác ADPE là hình bình hành vì có hai cặp cạnh đối song song.
 
 <div data-thcs-cd-application="GEO17MICRO_002">Vận dụng chưa tải.</div>
@@ -104,9 +106,11 @@ Giải thích chiều thuận: qua C kẻ đường song song AD, cắt tia BA t
 <span id="moi-lien-he-giua-thales-va-ong-dang"></span>
 
 Nếu D,E nằm trong AB,AC và DE song song BC, các góc tương ứng của ADE và ABC bằng nhau. Kẻ qua E đường song song AB cắt BC tại P. BDEP là hình bình hành, DE=BP. Theo Thales, \(CP/CB=CE/CA\); suy ra \(DE/BC=BP/BC=1-CE/CA=AE/AC=AD/AB\). Vậy \(\triangle ADE\sim\triangle ABC\) theo định nghĩa và
-\[
+
+$$
 AD/AB=AE/AC=DE/BC.
-\]
+$$
+
 Kết luận đồng dạng còn đúng nếu đường song song cắt hai tia kéo dài tương ứng hoặc hai tia đối qua A, miễn tạo thành tam giác không suy biến. Không dùng tỉ số đoạn chia trong khi điểm nằm ngoài cạnh.
 
 <div data-thcs-cd-application="GEO17MICRO_001">Vận dụng chưa tải.</div>

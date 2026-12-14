@@ -55,9 +55,11 @@ Từ cặp đầu, AB/BC=BH/AB, suy ra hệ thức thứ nhất. Từ cặp cu�
 > \(AB\cdot AC=AH\cdot BC\), suy ra \(AH=AB\cdot AC/BC\).
 
 Nếu AB=6, AC=8, BC=10 cm, AH=4,8 cm. Có thể suy thêm (mở rộng)
-\[
+
+$$
 \frac1{AH^2}=\frac{BC^2}{AB^2AC^2}=\frac1{AB^2}+\frac1{AC^2}.
-\]
+$$
+
 Kiểm \(1/4{,}8^2=25/576=1/36+1/64\). Chỉ dùng các hệ thức này trong đúng cấu hình tam giác vuông, đường cao xuống cạnh huyền; không coi công thức nghịch đảo là yêu cầu Core mới.
 
 ## 3. Tỉ số lượng giác
@@ -117,10 +119,12 @@ Tam giác vuông cân cho hàng 45°. Chia tam giác đều cạnh 2 bằng đư
 > Một cạnh góc vuông bằng cạnh huyền nhân sin góc đối hoặc cos góc kề; cũng bằng cạnh góc vuông kia nhân tan góc đối hoặc cot góc kề.
 
 Với ABC vuông A, đặt a=BC, b=AC, c=AB:
-\[
+
+$$
 b=a\sin B=a\cos C=c\tan B=c\cot C,\qquad
 c=a\sin C=a\cos B=b\tan C=b\cot B.
-\]
+$$
+
 Ví dụ c=20 cm và tan B=3/4 thì b=15 cm, a=25 cm. Các công thức suy trực tiếp từ định nghĩa, không cần học thuộc nhiều công thức rời.
 
 <div data-thcs-cd-application="GEO18MICRO_012">Vận dụng chưa tải.</div>

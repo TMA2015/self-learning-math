@@ -151,18 +151,21 @@ Chọn \(A=100,B=3\) để tính \(103\cdot97=100^2-3^2=9991\). Với \(99^2=(10
 **Phối hợp nhiều công thức.** Với \(A=x+y\), \((x+y+z)^2-(x+y-z)^2=4z(x+y)\). Với hai lập phương đối xứng, \((a+b)^3+(a-b)^3=2a^3+6ab^2\) và hiệu hai lập phương đó bằng \(6a^2b+2b^3\). Cộng hoặc trừ theo đúng dấu; chẳng hạn \((x+2y)^3+(x-2y)^3-24xy^2=2x^3\).
 
 Rút gọn \(S=(x+3)^2-(x-3)^2\). Có thể khai triển cả hai bình phương, nhưng nhìn hai ngoặc như \(A,B\) sẽ ngắn hơn:
-\[
+
+$$
 S=[(x+3)-(x-3)][(x+3)+(x-3)]=6\cdot2x=12x.
-\]
+$$
 
 <div data-thcs-cd-application="ID05MICRO_014">Vận dụng chưa tải.</div>
 
 ### 3.3. Chứng minh và tìm giá trị
 
 Để chứng minh một đẳng thức, biến đổi một vế về vế còn lại hoặc đưa cả hai về cùng biểu thức:
-\[
+
+$$
 (a+b)^2+(a-b)^2=2a^2+2b^2.
-\]
+$$
+
 Hai hạng tử \(2ab,-2ab\) triệt tiêu. Thử vài giá trị có thể phát hiện sai, nhưng không chứng minh được đẳng thức đúng với mọi giá trị.
 
 Cho \(x+y=10,xy=21\). Không cần tìm riêng \(x,y\), vì \(x^2+y^2=(x+y)^2-2xy=100-42=58\). Hằng đẳng thức đúng với mọi giá trị thích hợp, còn phương trình chỉ đúng với các giá trị thỏa mãn nó.
