@@ -838,6 +838,11 @@ async function submit(page,card,item){
    assert.equal(await legacySkill.evaluate(n=>getComputedStyle(n).backgroundColor),"rgba(0, 0, 0, 0)");
    const foldStyle=await legacySkill.locator("summary").evaluate(n=>({font:getComputedStyle(n).fontSize,weight:getComputedStyle(n).fontWeight,before:getComputedStyle(n,"::before").display,after:getComputedStyle(n,"::after").display,right:getComputedStyle(n,"::after").right,padding:getComputedStyle(n).paddingRight}));
    assert.deepEqual(foldStyle,{font:"14px",weight:"400",before:"none",after:"block",right:"6px",padding:"24px"},"Legacy Core disclosure typography and single chevron");
+   const roleStyle=async selector=>oldCore.locator(selector).first().evaluate(n=>{const s=getComputedStyle(n);return {font:s.fontSize,weight:s.fontWeight,minHeight:s.minHeight,radius:s.borderRadius}});
+   const questionStyle=await roleStyle(".topic-micro-question");
+   assert.equal(questionStyle.font,"16px");assert.equal(questionStyle.weight,"400");
+   assert.deepEqual(await roleStyle(".topic-micro-option"),{font:"16px",weight:"400",minHeight:"44px",radius:"8px"});
+   assert.deepEqual(await roleStyle(".topic-micro-navigation>.practice-btn-primary"),{font:"14px",weight:"600",minHeight:"44px",radius:"8px"});
    await legacySkill.locator("summary").click();
    assert(await legacySkill.locator(".topic-micro-assessed-skill").isVisible());
    assert.equal(await legacySkill.locator(".topic-core-skill-chip").count(),4,"Preserve coverage");
