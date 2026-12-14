@@ -112,11 +112,12 @@
   function nativeHref(q){
    const u=new URL(safeHref(q.href),location.href);
    if(q.origin==="sgk")u.searchParams.delete("pilotItem");
+   if(q.origin==="legacy"&&!models&&document.body.hasAttribute("data-slm-r3-thcs"))u.pathname=u.pathname.replace(/\/bai-tap\/$/,"/tu-luan/");
    if(q.origin==="legacy"&&models){
     u.pathname=location.pathname.replace(/\/index\.html$/,"/");u.searchParams.set("topic","CT"+q.primaryTopic);u.searchParams.set("pilotItem",q.id);
     return u.href;
    }
-   return q.origin==="sgk"?u.href:q.href;
+   return q.origin==="sgk"||q.origin==="legacy"&&!models?u.href:q.href;
   }
   function followItem(a,q,trigger){
    a.href=nativeHref(q);a.dataset.slmLibraryItem=q.id;
@@ -415,7 +416,8 @@
     native.set(q.id,{card,content});
    }
    mark();const grid=el("div","thpt-r4-grid");grid.dataset.slmWrittenUniform="1";
-   const first=[...native.values()][0]?.card;if(!first)throw Error("THCS_WRITTEN_NATIVE_EMPTY");first.before(grid);
+   const first=[...native.values()][0]?.card;if(first)first.before(grid);else article.append(grid);
+   if(!ordinary.length)grid.after(el("p","","Chưa có bài tự luận."));
    const local=new Map(),base=location.origin+lower[1]+"luyen-tap/tu-luan/";
    ordinary.forEach((q,i)=>{
     if(q.origin==="sgk"){
@@ -482,7 +484,7 @@
  }
  // Owner 05/12 R3 supplement R3: one learning-page header across both paths.
  const sgkLesson=/^sgk\/(?:lop-([6-9]|11|12)\/)?chuong-[ivx]+\/bai-\d+$/.exec(route);
- const lowerTopicLesson=!!lower&&/^kien-thuc\/(?:05-7-hang-dang-thuc|14-tam-giac)$/.test(route)&&!!article.querySelector("[data-thcs-cd-golden-start]");
+ const lowerTopicLesson=!!lower&&/^kien-thuc\/\d{2}-[a-z0-9-]+$/.test(route)&&!!article.querySelector("[data-thcs-cd-golden-start]");
  const topicLesson=lowerTopicLesson||/^chuyen-de\/cd(?:0[1-9]|1[0-9]|2[0-2])\/kien-thuc$/.test(route);
  if(sgkLesson||topicLesson){
   article.dataset.slmR3LessonHeader="1";
@@ -697,7 +699,7 @@
   if(!apply()){const observer=new MutationObserver(()=>{if(apply())observer.disconnect()});observer.observe(surface,{childList:true,subtree:true,attributes:true,attributeFilter:["data-slm-r3-end"]});}
   return;
  }
- const pilotEnd=lower&&route.match(/^kien-thuc\/(05-7-hang-dang-thuc|14-tam-giac)\/tu-kiem-tra$/);
+ const pilotEnd=lower&&route.match(/^kien-thuc\/(\d{2}-[a-z0-9-]+)\/tu-kiem-tra$/);
  if(pilotEnd){
   const title=article.querySelector(":scope > h1"),marker=article.querySelector("[data-readiness-check-v1]");
   if(title&&marker){
@@ -868,9 +870,9 @@
   const title=article.querySelector(":scope > h1");if(title){article.dataset.slmR3ExercisePage="written";title.dataset.slmR3ExerciseTitle="1";}
   const params=new URLSearchParams(location.search),projection=document.getElementById("slm-r3-lower-chapter-projection");
   if(projection){
-   const {items,dedicatedTopics=[]}=JSON.parse(projection.textContent),item=params.get("pilotItem")||location.hash.slice(1).toUpperCase();
+   const {items,dedicatedTopics=[],dedicated=false}=JSON.parse(projection.textContent),item=params.get("pilotItem")||location.hash.slice(1).toUpperCase();
    const raw=JSON.parse(document.getElementById("slm-sgk-public-bank").textContent);
-   if(items.some(q=>q.role==="written"&&dedicatedTopics.includes(q.primaryTopic))){mountDedicatedChapter(items,dedicatedTopics,raw);return;}
+   if(dedicated||items.some(q=>q.role==="written"&&dedicatedTopics.includes(q.primaryTopic))){mountDedicatedChapter(items,dedicatedTopics,raw);return;}
    if(item&&items.some(q=>q.id===item&&q.origin==="sgk")&&raw.items[item]?.exercise_type==="WRITTEN"&&raw.items[item]?.interaction?.auto_grade===false)scrollNativeWritten(item);
    for(const role of ["written","anchor"]){
     const extra=items.filter(q=>q.origin==="legacy"&&q.role===role);if(!extra.length)continue;
@@ -904,7 +906,7 @@
    const kind=sgk?"Toán "+group.dataset.thptGrade:txt(group,".library-cluster-info strong");
    for(const a of group.querySelectorAll("a[data-thpt-filter-item]")){
     const raw=txt(a,".library-topic-name"),search=a.hasAttribute("data-thpt-search-only"),parts=sgk&&!search?raw.split(" · Bài "):[raw];
-    tile(a,txt(a,".library-topic-number"),kind,parts[0],sgk?(parts.length>1?"Bài "+parts.slice(1).join(" · Bài "):"Kiến thức"):(lower&&["5","14"].includes(a.dataset.thptTopic)?"Kiến thức · Luyện tập · Tự luận · Tự kiểm tra":"Kiến thức · Luyện tập · Tự kiểm tra"),sgk&&!search?"Mở chương":"Học");
+    tile(a,txt(a,".library-topic-number"),kind,parts[0],sgk?(parts.length>1?"Bài "+parts.slice(1).join(" · Bài "):"Kiến thức"):(lower?"Kiến thức · Luyện tập · Tự luận · Tự kiểm tra":"Kiến thức · Luyện tập · Tự kiểm tra"),sgk&&!search?"Mở chương":"Học");
    }
   }
   if(sgk){
