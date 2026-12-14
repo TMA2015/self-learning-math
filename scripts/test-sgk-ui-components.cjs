@@ -569,6 +569,17 @@ async function submit(page,card,item){
   assert.equal(await p.evaluate(()=>localStorage.getItem("toan-thcs-practice-v1")),lowerBefore);
   for(const theme of ["default","slate"]){await scheme(theme);await fit();await p.screenshot({path:visualDir+"/lower-c3-inline-algebra-"+engine+"-"+width+"-"+theme+".png"});await visualSample("lower-c3-inline-algebra",algebraCard,theme);}
   if(width===820&&engine==="chromium"){
+   await go("kien-thuc/");await scheme("default");
+   const overview=p.locator("[data-slm-r3-topic-list]"),topicSearch=p.locator("#thcs-topic-search");await overview.waitFor();
+   const overviewCards=overview.locator("a[data-thpt-filter-item]");
+   assert.equal(await overviewCards.count(),25);
+   assert.deepEqual(await overviewCards.evaluateAll(ns=>ns.map(n=>Number(n.dataset.thptTopic))),Array.from({length:25},(_,i)=>i+1));
+   await topicSearch.fill("Chuyên đề 14");await p.waitForFunction(()=>document.querySelectorAll("[data-slm-r3-topic-list] a[data-thpt-filter-item]:not([hidden])").length===1);
+   assert.equal(await overview.locator("a[data-thpt-filter-item]:visible").first().getAttribute("data-thpt-topic"),"14");
+   await visualSample("thcs-topic-overview-search",p.locator(".thpt-r4-screen"),"default");
+   await topicSearch.fill("tam giác");await p.waitForFunction(()=>document.querySelector("[data-thpt-topic='14']")?.hidden===false&&document.querySelector("[data-thpt-topic='5']")?.hidden===true);
+   await topicSearch.fill("");await p.waitForFunction(()=>document.querySelectorAll("[data-slm-r3-topic-list] a[data-thpt-filter-item]:not([hidden])").length===25);
+   await visualSample("thcs-topic-overview-card",overviewCards.first(),"default");await fit();
    // Machine verify every group/count/filter against the exact built projection.
    // Browser exercises the actual shared component, not alternate fixtures.
    for(const models of [false,true]){
@@ -650,6 +661,9 @@ async function submit(page,card,item){
      const practiceOpen=p.locator("button[data-thcs-cd-practice-group]").first();await practiceOpen.waitFor();await practiceOpen.click();
      const practiceModal=p.locator("dialog[data-thcs-cd-practice-dialog][open]");await practiceModal.waitFor();
      const skills=practiceModal.locator(".practice-stats-panel > summary");await skills.waitFor();assert.equal(await skills.innerText(),"Xem tiến độ theo kỹ năng");
+     const decoration=await skills.evaluate(n=>({before:getComputedStyle(n,"::before").display,after:getComputedStyle(n,"::after").position,mask:getComputedStyle(n,"::after").maskImage}));
+     assert.equal(decoration.before,"none","No legacy icon over skill disclosure");
+     assert.equal(decoration.after,"static","Chevron participates in layout");assert.equal(decoration.mask,"none");
      await skills.click();assert.equal(await skills.evaluate(n=>n.parentElement.open),true);await skills.click();
      await visualSample("thcs-practice-skill-"+g.number,skills,"default");
      await practiceModal.locator("[data-thpt-modal-close]").click();await practiceModal.waitFor({state:"hidden"});
@@ -659,6 +673,17 @@ async function submit(page,card,item){
      const sectionHeading=p.locator(".thpt-r4-knowledge-module-panel:not([hidden]) > h2").first();await sectionHeading.waitFor();
      assert((await sectionHeading.evaluate(n=>getComputedStyle(n).backgroundImage)).includes("linear-gradient"),"Golden section heading background");
      await visualSample("thcs-knowledge-heading-"+g.number,sectionHeading,"default");
+     await visualSample("thcs-knowledge-header-"+g.number,p.locator(".topic01-release-nav").first(),"default");
+     await go("kien-thuc/"+files[0]+"/tu-kiem-tra/");
+     const end=p.locator("[data-readiness-check-v1][data-slm-r3-end-surface]");await end.locator("[data-slm-r3-end-question]").waitFor();
+     assert.equal(await p.locator("article > h1[data-slm-r3-exercise-title]").innerText(),"Tự kiểm tra · CĐ"+g.number);
+     assert(await end.locator(".readiness-time").isVisible(),"Timer visible without repeated intro");
+     assert.equal(await end.locator(".readiness-intro:visible,.readiness-result:visible").count(),0);
+     assert.equal(await p.locator("[data-floating-ai],dialog[data-slm-lower-item-modal]").count(),0);
+     const endOption=end.locator(".readiness-option").first();await endOption.click();
+     assert.equal(await end.locator(".readiness-result:visible").count(),0,"No results before Final Submit");
+     assert.equal(await p.evaluate(()=>localStorage.getItem("toan-thcs-practice-v1")),lowerBefore);
+     await visualSample("thcs-self-check-"+g.number,end,"default");await fit();
      await go(topicPath);
      const grid=p.locator("[data-slm-written-uniform]");await grid.waitFor();
      assert.deepEqual(await grid.locator("[data-slm-library-item]").evaluateAll(ns=>ns.map(n=>n.dataset.slmLibraryItem).sort()),ordinary.map(q=>q.id).sort());

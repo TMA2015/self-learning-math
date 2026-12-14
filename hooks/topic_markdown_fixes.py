@@ -596,8 +596,10 @@ def on_page_markdown(markdown, page, config, files):
                 if not assessment:
                     raise RuntimeError("THCS Written pilot assessment boundary: " + src_path)
                 scope = "Phạm vi: kiến thức cơ bản của chuyên đề. Chỉ hiển thị kết quả sau khi nộp bài."
+                if topic == "05":
+                    scope += " Không gồm phần ôn thi vào lớp 10 hoặc nâng cao."
                 if topic == "14":
-                    scope += " Hình vẽ không tạo thêm giả thiết."
+                    scope += " Hình vẽ không tạo thêm giả thiết; chỉ dùng dữ kiện đã cho hoặc đã chứng minh."
                 markdown = markdown.split("\n", 1)[0] + "\n\n" + scope + "\n\n" + assessment[0] + "\n"
             # Retain source scope on existing public Readiness assessments.
             links = (f'<a href="../../{previous}/">← Chuyên đề trước</a>' if previous else '')

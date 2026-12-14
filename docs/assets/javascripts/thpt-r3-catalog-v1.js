@@ -697,6 +697,22 @@
   if(!apply()){const observer=new MutationObserver(()=>{if(apply())observer.disconnect()});observer.observe(surface,{childList:true,subtree:true,attributes:true,attributeFilter:["data-slm-r3-end"]});}
   return;
  }
+ const pilotEnd=lower&&route.match(/^kien-thuc\/(05-7-hang-dang-thuc|14-tam-giac)\/tu-kiem-tra$/);
+ if(pilotEnd){
+  const title=article.querySelector(":scope > h1"),marker=article.querySelector("[data-readiness-check-v1]");
+  if(title&&marker){
+   const label="Tự kiểm tra · CĐ"+pilotEnd[1].slice(0,2);
+   const text=[...title.childNodes].find(n=>n.nodeType===3&&n.textContent.trim());if(text)text.textContent=label;
+   title.dataset.slmR3ExerciseTitle="1";
+   const sync=()=>{
+    const time=marker.querySelector(".readiness-time"),progress=marker.querySelector(".readiness-progress");
+    if(!time||!progress||!marker.hasAttribute("data-slm-r3-end-surface"))return false;
+    progress.before(time);return true;
+   };
+   if(!sync()){const observer=new MutationObserver(()=>{if(sync())observer.disconnect()});observer.observe(marker,{childList:true,subtree:true,attributes:true,attributeFilter:["data-slm-r3-end-surface"]});}
+  }
+  return;
+ }
  const writtenAlias=document.getElementById("slm-r3-lower-topic-written-alias");
  if(writtenAlias){
   const data=JSON.parse(writtenAlias.textContent),match=route.match(/^kien-thuc\/(\d{2})-[a-z0-9-]+\/bai-tap$/);
@@ -888,7 +904,7 @@
    const kind=sgk?"Toán "+group.dataset.thptGrade:txt(group,".library-cluster-info strong");
    for(const a of group.querySelectorAll("a[data-thpt-filter-item]")){
     const raw=txt(a,".library-topic-name"),search=a.hasAttribute("data-thpt-search-only"),parts=sgk&&!search?raw.split(" · Bài "):[raw];
-    tile(a,txt(a,".library-topic-number"),kind,parts[0],sgk?(parts.length>1?"Bài "+parts.slice(1).join(" · Bài "):"Kiến thức"):"Kiến thức · Luyện tập · Tự kiểm tra",sgk&&!search?"Mở chương":"Học");
+    tile(a,txt(a,".library-topic-number"),kind,parts[0],sgk?(parts.length>1?"Bài "+parts.slice(1).join(" · Bài "):"Kiến thức"):(lower&&["5","14"].includes(a.dataset.thptTopic)?"Kiến thức · Luyện tập · Tự luận · Tự kiểm tra":"Kiến thức · Luyện tập · Tự kiểm tra"),sgk&&!search?"Mở chương":"Học");
    }
   }
   if(sgk){

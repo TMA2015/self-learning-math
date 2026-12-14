@@ -260,9 +260,10 @@ body[data-slm-r3-thcs] dialog[data-slm-dedicated-written] :is(.written-help-acti
 body[data-slm-r3-thcs] dialog[data-slm-dedicated-written] .thpt-r4-formative-actions details summary::before{content:none!important}
 /* #1217: use the same neutral disclosure as Golden, only on dedicated Topic pilot Practice. */
 body[data-slm-r3-thcs] dialog[data-thcs-cd-practice-dialog] .practice-stats-panel > summary{display:flex;align-items:center;gap:8px;min-height:42px;padding:8px 12px;border:1px solid var(--r3-line);border-radius:8px;background:var(--r3-surface);color:var(--r3-primary);font-size:14px;font-weight:400;line-height:1.4;cursor:pointer;list-style:none}
+body[data-slm-r3-thcs] dialog[data-thcs-cd-practice-dialog] .practice-stats-panel > summary::before{content:none!important;display:none!important;mask:none!important;background:none!important}
 body[data-slm-r3-thcs] dialog[data-thcs-cd-practice-dialog] .practice-stats-panel > summary::-webkit-details-marker{display:none}
-body[data-slm-r3-thcs] dialog[data-thcs-cd-practice-dialog] .practice-stats-panel > summary::after{content:"";width:8px;height:8px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);margin-left:auto}
-body[data-slm-r3-thcs] dialog[data-thcs-cd-practice-dialog] .practice-stats-panel[open] > summary::after{transform:rotate(225deg)}
+body[data-slm-r3-thcs] dialog[data-thcs-cd-practice-dialog] .practice-stats-panel > summary::after{content:""!important;display:block!important;position:static!important;flex:0 0 8px!important;width:8px!important;height:8px!important;background:none!important;mask:none!important;border:0!important;border-right:1.5px solid currentColor!important;border-bottom:1.5px solid currentColor!important;transform:rotate(45deg)!important;margin:0 2px 0 auto!important}
+body[data-slm-r3-thcs] dialog[data-thcs-cd-practice-dialog] .practice-stats-panel[open] > summary::after{transform:rotate(225deg)!important}
 body[data-slm-r3-thcs] dialog[data-thcs-cd-practice-dialog] .practice-stats-panel > summary:focus-visible{outline:3px solid var(--r3-focus);outline-offset:2px}
 /* Written lists: keep the CTA away from the fixed right-hand Tutor launcher.
    Same alignment for every card, no change to Tutor or its modal context. */
