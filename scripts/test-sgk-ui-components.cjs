@@ -676,7 +676,7 @@ async function submit(page,card,item){
      await visualSample("thcs-knowledge-header-"+g.number,p.locator(".topic01-release-nav").first(),"default");
      await go("kien-thuc/"+files[0]+"/tu-kiem-tra/");
      const end=p.locator("[data-readiness-check-v1][data-slm-r3-end-surface]");await end.locator("[data-slm-r3-end-question]").waitFor();
-     assert.equal(await p.locator("article > h1[data-slm-r3-exercise-title]").innerText(),"Tự kiểm tra · CĐ"+g.number);
+     assert.equal(await p.locator("article > h1[data-slm-r3-exercise-title]").evaluate(n=>[...n.childNodes].filter(x=>x.nodeType===3).map(x=>x.textContent).join("").trim()),"Tự kiểm tra · CĐ"+g.number);
      assert(await end.locator(".readiness-time").isVisible(),"Timer visible without repeated intro");
      assert.equal(await end.locator(".readiness-intro:visible,.readiness-result:visible").count(),0);
      assert.equal(await p.locator("[data-floating-ai],dialog[data-slm-lower-item-modal]").count(),0);
