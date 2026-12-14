@@ -108,9 +108,11 @@ Ví dụ \(4x^2y-7x^2y=-3x^2y\). Hai đơn thức \(x^2y\) và \(xy^2\) cùng b�
 Đa thức nhiều biến là tổng các đơn thức; dấu trừ thuộc về hạng tử đứng sau. Sau khi thu gọn, bậc của đa thức khác 0 là bậc lớn nhất của các hạng tử còn lại.
 
 Ví dụ:
-\[
+
+$$
 4x^2y-xy^2-4x^2y+2xy+3=-xy^2+2xy+3.
-\]
+$$
+
 Đa thức có bậc 3. Với \(x=2,y=-1\), giá trị của \(2xy+y^2\) là \(2\cdot2\cdot(-1)+(-1)^2=-3\). Nếu biểu thức mô tả diện tích, phải giữ điều kiện độ dài dương.
 
 **Ví dụ – Đếm hạng tử có thể có.** Một đa thức thu gọn hai biến x,y có bậc 2 chỉ có thể chứa các phần biến \(x^2,xy,y^2,x,y\) và hạng tử tự do. Tối đa 3 hạng tử bậc 2, 2 hạng tử bậc 1 và 6 hạng tử khác 0 tất cả. Ví dụ \(x^2+xy+y^2+x+y+1\) đạt cả ba giới hạn. Đa thức thu gọn có thể có nhiều hạng tử cùng bậc nhưng không đồng dạng.
@@ -134,21 +136,25 @@ Với đa thức một biến \(3x^2-2x+5-x^2+7x-3\), thu gọn được \(2x^2+
 > Bỏ ngoặc đúng dấu rồi thu gọn các hạng tử đồng dạng. Trừ một đa thức là cộng với đa thức đối của nó: mọi hạng tử bị trừ đều đổi dấu.
 
 Ví dụ:
-\[
+
+$$
 \begin{aligned}
 (2x^2-3x+1)-(x^2+2x-4)
 &=2x^2-3x+1-x^2-2x+4\\
 &=x^2-5x+5.
 \end{aligned}
-\]
+$$
+
 Có thể đặt tính theo cột với đa thức một biến, xếp các hạng tử cùng bậc thẳng cột, chừa vị trí khuyết. Ví dụ:
-\[
+
+$$
 \begin{array}{rrrr}
 3x^3&0x^2&-2x&+5\\
 0x^3&4x^2&+x&-3\\ \hline
 3x^3&4x^2&-x&+2
 \end{array}
-\]
+$$
+
 Đây là tổng của hai dòng đầu. Nếu tính hiệu, đổi dấu toàn bộ dòng dưới trước khi cộng. Phép cộng giao hoán, kết hợp, cộng đa thức 0 không đổi đa thức. Nếu \(P+X=Q\) thì \(X=Q-P\); nếu \(P-X=Q\) thì \(X=P-Q\). Ví dụ \(P=2x^2+x-3,\ Q=5x^2-1\), trường hợp thứ hai cho \(X=-3x^2+x-2\), kiểm \(P-X=Q\). Với nhiều biến, chỉ gộp hạng tử cùng phần biến. Nếu \(X-P=Q\) thì \(X=P+Q\). Có thể tính nhanh bằng giao hoán và kết hợp: \((x-y)+(y-z)+(z-x)=0\), do mọi hạng tử triệt tiêu. Để kiểm một bảng giá trị của hai đa thức, có thể thu gọn tổng hay hiệu trước rồi tính và so với số đã ghi; nếu tổng luôn bằng 20 mà một cột ghi hai giá trị 7 và 14 thì cột đó sai. Chẳng hạn \((4x^2+3xy-2)-(x^2-5xy+4)=3x^2+8xy-6\).
 
 <div data-thcs-cd-application="ALG04MICRO_008">Vận dụng chưa tải.</div>
@@ -166,15 +172,19 @@ Có thể đặt tính theo cột với đa thức một biến, xếp các hạ
 > Dùng tính phân phối \(A(B+C)=AB+AC\). Khi nhân hai đa thức, nhân mỗi hạng tử của đa thức thứ nhất với từng hạng tử của đa thức thứ hai, sau đó thu gọn.
 
 Ví dụ \(2x(3x^2-x+4)=6x^3-2x^2+8x\). Với hai đa thức:
-\[
+
+$$
 (x+2)(x+3)=x^2+3x+2x+6=x^2+5x+6.
-\]
+$$
+
 Có đủ bốn tích, không bỏ sót \(2x\) hoặc 6. Khi đặt tính nhân dọc, mỗi hạng tử ở dòng dưới nhân toàn bộ đa thức ở dòng trên; xếp cùng bậc rồi cộng các tích riêng. Ví dụ \((2x^2-x+3)(x-2)\): tích riêng với -2 là \(-4x^2+2x-6\), tích riêng với x là \(2x^3-x^2+3x\), tổng \(2x^3-5x^2+5x-6\). Nhân đa thức có tính giao hoán, kết hợp, phân phối; bậc tích hai đa thức một biến khác 0 bằng tổng bậc của chúng.
 
 Khi phối hợp nhiều phép tính, làm từng ngoặc rồi thu gọn:
-\[
+
+$$
 2x(x-3)+(x+1)(x-2)=2x^2-6x+x^2-x-2=3x^2-7x-2.
-\]
+$$
+
 **Ví dụ – Rút gọn trước khi giải.** \(3x(x+2)-3x^2=6x\), nên nếu biểu thức bằng 24 thì x=4. Để giải thích trò đoán số, \((x+1)(x+1)-(x-1)(x-1)=4x\) sau khi khai triển; lấy kết quả chia 4 tìm x. Không cần dùng trước hằng đẳng thức lớp 8.
 
 **Ví dụ – Lập đa thức hình học.** Hộp chữ nhật có kích thước x, x+1, x+2 (cm), x>0. Thể tích là \(x(x+1)(x+2)=x^3+3x^2+2x\) cm³; diện tích toàn phần \(2[x(x+1)+x(x+2)+(x+1)(x+2)]=6x^2+12x+4\) cm². Nếu mảnh vườn rộng x m, dài x+4 m, bể vuông cạnh x/2 m nằm trong vườn, diện tích phần còn lại \(x(x+4)-x^2/4=3x^2/4+4x\) m². Phân biệt diện tích phần bỏ đi và diện tích toàn phần.
@@ -196,9 +206,11 @@ Có thể đọc phép phân phối theo chiều ngược: \(ax+ay=a(x+y)\), m�
 > Với hai đơn thức khác 0, chia hệ số và trừ số mũ từng biến khi mọi số mũ ở số bị chia không nhỏ hơn số mũ tương ứng ở số chia. Muốn chia hết đa thức đã thu gọn cho đơn thức khác 0, mỗi hạng tử khác 0 phải chia hết cho đơn thức đó; chia từng hạng tử rồi cộng các thương.
 
 Ví dụ \(12x^5y^3:3x^2y=4x^3y^2\).
-\[
+
+$$
 (6x^3-9x^2+3x):3x=2x^2-3x+1.
-\]
+$$
+
 Kiểm bằng phép nhân. Đa thức 0 chia hết cho đơn thức khác 0, thương 0. Hệ số thương có thể là phân số.
 
 **Ví dụ – Xét chia hết và tìm số mũ.** Cho \(P=12x^4y^2-8x^2y^5\). P không chia hết cho \(3x^3y\) vì hạng tử thứ hai chỉ chứa \(x^2\). Để P chia hết cho \(4x^my^2\), với m nguyên dương, phải có \(m\le4\) và \(m\le2\); vậy m=1 hoặc 2. Khi m=2, thương \(3x^2-2y^3\). Phải thu gọn P trước khi so số mũ: \((x+6x^2y-x-9xy):(3xy)=2x-3\).
@@ -229,9 +241,11 @@ Sắp xếp theo lũy thừa giảm; lấy hạng tử bậc cao nhất của ph
 Thương \(x+3\), dư 0. Kiểm \((x+2)(x+3)=x^2+5x+6\).
 
 **Ví dụ chia có dư.** Chia \(3x^2+4x+2\) cho \(x+1\). Lấy \(3x^2:x=3x\), nhân rồi trừ còn \(x+2\). Lấy \(x:x=1\), nhân rồi trừ còn 1. Dư bậc 0 nhỏ hơn bậc 1 của số chia, nên dừng:
-\[
+
+$$
 3x^2+4x+2=(x+1)(3x+1)+1.
-\]
+$$
+
 Khi khuyết bậc, viết hệ số 0 hoặc chừa cột. Ví dụ chia \(x^3-4x\) cho \(x-2\): trừ \(x^2(x-2)\) được \(2x^2-4x\), trừ \(2x(x-2)\) được 0; thương \(x^2+2x\).
 
 **Ví dụ – Dư phụ thuộc tham số.** Chia \(2x^2+3x-m\) cho \(x-2\): trừ \(2x(x-2)\) còn \(7x-m\), trừ \(7(x-2)\) còn \(14-m\). Thương \(2x+7\), dư \(14-m\); muốn chia hết phải có m=14. Kiểm \(2x^2+3x-14=(x-2)(2x+7)\). Nếu chia \(x^3+2x+1\) cho \(x^2+1\), thương x, dư \(x+1\). Khi chia cho đơn thức mà có hạng tử không chia hết, có thể tách phần chia hết và phần dư: \((6x^3+2x+1):(3x^2)\) có thương \(2x\), dư \(2x+1\). Không bỏ các hạng tử đó. 
