@@ -10,7 +10,7 @@ const UI=new Set([
  "docs/assets/javascripts/floating-ai-tutor-v1.js","docs/assets/javascripts/written-exercise-library-v1.js",
  "docs/assets/javascripts/thpt-r3-catalog-v1.js","docs/assets/javascripts/thpt-topic01-release-tabs-v1.js",
  "docs/assets/javascripts/thpt-g11-supplement-p99-p109-r00.js",
- "docs/assets/stylesheets/thpt-r3-catalog-v1.css","hooks/topic_markdown_fixes.py",
+ "docs/assets/stylesheets/thpt-r3-catalog-v1.css","docs/assets/stylesheets/thpt-topic01-release-v1.css","hooks/topic_markdown_fixes.py",
  "scripts/assemble-thpt-site.cjs","scripts/build-thpt-shared-exercise-projection.py",
  "docs/assets/javascripts/sticky-nav-v1.js","docs/assets/stylesheets/site-design-system.css"
 ]);
@@ -78,6 +78,8 @@ function selfTest(){
  const ui=[["M","docs/assets/stylesheets/thpt-r3-catalog-v1.css"]];
  assert.deepEqual(classify([["M","AGENTS.md"]]),{scope:"METADATA",deploy:false});
  assert.deepEqual(classify(ui),{scope:"SHARED_UI",deploy:true});
+ assert.deepEqual(classify([["M","docs/assets/stylesheets/thpt-topic01-release-v1.css"]]),{scope:"SHARED_UI",deploy:true});
+ for(const status of ["A","D"])assert.equal(classify([[status,"docs/assets/stylesheets/thpt-topic01-release-v1.css"]]).scope,"HOLD");
  assert.deepEqual(classify([["M","docs/kien-thuc/index.md"]]),{scope:"SHARED_UI",deploy:true});
  for(const status of ["A","D"])assert.equal(classify([[status,"docs/kien-thuc/index.md"]]).scope,"HOLD");
  assert.deepEqual(classify([["M","docs/assets/javascripts/written-exercise-library-v1.js"]]),{scope:"SHARED_UI",deploy:true});
@@ -94,6 +96,7 @@ function selfTest(){
  assert.equal(classify([["M","docs/thpt-preview/sgk/chuong-i/bai-1.md"]]).scope,"HOLD_SOURCE");
  const topic=[["M","docs/kien-thuc/10-ham-so-do-thi/index.md"],["M",bankRoot+topicManifest(TOPICS[9])],["A",bankRoot+TOPICS[9]+"-supplement-v1.json"]];
  assert.deepEqual(classify([...topic,...ui]),{scope:"THCS_TOPIC",deploy:true});
+ assert.deepEqual(classify([...topic,["M","docs/assets/stylesheets/thpt-topic01-release-v1.css"]]),{scope:"THCS_TOPIC",deploy:true});
  for(const row of [["D",topic[0][1]],["M","docs/kien-thuc/99-unknown/index.md"],["A",bankRoot+"unknown-v1.json"],["M",bankRoot+"10-ham-so-do-thi-v99.manifest.json"],["M","docs/assets/data/assessment/private.json"],["M","docs/assets/javascripts/learner-evidence-v1.js"],["M","docs/assets/javascripts/thpt-golden-runtime-v1.js"],["A","docs/assets/geometry/13/unknown.svg"],["M","docs/assets/data/written-exercises/written-exercise-library-v1.json"]])assert(classify([...topic,row]).scope.startsWith("HOLD"),row.join(" "));
  console.log("PASS QA plan metadata, shared UI, THCS topic, control and fail-closed source/protected/unknown/delete/duplicate");
 }
@@ -302,7 +305,7 @@ async function browser(base,head,dir){
  const p=plan(base,head);assert(p.scope!=="METADATA");
  // Test the affected component contract first. No historical lesson fixture
  // or new workflow is needed for a shared UI change.
- const uiComponents=new Set(["docs/assets/javascripts/written-exercise-library-v1.js","docs/assets/javascripts/sticky-nav-v1.js","docs/assets/stylesheets/site-design-system.css","docs/assets/javascripts/thpt-r3-catalog-v1.js","docs/assets/stylesheets/thpt-r3-catalog-v1.css","docs/assets/javascripts/thpt-topic01-release-tabs-v1.js","docs/assets/javascripts/thpt-g11-supplement-p99-p109-r00.js","scripts/assemble-thpt-site.cjs","scripts/test-sgk-ui-components.cjs"]);
+ const uiComponents=new Set(["docs/assets/javascripts/written-exercise-library-v1.js","docs/assets/javascripts/sticky-nav-v1.js","docs/assets/stylesheets/site-design-system.css","docs/assets/javascripts/thpt-r3-catalog-v1.js","docs/assets/stylesheets/thpt-r3-catalog-v1.css","docs/assets/stylesheets/thpt-topic01-release-v1.css","docs/assets/javascripts/thpt-topic01-release-tabs-v1.js","docs/assets/javascripts/thpt-g11-supplement-p99-p109-r00.js","scripts/assemble-thpt-site.cjs","scripts/test-sgk-ui-components.cjs"]);
  // Run fast contracts and actual data safety before expensive UI regression.
  // Preserve the same gates and exact candidate; no skip based on historic PASS.
  const projection=path.join(dir,"lower-bank.json");
