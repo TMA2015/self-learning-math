@@ -146,7 +146,53 @@ Khi hệ số chưa đối nhau, chẳng hạn \(\begin{cases}2x+y=5\\3x+2y=8\en
 <span id="34a-cung-mot-he-so-sanh-phuong-phap-the-va-cong-ai-so"></span>
 <span id="loi-7-khong-kiem-tra-lai"></span>
 
-![So sánh phương pháp thế và cộng đại số](../../assets/infographics/09/09-02-the-va-cong-dai-so.svg)
+<div class="grid" aria-label="So sánh phương pháp thế và cộng đại số">
+<div class="card">
+<p><strong>Phương pháp thế</strong></p>
+<ol>
+<li>Rút một ẩn từ một phương trình.</li>
+<li>Thế vào phương trình còn lại.</li>
+<li>Giải phương trình một ẩn.</li>
+<li>Tìm ẩn còn lại.</li>
+<li>Kết luận và kiểm tra nghiệm.</li>
+</ol>
+<p><strong>Nên dùng khi:</strong></p>
+<ul>
+<li>Có hệ số 1 hoặc -1.</li>
+<li>Rút ẩn nhanh, ít tạo phân số.</li>
+</ul>
+</div>
+<div class="card">
+<p><strong>Phương pháp cộng đại số</strong></p>
+<ol>
+<li>Chọn ẩn cần khử.</li>
+<li>Tạo hệ số đối nhau nếu cần.</li>
+<li>Cộng hoặc trừ hai phương trình.</li>
+<li>Giải ẩn còn lại.</li>
+<li>Thế ngược để tìm ẩn thứ hai.</li>
+</ol>
+<p><strong>Nên dùng khi:</strong></p>
+<ul>
+<li>Hệ số đã đối nhau / bằng nhau.</li>
+<li>Chỉ cần nhân với số nhỏ để khử.</li>
+</ul>
+</div>
+</div>
+
+**Chọn phương pháp**
+
+- Có hệ số 1 hoặc -1? → Ưu tiên thế.
+- Hệ số một ẩn đối nhau / bằng nhau? → Ưu tiên cộng đại số.
+- Cần nhân 2, 3,... để tạo hệ số đối? → Cộng đại số.
+- Rút ẩn tạo phân số phức tạp? → Tránh thế nếu có cách gọn hơn.
+
+Mục tiêu: đúng, rõ, gọn — không giải máy móc.
+
+**Kiểm tra nghiệm**
+
+Sau khi tìm được (x; y), thay ngược vào **cả hai phương trình**. Nếu chỉ kiểm tra một phương trình, chưa đủ để kết luận là nghiệm của hệ.
+
+Mẹo: với bài dài, kiểm tra nhanh giúp phát hiện sai dấu hoặc sai phép tính. Nghiệm của hệ = cặp số thỏa mãn đồng thời hai phương trình.
 
 Với hệ \(x+y=5,\ 2x-y=4\), cả hai phương pháp đều đúng, nhưng cộng trực tiếp ít bước hơn. Nếu một phương trình đã viết \(y=2x+1\), thế thường gọn hơn.
 
