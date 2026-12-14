@@ -826,7 +826,22 @@ async function submit(page,card,item){
   await go("kien-thuc/09-he-phuong-trinh/core/");
   const coreTrigger=p.locator(".topic-micro-start").first();await coreTrigger.waitFor();await coreTrigger.click();
   const oldCore=p.locator("dialog.topic-core-dialog[open]");await oldCore.waitFor();
-  for(const theme of ["default","slate"]){await scheme(theme);await checkFrame(oldCore,theme);await fit();await visualSample("lower-c3-core-modal",oldCore,theme);}
+  const legacySkill=oldCore.locator(".topic-micro-panel .topic-micro-skill-details");
+  assert.equal(await oldCore.locator(".topic-micro-panel .topic-core-skill-overview").count(),1,"One disclosure for legacy Core skills");
+  assert.equal(await legacySkill.locator("summary").count(),1);
+  for(const theme of ["default","slate"]){
+   await scheme(theme);await checkFrame(oldCore,theme);await fit();
+   assert.equal(await legacySkill.evaluate(n=>getComputedStyle(n).backgroundColor),"rgba(0, 0, 0, 0)");
+   await legacySkill.locator("summary").click();
+   assert(await legacySkill.locator(".topic-micro-assessed-skill").isVisible());
+   assert.equal(await legacySkill.locator(".topic-core-skill-chip").count(),4,"Preserve coverage");
+   assert.equal(await legacySkill.locator(".topic-micro-assessed-skill").getAttribute("data-primary-skill"),"nghiem-pt-hai-an");
+   await legacySkill.locator("summary").click();
+   await visualSample("lower-c3-core-modal",oldCore,theme);
+  }
+  await oldCore.locator(".topic-micro-page").nth(1).click();
+  assert.equal(await legacySkill.locator(".topic-micro-assessed-skill").getAttribute("data-primary-skill"),"nghiem-he","Update skill on question change");
+  await oldCore.locator(".topic-micro-page").first().click();
   await p.keyboard.press("Escape");await oldCore.waitFor({state:"hidden"});
   await go("hoc-theo-lop/lop-9/chuong-iii/tu-kiem-tra-chuong/?pilotItem="+algebraId);
   await p.locator("[data-slm-r3-end-question]").waitFor();

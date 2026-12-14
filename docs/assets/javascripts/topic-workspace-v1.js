@@ -547,12 +547,12 @@ const mountMicro=(host,card,questions,graph,application=false)=>{
   }
   const q=questions[index],st=records[index],correct=st.selected===q.answer;
   const assessed=primarySkill(q);
-  const skill=document.createElement("details");skill.className="topic-micro-skill-details";
-  const skillSummary=document.createElement("summary");skillSummary.textContent="Xem kỹ năng đang luyện";
+  const skill=skillOverview(card,questions);
+  skill.classList.add("topic-micro-skill-details","slm-r3-progress-fold");
   const skillText=document.createElement("div");skillText.className="topic-micro-assessed-skill";
   skillText.dataset.primarySkill=assessed||"unmapped";
-  skillText.textContent=assessed?skillLabel(assessed):"Kỹ năng đang được hệ thống ghi nhận";
-  skill.append(skillSummary,skillText);
+  skillText.textContent=assessed?"Câu này: "+skillLabel(assessed):"Chưa xác định kỹ năng của câu này";
+  skill.querySelector(".topic-core-skill-body").prepend(skillText);
   const meta=document.createElement("div");meta.className="topic-micro-meta";
   meta.textContent="Câu "+(index+1)+"/"+questions.length+" · "+(q.micro_role==="base"?"Nền tảng":q.micro_role==="trap"?"Bẫy sai điển hình":q.micro_role==="coverage"?"Bổ sung kỹ năng":"Vận dụng");
   const pager=document.createElement("nav");pager.className="topic-micro-pager";pager.setAttribute("aria-label","Chọn câu hỏi");
@@ -635,7 +635,7 @@ const mountMicro=(host,card,questions,graph,application=false)=>{
   if(index===questions.length-1&&answered()<questions.length){
    const note=document.createElement("small");note.textContent="Chưa trả lời "+(questions.length-answered())+" câu. Bỏ qua không bị tính sai.";controls.appendChild(note);
   }
-  host.append(meta,skillOverview(card,questions),pager,skill,prompt,opts,tools,feedback,tutor,controls);
+  host.append(meta,pager,skill,prompt,opts,tools,feedback,tutor,controls);
   window.SLMTopicPilotAnswerLayout?.(opts);typeset(host);
  };
  render();
