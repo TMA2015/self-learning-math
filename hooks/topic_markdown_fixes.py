@@ -87,7 +87,7 @@ def _interactive_only_next_pilot(src_path: str) -> str:
         '<p class="practice-extra-route"><strong>Luyện trình bày trên giấy:</strong> '
         '<a href="../tu-kiem-tra-tu-luan/">Bộ 10 bài tự luận xác suất</a>. '
         'Kết quả tự chấm không ghi đè điểm Tự kiểm tra.</p>'
-        if topic == "CT23" else
+        if topic == "CT23" and os.environ.get("SLM_THCS_CD_GOLDEN_PILOT", "1") != "1" else
         '<p class="practice-extra-route"><strong>Ôn thi theo đề:</strong> '
         + ('<a href="../../../luyen-tap/bai-mau-tieu-bieu/?topic=CT25">Bài mẫu tiêu biểu</a> · '
            if os.environ.get("SLM_THCS_CD_GOLDEN_PILOT", "1") == "1" else
@@ -262,8 +262,26 @@ def _thcs_preview(grade,roman):
         _THCS_PREVIEW[key]=_topic_bank_module().build_thcs_sgk(grade,roman)
     return _THCS_PREVIEW[key]
 
+_THCS_WRITTEN_TOPICS = tuple(sorted({'01-ban-do-chuong-trinh'} | {p.split('/')[1] for p in (*_PILOT_PRACTICE, *_NEXT_PILOT_PRACTICE)}))
+assert len(_THCS_WRITTEN_TOPICS) == 25
+
+
 def on_files(files, config):
     from mkdocs.structure.files import File
+    import os
+    if os.environ.get('SLM_THCS_CD_GOLDEN_PILOT', '1') == '1':
+        for slug in _THCS_WRITTEN_TOPICS:
+            number = slug[:2]
+            uri = f'kien-thuc/{slug}/tu-luan.md'
+            if files.get_file_from_path(uri):
+                raise RuntimeError('THCS Written virtual page collision ' + uri)
+            markdown = (f'# Tự luận · CĐ{number}\n\n'
+                        f'<div class="topic01-release-nav" data-thcs-cd-golden-page="{number}:tu-luan">'
+                        '<nav class="thpt-sgk-lesson-nav" aria-label="Điều hướng chuyên đề">'
+                        '<a href="../../">Tổng quan chuyên đề</a><a href="../">Kiến thức</a>'
+                        '<a href="../bai-tap/">Luyện tập</a><a href="../tu-kiem-tra/">Tự kiểm tra</a></nav></div>\n\n'
+                        '<section data-slm-lower-topic-written="1" id="bai-tu-luan"><div data-slm-lower-topic-items></div></section>\n')
+            files.append(File.generated(config, uri, content=markdown))
     for grade,roman in _thcs_active_profiles():
         pages,_=_thcs_preview(grade,roman)
         for part,markdown in pages.items():
@@ -324,6 +342,9 @@ def on_config(config):
                         kept[label] = prune(target) if isinstance(target, list) else target
                 if kept:
                     result.append(kept)
+                    for slug in _THCS_WRITTEN_TOPICS:
+                        if f'kien-thuc/{slug}/bai-tap.md' in kept.values():
+                            result.append({'Tự luận': f'kien-thuc/{slug}/tu-luan.md'})
             else:
                 result.append(entry)
         return result
@@ -517,9 +538,12 @@ def on_page_markdown(markdown, page, config, files):
                 if topic == "19":
                     scope += " Hình vẽ không tạo thêm giả thiết."
                 markdown = markdown.split("\n", 1)[0] + "\n\n" + scope + "\n\nChỉ hiển thị kết quả sau khi nộp bài.\n\n" + assessment[0] + "\n"
-            links = ('<a href="../">Kiến thức</a>' +
-                     ('<a href="../tu-kiem-tra/">Tự kiểm tra</a>' if part == "bai-tap"
-                      else '<a href="../bai-tap/">Luyện tập</a>'))
+            links = '<a href="../">Kiến thức</a>'
+            if part != "bai-tap":
+                links += '<a href="../bai-tap/">Luyện tập</a>'
+            links += '<a href="../tu-luan/">Tự luận</a>'
+            if part == "bai-tap":
+                links += '<a href="../tu-kiem-tra/">Tự kiểm tra</a>'
             nav = (
                 f'<div class="topic01-release-nav" data-thcs-cd-golden-page="{topic}:{part}">'
                 '<nav class="thpt-sgk-lesson-nav" aria-label="Điều hướng chuyên đề">'
@@ -539,7 +563,7 @@ def on_page_markdown(markdown, page, config, files):
                 if topic == "01":
                     markdown = _roadmap_topic_intro().replace(
                         "Core → Luyện tập tương tác → Tự kiểm tra",
-                        "Kiến thức → Luyện tập → Tự kiểm tra")
+                        "Kiến thức → Luyện tập → Tự luận → Tự kiểm tra")
                 else:
                     markdown = (_interactive_only_pilot(markdown, src_path)
                                 if src_path in _PILOT_PRACTICE else _interactive_only_next_pilot(src_path))
@@ -569,12 +593,45 @@ def on_page_markdown(markdown, page, config, files):
                              '<p><a class="md-button" href="../../../hoc-theo-lop/lop-7/chuong-i/tu-kiem-tra-chuong/">Số hữu tỉ</a> '
                              '<a class="md-button" href="../../../hoc-theo-lop/lop-7/chuong-ii/tu-kiem-tra-chuong/">Số thực</a></p>\n'
                              '</section>\n')
+            # Pilot Written routes reuse the exact assessment marker; remove repeated learner chrome only.
+            dedicated_written = route[1].split("/")[-1] in _THCS_WRITTEN_TOPICS
+            if dedicated_written and part == "tu-kiem-tra" and src_path not in _PAPER_FINAL_ROUTES:
+                assessment = re.search(r'<div data-readiness-check-v1="[^"]+"></div>', markdown)
+                if not assessment:
+                    raise RuntimeError("THCS Written assessment boundary: " + src_path)
+                # Preserve grade-specific scope and supplemental paper entry points.
+                scopes = {
+                    "02": "Phạm vi: KNTT lớp 6 – số tự nhiên, phép tính, chia hết, số nguyên, phân số, số thập phân và phần trăm. Đây là bài kiểm tra phần nền lớp 6, không đánh giá toàn bộ CĐ02 xuyên lớp 6–9.",
+                    "03": "Phạm vi: KNTT Core lớp 6–7, tỉ số, tỉ lệ thức, chia theo tỉ lệ, tỉ lệ thuận/nghịch và phân biệt mô hình. Chỉ làm sau khi học nội dung liên quan; không dùng điểm toàn bài đánh giá riêng một lớp.",
+                    "07": "Phạm vi: KNTT Core; không gồm bài tìm giá trị nguyên, tham số hoặc nâng cao.",
+                    "13": "Phạm vi: KNTT Core lớp 6–7. Không suy giả thiết từ hình vẽ.",
+                    "21": "Phạm vi: KNTT Core lớp 6–9. Chỉ làm sau khi học các chặng liên quan; không dùng điểm toàn bài đánh giá riêng năng lực lớp 6.",
+                    "23": "Phạm vi: KNTT Core lớp 6–8; không gồm sơ đồ cây nhiều bước, biến cố đối, hai xúc xắc hoặc rút không hoàn lại. Chỉ làm phần lớp đã học; không dùng điểm toàn đề đánh giá riêng năng lực lớp 6.",
+                }
+                scope = scopes.get(topic, "Phạm vi: KNTT Core của chuyên đề, không gồm phần ôn thi vào lớp 10 hoặc nâng cao.")
+                if topic in {"14", "15", "16", "17", "18", "19", "20"}:
+                    scope += " Hình vẽ không tạo thêm giả thiết; chỉ dùng dữ kiện đã cho hoặc đã chứng minh."
+                if topic in {"19", "20"}:
+                    scope += " Với hình khối/đo lường, kiểm tra đúng công thức và đơn vị."
+                scope += " Chỉ hiển thị kết quả sau khi nộp bài."
+                extra = ""
+                if topic in {"02", "03", "21", "23"}:
+                    extra += '\n\n[Bài tự kiểm tra trên giấy](tu-kiem-tra-tu-luan.md) — kết quả riêng, không cộng vào bài trắc nghiệm.'
+                if topic == "02":
+                    grade7 = re.search(r'(?s)<section data-slm-cd02-grade7="1">.*?</section>', markdown)
+                    if grade7:
+                        extra += "\n\n" + grade7[0]
+                markdown = markdown.split("\n", 1)[0] + "\n\n" + scope + "\n\n" + assessment[0] + extra + "\n"
             # Retain source scope on existing public Readiness assessments.
             links = (f'<a href="../../{previous}/">← Chuyên đề trước</a>' if previous else '')
             links += (f'<a href="../../{following}/">Chuyên đề sau →</a>' if following else '')
             links += '<a href="../">Kiến thức</a>'
-            links += ('<a href="../tu-kiem-tra/">Tự kiểm tra</a>' if part == "bai-tap"
-                      else '<a href="../bai-tap/">Luyện tập</a>')
+            if part != "bai-tap":
+                links += '<a href="../bai-tap/">Luyện tập</a>'
+            if dedicated_written:
+                links += '<a href="../tu-luan/">Tự luận</a>'
+            if part == "bai-tap":
+                links += '<a href="../tu-kiem-tra/">Tự kiểm tra</a>'
             nav = (f'<div class="topic01-release-nav" data-thcs-cd-golden-page="{topic}:{part}">'
                    '<nav class="thpt-sgk-lesson-nav" aria-label="Điều hướng chuyên đề">'
                    + links + '</nav></div>')
@@ -622,7 +679,10 @@ def on_page_markdown(markdown, page, config, files):
             raise RuntimeError("THCS CĐ Golden canonical boundary: " + src_path)
         links = (f'<a href="../{previous}/">← Chuyên đề trước</a>' if previous else '')
         links += (f'<a href="../{following}/">Chuyên đề sau →</a>' if following else '')
-        links += '<a href="bai-tap/">Luyện tập</a><a href="tu-kiem-tra/">Tự kiểm tra</a>'
+        links += '<a href="bai-tap/">Luyện tập</a>'
+        if src_path.split('/')[1] in _THCS_WRITTEN_TOPICS:
+            links += '<a href="tu-luan/">Tự luận</a>'
+        links += '<a href="tu-kiem-tra/">Tự kiểm tra</a>'
         nav = ('<div class="topic01-release-nav"><nav class="thpt-sgk-lesson-nav" aria-label="Điều hướng chuyên đề">'
                + links + '</nav></div>')
         begin = f'\n\n{nav}\n\n<div data-thcs-cd-golden-start="{topic}" hidden></div>\n'
@@ -647,6 +707,7 @@ def on_page_markdown(markdown, page, config, files):
             f'<a href="../{previous}/">← Chuyên đề trước</a>'
             f'<a href="../{following}/">Chuyên đề sau →</a>'
             '<a href="bai-tap/">Luyện tập</a>'
+            '<a href="tu-luan/">Tự luận</a>'
             '<a href="tu-kiem-tra/">Tự kiểm tra</a></nav></div>'
         )
         # Leave the readable original DOM as fallback; never clone bank content.

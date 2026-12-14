@@ -246,3 +246,28 @@ body[data-slm-r3-shell] [data-thcs-cd-golden-practice] .practice-stats-panel{pad
 body[data-slm-r3-shell] [data-thcs-cd-golden-practice] .practice-toolbar-actions [hidden],body[data-slm-r3-shell] [data-thcs-cd-golden-page$=":tu-kiem-tra"]~[data-readiness-check-v1] .readiness-intro[hidden]{display:none!important}
 body[data-slm-r3-shell] [data-readiness-check-v1][data-slm-r3-end-surface] .readiness-intro[hidden],body[data-slm-r3-shell] [data-readiness-check-v1][data-slm-r3-end-surface] .readiness-card[hidden]{display:none!important}
 body[data-slm-r3-shell] [data-readiness-check-v1][data-slm-r3-end-surface] .readiness-question{font:inherit;margin:0 0 12px;overflow-wrap:anywhere}
+
+/* #1217: equal-height Written tiles using the existing Golden card/grid. */
+body[data-slm-r3-thcs] [data-slm-written-uniform]{grid-auto-rows:1fr;align-items:stretch}
+/* Owner #1217: one compact Written grid and one public modal skin. */
+body[data-slm-r3-thcs] [data-slm-written-uniform] [data-slm-r3-catalog-card]{min-height:144px!important;gap:10px!important;padding:14px!important}
+body[data-slm-r3-thcs] [data-slm-written-uniform] .slm-r3-catalog-head{min-height:46px}
+body[data-slm-r3-thcs] dialog[data-slm-dedicated-written] :is(.written-exercise-card,.thpt-r4-reviewed-formative-card){padding:0!important;line-height:1.65!important;font-size:16px!important}
+body[data-slm-r3-thcs] dialog[data-slm-dedicated-written] :is(.written-rich,[data-cd01-written-stem]){font-size:16px!important;line-height:1.65!important}
+body[data-slm-r3-thcs] dialog[data-slm-dedicated-written] :is(.written-rich,[data-cd01-written-stem]) :is(p,li){font-size:inherit!important;line-height:inherit!important}
+body[data-slm-r3-thcs] dialog[data-slm-dedicated-written] .written-exercise-kicker{display:none}
+body[data-slm-r3-thcs] dialog[data-slm-dedicated-written] :is(.written-help-action,.written-exercise-links a,.thpt-r4-formative-actions summary,.thpt-r4-remediation-link){display:inline-flex!important;box-sizing:border-box;align-items:center;justify-content:center;gap:6px;min-height:42px!important;padding:8px 12px!important;border:1px solid var(--r3-line)!important;border-radius:8px!important;color:var(--r3-primary)!important;background:var(--r3-surface)!important;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;font-size:14px!important;font-weight:400!important;line-height:1.25!important;white-space:normal!important;text-decoration:none!important;box-shadow:none!important}
+body[data-slm-r3-thcs] dialog[data-slm-dedicated-written] .thpt-r4-formative-actions details summary::before{content:none!important}
+/* #1217: use the same neutral disclosure as Golden, only on dedicated Topic pilot Practice. */
+body[data-slm-r3-thcs] dialog[data-thcs-cd-practice-dialog] .practice-stats-panel > summary{display:flex;align-items:center;gap:8px;min-height:42px;padding:8px 12px;border:1px solid var(--r3-line);border-radius:8px;background:var(--r3-surface);color:var(--r3-primary);font-size:14px;font-weight:400;line-height:1.4;cursor:pointer;list-style:none}
+body[data-slm-r3-thcs] dialog[data-thcs-cd-practice-dialog] .practice-stats-panel > summary::before{content:none!important;display:none!important;mask:none!important;background:none!important}
+body[data-slm-r3-thcs] dialog[data-thcs-cd-practice-dialog] .practice-stats-panel > summary::-webkit-details-marker{display:none}
+body[data-slm-r3-thcs] dialog[data-thcs-cd-practice-dialog] .practice-stats-panel > summary::after{content:""!important;display:block!important;position:static!important;flex:0 0 8px!important;width:8px!important;height:8px!important;background:none!important;mask:none!important;border:0!important;border-right:1.5px solid currentColor!important;border-bottom:1.5px solid currentColor!important;transform:rotate(45deg)!important;margin:0 2px 0 auto!important}
+body[data-slm-r3-thcs] dialog[data-thcs-cd-practice-dialog] .practice-stats-panel[open] > summary::after{transform:rotate(225deg)!important}
+body[data-slm-r3-thcs] dialog[data-thcs-cd-practice-dialog] .practice-stats-panel > summary:focus-visible{outline:3px solid var(--r3-focus);outline-offset:2px}
+/* Written lists: keep the CTA away from the fixed right-hand Tutor launcher.
+   Same alignment for every card, no change to Tutor or its modal context. */
+body[data-slm-r3-thcs] [data-slm-written-uniform] [data-slm-r3-catalog-card] .slm-r3-catalog-cta{align-self:flex-start;margin-left:0;margin-right:auto}
+/* Keep established native Written stem/review typography inside the modal. */
+body[data-slm-r3-thcs] dialog[data-slm-dedicated-written] :is([data-cd01-written-stem],.thpt-r4-formative-reveal),
+body[data-slm-r3-thcs] dialog[data-slm-dedicated-written] :is([data-cd01-written-stem],.thpt-r4-formative-reveal) :is(p,ul,ol,li,div,section,strong,b,h3,h4,h5,table,thead,tbody,tr,th,td){font-size:16px!important;line-height:1.65!important}

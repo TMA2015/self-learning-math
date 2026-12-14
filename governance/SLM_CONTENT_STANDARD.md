@@ -49,7 +49,7 @@ Dùng khi làm bài học theo Lớp → Chương → Bài. Trang Kiến thức 
 | Ví dụ | Giới thiệu các dạng toán và phương pháp giải trực tiếp, đề tự đủ, lời giải có suy luận. |
 | Lỗi thường gặp | Sai lầm thực tế, nguyên nhân và cách khắc phục. |
 
-Hai tab đầu đối ứng đủ các ý chính của SGK theo đúng thứ tự. Không bịa mục SGK; không bắt hai tab đồng dạng từng tiểu mục, ví dụ hoặc hình. Core và Luyện tập ở ngoài trang Kiến thức; Tự kiểm tra cuối chương đánh giá phạm vi chương. Học sinh tự chọn tab và hoạt động, không khóa trình tự học.
+Hai tab đầu đối ứng đủ các ý chính của SGK theo đúng thứ tự. Không bịa mục SGK; không bắt hai tab đồng dạng từng tiểu mục, ví dụ hoặc hình. Core và Luyện tập ở ngoài trang Kiến thức; Tự kiểm tra cuối chương đánh giá phạm vi chương. Với SGK THCS, một trang Tự luận mỗi chương tổ chức toàn bộ tự luận thông thường, không giữ tự luận thường trong Luyện tập. Học sinh tự chọn tab và hoạt động, không khóa trình tự học.
 
 - [ ] Đọc đúng SGK và bài Golden phù hợp, xác định các ý chính và phạm vi được giao.
 - [ ] Viết lời giảng và tổng kết đủ bốn tab; ví dụ và Vận dụng đúng vai trò, lỗi thường gặp hữu ích.
@@ -58,12 +58,13 @@ Hai tab đầu đối ứng đủ các ý chính của SGK theo đúng thứ t�
 
 ## 3. Checklist biên soạn Chuyên đề
 
-Mỗi Chuyên đề có một bản thảo Kiến thức canonical. Chuyên đề tổ chức kiến thức SGK theo trục dọc, giúp học sinh hệ thống hóa, kết nối kiến thức và ôn tổng hợp. Có đúng ba trang:
+Mỗi Chuyên đề có một bản thảo Kiến thức canonical. Chuyên đề tổ chức kiến thức SGK theo trục dọc, giúp học sinh hệ thống hóa, kết nối kiến thức và ôn tổng hợp. THPT giữ đúng ba trang hiện hành; THCS có bốn trang theo quyết định Owner 13/12/2026 (#1217):
 
 | Trang | Nội dung cần có |
 |---|---|
 | Kiến thức | Mảng toán học theo trình tự hợp lý; lời giảng, phát biểu chuẩn, ví dụ, Vận dụng/Đối chiếu và lỗi thường gặp tại nơi phù hợp. |
-| Luyện tập | Chỉ bài tương tác và tự luận thông thường; Core là cấp độ đầu tiên của Luyện tập, tiếp đến vận dụng, phối hợp và nâng cao theo quy cách hiện hành. Không có trang Core riêng; bài mỏ neo tổ chức trong Thư viện. |
+| Luyện tập | THCS chỉ bài tương tác; THPT giữ cấu trúc hiện hành. Core là cấp độ đầu tiên, tiếp đến vận dụng, phối hợp và nâng cao theo quy cách hiện hành. Không có trang Core riêng; bài mỏ neo tổ chức trong Thư viện. |
+| Tự luận (THCS) | Một trang mỗi CĐ, toàn bộ tự luận thường dưới dạng thẻ thống nhất; cùng nguồn chuẩn với SGK khi placement phù hợp. |
 | Tự kiểm tra | Câu hỏi đánh giá phạm vi Chuyên đề, nộp toàn lượt và nhận kết quả đúng mode. |
 
 Không ghép nguyên các bài SGK thành Chuyên đề; tổ chức từ nền đến kiến thức mới, từ dễ đến khái quát hoặc từ vấn đề đến công cụ; mở mảng mới bằng liên hệ có nghĩa với mảng trước khi phù hợp. Đủ kiến thức bắt buộc trong phạm vi. Một bài SGK có thể thuộc nhiều CĐ; xác minh bằng nội dung thực, không chỉ đếm ID. Dùng Golden Adaptive Knowledge Tabs theo số mảng thực tế, không ép mỗi CĐ có cùng số mục. Với 25 CĐ THCS theo quyết định Owner 11/12/2026 (#1217), hai mục bản thảo “Các dạng bài cần nắm vững” và “Dạng bài thi vào lớp 10” (CĐ22: bài tập chuyển tiếp) giữ đầy đủ tại nguồn canonical để đối chiếu độ phủ; không đưa lại vào tab hoặc DOM ẩn của trang Kiến thức. Bảo toàn ID liên kết lịch sử và kiểm các đích bài tập theo vai trò thực.

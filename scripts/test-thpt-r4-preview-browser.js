@@ -91,7 +91,8 @@ async function thcsUi(browser,engine){
     assert.equal(await end.locator("[data-cd01-bank-review]").count(),0,"END early disclosure");await fit();
     await lower.screenshot({path:"thpt-r4-visual-qa/thcs-end-"+width+"-"+theme+"-"+engine+".png"});
     await go("hoc-theo-lop/lop-6/chuong-i/tu-luan/");await lower.locator("[data-sgk-bank-ready='1']").waitFor();await scheme(theme);
-    const card=lower.locator("[data-thpt-written-canonical]").first();
+    const writtenTrigger=lower.locator("[data-slm-written-uniform] [data-slm-library-item]").first();await writtenTrigger.click();
+    const card=lower.locator("dialog[data-slm-lower-item-modal][open] .thpt-r4-reviewed-formative-card");await card.waitFor();
     await card.locator('details[data-cd01-disclosure="solution"] summary').click();
     await card.locator('[data-cd01-written-section="rubric"]').waitFor();await fit();
     const typography=await card.evaluate(c=>{
