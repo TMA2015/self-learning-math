@@ -2,6 +2,41 @@
   "use strict";
   const base=()=>{const m=location.pathname.match(/^\/(roadmap-toan-thcs|self-learning-math)\//);return m?"/"+m[1]+"/":"/";};
   const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;};
+  // Preserve the approved append-only catalog and P2 source lock. Only the
+  // learner-visible legacy Core destination changes; each reviewed item is
+  // mapped to an existing knowledge anchor, including cross-topic reviews.
+  const coreReviewTargets=Object.freeze({
+    "10": {"WX10-FUN-001":"35-ham-so-bac-nhat","WX10-FUN-002":"38-mo-rong-o-thi-y-ax2","WX10-FUN-003":"37-mo-rong-entrance10-giao-iem-cua-hai-o-thi"},
+    "11": {"WX11-RAD-001":"32-ieu-kien-xac-inh","WX11-RAD-002":"32-truc-can-thuc-o-mau","WX09-SYS-007":"34-khai-phuong-mot-tich","WX11-RAD-003":"34-khai-phuong-mot-tich","WX11-RAD-004":"33a-mo-rong-entrance10-binh-phuong-hai-ve-va-phuong-trinh-chua-can"},
+    "12": {"WX12-QUA-001":"32-biet-thuc","WX12-QUA-002":"31-tong-va-tich-hai-nghiem","WX12-QUA-003":"43-dau-nghiem-va-tham-so-mo-rong"},
+    "13": {"WX13-LIN-001":"37-hai-uong-thang-song-song","WX13-LIN-002":"38-tinh-chat-cua-hai-uong-thang-song-song","WX13-LIN-003":"31-iem-uong-thang-tia-va-oan-thang"},
+    "14": {"WX14-TRI-001":"truong-hop-canh-canh-canh-ccc","WX14-TRI-002":"truong-hop-canh-goc-canh-cgc","WX14-TRI-003":"36-bat-ang-thuc-tam-giac"},
+    "15": {"WX15-CEN-001":"31-trung-tuyen-va-trong-tam","WX15-CEN-002":"33-phan-giac-va-tam-noi-tiep"},
+    "16": {"WX16-QUAD-001":"33-hinh-binh-hanh","WX16-QUAD-002":"quan-he-giua-cac-tu-giac-ac-biet","WX16-QUAD-003":"35-hinh-thoi","WX16-QUAD-004":"13-hinh-thang-can"},
+    "17": {"WX17-SIM-001":"32-inh-ly-thales-ao","WX17-SIM-002":"34-tam-giac-ong-dang","WX17-SIM-003":"33a-tinh-chat-uong-phan-giac-trong-tam-giac"},
+    "18": {"WX18-TRI-001":"33-ti-so-luong-giac-cua-goc-nhon","WX18-TRI-002":"35-goc-nang-va-goc-ha","WX18-TRI-003":"31-inh-ly-pythagore"},
+    "19": {"WX19-CIR-001":"36a-o-dai-cung-dien-tich-hinh-quat-va-hinh-vanh-khuyen","WX19-CIR-002":"34-tu-giac-noi-tiep","WX19-CIR-003":"31-goc-o-tam-va-goc-noi-tiep","WX19-CIR-004":"32-quan-he-giua-day-va-tam"},
+    "20": {"WX20-GEO-001":"hinh-hop-chu-nhat","WX20-GEO-002":"hinh-non","WX20-GEO-003":"12-chu-vi-va-dien-tich"},
+    "21": {"WX21-STA-001":"35-bieu-o-cot","WX21-STA-002":"36a-bieu-o-cot-kep-va-bieu-o-hinh-quat-tron"},
+    "23": {"WX23-PRO-001":"34a-xac-suat-thuc-nghiem","WX23-PRO-002":"34-xac-suat-co-ien","WX23-PRO-003":"32-khong-gian-mau"},
+    "24": {"WX24-MOD-001":"31-mo-hinh-hoa-toan-hoc","WX24-MOD-002":"31-mo-hinh-hoa-toan-hoc"},
+    "02": {"WX02-NUM-001":"38-ucln-va-bcnn","WX02-NUM-002":"311-phan-tram","WX02-NUM-003":"cong-tru","WX02-NUM-004":"32-so-oi-va-gia-tri-tuyet-oi"},
+    "03": {"WX03-RAT-001":"34-day-ti-so-bang-nhau","WX03-RAT-002":"37-ai-luong-ti-le-nghich","WX09-SYS-004":"310-ti-so-phan-tram"},
+    "04": {"WX04-ALG-001":"cong-tru-a-thuc","WX04-ALG-002":"chia-on-thuc-va-a-thuc-trong-truong-hop-chia-het","WX04-ALG-003":"nhan-on-thuc-voi-a-thuc"},
+    "05": {"WX05-IDN-001":"31-binh-phuong-cua-mot-tong","WX05-IDN-002":"33-hieu-hai-binh-phuong","WX05-ENT-001":"38-bang-tong-hop-7-cong-thuc","WX05-ENT-002":"31-binh-phuong-cua-mot-tong","WX05-CH-001":"34-lap-phuong-cua-mot-tong"},
+    "06": {"WX06-FAC-001":"33-phuong-phap-1-at-nhan-tu-chung","WX06-FAC-002":"37-phuong-phap-4-phoi-hop-nhieu-phuong-phap","WX06-CH-001":"37-phuong-phap-4-phoi-hop-nhieu-phuong-phap"},
+    "07": {"WX07-RAT-001":"22-rut-gon-va-tinh-gia-tri","WX07-RAT-002":"23-quy-ong-mau-thuc","WX07-ENT-001":"22-rut-gon-va-tinh-gia-tri","WX07-CH-001":"23-quy-ong-mau-thuc"},
+    "08": {"WX08-EQI-001":"33-phuong-trinh-chua-an-o-mau","WX08-EQI-002":"35-bat-phuong-trinh-bac-nhat-mot-an","WX08-EQI-003":"32-phuong-trinh-tich"},
+    "09": {"WX24-MOD-002":"41-chon-an-va-lap-quan-he","WX09-SYS-001":"phuong-phap-cong-ai-so","WX09-SYS-002":"41-chon-an-va-lap-quan-he","WX09-SYS-003":"42-mo-hinh-so-chuyen-ong-va-nang-suat","WX09-SYS-004":"41-chon-an-va-lap-quan-he","WX09-SYS-005":"phuong-phap-the","WX09-SYS-006":"42-mo-hinh-so-chuyen-ong-va-nang-suat","WX09-SYS-007":"phuong-phap-the","WX09-SYS-008":"mo-rong-kiem-tra-nhanh-so-nghiem-ma-khong-can-chia-he-so","WX09-SYS-009":"phuong-phap-the"}
+  });
+  const reviewLink=(exercise,link)=>{
+    const m=link.href.match(/^\.\.\/kien-thuc\/(\d{2})-([a-z0-9-]+)\/core\/?$/);
+    const anchor=m&&coreReviewTargets[m[1]]?.[exercise.exercise_id];
+    if(!anchor)return link;
+    let label=link.label.replace(/\bCT(\d{2})/g,"CĐ$1").replace(/\s*[–—-]\s*Core(?: theo chặng)?$/u,"").replace(/\s+Core(?: theo chặng)?/gu,"");
+    if(/^(?:Ôn )?CĐ\d{2}$/u.test(label))label="Ôn kiến thức "+label.replace(/^Ôn /,"");
+    return {href:"../kien-thuc/"+m[1]+"-"+m[2]+"/#"+anchor,label};
+  };
   const renderRich=(root,text)=>{
     if(window.RoadmapRichMath?.render)window.RoadmapRichMath.render(text,root);
     else root.textContent=String(text||"");
@@ -188,7 +223,7 @@
 
      const help=makeHelpPanel(card,x);
     const links=el("div","written-exercise-links");
-    x.remediation_links.forEach(l=>{const a=el("a","",l.label+" →");a.href=base()+l.href.replace(/^\.\.\//,"");links.appendChild(a);});
+    x.remediation_links.forEach(l=>{const target=reviewLink(x,l),a=el("a","",target.label+" →");a.href=base()+target.href.replace(/^\.\.\//,"");links.appendChild(a);});
 
     if(compact){
       card.dataset.thptCanonicalItem=x.exercise_id;

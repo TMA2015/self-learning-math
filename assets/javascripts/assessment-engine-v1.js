@@ -93,7 +93,12 @@
     return "REVIEW_RECOMMENDED";
   };
 
-  const stateCopy = (state) => {
+  const stateCopy = (state, golden=false) => {
+    if(golden){
+      if(state==="READY")return {title:"Nắm khá chắc phần đã kiểm tra",text:"Hãy chữa các câu sai trước khi tiếp tục học."};
+      if(state==="REVIEW_RECOMMENDED")return {title:"Nên luyện thêm",text:"Ôn lại các kỹ năng còn sai rồi thử lại."};
+      return {title:"Chưa đủ câu trả lời",text:"Hãy làm thêm các câu chưa trả lời để tự đánh giá rõ hơn."};
+    }
     if (state === "READY") return {
       title: "Sẵn sàng học tiếp",
       text: "Kết quả Core hiện tại cho thấy bạn đã xử lý được phần lớn yêu cầu cốt lõi. Hãy chữa các câu sai rồi có thể tiếp tục Roadmap."
@@ -297,7 +302,7 @@
         warning.setAttribute("role", "alert");
         warning.textContent = persistence.reason === "CORRUPT_PREVIOUS_DATA"
           ? "Dữ liệu tự kiểm tra cũ không đọc được. Hệ thống không ghi đè dữ liệu cũ; kết quả lần này chưa được lưu."
-          : "Kết quả đã được tính trên màn hình nhưng chưa lưu được vào thiết bị. Lượt này không có trong lịch sử Readiness.";
+          : this.golden?"Kết quả đã được tính nhưng chưa lưu được trên thiết bị. Lượt này không có trong lịch sử tự kiểm tra.":"Kết quả đã được tính trên màn hình nhưng chưa lưu được vào thiết bị. Lượt này không có trong lịch sử Readiness.";
         this.resultEl.prepend(warning);
       }
     }
@@ -330,7 +335,7 @@
     renderResult(attempt) {
       this.cardEl.hidden = true;
       if(this.golden){this.jumpEl.replaceChildren();this.jumpEl.hidden=true;this.navEl.replaceChildren();this.navEl.hidden=true;}
-      const copy = stateCopy(attempt.readiness_state);
+      const copy = stateCopy(attempt.readiness_state,this.golden);
       const percent = Math.round(attempt.accuracy * 100);
       const minutes = Math.floor(attempt.duration_seconds / 60);
       const seconds = String(attempt.duration_seconds % 60).padStart(2, "0");
@@ -364,7 +369,7 @@
         const a = document.createElement("a");
         a.className = "readiness-action-link";
         a.href = `${siteRootFromPath()}/kien-thuc/${this.data.topic.id}/bai-tap/?focus=${encodeURIComponent(skill)}&mode=remediation`;
-        a.textContent = `🎯 Luyện lại: ${this.data.skill_labels?.[skill] || skill}`;
+        a.textContent = `${this.golden?"":"🎯 "}Luyện lại: ${this.data.skill_labels?.[skill] || skill}`;
         actions.appendChild(a);
       });
       const retry = createButton(this.golden?"Làm lại":"Làm lại Readiness Check", "readiness-btn-secondary");

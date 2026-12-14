@@ -588,7 +588,7 @@
    if(practice){
     // Source-linked Written library navigation for G10/11: generated only from the existing canonical index.
     if(lower){
-     const card=el("a","thpt-r4-tile");card.href=site+here+"tu-luan/";tile(card,"≡","Thư viện","Bài tự luận","","Mở thư viện");mark();surface.after(card);
+     const card=el("a","thpt-r4-tile");card.href=site+here+"tu-luan/";tile(card,"≡","","Bài tự luận","","Mở bài tự luận");mark();surface.after(card);
     }
     const data=document.getElementById("slm-r3-practice-written-links");
     if(data){
@@ -911,7 +911,7 @@
    const kind=sgk?"Toán "+group.dataset.thptGrade:txt(group,".library-cluster-info strong");
    for(const a of group.querySelectorAll("a[data-thpt-filter-item]")){
     const raw=txt(a,".library-topic-name"),search=a.hasAttribute("data-thpt-search-only"),parts=sgk&&!search?raw.split(" · Bài "):[raw];
-    tile(a,txt(a,".library-topic-number"),kind,parts[0],sgk?(parts.length>1?"Bài "+parts.slice(1).join(" · Bài "):"Kiến thức"):(lower?"Kiến thức · Luyện tập · Tự luận · Tự kiểm tra":"Kiến thức · Luyện tập · Tự kiểm tra"),sgk&&!search?"Mở chương":"Học");
+    tile(a,txt(a,".library-topic-number"),kind,parts[0],sgk?(parts.length>1?"Bài "+parts.slice(1).join(" · Bài "):"Kiến thức"):(lower?"":"Kiến thức · Luyện tập · Tự kiểm tra"),sgk&&!search?"Mở chương":"Học");
    }
   }
   if(sgk){

@@ -420,11 +420,22 @@
     return shuffle(selected);
   };
 
+  // Learner-facing display only. The bank labels, group IDs and skill placement stay canonical.
+  const topicGroupTitle=(bank,group)=>{
+    const label=group.label.replace(/^[A-Z]\.\s*/,"");
+    const topic=bank.topic?.id;
+    if(topic==="13-goc-va-duong-thang"&&group.id==="E"&&label==="Core-Support: vuông góc – song song")return "Luyện thêm về vuông góc và song song";
+    if(topic==="14-tam-giac"&&group.id==="S"&&label==="Core-Support / kết nối")return "Luyện thêm về tam giác";
+    if(topic==="15-duong-dong-quy"&&group.id==="S"&&label==="Core-Support")return "Luyện thêm về các đường đồng quy";
+    if(topic==="20-hinh-hoc-tong-hop"&&group.id==="kntt-core-hinh-phang"&&label==="KNTT Core – hình phẳng và đối xứng")return "Hình phẳng và đối xứng";
+    if(topic==="20-hinh-hoc-tong-hop"&&group.id==="kntt-core-hinh-khoi"&&label==="KNTT Core – hình khối")return "Hình khối";
+    return label;
+  };
   const buildTopicPracticeGroups=bank=>{
     const all=bank.questions;
     if(!all.length||!Array.isArray(bank.skill_groups)||!bank.skill_groups.length)throw Error("Topic practice groups missing");
     const skills=[...new Set(all.flatMap(questionSkills))],configured=buildSkillGroups(bank,skills);
-    const groups=configured.map(g=>({id:g.id,title:g.label.replace(/^[A-Z]\.\s*/,""),pool:all.filter(q=>g.skills.includes(questionSkills(q)[0]))})).filter(g=>g.pool.length);
+    const groups=configured.map(g=>({id:g.id,title:topicGroupTitle(bank,g),pool:all.filter(q=>g.skills.includes(questionSkills(q)[0]))})).filter(g=>g.pool.length);
     const untagged=all.filter(q=>!questionSkills(q).length);
     if(untagged.length)groups.push({id:"legacy-untagged",title:"Bài luyện bổ sung",pool:untagged});
     if(new Set(["all",...groups.map(g=>g.id)]).size!==groups.length+1)throw Error("Topic practice group identity");
@@ -836,7 +847,10 @@
           button.addEventListener("click", () => this.answer(originalIndex));
           this.optionsEl.appendChild(button);
         });
+        if(this.golden){this.optionsEl.dataset.slmAnswerLayout="1";window.SLMTopicPilotAnswerLayout?.(this.optionsEl);}
       }
+      // Rich input is not a choice grid; keep its original full-width form.
+      if(question.response_type)this.optionsEl.removeAttribute("data-slm-answer-layout");
 
       const tutorBtn = createButton(this.golden?"Trợ giúp":"🤖 Chọn cách được giúp", this.golden?"":"practice-btn-secondary");
       if(this.golden)tutorBtn.dataset.slmR3StandardAction="1";
@@ -845,7 +859,7 @@
       this.actionsEl.appendChild(tutorBtn);
 
       if (Array.isArray(question.hints) && question.hints.length) {
-        const hintBtn = createButton("💡 Xem gợi ý", "practice-btn-secondary");
+        const hintBtn = createButton("Xem gợi ý", "practice-btn-secondary");
         hintBtn.setAttribute("aria-expanded", "false");
         hintBtn.addEventListener("click", () => this.showNextHint(question, hintBtn));
         this.actionsEl.appendChild(hintBtn);
@@ -877,17 +891,17 @@
       panel.hidden = false;
       panel.innerHTML = "";
       const title = document.createElement("strong");
-      title.textContent = "📘 Em muốn được hỗ trợ thế nào?";
+      title.textContent = "Em muốn được hỗ trợ thế nào?";
       const note = document.createElement("p");
       note.className = "practice-tutor-note";
-      note.textContent = window.RoadmapGemini?.isConfigured() ? "Lời giải có sẵn và Gemini là hai nguồn khác nhau. Gemini chỉ gửi bài hiện tại sau khi em chủ động bấm hỏi." : "Bản offline dùng lời giải và gợi ý có trong ngân hàng; Gemini đang chờ hoàn thiện cấu hình.";
+      note.textContent = window.RoadmapGemini?.isConfigured() ? "Lời giải có sẵn và Gemini là hai nguồn khác nhau. Gemini chỉ gửi bài hiện tại sau khi em chủ động bấm hỏi." : "Em có thể dùng các gợi ý và lời giải có sẵn.";
       const choices = document.createElement("div");
       choices.className = "practice-tutor-choices";
       const modes = [
-        ["HINT", "💡 Gợi ý nhỏ", "Chỉ gợi hướng để em tự thử."],
-        ["STEP_BY_STEP", "🪜 Hướng dẫn từng bước", "Xem lần lượt các gợi ý hiện có."],
-        ["FULL_SOLUTION", "📖 Xem lời giải hiện có", "Có thể mở ngay, không phải dùng hết gợi ý."],
-        ["TEACH_FROM_START", "🎓 Giảng lại từ đầu", "Trở về bài học và ví dụ mẫu." ]
+        ["HINT", "Gợi ý nhỏ", "Chỉ gợi hướng để em tự thử."],
+        ["STEP_BY_STEP", "Hướng dẫn từng bước", "Xem lần lượt các gợi ý hiện có."],
+        ["FULL_SOLUTION", "Xem lời giải", "Có thể mở ngay, không phải dùng hết gợi ý."],
+        ["TEACH_FROM_START", "Giảng lại từ đầu", "Trở về bài học và ví dụ mẫu." ]
       ];
       modes.forEach(([mode, label, description]) => {
         const button = createButton(label, "practice-btn-secondary practice-help-choice");
@@ -895,7 +909,7 @@
         button.addEventListener("click", () => this.showHelpMode(question, mode));
         choices.appendChild(button);
       });
-      const diagnosis = createButton("🧭 Gợi ý theo tiến độ · QA offline", "practice-btn-secondary");
+      const diagnosis = createButton("Gợi ý theo tiến độ", "practice-btn-secondary");
       diagnosis.addEventListener("click", () => this.askTutor(question, diagnosis));
       panel.append(title, note, choices, diagnosis);
     }
@@ -908,10 +922,10 @@
       panel.innerHTML = "";
       const title = document.createElement("strong");
       title.textContent = ({
-        HINT: "💡 Gợi ý nhỏ",
-        STEP_BY_STEP: "🪜 Hướng dẫn từng bước",
-        FULL_SOLUTION: "📖 Lời giải từ ngân hàng",
-        TEACH_FROM_START: "🎓 Học lại từ đầu"
+        HINT: "Gợi ý nhỏ",
+        STEP_BY_STEP: "Hướng dẫn từng bước",
+        FULL_SOLUTION: "Lời giải",
+        TEACH_FROM_START: "Học lại từ đầu"
       })[mode];
       panel.appendChild(title);
       const info = document.createElement("p");
@@ -1168,7 +1182,7 @@
         this.hintsEl.hidden = this.hintsCollapsed;
         button.setAttribute("aria-expanded", String(!this.hintsCollapsed));
         button.textContent = this.hintsCollapsed
-          ? `💡 Xem lại gợi ý (${this.hintLevel}/${question.hints.length})`
+          ? `Xem lại gợi ý (${this.hintLevel}/${question.hints.length})`
           : "▴ Thu gọn gợi ý";
         if (!this.hintsCollapsed) typeset(this.hintsEl);
         return;
@@ -1191,7 +1205,7 @@
       if (this.hintLevel >= question.hints.length) {
         button.textContent = "▴ Thu gọn gợi ý";
       } else {
-        button.textContent = `💡 Gợi ý tiếp (${this.hintLevel + 1}/${question.hints.length})`;
+        button.textContent = `Gợi ý tiếp (${this.hintLevel + 1}/${question.hints.length})`;
       }
       typeset(this.hintsEl);
     }
@@ -1663,7 +1677,7 @@
 
         const heading = document.createElement("div");
         heading.className = "practice-skill-group-title";
-        heading.textContent = group.label;
+        heading.textContent = this.golden ? topicGroupTitle(this.bank,group) : group.label;
         groupEl.appendChild(heading);
 
         group.skills.forEach((skill) => {

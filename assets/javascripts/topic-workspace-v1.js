@@ -455,7 +455,7 @@ const renderTutor=async(panel,question,selectedText,graph)=>{
 
 const showMicroLearning=(panel,card,q,showAnswer=false,submitted=false)=>{
  panel.innerHTML="";panel.hidden=false;
- const title=document.createElement("strong");title.textContent=showAnswer?"📖 Lời giải hiện có":"🎓 Giảng lại kiến thức và ví dụ";panel.appendChild(title);
+ const title=document.createElement("strong");title.textContent=showAnswer?"Lời giải":"Giảng lại kiến thức và ví dụ";panel.appendChild(title);
  const row=(label,value)=>{if(!value)return;const wrap=document.createElement("div");wrap.className="topic-micro-learn-row";const heading=document.createElement("strong");heading.textContent=label;const body=document.createElement("p");body.textContent=value;wrap.append(heading,body);panel.appendChild(wrap)};
  const copy=card.teaching_copy;
  if(copy){row("Kiến thức cốt lõi",copy.key_idea);row("Ví dụ mẫu",copy.worked_example?.problem);row("Vì sao giải như vậy?",copy.worked_example?.solution);row("Lỗi dễ mắc",copy.misconception);row("Ghi nhớ",copy.summary)}
@@ -475,7 +475,59 @@ const showMicroLearning=(panel,card,q,showAnswer=false,submitted=false)=>{
  typeset(panel);
 };
 
+// Use the same Golden controls as SGK, retaining the Micro evidence writer
+// and original option index. Only explicit submission records an attempt.
+const mountGoldenApplication=(host,q)=>{
+ const ui=window.SLMGoldenFormativeUI;
+ if(!ui||typeof window.RoadmapLearnerEvidence?.recordAnswer!=="function")throw Error("Golden application controls unavailable");
+ const offset=Number(q.id.slice(-3))%q.options.length;
+ const order=q.options.map((_,i)=>(i+offset)%q.options.length);
+ const item={item_id:q.id,interaction:{type:"SINGLE_CHOICE"},options:order.map((i,j)=>({id:String.fromCharCode(65+j),text:q.options[i]}))};
+ const article=host.closest("article");
+ const headings=[...(article?.querySelectorAll("h3[id]")||[])].filter(n=>Boolean(n.compareDocumentPosition(host)&Node.DOCUMENT_POSITION_FOLLOWING));
+ const anchor=headings.at(-1)?.id;
+ const render=()=>{
+  window.MathJax?.typesetClear?.([host]);
+  host.replaceChildren();host.className="topic-micro-panel";
+  const label=document.createElement("p"),strong=document.createElement("strong");strong.textContent="Vận dụng";label.append(strong);
+  const card=document.createElement("article");card.className="thpt-r4-reviewed-formative-card";
+  card.dataset.slmPublicFormative="1";host.append(label,card);ui.applicationShell(label,card);
+  const stem=document.createElement("div");stem.dataset.slmTutorPublicStem="1";stem.textContent=q.question;card.append(stem);
+  let selected=[],done=false,hintsUsed=0,fullSolutionViewed=false;
+  const group=ui.choices(card,item,selected,v=>{selected=v});
+  const {submit,feedback}=ui.submitRow(card,"Nộp đáp án");
+  const actions=document.createElement("div");actions.className="thpt-r4-formative-actions";
+  const reveal=(d,text)=>{
+   if(d.querySelector(".thpt-r4-formative-reveal"))return;
+   const panel=document.createElement("div");panel.className="thpt-r4-formative-reveal";panel.textContent=text;d.append(panel);
+  };
+  if(q.hints?.length)actions.append(ui.disclosure("Gợi ý","hint",d=>{if(!done)hintsUsed=q.hints.length;reveal(d,q.hints.join("\n\n"));}));
+  actions.append(ui.disclosure("📖 Đáp án / Lời giải","solution",d=>{if(!done)fullSolutionViewed=true;reveal(d,"Đáp án: "+q.options[q.answer]+"\n\n"+q.explanation);}));
+  if(anchor){const link=document.createElement("a");link.className="thpt-r4-remediation-link";link.href="#"+encodeURIComponent(anchor);link.textContent="↶ Ôn lại kiến thức";actions.append(link);}
+  card.append(actions);
+  submit.onclick=()=>{
+   if(done){render();return}
+   if(selected.length!==1){feedback.textContent="Em hãy chọn đáp án.";return}
+   const displayIndex=item.options.findIndex(o=>o.id===selected[0]),i=order[displayIndex];
+   if(!Number.isInteger(i))return;
+   // If a native disclosure has just opened, conservatively count exposure
+   // even when its asynchronous toggle handler has not fired yet.
+   if(actions.querySelector('details[data-cd01-disclosure="hint"]')?.open)hintsUsed=q.hints.length;
+   if(actions.querySelector('details[data-cd01-disclosure="solution"]')?.open)fullSolutionViewed=true;
+   let result;try{result=window.RoadmapLearnerEvidence.recordAnswer({question:q,correct:i===q.answer,selectedIndex:i,hintsUsed,fullSolutionViewed});}catch(_){feedback.textContent="Chưa thể lưu kết quả. Em hãy thử lại.";return}
+   done=true;for(const input of group.querySelectorAll("input"))input.disabled=true;
+   feedback.textContent=(i===q.answer?"Đúng!":"Sai.")+(result?.saved?"":" Chưa lưu được kết quả.");
+   feedback.dataset.result=i===q.answer?"correct":"incorrect";
+   if(result?.signal?.feedback_hint){const note=document.createElement("p");note.className="topic-micro-signal";note.textContent=result.signal.feedback_hint;card.append(note);typeset(note);}
+   submit.textContent="Làm lại";
+  };
+  typeset(host);
+ };
+ render();
+};
+
 const mountMicro=(host,card,questions,graph,application=false)=>{
+ if(application){if(questions.length!==1)throw Error("Golden application item count");return mountGoldenApplication(host,questions[0]);}
  host.replaceChildren();host.className="topic-micro-panel";
  const records=questions.map(()=>({selected:null,hintsUsed:0,hintsCollapsed:false,fullSolutionViewed:false,signal:null,saved:null}));
  let index=0;
@@ -495,12 +547,12 @@ const mountMicro=(host,card,questions,graph,application=false)=>{
   }
   const q=questions[index],st=records[index],correct=st.selected===q.answer;
   const assessed=primarySkill(q);
-  const skill=document.createElement("details");skill.className="topic-micro-skill-details";
-  const skillSummary=document.createElement("summary");skillSummary.textContent="Xem kỹ năng đang luyện";
+  const skill=skillOverview(card,questions);
+  skill.classList.add("topic-micro-skill-details","slm-r3-progress-fold");
   const skillText=document.createElement("div");skillText.className="topic-micro-assessed-skill";
   skillText.dataset.primarySkill=assessed||"unmapped";
-  skillText.textContent=assessed?skillLabel(assessed):"Kỹ năng đang được hệ thống ghi nhận";
-  skill.append(skillSummary,skillText);
+  skillText.textContent=assessed?"Câu này: "+skillLabel(assessed):"Chưa xác định kỹ năng của câu này";
+  skill.querySelector(".topic-core-skill-body").prepend(skillText);
   const meta=document.createElement("div");meta.className="topic-micro-meta";
   meta.textContent="Câu "+(index+1)+"/"+questions.length+" · "+(q.micro_role==="base"?"Nền tảng":q.micro_role==="trap"?"Bẫy sai điển hình":q.micro_role==="coverage"?"Bổ sung kỹ năng":"Vận dụng");
   const pager=document.createElement("nav");pager.className="topic-micro-pager";pager.setAttribute("aria-label","Chọn câu hỏi");
@@ -510,7 +562,7 @@ const mountMicro=(host,card,questions,graph,application=false)=>{
    pager.appendChild(b);
   });
   const prompt=document.createElement("div");prompt.className="topic-micro-question";prompt.textContent=q.question;
-  const opts=document.createElement("div");opts.className="topic-micro-options";opts.setAttribute("role","group");opts.setAttribute("aria-label","Các phương án trả lời");
+  const opts=document.createElement("div");opts.className="topic-micro-options";opts.dataset.slmAnswerLayout="1";opts.setAttribute("role","group");opts.setAttribute("aria-label","Các phương án trả lời");
   const feedback=document.createElement("div");feedback.className="topic-micro-feedback";feedback.hidden=st.selected===null;feedback.setAttribute("aria-live","polite");
   const tutor=document.createElement("div");tutor.className="topic-micro-tutor";tutor.hidden=true;
   const tools=document.createElement("div");tools.className="topic-micro-tools";
@@ -521,11 +573,7 @@ const mountMicro=(host,card,questions,graph,application=false)=>{
    clearExpanded();tutor.dataset.mode=mode;button.setAttribute("aria-expanded","true");
    showMicroLearning(tutor,card,q,mode==="answer",submitted);
   };
-  // Rotate display order only in the single-item Golden application. Writer and
-  // option evidence still receive the original canonical index.
-  const offset=application?Number(q.id.slice(-3))%q.options.length:0;
-  const indices=q.options.map((_,i)=>(i+offset)%q.options.length);
-  indices.forEach(i=>{
+  q.options.forEach((_,i)=>{
    const b=make(q.options[i],"topic-micro-option",()=>{
     if(st.selected!==null)return;
     st.selected=i;
@@ -546,9 +594,9 @@ const mountMicro=(host,card,questions,graph,application=false)=>{
    });tools.appendChild(hints);
   }
   const hintCount=(q.hints||[]).length;
-  const hintLabel=!hintCount?"💡 Gợi ý":
-   st.hintsUsed<hintCount?(st.hintsUsed?("💡 Gợi ý tiếp ("+(st.hintsUsed+1)+"/"+hintCount+")"):"💡 Gợi ý"):
-   st.hintsCollapsed?("💡 Xem lại gợi ý ("+st.hintsUsed+"/"+hintCount+")"):"▴ Thu gọn gợi ý";
+  const hintLabel=!hintCount?"Gợi ý":
+   st.hintsUsed<hintCount?(st.hintsUsed?("Gợi ý tiếp ("+(st.hintsUsed+1)+"/"+hintCount+")"):"Gợi ý"):
+   st.hintsCollapsed?("Xem lại gợi ý ("+st.hintsUsed+"/"+hintCount+")"):"Thu gọn gợi ý";
   const hint=make(hintLabel,"topic-micro-hint",()=>{
    if(!hintCount)return;
    if(st.hintsUsed<hintCount){st.hintsUsed++;st.hintsCollapsed=false;render();return}
@@ -556,8 +604,8 @@ const mountMicro=(host,card,questions,graph,application=false)=>{
   });
   hint.setAttribute("aria-expanded",String(st.hintsUsed>0&&!st.hintsCollapsed));
   if(!hintCount)hint.disabled=true;
-  const teach=make("🎓 Giảng lại / Xem ví dụ mẫu","topic-micro-teach",()=>toggle("teach",teach,st.selected!==null));teach.setAttribute("aria-expanded","false");
-  const reveal=make("📖 Xem lời giải câu này","topic-micro-reveal",()=>{
+  const teach=make("Giảng lại / Xem ví dụ mẫu","topic-micro-teach",()=>toggle("teach",teach,st.selected!==null));teach.setAttribute("aria-expanded","false");
+  const reveal=make("Xem lời giải câu này","topic-micro-reveal",()=>{
    if(!tutor.hidden&&tutor.dataset.mode==="answer"){tutor.hidden=true;tutor.dataset.mode="";reveal.setAttribute("aria-expanded","false");return}
    clearExpanded();tutor.replaceChildren();tutor.hidden=false;tutor.dataset.mode="answer";reveal.setAttribute("aria-expanded","true");
    if(st.selected!==null||st.fullSolutionViewed){showMicroLearning(tutor,card,q,true,st.selected!==null);return}
@@ -571,18 +619,11 @@ const mountMicro=(host,card,questions,graph,application=false)=>{
    const heading=document.createElement("strong");heading.textContent=correct?"✓ Chính xác":"✗ Chưa đúng";
    const explanation=document.createElement("div");explanation.className="topic-micro-explanation";explanation.textContent=q.explanation||"";
    feedback.appendChild(heading);
-   if(!application)feedback.appendChild(explanation);
-   if(application&&!st.saved){const warning=document.createElement("p");warning.textContent="Đã chấm câu trả lời, nhưng chưa lưu được kết quả.";feedback.appendChild(warning)}
+   feedback.appendChild(explanation);
    if(st.signal?.feedback_hint){const signal=document.createElement("div");signal.className="topic-micro-signal";signal.textContent="🔎 "+st.signal.feedback_hint;feedback.appendChild(signal)}
    if(st.fullSolutionViewed){const note=document.createElement("div");note.className="practice-help-assisted";note.textContent="Đã xem lời giải trước khi trả lời · có trợ giúp, không phải tự làm độc lập.";feedback.appendChild(note)}
-   const review=make(application?"Đối chiếu":"📖 Xem kiến thức & lời giải","topic-micro-review",()=>{
-    if(!application){toggle("answer",review,true);return}
-    const opening=explanation.hidden;
-    explanation.hidden=!opening;review.setAttribute("aria-expanded",String(opening));
-    if(opening)typeset(explanation);
-   });review.setAttribute("aria-expanded","false");feedback.appendChild(review);
-   if(application){explanation.hidden=true;feedback.appendChild(explanation)}
-   if(!application&&!correct&&window.RoadmapTutor&&q.tags?.layer==="KNTT-Core")feedback.appendChild(make("🧭 Gợi ý theo tiến độ · QA offline","",()=>renderTutor(tutor,q,q.options[st.selected],graph)));
+   const review=make("Xem kiến thức & lời giải","topic-micro-review",()=>toggle("answer",review,true));review.setAttribute("aria-expanded","false");feedback.appendChild(review);
+   if(!correct&&window.RoadmapTutor&&q.tags?.layer==="KNTT-Core")feedback.appendChild(make("Gợi ý theo tiến độ","",()=>renderTutor(tutor,q,q.options[st.selected],graph)));
   }
   const prev=make("← Câu trước","",()=>{index--;render()});prev.disabled=index===0;
   const next=make(index===questions.length-1?"Xem kết quả":"Câu tiếp theo →","practice-btn-primary",()=>{
@@ -594,8 +635,8 @@ const mountMicro=(host,card,questions,graph,application=false)=>{
   if(index===questions.length-1&&answered()<questions.length){
    const note=document.createElement("small");note.textContent="Chưa trả lời "+(questions.length-answered())+" câu. Bỏ qua không bị tính sai.";controls.appendChild(note);
   }
-  if(application){const label=document.createElement("strong");label.textContent="Vận dụng";host.append(label,prompt,opts,feedback,tutor);}
-  else host.append(meta,skillOverview(card,questions),pager,skill,prompt,opts,tools,feedback,tutor,controls);typeset(host);
+  host.append(meta,pager,skill,prompt,opts,tools,feedback,tutor,controls);
+  window.SLMTopicPilotAnswerLayout?.(opts);typeset(host);
  };
  render();
 };
@@ -729,7 +770,7 @@ const renderCoreCards=async(hero,config)=>{
    tabs.setAttribute("aria-label","Chọn bài giảng hoặc luyện tập trong chặng");
    for(const choice of ["teach","practice"]){
     const tab=document.createElement("button");tab.type="button";tab.className="practice-btn topic-core-modal-mode";
-    tab.dataset.mode=choice;tab.textContent=choice==="teach"?"📘 Bài giảng":"✏️ Luyện tập";
+    tab.dataset.mode=choice;tab.textContent=choice==="teach"?"Bài giảng":"Luyện tập";
     tab.setAttribute("aria-pressed",String(choice===mode));
     tab.addEventListener("click",()=>{if(choice!==dialog.dataset.mode)openCard(card,choice,null)});
     tabs.appendChild(tab);
@@ -744,7 +785,7 @@ const renderCoreCards=async(hero,config)=>{
    }else{
     const panel=teachingPanel(card,qs);
     const next=document.createElement("button");next.type="button";next.className="practice-btn practice-btn-primary topic-core-to-practice";
-    next.textContent="✏️ Bắt đầu luyện tập →";next.addEventListener("click",()=>openCard(card,"practice",null));
+    next.textContent="Bắt đầu luyện tập";next.addEventListener("click",()=>openCard(card,"practice",null));
     panel.appendChild(next);body.replaceChildren(tabs,panel);typeset(panel);
    }
    body.scrollTop=0;
@@ -761,7 +802,7 @@ const renderCoreCards=async(hero,config)=>{
    const qs=questionsFor(card),coverage=coverageFor(card,qs);
    el.dataset.coveredSkills=String(coverage.covered.length);el.dataset.totalSkills=String(coverage.declared.length);
    const warning=coverage.missing.length?'<div class="topic-core-card-gap">Chưa có câu riêng: '+coverage.missing.map(skillLabel).join(", ")+'</div>':"";
-   el.innerHTML='<div class="topic-core-card-main"><div class="topic-core-card-header"><div class="topic-core-card-top"><span class="topic-core-card-number">'+(i+1)+'</span><span class="topic-core-card-lesson">'+(card.kntt_lessons||[]).join(" · ")+'</span></div><h3>'+card.title+'</h3></div><div class="topic-core-card-content">'+pre+'<div class="topic-core-card-meta"><span>'+card.skills.length+' kỹ năng</span><span>'+qs.length+' câu thực hành</span><span class="topic-core-card-coverage">'+coverage.covered.length+'/'+coverage.declared.length+' có câu riêng</span></div>'+warning+'<div class="topic-core-card-actions"><button type="button" class="practice-btn topic-core-teach-start">📘 Bài giảng</button><button type="button" class="practice-btn topic-micro-start topic-core-practice-start">✏️ Luyện tập</button></div></div></div>';
+   el.innerHTML='<div class="topic-core-card-main"><div class="topic-core-card-header"><div class="topic-core-card-top"><span class="topic-core-card-number">'+(i+1)+'</span><span class="topic-core-card-lesson">'+(card.kntt_lessons||[]).join(" · ")+'</span></div><h3>'+card.title+'</h3></div><div class="topic-core-card-content">'+pre+'<div class="topic-core-card-meta"><span>'+card.skills.length+' kỹ năng</span><span>'+qs.length+' câu thực hành</span><span class="topic-core-card-coverage">'+coverage.covered.length+'/'+coverage.declared.length+' có câu riêng</span></div>'+warning+'<div class="topic-core-card-actions"><button type="button" class="practice-btn topic-core-teach-start">Bài giảng</button><button type="button" class="practice-btn topic-micro-start topic-core-practice-start">Luyện tập</button></div></div></div>';
    if(card.teaching_copy)el.dataset.hasTeachingCopy="1";
    el.querySelector(".topic-core-teach-start").addEventListener("click",event=>openCard(card,"teach",event.currentTarget));
    el.querySelector(".topic-micro-start").addEventListener("click",event=>openCard(card,"practice",event.currentTarget));
