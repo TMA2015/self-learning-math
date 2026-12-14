@@ -30,7 +30,7 @@ function compareStyle(v){
  assert(v.actions.length>=2,"Missing solution/remediation controls");
  assert(v.actions.every(a=>JSON.stringify(a)===JSON.stringify(v.actions[0])),"Disclosure/remediation mismatch "+JSON.stringify(v.actions));
  assert.equal(v.actions[0].at(-1),42,"Secondary button height");
- assert(v.cols<=2,"Core/Application choice grid exceeds two columns");
+ assert([1,2,4].includes(v.cols),"Core/Application choice grid must use 1, 2 or 4 columns");
  assert(v.review,"Remediation destination lost");
 }
 async function inspectDisclosures(page,card){
@@ -116,6 +116,17 @@ async function submit(page,card,item){
     assert(v.labels.every(x=>x.badge===x.id&&x.type==="radio"),"Application native choice badges");await fit();}
    await inspectDisclosures(p,app);await submit(p,app,item);
    console.log("PASS real Core/Application controls and receipts",engine,width,grade);
+  }
+  // Isolate the existing shared presentation policy on the real page stylesheet.
+  // The real canonical bank and scoring checks above remain unchanged.
+  if(width===820){
+   await p.evaluate(()=>{const g=document.createElement("div");g.id="slm-fit-fixture";g.style.cssText="position:fixed;left:-10000px;top:0;width:420px";for(let i=0;i<4;i++){const n=document.createElement("label");n.style.minWidth="88px";n.textContent=String(i+1);g.append(n)}document.body.append(g);window.SLMTopicPilotAnswerLayout(g);});
+   for(const [w,cols] of [[420,4],[220,2],[130,1],[420,4]]){
+    await p.locator("#slm-fit-fixture").evaluate((n,w)=>n.style.width=w+"px",w);
+    await p.waitForFunction(cols=>document.querySelector("#slm-fit-fixture").style.getPropertyValue("--slm-answer-cols")===String(cols),cols);
+    assert.equal(await p.locator("#slm-fit-fixture").evaluate(n=>getComputedStyle(n).gridTemplateColumns.split(" ").length),cols);
+   }
+   await p.locator("#slm-fit-fixture").evaluate(n=>n.remove());
   }
   // Exercise each actual canonical interaction type, not a mock fixture.
   if(width===820){
@@ -425,6 +436,30 @@ async function submit(page,card,item){
   }
   console.log("PASS library landing and read-only skill-map/progress folds",engine,width);
 
+  // Actual CĐ Micro item: shared formative controls, original answer,
+  // no evidence before submit, assisted and deliberate new attempt.
+  await go("kien-thuc/02-so-va-phep-tinh/");
+  const micro=p.locator('[data-thcs-cd-application="NUM02MICRO_001"] [data-slm-public-formative]');
+  await micro.waitFor({state:"visible"});
+  const q=JSON.parse(fs.readFileSync("docs/assets/data/practice/02-so-va-phep-tinh-micro-v1.json","utf8")).questions.find(q=>q.id==="NUM02MICRO_001");
+  const count=()=>p.evaluate(id=>JSON.parse(localStorage.getItem("toan-thcs-practice-v1")||"{}").questions?.[id]?.attempted||0,q.id);
+  const beforeMicro=await count();
+  const microSubmit=micro.locator(".thpt-r4-formative-submit"),microLabels=micro.locator("[data-slm-answer-layout]>label");
+  assert.equal(await microSubmit.textContent(),"Nộp đáp án");assert.equal(await microLabels.count(),4);
+  const order=q.options.map((_,i)=>(i+Number(q.id.slice(-3)))%q.options.length);
+  await microLabels.nth(order.indexOf(q.answer)).click();assert.equal(await count(),beforeMicro);
+  await microSubmit.click();assert.equal(await count(),beforeMicro+1);
+  assert.equal(await micro.locator(".thpt-r4-formative-feedback").textContent(),"Đúng!");
+  assert.equal(await microSubmit.textContent(),"Làm lại");
+  await microSubmit.click();assert.equal(await count(),beforeMicro+1);
+  const solution=micro.locator('details[data-cd01-disclosure="solution"]');
+  await solution.locator("summary").click();await solution.locator(".thpt-r4-formative-reveal").waitFor();
+  assert.equal(await count(),beforeMicro+1,"Reading solution must not write");
+  const wrong=order.findIndex(i=>i!==q.answer);
+  await microLabels.nth(wrong).click();await microSubmit.click();assert.equal(await count(),beforeMicro+2);
+  assert.equal(await micro.locator(".thpt-r4-formative-feedback").textContent(),"Sai.");
+  assert(await p.evaluate(id=>JSON.parse(localStorage.getItem("toan-thcs-practice-v1")).questions[id].full_solution_views>0,q.id));
+  console.log("PASS shared CĐ application controls, canonical answer and evidence",engine,width);
   // THCS C3: all real SGK chapters and reviewed legacy Written/CĐ25 sources.
   // Keep the accepted C2 interaction cases and verify complete navigation.
   await go("luyen-tap/tu-luan/");
@@ -438,6 +473,36 @@ async function submit(page,card,item){
   assert.equal([...lowerIds.values()].filter(q=>q.role==="written").length,250);
   const wxSource=JSON.parse(fs.readFileSync("docs/assets/data/written-exercises/written-exercise-library-v1.json","utf8"));
   for(const x of wxSource.exercises)assert.equal(lowerIds.get(x.exercise_id).role,x.exercise_kind==="anchor"?"anchor":"written","Source role "+x.exercise_id);
+  // Owner LIVE delta: exercise all 87 approved cards through the real shared
+  // renderer. Preserve other links, check the exact topic and an actual built
+  // anchor for every redirected Core link; the academic catalog stays locked.
+  if(width===820&&engine==="chromium"){
+   const rendered=await p.evaluate(async ids=>{
+    const rows=[];
+    for(const id of ids){
+     const host=document.createElement("div");
+     const card=await window.SLMWrittenLibraryV1.renderItem(id,host);
+     rows.push({id,links:[...card.querySelectorAll(".written-exercise-links a")].map(a=>({href:a.href,label:a.textContent}))});
+    }
+    return rows;
+   },wxSource.exercises.map(x=>x.exercise_id));
+   let changed=0;
+   for(const {id,links} of rendered){
+    const old=wxSource.exercises.find(x=>x.exercise_id===id).remediation_links;
+    assert.equal(links.length,old.length);
+    for(const [i,l] of old.entries()){
+     const target=new URL(links[i].href),previous=new URL(l.href.replace(/^\.\.\//,""),base);
+     if(!previous.pathname.endsWith("/core/")){assert.equal(target.href,previous.href,"Unrelated review route "+id);continue;}
+     assert.equal(target.pathname,previous.pathname.replace(/core\/$/,""),"Review topic "+id);
+     assert(target.hash&&!/Core|Practice Room/.test(links[i].label),"Learner review anchor "+id);
+     const html=fs.readFileSync(path.join("site",target.pathname.slice(1),"index.html"),"utf8");
+     assert(html.includes('id="'+decodeURIComponent(target.hash.slice(1))+'"'),"Missing reviewed knowledge target "+id+" "+target.hash);
+     changed++;
+    }
+   }
+   assert.equal(changed,78);
+   console.log("PASS all 78 Written Core review links target existing Knowledge anchors");
+  }
   assert(lowerRows.every(q=>q.model===(q.role==="anchor")&&(["written","anchor"].includes(q.role))));
   assert([...lowerIds.values()].filter(q=>q.origin==="anchor25").every(q=>q.role==="anchor"));
   assert([...lowerIds.values()].every(q=>/^[a-f0-9]{64}$/.test(q.digest)));
@@ -761,7 +826,33 @@ async function submit(page,card,item){
   await go("kien-thuc/09-he-phuong-trinh/core/");
   const coreTrigger=p.locator(".topic-micro-start").first();await coreTrigger.waitFor();await coreTrigger.click();
   const oldCore=p.locator("dialog.topic-core-dialog[open]");await oldCore.waitFor();
-  for(const theme of ["default","slate"]){await scheme(theme);await checkFrame(oldCore,theme);await fit();await visualSample("lower-c3-core-modal",oldCore,theme);}
+  const legacySkill=oldCore.locator(".topic-micro-panel .topic-micro-skill-details");
+  assert.deepEqual(await oldCore.locator(".topic-core-modal-mode").allTextContents(),["Bài giảng","Luyện tập"],"Plain learner-facing Core mode labels");
+  assert.equal(await oldCore.locator(".topic-micro-hint").innerText(),"Gợi ý");
+  assert.equal(await oldCore.locator(".topic-micro-teach").innerText(),"Giảng lại / Xem ví dụ mẫu");
+  assert.equal(await oldCore.locator(".topic-micro-reveal").innerText(),"Xem lời giải câu này");
+  assert.equal(await oldCore.locator(".topic-micro-panel .topic-core-skill-overview").count(),1,"One disclosure for legacy Core skills");
+  assert.equal(await legacySkill.locator("summary").count(),1);
+  for(const theme of ["default","slate"]){
+   await scheme(theme);await checkFrame(oldCore,theme);await fit();
+   assert.equal(await legacySkill.evaluate(n=>getComputedStyle(n).backgroundColor),"rgba(0, 0, 0, 0)");
+   const foldStyle=await legacySkill.locator("summary").evaluate(n=>({font:getComputedStyle(n).fontSize,weight:getComputedStyle(n).fontWeight,before:getComputedStyle(n,"::before").display,after:getComputedStyle(n,"::after").display,right:getComputedStyle(n,"::after").right,padding:getComputedStyle(n).paddingRight}));
+   assert.deepEqual(foldStyle,{font:"14px",weight:"400",before:"none",after:"block",right:"6px",padding:"24px"},"Legacy Core disclosure typography and single chevron");
+   const roleStyle=async selector=>oldCore.locator(selector).first().evaluate(n=>{const s=getComputedStyle(n);return {font:s.fontSize,weight:s.fontWeight,minHeight:s.minHeight,radius:s.borderRadius}});
+   const questionStyle=await roleStyle(".topic-micro-question");
+   assert.equal(questionStyle.font,"16px");assert.equal(questionStyle.weight,"400");
+   assert.deepEqual(await roleStyle(".topic-micro-option"),{font:"16px",weight:"400",minHeight:"44px",radius:"8px"});
+   assert.deepEqual(await roleStyle(".topic-micro-navigation>.practice-btn-primary"),{font:"14px",weight:"600",minHeight:"44px",radius:"8px"});
+   await legacySkill.locator("summary").click();
+   assert(await legacySkill.locator(".topic-micro-assessed-skill").isVisible());
+   assert.equal(await legacySkill.locator(".topic-core-skill-chip").count(),4,"Preserve coverage");
+   assert.equal(await legacySkill.locator(".topic-micro-assessed-skill").getAttribute("data-primary-skill"),"nghiem-pt-hai-an");
+   await legacySkill.locator("summary").click();
+   await visualSample("lower-c3-core-modal",oldCore,theme);
+  }
+  await oldCore.locator(".topic-micro-page").nth(1).click();
+  assert.equal(await legacySkill.locator(".topic-micro-assessed-skill").getAttribute("data-primary-skill"),"nghiem-he","Update skill on question change");
+  await oldCore.locator(".topic-micro-page").first().click();
   await p.keyboard.press("Escape");await oldCore.waitFor({state:"hidden"});
   await go("hoc-theo-lop/lop-9/chuong-iii/tu-kiem-tra-chuong/?pilotItem="+algebraId);
   await p.locator("[data-slm-r3-end-question]").waitFor();

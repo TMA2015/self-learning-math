@@ -222,7 +222,7 @@ Hai đại lượng cùng tăng chưa chắc tỉ lệ thuận; một tăng mộ
 <span id="10-lien-ket-roadmap"></span>
 <span id="11-ieu-kien-hoan-thanh"></span>
 
-[Luyện tập](bai-tap.md) · [Tự kiểm tra](tu-kiem-tra.md). Tư duy tỉ lệ còn dùng trong [CĐ10 – Hàm số](../10-ham-so-do-thi/index.md), [CĐ17 – Đồng dạng](../17-thales-dong-dang/index.md) và [CĐ24 – Mô hình hóa](../24-bai-toan-thuc-te/index.md).
+Tư duy tỉ lệ còn dùng trong [CĐ10 – Hàm số](../10-ham-so-do-thi/index.md), [CĐ17 – Đồng dạng](../17-thales-dong-dang/index.md) và [CĐ24 – Mô hình hóa](../24-bai-toan-thuc-te/index.md).
 
 ## Các dạng bài cần nắm vững { #5-cac-dang-bai-can-nam-vung }
 

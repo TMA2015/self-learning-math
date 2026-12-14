@@ -74,11 +74,13 @@ Khi xét giá trị, mọi mẫu đang sử dụng phải khác 0. Nhân thêm \
 ![Điều kiện xác định, rút gọn và đổi dấu](../../assets/infographics/07/07-02-dieu-kien-rut-gon.svg)
 
 Ví dụ:
-\[
+
+$$
 P=\frac{x^2-9}{x^2-3x}
 =\frac{(x-3)(x+3)}{x(x-3)}
 =\frac{x+3}{x},\quad x\ne0,\ x\ne3.
-\]
+$$
+
 Tại \(x=6\), \(P=\frac32\); không được tính tại 3 dù biểu thức rút gọn có nghĩa tại 3. Chỉ khử nhân tử chung của toàn bộ tử và mẫu. \(\frac{x^2+x}{x}=x+1\) với \(x\ne0\) nhờ đặt \(x\) chung; không thể khử \(x\) với riêng hạng tử \(x\) trong \(\frac{x+2}{x}\).
 
 <div data-thcs-cd-application="RAT07MICRO_018">Vận dụng chưa tải.</div>
@@ -114,23 +116,29 @@ Ví dụ \(\frac{3x+2}{x+1}-\frac{x-1}{x+1}=\frac{3x+2-(x-1)}{x+1}=\frac{2x+3}{x
 ### 3.2. Khác mẫu và nhiều phân thức
 
 Quy đồng trước, cộng hoặc trừ tử thức rồi rút gọn:
-\[
+
+$$
 \frac1x+\frac1{x+1}=\frac{2x+1}{x(x+1)},\quad x\ne0,-1.
-\]
+$$
+
 Phép trừ là cộng với phân thức đối. Chẳng hạn \(\frac1{x-2}+\frac1{2-x}=0\) với \(x\ne2\). Phép cộng giao hoán, kết hợp; có thể nhóm các phân thức thuận tiện sau khi xử lý dấu.
 
 **Ví dụ – Triệt tiêu nhiều hạng tử.** Với \(x,y,z\ne0\), 
-\[
+
+$$
 \frac{x-y}{xy}+\frac{y-z}{yz}+\frac{z-x}{zx}
 =\left(\frac1y-\frac1x\right)+\left(\frac1z-\frac1y\right)+\left(\frac1x-\frac1z\right)=0.
-\]
+$$
+
 Với \(x\ne0,-2\), biểu thức \(\frac{4}{x}-[\frac{3}{x+2}-(\frac1x+\frac{3}{x+2})]\) bằng \(5/x\). Bỏ ngoặc từ ngoài vào trong và đổi dấu tất cả hạng tử trong ngoặc có dấu trừ đứng trước.
 
 **Ví dụ – Tổng rút gọn liên tiếp.** Từ \(\frac1u-\frac1{u+1}=\frac1{u(u+1)}\), suy ra
-\[
+
+$$
 \frac1{x(x+1)}+\frac1{(x+1)(x+2)}+\frac1{(x+2)(x+3)}
 =\frac1x-\frac1{x+3}=\frac3{x(x+3)}
-\]
+$$
+
 với \(x\ne0,-1,-2,-3\). Các hạng tử ở giữa triệt tiêu; tại x=2, tổng bằng 3/10. Với n nguyên dương, tổng từ \(1/[1\cdot2]\) đến \(1/[n(n+1)]\) bằng \(1-1/(n+1)\). Đây là ứng dụng tổng nhiều phân thức trong phần luyện tập chung.
 
 **Vận dụng thời gian.** Tàu đi 24 km xuôi dòng rồi 24 km ngược dòng. Vận tốc riêng 10 km/h, vận tốc dòng nước v km/h, \(0\le v<10\). Tổng thời gian chạy là \(24/(10+v)+24/(10-v)=480/(100-v^2)\) giờ. Khi v=2, thời gian là 5 giờ. Nếu có thời gian dừng nghỉ, phải cộng riêng sau khi đổi phút về giờ.
@@ -146,11 +154,13 @@ với \(x\ne0,-1,-2,-3\). Các hạng tử ở giữa triệt tiêu; tại x=2, 
 > \(\frac AB\cdot\frac CD=\frac{AC}{BD}\), với \(B,D\) khác đa thức 0.
 
 Phân tích thành nhân tử và rút gọn trước khi khai triển:
-\[
+
+$$
 \frac{x^2-4}{x^2-x-2}\cdot\frac{x-2}{x+2}
 =\frac{(x-2)(x+2)}{(x-2)(x+1)}\cdot\frac{x-2}{x+2}
 =\frac{x-2}{x+1},
-\]
+$$
+
 với \(x\ne2,-1,-2\). Phép nhân giao hoán, kết hợp và phân phối đối với cộng, trừ trên miền xác định chung.
 
 <div data-thcs-cd-application="RAT07MICRO_013">Vận dụng chưa tải.</div>

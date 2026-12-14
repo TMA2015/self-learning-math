@@ -93,9 +93,11 @@ Với 800 000 đồng giảm 15%, trả 680 000 đồng. Nếu sau giảm 20% c�
 Nếu đơn giá thay đổi theo từng bậc, hãy chia số lượng thành các phần theo đúng giới hạn của từng bậc, tính tiền mỗi phần rồi cộng lại. Không lấy toàn bộ số lượng nhân với đơn giá của bậc cuối.
 
 **Ví dụ.** Một bảng giá nước giả định tính 10 m³ đầu tiên với giá 6 000 đồng/m³, 10 m³ tiếp theo với giá 8 000 đồng/m³ và phần vượt 20 m³ với giá 10 000 đồng/m³. Với 23 m³, tiền nước (chưa tính phụ phí) là
-\[
+
+$$
 10\cdot6\,000+10\cdot8\,000+3\cdot10\,000=170\,000
-\]
+$$
+
 đồng. Kiểm tra \(10+10+3=23\) m³.
 
 <div data-thcs-cd-application="MOD24MICRO_007">Vận dụng chưa tải.</div>

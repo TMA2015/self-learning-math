@@ -146,7 +146,7 @@ Chẳng hạn, nếu sai nhiều bài hệ phương trình do biến đổi bi�
 <span id="9-tu-kiem-tra"></span>
 <span id="10-lien-ket-roadmap"></span>
 
- [Luyện tập định hướng](bai-tap.md) · [Tự kiểm tra](tu-kiem-tra.md) · [Bắt đầu CĐ02](../02-so-va-phep-tinh/index.md).
+[Bắt đầu CĐ02 – Số và phép tính](../02-so-va-phep-tinh/index.md).
 
 ## Các dạng bài cần nắm vững { #5-cac-dang-bai-can-nam-vung }
 

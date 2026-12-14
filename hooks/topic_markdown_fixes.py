@@ -534,10 +534,21 @@ def on_page_markdown(markdown, page, config, files):
                 assessment = re.search(r'<div data-readiness-check-v1="[^"]+"></div>', markdown)
                 if not assessment:
                     raise RuntimeError("THCS CĐ Golden self-check engine boundary")
-                scope = "Phạm vi: KNTT Core của chuyên đề; không gồm phần mở rộng. Kết quả dùng để định hướng ôn tập, không khóa việc học tiếp."
+                scope = "Bài kiểm tra kiến thức cơ bản. Chưa gồm phần mở rộng."
+                extra = ""
                 if topic == "19":
-                    scope += " Hình vẽ không tạo thêm giả thiết."
-                markdown = markdown.split("\n", 1)[0] + "\n\n" + scope + "\n\nChỉ hiển thị kết quả sau khi nộp bài.\n\n" + assessment[0] + "\n"
+                    scope = ("Phần 1 – Đường tròn: dây, cung, vị trí tương đối, đo lường, góc nội tiếp và đường tròn nội tiếp, ngoại tiếp. "
+                             "Chưa gồm đa giác đều, phép quay và phần mở rộng. Hình vẽ không tạo thêm giả thiết.")
+                    if all(key in _thcs_active_profiles() for key in ((9, "v"), (9, "ix"))):
+                        extra = ('\n\n<section data-slm-cd19-grade9="1">\n'
+                                 '<h2>Phần 2 – Tự kiểm tra theo chương lớp 9</h2>\n'
+                                 '<p>Hai bài riêng để ôn sâu về đường tròn. Đa giác đều và phép quay nằm trong bài Hình học với đường tròn. '
+                                 'Một số nội dung trùng với phần 1; mỗi bài có kết quả riêng.</p>\n'
+                                 '<div class="topic01-release-nav"><nav class="thpt-sgk-lesson-nav" aria-label="Chọn bài kiểm tra lớp 9">'
+                                 '<a href="../../../hoc-theo-lop/lop-9/chuong-v/tu-kiem-tra-chuong/">Đường tròn</a> '
+                                 '<a href="../../../hoc-theo-lop/lop-9/chuong-ix/tu-kiem-tra-chuong/">Hình học với đường tròn</a></nav></div>\n'
+                                 '</section>\n')
+                markdown = markdown.split("\n", 1)[0] + "\n\n" + scope + "\n\nChỉ hiển thị kết quả sau khi nộp bài.\n\n" + assessment[0] + "\n" + extra
             links = '<a href="../">Kiến thức</a>'
             if part != "bai-tap":
                 links += '<a href="../bai-tap/">Luyện tập</a>'
@@ -577,7 +588,7 @@ def on_page_markdown(markdown, page, config, files):
                     if topic == "22":
                         markdown = markdown.replace(
                             '<div data-practice-bank-v2=',
-                            'Đây là phần cầu nối tự chọn chuẩn bị Toán 10, không tính vào Core Readiness THCS.\n\n<div data-practice-bank-v2=', 1)
+                            'Phần tự chọn chuẩn bị Toán 10.\n\n<div data-practice-bank-v2=', 1)
             elif src_path in _PAPER_FINAL_ROUTES:
                 # Preserve the original paper source; project only the answer
                 # boundary. No synthetic grading or Readiness attempt.
@@ -587,11 +598,11 @@ def on_page_markdown(markdown, page, config, files):
                 # copies of their items. Their scope matches the remaining CĐ02
                 # knowledge; each submission keeps its original data contract.
                 markdown += ('\n\n<section data-slm-cd02-grade7="1">\n'
-                             '<h2>Phần lớp 7 – Số hữu tỉ và số thực</h2>\n'
-                             '<p>Làm sau khi học phần tương ứng. Mỗi bài tự kiểm tra có kết quả riêng, '
-                             'không cộng vào Readiness lớp 6.</p>\n'
-                             '<p><a class="md-button" href="../../../hoc-theo-lop/lop-7/chuong-i/tu-kiem-tra-chuong/">Số hữu tỉ</a> '
-                             '<a class="md-button" href="../../../hoc-theo-lop/lop-7/chuong-ii/tu-kiem-tra-chuong/">Số thực</a></p>\n'
+                             '<h2>Phần 2 – Số hữu tỉ và số thực (lớp 7)</h2>\n'
+                             '<p>Hai bài kiểm tra riêng, làm sau khi học phần tương ứng.</p>\n'
+                             '<div class="topic01-release-nav"><nav class="thpt-sgk-lesson-nav" aria-label="Chọn bài kiểm tra lớp 7">'
+                             '<a href="../../../hoc-theo-lop/lop-7/chuong-i/tu-kiem-tra-chuong/">Số hữu tỉ</a> '
+                             '<a href="../../../hoc-theo-lop/lop-7/chuong-ii/tu-kiem-tra-chuong/">Số thực</a></nav></div>\n'
                              '</section>\n')
             # Pilot Written routes reuse the exact assessment marker; remove repeated learner chrome only.
             dedicated_written = route[1].split("/")[-1] in _THCS_WRITTEN_TOPICS
@@ -601,14 +612,14 @@ def on_page_markdown(markdown, page, config, files):
                     raise RuntimeError("THCS Written assessment boundary: " + src_path)
                 # Preserve grade-specific scope and supplemental paper entry points.
                 scopes = {
-                    "02": "Phạm vi: KNTT lớp 6 – số tự nhiên, phép tính, chia hết, số nguyên, phân số, số thập phân và phần trăm. Đây là bài kiểm tra phần nền lớp 6, không đánh giá toàn bộ CĐ02 xuyên lớp 6–9.",
-                    "03": "Phạm vi: KNTT Core lớp 6–7, tỉ số, tỉ lệ thức, chia theo tỉ lệ, tỉ lệ thuận/nghịch và phân biệt mô hình. Chỉ làm sau khi học nội dung liên quan; không dùng điểm toàn bài đánh giá riêng một lớp.",
-                    "07": "Phạm vi: KNTT Core; không gồm bài tìm giá trị nguyên, tham số hoặc nâng cao.",
-                    "13": "Phạm vi: KNTT Core lớp 6–7. Không suy giả thiết từ hình vẽ.",
-                    "21": "Phạm vi: KNTT Core lớp 6–9. Chỉ làm sau khi học các chặng liên quan; không dùng điểm toàn bài đánh giá riêng năng lực lớp 6.",
-                    "23": "Phạm vi: KNTT Core lớp 6–8; không gồm sơ đồ cây nhiều bước, biến cố đối, hai xúc xắc hoặc rút không hoàn lại. Chỉ làm phần lớp đã học; không dùng điểm toàn đề đánh giá riêng năng lực lớp 6.",
+                    "02": "Số và phép tính lớp 6: số tự nhiên, chia hết, số nguyên, phân số, số thập phân và phần trăm.",
+                    "03": "Tỉ số, tỉ lệ thức, chia theo tỉ lệ và đại lượng tỉ lệ (lớp 6–7). Làm sau khi học các phần tương ứng.",
+                    "07": "Phân thức đại số cơ bản; chưa gồm bài tìm giá trị nguyên, tham số và nâng cao.",
+                    "13": "Góc và đường thẳng (lớp 6–7). Không suy giả thiết từ hình vẽ.",
+                    "21": "Thống kê lớp 6–9. Làm sau khi học các phần tương ứng.",
+                    "23": "Xác suất cơ bản (lớp 6–8); chưa gồm bài nhiều bước, biến cố đối, hai xúc xắc hoặc rút không hoàn lại. Làm sau khi học các phần tương ứng.",
                 }
-                scope = scopes.get(topic, "Phạm vi: KNTT Core của chuyên đề, không gồm phần ôn thi vào lớp 10 hoặc nâng cao.")
+                scope = scopes.get(topic, "Bài kiểm tra kiến thức cơ bản; chưa gồm phần ôn thi và nâng cao.")
                 if topic in {"14", "15", "16", "17", "18", "19", "20"}:
                     scope += " Hình vẽ không tạo thêm giả thiết; chỉ dùng dữ kiện đã cho hoặc đã chứng minh."
                 if topic in {"19", "20"}:
@@ -620,7 +631,10 @@ def on_page_markdown(markdown, page, config, files):
                 if topic == "02":
                     grade7 = re.search(r'(?s)<section data-slm-cd02-grade7="1">.*?</section>', markdown)
                     if grade7:
+                        scope = "Phần 1 – " + scope[0].lower() + scope[1:] + " Phần số hữu tỉ và số thực ở bên dưới."
                         extra += "\n\n" + grade7[0]
+                    else:
+                        scope += " Chưa kiểm tra phần số hữu tỉ và số thực lớp 7."
                 markdown = markdown.split("\n", 1)[0] + "\n\n" + scope + "\n\n" + assessment[0] + extra + "\n"
             # Retain source scope on existing public Readiness assessments.
             links = (f'<a href="../../{previous}/">← Chuyên đề trước</a>' if previous else '')
