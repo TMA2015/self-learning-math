@@ -449,6 +449,36 @@ async function submit(page,card,item){
   assert.equal([...lowerIds.values()].filter(q=>q.role==="written").length,250);
   const wxSource=JSON.parse(fs.readFileSync("docs/assets/data/written-exercises/written-exercise-library-v1.json","utf8"));
   for(const x of wxSource.exercises)assert.equal(lowerIds.get(x.exercise_id).role,x.exercise_kind==="anchor"?"anchor":"written","Source role "+x.exercise_id);
+  // Owner LIVE delta: exercise all 87 approved cards through the real shared
+  // renderer. Preserve other links, check the exact topic and an actual built
+  // anchor for every redirected Core link; the academic catalog stays locked.
+  if(width===820&&engine==="chromium"){
+   const rendered=await p.evaluate(async ids=>{
+    const rows=[];
+    for(const id of ids){
+     const host=document.createElement("div");
+     const card=await window.SLMWrittenLibraryV1.renderItem(id,host);
+     rows.push({id,links:[...card.querySelectorAll(".written-exercise-links a")].map(a=>({href:a.href,label:a.textContent}))});
+    }
+    return rows;
+   },wxSource.exercises.map(x=>x.exercise_id));
+   let changed=0;
+   for(const {id,links} of rendered){
+    const old=wxSource.exercises.find(x=>x.exercise_id===id).remediation_links;
+    assert.equal(links.length,old.length);
+    for(const [i,l] of old.entries()){
+     const target=new URL(links[i].href),previous=new URL(l.href.replace(/^\.\.\//,""),base);
+     if(!previous.pathname.endsWith("/core/")){assert.equal(target.href,previous.href,"Unrelated review route "+id);continue;}
+     assert.equal(target.pathname,previous.pathname.replace(/core\/$/,""),"Review topic "+id);
+     assert(target.hash&&!/Core|Practice Room/.test(links[i].label),"Learner review anchor "+id);
+     const html=fs.readFileSync(path.join("site",target.pathname.slice(1),"index.html"),"utf8");
+     assert(html.includes('id="'+decodeURIComponent(target.hash.slice(1))+'"'),"Missing reviewed knowledge target "+id+" "+target.hash);
+     changed++;
+    }
+   }
+   assert.equal(changed,78);
+   console.log("PASS all 78 Written Core review links target existing Knowledge anchors");
+  }
   assert(lowerRows.every(q=>q.model===(q.role==="anchor")&&(["written","anchor"].includes(q.role))));
   assert([...lowerIds.values()].filter(q=>q.origin==="anchor25").every(q=>q.role==="anchor"));
   assert([...lowerIds.values()].every(q=>/^[a-f0-9]{64}$/.test(q.digest)));
