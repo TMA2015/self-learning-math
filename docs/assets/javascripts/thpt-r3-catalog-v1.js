@@ -309,16 +309,26 @@
   }
   const d=lowerWrittenDialog;if(d.dialog.open)throw Error("THCS_WRITTEN_ALREADY_OPEN");const token=++d.sequence;
   d.after=onClose;d.dialog.dataset.slmLowerItemModal=q.id;
+  const dedicated=!models&&!!article.querySelector("[data-slm-written-uniform]");
+  d.dialog.toggleAttribute("data-slm-dedicated-written",dedicated);
+  const polish=card=>{
+   if(!dedicated)return;
+   for(const n of card.querySelectorAll(".written-help-action,.written-exercise-links a,.thpt-r4-formative-actions summary,.thpt-r4-remediation-link")){
+    const label=n.textContent.trim();
+    const clean=label.replace(/^[💡📖↶]\s*/u,"").replace(/\s*→$/u,"").replace(/^Đáp án \/ Lời giải$/u,"Lời giải").replace(/^Hướng dẫn$/u,"Lời giải").replace(/^Rubric\s*·/u,"Tự đối chiếu ·").replace(/Practice Room/g,"Luyện tập");
+    if(clean!==label)n.textContent=clean;
+   }
+  };
   d.dialog.setAttribute("aria-label",models?"Bài mẫu tiêu biểu":"Bài tự luận");
   d.h.textContent=q.title;
-  if(native){const parent=nativeNode.parentNode,next=nativeNode.nextSibling;d.restore=()=>parent.insertBefore(nativeNode,next?.parentNode===parent?next:null);d.body.replaceChildren(nativeNode);d.lifecycle.open(trigger);return;}
+  if(native){const parent=nativeNode.parentNode,next=nativeNode.nextSibling;d.restore=()=>parent.insertBefore(nativeNode,next?.parentNode===parent?next:null);polish(nativeNode);d.body.replaceChildren(nativeNode);d.lifecycle.open(trigger);return;}
   d.body.replaceChildren(el("p","","Đang tải bài…"));d.lifecycle.open(trigger);
   // Render to a detached staging host so a slow request cannot reopen a
   // closed/replaced item. Attach only the current reviewed card.
   const host=el("div");
   renderer.renderItem(q.id,host).then(card=>{
    if(d.sequence!==token||!d.dialog.open)return;
-   d.body.replaceChildren(card);if(window.MathJax?.typesetPromise)window.MathJax.typesetPromise([card]).catch(()=>{});
+   polish(card);d.body.replaceChildren(card);if(window.MathJax?.typesetPromise)window.MathJax.typesetPromise([card]).catch(()=>{});
   }).catch(()=>{if(d.sequence===token&&d.dialog.open)d.body.replaceChildren(el("p","","Không tải được bài. Đóng cửa sổ và thử lại."));});
  }
  // Cross-path navigation is scoped to published THCS Written pages.
