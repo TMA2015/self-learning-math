@@ -436,6 +436,30 @@ async function submit(page,card,item){
   }
   console.log("PASS library landing and read-only skill-map/progress folds",engine,width);
 
+  // Actual CĐ Micro item: shared formative controls, original answer,
+  // no evidence before submit, assisted and deliberate new attempt.
+  await go("kien-thuc/02-so-va-phep-tinh/");
+  const micro=p.locator('[data-thcs-cd-application="NUM02MICRO_001"] [data-slm-public-formative]');
+  await micro.waitFor({state:"visible"});
+  const q=JSON.parse(fs.readFileSync("docs/assets/data/practice/02-so-va-phep-tinh-micro-v1.json","utf8")).questions.find(q=>q.id==="NUM02MICRO_001");
+  const count=()=>p.evaluate(id=>JSON.parse(localStorage.getItem("toan-thcs-practice-v1")||"{}").questions?.[id]?.attempted||0,q.id);
+  const beforeMicro=await count();
+  const microSubmit=micro.locator(".thpt-r4-formative-submit"),microLabels=micro.locator("[data-slm-answer-layout]>label");
+  assert.equal(await microSubmit.textContent(),"Nộp đáp án");assert.equal(await microLabels.count(),4);
+  const order=q.options.map((_,i)=>(i+Number(q.id.slice(-3)))%q.options.length);
+  await microLabels.nth(order.indexOf(q.answer)).click();assert.equal(await count(),beforeMicro);
+  await microSubmit.click();assert.equal(await count(),beforeMicro+1);
+  assert.equal(await micro.locator(".thpt-r4-formative-feedback").textContent(),"Đúng!");
+  assert.equal(await microSubmit.textContent(),"Làm lại");
+  await microSubmit.click();assert.equal(await count(),beforeMicro+1);
+  const solution=micro.locator('details[data-cd01-disclosure="solution"]');
+  await solution.locator("summary").click();await solution.locator(".thpt-r4-formative-reveal").waitFor();
+  assert.equal(await count(),beforeMicro+1,"Reading solution must not write");
+  const wrong=order.findIndex(i=>i!==q.answer);
+  await microLabels.nth(wrong).click();await microSubmit.click();assert.equal(await count(),beforeMicro+2);
+  assert.equal(await micro.locator(".thpt-r4-formative-feedback").textContent(),"Sai.");
+  assert(await p.evaluate(id=>JSON.parse(localStorage.getItem("toan-thcs-practice-v1")).questions[id].full_solution_views>0,q.id));
+  console.log("PASS shared CĐ application controls, canonical answer and evidence",engine,width);
   // THCS C3: all real SGK chapters and reviewed legacy Written/CĐ25 sources.
   // Keep the accepted C2 interaction cases and verify complete navigation.
   await go("luyen-tap/tu-luan/");

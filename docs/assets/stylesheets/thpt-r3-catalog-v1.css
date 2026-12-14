@@ -273,10 +273,3 @@ body[data-slm-r3-thcs] [data-slm-written-uniform] [data-slm-r3-catalog-card] .sl
 body[data-slm-r3-thcs] dialog[data-slm-dedicated-written] :is([data-cd01-written-stem],.thpt-r4-formative-reveal),
 body[data-slm-r3-thcs] dialog[data-slm-dedicated-written] :is([data-cd01-written-stem],.thpt-r4-formative-reveal) :is(p,ul,ol,li,div,section,strong,b,h3,h4,h5,table,thead,tbody,tr,th,td){font-size:16px!important;line-height:1.65!important}
 
-/* Owner 14/12: CĐ application uses the existing Golden shell and option scale;
-   no change to canonical option index, grading, receipt or feedback. */
-body[data-slm-r3-thcs] [data-thcs-cd-application][data-slm-application] .topic-micro-question{font:400 16px/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;margin:0 0 12px}
-body[data-slm-r3-thcs] [data-thcs-cd-application][data-slm-application] .topic-micro-option{min-height:44px!important;padding:8px 10px!important;gap:10px!important;border:1px solid var(--r3-line);border-radius:8px;color:var(--r3-ink);background:var(--r3-surface);font:400 16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-body[data-slm-r3-thcs] [data-thcs-cd-application][data-slm-application] [data-slm-r3-answer-badge]{display:grid;place-items:center;flex:none;width:24px;height:24px;border:1px solid var(--r3-line);border-radius:6px;background:var(--r3-surface);color:var(--r3-muted);font-size:12px;line-height:1}
-body[data-slm-r3-thcs] [data-thcs-cd-application][data-slm-application] .topic-micro-option.is-correct{border-color:#2e7d32;background:color-mix(in srgb,#2e7d32 10%,var(--r3-surface))}
-body[data-slm-r3-thcs] [data-thcs-cd-application][data-slm-application] .topic-micro-option.is-wrong{border-color:#c62828;background:color-mix(in srgb,#c62828 10%,var(--r3-surface))}

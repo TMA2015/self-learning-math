@@ -387,7 +387,7 @@ const bankChoiceLayout=group=>{
 };
 // The existing presentation policy is shared by public SGK, Topic practice, applications and END.
 window.SLMTopicPilotAnswerLayout=bankChoiceLayout;
-const bankChoices=(root,item,selected,onChange,disabled=false,sgkEnd=false)=>{
+const bankChoices=(root,item,selected,onChange,disabled=false,sgkEnd=false,renderText=bankRich)=>{
  // The existing SGK END shell uses its own answer and choice styling,
  // not the Golden Practice modal fieldset. The canonical input and scorer stay shared.
  const group=el(sgkEnd?"div":"fieldset",sgkEnd?"g10sc-answer":"thpt-r4-formative-choice-group");
@@ -401,7 +401,7 @@ const bankChoices=(root,item,selected,onChange,disabled=false,sgkEnd=false)=>{
  const r3Modal=r3Lower&&root.matches(".topic-w1-question-body")&&sgkRoute.mode==="practice";
  const r3Badge=r3End||r3Modal||root.hasAttribute("data-slm-public-formative");
  if(r3Badge&&item.interaction.type!=="MULTIPLE_CHOICE")group.firstElementChild.dataset.slmR3ChoiceInstruction="single";
- for(const o of item.options){const label=el("label",sgkEnd?"g10sc-choice":"thpt-r4-formative-choice"),input=el("input");input.type=item.interaction.type==="MULTIPLE_CHOICE"?"checkbox":"radio";input.name="cd01-"+item.item_id;input.value=o.id;input.checked=selected.includes(o.id);input.disabled=disabled;const text=el("div","cd01-choice-text");bankRich(text,r3Badge?o.text:o.id+". "+o.text);label.append(input);if(r3Badge){const badge=el("span","",o.id);badge.dataset.slmR3AnswerBadge="1";label.append(badge)}label.append(text);group.append(label);input.addEventListener("change",()=>onChange([...group.querySelectorAll("input:checked")].map(n=>n.value)))}
+ for(const o of item.options){const label=el("label",sgkEnd?"g10sc-choice":"thpt-r4-formative-choice"),input=el("input");input.type=item.interaction.type==="MULTIPLE_CHOICE"?"checkbox":"radio";input.name="cd01-"+item.item_id;input.value=o.id;input.checked=selected.includes(o.id);input.disabled=disabled;const text=el("div","cd01-choice-text");renderText(text,r3Badge?o.text:o.id+". "+o.text);label.append(input);if(r3Badge){const badge=el("span","",o.id);badge.dataset.slmR3AnswerBadge="1";label.append(badge)}label.append(text);group.append(label);input.addEventListener("change",()=>onChange([...group.querySelectorAll("input:checked")].map(n=>n.value)))}
  root.append(group);bankChoiceLayout(group);return group;
 };
 // R3 display numbering: retain signed source headings, outcome IDs and old anchors.
@@ -503,6 +503,12 @@ const bankDisclosure=(label,kind,onOpen)=>{
  d.addEventListener("toggle",()=>{if(d.open){onOpen(d);const panel=d.querySelector(".thpt-r4-formative-reveal");if(panel)typeset(panel)}});
  return d;
 };
+const bankFormativeSubmitRow=(card,label)=>{
+ const submitRow=el("div","cd01-submit-row"),submit=el("button","thpt-r4-formative-submit",label),feedback=el("span","thpt-r4-formative-feedback");
+ submit.type="button";feedback.setAttribute("role","status");
+ submitRow.append(submit,feedback);card.append(submitRow);
+ return {submit,feedback};
+};
 const bankPracticeCard=(card,item,state,rerender,placement=null,reviewExtras=[])=>{
  card.dataset.cd01BankVersion=item.content_version;
  // One public SGK formative control skin, regardless of lesson/grade/modal.
@@ -523,8 +529,7 @@ const bankPracticeCard=(card,item,state,rerender,placement=null,reviewExtras=[])
  }
  const a=state[item.item_id]??=({selected:[],hints:0,viewed:false,result:null,id:bankSubmissionId(),done:false});
  const group=bankChoices(card,item,a.selected,v=>{a.selected=v},a.done);
- const submitRow=el("div","cd01-submit-row"),submit=el("button","thpt-r4-formative-submit",a.done?"Làm lại":sharedSkin?"Nộp đáp án":"Nộp"),feedback=el("span","thpt-r4-formative-feedback");
- submit.type="button";feedback.setAttribute("role","status");
+ const {submit,feedback}=bankFormativeSubmitRow(card,a.done?"Làm lại":sharedSkin?"Nộp đáp án":"Nộp");
  const showResult=()=>{feedback.textContent=a.done?(a.result?"Đúng!":"Sai."):"";feedback.dataset.result=a.done?(a.result?"correct":"incorrect"):"";};
  showResult();
  submit.onclick=()=>{
@@ -539,7 +544,6 @@ const bankPracticeCard=(card,item,state,rerender,placement=null,reviewExtras=[])
    submit.textContent="Làm lại";showResult();
   }catch(e){feedback.textContent="Chưa thể chấm bài. Em hãy kiểm tra lại đáp án."}
  };
- submitRow.append(submit,feedback);card.append(submitRow);
  if(item.hints?.length){
   actions.append(bankDisclosure("💡 Gợi ý","hint",d=>{
    // All supplied hints are visible in this disclosure; record actual exposure
@@ -574,6 +578,12 @@ function bankApplicationShell(label,card){
  label.classList.add("slm-r3-app-head");card.classList.add("slm-r3-app-body");
  label.before(shell);shell.append(label,card);
 }
+// Presentation-only adapter for existing THCS Micro items. The caller owns
+// original indices, assistance, grading and persistence; no new bank.
+window.SLMGoldenFormativeUI=Object.freeze({
+ choices:(root,item,selected,onChange,disabled=false)=>bankChoices(root,item,selected,onChange,disabled,false,(target,value)=>{target.textContent=value;}),
+ submitRow:bankFormativeSubmitRow,disclosure:bankDisclosure,applicationShell:bankApplicationShell
+});
 // R3 static self-check group pilot: native disclosure, original prompt/list
 // and answer nodes, no bank item or evidence. Match only audited B17/B18.
 // One visual component. All mathematical/text body nodes are moved, not copied.
