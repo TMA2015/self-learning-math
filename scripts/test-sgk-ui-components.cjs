@@ -647,6 +647,18 @@ async function submit(page,card,item){
     if(fs.existsSync(path.join("site/kien-thuc",files[0],"tu-luan/index.html"))){
      const ordinary=g.items.filter(q=>q.role==="written"),topicPath="kien-thuc/"+files[0]+"/tu-luan/";
      assert.equal(await p.locator("[data-slm-lower-topic-written]").count(),0,"Practice must not contain Written");
+     const practiceOpen=p.locator("button[data-thcs-cd-practice-group]").first();await practiceOpen.waitFor();await practiceOpen.click();
+     const practiceModal=p.locator("dialog[data-thcs-cd-practice-dialog][open]");await practiceModal.waitFor();
+     const skills=practiceModal.locator(".practice-stats-panel > summary");await skills.waitFor();assert.equal(await skills.innerText(),"Xem tiến độ theo kỹ năng");
+     await skills.click();assert.equal(await skills.evaluate(n=>n.parentElement.open),true);await skills.click();
+     await visualSample("thcs-practice-skill-"+g.number,skills,"default");
+     await practiceModal.locator("[data-thpt-modal-close]").click();await practiceModal.waitFor({state:"hidden"});
+     await go("kien-thuc/"+files[0]+"/");await scheme("default");
+     const title=p.locator("article > h1[data-slm-r3-lesson-title]");await title.waitFor();
+     assert.equal(await title.evaluate(n=>n.nextElementSibling?.matches(".topic01-release-nav")),true,"Knowledge header order");
+     const sectionHeading=p.locator(".thpt-r4-knowledge-module-panel:not([hidden]) > h2").first();await sectionHeading.waitFor();
+     assert((await sectionHeading.evaluate(n=>getComputedStyle(n).backgroundImage)).includes("linear-gradient"),"Golden section heading background");
+     await visualSample("thcs-knowledge-heading-"+g.number,sectionHeading,"default");
      await go(topicPath);
      const grid=p.locator("[data-slm-written-uniform]");await grid.waitFor();
      assert.deepEqual(await grid.locator("[data-slm-library-item]").evaluateAll(ns=>ns.map(n=>n.dataset.slmLibraryItem).sort()),ordinary.map(q=>q.id).sort());

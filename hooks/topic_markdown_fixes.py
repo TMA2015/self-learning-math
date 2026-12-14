@@ -603,10 +603,12 @@ def on_page_markdown(markdown, page, config, files):
             links = (f'<a href="../../{previous}/">← Chuyên đề trước</a>' if previous else '')
             links += (f'<a href="../../{following}/">Chuyên đề sau →</a>' if following else '')
             links += '<a href="../">Kiến thức</a>'
-            links += ('<a href="../tu-kiem-tra/">Tự kiểm tra</a>' if part == "bai-tap"
-                      else '<a href="../bai-tap/">Luyện tập</a>')
+            if part != "bai-tap":
+                links += '<a href="../bai-tap/">Luyện tập</a>'
             if written_pilot:
                 links += '<a href="../tu-luan/">Tự luận</a>'
+            if part == "bai-tap":
+                links += '<a href="../tu-kiem-tra/">Tự kiểm tra</a>'
             nav = (f'<div class="topic01-release-nav" data-thcs-cd-golden-page="{topic}:{part}">'
                    '<nav class="thpt-sgk-lesson-nav" aria-label="Điều hướng chuyên đề">'
                    + links + '</nav></div>')

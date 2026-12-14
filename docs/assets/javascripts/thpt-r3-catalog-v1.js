@@ -482,7 +482,8 @@
  }
  // Owner 05/12 R3 supplement R3: one learning-page header across both paths.
  const sgkLesson=/^sgk\/(?:lop-([6-9]|11|12)\/)?chuong-[ivx]+\/bai-\d+$/.exec(route);
- const topicLesson=/^chuyen-de\/cd(?:0[1-9]|1[0-9]|2[0-2])\/kien-thuc$/.test(route);
+ const lowerTopicLesson=!!lower&&/^kien-thuc\/(?:05-7-hang-dang-thuc|14-tam-giac)$/.test(route)&&!!article.querySelector("[data-thcs-cd-golden-start]");
+ const topicLesson=lowerTopicLesson||/^chuyen-de\/cd(?:0[1-9]|1[0-9]|2[0-2])\/kien-thuc$/.test(route);
  if(sgkLesson||topicLesson){
   article.dataset.slmR3LessonHeader="1";
   const sync=()=>{
@@ -492,12 +493,18 @@
     if(/^Vận dụng trên giấy[.:]?$/u.test(label.textContent.trim()))label.textContent=label.textContent.replace("Vận dụng trên giấy","Vận dụng");
    }
    const nav=article.querySelector(sgkLesson?"nav[data-sgk-lesson-nav]":".topic01-release-nav nav.thpt-sgk-lesson-nav,.topic-w1-release-nav nav.thpt-sgk-lesson-nav");
-   const hero=nav?.closest(".thpt-r4-screen");
-   const title=[...article.querySelectorAll(":scope > h1")].find(n=>sgkLesson?/^(?:Toán (?:[6-9]|10|11|12)\s*·\s*)?Bài \d+/u.test(n.textContent.trim()):/^Chuyên đề \d{2}\s*·/u.test(n.textContent.trim()));
+   const hero=nav?.closest(lowerTopicLesson?".topic01-release-nav":".thpt-r4-screen");
+   const title=[...article.querySelectorAll(":scope > h1")].find(n=>sgkLesson?/^(?:Toán (?:[6-9]|10|11|12)\s*·\s*)?Bài \d+/u.test(n.textContent.trim()):/^Chuyên đề \d{2}\s*(?:·|–)/u.test(n.textContent.trim()));
    if(title&&nav&&hero){
     if(sgkLesson&&/^Bài \d+/u.test(title.textContent.trim()))title.prepend("Toán "+(sgkLesson[1]||"10")+" · ");
     title.dataset.slmR3LessonTitle="1";
-    if(title.nextElementSibling!==hero)hero.before(title);
+    if(lowerTopicLesson){
+     const label=title.textContent.replace(/^(Chuyên đề \d{2})\s*–\s*/u,"$1 · ");
+     if(label!==title.textContent)title.textContent=label;
+     if(title.nextElementSibling!==hero)title.after(hero);
+     let back=hero.querySelector("[data-slm-r3-lesson-back]");
+     if(!back){back=el("p","");back.dataset.slmR3LessonBack="1";const a=el("a","","← Tổng quan chuyên đề");a.href=new URL("../",location.href).href;back.append(a);nav.after(back);}
+    }else if(title.nextElementSibling!==hero)hero.before(title);
     for(const e of hero.querySelectorAll(":scope > .thpt-r4-eyebrow"))if(!e.hidden)e.hidden=true;
     if(sgkLesson){
      let back=hero.querySelector(":scope > [data-slm-r3-lesson-back]");
@@ -706,7 +713,10 @@
    if(hash==="bai-tu-luan"||item?.role==="written"){
     const u=new URL("../tu-luan/",location.href);if(item){u.searchParams.set("pilotItem",item.id);u.hash=item.id.toLowerCase();}location.replace(u.href);
    }
-  };redirect();window.addEventListener("hashchange",redirect);return;
+  };redirect();window.addEventListener("hashchange",redirect);
+  const progress=()=>{const summary=article.querySelector("dialog[data-thcs-cd-practice-dialog] .practice-stats-panel > summary");if(!summary)return false;if(summary.textContent!=="Xem tiến độ theo kỹ năng")summary.textContent="Xem tiến độ theo kỹ năng";return true;};
+  if(!progress()){const observer=new MutationObserver(()=>{if(progress())observer.disconnect()});observer.observe(article,{childList:true,subtree:true});}
+  return;
  }
  if(topicWritten){
   const data=JSON.parse(topicWritten.textContent);

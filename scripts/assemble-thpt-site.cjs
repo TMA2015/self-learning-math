@@ -86,8 +86,14 @@ applyR3(path.join(main,"kien-thuc"),true,p=>p==="kien-thuc/index.html");
  // pages; never apply it to retired previews, Core routes or exam subpages.
  if((process.env.SLM_THCS_CD_GOLDEN_PILOT??"1")==="1"){
   const expected=new Set(["01-ban-do-chuong-trinh","02-so-va-phep-tinh","03-ti-le-ti-le-thuc","04-bieu-thuc-dai-so","05-7-hang-dang-thuc","06-phan-tich-da-thuc","07-phan-thuc-dai-so","08-phuong-trinh-bat-phuong-trinh","09-he-phuong-trinh","10-ham-so-do-thi","11-can-thuc","12-phuong-trinh-bac-hai-viete","13-goc-va-duong-thang","14-tam-giac","15-duong-dong-quy","16-tu-giac","17-thales-dong-dang","18-he-thuc-luong","19-duong-tron","20-hinh-hoc-tong-hop","21-thong-ke","22-dai-luong-dac-trung","23-xac-suat","24-bai-toan-thuc-te","25-tong-hop-on-thi-10"]);
-  const seen=new Set();
+  const seen=new Set(),knowledgePilot=new Set(["05-7-hang-dang-thuc","14-tam-giac"]);
+  const seenKnowledge=new Set();
   applyR3(path.join(main,"kien-thuc"),true,p=>{
+   const lesson=p.match(/^kien-thuc\/([^/]+)\/index\.html$/);
+   if(lesson&&knowledgePilot.has(lesson[1])){
+    assert(file(p).includes('data-thcs-cd-golden-start="'+lesson[1].slice(0,2)+'"'),"Missing Golden Knowledge marker "+p);
+    seenKnowledge.add(p);return true;
+   }
    const match=p.match(/^kien-thuc\/([^/]+)\/(bai-tap|tu-kiem-tra|tu-luan)\/index\.html$/);
    if(!match||!expected.has(match[1]))return false;
    assert(file(p).includes('data-thcs-cd-golden-page="'+match[1].slice(0,2)+':'+match[2]+'"'),"Missing Golden Topic route marker "+p);
@@ -95,6 +101,7 @@ applyR3(path.join(main,"kien-thuc"),true,p=>p==="kien-thuc/index.html");
   });
   assert.equal([...seen].filter(p=>!p.endsWith("/tu-luan/index.html")).length,50,"Golden Topic Practice/END coverage");
   assert.equal([...seen].filter(p=>p.endsWith("/tu-luan/index.html")).length,2,"Golden Written pilot coverage");
+  assert.equal(seenKnowledge.size,knowledgePilot.size,"Golden Knowledge pilot coverage");
  }
 
 console.log("R3 native THCS presentation: "+r3LowerPages+" pages");

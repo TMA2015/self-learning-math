@@ -158,6 +158,7 @@ function topicArtifact(){
    if(part==="bai-tap"&&id!=="01")assert(html.includes(topicManifest(slug)),slug+" wrong practice bank");
   }
   if(dedicatedPilot.has(id)){
+   assert(html.includes('data-slm-r3-thcs="1"'),slug+" missing Golden Knowledge shell");
    const practice=read(prefix+"bai-tap/index.html").toString("utf8"),written=read(prefix+"tu-luan/index.html").toString("utf8");
    assert(written.includes('data-thcs-cd-golden-page="'+id+':tu-luan"')&&written.includes('id="slm-r3-lower-topic-projection"'),slug+" missing dedicated Written");
    assert(practice.includes('id="slm-r3-lower-topic-written-alias"')&&!practice.includes('data-slm-lower-topic-written="1"')&&!practice.includes('id="slm-r3-lower-topic-projection"'),slug+" Written remains in Practice");
