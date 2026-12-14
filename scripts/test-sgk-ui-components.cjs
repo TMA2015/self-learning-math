@@ -675,6 +675,8 @@ async function submit(page,card,item){
      await scheme("default");
      const sizes=await grid.locator("[data-slm-library-item]").evaluateAll(ns=>ns.map(n=>Math.round(n.getBoundingClientRect().height)));
      assert(sizes.length&&new Set(sizes).size===1,"Equal Written card heights "+sizes);
+     const ctaAlignment=await grid.locator(".slm-r3-catalog-cta").evaluateAll(ns=>ns.map(n=>Math.abs(n.getBoundingClientRect().left-n.parentElement.getBoundingClientRect().left)));
+     assert(ctaAlignment.length===sizes.length&&ctaAlignment.every(x=>x<=2),"Written CTA aligned away from right-hand Tutor");
      await visualSample("thcs-written-list-"+g.number,grid,"default");
      await grid.locator('[data-slm-library-item="'+own.id+'"]').click();await modal.waitFor();
      assert.equal(p.url(),origin);
