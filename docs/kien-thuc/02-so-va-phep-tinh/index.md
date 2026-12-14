@@ -396,7 +396,7 @@ Khi ước lượng để quyết định có đủ tiền hoặc có vượt gi
 <span id="11-ieu-kien-hoan-thanh"></span>
 <span id="tiep-tuc-hoc"></span>
 
- [Luyện tập](bai-tap.md) · [Tự kiểm tra mức độ sẵn sàng](tu-kiem-tra.md). Bài tự kiểm tra hiện có chỉ đo nền số học lớp 6; không phải đánh giá toàn bộ nội dung xuyên lớp. Có thể học tiếp [CĐ03](../03-ti-le-ti-le-thuc/index.md), [CĐ04](../04-bieu-thuc-dai-so/index.md) hoặc [CĐ11](../11-can-thuc/index.md) theo nhu cầu.
+Có thể học tiếp [CĐ03 – Tỉ lệ](../03-ti-le-ti-le-thuc/index.md), [CĐ04 – Biểu thức đại số](../04-bieu-thuc-dai-so/index.md) hoặc [CĐ11 – Căn thức](../11-can-thuc/index.md) theo nhu cầu.
 
 ## Các dạng bài cần nắm vững { #5-cac-dang-bai-can-nam-vung }
 
