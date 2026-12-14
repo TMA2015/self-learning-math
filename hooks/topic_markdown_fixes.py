@@ -87,7 +87,7 @@ def _interactive_only_next_pilot(src_path: str) -> str:
         '<p class="practice-extra-route"><strong>Luyện trình bày trên giấy:</strong> '
         '<a href="../tu-kiem-tra-tu-luan/">Bộ 10 bài tự luận xác suất</a>. '
         'Kết quả tự chấm không ghi đè điểm Tự kiểm tra.</p>'
-        if topic == "CT23" else
+        if topic == "CT23" and os.environ.get("SLM_THCS_CD_GOLDEN_PILOT", "1") != "1" else
         '<p class="practice-extra-route"><strong>Ôn thi theo đề:</strong> '
         + ('<a href="../../../luyen-tap/bai-mau-tieu-bieu/?topic=CT25">Bài mẫu tiêu biểu</a> · '
            if os.environ.get("SLM_THCS_CD_GOLDEN_PILOT", "1") == "1" else
@@ -609,10 +609,10 @@ def on_page_markdown(markdown, page, config, files):
                     "23": "Phạm vi: KNTT Core lớp 6–8; không gồm sơ đồ cây nhiều bước, biến cố đối, hai xúc xắc hoặc rút không hoàn lại. Chỉ làm phần lớp đã học; không dùng điểm toàn đề đánh giá riêng năng lực lớp 6.",
                 }
                 scope = scopes.get(topic, "Phạm vi: KNTT Core của chuyên đề, không gồm phần ôn thi vào lớp 10 hoặc nâng cao.")
-                if topic in {"14", "15", "16", "17", "18", "20"}:
+                if topic in {"14", "15", "16", "17", "18", "19", "20"}:
                     scope += " Hình vẽ không tạo thêm giả thiết; chỉ dùng dữ kiện đã cho hoặc đã chứng minh."
-                if topic == "20":
-                    scope += " Kiểm tra đúng công thức và đơn vị."
+                if topic in {"19", "20"}:
+                    scope += " Với hình khối/đo lường, kiểm tra đúng công thức và đơn vị."
                 scope += " Chỉ hiển thị kết quả sau khi nộp bài."
                 extra = ""
                 if topic in {"02", "03", "21", "23"}:
