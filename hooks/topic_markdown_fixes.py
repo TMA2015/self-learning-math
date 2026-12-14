@@ -535,9 +535,20 @@ def on_page_markdown(markdown, page, config, files):
                 if not assessment:
                     raise RuntimeError("THCS CĐ Golden self-check engine boundary")
                 scope = "Bài kiểm tra kiến thức cơ bản. Chưa gồm phần mở rộng."
+                extra = ""
                 if topic == "19":
-                    scope += " Hình vẽ không tạo thêm giả thiết."
-                markdown = markdown.split("\n", 1)[0] + "\n\n" + scope + "\n\nChỉ hiển thị kết quả sau khi nộp bài.\n\n" + assessment[0] + "\n"
+                    scope = ("Phần 1 – Đường tròn: dây, cung, vị trí tương đối, đo lường, góc nội tiếp và đường tròn nội tiếp, ngoại tiếp. "
+                             "Chưa gồm đa giác đều, phép quay và phần mở rộng. Hình vẽ không tạo thêm giả thiết.")
+                    if all(key in _thcs_active_profiles() for key in ((9, "v"), (9, "ix"))):
+                        extra = ('\n\n<section data-slm-cd19-grade9="1">\n'
+                                 '<h2>Phần 2 – Tự kiểm tra theo chương lớp 9</h2>\n'
+                                 '<p>Hai bài riêng để ôn sâu về đường tròn. Đa giác đều và phép quay nằm trong bài Hình học với đường tròn. '
+                                 'Một số nội dung trùng với phần 1; mỗi bài có kết quả riêng.</p>\n'
+                                 '<div class="topic01-release-nav"><nav class="thpt-sgk-lesson-nav" aria-label="Chọn bài kiểm tra lớp 9">'
+                                 '<a href="../../../hoc-theo-lop/lop-9/chuong-v/tu-kiem-tra-chuong/">Đường tròn</a> '
+                                 '<a href="../../../hoc-theo-lop/lop-9/chuong-ix/tu-kiem-tra-chuong/">Hình học với đường tròn</a></nav></div>\n'
+                                 '</section>\n')
+                markdown = markdown.split("\n", 1)[0] + "\n\n" + scope + "\n\nChỉ hiển thị kết quả sau khi nộp bài.\n\n" + assessment[0] + "\n" + extra
             links = '<a href="../">Kiến thức</a>'
             if part != "bai-tap":
                 links += '<a href="../bai-tap/">Luyện tập</a>'

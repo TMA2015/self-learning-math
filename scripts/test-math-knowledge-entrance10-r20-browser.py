@@ -18,6 +18,7 @@ def go(page,route):
 
 with sync_playwright() as pw:
     count=0
+    display_count=0
     for engine in ("chromium","webkit"):
         browser=getattr(pw,engine).launch(headless=True)
         for width in (390,820,1440):
@@ -53,10 +54,40 @@ with sync_playwright() as pw:
                     for j in range(subs.count()):
                         subs.nth(j).click()
                         assert page.evaluate("document.documentElement.scrollWidth<=document.documentElement.clientWidth+2"),(slug,i,j)
+                        # Check the real display math, not just tab navigation.
+                        # Only explicit multiline display blocks in canonical Knowledge.
+                        sub_source=re.split(r"(?m)^### \d+\.\d+\. ",group)[j+1].split("\n## Các dạng bài cần nắm vững",1)[0]
+                        formulas=[re.sub(r"\s+","",tex) for tex in re.findall(r"(?ms)^[ \t]*\$\$[ \t]*\n(.*?)\n[ \t]*\$\$[ \t]*$",sub_source)]
+                        if formulas:
+                            panel_id=subs.nth(j).get_attribute("aria-controls")
+                            assert panel_id,(slug,i,j,"missing tab target")
+                            page.wait_for_function(r"""({id,expected})=>{
+                                const panel=document.getElementById(id),doc=window.MathJax?.startup?.document;
+                                if(!panel||!doc?.math)return false;
+                                const seen=[...doc.math].filter(m=>m.display&&m.typesetRoot&&panel.contains(m.typesetRoot)&&m.typesetRoot.getClientRects().length)
+                                  .map(m=>m.math.replace(/\s+/g,""));
+                                for(const tex of expected){const at=seen.indexOf(tex);if(at<0)return false;seen.splice(at,1);}
+                                return ![...panel.querySelectorAll("mjx-merror")].some(e=>e.getClientRects().length);
+                            }""",arg={"id":panel_id,"expected":formulas},timeout=15000)
+                            display_count+=len(formulas)
                 assert page.locator(".math-topic-exam-link,.math-topic-exam-pending,.math-knowledge-exam-actions").count()==0,slug
                 assert page.locator('[id="5-cac-dang-bai-can-nam-vung"]').count()==1,slug
                 assert page.locator('[id="6-dang-bai-thi-vao-lop-10"],[id="6-bai-tap-chuyen-tiep-len-toan-10"]').count()==1,slug
                 count+=1
+            if width==390:
+                for n,grade,chapters,section in ((2,7,("i","ii"),"[data-slm-cd02-grade7]"),(19,9,("v","ix"),"[data-slm-cd19-grade9]")):
+                    route="kien-thuc/"+SLUGS[n-1]+"/tu-kiem-tra/"
+                    for chapter in chapters:
+                        go(page,route)
+                        target=f"hoc-theo-lop/lop-{grade}/chuong-{chapter}/tu-kiem-tra-chuong/"
+                        link=page.locator(section+" a").filter(has_text=re.compile(".+"))
+                        assert link.count()==2,(n,"separate chapter check links")
+                        match=page.locator(section+f' a[href$="/{target}"]')
+                        assert match.count()==1,(n,target)
+                        match.click()
+                        page.locator("[data-slm-r3-end-question]").wait_for(state="visible",timeout=15000)
+                        assert urlparse(page.url).path.endswith("/"+target),(n,target,page.url)
+                        assert page.locator("[data-floating-ai]").count()==0,(n,target,"protected self-check")
             # Use direct remediation destinations from the canonical reference,
             # not clicks on a reference section which must never render.
             for n,skill in ((4,"tham-so-da-thuc"),(10,"tham-so-duong-thang-qua-diem"),(11,"tim-x-sau-rut-gon-can"),(12,"viete-tim-tham-so"),(21,"du-doan-tu-mau"),(24,"tom-tat-de-nhieu-rang-buoc")):
@@ -99,3 +130,5 @@ with sync_playwright() as pw:
             ctx.close()
         browser.close()
     print("PASS actual Golden Knowledge route samples",count,flush=True)
+    assert display_count>=29,("Missing explicit display math cases",display_count)
+    print("PASS actual canonical THCS display math cases",display_count,flush=True)
