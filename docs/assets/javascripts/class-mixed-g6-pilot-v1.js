@@ -61,7 +61,6 @@
       return;
     }
     root.innerHTML="";
-    make("p","Ôn tập tổng hợp lớp 6 • Chọn đúng các nhóm đã học • Tối đa 10 câu • Không phải điểm thi, Readiness hay Mastery.",root,"cmg6-note");
     const chooser=make("div",null,root,"cmg6-chooser");
     const title=make("h2","Chọn các nhóm kiến thức đã học",chooser);
     title.tabIndex=-1;
@@ -78,7 +77,7 @@
     note.setAttribute("role","status");
     const start=make("button","Bắt đầu ôn tập",buttons,"cmg6-primary");
     start.type="button";
-    const help=make("p","Chọn nhóm kiến thức theo bài đã học, thuộc ít nhất hai chuyên đề khác nhau. Chọn đủ tám nhóm sẽ có 10 câu (4 Nhận biết – 4 Thông hiểu – 2 Vận dụng thấp theo kiểm toán NotebookLM). Chọn ít nhóm hơn sẽ có bộ ngắn hơn và không giữ tỉ lệ 4–4–2; hệ thống không tự thêm bài chưa học.",root,"cmg6-hint");
+    const help=make("p","Chọn đủ 8 nhóm sẽ có 10 câu. Chọn ít nhóm hơn thì số câu ít hơn. Em chỉ làm những câu thuộc nhóm đã chọn.",root,"cmg6-hint");
     const quiz=make("section",null,root,"cmg6-quiz");
     quiz.hidden=true;
     const state={items:[],selected:[],position:0,submitted:false,startedAt:null};
@@ -149,7 +148,7 @@
         clearMath();
         quiz.innerHTML="";
         make("h3","Kết quả ôn tập: "+score+"/"+state.items.length,quiz);
-        make("p","Đây là điểm tự luyện, không tự động cộng vào Core Readiness hoặc Mastery.",quiz);
+        make("p","Đây là kết quả tự luyện, không tính vào điểm đánh giá năng lực.",quiz);
         if(!persisted.ok)make("p","Lưu lịch sử chưa thành công: "+persisted.why,quiz,"cmg6-warning");
         state.items.forEach((item,i)=>{
           const row=make("details",null,quiz,"cmg6-review");

@@ -6,6 +6,7 @@ const assert=require("node:assert/strict"),fs=require("node:fs"),cp=require("nod
 const root=path.resolve(__dirname,"..");
 const UI=new Set([
  "docs/kien-thuc/index.md","docs/hoc-theo-lop/index.md",
+ "docs/hoc-theo-lop/on-tap-tong-hop-lop-6.md","docs/assets/javascripts/class-mixed-g6-pilot-v1.js",
  "docs/assets/javascripts/class-learning-v1.js","docs/assets/javascripts/route-module-loader-v2.js",
  "docs/assets/javascripts/floating-ai-tutor-v1.js","docs/assets/javascripts/written-exercise-library-v1.js",
  "docs/assets/javascripts/thpt-r3-catalog-v1.js","docs/assets/javascripts/thpt-topic01-release-tabs-v1.js",
@@ -86,6 +87,11 @@ function selfTest(){
  assert.deepEqual(classify(sgkCatalog),{scope:"SHARED_UI",deploy:true});
  assert.deepEqual(classify([...sgkCatalog,["M","scripts/qa-current-product.cjs"]]),{scope:"SHARED_UI",deploy:true});
  for(const status of ["A","D"])assert.equal(classify([[status,sgkCatalog[0][1]]]).scope,"HOLD_SOURCE");
+ const mixedReview=["docs/hoc-theo-lop/on-tap-tong-hop-lop-6.md","docs/assets/javascripts/class-mixed-g6-pilot-v1.js"];
+ for(const f of mixedReview){assert.deepEqual(classify([["M",f]]),{scope:"SHARED_UI",deploy:true});for(const status of ["A","D"])assert(classify([[status,f]]).scope.startsWith("HOLD"));}
+ const mixedRows=[...sgkCatalog,...mixedReview.map(f=>["M",f]),["M","scripts/test-sgk-ui-components.cjs"],["M","scripts/qa-current-product.cjs"]];
+ assert.deepEqual(classify(mixedRows),{scope:"SHARED_UI",deploy:true});
+ for(const row of [["M","docs/assets/data/class-mixed/g6-pilot-v1.json"],["M","docs/assets/data/assessment/private.json"],["M","docs/assets/javascripts/learner-evidence-v1.js"],["M","docs/hoc-theo-lop/lop-6/chuong-i/bai-1.md"],["M","mkdocs.yml"],mixedRows[0]])assert(classify([...mixedRows,row]).scope.startsWith("HOLD"));
  assert.equal(classify([["M","docs/hoc-theo-lop/lop-6/chuong-i/bai-1.md"]]).scope,"HOLD_SOURCE");
  for(const row of [["M","docs/assets/data/assessment/private.json"],["M","docs/assets/javascripts/learner-evidence-v1.js"],["M","mkdocs.yml"],sgkCatalog[0]])assert.equal(classify([...sgkCatalog,row]).scope,"HOLD");
  assert.deepEqual(classify([["M","docs/assets/javascripts/written-exercise-library-v1.js"]]),{scope:"SHARED_UI",deploy:true});
@@ -316,7 +322,7 @@ async function browser(base,head,dir){
  const p=plan(base,head);assert(p.scope!=="METADATA");
  // Test the affected component contract first. No historical lesson fixture
  // or new workflow is needed for a shared UI change.
- const uiComponents=new Set(["docs/assets/javascripts/written-exercise-library-v1.js","docs/assets/javascripts/sticky-nav-v1.js","docs/assets/stylesheets/site-design-system.css","docs/assets/javascripts/thpt-r3-catalog-v1.js","docs/assets/stylesheets/thpt-r3-catalog-v1.css","docs/assets/stylesheets/thpt-topic01-release-v1.css","docs/assets/javascripts/thpt-topic01-release-tabs-v1.js","docs/assets/javascripts/thpt-g11-supplement-p99-p109-r00.js","scripts/assemble-thpt-site.cjs","scripts/test-sgk-ui-components.cjs"]);
+ const uiComponents=new Set(["docs/hoc-theo-lop/on-tap-tong-hop-lop-6.md","docs/assets/javascripts/class-mixed-g6-pilot-v1.js","docs/assets/javascripts/written-exercise-library-v1.js","docs/assets/javascripts/sticky-nav-v1.js","docs/assets/stylesheets/site-design-system.css","docs/assets/javascripts/thpt-r3-catalog-v1.js","docs/assets/stylesheets/thpt-r3-catalog-v1.css","docs/assets/stylesheets/thpt-topic01-release-v1.css","docs/assets/javascripts/thpt-topic01-release-tabs-v1.js","docs/assets/javascripts/thpt-g11-supplement-p99-p109-r00.js","scripts/assemble-thpt-site.cjs","scripts/test-sgk-ui-components.cjs"]);
  // Run fast contracts and actual data safety before expensive UI regression.
  // Preserve the same gates and exact candidate; no skip based on historic PASS.
  const projection=path.join(dir,"lower-bank.json");
