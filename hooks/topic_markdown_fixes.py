@@ -373,6 +373,23 @@ def _paper_final_projection(markdown, src_path):
     if markdown.count(boundary) != 1 or _PAPER_FINAL_BEGIN in markdown or _PAPER_FINAL_END in markdown:
         raise RuntimeError("THCS CĐ paper Final Submit source boundary: " + src_path)
     questions, after = markdown.split(boundary, 1)
+    # Keep paper questions, answers and score boundaries; clarify only learner UI wording.
+    for old, new in (
+        ("điểm Core Readiness tương tác", "điểm Tự kiểm tra tương tác"),
+        ("Core Readiness lớp 6", "Tự kiểm tra lớp 6"),
+        ("Core Readiness tương tác", "bài Tự kiểm tra tương tác"),
+        ("Core Readiness KNTT", "bài Tự kiểm tra theo SGK"),
+        ("THPT-Bridge, tự chọn, không phải Core Readiness Toán THCS", "Tự chọn để chuẩn bị Toán 10, không phải bài Tự kiểm tra Toán THCS"),
+        ("kết quả Readiness tự động", "kết quả Tự kiểm tra tương tác"),
+    ):
+        questions = questions.replace(old, new)
+        after = after.replace(old, new)
+    for old, new in (
+        ("luyện thêm M2–M3", "luyện thêm bài phù hợp"),
+        ("làm lại M1–M2", "làm lại bài cơ bản"),
+        ("Practice Bank", "phần Luyện tập"),
+    ):
+        after = after.replace(old, new)
     if src_path.startswith("kien-thuc/01-"):
         questions = questions.replace("# Đề tự kiểm tra", "Đây là bài tự đánh giá cách học, không đo năng lực Toán.\n\n# Đề tự kiểm tra", 1)
     return (questions.rstrip() + "\n\n" + _PAPER_FINAL_BEGIN + "\n\n" +
@@ -635,7 +652,16 @@ def on_page_markdown(markdown, page, config, files):
                         extra += "\n\n" + grade7[0]
                     else:
                         scope += " Chưa kiểm tra phần số hữu tỉ và số thực lớp 7."
-                markdown = markdown.split("\n", 1)[0] + "\n\n" + scope + "\n\n" + assessment[0] + extra + "\n"
+                # Match the pilot learner title without breaking its historical anchor.
+                from markdown.extensions.toc import slugify
+                legacy_heading = markdown.split("\n", 1)[0]
+                title_match = re.fullmatch(r"# Core Readiness Check – (.+)", legacy_heading)
+                if not title_match:
+                    raise RuntimeError("THCS CĐ self-check title boundary: " + src_path)
+                title = re.sub(r"^Chuyên đề \d+\s*[:–-]\s*", "", title_match[1])
+                legacy_id = slugify(legacy_heading[2:], "-")
+                learner_heading = f"# Tự kiểm tra – Chuyên đề {topic}: {title} {{ #{legacy_id} }}"
+                markdown = learner_heading + "\n\n" + scope + "\n\n" + assessment[0] + extra + "\n"
             # Retain source scope on existing public Readiness assessments.
             links = (f'<a href="../../{previous}/">← Chuyên đề trước</a>' if previous else '')
             links += (f'<a href="../../{following}/">Chuyên đề sau →</a>' if following else '')
