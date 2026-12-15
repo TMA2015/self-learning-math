@@ -89,6 +89,21 @@ async function submit(page,card,item){
   const back=async()=>{await settled();await p.goBack({waitUntil:"domcontentloaded"});await settled();};
   const scheme=async theme=>p.locator("body").evaluate((b,t)=>b.dataset.mdColorScheme=t,theme);
   const fit=async()=>assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),"Overflow "+p.url());
+  // Compare the existing actual SGK END skin with the mixed formative review.
+  const controlSkin=async n=>n.evaluate(el=>{
+   const s=getComputedStyle(el);return Object.fromEntries(["fontSize","fontWeight","fontFamily","lineHeight","minHeight","paddingTop","paddingRight","paddingBottom","paddingLeft","borderRadius","borderColor","backgroundColor","color"].map(k=>[k,s[k]]));
+  });
+  const textSkin=async n=>n.evaluate(el=>getComputedStyle(el).fontSize);
+  const answerSkin=async n=>n.evaluate(el=>{const s=getComputedStyle(el);return [s.fontSize,s.minHeight,s.paddingTop,s.paddingRight,s.paddingBottom,s.paddingLeft,s.borderRadius,s.borderColor,s.backgroundColor,s.color]});
+  await go("hoc-theo-lop/lop-6/chuong-i/tu-kiem-tra-chuong/");
+  const refPager=p.locator("[data-slm-r3-end-pager]>button"),refStep=p.locator("[data-slm-r3-end-step]").last(),refSubmit=p.locator("[data-slm-r3-end-actions]>button").filter({hasText:/^Nộp bài$/}),refStem=p.locator("[data-slm-r3-end-question] .g10sc-rich").first(),refAnswer=p.locator("[data-slm-r3-end-question] [data-slm-answer-layout]>label").first();
+  await refPager.first().waitFor();
+  const refSkins={};
+  for(const theme of ["default","slate"]){
+   await scheme(theme);
+   refSkins[theme]={pager:await controlSkin(refPager.first()),step:await controlSkin(refStep),submit:await controlSkin(refSubmit),text:await textSkin(refStem),answer:await answerSkin(refAnswer)};
+  }
+  await scheme("default");
   // Grade 6 formative review: real manifest and Micro banks, disposable browser.
   {
    const mixedCtx=await browser.newContext({viewport:{width,height:960},serviceWorkers:"block"});
@@ -107,11 +122,12 @@ async function submit(page,card,item){
     const root=m.locator("[data-class-mixed-g6-qa]"),start=root.getByRole("button",{name:"Bắt đầu ôn tập",exact:true}),checks=root.locator(".cmg6-choice input");
     const prior=await evidence();
     assert.equal(await checks.count(),8);
+    assert.equal(await m.locator('link[href*="class-mixed-g6-pilot-v1.css"]').count(),0,"Do not use the isolated pilot button skin");
     assert(await start.isDisabled());
     assert.equal(await root.locator(".cmg6-note").count(),0);
     assert(!/NotebookLM|Readiness|Mastery|4–4–2/.test(await root.innerText()));
     assert(!/NotebookLM|Readiness|Mastery|4–4–2/.test(await m.locator("article.md-typeset > p").first().innerText()));
-    for(const theme of ["default","slate"]){await m.locator("body").evaluate((b,t)=>b.dataset.mdColorScheme=t,theme);await fitReview();}
+    for(const theme of ["default","slate"]){await m.locator("body").evaluate((b,t)=>b.dataset.mdColorScheme=t,theme);assert.deepEqual(await controlSkin(start),refSkins[theme].submit,"Same SGK primary button skin for Start");await fitReview();}
     const first=manifest.selection_groups[0],same=manifest.selection_groups.find(g=>g.topic===first.topic&&g.group_id!==first.group_id),different=manifest.selection_groups.find(g=>g.topic!==first.topic);
     const set=async(g,yes)=>root.locator('input[value="'+g.group_id+'"]').setChecked(yes);
     await set(first,true);await set(same,true);assert(await start.isDisabled(),"Same topic must not enable Start");
@@ -125,9 +141,28 @@ async function submit(page,card,item){
      });
      assert.equal(items.length,chosen.size);
      await start.click();
-     const quiz=root.locator(".cmg6-quiz"),submit=quiz.getByRole("button",{name:"Nộp bài và xem kết quả",exact:true});
+     const quiz=root.locator(".cmg6-quiz"),submit=quiz.getByRole("button",{name:"Nộp bài",exact:true});
      await submit.waitFor();
-     assert.equal(await quiz.locator(".cmg6-jump button").count(),items.length);
+     const jump=quiz.locator(".cmg6-jump"),stage=quiz.locator(".cmg6-stage");
+     assert.equal(await jump.locator("button").count(),items.length);
+     assert.equal(await jump.locator("[aria-current=true]").count(),1);
+     assert(await jump.evaluate(n=>n.nextElementSibling?.matches(".cmg6-stage")),"Pager precedes question, as in SGK END");
+     for(const theme of ["default","slate"]){
+      await m.locator("body").evaluate((b,t)=>b.dataset.mdColorScheme=t,theme);
+      assert.deepEqual(await controlSkin(jump.locator("button").first()),refSkins[theme].pager,"Same SGK pager skin");
+      assert.deepEqual(await controlSkin(quiz.getByRole("button",{name:"Câu tiếp",exact:true})),refSkins[theme].step,"Same SGK secondary button skin");
+      assert.deepEqual(await controlSkin(submit),refSkins[theme].submit,"Same SGK primary button skin");
+      assert.equal(await textSkin(stage.locator(".cmg6-question")),refSkins[theme].text,"Same SGK stem text size");
+      assert.equal(await stage.locator("[data-slm-r3-answer-badge]").count(),items[0].options.length);
+      assert.deepEqual(await answerSkin(stage.locator(".cmg6-answer").first()),refSkins[theme].answer,"Same SGK answer padding, size and color");
+      await fitReview();
+     }
+     await m.locator("body").evaluate(b=>b.dataset.mdColorScheme="default");
+     await m.waitForFunction(()=>[1,2,4].includes(Number(document.querySelector(".cmg6-options")?.style.getPropertyValue("--slm-answer-cols"))),"",{timeout:10000});
+     if(engine==="chromium"&&width===820&&groups.length===8){
+      const jpeg=await quiz.screenshot({type:"jpeg",quality:35,animations:"disabled",scale:"css"});
+      if(jpeg.length<=80000){const chunks=jpeg.toString("base64").match(/.{1,4096}/g);console.log("GOLDEN_VISUAL_START mixed-review "+chunks.length);for(let i=0;i<chunks.length;i++)console.log("GOLDEN_VISUAL_CHUNK mixed-review "+i+" "+chunks[i]);console.log("GOLDEN_VISUAL_END mixed-review");}
+     }
      assert.equal(await quiz.locator(".cmg6-review").count(),0);
      await submit.click();
      assert((await root.locator(".cmg6-status").innerText()).includes("chưa chọn"));
@@ -136,6 +171,7 @@ async function submit(page,card,item){
       const q=items[i];await quiz.locator(".cmg6-jump button").nth(i).click();
       await quiz.locator('label:has(input[type="radio"][value="'+q.answer+'"])').click();
       assert(await quiz.locator('input[type="radio"][value="'+q.answer+'"]').isChecked());
+      assert.equal(await jump.locator("button").nth(i).getAttribute("data-answered"),"true");
      }
      assert.equal((await history()).length,expectedHistory-1);
      assert.equal(await evidence(),prior);

@@ -75,7 +75,7 @@
     const buttons=make("div",null,root,"cmg6-buttons");
     const note=make("p","",root,"cmg6-status");
     note.setAttribute("role","status");
-    const start=make("button","Bắt đầu ôn tập",buttons,"cmg6-primary");
+    const start=make("button","Bắt đầu ôn tập",buttons,"cmg6-primary g10sc-button g10sc-final");
     start.type="button";
     const help=make("p","Chọn đủ 8 nhóm sẽ có 10 câu. Chọn ít nhóm hơn thì số câu ít hơn. Em chỉ làm những câu thuộc nhóm đã chọn.",root,"cmg6-hint");
     const quiz=make("section",null,root,"cmg6-quiz");
@@ -106,31 +106,38 @@
       quiz.innerHTML="";
       if(!state.items.length)return;
       const q=state.items[state.position],number=state.position+1;
-      make("p","Câu "+number+"/"+state.items.length+" • "+q.sourceLabel,quiz,"cmg6-progress");
-      make("h3",readableMathText(q.question),quiz,"cmg6-question");
-      const field=make("fieldset",null,quiz,"cmg6-options");
+      const bar=make("div",null,quiz,"cmg6-jump g10sc-jump");
+      bar.setAttribute("aria-label","Chọn câu hỏi");
+      state.items.forEach((_,i)=>{
+        const b=make("button",String(i+1),bar,"g10sc-jump-button");b.type="button";
+        b.className+=(i===state.position?" is-current":"")+(Number.isInteger(state.selected[i])?" is-answered":"");
+        if(i===state.position)b.setAttribute("aria-current","true");
+        b.dataset.answered=String(Number.isInteger(state.selected[i]));
+        b.setAttribute("aria-label","Đến câu "+(i+1)+(Number.isInteger(state.selected[i])?" đã chọn":" chưa chọn"));
+        b.addEventListener("click",()=>{state.position=i;showQuestion();});
+      });
+      const stage=make("section",null,quiz,"cmg6-stage g10sc-body readiness-card");
+      make("h3","Câu "+number+" · "+q.sourceLabel,stage);
+      make("div",readableMathText(q.question),stage,"cmg6-question g10sc-rich");
+      const field=make("fieldset",null,stage,"cmg6-options");field.dataset.slmAnswerLayout="1";
       make("legend","Chọn một đáp án (có thể sửa trước khi nộp)",field);
       q.options.forEach((option,index)=>{
-        const label=make("label",null,field,"cmg6-answer");
+        const label=make("label",null,field,"cmg6-answer readiness-option");
         const radio=make("input",null,label);radio.type="radio";radio.name="cmg6-response";radio.value=String(index);
         radio.checked=state.selected[state.position]===index;
         radio.disabled=state.submitted;
         radio.addEventListener("change",()=>{state.selected[state.position]=index;showQuestion();});
-        make("span",readableMathText(option),label);
+        const badge=make("span",String.fromCharCode(65+index),label);
+        badge.dataset.slmR3AnswerBadge="1";badge.setAttribute("aria-hidden","true");
+        make("span",readableMathText(option),label,"cd01-choice-text");
       });
-      const nav=make("nav",null,quiz,"cmg6-nav");
-      const prev=make("button","Câu trước",nav);prev.type="button";prev.disabled=state.position===0;
+      window.SLMTopicPilotAnswerLayout?.(field);
+      const nav=make("nav",null,quiz,"cmg6-nav g10sc-controls");
+      const prev=make("button","Câu trước",nav,"g10sc-button");prev.type="button";prev.disabled=state.position===0;
       prev.addEventListener("click",()=>{state.position--;showQuestion();});
-      const next=make("button","Câu sau",nav);next.type="button";next.disabled=state.position===state.items.length-1;
+      const next=make("button","Câu tiếp",nav,"g10sc-button");next.type="button";next.disabled=state.position===state.items.length-1;
       next.addEventListener("click",()=>{state.position++;showQuestion();});
-      const bar=make("div",null,quiz,"cmg6-jump");
-      state.items.forEach((_,i)=>{
-        const b=make("button",String(i+1),bar);b.type="button";
-        b.className+=(i===state.position?" is-current":"")+(Number.isInteger(state.selected[i])?" is-answered":"");
-        b.setAttribute("aria-label","Đến câu "+(i+1)+(Number.isInteger(state.selected[i])?" đã chọn":" chưa chọn"));
-        b.addEventListener("click",()=>{state.position=i;showQuestion();});
-      });
-      const submit=make("button","Nộp bài và xem kết quả",quiz,"cmg6-primary");
+      const submit=make("button","Nộp bài",nav,"cmg6-primary g10sc-button g10sc-final");
       submit.type="button";
       if(state.submitted){submit.remove();return;}
       typesetMath();
@@ -151,7 +158,7 @@
         make("p","Đây là kết quả tự luyện, không tính vào điểm đánh giá năng lực.",quiz);
         if(!persisted.ok)make("p","Lưu lịch sử chưa thành công: "+persisted.why,quiz,"cmg6-warning");
         state.items.forEach((item,i)=>{
-          const row=make("details",null,quiz,"cmg6-review");
+          const row=make("details",null,quiz,"cmg6-review g10sc-review");
           make("summary","Câu "+(i+1)+" · "+(state.selected[i]===item.answer?"Đúng":"Cần ôn thêm")+" · "+item.sourceLabel,row);
           make("p",readableMathText(item.question),row);
           make("p","Đáp án: "+readableMathText(item.options[item.answer]),row);
@@ -161,7 +168,7 @@
         });
         chooser.hidden=true;buttons.hidden=true;help.hidden=true;note.textContent="";
         typesetMath();
-        const restart=make("button","Chọn lại nội dung",quiz,"cmg6-primary");
+        const restart=make("button","Chọn lại nội dung",quiz,"cmg6-primary g10sc-button g10sc-final");
         restart.type="button";restart.addEventListener("click",()=>window.location.reload());
       });
     };
