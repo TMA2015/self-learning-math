@@ -89,6 +89,76 @@ async function submit(page,card,item){
   const back=async()=>{await settled();await p.goBack({waitUntil:"domcontentloaded"});await settled();};
   const scheme=async theme=>p.locator("body").evaluate((b,t)=>b.dataset.mdColorScheme=t,theme);
   const fit=async()=>assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),"Overflow "+p.url());
+  // Grade 6 formative review: real manifest and Micro banks, disposable browser.
+  {
+   const mixedCtx=await browser.newContext({viewport:{width,height:960},serviceWorkers:"block"});
+   try{
+    await mixedCtx.route("**/*",r=>{const u=new URL(r.request().url());if(u.origin==="http://127.0.0.1:8765")return r.continue();if(u.href.includes("/npm/mathjax@")&&u.pathname.includes("/es5/")){const f=path.resolve("node_modules/mathjax/es5",u.pathname.split("/es5/")[1]);if(fs.existsSync(f))return r.fulfill({path:f})}return r.abort()});
+    const m=await mixedCtx.newPage(),mixedErrors=[];m.on("pageerror",e=>mixedErrors.push(e.message));
+    const manifest=JSON.parse(fs.readFileSync("site/assets/data/class-mixed/g6-pilot-v1.json","utf8"));
+    assert.equal(manifest.selection_groups.length,8);
+    const key="toan-thcs-class-mixed-quiz-v1";
+    const history=()=>m.evaluate(k=>JSON.parse(localStorage.getItem(k)||'{"attempts":[]}').attempts,key);
+    const evidence=()=>m.evaluate(()=>localStorage.getItem("toan-thcs-practice-v1"));
+    const settle=()=>m.evaluate(async()=>{if(window.RoadmapTaxonomyV2Observer)await window.RoadmapTaxonomyV2Observer.ready;});
+    const open=async()=>{await settle();assert((await m.goto(base+"hoc-theo-lop/on-tap-tong-hop-lop-6/",{waitUntil:"domcontentloaded"}))?.ok());await m.locator(".cmg6-choice input").first().waitFor();await settle();};
+    const fitReview=async()=>assert(await m.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),"Mixed review overflow");
+    await open();
+    const root=m.locator("[data-class-mixed-g6-qa]"),start=root.getByRole("button",{name:"Bắt đầu ôn tập",exact:true}),checks=root.locator(".cmg6-choice input");
+    const prior=await evidence();
+    assert.equal(await checks.count(),8);
+    assert(await start.isDisabled());
+    assert.equal(await root.locator(".cmg6-note").count(),0);
+    assert(!/NotebookLM|Readiness|Mastery|4–4–2/.test(await root.innerText()));
+    assert(!/NotebookLM|Readiness|Mastery|4–4–2/.test(await m.locator("article.md-typeset > p").first().innerText()));
+    for(const theme of ["default","slate"]){await m.locator("body").evaluate((b,t)=>b.dataset.mdColorScheme=t,theme);await fitReview();}
+    const first=manifest.selection_groups[0],same=manifest.selection_groups.find(g=>g.topic===first.topic&&g.group_id!==first.group_id),different=manifest.selection_groups.find(g=>g.topic!==first.topic);
+    const set=async(g,yes)=>root.locator('input[value="'+g.group_id+'"]').setChecked(yes);
+    await set(first,true);await set(same,true);assert(await start.isDisabled(),"Same topic must not enable Start");
+    await set(same,false);await set(different,true);assert(await start.isEnabled());
+    assert.equal((await history()).length,0);
+    const runReview=async(groups,expectedHistory)=>{
+     const chosen=new Set(groups.flatMap(g=>g.ids));
+     const items=manifest.topic_sources.flatMap(t=>{
+      const bank=JSON.parse(fs.readFileSync("site/assets/data/practice/"+t.slug+"-micro-v1.json","utf8"));
+      return t.ids.filter(id=>chosen.has(id)).map(id=>{const q=bank.questions.find(q=>q.id===id);assert(q);return q;});
+     });
+     assert.equal(items.length,chosen.size);
+     await start.click();
+     const quiz=root.locator(".cmg6-quiz"),submit=quiz.getByRole("button",{name:"Nộp bài và xem kết quả",exact:true});
+     await submit.waitFor();
+     assert.equal(await quiz.locator(".cmg6-jump button").count(),items.length);
+     assert.equal(await quiz.locator(".cmg6-review").count(),0);
+     await submit.click();
+     assert((await root.locator(".cmg6-status").innerText()).includes("chưa chọn"));
+     assert.equal((await history()).length,expectedHistory-1);
+     for(let i=0;i<items.length;i++){
+      const q=items[i];await quiz.locator(".cmg6-jump button").nth(i).click();
+      await quiz.locator('label:has(input[type="radio"][value="'+q.answer+'"])').click();
+      assert(await quiz.locator('input[type="radio"][value="'+q.answer+'"]').isChecked());
+     }
+     assert.equal((await history()).length,expectedHistory-1);
+     assert.equal(await evidence(),prior);
+     await submit.click();
+     await quiz.getByText("Kết quả ôn tập: "+items.length+"/"+items.length,{exact:true}).waitFor();
+     assert.equal(await quiz.locator(".cmg6-review").count(),items.length);
+     const attempts=await history(),last=attempts.at(-1);
+     assert.equal(attempts.length,expectedHistory);
+     assert.deepEqual(last.source_ids,items.map(q=>q.id));
+     assert.deepEqual(last.answer_indices,items.map(q=>q.answer));
+     assert.equal(last.correct,items.length);assert.equal(last.total,items.length);
+     assert.equal(last.role,"formative_class_mixed_not_readiness");
+     assert.equal(await evidence(),prior);
+     await fitReview();
+    };
+    await runReview([first,different],1);
+    await open();assert.equal((await history()).length,1,"Review history persists on reload");
+    if(width===820){for(const g of manifest.selection_groups)await set(g,true);await runReview(manifest.selection_groups,2);await open();assert.equal((await history()).length,2);}
+    await settle();
+    assert.deepEqual(mixedErrors,[]);
+    console.log("PASS actual Grade 6 mixed review selection, submit, isolated history and no Practice write",engine,width);
+   }finally{await mixedCtx.close();}
+  }
   // Compare the actual public learning dialog across adapters and programs.
   const frameSignatures={};
   const frameSignature=modal=>modal.evaluate(d=>{
