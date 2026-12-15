@@ -210,7 +210,14 @@ cắt \(Oy\) tại \((0; -5)\).
 
 **Trực quan – vai trò của \(a\) và \(b\)**
 
-![So sánh ảnh hưởng của hệ số a và b trong hàm số y=ax+b](../../assets/infographics/10/10-06-he-so-a-b.svg)
+Các đồ thị dùng cùng hệ trục và tỉ lệ.
+
+<div class="grid" aria-label="So sánh ảnh hưởng của hệ số a và b trong hàm số y=ax+b" data-slm-graph-panels="10-06-he-so-a-b">
+<div><svg xmlns="http://www.w3.org/2000/svg" width="360" height="304" viewBox="0 41 360 304" overflow="hidden" role="img" aria-label="Thay đổi a, giữ b = 1"><image href="../../assets/infographics/10/10-06-he-so-a-b.svg" x="0" y="0" width="360" height="713"/></svg></div>
+<div><svg xmlns="http://www.w3.org/2000/svg" width="360" height="301" viewBox="0 345 360 301" overflow="hidden" role="img" aria-label="Thay đổi b, giữ a = 1"><image href="../../assets/infographics/10/10-06-he-so-a-b.svg" x="0" y="0" width="360" height="713"/></svg></div>
+</div>
+
+Hệ số a quyết định độ dốc và chiều tăng/giảm; b quyết định điểm cắt Oy tại (0; b).
 
 Đọc hình theo hai câu hỏi:
 
@@ -329,7 +336,26 @@ Ta có \(B(2; 0)\).
 
 > Khi có thể, ưu tiên hai giao điểm với các trục tọa độ.
 
-![Cách vẽ đồ thị và ý nghĩa các hệ số](../../assets/infographics/10/10-03-ham-bac-nhat-duong-thang.svg)
+**Tóm tắt cách vẽ và đọc đồ thị**
+
+Hàm số \(y=ax+b\) với \(a\ne0\) có đồ thị là đường thẳng; \(a\) là hệ số góc, \(b\) là tung độ gốc. Nếu \(b=0\), đồ thị đi qua \(O(0;0)\).
+
+1. Lấy \(A(0;b)\).
+2. Nếu \(b\ne0\), lấy \(B(-b/a;0)\); nếu \(b=0\), lấy \(B(1;a)\).
+3. Nối hai điểm phân biệt \(A,B\).
+
+**Ý nghĩa của hệ số**
+
+- \(a>0\): đường thẳng đi lên; \(a<0\): đường thẳng đi xuống. \(|a|\) càng lớn, đường thẳng càng dốc.
+- \(b\) là tung độ khi \(x=0\); đồ thị cắt \(Oy\) tại \((0;b)\).
+
+Với \(d_1:y=a_1x+b_1\) và \(d_2:y=a_2x+b_2\):
+
+- Cắt nhau: \(a_1\ne a_2\).
+- Song song: \(a_1=a_2,\ b_1\ne b_2\).
+- Trùng nhau: \(a_1=a_2,\ b_1=b_2\).
+
+**Lỗi cần tránh:** tính sai tọa độ điểm khi vẽ, nhầm \(a\) với \(b\) khi xét vị trí tương đối, hoặc kết luận đồng biến/nghịch biến ngược dấu của \(a\). Hai điểm phân biệt xác định một đường thẳng.
 
 <div data-thcs-cd-application="FUN10MICRO_012">Vận dụng chưa tải.</div>
 
@@ -557,7 +583,14 @@ Ta có:
 
 **Trực quan – dấu và độ lớn của \(a\)**
 
-![So sánh các parabol y=ax² khi thay đổi dấu và độ lớn của a](../../assets/infographics/10/10-08-parabol-y-ax2.svg)
+Parabol y = ax² có đỉnh O(0;0), trục đối xứng Oy.
+
+<div class="grid" aria-label="So sánh các parabol y=ax² khi thay đổi dấu và độ lớn của a" data-slm-graph-panels="10-08-parabol-y-ax2">
+<div><svg xmlns="http://www.w3.org/2000/svg" width="360" height="300" viewBox="0 41 360 300" overflow="hidden" role="img" aria-label="a &gt; 0: |a| lớn → parabol hẹp hơn"><image href="../../assets/infographics/10/10-08-parabol-y-ax2.svg" x="0" y="0" width="360" height="703"/></svg></div>
+<div><svg xmlns="http://www.w3.org/2000/svg" width="360" height="298" viewBox="0 341 360 298" overflow="hidden" role="img" aria-label="Dấu của a quyết định hướng mở"><image href="../../assets/infographics/10/10-08-parabol-y-ax2.svg" x="0" y="0" width="360" height="703"/></svg></div>
+</div>
+
+Các nhận xét này áp dụng cho y = ax², không phải mọi hàm bậc hai tổng quát.
 
 Với dạng đặc biệt \(y = ax^2\):
 

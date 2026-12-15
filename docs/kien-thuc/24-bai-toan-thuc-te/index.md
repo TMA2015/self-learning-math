@@ -122,7 +122,13 @@ Vì vậy giá cuối thấp hơn giá đầu `1%`, không trở lại đúng gi
 
 **Lãi kép và khoản gửi thêm (mô hình giả định).** Gửi 100 triệu đồng, sau một năm nhập lãi rồi gửi thêm 50 triệu, cuối năm thứ hai có 176 triệu. Giả sử cùng lãi suất dương mỗi năm và không có phí, đặt \(t=1+r>1\), r là lãi suất viết dạng thập phân. Phương trình \((100t+50)t=176\) có nghiệm 1,1 và −1,6. Lấy t=1,1, tức 10%/năm. Kiểm: năm đầu 110 triệu, thêm 50 triệu, năm sau 176 triệu. Không lấy 150 triệu nhân cùng một hệ số hai năm vì khoản gửi thêm chỉ hưởng lãi một năm.
 
-![Infographic chuyển động, năng suất và phần trăm](../../assets/infographics/24/24-02-chuyen-dong-nang-suat-phan-tram.svg)
+**Ba mô hình thực tế**
+
+- **Chuyển động:** \(S=vt,\ v=S/t,\ t=S/v\). Dấu hiệu: quãng đường, vận tốc, thời gian. Đổi đơn vị trước khi lập phương trình.
+- **Năng suất:** Công việc = năng suất × thời gian. Có thể quy ước toàn bộ công việc bằng 1; làm một mình hết \(a\) giờ thì năng suất mỗi giờ là \(1/a\). Chỉ dùng mô hình này khi giả thiết năng suất không đổi.
+- **Phần trăm:** Tăng \(p\%\): giá mới = giá cũ × \((1+p\%)\). Giảm \(p\%\): giá mới = giá cũ × \((1-p\%)\). Xác định phần trăm tính trên giá trị gốc nào. Giảm 20% rồi giảm tiếp 10% không bằng giảm trực tiếp 30%.
+
+Lập bảng đại lượng → chọn ẩn → ghi điều kiện → lập quan hệ.
 
 ## 3. Chuyển động và năng suất
 
@@ -301,7 +307,18 @@ Sau khi có đáp số, cần kiểm tra:
 | bảng / biểu đồ / số liệu | thống kê |
 | khả năng xảy ra | xác suất |
 
-![Infographic chọn mô hình toán học](../../assets/infographics/24/24-03-chon-mo-hinh.svg)
+**Đọc dấu hiệu và chọn công cụ**
+
+| Dấu hiệu trong đề | Công cụ ưu tiên |
+| --- | --- |
+| Quãng đường, vận tốc, thời gian | \(S=vt\); lập phương trình nếu cần. |
+| Năng suất, thời gian, công việc | \(A=nt\); phương trình hoặc hệ. |
+| Giá gốc, tăng/giảm, chiết khấu | Tỉ lệ và phần trăm. |
+| Tuổi, số lượng, quan hệ đại lượng | Phương trình hoặc hệ phương trình. |
+| Chiều cao, khoảng cách, góc | Pythagore, đồng dạng, lượng giác. |
+| Bảng, biểu đồ, khả năng xảy ra | Thống kê, xác suất. |
+
+Đặt ẩn rõ đại lượng, đơn vị và điều kiện. Chọn mô hình dựa vào các quan hệ có thể lập, không chỉ dựa vào số ẩn. Sau khi giải, luôn quay lại ngữ cảnh để kiểm tra và trả lời.
 
 
 Với kết quả âm cho thời gian hoặc số sản phẩm, quay lại mô hình, không đổi dấu để có đáp số dương. Kết luận đúng đại lượng đề hỏi.

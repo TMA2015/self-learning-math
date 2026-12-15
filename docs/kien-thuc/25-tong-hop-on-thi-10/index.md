@@ -115,7 +115,20 @@ Ma trận trên chỉ là khung. Cần điều chỉnh theo cấu trúc đề ch
 
 Khi xếp chuyên đề vào A–B–C–D, nên dựa trên **bằng chứng học tập** như kết quả 3–5 bài gần nhất, tỉ lệ câu đúng theo kỹ năng, thời gian làm và lỗi lặp lại; không nên chỉ dựa vào cảm giác “mình mạnh/yếu”.
 
-![Infographic ba giai đoạn ôn thi và ma trận ưu tiên A B C D – Chuyên đề 25](../../assets/infographics/25/25-02-giai-doan-ma-tran-uu-tien.svg)
+**Ba giai đoạn ôn thi**
+
+1. Củng cố nền: lấp lỗ hổng, nhớ công thức, làm chắc bài cơ bản. Mục tiêu: không mất điểm ở phần nền tảng.
+2. Luyện chuyên đề: nhận dạng nhanh, tăng tốc, làm bài vận dụng vừa sức. Mục tiêu: biết gọi tên dạng và chọn đúng công cụ.
+3. Luyện đề: làm đúng thời gian, chữa đề, ghi lỗi, tái luyện. Mục tiêu: ổn định điểm và giảm lỗi lặp lại.
+
+| Mức ưu tiên | Cách ôn |
+| --- | --- |
+| A – Đề ưu tiên, đang yếu | Ôn nhiều nhất. |
+| B – Đề ưu tiên, đang khá | Luyện duy trì. |
+| C – Ít ưu tiên, đang yếu | Bổ sung có chọn lọc. |
+| D – Ít ưu tiên, đang chắc | Ôn rà soát. |
+
+Điều chỉnh ma trận theo địa phương và kết quả luyện đề gần nhất.
 
 > **QUY TẮC — Ưu tiên có căn cứ**
 >
@@ -137,7 +150,24 @@ Sau mỗi tuần có thể theo dõi:
 
 Mục tiêu không chỉ là tăng điểm mà còn là **giảm lỗi lặp lại**.
 
-![Infographic chiến lược phòng thi và theo dõi tiến bộ – Chuyên đề 25](../../assets/infographics/25/25-04-phong-thi-theo-doi-tien-bo.svg)
+**Chiến lược làm bài**
+
+1. Đọc nhanh toàn đề, ước lượng độ khó.
+2. Làm câu chắc điểm trước.
+3. Không mắc kẹt quá lâu ở một câu.
+4. Với hình học, vẽ rõ, ghi giả thiết và kết luận.
+5. Với bài thực tế, kiểm tra điều kiện và đơn vị.
+6. Chừa thời gian cuối để rà dấu, số và đơn vị.
+
+**Năm chỉ số tự theo dõi mỗi tuần**
+
+- Điểm trung bình 3–5 đề gần nhất.
+- Tỉ lệ câu cơ bản làm đúng.
+- Số lỗi cẩu thả mỗi đề.
+- Danh sách chuyên đề nhóm A còn yếu.
+- Thời gian hoàn thành so với thời gian quy định.
+
+Điều chỉnh kế hoạch theo điểm yếu cá nhân, đề địa phương và kết quả luyện gần nhất. Tiến bộ thực là điểm ổn định hơn, ít lỗi lặp lại và kiểm soát thời gian tốt hơn.
 
 
 Theo dõi cả lỗi lặp lại và thời gian; các chỉ số ở đây là gợi ý tự theo dõi, không thêm công thức điểm hay Mastery.
@@ -185,7 +215,15 @@ Ba nhóm quan trọng:
 
 Mỗi loại lỗi cần một cách sửa khác nhau.
 
-![Infographic chu trình luyện đề và sổ lỗi sai – Chuyên đề 25](../../assets/infographics/25/25-03-luyen-de-so-loi.svg)
+**Luyện đề, chữa lỗi và tái luyện**
+
+1. Làm đề trong thời gian thật: ghi thời gian, không xem tài liệu, làm như trong phòng thi.
+2. Chấm và phân loại lỗi: kiến thức (quên hoặc dùng sai), kỹ năng (chậm, dài, thiếu bước), cẩu thả (dấu, số, đơn vị).
+3. Tìm chuyên đề gốc để ôn lại đúng kiến thức gây lỗi, không chỉ xem đáp án. Sau đó tự làm lại câu sai mà không nhìn lời giải.
+4. Ghi sổ lỗi cá nhân theo bốn nội dung: câu/dạng bài, chuyên đề gốc, nguyên nhân sai, dấu hiệu và cách sửa.
+5. Sau vài ngày, làm một câu tương tự; nếu còn sai, quay lại chuyên đề lần nữa.
+
+Mục tiêu là giảm lỗi lặp lại, không chỉ tăng số đề đã làm.
 
 Quên điều kiện không phải lúc nào là cẩu thả: nếu chưa hiểu tại sao cần điều kiện, phải học lại kiến thức; nếu hiểu nhưng quên, luyện quy trình kiểm tra.
 

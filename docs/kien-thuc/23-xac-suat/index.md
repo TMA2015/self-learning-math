@@ -92,7 +92,22 @@ Khi một thí nghiệm ổn định được lặp lại nhiều lần, tần s
 
 > Hình trên nhấn mạnh một điểm quan trọng: xác suất thực nghiệm **không cần tiến về 0,5 theo một chiều**. Nó có thể lúc cao hơn, lúc thấp hơn; điều đáng chú ý là khi số lần thử lớn, mức dao động thường nhỏ hơn và giá trị có xu hướng ổn định quanh xác suất của mô hình.
 
-![Infographic không gian mẫu, biến cố và xác suất cổ điển](../../assets/infographics/23/23-02-khong-gian-mau-bien-co.svg)
+**Phân biệt ba khái niệm**
+
+| Khái niệm | Ý nghĩa | Ví dụ gieo một xúc xắc |
+| --- | --- | --- |
+| Không gian mẫu \(\Omega\) | Tập hợp tất cả kết quả có thể của phép thử. | \(\Omega=\{1,2,3,4,5,6\}\), \(n(\Omega)=6\). |
+| Biến cố \(A\) | Tập con của \(\Omega\) gồm các kết quả thỏa điều kiện cần xét. | Ra số chẵn: \(A=\{2,4,6\}\), \(n(A)=3\). |
+| Xác suất cổ điển | \(P(A)=\frac{n(A)}{n(\Omega)}\), khi không gian mẫu hữu hạn và các kết quả đồng khả năng. | \(P(A)=3/6=1/2\). |
+
+**Kiểm tra trước khi kết luận**
+
+- Không gian mẫu đã đủ kết quả chưa?
+- Có đếm trùng kết quả nào không?
+- Các kết quả có thật sự đồng khả năng không?
+- Kết quả có nằm trong khoảng \(0\le P\le1\) không?
+
+Không gian mẫu sai dẫn đến xác suất sai. Hãy liệt kê có hệ thống trước khi tính.
 
 > **CÔNG THỨC — Thực nghiệm**
 >

@@ -55,7 +55,18 @@ Một bộ dữ liệu:
 - có thể có nhiều mốt nếu nhiều giá trị cùng có tần số lớn nhất;
 - khi mọi giá trị có cùng tần số, mốt không tạo ra một giá trị nổi bật để đại diện cho mức phổ biến.
 
-![Infographic trung bình, trung vị và mốt](../../assets/infographics/22/22-02-trung-binh-trung-vi-mot.svg)
+**So sánh ba đại lượng đặc trưng**
+
+- **Trung bình cộng:** \(\bar x=\frac{x_1+x_2+\cdots+x_n}{n}\). Với bảng tần số, \(\bar x=\frac{x_1n_1+x_2n_2+\cdots+x_kn_k}{n_1+\cdots+n_k}\). Nhớ nhân giá trị với tần số trước khi cộng.
+- **Trung vị:** sắp xếp dữ liệu; nếu số phần tử lẻ, lấy giá trị giữa; nếu chẵn, lấy trung bình của hai giá trị giữa. Ví dụ \(4,6,7,8,10\) có trung vị 7; \(4,6,7,8,10,12\) có trung vị \((7+8)/2=7{,}5\).
+- **Mốt:** giá trị có tần số lớn nhất. Có thể có một hoặc nhiều mốt. Nếu mọi giá trị có cùng tần số, không có giá trị phổ biến nổi bật.
+
+**Kiểm tra trước khi kết luận**
+
+- Trung bình: đã chia đúng số quan sát hoặc tổng tần số chưa?
+- Trung vị: đã sắp xếp dữ liệu chưa?
+- Mốt: đã so đúng tần số chưa?
+- Có ngoại lai không? Nếu có, so sánh trung bình với trung vị.
 
 > **ĐỊNH NGHĨA — Mốt**
 >

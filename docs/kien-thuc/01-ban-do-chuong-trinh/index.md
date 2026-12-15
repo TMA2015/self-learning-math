@@ -22,7 +22,21 @@ Roadmap gồm bốn mạch lớn:
 | Thống kê & Xác suất | 21–23 | Đọc dữ liệu, đại lượng đặc trưng, xác suất |
 | Vận dụng & Ôn thi | 24–25 | Mô hình hóa và tổng hợp kiến thức |
 
-![Infographic tổng quan Chuyên đề 01 – Bản đồ chương trình Toán THCS](../../assets/infographics/01/01-overview-r2.svg)
+**Mối liên hệ giữa các chuyên đề**
+
+- Số và đại số (CĐ02–12): Số, tỉ lệ → biểu thức → phương trình, hệ → hàm số → căn, bậc hai.
+- Hình học (CĐ13–20): Góc, tam giác → tứ giác → đồng dạng → lượng giác, đường tròn.
+- Thống kê và xác suất (CĐ21–23): Dữ liệu → biểu đồ → đại lượng đặc trưng → xác suất.
+- Vận dụng và ôn thi (CĐ24–25): Mô hình hóa → tổng hợp → chiến lược vào lớp 10.
+
+**Cách học một chuyên đề**
+
+1. Học kiến thức: hiểu ý chính và ví dụ.
+2. Luyện tập: chọn nhóm và mức phù hợp.
+3. Tự kiểm tra: tự làm trước khi xem lời giải.
+4. Chọn phần tiếp theo; nếu cần củng cố, quay lại đúng kiến thức nền.
+
+Không cần học tuần tự hoặc đạt một mức điểm mới được chuyển phần khác.
 
 Xem [danh mục 25 chuyên đề](../../roadmap/blueprint-25-chuyen-de.md) để mở phần cần học.
 

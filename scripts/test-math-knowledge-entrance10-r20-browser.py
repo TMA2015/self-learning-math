@@ -5,6 +5,7 @@ from urllib.parse import urlparse, parse_qs
 from playwright.sync_api import sync_playwright
 import re
 import json
+import xml.etree.ElementTree as ET
 
 BASE="http://127.0.0.1:8765/"
 SLUGS=sorted(p.name for p in Path("docs/kien-thuc").iterdir() if p.is_dir() and re.match(r"^\d\d-",p.name))
@@ -34,7 +35,7 @@ with sync_playwright() as pw:
             page=ctx.new_page()
             go(page,"kien-thuc/")
             page.evaluate("""()=>localStorage.setItem('topic-release-sentinel','untouched')""")
-            sample=SLUGS if engine=="chromium" and width==390 else [SLUGS[i-1] for i in (1,4,8,10,19,21,25)]
+            sample=SLUGS if engine=="chromium" and width==390 else [SLUGS[i-1] for i in (1,4,8,9,10,12,19,21,25)]
             for slug in sample:
                 go(page,"kien-thuc/"+slug+"/")
                 boundary=page.evaluate("""()=>{const s=document.querySelector('[data-thcs-cd-golden-start]'),e=document.querySelector('[data-thcs-cd-golden-end]');return {ok:!!s&&!!e&&s.parentElement===e.parentElement&&s.parentElement.matches('article.md-typeset'),start:s?.outerHTML,end:e?.outerHTML}}""")
@@ -54,6 +55,82 @@ with sync_playwright() as pw:
                     for j in range(subs.count()):
                         subs.nth(j).click()
                         assert page.evaluate("document.documentElement.scrollWidth<=document.documentElement.clientWidth+2"),(slug,i,j)
+                        if slug.startswith("09-") and (i,j)==(2,3):
+                            grid=page.locator('.grid[aria-label="So sánh phương pháp thế và cộng đại số"]')
+                            assert grid.count()==1 and grid.is_visible(),(slug,"method comparison not visible")
+                            assert grid.locator(":scope > .card").count()==2
+                            assert [card.locator("ol > li").count() for card in grid.locator(":scope > .card").all()]==[5,5]
+                            assert page.locator('img[src$="/09-02-the-va-cong-dai-so.svg"]').count()==0
+                            sizes=grid.evaluate("""el=>{
+                                const boxes=[...el.children].map(n=>n.getBoundingClientRect());
+                                const css=getComputedStyle(el);
+                                const root=parseFloat(getComputedStyle(document.documentElement).fontSize);
+                                return {width:el.clientWidth,gap:parseFloat(css.columnGap)||0,minimum:16*root,
+                                    sameRow:Math.abs(boxes[0].top-boxes[1].top)<2,
+                                    fits:[...el.children].every(n=>n.scrollWidth<=n.clientWidth+2),
+                                    columns:css.gridTemplateColumns};
+                            }""")
+                            assert sizes["fits"],(slug,engine,width,sizes)
+                            assert sizes["sameRow"]==(sizes["width"]+1>=2*sizes["minimum"]+sizes["gap"]),(slug,engine,width,sizes)
+                            if width==390:
+                                assert not sizes["sameRow"],(slug,engine,width,sizes)
+                            if engine=="chromium" and width==820:
+                                import base64
+                                print("CD09_METHOD_GRID_SCREENSHOT "+base64.b64encode(grid.screenshot()).decode("ascii"),flush=True)
+                            print("PASS actual CĐ09 method grid",engine,width,sizes,flush=True)
+                        graph_case={
+                            ("09",1,1):("09-04-y-nghia-hinh-hoc-he",3),
+                            ("10",1,0):("10-06-he-so-a-b",2),
+                            ("10",3,0):("10-08-parabol-y-ax2",2),
+                            ("12",1,3):("12-05-delta-va-giao-ox",3),
+                        }.get((slug[:2],i,j))
+                        if graph_case:
+                            stem,n=graph_case
+                            graph=page.locator(f'[data-slm-graph-panels="{stem}"]')
+                            assert graph.count()==1 and graph.is_visible(),(slug,stem)
+                            panels=graph.locator(":scope > div > svg")
+                            assert panels.count()==n and page.locator(f'img[src$="/{stem}.svg"]').count()==0
+                            source_file=Path("docs/assets/infographics")/slug[:2]/(stem+".svg")
+                            root=ET.parse(source_file).getroot()
+                            source_w,source_h=float(root.attrib["width"]),float(root.attrib["height"])
+                            assert source_w==360 and source_h>0,(slug,stem)
+                            href=f"../../assets/infographics/{slug[:2]}/{stem}.svg"
+                            last_y=0
+                            for panel in panels.all():
+                                panel.scroll_into_view_if_needed()
+                                x,y,w,h=map(float,panel.get_attribute("viewBox").split())
+                                assert x==0 and w==source_w and h>0 and last_y<=y and y+h<=source_h
+                                last_y=y+h
+                                assert panel.get_attribute("role")=="img" and panel.get_attribute("aria-label")
+                                inner=panel.locator("image")
+                                assert inner.count()==1 and inner.get_attribute("href")==href
+                                assert float(inner.get_attribute("width"))==source_w and float(inner.get_attribute("height"))==source_h
+                            # Decode the same external source in the active browser.
+                            # WebKit can report constrained intrinsic width for SVG; use
+                            # independently parsed SVG dimensions and aspect, not a fixed DOM naturalWidth.
+                            assert graph.evaluate("""async (el,expected)=>{
+                                const image=new Image();
+                                image.src=el.querySelector('image').href.baseVal;
+                                await image.decode();
+                                return image.naturalWidth>0&&image.naturalHeight>0&&Math.abs(image.naturalWidth/image.naturalHeight-expected)<0.03;
+                            }""",source_w/source_h),(slug,stem,"source decode/aspect")
+                            metrics=graph.evaluate("""el=>{
+                                const items=[...el.children],panels=[...el.querySelectorAll('svg')];
+                                const boxes=items.map(n=>n.getBoundingClientRect());
+                                const css=getComputedStyle(el),root=parseFloat(getComputedStyle(document.documentElement).fontSize);
+                                return {width:el.clientWidth,sameRow:Math.abs(boxes[0].top-boxes[1].top)<2,
+                                    gap:parseFloat(css.columnGap)||0,minimum:16*root,columns:css.gridTemplateColumns,
+                                    fit:panels.every(n=>{const b=n.getBoundingClientRect(),v=n.viewBox.baseVal;return b.width>0&&b.height>0&&b.width<=n.parentElement.clientWidth+2&&Math.abs(b.width/b.height-v.width/v.height)<0.03&&getComputedStyle(n).overflow==="hidden";})};
+                            }""")
+                            assert metrics["fit"],(slug,engine,width,stem,metrics)
+                            assert metrics["sameRow"]==(metrics["width"]+1>=2*metrics["minimum"]+metrics["gap"]),(slug,engine,width,stem,metrics)
+                            if width==390:
+                                assert not metrics["sameRow"],(slug,engine,width,stem,metrics)
+                            assert page.evaluate("document.documentElement.scrollWidth<=document.documentElement.clientWidth+2")
+                            if engine=="chromium" and width==820:
+                                import base64
+                                print("THCS_GRAPH_SCREENSHOT "+stem+" "+base64.b64encode(graph.screenshot()).decode("ascii"),flush=True)
+                            print("PASS actual THCS graph panels",stem,engine,width,metrics,flush=True)
                         # Check the real display math, not just tab navigation.
                         # Only explicit multiline display blocks in canonical Knowledge.
                         sub_source=re.split(r"(?m)^### \d+\.\d+\. ",group)[j+1].split("\n## Các dạng bài cần nắm vững",1)[0]
