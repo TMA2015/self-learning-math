@@ -5,7 +5,7 @@
 const assert=require("node:assert/strict"),fs=require("node:fs"),cp=require("node:child_process"),path=require("node:path");
 const root=path.resolve(__dirname,"..");
 const UI=new Set([
- "docs/kien-thuc/index.md",
+ "docs/kien-thuc/index.md","docs/hoc-theo-lop/index.md",
  "docs/assets/javascripts/class-learning-v1.js","docs/assets/javascripts/route-module-loader-v2.js",
  "docs/assets/javascripts/floating-ai-tutor-v1.js","docs/assets/javascripts/written-exercise-library-v1.js",
  "docs/assets/javascripts/thpt-r3-catalog-v1.js","docs/assets/javascripts/thpt-topic01-release-tabs-v1.js",
@@ -82,6 +82,12 @@ function selfTest(){
  for(const status of ["A","D"])assert.equal(classify([[status,"docs/assets/stylesheets/thpt-topic01-release-v1.css"]]).scope,"HOLD");
  assert.deepEqual(classify([["M","docs/kien-thuc/index.md"]]),{scope:"SHARED_UI",deploy:true});
  for(const status of ["A","D"])assert.equal(classify([[status,"docs/kien-thuc/index.md"]]).scope,"HOLD");
+ const sgkCatalog=[["M","docs/hoc-theo-lop/index.md"]];
+ assert.deepEqual(classify(sgkCatalog),{scope:"SHARED_UI",deploy:true});
+ assert.deepEqual(classify([...sgkCatalog,["M","scripts/qa-current-product.cjs"]]),{scope:"SHARED_UI",deploy:true});
+ for(const status of ["A","D"])assert.equal(classify([[status,sgkCatalog[0][1]]]).scope,"HOLD_SOURCE");
+ assert.equal(classify([["M","docs/hoc-theo-lop/lop-6/chuong-i/bai-1.md"]]).scope,"HOLD_SOURCE");
+ for(const row of [["M","docs/assets/data/assessment/private.json"],["M","docs/assets/javascripts/learner-evidence-v1.js"],["M","mkdocs.yml"],sgkCatalog[0]])assert.equal(classify([...sgkCatalog,row]).scope,"HOLD");
  assert.deepEqual(classify([["M","docs/assets/javascripts/written-exercise-library-v1.js"]]),{scope:"SHARED_UI",deploy:true});
  assert.deepEqual(classify([["M","docs/assets/javascripts/thpt-g11-supplement-p99-p109-r00.js"]]),{scope:"SHARED_UI",deploy:true});
  assert.equal(classify([["D","docs/assets/javascripts/written-exercise-library-v1.js"]]).scope,"HOLD");
