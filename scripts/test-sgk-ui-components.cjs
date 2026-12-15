@@ -104,6 +104,37 @@ async function submit(page,card,item){
    refSkins[theme]={pager:await controlSkin(refPager.first()),step:await controlSkin(refStep),submit:await controlSkin(refSubmit),text:await textSkin(refStem),answer:await answerSkin(refAnswer)};
   }
   await scheme("default");
+  // Actual paper checks use the same primary skin and keep answers inert.
+  const paperRoutes=["01-ban-do-chuong-trinh/tu-kiem-tra","22-dai-luong-dac-trung/tu-kiem-tra","24-bai-toan-thuc-te/tu-kiem-tra","25-tong-hop-on-thi-10/tu-kiem-tra","02-so-va-phep-tinh/tu-kiem-tra-tu-luan","03-ti-le-ti-le-thuc/tu-kiem-tra-tu-luan","21-thong-ke/tu-kiem-tra-tu-luan","23-xac-suat/tu-kiem-tra-tu-luan"];
+  const paperEvidence=()=>p.evaluate(()=>Object.keys(localStorage).filter(k=>/^(?:toan-thcs-|slm-|thpt-)/.test(k)&&/practice|assessment|evidence|readiness|mixed/i.test(k)).sort().map(k=>[k,localStorage.getItem(k)]));
+  for(const route of paperRoutes){
+   await go("kien-thuc/"+route+"/");
+   const paper=p.locator("[data-slm-paper-final]"),button=paper.locator("[data-slm-paper-final-submit]"),template=paper.locator("template[data-slm-paper-final-content]"),result=paper.locator("[data-slm-paper-final-result]");
+   await button.waitFor();assert.equal(await paper.count(),1);
+   assert.equal(await p.locator("body[data-slm-r3-shell][data-slm-r3-thcs]").count(),1,"Paper shares R3 shell "+route);
+   assert.equal(await template.count(),1,"Answers remain inert "+route);
+   assert.equal(await result.evaluate(n=>n.childNodes.length),0,"No reveal before confirmation "+route);
+   assert(await button.isEnabled());
+   for(const theme of ["default","slate"]){
+    await scheme(theme);
+    assert.deepEqual(await controlSkin(button),refSkins[theme].submit,"Paper primary control matches SGK "+route+" "+theme);
+    assert(await button.evaluate(n=>{const r=n.getBoundingClientRect();return r.width<=n.parentElement.clientWidth+1&&n.scrollWidth<=n.clientWidth+1&&n.scrollHeight<=n.clientHeight+1}),"Paper confirmation fits "+route);
+   }
+   await scheme("default");
+   const prior=await paperEvidence(),count=await receipts(p);
+   if(engine==="chromium"&&width===820&&route.startsWith("25-")){
+    const jpeg=await paper.screenshot({type:"jpeg",quality:35,animations:"disabled",scale:"css"});
+    if(jpeg.length<=80000){const chunks=jpeg.toString("base64").match(/.{1,4096}/g);console.log("GOLDEN_VISUAL_START paper-confirm "+chunks.length);for(let i=0;i<chunks.length;i++)console.log("GOLDEN_VISUAL_CHUNK paper-confirm "+i+" "+chunks[i]);console.log("GOLDEN_VISUAL_END paper-confirm");}
+   }
+   await button.click();
+   await p.waitForFunction(()=>document.querySelector("[data-slm-paper-final]")?.dataset.paperFinalSubmitted==="1");
+   assert(await button.isDisabled());assert.equal(await template.count(),0);
+   assert(await result.evaluate(n=>n.childElementCount>0),"Confirmation reveals retained content "+route);
+   assert.deepEqual(await paperEvidence(),prior,"Paper does not write learner evidence "+route);
+   assert.equal(await receipts(p),count,"Paper does not write scored SGK receipts "+route);
+   await go("kien-thuc/"+route+"/");assert.equal(await template.count(),1);assert.equal(await result.evaluate(n=>n.childNodes.length),0);
+  }
+  console.log("PASS actual eight paper checks: Golden primary skin, reveal boundary and no learner writes",engine,width);
   // Grade 6 formative review: real manifest and Micro banks, disposable browser.
   {
    const mixedCtx=await browser.newContext({viewport:{width,height:960},serviceWorkers:"block"});

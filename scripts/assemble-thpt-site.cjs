@@ -102,6 +102,16 @@ applyR3(path.join(main,"kien-thuc"),true,p=>p==="kien-thuc/index.html");
   assert.equal([...seen].filter(p=>!p.endsWith("/tu-luan/index.html")).length,50,"Golden Topic Practice/END coverage");
   assert.equal([...seen].filter(p=>p.endsWith("/tu-luan/index.html")).length,25,"Golden Written coverage");
   assert.equal(seenKnowledge.size,knowledgePilot.size,"Golden Knowledge coverage");
+  // The four retained supplemental paper checks share the canonical END skin.
+  const supplementalPaper=new Set(["kien-thuc/02-so-va-phep-tinh/tu-kiem-tra-tu-luan/index.html","kien-thuc/03-ti-le-ti-le-thuc/tu-kiem-tra-tu-luan/index.html","kien-thuc/21-thong-ke/tu-kiem-tra-tu-luan/index.html","kien-thuc/23-xac-suat/tu-kiem-tra-tu-luan/index.html"]);
+  const seenPaper=new Set();
+  applyR3(path.join(main,"kien-thuc"),true,p=>{
+   if(!supplementalPaper.has(p))return false;
+   const html=file(p);
+   assert(html.includes('data-slm-paper-final="1"')&&html.includes("data-slm-paper-final-submit")&&html.includes("<template data-slm-paper-final-content>"),"Missing retained paper contract "+p);
+   seenPaper.add(p);return true;
+  });
+  assert.equal(seenPaper.size,supplementalPaper.size,"Retained paper UI coverage");
  }
 
 console.log("R3 native THCS presentation: "+r3LowerPages+" pages");
