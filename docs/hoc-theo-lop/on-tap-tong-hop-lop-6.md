@@ -10,5 +10,5 @@ Chọn các nhóm kiến thức em đã học để ôn tập. Bộ ôn tập c�
 
 <div data-class-mixed-g6-qa></div>
 
-<link rel="stylesheet" href="../../assets/stylesheets/class-mixed-g6-pilot-v1.css">
+<link rel="stylesheet" href="../../assets/stylesheets/thpt-r3-catalog-v1.css">
 <script defer src="../../assets/javascripts/class-mixed-g6-pilot-v1.js"></script>
