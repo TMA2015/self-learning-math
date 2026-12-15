@@ -34,7 +34,7 @@ with sync_playwright() as pw:
             page=ctx.new_page()
             go(page,"kien-thuc/")
             page.evaluate("""()=>localStorage.setItem('topic-release-sentinel','untouched')""")
-            sample=SLUGS if engine=="chromium" and width==390 else [SLUGS[i-1] for i in (1,4,8,9,10,19,21,25)]
+            sample=SLUGS if engine=="chromium" and width==390 else [SLUGS[i-1] for i in (1,4,8,9,10,12,19,21,25)]
             for slug in sample:
                 go(page,"kien-thuc/"+slug+"/")
                 boundary=page.evaluate("""()=>{const s=document.querySelector('[data-thcs-cd-golden-start]'),e=document.querySelector('[data-thcs-cd-golden-end]');return {ok:!!s&&!!e&&s.parentElement===e.parentElement&&s.parentElement.matches('article.md-typeset'),start:s?.outerHTML,end:e?.outerHTML}}""")
@@ -77,6 +77,32 @@ with sync_playwright() as pw:
                                 import base64
                                 print("CD09_METHOD_GRID_SCREENSHOT "+base64.b64encode(grid.screenshot()).decode("ascii"),flush=True)
                             print("PASS actual CĐ09 method grid",engine,width,sizes,flush=True)
+                        graph_case={
+                            ("09",1,1):("09-04-y-nghia-hinh-hoc-he",3),
+                            ("10",1,0):("10-06-he-so-a-b",2),
+                            ("10",3,0):("10-08-parabol-y-ax2",2),
+                            ("12",1,3):("12-05-delta-va-giao-ox",3),
+                        }.get((slug[:2],i,j))
+                        if graph_case:
+                            stem,n=graph_case
+                            graph=page.locator(f'[data-slm-graph-panels="{stem}"]')
+                            assert graph.count()==1 and graph.is_visible(),(slug,stem)
+                            imgs=graph.locator("img")
+                            assert imgs.count()==n and page.locator(f'img[src$="/{stem}.svg"]').count()==0
+                            for img in imgs.all():
+                                img.scroll_into_view_if_needed()
+                                assert img.evaluate("async el=>{await el.decode();return el.naturalWidth===360&&el.naturalHeight>0}"),(slug,stem)
+                            metrics=graph.evaluate("""el=>{
+                                const items=[...el.children],images=[...el.querySelectorAll('img')];
+                                const boxes=items.map(n=>n.getBoundingClientRect());
+                                return {width:el.clientWidth,sameRow:Math.abs(boxes[0].top-boxes[1].top)<2,
+                                    columns:getComputedStyle(el).gridTemplateColumns,
+                                    fit:images.every(n=>{const b=n.getBoundingClientRect();return b.width>0&&b.width<=n.parentElement.clientWidth+2&&Math.abs(b.width/b.height-n.naturalWidth/n.naturalHeight)<0.03;})};
+                            }""")
+                            assert metrics["fit"],(slug,engine,width,stem,metrics)
+                            assert metrics["sameRow"]==(width!=390),(slug,engine,width,stem,metrics)
+                            assert page.evaluate("document.documentElement.scrollWidth<=document.documentElement.clientWidth+2")
+                            print("PASS actual THCS graph panels",stem,engine,width,metrics,flush=True)
                         # Check the real display math, not just tab navigation.
                         # Only explicit multiline display blocks in canonical Knowledge.
                         sub_source=re.split(r"(?m)^### \d+\.\d+\. ",group)[j+1].split("\n## Các dạng bài cần nắm vững",1)[0]

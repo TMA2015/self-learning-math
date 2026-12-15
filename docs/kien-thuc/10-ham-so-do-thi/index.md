@@ -210,7 +210,14 @@ cắt \(Oy\) tại \((0; -5)\).
 
 **Trực quan – vai trò của \(a\) và \(b\)**
 
-![So sánh ảnh hưởng của hệ số a và b trong hàm số y=ax+b](../../assets/infographics/10/10-06-he-so-a-b.svg)
+Các đồ thị dùng cùng hệ trục và tỉ lệ.
+
+<div class="grid" aria-label="So sánh ảnh hưởng của hệ số a và b trong hàm số y=ax+b" data-slm-graph-panels="10-06-he-so-a-b">
+<div><img src="../../assets/infographics/10/10-06-he-so-a-b-panel-1.svg" alt="Thay đổi a, giữ b = 1" width="360" loading="lazy"></div>
+<div><img src="../../assets/infographics/10/10-06-he-so-a-b-panel-2.svg" alt="Thay đổi b, giữ a = 1" width="360" loading="lazy"></div>
+</div>
+
+Hệ số a quyết định độ dốc và chiều tăng/giảm; b quyết định điểm cắt Oy tại (0; b).
 
 Đọc hình theo hai câu hỏi:
 
@@ -576,7 +583,14 @@ Ta có:
 
 **Trực quan – dấu và độ lớn của \(a\)**
 
-![So sánh các parabol y=ax² khi thay đổi dấu và độ lớn của a](../../assets/infographics/10/10-08-parabol-y-ax2.svg)
+Parabol y = ax² có đỉnh O(0;0), trục đối xứng Oy.
+
+<div class="grid" aria-label="So sánh các parabol y=ax² khi thay đổi dấu và độ lớn của a" data-slm-graph-panels="10-08-parabol-y-ax2">
+<div><img src="../../assets/infographics/10/10-08-parabol-y-ax2-panel-1.svg" alt="a &gt; 0: |a| lớn → parabol hẹp hơn" width="360" loading="lazy"></div>
+<div><img src="../../assets/infographics/10/10-08-parabol-y-ax2-panel-2.svg" alt="Dấu của a quyết định hướng mở" width="360" loading="lazy"></div>
+</div>
+
+Các nhận xét này áp dụng cho y = ax², không phải mọi hàm bậc hai tổng quát.
 
 Với dạng đặc biệt \(y = ax^2\):
 

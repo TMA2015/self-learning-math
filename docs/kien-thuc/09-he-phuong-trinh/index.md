@@ -59,7 +59,15 @@ Xét hệ \(\begin{cases}x+y=5\\x-y=1\end{cases}\). Cặp \((3;2)\) là nghiệm
 <span id="vo-nghiem"></span>
 <span id="vo-so-nghiem"></span>
 
-![Ba trường hợp hình học của hệ phương trình](../../assets/infographics/09/09-04-y-nghia-hinh-hoc-he.svg)
+Số nghiệm của hệ bằng số giao điểm chung.
+
+<div class="grid" aria-label="Ba trường hợp hình học của hệ phương trình" data-slm-graph-panels="09-04-y-nghia-hinh-hoc-he">
+<div><img src="../../assets/infographics/09/09-04-y-nghia-hinh-hoc-he-panel-1.svg" alt="Cắt nhau → 1 nghiệm" width="360" loading="lazy"></div>
+<div><img src="../../assets/infographics/09/09-04-y-nghia-hinh-hoc-he-panel-2.svg" alt="Song song → vô nghiệm" width="360" loading="lazy"></div>
+<div><img src="../../assets/infographics/09/09-04-y-nghia-hinh-hoc-he-panel-3.svg" alt="Trùng nhau → vô số nghiệm" width="360" loading="lazy"></div>
+</div>
+
+Nghiệm (x; y) của hệ là tọa độ điểm nằm trên cả hai đường thẳng.
 
 Mỗi phương trình biểu diễn một đường thẳng. Nghiệm chung ứng với điểm chung của hai đường thẳng: cắt nhau tại một điểm thì có một nghiệm; song song phân biệt thì vô nghiệm; trùng nhau thì vô số nghiệm.
 
