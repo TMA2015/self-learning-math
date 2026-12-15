@@ -213,8 +213,8 @@ cắt \(Oy\) tại \((0; -5)\).
 Các đồ thị dùng cùng hệ trục và tỉ lệ.
 
 <div class="grid" aria-label="So sánh ảnh hưởng của hệ số a và b trong hàm số y=ax+b" data-slm-graph-panels="10-06-he-so-a-b">
-<div><img src="../../assets/infographics/10/10-06-he-so-a-b-panel-1.svg" alt="Thay đổi a, giữ b = 1" width="360" loading="lazy"></div>
-<div><img src="../../assets/infographics/10/10-06-he-so-a-b-panel-2.svg" alt="Thay đổi b, giữ a = 1" width="360" loading="lazy"></div>
+<div><svg xmlns="http://www.w3.org/2000/svg" width="360" height="304" viewBox="0 41 360 304" overflow="hidden" role="img" aria-label="Thay đổi a, giữ b = 1"><image href="../../assets/infographics/10/10-06-he-so-a-b.svg" x="0" y="0" width="360" height="713"/></svg></div>
+<div><svg xmlns="http://www.w3.org/2000/svg" width="360" height="301" viewBox="0 345 360 301" overflow="hidden" role="img" aria-label="Thay đổi b, giữ a = 1"><image href="../../assets/infographics/10/10-06-he-so-a-b.svg" x="0" y="0" width="360" height="713"/></svg></div>
 </div>
 
 Hệ số a quyết định độ dốc và chiều tăng/giảm; b quyết định điểm cắt Oy tại (0; b).
@@ -586,8 +586,8 @@ Ta có:
 Parabol y = ax² có đỉnh O(0;0), trục đối xứng Oy.
 
 <div class="grid" aria-label="So sánh các parabol y=ax² khi thay đổi dấu và độ lớn của a" data-slm-graph-panels="10-08-parabol-y-ax2">
-<div><img src="../../assets/infographics/10/10-08-parabol-y-ax2-panel-1.svg" alt="a &gt; 0: |a| lớn → parabol hẹp hơn" width="360" loading="lazy"></div>
-<div><img src="../../assets/infographics/10/10-08-parabol-y-ax2-panel-2.svg" alt="Dấu của a quyết định hướng mở" width="360" loading="lazy"></div>
+<div><svg xmlns="http://www.w3.org/2000/svg" width="360" height="300" viewBox="0 41 360 300" overflow="hidden" role="img" aria-label="a &gt; 0: |a| lớn → parabol hẹp hơn"><image href="../../assets/infographics/10/10-08-parabol-y-ax2.svg" x="0" y="0" width="360" height="703"/></svg></div>
+<div><svg xmlns="http://www.w3.org/2000/svg" width="360" height="298" viewBox="0 341 360 298" overflow="hidden" role="img" aria-label="Dấu của a quyết định hướng mở"><image href="../../assets/infographics/10/10-08-parabol-y-ax2.svg" x="0" y="0" width="360" height="703"/></svg></div>
 </div>
 
 Các nhận xét này áp dụng cho y = ax², không phải mọi hàm bậc hai tổng quát.

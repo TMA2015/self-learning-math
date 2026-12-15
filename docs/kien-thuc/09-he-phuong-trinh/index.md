@@ -62,9 +62,9 @@ Xét hệ \(\begin{cases}x+y=5\\x-y=1\end{cases}\). Cặp \((3;2)\) là nghiệm
 Số nghiệm của hệ bằng số giao điểm chung.
 
 <div class="grid" aria-label="Ba trường hợp hình học của hệ phương trình" data-slm-graph-panels="09-04-y-nghia-hinh-hoc-he">
-<div><img src="../../assets/infographics/09/09-04-y-nghia-hinh-hoc-he-panel-1.svg" alt="Cắt nhau → 1 nghiệm" width="360" loading="lazy"></div>
-<div><img src="../../assets/infographics/09/09-04-y-nghia-hinh-hoc-he-panel-2.svg" alt="Song song → vô nghiệm" width="360" loading="lazy"></div>
-<div><img src="../../assets/infographics/09/09-04-y-nghia-hinh-hoc-he-panel-3.svg" alt="Trùng nhau → vô số nghiệm" width="360" loading="lazy"></div>
+<div><svg xmlns="http://www.w3.org/2000/svg" width="360" height="236" viewBox="0 42 360 236" overflow="hidden" role="img" aria-label="Cắt nhau → 1 nghiệm"><image href="../../assets/infographics/09/09-04-y-nghia-hinh-hoc-he.svg" x="0" y="0" width="360" height="807"/></svg></div>
+<div><svg xmlns="http://www.w3.org/2000/svg" width="360" height="236" viewBox="0 278 360 236" overflow="hidden" role="img" aria-label="Song song → vô nghiệm"><image href="../../assets/infographics/09/09-04-y-nghia-hinh-hoc-he.svg" x="0" y="0" width="360" height="807"/></svg></div>
+<div><svg xmlns="http://www.w3.org/2000/svg" width="360" height="241" viewBox="0 514 360 241" overflow="hidden" role="img" aria-label="Trùng nhau → vô số nghiệm"><image href="../../assets/infographics/09/09-04-y-nghia-hinh-hoc-he.svg" x="0" y="0" width="360" height="807"/></svg></div>
 </div>
 
 Nghiệm (x; y) của hệ là tọa độ điểm nằm trên cả hai đường thẳng.

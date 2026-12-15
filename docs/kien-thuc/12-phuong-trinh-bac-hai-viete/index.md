@@ -91,9 +91,9 @@ Ví dụ \(2x^2-8x+6=0\), \(b'=-4\), \(\Delta'=16-12=4\), nên \(x_1=(4+2)/2=3,\
 Nghiệm của phương trình bậc hai là hoành độ giao điểm của đồ thị với trục Ox.
 
 <div class="grid" aria-label="Ba trường hợp biệt thức qua giao điểm parabol với trục hoành" data-slm-graph-panels="12-05-delta-va-giao-ox">
-<div><img src="../../assets/infographics/12/12-05-delta-va-giao-ox-panel-1.svg" alt="Δ &gt; 0 → 2 nghiệm" width="360" loading="lazy"></div>
-<div><img src="../../assets/infographics/12/12-05-delta-va-giao-ox-panel-2.svg" alt="Δ = 0 → nghiệm kép" width="360" loading="lazy"></div>
-<div><img src="../../assets/infographics/12/12-05-delta-va-giao-ox-panel-3.svg" alt="Δ &lt; 0 → vô nghiệm thực" width="360" loading="lazy"></div>
+<div><svg xmlns="http://www.w3.org/2000/svg" width="360" height="244" viewBox="0 78 360 244" overflow="hidden" role="img" aria-label="Δ &gt; 0 → 2 nghiệm"><image href="../../assets/infographics/12/12-05-delta-va-giao-ox.svg" x="0" y="0" width="360" height="821"/></svg></div>
+<div><svg xmlns="http://www.w3.org/2000/svg" width="360" height="244" viewBox="0 322 360 244" overflow="hidden" role="img" aria-label="Δ = 0 → nghiệm kép"><image href="../../assets/infographics/12/12-05-delta-va-giao-ox.svg" x="0" y="0" width="360" height="821"/></svg></div>
+<div><svg xmlns="http://www.w3.org/2000/svg" width="360" height="247" viewBox="0 566 360 247" overflow="hidden" role="img" aria-label="Δ &lt; 0 → vô nghiệm thực"><image href="../../assets/infographics/12/12-05-delta-va-giao-ox.svg" x="0" y="0" width="360" height="821"/></svg></div>
 </div>
 
 Nghiệm của \(ax^2+bx+c=0\) là hoành độ các giao điểm của đồ thị \(y=ax^2+bx+c\) với trục hoành. Hai giao điểm ứng với hai nghiệm; tiếp xúc ứng với nghiệm kép; không giao ứng với vô nghiệm thực. Đây là cầu nối mở rộng sang hàm số bậc hai THPT, không thay công thức nghiệm.
