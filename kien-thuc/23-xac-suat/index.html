@@ -18265,7 +18265,41 @@
 <blockquote>
 <p>Hình trên nhấn mạnh một điểm quan trọng: xác suất thực nghiệm <strong>không cần tiến về 0,5 theo một chiều</strong>. Nó có thể lúc cao hơn, lúc thấp hơn; điều đáng chú ý là khi số lần thử lớn, mức dao động thường nhỏ hơn và giá trị có xu hướng ổn định quanh xác suất của mô hình.</p>
 </blockquote>
-<p><img alt="Infographic không gian mẫu, biến cố và xác suất cổ điển" src="../../assets/infographics/23/23-02-khong-gian-mau-bien-co.svg" /></p>
+<p><strong>Phân biệt ba khái niệm</strong></p>
+<table>
+<thead>
+<tr>
+<th>Khái niệm</th>
+<th>Ý nghĩa</th>
+<th>Ví dụ gieo một xúc xắc</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Không gian mẫu <span class="arithmatex">\(\Omega\)</span></td>
+<td>Tập hợp tất cả kết quả có thể của phép thử.</td>
+<td><span class="arithmatex">\(\Omega=\{1,2,3,4,5,6\}\)</span>, <span class="arithmatex">\(n(\Omega)=6\)</span>.</td>
+</tr>
+<tr>
+<td>Biến cố <span class="arithmatex">\(A\)</span></td>
+<td>Tập con của <span class="arithmatex">\(\Omega\)</span> gồm các kết quả thỏa điều kiện cần xét.</td>
+<td>Ra số chẵn: <span class="arithmatex">\(A=\{2,4,6\}\)</span>, <span class="arithmatex">\(n(A)=3\)</span>.</td>
+</tr>
+<tr>
+<td>Xác suất cổ điển</td>
+<td><span class="arithmatex">\(P(A)=\frac{n(A)}{n(\Omega)}\)</span>, khi không gian mẫu hữu hạn và các kết quả đồng khả năng.</td>
+<td><span class="arithmatex">\(P(A)=3/6=1/2\)</span>.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Kiểm tra trước khi kết luận</strong></p>
+<ul>
+<li>Không gian mẫu đã đủ kết quả chưa?</li>
+<li>Có đếm trùng kết quả nào không?</li>
+<li>Các kết quả có thật sự đồng khả năng không?</li>
+<li>Kết quả có nằm trong khoảng <span class="arithmatex">\(0\le P\le1\)</span> không?</li>
+</ul>
+<p>Không gian mẫu sai dẫn đến xác suất sai. Hãy liệt kê có hệ thống trước khi tính.</p>
 <blockquote>
 <p><strong>CÔNG THỨC — Thực nghiệm</strong></p>
 <p>Trong n&gt;0 lần thử, sự kiện xảy ra m lần thì xác suất thực nghiệm m/n, với <span class="arithmatex">\(0\le m\le n\)</span>. Kết quả nằm từ 0 đến 1 (0% đến 100%); nếu chưa thử lần nào thì chưa tính được. Gộp hai đợt cùng cách ghi bằng cách cộng số lần xảy ra và số lần thử, không lấy trung bình hai tỉ số khi số lượt khác nhau.</p>
