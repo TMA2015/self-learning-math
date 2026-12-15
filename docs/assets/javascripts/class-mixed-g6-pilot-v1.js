@@ -116,20 +116,20 @@
         b.setAttribute("aria-label","Đến câu "+(i+1)+(Number.isInteger(state.selected[i])?" đã chọn":" chưa chọn"));
         b.addEventListener("click",()=>{state.position=i;showQuestion();});
       });
-      const stage=make("section",null,quiz,"cmg6-stage g10sc-body readiness-card");
+      const stage=make("section",null,quiz,"cmg6-stage g10sc-body");
       make("h3","Câu "+number+" · "+q.sourceLabel,stage);
       make("div",readableMathText(q.question),stage,"cmg6-question g10sc-rich");
-      const field=make("fieldset",null,stage,"cmg6-options");field.dataset.slmAnswerLayout="1";
-      make("legend","Chọn một đáp án (có thể sửa trước khi nộp)",field);
+      const field=make("div",null,stage,"cmg6-options g10sc-answer");field.dataset.slmAnswerLayout="1";field.setAttribute("role","group");field.setAttribute("aria-label","Chọn một đáp án (có thể sửa trước khi nộp)");
+      make("p","Chọn một đáp án (có thể sửa trước khi nộp)",field).dataset.slmR3ChoiceInstruction="single";
       q.options.forEach((option,index)=>{
-        const label=make("label",null,field,"cmg6-answer readiness-option");
+        const label=make("label",null,field,"cmg6-answer g10sc-choice");
         const radio=make("input",null,label);radio.type="radio";radio.name="cmg6-response";radio.value=String(index);
         radio.checked=state.selected[state.position]===index;
         radio.disabled=state.submitted;
         radio.addEventListener("change",()=>{state.selected[state.position]=index;showQuestion();});
         const badge=make("span",String.fromCharCode(65+index),label);
         badge.dataset.slmR3AnswerBadge="1";badge.setAttribute("aria-hidden","true");
-        make("span",readableMathText(option),label,"cd01-choice-text");
+        make("div",readableMathText(option),label,"cd01-choice-text");
       });
       window.SLMTopicPilotAnswerLayout?.(field);
       const nav=make("nav",null,quiz,"cmg6-nav g10sc-controls");

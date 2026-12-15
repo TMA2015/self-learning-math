@@ -121,7 +121,7 @@ body[data-slm-r3-shell] .md-typeset[data-slm-r3-exercise-page] [data-slm-r3-end-
 body[data-slm-r3-shell] .md-typeset[data-slm-r3-exercise-page] [data-slm-r3-end-question],.md-typeset .cmg6 .cmg6-stage{box-sizing:border-box!important;width:100%!important;padding:16px!important;box-shadow:none!important}
 body[data-slm-r3-shell] .md-typeset[data-slm-r3-exercise-page] [data-slm-r3-end-question]>:is(h3,h4):first-child,.md-typeset .cmg6 .cmg6-stage>h3:first-child,.md-typeset .cmg6 .cmg6-chooser>h2{font-size:17px!important;line-height:1.45!important;font-weight:650!important;color:var(--r3-strong)!important;margin:0 0 12px!important;padding:0!important;border:0!important}
 body[data-slm-r3-shell] .md-typeset[data-slm-r3-exercise-page] [data-slm-r3-end-actions],.md-typeset .cmg6 .cmg6-nav{display:grid!important;grid-template-columns:max-content max-content minmax(0,1fr);gap:12px 8px!important;align-items:start!important;justify-content:start!important;margin:14px 0!important;padding:0!important;border:0!important}
-body[data-slm-r3-shell] .md-typeset[data-slm-r3-exercise-page] [data-slm-r3-end-actions] > button:not([data-slm-r3-end-step]),.md-typeset .cmg6 .cmg6-nav>.cmg6-primary{grid-column:1/-1;justify-self:start;min-height:42px!important;border-radius:8px!important;padding:8px 13px!important}
+body[data-slm-r3-shell] .md-typeset[data-slm-r3-exercise-page] [data-slm-r3-end-actions] > button:not([data-slm-r3-end-step]),.md-typeset [data-class-mixed-g6-qa].cmg6 button.cmg6-primary{grid-column:1/-1;justify-self:start;min-height:42px!important;border-radius:8px!important;padding:8px 13px!important}
 body[data-slm-r3-shell] .md-typeset[data-slm-r3-exercise-page] [data-slm-r3-end-actions] > [role=status]{grid-column:1/-1;margin:0!important}
 body[data-slm-r3-shell] .md-typeset[data-slm-r3-exercise-page] [data-slm-r3-end-actions] > [role=status]:empty{display:none!important}
 body[data-slm-r3-shell] .md-typeset[data-slm-r3-exercise-page] [data-slm-r3-answer-badge],.md-typeset .cmg6 [data-slm-r3-answer-badge]{display:grid;place-items:center;flex:none;width:24px;height:24px;border:1px solid var(--r3-line);border-radius:6px;background:var(--r3-surface);color:var(--r3-muted);font-size:12px;line-height:1}
@@ -276,12 +276,12 @@ body[data-slm-r3-thcs] dialog[data-slm-dedicated-written] :is([data-cd01-written
 /* Formative mixed review: layout only. Control metrics share the END rules above;
    no protected-route/runtime markers, no independent button skin. */
 .md-typeset .cmg6 [hidden]{display:none!important}
-.md-typeset .cmg6{font-size:16px;line-height:1.65;color:var(--r3-ink)}
+.md-typeset .cmg6{font-size:inherit;line-height:inherit;color:var(--r3-ink)}
 .md-typeset .cmg6 .cmg6-chooser{display:grid;gap:7px;margin:12px 0}
 .md-typeset .cmg6 .cmg6-choice{display:flex;align-items:center;box-sizing:border-box;cursor:pointer;overflow-wrap:anywhere}
 .md-typeset .cmg6 .cmg6-choice>input{flex:none;accent-color:var(--r3-fill)}
-.md-typeset .cmg6 .cmg6-options{border:0;padding:0;margin:0;min-width:0}
-.md-typeset .cmg6 .cmg6-options>legend{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.md-typeset .cmg6 .cmg6-options{min-width:0}
+.md-typeset .cmg6 .cmg6-options>[data-slm-r3-choice-instruction=single]{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .md-typeset .cmg6 .cmg6-question{font-size:inherit;font-weight:400;overflow-wrap:anywhere}
 .md-typeset .cmg6 .cmg6-status,.md-typeset .cmg6 .cmg6-hint{margin:8px 0;color:var(--r3-muted)}
 .md-typeset .cmg6 .cmg6-status:empty{display:none}

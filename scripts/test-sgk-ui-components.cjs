@@ -91,7 +91,7 @@ async function submit(page,card,item){
   const fit=async()=>assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),"Overflow "+p.url());
   // Compare the existing actual SGK END skin with the mixed formative review.
   const controlSkin=async n=>n.evaluate(el=>{
-   const s=getComputedStyle(el);return Object.fromEntries(["fontSize","fontWeight","fontFamily","lineHeight","minHeight","paddingTop","paddingRight","paddingBottom","paddingLeft","borderRadius","borderColor","backgroundColor","color"].map(k=>[k,s[k]]));
+   const s=getComputedStyle(el);return Object.fromEntries(["fontSize","fontWeight","fontFamily","lineHeight","minHeight","height","paddingTop","paddingRight","paddingBottom","paddingLeft","borderRadius","borderColor","backgroundColor","color"].map(k=>[k,s[k]]));
   });
   const textSkin=async n=>n.evaluate(el=>getComputedStyle(el).fontSize);
   const answerSkin=async n=>n.evaluate(el=>{const s=getComputedStyle(el);return [s.fontSize,s.minHeight,s.paddingTop,s.paddingRight,s.paddingBottom,s.paddingLeft,s.borderRadius,s.borderColor,s.backgroundColor,s.color]});
@@ -141,6 +141,7 @@ async function submit(page,card,item){
      });
      assert.equal(items.length,chosen.size);
      await start.click();
+     await m.mouse.move(0,0);
      const quiz=root.locator(".cmg6-quiz"),submit=quiz.getByRole("button",{name:"Nộp bài",exact:true});
      await submit.waitFor();
      const jump=quiz.locator(".cmg6-jump"),stage=quiz.locator(".cmg6-stage");
@@ -178,6 +179,8 @@ async function submit(page,card,item){
      await submit.click();
      await quiz.getByText("Kết quả ôn tập: "+items.length+"/"+items.length,{exact:true}).waitFor();
      assert.equal(await quiz.locator(".cmg6-review").count(),items.length);
+     const restart=quiz.getByRole("button",{name:"Chọn lại nội dung",exact:true});
+     assert.deepEqual(await controlSkin(restart),refSkins.default.submit,"Same SGK primary button skin for restart");
      const attempts=await history(),last=attempts.at(-1);
      assert.equal(attempts.length,expectedHistory);
      assert.deepEqual(last.source_ids,items.map(q=>q.id));
