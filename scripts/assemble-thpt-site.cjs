@@ -111,6 +111,39 @@ function formatLowerPaperEntry(html,publicPath,assert,read){
  '<a class="thpt-r4-tile" data-slm-paper-open="1" href="../tu-kiem-tra-tu-luan/">Đề ôn tập tổng hợp — Mở đề</a></div></section>';
  return html.replace(old,"").replace(marker,m=>choice+'<div data-slm-r3-paper-attempt="1" hidden>'+m+'</div>');
 }
+function formatLowerSupport(html,publicPath,assert){
+ const kind=publicPath==="ban-do-ky-nang/index.html"?"skills":publicPath==="tien-do-hoc-tap/index.html"?"progress":null;
+ const anchor=/^kien-thuc\/25-tong-hop-on-thi-10\/(?:anchor-25-(?:004|006|007|008|009|010|011)|bai-toan-kinh-dien)\/index\.html$/.test(publicPath);
+ if(!kind&&!anchor)return html;
+ const match=/(<article class="md-content__inner md-typeset")>([\s\S]*?)<\/article>/.exec(html);
+ assert(match,"Missing native learner article "+publicPath);
+ let body=match[2];
+ if(anchor){
+  body=body.replace(/(<\/h1>)/,'$1\n<nav class="thpt-sgk-lesson-nav" data-slm-anchor-source-nav="1" aria-label="Điều hướng bài mẫu"><a href="../../../luyen-tap/bai-mau-tieu-bieu/?topic=CT25">← Bài mẫu tiêu biểu</a></nav>');
+  return html.replace(match[0],()=>match[1]+' data-slm-r3-anchor-source="1">'+body+"</article>");
+ }
+ const intro=/(<\/h1>\s*)<p>[\s\S]*?<\/p>/.exec(body);
+ assert(intro,"Missing learner introduction "+publicPath);
+ body=body.replace(intro[0],()=>intro[1]+'<p class="slm-r3-support-intro">'+(kind==="skills"?"Tìm kiến thức cần ôn và xem kỹ năng đã luyện trên thiết bị này.":"Theo dõi kết quả học tập trên thiết bị này và tiếp tục học.")+" Kết quả luyện tập không phải điểm thành thạo.</p>");
+ // Preserve all safety/explanatory text; move only long reference material
+ // into a native disclosure. The backup warning remains visible.
+ let disclosures=0;
+ body=body.replace(/<div class="admonition (?:info|note)">\s*<p class="admonition-title">([\s\S]*?)<\/p>([\s\S]*?)<\/div>/g,(_,title,content)=>{
+  disclosures++;return '<details class="slm-r3-support-help"><summary>'+title+'</summary>'+content+'</details>';
+ });
+ assert(disclosures===(kind==="skills"?2:1),"Unexpected help boundaries "+publicPath);
+ if(kind==="progress"){
+  const dashboard=/(<div data-thcs-journey-read="progress" aria-live="polite"><\/div>)\s*<h2>Thống kê chung đã lưu<\/h2>\s*(<div data-math-progress-dashboard aria-live="polite">[\s\S]*?<\/div>)/.exec(body);
+  assert(dashboard,"Missing progress overview "+publicPath);
+  body=body.replace(dashboard[0],()=>dashboard[2]+"\n"+dashboard[1]);
+  const parent=/<p><strong>Dành cho phụ huynh:<\/strong> ([\s\S]*?)<\/p>/.exec(body);
+  assert(parent,"Missing existing parent tool "+publicPath);
+  body=body.replace(parent[0],()=>'<details class="slm-r3-support-help"><summary>Dành cho phụ huynh</summary><p>'+parent[1]+'</p></details>');
+ }else{
+  body=body.replace("<h2 id=\"bang-chung-ky-nang-a-luu\">Bằng chứng kỹ năng đã lưu</h2>","<h2 id=\"bang-chung-ky-nang-a-luu\">Kỹ năng theo Chuyên đề</h2>");
+ }
+ return html.replace(match[0],()=>match[1]+' data-slm-r3-support="'+kind+'">'+body+"</article>");
+}
 function applyR3(dir,lower=false,accept=()=>true){
  for(const entry of fs.readdirSync(dir,{withFileTypes:true})){
   const p=path.join(dir,entry.name);
@@ -143,7 +176,7 @@ function applyR3(dir,lower=false,accept=()=>true){
   }
   if(lower){
    // Cache the same newly committed adapters with the new shell, not old live JS.
-   for(const asset of ["assets/javascripts/route-module-loader-v2.js","assets/javascripts/thpt-topic01-release-tabs-v1.js","assets/javascripts/written-exercise-library-v1.js","assets/javascripts/assessment-engine-v1.js"]){
+   for(const asset of ["assets/javascripts/route-module-loader-v2.js","assets/javascripts/thpt-topic01-release-tabs-v1.js","assets/javascripts/written-exercise-library-v1.js","assets/javascripts/assessment-engine-v1.js","assets/javascripts/knowledge-ui-v1.js"]){
     const rx=new RegExp('(src="[^"]*'+asset.replaceAll(".","\\.")+')(?:\\?v=[a-f0-9]{16})?"',"g");
     const count=[...output.matchAll(rx)].length;
     assert(count<=1,"Duplicate THCS presentation asset "+p+" "+asset);
@@ -154,19 +187,26 @@ function applyR3(dir,lower=false,accept=()=>true){
    output=formatLowerPaper(output,publicPath,assert);
    output=formatLowerPaperEntry(output,publicPath,assert,file);
   }
+  if(lower)output=formatLowerSupport(output,publicPath,assert);
   fs.writeFileSync(p,output,"utf8");if(lower)r3LowerPages++;else r3Pages++;
  }
 }
 applyR3(target);
 assert(r3Pages>=150,"Unexpected THPT native page coverage");
 // Apply the same R3 layer to the actual THCS SGK routes and library/guide.
-// Do not touch Topic routes, progress, the root selector or study-scene home.
+// Retain the root selector and study-scene home; add approved learner support routes.
 const lowerSgk=/^hoc-theo-lop\/(?:index\.html|lop-[6-9]\/chuong-[ivx]+\/(?:index\.html|(?:bai-\d+|luyen-tap|tu-luan|tu-kiem-tra-chuong)\/index\.html))$/;
 applyR3(path.join(main,"hoc-theo-lop"),true,p=>lowerSgk.test(p));
 applyR3(path.join(main,"luyen-tap"),true,p=>/^luyen-tap\/(?:index\.html|tu-luan\/index\.html|bai-mau-tieu-bieu\/index\.html)$/.test(p));
 applyR3(path.join(main,"huong-dan"),true);
 applyR3(path.join(main,"ai"),true);
 applyR3(path.join(main,"roadmap"),true,p=>p==="roadmap/index.html");
+for(const route of ["ban-do-ky-nang","tien-do-hoc-tap"])applyR3(path.join(main,route),true,p=>p===route+"/index.html");
+const anchorSources=new Set(["004","006","007","008","009","010","011"].map(n=>"kien-thuc/25-tong-hop-on-thi-10/anchor-25-"+n+"/index.html"));
+anchorSources.add("kien-thuc/25-tong-hop-on-thi-10/bai-toan-kinh-dien/index.html");
+const anchorSeen=new Set();
+applyR3(path.join(main,"kien-thuc","25-tong-hop-on-thi-10"),true,p=>{if(!anchorSources.has(p))return false;anchorSeen.add(p);return true;});
+assert.equal(anchorSeen.size,anchorSources.size,"All canonical A25 native source routes");
 applyR3(path.join(main,"kien-thuc"),true,p=>p==="kien-thuc/index.html");
  // The same native R3 shell on the 25 canonical Topic Practice and END
  // pages; never apply it to retired previews, Core routes or exam subpages.

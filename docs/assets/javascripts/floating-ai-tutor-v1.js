@@ -93,7 +93,7 @@
     // other questions, or independent assessment content to Gemini.
     const modal=activeFormativeDialog();
     if(modal){
-      const card=modal.querySelector("[data-thpt-canonical-item],.thpt-r4-reviewed-formative-card,.topic-micro-panel");
+      const card=modal.querySelector("[data-thpt-canonical-item],.thpt-r4-reviewed-formative-card,.topic-micro-panel,[data-slm-anchor25]");
       const prompt=modal.matches(".topic-core-dialog")
         ? card?.querySelector(".topic-micro-question")
         : card?.querySelector("[data-slm-tutor-public-stem]") || card?.querySelector("h3");
