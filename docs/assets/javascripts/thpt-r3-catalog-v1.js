@@ -570,7 +570,10 @@
    const prev=makeLink(exTopic&&index>0?"← Chuyên đề trước":"← Trước",index>0?target(index-1):null);
    const next=makeLink(exTopic&&index<total-1?"Chuyên đề sau →":"Sau →",index<total-1?target(index+1):null);
    if(lower){
-    nav.append(makeLink("← Tổng quan chương",site+here),makeLink(practice?"Tự kiểm tra":"Core và Luyện tập",site+here+(practice?"tu-kiem-tra-chuong/":"luyen-tap/")));
+    nav.append(makeLink("← Tổng quan chương",site+here));
+    if(!practice)nav.append(makeLink("Core và Luyện tập",site+here+"luyen-tap/"));
+    nav.append(makeLink("Tự luận",site+here+"tu-luan/"));
+    if(practice)nav.append(makeLink("Tự kiểm tra",site+here+"tu-kiem-tra-chuong/"));
    }else{
     nav.append(prev,next);
     if(practice){nav.append(makeLink(exSgk?"Tổng quan chương":"Kiến thức",site+here+(exTopic?"kien-thuc/":"")),makeLink("Tự kiểm tra",site+here+(exSgk?"tu-kiem-tra-chuong/":"tu-kiem-tra/")));}
@@ -708,6 +711,13 @@
  if(pilotEnd){
   const title=article.querySelector(":scope > h1"),marker=article.querySelector("[data-readiness-check-v1]");
   if(title&&marker){
+   const choice=article.querySelector("[data-slm-r3-paper-choice]");
+   if(choice){
+    const start=choice.querySelector("[data-slm-paper-start]"),paper=choice.querySelector("[data-slm-paper-open]");
+    if(!start||!paper||!start.dataset.slmAssessmentMeta)throw Error("THCS_PAPER_CHOICE");
+    tile(start,"01",start.dataset.slmAssessmentMeta,pilotEnd[1].startsWith("02-")?"Tự kiểm tra tương tác · Lớp 6":"Tự kiểm tra tương tác","Làm trực tiếp, nhận kết quả sau khi nộp bài.","Bắt đầu làm bài");
+    tile(paper,"02","","Đề ôn tập tổng hợp","Làm trên giấy và đối chiếu lời giải, thang điểm.","Mở đề");
+   }
    const label="Tự kiểm tra · CĐ"+pilotEnd[1].slice(0,2);
    const text=[...title.childNodes].find(n=>n.nodeType===3&&n.textContent.trim());if(text)text.textContent=label;
    title.dataset.slmR3ExerciseTitle="1";

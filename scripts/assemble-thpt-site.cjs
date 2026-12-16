@@ -29,6 +29,88 @@ const crypto=require("node:crypto");
 const r3Assets=["assets/javascripts/sticky-nav-v1.js","assets/stylesheets/site-design-system.css","assets/javascripts/floating-ai-tutor-v1.js"];
 const r3Versions=r3Assets.map(p=>crypto.createHash("sha256").update(fs.readFileSync(path.join(main,p))).digest("hex").slice(0,16));
 let r3Pages=0,r3Standalone=0,r3LowerPages=0;
+function formatLowerPaper(html, publicPath, assert) {
+ const route = /^kien-thuc\/(\d{2})-[a-z0-9-]+\/(tu-kiem-tra(?:-tu-luan)?)\/index\.html$/.exec(publicPath);
+ if(!route || !html.includes('<section data-slm-paper-final="1">')) return html;
+ const topic=route[1], supplemental=route[2]==="tu-kiem-tra-tu-luan";
+ const labels={
+  "01":["Tự đánh giá cách học · CĐ01","Bài tự đánh giá cách học, không đo năng lực Toán. Không xem bản đồ chương trình khi làm.",8],
+  "02":["Đề ôn tập tổng hợp · CĐ02","Số học cơ bản lớp 6. Với bài thực tế, ghi phép tính và kết luận.",8],
+  "03":["Đề ôn tập tổng hợp · CĐ03","Nhận dạng bài toán tỉ lệ thuận, tỉ lệ nghịch hoặc chia theo tỉ lệ trước khi tính.",8],
+  "21":["Đề ôn tập tổng hợp · CĐ21","Thống kê và thu thập dữ liệu; có cả nội dung mở rộng.",10],
+  "22":["Đề ôn tập tự chọn · CĐ22","Chuẩn bị Toán 10. Không bắt buộc và không phải điều kiện học chuyên đề tiếp theo.",10],
+  "23":["Đề ôn tập tổng hợp · CĐ23","Xác suất; có cả nội dung mở rộng.",10],
+  "24":["Đề ôn tập tổng hợp · CĐ24","Bài toán thực tế và mô hình hóa.",10],
+  "25":["Đề tự kiểm tra tổng hợp · CĐ25","Kiểm tra năng lực giải Toán tổng hợp. Viết đầy đủ các bước giải; không xem gợi ý. Kỹ năng phòng thi và chữa đề được đánh giá riêng.",5]
+ };
+ assert(labels[topic],"Unexpected paper route "+publicPath);
+ const match=/(<article\b[^>]*>)([\s\S]*?)(<section data-slm-paper-final="1">)/.exec(html);
+ assert(match,"Missing paper article "+publicPath);
+ const before=match[2],title=/<h1\b([^>]*)>[\s\S]*?<\/h1>/.exec(before);
+ const heading=/<h([12])\b([^>]*)>(?:Đề|Đề tự kiểm tra|Đề bài)<\/h\1>/.exec(before);
+ assert(title&&heading&&title.index<heading.index,"Missing paper title/heading "+publicPath);
+ const pre=before.slice(title.index+title[0].length,heading.index);
+ const stem=before.slice(heading.index+heading[0].length).trim();
+ const minutes=/<strong>Thời gian(?: gợi ý)?:<\/strong>\s*(\d+ phút)/.exec(pre);
+ const points=/<strong>Thang điểm:<\/strong>\s*(\d+ điểm)/.exec(pre);
+ assert(minutes&&points,"Missing paper metadata "+publicPath);
+ const nav=/<div class="topic01-release-nav"[^>]*>[\s\S]*?<\/div>/.exec(pre);
+ const navigation=supplemental?'<div class="topic01-release-nav"><nav class="thpt-sgk-lesson-nav" aria-label="Điều hướng chuyên đề"><a href="../tu-kiem-tra/">← Tự kiểm tra chuyên đề</a></nav></div>':nav?.[0];
+ assert(navigation,"Missing paper navigation "+publicPath);
+ const [label,note,count]=labels[topic];
+ let body="", total=0;
+ const q=(number,point,text,attrs="")=>{
+  total++;
+  assert(Number(number)===total,"Paper question order "+publicPath);
+  const score='<span class="slm-r3-paper-score">('+point+')</span>';
+  let expression="",instruction=text;
+  const simple=/^(Tính(?: hợp lý)?) (<span class="arithmatex">[\s\S]*?<\/span>)\.$/.exec(text);
+  if(simple && [...text.matchAll(/class="arithmatex"/g)].length===1){
+   instruction=simple[1]+" giá trị biểu thức.";expression='<p class="slm-r3-paper-expression">'+simple[2]+'</p>';
+  }
+  return '<div class="slm-r3-paper-question"'+attrs+'><p><strong>Câu '+number+'.</strong> '+instruction+' '+score+'</p>'+expression+'</div>';
+ };
+ if(/^<ol>[\s\S]*<\/ol>$/.test(stem)){
+  body=stem.slice(4,-5).replace(/<li><strong>([\d,]+ điểm):<\/strong> ([\s\S]*?)<\/li>/g,(_,point,text)=>q(total+1,point,text)).trim();
+  assert(!/<\/?li\b/.test(body),"Unrecognized numbered paper item "+publicPath);
+ }else if(topic==="25"){
+  total=[...stem.matchAll(/<h3\b[^>]*>Câu \d+ /g)].length;
+  body=stem;
+ }else{
+  body=stem.replace(/<h2\b([^>]*)>Câu (\d+) — ([\d,]+ điểm)<\/h2>\s*<p>([\s\S]*?)<\/p>/g,(_,attrs,number,point,text)=>q(number,point,text,attrs));
+  assert(!/<h2\b/.test(body),"Unrecognized headed paper item "+publicPath);
+ }
+ assert(total===count,"Paper question count "+publicPath);
+ const instructions=topic==="25"?' id="cach-thuc-hien"':"";
+ const replacement=before.slice(0,title.index)+'<h1'+title[1]+'>'+label+'</h1>\n'+navigation+'\n'+
+  '<div class="slm-r3-paper-meta"><span>Thời gian: <strong>'+minutes[1]+'</strong></span><span>Thang điểm: <strong>'+points[1]+'</strong></span><span>'+count+' câu</span></div>\n'+
+  '<p class="slm-r3-paper-instruction"'+instructions+'>'+note+' Làm bài trên giấy trước khi xem đáp án và tự chấm.</p>\n'+
+  '<section class="slm-r3-paper-exam" data-slm-r3-paper-exam="1"><h2'+heading[2]+'>Đề bài</h2>\n'+body+'\n</section>\n';
+ const attrs=(s,name)=>[...s.matchAll(new RegExp("\\b"+name+'="([^"]+)"',"g"))].map(m=>m[1]);
+ for(const id of attrs(before,"id"))assert(attrs(replacement,"id").includes(id),"Paper lost anchor "+publicPath+" "+id);
+ for(const href of attrs(before,"href"))assert(attrs(replacement,"href").includes(href),"Paper lost destination "+publicPath+" "+href);
+ const formulas=s=>[...s.matchAll(/<(span|div) class="arithmatex">[\s\S]*?<\/\1>/g)].map(m=>m[0]).join("\n");
+ assert(formulas(before)===formulas(replacement),"Paper math changed "+publicPath);
+ const result=html.replace(match[0],()=>match[1]+replacement+match[3]);
+ const old='<p>Tự chấm trên giấy; không ghi điểm tự động.</p><button type="button" class="g10sc-button g10sc-final" data-slm-paper-final-submit>Xác nhận đã làm xong – Đối chiếu</button>';
+ assert(result.split(old).length===2,"Paper confirmation boundary "+publicPath);
+ return result.replace(old,'<button type="button" class="g10sc-button g10sc-final" data-slm-paper-final-submit>Hoàn thành – Xem đáp án</button>');
+}
+function formatLowerPaperEntry(html,publicPath,assert,read){
+ if(!/^kien-thuc\/(?:02|03|21|23)-[a-z0-9-]+\/tu-kiem-tra\/index\.html$/.test(publicPath))return html;
+ const old='<p><a href="../tu-kiem-tra-tu-luan/">Bài tự kiểm tra trên giấy</a> — kết quả riêng, không cộng vào bài trắc nghiệm.</p>';
+ const marker=/<div data-readiness-check-v1="(assets\/data\/assessment\/[^"]+\.json)"><\/div>/g;
+ const matches=[...html.matchAll(marker)];
+ assert(html.split(old).length===2&&matches.length===1,"Paper entry boundary "+publicPath);
+ const data=JSON.parse(read(matches[0][1]));
+ assert(Array.isArray(data.items)&&data.items.length>0&&Number.isInteger(data.policy?.target_minutes),"Missing assessment metadata "+publicPath);
+ const title=publicPath.includes("/02-")?"Tự kiểm tra tương tác · Lớp 6":"Tự kiểm tra tương tác";
+ const metadata=data.items.length+" câu hỏi · Khoảng "+data.policy.target_minutes+" phút";
+ const choice='<section data-slm-r3-paper-choice="1" data-slm-r3-catalog="1" aria-label="Chọn hình thức làm bài"><div class="thpt-r4-grid">'+
+ '<a class="thpt-r4-tile" data-slm-paper-start="1" data-slm-assessment-meta="'+metadata+'" href="?lam-bai=1">'+title+' — '+metadata+' — Bắt đầu làm bài</a>'+
+ '<a class="thpt-r4-tile" data-slm-paper-open="1" href="../tu-kiem-tra-tu-luan/">Đề ôn tập tổng hợp — Mở đề</a></div></section>';
+ return html.replace(old,"").replace(marker,m=>choice+'<div data-slm-r3-paper-attempt="1" hidden>'+m+'</div>');
+}
 function applyR3(dir,lower=false,accept=()=>true){
  for(const entry of fs.readdirSync(dir,{withFileTypes:true})){
   const p=path.join(dir,entry.name);
@@ -61,12 +143,16 @@ function applyR3(dir,lower=false,accept=()=>true){
   }
   if(lower){
    // Cache the same newly committed adapters with the new shell, not old live JS.
-   for(const asset of ["assets/javascripts/route-module-loader-v2.js","assets/javascripts/thpt-topic01-release-tabs-v1.js","assets/javascripts/written-exercise-library-v1.js"]){
+   for(const asset of ["assets/javascripts/route-module-loader-v2.js","assets/javascripts/thpt-topic01-release-tabs-v1.js","assets/javascripts/written-exercise-library-v1.js","assets/javascripts/assessment-engine-v1.js"]){
     const rx=new RegExp('(src="[^"]*'+asset.replaceAll(".","\\.")+')(?:\\?v=[a-f0-9]{16})?"',"g");
     const count=[...output.matchAll(rx)].length;
     assert(count<=1,"Duplicate THCS presentation asset "+p+" "+asset);
     if(count)output=output.replace(rx,(_,prefix)=>prefix+'?v='+version(asset)+'"');
    }
+  }
+  if(lower&&(process.env.SLM_THCS_CD_GOLDEN_PILOT??"1")==="1"){
+   output=formatLowerPaper(output,publicPath,assert);
+   output=formatLowerPaperEntry(output,publicPath,assert,file);
   }
   fs.writeFileSync(p,output,"utf8");if(lower)r3LowerPages++;else r3Pages++;
  }
