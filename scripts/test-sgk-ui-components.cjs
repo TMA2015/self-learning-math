@@ -841,7 +841,17 @@ async function submit(page,card,item){
    }finally{await p.unroute(matches);}
    for(const q of [...lowerIds.values()].filter(q=>q.origin==="anchor25")){
     const u=new URL(q.href,base+"luyen-tap/bai-mau-tieu-bieu/");
-    await go(u.pathname.slice(1)+u.hash);assert.equal(await p.locator("article[data-slm-r3-anchor-source]").count(),1);
+    // Playwright returns null for same-document fragment navigation, not an
+    // HTTP response. Retain go()'s strict response check for real page loads.
+    if(u.hash&&p.url().split("#")[0]===u.href.split("#")[0]&&p.url()!==u.href){
+     await settled();
+     const response=await p.goto(u.href,{waitUntil:"domcontentloaded"});
+     if(response)assert(response.ok(),"A25 fragment navigation "+q.id);
+     assert.equal(p.url(),u.href,"Exact same-document canonical fragment "+q.id);
+     await settled();
+    }else await go(u.pathname.slice(1)+u.hash);
+    assert.equal(p.url(),u.href,"Exact canonical source URL "+q.id);
+    assert.equal(await p.locator("article[data-slm-r3-anchor-source]").count(),1);
     if(u.hash)assert.equal(await p.locator(u.hash).count(),1);else assert((await p.locator("article > h1").innerText()).includes(q.id));
     await fit();
    }
