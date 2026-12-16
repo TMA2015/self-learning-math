@@ -111,6 +111,12 @@ async function submit(page,card,item){
    await go("kien-thuc/"+route+"/");
    const paper=p.locator("[data-slm-paper-final]"),button=paper.locator("[data-slm-paper-final-submit]"),template=paper.locator("template[data-slm-paper-final-content]"),result=paper.locator("[data-slm-paper-final-result]");
    await button.waitFor();assert.equal(await paper.count(),1);
+   const exam=p.locator("[data-slm-r3-paper-exam]");assert.equal(await exam.count(),1,"Shared paper exam "+route);
+   const expectedQuestions=/^(01|02|03)-/.test(route)?8:/^25-/.test(route)?5:10;
+   assert.equal(await exam.locator(/^25-/.test(route)?":scope > h3":".slm-r3-paper-question").count(),expectedQuestions,"Paper question count "+route);
+   assert.equal(await button.innerText(),"Hoàn thành – Xem đáp án");
+   assert.equal(await p.locator("article.md-typeset .slm-r3-paper-meta").count(),1);
+   if(route.endsWith("tu-kiem-tra-tu-luan"))assert.equal(await p.locator('article.md-typeset nav a[href="../tu-kiem-tra/"]').count(),1);
    assert.equal(await p.locator("body[data-slm-r3-shell][data-slm-r3-thcs]").count(),1,"Paper shares R3 shell "+route);
    assert.equal(await template.count(),1,"Answers remain inert "+route);
    assert.equal(await result.evaluate(n=>n.childNodes.length),0,"No reveal before confirmation "+route);
@@ -118,7 +124,8 @@ async function submit(page,card,item){
    for(const theme of ["default","slate"]){
     await scheme(theme);
     assert.deepEqual(await controlSkin(button),refSkins[theme].submit,"Paper primary control matches SGK "+route+" "+theme);
-    assert(await button.evaluate(n=>{const r=n.getBoundingClientRect();return r.width<=n.parentElement.clientWidth+1&&n.scrollWidth<=n.clientWidth+1&&n.scrollHeight<=n.clientHeight+1}),"Paper confirmation fits "+route);
+    assert(await button.evaluate(n=>{const r=n.getBoundingClientRect();return r.width<=n.parentElement.clientWidth+1&&n.scrollWidth<=n.clientWidth+1&&n.scrollHeight<=n.clientHeight+1}),"Paper confirmation fits "+route);await fit();
+    assert.equal(await exam.locator(":scope > h2").evaluate(n=>getComputedStyle(n).fontSize),"17px","Compact paper heading "+route);
    }
    await scheme("default");
    const prior=await paperEvidence(),count=await receipts(p);
@@ -134,7 +141,35 @@ async function submit(page,card,item){
    assert.equal(await receipts(p),count,"Paper does not write scored SGK receipts "+route);
    await go("kien-thuc/"+route+"/");assert.equal(await template.count(),1);assert.equal(await result.evaluate(n=>n.childNodes.length),0);
   }
-  console.log("PASS actual eight paper checks: Golden primary skin, reveal boundary and no learner writes",engine,width);
+  console.log("PASS actual eight paper checks: shared layout, Golden primary skin, reveal boundary and no learner writes",engine,width);
+  for(const route of ["02-so-va-phep-tinh","03-ti-le-ti-le-thuc","21-thong-ke","23-xac-suat"]){
+   await go("kien-thuc/"+route+"/tu-kiem-tra/");
+   const choice=p.locator("[data-slm-r3-paper-choice]"),cards=choice.locator("[data-slm-r3-catalog-card]"),attempt=p.locator("[data-slm-r3-paper-attempt]"),start=choice.locator("[data-slm-paper-start]"),paperLink=choice.locator("[data-slm-paper-open]");
+   await cards.last().waitFor();assert.equal(await cards.count(),2);
+   assert.equal(await attempt.isVisible(),false);assert.equal(await attempt.locator(".readiness-time").count(),0,"No timer before opening "+route);
+   assert.equal(await attempt.locator("[data-readiness-check-v1]").getAttribute("data-readiness-initialized"),null,"No initialization before opening "+route);
+   assert.equal(await paperLink.getAttribute("href"),"../tu-kiem-tra-tu-luan/");
+   const prior=await paperEvidence();
+   for(const theme of ["default","slate"]){
+    await scheme(theme);await fit();
+    const rects=await cards.evaluateAll(ns=>ns.map(n=>{const r=n.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height};}));
+    assert(Math.abs(rects[0].w-rects[1].w)<=2,"Equal Golden choice card widths "+route);
+    if(width>760){assert(Math.abs(rects[0].y-rects[1].y)<=2&&rects[1].x>rects[0].x,"Two cards in one row "+route);}
+    else assert(rects[1].y>=rects[0].y+rects[0].h-2,"Stacked mobile cards "+route);
+   }
+   await scheme("default");
+   if(route.startsWith("02-"))assert.equal(await p.locator("[data-slm-cd02-grade7] a").count(),2,"Grade 7 destinations retained");
+   await paperLink.click();await p.waitForURL(u=>u.pathname.endsWith("/tu-kiem-tra-tu-luan/"));
+   await p.locator("[data-slm-r3-paper-exam]").waitFor();await back();await cards.last().waitFor();
+   await start.click();await p.waitForURL(u=>u.searchParams.get("lam-bai")==="1");
+   await attempt.locator("[data-slm-r3-end-question]").waitFor();
+   assert(await attempt.locator(".readiness-time").isVisible());
+   assert.equal(await choice.isVisible(),false);
+   assert.equal(await attempt.locator(".readiness-result:visible").count(),0);
+   assert.equal(await p.locator("[data-floating-ai]").count(),0);
+   assert.deepEqual(await paperEvidence(),prior,"No writes merely choosing/opening "+route);
+   await fit();
+  }
   // Grade 6 formative review: real manifest and Micro banks, disposable browser.
   {
    const mixedCtx=await browser.newContext({viewport:{width,height:960},serviceWorkers:"block"});
@@ -241,6 +276,7 @@ async function submit(page,card,item){
   // adapters at tablet width, with actual public bank records.
   for(const grade of width===820?[6,7,8,9,10,11,12]:[6,10]){
    await go(practice(grade));
+   if(grade<=9){const writtenLink=p.locator("[data-slm-r3-exercise-nav] a").filter({hasText:/^Tự luận$/});await writtenLink.waitFor();assert.equal(await writtenLink.count(),1);assert.equal(new URL(await writtenLink.getAttribute("href"),p.url()).pathname,new URL("../tu-luan/",p.url()).pathname);}
    const trigger=p.locator("[data-slm-practice-tile] button").first();await trigger.click();
    const modal=p.locator("dialog[open]"),card=modal.locator("[data-slm-public-formative]").first();await card.waitFor();
    const modalItem=(await bank(p)).items[await card.getAttribute("data-thpt-canonical-item")],signatures={};
@@ -920,10 +956,10 @@ async function submit(page,card,item){
      await scheme("default");
      const sizes=await grid.locator("[data-slm-library-item]").evaluateAll(ns=>ns.map(n=>Math.round(n.getBoundingClientRect().height)));
      assert(sizes.length&&new Set(sizes).size===1,"Equal Written card heights "+sizes);
-     const ctaAlignment=await grid.locator(".slm-r3-catalog-cta").evaluateAll(ns=>ns.map(n=>Math.abs(n.getBoundingClientRect().left-n.parentElement.getBoundingClientRect().left)));
-     assert(ctaAlignment.length===sizes.length&&ctaAlignment.every(x=>x<=2),"Written CTA aligned away from right-hand Tutor");
+     const ctaAlignment=await grid.locator(".slm-r3-catalog-cta").evaluateAll(ns=>ns.map(n=>Math.abs(n.getBoundingClientRect().right-n.parentElement.getBoundingClientRect().right)));
+     assert(ctaAlignment.length===sizes.length&&ctaAlignment.every(x=>x<=2),"Written CTA aligned with Golden right edge");
      await visualSample("thcs-written-list-"+g.number,grid,"default");
-     await grid.locator('[data-slm-library-item="'+own.id+'"]').click();await modal.waitFor();
+     await grid.locator('[data-slm-library-item="'+own.id+'"] .slm-r3-catalog-cta').click();await modal.waitFor();
      assert.equal(p.url(),origin);
      await modal.locator('[data-thpt-canonical-item="'+own.id+'"]').waitFor();
      const ownStem=modal.locator("[data-slm-tutor-public-stem]");await ownStem.waitFor();

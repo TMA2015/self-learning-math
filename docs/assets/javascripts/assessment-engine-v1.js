@@ -413,6 +413,15 @@
   const init = async () => {
     const roots = [...document.querySelectorAll(MARKER)].filter((root) => !root.dataset.readinessInitialized);
     for (const root of roots) {
+      const paperAttempt = root.closest("[data-slm-r3-paper-attempt]");
+      if (paperAttempt) {
+        // Public Topic chooser only. No timer or assessment until explicitly opened.
+        if (new URLSearchParams(location.search).get("lam-bai") !== "1") continue;
+        const choice = paperAttempt.parentElement.querySelector("[data-slm-r3-paper-choice]");
+        if (!choice) continue;
+        choice.hidden = true;
+        paperAttempt.hidden = false;
+      }
       root.dataset.readinessInitialized = "1";
       try {
         const source = root.dataset.readinessCheckV1;
