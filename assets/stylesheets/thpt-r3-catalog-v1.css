@@ -265,9 +265,7 @@ body[data-slm-r3-thcs] dialog[data-thcs-cd-practice-dialog] .practice-stats-pane
 body[data-slm-r3-thcs] dialog[data-thcs-cd-practice-dialog] .practice-stats-panel > summary::after{content:""!important;display:block!important;position:static!important;flex:0 0 8px!important;width:8px!important;height:8px!important;background:none!important;mask:none!important;border:0!important;border-right:1.5px solid currentColor!important;border-bottom:1.5px solid currentColor!important;transform:rotate(45deg)!important;margin:0 2px 0 auto!important}
 body[data-slm-r3-thcs] dialog[data-thcs-cd-practice-dialog] .practice-stats-panel[open] > summary::after{transform:rotate(225deg)!important}
 body[data-slm-r3-thcs] dialog[data-thcs-cd-practice-dialog] .practice-stats-panel > summary:focus-visible{outline:3px solid var(--r3-focus);outline-offset:2px}
-/* Written lists: keep the CTA away from the fixed right-hand Tutor launcher.
-   Same alignment for every card, no change to Tutor or its modal context. */
-body[data-slm-r3-thcs] [data-slm-written-uniform] [data-slm-r3-catalog-card] .slm-r3-catalog-cta{align-self:flex-start;margin-left:0;margin-right:auto}
+/* Written lists inherit Golden card CTA alignment. */
 /* Keep established native Written stem/review typography inside the modal. */
 body[data-slm-r3-thcs] dialog[data-slm-dedicated-written] :is([data-cd01-written-stem],.thpt-r4-formative-reveal),
 body[data-slm-r3-thcs] dialog[data-slm-dedicated-written] :is([data-cd01-written-stem],.thpt-r4-formative-reveal) :is(p,ul,ol,li,div,section,strong,b,h3,h4,h5,table,thead,tbody,tr,th,td){font-size:16px!important;line-height:1.65!important}
@@ -289,3 +287,19 @@ body[data-slm-r3-thcs] dialog[data-slm-dedicated-written] :is([data-cd01-written
 
 /* Existing paper confirmation: keep the long Vietnamese label inside the page. */
 body[data-slm-r3-thcs] .md-typeset [data-slm-paper-final]>button[data-slm-paper-final-submit]{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+
+/* THCS paper exam: shared compact document layout, not a lesson section. */
+body[data-slm-r3-thcs] .md-typeset .slm-r3-paper-meta{display:flex;flex-wrap:wrap;gap:6px 24px;align-items:center;margin:14px 0 6px;color:var(--r3-ink);font-size:14px;line-height:1.5}
+body[data-slm-r3-thcs] .md-typeset .slm-r3-paper-instruction{margin:0 0 18px;font-size:14px;line-height:1.6;color:var(--r3-muted)}
+body[data-slm-r3-thcs] .md-typeset .slm-r3-paper-exam{border-top:1px solid var(--r3-line);padding-top:12px;margin:12px 0 18px}
+body[data-slm-r3-thcs] .md-typeset .slm-r3-paper-exam>:is(h2,h3){font-size:17px!important;font-weight:650!important;line-height:1.45!important;background:none!important;border:0!important;box-shadow:none!important;padding:0!important;color:var(--r3-strong)!important;border-radius:0!important}
+body[data-slm-r3-thcs] .md-typeset .slm-r3-paper-exam>h2{margin:0 0 14px!important}
+body[data-slm-r3-thcs] .md-typeset .slm-r3-paper-exam>h3{margin:16px 0 6px!important}
+body[data-slm-r3-thcs] .md-typeset .slm-r3-paper-question{margin:0 0 12px;font-size:16px;line-height:1.65;overflow-wrap:anywhere}
+body[data-slm-r3-thcs] .md-typeset .slm-r3-paper-question>p{margin:0!important;line-height:inherit;font-size:inherit}
+body[data-slm-r3-thcs] .md-typeset .slm-r3-paper-question>p.slm-r3-paper-expression{margin:4px 0 0 24px!important;overflow-x:auto;max-width:calc(100% - 24px)}
+body[data-slm-r3-thcs] .md-typeset .slm-r3-paper-score{white-space:nowrap}
+body[data-slm-r3-thcs] .md-typeset :is([data-slm-r3-paper-choice],[data-slm-r3-paper-attempt])[hidden]{display:none!important}
+body[data-slm-r3-thcs] .md-typeset [data-slm-r3-paper-choice]{margin:14px 0 16px}
+body[data-slm-r3-thcs] [data-slm-r3-paper-choice] .slm-r3-catalog-cta{width:auto;min-width:min(124px,100%);white-space:normal}
+body[data-slm-r3-thcs] [data-slm-paper-open] .slm-r3-catalog-cta{background:var(--r3-surface);color:var(--r3-primary)!important;border-color:var(--r3-line)}
