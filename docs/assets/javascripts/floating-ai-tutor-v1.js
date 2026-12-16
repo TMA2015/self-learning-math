@@ -99,10 +99,11 @@
         : card?.querySelector("[data-slm-tutor-public-stem]") || card?.querySelector("h3");
       const title=clean(modal.querySelector(".thpt-r4-modal-heading h2,.topic-core-dialog__head h2")?.textContent || document.title);
       const selected=prompt?selectedText(prompt):"";
+      const publicText=clean(card?.hasAttribute("data-slm-anchor25")?prompt?.dataset.slmTutorSourceText||title:prompt?.textContent||title);
       return {
         title,
-        section:clean(prompt?.textContent||title).slice(0,180),
-        text:(selected||clean(prompt?.textContent||title)).slice(0,1400),
+        section:publicText.slice(0,180).trimEnd(),
+        text:(selected||publicText).slice(0,1400),
         selected:Boolean(selected)
       };
     }

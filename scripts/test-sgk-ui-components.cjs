@@ -792,8 +792,35 @@ async function submit(page,card,item){
    if(sourceInfo.math)await card.locator("mjx-container").first().waitFor({timeout:20000});
    for(const img of await card.locator("img").all()){await img.scrollIntoViewIfNeeded();await img.evaluate(n=>n.decode());}
    if(id==="A25-009"){
+    // Independent expected stem from the canonical, untypeset A25-009 source.
+    const expected=await p.evaluate(async href=>{
+     const doc=new DOMParser().parseFromString(await (await fetch(href)).text(),"text/html"),head=doc.getElementById("e-goc"),nodes=[head];
+     for(let n=head.nextElementSibling;n&&!n.matches("h2");n=n.nextElementSibling)nodes.push(n);
+     return nodes.map(n=>n.textContent.trim()).join(" ").replace(/\s+/g," ").trim();
+    },href);
+    assert(expected.includes("Trong tam giác nhọn")&&expected.includes("Chứng minh")&&expected.includes("Suy ra"),"Expected actual geometry question");
+    assert.equal(await stem.getAttribute("data-slm-tutor-source-text"),expected,"Original math and exact public stem retained");
+    await p.evaluate(()=>window.getSelection()?.removeAllRanges());
     const ai=modal.locator("[data-floating-ai]");await ai.locator(".floating-ai-launcher").click();
-    assert((await ai.locator(".floating-ai-head small").innerText()).includes((await stem.textContent()).replace(/\s+/g," ").trim().slice(0,180)));
+    assert.equal(await ai.locator(".floating-ai-head small").textContent(),"Đang làm bài · "+expected.slice(0,180).trimEnd(),"Stable actual Tutor label");
+    // Exercise the real context builder, intercept only transport. Never send
+    // the question or learner information to the external provider in QA.
+    await p.evaluate(()=>{
+     const original=window.RoadmapTutor;
+     window.__a25TutorOriginal=original;
+     window.__a25TutorContext=null;
+     window.RoadmapTutor={...original,run:async({context})=>{window.__a25TutorContext=context;return {message:"Kiểm tra ngữ cảnh."};}};
+    });
+    try{
+     await ai.locator(".floating-ai-input").fill("Em nên bắt đầu từ đâu?");
+     await ai.locator(".floating-ai-send").click();
+     await p.waitForFunction(()=>Boolean(window.__a25TutorContext));
+     const task=await p.evaluate(()=>window.__a25TutorContext.current_task);
+     const title=await modal.locator(".thpt-r4-modal-heading h2").textContent();
+     assert.equal(task.question_text,"CÂU HỎI CORE/LUYỆN TẬP CÔNG KHAI ĐANG LÀM\nTrang: "+title.trim()+"\nMục: "+expected.slice(0,180).trimEnd()+"\n\n"+expected.slice(0,1400),"Exact public stem sent, no solution or neighboring model");
+     assert.equal(task.reference_solution,null);assert.equal(task.activity,"learning");
+     await ai.locator(".floating-ai-send").waitFor();await p.waitForFunction(()=>!document.querySelector("dialog[open] .floating-ai-send")?.disabled);
+    }finally{await p.evaluate(()=>{window.RoadmapTutor=window.__a25TutorOriginal;delete window.__a25TutorOriginal;delete window.__a25TutorContext;});}
     await ai.locator(".floating-ai-close").click();
     await modal.locator(".thpt-r4-modal-main").evaluate(n=>n.scrollTop=0);
     for(const theme of ["default","slate"]){await scheme(theme);await fit();await checkFrame(modal,theme);await visualSample("a25-model-modal",modal,theme);}

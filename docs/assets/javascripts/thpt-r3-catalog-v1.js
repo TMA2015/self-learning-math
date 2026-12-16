@@ -352,6 +352,9 @@
   if(stop<=start+1)throw Error("THCS_A25_STEM_EMPTY");
   const stem=el("div","slm-r3-anchor-stem");stem.dataset.slmTutorPublicStem="1";
   children[start].before(stem);for(const node of children.slice(start,stop))stem.append(node);
+  // Canonical public stem only: snapshot before MathJax replaces TeX with
+  // rendered/accessibility nodes. Keep block boundaries and original math.
+  stem.dataset.slmTutorSourceText=[...stem.children].map(n=>n.textContent.trim()).join(" ").replace(/\s+/g," ").trim();
   return card;
  }
  // One Golden dialog for WX, native Written and canonical A25 models.
