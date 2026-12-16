@@ -59,6 +59,15 @@ def practice_option(page):
 
 def readiness_option(page, raw):
     root = page.locator("[data-readiness-check-v1]")
+    # The approved Topic chooser precedes the existing scored assessment.
+    # Exercise the real entry action, without bypassing storage assertions.
+    choice = page.locator("[data-slm-r3-paper-choice]")
+    if choice.count():
+        assert choice.is_visible(), "Assessment chooser missing before start"
+        assert root.locator(".readiness-time").count() == 0, "Timer started before learner choice"
+        assert page.evaluate("(k)=>localStorage.getItem(k)", READINESS) == raw
+        choice.locator("[data-slm-paper-start]").click()
+        assert urlparse(page.url).query == "lam-bai=1", "Wrong assessment entry"
     root.locator(".readiness-card").wait_for(state="visible", timeout=15000)
     assert root.locator(".readiness-result").is_hidden(), "Result leaked before submit"
     assert page.locator("[data-floating-ai]").count() == 0, "Tutor on protected assessment"
