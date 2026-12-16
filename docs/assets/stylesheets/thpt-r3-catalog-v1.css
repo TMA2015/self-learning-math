@@ -328,7 +328,13 @@ body[data-slm-r3-thcs] [data-slm-r3-support] .skill-map-v2-intro{border:0;border
 body[data-slm-r3-thcs] [data-slm-r3-support] .skill-map-v2-intro>strong{display:none}
 body[data-slm-r3-thcs] [data-slm-r3-support] .skill-map-v2-no-evidence{border:0;background:none;padding:0;color:var(--r3-muted)}
 body[data-slm-r3-thcs] [data-slm-r3-support] :is(.skill-map-v2-layer-badge,.skill-map-v2-metric){border-radius:6px;background:var(--r3-active);color:var(--r3-ink)}
-body[data-slm-r3-thcs] [data-slm-r3-support] :is(.skill-map-v2-control select,.mpd-file-label select,.mpd-file-label input[type=file]){min-height:42px;border:1px solid var(--r3-line);border-radius:8px;background:var(--r3-surface);color:var(--r3-ink);max-width:100%}
+/* Constrain intrinsic native select/file sizes before resolving percentage
+   widths. In particular WebKit may use the longest option for an auto grid
+   track; max-width:100% on that child alone does not constrain the track. */
+body[data-slm-r3-thcs] [data-slm-r3-support] :is(.skill-map-v2-control,.mpd-file-label){grid-template-columns:minmax(0,1fr);min-width:0;max-width:100%}
+body[data-slm-r3-thcs] [data-slm-r3-support] :is(.skill-map-v2-control select,.mpd-file-label select,.mpd-file-label input[type=file]){box-sizing:border-box;display:block;width:100%;min-width:0;min-height:42px;border:1px solid var(--r3-line);border-radius:8px;background:var(--r3-surface);color:var(--r3-ink);max-width:100%}
+body[data-slm-r3-thcs] [data-slm-r3-support] :is(.mpd-action,.mpd-stat-link,.skill-map-v2-link){min-width:0;white-space:normal;text-align:center}
+body[data-slm-r3-thcs] [data-slm-r3-support] :is(.mpd-panel,.mpd-stat,.mpd-journey-row,.mpd-status,.mpd-warning,.mpd-restore-preview){overflow-wrap:anywhere}
 body[data-slm-r3-thcs] [data-slm-r3-support] .mpd-journey-row{padding:10px 0;border-color:var(--r3-line)}
 body[data-slm-r3-thcs] [data-slm-r3-support] .mpd-action:disabled{opacity:.45;cursor:not-allowed}
 body[data-slm-r3-thcs] [data-slm-r3-support] .slm-r3-support-help{margin:12px 0}

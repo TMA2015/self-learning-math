@@ -364,7 +364,35 @@ async function submit(page,card,item){
    }else{
     assert.equal(await support.locator("[data-skill-map-v2-controlled] select").count(),2);
    }
-   for(const theme of ["default","slate"]){await scheme(theme);await fit();const card=support.locator(".mpd-journey-columns").first();await visualSample("lower-support-"+kind,card,theme);}
+   // Native file and select controls must fit their own containing boxes,
+   // including the longest restore mode, not merely the outer viewport.
+   // Preserve the full page overflow assertion and log actual offending
+   // elements on failure, rather than masking horizontal overflow.
+   const checkSupportFit=async()=>{
+    const layout=await support.evaluate(root=>{
+     const visible=n=>n.getClientRects().length&&getComputedStyle(n).visibility!=="hidden";
+     const fields=[...root.querySelectorAll(".mpd-file-label select,.mpd-file-label input[type=file],.skill-map-v2-control select")].filter(visible).map(n=>{
+      const rect=n.getBoundingClientRect(),parent=n.parentElement.getBoundingClientRect();
+      return {tag:n.tagName,type:n.type,width:rect.width,parentWidth:parent.width,inside:rect.left>=parent.left-1&&rect.right<=parent.right+1};
+     });
+     const overflow=[...root.querySelectorAll("*")].filter(visible).map(n=>{
+      const r=n.getBoundingClientRect();return {tag:n.tagName,cls:typeof n.className==="string"?n.className:"",left:Math.round(r.left),right:Math.round(r.right),width:n.clientWidth,scroll:n.scrollWidth};
+     }).filter(x=>x.right>innerWidth+2||x.left< -2||x.scroll>x.width+2&&x.width>0).slice(0,30);
+     return {viewport:innerWidth,documentWidth:document.documentElement.scrollWidth,fields,overflow};
+    });
+    assert(layout.fields.length>=2&&layout.fields.every(x=>x.inside),"Support native fields "+kind+" "+JSON.stringify(layout));
+    assert(layout.documentWidth<=layout.viewport+2,"Support overflow "+kind+" "+JSON.stringify(layout));
+    await fit();
+   };
+   for(const theme of ["default","slate"]){
+    await scheme(theme);await checkSupportFit();
+    if(kind==="progress"){
+     const mode=support.locator("[data-math-progress-backup] select");
+     await mode.selectOption("replace");await checkSupportFit();
+     await mode.selectOption("missing");await checkSupportFit();
+    }
+    const card=support.locator(".mpd-journey-columns").first();await visualSample("lower-support-"+kind,card,theme);
+   }
    await scheme("default");
   }
   for(const theme of ["default","slate"]){
