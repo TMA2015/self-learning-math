@@ -307,6 +307,12 @@ async function submit(page,card,item){
     const history=()=>m.evaluate(k=>JSON.parse(localStorage.getItem(k)||'{"attempts":[]}').attempts,key);
     const evidence=()=>m.evaluate(()=>localStorage.getItem("toan-thcs-practice-v1"));
     const settle=()=>m.evaluate(async()=>{if(window.RoadmapTaxonomyV2Observer)await window.RoadmapTaxonomyV2Observer.ready;});
+    const settleReviewDestination=async()=>{
+     await m.waitForFunction(()=>Boolean(window.RoadmapTaxonomyV2Observer));
+     await settle();
+     const {policy_ready,policy_error,ct09_p1c2_extension_error}=await m.evaluate(()=>window.RoadmapTaxonomyV2Observer.debugSnapshot());
+     assert(policy_ready&&!policy_error&&!ct09_p1c2_extension_error,"Taxonomy on "+m.url()+": "+[policy_error,ct09_p1c2_extension_error].filter(Boolean).join("; "));
+    };
     const open=async()=>{await settle();assert((await m.goto(base+"hoc-theo-lop/on-tap-tong-hop-lop-6/",{waitUntil:"domcontentloaded"}))?.ok());await m.locator(".cmg6-choice input").first().waitFor();await settle();};
     const fitReview=async()=>assert(await m.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),"Mixed review overflow");
     await open();
@@ -387,6 +393,52 @@ async function submit(page,card,item){
     await settle();
     assert.deepEqual(mixedErrors,[]);
     console.log("PASS actual Grade 6 mixed review selection, submit, isolated history and no Practice write",engine,width);
+    const storage=()=>m.evaluate(()=>Object.fromEntries(Object.entries(localStorage).sort(([a],[b])=>a.localeCompare(b))));
+    for(const grade of [7,8,9]){
+     assert((await m.goto(base+"hoc-theo-lop/",{waitUntil:"domcontentloaded"}))?.ok());
+     await settleReviewDestination();
+     const tab=m.getByRole("button",{name:"Lớp "+grade,exact:true});await tab.click();
+     await m.getByRole("link",{name:"Ôn tập tổng hợp lớp "+grade,exact:true}).click();
+     await m.waitForURL(base+"hoc-theo-lop/on-tap-tong-hop-lop-"+grade+"/");
+     const choices=m.locator(".cmg6-choice input"),button=m.getByRole("button",{name:"Bắt đầu ôn tập",exact:true});
+     await choices.first().waitFor();
+     await settle();
+     const stored=await storage(),data=JSON.parse(await m.locator("#slm-class-review-data").textContent());
+     assert.equal(data.grade,grade);assert.equal(await choices.count(),10);
+     for(let n=0;n<10;n++)await choices.nth(n).check();
+     assert(await button.isDisabled());assert.match(await m.locator(".cmg6-status").innerText(),/tối đa 10 câu/);
+     for(let n=2;n<10;n++)await choices.nth(n).uncheck();
+     const selected=data.selection_groups.slice(0,2).flatMap(g=>g.ids.map(id=>data.items[id]));
+     await button.click();
+     const final=m.getByRole("button",{name:"Nộp bài",exact:true});
+     await final.click();
+     assert.match(await m.locator(".cmg6-status").innerText(),/chưa chọn/);
+     assert.equal(await m.locator(".cmg6-review").count(),0);
+     assert.deepEqual(await storage(),stored);
+     const pager=m.locator(".cmg6-jump button");
+     assert.equal(await pager.count(),selected.length);
+     for(let n=0;n<selected.length;n++){
+      await pager.nth(n).press("Enter");
+      assert(await pager.nth(n).evaluate(b=>document.activeElement===b));
+      const q=selected[n];
+      await m.locator(".cmg6-options label").nth((q.answer+(n===0?1:0))%4).click();
+      await fitReview();
+     }
+     await final.click();
+     await m.getByRole("heading",{name:"Kết quả ôn tập: "+(selected.length-1)+"/"+selected.length,exact:true}).waitFor();
+     assert.deepEqual(await storage(),stored,"New class review must not write learner or G6 history");
+     await m.locator(".cmg6-review summary").first().click();
+     const link=m.getByRole("link",{name:"Ôn bài SGK liên quan",exact:true}).first();
+     assert.equal(await link.getAttribute("href"),selected[0].review_url);
+     const dest=new URL(selected[0].review_url,m.url()).toString();
+     await link.click();await m.waitForURL(dest);
+     // Finish the real lesson’s async initialization before leaving it or closing WebKit.
+     await settleReviewDestination();
+     assert(await m.locator("article h1").first().isVisible(),"Visible SGK lesson at "+dest);
+     console.log("PASS current mixed review",grade,engine,width);
+    }
+    assert.deepEqual(mixedErrors,[]);
+
    }finally{await mixedCtx.close();}
   }
   // Compare the actual public learning dialog across adapters and programs.

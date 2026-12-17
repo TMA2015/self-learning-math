@@ -55,9 +55,23 @@ function topicInput(status,p){
  return status==="M"&&/^docs\/assets\/(?:(?:geometry|infographics|modeling|probability|review|statistics)\/(?:0[1-9]|1[0-9]|2[0-5])\/[a-z0-9-]+|diagrams\/practice\/(?:0[1-9]|1[0-9]|2[0-5])\/[A-Za-z0-9_-]+)\.svg$/.test(p);
 }
 const retiredWorkflow=p=>/^\.github\/workflows\/[^/]+\.ya?ml$/.test(p)&&!ACTIVE.has(p);
+// A formative projection is a content feature, not shared UI. Accept only
+// this exact footprint, with the existing full source/build/data gates plus
+// the reviewed-selection lock and actual class-review browser assertions.
+const CLASS_REVIEW_ADD=new Set(["scripts/build-thcs-class-review.py","prototypes/thcs/review-1227/selection.json"]);
+const CLASS_REVIEW_MOD=new Set(["hooks/topic_markdown_fixes.py","docs/hoc-theo-lop/index.md",
+ "docs/assets/javascripts/class-mixed-g6-pilot-v1.js","scripts/qa-current-product.cjs","scripts/test-sgk-ui-components.cjs"]);
 function classify(rows){
  const seen=new Set();let ui=false,controls=false,topic=false;
  if(!rows.length)return {scope:"METADATA",deploy:false};
+ if(rows.some(([,f])=>CLASS_REVIEW_ADD.has(f))){
+  const tags=new Set(rows.map(([,f])=>f));
+  const allNew=[...CLASS_REVIEW_ADD].every(f=>tags.has(f));
+  const product=["hooks/topic_markdown_fixes.py","docs/hoc-theo-lop/index.md","docs/assets/javascripts/class-mixed-g6-pilot-v1.js","scripts/test-sgk-ui-components.cjs"];
+  if(allNew&&product.every(f=>tags.has(f))&&tags.size===rows.length&&rows.every(([status,f])=>
+    CLASS_REVIEW_ADD.has(f)?(status==="A"||status==="M"):CLASS_REVIEW_MOD.has(f)&&status==="M"))return {scope:"CLASS_REVIEW",deploy:true};
+  return {scope:"HOLD_SOURCE",deploy:false,reason:"class review footprint"};
+ }
  if(rows.some(([,p])=>progressReader.has(p))){
   for(const [status,p] of rows){
    if(status!=="M"||!progressPath(p)||seen.has(p))return {scope:"HOLD",deploy:false,reason:p||"invalid progress diff"};
@@ -114,6 +128,11 @@ function selfTest(){
  assert.deepEqual(classify(sgkCatalog),{scope:"SHARED_UI",deploy:true});
  assert.deepEqual(classify([...sgkCatalog,["M","scripts/qa-current-product.cjs"]]),{scope:"SHARED_UI",deploy:true});
  for(const status of ["A","D"])assert.equal(classify([[status,sgkCatalog[0][1]]]).scope,"HOLD_SOURCE");
+ const classReview=[...[...CLASS_REVIEW_ADD].map(f=>["A",f]),...[...CLASS_REVIEW_MOD].map(f=>["M",f])];
+ assert.deepEqual(classify(classReview),{scope:"CLASS_REVIEW",deploy:true});
+ for(const f of ["docs/assets/data/assessment/private.json","docs/assets/data/class-mixed/g6-pilot-v1.json","docs/assets/javascripts/learner-evidence-v1.js"])
+  assert.equal(classify([...classReview,["M",f]]).scope,"HOLD_SOURCE");
+ assert.equal(classify(classReview.filter(([,f])=>f!=="scripts/test-sgk-ui-components.cjs")).scope,"HOLD_SOURCE");
  const mixedReview=["docs/hoc-theo-lop/on-tap-tong-hop-lop-6.md","docs/assets/javascripts/class-mixed-g6-pilot-v1.js"];
  for(const f of mixedReview){assert.deepEqual(classify([["M",f]]),{scope:"SHARED_UI",deploy:true});for(const status of ["A","D"])assert(classify([[status,f]]).scope.startsWith("HOLD"));}
  const mixedRows=[...sgkCatalog,...mixedReview.map(f=>["M",f]),["M","scripts/test-sgk-ui-components.cjs"],["M","scripts/qa-current-product.cjs"]];
@@ -259,6 +278,7 @@ function source(base,head){
  // of reviewed presentation pages. This is custody, not academic review.
  run("node",["scripts/test-thpt-q18-release-test-router.cjs","--self-test-published-source"]);
  run("node",["scripts/test-thpt-q18-release-test-router.cjs","--published-source"]);
+ if(p.scope==="CLASS_REVIEW")run("python3",["scripts/build-thcs-class-review.py"]);
  if(p.scope==="LEARNER_PROGRESS")run("node",["scripts/test-math-progress-backup-v1.js"]);
  if(p.scope==="THCS_TOPIC")topicSource(base,p.rows);
  console.log("PASS source custody, current READY manifests and V2 handoffs");
@@ -338,6 +358,7 @@ function build(base,head,dir){
  run("node",["scripts/qa-thpt-exercise-release.cjs","build",dir]);
  run("node",["scripts/test-thpt-g11-chi-public-private-boundary.cjs","--canonical-current"]);
  run("node",["scripts/guard-w9-candidate-publication-r1.js","--release-check"]);
+ if(p.scope==="CLASS_REVIEW")run("python3",["scripts/build-thcs-class-review.py","--site"]);
  for(const f of ["thpt-protected-readiness-v1.js","thpt-formative-exposure-v1.js"])assert(!fs.existsSync(path.join(root,"site/assets/javascripts",f)),"Private JS in artifact "+f);
  run("python3",["-c",artifactCheck],{...process.env,SLM_REQUIRE_PROGRESS_DETAILS:p.scope==="LEARNER_PROGRESS"?"1":"0"});
  topicArtifact();
