@@ -8,8 +8,13 @@ const root=path.resolve(__dirname,"..");
 const THCS_GUIDES=new Set(["docs/roadmap/index.md","docs/ai/index.md",
  "docs/huong-dan/lo-trinh-tu-hoc.md","docs/huong-dan/phuong-phap-tu-hoc-va-danh-gia.md",
  "docs/huong-dan/nguyen-tac-hoc-moi-chuyen-de.md","docs/huong-dan/quy-tac-chuyen-chuyen-de.md"]);
+// Exact learner-facing entry pages. Content, protected assessment and storage paths remain closed.
+const ENTRY_COPY=new Set(["docs/thpt-preview/huong-dan.md","docs/thpt-preview/home.md",
+ "docs/thcs/index.md","docs/luyen-tap/index.md","docs/thpt-preview/thu-vien/index.md",
+ "docs/thpt-preview/sgk/lop-11/bo-sung/index.md","docs/thpt-preview/sgk/lop-12/index.md",
+ "docs/thpt-preview/sgk/lop-12/bo-sung/index.md"]);
 const UI=new Set([
- ...THCS_GUIDES,
+ ...THCS_GUIDES,...ENTRY_COPY,
  "docs/kien-thuc/index.md","docs/hoc-theo-lop/index.md",
  "docs/hoc-theo-lop/on-tap-tong-hop-lop-6.md","docs/assets/javascripts/class-mixed-g6-pilot-v1.js",
  "docs/assets/javascripts/class-learning-v1.js","docs/assets/javascripts/route-module-loader-v2.js",

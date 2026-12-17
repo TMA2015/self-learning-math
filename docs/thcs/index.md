@@ -69,7 +69,7 @@ hide:
   <a class="home-quick-path" href="../hoc-theo-lop/"><span aria-hidden="true">▣</span><span><strong>Học theo SGK</strong></span><i aria-hidden="true">→</i></a>
   <a class="home-quick-path" href="../kien-thuc/"><span aria-hidden="true">x²</span><span><strong>Học theo Chuyên đề</strong></span><i aria-hidden="true">→</i></a>
   <a class="home-quick-path" href="../luyen-tap/"><span aria-hidden="true">✎</span><span><strong>Thư viện bài tập</strong></span><i aria-hidden="true">→</i></a>
-  <a class="home-quick-path" href="../thpt-preview/math-lab/"><span aria-hidden="true">⚛</span><span><strong>Math Lab</strong></span><i aria-hidden="true">→</i></a>
+  <a class="home-quick-path" href="../thpt-preview/math-lab/"><span aria-hidden="true">⚛</span><span><strong>Math Lab THPT</strong></span><i aria-hidden="true">→</i></a>
   <a class="home-quick-path" href="../tien-do-hoc-tap/"><span aria-hidden="true">◴</span><span><strong>Tiến độ học tập</strong></span><i aria-hidden="true">→</i></a>
   <a class="home-quick-path" href="../huong-dan/"><span aria-hidden="true">?</span><span><strong>Hướng dẫn</strong></span><i aria-hidden="true">→</i></a>
 </nav>
