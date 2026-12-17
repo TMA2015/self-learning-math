@@ -1038,7 +1038,7 @@
   if(route==="thu-vien/tu-luan")installNativeWrittenRoles();
  }else if(route==="thu-vien"){
   const grid=article.querySelector(".math-library-entry-grid");if(!grid)return;mark();const library=route==="thu-vien";
-  const as=[...grid.querySelectorAll(":scope > a")];as.forEach((a,i)=>tile(a,i?"✦":"≡",library?(i?"Bài mẫu":"Tự luận"):"Bài mẫu",library?(i?"Bài mẫu tiêu biểu":"Bài tập tự luận"):txt(a,"strong"),library?(i?"Bài mỏ neo":"SGK và Chuyên đề"):txt(a,"span"),i||!library?"Xem mẫu":"Làm bài"));
+  const as=[...grid.querySelectorAll(":scope > a")];as.forEach((a,i)=>tile(a,i?"✦":"≡",library?(i?"Bài mẫu":"Tự luận"):"Bài mẫu",library?(i?"Bài mẫu tiêu biểu":"Bài tập tự luận"):txt(a,"strong"),library?(i?"Cách giải từng bước":"SGK và Chuyên đề"):txt(a,"span"),i||!library?"Xem mẫu":"Làm bài"));
   if(library){const a=[...article.querySelectorAll("a")].find(a=>/\/ban-do-ky-nang\/?$/.test(a.pathname));if(a&&!grid.contains(a)){const p=a.closest("p");grid.append(a);tile(a,"▦","Kỹ năng","Bản đồ kỹ năng","Kỹ năng đã luyện","Xem bản đồ");if(p)p.remove()}
    // Hide superseded hard-coded inventory, retaining its original DOM links.
    for(const p of article.querySelectorAll(":scope > p"))if(["Bài tập tự luận:","Toán 11:"].includes(p.querySelector(":scope > strong")?.textContent.trim())){p.dataset.slmLibraryLegacy="1";p.hidden=true;}
