@@ -94,7 +94,7 @@ function formatLowerPaper(html, publicPath, assert) {
  const result=html.replace(match[0],()=>match[1]+replacement+match[3]);
  const old='<p>Tự chấm trên giấy; không ghi điểm tự động.</p><button type="button" class="g10sc-button g10sc-final" data-slm-paper-final-submit>Xác nhận đã làm xong – Đối chiếu</button>';
  assert(result.split(old).length===2,"Paper confirmation boundary "+publicPath);
- return result.replace(old,'<button type="button" class="g10sc-button g10sc-final" data-slm-paper-final-submit>Hoàn thành – Xem đáp án</button>');
+ return result.replace(old,'<button type="button" class="g10sc-button g10sc-final" data-slm-paper-final-submit>Đã làm xong – Đối chiếu</button>');
 }
 function formatLowerPaperEntry(html,publicPath,assert,read){
  if(!/^kien-thuc\/(?:02|03|21|23)-[a-z0-9-]+\/tu-kiem-tra\/index\.html$/.test(publicPath))return html;

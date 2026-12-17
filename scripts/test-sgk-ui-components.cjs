@@ -98,6 +98,12 @@ async function submit(page,card,item){
   await go("hoc-theo-lop/lop-6/chuong-i/tu-kiem-tra-chuong/");
   const refPager=p.locator("[data-slm-r3-end-pager]>button"),refStep=p.locator("[data-slm-r3-end-step]").last(),refSubmit=p.locator("[data-slm-r3-end-actions]>button").filter({hasText:/^Nộp bài$/}),refStem=p.locator("[data-slm-r3-end-question] .g10sc-rich").first(),refAnswer=p.locator("[data-slm-r3-end-question] [data-slm-answer-layout]>label").first();
   await refPager.first().waitFor();
+  await refPager.nth(1).press("Enter");
+  assert.equal(await refPager.nth(1).getAttribute("aria-current"),"true");
+  assert(await refPager.nth(1).evaluate(b=>document.activeElement===b),"SGK pager keeps keyboard focus");
+  assert.match(await p.locator(".g10sc-progress").first().innerText(),/Đã trả lời 0\//u);
+  await refPager.first().press("Enter");
+  assert(await refPager.first().evaluate(b=>document.activeElement===b),"SGK pager focus on return");
   const refSkins={};
   for(const theme of ["default","slate"]){
    await scheme(theme);
@@ -117,7 +123,7 @@ async function submit(page,card,item){
    assert.equal(await p.locator("article.md-typeset > h1").innerText(),paperTitle,"Preserve actual learner paper title "+route);
    const expectedQuestions=/^(01|02|03)-/.test(route)?8:/^25-/.test(route)?5:10;
    assert.equal(await exam.locator(/^25-/.test(route)?":scope > h3":".slm-r3-paper-question").count(),expectedQuestions,"Paper question count "+route);
-   assert.equal(await button.innerText(),"Hoàn thành – Xem đáp án");
+   assert.equal(await button.innerText(),"Đã làm xong – Đối chiếu");
    assert.equal(await p.locator("article.md-typeset .slm-r3-paper-meta").count(),1);
    if(route.endsWith("tu-kiem-tra-tu-luan"))assert.equal(await p.locator('article.md-typeset nav a[href="../tu-kiem-tra/"]').count(),1);
    assert.equal(await p.locator("body[data-slm-r3-shell][data-slm-r3-thcs]").count(),1,"Paper shares R3 shell "+route);
@@ -152,6 +158,7 @@ async function submit(page,card,item){
    assert.equal(await attempt.isVisible(),false);assert.equal(await attempt.locator(".readiness-time").count(),0,"No timer before opening "+route);
    assert.equal(await attempt.locator("[data-readiness-check-v1]").getAttribute("data-readiness-initialized"),null,"No initialization before opening "+route);
    assert.equal(await paperLink.getAttribute("href"),"../tu-kiem-tra-tu-luan/");
+   assert.match(await start.innerText(),/Chọn đáp án trực tiếp trên trang\./u);
    const prior=await paperEvidence();
    for(const theme of ["default","slate"]){
     await scheme(theme);await fit();
@@ -1075,7 +1082,16 @@ async function submit(page,card,item){
      await go("kien-thuc/"+files[0]+"/tu-kiem-tra/");
      const end=p.locator("[data-readiness-check-v1][data-slm-r3-end-surface]");await end.locator("[data-slm-r3-end-question]").waitFor();
      assert.equal(await p.locator("article > h1[data-slm-r3-exercise-title]").evaluate(n=>[...n.childNodes].filter(x=>x.nodeType===3).map(x=>x.textContent).join("").trim()),"Tự kiểm tra · CĐ"+g.number);
-     assert(await end.locator(".readiness-time").isVisible(),"Timer visible without repeated intro");
+     const timer=end.locator(".readiness-time");
+     assert(await timer.isVisible(),"Timer visible without repeated intro");
+     assert.equal(await timer.getAttribute("aria-live"),null,"Timer must not announce every tick");
+     assert.match(await timer.innerText(),/Thời gian tham khảo/u);
+     const pager=end.locator("[data-slm-r3-end-pager]>button");
+     await pager.nth(1).press("Enter");
+     assert.equal(await pager.nth(1).getAttribute("aria-current"),"true");
+     assert(await pager.nth(1).evaluate(b=>document.activeElement===b),"CĐ pager keeps keyboard focus");
+     await pager.first().press("Enter");
+     assert(await pager.first().evaluate(b=>document.activeElement===b),"CĐ pager focus on return");
      assert.equal(await end.locator(".readiness-intro:visible,.readiness-result:visible").count(),0);
      assert.equal(await p.locator("[data-floating-ai],dialog[data-slm-lower-item-modal]").count(),0);
      const endOption=end.locator(".readiness-option").first();await endOption.click();

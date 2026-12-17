@@ -779,7 +779,7 @@
    if(choice){
     const start=choice.querySelector("[data-slm-paper-start]"),paper=choice.querySelector("[data-slm-paper-open]");
     if(!start||!paper||!start.dataset.slmAssessmentMeta)throw Error("THCS_PAPER_CHOICE");
-    tile(start,"01",start.dataset.slmAssessmentMeta,pilotEnd[1].startsWith("02-")?"Tự kiểm tra tương tác · Lớp 6":"Tự kiểm tra tương tác","Làm trực tiếp, nhận kết quả sau khi nộp bài.","Bắt đầu làm bài");
+    tile(start,"01",start.dataset.slmAssessmentMeta,pilotEnd[1].startsWith("02-")?"Tự kiểm tra tương tác · Lớp 6":"Tự kiểm tra tương tác","Chọn đáp án trực tiếp trên trang.","Bắt đầu làm bài");
     tile(paper,"02","","Đề ôn tập tổng hợp","Làm trên giấy và đối chiếu lời giải, thang điểm.","Mở đề");
    }
    const label="Tự kiểm tra · CĐ"+pilotEnd[1].slice(0,2);
