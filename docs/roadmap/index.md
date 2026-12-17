@@ -1,27 +1,20 @@
 # Bản đồ học tập Toán THCS
 
+Em có thể theo bài trên lớp hoặc ôn một mảng kiến thức mình còn vướng.
+
 ## Chọn cách học
 
-Học theo SGK KNTT để theo đúng bài đang học trên lớp, hoặc học theo Chuyên đề để củng cố và kết nối kiến thức qua nhiều lớp. Hai hành trình học độc lập; chọn phần phù hợp với kiến thức em đã học.
-
 <div class="math-library-entry-grid">
-  <a class="math-library-entry" href="../hoc-theo-lop/"><strong>📘 Học theo SGK</strong><span>Lớp → Chương → Bài · Học</span></a>
-  <a class="math-library-entry" href="../kien-thuc/"><strong>🧭 Học theo Chuyên đề</strong><span>25 chuyên đề · Học</span></a>
+  <a class="math-library-entry" href="../hoc-theo-lop/"><strong>Học theo SGK KNTT</strong><span>Tìm bài đang học theo lớp, chương và bài.</span></a>
+  <a class="math-library-entry" href="../kien-thuc/"><strong>Học theo Chuyên đề</strong><span>Ôn một mảng, chẳng hạn Tam giác hoặc Xác suất.</span></a>
 </div>
 
 ## Luyện tập và tự kiểm tra
 
-| Hoạt động | Cách học |
-|---|---|
-| Kiến thức SGK | Khám phá, kiến thức SGK, ví dụ và lỗi thường gặp |
-| Vận dụng / Core / Luyện tập | Trả lời, nhận phản hồi sau lượt làm; Core thuộc nhánh SGK |
-| Tự kiểm tra | Tự làm, xem kết quả sau khi nộp toàn lượt |
-| Tự luận | Tự giải trên giấy rồi đối chiếu lời giải và rubric |
-
-Mở lời giải không tự tạo điểm. Lượt trả lời được chấm là bằng chứng học tập, không phải kết luận đã thành thạo.
+- **Theo SGK:** bắt đầu ở bài học. Dùng Khám phá kiến thức, Kiến thức SGK, Ví dụ và Lỗi thường gặp theo điều em cần. Làm câu Core để nắm phần cơ bản và dùng Luyện tập của chương để luyện thêm.
+- **Theo Chuyên đề:** đọc **Kiến thức** của chuyên đề, rồi vào **Luyện tập**; bắt đầu bằng mức cơ bản nếu chưa chắc. Mở **Tự luận** của chuyên đề để tự trình bày lời giải.
+- **Ở cả hai nhánh:** làm **Tự kiểm tra** sau khi học. Bài tương tác hiện kết quả sau khi nộp toàn bài. Với đề làm trên giấy, hãy tự giải rồi mở lời giải để đối chiếu. Bài tự luận theo SGK nằm ở trang **Tự luận** của chương.
 
 ## Xem tiến độ và nhờ trợ giúp
 
-- [Thư viện bài tập](../luyen-tap/): tự luận, bài mẫu và bản đồ kỹ năng.
-- [Tiến độ học tập](../tien-do-hoc-tap/): xem hoạt động trên thiết bị, sao lưu và khôi phục khi cần.
-- [AI Tutor](../ai/): hỏi thêm khi chưa hiểu. Em vẫn có thể học và làm bài mà không cần AI.
+[Xem Tiến độ học tập](../tien-do-hoc-tap/index.md) để biết mình đã luyện gì trên thiết bị này. Nếu cần xem cách chọn phương pháp giải, mở [Bài mẫu tiêu biểu](../luyen-tap/bai-mau-tieu-bieu.md) trong Thư viện. Nếu vẫn chưa hiểu một bước, em có thể dùng [AI Tutor](../ai/index.md) ở phần học hoặc luyện có hỗ trợ.

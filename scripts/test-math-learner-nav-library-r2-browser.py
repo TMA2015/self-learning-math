@@ -10,6 +10,79 @@ BASE="http://127.0.0.1:8765/"
 # The default suite below remains unchanged for broader navigation changes.
 import sys
 
+if "--thcs-guides" in sys.argv:
+    from urllib.parse import urljoin
+    guides = {
+        "roadmap/": "ban-o-hoc-tap-toan-thcs chon-cach-hoc luyen-tap-va-tu-kiem-tra xem-tien-o-va-nho-tro-giup",
+        "huong-dan/lo-trinh-tu-hoc/": "lo-trinh-tu-hoc-toan-thcs muc-tieu nguyen-tac-hoc-moi-chuyen-e quy-tac-chuyen-sang-chuyen-e-moi",
+        "huong-dan/phuong-phap-tu-hoc-va-danh-gia/": "hoc-toan-hieu-ban-chat-luyen-tung-buoc-va-van-dung hai-loai-hinh-minh-hoa nam-buoc-i-tu-bai-ngan-en-bai-tong-hop bai-mo-neo-va-ai-tutor lam-e-tu-luan",
+        "ai/": "ai-tutor tren-trang-kien-thuc khi-luyen-tap khi-tu-kiem-tra cach-hoi-hieu-qua",
+        "huong-dan/nguyen-tac-hoc-moi-chuyen-de/": "nguyen-tac-hoc-moi-chuyen-e 1-nhin-tong-quan-truoc-khi-hoc 2-nam-kien-thuc-cot-loi 3-hoc-qua-vi-du-mau 4-luyen-bai-tu-co-ban-en-van-dung 5-ghi-lai-loi-sai 6-tu-giai-thich-lai-bang-loi-cua-minh 7-ket-noi-voi-roadmap checklist-truoc-khi-coi-la-a-hoc-xong",
+        "huong-dan/quy-tac-chuyen-chuyen-de/": "quy-tac-chuyen-sang-chuyen-e-moi khi-nao-co-the-chuyen-sang-chuyen-e-moi quy-tac-80 khi-nao-chua-nen-chuyen-tiep neu-chua-at-thi-lam-gi hoc-tiep-nhung-van-phai-on-lai checklist-truoc-khi-chuyen-tiep",
+    }
+    with sync_playwright() as pw:
+        browser=pw.chromium.launch(executable_path=CHROME,headless=True,args=["--no-sandbox","--disable-dev-shm-usage"])
+        for width in (390,820,1440):
+            ctx=browser.new_context(viewport={"width":width,"height":900},service_workers="block")
+            ctx.route("**/*",lambda r:r.continue_() if r.request.url.startswith(BASE) else r.abort())
+            page=ctx.new_page()
+            errors=[]
+            page.on("pageerror",lambda e:errors.append(str(e)))
+            checked=set()
+            for route,fragments in guides.items():
+                result=page.goto(BASE+route,wait_until="domcontentloaded")
+                assert result and result.ok, route
+                article=page.locator('article[data-slm-r3-support="guide"]')
+                assert article.count()==1 and article.locator("h1").count()==1, route
+                for anchor in fragments.split():
+                    assert article.locator(f'[id="{anchor}"]').count()==1,(route,anchor)
+                for scheme in ("default","slate"):
+                    page.evaluate("(scheme)=>document.body.dataset.mdColorScheme=scheme",scheme)
+                    assert article.locator("h1").evaluate("el=>getComputedStyle(el).fontSize")==("24px" if width<=760 else "27px"),route
+                    assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+2"),(route,width,scheme)
+                    if route=="roadmap/":
+                        cards=article.locator(".math-library-entry-grid a")
+                        assert cards.count()==2
+                        box=[c.bounding_box() for c in cards.all()]
+                        assert all(box) and all(b["height"]>=44 for b in box)
+                        assert (box[1]["y"]>box[0]["y"]) if width<=760 else (abs(box[1]["y"]-box[0]["y"])<=2 and box[1]["x"]>box[0]["x"])
+                copy=article.inner_text()
+                assert "Quy tắc 80%" not in copy and "Hè lớp 8:" not in copy
+                assert article.locator("details>summary").count()==0, "No unnecessary disclosure or icon"
+                for href in article.locator("a[href]").evaluate_all("nodes=>nodes.map(n=>n.getAttribute('href'))"):
+                    if href.startswith("#"):continue
+                    target=urljoin(result.url,href)
+                    assert target.startswith(BASE),(route,target)
+                    if target not in checked:
+                        reply=ctx.request.get(target)
+                        assert reply.ok,(route,target,reply.status)
+                        checked.add(target)
+            page.goto(BASE+"roadmap/",wait_until="domcontentloaded")
+            article=page.locator('article[data-slm-r3-support="guide"]')
+            sgk=article.get_by_role("link",name="Học theo SGK KNTT",exact=False)
+            sgk.focus()
+            assert sgk.evaluate("el=>el.matches(':focus-visible')")
+            sgk.press("Enter")
+            page.wait_for_url(BASE+"hoc-theo-lop/")
+            page.go_back(wait_until="domcontentloaded")
+            article.get_by_role("link",name="Học theo Chuyên đề",exact=False).click()
+            page.wait_for_url(BASE+"kien-thuc/")
+            page.goto(BASE+"huong-dan/lo-trinh-tu-hoc/",wait_until="domcontentloaded")
+            article.get_by_role("link",name="Xem cách tự học một chuyên đề",exact=True).click()
+            page.wait_for_url(BASE+"huong-dan/nguyen-tac-hoc-moi-chuyen-de/")
+            article.get_by_role("link",name="Quay lại Lộ trình tự học",exact=True).click()
+            page.wait_for_url(BASE+"huong-dan/lo-trinh-tu-hoc/")
+            article.get_by_role("link",name="Xem cách tự quyết định học tiếp hay ôn lại",exact=True).click()
+            page.wait_for_url(BASE+"huong-dan/quy-tac-chuyen-chuyen-de/")
+            page.goto(BASE+"tien-do-hoc-tap/",wait_until="domcontentloaded")
+            assert page.locator('article[data-slm-r3-support="progress"]').count()==1
+            assert page.locator('article[data-slm-r3-support="guide"]').count()==0
+            assert not errors,(width,errors)
+            print("PASS six THCS guides, all historical fragments and internal destinations, keyboard entry and no overflow",width,flush=True)
+            ctx.close()
+        browser.close()
+    sys.exit(0)
+
 if "--thcs-journey" in sys.argv:
     import json
     with sync_playwright() as pw:

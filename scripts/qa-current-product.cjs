@@ -4,7 +4,12 @@
 // An unimplemented or protected scope is HOLD, not a successful skipped test.
 const assert=require("node:assert/strict"),fs=require("node:fs"),cp=require("node:child_process"),path=require("node:path");
 const root=path.resolve(__dirname,"..");
+// Existing learner guide URLs are presentation, not authoring or learner data.
+const THCS_GUIDES=new Set(["docs/roadmap/index.md","docs/ai/index.md",
+ "docs/huong-dan/lo-trinh-tu-hoc.md","docs/huong-dan/phuong-phap-tu-hoc-va-danh-gia.md",
+ "docs/huong-dan/nguyen-tac-hoc-moi-chuyen-de.md","docs/huong-dan/quy-tac-chuyen-chuyen-de.md"]);
 const UI=new Set([
+ ...THCS_GUIDES,
  "docs/kien-thuc/index.md","docs/hoc-theo-lop/index.md",
  "docs/hoc-theo-lop/on-tap-tong-hop-lop-6.md","docs/assets/javascripts/class-mixed-g6-pilot-v1.js",
  "docs/assets/javascripts/class-learning-v1.js","docs/assets/javascripts/route-module-loader-v2.js",
@@ -141,6 +146,11 @@ function selfTest(){
    ["M","docs/assets/javascripts/assessment-engine-v1.js"],["M","docs/ban-do-ky-nang/index.md"],["M","mkdocs.yml"],
    ["M",".github/workflows/deploy.yml"],["M","unknown"],topic[0],owned[0]])
   assert.equal(classify([...progress,row]).scope,"HOLD","Protected progress must fail closed: "+row.join(" "));
+ const guides=[...THCS_GUIDES].map(f=>["M",f]);
+ assert.deepEqual(classify(guides),{scope:"SHARED_UI",deploy:true});
+ for(const f of THCS_GUIDES)for(const status of ["A","D"])assert.equal(classify([[status,f]]).scope,"HOLD");
+ for(const extra of ["docs/huong-dan/unknown.md","docs/huong-dan/index.md","docs/assets/javascripts/learner-evidence-v1.js","docs/assets/data/assessment/private.json"])
+  assert.equal(classify([...guides,["M",extra]]).scope,"HOLD");
  console.log("PASS QA plan metadata, shared UI, THCS topic, control and fail-closed source/protected/unknown/delete/duplicate");
 }
 // Validate the actual current bank contract and preserve historical source
@@ -389,6 +399,7 @@ async function browser(base,head,dir){
  run("node",["scripts/test-math-progress-backup-v1.js"]);
  run("python3",["scripts/test-b1-save-failure-r2-browser.py"]);
  run("python3",["scripts/test-math-progress-backup-v1-browser.py"]);
+ if(p.rows.some(([,f])=>THCS_GUIDES.has(f)))run("python3",["scripts/test-math-learner-nav-library-r2-browser.py","--thcs-guides"]);
  if(p.scope==="THCS_TOPIC")run("python3",["scripts/test-math-knowledge-entrance10-r20-browser.py"]);
  if(p.scope==="LEARNER_PROGRESS")run("python3",["scripts/test-math-learner-nav-library-r2-browser.py","--thcs-journey"]);
  if(p.scope==="LEARNER_PROGRESS"||p.rows.some(([,f])=>uiComponents.has(f)))for(const engine of ["chromium","webkit"])run("node",["scripts/test-sgk-ui-components.cjs",engine]);
