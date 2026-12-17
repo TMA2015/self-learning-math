@@ -48,10 +48,11 @@
     const modeLabel=el("label","mpd-file-label","Cách khôi phục");
     const mode=el("select");
     for(const [v,t] of [
-      ["missing","Chỉ thêm dữ liệu chưa có (an toàn nhất)"],
-      ["replace","Thay thế dữ liệu trùng (cần sao lưu dữ liệu hiện tại)"]
+      ["missing","Chỉ thêm dữ liệu chưa có"],
+      ["replace","Thay thế dữ liệu trùng"]
     ]){const o=el("option","",t);o.value=v;mode.append(o);}
     modeLabel.append(mode);
+    const modeHelp=el("p","mpd-hint","Chỉ thêm là cách an toàn nhất: không ghi đè dữ liệu đang có. Nếu chọn Thay thế, em phải tải bản dự phòng dữ liệu hiện tại và xác nhận.");
     const preview=el("div","mpd-restore-preview");
     const beforeButton=el("button","mpd-action","1. Tải bản dự phòng dữ liệu hiện tại");
     beforeButton.type="button";beforeButton.hidden=true;beforeButton.disabled=true;
@@ -142,7 +143,7 @@
         verified=null;file.value="";preBackupRequested=false;preBackupSignature=null;consent.checked=false;refresh();
       }catch(err){status.textContent="Không thể khôi phục: "+err.message;}
     });
-    restoreSection.append(fileLabel,modeLabel,status,preview,beforeButton,confirmLabel,restoreButton);
+    restoreSection.append(fileLabel,modeLabel,modeHelp,status,preview,beforeButton,confirmLabel,restoreButton);
     const caution=el("p","mpd-warning","Tệp sao lưu có thể chứa lịch sử học tập. Giữ tệp riêng tư. Khôi phục không gộp hay chấm lại điểm; mỗi vùng dữ liệu được giữ nguyên. Trình duyệt khác hoặc thiết bị khác không tự đồng bộ.");
     restoreSection.append(caution);
     root.append(exportSection,restoreSection);
