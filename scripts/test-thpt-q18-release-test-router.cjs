@@ -45,6 +45,16 @@ function selfTest(){
 // source, bank, receipt or asset requires the appropriate new source approval;
 // this proof never authorizes a runtime change or replaces product/browser QA.
 const PUBLISHED_SOURCE="b331317064c84c405c5de8d0a6da9d41e43cc7eb";
+// Approved presentation-only revision #1236. Compare exact old/new blobs;
+// neither these pages nor any directory are exempt from source custody.
+const PUBLISHED_ENTRY_PRESENTATION_PINS=[
+ ["docs/thpt-preview/home.md","4c00522884fa455df42c2a6941417387c90bb3eb","5c78c67aac2674bb667a45715ebb88249268e1e5"],
+ ["docs/thpt-preview/huong-dan.md","9231f6b66c6fb8e1aaa39d47e4bd422f2db0db63","f13c1446d69e0f8c5c29ddbc6d4095f26563847d"],
+ ["docs/thpt-preview/sgk/lop-11/bo-sung/index.md","1e9facbc305e0fe8ee3daf0d97ba4b64fc04a918","aab14bcec91c0b9b5d02b8b69f64b655924910ec"],
+ ["docs/thpt-preview/sgk/lop-12/bo-sung/index.md","40dcc7dc977900451dda3b2e932bc4aa7d8454bf","f8ce56a72d5c22181bd5141f0960389307369cc1"],
+ ["docs/thpt-preview/sgk/lop-12/index.md","e34e5c8cecc3678daa68e6b9ec15a3fa6b6c63a0","24938b577e6bd7e6f30e06bec52de86da27d6c5a"],
+ ["docs/thpt-preview/thu-vien/index.md","4aa24f4c24c004b04cdddafda155c9719bb7a3ad","9089e197f57e9868d86f66956d80b23d7e0aae8f"]
+];
 function isPublishedInput(p){
  return /^(?:docs\/thpt-preview\/|docs\/assets\/(?:data\/thpt[-/]|images\/thpt\/)|prototypes\/thpt\/(?:content-drafts\/|review-packets\/|shared-items\/|ux795\/))/.test(p) ||
  /^(?:prototypes\/thpt\/release-(?:queue\/ready|handoffs)\/)(?!G[6-9]-SGK-).+/.test(p);
@@ -64,9 +74,13 @@ function protectedTree(rows){
 function provePublishedSource(git,head="HEAD"){
  assert(head==="HEAD"||/^[a-f0-9]{40}$/.test(head),"Invalid candidate ref");
  git("merge-base","--is-ancestor",PUBLISHED_SOURCE,head);
- const prior=protectedTree(git("ls-tree","-r","-z",PUBLISHED_SOURCE));
+ const prior=new Map(protectedTree(git("ls-tree","-r","-z",PUBLISHED_SOURCE)));
+ for(const [file,original,approved] of PUBLISHED_ENTRY_PRESENTATION_PINS){
+  assert.equal(prior.get(file),"100644 blob "+original,"Unexpected original presentation pin: "+file);
+  prior.set(file,"100644 blob "+approved);
+ }
  const now=protectedTree(git("ls-tree","-r","-z",head));
- assert.deepEqual(now,prior,"Published THPT source/asset/receipt/bank changed: route to source approval, do not reuse prior source verdict");
+ assert.deepEqual(now,[...prior],"Published THPT source/asset/receipt/bank changed: route to source approval, do not reuse prior source verdict");
  return {snapshot:PUBLISHED_SOURCE,head:git("rev-parse",head).trim(),inputs:now.length};
 }
 function publishedSourceSelfTest(){
@@ -79,13 +93,20 @@ function publishedSourceSelfTest(){
  assert(!isPublishedInput("prototypes/thpt/release-queue/ready/G6-SGK-CHI-B01-B07.md"));
  assert(!isPublishedInput("docs/assets/javascripts/thpt-golden-runtime-v1.js"),"Runtime still needs separate product QA");
  const hash="a".repeat(40),other="b".repeat(40),row=(p,h=hash)=>"100644 blob "+h+"\t"+p+"\0";
- const source=Array.from({length:1001},(_,i)=>row("docs/thpt-preview/fixture-"+i+".md")).join("");
+ const fixtures=Array.from({length:1001},(_,i)=>row("docs/thpt-preview/fixture-"+i+".md")).join("");
+ const source=fixtures+PUBLISHED_ENTRY_PRESENTATION_PINS.map(([p,old])=>row(p,old)).join("");
+ const approved=fixtures+PUBLISHED_ENTRY_PRESENTATION_PINS.map(([p,,pin])=>row(p,pin)).join("");
  const paths=["docs/thpt-preview/fixture-0.md","docs/assets/data/thpt-new.json","docs/assets/images/thpt/figure.svg","prototypes/thpt/shared-items/exercise-bank/items/a.json","prototypes/thpt/release-queue/ready/G12-SGK-a.md"];
  const adapter=next=>(...a)=>a[0]==="ls-tree"?(a[3]===PUBLISHED_SOURCE?source:next):a[0]==="rev-parse"?hash:"";
- assert.equal(provePublishedSource(adapter(source+row("prototypes/thpt/release-queue/ready/G6-SGK-CHI-B01-B07.md"))).inputs,1001);
- assert.throws(()=>provePublishedSource(adapter(source.replace(row(paths[0]),row(paths[0],other)))),"source byte change");
- assert.throws(()=>provePublishedSource(adapter(source.replace(row(paths[0]),""))),"source deletion");
- for(const p of paths.slice(1))assert.throws(()=>provePublishedSource(adapter(source+row(p))),"new protected input "+p);
+ assert.equal(provePublishedSource(adapter(approved+row("prototypes/thpt/release-queue/ready/G6-SGK-CHI-B01-B07.md"))).inputs,1001+PUBLISHED_ENTRY_PRESENTATION_PINS.length);
+ assert.throws(()=>provePublishedSource(adapter(source)),"unapproved reversion of presentation pins");
+ for(const [p,,pin] of PUBLISHED_ENTRY_PRESENTATION_PINS){
+  assert.throws(()=>provePublishedSource(adapter(approved.replace(row(p,pin),row(p,other)))),"altered presentation pin "+p);
+  assert.throws(()=>provePublishedSource(adapter(approved.replace(row(p,pin),""))),"deleted presentation pin "+p);
+ }
+ assert.throws(()=>provePublishedSource(adapter(approved.replace(row(paths[0]),row(paths[0],other)))),"source byte change");
+ assert.throws(()=>provePublishedSource(adapter(approved.replace(row(paths[0]),""))),"source deletion");
+ for(const p of paths.slice(1))assert.throws(()=>provePublishedSource(adapter(approved+row(p))),"new protected input "+p);
  assert.throws(()=>provePublishedSource(()=>{throw Error("git ancestry unavailable")}),"missing baseline must fail closed");
  console.log("PASS current published content custody: altered/deleted/new source, bank, asset, receipt, unavailable baseline rejected; THCS additions separate");
 }

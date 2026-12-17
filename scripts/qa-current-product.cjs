@@ -8,8 +8,13 @@ const root=path.resolve(__dirname,"..");
 const THCS_GUIDES=new Set(["docs/roadmap/index.md","docs/ai/index.md",
  "docs/huong-dan/lo-trinh-tu-hoc.md","docs/huong-dan/phuong-phap-tu-hoc-va-danh-gia.md",
  "docs/huong-dan/nguyen-tac-hoc-moi-chuyen-de.md","docs/huong-dan/quy-tac-chuyen-chuyen-de.md"]);
+// Exact learner-facing entry pages. Content, protected assessment and storage paths remain closed.
+const ENTRY_COPY=new Set(["docs/thpt-preview/huong-dan.md","docs/thpt-preview/home.md",
+ "docs/thcs/index.md","docs/luyen-tap/index.md","docs/thpt-preview/thu-vien/index.md",
+ "docs/thpt-preview/sgk/lop-11/bo-sung/index.md","docs/thpt-preview/sgk/lop-12/index.md",
+ "docs/thpt-preview/sgk/lop-12/bo-sung/index.md"]);
 const UI=new Set([
- ...THCS_GUIDES,
+ ...THCS_GUIDES,...ENTRY_COPY,
  "docs/kien-thuc/index.md","docs/hoc-theo-lop/index.md",
  "docs/hoc-theo-lop/on-tap-tong-hop-lop-6.md","docs/assets/javascripts/class-mixed-g6-pilot-v1.js",
  "docs/assets/javascripts/class-learning-v1.js","docs/assets/javascripts/route-module-loader-v2.js",
@@ -24,7 +29,7 @@ const UI=new Set([
 ]);
 const META=new Set(["AGENTS.md","governance/SLM_TECHNICAL_STANDARD.md","governance/SLM_TRANSITION.md","governance/SLM_PROJECT_INSTRUCTIONS.md","governance/SLM_CONTENT_STANDARD.md","governance/TOAN_THCS_MASTER_PLAN.md"]);
 const ACTIVE=new Set([".github/workflows/qa-pr.yml",".github/workflows/thpt-scoped-release-qa.yml",".github/workflows/deploy.yml"]);
-const QA=new Set(["scripts/qa-current-product.cjs","scripts/test-math-actions-isolation-r1.js","scripts/test-math-learner-nav-library-r2-browser.py","scripts/test-thpt-r4-preview-browser.js","scripts/test-sgk-ui-components.cjs","scripts/test-floating-ai-tutor-v1.js","scripts/test-b1-save-failure-r2-browser.py",...ACTIVE]);
+const QA=new Set(["scripts/qa-current-product.cjs","scripts/test-thpt-q18-release-test-router.cjs","scripts/test-math-actions-isolation-r1.js","scripts/test-math-learner-nav-library-r2-browser.py","scripts/test-thpt-r4-preview-browser.js","scripts/test-sgk-ui-components.cjs","scripts/test-floating-ai-tutor-v1.js","scripts/test-b1-save-failure-r2-browser.py",...ACTIVE]);
 // Separate protected progress scope. The writer and shared scoring runtime
 // must never be accepted as presentation-only, or piggyback on topic releases.
 const progressReader=new Set(["docs/tien-do-hoc-tap/index.md","docs/assets/javascripts/math-progress-dashboard-v1.js"]);
@@ -250,8 +255,9 @@ function source(base,head){
  run("node",["scripts/test-thpt-release-queue.cjs"]);
  run("node",["scripts/test-thpt-handoff-gate-v2.cjs","--self-test"]);
  run("node",["scripts/test-thpt-handoff-gate-v2.cjs"],{...process.env,BASE_SHA:base,HEAD_SHA:p.head});
- // All published source inputs are unchanged for the presently supported
- // presentation/control scope. This is source custody, not academic review.
+ // Validate the exact accepted source snapshot, including the pinned versions
+ // of reviewed presentation pages. This is custody, not academic review.
+ run("node",["scripts/test-thpt-q18-release-test-router.cjs","--self-test-published-source"]);
  run("node",["scripts/test-thpt-q18-release-test-router.cjs","--published-source"]);
  if(p.scope==="LEARNER_PROGRESS")run("node",["scripts/test-math-progress-backup-v1.js"]);
  if(p.scope==="THCS_TOPIC")topicSource(base,p.rows);

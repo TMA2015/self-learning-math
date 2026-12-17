@@ -92,6 +92,9 @@ async function submit(page,card,item){
   // Class changes preserve the search and direct lesson destination; Written
   // reuses the pre-existing link/dialog and never writes a learner receipt.
   await go("thpt-preview/sgk/");
+  const catalogFilterAsset=p.locator('script[src*="thpt-r4-preview.js"]');
+  assert.equal(await catalogFilterAsset.count(),1,"One native catalog filter dependency");
+  assert.match(await catalogFilterAsset.getAttribute("src"),/thpt-r4-preview\.js\?v=[a-f0-9]{16}$/u,"Catalog search script must not reuse a stale cached version");
   const catalogSearch=p.locator("#thpt-chapter-search"),catalogCount=p.locator("[data-thpt-filter-count]");
   const catalogTab=g=>p.getByRole("tab",{name:"Lớp "+g,exact:true});
   const catalogCards=p.locator("[data-thpt-filter-list=chapter] a[data-thpt-filter-item]:visible");
@@ -133,6 +136,40 @@ async function submit(page,card,item){
    await fit();
   }
   console.log("PASS THPT class search and top Written entry",engine,width);
+  {
+  // Learner-facing entry copy only; test on the rendered site at each width.
+  const plainEntry=/\b(?:Mastery|D6|QA|Final Submit|item_id|outcome|rubric|Readiness)\b/u;
+  await go("thpt-preview/home/");
+  const graphic=p.locator(".thpt-r4-home-illustration");
+  await graphic.waitFor({state:"attached"});
+  assert.doesNotMatch(await graphic.getAttribute("aria-label"),/24|theo kế hoạch/u);
+  assert.doesNotMatch(await graphic.locator("svg").textContent(),/\b24\b/u);
+  await fit();
+  await go("thpt-preview/huong-dan/");
+  const guide=p.locator("article");
+  for(const [name,target] of [[/Học theo SGK KNTT/u,"sgk"],[/Học theo Chuyên đề/u,"chuyen-de"]]){
+   const path=guide.locator(".math-library-entry-grid").getByRole("link",{name});
+   await path.waitFor();
+   await path.press("Enter");
+   await p.waitForURL(base+"thpt-preview/"+target+"/");
+   await go("thpt-preview/huong-dan/");
+  }
+  assert.match(await guide.innerText(),/tiêu chí tự chấm/u);
+  assert.match(await guide.innerText(),/sau khi nộp toàn bài/u);
+  await go("thcs/");
+  const lab=guide.getByRole("link",{name:"Math Lab THPT",exact:true}).first();
+  await lab.waitFor();
+  assert.equal(new URL(await lab.getAttribute("href"),p.url()).pathname,"/thpt-preview/math-lab/");
+  for(const route of ["luyen-tap/","thpt-preview/thu-vien/","thpt-preview/sgk/lop-11/bo-sung/","thpt-preview/sgk/lop-12/","thpt-preview/sgk/lop-12/bo-sung/"]){
+   await go(route);
+   await guide.locator("h1").first().waitFor();
+   const text=await guide.innerText();assert.doesNotMatch(text,plainEntry,route);
+   if(route==="luyen-tap/"||route==="thpt-preview/thu-vien/")assert.match(text,/tiêu chí tự chấm/u);
+   if(route.endsWith("/bo-sung/"))assert(await guide.getByRole("link",{name:/Tự kiểm tra/u}).count()>0,route+" retains assessment links");
+   await fit();
+  }
+  console.log("PASS SLM public learner entry copy and routes",engine,width);
+  }
   // Compare the existing actual SGK END skin with the mixed formative review.
   const controlSkin=async n=>n.evaluate(el=>{
    const s=getComputedStyle(el);return Object.fromEntries(["fontSize","fontWeight","fontFamily","lineHeight","minHeight","height","paddingTop","paddingRight","paddingBottom","paddingLeft","borderRadius","borderColor","backgroundColor","color"].map(k=>[k,s[k]]));

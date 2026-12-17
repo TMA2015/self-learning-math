@@ -179,6 +179,14 @@ function applyR3(dir,lower=false,accept=()=>true){
    assert.equal([...output.matchAll(rx)].length,1,"Missing or duplicate R3 asset: "+p+" "+asset);
    output=output.replace(rx,(_,prefix)=>prefix+'?v='+r3Versions[i]+'"');
   }
+  if(publicPath==="thpt-preview/sgk/index.html"){
+   // The grade rail and native search parser are one public behavior: stale
+   // native JS must not leave old cross-grade results behind a new rail.
+   const asset="assets/javascripts/thpt-r4-preview.js";
+   const rx=/(src="[^"]*assets\/javascripts\/thpt-r4-preview\.js)(?:\?v=[a-f0-9]{16})?"/g;
+   assert.equal([...output.matchAll(rx)].length,1,"SGK catalog filter asset must be unique");
+   output=output.replace(rx,(_,prefix)=>prefix+'?v='+version(asset)+'"');
+  }
   if(lower){
    // Cache the same newly committed adapters with the new shell, not old live JS.
    for(const asset of ["assets/javascripts/route-module-loader-v2.js","assets/javascripts/thpt-topic01-release-tabs-v1.js","assets/javascripts/written-exercise-library-v1.js","assets/javascripts/assessment-engine-v1.js","assets/javascripts/knowledge-ui-v1.js"]){
