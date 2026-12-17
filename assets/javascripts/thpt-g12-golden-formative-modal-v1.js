@@ -229,6 +229,7 @@ function mount(root,bank,{chapter}={}){
  const open=(entry,i=0)=>{
   group=entry;returnFocus=entry.button;cursor=Math.max(0,Math.min(entry.items.length-1,i));
   title.textContent=entry.written?entry.lessonTitle:(entry.optional?"Mở rộng":entry.practice?"Luyện tập":"Core")+" · Bài "+Number(entry.lesson.slice(1))+". "+entry.lessonTitle;
+  if(bridge)dialog.setAttribute("aria-label",(entry.written?"Tự luận":"Luyện tập")+" Toán 12 Chương "+chapter);
   badge.textContent=entry.written?"≡":String(Number(entry.lesson.slice(1)));render();lifecycle.open(entry.button);
  };
  for(const old of details){
