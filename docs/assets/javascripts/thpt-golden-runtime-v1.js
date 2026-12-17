@@ -100,7 +100,7 @@
   });
   const writer=window.RoadmapLearnerEvidence?.recordTHPTSubmission;
   if(!writer)fail("existing learner evidence writer unavailable");
-  const persistence=writer({submissionId,entries,...(scope?{scope}:{})});
+  const persistence=writer({submissionId,entries,...(scope?{scope,activity:mode}:{})});
   return {correct:entries.filter(e=>e.correct).length,total:entries.length,results:entries.map(e=>({item_id:e.question.id,correct:e.correct})),saved:persistence.saved,duplicate:!!persistence.duplicate,save_error:persistence.save_error||null};
  };
  const submitTopicChoices=input=>{topicRoute(input.mode);return persistChoices(input)};

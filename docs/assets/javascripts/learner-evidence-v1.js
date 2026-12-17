@@ -4,11 +4,14 @@
   const STORAGE_KEY = "toan-thcs-practice-v1";
   const MAX_SIGNAL_EVENTS = 100;
   const MAX_SIGNAL_WEIGHT = 2;
+  const MAX_RECENT_TOPIC_ANSWERS = 100;
+  const object = value => !!value && typeof value === "object" && !Array.isArray(value);
 
   const normalize = (data) => ({
     questions: data?.questions && typeof data.questions === "object" ? data.questions : {},
     tags: data?.tags && typeof data.tags === "object" ? data.tags : {},
     observed_signals: Array.isArray(data?.observed_signals) ? data.observed_signals.slice(-MAX_SIGNAL_EVENTS) : [],
+    ...(object(data?.thcs_topic_progress) ? {thcs_topic_progress:data.thcs_topic_progress} : {}),
     ...(data?.thpt_submission_receipts && typeof data.thpt_submission_receipts === "object" && !Array.isArray(data.thpt_submission_receipts) ? {thpt_submission_receipts:data.thpt_submission_receipts} : {})
   });
 
@@ -23,7 +26,7 @@
       // A malformed historical value must not be silently overwritten by a
       // fresh session. Keep the original bytes for deliberate recovery.
       if (existing !== null) {
-        try { JSON.parse(existing); }
+        try { if (!object(JSON.parse(existing))) return { ok: false, reason: "CORRUPT_PREVIOUS_DATA" }; }
         catch (_) { return { ok: false, reason: "CORRUPT_PREVIOUS_DATA" }; }
       }
       localStorage.setItem(STORAGE_KEY, JSON.stringify(normalize(stats)));
@@ -93,12 +96,34 @@
     return signal;
   };
 
+  // The active learner route, not an item ID or a historical counter, supplies
+  // the journey. The same question can legitimately be answered in both paths.
+  const topicOnRoute = () => {
+    const match = (window.location?.pathname || "").match(/\/kien-thuc\/((?:0[2-9]|1[0-9]|2[0-5])-[a-z0-9]+(?:-[a-z0-9]+)*)(?:\/(?:bai-tap|core))?\/(?:index\.html)?$/);
+    return match?.[1] || null;
+  };
+  const recordTopicProgress = (data, entry) => {
+    const topic = topicOnRoute();
+    if (!topic || typeof entry.correct !== "boolean" || typeof entry.question.id !== "string") return;
+    const progress = data.thcs_topic_progress || {};
+    const previous = object(progress[topic]) ? progress[topic] : {};
+    const count = n => Number.isSafeInteger(n) && n >= 0 ? n : 0;
+    const event = {question_id:entry.question.id, correct:entry.correct, at:new Date().toISOString(),
+      part:/\/bai-tap\/(?:index\.html)?$/.test(window.location.pathname) ? "practice" : "knowledge"};
+    progress[topic] = {
+      attempted:count(previous.attempted)+1,
+      correct:count(previous.correct)+Number(entry.correct),
+      recent:[...(Array.isArray(previous.recent) ? previous.recent.slice(1-MAX_RECENT_TOPIC_ANSWERS) : []),event],
+      latest_wrong:entry.correct ? previous.latest_wrong || null : event
+    };
+    data.thcs_topic_progress=progress;
+  };
   const recordAnswer = (entry) => {
-    let data = entry.stats ? normalize(entry.stats) : load();
-    // Preserve current batch receipts if an older practice session saves its counters.
-    const latest = load();
-    if(latest.thpt_submission_receipts) data=latest;
+    // A modal may be older than another write. Start from the value currently
+    // stored, so another tab or an SGK receipt is not reverted by a stale modal.
+    const data = load();
     const signal = accumulateAnswer(data, entry);
+    recordTopicProgress(data, entry);
     const persistence = save(data);
     return { stats: data, signal, saved: persistence.ok, save_error: persistence.reason };
   };
@@ -106,7 +131,7 @@
   // One atomic save for a scored THPT attempt. Never score an unopened answer,
   // Written response, duplicate ID, or unsubmitted set. Receipt is a dedup key,
   // not a new source of skill totals. A deliberate new attempt uses a new ID.
-  const recordTHPTSubmission = ({ submissionId, entries, scope = null }) => {
+  const recordTHPTSubmission = ({ submissionId, entries, scope = null, activity = null }) => {
     const fail = reason => ({saved:false, save_error:reason});
     if(typeof submissionId!=="string" || !/^thpt-[a-zA-Z0-9-]{12,100}$/.test(submissionId) || !Array.isArray(entries) || !entries.length) return fail("INVALID_SUBMISSION");
     // Reuse the same atomic counters and receipt store for a route-locked lower
@@ -139,7 +164,7 @@
         return {saved:true,duplicate:true,stats:data};
       }
       for(const entry of entries) accumulateAnswer(data,entry);
-      receipts[submissionId]={submitted_at:new Date().toISOString(),items:receiptItems};
+      receipts[submissionId]={submitted_at:new Date().toISOString(),items:receiptItems,...(lower&&["practice","selfcheck"].includes(activity)?{activity}:{})};
       data.thpt_submission_receipts=receipts;
       const persistence=save(data);
       return {saved:persistence.ok,save_error:persistence.reason,stats:data,duplicate:false};

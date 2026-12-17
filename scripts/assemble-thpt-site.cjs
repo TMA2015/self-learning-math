@@ -133,12 +133,7 @@ function formatLowerSupport(html,publicPath,assert){
  });
  assert(disclosures===(kind==="skills"?2:1),"Unexpected help boundaries "+publicPath);
  if(kind==="progress"){
-  const dashboard=/(<div data-thcs-journey-read="progress" aria-live="polite"><\/div>)\s*<h2>Thống kê chung đã lưu<\/h2>\s*(<div data-math-progress-dashboard aria-live="polite">[\s\S]*?<\/div>)/.exec(body);
-  assert(dashboard,"Missing progress overview "+publicPath);
-  body=body.replace(dashboard[0],()=>dashboard[2]+"\n"+dashboard[1]);
-  const parent=/<p><strong>Dành cho phụ huynh:<\/strong> ([\s\S]*?)<\/p>/.exec(body);
-  assert(parent,"Missing existing parent tool "+publicPath);
-  body=body.replace(parent[0],()=>'<details class="slm-r3-support-help"><summary>Dành cho phụ huynh</summary><p>'+parent[1]+'</p></details>');
+  assert(body.includes('data-thcs-journey-read="progress"')&&body.includes('data-math-progress-backup'),"Missing progress or backup controls "+publicPath);
  }else{
   body=body.replace("<h2 id=\"bang-chung-ky-nang-a-luu\">Bằng chứng kỹ năng đã lưu</h2>","<h2 id=\"bang-chung-ky-nang-a-luu\">Kỹ năng theo Chuyên đề</h2>");
  }

@@ -336,6 +336,11 @@ body[data-slm-r3-thcs] [data-slm-r3-support] :is(.skill-map-v2-control select,.m
 body[data-slm-r3-thcs] [data-slm-r3-support] :is(.mpd-action,.mpd-stat-link,.skill-map-v2-link){min-width:0;white-space:normal;text-align:center}
 body[data-slm-r3-thcs] [data-slm-r3-support] :is(.mpd-panel,.mpd-stat,.mpd-journey-row,.mpd-status,.mpd-warning,.mpd-restore-preview){overflow-wrap:anywhere}
 body[data-slm-r3-thcs] [data-slm-r3-support] .mpd-journey-row{padding:10px 0;border-color:var(--r3-line)}
+/* Keep the native disclosure marker; Material's absolute icon can cover the label. */
+body[data-slm-r3-thcs] [data-slm-r3-support="progress"] :is(.mpd-journey-fold,.slm-r3-support-help)>summary{display:list-item;min-height:32px;margin:0;padding:4px 6px}
+body[data-slm-r3-thcs] [data-slm-r3-support="progress"] :is(.mpd-journey-fold,.slm-r3-support-help)>summary::before,
+body[data-slm-r3-thcs] [data-slm-r3-support="progress"] :is(.mpd-journey-fold,.slm-r3-support-help)>summary::after{content:none}
+body[data-slm-r3-thcs] [data-slm-r3-support="progress"] .mpd-journey-columns>.mpd-panel+.mpd-panel{margin-top:0}
 body[data-slm-r3-thcs] [data-slm-r3-support] .mpd-action:disabled{opacity:.45;cursor:not-allowed}
 body[data-slm-r3-thcs] [data-slm-r3-support] .slm-r3-support-help{margin:12px 0}
 body[data-slm-r3-thcs] :is(.slm-r3-anchor-content,.md-typeset[data-slm-r3-anchor-source]) :is(h2,h3){font-size:18px!important;line-height:1.45!important;font-weight:650!important;color:var(--r3-strong)!important;background:none!important;border:0!important;box-shadow:none!important;padding:0!important;margin:20px 0 8px!important;letter-spacing:normal!important}
