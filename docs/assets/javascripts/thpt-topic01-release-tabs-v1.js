@@ -781,9 +781,9 @@ function bankSelfcheck(root,items,progress,nav,body,controls,prev,next,sgkCollec
  const required=items.filter(q=>!optional(q));
  const addEndHelp=(panel,helpData)=>{if(!helpData?.legacy_end_help)return;const help=el("details");help.append(el("summary","","Hướng dẫn D6"),bankRich(el("div"),helpData.legacy_end_help));const link=el("button",skin+"-quiz-step","Quay lại câu ôn tập");link.type="button";link.onclick=()=>{cursor=items.findIndex(x=>x.item_id===helpData.legacy_d6_return_item);render()};help.append(link);panel.append(help)};
  const mixed=retainedWritten.length||items.some(optional);
- const lower=/^SGK:G[6-9]:/.test(sgkCollection||"");
- if(lower){nav.setAttribute("role","group");nav.setAttribute("aria-label","Chọn câu hỏi");}
- const progressText=()=>"Câu "+(cursor+1)+" / "+items.length+(mixed?" · Đã làm ":lower?" · Đã trả lời ":" · Đã chọn ")+required.filter(filled).length+"/"+required.length+(optional(items[cursor])?" · Tự chọn, không bắt buộc":"");
+ if(nav.tagName!=="NAV")nav.setAttribute("role","group");
+ nav.setAttribute("aria-label","Chọn câu hỏi");
+ const progressText=()=>"Câu "+(cursor+1)+" / "+items.length+(mixed?" · Đã làm ":" · Đã trả lời ")+required.filter(filled).length+"/"+required.length+(optional(items[cursor])?" · Tự chọn, không bắt buộc":"");
  // Keep the Topic-only review CSS out of the SGK END shell.
  if(sgkCollection)root.dataset.sgkBankActive="selfcheck";
  else root.dataset.cd01BankActive="selfcheck";
@@ -792,12 +792,18 @@ function bankSelfcheck(root,items,progress,nav,body,controls,prev,next,sgkCollec
  const retry=el("button",skin?skin+"-quiz-step":"g10sc-button","Làm lại");retry.type="button";retry.hidden=true;controls.append(submit,retry,msg);
  const report=sgkCollection?el("section",skin?skin+"-answer":"g10sc-report"):null;
  if(report){report.hidden=true;report.setAttribute("role","status");root.append(report)}
+ // Keep the same pager nodes when switching questions or showing results.
+ const jumps=items.map((_,j)=>{
+  const b=el("button",skin?skin+"-quiz-jump":"g10sc-jump-button",String(j+1));
+  b.type="button";b.setAttribute("aria-label","Đến câu "+(j+1));
+  b.onclick=()=>{cursor=j;render()};
+  return b;
+ });
+ nav.replaceChildren(...jumps);
  function render(){
   const q=items[cursor];progress.textContent=progressText();
-  if(!lower)nav.replaceChildren();
-  if(!nav.childElementCount)items.forEach((_,j)=>{const b=el("button",skin?skin+"-quiz-jump":"g10sc-jump-button",String(j+1));b.type="button";b.setAttribute("aria-label","Đến câu "+(j+1));b.onclick=()=>{cursor=j;render()};nav.append(b)});
   items.forEach((it,j)=>{
-   const b=nav.children[j],active=j===cursor;
+   const b=jumps[j],active=j===cursor;
    b.classList.toggle("is-current",active);
    if(active)b.setAttribute("aria-current","true");else b.removeAttribute("aria-current");
    b.dataset.answered=String(filled(it));
@@ -816,7 +822,7 @@ function bankSelfcheck(root,items,progress,nav,body,controls,prev,next,sgkCollec
   prev.disabled=cursor===0;next.disabled=cursor===items.length-1;submit.hidden=!!result;retry.hidden=!result;typeset(body);
  }
  const step=(target,control)=>{
-  const restore=lower&&document.activeElement===control;
+  const restore=document.activeElement===control;
   cursor=target;render();
   if(restore&&control.disabled)nav.children[cursor].focus();
  };

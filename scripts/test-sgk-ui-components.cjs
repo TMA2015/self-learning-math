@@ -110,6 +110,40 @@ async function submit(page,card,item){
    refSkins[theme]={pager:await controlSkin(refPager.first()),step:await controlSkin(refStep),submit:await controlSkin(refSubmit),text:await textSkin(refStem),answer:await answerSkin(refAnswer)};
   }
   await scheme("default");
+  // Actual THPT pages use the same END navigation contract as the THCS reference.
+  for(const [route,expected] of [
+   ["sgk/chuong-i/tu-kiem-tra-chuong/","Đã trả lời 0/14"],
+   ["sgk/lop-11/chuong-i/tu-kiem-tra-chuong/","Đã trả lời 0/20"],
+   ["sgk/lop-12/chuong-i/tu-kiem-tra-chuong/","Đã làm 0/12"],
+   ["chuyen-de/cd03/tu-kiem-tra/","Đã trả lời 0/12"],
+   ["chuyen-de/cd22/tu-kiem-tra/","Đã trả lời 0/39"]
+  ]){
+   await go("thpt-preview/"+route);
+   const rail=p.locator("[data-slm-r3-end-pager]"),jumps=rail.locator("button");
+   const surface=p.locator("[data-slm-r3-end='1']").filter({has:rail});
+   const progress=surface.locator(".g10sc-progress,.g12-chi-quiz-progress");
+   await jumps.nth(1).waitFor();
+   assert.equal(await rail.getAttribute("aria-label"),"Chọn câu hỏi",route);
+   assert((await progress.innerText()).includes(expected),route);
+   const prior=await receipts(p);
+   await jumps.nth(1).press("Enter");
+   assert.equal(await jumps.nth(1).getAttribute("aria-current"),"true",route);
+   assert(await jumps.nth(1).evaluate(b=>document.activeElement===b),route+" keeps focus");
+   await p.keyboard.press("Tab");
+   assert(await jumps.nth(2).evaluate(b=>document.activeElement===b),route+" continues from selected question");
+   await jumps.first().press("Enter");
+   const next=surface.locator("[data-slm-r3-end-step]").last(),prev=surface.locator("[data-slm-r3-end-step]").first();
+   await next.press("Enter");
+   assert(await next.evaluate(b=>document.activeElement===b),route+" next stays focused");
+   await prev.press("Enter");
+   assert(await jumps.first().evaluate(b=>document.activeElement===b),route+" boundary fallback");
+   assert.equal(await surface.locator('[data-cd01-bank-review]:visible,.g10sc-report:visible').count(),0,route);
+   assert.equal(await p.locator("[data-floating-ai]").count(),0,route);
+   assert.equal(await receipts(p),prior,route+" navigation never creates a receipt");
+   await fit();
+  }
+  console.log("PASS THPT END keyboard parity, truthful progress labels, pre-submit boundary",engine,width);
+  await go("hoc-theo-lop/lop-6/chuong-i/tu-kiem-tra-chuong/");
   // Actual paper checks use the same primary skin and keep answers inert.
   const paperRoutes=["01-ban-do-chuong-trinh/tu-kiem-tra","22-dai-luong-dac-trung/tu-kiem-tra","24-bai-toan-thuc-te/tu-kiem-tra","25-tong-hop-on-thi-10/tu-kiem-tra","02-so-va-phep-tinh/tu-kiem-tra-tu-luan","03-ti-le-ti-le-thuc/tu-kiem-tra-tu-luan","21-thong-ke/tu-kiem-tra-tu-luan","23-xac-suat/tu-kiem-tra-tu-luan"];
   const paperEvidence=()=>p.evaluate(()=>Object.keys(localStorage).filter(k=>/^(?:toan-thcs-|slm-|thpt-)/.test(k)&&/practice|assessment|evidence|readiness|mixed/i.test(k)).sort().map(k=>[k,localStorage.getItem(k)]));
