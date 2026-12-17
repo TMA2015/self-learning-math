@@ -167,6 +167,7 @@
         const nav=this.root.querySelector(".readiness-nav");nav.dataset.slmR3EndActions="1";nav.classList.add("g10sc-controls");card.after(nav);
       }
       this.timeEl = this.root.querySelector(".readiness-time");
+      if(this.golden)this.timeEl.removeAttribute("aria-live"); // Do not announce every tick.
       this.progressEl = this.root.querySelector(".readiness-progress");
       this.cardEl = this.root.querySelector(".readiness-card");
       this.metaEl = this.root.querySelector(".readiness-meta");
@@ -182,7 +183,7 @@
         const mm = String(Math.floor(elapsed / 60)).padStart(2, "0");
         const ss = String(elapsed % 60).padStart(2, "0");
         const target = Number(this.data.policy?.target_minutes || 0);
-        this.timeEl.textContent = target ? `Đã làm ${mm}:${ss} · gợi ý ~${target} phút` : `Đã làm ${mm}:${ss}`;
+        this.timeEl.textContent = target ? `Đã làm ${mm}:${ss} · ${this.golden ? "Thời gian tham khảo " : "gợi ý ~"}${target} phút` : `Đã làm ${mm}:${ss}`;
       };
       render();
       this.timerId = window.setInterval(render, 1000);
@@ -190,13 +191,17 @@
 
     renderJump(){
       if(!this.golden)return;
-      this.jumpEl.replaceChildren();
-      this.items.forEach((item,i)=>{
-        const b=createButton(String(i+1),"g10sc-jump-button"+(i===this.index?" is-current":""));
-        b.setAttribute("aria-label","Đến câu "+(i+1));if(i===this.index)b.setAttribute("aria-current","true");
-        b.dataset.answered=String(this.answers.has(item.id));
+      if(!this.jumpEl.childElementCount)this.items.forEach((_,i)=>{
+        const b=createButton(String(i+1),"g10sc-jump-button");
+        b.setAttribute("aria-label","Đến câu "+(i+1));
         b.onclick=()=>{if(!this.submitted){this.index=i;this.renderQuestion()}};
         this.jumpEl.append(b);
+      });
+      this.items.forEach((item,i)=>{
+        const b=this.jumpEl.children[i],active=i===this.index;
+        b.classList.toggle("is-current",active);
+        if(active)b.setAttribute("aria-current","true");else b.removeAttribute("aria-current");
+        b.dataset.answered=String(this.answers.has(item.id));
       });
     }
 
@@ -239,11 +244,19 @@
       this.navEl.innerHTML = "";
       const prev = createButton("← Câu trước", "readiness-btn-secondary");
       prev.disabled = this.index === 0;
-      prev.addEventListener("click", () => { this.index -= 1; this.renderQuestion(); });
+      const move = (i, buttonIndex) => {
+        const restore = this.golden && document.activeElement === this.navEl.children[buttonIndex];
+        this.index = i;
+        this.renderQuestion();
+        if(restore){
+          const control=this.navEl.children[buttonIndex];
+          (control.disabled ? this.jumpEl.children[i] : control).focus();
+        }
+      };
+      prev.addEventListener("click", () => move(this.index - 1, 0));
       const next = createButton(this.index === this.items.length - 1 ? "Xem lại từ đầu" : "Câu tiếp →", "readiness-btn-secondary");
       next.addEventListener("click", () => {
-        this.index = this.index === this.items.length - 1 ? 0 : this.index + 1;
-        this.renderQuestion();
+        move(this.index === this.items.length - 1 ? 0 : this.index + 1, 1);
       });
       const submit = createButton("Nộp bài", "readiness-btn-primary");
       submit.addEventListener("click", () => this.submit());
