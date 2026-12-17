@@ -92,6 +92,9 @@ async function submit(page,card,item){
   // Class changes preserve the search and direct lesson destination; Written
   // reuses the pre-existing link/dialog and never writes a learner receipt.
   await go("thpt-preview/sgk/");
+  const catalogFilterAsset=p.locator('script[src*="thpt-r4-preview.js"]');
+  assert.equal(await catalogFilterAsset.count(),1,"One native catalog filter dependency");
+  assert.match(await catalogFilterAsset.getAttribute("src"),/thpt-r4-preview\.js\?v=[a-f0-9]{16}$/u,"Catalog search script must not reuse a stale cached version");
   const catalogSearch=p.locator("#thpt-chapter-search"),catalogCount=p.locator("[data-thpt-filter-count]");
   const catalogTab=g=>p.getByRole("tab",{name:"Lớp "+g,exact:true});
   const catalogCards=p.locator("[data-thpt-filter-list=chapter] a[data-thpt-filter-item]:visible");
