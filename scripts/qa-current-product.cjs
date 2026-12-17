@@ -9,6 +9,7 @@ const UI=new Set([
  "docs/hoc-theo-lop/on-tap-tong-hop-lop-6.md","docs/assets/javascripts/class-mixed-g6-pilot-v1.js",
  "docs/assets/javascripts/class-learning-v1.js","docs/assets/javascripts/route-module-loader-v2.js",
  "docs/assets/javascripts/floating-ai-tutor-v1.js","docs/assets/javascripts/written-exercise-library-v1.js",
+ "docs/assets/javascripts/local-progress-backup-ui-v1.js",
  "docs/assets/javascripts/thpt-r3-catalog-v1.js","docs/assets/javascripts/thpt-topic01-release-tabs-v1.js",
  "docs/assets/javascripts/thpt-g11-supplement-p99-p109-r00.js",
  "docs/assets/stylesheets/thpt-r3-catalog-v1.css","docs/assets/stylesheets/thpt-topic01-release-v1.css","hooks/topic_markdown_fixes.py",
@@ -95,6 +96,10 @@ function selfTest(){
  assert.equal(classify([["M","docs/hoc-theo-lop/lop-6/chuong-i/bai-1.md"]]).scope,"HOLD_SOURCE");
  for(const row of [["M","docs/assets/data/assessment/private.json"],["M","docs/assets/javascripts/learner-evidence-v1.js"],["M","mkdocs.yml"],sgkCatalog[0]])assert.equal(classify([...sgkCatalog,row]).scope,"HOLD");
  assert.deepEqual(classify([["M","docs/assets/javascripts/written-exercise-library-v1.js"]]),{scope:"SHARED_UI",deploy:true});
+ const backupUI="docs/assets/javascripts/local-progress-backup-ui-v1.js";
+ assert.deepEqual(classify([["M",backupUI]]),{scope:"SHARED_UI",deploy:true});
+ for(const status of ["A","D"])assert.equal(classify([[status,backupUI]]).scope,"HOLD");
+ for(const f of ["docs/assets/javascripts/local-progress-backup-v1.js","docs/assets/javascripts/learner-evidence-v1.js","docs/assets/data/assessment/private.json","unknown"])assert.equal(classify([["M",backupUI],["M",f]]).scope,"HOLD");
  assert.deepEqual(classify([["M","docs/assets/javascripts/thpt-g11-supplement-p99-p109-r00.js"]]),{scope:"SHARED_UI",deploy:true});
  assert.equal(classify([["D","docs/assets/javascripts/written-exercise-library-v1.js"]]).scope,"HOLD");
  assert.equal(classify([["A","docs/assets/javascripts/written-exercise-library-v1.js"]]).scope,"HOLD");
@@ -108,6 +113,7 @@ function selfTest(){
  assert.equal(classify([["M","docs/thpt-preview/sgk/chuong-i/bai-1.md"]]).scope,"HOLD_SOURCE");
  const topic=[["M","docs/kien-thuc/10-ham-so-do-thi/index.md"],["M",bankRoot+topicManifest(TOPICS[9])],["A",bankRoot+TOPICS[9]+"-supplement-v1.json"]];
  assert.deepEqual(classify([...topic,...ui]),{scope:"THCS_TOPIC",deploy:true});
+ assert.deepEqual(classify([...topic,["M",backupUI]]),{scope:"THCS_TOPIC",deploy:true});
  assert.deepEqual(classify([...topic,["M","docs/assets/stylesheets/thpt-topic01-release-v1.css"]]),{scope:"THCS_TOPIC",deploy:true});
  for(const row of [["D",topic[0][1]],["M","docs/kien-thuc/99-unknown/index.md"],["A",bankRoot+"unknown-v1.json"],["M",bankRoot+"10-ham-so-do-thi-v99.manifest.json"],["M","docs/assets/data/assessment/private.json"],["M","docs/assets/javascripts/learner-evidence-v1.js"],["M","docs/assets/javascripts/thpt-golden-runtime-v1.js"],["A","docs/assets/geometry/13/unknown.svg"],["M","docs/assets/data/written-exercises/written-exercise-library-v1.json"]])assert(classify([...topic,row]).scope.startsWith("HOLD"),row.join(" "));
  console.log("PASS QA plan metadata, shared UI, THCS topic, control and fail-closed source/protected/unknown/delete/duplicate");
@@ -322,7 +328,7 @@ async function browser(base,head,dir){
  const p=plan(base,head);assert(p.scope!=="METADATA");
  // Test the affected component contract first. No historical lesson fixture
  // or new workflow is needed for a shared UI change.
- const uiComponents=new Set(["docs/hoc-theo-lop/on-tap-tong-hop-lop-6.md","docs/assets/javascripts/class-mixed-g6-pilot-v1.js","docs/assets/javascripts/written-exercise-library-v1.js","docs/assets/javascripts/sticky-nav-v1.js","docs/assets/stylesheets/site-design-system.css","docs/assets/javascripts/thpt-r3-catalog-v1.js","docs/assets/stylesheets/thpt-r3-catalog-v1.css","docs/assets/stylesheets/thpt-topic01-release-v1.css","docs/assets/javascripts/thpt-topic01-release-tabs-v1.js","docs/assets/javascripts/thpt-g11-supplement-p99-p109-r00.js","scripts/assemble-thpt-site.cjs","scripts/test-sgk-ui-components.cjs"]);
+ const uiComponents=new Set(["docs/assets/javascripts/local-progress-backup-ui-v1.js","docs/hoc-theo-lop/on-tap-tong-hop-lop-6.md","docs/assets/javascripts/class-mixed-g6-pilot-v1.js","docs/assets/javascripts/written-exercise-library-v1.js","docs/assets/javascripts/sticky-nav-v1.js","docs/assets/stylesheets/site-design-system.css","docs/assets/javascripts/thpt-r3-catalog-v1.js","docs/assets/stylesheets/thpt-r3-catalog-v1.css","docs/assets/stylesheets/thpt-topic01-release-v1.css","docs/assets/javascripts/thpt-topic01-release-tabs-v1.js","docs/assets/javascripts/thpt-g11-supplement-p99-p109-r00.js","scripts/assemble-thpt-site.cjs","scripts/test-sgk-ui-components.cjs"]);
  // Run fast contracts and actual data safety before expensive UI regression.
  // Preserve the same gates and exact candidate; no skip based on historic PASS.
  const projection=path.join(dir,"lower-bank.json");

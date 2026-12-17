@@ -361,6 +361,9 @@ async function submit(page,card,item){
     assert(await support.locator("[data-math-progress-dashboard]").evaluate(n=>Boolean(n.compareDocumentPosition(document.querySelector("[data-thcs-journey-read]"))&Node.DOCUMENT_POSITION_FOLLOWING)));
     await support.locator('[data-math-progress-backup][data-backup-ready="true"]').waitFor();
     assert(await support.locator("[data-math-progress-backup]").isVisible());
+    const restoreMode=support.locator("[data-math-progress-backup] select");
+    assert.deepEqual(await restoreMode.locator("option").evaluateAll(ns=>ns.map(n=>[n.value,n.textContent])),[["missing","Chỉ thêm dữ liệu chưa có"],["replace","Thay thế dữ liệu trùng"]]);
+    assert(await support.getByText("Chỉ thêm là cách an toàn nhất: không ghi đè dữ liệu đang có. Nếu chọn Thay thế, em phải tải bản dự phòng dữ liệu hiện tại và xác nhận.",{exact:true}).isVisible(),"Restore guidance stays visible outside the native select");
    }else{
     assert.equal(await support.locator("[data-skill-map-v2-controlled] select").count(),2);
    }
@@ -390,6 +393,12 @@ async function submit(page,card,item){
      const mode=support.locator("[data-math-progress-backup] select");
      await mode.selectOption("replace");await checkSupportFit();
      await mode.selectOption("missing");await checkSupportFit();
+     const file=support.locator('[data-math-progress-backup] input[type=file]');
+     await file.setInputFiles({name:"long-name-".repeat(12)+".json",mimeType:"application/json",buffer:Buffer.from("not-json")});
+     await support.locator(".mpd-status").getByText("Không thể dùng tệp này",{exact:false}).waitFor();
+     assert(await support.getByRole("button",{name:"Khôi phục dữ liệu",exact:true}).isDisabled());
+     await checkSupportFit();
+     await file.setInputFiles([]);
     }
     const card=support.locator(".mpd-journey-columns").first();await visualSample("lower-support-"+kind,card,theme);
    }
