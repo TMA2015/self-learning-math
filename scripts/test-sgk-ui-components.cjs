@@ -112,6 +112,9 @@ async function submit(page,card,item){
    const paper=p.locator("[data-slm-paper-final]"),button=paper.locator("[data-slm-paper-final-submit]"),template=paper.locator("template[data-slm-paper-final-content]"),result=paper.locator("[data-slm-paper-final-result]");
    await button.waitFor();assert.equal(await paper.count(),1);
    const exam=p.locator("[data-slm-r3-paper-exam]");assert.equal(await exam.count(),1,"Shared paper exam "+route);
+   if(!route.endsWith("tu-kiem-tra-tu-luan"))await p.locator("article h1[data-slm-r3-exercise-title]").waitFor();
+   const number=route.slice(0,2),paperTitle=({"01":"Tự đánh giá cách học","22":"Đề ôn tập tự chọn","25":"Đề tự kiểm tra tổng hợp"}[number]||"Đề ôn tập tổng hợp")+" · CĐ"+number;
+   assert.equal(await p.locator("article.md-typeset > h1").innerText(),paperTitle,"Preserve actual learner paper title "+route);
    const expectedQuestions=/^(01|02|03)-/.test(route)?8:/^25-/.test(route)?5:10;
    assert.equal(await exam.locator(/^25-/.test(route)?":scope > h3":".slm-r3-paper-question").count(),expectedQuestions,"Paper question count "+route);
    assert.equal(await button.innerText(),"Hoàn thành – Xem đáp án");
@@ -349,6 +352,58 @@ async function submit(page,card,item){
    for(let i=0;i<chunks.length;i++)console.log("GOLDEN_VISUAL_CHUNK "+name+" "+i+" "+chunks[i]);
    console.log("GOLDEN_VISUAL_END "+name);
   };
+  for(const [route,kind,ready] of [["ban-do-ky-nang/","skills",'[data-skill-map-v2-controlled][data-skill-map-ready="true"]'],["tien-do-hoc-tap/","progress",'[data-math-progress-dashboard][data-progress-ready="true"]']]){
+   await go(route);const support=p.locator('article[data-slm-r3-support="'+kind+'"]');await support.locator(ready).waitFor({timeout:30000});
+   await support.locator('[data-thcs-journey-read][data-journey-ready="true"]').waitFor();
+   assert.equal(await support.locator("details.slm-r3-support-help[open]").count(),0);
+   const help=support.locator("details.slm-r3-support-help").first();await help.locator("summary").click();assert(await help.getAttribute("open")!==null);await help.locator("summary").click();
+   if(kind==="progress"){
+    assert(await support.locator("[data-math-progress-dashboard]").evaluate(n=>Boolean(n.compareDocumentPosition(document.querySelector("[data-thcs-journey-read]"))&Node.DOCUMENT_POSITION_FOLLOWING)));
+    await support.locator('[data-math-progress-backup][data-backup-ready="true"]').waitFor();
+    assert(await support.locator("[data-math-progress-backup]").isVisible());
+    const restoreMode=support.locator("[data-math-progress-backup] select");
+    assert.deepEqual(await restoreMode.locator("option").evaluateAll(ns=>ns.map(n=>[n.value,n.textContent])),[["missing","Chỉ thêm dữ liệu chưa có"],["replace","Thay thế dữ liệu trùng"]]);
+    assert(await support.getByText("Chỉ thêm là cách an toàn nhất: không ghi đè dữ liệu đang có. Nếu chọn Thay thế, em phải tải bản dự phòng dữ liệu hiện tại và xác nhận.",{exact:true}).isVisible(),"Restore guidance stays visible outside the native select");
+   }else{
+    assert.equal(await support.locator("[data-skill-map-v2-controlled] select").count(),2);
+   }
+   // Native file and select controls must fit their own containing boxes,
+   // including the longest restore mode, not merely the outer viewport.
+   // Preserve the full page overflow assertion and log actual offending
+   // elements on failure, rather than masking horizontal overflow.
+   const checkSupportFit=async()=>{
+    const layout=await support.evaluate(root=>{
+     const visible=n=>n.getClientRects().length&&getComputedStyle(n).visibility!=="hidden";
+     const fields=[...root.querySelectorAll(".mpd-file-label select,.mpd-file-label input[type=file],.skill-map-v2-control select")].filter(visible).map(n=>{
+      const rect=n.getBoundingClientRect(),parent=n.parentElement.getBoundingClientRect();
+      return {tag:n.tagName,type:n.type,width:rect.width,parentWidth:parent.width,inside:rect.left>=parent.left-1&&rect.right<=parent.right+1};
+     });
+     const overflow=[...root.querySelectorAll("*")].filter(visible).map(n=>{
+      const r=n.getBoundingClientRect();return {tag:n.tagName,cls:typeof n.className==="string"?n.className:"",left:Math.round(r.left),right:Math.round(r.right),width:n.clientWidth,scroll:n.scrollWidth};
+     }).filter(x=>x.right>innerWidth+2||x.left< -2||x.scroll>x.width+2&&x.width>0).slice(0,30);
+     return {viewport:innerWidth,documentWidth:document.documentElement.scrollWidth,fields,overflow};
+    });
+    assert(layout.fields.length>=2&&layout.fields.every(x=>x.inside),"Support native fields "+kind+" "+JSON.stringify(layout));
+    assert(layout.documentWidth<=layout.viewport+2,"Support overflow "+kind+" "+JSON.stringify(layout));
+    await fit();
+   };
+   for(const theme of ["default","slate"]){
+    await scheme(theme);await checkSupportFit();
+    if(kind==="progress"){
+     const mode=support.locator("[data-math-progress-backup] select");
+     await mode.selectOption("replace");await checkSupportFit();
+     await mode.selectOption("missing");await checkSupportFit();
+     const file=support.locator('[data-math-progress-backup] input[type=file]');
+     await file.setInputFiles({name:"long-name-".repeat(12)+".json",mimeType:"application/json",buffer:Buffer.from("not-json")});
+     await support.locator(".mpd-status").getByText("Không thể dùng tệp này",{exact:false}).waitFor();
+     assert(await support.getByRole("button",{name:"Khôi phục dữ liệu",exact:true}).isDisabled());
+     await checkSupportFit();
+     await file.setInputFiles([]);
+    }
+    const card=support.locator(".mpd-journey-columns").first();await visualSample("lower-support-"+kind,card,theme);
+   }
+   await scheme("default");
+  }
   for(const theme of ["default","slate"]){
    await go("thpt-preview/home/");await p.locator("[data-slm-r3-home-illustration] svg").waitFor();await scheme(theme);
    assert.equal(await p.locator("[data-slm-r3-home-illustration] svg").count(),1);
@@ -757,10 +812,87 @@ async function submit(page,card,item){
   await lowerModels.locator('[data-slm-library-topic-rail] button[data-value="25"]').click();
   assert.equal(await lowerModels.locator("[data-slm-library-item]:visible").count(),11);
   assert((await lowerModels.locator('[data-slm-library-item="A25-003"]').innerText()).includes("chưa có lời giải sâu"));
+  // All 11 canonical A25 items on one representative viewport, deep and
+  // overview examples on every engine/width. Actual modal uses source HTML.
+  const a25Ids=width===820&&engine==="chromium"?[...lowerIds.values()].filter(q=>q.origin==="anchor25").map(q=>q.id):["A25-003","A25-009"];
+  for(const id of a25Ids){
+   const item=lowerModels.locator('[data-slm-library-item="'+id+'"]:visible');
+   const href=await item.evaluate(n=>n.href),before=p.url(),evidence=await paperEvidence();
+   await item.click();
+   const modal=p.locator('dialog[data-slm-lower-item-modal="'+id+'"][open]'),card=modal.locator('[data-slm-anchor25="'+id+'"]'),stem=card.locator("[data-slm-tutor-public-stem]");
+   await stem.waitFor();assert.equal(p.url(),before);assert((await stem.innerText()).trim().length>10);
+   assert.equal(await card.locator("script,form,template").count(),0);
+   const sourceInfo=await p.evaluate(async href=>{const u=new URL(href),doc=new DOMParser().parseFromString(await (await fetch(u.href)).text(),"text/html"),src=doc.querySelector("article.md-typeset");let nodes;if(u.hash){const h=doc.getElementById(u.hash.slice(1)).parentElement.nextElementSibling;nodes=[];for(let e=h;e;e=e.nextElementSibling){if(e!==h&&(e.matches("hr,h2")||e.querySelector('a[id^="anchor-25-"]')))break;nodes.push(e);}}else nodes=[...src.children].filter(e=>!e.matches("h1,[data-slm-anchor-source-nav]"));return {heads:nodes.filter(n=>n.matches("h2,h3")).map(n=>n.textContent.trim()),images:nodes.flatMap(n=>[...n.querySelectorAll("img")].map(im=>new URL(im.getAttribute("src"),u).href)),math:nodes.reduce((sum,n)=>sum+n.querySelectorAll(".arithmatex").length+(n.matches(".arithmatex")?1:0),0)}},href);
+   assert(sourceInfo.heads.length>0);
+   assert.equal(await card.locator("h2,h3").count(),sourceInfo.heads.length,"All source headings retained "+id);
+   assert.deepEqual(await card.locator("img").evaluateAll(ns=>ns.map(n=>n.src)),sourceInfo.images);
+   if(sourceInfo.math)await card.locator("mjx-container").first().waitFor({timeout:20000});
+   for(const img of await card.locator("img").all()){await img.scrollIntoViewIfNeeded();await img.evaluate(n=>n.decode());}
+   if(id==="A25-009"){
+    // Independent expected stem from the canonical, untypeset A25-009 source.
+    const expected=await p.evaluate(async href=>{
+     const doc=new DOMParser().parseFromString(await (await fetch(href)).text(),"text/html"),head=doc.getElementById("e-goc"),nodes=[head];
+     for(let n=head.nextElementSibling;n&&!n.matches("h2");n=n.nextElementSibling)nodes.push(n);
+     return nodes.map(n=>n.textContent.trim()).join(" ").replace(/\s+/g," ").trim();
+    },href);
+    assert(expected.includes("Trong tam giác nhọn")&&expected.includes("Chứng minh")&&expected.includes("Suy ra"),"Expected actual geometry question");
+    assert.equal(await stem.getAttribute("data-slm-tutor-source-text"),expected,"Original math and exact public stem retained");
+    await p.evaluate(()=>window.getSelection()?.removeAllRanges());
+    const ai=modal.locator("[data-floating-ai]");await ai.locator(".floating-ai-launcher").click();
+    assert.equal(await ai.locator(".floating-ai-head small").textContent(),"Đang làm bài · "+expected.slice(0,180).trimEnd(),"Stable actual Tutor label");
+    // Exercise the real context builder, intercept only transport. Never send
+    // the question or learner information to the external provider in QA.
+    await p.evaluate(()=>{
+     const original=window.RoadmapTutor;
+     window.__a25TutorOriginal=original;
+     window.__a25TutorContext=null;
+     window.RoadmapTutor={...original,run:async({context})=>{window.__a25TutorContext=context;return {message:"Kiểm tra ngữ cảnh."};}};
+    });
+    try{
+     await ai.locator(".floating-ai-input").fill("Em nên bắt đầu từ đâu?");
+     await ai.locator(".floating-ai-send").click();
+     await p.waitForFunction(()=>Boolean(window.__a25TutorContext));
+     const task=await p.evaluate(()=>window.__a25TutorContext.current_task);
+     const title=await modal.locator(".thpt-r4-modal-heading h2").textContent();
+     assert.equal(task.question_text,"CÂU HỎI CORE/LUYỆN TẬP CÔNG KHAI ĐANG LÀM\nTrang: "+title.trim()+"\nMục: "+expected.slice(0,180).trimEnd()+"\n\n"+expected.slice(0,1400),"Exact public stem sent, no solution or neighboring model");
+     assert.equal(task.reference_solution,null);assert.equal(task.activity,"learning");
+     await ai.locator(".floating-ai-send").waitFor();await p.waitForFunction(()=>!document.querySelector("dialog[open] .floating-ai-send")?.disabled);
+    }finally{await p.evaluate(()=>{window.RoadmapTutor=window.__a25TutorOriginal;delete window.__a25TutorOriginal;delete window.__a25TutorContext;});}
+    await ai.locator(".floating-ai-close").click();
+    await modal.locator(".thpt-r4-modal-main").evaluate(n=>n.scrollTop=0);
+    for(const theme of ["default","slate"]){await scheme(theme);await fit();await checkFrame(modal,theme);await visualSample("a25-model-modal",modal,theme);}
+   }
+   await scheme("default");await p.keyboard.press("Escape");await modal.waitFor({state:"hidden"});
+   assert.equal(p.url(),before);assert.deepEqual(await paperEvidence(),evidence);
+   await p.waitForFunction(id=>document.activeElement?.dataset.slmLibraryItem===id,id);
+  }
   if(width===820&&engine==="chromium"){
-   await lowerModels.locator('[data-slm-library-item="A25-004"]:visible').click();
-   await p.locator("article.md-typeset h1").filter({hasText:"Bài mỏ neo A25-004"}).waitFor();
-   await back();await lowerModels.waitFor();
+   const failing=lowerModels.locator('[data-slm-library-item="A25-009"]:visible'),failureUrl=await failing.evaluate(n=>n.href);
+   const matches=u=>u.href===failureUrl;await p.route(matches,req=>req.abort());
+   try{
+    await failing.click();
+    const modal=p.locator('dialog[data-slm-lower-item-modal="A25-009"][open]');
+    const fallback=modal.getByRole("link",{name:"Mở trang bài mẫu",exact:true});await fallback.waitFor();
+    assert.equal(await fallback.evaluate(n=>n.href),failureUrl);assert.equal(await modal.locator("[data-slm-anchor25]").count(),0);
+    await p.keyboard.press("Escape");await modal.waitFor({state:"hidden"});
+   }finally{await p.unroute(matches);}
+   for(const q of [...lowerIds.values()].filter(q=>q.origin==="anchor25")){
+    const u=new URL(q.href,base+"luyen-tap/bai-mau-tieu-bieu/");
+    // Playwright returns null for same-document fragment navigation, not an
+    // HTTP response. Retain go()'s strict response check for real page loads.
+    if(u.hash&&p.url().split("#")[0]===u.href.split("#")[0]&&p.url()!==u.href){
+     await settled();
+     const response=await p.goto(u.href,{waitUntil:"domcontentloaded"});
+     if(response)assert(response.ok(),"A25 fragment navigation "+q.id);
+     assert.equal(p.url(),u.href,"Exact same-document canonical fragment "+q.id);
+     await settled();
+    }else await go(u.pathname.slice(1)+u.hash);
+    assert.equal(p.url(),u.href,"Exact canonical source URL "+q.id);
+    assert.equal(await p.locator("article[data-slm-r3-anchor-source]").count(),1);
+    if(u.hash)assert.equal(await p.locator(u.hash).count(),1);else assert((await p.locator("article > h1").innerText()).includes(q.id));
+    await fit();
+   }
+   await go("luyen-tap/bai-mau-tieu-bieu/?topic=CT25");await lowerModels.waitFor();
   }
   for(const theme of ["default","slate"]){await scheme(theme);await fit();await p.screenshot({path:visualDir+"/lower-pilot-models-"+engine+"-"+width+"-"+theme+".png"});await visualSample("lower-c3-models",lowerModels,theme);await visualSample("lower-c3-topic-rail",lowerModels.locator(".slm-library-controls"),theme);}
   await lowerModels.locator('[data-slm-library-topic-rail] button[data-value="09"]').click();

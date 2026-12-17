@@ -52,8 +52,10 @@
         if(["bai-tap","tu-kiem-tra"].includes(part)){
           const heading=host.querySelector(":scope > h1");
           if(heading){
-            heading.title=heading.textContent;
-            heading.textContent=(part==="bai-tap"?"Luyện tập":"Tự kiểm tra")+" · CĐ"+m[1].slice(0,2);
+            if(!host.querySelector("[data-slm-r3-paper-exam]")){
+              heading.title=heading.textContent;
+              heading.textContent=(part==="bai-tap"?"Luyện tập":"Tự kiểm tra")+" · CĐ"+m[1].slice(0,2);
+            }
             heading.dataset.slmR3ExerciseTitle="1";
           }
         }

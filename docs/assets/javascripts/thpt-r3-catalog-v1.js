@@ -126,7 +126,7 @@
   }
   function followItem(a,q,trigger){
    a.href=nativeHref(q);a.dataset.slmLibraryItem=q.id;
-   if(q.origin==="legacy"&&models){
+   if((q.origin==="legacy"||q.origin==="anchor25")&&models){
     a.addEventListener("click",e=>{
      if(e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
      e.preventDefault();
@@ -298,13 +298,73 @@
   sync();window.addEventListener("hashchange",sync);
  }
  if(!lower&&route!=="thu-vien/tu-luan"&&route.startsWith("thu-vien/tu-luan"))installNativeWrittenRoles();
- // One Golden dialog for WX items on the current learner surface.
+ async function renderLowerAnchor25(q){
+  // Follow only the canonical public route already present in the catalog.
+  // Keep the source article authoritative, including the overview-only items.
+  if(!/^A25-(?:00[1-9]|01[01])$/.test(q.id)||!lower)throw Error("THCS_A25_ID");
+  const n=q.id.slice(-3),source=new URL(q.href,location.href),prefix=lower[1]+"kien-thuc/25-tong-hop-on-thi-10/";
+  const deep=source.pathname===prefix+"anchor-25-"+n+"/"&&!source.hash;
+  const overview=source.pathname===prefix+"bai-toan-kinh-dien/"&&source.hash==="#anchor-25-"+n;
+  if(source.origin!==location.origin||source.search||(!deep&&!overview))throw Error("THCS_A25_SOURCE");
+  const response=await fetch(source.href,{credentials:"same-origin",redirect:"error"});
+  if(!response.ok)throw Error("THCS_A25_FETCH");
+  const doc=new DOMParser().parseFromString(await response.text(),"text/html"),src=doc.querySelector("article.md-typeset");
+  if(!src||src.querySelector("[data-slm-paper-final],[data-readiness-check-v1],template"))throw Error("THCS_A25_BOUNDARY");
+  let nodes=[];
+  if(deep){
+   if(!src.querySelector(":scope > h1")?.textContent.includes(q.id))throw Error("THCS_A25_TITLE");
+   nodes=[...src.children].filter(e=>!e.matches("h1,[data-slm-anchor-source-nav]"));
+  }else{
+   const marker=doc.getElementById("anchor-25-"+n),head=marker?.parentElement?.nextElementSibling;
+   if(!marker||marker.parentElement.parentElement!==src||!head?.matches("h2"))throw Error("THCS_A25_FRAGMENT");
+   for(let e=head;e;e=e.nextElementSibling){
+    if(e!==head&&(e.matches("hr,h2")||e.querySelector('a[id^="anchor-25-"]')))break;
+    nodes.push(e);
+   }
+  }
+  if(!nodes.length)throw Error("THCS_A25_EMPTY");
+  const card=el("section","md-typeset slm-r3-anchor-content");card.dataset.slmAnchor25=q.id;
+  const permitted=new Set(["H2","H3","H4","P","BLOCKQUOTE","STRONG","EM","BR","SPAN","DIV","OL","UL","LI","IMG","DETAILS","SUMMARY","A","HR"]);
+  // Strict public static content, no document scripts, forms or event handlers.
+  for(const node of nodes){
+   for(const item of [node,...node.querySelectorAll("*")]){
+    if(!permitted.has(item.tagName)||[...item.attributes].some(a=>/^on/i.test(a.name)||["srcdoc","srcset","style"].includes(a.name)))throw Error("THCS_A25_ELEMENT");
+    for(const attr of ["href","src"]){
+     if(!item.hasAttribute(attr))continue;
+     const url=new URL(item.getAttribute(attr),source.href);
+     if(url.origin!==location.origin||!url.pathname.startsWith(lower[1])||!["http:","https:"].includes(url.protocol))throw Error("THCS_A25_LINK");
+     item.setAttribute(attr,url.href);
+    }
+    // The historical IDs remain on the source page. Avoid collisions with
+    // the open library; local links still address their original source.
+    if(item.id)item.id="slm-modal-"+q.id.toLowerCase()+"-"+item.id;
+   }
+   card.append(document.importNode(node,true));
+  }
+  const children=[...card.children];
+  const start=deep?children.findIndex(e=>e.matches("h2")&&/^Đề/u.test(e.textContent.trim())):children.findIndex(e=>e.matches("p")&&e.textContent.trim()==="Bài mẫu");
+  if(start<0)throw Error("THCS_A25_STEM");
+  let stop=start+1;
+  for(;stop<children.length;stop++){
+   const e=children[stop];
+   if(deep?e.matches("h2"):e.matches("p")&&e.firstElementChild?.matches("strong")&&/^(Cách nghĩ|Ý tưởng cốt lõi|Lời giải|Điều cần rút ra)/u.test(e.textContent.trim()))break;
+  }
+  if(stop<=start+1)throw Error("THCS_A25_STEM_EMPTY");
+  const stem=el("div","slm-r3-anchor-stem");stem.dataset.slmTutorPublicStem="1";
+  children[start].before(stem);for(const node of children.slice(start,stop))stem.append(node);
+  // Canonical public stem only: snapshot before MathJax replaces TeX with
+  // rendered/accessibility nodes. Keep block boundaries and original math.
+  stem.dataset.slmTutorSourceText=[...stem.children].map(n=>n.textContent.trim()).join(" ").replace(/\s+/g," ").trim();
+  return card;
+ }
+ // One Golden dialog for WX, native Written and canonical A25 models.
  let lowerWrittenDialog=null;
  function openLowerWritten(q,trigger,models=false,onClose,nativeNode=null){
   const native=!!nativeNode&&q?.origin==="sgk"&&/^THCS-G[6-9]-CH[IVX]+-B\d+-W\d+$/.test(q.id);
-  if(!native&&(q?.origin!=="legacy"||!/^WX[A-Z0-9-]+$/.test(q.id)))throw Error("THCS_WRITTEN_ID");
+  const a25=models&&q?.origin==="anchor25"&&/^A25-(?:00[1-9]|01[01])$/.test(q.id);
+  if(!native&&!a25&&(q?.origin!=="legacy"||!/^WX[A-Z0-9-]+$/.test(q.id)))throw Error("THCS_WRITTEN_ID");
   const runtime=window.THPT_GOLDEN_RUNTIME,renderer=window.SLMWrittenLibraryV1;
-  if(!runtime?.bindDialog||(!native&&!renderer?.renderItem))throw Error("THCS_WRITTEN_RENDERER");
+  if(!runtime?.bindDialog||(!native&&!a25&&!renderer?.renderItem))throw Error("THCS_WRITTEN_RENDERER");
   if(!lowerWrittenDialog){
    const dialog=el("dialog","thpt-r4-practice-dialog"),bar=el("div","thpt-r4-modal-top"),head=el("div","thpt-r4-modal-heading"),h=el("h2"),close=el("button","topic01-close","Đóng ×"),body=el("div","thpt-r4-modal-main");
    close.type="button";close.dataset.thptModalClose="";close.setAttribute("aria-label","Đóng bài");
@@ -332,10 +392,14 @@
   // Render to a detached staging host so a slow request cannot reopen a
   // closed/replaced item. Attach only the current reviewed card.
   const host=el("div");
-  renderer.renderItem(q.id,host).then(card=>{
+  (a25?renderLowerAnchor25(q):renderer.renderItem(q.id,host)).then(card=>{
    if(d.sequence!==token||!d.dialog.open)return;
    polish(card);d.body.replaceChildren(card);if(window.MathJax?.typesetPromise)window.MathJax.typesetPromise([card]).catch(()=>{});
-  }).catch(()=>{if(d.sequence===token&&d.dialog.open)d.body.replaceChildren(el("p","","Không tải được bài. Đóng cửa sổ và thử lại."));});
+  }).catch(()=>{
+   if(d.sequence!==token||!d.dialog.open)return;
+   d.body.replaceChildren(el("p","","Không tải được bài. Đóng cửa sổ và thử lại."));
+   if(a25){const fallback=el("a","slm-r3-exercise-btn","Mở trang bài mẫu");fallback.href=q.href;d.body.append(fallback);}
+  });
  }
  // Cross-path navigation is scoped to published THCS Written pages.
  const writtenReturnKey="slm-written-return-v1";
