@@ -948,6 +948,12 @@
     };
     const run=()=>{
      const query=fold(input.value),q=parse(input.value),type=kind?.value||"all";
+     const activeGrade=list.dataset.slmR3SearchGrade;
+     if(activeGrade&&q.grade&&q.grade!==activeGrade){
+      // A named class is an explicit request to switch. Keep the tab and results in sync.
+      list.dispatchEvent(new CustomEvent("slm:select-sgk-grade",{detail:q.grade}));
+     }
+     const gradeFilter=q.grade||activeGrade;
      let visible=0;
      for(const item of items){
       const parent=item.closest("[data-thpt-filter-group]");
@@ -957,7 +963,7 @@
       const topic=Number(item.dataset.thptTopic||0);
       const lessonOnly=item.hasAttribute("data-thpt-search-only");
       const hay=fold((item.dataset.thptFilterText||"")+" "+item.textContent);
-      const compatible=(!q.grade||grade===q.grade)&&(!q.chapter||chapter===q.chapter)&&
+      const compatible=(!gradeFilter||grade===gradeFilter)&&(!q.chapter||chapter===q.chapter)&&
        (!q.lesson||lesson===q.lesson)&&(!q.topic||topic===q.topic);
       // A grade/chapter query returns chapter cards; a lesson query returns direct lesson links.
       const showLesson=Boolean(q.lesson||(q.words.length&&query));
@@ -974,9 +980,9 @@
      }
      if(counter)counter.textContent=query
       ?visible+" kết quả phù hợp · Chỉ mục có học liệu hoặc đang đối chiếu"
-      :items.filter(x=>!x.hasAttribute("data-thpt-search-only")).length+" mục";
+      :activeGrade?visible+" chương":items.filter(x=>!x.hasAttribute("data-thpt-search-only")).length+" mục";
     };
-    input.addEventListener("input",run);kind?.addEventListener("change",run);run();
+    input.addEventListener("input",run);list.addEventListener("slm:filter-sgk",run);kind?.addEventListener("change",run);run();
    }
    for(const [selector,correct,good,bad] of [
     ["[data-thpt-core]","-3","Đúng. Hoành độ đỉnh h = −3.","Chưa đúng. So sánh với (x − h)² + k: h = −3."],

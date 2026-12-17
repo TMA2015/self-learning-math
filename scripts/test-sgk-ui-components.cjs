@@ -89,6 +89,50 @@ async function submit(page,card,item){
   const back=async()=>{await settled();await p.goBack({waitUntil:"domcontentloaded"});await settled();};
   const scheme=async theme=>p.locator("body").evaluate((b,t)=>b.dataset.mdColorScheme=t,theme);
   const fit=async()=>assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),"Overflow "+p.url());
+  // Class changes preserve the search and direct lesson destination; Written
+  // reuses the pre-existing link/dialog and never writes a learner receipt.
+  await go("thpt-preview/sgk/");
+  const catalogSearch=p.locator("#thpt-chapter-search"),catalogCount=p.locator("[data-thpt-filter-count]");
+  const catalogTab=g=>p.getByRole("tab",{name:"Lớp "+g,exact:true});
+  const catalogCards=p.locator("[data-thpt-filter-list=chapter] a[data-thpt-filter-item]:visible");
+  await catalogTab(11).click();
+  assert.equal(await catalogCount.innerText(),"9 chương");
+  await catalogSearch.fill("bài 3");
+  assert.equal(await catalogCount.innerText(),"1 kết quả phù hợp");
+  assert.deepEqual(await catalogCards.evaluateAll(ns=>ns.map(n=>n.getAttribute("href"))),["lop-11/chuong-i/bai-3/"]);
+  assert.equal(await p.locator("[data-thpt-sgk-supplement]:visible").count(),0);
+  await catalogTab(11).press("ArrowRight");
+  assert.equal(await catalogTab(12).getAttribute("aria-selected"),"true");
+  assert.deepEqual(await catalogCards.evaluateAll(ns=>ns.map(n=>n.getAttribute("href"))),["lop-12/chuong-i/bai-3/"]);
+  await catalogSearch.fill("lớp 10, bài 3");
+  assert.equal(await catalogTab(10).getAttribute("aria-selected"),"true");
+  assert.deepEqual(await catalogCards.evaluateAll(ns=>ns.map(n=>n.getAttribute("href"))),["chuong-ii/bai-3/"]);
+  await catalogTab(12).click();
+  assert.equal(await catalogSearch.inputValue(),"bài 3");
+  await catalogSearch.fill("khong-co-bai-nay");
+  assert.equal(await catalogCount.innerText(),"0 kết quả phù hợp");
+  assert.equal(await catalogCards.count(),0);
+  await catalogSearch.fill("");
+  assert.equal(await catalogCount.innerText(),"6 chương");await fit();
+  const writtenNav=p.locator("[data-slm-r3-exercise-nav] [data-slm-r3-written-nav]");
+  await go("thpt-preview/sgk/chuong-ii/luyen-tap/");
+  await writtenNav.waitFor();
+  assert.equal(await writtenNav.getAttribute("href"),"/thpt-preview/thu-vien/tu-luan-chuong-ii/");
+  assert.equal(await p.getByRole("link",{name:"Mở bài tự luận",exact:true}).count(),0);
+  for(const [route,name] of [["thpt-preview/sgk/lop-12/chuong-i/luyen-tap/","Tự luận Toán 12 Chương I"],["thpt-preview/chuyen-de/cd03/luyen-tap/","Tự luận Chuyên đề 03"]]){
+   await go(route);
+   await writtenNav.waitFor();assert.equal(await writtenNav.innerText(),"Tự luận");
+   const count=await receipts(p);
+   await writtenNav.press("Enter");
+   const written=p.getByRole("dialog",{name,exact:true});await written.waitFor();
+   await written.locator("[data-thpt-canonical-item]").first().waitFor();
+   await written.locator("[data-thpt-modal-close]").press("Escape");
+   await written.waitFor({state:"hidden"});
+   assert(await writtenNav.evaluate(n=>document.activeElement===n),"Written keyboard focus returns to the top action");
+   assert.equal(await receipts(p),count,"Opening Written must not record a result");
+   await fit();
+  }
+  console.log("PASS THPT class search and top Written entry",engine,width);
   // Compare the existing actual SGK END skin with the mixed formative review.
   const controlSkin=async n=>n.evaluate(el=>{
    const s=getComputedStyle(el);return Object.fromEntries(["fontSize","fontWeight","fontFamily","lineHeight","minHeight","height","paddingTop","paddingRight","paddingBottom","paddingLeft","borderRadius","borderColor","backgroundColor","color"].map(k=>[k,s[k]]));

@@ -669,6 +669,21 @@
       tile.append(head,foot);surface.after(tile);
      }
     }
+    if(!lower){
+     const entry=surface.parentElement.querySelector("[data-slm-r3-written-entry] [data-slm-r3-written-open]");
+     const writtenLinks=data?article.querySelector("[data-slm-r3-written-entry] .slm-r3-written-links"):null;
+     const links=[...writtenLinks?.querySelectorAll("a")||[]];
+     if(entry||links.length===1){
+      const action=entry||links[0],card=action.closest("[data-slm-r3-written-entry]");
+      action.classList.add("slm-r3-exercise-btn");action.dataset.slmR3WrittenNav="1";action.textContent="Tự luận";
+      nav.insertBefore(action,nav.lastElementChild);card.remove();
+     }else if(links.length>1){
+      const card=writtenLinks.closest("[data-slm-r3-written-entry]");
+      card.id="bai-tu-luan-chuong";card.tabIndex=-1;
+      const action=makeLink("Tự luận","#"+card.id);action.dataset.slmR3WrittenNav="1";
+      nav.insertBefore(action,nav.lastElementChild);
+     }
+    }
     // Exact route duplicates and the old intro above the Topic grid are not learning items.
     for(const p of article.querySelectorAll(":scope > p")){
      const links=[...p.querySelectorAll("a")];
@@ -991,11 +1006,15 @@
   if(sgk){
    const grades=[...list.querySelectorAll(":scope > details[data-thpt-grade]")];if(grades.length===3){
     const rail=el("div","slm-r3-catalog-tabs");rail.setAttribute("role","tablist");rail.setAttribute("aria-label","Chọn lớp");let active="10";
-    const sync=()=>{const searching=!!input.value.trim();list.dataset.r3Searching=String(searching);rail.hidden=searching;
-     grades.forEach(g=>{g.dataset.r3GradeActive=String(g.dataset.thptGrade===active);g.open=true});
+    const quick=[...article.querySelectorAll(":scope > p")].find(p=>p.textContent.trim().startsWith("Liên kết nhanh Toán 10"));
+    const sync=()=>{const searching=!!input.value.trim();list.dataset.r3Searching=String(searching);list.dataset.slmR3SearchGrade=active;
+     if(quick)quick.hidden=searching||active!=="10";
+     grades.forEach(g=>{g.dataset.r3GradeActive=String(g.dataset.thptGrade===active);g.open=true;
+      for(const extra of g.querySelectorAll("[data-thpt-sgk-supplement]"))extra.hidden=searching;});
      [...rail.children].forEach(b=>{const on=b.dataset.grade===active;b.setAttribute("aria-selected",String(on));b.tabIndex=on?0:-1})};
-    for(const g of grades){const b=el("button","","Lớp "+g.dataset.thptGrade);b.type="button";b.dataset.grade=g.dataset.thptGrade;b.setAttribute("role","tab");g.id=g.id||"slm-grade-"+g.dataset.thptGrade;b.setAttribute("aria-controls",g.id);b.onclick=()=>{active=b.dataset.grade;sync()};b.onkeydown=e=>{if(!["ArrowLeft","ArrowRight","Home","End"].includes(e.key))return;e.preventDefault();const bs=[...rail.children],i=bs.indexOf(b),n=e.key==="Home"?0:e.key==="End"?bs.length-1:(i+(e.key==="ArrowLeft"?-1:1)+bs.length)%bs.length;bs[n].click();bs[n].focus()};rail.append(b)}
-    list.before(rail);input.addEventListener("input",sync);sync();
+    for(const g of grades){const b=el("button","","Lớp "+g.dataset.thptGrade);b.type="button";b.dataset.grade=g.dataset.thptGrade;b.setAttribute("role","tab");g.id=g.id||"slm-grade-"+g.dataset.thptGrade;b.setAttribute("aria-controls",g.id);b.onclick=()=>{active=b.dataset.grade;input.value=input.value.replace(/\bl[ớo]p\s*(10|11|12)\b/iu,"").replace(/^\s*[,;·]\s*/u,"").trim();sync();list.dispatchEvent(new Event("slm:filter-sgk"));};b.onkeydown=e=>{if(!["ArrowLeft","ArrowRight","Home","End"].includes(e.key))return;e.preventDefault();const bs=[...rail.children],i=bs.indexOf(b),n=e.key==="Home"?0:e.key==="End"?bs.length-1:(i+(e.key==="ArrowLeft"?-1:1)+bs.length)%bs.length;bs[n].click();bs[n].focus()};rail.append(b)}
+    list.addEventListener("slm:select-sgk-grade",e=>{if(grades.some(g=>g.dataset.thptGrade===e.detail)){active=e.detail;sync()}});
+    list.before(rail);input.addEventListener("input",sync);sync();list.dispatchEvent(new Event("slm:filter-sgk"));
    }
   }else{
    // One real grid of the original links, not nested details content boxes.

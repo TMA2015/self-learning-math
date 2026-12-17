@@ -16,6 +16,7 @@ const UI=new Set([
  "docs/assets/javascripts/floating-ai-tutor-v1.js","docs/assets/javascripts/written-exercise-library-v1.js",
  "docs/assets/javascripts/local-progress-backup-ui-v1.js",
  "docs/assets/javascripts/thpt-r3-catalog-v1.js","docs/assets/javascripts/thpt-topic01-release-tabs-v1.js",
+ "docs/assets/javascripts/thpt-r4-preview.js","docs/assets/javascripts/thpt-g12-golden-formative-modal-v1.js",
  "docs/assets/javascripts/thpt-g11-supplement-p99-p109-r00.js",
  "docs/assets/stylesheets/thpt-r3-catalog-v1.css","docs/assets/stylesheets/thpt-topic01-release-v1.css","hooks/topic_markdown_fixes.py",
  "scripts/assemble-thpt-site.cjs","scripts/build-thpt-shared-exercise-projection.py",
