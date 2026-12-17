@@ -26,16 +26,16 @@ def start(browser,width,height):
     ctx=browser.new_context(viewport={"width":width,"height":height},accept_downloads=True)
     page=ctx.new_page()
     page.goto(page_url,wait_until="domcontentloaded")
-    page.locator('[data-math-progress-dashboard][data-progress-ready="true"]').wait_for(timeout=30000)
+    page.locator('[data-thcs-journey-read="progress"][data-journey-ready="true"]').wait_for(timeout=30000)
     page.locator('[data-math-progress-backup][data-backup-ready="true"]').wait_for(timeout=30000)
     return ctx,page
 with sync_playwright() as pw:
     browser=pw.chromium.launch(executable_path=CHROME,headless=True,args=["--no-sandbox","--disable-dev-shm-usage"])
     # R2-A: an empty browser is not a storage failure; show honest zeroes.
     empty_ctx,empty=start(browser,390,844)
-    assert empty.locator(".mpd-stat-value").all_inner_texts()==["Học và thực hành","0","0"]
-    empty_display=empty.locator("[data-math-progress-dashboard]").inner_text()
-    assert "Chưa có kết quả học tập" in empty_display
+    assert empty.locator('[data-progress-metric="ratio"] strong').all_inner_texts()==["0/0","0/0"]
+    empty_display=empty.locator('[data-thcs-journey-read="progress"]').inner_text()
+    assert "Chưa có lượt luyện" in empty_display
     assert "Không đọc được dữ liệu" not in empty_display
     assert empty.evaluate("localStorage.getItem('toan-thcs-practice-v1')") is None
     assert empty.evaluate("localStorage.getItem('toan-thcs-assessment-v1')") is None
@@ -47,9 +47,9 @@ with sync_playwright() as pw:
     seed(bad,{"toan-thcs-practice-v1":"{broken",
               "toan-thcs-assessment-v1":"{broken-readiness"})
     bad.reload(wait_until="domcontentloaded")
-    bad.locator('[data-math-progress-dashboard][data-progress-ready="true"]').wait_for(timeout=30000)
-    assert bad.locator(".mpd-stat-value").all_inner_texts()==["Học và thực hành","—","—"]
-    assert "Không đọc được dữ liệu" in bad.locator("[data-math-progress-dashboard]").inner_text()
+    bad.locator('[data-thcs-journey-read="progress"][data-journey-ready="true"]').wait_for(timeout=30000)
+    assert bad.locator('[data-progress-metric="ratio"] strong').all_inner_texts()==["—","—"]
+    assert "Không đọc được dữ liệu" in bad.locator('[data-thcs-journey-read="progress"]').inner_text()
     assert bad.evaluate("localStorage.getItem('toan-thcs-practice-v1')")=="{broken"
     assert bad.evaluate("localStorage.getItem('toan-thcs-assessment-v1')")=="{broken-readiness"
     bad_ctx.close()
@@ -59,47 +59,26 @@ with sync_playwright() as pw:
     a.on("pageerror",lambda e:errors.append(str(e)))
     seed(a,entries)
     a.reload(wait_until="domcontentloaded")
-    a.locator('[data-math-progress-dashboard][data-progress-ready="true"]').wait_for(timeout=30000)
-    values=a.locator(".mpd-stat-value").all_inner_texts()
-    assert values==["Học và thực hành","3","1"],values
-    assert a.locator(".mpd-stat").count()==3
-    assert a.locator('.mpd-stat[data-lane="core"]').count()==1
-    core_card=a.locator('.mpd-stat[data-lane="core"]')
-    assert core_card.get_by_role("heading",name="1 · Core theo chặng",exact=True).count()==1
-    assert "Học và thực hành" in core_card.inner_text()
-    assert "những câu hỏi ngắn" in core_card.inner_text()
-    assert a.locator('.mpd-stat[data-lane="practice"]').get_by_role("heading",name="2 · Luyện tập theo chuyên đề",exact=True).count()==1
-    assert "Tổng số lượt trả lời câu hỏi Core theo chặng và khi luyện tập theo chuyên đề; có tính lượt làm lại." in a.locator('.mpd-stat[data-lane="practice"]').inner_text()
-    assert "Trong bài học (Core)" not in a.locator("[data-math-progress-dashboard]").inner_text()
-    assert "Học và thử" not in a.locator("[data-math-progress-dashboard]").inner_text()
-    assert "bộ đếm cũ" not in a.locator("[data-math-progress-dashboard]").inner_text()
-    assert "Taxonomy v2" not in a.locator("[data-math-progress-dashboard]").inner_text()
+    a.locator('[data-thcs-journey-read="progress"][data-journey-ready="true"]').wait_for(timeout=30000)
+    assert a.locator('[data-progress-metric="ratio"] strong').all_inner_texts()==["0/0","0/0"]
+    old=a.locator("summary",has_text="Số liệu chung đã lưu")
+    old.click()
+    assert a.get_by_text("2/3 lượt đúng trong bộ đếm chung.",exact=True).is_visible()
+    assert a.get_by_text("1 lượt nộp trong lịch sử tự kiểm tra đã lưu.",exact=True).is_visible()
     # Both summary panels must have an identical top/bottom on wide screens.
-    panels=a.locator(".mpd-columns > .mpd-panel")
+    panels=a.locator(".mpd-journey-columns > .mpd-panel")
     assert panels.count()==2
     boxes=[panels.nth(i).bounding_box() for i in range(2)]
     assert all(boxes),boxes
     assert abs(boxes[0]["y"]-boxes[1]["y"])<=2,boxes
     assert abs(boxes[0]["height"]-boxes[1]["height"])<=2,boxes
     assert abs(boxes[0]["width"]-boxes[1]["width"])<=2,boxes
-    assert a.locator(".mpd-activity-list").count()==1
-    assert "Taxonomy" not in a.locator("[data-math-progress-dashboard]").inner_text()
-    # Raw Markdown must not leak from mixed HTML/Markdown containers.
-    assert a.get_by_role("heading",name="Tiếp tục học",exact=True).count()==1
+    assert a.locator(".mpd-activity-list").count()==0 # Old self-check, no verified journey.
     assert a.get_by_role("heading",name="Sao lưu và khôi phục tiến độ",exact=True).count()==1
-    links={
-        "Học theo lớp 6–9":"/hoc-theo-lop/",
-        "Luyện tập theo Chuyên đề":"/kien-thuc/",
-        "Bản đồ kỹ năng":"/ban-do-ky-nang/"
-    }
-    for label,suffix in links.items():
-        link=a.get_by_role("link",name=label,exact=True)
-        assert link.count()==1,(label,link.count())
-        assert link.get_attribute("href").endswith(suffix),(label,link.get_attribute("href"))
-    rendered=a.locator(".math-progress-page").inner_text()
-    assert "## Tiếp tục học" not in rendered
-    assert "## Sao lưu và khôi phục tiến độ" not in rendered
-    assert "[**Học theo lớp" not in rendered
+    for lane,suffix in (("sgk","/hoc-theo-lop/"),("topic","/kien-thuc/")):
+        link=a.locator(f'[data-thcs-journey="{lane}"] a').first
+        assert link.get_attribute("href").endswith(suffix)
+    assert "## Sao lưu và khôi phục tiến độ" not in a.locator(".math-progress-page").inner_text()
     with a.expect_download() as download_event:
         a.get_by_role("button",name="Tải tệp sao lưu",exact=True).click()
     download=download_event.value
@@ -165,8 +144,8 @@ with sync_playwright() as pw:
     assert restore.is_disabled()
     assert b.evaluate("localStorage.getItem('toan-thcs-practice-v1')")==entries["toan-thcs-practice-v1"]
     b.reload(wait_until="domcontentloaded")
-    b.locator('[data-math-progress-dashboard][data-progress-ready="true"]').wait_for(timeout=30000)
-    panels=b.locator(".mpd-columns > .mpd-panel")
+    b.locator('[data-thcs-journey-read="progress"][data-journey-ready="true"]').wait_for(timeout=30000)
+    panels=b.locator(".mpd-journey-columns > .mpd-panel")
     assert panels.count()==2
     first,second=[panels.nth(i).bounding_box() for i in range(2)]
     assert first and second and second["y"]>=first["y"]+first["height"]+2,(first,second)
@@ -175,6 +154,6 @@ with sync_playwright() as pw:
     assert not errors,errors
     ctx_b.close()
     browser.close()
-print("PASS: Math dashboard R2-A clearly distinguishes Core, shared Core/Practice answers and submitted Readiness; no Taxonomy jargon.")
+print("PASS: Two learner journeys, separate self-check history and unassigned legacy totals; no Taxonomy jargon.")
 print("PASS: hashed JSON backup exports from PC and restores to independent mobile browser without overwriting prior history by default.")
 print("PASS: replace gated on an explicit pre-download and consent; tampered JSON blocked; mobile no overflow.")

@@ -1193,6 +1193,30 @@ def _thcs_progress_index():
     return {"schema":"slm-thcs-progress-read-v1","chapters":result,"skill_labels":labels}
 
 
+def _thcs_progress_details():
+    # Keep the published read index byte-compatible for existing consumers.
+    # This second projection contains titles/routes and public IDs/versions only.
+    import re
+    from pathlib import Path
+    checks={}
+    for (grade,roman),profile in _thcs_active_profiles().items():
+        end=_thcs_preview(grade,roman)[1]["tu-kiem-tra-chuong"]
+        checks[f'{grade}:{profile["chapter"]}']={row["item_id"]:end["items"][row["item_id"]]["content_version"]
+                        for rows in end["placements"].values() for row in rows}
+    # The lesson catalog remains the single source of topic names and grouping.
+    from html import unescape
+    catalog_path=Path(__file__).resolve().parents[1]/"docs/kien-thuc/index.md"
+    catalog=catalog_path.read_text(encoding="utf-8")
+    topics=[]
+    for group, fragment in re.findall(r'<details class="library-cluster"[^>]*><summary><span class="library-cluster-info"><strong>([^<]+)</strong>(.*?)</details>',catalog,re.S):
+        for slug,title in re.findall(r'href="([0-9]{2}-[a-z0-9-]+)/"><span class="library-topic-number">[0-9]+</span><span class="library-topic-name">([^<]+)</span>',fragment):
+            topics.append({"slug":slug,"title":unescape(title),"group":unescape(group),
+                           "route":f"../kien-thuc/{slug}/"})
+    if sorted(row["slug"] for row in topics)!=list(_THCS_WRITTEN_TOPICS):
+        raise RuntimeError("THCS progress topic catalog mismatch")
+    return {"schema":"slm-thcs-progress-details-v1","topics":topics,"self_checks":checks}
+
+
 def on_post_page(output, page, config, **kwargs):
     """Generated public exercise projection, not an editable learner source."""
     import json
@@ -1205,7 +1229,12 @@ def on_post_page(output, page, config, **kwargs):
         payload=payload.replace("<","\\u003c").replace(">","\\u003e").replace("&","\\u0026")
         if output.count("</head>")!=1 or 'id="slm-thcs-progress-index"' in output:
             raise RuntimeError("THCS progress read index boundary")
-        return output.replace("</head>",'<script type="application/json" id="slm-thcs-progress-index">'+payload+'</script></head>',1)
+        detail=""
+        if src=="tien-do-hoc-tap/index.md":
+            data=json.dumps(_thcs_progress_details(),ensure_ascii=False,sort_keys=True,separators=(",",":"))
+            data=data.replace("<","\\u003c").replace(">","\\u003e").replace("&","\\u0026")
+            detail='<script type="application/json" id="slm-thcs-progress-details">'+data+'</script>'
+        return output.replace("</head>",'<script type="application/json" id="slm-thcs-progress-index">'+payload+'</script>'+detail+'</head>',1)
     match=re.fullmatch(r"hoc-theo-lop/lop-([6-9])/chuong-(i|ii|iii|iv|v|vi|vii|viii|ix|x)/(bai-\d+|luyen-tap|tu-kiem-tra-chuong|tu-luan)\.md",src)
     if match:
         grade,roman,part=int(match.group(1)),match.group(2),match.group(3)

@@ -7,7 +7,7 @@
     let raw;
     try{raw=storage.getItem(key);}catch(_){return {state:"unavailable"};}
     if(raw===null)return {state:"empty"};
-    try{return {state:"ok",value:JSON.parse(raw)};}catch(_){return {state:"invalid"};}
+    try{const value=JSON.parse(raw);return value&&typeof value==="object"&&!Array.isArray(value)?{state:"ok",value}:{state:"invalid"};}catch(_){return {state:"invalid"};}
   };
   const summarize=(storage)=>{
     const practice=parse(storage,"toan-thcs-practice-v1");
@@ -34,7 +34,7 @@
   };
   // Only explicit route-bound receipts are attributable to the SGK journey.
   // Legacy shared counters have no route; do not subtract or relabel them as Topic.
-  const summarizeSgk=(storage,index)=>{
+  const summarizeSgk=(storage,index,separateChecks=true)=>{
     if(index?.schema!=="slm-thcs-progress-read-v1"||!Array.isArray(index.chapters))throw Error("Invalid SGK progress index");
     const parsed=parse(storage,"toan-thcs-practice-v1"),known=new Map(),chapters=[];
     for(const c of index.chapters){
@@ -49,15 +49,26 @@
         return row;
       });
       const chapter={grade:c.grade,chapter:c.chapter,title:c.title,lessons};
-      known.set(prefix,{items,chapter});chapters.push(chapter);
+      known.set(prefix,{items,chapter,selfCheck:safeObj(index.self_checks?.[c.grade+":"+c.chapter])});chapters.push(chapter);
     }
-    let attempts=0,right=0,latest=null,unmatched=0;
+    let attempts=0,right=0,latest=null,latestWrong=null,unmatched=0;
+    const selfChecks=[];
     const data=safeObj(parsed.value);
     for(const [receiptId,receipt] of Object.entries(safeObj(data.thpt_submission_receipts))){
       const match=/^thpt-sgk-g[6-9]-ch[ivx]+-/.exec(receiptId);
       if(!match)continue;
       const owner=known.get(match[0]),seen=new Set();
       if(!Array.isArray(receipt?.items))continue;
+      if(separateChecks&&(receipt.activity==="selfcheck"||(!receipt.activity&&receipt.items.length>1))){
+        const rows=receipt.items;
+        const at=Date.parse(receipt.submitted_at);
+        if(owner&&Number.isFinite(at)&&rows.length&&rows.length===Object.keys(owner.selfCheck).length
+          &&new Set(rows.map(q=>q?.id)).size===rows.length
+          &&rows.every(q=>typeof q?.correct==="boolean"&&Object.hasOwn(owner.selfCheck,q.id)&&owner.selfCheck[q.id]===q.version))
+          selfChecks.push({at,correct:rows.filter(q=>q.correct).length,total:rows.length,title:owner.chapter.title});
+        else unmatched+=rows.length;
+        continue;
+      }
       for(const q of receipt.items){
         if(!q||typeof q.correct!=="boolean"||seen.has(q.id))continue;
         seen.add(q.id);
@@ -70,12 +81,46 @@
           l.skills[k].attempts++;if(q.correct)l.skills[k].right++;
         }
         const at=Date.parse(receipt.submitted_at);
-        if(Number.isFinite(at)&&(!latest||at>latest.at))latest={at,title:l.title,route:l.route};
+        if(Number.isFinite(at)){
+          const activity={at,title:l.title,route:l.route};
+          if(!latest||at>=latest.at)latest=activity;
+          if(!q.correct&&(!latestWrong||at>=latestWrong.at))latestWrong=activity;
+        }
       }
     }
-    return {state:parsed.state,chapters,attempts,right,latest,unmatched,skillLabels:safeObj(index.skill_labels),done:chapters.flatMap(c=>c.lessons).filter(l=>l.attempts).length,total:chapters.flatMap(c=>c.lessons).length};
+    return {state:parsed.state,chapters,attempts,right,latest,latestWrong,unmatched,selfChecks,skillLabels:safeObj(index.skill_labels),done:chapters.flatMap(c=>c.lessons).filter(l=>l.attempts).length,total:chapters.flatMap(c=>c.lessons).length};
   };
-  const api=Object.freeze({summarize,summarizeSgk});
+  const summarizeTopics=(storage,index)=>{
+    if(!Array.isArray(index?.topics))throw Error("Invalid topic catalog");
+    const practice=parse(storage,"toan-thcs-practice-v1");
+    const assessments=parse(storage,"toan-thcs-assessment-v1");
+    const records=safeObj(practice.value?.thcs_topic_progress);
+    let latest=null,latestWrong=null,attempts=0,right=0,done=0;
+    const topics=index.topics.filter(topic=>!topic.slug.startsWith("01-")).map(topic=>{
+      const record=safeObj(records[topic.slug]);
+      const n=safeNum(record.attempted),correct=Math.min(n,safeNum(record.correct));
+      attempts+=n;right+=correct;if(n)done++;
+      const activity=event=>{
+        const at=Date.parse(event?.at);
+        if(!n||!Number.isFinite(at))return null;
+        return {at,title:topic.title,route:topic.route+(event.part==="practice"?"bai-tap/":"")};
+      };
+      const recent=activity(Array.isArray(record.recent)?record.recent.at(-1):null);
+      const wrong=record.latest_wrong?.correct===false?activity(record.latest_wrong):null;
+      if(recent&&(!latest||recent.at>=latest.at))latest=recent;
+      if(wrong&&(!latestWrong||wrong.at>=latestWrong.at))latestWrong=wrong;
+      return {...topic,attempts:n,right:correct};
+    });
+    const known=new Map(topics.map(t=>[t.slug,t.title]));
+    const selfChecks=Object.values(safeObj(assessments.value?.assessments)).flatMap(row=>
+      Array.isArray(row?.attempts)?row.attempts.flatMap(a=>{
+        const at=Date.parse(a?.submitted_at);
+        return known.has(a?.topic)&&Number.isFinite(at)&&Number.isSafeInteger(a.total)&&a.total>0&&Number.isSafeInteger(a.correct)&&a.correct>=0&&a.correct<=a.total
+          ?[{at,correct:a.correct,total:a.total,title:known.get(a.topic)}]:[];
+      }):[]);
+    return {state:practice.state,assessmentState:assessments.state,topics,attempts,right,done,latest,latestWrong,selfChecks};
+  };
+  const api=Object.freeze({summarize,summarizeSgk,summarizeTopics});
   if(typeof module!=="undefined"&&module.exports)module.exports=api;
   if(typeof document==="undefined")return;
   const el=(tag,className="",value=null)=>{
@@ -89,88 +134,96 @@
     const d=new Date(s);
     return Number.isNaN(d.getTime())?"Không rõ thời điểm":new Intl.DateTimeFormat("vi-VN",{day:"2-digit",month:"2-digit",year:"numeric"}).format(d);
   };
-  /* R2-A: display what an actual student can use; never rewrite learner history. */
-  const show=(root,result)=>{
+  const progressLink=(title,href)=>{
+    const a=el("a","mpd-action mpd-primary",title);
+    a.href=href;return a;
+  };
+  const fold=title=>{
+    const details=el("details","mpd-journey-fold");
+    details.append(el("summary","",title));return details;
+  };
+  const progressRow=(title,route,right,attempts)=>{
+    const row=el("div","mpd-journey-row"),link=el("a","",title);link.href=route;
+    row.append(link,el("span","",attempts?fmt(right)+"/"+fmt(attempts)+" lượt đúng":"Chưa có kết quả"));
+    return row;
+  };
+  const showProgress=(root,sgk,topic,legacy)=>{
     root.replaceChildren();
-    const state=result.source_states;
-    const problems=[["practice","Core / Luyện tập"],["readiness","Tự kiểm tra"]]
-      .filter(([key])=>["invalid","unavailable"].includes(state[key]))
-      .map(([,label])=>label);
-    const p=(className,copy)=>{
-      const node=el("p",className,copy);
-      return node;
-    };
-    const sectionTitle=el("h2","mpd-section-title","Em đã học những gì?");
-    root.append(sectionTitle,p("mpd-intro","Ba cách học khác nhau. Em có thể học bài, luyện câu hỏi và tự kiểm tra sau khi đã học."));
-    if(problems.length){
-      const warning=p("mpd-warning","Không đọc được dữ liệu "+problems.join(" và ")+" trên thiết bị này. Kết quả cũ không bị xóa hay ghi đè. Em có thể nhờ người lớn kiểm tra phần Sao lưu và khôi phục bên dưới.");
-      warning.setAttribute("role","alert");
-      root.append(warning);
+    const bad=["invalid","unavailable"];
+    if(bad.includes(sgk.state)){
+      const warning=el("p","mpd-warning","Không đọc được dữ liệu luyện tập trên thiết bị này. Tiến độ đã lưu không bị ghi đè.");
+      warning.setAttribute("role","alert");root.append(warning);
     }
-    const count=(key,value)=>state[key]==="ok"?fmt(value):state[key]==="empty"?"0":"—";
-    const grid=el("div","mpd-grid");
-    const card=(lane,title,value,description,actionLabel,href)=>{
-      const box=el("section","mpd-stat");
-      box.dataset.lane=lane;
-      const label=el("h3","mpd-stat-label",title);
-      const number=el("strong","mpd-stat-value",value);
-      if(lane==="core")number.classList.add("mpd-stat-value--text");
-      box.append(label,number,p("",description));
-      if(actionLabel&&href){
-        const link=el("a","mpd-stat-link",actionLabel);
-        link.href=href;
-        box.append(link);
+    const grid=el("div","mpd-journey-columns");
+    for(const [id,title,stats,url,unitLabel,total] of [
+      ["sgk","Theo SGK",sgk,"../hoc-theo-lop/","Bài đã luyện",sgk.total],
+      ["topic","Theo Chuyên đề",topic,"../kien-thuc/","Chuyên đề đã luyện",topic.topics.length]
+    ]){
+      const box=el("section","mpd-panel");box.dataset.thcsJourney=id;
+      box.append(el("h2","",title));
+      const metrics=el("div","mpd-journey-metrics");
+      for(const [key,label,value] of [
+        ["units",unitLabel,fmt(stats.done)+"/"+fmt(total)],
+        ["ratio","Lượt đúng / lượt trả lời",fmt(stats.right)+"/"+fmt(stats.attempts)],
+        ["accuracy","Tỷ lệ đúng",stats.attempts?Math.round(100*stats.right/stats.attempts)+"%":"—"]
+      ]){
+        const cell=el("div");cell.dataset.progressMetric=key;
+        cell.append(el("small","",label),el("strong","",bad.includes(stats.state)?"—":value));metrics.append(cell);
+      }
+      box.append(metrics);
+      if(stats.latest)box.append(el("p","","Gần nhất: "+stats.latest.title+" · "+safeDate(stats.latest.at)));
+      else if(!bad.includes(stats.state))box.append(el("p","","Chưa có lượt luyện được ghi nhận cho nhánh này."));
+      box.append(progressLink(stats.latest?"Mở lại nội dung gần nhất":"Chọn nội dung để học",stats.latest?.route||url));
+      if(stats.latestWrong){
+        const review=el("a","mpd-stat-link","Ôn lại chỗ sai: "+stats.latestWrong.title);
+        review.href=stats.latestWrong.route;box.append(review);
       }
       grid.append(box);
-    };
-    card("core","1 · Core theo chặng","Học và thực hành",
-      "Học qua bài giảng, ví dụ và thực hành những câu hỏi ngắn theo từng chặng.",
-      "Vào bài học","../hoc-theo-lop/");
-    card("practice","2 · Luyện tập theo chuyên đề",
-      count("practice",result.practice.attempted),
-      "Tổng số lượt trả lời câu hỏi Core theo chặng và khi luyện tập theo chuyên đề; có tính lượt làm lại.",
-      "Chọn chuyên đề","../luyen-tap/");
-    card("readiness","3 · Tự kiểm tra",
-      count("readiness",result.readiness.submitted),
-      "Số bài tự kiểm tra đã nộp. Đây là số bài, không phải số lượt trả lời câu hỏi.",
-      "Chọn bài để học","../hoc-theo-lop/");
+    }
     root.append(grid);
-    const anyActivity=result.practice.attempted>0||result.readiness.submitted>0;
-    if(!anyActivity&&!problems.length){
-      root.append(p("mpd-empty","Chưa có kết quả học tập được ghi nhận trên thiết bị này. Em có thể chọn một bài học hoặc thử luyện tập để bắt đầu."));
-    }
-    const cols=el("div","mpd-columns");
-    const practices=el("section","mpd-panel");
-    practices.append(el("h2","","Những kỹ năng em đã thực hành"));
-    if(["invalid","unavailable"].includes(state.practice)){
-      practices.append(p("","Chưa thể xem hoạt động luyện tập. Dữ liệu cũ được giữ nguyên."));
-    }else if(!result.practice.skills.length){
-      practices.append(p("","Chưa có kỹ năng nào được ghi nhận. Em có thể bắt đầu từ Học theo lớp."));
-    }else{
-      practices.append(p("","Đã ghi nhận hoạt động với "+fmt(result.practice.skills.length)+" nhóm kỹ năng trong các lượt trả lời câu hỏi."));
-      practices.append(p("mpd-hint","Đây là số nhóm đã luyện, không phải đánh giá em giỏi hay yếu. Để xem kỹ năng cụ thể và ôn thêm, mở Bản đồ kỹ năng."));
-      const link=el("a","mpd-stat-link","Xem Bản đồ kỹ năng");
-      link.href="../ban-do-ky-nang/";
-      practices.append(link);
-    }
-    const checks=el("section","mpd-panel");
-    checks.append(el("h2","","Các lần tự kiểm tra gần đây"));
-    if(["invalid","unavailable"].includes(state.readiness)){
-      checks.append(p("","Chưa thể xem các lần tự kiểm tra. Dữ liệu cũ được giữ nguyên."));
-    }else if(!result.readiness.recent.length){
-      checks.append(p("","Chưa có bài tự kiểm tra đã nộp trên thiết bị này."));
-    }else{
-      const ul=el("ul","mpd-activity-list");
-      for(const [i,r] of result.readiness.recent.entries()){
-        const li=el("li");
-        li.append(el("span","","Lần "+(i+1)+" · "+safeDate(r.at)),el("strong","",fmt(r.correct)+"/"+fmt(r.total)+" câu đúng"));
-        ul.append(li);
+    if(!bad.includes(sgk.state)){
+      if(sgk.attempts+topic.attempts)root.append(el("p","mpd-footnote","Hai nhánh: "+fmt(sgk.right+topic.right)+"/"+fmt(sgk.attempts+topic.attempts)+" lượt đúng trong các lượt luyện tập xác định được."));
+
+      const detail=el("section","mpd-panel");detail.append(el("h2","","Chi tiết luyện tập"));
+      const lower=fold("Theo lớp, chương và bài");
+      for(const grade of [6,7,8,9]){
+        const g=fold("Lớp "+grade);
+        for(const chapter of sgk.chapters.filter(c=>c.grade===grade)){
+          const c=fold("Chương "+chapter.chapter.slice(2)+" · "+chapter.title);
+          for(const l of chapter.lessons)c.append(progressRow(l.title,l.route,l.right,l.attempts));
+          g.append(c);
+        }lower.append(g);
       }
-      checks.append(ul);
+      const topics=fold("Theo mảng kiến thức và chuyên đề"),groups=new Map();
+      for(const t of topic.topics){
+        if(!groups.has(t.group)){const g=fold(t.group);groups.set(t.group,g);topics.append(g);}
+        groups.get(t.group).append(progressRow(t.title,t.route,t.right,t.attempts));
+      }
+      detail.append(lower,topics);root.append(detail);
     }
-    cols.append(practices,checks);
-    root.append(cols);
-    root.append(p("mpd-footnote","Số lượt trả lời câu hỏi là một chỉ số chung cho Core theo chặng và Luyện tập theo chuyên đề. Bài tự kiểm tra đã nộp được thống kê riêng, không cộng chung hai loại. Chỉ hiển thị hoạt động trên thiết bị này, không phải điểm thành thạo. Số liệu 7/30 ngày sẽ được bổ sung khi có đủ thời gian từng lượt."));
+    const history=fold("Tự kiểm tra đã nộp");
+    for(const [label,rows,state] of [["SGK",sgk.selfChecks,sgk.state],["Chuyên đề",topic.selfChecks,topic.assessmentState]]){
+      history.append(el("h3","",label));
+      if(bad.includes(state))history.append(el("p","","Không đọc được lịch sử của nhánh này."));
+      else if(!rows.length)history.append(el("p","","Chưa có bài nộp được xác định."));
+      else {
+        const list=el("ul","mpd-activity-list");
+        for(const row of rows.slice().sort((a,b)=>b.at-a.at).slice(0,5)){
+          const item=el("li");item.append(el("span","",row.title+" · "+safeDate(row.at)),el("strong","",fmt(row.correct)+"/"+fmt(row.total)+" câu đúng"));list.append(item);
+        }
+        history.append(el("p","",fmt(rows.length)+" lượt nộp đang được lưu trên thiết bị."),list);
+      }
+    }
+    history.append(el("p","mpd-footnote","Đề giấy và bài tự luận tự đối chiếu không được tính vào điểm tự kiểm tra tương tác."));
+    root.append(history);
+    if(legacy.practice.attempted||legacy.readiness.submitted||sgk.unmatched){
+      const prior=fold("Số liệu chung đã lưu");
+      prior.append(el("p","","Lịch sử cũ và lượt chưa đủ thông tin vẫn được giữ nguyên. Số liệu chung có thể trùng với số liệu theo nhánh; không cộng hai phần."));
+      if(legacy.practice.attempted)prior.append(el("p","",fmt(legacy.practice.correct)+"/"+fmt(legacy.practice.attempted)+" lượt đúng trong bộ đếm chung."));
+      if(legacy.readiness.submitted)prior.append(el("p","",fmt(legacy.readiness.submitted)+" lượt nộp trong lịch sử tự kiểm tra đã lưu."));
+      if(sgk.unmatched)prior.append(el("p","",fmt(sgk.unmatched)+" lượt SGK thuộc phiên bản chưa đối chiếu."));
+      root.append(prior);
+    }
   };
   const showJourney=(root,result,skillsOnly)=>{
     root.replaceChildren();
@@ -218,15 +271,19 @@
   const boot=()=>{
     const indexNode=document.getElementById("slm-thcs-progress-index");
     if(indexNode)for(const root of document.querySelectorAll("[data-thcs-journey-read]")){
-      try{showJourney(root,summarizeSgk(localStorage,JSON.parse(indexNode.textContent)),root.dataset.thcsJourneyRead==="skills");root.dataset.journeyReady="true";}
-      catch(err){root.replaceChildren(el("p","mpd-warning","Chưa thể đọc tiến độ theo SGK. Thống kê cũ vẫn được giữ nguyên."));root.dataset.journeyReady="error";}
-    }
-    document.querySelectorAll("[data-math-progress-dashboard]").forEach(root=>{
       try{
-        show(root,summarize(localStorage));
-        root.dataset.progressReady="true";
-      }catch(err){root.replaceChildren(el("p","mpd-warning","Chưa mở được thống kê trên trình duyệt này: "+err.message));root.dataset.progressReady="error";}
-    });
+        const index=JSON.parse(indexNode.textContent),skills=root.dataset.thcsJourneyRead==="skills";
+        if(!skills){
+          const details=JSON.parse(document.getElementById("slm-thcs-progress-details").textContent);
+          if(details?.schema!=="slm-thcs-progress-details-v1")throw Error("Invalid progress details");
+          index.topics=details.topics;index.self_checks=details.self_checks;
+        }
+        const sgk=summarizeSgk(localStorage,index,!skills);
+        if(skills)showJourney(root,sgk,true);
+        else showProgress(root,sgk,summarizeTopics(localStorage,index),summarize(localStorage));
+        root.dataset.journeyReady="true";
+      }catch(err){root.replaceChildren(el("p","mpd-warning","Chưa thể đọc tiến độ. Dữ liệu đã lưu không bị thay đổi."));root.dataset.journeyReady="error";}
+    }
   };
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot);
   else boot();

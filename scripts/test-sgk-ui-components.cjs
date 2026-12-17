@@ -352,13 +352,13 @@ async function submit(page,card,item){
    for(let i=0;i<chunks.length;i++)console.log("GOLDEN_VISUAL_CHUNK "+name+" "+i+" "+chunks[i]);
    console.log("GOLDEN_VISUAL_END "+name);
   };
-  for(const [route,kind,ready] of [["ban-do-ky-nang/","skills",'[data-skill-map-v2-controlled][data-skill-map-ready="true"]'],["tien-do-hoc-tap/","progress",'[data-math-progress-dashboard][data-progress-ready="true"]']]){
+  for(const [route,kind,ready] of [["ban-do-ky-nang/","skills",'[data-skill-map-v2-controlled][data-skill-map-ready="true"]'],["tien-do-hoc-tap/","progress",'[data-thcs-journey-read="progress"][data-journey-ready="true"]']]){
    await go(route);const support=p.locator('article[data-slm-r3-support="'+kind+'"]');await support.locator(ready).waitFor({timeout:30000});
    await support.locator('[data-thcs-journey-read][data-journey-ready="true"]').waitFor();
    assert.equal(await support.locator("details.slm-r3-support-help[open]").count(),0);
    const help=support.locator("details.slm-r3-support-help").first();await help.locator("summary").click();assert(await help.getAttribute("open")!==null);await help.locator("summary").click();
    if(kind==="progress"){
-    assert(await support.locator("[data-math-progress-dashboard]").evaluate(n=>Boolean(n.compareDocumentPosition(document.querySelector("[data-thcs-journey-read]"))&Node.DOCUMENT_POSITION_FOLLOWING)));
+    assert(await support.locator('[data-thcs-journey-read="progress"]').evaluate(n=>Boolean(n.compareDocumentPosition(document.querySelector("[data-math-progress-backup]"))&Node.DOCUMENT_POSITION_FOLLOWING)));
     await support.locator('[data-math-progress-backup][data-backup-ready="true"]').waitFor();
     assert(await support.locator("[data-math-progress-backup]").isVisible());
     const restoreMode=support.locator("[data-math-progress-backup] select");
@@ -674,11 +674,13 @@ async function submit(page,card,item){
   await micro.waitFor({state:"visible"});
   const q=JSON.parse(fs.readFileSync("docs/assets/data/practice/02-so-va-phep-tinh-micro-v1.json","utf8")).questions.find(q=>q.id==="NUM02MICRO_001");
   const count=()=>p.evaluate(id=>JSON.parse(localStorage.getItem("toan-thcs-practice-v1")||"{}").questions?.[id]?.attempted||0,q.id);
-  const beforeMicro=await count();
+  const microProgress=()=>p.evaluate(()=>JSON.parse(localStorage.getItem("toan-thcs-practice-v1")||"{}").thcs_topic_progress?.["02-so-va-phep-tinh"]||{attempted:0,correct:0,recent:[]});
+  const beforeMicro=await count(),beforeMicroProgress=await microProgress(),beforeMicroReceipts=await receipts(p);
   const microSubmit=micro.locator(".thpt-r4-formative-submit"),microLabels=micro.locator("[data-slm-answer-layout]>label");
   assert.equal(await microSubmit.textContent(),"Nộp đáp án");assert.equal(await microLabels.count(),4);
   const order=q.options.map((_,i)=>(i+Number(q.id.slice(-3)))%q.options.length);
   await microLabels.nth(order.indexOf(q.answer)).click();assert.equal(await count(),beforeMicro);
+  assert.deepEqual(await microProgress(),beforeMicroProgress,"No progress write before submission");
   await microSubmit.click();assert.equal(await count(),beforeMicro+1);
   assert.equal(await micro.locator(".thpt-r4-formative-feedback").textContent(),"Đúng!");
   assert.equal(await microSubmit.textContent(),"Làm lại");
@@ -690,7 +692,15 @@ async function submit(page,card,item){
   await microLabels.nth(wrong).click();await microSubmit.click();assert.equal(await count(),beforeMicro+2);
   assert.equal(await micro.locator(".thpt-r4-formative-feedback").textContent(),"Sai.");
   assert(await p.evaluate(id=>JSON.parse(localStorage.getItem("toan-thcs-practice-v1")).questions[id].full_solution_views>0,q.id));
-  console.log("PASS shared CĐ application controls, canonical answer and evidence",engine,width);
+  const topicProgress=await microProgress();
+  assert.equal(topicProgress.attempted,beforeMicroProgress.attempted+2);
+  assert.equal(topicProgress.correct,beforeMicroProgress.correct+1);
+  assert.equal(topicProgress.latest_wrong.question_id,q.id);
+  assert.equal(topicProgress.latest_wrong.part,"knowledge");
+  assert.equal(topicProgress.latest_wrong.correct,false);
+  assert(Number.isFinite(Date.parse(topicProgress.latest_wrong.at)));
+  assert.equal(await receipts(p),beforeMicroReceipts,"CĐ must not emit an SGK receipt");
+  console.log("PASS shared CĐ application controls, canonical answer, journey attribution and evidence",engine,width);
   // THCS C3: all real SGK chapters and reviewed legacy Written/CĐ25 sources.
   // Keep the accepted C2 interaction cases and verify complete navigation.
   await go("luyen-tap/tu-luan/");

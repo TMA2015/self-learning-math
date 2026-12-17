@@ -19,6 +19,14 @@ const UI=new Set([
 const META=new Set(["AGENTS.md","governance/SLM_TECHNICAL_STANDARD.md","governance/SLM_TRANSITION.md","governance/SLM_PROJECT_INSTRUCTIONS.md","governance/SLM_CONTENT_STANDARD.md","governance/TOAN_THCS_MASTER_PLAN.md"]);
 const ACTIVE=new Set([".github/workflows/qa-pr.yml",".github/workflows/thpt-scoped-release-qa.yml",".github/workflows/deploy.yml"]);
 const QA=new Set(["scripts/qa-current-product.cjs","scripts/test-math-actions-isolation-r1.js","scripts/test-math-learner-nav-library-r2-browser.py","scripts/test-thpt-r4-preview-browser.js","scripts/test-sgk-ui-components.cjs","scripts/test-floating-ai-tutor-v1.js","scripts/test-b1-save-failure-r2-browser.py",...ACTIVE]);
+// Separate protected progress scope. The writer and shared scoring runtime
+// must never be accepted as presentation-only, or piggyback on topic releases.
+const progressReader=new Set(["docs/tien-do-hoc-tap/index.md","docs/assets/javascripts/math-progress-dashboard-v1.js"]);
+const progressWriter=new Set(["docs/assets/javascripts/learner-evidence-v1.js","docs/assets/javascripts/thpt-golden-runtime-v1.js"]);
+const progressTests=new Set(["scripts/test-math-progress-backup-v1.js","scripts/test-math-progress-backup-v1-browser.py",
+ "scripts/test-math-learner-nav-library-r2-browser.py","scripts/test-sgk-ui-components.cjs"]);
+const progressSupport=new Set(["docs/assets/stylesheets/thpt-r3-catalog-v1.css","hooks/topic_markdown_fixes.py","scripts/assemble-thpt-site.cjs","scripts/qa-current-product.cjs"]);
+const progressPath=p=>progressReader.has(p)||progressWriter.has(p)||progressTests.has(p)||progressSupport.has(p);
 // Canonical THCS Topic public inputs, not a batch allowlist. Shared
 // topic adapters retain all current learner and data-protection tests.
 const TOPICS=["01-ban-do-chuong-trinh","02-so-va-phep-tinh","03-ti-le-ti-le-thuc","04-bieu-thuc-dai-so","05-7-hang-dang-thuc","06-phan-tich-da-thuc","07-phan-thuc-dai-so","08-phuong-trinh-bat-phuong-trinh","09-he-phuong-trinh","10-ham-so-do-thi","11-can-thuc","12-phuong-trinh-bac-hai-viete","13-goc-va-duong-thang","14-tam-giac","15-duong-dong-quy","16-tu-giac","17-thales-dong-dang","18-he-thuc-luong","19-duong-tron","20-hinh-hoc-tong-hop","21-thong-ke","22-dai-luong-dac-trung","23-xac-suat","24-bai-toan-thuc-te","25-tong-hop-on-thi-10"];
@@ -39,12 +47,19 @@ const retiredWorkflow=p=>/^\.github\/workflows\/[^/]+\.ya?ml$/.test(p)&&!ACTIVE.
 function classify(rows){
  const seen=new Set();let ui=false,controls=false,topic=false;
  if(!rows.length)return {scope:"METADATA",deploy:false};
+ if(rows.some(([,p])=>progressReader.has(p))){
+  for(const [status,p] of rows){
+   if(status!=="M"||!progressPath(p)||seen.has(p))return {scope:"HOLD",deploy:false,reason:p||"invalid progress diff"};
+   seen.add(p);
+  }
+  return {scope:"LEARNER_PROGRESS",deploy:true};
+ }
  for(const [status,p] of rows){
   if(!p||seen.has(p)||!["A","M","D"].includes(status))return {scope:"HOLD",deploy:false,reason:"unknown status or duplicate"};
   seen.add(p);
   if(META.has(p)&&status==="M")continue;
   if(topicInput(status,p)){topic=true;continue;}
-  if(topicQA.has(p)&&status==="M"){controls=true;continue;}
+  if((topicQA.has(p)||progressTests.has(p))&&status==="M"){controls=true;continue;}
   if(UI.has(p)&&status==="M"){ui=true;continue;}
   if(QA.has(p)&&(status==="M"||status==="A"&&["scripts/qa-current-product.cjs","scripts/test-sgk-ui-components.cjs"].includes(p))){controls=true;continue;}
   if(retiredWorkflow(p)&&status==="D"){controls=true;continue;}
@@ -108,7 +123,7 @@ function selfTest(){
  for(const status of ["A","D"])assert.equal(classify([[status,"scripts/test-b1-save-failure-r2-browser.py"]]).scope,"HOLD");
  assert.equal(classify([["M","docs/assets/javascripts/sticky-nav-v1.js"],["M","docs/assets/stylesheets/site-design-system.css"],["A","scripts/test-sgk-ui-components.cjs"]]).scope,"SHARED_UI");
  assert.equal(classify([...ui,["D",".github/workflows/obsolete-example.yml"]]).scope,"SHARED_UI");
- for(const row of [["D",ui[0][1]],["A","unknown"],["M","docs/assets/javascripts/learner-evidence-v1.js"],["M","docs/assets/data/assessment/private.json"],["M","docs/assets/javascripts/thpt-golden-runtime-v1.js"],["M","mkdocs.yml"],["M","docs/tien-do-hoc-tap/index.md"],["M","scripts/guard-w9-candidate-publication-r1.js"],ui[0]])assert.equal(classify([...ui,row]).scope,"HOLD");
+ for(const row of [["D",ui[0][1]],["A","unknown"],["M","docs/assets/javascripts/learner-evidence-v1.js"],["M","docs/assets/data/assessment/private.json"],["M","docs/assets/javascripts/thpt-golden-runtime-v1.js"],["M","mkdocs.yml"],["M","scripts/guard-w9-candidate-publication-r1.js"],ui[0]])assert.equal(classify([...ui,row]).scope,"HOLD");
  assert.equal(classify([["A","prototypes/thcs/content-drafts/new.md"]]).scope,"HOLD_SOURCE");
  assert.equal(classify([["M","docs/thpt-preview/sgk/chuong-i/bai-1.md"]]).scope,"HOLD_SOURCE");
  const topic=[["M","docs/kien-thuc/10-ham-so-do-thi/index.md"],["M",bankRoot+topicManifest(TOPICS[9])],["A",bankRoot+TOPICS[9]+"-supplement-v1.json"]];
@@ -116,6 +131,16 @@ function selfTest(){
  assert.deepEqual(classify([...topic,["M",backupUI]]),{scope:"THCS_TOPIC",deploy:true});
  assert.deepEqual(classify([...topic,["M","docs/assets/stylesheets/thpt-topic01-release-v1.css"]]),{scope:"THCS_TOPIC",deploy:true});
  for(const row of [["D",topic[0][1]],["M","docs/kien-thuc/99-unknown/index.md"],["A",bankRoot+"unknown-v1.json"],["M",bankRoot+"10-ham-so-do-thi-v99.manifest.json"],["M","docs/assets/data/assessment/private.json"],["M","docs/assets/javascripts/learner-evidence-v1.js"],["M","docs/assets/javascripts/thpt-golden-runtime-v1.js"],["A","docs/assets/geometry/13/unknown.svg"],["M","docs/assets/data/written-exercises/written-exercise-library-v1.json"]])assert(classify([...topic,row]).scope.startsWith("HOLD"),row.join(" "));
+ const owned=[...progressReader].map(p=>["M",p]);
+ const progress=[...owned,...[...progressWriter,...progressTests,...progressSupport].map(p=>["M",p])];
+ assert.deepEqual(classify(progress),{scope:"LEARNER_PROGRESS",deploy:true});
+ assert.deepEqual(classify(owned),{scope:"LEARNER_PROGRESS",deploy:true});
+ for(const f of progressWriter)assert.equal(classify([["M",f]]).scope,"HOLD");
+ for(const row of [["A","docs/assets/javascripts/learner-evidence-v1.js"],["D","docs/tien-do-hoc-tap/index.md"],
+   ["M","docs/assets/data/assessment/private.json"],["M","docs/assets/javascripts/local-progress-backup-v1.js"],
+   ["M","docs/assets/javascripts/assessment-engine-v1.js"],["M","docs/ban-do-ky-nang/index.md"],["M","mkdocs.yml"],
+   ["M",".github/workflows/deploy.yml"],["M","unknown"],topic[0],owned[0]])
+  assert.equal(classify([...progress,row]).scope,"HOLD","Protected progress must fail closed: "+row.join(" "));
  console.log("PASS QA plan metadata, shared UI, THCS topic, control and fail-closed source/protected/unknown/delete/duplicate");
 }
 // Validate the actual current bank contract and preserve historical source
@@ -217,10 +242,11 @@ function source(base,head){
  // All published source inputs are unchanged for the presently supported
  // presentation/control scope. This is source custody, not academic review.
  run("node",["scripts/test-thpt-q18-release-test-router.cjs","--published-source"]);
+ if(p.scope==="LEARNER_PROGRESS")run("node",["scripts/test-math-progress-backup-v1.js"]);
  if(p.scope==="THCS_TOPIC")topicSource(base,p.rows);
  console.log("PASS source custody, current READY manifests and V2 handoffs");
 }
-const artifactCheck=`import json,pathlib,re,subprocess
+const artifactCheck=`import json,os,pathlib,re,subprocess
 site=pathlib.Path("site")
 old=subprocess.check_output(["git","rev-parse","origin/gh-pages"],text=True).strip()
 rx=re.compile(r'<script\\b(?=[^>]*\\bid="(slm-(?:sgk|cd01|topic)-public-bank|slm-(?:thcs|r3)-progress-index)")[^>]*>([\\s\\S]*?)</script>')
@@ -236,9 +262,12 @@ old_matches=subprocess.check_output(["git","grep","-l","-E",'id="slm-(sgk|cd01|t
 old_payload_routes={v.split(":",1)[1] for v in old_matches}
 seen={}
 new_payload_routes=set()
+detail_id='id="slm-thcs-progress-details"'
+detail_routes=[]
 for p in site.rglob("index.html"):
     raw=p.read_text(encoding="utf-8")
     route=p.relative_to(site).as_posix()
+    if detail_id in raw: detail_routes.append(route)
     if re.fullmatch(r"(?:hoc-theo-lop/lop-[6-9]|thpt-preview/sgk(?:/lop-1[12])?)/chuong-[ivx]+/bai-\\d+/index\\.html",route):
         assert not re.search(r"<strong\\b[^>]*>\\s*Vận dụng trên giấy[.:]?\\s*</strong>",raw), ("obsolete application label",route)
     cur=extract(raw)
@@ -262,6 +291,27 @@ for p in profiles:
     base=site/"hoc-theo-lop"/f'lop-{p["grade"]}'/f'chuong-{p["roman"]}'
     routes.extend([base/"index.html",*[base/f"bai-{n}"/"index.html" for n in p["lessons"]],*[base/part/"index.html" for part in ("luyen-tap","tu-luan","tu-kiem-tra-chuong")]])
 assert len(routes)==len(set(routes))==307 and all(p.is_file() for p in routes)
+if detail_routes or os.environ.get("SLM_REQUIRE_PROGRESS_DETAILS")=="1":
+    assert detail_routes==["tien-do-hoc-tap/index.html"], ("progress details route boundary",detail_routes)
+    raw=(site/detail_routes[0]).read_text(encoding="utf-8")
+    match=re.findall(r'<script type="application/json" id="slm-thcs-progress-details">([^<]*)</script>',raw)
+    assert len(match)==1
+    detail=json.loads(match[0])
+    assert set(detail)=={"schema","topics","self_checks"} and detail["schema"]=="slm-thcs-progress-details-v1"
+    assert len(detail["topics"])==len({r["slug"] for r in detail["topics"]})==25
+    for r in detail["topics"]:
+        assert set(r)=={"slug","title","group","route"} and all(isinstance(v,str) and v for v in r.values())
+        assert re.fullmatch(r"[0-9]{2}-[a-z0-9-]+",r["slug"]) and r["route"]=="../kien-thuc/"+r["slug"]+"/"
+        assert (site/"kien-thuc"/r["slug"]/"index.html").is_file()
+    checks={}
+    for profile in profiles:
+        p=site/"hoc-theo-lop"/f'lop-{profile["grade"]}'/f'chuong-{profile["roman"]}'/"tu-kiem-tra-chuong/index.html"
+        bank=extract(p.read_text(encoding="utf-8"))["slm-sgk-public-bank"]
+        checks[f'{profile["grade"]}:{profile["chapter"]}']={
+            row["item_id"]:bank["items"][row["item_id"]]["content_version"]
+            for rows in bank["placements"].values() for row in rows}
+    assert len(checks)==39 and detail["self_checks"]==checks,"Progress details include only exact current public IDs/versions"
+    print("PASS protected progress details: public metadata only, 25 Topic routes, 39 SGK self-checks, no alternate projection")
 print("PASS actual 39 chapters/151 lessons/307 routes, all prior routes present, exact public payloads and progress",old,seen)
 `;
 function build(base,head,dir){
@@ -272,7 +322,7 @@ function build(base,head,dir){
  run("node",["scripts/test-thpt-g11-chi-public-private-boundary.cjs","--canonical-current"]);
  run("node",["scripts/guard-w9-candidate-publication-r1.js","--release-check"]);
  for(const f of ["thpt-protected-readiness-v1.js","thpt-formative-exposure-v1.js"])assert(!fs.existsSync(path.join(root,"site/assets/javascripts",f)),"Private JS in artifact "+f);
- run("python3",["-c",artifactCheck]);
+ run("python3",["-c",artifactCheck],{...process.env,SLM_REQUIRE_PROGRESS_DETAILS:p.scope==="LEARNER_PROGRESS"?"1":"0"});
  topicArtifact();
  if(p.scope==="THCS_TOPIC"){run("node",["scripts/test-math-knowledge-entrance10-r20.js"]);run("node",["scripts/test-readiness-coverage-post-wave1-r1.js"]);}
  console.log("PASS current assembled product and publication boundary");
@@ -340,7 +390,8 @@ async function browser(base,head,dir){
  run("python3",["scripts/test-b1-save-failure-r2-browser.py"]);
  run("python3",["scripts/test-math-progress-backup-v1-browser.py"]);
  if(p.scope==="THCS_TOPIC")run("python3",["scripts/test-math-knowledge-entrance10-r20-browser.py"]);
- if(p.rows.some(([,f])=>uiComponents.has(f)))for(const engine of ["chromium","webkit"])run("node",["scripts/test-sgk-ui-components.cjs",engine]);
+ if(p.scope==="LEARNER_PROGRESS")run("python3",["scripts/test-math-learner-nav-library-r2-browser.py","--thcs-journey"]);
+ if(p.scope==="LEARNER_PROGRESS"||p.rows.some(([,f])=>uiComponents.has(f)))for(const engine of ["chromium","webkit"])run("node",["scripts/test-sgk-ui-components.cjs",engine]);
  for(const engine of ["chromium","webkit"]){
   run("node",["scripts/test-thpt-r4-preview-browser.js","--thcs-ui"],{...process.env,SLM_UI_ENGINE:engine});
   run("node",["scripts/qa-thpt-exercise-release.cjs","canonical-boundary",engine]);
@@ -349,7 +400,7 @@ async function browser(base,head,dir){
  // Check actual representative Topic rendering using current assembled site.
  run("python3",["scripts/test-thpt-topic-rw1-math-browser.py","--site","--topics=01,07,22"]);
  await currentTutor();
- run("python3",["scripts/test-math-learner-nav-library-r2-browser.py","--thcs-journey"]);
+ if(p.scope!=="LEARNER_PROGRESS")run("python3",["scripts/test-math-learner-nav-library-r2-browser.py","--thcs-journey"]);
  console.log("PASS current learner UI, actual submission and no-write/private/backup protection");
 }
 function requireStep(j,name){assert(j?.status==="completed"&&j.conclusion==="success","Required job failed/missing");assert(j.steps?.some(s=>s.name===name&&s.status==="completed"&&s.conclusion==="success"),"Required actual step missing "+name)}

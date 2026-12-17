@@ -26,19 +26,27 @@ if "--thcs-journey" in sys.argv:
                 index=page.evaluate('JSON.parse(document.getElementById("slm-thcs-progress-index").textContent)')
                 assert len(index["chapters"])==39 and sum(len(c["lessons"]) for c in index["chapters"])==151
                 assert all(set(q)=={"id","version","skills"} for c in index["chapters"] for l in c["lessons"] for q in l["items"])
-                assert root.locator('[data-progress-metric="units"] strong').inner_text()=="0/151"
+                assert root.locator('[data-thcs-journey="sgk"] [data-progress-metric="units"] strong').inner_text()=="0/151"
                 c=index["chapters"][0];l=c["lessons"][0];q=l["items"][0]
                 prefix=f'thpt-sgk-g{c["grade"]}-{c["chapter"].lower()}-'
                 receipt=lambda version,correct: {"submitted_at":"2026-12-08T00:00:00Z","items":[{"id":q["id"],"version":version,"correct":correct}]}
                 data={"questions":{q["id"]:{"attempted":5,"correct":3}},"tags":{},"thpt_submission_receipts":{prefix+"one":receipt(q["version"],True),prefix+"two":receipt(q["version"],False),prefix+"old":receipt("older-version",True),"thpt-cd01-foreign":receipt(q["version"],True),"thpt-sgk-g10-chi-foreign":receipt(q["version"],True)}}
+                details=page.evaluate('JSON.parse(document.getElementById("slm-thcs-progress-details").textContent)')
+                topic=next(t for t in details["topics"] if t["slug"].startswith("02-"))
+                assert details["schema"]=="slm-thcs-progress-details-v1" and len(details["topics"])==25 and len(details["self_checks"])==39
+                event={"question_id":q["id"],"correct":False,"at":"2026-12-17T00:00:00Z","part":"practice"}
+                data["thcs_topic_progress"]={topic["slug"]:{"attempted":1,"correct":0,"recent":[event],"latest_wrong":event}}
                 raw=json.dumps(data,ensure_ascii=False,separators=(",",":"))
                 page.evaluate("(raw)=>{localStorage.setItem('toan-thcs-practice-v1',raw);document.body.dataset.mdColorScheme='"+scheme+"';document.dispatchEvent(new Event('math-progress-restored'));}",raw)
-                assert root.locator('[data-progress-metric="units"] strong').inner_text()=="1/151"
-                assert root.locator('[data-progress-metric="ratio"] strong').inner_text()=="1/2"
-                assert root.locator('[data-progress-metric="accuracy"] strong').inner_text()=="50%"
-                assert "1 lượt SGK thuộc phiên bản" in root.inner_text()
-                assert root.locator('[data-thcs-journey="topic"]').inner_text().find("chưa thể tách chính xác")>=0
-                assert root.locator('[data-thcs-journey="sgk"] a').get_attribute("href")==l["route"]
+                assert root.locator('[data-thcs-journey="sgk"] [data-progress-metric="units"] strong').inner_text()=="1/151"
+                assert root.locator('[data-thcs-journey="sgk"] [data-progress-metric="ratio"] strong').inner_text()=="1/2"
+                assert root.locator('[data-thcs-journey="sgk"] [data-progress-metric="accuracy"] strong').inner_text()=="50%"
+                root.get_by_text("Số liệu chung đã lưu",exact=True).click()
+                assert root.get_by_text("1 lượt SGK thuộc phiên bản chưa đối chiếu.",exact=True).is_visible()
+                assert root.locator('[data-thcs-journey="topic"] [data-progress-metric="ratio"] strong').inner_text()=="0/1"
+                assert root.locator('[data-thcs-journey="topic"] a').first.get_attribute("href")==topic["route"]+"bai-tap/"
+                assert root.get_by_text("Hai nhánh: 1/3 lượt đúng",exact=False).is_visible()
+                assert root.locator('[data-thcs-journey="sgk"] a').first.get_attribute("href")==l["route"]
                 assert page.evaluate("localStorage.getItem('toan-thcs-practice-v1')")==raw
                 assert page.locator("[data-math-progress-backup]").count()==1
                 assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+2")
@@ -55,6 +63,45 @@ if "--thcs-journey" in sys.argv:
                 assert not errors,(width,scheme,errors)
                 print("PASS THCS journey readback, 151 lessons, exact receipt scope/version, legacy and backup unchanged",width,scheme,flush=True)
                 ctx.close()
+        ctx=browser.new_context(viewport={"width":390,"height":844},service_workers="block")
+        ctx.route("**/*",lambda r:r.continue_() if r.request.url.startswith(BASE) else r.abort())
+        page=ctx.new_page()
+        key="toan-thcs-practice-v1"
+        def read():
+            return page.evaluate("(key)=>JSON.parse(localStorage.getItem(key)||'{}')",key)
+        page.goto(BASE+"kien-thuc/02-so-va-phep-tinh/",wait_until="domcontentloaded")
+        micro=page.locator('[data-thcs-cd-application="NUM02MICRO_001"] [data-slm-public-formative]')
+        micro.wait_for()
+        micro.locator("[data-slm-answer-layout] > label").first.click()
+        assert not read().get("thcs_topic_progress"),"Choosing an answer is not submission"
+        micro.locator(".thpt-r4-formative-submit").click()
+        row=read()["thcs_topic_progress"]["02-so-va-phep-tinh"]
+        assert row["attempted"]==1 and row["recent"][0]["question_id"]=="NUM02MICRO_001"
+        assert row["recent"][0]["at"] and row["recent"][0]["part"]=="knowledge"
+
+        page.goto(BASE+"hoc-theo-lop/lop-6/chuong-i/bai-1/",wait_until="domcontentloaded")
+        page.locator("[data-sgk-first-try][data-slm-public-formative]").first.wait_for(state="attached")
+        card=page.locator("[data-sgk-first-try][data-slm-public-formative]:visible").first
+        tabs=page.locator(".tabbed-set > .tabbed-labels > label:visible")
+        for i in range(tabs.count()):
+            if card.count():break
+            tabs.nth(i).click()
+        card.wait_for()
+        card.locator("[data-slm-answer-layout] > label").first.click()
+        assert not read().get("thpt_submission_receipts")
+        card.locator(".thpt-r4-formative-submit").click()
+        page.wait_for_function("(key)=>Object.keys(JSON.parse(localStorage.getItem(key)||'{}').thpt_submission_receipts||{}).length===1",arg=key)
+        after=read()
+        assert list(after["thpt_submission_receipts"].values())[0]["activity"]=="practice"
+        assert after["thcs_topic_progress"]["02-so-va-phep-tinh"]==row
+
+        page.goto(BASE+"tien-do-hoc-tap/",wait_until="domcontentloaded")
+        progress=page.locator('[data-thcs-journey-read][data-journey-ready="true"]')
+        progress.wait_for()
+        assert [text.split("/")[-1] for text in progress.locator('[data-progress-metric="ratio"] strong').all_inner_texts()]==["1","1"]
+        assert read()==after
+        print("PASS actual SGK and Chuyên đề answer, submit, separate journey storage and no-write dashboard",flush=True)
+        ctx.close()
         browser.close()
     sys.exit(0)
 
