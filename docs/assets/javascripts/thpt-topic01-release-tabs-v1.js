@@ -889,6 +889,8 @@ function initTopic01Practice(){
  const prev=el("button","","← Bài trước"),next=el("button","","Bài tiếp →");prev.type=next.type="button";
  const render=()=>{
   const g=groups[activeGroup],q=g.items[cursor];clearMath(body);body.replaceChildren();badge.textContent=g.written?(g.libraryRole==="anchor"?"✦":"≡"):String(activeGroup+1);title.textContent=g.title.replace(/^\d+\.\s*/,"");
+  {const role=g.written?(g.libraryRole==="anchor"?"Bài mẫu":"Tự luận"):"Luyện tập",cd="01";
+   dialog.setAttribute("aria-label",role+" Chuyên đề "+cd);heading.firstElementChild.textContent="CĐ"+cd+" · "+role.toLocaleUpperCase("vi");}
   body.append(el("p","thpt-r4-modal-progress","Câu "+(cursor+1)+" / "+g.items.length));
   const nav=el("div","thpt-r4-modal-question-nav");golden.renderNav({container:nav,count:g.items.length,index:cursor,label:i=>String(i+1),onSelect:i=>{cursor=i;render()}});body.append(nav);
   const card=el("article","md-typeset thpt-r4-reviewed-formative-card topic01-question-body");card.dataset.topic01CurrentItem=String(q.number);card.dataset.thptCanonicalItem=q.itemId;card.append(el("h3","","Bài "+q.number+"."));
@@ -1074,6 +1076,8 @@ function bankMountPractice({first,last,nodes,renderSourceDisclosure}){
  const render=()=>{
   const g=groups[group],q=g.items[cursor];clearMath(body);body.replaceChildren();
   badge.textContent=g.written?(g.libraryRole==="anchor"?"✦":"≡"):String(group+1);title.textContent=g.title.replace(/^\d+\.\s*/,"");
+  {const role=g.written?(g.libraryRole==="anchor"?"Bài mẫu":"Tự luận"):"Luyện tập",cd=bankTopic.slice(2);
+   dialog.setAttribute("aria-label",role+" Chuyên đề "+cd);heading.firstElementChild.textContent="CĐ"+cd+" · "+role.toLocaleUpperCase("vi");}
   body.append(el("p","thpt-r4-modal-progress","Câu "+(cursor+1)+" / "+g.items.length));
   const nav=el("div","thpt-r4-modal-question-nav");golden.renderNav({container:nav,count:g.items.length,index:cursor,label:i=>String(i+1),onSelect:i=>{cursor=i;render()}});body.append(nav);
   const card=el("article","md-typeset thpt-r4-reviewed-formative-card topic-w1-question-body");card.dataset.topicW1CurrentItem=String(q.placement.order);card.dataset.thptCanonicalItem=q.record.item_id;card.append(el("h3","","Bài "+q.placement.order+"."));
