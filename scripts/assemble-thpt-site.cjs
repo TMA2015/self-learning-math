@@ -111,8 +111,11 @@ function formatLowerPaperEntry(html,publicPath,assert,read){
  '<a class="thpt-r4-tile" data-slm-paper-open="1" href="../tu-kiem-tra-tu-luan/">Đề ôn tập tổng hợp — Mở đề</a></div></section>';
  return html.replace(old,"").replace(marker,m=>choice+'<div data-slm-r3-paper-attempt="1" hidden>'+m+'</div>');
 }
+const lowerGuidePages=new Set(["roadmap/index.html","ai/index.html",
+ "huong-dan/lo-trinh-tu-hoc/index.html","huong-dan/phuong-phap-tu-hoc-va-danh-gia/index.html",
+ "huong-dan/nguyen-tac-hoc-moi-chuyen-de/index.html","huong-dan/quy-tac-chuyen-chuyen-de/index.html"]);
 function formatLowerSupport(html,publicPath,assert){
- const kind=publicPath==="ban-do-ky-nang/index.html"?"skills":publicPath==="tien-do-hoc-tap/index.html"?"progress":null;
+ const kind=publicPath==="ban-do-ky-nang/index.html"?"skills":publicPath==="tien-do-hoc-tap/index.html"?"progress":lowerGuidePages.has(publicPath)?"guide":null;
  const anchor=/^kien-thuc\/25-tong-hop-on-thi-10\/(?:anchor-25-(?:004|006|007|008|009|010|011)|bai-toan-kinh-dien)\/index\.html$/.test(publicPath);
  if(!kind&&!anchor)return html;
  const match=/(<article class="md-content__inner md-typeset")>([\s\S]*?)<\/article>/.exec(html);
@@ -121,6 +124,13 @@ function formatLowerSupport(html,publicPath,assert){
  if(anchor){
   body=body.replace(/(<\/h1>)/,'$1\n<nav class="thpt-sgk-lesson-nav" data-slm-anchor-source-nav="1" aria-label="Điều hướng bài mẫu"><a href="../../../luyen-tap/bai-mau-tieu-bieu/?topic=CT25">← Bài mẫu tiêu biểu</a></nav>');
   return html.replace(match[0],()=>match[1]+' data-slm-r3-anchor-source="1">'+body+"</article>");
+ }
+ if(kind==="guide"){
+  // Reuse Golden typography without applying the progress/backup transforms.
+  const intro=/(<\/h1>\s*)<p>/.exec(body);
+  assert(intro,"Missing learner guide introduction "+publicPath);
+  body=body.replace(intro[0],()=>intro[1]+'<p class="slm-r3-support-intro">');
+  return html.replace(match[0],()=>match[1]+' data-slm-r3-support="guide">'+body+"</article>");
  }
  const intro=/(<\/h1>\s*)<p>[\s\S]*?<\/p>/.exec(body);
  assert(intro,"Missing learner introduction "+publicPath);

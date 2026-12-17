@@ -310,6 +310,11 @@ body[data-slm-r3-thcs] .md-typeset:is([data-slm-r3-support],[data-slm-r3-anchor-
 body[data-slm-r3-thcs] .md-typeset:is([data-slm-r3-support],[data-slm-r3-anchor-source])>h1{font-size:27px!important;font-weight:650!important;line-height:1.4!important;color:var(--r3-strong)!important;letter-spacing:-.015em!important;margin:0 0 16px!important}
 body[data-slm-r3-thcs] .md-typeset[data-slm-r3-support] :is(h2,h3,h4){font-size:17px!important;line-height:1.45!important;font-weight:650!important;color:var(--r3-strong)!important;background:none!important;border:0!important;box-shadow:none!important;padding:0!important;letter-spacing:normal!important}
 body[data-slm-r3-thcs] .md-typeset[data-slm-r3-support] .slm-r3-support-intro{font-size:15px;color:var(--r3-muted);margin:0 0 18px}
+/* Keep learner guides readable without introducing a parallel page shell. */
+body[data-slm-r3-thcs] .md-typeset[data-slm-r3-support="guide"] :is(p,ul,ol){max-inline-size:74ch}
+body[data-slm-r3-thcs] .md-typeset[data-slm-r3-support="guide"] .math-library-entry{min-width:0;border-color:var(--r3-line);background:var(--r3-surface);color:var(--r3-ink)!important;box-shadow:none}
+body[data-slm-r3-thcs] .md-typeset[data-slm-r3-support="guide"] .math-library-entry>strong{font-size:17px;color:var(--r3-strong)}
+body[data-slm-r3-thcs] .md-typeset[data-slm-r3-support="guide"] .math-library-entry:focus-visible{outline:3px solid var(--r3-focus);outline-offset:2px}
 body[data-slm-r3-thcs] [data-slm-r3-support] :is(.mpd-stat,.mpd-panel,.skill-map-v2-card,.skill-map-v2-total-card){box-sizing:border-box;background:var(--r3-surface);border:1px solid var(--r3-line);border-radius:10px;min-width:0;padding:16px;color:var(--r3-ink)}
 body[data-slm-r3-thcs] [data-slm-r3-support] :is(.mpd-grid,.mpd-columns,.mpd-journey-columns,.skill-map-v2-cards,.skill-map-v2-totals){gap:14px;margin:12px 0 16px}
 body[data-slm-r3-thcs] [data-slm-r3-support] :is(.mpd-stat-value,.skill-map-v2-total-value){font-size:26px;color:var(--r3-strong);font-weight:650;font-variant-numeric:tabular-nums}
