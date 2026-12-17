@@ -202,10 +202,11 @@
     start.addEventListener("click",async()=>{
       start.disabled=true;note.textContent="Đang kiểm tra câu hỏi, thẻ Core và khối lớp...";
       const selectedGroups=picked();
-      const selectedTopics=manifest.topic_sources.filter(t=>selectedGroups.some(g=>g.topic===t.slug));
       const selectedIds=new Set(selectedGroups.flatMap(g=>g.ids));
-      const requiredCards=new Map(selectedGroups.flatMap(g=>g.ids.map(id=>[id,g.card_id])));
       try{
+        // Grade 7–9 uses the reviewed embedded items, not Grade 6's topic manifest.
+        const selectedTopics=newReview?[]:manifest.topic_sources.filter(t=>selectedGroups.some(g=>g.topic===t.slug));
+        const requiredCards=newReview?null:new Map(selectedGroups.flatMap(g=>g.ids.map(id=>[id,g.card_id])));
         const loaded=newReview?[selectedGroups.flatMap(g=>g.ids.map(id=>manifest.items[id]))]:await Promise.all(selectedTopics.map(async t=>{
           const [micro,core]=await Promise.all([
             loadJSON("data/practice/"+t.slug+"-micro-v1.json"),
