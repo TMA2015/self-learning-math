@@ -307,6 +307,12 @@ async function submit(page,card,item){
     const history=()=>m.evaluate(k=>JSON.parse(localStorage.getItem(k)||'{"attempts":[]}').attempts,key);
     const evidence=()=>m.evaluate(()=>localStorage.getItem("toan-thcs-practice-v1"));
     const settle=()=>m.evaluate(async()=>{if(window.RoadmapTaxonomyV2Observer)await window.RoadmapTaxonomyV2Observer.ready;});
+    const settleReviewDestination=async()=>{
+     await m.waitForFunction(()=>Boolean(window.RoadmapTaxonomyV2Observer));
+     await settle();
+     const {policy_ready,policy_error,ct09_p1c2_extension_error}=await m.evaluate(()=>window.RoadmapTaxonomyV2Observer.debugSnapshot());
+     assert(policy_ready&&!policy_error&&!ct09_p1c2_extension_error,"Taxonomy on "+m.url()+": "+[policy_error,ct09_p1c2_extension_error].filter(Boolean).join("; "));
+    };
     const open=async()=>{await settle();assert((await m.goto(base+"hoc-theo-lop/on-tap-tong-hop-lop-6/",{waitUntil:"domcontentloaded"}))?.ok());await m.locator(".cmg6-choice input").first().waitFor();await settle();};
     const fitReview=async()=>assert(await m.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),"Mixed review overflow");
     await open();
@@ -390,6 +396,7 @@ async function submit(page,card,item){
     const storage=()=>m.evaluate(()=>Object.fromEntries(Object.entries(localStorage).sort(([a],[b])=>a.localeCompare(b))));
     for(const grade of [7,8,9]){
      assert((await m.goto(base+"hoc-theo-lop/",{waitUntil:"domcontentloaded"}))?.ok());
+     await settleReviewDestination();
      const tab=m.getByRole("button",{name:"Lớp "+grade,exact:true});await tab.click();
      await m.getByRole("link",{name:"Ôn tập tổng hợp lớp "+grade,exact:true}).click();
      await m.waitForURL(base+"hoc-theo-lop/on-tap-tong-hop-lop-"+grade+"/");
@@ -425,6 +432,9 @@ async function submit(page,card,item){
      assert.equal(await link.getAttribute("href"),selected[0].review_url);
      const dest=new URL(selected[0].review_url,m.url()).toString();
      await link.click();await m.waitForURL(dest);
+     // Finish the real lesson’s async initialization before leaving it or closing WebKit.
+     await settleReviewDestination();
+     assert(await m.locator("article h1").first().isVisible(),"Visible SGK lesson at "+dest);
      console.log("PASS current mixed review",grade,engine,width);
     }
     assert.deepEqual(mixedErrors,[]);
