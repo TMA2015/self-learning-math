@@ -43,11 +43,31 @@
   const init = async () => {
     const root = document.querySelector("[data-class-mixed-g6-qa]");
     if (!root || root.dataset.initialized === "1") return;
+    const grade=Number(root.dataset.classReviewGrade||6);
+    const newReview=[7,8,9].includes(grade);
+    if(!newReview&&grade!==6)return;
     root.dataset.initialized = "1";
     root.classList.add("cmg6");
     const info = make("p","Đang kiểm tra ngân hàng nguồn...",root);
     let manifest;
     try {
+      if(newReview){
+        manifest=JSON.parse(document.getElementById("slm-class-review-data").textContent);
+        const groups=manifest.selection_groups,dict=manifest.items;
+        if(manifest.grade!==grade||manifest.max_items!==10
+          ||!Array.isArray(groups)||groups.length!==10||!dict
+          ||!new RegExp("/hoc-theo-lop/on-tap-tong-hop-lop-"+grade+"/(?:index\\.html)?$").test(location.pathname))
+          throw new Error("Bộ câu hỏi không khớp lớp đang mở.");
+        const selected=groups.flatMap(g=>g.ids);
+        if(new Set(selected).size!==selected.length||Object.keys(dict).length!==selected.length
+          ||new Set(groups.map(g=>g.group_id)).size!==10
+          ||groups.some(g=>g.ids.length<2||g.ids.length>3||!g.ids.every(id=>{
+            const q=dict[id];
+            return q?.id===id&&q.topic===g.topic&&Array.isArray(q.options)&&q.options.length===4
+              &&Number.isInteger(q.answer)&&q.answer>=0&&q.answer<4&&q.explanation
+              &&new RegExp("^\\.\\./lop-"+grade+"/chuong-[ivx]+/bai-\\d+/$").test(q.review_url);
+          }))) throw new Error("Bộ câu hỏi chưa sẵn sàng.");
+      }else{
       manifest = await loadJSON("data/class-mixed/g6-pilot-v1.json");
       if (manifest.status!=="LIVE_FORMATIVE_RELEASE" || manifest.grade!==6
         || manifest.topic_sources.reduce((sum,x)=>sum+x.ids.length,0)!==10
@@ -56,8 +76,9 @@
         || new Set(manifest.selection_groups.flatMap(g=>g.ids)).size!==10
         || manifest.selection_groups.flatMap(g=>g.ids).some(id=>!manifest.topic_sources.some(t=>t.ids.includes(id))))
         throw new Error("Hợp đồng dữ liệu thí điểm không hợp lệ.");
+      }
     } catch (error) {
-      info.textContent="Không thể mở bài thí điểm: "+error.message;
+      info.textContent="Chưa thể mở bài ôn tập: "+error.message;
       return;
     }
     root.innerHTML="";
@@ -77,7 +98,7 @@
     note.setAttribute("role","status");
     const start=make("button","Bắt đầu ôn tập",buttons,"cmg6-primary g10sc-button g10sc-final");
     start.type="button";
-    const help=make("p","Chọn đủ 8 nhóm sẽ có 10 câu. Chọn ít nhóm hơn thì số câu ít hơn. Em chỉ làm những câu thuộc nhóm đã chọn.",root,"cmg6-hint");
+    const help=make("p",newReview?"Chọn ít nhất 2 nhóm kiến thức đã học, tối đa 10 câu mỗi lượt.":"Chọn đủ 8 nhóm sẽ có 10 câu. Chọn ít nhóm hơn thì số câu ít hơn. Em chỉ làm những câu thuộc nhóm đã chọn.",root,"cmg6-hint");
     const quiz=make("section",null,root,"cmg6-quiz");
     quiz.hidden=true;
     const state={items:[],selected:[],position:0,submitted:false,startedAt:null};
@@ -86,8 +107,14 @@
       const groups=picked();
       const count=groups.reduce((n,x)=>n+x.ids.length,0);
       const topicCount=new Set(groups.map(g=>g.topic)).size;
-      const enough=topicCount>=2;
+      const enough=topicCount>=2&&(!newReview||count<=manifest.max_items);
       start.disabled=!enough;
+      if(newReview){
+        note.textContent=count>manifest.max_items
+          ?"Đã chọn "+count+" câu. Bớt nhóm để còn tối đa 10 câu."
+          :enough?"Đã chọn "+groups.length+" nhóm · "+count+" câu.":"Chọn ít nhất 2 nhóm kiến thức đã học.";
+        return;
+      }
       note.textContent=enough
         ? "Đã chọn "+groups.length+" nhóm trong "+topicCount+" chuyên đề · bộ ôn tập "+count+" câu."
         : "Chọn các kiến thức đã học thuộc ít nhất 2 chuyên đề khác nhau.";
@@ -114,7 +141,7 @@
         if(i===state.position)b.setAttribute("aria-current","true");
         b.dataset.answered=String(Number.isInteger(state.selected[i]));
         b.setAttribute("aria-label","Đến câu "+(i+1)+(Number.isInteger(state.selected[i])?" đã chọn":" chưa chọn"));
-        b.addEventListener("click",()=>{state.position=i;showQuestion();});
+        b.addEventListener("click",()=>{state.position=i;showQuestion();if(newReview)quiz.querySelector("[aria-current=true]")?.focus();});
       });
       const stage=make("section",null,quiz,"cmg6-stage g10sc-body");
       make("h3","Câu "+number+" · "+q.sourceLabel,stage);
@@ -126,7 +153,7 @@
         const radio=make("input",null,label);radio.type="radio";radio.name="cmg6-response";radio.value=String(index);
         radio.checked=state.selected[state.position]===index;
         radio.disabled=state.submitted;
-        radio.addEventListener("change",()=>{state.selected[state.position]=index;showQuestion();});
+        radio.addEventListener("change",()=>{state.selected[state.position]=index;showQuestion();if(newReview)quiz.querySelector("input:checked")?.focus();});
         const badge=make("span",String.fromCharCode(65+index),label);
         badge.dataset.slmR3AnswerBadge="1";badge.setAttribute("aria-hidden","true");
         make("div",readableMathText(option),label,"cd01-choice-text");
@@ -151,11 +178,11 @@
           answer_indices:state.selected.slice(),correct:score,total:state.items.length,
           started_at:state.startedAt,submitted_at:new Date().toISOString(),
           role:"formative_class_mixed_not_readiness"};
-        const persisted=writeHistory(entry);
+        const persisted=newReview?{ok:true}:writeHistory(entry);
         clearMath();
         quiz.innerHTML="";
         make("h3","Kết quả ôn tập: "+score+"/"+state.items.length,quiz);
-        make("p","Đây là kết quả tự luyện, không tính vào điểm đánh giá năng lực.",quiz);
+        make("p",newReview?"Kết quả chỉ hiện trong lượt tự luyện này và không ghi vào Tiến độ.":"Đây là kết quả tự luyện, không tính vào điểm đánh giá năng lực.",quiz);
         if(!persisted.ok)make("p","Lưu lịch sử chưa thành công: "+persisted.why,quiz,"cmg6-warning");
         state.items.forEach((item,i)=>{
           const row=make("details",null,quiz,"cmg6-review g10sc-review");
@@ -163,8 +190,8 @@
           make("p",readableMathText(item.question),row);
           make("p","Đáp án: "+readableMathText(item.options[item.answer]),row);
           make("p",readableMathText(item.explanation),row);
-          const link=make("a","Ôn thẻ Core liên quan",row);
-          link.href=new URL("../../kien-thuc/"+item.topic+"/core/",window.location.href).toString();
+          const link=make("a",newReview?"Ôn bài SGK liên quan":"Ôn thẻ Core liên quan",row);
+          link.href=newReview?item.review_url:new URL("../../kien-thuc/"+item.topic+"/core/",window.location.href).toString();
         });
         chooser.hidden=true;buttons.hidden=true;help.hidden=true;note.textContent="";
         typesetMath();
@@ -179,7 +206,7 @@
       const selectedIds=new Set(selectedGroups.flatMap(g=>g.ids));
       const requiredCards=new Map(selectedGroups.flatMap(g=>g.ids.map(id=>[id,g.card_id])));
       try{
-        const loaded=await Promise.all(selectedTopics.map(async t=>{
+        const loaded=newReview?[selectedGroups.flatMap(g=>g.ids.map(id=>manifest.items[id]))]:await Promise.all(selectedTopics.map(async t=>{
           const [micro,core]=await Promise.all([
             loadJSON("data/practice/"+t.slug+"-micro-v1.json"),
             loadJSON("data/curriculum/topic"+t.slug.slice(0,2)+"-learning-workspace.json")
@@ -198,7 +225,7 @@
         }));
         const items=loaded.flat();
         const expectedCount=selectedGroups.reduce((sum,g)=>sum+g.ids.length,0);
-        if(new Set(selectedGroups.map(g=>g.topic)).size<2 || items.length!==expectedCount || items.length>10
+        if(new Set(selectedGroups.map(g=>g.topic)).size<2 || items.length!==expectedCount || items.length>(newReview?manifest.max_items:10)
           ||new Set(items.map(x=>x.id)).size!==items.length)
           throw new Error("Thiếu hoặc trùng câu trong bộ đề.");
         state.items=items;state.selected=Array(items.length).fill(null);

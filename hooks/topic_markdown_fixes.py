@@ -282,6 +282,18 @@ def on_files(files, config):
                         '<a href="../bai-tap/">Luyện tập</a><a href="../tu-kiem-tra/">Tự kiểm tra</a></nav></div>\n\n'
                         '<section data-slm-lower-topic-written="1" id="bai-tu-luan"><div data-slm-lower-topic-items></div></section>\n')
             files.append(File.generated(config, uri, content=markdown))
+    # Three formative review pages derived from reviewed, existing public SGK.
+    from pathlib import Path
+    import importlib.util
+    review_path=Path(__file__).resolve().parents[1]/"scripts/build-thcs-class-review.py"
+    spec=importlib.util.spec_from_file_location("slm_class_review",review_path)
+    review=importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(review)
+    for grade in (7,8,9):
+        uri=f"hoc-theo-lop/on-tap-tong-hop-lop-{grade}.md"
+        if files.get_file_from_path(uri):
+            raise RuntimeError("THCS class review virtual page collision "+uri)
+        files.append(File.generated(config,uri,content=review.render(grade)))
     for grade,roman in _thcs_active_profiles():
         pages,_=_thcs_preview(grade,roman)
         for part,markdown in pages.items():
