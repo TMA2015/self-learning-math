@@ -137,7 +137,16 @@ async function submit(page,card,item){
     assert.equal(await p.locator(".class-review-entry a:visible").count(),1);
     const review=p.locator('[data-grade-panel="'+grade+'"] > .class-chapter-grid + .class-review-entry')
      .getByRole("link",{name:"Bắt đầu ôn tập tổng hợp lớp "+grade,exact:true});
-    assert((await review.boundingBox())?.height>=40,"Review control has a sufficient touch target");
+    const chapterCta=p.locator('[data-grade-panel="'+grade+'"] .class-chapter-grid .slm-r3-catalog-cta:visible').last();
+    const style=link=>link.evaluate(node=>{const cs=getComputedStyle(node);return {font:cs.fontFamily,size:cs.fontSize,weight:cs.fontWeight,line:cs.lineHeight,height:Math.round(node.getBoundingClientRect().height),background:cs.backgroundColor,color:cs.color,border:cs.borderTopColor,radius:cs.borderRadius};});
+    for(const theme of ["default","slate"]){
+     await scheme(theme);
+     const reference=await style(chapterCta);
+     assert(reference.height>=40,"Chapter control has a sufficient touch target");
+     assert.deepEqual(await style(review),reference,"Review must match the adjacent Mở chương button "+grade+" "+theme);
+     await fit();
+    }
+    await scheme("default");
     await review.press("Enter");
     await p.waitForURL(base+"hoc-theo-lop/on-tap-tong-hop-lop-"+grade+"/");
     await settled();await fit();
