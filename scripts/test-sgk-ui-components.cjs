@@ -89,6 +89,61 @@ async function submit(page,card,item){
   const back=async()=>{await settled();await p.goBack({waitUntil:"domcontentloaded"});await settled();};
   const scheme=async theme=>p.locator("body").evaluate((b,t)=>b.dataset.mdColorScheme=t,theme);
   const fit=async()=>assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),"Overflow "+p.url());
+  // Actual shortcut clicks, not synthetic scrollIntoView or an item URL.
+  {
+   const routes=[[6,"iii",17],[7,"ii",6],[8,"i",5],[9,"i",3]];
+   const win="dialog[open], [role=dialog][aria-modal=true]:visible";
+   const land=async (link,grade,chapter,n)=>{
+    const route=base+root(grade)+"chuong-"+chapter+"/luyen-tap/#bai-"+n;
+    const before=await receipts(p);
+    await link.press("Enter");
+    await p.waitForURL(route);await settled();
+    const target=p.locator("#bai-"+n+'[data-slm-practice-tile="1"]');
+    await target.waitFor();
+    const section=p.locator(".thpt-r4-practice-lesson").filter({has:target});
+    const title=section.locator(".thpt-r4-practice-lesson-header h2");
+    await p.waitForFunction(sel=>{
+     const box=document.querySelector(sel)?.getBoundingClientRect();
+     const top=document.querySelector(".md-header")?.getBoundingClientRect().bottom||0;
+     return box&&box.top>=top-1&&box.bottom<=innerHeight;
+    },"#bai-"+n);
+    assert.equal(await target.locator("button[data-thpt-open-quiz]").getAttribute("data-thpt-open-quiz"),"b"+n+"-core");
+    assert.match(await title.textContent(),new RegExp("^Bài "+n+"[.]","u"),route);
+    assert.deepEqual(await section.locator("button[data-thpt-open-quiz]").evaluateAll(ns=>ns.map(n=>n.dataset.thptOpenQuiz)),["b"+n+"-core","b"+n+"-practice"]);
+    assert.equal(await p.locator(win).count(),0,"Navigating to the cards must not open an exercise");
+    assert.equal(await receipts(p),before,"Navigation must not create a receipt");
+    await fit();
+    return section;
+   };
+   for(const [grade,chapter,n] of routes){
+    await go(root(grade)+"chuong-"+chapter+"/bai-"+n+"/");
+    await land(p.locator('[data-sgk-lesson-link="practice"]'),grade,chapter,n);
+   }
+   await go("kien-thuc/02-so-va-phep-tinh/#32-phep-tinh-voi-so-nguyen");
+   const related=p.getByRole("link",{name:"Luyện ước và bội của số nguyên (Toán 6 · SGK)",exact:true});
+   const cards=await land(related,6,"iii",17);
+   const before=await receipts(p);
+   await cards.locator('[data-thpt-open-quiz="b17-practice"]').press("Enter");
+   const exercise=p.locator("dialog[data-sgk-bank-dialog][open]");
+   await exercise.waitFor();
+   await exercise.locator("[data-thpt-canonical-item]").first().waitFor();
+   assert.equal((await exercise.locator(".thpt-r4-modal-progress").textContent()).trim(),"Câu 1 / 4");
+   await exercise.getByRole("button",{name:"Đóng bài luyện tập",exact:true}).press("Enter");
+   await exercise.waitFor({state:"hidden"});
+   assert.equal(await receipts(p),before);
+   await back();await related.waitFor();
+   for(const grade of [6,7,8,9]){
+    await go("hoc-theo-lop/?lop="+grade);
+    assert.equal(await p.locator(".class-review-entry a:visible").count(),1);
+    const review=p.locator('[data-grade-panel="'+grade+'"] > .class-chapter-grid + .class-review-entry')
+     .getByRole("link",{name:"Bắt đầu ôn tập tổng hợp lớp "+grade,exact:true});
+    assert((await review.boundingBox())?.height>=40,"Review control has a sufficient touch target");
+    await review.press("Enter");
+    await p.waitForURL(base+"hoc-theo-lop/on-tap-tong-hop-lop-"+grade+"/");
+    await settled();await fit();
+   }
+   console.log("PASS THCS lesson anchors, CĐ02 reuse and grade review entry",engine,width);
+  }
   // Class changes preserve the search and direct lesson destination; Written
   // reuses the pre-existing link/dialog and never writes a learner receipt.
   await go("thpt-preview/sgk/");
@@ -997,7 +1052,11 @@ async function submit(page,card,item){
   assert(!await geomSolution.evaluate(n=>n.open));await geomSolution.locator("summary").click();
   await geomSolution.locator("[data-cd01-bank-review]").waitFor();assert((await geomSolution.innerText()).includes("Rubric tự đối chiếu"));
   for(const theme of ["default","slate"]){await scheme(theme);await fit();await checkFrame(writtenModal,theme);await visualSample("lower-c3-modal-geometry",geomCard,theme);}
+  const chapterPath=new URL(p.url()).pathname;
   await writtenModal.locator("[data-thpt-modal-close]").click();await writtenModal.waitFor({state:"hidden"});
+  // The local close event clears the item address; modal invisibility alone
+  // can precede that update. Record the actual settled chapter URL.
+  await p.waitForURL(u=>u.pathname===chapterPath&&!u.searchParams.has("pilotItem")&&!u.searchParams.has("slmReturn")&&!u.hash,{waitUntil:"commit"});
   const chapterUrl=p.url(),supplement=p.locator('[data-slm-written-uniform] [data-slm-library-item="WX16-QUAD-001"]');
   const supplementHref=await supplement.evaluate(n=>n.href),expectedHref=new URL(lowerIds.get("WX16-QUAD-001").href,base+"luyen-tap/tu-luan/");
   expectedHref.pathname=expectedHref.pathname.replace(/bai-tap\/$/,"tu-luan/");expectedHref.searchParams.set("pilotItem","WX16-QUAD-001");
@@ -1010,7 +1069,7 @@ async function submit(page,card,item){
   await legacyGeomCard.locator('[data-help-target="solution"]').click();await legacyGeomCard.locator('[data-help-panel="solution"]:visible').waitFor();
   assert.equal(await p.evaluate(()=>localStorage.getItem("toan-thcs-practice-v1")),lowerBefore);
   for(const theme of ["default","slate"]){await scheme(theme);await fit();await checkFrame(writtenModal,theme);await visualSample("lower-c3-topic-written",legacyGeomCard,theme);}
-  await writtenModal.locator("[data-thpt-modal-close]").click();await p.waitForURL(u=>u.href===chapterUrl);await supplement.waitFor();
+  await writtenModal.locator("[data-thpt-modal-close]").click();await p.waitForURL(u=>u.href===chapterUrl,{waitUntil:"commit"});await supplement.waitFor();
   await back();await lowerCat.waitFor();assert.equal(new URL(p.url()).searchParams.get("topic"),"CT16");assert.equal(await lowerCat.locator('[data-slm-library-topic-rail] button[data-value="16"]').getAttribute("aria-pressed"),"true");assert.equal(await p.locator("dialog[data-slm-lower-library-chooser][open]").count(),0);
   const wxGroup=lowerCat.locator('[data-slm-lower-group="'+lowerIds.get("WX16-QUAD-001").groupKey+'"]:visible');
   assert.equal(await wxGroup.count(),1);await wxGroup.click();

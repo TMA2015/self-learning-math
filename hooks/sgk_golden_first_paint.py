@@ -70,7 +70,7 @@ def _nav_markup(src_uri: str):
         return ('<nav class="thpt-r4-lesson-tabs thpt-sgk-lesson-nav" data-sgk-lesson-nav="' + str(grade) + '-B' + str(num) + '" aria-label="Điều hướng bài học theo SGK">' +
                 choice("← Bài trước", "previous", href(num-1)) +
                 choice("Bài sau →", "next", href(num+1)) +
-                choice("Core và Luyện tập", "practice", "../luyen-tap/") + choice("Tự kiểm tra", "selfcheck", "../tu-kiem-tra-chuong/") + "</nav>")
+                choice("Core và Luyện tập", "practice", f"../luyen-tap/#bai-{num}") + choice("Tự kiểm tra", "selfcheck", "../tu-kiem-tra-chuong/") + "</nav>")
     m = _ROUTE.fullmatch(src_uri)
     if m is None:
         return None

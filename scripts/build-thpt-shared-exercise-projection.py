@@ -2188,7 +2188,10 @@ def build_thcs_sgk(grade, roman):
         practice.append(f'<section class="thpt-r4-practice-lesson" data-thpt-grade="{grade}"><div class="thpt-r4-practice-lesson-header"><span class="thpt-r4-lesson-number">{n}</span><div><h2>Bài {n}. {title}</h2></div></div><div class="thpt-r4-practice-card-grid">')
         for role,role_label in (("CORE","Core"),("PRACTICE","Luyện tập")):
             count=len(groups[prefix+f"B{n:02d}:{role}"])
-            practice.append(f'<section class="thpt-r4-practice-card" data-thpt-grade="{grade}"><div><p class="thpt-r4-practice-card-kind">{role_label}</p><strong>{title}</strong><p>{count} câu</p><small>Tự luyện</small></div><button type="button" class="thpt-r4-practice-open" data-thpt-open-quiz="b{n}-{role.lower()}" aria-label="Mở {role_label} Bài {n}">Luyện tập</button></section>')
+            # Golden flattens the lesson wrapper with display:contents.
+            # The first visible tile starts the two-card row.
+            anchor = f' id="bai-{n}" tabindex="-1"' if role == "CORE" else ""
+            practice.append(f'<section class="thpt-r4-practice-card" data-thpt-grade="{grade}"{anchor}><div><p class="thpt-r4-practice-card-kind">{role_label}</p><strong>{title}</strong><p>{count} câu</p><small>Tự luyện</small></div><button type="button" class="thpt-r4-practice-open" data-thpt-open-quiz="b{n}-{role.lower()}" aria-label="Mở {role_label} Bài {n}">Luyện tập</button></section>')
         practice.append('</div></section>')
     practice.append('</div>')
     pages["luyen-tap"]="\n".join(practice)
