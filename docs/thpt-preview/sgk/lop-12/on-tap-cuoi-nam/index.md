@@ -1,3 +1,11 @@
 # Toán 12 · Bài tập ôn tập cuối năm
 
-<div class="thpt-r4-screen" data-thpt-r4><p class="thpt-r4-eyebrow">SGK KNTT TẬP HAI · TRANG IN 90–93</p><p class="thpt-r4-lead">Ôn sáu mạch kiến thức từ Chương I–VI qua sáu trạm có giải thích bản chất, tiền đề, phương pháp, ví dụ và Tự thử. Sau đó tự hoàn thành 15 câu trắc nghiệm và 16 bài tự luận. Một câu tại một thời điểm; tự đối chiếu từng câu luyện tập sau khi nộp; riêng Tự kiểm tra chỉ mở lời giải/rubric sau Final Submit. Không tính điểm chính thức hay Mastery.</p><div class="thpt-r4-grid"><a class="thpt-r4-tile" href="tram-on-tap/"><span>06</span><strong>Sáu trạm ôn tập kiến thức</strong><small>Đạo hàm · Tích phân · Ứng dụng · Oxyz · Thống kê · Xác suất; bốn hình gốc và sáu tuyến khắc phục</small><em>Bắt đầu từ bản chất →</em></a><a class="thpt-r4-tile" href="luyen-tap/"><span>31</span><strong>Core · Luyện tập · Vận dụng · Tự luận</strong><small>3 Core · 7 Luyện tập · 5 Vận dụng · 16 Tự luận /5 · Thẻ màu tím Golden R4</small><em>Mở thẻ luyện tập →</em></a><a class="thpt-r4-tile" href="tu-kiem-tra/"><span>31</span><strong>Bài tập ôn tập cuối năm</strong><small>15 trắc nghiệm + 16 tự luận /5 · Chỉ tự đối chiếu sau Final Submit · Không chấm tự động</small><em>Bắt đầu tự làm →</em></a></div><nav class="thpt-r4-lesson-tabs"><a href="../">Về SGK Toán 12</a><a href="../bo-sung/">Hoạt động trải nghiệm</a></nav></div>
+<div class="thpt-r4-screen" data-thpt-r4 data-slm-sgk-extension-hub>
+<p>Chọn ôn lại kiến thức, luyện từng bài hoặc tự kiểm tra cả lượt.</p>
+<div class="thpt-r4-grid">
+<a class="thpt-r4-tile" href="tram-on-tap/"><span aria-hidden="true">06</span><strong>Sáu trạm ôn kiến thức</strong><small>Đạo hàm, tích phân, ứng dụng, Oxyz, thống kê, xác suất.</small><em>Ôn kiến thức</em></a>
+<a class="thpt-r4-tile" href="luyen-tap/"><span aria-hidden="true">✎</span><strong>Luyện tập cuối năm</strong><small>Luyện từng câu và đối chiếu lời giải.</small><em>Mở luyện tập</em></a>
+<a class="thpt-r4-tile" href="tu-kiem-tra/"><span aria-hidden="true">✓</span><strong>Tự kiểm tra cuối năm</strong><small>15 câu trắc nghiệm và 16 bài tự luận. Xem lời giải sau khi nộp toàn bài.</small><em>Mở tự kiểm tra</em></a>
+</div>
+<nav class="thpt-r4-lesson-tabs" aria-label="Điều hướng SGK"><a href="../">Về SGK Toán 12</a> <a href="../bo-sung/">Thực hành trải nghiệm</a></nav>
+</div>

@@ -92,9 +92,26 @@ function sgkFootprint(rows,lessons){
  }
  return files.size===allow.size&&[...files].every(f=>allow.has(f));
 }
+// Supplement is a distinct authoring footprint, not the SHARED_UI fast path.
+const SUPP_DOC_ROOT="docs/thpt-preview/sgk/";
+const SUPP_NEW_PAGES=["bo-sung/index","bo-sung/tai-chinh","bo-sung/mang-xa-hoi","bo-sung/hinh-hoc","bo-sung/uoc-tinh-quan-the","on-tap-cuoi-nam/index","on-tap-cuoi-nam/tu-luan"].map(p=>SUPP_DOC_ROOT+"lop-10/"+p+".md");
+const SUPP_SOURCE="prototypes/thpt/content-drafts/G10_SGK_SUPPLEMENTS_R01_CANONICAL_20261218.md";
+const SUPP_NEW=new Set([...SUPP_NEW_PAGES,SUPP_SOURCE,
+ "prototypes/thpt/review-packets/G10_SGK_SUPPLEMENTS_R01_REVIEW_20261218.md",
+ ...["G10-SGK-EXP-R01","G10-SGK-YEAREND-REVIEW-R01"].flatMap(id=>[READY_DIR+id+".md",HANDOFF_DIR+id+"_HANDOFF_V2_20261218.md"])
+]);
+const SUPP_CURRENT=new Set([SUPP_DOC_ROOT+"index.md",...["lop-11/bo-sung/index","lop-11/bo-sung/on-tap-cuoi-nam","lop-12/bo-sung/index","lop-12/on-tap-cuoi-nam/index"].map(p=>SUPP_DOC_ROOT+p+".md"),
+ "docs/assets/javascripts/thpt-r3-catalog-v1.js","mkdocs.yml","mkdocs.thpt-preview.yml","scripts/test-sgk-ui-components.cjs","scripts/test-thpt-q18-release-test-router.cjs",QA_DRIVER,"prototypes/thpt/release-queue/REGISTER.md"
+]);
+function supplementFootprint(rows){
+ return rows.length===SUPP_NEW.size+SUPP_CURRENT.size&&new Set(rows.map(r=>r[1])).size===rows.length&&rows.every(([m,p])=>m==="A"?SUPP_NEW.has(p):m==="M"&&SUPP_CURRENT.has(p));
+}
 function classify(rows){
  const seen=new Set();let ui=false,controls=false,topic=false;
  if(!rows.length)return {scope:"METADATA",deploy:false};
+ if(rows.some(([,f])=>SUPP_NEW.has(f)))return supplementFootprint(rows)?
+  {scope:"THPT_SGK_SUPPLEMENTS",deploy:true}:{scope:"HOLD_SOURCE",deploy:false,reason:"incomplete signed SGK supplement or unrelated paths"};
+
  const lessons=sgkLessons(rows);
  if(lessons.length)return sgkFootprint(rows,lessons)?{scope:"THCS_SGK_KNOWLEDGE",deploy:true}:
    {scope:"HOLD_SOURCE",deploy:false,reason:"SGK Knowledge needs exact existing source, receipt, READY and handoff only"};
@@ -151,6 +168,12 @@ function checkWorkflowInventory(){
  assert.deepEqual(files,[...ACTIVE].sort(),"Only current product workflows may be active");
 }
 function selfTest(){
+ const supplement=[...[...SUPP_NEW].map(p=>["A",p]),...[...SUPP_CURRENT].map(p=>["M",p])];
+ assert.deepEqual(classify(supplement),{scope:"THPT_SGK_SUPPLEMENTS",deploy:true});
+ assert.equal(classify(supplement.slice(1)).scope,"HOLD_SOURCE");
+ assert.equal(classify([...supplement,["M","docs/assets/javascripts/thpt-golden-runtime-v1.js"]]).scope,"HOLD_SOURCE");
+ assert.equal(classify([...supplement,["M",QA_DRIVER]]).scope,"HOLD_SOURCE");
+
  const ui=[["M","docs/assets/stylesheets/thpt-r3-catalog-v1.css"]];
  assert.deepEqual(classify([["M","AGENTS.md"]]),{scope:"METADATA",deploy:false});
  assert.deepEqual(classify(ui),{scope:"SHARED_UI",deploy:true});
@@ -442,9 +465,39 @@ async function sgkKnowledgeBrowser(p){
   }finally{await b.close();}
  }
 }
+const supplementSourceCheck=String.raw`import hashlib,re,subprocess,pathlib
+read=lambda p:pathlib.Path(p).read_text()
+catalog=pathlib.Path("docs/thpt-preview/sgk")
+source=read("prototypes/thpt/content-drafts/G10_SGK_SUPPLEMENTS_R01_CANONICAL_20261218.md")
+learner,index=source.split("\n<!-- Source custody:",1)
+learner=learner.encode()
+blob=subprocess.run(["git","hash-object","--stdin"],input=learner,capture_output=True,check=True).stdout.decode().strip()
+receipt=read("prototypes/thpt/review-packets/G10_SGK_SUPPLEMENTS_R01_REVIEW_20261218.md")
+assert "REVIEWED_LEARNER_BLOB: "+blob in receipt
+assert "REVIEWED_LEARNER_SHA256: "+hashlib.sha256(learner).hexdigest() in receipt
+xp,ye=learner.decode().split("# B. ",1)
+entry=re.split(r"^## [1-4]\. (.*)$",xp,flags=re.M)
+assert len(entry[1::2])==4
+for slug,title,text in zip(["tai-chinh","mang-xa-hoi","hinh-hoc","uoc-tinh-quan-the"],entry[1::2],entry[2::2]):
+    page=read(catalog/("lop-10/bo-sung/"+slug+".md"))
+    assert page.splitlines()[0]=="# Toán 10 · "+title
+    question,answer=re.split(r"\*\*Tự đối chiếu(?: sau khi làm)?:\*\* ",text.strip(),maxsplit=1)
+    assert question.strip() in page
+    reveal=page.split('??? note "Đối chiếu kết quả"',1)[1]
+    assert "\n".join(row.removeprefix("    ") for row in reveal.splitlines()).strip()==answer.strip()
+parts=re.split(r"^## ÔN-[0-9]{2} · (.*)$",ye,flags=re.M)
+page=read(catalog/"lop-10/on-tap-cuoi-nam/tu-luan.md")
+norm=lambda text:"\n".join(l.strip() for l in text.splitlines() if l.strip())
+assert len(parts[1::2])==9 and len(re.findall(r"^## ",page,re.M))==9
+for title,body in zip(parts[1::2],parts[2::2]):
+    extract=re.search(r"^## "+re.escape(title)+r"\n([\s\S]*?)(?=\n## |\Z)",page,re.M)
+    assert extract and norm(body)==norm(extract[1].replace('??? note "Lời giải và tiêu chí tự chấm"',''))
+print("PASS 13 signed THPT supplement units exact in learner Markdown; source and receipt locked")
+`;
 function source(base,head){
  const p=plan(base,head);checkWorkflowInventory();
  if(p.scope==="THCS_SGK_KNOWLEDGE")checkSgkKnowledgeSource(p);
+ if(p.scope==="THPT_SGK_SUPPLEMENTS")run("python3",["-c",supplementSourceCheck]);
  run("node",["scripts/test-math-actions-isolation-r1.js"]);
  run("node",["scripts/test-thpt-release-queue.cjs"]);
  run("node",["scripts/test-thpt-handoff-gate-v2.cjs","--self-test"]);
@@ -628,7 +681,7 @@ async function browser(base,head,dir){
  if(p.rows.some(([,f])=>THCS_GUIDES.has(f)))run("python3",["scripts/test-math-learner-nav-library-r2-browser.py","--thcs-guides"]);
  if(p.scope==="THCS_TOPIC")run("python3",["scripts/test-math-knowledge-entrance10-r20-browser.py"]);
  if(p.scope==="LEARNER_PROGRESS")run("python3",["scripts/test-math-learner-nav-library-r2-browser.py","--thcs-journey"]);
- if(p.scope==="LEARNER_PROGRESS"||p.rows.some(([,f])=>uiComponents.has(f)))for(const engine of ["chromium","webkit"])run("node",["scripts/test-sgk-ui-components.cjs",engine]);
+ if(p.scope==="LEARNER_PROGRESS"||p.rows.some(([,f])=>uiComponents.has(f)))for(const engine of ["chromium","webkit"])run("node",["scripts/test-sgk-ui-components.cjs",engine],{...process.env,SLM_THPT_EXTENSIONS:p.scope==="THPT_SGK_SUPPLEMENTS"?"1":"0"});
  for(const engine of ["chromium","webkit"]){
   run("node",["scripts/test-thpt-r4-preview-browser.js","--thcs-ui"],{...process.env,SLM_UI_ENGINE:engine});
   run("node",["scripts/qa-thpt-exercise-release.cjs","canonical-boundary",engine]);

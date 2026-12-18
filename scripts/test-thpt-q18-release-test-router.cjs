@@ -55,6 +55,27 @@ const PUBLISHED_ENTRY_PRESENTATION_PINS=[
  ["docs/thpt-preview/sgk/lop-12/index.md","e34e5c8cecc3678daa68e6b9ec15a3fa6b6c63a0","24938b577e6bd7e6f30e06bec52de86da27d6c5a"],
  ["docs/thpt-preview/thu-vien/index.md","4aa24f4c24c004b04cdddafda155c9719bb7a3ad","9089e197f57e9868d86f66956d80b23d7e0aae8f"]
 ];
+// #1243: exact signed G10 supplement and existing THPT entry-page deltas.
+const PUBLISHED_SUPPLEMENT_PINS=[
+ ["docs/thpt-preview/sgk/index.md","7c682fb341d6dff0fb8799aa7418a65622bbc9d8","29b491df5446950a28ee25b7b3341cb86391b159"],
+ ["docs/thpt-preview/sgk/lop-10/bo-sung/hinh-hoc.md",null,"74b3c8d12d3f13c81407f98662e31b3ac8da6260"],
+ ["docs/thpt-preview/sgk/lop-10/bo-sung/index.md",null,"7e0f73d36210d3cba86e96794d7cddf0b9247d8f"],
+ ["docs/thpt-preview/sgk/lop-10/bo-sung/mang-xa-hoi.md",null,"1066b0b7a3370dad8b1bf3b2040690b80f397ee4"],
+ ["docs/thpt-preview/sgk/lop-10/bo-sung/tai-chinh.md",null,"9e9dc0560ffdad028afecc4589b15aa889ab88c2"],
+ ["docs/thpt-preview/sgk/lop-10/bo-sung/uoc-tinh-quan-the.md",null,"26436550cef96811ae1d824afa9d580e83b21626"],
+ ["docs/thpt-preview/sgk/lop-10/on-tap-cuoi-nam/index.md",null,"7c5aef9c66565b0acbd4cd3642c4af21dd533b58"],
+ ["docs/thpt-preview/sgk/lop-10/on-tap-cuoi-nam/tu-luan.md",null,"f7e032afab0d6af3822a5b41f164cd3d1ac5c967"],
+ ["docs/thpt-preview/sgk/lop-11/bo-sung/index.md","aab14bcec91c0b9b5d02b8b69f64b655924910ec","5ec08d8deac0c262ffc606e2b5417d62dbada321"],
+ ["docs/thpt-preview/sgk/lop-11/bo-sung/on-tap-cuoi-nam.md","f60f3218a1d4a99af45b9bb451e64f2e2dd139c5","19b025e91bdbbaeae169e14ba985d31c3379de52"],
+ ["docs/thpt-preview/sgk/lop-12/bo-sung/index.md","f8ce56a72d5c22181bd5141f0960389307369cc1","e52f067e2de6cefcf1c981be3c16b159e3821cba"],
+ ["docs/thpt-preview/sgk/lop-12/on-tap-cuoi-nam/index.md","c0b6e30b0464c9e55860e350233cc3b0a0a833ce","51a0f31afa1344c0f205623485733ddb9f507a09"],
+ ["prototypes/thpt/content-drafts/G10_SGK_SUPPLEMENTS_R01_CANONICAL_20261218.md",null,"1ae56c3a9b5a5e733dfe213297facea96ddc2506"],
+ ["prototypes/thpt/release-handoffs/G10-SGK-EXP-R01_HANDOFF_V2_20261218.md",null,"a499006d7d1f75cc7c0d037e96c013dec9f164d9"],
+ ["prototypes/thpt/release-handoffs/G10-SGK-YEAREND-REVIEW-R01_HANDOFF_V2_20261218.md",null,"2576aeac16e13d2631f3c16310dc67083cb9d88a"],
+ ["prototypes/thpt/release-queue/ready/G10-SGK-EXP-R01.md",null,"578fe40f03886a1e7e37fca4a9b1bdc478e29a89"],
+ ["prototypes/thpt/release-queue/ready/G10-SGK-YEAREND-REVIEW-R01.md",null,"5867ebbffbf8c5bdcb34a42247a761266353b1f5"],
+ ["prototypes/thpt/review-packets/G10_SGK_SUPPLEMENTS_R01_REVIEW_20261218.md",null,"c67c4e97f071fb9e9db38cc27bc3adbed392fd36"],
+];
 function isPublishedInput(p){
  return /^(?:docs\/thpt-preview\/|docs\/assets\/(?:data\/thpt[-/]|images\/thpt\/)|prototypes\/thpt\/(?:content-drafts\/|review-packets\/|shared-items\/|ux795\/))/.test(p) ||
  /^(?:prototypes\/thpt\/release-(?:queue\/ready|handoffs)\/)(?!G[6-9]-SGK-).+/.test(p);
@@ -79,8 +100,13 @@ function provePublishedSource(git,head="HEAD"){
   assert.equal(prior.get(file),"100644 blob "+original,"Unexpected original presentation pin: "+file);
   prior.set(file,"100644 blob "+approved);
  }
+ for(const [file,original,approved] of PUBLISHED_SUPPLEMENT_PINS){
+  if(original===null)assert(!prior.has(file),"New supplement input already in baseline: "+file);
+  else assert.equal(prior.get(file),"100644 blob "+original,"Unexpected original supplement pin: "+file);
+  prior.set(file,"100644 blob "+approved);
+ }
  const now=protectedTree(git("ls-tree","-r","-z",head));
- assert.deepEqual(now,[...prior],"Published THPT source/asset/receipt/bank changed: route to source approval, do not reuse prior source verdict");
+ assert.deepEqual(now,[...prior].sort((a,b)=>a[0].localeCompare(b[0])),"Published THPT source/asset/receipt/bank changed: route to source approval, do not reuse prior source verdict");
  return {snapshot:PUBLISHED_SOURCE,head:git("rev-parse",head).trim(),inputs:now.length};
 }
 function publishedSourceSelfTest(){
@@ -94,13 +120,17 @@ function publishedSourceSelfTest(){
  assert(!isPublishedInput("docs/assets/javascripts/thpt-golden-runtime-v1.js"),"Runtime still needs separate product QA");
  const hash="a".repeat(40),other="b".repeat(40),row=(p,h=hash)=>"100644 blob "+h+"\t"+p+"\0";
  const fixtures=Array.from({length:1001},(_,i)=>row("docs/thpt-preview/fixture-"+i+".md")).join("");
- const source=fixtures+PUBLISHED_ENTRY_PRESENTATION_PINS.map(([p,old])=>row(p,old)).join("");
- const approved=fixtures+PUBLISHED_ENTRY_PRESENTATION_PINS.map(([p,,pin])=>row(p,pin)).join("");
+ const publishedEntries=new Map(PUBLISHED_ENTRY_PRESENTATION_PINS.map(([p,old])=>[p,old]));
+ for(const [p,old] of PUBLISHED_SUPPLEMENT_PINS)if(old&&!publishedEntries.has(p))publishedEntries.set(p,old);
+ const source=fixtures+[...publishedEntries].map(([p,h])=>row(p,h)).join("");
+ const expectedEntries=new Map(PUBLISHED_ENTRY_PRESENTATION_PINS.map(([p,,pin])=>[p,pin]));
+ for(const [p,,pin] of PUBLISHED_SUPPLEMENT_PINS)expectedEntries.set(p,pin);
+ const approved=fixtures+[...expectedEntries].map(([p,h])=>row(p,h)).join("");
  const paths=["docs/thpt-preview/fixture-0.md","docs/assets/data/thpt-new.json","docs/assets/images/thpt/figure.svg","prototypes/thpt/shared-items/exercise-bank/items/a.json","prototypes/thpt/release-queue/ready/G12-SGK-a.md"];
  const adapter=next=>(...a)=>a[0]==="ls-tree"?(a[3]===PUBLISHED_SOURCE?source:next):a[0]==="rev-parse"?hash:"";
- assert.equal(provePublishedSource(adapter(approved+row("prototypes/thpt/release-queue/ready/G6-SGK-CHI-B01-B07.md"))).inputs,1001+PUBLISHED_ENTRY_PRESENTATION_PINS.length);
+ assert.equal(provePublishedSource(adapter(approved+row("prototypes/thpt/release-queue/ready/G6-SGK-CHI-B01-B07.md"))).inputs,1001+expectedEntries.size);
  assert.throws(()=>provePublishedSource(adapter(source)),"unapproved reversion of presentation pins");
- for(const [p,,pin] of PUBLISHED_ENTRY_PRESENTATION_PINS){
+ for(const [p,pin] of expectedEntries){
   assert.throws(()=>provePublishedSource(adapter(approved.replace(row(p,pin),row(p,other)))),"altered presentation pin "+p);
   assert.throws(()=>provePublishedSource(adapter(approved.replace(row(p,pin),""))),"deleted presentation pin "+p);
  }
