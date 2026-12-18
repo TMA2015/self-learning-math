@@ -345,6 +345,8 @@ Biểu đồ cột ghép nhóm cùng độ rộng thể hiện tần số bằng
 <span id="10-lien-ket-roadmap"></span>
 <span id="11-ieu-kien-hoan-thanh"></span>
 
+Tự luận theo SGK: [lập bảng tần số tương đối và vẽ hai kiểu biểu đồ](../../hoc-theo-lop/lop-9/chuong-vii/tu-luan/?pilotItem=THCS-G9-CHVII-B24-W02#thcs-g9-chvii-b24-w02); [so sánh hai mẫu có cỡ mẫu khác nhau](../../hoc-theo-lop/lop-9/chuong-vii/tu-luan/?pilotItem=THCS-G9-CHVII-B24-W03#thcs-g9-chvii-b24-w03).
+
 [CĐ03 – Tỉ lệ](../03-ti-le-ti-le-thuc/index.md) · [CĐ22 – Đại lượng đặc trưng (tự chọn)](../22-dai-luong-dac-trung/index.md) · [CĐ24 – Mô hình hóa](../24-bai-toan-thuc-te/index.md).
 
 ## Các dạng bài cần nắm vững { #5-cac-dang-bai-can-nam-vung }

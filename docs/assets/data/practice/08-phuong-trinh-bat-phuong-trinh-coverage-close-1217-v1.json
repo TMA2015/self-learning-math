@@ -1,0 +1,39 @@
+{
+  "version": 2,
+  "schema": "practice-question-chunk-v1",
+  "bank_id": "COV1217-CLOSE-08-V1",
+  "topic": {
+    "id": "08-phuong-trinh-bat-phuong-trinh",
+    "title": "Phương trình và bất phương trình"
+  },
+  "questions": [
+    {
+      "id": "EQ08-COV1217-001",
+      "question": "Giải phương trình \\(\\dfrac{2}{x(x-2)}+\\dfrac{1}{x+1}=\\dfrac{x^2+x}{x(x-2)(x+1)}\\).",
+      "options": [
+        "\\(\\{2\\}\\)",
+        "\\(\\{-1\\}\\)",
+        "\\(\\varnothing\\)",
+        "\\(\\{0\\}\\)"
+      ],
+      "answer": 2,
+      "tags": {
+        "topic": "08-phuong-trinh-bat-phuong-trinh",
+        "skill": [
+          "khu-mau-tich-ba-nhan-tu"
+        ],
+        "type": "khu-mau-tich-ba-nhan-tu",
+        "layer": "Core-Support"
+      },
+      "difficulty": "intermediate",
+      "explanation": "Điều kiện: \\(x\\notin\\{0,2,-1\\}\\). Nhân với mẫu chung được \\(2(x+1)+x(x-2)=x^2+x\\). Vế trái là \\(x^2+2\\), nên ứng viên duy nhất là \\(x=2\\). Giá trị này bị loại; phương trình vô nghiệm.",
+      "authoring_review": {
+        "status": "AUTHOR_SELF_VERIFIED",
+        "method": "AUTHOR_SELF_QA",
+        "issue": 1217,
+        "source_ref": "docs/kien-thuc/08-phuong-trinh-bat-phuong-trinh/index.md#33-phuong-trinh-chua-an-o-mau"
+      },
+      "auto_readiness_credit": false
+    }
+  ]
+}

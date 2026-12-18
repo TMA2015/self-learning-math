@@ -301,6 +301,8 @@ Với r=3 cm, S=36π cm², V=36π cm³. Nửa hình cầu có thể tích bằng
 
 Tách khối thành các phần quen thuộc không chồng lấn. Ví dụ khối gồm lập phương cạnh 6 cm và chóp đáy vuông đặt trên mặt trên, cao toàn khối 15 cm. Chiều cao chóp là 15−6=9 cm, thể tích chung \(6^3+6^2\cdot9/3=324\) cm³. Nếu cắt một lập phương cạnh 12 cm giữ lại chóp có đáy là một mặt của lập phương, đỉnh là tâm mặt đối diện thì thể tích phần giữ lại bằng một phần ba thể tích lập phương; phần bỏ là \(12^3\cdot2/3=1152\) cm³. Mặt tiếp xúc bên trong khối ghép không tính vào diện tích ngoài. Cộng thể tích phần ghép hoặc trừ phần bị khoét nằm trong khối. Khi tính diện tích ngoài, không tính mặt chung nằm bên trong. Ví dụ trụ bán kính 3 cm, cao 4 cm ghép với nón cùng đáy, cao 4 cm: tổng thể tích 36π+12π=48π cm³. Nếu mặt dưới kín, diện tích ngoài gồm mặt xung quanh trụ 24π, mặt bên nón 15π và đáy dưới 9π, tổng 48π cm².
 
+Tự luận theo SGK: [tính thể tích và diện tích ngoài của vật ghép trụ–nón](../../hoc-theo-lop/lop-9/chuong-x/tu-luan/?pilotItem=THCS-G9-CHX-B31-W03#thcs-g9-chx-b31-w03); [tính mực nước dâng khi thả các khối cầu](../../hoc-theo-lop/lop-9/chuong-x/tu-luan/?pilotItem=THCS-G9-CHX-B32-W02#thcs-g9-chx-b32-w02); [tính thể tích và diện tích ngoài của bồn hai đầu bán cầu](../../hoc-theo-lop/lop-9/chuong-x/tu-luan/?pilotItem=THCS-G9-CHX-B32-W03#thcs-g9-chx-b32-w03).
+
 ### 6.2. Đổi đơn vị và kiểm kết quả
 <span id="kiem-tra-on-vi"></span>
 

@@ -73,3 +73,47 @@ assert.equal((ct10.match(/class="math-topic-exam-link practice"/g)||[]).length,1
 for(const skill of ["tham-so-duong-thang-qua-diem","tham-so-he-so-goc","mo-hinh-do-thi-thuc-te"])assert(ct10.includes("focus="+skill));
 assert(ct10.includes('../12-phuong-trinh-bac-hai-viete/bai-tap/?mode=remediation&amp;focus=lien-he-do-thi'));
 console.log("PASS current draft-only §5–6 custody, exact source rows",rows,"practice",practice,"ordinary",ordinary,"models",models,"honest pending",pending);
+
+// Knowledge-to-Practice/Written links are in the published teaching material,
+// outside the hidden reference tables. Check the actual destinations and identities.
+const coveragePractice={
+ CT02:[["tim-so-mu-tu-bcnn","NUM02-COV1217-001"]],
+ CT07:[["tong-phan-thuc-triet-tieu","RAT07-COV1217-001"],["tim-phan-thuc-con-thieu","RAT07-COV1217-002"]],
+ CT08:[["khu-mau-tich-ba-nhan-tu","EQ08-COV1217-001"]]
+};
+const coverageWritten={
+ CT07:["THCS-G8-CHVI-B23-W01","THCS-G8-CHVI-B24-W02"],
+ CT09:["THCS-G9-CHI-B03-W01","THCS-G9-CHI-B03-W02"],
+ CT16:["THCS-G8-CHIII-B14-W02"],CT17:["THCS-G8-CHIV-B17-W02"],
+ CT20:["THCS-G9-CHX-B31-W03","THCS-G9-CHX-B32-W02","THCS-G9-CHX-B32-W03"],
+ CT21:["THCS-G9-CHVII-B24-W02","THCS-G9-CHVII-B24-W03"],
+ CT23:["THCS-G9-CHVIII-B26-W02","THCS-G9-CHVIII-B26-W04"]
+};
+let exactPractice=0, exactWritten=0;
+for(const [topic,{slug}] of Object.entries(canonical)){
+ const html=fs.readFileSync("site/kien-thuc/"+slug+"/index.html","utf8");
+ const hrefs=[...html.matchAll(/href="([^"]+)"/g)].map(x=>x[1].replaceAll("&amp;","&"));
+ for(const [skill,id] of coveragePractice[topic]||[]){
+  assert(hrefs.includes("bai-tap/?mode=remediation&focus="+skill),slug+" missing practice entry "+id);
+  const {m,items}=bank(topic), matches=items.filter(q=>q.tags.skill===skill||Array.isArray(q.tags.skill)&&q.tags.skill.includes(skill));
+  assert.deepEqual(matches.map(q=>q.id),[id]);
+  assert.equal(matches[0].auto_readiness_credit,false);
+  assert(m.practice_levels.apply.includes(id)&&!m.practice_levels.core.includes(id));
+  exactPractice++;
+ }
+ for(const id of coverageWritten[topic]||[]){
+  const [,grade,ch]=id.match(/^THCS-G([89])-CH([IVX]+)-/);
+  const route="hoc-theo-lop/lop-"+grade+"/chuong-"+ch.toLowerCase()+"/tu-luan/";
+  const href="../../"+route+"?pilotItem="+id+"#"+id.toLowerCase();
+  assert(hrefs.includes(href),slug+" missing exact Written entry "+id);
+  const h=fs.readFileSync("site/"+route+"index.html","utf8");
+  const readProjection=name=>JSON.parse(h.match(new RegExp('<script type="application/json" id="'+name+'">([\\s\\S]*?)<\\/script>'))[1]);
+  const chapter=readProjection("slm-r3-lower-chapter-projection");
+  const item=readProjection("slm-sgk-public-bank").items[id];
+  assert(chapter.items.some(q=>q.id===id&&q.origin==="sgk"&&q.role==="written"),id+" missing Written consumer");
+  assert.equal(item.exercise_type,"WRITTEN");assert.equal(item.interaction.auto_grade,false);
+  exactWritten++;
+ }
+}
+assert.equal(exactPractice,4);assert.equal(exactWritten,13);
+console.log("PASS exact #1217 learner entries:",exactPractice,"focused practice items and",exactWritten,"existing canonical Written");

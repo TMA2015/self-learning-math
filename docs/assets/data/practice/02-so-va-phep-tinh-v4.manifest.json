@@ -7,7 +7,7 @@
     "title": "Số và phép tính"
   },
   "session_size": 10,
-  "question_count": 149,
+  "question_count": 150,
   "skill_labels": {
     "tap-hop-so": "Tập hợp số",
     "so-nguyen-phep-tinh": "Số nguyên và phép tính",
@@ -28,7 +28,8 @@
     "lam-tron-so": "Làm tròn số",
     "phep-tinh-so-huu-ti": "Phép tính số hữu tỉ",
     "so-vo-ti": "Số vô tỉ",
-    "can-bac-hai-so-hoc": "Căn bậc hai số học"
+    "can-bac-hai-so-hoc": "Căn bậc hai số học",
+    "tim-so-mu-tu-bcnn": "Tìm số mũ từ ƯCLN và BCNN"
   },
   "skill_groups": [
     {
@@ -50,7 +51,8 @@
         "so-nguyen-to",
         "phan-tich-thua-so-nguyen-to",
         "ucln",
-        "bcnn"
+        "bcnn",
+        "tim-so-mu-tu-bcnn"
       ]
     },
     {
@@ -85,7 +87,8 @@
     "02-so-va-phep-tinh-v1-06.json",
     "02-so-va-phep-tinh-v1-07.json",
     "02-so-va-phep-tinh-rich-w1-v1.json",
-    "02-so-va-phep-tinh-rich-w1-wave2-v1.json"
+    "02-so-va-phep-tinh-rich-w1-wave2-v1.json",
+    "02-so-va-phep-tinh-coverage-close-1217-v1.json"
   ],
   "pilot": {
     "status": "SOURCE_W1_R2A_WAVE2_PENDING_OWNER_QA",
@@ -243,7 +246,8 @@
       "NUM02V1_137",
       "NUM02V1_141",
       "NUM02V1_146",
-      "NUM02V1_147"
+      "NUM02V1_147",
+      "NUM02-COV1217-001"
     ],
     "combine": [
       "NUM02V1_058",

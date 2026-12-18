@@ -87,6 +87,8 @@ Nếu khử mẫu được \(0=0\), mọi giá trị thỏa điều kiện ban �
 
 **Ví dụ – Mẫu bậc ba.** Giải \(\frac1{x+2}+\frac1{x^2-2x+4}=\frac{x+3}{x^3+8}\). Vì \(x^3+8=(x+2)(x^2-2x+4)\) và \(x^2-2x+4=(x-1)^2+3>0\), điều kiện x khác -2. Khử mẫu: \(x^2-2x+4+x+2=x+3\), hay \(x^2-2x+3=0\). Vế trái là \((x-1)^2+2>0\), nên vô nghiệm. Nếu tử vế phải là \(x+6\) thì phương trình sau khử mẫu là \(x^2-2x=0\), hai nghiệm x=0,2 đều hợp lệ. Với mẫu dạng hiệu hai bình phương, chẳng hạn \(\frac{x}{x-2}-\frac{2}{x+2}=\frac{2x+4}{x^2-4}\), điều kiện \(x\ne\pm2\); khử mẫu được \(x(x+2)-2(x-2)=2x+4\), tức \(x(x-2)=0\). Loại x=2, nhận x=0.
 
+Tự luyện: [Khử mẫu có ba nhân tử và đối chiếu nghiệm](bai-tap/?mode=remediation&focus=khu-mau-tich-ba-nhan-tu).
+
 <div data-thcs-cd-application="EQ08MICRO_005">Vận dụng chưa tải.</div>
 
 <div data-thcs-cd-application="EQ08MICRO_016">Vận dụng chưa tải.</div>
