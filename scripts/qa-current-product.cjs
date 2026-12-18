@@ -85,6 +85,10 @@ function sgkFootprint(rows,lessons){
    allow.add(matches[0]);
   }
   allow.add(SGK_DIR+"THCS_G"+grade+"_CH"+chapter+"_AUTHOR_SELF_QA.md");
+  // Item payloads sometimes cite the changed lesson blob; validate the
+  // whole object against the base, allowing only these proven hash updates.
+  const pins=SGK_DIR+"THCS_G"+grade+"_CH"+chapter+"_ITEMS.json";
+  if(files.has(pins))allow.add(pins);
  }
  return files.size===allow.size&&[...files].every(f=>allow.has(f));
 }
@@ -213,8 +217,16 @@ function selfTest(){
   ["M",HANDOFF_DIR+"G6-SGK-CHI-B01-B07_HANDOFF_V2_20261206.md"]
  ];
  assert.deepEqual(classify(g6),{scope:"THCS_SGK_KNOWLEDGE",deploy:true});
+ assert.deepEqual(classify([...g6,["M",SGK_DIR+"THCS_G6_CHI_ITEMS.json"]]),{scope:"THCS_SGK_KNOWLEDGE",deploy:true});
+ const pins=[{item_id:"a",source:{path:"lesson",blob:"base"},answer_key:"A"},{item_id:"b",source:{path:"unrelated",blob:"old"},answer_key:"B"}];
+ const blobs=new Map([["lesson",["base","candidate"]]]);
+ const expected=expectedSgkPins(pins,blobs);
+ assert.deepEqual(expected,[{...pins[0],source:{path:"lesson",blob:"candidate"}},pins[1]]);
+ for(const extra of [{answer_key:"B"},{content_version:"2"},{source:{path:"lesson",blob:"wrong"}}])
+  assert.throws(()=>assert.deepEqual([{...expected[0],...extra},expected[1]],expected));
+ assert.throws(()=>expectedSgkPins([{...pins[0],source:{path:"lesson",blob:"wrong"}}],blobs));
  for(let i=1;i<g6.length;i++)assert.equal(classify(g6.filter((_,n)=>n!==i)).scope,"HOLD_SOURCE");
- for(const extra of [g6[0],["M",QA_DRIVER],["M",SGK_DIR+"THCS_G6_CHI_ITEMS.json"],["M",SGK_DIR+"THCS_G6_CHI_PLACEMENTS.json"],
+ for(const extra of [g6[0],["M",QA_DRIVER],["M",SGK_DIR+"THCS_G7_CHI_ITEMS.json"],["M",SGK_DIR+"THCS_G6_CHI_PLACEMENTS.json"],
    ["M",READY_DIR+"G6-SGK-CHI-extra-B01-B07.md"],["M",READY_DIR+"G6-SGK-CHI-B08-B09.md"],["M",READY_DIR+"G6-SGK-CHII-B08-B12.md"],["M","docs/assets/data/assessment/private.json"]])
   assert.equal(classify([...g6,extra]).scope,"HOLD_SOURCE");
  assert.equal(classify([["A",g6[0][1]],...g6.slice(1)]).scope,"HOLD_SOURCE");
@@ -340,11 +352,22 @@ function topicArtifact(){
  for(const route of chapterRoutes){const html=read("site/hoc-theo-lop/"+route+"/tu-luan/index.html").toString("utf8");const data=JSON.parse(html.match(/<script type="application\/json" id="slm-r3-lower-chapter-projection">([\s\S]*?)<\/script>/)[1]);assert(data.dedicated&&data.dedicatedTopics.length===25,route+" dedicated Written");assert(data.items.filter(q=>q.role==="written").every(q=>ordinaryIds.has(q.id)),route+" canonical Written");}
  console.log("PASS Golden THCS topic publication: 100 routes, 39 dedicated chapter Written pages, 250 ordinary Written IDs, 8 paper boundaries, 24 exact active public banks");
 }
+function expectedSgkPins(items,blobs){
+ return items.map(q=>{
+  if(!blobs.has(q.source?.path))return q;
+  const [before,after]=blobs.get(q.source.path);
+  assert.equal(q.source.blob,before,"Unexpected prior SGK item source "+q.item_id);
+  return {...q,source:{...q.source,blob:after}};
+ });
+}
+function sgkBlobReplacements(p,lessons){
+ return new Map(lessons.map(({file})=>[file,[git("rev-parse",p.base+":"+file),git("rev-parse",p.head+":"+file)]]));
+}
 function checkSgkKnowledgeSource(p){
  const rows=new Set(p.rows.map(([,f])=>f)), read=(ref,f)=>git("show",ref+":"+f);
  const field=(src,k)=>{const matches=[...src.matchAll(new RegExp("^"+k+": (.+)$","gm"))];
    assert.equal(matches.length,1,"Duplicate/missing SGK "+k);return matches[0][1].trim();};
- const lessons=sgkLessons(p.rows);
+ const lessons=sgkLessons(p.rows), blobs=sgkBlobReplacements(p,lessons), chapters=new Map();
  for(const {file,grade,chapter,lesson} of lessons){
   const stem=READY_DIR+"G"+grade+"-SGK-CH"+chapter+"-";
   const packets=[...rows].filter(f=>f.startsWith(stem)&&f.endsWith(".md"));
@@ -354,7 +377,9 @@ function checkSgkKnowledgeSource(p){
   const handoff=field(previous,"AUTHOR_HANDOFF");
   assert.equal(field(current,"AUTHOR_HANDOFF"),handoff,"Existing handoff identity changed");
   assert(rows.has(handoff),"Existing registered handoff must accompany SGK changes");
-  const index=SGK_DIR+"THCS_G"+grade+"_CH"+chapter+"_AUTHOR_SELF_QA.md";
+  const prefix=SGK_DIR+"THCS_G"+grade+"_CH"+chapter;
+  const index=prefix+"_AUTHOR_SELF_QA.md";
+  chapters.set(prefix+"_ITEMS.json",field(current,"SOURCE_COMMIT"));
   assert.equal(field(current,"ACADEMIC_SOURCE_PATH"),index);
   assert.equal(field(current,"HANDOFF_PROTOCOL"),"THPT-TWO-LANE-V2");
   const src=field(current,"SOURCE_COMMIT");
@@ -365,6 +390,12 @@ function checkSgkKnowledgeSource(p){
   const shape=content=>content.split("\n").filter(l=>/^\s*(?:#{1,6}\s|===\s)/.test(l)).map(l=>l.trim());
   assert.deepEqual(shape(read(p.head,file)),shape(read(p.base,file)),"SGK heading/tab identity changed "+file);
  }
+ for(const [file,src] of chapters){
+  const old=JSON.parse(read(p.base,file)),cur=JSON.parse(read(p.head,file));
+  assert.deepEqual(cur,expectedSgkPins(old,blobs),"SGK item change other than exact provenance re-pin "+file);
+  if(rows.has(file))assert.equal(git("rev-parse",src+":"+file),git("rev-parse",p.head+":"+file),"SGK snapshot item blob mismatch "+file);
+ }
+ console.log("PASS SGK Knowledge item content, keys, versions and rules unchanged");
  console.log("PASS SGK Knowledge exact reviewed blobs and stable headings: "+lessons.map(x=>x.route).join(" "));
 }
 function checkSgkKnowledgeArtifact(p){
@@ -441,6 +472,7 @@ for route in prior_routes:
     assert (site/route).is_file(), ("released route removed",route)
 old_matches=subprocess.check_output(["git","grep","-l","-E",'id="slm-(sgk|cd01|topic)-public-bank"|id="slm-(thcs|r3)-progress-index"',old,"--","*index.html"],text=True).splitlines()
 old_payload_routes={v.split(":",1)[1] for v in old_matches}
+sgk_pins=json.loads(os.environ["SLM_SGK_KNOWLEDGE_PINS"])
 seen={}
 new_payload_routes=set()
 detail_id='id="slm-thcs-progress-details"'
@@ -456,7 +488,16 @@ for p in site.rglob("index.html"):
     route=p.relative_to(site).as_posix()
     new_payload_routes.add(route)
     before=subprocess.check_output(["git","show",old+":"+route],text=True)
-    assert cur==extract(before), ("published payload changed",route)
+    expected=extract(before)
+    # Only apply the proven source hash transition to SGK's existing public
+    # item provenance; equality below still compares every other byte of data.
+    for item in expected.get("slm-sgk-public-bank",{}).get("items",{}).values():
+        source=item.get("source") or {}
+        if source.get("path") in sgk_pins:
+            released,candidate=sgk_pins[source["path"]]
+            assert source.get("blob")==released, ("SGK live/source provenance mismatch",route)
+            source["blob"]=candidate
+    assert cur==expected, ("published payload changed",route)
     for k in cur: seen[k]=seen.get(k,0)+1
 assert new_payload_routes==old_payload_routes, ("published payload route inventory changed",sorted(old_payload_routes-new_payload_routes),sorted(new_payload_routes-old_payload_routes))
 assert seen.get("slm-sgk-public-bank",0)>=400 and seen.get("slm-topic-public-bank",0)==63
@@ -504,7 +545,7 @@ function build(base,head,dir){
  run("node",["scripts/guard-w9-candidate-publication-r1.js","--release-check"]);
  if(p.scope==="CLASS_REVIEW")run("python3",["scripts/build-thcs-class-review.py","--site"]);
  for(const f of ["thpt-protected-readiness-v1.js","thpt-formative-exposure-v1.js"])assert(!fs.existsSync(path.join(root,"site/assets/javascripts",f)),"Private JS in artifact "+f);
- run("python3",["-c",artifactCheck],{...process.env,SLM_REQUIRE_PROGRESS_DETAILS:p.scope==="LEARNER_PROGRESS"?"1":"0"});
+ run("python3",["-c",artifactCheck],{...process.env,SLM_REQUIRE_PROGRESS_DETAILS:p.scope==="LEARNER_PROGRESS"?"1":"0",SLM_SGK_KNOWLEDGE_PINS:JSON.stringify(p.scope==="THCS_SGK_KNOWLEDGE"?Object.fromEntries(sgkBlobReplacements(p,sgkLessons(p.rows))):{})});
  topicArtifact();
  if(p.scope==="THCS_SGK_KNOWLEDGE")checkSgkKnowledgeArtifact(p);
  if(p.scope==="THCS_TOPIC"){run("node",["scripts/test-math-knowledge-entrance10-r20.js"]);run("node",["scripts/test-readiness-coverage-post-wave1-r1.js"]);}
