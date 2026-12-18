@@ -125,7 +125,9 @@ async function submit(page,card,item){
    const before=await receipts(p);
    await cards.locator('[data-thpt-open-quiz="b17-practice"]').press("Enter");
    const exercise=p.locator("dialog[data-sgk-bank-dialog][open]");
-   await exercise.getByText("Câu 1 / 4",{exact:true}).waitFor();
+   await exercise.waitFor();
+   await exercise.locator("[data-thpt-canonical-item]").first().waitFor();
+   assert.equal((await exercise.locator(".thpt-r4-modal-progress").textContent()).trim(),"Câu 1 / 4");
    await exercise.getByRole("button",{name:"Đóng bài luyện tập",exact:true}).press("Enter");
    await exercise.waitFor({state:"hidden"});
    assert.equal(await receipts(p),before);
