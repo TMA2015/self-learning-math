@@ -89,6 +89,56 @@ async function submit(page,card,item){
   const back=async()=>{await settled();await p.goBack({waitUntil:"domcontentloaded"});await settled();};
   const scheme=async theme=>p.locator("body").evaluate((b,t)=>b.dataset.mdColorScheme=t,theme);
   const fit=async()=>assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),"Overflow "+p.url());
+  // Actual shortcut clicks, not synthetic scrollIntoView or an item URL.
+  {
+   const routes=[[6,"iii",17],[7,"ii",6],[8,"i",5],[9,"i",3]];
+   const win="dialog[open], [role=dialog][aria-modal=true]:visible";
+   const land=async (link,grade,chapter,n)=>{
+    const route=base+root(grade)+"chuong-"+chapter+"/luyen-tap/#bai-"+n;
+    const before=await receipts(p);
+    await link.press("Enter");
+    await p.waitForURL(route);await settled();
+    const section=p.locator("#bai-"+n);
+    const header=section.locator(".thpt-r4-practice-lesson-header");
+    await p.waitForFunction(sel=>{
+     const box=document.querySelector(sel)?.getBoundingClientRect();
+     const top=document.querySelector(".md-header")?.getBoundingClientRect().bottom||0;
+     return box&&box.top>=top-1&&box.bottom<=innerHeight;
+    },"#bai-"+n+" .thpt-r4-practice-lesson-header");
+    assert.match(await header.innerText(),new RegExp("^"+n+"\\s+Bài "+n+"[.]","u"),route);
+    assert.deepEqual(await section.locator("button[data-thpt-open-quiz]").evaluateAll(ns=>ns.map(n=>n.dataset.thptOpenQuiz)),["b"+n+"-core","b"+n+"-practice"]);
+    assert.equal(await p.locator(win).count(),0,"Navigating to the cards must not open an exercise");
+    assert.equal(await receipts(p),before,"Navigation must not create a receipt");
+    await fit();
+    return section;
+   };
+   for(const [grade,chapter,n] of routes){
+    await go(root(grade)+"chuong-"+chapter+"/bai-"+n+"/");
+    await land(p.locator('[data-sgk-lesson-link="practice"]'),grade,chapter,n);
+   }
+   await go("kien-thuc/02-so-va-phep-tinh/#32-phep-tinh-voi-so-nguyen");
+   const related=p.getByRole("link",{name:"Luyện ước và bội của số nguyên (Toán 6 · SGK)",exact:true});
+   const cards=await land(related,6,"iii",17);
+   const before=await receipts(p);
+   await cards.locator('[data-thpt-open-quiz="b17-practice"]').press("Enter");
+   const exercise=p.locator("dialog[data-sgk-bank-dialog][open]");
+   await exercise.getByText("Câu 1 / 4",{exact:true}).waitFor();
+   await exercise.getByRole("button",{name:"Đóng bài luyện tập",exact:true}).press("Enter");
+   await exercise.waitFor({state:"hidden"});
+   assert.equal(await receipts(p),before);
+   await back();await related.waitFor();
+   for(const grade of [6,7,8,9]){
+    await go("hoc-theo-lop/?lop="+grade);
+    assert.equal(await p.locator(".class-review-entry a:visible").count(),1);
+    const review=p.locator('[data-grade-panel="'+grade+'"] > .class-chapter-grid + .class-review-entry')
+     .getByRole("link",{name:"Bắt đầu ôn tập tổng hợp lớp "+grade,exact:true});
+    assert((await review.boundingBox())?.height>=40,"Review control has a sufficient touch target");
+    await review.press("Enter");
+    await p.waitForURL(base+"hoc-theo-lop/on-tap-tong-hop-lop-"+grade+"/");
+    await settled();await fit();
+   }
+   console.log("PASS THCS lesson anchors, CĐ02 reuse and grade review entry",engine,width);
+  }
   // Class changes preserve the search and direct lesson destination; Written
   // reuses the pre-existing link/dialog and never writes a learner receipt.
   await go("thpt-preview/sgk/");

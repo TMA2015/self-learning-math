@@ -512,6 +512,16 @@ def on_page_markdown(markdown, page, config, files):
                   f'<span>{roman.upper()}</span><strong>{title}</strong><small>Bài {first}–{last}</small><em>Mở chương</em></a>')
             markdown=markdown[:start]+card+markdown[end:]
         return markdown
+    # A related exercise already exists in SGK; add only a navigation link.
+    if src_path == "kien-thuc/02-so-va-phep-tinh/index.md":
+        profile = _thcs_active_profiles().get((6, "iii"))
+        if profile and 17 in profile["lessons"]:
+            heading = "\n## 4. Phân số và số thập phân\n"
+            if markdown.count(heading) != 1:
+                raise RuntimeError("CĐ02 signed-integer practice link boundary")
+            href = "../../hoc-theo-lop/lop-6/chuong-iii/luyen-tap/#bai-17"
+            link = f'<p><a class="md-button" href="{href}">Luyện ước và bội của số nguyên (Toán 6 · SGK)</a></p>'
+            markdown = markdown.replace(heading, "\n" + link + "\n" + heading, 1)
     if _is_thpt_knowledge_page(src_path):
         import os
         if _sgk_preview_enabled("SLM_SGK_G10_FIRST_TRY_PREVIEW"):
