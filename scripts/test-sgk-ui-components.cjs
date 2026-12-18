@@ -170,6 +170,24 @@ async function submit(page,card,item){
   }
   console.log("PASS SLM public learner entry copy and routes",engine,width);
   }
+  if(width===390){
+   await go("kien-thuc/23-xac-suat/tu-kiem-tra/");
+   const supplemental=p.locator('[data-slm-topic-supplemental-check="23"]');
+   await supplemental.getByRole("heading",{name:"Không gian mẫu và xác suất lớp 9"}).waitFor();
+   assert(await p.getByRole("link",{name:"Bài tự kiểm tra trên giấy",exact:true}).isVisible());
+   const before=await receipts(p);
+   await supplemental.getByRole("link",{name:"Lớp 9 · Xác suất của biến cố",exact:true}).press("Enter");
+   await p.waitForURL(base+"hoc-theo-lop/lop-9/chuong-viii/tu-kiem-tra-chuong/");
+   await settled();
+   const payload=await bank(p);
+   assert.equal(payload.grade,9);
+   assert(Object.values(payload.placements).flat().some(row=>row.item_id==="THCS-G9-CHVIII-B26-P05"));
+   assert.equal(await receipts(p),before,"Following a topic link does not submit to either path");
+   await back();
+   assert(await supplemental.isVisible());
+   await fit();
+   console.log("PASS topic supplemental route, existing paper entry, and no write on navigation",engine,width);
+  }
   // Compare the existing actual SGK END skin with the mixed formative review.
   const controlSkin=async n=>n.evaluate(el=>{
    const s=getComputedStyle(el);return Object.fromEntries(["fontSize","fontWeight","fontFamily","lineHeight","minHeight","height","paddingTop","paddingRight","paddingBottom","paddingLeft","borderRadius","borderColor","backgroundColor","color"].map(k=>[k,s[k]]));
