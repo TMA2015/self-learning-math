@@ -1,0 +1,67 @@
+{
+  "version": 2,
+  "schema": "practice-question-chunk-v1",
+  "bank_id": "COV1217-CLOSE-07-V1",
+  "topic": {
+    "id": "07-phan-thuc-dai-so",
+    "title": "Phân thức đại số"
+  },
+  "questions": [
+    {
+      "id": "RAT07-COV1217-001",
+      "question": "Với \\(x\\notin\\{0,2,4,6\\}\\), rút gọn \\(\\dfrac{1}{x(x-2)}+\\dfrac{1}{(x-2)(x-4)}+\\dfrac{1}{(x-4)(x-6)}\\).",
+      "options": [
+        "\\(\\frac{6}{x(x-6)}\\)",
+        "\\(\\frac{3}{x(x-6)}\\)",
+        "\\(\\frac{-3}{x(x-6)}\\)",
+        "\\(\\frac{1}{x(x-6)}\\)"
+      ],
+      "answer": 1,
+      "tags": {
+        "topic": "07-phan-thuc-dai-so",
+        "skill": [
+          "tong-phan-thuc-triet-tieu"
+        ],
+        "type": "tong-phan-thuc-triet-tieu",
+        "layer": "Core-Support"
+      },
+      "difficulty": "intermediate",
+      "explanation": "Viết \\(\\tfrac1{u(u-2)}=\\tfrac12(\\tfrac1{u-2}-\\tfrac1u)\\) lần lượt với \\(u=x,x-2,x-4\\). Hai cặp ở giữa triệt tiêu, còn \\(\\tfrac12(\\tfrac1{x-6}-\\tfrac1x)=\\tfrac3{x(x-6)}\\). Giữ đủ bốn giá trị bị loại từ biểu thức gốc.",
+      "authoring_review": {
+        "status": "AUTHOR_SELF_VERIFIED",
+        "method": "AUTHOR_SELF_QA",
+        "issue": 1217,
+        "source_ref": "docs/kien-thuc/07-phan-thuc-dai-so/index.md#dang-5-cong-tru-phan-thuc"
+      },
+      "auto_readiness_credit": false
+    },
+    {
+      "id": "RAT07-COV1217-002",
+      "question": "Với \\(x\\ne\\pm3\\), tìm phân thức \\(A\\) để \\(\\dfrac{2}{x-3}+A=\\dfrac{x+9}{x^2-9}\\) đúng với mọi \\(x\\) thỏa điều kiện.",
+      "options": [
+        "\\(\\frac{1}{x+3}\\)",
+        "\\(\\frac{-1}{x-3}\\)",
+        "\\(\\frac{x+3}{x^2-9}\\)",
+        "\\(\\frac{-1}{x+3}\\)"
+      ],
+      "answer": 3,
+      "tags": {
+        "topic": "07-phan-thuc-dai-so",
+        "skill": [
+          "tim-phan-thuc-con-thieu"
+        ],
+        "type": "tim-phan-thuc-con-thieu",
+        "layer": "Core-Support"
+      },
+      "difficulty": "intermediate",
+      "explanation": "Chuyển hạng đã biết sang vế phải rồi quy đồng: \\(A=\\tfrac{x+9-2(x+3)}{(x-3)(x+3)}=\\tfrac{-(x-3)}{(x-3)(x+3)}=-\\tfrac1{x+3}\\). Chỉ khử \\(x-3\\) vì \\(x\\ne3\\); điều kiện ban đầu vẫn giữ nguyên.",
+      "authoring_review": {
+        "status": "AUTHOR_SELF_VERIFIED",
+        "method": "AUTHOR_SELF_QA",
+        "issue": 1217,
+        "source_ref": "docs/kien-thuc/07-phan-thuc-dai-so/index.md#dang-5-cong-tru-phan-thuc"
+      },
+      "auto_readiness_credit": false
+    }
+  ]
+}

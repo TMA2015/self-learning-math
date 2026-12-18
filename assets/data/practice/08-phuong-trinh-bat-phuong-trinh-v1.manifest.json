@@ -7,7 +7,7 @@
     "title": "Phương trình và bất phương trình"
   },
   "session_size": 10,
-  "question_count": 132,
+  "question_count": 133,
   "skill_labels": {
     "nghiem-phuong-trinh": "Khái niệm nghiệm phương trình",
     "pt-bac-nhat": "Phương trình bậc nhất",
@@ -25,7 +25,8 @@
     "tham-so-co-ban": "Biện luận tham số cơ bản",
     "bat-dang-thuc": "Khái niệm bất đẳng thức",
     "tinh-chat-thu-tu-phep-cong": "Tính chất thứ tự với phép cộng",
-    "tinh-chat-thu-tu-phep-nhan": "Tính chất thứ tự với phép nhân"
+    "tinh-chat-thu-tu-phep-nhan": "Tính chất thứ tự với phép nhân",
+    "khu-mau-tich-ba-nhan-tu": "Khử mẫu tích ba nhân tử và loại nghiệm"
   },
   "skill_groups": [
     {
@@ -44,7 +45,8 @@
       "skills": [
         "dkxd-phuong-trinh-mau",
         "khu-mau-phuong-trinh",
-        "doi-chieu-nghiem"
+        "doi-chieu-nghiem",
+        "khu-mau-tich-ba-nhan-tu"
       ]
     },
     {
@@ -75,7 +77,8 @@
     "08-phuong-trinh-bat-phuong-trinh-v1-02.json",
     "08-phuong-trinh-bat-phuong-trinh-v1-03.json",
     "08-phuong-trinh-bat-phuong-trinh-v1-04.json",
-    "08-phuong-trinh-bat-phuong-trinh-v1-05.json"
+    "08-phuong-trinh-bat-phuong-trinh-v1-05.json",
+    "08-phuong-trinh-bat-phuong-trinh-coverage-close-1217-v1.json"
   ],
   "practice_levels": {
     "core": [
@@ -202,7 +205,8 @@
       "EQ08V1_107",
       "EQ08V1_108",
       "EQ08V1_109",
-      "EQ08V1_112"
+      "EQ08V1_112",
+      "EQ08-COV1217-001"
     ],
     "combine": [
       "EQ08V1_110",
