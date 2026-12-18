@@ -993,11 +993,22 @@
   const as=[...root.querySelectorAll(".thpt-r4-cover > a")];if(as.length!==2)return;mark();const h=root.querySelector("h1");if(h)h.textContent="Chọn chương trình";
   root.querySelector(".thpt-r4-eyebrow")?.remove();root.querySelector(".thpt-r4-lead")?.remove();
   as.forEach((a,i)=>tile(a,i?"THPT":"THCS","Chương trình",txt(a,"strong"),i?"Lớp 10–12":"Lớp 6–9",i?"Mở THPT":"Mở THCS"));
+ }else if(!lower&&root.hasAttribute("data-slm-sgk-extension-hub")){
+  mark();
+  for(const a of root.querySelectorAll(".thpt-r4-grid > a.thpt-r4-tile")){
+   tile(a,txt(a,":scope > span"),"",txt(a,"strong"),txt(a,"small"),txt(a,"em"));
+   a.querySelector(".slm-r3-catalog-num").setAttribute("aria-hidden","true");
+  }
  }else if(route==="sgk"||route==="chuyen-de"||(lower&&route==="kien-thuc")){
   const sgk=route==="sgk",list=root.querySelector("[data-thpt-filter-list]"),input=root.querySelector("[data-thpt-filter-input]");if(!list||!input)return;mark();
   root.querySelector(".thpt-r4-lead")?.remove();root.querySelector(".thpt-r4-search > small")?.remove();
   for(const group of list.querySelectorAll("[data-thpt-filter-group]")){
    const kind=sgk?"Toán "+group.dataset.thptGrade:txt(group,".library-cluster-info strong");
+   if(sgk)for(const a of group.querySelectorAll("a[data-thpt-sgk-extension-card]")){
+    tile(a,txt(a,".library-topic-number"),kind,txt(a,".library-topic-name"),txt(a,"small"),txt(a,"em"));
+    // These cards use symbols, not chapter numbers or additional spoken labels.
+    a.querySelector(".slm-r3-catalog-num").setAttribute("aria-hidden","true");
+   }
    for(const a of group.querySelectorAll("a[data-thpt-filter-item]")){
     const raw=txt(a,".library-topic-name"),search=a.hasAttribute("data-thpt-search-only"),parts=sgk&&!search?raw.split(" · Bài "):[raw];
     tile(a,txt(a,".library-topic-number"),kind,parts[0],sgk?(parts.length>1?"Bài "+parts.slice(1).join(" · Bài "):"Kiến thức"):(lower?"":"Kiến thức · Luyện tập · Tự kiểm tra"),sgk&&!search?"Mở chương":"Học");
