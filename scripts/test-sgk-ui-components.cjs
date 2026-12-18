@@ -99,13 +99,13 @@ async function submit(page,card,item){
     await link.press("Enter");
     await p.waitForURL(route);await settled();
     const section=p.locator("#bai-"+n);
-    const header=section.locator(".thpt-r4-practice-lesson-header");
+    const title=section.locator(".thpt-r4-practice-lesson-header h2");
     await p.waitForFunction(sel=>{
      const box=document.querySelector(sel)?.getBoundingClientRect();
      const top=document.querySelector(".md-header")?.getBoundingClientRect().bottom||0;
      return box&&box.top>=top-1&&box.bottom<=innerHeight;
-    },"#bai-"+n+" .thpt-r4-practice-lesson-header");
-    assert.match(await header.innerText(),new RegExp("^"+n+"\\s+Bài "+n+"[.]","u"),route);
+    },"#bai-"+n+" .thpt-r4-practice-card");
+    assert.match(await title.textContent(),new RegExp("^Bài "+n+"[.]","u"),route);
     assert.deepEqual(await section.locator("button[data-thpt-open-quiz]").evaluateAll(ns=>ns.map(n=>n.dataset.thptOpenQuiz)),["b"+n+"-core","b"+n+"-practice"]);
     assert.equal(await p.locator(win).count(),0,"Navigating to the cards must not open an exercise");
     assert.equal(await receipts(p),before,"Navigation must not create a receipt");
