@@ -61,9 +61,39 @@ const retiredWorkflow=p=>/^\.github\/workflows\/[^/]+\.ya?ml$/.test(p)&&!ACTIVE.
 const CLASS_REVIEW_ADD=new Set(["scripts/build-thcs-class-review.py","prototypes/thcs/review-1227/selection.json"]);
 const CLASS_REVIEW_MOD=new Set(["hooks/topic_markdown_fixes.py","docs/hoc-theo-lop/index.md",
  "docs/assets/javascripts/class-mixed-g6-pilot-v1.js","scripts/qa-current-product.cjs","scripts/test-sgk-ui-components.cjs"]);
+// Only edits to the prose of published THCS lesson pages. Role, route,
+// assessment and data changes never ride in this profile.
+const SGK_DIR="prototypes/thcs/content-drafts/";
+const READY_DIR="prototypes/thpt/release-queue/ready/";
+const HANDOFF_DIR="prototypes/thpt/release-handoffs/";
+const QA_DRIVER="scripts/qa-current-product.cjs";
+const lessonSrc=/^prototypes\/thcs\/content-drafts\/THCS_G([6-9])_CH([IVX]+)_B(\d{2})_CANONICAL\.md$/;
+function sgkLessons(rows){
+ return rows.flatMap(([,file])=>{const m=lessonSrc.exec(file);return m?[{file,grade:m[1],chapter:m[2],lesson:Number(m[3]),
+   route:"hoc-theo-lop/lop-"+m[1]+"/chuong-"+m[2].toLowerCase()+"/bai-"+Number(m[3])+"/"}]:[];});
+}
+function sgkFootprint(rows,lessons){
+ const files=new Set(rows.map(([,f])=>f));
+ if(files.size!==rows.length||rows.some(([s])=>s!=="M"))return false;
+ const allow=new Set(lessons.map(x=>x.file));
+ for(const {grade,chapter} of lessons){
+  const prefix="G"+grade+"-SGK-CH"+chapter+"-";
+  for(const [dir,suffix] of [[READY_DIR,/^B\d{2}-B\d{2}\.md$/],[HANDOFF_DIR,/^B\d{2}-B\d{2}_HANDOFF_V2_\d{8}\.md$/]]){
+   const stem=dir+prefix;
+   const matches=[...files].filter(f=>f.startsWith(stem)&&suffix.test(f.slice(stem.length)));
+   if(matches.length!==1)return false;
+   allow.add(matches[0]);
+  }
+  allow.add(SGK_DIR+"THCS_G"+grade+"_CH"+chapter+"_AUTHOR_SELF_QA.md");
+ }
+ return files.size===allow.size&&[...files].every(f=>allow.has(f));
+}
 function classify(rows){
  const seen=new Set();let ui=false,controls=false,topic=false;
  if(!rows.length)return {scope:"METADATA",deploy:false};
+ const lessons=sgkLessons(rows);
+ if(lessons.length)return sgkFootprint(rows,lessons)?{scope:"THCS_SGK_KNOWLEDGE",deploy:true}:
+   {scope:"HOLD_SOURCE",deploy:false,reason:"SGK Knowledge needs exact existing source, receipt, READY and handoff only"};
  if(rows.some(([,f])=>CLASS_REVIEW_ADD.has(f))){
   const tags=new Set(rows.map(([,f])=>f));
   const allNew=[...CLASS_REVIEW_ADD].every(f=>tags.has(f));
@@ -176,6 +206,19 @@ function selfTest(){
  for(const f of THCS_GUIDES)for(const status of ["A","D"])assert.equal(classify([[status,f]]).scope,"HOLD");
  for(const extra of ["docs/huong-dan/unknown.md","docs/huong-dan/index.md","docs/assets/javascripts/learner-evidence-v1.js","docs/assets/data/assessment/private.json"])
   assert.equal(classify([...guides,["M",extra]]).scope,"HOLD");
+ const g6=[
+  ["M",SGK_DIR+"THCS_G6_CHI_B03_CANONICAL.md"],
+  ["M",SGK_DIR+"THCS_G6_CHI_AUTHOR_SELF_QA.md"],
+  ["M",READY_DIR+"G6-SGK-CHI-B01-B07.md"],
+  ["M",HANDOFF_DIR+"G6-SGK-CHI-B01-B07_HANDOFF_V2_20261206.md"]
+ ];
+ assert.deepEqual(classify(g6),{scope:"THCS_SGK_KNOWLEDGE",deploy:true});
+ for(let i=1;i<g6.length;i++)assert.equal(classify(g6.filter((_,n)=>n!==i)).scope,"HOLD_SOURCE");
+ for(const extra of [g6[0],["M",QA_DRIVER],["M",SGK_DIR+"THCS_G6_CHI_ITEMS.json"],["M",SGK_DIR+"THCS_G6_CHI_PLACEMENTS.json"],
+   ["M",READY_DIR+"G6-SGK-CHI-extra-B01-B07.md"],["M",READY_DIR+"G6-SGK-CHI-B08-B09.md"],["M",READY_DIR+"G6-SGK-CHII-B08-B12.md"],["M","docs/assets/data/assessment/private.json"]])
+  assert.equal(classify([...g6,extra]).scope,"HOLD_SOURCE");
+ assert.equal(classify([["A",g6[0][1]],...g6.slice(1)]).scope,"HOLD_SOURCE");
+ console.log("PASS SGK Knowledge footprint: exact existing bundle only");
  console.log("PASS QA plan metadata, shared UI, THCS topic, control and fail-closed source/protected/unknown/delete/duplicate");
 }
 // Validate the actual current bank contract and preserve historical source
@@ -297,8 +340,80 @@ function topicArtifact(){
  for(const route of chapterRoutes){const html=read("site/hoc-theo-lop/"+route+"/tu-luan/index.html").toString("utf8");const data=JSON.parse(html.match(/<script type="application\/json" id="slm-r3-lower-chapter-projection">([\s\S]*?)<\/script>/)[1]);assert(data.dedicated&&data.dedicatedTopics.length===25,route+" dedicated Written");assert(data.items.filter(q=>q.role==="written").every(q=>ordinaryIds.has(q.id)),route+" canonical Written");}
  console.log("PASS Golden THCS topic publication: 100 routes, 39 dedicated chapter Written pages, 250 ordinary Written IDs, 8 paper boundaries, 24 exact active public banks");
 }
+function checkSgkKnowledgeSource(p){
+ const rows=new Set(p.rows.map(([,f])=>f)), read=(ref,f)=>git("show",ref+":"+f);
+ const field=(src,k)=>{const matches=[...src.matchAll(new RegExp("^"+k+": (.+)$","gm"))];
+   assert.equal(matches.length,1,"Duplicate/missing SGK "+k);return matches[0][1].trim();};
+ const lessons=sgkLessons(p.rows);
+ for(const {file,grade,chapter,lesson} of lessons){
+  const stem=READY_DIR+"G"+grade+"-SGK-CH"+chapter+"-";
+  const packets=[...rows].filter(f=>f.startsWith(stem)&&f.endsWith(".md"));
+  assert.equal(packets.length,1);const ready=packets[0],previous=read(p.base,ready),current=read(p.head,ready);
+  const range=/B(\d{2})-B(\d{2})\.md$/.exec(ready);
+  assert(lesson>=Number(range[1])&&lesson<=Number(range[2]),"Lesson outside registered packet "+file);
+  const handoff=field(previous,"AUTHOR_HANDOFF");
+  assert.equal(field(current,"AUTHOR_HANDOFF"),handoff,"Existing handoff identity changed");
+  assert(rows.has(handoff),"Existing registered handoff must accompany SGK changes");
+  const index=SGK_DIR+"THCS_G"+grade+"_CH"+chapter+"_AUTHOR_SELF_QA.md";
+  assert.equal(field(current,"ACADEMIC_SOURCE_PATH"),index);
+  assert.equal(field(current,"HANDOFF_PROTOCOL"),"THPT-TWO-LANE-V2");
+  const src=field(current,"SOURCE_COMMIT");
+  assert(/^[a-f0-9]{40}$/.test(src),"Missing exact SGK source commit");
+  git("merge-base","--is-ancestor",src,p.head);
+  for(const f of [file,index])assert.equal(git("rev-parse",src+":"+f),git("rev-parse",p.head+":"+f),"SGK reviewed blob drift "+f);
+  // These selectors affect long-lived anchors and tab routing, not prose.
+  const shape=content=>content.split("\n").filter(l=>/^\s*(?:#{1,6}\s|===\s)/.test(l)).map(l=>l.trim());
+  assert.deepEqual(shape(read(p.head,file)),shape(read(p.base,file)),"SGK heading/tab identity changed "+file);
+ }
+ console.log("PASS SGK Knowledge exact reviewed blobs and stable headings: "+lessons.map(x=>x.route).join(" "));
+}
+function checkSgkKnowledgeArtifact(p){
+ const prior=git("rev-parse","origin/gh-pages");
+ for(const {route} of sgkLessons(p.rows)){
+  const name=route+"index.html",after=fs.readFileSync(path.join(root,"site",name),"utf8"),before=git("show",prior+":"+name);
+  assert(after.includes('data-slm-r3-thcs="1"'),"Golden SGK shell missing "+route);
+  const article=s=>s.match(/<article\b[^>]*class="[^"]*md-content__inner[^"]*"[^>]*>([\s\S]*?)<\/article>/)?.[1];
+  const old=article(before),cur=article(after);
+  assert(old&&cur&&old!==cur,"Published lesson content did not change "+route);
+  const anchors=s=>[...s.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
+  const ids=new Set(anchors(cur));for(const id of anchors(old))assert(ids.has(id),"SGK published anchor removed "+route+"#"+id);
+ }
+ console.log("PASS changed SGK Knowledge renders with existing published anchors");
+}
+async function sgkKnowledgeBrowser(p){
+ const pw=require("playwright"),url="http://127.0.0.1:8765/";
+ for(const engine of ["chromium","webkit"]){
+  const b=await pw[engine].launch({headless:true});
+  try{
+   for(const width of [390,1440]){
+    const c=await b.newContext({viewport:{width,height:900},serviceWorkers:"block"});
+    try{
+     await c.route("**/*",r=>{const u=new URL(r.request().url());if(u.origin==="http://127.0.0.1:8765")return r.continue();
+      if(u.href.includes("/npm/mathjax@")&&u.pathname.includes("/es5/")){const f=path.join(root,"node_modules/mathjax/es5",u.pathname.split("/es5/")[1]);if(fs.existsSync(f))return r.fulfill({path:f});}
+      return r.abort();});
+     const page=await c.newPage();
+     for(const {route} of sgkLessons(p.rows)){
+      assert((await page.goto(url+route,{waitUntil:"domcontentloaded"}))?.ok(),route);
+      const set=page.locator("article .tabbed-set").first();
+      const tabs=set.locator(":scope > .tabbed-labels > label");
+      const content=set.locator(":scope > .tabbed-content > .tabbed-block");
+      assert.equal(await tabs.count(),4,route);
+      assert.equal(await content.count(),4,route);
+      for(let i=0;i<4;i++){
+       await tabs.nth(i).click();
+       await content.nth(i).waitFor({state:"visible",timeout:4000});
+       assert((await content.nth(i).innerText()).trim(),route+" empty visible tab "+i);
+      }
+      console.log("PASS SGK Knowledge changed route and four tabs",engine,width,route);
+     }
+    }finally{await c.close();}
+   }
+  }finally{await b.close();}
+ }
+}
 function source(base,head){
  const p=plan(base,head);checkWorkflowInventory();
+ if(p.scope==="THCS_SGK_KNOWLEDGE")checkSgkKnowledgeSource(p);
  run("node",["scripts/test-math-actions-isolation-r1.js"]);
  run("node",["scripts/test-thpt-release-queue.cjs"]);
  run("node",["scripts/test-thpt-handoff-gate-v2.cjs","--self-test"]);
@@ -391,6 +506,7 @@ function build(base,head,dir){
  for(const f of ["thpt-protected-readiness-v1.js","thpt-formative-exposure-v1.js"])assert(!fs.existsSync(path.join(root,"site/assets/javascripts",f)),"Private JS in artifact "+f);
  run("python3",["-c",artifactCheck],{...process.env,SLM_REQUIRE_PROGRESS_DETAILS:p.scope==="LEARNER_PROGRESS"?"1":"0"});
  topicArtifact();
+ if(p.scope==="THCS_SGK_KNOWLEDGE")checkSgkKnowledgeArtifact(p);
  if(p.scope==="THCS_TOPIC"){run("node",["scripts/test-math-knowledge-entrance10-r20.js"]);run("node",["scripts/test-readiness-coverage-post-wave1-r1.js"]);}
  console.log("PASS current assembled product and publication boundary");
 }
@@ -448,6 +564,7 @@ async function browser(base,head,dir){
  const uiComponents=new Set(["docs/assets/javascripts/local-progress-backup-ui-v1.js","docs/hoc-theo-lop/on-tap-tong-hop-lop-6.md","docs/assets/javascripts/class-mixed-g6-pilot-v1.js","docs/assets/javascripts/written-exercise-library-v1.js","docs/assets/javascripts/sticky-nav-v1.js","docs/assets/stylesheets/site-design-system.css","docs/assets/javascripts/thpt-r3-catalog-v1.js","docs/assets/stylesheets/thpt-r3-catalog-v1.css","docs/assets/stylesheets/thpt-topic01-release-v1.css","docs/assets/javascripts/thpt-topic01-release-tabs-v1.js","docs/assets/javascripts/thpt-g11-supplement-p99-p109-r00.js","scripts/assemble-thpt-site.cjs","scripts/test-sgk-ui-components.cjs"]);
  // Run fast contracts and actual data safety before expensive UI regression.
  // Preserve the same gates and exact candidate; no skip based on historic PASS.
+ if(p.scope==="THCS_SGK_KNOWLEDGE")await sgkKnowledgeBrowser(p);
  const projection=path.join(dir,"lower-bank.json");
  run("python3",["-c",lowerProjection,projection]);
  run("node",["scripts/test-thpt-shared-bank-scoring.cjs"],{...process.env,SLM_THCS_G6_PROJECTION:projection});
