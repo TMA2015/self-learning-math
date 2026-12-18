@@ -181,6 +181,88 @@ async function submit(page,card,item){
   assert.equal(await catalogCards.count(),0);
   await catalogSearch.fill("");
   assert.equal(await catalogCount.innerText(),"6 chương");await fit();
+  if(process.env.SLM_THPT_EXTENSIONS==="1"){
+   const expected={
+    10:["lop-10/bo-sung/","lop-10/on-tap-cuoi-nam/"],
+    11:["lop-11/bo-sung/","lop-11/bo-sung/on-tap-cuoi-nam/"],
+    12:["lop-12/bo-sung/","lop-12/on-tap-cuoi-nam/"]
+   };
+   const style=el=>el.evaluate(e=>{const s=getComputedStyle(e),a=e.querySelector(".slm-r3-catalog-cta"),v=getComputedStyle(a);return [s.display,s.backgroundColor,s.borderRadius,s.borderTopColor,s.fontFamily,v.backgroundColor,v.color,v.borderRadius,v.minHeight]});
+   for(const grade of [10,11,12]){
+    await go("thpt-preview/sgk/");
+    await catalogTab(grade).click();
+    assert.equal(await catalogCount.innerText(),grade===12?"6 chương":"9 chương");
+    const section=p.locator("[data-thpt-sgk-supplement]:visible");
+    const cards=section.locator("a[data-thpt-sgk-extension-card][data-slm-r3-catalog-card]");
+    assert.equal(await section.count(),1,"Only current class has visible extensions");
+    assert.equal(await cards.count(),2,"Two extension cards for each class");
+    assert.deepEqual(await cards.evaluateAll(ns=>ns.map(n=>n.getAttribute("href"))),expected[grade]);
+    assert.deepEqual(await cards.locator(".slm-r3-catalog-cta").allTextContents(),["Mở hoạt động","Mở ôn tập"]);
+    assert(await section.evaluate(e=>e.previousElementSibling?.classList.contains("library-topic-grid")),"Extensions must follow chapter list");
+    for(const theme of ["default","slate"]){
+     await scheme(theme);await fit();
+     const sample=await style(catalogCards.first());
+     for(const a of await cards.all()){
+      assert.deepEqual(await style(a),sample,"Same Golden catalog card as chapter, "+theme);
+      assert((await a.locator(".slm-r3-catalog-cta").boundingBox())?.height>=40,"Touch target");
+     }
+    }
+    await scheme("default");
+    for(let i=0;i<2;i++){
+     const before=await receipts(p);
+     await cards.nth(i).press("Enter");
+     await p.waitForURL(base+"thpt-preview/sgk/"+expected[grade][i],{waitUntil:"commit"});
+     await p.locator("article h1").waitFor();
+     await settled();await fit();
+     assert.equal(await receipts(p),before,"Opening a supplement must not record learning");
+     await back();
+     await catalogTab(grade).click();
+    }
+   }
+   const g10="thpt-preview/sgk/lop-10/";
+   // Opening a reviewed exercise must select its exact item, not merely the
+   // first exercise in the chapter's modal. Never submit from this UI test.
+   const reused=["THPT-G10-B04-P01","THPT-G10-B19-C01","THPT-G10-B25-P01","THPT-G10-B27-P02"];
+   for(const id of reused){
+    await go(g10+"on-tap-cuoi-nam/");
+    const link=p.locator("article a[href$='?item="+id+"']");
+    const count=await receipts(p),href=await link.getAttribute("href");
+    const target=new URL(href,p.url());
+    await link.press("Enter");
+    await p.waitForURL(target.href,{waitUntil:"domcontentloaded"});
+    await settled();
+    const exercise=p.locator("dialog[open] [data-thpt-canonical-item='"+id+"']");
+    await exercise.waitFor();
+    assert.equal(await receipts(p),count,"Opening a reused exercise is not a submission");
+    await fit();
+   }
+   // A Written link goes to the exact existing exercise, not an extra
+   // intermediate directory; the ordinary self-check action remains private.
+   for(const id of ["hpt-g10-chvi-wri-18-01","thpt-g10-chvii-w22-hyperbola-tr01","thpt-g10-chv-w12"]){
+    await go(g10+"on-tap-cuoi-nam/");
+    const link=p.locator("article a[href$='#"+id+"']");
+    const target=new URL(await link.getAttribute("href"),p.url()),count=await receipts(p);
+    await link.press("Enter");await p.waitForURL(target.href,{waitUntil:"domcontentloaded"});
+    await settled();
+    await p.locator("[id='"+id+"']").waitFor({state:"attached"});
+    assert.equal(await receipts(p),count);
+   }
+   await go(g10+"bo-sung/");
+   assert.equal(await p.locator("[data-slm-sgk-extension-hub] .thpt-r4-grid a[data-slm-r3-catalog-card]").count(),4);
+   for(const path of ["tai-chinh/","mang-xa-hoi/","hinh-hoc/","uoc-tinh-quan-the/"]){
+    await go(g10+"bo-sung/");
+    await p.locator("article a[href='"+path+"']").press("Enter");
+    await p.waitForURL(base+g10+"bo-sung/"+path,{waitUntil:"domcontentloaded"});
+    await settled();await fit();
+    const disclosure=p.locator("article details").filter({hasText:"Đối chiếu kết quả"});
+    assert.equal(await disclosure.count(),1);
+    const count=await receipts(p);
+    await disclosure.locator("summary").press("Enter");
+    assert.equal(await disclosure.evaluate(d=>d.open),true);
+    assert.equal(await receipts(p),count,"Viewing a worked answer must not record a scored result");
+   }
+   console.log("PASS six THPT supplement entries, same Golden card, both schemes, no write",engine,width);
+  }
   const writtenNav=p.locator("[data-slm-r3-exercise-nav] [data-slm-r3-written-nav]");
   await go("thpt-preview/sgk/chuong-ii/luyen-tap/");
   await writtenNav.waitFor();
