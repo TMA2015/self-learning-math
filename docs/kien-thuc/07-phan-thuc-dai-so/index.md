@@ -151,6 +151,8 @@ với \(x\ne0,-1,-2,-3\). Các hạng tử ở giữa triệt tiêu; tại x=2, 
 
 **Vận dụng thời gian.** Tàu đi 24 km xuôi dòng rồi 24 km ngược dòng. Vận tốc riêng 10 km/h, vận tốc dòng nước v km/h, \(0\le v<10\). Tổng thời gian chạy là \(24/(10+v)+24/(10-v)=480/(100-v^2)\) giờ. Khi v=2, thời gian là 5 giờ. Nếu có thời gian dừng nghỉ, phải cộng riêng sau khi đổi phút về giờ.
 
+Tự luyện: [Rút gọn tổng có các hạng tử triệt tiêu](bai-tap/?mode=remediation&focus=tong-phan-thuc-triet-tieu) hoặc [Tìm phân thức còn thiếu](bai-tap/?mode=remediation&focus=tim-phan-thuc-con-thieu). Nếu muốn trình bày lời giải, thử [quy đồng và rút gọn một tổng](../../hoc-theo-lop/lop-8/chuong-vi/tu-luan/?pilotItem=THCS-G8-CHVI-B23-W01#thcs-g8-chvi-b23-w01) hoặc [lập và cộng các phân thức năng suất](../../hoc-theo-lop/lop-8/chuong-vi/tu-luan/?pilotItem=THCS-G8-CHVI-B24-W02#thcs-g8-chvi-b24-w02).
+
 <div data-thcs-cd-application="RAT07MICRO_012">Vận dụng chưa tải.</div>
 
 ## 4. Nhân, chia và phối hợp

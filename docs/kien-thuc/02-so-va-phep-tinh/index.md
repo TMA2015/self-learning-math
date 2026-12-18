@@ -145,6 +145,8 @@ Cùng xét hai số 24 và 36. Nếu cần chia 24 bút xanh và 36 bút đỏ t
 
 **Lỗi thường gặp.** Không chọn ƯCLN hay BCNN chỉ dựa vào từ khóa. Hãy xác định đại lượng đang tìm là ước chung hay bội chung. Với bài chu kì, sau khi tính thời gian chờ, cộng vào mốc xuất phát nếu đề hỏi thời điểm trên đồng hồ.
 
+Tự luyện: [Tìm ngược số mũ từ ƯCLN và BCNN](bai-tap/?mode=remediation&focus=tim-so-mu-tu-bcnn).
+
 <div data-thcs-cd-application="NUM02MICRO_018">Vận dụng chưa tải.</div>
 
 ## 3. Số nguyên

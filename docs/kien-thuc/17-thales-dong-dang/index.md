@@ -185,6 +185,8 @@ Có song song thì xét Thales hoặc đồng dạng; có tỉ lệ đúng thì 
 <span id="10-lien-ket-roadmap"></span>
 <span id="11-ieu-kien-hoan-thanh"></span>
 
+Tự luận theo SGK: [kết hợp phân giác và đường song song để tính độ dài, chứng minh tỉ số](../../hoc-theo-lop/lop-8/chuong-iv/tu-luan/?pilotItem=THCS-G8-CHIV-B17-W02#thcs-g8-chiv-b17-w02).
+
 [CĐ14 – Tam giác](../14-tam-giac/index.md) · [CĐ16 – Tứ giác](../16-tu-giac/index.md) · [CĐ18 – Hệ thức lượng](../18-he-thuc-luong/index.md).
 
 ## Các dạng bài cần nắm vững { #5-cac-dang-bai-can-nam-vung }

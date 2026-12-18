@@ -200,6 +200,8 @@ Khi cần chứng minh trung điểm, song song hay góc bằng nhau, có thể 
 <span id="10-lien-ket-roadmap"></span>
 <span id="11-ieu-kien-hoan-thanh"></span>
 
+Tự luận theo SGK: [chứng minh hình chữ nhật rồi tìm điều kiện để là hình vuông](../../hoc-theo-lop/lop-8/chuong-iii/tu-luan/?pilotItem=THCS-G8-CHIII-B14-W02#thcs-g8-chiii-b14-w02).
+
 [CĐ13 – Góc](../13-goc-va-duong-thang/index.md) · [CĐ14 – Tam giác](../14-tam-giac/index.md) · [CĐ17 – Thales](../17-thales-dong-dang/index.md) · [CĐ20 – Hình học tổng hợp](../20-hinh-hoc-tong-hop/index.md).
 
 ## Các dạng bài cần nắm vững { #5-cac-dang-bai-can-nam-vung }

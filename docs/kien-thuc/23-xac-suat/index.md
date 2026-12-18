@@ -183,6 +183,8 @@ Ví dụ chọn đều một số tự nhiên có hai chữ số: có 90 kết q
 
 ## 4. Liệt kê và mô hình nhiều bước
 
+Tự luận theo SGK lớp 9: [tính xác suất cùng màu và khác màu khi rút không hoàn lại](../../hoc-theo-lop/lop-9/chuong-viii/tu-luan/?pilotItem=THCS-G9-CHVIII-B26-W02#thcs-g9-chviii-b26-w02); [lập không gian mẫu khi phối hợp vòng quay và hai đồng xu](../../hoc-theo-lop/lop-9/chuong-viii/tu-luan/?pilotItem=THCS-G9-CHVIII-B26-W04#thcs-g9-chviii-b26-w04).
+
 ### 4.1. Bảng hoặc sơ đồ cây
 
 <span id="36-thi-nghiem-nhieu-buoc"></span>

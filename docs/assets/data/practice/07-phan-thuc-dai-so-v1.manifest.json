@@ -7,7 +7,7 @@
     "title": "Phân thức đại số"
   },
   "session_size": 10,
-  "question_count": 121,
+  "question_count": 123,
   "skill_labels": {
     "nhan-biet-phan-thuc": "Nhận biết phân thức",
     "dieu-kien-xac-dinh": "Điều kiện xác định",
@@ -22,7 +22,9 @@
     "chia-phan-thuc": "Chia phân thức",
     "bieu-thuc-nhieu-phep-tinh": "Biểu thức hữu tỉ nhiều phép tính",
     "tinh-gia-tri-phan-thuc": "Tính giá trị phân thức",
-    "tim-gia-tri-nguyen": "Tìm giá trị nguyên"
+    "tim-gia-tri-nguyen": "Tìm giá trị nguyên",
+    "tong-phan-thuc-triet-tieu": "Cộng các phân thức triệt tiêu liên tiếp",
+    "tim-phan-thuc-con-thieu": "Tìm phân thức còn thiếu trong một tổng"
   },
   "skill_groups": [
     {
@@ -51,7 +53,9 @@
         "quy-dong-mau-thuc",
         "cong-tru-phan-thuc",
         "nhan-phan-thuc",
-        "chia-phan-thuc"
+        "chia-phan-thuc",
+        "tong-phan-thuc-triet-tieu",
+        "tim-phan-thuc-con-thieu"
       ]
     },
     {
@@ -69,7 +73,8 @@
     "07-phan-thuc-dai-so-v1-02.json",
     "07-phan-thuc-dai-so-v1-03.json",
     "07-phan-thuc-dai-so-v1-04.json",
-    "07-phan-thuc-dai-so-v1-05.json"
+    "07-phan-thuc-dai-so-v1-05.json",
+    "07-phan-thuc-dai-so-coverage-close-1217-v1.json"
   ],
   "practice_levels": {
     "core": [
@@ -184,7 +189,9 @@
       "RAT07V1_106",
       "RAT07V1_107",
       "RAT07V1_108",
-      "RAT07V1_121"
+      "RAT07V1_121",
+      "RAT07-COV1217-001",
+      "RAT07-COV1217-002"
     ],
     "combine": [
       "RAT07V1_044",

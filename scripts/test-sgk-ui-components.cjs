@@ -191,6 +191,20 @@ async function submit(page,card,item){
    await fit();
    console.log("PASS topic supplemental route, existing paper entry, and no write on navigation",engine,width);
   }
+  if(width===390){
+   await go("kien-thuc/07-phan-thuc-dai-so/bai-tap/?mode=remediation&focus=tong-phan-thuc-triet-tieu");
+   const practiceDialog=p.locator("dialog[data-thcs-cd-practice-dialog][open]");
+   await practiceDialog.locator('[data-session-question-ids="RAT07-COV1217-001"]').waitFor();
+   await practiceDialog.getByRole("button",{name:"Đóng bài luyện tập",exact:true}).click();
+   const prior=await receipts(p);
+   await go("hoc-theo-lop/lop-9/chuong-x/tu-luan/?pilotItem=THCS-G9-CHX-B31-W03#thcs-g9-chx-b31-w03");
+   const native=p.locator('dialog[data-slm-lower-item-modal="THCS-G9-CHX-B31-W03"][open]');
+   await native.waitFor();
+   assert.match(await native.innerText(),/vật kín gồm hình trụ/iu);
+   assert.equal(await receipts(p),prior,"Opening the existing Written must not write a score");
+   await native.getByRole("button",{name:"Đóng bài",exact:true}).click();
+   console.log("PASS #1217 focused practice and exact canonical Written",engine,width);
+  }
   // Compare the existing actual SGK END skin with the mixed formative review.
   const controlSkin=async n=>n.evaluate(el=>{
    const s=getComputedStyle(el);return Object.fromEntries(["fontSize","fontWeight","fontFamily","lineHeight","minHeight","height","paddingTop","paddingRight","paddingBottom","paddingLeft","borderRadius","borderColor","backgroundColor","color"].map(k=>[k,s[k]]));

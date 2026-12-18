@@ -256,6 +256,8 @@ Năng suất: hai đội làm riêng với năng suất \(u,v\) sản phẩm/gi�
 
 **Ví dụ – Hai ô khuyết của bảng điểm.** Trong 40 lượt, có 10 lượt đạt 10 điểm, 12 lượt đạt 9 điểm, x lượt đạt 8 điểm, y lượt đạt 7 điểm; trung bình 8,6. Hệ \(x+y=18,\ 100+108+8x+7y=344\) cho x=10, y=8. Kiểm tổng lượt 40, tổng điểm 344. Không lấy trung bình cộng các mức điểm. Với hỗn hợp, dùng bảo toàn lượng chất tan khi không thất thoát. Xem thêm [CĐ24](../24-bai-toan-thuc-te/index.md).
 
+Tự luận theo SGK: [lập hệ từ chuyển động xuôi và ngược dòng](../../hoc-theo-lop/lop-9/chuong-i/tu-luan/?pilotItem=THCS-G9-CHI-B03-W01#thcs-g9-chi-b03-w01); [lập hệ từ phần công việc của mỗi người](../../hoc-theo-lop/lop-9/chuong-i/tu-luan/?pilotItem=THCS-G9-CHI-B03-W02#thcs-g9-chi-b03-w02).
+
 <div data-thcs-cd-application="SYS09MICRO_015">Vận dụng chưa tải.</div>
 
 ### 4.3. Tham số và điều kiện của mô hình (mở rộng)
