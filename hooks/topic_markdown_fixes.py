@@ -262,6 +262,53 @@ def _thcs_preview(grade,roman):
         _THCS_PREVIEW[key]=_topic_bank_module().build_thcs_sgk(grade,roman)
     return _THCS_PREVIEW[key]
 
+# Links to existing public chapter checks. Do not transplant the chapter
+# items into a topic assessment or combine results across the two paths.
+_THCS_TOPIC_SUPPLEMENTAL_CHECKS = {
+    "08": ("Giải bài toán bằng phương trình, bất phương trình", (
+        (8, "vii", "Lớp 8 · Phương trình bậc nhất và hàm số bậc nhất"),
+        (9, "ii", "Lớp 9 · Phương trình và bất phương trình bậc nhất"),
+    )),
+    "09": ("Giải bài toán bằng cách lập hệ", (
+        (9, "i", "Lớp 9 · Hệ phương trình bậc nhất hai ẩn"),
+    )),
+    "10": ("Vị trí và giao điểm hai đường thẳng", (
+        (8, "vii", "Lớp 8 · Phương trình bậc nhất và hàm số bậc nhất"),
+    )),
+    "12": ("Giải bài toán bằng phương trình bậc hai", (
+        (9, "vi", "Lớp 9 · Hàm số y = ax² và phương trình bậc hai"),
+    )),
+    "18": ("Đường cao xuống cạnh huyền", (
+        (8, "ix", "Lớp 8 · Tam giác đồng dạng"),
+    )),
+    "23": ("Không gian mẫu và xác suất lớp 9", (
+        (9, "viii", "Lớp 9 · Xác suất của biến cố"),
+    )),
+}
+
+
+def _thcs_topic_supplemental_check(topic):
+    entry = _THCS_TOPIC_SUPPLEMENTAL_CHECKS.get(topic)
+    if not entry:
+        return ""
+    heading, checks = entry
+    from html import escape
+    # Explicit public READY only; an isolated pilot profile is not a public route.
+    ready = {(p["grade"], p["roman"]) for p in _topic_bank_module().thcs_sgk_ready_profiles()}
+    links = " ".join(
+        f'<a href="../../../hoc-theo-lop/lop-{grade}/chuong-{chapter}/tu-kiem-tra-chuong/">{escape(label)}</a>'
+        for grade, chapter, label in checks if (grade, chapter) in ready
+    )
+    if not links:
+        return ""
+    return (f'\n\n<section data-slm-topic-supplemental-check="{topic}">\n'
+            f'<h2>{escape(heading)}</h2>\n'
+            '<p>Mở bài tự kiểm tra cả chương SGK. Đề có thêm nội dung khác trong chương; '
+            'kết quả được tính riêng với bài ở trang này.</p>\n'
+            '<div class="topic01-release-nav"><nav class="thpt-sgk-lesson-nav" aria-label="Tự kiểm tra theo SGK">'
+            + links + '</nav></div>\n</section>\n')
+
+
 _THCS_WRITTEN_TOPICS = tuple(sorted({'01-ban-do-chuong-trinh'} | {p.split('/')[1] for p in (*_PILOT_PRACTICE, *_NEXT_PILOT_PRACTICE)}))
 assert len(_THCS_WRITTEN_TOPICS) == 25
 
@@ -577,7 +624,7 @@ def on_page_markdown(markdown, page, config, files):
                                  '<a href="../../../hoc-theo-lop/lop-9/chuong-v/tu-kiem-tra-chuong/">Đường tròn</a> '
                                  '<a href="../../../hoc-theo-lop/lop-9/chuong-ix/tu-kiem-tra-chuong/">Hình học với đường tròn</a></nav></div>\n'
                                  '</section>\n')
-                markdown = markdown.split("\n", 1)[0] + "\n\n" + scope + "\n\nChỉ hiển thị kết quả sau khi nộp bài.\n\n" + assessment[0] + "\n" + extra
+                markdown = markdown.split("\n", 1)[0] + "\n\n" + scope + "\n\nChỉ hiển thị kết quả sau khi nộp bài.\n\n" + assessment[0] + "\n" + extra + _thcs_topic_supplemental_check(topic)
             links = '<a href="../">Kiến thức</a>'
             if part != "bai-tap":
                 links += '<a href="../bai-tap/">Luyện tập</a>'
@@ -664,6 +711,7 @@ def on_page_markdown(markdown, page, config, files):
                         extra += "\n\n" + grade7[0]
                     else:
                         scope += " Chưa kiểm tra phần số hữu tỉ và số thực lớp 7."
+                extra += _thcs_topic_supplemental_check(topic)
                 # Match the pilot learner title without breaking its historical anchor.
                 from markdown.extensions.toc import slugify
                 legacy_heading = markdown.split("\n", 1)[0]

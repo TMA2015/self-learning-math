@@ -228,6 +228,16 @@ function topicSource(base,rows){
 function topicArtifact(){
  const read=p=>fs.readFileSync(path.join(root,p));
  const dedicatedPilot=new Set(TOPICS.map(s=>s.slice(0,2))),ordinaryIds=new Set();
+ // Semantic witnesses are from the public whole-submit payload, not
+ // a count or label. Keep this independent from the hook's routing map.
+ const supplemental={
+  "08":[["8","vii","B26-P02"],["9","ii","B06-P04"]],
+  "09":[["9","i","B03-P01"]],
+  "10":[["8","vii","B29-P02","B29-P04"]],
+  "12":[["9","vi","B21-P01"]],
+  "18":[["8","ix","B36-P02"]],
+  "23":[["9","viii","B25-P02","B26-P01","B26-P05"]]
+ };
  const paper=new Set(["01:tu-kiem-tra","22:tu-kiem-tra","24:tu-kiem-tra","25:tu-kiem-tra","02:tu-kiem-tra-tu-luan","03:tu-kiem-tra-tu-luan","21:tu-kiem-tra-tu-luan","23:tu-kiem-tra-tu-luan"]);
  for(const slug of TOPICS){
   const id=slug.slice(0,2),prefix="site/kien-thuc/"+slug+"/";
@@ -237,6 +247,25 @@ function topicArtifact(){
    const html=read(prefix+part+"/index.html").toString("utf8");
    assert(html.includes('data-thcs-cd-golden-page="'+id+':'+part+'"'),slug+" "+part+" missing Golden navigation");
    if(part==="bai-tap"&&id!=="01")assert(html.includes(topicManifest(slug)),slug+" wrong practice bank");
+   if(part==="tu-kiem-tra"){
+    const block=html.match(/<section data-slm-topic-supplemental-check="(\d\d)">([\s\S]*?)<\/section>/u);
+    const targets=supplemental[id];
+    assert.equal(Boolean(block),Boolean(targets),slug+" supplemental scope");
+    if(targets){
+     assert.equal(block[1],id);
+     assert.equal((html.match(/data-readiness-check-v1=/g)||[]).length,1,slug+" original assessment retained");
+     assert.match(block[2],/cả chương SGK[\s\S]*kết quả được tính riêng/u);
+     assert.equal((block[2].match(/<a href=/g)||[]).length,targets.length,slug+" exact supplemental links");
+     for(const [grade,chapter,...witnesses] of targets){
+      const route="hoc-theo-lop/lop-"+grade+"/chuong-"+chapter+"/tu-kiem-tra-chuong/";
+      assert(block[2].includes('href="../../../'+route+'"'),slug+" missing right chapter "+route);
+      const dest=read("site/"+route+"index.html").toString("utf8");
+      const model=JSON.parse(dest.match(/<script type="application\/json" id="slm-sgk-public-bank">([\s\S]*?)<\/script>/u)[1]);
+      const placed=new Set(Object.values(model.placements).flat().map(row=>row.item_id));
+      for(const suffix of witnesses)assert(placed.has("THCS-G"+grade+"-CH"+chapter.toUpperCase()+"-"+suffix),slug+" missing self-check content "+suffix);
+     }
+    }
+   }
    if(part==="tu-kiem-tra"&&!paper.has(id+":"+part)){
     const title=html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/);
     assert(title&&title[1].includes("Tự kiểm tra")&&!title[1].includes("Core Readiness"),slug+" learner-facing self-check title");
