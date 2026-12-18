@@ -98,13 +98,16 @@ async function submit(page,card,item){
     const before=await receipts(p);
     await link.press("Enter");
     await p.waitForURL(route);await settled();
-    const section=p.locator("#bai-"+n);
+    const target=p.locator("#bai-"+n+'[data-slm-practice-tile="1"]');
+    await target.waitFor();
+    const section=p.locator(".thpt-r4-practice-lesson").filter({has:target});
     const title=section.locator(".thpt-r4-practice-lesson-header h2");
     await p.waitForFunction(sel=>{
      const box=document.querySelector(sel)?.getBoundingClientRect();
      const top=document.querySelector(".md-header")?.getBoundingClientRect().bottom||0;
      return box&&box.top>=top-1&&box.bottom<=innerHeight;
-    },"#bai-"+n+" .thpt-r4-practice-card");
+    },"#bai-"+n);
+    assert.equal(await target.locator("button[data-thpt-open-quiz]").getAttribute("data-thpt-open-quiz"),"b"+n+"-core");
     assert.match(await title.textContent(),new RegExp("^Bài "+n+"[.]","u"),route);
     assert.deepEqual(await section.locator("button[data-thpt-open-quiz]").evaluateAll(ns=>ns.map(n=>n.dataset.thptOpenQuiz)),["b"+n+"-core","b"+n+"-practice"]);
     assert.equal(await p.locator(win).count(),0,"Navigating to the cards must not open an exercise");

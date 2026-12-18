@@ -517,9 +517,9 @@ for p in profiles:
     for n in p["lessons"]:
         lesson=(base/f"bai-{n}/index.html").read_text(encoding="utf-8")
         assert lesson.count(f'href="../luyen-tap/#bai-{n}" data-sgk-lesson-link="practice"')==1, (base,n,"lesson link")
-        prefix=f'<section id="bai-{n}" class="thpt-r4-practice-lesson"'
-        assert hub.count(prefix)==1, (base,n,"practice section anchor")
-        section=hub.split(prefix,1)[1].split('<section id="bai-',1)[0]
+        anchor=f'class="thpt-r4-practice-card" data-thpt-grade="{p["grade"]}" id="bai-{n}" tabindex="-1"'
+        assert hub.count(anchor)==1, (base,n,"anchor must be on visible Core card")
+        section=hub.split(anchor,1)[1].split('<section class="thpt-r4-practice-lesson"',1)[0]
         for role in ("core","practice"):
             assert section.count(f'data-thpt-open-quiz="b{n}-{role}"')==1, (base,n,role)
     routes.extend([base/"index.html",*[base/f"bai-{n}"/"index.html" for n in p["lessons"]],*[base/part/"index.html" for part in ("luyen-tap","tu-luan","tu-kiem-tra-chuong")]])

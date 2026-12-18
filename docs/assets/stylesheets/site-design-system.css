@@ -370,7 +370,7 @@ body{letter-spacing:-.008em}
 .class-topic-arrow{color:var(--roadmap-indigo);font-size:1.1rem}.class-topic-support{display:block;margin-top:.5rem;font-size:.61rem;font-weight:750;color:var(--roadmap-indigo)!important}
 .class-review-entry{margin-top:1.5rem;padding:1rem;border:1px solid var(--roadmap-line);border-radius:.7rem;background:var(--roadmap-soft)}
 .class-review-entry p{margin:0 0 .65rem}
-.thpt-r4-practice-lesson[id][tabindex="-1"]{scroll-margin-top:6.5rem}
+.thpt-r4-practice-card[id^="bai-"][tabindex="-1"]{scroll-margin-top:6.5rem}
 .class-hub-footer{display:flex;flex-wrap:wrap;align-items:center;gap:.7rem;margin:1.5rem 0;padding:1rem;border:1px solid var(--roadmap-line);border-radius:.7rem;background:var(--roadmap-soft);font-size:.7rem}
 .class-hub-footer strong{width:100%}
 .class-hub-footer a{color:var(--roadmap-indigo)!important;font-weight:800}
