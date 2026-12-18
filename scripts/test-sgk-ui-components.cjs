@@ -174,7 +174,10 @@ async function submit(page,card,item){
    await go("kien-thuc/23-xac-suat/tu-kiem-tra/");
    const supplemental=p.locator('[data-slm-topic-supplemental-check="23"]');
    await supplemental.getByRole("heading",{name:"Không gian mẫu và xác suất lớp 9"}).waitFor();
-   assert(await p.getByRole("link",{name:"Bài tự kiểm tra trên giấy",exact:true}).isVisible());
+   // The rendered Golden card replaces the Markdown link's original label.
+   const paperLink=p.locator('[data-slm-r3-paper-choice] [data-slm-paper-open]');
+   await paperLink.waitFor();
+   assert.equal(await paperLink.getAttribute("href"),"../tu-kiem-tra-tu-luan/");
    const before=await receipts(p);
    await supplemental.getByRole("link",{name:"Lớp 9 · Xác suất của biến cố",exact:true}).press("Enter");
    await p.waitForURL(base+"hoc-theo-lop/lop-9/chuong-viii/tu-kiem-tra-chuong/");
