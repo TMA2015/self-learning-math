@@ -1052,7 +1052,11 @@ async function submit(page,card,item){
   assert(!await geomSolution.evaluate(n=>n.open));await geomSolution.locator("summary").click();
   await geomSolution.locator("[data-cd01-bank-review]").waitFor();assert((await geomSolution.innerText()).includes("Rubric tự đối chiếu"));
   for(const theme of ["default","slate"]){await scheme(theme);await fit();await checkFrame(writtenModal,theme);await visualSample("lower-c3-modal-geometry",geomCard,theme);}
+  const chapterPath=new URL(p.url()).pathname;
   await writtenModal.locator("[data-thpt-modal-close]").click();await writtenModal.waitFor({state:"hidden"});
+  // The local close event clears the item address; modal invisibility alone
+  // can precede that update. Record the actual settled chapter URL.
+  await p.waitForURL(u=>u.pathname===chapterPath&&!u.searchParams.has("pilotItem")&&!u.searchParams.has("slmReturn")&&!u.hash,{waitUntil:"commit"});
   const chapterUrl=p.url(),supplement=p.locator('[data-slm-written-uniform] [data-slm-library-item="WX16-QUAD-001"]');
   const supplementHref=await supplement.evaluate(n=>n.href),expectedHref=new URL(lowerIds.get("WX16-QUAD-001").href,base+"luyen-tap/tu-luan/");
   expectedHref.pathname=expectedHref.pathname.replace(/bai-tap\/$/,"tu-luan/");expectedHref.searchParams.set("pilotItem","WX16-QUAD-001");
@@ -1065,7 +1069,7 @@ async function submit(page,card,item){
   await legacyGeomCard.locator('[data-help-target="solution"]').click();await legacyGeomCard.locator('[data-help-panel="solution"]:visible').waitFor();
   assert.equal(await p.evaluate(()=>localStorage.getItem("toan-thcs-practice-v1")),lowerBefore);
   for(const theme of ["default","slate"]){await scheme(theme);await fit();await checkFrame(writtenModal,theme);await visualSample("lower-c3-topic-written",legacyGeomCard,theme);}
-  await writtenModal.locator("[data-thpt-modal-close]").click();await p.waitForURL(u=>u.href===chapterUrl);await supplement.waitFor();
+  await writtenModal.locator("[data-thpt-modal-close]").click();await p.waitForURL(u=>u.href===chapterUrl,{waitUntil:"commit"});await supplement.waitFor();
   await back();await lowerCat.waitFor();assert.equal(new URL(p.url()).searchParams.get("topic"),"CT16");assert.equal(await lowerCat.locator('[data-slm-library-topic-rail] button[data-value="16"]').getAttribute("aria-pressed"),"true");assert.equal(await p.locator("dialog[data-slm-lower-library-chooser][open]").count(),0);
   const wxGroup=lowerCat.locator('[data-slm-lower-group="'+lowerIds.get("WX16-QUAD-001").groupKey+'"]:visible');
   assert.equal(await wxGroup.count(),1);await wxGroup.click();
