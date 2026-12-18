@@ -18,7 +18,11 @@ body[data-slm-r3-shell] [data-slm-r3-catalog] :is(.thpt-r4-grid,.library-topic-g
 :is(body[data-slm-r3-shell],[data-slm-lower-topic-written]) [data-slm-r3-catalog-card] .slm-r3-catalog-copy strong{font-size:16px!important;line-height:1.45!important;margin:4px 0 0!important;font-weight:650!important;color:var(--r3-strong)!important;overflow-wrap:anywhere}
 :is(body[data-slm-r3-shell],[data-slm-lower-topic-written]) [data-slm-r3-catalog-card] small{font-size:12px!important;color:var(--r3-muted)!important;line-height:1.5!important;overflow-wrap:anywhere}
 :is(body[data-slm-r3-shell],[data-slm-lower-topic-written]) [data-slm-r3-catalog-card] .slm-r3-catalog-foot{display:flex!important;flex-direction:column;align-items:stretch;align-self:stretch;width:100%;box-sizing:border-box;gap:10px;justify-content:flex-end;margin-top:auto;min-width:0}
+body[data-slm-r3-thcs] .class-review-entry > a.slm-r3-catalog-cta,
 :is(body[data-slm-r3-shell],[data-slm-lower-topic-written]) [data-slm-r3-catalog-card] .slm-r3-catalog-cta{display:flex;align-items:center;justify-content:center;align-self:flex-end;margin-left:auto;width:33.333%;min-width:min(124px,100%);max-width:100%;min-height:42px;padding:8px 13px;border:1px solid var(--r3-fill);border-radius:8px;background:var(--r3-fill);color:white!important;text-align:center;font-size:14px!important;font-weight:600;line-height:1.4;overflow-wrap:anywhere}
+/* The review call to action shares the chapter button recipe; only placement differs. */
+body[data-slm-r3-thcs] .class-review-entry > a.slm-r3-catalog-cta{box-sizing:border-box;width:max-content;margin-left:0}
+body[data-slm-r3-thcs] .class-review-entry > a.slm-r3-catalog-cta:focus-visible{outline:3px solid var(--r3-focus);outline-offset:2px}
 body[data-slm-r3-shell] [data-slm-r3-catalog] .thpt-r4-search{background:transparent!important;border:0!important;padding:0!important;margin:0 0 16px!important;gap:6px!important}
 body[data-slm-r3-shell] [data-slm-r3-catalog] :is(input[type=search],select){border:1px solid var(--r3-line)!important;background:var(--r3-surface)!important;color:var(--r3-ink)!important;min-height:44px!important;border-radius:8px!important;padding:10px 13px!important;max-width:100%}
 body[data-slm-r3-shell] .slm-r3-catalog-tabs{display:flex;gap:4px;padding:4px;border-radius:9px;background:var(--r3-tab);margin:12px 0 20px}
