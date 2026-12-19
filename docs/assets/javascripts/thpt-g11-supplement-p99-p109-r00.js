@@ -91,11 +91,6 @@ const typeset=root=>{
  if(window.MathJax&&typeof window.MathJax.typesetPromise==="function")
   window.MathJax.typesetPromise([root]).catch(()=>{});
 };
-const pedNames={
- PED1:"Vì sao cần học?",PED2:"Kiến thức tiền đề",PED3:"Hình thành bản chất",
- PED4:"Cách đọc hình và dữ liệu",PED5:"Lý do chọn phương pháp, điều kiện",
- PED6:"Tự thử trước khi vào Core"
-};
 const topicName={
  E01:"Hoạt động 1 · Mô hình hàm mũ và thang lôgarit",
  E02:"Hoạt động 2 · Hình học trải nghiệm và đo đạc",
@@ -136,18 +131,25 @@ const learningPath=root=>{
  const steps=mk("ol");
  [
   "Hiểu bản chất, điều kiện và đọc các hình minh họa.",
-  "Xem ví dụ, đọc hình và tự thử trước khi chuyển sang trang Core và Luyện tập.",
+  "Xem ví dụ, đọc hình rồi làm bài Vận dụng và mở Đối chiếu khi cần.",
   "Trong trang luyện tập, chọn thẻ Core, Luyện tập, Vận dụng hoặc Tự luận, rồi chọn câu theo hàng nút.",
   "Nộp từng câu để tự đối chiếu, ôn lại kiến thức khi cần; làm Tự kiểm tra của đúng phần."
  ].forEach(t=>steps.append(mk("li","",t)));
  guide.append(steps);root.append(guide);
 };
+const experienceCaptions={
+ "FIG-G11-SUPP-E01-01":"So sánh các mốc tăng rời rạc với đường tăng liên tục. Hai mô hình cho cùng kết quả ở các mốc năm nguyên khi chọn k = ln(1 + r).",
+ "FIG-G11-SUPP-E01-02":"Đọc từng thang pH, Richter và decibel với đúng đại lượng và đơn vị. Không so trực tiếp các con số của ba thang.",
+ "FIG-G11-SUPP-E02-01":"Cọc vuông góc với mặt đất. Đánh dấu chiều cao cọc và độ dài bóng trước khi lập tỉ số tang.",
+ "FIG-G11-SUPP-E02-02":"Đo góc nhị diện trong mặt cắt vuông góc với giao tuyến, không đo theo đường chéo trên ảnh.",
+ "FIG-G11-SUPP-E02-03":"Dựng đáy ABC, sao chép đáy còn lại rồi nối các đỉnh tương ứng; nét đứt chỉ cạnh bị che."
+};
 const figures=(root,bank,topic)=>{
- for(const f of bank.figures.filter(x=>x.group===(topic==="E01"||topic==="E02"?topic:"YEAR"))){
+ for(const f of bank.figures.filter(x=>x.group===topic)){
   const figure=mk("figure","thpt-r4-plot g11-supp-figure");
   const image=mk("img");image.src=new URL(f.src,imagesUrl).href;
-  image.loading="lazy";image.alt=f.description;image.decoding="async";
-  figure.append(image,mk("figcaption","",f.description));root.append(figure);
+  image.loading="lazy";image.alt=experienceCaptions[f.figure_id]||f.description;image.decoding="async";
+  figure.append(image,mk("figcaption","",image.alt));root.append(figure);
  }
 };
 const examples=(root,bank,topic)=>{
@@ -155,7 +157,7 @@ const examples=(root,bank,topic)=>{
   x.example_id.includes("-"+topic+"-"):
   groupOf({item_id:x.example_id})===topic);
  if(!chosen.length)return;
- root.append(mk("h3","","Ví dụ có suy luận"));
+ root.append(mk("h3","","Ví dụ"));
  for(const example of chosen){
   const card=mk("section","g11-supp-example");
   card.append(paragraph(example.text));
@@ -219,7 +221,7 @@ const compactDeck=(holder,cards,label)=>{
 /* Horizontal single-active-topic buttons; original material stays canonical. */
 const topicTabs=(root,entries,prefix,label)=>{
  if(entries.length<2)return{activate:()=>{}};
- const nav=mk("nav","g11-supp-topic-tabs");nav.setAttribute("role","tablist");
+ const nav=mk("nav","slm-r3-catalog-tabs");nav.setAttribute("role","tablist");
  nav.setAttribute("aria-label",label);
  const buttons=new Map();
  const activate=(id,writeHash=false)=>{
@@ -234,7 +236,7 @@ const topicTabs=(root,entries,prefix,label)=>{
   typeset(current.section);
  };
  for(const [i,e]of entries.entries()){
-  const btn=mk("button","g11-supp-topic-tab",String(i+1)+". "+(topicName[e.id]||e.id));
+  const btn=mk("button","",String(i+1)+". "+(topicName[e.id]||e.id));
   btn.type="button";btn.id="g11-supp-topic-button-"+e.id.toLowerCase();
   btn.setAttribute("role","tab");btn.setAttribute("aria-controls",e.section.id);
   e.section.setAttribute("role","tabpanel");e.section.setAttribute("aria-labelledby",btn.id);
@@ -259,8 +261,51 @@ const topicTabs=(root,entries,prefix,label)=>{
  return{activate};
 };
 
+const yearFigures={
+ TRIG:["G11_B04_SIN_HALF_AUTHORING_RESET_20261123.svg","Đồ thị sin và đường thẳng y=1/2. Hai giao điểm trong một vòng là π/6 và 5π/6; khi thêm 2π, cách cắt lặp lại."],
+ LIMIT:["G11_B16_ONE_SIDED_JUMP_AUTHORING_20261123.svg","Tại x=0, nhánh trái tiến tới 1, nhánh phải tiến tới 3. Chấm đặc xác định giá trị hàm ở 0, không làm hai giới hạn bằng nhau."],
+ EXPLOG:["G11_B20_DECREASING_EXP_LOG_AUTHORING_20261123.svg","Với cơ số 1/2, đồ thị hàm mũ đi qua (0,1) và giảm; đồ thị lôgarit tương ứng chỉ nhận x dương."],
+ SPACE:["G11_B25_RHOMBUS_PYRAMID_DIHEDRAL_AUTHORING_20261123.svg","Tìm mặt cắt chứa hai tia dùng để đo góc nhị diện. Không đo theo hai cạnh xiên nhìn thấy trên phối cảnh."],
+ VOLUME:["G11_B27_PRISM_INCLINED_HEIGHT_AUTHORING_20261123.svg","Trong lăng trụ xiên, chiều cao phải vuông góc đáy. Đừng thay bằng cạnh bên chỉ vì cạnh ấy nối hai đáy."]
+};
+function yearVisual(root,bank,topic){
+ if(topic==="SEQUENCE"){
+  const holder=mk("div","md-typeset__scrollwrap"),table=mk("table");
+  table.append(mk("caption","","So sánh hai phương án theo năm (đơn vị tiền giả định)"));
+  const tr=mk("tr"),head=mk("thead"),body=mk("tbody");
+  for(const label of ["Năm","Phương án A","Phương án B"]){const th=mk("th","",label);th.scope="col";tr.append(th);}
+  head.append(tr);table.append(head);
+  for(const row of [[1,"100","100"],[2,"110","110"],[3,"120","121"],[4,"130","133,1"]]){
+   const el=mk("tr");
+   const n=mk("th","",row[0]);n.scope="row";el.append(n);
+   for(const value of row.slice(1))el.append(mk("td","",value));
+   body.append(el);
+  }
+  table.append(body);holder.append(table);root.append(holder);return;
+ }
+ const key={DERIV:"FIG-G11-YR-01",STAT:"FIG-G11-YR-02",PROB:"FIG-G11-YR-03"}[topic];
+ const locked=key&&bank.figures.find(x=>x.figure_id===key);
+ const fitted=yearFigures[topic]||(locked&&[locked.src,locked.description]);
+ if(!fitted)return;
+ const fig=mk("figure","thpt-r4-plot g11-supp-figure"),image=mk("img");
+ image.src=new URL(fitted[0],imagesUrl).href;image.alt=fitted[1];image.loading="lazy";image.decoding="async";
+ fig.append(image,mk("figcaption","",fitted[1]));root.append(fig);
+}
+function application(root,ped){
+ if(!ped.application)return;
+ const details=mk("details","question"),label=mk("summary","","Đối chiếu");
+ details.append(label);
+ details.addEventListener("toggle",()=>{
+  if(details.open&&details.childElementCount===1){
+   details.append(paragraph(ped.solution));typeset(details);
+  }
+ });
+ root.append(mk("h3","","Vận dụng"),paragraph(ped.application),details);
+}
 const course=(root,bank,view)=>{
- miniNav(root);
+ // Supplement pages share the same in-page destinations. If the page
+ // already supplies a role-specific navigation row, do not duplicate it.
+ if(!root.parentElement?.querySelector(":scope > nav.thpt-r4-lesson-tabs"))miniNav(root);
  learningPath(root);
  const tracks=view==="YEAR"?bank.year:[bank.experience.find(x=>x.id===view)];
  const sections=[];
@@ -269,38 +314,27 @@ const course=(root,bank,view)=>{
   const topic=view==="YEAR"?track.id:view;
   const section=mk("section","g11-supp-topic");
   section.id="g11-supp-"+topic.toLowerCase();
-  header(section,view==="YEAR"?"BÀI TẬP ÔN TẬP CUỐI NĂM":"HOẠT ĐỘNG THỰC HÀNH TRẢI NGHIỆM",topicName[topic]||track.title);
-  for(const n of [1,2,3,4,5]){
-   const body=track.ped["PED"+n];if(!body)continue;
-   section.append(mk("h3","",pedNames["PED"+n]));
-   section.append(paragraph(body,n===6?"g11-supp-first-try":"g11-supp-paragraph"));
-  }
-  if(topic==="E01"||topic==="E02"){section.append(mk("h3","","Đọc hình và kiểm tra giả định"));figures(section,bank,topic)}
-  else if(["DERIV","STAT","PROB"].includes(topic)){section.append(mk("h3","","Hình minh họa ôn tập"));const all=bank.figures.filter(x=>x.group==="YEAR");
-   const figure=all[topic==="DERIV"?0:topic==="STAT"?1:2];
-   if(figure){const f=mk("figure","thpt-r4-plot g11-supp-figure"),im=mk("img");im.src=new URL(figure.src,imagesUrl).href;im.alt=figure.description;im.loading="lazy";f.append(im,mk("figcaption","",figure.description));section.append(f)}
-  }
+  section.append(mk("h2","g11-supp-section-title",topicName[topic]||track.title));
+  // Tolerate a pre-update response while loading a previously opened page.
+  const prose=track.ped.prose||[1,2,3,4,5].map(n=>track.ped["PED"+n]).filter(Boolean);
+  for(const body of prose)section.append(paragraph(body));
+  if(topic==="E01"||topic==="E02")figures(section,bank,topic);
+  else yearVisual(section,bank,topic);
   examples(section,bank,topic);
-  // Keep approved PED6 text unchanged, but place self-try after the
-  // worked examples and before Core in the learner's reading order.
-  if(track.ped.PED6){
-   section.append(mk("h3","",pedNames.PED6));
-   section.append(paragraph(track.ped.PED6,"g11-supp-first-try"));
-  }
-  // Render author-approved PED, figures, worked examples and first-try here.
+  application(section,track.ped);
   // Original public formative and Written now live in the Golden practice hub.
   const practiceUrl=topic==="E01"||topic==="E02"?
     "../luyen-tap-trai-nghiem/":"../luyen-tap-on-tap-cuoi-nam/";
-  const go=mk("a","g11-supp-next","Mở Core, Luyện tập, Vận dụng và Tự luận →");
+  const go=mk("a","","Mở Luyện tập");
   go.href=practiceUrl+"#g11-supp-group-"+topic.toLowerCase();
-  section.append(go);
+  const actions=mk("nav","thpt-r4-lesson-tabs thpt-sgk-lesson-nav");actions.dataset.sgkLessonNav="1";actions.setAttribute("aria-label","Điều hướng luyện tập");actions.append(go);section.append(actions);
   helpBlocks(section,bank,topic);
-  const next=mk("a","g11-supp-next",view==="YEAR"?
+  const next=mk("a","",view==="YEAR"?
     "Sang chủ điểm tiếp theo →":"Sang hoạt động tiếp theo →");
   next.href=view==="YEAR"?"#g11-supp-"+(bank.year[bank.year.findIndex(t=>t.id===topic)+1]?.id||"end").toLowerCase():
     topic==="E01"?"../trai-nghiem-e02/":"../tu-kiem-tra-trai-nghiem/";
   if(view==="YEAR"&&topic===bank.year[bank.year.length-1]?.id)next.href="../tu-kiem-tra/";
-  section.append(next);
+  const nextActions=mk("nav","thpt-r4-lesson-tabs thpt-sgk-lesson-nav");nextActions.dataset.sgkLessonNav="1";nextActions.setAttribute("aria-label","Học tiếp");nextActions.append(next);section.append(nextActions);
   root.append(section);sections.push({id:topic,section});
  }
  if(view==="YEAR")topicTabs(root,sections,"g11-supp-","Mười chủ điểm kiến thức cuối năm");

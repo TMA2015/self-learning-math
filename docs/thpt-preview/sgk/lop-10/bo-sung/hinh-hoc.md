@@ -10,6 +10,6 @@
 
 **Gấp giấy để nhìn thấy quỹ tích.** Vẽ đường thẳng d và điểm F nằm ngoài d. Chọn H trên d, gấp để H trùng F rồi mở ra. Gọi P là giao điểm của nếp gấp với đường qua H vuông góc d (chọn trường hợp giao điểm xác định). Lặp ở vài vị trí. Dùng GeoGebra để thay H bằng một điểm kéo được trên d: dựng đường trung trực FH, đường vuông góc qua H và giao điểm P. So sánh hình các điểm P với các nếp gấp (không nhầm nếp gấp với quỹ tích của P).
 
-??? note "Đối chiếu kết quả"
+??? question "Đối chiếu"
 
     \(\angle C=75^\circ\), \(AC=30\sin60^\circ/\sin75^\circ\approx 26{,}9\) m. Góc và đường chuẩn thực tế có sai số. Nếp gấp là đường trung trực của FH nên \(PF=PH\); H là hình chiếu của P trên d nên \(PH=\mathrm{dist}(P,d)\). Do vậy P thỏa định nghĩa parabol; nhiều dấu chấm quan sát được không thay cho lập luận này.

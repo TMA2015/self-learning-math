@@ -254,13 +254,40 @@ async function submit(page,card,item){
     await p.locator("article a[href='"+path+"']").press("Enter");
     await p.waitForURL(base+g10+"bo-sung/"+path,{waitUntil:"domcontentloaded"});
     await settled();await fit();
-    const disclosure=p.locator("article details").filter({hasText:"Đối chiếu kết quả"});
+    const disclosure=p.locator("article details.question").filter({has:p.getByText("Đối chiếu",{exact:true})});
     assert.equal(await disclosure.count(),1);
     const count=await receipts(p);
     await disclosure.locator("summary").press("Enter");
     assert.equal(await disclosure.evaluate(d=>d.open),true);
     assert.equal(await receipts(p),count,"Viewing a worked answer must not record a scored result");
    }
+   const g11Year="thpt-preview/sgk/lop-11/bo-sung/on-tap-cuoi-nam/";
+   await go(g11Year);
+   const tr=p.locator("article [data-g11-supp-view=YEAR] [role=tab]");
+   await tr.first().waitFor();
+   assert.equal(await tr.count(),10);
+   assert.equal(await p.locator("article .g11-supp-local-nav").count(),0);
+   const current=p.locator("article #g11-supp-trig");
+   assert.equal(await current.locator("figure img").count(),1);
+   assert.equal(await current.getByRole("heading",{name:"Ví dụ",exact:true}).count(),1);
+   const g11Reveal=current.locator("details.question");
+   assert.equal(await g11Reveal.locator("p").count(),0);
+   const before=await receipts(p);
+   await g11Reveal.locator("summary").press("Enter");
+   await g11Reveal.locator("p").waitFor();
+   assert.equal(await receipts(p),before);
+   await tr.first().press("ArrowRight");
+   assert.equal(await tr.nth(1).getAttribute("aria-selected"),"true");
+   await p.locator("article #g11-supp-sequence table").waitFor();
+   await fit();
+   const g12Stations="thpt-preview/sgk/lop-12/on-tap-cuoi-nam/tram-on-tap/";
+   await go(g12Stations);
+   assert.equal(await p.getByRole("heading",{name:"Vận dụng",exact:true}).count(),6);
+   assert.equal(await p.locator("article figure img").count(),6);
+   for(const summary of await p.locator("article details.question > summary").all())
+    assert.equal((await summary.innerText()).trim(),"Đối chiếu");
+   assert.equal(await p.locator("article details.question[open]").count(),0);
+   await fit();
    console.log("PASS six THPT supplement entries, same Golden card, both schemes, no write",engine,width);
   }
   const writtenNav=p.locator("[data-slm-r3-exercise-nav] [data-slm-r3-written-nav]");

@@ -1,33 +1,32 @@
 # Toán 12 · Ôn tập cuối năm · Sáu trạm kiến thức
 
-<div class="thpt-r4-screen" data-thpt-r4><p class="thpt-r4-eyebrow">SGK KNTT TẬP HAI · TRANG IN 90–93 · TỰ HỌC THEO SÁU TRẠM</p><p class="thpt-r4-lead">Ôn từ bản chất, điều kiện và ví dụ giải có lý do trước khi thực hành 31 câu. Tự thử có lời giải tự mở; ôn tập công khai chỉ hiện lời giải sau Final Submit, không ghi Mastery. Đây không phải Chương VII hoặc đề đánh giá độc lập.</p><nav class="thpt-r4-lesson-tabs"><a href="../">Tổng quan</a><a href="../luyen-tap/">Core và Luyện tập →</a><a href="../tu-kiem-tra/">Tự kiểm tra cuối năm</a></nav></div>
+<div class="thpt-r4-screen" data-thpt-r4><p class="thpt-r4-eyebrow">SGK KNTT TẬP HAI · TRANG IN 90–93 · TỰ HỌC THEO SÁU TRẠM</p><p class="thpt-r4-lead">Ôn từ bản chất, điều kiện và ví dụ giải có lý do trước khi thực hành 31 câu. Em có thể mở Đối chiếu sau khi làm Vận dụng. Khi làm bài Tự kiểm tra, lời giải chỉ hiện sau khi nộp toàn bài.</p><nav class="thpt-r4-lesson-tabs"><a href="../">Tổng quan</a><a href="../luyen-tap/">Core và Luyện tập →</a><a href="../tu-kiem-tra/">Tự kiểm tra cuối năm</a></nav></div>
 
 <a id="tram-01"></a>
 
 ## Trạm 1 · Biến thiên, cực trị và tối ưu hàm số
 
-### Vì sao cần ôn lại?
-Muốn chọn một phương án tối ưu, phải biết hàm có thể tăng/giảm và nơi cực trị, thay vì đoán từ vài điểm.
+<a id="vi-sao-can-on-lai"></a>
+<a id="tien-e-can-co"></a>
+<a id="ban-chat-truoc-cong-thuc"></a>
+<a id="quy-tac-ieu-kien-va-khi-nao-dung"></a>
+<a id="vi-sao-chon-cach-giai-nay-gioi-han-ap-dung"></a>
 
-### Tiền đề cần có
-Quy tắc đạo hàm, bảng xét dấu, tập xác định, GTLN/GTNN trên đoạn đóng.
+Khi cần tối ưu một đại lượng, chẳng hạn tìm mức chi phí thấp nhất, thử vài giá trị chỉ cho ta một phỏng đoán. Trước hết, em xác định khoảng giá trị được phép của biến. Sau đó, dấu của đạo hàm cho biết hàm tăng hay giảm trên từng khoảng: nếu đạo hàm đổi từ dương sang âm khi đi qua một điểm thì hàm đạt cực đại tại đó; đổi từ âm sang dương thì đạt cực tiểu.
 
-### Bản chất trước công thức
-Dấu đạo hàm mô tả xu hướng tại từng khoảng; GTLN/GTNN của một đoạn phải so sánh các giá trị biên và điểm dừng nằm trong miền.
+Cực trị chỉ mô tả điều xảy ra **gần một điểm**. Để tìm giá trị lớn nhất và nhỏ nhất trên cả đoạn đóng $[a,b]$, với hàm liên tục, em so sánh giá trị tại hai đầu đoạn với giá trị tại các điểm trong đoạn nơi $f'(x)=0$ hoặc đạo hàm không tồn tại. Một điểm cực đại vẫn có thể thấp hơn giá trị ở đầu đoạn.
 
-### Quy tắc, điều kiện và khi nào dùng
-$f\prime>0$ cho tăng, $f\prime<0$ cho giảm. Cực trị đổi dấu; tối ưu $[a,b]$ so sánh $f(a),f(b)$ và $f(x_i)$ với $f\prime(x_i)=0$ (hoặc điểm không khả vi thuộc đoạn).
+<a id="vi-du-co-suy-luan"></a>
 
-### Vì sao chọn cách giải này? Giới hạn áp dụng
-Từ điều kiện miền → xét dấu → ứng viên tối ưu → đối chiếu biên. Không dùng tiêu chí cực trị nếu hàm không liên tục hoặc ngoài miền.
-
-### Ví dụ có suy luận
+### Ví dụ
 $h(x)=x^3-6x$. $h\prime=3(x^2-2)$, dấu dương khi $|x|>\sqrt2$, âm khi $|x|<\sqrt2$. Suy ra cực đại địa phương tại $x=-\sqrt2$, cực tiểu tại $x=\sqrt2$; tính $h(-\sqrt2)=4\sqrt2$, $h(\sqrt2)=-4\sqrt2$. Phải kiểm biên nếu hỏi GTLN/GTNN trên một đoạn.
 
-### Tự thử trước Core
-**Tự làm:** Hàm $x^2-4x+5$ đạt GTNN trên $[0,3]$ tại đâu?
+<a id="tu-thu-truoc-core"></a>
 
-<details class="thpt-r4-try-reveal g12-xp-first-try"><summary>Tự mở đối chiếu sau khi làm</summary>
+### Vận dụng
+Hàm $x^2-4x+5$ đạt GTNN trên $[0,3]$ tại đâu?
+
+<details class="question"><summary>Đối chiếu</summary>
 
 $x=2$, giá trị nhỏ nhất là $1$. Đạo hàm $2x-4$ đổi từ âm sang dương tại $2$; kiểm biên $f(0)=5$, $f(3)=2$.
 
@@ -41,7 +40,7 @@ $x=2$, giá trị nhỏ nhất là $1$. Đạo hàm $2x-4$ đổi từ âm sang 
 <details class="g12-xp-help"><summary>Khi gặp khó khăn · Hướng dẫn D6</summary>
 
 **Khi mắc lỗi:** Nhầm cực trị và GTLN.
-**Chẩn đoán → trở về tiền đề → kiểm bằng ví dụ → tự thử → vận dụng:** Quay lại D1 dấu đạo hàm; đánh dấu nghiệm và biên đoạn; thực hành Tự thử của trạm; làm lại câu trắc nghiệm 2, rồi W02; nếu không liên tục trên đoạn, sửa miền trước.
+**Chẩn đoán → trở về tiền đề → kiểm bằng ví dụ → vận dụng:** Quay lại D1 dấu đạo hàm; đánh dấu nghiệm và biên đoạn; làm bài Vận dụng của trạm; làm lại câu trắc nghiệm 2, rồi W02; nếu không liên tục trên đoạn, sửa miền trước.
 
 </details>
 
@@ -51,42 +50,45 @@ $x=2$, giá trị nhỏ nhất là $1$. Đạo hàm $2x-4$ đổi từ âm sang 
 
 ## Trạm 2 · Nguyên hàm và tích phân xác định
 
-### Vì sao cần ôn lại?
-Làm phép toán ngược đạo hàm hoặc cộng các thay đổi nhỏ có dấu cần phân biệt nguyên hàm, giá trị tích phân và diện tích hình học.
+<a id="vi-sao-can-on-lai_1"></a>
+<a id="tien-e-can-co_1"></a>
+<a id="ban-chat-truoc-cong-thuc_1"></a>
+<a id="quy-tac-ieu-kien-va-khi-nao-dung_1"></a>
+<a id="vi-sao-chon-cach-giai-nay-gioi-han-ap-dung_1"></a>
 
-### Tiền đề cần có
-Đạo hàm các hàm sơ cấp; $\ln x$ khi $x>0$; ý nghĩa Newton–Leibniz; trị tuyệt đối.
+Nguyên hàm đi ngược phép lấy đạo hàm. Nếu $F'(x)=f(x)$ trên một khoảng thì mọi hàm $F(x)+C$ cũng có đạo hàm là $f(x)$. Vì thế, khi tìm nguyên hàm, em cần viết hằng số $C$; còn khi tính tích phân xác định, hằng số này triệt tiêu khi lấy hiệu.
 
-### Bản chất trước công thức
-Nguyên hàm không duy nhất (khác hằng số); tích phân xác định là hiệu giá trị của một nguyên hàm, có thể âm. Diện tích luôn không âm nên cần $|f|$ khi cắt trục.
+<div class="thpt-r4-knowledge-conclusion thpt-r4-rule-card" role="note" markdown="1">
+**Công thức Newton–Leibniz.** Nếu $f$ liên tục trên $[a,b]$ và $F$ là một nguyên hàm của $f$ thì $\int_a^b f(x)\,dx=F(b)-F(a)$.
+</div>
 
-### Quy tắc, điều kiện và khi nào dùng
-$F\prime=f\Rightarrow\int f(x)dx=F(x)+C$; $\int_a^b f(x)dx=F(b)-F(a)$ nếu điều kiện áp dụng thỏa. Diện tích với $Ox$ là $\int_a^b|f(x)|dx$.
+Trước khi dùng công thức, em kiểm tra miền xác định. Tích phân cộng diện tích có dấu: phần dưới trục hoành đóng góp âm. Nếu đề hỏi diện tích hình phẳng, ta cần cộng các độ lớn, tức là tính tích phân của $|f(x)|$.
 
-### Vì sao chọn cách giải này? Giới hạn áp dụng
-Kiểm liên tục/miền trước khi lấy nguyên hàm; vẽ dấu nếu hỏi diện tích. Không dùng Newton–Leibniz xuyên điểm không xác định.
+<a id="vi-du-co-suy-luan_1"></a>
 
-### Ví dụ có suy luận
+### Ví dụ
 $f(x)=2x+1$, $F(x)=x^2+x$ nên $\int_0^2(2x+1)dx=F(2)-F(0)=6$. Kiểm $F\prime=2x+1$ để tránh thiếu hằng.
 
-### Tự thử trước Core
-**Tự làm:** Tính $\int_0^1 4x^3dx$ và nêu có cần $+C$ trong đáp số không.
+<a id="tu-thu-truoc-core_1"></a>
 
-<details class="thpt-r4-try-reveal g12-xp-first-try"><summary>Tự mở đối chiếu sau khi làm</summary>
+### Vận dụng
+Tính $\int_0^1 4x^3dx$ và nêu có cần $+C$ trong đáp số không.
+
+<details class="question"><summary>Đối chiếu</summary>
 
 $[x^4]_0^1=1$. Tích phân xác định là một số nên không ghi $+C$.
 
 </details>
 
 ### Hình minh họa và cách đọc
-<figure class="thpt-r4-plot g12-xp-original-figure g12-ye-original-figure"><img loading="lazy" decoding="async" src="../../../../../assets/images/thpt/Temp_FIG_G12_YE_R00_SIGNED_AREA_20261104.png" alt="Hình tự tạo hỗ trợ trạm O02"/><figcaption>Hình tự tạo hỗ trợ trạm O02 · Hãy đọc hướng dẫn ngay dưới hình.</figcaption></figure>
+<figure class="thpt-r4-plot g12-xp-original-figure g12-ye-original-figure"><img loading="lazy" decoding="async" src="../../../../../assets/images/thpt/g12-on-tap-tich-phan-co-dau.svg" alt="Hình tự tạo hỗ trợ trạm O02"/><figcaption>Hình tự tạo hỗ trợ trạm O02 · Hãy đọc hướng dẫn ngay dưới hình.</figcaption></figure>
 
 **Hướng dẫn đọc hình, nhãn, điều kiện:** Đường $y=x-1$ cắt $Ox$ ở $x=1$. Phần dưới trục trên $[0,1]$ đóng góp diện tích $1/2$ **dương**, phần trên trên $[1,3]$ là $2$; tổng diện tích $5/2$, khác tích phân có dấu.
 
 <details class="g12-xp-help"><summary>Khi gặp khó khăn · Hướng dẫn D6</summary>
 
 **Khi mắc lỗi:** Quên +C, dùng tích phân có dấu làm diện tích.
-**Chẩn đoán → trở về tiền đề → kiểm bằng ví dụ → tự thử → vận dụng:** Xác định nguyên hàm hay tích phân xác định trước; xem hình FIG-O02 và ví dụ Newton–Leibniz; chia miền theo nghiệm dấu; làm M05, M07 rồi W04.
+**Chẩn đoán → trở về tiền đề → kiểm bằng ví dụ → vận dụng:** Xác định nguyên hàm hay tích phân xác định trước; xem hình FIG-O02 và ví dụ Newton–Leibniz; chia miền theo nghiệm dấu; làm M05, M07 rồi W04.
 
 </details>
 
@@ -96,40 +98,42 @@ $[x^4]_0^1=1$. Tích phân xác định là một số nên không ghi $+C$.
 
 ## Trạm 3 · Ứng dụng tích phân: chuyển động, diện tích, khối tròn xoay
 
-### Vì sao cần ôn lại?
-Một vận tốc biến thiên và một hình khối cong không tính đúng bằng công thức hình chữ nhật hay lăng trụ thông thường.
+<a id="vi-sao-can-on-lai_2"></a>
+<a id="tien-e-can-co_2"></a>
+<a id="ban-chat-truoc-cong-thuc_2"></a>
+<a id="quy-tac-ieu-kien-va-khi-nao-dung_2"></a>
+<a id="vi-sao-chon-cach-giai-nay-gioi-han-ap-dung_2"></a>
 
-### Tiền đề cần có
-Tích phân xác định; dấu của hàm; bán kính khi quay quanh $Ox$; đơn vị m, m/s, m³.
+Khi vận tốc thay đổi, ta có thể hình dung quãng đường được cộng từ nhiều đoạn chuyển động rất ngắn. Hướng chuyển động cho biết dấu của $v(t)$, nhưng quãng đường không âm, nên phải cộng $|v(t)|$. Tương tự, để tính diện tích giữa hai đồ thị, mỗi dải dọc có chiều cao $|f(x)-g(x)|$. Nếu hai đồ thị cắt nhau, tách tại giao điểm là cách thuận tiện để xác định đường nào nằm trên.
 
-### Bản chất trước công thức
-Tích phân cộng dồn đại lượng: quãng đường là cộng độ lớn vận tốc; diện tích cộng dải dọc; thể tích cộng các đĩa có diện tích $\pi r^2$.
+Khi một miền quay quanh $Ox$ và các lát cắt vuông góc với trục là các đĩa bán kính $r(x)$, ta cộng **diện tích từng đĩa**, không cộng bán kính rồi bình phương. Thể tích là $\pi\int_a^b r(x)^2\,dx$. Kiểm tra cận, bán kính và đơn vị trước khi tính: nếu bán kính đo bằng mét thì thể tích có đơn vị mét khối.
 
-### Quy tắc, điều kiện và khi nào dùng
-$S_{\text{chuyển động}}=\int_a^b|v(t)|dt$, $S_{\text{giữa hai đồ thị}}=\int_a^b|f-g|dx$, $V_{Ox}=\pi\int_a^b r(x)^2dx$ (cần miền và bán kính đúng).
+Ta dùng lại đồ thị của trạm trước để thấy vì sao tích phân có dấu khác diện tích. Nếu đọc trục ngang là thời gian và trục đứng là vận tốc, phần dưới trục tương ứng với chuyển động ngược chiều: khi tính độ dời thì trừ, nhưng khi tính quãng đường thì cộng độ lớn.
 
-### Vì sao chọn cách giải này? Giới hạn áp dụng
-Chọn phương pháp theo thứ cần tính: tổng thay đổi có dấu ≠ quãng đường; diện tích cần trên–dưới; thể tích khi quay cần bình phương bán kính, không bình phương tích phân.
+<a id="hinhbang-va-hinh-dung-thay-the"></a>
 
-### Ví dụ có suy luận
+<figure class="thpt-r4-plot g12-xp-original-figure g12-ye-original-figure"><img loading="lazy" decoding="async" src="../../../../../assets/images/thpt/g12-on-tap-tich-phan-co-dau.svg" alt="Đường thẳng y bằng x trừ một; vùng từ 0 đến 1 nằm dưới trục hoành, vùng từ 1 đến 3 nằm trên trục hoành"><figcaption>Hai miền trái dấu: cộng có dấu khi tính tích phân; cộng độ lớn khi tính diện tích.</figcaption></figure>
+
+<a id="vi-du-co-suy-luan_2"></a>
+
+### Ví dụ
 Quay miền dưới $y=\sqrt{x}$, $0\le x\le2$ quanh $Ox$: đĩa có $r^2=x$, nên $V=\pi\int_0^2x\,dx=2\pi$ đơn vị thể tích. Không dùng $\int\sqrt{x}dx$ để tính thể tích.
 
-### Tự thử trước Core
-**Tự làm:** Một vật chạy $v(t)=-2$ m/s trong 3 s: độ dời và quãng đường bằng bao nhiêu?
+<a id="tu-thu-truoc-core_2"></a>
 
-<details class="thpt-r4-try-reveal g12-xp-first-try"><summary>Tự mở đối chiếu sau khi làm</summary>
+### Vận dụng
+Một vật chạy $v(t)=-2$ m/s trong 3 s: độ dời và quãng đường bằng bao nhiêu?
+
+<details class="question"><summary>Đối chiếu</summary>
 
 Độ dời $-6$ m; quãng đường $6$ m vì tích phân $|v|$.
 
 </details>
 
-### Hình/bảng và hình dung thay thế
-Dùng hình O02 đọc dấu để phân biệt độ dời và quãng đường/diện tích; khi tính thể tích quay, hình học là đĩa vuông góc trục $Ox$.
-
 <details class="g12-xp-help"><summary>Khi gặp khó khăn · Hướng dẫn D6</summary>
 
 **Khi mắc lỗi:** Nhầm độ dời/quãng đường hoặc thiếu bình phương bán kính.
-**Chẩn đoán → trở về tiền đề → kiểm bằng ví dụ → tự thử → vận dụng:** Viết đại lượng với đơn vị, chọn |v| nếu cần quãng đường, chọn πr² cho thể tích; tự thử v=-2 rồi làm M08, W05, W07.
+**Chẩn đoán → trở về tiền đề → kiểm bằng ví dụ → vận dụng:** Viết đại lượng với đơn vị, chọn |v| nếu cần quãng đường, chọn πr² cho thể tích; tự thử v=-2 rồi làm M08, W05, W07.
 
 </details>
 
@@ -139,28 +143,27 @@ Dùng hình O02 đọc dấu để phân biệt độ dời và quãng đường
 
 ## Trạm 4 · Vectơ, hình học Oxyz và kiểm mô hình hình chiếu
 
-### Vì sao cần ôn lại?
-Định vị, đo góc, tính khoảng cách hay suy ra bóng của vật trong không gian cần mô hình bằng tọa độ và phương trình, không chỉ một góc nhìn 2D.
+<a id="vi-sao-can-on-lai_3"></a>
+<a id="tien-e-can-co_3"></a>
+<a id="ban-chat-truoc-cong-thuc_3"></a>
+<a id="quy-tac-ieu-kien-va-khi-nao-dung_3"></a>
+<a id="vi-sao-chon-cach-giai-nay-gioi-han-ap-dung_3"></a>
 
-### Tiền đề cần có
-Vectơ tọa độ, tích vô hướng, pháp tuyến mặt phẳng, tham số đường thẳng; độ dài, định thức.
+Trong không gian, em mô tả đường thẳng bằng một điểm và vectơ chỉ phương $\vec u$, còn mặt phẳng $P:ax+by+cz+d=0$ có vectơ pháp tuyến $\vec n=(a,b,c)$. Góc giữa đường thẳng và mặt phẳng là góc phụ của góc không tù giữa đường thẳng và phương pháp tuyến, nên $\sin\angle(d,P)=|\vec u\cdot\vec n|/(\|\vec u\|\|\vec n\|)$. Với điểm $X(x_0,y_0,z_0)$, khoảng cách đến mặt phẳng là $|ax_0+by_0+cz_0+d|/\sqrt{a^2+b^2+c^2}$.
 
-### Bản chất trước công thức
-Một đường thẳng được xác định bằng điểm và hướng; mặt phẳng được xác định bằng điểm và pháp tuyến. Phép chiếu là giao của tia/đường với mặt phẳng; hình chiếu không tự chứng minh giao nhau trong 3D.
+Muốn tìm bóng của một điểm trên một mặt phẳng, em tìm giao của tia chiếu với mặt phẳng. Nếu $\vec u\cdot\vec n\ne0$, đường thẳng chứa tia cắt mặt phẳng tại một điểm duy nhất; vẫn cần kiểm tra điểm đó có nằm **trên tia** hay chỉ nằm trên phần kéo dài ngược chiều. Hai nét trông như cắt nhau trên hình chiếu chưa đủ để kết luận chúng gặp nhau trong không gian.
 
-### Quy tắc, điều kiện và khi nào dùng
-$P: ax+by+cz+d=0$ có pháp tuyến $(a,b,c)$; $d(X,P)=|ax_0+by_0+cz_0+d|/\sqrt{a^2+b^2+c^2}$; $\sin(\angle(d,P))=|\vec u\cdot\vec n|/(\|u\|\|n\|)$.
+<a id="vi-du-co-suy-luan_3"></a>
 
-### Vì sao chọn cách giải này? Giới hạn áp dụng
-Xác định quan hệ hình học trước khi viết tọa độ. Muốn kiểm giao duy nhất giữa đường–mặt phẳng, xét $\vec u\cdot\vec n\ne0$. Với bóng chiếu, kiểm tham số tia hợp lệ.
-
-### Ví dụ có suy luận
+### Ví dụ
 Mặt phẳng đi qua $M(1,0,1)$ có pháp tuyến $(1,-2,2)$: $(x-1)-2y+2(z-1)=0$, tức $x-2y+2z-3=0$. Thế $M$ vào để kiểm, vì đúng pháp tuyến thôi chưa đủ.
 
-### Tự thử trước Core
-**Tự làm:** Tính tích vô hướng của $u=(1,-1,2)$ và $v=(2,2,0)$; suy ra quan hệ góc.
+<a id="tu-thu-truoc-core_3"></a>
 
-<details class="thpt-r4-try-reveal g12-xp-first-try"><summary>Tự mở đối chiếu sau khi làm</summary>
+### Vận dụng
+Tính tích vô hướng của $u=(1,-1,2)$ và $v=(2,2,0)$; suy ra quan hệ góc.
+
+<details class="question"><summary>Đối chiếu</summary>
 
 $u\cdot v=2-2+0=0$, hai vectơ khác $0$ nên vuông góc.
 
@@ -174,7 +177,7 @@ $u\cdot v=2-2+0=0$, hai vectơ khác $0$ nên vuông góc.
 <details class="g12-xp-help"><summary>Khi gặp khó khăn · Hướng dẫn D6</summary>
 
 **Khi mắc lỗi:** Nhầm vectơ chỉ phương và pháp tuyến, suy từ hình chiếu ra giao 3D.
-**Chẩn đoán → trở về tiền đề → kiểm bằng ví dụ → tự thử → vận dụng:** Định danh đường = điểm+hướng, mặt = điểm+pháp tuyến; kiểm dot trước khi tìm giao; xem FIG-O04; làm M11/M12 rồi W09/W12.
+**Chẩn đoán → trở về tiền đề → kiểm bằng ví dụ → vận dụng:** Định danh đường = điểm+hướng, mặt = điểm+pháp tuyến; kiểm dot trước khi tìm giao; xem FIG-O04; làm M11/M12 rồi W09/W12.
 
 </details>
 
@@ -184,28 +187,27 @@ $u\cdot v=2-2+0=0$, hai vectơ khác $0$ nên vuông góc.
 
 ## Trạm 5 · Thống kê mẫu số liệu ghép nhóm
 
-### Vì sao cần ôn lại?
-Dữ liệu đã ghép khoảng không còn từng số đo gốc, nên tính trung bình và độ phân tán đòi hỏi xấp xỉ có giải thích.
+<a id="vi-sao-can-on-lai_4"></a>
+<a id="tien-e-can-co_4"></a>
+<a id="ban-chat-truoc-cong-thuc_4"></a>
+<a id="quy-tac-ieu-kien-va-khi-nao-dung_4"></a>
+<a id="vi-sao-chon-cach-giai-nay-gioi-han-ap-dung_4"></a>
 
-### Tiền đề cần có
-Khoảng lớp, tần số, trung điểm lớp, trung bình cộng và bình phương trung bình.
+Khi số liệu chỉ còn được ghi theo từng khoảng, ta không biết từng giá trị ban đầu. Để tính gần đúng, em dùng trung điểm $m_i$ của mỗi lớp làm đại diện cho $n_i$ quan sát thuộc lớp đó. Với $N=\sum n_i$, trung bình được ước lượng bằng $\bar x\approx\sum n_im_i/N$. Lớp có nhiều quan sát hơn ảnh hưởng nhiều hơn đến kết quả.
 
-### Bản chất trước công thức
-Lấy trung điểm lớp thay cho mỗi quan sát để ước lượng. Sự phân tán đo khoảng cách các đại diện đến trung bình; không nên coi kết quả xấp xỉ là dữ liệu chính xác ban đầu.
+Cũng từ các giá trị đại diện đó, với quy ước chia cho $N$, phương sai được ước lượng bằng $s^2\approx\sum n_im_i^2/N-\bar x^2$ và độ lệch chuẩn là $s=\sqrt{s^2}$. Em kiểm tra lại trung điểm và tần số trước khi tính. Dù tính đúng, kết quả vẫn là ước lượng từ bảng ghép nhóm chứ không khôi phục được số liệu gốc.
 
-### Quy tắc, điều kiện và khi nào dùng
-$N=\sum n_i$; $\bar x\approx\sum n_im_i/N$; $s^2\approx\sum n_i m_i^2/N-\bar x^2$, $s=\sqrt{s^2}$ với quy ước chia $N$ dùng ở đây.
+<a id="vi-du-co-suy-luan_4"></a>
 
-### Vì sao chọn cách giải này? Giới hạn áp dụng
-Tính đúng điểm giữa/tần số trước, nêu quy ước mẫu số $N$. Nếu chỉ biết các lớp, không thể khôi phục chính xác từng giá trị gốc.
-
-### Ví dụ có suy luận
+### Ví dụ
 Hai lớp $[0,2)$ và $[2,4)$ có tần số $2,1$, trung điểm $1,3$. Trung bình xấp xỉ $(2\cdot1+1\cdot3)/3=5/3$. Nếu chưa có dữ liệu đơn lẻ, không được khẳng định trung bình này là chính xác.
 
-### Tự thử trước Core
-**Tự làm:** Các lớp $[2,4)$, $[4,6)$ có tần số $1,3$. Trung bình xấp xỉ bằng bao nhiêu?
+<a id="tu-thu-truoc-core_4"></a>
 
-<details class="thpt-r4-try-reveal g12-xp-first-try"><summary>Tự mở đối chiếu sau khi làm</summary>
+### Vận dụng
+Các lớp $[2,4)$, $[4,6)$ có tần số $1,3$. Trung bình xấp xỉ bằng bao nhiêu?
+
+<details class="question"><summary>Đối chiếu</summary>
 
 Trung điểm $3,5$, nên $\bar x\approx(3+3\cdot5)/4=4.5$.
 
@@ -219,7 +221,7 @@ Trung điểm $3,5$, nên $\bar x\approx(3+3\cdot5)/4=4.5$.
 <details class="g12-xp-help"><summary>Khi gặp khó khăn · Hướng dẫn D6</summary>
 
 **Khi mắc lỗi:** Lấy tần số thay trung điểm lớp, quên giới hạn xấp xỉ.
-**Chẩn đoán → trở về tiền đề → kiểm bằng ví dụ → tự thử → vận dụng:** Tạo cột midpoint m_i trước; tổng số N; tính Σn_i m_i, Σn_i m_i²; xem FIG-O05, làm M13 rồi W14; luôn ghi đang dùng xấp xỉ.
+**Chẩn đoán → trở về tiền đề → kiểm bằng ví dụ → vận dụng:** Tạo cột midpoint m_i trước; tổng số N; tính Σn_i m_i, Σn_i m_i²; xem FIG-O05, làm M13 rồi W14; luôn ghi đang dùng xấp xỉ.
 
 </details>
 
@@ -229,40 +231,48 @@ Trung điểm $3,5$, nên $\bar x\approx(3+3\cdot5)/4=4.5$.
 
 ## Trạm 6 · Xác suất có điều kiện và Bayes
 
-### Vì sao cần ôn lại?
-Sau khi biết có kết quả kiểm tra hay một biến cố đã xảy ra, không gian khả năng thay đổi: xác suất ban đầu không còn là xác suất cần hỏi.
+<a id="vi-sao-can-on-lai_5"></a>
+<a id="tien-e-can-co_5"></a>
+<a id="ban-chat-truoc-cong-thuc_5"></a>
+<a id="quy-tac-ieu-kien-va-khi-nao-dung_5"></a>
+<a id="vi-sao-chon-cach-giai-nay-gioi-han-ap-dung_5"></a>
 
-### Tiền đề cần có
-Biến cố, giao/hợp, xác suất toàn phần, phân hoạch, Bayes; không hoàn lại.
+Khi đề nói **đã biết $B$ xảy ra**, em chỉ còn xét những kết quả thuộc $B$. Trong phần đó, trường hợp thuận lợi cho $A$ là $A\cap B$.
 
-### Bản chất trước công thức
-$P(A|B)$ trả lời câu hỏi về $A$ khi **đã biết $B$**; đảo thứ tự điều kiện có thể cho số rất khác. Lựa chọn không hoàn lại làm kết quả lần sau phụ thuộc lần trước.
+<div class="thpt-r4-knowledge-conclusion thpt-r4-concept-card" role="note" markdown="1">
+**Xác suất có điều kiện.** Khi $P(B)>0$, xác suất của $A$ với điều kiện $B$ đã xảy ra là $P(A\mid B)=P(A\cap B)/P(B)$.
+</div>
 
-### Quy tắc, điều kiện và khi nào dùng
-$P(A|B)=P(A\cap B)/P(B)$ ($P(B)>0$); $P(A|B)=P(B|A)P(A)/P(B)$, với $P(B)$ từ xác suất toàn phần.
+Chẳng hạn, khi lấy vật không hoàn lại, kết quả lần đầu có thể làm thay đổi các lựa chọn còn lại ở lần sau.
 
-### Vì sao chọn cách giải này? Giới hạn áp dụng
-Viết rõ điều kiện ở mẫu số, phân nhánh theo các khả năng đầy đủ; không nhầm $P(B|A)$ và $P(A|B)$. Kiểm các xác suất thành phần cộng thành 1.
+Nếu biết $P(B|A)$ nhưng cần tính $P(A|B)$, hãy viết cùng xác suất giao theo hai cách. Từ đó có công thức Bayes $P(A|B)=P(B|A)P(A)/P(B)$. Khi chưa biết mẫu số, em có thể chia thành các trường hợp loại trừ nhau và bao quát mọi khả năng để tính $P(B)$ theo công thức xác suất toàn phần. Viết điều kiện rõ ràng trước khi thay số giúp tránh đảo hai xác suất có điều kiện.
 
-### Ví dụ có suy luận
+Đọc cây từ trái sang phải: chọn xưởng trước, xét sản phẩm lỗi hay tốt sau. Để biết một sản phẩm lỗi đến từ xưởng A với xác suất bao nhiêu, chỉ nhìn hai lá “Lỗi”, rồi lấy phần của xưởng A chia cho tổng của hai lá đó.
+
+<a id="hinhbang-va-hinh-dung-thay-the_1"></a>
+
+<figure class="thpt-r4-plot thpt-r4-probability-figure"><img loading="lazy" decoding="async" src="../../../../../assets/images/thpt/G12_B19_TREE_AUTHORING_20261124.svg" alt="Cây xác suất hai xưởng; hai nhánh kết thúc ở sản phẩm lỗi cho xác suất 0,010 và 0,015"><figcaption>Cây xác suất ở Bài 19: nhân dọc mỗi nhánh trước rồi cộng những lá cùng kết quả.</figcaption></figure>
+
+<a id="vi-du-co-suy-luan_5"></a>
+
+### Ví dụ
 Chọn nhóm $A$ với xác suất $1/3$, nhóm $B$ với $2/3$. Một tín hiệu xuất hiện với xác suất $3/4$ ở $A$ và $1/2$ ở $B$. Khi thấy tín hiệu, $P(A|E)=((1/3)(3/4))/((1/3)(3/4)+(2/3)(1/2))=(1/4)/(7/12)=3/7$.
 
-### Tự thử trước Core
-**Tự làm:** Nếu trong 12 người có 8 người chọn món A và 5 người chọn cả A lẫn B, biết người được chọn thuộc A, xác suất họ cũng chọn B là gì?
+<a id="tu-thu-truoc-core_5"></a>
 
-<details class="thpt-r4-try-reveal g12-xp-first-try"><summary>Tự mở đối chiếu sau khi làm</summary>
+### Vận dụng
+Nếu trong 12 người có 8 người chọn món A và 5 người chọn cả A lẫn B, biết người được chọn thuộc A, xác suất họ cũng chọn B là gì?
+
+<details class="question"><summary>Đối chiếu</summary>
 
 $5/8$ (điều kiện A có 8 người).
 
 </details>
 
-### Hình/bảng và hình dung thay thế
-Sơ đồ hai nhánh điều kiện mô tả bằng lời: nhánh chọn nhóm/hộp trước, nhánh tín hiệu/rút thăm sau; đảo điều kiện bằng Bayes.
-
 <details class="g12-xp-help"><summary>Khi gặp khó khăn · Hướng dẫn D6</summary>
 
 **Khi mắc lỗi:** Đảo sai điều kiện hoặc coi rút không hoàn lại là độc lập.
-**Chẩn đoán → trở về tiền đề → kiểm bằng ví dụ → tự thử → vận dụng:** Đặt điều kiện ở mẫu, vẽ hai nhánh P(A),P(B); dùng xác suất toàn phần; làm M14–M15 rồi W15–W16; so sánh P(A|B) với P(B|A).
+**Chẩn đoán → trở về tiền đề → kiểm bằng ví dụ → vận dụng:** Đặt điều kiện ở mẫu, vẽ hai nhánh P(A),P(B); dùng xác suất toàn phần; làm M14–M15 rồi W15–W16; so sánh P(A|B) với P(B|A).
 
 </details>
 

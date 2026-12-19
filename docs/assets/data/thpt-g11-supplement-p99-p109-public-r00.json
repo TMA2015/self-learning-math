@@ -17,7 +17,14 @@
         "PED3": "Tăng trưởng 3% mỗi năm là nhân 1,03 mỗi bước; sau n năm số lượng A(n)=A0(1+0,03)^n. Tăng trưởng liên tục với tốc độ tương đối hằng k thì A(t)=A0 exp(kt). Hai giả định KHÔNG đồng nhất nếu đặt cùng số k=r; để trùng tại n nguyên, chọn k=ln(1+r). Nếu vật chất còn một nửa mỗi T năm thì A(t)=A0·2^(-t/T). Muốn tìm t từ A/A0 phải dùng log và kiểm A,A0,T>0.\nVới pH=-log10[H+], [H+] là nồng độ ion H+ (mol/L), dương; nồng độ giảm 100 lần làm pH tăng 2. Thang Richter trong mô hình SGK M=log10(I/S) với I/S>0: chênh 1 mức biểu thị tỉ số biên độ 10 (không suy tỉ số năng lượng). Mức dB L=10log10(I/I0), I/I0>0: nếu cường độ tăng 10 lần thì L tăng 10 dB, không nói cảm giác âm 'to gấp 10'.",
         "PED4": "Bảng pH trang 100 là dữ liệu ví dụ; đọc đúng nồng độ/đơn vị và lưu ý độ pH của mẫu thực có thể khác. Bảng động đất Richter trang 100 xếp hạng cường độ theo mô hình đã định nghĩa, không suy năng lượng vật lý từ bảng. Bảng decibel trang 101 biểu diễn mức theo thang log, không phải bảng chuyển đổi chính xác cảm giác 'độ to'. Khi vẽ đồ thị A(t), ghi t (năm) và A (người/gam) trên hai trục, xác định mốc A0.",
         "PED5": "Biết tỉ lệ tăng mỗi năm → dùng công thức lặp nhân; biết bán rã → dùng mũ âm theo chu kì T; tìm thời gian → cô lập t trong mũ rồi log. Với pH/Richter/dB bắt đầu từ tỉ số trong log, kiểm dương, cơ số 10 và hệ số ngoài log. Luôn kiểm kết quả bằng cách thay ngược và ghi nhận mô hình giả định tốc độ không đổi.",
-        "PED6": "1) Sau hai chu kì bán rã, vật còn mấy phần ban đầu? 2) Nồng độ [H+] giảm 10 lần thì pH biến đổi thế nào, vì sao? 3) Tỉ số biên độ 100 lần cho chênh Richter bao nhiêu? 4) I tăng 100 lần thì L tăng mấy dB? Đề nghị học sinh dự đoán TRƯỚC khi mở đáp án formative; nếu sai dùng D6 rồi tự làm lại."
+        "PED6": "1) Sau hai chu kì bán rã, vật còn mấy phần ban đầu? 2) Nồng độ [H+] giảm 10 lần thì pH biến đổi thế nào, vì sao? 3) Tỉ số biên độ 100 lần cho chênh Richter bao nhiêu? 4) I tăng 100 lần thì L tăng mấy dB? Đề nghị học sinh dự đoán TRƯỚC khi mở đáp án formative; nếu sai dùng D6 rồi tự làm lại.",
+        "prose": [
+          "Khi một lượng tăng 3% mỗi năm, cuối năm em nhân lượng đang có với 1,03, chứ không cộng mãi một số tiền hay một số người cố định. Sau n năm, mô hình cho A(n)=A0(1,03)^n. Nếu tăng liên tục với tốc độ tương đối k thì A(t)=A0 exp(kt). Hai mô hình chỉ trùng ở các mốc năm nguyên khi k=ln(1+r), với r là tỉ lệ tăng mỗi năm; không đặt k=r rồi coi hai mô hình là một.",
+          "Nếu cứ sau T năm vật chất còn một nửa, thì A(t)=A0·2^(-t/T). Muốn tìm thời gian, em cô lập tỉ số A/A0 rồi lấy lôgarit: lượng ban đầu, lượng còn lại và T phải dương; t và T phải cùng đơn vị. Khi đọc đồ thị, xác định A0 ở t=0 và ghi rõ đại lượng A đo bằng người hay gam. Các mô hình giả định tốc độ tương đối hoặc chu kì không đổi.",
+          "Lôgarit cũng biến tỉ số nhân thành chênh lệch. Ví dụ, pH=−log10[H+] với [H+] dương, đo bằng mol/L; nồng độ giảm 100 lần thì pH tăng 2. Trong mô hình Richter ở SGK, M=log10(I/S), nên chênh 1 mức nói về tỉ số biên độ 10, không nói tỉ số năng lượng. Với âm thanh, L=10log10(I/I0), nên cường độ tăng 10 lần thì mức âm tăng 10 dB; điều đó không có nghĩa cảm giác âm to gấp 10. Ba thang trong hình dùng những đại lượng khác nhau, không thể đổi ngang các giá trị."
+        ],
+        "application": "1) Sau hai chu kì bán rã, vật còn mấy phần ban đầu? 2) Nồng độ [H+] giảm 10 lần thì pH biến đổi thế nào, vì sao? 3) Tỉ số biên độ 100 lần cho chênh Richter bao nhiêu? 4) I tăng 100 lần thì L tăng mấy dB?",
+        "solution": "1) Còn 1/4. 2) pH tăng 1. 3) Chênh 2 mức Richter theo mô hình đã học. 4) Mức âm tăng 20 dB."
       }
     },
     {
@@ -29,7 +36,14 @@
         "PED3": "Với lăng trụ tam giác, cần hai đáy tam giác bằng nhau và ba mặt bên là hình bình hành, nối đỉnh cùng tên. Trước khi cắt giấy, kiểm cạnh nào sẽ dán cùng chiều dài và có thể khép hình. Một cọc thẳng đứng dài h và bóng trên đất phẳng dài l tạo tam giác vuông; ánh sáng tạo cạnh huyền, bóng là hình chiếu, nên tan(góc tia–nền)=h/l. Với nhị diện, chọn mặt cắt vuông góc giao tuyến d; hai tia nằm trong mỗi mặt và cùng vuông góc d tạo góc phẳng đo được.",
         "PED4": "H.T1: tìm chân cọc, đỉnh cọc, đầu bóng; đánh dấu đối h và kề l, không nhầm với độ dài tia. H.T2: H là hình chiếu chân cọc lên vạch a; góc BHA mới biểu diễn góc nhị diện, với tan BHA=AB/AH. H.T3 minh họa vẽ ABC, sao chép A'B'C', nối các đỉnh tương ứng, đổi nét khuất. H.T4 là lăng trụ đứng khi các cạnh bên vuông góc đáy. Nếu không có GeoGebra, dùng giấy kẻ ô và nhãn đỉnh để đạt cùng outcome.",
         "PED5": "Cọc phải vuông góc mặt đất và đo bóng cùng thời điểm, nền đủ phẳng; đo góc nhị diện phải theo góc phẳng chứ không đo đường chéo trong ảnh phối cảnh; khi tính thể tích phải dùng chiều cao vuông góc đáy, không tùy ý lấy cạnh bên. Nếu thiết kế bìa, tránh tự ý thêm nắp vào thùng không nắp.",
-        "PED6": "1) Cọc cao 1m và bóng dài 1m: góc tia–mặt đất? 2) Có thể đo nhị diện bằng hai cạnh chéo bất kỳ trên bản vẽ không? 3) Một chóp và lăng trụ có chung đáy/cùng chiều cao, thể tích tỉ lệ thế nào? 4) Vì sao AA' phải nối với A' tương ứng mà không nối nhầm B'? Sau tự thử dùng D6 để sửa chỗ sai."
+        "PED6": "1) Cọc cao 1m và bóng dài 1m: góc tia–mặt đất? 2) Có thể đo nhị diện bằng hai cạnh chéo bất kỳ trên bản vẽ không? 3) Một chóp và lăng trụ có chung đáy/cùng chiều cao, thể tích tỉ lệ thế nào? 4) Vì sao AA' phải nối với A' tương ứng mà không nối nhầm B'? Sau tự thử dùng D6 để sửa chỗ sai.",
+        "prose": [
+          "Phối cảnh giúp nhìn hình, nhưng không chứng minh một góc vuông. Em có thể tự cắt mô hình lăng trụ tam giác từ hai tam giác bằng nhau và ba mặt bên là hình bình hành. Hai đáy nằm trên hai mặt phẳng song song; nối các đỉnh tương ứng rồi kiểm các cặp cạnh sẽ dán có cùng độ dài. Hình các bước dựng cho thấy khi nào cần vẽ nét khuất. Nếu không dùng GeoGebra, em có thể dựng các bước ấy trên giấy kẻ ô.",
+          "Một cọc đứng vuông góc với mặt đất phẳng tạo tam giác vuông cùng bóng và tia sáng. Với chiều cao h và bóng dài l đo cùng lúc, góc tia sáng hợp với nền có tang h/l. Đừng dùng độ dài tia sáng thay cho l. Muốn đo góc nhị diện, em cắt vuông góc với giao tuyến rồi đo góc giữa hai tia trong mặt cắt; đường chéo trên hình phối cảnh không cho góc này.",
+          "Khi tính thể tích, lấy diện tích đáy nhân chiều cao vuông góc với đáy cho lăng trụ; với hình chóp, chia kết quả đó cho 3. Cạnh bên xiên không phải chiều cao. Nếu tính diện tích tấm bìa làm hộp, xem hộp thực tế có nắp hay không trước khi cộng diện tích các mặt."
+        ],
+        "application": "1) Cọc cao 1m và bóng dài 1m: góc tia–mặt đất? 2) Có thể đo nhị diện bằng hai cạnh chéo bất kỳ trên bản vẽ không? 3) Một chóp và lăng trụ có chung đáy/cùng chiều cao, thể tích tỉ lệ thế nào? 4) Vì sao AA' phải nối với A' tương ứng mà không nối nhầm B'?",
+        "solution": "1) 45° vì tan góc bằng 1. 2) Không; phải chọn hai tia cùng vuông góc giao tuyến trong mặt cắt. 3) Thể tích chóp bằng 1/3 thể tích lăng trụ. 4) Cạnh bên phải nối hai đỉnh tương ứng của hai đáy."
       }
     }
   ],
@@ -43,7 +57,13 @@
         "PED3": "Bản chất cộng góc là phép quay, không phải nhân hai giá trị; cos(a+b)=cos a cos b−sin a sin b. Chu kì của sin/cos là 2π, tan/cot là π trên miền xác định. Với phương trình phải liệt kê họ nghiệm rồi lọc miền.",
         "PED5": "Ví dụ sin(x)=sin(π/6) cho x=π/6+2kπ hoặc x=5π/6+2kπ, không lấy một nghiệm duy nhất.",
         "PED4": "Đọc đồ thị y=sin x: hai điểm liên tiếp cùng trạng thái cách nhau 2π, đường bị ngắt ở tan không được coi liên tục toàn R.",
-        "PED6": "Tự thử: cos(π/2+x) bằng gì? Dấu và chu kì hàm cos?"
+        "PED6": "Tự thử: cos(π/2+x) bằng gì? Dấu và chu kì hàm cos?",
+        "prose": [
+          "Để giải phương trình lượng giác, trước hết dùng vòng tròn lượng giác để nhận ra các góc cho cùng giá trị, rồi dùng chu kì để viết mọi nghiệm. Góc đo bằng radian có thể quay thêm một vòng 2π mà không đổi sin hay cos. Đồ thị sin cho thấy hai điểm ở cùng vị trí trong hai chu kì liên tiếp cách nhau 2π. Tan và cot có chu kì π trên miền xác định, nhưng bị gián đoạn ở những điểm không xác định.",
+          "Công thức cos(a+b)=cos a cos b−sin a sin b mô tả kết quả cộng góc, không phải nhân hai giá trị cos. Khi giải sin x=sin(π/6), hai góc trong một vòng là π/6 và 5π/6; cộng 2kπ cho cả hai, rồi mới lọc nếu đề cho một khoảng cụ thể."
+        ],
+        "application": "Rút gọn cos(π/2+x), so sánh dấu với sin x và nêu chu kì cơ bản của biểu thức theo x.",
+        "solution": "cos(π/2+x)=−sin x. Dấu phụ thuộc x, ngược dấu của sin x; chu kì cơ bản của hàm theo x là 2π."
       }
     },
     {
@@ -55,7 +75,13 @@
         "PED3": "Tăng thêm khoản cố định là cấp số cộng u_n=u1+(n−1)d; tăng theo tỉ lệ là cấp số nhân v_n=v1 q^(n−1). Tổng phải cộng các số hạng theo từng năm; không nhầm năm thứ n với tổng n năm.",
         "PED5": "Ví dụ hợp đồng A u1=100, mỗi năm +10 ⇒ năm 4 là130, tổng 4 năm=460. Hợp đồng B v1=100, mỗi năm +10% ⇒ năm4=133,1, tổng4≈464,1.",
         "PED4": "Đọc bảng năm và tiền: quan sát chênh cố định ở A, tỉ số cố định ở B; đường biểu diễn không tuyến tính như nhau.",
-        "PED6": "Tự thử: 4,7,10,... có công sai? 4,8,16,... có công bội?"
+        "PED6": "Tự thử: 4,7,10,... có công sai? 4,8,16,... có công bội?",
+        "prose": [
+          "Khi hợp đồng tăng cùng một khoản mỗi năm, hiệu của hai mức liên tiếp không đổi: đó là cấp số cộng, u_n=u_1+(n−1)d. Khi hợp đồng tăng cùng một tỉ lệ mỗi năm, tỉ số của hai mức liên tiếp không đổi: đó là cấp số nhân, v_n=v_1 q^(n−1). Năm thứ n cho một số hạng, còn thu nhập cộng dồn là tổng từ năm đầu đến năm n.",
+          "Xem hai phương án cùng bắt đầu ở 100 đơn vị trong bảng. Ở A, mỗi năm tăng 10 nên năm thứ tư là 130 và tổng bốn năm là 460. Ở B, mỗi năm tăng 10% nên năm thứ tư là 133,1 và tổng bốn năm là 464,1. Hai phương án giống nhau trong năm thứ hai nhưng khác từ năm thứ ba."
+        ],
+        "application": "4,7,10,... có công sai? 4,8,16,... có công bội?",
+        "solution": "Hiệu giữa hai số liên tiếp đầu tiên là 7−4=3; tỉ số giữa hai số liên tiếp của dãy thứ hai là 8/4=2."
       }
     },
     {
@@ -67,7 +93,13 @@
         "PED3": "Giới hạn đo giá trị khi tiến gần a, không phụ thuộc riêng f(a); 0/0 báo cần biến đổi chứ không có nghĩa giới hạn bằng 0. Để liên tục tại a cần f(a) xác định và bằng giới hạn hai phía hữu hạn.",
         "PED5": "Ví dụ lim(x→3)(x²−9)/(x−3)=lim(x→3)(x+3)=6 vì x≠3 khi xét giới hạn; muốn liên tục tại x=3 gán f(3)=6.",
         "PED4": "Đọc hai nhánh trên đồ thị: nếu đến điểm từ trái/phải lệch nhau thì không thể kết luận giới hạn chung dù có chấm đặc.",
-        "PED6": "Tự thử: lim(x→2)(x²−4)/(x−2) bằng? Vì sao không thay trực tiếp 0/0?"
+        "PED6": "Tự thử: lim(x→2)(x²−4)/(x−2) bằng? Vì sao không thay trực tiếp 0/0?",
+        "prose": [
+          "Giới hạn mô tả giá trị f(x) khi x tiến gần a, không phải chỉ giá trị f(a). Nếu hai phía tiến đến hai số khác nhau, giới hạn tại a không tồn tại dù đồ thị có chấm đặc ở a. Hàm liên tục tại a khi f(a) xác định và giới hạn hai phía cùng bằng giá trị đó.",
+          "Nếu thay x=3 vào (x²−9)/(x−3) ta gặp 0/0, chứ không có đáp số bằng 0. Khi x khác 3, biểu thức bằng x+3, nên giới hạn là 6. Có thể điền giá trị 6 tại x=3 để biểu thức mở rộng thành hàm liên tục ở đó."
+        ],
+        "application": "lim(x→2)(x²−4)/(x−2) bằng? Vì sao không thay trực tiếp 0/0?",
+        "solution": "Với x khác 2, biểu thức rút gọn thành x+2, nên giới hạn là 4. Thế trực tiếp vào biểu thức cũ cho 0/0, không xác định."
       }
     },
     {
@@ -79,7 +111,13 @@
         "PED3": "Lũy thừa/mũ là hàm đơn ánh, log là hàm ngược với miền dương. Giải log_a(f(x))=k đòi f(x)>0 và đưa về f(x)=a^k; nếu 0<a<1, log giảm nên chiều bất đẳng thức đổi khi lấy log của hai số dương.",
         "PED5": "Ví dụ log_2(x−1)=3 ⇒ x>1 và x−1=8 ⇒ x=9. Câu x=−7 từ bỏ qua miền là sai.",
         "PED4": "Đọc đồ thị y=a^x: cắt trục tung (0,1), tăng nếu a>1 và giảm nếu 0<a<1; không có giá trị âm.",
-        "PED6": "Tự thử: 2^(x−1)=8; log_3(x+2)=2 có miền nào?"
+        "PED6": "Tự thử: 2^(x−1)=8; log_3(x+2)=2 có miền nào?",
+        "prose": [
+          "Hàm mũ y=a^x với a>0 và a≠1 luôn dương và đi qua (0,1). Với a>1, đồ thị tăng; với 0<a<1, đồ thị giảm. Vì lôgarit là hàm ngược của hàm mũ, log_a x chỉ nhận x>0, và tính tăng hoặc giảm phụ thuộc vào cùng cơ số a.",
+          "Để giải log_a(f(x))=k, đặt điều kiện f(x)>0 rồi chuyển thành f(x)=a^k. Ví dụ log_2(x−1)=3 cho x−1=8 nên x=9, thoả x>1. Khi lấy lôgarit của hai số dương để biến đổi bất đẳng thức, cơ số trong khoảng (0,1) làm đổi chiều bất đẳng thức."
+        ],
+        "application": "2^(x−1)=8; log_3(x+2)=2 có miền nào?",
+        "solution": "Bài thứ nhất cho x=4. Điều kiện của bài thứ hai là x>−2."
       }
     },
     {
@@ -91,7 +129,13 @@
         "PED3": "f'(a) là độ dốc tiếp tuyến tức thời; đạo hàm tích uv là u'v+uv', không phải u'v'. Với chuyển động có vị trí s(t), v=s' (có hướng), a=s'', tốc độ là |v|. Vật nhanh dần khi v·a>0, chậm dần khi v·a<0 tại v≠0, không chỉ nhìn dấu a.",
         "PED5": "Ví dụ s(t)=t³−3t² có v=3t²−6t, a=6t−6; tại t=2 v=0, a=6 nên không được dựa dấu gia tốc để nói đang nhanh dần ngay tại điểm dừng.",
         "PED4": "Đọc đồ thị và tiếp tuyến: dấu độ dốc không phải tung độ, góc nhọn hàm |x| tại 0 không có đạo hàm hai phía.",
-        "PED6": "Tự thử: đạo hàm (x²+1)sin x gồm mấy hạng?"
+        "PED6": "Tự thử: đạo hàm (x²+1)sin x gồm mấy hạng?",
+        "prose": [
+          "Trên đồ thị, f′(a) là độ dốc của tiếp tuyến tại a, không phải tung độ của điểm. Chẳng hạn, ở hình bên dưới điểm (1,1) có tung độ 1 nhưng tiếp tuyến có hệ số góc 2. Một đồ thị có góc nhọn như y=|x| tại 0 có độ dốc hai phía khác nhau nên không có đạo hàm tại đó. Khi tính đạo hàm tích, dùng (uv)′=u′v+uv′, không nhân hai đạo hàm.",
+          "Nếu s(t) là vị trí thì s′(t) là vận tốc có dấu, s″(t) là gia tốc và |s′(t)| là tốc độ. Khi vật đang chuyển động, vận tốc và gia tốc cùng dấu làm tốc độ tăng, trái dấu làm tốc độ giảm. Tại điểm dừng, không thể chỉ nhìn dấu gia tốc để kết luận."
+        ],
+        "application": "đạo hàm (x²+1)sin x gồm mấy hạng?",
+        "solution": "Hai hạng: 2x sin x+(x²+1)cos x."
       }
     },
     {
@@ -103,7 +147,13 @@
         "PED3": "Khoảng cách điểm đến mặt phẳng là độ dài đường vuông góc; góc giữa đường và mặt phẳng đo với hình chiếu lên mặt; hai đường chéo nhau chỉ có thể xét khoảng cách khi xác định đoạn vuông góc chung hoặc dựng mặt song song hợp lệ. Không dùng trực giác trên phối cảnh.",
         "PED5": "Ví dụ một cột vuông góc hai đường cắt nhau trong nền ⇒ cột vuông góc cả nền; chỉ vuông góc hai đường song song chưa đủ.",
         "PED4": "Đọc hình 3D: phân biệt đoạn nét đứt khuất, đường cao, cạnh xiên, góc giữa mặt (qua cắt vuông góc giao tuyến).",
-        "PED6": "Tự thử: hai đường cắt nhau trong mặt đáy là điều kiện vì sao quan trọng?"
+        "PED6": "Tự thử: hai đường cắt nhau trong mặt đáy là điều kiện vì sao quan trọng?",
+        "prose": [
+          "Với hình không gian, nét đứt thường chỉ cạnh khuất, không phải đoạn vuông góc. Muốn chứng minh một đường vuông góc với mặt phẳng, ta có thể chứng minh nó vuông góc với hai đường cắt nhau nằm trong mặt phẳng ấy. Đoạn vuông góc từ điểm xuống mặt cho khoảng cách; góc giữa một đường và mặt phẳng được xác định từ hình chiếu của đường lên mặt.",
+          "Để đo góc nhị diện, hãy xét mặt cắt vuông góc với giao tuyến. Với hai đường chéo nhau, khoảng cách là độ dài đoạn vuông góc chung; có thể dựng một mặt phẳng song song phù hợp để tính, thay vì ước lượng từ ảnh phối cảnh."
+        ],
+        "application": "hai đường cắt nhau trong mặt đáy là điều kiện vì sao quan trọng?",
+        "solution": "Hai đường cắt nhau cho hai phương không song song trong mặt đáy. Hai đường song song chỉ kiểm tra một phương, chưa đủ để kết luận vuông góc cả mặt phẳng."
       }
     },
     {
@@ -115,7 +165,13 @@
         "PED3": "Lăng trụ/hộp có V=Sđáy·h; chóp có V=(1/3)Sđáy·h. Điều kiện 'cùng đáy, cùng chiều cao' cho phép so tỉ lệ 1:3; cạnh bên xiên không mặc định là chiều cao.",
         "PED5": "Ví dụ Sđáy=24cm² và h=6cm: lăng trụ V=144cm³, chóp V=48cm³.",
         "PED4": "Đọc hình khối: đáy là mặt nào, h có dấu vuông góc ở chân nào, công thức cần chiều cao chứ không dùng đường chéo.",
-        "PED6": "Tự thử: hình chóp có Sđáy=18cm², h=3cm, V=?"
+        "PED6": "Tự thử: hình chóp có Sđáy=18cm², h=3cm, V=?",
+        "prose": [
+          "Với cùng diện tích đáy S và chiều cao h, thể tích lăng trụ là S·h, còn thể tích hình chóp là (1/3)S·h. Ở đây h là khoảng cách vuông góc đến mặt đáy, không phải độ dài cạnh bên xiên. Khi nhìn hình khối, em xác định đáy và tìm chân đường vuông góc trước khi thay số.",
+          "Nếu S=24 cm² và h=6 cm thì lăng trụ có thể tích 144 cm³, còn chóp có thể tích 48 cm³. Đơn vị cũng giúp phát hiện nhầm lẫn: tích của diện tích với chiều dài phải cho đơn vị khối."
+        ],
+        "application": "hình chóp có Sđáy=18cm², h=3cm, V=?",
+        "solution": "V=(1/3)·18·3=18 cm³."
       }
     },
     {
@@ -127,7 +183,13 @@
         "PED3": "Với bảng ghép nhóm, các giá trị gốc không quan sát được nên trung vị Q2 và Q1/Q3 chỉ là ước lượng theo giả định trải đều trong lớp. Tính tích lũy; tìm lớp chứa vị trí n/4 cho Q1, n/2 cho Q2, 3n/4 cho Q3. Nội suy trong lớp: Q≈L+((vị trí−F_trước)/f_lớp)·h với L là cận dưới, F_trước tần số tích lũy trước lớp, f_lớp tần số lớp và h độ rộng lớp; không chia cho 0 khi lớp rỗng. Nhóm tần số lớn nhất là nhóm mốt (có thể hòa), không được coi trung điểm lớp là giá trị mốt chắc chắn.",
         "PED5": "Ví dụ ba nhóm [0,10),[10,20),[20,30) có tần số 2,5,3 (n=10), tích lũy 2,7,10. Trung vị nằm nhóm [10,20) vì n/2=5, nội suy Q2≈10+(5−2)/5·10=16. Q1 ở vị trí n/4=2,5 cũng thuộc lớp [10,20), nội suy Q1≈10+(2,5−2)/5·10=11; Q3 ở vị trí 7,5 thuộc [20,30), Q3≈20+(7,5−7)/3·10≈21,67. Cần chọn nhóm dựa trên tích lũy trước khi thay số; vì dữ liệu ghép nhóm, các số chỉ là ước lượng.",
         "PED4": "Đọc biểu đồ tần số: bề ngang nhóm có thể bằng nhau, chiều cao nhóm là tần số, không đọc dữ liệu cá nhân từ một cột.",
-        "PED6": "Tự thử: với tích lũy 3,9,15 và n=15, nhóm nào chứa trung vị (vị trí 7,5), nhóm nào chứa Q1 (vị trí 3,75), nhóm nào chứa Q3 (vị trí 11,25)? Hãy xác định lớp TRƯỚC khi dùng công thức nội suy."
+        "PED6": "Tự thử: với tích lũy 3,9,15 và n=15, nhóm nào chứa trung vị (vị trí 7,5), nhóm nào chứa Q1 (vị trí 3,75), nhóm nào chứa Q3 (vị trí 11,25)? Hãy xác định lớp TRƯỚC khi dùng công thức nội suy.",
+        "prose": [
+          "Dữ liệu ghép nhóm giữ lại số quan sát trong mỗi khoảng, không giữ từng số đo. Để ước lượng trung vị và tứ phân vị, cộng tần số theo thứ tự lớp rồi tìm lớp chứa vị trí n/2, n/4 hoặc 3n/4. Trong lớp đó, giả sử dữ liệu trải đều: nếu L, h, f lần lượt là cận dưới, độ rộng, tần số lớp và F là tần số tích lũy trước lớp, ta dùng Q≈L+((vị trí−F)/f)·h. Không dùng công thức cho lớp rỗng.",
+          "Trong biểu đồ bên dưới, ba lớp có tần số 2, 5, 3 nên tần số tích lũy là 2, 7, 10. Vị trí trung vị 5 thuộc lớp [10,20), cho Q2≈16. Tương tự, vị trí 2,5 cho Q1≈11 và vị trí 7,5 cho Q3≈21,67. Lớp có tần số lớn nhất là nhóm mốt; trung điểm lớp ấy không nhất thiết là giá trị mốt thực."
+        ],
+        "application": "với tích lũy 3,9,15 và n=15, nhóm nào chứa trung vị (vị trí 7,5), nhóm nào chứa Q1 (vị trí 3,75), nhóm nào chứa Q3 (vị trí 11,25)? Hãy xác định lớp TRƯỚC khi dùng công thức nội suy.",
+        "solution": "Nhóm thứ hai chứa cả trung vị và Q1 (3<7,5≤9 và 3<3,75≤9); nhóm thứ ba chứa Q3 (9<11,25≤15)."
       }
     },
     {
@@ -139,7 +201,13 @@
         "PED3": "P(A∪B)=P(A)+P(B)−P(A∩B) vì phần giao bị cộng hai lần. Nếu A,B độc lập thì P(A∩B)=P(A)P(B); 'ít nhất một' thường tính qua bổ sung 1−P(không cái nào). Độc lập không có nghĩa không thể xảy ra cùng.",
         "PED5": "Ví dụ P(A)=0,6, P(B)=0,5, giao=0,3 ⇒ hợp=0,8; tích=0,3 nên dữ liệu phù hợp độc lập (chưa đủ từ chỉ riêng hợp).",
         "PED4": "Đọc Venn: miền giao tô hai biến cố, miền hợp tô cả ba vùng; bù tô phần còn lại trong Ω.",
-        "PED6": "Tự thử: độc lập với P(A)=0,2 và P(B)=0,3, giao bao nhiêu?"
+        "PED6": "Tự thử: độc lập với P(A)=0,2 và P(B)=0,3, giao bao nhiêu?",
+        "prose": [
+          "Nếu một kết quả thuộc cả A lẫn B thì khi cộng P(A)+P(B), ta đã đếm kết quả đó hai lần. Trên hình Venn, đó là vùng chồng nhau. Muốn tính xác suất của hợp, trừ vùng giao một lần: P(A∪B)=P(A)+P(B)−P(A∩B). Bài hỏi “ít nhất một” cũng có thể giải bằng cách lấy 1 trừ xác suất không biến cố nào xảy ra.",
+          "Nếu A và B độc lập, P(A∩B)=P(A)P(B); độc lập không có nghĩa là hai biến cố không thể cùng xảy ra. Chẳng hạn nếu xác suất hai biến cố là 0,6 và 0,5, còn phần giao là 0,3, thì xác suất hợp là 0,8 và phần giao đúng bằng tích hai xác suất."
+        ],
+        "application": "độc lập với P(A)=0,2 và P(B)=0,3, giao bao nhiêu?",
+        "solution": "Vì độc lập, P(A∩B)=0,2·0,3=0,06."
       }
     },
     {
@@ -151,7 +219,13 @@
         "PED3": "Gắn mỗi lỗi vào đúng một outcome chính, quay lại D1/D2 của chương liên quan, làm câu song song D6 rồi quay lại câu ban đầu; không dùng câu đã xem đáp án làm chứng cứ kiểm tra độc lập.",
         "PED5": "Ví dụ bài pH sai do log cơ số/điều kiện thuộc EXPLOG; bài góc nhị diện sai vì hình chiếu thuộc SPACE, dù cả hai có biểu thức lượng giác.",
         "PED4": "Đọc bảng ma trận năm học: mỗi hàng là một năng lực có bài/phiên tự học tương ứng, không đếm nhiều placement thành nhiều câu.",
-        "PED6": "Tự thử: bạn sai ở bước định nghĩa/điều kiện hay ở bước số học? Chọn đường D6 tương ứng."
+        "PED6": "Tự thử: bạn sai ở bước định nghĩa/điều kiện hay ở bước số học? Chọn đường D6 tương ứng.",
+        "prose": [
+          "Khi một lời giải sai, hãy tìm bước đầu tiên không còn đúng: điều kiện của bài, cách chọn công thức, phép tính, đơn vị hay kết luận. Nếu tính pH sai vì quên điều kiện dương của lôgarit, hãy ôn lại hàm mũ và lôgarit. Nếu đo góc nhị diện sai vì chọn đường không vuông góc với giao tuyến, hãy quay lại hình học không gian. Hai bài cùng có biểu thức lượng giác vẫn có thể sai vì hai lý do khác nhau.",
+          "Sau khi nhận ra lỗi, làm một câu tương tự chưa xem lời giải để kiểm tra mình đã hiểu rồi quay lại câu ban đầu. Với tự luận, đọc các tiêu chí tự chấm để biết bước nào còn thiếu, không chỉ so đáp số cuối."
+        ],
+        "application": "bạn sai ở bước định nghĩa/điều kiện hay ở bước số học? Nêu phần kiến thức em sẽ xem lại.",
+        "solution": "Nếu sai ngay ở điều kiện hoặc công thức, quay lại phần kiến thức về điều kiện áp dụng. Nếu chọn đúng cách nhưng sai số, làm lại phép tính, kiểm dấu, đơn vị rồi thay ngược để kiểm."
       }
     }
   ],

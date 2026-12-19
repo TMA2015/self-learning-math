@@ -12,6 +12,6 @@ Hai nhóm giả lập, mỗi nhóm 5 người. Thời gian mỗi ngày (phút): 
 2. Vẽ biểu đồ cột ghép so sánh tỉ lệ chọn “học tập” và “dễ mất tập trung” giữa hai nhóm. Đặt trục đứng từ 0% đến 100%, ghi số người trong mỗi nhóm.
 3. Viết hai câu: một câu mô tả điều dữ liệu cho thấy; một câu nói điều dữ liệu không chứng minh.
 
-??? note "Đối chiếu kết quả"
+??? question "Đối chiếu"
 
     A trung bình 50, trung vị 35, khoảng biến thiên 100; B tương ứng 40, 40, 20. Trung bình bốn lượt còn lại của A là 32,5; trung vị ít nhạy hơn với giá trị 120. Tỉ lệ chọn lợi ích A/B là 80%/60%, bất lợi 60%/40%; không yêu cầu hai tỉ lệ trong cùng nhóm cộng thành 100%. Số liệu ít và giả lập không đại diện cho học sinh nói chung, không chứng minh quan hệ nguyên nhân.

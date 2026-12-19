@@ -103,12 +103,28 @@ const SUPP_NEW=new Set([...SUPP_NEW_PAGES,SUPP_SOURCE,
 const SUPP_CURRENT=new Set([SUPP_DOC_ROOT+"index.md",...["lop-11/bo-sung/index","lop-11/bo-sung/on-tap-cuoi-nam","lop-12/bo-sung/index","lop-12/on-tap-cuoi-nam/index"].map(p=>SUPP_DOC_ROOT+p+".md"),
  "docs/assets/javascripts/thpt-r3-catalog-v1.js","mkdocs.yml","mkdocs.thpt-preview.yml","scripts/test-sgk-ui-components.cjs","scripts/test-thpt-q18-release-test-router.cjs",QA_DRIVER,"prototypes/thpt/release-queue/REGISTER.md"
 ]);
+const SUPP_POLISH_IMAGE="docs/assets/images/thpt/g12-on-tap-tich-phan-co-dau.svg";
+const SUPP_POLISH_BANK="docs/assets/data/thpt-g11-supplement-p99-p109-public-r00.json";
+const SUPP_POLISH_STATIONS=SUPP_DOC_ROOT+"lop-12/on-tap-cuoi-nam/tram-on-tap.md";
+const SUPP_POLISH=new Set([SUPP_POLISH_IMAGE,SUPP_POLISH_BANK,SUPP_POLISH_STATIONS,
+ ...["trai-nghiem-1","trai-nghiem-2"].map(slug=>SUPP_DOC_ROOT+"lop-12/bo-sung/"+slug+".md"),
+ ...SUPP_NEW_PAGES.filter(p=>/bo-sung\/(?!index)/.test(p)),
+ SUPP_DOC_ROOT+"lop-11/bo-sung/index.md",
+ "docs/assets/javascripts/thpt-g11-supplement-p99-p109-r00.js","docs/assets/javascripts/thpt-r3-catalog-v1.js",
+ "docs/assets/stylesheets/thpt-r3-catalog-v1.css","scripts/test-sgk-ui-components.cjs",
+ "scripts/test-thpt-g11-supplement-release-source.cjs","scripts/test-thpt-q18-release-test-router.cjs",QA_DRIVER]);
+function supplementPolish(rows){
+ return rows.length===SUPP_POLISH.size&&new Set(rows.map(([,p])=>p)).size===rows.length&&
+  rows.every(([m,p])=>SUPP_POLISH.has(p)&&m===(p===SUPP_POLISH_IMAGE?"A":"M"));
+}
 function supplementFootprint(rows){
  return rows.length===SUPP_NEW.size+SUPP_CURRENT.size&&new Set(rows.map(r=>r[1])).size===rows.length&&rows.every(([m,p])=>m==="A"?SUPP_NEW.has(p):m==="M"&&SUPP_CURRENT.has(p));
 }
 function classify(rows){
  const seen=new Set();let ui=false,controls=false,topic=false;
  if(!rows.length)return {scope:"METADATA",deploy:false};
+ if(rows.some(([,f])=>f===SUPP_POLISH_BANK||f===SUPP_POLISH_STATIONS||f===SUPP_POLISH_IMAGE))return supplementPolish(rows)?
+  {scope:"THPT_SGK_SUPPLEMENTS",deploy:true}:{scope:"HOLD_SOURCE",deploy:false,reason:"incomplete supplement knowledge/UI delta"};
  if(rows.some(([,f])=>SUPP_NEW.has(f)))return supplementFootprint(rows)?
   {scope:"THPT_SGK_SUPPLEMENTS",deploy:true}:{scope:"HOLD_SOURCE",deploy:false,reason:"incomplete signed SGK supplement or unrelated paths"};
 
@@ -170,6 +186,10 @@ function checkWorkflowInventory(){
 function selfTest(){
  const supplement=[...[...SUPP_NEW].map(p=>["A",p]),...[...SUPP_CURRENT].map(p=>["M",p])];
  assert.deepEqual(classify(supplement),{scope:"THPT_SGK_SUPPLEMENTS",deploy:true});
+ const polish=[...SUPP_POLISH].map(p=>[p===SUPP_POLISH_IMAGE?"A":"M",p]);
+ assert.deepEqual(classify(polish),{scope:"THPT_SGK_SUPPLEMENTS",deploy:true});
+ assert(classify(polish.slice(0,-1)).scope.startsWith("HOLD"));
+ assert(classify([...polish,["M","docs/thpt-preview/sgk/lop-12/chuong-vi/bai-18.md"]]).scope.startsWith("HOLD"));
  assert.equal(classify(supplement.slice(1)).scope,"HOLD_SOURCE");
  assert.equal(classify([...supplement,["M","docs/assets/javascripts/thpt-golden-runtime-v1.js"]]).scope,"HOLD_SOURCE");
  assert.equal(classify([...supplement,["M",QA_DRIVER]]).scope,"HOLD_SOURCE");
@@ -482,8 +502,10 @@ for slug,title,text in zip(["tai-chinh","mang-xa-hoi","hinh-hoc","uoc-tinh-quan-
     page=read(catalog/("lop-10/bo-sung/"+slug+".md"))
     assert page.splitlines()[0]=="# Toán 10 · "+title
     question,answer=re.split(r"\*\*Tự đối chiếu(?: sau khi làm)?:\*\* ",text.strip(),maxsplit=1)
+    if slug=="tai-chinh" and '??? question "Đối chiếu"' in page:
+        question=question.replace("Không dùng bảng này","Không dùng mô hình này")
     assert question.strip() in page
-    reveal=page.split('??? note "Đối chiếu kết quả"',1)[1]
+    reveal=re.split(r'^\?\?\? (?:note "Đối chiếu kết quả"|question "Đối chiếu")$',page,maxsplit=1,flags=re.M)[1]
     assert "\n".join(row.removeprefix("    ") for row in reveal.splitlines()).strip()==answer.strip()
 parts=re.split(r"^## ÔN-[0-9]{2} · (.*)$",ye,flags=re.M)
 page=read(catalog/"lop-10/on-tap-cuoi-nam/tu-luan.md")
@@ -497,7 +519,18 @@ print("PASS 13 signed THPT supplement units exact in learner Markdown; source an
 function source(base,head){
  const p=plan(base,head);checkWorkflowInventory();
  if(p.scope==="THCS_SGK_KNOWLEDGE")checkSgkKnowledgeSource(p);
- if(p.scope==="THPT_SGK_SUPPLEMENTS")run("python3",["-c",supplementSourceCheck]);
+ if(p.scope==="THPT_SGK_SUPPLEMENTS"){
+  run("python3",["-c",supplementSourceCheck]);
+  if(p.rows.some(([,f])=>f===SUPP_POLISH_BANK)){
+   const before=JSON.parse(git("show",base+":"+SUPP_POLISH_BANK)),after=JSON.parse(git("show",head+":"+SUPP_POLISH_BANK));
+   const strip=bank=>({...bank,experience:bank.experience.map(({ped,...row})=>row),year:bank.year.map(({ped,...row})=>row)});
+   assert.deepEqual(strip(after),strip(before),"Only the G11 knowledge prose/application projection may change");
+   for(const kind of ["experience","year"])for(const [i,row] of before[kind].entries())
+    for(const key of ["PED1","PED2","PED3","PED4","PED5","PED6"])
+     assert.equal(after[kind][i].ped[key],row.ped[key],"Still-open pages with the previous renderer retain their lesson");
+   run("node",["scripts/test-thpt-g11-supplement-release-source.cjs"]);
+  }
+ }
  run("node",["scripts/test-math-actions-isolation-r1.js"]);
  run("node",["scripts/test-thpt-release-queue.cjs"]);
  run("node",["scripts/test-thpt-handoff-gate-v2.cjs","--self-test"]);
