@@ -4,6 +4,30 @@
 <nav class="thpt-r4-lesson-tabs" aria-label="Điều hướng hoạt động"><a href="../">Thực hành trải nghiệm</a><a href="../../on-tap-cuoi-nam/">Ôn tập cuối năm</a></nav>
 </div>
 
+=== "Khám phá kiến thức"
+
+    Khi tiền lãi được nhập vào vốn, năm sau em nhận lãi trên cả tiền gốc và phần lãi đã nhập. Hãy ghi rõ đơn vị và khoảng thời gian trước khi so sánh hai phương án.
+
+=== "Kiến thức SGK"
+
+    <div class="thpt-r4-knowledge-conclusion" data-slm-g10-experience-knowledge markdown="1">
+
+    **Công thức — Vốn và tỉ lệ thay đổi**
+
+    Nếu vốn ban đầu là \(A_0\), lãi suất mỗi kỳ là \(r\) và không nộp hay rút thêm, sau \(n\) kỳ vốn là \(A_0(1+r)^n\). Phần trăm thay đổi từ giá trị \(u>0\) đến \(v\) là \((v-u)/u\). Với biểu thuế lũy tiến giả định, tính riêng mỗi phần thu nhập nằm trong từng bậc rồi cộng.
+
+    </div>
+
+=== "Ví dụ"
+
+    Vốn 2 triệu đồng, lãi 5% mỗi năm: sau năm đầu có 2.100.000 đồng, sau năm hai có 2.205.000 đồng. Lãi năm hai nhiều hơn năm đầu 5.000 đồng. Nếu giá từ 80 lên 100 rồi về 90, hai thay đổi lần lượt là tăng 25% và giảm 10%, tính theo hai mốc khác nhau.
+
+=== "Lỗi thường gặp"
+
+    Không lấy lãi suất năm nhân số tháng cho một bài tính lãi theo tháng nếu chưa biết lãi suất và kỳ nhập vốn. Không áp mức thuế cao nhất cho toàn bộ thu nhập. Bảng giả định trong bài không dùng cho nghĩa vụ thuế thật.
+
+## Vận dụng
+
 **Em sẽ làm gì?** Tính tiền sau khi nhập lãi vào vốn, đọc biến động từ biểu đồ và tính tổng thuế khi thu nhập rơi vào nhiều bậc giả định.
 
 **Hoạt động 1 · Theo dõi vốn qua các kỳ.** Một mô hình tiết kiệm bắt đầu với 5 triệu đồng, lãi 4% mỗi năm, nhập lãi cuối năm; không thêm hoặc rút tiền. Dựng bảng “Năm | Đầu năm | Tiền lãi | Cuối năm” cho ba năm. Giải thích vì sao lãi năm 2 không còn là 200 nghìn đồng. Tự kiểm bằng công thức \(A_n=A_0(1+r)^n\).

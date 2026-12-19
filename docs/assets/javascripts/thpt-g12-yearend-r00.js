@@ -111,10 +111,10 @@ const startPractice=(root,b)=>{
   const status=make("p","g12-xp-end-message"),reveal=make("section","g12-xp-reveal");
   const showReveal=()=>{
    reveal.replaceChildren(make("h4","","Đối chiếu sau khi tự làm"));
-   if(bridge){reveal.append(make("h4","","Rubric tự đối chiếu /5"));bridge.renderWrittenReview(reveal,q.item_id)}else{
+   if(bridge){reveal.append(make("h4","","Tiêu chí tự đối chiếu /5"));bridge.renderWrittenReview(reveal,q.item_id)}else{
    if(q.answer)reveal.append(rich(make("p"),"Đáp án: "+q.answer));
    reveal.append(make("h4","","Lời giải mẫu"),paragraphs(make("div"),q.solution));
-   if(q.rubric)reveal.append(make("h4","","Rubric tự đối chiếu /5"),paragraphs(make("div"),q.rubric));
+   if(q.rubric)reveal.append(make("h4","","Tiêu chí tự đối chiếu /5"),paragraphs(make("div"),q.rubric));
    if(q.trap)reveal.append(make("h4","","Lỗi thường gặp"),rich(make("p"),q.trap));}
    submit.disabled=true;submit.textContent="Đã mở đối chiếu";math(reveal);
   };
@@ -167,7 +167,7 @@ const run=(root,b)=>{
        controls=make("div","g12-xp-end-controls"),
        prev=make("button","g12-xp-prev","← Câu trước"),
        next=make("button","g12-xp-next","Câu tiếp →"),
-       submit=make("button","g12-xp-submit",bridge?"Final Submit — Nộp bài":"Final Submit — Tự đối chiếu"),
+       submit=make("button","g12-xp-submit",bridge?"Nộp bài":"Nộp bài"),
        message=make("p","g12-xp-end-message");
  nav.setAttribute("aria-label","Chọn một câu ôn tập cuối năm");
  prev.type=next.type=submit.type="button";submit.dataset.g12YeFinal="";
@@ -209,13 +209,13 @@ const run=(root,b)=>{
   }
   if(submitted){
    const reveal=make("section","g12-xp-end-answer g12-ye-reveal");
-   reveal.append(make("h4","","Đối chiếu sau Final Submit"));
-   if(bridge){reveal.append(make("h4","","Rubric tự đối chiếu /5"));bridge.renderWrittenReview(reveal,q.item_id)}else{
+   reveal.append(make("h4","","Đối chiếu sau khi nộp"));
+   if(bridge){reveal.append(make("h4","","Tiêu chí tự đối chiếu /5"));bridge.renderWrittenReview(reveal,q.item_id)}else{
    if(q.answer)reveal.append(rich(make("p"),"Đáp án: "+q.answer));
    reveal.append(make("h4","","Lời giải mẫu"),paragraphs(make("div"),q.solution));
-   if(q.rubric)reveal.append(make("h4","","Rubric tự đối chiếu /5"),paragraphs(make("div"),q.rubric));
+   if(q.rubric)reveal.append(make("h4","","Tiêu chí tự đối chiếu /5"),paragraphs(make("div"),q.rubric));
    if(q.trap)reveal.append(make("h4","","Lỗi dễ gặp"),rich(make("p"),q.trap));}
-   const link=make("a","g12-xp-return","Ôn kiến thức và D6 trạm "+Number(q.outcome_id.slice(-2)));
+   const link=make("a","g12-xp-return","Ôn lại kiến thức trạm "+Number(q.outcome_id.slice(-2)));
    link.href="../tram-on-tap/#tram-"+q.outcome_id.slice(-2);reveal.append(link);card.append(reveal);
   }
   stage.append(card);prev.disabled=current===0;next.disabled=current===items.length-1;math(stage);
@@ -225,7 +225,7 @@ const run=(root,b)=>{
  submit.addEventListener("click",()=>{
   if(submitted)return;
   const missing=items.findIndex(item=>!filled(item));
-  if(missing>=0){current=missing;message.textContent="Hãy tự làm đủ 31 câu (15 trắc nghiệm, 16 tự luận) trước Final Submit.";render();return}
+  if(missing>=0){current=missing;message.textContent="Hãy tự làm đủ 31 câu (15 trắc nghiệm, 16 tự luận) trước khi nộp.";render();return}
   if(bridge){
    try{
     const responses=Object.fromEntries(items.filter(q=>q.role!=="WRITTEN").map(q=>[q.item_id,drafts.get(q.item_id)]));
@@ -236,7 +236,7 @@ const run=(root,b)=>{
    }catch(e){message.textContent="Chưa thể chấm bài. Em hãy thử lại.";return}
   }
   submitted=true;submit.disabled=true;
-  message.textContent=bridge?"Kết quả trắc nghiệm: "+result.correct+"/"+result.total+" câu đúng. 16 bài tự luận tự đối chiếu theo rubric, không chấm tự động.":"Đã Final Submit · Chỉ tự đối chiếu. Không chấm chính thức hoặc ghi Mastery/tiến độ.";
+  message.textContent=bridge?"Kết quả trắc nghiệm: "+result.correct+"/"+result.total+" câu đúng. 16 bài tự luận tự đối chiếu theo tiêu chí, không chấm tự động.":"Đã Final Submit · Chỉ tự đối chiếu. Không chấm chính thức hoặc ghi Mastery/tiến độ.";
   render();
  });
  render();bridge?.ready();

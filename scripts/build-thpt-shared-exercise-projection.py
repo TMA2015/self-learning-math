@@ -992,6 +992,37 @@ def build_sgk_g10_end_candidate(chapter, items=None):
             "status": "SGK_CANDIDATE_NOT_PUBLIC", "grade": 10, "chapter": chapter,
             "source_route": path, "items": records, "placements": {collection: rows}}
 
+def build_sgk_g10_year_end_candidate(items=None):
+    items = record_map() if items is None else items
+    route = "docs/thpt-preview/sgk/lop-10/on-tap-cuoi-nam/tu-kiem-tra.md"
+    collection = "SGK:G10:YEAR_END:SELF_CHECK"
+    assert (ROOT / route).read_text(encoding="utf-8").count('data-g10-chapter-selfcheck="YEAR_END"') == 1
+    places = load(BANK / "placements/sgk-g10.json")
+    rows = sorted((p for p in places if p["collection"] == collection), key=lambda p:p["order"])
+    assert [p["order"] for p in rows] == list(range(1,19))
+    expected = set(_SGK_G10_END_PROFILES) | {"CHI", "CHII"}
+    covered, records, result = set(), {}, []
+    for p in rows:
+        ident = p["item_id"]
+        assert ident not in records and not p.get("optional"), ident
+        q = items[ident]
+        source = q["source"]
+        assert q["exercise_type"] == "INTERACTIVE" and q["exposure"] == "PUBLIC_CLIENT_SELF_CHECK_NO_MASTERY", ident
+        assert source.get("owner_public_policy") == 662, ident
+        origin, = [r for r in places if r["item_id"] == ident and r["collection"] in {
+            f"SGK:G10:{ch}:SELF_CHECK" for ch in expected}]
+        chapter = origin["collection"].split(":")[2]
+        assert not origin.get("optional") and p == dict(origin, collection=collection, order=p["order"]), ident
+        assert source["public_projection"]["path"] == f"docs/assets/data/thpt-g10-readiness/{chapter}.json", ident
+        validate_choice(q)
+        covered.add(chapter)
+        records[ident] = {k: q[k] for k in _PUBLIC_ITEM_FIELDS if k in q}
+        result.append(dict(p, role="SGK_PUBLIC_SELF_CHECK"))
+    assert covered == expected
+    return {"schema":"slm-thpt-shared-exercise-projection-v1","status":"SGK_CANDIDATE_NOT_PUBLIC",
+            "grade":10,"chapter":"YEAR_END","source_route":route,"items":records,"placements":{collection:result}}
+
+
 # G11 uses the same public END shell; ChI has an explicitly public #662
 # snapshot, the other eight chapters reference existing public Practice.
 _SGK_G11_END_PROFILES = {
@@ -2249,6 +2280,9 @@ def main():
                     json.dumps(payload, ensure_ascii=False, sort_keys=True, indent=2) + "\n", encoding="utf-8")
             assert total == 115
             print("SGK_G10_END_BATCH_CANDIDATE_NOT_PUBLIC", total)
+            year = build_sgk_g10_year_end_candidate(items)
+            (out / "sgk-g10-year-end-candidate.json").write_text(
+                json.dumps(year, ensure_ascii=False, sort_keys=True, indent=2) + "\n", encoding="utf-8")
         if args.sgk_g11_end_batch:
             out.mkdir(parents=True, exist_ok=True)
             items = record_map()

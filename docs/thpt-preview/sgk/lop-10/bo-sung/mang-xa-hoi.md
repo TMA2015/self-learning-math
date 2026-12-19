@@ -4,6 +4,30 @@
 <nav class="thpt-r4-lesson-tabs" aria-label="Điều hướng hoạt động"><a href="../">Thực hành trải nghiệm</a><a href="../../on-tap-cuoi-nam/">Ôn tập cuối năm</a></nav>
 </div>
 
+=== "Khám phá kiến thức"
+
+    Hai nhóm có thể dành thời gian tương tự trong phần lớn các ngày, nhưng một giá trị rất lớn có thể làm số trung bình khác hẳn. Đừng vội kết luận chỉ từ một chỉ số.
+
+=== "Kiến thức SGK"
+
+    <div class="thpt-r4-knowledge-conclusion" data-slm-g10-experience-knowledge markdown="1">
+
+    **Khái niệm — Trung bình, trung vị và khoảng biến thiên**
+
+    Số trung bình là tổng chia cho số quan sát; trung vị đọc từ dãy đã sắp, nếu số phần tử chẵn thì lấy trung bình của hai giá trị giữa. Khoảng biến thiên là lớn nhất trừ nhỏ nhất. Với câu hỏi chọn nhiều phương án, tỉ lệ mỗi phương án lấy số người chọn chia tổng số người trả lời.
+
+    </div>
+
+=== "Ví dụ"
+
+    Với 10, 20, 30, 40, 100 phút, trung bình là 40 phút, trung vị là 30 phút. Nếu thử thay 100 bằng 50, trung bình còn 30 phút trong khi trung vị vẫn là 30 phút. Dữ liệu thử phải lưu tách khỏi bảng gốc.
+
+=== "Lỗi thường gặp"
+
+    Không cộng tỉ lệ như các phương án loại trừ nhau khi người trả lời có thể chọn nhiều. Một mẫu nhỏ không chứng minh mạng xã hội gây ra kết quả học tập.
+
+## Vận dụng
+
 **Em sẽ làm gì?** Tổ chức dữ liệu từ một khảo sát giả lập, chọn số đo phù hợp để so sánh và nêu giới hạn của kết luận. Không thu tên, tài khoản hoặc thói quen của bạn thật.
 
 Hai nhóm giả lập, mỗi nhóm 5 người. Thời gian mỗi ngày (phút): A = 20, 30, 35, 45, 120; B = 30, 35, 40, 45, 50. Với mỗi nhóm, số người chọn “học tập” là một lợi ích lần lượt 4 và 3; số người chọn “dễ mất tập trung” là một bất lợi lần lượt 3 và 2. Một người có thể chọn cả lợi ích lẫn bất lợi.

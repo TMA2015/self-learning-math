@@ -1319,6 +1319,23 @@ def on_post_page(output, page, config, **kwargs):
     # Isolated SGK pilot build only until exact consumer/QA and publish scope
     # are approved. Production and other SGK chapters remain unchanged.
     import os
+    if src == "thpt-preview/sgk/lop-10/on-tap-cuoi-nam/tu-kiem-tra.md" and _sgk_preview_enabled("SLM_SGK_G10_END_BATCH_PREVIEW"):
+        record = dict(_topic_bank_module().build_sgk_g10_year_end_candidate(), status="SGK_PUBLIC_BANK")
+        payload = json.dumps(record, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+        payload = payload.replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
+        if output.count("</body>") != 1 or 'id="slm-sgk-public-bank"' in output:
+            raise RuntimeError("SGK G10 year-end projection boundary mismatch")
+        from pathlib import Path
+        import hashlib
+        asset_root = Path(__file__).resolve().parents[1] / "docs" / "assets" / "javascripts"
+        for asset in ("thpt-golden-runtime-v1.js","thpt-topic01-release-tabs-v1.js","thpt-r4-preview.js",
+                      "thpt-g10-reviewed-selfcheck-v1.js","thpt-g11-reviewed-selfcheck-v1.js"):
+            version = hashlib.sha256((asset_root / asset).read_bytes()).hexdigest()[:16]
+            output, count = re.subn(r'(src="[^"]*assets/javascripts/' + re.escape(asset) + r')(?:\?v=[a-f0-9]{16})?"',
+                                    lambda m: m[1] + "?v=" + version + '"', output)
+            if count != 1:
+                raise RuntimeError("SGK G10 year-end cache binding mismatch: " + asset)
+        return output.replace("</body>", '<script type="application/json" id="slm-sgk-public-bank">' + payload + '</script></body>', 1)
     # Separate opt-in preview for the four supplement consumers; never LIVE by default.
     if _sgk_preview_enabled("SLM_SGK_G12_SUPPLEMENT_PREVIEW"):
         supplement_routes = {
