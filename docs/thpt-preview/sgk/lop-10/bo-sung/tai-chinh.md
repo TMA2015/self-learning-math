@@ -12,6 +12,6 @@
 
 **Hoạt động 3 · Tính theo từng bậc.** Trong một mô hình đơn giản, phần thu nhập tính thuế đến 6 triệu đồng áp dụng 5%; phần trên 6 đến 12 triệu áp dụng 10%; phần trên 12 triệu áp dụng 15%. Tính tổng thuế mô hình cho 14 triệu. So với kết quả sai nếu tính 15% trên toàn bộ 14 triệu. Không dùng bảng này để tính nghĩa vụ thuế thực tế.
 
-??? note "Đối chiếu kết quả"
+??? question "Đối chiếu"
 
     Cuối ba năm lần lượt là 5.200.000, 5.408.000, 5.624.320 đồng; lãi năm 2 là 208.000 đồng vì tính trên 5.200.000. Chỉ số giảm ở mốc 2 → 3: \(8/112\approx 7{,}14\%\); từ mốc 1 đến 4 tăng 10%. Thuế mô hình là \(6\cdot 5\%+6\cdot 10\%+2\cdot 15\%=1{,}2\) triệu, không phải 2,1 triệu.

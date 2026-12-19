@@ -91,6 +91,11 @@ const dir="docs/thpt-preview/sgk/lop-11/bo-sung/";
 const pages=["index","trai-nghiem-e01","trai-nghiem-e02","on-tap-cuoi-nam","luyen-tap","tu-luan","tu-kiem-tra","luyen-tap-trai-nghiem","luyen-tap-on-tap-cuoi-nam","tu-kiem-tra-trai-nghiem"];
 for(const p of pages)assert(fs.existsSync(dir+p+".md"),"Missing SGK supplement page "+p);
 const quiz=read(dir+"tu-kiem-tra.md");assert(quiz.includes('data-g11-supp-view="SELFCHECK"'));
+for(const row of [...bank.experience,...bank.year]){
+ assert(Array.isArray(row.ped.prose)&&row.ped.prose.length>=2,row.id+" coherent lesson prose");
+ assert(row.ped.application&&row.ped.solution,row.id+" application with worked feedback");
+ assert(!/Tự thử|trước khi vào Core|formative/iu.test(row.ped.application),row.id+" stale learner language");
+}
 const js=read("docs/assets/javascripts/thpt-g11-supplement-p99-p109-r00.js");
 assert(js.includes("data-g11-supp-view")&&js.includes("data.g11SuppBound")===false);
 for(const token of ["Final Submit","g11SupplementFinal","if(button.disabled)return","if(!input.value.trim())","textarea.disabled=true","button.disabled=true"])assert(js.includes(token),"Missing Q16 display safeguard "+token);
@@ -109,7 +114,7 @@ assert(menu.includes("Hoạt động thực hành trải nghiệm · Trang 99–
 assert(menu.includes("Bài tập ôn tập cuối năm · Trang 105–109:"));
 assert(!menu.includes("Bổ sung SGK Tập Hai ·"),"No technical package label in student navigation");
 const home=read(dir+"index.md");
-assert(home.includes("Hoạt động thực hành trải nghiệm")&&home.includes("Bài tập ôn tập cuối năm"));
+assert(home.includes("<h2>Thực hành trải nghiệm</h2>")&&home.includes("<h2>Ôn tập cuối năm</h2>"));
 assert(!home.includes("Bổ sung SGK"),"No technical package label in student heading");
 for(const [p,view] of [["trai-nghiem-e01.md","E01"],["trai-nghiem-e02.md","E02"],["on-tap-cuoi-nam.md","YEAR"]]){
  assert(read(dir+p).includes('data-g11-supp-view="'+view+'"'),"Original course view remains "+view);
@@ -119,7 +124,7 @@ for(const [p,view]of [["luyen-tap-trai-nghiem.md","EXP_PRACTICE"],
                        ["luyen-tap-on-tap-cuoi-nam.md","YEAR_PRACTICE"],
                        ["tu-kiem-tra-trai-nghiem.md","SELFCHECK_EXP"]])
  assert(read(dir+p).includes('data-g11-supp-view="'+view+'"'),"New independent learning route "+view);
-assert(js.includes('bank.written.filter(q=>groupOf(q)===topic)'),"One canonical original Written/Anchor bank");
+assert(js.includes('bank.written.filter(q=>groupOf(q)===topic&&writtenRole(q)==="written")')&&js.includes('bank.written.filter(q=>groupOf(q)===topic&&writtenRole(q)==="anchor")'),"One canonical original Written/Anchor bank");
 for(const token of ["const practiceHub=","thpt-r4-practice-card-grid","thpt-r4-practice-card",
                     "thpt-r4-practice-open","g11-supp-deck-jump","SELFCHECK_EXP",
                     "EXP_PRACTICE","YEAR_PRACTICE"])

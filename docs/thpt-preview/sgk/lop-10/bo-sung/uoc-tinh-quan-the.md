@@ -10,6 +10,6 @@ Một hộp có số mảnh giấy chưa biết. Đánh dấu 20 mảnh, bỏ l�
 
 Khi tự mô phỏng, cho tất cả mảnh trở lại và trộn lại trước lần lấy tiếp theo; giữ cùng số mảnh đánh dấu và cỡ mẫu. Nếu biết tổng thật, so sánh các ước lượng với số đó. Nêu hai điều kiện giúp mô hình có ý nghĩa.
 
-??? note "Đối chiếu kết quả"
+??? question "Đối chiếu"
 
     Ba ước lượng lần lượt 100, 125 và 62,5 (xấp xỉ 63), không phải ba tổng thật. Với 0 dấu, phép chia không xác định; ghi “không ước lượng được từ lượt này” rồi lấy lại hoặc tăng cỡ mẫu. Mô hình cần trộn đủ đều, dấu không đổi khả năng được rút/nhận diện, tổng và dấu không thay đổi giữa các lượt; một lần lấy mẫu không bảo đảm chính xác.

@@ -76,6 +76,19 @@ const PUBLISHED_SUPPLEMENT_PINS=[
  ["prototypes/thpt/release-queue/ready/G10-SGK-YEAREND-REVIEW-R01.md",null,"5867ebbffbf8c5bdcb34a42247a761266353b1f5"],
  ["prototypes/thpt/review-packets/G10_SGK_SUPPLEMENTS_R01_REVIEW_20261218.md",null,"c67c4e97f071fb9e9db38cc27bc3adbed392fd36"],
 ];
+// #1243 follow-up, owner-approved exact prose and figure presentation delta.
+const PUBLISHED_SUPPLEMENT_POLISH_PINS=[
+ ["docs/assets/data/thpt-g11-supplement-p99-p109-public-r00.json","c3e849345b5880ef021bb851aaa50fedc818e91a","61d80e09d8971285c351c0967c00a035685fc0ea"],
+ ["docs/assets/images/thpt/g12-on-tap-tich-phan-co-dau.svg",null,"e7e99e57f95b50222fdaaa084ab80beae11ce48a"],
+ ["docs/thpt-preview/sgk/lop-10/bo-sung/tai-chinh.md","9e9dc0560ffdad028afecc4589b15aa889ab88c2","d28e7f7d32d6b60cd931cd1fe832ed27ba02aa30"],
+ ["docs/thpt-preview/sgk/lop-10/bo-sung/mang-xa-hoi.md","1066b0b7a3370dad8b1bf3b2040690b80f397ee4","bae8ad06a5478ac8cd8cda0ca4940acdbbb8d240"],
+ ["docs/thpt-preview/sgk/lop-10/bo-sung/hinh-hoc.md","74b3c8d12d3f13c81407f98662e31b3ac8da6260","3760375ceaf94fd1c58a3b08cb18a54a548b20ab"],
+ ["docs/thpt-preview/sgk/lop-10/bo-sung/uoc-tinh-quan-the.md","26436550cef96811ae1d824afa9d580e83b21626","bb7fa3ed14aad0ab201467dffa93f93a6386282c"],
+ ["docs/thpt-preview/sgk/lop-11/bo-sung/index.md","5ec08d8deac0c262ffc606e2b5417d62dbada321","406f5ff5fa0dba0bcb6d5258e1913bc54ab5c890"],
+ ["docs/thpt-preview/sgk/lop-12/on-tap-cuoi-nam/tram-on-tap.md","d8bea65c174b7428460aea317aec84fa908f79f3","5116f546826f0dcef9d0d404446390aeb9d45a2d"],
+ ["docs/thpt-preview/sgk/lop-12/bo-sung/trai-nghiem-1.md","ee650d7b1e850c241511b169598d551b3a218a5f","e23831b082109336e9009e2367d0a0642fefffec"],
+ ["docs/thpt-preview/sgk/lop-12/bo-sung/trai-nghiem-2.md","336416063616a879e842bada08b025c54f56b60a","1a26dc3034a295579b487c50549ca0be009704a4"],
+];
 function isPublishedInput(p){
  return /^(?:docs\/thpt-preview\/|docs\/assets\/(?:data\/thpt[-/]|images\/thpt\/)|prototypes\/thpt\/(?:content-drafts\/|review-packets\/|shared-items\/|ux795\/))/.test(p) ||
  /^(?:prototypes\/thpt\/release-(?:queue\/ready|handoffs)\/)(?!G[6-9]-SGK-).+/.test(p);
@@ -100,7 +113,7 @@ function provePublishedSource(git,head="HEAD"){
   assert.equal(prior.get(file),"100644 blob "+original,"Unexpected original presentation pin: "+file);
   prior.set(file,"100644 blob "+approved);
  }
- for(const [file,original,approved] of PUBLISHED_SUPPLEMENT_PINS){
+ for(const [file,original,approved] of [...PUBLISHED_SUPPLEMENT_PINS,...PUBLISHED_SUPPLEMENT_POLISH_PINS]){
   if(original===null)assert(!prior.has(file),"New supplement input already in baseline: "+file);
   else assert.equal(prior.get(file),"100644 blob "+original,"Unexpected original supplement pin: "+file);
   prior.set(file,"100644 blob "+approved);
@@ -121,10 +134,10 @@ function publishedSourceSelfTest(){
  const hash="a".repeat(40),other="b".repeat(40),row=(p,h=hash)=>"100644 blob "+h+"\t"+p+"\0";
  const fixtures=Array.from({length:1001},(_,i)=>row("docs/thpt-preview/fixture-"+i+".md")).join("");
  const publishedEntries=new Map(PUBLISHED_ENTRY_PRESENTATION_PINS.map(([p,old])=>[p,old]));
- for(const [p,old] of PUBLISHED_SUPPLEMENT_PINS)if(old&&!publishedEntries.has(p))publishedEntries.set(p,old);
+ for(const [p,old] of [...PUBLISHED_SUPPLEMENT_PINS,...PUBLISHED_SUPPLEMENT_POLISH_PINS])if(old&&!publishedEntries.has(p)&&!PUBLISHED_SUPPLEMENT_PINS.some(([path,initial])=>path===p&&!initial))publishedEntries.set(p,old);
  const source=fixtures+[...publishedEntries].map(([p,h])=>row(p,h)).join("");
  const expectedEntries=new Map(PUBLISHED_ENTRY_PRESENTATION_PINS.map(([p,,pin])=>[p,pin]));
- for(const [p,,pin] of PUBLISHED_SUPPLEMENT_PINS)expectedEntries.set(p,pin);
+ for(const [p,,pin] of [...PUBLISHED_SUPPLEMENT_PINS,...PUBLISHED_SUPPLEMENT_POLISH_PINS])expectedEntries.set(p,pin);
  const approved=fixtures+[...expectedEntries].map(([p,h])=>row(p,h)).join("");
  const paths=["docs/thpt-preview/fixture-0.md","docs/assets/data/thpt-new.json","docs/assets/images/thpt/figure.svg","prototypes/thpt/shared-items/exercise-bank/items/a.json","prototypes/thpt/release-queue/ready/G12-SGK-a.md"];
  const adapter=next=>(...a)=>a[0]==="ls-tree"?(a[3]===PUBLISHED_SOURCE?source:next):a[0]==="rev-parse"?hash:"";

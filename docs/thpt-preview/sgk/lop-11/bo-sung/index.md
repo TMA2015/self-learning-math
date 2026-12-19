@@ -11,7 +11,7 @@
 </div>
 <h2>Ôn tập cuối năm</h2>
 <div class="thpt-r4-grid">
-<a class="thpt-r4-tile" href="on-tap-cuoi-nam/"><span aria-hidden="true">10</span><strong>Ôn kiến thức theo mười chủ điểm</strong><small>Phương pháp, ví dụ và câu tự thử.</small><em>Ôn kiến thức</em></a>
+<a class="thpt-r4-tile" href="on-tap-cuoi-nam/"><span aria-hidden="true">10</span><strong>Ôn kiến thức theo mười chủ điểm</strong><small>Phương pháp, ví dụ và bài vận dụng.</small><em>Ôn kiến thức</em></a>
 <a class="thpt-r4-tile" href="luyen-tap-on-tap-cuoi-nam/"><span aria-hidden="true">✎</span><strong>Luyện tập cuối năm</strong><small>31 câu luyện và 10 bài tự luận.</small><em>Mở luyện tập</em></a>
 <a class="thpt-r4-tile" href="tu-kiem-tra/"><span aria-hidden="true">✓</span><strong>Tự kiểm tra cuối năm</strong><small>Xem lời giải sau khi nộp toàn bài.</small><em>Mở tự kiểm tra</em></a>
 </div>
