@@ -79,7 +79,7 @@ const startPractice=(root,b)=>{
    bridge.renderPractice(card,q.item_id,show);
    const help=b.help.find(x=>x.outcome_id===q.outcome_id);
    if(help){
-    const details=make("details","g12-xp-help");details.append(make("summary","","Khi gặp khó khăn · Hướng dẫn D6"));
+    const details=make("details","g12-xp-help");details.append(make("summary","","Gợi ý khi gặp khó khăn"));
     const list=make("ol","g12-xp-help-list");for(const s of help.steps)list.append(rich(make("li"),s.replace(/^\(\d\)\s*/,"").replace(/ Không ghi Mastery\.$/,"")));
     details.append(list);details.addEventListener("toggle",()=>{if(details.open){bridge.assist(q.item_id);list.dataset.sgkD6Assistance="1";bridge.typeset(details)}});card.append(details);
    }
@@ -104,7 +104,7 @@ const startPractice=(root,b)=>{
    drafts.set(q.item_id,draft.value);unlocked.add(q.item_id);reveal();
   });
   const help=b.help.find(x=>x.outcome_id===q.outcome_id);
-  const details=make("details","g12-xp-help");details.append(make("summary","","Khi gặp khó khăn · Hướng dẫn D6"));
+  const details=make("details","g12-xp-help");details.append(make("summary","","Gợi ý khi gặp khó khăn"));
   if(help){const list=make("ol","g12-xp-help-list");for(const s of help.steps)list.append(rich(make("li"),s.replace(/^\(\d\)\s*/,"")));details.append(list)}
   card.append(make("p","g12-xp-question-number",q.item_id),h3,label,draft,submit,details,answer);
   stage.append(card);prev.disabled=current===0;next.disabled=current===4;
@@ -165,7 +165,7 @@ const startEnd=(root,b)=>{
   if(JSON.stringify(ids)!==JSON.stringify(expected))fail("END ID/order");
   root.replaceChildren();root.dataset.g12XpReady="true";root.dataset.sgkBankActive="selfcheck";
   const progress=make("p","g12-xp-end-progress"),nav=make("nav","g12-xp-end-nav"),stage=make("div","g12-xp-end-stage"),controls=make("div","g12-xp-end-controls"),message=make("p","g12-xp-end-message");
-  const prev=make("button","g12-xp-prev","← Câu trước"),next=make("button","g12-xp-next","Câu tiếp →"),submit=make("button","g12-xp-submit","Final Submit — Nộp bài"),retry=make("button","g12-xp-submit","Làm lại");
+  const prev=make("button","g12-xp-prev","← Câu trước"),next=make("button","g12-xp-next","Câu tiếp →"),submit=make("button","g12-xp-submit","Nộp bài"),retry=make("button","g12-xp-submit","Làm lại");
   prev.type=next.type=submit.type=retry.type="button";submit.dataset.g12XpFinal="";retry.hidden=true;
   controls.append(prev,next,submit,retry);root.append(progress,nav,stage,controls,message);
   let current=0,responses={},result=null,submissionId=bridge.submissionId();
@@ -197,7 +197,7 @@ const startEnd=(root,b)=>{
  const progress=make("p","g12-xp-end-progress"),nav=make("nav","g12-xp-end-nav"),stage=make("div","g12-xp-end-stage");
  nav.setAttribute("aria-label","Chọn câu tự kiểm tra");
  const controls=make("div","g12-xp-end-controls"),prev=make("button","g12-xp-prev","← Câu trước"),
-       next=make("button","g12-xp-next","Câu tiếp →"),submit=make("button","g12-xp-submit","Final Submit — Tự đối chiếu");
+       next=make("button","g12-xp-next","Câu tiếp →"),submit=make("button","g12-xp-submit","Nộp bài");
  prev.type=next.type=submit.type="button";submit.dataset.g12XpFinal="";
  const message=make("p","g12-xp-end-message");
  controls.append(prev,next,submit);root.append(progress,nav,stage,controls,message);
@@ -218,16 +218,16 @@ const startEnd=(root,b)=>{
  submit.addEventListener("click",()=>{
   if(submitted)return;
   const missing=entries.findIndex(x=>!x.draft.value.trim());
-  if(missing>=0){message.textContent="Hãy tự làm đủ 10 câu trước Final Submit.";current=missing;show();entries[current].draft.focus();return}
+  if(missing>=0){message.textContent="Hãy tự làm đủ 10 câu trước khi nộp.";current=missing;show();entries[current].draft.focus();return}
   submitted=true;submit.disabled=true;
   for(const {q,draft,reveal} of entries){
    draft.disabled=true;reveal.hidden=false;
-   reveal.append(make("h4","","Đối chiếu sau Final Submit"),para(q.answer));
-   const review=make("a","g12-xp-return","Ôn lại Core và D6");
+   reveal.append(make("h4","","Đối chiếu sau khi nộp"),para(q.answer));
+   const review=make("a","g12-xp-return","Ôn lại cách làm");
    review.href="../luyen-tap-trai-nghiem/#"+q.lesson_id.toLowerCase()+"-"+Number(q.item_id.slice(-2));
    reveal.append(review);
   }
-  message.textContent="Đã nộp · Chỉ tự đối chiếu, không chấm điểm hay ghi Mastery.";
+  message.textContent="Đã nộp. Em có thể mở lời giải để đối chiếu.";
   show();
  });
  show();

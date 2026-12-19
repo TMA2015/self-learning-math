@@ -239,6 +239,11 @@
     collections:mode==="selfcheck"?[prefix+group+":SELF_CHECK"]:scopes.flatMap(s=>roles.map(role=>prefix+s+":"+role)),
     path:"docs/thpt-preview/sgk/lop-12/"+folder+"/"+part+".md"};
   }
+  if(/\/thpt-preview\/sgk\/lop-10\/on-tap-cuoi-nam\/tu-kiem-tra\/(?:index\.html)?$/.test(pathname)){
+   const prefix="SGK:G10:YEAR_END:";
+   return {grade:10,chapter:"YEAR_END",roman:"",part:"tu-kiem-tra-chuong",written:false,prefix,mode:"selfcheck",
+    collections:[prefix+"SELF_CHECK"],path:"docs/thpt-preview/sgk/lop-10/on-tap-cuoi-nam/tu-kiem-tra.md",lessons:[]};
+  }
   return null;
  };
  const submitSgkChoices=({mode,collection,submissionId,responses,assistance={},completedWritten=[]})=>{

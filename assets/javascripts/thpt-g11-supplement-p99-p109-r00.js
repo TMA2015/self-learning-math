@@ -374,7 +374,7 @@ const exerciseCard=(q,kind,number=1,help=null)=>{
  submitFormative(card,q,kind);
  if(help){
   const details=mk("details","g11-supp-help g11-supp-modal-help");
-  details.append(mk("summary","","Khi gặp khó khăn · Hướng dẫn D6"));
+  details.append(mk("summary","","Gợi ý khi gặp khó khăn"));
   const list=mk("ol");for(const step of help.steps){const li=mk("li");addText(li,step);list.append(li)}
   details.append(list);card.append(details);
  }
@@ -463,7 +463,7 @@ const practiceHub=(root,bank,unit)=>{
    const copy=mk("div");
    copy.append(mk("p","thpt-r4-practice-card-kind",label),
     mk("strong","",(topicName[topic]||topic)+" · "+label),
-    mk("small","",items.length+" câu · "+(itemKind==="written"?"Rubric /4":"Một câu mỗi lần")+(bridge&&itemKind==="formative"?" · Chấm điểm":" · Tự đối chiếu")));
+    mk("small","",items.length+" câu · "+(itemKind==="written"?"Tiêu chí tự đối chiếu /4":"Một câu mỗi lần")+(bridge&&itemKind==="formative"?" · Chấm điểm":" · Tự đối chiếu")));
    const button=mk("button","thpt-r4-practice-open","✎ Mở "+label);
    button.type="button";button.dataset.g11SuppOpen=topic+"-"+role;
    button.setAttribute("aria-haspopup","dialog");button.setAttribute("aria-expanded","false");
@@ -473,7 +473,7 @@ const practiceHub=(root,bank,unit)=>{
    const questions=items.map((q,n)=>{
     if(!bridge||itemKind==="written")return exerciseCard(q,itemKind,n+1,bank.help.find(h=>h.return_item===q.item_id));
     const card=mk("section","g11-supp-exercise");card.id=idAnchor(q.item_id);card.dataset.canonicalItem=q.item_id;card.dataset.exposureRole=role;
-    const render=()=>{bridge.render(card,q.item_id,render);const h=bank.help.find(h=>h.return_item===q.item_id)||bank.help.find(h=>h.outcome_id===q.outcome_id);if(h){const d=mk("details","g11-supp-help g11-supp-modal-help"),list=mk("ol");d.append(mk("summary","","Khi gặp khó khăn · Hướng dẫn D6"));for(const step of h.steps){const li=mk("li");addText(li,step);list.append(li)}d.append(list);d.addEventListener("toggle",()=>{if(d.open){bridge.assist(q.item_id);typeset(d)}});card.append(d)}};
+    const render=()=>{bridge.render(card,q.item_id,render);const h=bank.help.find(h=>h.return_item===q.item_id)||bank.help.find(h=>h.outcome_id===q.outcome_id);if(h){const d=mk("details","g11-supp-help g11-supp-modal-help"),list=mk("ol");d.append(mk("summary","","Gợi ý khi gặp khó khăn"));for(const step of h.steps){const li=mk("li");addText(li,step);list.append(li)}d.append(list);d.addEventListener("toggle",()=>{if(d.open){bridge.assist(q.item_id);typeset(d)}});card.append(d)}};
     render();return card;
    });
    questions.forEach(q=>panel.append(q));
@@ -508,7 +508,7 @@ const selfCheck=(root,bank,unit)=>{
  if(picked.length!==11){root.append(paragraph("Chưa đủ 11 outcome của phần này để tự đối chiếu."));return}
  header(root,isExp?"TOÁN 11 · HOẠT ĐỘNG THỰC HÀNH":"TOÁN 11 · BÀI TẬP ÔN TẬP CUỐI NĂM",
    isExp?"Tự kiểm tra Trải nghiệm":"Tự kiểm tra và đối chiếu cuối năm");
- root.append(paragraph("Tự giải 11 câu của đúng phần học, sau đó nhấn Final Submit để đối chiếu lời giải. Đây là tự ôn công khai, không chấm điểm hoặc ghi Mastery."));
+ root.append(paragraph("Tự giải đủ 11 câu rồi chọn Nộp bài để đối chiếu lời giải. Phần tự đối chiếu này không chấm điểm."));
  const form=mk("div","g11-supp-selfcheck");
  const answers=[];
  for(const [i,q]of picked.entries()){
@@ -520,11 +520,18 @@ const selfCheck=(root,bank,unit)=>{
   const answer=mk("div","g11-supp-solution");answer.hidden=true;
   answers.push({textarea,answer,q});section.append(textarea,answer);form.append(section);
  }
- const button=mk("button","g11-supp-submit g11-supp-final","Final Submit — tự đối chiếu");
+ const button=mk("button","g11-supp-submit g11-supp-final","Nộp bài");
  button.type="button";button.dataset.g11SupplementFinal="";
- const status=mk("p","g11-supp-feedback");
+ const status=mk("p","g11-supp-feedback");status.setAttribute("role","status");
  button.addEventListener("click",()=>{
   if(button.disabled)return;
+  const missing=answers.findIndex(({textarea})=>!textarea.value.trim());
+  if(missing>=0){
+   status.textContent="Em chưa làm câu "+(missing+1)+". Hãy điền đủ câu trả lời trước khi nộp.";
+   form.querySelectorAll(".g11-supp-deck-number")[missing]?.click();
+   answers[missing].textarea.focus();
+   return;
+  }
   button.disabled=true;answers.forEach(({textarea,answer,q})=>{
    textarea.disabled=true;answer.hidden=false;
    answer.append(mk("h4","","Lời giải để tự đối chiếu"),paragraph(q.answer));
