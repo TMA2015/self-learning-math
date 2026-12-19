@@ -554,7 +554,7 @@ for(const relative of fs.readdirSync(target,{recursive:true}).filter(p=>p.endsWi
 }
 // The current exact released inventory is already checked by assemble(dir,site)
 // against the generator. Fail closed here as well, before publication.
-assert.equal(boundSgk,154,"canonical SGK route inventory");
+assert.equal(boundSgk,155,"canonical SGK route inventory");
 assert.equal(boundTopic,66,"canonical Topic route inventory");
 console.log("PASS mandatory canonical bank boundary: "+boundSgk+" SGK + "+boundTopic+" Topic routes");
 

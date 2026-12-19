@@ -89,6 +89,37 @@ const PUBLISHED_SUPPLEMENT_POLISH_PINS=[
  ["docs/thpt-preview/sgk/lop-12/bo-sung/trai-nghiem-1.md","ee650d7b1e850c241511b169598d551b3a218a5f","e23831b082109336e9009e2367d0a0642fefffec"],
  ["docs/thpt-preview/sgk/lop-12/bo-sung/trai-nghiem-2.md","336416063616a879e842bada08b025c54f56b60a","1a26dc3034a295579b487c50549ca0be009704a4"],
 ];
+// Owner-approved #1243 redo, 2026-12-19: only the 27 reviewed inputs.
+// The previous versions are checked before each exact transition.
+const PUBLISHED_SUPPLEMENT_REDO_PINS=[
+ ["docs/thpt-preview/sgk/lop-10/bo-sung/hinh-hoc.md","3760375ceaf94fd1c58a3b08cb18a54a548b20ab","b2686356c80a5e9604981e02f51a7c5785e75a95"],
+ ["docs/thpt-preview/sgk/lop-10/bo-sung/mang-xa-hoi.md","bae8ad06a5478ac8cd8cda0ca4940acdbbb8d240","e7e9e2a1689d34287812ec23396eeb1eefd1c211"],
+ ["docs/thpt-preview/sgk/lop-10/bo-sung/tai-chinh.md","9ef55a5242d5f368bfc5f64e3340bdebe39d6275","d53f1e0ddb936ff6e9aa0a982b10d8b0ec55f086"],
+ ["docs/thpt-preview/sgk/lop-10/bo-sung/uoc-tinh-quan-the.md","bb7fa3ed14aad0ab201467dffa93f93a6386282c","747b983b88e18811ab79e3be3cb5d4176c9b8ce0"],
+ ["docs/thpt-preview/sgk/lop-10/on-tap-cuoi-nam/index.md","7c5aef9c66565b0acbd4cd3642c4af21dd533b58","6f072731badb981137b590b76f498fbe9f8ac487"],
+ ["docs/thpt-preview/sgk/lop-10/on-tap-cuoi-nam/kien-thuc.md",null,"fb252b32f00ab6a871d76e1e55321177d62c6dde"],
+ ["docs/thpt-preview/sgk/lop-10/on-tap-cuoi-nam/tu-kiem-tra.md",null,"b88db3f7c1ebb9b5e19f1c0c2987f75b4cdbf808"],
+ ["docs/thpt-preview/sgk/lop-11/bo-sung/cang-mat-ngoai.md",null,"8a85e83c586b0946db44e184bfeaf580ec3a7527"],
+ ["docs/thpt-preview/sgk/lop-11/bo-sung/index.md","406f5ff5fa0dba0bcb6d5258e1913bc54ab5c890","3e935bee026f09c3a37eaf5a2879b2291c2ac3ae"],
+ ["docs/thpt-preview/sgk/lop-11/bo-sung/luyen-tap-on-tap-cuoi-nam.md","b400ae65ee17b7b2295e5c178dd6bda9b798a1bc","0ab739505f0afadc40feed94af2662708bb163a4"],
+ ["docs/thpt-preview/sgk/lop-11/bo-sung/luyen-tap-trai-nghiem.md","4092cb760ccf7d0da9fa7625c0db9528788a5932","bb630eaafebd29a12802eb4132d98cfbeb604f4e"],
+ ["docs/thpt-preview/sgk/lop-11/bo-sung/luyen-tap.md","ef2f2d904dcbbee16be4d9f2dabbfe9b4723b7ee","90e85846252a36a6c922292d97a915167b11acc8"],
+ ["docs/thpt-preview/sgk/lop-11/bo-sung/tai-chinh-tich-luy.md",null,"4ef7dc557ccd1c71523053eb90b5709ecf99a44e"],
+ ["docs/thpt-preview/sgk/lop-11/bo-sung/trai-nghiem-e01.md","5355e05895d54407bf3073fd4b5995e986f93465","5bdf43a85a479e43ca3c1d296ab5f2d4f3e24bcf"],
+ ["docs/thpt-preview/sgk/lop-11/bo-sung/trai-nghiem-e02.md","593c395205afd261653bad0d95d8b12cf302b9c2","e0808b212ee8e3a78c4da2c7df4946acd91a19d6"],
+ ["docs/thpt-preview/sgk/lop-11/bo-sung/tu-kiem-tra-trai-nghiem.md","b4ca6533fcde90745283aea24d5453b8757735f1","9923c49cbbbf1ad5aee243f2fee2564a3c1b48b7"],
+ ["docs/thpt-preview/sgk/lop-11/bo-sung/tu-kiem-tra.md","c542ccc5878d0205de6601b241f42ae81b23fe57","77899f0f0b3573762562e50b7ffea344d316d09b"],
+ ["docs/thpt-preview/sgk/lop-12/bo-sung/do-gang-tay.md",null,"66ac7f4406ec430ae008edb79ed0e9121dca7712"],
+ ["docs/thpt-preview/sgk/lop-12/bo-sung/index.md","e52f067e2de6cefcf1c981be3c16b159e3821cba","5e0a9153f19f7a3bf7bf06a30709dc6f014ceeca"],
+ ["docs/thpt-preview/sgk/lop-12/bo-sung/khao-sat-do-thi.md",null,"b9a379704a76125b239e8772aba800e47851157e"],
+ ["docs/thpt-preview/sgk/lop-12/bo-sung/luyen-tap-trai-nghiem.md","db1e324a2997ea8059d75a8bac9ed7f8a81f0a90","e6a645b0d1be5f73b4e4f6d2632819bbf723c10b"],
+ ["docs/thpt-preview/sgk/lop-12/bo-sung/tong-ba-vecto.md",null,"562ce268314a42ab5cbc5a23a833c62b7716abf1"],
+ ["docs/thpt-preview/sgk/lop-12/bo-sung/tu-kiem-tra-trai-nghiem.md","f2a860275b152a95d5e9878179916530fb1325e6","ed32ef170b312ddb8602fffcb19ca73ec7936e40"],
+ ["docs/thpt-preview/sgk/lop-12/on-tap-cuoi-nam/luyen-tap.md","35a625f6252b98d1d45425b6e86bf29fe0b371d6","f1d921b67a97c0191da82e17d08090fe496639e4"],
+ ["docs/thpt-preview/sgk/lop-12/on-tap-cuoi-nam/tram-on-tap.md","5116f546826f0dcef9d0d404446390aeb9d45a2d","e892845ba71d7e9b9eb06839b7d6a10d897fbf54"],
+ ["docs/thpt-preview/sgk/lop-12/on-tap-cuoi-nam/tu-kiem-tra.md","7cb8af4de4cb65070adb9496c4dfdf34b88f99f7","bb087df9ed083f973380bd52e81938f71c81ed44"],
+ ["prototypes/thpt/shared-items/exercise-bank/placements/sgk-g10.json","ec7e909d387b133a85a9db34bcddcaeca6387244","9a1adc2ab6befc83f6d5ca3aa79f9567b10b96de"],
+];
 function isPublishedInput(p){
  return /^(?:docs\/thpt-preview\/|docs\/assets\/(?:data\/thpt[-/]|images\/thpt\/)|prototypes\/thpt\/(?:content-drafts\/|review-packets\/|shared-items\/|ux795\/))/.test(p) ||
  /^(?:prototypes\/thpt\/release-(?:queue\/ready|handoffs)\/)(?!G[6-9]-SGK-).+/.test(p);
@@ -113,7 +144,7 @@ function provePublishedSource(git,head="HEAD"){
   assert.equal(prior.get(file),"100644 blob "+original,"Unexpected original presentation pin: "+file);
   prior.set(file,"100644 blob "+approved);
  }
- for(const [file,original,approved] of [...PUBLISHED_SUPPLEMENT_PINS,...PUBLISHED_SUPPLEMENT_POLISH_PINS]){
+ for(const [file,original,approved] of [...PUBLISHED_SUPPLEMENT_PINS,...PUBLISHED_SUPPLEMENT_POLISH_PINS,...PUBLISHED_SUPPLEMENT_REDO_PINS]){
   if(original===null)assert(!prior.has(file),"New supplement input already in baseline: "+file);
   else assert.equal(prior.get(file),"100644 blob "+original,"Unexpected original supplement pin: "+file);
   prior.set(file,"100644 blob "+approved);
@@ -134,10 +165,10 @@ function publishedSourceSelfTest(){
  const hash="a".repeat(40),other="b".repeat(40),row=(p,h=hash)=>"100644 blob "+h+"\t"+p+"\0";
  const fixtures=Array.from({length:1001},(_,i)=>row("docs/thpt-preview/fixture-"+i+".md")).join("");
  const publishedEntries=new Map(PUBLISHED_ENTRY_PRESENTATION_PINS.map(([p,old])=>[p,old]));
- for(const [p,old] of [...PUBLISHED_SUPPLEMENT_PINS,...PUBLISHED_SUPPLEMENT_POLISH_PINS])if(old&&!publishedEntries.has(p)&&!PUBLISHED_SUPPLEMENT_PINS.some(([path,initial])=>path===p&&!initial))publishedEntries.set(p,old);
+ for(const [p,old] of [...PUBLISHED_SUPPLEMENT_PINS,...PUBLISHED_SUPPLEMENT_POLISH_PINS,...PUBLISHED_SUPPLEMENT_REDO_PINS])if(old&&!publishedEntries.has(p)&&!PUBLISHED_SUPPLEMENT_PINS.some(([path,initial])=>path===p&&!initial))publishedEntries.set(p,old);
  const source=fixtures+[...publishedEntries].map(([p,h])=>row(p,h)).join("");
  const expectedEntries=new Map(PUBLISHED_ENTRY_PRESENTATION_PINS.map(([p,,pin])=>[p,pin]));
- for(const [p,,pin] of [...PUBLISHED_SUPPLEMENT_PINS,...PUBLISHED_SUPPLEMENT_POLISH_PINS])expectedEntries.set(p,pin);
+ for(const [p,,pin] of [...PUBLISHED_SUPPLEMENT_PINS,...PUBLISHED_SUPPLEMENT_POLISH_PINS,...PUBLISHED_SUPPLEMENT_REDO_PINS])expectedEntries.set(p,pin);
  const approved=fixtures+[...expectedEntries].map(([p,h])=>row(p,h)).join("");
  const paths=["docs/thpt-preview/fixture-0.md","docs/assets/data/thpt-new.json","docs/assets/images/thpt/figure.svg","prototypes/thpt/shared-items/exercise-bank/items/a.json","prototypes/thpt/release-queue/ready/G12-SGK-a.md"];
  const adapter=next=>(...a)=>a[0]==="ls-tree"?(a[3]===PUBLISHED_SOURCE?source:next):a[0]==="rev-parse"?hash:"";

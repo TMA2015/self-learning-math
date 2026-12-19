@@ -130,7 +130,7 @@ function contract(dir){
  assert.equal(topicPlacements,[...source.places.values()].filter(p=>p.collection.startsWith("TOPIC:")).length,"all Topic canonical placements");
  assert.equal(mixed.size,142,"all mixed Written records");
  const expectedSgk=[...source.places.entries()].filter(([k,p])=>p.collection.startsWith("SGK:")).map(([k])=>k);
- assert.equal(expectedSgk.length,1942);assert.deepEqual(ordered(covered),ordered(expectedSgk),"all SGK placements from canonical");
+ assert.equal(expectedSgk.length,1960);assert.deepEqual(ordered(covered),ordered(expectedSgk),"all SGK placements from canonical");
  console.log("PASS PRODUCT CONTRACT",JSON.stringify({sgkRoutes:inventory.sgk.size,sgkPlacements:placements+mixed.size,mixedWritten:mixed.size,topicPlacements,submissions:attempts}));
 }
 function payload(html,id){
@@ -298,7 +298,7 @@ async function browser(dir,baselineDir,engine,parity=false){
    if(full){assert.equal(await raw(),submitted,"review navigation must not write evidence");assert.equal(await page.locator("[data-floating-ai]").count(),0,"AI Tutor must not appear after Final Submit");}
    if(chi){const saved=await raw();for(const q of b.retained_written){await nav.nth(ids.indexOf(q.item_id)).click();const card=shell.locator(selector(q.item_id));assert(await card.locator("textarea").isDisabled());assert((await card.locator("[data-cd01-bank-review]").innerText()).includes("Tiêu chí tự đối chiếu"));assert.equal(await card.locator("[data-cd01-bank-review]").getAttribute("data-sgk-written-version"),q.content_version);await visible(card,q.item_id+" retained Written");assert.equal(await raw(),saved)}}
    if(optional){const saved=await raw();await nav.nth(ids.indexOf(optional.item_id)).click();assert.equal(await shell.locator("[data-cd01-bank-review]").count(),1);if(skipOptional)assert((await shell.innerText()).includes("không tính điểm"));assert.equal(await raw(),saved)}
-   if(year){const saved=await raw();for(const id of ids.filter(id=>id.includes("-W"))){await nav.nth(ids.indexOf(id)).click();const card=shell.locator('[data-g12-ye-item="'+id+'"]');assert(await card.locator("textarea").isDisabled());await card.getByRole("heading",{name:"Rubric tự đối chiếu /5",exact:true}).waitFor({state:"visible"});assert.equal(await card.locator(".g12-ye-reveal").getAttribute("data-sgk-written-version"),b.written_records[id].content_version);await visible(card,id+" END Written");assert.equal(await raw(),saved)}console.log(new Date().toISOString()+" PASS YEAR END retained Written "+engine+" "+width)}
+   if(year){const saved=await raw();for(const id of ids.filter(id=>id.includes("-W"))){await nav.nth(ids.indexOf(id)).click();const card=shell.locator('[data-g12-ye-item="'+id+'"]');assert(await card.locator("textarea").isDisabled());await card.getByRole("heading",{name:"Tiêu chí tự đối chiếu /5",exact:true}).waitFor({state:"visible"});assert.equal(await card.locator(".g12-ye-reveal").getAttribute("data-sgk-written-version"),b.written_records[id].content_version);await visible(card,id+" END Written");assert.equal(await raw(),saved)}console.log(new Date().toISOString()+" PASS YEAR END retained Written "+engine+" "+width)}
   };
   if(parity==="r05"){
    // Actual changed source templates, not a second geometry audit. Every

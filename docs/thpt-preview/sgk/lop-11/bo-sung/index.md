@@ -2,12 +2,17 @@
 
 <div class="thpt-r4-screen" data-thpt-r4 data-slm-sgk-extension-hub>
 <p>Chọn hoạt động em muốn khám phá, bài luyện hoặc phần tự kiểm tra.</p>
-<h2>Thực hành trải nghiệm</h2>
+<h2>Thực hành trải nghiệm · Tập một</h2>
+<div class="thpt-r4-grid">
+<a class="thpt-r4-tile" href="tai-chinh-tich-luy/"><span aria-hidden="true">I.1</span><strong>Tài chính: gửi tích lũy và trả góp</strong><small>Tập một</small><em>Mở hoạt động</em></a>
+<a class="thpt-r4-tile" href="cang-mat-ngoai/"><span aria-hidden="true">I.2</span><strong>Lực căng mặt ngoài: đọc dữ liệu bong bóng</strong><small>Tập một</small><em>Mở hoạt động</em></a>
+</div>
+<h2>Thực hành trải nghiệm · Tập hai</h2>
 <div class="thpt-r4-grid">
 <a class="thpt-r4-tile" href="trai-nghiem-e01/"><span aria-hidden="true">01</span><strong>Mô hình mũ và thang lôgarit</strong><small>Tìm hiểu cách mô tả sự thay đổi trong thực tế.</small><em>Mở hoạt động</em></a>
 <a class="thpt-r4-tile" href="trai-nghiem-e02/"><span aria-hidden="true">02</span><strong>Hình học và đo đạc</strong><small>Dùng kiến thức hình học để giải quyết bài toán đo đạc.</small><em>Mở hoạt động</em></a>
-<a class="thpt-r4-tile" href="luyen-tap-trai-nghiem/"><span aria-hidden="true">✎</span><strong>Luyện tập trải nghiệm</strong><small>21 câu luyện và 6 bài tự luận.</small><em>Mở luyện tập</em></a>
-<a class="thpt-r4-tile" href="tu-kiem-tra-trai-nghiem/"><span aria-hidden="true">✓</span><strong>Tự kiểm tra trải nghiệm</strong><small>Xem lời giải sau khi nộp toàn bài.</small><em>Mở tự kiểm tra</em></a>
+<a class="thpt-r4-tile" href="luyen-tap-trai-nghiem/"><span aria-hidden="true">✎</span><strong>Luyện tập trải nghiệm Tập hai</strong><small>21 câu luyện và 6 bài tự luận.</small><em>Mở luyện tập</em></a>
+<a class="thpt-r4-tile" href="tu-kiem-tra-trai-nghiem/"><span aria-hidden="true">✓</span><strong>Tự kiểm tra trải nghiệm Tập hai</strong><small>Xem lời giải sau khi nộp toàn bài.</small><em>Mở tự kiểm tra</em></a>
 </div>
 <h2>Ôn tập cuối năm</h2>
 <div class="thpt-r4-grid">

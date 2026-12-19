@@ -37,7 +37,7 @@ $x=2$, giá trị nhỏ nhất là $1$. Đạo hàm $2x-4$ đổi từ âm sang 
 
 **Hướng dẫn đọc hình, nhãn, điều kiện:** Trục ngang là $x$, trục đứng là $y$. Đường cong có hai điểm đánh dấu $(-1,10)$ và $(3,-22)$ của ví dụ Written W01; đỉnh cao là cực đại **địa phương**, không phải GTLN toàn trục. Các nhánh cho thấy một điểm cực tiểu có thể mang giá trị âm.
 
-<details class="g12-xp-help"><summary>Khi gặp khó khăn · Hướng dẫn D6</summary>
+<details class="g12-xp-help"><summary>Gợi ý khi gặp khó khăn</summary>
 
 **Khi mắc lỗi:** Nhầm cực trị và GTLN.
 **Chẩn đoán → trở về tiền đề → kiểm bằng ví dụ → vận dụng:** Quay lại D1 dấu đạo hàm; đánh dấu nghiệm và biên đoạn; làm bài Vận dụng của trạm; làm lại câu trắc nghiệm 2, rồi W02; nếu không liên tục trên đoạn, sửa miền trước.
@@ -85,7 +85,7 @@ $[x^4]_0^1=1$. Tích phân xác định là một số nên không ghi $+C$.
 
 **Hướng dẫn đọc hình, nhãn, điều kiện:** Đường $y=x-1$ cắt $Ox$ ở $x=1$. Phần dưới trục trên $[0,1]$ đóng góp diện tích $1/2$ **dương**, phần trên trên $[1,3]$ là $2$; tổng diện tích $5/2$, khác tích phân có dấu.
 
-<details class="g12-xp-help"><summary>Khi gặp khó khăn · Hướng dẫn D6</summary>
+<details class="g12-xp-help"><summary>Gợi ý khi gặp khó khăn</summary>
 
 **Khi mắc lỗi:** Quên +C, dùng tích phân có dấu làm diện tích.
 **Chẩn đoán → trở về tiền đề → kiểm bằng ví dụ → vận dụng:** Xác định nguyên hàm hay tích phân xác định trước; xem hình FIG-O02 và ví dụ Newton–Leibniz; chia miền theo nghiệm dấu; làm M05, M07 rồi W04.
@@ -130,7 +130,7 @@ Một vật chạy $v(t)=-2$ m/s trong 3 s: độ dời và quãng đường b�
 
 </details>
 
-<details class="g12-xp-help"><summary>Khi gặp khó khăn · Hướng dẫn D6</summary>
+<details class="g12-xp-help"><summary>Gợi ý khi gặp khó khăn</summary>
 
 **Khi mắc lỗi:** Nhầm độ dời/quãng đường hoặc thiếu bình phương bán kính.
 **Chẩn đoán → trở về tiền đề → kiểm bằng ví dụ → vận dụng:** Viết đại lượng với đơn vị, chọn |v| nếu cần quãng đường, chọn πr² cho thể tích; tự thử v=-2 rồi làm M08, W05, W07.
@@ -174,7 +174,7 @@ $u\cdot v=2-2+0=0$, hai vectơ khác $0$ nên vuông góc.
 
 **Hướng dẫn đọc hình, nhãn, điều kiện:** Điểm $A$ ở gốc, $B,C,D$ lần lượt nằm trên ba trục tại hoành 2, tung 3, cao 4. Mặt nghiêng qua $B,C,D$ có phương trình $6x+4y+3z=12$; thể tích tứ diện $ABCD=4$. Không lấy độ dài của cạnh nghiêng làm chiều cao từ gốc đến mặt.
 
-<details class="g12-xp-help"><summary>Khi gặp khó khăn · Hướng dẫn D6</summary>
+<details class="g12-xp-help"><summary>Gợi ý khi gặp khó khăn</summary>
 
 **Khi mắc lỗi:** Nhầm vectơ chỉ phương và pháp tuyến, suy từ hình chiếu ra giao 3D.
 **Chẩn đoán → trở về tiền đề → kiểm bằng ví dụ → vận dụng:** Định danh đường = điểm+hướng, mặt = điểm+pháp tuyến; kiểm dot trước khi tìm giao; xem FIG-O04; làm M11/M12 rồi W09/W12.
@@ -218,7 +218,7 @@ Trung điểm $3,5$, nên $\bar x\approx(3+3\cdot5)/4=4.5$.
 
 **Hướng dẫn đọc hình, nhãn, điều kiện:** Bốn cột là bốn khoảng $[0,2)$, $[2,4)$, $[4,6)$, $[6,8)$; chiều cao lần lượt 2,6,8,4. Khi tính trung bình, thay lớp bởi trung điểm 1,3,5,7; phân biệt tần số và giá trị giữa lớp.
 
-<details class="g12-xp-help"><summary>Khi gặp khó khăn · Hướng dẫn D6</summary>
+<details class="g12-xp-help"><summary>Gợi ý khi gặp khó khăn</summary>
 
 **Khi mắc lỗi:** Lấy tần số thay trung điểm lớp, quên giới hạn xấp xỉ.
 **Chẩn đoán → trở về tiền đề → kiểm bằng ví dụ → vận dụng:** Tạo cột midpoint m_i trước; tổng số N; tính Σn_i m_i, Σn_i m_i²; xem FIG-O05, làm M13 rồi W14; luôn ghi đang dùng xấp xỉ.
@@ -269,7 +269,7 @@ $5/8$ (điều kiện A có 8 người).
 
 </details>
 
-<details class="g12-xp-help"><summary>Khi gặp khó khăn · Hướng dẫn D6</summary>
+<details class="g12-xp-help"><summary>Gợi ý khi gặp khó khăn</summary>
 
 **Khi mắc lỗi:** Đảo sai điều kiện hoặc coi rút không hoàn lại là độc lập.
 **Chẩn đoán → trở về tiền đề → kiểm bằng ví dụ → vận dụng:** Đặt điều kiện ở mẫu, vẽ hai nhánh P(A),P(B); dùng xác suất toàn phần; làm M14–M15 rồi W15–W16; so sánh P(A|B) với P(B|A).

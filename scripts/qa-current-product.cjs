@@ -120,9 +120,66 @@ function supplementPolish(rows){
 function supplementFootprint(rows){
  return rows.length===SUPP_NEW.size+SUPP_CURRENT.size&&new Set(rows.map(r=>r[1])).size===rows.length&&rows.every(([m,p])=>m==="A"?SUPP_NEW.has(p):m==="M"&&SUPP_CURRENT.has(p));
 }
+// Exact reviewed supplement redo. No ordinary SGK lesson, scoring bank,
+// data writer, workflow or progress file can enter through this footprint.
+// This only selects the existing THPT_SGK_SUPPLEMENTS gates.
+const SUPP_REDO_ADD=new Set([
+ "lop-10/on-tap-cuoi-nam/kien-thuc.md",
+ "lop-10/on-tap-cuoi-nam/tu-kiem-tra.md",
+ "lop-11/bo-sung/cang-mat-ngoai.md",
+ "lop-11/bo-sung/tai-chinh-tich-luy.md",
+ "lop-12/bo-sung/do-gang-tay.md",
+ "lop-12/bo-sung/khao-sat-do-thi.md",
+ "lop-12/bo-sung/tong-ba-vecto.md",
+].map(p=>SUPP_DOC_ROOT+p));
+const SUPP_REDO_MOD=new Set([
+ ...[
+ "lop-10/bo-sung/hinh-hoc.md",
+ "lop-10/bo-sung/mang-xa-hoi.md",
+ "lop-10/bo-sung/tai-chinh.md",
+ "lop-10/bo-sung/uoc-tinh-quan-the.md",
+ "lop-10/on-tap-cuoi-nam/index.md",
+ "lop-11/bo-sung/index.md",
+ "lop-11/bo-sung/luyen-tap-on-tap-cuoi-nam.md",
+ "lop-11/bo-sung/luyen-tap-trai-nghiem.md",
+ "lop-11/bo-sung/luyen-tap.md",
+ "lop-11/bo-sung/trai-nghiem-e01.md",
+ "lop-11/bo-sung/trai-nghiem-e02.md",
+ "lop-11/bo-sung/tu-kiem-tra-trai-nghiem.md",
+ "lop-11/bo-sung/tu-kiem-tra.md",
+ "lop-12/bo-sung/index.md",
+ "lop-12/bo-sung/luyen-tap-trai-nghiem.md",
+ "lop-12/bo-sung/tu-kiem-tra-trai-nghiem.md",
+ "lop-12/on-tap-cuoi-nam/luyen-tap.md",
+ "lop-12/on-tap-cuoi-nam/tram-on-tap.md",
+ "lop-12/on-tap-cuoi-nam/tu-kiem-tra.md",
+ ].map(p=>SUPP_DOC_ROOT+p),
+ "docs/assets/javascripts/thpt-g11-supplement-p99-p109-r00.js",
+ "docs/assets/javascripts/thpt-g12-exp01-exp02-r01.js",
+ "docs/assets/javascripts/thpt-g12-yearend-r00.js",
+ "docs/assets/javascripts/thpt-golden-runtime-v1.js",
+ "docs/assets/javascripts/thpt-r3-catalog-v1.js",
+ "docs/assets/javascripts/thpt-topic01-release-tabs-v1.js",
+ "hooks/topic_markdown_fixes.py",
+ "mkdocs.thpt-preview.yml",
+ "mkdocs.yml",
+ "prototypes/thpt/shared-items/exercise-bank/placements/sgk-g10.json",
+ "scripts/assemble-thpt-site.cjs",
+ "scripts/build-thpt-shared-exercise-projection.py",
+ "scripts/qa-thpt-exercise-release.cjs",
+ "scripts/test-thpt-q18-release-test-router.cjs",
+ QA_DRIVER
+]);
+function supplementRedo(rows){
+ return rows.length===SUPP_REDO_ADD.size+SUPP_REDO_MOD.size&&
+  new Set(rows.map(([,p])=>p)).size===rows.length&&
+  rows.every(([m,p])=>m==="A"?SUPP_REDO_ADD.has(p):m==="M"&&SUPP_REDO_MOD.has(p));
+}
 function classify(rows){
  const seen=new Set();let ui=false,controls=false,topic=false;
  if(!rows.length)return {scope:"METADATA",deploy:false};
+ if(rows.some(([,p])=>SUPP_REDO_ADD.has(p)))return supplementRedo(rows)?
+  {scope:"THPT_SGK_SUPPLEMENTS",deploy:true}:{scope:"HOLD_SOURCE",deploy:false,reason:"incomplete or unrelated reviewed supplement redo"};
  if(rows.some(([,f])=>f===SUPP_POLISH_BANK||f===SUPP_POLISH_STATIONS||f===SUPP_POLISH_IMAGE))return supplementPolish(rows)?
   {scope:"THPT_SGK_SUPPLEMENTS",deploy:true}:{scope:"HOLD_SOURCE",deploy:false,reason:"incomplete supplement knowledge/UI delta"};
  if(rows.some(([,f])=>SUPP_NEW.has(f)))return supplementFootprint(rows)?
@@ -193,6 +250,20 @@ function selfTest(){
  assert.equal(classify(supplement.slice(1)).scope,"HOLD_SOURCE");
  assert.equal(classify([...supplement,["M","docs/assets/javascripts/thpt-golden-runtime-v1.js"]]).scope,"HOLD_SOURCE");
  assert.equal(classify([...supplement,["M",QA_DRIVER]]).scope,"HOLD_SOURCE");
+
+ const redo=[...[...SUPP_REDO_ADD].map(p=>["A",p]),...[...SUPP_REDO_MOD].map(p=>["M",p])];
+ assert.deepEqual(classify(redo),{scope:"THPT_SGK_SUPPLEMENTS",deploy:true});
+ for(let i=0;i<redo.length;i++){
+  assert.equal(classify(redo.filter((_,j)=>i!==j)).scope,"HOLD_SOURCE","Missing "+redo[i][1]);
+  assert.equal(classify(redo.map((r,j)=>i===j?[r[0]==="A"?"M":"D",r[1]]:r)).scope,"HOLD_SOURCE","Wrong status "+redo[i][1]);
+ }
+ for(const extra of [
+  ["M","docs/thpt-preview/sgk/lop-12/chuong-vi/bai-18.md"],
+  ["M","docs/assets/javascripts/learner-evidence-v1.js"],
+  ["M","docs/assets/data/assessment/private.json"],
+  ["M",".github/workflows/deploy.yml"],
+  ["M",SUPP_POLISH_BANK],redo[0]
+ ])assert.equal(classify([...redo,extra]).scope,"HOLD_SOURCE","Unrelated or duplicate "+extra[1]);
 
  const ui=[["M","docs/assets/stylesheets/thpt-r3-catalog-v1.css"]];
  assert.deepEqual(classify([["M","AGENTS.md"]]),{scope:"METADATA",deploy:false});
@@ -559,6 +630,10 @@ for route in prior_routes:
 old_matches=subprocess.check_output(["git","grep","-l","-E",'id="slm-(sgk|cd01|topic)-public-bank"|id="slm-(thcs|r3)-progress-index"',old,"--","*index.html"],text=True).splitlines()
 old_payload_routes={v.split(":",1)[1] for v in old_matches}
 sgk_pins=json.loads(os.environ["SLM_SGK_KNOWLEDGE_PINS"])
+year_route="thpt-preview/sgk/lop-10/on-tap-cuoi-nam/tu-kiem-tra/index.html"
+new_g10_year=os.environ.get("SLM_APPROVED_G10_YEAR_END")=="1" and year_route not in old_payload_routes
+old_chapters={}
+reviewed_year=None
 seen={}
 new_payload_routes=set()
 detail_id='id="slm-thcs-progress-details"'
@@ -573,6 +648,11 @@ for p in site.rglob("index.html"):
     if not cur: continue
     route=p.relative_to(site).as_posix()
     new_payload_routes.add(route)
+    if new_g10_year and route==year_route:
+        assert route not in prior_routes and set(cur)=={"slm-sgk-public-bank"}, "Only the approved new public self-check route"
+        reviewed_year=cur["slm-sgk-public-bank"]
+        seen["slm-sgk-public-bank"]=seen.get("slm-sgk-public-bank",0)+1
+        continue
     before=subprocess.check_output(["git","show",old+":"+route],text=True)
     expected=extract(before)
     # Only apply the proven source hash transition to SGK's existing public
@@ -584,8 +664,35 @@ for p in site.rglob("index.html"):
             assert source.get("blob")==released, ("SGK live/source provenance mismatch",route)
             source["blob"]=candidate
     assert cur==expected, ("published payload changed",route)
+    if new_g10_year and re.fullmatch(r"thpt-preview/sgk/chuong-(?:i|ii|iii|iv|v|vi|vii|viii|ix)/tu-kiem-tra-chuong/index\\.html",route):
+        bank=expected["slm-sgk-public-bank"]
+        assert bank["grade"]==10 and bank["status"]=="SGK_PUBLIC_BANK"
+        for ident,item in bank["items"].items():
+            assert ident not in old_chapters, ("Duplicate published chapter ID",ident)
+            old_chapters[ident]=item
     for k in cur: seen[k]=seen.get(k,0)+1
-assert new_payload_routes==old_payload_routes, ("published payload route inventory changed",sorted(old_payload_routes-new_payload_routes),sorted(new_payload_routes-old_payload_routes))
+expected_routes=old_payload_routes|({year_route} if new_g10_year else set())
+assert new_payload_routes==expected_routes, ("published payload route inventory changed",sorted(expected_routes-new_payload_routes),sorted(new_payload_routes-expected_routes))
+if new_g10_year:
+    import hashlib
+    assert reviewed_year and reviewed_year["status"]=="SGK_PUBLIC_BANK"
+    assert reviewed_year["grade"]==10 and reviewed_year["chapter"]=="YEAR_END"
+    assert reviewed_year["source_route"]=="docs/thpt-preview/sgk/lop-10/on-tap-cuoi-nam/tu-kiem-tra.md"
+    collection="SGK:G10:YEAR_END:SELF_CHECK"
+    assert set(reviewed_year["placements"])=={collection}
+    approved_ids=["THPT-G10-CHI-RD1-07", "THPT-G10-CHI-RD1-11", "THPT-G10-CHII-RD1-09", "THPT-G10-CHIII-RD1-04", "THPT-G10-CHIII-RD1-08", "THPT-G10-CHIV-RD1-20", "THPT-G10-CHV-RD1-01", "THPT-G10-CHV-RD1-16", "THPT-G10-B15-R05", "THPT-G10-B16-R02", "THPT-G10-B17-R03", "THPT-G10-B18-R03", "THPT-G10-CHVII-RD1-07", "THPT-G10-CHVII-RD1-15", "THPT-G10-CHVII-RD1-17", "THPT-G10-CHVIII-RD1-06", "THPT-G10-CHVIII-RD1-11", "THPT-G10-CHIX-RD04"]
+    rows=reviewed_year["placements"][collection]
+    assert [p["item_id"] for p in rows]==approved_ids
+    assert set(reviewed_year["items"])==set(approved_ids)
+    for row in rows:
+        ident=row["item_id"]
+        record=reviewed_year["items"][ident]
+        assert ident in old_chapters and all(old_chapters[ident].get(k)==v for k,v in record.items()), ("Unapproved new or altered public item",ident)
+        assert row["candidate_use"]["reveal"]=="AFTER_WHOLE_SUBMISSION" and not row["candidate_use"]["hints_before_submission"]
+    serialized=json.dumps(reviewed_year,sort_keys=True,separators=(",",":")).encode("ascii")
+    assert hashlib.sha256(serialized).hexdigest()=="917145e56ab4768e594c846bef3b301a66873bd2eb14fc79dfd4111a62c39989", "Exact reviewed G10 self-check payload"
+    print("PASS approved new G10 self-check; original published payloads unchanged")
+
 assert seen.get("slm-sgk-public-bank",0)>=400 and seen.get("slm-topic-public-bank",0)==63
 assert seen.get("slm-thcs-progress-index",0)==2
 import importlib.util
@@ -642,7 +749,7 @@ function build(base,head,dir){
  run("node",["scripts/guard-w9-candidate-publication-r1.js","--release-check"]);
  if(p.scope==="CLASS_REVIEW")run("python3",["scripts/build-thcs-class-review.py","--site"]);
  for(const f of ["thpt-protected-readiness-v1.js","thpt-formative-exposure-v1.js"])assert(!fs.existsSync(path.join(root,"site/assets/javascripts",f)),"Private JS in artifact "+f);
- run("python3",["-c",artifactCheck],{...process.env,SLM_REQUIRE_PROGRESS_DETAILS:p.scope==="LEARNER_PROGRESS"?"1":"0",SLM_SGK_KNOWLEDGE_PINS:JSON.stringify(p.scope==="THCS_SGK_KNOWLEDGE"?Object.fromEntries(sgkBlobReplacements(p,sgkLessons(p.rows))):{})});
+ run("python3",["-c",artifactCheck],{...process.env,SLM_REQUIRE_PROGRESS_DETAILS:p.scope==="LEARNER_PROGRESS"?"1":"0",SLM_APPROVED_G10_YEAR_END:supplementRedo(p.rows)?"1":"0",SLM_SGK_KNOWLEDGE_PINS:JSON.stringify(p.scope==="THCS_SGK_KNOWLEDGE"?Object.fromEntries(sgkBlobReplacements(p,sgkLessons(p.rows))):{})});
  topicArtifact();
  if(p.scope==="THCS_SGK_KNOWLEDGE")checkSgkKnowledgeArtifact(p);
  if(p.scope==="THCS_TOPIC"){run("node",["scripts/test-math-knowledge-entrance10-r20.js"]);run("node",["scripts/test-readiness-coverage-post-wave1-r1.js"]);}

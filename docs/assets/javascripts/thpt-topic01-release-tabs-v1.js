@@ -397,7 +397,7 @@ const bankChoices=(root,item,selected,onChange,disabled=false,sgkEnd=false,rende
  }
  group.append(el(sgkEnd?"p":"legend","",item.interaction.type==="MULTIPLE_CHOICE"?"Chọn tất cả đáp án đúng":"Chọn một đáp án"));
  const r3Lower=sgkActive()&&sgkRoute.grade<=9&&document.body.hasAttribute("data-slm-r3-thcs");
- const r3End=(root.hasAttribute("data-slm-r3-end-question")||root.matches(".g12-xp-end-card"))&&(r3Lower||/\/thpt-preview\/(?:sgk\/(?:lop-1[12]\/)?chuong-[ivx]+\/tu-kiem-tra-chuong|chuyen-de\/cd\d{2}\/tu-kiem-tra|sgk\/lop-1[12]\/(?:bo-sung|on-tap-cuoi-nam)\/tu-kiem-tra(?:-trai-nghiem)?)\/(?:index\.html)?$/.test(location.pathname));
+ const r3End=(root.hasAttribute("data-slm-r3-end-question")||root.matches(".g12-xp-end-card"))&&(r3Lower||/\/thpt-preview\/(?:sgk\/(?:lop-1[12]\/)?chuong-[ivx]+\/tu-kiem-tra-chuong|chuyen-de\/cd\d{2}\/tu-kiem-tra|sgk\/(?:lop-10\/on-tap-cuoi-nam|lop-1[12]\/(?:bo-sung|on-tap-cuoi-nam))\/tu-kiem-tra(?:-trai-nghiem)?)\/(?:index\.html)?$/.test(location.pathname));
  const r3Modal=r3Lower&&root.matches(".topic-w1-question-body")&&sgkRoute.mode==="practice";
  const r3Badge=r3End||r3Modal||root.hasAttribute("data-slm-public-formative");
  if(r3Badge&&item.interaction.type!=="MULTIPLE_CHOICE")group.firstElementChild.dataset.slmR3ChoiceInstruction="single";
@@ -460,7 +460,7 @@ const bankReview=(root,item,result,placement=null,includeLink=true,sgkEnd=false,
 };
 const bankReviewLink=(item,placement=null)=>{
  if(sgkActive()){
-  if(sgkRoute.grade===11&&sgkRoute.supplement){const target=placement?.candidate_use?.legacy_d6_return_item;if(!target)throw Error("SGK G11 supplement D6 missing");const a=el("a","thpt-r4-remediation-link","↶ Ôn lại bài và hướng dẫn D6");a.href="../"+(sgkRoute.supplement==="EXP"?"luyen-tap-trai-nghiem":"luyen-tap-on-tap-cuoi-nam")+"/#"+target.toLowerCase();return a;}
+  if(sgkRoute.grade===11&&sgkRoute.supplement){const target=placement?.candidate_use?.legacy_d6_return_item;if(!target)throw Error("SGK G11 supplement D6 missing");const a=el("a","thpt-r4-remediation-link","↶ Ôn lại cách làm");a.href="../"+(sgkRoute.supplement==="EXP"?"luyen-tap-trai-nghiem":"luyen-tap-on-tap-cuoi-nam")+"/#"+target.toLowerCase();return a;}
   if(sgkRoute.supplement){
    const a=el("a","thpt-r4-remediation-link","↶ Ôn lại kiến thức và hướng dẫn D6");
    if(sgkRoute.supplement==="EXP"){
@@ -747,6 +747,25 @@ function sgkStaticApplicationGroup(article){
  detail.dataset.topicRw1Managed="1";
  detail.addEventListener("toggle",()=>{if(detail.open)sgkTypeset(detail)});
  bankApplicationShell(header,body);
+}
+// Presentation only: supplement lessons use the
+// existing SGK static Vận dụng shell without changing prompts or answers.
+function sgkSupplementStaticApplication(article){
+ const head=article.querySelector(":scope > h2#van-dung");
+ if(!head||head.closest("[data-slm-application]"))return;
+ const nodes=[];
+ for(let n=head.nextElementSibling;n&&!n.matches("h2");n=n.nextElementSibling)nodes.push(n);
+ const disclosures=nodes.filter(n=>n.matches("details.question"));
+ if(!disclosures.length||!disclosures.every(d=>d.querySelector(":scope > summary")))return;
+ const label=el("strong","","Vận dụng"),body=el("div");body.dataset.slmStaticApplication="1";
+ // Keep the heading/fragment and Material permalink.
+ for(const n of [...head.childNodes])if(n.nodeType===3)n.remove();
+ head.prepend(label);head.after(body);body.append(...nodes);
+ for(const detail of disclosures){
+  detail.dataset.topicRw1Managed="1";
+  detail.addEventListener("toggle",()=>{if(detail.open)sgkTypeset(detail)});
+ }
+ bankApplicationShell(head,body);
 }
 function bankKnowledge(root){
  const ps=bankPlacements("KNOWLEDGE_FIRST_TRY"),panels=[...root.querySelectorAll(".thpt-r4-knowledge-content-panel")],state={};
@@ -1254,7 +1273,7 @@ function initSgkBank(){
    mode:sgkRoute.mode,ids:()=>[...byId.keys()],collection:(scope,role)=>(raw.placements[sgkRoute.prefix+scope+":"+role]||[]).map(p=>p.item_id),
    render:(card,id,again)=>{if(sgkRoute.mode!=="practice"||!byId.has(id))throw Error("SGK G11 supplement practice boundary");clearMath(card);card.replaceChildren();card.classList.add("thpt-r4-reviewed-formative-card");cardContent(card,byId.get(id),again);const stem=card.querySelector("[data-sgk-supplement-stem]");const title=el("h3","g11-supp-question-stem");title.append(...stem.childNodes);stem.append(title);typeset(card)},
    assist:id=>{if(state[id])state[id].hints=Math.max(1,state[id].hints)},typeset:sgkTypeset,
-   mountEnd:root=>{if(sgkRoute.mode!=="selfcheck")throw Error("SGK G11 supplement END boundary");const progress=el("p","g10sc-progress"),nav=el("div","g10sc-jump"),body=el("section","g10sc-body"),controls=el("div","g10sc-controls"),prev=el("button","g10sc-button","Câu trước"),next=el("button","g10sc-button","Câu tiếp");prev.type=next.type="button";controls.append(prev,next);root.append(el("p","","Hoàn thành 11 câu rồi nộp bài để xem điểm, lời giải và D6."),progress,nav,body,controls);bankSelfcheck(root,rows.map(record),progress,nav,body,controls,prev,next,collections[0],null,rows)},
+   mountEnd:root=>{if(sgkRoute.mode!=="selfcheck")throw Error("SGK G11 supplement END boundary");const progress=el("p","g10sc-progress"),nav=el("div","g10sc-jump"),body=el("section","g10sc-body"),controls=el("div","g10sc-controls"),prev=el("button","g10sc-button","Câu trước"),next=el("button","g10sc-button","Câu tiếp");prev.type=next.type="button";controls.append(prev,next);root.append(el("p","","Làm đủ 11 câu rồi nộp bài để xem điểm, lời giải và cách sửa."),progress,nav,body,controls);bankSelfcheck(root,rows.map(record),progress,nav,body,controls,prev,next,collections[0],null,rows)},
    ready:()=>{if(note)note.textContent=sgkRoute.mode==="practice"?rows.length+" câu tương tác có chấm và ghi nhận kết quả; tự luận tự đối chiếu.":"Trả lời đủ 11 câu rồi nộp bài để xem điểm và lời giải.";article.dataset.sgkBankReady="1"}
   });
   return;
@@ -1273,7 +1292,7 @@ function initSgkBank(){
    submitEnd:(responses,submissionId,completedWritten=[])=>{if(sgkRoute.mode!=="selfcheck")throw Error("SGK supplement END boundary");return golden.submitSgkChoices({mode:"selfcheck",collection:collections[0],responses,submissionId,completedWritten})},
    submissionId:bankSubmissionId,
    assist:id=>{if(state[id])state[id].hints=Math.max(state[id].hints,1)},
-   ready:()=>{if(note)note.textContent=sgkRoute.mode==="practice"?(sgkRoute.supplement==="EXP"?"30 bài Core, Luyện tập và Vận dụng có ghi nhận kết quả; 10 bài tự luận tự đối chiếu.":"15 bài Luyện tập và Vận dụng có ghi nhận kết quả; 16 bài tự luận tự đối chiếu."):(sgkRoute.supplement==="EXP"?"Trả lời đủ 10 câu rồi nộp bài để xem điểm, lời giải và hướng dẫn D6.":"Hoàn thành đủ 15 câu trắc nghiệm và 16 bài tự luận rồi nộp bài; chỉ chấm trắc nghiệm, tự luận đối chiếu theo rubric.");if(sgkRoute.mode==="selfcheck"){const eyebrow=article.querySelector(".thpt-r4-eyebrow");if(eyebrow)eyebrow.textContent=sgkRoute.supplement==="EXP"?"TỰ KIỂM TRA CÔNG KHAI · 10 CÂU":"15 TRẮC NGHIỆM + 16 TỰ LUẬN · SGK TẬP HAI";}article.dataset.sgkBankReady="1"}
+   ready:()=>{if(note)note.textContent=sgkRoute.mode==="practice"?(sgkRoute.supplement==="EXP"?"30 bài Core, Luyện tập và Vận dụng có ghi nhận kết quả; 10 bài tự luận tự đối chiếu.":"15 bài Luyện tập và Vận dụng có ghi nhận kết quả; 16 bài tự luận tự đối chiếu."):(sgkRoute.supplement==="EXP"?"Trả lời đủ 10 câu rồi nộp bài để xem điểm, lời giải và cách sửa.":"Làm đủ 15 câu trắc nghiệm và 16 bài tự luận rồi nộp bài. Chỉ trắc nghiệm được chấm tự động; tự luận có tiêu chí để em đối chiếu.");if(sgkRoute.mode==="selfcheck"){const eyebrow=article.querySelector(".thpt-r4-eyebrow");if(eyebrow)eyebrow.textContent=sgkRoute.supplement==="EXP"?"TỰ KIỂM TRA CÔNG KHAI · 10 CÂU":"15 TRẮC NGHIỆM + 16 TỰ LUẬN · SGK TẬP HAI";}article.dataset.sgkBankReady="1"}
   });
   return;
  }
@@ -1343,13 +1362,14 @@ function initSgkBank(){
   const requested=new URLSearchParams(location.search).get("item");
   if(requested){const g=groups.find(g=>g.rows.some(p=>p.item_id===requested));if(g)open(g,g.rows.findIndex(p=>p.item_id===requested))}
  }else if(part==="tu-kiem-tra-chuong"){
+  const annual=grade===10&&chapter==="YEAR_END";
   const root=article.querySelector(grade===12?'[data-g12-'+chapter.toLowerCase()+'-selfcheck="END"]':'[data-g'+grade+'-chapter-selfcheck="'+chapter+'"]');if(!root)throw Error("SGK_BANK_END_HOLD");
-  if(note)note.textContent=grade===12&&chapter==="CHI"?"Hoàn thành 10 câu trắc nghiệm và 2 bài tự luận trước khi nộp. Chỉ chấm trắc nghiệm; tự luận tự đối chiếu theo rubric.":grade===12&&chapter==="CHV"?"Hoàn thành 23 câu chính; câu mở rộng sau Bài 17 là tự chọn. Chỉ sau khi nộp mới hiện điểm, lời giải và D6.":"Tự kiểm tra cuối chương. Em có thể chọn, đổi đáp án và chuyển câu; chỉ sau khi nộp toàn bài mới hiện kết quả, đáp án và lời giải.";
+  if(note)note.textContent=annual?"Trả lời đủ "+rows.length+" câu. Sau khi nộp, em sẽ thấy điểm và lời giải.":grade===12&&chapter==="CHI"?"Hoàn thành 10 câu trắc nghiệm và 2 bài tự luận trước khi nộp. Chỉ chấm trắc nghiệm; tự luận tự đối chiếu theo rubric.":grade===12&&chapter==="CHV"?"Hoàn thành 23 câu chính; câu mở rộng sau Bài 17 là tự chọn. Chỉ sau khi nộp mới hiện điểm, lời giải và D6.":"Tự kiểm tra cuối chương. Em có thể chọn, đổi đáp án và chuyển câu; chỉ sau khi nộp toàn bài mới hiện kết quả, đáp án và lời giải.";
   if(grade===12&&chapter==="CHI")for(const p of article.querySelectorAll("p"))if(p.textContent.includes("Chỉ ghi dự đoán; không mở đáp án trước lượt nộp cuối."))p.textContent="Chỉ ghi dự đoán; không mở đáp án trước lượt nộp cuối. Sau Final Submit, xem kết quả trắc nghiệm, tự đối chiếu tự luận và ôn D6. Không đưa cùng câu đã xem vào bài RD1 độc lập.";
   const skin=grade===12?"g12-"+(chapter==="CHVI"?"chv":chapter.toLowerCase()):null;
   const progress=el("p",skin?skin+"-quiz-progress":"g10sc-progress"),nav=el(skin?"nav":"div",skin?skin+"-quiz-nav":"g10sc-jump"),body=el("section",skin?skin+"-item "+skin+"-selfcheck-item":"g10sc-body"),controls=el("div",skin?skin+"-quiz-controls":"g10sc-controls");
   const prev=el("button",skin?skin+"-quiz-step":"g10sc-button","Câu trước"),next=el("button",skin?skin+"-quiz-step":"g10sc-button","Câu tiếp");prev.type=next.type="button";
-  controls.append(prev,next);root.replaceChildren(el(skin?"h3":"h2",skin?"":"g10sc-heading","Tự kiểm tra cuối chương "+label),el("p",skin?"":"g10sc-notice","Chọn đáp án cho các câu; chỉ sau khi nộp toàn bài mới hiện kết quả và lời giải."),progress,nav,body,controls);
+  controls.append(prev,next);root.replaceChildren(el(skin?"h3":"h2",skin?"":"g10sc-heading",annual?"Tự kiểm tra cuối năm":"Tự kiểm tra cuối chương "+label),el("p",skin?"":"g10sc-notice","Chọn đáp án cho các câu; chỉ sau khi nộp toàn bài mới hiện kết quả và lời giải."),progress,nav,body,controls);
   root.dataset.g10scBound="true";const displayRows=grade===12&&chapter==="CHV"?[...rows].sort((a,b)=>Number(!!a.optional)-Number(!!b.optional)):rows;const retained=raw.retained_written||[];
   bankSelfcheck(root,[...displayRows.map(record),...retained],progress,nav,body,controls,prev,next,collections[0],skin,skin||grade<=9?rows:null,retained);
  }else if(written){
@@ -1415,6 +1435,16 @@ function initSgkBank(){
  article.dataset.sgkBankReady="1";
 }
 
- const launch=()=>{for(const group of document.querySelectorAll("[data-slm-answer-layout]"))bankChoiceLayout(group);if(thcsPilotRoute()){init();return}if(sgkActive()){initSgkBank();return}initTopic01Selfcheck();initTopic01Practice();init();bankProgress();};
+ const launch=()=>{
+ const experience=/\/thpt-preview\/sgk\/(?:lop-10\/bo-sung\/(?:tai-chinh|mang-xa-hoi|hinh-hoc|uoc-tinh-quan-the)|lop-11\/bo-sung\/(?:tai-chinh-tich-luy|cang-mat-ngoai)|lop-12\/bo-sung\/(?:khao-sat-do-thi|tong-ba-vecto|do-gang-tay))\/(?:index\.html)?$/.test(location.pathname);
+ if(experience){
+  const article=document.querySelector("article.md-typeset");
+  if(article){
+   sgkR3TabRail(article);
+   for(const box of article.querySelectorAll(":is([data-slm-g10-experience-knowledge],[data-slm-supplement-knowledge]):not([data-slm-r3-knowledge])"))r3ExplicitKnowledge(box);
+   sgkSupplementStaticApplication(article);
+  }
+ }
+ for(const group of document.querySelectorAll("[data-slm-answer-layout]"))bankChoiceLayout(group);if(thcsPilotRoute()){init();return}if(sgkActive()){initSgkBank();return}initTopic01Selfcheck();initTopic01Practice();init();bankProgress();};
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",launch,{once:true});else launch();
 })();
