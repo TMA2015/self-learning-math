@@ -551,6 +551,26 @@
   if(input&&!input.checked)input.click();
   requestAnimationFrame(()=>target.scrollIntoView({block:"start"}));
  }
+ // Reuse the learning-page heading and page-navigation skin for these
+ // unnumbered curriculum units. This does not change route or data ownership.
+ const supplementLesson=/^sgk\/lop-(?:10|11|12)\/(?:bo-sung|on-tap-cuoi-nam)(?:\/[^/]+)?$/.test(route);
+ if(supplementLesson){
+  article.dataset.slmR3LessonHeader="1";
+  article.dataset.slmR3SupplementPage="1";
+  const title=article.querySelector(":scope > h1");
+  if(title){
+   title.dataset.slmR3LessonTitle="1";
+   if(/^Toán (?:11|12) · Bài tập ôn tập cuối năm$/u.test(title.textContent.trim()))
+    title.textContent=title.textContent.replace("Bài tập ôn tập","Ôn tập");
+  }
+  for(const nav of article.querySelectorAll("nav.thpt-r4-lesson-tabs")){
+   nav.classList.add("thpt-sgk-lesson-nav");
+   nav.dataset.sgkLessonNav="1";
+   for(const n of nav.querySelectorAll(":scope > span[aria-disabled=true]"))n.classList.add("thpt-sgk-nav-unavailable");
+  }
+  for(const eyebrow of article.querySelectorAll(".thpt-r4-screen > .thpt-r4-eyebrow"))
+   if(/^SGK KẾT NỐI TRI THỨC · TẬP HAI · HOẠT ĐỘNG THỰC HÀNH TRẢI NGHIỆM$/u.test(eyebrow.textContent.trim()))eyebrow.hidden=true;
+ }
  // Owner 05/12 R3 supplement R3: one learning-page header across both paths.
  const sgkLesson=/^sgk\/(?:lop-([6-9]|11|12)\/)?chuong-[ivx]+\/bai-\d+$/.exec(route);
  const lowerTopicLesson=!!lower&&/^kien-thuc\/\d{2}-[a-z0-9-]+$/.test(route)&&!!article.querySelector("[data-thcs-cd-golden-start]");
