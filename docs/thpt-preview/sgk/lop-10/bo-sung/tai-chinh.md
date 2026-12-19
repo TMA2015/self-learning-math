@@ -10,7 +10,7 @@
 
 **Hoạt động 2 · Đọc biến động.** Chỉ số giá giả lập của một cổ phiếu ở bốn mốc liên tiếp là 100, 112, 104, 110. Vẽ biểu đồ đường với trục ngang là mốc, trục đứng là chỉ số giá. Tìm đoạn có giá giảm và phần trăm giảm so với đầu đoạn, rồi tính phần trăm thay đổi từ đầu đến cuối. Giải thích vì sao “kết thúc cao hơn” không có nghĩa là giá tăng ở mọi đoạn.
 
-**Hoạt động 3 · Tính theo từng bậc.** Trong một mô hình đơn giản, phần thu nhập tính thuế đến 6 triệu đồng áp dụng 5%; phần trên 6 đến 12 triệu áp dụng 10%; phần trên 12 triệu áp dụng 15%. Tính tổng thuế mô hình cho 14 triệu. So với kết quả sai nếu tính 15% trên toàn bộ 14 triệu. Không dùng bảng này để tính nghĩa vụ thuế thực tế.
+**Hoạt động 3 · Tính theo từng bậc.** Trong một mô hình đơn giản, phần thu nhập tính thuế đến 6 triệu đồng áp dụng 5%; phần trên 6 đến 12 triệu áp dụng 10%; phần trên 12 triệu áp dụng 15%. Tính tổng thuế mô hình cho 14 triệu. So với kết quả sai nếu tính 15% trên toàn bộ 14 triệu. Không dùng mô hình này để tính nghĩa vụ thuế thực tế.
 
 ??? question "Đối chiếu"
 

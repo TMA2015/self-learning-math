@@ -37,8 +37,7 @@ body[data-slm-r3-shell] [data-slm-r3-catalog] .ml-section-head{grid-column:1/-1;
 body[data-slm-r3-shell] [data-slm-r3-catalog] nav.thpt-r4-lesson-tabs>a{min-height:42px!important;background:var(--r3-surface)!important;border:1px solid var(--r3-line)!important;border-radius:8px!important;color:var(--r3-primary)!important;font-size:14px!important}
 @media(max-width:760px){body[data-slm-r3-shell] [data-slm-r3-catalog] h1{font-size:24px!important}body[data-slm-r3-shell] [data-slm-r3-catalog] :is(.thpt-r4-grid,.library-topic-grid,.math-library-entry-grid,.ml-grid),body[data-slm-r3-shell] [data-slm-r3-catalog] [data-slm-r3-topic-list]{grid-template-columns:minmax(0,1fr)!important}:is(body[data-slm-r3-shell],[data-slm-lower-topic-written]) [data-slm-r3-catalog-card]{min-height:156px!important}:is(body[data-slm-r3-shell],[data-slm-lower-topic-written]) [data-slm-r3-catalog-card] .slm-r3-catalog-head{min-height:0}}
 
-/* Unnumbered SGK units reuse the existing neutral catalog navigation skin. */
-body[data-slm-r3-shell] [data-slm-r3-supplement-page] nav.thpt-r4-lesson-tabs>a{min-height:42px!important;padding:8px 13px!important;background:var(--r3-surface)!important;border:1px solid var(--r3-line)!important;border-radius:8px!important;color:var(--r3-primary)!important;font:600 14px/1.4 "Be Vietnam Pro","Segoe UI",system-ui,sans-serif!important}
+/* Keep long topic selectors inside the shared tab rail on narrow screens. */
 body[data-slm-r3-shell] [data-slm-r3-supplement-page] .slm-r3-catalog-tabs{overflow-x:auto;max-width:100%}
 body[data-slm-r3-shell] [data-slm-r3-supplement-page] .slm-r3-catalog-tabs button{flex:0 0 auto;white-space:nowrap}
 /* Native header: approved neutral top bar, original logo, theme, search,

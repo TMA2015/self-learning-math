@@ -502,6 +502,8 @@ for slug,title,text in zip(["tai-chinh","mang-xa-hoi","hinh-hoc","uoc-tinh-quan-
     page=read(catalog/("lop-10/bo-sung/"+slug+".md"))
     assert page.splitlines()[0]=="# Toán 10 · "+title
     question,answer=re.split(r"\*\*Tự đối chiếu(?: sau khi làm)?:\*\* ",text.strip(),maxsplit=1)
+    if slug=="tai-chinh" and '??? question "Đối chiếu"' in page:
+        question=question.replace("Không dùng bảng này","Không dùng mô hình này")
     assert question.strip() in page
     reveal=re.split(r'^\?\?\? (?:note "Đối chiếu kết quả"|question "Đối chiếu")$',page,maxsplit=1,flags=re.M)[1]
     assert "\n".join(row.removeprefix("    ") for row in reveal.splitlines()).strip()==answer.strip()

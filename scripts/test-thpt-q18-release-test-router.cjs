@@ -80,7 +80,7 @@ const PUBLISHED_SUPPLEMENT_PINS=[
 const PUBLISHED_SUPPLEMENT_POLISH_PINS=[
  ["docs/assets/data/thpt-g11-supplement-p99-p109-public-r00.json","c3e849345b5880ef021bb851aaa50fedc818e91a","61d80e09d8971285c351c0967c00a035685fc0ea"],
  ["docs/assets/images/thpt/g12-on-tap-tich-phan-co-dau.svg",null,"e7e99e57f95b50222fdaaa084ab80beae11ce48a"],
- ["docs/thpt-preview/sgk/lop-10/bo-sung/tai-chinh.md","9e9dc0560ffdad028afecc4589b15aa889ab88c2","d28e7f7d32d6b60cd931cd1fe832ed27ba02aa30"],
+ ["docs/thpt-preview/sgk/lop-10/bo-sung/tai-chinh.md","9e9dc0560ffdad028afecc4589b15aa889ab88c2","9ef55a5242d5f368bfc5f64e3340bdebe39d6275"],
  ["docs/thpt-preview/sgk/lop-10/bo-sung/mang-xa-hoi.md","1066b0b7a3370dad8b1bf3b2040690b80f397ee4","bae8ad06a5478ac8cd8cda0ca4940acdbbb8d240"],
  ["docs/thpt-preview/sgk/lop-10/bo-sung/hinh-hoc.md","74b3c8d12d3f13c81407f98662e31b3ac8da6260","3760375ceaf94fd1c58a3b08cb18a54a548b20ab"],
  ["docs/thpt-preview/sgk/lop-10/bo-sung/uoc-tinh-quan-the.md","26436550cef96811ae1d824afa9d580e83b21626","bb7fa3ed14aad0ab201467dffa93f93a6386282c"],

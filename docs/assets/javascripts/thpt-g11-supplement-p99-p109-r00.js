@@ -314,7 +314,7 @@ const course=(root,bank,view)=>{
   const topic=view==="YEAR"?track.id:view;
   const section=mk("section","g11-supp-topic");
   section.id="g11-supp-"+topic.toLowerCase();
-  header(section,view==="YEAR"?"BÀI TẬP ÔN TẬP CUỐI NĂM":"HOẠT ĐỘNG THỰC HÀNH TRẢI NGHIỆM",topicName[topic]||track.title);
+  section.append(mk("h2","g11-supp-section-title",topicName[topic]||track.title));
   // Tolerate a pre-update response while loading a previously opened page.
   const prose=track.ped.prose||[1,2,3,4,5].map(n=>track.ped["PED"+n]).filter(Boolean);
   for(const body of prose)section.append(paragraph(body));
@@ -327,14 +327,14 @@ const course=(root,bank,view)=>{
     "../luyen-tap-trai-nghiem/":"../luyen-tap-on-tap-cuoi-nam/";
   const go=mk("a","","Mở Luyện tập");
   go.href=practiceUrl+"#g11-supp-group-"+topic.toLowerCase();
-  const actions=mk("nav","thpt-r4-lesson-tabs");actions.setAttribute("aria-label","Điều hướng luyện tập");actions.append(go);section.append(actions);
+  const actions=mk("nav","thpt-r4-lesson-tabs thpt-sgk-lesson-nav");actions.dataset.sgkLessonNav="1";actions.setAttribute("aria-label","Điều hướng luyện tập");actions.append(go);section.append(actions);
   helpBlocks(section,bank,topic);
   const next=mk("a","",view==="YEAR"?
     "Sang chủ điểm tiếp theo →":"Sang hoạt động tiếp theo →");
   next.href=view==="YEAR"?"#g11-supp-"+(bank.year[bank.year.findIndex(t=>t.id===topic)+1]?.id||"end").toLowerCase():
     topic==="E01"?"../trai-nghiem-e02/":"../tu-kiem-tra-trai-nghiem/";
   if(view==="YEAR"&&topic===bank.year[bank.year.length-1]?.id)next.href="../tu-kiem-tra/";
-  const nextActions=mk("nav","thpt-r4-lesson-tabs");nextActions.setAttribute("aria-label","Học tiếp");nextActions.append(next);section.append(nextActions);
+  const nextActions=mk("nav","thpt-r4-lesson-tabs thpt-sgk-lesson-nav");nextActions.dataset.sgkLessonNav="1";nextActions.setAttribute("aria-label","Học tiếp");nextActions.append(next);section.append(nextActions);
   root.append(section);sections.push({id:topic,section});
  }
  if(view==="YEAR")topicTabs(root,sections,"g11-supp-","Mười chủ điểm kiến thức cuối năm");
