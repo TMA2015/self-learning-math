@@ -173,7 +173,14 @@ function assemble(dir,site){
   else if(b.grade===11&&b.chapter.startsWith("SUPPLEMENT_"))assets.push("thpt-g11-supplement-p99-p109-r00.js");else if(b.chapter==="SUPPLEMENT_EXP")assets.push("thpt-g12-exp01-exp02-r01.js");else if(b.chapter==="SUPPLEMENT_YEAR")assets.push("thpt-g12-yearend-r00.js");else{assets.push("thpt-r4-preview.js","thpt-g10-reviewed-selfcheck-v1.js","thpt-g11-reviewed-selfcheck-v1.js");if(b.grade===12&&route.endsWith("/luyen-tap/"))assets.push("thpt-g12-golden-formative-modal-v1.js")}
   for(const a of assets){const relative="assets/javascripts/"+a,hash=crypto.createHash("sha256").update(fs.readFileSync(path.join(site,relative))).digest("hex").slice(0,16);assert.equal(html.split(relative+"?v="+hash+'"').length-1,1,route+" "+relative)}
   if(b.chapter.startsWith("SUPPLEMENT_")&&family(b).endsWith(":PRACTICE")){const relative="assets/stylesheets/"+(b.grade===11?"thpt-g11-supplement-p99-p109-r00.css":"thpt-g12-exp01-exp02-r01.css"),hash=crypto.createHash("sha256").update(fs.readFileSync(path.join(site,relative))).digest("hex").slice(0,16);assert.equal(html.split(relative+"?v="+hash+'"').length-1,1,route+" "+relative)}
-  if(b.grade===12&&family(b)==="G12:PRACTICE"){const relative="assets/stylesheets/thpt-g12-golden-formative-modal-v1.css",hash=crypto.createHash("sha256").update(fs.readFileSync(path.join(site,relative))).digest("hex").slice(0,16);assert.equal(html.split(relative+"?v="+hash+'"').length-1,1,route+" "+relative)}
+  if(isR5(b)){
+   // R5 mounts the native grouped SGK renderer; verify its actual
+   // versioned shell on all twelve pages instead of an old G12 adapter.
+   for(const relative of ["assets/stylesheets/thpt-r3-catalog-v1.css","assets/javascripts/thpt-r3-catalog-v1.js"]){
+    const hash=crypto.createHash("sha256").update(fs.readFileSync(path.join(site,relative))).digest("hex").slice(0,16);
+    assert.equal(html.split(relative+"?v="+hash+'"').length-1,1,route+" "+relative);
+   }
+  }else if(b.grade===12&&family(b)==="G12:PRACTICE"){const relative="assets/stylesheets/thpt-g12-golden-formative-modal-v1.css",hash=crypto.createHash("sha256").update(fs.readFileSync(path.join(site,relative))).digest("hex").slice(0,16);assert.equal(html.split(relative+"?v="+hash+'"').length-1,1,route+" "+relative)}
  }
 
  // READY lower-grade routes must match the exact canonical projection too.
