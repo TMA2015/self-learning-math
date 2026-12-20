@@ -199,21 +199,22 @@ nav:
               - Luyện tập / Vận dụng: thpt-preview/sgk/chuong-vi/luyen-tap.md
               - Tự kiểm tra (demo chưa tính thành thạo): thpt-preview/sgk/chuong-vi/tu-kiem-tra-chuong.md
               - Thư viện SGK Core: thpt-preview/sgk/core/index.md
-              - Toán 10 · Thực hành trải nghiệm: thpt-preview/sgk/lop-10/bo-sung/index.md
-              - Toán 10 · Tài chính: thpt-preview/sgk/lop-10/bo-sung/tai-chinh.md
-              - Toán 10 · Mạng xã hội: thpt-preview/sgk/lop-10/bo-sung/mang-xa-hoi.md
-              - Toán 10 · Thực hành hình học: thpt-preview/sgk/lop-10/bo-sung/hinh-hoc.md
-              - Toán 10 · Ước tính quần thể: thpt-preview/sgk/lop-10/bo-sung/uoc-tinh-quan-the.md
-              - Toán 10 · Ôn tập cuối năm: thpt-preview/sgk/lop-10/on-tap-cuoi-nam/index.md
-              - Kiến thức ôn tập cuối năm Toán 10: thpt-preview/sgk/lop-10/on-tap-cuoi-nam/kien-thuc.md
-              - Tự kiểm tra cuối năm Toán 10: thpt-preview/sgk/lop-10/on-tap-cuoi-nam/tu-kiem-tra.md
-              - Toán 10 · Bài toán tổng hợp: thpt-preview/sgk/lop-10/on-tap-cuoi-nam/tu-luan.md
-              - Toán 11 · Hoạt động thực hành trải nghiệm: thpt-preview/sgk/lop-11/bo-sung/index.md
-              - Toán 11 · Bài tập ôn tập cuối năm: thpt-preview/sgk/lop-11/bo-sung/on-tap-cuoi-nam.md
-              - Toán 11 · Core/Luyện tập Trải nghiệm: thpt-preview/sgk/lop-11/bo-sung/luyen-tap-trai-nghiem.md
-              - Toán 11 · Tự kiểm tra Trải nghiệm: thpt-preview/sgk/lop-11/bo-sung/tu-kiem-tra-trai-nghiem.md
-              - Toán 11 · Core/Luyện tập Ôn tập cuối năm: thpt-preview/sgk/lop-11/bo-sung/luyen-tap-on-tap-cuoi-nam.md
-              - Toán 11 · Tự kiểm tra Ôn tập cuối năm: thpt-preview/sgk/lop-11/bo-sung/tu-kiem-tra.md
+              - Toán 10 · Chương X · Thực hành trải nghiệm · Tổng quan chương: thpt-preview/sgk/lop-10/bo-sung/index.md
+              - Toán 10 · Chương X · Thực hành trải nghiệm · Lý thuyết: thpt-preview/sgk/lop-10/bo-sung/ly-thuyet.md
+              - Toán 10 · Chương X · Thực hành trải nghiệm · Luyện tập: thpt-preview/sgk/lop-10/bo-sung/luyen-tap.md
+              - Toán 10 · Chương X · Thực hành trải nghiệm · Tự kiểm tra cuối chương: thpt-preview/sgk/lop-10/bo-sung/tu-kiem-tra.md
+              - Toán 10 · Chương XI · Ôn tập cuối năm · Tổng quan chương: thpt-preview/sgk/lop-10/on-tap-cuoi-nam/index.md
+              - Toán 10 · Chương XI · Ôn tập cuối năm · Lý thuyết: thpt-preview/sgk/lop-10/on-tap-cuoi-nam/kien-thuc.md
+              - Toán 10 · Chương XI · Ôn tập cuối năm · Luyện tập: thpt-preview/sgk/lop-10/on-tap-cuoi-nam/luyen-tap.md
+              - Toán 10 · Chương XI · Ôn tập cuối năm · Tự kiểm tra cuối chương: thpt-preview/sgk/lop-10/on-tap-cuoi-nam/tu-kiem-tra.md
+              - Toán 11 · Chương X · Thực hành trải nghiệm · Tổng quan chương: thpt-preview/sgk/lop-11/bo-sung/index.md
+              - Toán 11 · Chương X · Thực hành trải nghiệm · Lý thuyết: thpt-preview/sgk/lop-11/bo-sung/ly-thuyet.md
+              - Toán 11 · Chương X · Thực hành trải nghiệm · Luyện tập: thpt-preview/sgk/lop-11/bo-sung/luyen-tap-trai-nghiem.md
+              - Toán 11 · Chương X · Thực hành trải nghiệm · Tự kiểm tra cuối chương: thpt-preview/sgk/lop-11/bo-sung/tu-kiem-tra-trai-nghiem.md
+              - Toán 11 · Chương XI · Ôn tập cuối năm · Tổng quan chương: thpt-preview/sgk/lop-11/bo-sung/on-tap-cuoi-nam.md
+              - Toán 11 · Chương XI · Ôn tập cuối năm · Lý thuyết: thpt-preview/sgk/lop-11/bo-sung/on-tap-cuoi-nam/ly-thuyet.md
+              - Toán 11 · Chương XI · Ôn tập cuối năm · Luyện tập: thpt-preview/sgk/lop-11/bo-sung/luyen-tap-on-tap-cuoi-nam.md
+              - Toán 11 · Chương XI · Ôn tập cuối năm · Tự kiểm tra cuối chương: thpt-preview/sgk/lop-11/bo-sung/tu-kiem-tra.md
               - Toán 12 · Chương I: thpt-preview/sgk/lop-12/chuong-i.md
               - Toán 12 · Chương II: thpt-preview/sgk/lop-12/chuong-ii.md
               - Toán 12 · Chương VI: thpt-preview/sgk/lop-12/chuong-vi.md
@@ -221,15 +222,14 @@ nav:
               - Bài 19 · Toàn phần & Bayes: thpt-preview/sgk/lop-12/chuong-vi/bai-19.md
               - Core và Luyện tập · ChVI: thpt-preview/sgk/lop-12/chuong-vi/luyen-tap.md
               - Tự kiểm tra · ChVI (client-only): thpt-preview/sgk/lop-12/chuong-vi/tu-kiem-tra-chuong.md
-              - Toán 12 · Hoạt động trải nghiệm: thpt-preview/sgk/lop-12/bo-sung/index.md
-              - Toán 12 · Thực hành 1 · CAS & hình thang: thpt-preview/sgk/lop-12/bo-sung/trai-nghiem-1.md
-              - Toán 12 · Thực hành 2 · Hình học 3D: thpt-preview/sgk/lop-12/bo-sung/trai-nghiem-2.md
-              - Core/Luyện tập · Trải nghiệm: thpt-preview/sgk/lop-12/bo-sung/luyen-tap-trai-nghiem.md
-              - Tự kiểm tra · Trải nghiệm: thpt-preview/sgk/lop-12/bo-sung/tu-kiem-tra-trai-nghiem.md
-              - Toán 12 · Ôn tập cuối năm: thpt-preview/sgk/lop-12/on-tap-cuoi-nam/index.md
-              - Sáu trạm ôn tập: thpt-preview/sgk/lop-12/on-tap-cuoi-nam/tram-on-tap.md
-              - Core, Luyện tập, Vận dụng và Tự luận · Ôn tập cuối năm: thpt-preview/sgk/lop-12/on-tap-cuoi-nam/luyen-tap.md
-              - Tự kiểm tra cuối năm · 31 câu: thpt-preview/sgk/lop-12/on-tap-cuoi-nam/tu-kiem-tra.md
+              - Toán 12 · Chương VII · Thực hành trải nghiệm · Tổng quan chương: thpt-preview/sgk/lop-12/bo-sung/index.md
+              - Toán 12 · Chương VII · Thực hành trải nghiệm · Lý thuyết: thpt-preview/sgk/lop-12/bo-sung/ly-thuyet.md
+              - Toán 12 · Chương VII · Thực hành trải nghiệm · Luyện tập: thpt-preview/sgk/lop-12/bo-sung/luyen-tap-trai-nghiem.md
+              - Toán 12 · Chương VII · Thực hành trải nghiệm · Tự kiểm tra cuối chương: thpt-preview/sgk/lop-12/bo-sung/tu-kiem-tra-trai-nghiem.md
+              - Toán 12 · Chương VIII · Ôn tập cuối năm · Tổng quan chương: thpt-preview/sgk/lop-12/on-tap-cuoi-nam/index.md
+              - Toán 12 · Chương VIII · Ôn tập cuối năm · Lý thuyết: thpt-preview/sgk/lop-12/on-tap-cuoi-nam/tram-on-tap.md
+              - Toán 12 · Chương VIII · Ôn tập cuối năm · Luyện tập: thpt-preview/sgk/lop-12/on-tap-cuoi-nam/luyen-tap.md
+              - Toán 12 · Chương VIII · Ôn tập cuối năm · Tự kiểm tra cuối chương: thpt-preview/sgk/lop-12/on-tap-cuoi-nam/tu-kiem-tra.md
               - Core hàm bậc hai: thpt-preview/sgk/core/ham-so-bac-hai.md
           - Chuyên đề:
               - Tổng quan: thpt-preview/chuyen-de/index.md

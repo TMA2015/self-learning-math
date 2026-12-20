@@ -564,8 +564,9 @@
  };
  // Reuse the learning-page heading and page-navigation skin for these
  // unnumbered curriculum units. This does not change route or data ownership.
+ const r5Theory=/^sgk\/(?:lop-(?:10|11|12)\/bo-sung\/ly-thuyet|lop-10\/on-tap-cuoi-nam\/kien-thuc|lop-12\/on-tap-cuoi-nam\/tram-on-tap|lop-11\/bo-sung\/on-tap-cuoi-nam\/ly-thuyet)$/.test(route);
  const supplementLesson=/^sgk\/lop-(?:10|11|12)\/(?:bo-sung|on-tap-cuoi-nam)(?:\/[^/]+)?$/.test(route);
- if(supplementLesson){
+ if(supplementLesson||r5Theory){
   article.dataset.slmR3LessonHeader="1";
   article.dataset.slmR3SupplementPage="1";
   const title=article.querySelector(":scope > h1");
@@ -582,9 +583,30 @@
   for(const eyebrow of article.querySelectorAll(".thpt-r4-screen > .thpt-r4-eyebrow"))
    if(/^SGK KẾT NỐI TRI THỨC · TẬP HAI · HOẠT ĐỘNG THỰC HÀNH TRẢI NGHIỆM$/u.test(eyebrow.textContent.trim()))eyebrow.hidden=true;
  }
- if(/^sgk\/(?:lop-10\/bo-sung\/(?:tai-chinh|mang-xa-hoi|hinh-hoc|uoc-tinh-quan-the)|lop-11\/bo-sung\/(?:tai-chinh-tich-luy|cang-mat-ngoai)|lop-12\/bo-sung\/(?:khao-sat-do-thi|tong-ba-vecto|do-gang-tay))$/.test(route)){
+ if(r5Theory||/^sgk\/(?:lop-10\/bo-sung\/(?:tai-chinh|mang-xa-hoi|hinh-hoc|uoc-tinh-quan-the)|lop-11\/bo-sung\/(?:tai-chinh-tich-luy|cang-mat-ngoai)|lop-12\/bo-sung\/(?:khao-sat-do-thi|tong-ba-vecto|do-gang-tay))$/.test(route)){
   syncLessonTabs();
   new MutationObserver(syncLessonTabs).observe(article,{childList:true,subtree:true,attributes:true,attributeFilter:["data-slm-r3-tab-rail"]});
+ }
+ if(route==="sgk/lop-11/bo-sung/on-tap-cuoi-nam"){
+  const restoreYearTheory=()=>{
+   const match=/^#g11-supp-(trig|sequence|limit|explog|deriv|space|volume|stat|prob|integrate)$/i.exec(location.hash);
+   if(match)location.replace("ly-thuyet/#m2-"+match[1].toUpperCase());
+  };
+  restoreYearTheory();window.addEventListener("hashchange",restoreYearTheory);
+ }
+ if(r5Theory){
+  const followTheoryHeading=()=>{
+   if(!location.hash)return;
+   let id;try{id=decodeURIComponent(location.hash.slice(1));}catch{return;}
+   const target=document.getElementById(id),pane=target?.closest(".tabbed-block"),set=pane?.closest(".tabbed-set");
+   if(!set||!article.contains(set))return;
+   const panes=[...set.querySelectorAll(":scope > .tabbed-content > .tabbed-block")];
+   const input=set.querySelectorAll(":scope > input[type=radio]")[panes.indexOf(pane)];
+   const details=target.closest("details");if(details)details.open=true;
+   if(input&&!input.checked)input.click();
+   requestAnimationFrame(()=>target.scrollIntoView({block:"start"}));
+  };
+  followTheoryHeading();window.addEventListener("hashchange",followTheoryHeading);
  }
  // Owner 05/12 R3 supplement R3: one learning-page header across both paths.
  const sgkLesson=/^sgk\/(?:lop-([6-9]|11|12)\/)?chuong-[ivx]+\/bai-\d+$/.exec(route);

@@ -1,0 +1,2174 @@
+[
+  {
+    "options": [
+      {
+        "id": "A",
+        "text": "3.360.000 đ"
+      },
+      {
+        "id": "B",
+        "text": "3.370.800 đ"
+      },
+      {
+        "id": "C",
+        "text": "3.180.000 đ"
+      },
+      {
+        "id": "D",
+        "text": "3.600.000 đ"
+      }
+    ],
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "scoring_rule": "EXACT_OPTION_SET",
+      "correct_option_ids": [
+        "B"
+      ],
+      "auto_grade": false
+    },
+    "answer_key": "3.370.800 đ",
+    "stem": "Gửi 3.000.000 đồng, lãi 6% mỗi năm nhập cuối năm; sau hai năm không thêm/rút, vốn là?",
+    "worked_solution": "Vốn cuối năm 2 = 3.000.000 × 1,06² = 3.370.800 đồng. 3.360.000 là cách tính lãi đơn.",
+    "hints": [],
+    "rubric": "",
+    "exercise_type": "INTERACTIVE",
+    "item_id": "THPT-G10-R5-EXP-A1-C1",
+    "content_version": "R5-0a69f7e53bac9cf1",
+    "skill_ids": [
+      "G10-R5-EXP-COMPOUND-INTEREST"
+    ],
+    "source": {
+      "review_code": "SLM-SIX-CHAPTERS-R5",
+      "review_sha256": "9ab5318e2374cfb5569da1232b89ac8a34f9e598e9a050735cded253c722ea80",
+      "r5_item_id": "DRAFT-SLM6-10-exp-a1-C1",
+      "r5_normalized_sha256": "0a69f7e53bac9cf1ec3b6a804773eb67c3d8cb4a58da5a25447ed76ba6ed4a43"
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "exposure": "PUBLIC_CLIENT_SELF_CHECK_NO_MASTERY"
+  },
+  {
+    "options": [
+      {
+        "id": "A",
+        "text": "Giảm 15%"
+      },
+      {
+        "id": "B",
+        "text": "Giảm 5%"
+      },
+      {
+        "id": "C",
+        "text": "Giảm 12,5%"
+      },
+      {
+        "id": "D",
+        "text": "Tăng 12,5%"
+      }
+    ],
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "scoring_rule": "EXACT_OPTION_SET",
+      "correct_option_ids": [
+        "C"
+      ],
+      "auto_grade": false
+    },
+    "answer_key": "Giảm 12,5%",
+    "stem": "Một chỉ số tăng từ 80 đến 96 rồi giảm còn 84. Mức thay đổi của đoạn 96→84 là?",
+    "worked_solution": "Mức giảm là (96−84)/96 × 100% = 12,5%. Mốc đầu đoạn là 96.",
+    "hints": [],
+    "rubric": "",
+    "exercise_type": "INTERACTIVE",
+    "item_id": "THPT-G10-R5-EXP-A1-C2",
+    "content_version": "R5-b749823f49879d16",
+    "skill_ids": [
+      "G10-R5-EXP-RELATIVE-CHANGE"
+    ],
+    "source": {
+      "review_code": "SLM-SIX-CHAPTERS-R5",
+      "review_sha256": "9ab5318e2374cfb5569da1232b89ac8a34f9e598e9a050735cded253c722ea80",
+      "r5_item_id": "DRAFT-SLM6-10-exp-a1-C2",
+      "r5_normalized_sha256": "b749823f49879d16f30e9daceddd372f0ab2180a7bc943ae4f58370c888f5681"
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "exposure": "PUBLIC_CLIENT_SELF_CHECK_NO_MASTERY"
+  },
+  {
+    "options": [
+      {
+        "id": "A",
+        "text": "0,52 triệu"
+      },
+      {
+        "id": "B",
+        "text": "0,72 triệu"
+      },
+      {
+        "id": "C",
+        "text": "0,36 triệu"
+      },
+      {
+        "id": "D",
+        "text": "0,40 triệu"
+      }
+    ],
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "scoring_rule": "EXACT_OPTION_SET",
+      "correct_option_ids": [
+        "A"
+      ],
+      "auto_grade": false
+    },
+    "answer_key": "0,52 triệu",
+    "stem": "Mô hình tính theo bậc: 5 triệu đầu 4%, phần trên 5 triệu 8%. Với 9 triệu, số phải tính theo mô hình là?",
+    "worked_solution": "5×4% + 4×8% = 0,20+0,32=0,52 triệu. Đây chỉ là mô hình giả định.",
+    "hints": [],
+    "rubric": "",
+    "exercise_type": "INTERACTIVE",
+    "item_id": "THPT-G10-R5-EXP-A1-C3",
+    "content_version": "R5-960f8aaff43e3fab",
+    "skill_ids": [
+      "G10-R5-EXP-PIECEWISE-FINANCE"
+    ],
+    "source": {
+      "review_code": "SLM-SIX-CHAPTERS-R5",
+      "review_sha256": "9ab5318e2374cfb5569da1232b89ac8a34f9e598e9a050735cded253c722ea80",
+      "r5_item_id": "DRAFT-SLM6-10-exp-a1-C3",
+      "r5_normalized_sha256": "960f8aaff43e3fab2acd9f8505cf3376162659a686e4a0305e81f40193e4fb71"
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "exposure": "PUBLIC_CLIENT_SELF_CHECK_NO_MASTERY"
+  },
+  {
+    "options": [
+      {
+        "id": "A",
+        "text": "36 và 82"
+      },
+      {
+        "id": "B",
+        "text": "25 và 94"
+      },
+      {
+        "id": "C",
+        "text": "25 và 82"
+      },
+      {
+        "id": "D",
+        "text": "31 và 76"
+      }
+    ],
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "scoring_rule": "EXACT_OPTION_SET",
+      "correct_option_ids": [
+        "C"
+      ],
+      "auto_grade": false
+    },
+    "answer_key": "25 và 82",
+    "stem": "Mẫu thời gian (phút) gồm 12, 18, 25, 31, 94. Số trung vị và khoảng biến thiên lần lượt là?",
+    "worked_solution": "Dãy đã sắp, vị trí thứ ba là 25. Khoảng biến thiên = 94−12=82.",
+    "hints": [],
+    "rubric": "",
+    "exercise_type": "INTERACTIVE",
+    "item_id": "THPT-G10-R5-EXP-A2-C1",
+    "content_version": "R5-3363df1c4c0cbac7",
+    "skill_ids": [
+      "G10-B13-MEDIAN",
+      "G10-B14-RANGE_IQR"
+    ],
+    "source": {
+      "review_code": "SLM-SIX-CHAPTERS-R5",
+      "review_sha256": "9ab5318e2374cfb5569da1232b89ac8a34f9e598e9a050735cded253c722ea80",
+      "r5_item_id": "DRAFT-SLM6-10-exp-a2-C1",
+      "r5_normalized_sha256": "3363df1c4c0cbac714104f2de27d582aee4c2ed018544af4692bd6ce51cb05a0"
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "exposure": "PUBLIC_CLIENT_SELF_CHECK_NO_MASTERY"
+  },
+  {
+    "options": [
+      {
+        "id": "A",
+        "text": "Tỉ lệ A và B phải có tổng 100%"
+      },
+      {
+        "id": "B",
+        "text": "Tỉ lệ A=72%, B=48%; có thể trùng lựa chọn"
+      },
+      {
+        "id": "C",
+        "text": "Chính xác 5 người chọn cả hai"
+      },
+      {
+        "id": "D",
+        "text": "A và B không thể cùng được chọn"
+      }
+    ],
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "scoring_rule": "EXACT_OPTION_SET",
+      "correct_option_ids": [
+        "B"
+      ],
+      "auto_grade": false
+    },
+    "answer_key": "Tỉ lệ A=72%, B=48%; có thể trùng lựa chọn",
+    "stem": "25 người trả lời có thể chọn nhiều phương án. 18 người chọn A, 12 người chọn B. Phát biểu đúng?",
+    "worked_solution": "18/25=72%, 12/25=48%; tổng 120% cho biết có giao, nhưng chưa xác định chính xác số người chọn cả hai vì có thể có người không chọn A lẫn B.",
+    "hints": [],
+    "rubric": "",
+    "exercise_type": "INTERACTIVE",
+    "item_id": "THPT-G10-R5-EXP-A2-C2",
+    "content_version": "R5-8e293b46b00043cd",
+    "skill_ids": [
+      "G10-B13-INTERPRETATION"
+    ],
+    "source": {
+      "review_code": "SLM-SIX-CHAPTERS-R5",
+      "review_sha256": "9ab5318e2374cfb5569da1232b89ac8a34f9e598e9a050735cded253c722ea80",
+      "r5_item_id": "DRAFT-SLM6-10-exp-a2-C2",
+      "r5_normalized_sha256": "8e293b46b00043cd5efe435b350c6be39c241555762734f6de1431be8757ad6d"
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "exposure": "PUBLIC_CLIENT_SELF_CHECK_NO_MASTERY"
+  },
+  {
+    "options": [
+      {
+        "id": "A",
+        "text": "Số đo lớn có thể làm trung bình X tăng"
+      },
+      {
+        "id": "B",
+        "text": "Hai trung bình bắt buộc bằng nhau"
+      },
+      {
+        "id": "C",
+        "text": "Số đo lớn phải loại khỏi dữ liệu"
+      },
+      {
+        "id": "D",
+        "text": "Có thể kết luận nhân quả từ hai nhóm"
+      }
+    ],
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "scoring_rule": "EXACT_OPTION_SET",
+      "correct_option_ids": [
+        "A"
+      ],
+      "auto_grade": false
+    },
+    "answer_key": "Số đo lớn có thể làm trung bình X tăng",
+    "stem": "Hai nhóm giả lập có cùng trung vị nhưng nhóm X có một số đo rất lớn. Điều nào hợp lý?",
+    "worked_solution": "Giá trị rất lớn ảnh hưởng tổng và trung bình, còn trung vị ít nhạy hơn; cần giữ số liệu và giải thích, không suy ra nhân quả.",
+    "hints": [],
+    "rubric": "",
+    "exercise_type": "INTERACTIVE",
+    "item_id": "THPT-G10-R5-EXP-A2-C3",
+    "content_version": "R5-a6e5958b6f79493c",
+    "skill_ids": [
+      "G10-B14-OUTLIERS"
+    ],
+    "source": {
+      "review_code": "SLM-SIX-CHAPTERS-R5",
+      "review_sha256": "9ab5318e2374cfb5569da1232b89ac8a34f9e598e9a050735cded253c722ea80",
+      "r5_item_id": "DRAFT-SLM6-10-exp-a2-C3",
+      "r5_normalized_sha256": "a6e5958b6f79493c17a9c633ab689cc45dc143578f81730f18232d89d91a6255"
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "exposure": "PUBLIC_CLIENT_SELF_CHECK_NO_MASTERY"
+  },
+  {
+    "options": [
+      {
+        "id": "A",
+        "text": "10 m"
+      },
+      {
+        "id": "B",
+        "text": "\\(10\\sqrt3\\) m"
+      },
+      {
+        "id": "C",
+        "text": "20 m"
+      },
+      {
+        "id": "D",
+        "text": "\\(20\\sqrt3\\) m"
+      }
+    ],
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "scoring_rule": "EXACT_OPTION_SET",
+      "correct_option_ids": [
+        "B"
+      ],
+      "auto_grade": false
+    },
+    "answer_key": "\\(10\\sqrt3\\) m",
+    "stem": "AB=20 m, \\(\\angle A=30^\\circ,\\angle B=60^\\circ\\). AC bằng bao nhiêu?",
+    "worked_solution": "Góc C=90°. AC đối diện B, nên \\(AC=20\\sin60^\\circ/\\sin90^\\circ=10\\sqrt3\\) m.",
+    "hints": [],
+    "rubric": "",
+    "exercise_type": "INTERACTIVE",
+    "item_id": "THPT-G10-R5-EXP-A3-C1",
+    "content_version": "R5-0a36a822299a778c",
+    "skill_ids": [
+      "G10-B06-SINE_RULE"
+    ],
+    "source": {
+      "review_code": "SLM-SIX-CHAPTERS-R5",
+      "review_sha256": "9ab5318e2374cfb5569da1232b89ac8a34f9e598e9a050735cded253c722ea80",
+      "r5_item_id": "DRAFT-SLM6-10-exp-a3-C1",
+      "r5_normalized_sha256": "0a36a822299a778c1ca68320cf3db5f99ae6dedb8961f97667b64ca61f5dc762"
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "exposure": "PUBLIC_CLIENT_SELF_CHECK_NO_MASTERY"
+  },
+  {
+    "options": [
+      {
+        "id": "A",
+        "text": "3"
+      },
+      {
+        "id": "B",
+        "text": "6"
+      },
+      {
+        "id": "C",
+        "text": "8"
+      },
+      {
+        "id": "D",
+        "text": "10"
+      }
+    ],
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "scoring_rule": "EXACT_OPTION_SET",
+      "correct_option_ids": [
+        "B"
+      ],
+      "auto_grade": false
+    },
+    "answer_key": "6",
+    "stem": "Elip trục lớn ngang, tâm O có \\(a=5,b=4\\). Khoảng cách giữa hai tiêu điểm bằng?",
+    "worked_solution": "\\(c=\\sqrt{25-16}=3\\); khoảng cách giữa hai tiêu điểm là 2c=6.",
+    "hints": [],
+    "rubric": "",
+    "exercise_type": "INTERACTIVE",
+    "item_id": "THPT-G10-R5-EXP-A3-C2",
+    "content_version": "R5-e56261b8f942d8a2",
+    "skill_ids": [
+      "G10-B22-ELLIPSE_PARAMETERS"
+    ],
+    "source": {
+      "review_code": "SLM-SIX-CHAPTERS-R5",
+      "review_sha256": "9ab5318e2374cfb5569da1232b89ac8a34f9e598e9a050735cded253c722ea80",
+      "r5_item_id": "DRAFT-SLM6-10-exp-a3-C2",
+      "r5_normalized_sha256": "e56261b8f942d8a2287ed5eac07c48db7d40c8cc7eb9546dd778dcb40e355d61"
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "exposure": "PUBLIC_CLIENT_SELF_CHECK_NO_MASTERY"
+  },
+  {
+    "options": [
+      {
+        "id": "A",
+        "text": "(1;3)"
+      },
+      {
+        "id": "B",
+        "text": "(2;6)"
+      },
+      {
+        "id": "C",
+        "text": "(3;6)"
+      },
+      {
+        "id": "D",
+        "text": "(0;3)"
+      }
+    ],
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "scoring_rule": "EXACT_OPTION_SET",
+      "correct_option_ids": [
+        "C"
+      ],
+      "auto_grade": false
+    },
+    "answer_key": "(3;6)",
+    "stem": "Parabol có tiêu điểm (3;0), đường chuẩn \\(x=-3\\). Điểm nào nằm trên parabol?",
+    "worked_solution": "Phương trình \\(y^2=12x\\). Với (3;6), 36=36; các phương án còn lại không thỏa.",
+    "hints": [],
+    "rubric": "",
+    "exercise_type": "INTERACTIVE",
+    "item_id": "THPT-G10-R5-EXP-A3-C3",
+    "content_version": "R5-8455b680951d0eec",
+    "skill_ids": [
+      "G10-B22-PARABOLA_FOCUS"
+    ],
+    "source": {
+      "review_code": "SLM-SIX-CHAPTERS-R5",
+      "review_sha256": "9ab5318e2374cfb5569da1232b89ac8a34f9e598e9a050735cded253c722ea80",
+      "r5_item_id": "DRAFT-SLM6-10-exp-a3-C3",
+      "r5_normalized_sha256": "8455b680951d0eecdfd6558ebd1399713785abe231b2042518f1b2f9be3b485e"
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "exposure": "PUBLIC_CLIENT_SELF_CHECK_NO_MASTERY"
+  },
+  {
+    "options": [
+      {
+        "id": "A",
+        "text": "\\(x^2/16+y^2/9=1\\)"
+      },
+      {
+        "id": "B",
+        "text": "\\(x^2/9-y^2/16=1\\)"
+      },
+      {
+        "id": "C",
+        "text": "\\(x^2/25-y^2/16=1\\)"
+      },
+      {
+        "id": "D",
+        "text": "\\(x^2/16-y^2/9=1\\)"
+      }
+    ],
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "scoring_rule": "EXACT_OPTION_SET",
+      "correct_option_ids": [
+        "D"
+      ],
+      "auto_grade": false
+    },
+    "answer_key": "\\(x^2/16-y^2/9=1\\)",
+    "stem": "Hypebol tâm O, trục thực ngang, \\(a=4,c=5\\). Phương trình đúng?",
+    "worked_solution": "\\(b^2=c^2-a^2=25-16=9\\). Hypebol trục thực ngang có dấu trừ trước y².",
+    "hints": [],
+    "rubric": "",
+    "exercise_type": "INTERACTIVE",
+    "item_id": "THPT-G10-R5-EXP-A3-C4",
+    "content_version": "R5-f0d6962fb1e28cf8",
+    "skill_ids": [
+      "G10-B22-HYPERBOLA_PARAMETERS"
+    ],
+    "source": {
+      "review_code": "SLM-SIX-CHAPTERS-R5",
+      "review_sha256": "9ab5318e2374cfb5569da1232b89ac8a34f9e598e9a050735cded253c722ea80",
+      "r5_item_id": "DRAFT-SLM6-10-exp-a3-C4",
+      "r5_normalized_sha256": "f0d6962fb1e28cf890f086e323a68a329ad9c9feeb98b106cddec5dd7a6fc89f"
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "exposure": "PUBLIC_CLIENT_SELF_CHECK_NO_MASTERY"
+  },
+  {
+    "options": [
+      {
+        "id": "A",
+        "text": "50"
+      },
+      {
+        "id": "B",
+        "text": "75"
+      },
+      {
+        "id": "C",
+        "text": "120"
+      },
+      {
+        "id": "D",
+        "text": "180"
+      }
+    ],
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "scoring_rule": "EXACT_OPTION_SET",
+      "correct_option_ids": [
+        "B"
+      ],
+      "auto_grade": false
+    },
+    "answer_key": "75",
+    "stem": "Đánh dấu 15 mảnh, lấy mẫu 30, thấy 6 dấu. Ước lượng tổng số mảnh?",
+    "worked_solution": "N ≈ 15×30/6 = 75.",
+    "hints": [],
+    "rubric": "",
+    "exercise_type": "INTERACTIVE",
+    "item_id": "THPT-G10-R5-EXP-A4-C1",
+    "content_version": "R5-f680cf592b5d5f7f",
+    "skill_ids": [
+      "G10-R5-EXP-MARK-RECAPTURE"
+    ],
+    "source": {
+      "review_code": "SLM-SIX-CHAPTERS-R5",
+      "review_sha256": "9ab5318e2374cfb5569da1232b89ac8a34f9e598e9a050735cded253c722ea80",
+      "r5_item_id": "DRAFT-SLM6-10-exp-a4-C1",
+      "r5_normalized_sha256": "f680cf592b5d5f7fd800f1031ee29f981d282dc25cf1f12f7cc80eab09f9cb8d"
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "exposure": "PUBLIC_CLIENT_SELF_CHECK_NO_MASTERY"
+  },
+  {
+    "options": [
+      {
+        "id": "A",
+        "text": "1/2"
+      },
+      {
+        "id": "B",
+        "text": "1"
+      },
+      {
+        "id": "C",
+        "text": "2"
+      },
+      {
+        "id": "D",
+        "text": "3"
+      }
+    ],
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "scoring_rule": "EXACT_OPTION_SET",
+      "correct_option_ids": [
+        "C"
+      ],
+      "auto_grade": false
+    },
+    "answer_key": "2",
+    "stem": "Hai lượt cùng số mảnh đánh dấu và cùng cỡ mẫu. Lượt 1 thấy 3 dấu, lượt 2 thấy 6 dấu. Tỷ số ước lượng N₁/N₂ là?",
+    "worked_solution": "Cùng tử số M n; N₁/N₂=(1/3)/(1/6)=2. Đây là tỷ số ước lượng, không chứng tỏ tổng thật đổi.",
+    "hints": [],
+    "rubric": "",
+    "exercise_type": "INTERACTIVE",
+    "item_id": "THPT-G10-R5-EXP-A4-C2",
+    "content_version": "R5-1f556f4ed7721f32",
+    "skill_ids": [
+      "G10-R5-EXP-MARK-RECAPTURE"
+    ],
+    "source": {
+      "review_code": "SLM-SIX-CHAPTERS-R5",
+      "review_sha256": "9ab5318e2374cfb5569da1232b89ac8a34f9e598e9a050735cded253c722ea80",
+      "r5_item_id": "DRAFT-SLM6-10-exp-a4-C2",
+      "r5_normalized_sha256": "1f556f4ed7721f3290d729e8009b9663dd0328cc31772c00b037dab182cb1af6"
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "exposure": "PUBLIC_CLIENT_SELF_CHECK_NO_MASTERY"
+  },
+  {
+    "options": [
+      {
+        "id": "A",
+        "text": "Chọn mảnh có dấu dễ thấy trước"
+      },
+      {
+        "id": "B",
+        "text": "Không trả mảnh giữa các lượt"
+      },
+      {
+        "id": "C",
+        "text": "Trộn đều, dấu không đổi khả năng rút, trả đủ trước mỗi lượt"
+      },
+      {
+        "id": "D",
+        "text": "Thay số dấu 0 bằng 1"
+      }
+    ],
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "scoring_rule": "EXACT_OPTION_SET",
+      "correct_option_ids": [
+        "C"
+      ],
+      "auto_grade": false
+    },
+    "answer_key": "Trộn đều, dấu không đổi khả năng rút, trả đủ trước mỗi lượt",
+    "stem": "Cách làm nào khiến mô hình lấy mẫu đánh dấu có ý nghĩa hơn?",
+    "worked_solution": "Mẫu cần đại diện; thay dấu hoặc dùng lựa chọn thiên lệch phá giả thiết. Khi m=0 không tính N bằng công thức.",
+    "hints": [],
+    "rubric": "",
+    "exercise_type": "INTERACTIVE",
+    "item_id": "THPT-G10-R5-EXP-A4-C3",
+    "content_version": "R5-60da08d902f071b5",
+    "skill_ids": [
+      "G10-R5-EXP-MARK-RECAPTURE"
+    ],
+    "source": {
+      "review_code": "SLM-SIX-CHAPTERS-R5",
+      "review_sha256": "9ab5318e2374cfb5569da1232b89ac8a34f9e598e9a050735cded253c722ea80",
+      "r5_item_id": "DRAFT-SLM6-10-exp-a4-C3",
+      "r5_normalized_sha256": "60da08d902f071b5fb8fc36193519308f6c3759b15f3545efa653d7d8b43ad4c"
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "exposure": "PUBLIC_CLIENT_SELF_CHECK_NO_MASTERY"
+  },
+  {
+    "options": [
+      {
+        "id": "A",
+        "text": "4"
+      },
+      {
+        "id": "B",
+        "text": "6"
+      },
+      {
+        "id": "C",
+        "text": "7"
+      },
+      {
+        "id": "D",
+        "text": "8"
+      }
+    ],
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "scoring_rule": "EXACT_OPTION_SET",
+      "correct_option_ids": [
+        "C"
+      ],
+      "auto_grade": false
+    },
+    "answer_key": "7",
+    "stem": "Trong miền \\(x,y\\ge0,\\ x+y\\le4,\\ x\\le3\\), giá trị lớn nhất của \\(F=2x+y\\) là?",
+    "worked_solution": "Các đỉnh (0;0),(3;0),(3;1),(0;4) cho 0,6,7,4. Max là 7 tại (3;1).",
+    "hints": [],
+    "rubric": "",
+    "exercise_type": "INTERACTIVE",
+    "item_id": "THPT-G10-R5-YEAR-Y2-C1",
+    "content_version": "R5-11ede9673a1fa477",
+    "skill_ids": [
+      "G10-B04-LINEAR_OBJECTIVE"
+    ],
+    "source": {
+      "review_code": "SLM-SIX-CHAPTERS-R5",
+      "review_sha256": "9ab5318e2374cfb5569da1232b89ac8a34f9e598e9a050735cded253c722ea80",
+      "r5_item_id": "DRAFT-SLM6-10-year-y2-C1",
+      "r5_normalized_sha256": "11ede9673a1fa47790d169fb01e36cc9ad561e75ea12909a0c2324d3182d721c"
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "exposure": "PUBLIC_CLIENT_SELF_CHECK_NO_MASTERY"
+  },
+  {
+    "options": [
+      {
+        "id": "A",
+        "text": "Cùng hướng"
+      },
+      {
+        "id": "B",
+        "text": "Ngược hướng"
+      },
+      {
+        "id": "C",
+        "text": "Vuông góc"
+      },
+      {
+        "id": "D",
+        "text": "Tích vô hướng bằng 8"
+      }
+    ],
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "scoring_rule": "EXACT_OPTION_SET",
+      "correct_option_ids": [
+        "C"
+      ],
+      "auto_grade": false
+    },
+    "answer_key": "Vuông góc",
+    "stem": "Cho \\(\\vec u=(1;-2),\\vec v=(4;2)\\). Kết luận đúng?",
+    "worked_solution": "u·v=1×4+(−2)×2=0; hai vectơ khác 0 nên vuông góc.",
+    "hints": [],
+    "rubric": "",
+    "exercise_type": "INTERACTIVE",
+    "item_id": "THPT-G10-R5-YEAR-Y4-C1",
+    "content_version": "R5-ff5853fcb52aa58f",
+    "skill_ids": [
+      "G10-B11-PERPENDICULAR",
+      "G10-B11-COORDINATE_DOT"
+    ],
+    "source": {
+      "review_code": "SLM-SIX-CHAPTERS-R5",
+      "review_sha256": "9ab5318e2374cfb5569da1232b89ac8a34f9e598e9a050735cded253c722ea80",
+      "r5_item_id": "DRAFT-SLM6-10-year-y4-C1",
+      "r5_normalized_sha256": "ff5853fcb52aa58f54d90be6921de4a26f9766aea4fb8038eb072f6fbebe1d35"
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "exposure": "PUBLIC_CLIENT_SELF_CHECK_NO_MASTERY"
+  },
+  {
+    "options": [
+      {
+        "id": "A",
+        "text": "1/5"
+      },
+      {
+        "id": "B",
+        "text": "1/10"
+      },
+      {
+        "id": "C",
+        "text": "2/5"
+      },
+      {
+        "id": "D",
+        "text": "1/2"
+      }
+    ],
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "scoring_rule": "EXACT_OPTION_SET",
+      "correct_option_ids": [
+        "B"
+      ],
+      "auto_grade": false
+    },
+    "answer_key": "1/10",
+    "stem": "Rút hai thẻ đồng thời từ 5 thẻ khác nhau, 2 đỏ, 3 xanh; các cặp đồng khả năng. Xác suất cả hai đỏ?",
+    "worked_solution": "Số cặp = C(5,2)=10; chỉ 1 cặp đỏ nên P=1/10.",
+    "hints": [],
+    "rubric": "",
+    "exercise_type": "INTERACTIVE",
+    "item_id": "THPT-G10-R5-YEAR-Y9-C1",
+    "content_version": "R5-a534ef7ffe4a9154",
+    "skill_ids": [
+      "G10-B27-EQUIPROBABLE_MODELLING",
+      "G10-B27-COUNTING_OUTCOMES"
+    ],
+    "source": {
+      "review_code": "SLM-SIX-CHAPTERS-R5",
+      "review_sha256": "9ab5318e2374cfb5569da1232b89ac8a34f9e598e9a050735cded253c722ea80",
+      "r5_item_id": "DRAFT-SLM6-10-year-y9-C1",
+      "r5_normalized_sha256": "a534ef7ffe4a91545d025b39a0fb827c19a5dacd421f968e3c356f4ed1fe71b3"
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "exposure": "PUBLIC_CLIENT_SELF_CHECK_NO_MASTERY"
+  },
+  {
+    "options": [
+      {
+        "id": "A",
+        "text": "3.000.000"
+      },
+      {
+        "id": "B",
+        "text": "3.030.100"
+      },
+      {
+        "id": "C",
+        "text": "3.060.401"
+      },
+      {
+        "id": "D",
+        "text": "3.030.000"
+      }
+    ],
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "scoring_rule": "EXACT_OPTION_SET",
+      "correct_option_ids": [
+        "B"
+      ],
+      "auto_grade": false
+    },
+    "answer_key": "3.030.100",
+    "stem": "Gửi 1.000.000 đồng cuối mỗi tháng trong 3 tháng, lãi 1% mỗi tháng. Số dư cuối tháng 3?",
+    "worked_solution": "Khoản đầu sinh lãi 2 kỳ, khoản thứ hai 1 kỳ, khoản cuối 0 kỳ. 1.000.000×(1,01²+1,01+1)=3.030.100.",
+    "hints": [],
+    "rubric": "",
+    "exercise_type": "INTERACTIVE",
+    "item_id": "THPT-G11-R5-EXP-A1-C1",
+    "content_version": "R5-8fd506ca1fff627c",
+    "skill_ids": [
+      "G11-B07-GP-SUM"
+    ],
+    "source": {
+      "review_code": "SLM-SIX-CHAPTERS-R5",
+      "review_sha256": "9ab5318e2374cfb5569da1232b89ac8a34f9e598e9a050735cded253c722ea80",
+      "r5_item_id": "DRAFT-SLM6-11-exp-a1-C1",
+      "r5_normalized_sha256": "8fd506ca1fff627ca6a7298c63174e60484924b17c5af8d504322314afda6790"
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "exposure": "PUBLIC_CLIENT_SELF_CHECK_NO_MASTERY"
+  },
+  {
+    "options": [
+      {
+        "id": "A",
+        "text": "1.900.000=2R"
+      },
+      {
+        "id": "B",
+        "text": "1.900.000=R×1,1+R×1,1²"
+      },
+      {
+        "id": "C",
+        "text": "1.900.000=R/1,1+R/1,1²"
+      },
+      {
+        "id": "D",
+        "text": "1.900.000=R/1,1²"
+      }
+    ],
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "scoring_rule": "EXACT_OPTION_SET",
+      "correct_option_ids": [
+        "C"
+      ],
+      "auto_grade": false
+    },
+    "answer_key": "1.900.000=R/1,1+R/1,1²",
+    "stem": "Khoản vay mô hình 1.900.000 đ, lãi 10% mỗi kỳ, trả hai khoản đều cuối kỳ. Phương trình giá trị hiện tại đúng?",
+    "worked_solution": "Quy mỗi khoản trả tương lai về thời điểm vay, một và hai kỳ chiết khấu.",
+    "hints": [],
+    "rubric": "",
+    "exercise_type": "INTERACTIVE",
+    "item_id": "THPT-G11-R5-EXP-A1-C2",
+    "content_version": "R5-e673d8591b0bc619",
+    "skill_ids": [
+      "G11-B07-GP-APPLICATION"
+    ],
+    "source": {
+      "review_code": "SLM-SIX-CHAPTERS-R5",
+      "review_sha256": "9ab5318e2374cfb5569da1232b89ac8a34f9e598e9a050735cded253c722ea80",
+      "r5_item_id": "DRAFT-SLM6-11-exp-a1-C2",
+      "r5_normalized_sha256": "e673d8591b0bc6190afdcd5b9822bec0124fb3981af5b04f9f4bef079b0ed8d9"
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "exposure": "PUBLIC_CLIENT_SELF_CHECK_NO_MASTERY"
+  },
+  {
+    "options": [
+      {
+        "id": "A",
+        "text": "R"
+      },
+      {
+        "id": "B",
+        "text": "4R"
+      },
+      {
+        "id": "C",
+        "text": "5R"
+      },
+      {
+        "id": "D",
+        "text": "Không xác định"
+      }
+    ],
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "scoring_rule": "EXACT_OPTION_SET",
+      "correct_option_ids": [
+        "C"
+      ],
+      "auto_grade": false
+    },
+    "answer_key": "5R",
+    "stem": "Nếu lãi mỗi kỳ bằng 0, gửi 5 khoản đều nhau R vào cuối kỳ, giá trị cuối kỳ thứ 5 là?",
+    "worked_solution": "Không có lãi nên cộng trực tiếp 5 khoản = 5R; không thay i=0 vào biểu thức có mẫu i.",
+    "hints": [],
+    "rubric": "",
+    "exercise_type": "INTERACTIVE",
+    "item_id": "THPT-G11-R5-EXP-A1-C3",
+    "content_version": "R5-9a7e2b01bf5dda5a",
+    "skill_ids": [
+      "G11-B07-GP-SUM"
+    ],
+    "source": {
+      "review_code": "SLM-SIX-CHAPTERS-R5",
+      "review_sha256": "9ab5318e2374cfb5569da1232b89ac8a34f9e598e9a050735cded253c722ea80",
+      "r5_item_id": "DRAFT-SLM6-11-exp-a1-C3",
+      "r5_normalized_sha256": "9a7e2b01bf5dda5aedd2f996642ffd979ffa6129ade8c61990c4faa1ed39a865"
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "exposure": "PUBLIC_CLIENT_SELF_CHECK_NO_MASTERY"
+  },
+  {
+    "options": [
+      {
+        "id": "A",
+        "text": "7,2 cm"
+      },
+      {
+        "id": "B",
+        "text": "7,0 cm"
+      },
+      {
+        "id": "C",
+        "text": "8,0 cm"
+      },
+      {
+        "id": "D",
+        "text": "6,8 cm"
+      }
+    ],
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "scoring_rule": "EXACT_OPTION_SET",
+      "correct_option_ids": [
+        "A"
+      ],
+      "auto_grade": false
+    },
+    "answer_key": "7,2 cm",
+    "stem": "Các khoảng [4;6), [6;8), [8;10) có tần số 2,5,3. Số trung bình ghép nhóm gần đúng?",
+    "worked_solution": "(2×5+5×7+3×9)/10=72/10=7,2 cm.",
+    "hints": [],
+    "rubric": "",
+    "exercise_type": "INTERACTIVE",
+    "item_id": "THPT-G11-R5-EXP-A2-C1",
+    "content_version": "R5-5badc85629f17da6",
+    "skill_ids": [
+      "G11-B09-GROUPED-MEAN"
+    ],
+    "source": {
+      "review_code": "SLM-SIX-CHAPTERS-R5",
+      "review_sha256": "9ab5318e2374cfb5569da1232b89ac8a34f9e598e9a050735cded253c722ea80",
+      "r5_item_id": "DRAFT-SLM6-11-exp-a2-C1",
+      "r5_normalized_sha256": "5badc85629f17da654cb59c5c7b095f0efd2289e8c508690682f0ae8e374bf40"
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "exposure": "PUBLIC_CLIENT_SELF_CHECK_NO_MASTERY"
+  },
+  {
+    "options": [
+      {
+        "id": "A",
+        "text": "[0;2)"
+      },
+      {
+        "id": "B",
+        "text": "[2;4)"
+      },
+      {
+        "id": "C",
+        "text": "[4;6)"
+      },
+      {
+        "id": "D",
+        "text": "Không biết dù có tần số"
+      }
+    ],
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "scoring_rule": "EXACT_OPTION_SET",
+      "correct_option_ids": [
+        "B"
+      ],
+      "auto_grade": false
+    },
+    "answer_key": "[2;4)",
+    "stem": "Bảng có ba khoảng [0;2), [2;4), [4;6) tần số 2,4,3. Khoảng chứa trung vị dữ liệu gốc (chín lượt)?",
+    "worked_solution": "Vị trí giữa là thứ 5, tần số tích lũy 2,6,9; thuộc khoảng [2;4).",
+    "hints": [],
+    "rubric": "",
+    "exercise_type": "INTERACTIVE",
+    "item_id": "THPT-G11-R5-EXP-A2-C2",
+    "content_version": "R5-560575b0f2ccd750",
+    "skill_ids": [
+      "G11-B09-GROUPED-MEDIAN"
+    ],
+    "source": {
+      "review_code": "SLM-SIX-CHAPTERS-R5",
+      "review_sha256": "9ab5318e2374cfb5569da1232b89ac8a34f9e598e9a050735cded253c722ea80",
+      "r5_item_id": "DRAFT-SLM6-11-exp-a2-C2",
+      "r5_normalized_sha256": "560575b0f2ccd750cd8e4e3687d9f3b1701106ee8f2befc1abfbde1a211e77a1"
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "exposure": "PUBLIC_CLIENT_SELF_CHECK_NO_MASTERY"
+  },
+  {
+    "options": [
+      {
+        "id": "A",
+        "text": "Đã đo trực tiếp lực căng mặt ngoài"
+      },
+      {
+        "id": "B",
+        "text": "Nhiệt độ chắc chắn là nguyên nhân duy nhất"
+      },
+      {
+        "id": "C",
+        "text": "Chỉ mô tả mẫu; cần kiểm soát các yếu tố khác mới đánh giá nguyên nhân"
+      },
+      {
+        "id": "D",
+        "text": "Một lượt đo lớn nhất đủ kết luận"
+      }
+    ],
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "scoring_rule": "EXACT_OPTION_SET",
+      "correct_option_ids": [
+        "C"
+      ],
+      "auto_grade": false
+    },
+    "answer_key": "Chỉ mô tả mẫu; cần kiểm soát các yếu tố khác mới đánh giá nguyên nhân",
+    "stem": "Hai điều kiện nhiệt độ cho dữ liệu mô phỏng đường kính khác nhau. Nhận định nào đúng?",
+    "worked_solution": "Đường kính không phải phép đo trực tiếp lực căng; dữ liệu mô phỏng không chứng minh quan hệ nhân quả.",
+    "hints": [],
+    "rubric": "",
+    "exercise_type": "INTERACTIVE",
+    "item_id": "THPT-G11-R5-EXP-A2-C3",
+    "content_version": "R5-e66f4a88c49df2b2",
+    "skill_ids": [
+      "G11-B09-INTERPRETATION"
+    ],
+    "source": {
+      "review_code": "SLM-SIX-CHAPTERS-R5",
+      "review_sha256": "9ab5318e2374cfb5569da1232b89ac8a34f9e598e9a050735cded253c722ea80",
+      "r5_item_id": "DRAFT-SLM6-11-exp-a2-C3",
+      "r5_normalized_sha256": "e66f4a88c49df2b2684404443468236d6aab28c9c009045a9afb1a521e702d5a"
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "exposure": "PUBLIC_CLIENT_SELF_CHECK_NO_MASTERY"
+  },
+  {
+    "options": [
+      {
+        "id": "A",
+        "text": "\\(\\pi/3,5\\pi/3\\)"
+      },
+      {
+        "id": "B",
+        "text": "\\(2\\pi/3,4\\pi/3\\)"
+      },
+      {
+        "id": "C",
+        "text": "\\(\\pi/6,5\\pi/6\\)"
+      },
+      {
+        "id": "D",
+        "text": "\\(2\\pi/3\\)"
+      }
+    ],
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "scoring_rule": "EXACT_OPTION_SET",
+      "correct_option_ids": [
+        "B"
+      ],
+      "auto_grade": false
+    },
+    "answer_key": "\\(2\\pi/3,4\\pi/3\\)",
+    "stem": "Trong \\([0;2\\pi)\\), nghiệm của \\(\\cos x=-1/2\\) là?",
+    "worked_solution": "Cos âm tại góc phần tư II và III, giá trị tuyệt đối 1/2. Hai nghiệm tương ứng 2π/3 và 4π/3.",
+    "hints": [],
+    "rubric": "",
+    "exercise_type": "INTERACTIVE",
+    "item_id": "THPT-G11-R5-YEAR-TRIG-C1",
+    "content_version": "R5-fbfac0fc49eb562b",
+    "skill_ids": [
+      "G11-B04-COS_EQ",
+      "G11-B04-INTERVAL"
+    ],
+    "source": {
+      "review_code": "SLM-SIX-CHAPTERS-R5",
+      "review_sha256": "9ab5318e2374cfb5569da1232b89ac8a34f9e598e9a050735cded253c722ea80",
+      "r5_item_id": "DRAFT-SLM6-11-year-TRIG-C1",
+      "r5_normalized_sha256": "fbfac0fc49eb562b4c4108ee02f7b7952a4b68c7abc55f5a74433964bc4069aa"
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "exposure": "PUBLIC_CLIENT_SELF_CHECK_NO_MASTERY"
+  },
+  {
+    "options": [
+      {
+        "id": "A",
+        "text": "0"
+      },
+      {
+        "id": "B",
+        "text": "−4"
+      },
+      {
+        "id": "C",
+        "text": "4"
+      },
+      {
+        "id": "D",
+        "text": "Không tồn tại"
+      }
+    ],
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "scoring_rule": "EXACT_OPTION_SET",
+      "correct_option_ids": [
+        "B"
+      ],
+      "auto_grade": false
+    },
+    "answer_key": "−4",
+    "stem": "\\(\\lim_{x\\to-2}\\frac{x^2-4}{x+2}\\) bằng?",
+    "worked_solution": "Với x≠−2, rút gọn x−2; giới hạn bằng −4.",
+    "hints": [],
+    "rubric": "",
+    "exercise_type": "INTERACTIVE",
+    "item_id": "THPT-G11-R5-YEAR-LIMIT-C1",
+    "content_version": "R5-ee89fb26e80c9513",
+    "skill_ids": [
+      "G11-B16-ALGEBRAIC_TECHNIQUES"
+    ],
+    "source": {
+      "review_code": "SLM-SIX-CHAPTERS-R5",
+      "review_sha256": "9ab5318e2374cfb5569da1232b89ac8a34f9e598e9a050735cded253c722ea80",
+      "r5_item_id": "DRAFT-SLM6-11-year-LIMIT-C1",
+      "r5_normalized_sha256": "ee89fb26e80c9513e4742856a8b99619091ecc2e8cd1c3115a3bf3f1998d1381"
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "exposure": "PUBLIC_CLIENT_SELF_CHECK_NO_MASTERY"
+  },
+  {
+    "options": [
+      {
+        "id": "A",
+        "text": "4"
+      },
+      {
+        "id": "B",
+        "text": "5"
+      },
+      {
+        "id": "C",
+        "text": "9"
+      },
+      {
+        "id": "D",
+        "text": "−4"
+      }
+    ],
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "scoring_rule": "EXACT_OPTION_SET",
+      "correct_option_ids": [
+        "B"
+      ],
+      "auto_grade": false
+    },
+    "answer_key": "5",
+    "stem": "Nghiệm của \\(\\log_3(2x-1)=2\\) là?",
+    "worked_solution": "Điều kiện x>1/2; 2x−1=9 cho x=5 thỏa.",
+    "hints": [],
+    "rubric": "",
+    "exercise_type": "INTERACTIVE",
+    "item_id": "THPT-G11-R5-YEAR-EXPLOG-C1",
+    "content_version": "R5-7929345617f15f85",
+    "skill_ids": [
+      "G11-B21-LOG_EQUATION",
+      "G11-B21-DOMAIN_CHECK"
+    ],
+    "source": {
+      "review_code": "SLM-SIX-CHAPTERS-R5",
+      "review_sha256": "9ab5318e2374cfb5569da1232b89ac8a34f9e598e9a050735cded253c722ea80",
+      "r5_item_id": "DRAFT-SLM6-11-year-EXPLOG-C1",
+      "r5_normalized_sha256": "7929345617f15f856834174355dfb18098838d670254ccbe9dda01de12317465"
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "exposure": "PUBLIC_CLIENT_SELF_CHECK_NO_MASTERY"
+  },
+  {
+    "options": [
+      {
+        "id": "A",
+        "text": "6"
+      },
+      {
+        "id": "B",
+        "text": "8"
+      },
+      {
+        "id": "C",
+        "text": "10"
+      },
+      {
+        "id": "D",
+        "text": "12"
+      }
+    ],
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "scoring_rule": "EXACT_OPTION_SET",
+      "correct_option_ids": [
+        "C"
+      ],
+      "auto_grade": false
+    },
+    "answer_key": "10",
+    "stem": "Hệ số góc tiếp tuyến \\(y=x^3-2x\\) tại x=2?",
+    "worked_solution": "f′=3x²−2, f′(2)=12−2=10.",
+    "hints": [],
+    "rubric": "",
+    "exercise_type": "INTERACTIVE",
+    "item_id": "THPT-G11-R5-YEAR-DERIV-C1",
+    "content_version": "R5-6cf850433c90f659",
+    "skill_ids": [
+      "G11-B31-TANGENT_SLOPE"
+    ],
+    "source": {
+      "review_code": "SLM-SIX-CHAPTERS-R5",
+      "review_sha256": "9ab5318e2374cfb5569da1232b89ac8a34f9e598e9a050735cded253c722ea80",
+      "r5_item_id": "DRAFT-SLM6-11-year-DERIV-C1",
+      "r5_normalized_sha256": "6cf850433c90f659d1cf1d5394934efe506750af8665a366b9729abf5c59010a"
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "exposure": "PUBLIC_CLIENT_SELF_CHECK_NO_MASTERY"
+  },
+  {
+    "options": [
+      {
+        "id": "A",
+        "text": "3/4"
+      },
+      {
+        "id": "B",
+        "text": "4/3"
+      },
+      {
+        "id": "C",
+        "text": "4/5"
+      },
+      {
+        "id": "D",
+        "text": "3/5"
+      }
+    ],
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "scoring_rule": "EXACT_OPTION_SET",
+      "correct_option_ids": [
+        "B"
+      ],
+      "auto_grade": false
+    },
+    "answer_key": "4/3",
+    "stem": "Cho SA vuông góc (ABC), SA=4, AB=3. Góc giữa SB và (ABC) có tang bằng?",
+    "worked_solution": "Hình chiếu của SB trên (ABC) là AB (cùng đường BA). Góc tại B giữa BS và BA có tan=SA/AB=4/3.",
+    "hints": [],
+    "rubric": "",
+    "exercise_type": "INTERACTIVE",
+    "item_id": "THPT-G11-R5-YEAR-SPACE-C1",
+    "content_version": "R5-b0481914f2e99636",
+    "skill_ids": [
+      "G11-B24-LINE_PLANE_ANGLE"
+    ],
+    "source": {
+      "review_code": "SLM-SIX-CHAPTERS-R5",
+      "review_sha256": "9ab5318e2374cfb5569da1232b89ac8a34f9e598e9a050735cded253c722ea80",
+      "r5_item_id": "DRAFT-SLM6-11-year-SPACE-C1",
+      "r5_normalized_sha256": "b0481914f2e9963655fe4c6e0705722bb4cf9b1b809ec80f74a30212a27cbd17"
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "exposure": "PUBLIC_CLIENT_SELF_CHECK_NO_MASTERY"
+  },
+  {
+    "options": [
+      {
+        "id": "A",
+        "text": "90 \\(\\mathrm{cm}^3\\)"
+      },
+      {
+        "id": "B",
+        "text": "30 \\(\\mathrm{cm}^3\\)"
+      },
+      {
+        "id": "C",
+        "text": "45 \\(\\mathrm{cm}^3\\)"
+      },
+      {
+        "id": "D",
+        "text": "23 \\(\\mathrm{cm}^3\\)"
+      }
+    ],
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "scoring_rule": "EXACT_OPTION_SET",
+      "correct_option_ids": [
+        "B"
+      ],
+      "auto_grade": false
+    },
+    "answer_key": "30 \\(\\mathrm{cm}^3\\)",
+    "stem": "Chóp có diện tích đáy 18 \\(\\mathrm{cm}^2\\), chiều cao vuông góc 5 cm. Thể tích?",
+    "worked_solution": "V=18×5/3=30 \\(\\mathrm{cm}^3\\).",
+    "hints": [],
+    "rubric": "",
+    "exercise_type": "INTERACTIVE",
+    "item_id": "THPT-G11-R5-YEAR-VOLUME-C1",
+    "content_version": "R5-9fc439fc25f174a5",
+    "skill_ids": [
+      "G11-B27-PYRAMID_VOLUME"
+    ],
+    "source": {
+      "review_code": "SLM-SIX-CHAPTERS-R5",
+      "review_sha256": "9ab5318e2374cfb5569da1232b89ac8a34f9e598e9a050735cded253c722ea80",
+      "r5_item_id": "DRAFT-SLM6-11-year-VOLUME-C1",
+      "r5_normalized_sha256": "9fc439fc25f174a5681b11dea8745f5db3ae0a480c1eb044e399550c123e1ece"
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "exposure": "PUBLIC_CLIENT_SELF_CHECK_NO_MASTERY"
+  },
+  {
+    "options": [
+      {
+        "id": "A",
+        "text": "Cả hai [2;4)"
+      },
+      {
+        "id": "B",
+        "text": "Cả hai [4;6)"
+      },
+      {
+        "id": "C",
+        "text": "Trung vị [0;2), mốt [2;4)"
+      },
+      {
+        "id": "D",
+        "text": "Trung vị [2;4), mốt [4;6)"
+      }
+    ],
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "scoring_rule": "EXACT_OPTION_SET",
+      "correct_option_ids": [
+        "A"
+      ],
+      "auto_grade": false
+    },
+    "answer_key": "Cả hai [2;4)",
+    "stem": "Các nhóm [0;2),[2;4),[4;6) có tần số 1,6,3. Nhóm chứa vị trí trung vị của dữ liệu gốc và lớp mốt (cùng độ rộng) là?",
+    "worked_solution": "Vị trí thứ 5,6 cùng rơi vào nhóm thứ hai (tích lũy 1,7,10). Nhóm này có tần số cao nhất 6.",
+    "hints": [],
+    "rubric": "",
+    "exercise_type": "INTERACTIVE",
+    "item_id": "THPT-G11-R5-YEAR-STAT-C1",
+    "content_version": "R5-d3e0cfc8f770fe19",
+    "skill_ids": [
+      "G11-B09-GROUPED-MEDIAN",
+      "G11-B09-GROUPED-MODE"
+    ],
+    "source": {
+      "review_code": "SLM-SIX-CHAPTERS-R5",
+      "review_sha256": "9ab5318e2374cfb5569da1232b89ac8a34f9e598e9a050735cded253c722ea80",
+      "r5_item_id": "DRAFT-SLM6-11-year-STAT-C1",
+      "r5_normalized_sha256": "d3e0cfc8f770fe191f8ce36ed461f8273c9b09f9a30c45b75c3b44550378eefb"
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "exposure": "PUBLIC_CLIENT_SELF_CHECK_NO_MASTERY"
+  },
+  {
+    "options": [
+      {
+        "id": "A",
+        "text": "0,2"
+      },
+      {
+        "id": "B",
+        "text": "0,9"
+      },
+      {
+        "id": "C",
+        "text": "0,7"
+      },
+      {
+        "id": "D",
+        "text": "0,6"
+      }
+    ],
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "scoring_rule": "EXACT_OPTION_SET",
+      "correct_option_ids": [
+        "C"
+      ],
+      "auto_grade": false
+    },
+    "answer_key": "0,7",
+    "stem": "A, B độc lập với P(A)=0,4 và P(B)=0,5. P(A∪B) bằng?",
+    "worked_solution": "Giao=0,4×0,5=0,2; hợp=0,4+0,5−0,2=0,7.",
+    "hints": [],
+    "rubric": "",
+    "exercise_type": "INTERACTIVE",
+    "item_id": "THPT-G11-R5-YEAR-PROB-C1",
+    "content_version": "R5-3a59f2ea90890e8a",
+    "skill_ids": [
+      "G11-B29-ADDITION_OVERLAP",
+      "G11-B30-MULTIPLY_INDEPENDENT"
+    ],
+    "source": {
+      "review_code": "SLM-SIX-CHAPTERS-R5",
+      "review_sha256": "9ab5318e2374cfb5569da1232b89ac8a34f9e598e9a050735cded253c722ea80",
+      "r5_item_id": "DRAFT-SLM6-11-year-PROB-C1",
+      "r5_normalized_sha256": "3a59f2ea90890e8ad01697059ecb58fa3cbf2048a28557a1b3bf3475ead72fb3"
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "exposure": "PUBLIC_CLIENT_SELF_CHECK_NO_MASTERY"
+  },
+  {
+    "options": [
+      {
+        "id": "A",
+        "text": "800"
+      },
+      {
+        "id": "B",
+        "text": "800 ln 2"
+      },
+      {
+        "id": "C",
+        "text": "400 ln 2"
+      },
+      {
+        "id": "D",
+        "text": "3 ln 2"
+      }
+    ],
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "scoring_rule": "EXACT_OPTION_SET",
+      "correct_option_ids": [
+        "B"
+      ],
+      "auto_grade": false
+    },
+    "answer_key": "800 ln 2",
+    "stem": "Một lượng tăng theo \\(N(t)=100\\cdot 2^t\\) (t tính bằng ngày). Khi N=800, tốc độ tức thời \\(N'(t)\\) là?",
+    "worked_solution": "\\(100\\cdot 2^{t}=800\\) ⇒ t=3. \\(N'=100\\cdot 2^{t} \\ln  2\\), nên N′(3)=800 ln 2 đơn vị/ngày.",
+    "hints": [],
+    "rubric": "",
+    "exercise_type": "INTERACTIVE",
+    "item_id": "THPT-G11-R5-YEAR-INTEGRATE-C1",
+    "content_version": "R5-fc5e919fdf75f5f5",
+    "skill_ids": [
+      "G11-B32-EXP_DERIV",
+      "G11-B31-DERIVATIVE_AT_POINT"
+    ],
+    "source": {
+      "review_code": "SLM-SIX-CHAPTERS-R5",
+      "review_sha256": "9ab5318e2374cfb5569da1232b89ac8a34f9e598e9a050735cded253c722ea80",
+      "r5_item_id": "DRAFT-SLM6-11-year-INTEGRATE-C1",
+      "r5_normalized_sha256": "fc5e919fdf75f5f5cb82fe48153af156d3521d3942de0a9a3fe7b4b8596a356e"
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "exposure": "PUBLIC_CLIENT_SELF_CHECK_NO_MASTERY"
+  },
+  {
+    "options": [
+      {
+        "id": "A",
+        "text": "x=0"
+      },
+      {
+        "id": "B",
+        "text": "x=±4"
+      },
+      {
+        "id": "C",
+        "text": "x=±2"
+      },
+      {
+        "id": "D",
+        "text": "Không có"
+      }
+    ],
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "scoring_rule": "EXACT_OPTION_SET",
+      "correct_option_ids": [
+        "C"
+      ],
+      "auto_grade": false
+    },
+    "answer_key": "x=±2",
+    "stem": "Hàm \\(f(x)=x+4/x\\) có các điểm cực trị tại hoành độ nào?",
+    "worked_solution": "\\(f'=1-4/x^2\\), bằng 0 tại x=±2; đổi dấu tại cả hai. x=0 không thuộc miền xác định.",
+    "hints": [],
+    "rubric": "",
+    "exercise_type": "INTERACTIVE",
+    "item_id": "THPT-G12-R5-EXP-A1-C1",
+    "content_version": "R5-8cbb1be3250b8a60",
+    "skill_ids": [
+      "G12-B01-EXTREMA_SIGN_CHANGE"
+    ],
+    "source": {
+      "review_code": "SLM-SIX-CHAPTERS-R5",
+      "review_sha256": "9ab5318e2374cfb5569da1232b89ac8a34f9e598e9a050735cded253c722ea80",
+      "r5_item_id": "DRAFT-SLM6-12-exp-a1-C1",
+      "r5_normalized_sha256": "8cbb1be3250b8a607ef0bf0b732fb05bcb3740df1df40d96a18edc3d8079b220"
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "exposure": "PUBLIC_CLIENT_SELF_CHECK_NO_MASTERY"
+  },
+  {
+    "options": [
+      {
+        "id": "A",
+        "text": "x=1, y=3"
+      },
+      {
+        "id": "B",
+        "text": "x=-1, y=3"
+      },
+      {
+        "id": "C",
+        "text": "x=-1, y=-2"
+      },
+      {
+        "id": "D",
+        "text": "x=3, y=-1"
+      }
+    ],
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "scoring_rule": "EXACT_OPTION_SET",
+      "correct_option_ids": [
+        "B"
+      ],
+      "auto_grade": false
+    },
+    "answer_key": "x=-1, y=3",
+    "stem": "Với \\(f(x)=\\frac{3x-2}{x+1}\\), các tiệm cận đứng và ngang là?",
+    "worked_solution": "\\(f=3-5/(x+1)\\); tại −1 có giới hạn một phía vô cực, khi |x|→∞ thì f→3.",
+    "hints": [],
+    "rubric": "",
+    "exercise_type": "INTERACTIVE",
+    "item_id": "THPT-G12-R5-EXP-A1-C2",
+    "content_version": "R5-6e6ab66805dcd9d5",
+    "skill_ids": [
+      "G12-B03-DOMAIN_SIDED_LIMITS",
+      "G12-B03-HORIZONTAL_LIMIT"
+    ],
+    "source": {
+      "review_code": "SLM-SIX-CHAPTERS-R5",
+      "review_sha256": "9ab5318e2374cfb5569da1232b89ac8a34f9e598e9a050735cded253c722ea80",
+      "r5_item_id": "DRAFT-SLM6-12-exp-a1-C2",
+      "r5_normalized_sha256": "6e6ab66805dcd9d555f09e6ff2699fcdcab647d7d0c32c7ff5784e2b113259bc"
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "exposure": "PUBLIC_CLIENT_SELF_CHECK_NO_MASTERY"
+  },
+  {
+    "options": [
+      {
+        "id": "A",
+        "text": "Thêm a vào tập xác định"
+      },
+      {
+        "id": "B",
+        "text": "Tin hình vẽ hơn công thức"
+      },
+      {
+        "id": "C",
+        "text": "Kiểm tập xác định và giới hạn hai phía, không suy liên tục từ hình"
+      },
+      {
+        "id": "D",
+        "text": "Bỏ qua điểm a"
+      }
+    ],
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "scoring_rule": "EXACT_OPTION_SET",
+      "correct_option_ids": [
+        "C"
+      ],
+      "auto_grade": false
+    },
+    "answer_key": "Kiểm tập xác định và giới hạn hai phía, không suy liên tục từ hình",
+    "stem": "Đồ thị trên phần mềm nhìn như không đứt tại một điểm x=a nhưng công thức gốc không xác định ở a. Cách xử lý đúng?",
+    "worked_solution": "Phần mềm có thể nối mẫu; miền và giới hạn được xác định từ công thức, hình chỉ hỗ trợ.",
+    "hints": [],
+    "rubric": "",
+    "exercise_type": "INTERACTIVE",
+    "item_id": "THPT-G12-R5-EXP-A1-C3",
+    "content_version": "R5-53e60596b7deae3d",
+    "skill_ids": [
+      "G12-B03-REMOVABLE_DISCONTINUITY"
+    ],
+    "source": {
+      "review_code": "SLM-SIX-CHAPTERS-R5",
+      "review_sha256": "9ab5318e2374cfb5569da1232b89ac8a34f9e598e9a050735cded253c722ea80",
+      "r5_item_id": "DRAFT-SLM6-12-exp-a1-C3",
+      "r5_normalized_sha256": "53e60596b7deae3d8fc7ea261c7fee2ae8f32fe469484e0f5acf347732b05748"
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "exposure": "PUBLIC_CLIENT_SELF_CHECK_NO_MASTERY"
+  },
+  {
+    "options": [
+      {
+        "id": "A",
+        "text": "(1;1;4)"
+      },
+      {
+        "id": "B",
+        "text": "(1;7;4)"
+      },
+      {
+        "id": "C",
+        "text": "(3;1;4)"
+      },
+      {
+        "id": "D",
+        "text": "(1;1;3)"
+      }
+    ],
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "scoring_rule": "EXACT_OPTION_SET",
+      "correct_option_ids": [
+        "A"
+      ],
+      "auto_grade": false
+    },
+    "answer_key": "(1;1;4)",
+    "stem": "Tổng của (2;−1;3), (−1;4;0), (0;−2;1) bằng?",
+    "worked_solution": "Cộng từng tọa độ: 2−1+0=1; −1+4−2=1; 3+0+1=4.",
+    "hints": [],
+    "rubric": "",
+    "exercise_type": "INTERACTIVE",
+    "item_id": "THPT-G12-R5-EXP-A2-C1",
+    "content_version": "R5-5926ca622788c5c3",
+    "skill_ids": [
+      "G12-CHII-B08-O01"
+    ],
+    "source": {
+      "review_code": "SLM-SIX-CHAPTERS-R5",
+      "review_sha256": "9ab5318e2374cfb5569da1232b89ac8a34f9e598e9a050735cded253c722ea80",
+      "r5_item_id": "DRAFT-SLM6-12-exp-a2-C1",
+      "r5_normalized_sha256": "5926ca622788c5c38161c0cc787e3418d8d27ce43e68743e809bbbbe0322a363"
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "exposure": "PUBLIC_CLIENT_SELF_CHECK_NO_MASTERY"
+  },
+  {
+    "options": [
+      {
+        "id": "A",
+        "text": "(−2;2;4)"
+      },
+      {
+        "id": "B",
+        "text": "(1;3;3)"
+      },
+      {
+        "id": "C",
+        "text": "(5;−1;−5)"
+      },
+      {
+        "id": "D",
+        "text": "(1;−1;3)"
+      }
+    ],
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "scoring_rule": "EXACT_OPTION_SET",
+      "correct_option_ids": [
+        "B"
+      ],
+      "auto_grade": false
+    },
+    "answer_key": "(1;3;3)",
+    "stem": "Từ A=(3;1;−1), tổng các vectơ dịch chuyển là (−2;2;4). Điểm cuối B là?",
+    "worked_solution": "B=A+vectơ tổng=(1;3;3). Vectơ AB=B−A.",
+    "hints": [],
+    "rubric": "",
+    "exercise_type": "INTERACTIVE",
+    "item_id": "THPT-G12-R5-EXP-A2-C2",
+    "content_version": "R5-7a7c1ad719fa3528",
+    "skill_ids": [
+      "G12-CHII-B07-O04"
+    ],
+    "source": {
+      "review_code": "SLM-SIX-CHAPTERS-R5",
+      "review_sha256": "9ab5318e2374cfb5569da1232b89ac8a34f9e598e9a050735cded253c722ea80",
+      "r5_item_id": "DRAFT-SLM6-12-exp-a2-C2",
+      "r5_normalized_sha256": "7a7c1ad719fa352896326ab44590b30fb8c8967ecde50fbf04c7522a74f7e4c5"
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "exposure": "PUBLIC_CLIENT_SELF_CHECK_NO_MASTERY"
+  },
+  {
+    "options": [
+      {
+        "id": "A",
+        "text": "19"
+      },
+      {
+        "id": "B",
+        "text": "12"
+      },
+      {
+        "id": "C",
+        "text": "13"
+      },
+      {
+        "id": "D",
+        "text": "7"
+      }
+    ],
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "scoring_rule": "EXACT_OPTION_SET",
+      "correct_option_ids": [
+        "C"
+      ],
+      "auto_grade": false
+    },
+    "answer_key": "13",
+    "stem": "Ba vectơ cạnh chung gốc của hình hộp là (3;0;0), (0;4;0), (0;0;12). Độ dài đường chéo từ gốc chung?",
+    "worked_solution": "Vectơ tổng (3;4;12), độ dài \\(\\sqrt{9+16+144}=13\\), không cộng độ dài cạnh.",
+    "hints": [],
+    "rubric": "",
+    "exercise_type": "INTERACTIVE",
+    "item_id": "THPT-G12-R5-EXP-A2-C3",
+    "content_version": "R5-5dd9a1918830acbe",
+    "skill_ids": [
+      "G12-CHII-B08-O05"
+    ],
+    "source": {
+      "review_code": "SLM-SIX-CHAPTERS-R5",
+      "review_sha256": "9ab5318e2374cfb5569da1232b89ac8a34f9e598e9a050735cded253c722ea80",
+      "r5_item_id": "DRAFT-SLM6-12-exp-a2-C3",
+      "r5_normalized_sha256": "5dd9a1918830acbec3e862b4927f3eba9812224b5b95bc681bbb0b50ccfae918"
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "exposure": "PUBLIC_CLIENT_SELF_CHECK_NO_MASTERY"
+  },
+  {
+    "options": [
+      {
+        "id": "A",
+        "text": "16"
+      },
+      {
+        "id": "B",
+        "text": "16,67"
+      },
+      {
+        "id": "C",
+        "text": "17,33"
+      },
+      {
+        "id": "D",
+        "text": "18"
+      }
+    ],
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "scoring_rule": "EXACT_OPTION_SET",
+      "correct_option_ids": [
+        "B"
+      ],
+      "auto_grade": false
+    },
+    "answer_key": "16,67",
+    "stem": "Ba khoảng [14;16), [16;18), [18;20) có tần số 2,3,1. Trung bình ghép nhóm gần đúng?",
+    "worked_solution": "(2×15+3×17+1×19)/6=100/6≈16,67.",
+    "hints": [],
+    "rubric": "",
+    "exercise_type": "INTERACTIVE",
+    "item_id": "THPT-G12-R5-EXP-A3-C1",
+    "content_version": "R5-3871487b505c43c8",
+    "skill_ids": [
+      "G12-R5-EXP-GROUPED-MEAN"
+    ],
+    "source": {
+      "review_code": "SLM-SIX-CHAPTERS-R5",
+      "review_sha256": "9ab5318e2374cfb5569da1232b89ac8a34f9e598e9a050735cded253c722ea80",
+      "r5_item_id": "DRAFT-SLM6-12-exp-a3-C1",
+      "r5_normalized_sha256": "3871487b505c43c853de14a3c9099056e9f0bf52af506ae6823bd94b79b43d22"
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "exposure": "PUBLIC_CLIENT_SELF_CHECK_NO_MASTERY"
+  },
+  {
+    "options": [
+      {
+        "id": "A",
+        "text": "P=12, Q=4"
+      },
+      {
+        "id": "B",
+        "text": "P=24, Q=20"
+      },
+      {
+        "id": "C",
+        "text": "P=4, Q=12"
+      },
+      {
+        "id": "D",
+        "text": "Bằng nhau"
+      }
+    ],
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "scoring_rule": "EXACT_OPTION_SET",
+      "correct_option_ids": [
+        "A"
+      ],
+      "auto_grade": false
+    },
+    "answer_key": "P=12, Q=4",
+    "stem": "Hai mẫu có cùng kích thước và cùng trung bình. Mẫu P có min=12, max=24; mẫu Q có min=16, max=20. Khoảng biến thiên?",
+    "worked_solution": "Khoảng biến thiên là max−min, nên 12 và 4. Trung bình bằng nhau không bảo đảm phân tán bằng nhau.",
+    "hints": [],
+    "rubric": "",
+    "exercise_type": "INTERACTIVE",
+    "item_id": "THPT-G12-R5-EXP-A3-C2",
+    "content_version": "R5-56065146fdc90af8",
+    "skill_ids": [
+      "G12-CHIII-B09-O02"
+    ],
+    "source": {
+      "review_code": "SLM-SIX-CHAPTERS-R5",
+      "review_sha256": "9ab5318e2374cfb5569da1232b89ac8a34f9e598e9a050735cded253c722ea80",
+      "r5_item_id": "DRAFT-SLM6-12-exp-a3-C2",
+      "r5_normalized_sha256": "56065146fdc90af8e8386a7d3e6d3e2a3f760c81673c8cf5f316be7f7833fcdf"
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "exposure": "PUBLIC_CLIENT_SELF_CHECK_NO_MASTERY"
+  },
+  {
+    "options": [
+      {
+        "id": "A",
+        "text": "Trung bình gốc không đổi"
+      },
+      {
+        "id": "B",
+        "text": "Trung bình ghép nhóm theo cùng các khoảng không đổi"
+      },
+      {
+        "id": "C",
+        "text": "Khoảng biến thiên gốc chắc chắn đổi"
+      },
+      {
+        "id": "D",
+        "text": "Tần số [16;18) giảm"
+      }
+    ],
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "scoring_rule": "EXACT_OPTION_SET",
+      "correct_option_ids": [
+        "B"
+      ],
+      "auto_grade": false
+    },
+    "answer_key": "Trung bình ghép nhóm theo cùng các khoảng không đổi",
+    "stem": "Một số đo từ 17,1 thành 17,8, cả hai trong khoảng [16;18); các số liệu khác không đổi. Kết quả nào chắc chắn?",
+    "worked_solution": "Tần số không đổi và trung điểm đại diện vẫn bằng 17, nên trung bình ghép nhóm không đổi.",
+    "hints": [],
+    "rubric": "",
+    "exercise_type": "INTERACTIVE",
+    "item_id": "THPT-G12-R5-EXP-A3-C3",
+    "content_version": "R5-50d6749fb3365bea",
+    "skill_ids": [
+      "G12-CHIII-B09-O01"
+    ],
+    "source": {
+      "review_code": "SLM-SIX-CHAPTERS-R5",
+      "review_sha256": "9ab5318e2374cfb5569da1232b89ac8a34f9e598e9a050735cded253c722ea80",
+      "r5_item_id": "DRAFT-SLM6-12-exp-a3-C3",
+      "r5_normalized_sha256": "50d6749fb3365beaba2895553288336a6cc6398e078e93cf87b550ec2d7d85f8"
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "exposure": "PUBLIC_CLIENT_SELF_CHECK_NO_MASTERY"
+  },
+  {
+    "options": [
+      {
+        "id": "A",
+        "text": "−3"
+      },
+      {
+        "id": "B",
+        "text": "−2"
+      },
+      {
+        "id": "C",
+        "text": "0"
+      },
+      {
+        "id": "D",
+        "text": "2"
+      }
+    ],
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "scoring_rule": "EXACT_OPTION_SET",
+      "correct_option_ids": [
+        "B"
+      ],
+      "auto_grade": false
+    },
+    "answer_key": "−2",
+    "stem": "Giá trị nhỏ nhất của \\(f(x)=x^3-3x\\) trên [0;2] là?",
+    "worked_solution": "f′=3x²−3, điểm tới hạn x=1; f(0)=0, f(1)=−2, f(2)=2. Min bằng −2.",
+    "hints": [],
+    "rubric": "",
+    "exercise_type": "INTERACTIVE",
+    "item_id": "THPT-G12-R5-YEAR-Y1-C1",
+    "content_version": "R5-47ba740cbc3359d0",
+    "skill_ids": [
+      "G12-B02-CRITICAL_END_POINTS"
+    ],
+    "source": {
+      "review_code": "SLM-SIX-CHAPTERS-R5",
+      "review_sha256": "9ab5318e2374cfb5569da1232b89ac8a34f9e598e9a050735cded253c722ea80",
+      "r5_item_id": "DRAFT-SLM6-12-year-y1-C1",
+      "r5_normalized_sha256": "47ba740cbc3359d08400e09ae4c3827a0a88cae09e1b1fa5a68612128ab5a12a"
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "exposure": "PUBLIC_CLIENT_SELF_CHECK_NO_MASTERY"
+  },
+  {
+    "options": [
+      {
+        "id": "A",
+        "text": "4"
+      },
+      {
+        "id": "B",
+        "text": "6"
+      },
+      {
+        "id": "C",
+        "text": "8"
+      },
+      {
+        "id": "D",
+        "text": "10"
+      }
+    ],
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "scoring_rule": "EXACT_OPTION_SET",
+      "correct_option_ids": [
+        "B"
+      ],
+      "auto_grade": false
+    },
+    "answer_key": "6",
+    "stem": "\\(\\int_1^3(2x-1)\\,dx\\) bằng?",
+    "worked_solution": "Nguyên hàm x²−x. Tại 3 là 6, tại 1 là 0, hiệu bằng 6.",
+    "hints": [],
+    "rubric": "",
+    "exercise_type": "INTERACTIVE",
+    "item_id": "THPT-G12-R5-YEAR-Y2-C1",
+    "content_version": "R5-649f84e9844ce204",
+    "skill_ids": [
+      "G12-CHIV-B12-O02"
+    ],
+    "source": {
+      "review_code": "SLM-SIX-CHAPTERS-R5",
+      "review_sha256": "9ab5318e2374cfb5569da1232b89ac8a34f9e598e9a050735cded253c722ea80",
+      "r5_item_id": "DRAFT-SLM6-12-year-y2-C1",
+      "r5_normalized_sha256": "649f84e9844ce204c02333daa86cf9389cdb2499a61edb238270a7573640776b"
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "exposure": "PUBLIC_CLIENT_SELF_CHECK_NO_MASTERY"
+  },
+  {
+    "options": [
+      {
+        "id": "A",
+        "text": "1,5 m"
+      },
+      {
+        "id": "B",
+        "text": "2 m"
+      },
+      {
+        "id": "C",
+        "text": "2,5 m"
+      },
+      {
+        "id": "D",
+        "text": "3 m"
+      }
+    ],
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "scoring_rule": "EXACT_OPTION_SET",
+      "correct_option_ids": [
+        "C"
+      ],
+      "auto_grade": false
+    },
+    "answer_key": "2,5 m",
+    "stem": "Vận tốc \\(v(t)=2-t\\) (m/s) từ t=0 đến t=3. Quãng đường là?",
+    "worked_solution": "Đổi dấu tại 2. Diện tích hai tam giác: 2×2/2 + 1×1/2 = 2,5 m; độ dời là 1,5 m.",
+    "hints": [],
+    "rubric": "",
+    "exercise_type": "INTERACTIVE",
+    "item_id": "THPT-G12-R5-YEAR-Y3-C1",
+    "content_version": "R5-01f1543ff99ffa2d",
+    "skill_ids": [
+      "G12-CHIV-B12-O05",
+      "G12-CHIV-B12-O07"
+    ],
+    "source": {
+      "review_code": "SLM-SIX-CHAPTERS-R5",
+      "review_sha256": "9ab5318e2374cfb5569da1232b89ac8a34f9e598e9a050735cded253c722ea80",
+      "r5_item_id": "DRAFT-SLM6-12-year-y3-C1",
+      "r5_normalized_sha256": "01f1543ff99ffa2dff910537cbca19160ead3c9aeca34e283d1e05f96dd128aa"
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "exposure": "PUBLIC_CLIENT_SELF_CHECK_NO_MASTERY"
+  },
+  {
+    "options": [
+      {
+        "id": "A",
+        "text": "2x−y+3z−8=0"
+      },
+      {
+        "id": "B",
+        "text": "2x−y+3z+8=0"
+      },
+      {
+        "id": "C",
+        "text": "x−2y+3z−8=0"
+      },
+      {
+        "id": "D",
+        "text": "2x+y+3z−7=0"
+      }
+    ],
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "scoring_rule": "EXACT_OPTION_SET",
+      "correct_option_ids": [
+        "A"
+      ],
+      "auto_grade": false
+    },
+    "answer_key": "2x−y+3z−8=0",
+    "stem": "Mặt phẳng qua \\(A(1;0;2)\\) có pháp tuyến (2;−1;3) là?",
+    "worked_solution": "Dùng 2(x−1)−(y−0)+3(z−2)=0 ⇒ 2x−y+3z−8=0.",
+    "hints": [],
+    "rubric": "",
+    "exercise_type": "INTERACTIVE",
+    "item_id": "THPT-G12-R5-YEAR-Y4-C1",
+    "content_version": "R5-4a73dd7c16b90128",
+    "skill_ids": [
+      "G12-CHV-B14-O02"
+    ],
+    "source": {
+      "review_code": "SLM-SIX-CHAPTERS-R5",
+      "review_sha256": "9ab5318e2374cfb5569da1232b89ac8a34f9e598e9a050735cded253c722ea80",
+      "r5_item_id": "DRAFT-SLM6-12-year-y4-C1",
+      "r5_normalized_sha256": "4a73dd7c16b90128c76a20f6474f10bd577cb2ba3c801880e32b692ca5e79fa0"
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "exposure": "PUBLIC_CLIENT_SELF_CHECK_NO_MASTERY"
+  },
+  {
+    "options": [
+      {
+        "id": "A",
+        "text": "0"
+      },
+      {
+        "id": "B",
+        "text": "1"
+      },
+      {
+        "id": "C",
+        "text": "2"
+      },
+      {
+        "id": "D",
+        "text": "4"
+      }
+    ],
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "scoring_rule": "EXACT_OPTION_SET",
+      "correct_option_ids": [
+        "B"
+      ],
+      "auto_grade": false
+    },
+    "answer_key": "1",
+    "stem": "Hai nhóm [0;2), [2;4) có tần số bằng nhau. Phương sai ghép nhóm (chia cho N) bằng?",
+    "worked_solution": "Trung điểm 1 và 3, trung bình 2; bình phương lệch mỗi bên là 1, phương sai bằng 1.",
+    "hints": [],
+    "rubric": "",
+    "exercise_type": "INTERACTIVE",
+    "item_id": "THPT-G12-R5-YEAR-Y5-C1",
+    "content_version": "R5-e5812408a74eb2b7",
+    "skill_ids": [
+      "G12-CHIII-B10-O02"
+    ],
+    "source": {
+      "review_code": "SLM-SIX-CHAPTERS-R5",
+      "review_sha256": "9ab5318e2374cfb5569da1232b89ac8a34f9e598e9a050735cded253c722ea80",
+      "r5_item_id": "DRAFT-SLM6-12-year-y5-C1",
+      "r5_normalized_sha256": "e5812408a74eb2b77a1d2d69fc51378a05eaf58cee9d39833e972d824e937b0e"
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "exposure": "PUBLIC_CLIENT_SELF_CHECK_NO_MASTERY"
+  },
+  {
+    "options": [
+      {
+        "id": "A",
+        "text": "1/3"
+      },
+      {
+        "id": "B",
+        "text": "2/3"
+      },
+      {
+        "id": "C",
+        "text": "0,4"
+      },
+      {
+        "id": "D",
+        "text": "0,03"
+      }
+    ],
+    "interaction": {
+      "type": "SINGLE_CHOICE",
+      "scoring_rule": "EXACT_OPTION_SET",
+      "correct_option_ids": [
+        "B"
+      ],
+      "auto_grade": false
+    },
+    "answer_key": "2/3",
+    "stem": "Hai dây chuyền A/B đóng góp 60%/40% sản lượng, tỉ lệ lỗi lần lượt 1%/3%. Chọn ngẫu nhiên một sản phẩm lỗi; xác suất sản phẩm từ B?",
+    "worked_solution": "P(B∩lỗi)=0,4×0,03=0,012; P(lỗi)=0,6×0,01+0,012=0,018; Bayes cho 2/3.",
+    "hints": [],
+    "rubric": "",
+    "exercise_type": "INTERACTIVE",
+    "item_id": "THPT-G12-R5-YEAR-Y6-C1",
+    "content_version": "R5-037606e2179742f6",
+    "skill_ids": [
+      "G12-CHVI-B19-O07"
+    ],
+    "source": {
+      "review_code": "SLM-SIX-CHAPTERS-R5",
+      "review_sha256": "9ab5318e2374cfb5569da1232b89ac8a34f9e598e9a050735cded253c722ea80",
+      "r5_item_id": "DRAFT-SLM6-12-year-y6-C1",
+      "r5_normalized_sha256": "037606e2179742f6f756a88a696b660d3980336ba1ee104ac811878e90e83079"
+    },
+    "status": "AUTHOR_INTERACTION_CANDIDATE",
+    "exposure": "PUBLIC_CLIENT_SELF_CHECK_NO_MASTERY"
+  }
+]

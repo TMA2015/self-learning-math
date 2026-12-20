@@ -150,6 +150,14 @@ function provePublishedSource(git,head="HEAD"){
   prior.set(file,"100644 blob "+approved);
  }
  const now=protectedTree(git("ls-tree","-r","-z",head));
+ if(now.some(([f])=>f==="prototypes/thpt/shared-items/exercise-bank/items/sgk-six-chapters-r5.json")){
+  const {pins}=require("./sgk-r5-approved.json");
+  for(const [file,original,approved] of pins){
+   if(original===null)assert(!prior.has(file),"Unexpected old R5 path: "+file);
+   else assert.equal(prior.get(file),"100644 blob "+original,"Unexpected original R5 pin: "+file);
+   prior.set(file,"100644 blob "+approved);
+  }
+ }
  assert.deepEqual(now,[...prior].sort((a,b)=>a[0].localeCompare(b[0])),"Published THPT source/asset/receipt/bank changed: route to source approval, do not reuse prior source verdict");
  return {snapshot:PUBLISHED_SOURCE,head:git("rev-parse",head).trim(),inputs:now.length};
 }

@@ -1319,6 +1319,29 @@ def on_post_page(output, page, config, **kwargs):
     # Isolated SGK pilot build only until exact consumer/QA and publish scope
     # are approved. Production and other SGK chapters remain unchanged.
     import os
+    if src.startswith("thpt-preview/sgk/lop-") and _sgk_preview_enabled("SLM_SGK_R5_PREVIEW"):
+        module = _topic_bank_module()
+        profile = module.sgk_r5_routes().get(src)
+        if profile:
+            if profile not in _SGK_G10_CANDIDATES:
+                _SGK_G10_CANDIDATES[profile] = module.build_sgk_r5_chapter_candidate(*profile)
+            record = dict(_SGK_G10_CANDIDATES[profile], status="SGK_PUBLIC_BANK")
+            payload = json.dumps(record, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+            payload = payload.replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
+            if output.count("</body>") != 1 or 'id="slm-sgk-public-bank"' in output:
+                raise RuntimeError("SGK R5 projection boundary mismatch: " + src)
+            from pathlib import Path
+            import hashlib
+            root = Path(__file__).resolve().parents[1] / "docs"
+            for name in ("thpt-golden-runtime-v1.js", "thpt-topic01-release-tabs-v1.js"):
+                asset = "assets/javascripts/" + name
+                version = hashlib.sha256((root / asset).read_bytes()).hexdigest()[:16]
+                rx = r'(src="[^"]*' + re.escape(asset) + r')(?:\?v=[a-f0-9]{16})?"'
+                output, count = re.subn(rx, lambda m: m[1] + "?v=" + version + '"', output)
+                if count != 1:
+                    raise RuntimeError("SGK R5 cache binding mismatch: " + src + " " + name)
+            tag = '<script type="application/json" id="slm-sgk-public-bank" data-slm-bank-profile="SIX_CHAPTERS_R5">'
+            return output.replace("</body>", tag + payload + '</script></body>', 1)
     if src == "thpt-preview/sgk/lop-10/on-tap-cuoi-nam/tu-kiem-tra.md" and _sgk_preview_enabled("SLM_SGK_G10_END_BATCH_PREVIEW"):
         record = dict(_topic_bank_module().build_sgk_g10_year_end_candidate(), status="SGK_PUBLIC_BANK")
         payload = json.dumps(record, ensure_ascii=False, sort_keys=True, separators=(",", ":"))

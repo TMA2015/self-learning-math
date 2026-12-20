@@ -1,7 +1,3 @@
-# Toán 11 · Bài tập ôn tập cuối năm
+# Lớp 11 · Chương XI — Ôn tập cuối năm
 
-<div class="thpt-r4-screen" data-thpt-r4>
-<nav class="thpt-r4-lesson-tabs" aria-label="Điều hướng ôn tập"><a href="../">Về tổng quan</a><a href="../luyen-tap-on-tap-cuoi-nam/">Luyện tập cuối năm</a><a href="../tu-kiem-tra/">Tự kiểm tra cuối năm</a></nav>
-<p>Ôn lại phương pháp và xem ví dụ theo mười chủ điểm, rồi chọn phần muốn luyện.</p>
-<div data-g11-supp-view="YEAR" aria-live="polite"><p>Đang mở nội dung ôn tập...</p></div>
-</div>
+<div class="thpt-r4-screen" data-thpt-r4><p class="thpt-r4-lead">Ôn lại các kiến thức trọng tâm trong năm, xem ví dụ tổng hợp rồi luyện tập và tự kiểm tra.</p><nav class="thpt-r4-lesson-tabs" aria-label="Học và luyện Chương XI"><a href="../luyen-tap-on-tap-cuoi-nam/">Luyện tập</a><a href="../tu-kiem-tra/">Tự kiểm tra cuối chương</a></nav><div class="thpt-r4-grid"><a data-slm-r3-catalog-card="1" class="thpt-r4-tile" href="ly-thuyet/"><div class="slm-r3-catalog-head"><span class="slm-r3-catalog-num">1</span><div class="slm-r3-catalog-copy"><strong>Lý thuyết · Ôn tập cuối năm</strong></div></div><div class="slm-r3-catalog-foot"><small>Lượng giác; Dãy số; Giới hạn và liên tục; Hàm mũ và lôgarit; Đạo hàm; Quan hệ vuông góc và khoảng cách; Thể tích; Dữ liệu ghép nhóm; Xác suất; Phối hợp kiến thức liên chương</small><span class="slm-r3-catalog-cta">Học kiến thức</span></div></a></div></div>

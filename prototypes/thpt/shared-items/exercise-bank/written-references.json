@@ -7740,5 +7740,1015 @@
     "status": "AUTHOR_WRITTEN_CANDIDATE_SOURCE_REVIEWED",
     "author_review_note": "Explicit uniform draw assumption; conditional 2/3, marginal 4/7, not independent. Candidate source amended, targeted math checked; final scoped Q18/PED and projection regeneration pending. R00 historical PASS preserved, receipt 3b5b7f70e3b68895fd976a265ae6f454f774e1cc.",
     "review_note": "DELTA07: Q18_AUTHOR_SELF_VERIFIED for affected Written content only, based on historical S1/outcome/academic/PED evidence and exact source delta; Uniform sampling without replacement; conditional 2/3, marginal 4/7 by total probability, unequal so dependent; /5 accepts symmetry. Stem, source, skill, ID and placements preserved; public unscored, projection/reveal QA remains RELEASE. No global CONTENT_READY. Historical #735 receipt blob 3b5b7f70e3b68895fd976a265ae6f454f774e1cc (original 7274cb3a6c35627f0e23574709cf5cdc355ab46a); exact five-section diff."
+  },
+  {
+    "item_id": "THPT-G10-R5-EXP-W-A1-TASK-1",
+    "content_version": "R5-9468949da42ecbc5",
+    "exercise_type": "WRITTEN",
+    "auto_grade": false,
+    "source": {
+      "review_code": "SLM-SIX-CHAPTERS-R5",
+      "review_sha256": "9ab5318e2374cfb5569da1232b89ac8a34f9e598e9a050735cded253c722ea80",
+      "r5_item_id": "local-10-a1-task-1",
+      "r5_normalized_sha256": "9468949da42ecbc5e161cc6de42db868f04067c509b7e3fed0636682f7ea733c",
+      "historical_path": "docs/thpt-preview/sgk/lop-10/bo-sung/tai-chinh.md",
+      "historical_blob": "d53f1e0ddb936ff6e9aa0a982b10d8b0ec55f086",
+      "path": "prototypes/thpt/shared-items/exercise-bank/written/sgk-six-chapters-r5.json",
+      "blob": "5b9ccdc21185c715a86aa461b5e8a94cc8ca6750"
+    },
+    "kind": "WRITTEN_REFERENCE_ONLY",
+    "status": "AUTHOR_WRITTEN_CANDIDATE_SOURCE_REVIEWED"
+  },
+  {
+    "item_id": "THPT-G10-R5-EXP-W-EXP-A1-P2",
+    "content_version": "R5-6c6ba922a7bd83c8",
+    "exercise_type": "WRITTEN",
+    "auto_grade": false,
+    "source": {
+      "review_code": "SLM-SIX-CHAPTERS-R5",
+      "review_sha256": "9ab5318e2374cfb5569da1232b89ac8a34f9e598e9a050735cded253c722ea80",
+      "r5_item_id": "DRAFT-SLM6-10-exp-a1-P2",
+      "r5_normalized_sha256": "6c6ba922a7bd83c8f4935e7f7d9d1e46423bc9e890752ac5f4abc25c98f98fa3",
+      "r5_figures": {
+        "r5-cf75293aaa34a9dac8fc": {
+          "file": "r5-cf75293aaa34a9dac8fc.png",
+          "sha256": "cf75293aaa34a9dac8fcd6e197b6dcbd960916f39ea94a5785feadb2c4126cad",
+          "alt": "Biểu đồ đường bốn mốc 100, 112, 104, 110",
+          "caption": "Đoạn 2→3 giảm; từ mốc 1→4 tăng."
+        }
+      },
+      "path": "prototypes/thpt/shared-items/exercise-bank/written/sgk-six-chapters-r5.json",
+      "blob": "5b9ccdc21185c715a86aa461b5e8a94cc8ca6750"
+    },
+    "kind": "WRITTEN_REFERENCE_ONLY",
+    "status": "AUTHOR_WRITTEN_CANDIDATE_SOURCE_REVIEWED"
+  },
+  {
+    "item_id": "THPT-G10-R5-EXP-W-EXP-A1-P3",
+    "content_version": "R5-398c120253f18556",
+    "exercise_type": "WRITTEN",
+    "auto_grade": false,
+    "source": {
+      "review_code": "SLM-SIX-CHAPTERS-R5",
+      "review_sha256": "9ab5318e2374cfb5569da1232b89ac8a34f9e598e9a050735cded253c722ea80",
+      "r5_item_id": "DRAFT-SLM6-10-exp-a1-P3",
+      "r5_normalized_sha256": "398c120253f185567223693773cb010a83a534db47451e25a8c1908bfc01ebcc",
+      "path": "prototypes/thpt/shared-items/exercise-bank/written/sgk-six-chapters-r5.json",
+      "blob": "5b9ccdc21185c715a86aa461b5e8a94cc8ca6750"
+    },
+    "kind": "WRITTEN_REFERENCE_ONLY",
+    "status": "AUTHOR_WRITTEN_CANDIDATE_SOURCE_REVIEWED"
+  },
+  {
+    "item_id": "THPT-G10-R5-EXP-W-A2-TASK-1",
+    "content_version": "R5-4fbcf9b36707f1bf",
+    "exercise_type": "WRITTEN",
+    "auto_grade": false,
+    "source": {
+      "review_code": "SLM-SIX-CHAPTERS-R5",
+      "review_sha256": "9ab5318e2374cfb5569da1232b89ac8a34f9e598e9a050735cded253c722ea80",
+      "r5_item_id": "local-10-a2-task-1",
+      "r5_normalized_sha256": "4fbcf9b36707f1bf18d1a0bd3f228539b048f9f9c2cdd57cfaa27dfe974f97f7",
+      "historical_path": "docs/thpt-preview/sgk/lop-10/bo-sung/mang-xa-hoi.md",
+      "historical_blob": "e7e9e2a1689d34287812ec23396eeb1eefd1c211",
+      "path": "prototypes/thpt/shared-items/exercise-bank/written/sgk-six-chapters-r5.json",
+      "blob": "5b9ccdc21185c715a86aa461b5e8a94cc8ca6750"
+    },
+    "kind": "WRITTEN_REFERENCE_ONLY",
+    "status": "AUTHOR_WRITTEN_CANDIDATE_SOURCE_REVIEWED"
+  },
+  {
+    "item_id": "THPT-G10-R5-EXP-W-EXP-A2-P2",
+    "content_version": "R5-98b1233174cb09f0",
+    "exercise_type": "WRITTEN",
+    "auto_grade": false,
+    "source": {
+      "review_code": "SLM-SIX-CHAPTERS-R5",
+      "review_sha256": "9ab5318e2374cfb5569da1232b89ac8a34f9e598e9a050735cded253c722ea80",
+      "r5_item_id": "DRAFT-SLM6-10-exp-a2-P2",
+      "r5_normalized_sha256": "98b1233174cb09f0144c97f5bb600ad391b1d0a628ea4efd2ce48eb13a00b212",
+      "r5_figures": {
+        "r5-efe8457662327a60f88b": {
+          "file": "r5-efe8457662327a60f88b.png",
+          "sha256": "efe8457662327a60f88bbccb5446e992198bb5a2d8a86afbc8c07e20ab918f4a",
+          "alt": "Biểu đồ cột ghép: nhóm A 80 và 60 phần trăm; B 60 và 40 phần trăm",
+          "caption": "Hai cột mỗi nhóm; mỗi tỉ lệ tính trên 5 người."
+        }
+      },
+      "path": "prototypes/thpt/shared-items/exercise-bank/written/sgk-six-chapters-r5.json",
+      "blob": "5b9ccdc21185c715a86aa461b5e8a94cc8ca6750"
+    },
+    "kind": "WRITTEN_REFERENCE_ONLY",
+    "status": "AUTHOR_WRITTEN_CANDIDATE_SOURCE_REVIEWED"
+  },
+  {
+    "item_id": "THPT-G10-R5-EXP-W-EXP-A2-P3",
+    "content_version": "R5-10c4aa571cf619ce",
+    "exercise_type": "WRITTEN",
+    "auto_grade": false,
+    "source": {
+      "review_code": "SLM-SIX-CHAPTERS-R5",
+      "review_sha256": "9ab5318e2374cfb5569da1232b89ac8a34f9e598e9a050735cded253c722ea80",
+      "r5_item_id": "DRAFT-SLM6-10-exp-a2-P3",
+      "r5_normalized_sha256": "10c4aa571cf619ce0e27351cb59248d26d89557c5a5b7b0d33def26db416b7b4",
+      "path": "prototypes/thpt/shared-items/exercise-bank/written/sgk-six-chapters-r5.json",
+      "blob": "5b9ccdc21185c715a86aa461b5e8a94cc8ca6750"
+    },
+    "kind": "WRITTEN_REFERENCE_ONLY",
+    "status": "AUTHOR_WRITTEN_CANDIDATE_SOURCE_REVIEWED"
+  },
+  {
+    "item_id": "THPT-G10-R5-EXP-W-A3-TASK-1",
+    "content_version": "R5-df224f784ccf26a1",
+    "exercise_type": "WRITTEN",
+    "auto_grade": false,
+    "source": {
+      "review_code": "SLM-SIX-CHAPTERS-R5",
+      "review_sha256": "9ab5318e2374cfb5569da1232b89ac8a34f9e598e9a050735cded253c722ea80",
+      "r5_item_id": "local-10-a3-task-1",
+      "r5_normalized_sha256": "df224f784ccf26a1360ce81648c444b61f5c49cedd4c340a94830030418f7f5a",
+      "historical_path": "docs/thpt-preview/sgk/lop-10/bo-sung/hinh-hoc.md",
+      "historical_blob": "b2686356c80a5e9604981e02f51a7c5785e75a95",
+      "r5_figures": {
+        "r5-b563bf13cd15c24cfe1c": {
+          "file": "r5-b563bf13cd15c24cfe1c.png",
+          "sha256": "b563bf13cd15c24cfe1c823bd968c89bc8c0a9d439d7b4f55e5d173732f71614",
+          "alt": "Elip tâm (1;0), tiêu điểm A và B, điểm M(0;1,5)",
+          "caption": "Tổng MA+MB=4 cm. Điểm M là một mẫu không phải đỉnh."
+        }
+      },
+      "path": "prototypes/thpt/shared-items/exercise-bank/written/sgk-six-chapters-r5.json",
+      "blob": "5b9ccdc21185c715a86aa461b5e8a94cc8ca6750"
+    },
+    "kind": "WRITTEN_REFERENCE_ONLY",
+    "status": "AUTHOR_WRITTEN_CANDIDATE_SOURCE_REVIEWED"
+  },
+  {
+    "item_id": "THPT-G10-R5-EXP-W-EXP-A3-P2",
+    "content_version": "R5-f7208567552afcb9",
+    "exercise_type": "WRITTEN",
+    "auto_grade": false,
+    "source": {
+      "review_code": "SLM-SIX-CHAPTERS-R5",
+      "review_sha256": "9ab5318e2374cfb5569da1232b89ac8a34f9e598e9a050735cded253c722ea80",
+      "r5_item_id": "DRAFT-SLM6-10-exp-a3-P2",
+      "r5_normalized_sha256": "f7208567552afcb981c96f542cb2b3f3da1705151bdcb8c9ada7712f4d5dbc15",
+      "r5_figures": {
+        "r5-8ae27ce6a5925d1200a0": {
+          "file": "r5-8ae27ce6a5925d1200a0.png",
+          "sha256": "8ae27ce6a5925d1200a089abd22e7a9b05b9d1e8e2fcf796e055f0ef6f33bfb2",
+          "alt": "Hypebol tâm (3;0), hai nhánh, điểm M(0;-2,5)",
+          "caption": "|MA−MB|=4 cm; hai nhánh đối xứng qua tâm I."
+        }
+      },
+      "path": "prototypes/thpt/shared-items/exercise-bank/written/sgk-six-chapters-r5.json",
+      "blob": "5b9ccdc21185c715a86aa461b5e8a94cc8ca6750"
+    },
+    "kind": "WRITTEN_REFERENCE_ONLY",
+    "status": "AUTHOR_WRITTEN_CANDIDATE_SOURCE_REVIEWED"
+  },
+  {
+    "item_id": "THPT-G10-R5-EXP-W-EXP-A3-P3",
+    "content_version": "R5-e1f29957f39f9057",
+    "exercise_type": "WRITTEN",
+    "auto_grade": false,
+    "source": {
+      "review_code": "SLM-SIX-CHAPTERS-R5",
+      "review_sha256": "9ab5318e2374cfb5569da1232b89ac8a34f9e598e9a050735cded253c722ea80",
+      "r5_item_id": "DRAFT-SLM6-10-exp-a3-P3",
+      "r5_normalized_sha256": "e1f29957f39f9057654fec913175af8d482b4f1f64e9d6eb8a99041f510f9a06",
+      "r5_figures": {
+        "r5-b3df6890ba0addf25a7c": {
+          "file": "r5-b3df6890ba0addf25a7c.png",
+          "sha256": "b3df6890ba0addf25a7c609aa510082ca17ad0c88b7023c937a045f03c59f050",
+          "alt": "Parabol y bình phương bằng 8x, tiêu điểm F, đường chuẩn và điểm P",
+          "caption": "PF=PH=4 cm; đường chuẩn x=−2."
+        }
+      },
+      "path": "prototypes/thpt/shared-items/exercise-bank/written/sgk-six-chapters-r5.json",
+      "blob": "5b9ccdc21185c715a86aa461b5e8a94cc8ca6750"
+    },
+    "kind": "WRITTEN_REFERENCE_ONLY",
+    "status": "AUTHOR_WRITTEN_CANDIDATE_SOURCE_REVIEWED"
+  },
+  {
+    "item_id": "THPT-G10-R5-EXP-W-A3-TASK-2",
+    "content_version": "R5-4caef0c65da37aba",
+    "exercise_type": "WRITTEN",
+    "auto_grade": false,
+    "source": {
+      "review_code": "SLM-SIX-CHAPTERS-R5",
+      "review_sha256": "9ab5318e2374cfb5569da1232b89ac8a34f9e598e9a050735cded253c722ea80",
+      "r5_item_id": "local-10-a3-task-2",
+      "r5_normalized_sha256": "4caef0c65da37aba3353d226dd1e32428bc6df78a46e1a06021122b27a5af8f6",
+      "historical_path": "docs/thpt-preview/sgk/lop-10/bo-sung/hinh-hoc.md",
+      "historical_blob": "b2686356c80a5e9604981e02f51a7c5785e75a95",
+      "path": "prototypes/thpt/shared-items/exercise-bank/written/sgk-six-chapters-r5.json",
+      "blob": "5b9ccdc21185c715a86aa461b5e8a94cc8ca6750"
+    },
+    "kind": "WRITTEN_REFERENCE_ONLY",
+    "status": "AUTHOR_WRITTEN_CANDIDATE_SOURCE_REVIEWED"
+  },
+  {
+    "item_id": "THPT-G10-R5-EXP-W-EXP-A3-P5",
+    "content_version": "R5-9dda5951c74e6387",
+    "exercise_type": "WRITTEN",
+    "auto_grade": false,
+    "source": {
+      "review_code": "SLM-SIX-CHAPTERS-R5",
+      "review_sha256": "9ab5318e2374cfb5569da1232b89ac8a34f9e598e9a050735cded253c722ea80",
+      "r5_item_id": "DRAFT-SLM6-10-exp-a3-P5",
+      "r5_normalized_sha256": "9dda5951c74e6387559bd4ffea6aab00611c50ff3b1783d7c6290f6ee96d244a",
+      "path": "prototypes/thpt/shared-items/exercise-bank/written/sgk-six-chapters-r5.json",
+      "blob": "5b9ccdc21185c715a86aa461b5e8a94cc8ca6750"
+    },
+    "kind": "WRITTEN_REFERENCE_ONLY",
+    "status": "AUTHOR_WRITTEN_CANDIDATE_SOURCE_REVIEWED"
+  },
+  {
+    "item_id": "THPT-G10-R5-EXP-W-A4-TASK-1",
+    "content_version": "R5-5afd0f838311fa1d",
+    "exercise_type": "WRITTEN",
+    "auto_grade": false,
+    "source": {
+      "review_code": "SLM-SIX-CHAPTERS-R5",
+      "review_sha256": "9ab5318e2374cfb5569da1232b89ac8a34f9e598e9a050735cded253c722ea80",
+      "r5_item_id": "local-10-a4-task-1",
+      "r5_normalized_sha256": "5afd0f838311fa1d65cda40ec5cc1432709b603cbca9eb113d7f8b63e40b2ee6",
+      "historical_path": "docs/thpt-preview/sgk/lop-10/bo-sung/uoc-tinh-quan-the.md",
+      "historical_blob": "747b983b88e18811ab79e3be3cb5d4176c9b8ce0",
+      "path": "prototypes/thpt/shared-items/exercise-bank/written/sgk-six-chapters-r5.json",
+      "blob": "5b9ccdc21185c715a86aa461b5e8a94cc8ca6750"
+    },
+    "kind": "WRITTEN_REFERENCE_ONLY",
+    "status": "AUTHOR_WRITTEN_CANDIDATE_SOURCE_REVIEWED"
+  },
+  {
+    "item_id": "THPT-G10-R5-EXP-W-EXP-A4-P2",
+    "content_version": "R5-e8c5cf934ab6bcc5",
+    "exercise_type": "WRITTEN",
+    "auto_grade": false,
+    "source": {
+      "review_code": "SLM-SIX-CHAPTERS-R5",
+      "review_sha256": "9ab5318e2374cfb5569da1232b89ac8a34f9e598e9a050735cded253c722ea80",
+      "r5_item_id": "DRAFT-SLM6-10-exp-a4-P2",
+      "r5_normalized_sha256": "e8c5cf934ab6bcc5f3885b1ab959ed24d6e25f9655ade39544665fb4385c7daf",
+      "path": "prototypes/thpt/shared-items/exercise-bank/written/sgk-six-chapters-r5.json",
+      "blob": "5b9ccdc21185c715a86aa461b5e8a94cc8ca6750"
+    },
+    "kind": "WRITTEN_REFERENCE_ONLY",
+    "status": "AUTHOR_WRITTEN_CANDIDATE_SOURCE_REVIEWED"
+  },
+  {
+    "item_id": "THPT-G10-R5-YEAR-W-WRITTEN-1",
+    "content_version": "R5-2e53c4896b38c143",
+    "exercise_type": "WRITTEN",
+    "auto_grade": false,
+    "source": {
+      "review_code": "SLM-SIX-CHAPTERS-R5",
+      "review_sha256": "9ab5318e2374cfb5569da1232b89ac8a34f9e598e9a050735cded253c722ea80",
+      "r5_item_id": "local-10-written-1",
+      "r5_normalized_sha256": "2e53c4896b38c14394ae5589cf55f9c7c5313c08f8c67fe424a72583e1449bdb",
+      "historical_path": "docs/thpt-preview/sgk/lop-10/on-tap-cuoi-nam/tu-luan.md",
+      "historical_blob": "f7e032afab0d6af3822a5b41f164cd3d1ac5c967",
+      "path": "prototypes/thpt/shared-items/exercise-bank/written/sgk-six-chapters-r5.json",
+      "blob": "5b9ccdc21185c715a86aa461b5e8a94cc8ca6750"
+    },
+    "kind": "WRITTEN_REFERENCE_ONLY",
+    "status": "AUTHOR_WRITTEN_CANDIDATE_SOURCE_REVIEWED"
+  },
+  {
+    "item_id": "THPT-G10-R5-YEAR-W-WRITTEN-2",
+    "content_version": "R5-a2e4f52d472033a0",
+    "exercise_type": "WRITTEN",
+    "auto_grade": false,
+    "source": {
+      "review_code": "SLM-SIX-CHAPTERS-R5",
+      "review_sha256": "9ab5318e2374cfb5569da1232b89ac8a34f9e598e9a050735cded253c722ea80",
+      "r5_item_id": "local-10-written-2",
+      "r5_normalized_sha256": "a2e4f52d472033a09a4c26d75f52c80bd4ea0313d5be0ea78373c115d6e9d2e0",
+      "historical_path": "docs/thpt-preview/sgk/lop-10/on-tap-cuoi-nam/tu-luan.md",
+      "historical_blob": "f7e032afab0d6af3822a5b41f164cd3d1ac5c967",
+      "path": "prototypes/thpt/shared-items/exercise-bank/written/sgk-six-chapters-r5.json",
+      "blob": "5b9ccdc21185c715a86aa461b5e8a94cc8ca6750"
+    },
+    "kind": "WRITTEN_REFERENCE_ONLY",
+    "status": "AUTHOR_WRITTEN_CANDIDATE_SOURCE_REVIEWED"
+  },
+  {
+    "item_id": "THPT-G10-R5-YEAR-W-WRITTEN-3",
+    "content_version": "R5-217dde4f46e2c3e4",
+    "exercise_type": "WRITTEN",
+    "auto_grade": false,
+    "source": {
+      "review_code": "SLM-SIX-CHAPTERS-R5",
+      "review_sha256": "9ab5318e2374cfb5569da1232b89ac8a34f9e598e9a050735cded253c722ea80",
+      "r5_item_id": "local-10-written-3",
+      "r5_normalized_sha256": "217dde4f46e2c3e4860805ebd81fcc7658a709ca5173ff0c669ab4bd88974f33",
+      "historical_path": "docs/thpt-preview/sgk/lop-10/on-tap-cuoi-nam/tu-luan.md",
+      "historical_blob": "f7e032afab0d6af3822a5b41f164cd3d1ac5c967",
+      "path": "prototypes/thpt/shared-items/exercise-bank/written/sgk-six-chapters-r5.json",
+      "blob": "5b9ccdc21185c715a86aa461b5e8a94cc8ca6750"
+    },
+    "kind": "WRITTEN_REFERENCE_ONLY",
+    "status": "AUTHOR_WRITTEN_CANDIDATE_SOURCE_REVIEWED"
+  },
+  {
+    "item_id": "THPT-G10-R5-YEAR-W-WRITTEN-4",
+    "content_version": "R5-66689f56017054e6",
+    "exercise_type": "WRITTEN",
+    "auto_grade": false,
+    "source": {
+      "review_code": "SLM-SIX-CHAPTERS-R5",
+      "review_sha256": "9ab5318e2374cfb5569da1232b89ac8a34f9e598e9a050735cded253c722ea80",
+      "r5_item_id": "local-10-written-4",
+      "r5_normalized_sha256": "66689f56017054e699a3967fc79479f51724be498fae830d4d0e4e817ad09423",
+      "historical_path": "docs/thpt-preview/sgk/lop-10/on-tap-cuoi-nam/tu-luan.md",
+      "historical_blob": "f7e032afab0d6af3822a5b41f164cd3d1ac5c967",
+      "path": "prototypes/thpt/shared-items/exercise-bank/written/sgk-six-chapters-r5.json",
+      "blob": "5b9ccdc21185c715a86aa461b5e8a94cc8ca6750"
+    },
+    "kind": "WRITTEN_REFERENCE_ONLY",
+    "status": "AUTHOR_WRITTEN_CANDIDATE_SOURCE_REVIEWED"
+  },
+  {
+    "item_id": "THPT-G10-R5-YEAR-W-WRITTEN-5",
+    "content_version": "R5-594f973384e6a34d",
+    "exercise_type": "WRITTEN",
+    "auto_grade": false,
+    "source": {
+      "review_code": "SLM-SIX-CHAPTERS-R5",
+      "review_sha256": "9ab5318e2374cfb5569da1232b89ac8a34f9e598e9a050735cded253c722ea80",
+      "r5_item_id": "local-10-written-5",
+      "r5_normalized_sha256": "594f973384e6a34d8eb0c7ac9c0febb6fbdbdb27d324e3a08676c64f8d107be2",
+      "historical_path": "docs/thpt-preview/sgk/lop-10/on-tap-cuoi-nam/tu-luan.md",
+      "historical_blob": "f7e032afab0d6af3822a5b41f164cd3d1ac5c967",
+      "path": "prototypes/thpt/shared-items/exercise-bank/written/sgk-six-chapters-r5.json",
+      "blob": "5b9ccdc21185c715a86aa461b5e8a94cc8ca6750"
+    },
+    "kind": "WRITTEN_REFERENCE_ONLY",
+    "status": "AUTHOR_WRITTEN_CANDIDATE_SOURCE_REVIEWED"
+  },
+  {
+    "item_id": "THPT-G10-R5-YEAR-W-WRITTEN-6",
+    "content_version": "R5-85644d0807129a1e",
+    "exercise_type": "WRITTEN",
+    "auto_grade": false,
+    "source": {
+      "review_code": "SLM-SIX-CHAPTERS-R5",
+      "review_sha256": "9ab5318e2374cfb5569da1232b89ac8a34f9e598e9a050735cded253c722ea80",
+      "r5_item_id": "local-10-written-6",
+      "r5_normalized_sha256": "85644d0807129a1ef43a9d8814fb5aa63faef948a1617424d2ae77505cb035c5",
+      "historical_path": "docs/thpt-preview/sgk/lop-10/on-tap-cuoi-nam/tu-luan.md",
+      "historical_blob": "f7e032afab0d6af3822a5b41f164cd3d1ac5c967",
+      "path": "prototypes/thpt/shared-items/exercise-bank/written/sgk-six-chapters-r5.json",
+      "blob": "5b9ccdc21185c715a86aa461b5e8a94cc8ca6750"
+    },
+    "kind": "WRITTEN_REFERENCE_ONLY",
+    "status": "AUTHOR_WRITTEN_CANDIDATE_SOURCE_REVIEWED"
+  },
+  {
+    "item_id": "THPT-G10-R5-YEAR-W-WRITTEN-7",
+    "content_version": "R5-f12dfb92f69d6a6a",
+    "exercise_type": "WRITTEN",
+    "auto_grade": false,
+    "source": {
+      "review_code": "SLM-SIX-CHAPTERS-R5",
+      "review_sha256": "9ab5318e2374cfb5569da1232b89ac8a34f9e598e9a050735cded253c722ea80",
+      "r5_item_id": "local-10-written-7",
+      "r5_normalized_sha256": "f12dfb92f69d6a6a5c8ea342d1e276f9a3f46c4d50ce38c7af30c6cf0678d799",
+      "historical_path": "docs/thpt-preview/sgk/lop-10/on-tap-cuoi-nam/tu-luan.md",
+      "historical_blob": "f7e032afab0d6af3822a5b41f164cd3d1ac5c967",
+      "path": "prototypes/thpt/shared-items/exercise-bank/written/sgk-six-chapters-r5.json",
+      "blob": "5b9ccdc21185c715a86aa461b5e8a94cc8ca6750"
+    },
+    "kind": "WRITTEN_REFERENCE_ONLY",
+    "status": "AUTHOR_WRITTEN_CANDIDATE_SOURCE_REVIEWED"
+  },
+  {
+    "item_id": "THPT-G10-R5-YEAR-W-WRITTEN-8",
+    "content_version": "R5-67299ae385c619e2",
+    "exercise_type": "WRITTEN",
+    "auto_grade": false,
+    "source": {
+      "review_code": "SLM-SIX-CHAPTERS-R5",
+      "review_sha256": "9ab5318e2374cfb5569da1232b89ac8a34f9e598e9a050735cded253c722ea80",
+      "r5_item_id": "local-10-written-8",
+      "r5_normalized_sha256": "67299ae385c619e295d7384424b08e4e6f3dc08daa2582098e5b9b6042d1f1ca",
+      "historical_path": "docs/thpt-preview/sgk/lop-10/on-tap-cuoi-nam/tu-luan.md",
+      "historical_blob": "f7e032afab0d6af3822a5b41f164cd3d1ac5c967",
+      "path": "prototypes/thpt/shared-items/exercise-bank/written/sgk-six-chapters-r5.json",
+      "blob": "5b9ccdc21185c715a86aa461b5e8a94cc8ca6750"
+    },
+    "kind": "WRITTEN_REFERENCE_ONLY",
+    "status": "AUTHOR_WRITTEN_CANDIDATE_SOURCE_REVIEWED"
+  },
+  {
+    "item_id": "THPT-G10-R5-YEAR-W-WRITTEN-9",
+    "content_version": "R5-4da222f737798c90",
+    "exercise_type": "WRITTEN",
+    "auto_grade": false,
+    "source": {
+      "review_code": "SLM-SIX-CHAPTERS-R5",
+      "review_sha256": "9ab5318e2374cfb5569da1232b89ac8a34f9e598e9a050735cded253c722ea80",
+      "r5_item_id": "local-10-written-9",
+      "r5_normalized_sha256": "4da222f737798c900faf8e513c4ea80b8b6b39585479f0bab76f819b93e474d9",
+      "historical_path": "docs/thpt-preview/sgk/lop-10/on-tap-cuoi-nam/tu-luan.md",
+      "historical_blob": "f7e032afab0d6af3822a5b41f164cd3d1ac5c967",
+      "path": "prototypes/thpt/shared-items/exercise-bank/written/sgk-six-chapters-r5.json",
+      "blob": "5b9ccdc21185c715a86aa461b5e8a94cc8ca6750"
+    },
+    "kind": "WRITTEN_REFERENCE_ONLY",
+    "status": "AUTHOR_WRITTEN_CANDIDATE_SOURCE_REVIEWED"
+  },
+  {
+    "item_id": "THPT-G11-R5-EXP-W-A1-TASK-1",
+    "content_version": "R5-643c31dd5cc18a07",
+    "exercise_type": "WRITTEN",
+    "auto_grade": false,
+    "source": {
+      "review_code": "SLM-SIX-CHAPTERS-R5",
+      "review_sha256": "9ab5318e2374cfb5569da1232b89ac8a34f9e598e9a050735cded253c722ea80",
+      "r5_item_id": "local-11-a1-task-1",
+      "r5_normalized_sha256": "643c31dd5cc18a07e867e9e68b492dfa4e4f19625e0dcd348de00daaf7ccf223",
+      "historical_path": "docs/thpt-preview/sgk/lop-11/bo-sung/tai-chinh-tich-luy.md",
+      "historical_blob": "4ef7dc557ccd1c71523053eb90b5709ecf99a44e",
+      "path": "prototypes/thpt/shared-items/exercise-bank/written/sgk-six-chapters-r5.json",
+      "blob": "5b9ccdc21185c715a86aa461b5e8a94cc8ca6750"
+    },
+    "kind": "WRITTEN_REFERENCE_ONLY",
+    "status": "AUTHOR_WRITTEN_CANDIDATE_SOURCE_REVIEWED"
+  },
+  {
+    "item_id": "THPT-G11-R5-EXP-W-A2-TASK-1",
+    "content_version": "R5-191af64c9209b6ca",
+    "exercise_type": "WRITTEN",
+    "auto_grade": false,
+    "source": {
+      "review_code": "SLM-SIX-CHAPTERS-R5",
+      "review_sha256": "9ab5318e2374cfb5569da1232b89ac8a34f9e598e9a050735cded253c722ea80",
+      "r5_item_id": "local-11-a2-task-1",
+      "r5_normalized_sha256": "191af64c9209b6ca885e32f0caf6ef0f65fb2f4424cc1cc4c3cb313849fdb020",
+      "historical_path": "docs/thpt-preview/sgk/lop-11/bo-sung/cang-mat-ngoai.md",
+      "historical_blob": "8a85e83c586b0946db44e184bfeaf580ec3a7527",
+      "path": "prototypes/thpt/shared-items/exercise-bank/written/sgk-six-chapters-r5.json",
+      "blob": "5b9ccdc21185c715a86aa461b5e8a94cc8ca6750"
+    },
+    "kind": "WRITTEN_REFERENCE_ONLY",
+    "status": "AUTHOR_WRITTEN_CANDIDATE_SOURCE_REVIEWED"
+  },
+  {
+    "item_id": "THPT-G11-R5-EXP-W-E01-APPLICATION",
+    "content_version": "R5-6341dc7142cd61ce",
+    "exercise_type": "WRITTEN",
+    "auto_grade": false,
+    "source": {
+      "review_code": "SLM-SIX-CHAPTERS-R5",
+      "review_sha256": "9ab5318e2374cfb5569da1232b89ac8a34f9e598e9a050735cded253c722ea80",
+      "r5_item_id": "local-11-E01-application",
+      "r5_normalized_sha256": "6341dc7142cd61cea605f188a96e9c22261a132db39d26f52343e4feba338b8e",
+      "historical_path": "docs/assets/data/thpt-g11-supplement-p99-p109-public-r00.json",
+      "historical_blob": "61d80e09d8971285c351c0967c00a035685fc0ea",
+      "path": "prototypes/thpt/shared-items/exercise-bank/written/sgk-six-chapters-r5.json",
+      "blob": "5b9ccdc21185c715a86aa461b5e8a94cc8ca6750"
+    },
+    "kind": "WRITTEN_REFERENCE_ONLY",
+    "status": "AUTHOR_WRITTEN_CANDIDATE_SOURCE_REVIEWED"
+  },
+  {
+    "item_id": "THPT-G11-R5-EXP-W-E02-APPLICATION",
+    "content_version": "R5-72934db8bee7ff5e",
+    "exercise_type": "WRITTEN",
+    "auto_grade": false,
+    "source": {
+      "review_code": "SLM-SIX-CHAPTERS-R5",
+      "review_sha256": "9ab5318e2374cfb5569da1232b89ac8a34f9e598e9a050735cded253c722ea80",
+      "r5_item_id": "local-11-E02-application",
+      "r5_normalized_sha256": "72934db8bee7ff5e98d8d8b30eb28e4c35bfd6ff0cb6c917f873e775ea073b7e",
+      "historical_path": "docs/assets/data/thpt-g11-supplement-p99-p109-public-r00.json",
+      "historical_blob": "61d80e09d8971285c351c0967c00a035685fc0ea",
+      "path": "prototypes/thpt/shared-items/exercise-bank/written/sgk-six-chapters-r5.json",
+      "blob": "5b9ccdc21185c715a86aa461b5e8a94cc8ca6750"
+    },
+    "kind": "WRITTEN_REFERENCE_ONLY",
+    "status": "AUTHOR_WRITTEN_CANDIDATE_SOURCE_REVIEWED"
+  },
+  {
+    "item_id": "THPT-G11-R5-EXP-W-EXP-A1-P2",
+    "content_version": "R5-13c90a1dbf3fb7c1",
+    "exercise_type": "WRITTEN",
+    "auto_grade": false,
+    "source": {
+      "review_code": "SLM-SIX-CHAPTERS-R5",
+      "review_sha256": "9ab5318e2374cfb5569da1232b89ac8a34f9e598e9a050735cded253c722ea80",
+      "r5_item_id": "DRAFT-SLM6-11-exp-a1-P2",
+      "r5_normalized_sha256": "13c90a1dbf3fb7c11813320d631f0fbc26128dfec2c3d0d2c2f23c57ba3f17bf",
+      "path": "prototypes/thpt/shared-items/exercise-bank/written/sgk-six-chapters-r5.json",
+      "blob": "5b9ccdc21185c715a86aa461b5e8a94cc8ca6750"
+    },
+    "kind": "WRITTEN_REFERENCE_ONLY",
+    "status": "AUTHOR_WRITTEN_CANDIDATE_SOURCE_REVIEWED"
+  },
+  {
+    "item_id": "THPT-G11-R5-EXP-W-EXP-A2-P2",
+    "content_version": "R5-a3822a9931243361",
+    "exercise_type": "WRITTEN",
+    "auto_grade": false,
+    "source": {
+      "review_code": "SLM-SIX-CHAPTERS-R5",
+      "review_sha256": "9ab5318e2374cfb5569da1232b89ac8a34f9e598e9a050735cded253c722ea80",
+      "r5_item_id": "DRAFT-SLM6-11-exp-a2-P2",
+      "r5_normalized_sha256": "a3822a99312433611998672fe23139212713a4c57e8b29a6618270fc6bef83bd",
+      "path": "prototypes/thpt/shared-items/exercise-bank/written/sgk-six-chapters-r5.json",
+      "blob": "5b9ccdc21185c715a86aa461b5e8a94cc8ca6750"
+    },
+    "kind": "WRITTEN_REFERENCE_ONLY",
+    "status": "AUTHOR_WRITTEN_CANDIDATE_SOURCE_REVIEWED"
+  },
+  {
+    "item_id": "THPT-G11-R5-YEAR-W-TRIG-APPLICATION",
+    "content_version": "R5-8c1ceef4f553de96",
+    "exercise_type": "WRITTEN",
+    "auto_grade": false,
+    "source": {
+      "review_code": "SLM-SIX-CHAPTERS-R5",
+      "review_sha256": "9ab5318e2374cfb5569da1232b89ac8a34f9e598e9a050735cded253c722ea80",
+      "r5_item_id": "local-11-TRIG-application",
+      "r5_normalized_sha256": "8c1ceef4f553de969497504c9c96e9d8e06c6f5d97dea8446ab3ae97b784c395",
+      "historical_path": "docs/assets/data/thpt-g11-supplement-p99-p109-public-r00.json",
+      "historical_blob": "61d80e09d8971285c351c0967c00a035685fc0ea",
+      "path": "prototypes/thpt/shared-items/exercise-bank/written/sgk-six-chapters-r5.json",
+      "blob": "5b9ccdc21185c715a86aa461b5e8a94cc8ca6750"
+    },
+    "kind": "WRITTEN_REFERENCE_ONLY",
+    "status": "AUTHOR_WRITTEN_CANDIDATE_SOURCE_REVIEWED"
+  },
+  {
+    "item_id": "THPT-G11-R5-YEAR-W-SEQUENCE-APPLICATION",
+    "content_version": "R5-73ec166ac245870c",
+    "exercise_type": "WRITTEN",
+    "auto_grade": false,
+    "source": {
+      "review_code": "SLM-SIX-CHAPTERS-R5",
+      "review_sha256": "9ab5318e2374cfb5569da1232b89ac8a34f9e598e9a050735cded253c722ea80",
+      "r5_item_id": "local-11-SEQUENCE-application",
+      "r5_normalized_sha256": "73ec166ac245870c1c182b062ddf157ee079a39dd82d01334c46b2b71a978d3a",
+      "historical_path": "docs/assets/data/thpt-g11-supplement-p99-p109-public-r00.json",
+      "historical_blob": "61d80e09d8971285c351c0967c00a035685fc0ea",
+      "path": "prototypes/thpt/shared-items/exercise-bank/written/sgk-six-chapters-r5.json",
+      "blob": "5b9ccdc21185c715a86aa461b5e8a94cc8ca6750"
+    },
+    "kind": "WRITTEN_REFERENCE_ONLY",
+    "status": "AUTHOR_WRITTEN_CANDIDATE_SOURCE_REVIEWED"
+  },
+  {
+    "item_id": "THPT-G11-R5-YEAR-W-LIMIT-APPLICATION",
+    "content_version": "R5-5a718bbfb2bd7b98",
+    "exercise_type": "WRITTEN",
+    "auto_grade": false,
+    "source": {
+      "review_code": "SLM-SIX-CHAPTERS-R5",
+      "review_sha256": "9ab5318e2374cfb5569da1232b89ac8a34f9e598e9a050735cded253c722ea80",
+      "r5_item_id": "local-11-LIMIT-application",
+      "r5_normalized_sha256": "5a718bbfb2bd7b98c93a029807d2c6fd72bc826d85138552d3a3ca1e8653de45",
+      "historical_path": "docs/assets/data/thpt-g11-supplement-p99-p109-public-r00.json",
+      "historical_blob": "61d80e09d8971285c351c0967c00a035685fc0ea",
+      "path": "prototypes/thpt/shared-items/exercise-bank/written/sgk-six-chapters-r5.json",
+      "blob": "5b9ccdc21185c715a86aa461b5e8a94cc8ca6750"
+    },
+    "kind": "WRITTEN_REFERENCE_ONLY",
+    "status": "AUTHOR_WRITTEN_CANDIDATE_SOURCE_REVIEWED"
+  },
+  {
+    "item_id": "THPT-G11-R5-YEAR-W-EXPLOG-APPLICATION",
+    "content_version": "R5-81a6e6628b6d413c",
+    "exercise_type": "WRITTEN",
+    "auto_grade": false,
+    "source": {
+      "review_code": "SLM-SIX-CHAPTERS-R5",
+      "review_sha256": "9ab5318e2374cfb5569da1232b89ac8a34f9e598e9a050735cded253c722ea80",
+      "r5_item_id": "local-11-EXPLOG-application",
+      "r5_normalized_sha256": "81a6e6628b6d413c9f29d61ef603e4f8a3f441dc41183f23c5280b459b4388bd",
+      "historical_path": "docs/assets/data/thpt-g11-supplement-p99-p109-public-r00.json",
+      "historical_blob": "61d80e09d8971285c351c0967c00a035685fc0ea",
+      "path": "prototypes/thpt/shared-items/exercise-bank/written/sgk-six-chapters-r5.json",
+      "blob": "5b9ccdc21185c715a86aa461b5e8a94cc8ca6750"
+    },
+    "kind": "WRITTEN_REFERENCE_ONLY",
+    "status": "AUTHOR_WRITTEN_CANDIDATE_SOURCE_REVIEWED"
+  },
+  {
+    "item_id": "THPT-G11-R5-YEAR-W-DERIV-APPLICATION",
+    "content_version": "R5-9ba3fed38062b8bd",
+    "exercise_type": "WRITTEN",
+    "auto_grade": false,
+    "source": {
+      "review_code": "SLM-SIX-CHAPTERS-R5",
+      "review_sha256": "9ab5318e2374cfb5569da1232b89ac8a34f9e598e9a050735cded253c722ea80",
+      "r5_item_id": "local-11-DERIV-application",
+      "r5_normalized_sha256": "9ba3fed38062b8bd5c69e0c3e902f191609879d8a1b69ceba1f12a5004bcbb0c",
+      "historical_path": "docs/assets/data/thpt-g11-supplement-p99-p109-public-r00.json",
+      "historical_blob": "61d80e09d8971285c351c0967c00a035685fc0ea",
+      "path": "prototypes/thpt/shared-items/exercise-bank/written/sgk-six-chapters-r5.json",
+      "blob": "5b9ccdc21185c715a86aa461b5e8a94cc8ca6750"
+    },
+    "kind": "WRITTEN_REFERENCE_ONLY",
+    "status": "AUTHOR_WRITTEN_CANDIDATE_SOURCE_REVIEWED"
+  },
+  {
+    "item_id": "THPT-G11-R5-YEAR-W-SPACE-APPLICATION",
+    "content_version": "R5-01f07f73ed6bb83e",
+    "exercise_type": "WRITTEN",
+    "auto_grade": false,
+    "source": {
+      "review_code": "SLM-SIX-CHAPTERS-R5",
+      "review_sha256": "9ab5318e2374cfb5569da1232b89ac8a34f9e598e9a050735cded253c722ea80",
+      "r5_item_id": "local-11-SPACE-application",
+      "r5_normalized_sha256": "01f07f73ed6bb83ef93c6b66b1ce1ef0a4766f7a2b77fe64886483c710e99290",
+      "historical_path": "docs/assets/data/thpt-g11-supplement-p99-p109-public-r00.json",
+      "historical_blob": "61d80e09d8971285c351c0967c00a035685fc0ea",
+      "path": "prototypes/thpt/shared-items/exercise-bank/written/sgk-six-chapters-r5.json",
+      "blob": "5b9ccdc21185c715a86aa461b5e8a94cc8ca6750"
+    },
+    "kind": "WRITTEN_REFERENCE_ONLY",
+    "status": "AUTHOR_WRITTEN_CANDIDATE_SOURCE_REVIEWED"
+  },
+  {
+    "item_id": "THPT-G11-R5-YEAR-W-VOLUME-APPLICATION",
+    "content_version": "R5-7e7a159b4feb0b21",
+    "exercise_type": "WRITTEN",
+    "auto_grade": false,
+    "source": {
+      "review_code": "SLM-SIX-CHAPTERS-R5",
+      "review_sha256": "9ab5318e2374cfb5569da1232b89ac8a34f9e598e9a050735cded253c722ea80",
+      "r5_item_id": "local-11-VOLUME-application",
+      "r5_normalized_sha256": "7e7a159b4feb0b21a8daad4532cabe22936057705e290097bee2d1ce8f77ed58",
+      "historical_path": "docs/assets/data/thpt-g11-supplement-p99-p109-public-r00.json",
+      "historical_blob": "61d80e09d8971285c351c0967c00a035685fc0ea",
+      "path": "prototypes/thpt/shared-items/exercise-bank/written/sgk-six-chapters-r5.json",
+      "blob": "5b9ccdc21185c715a86aa461b5e8a94cc8ca6750"
+    },
+    "kind": "WRITTEN_REFERENCE_ONLY",
+    "status": "AUTHOR_WRITTEN_CANDIDATE_SOURCE_REVIEWED"
+  },
+  {
+    "item_id": "THPT-G11-R5-YEAR-W-STAT-APPLICATION",
+    "content_version": "R5-28044ce9384a66e5",
+    "exercise_type": "WRITTEN",
+    "auto_grade": false,
+    "source": {
+      "review_code": "SLM-SIX-CHAPTERS-R5",
+      "review_sha256": "9ab5318e2374cfb5569da1232b89ac8a34f9e598e9a050735cded253c722ea80",
+      "r5_item_id": "local-11-STAT-application",
+      "r5_normalized_sha256": "28044ce9384a66e59cbdb093bfb4b481f3307bbd05a5f923d95ba1577fe9fdfd",
+      "historical_path": "docs/assets/data/thpt-g11-supplement-p99-p109-public-r00.json",
+      "historical_blob": "61d80e09d8971285c351c0967c00a035685fc0ea",
+      "path": "prototypes/thpt/shared-items/exercise-bank/written/sgk-six-chapters-r5.json",
+      "blob": "5b9ccdc21185c715a86aa461b5e8a94cc8ca6750"
+    },
+    "kind": "WRITTEN_REFERENCE_ONLY",
+    "status": "AUTHOR_WRITTEN_CANDIDATE_SOURCE_REVIEWED"
+  },
+  {
+    "item_id": "THPT-G11-R5-YEAR-W-PROB-APPLICATION",
+    "content_version": "R5-3f439bcc75f6c355",
+    "exercise_type": "WRITTEN",
+    "auto_grade": false,
+    "source": {
+      "review_code": "SLM-SIX-CHAPTERS-R5",
+      "review_sha256": "9ab5318e2374cfb5569da1232b89ac8a34f9e598e9a050735cded253c722ea80",
+      "r5_item_id": "local-11-PROB-application",
+      "r5_normalized_sha256": "3f439bcc75f6c355e931b141a12bccbbd8950b32e259e459eb947e42a4e8fa8f",
+      "historical_path": "docs/assets/data/thpt-g11-supplement-p99-p109-public-r00.json",
+      "historical_blob": "61d80e09d8971285c351c0967c00a035685fc0ea",
+      "path": "prototypes/thpt/shared-items/exercise-bank/written/sgk-six-chapters-r5.json",
+      "blob": "5b9ccdc21185c715a86aa461b5e8a94cc8ca6750"
+    },
+    "kind": "WRITTEN_REFERENCE_ONLY",
+    "status": "AUTHOR_WRITTEN_CANDIDATE_SOURCE_REVIEWED"
+  },
+  {
+    "item_id": "THPT-G11-R5-YEAR-W-INTEGRATE-APPLICATION",
+    "content_version": "R5-02a6ca3ded8bf47e",
+    "exercise_type": "WRITTEN",
+    "auto_grade": false,
+    "source": {
+      "review_code": "SLM-SIX-CHAPTERS-R5",
+      "review_sha256": "9ab5318e2374cfb5569da1232b89ac8a34f9e598e9a050735cded253c722ea80",
+      "r5_item_id": "local-11-INTEGRATE-application",
+      "r5_normalized_sha256": "02a6ca3ded8bf47e65142d54b8ee5b9927a4da4228bf7ab5736cbb4f124f71eb",
+      "historical_path": "docs/assets/data/thpt-g11-supplement-p99-p109-public-r00.json",
+      "historical_blob": "61d80e09d8971285c351c0967c00a035685fc0ea",
+      "path": "prototypes/thpt/shared-items/exercise-bank/written/sgk-six-chapters-r5.json",
+      "blob": "5b9ccdc21185c715a86aa461b5e8a94cc8ca6750"
+    },
+    "kind": "WRITTEN_REFERENCE_ONLY",
+    "status": "AUTHOR_WRITTEN_CANDIDATE_SOURCE_REVIEWED"
+  },
+  {
+    "item_id": "THPT-G12-R5-EXP-W-A1-TASK-1",
+    "content_version": "R5-92043de75fc05e17",
+    "exercise_type": "WRITTEN",
+    "auto_grade": false,
+    "source": {
+      "review_code": "SLM-SIX-CHAPTERS-R5",
+      "review_sha256": "9ab5318e2374cfb5569da1232b89ac8a34f9e598e9a050735cded253c722ea80",
+      "r5_item_id": "local-12-a1-task-1",
+      "r5_normalized_sha256": "92043de75fc05e17699b0e332669f795ebe8dbe83044b511f96c267703174f64",
+      "historical_path": "docs/thpt-preview/sgk/lop-12/bo-sung/khao-sat-do-thi.md",
+      "historical_blob": "b9a379704a76125b239e8772aba800e47851157e",
+      "r5_figures": {
+        "r5-55dfc29299e8289b93bf": {
+          "file": "r5-55dfc29299e8289b93bf.png",
+          "sha256": "55dfc29299e8289b93bf0c352e150dbab0b93226a07a9b2970f4dcd1d9c22a7f",
+          "alt": "Đồ thị g(x) = x − 2/(x − 1), hai nhánh và hai tiệm cận",
+          "caption": "Đồ thị không nối qua x=1; đường đứt là tiệm cận."
+        }
+      },
+      "path": "prototypes/thpt/shared-items/exercise-bank/written/sgk-six-chapters-r5.json",
+      "blob": "5b9ccdc21185c715a86aa461b5e8a94cc8ca6750"
+    },
+    "kind": "WRITTEN_REFERENCE_ONLY",
+    "status": "AUTHOR_WRITTEN_CANDIDATE_SOURCE_REVIEWED"
+  },
+  {
+    "item_id": "THPT-G12-R5-EXP-W-A2-TASK-1",
+    "content_version": "R5-28f1f533e373106c",
+    "exercise_type": "WRITTEN",
+    "auto_grade": false,
+    "source": {
+      "review_code": "SLM-SIX-CHAPTERS-R5",
+      "review_sha256": "9ab5318e2374cfb5569da1232b89ac8a34f9e598e9a050735cded253c722ea80",
+      "r5_item_id": "local-12-a2-task-1",
+      "r5_normalized_sha256": "28f1f533e373106c0c361b119dc5227bdc111693dbee16ed413f875dd127178c",
+      "historical_path": "docs/thpt-preview/sgk/lop-12/bo-sung/tong-ba-vecto.md",
+      "historical_blob": "562ce268314a42ab5cbc5a23a833c62b7716abf1",
+      "r5_figures": {
+        "r5-94f4d867fe0afabd55f9": {
+          "file": "r5-94f4d867fe0afabd55f9.png",
+          "sha256": "94f4d867fe0afabd55f9fdd8189162bc9fceee1d5de21fc65ab4188acb7513b7",
+          "alt": "Đường đi không gian A(1;0;1), P(3;1;1), Q(2;3;2), B(2;2;4)",
+          "caption": "Đường đứt từ A đến B biểu diễn tổng (1;2;3)."
+        }
+      },
+      "path": "prototypes/thpt/shared-items/exercise-bank/written/sgk-six-chapters-r5.json",
+      "blob": "5b9ccdc21185c715a86aa461b5e8a94cc8ca6750"
+    },
+    "kind": "WRITTEN_REFERENCE_ONLY",
+    "status": "AUTHOR_WRITTEN_CANDIDATE_SOURCE_REVIEWED"
+  },
+  {
+    "item_id": "THPT-G12-R5-EXP-W-A3-TASK-1",
+    "content_version": "R5-5a730fd2ad694f73",
+    "exercise_type": "WRITTEN",
+    "auto_grade": false,
+    "source": {
+      "review_code": "SLM-SIX-CHAPTERS-R5",
+      "review_sha256": "9ab5318e2374cfb5569da1232b89ac8a34f9e598e9a050735cded253c722ea80",
+      "r5_item_id": "local-12-a3-task-1",
+      "r5_normalized_sha256": "5a730fd2ad694f73c7535360ce22bdc35a7030af3bfbcc591b0c1c610539cdac",
+      "historical_path": "docs/thpt-preview/sgk/lop-12/bo-sung/do-gang-tay.md",
+      "historical_blob": "66ac7f4406ec430ae008edb79ed0e9121dca7712",
+      "path": "prototypes/thpt/shared-items/exercise-bank/written/sgk-six-chapters-r5.json",
+      "blob": "5b9ccdc21185c715a86aa461b5e8a94cc8ca6750"
+    },
+    "kind": "WRITTEN_REFERENCE_ONLY",
+    "status": "AUTHOR_WRITTEN_CANDIDATE_SOURCE_REVIEWED"
+  },
+  {
+    "item_id": "THPT-G12-R5-EXP-W-EXP01-APPLY-1",
+    "content_version": "R5-b1c1ee9d8367e480",
+    "exercise_type": "WRITTEN",
+    "auto_grade": false,
+    "source": {
+      "review_code": "SLM-SIX-CHAPTERS-R5",
+      "review_sha256": "9ab5318e2374cfb5569da1232b89ac8a34f9e598e9a050735cded253c722ea80",
+      "r5_item_id": "local-12-EXP01-apply-1",
+      "r5_normalized_sha256": "b1c1ee9d8367e4807f09d9edff26778a911a89adc3f68a1b000a52678c81a2f4",
+      "historical_path": "docs/thpt-preview/sgk/lop-12/bo-sung/trai-nghiem-1.md",
+      "historical_blob": "e23831b082109336e9009e2367d0a0642fefffec",
+      "path": "prototypes/thpt/shared-items/exercise-bank/written/sgk-six-chapters-r5.json",
+      "blob": "5b9ccdc21185c715a86aa461b5e8a94cc8ca6750"
+    },
+    "kind": "WRITTEN_REFERENCE_ONLY",
+    "status": "AUTHOR_WRITTEN_CANDIDATE_SOURCE_REVIEWED"
+  },
+  {
+    "item_id": "THPT-G12-R5-EXP-W-EXP01-APPLY-2",
+    "content_version": "R5-340df2def76ef4ac",
+    "exercise_type": "WRITTEN",
+    "auto_grade": false,
+    "source": {
+      "review_code": "SLM-SIX-CHAPTERS-R5",
+      "review_sha256": "9ab5318e2374cfb5569da1232b89ac8a34f9e598e9a050735cded253c722ea80",
+      "r5_item_id": "local-12-EXP01-apply-2",
+      "r5_normalized_sha256": "340df2def76ef4acd05448cea6cc9b08843129dad5d502481cd2db2a0a57e004",
+      "historical_path": "docs/thpt-preview/sgk/lop-12/bo-sung/trai-nghiem-1.md",
+      "historical_blob": "e23831b082109336e9009e2367d0a0642fefffec",
+      "path": "prototypes/thpt/shared-items/exercise-bank/written/sgk-six-chapters-r5.json",
+      "blob": "5b9ccdc21185c715a86aa461b5e8a94cc8ca6750"
+    },
+    "kind": "WRITTEN_REFERENCE_ONLY",
+    "status": "AUTHOR_WRITTEN_CANDIDATE_SOURCE_REVIEWED"
+  },
+  {
+    "item_id": "THPT-G12-R5-EXP-W-EXP02-APPLY-1",
+    "content_version": "R5-405c41b11884f031",
+    "exercise_type": "WRITTEN",
+    "auto_grade": false,
+    "source": {
+      "review_code": "SLM-SIX-CHAPTERS-R5",
+      "review_sha256": "9ab5318e2374cfb5569da1232b89ac8a34f9e598e9a050735cded253c722ea80",
+      "r5_item_id": "local-12-EXP02-apply-1",
+      "r5_normalized_sha256": "405c41b11884f03117e9f4b0d1ab47897557a81c3bd830c4381999c79ec21eb4",
+      "historical_path": "docs/thpt-preview/sgk/lop-12/bo-sung/trai-nghiem-2.md",
+      "historical_blob": "1a26dc3034a295579b487c50549ca0be009704a4",
+      "path": "prototypes/thpt/shared-items/exercise-bank/written/sgk-six-chapters-r5.json",
+      "blob": "5b9ccdc21185c715a86aa461b5e8a94cc8ca6750"
+    },
+    "kind": "WRITTEN_REFERENCE_ONLY",
+    "status": "AUTHOR_WRITTEN_CANDIDATE_SOURCE_REVIEWED"
+  },
+  {
+    "item_id": "THPT-G12-R5-EXP-W-EXP02-APPLY-2",
+    "content_version": "R5-dc9f26e10da2ee98",
+    "exercise_type": "WRITTEN",
+    "auto_grade": false,
+    "source": {
+      "review_code": "SLM-SIX-CHAPTERS-R5",
+      "review_sha256": "9ab5318e2374cfb5569da1232b89ac8a34f9e598e9a050735cded253c722ea80",
+      "r5_item_id": "local-12-EXP02-apply-2",
+      "r5_normalized_sha256": "dc9f26e10da2ee981b8be05b9c65b554df6657cfb98f2c831ad54f49a92e51e6",
+      "historical_path": "docs/thpt-preview/sgk/lop-12/bo-sung/trai-nghiem-2.md",
+      "historical_blob": "1a26dc3034a295579b487c50549ca0be009704a4",
+      "path": "prototypes/thpt/shared-items/exercise-bank/written/sgk-six-chapters-r5.json",
+      "blob": "5b9ccdc21185c715a86aa461b5e8a94cc8ca6750"
+    },
+    "kind": "WRITTEN_REFERENCE_ONLY",
+    "status": "AUTHOR_WRITTEN_CANDIDATE_SOURCE_REVIEWED"
+  },
+  {
+    "item_id": "THPT-G12-R5-EXP-W-EXP-A1-P2",
+    "content_version": "R5-a4076689106d70d3",
+    "exercise_type": "WRITTEN",
+    "auto_grade": false,
+    "source": {
+      "review_code": "SLM-SIX-CHAPTERS-R5",
+      "review_sha256": "9ab5318e2374cfb5569da1232b89ac8a34f9e598e9a050735cded253c722ea80",
+      "r5_item_id": "DRAFT-SLM6-12-exp-a1-P2",
+      "r5_normalized_sha256": "a4076689106d70d359c06a16139f44f9f81abd741465fa7a02a8863b2ffb88f2",
+      "r5_figures": {
+        "r5-6ee350baba7f4f2b6133": {
+          "file": "r5-6ee350baba7f4f2b6133.png",
+          "sha256": "6ee350baba7f4f2b6133cf29a586c3097b9c7364c0ba3d271f3d9c496491895d",
+          "alt": "Đồ thị x lập phương trừ 3x, cực đại và cực tiểu",
+          "caption": "Cực đại (-1;2), cực tiểu (1;-2)."
+        }
+      },
+      "path": "prototypes/thpt/shared-items/exercise-bank/written/sgk-six-chapters-r5.json",
+      "blob": "5b9ccdc21185c715a86aa461b5e8a94cc8ca6750"
+    },
+    "kind": "WRITTEN_REFERENCE_ONLY",
+    "status": "AUTHOR_WRITTEN_CANDIDATE_SOURCE_REVIEWED"
+  },
+  {
+    "item_id": "THPT-G12-R5-EXP-W-EXP-A2-P2",
+    "content_version": "R5-e76504f4576c366f",
+    "exercise_type": "WRITTEN",
+    "auto_grade": false,
+    "source": {
+      "review_code": "SLM-SIX-CHAPTERS-R5",
+      "review_sha256": "9ab5318e2374cfb5569da1232b89ac8a34f9e598e9a050735cded253c722ea80",
+      "r5_item_id": "DRAFT-SLM6-12-exp-a2-P2",
+      "r5_normalized_sha256": "e76504f4576c366ffe86f5e4561ab6023d0bfc58415a5b6ae1fcccda46e3644c",
+      "path": "prototypes/thpt/shared-items/exercise-bank/written/sgk-six-chapters-r5.json",
+      "blob": "5b9ccdc21185c715a86aa461b5e8a94cc8ca6750"
+    },
+    "kind": "WRITTEN_REFERENCE_ONLY",
+    "status": "AUTHOR_WRITTEN_CANDIDATE_SOURCE_REVIEWED"
+  },
+  {
+    "item_id": "THPT-G12-R5-EXP-W-EXP-A3-P2",
+    "content_version": "R5-a94d4730b254fc06",
+    "exercise_type": "WRITTEN",
+    "auto_grade": false,
+    "source": {
+      "review_code": "SLM-SIX-CHAPTERS-R5",
+      "review_sha256": "9ab5318e2374cfb5569da1232b89ac8a34f9e598e9a050735cded253c722ea80",
+      "r5_item_id": "DRAFT-SLM6-12-exp-a3-P2",
+      "r5_normalized_sha256": "a94d4730b254fc06537d03650eab96d5034cae1b055305d52d71adb5214b4fed",
+      "path": "prototypes/thpt/shared-items/exercise-bank/written/sgk-six-chapters-r5.json",
+      "blob": "5b9ccdc21185c715a86aa461b5e8a94cc8ca6750"
+    },
+    "kind": "WRITTEN_REFERENCE_ONLY",
+    "status": "AUTHOR_WRITTEN_CANDIDATE_SOURCE_REVIEWED"
+  },
+  {
+    "item_id": "THPT-G12-R5-YEAR-W-YEAR-1-APPLY",
+    "content_version": "R5-ab3663035480d01a",
+    "exercise_type": "WRITTEN",
+    "auto_grade": false,
+    "source": {
+      "review_code": "SLM-SIX-CHAPTERS-R5",
+      "review_sha256": "9ab5318e2374cfb5569da1232b89ac8a34f9e598e9a050735cded253c722ea80",
+      "r5_item_id": "local-12-year-1-apply",
+      "r5_normalized_sha256": "ab3663035480d01a06040db14a18f2ca7abd59beaab1d0cb46096d1a53f0335c",
+      "historical_path": "docs/thpt-preview/sgk/lop-12/on-tap-cuoi-nam/tram-on-tap.md",
+      "historical_blob": "e892845ba71d7e9b9eb06839b7d6a10d897fbf54",
+      "path": "prototypes/thpt/shared-items/exercise-bank/written/sgk-six-chapters-r5.json",
+      "blob": "5b9ccdc21185c715a86aa461b5e8a94cc8ca6750"
+    },
+    "kind": "WRITTEN_REFERENCE_ONLY",
+    "status": "AUTHOR_WRITTEN_CANDIDATE_SOURCE_REVIEWED"
+  },
+  {
+    "item_id": "THPT-G12-R5-YEAR-W-YEAR-2-APPLY",
+    "content_version": "R5-f4d7edabdc36dc15",
+    "exercise_type": "WRITTEN",
+    "auto_grade": false,
+    "source": {
+      "review_code": "SLM-SIX-CHAPTERS-R5",
+      "review_sha256": "9ab5318e2374cfb5569da1232b89ac8a34f9e598e9a050735cded253c722ea80",
+      "r5_item_id": "local-12-year-2-apply",
+      "r5_normalized_sha256": "f4d7edabdc36dc15b7cb8f309e67f7ef63437bcd3f880ef0b40749e61b2361c0",
+      "historical_path": "docs/thpt-preview/sgk/lop-12/on-tap-cuoi-nam/tram-on-tap.md",
+      "historical_blob": "e892845ba71d7e9b9eb06839b7d6a10d897fbf54",
+      "path": "prototypes/thpt/shared-items/exercise-bank/written/sgk-six-chapters-r5.json",
+      "blob": "5b9ccdc21185c715a86aa461b5e8a94cc8ca6750"
+    },
+    "kind": "WRITTEN_REFERENCE_ONLY",
+    "status": "AUTHOR_WRITTEN_CANDIDATE_SOURCE_REVIEWED"
+  },
+  {
+    "item_id": "THPT-G12-R5-YEAR-W-YEAR-3-APPLY",
+    "content_version": "R5-5acd97eec0589c70",
+    "exercise_type": "WRITTEN",
+    "auto_grade": false,
+    "source": {
+      "review_code": "SLM-SIX-CHAPTERS-R5",
+      "review_sha256": "9ab5318e2374cfb5569da1232b89ac8a34f9e598e9a050735cded253c722ea80",
+      "r5_item_id": "local-12-year-3-apply",
+      "r5_normalized_sha256": "5acd97eec0589c70fe6e1568085aabd9689855a41911c5b3ec20abbcf6fe8553",
+      "historical_path": "docs/thpt-preview/sgk/lop-12/on-tap-cuoi-nam/tram-on-tap.md",
+      "historical_blob": "e892845ba71d7e9b9eb06839b7d6a10d897fbf54",
+      "path": "prototypes/thpt/shared-items/exercise-bank/written/sgk-six-chapters-r5.json",
+      "blob": "5b9ccdc21185c715a86aa461b5e8a94cc8ca6750"
+    },
+    "kind": "WRITTEN_REFERENCE_ONLY",
+    "status": "AUTHOR_WRITTEN_CANDIDATE_SOURCE_REVIEWED"
+  },
+  {
+    "item_id": "THPT-G12-R5-YEAR-W-YEAR-4-APPLY",
+    "content_version": "R5-2c8a1cd2f8bf37f5",
+    "exercise_type": "WRITTEN",
+    "auto_grade": false,
+    "source": {
+      "review_code": "SLM-SIX-CHAPTERS-R5",
+      "review_sha256": "9ab5318e2374cfb5569da1232b89ac8a34f9e598e9a050735cded253c722ea80",
+      "r5_item_id": "local-12-year-4-apply",
+      "r5_normalized_sha256": "2c8a1cd2f8bf37f5d5741238d223bc2ea08c642975ba59a1b704e03d849c3cf2",
+      "historical_path": "docs/thpt-preview/sgk/lop-12/on-tap-cuoi-nam/tram-on-tap.md",
+      "historical_blob": "e892845ba71d7e9b9eb06839b7d6a10d897fbf54",
+      "path": "prototypes/thpt/shared-items/exercise-bank/written/sgk-six-chapters-r5.json",
+      "blob": "5b9ccdc21185c715a86aa461b5e8a94cc8ca6750"
+    },
+    "kind": "WRITTEN_REFERENCE_ONLY",
+    "status": "AUTHOR_WRITTEN_CANDIDATE_SOURCE_REVIEWED"
+  },
+  {
+    "item_id": "THPT-G12-R5-YEAR-W-YEAR-5-APPLY",
+    "content_version": "R5-9d594ea3800f7128",
+    "exercise_type": "WRITTEN",
+    "auto_grade": false,
+    "source": {
+      "review_code": "SLM-SIX-CHAPTERS-R5",
+      "review_sha256": "9ab5318e2374cfb5569da1232b89ac8a34f9e598e9a050735cded253c722ea80",
+      "r5_item_id": "local-12-year-5-apply",
+      "r5_normalized_sha256": "9d594ea3800f712808e15d410eb2f4b8157778d9f8074f590557204bb36a9e87",
+      "historical_path": "docs/thpt-preview/sgk/lop-12/on-tap-cuoi-nam/tram-on-tap.md",
+      "historical_blob": "e892845ba71d7e9b9eb06839b7d6a10d897fbf54",
+      "path": "prototypes/thpt/shared-items/exercise-bank/written/sgk-six-chapters-r5.json",
+      "blob": "5b9ccdc21185c715a86aa461b5e8a94cc8ca6750"
+    },
+    "kind": "WRITTEN_REFERENCE_ONLY",
+    "status": "AUTHOR_WRITTEN_CANDIDATE_SOURCE_REVIEWED"
+  },
+  {
+    "item_id": "THPT-G12-R5-YEAR-W-YEAR-6-APPLY",
+    "content_version": "R5-b6f6ee6eba13e765",
+    "exercise_type": "WRITTEN",
+    "auto_grade": false,
+    "source": {
+      "review_code": "SLM-SIX-CHAPTERS-R5",
+      "review_sha256": "9ab5318e2374cfb5569da1232b89ac8a34f9e598e9a050735cded253c722ea80",
+      "r5_item_id": "local-12-year-6-apply",
+      "r5_normalized_sha256": "b6f6ee6eba13e76546487c02fde403543f430b6d924999f260b557ba552b7468",
+      "historical_path": "docs/thpt-preview/sgk/lop-12/on-tap-cuoi-nam/tram-on-tap.md",
+      "historical_blob": "e892845ba71d7e9b9eb06839b7d6a10d897fbf54",
+      "path": "prototypes/thpt/shared-items/exercise-bank/written/sgk-six-chapters-r5.json",
+      "blob": "5b9ccdc21185c715a86aa461b5e8a94cc8ca6750"
+    },
+    "kind": "WRITTEN_REFERENCE_ONLY",
+    "status": "AUTHOR_WRITTEN_CANDIDATE_SOURCE_REVIEWED"
   }
 ]

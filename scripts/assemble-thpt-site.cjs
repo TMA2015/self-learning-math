@@ -391,7 +391,15 @@ const librarySeen=new Set();
 function addLibraryGroup(route,kind,number,title){
  const html=fs.readFileSync(path.join(target,route,"index.html"),"utf8"),raw=publicPayload(html);
  if(!raw)throw Error("Library missing public source "+route);
- const group=projectLibraryGroup(html,raw,route,kind,number,title,libraryRefs,libraryRoles);
+ let libraryPayload=raw;
+ if(["R5_EXP","R5_YEAR"].includes(raw.chapter)){
+  const candidates=fs.readdirSync(process.env.SLM_R5_LEGACY_LIBRARY).filter(f=>/^sgk-g1[12]-.*-candidate\.json$/.test(f));
+  const matches=candidates.map(f=>JSON.parse(fs.readFileSync(path.join(process.env.SLM_R5_LEGACY_LIBRARY,f),"utf8")))
+    .filter(b=>b.source_route===raw.source_route&&b.grade===raw.grade&&"R5_"+b.chapter.split("_").at(-1)===raw.chapter);
+  assert.equal(matches.length,1,route+" prior library source");
+  libraryPayload=matches[0];
+ }
+ const group=projectLibraryGroup(html,libraryPayload,route,kind,number,title,libraryRefs,libraryRoles);
  const namespace=kind==="Chuyên đề"?route.split("/")[1]:kind;
  group.items=group.items.filter(q=>{
   const key=namespace+":"+q.id;if(librarySeen.has(key))return false;librarySeen.add(key);return true;
@@ -518,43 +526,55 @@ const writtenIndex=[];
 const seenWritten=new Set();
 const progressHtml=fs.readFileSync(path.join(target,"tien-do/index.html"),"utf8");
 const progressData=JSON.parse(progressHtml.match(/<script type="application\/json" id="slm-r3-progress-index">([\s\S]*?)<\/script>/)[1]);
-const publicPayload=html=>{const m=html.match(/<script type="application\/json" id="slm-(?:sgk|cd01|topic)-public-bank">([\s\S]*?)<\/script>/);return m?JSON.parse(m[1]):null};
+const publicPayload=html=>{const m=html.match(/<script type="application\/json" id="slm-(?:sgk|cd01|topic)-public-bank"(?: data-slm-bank-profile="SIX_CHAPTERS_R5")?>([\s\S]*?)<\/script>/);return m?JSON.parse(m[1]):null};
 // R02: an assembled canonical learner route must not fall back to an
 // independently maintained historical exercise body if its projection is unavailable.
 // Move the *same* public payload ahead of the learner scripts and validate its
 // identity before those controllers can see the historical source shelf. The
 // ordinary page DOM and the payload bytes are untouched on success. This does
 // not remove historical source bindings needed for Written, D6 or presentation.
-const bankPattern=/<script type="application\/json" id="(slm-(?:sgk|cd01|topic)-public-bank)">([\s\S]*?)<\/script>/g;
+const bankPattern=/<script type="application\/json" id="(slm-(?:sgk|cd01|topic)-public-bank)"(?: data-slm-bank-profile="SIX_CHAPTERS_R5")?>([\s\S]*?)<\/script>/g;
 function canonicalBoundary(html,route){
  const matches=[...html.matchAll(bankPattern)];assert.equal(matches.length,1,route+" required canonical payload");
  const [script,id,body]=matches[0],raw=JSON.parse(body);
+ const r5=script.startsWith('<script type="application/json" id="slm-sgk-public-bank" data-slm-bank-profile="SIX_CHAPTERS_R5">');
+ assert.equal(r5,["R5_EXP","R5_YEAR"].includes(raw.chapter),route+" R5 marker");
+ if(r5){
+  const expectedRoutes=require("./sgk-r5-approved.json").routes;
+  const profile=route.match(/^sgk\/lop-(1[012])\/(bo-sung|on-tap-cuoi-nam)\/([^/]+)$/);
+  assert(Object.hasOwn(expectedRoutes,"thpt-preview/"+route+"/index.html")&&profile,route+" unregistered R5 route");
+  assert.equal(raw.grade,Number(profile[1]),route+" R5 grade");
+  assert.equal(raw.chapter,profile[2]==="on-tap-cuoi-nam"||/on-tap-cuoi-nam/.test(profile[3])||profile[1]==="11"&&profile[3]==="tu-kiem-tra"?"R5_YEAR":"R5_EXP",route+" R5 unit");
+ }
  const topic=route.match(/^chuyen-de\/(cd\d{2})\/(?:kien-thuc|luyen-tap|tu-kiem-tra)$/),sgk=id==="slm-sgk-public-bank";
  assert(sgk?!topic&&raw.source_route==="docs/thpt-preview/"+route+".md":topic&&id===(topic[1]==="cd01"?"slm-cd01-public-bank":"slm-topic-public-bank"),route+" identity");
  const expected={id,status:sgk?"SGK_PUBLIC_BANK":topic[1]==="cd01"?"CD01_PUBLIC_BANK":"TOPIC_PUBLIC_BANK",...sgk?{source_route:raw.source_route,grade:raw.grade,chapter:raw.chapter}:topic[1]==="cd01"?{}:{topic:topic[1].toUpperCase()}};
  assert.equal(raw.schema,"slm-thpt-shared-exercise-projection-v1",route);
  for(const [k,v] of Object.entries(expected))if(k!=="id")assert.equal(raw[k],v,route+" "+k);
  assert(raw.items&&raw.placements,route);
- const guard='(function(expected){var article=document.querySelector("article.md-typeset"),node=document.getElementById(expected.id);var ok=false;try{var data=JSON.parse(node.textContent);ok=data.schema==="slm-thpt-shared-exercise-projection-v1"&&Object.keys(expected).every(function(k){return k==="id"||data[k]===expected[k]})&&data.items&&typeof data.items==="object"&&data.placements&&typeof data.placements==="object";}catch(e){}if(!ok){if(node)node.remove();if(article){var p=document.createElement("p");p.setAttribute("role","alert");p.textContent="Không tải được kho bài tập đã kiểm duyệt. Vui lòng tải lại trang.";article.replaceChildren(p);}document.body.setAttribute("data-slm-canonical-bank-state","unavailable");}else document.body.setAttribute("data-slm-canonical-bank-state","ready");})('+JSON.stringify(expected)+');';
+ const guard='(function(expected){var article=document.querySelector("article.md-typeset"),node=document.getElementById(expected.id);var ok=false;try{var data=JSON.parse(node.textContent);ok=(node.getAttribute("data-slm-bank-profile")==='+JSON.stringify(r5?"SIX_CHAPTERS_R5":null)+')&&data.schema==="slm-thpt-shared-exercise-projection-v1"&&Object.keys(expected).every(function(k){return k==="id"||data[k]===expected[k]})&&data.items&&typeof data.items==="object"&&data.placements&&typeof data.placements==="object";}catch(e){}if(!ok){if(node)node.remove();if(article){var p=document.createElement("p");p.setAttribute("role","alert");p.textContent="Không tải được kho bài tập đã kiểm duyệt. Vui lòng tải lại trang.";article.replaceChildren(p);}document.body.setAttribute("data-slm-canonical-bank-state","unavailable");}else document.body.setAttribute("data-slm-canonical-bank-state","ready");})('+JSON.stringify(expected)+');';
  assert.equal(html.split("</article>").length,2,route+" source article boundary");
  assert(!html.includes('id="slm-canonical-bank-guard"'),route+" duplicate guard");
  const moved=html.replace(script,"").replace("</article>",()=>"</article>"+script+'<script id="slm-canonical-bank-guard">'+guard+'</script>');
  assert(moved.indexOf(script)<moved.indexOf('id="slm-canonical-bank-guard"'),route);
  return moved;
 }
-let boundSgk=0,boundTopic=0;
+let boundSgk=0,boundTopic=0,boundR5=0;
 for(const relative of fs.readdirSync(target,{recursive:true}).filter(p=>p.endsWith("index.html"))){
  const p=path.join(target,relative),route=relative.split(path.sep).join("/").replace(/\/index\.html$/,"");
  if(route==="tien-do")continue;
  const html=fs.readFileSync(p,"utf8"),found=[...html.matchAll(bankPattern)];
  if(!found.length)continue;
  assert.equal(found.length,1,route);
+ if(found[0][0].startsWith('<script type="application/json" id="slm-sgk-public-bank" data-slm-bank-profile="SIX_CHAPTERS_R5">'))boundR5++;
  if(found[0][1]==="slm-sgk-public-bank")boundSgk++;else boundTopic++;
  fs.writeFileSync(p,canonicalBoundary(html,route),"utf8");
 }
 // The current exact released inventory is already checked by assemble(dir,site)
 // against the generator. Fail closed here as well, before publication.
-assert.equal(boundSgk,155,"canonical SGK route inventory");
+const r5=fs.existsSync(path.join(root,"prototypes/thpt/shared-items/exercise-bank/items/sgk-six-chapters-r5.json"));
+assert.equal(boundR5,r5?12:0,"canonical R5 route inventory");
+assert.equal(boundSgk,r5?158:155,"canonical SGK route inventory");
 assert.equal(boundTopic,66,"canonical Topic route inventory");
 console.log("PASS mandatory canonical bank boundary: "+boundSgk+" SGK + "+boundTopic+" Topic routes");
 
@@ -625,7 +645,37 @@ for(const [route,roles] of libraryRoleRoutes){
 }
 const eligible=new Set(libraryGroups.flatMap(g=>g.items.filter(q=>!q.legacy).map(q=>q.id)));
 assert([...eligible].every(id=>libraryRefs.has(id)&&libraryRoles.get(id)!=="protected"),"Library source/END boundary");
-assert([...libraryRefs.keys()].every(id=>eligible.has(id)||libraryRoles.get(id)==="protected"),"Missing canonical Written coverage");
+// Keep the shared library coverage contract intact for all previous references.
+// Newly approved R5 chapter-only Written items must instead have one exact
+// canonical consumer in the approved pages, never enter scoring or the library.
+const r5ChapterWritten=new Set();
+if(r5){
+ const approval=require("./sgk-r5-approved.json");
+ const sourcePath="prototypes/thpt/shared-items/exercise-bank/written/sgk-six-chapters-r5.json";
+ const packet=JSON.parse(fs.readFileSync(path.join(root,sourcePath),"utf8"));
+ const pin=approval.pins.find(([p])=>p===sourcePath)?.[2];
+ assert(pin&&packet.schema==="slm-r5-reviewed-written-v1"&&packet.review_sha256===approval.review,"R5 Written source");
+ for(const page of Object.keys(approval.routes)){
+  const b=publicPayload(fs.readFileSync(path.join(main,page),"utf8"));
+  assert(b&&["R5_EXP","R5_YEAR"].includes(b.chapter)&&b.source_route==="docs/"+page.replace(/\/index\.html$/,".md"),page+" exact R5 Written consumer");
+  for(const [id,q] of Object.entries(b.written_records||{})){
+   const ref=libraryRefs.get(id);
+   if(ref?.source?.path!==sourcePath)continue;
+   const record=packet.items[id];
+   const group=Object.entries(b.groups).filter(([,ids])=>ids.includes(id));
+   assert.equal(group.length,1,id+" R5 Written group");
+   assert(record&&ref.source.blob===pin&&ref.source.review_sha256===approval.review,id+" unapproved R5 Written");
+   assert(q.item_id===id&&q.content_version===record.content_version&&q.content_version===ref.content_version&&q.exercise_type==="WRITTEN"&&q.auto_grade===false,id+" R5 Written identity");
+   assert(!eligible.has(id)&&!r5ChapterWritten.has(id)&&!b.items[id]&&Object.values(b.placements).every(rows=>!rows.some(p=>p.item_id===id)),id+" R5 Written domain");
+   r5ChapterWritten.add(id);
+  }
+ }
+ const declared=[...libraryRefs.values()].filter(ref=>ref.source?.path===sourcePath).map(ref=>ref.item_id).sort();
+ assert.deepEqual(declared,Object.keys(packet.items).sort(),"Exact R5 Written registration");
+ assert.deepEqual([...r5ChapterWritten].sort(),declared,"Exact R5 Written consumer coverage");
+}
+const uncovered=[...libraryRefs.keys()].filter(id=>!eligible.has(id)&&libraryRoles.get(id)!=="protected"&&!r5ChapterWritten.has(id));
+assert.deepEqual(uncovered,[],"Missing canonical Written coverage");
 const libraryProjection=JSON.stringify({groups:libraryGroups}).replace(/</g,"\\u003c");
 for(const page of ["thu-vien/tu-luan/index.html","thu-vien/bai-mau-tieu-bieu/index.html"]){
  const p=path.join(target,page),html=fs.readFileSync(p,"utf8");
