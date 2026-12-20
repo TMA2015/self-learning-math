@@ -645,7 +645,37 @@ for(const [route,roles] of libraryRoleRoutes){
 }
 const eligible=new Set(libraryGroups.flatMap(g=>g.items.filter(q=>!q.legacy).map(q=>q.id)));
 assert([...eligible].every(id=>libraryRefs.has(id)&&libraryRoles.get(id)!=="protected"),"Library source/END boundary");
-assert([...libraryRefs.keys()].every(id=>eligible.has(id)||libraryRoles.get(id)==="protected"),"Missing canonical Written coverage");
+// Keep the shared library coverage contract intact for all previous references.
+// Newly approved R5 chapter-only Written items must instead have one exact
+// canonical consumer in the approved pages, never enter scoring or the library.
+const r5ChapterWritten=new Set();
+if(r5){
+ const approval=require("./sgk-r5-approved.json");
+ const sourcePath="prototypes/thpt/shared-items/exercise-bank/written/sgk-six-chapters-r5.json";
+ const packet=JSON.parse(fs.readFileSync(path.join(root,sourcePath),"utf8"));
+ const pin=approval.pins.find(([p])=>p===sourcePath)?.[2];
+ assert(pin&&packet.schema==="slm-r5-reviewed-written-v1"&&packet.review_sha256===approval.review,"R5 Written source");
+ for(const page of Object.keys(approval.routes)){
+  const b=publicPayload(fs.readFileSync(path.join(main,page),"utf8"));
+  assert(b&&["R5_EXP","R5_YEAR"].includes(b.chapter)&&b.source_route==="docs/"+page.replace(/\/index\.html$/,".md"),page+" exact R5 Written consumer");
+  for(const [id,q] of Object.entries(b.written_records||{})){
+   const ref=libraryRefs.get(id);
+   if(ref?.source?.path!==sourcePath)continue;
+   const record=packet.items[id];
+   const group=Object.entries(b.groups).filter(([,ids])=>ids.includes(id));
+   assert.equal(group.length,1,id+" R5 Written group");
+   assert(record&&ref.source.blob===pin&&ref.source.review_sha256===approval.review,id+" unapproved R5 Written");
+   assert(q.item_id===id&&q.content_version===record.content_version&&q.content_version===ref.content_version&&q.exercise_type==="WRITTEN"&&q.auto_grade===false,id+" R5 Written identity");
+   assert(!eligible.has(id)&&!r5ChapterWritten.has(id)&&!b.items[id]&&Object.values(b.placements).every(rows=>!rows.some(p=>p.item_id===id)),id+" R5 Written domain");
+   r5ChapterWritten.add(id);
+  }
+ }
+ const declared=[...libraryRefs.values()].filter(ref=>ref.source?.path===sourcePath).map(ref=>ref.item_id).sort();
+ assert.deepEqual(declared,Object.keys(packet.items).sort(),"Exact R5 Written registration");
+ assert.deepEqual([...r5ChapterWritten].sort(),declared,"Exact R5 Written consumer coverage");
+}
+const uncovered=[...libraryRefs.keys()].filter(id=>!eligible.has(id)&&libraryRoles.get(id)!=="protected"&&!r5ChapterWritten.has(id));
+assert.deepEqual(uncovered,[],"Missing canonical Written coverage");
 const libraryProjection=JSON.stringify({groups:libraryGroups}).replace(/</g,"\\u003c");
 for(const page of ["thu-vien/tu-luan/index.html","thu-vien/bai-mau-tieu-bieu/index.html"]){
  const p=path.join(target,page),html=fs.readFileSync(p,"utf8");
