@@ -1008,18 +1008,68 @@ async function submit(page,card,item){
      const current=await modal.locator("[data-thpt-canonical-item]").first().getAttribute("data-thpt-canonical-item");
      assert(topics.find(g=>g.number==="12").items.some(q=>q.id===current&&q.role==="written"),"Topic ordinary Written group source");
      await p.keyboard.press("Escape");await modal.waitFor({state:"hidden"});
-     await go("thpt-preview/sgk/lop-11/bo-sung/luyen-tap-trai-nghiem/");
-     await p.locator('[data-g11-supp-open="E01-SGK_WRITTEN"]').waitFor();
-     await p.locator('[data-g11-supp-open="E01-SGK_ANCHOR"]').click();await modal.waitFor();
-     assert.equal(await modal.locator("#thpt-g11-supp-e01-w01").count(),1,"G11 model native group");
-     assert.equal(await modal.locator("#thpt-g11-supp-e01-w02").count(),0,"G11 model excludes ordinary Written");
-     await p.keyboard.press("Escape");await modal.waitFor({state:"hidden"});
-     for(const [chapter,button,id] of [["EXP",'[data-g12-xp-open="EXP01-SGK_WRITTEN"]',"THPT-G12-EXP01-W01"],["YEAR",'[data-g12-ye-open="WRITTEN"]',"THPT-G12-YE-W01"]]){
-      await go(route);await catalog.waitFor();await catalog.getByRole("button",{name:"Lớp 12",exact:true}).click();
-      const group=catalog.locator('[data-slm-written-grade="12"][data-slm-library-chapter="'+chapter+'"]:visible');
-      assert.equal(await group.count(),1);await group.click();await p.locator(button).click();
-      await modal.waitFor();assert.equal(await modal.locator('[data-thpt-canonical-item="'+id+'"]').count(),1,"Actual supplementary Written");
+     const r5=fs.existsSync("prototypes/thpt/shared-items/exercise-bank/items/sgk-six-chapters-r5.json");
+     if(r5){
+      const g11=sgk.find(g=>g.kind==="SGK · Toán 11"&&g.number==="EXP");
+      const model=g11?.items.find(q=>q.id==="THPT-G11-SUPP-E01-W01");
+      const written=g11?.items.find(q=>q.id==="THPT-G11-SUPP-E01-W02");
+      assert.equal(model?.role,"anchor","Grade 11 library role: worked model");
+      assert.equal(written?.role,"written","Grade 11 library role: ordinary Written");
+      const libraryUrl=base+"thpt-preview/thu-vien/tu-luan/";
+      for(const q of [model,written]){
+       const href=new URL(q.href,libraryUrl);
+       assert.equal(href.hash,"#"+q.id.toLowerCase(),"Preserve exact Grade 11 library target");
+       assert((await p.goto(href.href,{waitUntil:"commit"}))?.ok(),href.href);
+       if(q.role==="anchor"){
+        await p.waitForURL(u=>u.pathname.endsWith("/lop-11/bo-sung/ly-thuyet/")&&u.hash==="#"+q.id);
+        const heading=p.locator('article [id="'+q.id+'"]');
+        await heading.waitFor({state:"visible"});
+        assert.match(await heading.textContent(),/Bài mẫu/u);
+        assert.equal(await modal.count(),0,"Model does not open the ordinary Written modal");
+       }else{
+        await modal.waitFor();
+        const record=modal.locator('[data-thpt-canonical-item="'+q.id+'"]');
+        await record.waitFor();
+        assert.equal(await modal.locator('[data-thpt-canonical-item="'+model.id+'"]').count(),0);
+        await record.locator('details[data-cd01-disclosure="solution"]').waitFor({state:"visible"});
+        await p.keyboard.press("Escape");await modal.waitFor({state:"hidden"});
+       }
+       assert.equal(await receipts(p),before,"Grade 11 library navigation is read-only");
+      }
+      for(const [chapter,id] of [["EXP","THPT-G12-EXP01-W01"],["YEAR","THPT-G12-YE-W01"]]){
+       await go(route);await catalog.waitFor();await catalog.getByRole("button",{name:"Lớp 12",exact:true}).click();
+       const group=catalog.locator('[data-slm-written-grade="12"][data-slm-library-chapter="'+chapter+'"]:visible');
+       const entry=sgk.find(g=>g.kind==="SGK · Toán 12"&&g.number===chapter)?.items.find(q=>q.id===id);
+       assert.equal(entry?.role,"written");
+       assert.equal(await group.count(),1);await group.click();
+       const bank=await p.locator('#slm-sgk-public-bank[data-slm-bank-profile="SIX_CHAPTERS_R5"]').evaluate(n=>JSON.parse(n.textContent));
+       assert.equal(bank.chapter,"R5_"+chapter);
+       assert.equal(bank.written_records[id]?.content_version,entry.version);
+       assert.equal(bank.written_records[id]?.auto_grade,false);
+       const targets=Object.entries(bank.groups).filter(([,ids])=>ids.includes(id));
+       assert.equal(targets.length,1,"Exact canonical Written group");
+       const [[collection,ids]]=targets, key=collection.split(":").at(-2);
+       await p.locator('[data-slm-chapter-group="'+key+'"]').click();await modal.waitFor();
+       for(let i=0;i<ids.indexOf(id);i++)await modal.getByRole("button",{name:"Bài tiếp →",exact:true}).click();
+       const record=modal.locator('[data-thpt-canonical-item="'+id+'"]');await record.waitFor();
+       await record.locator('details[data-cd01-disclosure="solution"]').waitFor({state:"visible"});
+       await p.keyboard.press("Escape");await modal.waitFor({state:"hidden"});
+       assert.equal(await receipts(p),before,"Grade 12 library navigation is read-only");
+      }
+     }else{
+      await go("thpt-preview/sgk/lop-11/bo-sung/luyen-tap-trai-nghiem/");
+      await p.locator('[data-g11-supp-open="E01-SGK_WRITTEN"]').waitFor();
+      await p.locator('[data-g11-supp-open="E01-SGK_ANCHOR"]').click();await modal.waitFor();
+      assert.equal(await modal.locator("#thpt-g11-supp-e01-w01").count(),1,"G11 model native group");
+      assert.equal(await modal.locator("#thpt-g11-supp-e01-w02").count(),0,"G11 model excludes ordinary Written");
       await p.keyboard.press("Escape");await modal.waitFor({state:"hidden"});
+      for(const [chapter,button,id] of [["EXP",'[data-g12-xp-open="EXP01-SGK_WRITTEN"]',"THPT-G12-EXP01-W01"],["YEAR",'[data-g12-ye-open="WRITTEN"]',"THPT-G12-YE-W01"]]){
+       await go(route);await catalog.waitFor();await catalog.getByRole("button",{name:"Lớp 12",exact:true}).click();
+       const group=catalog.locator('[data-slm-written-grade="12"][data-slm-library-chapter="'+chapter+'"]:visible');
+       assert.equal(await group.count(),1);await group.click();await p.locator(button).click();
+       await modal.waitFor();assert.equal(await modal.locator('[data-thpt-canonical-item="'+id+'"]').count(),1,"Actual supplementary Written");
+       await p.keyboard.press("Escape");await modal.waitFor({state:"hidden"});
+      }
      }
      assert.equal(await receipts(p),before,"Opening public Written groups must not write receipts");
     }
