@@ -1,0 +1,944 @@
+{
+  "schema": "slm-r5-reviewed-written-v1",
+  "review_sha256": "9ab5318e2374cfb5569da1232b89ac8a34f9e598e9a050735cded253c722ea80",
+  "items": {
+    "THPT-G10-R5-EXP-W-A1-TASK-1": {
+      "item_id": "THPT-G10-R5-EXP-W-A1-TASK-1",
+      "stem": "Mô hình tiết kiệm 5 triệu đồng, lãi 4% mỗi năm nhập cuối năm, không thêm/rút tiền. Lập bảng Năm | Đầu năm | Tiền lãi | Cuối năm trong ba năm. Giải thích lãi năm 2 và kiểm lại bằng \\(A_n=A_0(1+r)^n\\).",
+      "solution": "| Năm | Đầu năm (đ) | Lãi (đ) | Cuối năm (đ) |\n| --- | --- | --- | --- |\n| 1 | 5.000.000 | 200.000 | 5.200.000 |\n| 2 | 5.200.000 | 208.000 | 5.408.000 |\n| 3 | 5.408.000 | 216.320 | 5.624.320 |\n\n\nLãi từng kỳ bằng 4% vốn đầu kỳ; năm 2 tính trên cả lãi năm 1. Kiểm: \\(5.000.000\\cdot1{,}04^3=5.624.320\\).",
+      "rubric": "Đủ ba hàng, đúng lãi từng kỳ, giải thích vốn tăng và kiểm bằng công thức.",
+      "hints": [
+        "Nhân vốn đầu kỳ với 0,04 để tính lãi; cộng trước khi sang kỳ sau."
+      ],
+      "source": {
+        "review_code": "SLM-SIX-CHAPTERS-R5",
+        "review_sha256": "9ab5318e2374cfb5569da1232b89ac8a34f9e598e9a050735cded253c722ea80",
+        "r5_item_id": "local-10-a1-task-1",
+        "r5_normalized_sha256": "9468949da42ecbc5e161cc6de42db868f04067c509b7e3fed0636682f7ea733c",
+        "historical_path": "docs/thpt-preview/sgk/lop-10/bo-sung/tai-chinh.md",
+        "historical_blob": "d53f1e0ddb936ff6e9aa0a982b10d8b0ec55f086"
+      },
+      "content_version": "R5-9468949da42ecbc5"
+    },
+    "THPT-G10-R5-EXP-W-EXP-A1-P2": {
+      "item_id": "THPT-G10-R5-EXP-W-EXP-A1-P2",
+      "stem": "Chỉ số giả lập qua bốn mốc là 100, 112, 104, 110. Vẽ đường nối các điểm (mốc, chỉ số), tìm đoạn giảm và phần trăm giảm, tính phần trăm thay đổi từ đầu đến cuối. Giải thích vì sao kết thúc cao hơn không có nghĩa tăng ở mọi đoạn.",
+      "solution": "| Mốc | 1 | 2 | 3 | 4 |\n| --- | --- | --- | --- | --- |\n| Chỉ số | 100 | 112 | 104 | 110 |\n\n\nĐồ thị đi lên từ mốc 1 đến 2, xuống từ 2 đến 3, lên từ 3 đến 4. Đoạn giảm: \\(8/112\\cdot100\\%\\approx7{,}14\\%\\). Từ đầu đến cuối: \\((110-100)/100\\cdot100\\%=10\\%\\). Tổng tăng nhưng có biến động giảm cục bộ.\n\n\n\n[R5-FIGURE:r5-cf75293aaa34a9dac8fc]",
+      "rubric": "Trục và bốn điểm đúng; mẫu số của đoạn giảm là 112; nhận xét đúng.",
+      "hints": [
+        "Dùng giá ở đầu mỗi đoạn làm mốc."
+      ],
+      "source": {
+        "review_code": "SLM-SIX-CHAPTERS-R5",
+        "review_sha256": "9ab5318e2374cfb5569da1232b89ac8a34f9e598e9a050735cded253c722ea80",
+        "r5_item_id": "DRAFT-SLM6-10-exp-a1-P2",
+        "r5_normalized_sha256": "6c6ba922a7bd83c8f4935e7f7d9d1e46423bc9e890752ac5f4abc25c98f98fa3",
+        "r5_figures": {
+          "r5-cf75293aaa34a9dac8fc": {
+            "file": "r5-cf75293aaa34a9dac8fc.png",
+            "sha256": "cf75293aaa34a9dac8fcd6e197b6dcbd960916f39ea94a5785feadb2c4126cad",
+            "alt": "Biểu đồ đường bốn mốc 100, 112, 104, 110",
+            "caption": "Đoạn 2→3 giảm; từ mốc 1→4 tăng."
+          }
+        }
+      },
+      "content_version": "R5-6c6ba922a7bd83c8"
+    },
+    "THPT-G10-R5-EXP-W-EXP-A1-P3": {
+      "item_id": "THPT-G10-R5-EXP-W-EXP-A1-P3",
+      "stem": "Mô hình giả định: đến 6 triệu chịu 5%, phần trên 6 đến 12 triệu chịu 10%, phần trên 12 triệu chịu 15%. Tính khoản thu cho 14 triệu và so với cách áp 15% lên cả 14 triệu. Không dùng để tính thuế thực tế.",
+      "solution": "Ba phần thu nhập là 6; 6; 2 triệu. Các khoản tương ứng 0,3; 0,6; 0,3 triệu. Tổng **1,2 triệu**, trong khi cách sai cho 2,1 triệu; sai lệch 0,9 triệu.",
+      "rubric": "Tách đúng ba khoảng và tính đúng từng khoản.",
+      "hints": [
+        "Tính phần vượt ranh giới, không áp bậc cuối cho toàn bộ."
+      ],
+      "source": {
+        "review_code": "SLM-SIX-CHAPTERS-R5",
+        "review_sha256": "9ab5318e2374cfb5569da1232b89ac8a34f9e598e9a050735cded253c722ea80",
+        "r5_item_id": "DRAFT-SLM6-10-exp-a1-P3",
+        "r5_normalized_sha256": "398c120253f185567223693773cb010a83a534db47451e25a8c1908bfc01ebcc"
+      },
+      "content_version": "R5-398c120253f18556"
+    },
+    "THPT-G10-R5-EXP-W-A2-TASK-1": {
+      "item_id": "THPT-G10-R5-EXP-W-A2-TASK-1",
+      "stem": "Hai mẫu giả lập thời gian (phút): A = 20, 30, 35, 45, 120; B = 30, 35, 40, 45, 50. Nhập hai cột vào bảng tính, tính trung bình, trung vị, khoảng biến thiên; thử tính trung bình A khi chỉ xét 4 giá trị đầu nhưng giữ dữ liệu gốc.",
+      "solution": "A: tổng 250, trung bình 50; trung vị 35; khoảng biến thiên 100. B: tổng 200, trung bình 40; trung vị 40; khoảng biến thiên 20. Bốn giá trị đầu A có tổng 130, trung bình 32,5. Dùng AVERAGE, MEDIAN, MAX−MIN trên đúng vùng; trung vị ít nhạy hơn với giá trị 120.",
+      "rubric": "Tính đúng 6 số đo và trung bình của 4 giá trị; giữ nguyên dữ liệu gốc.",
+      "hints": [
+        "Sắp thứ tự và xác định số phần tử trước khi tính trung vị."
+      ],
+      "source": {
+        "review_code": "SLM-SIX-CHAPTERS-R5",
+        "review_sha256": "9ab5318e2374cfb5569da1232b89ac8a34f9e598e9a050735cded253c722ea80",
+        "r5_item_id": "local-10-a2-task-1",
+        "r5_normalized_sha256": "4fbcf9b36707f1bf18d1a0bd3f228539b048f9f9c2cdd57cfaa27dfe974f97f7",
+        "historical_path": "docs/thpt-preview/sgk/lop-10/bo-sung/mang-xa-hoi.md",
+        "historical_blob": "e7e9e2a1689d34287812ec23396eeb1eefd1c211"
+      },
+      "content_version": "R5-4fbcf9b36707f1bf"
+    },
+    "THPT-G10-R5-EXP-W-EXP-A2-P2": {
+      "item_id": "THPT-G10-R5-EXP-W-EXP-A2-P2",
+      "stem": "Mỗi nhóm A, B có 5 người giả lập. Số chọn “học tập” là 4 và 3; số chọn “dễ mất tập trung” là 3 và 2. Một người có thể chọn cả hai. Tính tỉ lệ và vẽ biểu đồ cột ghép, trục đứng 0–100%.",
+      "solution": "A: học tập 80%, mất tập trung 60%; B: 60%, 40%. Biểu đồ gồm hai cụm (A, B), mỗi cụm hai cột tương ứng. Có thể dùng bảng sau:\n\n\n\n| Nhóm | Học tập | Mất tập trung |\n| --- | --- | --- |\n| A | 80% | 60% |\n| B | 60% | 40% |\n\n\nKhông cộng hai lựa chọn thành 100% vì không loại trừ nhau.\n\n\n\n[R5-FIGURE:r5-efe8457662327a60f88b]",
+      "rubric": "Đúng bốn tỉ lệ; trục và chú giải đúng; không ép tổng bằng 100%.",
+      "hints": [
+        "Mẫu số từng nhóm là 5."
+      ],
+      "source": {
+        "review_code": "SLM-SIX-CHAPTERS-R5",
+        "review_sha256": "9ab5318e2374cfb5569da1232b89ac8a34f9e598e9a050735cded253c722ea80",
+        "r5_item_id": "DRAFT-SLM6-10-exp-a2-P2",
+        "r5_normalized_sha256": "98b1233174cb09f0144c97f5bb600ad391b1d0a628ea4efd2ce48eb13a00b212",
+        "r5_figures": {
+          "r5-efe8457662327a60f88b": {
+            "file": "r5-efe8457662327a60f88b.png",
+            "sha256": "efe8457662327a60f88bbccb5446e992198bb5a2d8a86afbc8c07e20ab918f4a",
+            "alt": "Biểu đồ cột ghép: nhóm A 80 và 60 phần trăm; B 60 và 40 phần trăm",
+            "caption": "Hai cột mỗi nhóm; mỗi tỉ lệ tính trên 5 người."
+          }
+        }
+      },
+      "content_version": "R5-98b1233174cb09f0"
+    },
+    "THPT-G10-R5-EXP-W-EXP-A2-P3": {
+      "item_id": "THPT-G10-R5-EXP-W-EXP-A2-P3",
+      "stem": "Từ mẫu thời gian A = 20, 30, 35, 45, 120 và B = 30, 35, 40, 45, 50 (phút), viết một nhận xét mô tả dữ liệu và một nhận xét về điều dữ liệu không chứng minh.",
+      "solution": "A có trung bình 50 cao hơn B (40), nhưng trung vị A (35) thấp hơn B (40); giá trị 120 ảnh hưởng mạnh đến trung bình A. Đây là mẫu nhỏ giả lập, không chứng minh việc dùng mạng xã hội gây ra thay đổi kết quả học tập.",
+      "rubric": "Một nhận xét có số liệu và một giới hạn: không suy ra quan hệ nhân quả hoặc đại diện toàn bộ.",
+      "hints": [
+        "So sánh cả trung bình và trung vị."
+      ],
+      "source": {
+        "review_code": "SLM-SIX-CHAPTERS-R5",
+        "review_sha256": "9ab5318e2374cfb5569da1232b89ac8a34f9e598e9a050735cded253c722ea80",
+        "r5_item_id": "DRAFT-SLM6-10-exp-a2-P3",
+        "r5_normalized_sha256": "10c4aa571cf619ce0e27351cb59248d26d89557c5a5b7b0d33def26db416b7b4"
+      },
+      "content_version": "R5-10c4aa571cf619ce"
+    },
+    "THPT-G10-R5-EXP-W-A3-TASK-1": {
+      "item_id": "THPT-G10-R5-EXP-W-A3-TASK-1",
+      "stem": "Trên giấy kẻ ô (1 ô = 1 cm), vẽ đường tròn tâm \\(A(0;0)\\), bán kính 4; đặt \\(B(2;0)\\). Chọn \\(C=(4;0),(-4;0),(0;4)\\), gấp C trùng B; M là giao đường trung trực BC với đường thẳng AC. Vẽ thêm điểm, đo hai khoảng cách MA, MB, xác định tâm, nửa trục và phương trình. Có thể dựng tương đương trên GeoGebra; bỏ lượt không có giao điểm.",
+      "solution": "Vì M trên trung trực BC nên MB=MC. B nằm trong đường tròn; hiệu \\(XB^2-XC^2\\) trên AC biến thiên tuyến tính, âm tại A và dương tại C, nên M nằm giữa A và C. Vậy MA+MB=AC=4. Hai tiêu điểm A,B; tâm (1;0), \\(a=2,c=1,b^2=3\\). Phương trình \\((x-1)^2/4+y^2/3=1\\). Với \\(C=(0;4)\\), M=(0;1,5): MA=1,5; MB=2,5; thay vào phương trình được 1. Hai đỉnh ngang là (-1;0),(3;0). Ghi số đo thực và chênh lệch do nét/nếp gấp.\n\n\n\n[R5-FIGURE:r5-b563bf13cd15c24cfe1c]",
+      "rubric": "Dựng đúng điểm M; kiểm bất biến tổng; xác định tâm và phương trình; có một điểm không phải đỉnh.",
+      "hints": [
+        "Dùng MB=MC và vị trí M trên đoạn AC."
+      ],
+      "source": {
+        "review_code": "SLM-SIX-CHAPTERS-R5",
+        "review_sha256": "9ab5318e2374cfb5569da1232b89ac8a34f9e598e9a050735cded253c722ea80",
+        "r5_item_id": "local-10-a3-task-1",
+        "r5_normalized_sha256": "df224f784ccf26a1360ce81648c444b61f5c49cedd4c340a94830030418f7f5a",
+        "historical_path": "docs/thpt-preview/sgk/lop-10/bo-sung/hinh-hoc.md",
+        "historical_blob": "b2686356c80a5e9604981e02f51a7c5785e75a95",
+        "r5_figures": {
+          "r5-b563bf13cd15c24cfe1c": {
+            "file": "r5-b563bf13cd15c24cfe1c.png",
+            "sha256": "b563bf13cd15c24cfe1c823bd968c89bc8c0a9d439d7b4f55e5d173732f71614",
+            "alt": "Elip tâm (1;0), tiêu điểm A và B, điểm M(0;1,5)",
+            "caption": "Tổng MA+MB=4 cm. Điểm M là một mẫu không phải đỉnh."
+          }
+        }
+      },
+      "content_version": "R5-df224f784ccf26a1"
+    },
+    "THPT-G10-R5-EXP-W-EXP-A3-P2": {
+      "item_id": "THPT-G10-R5-EXP-W-EXP-A3-P2",
+      "stem": "Cùng đường tròn tâm \\(A(0;0)\\), bán kính 4; đặt \\(B(6;0)\\). Dựng với C=(4;0),(-4;0),(0;4) và một vài điểm khác; gấp C tới B rồi xác định M là giao nếp với **đường thẳng** AC. Bỏ lượt hai đường song song. Kiểm trị tuyệt đối của hiệu MA, MB; tìm tâm, các trục và phương trình.",
+      "solution": "MB=MC. B ngoài đường tròn; hiệu \\(XB^2-XC^2\\) trên AC là hàm bậc nhất hoặc hằng, dương tại A và C nên nếu có nghiệm thì M ngoài đoạn. Vì A,C,M thẳng hàng, \\(|MA-MB|=|MA-MC|=4\\). Hai tiêu điểm A,B; tâm (3;0), \\(a=2,c=3,b^2=5\\). Phương trình \\((x-3)^2/4-y^2/5=1\\). Với C=(0;4), M=(0;-2,5); MA=2,5, MB=6,5, hiệu tuyệt đối 4; thế tọa độ được 1. Hai đỉnh là (1;0),(5;0).\n\n\n\n[R5-FIGURE:r5-8ae27ce6a5925d1200a0]",
+      "rubric": "Có dấu ở hai nhánh, một điểm không phải đỉnh, kiểm hiệu tuyệt đối và phương trình.",
+      "hints": [
+        "M có thể ở ngoài đoạn AC; không dùng tổng khoảng cách."
+      ],
+      "source": {
+        "review_code": "SLM-SIX-CHAPTERS-R5",
+        "review_sha256": "9ab5318e2374cfb5569da1232b89ac8a34f9e598e9a050735cded253c722ea80",
+        "r5_item_id": "DRAFT-SLM6-10-exp-a3-P2",
+        "r5_normalized_sha256": "f7208567552afcb981c96f542cb2b3f3da1705151bdcb8c9ada7712f4d5dbc15",
+        "r5_figures": {
+          "r5-8ae27ce6a5925d1200a0": {
+            "file": "r5-8ae27ce6a5925d1200a0.png",
+            "sha256": "8ae27ce6a5925d1200a089abd22e7a9b05b9d1e8e2fcf796e055f0ef6f33bfb2",
+            "alt": "Hypebol tâm (3;0), hai nhánh, điểm M(0;-2,5)",
+            "caption": "|MA−MB|=4 cm; hai nhánh đối xứng qua tâm I."
+          }
+        }
+      },
+      "content_version": "R5-f7208567552afcb9"
+    },
+    "THPT-G10-R5-EXP-W-EXP-A3-P3": {
+      "item_id": "THPT-G10-R5-EXP-W-EXP-A3-P3",
+      "stem": "Vẽ đường chuẩn \\(x=-2\\), tiêu điểm F=(2;0). Chọn H=(-2;0),(-2;4),(-2;-4), gấp H trùng F. P là giao nếp gấp và đường qua H vuông góc đường chuẩn. Ghi tọa độ và khoảng cách của ít nhất một điểm không phải đỉnh, xác định đỉnh, trục, hướng mở, phương trình.",
+      "solution": "P nằm trên trung trực FH nên PF=PH. Do PH vuông góc đường chuẩn, PH là khoảng cách từ P đến đường chuẩn. Đỉnh O, trục Ox, mở phải, tiêu cự đỉnh–tiêu điểm 2; \\(y^2=8x\\). Ba điểm lần lượt O,(2;4),(2;-4); tại (2;4), PF=PH=4. Số đo giấy có thể xấp xỉ; ghi chênh lệch thật, không ép khớp.\n\n\n\n[R5-FIGURE:r5-b3df6890ba0addf25a7c]",
+      "rubric": "Dựng đúng P; chứng minh PF=PH; xác định trục, đỉnh, phương trình; kiểm một điểm.",
+      "hints": [
+        "Nếp gấp là đường trung trực FH, không phải quỹ tích."
+      ],
+      "source": {
+        "review_code": "SLM-SIX-CHAPTERS-R5",
+        "review_sha256": "9ab5318e2374cfb5569da1232b89ac8a34f9e598e9a050735cded253c722ea80",
+        "r5_item_id": "DRAFT-SLM6-10-exp-a3-P3",
+        "r5_normalized_sha256": "e1f29957f39f9057654fec913175af8d482b4f1f64e9d6eb8a99041f510f9a06",
+        "r5_figures": {
+          "r5-b3df6890ba0addf25a7c": {
+            "file": "r5-b3df6890ba0addf25a7c.png",
+            "sha256": "b3df6890ba0addf25a7c609aa510082ca17ad0c88b7023c937a045f03c59f050",
+            "alt": "Parabol y bình phương bằng 8x, tiêu điểm F, đường chuẩn và điểm P",
+            "caption": "PF=PH=4 cm; đường chuẩn x=−2."
+          }
+        }
+      },
+      "content_version": "R5-e1f29957f39f9057"
+    },
+    "THPT-G10-R5-EXP-W-A3-TASK-2": {
+      "item_id": "THPT-G10-R5-EXP-W-A3-TASK-2",
+      "stem": "Hai điểm A,B cách nhau 30 m; \\(\\angle A=45^\\circ\\), \\(\\angle B=60^\\circ\\). Điểm C nhìn thấy nhưng không thể tới. Phác sơ đồ, tính góc C và AC; giải thích kết quả xấp xỉ khi đo thực tế. Chỉ làm trên mô hình an toàn.",
+      "solution": "\\(\\angle C=180^\\circ-45^\\circ-60^\\circ=75^\\circ\\). AC đối diện B, AB đối diện C, nên \\(AC=30\\sin60^\\circ/\\sin75^\\circ\\approx26{,}9\\) m. Sai số góc/độ dài và làm tròn tạo sai khác; kiểm qua nhiều lần đo.",
+      "rubric": "Góc C đúng, dùng đúng cặp cạnh–góc, đơn vị m và giải thích sai số.",
+      "hints": [
+        "Dùng định lí sin."
+      ],
+      "source": {
+        "review_code": "SLM-SIX-CHAPTERS-R5",
+        "review_sha256": "9ab5318e2374cfb5569da1232b89ac8a34f9e598e9a050735cded253c722ea80",
+        "r5_item_id": "local-10-a3-task-2",
+        "r5_normalized_sha256": "4caef0c65da37aba3353d226dd1e32428bc6df78a46e1a06021122b27a5af8f6",
+        "historical_path": "docs/thpt-preview/sgk/lop-10/bo-sung/hinh-hoc.md",
+        "historical_blob": "b2686356c80a5e9604981e02f51a7c5785e75a95"
+      },
+      "content_version": "R5-4caef0c65da37aba"
+    },
+    "THPT-G10-R5-EXP-W-EXP-A3-P5": {
+      "item_id": "THPT-G10-R5-EXP-W-EXP-A3-P5",
+      "stem": "Cho đường thẳng d và F ngoài d. Chọn H trên d, dựng trung trực FH và đường vuông góc d tại H, gọi giao điểm là P. Chứng minh P cách đều F và d. Vì sao không thể coi cả nếp gấp là đường parabol?",
+      "solution": "P thuộc trung trực FH nên PF=PH. Vì H là hình chiếu của P lên d, PH=dist(P,d). Do đó P thỏa định nghĩa parabol. Một điểm khác trên nếp gấp tuy cách đều F,H nhưng H không nhất thiết là hình chiếu của điểm đó lên d; không đủ điều kiện. Lặp khi H di chuyển để quan sát quỹ tích P.",
+      "rubric": "Nêu hai tính chất trung trực và hình chiếu; phân biệt điểm dựng với đường nếp.",
+      "hints": [
+        "Dùng định nghĩa khoảng cách từ điểm đến đường."
+      ],
+      "source": {
+        "review_code": "SLM-SIX-CHAPTERS-R5",
+        "review_sha256": "9ab5318e2374cfb5569da1232b89ac8a34f9e598e9a050735cded253c722ea80",
+        "r5_item_id": "DRAFT-SLM6-10-exp-a3-P5",
+        "r5_normalized_sha256": "9dda5951c74e6387559bd4ffea6aab00611c50ff3b1783d7c6290f6ee96d244a"
+      },
+      "content_version": "R5-9dda5951c74e6387"
+    },
+    "THPT-G10-R5-EXP-W-A4-TASK-1": {
+      "item_id": "THPT-G10-R5-EXP-W-A4-TASK-1",
+      "stem": "Đánh dấu 20 mảnh, trả về hộp và trộn đều. Lấy cùng cỡ mẫu 25, ba lượt thấy lần lượt 5, 4, 8 mảnh có dấu. Tính ba ước lượng; xử lý nếu lượt sau có 0 dấu.",
+      "solution": "Ước lượng 20×25/5=100; 20×25/4=125; 20×25/8=62,5, xấp xỉ 63 mảnh. Đây không phải ba tổng thật mà là dao động của mẫu. Nếu 0 dấu thì không tính được theo công thức; ghi rõ và thử lại hoặc tăng cỡ mẫu, không đặt tổng bằng 0.",
+      "rubric": "Đúng ba ước lượng và xử lý 0 dấu; giải thích dao động mẫu.",
+      "hints": [
+        "Dùng N xấp xỉ M n / m, kiểm m > 0."
+      ],
+      "source": {
+        "review_code": "SLM-SIX-CHAPTERS-R5",
+        "review_sha256": "9ab5318e2374cfb5569da1232b89ac8a34f9e598e9a050735cded253c722ea80",
+        "r5_item_id": "local-10-a4-task-1",
+        "r5_normalized_sha256": "5afd0f838311fa1d65cda40ec5cc1432709b603cbca9eb113d7f8b63e40b2ee6",
+        "historical_path": "docs/thpt-preview/sgk/lop-10/bo-sung/uoc-tinh-quan-the.md",
+        "historical_blob": "747b983b88e18811ab79e3be3cb5d4176c9b8ce0"
+      },
+      "content_version": "R5-5afd0f838311fa1d"
+    },
+    "THPT-G10-R5-EXP-W-EXP-A4-P2": {
+      "item_id": "THPT-G10-R5-EXP-W-EXP-A4-P2",
+      "stem": "Dùng giấy hoặc hạt, không dùng sinh vật thật. Chuẩn bị hộp với số lượng biết khi đối chiếu; đánh dấu 20 mảnh; trộn đều, lấy 25 không hoàn lại trong một lượt; ghi m, trả đủ và lặp ít nhất ba lượt. So sánh các ước lượng với tổng thật và nêu hai điều kiện của mô hình.",
+      "solution": "Mẫu báo cáo minh họa khi tổng thật 100, ba lượt m=4,5,6: ước lượng 125,100,83,33; sai lệch lần lượt +25, 0, −16,67. Kết quả riêng có thể khác. Điều kiện: tổng và số đã đánh dấu không đổi, dấu không làm đổi khả năng rút/nhận diện, trộn đều và trả đủ trước lượt mới. Không yêu cầu đúng y số mẫu.",
+      "rubric": "Bảng 3 lượt có m và ước lượng hợp lệ, so với tổng thật, nêu ít nhất hai điều kiện; ghi lượt m=0 nếu có.",
+      "hints": [
+        "Đừng lấy trung bình của các lượt không tính được."
+      ],
+      "source": {
+        "review_code": "SLM-SIX-CHAPTERS-R5",
+        "review_sha256": "9ab5318e2374cfb5569da1232b89ac8a34f9e598e9a050735cded253c722ea80",
+        "r5_item_id": "DRAFT-SLM6-10-exp-a4-P2",
+        "r5_normalized_sha256": "e8c5cf934ab6bcc5f3885b1ab959ed24d6e25f9655ade39544665fb4385c7daf"
+      },
+      "content_version": "R5-e8c5cf934ab6bcc5"
+    },
+    "THPT-G10-R5-YEAR-W-WRITTEN-1": {
+      "item_id": "THPT-G10-R5-YEAR-W-WRITTEN-1",
+      "stem": "Tam giác ABC có trọng tâm G. Tìm và mô tả tất cả điểm M thỏa mãn \\(\\left\\|\\overrightarrow{MA}+\\overrightarrow{MB}+\\overrightarrow{MC}\\right\\|=12\\). Điều gì thay đổi nếu vế phải bằng 0?",
+      "solution": "**Lời giải.** Tách mỗi vectơ qua G; tổng ba vectơ đi từ G đến các đỉnh bằng \\(\\vec 0\\), nên tổng bằng \\(3\\overrightarrow{MG}\\). Quỹ tích với vế phải 12 là đường tròn tâm G bán kính 4, không chỉ có ba điểm cách đều các đỉnh. Với vế phải 0 chỉ có G.\n\n\n**Tự chấm /4:** Tách qua G (1), dùng hệ thức trọng tâm để thu tổng (1), xác định đúng tâm/bán kính và tính đầy đủ của quỹ tích (1), trường hợp 0 (1).",
+      "rubric": "",
+      "hints": [],
+      "source": {
+        "review_code": "SLM-SIX-CHAPTERS-R5",
+        "review_sha256": "9ab5318e2374cfb5569da1232b89ac8a34f9e598e9a050735cded253c722ea80",
+        "r5_item_id": "local-10-written-1",
+        "r5_normalized_sha256": "2e53c4896b38c14394ae5589cf55f9c7c5313c08f8c67fe424a72583e1449bdb",
+        "historical_path": "docs/thpt-preview/sgk/lop-10/on-tap-cuoi-nam/tu-luan.md",
+        "historical_blob": "f7e032afab0d6af3822a5b41f164cd3d1ac5c967"
+      },
+      "content_version": "R5-2e53c4896b38c143"
+    },
+    "THPT-G10-R5-YEAR-W-WRITTEN-2": {
+      "item_id": "THPT-G10-R5-YEAR-W-WRITTEN-2",
+      "stem": "Cho tam giác không suy biến với độ dài các cạnh \\(a,b,c\\), nửa chu vi \\(s\\) và bán kính nội tiếp \\(r\\). Từ công thức Heron và cách chia tam giác bằng tâm nội tiếp, chứng minh \\(sr^2=(s-a)(s-b)(s-c)\\), rồi tính \\(r\\) với ba cạnh 5, 5 và 6.",
+      "solution": "**Lời giải.** Ba tam giác con có cùng chiều cao r ứng với các đáy a, b, c, nên tổng diện tích là \\(rs\\). Heron cho \\(S^2=s(s-a)(s-b)(s-c)\\). So sánh và chia cho s dương. Với \\(s=8\\), vế phải là 18 nên \\(r^2=18/8=9/4\\), lấy \\(r=3/2\\).\n\n\n**Tự chấm /4:** Lập \\(S=rs\\) có lý do (1), dùng Heron đúng (1), biến đổi và nêu s dương (1), kết quả chính xác (1).",
+      "rubric": "",
+      "hints": [],
+      "source": {
+        "review_code": "SLM-SIX-CHAPTERS-R5",
+        "review_sha256": "9ab5318e2374cfb5569da1232b89ac8a34f9e598e9a050735cded253c722ea80",
+        "r5_item_id": "local-10-written-2",
+        "r5_normalized_sha256": "a2e4f52d472033a09a4c26d75f52c80bd4ea0313d5be0ea78373c115d6e9d2e0",
+        "historical_path": "docs/thpt-preview/sgk/lop-10/on-tap-cuoi-nam/tu-luan.md",
+        "historical_blob": "f7e032afab0d6af3822a5b41f164cd3d1ac5c967"
+      },
+      "content_version": "R5-a2e4f52d472033a0"
+    },
+    "THPT-G10-R5-YEAR-W-WRITTEN-3": {
+      "item_id": "THPT-G10-R5-YEAR-W-WRITTEN-3",
+      "stem": "Hai điểm chuyển động bắt đầu cùng lúc. Tại thời điểm \\(t\\ge0\\) chúng ở \\(P(t)=(1+2t;3+t)\\) và \\(Q(t)=(5-t;1+2t)\\). Chúng có gặp nhau không? Hai đường đi có giao nhau không? Giải thích vì sao hai câu hỏi có thể có đáp án khác nhau.",
+      "solution": "**Lời giải.** Nếu cùng thời điểm, trùng hoành độ cần \\(t=4/3\\), trùng tung độ cần \\(t=2\\), nên không gặp. Với thời điểm riêng u và v, hệ \\(2u+v=4,\\ u-2v=-2\\) cho \\(u=6/5,v=8/5\\). Hai đường đi giao tại \\((17/5;21/5)\\) nhưng đi qua ở hai thời điểm khác nhau.\n\n\n**Tự chấm /4:** Dùng chung t khi xét gặp (1), kiểm cả hai tọa độ (1), lập và giải hệ hai thời điểm khi xét đường đi (1), kết luận đúng (1).",
+      "rubric": "",
+      "hints": [],
+      "source": {
+        "review_code": "SLM-SIX-CHAPTERS-R5",
+        "review_sha256": "9ab5318e2374cfb5569da1232b89ac8a34f9e598e9a050735cded253c722ea80",
+        "r5_item_id": "local-10-written-3",
+        "r5_normalized_sha256": "217dde4f46e2c3e4860805ebd81fcc7658a709ca5173ff0c669ab4bd88974f33",
+        "historical_path": "docs/thpt-preview/sgk/lop-10/on-tap-cuoi-nam/tu-luan.md",
+        "historical_blob": "f7e032afab0d6af3822a5b41f164cd3d1ac5c967"
+      },
+      "content_version": "R5-217dde4f46e2c3e4"
+    },
+    "THPT-G10-R5-YEAR-W-WRITTEN-4": {
+      "item_id": "THPT-G10-R5-YEAR-W-WRITTEN-4",
+      "stem": "Chọn ngẫu nhiên một nhóm ba thẻ từ 12 thẻ phân biệt ghi các số 1 đến 12, mọi nhóm có cùng khả năng được chọn. Tính xác suất tổng các số trên ba thẻ là số lẻ, nêu đủ các trường hợp.",
+      "solution": "**Lời giải.** Tổng lẻ khi chọn đúng một hoặc cả ba thẻ lẻ. Có sáu thẻ mỗi loại; số nhóm thuận lợi là \\(6\\binom62+\\binom63=90+20=110\\). Tổng số nhóm \\(\\binom{12}3=220\\), xác suất là \\(1/2\\).\n\n\n**Tự chấm /4:** Nhận ra hai trường hợp rời nhau (1), đếm đúng từng trường hợp (2), dùng cùng mô hình chọn nhóm ở tử và mẫu (1).",
+      "rubric": "",
+      "hints": [],
+      "source": {
+        "review_code": "SLM-SIX-CHAPTERS-R5",
+        "review_sha256": "9ab5318e2374cfb5569da1232b89ac8a34f9e598e9a050735cded253c722ea80",
+        "r5_item_id": "local-10-written-4",
+        "r5_normalized_sha256": "66689f56017054e699a3967fc79479f51724be498fae830d4d0e4e817ad09423",
+        "historical_path": "docs/thpt-preview/sgk/lop-10/on-tap-cuoi-nam/tu-luan.md",
+        "historical_blob": "f7e032afab0d6af3822a5b41f164cd3d1ac5c967"
+      },
+      "content_version": "R5-66689f56017054e6"
+    },
+    "THPT-G10-R5-YEAR-W-WRITTEN-5": {
+      "item_id": "THPT-G10-R5-YEAR-W-WRITTEN-5",
+      "stem": "Xét số nguyên n. Gọi P là “n chia hết cho 8”, Q là “n chia hết cho 4”, R là “n² chia hết cho 16”. Xét đúng sai của \\(P\\Rightarrow Q\\), \\(Q\\Rightarrow P\\) và \\(Q\\Leftrightarrow R\\). Diễn đạt điều kiện cần, đủ giữa P và Q; mô tả quan hệ giữa ba tập nghiệm.",
+      "solution": "**Lời giải.** \\(P\\Rightarrow Q\\) đúng, nhưng \\(n=4\\) bác bỏ chiều đảo. Nếu \\(n=4k\\) thì \\(n^2=16k^2\\). Nếu n không chia hết cho 4 thì n lẻ (n² lẻ), hoặc \\(n=2k\\) với k lẻ (n² là 4 lần số lẻ), đều không chia hết cho 16. Do vậy Q tương đương R. Q cần cho P, P đủ cho Q; tập nghiệm P là tập con thực sự của tập nghiệm Q, còn Q và R có cùng tập nghiệm.\n\n\n**Tự chấm /4:** Chiều thuận và phản ví dụ (1); hai chiều tương đương (2); cần/đủ và quan hệ tập nghiệm (1).",
+      "rubric": "",
+      "hints": [],
+      "source": {
+        "review_code": "SLM-SIX-CHAPTERS-R5",
+        "review_sha256": "9ab5318e2374cfb5569da1232b89ac8a34f9e598e9a050735cded253c722ea80",
+        "r5_item_id": "local-10-written-5",
+        "r5_normalized_sha256": "594f973384e6a34d8eb0c7ac9c0febb6fbdbdb27d324e3a08676c64f8d107be2",
+        "historical_path": "docs/thpt-preview/sgk/lop-10/on-tap-cuoi-nam/tu-luan.md",
+        "historical_blob": "f7e032afab0d6af3822a5b41f164cd3d1ac5c967"
+      },
+      "content_version": "R5-594f973384e6a34d"
+    },
+    "THPT-G10-R5-YEAR-W-WRITTEN-6": {
+      "item_id": "THPT-G10-R5-YEAR-W-WRITTEN-6",
+      "stem": "Một parabol có đỉnh \\((-1;-4)\\) và đi qua \\((1;4)\\). Tìm biểu thức hàm số, phác đồ thị, tìm hai khoảng đơn điệu và giải \\(f(x)\\le0\\).",
+      "solution": "**Lời giải.** Dạng đỉnh \\(f(x)=a(x+1)^2-4\\) cho \\(4a-4=4\\), nên \\(a=2\\). Đồ thị quay lên, trục \\(x=-1\\); giao trục tung tại \\((0;-2)\\), giao trục hoành có hoành độ \\(-1\\pm\\sqrt2\\). Giảm trên \\((-\\infty;-1)\\) và tăng trên \\((-1;+\\infty)\\). Điều kiện \\((x+1)^2\\le2\\) cho đoạn \\([-1-\\sqrt2;-1+\\sqrt2]\\).\n\n\n**Tự chấm /4:** Dạng đỉnh và hệ số (1); phác đúng trục, hướng và các giao điểm (1); đơn điệu (1); đoạn nghiệm gồm hai đầu mút (1).",
+      "rubric": "",
+      "hints": [],
+      "source": {
+        "review_code": "SLM-SIX-CHAPTERS-R5",
+        "review_sha256": "9ab5318e2374cfb5569da1232b89ac8a34f9e598e9a050735cded253c722ea80",
+        "r5_item_id": "local-10-written-6",
+        "r5_normalized_sha256": "85644d0807129a1ef43a9d8814fb5aa63faef948a1617424d2ae77505cb035c5",
+        "historical_path": "docs/thpt-preview/sgk/lop-10/on-tap-cuoi-nam/tu-luan.md",
+        "historical_blob": "f7e032afab0d6af3822a5b41f164cd3d1ac5c967"
+      },
+      "content_version": "R5-85644d0807129a1e"
+    },
+    "THPT-G10-R5-YEAR-W-WRITTEN-7": {
+      "item_id": "THPT-G10-R5-YEAR-W-WRITTEN-7",
+      "stem": "Từ các chữ số 0 đến 6, lập bao nhiêu số nguyên **dương** có không quá ba chữ số, các chữ số đôi một khác nhau và chia hết cho 5?",
+      "solution": "**Lời giải.** Chữ số cuối là 0 hoặc 5. Một chữ số: chỉ có 5. Hai chữ số: tận cùng 0 có 6 cách chọn chữ số đầu; tận cùng 5 có 5 cách. Ba chữ số: tận cùng 0 có \\(6\\cdot5\\) cách; tận cùng 5 có \\(5\\cdot5\\) cách vì chữ số đầu khác 0, 5, còn chữ số giữa có thể là 0. Tổng \\(1+6+5+30+25=67\\).\n\n\n**Tự chấm /4:** Tách số chữ số và chữ số cuối (1); một và hai chữ số (1); hai trường hợp ba chữ số (1); tổng đúng, không đếm 0 hay số có 0 đứng đầu (1).",
+      "rubric": "",
+      "hints": [],
+      "source": {
+        "review_code": "SLM-SIX-CHAPTERS-R5",
+        "review_sha256": "9ab5318e2374cfb5569da1232b89ac8a34f9e598e9a050735cded253c722ea80",
+        "r5_item_id": "local-10-written-7",
+        "r5_normalized_sha256": "f12dfb92f69d6a6a5c8ea342d1e276f9a3f46c4d50ce38c7af30c6cf0678d799",
+        "historical_path": "docs/thpt-preview/sgk/lop-10/on-tap-cuoi-nam/tu-luan.md",
+        "historical_blob": "f7e032afab0d6af3822a5b41f164cd3d1ac5c967"
+      },
+      "content_version": "R5-f12dfb92f69d6a6a"
+    },
+    "THPT-G10-R5-YEAR-W-WRITTEN-8": {
+      "item_id": "THPT-G10-R5-YEAR-W-WRITTEN-8",
+      "stem": "Với số nguyên \\(n\\ge2\\), biết \\(n(n-1)+3\\binom n2=30\\). Tìm n rồi khai triển \\((1-2x)^n\\).",
+      "solution": "**Lời giải.** Vì \\(\\binom n2=n(n-1)/2\\), suy ra \\(n(n-1)=12\\). Hai nghiệm đại số là 4 và −3; chỉ nhận 4. Khai triển được \\(1-8x+24x^2-32x^3+16x^4\\).\n\n\n**Tự chấm /4:** Viết tổ hợp đúng (1); giải và lọc n theo điều kiện (1); khai triển đúng hệ số (1) và dấu (1).",
+      "rubric": "",
+      "hints": [],
+      "source": {
+        "review_code": "SLM-SIX-CHAPTERS-R5",
+        "review_sha256": "9ab5318e2374cfb5569da1232b89ac8a34f9e598e9a050735cded253c722ea80",
+        "r5_item_id": "local-10-written-8",
+        "r5_normalized_sha256": "67299ae385c619e295d7384424b08e4e6f3dc08daa2582098e5b9b6042d1f1ca",
+        "historical_path": "docs/thpt-preview/sgk/lop-10/on-tap-cuoi-nam/tu-luan.md",
+        "historical_blob": "f7e032afab0d6af3822a5b41f164cd3d1ac5c967"
+      },
+      "content_version": "R5-67299ae385c619e2"
+    },
+    "THPT-G10-R5-YEAR-W-WRITTEN-9": {
+      "item_id": "THPT-G10-R5-YEAR-W-WRITTEN-9",
+      "stem": "Cho tam giác có \\(A(0;5), B(0;0), C(4;3)\\). Tìm phương trình đường thẳng BC, diện tích tam giác ABC và phương trình đường tròn tâm A tiếp xúc BC.",
+      "solution": "**Lời giải.** BC nhận \\((4;3)\\) làm vectơ chỉ phương và \\((3;-4)\\) làm pháp tuyến, nên \\(3x-4y=0\\). Dùng AB làm đáy: \\(S=\\frac12\\cdot5\\cdot4=10\\). Bán kính là khoảng cách từ A đến BC, \\(r=20/5=4\\); đường tròn là \\(x^2+(y-5)^2=16\\).\n\n\n**Tự chấm /4:** Phương trình BC (1), chọn đúng đáy/chiều cao và diện tích (1), bán kính là khoảng cách từ tâm đến đường thẳng (1), phương trình đường tròn (1).",
+      "rubric": "",
+      "hints": [],
+      "source": {
+        "review_code": "SLM-SIX-CHAPTERS-R5",
+        "review_sha256": "9ab5318e2374cfb5569da1232b89ac8a34f9e598e9a050735cded253c722ea80",
+        "r5_item_id": "local-10-written-9",
+        "r5_normalized_sha256": "4da222f737798c900faf8e513c4ea80b8b6b39585479f0bab76f819b93e474d9",
+        "historical_path": "docs/thpt-preview/sgk/lop-10/on-tap-cuoi-nam/tu-luan.md",
+        "historical_blob": "f7e032afab0d6af3822a5b41f164cd3d1ac5c967"
+      },
+      "content_version": "R5-4da222f737798c90"
+    },
+    "THPT-G11-R5-EXP-W-A1-TASK-1": {
+      "item_id": "THPT-G11-R5-EXP-W-A1-TASK-1",
+      "stem": "Vay giả định 6.000.000 đồng, trả 3 khoản bằng nhau vào cuối 3 tháng, lãi 1% mỗi tháng trên dư nợ, không có phí. Lập bảng từng tháng gồm dư nợ đầu tháng, lãi, khoản trả và dư nợ cuối tháng. Tìm khoản trả \\(R\\); kiểm dư nợ cuối gần 0 nếu đã làm tròn. Sau đó tính tổng tiền lãi. Đây là mô hình toán, không phải báo giá.",
+      "solution": "Đặt \\(R=\\frac{6.000.000\\times0{,}01}{1-1{,}01^{-3}}\\approx2.040.132{,}67\\) đồng. Dư cuối = dư đầu + lãi − khoản trả.\n\n\n\n| Tháng | Dư đầu (đ) | Lãi (đ) | Trả (đ) | Dư cuối (đ) |\n| --- | --- | --- | --- | --- |\n| 1 | 6.000.000,00 | 60.000,00 | 2.040.132,67 | 4.019.867,33 |\n| 2 | 4.019.867,33 | 40.198,67 | 2.040.132,67 | 2.019.933,34 |\n| 3 | 2.019.933,34 | 20.199,33 | 2.040.132,67 | 0,00 |\n\n\nTính bằng số chưa làm tròn ở bước trung gian. Tổng lãi \\(3R-6.000.000\\approx120.398\\) đồng. Nếu chỉ làm tròn từng hàng, sai lệch nhỏ có thể xuất hiện.",
+      "rubric": "Đủ ba dòng, công thức đúng, dư cuối gần 0, tổng lãi đúng và giải thích làm tròn.",
+      "hints": [],
+      "source": {
+        "review_code": "SLM-SIX-CHAPTERS-R5",
+        "review_sha256": "9ab5318e2374cfb5569da1232b89ac8a34f9e598e9a050735cded253c722ea80",
+        "r5_item_id": "local-11-a1-task-1",
+        "r5_normalized_sha256": "643c31dd5cc18a07e867e9e68b492dfa4e4f19625e0dcd348de00daaf7ccf223",
+        "historical_path": "docs/thpt-preview/sgk/lop-11/bo-sung/tai-chinh-tich-luy.md",
+        "historical_blob": "4ef7dc557ccd1c71523053eb90b5709ecf99a44e"
+      },
+      "content_version": "R5-643c31dd5cc18a07"
+    },
+    "THPT-G11-R5-EXP-W-A2-TASK-1": {
+      "item_id": "THPT-G11-R5-EXP-W-A2-TASK-1",
+      "stem": "Dùng dữ liệu mô phỏng dưới đây. Nhóm A và B tượng trưng cho hai điều kiện nhiệt độ. Không cần tự dùng nước nóng. Ghép theo các khoảng [4;6), [6;8), [8;10), [10;12); so sánh trung bình gần đúng, khoảng chứa trung vị và mốt. Nêu hai điều kiện cần giữ giống nhau nếu làm thí nghiệm có giám sát.\n\n\n\n| Nhóm | Đường kính qua tám lượt (cm) |\n| --- | --- |\n| A | 4,5; 5; 6; 6,5; 7; 7,5; 8; 9 |\n| B | 5,5; 6; 7; 8; 8,5; 9; 9,5; 10,5 |",
+      "solution": "| Khoảng (cm) | [4;6) | [6;8) | [8;10) | [10;12) |\n| --- | --- | --- | --- | --- |\n| Trung điểm | 5 | 7 | 9 | 11 |\n| A | 2 | 4 | 2 | 0 |\n| B | 1 | 2 | 4 | 1 |\n\n\nA: (2×5+4×7+2×9)/8=7 cm. B: (1×5+2×7+4×9+1×11)/8=8,25 cm. Hai vị trí giữa (4 và 5) thuộc [6;8) với A, [8;10) với B; các lớp này cũng có tần số lớn nhất nên là nhóm mốt của từng mẫu. Giữ nồng độ, lượng dung dịch, dụng cụ, cách đo giống nhau nếu có thí nghiệm được giám sát. Kết quả chỉ mô tả dữ liệu giả lập, không chứng minh nguyên nhân.",
+      "rubric": "Lập đúng bảng, tính hai trung bình, xác định đúng nhóm trung vị và lớp mốt; nêu điều kiện giữ giống nhau.",
+      "hints": [],
+      "source": {
+        "review_code": "SLM-SIX-CHAPTERS-R5",
+        "review_sha256": "9ab5318e2374cfb5569da1232b89ac8a34f9e598e9a050735cded253c722ea80",
+        "r5_item_id": "local-11-a2-task-1",
+        "r5_normalized_sha256": "191af64c9209b6ca885e32f0caf6ef0f65fb2f4424cc1cc4c3cb313849fdb020",
+        "historical_path": "docs/thpt-preview/sgk/lop-11/bo-sung/cang-mat-ngoai.md",
+        "historical_blob": "8a85e83c586b0946db44e184bfeaf580ec3a7527"
+      },
+      "content_version": "R5-191af64c9209b6ca"
+    },
+    "THPT-G11-R5-EXP-W-E01-APPLICATION": {
+      "item_id": "THPT-G11-R5-EXP-W-E01-APPLICATION",
+      "stem": "1. Sau hai chu kì bán rã, vật còn mấy phần ban đầu?\n2. Nồng độ \\([\\mathrm{H}^{+}]\\) giảm 10 lần thì pH biến đổi thế nào, vì sao?\n3. Tỉ số biên độ 100 lần cho chênh Richter bao nhiêu?\n4. I tăng 100 lần thì L tăng mấy dB?",
+      "solution": "1. Sau hai chu kỳ bán rã, phần còn lại \\((1/2)^2=1/4\\).\n2. \\(\\mathrm{pH}=-\\log_{10}[H^+]\\). Khi nồng độ giảm 10 lần, pH tăng 1 vì \\(-\\log_{10}(c/10)=-\\log_{10}c+1\\).\n3. Chênh lệch mức theo mô hình biên độ là \\(\\log_{10}100=2\\) (không suy ra tỉ lệ năng lượng).\n4. Mức âm chênh \\(10\\log_{10}100=20\\) dB.",
+      "rubric": "",
+      "hints": [],
+      "source": {
+        "review_code": "SLM-SIX-CHAPTERS-R5",
+        "review_sha256": "9ab5318e2374cfb5569da1232b89ac8a34f9e598e9a050735cded253c722ea80",
+        "r5_item_id": "local-11-E01-application",
+        "r5_normalized_sha256": "6341dc7142cd61cea605f188a96e9c22261a132db39d26f52343e4feba338b8e",
+        "historical_path": "docs/assets/data/thpt-g11-supplement-p99-p109-public-r00.json",
+        "historical_blob": "61d80e09d8971285c351c0967c00a035685fc0ea"
+      },
+      "content_version": "R5-6341dc7142cd61ce"
+    },
+    "THPT-G11-R5-EXP-W-E02-APPLICATION": {
+      "item_id": "THPT-G11-R5-EXP-W-E02-APPLICATION",
+      "stem": "1. Cọc cao 1m và bóng dài 1m: góc tia–mặt đất?\n2. Có thể đo nhị diện bằng hai cạnh chéo bất kỳ trên bản vẽ không?\n3. Một chóp và lăng trụ có chung đáy/cùng chiều cao, thể tích tỉ lệ thế nào?\n4. Vì sao AA’ phải nối với A’ tương ứng mà không nối nhầm B’?",
+      "solution": "1. Góc tia–mặt đất là \\(\\arctan(1/1)=45^\\circ\\), vì cọc đứng và bóng trên nền phẳng.\n2. Không. Lấy hai tia trong hai mặt, cùng vuông góc giao tuyến tại cùng một điểm, tạo góc phẳng nhị diện.\n3. Nếu đáy S và chiều cao h giống nhau, chóp \\(Sh/3\\), lăng trụ \\(Sh\\), tỉ lệ 1:3.\n4. Cạnh bên nối hai đỉnh tương ứng của hai đáy (cùng hướng tịnh tiến); nối B′ có thể là đường chéo, không phải cạnh tương ứng.",
+      "rubric": "",
+      "hints": [],
+      "source": {
+        "review_code": "SLM-SIX-CHAPTERS-R5",
+        "review_sha256": "9ab5318e2374cfb5569da1232b89ac8a34f9e598e9a050735cded253c722ea80",
+        "r5_item_id": "local-11-E02-application",
+        "r5_normalized_sha256": "72934db8bee7ff5e98d8d8b30eb28e4c35bfd6ff0cb6c917f873e775ea073b7e",
+        "historical_path": "docs/assets/data/thpt-g11-supplement-p99-p109-public-r00.json",
+        "historical_blob": "61d80e09d8971285c351c0967c00a035685fc0ea"
+      },
+      "content_version": "R5-72934db8bee7ff5e"
+    },
+    "THPT-G11-R5-EXP-W-EXP-A1-P2": {
+      "item_id": "THPT-G11-R5-EXP-W-EXP-A1-P2",
+      "stem": "Giả định gửi 500.000 đ cuối mỗi tháng trong 3 tháng, lãi 2% mỗi tháng. Lập bảng giá trị cuối tháng và tính tổng lãi so với tổng đã gửi.",
+      "solution": "Cuối tháng 1: 500.000; tháng 2: 500.000×1,02+500.000=1.010.000; tháng 3: 1.010.000×1,02+500.000=1.530.200. Tổng gốc 1.500.000; lãi 30.200 đồng.",
+      "rubric": "Đúng ba giá trị, khoản gửi cuối chưa sinh lãi, tính đúng tổng lãi.",
+      "hints": [
+        "Dư cuối = dư trước × 1,02 + khoản mới."
+      ],
+      "source": {
+        "review_code": "SLM-SIX-CHAPTERS-R5",
+        "review_sha256": "9ab5318e2374cfb5569da1232b89ac8a34f9e598e9a050735cded253c722ea80",
+        "r5_item_id": "DRAFT-SLM6-11-exp-a1-P2",
+        "r5_normalized_sha256": "13c90a1dbf3fb7c11813320d631f0fbc26128dfec2c3d0d2c2f23c57ba3f17bf"
+      },
+      "content_version": "R5-13c90a1dbf3fb7c1"
+    },
+    "THPT-G11-R5-EXP-W-EXP-A2-P2": {
+      "item_id": "THPT-G11-R5-EXP-W-EXP-A2-P2",
+      "stem": "Dữ liệu giả lập cho các khoảng [4;6), [6;8), [8;10) có tần số A = 3,4,1; B = 1,4,3. Tính trung bình ghép nhóm và nhận xét có thể kết luận nhiệt độ làm thay đổi lực căng mặt ngoài từ bảng này không.",
+      "solution": "A: (3×5+4×7+1×9)/8 = 6,5 cm. B: (1×5+4×7+3×9)/8 = 7,5 cm. B lớn hơn về trung bình nhóm; đường kính chỉ là đại lượng quan sát, chưa chứng minh nguyên nhân. Các điều kiện khác phải được kiểm soát; chỉ dùng dữ liệu giả lập, không tự dùng nước nóng.",
+      "rubric": "Đúng hai giá trị và giới hạn kết luận, nêu điều kiện kiểm soát.",
+      "hints": [
+        "Dùng đúng trung điểm, cùng hệ khoảng."
+      ],
+      "source": {
+        "review_code": "SLM-SIX-CHAPTERS-R5",
+        "review_sha256": "9ab5318e2374cfb5569da1232b89ac8a34f9e598e9a050735cded253c722ea80",
+        "r5_item_id": "DRAFT-SLM6-11-exp-a2-P2",
+        "r5_normalized_sha256": "a3822a99312433611998672fe23139212713a4c57e8b29a6618270fc6bef83bd"
+      },
+      "content_version": "R5-a3822a9931243361"
+    },
+    "THPT-G11-R5-YEAR-W-TRIG-APPLICATION": {
+      "item_id": "THPT-G11-R5-YEAR-W-TRIG-APPLICATION",
+      "stem": "Rút gọn cos(π/2+x), so sánh dấu với sin x và nêu chu kì cơ bản của biểu thức theo x.",
+      "solution": "cos(π/2+x)=−sin x. Dấu phụ thuộc x, ngược dấu của sin x; chu kì cơ bản của hàm theo x là 2π.",
+      "rubric": "",
+      "hints": [],
+      "source": {
+        "review_code": "SLM-SIX-CHAPTERS-R5",
+        "review_sha256": "9ab5318e2374cfb5569da1232b89ac8a34f9e598e9a050735cded253c722ea80",
+        "r5_item_id": "local-11-TRIG-application",
+        "r5_normalized_sha256": "8c1ceef4f553de969497504c9c96e9d8e06c6f5d97dea8446ab3ae97b784c395",
+        "historical_path": "docs/assets/data/thpt-g11-supplement-p99-p109-public-r00.json",
+        "historical_blob": "61d80e09d8971285c351c0967c00a035685fc0ea"
+      },
+      "content_version": "R5-8c1ceef4f553de96"
+    },
+    "THPT-G11-R5-YEAR-W-SEQUENCE-APPLICATION": {
+      "item_id": "THPT-G11-R5-YEAR-W-SEQUENCE-APPLICATION",
+      "stem": "4,7,10,… có công sai? 4,8,16,… có công bội?",
+      "solution": "Hiệu giữa hai số liên tiếp đầu tiên là 7−4=3; tỉ số giữa hai số liên tiếp của dãy thứ hai là 8/4=2.",
+      "rubric": "",
+      "hints": [],
+      "source": {
+        "review_code": "SLM-SIX-CHAPTERS-R5",
+        "review_sha256": "9ab5318e2374cfb5569da1232b89ac8a34f9e598e9a050735cded253c722ea80",
+        "r5_item_id": "local-11-SEQUENCE-application",
+        "r5_normalized_sha256": "73ec166ac245870c1c182b062ddf157ee079a39dd82d01334c46b2b71a978d3a",
+        "historical_path": "docs/assets/data/thpt-g11-supplement-p99-p109-public-r00.json",
+        "historical_blob": "61d80e09d8971285c351c0967c00a035685fc0ea"
+      },
+      "content_version": "R5-73ec166ac245870c"
+    },
+    "THPT-G11-R5-YEAR-W-LIMIT-APPLICATION": {
+      "item_id": "THPT-G11-R5-YEAR-W-LIMIT-APPLICATION",
+      "stem": "lim(x→2)(x²−4)/(x−2) bằng? Vì sao không thay trực tiếp 0/0?",
+      "solution": "Với x khác 2, biểu thức rút gọn thành x+2, nên giới hạn là 4. Thế trực tiếp vào biểu thức cũ cho 0/0, không xác định.",
+      "rubric": "",
+      "hints": [],
+      "source": {
+        "review_code": "SLM-SIX-CHAPTERS-R5",
+        "review_sha256": "9ab5318e2374cfb5569da1232b89ac8a34f9e598e9a050735cded253c722ea80",
+        "r5_item_id": "local-11-LIMIT-application",
+        "r5_normalized_sha256": "5a718bbfb2bd7b98c93a029807d2c6fd72bc826d85138552d3a3ca1e8653de45",
+        "historical_path": "docs/assets/data/thpt-g11-supplement-p99-p109-public-r00.json",
+        "historical_blob": "61d80e09d8971285c351c0967c00a035685fc0ea"
+      },
+      "content_version": "R5-5a718bbfb2bd7b98"
+    },
+    "THPT-G11-R5-YEAR-W-EXPLOG-APPLICATION": {
+      "item_id": "THPT-G11-R5-YEAR-W-EXPLOG-APPLICATION",
+      "stem": "\\(2^{x-1}=8\\); \\(\\log_{3}(x+2)=2\\) có miền nào?",
+      "solution": "Bài thứ nhất cho x=4. Điều kiện của bài thứ hai là x>−2.",
+      "rubric": "",
+      "hints": [],
+      "source": {
+        "review_code": "SLM-SIX-CHAPTERS-R5",
+        "review_sha256": "9ab5318e2374cfb5569da1232b89ac8a34f9e598e9a050735cded253c722ea80",
+        "r5_item_id": "local-11-EXPLOG-application",
+        "r5_normalized_sha256": "81a6e6628b6d413c9f29d61ef603e4f8a3f441dc41183f23c5280b459b4388bd",
+        "historical_path": "docs/assets/data/thpt-g11-supplement-p99-p109-public-r00.json",
+        "historical_blob": "61d80e09d8971285c351c0967c00a035685fc0ea"
+      },
+      "content_version": "R5-81a6e6628b6d413c"
+    },
+    "THPT-G11-R5-YEAR-W-DERIV-APPLICATION": {
+      "item_id": "THPT-G11-R5-YEAR-W-DERIV-APPLICATION",
+      "stem": "đạo hàm (x²+1)sin x gồm mấy hạng?",
+      "solution": "Hai hạng: 2x sin x+(x²+1)cos x.",
+      "rubric": "",
+      "hints": [],
+      "source": {
+        "review_code": "SLM-SIX-CHAPTERS-R5",
+        "review_sha256": "9ab5318e2374cfb5569da1232b89ac8a34f9e598e9a050735cded253c722ea80",
+        "r5_item_id": "local-11-DERIV-application",
+        "r5_normalized_sha256": "9ba3fed38062b8bd5c69e0c3e902f191609879d8a1b69ceba1f12a5004bcbb0c",
+        "historical_path": "docs/assets/data/thpt-g11-supplement-p99-p109-public-r00.json",
+        "historical_blob": "61d80e09d8971285c351c0967c00a035685fc0ea"
+      },
+      "content_version": "R5-9ba3fed38062b8bd"
+    },
+    "THPT-G11-R5-YEAR-W-SPACE-APPLICATION": {
+      "item_id": "THPT-G11-R5-YEAR-W-SPACE-APPLICATION",
+      "stem": "hai đường cắt nhau trong mặt đáy là điều kiện vì sao quan trọng?",
+      "solution": "Hai đường cắt nhau cho hai phương không song song trong mặt đáy. Hai đường song song chỉ kiểm tra một phương, chưa đủ để kết luận vuông góc cả mặt phẳng.",
+      "rubric": "",
+      "hints": [],
+      "source": {
+        "review_code": "SLM-SIX-CHAPTERS-R5",
+        "review_sha256": "9ab5318e2374cfb5569da1232b89ac8a34f9e598e9a050735cded253c722ea80",
+        "r5_item_id": "local-11-SPACE-application",
+        "r5_normalized_sha256": "01f07f73ed6bb83ef93c6b66b1ce1ef0a4766f7a2b77fe64886483c710e99290",
+        "historical_path": "docs/assets/data/thpt-g11-supplement-p99-p109-public-r00.json",
+        "historical_blob": "61d80e09d8971285c351c0967c00a035685fc0ea"
+      },
+      "content_version": "R5-01f07f73ed6bb83e"
+    },
+    "THPT-G11-R5-YEAR-W-VOLUME-APPLICATION": {
+      "item_id": "THPT-G11-R5-YEAR-W-VOLUME-APPLICATION",
+      "stem": "hình chóp có Sđáy=18cm², h=3cm, V=?",
+      "solution": "V=(1/3)·18·3=18 \\(\\mathrm{cm}^3\\).",
+      "rubric": "",
+      "hints": [],
+      "source": {
+        "review_code": "SLM-SIX-CHAPTERS-R5",
+        "review_sha256": "9ab5318e2374cfb5569da1232b89ac8a34f9e598e9a050735cded253c722ea80",
+        "r5_item_id": "local-11-VOLUME-application",
+        "r5_normalized_sha256": "7e7a159b4feb0b21a8daad4532cabe22936057705e290097bee2d1ce8f77ed58",
+        "historical_path": "docs/assets/data/thpt-g11-supplement-p99-p109-public-r00.json",
+        "historical_blob": "61d80e09d8971285c351c0967c00a035685fc0ea"
+      },
+      "content_version": "R5-7e7a159b4feb0b21"
+    },
+    "THPT-G11-R5-YEAR-W-STAT-APPLICATION": {
+      "item_id": "THPT-G11-R5-YEAR-W-STAT-APPLICATION",
+      "stem": "với tích lũy 3,9,15 và n=15, nhóm nào chứa trung vị (vị trí 7,5), nhóm nào chứa \\(Q_{1}\\) (vị trí 3,75), nhóm nào chứa \\(Q_{3}\\) (vị trí 11,25)? Hãy xác định lớp TRƯỚC khi dùng công thức nội suy.",
+      "solution": "Nhóm thứ hai chứa cả trung vị và \\(Q_{1}\\) (3<7,5≤9 và 3<3,75≤9); nhóm thứ ba chứa \\(Q_{3}\\) (9<11,25≤15).",
+      "rubric": "",
+      "hints": [],
+      "source": {
+        "review_code": "SLM-SIX-CHAPTERS-R5",
+        "review_sha256": "9ab5318e2374cfb5569da1232b89ac8a34f9e598e9a050735cded253c722ea80",
+        "r5_item_id": "local-11-STAT-application",
+        "r5_normalized_sha256": "28044ce9384a66e59cbdb093bfb4b481f3307bbd05a5f923d95ba1577fe9fdfd",
+        "historical_path": "docs/assets/data/thpt-g11-supplement-p99-p109-public-r00.json",
+        "historical_blob": "61d80e09d8971285c351c0967c00a035685fc0ea"
+      },
+      "content_version": "R5-28044ce9384a66e5"
+    },
+    "THPT-G11-R5-YEAR-W-PROB-APPLICATION": {
+      "item_id": "THPT-G11-R5-YEAR-W-PROB-APPLICATION",
+      "stem": "độc lập với P(A)=0,2 và P(B)=0,3, giao bao nhiêu?",
+      "solution": "Vì độc lập, P(A∩B)=0,2·0,3=0,06.",
+      "rubric": "",
+      "hints": [],
+      "source": {
+        "review_code": "SLM-SIX-CHAPTERS-R5",
+        "review_sha256": "9ab5318e2374cfb5569da1232b89ac8a34f9e598e9a050735cded253c722ea80",
+        "r5_item_id": "local-11-PROB-application",
+        "r5_normalized_sha256": "3f439bcc75f6c355e931b141a12bccbbd8950b32e259e459eb947e42a4e8fa8f",
+        "historical_path": "docs/assets/data/thpt-g11-supplement-p99-p109-public-r00.json",
+        "historical_blob": "61d80e09d8971285c351c0967c00a035685fc0ea"
+      },
+      "content_version": "R5-3f439bcc75f6c355"
+    },
+    "THPT-G11-R5-YEAR-W-INTEGRATE-APPLICATION": {
+      "item_id": "THPT-G11-R5-YEAR-W-INTEGRATE-APPLICATION",
+      "stem": "bạn sai ở bước định nghĩa/điều kiện hay ở bước số học? Nêu phần kiến thức em sẽ xem lại.",
+      "solution": "Nếu sai ngay ở điều kiện hoặc công thức, quay lại phần kiến thức về điều kiện áp dụng. Nếu chọn đúng cách nhưng sai số, làm lại phép tính, kiểm dấu, đơn vị rồi thay ngược để kiểm.",
+      "rubric": "",
+      "hints": [],
+      "source": {
+        "review_code": "SLM-SIX-CHAPTERS-R5",
+        "review_sha256": "9ab5318e2374cfb5569da1232b89ac8a34f9e598e9a050735cded253c722ea80",
+        "r5_item_id": "local-11-INTEGRATE-application",
+        "r5_normalized_sha256": "02a6ca3ded8bf47e65142d54b8ee5b9927a4da4228bf7ab5736cbb4f124f71eb",
+        "historical_path": "docs/assets/data/thpt-g11-supplement-p99-p109-public-r00.json",
+        "historical_blob": "61d80e09d8971285c351c0967c00a035685fc0ea"
+      },
+      "content_version": "R5-02a6ca3ded8bf47e"
+    },
+    "THPT-G12-R5-EXP-W-A1-TASK-1": {
+      "item_id": "THPT-G12-R5-EXP-W-A1-TASK-1",
+      "stem": "Khảo sát \\(g(x)=x-2/(x-1)\\). Ghi miền xác định, chiều biến thiên và các tiệm cận. Dùng khung Đồ họa để vẽ, CAS để kiểm đạo hàm hoặc tự lập bảng giá trị hai phía của 1. Nộp một ảnh đồ thị hoặc phác hình kèm giải thích từng tiệm cận.",
+      "solution": "\\(g'(x)=1+2/(x-1)^2>0\\) nên đồng biến trên từng khoảng \\((-\\infty;1)\\), \\((1;+\\infty)\\). Tiệm cận đứng là \\(x=1\\): hai giới hạn lần lượt \\(+\\infty\\) và \\(-\\infty\\). Tiệm cận xiên là \\(y=x\\) vì \\(g(x)-x\\to0\\) khi \\(x\\to\\pm\\infty\\). Không có cực trị.\n\n\n\n[R5-FIGURE:r5-55dfc29299e8289b93bf]",
+      "rubric": "",
+      "hints": [],
+      "source": {
+        "review_code": "SLM-SIX-CHAPTERS-R5",
+        "review_sha256": "9ab5318e2374cfb5569da1232b89ac8a34f9e598e9a050735cded253c722ea80",
+        "r5_item_id": "local-12-a1-task-1",
+        "r5_normalized_sha256": "92043de75fc05e17699b0e332669f795ebe8dbe83044b511f96c267703174f64",
+        "historical_path": "docs/thpt-preview/sgk/lop-12/bo-sung/khao-sat-do-thi.md",
+        "historical_blob": "b9a379704a76125b239e8772aba800e47851157e",
+        "r5_figures": {
+          "r5-55dfc29299e8289b93bf": {
+            "file": "r5-55dfc29299e8289b93bf.png",
+            "sha256": "55dfc29299e8289b93bf0c352e150dbab0b93226a07a9b2970f4dcd1d9c22a7f",
+            "alt": "Đồ thị g(x) = x − 2/(x − 1), hai nhánh và hai tiệm cận",
+            "caption": "Đồ thị không nối qua x=1; đường đứt là tiệm cận."
+          }
+        }
+      },
+      "content_version": "R5-92043de75fc05e17"
+    },
+    "THPT-G12-R5-EXP-W-A2-TASK-1": {
+      "item_id": "THPT-G12-R5-EXP-W-A2-TASK-1",
+      "stem": "Trong GeoGebra 3D, hoặc trên giấy bằng tọa độ, dựng từ \\(A(1;0;1)\\) lần lượt ba bước \\((2;1;0),(-1;2;1),(0;-1;2)\\). Ghi ba điểm cuối của các bước; nối điểm đầu với điểm cuối. Kiểm kết quả bằng cách cộng thành phần rồi đổi thứ tự hai bước đầu.",
+      "solution": "Các điểm đến lần lượt là \\((3;1;1),(2;3;2),(2;2;4)\\). Vectơ tổng là \\((1;2;3)\\), dài \\(\\sqrt{14}\\). Đổi thứ tự khiến đường đi trung gian thay đổi nhưng điểm cuối không đổi.\n\n\n\n[R5-FIGURE:r5-94f4d867fe0afabd55f9]",
+      "rubric": "",
+      "hints": [],
+      "source": {
+        "review_code": "SLM-SIX-CHAPTERS-R5",
+        "review_sha256": "9ab5318e2374cfb5569da1232b89ac8a34f9e598e9a050735cded253c722ea80",
+        "r5_item_id": "local-12-a2-task-1",
+        "r5_normalized_sha256": "28f1f533e373106c0c361b119dc5227bdc111693dbee16ed413f875dd127178c",
+        "historical_path": "docs/thpt-preview/sgk/lop-12/bo-sung/tong-ba-vecto.md",
+        "historical_blob": "562ce268314a42ab5cbc5a23a833c62b7716abf1",
+        "r5_figures": {
+          "r5-94f4d867fe0afabd55f9": {
+            "file": "r5-94f4d867fe0afabd55f9.png",
+            "sha256": "94f4d867fe0afabd55f9fdd8189162bc9fceee1d5de21fc65ab4188acb7513b7",
+            "alt": "Đường đi không gian A(1;0;1), P(3;1;1), Q(2;3;2), B(2;2;4)",
+            "caption": "Đường đứt từ A đến B biểu diễn tổng (1;2;3)."
+          }
+        }
+      },
+      "content_version": "R5-28f1f533e373106c"
+    },
+    "THPT-G12-R5-EXP-W-A3-TASK-1": {
+      "item_id": "THPT-G12-R5-EXP-W-A3-TASK-1",
+      "stem": "Dùng hai mẫu giả lập. Lập bảng tần số cho các khoảng [14;16), [16;18), [18;20), [20;22). So sánh trung bình ghép nhóm, khoảng biến thiên gốc và ảnh hưởng của việc thay một giá trị lớn. Nếu tự đo, đo từ đầu ngón cái đến đầu ngón út khi xòe tự nhiên, dùng cùng thước và ghi theo mã ẩn danh.\n\n\n\n| Mẫu | Độ dài gang tay (cm) |\n| --- | --- |\n| A | 15; 16; 17; 17,5; 18; 19 |\n| B | 16; 17; 18; 19; 20; 21 |",
+      "solution": "| Khoảng (cm) | [14;16) | [16;18) | [18;20) | [20;22) |\n| --- | --- | --- | --- | --- |\n| Trung điểm | 15 | 17 | 19 | 21 |\n| A | 1 | 3 | 2 | 0 |\n| B | 0 | 2 | 2 | 2 |\n\n\nA: (15+3×17+2×19)/6=104/6=17⅓ cm. B: (2×17+2×19+2×21)/6=114/6=19 cm. Khoảng biến thiên gốc A=19−15=4 cm; B=21−16=5 cm. Nếu đổi 21 thành 20,1 thì nhóm cuối không thay đổi, nên trung bình ghép nhóm không đổi; trung bình gốc giảm 0,9/6=0,15 cm. Giữ quy trình đo chung và mã ẩn danh.",
+      "rubric": "Đủ bảng, hai trung bình ghép nhóm, hai khoảng biến thiên gốc và giải thích điều gì thay đổi.",
+      "hints": [],
+      "source": {
+        "review_code": "SLM-SIX-CHAPTERS-R5",
+        "review_sha256": "9ab5318e2374cfb5569da1232b89ac8a34f9e598e9a050735cded253c722ea80",
+        "r5_item_id": "local-12-a3-task-1",
+        "r5_normalized_sha256": "5a730fd2ad694f73c7535360ce22bdc35a7030af3bfbcc591b0c1c610539cdac",
+        "historical_path": "docs/thpt-preview/sgk/lop-12/bo-sung/do-gang-tay.md",
+        "historical_blob": "66ac7f4406ec430ae008edb79ed0e9121dca7712"
+      },
+      "content_version": "R5-5a730fd2ad694f73"
+    },
+    "THPT-G12-R5-EXP-W-EXP01-APPLY-1": {
+      "item_id": "THPT-G12-R5-EXP-W-EXP01-APPLY-1",
+      "stem": "Nếu CAS trả F(x)=x² cho f(x)=2x, toàn bộ họ nguyên hàm là gì?",
+      "solution": "`x²+C` vì đạo hàm của hằng số bằng 0.",
+      "rubric": "",
+      "hints": [],
+      "source": {
+        "review_code": "SLM-SIX-CHAPTERS-R5",
+        "review_sha256": "9ab5318e2374cfb5569da1232b89ac8a34f9e598e9a050735cded253c722ea80",
+        "r5_item_id": "local-12-EXP01-apply-1",
+        "r5_normalized_sha256": "b1c1ee9d8367e4807f09d9edff26778a911a89adc3f68a1b000a52678c81a2f4",
+        "historical_path": "docs/thpt-preview/sgk/lop-12/bo-sung/trai-nghiem-1.md",
+        "historical_blob": "e23831b082109336e9009e2367d0a0642fefffec"
+      },
+      "content_version": "R5-b1c1ee9d8367e480"
+    },
+    "THPT-G12-R5-EXP-W-EXP01-APPLY-2": {
+      "item_id": "THPT-G12-R5-EXP-W-EXP01-APPLY-2",
+      "stem": "Vì sao `f(x)=x²` trên [0,1] có thể được xấp xỉ bằng 4 hình thang, nhưng từ một số hiển thị `0,333` chưa chắc biết sai số?",
+      "solution": "Chia [0;1] thành 4 đoạn dài 1/4; hình thang dùng các giá trị \\(0,1/16,1/4,9/16,1\\). Tổng xấp xỉ \\(T_4=\\frac14(0/2+1/16+1/4+9/16+1/2)=11/32=0{,}34375\\). Tích phân thật \\(\\int_0^1 x^2dx=1/3\\), sai số tuyệt đối \\(1/96\\approx0{,}01042\\). Số hiển thị 0,333 tự nó không cho biết phép tính hoặc giới hạn sai số; phải kiểm phương pháp, chữ số làm tròn hoặc so với giá trị đã xác minh.",
+      "rubric": "",
+      "hints": [],
+      "source": {
+        "review_code": "SLM-SIX-CHAPTERS-R5",
+        "review_sha256": "9ab5318e2374cfb5569da1232b89ac8a34f9e598e9a050735cded253c722ea80",
+        "r5_item_id": "local-12-EXP01-apply-2",
+        "r5_normalized_sha256": "340df2def76ef4acd05448cea6cc9b08843129dad5d502481cd2db2a0a57e004",
+        "historical_path": "docs/thpt-preview/sgk/lop-12/bo-sung/trai-nghiem-1.md",
+        "historical_blob": "e23831b082109336e9009e2367d0a0642fefffec"
+      },
+      "content_version": "R5-340df2def76ef4ac"
+    },
+    "THPT-G12-R5-EXP-W-EXP02-APPLY-1": {
+      "item_id": "THPT-G12-R5-EXP-W-EXP02-APPLY-1",
+      "stem": "P(1,2,0),Q(1,2,3) có cùng ảnh chiếu xuống Oxy không?",
+      "solution": "có; ảnh chiếu đều (1,2), nhưng khoảng cách thực là 3.",
+      "rubric": "",
+      "hints": [],
+      "source": {
+        "review_code": "SLM-SIX-CHAPTERS-R5",
+        "review_sha256": "9ab5318e2374cfb5569da1232b89ac8a34f9e598e9a050735cded253c722ea80",
+        "r5_item_id": "local-12-EXP02-apply-1",
+        "r5_normalized_sha256": "405c41b11884f03117e9f4b0d1ab47897557a81c3bd830c4381999c79ec21eb4",
+        "historical_path": "docs/thpt-preview/sgk/lop-12/bo-sung/trai-nghiem-2.md",
+        "historical_blob": "1a26dc3034a295579b487c50549ca0be009704a4"
+      },
+      "content_version": "R5-405c41b11884f031"
+    },
+    "THPT-G12-R5-EXP-W-EXP02-APPLY-2": {
+      "item_id": "THPT-G12-R5-EXP-W-EXP02-APPLY-2",
+      "stem": "Dải Möbius vặn nửa vòng, khi đi hết u=0 đến u=2π thì v ghép với v hay −v?",
+      "solution": "Ghép v với −v: nửa vòng xoắn đảo chiều ngang của dải khi nối hai đầu, vì thế đi hết một vòng theo đường giữa cho hướng mặt ngang đảo ngược. Không ghép v với v như ống trụ.",
+      "rubric": "",
+      "hints": [],
+      "source": {
+        "review_code": "SLM-SIX-CHAPTERS-R5",
+        "review_sha256": "9ab5318e2374cfb5569da1232b89ac8a34f9e598e9a050735cded253c722ea80",
+        "r5_item_id": "local-12-EXP02-apply-2",
+        "r5_normalized_sha256": "dc9f26e10da2ee981b8be05b9c65b554df6657cfb98f2c831ad54f49a92e51e6",
+        "historical_path": "docs/thpt-preview/sgk/lop-12/bo-sung/trai-nghiem-2.md",
+        "historical_blob": "1a26dc3034a295579b487c50549ca0be009704a4"
+      },
+      "content_version": "R5-dc9f26e10da2ee98"
+    },
+    "THPT-G12-R5-EXP-W-EXP-A1-P2": {
+      "item_id": "THPT-G12-R5-EXP-W-EXP-A1-P2",
+      "stem": "Vẽ (hoặc phác bằng tay) \\(f(x)=x^3-3x\\). Tìm các khoảng đơn điệu, điểm cực trị, kiểm vì sao điểm mà f′ bằng 0 không tự động là cực trị đối với mọi hàm.",
+      "solution": "\\(f'(x)=3(x^2-1)\\). Dấu + trên \\(( -\\infty;-1),(1;+\\infty)\\), − trên \\((-1;1)\\). Cực đại (-1;2), cực tiểu (1;-2). Đồ thị đổi chiều tại hai điểm vì đạo hàm đổi dấu; phản ví dụ \\(x^3\\) có đạo hàm 0 tại 0 nhưng luôn đồng biến.\n\n\n\n[R5-FIGURE:r5-6ee350baba7f4f2b6133]",
+      "rubric": "Dấu đúng, hai cực trị đúng, kết luận dựa vào đổi dấu và phản ví dụ.",
+      "hints": [
+        "Giải f′=0 rồi lập bảng dấu."
+      ],
+      "source": {
+        "review_code": "SLM-SIX-CHAPTERS-R5",
+        "review_sha256": "9ab5318e2374cfb5569da1232b89ac8a34f9e598e9a050735cded253c722ea80",
+        "r5_item_id": "DRAFT-SLM6-12-exp-a1-P2",
+        "r5_normalized_sha256": "a4076689106d70d359c06a16139f44f9f81abd741465fa7a02a8863b2ffb88f2",
+        "r5_figures": {
+          "r5-6ee350baba7f4f2b6133": {
+            "file": "r5-6ee350baba7f4f2b6133.png",
+            "sha256": "6ee350baba7f4f2b6133cf29a586c3097b9c7364c0ba3d271f3d9c496491895d",
+            "alt": "Đồ thị x lập phương trừ 3x, cực đại và cực tiểu",
+            "caption": "Cực đại (-1;2), cực tiểu (1;-2)."
+          }
+        }
+      },
+      "content_version": "R5-a4076689106d70d3"
+    },
+    "THPT-G12-R5-EXP-W-EXP-A2-P2": {
+      "item_id": "THPT-G12-R5-EXP-W-EXP-A2-P2",
+      "stem": "Ba vectơ cạnh chung gốc lần lượt (2;1;0), (0;3;0), (0;0;2). Tìm vectơ đường chéo, độ dài và giải thích vì sao không cộng ba độ dài cạnh.",
+      "solution": "Tổng là (2;4;2). Độ dài \\(\\sqrt{4+16+4}=2\\sqrt6\\). Tổng ba độ dài là \\(\\sqrt5+3+2\\), không bằng độ dài tổng vì hướng các vectơ khác nhau. Dựng nối đuôi hoặc hình hộp cùng gốc để kiểm.",
+      "rubric": "Cộng thành phần đúng và tính chuẩn độ dài, phân biệt vectơ với độ dài.",
+      "hints": [
+        "Cộng từng tọa độ trước khi tính chuẩn."
+      ],
+      "source": {
+        "review_code": "SLM-SIX-CHAPTERS-R5",
+        "review_sha256": "9ab5318e2374cfb5569da1232b89ac8a34f9e598e9a050735cded253c722ea80",
+        "r5_item_id": "DRAFT-SLM6-12-exp-a2-P2",
+        "r5_normalized_sha256": "e76504f4576c366ffe86f5e4561ab6023d0bfc58415a5b6ae1fcccda46e3644c"
+      },
+      "content_version": "R5-e76504f4576c366f"
+    },
+    "THPT-G12-R5-EXP-W-EXP-A3-P2": {
+      "item_id": "THPT-G12-R5-EXP-W-EXP-A3-P2",
+      "stem": "Hai mẫu (cm): A=16,17,18,19; B=12,17,18,23. Tính trung bình và khoảng biến thiên gốc của mỗi mẫu. Có thể kết luận phân tán giống nhau vì trung bình bằng nhau không?",
+      "solution": "Cả hai trung bình 17,5 cm. Khoảng biến thiên A=3 cm, B=11 cm. B trải rộng hơn theo khoảng biến thiên; trung bình bằng nhau không có nghĩa độ phân tán giống nhau.",
+      "rubric": "Đúng hai trung bình, hai khoảng biến thiên và nhận xét.",
+      "hints": [
+        "So sánh giá trị lớn nhất−nhỏ nhất."
+      ],
+      "source": {
+        "review_code": "SLM-SIX-CHAPTERS-R5",
+        "review_sha256": "9ab5318e2374cfb5569da1232b89ac8a34f9e598e9a050735cded253c722ea80",
+        "r5_item_id": "DRAFT-SLM6-12-exp-a3-P2",
+        "r5_normalized_sha256": "a94d4730b254fc06537d03650eab96d5034cae1b055305d52d71adb5214b4fed"
+      },
+      "content_version": "R5-a94d4730b254fc06"
+    },
+    "THPT-G12-R5-YEAR-W-YEAR-1-APPLY": {
+      "item_id": "THPT-G12-R5-YEAR-W-YEAR-1-APPLY",
+      "stem": "Hàm \\(x^2-4x+5\\) đạt GTNN trên \\([0,3]\\) tại đâu?",
+      "solution": "\\(x=2\\), giá trị nhỏ nhất là \\(1\\). Đạo hàm \\(2x-4\\) đổi từ âm sang dương tại \\(2\\); kiểm biên \\(f(0)=5\\), \\(f(3)=2\\).",
+      "rubric": "",
+      "hints": [],
+      "source": {
+        "review_code": "SLM-SIX-CHAPTERS-R5",
+        "review_sha256": "9ab5318e2374cfb5569da1232b89ac8a34f9e598e9a050735cded253c722ea80",
+        "r5_item_id": "local-12-year-1-apply",
+        "r5_normalized_sha256": "ab3663035480d01a06040db14a18f2ca7abd59beaab1d0cb46096d1a53f0335c",
+        "historical_path": "docs/thpt-preview/sgk/lop-12/on-tap-cuoi-nam/tram-on-tap.md",
+        "historical_blob": "e892845ba71d7e9b9eb06839b7d6a10d897fbf54"
+      },
+      "content_version": "R5-ab3663035480d01a"
+    },
+    "THPT-G12-R5-YEAR-W-YEAR-2-APPLY": {
+      "item_id": "THPT-G12-R5-YEAR-W-YEAR-2-APPLY",
+      "stem": "Tính \\(\\int_0^1 4x^3dx\\) và nêu có cần \\(+C\\) trong đáp số không.",
+      "solution": "\\([x^4]_0^1=1\\). Tích phân xác định là một số nên không ghi \\(+C\\).",
+      "rubric": "",
+      "hints": [],
+      "source": {
+        "review_code": "SLM-SIX-CHAPTERS-R5",
+        "review_sha256": "9ab5318e2374cfb5569da1232b89ac8a34f9e598e9a050735cded253c722ea80",
+        "r5_item_id": "local-12-year-2-apply",
+        "r5_normalized_sha256": "f4d7edabdc36dc15b7cb8f309e67f7ef63437bcd3f880ef0b40749e61b2361c0",
+        "historical_path": "docs/thpt-preview/sgk/lop-12/on-tap-cuoi-nam/tram-on-tap.md",
+        "historical_blob": "e892845ba71d7e9b9eb06839b7d6a10d897fbf54"
+      },
+      "content_version": "R5-f4d7edabdc36dc15"
+    },
+    "THPT-G12-R5-YEAR-W-YEAR-3-APPLY": {
+      "item_id": "THPT-G12-R5-YEAR-W-YEAR-3-APPLY",
+      "stem": "Một vật chạy \\(v(t)=-2\\) m/s trong 3 s: độ dời và quãng đường bằng bao nhiêu?",
+      "solution": "Độ dời \\(-6\\) m; quãng đường \\(6\\) m vì tích phân \\(|v|\\).",
+      "rubric": "",
+      "hints": [],
+      "source": {
+        "review_code": "SLM-SIX-CHAPTERS-R5",
+        "review_sha256": "9ab5318e2374cfb5569da1232b89ac8a34f9e598e9a050735cded253c722ea80",
+        "r5_item_id": "local-12-year-3-apply",
+        "r5_normalized_sha256": "5acd97eec0589c70fe6e1568085aabd9689855a41911c5b3ec20abbcf6fe8553",
+        "historical_path": "docs/thpt-preview/sgk/lop-12/on-tap-cuoi-nam/tram-on-tap.md",
+        "historical_blob": "e892845ba71d7e9b9eb06839b7d6a10d897fbf54"
+      },
+      "content_version": "R5-5acd97eec0589c70"
+    },
+    "THPT-G12-R5-YEAR-W-YEAR-4-APPLY": {
+      "item_id": "THPT-G12-R5-YEAR-W-YEAR-4-APPLY",
+      "stem": "Tính tích vô hướng của \\(u=(1,-1,2)\\) và \\(v=(2,2,0)\\); suy ra quan hệ góc.",
+      "solution": "\\(u\\cdot v=2-2+0=0\\), hai vectơ khác \\(0\\) nên vuông góc.",
+      "rubric": "",
+      "hints": [],
+      "source": {
+        "review_code": "SLM-SIX-CHAPTERS-R5",
+        "review_sha256": "9ab5318e2374cfb5569da1232b89ac8a34f9e598e9a050735cded253c722ea80",
+        "r5_item_id": "local-12-year-4-apply",
+        "r5_normalized_sha256": "2c8a1cd2f8bf37f5d5741238d223bc2ea08c642975ba59a1b704e03d849c3cf2",
+        "historical_path": "docs/thpt-preview/sgk/lop-12/on-tap-cuoi-nam/tram-on-tap.md",
+        "historical_blob": "e892845ba71d7e9b9eb06839b7d6a10d897fbf54"
+      },
+      "content_version": "R5-2c8a1cd2f8bf37f5"
+    },
+    "THPT-G12-R5-YEAR-W-YEAR-5-APPLY": {
+      "item_id": "THPT-G12-R5-YEAR-W-YEAR-5-APPLY",
+      "stem": "Các lớp \\([2,4)\\), \\([4,6)\\) có tần số \\(1,3\\). Trung bình xấp xỉ bằng bao nhiêu?",
+      "solution": "Trung điểm \\(3,5\\), nên \\(\\bar x\\approx(3+3\\cdot5)/4=4.5\\).",
+      "rubric": "",
+      "hints": [],
+      "source": {
+        "review_code": "SLM-SIX-CHAPTERS-R5",
+        "review_sha256": "9ab5318e2374cfb5569da1232b89ac8a34f9e598e9a050735cded253c722ea80",
+        "r5_item_id": "local-12-year-5-apply",
+        "r5_normalized_sha256": "9d594ea3800f712808e15d410eb2f4b8157778d9f8074f590557204bb36a9e87",
+        "historical_path": "docs/thpt-preview/sgk/lop-12/on-tap-cuoi-nam/tram-on-tap.md",
+        "historical_blob": "e892845ba71d7e9b9eb06839b7d6a10d897fbf54"
+      },
+      "content_version": "R5-9d594ea3800f7128"
+    },
+    "THPT-G12-R5-YEAR-W-YEAR-6-APPLY": {
+      "item_id": "THPT-G12-R5-YEAR-W-YEAR-6-APPLY",
+      "stem": "Nếu trong 12 người có 8 người chọn món A và 5 người chọn cả A lẫn B, biết người được chọn thuộc A, xác suất họ cũng chọn B là gì?",
+      "solution": "\\(5/8\\) (điều kiện A có 8 người).",
+      "rubric": "",
+      "hints": [],
+      "source": {
+        "review_code": "SLM-SIX-CHAPTERS-R5",
+        "review_sha256": "9ab5318e2374cfb5569da1232b89ac8a34f9e598e9a050735cded253c722ea80",
+        "r5_item_id": "local-12-year-6-apply",
+        "r5_normalized_sha256": "b6f6ee6eba13e76546487c02fde403543f430b6d924999f260b557ba552b7468",
+        "historical_path": "docs/thpt-preview/sgk/lop-12/on-tap-cuoi-nam/tram-on-tap.md",
+        "historical_blob": "e892845ba71d7e9b9eb06839b7d6a10d897fbf54"
+      },
+      "content_version": "R5-b6f6ee6eba13e765"
+    }
+  }
+}

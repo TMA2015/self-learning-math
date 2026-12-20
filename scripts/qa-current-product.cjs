@@ -175,7 +175,16 @@ function supplementRedo(rows){
   new Set(rows.map(([,p])=>p)).size===rows.length&&
   rows.every(([m,p])=>m==="A"?SUPP_REDO_ADD.has(p):m==="M"&&SUPP_REDO_MOD.has(p));
 }
+// Exact Owner-approved R5 scope. Unknown/missing paths still HOLD.
+const r5Approval=require("./sgk-r5-approved.json");
+const r5Marker="prototypes/thpt/shared-items/exercise-bank/items/sgk-six-chapters-r5.json";
+function exactR5(rows){
+ const expected=new Map(r5Approval.footprint);
+ return rows.length===expected.size&&new Set(rows.map(([,p])=>p)).size===expected.size&&rows.every(([s,p])=>expected.get(p)===s);
+}
 function classify(rows){
+ if(rows.some(([,f])=>f===r5Marker||f==="scripts/sgk-r5-approved.json"))return exactR5(rows)?
+  {scope:"THPT_SGK_SUPPLEMENTS",deploy:true,r5:true}:{scope:"HOLD_SOURCE",deploy:false,reason:"incomplete or unrelated R5 handoff"};
  const seen=new Set();let ui=false,controls=false,topic=false;
  if(!rows.length)return {scope:"METADATA",deploy:false};
  if(rows.some(([,p])=>SUPP_REDO_ADD.has(p)))return supplementRedo(rows)?
@@ -241,6 +250,14 @@ function checkWorkflowInventory(){
  assert.deepEqual(files,[...ACTIVE].sort(),"Only current product workflows may be active");
 }
 function selfTest(){
+ const r5=r5Approval.footprint.map(([f,s])=>[s,f]);
+ assert.deepEqual(classify(r5),{scope:"THPT_SGK_SUPPLEMENTS",deploy:true,r5:true});
+ for(const [i,row] of r5.entries()){
+  assert.equal(classify(r5.filter((_,j)=>i!==j)).scope,"HOLD_SOURCE",row[1]);
+  assert.equal(classify(r5.map((r,j)=>i===j?["D",r[1]]:r)).scope,"HOLD_SOURCE",row[1]);
+ }
+ assert.equal(classify([...r5,["M","docs/hoc-theo-lop/lop-6/chuong-i/bai-1.md"]]).scope,"HOLD_SOURCE");
+ assert.equal(classify([...r5,r5[0]]).scope,"HOLD_SOURCE");
  const supplement=[...[...SUPP_NEW].map(p=>["A",p]),...[...SUPP_CURRENT].map(p=>["M",p])];
  assert.deepEqual(classify(supplement),{scope:"THPT_SGK_SUPPLEMENTS",deploy:true});
  const polish=[...SUPP_POLISH].map(p=>[p===SUPP_POLISH_IMAGE?"A":"M",p]);
@@ -592,6 +609,20 @@ function source(base,head){
  if(p.scope==="THCS_SGK_KNOWLEDGE")checkSgkKnowledgeSource(p);
  if(p.scope==="THPT_SGK_SUPPLEMENTS"){
   run("python3",["-c",supplementSourceCheck]);
+  if(p.r5){
+   assert.equal(base,r5Approval.baseline,"R5 requires the approved source baseline");
+   const root="prototypes/thpt/shared-items/exercise-bank/";
+   for(const f of ["placements/sgk-g10.json","placements/sgk-g11.json","placements/sgk-g12.json","written-references.json"]){
+    const before=JSON.parse(git("show",base+":"+root+f)),after=JSON.parse(git("show",p.head+":"+root+f));
+    assert.deepEqual(after.slice(0,before.length),before,"Published registry prefix: "+f);
+    assert(after.length>before.length);
+    if(f.startsWith("placements/"))assert(after.slice(before.length).every(row=>/^SGK:G1[012]:R5_(?:YEAR|EXP):/.test(row.collection)));
+   }
+   const existing=new Set(JSON.parse(git("show",p.head+":"+r5Marker)).flatMap(q=>q.skill_ids.filter(t=>!t.includes("-R5-"))));
+   assert(existing.size>0);
+   const special=JSON.parse(git("show",p.head+":"+r5Marker)).flatMap(q=>q.skill_ids.filter(t=>t.includes("-R5-")).map(tag=>[q.item_id,tag]));
+   assert.deepEqual(special,r5Approval.localSkills,"Only the approved 5 scoped tags on 7 new items");
+  }
   if(p.rows.some(([,f])=>f===SUPP_POLISH_BANK)){
    const before=JSON.parse(git("show",base+":"+SUPP_POLISH_BANK)),after=JSON.parse(git("show",head+":"+SUPP_POLISH_BANK));
    const strip=bank=>({...bank,experience:bank.experience.map(({ped,...row})=>row),year:bank.year.map(({ped,...row})=>row)});
@@ -630,6 +661,19 @@ for route in prior_routes:
 old_matches=subprocess.check_output(["git","grep","-l","-E",'id="slm-(sgk|cd01|topic)-public-bank"|id="slm-(thcs|r3)-progress-index"',old,"--","*index.html"],text=True).splitlines()
 old_payload_routes={v.split(":",1)[1] for v in old_matches}
 sgk_pins=json.loads(os.environ["SLM_SGK_KNOWLEDGE_PINS"])
+r5={}
+if os.environ.get("SLM_APPROVED_R5")=="1":
+    receipt=json.loads(pathlib.Path("scripts/sgk-r5-approved.json").read_text())
+    for f in pathlib.Path(os.environ["SLM_QA_DIR"]).glob("sgk-g1*-r5-*-candidate.json"):
+        b=json.loads(f.read_text())
+        route=b["source_route"][len("docs/"):-3]+"/index.html"
+        assert route not in r5 and b["status"]=="SGK_CANDIDATE_NOT_PUBLIC"
+        assert route in receipt["routes"]
+        b["status"]="SGK_PUBLIC_BANK"
+        r5[route]=b
+    assert set(r5)==set(receipt["routes"]) and len(r5)==12
+    previous_r5={route for route in r5 if route in old_payload_routes}
+    assert previous_r5 in ({k for k,v in receipt["routes"].items() if v},set(r5)), "Prior R5 footprint not exact"
 year_route="thpt-preview/sgk/lop-10/on-tap-cuoi-nam/tu-kiem-tra/index.html"
 new_g10_year=os.environ.get("SLM_APPROVED_G10_YEAR_END")=="1" and year_route not in old_payload_routes
 old_chapters={}
@@ -648,6 +692,18 @@ for p in site.rglob("index.html"):
     if not cur: continue
     route=p.relative_to(site).as_posix()
     new_payload_routes.add(route)
+    if route in r5:
+        assert cur=={"slm-sgk-public-bank":r5[route]}, ("R5 public projection not exact",route)
+        assert raw.count('data-slm-bank-profile="SIX_CHAPTERS_R5"')==1
+        if route in old_payload_routes:
+            prior=extract(subprocess.check_output(["git","show",old+":"+route],text=True))
+            if previous_r5==set(r5):
+                assert prior==cur, ("Already published R5 payload changed",route)
+            else:
+                import hashlib
+                assert hashlib.sha256(json.dumps(prior,sort_keys=True,separators=(",",":")).encode("ascii")).hexdigest()==receipt["routes"][route], ("R5 transition requires exact prior payload",route)
+        seen["slm-sgk-public-bank"]=seen.get("slm-sgk-public-bank",0)+1
+        continue
     if new_g10_year and route==year_route:
         assert route not in prior_routes and set(cur)=={"slm-sgk-public-bank"}, "Only the approved new public self-check route"
         reviewed_year=cur["slm-sgk-public-bank"]
@@ -671,7 +727,7 @@ for p in site.rglob("index.html"):
             assert ident not in old_chapters, ("Duplicate published chapter ID",ident)
             old_chapters[ident]=item
     for k in cur: seen[k]=seen.get(k,0)+1
-expected_routes=old_payload_routes|({year_route} if new_g10_year else set())
+expected_routes=old_payload_routes|({year_route} if new_g10_year else set())|set(r5)
 assert new_payload_routes==expected_routes, ("published payload route inventory changed",sorted(expected_routes-new_payload_routes),sorted(new_payload_routes-expected_routes))
 if new_g10_year:
     import hashlib
@@ -749,7 +805,7 @@ function build(base,head,dir){
  run("node",["scripts/guard-w9-candidate-publication-r1.js","--release-check"]);
  if(p.scope==="CLASS_REVIEW")run("python3",["scripts/build-thcs-class-review.py","--site"]);
  for(const f of ["thpt-protected-readiness-v1.js","thpt-formative-exposure-v1.js"])assert(!fs.existsSync(path.join(root,"site/assets/javascripts",f)),"Private JS in artifact "+f);
- run("python3",["-c",artifactCheck],{...process.env,SLM_REQUIRE_PROGRESS_DETAILS:p.scope==="LEARNER_PROGRESS"?"1":"0",SLM_APPROVED_G10_YEAR_END:supplementRedo(p.rows)?"1":"0",SLM_SGK_KNOWLEDGE_PINS:JSON.stringify(p.scope==="THCS_SGK_KNOWLEDGE"?Object.fromEntries(sgkBlobReplacements(p,sgkLessons(p.rows))):{})});
+ run("python3",["-c",artifactCheck],{...process.env,SLM_REQUIRE_PROGRESS_DETAILS:p.scope==="LEARNER_PROGRESS"?"1":"0",SLM_APPROVED_G10_YEAR_END:supplementRedo(p.rows)?"1":"0",SLM_APPROVED_R5:p.r5?"1":"0",SLM_QA_DIR:path.resolve(dir),SLM_SGK_KNOWLEDGE_PINS:JSON.stringify(p.scope==="THCS_SGK_KNOWLEDGE"?Object.fromEntries(sgkBlobReplacements(p,sgkLessons(p.rows))):{})});
  topicArtifact();
  if(p.scope==="THCS_SGK_KNOWLEDGE")checkSgkKnowledgeArtifact(p);
  if(p.scope==="THCS_TOPIC"){run("node",["scripts/test-math-knowledge-entrance10-r20.js"]);run("node",["scripts/test-readiness-coverage-post-wave1-r1.js"]);}
@@ -821,10 +877,11 @@ async function browser(base,head,dir){
  if(p.rows.some(([,f])=>THCS_GUIDES.has(f)))run("python3",["scripts/test-math-learner-nav-library-r2-browser.py","--thcs-guides"]);
  if(p.scope==="THCS_TOPIC")run("python3",["scripts/test-math-knowledge-entrance10-r20-browser.py"]);
  if(p.scope==="LEARNER_PROGRESS")run("python3",["scripts/test-math-learner-nav-library-r2-browser.py","--thcs-journey"]);
- if(p.scope==="LEARNER_PROGRESS"||p.rows.some(([,f])=>uiComponents.has(f)))for(const engine of ["chromium","webkit"])run("node",["scripts/test-sgk-ui-components.cjs",engine],{...process.env,SLM_THPT_EXTENSIONS:p.scope==="THPT_SGK_SUPPLEMENTS"?"1":"0"});
+ if(p.scope==="LEARNER_PROGRESS"||p.rows.some(([,f])=>uiComponents.has(f)))for(const engine of ["chromium","webkit"])run("node",["scripts/test-sgk-ui-components.cjs",engine],{...process.env,SLM_THPT_EXTENSIONS:p.scope==="THPT_SGK_SUPPLEMENTS"?(p.r5?"R5":"1"):"0"});
  for(const engine of ["chromium","webkit"]){
   run("node",["scripts/test-thpt-r4-preview-browser.js","--thcs-ui"],{...process.env,SLM_UI_ENGINE:engine});
   run("node",["scripts/qa-thpt-exercise-release.cjs","canonical-boundary",engine]);
+  if(p.r5)run("python3",["scripts/test-sgk-r5-browser.py",engine,dir]);
  }
  // The current product contract is not a historic source-locked batch test.
  // Check actual representative Topic rendering using current assembled site.

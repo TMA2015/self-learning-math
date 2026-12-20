@@ -992,6 +992,121 @@ def build_sgk_g10_end_candidate(chapter, items=None):
             "status": "SGK_CANDIDATE_NOT_PUBLIC", "grade": 10, "chapter": chapter,
             "source_route": path, "items": records, "placements": {collection: rows}}
 
+# R5 uses only current canonical items + ordered placements. No standalone
+# preview HTML, CSS, draft IDs or old answer keys are valid inputs here.
+_SGK_R5_PROFILES = {
+    (10, "EXP"): ("bo-sung/luyen-tap", "bo-sung/tu-kiem-tra", 13, 13),
+    (10, "YEAR"): ("on-tap-cuoi-nam/luyen-tap", "on-tap-cuoi-nam/tu-kiem-tra", 25, 21),
+    (11, "EXP"): ("bo-sung/luyen-tap-trai-nghiem", "bo-sung/tu-kiem-tra-trai-nghiem", 19, 17),
+    (11, "YEAR"): ("bo-sung/luyen-tap-on-tap-cuoi-nam", "bo-sung/tu-kiem-tra", 35, 21),
+    (12, "EXP"): ("bo-sung/luyen-tap-trai-nghiem", "bo-sung/tu-kiem-tra-trai-nghiem", 40, 19),
+    (12, "YEAR"): ("on-tap-cuoi-nam/luyen-tap", "on-tap-cuoi-nam/tu-kiem-tra", 23, 20),
+}
+def sgk_r5_routes():
+    if not (BANK / "items/sgk-six-chapters-r5.json").is_file():
+        return {}
+    return {f"thpt-preview/sgk/lop-{grade}/{route}.md": (grade, unit, mode)
+            for (grade, unit), (practice, check, _, _) in _SGK_R5_PROFILES.items()
+            for route, mode in ((practice,"practice"), (check,"selfcheck"))}
+
+def build_sgk_r5_chapter_candidate(grade, unit, mode, items=None):
+    assert mode in ("practice", "selfcheck")
+    practice, end, pcount, ecount = _SGK_R5_PROFILES[grade, unit]
+    shape = "practice" if mode=="practice" else "check"
+    route=f"docs/thpt-preview/sgk/lop-{grade}/{practice if mode=='practice' else end}.md"
+    source=(ROOT/route).read_text(encoding="utf-8")
+    assert source.count(f'data-slm-chapter-exercises="{shape}"') == 1, route
+    groups_order=re.findall(r'\bdata-slm-chapter-group="([A-Za-z0-9]+)"',source)
+    assert groups_order and len(set(groups_order))==len(groups_order), route
+    expected=pcount if mode=="practice" else ecount
+    items=record_map() if items is None else items
+    suffix="PRACTICE" if mode=="practice" else "SELF_CHECK"
+    chapter="R5_"+unit
+    prefix=f"SGK:G{grade}:{chapter}:"
+    collections=[prefix+key+":"+suffix for key in groups_order]
+    orders=set(collections)
+    placed, prior = defaultdict(list), defaultdict(set)
+    for p in load(BANK/f"placements/sgk-g{grade}.json"):
+        collection=p["collection"]
+        if collection.startswith(f"SGK:G{grade}:") and not collection.startswith(f"SGK:G{grade}:R5_"):
+            prior[p["item_id"]].add(collection.rsplit(":",1)[-1])
+        if collection.startswith(prefix) and collection.endswith(":"+suffix):
+            assert collection in orders, ("unexpected R5 group", collection)
+            placed[collection].append(p)
+    assert set(placed)==orders, ("R5 canonical intake incomplete",route, sorted(orders-set(placed)))
+    assert sum(len(v) for v in placed.values()) == expected, route
+    live_items, written, groups, placements, files, src_cache = {}, {}, {}, {}, {}, {}
+    for collection in collections:
+        rows=sorted(placed[collection],key=lambda x:x["order"])
+        assert [r["order"] for r in rows]==list(range(1,len(rows)+1)), collection
+        placements[collection]=[]
+        groups[collection]=[]
+        for row in rows:
+            ident=row["item_id"]
+            assert re.fullmatch(r"(?:THPT|HPT)-[A-Z0-9-]+",ident) and ident not in live_items and ident not in written, ident
+            q=items[ident]
+            assert q["item_id"]==ident and q["content_version"],ident
+            qsrc=q.get("source") or {}
+            reviewed_r5=qsrc.get("review_code")=="SLM-SIX-CHAPTERS-R5" and qsrc.get("review_sha256")=="9ab5318e2374cfb5569da1232b89ac8a34f9e598e9a050735cded253c722ea80"
+            groups[collection].append(ident)
+            if q["exercise_type"]=="WRITTEN":
+                assert reviewed_r5 or "WRITTEN" in prior[ident], ("unregistered R5 Written",ident)
+                assert row["role"]=="SGK_WRITTEN" and q["auto_grade"] is False, ident
+                blob=qsrc["blob"]
+                assert re.fullmatch(r"[0-9a-f]{40}",blob), ident
+                if blob not in src_cache:src_cache[blob]=git("cat-file","blob",blob)
+                if reviewed_r5 and qsrc.get("path")=="prototypes/thpt/shared-items/exercise-bank/written/sgk-six-chapters-r5.json":
+                    packet=json.loads(src_cache[blob])
+                    assert packet["schema"]=="slm-r5-reviewed-written-v1" and packet["review_sha256"]==qsrc["review_sha256"],ident
+                    entry=packet["items"][ident]
+                    assert entry["item_id"]==ident and entry["content_version"]==q["content_version"],ident
+                    assert qsrc==dict(entry["source"],path=qsrc["path"],blob=blob),ident
+                    stem=entry["stem"]
+                    solution=entry["solution"]
+                    rubric=entry["rubric"]
+                    hints=entry["hints"]
+                    bundle={"stem":stem,"worked_solution":solution,"rubric":rubric,"hints":hints,"options":[]}
+                    assert hashlib.sha256(json.dumps(bundle,ensure_ascii=False,sort_keys=True,separators=(",",":")).encode()).hexdigest()==qsrc["r5_normalized_sha256"],ident
+                    review="\n\n".join((["**Gợi ý:**\n\n"+"\n\n".join(hints)] if hints else [])+
+                        ["**Lời giải:**\n\n"+solution]+(["**Rubric:**\n\n"+rubric] if rubric else []))
+                else:
+                    stem,review=sgk_written_public_fields(src_cache[blob],ident)
+                assert stem.strip() and review.strip(),ident
+                written[ident]={"item_id":ident,"content_version":q["content_version"],
+                                "exercise_type":"WRITTEN","auto_grade":False,"stem":stem,"worked_solution":review}
+            else:
+                assert q["exercise_type"]=="INTERACTIVE" and row["role"] in {"SGK_PRACTICE","SGK_PUBLIC_SELF_CHECK"}, ident
+                exposure=q.get("exposure")
+                if mode=="selfcheck":
+                    assert exposure in (None,"PUBLIC_CLIENT_SELF_CHECK_NO_MASTERY"),ident
+                    assert "SELF_CHECK" in prior[ident] or (reviewed_r5 and exposure=="PUBLIC_CLIENT_SELF_CHECK_NO_MASTERY"), ("unregistered R5 self-check",ident)
+                else:
+                    assert exposure in (None,"FORMATIVE_ONLY","EXPOSED_IN_KNOWLEDGE"),ident
+                    assert prior[ident] & {"CORE","PRACTICE","APPLICATION","FIRST_TRY","KNOWLEDGE_FIRST_TRY"} or reviewed_r5, ("unregistered R5 practice",ident)
+                validate_choice(q)
+                use=row.get("candidate_use") or {}
+                if mode=="selfcheck":
+                    assert row["role"]=="SGK_PUBLIC_SELF_CHECK" and use=={"mode":"INTERACTIVE_SELF_CHECK","reveal":"AFTER_WHOLE_SUBMISSION","hints_before_submission":False}, ident
+                else:
+                    assert row["role"]=="SGK_PRACTICE" and use=={"mode":"INTERACTIVE_PRACTICE"},ident
+                assert row["skill_id"] in q["skill_ids"], ident
+                live_items[ident]={k:q[k] for k in _PUBLIC_ITEM_FIELDS if k in q}
+                placements[collection].append({**row,"order":len(placements[collection])+1})
+            qout=live_items.get(ident) or written[ident]
+            for value in (qout["stem"],qout["worked_solution"]):
+                for ref in re.findall(r'^\[R5-FIGURE:(r5-[0-9a-f]{20})\]$',value,flags=re.M):
+                    fig=(qsrc.get("r5_figures") or {})[ref]
+                    assert fig["alt"].strip() and fig["caption"].strip() and re.fullmatch(ref+r"\.(?:svg|png)",fig["file"]),ref
+                    assert hashlib.sha256((ROOT/"docs/assets/images/thpt/six-chapters"/fig["file"]).read_bytes()).hexdigest()==fig["sha256"],ref
+                    assert ref not in files or files[ref]==fig,ref
+                    files[ref]=fig
+        if mode=="selfcheck":assert placements[collection], collection
+    return {"schema":"slm-thpt-shared-exercise-projection-v1","status":"SGK_CANDIDATE_NOT_PUBLIC",
+            "grade":grade,"chapter":chapter,"source_route":route,"groups":groups,"items":live_items,
+            "placements":placements,"written_records":written,"figures":files}
+
+
+
 def build_sgk_g10_year_end_candidate(items=None):
     items = record_map() if items is None else items
     route = "docs/thpt-preview/sgk/lop-10/on-tap-cuoi-nam/tu-kiem-tra.md"
@@ -1453,7 +1568,8 @@ def build_sgk_g12_supplement_candidate(group, mode, items=None):
     folder,practice,end,asset,marker,n_practice,n_end,n_written=_SGK_G12_SUPPLEMENT_PROFILES[group]
     part=practice if mode=="practice" else end
     path=f"docs/thpt-preview/sgk/lop-12/{folder}/{part}.md"
-    assert (ROOT / path).read_text(encoding="utf-8").count(f"data-{marker}-{mode}")==1, path
+    markup=(ROOT / path).read_text(encoding="utf-8")
+    assert markup.count(f"data-{marker}-{mode}")==1 or sgk_r5_routes().get(path[5:])==(12,group,mode), path
     source="docs/assets/data/"+asset
     legacy=load(ROOT / source)
     assert legacy["mode"]=="CLIENT_SELF_CHECK_NO_MASTERY" and legacy["private_rd1_count"]==0
@@ -1518,7 +1634,8 @@ def build_sgk_g11_supplement_candidate(group, mode, items=None):
     practice,end,p_marker,e_marker,count=_SGK_G11_SUPPLEMENT_PROFILES[group]
     part,marker=(practice,p_marker) if mode=="practice" else (end,e_marker)
     path=f"docs/thpt-preview/sgk/lop-11/bo-sung/{part}.md"
-    assert (ROOT / path).read_text(encoding="utf-8").count(f'data-g11-supp-view="{marker}"')==1, path
+    markup=(ROOT / path).read_text(encoding="utf-8")
+    assert markup.count(f'data-g11-supp-view="{marker}"')==1 or sgk_r5_routes().get(path[5:])==(11,group,mode), path
     source="docs/assets/data/thpt-g11-supplement-p99-p109-public-r00.json"
     legacy=load(ROOT/source)
     assert legacy["mode"]=="CLIENT_SELF_CHECK_NO_MASTERY" and len(legacy["items"])==52 and len(legacy["written"])==16
@@ -2253,6 +2370,7 @@ def main():
     parser.add_argument("--sgk-g12-practice-batch", action="store_true")
     parser.add_argument("--sgk-g12-supplement-stage", action="store_true", help="Stage G12 supplement projections outside docs; no route activation")
     parser.add_argument("--sgk-g11-supplement-stage", action="store_true")
+    parser.add_argument("--sgk-r5-stage", action="store_true", help="Stage all twelve R5 exercise projections; no route activation")
     parser.add_argument("--sgk-g10-first-try-stage", action="store_true")
     parser.add_argument("--sgk-g11-first-try-stage", action="store_true")
     parser.add_argument("--sgk-g12-first-try-stage", action="store_true")
@@ -2261,6 +2379,23 @@ def main():
     # This first R01 stage is deliberately non-public, not a second canonical bank.
     out = args.output.resolve()
     assert not out.is_relative_to(ROOT / "docs"), "R01 intake projection must remain outside public docs"
+    if args.sgk_r5_stage:
+        assert not any(v for k,v in vars(args).items() if k not in ("sgk_r5_stage","output")), "Select one candidate mode"
+        assert not any(out.is_relative_to(ROOT / loc) for loc in ("site","site-thpt-preview")), "R5 staging is not publication"
+        items=record_map()
+        payloads={(grade,unit,mode):build_sgk_r5_chapter_candidate(grade,unit,mode,items)
+            for grade,unit in _SGK_R5_PROFILES for mode in ("practice","selfcheck")}
+        assert len(payloads)==12
+        counts=Counter()
+        for (_,_,mode),value in payloads.items():
+            counts[mode]+=sum(len(ids) for ids in value["groups"].values())
+        assert counts=={"practice":155,"selfcheck":111}
+        out.mkdir(parents=True,exist_ok=True)
+        for (grade,unit,mode),payload in payloads.items():
+            (out/f"sgk-g{grade}-r5-{unit.lower()}-{mode}-candidate.json").write_text(
+                json.dumps(payload,ensure_ascii=False,sort_keys=True,indent=2)+"\n",encoding="utf-8")
+        print("SGK_R5_CANDIDATE_NOT_PUBLIC", dict(counts))
+        return
     test_written_source_resolver()
     test_projection_records()
     if args.sgk_g10_chi or args.sgk_g10_chii or args.sgk_g10_end_batch or args.sgk_g11_end_batch or args.sgk_g12_end_batch or args.sgk_g10_practice_batch or args.sgk_g11_practice_batch or args.sgk_g12_practice_batch or args.sgk_g12_supplement_stage or args.sgk_g11_supplement_stage or args.sgk_g10_first_try_stage or args.sgk_g11_first_try_stage or args.sgk_g12_first_try_stage or args.sgk_written_library_stage:
@@ -2280,9 +2415,10 @@ def main():
                     json.dumps(payload, ensure_ascii=False, sort_keys=True, indent=2) + "\n", encoding="utf-8")
             assert total == 115
             print("SGK_G10_END_BATCH_CANDIDATE_NOT_PUBLIC", total)
-            year = build_sgk_g10_year_end_candidate(items)
-            (out / "sgk-g10-year-end-candidate.json").write_text(
-                json.dumps(year, ensure_ascii=False, sort_keys=True, indent=2) + "\n", encoding="utf-8")
+            if not sgk_r5_routes():
+                year = build_sgk_g10_year_end_candidate(items)
+                (out / "sgk-g10-year-end-candidate.json").write_text(
+                    json.dumps(year, ensure_ascii=False, sort_keys=True, indent=2) + "\n", encoding="utf-8")
         if args.sgk_g11_end_batch:
             out.mkdir(parents=True, exist_ok=True)
             items = record_map()

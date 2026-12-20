@@ -108,7 +108,32 @@
  // with a generated route-specific projection. Never use caller-supplied
  // items/keys or relax publicOnly/Topic/protected assessment route guards.
  // Explicit enabled-route whitelist, shared with the renderer.
+ const R5_CHAPTER_ROUTES=Object.freeze([
+  [10,"EXP","bo-sung/luyen-tap","bo-sung/tu-kiem-tra","bo-sung/ly-thuyet"],
+  [10,"YEAR","on-tap-cuoi-nam/luyen-tap","on-tap-cuoi-nam/tu-kiem-tra","on-tap-cuoi-nam/kien-thuc"],
+  [11,"EXP","bo-sung/luyen-tap-trai-nghiem","bo-sung/tu-kiem-tra-trai-nghiem","bo-sung/ly-thuyet"],
+  [11,"YEAR","bo-sung/luyen-tap-on-tap-cuoi-nam","bo-sung/tu-kiem-tra","bo-sung/on-tap-cuoi-nam/ly-thuyet"],
+  [12,"EXP","bo-sung/luyen-tap-trai-nghiem","bo-sung/tu-kiem-tra-trai-nghiem","bo-sung/ly-thuyet"],
+  [12,"YEAR","on-tap-cuoi-nam/luyen-tap","on-tap-cuoi-nam/tu-kiem-tra","on-tap-cuoi-nam/tram-on-tap"]
+ ]);
+ const r5ChapterContract=pathname=>{
+  const node=globalThis.document?.getElementById("slm-sgk-public-bank");
+  if(node?.getAttribute?.("data-slm-bank-profile")!=="SIX_CHAPTERS_R5")return null;
+  for(const [grade,unit,practice,end,theory] of R5_CHAPTER_ROUTES){
+   const stem="/thpt-preview/sgk/lop-"+grade+"/";
+   const found=[practice,end].find(x=>pathname.endsWith(stem+x+"/")||pathname.endsWith(stem+x+"/index.html"));
+   if(!found)continue;
+   const mode=found===end?"selfcheck":"practice",chapter="R5_"+unit,prefix="SGK:G"+grade+":"+chapter+":";
+   const path="docs"+stem+found+".md",bank=JSON.parse(node.textContent),groups=bank.groups;
+   if(!groups||typeof groups!=="object"||Array.isArray(groups)||Object.keys(groups).length===0)fail("R5 groups missing");
+   const collections=Object.keys(groups);
+   if(collections.some(k=>!k.startsWith(prefix)||!new RegExp("^[A-Za-z0-9]+:"+(mode==="practice"?"PRACTICE":"SELF_CHECK")+"$").test(k.slice(prefix.length))))fail("R5 invalid group scope");
+   return {r5:true,grade,chapter,path,prefix,mode,theory:stem+theory+"/",part:found.split("/").at(-1),collections,written:false,supplement:false,roman:unit.toLowerCase(),groups};
+  }
+  fail("R5 data outside approved chapter routes");
+ };
  const sgkRouteContract=(pathname=location.pathname)=>{
+  const r5=r5ChapterContract(pathname);if(r5)return r5;
   // Route profiles are generated from the same locked catalog/ready manifest.
   // Unregistered or mismatched routes never get the lower-school writer.
   const lower=pathname.match(/\/hoc-theo-lop\/lop-([6-9])\/chuong-(i|ii|iii|iv|v|vi|vii|viii|ix|x)\/(bai-\d+|luyen-tap|tu-kiem-tra-chuong|tu-luan)\/(?:index\.html)?$/);
@@ -251,7 +276,12 @@
   if(!contract||contract.written)fail("not an enabled public SGK learning route");
   // YEAR is a mixed public self-check. Keep its whole 31-response gate;
   // only completed IDs, never Written drafts or scores, enter the choice API.
-  if(mode==="selfcheck"&&(contract.grade===12&&(contract.supplement==="YEAR"||contract.chapter==="CHI"))){
+  if(contract.r5&&mode==="selfcheck"){
+   const projection=JSON.parse(document.getElementById("slm-sgk-public-bank").textContent);
+   const groups=contract.groups[collection];
+   const expected=Array.isArray(groups)?groups.filter(id=>Object.prototype.hasOwnProperty.call(projection.written_records||{},id)):[];
+   if(!Array.isArray(completedWritten)||completedWritten.length!==expected.length||new Set(completedWritten).size!==expected.length||expected.some(id=>!completedWritten.includes(id)))fail("complete all approved R5 Written responses");
+  }else if(mode==="selfcheck"&&(contract.grade===12&&(contract.supplement==="YEAR"||contract.chapter==="CHI"))){
    const expected=contract.supplement==="YEAR"?Array.from({length:16},(_,i)=>"THPT-G12-YE-W"+String(i+1).padStart(2,"0")):["THPT-G12-CHI-END-W01","THPT-G12-CHI-END-W02"];
    if(!Array.isArray(completedWritten)||completedWritten.length!==expected.length||new Set(completedWritten).size!==expected.length||expected.some(id=>!completedWritten.includes(id)))fail("complete all required Written responses before submitting");
   }else if(!Array.isArray(completedWritten)||completedWritten.length)fail("unexpected Written completion data");

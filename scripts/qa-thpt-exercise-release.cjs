@@ -31,6 +31,9 @@ const read=p=>JSON.parse(fs.readFileSync(p,"utf8")),rows=b=>Object.values(b.plac
 const slug=b=>"/"+b.source_route.replace(/^docs\//,"").replace(/\.md$/,"/");
 const key="toan-thcs-practice-v1",seed=()=>({questions:{OLD:{attempted:5,correct:3}},tags:{OLD:{attempted:5,correct:3}},observed_signals:[]});
 const root="prototypes/thpt/shared-items/exercise-bank";
+const hasR5=()=>fs.existsSync(path.join(root,"items/sgk-six-chapters-r5.json"));
+const isR5=b=>b?.chapter==="R5_EXP"||b?.chapter==="R5_YEAR";
+const retiredR5Collection=c=>c==="SGK:G10:YEAR_END:SELF_CHECK"||/^SGK:G1[12]:SUPPLEMENT:/.test(c);
 const runtime=fs.readFileSync.bind(fs);
 const ordered=x=>[...x].sort();
 function projections(dir){
@@ -58,13 +61,14 @@ function canonical(){
 function validateBank(b,canonical,where){
  const seen=new Set();
  for(const [collection,ps] of Object.entries(b.placements)){
-  assert(ps.length,collection);
+  assert(ps.length||(isR5(b)&&collection.endsWith(":PRACTICE")&&b.groups[collection]?.length&&b.groups[collection].every(id=>b.written_records[id])),collection);
   const orders=b.source_route==="docs/thpt-preview/thu-vien/tu-luan-chuong-iv-b09-b11.md"&&collection==="SGK:G10:CHIV:WRITTEN"?[4,5,6,7]:null;
   if(orders)assert.equal(ps.length,orders.length,collection);
   for(const [i,p] of ps.entries()){
    assert.equal(p.collection,collection);assert.equal(p.order,orders?.[i]??i+1);assert(!seen.has(collection+"\0"+p.item_id),p.item_id);seen.add(collection+"\0"+p.item_id);
    const originalPlacement=canonical.places.get(collection+"\0"+p.item_id);
-   assert(originalPlacement&&originalPlacement.order===p.order,where+" canonical placement "+p.item_id);
+   const canonicalOrder=isR5(b)?b.groups[collection].indexOf(p.item_id)+1:p.order;
+   assert(originalPlacement&&canonicalOrder>0&&originalPlacement.order===canonicalOrder,where+" canonical placement "+p.item_id);
    const q=b.items[p.item_id],original=canonical.records.get(p.item_id);
    assert(q&&original&&q.item_id===p.item_id,p.item_id);
    assert.equal(q.content_version,original.content_version,p.item_id);
@@ -80,7 +84,7 @@ function validateBank(b,canonical,where){
  assert.deepEqual(ordered(Object.keys(b.items)),ordered([...new Set(rows(b).map(p=>p.item_id))]),where+" orphan records");
 }
 function engineRuntime(){
- const values=new Map(),location={pathname:""},window={},document={getElementById:id=>id==="slm-sgk-public-bank"&&state.bank?{textContent:JSON.stringify(state.bank)}:null},state={bank:null};
+ const values=new Map(),location={pathname:""},window={},document={getElementById:id=>id==="slm-sgk-public-bank"&&state.bank?{textContent:JSON.stringify(state.bank),getAttribute:k=>isR5(state.bank)&&k==="data-slm-bank-profile"?"SIX_CHAPTERS_R5":null}:null},state={bank:null};
  const ctx=vm.createContext({window,location,document,localStorage:{getItem:k=>values.get(k)??null,setItem:(k,v)=>values.set(k,v)},crypto:crypto.webcrypto,sgkActive:()=>!!state.bank,sgkRoute:null,bankTopic:"CD01"});
  for(const f of ["learner-evidence-v1.js","thpt-golden-runtime-v1.js"])vm.runInContext(runtime("docs/assets/javascripts/"+f,"utf8"),ctx);
  const gen=runtime("docs/assets/javascripts/thpt-topic01-release-tabs-v1.js","utf8").split("\n").filter(l=>l.startsWith("const bankSubmissionId="));
@@ -92,8 +96,22 @@ function contract(dir){
  const inventory=projections(dir),source=canonical(),e=engineRuntime(),mixed=new Map(),covered=new Set();let attempts=0,placements=0,topicPlacements=0;
  for(const [isSgk,set] of [[true,inventory.sgk],[false,inventory.topics]])for(const [route,b] of set){
   validateBank(b,source,route);
-  for(const [id,q] of Object.entries(b.written_records||{})){const c=source.records.get(id),p=source.places.get(q.collection+"\0"+id);assert(c&&p&&p.order===q.order&&q.content_version===c.content_version&&q.exercise_type==="WRITTEN"&&q.auto_grade===false&&q.stem&&/rubric/i.test(q.worked_solution),id+" canonical mixed Written");assert(!b.items[id],id+" must not enter scorer");if(mixed.has(id))assert.deepEqual(mixed.get(id),q);else mixed.set(id,q)}
-  if(isSgk){placements+=rows(b).length;for(const p of rows(b))covered.add(p.collection+"\0"+p.item_id);for(const q of Object.values(b.written_records||{}))covered.add(q.collection+"\0"+q.item_id)}else topicPlacements+=rows(b).length;
+  if(isR5(b)){
+   const ids=Object.values(b.groups).flat(),written=b.written_records;
+   assert.equal(new Set(ids).size,ids.length,route+" unique R5 slot");
+   assert.equal(ids.length,Object.keys(b.items).length+Object.keys(written).length);
+   assert.deepEqual(Object.keys(b.groups).sort(),Object.keys(b.placements).sort());
+   for(const [g,group] of Object.entries(b.groups)){
+    assert.deepEqual(group.filter(id=>b.items[id]),b.placements[g].map(p=>p.item_id));
+    for(const [i,id] of group.entries())if(!b.items[id]){
+     const q=written[id],c=source.records.get(id),p=source.places.get(g+"\0"+id);
+     assert(q&&c&&p&&p.order===i+1&&q.content_version===c.content_version&&q.exercise_type==="WRITTEN"&&q.auto_grade===false&&q.stem&&q.worked_solution,id+" exact R5 Written slot");
+     covered.add(g+"\0"+id);
+    }
+   }
+  }
+  for(const [id,q] of Object.entries(isR5(b)?{}:b.written_records||{})){const c=source.records.get(id),p=source.places.get(q.collection+"\0"+id);assert(c&&p&&p.order===q.order&&q.content_version===c.content_version&&q.exercise_type==="WRITTEN"&&q.auto_grade===false&&q.stem&&/rubric/i.test(q.worked_solution),id+" canonical mixed Written");assert(!b.items[id],id+" must not enter scorer");if(mixed.has(id))assert.deepEqual(mixed.get(id),q);else mixed.set(id,q)}
+  if(isSgk){placements+=rows(b).length;for(const p of rows(b))covered.add(p.collection+"\0"+p.item_id);for(const q of Object.values(isR5(b)?{}:b.written_records||{}))covered.add(q.collection+"\0"+q.item_id)}else topicPlacements+=rows(b).length;
   e.values.clear();e.values.set(key,JSON.stringify(seed()));
   e.state.bank=isSgk?{...b,status:"SGK_PUBLIC_BANK"}:null;
   e.ctx.bankTopic=route.toUpperCase();
@@ -115,9 +133,9 @@ function contract(dir){
    };
    if(mode==="selfcheck"){
     assert.equal(qs.length,ps.length);const responses=Object.fromEntries(qs.map(q=>[q.item_id,q.interaction.correct_option_ids]));
-    const extra=isSgk&&c.grade===12&&c.supplement==="YEAR"?{completedWritten:read("docs/assets/data/thpt-g12-yearend-public-r00.json").items.filter(q=>q.role==="WRITTEN").map(q=>q.item_id)}:isSgk&&b.retained_written?{completedWritten:b.retained_written.map(q=>q.item_id)}:{};
+    const extra=isR5(b)?{completedWritten:b.groups[collection].filter(id=>b.written_records[id])}:isSgk&&c.grade===12&&c.supplement==="YEAR"?{completedWritten:read("docs/assets/data/thpt-g12-yearend-public-r00.json").items.filter(q=>q.role==="WRITTEN").map(q=>q.item_id)}:isSgk&&b.retained_written?{completedWritten:b.retained_written.map(q=>q.item_id)}:{};
     const old=e.values.get(key),partial={...responses};delete partial[qs[0].item_id];
-    assert.throws(()=>submit({mode,collection,items:qs,submissionId:e.id(),responses:partial,...extra}));if(extra.completedWritten)assert.throws(()=>submit({mode,collection,items:qs,submissionId:e.id(),responses}));
+    assert.throws(()=>submit({mode,collection,items:qs,submissionId:e.id(),responses:partial,...extra}));if(extra.completedWritten?.length)assert.throws(()=>submit({mode,collection,items:qs,submissionId:e.id(),responses}));
     assert.equal(e.values.get(key),old);
     run(qs,{...responses,[qs[0].item_id]:wrong(qs[0])},qs.length-1,extra);run(qs,responses,qs.length,extra);
     if(isSgk&&collection==="SGK:G12:CHV:SELF_CHECK"&&ps.some(p=>p.optional)){const required=ps.filter(p=>!p.optional).map(p=>b.items[p.item_id]);const optional=ps.find(p=>p.optional).item_id,before=e.w.load().questions[optional].attempted;run(required,Object.fromEntries(required.map(q=>[q.item_id,q.interaction.correct_option_ids])),required.length,extra);assert.equal(e.w.load().questions[optional].attempted,before,"optional skipped must not write");}
@@ -128,20 +146,31 @@ function contract(dir){
  for(const p of ["/thpt-preview/sgk/chuong-i/readiness/","/thpt-preview/sgk/chuong-i/final-submit/","/thpt-preview/sgk/lop-12/on-tap-cuoi-nam/tram-on-tap/"]){e.location.pathname=p;assert.throws(()=>e.g.submitSgkChoices({mode:"practice",collection:"invalid",responses:{},submissionId:"thpt-protected-000001"}));assert.throws(()=>e.g.submitTopicChoices({mode:"practice",items:[],responses:{},submissionId:"thpt-protected-000001"}))}
  assert.equal(e.values.get(key),protectedBefore);
  assert.equal(topicPlacements,[...source.places.values()].filter(p=>p.collection.startsWith("TOPIC:")).length,"all Topic canonical placements");
- assert.equal(mixed.size,142,"all mixed Written records");
- const expectedSgk=[...source.places.entries()].filter(([k,p])=>p.collection.startsWith("SGK:")).map(([k])=>k);
- assert.equal(expectedSgk.length,1960);assert.deepEqual(ordered(covered),ordered(expectedSgk),"all SGK placements from canonical");
+ const expectedSgk=[...source.places.entries()].filter(([,p])=>p.collection.startsWith("SGK:")).map(([k])=>k);
+ if(hasR5()){
+  assert.equal(expectedSgk.length,1960+266,"existing plus exact R5 placements");
+  assert.equal([...inventory.sgk.values()].filter(isR5).length,12);
+  const retired=expectedSgk.filter(k=>retiredR5Collection(k.split("\0")[0]));
+  assert(retired.length>0);
+  for(const key of retired){assert(!covered.has(key),"old exercise collection still active");}
+  expectedSgk.splice(0,expectedSgk.length,...expectedSgk.filter(k=>!retiredR5Collection(k.split("\0")[0])));
+ }else{
+  assert.equal(mixed.size,142,"all mixed Written records");
+  assert.equal(expectedSgk.length,1960);
+ }
+assert.deepEqual(ordered(covered),ordered(expectedSgk),"all SGK placements from canonical");
  console.log("PASS PRODUCT CONTRACT",JSON.stringify({sgkRoutes:inventory.sgk.size,sgkPlacements:placements+mixed.size,mixedWritten:mixed.size,topicPlacements,submissions:attempts}));
 }
 function payload(html,id){
- const matches=[...html.matchAll(new RegExp('<script type="application/json" id="'+id+'">([\\s\\S]*?)</script>','g'))];
+ const matches=[...html.matchAll(new RegExp('<script type="application/json" id="'+id+'"(?: data-slm-bank-profile="SIX_CHAPTERS_R5")?>([\\s\\S]*?)</script>','g'))];
  assert.equal(matches.length,1,id);return JSON.parse(matches[0][1]);
 }
 function assemble(dir,site){
  const inv=projections(dir),expected=new Set();
  for(const [route,b] of inv.sgk){const f=path.join(site,route,"index.html"),html=runtime(f,"utf8");assert.deepEqual(payload(html,"slm-sgk-public-bank"),{...b,status:"SGK_PUBLIC_BANK"},route);expected.add(path.resolve(f));
   const assets=["thpt-golden-runtime-v1.js","thpt-topic01-release-tabs-v1.js"];
-  if(b.grade===11&&b.chapter.startsWith("SUPPLEMENT_"))assets.push("thpt-g11-supplement-p99-p109-r00.js");else if(b.chapter==="SUPPLEMENT_EXP")assets.push("thpt-g12-exp01-exp02-r01.js");else if(b.chapter==="SUPPLEMENT_YEAR")assets.push("thpt-g12-yearend-r00.js");else{assets.push("thpt-r4-preview.js","thpt-g10-reviewed-selfcheck-v1.js","thpt-g11-reviewed-selfcheck-v1.js");if(b.grade===12&&route.endsWith("/luyen-tap/"))assets.push("thpt-g12-golden-formative-modal-v1.js")}
+  if(isR5(b)){assert(html.includes('data-slm-bank-profile="SIX_CHAPTERS_R5"'),route)}
+  else if(b.grade===11&&b.chapter.startsWith("SUPPLEMENT_"))assets.push("thpt-g11-supplement-p99-p109-r00.js");else if(b.chapter==="SUPPLEMENT_EXP")assets.push("thpt-g12-exp01-exp02-r01.js");else if(b.chapter==="SUPPLEMENT_YEAR")assets.push("thpt-g12-yearend-r00.js");else{assets.push("thpt-r4-preview.js","thpt-g10-reviewed-selfcheck-v1.js","thpt-g11-reviewed-selfcheck-v1.js");if(b.grade===12&&route.endsWith("/luyen-tap/"))assets.push("thpt-g12-golden-formative-modal-v1.js")}
   for(const a of assets){const relative="assets/javascripts/"+a,hash=crypto.createHash("sha256").update(fs.readFileSync(path.join(site,relative))).digest("hex").slice(0,16);assert.equal(html.split(relative+"?v="+hash+'"').length-1,1,route+" "+relative)}
   if(b.chapter.startsWith("SUPPLEMENT_")&&family(b).endsWith(":PRACTICE")){const relative="assets/stylesheets/"+(b.grade===11?"thpt-g11-supplement-p99-p109-r00.css":"thpt-g12-exp01-exp02-r01.css"),hash=crypto.createHash("sha256").update(fs.readFileSync(path.join(site,relative))).digest("hex").slice(0,16);assert.equal(html.split(relative+"?v="+hash+'"').length-1,1,route+" "+relative)}
   if(b.grade===12&&family(b)==="G12:PRACTICE"){const relative="assets/stylesheets/thpt-g12-golden-formative-modal-v1.css",hash=crypto.createHash("sha256").update(fs.readFileSync(path.join(site,relative))).digest("hex").slice(0,16);assert.equal(html.split(relative+"?v="+hash+'"').length-1,1,route+" "+relative)}
@@ -455,13 +484,21 @@ function releaseProfile(mode,dir){
  if(mode==="generate"){
   fs.mkdirSync(dir,{recursive:true});
   const builder="scripts/build-thpt-shared-exercise-projection.py";
-  run("python3",[builder,"--output",dir,...SGK_FLAGS]);
+  const flags=hasR5()?SGK_FLAGS.filter(f=>!/^--sgk-g1[12]-supplement-stage$/.test(f)):SGK_FLAGS;
+  run("python3",[builder,"--output",dir,...flags]);
+  if(hasR5())run("python3",[builder,"--output",dir,"--sgk-r5-stage"]);
   run("python3",[builder,"--output",dir,"--topic-release",...Array.from({length:22},(_,i)=>"CD"+String(i+1).padStart(2,"0"))]);
   contract(dir);
  }else if(mode==="build"){
   run("mkdocs",["build","--strict"]);
   run("mkdocs",["build","--strict","--config-file","mkdocs.thpt-preview.yml","--site-dir","site-thpt-preview"],{...process.env,...SGK_PREVIEW_ENV});
-  run("node",["scripts/assemble-thpt-site.cjs"]);
+  // Preserve previously published library metadata, without placing a
+  // historical question or runtime on any R5 learner page.
+  const legacy=path.resolve(dir,"legacy-library");
+  if(hasR5()){
+   run("python3",["scripts/build-thpt-shared-exercise-projection.py","--output",legacy,"--sgk-g11-supplement-stage","--sgk-g12-supplement-stage"]);
+  }
+  run("node",["scripts/assemble-thpt-site.cjs"],{...process.env,...(hasR5()?{SLM_R5_LEGACY_LIBRARY:legacy}:{})});
   run("node",["scripts/guard-w9-candidate-publication-r1.js","--release-check"]);
   assemble(dir,"site");
  }else throw Error("unknown release profile");
@@ -476,7 +513,7 @@ async function canonicalBoundaryBrowser(engine){
   ["sgk/lop-12/chuong-i/luyen-tap/","practice"],["sgk/lop-11/bo-sung/luyen-tap-trai-nghiem/","supp"],["sgk/lop-12/on-tap-cuoi-nam/tu-kiem-tra/","supp"],
   ["thu-vien/tu-luan-chuong-i/","written"],["chuyen-de/cd01/luyen-tap/","practice"],["chuyen-de/cd07/kien-thuc/","knowledge"],["chuyen-de/cd22/tu-kiem-tra/","end"]
  ];
- const rx=/<script type="application\/json" id="slm-(?:sgk|cd01|topic)-public-bank">([\s\S]*?)<\/script>/;
+ const rx=/<script type="application\/json" id="slm-(?:sgk|cd01|topic)-public-bank"(?: data-slm-bank-profile="SIX_CHAPTERS_R5")?>([\s\S]*?)<\/script>/;
  try{
   for(const [route,kind] of routes){
    const page=await ctx.newPage(),url=base+"thpt-preview/"+route;
@@ -499,7 +536,8 @@ async function canonicalBoundaryBrowser(engine){
    if(kind==="practice"){const b=page.locator("[data-slm-practice-tile] button").first();await b.waitFor({state:"visible"});await b.click();await page.locator("dialog[open] [data-thpt-canonical-item]").first().waitFor({state:"visible"});}
    if(kind==="end")await page.locator("[data-slm-r3-end-question]").waitFor({state:"visible"});
    if(kind==="knowledge"||kind==="written")await page.locator("article.md-typeset").waitFor({state:"visible"});
-   if(kind==="supp")await page.locator("[data-slm-r3-supp-grid]:visible,[data-slm-r3-end-surface]:visible").first().waitFor({state:"visible"});
+   if(kind==="supp"&&hasR5())await page.locator('article[data-sgk-bank-ready="1"] [data-slm-chapter-group]:enabled').first().waitFor({state:"visible"});
+   else if(kind==="supp")await page.locator("[data-slm-r3-supp-grid]:visible,[data-slm-r3-end-surface]:visible").first().waitFor({state:"visible"});
    const before=await page.evaluate(()=>localStorage.getItem("toan-thcs-practice-v1"));
    for(fault of ["missing","invalid"]){
     assert((await page.goto(url,{waitUntil:"load"}))?.ok(),route);

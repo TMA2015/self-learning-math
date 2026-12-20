@@ -181,7 +181,7 @@ async function submit(page,card,item){
   assert.equal(await catalogCards.count(),0);
   await catalogSearch.fill("");
   assert.equal(await catalogCount.innerText(),"6 chương");await fit();
-  if(process.env.SLM_THPT_EXTENSIONS==="1"){
+  if(["1","R5"].includes(process.env.SLM_THPT_EXTENSIONS)){
    const expected={
     10:["lop-10/bo-sung/","lop-10/on-tap-cuoi-nam/"],
     11:["lop-11/bo-sung/","lop-11/bo-sung/on-tap-cuoi-nam/"],
@@ -219,6 +219,10 @@ async function submit(page,card,item){
      await catalogTab(grade).click();
     }
    }
+   // The historical supplement layout stays checked for its own profile.
+   // R5 uses four distinct pages; its equivalent opening/format/disclosure
+   // checks exercise those actual pages in test-sgk-r5-browser.py.
+   if(process.env.SLM_THPT_EXTENSIONS==="1"){
    const g10="thpt-preview/sgk/lop-10/";
    // Opening a reviewed exercise must select its exact item, not merely the
    // first exercise in the chapter's modal. Never submit from this UI test.
@@ -288,6 +292,7 @@ async function submit(page,card,item){
     assert.equal((await summary.innerText()).trim(),"Đối chiếu");
    assert.equal(await p.locator("article details.question[open]").count(),0);
    await fit();
+   }
    console.log("PASS six THPT supplement entries, same Golden card, both schemes, no write",engine,width);
   }
   const writtenNav=p.locator("[data-slm-r3-exercise-nav] [data-slm-r3-written-nav]");

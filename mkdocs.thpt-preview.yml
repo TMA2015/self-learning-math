@@ -72,17 +72,16 @@ nav:
               - Bài 27 · Thực hành tính xác suất: thpt-preview/sgk/chuong-ix/bai-27.md
               - Core và Luyện tập Chương IX: thpt-preview/sgk/chuong-ix/luyen-tap.md
               - Tự kiểm tra cuối Chương IX: thpt-preview/sgk/chuong-ix/tu-kiem-tra-chuong.md
-          - Thực hành trải nghiệm:
-              - Tổng quan hoạt động: thpt-preview/sgk/lop-10/bo-sung/index.md
-              - Tài chính: thpt-preview/sgk/lop-10/bo-sung/tai-chinh.md
-              - Mạng xã hội: thpt-preview/sgk/lop-10/bo-sung/mang-xa-hoi.md
-              - Thực hành hình học: thpt-preview/sgk/lop-10/bo-sung/hinh-hoc.md
-              - Ước tính quần thể: thpt-preview/sgk/lop-10/bo-sung/uoc-tinh-quan-the.md
-          - Ôn tập cuối năm:
-              - Ôn kiến thức: thpt-preview/sgk/lop-10/on-tap-cuoi-nam/index.md
-              - Kiến thức ôn tập cuối năm Toán 10: thpt-preview/sgk/lop-10/on-tap-cuoi-nam/kien-thuc.md
-              - Tự kiểm tra cuối năm Toán 10: thpt-preview/sgk/lop-10/on-tap-cuoi-nam/tu-kiem-tra.md
-              - Bài toán tổng hợp: thpt-preview/sgk/lop-10/on-tap-cuoi-nam/tu-luan.md
+          - Chương X · Thực hành trải nghiệm:
+              - Tổng quan chương: thpt-preview/sgk/lop-10/bo-sung/index.md
+              - Lý thuyết: thpt-preview/sgk/lop-10/bo-sung/ly-thuyet.md
+              - Luyện tập: thpt-preview/sgk/lop-10/bo-sung/luyen-tap.md
+              - Tự kiểm tra cuối chương: thpt-preview/sgk/lop-10/bo-sung/tu-kiem-tra.md
+          - Chương XI · Ôn tập cuối năm:
+              - Tổng quan chương: thpt-preview/sgk/lop-10/on-tap-cuoi-nam/index.md
+              - Lý thuyết: thpt-preview/sgk/lop-10/on-tap-cuoi-nam/kien-thuc.md
+              - Luyện tập: thpt-preview/sgk/lop-10/on-tap-cuoi-nam/luyen-tap.md
+              - Tự kiểm tra cuối chương: thpt-preview/sgk/lop-10/on-tap-cuoi-nam/tu-kiem-tra.md
       - Lớp 11:
           - Chương I · Hàm số lượng giác và phương trình lượng giác (Bài 1–4):
               - Tổng quan Chương I: thpt-preview/sgk/lop-11/chuong-i.md
@@ -153,18 +152,16 @@ nav:
               - Bài 33 · Đạo hàm cấp hai: thpt-preview/sgk/lop-11/chuong-ix/bai-33.md
               - Core và Luyện tập Bài 31–33: thpt-preview/sgk/lop-11/chuong-ix/luyen-tap.md
               - Tự kiểm tra tự đối chiếu Bài 31–33: thpt-preview/sgk/lop-11/chuong-ix/tu-kiem-tra-chuong.md
-          - Hoạt động thực hành trải nghiệm · Trang 99–104:
-              - Tổng quan trải nghiệm: thpt-preview/sgk/lop-11/bo-sung/index.md
-              - "Tài chính: gửi tích lũy và trả góp": thpt-preview/sgk/lop-11/bo-sung/tai-chinh-tich-luy.md
-              - "Lực căng mặt ngoài: đọc dữ liệu bong bóng": thpt-preview/sgk/lop-11/bo-sung/cang-mat-ngoai.md
-              - Hoạt động 1 · Mô hình mũ và lôgarit: thpt-preview/sgk/lop-11/bo-sung/trai-nghiem-e01.md
-              - Hoạt động 2 · Hình học và đo đạc: thpt-preview/sgk/lop-11/bo-sung/trai-nghiem-e02.md
-              - Core · Luyện tập · Vận dụng · Tự luận · Trải nghiệm: thpt-preview/sgk/lop-11/bo-sung/luyen-tap-trai-nghiem.md
-              - Tự kiểm tra Hoạt động thực hành: thpt-preview/sgk/lop-11/bo-sung/tu-kiem-tra-trai-nghiem.md
-          - Bài tập ôn tập cuối năm · Trang 105–109:
-              - Ôn tập theo mười chủ điểm: thpt-preview/sgk/lop-11/bo-sung/on-tap-cuoi-nam.md
-              - Core · Luyện tập · Vận dụng · Tự luận · Cuối năm: thpt-preview/sgk/lop-11/bo-sung/luyen-tap-on-tap-cuoi-nam.md
-              - Tự kiểm tra cuối năm · Tự đối chiếu: thpt-preview/sgk/lop-11/bo-sung/tu-kiem-tra.md
+          - Chương X · Thực hành trải nghiệm:
+              - Tổng quan chương: thpt-preview/sgk/lop-11/bo-sung/index.md
+              - Lý thuyết: thpt-preview/sgk/lop-11/bo-sung/ly-thuyet.md
+              - Luyện tập: thpt-preview/sgk/lop-11/bo-sung/luyen-tap-trai-nghiem.md
+              - Tự kiểm tra cuối chương: thpt-preview/sgk/lop-11/bo-sung/tu-kiem-tra-trai-nghiem.md
+          - Chương XI · Ôn tập cuối năm:
+              - Tổng quan chương: thpt-preview/sgk/lop-11/bo-sung/on-tap-cuoi-nam.md
+              - Lý thuyết: thpt-preview/sgk/lop-11/bo-sung/on-tap-cuoi-nam/ly-thuyet.md
+              - Luyện tập: thpt-preview/sgk/lop-11/bo-sung/luyen-tap-on-tap-cuoi-nam.md
+              - Tự kiểm tra cuối chương: thpt-preview/sgk/lop-11/bo-sung/tu-kiem-tra.md
       - Lớp 12:
           - Tổng quan Toán 12: thpt-preview/sgk/lop-12/index.md
           - Chương I · Ứng dụng đạo hàm để khảo sát và vẽ đồ thị:
@@ -211,20 +208,16 @@ nav:
               - Bài 19 · Toàn phần và Bayes: thpt-preview/sgk/lop-12/chuong-vi/bai-19.md
               - Core và Luyện tập Chương VI: thpt-preview/sgk/lop-12/chuong-vi/luyen-tap.md
               - Tự kiểm tra cuối Chương VI · Tự đối chiếu: thpt-preview/sgk/lop-12/chuong-vi/tu-kiem-tra-chuong.md
-          - Hoạt động thực hành trải nghiệm · SGK Tập Hai (không là Chương VII):
-              - Tổng quan trải nghiệm: thpt-preview/sgk/lop-12/bo-sung/index.md
-              - "Khảo sát và vẽ đồ thị bằng GeoGebra": thpt-preview/sgk/lop-12/bo-sung/khao-sat-do-thi.md
-              - "Dựng tổng ba vectơ trong không gian": thpt-preview/sgk/lop-12/bo-sung/tong-ba-vecto.md
-              - "Đo độ dài gang tay và so sánh hai nhóm": thpt-preview/sgk/lop-12/bo-sung/do-gang-tay.md
-              - Thực hành 1 · CAS và hình thang: thpt-preview/sgk/lop-12/bo-sung/trai-nghiem-1.md
-              - Thực hành 2 · Mô hình 3D: thpt-preview/sgk/lop-12/bo-sung/trai-nghiem-2.md
-              - Core/Luyện tập · 40 câu công khai: thpt-preview/sgk/lop-12/bo-sung/luyen-tap-trai-nghiem.md
-              - Tự kiểm tra trải nghiệm · Client-only: thpt-preview/sgk/lop-12/bo-sung/tu-kiem-tra-trai-nghiem.md
-          - Bài tập ôn tập cuối năm · SGK Tập Hai trang 90–93 (không là Chương VII):
-              - Tổng quan ôn tập cuối năm: thpt-preview/sgk/lop-12/on-tap-cuoi-nam/index.md
-              - Sáu trạm ôn tập theo outcome: thpt-preview/sgk/lop-12/on-tap-cuoi-nam/tram-on-tap.md
-              - Core, Luyện tập, Vận dụng và Tự luận · Ôn tập cuối năm: thpt-preview/sgk/lop-12/on-tap-cuoi-nam/luyen-tap.md
-              - 31 câu trắc nghiệm/tự luận · Final Submit: thpt-preview/sgk/lop-12/on-tap-cuoi-nam/tu-kiem-tra.md
+          - Chương VII · Thực hành trải nghiệm:
+              - Tổng quan chương: thpt-preview/sgk/lop-12/bo-sung/index.md
+              - Lý thuyết: thpt-preview/sgk/lop-12/bo-sung/ly-thuyet.md
+              - Luyện tập: thpt-preview/sgk/lop-12/bo-sung/luyen-tap-trai-nghiem.md
+              - Tự kiểm tra cuối chương: thpt-preview/sgk/lop-12/bo-sung/tu-kiem-tra-trai-nghiem.md
+          - Chương VIII · Ôn tập cuối năm:
+              - Tổng quan chương: thpt-preview/sgk/lop-12/on-tap-cuoi-nam/index.md
+              - Lý thuyết: thpt-preview/sgk/lop-12/on-tap-cuoi-nam/tram-on-tap.md
+              - Luyện tập: thpt-preview/sgk/lop-12/on-tap-cuoi-nam/luyen-tap.md
+              - Tự kiểm tra cuối chương: thpt-preview/sgk/lop-12/on-tap-cuoi-nam/tu-kiem-tra.md
   - Học theo chuyên đề:
       - Tổng quan chuyên đề: thpt-preview/chuyen-de/index.md
       - CĐ01 · Mệnh đề và tập hợp:
