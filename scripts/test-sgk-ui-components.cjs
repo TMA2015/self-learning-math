@@ -114,26 +114,34 @@ async function submit(page,card,item){
    const staticSkinCSS="html,html *,html *::before,html *::after{transition-property:none!important}";
    let transitionSheet;
    const goR5=async(route,mark)=>{mark("navigate/startup");await go(route);mark("install static CSS");transitionSheet=await p.addStyleTag({content:staticSkinCSS});mark("wait for lesson controls");};
+   // A navigation or tab click may leave the mouse over a different element
+   // after reflow. Compare the same resting state, never hover/focus vs rest.
+   const neutralR5=async()=>{
+    await p.mouse.move(0,0);
+    await p.evaluate(()=>{const active=document.activeElement;if(active instanceof HTMLElement)active.blur();});
+   };
    const skin=async(node,pseudo=null)=>{
     const measured=await node.evaluate((n,[props,pseudo])=>{
      const style=getComputedStyle(n,pseudo);
-     return {transition:style.transitionProperty,values:Object.fromEntries(props.map(k=>[k,style[k]]))};
+     return {transition:style.transitionProperty,interactive:n.matches(":hover,:active,:focus-within"),values:Object.fromEntries(props.map(k=>[k,style[k]]))};
     },[props,pseudo]);
     assert.equal(measured.transition,"none","R5 static style measurement still has a CSS transition "+p.url());
+    assert.equal(measured.interactive,false,"R5 resting style measurement has hover/active/focus "+p.url());
     return measured.values;
    };
    const article=p.locator("article.md-typeset"),panes=article.locator(".tabbed-block");
    const rail=article.locator("[data-slm-r3-sgk-tabs] .tabbed-labels label");
    const nav=article.locator("nav[data-sgk-lesson-nav]"),backLink=article.locator("[data-slm-r3-lesson-back] a");
+   const selectR5Tab=async i=>{await rail.nth(i).click();await neutralR5();};
    const reference={};
    await r5PageDeadline(engine+" "+width+" B01 reference",async mark=>{
     await goR5(lesson(10),mark);await backLink.waitFor();await rail.first().waitFor();
     for(const theme of ["default","slate"]){
-     mark(theme+" reference h2/h3");await scheme(theme);await rail.nth(0).click();
+     mark(theme+" reference h2/h3");await scheme(theme);await selectR5Tab(0);
      const h2=await skin(panes.nth(0).locator(":scope > h2").first()),h3=await skin(panes.nth(0).locator(":scope > h3").first());
-     mark(theme+" reference solution");await rail.nth(2).click();
+     mark(theme+" reference solution");await selectR5Tab(2);
      const solution=await skin(panes.nth(2).locator(".thpt-g10-example-solution").first());
-     mark(theme+" reference error/navigation");await rail.nth(3).click();const error=panes.nth(3).locator("details.tip").first();
+     mark(theme+" reference error/navigation");await selectR5Tab(3);const error=panes.nth(3).locator("details.tip").first();
      reference[theme]={h2,h3,solution,error:await skin(error),summary:await skin(error.locator("summary")),back:await skin(backLink),button:await skin(nav.locator("a").last())};
     }
    });
@@ -146,11 +154,11 @@ async function submit(page,card,item){
      assert.equal(await backLink.evaluate(n=>n.href),base+root(10)+route.slice(0,route.lastIndexOf("/"))+"/",route);
      assert(await nav.evaluate(n=>n.nextElementSibling?.matches("[data-slm-r3-lesson-back]")),route);
      for(const theme of ["default","slate"]){
-      mark(theme+" navigation");await scheme(theme);const ref=reference[theme];
+      mark(theme+" navigation");await scheme(theme);await neutralR5();const ref=reference[theme];
       assert.deepEqual(await skin(backLink),ref.back,route+" back "+theme);
       assert.deepEqual(await skin(nav.locator("a").last()),ref.button,route+" button "+theme);
       for(let j=0;j<4;j++){
-       mark(theme+" tab "+j);await rail.nth(j).click();const pane=panes.nth(j);
+       mark(theme+" tab "+j);await selectR5Tab(j);const pane=panes.nth(j);
        assert(await pane.isVisible(),route+" tab "+j);
        for(const h of await pane.locator(":scope > h2.thpt-g10-section-heading").all())assert.deepEqual(await skin(h),ref.h2,route+" h2 "+theme);
        for(const h of await pane.locator(":scope > h3").all())assert.deepEqual(await skin(h),ref.h3,route+" h3 "+theme);
