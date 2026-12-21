@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>C12 · Hình trụ, hình nón và hình cầu</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --slm-bg: #fff;
+      --slm-header: #eaf4fa;
+      --slm-canvas: #fafdff;
+      --slm-border: #c7dfe9;
+      --slm-ink: #183b54;
+      --slm-muted: #50697b;
+      --slm-blue: #1687b4;
+      --slm-green: #218f73;
+      --slm-orange: #e9922a;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 16px;
+      background: var(--slm-bg);
+      color: var(--slm-ink);
+      font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+    }
+    .slm-wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      border: 1px solid var(--slm-border);
+      border-radius: 16px;
+      overflow: hidden;
+      background: var(--slm-bg);
+    }
+    header {
+      background: var(--slm-header);
+      padding: 18px 22px;
+      border-bottom: 1px solid var(--slm-border);
+    }
+    .kicker { font-size: 0.85rem; font-weight: 700; color: var(--slm-blue); margin-bottom: 4px; }
+    h1 { margin: 0; font-size: clamp(1.3rem, 2.5vw, 1.7rem); line-height: 1.25; }
+    main { padding: 18px 22px 22px; display: grid; gap: 16px; }
+    .lead, .predict, .apply-box, .conclude-box {
+      padding: 12px 15px;
+      border-radius: 12px;
+      border: 1px solid var(--slm-border);
+      background: var(--slm-canvas);
+    }
+    .predict { border-left: 4px solid var(--slm-orange); }
+    .apply-box { border-left: 4px solid var(--slm-green); }
+    .conclude-box { border-left: 4px solid var(--slm-blue); background: var(--slm-header); }
+    .lab-grid {
+      display: grid;
+      grid-template-columns: 310px 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+    @media (max-width: 780px) { .lab-grid { grid-template-columns: 1fr; } }
+    .controls {
+      display: grid;
+      gap: 12px;
+      padding: 14px;
+      border: 1px solid var(--slm-border);
+      border-radius: 12px;
+      background: var(--slm-canvas);
+    }
+    .mode-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    button {
+      min-height: 42px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--slm-border);
+      background: #fff;
+      color: var(--slm-ink);
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:hover { border-color: var(--slm-blue); }
+    button:focus-visible, input:focus-visible, summary:focus-visible {
+      outline: 3px solid var(--slm-orange);
+      outline-offset: 2px;
+    }
+    button.active { background: var(--slm-blue); color: #fff; border-color: var(--slm-blue); }
+    button.secondary { background: var(--slm-header); }
+    .ctrl-group { display: grid; gap: 4px; }
+    .ctrl-head { display: flex; justify-content: space-between; font-size: 0.95rem; }
+    .ctrl-val { font-weight: 700; color: var(--slm-blue); font-variant-numeric: tabular-nums; }
+    input[type="range"] { width: 100%; accent-color: var(--slm-blue); min-height: 28px; }
+    .stage {
+      border: 1px solid var(--slm-border);
+      border-radius: 12px;
+      background: var(--slm-canvas);
+      padding: 10px;
+    }
+    svg { width: 100%; height: auto; display: block; }
+    .result-box {
+      padding: 12px 15px;
+      border-radius: 12px;
+      border: 1px solid var(--slm-border);
+      background: #fff;
+      display: grid;
+      gap: 8px;
+    }
+    .result-main { font-size: 1.05rem; font-weight: 700; }
+    .metrics { display: flex; flex-wrap: wrap; gap: 10px 18px; color: var(--slm-muted); font-size: 0.94rem; font-variant-numeric: tabular-nums; }
+    .metrics strong { color: var(--slm-ink); }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    details {
+      border: 1px solid var(--slm-border);
+      border-radius: 12px;
+      background: #fff;
+      padding: 10px 14px;
+    }
+    summary { cursor: pointer; font-weight: 700; color: var(--slm-blue); min-height: 32px; display: flex; align-items: center; }
+    .compare-body { margin-top: 8px; display: grid; gap: 6px; }
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 2px;
+      font-size: 0.9em;
+      line-height: 1.1;
+    }
+    .frac > span:first-child { border-bottom: 1px solid currentColor; padding: 0 4px; }
+    .frac > span:last-child { padding: 0 4px; }
+    .muted { color: var(--slm-muted); font-size: 0.9rem; margin: 0; }
+  </style>
+</head>
+<body>
+  <div class="slm-wrap">
+    <header>
+      <div class="kicker">SLM Math Lab THCS · C12 · Lớp 9, Ch. X</div>
+      <h1>Hình trụ, hình nón và hình cầu</h1>
+    </header>
+    <main>
+      <p class="lead">Khám phá mối liên hệ giữa hình khối ba chiều, hình khai triển phẳng (của trụ và nón) và công thức diện tích, thể tích viết chính xác theo π.</p>
+      <div class="predict"><strong>Dự đoán:</strong> Khi bóc nhãn một chiếc lon hình trụ bán kính <em>r</em> = 3 cm, chiều cao <em>h</em> = 10 cm, kích thước hình chữ nhật nhận được là gì? Vì sao thể tích nón bằng <span class="frac"><span>1</span><span>3</span></span> thể tích trụ cùng đáy và chiều cao?</div>
+
+      <section class="lab-grid" aria-label="Khu vực tương tác">
+        <div class="controls">
+          <div class="mode-row" role="group" aria-label="Chọn khối">
+            <button type="button" id="shapeCyl" class="active" aria-pressed="true">Trụ</button>
+            <button type="button" id="shapeCone" aria-pressed="false">Nón</button>
+            <button type="button" id="shapeSphere" aria-pressed="false">Cầu</button>
+          </div>
+
+          <div class="ctrl-group">
+            <div class="ctrl-head">
+              <label for="sliderR">Bán kính đáy / cầu <em>r</em></label>
+              <span class="ctrl-val" id="valR">3 cm</span>
+            </div>
+            <input type="range" id="sliderR" min="1" max="8" step="0.5" value="3" />
+          </div>
+
+          <div class="ctrl-group" id="groupH">
+            <div class="ctrl-head">
+              <label for="sliderH">Chiều cao <em>h</em></label>
+              <span class="ctrl-val" id="valH">4 cm</span>
+            </div>
+            <input type="range" id="sliderH" min="1" max="8" step="0.5" value="4" />
+          </div>
+
+          <div class="btn-row">
+            <button type="button" id="toggleCompare" class="secondary" aria-pressed="true">Hiện so sánh thể tích</button>
+            <button type="button" id="btnReset">Đặt lại</button>
+          </div>
+          <p class="muted" id="noteSphere" hidden>Mặt cầu không có hình khai triển phẳng bảo toàn cả diện tích và khoảng cách, nên chỉ minh họa phối cảnh và công thức.</p>
+        </div>
+
+        <div class="stage">
+          <svg id="scene" viewBox="0 0 600 360" role="img" aria-label="Phối cảnh và hình khai triển khối tròn xoay"></svg>
+        </div>
+      </section>
+
+      <section class="result-box" aria-live="polite">
+        <div class="result-main" id="resultMain"></div>
+        <div class="metrics" id="resultMetrics"></div>
+        <div id="compareBar"></div>
+      </section>
+
+      <div class="apply-box">
+        <strong>Vận dụng:</strong> Với hình nón <em>r</em> = 3 cm, <em>h</em> = 4 cm, kiểm tra đường sinh <em>l</em> = 5 cm, <em>S</em><sub>xq</sub> = 15π cm<sup>2</sup>, <em>V</em> = 12π cm<sup>3</sup>. Với hình cầu <em>r</em> = 3 cm, so sánh số đo diện tích mặt cầu (36π cm<sup>2</sup>) và thể tích khối cầu (36π cm<sup>3</sup>) — cùng trị số nhưng khác đơn vị.
+      </div>
+
+      <details>
+        <summary>Đối chiếu</summary>
+        <div class="compare-body">
+          <p style="margin:0;">• <strong>Lon hình trụ</strong> <em>r</em> = 3 cm, <em>h</em> = 10 cm (ngoài thanh trượt kiểm bằng công thức): chiều dài nhãn 2π<em>r</em> = 6π cm, chiều rộng <em>h</em> = 10 cm → <em>S</em><sub>xq</sub> = <strong>60π cm<sup>2</sup></strong>, <em>V</em> = π·3<sup>2</sup>·10 = <strong>90π cm<sup>3</sup></strong>.</p>
+          <p style="margin:0;">• <strong>Hình nón</strong> <em>r</em> = 3, <em>h</em> = 4: <em>l</em> = √(3<sup>2</sup> + 4<sup>2</sup>) = <strong>5</strong>; góc quạt khai triển α = 360° × <em>r</em> / <em>l</em> = <strong>216°</strong>; <em>S</em><sub>xq</sub> = π<em>rl</em> = <strong>15π</strong>; <em>V</em> = <span class="frac"><span>1</span><span>3</span></span>π<em>r</em><sup>2</sup><em>h</em> = <strong>12π</strong>.</p>
+          <p style="margin:0;">• <strong>Hình cầu</strong> <em>r</em> = 3: <em>S</em> = 4π<em>r</em><sup>2</sup> = <strong>36π cm<sup>2</sup></strong>; <em>V</em> = <span class="frac"><span>4</span><span>3</span></span>π<em>r</em><sup>3</sup> = <strong>36π cm<sup>3</sup></strong>. So với trụ ngoại tiếp (bán kính <em>r</em>, cao 2<em>r</em>): <em>V</em><sub>cầu</sub> / <em>V</em><sub>trụ</sub> = 2 / 3.</p>
+          <p class="muted">Lưu ý: Hình vẽ trực quan không thay thế chứng minh; không đồng nhất đường sinh <em>l</em> với chiều cao <em>h</em> của hình nón.</p>
+        </div>
+      </details>
+
+      <div class="conclude-box">
+        <strong>Kết luận:</strong> Hình trụ có <em>S</em><sub>xq</sub> = 2π<em>rh</em>, <em>V</em> = π<em>r</em><sup>2</sup><em>h</em>. Hình nón có <em>S</em><sub>xq</sub> = π<em>rl</em>, <em>V</em> = <span class="frac"><span>1</span><span>3</span></span>π<em>r</em><sup>2</sup><em>h</em> (với <em>l</em> = √(<em>r</em><sup>2</sup> + <em>h</em><sup>2</sup>)). Hình cầu có <em>S</em> = 4π<em>r</em><sup>2</sup>, <em>V</em> = <span class="frac"><span>4</span><span>3</span></span>π<em>r</em><sup>3</sup>.
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const nf1 = new Intl.NumberFormat("vi-VN", { maximumFractionDigits: 1 });
+      const nf2 = new Intl.NumberFormat("vi-VN", { maximumFractionDigits: 2 });
+
+      const state = {
+        shape: "cyl", // "cyl" | "cone" | "sphere"
+        r: 3,
+        h: 4,
+        showCompare: true
+      };
+
+      const el = {
+        shapeCyl: document.getElementById("shapeCyl"),
+        shapeCone: document.getElementById("shapeCone"),
+        shapeSphere: document.getElementById("shapeSphere"),
+        sliderR: document.getElementById("sliderR"),
+        sliderH: document.getElementById("sliderH"),
+        valR: document.getElementById("valR"),
+        valH: document.getElementById("valH"),
+        groupH: document.getElementById("groupH"),
+        noteSphere: document.getElementById("noteSphere"),
+        toggleCompare: document.getElementById("toggleCompare"),
+        btnReset: document.getElementById("btnReset"),
+        scene: document.getElementById("scene"),
+        resultMain: document.getElementById("resultMain"),
+        resultMetrics: document.getElementById("resultMetrics"),
+        compareBar: document.getElementById("compareBar")
+      };
+
+      const exact = new Intl.NumberFormat("vi-VN",{maximumFractionDigits:4});
+      const fractionThird = n => {let a=Math.round(n*8),b=24,x=a,y=b;while(y){[x,y]=[y,x%y];}a/=x;b/=x;return b===1?exact.format(a):"("+a+"/"+b+")";};
+      const vExact=res=>res.shape==="sphere"?fractionThird(4*res.r**3):res.shape==="cone"?fractionThird(res.r**2*res.h):exact.format(res.vPi);
+      function calc(shape, r, h) {
+        if (shape === "cyl") {
+          const sxqPi = 2 * r * h;
+          const stpPi = 2 * r * (r + h);
+          const vPi = r * r * h;
+          return {
+            shape, r, h, l: h, sxqPi, stpPi, vPi,
+            sxq: sxqPi * Math.PI, stp: stpPi * Math.PI, v: vPi * Math.PI,
+            circPi: 2 * r
+          };
+        }
+        if (shape === "cone") {
+          const l = Math.hypot(r, h);
+          const sxqPi = r * l;
+          const stpPi = r * (r + l);
+          const vPi = (r * r * h) / 3;
+          const sectorDeg = (360 * r) / l;
+          return {
+            shape, r, h, l, sectorDeg, sxqPi, stpPi, vPi,
+            sxq: sxqPi * Math.PI, stp: stpPi * Math.PI, v: vPi * Math.PI,
+            circPi: 2 * r
+          };
+        }
+        const sPi = 4 * r * r;
+        const vPi = (4 / 3) * r * r * r;
+        const cylWrapVPi = 2 * r * r * r;
+        return {
+          shape: "sphere", r, sPi, vPi, cylWrapVPi,
+          s: sPi * Math.PI, v: vPi * Math.PI
+        };
+      }
+
+      function svgEl(tag, attrs, text) {
+        const node = document.createElementNS("http://www.w3.org/2000/svg", tag);
+        if (attrs) for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, String(v));
+        if (text !== undefined) node.textContent = text;
+        return node;
+      }
+
+      function renderScene(res) {
+        const svg = el.scene;
+        svg.innerHTML = "";
+        const W = 600, H = 360;
+
+        // Divider between 3D view and net
+        svg.appendChild(svgEl("line", { x1: 270, y1: 24, x2: 270, y2: H - 24, stroke: "#c7dfe9", "stroke-dasharray": "5 5" }));
+        svg.appendChild(svgEl("text", { x: 135, y: 24, "text-anchor": "middle", fill: "#50697b", "font-size": 12.5, "font-weight": 700 }, "Hình phối cảnh 3D"));
+
+        if (res.shape === "cyl") {
+          svg.appendChild(svgEl("text", { x: 435, y: 24, "text-anchor": "middle", fill: "#50697b", "font-size": 12.5, "font-weight": 700 }, "Hình khai triển phẳng (2 đĩa + hình chữ nhật)"));
+          const cx = 135, rx = 56, ry = 18;
+          const bodyH = Math.max(70, Math.min(180, 48 + res.h * 16));
+          const topY = (H - bodyH) / 2;
+          const botY = topY + bodyH;
+          svg.appendChild(svgEl("path", { d: `M ${cx - rx} ${topY} L ${cx - rx} ${botY} A ${rx} ${ry} 0 0 0 ${cx + rx} ${botY} L ${cx + rx} ${topY} Z`, fill: "#1687b4", opacity: "0.18", stroke: "#183b54", "stroke-width": 2 }));
+          svg.appendChild(svgEl("ellipse", { cx, cy: botY, rx, ry, fill: "none", stroke: "#183b54", "stroke-width": 1.4, "stroke-dasharray": "4 4" }));
+          svg.appendChild(svgEl("ellipse", { cx, cy: topY, rx, ry, fill: "#eaf4fa", stroke: "#183b54", "stroke-width": 2 }));
+          svg.appendChild(svgEl("line", { x1: cx, y1: topY, x2: cx + rx, y2: topY, stroke: "#e9922a", "stroke-width": 2.4 }));
+          svg.appendChild(svgEl("text", { x: cx + rx / 2, y: topY - 8, "text-anchor": "middle", fill: "#9a4b00", "font-size": 12, "font-weight": 700 }, `r = ${nf1.format(res.r)}`));
+          svg.appendChild(svgEl("line", { x1: cx + rx + 14, y1: topY, x2: cx + rx + 14, y2: botY, stroke: "#218f73", "stroke-width": 2 }));
+          svg.appendChild(svgEl("text", { x: cx + rx + 20, y: (topY + botY) / 2 + 4, fill: "#218f73", "font-size": 12, "font-weight": 700 }, `h = ${nf1.format(res.h)}`));
+
+          // Net
+          const scale = Math.min(230/(2*Math.PI*res.r), 240/(res.h+4*res.r));
+          const rw=2*Math.PI*res.r*scale, rh=res.h*scale, dr=res.r*scale;
+          const nx=435-rw/2, ny=(H-rh)/2;
+          svg.appendChild(svgEl("rect", { x: nx, y: ny, width: rw, height: rh, fill: "#1687b4", opacity: "0.18", stroke: "#1687b4", "stroke-width": 2 }));
+          svg.appendChild(svgEl("circle", { cx: nx + rw / 2, cy: ny - dr, r: dr, fill: "#eaf4fa", stroke: "#183b54", "stroke-width": 1.8 }));
+          svg.appendChild(svgEl("circle", { cx: nx + rw / 2, cy: ny + rh + dr, r: dr, fill: "#eaf4fa", stroke: "#183b54", "stroke-width": 1.8 }));
+          svg.appendChild(svgEl("text", { x: nx + rw / 2, y: ny + rh / 2 + 4, "text-anchor": "middle", fill: "#183b54", "font-size": 13, "font-weight": 700 }, `2πr = ${exact.format(res.circPi)}π`));
+          svg.appendChild(svgEl("text", { x: nx + rw + 8, y: ny + rh / 2 + 4, fill: "#218f73", "font-size": 12, "font-weight": 700 }, `h = ${nf1.format(res.h)}`));
+        } else if (res.shape === "cone") {
+          svg.appendChild(svgEl("text", { x: 435, y: 24, "text-anchor": "middle", fill: "#50697b", "font-size": 12.5, "font-weight": 700 }, "Hình khai triển (quạt tròn + đáy)"));
+          const cx = 135, rx = 58, ry = 18;
+          const botY = 265;
+          const coneH = Math.max(85, Math.min(185, 55 + res.h * 16));
+          const topY = botY - coneH;
+          svg.appendChild(svgEl("path", { d: `M ${cx} ${topY} L ${cx - rx} ${botY} A ${rx} ${ry} 0 0 0 ${cx + rx} ${botY} Z`, fill: "#1687b4", opacity: "0.18", stroke: "#183b54", "stroke-width": 2 }));
+          svg.appendChild(svgEl("ellipse", { cx, cy: botY, rx, ry, fill: "none", stroke: "#183b54", "stroke-width": 1.5, "stroke-dasharray": "4 4" }));
+          svg.appendChild(svgEl("line", { x1: cx, y1: topY, x2: cx, y2: botY, stroke: "#218f73", "stroke-width": 2.4, "stroke-dasharray": "4 3" }));
+          svg.appendChild(svgEl("line", { x1: cx, y1: botY, x2: cx + rx, y2: botY, stroke: "#e9922a", "stroke-width": 2.4 }));
+          svg.appendChild(svgEl("text", { x: cx + 8, y: (topY + botY) / 2, fill: "#218f73", "font-size": 12, "font-weight": 700 }, `h = ${nf1.format(res.h)}`));
+          svg.appendChild(svgEl("text", { x: cx + rx / 2, y: botY + 30, "text-anchor": "middle", fill: "#9a4b00", "font-size": 12, "font-weight": 700 }, `r = ${nf1.format(res.r)}`));
+          svg.appendChild(svgEl("text", { x: cx - 36, y: (topY + botY) / 2 - 4, "text-anchor": "end", fill: "#183b54", "font-size": 12, "font-weight": 700 }, `l ≈ ${nf2.format(res.l)}`));
+
+          // Sector net
+          const scx=435, scy=128;
+          const scale=Math.min(92/res.l, 48/res.r);
+          const R=res.l*scale;
+          const deg=res.sectorDeg;
+          const rad = (deg * Math.PI) / 180;
+          const startA = -Math.PI / 2 - rad / 2;
+          const endA = -Math.PI / 2 + rad / 2;
+          const sx = scx + R * Math.cos(startA), sy = scy + R * Math.sin(startA);
+          const ex = scx + R * Math.cos(endA), ey = scy + R * Math.sin(endA);
+          const large = deg > 180 ? 1 : 0;
+          const path = `M ${scx} ${scy} L ${sx} ${sy} A ${R} ${R} 0 ${large} 1 ${ex} ${ey} Z`;
+          svg.appendChild(svgEl("path", { d: path, fill: "#1687b4", opacity: "0.20", stroke: "#1687b4", "stroke-width": 2 }));
+          svg.appendChild(svgEl("circle", { cx: scx, cy: 278, r: res.r*scale, fill: "#eaf4fa", stroke: "#183b54", "stroke-width": 1.8 }));
+          svg.appendChild(svgEl("text", { x: scx, y: 282, "text-anchor": "middle", fill: "#183b54", "font-size": 11.5, "font-weight": 700 }, `r = ${nf1.format(res.r)}`));
+          svg.appendChild(svgEl("text", { x: scx, y: 120, "text-anchor": "middle", fill: "#183b54", "font-size": 12, "font-weight": 700 }, `α ≈ ${nf1.format(res.sectorDeg)}°`));
+          svg.appendChild(svgEl("text", { x: scx, y: 332, "text-anchor": "middle", fill: "#50697b", "font-size": 11.5 }, `Cung = 2πr = ${exact.format(res.circPi)}π · Bán kính quạt = l ≈ ${nf2.format(res.l)}`));
+        } else {
+          svg.appendChild(svgEl("text", { x: 435, y: 24, "text-anchor": "middle", fill: "#50697b", "font-size": 12.5, "font-weight": 700 }, "Không có hình khai triển phẳng bảo toàn"));
+          const cx = 135, cy = 185, R = Math.max(48, Math.min(92, 38 + res.r * 6.5));
+          svg.appendChild(svgEl("circle", { cx, cy, r: R, fill: "#1687b4", opacity: "0.18", stroke: "#183b54", "stroke-width": 2 }));
+          svg.appendChild(svgEl("ellipse", { cx, cy, rx: R, ry: R * 0.3, fill: "none", stroke: "#1687b4", "stroke-width": 1.8 }));
+          svg.appendChild(svgEl("line", { x1: cx, y1: cy, x2: cx + R, y2: cy, stroke: "#e9922a", "stroke-width": 2.4 }));
+          svg.appendChild(svgEl("circle", { cx, cy, r: 3.5, fill: "#183b54" }));
+          svg.appendChild(svgEl("text", { x: cx + R / 2, y: cy - 8, "text-anchor": "middle", fill: "#9a4b00", "font-size": 12.5, "font-weight": 700 }, `r = ${nf1.format(res.r)}`));
+
+          // Formula illustration box
+          svg.appendChild(svgEl("rect", { x: 300, y: 80, width: 270, height: 185, rx: 14, fill: "#fff", stroke: "#c7dfe9", "stroke-width": 1.8 }));
+          svg.appendChild(svgEl("text", { x: 435, y: 122, "text-anchor": "middle", fill: "#183b54", "font-size": 14, "font-weight": 700 }, "Diện tích mặt cầu:"));
+          svg.appendChild(svgEl("text", { x: 435, y: 150, "text-anchor": "middle", fill: "#1687b4", "font-size": 17, "font-weight": 700 }, `S = 4πr² = ${exact.format(res.sPi)}π cm²`));
+          svg.appendChild(svgEl("text", { x: 435, y: 196, "text-anchor": "middle", fill: "#183b54", "font-size": 14, "font-weight": 700 }, "Thể tích khối cầu:"));
+          svg.appendChild(svgEl("text", { x: 435, y: 224, "text-anchor": "middle", fill: "#218f73", "font-size": 17, "font-weight": 700 }, `V = (4/3)πr³ = ${vExact(res)}π cm³`));
+        }
+      }
+
+      function renderCompareBar(res) {
+        if (!state.showCompare) { el.compareBar.innerHTML = ""; return; }
+        const wrapStyle = "margin-top:6px; display:grid; gap:6px; font-size:0.92rem;";
+        if (res.shape === "cyl" || res.shape === "cone") {
+          const vCylPi = res.r * res.r * res.h;
+          const vConePi = vCylPi / 3;
+          el.compareBar.innerHTML =
+            `<div style="${wrapStyle}">` +
+            `<div>So sánh cùng đáy <em>r</em> = ${nf1.format(res.r)} cm, cao <em>h</em> = ${nf1.format(res.h)} cm:</div>` +
+            `<div style="display:flex; align-items:center; gap:8px;"><span style="width:46px;">Trụ:</span><div style="flex:1; background:#eaf4fa; border-radius:6px; overflow:hidden;"><div style="width:100%; height:18px; background:#1687b4;"></div></div><strong style="width:100px; text-align:right;">${exact.format(vCylPi)}π cm³</strong></div>` +
+            `<div style="display:flex; align-items:center; gap:8px;"><span style="width:46px;">Nón:</span><div style="flex:1; background:#eaf4fa; border-radius:6px; overflow:hidden;"><div style="width:33.3%; height:18px; background:#218f73;"></div></div><strong style="width:100px; text-align:right;">${fractionThird(res.r*res.r*res.h)}π cm³</strong></div>` +
+            `</div>`;
+        } else {
+          el.compareBar.innerHTML =
+            `<div style="${wrapStyle}">` +
+            `<div>So sánh cầu bán kính <em>r</em> và trụ ngoại tiếp (bán kính <em>r</em>, cao 2<em>r</em> = ${nf1.format(2 * res.r)} cm):</div>` +
+            `<div style="display:flex; align-items:center; gap:8px;"><span style="width:46px;">Trụ:</span><div style="flex:1; background:#eaf4fa; border-radius:6px; overflow:hidden;"><div style="width:100%; height:18px; background:#1687b4;"></div></div><strong style="width:100px; text-align:right;">${exact.format(res.cylWrapVPi)}π cm³</strong></div>` +
+            `<div style="display:flex; align-items:center; gap:8px;"><span style="width:46px;">Cầu:</span><div style="flex:1; background:#eaf4fa; border-radius:6px; overflow:hidden;"><div style="width:66.7%; height:18px; background:#218f73;"></div></div><strong style="width:100px; text-align:right;">${vExact(res)}π cm³</strong></div>` +
+            `</div>`;
+        }
+      }
+
+      function update() {
+        el.shapeCyl.classList.toggle("active", state.shape === "cyl");
+        el.shapeCyl.setAttribute("aria-pressed", String(state.shape === "cyl"));
+        el.shapeCone.classList.toggle("active", state.shape === "cone");
+        el.shapeCone.setAttribute("aria-pressed", String(state.shape === "cone"));
+        el.shapeSphere.classList.toggle("active", state.shape === "sphere");
+        el.shapeSphere.setAttribute("aria-pressed", String(state.shape === "sphere"));
+
+        el.groupH.hidden = state.shape === "sphere";
+        el.noteSphere.hidden = state.shape !== "sphere";
+        el.toggleCompare.classList.toggle("active", state.showCompare);
+        el.toggleCompare.setAttribute("aria-pressed", String(state.showCompare));
+        el.toggleCompare.textContent = state.showCompare ? "Ẩn so sánh thể tích" : "Hiện so sánh thể tích";
+
+        el.sliderR.value = String(state.r);
+        el.sliderH.value = String(state.h);
+        el.valR.textContent = `${nf1.format(state.r)} cm`;
+        el.valH.textContent = `${nf1.format(state.h)} cm`;
+
+        const res = calc(state.shape, state.r, state.h);
+        renderScene(res);
+        renderCompareBar(res);
+
+        if (res.shape === "cyl") {
+          el.resultMain.textContent = `Hình trụ: Sₓq = ${exact.format(res.sxqPi)}π cm² (≈ ${nf2.format(res.sxq)} cm²) · V = ${vExact(res)}π cm³ (≈ ${nf2.format(res.v)} cm³)`;
+          el.resultMetrics.innerHTML =
+            `<span>S<sub>tp</sub> = <strong>${exact.format(res.stpPi)}π cm²</strong> (≈ ${nf2.format(res.stp)} cm²)</span>` +
+            `<span>Chu vi đáy 2πr = <strong>${exact.format(res.circPi)}π cm</strong></span>`;
+        } else if (res.shape === "cone") {
+          el.resultMain.textContent = `Hình nón: Sₓq = ${exact.format(res.r)}√(${exact.format(res.r**2)} + ${exact.format(res.h**2)})π cm² (≈ ${nf2.format(res.sxq)} cm²) · V = ${vExact(res)}π cm³ (≈ ${nf2.format(res.v)} cm³)`;
+          el.resultMetrics.innerHTML =
+            `<span>Đường sinh <strong>l ${Number.isInteger(res.l)?"=":"≈"} ${nf2.format(res.l)} cm</strong></span>` +
+            `<span>Góc quạt <strong>α ≈ ${nf1.format(res.sectorDeg)}°</strong></span>` +
+            `<span>S<sub>tp</sub> = <strong>${exact.format(res.r)}(${exact.format(res.r)}+√(${exact.format(res.r**2)}+${exact.format(res.h**2)}))π cm²</strong> (≈ ${nf2.format(res.stp)} cm²)</span>`;
+        } else {
+          el.resultMain.textContent = `Hình cầu: S = ${exact.format(res.sPi)}π cm² (≈ ${nf2.format(res.s)} cm²) · V = ${vExact(res)}π cm³ (≈ ${nf2.format(res.v)} cm³)`;
+          el.resultMetrics.innerHTML = `<span>Tỉ số thể tích cầu / trụ ngoại tiếp = <strong>2 / 3</strong></span>`;
+        }
+      }
+
+      el.shapeCyl.addEventListener("click", () => { state.shape = "cyl"; update(); });
+      el.shapeCone.addEventListener("click", () => { state.shape = "cone"; update(); });
+      el.shapeSphere.addEventListener("click", () => { state.shape = "sphere"; update(); });
+      el.sliderR.addEventListener("input", (e) => { state.r = Number(e.target.value); update(); });
+      el.sliderH.addEventListener("input", (e) => { state.h = Number(e.target.value); update(); });
+      el.toggleCompare.addEventListener("click", () => { state.showCompare = !state.showCompare; update(); });
+      el.btnReset.addEventListener("click", () => {
+        document.querySelectorAll("details").forEach(d => {d.open=false;}); state.shape = "cyl"; state.r = 3; state.h = 4; state.showCompare = true; update(); });
+
+      window.__C12 = { calc };
+      update();
+    })();
+  </script>
+</body>
+</html>

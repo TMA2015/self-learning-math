@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A11 · Cân bằng phương trình — Math Lab THCS</title>
+<style>
+:root{color-scheme:light;--slm-bg:#fff;--slm-header:#eaf4fa;--slm-canvas:#fafdff;--slm-border:#c7dfe9;--slm-ink:#183b54;--slm-muted:#50697b;--slm-blue:#1687b4;--slm-green:#218f73;--slm-orange:#e9922a;font:16px/1.6 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:var(--slm-ink);background:var(--slm-bg)}
+*{box-sizing:border-box}
+body{margin:0;padding:10px}
+main{max-width:920px;margin:auto}
+.lab{border:1px solid var(--slm-border);border-radius:16px;overflow:hidden;background:#fff}
+header{background:var(--slm-header);padding:17px 20px}
+h1{font-size:clamp(1.3rem,2.5vw,1.7rem);line-height:1.3;margin:0 0 6px}
+p{margin:7px 0}
+.content{padding:17px 20px}
+.meta{font-size:.88rem;color:var(--slm-muted);margin:0 0 4px}
+button,select,input[type=number]{font:inherit;min-height:42px;background:var(--slm-header);color:var(--slm-ink);border:1px solid var(--slm-border);border-radius:10px;padding:7px 12px;cursor:pointer}
+input[type=number]{background:#fff;width:82px;text-align:center;cursor:text}
+button:disabled{opacity:.5;cursor:not-allowed}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--slm-orange);outline-offset:2px}
+.preset-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.op-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0;padding:10px;border:1px solid var(--slm-border);border-radius:11px;background:#fafdff}
+.canvaswrap{border:1px solid var(--slm-border);background:var(--slm-canvas);border-radius:12px;overflow:hidden}
+svg{display:block;width:100%;height:auto;background:var(--slm-canvas);color:var(--slm-ink);font-family:inherit}
+svg text{fill:var(--slm-ink);font-family:inherit}
+.result{margin-top:12px;border:1px solid var(--slm-border);border-radius:11px;background:var(--slm-canvas);padding:12px 14px;line-height:1.65}
+.warn{color:#9a3412;background:#fff4eb;border-color:#e9922a}
+.history{margin:10px 0;padding-left:20px;font-variant-numeric:tabular-nums}
+.history li{margin:4px 0}
+details{margin:14px 0;border:1px solid var(--slm-border);border-radius:10px;padding:10px 13px}
+summary{font-weight:600;cursor:pointer;color:#15506f}
+.frac{display:inline-grid;grid-template-rows:auto auto;text-align:center;vertical-align:middle;line-height:1.15;margin:0 .12em}
+.frac>span:first-child{border-bottom:1.2px solid currentColor;padding:0 .18em}
+.frac>span:last-child{padding:0 .18em}
+@media(max-width:530px){body{padding:5px}header,.content{padding:13px}button{padding:7px 10px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<section class="lab" aria-labelledby="title">
+  <header>
+    <p class="meta">Math Lab THCS · Đại số · Lớp 8, Chương VII, Bài 25–26</p>
+    <h1 id="title">Cân bằng phương trình</h1>
+    <p>Thực hiện cùng một phép biến đổi ở cả hai vế của phương trình ax + b = cx + d để giữ thế thăng bằng.</p>
+  </header>
+  <div class="content">
+    <p><strong>Dự đoán:</strong> Vì sao khi thêm hoặc bớt cùng một biểu thức ở cả hai vế, nghiệm của phương trình không thay đổi?</p>
+
+    <div class="preset-row">
+      <label for="presetSel" style="font-weight:600">Chọn phương trình:
+        <select id="presetSel" style="margin-left:6px">
+          <option value="default">2x + 3 = 9 (mặc định)</option>
+          <option value="apply">3x + 2 = x + 10 (vận dụng)</option>
+          <option value="inf">2x + 3 = 2x + 3 (vô số nghiệm)</option>
+          <option value="none">2x + 3 = 2x + 4 (vô nghiệm)</option>
+        </select>
+      </label>
+      <button type="button" id="btnUndo">Hoàn tác</button>
+      <button type="button" id="btnReset">Đặt lại</button>
+    </div>
+
+    <div class="canvaswrap">
+      <svg id="svg" viewBox="0 0 600 220" role="img" aria-label="Cân thăng bằng biểu diễn hai vế của phương trình"></svg>
+    </div>
+
+    <div class="op-row" aria-label="Phép biến đổi hai vế">
+      <label for="kInput" style="font-weight:600">Hệ số k:
+        <input id="kInput" type="number" step="1" value="3">
+      </label>
+      <button type="button" id="btnAddC">+ k hai vế</button>
+      <button type="button" id="btnSubC">− k hai vế</button>
+      <button type="button" id="btnAddX">+ kx hai vế</button>
+      <button type="button" id="btnSubX">− kx hai vế</button>
+      <button type="button" id="btnDiv">÷ k hai vế</button>
+    </div>
+
+    <div id="result" class="result" aria-live="polite"></div>
+
+    <p style="font-weight:600;margin-top:12px">Lịch sử biến đổi:</p>
+    <ol id="history" class="history"></ol>
+
+    <p><strong>Vận dụng:</strong> Giải phương trình 3x + 2 = x + 10 bằng cách thực hiện các phép biến đổi hai vế.</p>
+    <details>
+      <summary>Đối chiếu</summary>
+      <p>Trừ x ở hai vế: 2x + 2 = 10. Trừ 2 ở hai vế: 2x = 8. Chia hai vế cho 2: <strong>x = 4</strong>.</p>
+    </details>
+
+    <p><strong>Kết luận:</strong> Biến đổi hợp lệ phải tác động <strong>đồng thời lên cả hai vế</strong>: cộng/trừ cùng một biểu thức, hoặc nhân/chia cả hai vế cho cùng một số <strong>khác 0</strong>. Hình cân chỉ minh họa tính đẳng thức (biểu tượng âm là ký hiệu đại số, không phải quả cân có khối lượng âm thật).</p>
+  </div>
+</section>
+</main>
+<script>
+"use strict";
+const E = id => document.getElementById(id);
+const C = { blue: "#1687b4", green: "#218f73", orange: "#e9922a", ink: "#183b54", muted: "#50697b", border: "#c7dfe9" };
+
+// Exact rational arithmetic [num, den] with den > 0
+const gcd = (a, b) => { a = Math.abs(a); b = Math.abs(b); while (b) { const t = a % b; a = b; b = t; } return a || 1; };
+const rat = (n, d = 1) => {
+  if (d === 0) return null;
+  if (d < 0) { n = -n; d = -d; }
+  if (n === 0) return [0, 1];
+  const g = gcd(n, d);
+  return [n / g, d / g];
+};
+const rAdd = (p, q) => rat(p[0] * q[1] + q[0] * p[1], p[1] * q[1]);
+const rSub = (p, q) => rat(p[0] * q[1] - q[0] * p[1], p[1] * q[1]);
+const rDiv = (p, k) => k === 0 ? null : rat(p[0], p[1] * k);
+const rZero = p => p[0] === 0;
+const rEq = (p, q) => p[0] === q[0] && p[1] === q[1];
+
+function fmtRat(p, inline = false) {
+  const neg = p[0] < 0;
+  const an = Math.abs(p[0]);
+  const sign = neg ? "−" : "";
+  if (p[1] === 1) return sign + an;
+  if (inline) return sign + an + "/" + p[1];
+  return sign + '<span class="frac"><span>' + an + '</span><span>' + p[1] + '</span></span>';
+}
+
+function fmtSide(coefX, coefC, inline = false) {
+  const parts = [];
+  if (!rZero(coefX)) {
+    const absX = [Math.abs(coefX[0]), coefX[1]];
+    const sX = (absX[0] === 1 && absX[1] === 1 ? "" : fmtRat(absX, inline)) + "x";
+    parts.push(coefX[0] < 0 ? "−" + sX : sX);
+  }
+  if (!rZero(coefC)) {
+    const absC = [Math.abs(coefC[0]), coefC[1]];
+    if (parts.length === 0) parts.push(fmtRat(coefC, inline));
+    else parts.push((coefC[0] < 0 ? " − " : " + ") + fmtRat(absC, inline));
+  }
+  return parts.length ? parts.join("") : "0";
+}
+
+const PRESETS = {
+  default: { a: rat(2), b: rat(3), c: rat(0), d: rat(9), note: "Phương trình ban đầu" },
+  apply:   { a: rat(3), b: rat(2), c: rat(1), d: rat(10), note: "Phương trình vận dụng" },
+  inf:     { a: rat(2), b: rat(3), c: rat(2), d: rat(3), note: "Hai vế đồng nhất" },
+  none:    { a: rat(2), b: rat(3), c: rat(2), d: rat(4), note: "Hai vế mâu thuẫn" }
+};
+
+let hist = [];
+let alertMsg = "";
+
+function loadPreset(name) {
+  const p = PRESETS[name] || PRESETS.default;
+  hist = [{ a: p.a, b: p.b, c: p.c, d: p.d, note: p.note }];
+  alertMsg = "";
+  render();
+}
+
+function cur() { return hist[hist.length - 1]; }
+
+function applyOp(type) {
+  const raw = E("kInput").value.trim();
+  const kRaw = Number(raw);
+  if (raw === "" || !Number.isSafeInteger(kRaw) || Math.abs(kRaw) > 100) {
+    alertMsg = "Hãy nhập hệ số k là số nguyên từ −100 đến 100.";
+    render();
+    return;
+  }
+  const s = cur();
+  let next = null;
+  let note = "";
+  if (type === "addC") {
+    next = { a: s.a, b: rAdd(s.b, rat(kRaw)), c: s.c, d: rAdd(s.d, rat(kRaw)) };
+    note = "Cộng " + kRaw + " vào hai vế";
+  } else if (type === "subC") {
+    next = { a: s.a, b: rSub(s.b, rat(kRaw)), c: s.c, d: rSub(s.d, rat(kRaw)) };
+    note = "Trừ " + kRaw + " ở hai vế";
+  } else if (type === "addX") {
+    next = { a: rAdd(s.a, rat(kRaw)), b: s.b, c: rAdd(s.c, rat(kRaw)), d: s.d };
+    note = "Cộng " + kRaw + "x vào hai vế";
+  } else if (type === "subX") {
+    next = { a: rSub(s.a, rat(kRaw)), b: s.b, c: rSub(s.c, rat(kRaw)), d: s.d };
+    note = "Trừ " + kRaw + "x ở hai vế";
+  } else if (type === "div") {
+    if (kRaw === 0) {
+      alertMsg = "Bị chặn: không được chia hai vế cho 0!";
+      render();
+      return;
+    }
+    next = { a: rDiv(s.a, kRaw), b: rDiv(s.b, kRaw), c: rDiv(s.c, kRaw), d: rDiv(s.d, kRaw) };
+    note = "Chia hai vế cho " + kRaw;
+  }
+  if ([next.a, next.b, next.c, next.d].some(q => !q || q.some(v => !Number.isSafeInteger(v) || Math.abs(v) > 1000))) {
+    alertMsg = "Đã tới giới hạn số của mô hình minh họa. Hãy hoàn tác hoặc đặt lại để tiếp tục tính chính xác.";
+    render(); return;
+  }
+  alertMsg = "";
+  hist.push({ ...next, note });
+  render();
+}
+
+function render() {
+  const s = cur();
+  E("btnUndo").disabled = hist.length <= 1;
+
+  // Draw balanced scale SVG
+  const lhs = fmtSide(s.a, s.b, true);
+  const rhs = fmtSide(s.c, s.d, true);
+  let svg = "";
+  // Base & fulcrum
+  svg += '<polygon points="270,204 330,204 300,152" fill="#eaf4fa" stroke="' + C.ink + '" stroke-width="2"/>';
+  svg += '<line x1="120" y1="146" x2="480" y2="146" stroke="' + C.ink + '" stroke-width="5" stroke-linecap="round"/>';
+  svg += '<circle cx="300" cy="146" r="8" fill="' + C.orange + '" stroke="' + C.ink + '" stroke-width="1.6"/>';
+  // Left pan
+  svg += '<line x1="150" y1="146" x2="150" y2="122" stroke="' + C.ink + '" stroke-width="2"/>';
+  svg += '<rect x="52" y="42" width="196" height="80" rx="12" fill="#8ac8df" fill-opacity="0.35" stroke="' + C.blue + '" stroke-width="2"/>';
+  svg += '<text x="150" y="66" font-size="12" font-weight="700" text-anchor="middle" fill="' + C.blue + '">Vế trái (VT)</text>';
+  svg += '<text x="150" y="96" font-size="22" font-weight="700" text-anchor="middle">' + lhs + '</text>';
+  // Right pan
+  svg += '<line x1="450" y1="146" x2="450" y2="122" stroke="' + C.ink + '" stroke-width="2"/>';
+  svg += '<rect x="352" y="42" width="196" height="80" rx="12" fill="#b1dfce" fill-opacity="0.45" stroke="' + C.green + '" stroke-width="2"/>';
+  svg += '<text x="450" y="66" font-size="12" font-weight="700" text-anchor="middle" fill="' + C.green + '">Vế phải (VP)</text>';
+  svg += '<text x="450" y="96" font-size="22" font-weight="700" text-anchor="middle">' + rhs + '</text>';
+  // Equals sign above fulcrum
+  svg += '<text x="300" y="92" font-size="26" font-weight="700" text-anchor="middle" fill="' + C.ink + '">=</text>';
+
+  E("svg").innerHTML = svg;
+
+  // Determine exact algebraic status: (a - c)x = (d - b)
+  const coefX = rSub(s.a, s.c);
+  const coefC = rSub(s.d, s.b);
+  const resEl = E("result");
+  let statusHtml = "Phương trình hiện tại: <strong>" + fmtSide(s.a, s.b) + " = " + fmtSide(s.c, s.d) + "</strong>.";
+  if (alertMsg) {
+    resEl.classList.add("warn");
+    statusHtml = "<strong>" + alertMsg + "</strong><br>" + statusHtml;
+  } else {
+    resEl.classList.remove("warn");
+  }
+
+  if (rZero(coefX)) {
+    if (rZero(coefC)) {
+      statusHtml += "<br>Biến đổi về dạng <strong>0x = 0</strong> → phương trình có <strong>vô số nghiệm</strong> (đúng với mọi x ∈ ℝ).";
+    } else {
+      statusHtml += "<br>Biến đổi về dạng <strong>0x = " + fmtRat(coefC) + "</strong> (vô lý) → phương trình <strong>vô nghiệm</strong>.";
+    }
+  } else {
+    const sol = rat(coefC[0] * coefX[1], coefC[1] * coefX[0]);
+    const isSolved = (rEq(s.a, rat(1)) && rZero(s.b) && rZero(s.c)) || (rEq(s.c, rat(1)) && rZero(s.d) && rZero(s.a));
+    if (isSolved) {
+      statusHtml += "<br><strong>Đã giải xong!</strong> Nghiệm duy nhất của phương trình là <strong>x = " + fmtRat(sol) + "</strong>.";
+    } else {
+      statusHtml += "<br>Còn có thể rút gọn tiếp để cô lập x ở một vế (gợi ý: trừ hằng số hoặc trừ số hạng chứa x ở hai vế).";
+    }
+  }
+  resEl.innerHTML = statusHtml;
+
+  // History
+  E("history").innerHTML = hist.map((h, i) =>
+    "<li><strong>" + fmtSide(h.a, h.b) + " = " + fmtSide(h.c, h.d) + "</strong> — <small style='color:#50697b'>" + h.note + (i === 0 ? "" : " (bước " + i + ")") + "</small></li>"
+  ).join("");
+}
+
+E("presetSel").addEventListener("change", () => loadPreset(E("presetSel").value));
+E("btnUndo").addEventListener("click", () => { if (hist.length > 1) { hist.pop(); alertMsg = ""; render(); } });
+E("btnReset").addEventListener("click", () => {
+  E("presetSel").value = "default";
+  E("kInput").value = "3";
+  document.querySelectorAll("details").forEach(d => { d.open = false; });
+  loadPreset("default");
+});
+E("btnAddC").addEventListener("click", () => applyOp("addC"));
+E("btnSubC").addEventListener("click", () => applyOp("subC"));
+E("btnAddX").addEventListener("click", () => applyOp("addX"));
+E("btnSubX").addEventListener("click", () => applyOp("subX"));
+E("btnDiv").addEventListener("click", () => applyOp("div"));
+
+loadPreset("default");
+</script>
+</body>
+</html>

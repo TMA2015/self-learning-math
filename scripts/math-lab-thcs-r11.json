@@ -1,0 +1,634 @@
+{
+  "schema": "slm-math-lab-thcs-r11",
+  "handoff_sha256": "0e816fb95f0c0127287fa63e44e3c2e9e9d0cdcd57ba328b42c189eacfa0d265",
+  "models": [
+    {
+      "id": "A01",
+      "sha256": "84903fa10ab2c704a47990124634e00e7c5a9b173f7558bd5c3389c8688a7675",
+      "title": "Sàng số nguyên tố",
+      "group": "algebra",
+      "description": "Lọc hợp số để thấy vì sao sàng tìm được số nguyên tố.",
+      "lessons": [
+        {
+          "route": "hoc-theo-lop/lop-6/chuong-ii/bai-10/",
+          "title": "Toán 6 · Bài 10. Số nguyên tố"
+        }
+      ]
+    },
+    {
+      "id": "A02",
+      "sha256": "af806c2b797ff7a6b983ece2527fe98d3236f87ba300a686d9e997abdc6d4b7d",
+      "title": "Hai chu kỳ gặp nhau",
+      "group": "algebra",
+      "description": "Quan sát ước chung và thời điểm hai chu kỳ gặp nhau.",
+      "lessons": [
+        {
+          "route": "hoc-theo-lop/lop-6/chuong-ii/bai-11/",
+          "title": "Toán 6 · Bài 11. Ước chung. Ước chung lớn nhất"
+        },
+        {
+          "route": "hoc-theo-lop/lop-6/chuong-ii/bai-12/",
+          "title": "Toán 6 · Bài 12. Bội chung. Bội chung nhỏ nhất"
+        }
+      ]
+    },
+    {
+      "id": "A03",
+      "sha256": "384ee70d094782f8977549cd3a79c1bacd25de6bdb5f85eb24f047c0a5827857",
+      "title": "Trục số nguyên",
+      "group": "algebra",
+      "description": "Biểu diễn và tính toán với số nguyên trên trục số.",
+      "lessons": [
+        {
+          "route": "hoc-theo-lop/lop-6/chuong-iii/bai-13/",
+          "title": "Toán 6 · Bài 13. Tập hợp các số nguyên"
+        },
+        {
+          "route": "hoc-theo-lop/lop-6/chuong-iii/bai-14/",
+          "title": "Toán 6 · Bài 14. Phép cộng và phép trừ số nguyên"
+        }
+      ]
+    },
+    {
+      "id": "A04",
+      "sha256": "c5d9b44f795f38cb9f1eaa9a1a7f56f4cb01cd1cf65b51b68394e6a54abe2486",
+      "title": "Thế giới phân số",
+      "group": "algebra",
+      "description": "So sánh phân số bằng hình và trên trục số.",
+      "lessons": [
+        {
+          "route": "hoc-theo-lop/lop-6/chuong-vi/bai-23/",
+          "title": "Toán 6 · Bài 23. Mở rộng khái niệm phân số. Phân số bằng nhau"
+        },
+        {
+          "route": "hoc-theo-lop/lop-6/chuong-vi/bai-24/",
+          "title": "Toán 6 · Bài 24. So sánh phân số. Hỗn số dương"
+        }
+      ]
+    },
+    {
+      "id": "A05",
+      "sha256": "a86308b7a16eb2fc9d6e04f5aedc7d49b0fda31607dd724d5d6a52741cc2a03a",
+      "title": "Phép tính phân số bằng hình",
+      "group": "algebra",
+      "description": "Nhìn phép cộng, trừ, nhân và chia phân số qua hình.",
+      "lessons": [
+        {
+          "route": "hoc-theo-lop/lop-6/chuong-vi/bai-25/",
+          "title": "Toán 6 · Bài 25. Phép cộng và phép trừ phân số"
+        },
+        {
+          "route": "hoc-theo-lop/lop-6/chuong-vi/bai-26/",
+          "title": "Toán 6 · Bài 26. Phép nhân và phép chia phân số"
+        }
+      ]
+    },
+    {
+      "id": "A06",
+      "sha256": "bad9d6436c749d6ef6a35b5854dd01390aca5c601dee4d2ff92c8f3cb60f9dfc",
+      "title": "Phần trăm trực quan",
+      "group": "algebra",
+      "description": "Thay đổi phần và toàn thể để thấy tỉ số phần trăm.",
+      "lessons": [
+        {
+          "route": "hoc-theo-lop/lop-6/chuong-vii/bai-31/",
+          "title": "Toán 6 · Bài 31. Một số bài toán về tỉ số và tỉ số phần trăm"
+        }
+      ]
+    },
+    {
+      "id": "A07",
+      "sha256": "49d66087d89d173e8922f0b9df71e8eaa17b283947921d041031378e025604f5",
+      "title": "Căn bậc hai qua hình vuông",
+      "group": "algebra",
+      "description": "Tìm cạnh hình vuông khi biết diện tích.",
+      "lessons": [
+        {
+          "route": "hoc-theo-lop/lop-7/chuong-ii/bai-6/",
+          "title": "Toán 7 · Bài 6. Số vô tỉ. Căn bậc hai số học"
+        }
+      ]
+    },
+    {
+      "id": "A08",
+      "sha256": "6880bd8ef1e83c45d1a8d99b954fec7b658195e16895b8262f1c22e1767b01e3",
+      "title": "Tỉ lệ thuận và tỉ lệ nghịch",
+      "group": "algebra",
+      "description": "So sánh bảng và đồ thị của hai kiểu tỉ lệ.",
+      "lessons": [
+        {
+          "route": "hoc-theo-lop/lop-7/chuong-vi/bai-22/",
+          "title": "Toán 7 · Bài 22. Đại lượng tỉ lệ thuận"
+        },
+        {
+          "route": "hoc-theo-lop/lop-7/chuong-vi/bai-23/",
+          "title": "Toán 7 · Bài 23. Đại lượng tỉ lệ nghịch"
+        }
+      ]
+    },
+    {
+      "id": "A09",
+      "sha256": "e800c4b71de7e1704837cf8aa2913bed958beea31468ab421cb7aba27871202f",
+      "title": "Bộ ghép đa thức",
+      "group": "algebra",
+      "description": "Ghép các ô đại số để thu gọn và phân tích đa thức.",
+      "lessons": [
+        {
+          "route": "hoc-theo-lop/lop-8/chuong-i/bai-1/",
+          "title": "Toán 8 · Bài 1. Đơn thức"
+        },
+        {
+          "route": "hoc-theo-lop/lop-8/chuong-i/bai-2/",
+          "title": "Toán 8 · Bài 2. Đa thức"
+        },
+        {
+          "route": "hoc-theo-lop/lop-8/chuong-i/bai-3/",
+          "title": "Toán 8 · Bài 3. Phép cộng và phép trừ đa thức"
+        },
+        {
+          "route": "hoc-theo-lop/lop-8/chuong-i/bai-4/",
+          "title": "Toán 8 · Bài 4. Phép nhân đa thức"
+        },
+        {
+          "route": "hoc-theo-lop/lop-8/chuong-ii/bai-9/",
+          "title": "Toán 8 · Bài 9. Phân tích đa thức thành nhân tử"
+        }
+      ]
+    },
+    {
+      "id": "A10",
+      "sha256": "dcc10831e76ebe6efc9fae9165c844b31ebcb4b74159894bcc9911e966151052",
+      "title": "Hằng đẳng thức bằng hình",
+      "group": "algebra",
+      "description": "Cắt ghép hình để thấy bình phương tổng, hiệu và hiệu hai bình phương.",
+      "lessons": [
+        {
+          "route": "hoc-theo-lop/lop-8/chuong-ii/bai-6/",
+          "title": "Toán 8 · Bài 6. Hiệu hai bình phương. Bình phương của một tổng hay một hiệu"
+        }
+      ]
+    },
+    {
+      "id": "A11",
+      "sha256": "1531624b81042bdad33b928d5fe94e8338901072f502adbdbf18b5ad4a52979b",
+      "title": "Cân bằng phương trình",
+      "group": "algebra",
+      "description": "Thử biến đổi hai vế và theo dõi nghiệm phương trình.",
+      "lessons": [
+        {
+          "route": "hoc-theo-lop/lop-8/chuong-vii/bai-25/",
+          "title": "Toán 8 · Bài 25. Phương trình bậc nhất một ẩn"
+        },
+        {
+          "route": "hoc-theo-lop/lop-8/chuong-vii/bai-26/",
+          "title": "Toán 8 · Bài 26. Giải bài toán bằng cách lập phương trình"
+        }
+      ]
+    },
+    {
+      "id": "A12",
+      "sha256": "8c0125266531c4ad7bd3087636e297bbda21aaeda3971eff3c3d9090d7525b7a",
+      "title": "Bất phương trình trên trục số",
+      "group": "algebra",
+      "description": "Quan sát tia nghiệm và khi nào phải đổi chiều bất phương trình.",
+      "lessons": [
+        {
+          "route": "hoc-theo-lop/lop-9/chuong-ii/bai-5/",
+          "title": "Toán 9 · Bài 5. Bất đẳng thức và tính chất"
+        },
+        {
+          "route": "hoc-theo-lop/lop-9/chuong-ii/bai-6/",
+          "title": "Toán 9 · Bài 6. Bất phương trình bậc nhất một ẩn"
+        }
+      ]
+    },
+    {
+      "id": "B01",
+      "sha256": "4c086a1d3d2d95f5bb44c554192e6ed0ebef636efa7702af7d740a664bcd4363",
+      "title": "Gương đối xứng và tâm đối xứng",
+      "group": "geometry",
+      "description": "So sánh phản chiếu qua trục và đối xứng qua tâm.",
+      "lessons": [
+        {
+          "route": "hoc-theo-lop/lop-6/chuong-v/bai-21/",
+          "title": "Toán 6 · Bài 21. Hình có trục đối xứng"
+        },
+        {
+          "route": "hoc-theo-lop/lop-6/chuong-v/bai-22/",
+          "title": "Toán 6 · Bài 22. Hình có tâm đối xứng"
+        }
+      ]
+    },
+    {
+      "id": "B02",
+      "sha256": "703f239e24b1d63ddad46642b4c5cd3340f10e1c510ab439268bcc6bd4a33860",
+      "title": "Góc tạo bởi hai đường thẳng",
+      "group": "geometry",
+      "description": "Thay đổi hai đường thẳng để kiểm tra quan hệ giữa các góc.",
+      "lessons": [
+        {
+          "route": "hoc-theo-lop/lop-7/chuong-iii/bai-8/",
+          "title": "Toán 7 · Bài 8. Các góc ở vị trí đặc biệt. Tia phân giác của một góc"
+        },
+        {
+          "route": "hoc-theo-lop/lop-7/chuong-iii/bai-9/",
+          "title": "Toán 7 · Bài 9. Hai đường thẳng song song và dấu hiệu nhận biết"
+        },
+        {
+          "route": "hoc-theo-lop/lop-7/chuong-iii/bai-10/",
+          "title": "Toán 7 · Bài 10. Tiên đề Euclid. Tính chất của hai đường thẳng song song"
+        }
+      ]
+    },
+    {
+      "id": "B03",
+      "sha256": "36b14b69fa165eaeba977c4c03af27c98b8294815e267716bc874f754f259b8e",
+      "title": "Tổng ba góc trong tam giác",
+      "group": "geometry",
+      "description": "Đổi hình dạng tam giác và kiểm tra tổng ba góc.",
+      "lessons": [
+        {
+          "route": "hoc-theo-lop/lop-7/chuong-iv/bai-12/",
+          "title": "Toán 7 · Bài 12. Tổng các góc trong một tam giác"
+        }
+      ]
+    },
+    {
+      "id": "B04",
+      "sha256": "f96919fc3a38b02dc07330a41e1af71c25316b0f762d16c5ec63c96a2bb553e7",
+      "title": "Dựng hai tam giác bằng nhau",
+      "group": "geometry",
+      "description": "Thử dựng và chồng hai tam giác theo các dữ kiện đã biết.",
+      "lessons": [
+        {
+          "route": "hoc-theo-lop/lop-7/chuong-iv/bai-13/",
+          "title": "Toán 7 · Bài 13. Hai tam giác bằng nhau. Trường hợp bằng nhau thứ nhất của tam giác"
+        },
+        {
+          "route": "hoc-theo-lop/lop-7/chuong-iv/bai-14/",
+          "title": "Toán 7 · Bài 14. Trường hợp bằng nhau thứ hai và thứ ba của tam giác"
+        }
+      ]
+    },
+    {
+      "id": "B05",
+      "sha256": "529a13a23ed5371005ae51e9d9fd3d8b16758dd3e85012b628e1cb2d7bc05d69",
+      "title": "Ba cạnh có tạo thành tam giác?",
+      "group": "geometry",
+      "description": "Thử khi nào ba đoạn thẳng khép thành một tam giác.",
+      "lessons": [
+        {
+          "route": "hoc-theo-lop/lop-7/chuong-ix/bai-33/",
+          "title": "Toán 7 · Bài 33. Quan hệ giữa ba cạnh của một tam giác"
+        }
+      ]
+    },
+    {
+      "id": "B06",
+      "sha256": "77b9f2e31775ab7191398d09da9e3e338393530bc4fb66d4d4b82641364f5248",
+      "title": "Các đường đặc biệt trong tam giác",
+      "group": "geometry",
+      "description": "Đổi tam giác để quan sát các điểm đồng quy.",
+      "lessons": [
+        {
+          "route": "hoc-theo-lop/lop-7/chuong-ix/bai-34/",
+          "title": "Toán 7 · Bài 34. Sự đồng quy của ba đường trung tuyến, ba đường phân giác trong một tam giác"
+        },
+        {
+          "route": "hoc-theo-lop/lop-7/chuong-ix/bai-35/",
+          "title": "Toán 7 · Bài 35. Sự đồng quy của ba đường trung trực, ba đường cao trong một tam giác"
+        }
+      ]
+    },
+    {
+      "id": "B07",
+      "sha256": "aabe1e490d808f38eaf18be06600102b58a86f9a11bcd6fa3806f9fca4b27159",
+      "title": "Thế giới tứ giác",
+      "group": "geometry",
+      "description": "Đối chiếu tính chất và quan hệ giữa các loại tứ giác.",
+      "lessons": [
+        {
+          "route": "hoc-theo-lop/lop-8/chuong-iii/bai-10/",
+          "title": "Toán 8 · Bài 10. Tứ giác"
+        },
+        {
+          "route": "hoc-theo-lop/lop-8/chuong-iii/bai-11/",
+          "title": "Toán 8 · Bài 11. Hình thang cân"
+        },
+        {
+          "route": "hoc-theo-lop/lop-8/chuong-iii/bai-12/",
+          "title": "Toán 8 · Bài 12. Hình bình hành"
+        },
+        {
+          "route": "hoc-theo-lop/lop-8/chuong-iii/bai-13/",
+          "title": "Toán 8 · Bài 13. Hình chữ nhật"
+        },
+        {
+          "route": "hoc-theo-lop/lop-8/chuong-iii/bai-14/",
+          "title": "Toán 8 · Bài 14. Hình thoi và hình vuông"
+        }
+      ]
+    },
+    {
+      "id": "B08",
+      "sha256": "1931f775ad35b54c6ebccdbb83abc4767b8539e1c86685e75fe7c5b24671b804",
+      "title": "Phòng thí nghiệm Thalès",
+      "group": "geometry",
+      "description": "Khóa hoặc bỏ điều kiện song song rồi so sánh các tỉ số.",
+      "lessons": [
+        {
+          "route": "hoc-theo-lop/lop-8/chuong-iv/bai-15/",
+          "title": "Toán 8 · Bài 15. Định lí Thalès trong tam giác"
+        },
+        {
+          "route": "hoc-theo-lop/lop-8/chuong-iv/bai-16/",
+          "title": "Toán 8 · Bài 16. Đường trung bình của tam giác"
+        }
+      ]
+    },
+    {
+      "id": "B09",
+      "sha256": "7ef3b0ce3c6b78dbf2b0377b9b6bad066a32754d9a6b7afe4b3dbdbef04d5fbb",
+      "title": "Đường phân giác và tỉ lệ đoạn thẳng",
+      "group": "geometry",
+      "description": "Kiểm tra đường phân giác chia cạnh đối diện theo tỉ số nào.",
+      "lessons": [
+        {
+          "route": "hoc-theo-lop/lop-8/chuong-iv/bai-17/",
+          "title": "Toán 8 · Bài 17. Tính chất đường phân giác của tam giác"
+        }
+      ]
+    },
+    {
+      "id": "B10",
+      "sha256": "1f3876840352ef5f841b0aec12f614a6fe95a5c211eee8a1a2b036b5c98c0c62",
+      "title": "Tam giác đồng dạng và đo gián tiếp",
+      "group": "geometry",
+      "description": "Quan sát đồng dạng để đo gián tiếp; tỉ số diện tích là phần mở rộng.",
+      "lessons": [
+        {
+          "route": "hoc-theo-lop/lop-8/chuong-ix/bai-33/",
+          "title": "Toán 8 · Bài 33. Hai tam giác đồng dạng"
+        },
+        {
+          "route": "hoc-theo-lop/lop-8/chuong-ix/bai-34/",
+          "title": "Toán 8 · Bài 34. Ba trường hợp đồng dạng của hai tam giác"
+        },
+        {
+          "route": "hoc-theo-lop/lop-8/chuong-ix/bai-36/",
+          "title": "Toán 8 · Bài 36. Các trường hợp đồng dạng của hai tam giác vuông"
+        },
+        {
+          "route": "hoc-theo-lop/lop-8/chuong-ix/bai-37/",
+          "title": "Toán 8 · Bài 37. Hình đồng dạng"
+        }
+      ]
+    },
+    {
+      "id": "B11",
+      "sha256": "77fcf2a3080bf2c33ebab3f0d6439808ec3a68947da27ab12314bb833283fedb",
+      "title": "Góc và cung trong đường tròn",
+      "group": "geometry",
+      "description": "Di chuyển đỉnh góc nội tiếp rồi so sánh cung bị chắn.",
+      "lessons": [
+        {
+          "route": "hoc-theo-lop/lop-9/chuong-ix/bai-27/",
+          "title": "Toán 9 · Bài 27. Góc nội tiếp"
+        },
+        {
+          "route": "hoc-theo-lop/lop-9/chuong-v/bai-14/",
+          "title": "Toán 9 · Bài 14. Cung và dây của một đường tròn"
+        }
+      ]
+    },
+    {
+      "id": "B12",
+      "sha256": "4cdc49abb6cf14f319f993e54441781a05ad0cb28489e33bb7e05124568beae2",
+      "title": "Đường tròn nội tiếp và ngoại tiếp",
+      "group": "geometry",
+      "description": "So sánh tâm đường tròn nội tiếp và ngoại tiếp.",
+      "lessons": [
+        {
+          "route": "hoc-theo-lop/lop-9/chuong-ix/bai-28/",
+          "title": "Toán 9 · Bài 28. Đường tròn ngoại tiếp và đường tròn nội tiếp của một tam giác"
+        }
+      ]
+    },
+    {
+      "id": "C01",
+      "sha256": "9c12f3870507c6b5b59be0b4159c08977fc1b89d926d95fa9df5d4dae73f5fa4",
+      "title": "Cắt ghép và bảo toàn diện tích",
+      "group": "geometry",
+      "description": "Cắt ghép tứ giác để thấy cách tính diện tích.",
+      "lessons": [
+        {
+          "route": "hoc-theo-lop/lop-6/chuong-iv/bai-20/",
+          "title": "Toán 6 · Bài 20. Chu vi và diện tích của một số tứ giác đã học"
+        }
+      ]
+    },
+    {
+      "id": "C02",
+      "sha256": "2bd12f51cb58a1f999b0aab27064c2187aa0c5a2149da28071e985101de4a940",
+      "title": "Phòng thí nghiệm xác suất",
+      "group": "probability",
+      "description": "Lặp thí nghiệm để quan sát tần số; xác suất lý thuyết là phần mở rộng ở lớp 6.",
+      "lessons": [
+        {
+          "route": "hoc-theo-lop/lop-6/chuong-ix/bai-42/",
+          "title": "Toán 6 · Bài 42. Kết quả có thể và sự kiện trong trò chơi, thí nghiệm"
+        },
+        {
+          "route": "hoc-theo-lop/lop-6/chuong-ix/bai-43/",
+          "title": "Toán 6 · Bài 43. Xác suất thực nghiệm"
+        },
+        {
+          "route": "hoc-theo-lop/lop-7/chuong-viii/bai-30/",
+          "title": "Toán 7 · Bài 30. Làm quen với xác suất của biến cố"
+        },
+        {
+          "route": "hoc-theo-lop/lop-8/chuong-viii/bai-32/",
+          "title": "Toán 8 · Bài 32. Mối liên hệ giữa xác suất thực nghiệm với xác suất và ứng dụng"
+        },
+        {
+          "route": "hoc-theo-lop/lop-9/chuong-viii/bai-26/",
+          "title": "Toán 9 · Bài 26. Xác suất của biến cố liên quan tới phép thử"
+        }
+      ]
+    },
+    {
+      "id": "C03",
+      "sha256": "fe65fe01603b6048b4d4fc1a9687b80fb4b58a324e569e411287bf8073a72d2f",
+      "title": "Dữ liệu chuyển đổi thành biểu đồ",
+      "group": "probability",
+      "description": "Đổi dữ liệu và so sánh các dạng biểu đồ phù hợp.",
+      "lessons": [
+        {
+          "route": "hoc-theo-lop/lop-7/chuong-v/bai-17/",
+          "title": "Toán 7 · Bài 17. Thu thập và phân loại dữ liệu"
+        },
+        {
+          "route": "hoc-theo-lop/lop-7/chuong-v/bai-18/",
+          "title": "Toán 7 · Bài 18. Biểu đồ hình quạt tròn"
+        },
+        {
+          "route": "hoc-theo-lop/lop-7/chuong-v/bai-19/",
+          "title": "Toán 7 · Bài 19. Biểu đồ đoạn thẳng"
+        }
+      ]
+    },
+    {
+      "id": "C04",
+      "sha256": "d198ef289bbb4cdf1722c5403ea0649eb323df893895a1a01e391fe111d114bc",
+      "title": "Khối hộp và hình lăng trụ",
+      "group": "geometry",
+      "description": "Quan sát hình trải và thể tích của hình hộp, hình lăng trụ.",
+      "lessons": [
+        {
+          "route": "hoc-theo-lop/lop-7/chuong-x/bai-36/",
+          "title": "Toán 7 · Bài 36. Hình hộp chữ nhật và hình lập phương"
+        },
+        {
+          "route": "hoc-theo-lop/lop-7/chuong-x/bai-37/",
+          "title": "Toán 7 · Bài 37. Hình lăng trụ đứng tam giác và hình lăng trụ đứng tứ giác"
+        }
+      ]
+    },
+    {
+      "id": "C05",
+      "sha256": "fdfa38cad1b614bb87c982ac7ad1d3c8de7938fdf445c8165ab4d083f87c2c38",
+      "title": "Hàm số bậc nhất",
+      "group": "algebra",
+      "description": "Thay đổi hệ số và quan sát đồ thị đường thẳng.",
+      "lessons": [
+        {
+          "route": "hoc-theo-lop/lop-8/chuong-vii/bai-27/",
+          "title": "Toán 8 · Bài 27. Khái niệm hàm số và đồ thị của hàm số"
+        },
+        {
+          "route": "hoc-theo-lop/lop-8/chuong-vii/bai-28/",
+          "title": "Toán 8 · Bài 28. Hàm số bậc nhất và đồ thị của hàm số bậc nhất"
+        },
+        {
+          "route": "hoc-theo-lop/lop-8/chuong-vii/bai-29/",
+          "title": "Toán 8 · Bài 29. Hệ số góc của đường thẳng"
+        }
+      ]
+    },
+    {
+      "id": "C06",
+      "sha256": "8851c8713fde8851bd32b163eecb8b92415e3b90d4cc7edfb70eaf99cffed2d1",
+      "title": "Định lí Pythagore",
+      "group": "geometry",
+      "description": "So sánh ba hình vuông trong định lí Pythagore.",
+      "lessons": [
+        {
+          "route": "hoc-theo-lop/lop-8/chuong-ix/bai-35/",
+          "title": "Toán 8 · Bài 35. Định lí Pythagore và ứng dụng"
+        }
+      ]
+    },
+    {
+      "id": "C07",
+      "sha256": "6e639b7ff1a6cc9e4572cd4c8aae622c9883e8da66f5f4b90eb9a42a3a6a2a56",
+      "title": "Hình chóp đều",
+      "group": "geometry",
+      "description": "Quan sát hình chóp đều, hình trải và thể tích.",
+      "lessons": [
+        {
+          "route": "hoc-theo-lop/lop-8/chuong-x/bai-38/",
+          "title": "Toán 8 · Bài 38. Hình chóp tam giác đều"
+        },
+        {
+          "route": "hoc-theo-lop/lop-8/chuong-x/bai-39/",
+          "title": "Toán 8 · Bài 39. Hình chóp tứ giác đều"
+        }
+      ]
+    },
+    {
+      "id": "C08",
+      "sha256": "d5814ef4db383ec4eaf41d8901c5f2966122981c35d4b3241c91294f9f9d37d5",
+      "title": "Hai đường thẳng, một nghiệm chung",
+      "group": "algebra",
+      "description": "Liên hệ thế và cộng đại số với giao điểm; định thức là phần bổ trợ.",
+      "lessons": [
+        {
+          "route": "hoc-theo-lop/lop-9/chuong-i/bai-1/",
+          "title": "Toán 9 · Bài 1. Khái niệm phương trình và hệ hai phương trình bậc nhất hai ẩn"
+        },
+        {
+          "route": "hoc-theo-lop/lop-9/chuong-i/bai-2/",
+          "title": "Toán 9 · Bài 2. Giải hệ hai phương trình bậc nhất hai ẩn"
+        }
+      ]
+    },
+    {
+      "id": "C09",
+      "sha256": "0b93ec5b11677368846618c2575ef072114fe6fdfc6aee895bd4697a0feb4df7",
+      "title": "Đo chiều cao và khoảng cách",
+      "group": "geometry",
+      "description": "Dùng góc và độ dài để đo gián tiếp trong tam giác vuông.",
+      "lessons": [
+        {
+          "route": "hoc-theo-lop/lop-9/chuong-iv/bai-11/",
+          "title": "Toán 9 · Bài 11. Tỉ số lượng giác của góc nhọn"
+        },
+        {
+          "route": "hoc-theo-lop/lop-9/chuong-iv/bai-12/",
+          "title": "Toán 9 · Bài 12. Một số hệ thức giữa cạnh, góc trong tam giác vuông và ứng dụng"
+        }
+      ]
+    },
+    {
+      "id": "C10",
+      "sha256": "a52906c9350a25a307c79e33ad4860fe4633c6e8255cdcf4cccc00bbb3189fad",
+      "title": "Phương trình bậc hai và parabol",
+      "group": "algebra",
+      "description": "Quan sát y = ax² và nghiệm bậc hai; đồ thị tổng quát là phần bổ trợ.",
+      "lessons": [
+        {
+          "route": "hoc-theo-lop/lop-9/chuong-vi/bai-18/",
+          "title": "Toán 9 · Bài 18. Hàm số y = ax² (a ≠ 0)"
+        },
+        {
+          "route": "hoc-theo-lop/lop-9/chuong-vi/bai-19/",
+          "title": "Toán 9 · Bài 19. Phương trình bậc hai một ẩn"
+        }
+      ]
+    },
+    {
+      "id": "C11",
+      "sha256": "9ed3653dafcf2bdb69c392955eb01fa25140d7e5bb0baddfbdf5af02203fce3f",
+      "title": "Bảng tần số sống",
+      "group": "probability",
+      "description": "So sánh tần số và tần số tương đối khi cỡ mẫu thay đổi.",
+      "lessons": [
+        {
+          "route": "hoc-theo-lop/lop-9/chuong-vii/bai-22/",
+          "title": "Toán 9 · Bài 22. Bảng tần số và biểu đồ tần số"
+        },
+        {
+          "route": "hoc-theo-lop/lop-9/chuong-vii/bai-23/",
+          "title": "Toán 9 · Bài 23. Bảng tần số tương đối và biểu đồ tần số tương đối"
+        }
+      ]
+    },
+    {
+      "id": "C12",
+      "sha256": "5aed6a0492e6bd16c19628b4d3d71f632b0f4977526080db18287c65cac123ce",
+      "title": "Hình trụ, hình nón và hình cầu",
+      "group": "geometry",
+      "description": "Thay đổi kích thước để khám phá hình trụ, hình nón và hình cầu.",
+      "lessons": [
+        {
+          "route": "hoc-theo-lop/lop-9/chuong-x/bai-31/",
+          "title": "Toán 9 · Bài 31. Hình trụ và hình nón"
+        },
+        {
+          "route": "hoc-theo-lop/lop-9/chuong-x/bai-32/",
+          "title": "Toán 9 · Bài 32. Hình cầu"
+        }
+      ]
+    }
+  ]
+}

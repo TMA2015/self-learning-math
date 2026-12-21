@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>B01 · Gương đối xứng và tâm đối xứng — Math Lab THCS</title>
+<style>
+:root{color-scheme:light;--slm-bg:#fff;--slm-header:#eaf4fa;--slm-canvas:#fafdff;--slm-border:#c7dfe9;--slm-ink:#183b54;--slm-muted:#50697b;--slm-blue:#1687b4;--slm-green:#218f73;--slm-orange:#e9922a;font:16px/1.6 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:var(--slm-ink);background:var(--slm-bg)}
+*{box-sizing:border-box}
+body{margin:0;padding:10px}
+main{max-width:920px;margin:auto}
+.lab{border:1px solid var(--slm-border);border-radius:16px;overflow:hidden;background:#fff}
+header{background:var(--slm-header);padding:17px 20px}
+h1{font-size:clamp(1.3rem,2.5vw,1.7rem);line-height:1.3;margin:0 0 6px}
+p{margin:7px 0}
+.content{padding:17px 20px}
+.meta{font-size:.88rem;color:var(--slm-muted);margin:0 0 4px}
+.mode-row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+button,select{font:inherit;min-height:42px;background:var(--slm-header);color:var(--slm-ink);border:1px solid var(--slm-border);border-radius:10px;padding:7px 12px;cursor:pointer}
+button[aria-pressed=true]{background:var(--slm-blue);color:#fff;border-color:var(--slm-blue)}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--slm-orange);outline-offset:2px}
+.controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px;margin:12px 0}
+label{display:block;font-weight:600}
+output{font-variant-numeric:tabular-nums;color:#126b90}
+input[type=range]{display:block;width:100%;min-height:42px;accent-color:var(--slm-blue)}
+input[type=checkbox]{accent-color:var(--slm-blue);width:18px;height:18px;vertical-align:middle}
+.check-row{margin:6px 0 10px;font-weight:600}
+.actions{margin:10px 0;display:flex;gap:8px;flex-wrap:wrap}
+.canvaswrap{border:1px solid var(--slm-border);background:var(--slm-canvas);border-radius:12px;overflow:hidden}
+svg{display:block;width:100%;height:auto;background:var(--slm-canvas);color:var(--slm-ink);font-family:inherit}
+svg text{fill:var(--slm-ink);font-family:inherit}
+.result{margin-top:12px;border:1px solid var(--slm-border);border-radius:11px;background:var(--slm-canvas);padding:12px 14px;line-height:1.65}
+details{margin:14px 0;border:1px solid var(--slm-border);border-radius:10px;padding:10px 13px}
+summary{font-weight:600;cursor:pointer;color:#15506f}
+[hidden]{display:none!important}
+@media(max-width:530px){body{padding:5px}header,.content{padding:13px}.controls{grid-template-columns:1fr;gap:8px}button{padding:7px 10px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<section class="lab" aria-labelledby="title">
+  <header>
+    <p class="meta">Math Lab THCS · Hình học · Lớp 6, Chương V, Bài 21–22</p>
+    <h1 id="title">Gương đối xứng và tâm đối xứng</h1>
+    <p>Khám phá sự khác nhau giữa ảnh qua trục đối xứng (lật qua gương) và ảnh qua tâm đối xứng (quay nửa vòng 180°).</p>
+  </header>
+  <div class="content">
+    <p><strong>Dự đoán:</strong> Ảnh của điểm P(2; 1) qua trục đứng x = 0 và ảnh của P qua tâm O(0; 0) khác nhau như thế nào?</p>
+
+    <div class="mode-row" role="group" aria-label="Chọn hoạt động">
+      <button type="button" data-view="point" aria-pressed="true">Đối xứng điểm &amp; hình</button>
+      <button type="button" data-view="shape" aria-pressed="false">Kiểm tra hình quen thuộc</button>
+    </div>
+
+    <div id="pointControls">
+      <div class="mode-row" role="group" aria-label="Chọn trục hoặc tâm đối xứng">
+        <button type="button" data-sym="vx" aria-pressed="true">Trục đứng (x = 0)</button>
+        <button type="button" data-sym="hy" aria-pressed="false">Trục ngang (y = 0)</button>
+        <button type="button" data-sym="diag" aria-pressed="false">Trục xiên 45° (y = x)</button>
+        <button type="button" data-sym="center" aria-pressed="false">Tâm O(0; 0)</button>
+      </div>
+      <div class="controls">
+        <label for="pxRange">Vị trí ngang x của P (−4 đến 4): <output id="pxOut">2</output>
+          <input id="pxRange" type="range" min="-4" max="4" step="1" value="2">
+        </label>
+        <label for="pyRange">Vị trí dọc y của P (−4 đến 4): <output id="pyOut">1</output>
+          <input id="pyRange" type="range" min="-4" max="4" step="1" value="1">
+        </label>
+      </div>
+      <label class="check-row" for="showGuide">
+        <input type="checkbox" id="showGuide" checked> Hiển thị đường nối PP′ và trung điểm M
+      </label>
+    </div>
+
+    <div id="shapeControls" hidden>
+      <div class="mode-row" role="group" aria-label="Chọn hình để kiểm tra">
+        <button type="button" data-shape="rect" aria-pressed="true">Hình chữ nhật</button>
+        <button type="button" data-shape="eqtri" aria-pressed="false">Tam giác đều</button>
+        <button type="button" data-shape="para" aria-pressed="false">Hình bình hành thường</button>
+      </div>
+      <label class="check-row" for="showAxes">
+        <input type="checkbox" id="showAxes" checked> Hiển thị trục đối xứng &amp; tâm đối xứng (nếu có)
+      </label>
+    </div>
+
+    <div class="canvaswrap">
+      <svg id="svg" viewBox="0 0 600 320" role="img" aria-label="Lưới đơn vị minh họa đối xứng trục và đối xứng tâm"></svg>
+    </div>
+
+    <div id="result" class="result" aria-live="polite"></div>
+
+    <div class="actions">
+      <button type="button" id="btnReset">Đặt lại</button>
+    </div>
+
+    <p><strong>Vận dụng:</strong> Trên lưới tọa độ hỗ trợ, tìm ảnh của điểm P(2; 1) qua trục đứng x = 0 và qua tâm O(0; 0). Sau đó thử với điểm nằm đúng trên trục hoặc tại tâm.</p>
+    <details>
+      <summary>Đối chiếu</summary>
+      <p>Qua trục đứng x = 0: P(2; 1) → <strong>P′(−2; 1)</strong> (giữ nguyên vị trí dọc). Qua tâm O(0; 0): P(2; 1) → <strong>P′(−2; −1)</strong> (đổi dấu cả hai hướng, tương đương quay 180°). Điểm nằm trên trục hoặc tại tâm thì ảnh trùng với chính nó.</p>
+    </details>
+
+    <p><strong>Kết luận:</strong> Trục đối xứng là <strong>đường trung trực</strong> của đoạn nối hai điểm tương ứng (điểm nằm trên trục giữ nguyên). Tâm đối xứng là <strong>trung điểm</strong> của đoạn nối (tương đương phép quay 180°). Không phải mọi hình có tâm đối xứng đều có trục đối xứng (ví dụ: hình bình hành không đặc biệt có tâm đối xứng nhưng không có trục đối xứng); ngược lại, tam giác đều có 3 trục đối xứng nhưng không có tâm đối xứng.</p>
+  </div>
+</section>
+</main>
+<script>
+"use strict";
+const E = id => document.getElementById(id);
+const C = { blue: "#1687b4", green: "#218f73", orange: "#e9922a", ink: "#183b54", muted: "#50697b", border: "#c7dfe9" };
+const fmtI = n => n < 0 ? "−" + Math.abs(n) : String(n);
+const fmtCoord = (x, y) => "(" + (x < 0 ? "−" + Math.abs(x) : x) + "; " + (y < 0 ? "−" + Math.abs(y) : y) + ")";
+
+let view = "point";
+let sym = "vx";
+let shape = "rect";
+
+function transformPt(x, y, mode) {
+  if (mode === "vx") return [-x, y];
+  if (mode === "hy") return [x, -y];
+  if (mode === "diag") return [y, x];
+  return [-x, -y];
+}
+
+function renderPoint() {
+  const px = Number(E("pxRange").value);
+  const py = Number(E("pyRange").value);
+  const guide = E("showGuide").checked;
+  E("pxOut").textContent = fmtI(px);
+  E("pyOut").textContent = fmtI(py);
+
+  const [qx, qy] = transformPt(px, py, sym);
+  const mx = (px + qx) / 2;
+  const my = (py + qy) / 2;
+  const same = px === qx && py === qy;
+
+  const cx = 300, cy = 160, u = 28;
+  const X = x => cx + x * u;
+  const Y = y => cy - y * u;
+
+  let s = "";
+  // Grid -5..5
+  for (let i = -5; i <= 5; i++) {
+    s += '<line x1="' + X(i) + '" y1="' + Y(5) + '" x2="' + X(i) + '" y2="' + Y(-5) + '" stroke="' + C.border + '" stroke-width="0.9"/>';
+    s += '<line x1="' + X(-5) + '" y1="' + Y(i) + '" x2="' + X(5) + '" y2="' + Y(i) + '" stroke="' + C.border + '" stroke-width="0.9"/>';
+  }
+  // Light reference axes
+  s += '<line x1="' + X(-5.2) + '" y1="' + Y(0) + '" x2="' + X(5.2) + '" y2="' + Y(0) + '" stroke="#9cb8c7" stroke-width="1.2"/>';
+  s += '<line x1="' + X(0) + '" y1="' + Y(-5.2) + '" x2="' + X(0) + '" y2="' + Y(5.2) + '" stroke="#9cb8c7" stroke-width="1.2"/>';
+  for (let i = -4; i <= 4; i += 2) {
+    if (i === 0) continue;
+    s += '<text x="' + X(i) + '" y="' + (Y(0) + 14) + '" font-size="10" text-anchor="middle" fill="' + C.muted + '">' + fmtI(i) + '</text>';
+    s += '<text x="' + (X(0) - 8) + '" y="' + (Y(i) + 4) + '" font-size="10" text-anchor="end" fill="' + C.muted + '">' + fmtI(i) + '</text>';
+  }
+  s += '<text x="' + (X(0) - 8) + '" y="' + (Y(0) + 14) + '" font-size="10.5" font-weight="700" text-anchor="end">O</text>';
+
+  // Draw symmetry axis / center
+  if (sym === "vx") {
+    s += '<line x1="' + X(0) + '" y1="' + Y(-5.3) + '" x2="' + X(0) + '" y2="' + Y(5.3) + '" stroke="' + C.orange + '" stroke-width="3" stroke-dasharray="7 4"/>';
+    s += '<text x="' + (X(0) + 8) + '" y="26" font-size="12" font-weight="700" fill="#a85e0a">Trục đứng x = 0</text>';
+  } else if (sym === "hy") {
+    s += '<line x1="' + X(-5.3) + '" y1="' + Y(0) + '" x2="' + X(5.3) + '" y2="' + Y(0) + '" stroke="' + C.orange + '" stroke-width="3" stroke-dasharray="7 4"/>';
+    s += '<text x="' + (X(5) - 4) + '" y="' + (Y(0) - 8) + '" font-size="12" font-weight="700" text-anchor="end" fill="#a85e0a">Trục ngang y = 0</text>';
+  } else if (sym === "diag") {
+    s += '<line x1="' + X(-5) + '" y1="' + Y(-5) + '" x2="' + X(5) + '" y2="' + Y(5) + '" stroke="' + C.orange + '" stroke-width="3" stroke-dasharray="7 4"/>';
+    s += '<text x="' + (X(4.4)) + '" y="' + (Y(4.7)) + '" font-size="12" font-weight="700" text-anchor="end" fill="#a85e0a">Trục y = x (45°)</text>';
+  } else {
+    s += '<circle cx="' + X(0) + '" cy="' + Y(0) + '" r="8" fill="#f5ce95" stroke="' + C.orange + '" stroke-width="2.5"/>';
+    s += '<text x="' + (X(0) + 12) + '" y="' + (Y(0) - 10) + '" font-size="12" font-weight="700" fill="#a85e0a">Tâm O(0; 0)</text>';
+  }
+
+  // Flag shape attached to P to distinguish reflection vs rotation
+  const flag = [[px, py], [px + 0.55, py], [px, py + 0.8]];
+  const flagImg = flag.map(([x, y]) => transformPt(x, y, sym));
+  s += '<polygon points="' + flag.map(p => X(p[0]) + "," + Y(p[1])).join(" ") + '" fill="#8ac8df" fill-opacity="0.55" stroke="' + C.blue + '" stroke-width="1.5"/>';
+  s += '<polygon points="' + flagImg.map(p => X(p[0]) + "," + Y(p[1])).join(" ") + '" fill="#b1dfce" fill-opacity="0.65" stroke="' + C.green + '" stroke-width="1.5"/>';
+
+  // Connecting segment & midpoint
+  if (guide && !same) {
+    s += '<line x1="' + X(px) + '" y1="' + Y(py) + '" x2="' + X(qx) + '" y2="' + Y(qy) + '" stroke="' + C.ink + '" stroke-width="1.6" stroke-dasharray="4 3"/>';
+    s += '<circle cx="' + X(mx) + '" cy="' + Y(my) + '" r="4.5" fill="' + C.ink + '"/>';
+    s += '<text x="' + (X(mx) + 8) + '" y="' + (Y(my) + 15) + '" font-size="11.5" font-weight="700">M</text>';
+  }
+
+  // Points P and P'
+  s += '<circle cx="' + X(px) + '" cy="' + Y(py) + '" r="6" fill="' + C.blue + '" stroke="#fff" stroke-width="1.5"/>';
+  s += '<text x="' + (X(px) + 9) + '" y="' + (Y(py) - 8) + '" font-size="12.5" font-weight="700" fill="' + C.blue + '">P' + fmtCoord(px, py) + '</text>';
+  if (!same) {
+    s += '<circle cx="' + X(qx) + '" cy="' + Y(qy) + '" r="6" fill="' + C.green + '" stroke="#fff" stroke-width="1.5"/>';
+    s += '<text x="' + (X(qx) + 9) + '" y="' + (Y(qy) - 8) + '" font-size="12.5" font-weight="700" fill="' + C.green + '">P′' + fmtCoord(qx, qy) + '</text>';
+  }
+
+  s += '<text x="16" y="308" font-size="11" fill="' + C.muted + '">Lưới tọa độ đơn vị chỉ dùng hỗ trợ quan sát; lá cờ nhỏ giúp phân biệt lật gương và quay 180°.</text>';
+  E("svg").innerHTML = s;
+
+  const symName = sym === "vx" ? "trục đứng x = 0" : sym === "hy" ? "trục ngang y = 0" : sym === "diag" ? "trục xiên 45° (y = x)" : "tâm O(0; 0)";
+  let html = "Điểm gốc <strong>P" + fmtCoord(px, py) + "</strong> → ảnh qua " + symName + ": <strong>P′" + fmtCoord(qx, qy) + "</strong>.<br>";
+  if (same) {
+    html += "<strong>Điểm bất biến:</strong> P nằm đúng " + (sym === "center" ? "tại tâm đối xứng" : "trên trục đối xứng") + " nên ảnh P′ trùng với P.";
+  } else if (sym === "center") {
+    html += "Đoạn nối PP′ nhận <strong>O(0; 0) làm trung điểm</strong>. Lá cờ ảnh quay 180° quanh O (giữ nguyên chiều kim đồng hồ).";
+  } else {
+    html += "Đường đối xứng là <strong>trung trực</strong> của đoạn PP′ (đi qua trung điểm M" + fmtCoord(mx, my) + " và vuông góc với PP′). Lá cờ ảnh bị lật ngược như soi gương.";
+  }
+  E("result").innerHTML = html;
+}
+
+function renderShape() {
+  const showAxes = E("showAxes").checked;
+  const cx = 300, cy = 160;
+  let s = "";
+  let html = "";
+
+  if (shape === "rect") {
+    s += '<rect x="190" y="88" width="220" height="144" fill="#8ac8df" fill-opacity="0.4" stroke="' + C.blue + '" stroke-width="2.5"/>';
+    if (showAxes) {
+      s += '<line x1="300" y1="54" x2="300" y2="266" stroke="' + C.orange + '" stroke-width="2.5" stroke-dasharray="7 4"/>';
+      s += '<line x1="150" y1="160" x2="450" y2="160" stroke="' + C.orange + '" stroke-width="2.5" stroke-dasharray="7 4"/>';
+      s += '<circle cx="300" cy="160" r="7" fill="' + C.green + '" stroke="#fff" stroke-width="1.5"/>';
+      s += '<text x="312" y="150" font-size="12" font-weight="700" fill="' + C.green + '">Tâm O</text>';
+    }
+    s += '<text x="300" y="295" font-size="13" font-weight="600" text-anchor="middle" fill="' + C.muted + '">Hình chữ nhật (hai cạnh kề khác nhau)</text>';
+    html = "<strong>Hình chữ nhật:</strong> Có <strong>2 trục đối xứng</strong> (hai đường đi qua trung điểm cặp cạnh đối) và <strong>có 1 tâm đối xứng</strong> (giao điểm hai đường chéo).";
+  } else if (shape === "eqtri") {
+    const R = 115;
+    const pts = [0, 1, 2].map(k => {
+      const a = -Math.PI / 2 + (k * 2 * Math.PI) / 3;
+      return [cx + R * Math.cos(a), cy + 16 + R * Math.sin(a)];
+    });
+    s += '<polygon points="' + pts.map(p => p[0].toFixed(1) + "," + p[1].toFixed(1)).join(" ") + '" fill="#b1dfce" fill-opacity="0.45" stroke="' + C.green + '" stroke-width="2.5"/>';
+    if (showAxes) {
+      for (let k = 0; k < 3; k++) {
+        const a = -Math.PI / 2 + (k * 2 * Math.PI) / 3;
+        const x1 = cx + 135 * Math.cos(a), y1 = cy + 16 + 135 * Math.sin(a);
+        const x2 = cx - 95 * Math.cos(a), y2 = cy + 16 - 95 * Math.sin(a);
+        s += '<line x1="' + x1.toFixed(1) + '" y1="' + y1.toFixed(1) + '" x2="' + x2.toFixed(1) + '" y2="' + y2.toFixed(1) + '" stroke="' + C.orange + '" stroke-width="2.2" stroke-dasharray="6 4"/>';
+      }
+      s += '<text x="300" y="34" font-size="12" font-weight="700" text-anchor="middle" fill="#a85e0a">3 trục đối xứng · Không có tâm đối xứng</text>';
+    }
+    s += '<text x="300" y="302" font-size="13" font-weight="600" text-anchor="middle" fill="' + C.muted + '">Tam giác đều</text>';
+    html = "<strong>Tam giác đều:</strong> Có <strong>3 trục đối xứng</strong> (ba đường cao/trung tuyến), nhưng <strong>không có tâm đối xứng</strong> (quay 180° quanh trọng tâm sẽ lộn ngược đỉnh xuống đáy).";
+  } else {
+    const pts = [[165, 224], [375, 224], [435, 96], [225, 96]];
+    s += '<polygon points="' + pts.map(p => p.join(",")).join(" ") + '" fill="#f5ce95" fill-opacity="0.45" stroke="' + C.orange + '" stroke-width="2.5"/>';
+    if (showAxes) {
+      s += '<line x1="165" y1="224" x2="435" y2="96" stroke="' + C.muted + '" stroke-width="1.3" stroke-dasharray="4 4"/>';
+      s += '<line x1="375" y1="224" x2="225" y2="96" stroke="' + C.muted + '" stroke-width="1.3" stroke-dasharray="4 4"/>';
+      s += '<circle cx="300" cy="160" r="7" fill="' + C.green + '" stroke="#fff" stroke-width="1.5"/>';
+      s += '<text x="312" y="150" font-size="12" font-weight="700" fill="' + C.green + '">Tâm O</text>';
+      s += '<text x="300" y="36" font-size="12" font-weight="700" text-anchor="middle" fill="#a85e0a">Không có trục đối xứng · Có 1 tâm đối xứng</text>';
+    }
+    s += '<text x="300" y="295" font-size="13" font-weight="600" text-anchor="middle" fill="' + C.muted + '">Hình bình hành không đặc biệt</text>';
+    html = "<strong>Hình bình hành thường:</strong> <strong>Không có trục đối xứng</strong> (gấp theo đường chéo hay đường giữa đều không trùng khít), nhưng <strong>có 1 tâm đối xứng O</strong> (giao điểm hai đường chéo).";
+  }
+
+  E("svg").innerHTML = s;
+  E("result").innerHTML = html;
+}
+
+function render() {
+  E("pointControls").hidden = view !== "point";
+  E("shapeControls").hidden = view !== "shape";
+  if (view === "point") renderPoint();
+  else renderShape();
+}
+
+document.querySelectorAll("[data-view]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    view = btn.dataset.view;
+    document.querySelectorAll("[data-view]").forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
+    render();
+  });
+});
+document.querySelectorAll("[data-sym]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    sym = btn.dataset.sym;
+    document.querySelectorAll("[data-sym]").forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
+    render();
+  });
+});
+document.querySelectorAll("[data-shape]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    shape = btn.dataset.shape;
+    document.querySelectorAll("[data-shape]").forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
+    render();
+  });
+});
+["pxRange", "pyRange", "showGuide", "showAxes"].forEach(id => {
+  E(id).addEventListener("input", render);
+  E(id).addEventListener("change", render);
+});
+E("btnReset").addEventListener("click", () => {
+  view = "point";
+  sym = "vx";
+  shape = "rect";
+  document.querySelectorAll("[data-view]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.view === "point")));
+  document.querySelectorAll("[data-sym]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.sym === "vx")));
+  document.querySelectorAll("[data-shape]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.shape === "rect")));
+  E("pxRange").value = "2";
+  E("pyRange").value = "1";
+  E("showGuide").checked = true;
+  E("showAxes").checked = true;
+  document.querySelectorAll("details").forEach(d => { d.open = false; });
+  render();
+});
+
+render();
+</script>
+</body>
+</html>
