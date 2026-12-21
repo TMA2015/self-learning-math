@@ -94,14 +94,26 @@ async function submit(page,card,item){
   {
    const routes=["lop-10/bo-sung/ly-thuyet","lop-10/on-tap-cuoi-nam/kien-thuc","lop-11/bo-sung/ly-thuyet","lop-11/bo-sung/on-tap-cuoi-nam/ly-thuyet","lop-12/bo-sung/ly-thuyet","lop-12/on-tap-cuoi-nam/tram-on-tap"];
    const props=["fontFamily","fontSize","fontWeight","lineHeight","color","backgroundColor","backgroundImage","borderLeftWidth","borderLeftStyle","borderLeftColor","borderRadius","paddingTop","paddingRight","paddingBottom","paddingLeft"];
-   const skin=(node,pseudo=null)=>node.evaluate((n,[props,pseudo])=>Object.fromEntries(props.map(k=>[k,getComputedStyle(n,pseudo)[k]])),[props,pseudo]);
+   const skin=(node,pseudo=null)=>node.evaluate(async(n,[props,pseudo])=>{
+    // Read the final computed skin, not a transient Material link color (180ms).
+    void getComputedStyle(n,pseudo).color;
+    await Promise.allSettled(n.getAnimations().filter(a=>a.transitionProperty).map(a=>a.finished));
+    const style=getComputedStyle(n,pseudo);return Object.fromEntries(props.map(k=>[k,style[k]]));
+   },[props,pseudo]);
+   const stableScheme=async theme=>{
+    await scheme(theme);
+    await p.evaluate(async()=>{
+     await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+     await Promise.allSettled(document.getAnimations().filter(a=>a.transitionProperty).map(a=>a.finished));
+    });
+   };
    const article=p.locator("article.md-typeset"),panes=article.locator(".tabbed-block");
    const rail=article.locator("[data-slm-r3-sgk-tabs] .tabbed-labels label");
    const nav=article.locator("nav[data-sgk-lesson-nav]"),backLink=article.locator("[data-slm-r3-lesson-back] a");
    const reference={};
    await go(lesson(10));await backLink.waitFor();await rail.first().waitFor();
    for(const theme of ["default","slate"]){
-    await scheme(theme);await rail.nth(0).click();
+    await stableScheme(theme);await rail.nth(0).click();
     const h2=await skin(panes.nth(0).locator(":scope > h2").first()),h3=await skin(panes.nth(0).locator(":scope > h3").first());
     await rail.nth(2).click();
     const solution=await skin(panes.nth(2).locator(".thpt-g10-example-solution").first());
@@ -116,7 +128,7 @@ async function submit(page,card,item){
     assert.equal(await backLink.evaluate(n=>n.href),base+root(10)+route.slice(0,route.lastIndexOf("/"))+"/",route);
     assert(await nav.evaluate(n=>n.nextElementSibling?.matches("[data-slm-r3-lesson-back]")),route);
     for(const theme of ["default","slate"]){
-     await scheme(theme);const ref=reference[theme];
+     await stableScheme(theme);const ref=reference[theme];
      assert.deepEqual(await skin(backLink),ref.back,route+" back "+theme);
      assert.deepEqual(await skin(nav.locator("a").last()),ref.button,route+" button "+theme);
      for(let j=0;j<4;j++){
@@ -139,7 +151,7 @@ async function submit(page,card,item){
       }
      }
     }
-    await scheme("default");
+    await stableScheme("default");
    }
    console.log("PASS R5 six theory pages match ordinary B01 Golden styles",engine,width);
   }
