@@ -1,5 +1,5 @@
 # Tiến độ học tập — Toán THPT
 
-Các bài học và luyện tập giúp em tự ôn kiến thức. Tiến độ và kết quả đánh giá sẽ được cập nhật khi tính năng đánh giá chính thức được triển khai.
+Tiến độ được đọc từ các kết quả học tập đã lưu trên trình duyệt này. Nếu bảng tiến độ chưa xuất hiện, hãy chờ trang tải xong hoặc tải lại trang.
 
 [← Trang chủ THPT](home.md).

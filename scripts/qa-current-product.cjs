@@ -182,7 +182,17 @@ function exactR5(rows){
  const expected=new Map(r5Approval.footprint);
  return rows.length===expected.size&&new Set(rows.map(([,p])=>p)).size===expected.size&&rows.every(([s,p])=>expected.get(p)===s);
 }
+// Exact read-side repair: route only this jointly authorized progress/copy delta.
+const R5_PROGRESS_FILES=new Set(["README.md","docs/index.md","docs/thpt-preview/tien-do.md",
+ "docs/assets/javascripts/thpt-topic01-release-tabs-v1.js","hooks/topic_markdown_fixes.py",
+ "scripts/test-sgk-ui-components.cjs","scripts/test-thpt-q18-release-test-router.cjs",QA_DRIVER]);
 function classify(rows){
+ if(rows.some(([,f])=>f==="docs/thpt-preview/tien-do.md")){
+  const exact=rows.length===R5_PROGRESS_FILES.size&&new Set(rows.map(([,f])=>f)).size===rows.length&&
+   rows.every(([status,f])=>status==="M"&&R5_PROGRESS_FILES.has(f));
+  return exact?{scope:"LEARNER_PROGRESS",deploy:true,r5Progress:true}:
+   {scope:"HOLD",deploy:false,reason:"R5 progress requires the exact read-side and copy footprint"};
+ }
  if(rows.some(([,f])=>f===r5Marker||f==="scripts/sgk-r5-approved.json"))return exactR5(rows)?
   {scope:"THPT_SGK_SUPPLEMENTS",deploy:true,r5:true}:{scope:"HOLD_SOURCE",deploy:false,reason:"incomplete or unrelated R5 handoff"};
  const seen=new Set();let ui=false,controls=false,topic=false;
@@ -250,6 +260,16 @@ function checkWorkflowInventory(){
  assert.deepEqual(files,[...ACTIVE].sort(),"Only current product workflows may be active");
 }
 function selfTest(){
+ const r5Progress=[...R5_PROGRESS_FILES].map(f=>["M",f]);
+ assert.deepEqual(classify(r5Progress),{scope:"LEARNER_PROGRESS",deploy:true,r5Progress:true});
+ for(let i=0;i<r5Progress.length;i++){
+  assert.notEqual(classify(r5Progress.filter((_,j)=>i!==j)).r5Progress,true);
+  assert.equal(classify(r5Progress.map((r,j)=>i===j?["A",r[1]]:r)).scope,"HOLD");
+ }
+ for(const f of [...progressWriter,r5Marker,"docs/thpt-preview/sgk/lop-11/bo-sung/ly-thuyet.md"]){
+  assert(classify([...r5Progress,["M",f]]).scope.startsWith("HOLD"),f);
+ }
+ assert.equal(classify([...r5Progress,r5Progress[0]]).scope,"HOLD");
  const r5=r5Approval.footprint.map(([f,s])=>[s,f]);
  assert.deepEqual(classify(r5),{scope:"THPT_SGK_SUPPLEMENTS",deploy:true,r5:true});
  for(const [i,row] of r5.entries()){
@@ -674,6 +694,55 @@ if os.environ.get("SLM_APPROVED_R5")=="1":
     assert set(r5)==set(receipt["routes"]) and len(r5)==12
     previous_r5={route for route in r5 if route in old_payload_routes}
     assert previous_r5 in ({k for k,v in receipt["routes"].items() if v},set(r5)), "Prior R5 footprint not exact"
+r5_progress=os.environ.get("SLM_APPROVED_R5_PROGRESS")=="1"
+progress_routes={"thpt-preview/tien-do/index.html","thpt-preview/thu-vien/ban-do-ky-nang/index.html"}
+checked_progress={}
+def check_r5_progress(before,after):
+    # Expected membership comes from the 12 already-published banks, never from
+    # the candidate progress index itself. All other payload equality stays intact.
+    routes={
+        (10,"R5_EXP"):"lop-10/bo-sung/",
+        (10,"R5_YEAR"):"lop-10/on-tap-cuoi-nam/",
+        (11,"R5_EXP"):"lop-11/bo-sung/",
+        (11,"R5_YEAR"):"lop-11/bo-sung/on-tap-cuoi-nam/",
+        (12,"R5_EXP"):"lop-12/bo-sung/",
+        (12,"R5_YEAR"):"lop-12/on-tap-cuoi-nam/",
+    }
+    receipt=json.loads(pathlib.Path("scripts/sgk-r5-approved.json").read_text())
+    public={}
+    for route in receipt["routes"]:
+        assert route in old_payload_routes
+        bank=extract(subprocess.check_output(["git","show",old+":"+route],text=True))["slm-sgk-public-bank"]
+        key=(bank["grade"],bank["chapter"])
+        assert key in routes and bank["status"]=="SGK_PUBLIC_BANK"
+        public.setdefault(key,set()).update(bank["items"])
+    assert set(public)==set(routes) and sum(map(len,public.values()))==175
+    assert before.keys()==after.keys()=={"sgk","topic"} and before["topic"]==after["topic"]
+    assert len(before["sgk"])==len(after["sgk"])==3
+    for g0,g1 in zip(before["sgk"],after["sgk"]):
+        grade=g0["grade"]
+        assert g0.keys()==g1.keys()=={"grade","chapters"} and grade==g1["grade"]
+        old_ch=g0["chapters"]
+        new_ch=g1["chapters"]
+        bykey={c["key"]:c for c in new_ch}
+        assert len(bykey)==len(new_ch)==len(old_ch)+2
+        assert [c["key"] for c in new_ch if not c["key"].startswith("R5_")]==[c["key"] for c in old_ch]
+        for c in old_ch:
+            exp=dict(c)
+            if c["key"].startswith("SUPPLEMENT_"):
+                successor="R5_"+c["key"].removeprefix("SUPPLEMENT_")
+                exp.update(title=c["title"]+" (trước R5)",route="../sgk/"+routes[grade,successor])
+            assert bykey[c["key"]]==exp, ("Prior progress changed",grade,c["key"])
+        for k in ("R5_EXP","R5_YEAR"):
+            leaf=bykey[k]
+            assert leaf.keys()=={"key","title","route","ids","lessons","skills"}
+            assert leaf["ids"]==sorted(public[grade,k]) and leaf["lessons"]==[]
+            assert leaf["route"]=="../sgk/"+routes[grade,k] and (site/("thpt-preview/sgk/"+routes[grade,k]+"index.html")).is_file()
+            title="Thực hành trải nghiệm" if k=="R5_EXP" else "Ôn tập cuối năm"
+            assert leaf["title"]==title
+            for skill in leaf["skills"]:
+                assert set(skill["ids"])<=public[grade,k]
+    assert sum(len(c["lessons"]) for g in after["sgk"] for c in g["chapters"])==79
 year_route="thpt-preview/sgk/lop-10/on-tap-cuoi-nam/tu-kiem-tra/index.html"
 new_g10_year=os.environ.get("SLM_APPROVED_G10_YEAR_END")=="1" and year_route not in old_payload_routes
 old_chapters={}
@@ -719,6 +788,12 @@ for p in site.rglob("index.html"):
             released,candidate=sgk_pins[source["path"]]
             assert source.get("blob")==released, ("SGK live/source provenance mismatch",route)
             source["blob"]=candidate
+    if r5_progress and route in progress_routes:
+        before_index=expected["slm-r3-progress-index"]
+        after_index=cur["slm-r3-progress-index"]
+        check_r5_progress(before_index,after_index)
+        checked_progress[route]=after_index
+        expected["slm-r3-progress-index"]=after_index
     assert cur==expected, ("published payload changed",route)
     if new_g10_year and re.fullmatch(r"thpt-preview/sgk/chuong-(?:i|ii|iii|iv|v|vi|vii|viii|ix)/tu-kiem-tra-chuong/index\\.html",route):
         bank=expected["slm-sgk-public-bank"]
@@ -727,6 +802,10 @@ for p in site.rglob("index.html"):
             assert ident not in old_chapters, ("Duplicate published chapter ID",ident)
             old_chapters[ident]=item
     for k in cur: seen[k]=seen.get(k,0)+1
+if r5_progress:
+    assert set(checked_progress)==progress_routes
+    assert len({json.dumps(p,sort_keys=True) for p in checked_progress.values()})==1
+    print("PASS exact R5 progress: 6 namespaces / 175 Interactive IDs / 79 ordinary lessons; legacy intact")
 expected_routes=old_payload_routes|({year_route} if new_g10_year else set())|set(r5)
 assert new_payload_routes==expected_routes, ("published payload route inventory changed",sorted(expected_routes-new_payload_routes),sorted(new_payload_routes-expected_routes))
 if new_g10_year:
@@ -805,7 +884,7 @@ function build(base,head,dir){
  run("node",["scripts/guard-w9-candidate-publication-r1.js","--release-check"]);
  if(p.scope==="CLASS_REVIEW")run("python3",["scripts/build-thcs-class-review.py","--site"]);
  for(const f of ["thpt-protected-readiness-v1.js","thpt-formative-exposure-v1.js"])assert(!fs.existsSync(path.join(root,"site/assets/javascripts",f)),"Private JS in artifact "+f);
- run("python3",["-c",artifactCheck],{...process.env,SLM_REQUIRE_PROGRESS_DETAILS:p.scope==="LEARNER_PROGRESS"?"1":"0",SLM_APPROVED_G10_YEAR_END:supplementRedo(p.rows)?"1":"0",SLM_APPROVED_R5:p.r5?"1":"0",SLM_QA_DIR:path.resolve(dir),SLM_SGK_KNOWLEDGE_PINS:JSON.stringify(p.scope==="THCS_SGK_KNOWLEDGE"?Object.fromEntries(sgkBlobReplacements(p,sgkLessons(p.rows))):{})});
+ run("python3",["-c",artifactCheck],{...process.env,SLM_REQUIRE_PROGRESS_DETAILS:p.scope==="LEARNER_PROGRESS"?"1":"0",SLM_APPROVED_G10_YEAR_END:supplementRedo(p.rows)?"1":"0",SLM_APPROVED_R5:p.r5?"1":"0",SLM_APPROVED_R5_PROGRESS:p.r5Progress?"1":"0",SLM_QA_DIR:path.resolve(dir),SLM_SGK_KNOWLEDGE_PINS:JSON.stringify(p.scope==="THCS_SGK_KNOWLEDGE"?Object.fromEntries(sgkBlobReplacements(p,sgkLessons(p.rows))):{})});
  topicArtifact();
  if(p.scope==="THCS_SGK_KNOWLEDGE")checkSgkKnowledgeArtifact(p);
  if(p.scope==="THCS_TOPIC"){run("node",["scripts/test-math-knowledge-entrance10-r20.js"]);run("node",["scripts/test-readiness-coverage-post-wave1-r1.js"]);}
