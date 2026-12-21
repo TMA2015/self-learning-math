@@ -89,6 +89,60 @@ async function submit(page,card,item){
   const back=async()=>{await settled();await p.goBack({waitUntil:"domcontentloaded"});await settled();};
   const scheme=async theme=>p.locator("body").evaluate((b,t)=>b.dataset.mdColorScheme=t,theme);
   const fit=async()=>assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),"Overflow "+p.url());
+  // R5 uses the identical ordinary-lesson skin, not an approximation.
+  // Check all six theory pages against actual B01 computed CSS, in both themes.
+  {
+   const routes=["lop-10/bo-sung/ly-thuyet","lop-10/on-tap-cuoi-nam/kien-thuc","lop-11/bo-sung/ly-thuyet","lop-11/bo-sung/on-tap-cuoi-nam/ly-thuyet","lop-12/bo-sung/ly-thuyet","lop-12/on-tap-cuoi-nam/tram-on-tap"];
+   const props=["fontFamily","fontSize","fontWeight","lineHeight","color","backgroundColor","backgroundImage","borderLeftWidth","borderLeftStyle","borderLeftColor","borderRadius","paddingTop","paddingRight","paddingBottom","paddingLeft"];
+   const skin=(node,pseudo=null)=>node.evaluate((n,[props,pseudo])=>Object.fromEntries(props.map(k=>[k,getComputedStyle(n,pseudo)[k]])),[props,pseudo]);
+   const article=p.locator("article.md-typeset"),panes=article.locator(".tabbed-block");
+   const rail=article.locator("[data-slm-r3-sgk-tabs] .tabbed-labels label");
+   const nav=article.locator("nav[data-sgk-lesson-nav]"),backLink=article.locator("[data-slm-r3-lesson-back] a");
+   const reference={};
+   await go(lesson(10));await backLink.waitFor();await rail.first().waitFor();
+   for(const theme of ["default","slate"]){
+    await scheme(theme);await rail.nth(0).click();
+    const h2=await skin(panes.nth(0).locator(":scope > h2").first()),h3=await skin(panes.nth(0).locator(":scope > h3").first());
+    await rail.nth(2).click();
+    const solution=await skin(panes.nth(2).locator(".thpt-g10-example-solution").first());
+    await rail.nth(3).click();const error=panes.nth(3).locator("details.tip").first();
+    reference[theme]={h2,h3,solution,error:await skin(error),summary:await skin(error.locator("summary")),back:await skin(backLink),button:await skin(nav.locator("a").last())};
+   }
+   for(const route of routes){
+    await go(root(10)+route+"/");await rail.first().waitFor();await backLink.waitFor();
+    assert.deepEqual(await rail.allTextContents(),["Khám phá kiến thức","Kiến thức SGK","Ví dụ","Lỗi thường gặp"],route);
+    assert.deepEqual(await nav.locator("a").allTextContents(),["Luyện tập","Tự kiểm tra"],route);
+    assert.equal(await backLink.innerText(),"← Tổng quan chương",route);
+    assert.equal(await backLink.evaluate(n=>n.href),base+root(10)+route.slice(0,route.lastIndexOf("/"))+"/",route);
+    assert(await nav.evaluate(n=>n.nextElementSibling?.matches("[data-slm-r3-lesson-back]")),route);
+    for(const theme of ["default","slate"]){
+     await scheme(theme);const ref=reference[theme];
+     assert.deepEqual(await skin(backLink),ref.back,route+" back "+theme);
+     assert.deepEqual(await skin(nav.locator("a").last()),ref.button,route+" button "+theme);
+     for(let j=0;j<4;j++){
+      await rail.nth(j).click();const pane=panes.nth(j);
+      assert(await pane.isVisible(),route+" tab "+j);
+      for(const h of await pane.locator(":scope > h2.thpt-g10-section-heading").all())assert.deepEqual(await skin(h),ref.h2,route+" h2 "+theme);
+      for(const h of await pane.locator(":scope > h3").all())assert.deepEqual(await skin(h),ref.h3,route+" h3 "+theme);
+      if(j===2){
+       const solutions=await pane.locator(".thpt-g10-example-solution").all();assert(solutions.length,route+" solutions");
+       for(const node of solutions)assert.deepEqual(await skin(node),ref.solution,route+" solution "+theme);
+      }
+      if(j===3){
+       const errors=await pane.locator("details.tip").all();assert(errors.length,route+" errors");
+       for(const d of errors){
+        assert(!(await d.evaluate(n=>n.open)),route+" initially closed");
+        assert.deepEqual(await skin(d),ref.error,route+" error "+theme);
+        assert.deepEqual(await skin(d.locator("summary")),ref.summary,route+" summary "+theme);
+       }
+       await errors[0].locator("summary").click();assert(await errors[0].evaluate(n=>n.open));await errors[0].locator("summary").click();
+      }
+     }
+    }
+    await scheme("default");
+   }
+   console.log("PASS R5 six theory pages match ordinary B01 Golden styles",engine,width);
+  }
   // Actual shortcut clicks, not synthetic scrollIntoView or an item URL.
   {
    const routes=[[6,"iii",17],[7,"ii",6],[8,"i",5],[9,"i",3]];
