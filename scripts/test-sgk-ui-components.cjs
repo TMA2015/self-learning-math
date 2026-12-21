@@ -1198,6 +1198,61 @@ async function submit(page,card,item){
    }
   }
   console.log("PASS library landing and read-only skill-map/progress folds",engine,width);
+  if(width===820){
+   // Read back actual R5 membership with isolated, disposable receipt data.
+   const key="toan-thcs-practice-v1",original=await p.evaluate(k=>localStorage.getItem(k),key);
+   const index=await p.locator("#slm-r3-progress-index").evaluate(n=>JSON.parse(n.textContent));
+   const r5=index.sgk.flatMap(g=>g.chapters.filter(c=>c.key.startsWith("R5_")).map(c=>({...c,grade:g.grade})));
+   assert.deepEqual(r5.map(c=>[c.grade,c.key,c.ids.length]),[[10,"R5_EXP",13],[10,"R5_YEAR",34],[11,"R5_EXP",27],[11,"R5_YEAR",41],[12,"R5_EXP",39],[12,"R5_YEAR",21]]);
+   assert.equal(index.sgk.flatMap(g=>g.chapters).flatMap(c=>c.lessons).length,79);
+   const fixture={questions:{},tags:{},observed_signals:[],thpt_submission_receipts:{}};
+   const add=(prefix,id,correct,day)=>{
+    const q=fixture.questions[id]||={attempted:0,correct:0};q.attempted++;q.correct+=Number(correct);
+    fixture.thpt_submission_receipts[prefix+"-"+String(day).padStart(32,"0")]={submitted_at:new Date(Date.UTC(2026,0,day)).toISOString(),items:[{id,correct}]};
+   };
+   const prefix=c=>"thpt-sgk-g"+c.grade+"-"+c.key.toLowerCase().replace(/_/g,"-");
+   for(const [i,c] of r5.entries())add(prefix(c),c.ids[0],true,i+1);
+   const legacy=index.sgk.flatMap(g=>g.chapters.filter(c=>c.key.startsWith("SUPPLEMENT_")).map(c=>({...c,grade:g.grade})))[0];
+   assert(legacy&&legacy.ids.length);
+   add(prefix(legacy),legacy.ids[0],false,1);
+   const ordinary=index.sgk.flatMap(g=>g.chapters.filter(c=>c.key.startsWith("CH")).map(c=>({...c,grade:g.grade})));
+   const shared=ordinary.flatMap(c=>c.lessons.flatMap(l=>l.ids.filter(id=>c.lessons.filter(x=>x.ids.includes(id)).length===1&&index.topic.some(t=>t.ids.includes(id))).map(id=>({c,id})) ))[0];
+   const ordinaryCase=shared||ordinary.flatMap(c=>c.lessons.flatMap(l=>l.ids.filter(id=>c.lessons.filter(x=>x.ids.includes(id)).length===1).map(id=>({c,id}))))[0];
+   assert(ordinaryCase,"Existing unambiguous SGK lesson ID");
+   const topic=shared?index.topic.find(t=>t.ids.includes(shared.id)):index.topic.find(t=>t.ids.length);
+   assert(topic,"Existing Chuyên đề item");
+   add(prefix(ordinaryCase.c),ordinaryCase.id,true,2);
+   add("thpt-"+topic.key.toLowerCase(),shared?shared.id:topic.ids[0],false,3);
+   fixture.questions[ordinaryCase.id].attempted++;
+   try{
+    await p.evaluate(([k,v])=>localStorage.setItem(k,v),[key,JSON.stringify(fixture)]);
+    const saved=await p.evaluate(k=>localStorage.getItem(k),key);
+    await go("thpt-preview/tien-do/");
+    const readback=p.locator("[data-slm-r3-progress]");await readback.waitFor();
+    const sgk=readback.locator('[data-progress-path="sgk"]'),cd=readback.locator('[data-progress-path="topic"]');
+    assert.equal(await sgk.locator('[data-progress-metric="units"] strong').textContent(),"1/79");
+    assert.equal(await sgk.locator('[data-progress-metric="ratio"] strong').textContent(),"7/8");
+    assert.match(await sgk.locator('[data-progress-metric="r5-units"]').textContent(),/6\/6$/);
+    assert.equal(await cd.locator('[data-progress-metric="ratio"] strong').textContent(),"0/1");
+    assert.equal(await sgk.locator("a").getAttribute("href"),r5.at(-1).route);
+    assert((await p.request.get(await sgk.locator("a").evaluate(n=>n.href))).ok(),"R5 latest overview link");
+    assert.match(await readback.textContent(),/1 lượt trả lời trước đây chưa xác định được hành trình/);
+    assert.match(await readback.textContent(),/trước R5/);
+    assert.equal(await p.evaluate(k=>localStorage.getItem(k),key),saved,"Progress must be read-only");
+    await go("thpt-preview/thu-vien/ban-do-ky-nang/");
+    const skill=p.locator("[data-slm-r3-progress]");await skill.waitFor();
+    for(const c of r5){
+     const summary=skill.locator("summary").filter({hasText:new RegExp("^Lớp "+c.grade+" · "+c.title+"$")});
+     assert.equal(await summary.count(),1);
+     const href=await summary.evaluate(n=>n.parentElement.querySelector("a").href);
+     assert((await p.request.get(href)).ok(),"R5 skills overview link");
+    }
+    assert.equal(await p.evaluate(k=>localStorage.getItem(k),key),saved,"Skill map must be read-only");
+   }finally{
+    await p.evaluate(([k,v])=>v===null?localStorage.removeItem(k):localStorage.setItem(k,v),[key,original]);
+   }
+   console.log("PASS R5 progress readback, shared ID separation, history and links",engine,width);
+  }
 
   // Actual CĐ Micro item: shared formative controls, original answer,
   // no evidence before submit, assisted and deliberate new attempt.

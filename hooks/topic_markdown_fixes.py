@@ -1174,6 +1174,24 @@ def _r3_progress_index():
                 m = re.search(r"(?m)^\|\s*`?" + re.escape(skill) + r"`?\s*\|\s*(?:B\d+\s*\|\s*)?([^|\n]+)\|", source)
                 if m and re.search(r"[àáạảãâăèéẹẻẽêìíịỉĩòóọỏõôơùúụủũưỳýỵỷỹđ]", m[1], re.I):
                     labels_by_skill[skill].add(m[1].strip())
+    # R5 chapters have distinct receipt namespaces; Grade 10 R5 routes
+    # also have a lop-10 prefix unlike the ordinary Grade 10 lessons.
+    r5_enabled = _sgk_preview_enabled("SLM_SGK_R5_PREVIEW")
+    r5_overviews = {
+        (10, "R5_EXP"): "lop-10/bo-sung/index.md",
+        (10, "R5_YEAR"): "lop-10/on-tap-cuoi-nam/index.md",
+        (11, "R5_EXP"): "lop-11/bo-sung/index.md",
+        (11, "R5_YEAR"): "lop-11/bo-sung/on-tap-cuoi-nam.md",
+        (12, "R5_EXP"): "lop-12/bo-sung/index.md",
+        (12, "R5_YEAR"): "lop-12/on-tap-cuoi-nam/index.md",
+    }
+
+    def r5_overview_route(grade, key):
+        overview = r5_overviews[grade, key]
+        assert "thpt-preview/sgk/" + overview in nav, overview
+        assert (root / "docs/thpt-preview/sgk" / overview).is_file(), overview
+        return overview.removesuffix("index.md") if overview.endswith("/index.md") else overview.removesuffix(".md") + "/"
+
     for grade in (10, 11, 12):
         prefix = "" if grade == 10 else f"lop-{grade}/"
         pages = root / "docs/thpt-preview/sgk" / prefix
@@ -1186,7 +1204,15 @@ def _r3_progress_index():
             parts = p["collection"].split(":")
             assert parts[:2] == ["SGK", f"G{grade}"], p
             ch = parts[2]
-            if ch == "SUPPLEMENT":
+            route_prefix = prefix
+            if ch in ("R5_EXP", "R5_YEAR"):
+                if not r5_enabled:
+                    continue
+                key = ch
+                title = "Thực hành trải nghiệm" if ch == "R5_EXP" else "Ôn tập cuối năm"
+                route_prefix = ""
+                route = r5_overview_route(grade, ch)
+            elif ch == "SUPPLEMENT":
                 # Existing receipt namespace distinguishes EXP and YEAR.
                 kind = "YEAR" if parts[3] == "YEAR" else "EXP"
                 key = f"SUPPLEMENT_{kind}"
@@ -1199,8 +1225,14 @@ def _r3_progress_index():
                     heading = re.search(r"(?m)^#\s+(.+)$", chapter_file.read_text(encoding="utf-8"))
                     if heading:
                         title = re.sub(r"^(?:Toán|Lớp)\s+\d+\s*·\s*", "", heading[1]).strip()
+            if ch == "SUPPLEMENT" and r5_enabled:
+                title += " (trước R5)"
+                # Keep the historical namespace separate, but link to the
+                # current equivalent overview instead of a retired page.
+                route_prefix = ""
+                route = r5_overview_route(grade, "R5_" + kind)
             group = chapters.setdefault(key, {"key": key, "title": title,
-                "route": "../sgk/" + prefix + route, "ids": set(), "lessons": {}, "skills": {}})
+                "route": "../sgk/" + route_prefix + route, "ids": set(), "lessons": {}, "skills": {}})
             group["ids"].add(ident)
             skill = p.get("skill_id") or p.get("outcome_id")
             for key in ([skill] if skill else items[ident].get("skill_ids", [])):
@@ -1210,7 +1242,7 @@ def _r3_progress_index():
                 label = next(iter(named)) if len(named) == 1 else _R3_SGK_DISPLAY_LABELS.get(key)
                 if label:
                     group["skills"].setdefault(label, set()).add(ident)
-            if ch != "SUPPLEMENT" and re.fullmatch(r"B\d+", parts[3]):
+            if ch.startswith("CH") and re.fullmatch(r"B\d+", parts[3]):
                 n = int(parts[3][1:])
                 lesson = group["lessons"].setdefault(n, {"ids": set()})
                 lesson["ids"].add(ident)
@@ -1225,7 +1257,9 @@ def _r3_progress_index():
                 title = re.sub(r"^Toán\s+\d+\s*·\s*", "", label[1]).strip()
                 lessons.append({"number": n, "title": title, "route": group["route"] + f"bai-{n}/", "ids": sorted(row["ids"])})
             group["lessons"] = lessons
-        order = ["CH"+x for x in ("I","II","III","IV","V","VI","VII","VIII","IX")] + ["SUPPLEMENT_EXP","SUPPLEMENT_YEAR"]
+        order = ["CH"+x for x in ("I","II","III","IV","V","VI","VII","VIII","IX")] + ["R5_EXP","R5_YEAR","SUPPLEMENT_EXP","SUPPLEMENT_YEAR"]
+        if r5_enabled:
+            assert {"R5_EXP", "R5_YEAR"} <= chapters.keys(), ("Missing R5 progress chapter", grade)
         result["sgk"].append({"grade": grade, "chapters": [chapters[k] for k in order if k in chapters]})
     for n in range(1, 23):
         topic = f"CD{n:02d}"
