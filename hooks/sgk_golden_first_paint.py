@@ -1034,8 +1034,52 @@ def _render_w13(output: str, uri: str) -> str:
 })();
 </script></article>""", 1)
 
+
+# R5 already has the signed four headings (including public fragment IDs).
+# Attach the same Golden skin at first paint; do not run lesson-specific
+# renumbering, content transformations or bank setup on these chapter pages.
+_R5_THEORY = {
+    "thpt-preview/sgk/lop-10/bo-sung/ly-thuyet.md",
+    "thpt-preview/sgk/lop-10/on-tap-cuoi-nam/kien-thuc.md",
+    "thpt-preview/sgk/lop-11/bo-sung/ly-thuyet.md",
+    "thpt-preview/sgk/lop-11/bo-sung/on-tap-cuoi-nam/ly-thuyet.md",
+    "thpt-preview/sgk/lop-12/bo-sung/ly-thuyet.md",
+    "thpt-preview/sgk/lop-12/on-tap-cuoi-nam/tram-on-tap.md",
+}
+
+def _render_r5_theory(output: str, uri: str) -> str:
+    headings = re.findall(r'<h2 class="thpt-g10-section-heading" id="[^"]+">([^<]+)</h2>', output)
+    labels = _LABELS.findall(output)
+    navigation = re.compile(
+        r'<nav class="thpt-r4-lesson-tabs" aria-label="Điều hướng chương">'
+        r'<a href="([^"]+)">Tổng quan chương</a>'
+        r'(<a href="[^"]+">Luyện tập</a><a href="[^"]+">Tự kiểm tra</a>)</nav>'
+    )
+    matches = list(navigation.finditer(output))
+    if (output.count(_ARTICLE) != 1 or output.count(_BLOCK) != 4
+            or tuple(headings) != _HEADINGS or len(labels) != 1
+            or tuple(unescape(x).strip() for x in _LABEL.findall(labels[0])) != _EXPECTED
+            or len(matches) != 1):
+        raise RuntimeError("R5 Golden first-paint build contract failed: " + uri)
+    # Same classes as the accepted B01 Golden. Preserve every tab body,
+    # heading anchor and link destination; only the navigation shell changes.
+    result = output.replace(
+        _ARTICLE,
+        '<article class="md-content__inner md-typeset thpt-g10-knowledge-ap1 thpt-g10-first-six-golden">',
+        1,
+    )
+    def nav_markup(match):
+        return ('<div class="thpt-r4-screen">'
+                '<nav class="thpt-r4-lesson-tabs thpt-sgk-lesson-nav" aria-label="Điều hướng chương">'
+                + match[2] + '</nav>'
+                '<p class="slm-r3-lesson-back" data-slm-r3-lesson-back="1"><a href="'
+                + match[1] + '">← Tổng quan chương</a></p></div>')
+    return navigation.sub(nav_markup, result, count=1)
+
 def on_post_page(output, page, config):
     uri = page.file.src_uri
+    if uri in _R5_THEORY:
+        return _render_r5_theory(output, uri)
     if uri in _W13_ROUTES:
         return _render_w13(output, uri)
     if uri in _W12_ROUTES:
