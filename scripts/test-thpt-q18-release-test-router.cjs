@@ -48,6 +48,8 @@ const PUBLISHED_SOURCE="b331317064c84c405c5de8d0a6da9d41e43cc7eb";
 // Approved presentation-only revision #1236. Compare exact old/new blobs;
 // neither these pages nor any directory are exempt from source custody.
 const PUBLISHED_ENTRY_PRESENTATION_PINS=[
+ // Owner's exact R5 progress fallback copy from f22f49c; the page stays locked.
+ ["docs/thpt-preview/tien-do.md","68ff1afb1b51cd13db2378ac16b173b70474752f","77696d80b048c5ee89357d442823c283bdbdb2f4"],
  ["docs/thpt-preview/home.md","4c00522884fa455df42c2a6941417387c90bb3eb","5c78c67aac2674bb667a45715ebb88249268e1e5"],
  ["docs/thpt-preview/huong-dan.md","9231f6b66c6fb8e1aaa39d47e4bd422f2db0db63","f13c1446d69e0f8c5c29ddbc6d4095f26563847d"],
  ["docs/thpt-preview/sgk/lop-11/bo-sung/index.md","1e9facbc305e0fe8ee3daf0d97ba4b64fc04a918","aab14bcec91c0b9b5d02b8b69f64b655924910ec"],
