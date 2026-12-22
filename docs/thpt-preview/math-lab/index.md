@@ -7,8 +7,9 @@ hide:
 <div class="ml-catalog" data-math-lab-catalog>
 <p class="ml-overline">SELF-LEARNING MATH · KHÁM PHÁ TƯƠNG TÁC</p>
 <h1>Math Lab</h1>
-<p class="ml-model-desc">25 mô hình tương tác giúp bạn quan sát đồ thị, hình học và xác suất. Tìm theo mạch kiến thức hoặc theo lớp, từ cơ bản đến nâng cao.</p>
-<p class="ml-note">22 mô hình hỗ trợ các chuyên đề và 3 mô hình bổ trợ SGK Toán 11. Các mô hình không chấm điểm và không thay thế hành trình học SGK/Chuyên đề. Chọn một mô hình để mở toàn trang, cuộn bình thường; trang mô hình giữ nguyên giới thiệu, hướng dẫn và nút quay về Math Lab ở đầu/cuối trang.</p>
+<p class="ml-model-desc">36 mô hình THCS và 25 mô hình THPT giúp bạn khám phá Toán bằng thao tác và hình ảnh. Chọn cấp học rồi tìm theo mạch kiến thức hoặc theo lớp.</p>
+<p class="ml-note">Các mô hình không chấm điểm và không thay thế bài học. Mô hình THCS có liên kết về bài SGK liên quan.</p>
+<fieldset class="ml-modes"><legend>Cấp học</legend><button type="button" data-ml-level-filter="thcs" aria-pressed="false">THCS · Lớp 6–9</button><button type="button" data-ml-level-filter="thpt" aria-pressed="true">THPT · Lớp 10–12</button></fieldset>
 <div class="ml-tools"><fieldset class="ml-modes"><legend>Sắp xếp mô hình</legend><button type="button" data-ml-mode="topic" aria-pressed="true">Theo mạch kiến thức</button><button type="button" data-ml-mode="grade" aria-pressed="false">Theo lớp học</button></fieldset><label for="ml-find">Tìm mô hình<input id="ml-find" type="search" placeholder="Ví dụ: parabol, xác suất, lớp 11…" data-ml-search></label><p data-ml-count role="status" aria-live="polite">25 mô hình</p></div>
 <div class="ml-grid" data-ml-grid>
 <a class="ml-card" data-ml-card data-group="algebra" data-grade="10" data-order="1" href="models/slm-top01-truth-01/"><span class="ml-label">CĐ01</span><strong>Mô hình chân trị</strong><span class="ml-desc">Khám phá giá trị đúng và sai của các mệnh đề.</span><span class="ml-action">Khám phá mô hình →</span></a>
@@ -36,6 +37,6 @@ hide:
 <a class="ml-card" data-ml-card data-group="calculus" data-grade="11" data-order="23" href="models/slm-sgk-g11-b03-sincos/"><span class="ml-label">SGK · 11 · Bài 3</span><strong>Đồ thị sin và cos</strong><span class="ml-desc">Quan sát đồ thị và tính tuần hoàn của sin, cos.</span><span class="ml-action">Khám phá mô hình →</span></a>
 <a class="ml-card" data-ml-card data-group="calculus" data-grade="11" data-order="24" href="models/slm-sgk-g11-b03-tancot/"><span class="ml-label">SGK · 11 · Bài 3</span><strong>Đồ thị tan và cot</strong><span class="ml-desc">Quan sát chu kì và các tiệm cận của tan, cot.</span><span class="ml-action">Khám phá mô hình →</span></a>
 <a class="ml-card" data-ml-card data-group="calculus" data-grade="11" data-order="25" href="models/slm-sgk-g11-b04-trigeq/"><span class="ml-label">SGK · 11 · Bài 4</span><strong>Phương trình lượng giác cơ bản</strong><span class="ml-desc">Khám phá sự lặp lại của các nghiệm lượng giác.</span><span class="ml-action">Khám phá mô hình →</span></a>
+<!-- MATH_LAB_THCS_CARDS -->
 </div>
-<p class="ml-note">Liên kết từ các bài SGK và chuyên đề sẽ được bổ sung khi từng bài được nghiệm thu và phát hành.</p>
 </div>

@@ -186,7 +186,22 @@ function exactR5(rows){
 const R5_PROGRESS_FILES=new Set(["README.md","docs/index.md","docs/thpt-preview/tien-do.md",
  "docs/assets/javascripts/thpt-topic01-release-tabs-v1.js","hooks/topic_markdown_fixes.py",
  "scripts/test-sgk-ui-components.cjs","scripts/test-thpt-q18-release-test-router.cjs",QA_DRIVER]);
+const MATH_LAB_R11 = new Map([
+ ...["docs/assets/javascripts/math-lab-library-v1.js","docs/thcs/index.md",
+    "docs/thpt-preview/math-lab/index.md","hooks/math_lab_full_page.py",
+    "scripts/test-sgk-ui-components.cjs","scripts/test-thpt-q18-release-test-router.cjs",QA_DRIVER].map(p=>[p,"M"]),
+ ...["scripts/math-lab-thcs-r11.json","scripts/test-math-lab-thcs-r11.py",
+    ...[..."ABC"].flatMap(g=>Array.from({length:12},(_,n)=>
+      "docs/assets/math-lab/models/thcs/"+g+String(n+1).padStart(2,"0")+".html"))].map(p=>[p,"A"])
+]);
 function classify(rows){
+ if(rows.some(([,f])=>f==="scripts/math-lab-thcs-r11.json"||f.startsWith("docs/assets/math-lab/models/thcs/")||f==="hooks/math_lab_full_page.py")){
+  const exact=rows.length===MATH_LAB_R11.size&&new Set(rows.map(([,f])=>f)).size===rows.length&&
+   rows.every(([status,f])=>MATH_LAB_R11.get(f)===status);
+  return exact?{scope:"SHARED_UI",deploy:true,mathLabR11:true}:
+   {scope:"HOLD_SOURCE",deploy:false,reason:"Math Lab R1.1 requires the exact isolated catalog/36-model footprint"};
+ }
+
  if(rows.some(([,f])=>f==="docs/thpt-preview/tien-do.md")){
   const exact=rows.length===R5_PROGRESS_FILES.size&&new Set(rows.map(([,f])=>f)).size===rows.length&&
    rows.every(([status,f])=>status==="M"&&R5_PROGRESS_FILES.has(f));
@@ -261,6 +276,14 @@ function checkWorkflowInventory(){
 }
 function selfTest(){
  const r5Progress=[...R5_PROGRESS_FILES].map(f=>["M",f]);
+ const labR11=[...MATH_LAB_R11].map(([f,action])=>[action,f]);
+ assert.deepEqual(classify(labR11),{scope:"SHARED_UI",deploy:true,mathLabR11:true});
+ for(const [n,[,f]] of labR11.entries()){
+  assert(classify(labR11.filter((_,i)=>i!==n)).scope.startsWith("HOLD"),f);
+  assert(classify(labR11.map((row,i)=>i===n?["D",f]:row)).scope.startsWith("HOLD"),f);
+ }
+ for(const extra of [["M","docs/assets/math-lab/models/SLM-TOP01-TRUTH-01.html"],["M","docs/assets/javascripts/learner-evidence-v1.js"],labR11[0]])
+  assert(classify([...labR11,extra]).scope.startsWith("HOLD"),extra[1]);
  assert.deepEqual(classify(r5Progress),{scope:"LEARNER_PROGRESS",deploy:true,r5Progress:true});
  for(let i=0;i<r5Progress.length;i++){
   assert.notEqual(classify(r5Progress.filter((_,j)=>i!==j)).r5Progress,true);
@@ -662,6 +685,10 @@ function source(base,head){
  run("node",["scripts/test-thpt-q18-release-test-router.cjs","--self-test-published-source"]);
  run("node",["scripts/test-thpt-q18-release-test-router.cjs","--published-source"]);
  if(p.scope==="CLASS_REVIEW")run("python3",["scripts/build-thcs-class-review.py"]);
+ if(p.mathLabR11){
+  run("node",["scripts/test-math-lab-25-release-intake.cjs"]);
+  run("python3",["scripts/test-math-lab-thcs-r11.py","source"]);
+ }
  if(p.scope==="LEARNER_PROGRESS")run("node",["scripts/test-math-progress-backup-v1.js"]);
  if(p.scope==="THCS_TOPIC")topicSource(base,p.rows);
  console.log("PASS source custody, current READY manifests and V2 handoffs");
@@ -885,6 +912,10 @@ function build(base,head,dir){
  if(p.scope==="CLASS_REVIEW")run("python3",["scripts/build-thcs-class-review.py","--site"]);
  for(const f of ["thpt-protected-readiness-v1.js","thpt-formative-exposure-v1.js"])assert(!fs.existsSync(path.join(root,"site/assets/javascripts",f)),"Private JS in artifact "+f);
  run("python3",["-c",artifactCheck],{...process.env,SLM_REQUIRE_PROGRESS_DETAILS:p.scope==="LEARNER_PROGRESS"?"1":"0",SLM_APPROVED_G10_YEAR_END:supplementRedo(p.rows)?"1":"0",SLM_APPROVED_R5:p.r5?"1":"0",SLM_APPROVED_R5_PROGRESS:p.r5Progress?"1":"0",SLM_QA_DIR:path.resolve(dir),SLM_SGK_KNOWLEDGE_PINS:JSON.stringify(p.scope==="THCS_SGK_KNOWLEDGE"?Object.fromEntries(sgkBlobReplacements(p,sgkLessons(p.rows))):{})});
+ if(p.mathLabR11){
+  run("node",["scripts/test-math-lab-25-release-intake.cjs","--built"]);
+  run("python3",["scripts/test-math-lab-thcs-r11.py","build"]);
+ }
  topicArtifact();
  if(p.scope==="THCS_SGK_KNOWLEDGE")checkSgkKnowledgeArtifact(p);
  if(p.scope==="THCS_TOPIC"){run("node",["scripts/test-math-knowledge-entrance10-r20.js"]);run("node",["scripts/test-readiness-coverage-post-wave1-r1.js"]);}
@@ -961,6 +992,7 @@ async function browser(base,head,dir){
   run("node",["scripts/test-thpt-r4-preview-browser.js","--thcs-ui"],{...process.env,SLM_UI_ENGINE:engine});
   run("node",["scripts/qa-thpt-exercise-release.cjs","canonical-boundary",engine]);
   if(p.r5)run("python3",["scripts/test-sgk-r5-browser.py",engine,dir]);
+  if(p.mathLabR11)run("python3",["scripts/test-math-lab-thcs-r11.py",engine]);
  }
  // The current product contract is not a historic source-locked batch test.
  // Check actual representative Topic rendering using current assembled site.

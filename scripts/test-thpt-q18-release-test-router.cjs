@@ -48,6 +48,8 @@ const PUBLISHED_SOURCE="b331317064c84c405c5de8d0a6da9d41e43cc7eb";
 // Approved presentation-only revision #1236. Compare exact old/new blobs;
 // neither these pages nor any directory are exempt from source custody.
 const PUBLISHED_ENTRY_PRESENTATION_PINS=[
+ // Math Lab THCS R1.1: pin the exact shared catalog copy and level filter.
+ ["docs/thpt-preview/math-lab/index.md","080755cb3b8db96a7ef1f0231e319e921be1c9ce","0c9c3e0c0a5d82744d7bdb76f0da0e27b3c0b21f"],
  // Owner's exact R5 progress fallback copy from f22f49c; the page stays locked.
  ["docs/thpt-preview/tien-do.md","68ff1afb1b51cd13db2378ac16b173b70474752f","77696d80b048c5ee89357d442823c283bdbdb2f4"],
  ["docs/thpt-preview/home.md","4c00522884fa455df42c2a6941417387c90bb3eb","5c78c67aac2674bb667a45715ebb88249268e1e5"],

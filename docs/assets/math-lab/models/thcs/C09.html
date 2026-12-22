@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>C09 · Đo chiều cao và khoảng cách</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --slm-bg: #fff;
+      --slm-header: #eaf4fa;
+      --slm-canvas: #fafdff;
+      --slm-border: #c7dfe9;
+      --slm-ink: #183b54;
+      --slm-muted: #50697b;
+      --slm-blue: #1687b4;
+      --slm-green: #218f73;
+      --slm-orange: #e9922a;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 16px;
+      background: var(--slm-bg);
+      color: var(--slm-ink);
+      font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+    }
+    .slm-wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      border: 1px solid var(--slm-border);
+      border-radius: 16px;
+      overflow: hidden;
+      background: var(--slm-bg);
+    }
+    header {
+      background: var(--slm-header);
+      padding: 18px 22px;
+      border-bottom: 1px solid var(--slm-border);
+    }
+    .kicker {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--slm-blue);
+      letter-spacing: 0.02em;
+      margin-bottom: 4px;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(1.3rem, 2.5vw, 1.7rem);
+      line-height: 1.25;
+      color: var(--slm-ink);
+    }
+    main { padding: 18px 22px 22px; display: grid; gap: 16px; }
+    .lead, .predict, .apply-box, .conclude-box {
+      padding: 12px 15px;
+      border-radius: 12px;
+      border: 1px solid var(--slm-border);
+      background: var(--slm-canvas);
+    }
+    .predict { border-left: 4px solid var(--slm-orange); }
+    .apply-box { border-left: 4px solid var(--slm-green); }
+    .conclude-box { border-left: 4px solid var(--slm-blue); background: var(--slm-header); }
+    .lab-grid {
+      display: grid;
+      grid-template-columns: 310px 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+    @media (max-width: 780px) {
+      .lab-grid { grid-template-columns: 1fr; }
+    }
+    .controls {
+      display: grid;
+      gap: 12px;
+      padding: 14px;
+      border: 1px solid var(--slm-border);
+      border-radius: 12px;
+      background: var(--slm-canvas);
+    }
+    .mode-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    button {
+      min-height: 42px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--slm-border);
+      background: #fff;
+      color: var(--slm-ink);
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:hover { border-color: var(--slm-blue); }
+    button:focus-visible, input:focus-visible, summary:focus-visible {
+      outline: 3px solid var(--slm-orange);
+      outline-offset: 2px;
+    }
+    button.active {
+      background: var(--slm-blue);
+      color: #fff;
+      border-color: var(--slm-blue);
+    }
+    button.secondary {
+      background: var(--slm-header);
+    }
+    .ctrl-group { display: grid; gap: 4px; }
+    .ctrl-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      font-size: 0.95rem;
+    }
+    .ctrl-val {
+      font-weight: 700;
+      color: var(--slm-blue);
+      font-variant-numeric: tabular-nums;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--slm-blue);
+      min-height: 28px;
+    }
+    .stage {
+      border: 1px solid var(--slm-border);
+      border-radius: 12px;
+      background: var(--slm-canvas);
+      padding: 10px;
+    }
+    svg { width: 100%; height: auto; display: block; }
+    .result-box {
+      padding: 12px 15px;
+      border-radius: 12px;
+      border: 1px solid var(--slm-border);
+      background: #fff;
+      display: grid;
+      gap: 6px;
+    }
+    .result-main {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--slm-ink);
+    }
+    .metrics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      color: var(--slm-muted);
+      font-size: 0.95rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .metrics strong { color: var(--slm-ink); }
+    .warn {
+      color: #9a4b00;
+      background: #fff6e9;
+      border: 1px solid #f4c686;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.92rem;
+    }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    details {
+      border: 1px solid var(--slm-border);
+      border-radius: 12px;
+      background: #fff;
+      padding: 10px 14px;
+    }
+    summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--slm-blue);
+      min-height: 32px;
+      display: flex;
+      align-items: center;
+    }
+    .compare-body { margin-top: 8px; color: var(--slm-ink); display: grid; gap: 6px; }
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 2px;
+      font-size: 0.9em;
+      line-height: 1.1;
+    }
+    .frac > span:first-child { border-bottom: 1px solid currentColor; padding: 0 4px; }
+    .frac > span:last-child { padding: 0 4px; }
+    .muted { color: var(--slm-muted); font-size: 0.92rem; }
+  </style>
+</head>
+<body>
+  <div class="slm-wrap">
+    <header>
+      <div class="kicker">SLM Math Lab THCS · C09 · Lớp 9, Ch. IV</div>
+      <h1>Đo chiều cao và khoảng cách</h1>
+    </header>
+    <main>
+      <p class="lead">Quan sát cách tam giác vuông và tỉ số lượng giác giúp đo chiều cao vật thể hoặc khoảng cách ngang mà không cần trèo lên đo trực tiếp.</p>
+      <div class="predict"><strong>Dự đoán:</strong> Nếu bạn đứng cách gốc cây đúng 10 m, tầm mắt cao 1,5 m và nhìn lên ngọn cây theo góc nâng 45° so với phương ngang, chiều cao cây là bao nhiêu?</div>
+
+      <section class="lab-grid" aria-label="Khu vực tương tác">
+        <div class="controls">
+          <div class="mode-row" role="group" aria-label="Chế độ đo">
+            <button type="button" id="modeHeight" class="active" aria-pressed="true">Tìm chiều cao</button>
+            <button type="button" id="modeDist" aria-pressed="false">Tìm khoảng cách</button>
+          </div>
+
+          <div class="ctrl-group" id="groupD">
+            <div class="ctrl-head">
+              <label for="sliderD">Khoảng cách ngang <em>d</em></label>
+              <span class="ctrl-val" id="valD">10 m</span>
+            </div>
+            <input type="range" id="sliderD" min="5" max="50" step="0.5" value="10" />
+          </div>
+
+          <div class="ctrl-group" id="groupH" hidden>
+            <div class="ctrl-head">
+              <label for="sliderH">Chiều cao vật <em>h</em></label>
+              <span class="ctrl-val" id="valH">11,5 m</span>
+            </div>
+            <input type="range" id="sliderH" min="2" max="60" step="0.5" value="11.5" />
+          </div>
+
+          <div class="ctrl-group">
+            <div class="ctrl-head">
+              <label for="sliderTheta">Góc nâng <em>θ</em> (so với phương ngang)</label>
+              <span class="ctrl-val" id="valTheta">45°</span>
+            </div>
+            <input type="range" id="sliderTheta" min="5" max="80" step="1" value="45" />
+          </div>
+
+          <div class="ctrl-group">
+            <div class="ctrl-head">
+              <label for="sliderE">Độ cao mắt <em>e</em></label>
+              <span class="ctrl-val" id="valE">1,5 m</span>
+            </div>
+            <input type="range" id="sliderE" min="0" max="2" step="0.1" value="1.5" />
+          </div>
+
+          <div class="btn-row">
+            <button type="button" id="presetApply" class="secondary">Mẫu vận dụng</button>
+            <button type="button" id="btnReset">Đặt lại</button>
+          </div>
+          <p class="muted" style="margin:0;">Lưu ý: Mô hình giả sử mặt đất bằng phẳng. Góc <em>θ</em> luôn đo từ tia nằm ngang ngang tầm mắt, tránh 0° và 90°.</p>
+        </div>
+
+        <div class="stage">
+          <svg id="scene" viewBox="0 0 600 370" role="img" aria-label="Minh họa tam giác vuông đo chiều cao và khoảng cách"></svg>
+        </div>
+      </section>
+
+      <section class="result-box" aria-live="polite" id="resultBox">
+        <div class="result-main" id="resultMain"></div>
+        <div class="metrics" id="resultMetrics"></div>
+        <div class="warn" id="resultWarn" hidden></div>
+      </section>
+
+      <div class="apply-box">
+        <strong>Vận dụng:</strong> Đặt <em>d</em> = 10 m, <em>θ</em> = 45°, <em>e</em> = 1,5 m. Tính chiều cao cây <em>h</em> = <em>e</em> + <em>d</em> · tan <em>θ</em>. Sau đó chuyển sang chế độ <em>Tìm khoảng cách</em> với <em>h</em> = 11,5 m, <em>e</em> = 1,5 m, <em>θ</em> = 45° để kiểm tra ngược lại.
+      </div>
+
+      <details>
+        <summary>Đối chiếu</summary>
+        <div class="compare-body">
+          <p style="margin:0;">Khi <em>d</em> = 10 m, <em>θ</em> = 45°, <em>e</em> = 1,5 m: vì tan 45° = 1 nên phần cao trên tầm mắt là Δ<em>h</em> = 10 × 1 = 10 m. Cộng độ cao mắt được <strong><em>h</em> = 1,5 + 10 = 11,5 m</strong>.</p>
+          <p style="margin:0;">Kiểm soát các tỉ số trong tam giác vuông tại chân đường cao ngang tầm mắt:
+            sin <em>θ</em> = <span class="frac"><span>Δ<em>h</em></span><span><em>L</em></span></span>,
+            cos <em>θ</em> = <span class="frac"><span><em>d</em></span><span><em>L</em></span></span>,
+            tan <em>θ</em> = <span class="frac"><span>Δ<em>h</em></span><span><em>d</em></span></span>,
+            trong đó <em>L</em> là độ dài đường ngắm (cạnh huyền).
+          </p>
+          <p style="margin:0;">Ghi chú: <em>d</em> là <strong>khoảng cách ngang</strong>, không phải đường ngắm <em>L</em>. Nếu mặt đất bị dốc mà chưa hiệu chỉnh độ chênh cao độ, công thức này không còn đúng.</p>
+        </div>
+      </details>
+
+      <div class="conclude-box">
+        <strong>Kết luận:</strong> Trong tam giác vuông lập bởi đường nằm ngang tầm mắt, phần thẳng đứng Δ<em>h</em> và đường ngắm <em>L</em>, ta có <em>h</em> = <em>e</em> + <em>d</em> · tan <em>θ</em> và (khi <em>h</em> &gt; <em>e</em>) <em>d</em> = <span class="frac"><span><em>h</em> − <em>e</em></span><span>tan <em>θ</em></span></span>. Luôn đổi góc từ độ sang radian khi tính hàm lượng giác bằng máy tính.
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const nf1 = new Intl.NumberFormat("vi-VN", { maximumFractionDigits: 1 });
+      const nf2 = new Intl.NumberFormat("vi-VN", { maximumFractionDigits: 2 });
+      const nf3 = new Intl.NumberFormat("vi-VN", { maximumFractionDigits: 3 });
+
+      const state = {
+        mode: "height", // "height" | "distance"
+        d: 10,
+        h: 11.5,
+        theta: 45,
+        e: 1.5
+      };
+
+      const el = {
+        modeHeight: document.getElementById("modeHeight"),
+        modeDist: document.getElementById("modeDist"),
+        groupD: document.getElementById("groupD"),
+        groupH: document.getElementById("groupH"),
+        sliderD: document.getElementById("sliderD"),
+        sliderH: document.getElementById("sliderH"),
+        sliderTheta: document.getElementById("sliderTheta"),
+        sliderE: document.getElementById("sliderE"),
+        valD: document.getElementById("valD"),
+        valH: document.getElementById("valH"),
+        valTheta: document.getElementById("valTheta"),
+        valE: document.getElementById("valE"),
+        presetApply: document.getElementById("presetApply"),
+        btnReset: document.getElementById("btnReset"),
+        scene: document.getElementById("scene"),
+        resultMain: document.getElementById("resultMain"),
+        resultMetrics: document.getElementById("resultMetrics"),
+        resultWarn: document.getElementById("resultWarn")
+      };
+
+      function degToRad(deg) { return (deg * Math.PI) / 180; }
+
+      function compute(params) {
+        const rad = degToRad(params.theta);
+        const s = Math.sin(rad);
+        const c = Math.cos(rad);
+        const t = Math.tan(rad);
+        if (params.theta <= 0 || params.theta >= 90) {
+          return { valid: false, reason: "Góc nâng θ phải nằm trong khoảng (0°; 90°)." };
+        }
+        if (params.mode === "height") {
+          const deltaH = params.d * t;
+          const h = params.e + deltaH;
+          const L = params.d / c;
+          return { valid: true, d: params.d, h, e: params.e, deltaH, L, theta: params.theta, s, c, t };
+        } else {
+          if (params.h <= params.e) {
+            return {
+              valid: false,
+              reason: "Chiều cao vật h phải lớn hơn độ cao mắt e để góc nâng θ > 0°.",
+              d: 0, h: params.h, e: params.e, deltaH: 0, L: 0, theta: params.theta, s, c, t
+            };
+          }
+          const deltaH = params.h - params.e;
+          const d = deltaH / t;
+          const L = deltaH / s;
+          return { valid: true, d, h: params.h, e: params.e, deltaH, L, theta: params.theta, s, c, t };
+        }
+      }
+
+      function svgEl(tag, attrs, text) {
+        const node = document.createElementNS("http://www.w3.org/2000/svg", tag);
+        if (attrs) {
+          for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, String(v));
+        }
+        if (text !== undefined) node.textContent = text;
+        return node;
+      }
+
+      function renderScene(res) {
+        const svg = el.scene;
+        svg.innerHTML = "";
+        const W = 600, H = 370;
+        const groundY = 315;
+        const leftX = 90;
+        const rightLimit = 515;
+        const topLimit = 46;
+
+        // Ground
+        svg.appendChild(svgEl("rect", { x: 0, y: groundY, width: W, height: H - groundY, fill: "#eaf4fa" }));
+        svg.appendChild(svgEl("line", { x1: 24, y1: groundY, x2: W - 24, y2: groundY, stroke: "#183b54", "stroke-width": 2.5 }));
+        svg.appendChild(svgEl("text", { x: W - 30, y: groundY + 20, "text-anchor": "end", fill: "#50697b", "font-size": 12 }, "Mặt đất nằm ngang"));
+
+        if (!res.valid) {
+          svg.appendChild(svgEl("text", { x: W / 2, y: 170, "text-anchor": "middle", fill: "#9a4b00", "font-size": 16, "font-weight": 700 }, "Điều chỉnh h > e để dựng tam giác góc nâng."));
+          return;
+        }
+
+        // Dynamic scale so diagram always fits cleanly
+        const maxD = Math.max(res.d, 1);
+        const maxH = Math.max(res.h, 1);
+        const scaleX = (rightLimit - leftX - 20) / maxD;
+        const scaleY = (groundY - topLimit) / maxH;
+        const scale = Math.min(scaleX, scaleY);
+
+        const dPx = Math.max(95, Math.min(rightLimit - leftX, res.d * scale));
+        const hPx = Math.max(40, Math.min(groundY - topLimit, res.h * scale));
+        const ePx = Math.max(0, Math.min(hPx - 16, (res.e / res.h) * hPx));
+
+        const objX = leftX + dPx;
+        const eyeY = groundY - ePx;
+        const topY = groundY - hPx;
+
+        // Observer stick figure
+        if (ePx >= 12) {
+          svg.appendChild(svgEl("line", { x1: leftX, y1: groundY, x2: leftX, y2: eyeY + 6, stroke: "#50697b", "stroke-width": 3 }));
+          svg.appendChild(svgEl("circle", { cx: leftX, cy: eyeY, r: 6, fill: "#e9922a", stroke: "#183b54", "stroke-width": 1.5 }));
+        } else {
+          svg.appendChild(svgEl("circle", { cx: leftX, cy: eyeY, r: 5.5, fill: "#e9922a", stroke: "#183b54", "stroke-width": 1.5 }));
+        }
+        svg.appendChild(svgEl("text", { x: leftX - 10, y: eyeY - 12, "text-anchor": "middle", fill: "#183b54", "font-size": 12, "font-weight": 700 }, "Mắt"));
+
+        // Building/tree pole (object height)
+        svg.appendChild(svgEl("rect", { x: objX - 6, y: topY, width: 12, height: hPx, fill: "#c7dfe9", stroke: "#183b54", "stroke-width": 1.2, rx: 3 }));
+        // Crown hint
+        svg.appendChild(svgEl("circle", { cx: objX, cy: topY + 6, r: 10, fill: "#218f73", opacity: "0.28" }));
+        svg.appendChild(svgEl("circle", { cx: objX, cy: topY, r: 4.5, fill: "#218f73" }));
+
+        // Right triangle fill
+        const triPoints = `${leftX},${eyeY} ${objX},${eyeY} ${objX},${topY}`;
+        svg.appendChild(svgEl("polygon", { points: triPoints, fill: "#1687b4", opacity: "0.10" }));
+
+        // Horizontal line (d)
+        svg.appendChild(svgEl("line", { x1: leftX, y1: eyeY, x2: objX, y2: eyeY, stroke: "#1687b4", "stroke-width": 2.5, "stroke-dasharray": "6 4" }));
+        // Vertical line (delta h)
+        svg.appendChild(svgEl("line", { x1: objX, y1: eyeY, x2: objX, y2: topY, stroke: "#218f73", "stroke-width": 3 }));
+        // Sight line (L)
+        svg.appendChild(svgEl("line", { x1: leftX, y1: eyeY, x2: objX, y2: topY, stroke: "#e9922a", "stroke-width": 2.8 }));
+
+        // Right angle marker
+        const ra = 12;
+        svg.appendChild(svgEl("polyline", {
+          points: `${objX - ra},${eyeY} ${objX - ra},${eyeY - ra} ${objX},${eyeY - ra}`,
+          fill: "none",
+          stroke: "#183b54",
+          "stroke-width": 1.8
+        }));
+
+        // Angle arc for theta
+        const arcR = Math.min(46, Math.max(24, dPx * 0.28));
+        const visualAngle = Math.atan2(eyeY - topY, objX - leftX);
+        const ax = leftX + arcR * Math.cos(visualAngle);
+        const ay = eyeY - arcR * Math.sin(visualAngle);
+        const arcPath = `M ${leftX + arcR} ${eyeY} A ${arcR} ${arcR} 0 0 0 ${ax} ${ay}`;
+        svg.appendChild(svgEl("path", { d: arcPath, fill: "none", stroke: "#e9922a", "stroke-width": 2.4 }));
+        const midA = visualAngle / 2;
+        svg.appendChild(svgEl("text", {
+          x: leftX + (arcR + 18) * Math.cos(midA),
+          y: eyeY - (arcR + 14) * Math.sin(midA) + 4,
+          fill: "#9a4b00",
+          "font-size": 13,
+          "font-weight": 700
+        }, `θ = ${nf1.format(res.theta)}°`));
+
+        // Eye height e dimension
+        if (ePx > 4) {
+          svg.appendChild(svgEl("line", { x1: leftX - 24, y1: groundY, x2: leftX - 24, y2: eyeY, stroke: "#50697b", "stroke-width": 1.5 }));
+          svg.appendChild(svgEl("text", { x: leftX - 30, y: (groundY + eyeY) / 2 + 4, "text-anchor": "end", fill: "#50697b", "font-size": 12 }, `e = ${nf1.format(res.e)} m`));
+        }
+
+        // Labels
+        svg.appendChild(svgEl("text", {
+          x: (leftX + objX) / 2,
+          y: eyeY + 18,
+          "text-anchor": "middle",
+          fill: "#1687b4",
+          "font-size": 13,
+          "font-weight": 700
+        }, `d = ${nf2.format(res.d)} m`));
+
+        svg.appendChild(svgEl("text", {
+          x: objX + 12,
+          y: (eyeY + topY) / 2 + 4,
+          fill: "#218f73",
+          "font-size": 13,
+          "font-weight": 700
+        }, `Δh = ${nf2.format(res.deltaH)} m`));
+
+        const midX = (leftX + objX) / 2;
+        const midY = (eyeY + topY) / 2;
+        svg.appendChild(svgEl("text", {
+          x: midX - 10,
+          y: midY - 12,
+          "text-anchor": "end",
+          fill: "#9a4b00",
+          "font-size": 12.5,
+          "font-weight": 700
+        }, `L = ${nf2.format(res.L)} m`));
+
+        svg.appendChild(svgEl("text", {
+          x: objX,
+          y: topY - 12,
+          "text-anchor": "middle",
+          fill: "#183b54",
+          "font-size": 13,
+          "font-weight": 700
+        }, `h = ${nf2.format(res.h)} m`));
+
+        // Legend note
+        svg.appendChild(svgEl("text", { x: 24, y: 26, fill: "#50697b", "font-size": 12 }, "Δh = h − e (cạnh đối) · d (cạnh kề) · L (cạnh huyền / đường ngắm)"));
+      }
+
+      function update() {
+        el.modeHeight.classList.toggle("active", state.mode === "height");
+        el.modeHeight.setAttribute("aria-pressed", String(state.mode === "height"));
+        el.modeDist.classList.toggle("active", state.mode === "distance");
+        el.modeDist.setAttribute("aria-pressed", String(state.mode === "distance"));
+        el.groupD.hidden = state.mode !== "height";
+        el.groupH.hidden = state.mode !== "distance";
+
+        el.sliderD.value = String(state.d);
+        el.sliderH.value = String(state.h);
+        el.sliderTheta.value = String(state.theta);
+        el.sliderE.value = String(state.e);
+
+        el.valD.textContent = `${nf1.format(state.d)} m`;
+        el.valH.textContent = `${nf1.format(state.h)} m`;
+        el.valTheta.textContent = `${nf1.format(state.theta)}°`;
+        el.valE.textContent = `${nf1.format(state.e)} m`;
+
+        const res = compute(state);
+        renderScene(res);
+
+        if (!res.valid) {
+          el.resultMain.textContent = "Chưa thể tính khoảng cách ngang hợp lệ.";
+          el.resultMetrics.innerHTML = "";
+          el.resultWarn.hidden = false;
+          el.resultWarn.textContent = res.reason;
+          return;
+        }
+        el.resultWarn.hidden = true;
+        if (state.mode === "height") {
+          el.resultMain.textContent = `Chiều cao vật h = ${nf2.format(res.h)} m (Δh = ${nf2.format(res.deltaH)} m + e = ${nf1.format(res.e)} m)`;
+        } else {
+          el.resultMain.textContent = `Khoảng cách ngang d = ${nf2.format(res.d)} m`;
+        }
+        el.resultMetrics.innerHTML =
+          `<span>Đường ngắm <strong>L = ${nf2.format(res.L)} m</strong></span>` +
+          `<span>sin ${nf1.format(res.theta)}° = <strong>${nf3.format(res.s)}</strong></span>` +
+          `<span>cos ${nf1.format(res.theta)}° = <strong>${nf3.format(res.c)}</strong></span>` +
+          `<span>tan ${nf1.format(res.theta)}° = <strong>${nf3.format(res.t)}</strong></span>`;
+      }
+
+      el.modeHeight.addEventListener("click", () => { state.mode = "height"; update(); });
+      el.modeDist.addEventListener("click", () => { state.mode = "distance"; update(); });
+      el.sliderD.addEventListener("input", (e) => { state.d = Number(e.target.value); update(); });
+      el.sliderH.addEventListener("input", (e) => { state.h = Number(e.target.value); update(); });
+      el.sliderTheta.addEventListener("input", (e) => { state.theta = Number(e.target.value); update(); });
+      el.sliderE.addEventListener("input", (e) => { state.e = Number(e.target.value); update(); });
+      el.presetApply.addEventListener("click", () => {
+        state.mode = "height"; state.d = 10; state.theta = 45; state.e = 1.5; state.h = 11.5; update();
+      });
+      el.btnReset.addEventListener("click", () => {
+        document.querySelectorAll("details").forEach(d => {d.open=false;});
+        state.mode = "height"; state.d = 10; state.theta = 45; state.e = 1.5; state.h = 11.5; update();
+      });
+
+      window.__C09 = { compute };
+      update();
+    })();
+  </script>
+</body>
+</html>

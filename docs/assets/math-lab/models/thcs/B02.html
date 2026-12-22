@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>B02 · Góc tạo bởi hai đường thẳng — Math Lab THCS</title>
+<style>
+:root{color-scheme:light;--slm-bg:#fff;--slm-header:#eaf4fa;--slm-canvas:#fafdff;--slm-border:#c7dfe9;--slm-ink:#183b54;--slm-muted:#50697b;--slm-blue:#1687b4;--slm-green:#218f73;--slm-orange:#e9922a;font:16px/1.6 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:var(--slm-ink);background:var(--slm-bg)}
+*{box-sizing:border-box}
+body{margin:0;padding:10px}
+main{max-width:920px;margin:auto}
+.lab{border:1px solid var(--slm-border);border-radius:16px;overflow:hidden;background:#fff}
+header{background:var(--slm-header);padding:17px 20px}
+h1{font-size:clamp(1.3rem,2.5vw,1.7rem);line-height:1.3;margin:0 0 6px}
+p{margin:7px 0}
+.content{padding:17px 20px}
+.meta{font-size:.88rem;color:var(--slm-muted);margin:0 0 4px}
+.mode-row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+button{font:inherit;min-height:42px;background:var(--slm-header);color:var(--slm-ink);border:1px solid var(--slm-border);border-radius:10px;padding:7px 12px;cursor:pointer}
+button[aria-pressed=true]{background:var(--slm-blue);color:#fff;border-color:var(--slm-blue)}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--slm-orange);outline-offset:2px}
+.controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px;margin:12px 0}
+label{display:block;font-weight:600}
+output{font-variant-numeric:tabular-nums;color:#126b90}
+input[type=range]{display:block;width:100%;min-height:42px;accent-color:var(--slm-blue)}
+input[type=checkbox]{accent-color:var(--slm-blue);width:18px;height:18px;vertical-align:middle}
+.check-row{margin:6px 0 10px;font-weight:600}
+.actions{margin:10px 0;display:flex;gap:8px;flex-wrap:wrap}
+.canvaswrap{border:1px solid var(--slm-border);background:var(--slm-canvas);border-radius:12px;overflow:hidden}
+svg{display:block;width:100%;height:auto;background:var(--slm-canvas);color:var(--slm-ink);font-family:inherit}
+svg text{fill:var(--slm-ink);font-family:inherit}
+.result{margin-top:12px;border:1px solid var(--slm-border);border-radius:11px;background:var(--slm-canvas);padding:12px 14px;line-height:1.65}
+details{margin:14px 0;border:1px solid var(--slm-border);border-radius:10px;padding:10px 13px}
+summary{font-weight:600;cursor:pointer;color:#15506f}
+@media(max-width:530px){body{padding:5px}header,.content{padding:13px}.controls{grid-template-columns:1fr;gap:8px}button{padding:7px 10px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<section class="lab" aria-labelledby="title">
+  <header>
+    <p class="meta">Math Lab THCS · Hình học · Lớp 7, Chương III, Bài 8–10</p>
+    <h1 id="title">Góc tạo bởi hai đường thẳng</h1>
+    <p>Quan sát hai góc đối đỉnh, kề bù, đồng vị và so le trong khi hai đường thẳng d₁, d₂ song song hoặc không song song.</p>
+  </header>
+  <div class="content">
+    <p><strong>Dự đoán:</strong> Hai góc so le trong bằng nhau trong điều kiện nào? Nếu d₁ và d₂ không song song thì sao?</p>
+
+    <div class="mode-row" role="group" aria-label="Chọn cặp góc cần nhấn mạnh">
+      <button type="button" data-pair="alt" aria-pressed="true">So le trong</button>
+      <button type="button" data-pair="corr" aria-pressed="false">Đồng vị</button>
+      <button type="button" data-pair="vert" aria-pressed="false">Đối đỉnh</button>
+      <button type="button" data-pair="supp" aria-pressed="false">Kề bù</button>
+    </div>
+
+    <div class="controls">
+      <label for="angA">Góc tại d₁ (20° đến 160°): <output id="outA">65°</output>
+        <input id="angA" type="range" min="20" max="160" step="1" value="65">
+      </label>
+      <label for="angB">Góc tại d₂ (20° đến 160°): <output id="outB">65°</output>
+        <input id="angB" type="range" min="20" max="160" step="1" value="65" disabled>
+      </label>
+    </div>
+
+    <label class="check-row" for="lockPar">
+      <input type="checkbox" id="lockPar" checked> Khóa d₁ ∥ d₂ (song song)
+    </label>
+
+    <div class="canvaswrap">
+      <svg id="svg" viewBox="0 0 600 280" role="img" aria-label="Hai đường thẳng cắt bởi một cát tuyến và các cặp góc"></svg>
+    </div>
+
+    <div id="result" class="result" aria-live="polite"></div>
+
+    <div class="actions">
+      <button type="button" id="btnReset">Đặt lại</button>
+    </div>
+
+    <p><strong>Vận dụng:</strong> Biết d₁ ∥ d₂ và một góc tạo bởi đường cắt với d₁ bằng 65°. Tìm số đo góc đối đỉnh, góc kề bù và góc so le trong với nó.</p>
+    <details>
+      <summary>Đối chiếu</summary>
+      <p>Góc đối đỉnh: <strong>65°</strong>. Góc kề bù: 180° − 65° = <strong>115°</strong>. Vì d₁ ∥ d₂ nên góc so le trong cũng bằng <strong>65°</strong>. Khi bỏ khóa song song (ví dụ 65° và 80°) thì hai góc so le trong <em>không bằng nhau</em>.</p>
+    </details>
+
+    <p><strong>Kết luận:</strong> Hai góc <strong>đối đỉnh</strong> luôn bằng nhau; hai góc <strong>kề bù</strong> luôn có tổng bằng 180° (bất kể hai đường có song song hay không). Hai góc <strong>so le trong</strong> hoặc <strong>đồng vị</strong> bằng nhau khi và chỉ khi hai đường thẳng d₁ và d₂ song song (có cùng đường cắt chung).</p>
+  </div>
+</section>
+</main>
+<script>
+"use strict";
+const E = id => document.getElementById(id);
+const C = { blue: "#1687b4", green: "#218f73", orange: "#e9922a", ink: "#183b54", muted: "#50697b", border: "#c7dfe9" };
+const rad = d => (d * Math.PI) / 180;
+
+function arcSector(cx, cy, r, a1Deg, a2Deg, fill, stroke) {
+  // Angles in standard math degrees (CCW from +x)
+  const p1 = [cx + r * Math.cos(rad(a1Deg)), cy - r * Math.sin(rad(a1Deg))];
+  const p2 = [cx + r * Math.cos(rad(a2Deg)), cy - r * Math.sin(rad(a2Deg))];
+  let diff = a2Deg - a1Deg;
+  while (diff < 0) diff += 360;
+  const large = diff > 180 ? 1 : 0;
+  return '<path d="M ' + cx + ' ' + cy + ' L ' + p1[0].toFixed(2) + ' ' + p1[1].toFixed(2) +
+    ' A ' + r + ' ' + r + ' 0 ' + large + ' 0 ' + p2[0].toFixed(2) + ' ' + p2[1].toFixed(2) + ' Z" fill="' + fill + '" fill-opacity="0.45" stroke="' + stroke + '" stroke-width="2"/>';
+}
+
+function lineThrough(cx, cy, deg, len) {
+  const dx = Math.cos(rad(deg)) * len;
+  const dy = -Math.sin(rad(deg)) * len;
+  return [cx - dx, cy - dy, cx + dx, cy + dy];
+}
+
+let pair = "alt";
+
+function render() {
+  const lock = E("lockPar").checked;
+  const alpha = Number(E("angA").value);
+  E("angB").disabled = lock;
+  if (lock) E("angB").value = String(alpha);
+  const beta = Number(E("angB").value);
+
+  E("outA").textContent = alpha + "°";
+  E("outB").textContent = beta + "°";
+
+  // Keep transversal fixed at 65° tilt visually? Better: keep transversal vertical-ish at 90 - 0?
+  // Wait: draw d1 horizontal at y=92, transversal at angle alpha, so angle between d1 (+x) and transversal (up-right) is EXACTLY alpha!
+  // Then d2 passes through B on the transversal such that angle between d2 (+x) and transversal (up-right) is EXACTLY beta!
+  // That means EVERY arc is built directly from the true ray directions!
+  const y1 = 96;
+  const y2 = 196;
+  const A = [260, y1];
+  // Transversal goes from bottom-left to top-right at direction phi = alpha
+  // Keep transversal angle readable: direction of transversal = alpha (20..160)
+  // Intersection B along transversal at distance d=112 below A
+  const tx = Math.cos(rad(alpha));
+  const ty = -Math.sin(rad(alpha));
+  const dist = (y2 - y1) / Math.max(0.28, Math.sin(rad(alpha)));
+  const B = [A[0] - Math.min(180, dist) * tx, A[1] - Math.min(180, dist) * ty];
+
+  // Ray angles (standard math degrees, CCW from +x):
+  // At A: d1 is horizontal (0° and 180°). Transversal is alpha and alpha+180°.
+  // At B: transversal is alpha and alpha+180°. d2 has tilt (alpha - beta) so the angle from d2 (+dir) to transversal (+dir) equals beta!
+  const d2Tilt = alpha - beta;
+
+  let s = "";
+
+  // Highlight arcs FIRST so lines stay crisp on top
+  const R = 36;
+  if (pair === "alt") {
+    // So le trong:
+    // At A: below d1, left of transversal => from 180° to 180°+alpha (angle = alpha)
+    // At B: above d2, right of transversal => from d2Tilt to alpha (angle = beta)
+    s += arcSector(A[0], A[1], R, 180, 180 + alpha, "#f5ce95", C.orange);
+    s += arcSector(B[0], B[1], R, d2Tilt, alpha, "#b1dfce", C.green);
+  } else if (pair === "corr") {
+    // Đồng vị:
+    // At A: above d1, right of transversal => from 0° to alpha
+    // At B: above d2, right of transversal => from d2Tilt to alpha
+    s += arcSector(A[0], A[1], R, 0, alpha, "#8ac8df", C.blue);
+    s += arcSector(B[0], B[1], R, d2Tilt, alpha, "#b1dfce", C.green);
+  } else if (pair === "vert") {
+    // Đối đỉnh tại A:
+    s += arcSector(A[0], A[1], R, 0, alpha, "#8ac8df", C.blue);
+    s += arcSector(A[0], A[1], R, 180, 180 + alpha, "#f5ce95", C.orange);
+  } else {
+    // Kề bù tại A:
+    s += arcSector(A[0], A[1], R, 0, alpha, "#8ac8df", C.blue);
+    s += arcSector(A[0], A[1], R, alpha, 180, "#b1dfce", C.green);
+  }
+
+  // Lines
+  const [x1a, y1a, x1b, y1b] = lineThrough(A[0], A[1], 0, 290);
+  const [x2a, y2a, x2b, y2b] = lineThrough(B[0], B[1], d2Tilt, 290);
+  const [xta, yta, xtb, ytb] = lineThrough((A[0] + B[0]) / 2, (A[1] + B[1]) / 2, alpha, 220);
+
+  s += '<line x1="' + x1a + '" y1="' + y1a + '" x2="' + x1b + '" y2="' + y1b + '" stroke="' + C.blue + '" stroke-width="2.6"/>';
+  s += '<line x1="' + x2a + '" y1="' + y2a + '" x2="' + x2b + '" y2="' + y2b + '" stroke="' + C.green + '" stroke-width="2.6"/>';
+  s += '<line x1="' + xta + '" y1="' + yta + '" x2="' + xtb + '" y2="' + ytb + '" stroke="' + C.ink + '" stroke-width="2.2"/>';
+
+  // Labels d1, d2, c
+  s += '<text x="46" y="' + (y1 - 10) + '" font-size="13" font-weight="700" fill="' + C.blue + '">d₁</text>';
+  s += '<text x="' + (B[0] + 155 * Math.cos(rad(d2Tilt))) + '" y="' + (B[1] - 155 * Math.sin(rad(d2Tilt)) - 10) + '" font-size="13" font-weight="700" fill="' + C.green + '">d₂</text>';
+  s += '<text x="' + (xtb + 6) + '" y="' + (ytb + 14) + '" font-size="12.5" font-weight="700">c</text>';
+
+  // Intersection dots
+  s += '<circle cx="' + A[0] + '" cy="' + A[1] + '" r="4.5" fill="' + C.ink + '"/>';
+  s += '<circle cx="' + B[0] + '" cy="' + B[1] + '" r="4.5" fill="' + C.ink + '"/>';
+
+  // Angle value labels positioned along bisectors
+  const midLabel = (cx, cy, a1, a2, text, fill) => {
+    let diff = a2 - a1;
+    while (diff < 0) diff += 360;
+    const mid = a1 + diff / 2;
+    const lx = cx + (R + 20) * Math.cos(rad(mid));
+    const ly = cy - (R + 20) * Math.sin(rad(mid)) + 4;
+    return '<text x="' + lx.toFixed(1) + '" y="' + ly.toFixed(1) + '" font-size="12" font-weight="700" text-anchor="middle" fill="' + fill + '">' + text + '</text>';
+  };
+
+  if (pair === "alt") {
+    s += midLabel(A[0], A[1], 180, 180 + alpha, alpha + "°", "#a85e0a");
+    s += midLabel(B[0], B[1], d2Tilt, alpha, beta + "°", C.green);
+  } else if (pair === "corr") {
+    s += midLabel(A[0], A[1], 0, alpha, alpha + "°", C.blue);
+    s += midLabel(B[0], B[1], d2Tilt, alpha, beta + "°", C.green);
+  } else if (pair === "vert") {
+    s += midLabel(A[0], A[1], 0, alpha, alpha + "°", C.blue);
+    s += midLabel(A[0], A[1], 180, 180 + alpha, alpha + "°", "#a85e0a");
+  } else {
+    s += midLabel(A[0], A[1], 0, alpha, alpha + "°", C.blue);
+    s += midLabel(A[0], A[1], alpha, 180, (180 - alpha) + "°", C.green);
+  }
+
+  E("svg").innerHTML = s;
+
+  const isPar = alpha === beta;
+  let html = "";
+  if (pair === "alt") {
+    html = "Cặp góc <strong>so le trong</strong>: <strong>" + alpha + "°</strong> và <strong>" + beta + "°</strong>. " +
+      (isPar ? "Hai góc <strong>bằng nhau</strong> ⇒ d₁ ∥ d₂ (song song)." : "Hai góc <strong>khác nhau</strong> (" + alpha + "° ≠ " + beta + "°) ⇒ d₁ và d₂ <strong>không song song</strong>.");
+  } else if (pair === "corr") {
+    html = "Cặp góc <strong>đồng vị</strong>: <strong>" + alpha + "°</strong> và <strong>" + beta + "°</strong>. " +
+      (isPar ? "Hai góc <strong>bằng nhau</strong> ⇒ d₁ ∥ d₂." : "Hai góc <strong>khác nhau</strong> ⇒ d₁ và d₂ <strong>không song song</strong>.");
+  } else if (pair === "vert") {
+    html = "Cặp góc <strong>đối đỉnh</strong> tại A: <strong>" + alpha + "°</strong> và <strong>" + alpha + "°</strong>. Luôn <strong>bằng nhau</strong> trong mọi trường hợp.";
+  } else {
+    html = "Cặp góc <strong>kề bù</strong> tại A: <strong>" + alpha + "°</strong> và <strong>" + (180 - alpha) + "°</strong>. Tổng luôn bằng <strong>180°</strong> trong mọi trường hợp.";
+  }
+  E("result").innerHTML = html;
+}
+
+document.querySelectorAll("[data-pair]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    pair = btn.dataset.pair;
+    document.querySelectorAll("[data-pair]").forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
+    render();
+  });
+});
+E("angA").addEventListener("input", render);
+E("angB").addEventListener("input", render);
+E("lockPar").addEventListener("change", () => {
+  if (!E("lockPar").checked && E("angA").value === "65" && E("angB").value === "65") {
+    E("angB").value = "80";
+  }
+  render();
+});
+E("btnReset").addEventListener("click", () => {
+  pair = "alt";
+  document.querySelectorAll("[data-pair]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.pair === "alt")));
+  E("lockPar").checked = true;
+  E("angA").value = "65";
+  E("angB").value = "65";
+  document.querySelectorAll("details").forEach(d => { d.open = false; });
+  render();
+});
+
+render();
+</script>
+</body>
+</html>

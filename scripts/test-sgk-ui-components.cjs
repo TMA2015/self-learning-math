@@ -430,9 +430,9 @@ async function submit(page,card,item){
   assert.match(await guide.innerText(),/tiêu chí tự chấm/u);
   assert.match(await guide.innerText(),/sau khi nộp toàn bài/u);
   await go("thcs/");
-  const lab=guide.getByRole("link",{name:"Math Lab THPT",exact:true}).first();
+  const lab=guide.getByRole("link",{name:"Math Lab THCS",exact:true}).first();
   await lab.waitFor();
-  assert.equal(new URL(await lab.getAttribute("href"),p.url()).pathname,"/thpt-preview/math-lab/");
+  assert.equal(new URL(await lab.getAttribute("href"),p.url()).pathname+new URL(await lab.getAttribute("href"),p.url()).search,"/thpt-preview/math-lab/?cap=thcs");
   for(const route of ["luyen-tap/","thpt-preview/thu-vien/","thpt-preview/sgk/lop-11/bo-sung/","thpt-preview/sgk/lop-12/","thpt-preview/sgk/lop-12/bo-sung/"]){
    await go(route);
    await guide.locator("h1").first().waitFor();

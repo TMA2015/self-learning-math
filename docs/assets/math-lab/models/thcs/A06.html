@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A06 · Phần trăm trực quan — Math Lab THCS</title>
+<style>
+:root{color-scheme:light;--slm-bg:#fff;--slm-header:#eaf4fa;--slm-canvas:#fafdff;--slm-border:#c7dfe9;--slm-ink:#183b54;--slm-muted:#50697b;--slm-blue:#1687b4;--slm-green:#218f73;--slm-orange:#e9922a;font:16px/1.6 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:var(--slm-ink);background:var(--slm-bg)}
+*{box-sizing:border-box}
+body{margin:0;padding:10px}
+main{max-width:920px;margin:auto}
+.lab{border:1px solid var(--slm-border);border-radius:16px;overflow:hidden;background:#fff}
+header{background:var(--slm-header);padding:17px 20px}
+h1{font-size:clamp(1.3rem,2.5vw,1.7rem);line-height:1.3;margin:0 0 6px}
+p{margin:7px 0}
+.content{padding:17px 20px}
+.meta{font-size:.88rem;color:var(--slm-muted);margin:0 0 4px}
+.mode-row{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+button{font:inherit;min-height:42px;background:var(--slm-header);color:var(--slm-ink);border:1px solid var(--slm-border);border-radius:10px;padding:8px 13px;cursor:pointer}
+button[aria-pressed=true]{background:var(--slm-blue);color:#fff;border-color:var(--slm-blue)}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--slm-orange);outline-offset:2px}
+.controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px;margin:14px 0}
+label{display:block;font-weight:600}
+output{font-variant-numeric:tabular-nums;color:#126b90}
+input[type=range]{display:block;width:100%;min-height:44px;accent-color:var(--slm-blue)}
+input[type=number]{font:inherit;min-height:42px;width:100%;border:1px solid var(--slm-border);border-radius:10px;padding:6px 10px;margin-top:4px;background:#fff;color:var(--slm-ink)}
+input[type=checkbox]{accent-color:var(--slm-blue);width:18px;height:18px;vertical-align:middle}
+.check-row{margin:6px 0 10px;font-weight:600}
+.actions{margin:12px 0;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.canvaswrap{border:1px solid var(--slm-border);background:var(--slm-canvas);border-radius:12px;overflow:hidden}
+svg{display:block;width:100%;height:auto;background:var(--slm-canvas);color:var(--slm-ink);font-family:inherit}
+svg text{fill:var(--slm-ink);font-family:inherit}
+.result{margin-top:12px;border:1px solid var(--slm-border);border-radius:11px;background:var(--slm-canvas);padding:12px 14px;line-height:1.65}
+.warn{color:#9a3412;background:#fff4eb;border-color:#e9922a}
+details{margin:14px 0;border:1px solid var(--slm-border);border-radius:10px;padding:10px 13px}
+summary{font-weight:600;cursor:pointer;color:#15506f}
+.frac{display:inline-grid;grid-template-rows:auto auto;text-align:center;vertical-align:middle;line-height:1.15;margin:0 .15em}
+.frac>span:first-child{border-bottom:1.2px solid currentColor;padding:0 .2em}
+.frac>span:last-child{padding:0 .2em}
+[hidden]{display:none!important}
+@media(max-width:530px){body{padding:5px}header,.content{padding:13px}.controls{grid-template-columns:1fr;gap:8px}button{padding:7px 10px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<section class="lab" aria-labelledby="title">
+  <header>
+    <p class="meta">Math Lab THCS · Số học · Lớp 6, Chương VII, Bài 31</p>
+    <h1 id="title">Phần trăm trực quan</h1>
+    <p>Biểu diễn phần trăm trên lưới 10 × 10 hoặc thanh 100 phần để hiểu rõ “x% của đại lượng nào”.</p>
+  </header>
+  <div class="content">
+    <p><strong>Dự đoán:</strong> 25% của 200 và 25% của 400 có bằng nhau về số lượng không, dù cả hai đều tô đúng 25 ô trên lưới 100 ô?</p>
+
+    <div class="mode-row" role="group" aria-label="Chọn bài toán phần trăm">
+      <button type="button" data-mode="of" aria-pressed="true">Tìm x% của số gốc</button>
+      <button type="button" data-mode="ratio" aria-pressed="false">Tìm tỉ số phần trăm</button>
+      <button type="button" data-mode="change" aria-pressed="false">Tăng / giảm đơn giản</button>
+    </div>
+
+    <div class="controls" id="ctrlOf">
+      <label for="pctRange">Phần trăm x%: <output id="pctOut">25%</output>
+        <input id="pctRange" type="range" min="0" max="100" step="1" value="25">
+      </label>
+      <label for="baseRange">Số gốc (100 đến 1000): <output id="baseOut">200</output>
+        <input id="baseRange" type="range" min="100" max="1000" step="10" value="200">
+      </label>
+    </div>
+
+    <div class="controls" id="ctrlRatio" hidden>
+      <label for="partInput">Phần (số không âm):
+        <input id="partInput" type="number" min="0" max="10000" step="1" value="50">
+      </label>
+      <label for="totalInput">Tổng / đại lượng gốc:
+        <input id="totalInput" type="number" min="0" max="10000" step="1" value="200">
+      </label>
+    </div>
+
+    <div class="controls" id="ctrlChange" hidden>
+      <label for="dirBtn">Chiều thay đổi:
+        <span style="display:flex;gap:8px;margin-top:6px">
+          <button type="button" id="btnDec" aria-pressed="true" style="flex:1">Giảm (−)</button>
+          <button type="button" id="btnInc" aria-pressed="false" style="flex:1">Tăng (+)</button>
+        </span>
+      </label>
+      <label for="chgPct">Mức thay đổi (%): <output id="chgPctOut">15%</output>
+        <input id="chgPct" type="range" min="0" max="100" step="1" value="15">
+      </label>
+      <label for="priceRange">Giá gốc (nghìn đồng): <output id="priceOut">300</output>
+        <input id="priceRange" type="range" min="100" max="1000" step="10" value="300">
+      </label>
+      <label class="check-row" for="showReverse" style="align-self:end">
+        <input type="checkbox" id="showReverse"> Mở rộng: thử đảo lại trên giá mới
+      </label>
+    </div>
+
+    <div class="actions">
+      <button type="button" id="btnView">Chuyển sang thanh 100 phần</button>
+      <button type="button" id="btnReset">Đặt lại</button>
+    </div>
+
+    <div class="canvaswrap">
+      <svg id="svg" viewBox="0 0 600 265" role="img" aria-label="Lưới 10 x 10 hoặc thanh 100 phần biểu diễn phần trăm"></svg>
+    </div>
+
+    <div id="result" class="result" aria-live="polite"></div>
+
+    <p><strong>Vận dụng:</strong> Một chiếc áo có giá niêm yết 300.000 đồng được giảm 15%. Hỏi áo được giảm bao nhiêu tiền và giá sau khi giảm là bao nhiêu?</p>
+    <details>
+      <summary>Đối chiếu</summary>
+      <p>Số tiền được giảm: 15% × 300.000 = <strong>45.000 đồng</strong>. Giá sau khi giảm: 300.000 − 45.000 = <strong>255.000 đồng</strong> (tức là còn 85% giá gốc).</p>
+    </details>
+
+    <p><strong>Kết luận:</strong> Tỉ số phần trăm = <span class="frac"><span>Phần</span><span>Tổng</span></span> × 100%. Phần trăm luôn gắn với một <strong>đại lượng gốc</strong> xác định: cùng là 25% nhưng 25% của 200 là 50, còn 25% của 400 là 100. <em>Mở rộng:</em> nếu giảm 20% rồi tăng 20% tính trên <strong>giá mới</strong>, ta không trở về giá ban đầu vì 20% lần hai tính trên số tiền nhỏ hơn.</p>
+  </div>
+</section>
+</main>
+<script>
+"use strict";
+const E = id => document.getElementById(id);
+const C = { blue: "#1687b4", green: "#218f73", orange: "#e9922a", ink: "#183b54", muted: "#50697b", border: "#c7dfe9" };
+const fmt = n => new Intl.NumberFormat("vi-VN", { maximumFractionDigits: 2 }).format(Object.is(n, -0) ? 0 : n);
+const fmtMoney = n => new Intl.NumberFormat("vi-VN", { maximumFractionDigits: 0 }).format(Math.round(n));
+const frac = (n, d) => '<span class="frac"><span>' + n + '</span><span>' + d + '</span></span>';
+
+let mode = "of";
+let view = "grid"; // "grid" | "bar"
+let isDecrease = true;
+
+function drawHundred(pct, fillMain, labelTop, labelBottom) {
+  const clamped = Math.max(0, Math.min(100, pct));
+  const fullCells = Math.floor(clamped);
+  const partial = clamped - fullCells;
+  let s = '<text x="300" y="24" font-size="13" font-weight="700" text-anchor="middle">' + labelTop + '</text>';
+
+  if (view === "grid") {
+    const size = 190;
+    const x0 = (600 - size) / 2;
+    const y0 = 38;
+    const cell = size / 10;
+    for (let i = 0; i < 100; i++) {
+      const col = i % 10;
+      const row = 9 - Math.floor(i / 10);
+      const cx = x0 + col * cell;
+      const cy = y0 + row * cell;
+      const fill = i < fullCells ? fillMain : "#fff";
+      s += '<rect x="' + cx + '" y="' + cy + '" width="' + cell + '" height="' + cell + '" fill="' + fill + '" stroke="' + C.border + '" stroke-width="0.9"/>';
+      if (i === fullCells && partial > 0.001) {
+        s += '<rect x="' + cx + '" y="' + cy + '" width="' + (cell * partial) + '" height="' + cell + '" fill="' + fillMain + '" opacity="0.75"/>';
+      }
+    }
+    s += '<rect x="' + x0 + '" y="' + y0 + '" width="' + size + '" height="' + size + '" fill="none" stroke="' + C.ink + '" stroke-width="1.6"/>';
+    s += '<text x="300" y="250" font-size="12.5" text-anchor="middle" fill="' + C.muted + '">' + labelBottom + '</text>';
+  } else {
+    const w = 520, h = 68, x0 = 40, y0 = 88;
+    s += '<rect x="' + x0 + '" y="' + y0 + '" width="' + w + '" height="' + h + '" fill="#fff" stroke="' + C.ink + '" stroke-width="1.4"/>';
+    if (clamped > 0) {
+      s += '<rect x="' + x0 + '" y="' + y0 + '" width="' + (w * clamped / 100) + '" height="' + h + '" fill="' + fillMain + '"/>';
+    }
+    for (let i = 1; i < 100; i++) {
+      const x = x0 + (w * i) / 100;
+      const isTen = i % 10 === 0;
+      s += '<line x1="' + x + '" y1="' + y0 + '" x2="' + x + '" y2="' + (y0 + h) + '" stroke="' + (isTen ? C.ink : C.border) + '" stroke-width="' + (isTen ? 1.3 : 0.6) + '"/>';
+    }
+    for (let t = 0; t <= 100; t += 10) {
+      s += '<text x="' + (x0 + (w * t) / 100) + '" y="' + (y0 + h + 20) + '" font-size="11" text-anchor="middle">' + t + '%</text>';
+    }
+    s += '<text x="300" y="216" font-size="12.5" text-anchor="middle" fill="' + C.muted + '">' + labelBottom + '</text>';
+  }
+  return s;
+}
+
+function render() {
+  E("ctrlOf").hidden = mode !== "of";
+  E("ctrlRatio").hidden = mode !== "ratio";
+  E("ctrlChange").hidden = mode !== "change";
+  E("btnView").textContent = view === "grid" ? "Chuyển sang thanh 100 phần" : "Chuyển sang lưới 10 × 10";
+
+  const resEl = E("result");
+  resEl.classList.remove("warn");
+  let s = "";
+  let html = "";
+
+  if (mode === "of") {
+    const pct = Number(E("pctRange").value);
+    const base = Number(E("baseRange").value);
+    E("pctOut").textContent = pct + "%";
+    E("baseOut").textContent = String(base);
+    const val = (base * pct) / 100;
+    const perCell = base / 100;
+    s = drawHundred(pct, "#8ac8df", pct + "% của " + base + " = " + fmt(val), "Mỗi ô = 1% = " + fmt(perCell) + " (trên đại lượng gốc " + base + ")");
+    html = "<strong>Đại lượng gốc: " + base + "</strong> (mỗi 1% tương ứng " + fmt(perCell) + ").<br>" +
+      pct + "% × " + base + " = " + frac(pct, 100) + " × " + base + " = <strong>" + fmt(val) + "</strong>." +
+      (pct === 0 ? " (0% luôn bằng 0.)" : pct === 100 ? " (100% bằng đúng đại lượng gốc.)" : "");
+  } else if (mode === "ratio") {
+    const partRaw = E("partInput").value.trim(), totalRaw = E("totalInput").value.trim();
+    const part = Number(partRaw), total = Number(totalRaw);
+    if (!partRaw || !totalRaw || !Number.isInteger(part) || part < 0 || part > 10000 || !Number.isInteger(total) || total <= 0 || total > 10000) {
+      resEl.classList.add("warn");
+      s = '<rect x="80" y="85" width="440" height="90" rx="12" fill="#fff4eb" stroke="' + C.orange + '" stroke-width="2"/>' +
+          '<text x="300" y="124" font-size="15.5" font-weight="700" text-anchor="middle" fill="#9a3412">Kiểm tra hai số liệu đã nhập</text>' +
+          '<text x="300" y="150" font-size="12.5" text-anchor="middle" fill="#7c2d12">Phần từ 0 đến 10.000; tổng lớn hơn 0 và không quá 10.000.</text>';
+      html = "<strong>Không tính được:</strong> Nhập số nguyên: phần từ 0 đến 10.000, tổng từ 1 đến 10.000.";
+    } else {
+      const pct = (part / total) * 100;
+      const capped = pct > 100;
+      const eq = Math.abs(pct-Math.round(pct*100)/100)<1e-9 ? " = " : " ≈ ";
+      s = drawHundred(pct, "#b1dfce", fmt(part) + " / " + fmt(total) + eq + fmt(pct) + "%", capped ? "Lưới chỉ tô tối đa 100%; giá trị thực vượt quá 100%." : "Tô " + fmt(pct) + " phần trong 100 phần bằng nhau của tổng " + fmt(total));
+      html = "<strong>Đại lượng gốc (tổng): " + fmt(total) + "</strong>.<br>" +
+        frac(fmt(part), fmt(total)) + " × 100%" + eq + "<strong>" + fmt(pct) + "%</strong>." +
+        (capped ? " <br><small>Lưu ý: Phần lớn hơn tổng nên tỉ số phần trăm vượt quá 100%.</small>" : "");
+    }
+  } else {
+    const pct = Number(E("chgPct").value);
+    const priceK = Number(E("priceRange").value); // nghìn đồng
+    const price = priceK * 1000;
+    const rev = E("showReverse").checked;
+    E("chgPctOut").textContent = pct + "%";
+    E("priceOut").textContent = fmtMoney(priceK) + " nghìn";
+    E("btnDec").setAttribute("aria-pressed", String(isDecrease));
+    E("btnInc").setAttribute("aria-pressed", String(!isDecrease));
+
+    const delta = (price * pct) / 100;
+    const finalP = isDecrease ? price - delta : price + delta;
+    const remainPct = isDecrease ? 100 - pct : 100 + pct;
+    const color = isDecrease ? "#f5ce95" : "#b1dfce";
+    s = drawHundred(pct, color, (isDecrease ? "Giảm " : "Tăng ") + pct + "% trên giá gốc " + fmtMoney(price) + " đ", "Phần thay đổi: " + fmtMoney(delta) + " đ · Giá mới: " + fmtMoney(finalP) + " đ (" + remainPct + "% giá gốc)");
+    html = "<strong>Giá gốc: " + fmtMoney(price) + " đ</strong>.<br>" +
+      "Mức " + (isDecrease ? "giảm" : "tăng") + ": " + pct + "% × " + fmtMoney(price) + " = <strong>" + fmtMoney(delta) + " đ</strong>.<br>" +
+      "Giá sau khi " + (isDecrease ? "giảm" : "tăng") + ": <strong>" + fmtMoney(finalP) + " đ</strong> (" + remainPct + "% giá gốc).";
+    if (rev) {
+      const secondDelta = (finalP * pct) / 100;
+      const backP = isDecrease ? finalP + secondDelta : finalP - secondDelta;
+      html += "<br><small><strong>Mở rộng (đảo chiều trên giá mới):</strong> Sau đó " + (isDecrease ? "tăng lại " : "giảm lại ") + pct + "% của " + fmtMoney(finalP) + " đ (= " + fmtMoney(secondDelta) + " đ) sẽ thành <strong>" + fmtMoney(backP) + " đ</strong>" + (pct > 0 ? " — <em>không trở về</em> giá gốc " + fmtMoney(price) + " đ!" : " (vì 0%).") + "</small>";
+    }
+  }
+
+  E("svg").innerHTML = s;
+  resEl.innerHTML = html;
+}
+
+document.querySelectorAll("[data-mode]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    mode = btn.dataset.mode;
+    document.querySelectorAll("[data-mode]").forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
+    render();
+  });
+});
+E("btnView").addEventListener("click", () => { view = view === "grid" ? "bar" : "grid"; render(); });
+E("btnDec").addEventListener("click", () => { isDecrease = true; render(); });
+E("btnInc").addEventListener("click", () => { isDecrease = false; render(); });
+["pctRange", "baseRange", "partInput", "totalInput", "chgPct", "priceRange", "showReverse"].forEach(id => {
+  E(id).addEventListener("input", render);
+  E(id).addEventListener("change", render);
+});
+E("btnReset").addEventListener("click", () => {
+  mode = "of";
+  view = "grid";
+  isDecrease = true;
+  document.querySelectorAll("[data-mode]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.mode === "of")));
+  E("pctRange").value = "25";
+  E("baseRange").value = "200";
+  E("partInput").value = "50";
+  E("totalInput").value = "200";
+  E("chgPct").value = "15";
+  E("priceRange").value = "300";
+  E("showReverse").checked = false;
+  document.querySelectorAll("details").forEach(d => { d.open = false; });
+  render();
+});
+
+render();
+</script>
+</body>
+</html>
