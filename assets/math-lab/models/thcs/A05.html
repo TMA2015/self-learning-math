@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A05 · Phép tính phân số bằng hình — Math Lab THCS</title>
+<style>
+:root{color-scheme:light;--slm-bg:#fff;--slm-header:#eaf4fa;--slm-canvas:#fafdff;--slm-border:#c7dfe9;--slm-ink:#183b54;--slm-muted:#50697b;--slm-blue:#1687b4;--slm-green:#218f73;--slm-orange:#e9922a;font:16px/1.6 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:var(--slm-ink);background:var(--slm-bg)}
+*{box-sizing:border-box}
+body{margin:0;padding:10px}
+main{max-width:920px;margin:auto}
+.lab{border:1px solid var(--slm-border);border-radius:16px;overflow:hidden;background:#fff}
+header{background:var(--slm-header);padding:17px 20px}
+h1{font-size:clamp(1.3rem,2.5vw,1.7rem);line-height:1.3;margin:0 0 6px}
+p{margin:7px 0}
+.content{padding:17px 20px}
+.meta{font-size:.88rem;color:var(--slm-muted);margin:0 0 4px}
+.mode-row{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+button{font:inherit;min-height:42px;background:var(--slm-header);color:var(--slm-ink);border:1px solid var(--slm-border);border-radius:10px;padding:8px 13px;cursor:pointer}
+button[aria-pressed=true]{background:var(--slm-blue);color:#fff;border-color:var(--slm-blue)}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--slm-orange);outline-offset:2px}
+.controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px;margin:14px 0}
+.panel{border:1px solid var(--slm-border);border-radius:11px;padding:10px 12px;background:#fafdff}
+.panel h2{font-size:1rem;margin:0 0 6px}
+label{display:block;font-weight:600;margin-top:4px}
+output{font-variant-numeric:tabular-nums;color:#126b90}
+input[type=range]{display:block;width:100%;min-height:40px;accent-color:var(--slm-blue)}
+.actions{margin:12px 0;display:flex;gap:8px;flex-wrap:wrap}
+.canvaswrap{border:1px solid var(--slm-border);background:var(--slm-canvas);border-radius:12px;overflow:hidden}
+svg{display:block;width:100%;height:auto;background:var(--slm-canvas);color:var(--slm-ink);font-family:inherit}
+svg text{fill:var(--slm-ink);font-family:inherit}
+.result{margin-top:12px;border:1px solid var(--slm-border);border-radius:11px;background:var(--slm-canvas);padding:12px 14px;line-height:1.65}
+.warn{color:#9a3412;background:#fff4eb;border-color:#e9922a}
+details{margin:14px 0;border:1px solid var(--slm-border);border-radius:10px;padding:10px 13px}
+summary{font-weight:600;cursor:pointer;color:#15506f}
+.frac{display:inline-grid;grid-template-rows:auto auto;text-align:center;vertical-align:middle;line-height:1.15;margin:0 .15em}
+.frac>span:first-child{border-bottom:1.2px solid currentColor;padding:0 .2em}
+.frac>span:last-child{padding:0 .2em}
+@media(max-width:600px){.controls{grid-template-columns:1fr;gap:10px}}
+@media(max-width:530px){body{padding:5px}header,.content{padding:13px}button{padding:7px 10px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<section class="lab" aria-labelledby="title">
+  <header>
+    <p class="meta">Math Lab THCS · Số học · Lớp 6, Chương VI, Bài 25–26</p>
+    <h1 id="title">Phép tính phân số bằng hình</h1>
+    <p>Quan sát cách quy đồng khi cộng/trừ, tô giao trên lưới khi nhân, và đếm số phần vừa khít khi chia phân số.</p>
+  </header>
+  <div class="content">
+    <p><strong>Dự đoán:</strong> Tại sao cộng hai phân số phải quy đồng mẫu số, còn nhân hai phân số lại là “lấy một phần của một phần”?</p>
+
+    <div class="mode-row" role="group" aria-label="Chọn phép tính">
+      <button type="button" data-op="add" aria-pressed="true">Cộng (+)</button>
+      <button type="button" data-op="sub" aria-pressed="false">Trừ (−)</button>
+      <button type="button" data-op="mul" aria-pressed="false">Nhân (×)</button>
+      <button type="button" data-op="div" aria-pressed="false">Chia (÷)</button>
+    </div>
+
+    <div class="controls">
+      <div class="panel">
+        <h2 style="color:#1687b4">Phân số thứ nhất (a / b)</h2>
+        <label for="aRange">Tử số a (0 đến 2b): <output id="aOut">1</output>
+          <input id="aRange" type="range" min="0" max="4" step="1" value="1">
+        </label>
+        <label for="bRange">Mẫu số b (1 đến 6): <output id="bOut">2</output>
+          <input id="bRange" type="range" min="1" max="6" step="1" value="2">
+        </label>
+      </div>
+      <div class="panel">
+        <h2 style="color:#218f73">Phân số thứ hai (c / d)</h2>
+        <label for="cRange">Tử số c (0 đến 2d): <output id="cOut">1</output>
+          <input id="cRange" type="range" min="0" max="6" step="1" value="1">
+        </label>
+        <label for="dRange">Mẫu số d (1 đến 6): <output id="dOut">3</output>
+          <input id="dRange" type="range" min="1" max="6" step="1" value="3">
+        </label>
+      </div>
+    </div>
+
+    <div class="canvaswrap">
+      <svg id="svg" viewBox="0 0 600 250" role="img" aria-label="Minh họa phép tính phân số bằng hình"></svg>
+    </div>
+
+    <div id="result" class="result" aria-live="polite"></div>
+
+    <div class="actions">
+      <button type="button" id="btnReset">Đặt lại</button>
+    </div>
+
+    <p><strong>Vận dụng:</strong> Có 3/4 lít sữa rót đều vào các cốc, mỗi cốc chứa 1/8 lít. Hỏi rót được bao nhiêu cốc đầy?</p>
+    <details>
+      <summary>Đối chiếu</summary>
+      <p>Ta tính <span class="frac"><span>3</span><span>4</span></span> ÷ <span class="frac"><span>1</span><span>8</span></span> = <span class="frac"><span>6</span><span>8</span></span> ÷ <span class="frac"><span>1</span><span>8</span></span> = <strong>6 cốc</strong>. Quy về cùng mẫu số 8 giúp thấy rõ trong 6 phần tám có đúng 6 cốc 1/8 lít.</p>
+    </details>
+
+    <p><strong>Kết luận:</strong> Khi cộng/trừ, các phần phải có cùng kích thước (quy đồng mẫu chung). Khi nhân <span class="frac"><span>a</span><span>b</span></span> × <span class="frac"><span>c</span><span>d</span></span> = <span class="frac"><span>a × c</span><span>b × d</span></span>, ta lấy giao của hai hướng chia trên lưới đơn vị. Khi chia <span class="frac"><span>a</span><span>b</span></span> ÷ <span class="frac"><span>c</span><span>d</span></span> (với c ≠ 0), ta tìm xem có bao nhiêu phần <span class="frac"><span>c</span><span>d</span></span> nằm trong <span class="frac"><span>a</span><span>b</span></span>, bằng <span class="frac"><span>a</span><span>b</span></span> × <span class="frac"><span>d</span><span>c</span></span>. Mô hình hình học giới hạn giá trị không âm [0; 2] để dễ quan sát, nhưng quy tắc đại số đúng với mọi phân số hợp lệ.</p>
+  </div>
+</section>
+</main>
+<script>
+"use strict";
+const E = id => document.getElementById(id);
+const C = { blue: "#1687b4", green: "#218f73", orange: "#e9922a", ink: "#183b54", muted: "#50697b", border: "#c7dfe9" };
+const frac = (n, d) => d === 1 ? String(n < 0 ? "−" + Math.abs(n) : n) : '<span class="frac"><span>' + (n < 0 ? "−" + Math.abs(n) : n) + '</span><span>' + d + '</span></span>';
+const fmtI = n => n < 0 ? "−" + Math.abs(n) : String(n);
+const gcd = (x, y) => { x = Math.abs(x); y = Math.abs(y); while (y) { const t = x % y; x = y; y = t; } return x || 1; };
+const lcm = (x, y) => Math.abs(x * y) / gcd(x, y);
+const reduce = (n, d) => { if (n === 0) return [0, 1]; const g = gcd(n, d); return [n / g, d / g]; };
+
+let op = "add";
+
+function drawUnitBar(X, y, h, num, den, fill, stroke, commonDen, label) {
+  let out = '<text x="18" y="' + (y - 7) + '" font-size="12" font-weight="700" fill="' + stroke + '">' + label + '</text>';
+  const maxUnits = Math.max(1, Math.ceil(num / den));
+  const x0 = X(0);
+  if (num > 0) {
+    out += '<rect x="' + x0 + '" y="' + y + '" width="' + (X(num / den) - x0) + '" height="' + h + '" fill="' + fill + '" stroke="none"/>';
+  }
+  const unitSpan = Math.abs(X(1) - X(0));
+  if (unitSpan / commonDen >= 4) {
+    const totalSub = Math.ceil(maxUnits) * commonDen;
+    for (let i = 0; i <= totalSub; i++) {
+      const pos = i / commonDen;
+      const x = X(pos);
+      if (x > 580) break;
+      const isUnit = i % commonDen === 0;
+      out += '<line x1="' + x + '" y1="' + y + '" x2="' + x + '" y2="' + (y + h) + '" stroke="' + (isUnit ? C.ink : stroke) + '" stroke-width="' + (isUnit ? 1.5 : 0.65) + '"/>';
+    }
+  }
+  out += '<rect x="' + x0 + '" y="' + y + '" width="' + (X(Math.max(1, Math.ceil(num / den))) - x0) + '" height="' + h + '" fill="none" stroke="' + C.border + '" stroke-width="1"/>';
+  return out;
+}
+
+function render() {
+  let b = Math.max(1, Math.min(6, Number(E("bRange").value)));
+  let d = Math.max(1, Math.min(6, Number(E("dRange").value)));
+  E("aRange").max = String(2 * b);
+  E("cRange").max = String(2 * d);
+  let a = Math.min(2 * b, Math.max(0, Number(E("aRange").value)));
+  let c = Math.min(2 * d, Math.max(0, Number(E("cRange").value)));
+  E("aRange").value = String(a);
+  E("cRange").value = String(c);
+
+  E("aOut").textContent = String(a);
+  E("bOut").textContent = String(b);
+  E("cOut").textContent = String(c);
+  E("dOut").textContent = String(d);
+
+  const M = lcm(b, d);
+  const aM = a * (M / b);
+  const cM = c * (M / d);
+  const resEl = E("result");
+  resEl.classList.remove("warn");
+
+  let s = "";
+  let html = "";
+
+  if (op === "add") {
+    const numR = aM + cM;
+    const [rn, rd] = reduce(numR, M);
+    const maxU = Math.max(1, Math.ceil(Math.max(a / b, c / d, numR / M)));
+    const X = u => 24 + (u / maxU) * 552;
+    s += drawUnitBar(X, 34, 28, a, b, "#8ac8df", C.blue, M, "Số hạng 1: " + a + "/" + b + " = " + aM + "/" + M);
+    s += drawUnitBar(X, 92, 28, c, d, "#b1dfce", C.green, M, "Số hạng 2: " + c + "/" + d + " = " + cM + "/" + M);
+    // Result combined bar
+    s += '<text x="18" y="148" font-size="12.5" font-weight="700" fill="' + C.ink + '">Tổng trên thanh cùng đơn vị: ' + numR + '/' + M + (rd !== M ? ' = ' + rn + '/' + rd : '') + '</text>';
+    if (aM > 0) s += '<rect x="' + X(0) + '" y="156" width="' + (X(aM / M) - X(0)) + '" height="34" fill="#8ac8df"/>';
+    if (cM > 0) s += '<rect x="' + X(aM / M) + '" y="156" width="' + (X(numR / M) - X(aM / M)) + '" height="34" fill="#b1dfce"/>';
+    for (let i = 0; i <= maxU * M; i++) {
+      const x = X(i / M);
+      const isU = i % M === 0;
+      s += '<line x1="' + x + '" y1="156" x2="' + x + '" y2="190" stroke="' + (isU ? C.ink : C.muted) + '" stroke-width="' + (isU ? 1.6 : 0.7) + '"/>';
+    }
+    s += '<rect x="' + X(0) + '" y="156" width="' + (X(maxU) - X(0)) + '" height="34" fill="none" stroke="' + C.ink + '" stroke-width="1.2"/>';
+    for (let u = 0; u <= maxU; u++) {
+      s += '<text x="' + X(u) + '" y="212" font-size="12" font-weight="700" text-anchor="middle">' + u + '</text>';
+    }
+    html = "Quy đồng mẫu chung <strong>BCNN(" + b + ", " + d + ") = " + M + "</strong>:<br>" +
+      frac(a, b) + " + " + frac(c, d) + " = " + frac(aM, M) + " + " + frac(cM, M) + " = " + frac(numR, M) +
+      (rd !== M ? " = <strong>" + frac(rn, rd) + "</strong> (rút gọn)" : " = <strong>" + frac(rn, rd) + "</strong>") + ".";
+  } else if (op === "sub") {
+    const numR = aM - cM;
+    const [rn, rd] = reduce(numR, M);
+    if (numR >= 0) {
+      const maxU = Math.max(1, Math.ceil(Math.max(a / b, c / d)));
+      const X = u => 24 + (u / maxU) * 552;
+      s += drawUnitBar(X, 34, 28, a, b, "#8ac8df", C.blue, M, "Số bị trừ: " + a + "/" + b + " = " + aM + "/" + M);
+      s += drawUnitBar(X, 92, 28, c, d, "#b1dfce", C.green, M, "Số trừ: " + c + "/" + d + " = " + cM + "/" + M);
+      s += '<text x="18" y="148" font-size="12.5" font-weight="700">Hiệu (bỏ đi phần gạch chéo): ' + numR + '/' + M + (rd !== M ? ' = ' + rn + '/' + rd : '') + '</text>';
+      if (numR > 0) s += '<rect x="' + X(0) + '" y="156" width="' + (X(numR / M) - X(0)) + '" height="34" fill="#8ac8df"/>';
+      if (cM > 0) {
+        s += '<rect x="' + X(numR / M) + '" y="156" width="' + (X(aM / M) - X(numR / M)) + '" height="34" fill="#f5ce95" opacity="0.85"/>';
+        s += '<line x1="' + X(numR / M) + '" y1="156" x2="' + X(aM / M) + '" y2="190" stroke="' + C.orange + '" stroke-width="2"/>';
+        s += '<line x1="' + X(aM / M) + '" y1="156" x2="' + X(numR / M) + '" y2="190" stroke="' + C.orange + '" stroke-width="2"/>';
+      }
+      for (let i = 0; i <= maxU * M; i++) {
+        const x = X(i / M);
+        const isU = i % M === 0;
+        s += '<line x1="' + x + '" y1="156" x2="' + x + '" y2="190" stroke="' + (isU ? C.ink : C.muted) + '" stroke-width="' + (isU ? 1.6 : 0.7) + '"/>';
+      }
+      for (let u = 0; u <= maxU; u++) {
+        s += '<text x="' + X(u) + '" y="212" font-size="12" font-weight="700" text-anchor="middle">' + u + '</text>';
+      }
+    } else {
+      // Negative result shown honestly on a signed number line
+      const minU = Math.floor(numR / M);
+      const maxU = Math.max(1, Math.ceil(Math.max(a / b, c / d)));
+      const X = u => 30 + ((u - minU) / (maxU - minU)) * 540;
+      const yAxis = 135;
+      s += '<text x="300" y="34" font-size="13" font-weight="700" text-anchor="middle" fill="#a85e0a">Vì ' + a + '/' + b + ' < ' + c + '/' + d + ', hiệu mang dấu âm (biểu diễn trên trục số)</text>';
+      s += '<line x1="22" y1="' + yAxis + '" x2="578" y2="' + yAxis + '" stroke="' + C.ink + '" stroke-width="1.8"/>';
+      for (let u = minU; u <= maxU; u++) {
+        const x = X(u);
+        s += '<line x1="' + x + '" y1="' + (yAxis - 7) + '" x2="' + x + '" y2="' + (yAxis + 7) + '" stroke="' + C.ink + '" stroke-width="' + (u === 0 ? 2.2 : 1.3) + '"/>';
+        s += '<text x="' + x + '" y="' + (yAxis + 25) + '" font-size="12" font-weight="' + (u === 0 ? 700 : 400) + '" text-anchor="middle">' + fmtI(u) + '</text>';
+      }
+      s += '<defs><marker id="arrSub" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,1 L7,4 L0,7 Z" fill="' + C.orange + '"/></marker></defs>';
+      s += '<line x1="' + X(a / b) + '" y1="90" x2="' + X(numR / M) + '" y2="90" stroke="' + C.orange + '" stroke-width="3" marker-end="url(#arrSub)"/>';
+      s += '<text x="' + ((X(a / b) + X(numR / M)) / 2) + '" y="78" font-size="12" font-weight="700" text-anchor="middle" fill="#a85e0a">−' + c + '/' + d + '</text>';
+      s += '<circle cx="' + X(a / b) + '" cy="' + yAxis + '" r="5.5" fill="' + C.blue + '"/>';
+      s += '<text x="' + X(a / b) + '" y="' + (yAxis + 45) + '" font-size="11.5" font-weight="700" text-anchor="middle" fill="' + C.blue + '">' + a + '/' + b + '</text>';
+      s += '<circle cx="' + X(numR / M) + '" cy="' + yAxis + '" r="6" fill="' + C.green + '"/>';
+      s += '<text x="' + X(numR / M) + '" y="' + (yAxis + 45) + '" font-size="11.5" font-weight="700" text-anchor="middle" fill="' + C.green + '">' + fmtI(rn) + (rd === 1 ? "" : "/" + rd) + '</text>';
+    }
+    html = "Quy đồng mẫu chung <strong>BCNN(" + b + ", " + d + ") = " + M + "</strong>:<br>" +
+      frac(a, b) + " − " + frac(c, d) + " = " + frac(aM, M) + " − " + frac(cM, M) + " = " + frac(numR, M) +
+      (rd !== M ? " = <strong>" + frac(rn, rd) + "</strong>" : " = <strong>" + frac(rn, rd) + "</strong>") + ".";
+  } else if (op === "mul") {
+    const numR = a * c;
+    const denR = b * d;
+    const [rn, rd] = reduce(numR, denR);
+    const unitsX = c > d ? 2 : 1;
+    const unitsY = a > b ? 2 : 1;
+    const boxSize = Math.min(200 / unitsY, 340 / unitsX);
+    const gx = (600 - unitsX * boxSize) / 2;
+    const gy = 30 + (190 - unitsY * boxSize) / 2;
+
+    const totalCols = unitsX * d;
+    const totalRows = unitsY * b;
+    const cw = (unitsX * boxSize) / totalCols;
+    const rh = (unitsY * boxSize) / totalRows;
+
+    // Draw background cells
+    for (let r = 0; r < totalRows; r++) {
+      for (let col = 0; col < totalCols; col++) {
+        const inA = r < a;
+        const inC = col < c;
+        let fill = "#fff";
+        if (inA && inC) fill = "#f5ce95";
+        else if (inA) fill = "#b8dff0";
+        else if (inC) fill = "#cdebe0";
+        s += '<rect x="' + (gx + col * cw) + '" y="' + (gy + r * rh) + '" width="' + cw + '" height="' + rh + '" fill="' + fill + '" stroke="' + C.border + '" stroke-width="0.9"/>';
+      }
+    }
+    // Bold unit squares
+    for (let ux = 0; ux < unitsX; ux++) {
+      for (let uy = 0; uy < unitsY; uy++) {
+        s += '<rect x="' + (gx + ux * boxSize) + '" y="' + (gy + uy * boxSize) + '" width="' + boxSize + '" height="' + boxSize + '" fill="none" stroke="' + C.ink + '" stroke-width="1.8"/>';
+      }
+    }
+    s += '<text x="' + (gx + (unitsX * boxSize) / 2) + '" y="' + (gy - 10) + '" font-size="12" font-weight="700" text-anchor="middle" fill="' + C.green + '">Lấy ' + c + '/' + d + ' theo chiều ngang (màu lục)</text>';
+    s += '<text x="' + (gx - 12) + '" y="' + (gy + (unitsY * boxSize) / 2) + '" font-size="12" font-weight="700" text-anchor="end" fill="' + C.blue + '">' + a + '/' + b + ' dọc</text>';
+    s += '<text x="300" y="238" font-size="12" font-weight="700" text-anchor="middle" fill="#a85e0a">Phần giao màu cam: ' + numR + ' ô nhỏ, mỗi ô = 1/' + denR + ' đơn vị</text>';
+
+    html = frac(a, b) + " × " + frac(c, d) + " = " + frac(a + " × " + c, b + " × " + d) + " = " + frac(numR, denR) +
+      (rd !== denR ? " = <strong>" + frac(rn, rd) + "</strong> (rút gọn)" : " = <strong>" + frac(rn, rd) + "</strong>") +
+      ".<br>Mỗi hình vuông lớn có diện tích 1 đơn vị gồm " + b + " × " + d + " = " + denR + " ô nhỏ. Vùng giao có " + a + " × " + c + " = " + numR + " ô.";
+  } else {
+    // Division
+    if (c === 0) {
+      resEl.classList.add("warn");
+      s += '<rect x="80" y="75" width="440" height="90" rx="12" fill="#fff4eb" stroke="' + C.orange + '" stroke-width="2"/>';
+      s += '<text x="300" y="114" font-size="16" font-weight="700" text-anchor="middle" fill="#9a3412">Không xác định — không thể chia cho 0</text>';
+      s += '<text x="300" y="140" font-size="12.5" text-anchor="middle" fill="#7c2d12">Hãy tăng tử số c lên lớn hơn 0 để thực hiện phép chia.</text>';
+      html = "<strong>Không xác định:</strong> Số chia bằng 0 (" + frac(0, d) + "). Phép chia cho 0 không được phép trong toán học.";
+    } else {
+      const numR = a * d;
+      const denR = b * c;
+      const [rn, rd] = reduce(numR, denR);
+      const maxU = Math.max(1, Math.ceil(Math.max(a / b, c / d)));
+      const X = u => 24 + (u / maxU) * 552;
+      s += drawUnitBar(X, 34, 30, a, b, "#8ac8df", C.blue, M, "Lượng có: " + a + "/" + b + " = " + aM + "/" + M);
+      s += drawUnitBar(X, 94, 30, c, d, "#b1dfce", C.green, M, "Kích thước 1 phần chia: " + c + "/" + d + " = " + cM + "/" + M);
+
+      // Show how many copies of cM fit in aM
+      s += '<text x="18" y="152" font-size="12.5" font-weight="700">Đếm số phần ' + c + '/' + d + ' chứa trong ' + a + '/' + b + ':</text>';
+      const fullCopies = Math.floor(aM / cM);
+      const rem = aM % cM;
+      for (let i = 0; i < fullCopies; i++) {
+        const start = i * cM;
+        const end = (i + 1) * cM;
+        s += '<rect x="' + X(start / M) + '" y="162" width="' + (X(end / M) - X(start / M)) + '" height="34" fill="' + (i % 2 === 0 ? "#8ac8df" : "#b1dfce") + '" stroke="' + C.ink + '" stroke-width="1.3"/>';
+        if (X(end / M) - X(start / M) > 20) {
+          s += '<text x="' + ((X(start / M) + X(end / M)) / 2) + '" y="184" font-size="12" font-weight="700" text-anchor="middle">' + (i + 1) + '</text>';
+        }
+      }
+      if (rem > 0) {
+        const start = fullCopies * cM;
+        const end = aM;
+        const [remN, remD] = reduce(rem, cM);
+        s += '<rect x="' + X(start / M) + '" y="162" width="' + (X(end / M) - X(start / M)) + '" height="34" fill="#f5ce95" stroke="' + C.orange + '" stroke-width="1.6"/>';
+        if (X(end / M) - X(start / M) > 24) {
+          s += '<text x="' + ((X(start / M) + X(end / M)) / 2) + '" y="184" font-size="11" font-weight="700" text-anchor="middle">' + remN + '/' + remD + '</text>';
+        }
+      }
+      for (let u = 0; u <= maxU; u++) {
+        s += '<text x="' + X(u) + '" y="218" font-size="12" font-weight="700" text-anchor="middle">' + u + '</text>';
+      }
+
+      const [remN, remD] = reduce(rem, cM);
+      html = frac(a, b) + " ÷ " + frac(c, d) + " = " + frac(aM, M) + " ÷ " + frac(cM, M) + " = " + frac(aM, cM) +
+        " = <strong>" + frac(rn, rd) + "</strong> (hay nhân nghịch đảo: " + frac(a, b) + " × " + frac(d, c) + ")." +
+        "<br>Số phần nguyên đếm được: <strong>" + fullCopies + "</strong>" + (rem > 0 ? ", còn dư <strong>" + frac(remN, remD) + "</strong> của một phần." : " (chia hết).");
+    }
+  }
+
+  E("svg").innerHTML = s;
+  resEl.innerHTML = html;
+}
+
+document.querySelectorAll("[data-op]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    op = btn.dataset.op;
+    document.querySelectorAll("[data-op]").forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
+    render();
+  });
+});
+["aRange", "bRange", "cRange", "dRange"].forEach(id => E(id).addEventListener("input", render));
+E("btnReset").addEventListener("click", () => {
+  op = "add";
+  document.querySelectorAll("[data-op]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.op === "add")));
+  E("bRange").value = "2";
+  E("aRange").max = "4";
+  E("aRange").value = "1";
+  E("dRange").value = "3";
+  E("cRange").max = "6";
+  E("cRange").value = "1";
+  document.querySelectorAll("details").forEach(d => { d.open = false; });
+  render();
+});
+
+render();
+</script>
+</body>
+</html>

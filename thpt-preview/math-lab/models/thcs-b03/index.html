@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="vi">
+<head><meta http-equiv='Content-Security-Policy' content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'"><style>[data-ml-origin][hidden]{display:none!important}[data-ml-origin]:not([hidden]){display:flex!important}</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>B03 · Tổng ba góc trong tam giác — Math Lab THCS</title>
+<style>
+:root{color-scheme:light;--slm-bg:#fff;--slm-header:#eaf4fa;--slm-canvas:#fafdff;--slm-border:#c7dfe9;--slm-ink:#183b54;--slm-muted:#50697b;--slm-blue:#1687b4;--slm-green:#218f73;--slm-orange:#e9922a;font:16px/1.6 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:var(--slm-ink);background:var(--slm-bg)}
+*{box-sizing:border-box}
+body{margin:0;padding:10px}
+main{max-width:920px;margin:auto}
+.lab{border:1px solid var(--slm-border);border-radius:16px;overflow:hidden;background:#fff}
+header{background:var(--slm-header);padding:17px 20px}
+h1{font-size:clamp(1.3rem,2.5vw,1.7rem);line-height:1.3;margin:0 0 6px}
+p{margin:7px 0}
+.content{padding:17px 20px}
+.meta{font-size:.88rem;color:var(--slm-muted);margin:0 0 4px}
+.mode-row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+button{font:inherit;min-height:42px;background:var(--slm-header);color:var(--slm-ink);border:1px solid var(--slm-border);border-radius:10px;padding:7px 12px;cursor:pointer}
+button[aria-pressed=true]{background:var(--slm-blue);color:#fff;border-color:var(--slm-blue)}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--slm-orange);outline-offset:2px}
+.controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px;margin:12px 0}
+label{display:block;font-weight:600}
+output{font-variant-numeric:tabular-nums;color:#126b90}
+input[type=range]{display:block;width:100%;min-height:42px;accent-color:var(--slm-blue)}
+input[type=checkbox]{accent-color:var(--slm-blue);width:18px;height:18px;vertical-align:middle}
+.check-row{margin:6px 0 10px;font-weight:600}
+.actions{margin:10px 0;display:flex;gap:8px;flex-wrap:wrap}
+.canvaswrap{border:1px solid var(--slm-border);background:var(--slm-canvas);border-radius:12px;overflow:hidden}
+svg{display:block;width:100%;height:auto;background:var(--slm-canvas);color:var(--slm-ink);font-family:inherit}
+svg text{fill:var(--slm-ink);font-family:inherit}
+.result{margin-top:12px;border:1px solid var(--slm-border);border-radius:11px;background:var(--slm-canvas);padding:12px 14px;line-height:1.65}
+details{margin:14px 0;border:1px solid var(--slm-border);border-radius:10px;padding:10px 13px}
+summary{font-weight:600;cursor:pointer;color:#15506f}
+@media(max-width:530px){body{padding:5px}header,.content{padding:13px}.controls{grid-template-columns:1fr;gap:8px}button{padding:7px 10px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+
+<style id="ml-restored-viewer-css">
+#ml-restored-top, #ml-restored-bottom {
+  box-sizing:border-box; width:min(1120px, 100%); margin:0 auto 16px;
+  padding:14px 18px; color:#183b54; background:#f5f9ff;
+  border:1px solid #c9dbea; border-radius:12px;
+  font:400 16px/1.6 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+}
+#ml-restored-top .ml-kicker {margin:12px 0 4px;color:#3254a0;font-size:.8rem;font-weight:700;letter-spacing:.035em}
+#ml-restored-top .ml-heading {margin:4px 0;color:#183b54;font-size:clamp(1.2rem,2.4vw,1.65rem);line-height:1.35;font-weight:750}
+#ml-restored-top .ml-description {margin:6px 0 2px;color:#36566b;font-size:1rem;line-height:1.6}
+#ml-restored-top a, #ml-restored-bottom a {display:inline-flex;align-items:center;min-height:44px;
+  color:#175d91;text-decoration:underline;font-weight:700;overflow-wrap:anywhere}
+#ml-restored-top a:focus-visible, #ml-restored-bottom a:focus-visible {
+  outline:3px solid #e9922a;outline-offset:3px}
+#ml-restored-bottom {margin:18px auto 26px}
+#ml-restored-bottom .ml-guidance {font-size:.9rem;margin:0 0 8px;color:#36566b}
+@media(max-width:600px) {
+ #ml-restored-top, #ml-restored-bottom {padding:10px 12px;margin-bottom:10px}
+}
+</style>
+</head>
+<body><nav id="ml-restored-top" aria-label="Điều hướng Math Lab" data-ml-restored-full-page="true" data-math-lab-model="B03"><a data-ml-origin hidden></a><a href="../../?cap=thcs">← Về tổng quan Math Lab THCS</a></nav>
+<main>
+<section class="lab" aria-labelledby="title">
+  <header>
+    <p class="meta">Math Lab THCS · Hình học · Lớp 7, Chương IV, Bài 12</p>
+    <h1 id="title">Tổng ba góc trong tam giác</h1>
+    <p>Thay đổi vị trí đỉnh A để tạo tam giác nhọn, vuông, tù hoặc đều, rồi ghép ba hình quạt góc lại thành một góc bẹt.</p>
+  </header>
+  <div class="content">
+    <p><strong>Dự đoán:</strong> Một tam giác tù (có một góc lớn hơn 90°) có tổng ba góc lớn hơn tam giác nhọn không?</p>
+
+    <div class="mode-row" role="group" aria-label="Chọn mẫu tam giác">
+      <button type="button" data-pre="apply">Vận dụng (38°/72°/70°)</button>
+      <button type="button" data-pre="eq">Đều (60°/60°/60°)</button>
+      <button type="button" data-pre="right">Vuông (90°/45°/45°)</button>
+      <button type="button" data-pre="obt">Tù (120°/30°/30°)</button>
+    </div>
+
+    <div class="controls">
+      <label for="axRange">Tọa độ ngang đỉnh A: <output id="axOut">260</output>
+        <input id="axRange" type="range" min="60" max="540" step="1" value="260">
+      </label>
+      <label for="ayRange">Độ cao đỉnh A: <output id="ayOut">160</output>
+        <input id="ayRange" type="range" min="40" max="200" step="1" value="160">
+      </label>
+    </div>
+
+    <div class="actions">
+      <button type="button" id="btnMerge" aria-pressed="false">Ghép ba góc thành góc bẹt</button>
+      <button type="button" id="btnReset">Đặt lại</button>
+    </div>
+    <label class="check-row" for="showProof">
+      <input type="checkbox" id="showProof"> Hiện đường song song qua A để chứng minh (so le trong)
+    </label>
+
+    <div class="canvaswrap">
+      <svg id="svg" viewBox="0 0 600 310" role="img" aria-label="Tam giác ABC với ba góc được tô màu và phần ghép ba góc thành 180 độ"></svg>
+    </div>
+
+    <div id="result" class="result" aria-live="polite"></div>
+
+    <p><strong>Vận dụng:</strong> Trong tam giác ABC biết góc A = 38°, góc B = 72°. Tính số đo góc C.</p>
+    <details>
+      <summary>Đối chiếu</summary>
+      <p>Góc C = 180° − (38° + 72°) = 180° − 110° = <strong>70°</strong>.</p>
+    </details>
+
+    <p><strong>Kết luận:</strong> Tổng ba góc trong một tam giác luôn bằng <strong>180°</strong> (bất kể tam giác nhọn, vuông hay tù). Việc ghép ba mảnh góc gợi trực giác; cách <strong>chứng minh chặt chẽ</strong> là kẻ đường thẳng xy qua đỉnh A song song với BC, khi đó hai góc so le trong bằng góc B và góc C, cùng với góc A tạo thành góc bẹt 180°.</p>
+  </div>
+</section>
+</main>
+<script>
+"use strict";
+const E = id => document.getElementById(id);
+const C = { blue: "#1687b4", green: "#218f73", orange: "#e9922a", ink: "#183b54", muted: "#50697b", border: "#c7dfe9" };
+const fmt1 = n => new Intl.NumberFormat("vi-VN", { maximumFractionDigits: 1 }).format(Object.is(n, -0) ? 0 : n);
+
+function angleDeg(V, P, Q) {
+  const u = [P[0] - V[0], P[1] - V[1]];
+  const v = [Q[0] - V[0], Q[1] - V[1]];
+  const nu = Math.hypot(u[0], u[1]);
+  const nv = Math.hypot(v[0], v[1]);
+  if (nu < 1e-6 || nv < 1e-6) return 0;
+  const c = Math.max(-1, Math.min(1, (u[0] * v[0] + u[1] * v[1]) / (nu * nv)));
+  return (Math.acos(c) * 180) / Math.PI;
+}
+
+function sectorPath(cx, cy, r, a1Rad, a2Rad, fill, stroke) {
+  // SVG screen coordinates (y down)
+  let d = a2Rad - a1Rad;
+  while (d < 0) d += 2 * Math.PI;
+  if (d > Math.PI) {
+    const tmp = a1Rad; a1Rad = a2Rad; a2Rad = tmp;
+    d = 2 * Math.PI - d;
+  }
+  const p1 = [cx + r * Math.cos(a1Rad), cy + r * Math.sin(a1Rad)];
+  const p2 = [cx + r * Math.cos(a2Rad), cy + r * Math.sin(a2Rad)];
+  return '<path d="M ' + cx.toFixed(1) + ' ' + cy.toFixed(1) + ' L ' + p1[0].toFixed(1) + ' ' + p1[1].toFixed(1) +
+    ' A ' + r + ' ' + r + ' 0 0 1 ' + p2[0].toFixed(1) + ' ' + p2[1].toFixed(1) + ' Z" fill="' + fill + '" fill-opacity="0.55" stroke="' + stroke + '" stroke-width="1.8"/>';
+}
+
+function sectorMathDeg(cx, cy, r, startDeg, endDeg, fill, stroke) {
+  const sRad = (-startDeg * Math.PI) / 180;
+  const eRad = (-endDeg * Math.PI) / 180;
+  const p1 = [cx + r * Math.cos(sRad), cy + r * Math.sin(sRad)];
+  const p2 = [cx + r * Math.cos(eRad), cy + r * Math.sin(eRad)];
+  const large = endDeg - startDeg > 180 ? 1 : 0;
+  return '<path d="M ' + cx + ' ' + cy + ' L ' + p1[0].toFixed(1) + ' ' + p1[1].toFixed(1) +
+    ' A ' + r + ' ' + r + ' 0 ' + large + ' 0 ' + p2[0].toFixed(1) + ' ' + p2[1].toFixed(1) + ' Z" fill="' + fill + '" fill-opacity="0.6" stroke="' + stroke + '" stroke-width="1.8"/>';
+}
+
+let B = [130, 224];
+let Cp = [470, 224];
+let merged = false;
+
+function setPreset(name) {
+  let height, x = 300, left, right;
+  if (name === "eq") {
+    height = 180; left = x - height / Math.sqrt(3); right = x + height / Math.sqrt(3);
+  } else if (name === "right") {
+    height = 170; left = x - height; right = x + height;
+  } else if (name === "obt") {
+    height = 98; left = x - height * Math.sqrt(3); right = x + height * Math.sqrt(3);
+  } else {
+    height = 190;
+    left = x - height / Math.tan(72 * Math.PI / 180);
+    right = x + height / Math.tan(70 * Math.PI / 180);
+  }
+  B = [left, 224]; Cp = [right, 224];
+  E("axRange").value = String(x); E("ayRange").value = String(height);
+  render();
+}
+
+function render() {
+  const ax = Number(E("axRange").value);
+  const ayH = Number(E("ayRange").value);
+  const A = [ax, 224 - ayH];
+  E("axOut").textContent = String(ax);
+  E("ayOut").textContent = String(ayH);
+
+  const angA = angleDeg(A, B, Cp);
+  const angB = angleDeg(B, A, Cp);
+  const angC = angleDeg(Cp, A, B);
+  const sum = angA + angB + angC;
+
+  const r = 32;
+  const aAB = Math.atan2(B[1] - A[1], B[0] - A[0]);
+  const aAC = Math.atan2(Cp[1] - A[1], Cp[0] - A[0]);
+  const aBA = Math.atan2(A[1] - B[1], A[0] - B[0]);
+  const aBC = Math.atan2(Cp[1] - B[1], Cp[0] - B[0]);
+  const aCA = Math.atan2(A[1] - Cp[1], A[0] - Cp[0]);
+  const aCB = Math.atan2(B[1] - Cp[1], B[0] - Cp[0]);
+
+  let s = "";
+  if (E("showProof").checked) {
+    s += '<line x1="40" y1="' + A[1] + '" x2="560" y2="' + A[1] + '" stroke="' + C.ink + '" stroke-width="1.6" stroke-dasharray="6 4"/>';
+    s += '<text x="48" y="' + (A[1] - 7) + '" font-size="11.5" font-weight="700">x</text>';
+    s += '<text x="552" y="' + (A[1] - 7) + '" font-size="11.5" font-weight="700" text-anchor="end">y (xy ∥ BC)</text>';
+    s += sectorPath(A[0], A[1], 28, Math.PI, aAB, "#b1dfce", C.green);
+    s += sectorPath(A[0], A[1], 28, aAC, 0, "#f5ce95", C.orange);
+  }
+
+  // Triangle fill
+  s += '<polygon points="' + A.join(",") + ' ' + B.join(",") + ' ' + Cp.join(",") + '" fill="#eaf4fa" stroke="' + C.ink + '" stroke-width="2.2"/>';
+
+  // Angle arcs
+  s += sectorPath(A[0], A[1], r, aAB, aAC, "#8ac8df", C.blue);
+  s += sectorPath(B[0], B[1], r, aBA, aBC, "#b1dfce", C.green);
+  s += sectorPath(Cp[0], Cp[1], r, aCA, aCB, "#f5ce95", C.orange);
+
+  // Vertices & labels
+  s += '<circle cx="' + A[0] + '" cy="' + A[1] + '" r="4.5" fill="' + C.blue + '"/>';
+  s += '<circle cx="' + B[0] + '" cy="' + B[1] + '" r="4.5" fill="' + C.green + '"/>';
+  s += '<circle cx="' + Cp[0] + '" cy="' + Cp[1] + '" r="4.5" fill="' + C.orange + '"/>';
+
+  s += '<text x="' + A[0] + '" y="' + (A[1] - 12) + '" font-size="13" font-weight="700" text-anchor="middle" fill="' + C.blue + '">A (' + fmt1(angA) + '°)</text>';
+  s += '<text x="' + (B[0] - 10) + '" y="' + (B[1] + 20) + '" font-size="13" font-weight="700" text-anchor="end" fill="' + C.green + '">B (' + fmt1(angB) + '°)</text>';
+  s += '<text x="' + (Cp[0] + 10) + '" y="' + (Cp[1] + 20) + '" font-size="13" font-weight="700" text-anchor="start" fill="#a85e0a">C (' + fmt1(angC) + '°)</text>';
+
+  // Merged straight angle visualization at bottom
+  if (merged) {
+    const mx = 300, my = 294, mr = 46;
+    s += '<line x1="' + (mx - 70) + '" y1="' + my + '" x2="' + (mx + 70) + '" y2="' + my + '" stroke="' + C.ink + '" stroke-width="1.8"/>';
+    s += sectorMathDeg(mx, my, mr, 0, angC, "#f5ce95", C.orange);
+    s += sectorMathDeg(mx, my, mr, angC, angC + angA, "#8ac8df", C.blue);
+    s += sectorMathDeg(mx, my, mr, angC + angA, angC + angA + angB, "#b1dfce", C.green);
+    s += '<text x="' + (mx + 82) + '" y="' + (my - 10) + '" font-size="12" font-weight="700" fill="' + C.ink + '">B + A + C = 180°</text>';
+  }
+
+  E("svg").innerHTML = s;
+  E("btnMerge").setAttribute("aria-pressed", String(merged));
+  E("btnMerge").textContent = merged ? "Ẩn phần ghép ba góc" : "Ghép ba góc thành góc bẹt";
+
+  const maxAng = Math.max(angA, angB, angC);
+  const kind = Math.abs(maxAng - 90) < 1e-8 ? "tam giác vuông" : maxAng > 90 ? "tam giác tù" : "tam giác nhọn";
+  E("result").innerHTML = "Loại hình: <strong>" + kind + "</strong>. " +
+    "∠A = <strong>" + fmt1(angA) + "°</strong>; ∠B = <strong>" + fmt1(angB) + "°</strong>; ∠C = <strong>" + fmt1(angC) + "°</strong>.<br>" +
+    "Tổng: ∠A + ∠B + ∠C = <strong>" + fmt1(sum) + "°</strong> (sai số số học ≤ 0,1° do làm tròn hiển thị từng góc).";
+}
+
+document.querySelectorAll("[data-pre]").forEach(btn => btn.addEventListener("click", () => setPreset(btn.dataset.pre)));
+E("axRange").addEventListener("input", render);
+E("ayRange").addEventListener("input", render);
+E("showProof").addEventListener("change", render);
+E("btnMerge").addEventListener("click", () => { merged = !merged; render(); });
+E("btnReset").addEventListener("click", () => {
+  merged = false;
+  E("showProof").checked = false;
+  document.querySelectorAll("details").forEach(d => { d.open = false; });
+  setPreset("apply");
+});
+
+setPreset("apply");
+</script>
+<nav id="ml-restored-bottom" aria-label="Bài học liên quan"><p class="ml-guidance">Quay về bài học SGK hoặc chọn một bài liên quan:</p><a data-ml-origin hidden></a><ul><li><a href="../../../../hoc-theo-lop/lop-7/chuong-iv/bai-12/" data-ml-lesson="g7-b12">Toán 7 · Bài 12. Tổng các góc trong một tam giác</a></li></ul><a href="../../?cap=thcs">← Về danh sách Math Lab THCS</a></nav>
+<script>
+(() => {
+  const code = new URLSearchParams(location.search).get("bai");
+  const linkedLesson = [...document.querySelectorAll("[data-ml-lesson]")].find(a => a.dataset.mlLesson === code);
+  if (linkedLesson) document.querySelectorAll("[data-ml-origin]").forEach(a => {
+    a.href = linkedLesson.getAttribute("href");
+    a.textContent = "← Về " + linkedLesson.textContent;
+    a.hidden = false;
+  });
+})();
+</script>
+</body>
+</html>

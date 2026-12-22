@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="vi">
+<head><meta http-equiv='Content-Security-Policy' content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'"><style>[data-ml-origin][hidden]{display:none!important}[data-ml-origin]:not([hidden]){display:flex!important}</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A02 · Hai chu kỳ gặp nhau — Math Lab THCS</title>
+<style>
+:root{color-scheme:light;--slm-bg:#fff;--slm-header:#eaf4fa;--slm-canvas:#fafdff;--slm-border:#c7dfe9;--slm-ink:#183b54;--slm-muted:#50697b;--slm-blue:#1687b4;--slm-green:#218f73;--slm-orange:#e9922a;font:16px/1.6 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:var(--slm-ink);background:var(--slm-bg)}
+*{box-sizing:border-box}
+body{margin:0;padding:10px}
+main{max-width:920px;margin:auto}
+.lab{border:1px solid var(--slm-border);border-radius:16px;overflow:hidden;background:#fff}
+header{background:var(--slm-header);padding:17px 20px}
+h1{font-size:clamp(1.3rem,2.5vw,1.7rem);line-height:1.3;margin:0 0 6px}
+p{margin:7px 0}
+.content{padding:17px 20px}
+.meta{font-size:.88rem;color:var(--slm-muted);margin:0 0 4px}
+button{font:inherit;min-height:42px;background:var(--slm-header);color:var(--slm-ink);border:1px solid var(--slm-border);border-radius:10px;padding:8px 13px;cursor:pointer}
+button:hover:not(:disabled){border-color:var(--slm-blue)}
+button:disabled{opacity:.5;cursor:not-allowed}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--slm-orange);outline-offset:2px}
+.controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px;margin:14px 0}
+label{display:block;font-weight:600}
+output{font-variant-numeric:tabular-nums;color:#126b90}
+input[type=range]{display:block;width:100%;min-height:44px;accent-color:var(--slm-blue)}
+input[type=checkbox]{accent-color:var(--slm-blue);width:18px;height:18px;vertical-align:middle}
+.check-row{margin:8px 0 12px;font-weight:600}
+.actions{margin:12px 0;display:flex;gap:8px;flex-wrap:wrap}
+.canvaswrap{border:1px solid var(--slm-border);background:var(--slm-canvas);border-radius:12px;overflow:hidden}
+svg{display:block;width:100%;height:auto;background:var(--slm-canvas);color:var(--slm-ink);font-family:inherit}
+svg text{fill:var(--slm-ink);font-family:inherit}
+.result{margin-top:12px;border:1px solid var(--slm-border);border-radius:11px;background:var(--slm-canvas);padding:12px 14px;line-height:1.65}
+details{margin:14px 0;border:1px solid var(--slm-border);border-radius:10px;padding:10px 13px}
+summary{font-weight:600;cursor:pointer;color:#15506f}
+@media(max-width:530px){body{padding:5px}header,.content{padding:13px}.controls{grid-template-columns:1fr;gap:8px}button{padding:7px 10px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+
+<style id="ml-restored-viewer-css">
+#ml-restored-top, #ml-restored-bottom {
+  box-sizing:border-box; width:min(1120px, 100%); margin:0 auto 16px;
+  padding:14px 18px; color:#183b54; background:#f5f9ff;
+  border:1px solid #c9dbea; border-radius:12px;
+  font:400 16px/1.6 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+}
+#ml-restored-top .ml-kicker {margin:12px 0 4px;color:#3254a0;font-size:.8rem;font-weight:700;letter-spacing:.035em}
+#ml-restored-top .ml-heading {margin:4px 0;color:#183b54;font-size:clamp(1.2rem,2.4vw,1.65rem);line-height:1.35;font-weight:750}
+#ml-restored-top .ml-description {margin:6px 0 2px;color:#36566b;font-size:1rem;line-height:1.6}
+#ml-restored-top a, #ml-restored-bottom a {display:inline-flex;align-items:center;min-height:44px;
+  color:#175d91;text-decoration:underline;font-weight:700;overflow-wrap:anywhere}
+#ml-restored-top a:focus-visible, #ml-restored-bottom a:focus-visible {
+  outline:3px solid #e9922a;outline-offset:3px}
+#ml-restored-bottom {margin:18px auto 26px}
+#ml-restored-bottom .ml-guidance {font-size:.9rem;margin:0 0 8px;color:#36566b}
+@media(max-width:600px) {
+ #ml-restored-top, #ml-restored-bottom {padding:10px 12px;margin-bottom:10px}
+}
+</style>
+</head>
+<body><nav id="ml-restored-top" aria-label="Điều hướng Math Lab" data-ml-restored-full-page="true" data-math-lab-model="A02"><a data-ml-origin hidden></a><a href="../../?cap=thcs">← Về tổng quan Math Lab THCS</a></nav>
+<main>
+<section class="lab" aria-labelledby="title">
+  <header>
+    <p class="meta">Math Lab THCS · Số học · Lớp 6, Chương II, Bài 11–12</p>
+    <h1 id="title">Hai chu kỳ gặp nhau</h1>
+    <p>Giả sử hai tuyến xe buýt cùng rời bến lúc 07:00. Xe A chạy mỗi p phút, xe B chạy mỗi q phút. Quan sát các mốc rời bến trên trục thời gian.</p>
+  </header>
+  <div class="content">
+    <p><strong>Dự đoán:</strong> Với p = 6 phút và q = 8 phút, khi nào hai xe lại cùng rời bến? Vì sao không phải sau 6 + 8 = 14 phút?</p>
+
+    <div class="controls">
+      <label for="pRange">Chu kỳ xe A (phút): <output id="pOut">6</output>
+        <input id="pRange" type="range" min="2" max="12" step="1" value="6">
+      </label>
+      <label for="qRange">Chu kỳ xe B (phút): <output id="qOut">8</output>
+        <input id="qRange" type="range" min="2" max="12" step="1" value="8">
+      </label>
+    </div>
+
+    <label class="check-row" for="showGcd">
+      <input type="checkbox" id="showGcd"> Hiển thị các ước chung và ƯCLN(p, q)
+    </label>
+
+    <div class="actions">
+      <button type="button" id="btnPrevMeet">← Lần gặp trước</button>
+      <button type="button" id="btnNextMeet">Lần gặp tiếp →</button>
+      <button type="button" id="btnReset">Đặt lại</button>
+    </div>
+
+    <div class="canvaswrap">
+      <svg id="svg" viewBox="0 0 600 225" role="img" aria-label="Trục thời gian biểu diễn các bội của hai chu kỳ và các lần gặp nhau"></svg>
+    </div>
+
+    <div id="result" class="result" aria-live="polite"></div>
+
+    <p><strong>Vận dụng:</strong> Nếu xe A chạy mỗi 9 phút và xe B chạy mỗi 12 phút, sau bao lâu kể từ lúc 07:00 hai xe gặp lại lần đầu? Tìm ƯCLN(9, 12).</p>
+    <details>
+      <summary>Đối chiếu</summary>
+      <p>Các bội dương của 9 là 9, 18, 27, <strong>36</strong>, …; của 12 là 12, 24, <strong>36</strong>, …. Vậy BCNN(9, 12) = <strong>36 phút</strong> (lúc 07:36). Tập ước chung của 9 và 12 là {1, 3}, nên <strong>ƯCLN(9, 12) = 3</strong>.</p>
+    </details>
+
+    <p><strong>Kết luận:</strong> Thời điểm hai chu kỳ cùng lặp lại lần đầu sau mốc xuất phát 0 là bội chung dương nhỏ nhất — <strong>BCNN(p, q)</strong>. Mốc 0 là lần xuất phát cùng nhau, không phải lần gặp lại. Ngoài ra, với hai số nguyên dương p, q luôn có hệ thức p × q = ƯCLN(p, q) × BCNN(p, q).</p>
+  </div>
+</section>
+</main>
+<script>
+"use strict";
+const E = id => document.getElementById(id);
+const C = { blue: "#1687b4", green: "#218f73", orange: "#e9922a", ink: "#183b54", muted: "#50697b", border: "#c7dfe9", pale: "#eaf4fa" };
+
+function gcd(a, b) {
+  let x = Math.abs(Math.round(a));
+  let y = Math.abs(Math.round(b));
+  while (y !== 0) {
+    const t = x % y;
+    x = y;
+    y = t;
+  }
+  return x || 1;
+}
+
+function lcm(a, b) {
+  return Math.abs(a * b) / gcd(a, b);
+}
+
+function commonDivisors(a, b) {
+  const g = gcd(a, b);
+  const res = [];
+  for (let i = 1; i <= g; i++) {
+    if (g % i === 0) res.push(i);
+  }
+  return res;
+}
+
+function clockTime(minutesAfter7) {
+  const total = 7 * 60 + minutesAfter7;
+  const hh = Math.floor(total / 60) % 24;
+  const mm = total % 60;
+  return String(hh).padStart(2, "0") + ":" + String(mm).padStart(2, "0");
+}
+
+let meetIndex = 1; // 1 = lần gặp lại đầu tiên (1 * BCNN)
+
+function render() {
+  const p = Number(E("pRange").value);
+  const q = Number(E("qRange").value);
+  const showGcd = E("showGcd").checked;
+  E("pOut").textContent = String(p);
+  E("qOut").textContent = String(q);
+
+  const g = gcd(p, q);
+  const L = lcm(p, q);
+  const maxMeetShown = Math.max(2, meetIndex);
+  const maxT = maxMeetShown * L;
+
+  E("btnPrevMeet").disabled = meetIndex <= 1;
+  E("btnNextMeet").disabled = meetIndex >= 4;
+
+  const padL = 78;
+  const padR = 26;
+  const W = 600;
+  const plotW = W - padL - padR;
+  const X = t => padL + (t / maxT) * plotW;
+
+  const yA = 78;
+  const yB = 132;
+  const yAxis = 180;
+
+  let s = "";
+  // Background guide lines for common multiples
+  for (let k = 0; k <= maxMeetShown; k++) {
+    const t = k * L;
+    const x = X(t);
+    const isSelected = k === meetIndex;
+    const isZero = k === 0;
+    s += '<line x1="' + x + '" y1="44" x2="' + x + '" y2="' + yAxis + '" stroke="' + (isSelected ? C.orange : isZero ? C.muted : "#d6a468") + '" stroke-width="' + (isSelected ? 3 : 1.6) + '" ' + (isSelected ? "" : 'stroke-dasharray="4 4"') + '/>';
+    if (isZero) {
+      s += '<text x="' + x + '" y="36" font-size="11" text-anchor="middle" fill="' + C.muted + '">Xuất phát</text>';
+    } else if (isSelected) {
+      s += '<rect x="' + (x - 42) + '" y="16" width="84" height="22" rx="6" fill="#f5ce95" stroke="' + C.orange + '" stroke-width="1.5"/>';
+      s += '<text x="' + x + '" y="31" font-size="11" font-weight="700" text-anchor="middle">Gặp lần ' + k + ' (' + t + '\')</text>';
+    } else {
+      s += '<text x="' + x + '" y="34" font-size="11" font-weight="600" text-anchor="middle" fill="' + C.ink + '">Lần ' + k + '</text>';
+    }
+  }
+
+  // Row lines
+  s += '<line x1="' + padL + '" y1="' + yA + '" x2="' + (W - padR) + '" y2="' + yA + '" stroke="' + C.border + '" stroke-width="2"/>';
+  s += '<line x1="' + padL + '" y1="' + yB + '" x2="' + (W - padR) + '" y2="' + yB + '" stroke="' + C.border + '" stroke-width="2"/>';
+  s += '<line x1="' + padL + '" y1="' + yAxis + '" x2="' + (W - padR) + '" y2="' + yAxis + '" stroke="' + C.ink + '" stroke-width="1.6"/>';
+
+  // Labels on left
+  s += '<text x="12" y="' + (yA + 4) + '" font-size="13" font-weight="700" fill="' + C.blue + '">Xe A (+' + p + ')</text>';
+  s += '<text x="12" y="' + (yB + 4) + '" font-size="13" font-weight="700" fill="' + C.green + '">Xe B (+' + q + ')</text>';
+  s += '<text x="12" y="' + (yAxis + 4) + '" font-size="12" font-weight="600">Phút</text>';
+
+  // Multiples A
+  const countA = Math.floor(maxT / p);
+  const labelStepA = countA > 18 ? 2 : 1;
+  for (let i = 0; i <= countA; i++) {
+    const t = i * p;
+    const x = X(t);
+    const common = t % L === 0;
+    s += '<circle cx="' + x + '" cy="' + yA + '" r="' + (common ? 6.5 : 4.2) + '" fill="' + (common ? C.orange : C.blue) + '" stroke="#fff" stroke-width="1.2"/>';
+    if (!common && i % labelStepA === 0 && countA <= 28) {
+      s += '<text x="' + x + '" y="' + (yA - 10) + '" font-size="10" text-anchor="middle" fill="' + C.muted + '">' + t + '</text>';
+    }
+  }
+
+  // Multiples B
+  const countB = Math.floor(maxT / q);
+  const labelStepB = countB > 18 ? 2 : 1;
+  for (let j = 0; j <= countB; j++) {
+    const t = j * q;
+    const x = X(t);
+    const common = t % L === 0;
+    s += '<circle cx="' + x + '" cy="' + yB + '" r="' + (common ? 6.5 : 4.2) + '" fill="' + (common ? C.orange : C.green) + '" stroke="#fff" stroke-width="1.2"/>';
+    if (!common && j % labelStepB === 0 && countB <= 28) {
+      s += '<text x="' + x + '" y="' + (yB - 10) + '" font-size="10" text-anchor="middle" fill="' + C.muted + '">' + t + '</text>';
+    }
+  }
+
+  // Time axis ticks
+  let tickStep = 5;
+  if (maxT <= 24) tickStep = 2;
+  else if (maxT <= 50) tickStep = 5;
+  else if (maxT <= 100) tickStep = 10;
+  else if (maxT <= 200) tickStep = 20;
+  else tickStep = 40;
+
+  for (let t = 0; t <= maxT; t += tickStep) {
+    const x = X(t);
+    s += '<line x1="' + x + '" y1="' + (yAxis - 4) + '" x2="' + x + '" y2="' + (yAxis + 5) + '" stroke="' + C.ink + '" stroke-width="1.2"/>';
+    s += '<text x="' + x + '" y="' + (yAxis + 19) + '" font-size="11" text-anchor="middle">' + t + '</text>';
+  }
+  // Always mark maxT & L ticks cleanly if not hit
+  for (let k = 1; k <= maxMeetShown; k++) {
+    const t = k * L;
+    const x = X(t);
+    if (t % tickStep !== 0) {
+      s += '<line x1="' + x + '" y1="' + (yAxis - 4) + '" x2="' + x + '" y2="' + (yAxis + 6) + '" stroke="' + C.orange + '" stroke-width="1.6"/>';
+      s += '<text x="' + x + '" y="' + (yAxis + 33) + '" font-size="11" font-weight="700" text-anchor="middle" fill="#a85e0a">' + t + '</text>';
+    }
+  }
+
+  E("svg").innerHTML = s;
+  E("svg").setAttribute("aria-label", "Trục thời gian chu kỳ " + p + " phút và " + q + " phút, gặp lại lần đầu sau " + L + " phút, đang chọn lần gặp thứ " + meetIndex + " tại phút " + (meetIndex * L));
+
+  const multA = [];
+  for (let t = p; t <= 2 * L && multA.length < 8; t += p) multA.push(t);
+  const multB = [];
+  for (let t = q; t <= 2 * L && multB.length < 8; t += q) multB.push(t);
+
+  const curT = meetIndex * L;
+  let html = "<strong>BCNN(" + p + ", " + q + ") = " + L + " phút</strong> (gặp lại lần đầu lúc " + clockTime(L) + "). ";
+  html += "Đang xem <strong>lần gặp thứ " + meetIndex + ":</strong> sau <strong>" + curT + " phút</strong> (lúc " + clockTime(curT) + "; xe A chạy " + (curT / p) + " chuyến, xe B chạy " + (curT / q) + " chuyến).";
+  html += "<br>Bội dương của " + p + ": " + multA.join(", ") + "…";
+  html += "<br>Bội dương của " + q + ": " + multB.join(", ") + "…";
+
+  if (p + q <= maxT && (p + q) % L !== 0) {
+    html += "<br>Tại phút p + q = " + (p + q) + ": " + (p + q) + " không chia hết cho cả " + p + " và " + q + " nên hai xe <em>không</em> gặp nhau.";
+  } else if (p === q) {
+    html += "<br>Vì hai xe có cùng chu kỳ nên gặp lại ngay sau mỗi " + p + " phút.";
+  }
+
+  if (showGcd) {
+    const divs = commonDivisors(p, q);
+    html += "<br><strong>Ước chung của " + p + " và " + q + ":</strong> {" + divs.join(", ") + "} → <strong>ƯCLN(" + p + ", " + q + ") = " + g + "</strong>. ";
+    html += "Kiểm tra: p × q = " + (p * q) + " = " + g + " × " + L + ".";
+  }
+
+  E("result").innerHTML = html;
+}
+
+E("pRange").addEventListener("input", () => { meetIndex = 1; render(); });
+E("qRange").addEventListener("input", () => { meetIndex = 1; render(); });
+E("showGcd").addEventListener("change", render);
+E("btnPrevMeet").addEventListener("click", () => { if (meetIndex > 1) { meetIndex--; render(); } });
+E("btnNextMeet").addEventListener("click", () => { if (meetIndex < 4) { meetIndex++; render(); } });
+E("btnReset").addEventListener("click", () => {
+  E("pRange").value = "6";
+  E("qRange").value = "8";
+  E("showGcd").checked = false;
+  meetIndex = 1;
+  document.querySelectorAll("details").forEach(d => { d.open = false; });
+  render();
+});
+
+render();
+</script>
+<nav id="ml-restored-bottom" aria-label="Bài học liên quan"><p class="ml-guidance">Quay về bài học SGK hoặc chọn một bài liên quan:</p><a data-ml-origin hidden></a><ul><li><a href="../../../../hoc-theo-lop/lop-6/chuong-ii/bai-11/" data-ml-lesson="g6-b11">Toán 6 · Bài 11. Ước chung. Ước chung lớn nhất</a></li><li><a href="../../../../hoc-theo-lop/lop-6/chuong-ii/bai-12/" data-ml-lesson="g6-b12">Toán 6 · Bài 12. Bội chung. Bội chung nhỏ nhất</a></li></ul><a href="../../?cap=thcs">← Về danh sách Math Lab THCS</a></nav>
+<script>
+(() => {
+  const code = new URLSearchParams(location.search).get("bai");
+  const linkedLesson = [...document.querySelectorAll("[data-ml-lesson]")].find(a => a.dataset.mlLesson === code);
+  if (linkedLesson) document.querySelectorAll("[data-ml-origin]").forEach(a => {
+    a.href = linkedLesson.getAttribute("href");
+    a.textContent = "← Về " + linkedLesson.textContent;
+    a.hidden = false;
+  });
+})();
+</script>
+</body>
+</html>

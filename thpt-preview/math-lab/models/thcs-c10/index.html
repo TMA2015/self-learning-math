@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head><meta http-equiv='Content-Security-Policy' content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'"><style>[data-ml-origin][hidden]{display:none!important}[data-ml-origin]:not([hidden]){display:flex!important}</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>C10 · Phương trình bậc hai và parabol</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --slm-bg: #fff;
+      --slm-header: #eaf4fa;
+      --slm-canvas: #fafdff;
+      --slm-border: #c7dfe9;
+      --slm-ink: #183b54;
+      --slm-muted: #50697b;
+      --slm-blue: #1687b4;
+      --slm-green: #218f73;
+      --slm-orange: #e9922a;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 16px;
+      background: var(--slm-bg);
+      color: var(--slm-ink);
+      font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+    }
+    .slm-wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      border: 1px solid var(--slm-border);
+      border-radius: 16px;
+      overflow: hidden;
+      background: var(--slm-bg);
+    }
+    header {
+      background: var(--slm-header);
+      padding: 18px 22px;
+      border-bottom: 1px solid var(--slm-border);
+    }
+    .kicker { font-size: 0.85rem; font-weight: 700; color: var(--slm-blue); margin-bottom: 4px; }
+    h1 { margin: 0; font-size: clamp(1.3rem, 2.5vw, 1.7rem); line-height: 1.25; }
+    main { padding: 18px 22px 22px; display: grid; gap: 16px; }
+    .lead, .predict, .apply-box, .conclude-box {
+      padding: 12px 15px;
+      border-radius: 12px;
+      border: 1px solid var(--slm-border);
+      background: var(--slm-canvas);
+    }
+    .predict { border-left: 4px solid var(--slm-orange); }
+    .apply-box { border-left: 4px solid var(--slm-green); }
+    .conclude-box { border-left: 4px solid var(--slm-blue); background: var(--slm-header); }
+    .lab-grid {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+    @media (max-width: 780px) { .lab-grid { grid-template-columns: 1fr; } }
+    .controls {
+      display: grid;
+      gap: 12px;
+      padding: 14px;
+      border: 1px solid var(--slm-border);
+      border-radius: 12px;
+      background: var(--slm-canvas);
+    }
+    .mode-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    button {
+      min-height: 42px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--slm-border);
+      background: #fff;
+      color: var(--slm-ink);
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:hover { border-color: var(--slm-blue); }
+    button:focus-visible, input:focus-visible, summary:focus-visible {
+      outline: 3px solid var(--slm-orange);
+      outline-offset: 2px;
+    }
+    button.active { background: var(--slm-blue); color: #fff; border-color: var(--slm-blue); }
+    button.secondary { background: var(--slm-header); }
+    .ctrl-group { display: grid; gap: 4px; }
+    .ctrl-head { display: flex; justify-content: space-between; font-size: 0.95rem; }
+    .ctrl-val { font-weight: 700; color: var(--slm-blue); font-variant-numeric: tabular-nums; }
+    input[type="range"] { width: 100%; accent-color: var(--slm-blue); min-height: 28px; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .stage {
+      border: 1px solid var(--slm-border);
+      border-radius: 12px;
+      background: var(--slm-canvas);
+      padding: 10px;
+    }
+    svg { width: 100%; height: auto; display: block; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-variant-numeric: tabular-nums;
+      font-size: 0.92rem;
+    }
+    th, td {
+      border: 1px solid var(--slm-border);
+      padding: 6px 8px;
+      text-align: center;
+    }
+    th { background: var(--slm-header); }
+    .result-box {
+      padding: 12px 15px;
+      border-radius: 12px;
+      border: 1px solid var(--slm-border);
+      background: #fff;
+      display: grid;
+      gap: 8px;
+    }
+    .result-main { font-size: 1.06rem; font-weight: 700; }
+    .warn {
+      color: #9a4b00;
+      background: #fff6e9;
+      border: 1px solid #f4c686;
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 0.93rem;
+    }
+    details {
+      border: 1px solid var(--slm-border);
+      border-radius: 12px;
+      background: #fff;
+      padding: 10px 14px;
+    }
+    summary { cursor: pointer; font-weight: 700; color: var(--slm-blue); min-height: 32px; display: flex; align-items: center; }
+    .compare-body { margin-top: 8px; display: grid; gap: 6px; }
+    .muted { color: var(--slm-muted); font-size: 0.9rem; margin: 0; }
+    .table-wrap { overflow-x: auto; }
+  </style>
+
+<style id="ml-restored-viewer-css">
+#ml-restored-top, #ml-restored-bottom {
+  box-sizing:border-box; width:min(1120px, 100%); margin:0 auto 16px;
+  padding:14px 18px; color:#183b54; background:#f5f9ff;
+  border:1px solid #c9dbea; border-radius:12px;
+  font:400 16px/1.6 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+}
+#ml-restored-top .ml-kicker {margin:12px 0 4px;color:#3254a0;font-size:.8rem;font-weight:700;letter-spacing:.035em}
+#ml-restored-top .ml-heading {margin:4px 0;color:#183b54;font-size:clamp(1.2rem,2.4vw,1.65rem);line-height:1.35;font-weight:750}
+#ml-restored-top .ml-description {margin:6px 0 2px;color:#36566b;font-size:1rem;line-height:1.6}
+#ml-restored-top a, #ml-restored-bottom a {display:inline-flex;align-items:center;min-height:44px;
+  color:#175d91;text-decoration:underline;font-weight:700;overflow-wrap:anywhere}
+#ml-restored-top a:focus-visible, #ml-restored-bottom a:focus-visible {
+  outline:3px solid #e9922a;outline-offset:3px}
+#ml-restored-bottom {margin:18px auto 26px}
+#ml-restored-bottom .ml-guidance {font-size:.9rem;margin:0 0 8px;color:#36566b}
+@media(max-width:600px) {
+ #ml-restored-top, #ml-restored-bottom {padding:10px 12px;margin-bottom:10px}
+}
+</style>
+</head>
+<body><nav id="ml-restored-top" aria-label="Điều hướng Math Lab" data-ml-restored-full-page="true" data-math-lab-model="C10"><a data-ml-origin hidden></a><a href="../../?cap=thcs">← Về tổng quan Math Lab THCS</a></nav>
+  <div class="slm-wrap">
+    <header>
+      <div class="kicker">SLM Math Lab THCS · C10 · Lớp 9, Ch. VI</div>
+      <h1>Phương trình bậc hai và parabol</h1>
+    </header>
+    <main>
+      <p class="lead">Quan sát tính đối xứng qua trục <em>Oy</em> của parabol <em>y</em> = <em>ax</em><sup>2</sup> và cách biệt thức Δ quyết định số giao điểm với trục hoành của phương trình bậc hai.</p>
+      <div class="predict"><strong>Dự đoán:</strong> Khi Δ &gt; 0, Δ = 0 và Δ &lt; 0, đồ thị cắt trục hoành <em>Ox</em> tại bao nhiêu điểm? Với <em>x</em><sup>2</sup> − 5<em>x</em> + 6 = 0, hai nghiệm nằm ở đâu?</div>
+
+      <section class="lab-grid" aria-label="Khu vực tương tác">
+        <div class="controls">
+          <div class="mode-row" role="group" aria-label="Chế độ khám phá">
+            <button type="button" id="modeSGK" class="active" aria-pressed="true">Hàm <em>y</em> = <em>ax</em><sup>2</sup></button>
+            <button type="button" id="modeQuad" aria-pressed="false">Phương trình</button>
+          </div>
+
+          <div class="ctrl-group">
+            <div class="ctrl-head">
+              <label for="sliderA">Hệ số <em>a</em></label>
+              <span class="ctrl-val" id="valA">1</span>
+            </div>
+            <input type="range" id="sliderA" min="-3" max="3" step="1" value="1" />
+          </div>
+
+          <div class="ctrl-group" id="groupB" hidden>
+            <div class="ctrl-head">
+              <label for="sliderB">Hệ số <em>b</em></label>
+              <span class="ctrl-val" id="valB">−5</span>
+            </div>
+            <input type="range" id="sliderB" min="-8" max="8" step="1" value="-5" />
+          </div>
+
+          <div class="ctrl-group" id="groupC" hidden>
+            <div class="ctrl-head">
+              <label for="sliderC">Hệ số <em>c</em></label>
+              <span class="ctrl-val" id="valC">6</span>
+            </div>
+            <input type="range" id="sliderC" min="-8" max="8" step="1" value="6" />
+          </div>
+
+          <div class="btn-row" id="presetsQuad" hidden>
+            <button type="button" class="secondary" id="pTwo"><em>x</em><sup>2</sup>−5<em>x</em>+6</button>
+            <button type="button" class="secondary" id="pOne"><em>x</em><sup>2</sup>−2<em>x</em>+1</button>
+            <button type="button" class="secondary" id="pNone"><em>x</em><sup>2</sup>+1</button>
+            <button type="button" class="secondary" id="pSym">−<em>x</em><sup>2</sup>+4</button>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" id="btnReset">Đặt lại</button>
+          </div>
+          <p class="muted" id="noteMode">Trọng tâm SGK là hàm số <em>y</em> = <em>ax</em><sup>2</sup> (<em>a</em> ≠ 0), nhận trục <em>Oy</em> làm trục đối xứng.</p>
+        </div>
+
+        <div class="stage">
+          <svg id="graph" viewBox="0 0 560 360" role="img" aria-label="Đồ thị parabol trên mặt phẳng tọa độ"></svg>
+        </div>
+      </section>
+
+      <section class="result-box" aria-live="polite">
+        <div class="result-main" id="resultMain"></div>
+        <div class="warn" id="resultWarn" hidden></div>
+        <div class="table-wrap" id="valueTableWrap"></div>
+      </section>
+
+      <div class="apply-box">
+        <strong>Vận dụng:</strong> Chuyển sang chế độ <em>Phương trình</em>, lần lượt chọn:
+        (1) <em>x</em><sup>2</sup> − 5<em>x</em> + 6 = 0,
+        (2) <em>x</em><sup>2</sup> − 2<em>x</em> + 1 = 0,
+        (3) <em>x</em><sup>2</sup> + 1 = 0,
+        (4) −<em>x</em><sup>2</sup> + 4 = 0.
+        Thử đặt <em>a</em> = 0 để xem vì sao phương trình không còn là bậc hai.
+      </div>
+
+      <details>
+        <summary>Đối chiếu</summary>
+        <div class="compare-body">
+          <p style="margin:0;">• <em>x</em><sup>2</sup> − 5<em>x</em> + 6 = 0: Δ = (−5)<sup>2</sup> − 4·1·6 = 1 &gt; 0 → hai nghiệm <strong><em>x</em><sub>1</sub> = 2, <em>x</em><sub>2</sub> = 3</strong>.</p>
+          <p style="margin:0;">• <em>x</em><sup>2</sup> − 2<em>x</em> + 1 = 0: Δ = (−2)<sup>2</sup> − 4·1·1 = 0 → nghiệm kép <strong><em>x</em> = 1</strong> (parabol tiếp xúc <em>Ox</em> tại (1; 0)).</p>
+          <p style="margin:0;">• <em>x</em><sup>2</sup> + 1 = 0: Δ = 0<sup>2</sup> − 4·1·1 = −4 &lt; 0 → <strong>vô nghiệm thực</strong>.</p>
+          <p style="margin:0;">• −<em>x</em><sup>2</sup> + 4 = 0: Δ = 0 − 4·(−1)·4 = 16 &gt; 0 → hai nghiệm <strong><em>x</em><sub>1</sub> = −2, <em>x</em><sub>2</sub> = 2</strong>.</p>
+          <p class="muted">Lưu ý: Ở chế độ phương trình, đường cong <em>y</em> = <em>ax</em><sup>2</sup> + <em>bx</em> + <em>c</em> chỉ là hình minh họa bổ trợ cho nghiệm; trọng tâm bài hàm số SGK lớp 9 là <em>y</em> = <em>ax</em><sup>2</sup>.</p>
+        </div>
+      </details>
+
+      <div class="conclude-box">
+        <strong>Kết luận:</strong> Nghiệm thực của phương trình bậc hai <em>ax</em><sup>2</sup> + <em>bx</em> + <em>c</em> = 0 (<em>a</em> ≠ 0) là hoành độ các giao điểm của đồ thị <em>y</em> = <em>ax</em><sup>2</sup> + <em>bx</em> + <em>c</em> với trục hoành <em>Ox</em>. Dấu của biệt thức Δ = <em>b</em><sup>2</sup> − 4<em>ac</em> xác định chính xác số nghiệm: 2 nghiệm phân biệt (Δ &gt; 0), 1 nghiệm kép (Δ = 0) hoặc vô nghiệm thực (Δ &lt; 0).
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const nf2 = new Intl.NumberFormat("vi-VN", { maximumFractionDigits: 2 });
+      const nf3 = new Intl.NumberFormat("vi-VN", { maximumFractionDigits: 3 });
+
+      const state = {
+        mode: "sgk", // "sgk" | "quad"
+        a: 1,
+        b: -5,
+        c: 6
+      };
+
+      const el = {
+        modeSGK: document.getElementById("modeSGK"),
+        modeQuad: document.getElementById("modeQuad"),
+        sliderA: document.getElementById("sliderA"),
+        sliderB: document.getElementById("sliderB"),
+        sliderC: document.getElementById("sliderC"),
+        valA: document.getElementById("valA"),
+        valB: document.getElementById("valB"),
+        valC: document.getElementById("valC"),
+        groupB: document.getElementById("groupB"),
+        groupC: document.getElementById("groupC"),
+        presetsQuad: document.getElementById("presetsQuad"),
+        noteMode: document.getElementById("noteMode"),
+        graph: document.getElementById("graph"),
+        resultMain: document.getElementById("resultMain"),
+        resultWarn: document.getElementById("resultWarn"),
+        valueTableWrap: document.getElementById("valueTableWrap"),
+        pTwo: document.getElementById("pTwo"),
+        pOne: document.getElementById("pOne"),
+        pNone: document.getElementById("pNone"),
+        pSym: document.getElementById("pSym"),
+        btnReset: document.getElementById("btnReset")
+      };
+
+      function fmtNum(n) {
+        if (Object.is(n, -0)) n = 0;
+        const s = nf2.format(n);
+        return s.replace("-", "−");
+      }
+
+      function solveQuadratic(a, b, c) {
+        if (a === 0) return { isQuadratic: false, delta: null, roots: [] };
+        const delta = b * b - 4 * a * c;
+        if (delta < 0) return { isQuadratic: true, delta, roots: [] };
+        if (delta === 0) {
+          const r = -b / (2 * a);
+          return { isQuadratic: true, delta, roots: [r] };
+        }
+        const sd = Math.sqrt(delta);
+        const r1 = (-b - sd) / (2 * a);
+        const r2 = (-b + sd) / (2 * a);
+        const roots = [r1, r2].sort((u, v) => u - v);
+        return { isQuadratic: true, delta, roots };
+      }
+
+      function formatEq(a, b, c) {
+        const parts = [];
+        if (a !== 0) parts.push(`${a === 1 ? "" : a === -1 ? "−" : fmtNum(a)}x²`);
+        if (b !== 0) {
+          const sign = b > 0 ? (parts.length ? " + " : "") : (parts.length ? " − " : "−");
+          const absB = Math.abs(b);
+          parts.push(`${sign}${absB === 1 ? "" : fmtNum(absB)}x`);
+        }
+        if (c !== 0 || parts.length === 0) {
+          const sign = c >= 0 ? (parts.length ? " + " : "") : (parts.length ? " − " : "−");
+          parts.push(`${sign}${fmtNum(Math.abs(c))}`);
+        }
+        return parts.join("");
+      }
+
+      function svgEl(tag, attrs, text) {
+        const node = document.createElementNS("http://www.w3.org/2000/svg", tag);
+        if (attrs) {
+          for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, String(v));
+        }
+        if (text !== undefined) node.textContent = text;
+        return node;
+      }
+
+      function renderGraph(a, b, c, sol) {
+        const svg = el.graph;
+        svg.innerHTML = "";
+        const W = 560, H = 360;
+        const pad = 34;
+
+        let xMin = -5, xMax = 5, yMin = -6, yMax = 10;
+        if (state.mode === "sgk") {
+          xMin = -4; xMax = 4;
+          if (a >= 0) { yMin = -2; yMax = Math.max(8, a * 9 + 1); }
+          else { yMax = 2; yMin = Math.min(-8, a * 9 - 1); }
+        } else if (a !== 0) {
+          const vx = -b / (2 * a);
+          const vy = a * vx * vx + b * vx + c;
+          const spanX = Math.max(4, Math.ceil(Math.max(...sol.roots.map(r => Math.abs(r - vx)), 2) + 2));
+          xMin = Math.floor(Math.min(-2, vx - spanX));
+          xMax = Math.ceil(Math.max(2, vx + spanX));
+          if (xMax - xMin > 16) { xMin = -8; xMax = 8; }
+          const ySamples = [vy, c];
+          for (const xx of [xMin, xMax]) ySamples.push(a * xx * xx + b * xx + c);
+          yMin = Math.floor(Math.min(-3, vy - 2));
+          yMax = Math.ceil(Math.max(3, vy + 2));
+          const maxSample = Math.max(...ySamples);
+          const minSample = Math.min(...ySamples);
+          if (a > 0) yMax = Math.min(20, Math.max(6, Math.ceil(Math.max(yMax, maxSample * 0.55))));
+          else yMin = Math.max(-20, Math.min(-6, Math.floor(Math.min(yMin, minSample * 0.55))));
+        }
+
+        const mapX = (x) => pad + ((x - xMin) / (xMax - xMin)) * (W - 2 * pad);
+        const mapY = (y) => H - pad - ((y - yMin) / (yMax - yMin)) * (H - 2 * pad);
+
+        // Background grid
+        for (let gx = Math.ceil(xMin); gx <= Math.floor(xMax); gx++) {
+          const px = mapX(gx);
+          svg.appendChild(svgEl("line", { x1: px, y1: pad, x2: px, y2: H - pad, stroke: "#e4f0f6", "stroke-width": 1 }));
+        }
+        const yStep = (yMax - yMin) > 16 ? 2 : 1;
+        for (let gy = Math.ceil(yMin / yStep) * yStep; gy <= Math.floor(yMax / yStep) * yStep; gy += yStep) {
+          const py = mapY(gy);
+          svg.appendChild(svgEl("line", { x1: pad, y1: py, x2: W - pad, y2: py, stroke: "#e4f0f6", "stroke-width": 1 }));
+        }
+
+        // Axes
+        const x0 = mapX(0), y0 = mapY(0);
+        if (y0 >= pad && y0 <= H - pad) {
+          svg.appendChild(svgEl("line", { x1: pad, y1: y0, x2: W - pad, y2: y0, stroke: "#183b54", "stroke-width": 2 }));
+          svg.appendChild(svgEl("text", { x: W - pad + 10, y: y0 + 4, fill: "#183b54", "font-size": 13, "font-weight": 700 }, "x"));
+        }
+        if (x0 >= pad && x0 <= W - pad) {
+          svg.appendChild(svgEl("line", { x1: x0, y1: pad, x2: x0, y2: H - pad, stroke: "#183b54", "stroke-width": 2 }));
+          svg.appendChild(svgEl("text", { x: x0 + 8, y: pad - 8, fill: "#183b54", "font-size": 13, "font-weight": 700 }, "y"));
+        }
+
+        // Axis ticks
+        for (let gx = Math.ceil(xMin); gx <= Math.floor(xMax); gx++) {
+          if (gx === 0) continue;
+          const px = mapX(gx);
+          if (y0 >= pad && y0 <= H - pad) {
+            svg.appendChild(svgEl("text", { x: px, y: y0 + 15, "text-anchor": "middle", fill: "#50697b", "font-size": 11 }, String(gx).replace("-", "−")));
+          }
+        }
+
+        // Clip path
+        const defs = svgEl("defs");
+        const clip = svgEl("clipPath", { id: "plotClip" });
+        clip.appendChild(svgEl("rect", { x: pad, y: pad, width: W - 2 * pad, height: H - 2 * pad }));
+        defs.appendChild(clip);
+        svg.appendChild(defs);
+
+        if (a === 0) {
+          svg.appendChild(svgEl("text", { x: W / 2, y: H / 2, "text-anchor": "middle", fill: "#9a4b00", "font-size": 15, "font-weight": 700 }, "a = 0: Không phải phương trình bậc hai / parabol."));
+          return;
+        }
+
+        // Curve
+        let dStr = "";
+        const steps = 180;
+        for (let i = 0; i <= steps; i++) {
+          const x = xMin + (i / steps) * (xMax - xMin);
+          const y = a * x * x + b * x + c;
+          const px = mapX(x), py = mapY(y);
+          dStr += (i === 0 ? "M" : " L") + ` ${px.toFixed(2)} ${py.toFixed(2)}`;
+        }
+        svg.appendChild(svgEl("path", { d: dStr, fill: "none", stroke: "#1687b4", "stroke-width": 3, "clip-path": "url(#plotClip)" }));
+
+        if (state.mode === "sgk") {
+          // Symmetry points (-2, 4a) and (2, 4a)
+          [-2, -1, 0, 1, 2].forEach((xv) => {
+            const yv = a * xv * xv;
+            if (yv >= yMin && yv <= yMax) {
+              svg.appendChild(svgEl("circle", { cx: mapX(xv), cy: mapY(yv), r: 4.5, fill: "#218f73", stroke: "#fff", "stroke-width": 1.5 }));
+            }
+          });
+          svg.appendChild(svgEl("text", { x: pad + 6, y: 20, fill: "#183b54", "font-size": 13, "font-weight": 700 }, `Đồ thị y = ${formatEq(a, 0, 0)} (đối xứng qua Oy)`));
+        } else {
+          // Mark vertex & roots
+          const vx = -b / (2 * a);
+          const vy = a * vx * vx + b * vx + c;
+          if (vy >= yMin && vy <= yMax && vx >= xMin && vx <= xMax) {
+            svg.appendChild(svgEl("circle", { cx: mapX(vx), cy: mapY(vy), r: 4, fill: "#50697b" }));
+          }
+          const outNotes = [];
+          sol.roots.forEach((r, idx) => {
+            if (r >= xMin && r <= xMax && y0 >= pad && y0 <= H - pad) {
+              svg.appendChild(svgEl("circle", { cx: mapX(r), cy: y0, r: 6, fill: "#e9922a", stroke: "#183b54", "stroke-width": 1.6 }));
+              svg.appendChild(svgEl("text", {
+                x: mapX(r),
+                y: y0 - 12,
+                "text-anchor": "middle",
+                fill: "#9a4b00",
+                "font-size": 12.5,
+                "font-weight": 700
+              }, `x${sol.roots.length > 1 ? idx + 1 : ""} = ${fmtNum(r)}`));
+            } else {
+              outNotes.push(fmtNum(r));
+            }
+          });
+          svg.appendChild(svgEl("text", { x: pad + 6, y: 20, fill: "#50697b", "font-size": 12.5, "font-weight": 600 }, `Minh họa bổ trợ: y = ${formatEq(a, b, c)}`));
+          if (outNotes.length) {
+            svg.appendChild(svgEl("text", { x: W - pad, y: 20, "text-anchor": "end", fill: "#9a4b00", "font-size": 12 }, `Nghiệm ngoài khung: ${outNotes.join(", ")}`));
+          }
+        }
+      }
+
+      function renderSGKTable(a) {
+        const xs = [-2, -1, 0, 1, 2];
+        const ths = xs.map((x) => `<th>${fmtNum(x)}</th>`).join("");
+        const tds = xs.map((x) => `<td>${fmtNum(a * x * x)}</td>`).join("");
+        el.valueTableWrap.innerHTML =
+          `<table><thead><tr><th><em>x</em></th>${ths}</tr></thead>` +
+          `<tbody><tr><th><em>y</em> = <em>ax</em><sup>2</sup></th>${tds}</tr></tbody></table>`;
+      }
+
+      function update() {
+        const isSGK = state.mode === "sgk";
+        el.modeSGK.classList.toggle("active", isSGK);
+        el.modeSGK.setAttribute("aria-pressed", String(isSGK));
+        el.modeQuad.classList.toggle("active", !isSGK);
+        el.modeQuad.setAttribute("aria-pressed", String(!isSGK));
+        el.groupB.hidden = isSGK;
+        el.groupC.hidden = isSGK;
+        el.presetsQuad.hidden = isSGK;
+
+        el.sliderA.value = String(state.a);
+        el.sliderB.value = String(state.b);
+        el.sliderC.value = String(state.c);
+        el.valA.textContent = fmtNum(state.a);
+        el.valB.textContent = fmtNum(state.b);
+        el.valC.textContent = fmtNum(state.c);
+
+        const b = isSGK ? 0 : state.b;
+        const c = isSGK ? 0 : state.c;
+        const sol = solveQuadratic(state.a, b, c);
+        renderGraph(state.a, b, c, sol);
+
+        if (isSGK) {
+          el.noteMode.innerHTML = "Trọng tâm SGK là hàm số <em>y</em> = <em>ax</em><sup>2</sup> (<em>a</em> ≠ 0), nhận trục <em>Oy</em> làm trục đối xứng.";
+          if (state.a === 0) {
+            el.resultMain.textContent = "Chưa phải hàm số y = ax²";
+            el.resultWarn.hidden = false;
+            el.resultWarn.textContent = "Cần điều kiện a ≠ 0. Khi a = 0, đồ thị suy biến thành đường thẳng y = 0.";
+            el.valueTableWrap.innerHTML = "";
+          } else {
+            el.resultWarn.hidden = true;
+            const dir = state.a > 0 ? "bề lõm hướng lên trên, đạt giá trị nhỏ nhất tại O(0; 0)" : "bề lõm hướng xuống dưới, đạt giá trị lớn nhất tại O(0; 0)";
+            el.resultMain.textContent = `y = ${formatEq(state.a, 0, 0)}: ${dir}.`;
+            renderSGKTable(state.a);
+          }
+        } else {
+          el.noteMode.innerHTML = "Đồ thị <em>y</em> = <em>ax</em><sup>2</sup> + <em>bx</em> + <em>c</em> chỉ là minh họa bổ trợ cho vị trí nghiệm, không thay thế lý thuyết hàm <em>y</em> = <em>ax</em><sup>2</sup>.";
+          el.valueTableWrap.innerHTML = "";
+          if (!sol.isQuadratic) {
+            el.resultMain.textContent = "Không phải phương trình bậc hai (a = 0).";
+            el.resultWarn.hidden = false;
+            el.resultWarn.textContent = "Hệ số a phải khác 0 để xét biệt thức Δ và nghiệm phương trình bậc hai.";
+          } else {
+            el.resultWarn.hidden = true;
+            const eqStr = `${formatEq(state.a, b, c)} = 0`;
+            if (sol.delta < 0) {
+              el.resultMain.textContent = `${eqStr} · Δ = ${fmtNum(sol.delta)} < 0 → Phương trình vô nghiệm thực.`;
+            } else if (sol.delta === 0) {
+              el.resultMain.textContent = `${eqStr} · Δ = 0 → Nghiệm kép x₁ = x₂ = ${fmtNum(sol.roots[0])}.`;
+            } else {
+              el.resultMain.textContent = `${eqStr} · Δ = ${fmtNum(sol.delta)} > 0 → Hai nghiệm phân biệt x₁ = ${nf3.format(sol.roots[0]).replace("-", "−")}, x₂ = ${nf3.format(sol.roots[1]).replace("-", "−")}.`;
+            }
+          }
+        }
+      }
+
+      el.modeSGK.addEventListener("click", () => { state.mode = "sgk"; update(); });
+      el.modeQuad.addEventListener("click", () => { state.mode = "quad"; update(); });
+      el.sliderA.addEventListener("input", (e) => { state.a = Number(e.target.value); update(); });
+      el.sliderB.addEventListener("input", (e) => { state.b = Number(e.target.value); update(); });
+      el.sliderC.addEventListener("input", (e) => { state.c = Number(e.target.value); update(); });
+      el.pTwo.addEventListener("click", () => { state.mode = "quad"; state.a = 1; state.b = -5; state.c = 6; update(); });
+      el.pOne.addEventListener("click", () => { state.mode = "quad"; state.a = 1; state.b = -2; state.c = 1; update(); });
+      el.pNone.addEventListener("click", () => { state.mode = "quad"; state.a = 1; state.b = 0; state.c = 1; update(); });
+      el.pSym.addEventListener("click", () => { state.mode = "quad"; state.a = -1; state.b = 0; state.c = 4; update(); });
+      el.btnReset.addEventListener("click", () => {
+        document.querySelectorAll("details").forEach(d => {d.open=false;}); state.mode = "sgk"; state.a = 1; state.b = -5; state.c = 6; update(); });
+
+      window.__C10 = { solveQuadratic };
+      update();
+    })();
+  </script>
+<nav id="ml-restored-bottom" aria-label="Bài học liên quan"><p class="ml-guidance">Quay về bài học SGK hoặc chọn một bài liên quan:</p><a data-ml-origin hidden></a><ul><li><a href="../../../../hoc-theo-lop/lop-9/chuong-vi/bai-18/" data-ml-lesson="g9-b18">Toán 9 · Bài 18. Hàm số y = ax² (a ≠ 0)</a></li><li><a href="../../../../hoc-theo-lop/lop-9/chuong-vi/bai-19/" data-ml-lesson="g9-b19">Toán 9 · Bài 19. Phương trình bậc hai một ẩn</a></li></ul><a href="../../?cap=thcs">← Về danh sách Math Lab THCS</a></nav>
+<script>
+(() => {
+  const code = new URLSearchParams(location.search).get("bai");
+  const linkedLesson = [...document.querySelectorAll("[data-ml-lesson]")].find(a => a.dataset.mlLesson === code);
+  if (linkedLesson) document.querySelectorAll("[data-ml-origin]").forEach(a => {
+    a.href = linkedLesson.getAttribute("href");
+    a.textContent = "← Về " + linkedLesson.textContent;
+    a.hidden = false;
+  });
+})();
+</script>
+</body>
+</html>

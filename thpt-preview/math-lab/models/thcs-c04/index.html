@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="vi">
+<head><meta http-equiv='Content-Security-Policy' content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'"><style>[data-ml-origin][hidden]{display:none!important}[data-ml-origin]:not([hidden]){display:flex!important}</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>C04 · Khối hộp và hình lăng trụ — Math Lab THCS</title>
+<style>
+:root{color-scheme:light;--slm-bg:#fff;--slm-header:#eaf4fa;--slm-canvas:#fafdff;--slm-border:#c7dfe9;--slm-ink:#183b54;--slm-muted:#50697b;--slm-blue:#1687b4;--slm-green:#218f73;--slm-orange:#e9922a;font:16px/1.6 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:var(--slm-ink);background:var(--slm-bg)}
+*{box-sizing:border-box}
+body{margin:0;padding:10px}
+main{max-width:920px;margin:auto}
+.lab{border:1px solid var(--slm-border);border-radius:16px;overflow:hidden;background:#fff}
+header{background:var(--slm-header);padding:17px 20px}
+h1{font-size:clamp(1.3rem,2.5vw,1.7rem);line-height:1.3;margin:0 0 6px}
+p{margin:7px 0}
+.content{padding:17px 20px}
+.meta{font-size:.88rem;color:var(--slm-muted);margin:0 0 4px}
+.mode-row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+button{font:inherit;min-height:42px;background:var(--slm-header);color:var(--slm-ink);border:1px solid var(--slm-border);border-radius:10px;padding:7px 12px;cursor:pointer}
+button[aria-pressed=true]{background:var(--slm-blue);color:#fff;border-color:var(--slm-blue)}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--slm-orange);outline-offset:2px}
+.controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 14px;margin:12px 0}
+label{display:block;font-weight:600}
+output{font-variant-numeric:tabular-nums;color:#126b90}
+input[type=range]{display:block;width:100%;min-height:42px;accent-color:var(--slm-blue)}
+.actions{margin:10px 0;display:flex;gap:8px;flex-wrap:wrap}
+.canvaswrap{border:1px solid var(--slm-border);background:var(--slm-canvas);border-radius:12px;overflow:hidden}
+svg{display:block;width:100%;height:auto;background:var(--slm-canvas);color:var(--slm-ink);font-family:inherit}
+svg text{fill:var(--slm-ink);font-family:inherit}
+.result{margin-top:12px;border:1px solid var(--slm-border);border-radius:11px;background:var(--slm-canvas);padding:12px 14px;line-height:1.65}
+details{margin:14px 0;border:1px solid var(--slm-border);border-radius:10px;padding:10px 13px}
+summary{font-weight:600;cursor:pointer;color:#15506f}
+@media(max-width:600px){.controls{grid-template-columns:1fr;gap:8px}}
+@media(max-width:530px){body{padding:5px}header,.content{padding:13px}button{padding:7px 10px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+
+<style id="ml-restored-viewer-css">
+#ml-restored-top, #ml-restored-bottom {
+  box-sizing:border-box; width:min(1120px, 100%); margin:0 auto 16px;
+  padding:14px 18px; color:#183b54; background:#f5f9ff;
+  border:1px solid #c9dbea; border-radius:12px;
+  font:400 16px/1.6 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+}
+#ml-restored-top .ml-kicker {margin:12px 0 4px;color:#3254a0;font-size:.8rem;font-weight:700;letter-spacing:.035em}
+#ml-restored-top .ml-heading {margin:4px 0;color:#183b54;font-size:clamp(1.2rem,2.4vw,1.65rem);line-height:1.35;font-weight:750}
+#ml-restored-top .ml-description {margin:6px 0 2px;color:#36566b;font-size:1rem;line-height:1.6}
+#ml-restored-top a, #ml-restored-bottom a {display:inline-flex;align-items:center;min-height:44px;
+  color:#175d91;text-decoration:underline;font-weight:700;overflow-wrap:anywhere}
+#ml-restored-top a:focus-visible, #ml-restored-bottom a:focus-visible {
+  outline:3px solid #e9922a;outline-offset:3px}
+#ml-restored-bottom {margin:18px auto 26px}
+#ml-restored-bottom .ml-guidance {font-size:.9rem;margin:0 0 8px;color:#36566b}
+@media(max-width:600px) {
+ #ml-restored-top, #ml-restored-bottom {padding:10px 12px;margin-bottom:10px}
+}
+</style>
+</head>
+<body><nav id="ml-restored-top" aria-label="Điều hướng Math Lab" data-ml-restored-full-page="true" data-math-lab-model="C04"><a data-ml-origin hidden></a><a href="../../?cap=thcs">← Về tổng quan Math Lab THCS</a></nav>
+<main>
+<section class="lab" aria-labelledby="title">
+  <header>
+    <p class="meta">Math Lab THCS · Hình học không gian · Lớp 7, Chương X, Bài 36–37</p>
+    <h1 id="title">Khối hộp và hình lăng trụ</h1>
+    <p>Chuyển qua lại giữa phối cảnh khối và hình khai triển để thấy diện tích xung quanh là chu vi đáy nhân chiều cao, còn thể tích là số đơn vị khối xếp đầy.</p>
+  </header>
+  <div class="content">
+    <p><strong>Dự đoán:</strong> Nếu chiều cao của một hộp chữ nhật tăng gấp đôi còn đáy giữ nguyên, thể tích và diện tích toàn phần có cùng tăng gấp đôi không?</p>
+
+    <div class="mode-row" role="group" aria-label="Chọn khối hình">
+      <button type="button" data-solid="box" aria-pressed="true">Hình hộp chữ nhật</button>
+      <button type="button" data-solid="prism" aria-pressed="false">Lăng trụ tam giác vuông</button>
+    </div>
+
+    <div class="controls">
+      <label for="aRange"><span id="aLbl">Chiều dài a (cm):</span> <output id="aOut">3 cm</output>
+        <input id="aRange" type="range" min="1" max="8" step="1" value="3">
+      </label>
+      <label for="bRange"><span id="bLbl">Chiều rộng b (cm):</span> <output id="bOut">4 cm</output>
+        <input id="bRange" type="range" min="1" max="8" step="1" value="4">
+      </label>
+      <label for="hRange">Chiều cao h (cm): <output id="hOut">5 cm</output>
+        <input id="hRange" type="range" min="1" max="8" step="1" value="5">
+      </label>
+    </div>
+
+    <div class="actions">
+      <button type="button" id="btnNet" aria-pressed="false">Xem hình khai triển</button>
+      <button type="button" id="btnReset">Đặt lại</button>
+    </div>
+
+    <div class="canvaswrap">
+      <svg id="svg" viewBox="0 0 600 265" role="img" aria-label="Phối cảnh hoặc hình khai triển của hình hộp chữ nhật hoặc lăng trụ tam giác vuông"></svg>
+    </div>
+
+    <div id="result" class="result" aria-live="polite"></div>
+
+    <p><strong>Vận dụng:</strong> Một hộp chữ nhật có kích thước 3 × 4 × 5 cm (đủ 6 mặt, không tính mép dán). Tính thể tích V, diện tích xung quanh S<sub>xq</sub> và diện tích toàn phần S<sub>tp</sub>.</p>
+    <details>
+      <summary>Đối chiếu</summary>
+      <p>S<sub>đáy</sub> = 3 × 4 = 12 cm²; P<sub>đáy</sub> = 2(3 + 4) = 14 cm.<br>S<sub>xq</sub> = 14 × 5 = <strong>70 cm²</strong>; S<sub>tp</sub> = 70 + 2 × 12 = <strong>94 cm²</strong>; V = 12 × 5 = <strong>60 cm³</strong>.</p>
+    </details>
+
+    <p><strong>Kết luận:</strong> Với cả hình hộp chữ nhật và hình lăng trụ đứng: <strong>S<sub>xq</sub> = P<sub>đáy</sub> × h</strong>; <strong>S<sub>tp</sub> = S<sub>xq</sub> + 2 × S<sub>đáy</sub></strong> (đơn vị cm²); <strong>V = S<sub>đáy</sub> × h</strong> (đơn vị cm³). Khi tăng chiều cao gấp đôi, chỉ S<sub>xq</sub> và V gấp đôi; hai đáy giữ nguyên nên S<sub>tp</sub> <em>không</em> tăng gấp đôi.</p>
+  </div>
+</section>
+</main>
+<script>
+"use strict";
+const E = id => document.getElementById(id);
+const C = { blue: "#1687b4", green: "#218f73", orange: "#e9922a", ink: "#183b54", muted: "#50697b" };
+const fmt = n => new Intl.NumberFormat("vi-VN", { maximumFractionDigits: 2 }).format(Object.is(n, -0) ? 0 : n);
+const poly = (pts, fill) => '<polygon points="' + pts.map(p => p.map(v => v.toFixed(1)).join(",")).join(" ") + '" fill="' + fill + '" stroke="' + C.ink + '" stroke-width="1.6"/>';
+const rect = (x, y, w, h, fill) => '<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + w.toFixed(1) + '" height="' + h.toFixed(1) + '" fill="' + fill + '" stroke="' + C.ink + '" stroke-width="1.4"/>';
+
+let solid = "box";
+let showNet = false;
+
+function render() {
+  const a = Number(E("aRange").value);
+  const b = Number(E("bRange").value);
+  const h = Number(E("hRange").value);
+  E("aOut").textContent = a + " cm";
+  E("bOut").textContent = b + " cm";
+  E("hOut").textContent = h + " cm";
+  E("btnNet").setAttribute("aria-pressed", String(showNet));
+  E("btnNet").textContent = showNet ? "Xem phối cảnh khối" : "Xem hình khai triển";
+
+  let s = "";
+  if (solid === "box") {
+    E("aLbl").textContent = "Chiều dài a (cm):";
+    E("bLbl").textContent = "Chiều rộng b (cm):";
+    if (showNet) {
+      const k = Math.min(480 / (2 * (a + b)), 215 / (h + 2 * b));
+      const x0 = (600 - 2 * (a + b) * k) / 2;
+      const y0 = (255 - (h + 2 * b) * k) / 2 + b * k;
+      let xx = x0;
+      [[a, 1], [b, 2], [a, 3], [b, 4]].forEach(([w, idx]) => {
+        s += rect(xx, y0, w * k, h * k, idx % 2 ? "#8ac8df" : "#b1dfce");
+        if (w * k > 24 && h * k > 22) s += '<text x="' + (xx + (w * k) / 2) + '" y="' + (y0 + (h * k) / 2 + 5) + '" font-size="12" font-weight="700" text-anchor="middle">' + idx + '</text>';
+        xx += w * k;
+      });
+      s += rect(x0, y0 - b * k, a * k, b * k, "#f5ce95");
+      s += rect(x0, y0 + h * k, a * k, b * k, "#f5ce95");
+      if (a * k > 38 && b * k > 20) {
+        s += '<text x="' + (x0 + (a * k) / 2) + '" y="' + (y0 - (b * k) / 2 + 4) + '" font-size="11.5" font-weight="700" text-anchor="middle">Đáy</text>';
+        s += '<text x="' + (x0 + (a * k) / 2) + '" y="' + (y0 + h * k + (b * k) / 2 + 4) + '" font-size="11.5" font-weight="700" text-anchor="middle">Đáy</text>';
+      }
+      s += '<text x="300" y="256" font-size="11.5" text-anchor="middle" fill="' + C.muted + '">Hình khai triển gồm đúng 6 mặt: 4 mặt bên tạo dải Pđáy × h và 2 đáy</text>';
+    } else {
+      const k = Math.min(280 / (a + b * 0.55), 185 / (h + b * 0.38));
+      const A = a * k, B = b * k * 0.55, H = h * k, dy = b * k * 0.38;
+      const x = (600 - A - B) / 2, y = (240 + H + dy) / 2;
+      const p = [x, y], q = [x + A, y], r = [x + A + B, y - dy];
+      const pt = [x, y - H], qt = [x + A, y - H], rt = [x + A + B, y - dy - H], st = [x + B, y - dy - H];
+      s += poly([p, q, qt, pt], "#8ac8df") + poly([q, r, rt, qt], "#b1dfce") + poly([pt, qt, rt, st], "#f5ce95");
+      const gridLine = (u,v) => '<line x1="'+u[0]+'" y1="'+u[1]+'" x2="'+v[0]+'" y2="'+v[1]+'" stroke="#50697b" stroke-opacity=".55" stroke-width=".8"/>';
+      for(let i=1;i<a;i++){const z=i*k;s+=gridLine([p[0]+z,p[1]],[pt[0]+z,pt[1]])+gridLine([pt[0]+z,pt[1]],[st[0]+z,st[1]]);}
+      for(let j=1;j<b;j++){const t=j/b;s+=gridLine([q[0]+B*t,q[1]-dy*t],[qt[0]+B*t,qt[1]-dy*t])+gridLine([pt[0]+B*t,pt[1]-dy*t],[qt[0]+B*t,qt[1]-dy*t]);}
+      for(let j=1;j<h;j++){const z=j*k;s+=gridLine([p[0],p[1]-z],[q[0],q[1]-z])+gridLine([q[0],q[1]-z],[r[0],r[1]-z]);}
+      s += '<text x="' + (x + A / 2) + '" y="' + (y + 18) + '" font-size="12.5" font-weight="700" text-anchor="middle">a = ' + a + ' cm</text>';
+      s += '<text x="' + (x + A + B / 2 + 12) + '" y="' + (y - dy / 2 + 12) + '" font-size="12" font-weight="700">b = ' + b + ' cm</text>';
+      s += '<text x="' + (x - 10) + '" y="' + (y - H / 2) + '" font-size="12" font-weight="700" text-anchor="end">h = ' + h + ' cm</text>';
+      s += '<text x="300" y="256" font-size="11.5" text-anchor="middle" fill="' + C.muted + '">Phối cảnh minh họa, không đo trực tiếp · Xếp đầy ' + (a * b * h) + ' khối lập phương đơn vị 1 cm³</text>';
+    }
+    const pDay = 2 * (a + b), sDay = a * b, sXq = pDay * h, sTp = sXq + 2 * sDay, V = sDay * h;
+    E("result").innerHTML = "P<sub>đáy</sub> = " + pDay + " cm; S<sub>đáy</sub> = " + sDay + " cm².<br>S<sub>xq</sub> = <strong>" + sXq + " cm²</strong>; S<sub>tp</sub> = <strong>" + sTp + " cm²</strong>; V = <strong>" + V + " cm³</strong> (" + V + " khối 1 cm³).";
+  } else {
+    E("aLbl").textContent = "Cạnh góc vuông a (cm):";
+    E("bLbl").textContent = "Cạnh góc vuông b (cm):";
+    const c = Math.hypot(a, b);
+    if (showNet) {
+      const k = Math.min(480 / (a+b+c), 210 / (h+2*b));
+      const x0 = (600 - (a + b + c) * k) / 2;
+      const y0 = (245 - (h+2*b)*k)/2 + b*k;
+      s += rect(x0, y0, a * k, h * k, "#8ac8df");
+      s += rect(x0 + a * k, y0, b * k, h * k, "#b1dfce");
+      s += rect(x0 + (a + b) * k, y0, c * k, h * k, "#cdebe0");
+      s += poly([[x0, y0], [x0 + a * k, y0], [x0, y0 - b*k]], "#f5ce95");
+      s += poly([[x0, y0 + h * k], [x0 + a * k, y0 + h * k], [x0, y0 + h * k + b*k]], "#f5ce95");
+      s += '<text x="300" y="256" font-size="11.5" text-anchor="middle" fill="' + C.muted + '">Khai triển lăng trụ tam giác vuông: 3 hình chữ nhật (a, b, c × h) + 2 đáy tam giác vuông</text>';
+    } else {
+      const k = Math.min(220 / a, 165 / h);
+      const x = 230, y = 212;
+      const A = [x, y], B = [x + a * k, y], Cp = [x + a * k * 0.35, y - b * k * 0.35];
+      const At = [A[0], A[1] - h * k], Bt = [B[0], B[1] - h * k], Ct = [Cp[0], Cp[1] - h * k];
+      s += poly([A, B, Bt, At], "#8ac8df") + poly([B, Cp, Ct, Bt], "#b1dfce") + poly([At, Bt, Ct], "#f5ce95");
+      s += '<text x="300" y="256" font-size="11.5" text-anchor="middle" fill="' + C.muted + '">Phối cảnh minh họa lăng trụ tam giác vuông (cạnh huyền c ≈ ' + fmt(c) + ' cm)</text>';
+    }
+    const pDay = a + b + c, sDay = (a * b) / 2, sXq = pDay * h, sTp = sXq + 2 * sDay, V = sDay * h;
+    E("result").innerHTML = "Cạnh huyền c = √(" + a + "² + " + b + "²) ≈ <strong>" + fmt(c) + " cm</strong>; S<sub>đáy</sub> = " + fmt(sDay) + " cm².<br>S<sub>xq</sub> ≈ <strong>" + fmt(sXq) + " cm²</strong>; S<sub>tp</sub> ≈ <strong>" + fmt(sTp) + " cm²</strong>; V = <strong>" + fmt(V) + " cm³</strong>.";
+  }
+
+  E("svg").innerHTML = s;
+}
+
+document.querySelectorAll("[data-solid]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    solid = btn.dataset.solid;
+    document.querySelectorAll("[data-solid]").forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
+    render();
+  });
+});
+["aRange", "bRange", "hRange"].forEach(id => E(id).addEventListener("input", render));
+E("btnNet").addEventListener("click", () => { showNet = !showNet; render(); });
+E("btnReset").addEventListener("click", () => {
+  solid = "box";
+  showNet = false;
+  document.querySelectorAll("[data-solid]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.solid === "box")));
+  E("aRange").value = "3";
+  E("bRange").value = "4";
+  E("hRange").value = "5";
+  document.querySelectorAll("details").forEach(d => { d.open = false; });
+  render();
+});
+
+render();
+</script>
+<nav id="ml-restored-bottom" aria-label="Bài học liên quan"><p class="ml-guidance">Quay về bài học SGK hoặc chọn một bài liên quan:</p><a data-ml-origin hidden></a><ul><li><a href="../../../../hoc-theo-lop/lop-7/chuong-x/bai-36/" data-ml-lesson="g7-b36">Toán 7 · Bài 36. Hình hộp chữ nhật và hình lập phương</a></li><li><a href="../../../../hoc-theo-lop/lop-7/chuong-x/bai-37/" data-ml-lesson="g7-b37">Toán 7 · Bài 37. Hình lăng trụ đứng tam giác và hình lăng trụ đứng tứ giác</a></li></ul><a href="../../?cap=thcs">← Về danh sách Math Lab THCS</a></nav>
+<script>
+(() => {
+  const code = new URLSearchParams(location.search).get("bai");
+  const linkedLesson = [...document.querySelectorAll("[data-ml-lesson]")].find(a => a.dataset.mlLesson === code);
+  if (linkedLesson) document.querySelectorAll("[data-ml-origin]").forEach(a => {
+    a.href = linkedLesson.getAttribute("href");
+    a.textContent = "← Về " + linkedLesson.textContent;
+    a.hidden = false;
+  });
+})();
+</script>
+</body>
+</html>

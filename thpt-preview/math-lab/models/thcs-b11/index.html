@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="vi">
+<head><meta http-equiv='Content-Security-Policy' content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'"><style>[data-ml-origin][hidden]{display:none!important}[data-ml-origin]:not([hidden]){display:flex!important}</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>B11 · Góc và cung trong đường tròn — Math Lab THCS</title>
+<style>
+:root{color-scheme:light;--slm-bg:#fff;--slm-header:#eaf4fa;--slm-canvas:#fafdff;--slm-border:#c7dfe9;--slm-ink:#183b54;--slm-muted:#50697b;--slm-blue:#1687b4;--slm-green:#218f73;--slm-orange:#e9922a;font:16px/1.6 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:var(--slm-ink);background:var(--slm-bg)}
+*{box-sizing:border-box}
+body{margin:0;padding:10px}
+main{max-width:920px;margin:auto}
+.lab{border:1px solid var(--slm-border);border-radius:16px;overflow:hidden;background:#fff}
+header{background:var(--slm-header);padding:17px 20px}
+h1{font-size:clamp(1.3rem,2.5vw,1.7rem);line-height:1.3;margin:0 0 6px}
+p{margin:7px 0}
+.content{padding:17px 20px}
+.meta{font-size:.88rem;color:var(--slm-muted);margin:0 0 4px}
+button{font:inherit;min-height:42px;background:var(--slm-header);color:var(--slm-ink);border:1px solid var(--slm-border);border-radius:10px;padding:7px 12px;cursor:pointer}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--slm-orange);outline-offset:2px}
+.controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px;margin:12px 0}
+label{display:block;font-weight:600}
+output{font-variant-numeric:tabular-nums;color:#126b90}
+input[type=range]{display:block;width:100%;min-height:42px;accent-color:var(--slm-blue)}
+input[type=checkbox]{accent-color:var(--slm-blue);width:18px;height:18px;vertical-align:middle}
+.check-row{margin:6px 0 10px;font-weight:600}
+.actions{margin:10px 0;display:flex;gap:8px;flex-wrap:wrap}
+.canvaswrap{border:1px solid var(--slm-border);background:var(--slm-canvas);border-radius:12px;overflow:hidden}
+svg{display:block;width:100%;height:auto;background:var(--slm-canvas);color:var(--slm-ink);font-family:inherit}
+svg text{fill:var(--slm-ink);font-family:inherit}
+.result{margin-top:12px;border:1px solid var(--slm-border);border-radius:11px;background:var(--slm-canvas);padding:12px 14px;line-height:1.65}
+details{margin:14px 0;border:1px solid var(--slm-border);border-radius:10px;padding:10px 13px}
+summary{font-weight:600;cursor:pointer;color:#15506f}
+@media(max-width:530px){body{padding:5px}header,.content{padding:13px}.controls{grid-template-columns:1fr;gap:8px}button{padding:7px 10px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+
+<style id="ml-restored-viewer-css">
+#ml-restored-top, #ml-restored-bottom {
+  box-sizing:border-box; width:min(1120px, 100%); margin:0 auto 16px;
+  padding:14px 18px; color:#183b54; background:#f5f9ff;
+  border:1px solid #c9dbea; border-radius:12px;
+  font:400 16px/1.6 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+}
+#ml-restored-top .ml-kicker {margin:12px 0 4px;color:#3254a0;font-size:.8rem;font-weight:700;letter-spacing:.035em}
+#ml-restored-top .ml-heading {margin:4px 0;color:#183b54;font-size:clamp(1.2rem,2.4vw,1.65rem);line-height:1.35;font-weight:750}
+#ml-restored-top .ml-description {margin:6px 0 2px;color:#36566b;font-size:1rem;line-height:1.6}
+#ml-restored-top a, #ml-restored-bottom a {display:inline-flex;align-items:center;min-height:44px;
+  color:#175d91;text-decoration:underline;font-weight:700;overflow-wrap:anywhere}
+#ml-restored-top a:focus-visible, #ml-restored-bottom a:focus-visible {
+  outline:3px solid #e9922a;outline-offset:3px}
+#ml-restored-bottom {margin:18px auto 26px}
+#ml-restored-bottom .ml-guidance {font-size:.9rem;margin:0 0 8px;color:#36566b}
+@media(max-width:600px) {
+ #ml-restored-top, #ml-restored-bottom {padding:10px 12px;margin-bottom:10px}
+}
+</style>
+</head>
+<body><nav id="ml-restored-top" aria-label="Điều hướng Math Lab" data-ml-restored-full-page="true" data-math-lab-model="B11"><a data-ml-origin hidden></a><a href="../../?cap=thcs">← Về tổng quan Math Lab THCS</a></nav>
+<main>
+<section class="lab" aria-labelledby="title">
+  <header>
+    <p class="meta">Math Lab THCS · Hình học · Lớp 9, Chương IX (liên hệ Chương V)</p>
+    <h1 id="title">Góc và cung trong đường tròn</h1>
+    <p>Di chuyển điểm P trên đường tròn tâm O để quan sát mối liên hệ giữa góc nội tiếp ∠APB và số đo cung bị chắn AB.</p>
+  </header>
+  <div class="content">
+    <p><strong>Dự đoán:</strong> Hai góc nội tiếp cùng chắn một cung AB có luôn bằng nhau không? Nếu điểm P chuyển sang cung đối diện thì góc APB thay đổi thế nào?</p>
+
+    <div class="controls">
+      <label for="arcRange">Số đo cung AB ban đầu (40° đến 300°): <output id="arcOut">100°</output>
+        <input id="arcRange" type="range" min="40" max="300" step="10" value="100">
+      </label>
+      <label for="pRange">Vị trí điểm P dọc theo cung chứa P (%): <output id="pOut">50%</output>
+        <input id="pRange" type="range" min="10" max="90" step="5" value="50">
+      </label>
+    </div>
+
+    <div class="actions">
+      <button type="button" id="btnFlipP">Chuyển P sang cung đối diện</button>
+      <button type="button" id="btnDiam">AB là đường kính (180°)</button>
+      <button type="button" id="btnBig">Cung lớn (240°)</button>
+      <button type="button" id="btnReset">Đặt lại</button>
+    </div>
+    <label class="check-row" for="showCenter">
+      <input type="checkbox" id="showCenter" checked> Hiển thị góc ở tâm tương ứng với cung bị chắn
+    </label>
+
+    <div class="canvaswrap">
+      <svg id="svg" viewBox="0 0 600 310" role="img" aria-label="Đường tròn tâm O với dây AB, cung bị chắn và góc nội tiếp APB"></svg>
+    </div>
+
+    <div id="result" class="result" aria-live="polite"></div>
+
+    <p><strong>Vận dụng:</strong> Cho cung nhỏ AB có số đo 100°. Tìm số đo góc nội tiếp ∠APB khi P nằm trên cung lớn AB, và khi P chuyển sang cung nhỏ AB.</p>
+    <details>
+      <summary>Đối chiếu</summary>
+      <p>Khi P trên cung lớn, P chắn cung 100° nên ∠APB = 100° ÷ 2 = <strong>50°</strong>. Khi P chuyển sang cung nhỏ, P chắn cung 260° nên ∠APB = 260° ÷ 2 = <strong>130°</strong> (tổng hai góc đối diện = 180°).</p>
+    </details>
+
+    <p><strong>Kết luận:</strong> Số đo của <strong>góc nội tiếp</strong> bằng <strong>một nửa số đo cung bị chắn</strong>. Hai góc nội tiếp cùng chắn một cung thì bằng nhau. Khi AB là đường kính (cung 180°), góc nội tiếp chắn nửa đường tròn luôn bằng <strong>90°</strong>. Hai điểm P nằm khác phía dây AB tạo hai góc nội tiếp <strong>bù nhau</strong> (tổng bằng 180°).</p>
+  </div>
+</section>
+</main>
+<script>
+"use strict";
+const E = id => document.getElementById(id);
+const C = { blue: "#1687b4", green: "#218f73", orange: "#e9922a", ink: "#183b54", muted: "#50697b", border: "#c7dfe9" };
+const rad = d => (d * Math.PI) / 180;
+const pt = (cx, cy, r, deg) => [cx + r * Math.cos(rad(deg)), cy - r * Math.sin(rad(deg))];
+
+function arcStroke(cx, cy, r, startDeg, sweepDeg, color, width) {
+  const p1 = pt(cx, cy, r, startDeg);
+  const p2 = pt(cx, cy, r, startDeg + sweepDeg);
+  const large = sweepDeg > 180 ? 1 : 0;
+  return '<path d="M ' + p1[0].toFixed(2) + ' ' + p1[1].toFixed(2) +
+    ' A ' + r + ' ' + r + ' 0 ' + large + ' 0 ' + p2[0].toFixed(2) + ' ' + p2[1].toFixed(2) +
+    '" fill="none" stroke="' + color + '" stroke-width="' + width + '" stroke-linecap="round"/>';
+}
+
+let oppSide = false;
+
+function render() {
+  const arcBase = Number(E("arcRange").value); // CCW arc from A to B
+  const pFrac = Number(E("pRange").value) / 100;
+  E("arcOut").textContent = arcBase + "°";
+  E("pOut").textContent = Math.round(pFrac * 100) + "%";
+
+  const cx = 300, cy = 158, R = 118;
+  // Center the arc AB symmetrically at bottom (-90°)
+  const aDeg = -90 - arcBase / 2;
+  const bDeg = -90 + arcBase / 2;
+
+  const A = pt(cx, cy, R, aDeg);
+  const B = pt(cx, cy, R, bDeg);
+
+  // Intercepted arc depends on which side P is on
+  const interceptedDeg = oppSide ? (360 - arcBase) : arcBase;
+  const pStart = oppSide ? aDeg : bDeg;
+  const pSweep = oppSide ? arcBase : (360 - arcBase);
+  const pDeg = pStart + pSweep * pFrac;
+  const P = pt(cx, cy, R, pDeg);
+
+  const intStart = oppSide ? bDeg : aDeg;
+  const inscribed = interceptedDeg / 2;
+
+  let s = "";
+  // Base circle
+  s += '<circle cx="' + cx + '" cy="' + cy + '" r="' + R + '" fill="#fff" stroke="' + C.border + '" stroke-width="2"/>';
+  // Highlight intercepted arc
+  s += arcStroke(cx, cy, R, intStart, interceptedDeg, C.orange, 6);
+  // Chord AB
+  s += '<line x1="' + A[0].toFixed(1) + '" y1="' + A[1].toFixed(1) + '" x2="' + B[0].toFixed(1) + '" y2="' + B[1].toFixed(1) + '" stroke="' + C.muted + '" stroke-width="1.6" stroke-dasharray="4 3"/>';
+
+  // Central angle if checked
+  if (E("showCenter").checked) {
+    s += '<line x1="' + cx + '" y1="' + cy + '" x2="' + A[0].toFixed(1) + '" y2="' + A[1].toFixed(1) + '" stroke="' + C.green + '" stroke-width="1.8"/>';
+    s += '<line x1="' + cx + '" y1="' + cy + '" x2="' + B[0].toFixed(1) + '" y2="' + B[1].toFixed(1) + '" stroke="' + C.green + '" stroke-width="1.8"/>';
+    s += arcStroke(cx, cy, 26, intStart, interceptedDeg, C.green, 2.5);
+  }
+
+  // Inscribed angle lines PA, PB
+  s += '<line x1="' + P[0].toFixed(1) + '" y1="' + P[1].toFixed(1) + '" x2="' + A[0].toFixed(1) + '" y2="' + A[1].toFixed(1) + '" stroke="' + C.blue + '" stroke-width="2.4"/>';
+  s += '<line x1="' + P[0].toFixed(1) + '" y1="' + P[1].toFixed(1) + '" x2="' + B[0].toFixed(1) + '" y2="' + B[1].toFixed(1) + '" stroke="' + C.blue + '" stroke-width="2.4"/>';
+
+  // Points
+  s += '<circle cx="' + cx + '" cy="' + cy + '" r="4" fill="' + C.ink + '"/>';
+  s += '<text x="' + (cx + 10) + '" y="' + (cy - 8) + '" font-size="12" font-weight="700">O</text>';
+  for (const [Q, lbl, deg, col] of [[A, "A", aDeg, C.ink], [B, "B", bDeg, C.ink], [P, "P", pDeg, C.blue]]) {
+    const lp = pt(cx, cy, R + 18, deg);
+    s += '<circle cx="' + Q[0].toFixed(1) + '" cy="' + Q[1].toFixed(1) + '" r="5.5" fill="' + col + '" stroke="#fff" stroke-width="1.2"/>';
+    s += '<text x="' + lp[0].toFixed(1) + '" y="' + (lp[1] + 5).toFixed(1) + '" font-size="13" font-weight="700" text-anchor="middle" fill="' + col + '">' + lbl + '</text>';
+  }
+
+  E("svg").innerHTML = s;
+
+  const noteReflex = interceptedDeg > 180 ? " (góc phản xạ / cung lớn)" : interceptedDeg === 180 ? " (nửa đường tròn — AB là đường kính!)" : "";
+  E("result").innerHTML =
+    "Cung bị chắn (màu cam): <strong>" + interceptedDeg + "°</strong>" + noteReflex + ".<br>" +
+    "Góc nội tiếp <strong>∠APB = " + interceptedDeg + "° ÷ 2 = " + inscribed + "°</strong> (không phụ thuộc vị trí P trên cung đang xét!)." +
+    "<br>Khi P ở cung đối diện, góc nội tiếp sẽ bằng <strong>" + (180 - inscribed) + "°</strong> (bù nhau: " + inscribed + "° + " + (180 - inscribed) + "° = 180°).";
+}
+
+E("arcRange").addEventListener("input", render);
+E("pRange").addEventListener("input", render);
+E("showCenter").addEventListener("change", render);
+E("btnFlipP").addEventListener("click", () => { oppSide = !oppSide; render(); });
+E("btnDiam").addEventListener("click", () => { oppSide = false; E("arcRange").value = "180"; render(); });
+E("btnBig").addEventListener("click", () => { oppSide = false; E("arcRange").value = "240"; render(); });
+E("btnReset").addEventListener("click", () => {
+  oppSide = false;
+  E("arcRange").value = "100";
+  E("pRange").value = "50";
+  E("showCenter").checked = true;
+  document.querySelectorAll("details").forEach(d => { d.open = false; });
+  render();
+});
+
+render();
+</script>
+<nav id="ml-restored-bottom" aria-label="Bài học liên quan"><p class="ml-guidance">Quay về bài học SGK hoặc chọn một bài liên quan:</p><a data-ml-origin hidden></a><ul><li><a href="../../../../hoc-theo-lop/lop-9/chuong-ix/bai-27/" data-ml-lesson="g9-b27">Toán 9 · Bài 27. Góc nội tiếp</a></li><li><a href="../../../../hoc-theo-lop/lop-9/chuong-v/bai-14/" data-ml-lesson="g9-b14">Toán 9 · Bài 14. Cung và dây của một đường tròn</a></li></ul><a href="../../?cap=thcs">← Về danh sách Math Lab THCS</a></nav>
+<script>
+(() => {
+  const code = new URLSearchParams(location.search).get("bai");
+  const linkedLesson = [...document.querySelectorAll("[data-ml-lesson]")].find(a => a.dataset.mlLesson === code);
+  if (linkedLesson) document.querySelectorAll("[data-ml-origin]").forEach(a => {
+    a.href = linkedLesson.getAttribute("href");
+    a.textContent = "← Về " + linkedLesson.textContent;
+    a.hidden = false;
+  });
+})();
+</script>
+</body>
+</html>

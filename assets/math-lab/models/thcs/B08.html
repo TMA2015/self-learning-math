@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>B08 · Phòng thí nghiệm Thalès — Math Lab THCS</title>
+<style>
+:root{color-scheme:light;--slm-bg:#fff;--slm-header:#eaf4fa;--slm-canvas:#fafdff;--slm-border:#c7dfe9;--slm-ink:#183b54;--slm-muted:#50697b;--slm-blue:#1687b4;--slm-green:#218f73;--slm-orange:#e9922a;font:16px/1.6 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:var(--slm-ink);background:var(--slm-bg)}
+*{box-sizing:border-box}
+body{margin:0;padding:10px}
+main{max-width:920px;margin:auto}
+.lab{border:1px solid var(--slm-border);border-radius:16px;overflow:hidden;background:#fff}
+header{background:var(--slm-header);padding:17px 20px}
+h1{font-size:clamp(1.3rem,2.5vw,1.7rem);line-height:1.3;margin:0 0 6px}
+p{margin:7px 0}
+.content{padding:17px 20px}
+.meta{font-size:.88rem;color:var(--slm-muted);margin:0 0 4px}
+button{font:inherit;min-height:42px;background:var(--slm-header);color:var(--slm-ink);border:1px solid var(--slm-border);border-radius:10px;padding:7px 12px;cursor:pointer}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--slm-orange);outline-offset:2px}
+.controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px;margin:12px 0}
+label{display:block;font-weight:600}
+output{font-variant-numeric:tabular-nums;color:#126b90}
+input[type=range]{display:block;width:100%;min-height:42px;accent-color:var(--slm-blue)}
+input[type=checkbox]{accent-color:var(--slm-blue);width:18px;height:18px;vertical-align:middle}
+.check-row{margin:6px 0 10px;font-weight:600}
+.actions{margin:10px 0;display:flex;gap:8px;flex-wrap:wrap}
+.canvaswrap{border:1px solid var(--slm-border);background:var(--slm-canvas);border-radius:12px;overflow:hidden}
+svg{display:block;width:100%;height:auto;background:var(--slm-canvas);color:var(--slm-ink);font-family:inherit}
+svg text{fill:var(--slm-ink);font-family:inherit}
+table{width:100%;border-collapse:collapse;margin-top:12px;font-variant-numeric:tabular-nums;font-size:.94rem}
+th,td{border:1px solid var(--slm-border);padding:7px 10px;text-align:center}
+th{background:var(--slm-header)}
+.result{margin-top:12px;border:1px solid var(--slm-border);border-radius:11px;background:var(--slm-canvas);padding:12px 14px;line-height:1.65}
+details{margin:14px 0;border:1px solid var(--slm-border);border-radius:10px;padding:10px 13px}
+summary{font-weight:600;cursor:pointer;color:#15506f}
+@media(max-width:530px){body{padding:5px}header,.content{padding:13px}.controls{grid-template-columns:1fr;gap:8px}button{padding:7px 10px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<section class="lab" aria-labelledby="title">
+  <header>
+    <p class="meta">Math Lab THCS · Hình học · Lớp 8, Chương IV, Bài 15–16</p>
+    <h1 id="title">Phòng thí nghiệm Thalès</h1>
+    <p>Trong tam giác ABC, D nằm trên AB theo tỉ lệ t = AD/AB và E nằm trên AC theo tỉ lệ u = AE/AC. Thử khóa hoặc bỏ khóa DE ∥ BC.</p>
+  </header>
+  <div class="content">
+    <p><strong>Dự đoán:</strong> Khi kéo D và E sao cho DE luôn song song với BC, những cặp tỉ số nào luôn bằng nhau?</p>
+
+    <div class="controls">
+      <label for="tRange">Vị trí D — t = AD/AB: <output id="tOut">0,4</output>
+        <input id="tRange" type="range" min="0.1" max="0.9" step="0.05" value="0.4">
+      </label>
+      <label for="uRange">Vị trí E — u = AE/AC: <output id="uOut">0,4</output>
+        <input id="uRange" type="range" min="0.1" max="0.9" step="0.05" value="0.4" disabled>
+      </label>
+    </div>
+
+    <label class="check-row" for="lock">
+      <input type="checkbox" id="lock" checked> Khóa DE song song với BC (u = t)
+    </label>
+
+    <div class="actions">
+      <button type="button" id="btnMid">Đường trung bình (t = u = 0,5)</button>
+      <button type="button" id="btnDiff">Thử không song song (0,4 và 0,65)</button>
+      <button type="button" id="btnReset">Đặt lại</button>
+    </div>
+
+    <div class="canvaswrap">
+      <svg id="svg" viewBox="0 0 600 265" role="img" aria-label="Tam giác ABC với đường cắt DE"></svg>
+    </div>
+
+    <table aria-label="Bảng các tỉ số đoạn thẳng">
+      <thead>
+        <tr>
+          <th>AD / AB</th>
+          <th>AE / AC</th>
+          <th>AD / DB</th>
+          <th>AE / EC</th>
+          <th>DE / BC</th>
+        </tr>
+      </thead>
+      <tbody id="tbody"></tbody>
+    </table>
+
+    <div id="result" class="result" aria-live="polite"></div>
+
+    <p><strong>Vận dụng:</strong> Trong tam giác ABC có AB = 10 cm, AC = 15 cm, lấy D trên AB với AD = 4 cm và kẻ DE ∥ BC (E ∈ AC). Tính AE.</p>
+    <details>
+      <summary>Đối chiếu</summary>
+      <p>Theo định lí Thalès: AD/AB = 4/10 = 0,4 = AE/15 ⇒ <strong>AE = 0,4 × 15 = 6 cm</strong>.</p>
+    </details>
+
+    <p><strong>Kết luận:</strong> Với D ∈ AB, E ∈ AC: <strong>DE ∥ BC ⇔ AD/AB = AE/AC ⇔ AD/DB = AE/EC</strong>. Hệ quả <strong>DE/BC = AD/AB</strong> chỉ được suy ra khi DE ∥ BC. Trường hợp đặc biệt t = u = 0,5 thì DE là <strong>đường trung bình</strong> của tam giác (DE = BC/2).</p>
+  </div>
+</section>
+</main>
+<script>
+"use strict";
+const E = id => document.getElementById(id);
+const C = { blue: "#1687b4", green: "#218f73", orange: "#e9922a", ink: "#183b54", muted: "#50697b", border: "#c7dfe9" };
+const fmt = n => new Intl.NumberFormat("vi-VN", { maximumFractionDigits: 3 }).format(Object.is(n, -0) ? 0 : n);
+const dist = (P, Q) => Math.hypot(P[0] - Q[0], P[1] - Q[1]);
+
+const A = [265, 28];
+const B = [95, 232];
+const Cp = [505, 232];
+
+function render() {
+  const lock = E("lock").checked;
+  const t = Number(E("tRange").value);
+  E("uRange").disabled = lock;
+  if (lock) E("uRange").value = String(t);
+  const u = Number(E("uRange").value);
+
+  E("tOut").textContent = fmt(t);
+  E("uOut").textContent = fmt(u);
+
+  const D = [A[0] + (B[0] - A[0]) * t, A[1] + (B[1] - A[1]) * t];
+  const Ev = [A[0] + (Cp[0] - A[0]) * u, A[1] + (Cp[1] - A[1]) * u];
+
+  const isPar = Math.abs(t - u) < 1e-6;
+  const isMid = Math.abs(t - 0.5) < 1e-6 && Math.abs(u - 0.5) < 1e-6;
+
+  let s = "";
+  s += '<polygon points="' + A.join(",") + ' ' + B.join(",") + ' ' + Cp.join(",") + '" fill="#eaf4fa" stroke="' + C.ink + '" stroke-width="2"/>';
+  s += '<polygon points="' + A.join(",") + ' ' + D.map(v => v.toFixed(1)).join(",") + ' ' + Ev.map(v => v.toFixed(1)).join(",") + '" fill="#b1dfce" fill-opacity="0.7" stroke="none"/>';
+  s += '<line x1="' + D[0].toFixed(1) + '" y1="' + D[1].toFixed(1) + '" x2="' + Ev[0].toFixed(1) + '" y2="' + Ev[1].toFixed(1) + '" stroke="' + (isPar ? C.orange : "#b84b3d") + '" stroke-width="3.2" ' + (isPar ? "" : 'stroke-dasharray="7 4"') + '/>';
+
+  for (const [P, lbl, dx, dy, col] of [
+    [A, "A", 0, -10, C.ink],
+    [B, "B", -14, 18, C.ink],
+    [Cp, "C", 14, 18, C.ink],
+    [D, "D", -16, -2, C.blue],
+    [Ev, "E", 16, -2, C.green]
+  ]) {
+    s += '<circle cx="' + P[0].toFixed(1) + '" cy="' + P[1].toFixed(1) + '" r="4.8" fill="' + col + '" stroke="#fff" stroke-width="1"/>';
+    s += '<text x="' + (P[0] + dx).toFixed(1) + '" y="' + (P[1] + dy).toFixed(1) + '" font-size="13.5" font-weight="700" text-anchor="middle" fill="' + col + '">' + lbl + '</text>';
+  }
+  E("svg").innerHTML = s;
+
+  const rADAB = dist(A, D) / dist(A, B);
+  const rAEAC = dist(A, Ev) / dist(A, Cp);
+  const rADDB = dist(A, D) / dist(D, B);
+  const rAEEC = dist(A, Ev) / dist(Ev, Cp);
+  const rDEBC = dist(D, Ev) / dist(B, Cp);
+
+  E("tbody").innerHTML = '<tr><td><strong>' + fmt(rADAB) + '</strong></td><td><strong>' + fmt(rAEAC) + '</strong></td><td>' + fmt(rADDB) + '</td><td>' + fmt(rAEEC) + '</td><td>' + (isPar ? '<strong>' + fmt(rDEBC) + '</strong>' : fmt(rDEBC) + ' <small>(không áp dụng)</small>') + '</td></tr>';
+
+  let html = "";
+  if (isPar) {
+    html = "<strong>DE ∥ BC (song song):</strong> AD/AB = AE/AC = <strong>" + fmt(rADAB) + "</strong>; AD/DB = AE/EC = <strong>" + fmt(rADDB) + "</strong>. " +
+      (isMid ? "<br><strong>Đường trung bình!</strong> Vì D và E là trung điểm nên DE = BC/2 (= " + fmt(rDEBC) + " lần BC)." : "Theo hệ quả Thalès: DE/BC = <strong>" + fmt(rDEBC) + "</strong>.");
+  } else {
+    html = "<strong>DE không song song với BC:</strong> AD/AB = " + fmt(rADAB) + " ≠ AE/AC = " + fmt(rAEAC) + " nên các tỉ số khác nhau và không áp dụng được hệ quả Thalès cho DE/BC.";
+  }
+  E("result").innerHTML = html;
+}
+
+E("tRange").addEventListener("input", render);
+E("uRange").addEventListener("input", render);
+E("lock").addEventListener("change", render);
+E("btnMid").addEventListener("click", () => {
+  E("lock").checked = true;
+  E("tRange").value = "0.5";
+  E("uRange").value = "0.5";
+  render();
+});
+E("btnDiff").addEventListener("click", () => {
+  E("lock").checked = false;
+  E("tRange").value = "0.4";
+  E("uRange").value = "0.65";
+  render();
+});
+E("btnReset").addEventListener("click", () => {
+  E("lock").checked = true;
+  E("tRange").value = "0.4";
+  E("uRange").value = "0.4";
+  document.querySelectorAll("details").forEach(d => { d.open = false; });
+  render();
+});
+
+render();
+</script>
+</body>
+</html>

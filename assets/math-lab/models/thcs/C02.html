@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>C02 · Phòng thí nghiệm xác suất — Math Lab THCS</title>
+<style>
+:root{color-scheme:light;--slm-bg:#fff;--slm-header:#eaf4fa;--slm-canvas:#fafdff;--slm-border:#c7dfe9;--slm-ink:#183b54;--slm-muted:#50697b;--slm-blue:#1687b4;--slm-green:#218f73;--slm-orange:#e9922a;font:16px/1.6 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:var(--slm-ink);background:var(--slm-bg)}
+*{box-sizing:border-box}
+body{margin:0;padding:10px}
+main{max-width:920px;margin:auto}
+.lab{border:1px solid var(--slm-border);border-radius:16px;overflow:hidden;background:#fff}
+header{background:var(--slm-header);padding:17px 20px}
+h1{font-size:clamp(1.3rem,2.5vw,1.7rem);line-height:1.3;margin:0 0 6px}
+p{margin:7px 0}
+.content{padding:17px 20px}
+.meta{font-size:.88rem;color:var(--slm-muted);margin:0 0 4px}
+.mode-row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+button{font:inherit;min-height:42px;background:var(--slm-header);color:var(--slm-ink);border:1px solid var(--slm-border);border-radius:10px;padding:7px 12px;cursor:pointer}
+button[aria-pressed=true]{background:var(--slm-blue);color:#fff;border-color:var(--slm-blue)}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--slm-orange);outline-offset:2px}
+.controls{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;margin:12px 0}
+label{font-weight:600}
+output{font-variant-numeric:tabular-nums;color:#126b90}
+input[type=range]{width:180px;vertical-align:middle;accent-color:var(--slm-blue)}
+.actions{margin:10px 0;display:flex;gap:8px;flex-wrap:wrap}
+.canvaswrap{border:1px solid var(--slm-border);background:var(--slm-canvas);border-radius:12px;overflow:hidden}
+svg{display:block;width:100%;height:auto;background:var(--slm-canvas);color:var(--slm-ink);font-family:inherit}
+svg text{fill:var(--slm-ink);font-family:inherit}
+.result{margin-top:12px;border:1px solid var(--slm-border);border-radius:11px;background:var(--slm-canvas);padding:12px 14px;line-height:1.65}
+details{margin:14px 0;border:1px solid var(--slm-border);border-radius:10px;padding:10px 13px}
+summary{font-weight:600;cursor:pointer;color:#15506f}
+.frac{display:inline-grid;grid-template-rows:auto auto;text-align:center;vertical-align:middle;line-height:1.15;margin:0 .12em}
+.frac>span:first-child{border-bottom:1.2px solid currentColor;padding:0 .18em}
+.frac>span:last-child{padding:0 .18em}
+[hidden]{display:none!important}
+@media(max-width:530px){body{padding:5px}header,.content{padding:13px}button{padding:7px 10px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<section class="lab" aria-labelledby="title">
+  <header>
+    <p class="meta">Math Lab THCS · Xác suất · Lớp 6, Chương IX, Bài 42–43 · Liên hệ xác suất lý thuyết (mở rộng lớp 7–9)</p>
+    <h1 id="title">Phòng thí nghiệm xác suất</h1>
+    <p>So sánh tần số tương đối tích lũy với xác suất lý thuyết khi quay ngẫu nhiên nhiều lượt (đồng xu, xúc xắc, bánh xe 5 phần bằng nhau).</p>
+  </header>
+  <div class="content">
+    <p><strong>Dự đoán:</strong> Quay 10 lần có giống quay 200 lần không? Tỉ lệ kết quả có luôn tiến gần xác suất lý thuyết một cách đều đặn sau từng lượt?</p>
+
+    <div class="mode-row" role="group" aria-label="Chọn phép thử">
+      <button type="button" data-exp="wheel" aria-pressed="true">Bánh xe 5 phần (vào ô đỏ)</button>
+      <button type="button" data-exp="coin" aria-pressed="false">Đồng xu (mặt Ngửa)</button>
+      <button type="button" data-exp="die" aria-pressed="false">Xúc xắc (mặt 6 chấm)</button>
+    </div>
+
+    <div class="controls" id="wheelCtrl">
+      <label for="redRange">Số phần đỏ trên bánh xe 5 phần: <output id="redOut">2</output>
+        <input id="redRange" type="range" min="1" max="4" step="1" value="2">
+      </label>
+    </div>
+
+    <div class="actions">
+      <button type="button" id="btn1">+1 lượt</button>
+      <button type="button" data-run="10">+10 lượt</button>
+      <button type="button" data-run="50">+50 lượt</button>
+      <button type="button" data-run="200">+200 lượt</button>
+      <button type="button" data-run="1000">+1000 lượt</button>
+      <button type="button" id="btnCompare">Bắt đầu lượt thử độc lập</button>
+      <button type="button" id="btnReset">Đặt lại (0 lượt)</button>
+    </div>
+
+    <div class="canvaswrap">
+      <svg id="svg" viewBox="0 0 600 265" role="img" aria-label="Đồ thị tần số tương đối tích lũy so với xác suất lý thuyết"></svg>
+    </div>
+
+    <div id="result" class="result" aria-live="polite"></div>
+
+    <p><strong>Vận dụng:</strong> Với bánh xe 5 phần bằng nhau có 2 phần đỏ, quay 10 lần thấy 6 lần vào ô đỏ. Tính tần số tương đối và so sánh với xác suất lý thuyết.</p>
+    <details>
+      <summary>Đối chiếu</summary>
+      <p>Tần số tương đối quan sát = 6 ÷ 10 = <strong>60%</strong>. Xác suất lý thuyết = <span class="frac"><span>2</span><span>5</span></span> = <strong>40%</strong>. Khi số lượt ít (10 lượt), dao động ngẫu nhiên lớn nên tỉ lệ thực tế có thể khác xa lý thuyết.</p>
+    </details>
+
+    <p><strong>Kết luận:</strong> Tần số tương đối = số lượt thuận lợi ÷ tổng số lượt. Khi tổng số lượt là 0 thì tần số tương đối <em>chưa xác định</em>. Trong mô hình này, các lượt thử độc lập có cùng xác suất thuận lợi; đồng xu, xúc xắc và các phần bánh xe được giả định cân đối (các kết quả sơ cấp đồng khả năng). Khi tăng số lượt, tần số tương đối thường ổn định hơn quanh xác suất lý thuyết — không đảm bảo luôn tiến gần sau từng lượt hoặc khớp chính xác ở 200 lượt.</p>
+  </div>
+</section>
+</main>
+<script>
+"use strict";
+const E = id => document.getElementById(id);
+const C = { blue: "#1687b4", green: "#218f73", orange: "#e9922a", ink: "#183b54", muted: "#50697b", border: "#c7dfe9" };
+const fmt = n => new Intl.NumberFormat("vi-VN", { maximumFractionDigits: 1 }).format(Object.is(n, -0) ? 0 : n);
+
+let exp = "wheel";
+let hits = 0;
+let total = 0;
+let series = []; // cumulative frequencies at sampled points
+let previous = null;
+
+function theoProb() {
+  if (exp === "coin") return 0.5;
+  if (exp === "die") return 1 / 6;
+  return Number(E("redRange").value) / 5;
+}
+
+function theoLabel() {
+  if (exp === "coin") return "1/2 (50%)";
+  if (exp === "die") return "1/6 (≈ 16,7%)";
+  const r = Number(E("redRange").value);
+  return r + "/5 (" + (r * 20) + "%)";
+}
+
+function runTrials(k) {
+  const p = theoProb();
+  for (let i = 0; i < k; i++) {
+    total++;
+    if (Math.random() < p) hits++;
+    // keep <= 250 plotted points smoothly
+    if (total <= 100 || total % Math.max(1, Math.floor(total / 120)) === 0 || i === k - 1) {
+      series.push([total, hits / total]);
+    }
+  }
+  if (series.length > 260) {
+    const step = Math.ceil(series.length / 240);
+    const last = series[series.length - 1];
+    series = series.filter((_, idx) => idx % step === 0);
+    if (series[series.length - 1] !== last) series.push(last);
+  }
+  render();
+}
+
+// Deterministic test helper for QA verification (not exposed in UI)
+function evalSequence(seq) {
+  if (!seq.length) return null;
+  const h = seq.filter(Boolean).length;
+  return h / seq.length;
+}
+window.__evalSequence = evalSequence;
+
+function render() {
+  E("wheelCtrl").hidden = exp !== "wheel";
+  E("redOut").textContent = E("redRange").value;
+
+  const p = theoProb();
+  const gx0 = 54, gx1 = 570, gy0 = 224, gy1 = 28;
+  const maxX = Math.max(10,total,previous?.total||0);
+  E("btnCompare").disabled = total===0;
+  const X = n => gx0 + (n / maxX) * (gx1 - gx0);
+  const Y = v => gy0 - v * (gy0 - gy1);
+
+  let s = "";
+  // Grid lines 0, 25, 50, 75, 100%
+  for (const pct of [0, 0.25, 0.5, 0.75, 1]) {
+    const y = Y(pct);
+    s += '<line x1="' + gx0 + '" y1="' + y + '" x2="' + gx1 + '" y2="' + y + '" stroke="' + C.border + '" stroke-width="0.9"/>';
+    s += '<text x="' + (gx0 - 8) + '" y="' + (y + 4) + '" font-size="11" text-anchor="end">' + (pct * 100) + '%</text>';
+  }
+  // Axes
+  s += '<line x1="' + gx0 + '" y1="' + gy0 + '" x2="' + gx1 + '" y2="' + gy0 + '" stroke="' + C.ink + '" stroke-width="1.5"/>';
+  s += '<line x1="' + gx0 + '" y1="' + gy0 + '" x2="' + gx0 + '" y2="' + gy1 + '" stroke="' + C.ink + '" stroke-width="1.5"/>';
+  s += '<text x="' + gx0 + '" y="246" font-size="11" text-anchor="middle">0</text>';
+  s += '<text x="' + ((gx0 + gx1) / 2) + '" y="246" font-size="11" text-anchor="middle">Số lượt quay (đang ở ' + total + ')</text>';
+  s += '<text x="' + gx1 + '" y="246" font-size="11" text-anchor="end">' + maxX + '</text>';
+
+  // Theoretical probability line
+  const yp = Y(p);
+  s += '<line x1="' + gx0 + '" y1="' + yp + '" x2="' + gx1 + '" y2="' + yp + '" stroke="' + C.orange + '" stroke-width="2.2" stroke-dasharray="6 4"/>';
+  s += '<text x="' + (gx1 - 4) + '" y="' + (yp - 7) + '" font-size="11.5" font-weight="700" text-anchor="end" fill="#a85e0a">Lý thuyết: ' + theoLabel() + '</text>';
+
+  if (previous) {
+    const pts=previous.series.map(([n,f])=>X(n).toFixed(1)+","+Y(f).toFixed(1)).join(" ");
+    s+='<polyline points="'+pts+'" fill="none" stroke="'+C.green+'" stroke-width="2" stroke-dasharray="5 4"/>';
+    s+='<text x="60" y="17" font-size="12" fill="'+C.green+'">Nét đứt: lượt trước · Nét liền: lượt mới</text>';
+  }
+  if (series.length > 0) {
+    const pts = series.map(([n, f]) => X(n).toFixed(1) + "," + Y(f).toFixed(1)).join(" ");
+    s += '<polyline points="' + pts + '" fill="none" stroke="' + C.blue + '" stroke-width="2.2"/>';
+    const [lastN, lastF] = series[series.length - 1];
+    s += '<circle cx="' + X(lastN).toFixed(1) + '" cy="' + Y(lastF).toFixed(1) + '" r="4.8" fill="' + C.green + '" stroke="#fff" stroke-width="1.2"/>';
+  } else if (!previous) {
+    s += '<text x="312" y="130" font-size="13.5" text-anchor="middle" fill="' + C.muted + '">Chưa có lượt quay nào — nhấn nút +1, +10, +50, +200 hoặc +1000 lượt</text>';
+  }
+
+  E("svg").innerHTML = s;
+
+  if (total === 0) {
+    E("result").innerHTML = "Số lượt: <strong>0</strong> | Thuận lợi: <strong>0</strong> | Tần số tương đối: <strong>— (chưa xác định)</strong> | Xác suất lý thuyết: <strong>" + theoLabel() + "</strong>.";
+  } else {
+    const rel = (hits / total) * 100;
+    const diff = rel - p * 100;
+    E("result").innerHTML =
+      "Tổng số lượt: <strong>" + total + "</strong> | Số lượt thuận lợi: <strong>" + hits + "</strong> (không thuận lợi: " + (total - hits) + ").<br>" +
+      "Tần số tương đối quan sát: <strong>" + fmt(rel) + "%</strong> (" + hits + "/" + total + ") · Xác suất lý thuyết: <strong>" + theoLabel() + "</strong> (độ lệch: " + (diff >= 0 ? "+" : "") + fmt(diff) + " điểm %).";
+  }
+  if(previous) E("result").innerHTML += "<br><strong>Lượt trước (độc lập):</strong> "+previous.hits+"/"+previous.total+" = "+fmt(previous.hits/previous.total*100)+"%." ;
+}
+
+function resetExp(keepPrevious = false) {
+  if (keepPrevious !== true) previous=null;
+  hits = 0;
+  total = 0;
+  series = [];
+  render();
+}
+
+document.querySelectorAll("[data-exp]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    exp = btn.dataset.exp;
+    document.querySelectorAll("[data-exp]").forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
+    resetExp();
+  });
+});
+E("redRange").addEventListener("input", () => resetExp());
+E("btnCompare").addEventListener("click", () => { if(total>0){previous={total,hits,series:series.slice()};resetExp(true);} });
+E("btn1").addEventListener("click", () => runTrials(1));
+document.querySelectorAll("[data-run]").forEach(btn => btn.addEventListener("click", () => runTrials(Number(btn.dataset.run))));
+E("btnReset").addEventListener("click", () => {
+  exp = "wheel";
+  document.querySelectorAll("[data-exp]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.exp === "wheel")));
+  E("redRange").value = "2";
+  document.querySelectorAll("details").forEach(d => { d.open = false; });
+  resetExp();
+});
+
+render();
+</script>
+</body>
+</html>

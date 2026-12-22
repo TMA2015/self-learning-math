@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="vi">
+<head><meta http-equiv='Content-Security-Policy' content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'"><style>[data-ml-origin][hidden]{display:none!important}[data-ml-origin]:not([hidden]){display:flex!important}</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>C08 · Hai đường thẳng, một nghiệm chung — Math Lab THCS</title>
+<style>
+:root{color-scheme:light;--slm-bg:#fff;--slm-header:#eaf4fa;--slm-canvas:#fafdff;--slm-border:#c7dfe9;--slm-ink:#183b54;--slm-muted:#50697b;--slm-blue:#1687b4;--slm-green:#218f73;--slm-orange:#e9922a;font:16px/1.6 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:var(--slm-ink);background:var(--slm-bg)}
+*{box-sizing:border-box}
+body{margin:0;padding:10px}
+main{max-width:920px;margin:auto}
+.lab{border:1px solid var(--slm-border);border-radius:16px;overflow:hidden;background:#fff}
+header{background:var(--slm-header);padding:17px 20px}
+h1{font-size:clamp(1.3rem,2.5vw,1.7rem);line-height:1.3;margin:0 0 6px}
+p{margin:7px 0}
+.content{padding:17px 20px}
+.meta{font-size:.88rem;color:var(--slm-muted);margin:0 0 4px}
+button{font:inherit;min-height:42px;background:var(--slm-header);color:var(--slm-ink);border:1px solid var(--slm-border);border-radius:10px;padding:7px 12px;cursor:pointer}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--slm-orange);outline-offset:2px}
+.eq-box{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+.panel{border:1px solid var(--slm-border);border-radius:11px;padding:10px;background:#fafdff}
+.panel label{display:inline-flex;align-items:center;gap:4px;font-weight:600;margin:3px 2px}
+input[type=number]{font:inherit;min-height:38px;width:62px;border:1px solid var(--slm-border);border-radius:8px;padding:4px 6px;text-align:center;background:#fff;color:var(--slm-ink)}
+.actions{margin:10px 0;display:flex;gap:8px;flex-wrap:wrap}
+.canvaswrap{border:1px solid var(--slm-border);background:var(--slm-canvas);border-radius:12px;overflow:hidden}
+svg{display:block;width:100%;height:auto;background:var(--slm-canvas);color:var(--slm-ink);font-family:inherit}
+svg text{fill:var(--slm-ink);font-family:inherit}
+.result{margin-top:12px;border:1px solid var(--slm-border);border-radius:11px;background:var(--slm-canvas);padding:12px 14px;line-height:1.65}
+.warn{color:#9a3412;background:#fff4eb;border-color:#e9922a}
+details{margin:14px 0;border:1px solid var(--slm-border);border-radius:10px;padding:10px 13px}
+summary{font-weight:600;cursor:pointer;color:#15506f}
+@media(max-width:600px){.eq-box{grid-template-columns:1fr}}
+@media(max-width:530px){body{padding:5px}header,.content{padding:13px}button{padding:7px 10px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+
+<style id="ml-restored-viewer-css">
+#ml-restored-top, #ml-restored-bottom {
+  box-sizing:border-box; width:min(1120px, 100%); margin:0 auto 16px;
+  padding:14px 18px; color:#183b54; background:#f5f9ff;
+  border:1px solid #c9dbea; border-radius:12px;
+  font:400 16px/1.6 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+}
+#ml-restored-top .ml-kicker {margin:12px 0 4px;color:#3254a0;font-size:.8rem;font-weight:700;letter-spacing:.035em}
+#ml-restored-top .ml-heading {margin:4px 0;color:#183b54;font-size:clamp(1.2rem,2.4vw,1.65rem);line-height:1.35;font-weight:750}
+#ml-restored-top .ml-description {margin:6px 0 2px;color:#36566b;font-size:1rem;line-height:1.6}
+#ml-restored-top a, #ml-restored-bottom a {display:inline-flex;align-items:center;min-height:44px;
+  color:#175d91;text-decoration:underline;font-weight:700;overflow-wrap:anywhere}
+#ml-restored-top a:focus-visible, #ml-restored-bottom a:focus-visible {
+  outline:3px solid #e9922a;outline-offset:3px}
+#ml-restored-bottom {margin:18px auto 26px}
+#ml-restored-bottom .ml-guidance {font-size:.9rem;margin:0 0 8px;color:#36566b}
+@media(max-width:600px) {
+ #ml-restored-top, #ml-restored-bottom {padding:10px 12px;margin-bottom:10px}
+}
+</style>
+</head>
+<body><nav id="ml-restored-top" aria-label="Điều hướng Math Lab" data-ml-restored-full-page="true" data-math-lab-model="C08"><a data-ml-origin hidden></a><a href="../../?cap=thcs">← Về tổng quan Math Lab THCS</a></nav>
+<main>
+<section class="lab" aria-labelledby="title">
+  <header>
+    <p class="meta">Math Lab THCS · Đại số · Lớp 9, Chương I</p>
+    <h1 id="title">Hai đường thẳng, một nghiệm chung</h1>
+    <p>Khám phá hệ hai phương trình bậc nhất hai ẩn ax + by = c dưới dạng giao điểm hai đường thẳng trên mặt phẳng tọa độ.</p>
+  </header>
+  <div class="content">
+    <p><strong>Dự đoán:</strong> Hai đường thẳng trên mặt phẳng có phải lúc nào cũng cắt nhau tại một điểm không? Điều gì xảy ra khi chúng song song hoặc trùng nhau?</p>
+
+    <div class="eq-box">
+      <div class="panel">
+        <div style="font-weight:700;color:#1687b4;margin-bottom:4px">Phương trình (1): a₁x + b₁y = c₁</div>
+        <label>a₁<input id="a1" type="number" min="-5" max="5" step="1" value="1"></label>
+        <label>b₁<input id="b1" type="number" min="-5" max="5" step="1" value="1"></label>
+        <label>c₁<input id="c1" type="number" min="-10" max="10" step="1" value="2"></label>
+      </div>
+      <div class="panel">
+        <div style="font-weight:700;color:#218f73;margin-bottom:4px">Phương trình (2): a₂x + b₂y = c₂</div>
+        <label>a₂<input id="a2" type="number" min="-5" max="5" step="1" value="1"></label>
+        <label>b₂<input id="b2" type="number" min="-5" max="5" step="1" value="-1"></label>
+        <label>c₂<input id="c2" type="number" min="-10" max="10" step="1" value="0"></label>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button type="button" data-pre="1,1,2,1,-1,0">Cắt nhau (1; 1)</button>
+      <button type="button" data-pre="1,0,2,0,1,3">x = 2; y = 3</button>
+      <button type="button" data-pre="1,1,2,2,2,4">Trùng nhau (vô số)</button>
+      <button type="button" data-pre="1,1,2,2,2,5">Song song (vô nghiệm)</button>
+      <button type="button" data-pre="-2,1,10,-3,1,4">Hai bảng cước (6; 22)</button>
+      <button type="button" id="btnReset">Đặt lại</button>
+    </div>
+
+    <div class="canvaswrap">
+      <svg id="svg" viewBox="0 0 600 310" role="img" aria-label="Đồ thị hai đường thẳng của hệ phương trình bậc nhất hai ẩn"></svg>
+    </div>
+
+    <div id="result" class="result" aria-live="polite"></div>
+
+    <p><strong>Vận dụng:</strong> Hai hãng xe có công thức cước y = 2x + 10 và y = 3x + 4 (x ≥ 0 là số km, y là nghìn đồng). Hỏi ở quãng đường nào hai hãng có cùng mức cước?</p>
+    <details>
+      <summary>Đối chiếu</summary>
+      <p>Giải 2x + 10 = 3x + 4 ⇒ x = <strong>6 km</strong>, khi đó y = 2 × 6 + 10 = <strong>22 nghìn đồng</strong>. Tọa độ giao điểm là <strong>(6; 22)</strong>.</p>
+    </details>
+
+    <p><strong>Kết luận:</strong> Nghiệm của hệ hai phương trình là tọa độ điểm chung (nếu có) của hai đường thẳng. Cắt nhau: một nghiệm; song song phân biệt: vô nghiệm; trùng nhau: vô số nghiệm. Ở lớp 9, dùng phương pháp thế hoặc cộng đại số để tìm nghiệm.</p>
+    <p><strong>Mở rộng — kiểm tra tự động:</strong> Các số <em>D</em> = a₁b₂ − a₂b₁, <em>D</em><sub>x</sub> = c₁b₂ − c₂b₁ và <em>D</em><sub>y</sub> = a₁c₂ − a₂c₁ được mô hình dùng để đối chiếu. Khi mỗi phương trình có ít nhất một hệ số của x hoặc y khác 0: nếu D ≠ 0 thì hệ có nghiệm duy nhất; nếu D = D<sub>x</sub> = D<sub>y</sub> = 0 thì hai đường trùng nhau; nếu D = 0 mà D<sub>x</sub> hoặc D<sub>y</sub> khác 0 thì hai đường song song phân biệt. Không cần ghi nhớ công thức mở rộng này trong phần học SGK.</p>
+  </div>
+</section>
+</main>
+<script>
+"use strict";
+const E = id => document.getElementById(id);
+const C = { blue: "#1687b4", green: "#218f73", orange: "#e9922a", ink: "#183b54", border: "#c7dfe9" };
+const fmt = n => new Intl.NumberFormat("vi-VN", { maximumFractionDigits: 2 }).format(Object.is(n, -0) ? 0 : n);
+const gcd = (x, y) => { x = Math.abs(x); y = Math.abs(y); while (y) { const t = x % y; x = y; y = t; } return x || 1; };
+const fmtFrac = (n, d) => { if (d < 0) { n = -n; d = -d; } if (n === 0) return "0"; const g = gcd(n, d); n /= g; d /= g; return (n < 0 ? "−" : "") + Math.abs(n) + (d === 1 ? "" : "/" + d); };
+
+function lineSegmentInBox(a, b, c, xmin, xmax, ymin, ymax) {
+  const pts = [];
+  if (Math.abs(b) > 1e-9) {
+    const yL = (c - a * xmin) / b;
+    if (yL >= ymin && yL <= ymax) pts.push([xmin, yL]);
+    const yR = (c - a * xmax) / b;
+    if (yR >= ymin && yR <= ymax) pts.push([xmax, yR]);
+  }
+  if (Math.abs(a) > 1e-9) {
+    const xB = (c - b * ymin) / a;
+    if (xB >= xmin && xB <= xmax) pts.push([xB, ymin]);
+    const xT = (c - b * ymax) / a;
+    if (xT >= xmin && xT <= xmax) pts.push([xT, ymax]);
+  }
+  if (pts.length < 2) return null;
+  // Pick two farthest apart
+  let best = [pts[0], pts[1]], bestD = 0;
+  for (let i = 0; i < pts.length; i++) {
+    for (let j = i + 1; j < pts.length; j++) {
+      const d = Math.hypot(pts[i][0] - pts[j][0], pts[i][1] - pts[j][1]);
+      if (d > bestD) { bestD = d; best = [pts[i], pts[j]]; }
+    }
+  }
+  return best;
+}
+
+let taxiMode = false;
+function render() {
+  const a1 = Number(E("a1").value) || 0, b1 = Number(E("b1").value) || 0, c1 = Number(E("c1").value) || 0;
+  const a2 = Number(E("a2").value) || 0, b2 = Number(E("b2").value) || 0, c2 = Number(E("c2").value) || 0;
+
+  const resEl = E("result");
+  resEl.classList.remove("warn");
+
+  const ids = ["a1","b1","c1","a2","b2","c2"];
+  if (ids.some((id,i)=>E(id).value.trim()==="" || !Number.isInteger(Number(E(id).value)) || Math.abs(Number(E(id).value))>(i%3===2?10:5))) {
+    resEl.classList.add("warn");
+    E("svg").innerHTML = "";
+    resEl.textContent = "Nhập đủ hệ số nguyên a, b từ −5 đến 5 và c từ −10 đến 10.";
+    return;
+  }
+  if ((a1 === 0 && b1 === 0) || (a2 === 0 && b2 === 0)) {
+    resEl.classList.add("warn");
+    E("svg").innerHTML = '<text x="300" y="155" font-size="14" font-weight="700" text-anchor="middle" fill="#9a3412">Cần ít nhất một hệ số a hoặc b khác 0 cho mỗi phương trình.</text>';
+    resEl.innerHTML = "<strong>Đã chặn:</strong> Không thể có đồng thời a = 0 và b = 0 trong một phương trình đường thẳng.";
+    return;
+  }
+
+  const D = a1 * b2 - a2 * b1;
+  const Dx = c1 * b2 - c2 * b1;
+  const Dy = a1 * c2 - a2 * c1;
+
+  let xmin = -12, xmax = 12, ymin = -12, ymax = 12;
+  if (D !== 0) {
+    const xSol = Dx / D, ySol = Dy / D;
+    if (Math.abs(xSol) > 7 || Math.abs(ySol) > 5) {
+      const m = Math.max(Math.abs(xSol), Math.abs(ySol)) + 3;
+      xmin = Math.min(-12, Math.floor(xSol - m * 0.5));
+      xmax = Math.max(12, Math.ceil(xSol + m * 0.5));
+      ymin = Math.min(-12, Math.floor(ySol - m * 0.5));
+      ymax = Math.max(12, Math.ceil(ySol + m * 0.5));
+    }
+  }
+
+  const X = x => 44 + ((x - xmin) / (xmax - xmin)) * 520;
+  const Y = y => 286 - ((y - ymin) / (ymax - ymin)) * 260;
+
+  let s = "";
+  const tick=(lo,hi)=>Math.max(1,Math.ceil((hi-lo)/8));
+  for(let x=Math.ceil(xmin/tick(xmin,xmax))*tick(xmin,xmax);x<=xmax;x+=tick(xmin,xmax)){s+='<line x1="'+X(x)+'" y1="26" x2="'+X(x)+'" y2="286" stroke="#dbe7ec"/><text x="'+X(x)+'" y="303" font-size="10" text-anchor="middle">'+x+'</text>';}
+  for(let y=Math.ceil(ymin/tick(ymin,ymax))*tick(ymin,ymax);y<=ymax;y+=tick(ymin,ymax)){s+='<line x1="44" y1="'+Y(y)+'" x2="564" y2="'+Y(y)+'" stroke="#dbe7ec"/><text x="38" y="'+(Y(y)+4)+'" font-size="10" text-anchor="end">'+y+'</text>';}
+  s+='<text x="577" y="'+(Y(0)+4)+'" font-size="12">x</text><text x="'+(X(0)+4)+'" y="18" font-size="12">y</text>';
+  if (ymin <= 0 && ymax >= 0) s += '<line x1="44" y1="' + Y(0) + '" x2="564" y2="' + Y(0) + '" stroke="' + C.ink + '" stroke-width="1.5"/>';
+  if (xmin <= 0 && xmax >= 0) s += '<line x1="' + X(0) + '" y1="26" x2="' + X(0) + '" y2="286" stroke="' + C.ink + '" stroke-width="1.5"/>';
+  s += '<rect x="44" y="26" width="520" height="260" fill="none" stroke="' + C.border + '" stroke-width="1.2"/>';
+
+  const seg1 = lineSegmentInBox(a1, b1, c1, taxiMode?0:xmin, xmax, ymin, ymax);
+  const seg2 = lineSegmentInBox(a2, b2, c2, taxiMode?0:xmin, xmax, ymin, ymax);
+  if (seg1) s += '<line x1="' + X(seg1[0][0]) + '" y1="' + Y(seg1[0][1]) + '" x2="' + X(seg1[1][0]) + '" y2="' + Y(seg1[1][1]) + '" stroke="' + C.blue + '" stroke-width="2.6"/>';
+  if (seg2) s += '<line x1="' + X(seg2[0][0]) + '" y1="' + Y(seg2[0][1]) + '" x2="' + X(seg2[1][0]) + '" y2="' + Y(seg2[1][1]) + '" stroke="' + C.green + '" stroke-width="2.4" stroke-dasharray="7 4"/>';
+
+  let html = "";
+  if (D !== 0) {
+    const xSol = Dx / D, ySol = Dy / D;
+    s += '<circle cx="' + X(xSol) + '" cy="' + Y(ySol) + '" r="6" fill="' + C.orange + '" stroke="#fff" stroke-width="1.4"/>';
+    s += '<text x="' + (X(xSol) + 10) + '" y="' + (Y(ySol) - 8) + '" font-size="12" font-weight="700" fill="#a85e0a">(' + fmtFrac(Dx, D) + '; ' + fmtFrac(Dy, D) + ')</text>';
+    html = "D = " + D + " ≠ 0 → <strong>Nghiệm duy nhất:</strong> x = <strong>" + fmtFrac(Dx, D) + "</strong>; y = <strong>" + fmtFrac(Dy, D) + "</strong> (≈ " + fmt(xSol) + "; " + fmt(ySol) + ").";
+  } else if (Dx === 0 && Dy === 0) {
+    html = "D = 0, D<sub>x</sub> = 0, D<sub>y</sub> = 0 → Hai đường thẳng <strong>trùng nhau</strong> (hệ có <strong>vô số nghiệm</strong>).";
+  } else {
+    resEl.classList.add("warn");
+    html = "D = 0 nhưng D<sub>x</sub> = " + Dx + ", D<sub>y</sub> = " + Dy + " → Hai đường thẳng <strong>song song</strong> (hệ <strong>vô nghiệm</strong>).";
+  }
+  E("svg").innerHTML = s;
+  resEl.innerHTML = html + (taxiMode ? "<br>Trong mô hình cước xe: 6 km, hai bảng đều là 22 nghìn đồng (chỉ xét x ≥ 0)." : "");
+}
+
+["a1", "b1", "c1", "a2", "b2", "c2"].forEach(id => E(id).addEventListener("input", () => { taxiMode=false; render(); }));
+document.querySelectorAll("[data-pre]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const v = btn.dataset.pre.split(",");
+    taxiMode = btn.dataset.pre === "-2,1,10,-3,1,4";
+    ["a1", "b1", "c1", "a2", "b2", "c2"].forEach((id, i) => E(id).value = v[i]);
+    render();
+  });
+});
+E("btnReset").addEventListener("click", () => {
+  taxiMode=false;
+  ["a1", "b1", "c1", "a2", "b2", "c2"].forEach((id, i) => E(id).value = ["1", "1", "2", "1", "-1", "0"][i]);
+  document.querySelectorAll("details").forEach(d => { d.open = false; });
+  render();
+});
+
+render();
+</script>
+<nav id="ml-restored-bottom" aria-label="Bài học liên quan"><p class="ml-guidance">Quay về bài học SGK hoặc chọn một bài liên quan:</p><a data-ml-origin hidden></a><ul><li><a href="../../../../hoc-theo-lop/lop-9/chuong-i/bai-1/" data-ml-lesson="g9-b1">Toán 9 · Bài 1. Khái niệm phương trình và hệ hai phương trình bậc nhất hai ẩn</a></li><li><a href="../../../../hoc-theo-lop/lop-9/chuong-i/bai-2/" data-ml-lesson="g9-b2">Toán 9 · Bài 2. Giải hệ hai phương trình bậc nhất hai ẩn</a></li></ul><a href="../../?cap=thcs">← Về danh sách Math Lab THCS</a></nav>
+<script>
+(() => {
+  const code = new URLSearchParams(location.search).get("bai");
+  const linkedLesson = [...document.querySelectorAll("[data-ml-lesson]")].find(a => a.dataset.mlLesson === code);
+  if (linkedLesson) document.querySelectorAll("[data-ml-origin]").forEach(a => {
+    a.href = linkedLesson.getAttribute("href");
+    a.textContent = "← Về " + linkedLesson.textContent;
+    a.hidden = false;
+  });
+})();
+</script>
+</body>
+</html>

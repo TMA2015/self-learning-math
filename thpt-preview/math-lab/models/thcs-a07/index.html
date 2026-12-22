@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="vi">
+<head><meta http-equiv='Content-Security-Policy' content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'"><style>[data-ml-origin][hidden]{display:none!important}[data-ml-origin]:not([hidden]){display:flex!important}</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A07 · Căn bậc hai qua hình vuông — Math Lab THCS</title>
+<style>
+:root{color-scheme:light;--slm-bg:#fff;--slm-header:#eaf4fa;--slm-canvas:#fafdff;--slm-border:#c7dfe9;--slm-ink:#183b54;--slm-muted:#50697b;--slm-blue:#1687b4;--slm-green:#218f73;--slm-orange:#e9922a;font:16px/1.6 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:var(--slm-ink);background:var(--slm-bg)}
+*{box-sizing:border-box}
+body{margin:0;padding:10px}
+main{max-width:920px;margin:auto}
+.lab{border:1px solid var(--slm-border);border-radius:16px;overflow:hidden;background:#fff}
+header{background:var(--slm-header);padding:17px 20px}
+h1{font-size:clamp(1.3rem,2.5vw,1.7rem);line-height:1.3;margin:0 0 6px}
+p{margin:7px 0}
+.content{padding:17px 20px}
+.meta{font-size:.88rem;color:var(--slm-muted);margin:0 0 4px}
+button{font:inherit;min-height:42px;background:var(--slm-header);color:var(--slm-ink);border:1px solid var(--slm-border);border-radius:10px;padding:8px 13px;cursor:pointer}
+button[aria-pressed=true]{background:var(--slm-blue);color:#fff;border-color:var(--slm-blue)}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--slm-orange);outline-offset:2px}
+.controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px;margin:14px 0}
+.full{grid-column:1 / -1}
+label{display:block;font-weight:600}
+output{font-variant-numeric:tabular-nums;color:#126b90}
+input[type=range]{display:block;width:100%;min-height:44px;accent-color:var(--slm-blue)}
+.actions{margin:12px 0;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.canvaswrap{border:1px solid var(--slm-border);background:var(--slm-canvas);border-radius:12px;overflow:hidden}
+svg{display:block;width:100%;height:auto;background:var(--slm-canvas);color:var(--slm-ink);font-family:inherit}
+svg text{fill:var(--slm-ink);font-family:inherit}
+.result{margin-top:12px;border:1px solid var(--slm-border);border-radius:11px;background:var(--slm-canvas);padding:12px 14px;line-height:1.65}
+details{margin:14px 0;border:1px solid var(--slm-border);border-radius:10px;padding:10px 13px}
+summary{font-weight:600;cursor:pointer;color:#15506f}
+@media(max-width:530px){body{padding:5px}header,.content{padding:13px}.controls{grid-template-columns:1fr;gap:8px}button{padding:7px 10px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+
+<style id="ml-restored-viewer-css">
+#ml-restored-top, #ml-restored-bottom {
+  box-sizing:border-box; width:min(1120px, 100%); margin:0 auto 16px;
+  padding:14px 18px; color:#183b54; background:#f5f9ff;
+  border:1px solid #c9dbea; border-radius:12px;
+  font:400 16px/1.6 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+}
+#ml-restored-top .ml-kicker {margin:12px 0 4px;color:#3254a0;font-size:.8rem;font-weight:700;letter-spacing:.035em}
+#ml-restored-top .ml-heading {margin:4px 0;color:#183b54;font-size:clamp(1.2rem,2.4vw,1.65rem);line-height:1.35;font-weight:750}
+#ml-restored-top .ml-description {margin:6px 0 2px;color:#36566b;font-size:1rem;line-height:1.6}
+#ml-restored-top a, #ml-restored-bottom a {display:inline-flex;align-items:center;min-height:44px;
+  color:#175d91;text-decoration:underline;font-weight:700;overflow-wrap:anywhere}
+#ml-restored-top a:focus-visible, #ml-restored-bottom a:focus-visible {
+  outline:3px solid #e9922a;outline-offset:3px}
+#ml-restored-bottom {margin:18px auto 26px}
+#ml-restored-bottom .ml-guidance {font-size:.9rem;margin:0 0 8px;color:#36566b}
+@media(max-width:600px) {
+ #ml-restored-top, #ml-restored-bottom {padding:10px 12px;margin-bottom:10px}
+}
+</style>
+</head>
+<body><nav id="ml-restored-top" aria-label="Điều hướng Math Lab" data-ml-restored-full-page="true" data-math-lab-model="A07"><a data-ml-origin hidden></a><a href="../../?cap=thcs">← Về tổng quan Math Lab THCS</a></nav>
+<main>
+<section class="lab" aria-labelledby="title">
+  <header>
+    <p class="meta">Math Lab THCS · Đại số · Lớp 7, Chương II, Bài 5–7</p>
+    <h1 id="title">Căn bậc hai qua hình vuông</h1>
+    <p>Kéo diện tích S và kẹp độ dài cạnh √S giữa hai cận dưới – cận trên theo bước 0,1 rồi 0,01.</p>
+  </header>
+  <div class="content">
+    <p><strong>Dự đoán:</strong> Một hình vuông có diện tích 2 thì độ dài cạnh là bao nhiêu? Vì sao 1,4 chưa phải giá trị chính xác?</p>
+
+    <div class="controls">
+      <label class="full" for="sRange">Diện tích hình vuông S (0 đến 100): <output id="sOut">2</output>
+        <input id="sRange" type="range" min="0" max="100" step="1" value="2">
+      </label>
+      <label for="lowRange">Cận dưới (thử nghiệm): <output id="lowOut">1,4</output>
+        <input id="lowRange" type="range" min="0" max="10" step="0.1" value="1.4">
+      </label>
+      <label for="highRange">Cận trên (thử nghiệm): <output id="highOut">1,5</output>
+        <input id="highRange" type="range" min="0" max="10" step="0.1" value="1.5">
+      </label>
+    </div>
+
+    <div class="actions">
+      <span style="font-weight:600;color:#50697b">Bước chia cận:</span>
+      <button type="button" data-step="0.1" aria-pressed="true">Bước 0,1</button>
+      <button type="button" data-step="0.01" aria-pressed="false">Bước 0,01</button>
+      <button type="button" id="btnAuto">Kẹp sát √S</button>
+      <button type="button" id="btnReset">Đặt lại</button>
+    </div>
+
+    <div class="canvaswrap">
+      <svg id="svg" viewBox="0 0 600 280" role="img" aria-label="Hình vuông diện tích S và trục độ dài so sánh cận dưới, căn bậc hai S, cận trên"></svg>
+    </div>
+
+    <div id="result" class="result" aria-live="polite"></div>
+
+    <p><strong>Vận dụng:</strong> Một tấm bìa hình vuông có diện tích 50 m². Độ dài cạnh của tấm bìa nằm giữa hai số nguyên nào và xấp xỉ bao nhiêu mét (làm tròn đến hai chữ số thập phân)?</p>
+    <details>
+      <summary>Đối chiếu</summary>
+      <p>Ta có 7² = 49 &lt; 50 &lt; 64 = 8² nên cạnh nằm giữa <strong>7 m và 8 m</strong>. Kiểm tra thêm: 7,07² = 49,9849 &lt; 50 &lt; 50,1264 = 7,08², nên √50 <strong>≈ 7,07 m</strong>.</p>
+    </details>
+
+    <p><strong>Kết luận:</strong> Căn bậc hai số học của số không âm S là số không âm x sao cho x² = S, kí hiệu √S. Với S = 0, √0 = 0 (hình vuông suy biến thành một điểm). Không phải mọi căn bậc hai đều là số vô tỉ: ví dụ √9 = 3 là số tự nhiên (số hữu tỉ).</p>
+  </div>
+</section>
+</main>
+<script>
+"use strict";
+const E = id => document.getElementById(id);
+const C = { blue: "#1687b4", green: "#218f73", orange: "#e9922a", ink: "#183b54", muted: "#50697b", border: "#c7dfe9" };
+const fmt = (n, d = 4) => new Intl.NumberFormat("vi-VN", { maximumFractionDigits: d }).format(Object.is(n, -0) ? 0 : n);
+
+let stepSize = 0.1;
+
+function snap(val, step) {
+  const factor = Math.round(1 / step);
+  return Math.round(val * factor) / factor;
+}
+
+function autoBracket() {
+  const S = Number(E("sRange").value);
+  const root = Math.sqrt(S);
+  const factor = Math.round(1 / stepSize);
+  const lo = Math.floor(root * factor) / factor;
+  const hi = Math.min(10, Math.ceil(root * factor) / factor);
+  E("lowRange").value = String(lo);
+  E("highRange").value = String(hi);
+  render();
+}
+
+function render() {
+  const S = Number(E("sRange").value);
+  const root = Math.sqrt(S);
+  const isPerfect = Number.isInteger(root);
+  const low = snap(Number(E("lowRange").value), stepSize);
+  const high = snap(Number(E("highRange").value), stepSize);
+
+  E("sOut").textContent = String(S);
+  E("lowOut").textContent = fmt(low, stepSize === 0.01 ? 2 : 1);
+  E("highOut").textContent = fmt(high, stepSize === 0.01 ? 2 : 1);
+
+  const sqLow = low * low;
+  const sqHigh = high * high;
+
+  // Choose visual scale so the largest of root, low, high (at least 1) fits nicely
+  const maxSide = Math.max(1, Math.ceil(Math.max(root, low, high)));
+  const boxMax = 166;
+  const scale = boxMax / maxSide;
+  const gx = 54;
+  const gy = 28 + (boxMax - maxSide * scale);
+
+  let s = "";
+  // Background unit grid
+  for (let i = 0; i <= maxSide; i++) {
+    const x = gx + i * scale;
+    const y = gy + maxSide * scale - i * scale;
+    s += '<line x1="' + x + '" y1="' + gy + '" x2="' + x + '" y2="' + (gy + maxSide * scale) + '" stroke="' + C.border + '" stroke-width="0.9"/>';
+    s += '<line x1="' + gx + '" y1="' + y + '" x2="' + (gx + maxSide * scale) + '" y2="' + y + '" stroke="' + C.border + '" stroke-width="0.9"/>';
+  }
+
+  // Draw High bound square (dashed green)
+  if (high > 0) {
+    const sideH = high * scale;
+    s += '<rect x="' + gx + '" y="' + (gy + maxSide * scale - sideH) + '" width="' + sideH + '" height="' + sideH + '" fill="#b1dfce" fill-opacity="0.28" stroke="' + C.green + '" stroke-width="2" stroke-dasharray="5 3"/>';
+  }
+
+  // Draw Exact square S (blue)
+  if (S > 0) {
+    const sideR = root * scale;
+    s += '<rect x="' + gx + '" y="' + (gy + maxSide * scale - sideR) + '" width="' + sideR + '" height="' + sideR + '" fill="#8ac8df" fill-opacity="0.55" stroke="' + C.blue + '" stroke-width="2.2"/>';
+    if (sideR > 38) {
+      s += '<text x="' + (gx + sideR / 2) + '" y="' + (gy + maxSide * scale - sideR / 2 + 5) + '" font-size="13" font-weight="700" text-anchor="middle">S = ' + S + '</text>';
+    }
+  } else {
+    s += '<circle cx="' + gx + '" cy="' + (gy + maxSide * scale) + '" r="5" fill="' + C.blue + '"/>';
+    s += '<text x="' + (gx + 12) + '" y="' + (gy + maxSide * scale - 10) + '" font-size="12" font-weight="700" fill="' + C.blue + '">S = 0 (suy biến thành điểm)</text>';
+  }
+
+  // Draw Low bound square (orange dashed)
+  if (low > 0) {
+    const sideL = low * scale;
+    s += '<rect x="' + gx + '" y="' + (gy + maxSide * scale - sideL) + '" width="' + sideL + '" height="' + sideL + '" fill="none" stroke="' + C.orange + '" stroke-width="2" stroke-dasharray="4 3"/>';
+  }
+
+  // Side label
+  s += '<text x="' + (gx + (root * scale) / 2) + '" y="' + (gy + maxSide * scale + 18) + '" font-size="12" font-weight="700" text-anchor="middle" fill="' + C.blue + '">cạnh = √' + S + '</text>';
+
+  // Right side summary panel in SVG (exact squares comparison)
+  const rx = 278;
+  s += '<text x="' + rx + '" y="46" font-size="13" font-weight="700">So sánh diện tích (bình phương)</text>';
+  const barMaxW = 285;
+  const maxArea = Math.max(1, S, sqLow, sqHigh);
+  const drawAreaBar = (y, label, val, fill, stroke) => {
+    const w = Math.max(2, (val / maxArea) * barMaxW);
+    s += '<text x="' + rx + '" y="' + (y - 6) + '" font-size="12" font-weight="600" fill="' + stroke + '">' + label + ' = ' + fmt(val, 4) + '</text>';
+    s += '<rect x="' + rx + '" y="' + y + '" width="' + barMaxW + '" height="18" rx="4" fill="#eef4f7"/>';
+    s += '<rect x="' + rx + '" y="' + y + '" width="' + w + '" height="18" rx="4" fill="' + fill + '" stroke="' + stroke + '" stroke-width="1"/>';
+  };
+  drawAreaBar(74, "Cận dưới² (" + fmt(low, 2) + "²)", sqLow, "#f5ce95", C.orange);
+  drawAreaBar(120, "Diện tích S", S, "#8ac8df", C.blue);
+  drawAreaBar(166, "Cận trên² (" + fmt(high, 2) + "²)", sqHigh, "#b1dfce", C.green);
+
+  // Length number line at bottom
+  const yAxis = 242;
+  const axL = 44, axR = 556;
+  const spanMin = Math.max(0, Math.floor(Math.min(root, low, high)) - (S > 0 ? 0 : 0));
+  const spanMax = Math.max(spanMin + 1, Math.ceil(Math.max(root, low, high)));
+  const X = v => axL + ((v - spanMin) / (spanMax - spanMin)) * (axR - axL);
+  s += '<line x1="' + axL + '" y1="' + yAxis + '" x2="' + axR + '" y2="' + yAxis + '" stroke="' + C.ink + '" stroke-width="1.6"/>';
+  for (let v = spanMin; v <= spanMax; v++) {
+    const x = X(v);
+    s += '<line x1="' + x + '" y1="' + (yAxis - 5) + '" x2="' + x + '" y2="' + (yAxis + 5) + '" stroke="' + C.ink + '" stroke-width="1.2"/>';
+    s += '<text x="' + x + '" y="' + (yAxis + 20) + '" font-size="11" text-anchor="middle">' + v + '</text>';
+  }
+  s += '<circle cx="' + X(low) + '" cy="' + yAxis + '" r="5" fill="' + C.orange + '"/>';
+  s += '<circle cx="' + X(high) + '" cy="' + yAxis + '" r="5" fill="' + C.green + '"/>';
+  s += '<circle cx="' + X(root) + '" cy="' + yAxis + '" r="6" fill="' + C.blue + '" stroke="#fff" stroke-width="1.2"/>';
+  s += '<text x="' + X(root) + '" y="' + (yAxis - 11) + '" font-size="11.5" font-weight="700" text-anchor="middle" fill="' + C.blue + '">√' + S + '</text>';
+
+  E("svg").innerHTML = s;
+
+  const isValidBracket = sqLow <= S && S <= sqHigh;
+  let html = "Giá trị chính xác: <strong>√" + S + "</strong>" +
+    (isPerfect ? " = <strong>" + root + "</strong> (số chính phương — kết quả là số hữu tỉ)." : " ≈ <strong>" + fmt(root, 3) + "</strong> (số vô tỉ, không viết hết được bằng số thập phân hữu hạn).");
+  html += "<br>Kiểm tra bình phương: <strong>" + fmt(low, 2) + "² = " + fmt(sqLow, 4) + "</strong>; ";
+  html += "S = <strong>" + S + "</strong>; ";
+  html += "<strong>" + fmt(high, 2) + "² = " + fmt(sqHigh, 4) + "</strong>. ";
+  if (S === 0) html += "<br><strong>Trạng thái suy biến:</strong> Hình vuông có diện tích 0 thì cạnh bằng 0.";
+  if (isValidBracket) {
+    html += "<br>Đúng: <strong>" + fmt(sqLow, 4) + " ≤ " + S + " ≤ " + fmt(sqHigh, 4) + "</strong> nên " + fmt(low, 2) + " ≤ √" + S + " ≤ " + fmt(high, 2) + ".";
+  } else {
+    html += "<br>Chưa kẹp được √" + S + " — hãy chỉnh để cận dưới² ≤ S ≤ cận trên² (hoặc nhấn “Kẹp sát √S”).";
+  }
+  E("result").innerHTML = html;
+}
+
+document.querySelectorAll("[data-step]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    stepSize = Number(btn.dataset.step);
+    document.querySelectorAll("[data-step]").forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
+    E("lowRange").step = String(stepSize);
+    E("highRange").step = String(stepSize);
+    render();
+  });
+});
+E("sRange").addEventListener("input", () => {
+  autoBracket();
+});
+E("lowRange").addEventListener("input", render);
+E("highRange").addEventListener("input", render);
+E("btnAuto").addEventListener("click", autoBracket);
+E("btnReset").addEventListener("click", () => {
+  stepSize = 0.1;
+  document.querySelectorAll("[data-step]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.step === "0.1")));
+  E("sRange").value = "2";
+  E("lowRange").step = "0.1";
+  E("highRange").step = "0.1";
+  E("lowRange").value = "1.4";
+  E("highRange").value = "1.5";
+  document.querySelectorAll("details").forEach(d => { d.open = false; });
+  render();
+});
+
+render();
+</script>
+<nav id="ml-restored-bottom" aria-label="Bài học liên quan"><p class="ml-guidance">Quay về bài học SGK hoặc chọn một bài liên quan:</p><a data-ml-origin hidden></a><ul><li><a href="../../../../hoc-theo-lop/lop-7/chuong-ii/bai-6/" data-ml-lesson="g7-b6">Toán 7 · Bài 6. Số vô tỉ. Căn bậc hai số học</a></li></ul><a href="../../?cap=thcs">← Về danh sách Math Lab THCS</a></nav>
+<script>
+(() => {
+  const code = new URLSearchParams(location.search).get("bai");
+  const linkedLesson = [...document.querySelectorAll("[data-ml-lesson]")].find(a => a.dataset.mlLesson === code);
+  if (linkedLesson) document.querySelectorAll("[data-ml-origin]").forEach(a => {
+    a.href = linkedLesson.getAttribute("href");
+    a.textContent = "← Về " + linkedLesson.textContent;
+    a.hidden = false;
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="vi">
+<head><meta http-equiv='Content-Security-Policy' content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'"><style>[data-ml-origin][hidden]{display:none!important}[data-ml-origin]:not([hidden]){display:flex!important}</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>B09 · Đường phân giác và tỉ lệ đoạn thẳng — Math Lab THCS</title>
+<style>
+:root{color-scheme:light;--slm-bg:#fff;--slm-header:#eaf4fa;--slm-canvas:#fafdff;--slm-border:#c7dfe9;--slm-ink:#183b54;--slm-muted:#50697b;--slm-blue:#1687b4;--slm-green:#218f73;--slm-orange:#e9922a;font:16px/1.6 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:var(--slm-ink);background:var(--slm-bg)}
+*{box-sizing:border-box}
+body{margin:0;padding:10px}
+main{max-width:920px;margin:auto}
+.lab{border:1px solid var(--slm-border);border-radius:16px;overflow:hidden;background:#fff}
+header{background:var(--slm-header);padding:17px 20px}
+h1{font-size:clamp(1.3rem,2.5vw,1.7rem);line-height:1.3;margin:0 0 6px}
+p{margin:7px 0}
+.content{padding:17px 20px}
+.meta{font-size:.88rem;color:var(--slm-muted);margin:0 0 4px}
+button{font:inherit;min-height:42px;background:var(--slm-header);color:var(--slm-ink);border:1px solid var(--slm-border);border-radius:10px;padding:7px 12px;cursor:pointer}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--slm-orange);outline-offset:2px}
+.controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px;margin:12px 0}
+label{display:block;font-weight:600}
+output{font-variant-numeric:tabular-nums;color:#126b90}
+input[type=range]{display:block;width:100%;min-height:42px;accent-color:var(--slm-blue)}
+input[type=checkbox]{accent-color:var(--slm-blue);width:18px;height:18px;vertical-align:middle}
+.check-row{margin:6px 0 10px;font-weight:600}
+.actions{margin:10px 0;display:flex;gap:8px;flex-wrap:wrap}
+.canvaswrap{border:1px solid var(--slm-border);background:var(--slm-canvas);border-radius:12px;overflow:hidden}
+svg{display:block;width:100%;height:auto;background:var(--slm-canvas);color:var(--slm-ink);font-family:inherit}
+svg text{fill:var(--slm-ink);font-family:inherit}
+table{width:100%;border-collapse:collapse;margin-top:12px;font-variant-numeric:tabular-nums;font-size:.94rem}
+th,td{border:1px solid var(--slm-border);padding:7px 10px;text-align:center}
+th{background:var(--slm-header)}
+.result{margin-top:12px;border:1px solid var(--slm-border);border-radius:11px;background:var(--slm-canvas);padding:12px 14px;line-height:1.65}
+details{margin:14px 0;border:1px solid var(--slm-border);border-radius:10px;padding:10px 13px}
+summary{font-weight:600;cursor:pointer;color:#15506f}
+@media(max-width:530px){body{padding:5px}header,.content{padding:13px}.controls{grid-template-columns:1fr;gap:8px}button{padding:7px 10px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+
+<style id="ml-restored-viewer-css">
+#ml-restored-top, #ml-restored-bottom {
+  box-sizing:border-box; width:min(1120px, 100%); margin:0 auto 16px;
+  padding:14px 18px; color:#183b54; background:#f5f9ff;
+  border:1px solid #c9dbea; border-radius:12px;
+  font:400 16px/1.6 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+}
+#ml-restored-top .ml-kicker {margin:12px 0 4px;color:#3254a0;font-size:.8rem;font-weight:700;letter-spacing:.035em}
+#ml-restored-top .ml-heading {margin:4px 0;color:#183b54;font-size:clamp(1.2rem,2.4vw,1.65rem);line-height:1.35;font-weight:750}
+#ml-restored-top .ml-description {margin:6px 0 2px;color:#36566b;font-size:1rem;line-height:1.6}
+#ml-restored-top a, #ml-restored-bottom a {display:inline-flex;align-items:center;min-height:44px;
+  color:#175d91;text-decoration:underline;font-weight:700;overflow-wrap:anywhere}
+#ml-restored-top a:focus-visible, #ml-restored-bottom a:focus-visible {
+  outline:3px solid #e9922a;outline-offset:3px}
+#ml-restored-bottom {margin:18px auto 26px}
+#ml-restored-bottom .ml-guidance {font-size:.9rem;margin:0 0 8px;color:#36566b}
+@media(max-width:600px) {
+ #ml-restored-top, #ml-restored-bottom {padding:10px 12px;margin-bottom:10px}
+}
+</style>
+</head>
+<body><nav id="ml-restored-top" aria-label="Điều hướng Math Lab" data-ml-restored-full-page="true" data-math-lab-model="B09"><a data-ml-origin hidden></a><a href="../../?cap=thcs">← Về tổng quan Math Lab THCS</a></nav>
+<main>
+<section class="lab" aria-labelledby="title">
+  <header>
+    <p class="meta">Math Lab THCS · Hình học · Lớp 8, Chương IV, Bài 17</p>
+    <h1 id="title">Đường phân giác và tỉ lệ đoạn thẳng</h1>
+    <p>So sánh tỉ số BD/DC với AB/AC khi AD là đường phân giác trong góc A và khi kéo điểm D lệch khỏi vị trí phân giác.</p>
+  </header>
+  <div class="content">
+    <p><strong>Dự đoán:</strong> Đường phân giác trong của góc A có luôn cắt cạnh đối diện BC tại trung điểm của BC không?</p>
+
+    <div class="controls">
+      <label for="axRange">Vị trí ngang đỉnh A: <output id="axOut">226</output>
+        <input id="axRange" type="range" min="150" max="450" step="1" value="226">
+      </label>
+      <label for="tRange">Vị trí D trên BC (BD/BC): <output id="tOut">0,4</output>
+        <input id="tRange" type="range" min="0.1" max="0.9" step="0.01" value="0.4" disabled>
+      </label>
+    </div>
+
+    <label class="check-row" for="lockBis">
+      <input type="checkbox" id="lockBis" checked> Khóa AD là đường phân giác trong góc A (∠BAD = ∠DAC)
+    </label>
+
+    <div class="actions">
+      <button type="button" id="btnApply">Ví dụ 6–9–10</button>
+      <button type="button" id="btnIso">Tam giác cân (AB = AC)</button>
+      <button type="button" id="btnReset">Đặt lại</button>
+    </div>
+
+    <div class="canvaswrap">
+      <svg id="svg" viewBox="0 0 600 265" role="img" aria-label="Tam giác ABC với đường thẳng AD cắt cạnh BC"></svg>
+    </div>
+
+    <table aria-label="Bảng đối chiếu tỉ số và số đo góc">
+      <thead>
+        <tr>
+          <th>AB / AC</th>
+          <th>BD / DC</th>
+          <th>∠BAD</th>
+          <th>∠DAC</th>
+        </tr>
+      </thead>
+      <tbody id="tbody"></tbody>
+    </table>
+
+    <div id="result" class="result" aria-live="polite"></div>
+
+    <p><strong>Vận dụng:</strong> Tam giác ABC có AB = 6 cm, AC = 9 cm, BC = 10 cm. Đường phân giác trong AD cắt BC tại D. Tính BD và DC.</p>
+    <details>
+      <summary>Đối chiếu</summary>
+      <p>Theo tính chất đường phân giác: BD/DC = AB/AC = 6/9 = 2/3. Vì BD + DC = 10 cm nên <strong>BD = 4 cm</strong> và <strong>DC = 6 cm</strong>.</p>
+    </details>
+
+    <p><strong>Kết luận:</strong> Trong tam giác, đường phân giác trong của một góc chia cạnh đối diện thành hai đoạn thẳng <strong>tỉ lệ với hai cạnh kề</strong> hai đoạn ấy: BD/DC = AB/AC. Đường phân giác chỉ đi qua trung điểm của BC khi tam giác cân tại A (AB = AC).</p>
+  </div>
+</section>
+</main>
+<script>
+"use strict";
+const E = id => document.getElementById(id);
+const C = { blue: "#1687b4", green: "#218f73", orange: "#e9922a", ink: "#183b54", muted: "#50697b", border: "#c7dfe9" };
+const fmt = n => new Intl.NumberFormat("vi-VN", { maximumFractionDigits: 2 }).format(Object.is(n, -0) ? 0 : n);
+const dist = (P, Q) => Math.hypot(P[0] - Q[0], P[1] - Q[1]);
+
+function angleDeg(V, P, Q) {
+  const u = [P[0] - V[0], P[1] - V[1]], v = [Q[0] - V[0], Q[1] - V[1]];
+  const c = Math.max(-1, Math.min(1, (u[0] * v[0] + u[1] * v[1]) / (Math.hypot(...u) * Math.hypot(...v))));
+  return (Math.acos(c) * 180) / Math.PI;
+}
+
+const B = [120, 224];
+const Cp = [480, 224]; // visual length 360 represents 10 units => 36 px/unit
+const PX_UNIT = 36;
+let currentA = [226, 36]; // default matches AB=6, AC=9, BC=10 exact: x=(6^2+10^2-9^2)/(2*10)=2.75 => 120+2.75*36=219
+
+function setExact6910() {
+  // BC = 10, AB = 6, AC = 9 -> x = (36 + 100 - 81) / 20 = 2.75, h = sqrt(36 - 2.75^2) = 5.33268
+  currentA = [B[0] + 2.75 * PX_UNIT, B[1] - Math.sqrt(36 - 2.75 * 2.75) * PX_UNIT];
+  E("axRange").value = String(Math.round(currentA[0]));
+  E("lockBis").checked = true;
+  render();
+}
+
+function render() {
+  const ax = Number(E("axRange").value);
+  // If user dragged slider away from exact preset, compute y nicely inside SVG
+  const isPreset6910 = Math.abs(ax - Math.round(B[0] + 2.75 * PX_UNIT)) <= 0 && Math.abs(currentA[1] - (B[1] - Math.sqrt(36 - 2.75 * 2.75) * PX_UNIT)) < 2;
+  const A = isPreset6910 ? currentA : [ax, 38];
+
+  const ab = dist(A, B) / PX_UNIT;
+  const ac = dist(A, Cp) / PX_UNIT;
+  const bc = dist(B, Cp) / PX_UNIT;
+  const tExact = ab / (ab + ac);
+
+  const lock = E("lockBis").checked;
+  E("tRange").disabled = lock;
+  if (lock) E("tRange").value = String(Math.round(tExact * 100) / 100);
+  const t = lock ? tExact : Number(E("tRange").value);
+
+  E("axOut").textContent = String(ax);
+  E("tOut").textContent = fmt(t);
+
+  const D = [B[0] + (Cp[0] - B[0]) * t, B[1]];
+  const bd = dist(B, D) / PX_UNIT;
+  const dc = dist(D, Cp) / PX_UNIT;
+
+  const ang1 = angleDeg(A, B, D);
+  const ang2 = angleDeg(A, D, Cp);
+  const isBis = Math.abs(t - tExact) < 1e-9;
+
+  // Draw triangle & AD
+  let s = '<polygon points="' + A.map(v => v.toFixed(1)).join(",") + ' ' + B.join(",") + ' ' + Cp.join(",") + '" fill="#eaf4fa" stroke="' + C.ink + '" stroke-width="2.2"/>';
+  s += '<line x1="' + A[0].toFixed(1) + '" y1="' + A[1].toFixed(1) + '" x2="' + D[0].toFixed(1) + '" y2="' + D[1].toFixed(1) + '" stroke="' + (isBis ? C.orange : "#b84b3d") + '" stroke-width="2.8" ' + (isBis ? "" : 'stroke-dasharray="6 4"') + '/>';
+
+  // Angle arcs at A
+  const arc = (V, P, Q, r, fill, stroke) => {
+    let a1 = Math.atan2(P[1] - V[1], P[0] - V[0]);
+    let a2 = Math.atan2(Q[1] - V[1], Q[0] - V[0]);
+    let d = a2 - a1; while (d < 0) d += 2 * Math.PI;
+    if (d > Math.PI) { [a1, a2] = [a2, a1]; }
+    const p1 = [V[0] + r * Math.cos(a1), V[1] + r * Math.sin(a1)];
+    const p2 = [V[0] + r * Math.cos(a2), V[1] + r * Math.sin(a2)];
+    return '<path d="M ' + V[0].toFixed(1) + ' ' + V[1].toFixed(1) + ' L ' + p1[0].toFixed(1) + ' ' + p1[1].toFixed(1) + ' A ' + r + ' ' + r + ' 0 0 1 ' + p2[0].toFixed(1) + ' ' + p2[1].toFixed(1) + ' Z" fill="' + fill + '" fill-opacity="0.5" stroke="' + stroke + '" stroke-width="1.6"/>';
+  };
+  s += arc(A, B, D, 32, "#8ac8df", C.blue);
+  s += arc(A, D, Cp, 38, "#b1dfce", C.green);
+
+  // Midpoint marker for comparison
+  const M = [(B[0] + Cp[0]) / 2, B[1]];
+  s += '<line x1="' + M[0] + '" y1="' + (M[1] - 5) + '" x2="' + M[0] + '" y2="' + (M[1] + 5) + '" stroke="' + C.muted + '" stroke-width="1.6"/>';
+  s += '<text x="' + M[0] + '" y="' + (M[1] + 34) + '" font-size="10.5" text-anchor="middle" fill="' + C.muted + '">Trung điểm M</text>';
+
+  // Side length labels
+  s += '<text x="' + ((A[0] + B[0]) / 2 - 14).toFixed(1) + '" y="' + ((A[1] + B[1]) / 2).toFixed(1) + '" font-size="12" font-weight="700" text-anchor="end" fill="' + C.blue + '">AB ≈ ' + fmt(ab) + '</text>';
+  s += '<text x="' + ((A[0] + Cp[0]) / 2 + 14).toFixed(1) + '" y="' + ((A[1] + Cp[1]) / 2).toFixed(1) + '" font-size="12" font-weight="700" text-anchor="start" fill="' + C.green + '">AC ≈ ' + fmt(ac) + '</text>';
+  s += '<text x="' + ((B[0] + D[0]) / 2).toFixed(1) + '" y="' + (B[1] + 18) + '" font-size="11.5" font-weight="700" text-anchor="middle" fill="' + C.blue + '">BD=' + fmt(bd) + '</text>';
+  s += '<text x="' + ((D[0] + Cp[0]) / 2).toFixed(1) + '" y="' + (B[1] + 18) + '" font-size="11.5" font-weight="700" text-anchor="middle" fill="' + C.green + '">DC=' + fmt(dc) + '</text>';
+
+  for (const [P, lbl, dx, dy, col] of [[A, "A", 0, -10, C.ink], [B, "B", -14, 16, C.ink], [Cp, "C", 14, 16, C.ink], [D, "D", 0, -10, C.orange]]) {
+    s += '<circle cx="' + P[0].toFixed(1) + '" cy="' + P[1].toFixed(1) + '" r="4.8" fill="' + col + '" stroke="#fff" stroke-width="1"/>';
+    s += '<text x="' + (P[0] + dx).toFixed(1) + '" y="' + (P[1] + dy).toFixed(1) + '" font-size="13" font-weight="700" text-anchor="middle" fill="' + col + '">' + lbl + '</text>';
+  }
+  E("svg").innerHTML = s;
+
+  const rSides = ab / ac;
+  const rSegs = bd / dc;
+  E("tbody").innerHTML = '<tr><td><strong>' + fmt(rSides) + '</strong></td><td><strong>' + fmt(rSegs) + '</strong></td><td>' + fmt(ang1) + '°</td><td>' + fmt(ang2) + '°</td></tr>';
+
+  E("result").innerHTML = (isBis
+    ? "<strong>AD là đường phân giác trong:</strong> ∠BAD = ∠DAC = <strong>" + fmt(ang1) + "°</strong> và tỉ số AB/AC = BD/DC = <strong>" + fmt(rSides) + "</strong>." +
+      (Math.abs(ab - ac) < 1e-9 ? " Vì AB = AC nên D <strong>trùng trung điểm M</strong> của BC." : " Vì AB ≠ AC nên D <em>không</em> nằm ở trung điểm BC.")
+    : "<strong>D đang lệch khỏi phân giác:</strong> ∠BAD ≈ " + fmt(ang1) + "°, ∠DAC ≈ " + fmt(ang2) + "°; BD/DC ≈ " + fmt(rSegs) + ", AB/AC ≈ " + fmt(rSides) + ". Hai góc và hai tỉ số thực không bằng nhau (số hiển thị đã làm tròn).");
+}
+
+E("axRange").addEventListener("input", () => {
+  currentA = [Number(E("axRange").value), 38];
+  render();
+});
+E("tRange").addEventListener("input", render);
+E("lockBis").addEventListener("change", render);
+E("btnApply").addEventListener("click", setExact6910);
+E("btnIso").addEventListener("click", () => {
+  currentA = [300, 38];
+  E("axRange").value = "300";
+  E("lockBis").checked = true;
+  render();
+});
+E("btnReset").addEventListener("click", () => {
+  document.querySelectorAll("details").forEach(d => { d.open = false; });
+  setExact6910();
+});
+
+setExact6910();
+</script>
+<nav id="ml-restored-bottom" aria-label="Bài học liên quan"><p class="ml-guidance">Quay về bài học SGK hoặc chọn một bài liên quan:</p><a data-ml-origin hidden></a><ul><li><a href="../../../../hoc-theo-lop/lop-8/chuong-iv/bai-17/" data-ml-lesson="g8-b17">Toán 8 · Bài 17. Tính chất đường phân giác của tam giác</a></li></ul><a href="../../?cap=thcs">← Về danh sách Math Lab THCS</a></nav>
+<script>
+(() => {
+  const code = new URLSearchParams(location.search).get("bai");
+  const linkedLesson = [...document.querySelectorAll("[data-ml-lesson]")].find(a => a.dataset.mlLesson === code);
+  if (linkedLesson) document.querySelectorAll("[data-ml-origin]").forEach(a => {
+    a.href = linkedLesson.getAttribute("href");
+    a.textContent = "← Về " + linkedLesson.textContent;
+    a.hidden = false;
+  });
+})();
+</script>
+</body>
+</html>

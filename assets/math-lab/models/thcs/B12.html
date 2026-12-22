@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>B12 · Đường tròn nội tiếp và ngoại tiếp — Math Lab THCS</title>
+<style>
+:root{color-scheme:light;--slm-bg:#fff;--slm-header:#eaf4fa;--slm-canvas:#fafdff;--slm-border:#c7dfe9;--slm-ink:#183b54;--slm-muted:#50697b;--slm-blue:#1687b4;--slm-green:#218f73;--slm-orange:#e9922a;font:16px/1.6 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:var(--slm-ink);background:var(--slm-bg)}
+*{box-sizing:border-box}
+body{margin:0;padding:10px}
+main{max-width:920px;margin:auto}
+.lab{border:1px solid var(--slm-border);border-radius:16px;overflow:hidden;background:#fff}
+header{background:var(--slm-header);padding:17px 20px}
+h1{font-size:clamp(1.3rem,2.5vw,1.7rem);line-height:1.3;margin:0 0 6px}
+p{margin:7px 0}
+.content{padding:17px 20px}
+.meta{font-size:.88rem;color:var(--slm-muted);margin:0 0 4px}
+.mode-row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+button{font:inherit;min-height:42px;background:var(--slm-header);color:var(--slm-ink);border:1px solid var(--slm-border);border-radius:10px;padding:7px 12px;cursor:pointer}
+button[aria-pressed=true]{background:var(--slm-blue);color:#fff;border-color:var(--slm-blue)}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--slm-orange);outline-offset:2px}
+.controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px;margin:12px 0}
+label{display:block;font-weight:600}
+output{font-variant-numeric:tabular-nums;color:#126b90}
+input[type=range]{display:block;width:100%;min-height:42px;accent-color:var(--slm-blue)}
+.actions{margin:10px 0;display:flex;gap:8px;flex-wrap:wrap}
+.canvaswrap{border:1px solid var(--slm-border);background:var(--slm-canvas);border-radius:12px;overflow:hidden}
+svg{display:block;width:100%;height:auto;background:var(--slm-canvas);color:var(--slm-ink);font-family:inherit}
+svg text{fill:var(--slm-ink);font-family:inherit}
+.result{margin-top:12px;border:1px solid var(--slm-border);border-radius:11px;background:var(--slm-canvas);padding:12px 14px;line-height:1.65}
+details{margin:14px 0;border:1px solid var(--slm-border);border-radius:10px;padding:10px 13px}
+summary{font-weight:600;cursor:pointer;color:#15506f}
+@media(max-width:530px){body{padding:5px}header,.content{padding:13px}.controls{grid-template-columns:1fr;gap:8px}button{padding:7px 10px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<section class="lab" aria-labelledby="title">
+  <header>
+    <p class="meta">Math Lab THCS · Hình học · Lớp 9, Chương IX</p>
+    <h1 id="title">Đường tròn nội tiếp và ngoại tiếp</h1>
+    <p>So sánh tâm nội tiếp I (cách đều ba cạnh) và tâm ngoại tiếp O (cách đều ba đỉnh); thử lệch tâm để kiểm chứng vì sao chỉ có duy nhất một tâm đúng.</p>
+  </header>
+  <div class="content">
+    <p><strong>Dự đoán:</strong> Nếu chọn bừa một điểm trong tam giác làm tâm đường tròn, ba khoảng cách đến ba cạnh (hoặc đến ba đỉnh) có bằng nhau không?</p>
+
+    <div class="mode-row" role="group" aria-label="Chọn đường tròn">
+      <button type="button" data-mode="in" aria-pressed="true">Đường tròn nội tiếp (I, r)</button>
+      <button type="button" data-mode="out" aria-pressed="false">Đường tròn ngoại tiếp (O, R)</button>
+    </div>
+
+    <div class="mode-row" role="group" aria-label="Chọn dạng tam giác">
+      <button type="button" data-pre="345">Vuông 3–4–5</button>
+      <button type="button" data-pre="eq">Đều</button>
+      <button type="button" data-pre="obt">Tù</button>
+      <button type="button" data-pre="acute">Nhọn</button>
+      <button type="button" id="btnSnap">Đưa về tâm đúng</button>
+      <button type="button" id="btnReset">Đặt lại</button>
+    </div>
+
+    <div class="controls">
+      <label for="dxRange">Lệch tâm thử theo ngang: <output id="dxOut">0</output>
+        <input id="dxRange" type="range" min="-35" max="35" step="1" value="0">
+      </label>
+      <label for="dyRange">Lệch tâm thử theo dọc: <output id="dyOut">0</output>
+        <input id="dyRange" type="range" min="-35" max="35" step="1" value="0">
+      </label>
+    </div>
+
+    <div class="canvaswrap">
+      <svg id="svg" viewBox="0 0 600 315" role="img" aria-label="Tam giác với đường tròn nội tiếp hoặc ngoại tiếp"></svg>
+    </div>
+
+    <div id="result" class="result" aria-live="polite"></div>
+
+    <p><strong>Vận dụng:</strong> Cho tam giác vuông có ba cạnh 3, 4, 5. Tính bán kính đường tròn nội tiếp r và bán kính đường tròn ngoại tiếp R.</p>
+    <details>
+      <summary>Đối chiếu</summary>
+      <p>Với tam giác vuông 3–4–5: <strong>R = cạnh huyền ÷ 2 = 5 ÷ 2 = 2,5</strong>. Bán kính nội tiếp <strong>r = (a + b − c) ÷ 2 = (3 + 4 − 5) ÷ 2 = 1</strong>.</p>
+    </details>
+
+    <p><strong>Kết luận:</strong> Tâm nội tiếp <strong>I</strong> là giao ba đường phân giác trong, luôn nằm <strong>bên trong</strong> tam giác và cách đều ba cạnh một khoảng bằng r. Tâm ngoại tiếp <strong>O</strong> là giao ba đường trung trực, cách đều ba đỉnh một khoảng bằng R và có thể nằm trên cạnh huyền (tam giác vuông) hoặc <em>bên ngoài</em> tam giác (tam giác tù). Trong tam giác đều, I và O trùng nhau.</p>
+  </div>
+</section>
+</main>
+<script>
+"use strict";
+const E = id => document.getElementById(id);
+const C = { blue: "#1687b4", green: "#218f73", orange: "#e9922a", ink: "#183b54", muted: "#50697b", border: "#c7dfe9" };
+const fmt = n => new Intl.NumberFormat("vi-VN", { maximumFractionDigits: 2 }).format(Object.is(n, -0) ? 0 : n);
+const dist = (P, Q) => Math.hypot(P[0] - Q[0], P[1] - Q[1]);
+
+function footPerp(P, U, V) {
+  const ux = V[0] - U[0], uy = V[1] - U[1];
+  const d2 = ux * ux + uy * uy;
+  const t = ((P[0] - U[0]) * ux + (P[1] - U[1]) * uy) / d2;
+  return [U[0] + t * ux, U[1] + t * uy];
+}
+
+function incenter(A, B, Cp) {
+  const a = dist(B, Cp), b = dist(A, Cp), c = dist(A, B);
+  const p = a + b + c;
+  return [(a * A[0] + b * B[0] + c * Cp[0]) / p, (a * A[1] + b * B[1] + c * Cp[1]) / p];
+}
+
+function circumcenter(A, B, Cp) {
+  const d = 2 * (A[0] * (B[1] - Cp[1]) + B[0] * (Cp[1] - A[1]) + Cp[0] * (A[1] - B[1]));
+  const a2 = A[0] ** 2 + A[1] ** 2, b2 = B[0] ** 2 + B[1] ** 2, c2 = Cp[0] ** 2 + Cp[1] ** 2;
+  return [
+    (a2 * (B[1] - Cp[1]) + b2 * (Cp[1] - A[1]) + c2 * (A[1] - B[1])) / d,
+    (a2 * (Cp[0] - B[0]) + b2 * (A[0] - Cp[0]) + c2 * (B[0] - A[0])) / d
+  ];
+}
+
+// Unit scale = 38 px per unit for 3-4-5 triangle
+const PRESETS = {
+  "345": { scale: 38, A: [224, 212], B: [376, 212], C: [224, 98], name: "tam giác vuông 3–4–5" },
+  "eq":  { scale: 38, A: [215, 224], B: [385, 224], C: [300, 224 - 170 * Math.sqrt(3) / 2], name: "tam giác đều" },
+  "obt": { scale: 38, A: [210, 200], B: [390, 200], C: [300, 152], name: "tam giác tù" },
+  "acute": { scale: 38, A: [200, 225], B: [400, 225], C: [275, 78], name: "tam giác nhọn" }
+};
+
+let mode = "in";
+let pre = "345";
+
+function render() {
+  const cfg = PRESETS[pre];
+  const { A, B, C: Cp, scale } = cfg;
+  const dx = Number(E("dxRange").value);
+  const dy = Number(E("dyRange").value);
+  E("dxOut").textContent = String(dx);
+  E("dyOut").textContent = String(dy);
+
+  const trueI = incenter(A, B, Cp);
+  const trueO = circumcenter(A, B, Cp);
+  const baseCenter = mode === "in" ? trueI : trueO;
+  const P = [baseCenter[0] + dx, baseCenter[1] + dy];
+  const isExact = dx === 0 && dy === 0;
+
+  let s = "";
+  if (mode === "in") {
+    const F1 = footPerp(P, B, Cp), F2 = footPerp(P, A, Cp), F3 = footPerp(P, A, B);
+    const d1 = dist(P, F1), d2 = dist(P, F2), d3 = dist(P, F3);
+    const rDraw = Math.min(d1, d2, d3);
+    s += '<circle cx="' + P[0].toFixed(1) + '" cy="' + P[1].toFixed(1) + '" r="' + rDraw.toFixed(1) + '" fill="#b1dfce" fill-opacity="0.3" stroke="' + C.green + '" stroke-width="2" ' + (isExact ? "" : 'stroke-dasharray="5 3"') + '/>';
+    s += '<polygon points="' + [A, B, Cp].map(q => q[0].toFixed(1) + "," + q[1].toFixed(1)).join(" ") + '" fill="none" stroke="' + C.ink + '" stroke-width="2.2"/>';
+    for (const F of [F1, F2, F3]) {
+      s += '<line x1="' + P[0].toFixed(1) + '" y1="' + P[1].toFixed(1) + '" x2="' + F[0].toFixed(1) + '" y2="' + F[1].toFixed(1) + '" stroke="' + (isExact ? C.green : C.orange) + '" stroke-width="1.8"/>';
+      s += '<circle cx="' + F[0].toFixed(1) + '" cy="' + F[1].toFixed(1) + '" r="3.5" fill="' + C.green + '"/>';
+    }
+    s += '<circle cx="' + P[0].toFixed(1) + '" cy="' + P[1].toFixed(1) + '" r="5.5" fill="' + (isExact ? C.green : C.orange) + '" stroke="#fff" stroke-width="1.3"/>';
+    s += '<text x="' + (P[0] + 10).toFixed(1) + '" y="' + (P[1] - 6).toFixed(1) + '" font-size="13" font-weight="700" fill="' + (isExact ? C.green : "#a85e0a") + '">' + (isExact ? "I" : "I thử") + '</text>';
+    E("result").innerHTML =
+      "Đang xem <strong>đường tròn nội tiếp</strong> của " + cfg.name + ".<br>" +
+      "Ba khoảng cách từ tâm đến 3 cạnh: <strong>" + fmt(d1 / scale) + "; " + fmt(d2 / scale) + "; " + fmt(d3 / scale) + "</strong>. " +
+      (isExact ? "Cả ba <strong>bằng nhau</strong> (= r = <strong>" + fmt(d1 / scale) + "</strong>)!" : "<em>Chưa đều nhau</em> — hãy đưa về tâm đúng để thấy ba tiếp điểm cùng chạm đường tròn.");
+  } else {
+    const d1 = dist(P, A), d2 = dist(P, B), d3 = dist(P, Cp);
+    const RDraw = (d1 + d2 + d3) / 3;
+    s += '<circle cx="' + P[0].toFixed(1) + '" cy="' + P[1].toFixed(1) + '" r="' + (isExact ? d1 : RDraw).toFixed(1) + '" fill="#8ac8df" fill-opacity="0.18" stroke="' + C.blue + '" stroke-width="2" ' + (isExact ? "" : 'stroke-dasharray="5 3"') + '/>';
+    s += '<polygon points="' + [A, B, Cp].map(q => q[0].toFixed(1) + "," + q[1].toFixed(1)).join(" ") + '" fill="none" stroke="' + C.ink + '" stroke-width="2.2"/>';
+    for (const V of [A, B, Cp]) {
+      s += '<line x1="' + P[0].toFixed(1) + '" y1="' + P[1].toFixed(1) + '" x2="' + V[0].toFixed(1) + '" y2="' + V[1].toFixed(1) + '" stroke="' + (isExact ? C.blue : C.orange) + '" stroke-width="1.8"/>';
+    }
+    s += '<circle cx="' + P[0].toFixed(1) + '" cy="' + P[1].toFixed(1) + '" r="5.5" fill="' + (isExact ? C.blue : C.orange) + '" stroke="#fff" stroke-width="1.3"/>';
+    s += '<text x="' + (P[0] + 10).toFixed(1) + '" y="' + (P[1] + 4).toFixed(1) + '" font-size="13" font-weight="700" fill="' + (isExact ? C.blue : "#a85e0a") + '">' + (isExact ? "O" : "O thử") + '</text>';
+    E("result").innerHTML =
+      "Đang xem <strong>đường tròn ngoại tiếp</strong> của " + cfg.name + ".<br>" +
+      "Ba khoảng cách từ tâm đến 3 đỉnh: OA = <strong>" + fmt(d1 / scale) + "</strong>; OB = <strong>" + fmt(d2 / scale) + "</strong>; OC = <strong>" + fmt(d3 / scale) + "</strong>. " +
+      (isExact ? "Cả ba <strong>bằng nhau</strong> (= R = <strong>" + fmt(d1 / scale) + "</strong>)!" : "<em>Chưa đều nhau</em> — hãy đưa về tâm đúng để đường tròn đi qua cả ba đỉnh.");
+  }
+
+  for (const [Q, lbl, dxL, dyL] of [[A, "A", -12, 16], [B, "B", 12, 16], [Cp, "C", 0, -10]]) {
+    s += '<circle cx="' + Q[0].toFixed(1) + '" cy="' + Q[1].toFixed(1) + '" r="4.5" fill="' + C.ink + '"/>';
+    s += '<text x="' + (Q[0] + dxL).toFixed(1) + '" y="' + (Q[1] + dyL).toFixed(1) + '" font-size="12.5" font-weight="700" text-anchor="middle">' + lbl + '</text>';
+  }
+  E("svg").innerHTML = s;
+}
+
+document.querySelectorAll("[data-mode]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    mode = btn.dataset.mode;
+    document.querySelectorAll("[data-mode]").forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
+    render();
+  });
+});
+document.querySelectorAll("[data-pre]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    pre = btn.dataset.pre;
+    E("dxRange").value = "0";
+    E("dyRange").value = "0";
+    render();
+  });
+});
+["dxRange", "dyRange"].forEach(id => E(id).addEventListener("input", render));
+E("btnSnap").addEventListener("click", () => { E("dxRange").value = "0"; E("dyRange").value = "0"; render(); });
+E("btnReset").addEventListener("click", () => {
+  mode = "in";
+  pre = "345";
+  document.querySelectorAll("[data-mode]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.mode === "in")));
+  E("dxRange").value = "0";
+  E("dyRange").value = "0";
+  document.querySelectorAll("details").forEach(d => { d.open = false; });
+  render();
+});
+
+render();
+</script>
+</body>
+</html>

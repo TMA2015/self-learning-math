@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="vi">
+<head><meta http-equiv='Content-Security-Policy' content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'"><style>[data-ml-origin][hidden]{display:none!important}[data-ml-origin]:not([hidden]){display:flex!important}</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A09 · Bộ ghép đa thức — Math Lab THCS</title>
+<style>
+:root{color-scheme:light;--slm-bg:#fff;--slm-header:#eaf4fa;--slm-canvas:#fafdff;--slm-border:#c7dfe9;--slm-ink:#183b54;--slm-muted:#50697b;--slm-blue:#1687b4;--slm-green:#218f73;--slm-orange:#e9922a;font:16px/1.6 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:var(--slm-ink);background:var(--slm-bg)}
+*{box-sizing:border-box}
+body{margin:0;padding:10px}
+main{max-width:920px;margin:auto}
+.lab{border:1px solid var(--slm-border);border-radius:16px;overflow:hidden;background:#fff}
+header{background:var(--slm-header);padding:17px 20px}
+h1{font-size:clamp(1.3rem,2.5vw,1.7rem);line-height:1.3;margin:0 0 6px}
+h2{font-size:1.05rem;margin:0 0 6px}
+p{margin:7px 0}
+.content{padding:17px 20px}
+.meta{font-size:.88rem;color:var(--slm-muted);margin:0 0 4px}
+.mode-row{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+button,select{font:inherit;min-height:42px;background:var(--slm-header);color:var(--slm-ink);border:1px solid var(--slm-border);border-radius:10px;padding:7px 12px;cursor:pointer}
+button[aria-pressed=true]{background:var(--slm-blue);color:#fff;border-color:var(--slm-blue)}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--slm-orange);outline-offset:2px}
+.palette{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+.term-ctrl{border:1px solid var(--slm-border);border-radius:10px;padding:8px;background:#fafdff;display:flex;flex-direction:column;align-items:center;gap:6px}
+.term-ctrl .lbl{font-weight:700;font-size:.98rem}
+.term-ctrl .btns{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:center}
+.term-ctrl button{min-height:42px;min-width:42px;padding:4px 6px;font-weight:700}
+.term-ctrl output{min-width:26px;text-align:center;font-weight:700;color:#126b90;font-variant-numeric:tabular-nums}
+.actions{margin:12px 0;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.canvaswrap{border:1px solid var(--slm-border);background:var(--slm-canvas);border-radius:12px;padding:12px;overflow:hidden}
+.tiles-area{display:flex;flex-wrap:wrap;gap:8px;align-items:center;min-height:84px}
+.group-box{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px;border:1.5px dashed var(--slm-border);border-radius:10px;background:#fff}
+.tile{display:inline-flex;align-items:center;justify-content:center;font-weight:700;border-radius:7px;border:1.6px solid var(--slm-ink);color:var(--slm-ink);user-select:none}
+.t-x2{width:62px;height:62px;font-size:.95rem}
+.t-xy{width:54px;height:46px;font-size:.9rem}
+.t-y2{width:46px;height:46px;font-size:.9rem}
+.t-x{width:62px;height:28px;font-size:.88rem}
+.t-y{width:46px;height:26px;font-size:.86rem}
+.t-1{width:30px;height:30px;font-size:.86rem}
+.pos.t-x2,.pos.t-xy,.pos.t-y2{background:#8ac8df;border-color:#1687b4}
+.pos.t-x,.pos.t-y{background:#b1dfce;border-color:#218f73}
+.pos.t-1{background:#f5ce95;border-color:#e9922a}
+.neg{background:#fde7e4!important;border-color:#b84b3d!important;border-style:dashed!important;color:#7a2e24!important}
+.pair-cancel{outline:2px dashed #b84b3d;opacity:.6}
+svg{display:block;width:100%;height:auto;background:var(--slm-canvas);color:var(--slm-ink);font-family:inherit}
+svg text{fill:var(--slm-ink);font-family:inherit}
+.result{margin-top:12px;border:1px solid var(--slm-border);border-radius:11px;background:var(--slm-canvas);padding:12px 14px;line-height:1.65}
+details{margin:14px 0;border:1px solid var(--slm-border);border-radius:10px;padding:10px 13px}
+summary{font-weight:600;cursor:pointer;color:#15506f}
+[hidden]{display:none!important}
+@media(max-width:600px){.palette{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:530px){body{padding:5px}header,.content{padding:13px}button{padding:7px 10px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+
+<style id="ml-restored-viewer-css">
+#ml-restored-top, #ml-restored-bottom {
+  box-sizing:border-box; width:min(1120px, 100%); margin:0 auto 16px;
+  padding:14px 18px; color:#183b54; background:#f5f9ff;
+  border:1px solid #c9dbea; border-radius:12px;
+  font:400 16px/1.6 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+}
+#ml-restored-top .ml-kicker {margin:12px 0 4px;color:#3254a0;font-size:.8rem;font-weight:700;letter-spacing:.035em}
+#ml-restored-top .ml-heading {margin:4px 0;color:#183b54;font-size:clamp(1.2rem,2.4vw,1.65rem);line-height:1.35;font-weight:750}
+#ml-restored-top .ml-description {margin:6px 0 2px;color:#36566b;font-size:1rem;line-height:1.6}
+#ml-restored-top a, #ml-restored-bottom a {display:inline-flex;align-items:center;min-height:44px;
+  color:#175d91;text-decoration:underline;font-weight:700;overflow-wrap:anywhere}
+#ml-restored-top a:focus-visible, #ml-restored-bottom a:focus-visible {
+  outline:3px solid #e9922a;outline-offset:3px}
+#ml-restored-bottom {margin:18px auto 26px}
+#ml-restored-bottom .ml-guidance {font-size:.9rem;margin:0 0 8px;color:#36566b}
+@media(max-width:600px) {
+ #ml-restored-top, #ml-restored-bottom {padding:10px 12px;margin-bottom:10px}
+}
+</style>
+</head>
+<body><nav id="ml-restored-top" aria-label="Điều hướng Math Lab" data-ml-restored-full-page="true" data-math-lab-model="A09"><a data-ml-origin hidden></a><a href="../../?cap=thcs">← Về tổng quan Math Lab THCS</a></nav>
+<main>
+<section class="lab" aria-labelledby="title">
+  <header>
+    <p class="meta">Math Lab THCS · Đại số · Lớp 8, Chương I, Bài 1–5; Chương II, Bài 9</p>
+    <h1 id="title">Bộ ghép đa thức</h1>
+    <p>Thêm/bớt các ô đại số, ghép cặp đối dấu bằng 0, thu gọn đồng dạng và ghép hình chữ nhật để phân tích nhân tử.</p>
+  </header>
+  <div class="content">
+    <p><strong>Dự đoán:</strong> Có thể gộp 2x và 3x² thành 5x³ không? Vì sao?</p>
+
+    <div class="mode-row" role="group" aria-label="Chọn chế độ">
+      <button type="button" data-mode="combine" aria-pressed="true">Thu gọn đa thức</button>
+      <button type="button" data-mode="factor" aria-pressed="false">Phân tích nhân tử (ghép HCN)</button>
+    </div>
+
+    <div id="combinePanel">
+      <div class="palette" id="palette"></div>
+      <div class="actions">
+        <button type="button" id="btnCancel">Triệt tiêu cặp đối dấu (= 0)</button>
+        <button type="button" id="btnGroup" aria-pressed="true">Nhóm đơn thức đồng dạng</button>
+        <button type="button" id="btnLoadEx">Nạp ví dụ vận dụng</button>
+        <button type="button" id="btnLoadXY">Ví dụ có xy</button>
+        <button type="button" id="btnReset1">Đặt lại</button>
+      </div>
+      <div class="canvaswrap">
+        <div id="tilesArea" class="tiles-area" aria-label="Khu vực các ô đại số"></div>
+      </div>
+      <p style="font-size:.88rem;color:#50697b;margin-top:6px"><em>Lưu ý:</em> Ô mang dấu trừ (−, viền nét đứt) chỉ là <strong>ký hiệu đại số</strong>, không phải diện tích âm vật lý.</p>
+    </div>
+
+    <div id="factorPanel" hidden>
+      <div class="actions">
+        <label for="factorSelect" style="font-weight:600">Chọn đa thức dương để ghép hình chữ nhật:
+          <select id="factorSelect" style="margin-left:6px">
+            <option value="0">x² + 3x + 2</option>
+            <option value="1">x² + 4x + 4</option>
+            <option value="2">x² + 5x + 6</option>
+            <option value="3">2x² + 3x + 1</option>
+          </select>
+        </label>
+        <button type="button" id="btnReset2">Đặt lại</button>
+      </div>
+      <div class="canvaswrap">
+        <svg id="fsvg" viewBox="0 0 600 260" role="img" aria-label="Hình chữ nhật ghép từ các ô x², x và 1"></svg>
+      </div>
+    </div>
+
+    <div id="result" class="result" aria-live="polite"></div>
+
+    <p><strong>Vận dụng:</strong> Thu gọn đa thức 2x² + 3x − x² − 5x + 2.</p>
+    <details>
+      <summary>Đối chiếu</summary>
+      <p>Nhóm các đơn thức đồng dạng: (2x² − x²) + (3x − 5x) + 2 = <strong>x² − 2x + 2</strong>.</p>
+    </details>
+
+    <p><strong>Kết luận:</strong> Chỉ có thể cộng/trừ hệ số của các đơn thức <strong>đồng dạng</strong> (cùng phần biến và cùng số mũ). Hai đơn thức như x và x² có phần biến khác nhau nên <em>không thể gộp</em> thành một hạng tử. Kiểm tra bằng cách thay giá trị cụ thể của x, y chỉ dùng để phát hiện sai sót, không thay thế phép biến đổi chứng minh.</p>
+  </div>
+</section>
+</main>
+<script>
+"use strict";
+const E = id => document.getElementById(id);
+const C = { blue: "#1687b4", green: "#218f73", orange: "#e9922a", ink: "#183b54", border: "#c7dfe9" };
+const fmtI = n => n < 0 ? "−" + Math.abs(n) : String(n);
+
+const TERMS = [
+  { key: "x2", label: "x²", cls: "t-x2", html: "x<sup>2</sup>" },
+  { key: "xy", label: "xy", cls: "t-xy", html: "xy" },
+  { key: "y2", label: "y²", cls: "t-y2", html: "y<sup>2</sup>" },
+  { key: "x", label: "x", cls: "t-x", html: "x" },
+  { key: "y", label: "y", cls: "t-y", html: "y" },
+  { key: "c", label: "1", cls: "t-1", html: "1" }
+];
+
+const FACTORS = [
+  { poly: "x² + 3x + 2", a: 1, p: 1, q: 2, text: "(x + 1)(x + 2)" },
+  { poly: "x² + 4x + 4", a: 1, p: 2, q: 2, text: "(x + 2)(x + 2) = (x + 2)²" },
+  { poly: "x² + 5x + 6", a: 1, p: 2, q: 3, text: "(x + 2)(x + 3)" },
+  { poly: "2x² + 3x + 1", a: 2, p: 1, q: 1, text: "(2x + 1)(x + 1)" }
+];
+
+let mode = "combine";
+let grouped = true;
+// Separate positive and negative counts so zero-pair cancellation is visible!
+let counts = {
+  x2: { pos: 2, neg: 1 },
+  xy: { pos: 0, neg: 0 },
+  y2: { pos: 0, neg: 0 },
+  x: { pos: 3, neg: 5 },
+  y: { pos: 0, neg: 0 },
+  c: { pos: 2, neg: 0 }
+};
+
+function buildPalette() {
+  const pal = E("palette");
+  let h = "";
+  for (const t of TERMS) {
+    h += '<div class="term-ctrl"><span class="lbl">Ô ' + t.html + '</span>' +
+      '<div class="btns">' +
+      '<button type="button" data-act="add-neg" data-k="' + t.key + '" aria-label="Thêm ô âm ' + t.label + '">+ âm</button>' +
+      '<output id="out-' + t.key + '">0</output>' +
+      '<button type="button" data-act="add-pos" data-k="' + t.key + '" aria-label="Thêm ô dương ' + t.label + '">+ dương</button>' +
+      '</div>' +
+      '<div class="btns"><button type="button" data-act="remove-neg" data-k="' + t.key + '" aria-label="Bỏ một ô âm ' + t.label + '">Bỏ âm</button><button type="button" data-act="remove-pos" data-k="' + t.key + '" aria-label="Bỏ một ô dương ' + t.label + '">Bỏ dương</button></div>' +
+      '<small style="font-size:.78rem;color:#50697b" id="sub-' + t.key + '">0 dương · 0 âm</small>' +
+      '</div>';
+  }
+  pal.innerHTML = h;
+  pal.querySelectorAll("button").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const k = btn.dataset.k;
+      if (btn.dataset.act === "add-pos") {
+        if (counts[k].pos < 8) counts[k].pos++;
+      } else if (btn.dataset.act === "add-neg") {
+        if (counts[k].neg < 8) counts[k].neg++;
+      } else if (btn.dataset.act === "remove-neg") { if (counts[k].neg>0) counts[k].neg--; }
+      else if (counts[k].pos>0) counts[k].pos--;
+      render();
+    });
+  });
+}
+
+function formatPoly(net) {
+  const parts = [];
+  for (const t of TERMS) {
+    const v = net[t.key];
+    if (v === 0) continue;
+    const absV = Math.abs(v);
+    let termStr = "";
+    if (t.key === "c") termStr = String(absV);
+    else termStr = (absV === 1 ? "" : absV) + t.html;
+    if (parts.length === 0) {
+      parts.push(v < 0 ? "−" + termStr : termStr);
+    } else {
+      parts.push(v < 0 ? " − " + termStr : " + " + termStr);
+    }
+  }
+  return parts.length ? parts.join("") : "0";
+}
+
+function evalPoly(net, x, y) {
+  return net.x2 * x * x + net.xy * x * y + net.y2 * y * y + net.x * x + net.y * y + net.c;
+}
+
+function renderCombine() {
+  const net = {};
+  let totalPairs = 0;
+  let tilesHtml = "";
+  for (const t of TERMS) {
+    const { pos, neg } = counts[t.key];
+    net[t.key] = pos - neg;
+    const pairs = Math.min(pos, neg);
+    totalPairs += pairs;
+    E("out-" + t.key).textContent = fmtI(pos - neg);
+    E("sub-" + t.key).textContent = pos + " dương · " + neg + " âm";
+
+    if (pos + neg > 0) {
+      let inner = "";
+      for (let i = 0; i < pos; i++) {
+        inner += '<span class="tile pos ' + t.cls + (i < pairs ? " pair-cancel" : "") + '">+' + t.html + '</span>';
+      }
+      for (let j = 0; j < neg; j++) {
+        inner += '<span class="tile neg ' + t.cls + (j < pairs ? " pair-cancel" : "") + '">−' + t.html + '</span>';
+      }
+      if (grouped) {
+        tilesHtml += '<div class="group-box" aria-label="Nhóm ô ' + t.label + '">' + inner + '</div>';
+      } else {
+        tilesHtml += inner;
+      }
+    }
+  }
+  E("tilesArea").innerHTML = tilesHtml || '<span style="color:#50697b">Chưa có ô nào. Hãy nhấn nút thêm ô âm hoặc ô dương ở trên.</span>';
+  E("btnCancel").disabled = totalPairs === 0;
+  E("btnGroup").setAttribute("aria-pressed", String(grouped));
+
+  const polyStr = formatPoly(net);
+  const rawParts = [];
+  for (const t of TERMS) {
+    if (counts[t.key].pos > 0) rawParts.push((rawParts.length ? " + " : "") + (counts[t.key].pos === 1 && t.key !== "c" ? "" : counts[t.key].pos) + (t.key === "c" ? "" : t.html));
+    if (counts[t.key].neg > 0) rawParts.push((rawParts.length ? " − " : "−") + (counts[t.key].neg === 1 && t.key !== "c" ? "" : counts[t.key].neg) + (t.key === "c" ? "" : t.html));
+  }
+  let html = "Biểu thức đang ghép: <strong>" + (rawParts.join("") || "0") + "</strong><br>" +
+    "Kết quả thu gọn: <strong>" + polyStr + "</strong>" +
+    (totalPairs > 0 ? " (còn <strong>" + totalPairs + " cặp đối dấu</strong> có thể triệt tiêu = 0)." : " (đã hết cặp đối dấu).");
+  html += "<br><small>Thử kiểm tra số học tại (x = 2; y = 3) — chỉ để minh họa, không phải chứng minh: giá trị đa thức = <strong>" + fmtI(evalPoly(net, 2, 3)) + "</strong>.</small>";
+  E("result").innerHTML = html;
+}
+
+function renderFactor() {
+  const f = FACTORS[Number(E("factorSelect").value)];
+  const xU = 78; // visual side for x (only illustrative positive length)
+  const oneU = 34; // visual side for 1
+  const totalW = f.a * xU + f.p * oneU;
+  const totalH = xU + f.q * oneU;
+  const scale = Math.min(440 / totalW, 182 / totalH);
+  const X = xU * scale;
+  const U = oneU * scale;
+  const ox = (600 - totalW * scale) / 2;
+  const oy = (232 - totalH * scale) / 2 + 12;
+
+  let s = "";
+  // x^2 blocks (a columns, 1 row)
+  for (let i = 0; i < f.a; i++) {
+    s += '<rect x="' + (ox + i * X) + '" y="' + oy + '" width="' + X + '" height="' + X + '" fill="#8ac8df" stroke="' + C.blue + '" stroke-width="1.6"/>';
+    s += '<text x="' + (ox + i * X + X / 2) + '" y="' + (oy + X / 2 + 5) + '" font-size="13" font-weight="700" text-anchor="middle">x²</text>';
+  }
+  // horizontal x strips (p columns, 1 row)
+  for (let i = 0; i < f.p; i++) {
+    s += '<rect x="' + (ox + f.a * X + i * U) + '" y="' + oy + '" width="' + U + '" height="' + X + '" fill="#b1dfce" stroke="' + C.green + '" stroke-width="1.4"/>';
+    s += '<text x="' + (ox + f.a * X + i * U + U / 2) + '" y="' + (oy + X / 2 + 4) + '" font-size="11.5" font-weight="700" text-anchor="middle">x</text>';
+  }
+  // vertical x strips (a columns, q rows)
+  for (let j = 0; j < f.q; j++) {
+    for (let i = 0; i < f.a; i++) {
+      s += '<rect x="' + (ox + i * X) + '" y="' + (oy + X + j * U) + '" width="' + X + '" height="' + U + '" fill="#b1dfce" stroke="' + C.green + '" stroke-width="1.4"/>';
+      s += '<text x="' + (ox + i * X + X / 2) + '" y="' + (oy + X + j * U + U / 2 + 4) + '" font-size="11.5" font-weight="700" text-anchor="middle">x</text>';
+    }
+  }
+  // unit squares (p columns, q rows)
+  for (let j = 0; j < f.q; j++) {
+    for (let i = 0; i < f.p; i++) {
+      s += '<rect x="' + (ox + f.a * X + i * U) + '" y="' + (oy + X + j * U) + '" width="' + U + '" height="' + U + '" fill="#f5ce95" stroke="' + C.orange + '" stroke-width="1.4"/>';
+      s += '<text x="' + (ox + f.a * X + i * U + U / 2) + '" y="' + (oy + X + j * U + U / 2 + 4) + '" font-size="11" font-weight="700" text-anchor="middle">1</text>';
+    }
+  }
+  // Edge labels
+  const topLabel = (f.a === 1 ? "x" : f.a + "x") + " + " + f.p;
+  const sideLabel = "x + " + f.q;
+  s += '<text x="' + (ox + (totalW * scale) / 2) + '" y="' + (oy - 10) + '" font-size="13.5" font-weight="700" text-anchor="middle" fill="' + C.blue + '">Chiều rộng: ' + topLabel + '</text>';
+  s += '<text x="' + (ox - 12) + '" y="' + (oy + (totalH * scale) / 2 + 5) + '" font-size="13.5" font-weight="700" text-anchor="end" fill="' + C.green + '">' + sideLabel + '</text>';
+  s += '<text x="300" y="250" font-size="11.5" text-anchor="middle" fill="#50697b">Minh họa hình học với x dương quy ước (không áp dụng cho diện tích âm)</text>';
+
+  E("fsvg").innerHTML = s;
+  E("result").innerHTML = "Diện tích ghép được: <strong>" + f.poly + "</strong>.<br>Kích thước hai cạnh của hình chữ nhật: <strong>" + f.text + "</strong>.";
+}
+
+function render() {
+  E("combinePanel").hidden = mode !== "combine";
+  E("factorPanel").hidden = mode !== "factor";
+  if (mode === "combine") renderCombine();
+  else renderFactor();
+}
+
+buildPalette();
+document.querySelectorAll("[data-mode]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    mode = btn.dataset.mode;
+    document.querySelectorAll("[data-mode]").forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
+    render();
+  });
+});
+E("btnCancel").addEventListener("click", () => {
+  for (const t of TERMS) {
+    const m = Math.min(counts[t.key].pos, counts[t.key].neg);
+    counts[t.key].pos -= m;
+    counts[t.key].neg -= m;
+  }
+  render();
+});
+E("btnGroup").addEventListener("click", () => { grouped = !grouped; render(); });
+E("btnLoadEx").addEventListener("click", () => {
+  counts = {
+    x2: { pos: 2, neg: 1 }, xy: { pos: 0, neg: 0 }, y2: { pos: 0, neg: 0 },
+    x: { pos: 3, neg: 5 }, y: { pos: 0, neg: 0 }, c: { pos: 2, neg: 0 }
+  };
+  render();
+});
+E("btnLoadXY").addEventListener("click", () => {
+  counts = {
+    x2: { pos: 0, neg: 0 }, xy: { pos: 3, neg: 1 }, y2: { pos: 0, neg: 0 },
+    x: { pos: 1, neg: 0 }, y: { pos: 2, neg: 1 }, c: { pos: 0, neg: 0 }
+  };
+  render();
+});
+E("factorSelect").addEventListener("change", render);
+function resetAll() {
+  mode = "combine";
+  grouped = true;
+  document.querySelectorAll("[data-mode]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.mode === "combine")));
+  counts = {
+    x2: { pos: 2, neg: 1 }, xy: { pos: 0, neg: 0 }, y2: { pos: 0, neg: 0 },
+    x: { pos: 3, neg: 5 }, y: { pos: 0, neg: 0 }, c: { pos: 2, neg: 0 }
+  };
+  E("factorSelect").value = "0";
+  document.querySelectorAll("details").forEach(d => { d.open = false; });
+  render();
+}
+E("btnReset1").addEventListener("click", resetAll);
+E("btnReset2").addEventListener("click", resetAll);
+
+render();
+</script>
+<nav id="ml-restored-bottom" aria-label="Bài học liên quan"><p class="ml-guidance">Quay về bài học SGK hoặc chọn một bài liên quan:</p><a data-ml-origin hidden></a><ul><li><a href="../../../../hoc-theo-lop/lop-8/chuong-i/bai-1/" data-ml-lesson="g8-b1">Toán 8 · Bài 1. Đơn thức</a></li><li><a href="../../../../hoc-theo-lop/lop-8/chuong-i/bai-2/" data-ml-lesson="g8-b2">Toán 8 · Bài 2. Đa thức</a></li><li><a href="../../../../hoc-theo-lop/lop-8/chuong-i/bai-3/" data-ml-lesson="g8-b3">Toán 8 · Bài 3. Phép cộng và phép trừ đa thức</a></li><li><a href="../../../../hoc-theo-lop/lop-8/chuong-i/bai-4/" data-ml-lesson="g8-b4">Toán 8 · Bài 4. Phép nhân đa thức</a></li><li><a href="../../../../hoc-theo-lop/lop-8/chuong-ii/bai-9/" data-ml-lesson="g8-b9">Toán 8 · Bài 9. Phân tích đa thức thành nhân tử</a></li></ul><a href="../../?cap=thcs">← Về danh sách Math Lab THCS</a></nav>
+<script>
+(() => {
+  const code = new URLSearchParams(location.search).get("bai");
+  const linkedLesson = [...document.querySelectorAll("[data-ml-lesson]")].find(a => a.dataset.mlLesson === code);
+  if (linkedLesson) document.querySelectorAll("[data-ml-origin]").forEach(a => {
+    a.href = linkedLesson.getAttribute("href");
+    a.textContent = "← Về " + linkedLesson.textContent;
+    a.hidden = false;
+  });
+})();
+</script>
+</body>
+</html>

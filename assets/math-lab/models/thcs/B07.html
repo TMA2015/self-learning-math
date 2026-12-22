@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>B07 · Thế giới tứ giác — Math Lab THCS</title>
+<style>
+:root{color-scheme:light;--slm-bg:#fff;--slm-header:#eaf4fa;--slm-canvas:#fafdff;--slm-border:#c7dfe9;--slm-ink:#183b54;--slm-muted:#50697b;--slm-blue:#1687b4;--slm-green:#218f73;--slm-orange:#e9922a;font:16px/1.6 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:var(--slm-ink);background:var(--slm-bg)}
+*{box-sizing:border-box}
+body{margin:0;padding:10px}
+main{max-width:920px;margin:auto}
+.lab{border:1px solid var(--slm-border);border-radius:16px;overflow:hidden;background:#fff}
+header{background:var(--slm-header);padding:17px 20px}
+h1{font-size:clamp(1.3rem,2.5vw,1.7rem);line-height:1.3;margin:0 0 6px}
+p{margin:7px 0}
+.content{padding:17px 20px}
+.meta{font-size:.88rem;color:var(--slm-muted);margin:0 0 4px}
+.mode-row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+button{font:inherit;min-height:42px;background:var(--slm-header);color:var(--slm-ink);border:1px solid var(--slm-border);border-radius:10px;padding:7px 12px;cursor:pointer}
+button[aria-pressed=true]{background:var(--slm-blue);color:#fff;border-color:var(--slm-blue)}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--slm-orange);outline-offset:2px}
+.controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 14px;margin:12px 0}
+label{display:block;font-weight:600}
+output{font-variant-numeric:tabular-nums;color:#126b90}
+input[type=range]{display:block;width:100%;min-height:42px;accent-color:var(--slm-blue)}
+input[type=checkbox]{accent-color:var(--slm-blue);width:18px;height:18px;vertical-align:middle}
+.checks{display:flex;flex-wrap:wrap;gap:14px;margin:6px 0 12px;font-weight:600}
+.actions{margin:10px 0;display:flex;gap:8px;flex-wrap:wrap}
+.canvaswrap{border:1px solid var(--slm-border);background:var(--slm-canvas);border-radius:12px;overflow:hidden}
+svg{display:block;width:100%;height:auto;background:var(--slm-canvas);color:var(--slm-ink);font-family:inherit}
+svg text{fill:var(--slm-ink);font-family:inherit}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.tag{padding:5px 11px;border-radius:999px;font-size:.9rem;font-weight:700;border:1.5px solid var(--slm-border);background:#fff;color:var(--slm-muted)}
+.tag.yes{background:#b1dfce;border-color:var(--slm-green);color:#0f4c3a}
+.result{margin-top:12px;border:1px solid var(--slm-border);border-radius:11px;background:var(--slm-canvas);padding:12px 14px;line-height:1.65}
+details{margin:14px 0;border:1px solid var(--slm-border);border-radius:10px;padding:10px 13px}
+summary{font-weight:600;cursor:pointer;color:#15506f}
+[hidden]{display:none!important}
+@media(max-width:600px){.controls{grid-template-columns:1fr;gap:8px}}
+@media(max-width:530px){body{padding:5px}header,.content{padding:13px}button{padding:7px 10px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<section class="lab" aria-labelledby="title">
+  <header>
+    <p class="meta">Math Lab THCS · Hình học · Lớp 8, Chương III, Bài 10–14</p>
+    <h1 id="title">Thế giới tứ giác</h1>
+    <p>Thay đổi hai cạnh kề u, v và góc kẹp α của hình bình hành để xem khi nào hình trở thành hình chữ nhật, hình thoi hoặc hình vuông.</p>
+  </header>
+  <div class="content">
+    <p><strong>Dự đoán:</strong> Mọi hình vuông có phải là hình thoi không? Ngược lại, mọi hình thoi có phải là hình vuông không?</p>
+
+    <div class="mode-row" role="group" aria-label="Chọn loại tứ giác">
+      <button type="button" data-mode="para" aria-pressed="true">Họ hình bình hành</button>
+      <button type="button" data-mode="trap" aria-pressed="false">Hình thang cân</button>
+    </div>
+
+    <div id="paraControls">
+      <div class="controls">
+        <label for="uRange">Cạnh đáy u (2 đến 8): <output id="uOut">4</output>
+          <input id="uRange" type="range" min="2" max="8" step="1" value="4">
+        </label>
+        <label for="vRange">Cạnh bên v (2 đến 8): <output id="vOut">4</output>
+          <input id="vRange" type="range" min="2" max="8" step="1" value="4">
+        </label>
+        <label for="aRange">Góc kẹp α (20° đến 160°): <output id="aOut">60°</output>
+          <input id="aRange" type="range" min="20" max="160" step="5" value="60">
+        </label>
+      </div>
+      <div class="checks">
+        <label><input type="checkbox" id="lockRight"> Khóa góc vuông (α = 90°)</label>
+        <label><input type="checkbox" id="lockEq"> Khóa bằng cạnh (u = v)</label>
+      </div>
+      <div class="actions">
+        <button type="button" data-pre="4,4,60">4; 4; 60° (thoi)</button>
+        <button type="button" data-pre="4,6,90">4; 6; 90° (chữ nhật)</button>
+        <button type="button" data-pre="4,4,90">4; 4; 90° (vuông)</button>
+        <button type="button" data-pre="4,6,60">4; 6; 60° (bình hành)</button>
+      </div>
+    </div>
+
+    <div id="trapControls" hidden>
+      <div class="controls">
+        <label for="b1Range">Đáy lớn (5 đến 9): <output id="b1Out">8</output>
+          <input id="b1Range" type="range" min="5" max="9" step="1" value="8">
+        </label>
+        <label for="b2Range">Đáy nhỏ (2 đến 4): <output id="b2Out">4</output>
+          <input id="b2Range" type="range" min="2" max="4" step="1" value="4">
+        </label>
+        <label for="hRange">Chiều cao (2 đến 5): <output id="hOut">3</output>
+          <input id="hRange" type="range" min="2" max="5" step="1" value="3">
+        </label>
+      </div>
+    </div>
+
+    <div class="canvaswrap">
+      <svg id="svg" viewBox="0 0 600 250" role="img" aria-label="Hình tứ giác với các cạnh, góc và hai đường chéo"></svg>
+    </div>
+
+    <div class="tags" id="tags" aria-label="Phân loại hình học"></div>
+    <div id="result" class="result" aria-live="polite"></div>
+
+    <div class="actions">
+      <button type="button" id="btnReset">Đặt lại</button>
+    </div>
+
+    <p><strong>Vận dụng:</strong> Một hình bình hành có hai cạnh kề bằng 4 và 4, góc kẹp 60°. Hình đó thuộc những loại tứ giác nào?</p>
+    <details>
+      <summary>Đối chiếu</summary>
+      <p>Hai cạnh kề bằng nhau (u = v = 4) nên đây là <strong>hình thoi</strong> (đồng thời vẫn là hình bình hành). Góc kẹp 60° ≠ 90° nên <em>không phải</em> hình chữ nhật và <em>không phải</em> hình vuông.</p>
+    </details>
+
+    <p><strong>Kết luận:</strong> Phân loại tứ giác có quan hệ bao hàm: <strong>Hình vuông</strong> vừa là hình chữ nhật, vừa là hình thoi, vừa là hình bình hành (không gán vào một nhóm duy nhất loại trừ các nhóm còn lại). Hai dấu hiệu chính xác trong họ hình bình hành là: góc vuông (⇒ hình chữ nhật) và hai cạnh kề bằng nhau (⇒ hình thoi).</p>
+  </div>
+</section>
+</main>
+<script>
+"use strict";
+const E = id => document.getElementById(id);
+const C = { blue: "#1687b4", green: "#218f73", orange: "#e9922a", ink: "#183b54", muted: "#50697b", border: "#c7dfe9" };
+const fmt = n => new Intl.NumberFormat("vi-VN", { maximumFractionDigits: 2 }).format(Object.is(n, -0) ? 0 : n);
+const rad = d => (d * Math.PI) / 180;
+
+let mode = "para";
+
+function render() {
+  E("paraControls").hidden = mode !== "para";
+  E("trapControls").hidden = mode !== "trap";
+
+  let s = "";
+  if (mode === "para") {
+    const lockR = E("lockRight").checked;
+    const lockE = E("lockEq").checked;
+    let u = Number(E("uRange").value);
+    let v = Number(E("vRange").value);
+    let a = Number(E("aRange").value);
+    if (lockR) { a = 90; E("aRange").value = "90"; }
+    if (lockE) { v = u; E("vRange").value = String(u); }
+    E("aRange").disabled = lockR;
+    E("vRange").disabled = lockE;
+
+    E("uOut").textContent = String(u);
+    E("vOut").textContent = String(v);
+    E("aOut").textContent = a + "°";
+
+    const isRect = a === 90;
+    const isRhomb = u === v;
+    const isSquare = isRect && isRhomb;
+
+    const k = Math.min(34, 420 / (u + Math.abs(v * Math.cos(rad(a)))), 155 / Math.max(1, v * Math.sin(rad(a))));
+    const dx = v * Math.cos(rad(a)) * k;
+    const dy = v * Math.sin(rad(a)) * k;
+    const w = u * k;
+    const minX = Math.min(0, dx), maxX = Math.max(w, w + dx);
+    const ox = 300 - (minX + maxX) / 2;
+    const oy = 125 + dy / 2;
+
+    const A = [ox, oy];
+    const B = [ox + w, oy];
+    const Cp = [ox + w + dx, oy - dy];
+    const D = [ox + dx, oy - dy];
+
+    s += '<polygon points="' + [A, B, Cp, D].map(p => p[0].toFixed(1) + "," + p[1].toFixed(1)).join(" ") + '" fill="#8ac8df" fill-opacity="0.35" stroke="' + C.blue + '" stroke-width="2.5"/>';
+    // Diagonals
+    s += '<line x1="' + A[0].toFixed(1) + '" y1="' + A[1].toFixed(1) + '" x2="' + Cp[0].toFixed(1) + '" y2="' + Cp[1].toFixed(1) + '" stroke="' + C.orange + '" stroke-width="1.5" stroke-dasharray="5 3"/>';
+    s += '<line x1="' + B[0].toFixed(1) + '" y1="' + B[1].toFixed(1) + '" x2="' + D[0].toFixed(1) + '" y2="' + D[1].toFixed(1) + '" stroke="' + C.green + '" stroke-width="1.5" stroke-dasharray="5 3"/>';
+
+    const d1 = Math.hypot(u + v * Math.cos(rad(a)), v * Math.sin(rad(a)));
+    const d2 = Math.hypot(u - v * Math.cos(rad(a)), v * Math.sin(rad(a)));
+
+    s += '<text x="' + ((A[0] + B[0]) / 2).toFixed(1) + '" y="' + (A[1] + 20).toFixed(1) + '" font-size="12.5" font-weight="700" text-anchor="middle">u = ' + u + '</text>';
+    s += '<text x="' + ((A[0] + D[0]) / 2 - 12).toFixed(1) + '" y="' + ((A[1] + D[1]) / 2).toFixed(1) + '" font-size="12.5" font-weight="700" text-anchor="end">v = ' + v + '</text>';
+    s += '<text x="' + (A[0] + 18).toFixed(1) + '" y="' + (A[1] - 8).toFixed(1) + '" font-size="11.5" font-weight="700" fill="' + C.blue + '">' + a + '°</text>';
+
+    E("tags").innerHTML =
+      '<span class="tag yes">✓ Hình bình hành</span>' +
+      '<span class="tag ' + (isRect ? "yes" : "") + '">' + (isRect ? "✓" : "×") + ' Hình chữ nhật</span>' +
+      '<span class="tag ' + (isRhomb ? "yes" : "") + '">' + (isRhomb ? "✓" : "×") + ' Hình thoi</span>' +
+      '<span class="tag ' + (isSquare ? "yes" : "") + '">' + (isSquare ? "✓" : "×") + ' Hình vuông</span>';
+
+    E("result").innerHTML =
+      "Hai đường chéo: AC = <strong>" + fmt(d1) + "</strong>; BD = <strong>" + fmt(d2) + "</strong>.<br>" +
+      "Kiểm tra: góc vuông (α = 90°): <strong>" + (isRect ? "Có" : "Không") + "</strong>; " +
+      "hai cạnh kề bằng nhau (u = v): <strong>" + (isRhomb ? "Có" : "Không") + "</strong>.<br>" +
+      (isSquare ? "Vì thỏa mãn <strong>cả hai</strong> điều kiện nên đây là <strong>hình vuông</strong> (đồng thời là hình chữ nhật và hình thoi)."
+        : isRect ? "Đây là <strong>hình chữ nhật</strong> (hai đường chéo bằng nhau)."
+        : isRhomb ? "Đây là <strong>hình thoi</strong> (hai đường chéo vuông góc nhau)."
+        : "Đây là <strong>hình bình hành không đặc biệt</strong>.");
+  } else {
+    const b1 = Number(E("b1Range").value);
+    const b2 = Number(E("b2Range").value);
+    const h = Number(E("hRange").value);
+    E("b1Out").textContent = String(b1);
+    E("b2Out").textContent = String(b2);
+    E("hOut").textContent = String(h);
+    const k = Math.min(44, 150 / h);
+    const oy = 125 + (h * k) / 2;
+    const A = [300 - (b1 * k) / 2, oy];
+    const B = [300 + (b1 * k) / 2, oy];
+    const Cp = [300 + (b2 * k) / 2, oy - h * k];
+    const D = [300 - (b2 * k) / 2, oy - h * k];
+    const leg = Math.hypot((b1 - b2) / 2, h);
+    const diag = Math.hypot((b1 + b2) / 2, h);
+    s += '<polygon points="' + [A, B, Cp, D].map(p => p[0].toFixed(1) + "," + p[1].toFixed(1)).join(" ") + '" fill="#b1dfce" fill-opacity="0.4" stroke="' + C.green + '" stroke-width="2.5"/>';
+    s += '<line x1="' + A[0] + '" y1="' + A[1] + '" x2="' + Cp[0] + '" y2="' + Cp[1] + '" stroke="' + C.orange + '" stroke-width="1.5" stroke-dasharray="5 3"/>';
+    s += '<line x1="' + B[0] + '" y1="' + B[1] + '" x2="' + D[0] + '" y2="' + D[1] + '" stroke="' + C.orange + '" stroke-width="1.5" stroke-dasharray="5 3"/>';
+    s += '<text x="300" y="' + (oy + 20) + '" font-size="12.5" font-weight="700" text-anchor="middle">Đáy lớn = ' + b1 + '</text>';
+    s += '<text x="300" y="' + (oy - h * k - 10) + '" font-size="12.5" font-weight="700" text-anchor="middle">Đáy nhỏ = ' + b2 + '</text>';
+    E("tags").innerHTML = '<span class="tag yes">✓ Hình thang cân</span><span class="tag">× Hình bình hành (2 đáy không bằng nhau)</span>';
+    E("result").innerHTML = "<strong>Hình thang cân:</strong> hai đáy song song (độ dài " + b2 + " và " + b1 + "), hai cạnh bên bằng nhau (= <strong>" + fmt(leg) + "</strong>), hai đường chéo bằng nhau (= <strong>" + fmt(diag) + "</strong>).";
+  }
+  E("svg").innerHTML = s;
+}
+
+document.querySelectorAll("[data-mode]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    mode = btn.dataset.mode;
+    document.querySelectorAll("[data-mode]").forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
+    render();
+  });
+});
+document.querySelectorAll("[data-pre]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const [u, v, a] = btn.dataset.pre.split(",");
+    E("lockRight").checked = false;
+    E("lockEq").checked = false;
+    E("uRange").value = u;
+    E("vRange").value = v;
+    E("aRange").value = a;
+    render();
+  });
+});
+["uRange", "vRange", "aRange", "lockRight", "lockEq", "b1Range", "b2Range", "hRange"].forEach(id => {
+  E(id).addEventListener("input", render);
+  E(id).addEventListener("change", render);
+});
+E("btnReset").addEventListener("click", () => {
+  mode = "para";
+  document.querySelectorAll("[data-mode]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.mode === "para")));
+  E("lockRight").checked = false;
+  E("lockEq").checked = false;
+  E("uRange").value = "4";
+  E("vRange").value = "4";
+  E("aRange").value = "60";
+  E("b1Range").value = "8";
+  E("b2Range").value = "4";
+  E("hRange").value = "3";
+  document.querySelectorAll("details").forEach(d => { d.open = false; });
+  render();
+});
+
+render();
+</script>
+</body>
+</html>

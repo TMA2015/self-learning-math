@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>C07 · Hình chóp đều — Math Lab THCS</title>
+<style>
+:root{color-scheme:light;--slm-bg:#fff;--slm-header:#eaf4fa;--slm-canvas:#fafdff;--slm-border:#c7dfe9;--slm-ink:#183b54;--slm-muted:#50697b;--slm-blue:#1687b4;--slm-green:#218f73;--slm-orange:#e9922a;font:16px/1.6 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:var(--slm-ink);background:var(--slm-bg)}
+*{box-sizing:border-box}
+body{margin:0;padding:10px}
+main{max-width:920px;margin:auto}
+.lab{border:1px solid var(--slm-border);border-radius:16px;overflow:hidden;background:#fff}
+header{background:var(--slm-header);padding:17px 20px}
+h1{font-size:clamp(1.3rem,2.5vw,1.7rem);line-height:1.3;margin:0 0 6px}
+p{margin:7px 0}
+.content{padding:17px 20px}
+.meta{font-size:.88rem;color:var(--slm-muted);margin:0 0 4px}
+.mode-row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+button{font:inherit;min-height:42px;background:var(--slm-header);color:var(--slm-ink);border:1px solid var(--slm-border);border-radius:10px;padding:7px 12px;cursor:pointer}
+button[aria-pressed=true]{background:var(--slm-blue);color:#fff;border-color:var(--slm-blue)}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--slm-orange);outline-offset:2px}
+.controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px;margin:12px 0}
+label{display:block;font-weight:600}
+output{font-variant-numeric:tabular-nums;color:#126b90}
+input[type=range]{display:block;width:100%;min-height:42px;accent-color:var(--slm-blue)}
+.actions{margin:10px 0;display:flex;gap:8px;flex-wrap:wrap}
+.canvaswrap{border:1px solid var(--slm-border);background:var(--slm-canvas);border-radius:12px;overflow:hidden}
+svg{display:block;width:100%;height:auto;background:var(--slm-canvas);color:var(--slm-ink);font-family:inherit}
+svg text{fill:var(--slm-ink);font-family:inherit}
+.result{margin-top:12px;border:1px solid var(--slm-border);border-radius:11px;background:var(--slm-canvas);padding:12px 14px;line-height:1.65}
+details{margin:14px 0;border:1px solid var(--slm-border);border-radius:10px;padding:10px 13px}
+summary{font-weight:600;cursor:pointer;color:#15506f}
+.frac{display:inline-grid;grid-template-rows:auto auto;text-align:center;vertical-align:middle;line-height:1.15;margin:0 .12em}
+.frac>span:first-child{border-bottom:1.2px solid currentColor;padding:0 .18em}
+.frac>span:last-child{padding:0 .18em}
+@media(max-width:530px){body{padding:5px}header,.content{padding:13px}.controls{grid-template-columns:1fr;gap:8px}button{padding:7px 10px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<section class="lab" aria-labelledby="title">
+  <header>
+    <p class="meta">Math Lab THCS · Hình học không gian · Lớp 8, Chương X, Bài 38–39</p>
+    <h1 id="title">Hình chóp đều</h1>
+    <p>Phân biệt đường cao h với trung đoạn l, xem hình khai triển và so sánh thể tích hình chóp với khối lăng trụ cùng đáy, cùng chiều cao.</p>
+  </header>
+  <div class="content">
+    <p><strong>Dự đoán:</strong> Trung đoạn l của mặt bên hình chóp đều luôn lớn hơn, bằng hay nhỏ hơn đường cao h của hình chóp?</p>
+
+    <div class="mode-row" role="group" aria-label="Chọn loại hình chóp">
+      <button type="button" data-kind="sq" aria-pressed="true">Chóp tứ giác đều</button>
+      <button type="button" data-kind="tri" aria-pressed="false">Chóp tam giác đều</button>
+    </div>
+
+    <div class="controls">
+      <label for="aRange">Cạnh đáy a (1 đến 10 cm): <output id="aOut">6 cm</output>
+        <input id="aRange" type="range" min="1" max="10" step="1" value="6">
+      </label>
+      <label for="hRange">Chiều cao h (1 đến 10 cm): <output id="hOut">4 cm</output>
+        <input id="hRange" type="range" min="1" max="10" step="1" value="4">
+      </label>
+    </div>
+
+    <div class="actions">
+      <button type="button" id="btnNet" aria-pressed="false">Xem hình khai triển</button>
+      <button type="button" id="btnReset">Đặt lại</button>
+    </div>
+
+    <div class="canvaswrap">
+      <svg id="svg" viewBox="0 0 600 265" role="img" aria-label="Phối cảnh hoặc khai triển hình chóp đều và thanh so sánh thể tích 1:3"></svg>
+    </div>
+
+    <div id="result" class="result" aria-live="polite"></div>
+
+    <p><strong>Vận dụng:</strong> Một hình chóp tứ giác đều có cạnh đáy 6 cm và chiều cao 4 cm. Tính trung đoạn l, diện tích xung quanh S<sub>xq</sub> và thể tích V.</p>
+    <details>
+      <summary>Đối chiếu</summary>
+      <p>r = a/2 = 3 cm. Trung đoạn l = √(4² + 3²) = <strong>5 cm</strong>.<br>S<sub>xq</sub> = (4 × 6 × 5) ÷ 2 = <strong>60 cm²</strong>. V = (6² × 4) ÷ 3 = <strong>48 cm³</strong>.</p>
+    </details>
+
+    <p><strong>Kết luận:</strong> Với hình chóp đều: <strong>S<sub>xq</sub> = <span class="frac"><span>1</span><span>2</span></span> P<sub>đáy</sub> · l</strong> (dùng trung đoạn l, <em>không</em> thay bằng h) và <strong>V = <span class="frac"><span>1</span><span>3</span></span> S<sub>đáy</sub> · h</strong> (bằng đúng 1/3 thể tích lăng trụ cùng đáy và chiều cao). Vì l² = h² + r² với r &gt; 0 nên luôn có <strong>l &gt; h</strong>.</p>
+  </div>
+</section>
+</main>
+<script>
+"use strict";
+const E = id => document.getElementById(id);
+const C = { blue: "#1687b4", green: "#218f73", orange: "#e9922a", ink: "#183b54", muted: "#50697b" };
+const fmt = n => new Intl.NumberFormat("vi-VN", { maximumFractionDigits: 2 }).format(Object.is(n, -0) ? 0 : n);
+const poly = (pts, fill, stroke = C.ink) => '<polygon points="' + pts.map(p => p.map(v => v.toFixed(1)).join(",")).join(" ") + '" fill="' + fill + '" stroke="' + stroke + '" stroke-width="1.6"/>';
+
+let kind = "sq";
+let showNet = false;
+
+function render() {
+  const a = Number(E("aRange").value);
+  const h = Number(E("hRange").value);
+  E("aOut").textContent = a + " cm";
+  E("hOut").textContent = h + " cm";
+  E("btnNet").setAttribute("aria-pressed", String(showNet));
+  E("btnNet").textContent = showNet ? "Xem phối cảnh khối" : "Xem hình khai triển";
+
+  const isSq = kind === "sq";
+  const r = isSq ? a / 2 : (a * Math.sqrt(3)) / 6;
+  const l = Math.hypot(h, r);
+  const pDay = isSq ? 4 * a : 3 * a;
+  const sDay = isSq ? a * a : (a * a * Math.sqrt(3)) / 4;
+  const sXq = (pDay * l) / 2;
+  const V = (sDay * h) / 3;
+  const Vprism = sDay * h;
+
+  let s = "";
+  if (showNet) {
+    const cx = 200, cy = 128;
+    if (isSq) {
+      const k = Math.min(24, 92 / (a / 2 + l));
+      const A = a * k, L = l * k;
+      s += '<rect x="' + (cx - A / 2) + '" y="' + (cy - A / 2) + '" width="' + A + '" height="' + A + '" fill="#f5ce95" stroke="' + C.ink + '" stroke-width="1.6"/>';
+      s += poly([[cx - A / 2, cy - A / 2], [cx + A / 2, cy - A / 2], [cx, cy - A / 2 - L]], "#8ac8df");
+      s += poly([[cx + A / 2, cy - A / 2], [cx + A / 2, cy + A / 2], [cx + A / 2 + L, cy]], "#b1dfce");
+      s += poly([[cx - A / 2, cy + A / 2], [cx + A / 2, cy + A / 2], [cx, cy + A / 2 + L]], "#8ac8df");
+      s += poly([[cx - A / 2, cy - A / 2], [cx - A / 2, cy + A / 2], [cx - A / 2 - L, cy]], "#b1dfce");
+    } else {
+      const k = Math.min(22, 90 / (a/Math.sqrt(3)+l));
+      const A = a * k, ht = (A * Math.sqrt(3)) / 2, L = l * k;
+      const p1 = [cx - A / 2, cy + ht / 3], p2 = [cx + A / 2, cy + ht / 3], p3 = [cx, cy - (2 * ht) / 3];
+      s += poly([p1, p2, p3], "#f5ce95");
+      const face = (u,v,fill) => {
+        const dx=v[0]-u[0], dy=v[1]-u[1], len=Math.hypot(dx,dy);
+        const m=[(u[0]+v[0])/2,(u[1]+v[1])/2];
+        return poly([u,v,[m[0]-dy/len*L,m[1]+dx/len*L]],fill);
+      };
+      s += face(p1,p2,"#8ac8df")+face(p2,p3,"#b1dfce")+face(p3,p1,"#b1dfce");
+    }
+    s += '<text x="200" y="252" font-size="11.5" text-anchor="middle" fill="' + C.muted + '">Khai triển gồm đáy và ' + (isSq ? "4" : "3") + ' mặt bên tam giác cân</text>';
+  } else {
+    const k = Math.min(18, 130 / Math.max(a, h));
+    const S = [200, 198 - h * k];
+    const H = [200, 198];
+    if (isSq) {
+      const dx = a * k * 0.65, dy = a * k * 0.25;
+      const A = [H[0]-dx-dx*.25,H[1]+dy], B = [H[0]+dx-dx*.25,H[1]+dy];
+      const Cp = [H[0]+dx+dx*.25,H[1]-dy], D = [H[0]-dx+dx*.25,H[1]-dy];
+      const M = [(B[0] + Cp[0]) / 2, (B[1] + Cp[1]) / 2];
+      s += poly([A, B, Cp, D], "#f5ce95");
+      s += poly([A, B, S], "#8ac8df");
+      s += poly([B, Cp, S], "#b1dfce");
+      s += '<line x1="' + S[0] + '" y1="' + S[1] + '" x2="' + H[0] + '" y2="' + H[1] + '" stroke="' + C.ink + '" stroke-width="2" stroke-dasharray="4 3"/>';
+      s += '<line x1="' + S[0] + '" y1="' + S[1] + '" x2="' + M[0].toFixed(1) + '" y2="' + M[1].toFixed(1) + '" stroke="' + C.orange + '" stroke-width="2.2"/>';
+      s += '<text x="' + (M[0] + 10).toFixed(1) + '" y="' + ((S[1] + M[1]) / 2).toFixed(1) + '" font-size="11.5" font-weight="700" fill="#a85e0a">l=' + fmt(l) + '</text>';
+    } else {
+      const d = a*k*.5, q = a*k*.24;
+      const A = [H[0]-d,H[1]+q], B = [H[0]+d,H[1]+q], Cp = [H[0],H[1]-2*q];
+      const M = [(B[0] + Cp[0]) / 2, (B[1] + Cp[1]) / 2];
+      s += poly([A, B, Cp], "#f5ce95");
+      s += poly([A, B, S], "#8ac8df");
+      s += poly([B, Cp, S], "#b1dfce");
+      s += '<line x1="' + S[0] + '" y1="' + S[1] + '" x2="' + H[0] + '" y2="' + H[1] + '" stroke="' + C.ink + '" stroke-width="2" stroke-dasharray="4 3"/>';
+      s += '<line x1="' + S[0] + '" y1="' + S[1] + '" x2="' + M[0].toFixed(1) + '" y2="' + M[1].toFixed(1) + '" stroke="' + C.orange + '" stroke-width="2.2"/>';
+    }
+    s += '<text x="' + (H[0] - 8) + '" y="' + ((S[1] + H[1]) / 2) + '" font-size="11.5" font-weight="700" text-anchor="end">h=' + h + '</text>';
+    s += '<text x="200" y="252" font-size="11.5" text-anchor="middle" fill="' + C.muted + '">Phối cảnh minh họa · H là tâm đáy, M là trung điểm cạnh</text>';
+  }
+
+  // Right side: 1:3 volume comparison bar
+  s += '<text x="465" y="54" font-size="13" font-weight="700" text-anchor="middle">So sánh thể tích (tỉ lệ 1 : 3)</text>';
+  s += '<rect x="380" y="88" width="170" height="30" rx="5" fill="#8ac8df" stroke="' + C.blue + '" stroke-width="1.5"/>';
+  s += '<text x="465" y="108" font-size="12" font-weight="700" text-anchor="middle">Lăng trụ: ' + fmt(Vprism) + ' cm³</text>';
+  s += '<rect x="380" y="140" width="' + (170 / 3).toFixed(1) + '" height="30" rx="5" fill="#f5ce95" stroke="' + C.orange + '" stroke-width="1.5"/>';
+  s += '<text x="465" y="192" font-size="12" font-weight="700" text-anchor="middle" fill="#a85e0a">Hình chóp: ' + fmt(V) + ' cm³ (= 1/3)</text>';
+
+  E("svg").innerHTML = s;
+  E("result").innerHTML =
+    "Bán kính nội tiếp đáy r ≈ <strong>" + fmt(r) + " cm</strong> → Trung đoạn <strong>l = √(h² + r²) " + (Number.isInteger(l) ? "= " + l : "≈ " + fmt(l)) + " cm</strong> (&gt; h = " + h + " cm).<br>" +
+    "S<sub>xq</sub> ≈ <strong>" + fmt(sXq) + " cm²</strong> · S<sub>đáy</sub> ≈ " + fmt(sDay) + " cm² · <strong>V ≈ " + fmt(V) + " cm³</strong> (= 1/3 V<sub>lăng trụ</sub>).";
+}
+
+document.querySelectorAll("[data-kind]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    kind = btn.dataset.kind;
+    document.querySelectorAll("[data-kind]").forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
+    render();
+  });
+});
+["aRange", "hRange"].forEach(id => E(id).addEventListener("input", render));
+E("btnNet").addEventListener("click", () => { showNet = !showNet; render(); });
+E("btnReset").addEventListener("click", () => {
+  kind = "sq";
+  showNet = false;
+  document.querySelectorAll("[data-kind]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.kind === "sq")));
+  E("aRange").value = "6";
+  E("hRange").value = "4";
+  document.querySelectorAll("details").forEach(d => { d.open = false; });
+  render();
+});
+
+render();
+</script>
+</body>
+</html>

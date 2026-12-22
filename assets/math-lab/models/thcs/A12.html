@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A12 · Bất phương trình trên trục số — Math Lab THCS</title>
+<style>
+:root{color-scheme:light;--slm-bg:#fff;--slm-header:#eaf4fa;--slm-canvas:#fafdff;--slm-border:#c7dfe9;--slm-ink:#183b54;--slm-muted:#50697b;--slm-blue:#1687b4;--slm-green:#218f73;--slm-orange:#e9922a;font:16px/1.6 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:var(--slm-ink);background:var(--slm-bg)}
+*{box-sizing:border-box}
+body{margin:0;padding:10px}
+main{max-width:920px;margin:auto}
+.lab{border:1px solid var(--slm-border);border-radius:16px;overflow:hidden;background:#fff}
+header{background:var(--slm-header);padding:17px 20px}
+h1{font-size:clamp(1.3rem,2.5vw,1.7rem);line-height:1.3;margin:0 0 6px}
+p{margin:7px 0}
+.content{padding:17px 20px}
+.meta{font-size:.88rem;color:var(--slm-muted);margin:0 0 4px}
+button,select{font:inherit;min-height:42px;background:var(--slm-header);color:var(--slm-ink);border:1px solid var(--slm-border);border-radius:10px;padding:7px 12px;cursor:pointer}
+button[aria-pressed=true]{background:var(--slm-blue);color:#fff;border-color:var(--slm-blue)}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--slm-orange);outline-offset:2px}
+.controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px;margin:14px 0}
+label{display:block;font-weight:600}
+output{font-variant-numeric:tabular-nums;color:#126b90}
+input[type=range]{display:block;width:100%;min-height:44px;accent-color:var(--slm-blue)}
+.sign-row{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 12px;align-items:center}
+.actions{margin:12px 0;display:flex;gap:8px;flex-wrap:wrap}
+.canvaswrap{border:1px solid var(--slm-border);background:var(--slm-canvas);border-radius:12px;overflow:hidden}
+svg{display:block;width:100%;height:auto;background:var(--slm-canvas);color:var(--slm-ink);font-family:inherit}
+svg text{fill:var(--slm-ink);font-family:inherit}
+.result{margin-top:12px;border:1px solid var(--slm-border);border-radius:11px;background:var(--slm-canvas);padding:12px 14px;line-height:1.65}
+details{margin:14px 0;border:1px solid var(--slm-border);border-radius:10px;padding:10px 13px}
+summary{font-weight:600;cursor:pointer;color:#15506f}
+.frac{display:inline-grid;grid-template-rows:auto auto;text-align:center;vertical-align:middle;line-height:1.15;margin:0 .12em}
+.frac>span:first-child{border-bottom:1.2px solid currentColor;padding:0 .18em}
+.frac>span:last-child{padding:0 .18em}
+@media(max-width:530px){body{padding:5px}header,.content{padding:13px}.controls{grid-template-columns:1fr;gap:8px}button{padding:7px 10px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<section class="lab" aria-labelledby="title">
+  <header>
+    <p class="meta">Math Lab THCS · Đại số · Lớp 9, Chương II</p>
+    <h1 id="title">Bất phương trình trên trục số</h1>
+    <p>Giải bất phương trình ax + b ⋚ c từng bước, quan sát dấu bất đẳng thức khi chia cho số âm và thử nghiệm điểm trên trục số.</p>
+  </header>
+  <div class="content">
+    <p><strong>Dự đoán:</strong> Vì sao khi nhân hoặc chia hai vế của bất phương trình với một số âm, ta phải đổi chiều dấu?</p>
+
+    <div class="sign-row" role="group" aria-label="Chọn dấu bất phương trình">
+      <span style="font-weight:600">Dấu bất phương trình:</span>
+      <button type="button" data-sign="<" aria-pressed="false">&lt;</button>
+      <button type="button" data-sign="<=" aria-pressed="false">≤</button>
+      <button type="button" data-sign=">" aria-pressed="false">&gt;</button>
+      <button type="button" data-sign=">=" aria-pressed="true">≥</button>
+    </div>
+
+    <div class="controls">
+      <label for="aRange">Hệ số a (−5 đến 5): <output id="aOut">−2</output>
+        <input id="aRange" type="range" min="-5" max="5" step="1" value="-2">
+      </label>
+      <label for="bRange">Hệ số b (−10 đến 10): <output id="bOut">3</output>
+        <input id="bRange" type="range" min="-10" max="10" step="1" value="3">
+      </label>
+      <label for="cRange">Vế phải c (−10 đến 10): <output id="cOut">7</output>
+        <input id="cRange" type="range" min="-10" max="10" step="1" value="7">
+      </label>
+      <label for="testRange">Điểm thử x (−10 đến 10): <output id="testOut">−3</output>
+        <input id="testRange" type="range" min="-10" max="10" step="1" value="-3">
+      </label>
+    </div>
+
+    <div class="canvaswrap">
+      <svg id="svg" viewBox="0 0 600 170" role="img" aria-label="Trục số biểu diễn tập nghiệm của bất phương trình"></svg>
+    </div>
+
+    <div id="result" class="result" aria-live="polite"></div>
+
+    <div class="actions">
+      <button type="button" id="btnReset">Đặt lại</button>
+    </div>
+
+    <p><strong>Vận dụng:</strong> Giải bất phương trình −2x + 3 ≥ 7 và kiểm tra xem x = −3 có phải là nghiệm không.</p>
+    <details>
+      <summary>Đối chiếu</summary>
+      <p>Bước 1 (trừ 3 hai vế): −2x ≥ 4. Bước 2 (chia hai vế cho −2 &lt; 0, đổi chiều dấu): <strong>x ≤ −2</strong>. Kiểm tra x = −3: −2(−3) + 3 = 9 ≥ 7 (Đúng, −3 là nghiệm).</p>
+    </details>
+
+    <p><strong>Kết luận:</strong> Khi cộng/trừ cùng một số vào hai vế, chiều bất đẳng thức <strong>giữ nguyên</strong>. Khi nhân/chia hai vế với một số âm, thứ tự trên trục số bị đảo ngược (ví dụ 2 &lt; 5 nhưng −2 &gt; −5) nên <strong>phải đổi chiều dấu</strong>. Trên trục số, dấu &lt; và &gt; dùng <strong>chấm rỗng</strong> (không lấy đầu mút); dấu ≤ và ≥ dùng <strong>chấm đặc</strong> (có lấy đầu mút).</p>
+  </div>
+</section>
+</main>
+<script>
+"use strict";
+const E = id => document.getElementById(id);
+const C = { blue: "#1687b4", green: "#218f73", orange: "#e9922a", ink: "#183b54", muted: "#50697b", border: "#c7dfe9" };
+const fmtI = n => n < 0 ? "−" + Math.abs(n) : String(n);
+const fmtDec = n => new Intl.NumberFormat("vi-VN", { maximumFractionDigits: 2 }).format(Object.is(n, -0) ? 0 : n);
+const gcd = (x, y) => { x = Math.abs(x); y = Math.abs(y); while (y) { const t = x % y; x = y; y = t; } return x || 1; };
+
+const SIGN_LABEL = { "<": "<", "<=": "≤", ">": ">", ">=": "≥" };
+const FLIP_SIGN = { "<": ">", "<=": ">=", ">": "<", ">=": "<=" };
+
+function fmtRat(n, d, inline = false) {
+  if (d < 0) { n = -n; d = -d; }
+  if (n === 0) return "0";
+  const g = gcd(n, d);
+  n /= g; d /= g;
+  const s = n < 0 ? "−" : "";
+  if (d === 1) return s + Math.abs(n);
+  if (inline) return s + Math.abs(n) + "/" + d;
+  return s + '<span class="frac"><span>' + Math.abs(n) + '</span><span>' + d + '</span></span>';
+}
+
+function evalSign(lhs, sign, rhs) {
+  if (sign === "<") return lhs < rhs;
+  if (sign === "<=") return lhs <= rhs;
+  if (sign === ">") return lhs > rhs;
+  return lhs >= rhs;
+}
+
+let sign = ">=";
+
+function render() {
+  const a = Number(E("aRange").value);
+  const b = Number(E("bRange").value);
+  const c = Number(E("cRange").value);
+  const xt = Number(E("testRange").value);
+
+  E("aOut").textContent = fmtI(a);
+  E("bOut").textContent = fmtI(b);
+  E("cOut").textContent = fmtI(c);
+  E("testOut").textContent = fmtI(xt);
+
+  const sLbl = SIGN_LABEL[sign];
+  const rhs1 = c - b;
+  const lhsOrig = (a === 0 ? "0x" : a === 1 ? "x" : a === -1 ? "−x" : fmtI(a) + "x") + (b === 0 ? "" : b > 0 ? " + " + b : " − " + Math.abs(b));
+
+  const W = 600, padL = 32, padR = 32, yAxis = 102;
+  let lim = 10;
+  let boundary = 0;
+  let finalSign = sign;
+  let modeKind = "ray"; // "ray" | "all" | "empty"
+
+  if (a === 0) {
+    modeKind = evalSign(b, sign, c) ? "all" : "empty";
+  } else {
+    boundary = rhs1 / a;
+    if (a < 0) finalSign = FLIP_SIGN[sign];
+    const maxNeed = Math.max(10, Math.ceil(Math.abs(boundary)) + 1, Math.abs(xt));
+    lim = maxNeed <= 10 ? 10 : maxNeed <= 20 ? 20 : Math.ceil(maxNeed / 5) * 5;
+  }
+
+  const X = v => padL + ((v + lim) / (2 * lim)) * (W - padL - padR);
+  const stepTick = lim <= 10 ? 1 : lim <= 20 ? 2 : 5;
+
+  let s = '<defs>';
+  s += '<marker id="arrSolR" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,1 L7,4 L0,7 Z" fill="' + C.blue + '"/></marker>';
+  s += '<marker id="arrSolL" markerWidth="8" markerHeight="8" refX="1" refY="4" orient="auto"><path d="M7,1 L0,4 L7,7 Z" fill="' + C.blue + '"/></marker>';
+  s += '</defs>';
+
+  // Shade solution region
+  if (modeKind === "all") {
+    s += '<line x1="' + (padL - 8) + '" y1="' + yAxis + '" x2="' + (W - padR + 8) + '" y2="' + yAxis + '" stroke="' + C.green + '" stroke-width="8" opacity="0.45"/>';
+    s += '<text x="300" y="42" font-size="13.5" font-weight="700" text-anchor="middle" fill="' + C.green + '">Tập nghiệm: mọi số thực x ∈ ℝ (toàn bộ trục số)</text>';
+  } else if (modeKind === "empty") {
+    s += '<text x="300" y="42" font-size="13.5" font-weight="700" text-anchor="middle" fill="#b84b3d">Tập nghiệm: ∅ (vô nghiệm — không tô điểm nào)</text>';
+  } else {
+    const xb = X(boundary);
+    const goRight = finalSign === ">" || finalSign === ">=";
+    const inclusive = finalSign === "<=" || finalSign === ">=";
+    const xEnd = goRight ? W - padR + 10 : padL - 10;
+    s += '<line x1="' + xb + '" y1="' + yAxis + '" x2="' + xEnd + '" y2="' + yAxis + '" stroke="' + C.blue + '" stroke-width="6" opacity="0.6" ' + (goRight ? 'marker-end="url(#arrSolR)"' : 'marker-end="url(#arrSolR)"') + '/>';
+    s += '<line x1="' + xb + '" y1="' + (yAxis - 16) + '" x2="' + xb + '" y2="' + yAxis + '" stroke="' + C.blue + '" stroke-width="1.5" stroke-dasharray="3 2"/>';
+    s += '<text x="' + xb + '" y="46" font-size="13" font-weight="700" text-anchor="middle" fill="' + C.blue + '">x ' + SIGN_LABEL[finalSign] + ' ' + fmtRat(rhs1, a, true) + '</text>';
+    s += '<text x="' + xb + '" y="64" font-size="11" text-anchor="middle" fill="' + C.muted + '">' + (inclusive ? "(chấm đặc — lấy đầu mút)" : "(chấm rỗng — không lấy đầu mút)") + '</text>';
+  }
+
+  // Base axis line
+  s += '<line x1="' + (padL - 8) + '" y1="' + yAxis + '" x2="' + (W - padR + 8) + '" y2="' + yAxis + '" stroke="' + C.ink + '" stroke-width="1.8"/>';
+  for (let v = -lim; v <= lim; v++) {
+    const x = X(v);
+    const major = v % stepTick === 0;
+    const isZero = v === 0;
+    s += '<line x1="' + x + '" y1="' + (yAxis - (isZero ? 8 : major ? 5 : 2)) + '" x2="' + x + '" y2="' + (yAxis + (isZero ? 8 : major ? 5 : 2)) + '" stroke="' + C.ink + '" stroke-width="' + (isZero ? 2 : major ? 1.2 : 0.7) + '"/>';
+    if (major) {
+      s += '<text x="' + x + '" y="' + (yAxis + 22) + '" font-size="10.5" font-weight="' + (isZero ? 700 : 400) + '" text-anchor="middle">' + fmtI(v) + '</text>';
+    }
+  }
+
+  // Boundary point drawn ON TOP of axis
+  if (modeKind === "ray") {
+    const xb = X(boundary);
+    const inclusive = finalSign === "<=" || finalSign === ">=";
+    s += '<circle cx="' + xb + '" cy="' + yAxis + '" r="6.5" fill="' + (inclusive ? C.blue : "#fff") + '" stroke="' + C.blue + '" stroke-width="2.5"/>';
+  }
+
+  // Test point x_t
+  const testVal = a * xt + b;
+  const testOk = evalSign(testVal, sign, c);
+  const xTest = X(xt);
+  s += '<circle cx="' + xTest + '" cy="' + (yAxis + 42) + '" r="5.5" fill="' + (testOk ? C.green : C.orange) + '"/>';
+  s += '<line x1="' + xTest + '" y1="' + (yAxis + 6) + '" x2="' + xTest + '" y2="' + (yAxis + 36) + '" stroke="' + (testOk ? C.green : C.orange) + '" stroke-width="1.3" stroke-dasharray="3 2"/>';
+  s += '<text x="' + xTest + '" y="' + (yAxis + 60) + '" font-size="11" font-weight="700" text-anchor="middle" fill="' + (testOk ? C.green : "#a85e0a") + '">Thử x=' + fmtI(xt) + (testOk ? " (Đúng)" : " (Sai)") + '</text>';
+
+  E("svg").innerHTML = s;
+
+  let html = "Bất phương trình gốc: <strong>" + lhsOrig + " " + sLbl + " " + fmtI(c) + "</strong>.<br>";
+  html += "<strong>Bước 1 (trừ " + fmtI(b) + " hai vế — giữ nguyên chiều dấu):</strong> " + fmtI(a) + "x " + sLbl + " " + fmtI(rhs1) + ".<br>";
+  if (a === 0) {
+    html += "<strong>Bước 2 (xét a = 0):</strong> Mệnh đề " + fmtI(b) + " " + sLbl + " " + fmtI(c) + " là <strong>" + (modeKind === "all" ? "LUÔN ĐÚNG" : "LUÔN SAI") + "</strong> → " +
+      (modeKind === "all" ? "tập nghiệm là toàn bộ <strong>ℝ</strong> (mọi số thực x)." : "bất phương trình <strong>vô nghiệm (∅)</strong>.");
+  } else {
+    html += "<strong>Bước 2 (chia hai vế cho " + fmtI(a) + (a < 0 ? " &lt; 0 — ĐỔI CHIỀU DẤU!" : " &gt; 0 — giữ nguyên chiều dấu") + "):</strong> " +
+      "<strong>x " + SIGN_LABEL[finalSign] + " " + fmtRat(rhs1, a) + "</strong>" +
+      (!Number.isInteger(boundary) ? " (≈ " + fmtDec(boundary) + ")" : "") + ".";
+  }
+  html += "<br>Đối chiếu điểm thử <strong>x = " + fmtI(xt) + "</strong>: " + fmtI(a) + " × (" + fmtI(xt) + ") + (" + fmtI(b) + ") = <strong>" + fmtI(testVal) + "</strong> " + sLbl + " " + fmtI(c) + " → <strong>" + (testOk ? "ĐÚNG (thuộc tập nghiệm)" : "SAI (không thuộc tập nghiệm)") + "</strong>.";
+  E("result").innerHTML = html;
+}
+
+document.querySelectorAll("[data-sign]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    sign = btn.dataset.sign;
+    document.querySelectorAll("[data-sign]").forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
+    render();
+  });
+});
+["aRange", "bRange", "cRange", "testRange"].forEach(id => E(id).addEventListener("input", render));
+E("btnReset").addEventListener("click", () => {
+  sign = ">=";
+  document.querySelectorAll("[data-sign]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.sign === ">=")));
+  E("aRange").value = "-2";
+  E("bRange").value = "3";
+  E("cRange").value = "7";
+  E("testRange").value = "-3";
+  document.querySelectorAll("details").forEach(d => { d.open = false; });
+  render();
+});
+
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head><meta http-equiv='Content-Security-Policy' content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'"><style>[data-ml-origin][hidden]{display:none!important}[data-ml-origin]:not([hidden]){display:flex!important}</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>C11 · Bảng tần số sống</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --slm-bg: #fff;
+      --slm-header: #eaf4fa;
+      --slm-canvas: #fafdff;
+      --slm-border: #c7dfe9;
+      --slm-ink: #183b54;
+      --slm-muted: #50697b;
+      --slm-blue: #1687b4;
+      --slm-green: #218f73;
+      --slm-orange: #e9922a;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 16px;
+      background: var(--slm-bg);
+      color: var(--slm-ink);
+      font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+    }
+    .slm-wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      border: 1px solid var(--slm-border);
+      border-radius: 16px;
+      overflow: hidden;
+      background: var(--slm-bg);
+    }
+    header {
+      background: var(--slm-header);
+      padding: 18px 22px;
+      border-bottom: 1px solid var(--slm-border);
+    }
+    .kicker { font-size: 0.85rem; font-weight: 700; color: var(--slm-blue); margin-bottom: 4px; }
+    h1 { margin: 0; font-size: clamp(1.3rem, 2.5vw, 1.7rem); line-height: 1.25; }
+    main { padding: 18px 22px 22px; display: grid; gap: 16px; }
+    .lead, .predict, .apply-box, .conclude-box {
+      padding: 12px 15px;
+      border-radius: 12px;
+      border: 1px solid var(--slm-border);
+      background: var(--slm-canvas);
+    }
+    .predict { border-left: 4px solid var(--slm-orange); }
+    .apply-box { border-left: 4px solid var(--slm-green); }
+    .conclude-box { border-left: 4px solid var(--slm-blue); background: var(--slm-header); }
+    .panel {
+      padding: 14px;
+      border: 1px solid var(--slm-border);
+      border-radius: 12px;
+      background: var(--slm-canvas);
+      display: grid;
+      gap: 12px;
+    }
+    .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    button {
+      min-height: 42px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--slm-border);
+      background: #fff;
+      color: var(--slm-ink);
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:hover { border-color: var(--slm-blue); }
+    button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible {
+      outline: 3px solid var(--slm-orange);
+      outline-offset: 2px;
+    }
+    button.active { background: var(--slm-blue); color: #fff; border-color: var(--slm-blue); }
+    button.secondary { background: var(--slm-header); }
+    input[type="text"], input[type="number"] {
+      min-height: 42px;
+      padding: 6px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--slm-border);
+      font: inherit;
+      color: var(--slm-ink);
+      background: #fff;
+    }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; min-height: 36px; align-items: center; }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--slm-border);
+      background: #fff;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+    .chip button {
+      min-height: 22px;
+      width: 22px;
+      padding: 0;
+      border-radius: 50%;
+      border: none;
+      background: #eaf4fa;
+      color: var(--slm-ink);
+      font-size: 0.85rem;
+      line-height: 1;
+    }
+    .charts {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    @media (max-width: 780px) { .charts { grid-template-columns: 1fr; } }
+    .chart-box {
+      border: 1px solid var(--slm-border);
+      border-radius: 12px;
+      background: var(--slm-canvas);
+      padding: 10px;
+    }
+    svg { width: 100%; height: auto; display: block; }
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-variant-numeric: tabular-nums;
+      font-size: 0.94rem;
+    }
+    th, td {
+      border: 1px solid var(--slm-border);
+      padding: 6px 10px;
+      text-align: center;
+    }
+    th { background: var(--slm-header); }
+    .result-box {
+      padding: 12px 15px;
+      border-radius: 12px;
+      border: 1px solid var(--slm-border);
+      background: #fff;
+      display: grid;
+      gap: 8px;
+    }
+    .result-main { font-weight: 700; }
+    .warn {
+      color: #9a4b00;
+      background: #fff6e9;
+      border: 1px solid #f4c686;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.92rem;
+    }
+    details {
+      border: 1px solid var(--slm-border);
+      border-radius: 12px;
+      background: #fff;
+      padding: 10px 14px;
+    }
+    summary { cursor: pointer; font-weight: 700; color: var(--slm-blue); min-height: 32px; display: flex; align-items: center; }
+    .compare-body { margin-top: 8px; display: grid; gap: 6px; }
+    .muted { color: var(--slm-muted); font-size: 0.9rem; margin: 0; }
+  </style>
+
+<style id="ml-restored-viewer-css">
+#ml-restored-top, #ml-restored-bottom {
+  box-sizing:border-box; width:min(1120px, 100%); margin:0 auto 16px;
+  padding:14px 18px; color:#183b54; background:#f5f9ff;
+  border:1px solid #c9dbea; border-radius:12px;
+  font:400 16px/1.6 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+}
+#ml-restored-top .ml-kicker {margin:12px 0 4px;color:#3254a0;font-size:.8rem;font-weight:700;letter-spacing:.035em}
+#ml-restored-top .ml-heading {margin:4px 0;color:#183b54;font-size:clamp(1.2rem,2.4vw,1.65rem);line-height:1.35;font-weight:750}
+#ml-restored-top .ml-description {margin:6px 0 2px;color:#36566b;font-size:1rem;line-height:1.6}
+#ml-restored-top a, #ml-restored-bottom a {display:inline-flex;align-items:center;min-height:44px;
+  color:#175d91;text-decoration:underline;font-weight:700;overflow-wrap:anywhere}
+#ml-restored-top a:focus-visible, #ml-restored-bottom a:focus-visible {
+  outline:3px solid #e9922a;outline-offset:3px}
+#ml-restored-bottom {margin:18px auto 26px}
+#ml-restored-bottom .ml-guidance {font-size:.9rem;margin:0 0 8px;color:#36566b}
+@media(max-width:600px) {
+ #ml-restored-top, #ml-restored-bottom {padding:10px 12px;margin-bottom:10px}
+}
+</style>
+</head>
+<body><nav id="ml-restored-top" aria-label="Điều hướng Math Lab" data-ml-restored-full-page="true" data-math-lab-model="C11"><a data-ml-origin hidden></a><a href="../../?cap=thcs">← Về tổng quan Math Lab THCS</a></nav>
+  <div class="slm-wrap">
+    <header>
+      <div class="kicker">SLM Math Lab THCS · C11 · Lớp 9, Ch. VII</div>
+      <h1>Bảng tần số sống</h1>
+    </header>
+    <main>
+      <p class="lead">Thêm, xóa hoặc thay đổi từng số liệu nguyên từ 0 đến 10 để thấy bảng tần số, tần số tương đối và hai biểu đồ cập nhật tức thì.</p>
+      <div class="predict"><strong>Dự đoán:</strong> Nếu hai nhóm đều có 3 lượt đạt giá trị <em>x</em> = 3, nhưng nhóm A có <em>n</em> = 6 và nhóm B có <em>n</em> = 12, thì tần số tương đối của giá trị 3 ở hai nhóm có bằng nhau không?</div>
+
+      <section class="panel" aria-label="Điều khiển dữ liệu">
+        <div class="row">
+          <button type="button" id="toggleCompare" aria-pressed="false">So sánh 2 nhóm (A và B)</button>
+          <button type="button" id="presetSample" class="secondary">Dãy mẫu: 1, 1, 2, 3, 3, 3</button>
+          <button type="button" id="presetTwoGroups" class="secondary">Mẫu 2 nhóm (6 và 12)</button>
+          <button type="button" id="btnClear" class="secondary">Xóa rỗng nhóm A</button>
+          <button type="button" id="btnReset">Đặt lại</button>
+        </div>
+
+        <div class="row">
+          <label for="inputValA"><strong>Nhóm A</strong> (số sách đọc, nguyên 0…10):</label>
+          <input type="number" id="inputValA" min="0" max="10" step="1" value="3" style="width:76px;" />
+          <button type="button" id="addBtnA">Thêm vào A</button>
+          <span class="muted" id="countA">n = 6 / 30</span>
+        </div>
+        <div class="chips" id="chipsA" aria-label="Dữ liệu nhóm A"></div>
+
+        <div id="groupBControls" hidden style="display:grid; gap:8px; padding-top:8px; border-top:1px dashed var(--slm-border);">
+          <div class="row">
+            <label for="inputValB"><strong>Nhóm B</strong> (số sách đọc, nguyên 0…10):</label>
+            <input type="number" id="inputValB" min="0" max="10" step="1" value="3" style="width:76px;" />
+            <button type="button" id="addBtnB">Thêm vào B</button>
+            <span class="muted" id="countB">n = 12 / 30</span>
+          </div>
+          <div class="chips" id="chipsB" aria-label="Dữ liệu nhóm B"></div>
+        </div>
+        <div class="warn" id="inputWarn" hidden></div>
+      </section>
+
+      <section class="charts" aria-label="Biểu đồ tần số và tần số tương đối">
+        <div class="chart-box">
+          <svg id="chartFreq" viewBox="0 0 460 270" role="img" aria-label="Biểu đồ tần số"></svg>
+        </div>
+        <div class="chart-box">
+          <svg id="chartRel" viewBox="0 0 460 270" role="img" aria-label="Biểu đồ tần số tương đối"></svg>
+        </div>
+      </section>
+
+      <section class="result-box" aria-live="polite">
+        <div class="result-main" id="resultMain"></div>
+        <div class="table-wrap" id="freqTableWrap"></div>
+        <p class="muted" id="roundNote"></p>
+      </section>
+
+      <div class="apply-box">
+        <strong>Vận dụng:</strong> Với dãy <code>1, 1, 2, 3, 3, 3</code>, kiểm tra <em>n</em> = 6, tần số của <em>x</em> = 3 là 3 và tần số tương đối là 50%. Sau đó bật <em>So sánh 2 nhóm</em> để xem cùng 3 lượt đạt <em>x</em> = 3 nhưng <em>n</em> = 6 và <em>n</em> = 12 cho 50% và 25%.
+      </div>
+
+      <details>
+        <summary>Đối chiếu</summary>
+        <div class="compare-body">
+          <p style="margin:0;">• Dãy <code>1, 1, 2, 3, 3, 3</code> (<em>n</em> = 6): giá trị 1 có <em>n</em><sub>1</sub> = 2 (33,3%), giá trị 2 có <em>n</em><sub>2</sub> = 1 (16,7%), giá trị 3 có <em>n</em><sub>3</sub> = 3 (<strong>50%</strong>). Tổng <em>n</em><sub>i</sub> = 6, tổng <em>f</em><sub>i</sub> = 1.</p>
+          <p style="margin:0;">• Dãy rỗng (<em>n</em> = 0): tần số tương đối <em>f</em><sub>i</sub> chưa xác định vì không chia được cho 0.</p>
+          <p style="margin:0;">• Dãy chỉ có một giá trị lặp lại: tần số tương đối của giá trị đó đúng bằng <strong>100%</strong>.</p>
+          <p style="margin:0;">• So sánh 2 nhóm cùng 3 lượt ở <em>x</em> = 3: nhóm A (<em>n</em> = 6) đạt 3/6 = <strong>50%</strong>; nhóm B (<em>n</em> = 12) đạt 3/12 = <strong>25%</strong>.</p>
+        </div>
+      </details>
+
+      <div class="conclude-box">
+        <strong>Kết luận:</strong> Tần số tương đối <em>f</em><sub>i</sub> = <em>n</em><sub>i</sub> / <em>n</em> cho biết tỉ trọng của từng giá trị trong toàn mẫu, giúp so sánh công bằng hai nhóm có cỡ mẫu <em>n</em> khác nhau. Khi <em>n</em> &gt; 0, tổng các tần số bằng <em>n</em> và tổng các tần số tương đối đúng bằng 1 (tổng phần trăm làm tròn có thể lệch nhẹ khỏi 100%).
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const nf1 = new Intl.NumberFormat("vi-VN", { maximumFractionDigits: 1 });
+      const nf3 = new Intl.NumberFormat("vi-VN", { maximumFractionDigits: 3 });
+
+      const MAX_N = 30;
+      const state = {
+        dataA: [1, 1, 2, 3, 3, 3],
+        dataB: [0, 1, 1, 2, 2, 2, 3, 3, 3, 4, 5, 5],
+        compare: false
+      };
+
+      const el = {
+        toggleCompare: document.getElementById("toggleCompare"),
+        presetSample: document.getElementById("presetSample"),
+        presetTwoGroups: document.getElementById("presetTwoGroups"),
+        btnClear: document.getElementById("btnClear"),
+        btnReset: document.getElementById("btnReset"),
+        inputValA: document.getElementById("inputValA"),
+        addBtnA: document.getElementById("addBtnA"),
+        countA: document.getElementById("countA"),
+        chipsA: document.getElementById("chipsA"),
+        groupBControls: document.getElementById("groupBControls"),
+        inputValB: document.getElementById("inputValB"),
+        addBtnB: document.getElementById("addBtnB"),
+        countB: document.getElementById("countB"),
+        chipsB: document.getElementById("chipsB"),
+        inputWarn: document.getElementById("inputWarn"),
+        chartFreq: document.getElementById("chartFreq"),
+        chartRel: document.getElementById("chartRel"),
+        resultMain: document.getElementById("resultMain"),
+        freqTableWrap: document.getElementById("freqTableWrap"),
+        roundNote: document.getElementById("roundNote")
+      };
+
+      function buildTable(arr) {
+        const n = arr.length;
+        const map = new Map();
+        for (const v of arr) map.set(v, (map.get(v) || 0) + 1);
+        const rows = Array.from(map.entries())
+          .sort((a, b) => a[0] - b[0])
+          .map(([x, count]) => ({
+            x,
+            ni: count,
+            fi: n > 0 ? count / n : null,
+            pct: n > 0 ? (count / n) * 100 : null
+          }));
+        return { n, rows };
+      }
+
+      function svgEl(tag, attrs, text) {
+        const node = document.createElementNS("http://www.w3.org/2000/svg", tag);
+        if (attrs) for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, String(v));
+        if (text !== undefined) node.textContent = text;
+        return node;
+      }
+
+      function renderBarChart(svg, title, yLabel, values, mapA, mapB, isPercent, compare) {
+        svg.innerHTML = "";
+        const W = 460, H = 270;
+        const ml = 50, mr = 18, mt = 34, mb = 44;
+        const cw = W - ml - mr, ch = H - mt - mb;
+
+        svg.appendChild(svgEl("text", { x: W / 2, y: 20, "text-anchor": "middle", fill: "#183b54", "font-size": 14, "font-weight": 700 }, title));
+
+        if (values.length === 0) {
+          svg.appendChild(svgEl("rect", { x: ml, y: mt, width: cw, height: ch, fill: "#fff", stroke: "#c7dfe9" }));
+          svg.appendChild(svgEl("text", { x: W / 2, y: mt + ch / 2, "text-anchor": "middle", fill: "#50697b", "font-size": 13 }, "Chưa có dữ liệu (n = 0)"));
+          return;
+        }
+
+        let maxY = isPercent ? 100 : 1;
+        for (const v of values) {
+          maxY = Math.max(maxY, mapA.get(v) || 0, compare ? (mapB.get(v) || 0) : 0);
+        }
+        if (!isPercent) maxY = Math.max(2, Math.ceil(maxY));
+        else maxY = Math.min(100, Math.max(20, Math.ceil(maxY / 20) * 20));
+
+        // Grid lines
+        const ticks = 4;
+        for (let i = 0; i <= ticks; i++) {
+          const val = (maxY * i) / ticks;
+          const y = mt + ch - (i / ticks) * ch;
+          svg.appendChild(svgEl("line", { x1: ml, y1: y, x2: W - mr, y2: y, stroke: i === 0 ? "#183b54" : "#e2eef5", "stroke-width": i === 0 ? 1.8 : 1 }));
+          svg.appendChild(svgEl("text", { x: ml - 6, y: y + 4, "text-anchor": "end", fill: "#50697b", "font-size": 11 }, isPercent ? `${nf1.format(val)}%` : nf1.format(val)));
+        }
+        svg.appendChild(svgEl("line", { x1: ml, y1: mt, x2: ml, y2: mt + ch, stroke: "#183b54", "stroke-width": 1.8 }));
+        svg.appendChild(svgEl("text", { x: ml + 4, y: mt - 10, fill: "#50697b", "font-size": 10.5 }, yLabel));
+
+        const slotW = cw / values.length;
+        const barW = compare ? Math.min(26, slotW * 0.36) : Math.min(44, slotW * 0.62);
+
+        values.forEach((xVal, i) => {
+          const centerX = ml + slotW * (i + 0.5);
+          const vA = mapA.get(xVal) || 0;
+          const hA = (vA / maxY) * ch;
+          const xA = compare ? centerX - barW - 2 : centerX - barW / 2;
+          svg.appendChild(svgEl("rect", { x: xA, y: mt + ch - hA, width: barW, height: Math.max(0, hA), fill: "#1687b4", rx: 3 }));
+          if (vA > 0) {
+            svg.appendChild(svgEl("text", { x: xA + barW / 2, y: mt + ch - hA - 4, "text-anchor": "middle", fill: "#183b54", "font-size": 10.5, "font-weight": 700 }, isPercent ? `${nf1.format(vA)}%` : String(vA)));
+          }
+          if (compare) {
+            const vB = mapB.get(xVal) || 0;
+            const hB = (vB / maxY) * ch;
+            const xB = centerX + 2;
+            svg.appendChild(svgEl("rect", { x: xB, y: mt + ch - hB, width: barW, height: Math.max(0, hB), fill: "#218f73", rx: 3 }));
+            if (vB > 0) {
+              svg.appendChild(svgEl("text", { x: xB + barW / 2, y: mt + ch - hB - 4, "text-anchor": "middle", fill: "#183b54", "font-size": 10.5, "font-weight": 700 }, isPercent ? `${nf1.format(vB)}%` : String(vB)));
+            }
+          }
+          svg.appendChild(svgEl("text", { x: centerX, y: mt + ch + 18, "text-anchor": "middle", fill: "#183b54", "font-size": 12 }, String(xVal)));
+        });
+        svg.appendChild(svgEl("text", { x: ml + cw / 2, y: H - 8, "text-anchor": "middle", fill: "#50697b", "font-size": 11.5 }, "Giá trị x (số sách đọc)"));
+      }
+
+      function renderChips(container, arr, label) {
+        container.innerHTML = "";
+        if (arr.length === 0) {
+          const span = document.createElement("span");
+          span.className = "muted";
+          span.textContent = "Dãy rỗng (n = 0)";
+          container.appendChild(span);
+          return;
+        }
+        arr.forEach((v, idx) => {
+          const chip = document.createElement("span");
+          chip.className = "chip";
+          chip.appendChild(document.createTextNode(String(v)));
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.setAttribute("aria-label", `Xóa giá trị ${v} khỏi nhóm ${label}`);
+          btn.textContent = "×";
+          btn.addEventListener("click", () => {
+            arr.splice(idx, 1);
+            update();
+          });
+          chip.appendChild(btn);
+          container.appendChild(chip);
+        });
+      }
+
+      function update() {
+        el.toggleCompare.classList.toggle("active", state.compare);
+        el.toggleCompare.setAttribute("aria-pressed", String(state.compare));
+        el.groupBControls.hidden = !state.compare;
+
+        el.countA.textContent = `n = ${state.dataA.length} / ${MAX_N}`;
+        el.countB.textContent = `n = ${state.dataB.length} / ${MAX_N}`;
+        renderChips(el.chipsA, state.dataA, "A");
+        renderChips(el.chipsB, state.dataB, "B");
+
+        const tA = buildTable(state.dataA);
+        const tB = buildTable(state.dataB);
+        const allValsSet = new Set(tA.rows.map(r => r.x));
+        if (state.compare) tB.rows.forEach(r => allValsSet.add(r.x));
+        const allVals = Array.from(allValsSet).sort((a, b) => a - b);
+
+        const freqA = new Map(tA.rows.map(r => [r.x, r.ni]));
+        const freqB = new Map(tB.rows.map(r => [r.x, r.ni]));
+        const relA = new Map(tA.rows.map(r => [r.x, r.pct || 0]));
+        const relB = new Map(tB.rows.map(r => [r.x, r.pct || 0]));
+
+        renderBarChart(el.chartFreq, "Biểu đồ tần số (số lượt)", "Tần số (lượt)", allVals, freqA, freqB, false, state.compare);
+        renderBarChart(el.chartRel, "Biểu đồ tần số tương đối (%)", "Tỉ lệ (%)", allVals, relA, relB, true, state.compare);
+
+        if (tA.n === 0 && (!state.compare || tB.n === 0)) {
+          el.resultMain.textContent = "Dãy rỗng (n = 0): Tần số tương đối chưa xác định.";
+          el.freqTableWrap.innerHTML = "";
+          el.roundNote.textContent = "";
+          return;
+        }
+
+        if (!state.compare) {
+          el.resultMain.textContent = `Nhóm A: n = ${tA.n} · Tổng tần số = ${tA.n} · Tổng fᵢ = ${tA.n > 0 ? "1" : "—"}`;
+          let html = "<table><thead><tr><th>Giá trị <em>x</em></th><th>Tần số <em>n</em><sub>i</sub></th><th>Tần số tương đối <em>f</em><sub>i</sub></th><th>Tỉ lệ (%)</th></tr></thead><tbody>";
+          let sumRounded = 0;
+          tA.rows.forEach(r => {
+            const pctRound = Math.round(r.pct * 10) / 10;
+            sumRounded += pctRound;
+            html += `<tr><td>${r.x}</td><td>${r.ni}</td><td>${nf3.format(r.fi)}</td><td>${nf1.format(r.pct)}%</td></tr>`;
+          });
+          html += `<tr><th>Tổng</th><th>${tA.n}</th><th>${tA.n > 0 ? "1" : "—"}</th><th>${nf1.format(sumRounded)}%</th></tr></tbody></table>`;
+          el.freqTableWrap.innerHTML = html;
+          el.roundNote.textContent = Math.abs(sumRounded - 100) > 0.01
+            ? `Lưu ý làm tròn: tổng các phần trăm làm tròn đến 1 chữ số thập phân là ${nf1.format(sumRounded)}% (lệch nhẹ so với 100%).`
+            : "Tổng các tần số tương đối đúng bằng 1 (100%).";
+        } else {
+          el.resultMain.textContent = `So sánh: Nhóm A (xanh lam, n = ${tA.n}) · Nhóm B (xanh lục, n = ${tB.n})`;
+          let html = "<table><thead><tr><th>Giá trị <em>x</em></th><th><em>n</em><sub>i</sub> (A)</th><th><em>f</em><sub>i</sub> (A)</th><th><em>n</em><sub>i</sub> (B)</th><th><em>f</em><sub>i</sub> (B)</th></tr></thead><tbody>";
+          allVals.forEach(v => {
+            const nA = freqA.get(v) || 0;
+            const nB = freqB.get(v) || 0;
+            const pA = tA.n > 0 ? `${nf1.format((nA / tA.n) * 100)}%` : "—";
+            const pB = tB.n > 0 ? `${nf1.format((nB / tB.n) * 100)}%` : "—";
+            html += `<tr><td>${v}</td><td>${nA}</td><td>${pA}</td><td>${nB}</td><td>${pB}</td></tr>`;
+          });
+          html += `<tr><th>Tổng</th><th>${tA.n}</th><th>${tA.n > 0 ? "100%" : "—"}</th><th>${tB.n}</th><th>${tB.n > 0 ? "100%" : "—"}</th></tr></tbody></table>`;
+          el.freqTableWrap.innerHTML = html;
+          el.roundNote.textContent = (tA.n===0 || tB.n===0 ? "Nhóm rỗng không có tần số tương đối; cột nhóm đó không được vẽ. " : "") + "Cùng đơn vị (số sách đọc). Với cùng số lượt dương, nhóm có cỡ mẫu lớn hơn có tần số tương đối nhỏ hơn.";
+        }
+      }
+
+      function addValue(targetArr, inputEl, label) {
+        const raw = inputEl.value.trim();
+        const num = Number(raw);
+        if (targetArr.length >= MAX_N) {
+          el.inputWarn.hidden = false;
+          el.inputWarn.textContent = `Nhóm ${label} đã đạt giới hạn tối đa ${MAX_N} số liệu.`;
+          return;
+        }
+        if (!raw || !Number.isInteger(num) || num < 0 || num > 10) {
+          el.inputWarn.hidden = false;
+          el.inputWarn.textContent = "Vui lòng nhập số nguyên từ 0 đến 10.";
+          return;
+        }
+        el.inputWarn.hidden = true;
+        targetArr.push(num);
+        update();
+      }
+
+      el.addBtnA.addEventListener("click", () => addValue(state.dataA, el.inputValA, "A"));
+      el.addBtnB.addEventListener("click", () => addValue(state.dataB, el.inputValB, "B"));
+      el.toggleCompare.addEventListener("click", () => { state.compare = !state.compare; update(); });
+      el.presetSample.addEventListener("click", () => { el.inputWarn.hidden = true; state.dataA = [1, 1, 2, 3, 3, 3]; state.compare = false; update(); });
+      el.presetTwoGroups.addEventListener("click", () => {
+        el.inputWarn.hidden = true;
+        state.dataA = [1, 1, 2, 3, 3, 3];
+        state.dataB = [0, 1, 1, 2, 2, 2, 3, 3, 3, 4, 5, 5];
+        state.compare = true;
+        update();
+      });
+      el.btnClear.addEventListener("click", () => { el.inputWarn.hidden = true; state.dataA = []; update(); });
+      el.btnReset.addEventListener("click", () => {
+        document.querySelectorAll("details").forEach(d => {d.open=false;});
+        el.inputWarn.hidden = true;
+        state.dataA = [1, 1, 2, 3, 3, 3];
+        state.dataB = [0, 1, 1, 2, 2, 2, 3, 3, 3, 4, 5, 5];
+        state.compare = false;
+        update();
+      });
+
+      window.__C11 = { buildTable };
+      update();
+    })();
+  </script>
+<nav id="ml-restored-bottom" aria-label="Bài học liên quan"><p class="ml-guidance">Quay về bài học SGK hoặc chọn một bài liên quan:</p><a data-ml-origin hidden></a><ul><li><a href="../../../../hoc-theo-lop/lop-9/chuong-vii/bai-22/" data-ml-lesson="g9-b22">Toán 9 · Bài 22. Bảng tần số và biểu đồ tần số</a></li><li><a href="../../../../hoc-theo-lop/lop-9/chuong-vii/bai-23/" data-ml-lesson="g9-b23">Toán 9 · Bài 23. Bảng tần số tương đối và biểu đồ tần số tương đối</a></li></ul><a href="../../?cap=thcs">← Về danh sách Math Lab THCS</a></nav>
+<script>
+(() => {
+  const code = new URLSearchParams(location.search).get("bai");
+  const linkedLesson = [...document.querySelectorAll("[data-ml-lesson]")].find(a => a.dataset.mlLesson === code);
+  if (linkedLesson) document.querySelectorAll("[data-ml-origin]").forEach(a => {
+    a.href = linkedLesson.getAttribute("href");
+    a.textContent = "← Về " + linkedLesson.textContent;
+    a.hidden = false;
+  });
+})();
+</script>
+</body>
+</html>

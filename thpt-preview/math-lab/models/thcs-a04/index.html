@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="vi">
+<head><meta http-equiv='Content-Security-Policy' content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'"><style>[data-ml-origin][hidden]{display:none!important}[data-ml-origin]:not([hidden]){display:flex!important}</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A04 · Thế giới phân số — Math Lab THCS</title>
+<style>
+:root{color-scheme:light;--slm-bg:#fff;--slm-header:#eaf4fa;--slm-canvas:#fafdff;--slm-border:#c7dfe9;--slm-ink:#183b54;--slm-muted:#50697b;--slm-blue:#1687b4;--slm-green:#218f73;--slm-orange:#e9922a;font:16px/1.6 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:var(--slm-ink);background:var(--slm-bg)}
+*{box-sizing:border-box}
+body{margin:0;padding:10px}
+main{max-width:920px;margin:auto}
+.lab{border:1px solid var(--slm-border);border-radius:16px;overflow:hidden;background:#fff}
+header{background:var(--slm-header);padding:17px 20px}
+h1{font-size:clamp(1.3rem,2.5vw,1.7rem);line-height:1.3;margin:0 0 6px}
+p{margin:7px 0}
+.content{padding:17px 20px}
+.meta{font-size:.88rem;color:var(--slm-muted);margin:0 0 4px}
+button{font:inherit;min-height:42px;background:var(--slm-header);color:var(--slm-ink);border:1px solid var(--slm-border);border-radius:10px;padding:8px 13px;cursor:pointer}
+button:hover:not(:disabled){border-color:var(--slm-blue)}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--slm-orange);outline-offset:2px}
+.controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px;margin:14px 0}
+.panel{border:1px solid var(--slm-border);border-radius:11px;padding:10px 12px;background:#fafdff}
+.panel h2{font-size:1rem;margin:0 0 6px}
+label{display:block;font-weight:600;margin-top:4px}
+output{font-variant-numeric:tabular-nums;color:#126b90}
+input[type=range]{display:block;width:100%;min-height:40px;accent-color:var(--slm-blue)}
+.actions{margin:12px 0;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.canvaswrap{border:1px solid var(--slm-border);background:var(--slm-canvas);border-radius:12px;overflow:hidden}
+svg{display:block;width:100%;height:auto;background:var(--slm-canvas);color:var(--slm-ink);font-family:inherit}
+svg text{fill:var(--slm-ink);font-family:inherit}
+.result{margin-top:12px;border:1px solid var(--slm-border);border-radius:11px;background:var(--slm-canvas);padding:12px 14px;line-height:1.65}
+details{margin:14px 0;border:1px solid var(--slm-border);border-radius:10px;padding:10px 13px}
+summary{font-weight:600;cursor:pointer;color:#15506f}
+.frac{display:inline-grid;grid-template-rows:auto auto;text-align:center;vertical-align:middle;line-height:1.15;margin:0 .15em}
+.frac>span:first-child{border-bottom:1.2px solid currentColor;padding:0 .2em}
+.frac>span:last-child{padding:0 .2em}
+@media(max-width:600px){.controls{grid-template-columns:1fr;gap:10px}}
+@media(max-width:530px){body{padding:5px}header,.content{padding:13px}button{padding:7px 10px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+
+<style id="ml-restored-viewer-css">
+#ml-restored-top, #ml-restored-bottom {
+  box-sizing:border-box; width:min(1120px, 100%); margin:0 auto 16px;
+  padding:14px 18px; color:#183b54; background:#f5f9ff;
+  border:1px solid #c9dbea; border-radius:12px;
+  font:400 16px/1.6 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+}
+#ml-restored-top .ml-kicker {margin:12px 0 4px;color:#3254a0;font-size:.8rem;font-weight:700;letter-spacing:.035em}
+#ml-restored-top .ml-heading {margin:4px 0;color:#183b54;font-size:clamp(1.2rem,2.4vw,1.65rem);line-height:1.35;font-weight:750}
+#ml-restored-top .ml-description {margin:6px 0 2px;color:#36566b;font-size:1rem;line-height:1.6}
+#ml-restored-top a, #ml-restored-bottom a {display:inline-flex;align-items:center;min-height:44px;
+  color:#175d91;text-decoration:underline;font-weight:700;overflow-wrap:anywhere}
+#ml-restored-top a:focus-visible, #ml-restored-bottom a:focus-visible {
+  outline:3px solid #e9922a;outline-offset:3px}
+#ml-restored-bottom {margin:18px auto 26px}
+#ml-restored-bottom .ml-guidance {font-size:.9rem;margin:0 0 8px;color:#36566b}
+@media(max-width:600px) {
+ #ml-restored-top, #ml-restored-bottom {padding:10px 12px;margin-bottom:10px}
+}
+</style>
+</head>
+<body><nav id="ml-restored-top" aria-label="Điều hướng Math Lab" data-ml-restored-full-page="true" data-math-lab-model="A04"><a data-ml-origin hidden></a><a href="../../?cap=thcs">← Về tổng quan Math Lab THCS</a></nav>
+<main>
+<section class="lab" aria-labelledby="title">
+  <header>
+    <p class="meta">Math Lab THCS · Số học · Lớp 6, Chương VI, Bài 23–24</p>
+    <h1 id="title">Thế giới phân số</h1>
+    <p>So sánh hai phân số trên hai thanh có <strong>cùng một độ dài đơn vị</strong> và trên trục số liên kết.</p>
+  </header>
+  <div class="content">
+    <p><strong>Dự đoán:</strong> Các phân số 1/2, 2/4 và 3/6 có cùng giá trị không dù số phần được chia khác nhau?</p>
+
+    <div class="controls">
+      <div class="panel">
+        <h2 style="color:#1687b4">Phân số 1 (a / b)</h2>
+        <label for="aRange">Tử số a (−12 đến 24): <output id="aOut">1</output>
+          <input id="aRange" type="range" min="-12" max="24" step="1" value="1">
+        </label>
+        <label for="bRange">Mẫu số b (1 đến 12): <output id="bOut">2</output>
+          <input id="bRange" type="range" min="1" max="12" step="1" value="2">
+        </label>
+      </div>
+      <div class="panel">
+        <h2 style="color:#218f73">Phân số 2 (c / d)</h2>
+        <label for="cRange">Tử số c (−12 đến 24): <output id="cOut">2</output>
+          <input id="cRange" type="range" min="-12" max="24" step="1" value="2">
+        </label>
+        <label for="dRange">Mẫu số d (1 đến 12): <output id="dOut">4</output>
+          <input id="dRange" type="range" min="1" max="12" step="1" value="4">
+        </label>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button type="button" id="btnSubdivide">Chia nhỏ mỗi phần (× k): k = <span id="kLabel">1</span></button>
+      <button type="button" id="btnReset">Đặt lại</button>
+    </div>
+
+    <div class="canvaswrap">
+      <svg id="svg" viewBox="0 0 600 225" role="img" aria-label="Hai thanh phân số cùng đơn vị và trục số liên kết"></svg>
+    </div>
+
+    <div id="result" class="result" aria-live="polite"></div>
+
+    <p><strong>Vận dụng:</strong> So sánh hai phân số 3/4 và 5/6 bằng tích chéo trước khi kiểm tra trên mô hình.</p>
+    <details>
+      <summary>Đối chiếu</summary>
+      <p>Ta tính tích chéo nguyên: 3 × 6 = 18 và 5 × 4 = 20. Vì 18 &lt; 20 (hai mẫu đều dương) nên <span class="frac"><span>3</span><span>4</span></span> &lt; <span class="frac"><span>5</span><span>6</span></span>.</p>
+    </details>
+
+    <p><strong>Kết luận:</strong> Khi nhân cả tử và mẫu của một phân số với cùng một số nguyên dương k, ta được phân số mới bằng phân số ban đầu (không đổi độ dài trên trục số). Hai phân số có mẫu dương <span class="frac"><span>a</span><span>b</span></span> và <span class="frac"><span>c</span><span>d</span></span> được so sánh chính xác bằng tích chéo nguyên a × d và c × b (không dựa vào số thập phân làm tròn).</p>
+  </div>
+</section>
+</main>
+<script>
+"use strict";
+const E = id => document.getElementById(id);
+const C = { blue: "#1687b4", green: "#218f73", orange: "#e9922a", ink: "#183b54", muted: "#50697b", border: "#c7dfe9" };
+const frac = (n, d) => '<span class="frac"><span>' + (n < 0 ? "−" + Math.abs(n) : n) + '</span><span>' + d + '</span></span>';
+const fmtI = n => n < 0 ? "−" + Math.abs(n) : String(n);
+const fmtDec = n => new Intl.NumberFormat("vi-VN", { maximumFractionDigits: 3 }).format(Object.is(n, -0) ? 0 : n);
+
+let kSub = 1;
+
+function drawBar(X, y, h, num, den, colorFill, colorStroke, labelText, k) {
+  const effNum = num * k;
+  const effDen = den * k;
+  let out = '<text x="16" y="' + (y - 8) + '" font-size="12.5" font-weight="700" fill="' + colorStroke + '">' + labelText + '</text>';
+  const absN = Math.abs(effNum);
+  const units = Math.max(1, Math.ceil(absN / effDen));
+  const dir = effNum < 0 ? -1 : 1;
+
+  for (let u = 0; u < units; u++) {
+    const uStart = dir === 1 ? u : -(u + 1);
+    const uEnd = uStart + 1;
+    out += '<rect x="' + X(uStart) + '" y="' + y + '" width="' + (X(uEnd) - X(uStart)) + '" height="' + h + '" fill="#fff" stroke="' + C.border + '" stroke-width="1"/>';
+  }
+
+  // Fill exact magnitude from 0
+  if (effNum !== 0) {
+    const x0 = X(0);
+    const xVal = X(effNum / effDen);
+    const xLeft = Math.min(x0, xVal);
+    const w = Math.abs(xVal - x0);
+    out += '<rect x="' + xLeft + '" y="' + y + '" width="' + w + '" height="' + h + '" fill="' + colorFill + '" stroke="none"/>';
+  }
+
+  // Division ticks (skip if too dense)
+  const cellPx = Math.abs(X(1 / effDen) - X(0));
+  if (cellPx >= 4) {
+    for (let i = 1; i < units * effDen; i++) {
+      const pos = dir === 1 ? i / effDen : -i / effDen;
+      const x = X(pos);
+      const isUnit = i % effDen === 0;
+      out += '<line x1="' + x + '" y1="' + y + '" x2="' + x + '" y2="' + (y + h) + '" stroke="' + (isUnit ? C.ink : colorStroke) + '" stroke-width="' + (isUnit ? 1.5 : 0.7) + '"/>';
+    }
+  } else {
+    // Only unit boundaries
+    for (let i = 1; i < units; i++) {
+      const pos = dir === 1 ? i : -i;
+      out += '<line x1="' + X(pos) + '" y1="' + y + '" x2="' + X(pos) + '" y2="' + (y + h) + '" stroke="' + C.ink + '" stroke-width="1.4"/>';
+    }
+  }
+
+  // Outer border of filled region
+  if (effNum !== 0) {
+    const x0 = X(0), xVal = X(effNum / effDen);
+    out += '<rect x="' + Math.min(x0, xVal) + '" y="' + y + '" width="' + Math.abs(xVal - x0) + '" height="' + h + '" fill="none" stroke="' + colorStroke + '" stroke-width="1.6"/>';
+  }
+  return out;
+}
+
+function render() {
+  const a = Number(E("aRange").value);
+  let b = Number(E("bRange").value);
+  const c = Number(E("cRange").value);
+  let d = Number(E("dRange").value);
+  if (b <= 0) { b = 1; E("bRange").value = "1"; }
+  if (d <= 0) { d = 1; E("dRange").value = "1"; }
+
+  E("aOut").textContent = fmtI(a);
+  E("bOut").textContent = String(b);
+  E("cOut").textContent = fmtI(c);
+  E("dOut").textContent = String(d);
+  E("kLabel").textContent = String(kSub);
+
+  const v1 = a / b;
+  const v2 = c / d;
+  const minUnit = Math.min(0, Math.floor(Math.min(v1, v2)));
+  const maxUnit = Math.max(1, Math.ceil(Math.max(v1, v2)));
+
+  const W = 600, padL = 28, padR = 28;
+  const X = u => padL + ((u - minUnit) / (maxUnit - minUnit)) * (W - padL - padR);
+
+  let s = "";
+  // Unit grid lines across whole figure
+  for (let u = minUnit; u <= maxUnit; u++) {
+    const x = X(u);
+    s += '<line x1="' + x + '" y1="22" x2="' + x + '" y2="180" stroke="' + (u === 0 ? C.ink : C.border) + '" stroke-width="' + (u === 0 ? 1.8 : 1) + '" ' + (u === 0 ? "" : 'stroke-dasharray="3 3"') + '/>';
+  }
+
+  s += drawBar(X, 42, 30, a, b, "#8ac8df", C.blue, "Thanh 1: " + fmtI(a * kSub) + "/" + (b * kSub) + (kSub > 1 ? " (bằng " + fmtI(a) + "/" + b + ")" : ""), kSub);
+  s += drawBar(X, 108, 30, c, d, "#b1dfce", C.green, "Thanh 2: " + fmtI(c * kSub) + "/" + (d * kSub) + (kSub > 1 ? " (bằng " + fmtI(c) + "/" + d + ")" : ""), kSub);
+
+  // Linked number line
+  const yAxis = 180;
+  s += '<line x1="' + (padL - 8) + '" y1="' + yAxis + '" x2="' + (W - padR + 8) + '" y2="' + yAxis + '" stroke="' + C.ink + '" stroke-width="1.8"/>';
+  const span = maxUnit - minUnit;
+  const labelEvery = span > 14 ? 2 : 1;
+  for (let u = minUnit; u <= maxUnit; u++) {
+    const x = X(u);
+    s += '<line x1="' + x + '" y1="' + (yAxis - 5) + '" x2="' + x + '" y2="' + (yAxis + 5) + '" stroke="' + C.ink + '" stroke-width="' + (u === 0 ? 2 : 1.1) + '"/>';
+    if ((u - minUnit) % labelEvery === 0 || u === 0 || u === 1) {
+      s += '<text x="' + x + '" y="' + (yAxis + 20) + '" font-size="11" font-weight="' + (u === 0 || u === 1 ? 700 : 400) + '" text-anchor="middle">' + fmtI(u) + '</text>';
+    }
+  }
+
+  // Guide ticks from bars to number line
+  const x1 = X(v1), x2 = X(v2);
+  s += '<line x1="' + x1 + '" y1="72" x2="' + x1 + '" y2="' + yAxis + '" stroke="' + C.blue + '" stroke-width="1.2" stroke-dasharray="3 2"/>';
+  s += '<line x1="' + x2 + '" y1="138" x2="' + x2 + '" y2="' + yAxis + '" stroke="' + C.green + '" stroke-width="1.2" stroke-dasharray="3 2"/>';
+  if (a * d === c * b) {
+    s += '<circle cx="' + x1 + '" cy="' + yAxis + '" r="6" fill="' + C.orange + '" stroke="#fff" stroke-width="1.4"/>';
+    s += '<text x="' + x1 + '" y="' + (yAxis + 36) + '" font-size="11" font-weight="700" text-anchor="middle" fill="#a85e0a">Trùng nhau</text>';
+  } else {
+    s += '<circle cx="' + x1 + '" cy="' + yAxis + '" r="5" fill="' + C.blue + '" stroke="#fff" stroke-width="1.2"/>';
+    s += '<circle cx="' + x2 + '" cy="' + yAxis + '" r="5" fill="' + C.green + '" stroke="#fff" stroke-width="1.2"/>';
+  }
+
+  E("svg").innerHTML = s;
+  E("svg").setAttribute("aria-label", "Thanh 1 biểu diễn " + fmtI(a) + "/" + b + ", thanh 2 biểu diễn " + fmtI(c) + "/" + d + " trên cùng đơn vị từ " + fmtI(minUnit) + " đến " + fmtI(maxUnit));
+
+  const ad = a * d;
+  const cb = c * b;
+  const rel = ad === cb ? "=" : ad < cb ? "<" : ">";
+  const relText = ad === cb ? "hai phân số bằng nhau (cùng một điểm trên trục số)" : ad < cb ? "phân số 1 nhỏ hơn phân số 2 (nằm bên trái trên trục số)" : "phân số 1 lớn hơn phân số 2 (nằm bên phải trên trục số)";
+
+  let html = frac(a, b) + " <strong>" + rel + "</strong> " + frac(c, d) + " — " + relText + ".";
+  html += "<br>So sánh bằng tích chéo nguyên: <strong>a × d = " + fmtI(a) + " × " + d + " = " + fmtI(ad) + "</strong>; ";
+  html += "<strong>c × b = " + fmtI(c) + " × " + b + " = " + fmtI(cb) + "</strong> (" + fmtI(ad) + " " + rel + " " + fmtI(cb) + ").";
+  if (kSub > 1) {
+    html += "<br>Nhân cả tử và mẫu với k = " + kSub + ": " + frac(a, b) + " = " + frac(a * kSub, b * kSub) + "; " + frac(c, d) + " = " + frac(c * kSub, d * kSub) + ".";
+  }
+  html += "<br><small>Giá trị thập phân tham khảo (không dùng để quyết định bằng nhau): " + fmtI(a) + "/" + b + " ≈ " + fmtDec(v1) + "; " + fmtI(c) + "/" + d + " ≈ " + fmtDec(v2) + ".</small>";
+  E("result").innerHTML = html;
+}
+
+E("aRange").addEventListener("input", render);
+E("bRange").addEventListener("input", render);
+E("cRange").addEventListener("input", render);
+E("dRange").addEventListener("input", render);
+E("btnSubdivide").addEventListener("click", () => {
+  kSub = kSub >= 4 ? 1 : kSub + 1;
+  render();
+});
+E("btnReset").addEventListener("click", () => {
+  E("aRange").value = "1";
+  E("bRange").value = "2";
+  E("cRange").value = "2";
+  E("dRange").value = "4";
+  kSub = 1;
+  document.querySelectorAll("details").forEach(d => { d.open = false; });
+  render();
+});
+
+render();
+</script>
+<nav id="ml-restored-bottom" aria-label="Bài học liên quan"><p class="ml-guidance">Quay về bài học SGK hoặc chọn một bài liên quan:</p><a data-ml-origin hidden></a><ul><li><a href="../../../../hoc-theo-lop/lop-6/chuong-vi/bai-23/" data-ml-lesson="g6-b23">Toán 6 · Bài 23. Mở rộng khái niệm phân số. Phân số bằng nhau</a></li><li><a href="../../../../hoc-theo-lop/lop-6/chuong-vi/bai-24/" data-ml-lesson="g6-b24">Toán 6 · Bài 24. So sánh phân số. Hỗn số dương</a></li></ul><a href="../../?cap=thcs">← Về danh sách Math Lab THCS</a></nav>
+<script>
+(() => {
+  const code = new URLSearchParams(location.search).get("bai");
+  const linkedLesson = [...document.querySelectorAll("[data-ml-lesson]")].find(a => a.dataset.mlLesson === code);
+  if (linkedLesson) document.querySelectorAll("[data-ml-origin]").forEach(a => {
+    a.href = linkedLesson.getAttribute("href");
+    a.textContent = "← Về " + linkedLesson.textContent;
+    a.hidden = false;
+  });
+})();
+</script>
+</body>
+</html>

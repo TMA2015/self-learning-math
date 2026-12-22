@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A08 · Tỉ lệ thuận và tỉ lệ nghịch — Math Lab THCS</title>
+<style>
+:root{color-scheme:light;--slm-bg:#fff;--slm-header:#eaf4fa;--slm-canvas:#fafdff;--slm-border:#c7dfe9;--slm-ink:#183b54;--slm-muted:#50697b;--slm-blue:#1687b4;--slm-green:#218f73;--slm-orange:#e9922a;font:16px/1.6 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:var(--slm-ink);background:var(--slm-bg)}
+*{box-sizing:border-box}
+body{margin:0;padding:10px}
+main{max-width:920px;margin:auto}
+.lab{border:1px solid var(--slm-border);border-radius:16px;overflow:hidden;background:#fff}
+header{background:var(--slm-header);padding:17px 20px}
+h1{font-size:clamp(1.3rem,2.5vw,1.7rem);line-height:1.3;margin:0 0 6px}
+p{margin:7px 0}
+.content{padding:17px 20px}
+.meta{font-size:.88rem;color:var(--slm-muted);margin:0 0 4px}
+.mode-row{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+button{font:inherit;min-height:42px;background:var(--slm-header);color:var(--slm-ink);border:1px solid var(--slm-border);border-radius:10px;padding:8px 13px;cursor:pointer}
+button[aria-pressed=true]{background:var(--slm-blue);color:#fff;border-color:var(--slm-blue)}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--slm-orange);outline-offset:2px}
+.controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px;margin:14px 0}
+label{display:block;font-weight:600}
+output{font-variant-numeric:tabular-nums;color:#126b90}
+input[type=range]{display:block;width:100%;min-height:44px;accent-color:var(--slm-blue)}
+input[type=checkbox]{accent-color:var(--slm-blue);width:18px;height:18px;vertical-align:middle}
+.check-row{margin:8px 0 12px;font-weight:600}
+.actions{margin:12px 0;display:flex;gap:8px;flex-wrap:wrap}
+.table-wrap{overflow-x:auto;margin:12px 0}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:.95rem}
+th,td{border:1px solid var(--slm-border);padding:8px 10px;text-align:center}
+th{background:var(--slm-header);font-weight:700}
+tr.is-active td{background:#eaf4fa;font-weight:700}
+.canvaswrap{border:1px solid var(--slm-border);background:var(--slm-canvas);border-radius:12px;overflow:hidden;margin-top:10px}
+svg{display:block;width:100%;height:auto;background:var(--slm-canvas);color:var(--slm-ink);font-family:inherit}
+svg text{fill:var(--slm-ink);font-family:inherit}
+.result{margin-top:12px;border:1px solid var(--slm-border);border-radius:11px;background:var(--slm-canvas);padding:12px 14px;line-height:1.65}
+details{margin:14px 0;border:1px solid var(--slm-border);border-radius:10px;padding:10px 13px}
+summary{font-weight:600;cursor:pointer;color:#15506f}
+.frac{display:inline-grid;grid-template-rows:auto auto;text-align:center;vertical-align:middle;line-height:1.15;margin:0 .15em}
+.frac>span:first-child{border-bottom:1.2px solid currentColor;padding:0 .2em}
+.frac>span:last-child{padding:0 .2em}
+[hidden]{display:none!important}
+@media(max-width:530px){body{padding:5px}header,.content{padding:13px}.controls{grid-template-columns:1fr;gap:8px}button{padding:7px 10px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<section class="lab" aria-labelledby="title">
+  <header>
+    <p class="meta">Math Lab THCS · Đại số · Lớp 7, Chương VI, Bài 22–23</p>
+    <h1 id="title">Tỉ lệ thuận và tỉ lệ nghịch</h1>
+    <p>So sánh ba mô hình quen thuộc bằng bảng giá trị, thanh biểu diễn và tỉ số y/x hoặc tích x · y.</p>
+  </header>
+  <div class="content">
+    <p><strong>Dự đoán:</strong> Nếu số bản in gấp đôi, tổng chi phí in (khi có thêm phí thiết lập ban đầu b = 5 nghìn đồng) có tăng đúng gấp đôi không?</p>
+
+    <div class="mode-row" role="group" aria-label="Chọn mô hình">
+      <button type="button" data-mode="direct" aria-pressed="true">Tỉ lệ thuận: y = k·x</button>
+      <button type="button" data-mode="inverse" aria-pressed="false">Tỉ lệ nghịch: y = k/x</button>
+      <button type="button" data-mode="linear" aria-pressed="false">Giá in: y = k·x + b</button>
+    </div>
+
+    <div class="controls">
+      <label for="kRange"><span id="kLabel">Hệ số k (nghìn đồng/bản):</span> <output id="kOut">3</output>
+        <input id="kRange" type="range" min="1" max="10" step="1" value="3">
+      </label>
+      <label for="xRange"><span id="xLabel">Giá trị x nổi bật (1 đến 20):</span> <output id="xOut">4</output>
+        <input id="xRange" type="range" min="1" max="20" step="1" value="4">
+      </label>
+      <label for="bRange" id="bWrap" hidden>Phí cố định b (nghìn đồng, b = 0 để đối chứng): <output id="bOut">5</output>
+        <input id="bRange" type="range" min="0" max="20" step="1" value="5">
+      </label>
+    </div>
+
+    <div class="table-wrap">
+      <table aria-label="Bảng cặp giá trị x, y và đại lượng kiểm tra">
+        <thead>
+          <tr>
+            <th id="thX">x</th>
+            <th id="thY">y</th>
+            <th id="thCheck">Tỉ số y / x</th>
+          </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+
+    <div class="canvaswrap">
+      <svg id="svg" viewBox="0 0 600 190" role="img" aria-label="Biểu đồ thanh so sánh giá trị y theo x"></svg>
+    </div>
+
+    <label class="check-row" for="showGraph">
+      <input type="checkbox" id="showGraph"> Tùy chọn (liên kết lớp 8): hiển thị phác họa đồ thị các điểm (x; y)
+    </label>
+    <div class="canvaswrap" id="graphWrap" hidden>
+      <svg id="gsvg" viewBox="0 0 600 200" role="img" aria-label="Phác họa đồ thị các điểm (x; y)"></svg>
+    </div>
+
+    <div id="result" class="result" aria-live="polite"></div>
+
+    <div class="actions">
+      <button type="button" id="btnReset">Đặt lại</button>
+    </div>
+
+    <p><strong>Vận dụng:</strong> Một ô tô đi quãng đường cố định 120 km. So sánh thời gian đi khi vận tốc lần lượt là 40 km/h và 60 km/h. Đây là quan hệ tỉ lệ thuận hay tỉ lệ nghịch?</p>
+    <details>
+      <summary>Đối chiếu</summary>
+      <p>Với vận tốc 40 km/h, thời gian là 120 ÷ 40 = <strong>3 giờ</strong>. Với vận tốc 60 km/h, thời gian là 120 ÷ 60 = <strong>2 giờ</strong>. Tích vận tốc × thời gian luôn bằng <strong>120</strong> (không đổi) nên đây là <strong>tỉ lệ nghịch</strong>.</p>
+    </details>
+
+    <p><strong>Kết luận:</strong> Hai đại lượng <strong>tỉ lệ thuận</strong> khi tỉ số <span class="frac"><span>y</span><span>x</span></span> = k không đổi (y = kx). Hai đại lượng <strong>tỉ lệ nghịch</strong> khi tích x · y = k không đổi (y = <span class="frac"><span>k</span><span>x</span></span>, với x ≠ 0). Chỉ thấy “x tăng thì y tăng” là chưa đủ kết luận tỉ lệ thuận — ví dụ giá in y = 3x + 5 có x tăng thì y tăng nhưng tỉ số y/x thay đổi.</p>
+  </div>
+</section>
+</main>
+<script>
+"use strict";
+const E = id => document.getElementById(id);
+const C = { blue: "#1687b4", green: "#218f73", orange: "#e9922a", ink: "#183b54", muted: "#50697b", border: "#c7dfe9" };
+const fmt = n => new Intl.NumberFormat("vi-VN", { maximumFractionDigits: 2 }).format(Object.is(n, -0) ? 0 : n);
+
+let mode = "direct";
+const INVERSE_K = [12, 24, 36, 48, 60, 120];
+
+function getSampleX(highlightX, isInv) {
+  let base = isInv ? [1, 2, 3, 4, 6] : [1, 2, 4, 5];
+  if (isInv && Number(E("kRange").value) === 5) base = [20, 30, 40, 60]; // k=120
+  const set = new Set(base);
+  set.add(highlightX);
+  return Array.from(set).sort((a, b) => a - b).slice(0, 5);
+}
+
+function render() {
+  const isInv = mode === "inverse";
+  const isLin = mode === "linear";
+  E("bWrap").hidden = !isLin;
+
+  let k, b = 0, xVal;
+  if (isInv) {
+    E("kRange").min = "0";
+    E("kRange").max = String(INVERSE_K.length - 1);
+    const idx = Math.min(INVERSE_K.length - 1, Math.max(0, Number(E("kRange").value)));
+    k = INVERSE_K[idx];
+    E("kLabel").textContent = "Quãng đường k (km):";
+    E("kOut").textContent = k + " km";
+    E("xLabel").textContent = "Vận tốc x (km/h, > 0):";
+    E("xRange").min = k === 120 ? "20" : "1";
+    E("xRange").max = k === 120 ? "120" : "20";
+    E("xRange").step = k === 120 ? "10" : "1";
+    xVal = Math.max(1, Number(E("xRange").value));
+  } else {
+    E("kRange").min = "1";
+    E("kRange").max = "10";
+    k = Math.min(10, Math.max(1, Number(E("kRange").value)));
+    E("kLabel").textContent = "Hệ số k (nghìn đồng/bản):";
+    E("kOut").textContent = String(k);
+    E("xLabel").textContent = "Số bản in x (1 đến 20):";
+    E("xRange").min = "1";
+    E("xRange").max = "20";
+    E("xRange").step = "1";
+    xVal = Math.min(20, Math.max(1, Number(E("xRange").value)));
+    if (isLin) {
+      b = Number(E("bRange").value);
+      E("bOut").textContent = b + " nghìn";
+    }
+  }
+  E("xOut").textContent = isInv ? xVal + " km/h" : xVal + " bản";
+
+  const calcY = x => isInv ? k / x : k * x + b;
+
+  // Header labels
+  if (isInv) {
+    E("thX").textContent = "Vận tốc x (km/h)";
+    E("thY").textContent = "Thời gian y (giờ)";
+    E("thCheck").textContent = "Tích x · y (km)";
+  } else {
+    E("thX").textContent = "Số bản x";
+    E("thY").textContent = "Chi phí y (nghìn đ)";
+    E("thCheck").textContent = "Tỉ số y / x";
+  }
+
+  let xs = isInv && k === 120 ? [20, 30, 40, 60] : isInv ? [1, 2, 3, 4, 6] : [1, 2, 4, 8];
+  if (!xs.includes(xVal)) xs.push(xVal);
+  xs.sort((a, b2) => a - b2);
+  if (xs.length > 5) xs = [...xs.filter(x => x !== xVal).slice(0, 4), xVal].sort((a,b) => a-b);
+
+  const pairs = xs.map(x => ({ x, y: calcY(x) }));
+
+  // Build table
+  let tb = "";
+  for (const row of pairs) {
+    const chk = isInv ? row.x * row.y : row.y / row.x;
+    tb += '<tr class="' + (row.x === xVal ? "is-active" : "") + '"><td>' + fmt(row.x) + '</td><td>' + fmt(row.y) + '</td><td>' + fmt(chk) + '</td></tr>';
+  }
+  E("tbody").innerHTML = tb;
+
+  // Bar chart SVG
+  const maxY = Math.max(1, ...pairs.map(p => p.y));
+  const barW = 68;
+  const gap = (520 - pairs.length * barW) / (pairs.length + 1);
+  let s = '<line x1="40" y1="150" x2="560" y2="150" stroke="' + C.ink + '" stroke-width="1.5"/>';
+  pairs.forEach((p, idx) => {
+    const x = 40 + gap + idx * (barW + gap);
+    const h = (p.y / maxY) * 110;
+    const y = 150 - h;
+    const isAct = p.x === xVal;
+    const fill = isAct ? "#f5ce95" : isInv ? "#b1dfce" : "#8ac8df";
+    const stroke = isAct ? C.orange : isInv ? C.green : C.blue;
+    s += '<rect x="' + x + '" y="' + y + '" width="' + barW + '" height="' + h + '" rx="4" fill="' + fill + '" stroke="' + stroke + '" stroke-width="1.6"/>';
+    s += '<text x="' + (x + barW / 2) + '" y="' + (y - 6) + '" font-size="11.5" font-weight="700" text-anchor="middle">' + fmt(p.y) + '</text>';
+    s += '<text x="' + (x + barW / 2) + '" y="170" font-size="11.5" font-weight="600" text-anchor="middle">x = ' + fmt(p.x) + '</text>';
+  });
+  E("svg").innerHTML = s;
+
+  // Optional grade 8 graph
+  const showG = E("showGraph").checked;
+  E("graphWrap").hidden = !showG;
+  if (showG) {
+    const gx0 = 48, gx1 = 560, gy0 = 170, gy1 = 22;
+    const maxGX = Math.max(...pairs.map(p => p.x));
+    const maxGY = Math.max(...pairs.map(p => p.y));
+    const PX = x => gx0 + (x / maxGX) * (gx1 - gx0);
+    const PY = y => gy0 - (y / maxGY) * (gy0 - gy1);
+    let gs = '<line x1="' + gx0 + '" y1="' + gy0 + '" x2="' + gx1 + '" y2="' + gy0 + '" stroke="' + C.ink + '" stroke-width="1.4"/>';
+    gs += '<line x1="' + gx0 + '" y1="' + gy0 + '" x2="' + gx0 + '" y2="' + gy1 + '" stroke="' + C.ink + '" stroke-width="1.4"/>';
+    const curveX = isInv ? Array.from({length:121},(_,i)=>pairs[0].x+(maxGX-pairs[0].x)*i/120) : [0,maxGX];
+    const pathPts = curveX.map(x=>PX(x)+","+PY(calcY(x))).join(" ");
+    gs += '<polyline points="' + pathPts + '" fill="none" stroke="' + (isInv ? C.green : C.blue) + '" stroke-width="2" stroke-dasharray="4 3"/>';
+    for (const p of pairs) {
+      gs += '<circle cx="' + PX(p.x) + '" cy="' + PY(p.y) + '" r="' + (p.x === xVal ? 6 : 4.5) + '" fill="' + (p.x === xVal ? C.orange : C.blue) + '"/>';
+      gs += '<text x="' + PX(p.x) + '" y="' + (PY(p.y) - 9) + '" font-size="10.5" text-anchor="middle">(' + fmt(p.x) + '; ' + fmt(p.y) + ')</text>';
+    }
+    gs += '<text x="' + gx1 + '" y="' + (gy0 + 18) + '" font-size="11" text-anchor="end">x</text>';
+    gs += '<text x="' + (gx0 - 10) + '" y="' + (gy1 + 6) + '" font-size="11" text-anchor="end">y</text>';
+    E("gsvg").innerHTML = gs;
+  }
+
+  // Explanation text
+  const y2 = calcY(2), y4 = calcY(4);
+  if (mode === "direct") {
+    E("result").innerHTML = "Công thức: <strong>y = " + k + "x</strong>. Tỉ số y / x luôn bằng <strong>" + k + "</strong> (không đổi).<br>" +
+      "Kiểm tra khi x gấp đôi (từ 2 lên 4): y tăng từ <strong>" + fmt(y2) + "</strong> lên <strong>" + fmt(y4) + "</strong> (đúng gấp đôi). → <strong>Tỉ lệ thuận.</strong>";
+  } else if (mode === "inverse") {
+    E("result").innerHTML = "Công thức: <strong>y = " + k + " / x</strong> (x &gt; 0). Tích x · y luôn bằng <strong>" + k + "</strong> (không đổi).<br>" +
+      "Khi tốc độ tăng lên, thời gian đi giảm xuống tương ứng để giữ nguyên quãng đường " + k + " km. → <strong>Tỉ lệ nghịch.</strong>";
+  } else {
+    const isProp = b === 0;
+    E("result").innerHTML = "Công thức: <strong>y = " + k + "x" + (b > 0 ? " + " + b : "") + "</strong> (nghìn đồng).<br>" +
+      "Khi x gấp đôi (từ 2 lên 4): y tăng từ <strong>" + fmt(y2) + "</strong> lên <strong>" + fmt(y4) + "</strong>. " +
+      (isProp
+        ? "Vì b = 0 nên y đúng gấp đôi — đây là <strong>trường hợp đối chứng tỉ lệ thuận</strong>."
+        : "Tỉ số y/x giảm dần (từ " + fmt(y2 / 2) + " xuống " + fmt(y4 / 4) + ") → <strong>không phải tỉ lệ thuận</strong> dù cả hai cùng tăng!");
+  }
+}
+
+document.querySelectorAll("[data-mode]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    mode = btn.dataset.mode;
+    document.querySelectorAll("[data-mode]").forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
+    if (mode === "inverse") {
+      E("kRange").min = "0";
+      E("kRange").max = String(INVERSE_K.length - 1);
+      E("kRange").value = "5"; // 120
+      E("xRange").min = "20";
+      E("xRange").max = "120";
+      E("xRange").step = "10";
+      E("xRange").value = "40";
+    } else {
+      E("kRange").min = "1";
+      E("kRange").max = "10";
+      E("kRange").value = "3";
+      E("xRange").min = "1";
+      E("xRange").max = "20";
+      E("xRange").step = "1";
+      E("xRange").value = "4";
+    }
+    render();
+  });
+});
+["kRange", "xRange", "bRange", "showGraph"].forEach(id => {
+  E(id).addEventListener("input", render);
+  E(id).addEventListener("change", render);
+});
+E("btnReset").addEventListener("click", () => {
+  mode = "direct";
+  document.querySelectorAll("[data-mode]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.mode === "direct")));
+  E("kRange").min = "1";
+  E("kRange").max = "10";
+  E("kRange").value = "3";
+  E("xRange").min = "1";
+  E("xRange").max = "20";
+  E("xRange").step = "1";
+  E("xRange").value = "4";
+  E("bRange").value = "5";
+  E("showGraph").checked = false;
+  document.querySelectorAll("details").forEach(d => { d.open = false; });
+  render();
+});
+
+render();
+</script>
+</body>
+</html>

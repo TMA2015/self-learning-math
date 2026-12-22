@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="vi">
+<head><meta http-equiv='Content-Security-Policy' content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'"><style>[data-ml-origin][hidden]{display:none!important}[data-ml-origin]:not([hidden]){display:flex!important}</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>C05 · Hàm số bậc nhất — Math Lab THCS</title>
+<style>
+:root{color-scheme:light;--slm-bg:#fff;--slm-header:#eaf4fa;--slm-canvas:#fafdff;--slm-border:#c7dfe9;--slm-ink:#183b54;--slm-muted:#50697b;--slm-blue:#1687b4;--slm-green:#218f73;--slm-orange:#e9922a;font:16px/1.6 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:var(--slm-ink);background:var(--slm-bg)}
+*{box-sizing:border-box}
+body{margin:0;padding:10px}
+main{max-width:920px;margin:auto}
+.lab{border:1px solid var(--slm-border);border-radius:16px;overflow:hidden;background:#fff}
+header{background:var(--slm-header);padding:17px 20px}
+h1{font-size:clamp(1.3rem,2.5vw,1.7rem);line-height:1.3;margin:0 0 6px}
+p{margin:7px 0}
+.content{padding:17px 20px}
+.meta{font-size:.88rem;color:var(--slm-muted);margin:0 0 4px}
+button{font:inherit;min-height:42px;background:var(--slm-header);color:var(--slm-ink);border:1px solid var(--slm-border);border-radius:10px;padding:7px 12px;cursor:pointer}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--slm-orange);outline-offset:2px}
+.controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px;margin:12px 0}
+label{display:block;font-weight:600}
+output{font-variant-numeric:tabular-nums;color:#126b90}
+input[type=range]{display:block;width:100%;min-height:42px;accent-color:var(--slm-blue)}
+.actions{margin:10px 0;display:flex;gap:8px;flex-wrap:wrap}
+.canvaswrap{border:1px solid var(--slm-border);background:var(--slm-canvas);border-radius:12px;overflow:hidden}
+svg{display:block;width:100%;height:auto;background:var(--slm-canvas);color:var(--slm-ink);font-family:inherit}
+svg text{fill:var(--slm-ink);font-family:inherit}
+table{width:100%;border-collapse:collapse;margin-top:10px;font-variant-numeric:tabular-nums;font-size:.94rem}
+th,td{border:1px solid var(--slm-border);padding:6px 8px;text-align:center}
+th{background:var(--slm-header)}
+.result{margin-top:12px;border:1px solid var(--slm-border);border-radius:11px;background:var(--slm-canvas);padding:12px 14px;line-height:1.65}
+details{margin:14px 0;border:1px solid var(--slm-border);border-radius:10px;padding:10px 13px}
+summary{font-weight:600;cursor:pointer;color:#15506f}
+@media(max-width:530px){body{padding:5px}header,.content{padding:13px}.controls{grid-template-columns:1fr;gap:8px}button{padding:7px 10px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+
+<style id="ml-restored-viewer-css">
+#ml-restored-top, #ml-restored-bottom {
+  box-sizing:border-box; width:min(1120px, 100%); margin:0 auto 16px;
+  padding:14px 18px; color:#183b54; background:#f5f9ff;
+  border:1px solid #c9dbea; border-radius:12px;
+  font:400 16px/1.6 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+}
+#ml-restored-top .ml-kicker {margin:12px 0 4px;color:#3254a0;font-size:.8rem;font-weight:700;letter-spacing:.035em}
+#ml-restored-top .ml-heading {margin:4px 0;color:#183b54;font-size:clamp(1.2rem,2.4vw,1.65rem);line-height:1.35;font-weight:750}
+#ml-restored-top .ml-description {margin:6px 0 2px;color:#36566b;font-size:1rem;line-height:1.6}
+#ml-restored-top a, #ml-restored-bottom a {display:inline-flex;align-items:center;min-height:44px;
+  color:#175d91;text-decoration:underline;font-weight:700;overflow-wrap:anywhere}
+#ml-restored-top a:focus-visible, #ml-restored-bottom a:focus-visible {
+  outline:3px solid #e9922a;outline-offset:3px}
+#ml-restored-bottom {margin:18px auto 26px}
+#ml-restored-bottom .ml-guidance {font-size:.9rem;margin:0 0 8px;color:#36566b}
+@media(max-width:600px) {
+ #ml-restored-top, #ml-restored-bottom {padding:10px 12px;margin-bottom:10px}
+}
+</style>
+</head>
+<body><nav id="ml-restored-top" aria-label="Điều hướng Math Lab" data-ml-restored-full-page="true" data-math-lab-model="C05"><a data-ml-origin hidden></a><a href="../../?cap=thcs">← Về tổng quan Math Lab THCS</a></nav>
+<main>
+<section class="lab" aria-labelledby="title">
+  <header>
+    <p class="meta">Math Lab THCS · Đại số · Lớp 8, Chương VII, Bài 27–29</p>
+    <h1 id="title">Hàm số bậc nhất</h1>
+    <p>Thay đổi hệ số góc a và tung độ gốc b trên hệ trục có cùng tỷ lệ x, y để quan sát độ dốc, tam giác Δx–Δy và hai giao điểm với trục tọa độ.</p>
+  </header>
+  <div class="content">
+    <p><strong>Dự đoán:</strong> Khi đổi dấu a mà giữ nguyên b, đồ thị đường thẳng thay đổi như thế nào? Hệ số b cho ta biết tọa độ giao điểm với trục nào?</p>
+
+    <div class="controls">
+      <label for="aRange">Hệ số góc a (−4 đến 4): <output id="aOut">2</output>
+        <input id="aRange" type="range" min="-4" max="4" step="1" value="2">
+      </label>
+      <label for="bRange">Hệ số tự do b (−6 đến 6): <output id="bOut">3</output>
+        <input id="bRange" type="range" min="-6" max="6" step="1" value="3">
+      </label>
+    </div>
+
+    <div class="actions">
+      <button type="button" data-pre="2,3">y = 2x + 3</button>
+      <button type="button" data-pre="-2,3">y = −2x + 3</button>
+      <button type="button" data-pre="0,3">y = 3 (hàm hằng)</button>
+      <button type="button" data-pre="2,0">y = 2x (qua O)</button>
+      <button type="button" id="btnTaxi">Ví dụ cước xe (x ≥ 0)</button>
+      <button type="button" id="btnReset">Đặt lại</button>
+    </div>
+
+    <div class="canvaswrap">
+      <svg id="svg" viewBox="0 0 600 320" role="img" aria-label="Hệ trục tọa độ có cùng tỷ lệ hai trục và đồ thị đường thẳng y = ax + b"></svg>
+    </div>
+
+    <div id="tableWrap"></div>
+    <div id="result" class="result" aria-live="polite"></div>
+
+    <p><strong>Vận dụng:</strong> Với hàm số y = 2x + 3, tính y khi x = 4 và tìm tọa độ giao điểm của đồ thị với trục tung Oy và trục hoành Ox.</p>
+    <details>
+      <summary>Đối chiếu</summary>
+      <p>Khi x = 4: y = 2 × 4 + 3 = <strong>11</strong>. Giao trục tung Oy (x = 0): <strong>(0; 3)</strong>. Giao trục hoành Ox (y = 0): 2x + 3 = 0 ⇒ x = −1,5, tọa độ <strong>(−1,5; 0)</strong>.</p>
+    </details>
+
+    <p><strong>Kết luận:</strong> Hàm số <strong>y = ax + b</strong> với <strong>a ≠ 0</strong> là hàm số bậc nhất. Hệ số góc <strong>a = Δy / Δx</strong> quyết định độ dốc (a &gt; 0 đồng biến, a &lt; 0 nghịch biến). Hệ số <strong>b</strong> là tung độ giao điểm với trục tung Oy: (0; b) — <em>không phải</em> hoành độ giao trục hoành Ox. Khi a = 0, đồ thị nằm ngang và là <strong>hàm hằng</strong>.</p>
+  </div>
+</section>
+</main>
+<script>
+"use strict";
+const E = id => document.getElementById(id);
+const C = { blue: "#1687b4", green: "#218f73", orange: "#e9922a", ink: "#183b54", muted: "#50697b", border: "#c7dfe9" };
+const fmt = n => new Intl.NumberFormat("vi-VN", { maximumFractionDigits: 2 }).format(Object.is(n, -0) ? 0 : n);
+const fmtI = n => n < 0 ? "−" + Math.abs(n) : String(n);
+
+let taxiMode = false;
+
+function eqStr(a, b) {
+  if (a === 0) return "y = " + fmtI(b);
+  const sA = a === 1 ? "x" : a === -1 ? "−x" : fmtI(a) + "x";
+  return "y = " + sA + (b === 0 ? "" : b > 0 ? " + " + b : " − " + Math.abs(b));
+}
+
+function render() {
+  const a = Number(E("aRange").value);
+  const b = Number(E("bRange").value);
+  E("aOut").textContent = fmtI(a);
+  E("bOut").textContent = fmtI(b);
+
+  // Equal scale on x and y axes
+  const s = 18;
+  const cx = 300, cy = 176;
+  const X = x => cx + x * s;
+  const Y = y => cy - y * s;
+
+  let svg = '<defs><clipPath id="clipC05"><rect x="40" y="14" width="520" height="292"/></clipPath></defs>';
+  for (let n = -14; n <= 14; n++) {
+    svg += '<line x1="' + X(n) + '" y1="14" x2="' + X(n) + '" y2="306" stroke="' + C.border + '" stroke-width="0.65"/>';
+  }
+  for (let n = -7; n <= 8; n++) {
+    svg += '<line x1="40" y1="' + Y(n) + '" x2="560" y2="' + Y(n) + '" stroke="' + C.border + '" stroke-width="0.65"/>';
+  }
+  svg += '<line x1="40" y1="' + Y(0) + '" x2="560" y2="' + Y(0) + '" stroke="' + C.ink + '" stroke-width="1.6"/>';
+  svg += '<line x1="' + X(0) + '" y1="14" x2="' + X(0) + '" y2="306" stroke="' + C.ink + '" stroke-width="1.6"/>';
+  for (let n = -12; n <= 12; n += 2) {
+    if (n === 0) continue;
+    svg += '<text x="' + X(n) + '" y="' + (Y(0) + 14) + '" font-size="10" text-anchor="middle">' + fmtI(n) + '</text>';
+  }
+  for (let n = -6; n <= 8; n += 2) {
+    if (n === 0) continue;
+    svg += '<text x="' + (X(0) - 8) + '" y="' + (Y(n) + 4) + '" font-size="10" text-anchor="end">' + fmtI(n) + '</text>';
+  }
+  svg += '<text x="566" y="' + (Y(0) + 4) + '" font-size="12" font-weight="700">x</text>';
+  svg += '<text x="' + (X(0) + 8) + '" y="22" font-size="12" font-weight="700">y</text>';
+
+  const xMin = taxiMode ? 0 : -14;
+  svg += '<g clip-path="url(#clipC05)">';
+  svg += '<line x1="' + X(xMin) + '" y1="' + Y(a * xMin + b) + '" x2="' + X(14) + '" y2="' + Y(a * 14 + b) + '" stroke="' + C.blue + '" stroke-width="2.6"/>';
+  // Slope triangle Δx = 1, Δy = a
+  if (a !== 0) {
+    svg += '<polyline points="' + X(0) + ',' + Y(b) + ' ' + X(1) + ',' + Y(b) + ' ' + X(1) + ',' + Y(b + a) + '" fill="none" stroke="' + C.orange + '" stroke-width="2" stroke-dasharray="4 3"/>';
+    svg += '<text x="' + X(0.5) + '" y="' + (Y(b) + (a > 0 ? 13 : -6)) + '" font-size="10" font-weight="700" text-anchor="middle" fill="#a85e0a">Δx=1</text>';
+    svg += '<text x="' + (X(1) + 5) + '" y="' + Y(b + a / 2) + '" font-size="10" font-weight="700" fill="#a85e0a">Δy=' + fmtI(a) + '</text>';
+  }
+  // y-intercept
+  svg += '<circle cx="' + X(0) + '" cy="' + Y(b) + '" r="5" fill="' + C.green + '" stroke="#fff" stroke-width="1.2"/>';
+  // x-intercept
+  if (a !== 0 && !taxiMode) {
+    const xInt = -b / a;
+    svg += '<circle cx="' + X(xInt) + '" cy="' + Y(0) + '" r="5" fill="' + C.orange + '" stroke="#fff" stroke-width="1.2"/>';
+  }
+  svg += '</g>';
+  E("svg").innerHTML = svg;
+
+  const xs = taxiMode ? [0, 1, 2, 3, 4] : [-2, -1, 0, 1, 4];
+  let tb = '<table><thead><tr><th>x</th>' + xs.map(x => '<th>' + fmtI(x) + '</th>').join("") + '</tr></thead>';
+  tb += '<tbody><tr><td><strong>y</strong></td>' + xs.map(x => '<td>' + fmtI(a * x + b) + '</td>').join("") + '</tr></tbody></table>';
+  E("tableWrap").innerHTML = tb;
+
+  const xIntStr = taxiMode && -b/a < 0 ? "không cắt Ox trong miền x ≥ 0" : a === 0 ? (b === 0 ? "trùng trục Ox" : "không cắt Ox") : "(" + fmt(-b / a) + "; 0)";
+  E("result").innerHTML =
+    "Đường thẳng: <strong>" + eqStr(a, b) + "</strong>" +
+    (taxiMode ? " (mô hình cước xe minh họa với x ≥ 0)" : "") + ".<br>" +
+    (a === 0
+      ? "<strong>a = 0: hàm hằng</strong> (đường thẳng nằm ngang), <em>không phải</em> hàm số bậc nhất theo định nghĩa SGK."
+      : (a > 0 ? "<strong>a &gt; 0:</strong> hàm số đồng biến (đường đi lên)." : "<strong>a &lt; 0:</strong> hàm số nghịch biến (đường đi xuống).")) +
+    "<br>Giao trục tung Oy: <strong>(0; " + fmtI(b) + ")</strong> · Giao trục hoành Ox: <strong>" + xIntStr + "</strong>.";
+}
+
+["aRange", "bRange"].forEach(id => E(id).addEventListener("input", () => { taxiMode = false; render(); }));
+document.querySelectorAll("[data-pre]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    taxiMode = false;
+    const [a, b] = btn.dataset.pre.split(",");
+    E("aRange").value = a;
+    E("bRange").value = b;
+    render();
+  });
+});
+E("btnTaxi").addEventListener("click", () => {
+  taxiMode = true;
+  E("aRange").value = "2";
+  E("bRange").value = "3";
+  render();
+});
+E("btnReset").addEventListener("click", () => {
+  taxiMode = false;
+  E("aRange").value = "2";
+  E("bRange").value = "3";
+  document.querySelectorAll("details").forEach(d => { d.open = false; });
+  render();
+});
+
+render();
+</script>
+<nav id="ml-restored-bottom" aria-label="Bài học liên quan"><p class="ml-guidance">Quay về bài học SGK hoặc chọn một bài liên quan:</p><a data-ml-origin hidden></a><ul><li><a href="../../../../hoc-theo-lop/lop-8/chuong-vii/bai-27/" data-ml-lesson="g8-b27">Toán 8 · Bài 27. Khái niệm hàm số và đồ thị của hàm số</a></li><li><a href="../../../../hoc-theo-lop/lop-8/chuong-vii/bai-28/" data-ml-lesson="g8-b28">Toán 8 · Bài 28. Hàm số bậc nhất và đồ thị của hàm số bậc nhất</a></li><li><a href="../../../../hoc-theo-lop/lop-8/chuong-vii/bai-29/" data-ml-lesson="g8-b29">Toán 8 · Bài 29. Hệ số góc của đường thẳng</a></li></ul><a href="../../?cap=thcs">← Về danh sách Math Lab THCS</a></nav>
+<script>
+(() => {
+  const code = new URLSearchParams(location.search).get("bai");
+  const linkedLesson = [...document.querySelectorAll("[data-ml-lesson]")].find(a => a.dataset.mlLesson === code);
+  if (linkedLesson) document.querySelectorAll("[data-ml-origin]").forEach(a => {
+    a.href = linkedLesson.getAttribute("href");
+    a.textContent = "← Về " + linkedLesson.textContent;
+    a.hidden = false;
+  });
+})();
+</script>
+</body>
+</html>

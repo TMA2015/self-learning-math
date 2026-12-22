@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="vi">
+<head><meta http-equiv='Content-Security-Policy' content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'"><style>[data-ml-origin][hidden]{display:none!important}[data-ml-origin]:not([hidden]){display:flex!important}</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>B05 · Ba cạnh có tạo thành tam giác? — Math Lab THCS</title>
+<style>
+:root{color-scheme:light;--slm-bg:#fff;--slm-header:#eaf4fa;--slm-canvas:#fafdff;--slm-border:#c7dfe9;--slm-ink:#183b54;--slm-muted:#50697b;--slm-blue:#1687b4;--slm-green:#218f73;--slm-orange:#e9922a;font:16px/1.6 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:var(--slm-ink);background:var(--slm-bg)}
+*{box-sizing:border-box}
+body{margin:0;padding:10px}
+main{max-width:920px;margin:auto}
+.lab{border:1px solid var(--slm-border);border-radius:16px;overflow:hidden;background:#fff}
+header{background:var(--slm-header);padding:17px 20px}
+h1{font-size:clamp(1.3rem,2.5vw,1.7rem);line-height:1.3;margin:0 0 6px}
+p{margin:7px 0}
+.content{padding:17px 20px}
+.meta{font-size:.88rem;color:var(--slm-muted);margin:0 0 4px}
+button{font:inherit;min-height:42px;background:var(--slm-header);color:var(--slm-ink);border:1px solid var(--slm-border);border-radius:10px;padding:7px 12px;cursor:pointer}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--slm-orange);outline-offset:2px}
+.controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 14px;margin:12px 0}
+label{display:block;font-weight:600}
+output{font-variant-numeric:tabular-nums;color:#126b90}
+input[type=range]{display:block;width:100%;min-height:42px;accent-color:var(--slm-blue)}
+.actions{margin:10px 0;display:flex;gap:8px;flex-wrap:wrap}
+.canvaswrap{border:1px solid var(--slm-border);background:var(--slm-canvas);border-radius:12px;overflow:hidden}
+svg{display:block;width:100%;height:auto;background:var(--slm-canvas);color:var(--slm-ink);font-family:inherit}
+svg text{fill:var(--slm-ink);font-family:inherit}
+table{width:100%;border-collapse:collapse;margin-top:12px;font-variant-numeric:tabular-nums;font-size:.95rem}
+th,td{border:1px solid var(--slm-border);padding:7px 10px;text-align:center}
+th{background:var(--slm-header)}
+.result{margin-top:12px;border:1px solid var(--slm-border);border-radius:11px;background:var(--slm-canvas);padding:12px 14px;line-height:1.65}
+.warn{color:#9a3412;background:#fff4eb;border-color:#e9922a}
+details{margin:14px 0;border:1px solid var(--slm-border);border-radius:10px;padding:10px 13px}
+summary{font-weight:600;cursor:pointer;color:#15506f}
+@media(max-width:600px){.controls{grid-template-columns:1fr;gap:8px}}
+@media(max-width:530px){body{padding:5px}header,.content{padding:13px}button{padding:7px 10px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+
+<style id="ml-restored-viewer-css">
+#ml-restored-top, #ml-restored-bottom {
+  box-sizing:border-box; width:min(1120px, 100%); margin:0 auto 16px;
+  padding:14px 18px; color:#183b54; background:#f5f9ff;
+  border:1px solid #c9dbea; border-radius:12px;
+  font:400 16px/1.6 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+}
+#ml-restored-top .ml-kicker {margin:12px 0 4px;color:#3254a0;font-size:.8rem;font-weight:700;letter-spacing:.035em}
+#ml-restored-top .ml-heading {margin:4px 0;color:#183b54;font-size:clamp(1.2rem,2.4vw,1.65rem);line-height:1.35;font-weight:750}
+#ml-restored-top .ml-description {margin:6px 0 2px;color:#36566b;font-size:1rem;line-height:1.6}
+#ml-restored-top a, #ml-restored-bottom a {display:inline-flex;align-items:center;min-height:44px;
+  color:#175d91;text-decoration:underline;font-weight:700;overflow-wrap:anywhere}
+#ml-restored-top a:focus-visible, #ml-restored-bottom a:focus-visible {
+  outline:3px solid #e9922a;outline-offset:3px}
+#ml-restored-bottom {margin:18px auto 26px}
+#ml-restored-bottom .ml-guidance {font-size:.9rem;margin:0 0 8px;color:#36566b}
+@media(max-width:600px) {
+ #ml-restored-top, #ml-restored-bottom {padding:10px 12px;margin-bottom:10px}
+}
+</style>
+</head>
+<body><nav id="ml-restored-top" aria-label="Điều hướng Math Lab" data-ml-restored-full-page="true" data-math-lab-model="B05"><a data-ml-origin hidden></a><a href="../../?cap=thcs">← Về tổng quan Math Lab THCS</a></nav>
+<main>
+<section class="lab" aria-labelledby="title">
+  <header>
+    <p class="meta">Math Lab THCS · Hình học · Lớp 7, Chương IX, Bài 31–33</p>
+    <h1 id="title">Ba cạnh có tạo thành tam giác?</h1>
+    <p>Cố định đoạn đáy c và quay hai compa bán kính a, b để kiểm tra khi nào hai cung tròn cắt nhau tạo thành tam giác.</p>
+  </header>
+  <div class="content">
+    <p><strong>Dự đoán:</strong> Hai que ngắn có tổng độ dài đúng bằng que dài (ví dụ 1, 2 và 3) có ghép thành được một tam giác không?</p>
+
+    <div class="controls">
+      <label for="aRange">Cạnh a (1 đến 12): <output id="aOut">3</output>
+        <input id="aRange" type="range" min="1" max="12" step="0.5" value="3">
+      </label>
+      <label for="bRange">Cạnh b (1 đến 12): <output id="bOut">4</output>
+        <input id="bRange" type="range" min="1" max="12" step="0.5" value="4">
+      </label>
+      <label for="cRange">Cạnh đáy c (1 đến 12): <output id="cOut">5</output>
+        <input id="cRange" type="range" min="1" max="12" step="0.5" value="5">
+      </label>
+    </div>
+
+    <div class="actions">
+      <button type="button" data-pre="3,4,5">3; 4; 5</button>
+      <button type="button" data-pre="4,7,11">4; 7; 11</button>
+      <button type="button" data-pre="4,7,10">4; 7; 10</button>
+      <button type="button" data-pre="1,2,3">1; 2; 3 (bẹt)</button>
+      <button type="button" data-pre="2,2,5">2; 2; 5 (không cắt)</button>
+      <button type="button" id="btnReset">Đặt lại</button>
+    </div>
+
+    <div class="canvaswrap">
+      <svg id="svg" viewBox="0 0 600 280" role="img" aria-label="Đoạn đáy c và hai đường tròn bán kính a, b để kiểm tra bất đẳng thức tam giác"></svg>
+    </div>
+
+    <table aria-label="So sánh cạnh lớn nhất và tổng hai cạnh còn lại">
+      <thead>
+        <tr>
+          <th>Cạnh lớn nhất (L)</th>
+          <th>Tổng hai cạnh còn lại</th>
+          <th>So sánh</th>
+          <th>Kết luận</th>
+        </tr>
+      </thead>
+      <tbody id="tbody"></tbody>
+    </table>
+
+    <div id="result" class="result" aria-live="polite"></div>
+
+    <p><strong>Vận dụng:</strong> Bộ ba cạnh (4; 7; 11) và (4; 7; 10) — bộ nào tạo thành tam giác? Hãy giải thích trước khi thử trên mô hình.</p>
+    <details>
+      <summary>Đối chiếu</summary>
+      <p>Với (4; 7; 11): 4 + 7 = 11 (bằng nhau, hai đoạn thẳng nằm bẹt trên cạnh 11) → <strong>không tạo thành tam giác</strong>. Với (4; 7; 10): 4 + 7 = 11 &gt; 10 → <strong>tạo thành tam giác</strong>.</p>
+    </details>
+
+    <p><strong>Kết luận:</strong> Ba đoạn thẳng có độ dài a, b, c tạo thành một tam giác khi và chỉ khi <strong>cạnh lớn nhất nhỏ hơn tổng hai cạnh còn lại</strong> (L &lt; S<sub>2</sub>, dấu bất đẳng thức nghiêm). Nếu L = S<sub>2</sub> ta chỉ được một đoạn thẳng bẹt (suy biến), không phải tam giác. Thứ tự nhập ba cạnh không làm thay đổi kết luận.</p>
+  </div>
+</section>
+</main>
+<script>
+"use strict";
+const E = id => document.getElementById(id);
+const C = { blue: "#1687b4", green: "#218f73", orange: "#e9922a", ink: "#183b54", muted: "#50697b", border: "#c7dfe9" };
+const fmt = n => new Intl.NumberFormat("vi-VN", { maximumFractionDigits: 2 }).format(Object.is(n, -0) ? 0 : n);
+
+function render() {
+  const a = Number(E("aRange").value);
+  const b = Number(E("bRange").value);
+  const c = Number(E("cRange").value);
+  E("aOut").textContent = fmt(a);
+  E("bOut").textContent = fmt(b);
+  E("cOut").textContent = fmt(c);
+
+  const sorted = [a, b, c].sort((x, y) => x - y);
+  const L = sorted[2];
+  const S2 = sorted[0] + sorted[1];
+  const EPS = 1e-9;
+
+  let status = "ok";
+  if (Math.abs(L - S2) < EPS) status = "deg";
+  else if (L > S2) status = "no";
+
+  // Fit base c and both circles comfortably inside SVG
+  const maxSpanX = Math.max(c, b + c + a, 2 * Math.max(a, b));
+  const spanReal = Math.max(c + 2 * Math.max(a, b) * 0.4, c * 1.4, 2 * Math.max(a, b) + 1);
+  const k = Math.min(480 / Math.max(c + 2, 1), 220 / Math.max(2 * Math.max(a, b) * 0.72, 1), 28);
+  const y0 = 195;
+  const cx = 300;
+  const P = [cx - (c * k) / 2, y0];
+  const Q = [cx + (c * k) / 2, y0];
+
+  let s = "";
+  // Base segment c
+  s += '<line x1="' + P[0].toFixed(1) + '" y1="' + P[1] + '" x2="' + Q[0].toFixed(1) + '" y2="' + Q[1] + '" stroke="' + C.ink + '" stroke-width="3.2"/>';
+  // Circles centered at P (radius b) and Q (radius a)
+  s += '<circle cx="' + P[0].toFixed(1) + '" cy="' + P[1] + '" r="' + (b * k).toFixed(1) + '" fill="none" stroke="' + C.blue + '" stroke-width="1.5" stroke-dasharray="5 3"/>';
+  s += '<circle cx="' + Q[0].toFixed(1) + '" cy="' + Q[1] + '" r="' + (a * k).toFixed(1) + '" fill="none" stroke="' + C.green + '" stroke-width="1.5" stroke-dasharray="5 3"/>';
+
+  if (status === "ok") {
+    // True intersection using Law of Cosines
+    const x = (b * b + c * c - a * a) / (2 * c);
+    const h = Math.sqrt(Math.max(0, b * b - x * x));
+    const R = [P[0] + x * k, y0 - h * k];
+    s += '<polygon points="' + P.join(",") + ' ' + Q.join(",") + ' ' + R.join(",") + '" fill="#8ac8df" fill-opacity="0.35" stroke="none"/>';
+    s += '<line x1="' + P[0].toFixed(1) + '" y1="' + P[1] + '" x2="' + R[0].toFixed(1) + '" y2="' + R[1].toFixed(1) + '" stroke="' + C.blue + '" stroke-width="2.6"/>';
+    s += '<line x1="' + Q[0].toFixed(1) + '" y1="' + Q[1] + '" x2="' + R[0].toFixed(1) + '" y2="' + R[1].toFixed(1) + '" stroke="' + C.green + '" stroke-width="2.6"/>';
+    s += '<circle cx="' + R[0].toFixed(1) + '" cy="' + R[1].toFixed(1) + '" r="5" fill="' + C.orange + '" stroke="#fff" stroke-width="1.2"/>';
+    s += '<text x="' + R[0].toFixed(1) + '" y="' + (R[1] - 12).toFixed(1) + '" font-size="12.5" font-weight="700" text-anchor="middle" fill="#a85e0a">Đỉnh giao</text>';
+    s += '<text x="' + ((P[0] + R[0]) / 2 - 12).toFixed(1) + '" y="' + ((P[1] + R[1]) / 2 - 4).toFixed(1) + '" font-size="12" font-weight="700" text-anchor="end" fill="' + C.blue + '">b = ' + fmt(b) + '</text>';
+    s += '<text x="' + ((Q[0] + R[0]) / 2 + 12).toFixed(1) + '" y="' + ((Q[1] + R[1]) / 2 - 4).toFixed(1) + '" font-size="12" font-weight="700" text-anchor="start" fill="' + C.green + '">a = ' + fmt(a) + '</text>';
+  } else if (status === "deg") {
+    // Tangent point along line PQ
+    let tx;
+    if (Math.abs(a + b - c) < EPS) tx = P[0] + b * k;
+    else if (a > b) tx = Q[0] - a * k;
+    else tx = P[0] + b * k;
+    s += '<circle cx="' + tx.toFixed(1) + '" cy="' + y0 + '" r="5.5" fill="' + C.orange + '"/>';
+    s += '<text x="' + tx.toFixed(1) + '" y="' + (y0 - 16) + '" font-size="12.5" font-weight="700" text-anchor="middle" fill="#a85e0a">Tiếp xúc (bẹt — không phải tam giác)</text>';
+  } else {
+    // No intersection: draw sticks angled gently inward or separated honestly without inventing a triangle
+    const dirInside = a + b < c;
+    const msg = dirInside ? "Hai đường tròn rời nhau (không chạm)" : "Một đường tròn nằm lọt bên trong đường tròn kia";
+    s += '<text x="300" y="34" font-size="13" font-weight="700" text-anchor="middle" fill="#9a3412">' + msg + '</text>';
+  }
+
+  s += '<circle cx="' + P[0].toFixed(1) + '" cy="' + P[1] + '" r="4.5" fill="' + C.blue + '"/>';
+  s += '<circle cx="' + Q[0].toFixed(1) + '" cy="' + Q[1] + '" r="4.5" fill="' + C.green + '"/>';
+  s += '<text x="300" y="' + (y0 + 22) + '" font-size="12.5" font-weight="700" text-anchor="middle">Đáy c = ' + fmt(c) + '</text>';
+
+  E("svg").innerHTML = s;
+
+  const cmp = status === "ok" ? "<" : status === "deg" ? "=" : ">";
+  const concl = status === "ok" ? "Tạo thành tam giác" : status === "deg" ? "Suy biến (bẹt)" : "Không tạo được";
+  E("tbody").innerHTML = '<tr><td><strong>' + fmt(L) + '</strong></td><td>' + fmt(sorted[0]) + ' + ' + fmt(sorted[1]) + ' = <strong>' + fmt(S2) + '</strong></td><td><strong>' + fmt(L) + ' ' + cmp + ' ' + fmt(S2) + '</strong></td><td>' + concl + '</td></tr>';
+
+  const resEl = E("result");
+  if (status === "ok") {
+    resEl.classList.remove("warn");
+    resEl.innerHTML = "<strong>Tạo thành tam giác!</strong> Cả hai cung tròn cắt nhau vì cạnh lớn nhất " + fmt(L) + " &lt; tổng hai cạnh còn lại " + fmt(S2) + ".";
+  } else if (status === "deg") {
+    resEl.classList.add("warn");
+    resEl.innerHTML = "<strong>Suy biến (hình bẹt):</strong> Vì " + fmt(L) + " = " + fmt(S2) + ", hai đường tròn chỉ tiếp xúc nhau trên một đường thẳng — <em>không phải</em> tam giác.";
+  } else {
+    resEl.classList.add("warn");
+    resEl.innerHTML = "<strong>Không tạo được tam giác:</strong> Vì " + fmt(L) + " &gt; " + fmt(S2) + ", hai đường tròn không có giao điểm (" + (a + b < c ? "nằm rời nhau" : "đường tròn nhỏ nằm lọt trong đường tròn lớn") + ").";
+  }
+}
+
+["aRange", "bRange", "cRange"].forEach(id => E(id).addEventListener("input", render));
+document.querySelectorAll("[data-pre]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const [a, b, c] = btn.dataset.pre.split(",");
+    E("aRange").value = a;
+    E("bRange").value = b;
+    E("cRange").value = c;
+    render();
+  });
+});
+E("btnReset").addEventListener("click", () => {
+  E("aRange").value = "3";
+  E("bRange").value = "4";
+  E("cRange").value = "5";
+  document.querySelectorAll("details").forEach(d => { d.open = false; });
+  render();
+});
+
+render();
+</script>
+<nav id="ml-restored-bottom" aria-label="Bài học liên quan"><p class="ml-guidance">Quay về bài học SGK hoặc chọn một bài liên quan:</p><a data-ml-origin hidden></a><ul><li><a href="../../../../hoc-theo-lop/lop-7/chuong-ix/bai-33/" data-ml-lesson="g7-b33">Toán 7 · Bài 33. Quan hệ giữa ba cạnh của một tam giác</a></li></ul><a href="../../?cap=thcs">← Về danh sách Math Lab THCS</a></nav>
+<script>
+(() => {
+  const code = new URLSearchParams(location.search).get("bai");
+  const linkedLesson = [...document.querySelectorAll("[data-ml-lesson]")].find(a => a.dataset.mlLesson === code);
+  if (linkedLesson) document.querySelectorAll("[data-ml-origin]").forEach(a => {
+    a.href = linkedLesson.getAttribute("href");
+    a.textContent = "← Về " + linkedLesson.textContent;
+    a.hidden = false;
+  });
+})();
+</script>
+</body>
+</html>

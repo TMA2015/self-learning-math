@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="vi">
+<head><meta http-equiv='Content-Security-Policy' content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'"><style>[data-ml-origin][hidden]{display:none!important}[data-ml-origin]:not([hidden]){display:flex!important}</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A01 · Sàng số nguyên tố — Math Lab THCS</title>
+<style>
+:root{color-scheme:light;--slm-bg:#fff;--slm-header:#eaf4fa;--slm-canvas:#fafdff;--slm-border:#c7dfe9;--slm-ink:#183b54;--slm-muted:#50697b;--slm-blue:#1687b4;--slm-green:#218f73;--slm-orange:#e9922a;font:16px/1.6 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:var(--slm-ink);background:var(--slm-bg)}
+*{box-sizing:border-box}
+body{margin:0;padding:10px}
+main{max-width:920px;margin:auto}
+.lab{border:1px solid var(--slm-border);border-radius:16px;overflow:hidden;background:#fff}
+header{background:var(--slm-header);padding:17px 20px}
+h1{font-size:clamp(1.3rem,2.5vw,1.7rem);line-height:1.3;margin:0 0 6px}
+h2{font-size:1.1rem;line-height:1.35;margin:0 0 8px}
+p{margin:7px 0}
+.content{padding:17px 20px}
+.sub,small{color:var(--slm-muted)}
+button,select,input[type=number]{font:inherit;min-height:42px;background:var(--slm-header);color:var(--slm-ink);border:1px solid var(--slm-border);border-radius:10px;padding:8px 13px;cursor:pointer}
+input[type=number]{background:#fff;cursor:text}
+button:hover:not(:disabled){border-color:var(--slm-blue)}
+button:disabled{opacity:.5;cursor:not-allowed}
+button[aria-pressed=true]{background:var(--slm-blue);color:#fff;border-color:var(--slm-blue)}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,.cell:focus-visible{outline:3px solid var(--slm-orange);outline-offset:2px}
+.controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px;margin:14px 0}
+label{display:block;font-weight:600}
+output{font-variant-numeric:tabular-nums;color:#126b90}
+input[type=range]{display:block;width:100%;min-height:44px;accent-color:var(--slm-blue)}
+.actions{margin:12px 0;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.canvaswrap{border:1px solid var(--slm-border);background:var(--slm-canvas);border-radius:12px;padding:12px;overflow:hidden}
+.legend{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:.9rem;margin-bottom:10px;color:var(--slm-muted)}
+.leg-item{display:inline-flex;align-items:center;gap:6px}
+.swatch{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:6px;font-size:.75rem;font-weight:700;border:1.5px solid var(--slm-border)}
+.sw-one{background:#f2f4f7;border-style:dashed;border-color:#7d8e9d;color:#50697b}
+.sw-prime{background:#b1dfce;border-color:var(--slm-green);color:var(--slm-ink)}
+.sw-cur{background:#f5ce95;border-color:var(--slm-orange);color:var(--slm-ink)}
+.sw-comp{background:#fde7e4;border-color:#b84b3d;color:#7a2e24;text-decoration:line-through}
+.sw-open{background:#fff;border-color:var(--slm-border);color:var(--slm-ink)}
+.sieve-grid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px}
+.cell{min-height:42px;padding:2px;border-radius:8px;border:1.5px solid var(--slm-border);background:#fff;color:var(--slm-ink);font-weight:600;font-variant-numeric:tabular-nums;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1;position:relative;cursor:default}
+.cell small{font-size:.65rem;font-weight:600;line-height:1;margin-top:2px}
+.cell.is-one{background:#f2f4f7;border-style:dashed;border-color:#7d8e9d;color:#50697b}
+.cell.is-prime{background:#b1dfce;border-color:var(--slm-green);color:#0f4c3a}
+.cell.is-current{background:#f5ce95;border-color:var(--slm-orange);color:#4f2a00;box-shadow:inset 0 0 0 1px var(--slm-orange)}
+.cell.is-composite{background:#fde7e4;border-color:#c9675a;color:#7a2e24}
+.cell.is-composite .num{text-decoration:line-through;text-decoration-thickness:2px}
+.cell.is-new-cross{outline:2px dashed #b84b3d;outline-offset:-3px;background:#f8cdc6}
+.cell.is-next{border:2px dashed var(--slm-blue);background:#eaf4fa;cursor:pointer}
+.result{margin-top:12px;border:1px solid var(--slm-border);border-radius:11px;background:var(--slm-canvas);padding:12px 14px;line-height:1.65}
+.lists{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+.list-box{border:1px solid var(--slm-border);border-radius:10px;background:#fff;padding:10px 12px;font-size:.94rem}
+.list-box strong{display:block;margin-bottom:4px}
+.num-list{word-break:break-word;font-variant-numeric:tabular-nums;color:var(--slm-ink)}
+details{margin:14px 0;border:1px solid var(--slm-border);border-radius:10px;padding:10px 13px}
+summary{font-weight:600;cursor:pointer;color:#15506f}
+.meta{font-size:.88rem;color:var(--slm-muted);margin:0 0 4px}
+@media(max-width:600px){
+  .sieve-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+  .lists{grid-template-columns:1fr}
+}
+@media(max-width:530px){
+  body{padding:5px}
+  header,.content{padding:13px}
+  .controls{grid-template-columns:1fr;gap:8px}
+  button{padding:7px 10px}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+
+<style id="ml-restored-viewer-css">
+#ml-restored-top, #ml-restored-bottom {
+  box-sizing:border-box; width:min(1120px, 100%); margin:0 auto 16px;
+  padding:14px 18px; color:#183b54; background:#f5f9ff;
+  border:1px solid #c9dbea; border-radius:12px;
+  font:400 16px/1.6 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+}
+#ml-restored-top .ml-kicker {margin:12px 0 4px;color:#3254a0;font-size:.8rem;font-weight:700;letter-spacing:.035em}
+#ml-restored-top .ml-heading {margin:4px 0;color:#183b54;font-size:clamp(1.2rem,2.4vw,1.65rem);line-height:1.35;font-weight:750}
+#ml-restored-top .ml-description {margin:6px 0 2px;color:#36566b;font-size:1rem;line-height:1.6}
+#ml-restored-top a, #ml-restored-bottom a {display:inline-flex;align-items:center;min-height:44px;
+  color:#175d91;text-decoration:underline;font-weight:700;overflow-wrap:anywhere}
+#ml-restored-top a:focus-visible, #ml-restored-bottom a:focus-visible {
+  outline:3px solid #e9922a;outline-offset:3px}
+#ml-restored-bottom {margin:18px auto 26px}
+#ml-restored-bottom .ml-guidance {font-size:.9rem;margin:0 0 8px;color:#36566b}
+@media(max-width:600px) {
+ #ml-restored-top, #ml-restored-bottom {padding:10px 12px;margin-bottom:10px}
+}
+</style>
+</head>
+<body><nav id="ml-restored-top" aria-label="Điều hướng Math Lab" data-ml-restored-full-page="true" data-math-lab-model="A01"><a data-ml-origin hidden></a><a href="../../?cap=thcs">← Về tổng quan Math Lab THCS</a></nav>
+<main>
+<section class="lab" aria-labelledby="title">
+  <header>
+    <p class="meta">Math Lab THCS · Số học · Lớp 6, Chương II, Bài 10</p>
+    <h1 id="title">Sàng số nguyên tố</h1>
+    <p>Lọc dần các bội của số nguyên tố trên lưới từ 1 đến N. Hãy quan sát vì sao số 1 đứng riêng và vì sao chỉ cần gạch bắt đầu từ p × p.</p>
+  </header>
+  <div class="content">
+    <p><strong>Dự đoán:</strong> Vì sao số 1 không phải là số nguyên tố? Và khi sàng các số đến 50, đến số p nào thì ta có thể dừng việc gạch bội?</p>
+
+    <div class="controls">
+      <label for="nRange">Giới hạn trên N (20 đến 100): <output id="nOut">50</output>
+        <input id="nRange" type="range" min="20" max="100" step="1" value="50">
+      </label>
+      <label for="nNum">Nhập nhanh N:
+        <input id="nNum" type="number" min="20" max="100" step="1" value="50" style="width:100%;margin-top:4px">
+      </label>
+    </div>
+
+    <div class="actions">
+      <button type="button" id="btnPrev">← Bước trước</button>
+      <button type="button" id="btnNext">Bước sau →</button>
+      <button type="button" id="btnAll">Hoàn thành sàng</button>
+      <button type="button" id="btnReset">Đặt lại</button>
+    </div>
+
+    <div class="canvaswrap">
+      <div class="legend" aria-label="Chú giải ký hiệu">
+        <span class="leg-item"><span class="swatch sw-one">1</span>Riêng (không NT, không HS)</span>
+        <span class="leg-item"><span class="swatch sw-cur">p</span>Số đang xét (NT)</span>
+        <span class="leg-item"><span class="swatch sw-prime">✓</span>Số nguyên tố</span>
+        <span class="leg-item"><span class="swatch sw-comp">×</span>Hợp số (bội đã gạch)</span>
+        <span class="leg-item"><span class="swatch sw-open">?</span>Chưa xét</span>
+      </div>
+      <div id="grid" class="sieve-grid" role="grid" aria-label="Bảng sàng số nguyên tố từ 1 đến N"></div>
+    </div>
+
+    <div id="result" class="result" aria-live="polite"></div>
+
+    <div class="lists">
+      <div class="list-box">
+        <strong>Đã xác nhận là số nguyên tố (<span id="primeCount">0</span>)</strong>
+        <div id="primeList" class="num-list">—</div>
+      </div>
+      <div class="list-box">
+        <strong>Đã loại — hợp số (<span id="compCount">0</span>)</strong>
+        <div id="compList" class="num-list">—</div>
+      </div>
+    </div>
+
+    <p><strong>Vận dụng:</strong> Tìm tất cả các số nguyên tố không vượt quá 30 bằng cách kéo N về 30 và sàng từng bước.</p>
+    <details>
+      <summary>Đối chiếu</summary>
+      <p>Với N = 30, ta xét lần lượt p = 2, p = 3 và p = 5 (vì 7 × 7 = 49 &gt; 30 nên dừng). Các số nguyên tố không vượt quá 30 là: <strong>2, 3, 5, 7, 11, 13, 17, 19, 23, 29</strong> (gồm 10 số). Số 1 đứng riêng.</p>
+    </details>
+
+    <p><strong>Kết luận:</strong> Số nguyên tố là số tự nhiên lớn hơn 1, chỉ có đúng hai ước dương là 1 và chính nó. Số 1 chỉ có một ước dương nên không phải số nguyên tố và cũng không phải hợp số. Khi sàng từ 1 đến N, mọi hợp số đều có ít nhất một ước nguyên tố p thỏa mãn p × p ≤ N (nếu hai thừa số đều lớn hơn ngưỡng này thì tích của chúng sẽ lớn hơn N). Do đó, mỗi bước ta giữ nguyên p, bắt đầu gạch các bội từ p × p, và có thể dừng khi p × p &gt; N.</p>
+  </div>
+</section>
+</main>
+<script>
+"use strict";
+const E = id => document.getElementById(id);
+
+function clampN(val) {
+  const x = Math.round(Number(val));
+  if (!Number.isFinite(x)) return 50;
+  return Math.min(100, Math.max(20, x));
+}
+
+function buildSteps(N) {
+  const steps = [];
+  const composite = new Set();
+  const primesConfirmed = [];
+  steps.push({
+    p: null,
+    newlyCrossed: [],
+    crossedBy: new Map(),
+    composite: new Set(composite),
+    primesConfirmed: [...primesConfirmed],
+    done: false,
+    msg: "Trạng thái ban đầu: số 1 đứng riêng (chỉ có 1 ước dương). Các số từ 2 đến " + N + " chưa được sàng. Nhấn “Bước sau” hoặc chọn số chưa gạch nhỏ nhất (số 2)."
+  });
+
+  let p = 2;
+  while (p * p <= N) {
+    if (!composite.has(p)) {
+      primesConfirmed.push(p);
+      const newlyCrossed = [];
+      for (let m = p * p; m <= N; m += p) {
+        if (!composite.has(m)) {
+          composite.add(m);
+          newlyCrossed.push(m);
+        }
+      }
+      const prevCrossedBy = steps[steps.length - 1].crossedBy;
+      const crossedBy = new Map(prevCrossedBy);
+      for (const m of newlyCrossed) crossedBy.set(m, p);
+      steps.push({
+        p,
+        newlyCrossed,
+        crossedBy,
+        composite: new Set(composite),
+        primesConfirmed: [...primesConfirmed],
+        done: false,
+        msg: "Chọn p = " + p + " (giữ lại là số nguyên tố). Bắt đầu gạch từ " + p + " × " + p + " = " + (p * p) + " vì các bội nhỏ hơn của " + p + " đã có ước nhỏ hơn " + p + " và đã được gạch trước đó."
+      });
+    }
+    p++;
+  }
+
+  const allPrimes = [];
+  for (let i = 2; i <= N; i++) {
+    if (!composite.has(i)) allPrimes.push(i);
+  }
+  let nextP = p;
+  while (nextP <= N && composite.has(nextP)) nextP++;
+  const stopExplain = "Tiếp theo là số " + nextP + ", ta có " + nextP + " × " + nextP + " = " + (nextP * nextP) + " > " + N + " nên dừng sàng!";
+  steps.push({
+    p: null,
+    newlyCrossed: [],
+    crossedBy: new Map(steps[steps.length - 1].crossedBy),
+    composite: new Set(composite),
+    primesConfirmed: allPrimes,
+    done: true,
+    msg: stopExplain + " Toàn bộ " + allPrimes.length + " số còn lại từ 2 đến " + N + " đều là số nguyên tố."
+  });
+  return steps;
+}
+
+let state = { N: 50, steps: buildSteps(50), idx: 0 };
+
+function findNextP(step, N) {
+  if (step.done) return null;
+  for (let i = 2; i <= N; i++) {
+    if (!step.composite.has(i) && !step.primesConfirmed.includes(i)) {
+      return i;
+    }
+  }
+  return null;
+}
+
+function render() {
+  const { N, steps, idx } = state;
+  const st = steps[idx];
+  const nextP = findNextP(st, N);
+  E("nOut").textContent = String(N);
+  E("nRange").value = String(N);
+  E("nNum").value = String(N);
+
+  E("btnPrev").disabled = idx === 0;
+  E("btnNext").disabled = idx === steps.length - 1;
+  E("btnAll").disabled = idx === steps.length - 1;
+
+  const newSet = new Set(st.newlyCrossed);
+  const grid = E("grid");
+  let html = "";
+  for (let i = 1; i <= N; i++) {
+    let cls = "cell";
+    let tag = "";
+    let aria = "Số " + i;
+    let interactive = false;
+
+    if (i === 1) {
+      cls += " is-one";
+      tag = "riêng";
+      aria = "Số 1: không là số nguyên tố, không là hợp số";
+    } else if (st.p === i) {
+      cls += " is-current";
+      tag = "p · NT";
+      aria = "Số " + i + ": số nguyên tố đang xét";
+    } else if (st.primesConfirmed.includes(i)) {
+      cls += " is-prime";
+      tag = "✓ NT";
+      aria = "Số " + i + ": đã xác nhận là số nguyên tố";
+    } else if (st.composite.has(i)) {
+      cls += " is-composite";
+      const by = st.crossedBy.get(i);
+      tag = "×" + (by ? " (" + by + ")" : "");
+      aria = "Số " + i + ": hợp số, gạch ở bước p = " + (by || "");
+      if (newSet.has(i)) cls += " is-new-cross";
+    } else if (nextP === i && !st.done) {
+      cls += " is-next";
+      tag = "chọn";
+      aria = "Số " + i + ": số chưa gạch nhỏ nhất, nhấn để sàng bội";
+      interactive = true;
+    } else {
+      tag = "·";
+      aria = "Số " + i + ": chưa xét";
+    }
+
+    if (interactive) {
+      html += '<button type="button" class="' + cls + '" data-pick="' + i + '" aria-label="' + aria + '"><span class="num">' + i + '</span><small>' + tag + '</small></button>';
+    } else {
+      html += '<div class="' + cls + '" role="gridcell" aria-label="' + aria + '"><span class="num">' + i + '</span><small>' + tag + '</small></div>';
+    }
+  }
+  grid.innerHTML = html;
+
+  const pickBtn = grid.querySelector("[data-pick]");
+  if (pickBtn) {
+    pickBtn.addEventListener("click", () => {
+      if (state.idx < state.steps.length - 1) {
+        state.idx++;
+        render();
+      }
+    });
+  }
+
+  let detail = "<strong>Bước " + idx + " / " + (steps.length - 1) + ":</strong> " + st.msg;
+  if (st.p !== null) {
+    if (st.newlyCrossed.length > 0) {
+      detail += "<br>Các bội <strong>mới bị gạch</strong> ở bước p = " + st.p + ": " + st.newlyCrossed.join(", ") + ".";
+    } else {
+      detail += "<br>Mọi bội của " + st.p + " từ " + (st.p * st.p) + " đến " + N + " đều đã được gạch ở các bước trước (không gạch thêm số nào).";
+    }
+  }
+  if (st.done && N === 20) {
+    detail += "<br>Nhận xét biên: với N = 20 có đúng <strong>8</strong> số nguyên tố.";
+  }
+  E("result").innerHTML = detail;
+
+  const compSorted = Array.from(st.composite).sort((a, b) => a - b);
+  E("primeCount").textContent = String(st.primesConfirmed.length);
+  E("primeList").textContent = st.primesConfirmed.length ? st.primesConfirmed.join(", ") : "—";
+  E("compCount").textContent = String(compSorted.length);
+  E("compList").textContent = compSorted.length ? compSorted.join(", ") : "—";
+}
+
+function setN(newN) {
+  const valid = clampN(newN);
+  state.N = valid;
+  state.steps = buildSteps(valid);
+  state.idx = 0;
+  render();
+}
+
+E("nRange").addEventListener("input", () => setN(E("nRange").value));
+E("nNum").addEventListener("change", () => setN(E("nNum").value));
+E("btnPrev").addEventListener("click", () => {
+  if (state.idx > 0) { state.idx--; render(); }
+});
+E("btnNext").addEventListener("click", () => {
+  if (state.idx < state.steps.length - 1) { state.idx++; render(); }
+});
+E("btnAll").addEventListener("click", () => {
+  state.idx = state.steps.length - 1;
+  render();
+});
+E("btnReset").addEventListener("click", () => {
+  document.querySelectorAll("details").forEach(d => { d.open = false; });
+  setN(50);
+});
+
+render();
+</script>
+<nav id="ml-restored-bottom" aria-label="Bài học liên quan"><p class="ml-guidance">Quay về bài học SGK hoặc chọn một bài liên quan:</p><a data-ml-origin hidden></a><ul><li><a href="../../../../hoc-theo-lop/lop-6/chuong-ii/bai-10/" data-ml-lesson="g6-b10">Toán 6 · Bài 10. Số nguyên tố</a></li></ul><a href="../../?cap=thcs">← Về danh sách Math Lab THCS</a></nav>
+<script>
+(() => {
+  const code = new URLSearchParams(location.search).get("bai");
+  const linkedLesson = [...document.querySelectorAll("[data-ml-lesson]")].find(a => a.dataset.mlLesson === code);
+  if (linkedLesson) document.querySelectorAll("[data-ml-origin]").forEach(a => {
+    a.href = linkedLesson.getAttribute("href");
+    a.textContent = "← Về " + linkedLesson.textContent;
+    a.hidden = false;
+  });
+})();
+</script>
+</body>
+</html>
