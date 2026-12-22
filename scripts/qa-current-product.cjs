@@ -194,7 +194,19 @@ const MATH_LAB_R11 = new Map([
     ...[..."ABC"].flatMap(g=>Array.from({length:12},(_,n)=>
       "docs/assets/math-lab/models/thcs/"+g+String(n+1).padStart(2,"0")+".html"))].map(p=>[p,"A"])
 ]);
+// This is an academic-PASS Written append, not a change to scoring or Mastery.
+const WRITTEN_R2=require("./thcs-written-r2-approved.json");
+const WRITTEN_R2_FOOTPRINT=new Map([
+ ...["docs/assets/data/written-exercises/written-exercise-library-v1.json",
+ "docs/assets/javascripts/thpt-r3-catalog-v1.js","docs/assets/javascripts/written-exercise-library-v1.js",
+ "scripts/assemble-thpt-site.cjs","scripts/test-sgk-ui-components.cjs","scripts/test-math-learner-nav-library-r2-browser.py",QA_DRIVER].map(f=>[f,"M"]),
+ ...["scripts/thcs-written-r2-approved.json","scripts/test-thcs-written-r2.py",WRITTEN_R2.source,WRITTEN_R2.review,WRITTEN_R2.handoff,WRITTEN_R2.b07_delta.source,WRITTEN_R2.b07_delta.review,...Object.keys(WRITTEN_R2.figures)].map(f=>[f,"A"])
+]);
 function classify(rows){
+ if(rows.some(([,f])=>f==="scripts/thcs-written-r2-approved.json"||f.startsWith("review-packets/thcs-written-r2/")||f.startsWith("docs/assets/geometry/written-library/r2-"))){
+  const exact=rows.length===WRITTEN_R2_FOOTPRINT.size&&new Set(rows.map(([,f])=>f)).size===rows.length&&rows.every(([status,f])=>WRITTEN_R2_FOOTPRINT.get(f)===status);
+  return exact?{scope:"SHARED_UI",deploy:true,writtenR2:true}:{scope:"HOLD_SOURCE",deploy:false,reason:"R2 needs exact reviewed Written/placement footprint"};
+ }
  if(rows.some(([,f])=>f==="scripts/math-lab-thcs-r11.json"||f.startsWith("docs/assets/math-lab/models/thcs/")||f==="hooks/math_lab_full_page.py")){
   const exact=rows.length===MATH_LAB_R11.size&&new Set(rows.map(([,f])=>f)).size===rows.length&&
    rows.every(([status,f])=>MATH_LAB_R11.get(f)===status);
@@ -275,6 +287,11 @@ function checkWorkflowInventory(){
  assert.deepEqual(files,[...ACTIVE].sort(),"Only current product workflows may be active");
 }
 function selfTest(){
+ const writtenR2=[...WRITTEN_R2_FOOTPRINT].map(([f,s])=>[s,f]);
+ assert.deepEqual(classify(writtenR2),{scope:"SHARED_UI",deploy:true,writtenR2:true});
+ assert.equal(classify(writtenR2.slice(1)).scope,"HOLD_SOURCE");
+ assert.equal(classify([...writtenR2,["M","docs/assets/javascripts/learner-evidence-v1.js"]]).scope,"HOLD_SOURCE");
+
  const r5Progress=[...R5_PROGRESS_FILES].map(f=>["M",f]);
  const labR11=[...MATH_LAB_R11].map(([f,action])=>[action,f]);
  assert.deepEqual(classify(labR11),{scope:"SHARED_UI",deploy:true,mathLabR11:true});
@@ -507,10 +524,10 @@ function topicArtifact(){
    assert(written.includes('data-thcs-cd-golden-page="'+id+':tu-luan"')&&written.includes('id="slm-r3-lower-topic-projection"'),slug+" missing dedicated Written");
    assert(practice.includes('id="slm-r3-lower-topic-written-alias"')&&!practice.includes('data-slm-lower-topic-written="1"')&&!practice.includes('id="slm-r3-lower-topic-projection"'),slug+" Written remains in Practice");
    const payload=JSON.parse(written.match(/<script type="application\/json" id="slm-r3-lower-topic-projection">([\s\S]*?)<\/script>/)[1]);
-   assert(payload.dedicated===true&&payload.topic===id&&Array.isArray(payload.items)&&payload.items.every(q=>q.role==="written"&&!q.model&&q.primaryTopic===id),slug+" Written role boundary");
+   assert(payload.dedicated===true&&payload.topic===id&&Array.isArray(payload.items)&&payload.items.every(q=>q.role==="written"&&!q.model&&(q.primaryTopic===id||WRITTEN_R2.entries.some(e=>e.id===q.id&&e.topics.slice(1).includes("CT"+id)))),slug+" Written role boundary");
    assert.equal(new Set(payload.items.map(q=>q.id)).size,payload.items.length,slug+" duplicate Written identity");
    assert.equal(payload.items.length===0,["01","22","25"].includes(id),slug+" empty Written boundary");
-   for(const q of payload.items){assert(!ordinaryIds.has(q.id),"Duplicate primary Written "+q.id);ordinaryIds.add(q.id);}
+   for(const q of payload.items){if(q.primaryTopic!==id)continue;assert(!ordinaryIds.has(q.id),"Duplicate primary Written "+q.id);ordinaryIds.add(q.id);}
   }
   for(const part of ["tu-kiem-tra","tu-kiem-tra-tu-luan"])if(paper.has(id+":"+part)){
    const html=read(prefix+part+"/index.html").toString("utf8");
@@ -520,11 +537,12 @@ function topicArtifact(){
    for(const name of [mf,...manifest.sources])assert(read(bankRoot+name).equals(read("site/assets/data/practice/"+name)),name+" artifact source mismatch");
   }
  }
- assert.equal(ordinaryIds.size,250,"Exact ordinary Written coverage");
+ assert.equal(ordinaryIds.size,250+WRITTEN_R2.entries.length,"Exact ordinary Written coverage");
+ assert(WRITTEN_R2.entries.every(e=>ordinaryIds.has(e.id)),"R2 primary Written coverage");
  const chapterRoutes=fs.readdirSync(path.join(root,"site/hoc-theo-lop")).filter(n=>/^lop-[6-9]$/.test(n)).flatMap(g=>fs.readdirSync(path.join(root,"site/hoc-theo-lop",g)).filter(n=>/^chuong-[ivx]+$/.test(n)&&fs.existsSync(path.join(root,"site/hoc-theo-lop",g,n,"tu-luan/index.html"))).map(c=>g+"/"+c));
  assert.equal(chapterRoutes.length,39,"All SGK Written pages");
  for(const route of chapterRoutes){const html=read("site/hoc-theo-lop/"+route+"/tu-luan/index.html").toString("utf8");const data=JSON.parse(html.match(/<script type="application\/json" id="slm-r3-lower-chapter-projection">([\s\S]*?)<\/script>/)[1]);assert(data.dedicated&&data.dedicatedTopics.length===25,route+" dedicated Written");assert(data.items.filter(q=>q.role==="written").every(q=>ordinaryIds.has(q.id)),route+" canonical Written");}
- console.log("PASS Golden THCS topic publication: 100 routes, 39 dedicated chapter Written pages, 250 ordinary Written IDs, 8 paper boundaries, 24 exact active public banks");
+ console.log("PASS Golden THCS topic publication: 100 routes, 39 dedicated chapter Written pages, "+ordinaryIds.size+" ordinary Written IDs, 8 paper boundaries, 24 exact active public banks");
 }
 function expectedSgkPins(items,blobs){
  return items.map(q=>{
@@ -649,6 +667,7 @@ print("PASS 13 signed THPT supplement units exact in learner Markdown; source an
 `;
 function source(base,head){
  const p=plan(base,head);checkWorkflowInventory();
+ if(p.writtenR2){assert.equal(base,WRITTEN_R2.baseline);run("python3",["scripts/test-thcs-written-r2.py","source"]);}
  if(p.scope==="THCS_SGK_KNOWLEDGE")checkSgkKnowledgeSource(p);
  if(p.scope==="THPT_SGK_SUPPLEMENTS"){
   run("python3",["-c",supplementSourceCheck]);
@@ -917,6 +936,7 @@ function build(base,head,dir){
   run("python3",["scripts/test-math-lab-thcs-r11.py","build"]);
  }
  topicArtifact();
+ if(p.writtenR2)run("python3",["scripts/test-thcs-written-r2.py","build"]);
  if(p.scope==="THCS_SGK_KNOWLEDGE")checkSgkKnowledgeArtifact(p);
  if(p.scope==="THCS_TOPIC"){run("node",["scripts/test-math-knowledge-entrance10-r20.js"]);run("node",["scripts/test-readiness-coverage-post-wave1-r1.js"]);}
  console.log("PASS current assembled product and publication boundary");
@@ -993,6 +1013,7 @@ async function browser(base,head,dir){
   run("node",["scripts/qa-thpt-exercise-release.cjs","canonical-boundary",engine]);
   if(p.r5)run("python3",["scripts/test-sgk-r5-browser.py",engine,dir]);
   if(p.mathLabR11)run("python3",["scripts/test-math-lab-thcs-r11.py",engine]);
+  if(p.writtenR2)run("python3",["scripts/test-thcs-written-r2.py",engine]);
  }
  // The current product contract is not a historic source-locked batch test.
  // Check actual representative Topic rendering using current assembled site.

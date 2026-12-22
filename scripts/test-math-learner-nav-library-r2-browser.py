@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """R2 smoke on desktop/mobile: navigation, separate library pages, legacy URL compatibility."""
 import shutil
+from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 CHROME=shutil.which("google-chrome") or shutil.which("chromium")
@@ -446,7 +447,8 @@ with sync_playwright() as pw:
         projection=page.locator("#slm-r3-library-projection").evaluate("n=>JSON.parse(n.textContent)")
         groups=projection["groups"]
         items={q["id"]:q for g in groups for q in g["items"]}
-        assert len(items)==294 and sum(q["origin"]=="legacy" for q in items.values())==87
+        r2=len(json.loads(Path("scripts/thcs-written-r2-approved.json").read_text())["entries"])
+        assert len(items)==294+r2 and sum(q["origin"]=="legacy" for q in items.values())==87+r2
         assert len([g for g in groups if g["kind"].startswith("SGK")])==39
         for id in ("wx08-eqi-003","wx09-sys-009","wx10-fun-003","wx11-rad-004","wx12-qua-003","wx05-ent-001","wx06-ch-001"):
             assert items[id.upper()]["origin"]=="legacy", "missing canonical item "+id
@@ -469,6 +471,6 @@ with sync_playwright() as pw:
         page.wait_for_url("**/roadmap/",timeout=10000)
         assert page.get_by_role("heading",name="Bản đồ học tập Toán THCS").count()==1
         assert not errors,(width,errors)
-        print("PASS unified learner navigation/library",width,"px, 294 canonical items, 87 WX and legacy redirects")
+        print("PASS unified learner navigation/library",width,"px,",294+r2,"canonical items,",87+r2,"WX and legacy redirects")
         ctx.close()
     browser.close()

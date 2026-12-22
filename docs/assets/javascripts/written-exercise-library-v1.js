@@ -98,7 +98,7 @@
     // New standard items with only solution_steps can show hints without losing their solution.
     const hasHints=Array.isArray(x.hint_steps)&&x.hint_steps.length>0;
     const deep=x.exercise_kind==="anchor"||(hasHints&&Boolean(String(x.full_solution_markdown||"").trim()));
-    const wrap=el("div",deep?"written-help is-deep-anchor":hasHints?"written-help has-staged-hints":"written-help");
+    const wrap=el("div",deep&&!x.rubric_general_note?"written-help is-deep-anchor":hasHints?"written-help has-staged-hints":"written-help");
     const actions=el("div","written-help-actions");
     actions.setAttribute("role","group");
     actions.setAttribute("aria-label","Hỗ trợ cho "+x.exercise_id);
@@ -152,26 +152,33 @@
     if(deep){
       addDisclosure("solution","Lời giải",()=>{
         const body=el("div","written-disclosure-body");
+        if(x.answer_markdown){const answer=el("section","written-rich");answer.append(el("h3","","Đáp án"));const content=el("div");renderRich(content,x.answer_markdown);answer.append(content);body.append(answer);}
         const rich=el("div","written-rich");renderRich(rich,x.full_solution_markdown||"");body.appendChild(rich);
+        if(x.solution_figure_uri){
+          if(!/^\.\.\/assets\/geometry\/written-library\/r2-[a-z0-9-]+\.svg$/.test(x.solution_figure_uri))throw Error("WRITTEN_SOLUTION_FIGURE");
+          const fig=el("figure","written-exercise-figure"),img=el("img");img.src=base()+x.solution_figure_uri.replace(/^\.\.\//,"");img.alt=x.solution_figure_alt;img.loading="lazy";fig.append(img);body.append(fig);
+        }
         if(x.method_rationale_markdown){
           const method=el("section","written-anchor-method");method.appendChild(el("h3","","Vì sao chọn cách này"));
           const methodRich=el("div","written-rich");renderRich(methodRich,x.method_rationale_markdown);method.appendChild(methodRich);body.appendChild(method);
         }
         return body;
       });
-      addDisclosure("rubric",`Tự chấm · ${x.rubric_total}đ`,()=>{
+      addDisclosure("rubric",`${x.rubric_general_note?"Tự đối chiếu":"Tự chấm"} · ${x.rubric_total}đ`,()=>{
         const body=el("div","written-disclosure-body");
         const table=document.createElement("table");table.className="written-rubric-table";
         const thead=document.createElement("thead"),hr=document.createElement("tr");["Tiêu chí","Điểm"].forEach(t=>hr.appendChild(el("th","",t)));thead.appendChild(hr);
         const tbody=document.createElement("tbody");
-        x.rubric.forEach(item=>{const tr=document.createElement("tr"),td=document.createElement("td");renderRich(td,item.criterion);tr.append(td,el("td","",String(item.points)));tbody.appendChild(tr);});
-        table.append(thead,tbody);body.appendChild(table);return body;
+        x.rubric.forEach(item=>{const tr=document.createElement("tr"),td=document.createElement("td");renderRich(td,(item.part?"Ý "+item.part+" · ":"")+item.criterion);tr.append(td,el("td","",String(item.points)));tbody.appendChild(tr);});
+        table.append(thead,tbody);body.appendChild(table);
+        for(const note of [x.rubric_general_note,x.rubric_notes_markdown].filter(Boolean)){const p=el("div","written-rich");renderRich(p,note);body.append(p);}
+        return body;
       });
       addDisclosure("mistakes","Lỗi thường gặp",()=>{
         const body=el("div","written-disclosure-body written-mistakes-body"),ul=document.createElement("ul");
         x.common_mistakes.forEach(m=>{const li=document.createElement("li");renderRich(li,m);ul.appendChild(li);});body.appendChild(ul);return body;
       });
-      addDisclosure("remediation","Ôn bù kiến thức",()=>{
+      if(x.remediation_markdown||!x.academic_review?.source_ref)addDisclosure("remediation","Ôn bù kiến thức",()=>{
         const body=el("div","written-disclosure-body"),rich=el("div","written-rich");renderRich(rich,x.remediation_markdown||"");body.appendChild(rich);return body;
       });
     }else{

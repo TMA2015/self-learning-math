@@ -8632,6 +8632,1390 @@
           "lesson": "Bài 16 — Đường trung bình của tam giác (vận dụng hình chữ nhật Bài 13, hình thoi Bài 14 Chương III)"
         }
       ]
+    },
+    {
+      "exercise_id": "WX11-RAD-005",
+      "exercise_kind": "standard",
+      "topic_id": "CT11",
+      "topic_slug": "11-can-thuc",
+      "topic_title": "Căn thức và biến đổi căn thức",
+      "problem_type_id": "rad-multi-solve",
+      "problem_type_title": "Rút gọn biểu thức chứa căn và giải phương trình theo miền",
+      "title": "Rút gọn biểu thức chứa căn và giải phương trình theo miền",
+      "learning_layer": "Entrance10",
+      "level": "ENTRANCE10",
+      "learner_label": "Ôn thi vào 10",
+      "grade_overlay": [
+        9
+      ],
+      "skills": [
+        "dkxd-can",
+        "nhan-chia-can",
+        "doi-chieu-nghiem"
+      ],
+      "prerequisites": [],
+      "estimated_minutes": 15,
+      "problem_markdown": "Cho biểu thức:\n\\[\nP = \\left( \\frac{\\sqrt{x}+2}{\\sqrt{x}-2} - \\frac{\\sqrt{x}-2}{\\sqrt{x}+2} - \\frac{4\\sqrt{x}}{x-4} \\right) : \\frac{4}{\\sqrt{x}+2}.\n\\]\n\na) Tìm điều kiện xác định của biểu thức \\(P\\) và rút gọn \\(P\\).  \nb) Tính giá trị của \\(P\\) tại \\(x = 16\\).  \nc) Tìm \\(x\\) để \\(P = \\frac{3}{2}\\).  \nd) Hỏi có tồn tại giá trị nào của \\(x\\) thỏa mãn điều kiện xác định sao cho \\(P = \\frac{1}{2}\\) hay không? Vì sao?",
+      "figure_uri": null,
+      "figure_alt": null,
+      "hint_steps": [
+        "Ở ý a), có thể nhận ra \\((\\sqrt{x}+2)^2 - (\\sqrt{x}-2)^2 = 8\\sqrt{x}\\) nhờ hằng đẳng thức \\(A^2 - B^2 = (A-B)(A+B)\\) để giảm nhầm dấu."
+      ],
+      "answer_markdown": "- a) ĐKXĐ: \\(x \\ge 0\\) và \\(x \\neq 4\\); rút gọn \\(P = \\dfrac{\\sqrt{x}}{\\sqrt{x}-2}\\).\n- b) Tại \\(x = 16\\): \\(P = 2\\).\n- c) \\(x = 36\\).\n- d) Không tồn tại giá trị \\(x\\) nào thỏa mãn.",
+      "full_solution_markdown": "**a) Tìm ĐKXĐ và rút gọn \\(P\\):**\n- Để căn thức \\(\\sqrt{x}\\) có nghĩa cần \\(x \\ge 0\\).\n- Để các mẫu thức khác \\(0\\) cần \\(\\sqrt{x}-2 \\neq 0\\), \\(\\sqrt{x}+2 \\neq 0\\), và \\(x-4 \\neq 0\\). Vì \\(\\sqrt{x} \\ge 0\\) nên \\(\\sqrt{x}+2 \\ge 2 > 0\\) luôn đúng; do đó ta chỉ cần \\(\\sqrt{x} \\neq 2 \\Leftrightarrow x \\neq 4\\).\n- Phân thức chia \\(\\dfrac{4}{\\sqrt{x}+2}\\) luôn khác \\(0\\).\n- Vậy điều kiện xác định của \\(P\\) là \\(x \\ge 0,\\ x \\neq 4\\).\n\nVới \\(x \\ge 0,\\ x \\neq 4\\), ta quy đồng biểu thức trong ngoặc với mẫu thức chung \\(x-4 = (\\sqrt{x}-2)(\\sqrt{x}+2)\\):\n\\[\n\\begin{aligned}\nP &= \\left[ \\frac{(\\sqrt{x}+2)^2 - (\\sqrt{x}-2)^2 - 4\\sqrt{x}}{(\\sqrt{x}-2)(\\sqrt{x}+2)} \\right] \\cdot \\frac{\\sqrt{x}+2}{4} \\\\\n&= \\frac{(x + 4\\sqrt{x} + 4) - (x - 4\\sqrt{x} + 4) - 4\\sqrt{x}}{(\\sqrt{x}-2)(\\sqrt{x}+2)} \\cdot \\frac{\\sqrt{x}+2}{4} \\\\\n&= \\frac{8\\sqrt{x} - 4\\sqrt{x}}{(\\sqrt{x}-2)(\\sqrt{x}+2)} \\cdot \\frac{\\sqrt{x}+2}{4} \\\\\n&= \\frac{4\\sqrt{x}}{(\\sqrt{x}-2)(\\sqrt{x}+2)} \\cdot \\frac{\\sqrt{x}+2}{4} = \\frac{\\sqrt{x}}{\\sqrt{x}-2}.\n\\end{aligned}\n\\]\n\n**b) Tính giá trị của \\(P\\) tại \\(x = 16\\):**\nGiá trị \\(x = 16\\) thỏa mãn điều kiện xác định (\\(16 \\ge 0,\\ 16 \\neq 4\\)). Thay \\(x = 16\\) vào biểu thức rút gọn:\n\\[\nP = \\frac{\\sqrt{16}}{\\sqrt{16}-2} = \\frac{4}{4-2} = \\frac{4}{2} = 2.\n\\]\n\n**c) Tìm \\(x\\) để \\(P = \\frac{3}{2}\\):**\nVới \\(x \\ge 0,\\ x \\neq 4\\):\n\\[\n\\frac{\\sqrt{x}}{\\sqrt{x}-2} = \\frac{3}{2} \\iff 2\\sqrt{x} = 3(\\sqrt{x}-2) \\iff 2\\sqrt{x} = 3\\sqrt{x} - 6 \\iff \\sqrt{x} = 6 \\iff x = 36.\n\\]\nGiá trị \\(x = 36\\) thỏa mãn điều kiện xác định (\\(36 \\ge 0,\\ 36 \\neq 4\\)). Vậy \\(x = 36\\).\n\n**d) Xét \\(P = \\frac{1}{2}\\):**\nGiả sử tồn tại \\(x \\ge 0,\\ x \\neq 4\\) sao cho:\n\\[\n\\frac{\\sqrt{x}}{\\sqrt{x}-2} = \\frac{1}{2} \\iff 2\\sqrt{x} = \\sqrt{x}-2 \\iff \\sqrt{x} = -2.\n\\]\nĐiều này vô lí vì \\(\\sqrt{x} \\ge 0\\) với mọi \\(x \\ge 0\\). Do đó không tồn tại giá trị nào của \\(x\\) thỏa mãn điều kiện xác định để \\(P = \\frac{1}{2}\\).",
+      "rubric": [
+        {
+          "part": "a",
+          "criterion": "Nêu đúng ĐKXĐ \\(x \\ge 0,\\ x \\neq 4\\)",
+          "points": 0.25
+        },
+        {
+          "part": "a",
+          "criterion": "Quy đồng, khai triển tử số đúng (chấp nhận dùng hiệu hai bình phương \\((a+b)^2-(a-b)^2=4ab\\))",
+          "points": 0.5
+        },
+        {
+          "part": "a",
+          "criterion": "Chuyển phép chia thành nhân nghịch đảo và rút gọn đúng \\(P = \\frac{\\sqrt{x}}{\\sqrt{x}-2}\\)",
+          "points": 0.25
+        },
+        {
+          "part": "b",
+          "criterion": "Kiểm tra \\(x=16\\) thỏa ĐKXĐ và tính đúng \\(P=2\\)",
+          "points": 0.5
+        },
+        {
+          "part": "c",
+          "criterion": "Giải đúng \\(\\sqrt{x}=6 \\Rightarrow x=36\\) và kết luận đối chiếu ĐKXĐ",
+          "points": 0.5
+        },
+        {
+          "part": "d",
+          "criterion": "Biến đổi ra \\(\\sqrt{x}=-2\\) và giải thích mâu thuẫn với \\(\\sqrt{x}\\ge 0\\)",
+          "points": 0.5
+        }
+      ],
+      "rubric_total": 2.5,
+      "rubric_notes_markdown": "",
+      "common_mistakes": [
+        "Quên đổi dấu cả cụm \\(-(x - 4\\sqrt{x} + 4)\\); quên ghi điều kiện \\(x \\ge 0\\) hoặc quên đối chiếu ĐKXĐ sau khi giải; ở ý d) bình phương hai vế của \\(\\sqrt{x} = -2\\) ra \\(x = 4\\) mà không loại (vừa sai dấu, vừa vi phạm \\(x \\neq 4\\))."
+      ],
+      "remediation_markdown": "",
+      "remediation_links": [
+        {
+          "label": "Ôn kiến thức",
+          "href": "../kien-thuc/11-can-thuc/"
+        },
+        {
+          "label": "Luyện tập",
+          "href": "../kien-thuc/11-can-thuc/bai-tap/"
+        }
+      ],
+      "source_refs": [
+        "review-packets/thcs-written-r2/SLM-THCS-Bien-soan-tu-luan-R2.md#B01"
+      ],
+      "academic_review": {
+        "status": "APPROVED",
+        "method": "NOTEBOOKLM_R2",
+        "packet_id": "SLM-THCS-WRITTEN-SUPPLEMENT-R2",
+        "receipt": "review-packets/thcs-written-r2/NotebookLM-R2-PHAN-BIEN.txt",
+        "candidate_sha256": "a3c0113ced59553e239dd350cdf0f3734c113426d1a6221ede8e7a5f30150b93",
+        "receipt_sha256": "76f9ce0ba68c6d1b6c066e838ce4bf54813f3eb1d44a261ad2e6abc805db0c0f",
+        "reviewer_candidate_sha256_verified": false,
+        "source_ref": "B01"
+      },
+      "gates_core": false,
+      "auto_readiness_credit": false,
+      "kntt_placements": [
+        {
+          "grade": 9,
+          "chapter": 3,
+          "lesson": "Bài 9"
+        }
+      ],
+      "related_topic_ids": [],
+      "rubric_general_note": "Chấp nhận mọi phương pháp khác đúng, đối chiếu điểm theo bước tương đương. Điểm tự đối chiếu không phải điểm hệ thống chấm tự động."
+    },
+    {
+      "exercise_id": "WX11-RAD-006",
+      "exercise_kind": "standard",
+      "topic_id": "CT11",
+      "topic_slug": "11-can-thuc",
+      "topic_title": "Căn thức và biến đổi căn thức",
+      "problem_type_id": "rad-multi-comp",
+      "problem_type_title": "Rút gọn biểu thức chứa căn, so sánh và giải bất đẳng thức",
+      "title": "Rút gọn biểu thức chứa căn, so sánh và giải bất đẳng thức",
+      "learning_layer": "Entrance10",
+      "level": "ENTRANCE10",
+      "learner_label": "Ôn thi vào 10",
+      "grade_overlay": [
+        9
+      ],
+      "skills": [
+        "dkxd-can",
+        "nhan-chia-can",
+        "doi-chieu-bpt"
+      ],
+      "prerequisites": [],
+      "estimated_minutes": 15,
+      "problem_markdown": "Cho biểu thức:\n\\[\nM = \\left( \\frac{\\sqrt{x}}{\\sqrt{x}+1} + \\frac{\\sqrt{x}}{\\sqrt{x}-1} - \\frac{2\\sqrt{x}}{x-1} \\right) : \\frac{2\\sqrt{x}}{\\sqrt{x}+2}.\n\\]\n\na) Tìm điều kiện xác định của \\(M\\) và rút gọn \\(M\\).  \nb) Chứng minh rằng \\(1 < M < 2\\) với mọi \\(x\\) thỏa mãn điều kiện xác định.  \nc) Tìm tất cả các giá trị của \\(x\\) thỏa mãn điều kiện xác định sao cho \\(M < \\frac{4}{3}\\).",
+      "figure_uri": null,
+      "figure_alt": null,
+      "hint_steps": [
+        "Khi so sánh phân thức chứa căn với một hằng số, hãy xét hiệu và luôn kiểm tra dấu của mẫu thức trước khi bỏ mẫu."
+      ],
+      "answer_markdown": "- a) ĐKXĐ: \\(x > 0\\) và \\(x \\neq 1\\); rút gọn \\(M = \\dfrac{\\sqrt{x}+2}{\\sqrt{x}+1}\\).\n- b) \\(M - 1 = \\dfrac{1}{\\sqrt{x}+1} > 0\\) và \\(M - 2 = \\dfrac{-\\sqrt{x}}{\\sqrt{x}+1} < 0\\) với mọi \\(x > 0,\\ x \\neq 1\\).\n- c) \\(x > 4\\).",
+      "full_solution_markdown": "**a) Tìm ĐKXĐ và rút gọn \\(M\\):**\n- Điều kiện để \\(\\sqrt{x}\\) có nghĩa: \\(x \\ge 0\\).\n- Điều kiện để các mẫu số khác \\(0\\): \\(\\sqrt{x}+1 \\neq 0\\) (luôn đúng), \\(\\sqrt{x}-1 \\neq 0 \\Leftrightarrow x \\neq 1\\), \\(x-1 \\neq 0 \\Leftrightarrow x \\neq 1\\), và \\(\\sqrt{x}+2 \\neq 0\\) (luôn đúng).\n- Điều kiện để phân thức chia \\(\\dfrac{2\\sqrt{x}}{\\sqrt{x}+2} \\neq 0\\): \\(2\\sqrt{x} \\neq 0 \\Leftrightarrow x \\neq 0\\).\n- Kết hợp lại, điều kiện xác định là \\(x > 0,\\ x \\neq 1\\).\n\nVới \\(x > 0,\\ x \\neq 1\\):\n\\[\n\\begin{aligned}\nM &= \\frac{\\sqrt{x}(\\sqrt{x}-1) + \\sqrt{x}(\\sqrt{x}+1) - 2\\sqrt{x}}{(\\sqrt{x}+1)(\\sqrt{x}-1)} \\cdot \\frac{\\sqrt{x}+2}{2\\sqrt{x}} \\\\\n&= \\frac{(x - \\sqrt{x}) + (x + \\sqrt{x}) - 2\\sqrt{x}}{(\\sqrt{x}+1)(\\sqrt{x}-1)} \\cdot \\frac{\\sqrt{x}+2}{2\\sqrt{x}} \\\\\n&= \\frac{2x - 2\\sqrt{x}}{(\\sqrt{x}+1)(\\sqrt{x}-1)} \\cdot \\frac{\\sqrt{x}+2}{2\\sqrt{x}} \\\\\n&= \\frac{2\\sqrt{x}(\\sqrt{x}-1)}{(\\sqrt{x}+1)(\\sqrt{x}-1)} \\cdot \\frac{\\sqrt{x}+2}{2\\sqrt{x}} = \\frac{\\sqrt{x}+2}{\\sqrt{x}+1}.\n\\end{aligned}\n\\]\n\n**b) Chứng minh \\(1 < M < 2\\) với mọi \\(x > 0,\\ x \\neq 1\\):**\nTa xét hiệu của \\(M\\) với \\(1\\) và với \\(2\\):\n- \\(M - 1 = \\dfrac{\\sqrt{x}+2}{\\sqrt{x}+1} - 1 = \\dfrac{\\sqrt{x}+2-(\\sqrt{x}+1)}{\\sqrt{x}+1} = \\dfrac{1}{\\sqrt{x}+1}\\). Vì \\(\\sqrt{x} > 0\\) nên \\(\\sqrt{x}+1 > 0\\), suy ra \\(M - 1 > 0\\), tức là \\(M > 1\\).\n- \\(M - 2 = \\dfrac{\\sqrt{x}+2}{\\sqrt{x}+1} - 2 = \\dfrac{\\sqrt{x}+2-2(\\sqrt{x}+1)}{\\sqrt{x}+1} = \\dfrac{-\\sqrt{x}}{\\sqrt{x}+1}\\). Vì \\(x > 0\\) nên \\(-\\sqrt{x} < 0\\) và \\(\\sqrt{x}+1 > 0\\), suy ra \\(M - 2 < 0\\), tức là \\(M < 2\\).\n\nVậy \\(1 < M < 2\\) với mọi \\(x > 0,\\ x \\neq 1\\).\n\n**c) Tìm \\(x\\) để \\(M < \\frac{4}{3}\\):**\nVới \\(x > 0,\\ x \\neq 1\\):\n\\[\n\\frac{\\sqrt{x}+2}{\\sqrt{x}+1} < \\frac{4}{3} \\iff \\frac{\\sqrt{x}+2}{\\sqrt{x}+1} - \\frac{4}{3} < 0 \\iff \\frac{3(\\sqrt{x}+2) - 4(\\sqrt{x}+1)}{3(\\sqrt{x}+1)} < 0 \\iff \\frac{2 - \\sqrt{x}}{3(\\sqrt{x}+1)} < 0.\n\\]\nVì \\(3(\\sqrt{x}+1) > 0\\) với mọi \\(x > 0\\) nên bất phương trình tương đương với:\n\\[\n2 - \\sqrt{x} < 0 \\iff \\sqrt{x} > 2 \\iff x > 4.\n\\]\nĐối chiếu ĐKXĐ (\\(x > 0,\\ x \\neq 1\\)): mọi \\(x > 4\\) đều thỏa mãn. Vậy \\(x > 4\\).",
+      "rubric": [
+        {
+          "part": "a",
+          "criterion": "Nêu đúng ĐKXĐ \\(x > 0,\\ x \\neq 1\\) (bắt buộc chỉ ra \\(x \\neq 0\\) từ phân thức chia)",
+          "points": 0.5
+        },
+        {
+          "part": "a",
+          "criterion": "Quy đồng, đặt nhân tử chung \\(2\\sqrt{x}(\\sqrt{x}-1)\\) và rút gọn đúng \\(M = \\frac{\\sqrt{x}+2}{\\sqrt{x}+1}\\)",
+          "points": 0.5
+        },
+        {
+          "part": "b",
+          "criterion": "Xét hiệu chứng minh đúng \\(M > 1\\) (lập luận mẫu dương)",
+          "points": 0.4
+        },
+        {
+          "part": "b",
+          "criterion": "Xét hiệu chứng minh đúng \\(M < 2\\) (lập luận \\(\\sqrt{x} > 0\\), không dùng \\(\\ge\\) thiếu chặt chẽ)",
+          "points": 0.35
+        },
+        {
+          "part": "c",
+          "criterion": "Biến đổi đúng bất phương trình về \\(2-\\sqrt{x}<0\\), giải \\(x>4\\) và kết luận đúng",
+          "points": 0.75
+        }
+      ],
+      "rubric_total": 2.5,
+      "rubric_notes_markdown": "",
+      "common_mistakes": [
+        "Thiếu điều kiện \\(x \\neq 0\\) (ghi nhầm \\(x \\ge 0,\\ x \\neq 1\\), dẫn đến ở ý b) chỉ có \\(M \\le 2\\) thay vì \\(M < 2\\)); quy đồng quên nhân thêm \\(3(\\sqrt{x}+1)\\) ở mẫu hoặc đổi chiều bất đẳng thức sai."
+      ],
+      "remediation_markdown": "",
+      "remediation_links": [
+        {
+          "label": "Ôn kiến thức",
+          "href": "../kien-thuc/11-can-thuc/"
+        },
+        {
+          "label": "Luyện tập",
+          "href": "../kien-thuc/11-can-thuc/bai-tap/"
+        }
+      ],
+      "source_refs": [
+        "review-packets/thcs-written-r2/SLM-THCS-Bien-soan-tu-luan-R2.md#B02"
+      ],
+      "academic_review": {
+        "status": "APPROVED",
+        "method": "NOTEBOOKLM_R2",
+        "packet_id": "SLM-THCS-WRITTEN-SUPPLEMENT-R2",
+        "receipt": "review-packets/thcs-written-r2/NotebookLM-R2-PHAN-BIEN.txt",
+        "candidate_sha256": "a3c0113ced59553e239dd350cdf0f3734c113426d1a6221ede8e7a5f30150b93",
+        "receipt_sha256": "76f9ce0ba68c6d1b6c066e838ce4bf54813f3eb1d44a261ad2e6abc805db0c0f",
+        "reviewer_candidate_sha256_verified": false,
+        "source_ref": "B02"
+      },
+      "gates_core": false,
+      "auto_readiness_credit": false,
+      "kntt_placements": [
+        {
+          "grade": 9,
+          "chapter": 3,
+          "lesson": "Bài 9"
+        }
+      ],
+      "related_topic_ids": [],
+      "rubric_general_note": "Chấp nhận mọi phương pháp khác đúng, đối chiếu điểm theo bước tương đương. Điểm tự đối chiếu không phải điểm hệ thống chấm tự động."
+    },
+    {
+      "exercise_id": "WX11-RAD-007",
+      "exercise_kind": "standard",
+      "topic_id": "CT11",
+      "topic_slug": "11-can-thuc",
+      "topic_title": "Căn thức và biến đổi căn thức",
+      "problem_type_id": "rad-int",
+      "problem_type_title": "Tìm tất cả các giá trị nguyên của \\(x\\) để biểu thức chứa căn nhận giá trị nguyên",
+      "title": "Tìm tất cả các giá trị nguyên của \\(x\\) để biểu thức chứa căn nhận giá trị nguyên",
+      "learning_layer": "Entrance10",
+      "level": "ENTRANCE10",
+      "learner_label": "Ôn thi vào 10",
+      "grade_overlay": [
+        9
+      ],
+      "skills": [
+        "dkxd-can",
+        "nhan-chia-can",
+        "doi-chieu-nghiem"
+      ],
+      "prerequisites": [],
+      "estimated_minutes": 15,
+      "problem_markdown": "Cho biểu thức:\n\\[\nK = \\frac{x + 5\\sqrt{x} - 14}{x - \\sqrt{x} - 2}.\n\\]\n\na) Tìm điều kiện xác định của \\(K\\) và rút gọn biểu thức \\(K\\).  \nb) Tìm tất cả các số nguyên \\(x\\) thỏa mãn điều kiện xác định sao cho \\(K\\) nhận giá trị là một số nguyên.",
+      "figure_uri": null,
+      "figure_alt": null,
+      "hint_steps": [
+        "Tách \\(K\\) thành \\(1\\) cộng một phân thức; tìm giới hạn của phân thức đó trước khi xét tính nguyên."
+      ],
+      "answer_markdown": "- a) ĐKXĐ: \\(x \\ge 0\\) và \\(x \\neq 4\\); rút gọn \\(K = \\dfrac{\\sqrt{x}+7}{\\sqrt{x}+1}\\).\n- b) \\(x \\in \\{0;\\ 1;\\ 25\\}\\).",
+      "full_solution_markdown": "**a) Tìm ĐKXĐ và rút gọn \\(K\\):**\n- Điều kiện để \\(\\sqrt{x}\\) có nghĩa là \\(x \\ge 0\\).\n- Ta phân tích mẫu thức thành nhân tử:\n  \\[\nx - \\sqrt{x} - 2 = (\\sqrt{x})^2 - 2\\sqrt{x} + \\sqrt{x} - 2 = (\\sqrt{x}-2)(\\sqrt{x}+1).\n\\]\n  Vì \\(\\sqrt{x} \\ge 0\\) nên \\(\\sqrt{x}+1 \\ge 1 > 0\\) (luôn khác \\(0\\)). Vậy mẫu thức khác \\(0\\) khi và chỉ khi \\(\\sqrt{x}-2 \\neq 0 \\Leftrightarrow x \\neq 4\\).\n- Vậy điều kiện xác định của \\(K\\) là \\(x \\ge 0,\\ x \\neq 4\\).\n\nPhân tích tử thức thành nhân tử:\n\\[\nx + 5\\sqrt{x} - 14 = (\\sqrt{x})^2 + 7\\sqrt{x} - 2\\sqrt{x} - 14 = (\\sqrt{x}+7)(\\sqrt{x}-2).\n\\]\nVới \\(x \\ge 0,\\ x \\neq 4\\), ta rút gọn:\n\\[\nK = \\frac{(\\sqrt{x}+7)(\\sqrt{x}-2)}{(\\sqrt{x}+1)(\\sqrt{x}-2)} = \\frac{\\sqrt{x}+7}{\\sqrt{x}+1}.\n\\]\n\n**b) Tìm tất cả các số nguyên \\(x\\) để \\(K\\) nguyên:**\nTách phần nguyên của biểu thức rút gọn:\n\\[\nK = \\frac{(\\sqrt{x}+1) + 6}{\\sqrt{x}+1} = 1 + \\frac{6}{\\sqrt{x}+1}.\n\\]\nVì \\(x \\in \\mathbb{Z},\\ x \\ge 0\\), ta cần \\(K \\in \\mathbb{Z}\\), tức là \\(\\dfrac{6}{\\sqrt{x}+1} \\in \\mathbb{Z}\\).\n\nVì \\(\\sqrt{x}+1\\ge 1\\), ta có \\(0<\\dfrac{6}{\\sqrt{x}+1}\\le 6\\). Đặt \\(m=K-1\\). Nếu \\(K\\) nguyên thì \\(m\\in\\{1;2;3;4;5;6\\}\\).\n\nVới từng giá trị \\(m\\) trong tập trên:\n\\[\n\\frac{6}{\\sqrt{x}+1}=m\\iff \\sqrt{x}=\\frac{6}{m}-1.\n\\]\nVế phải không âm trong cả sáu trường hợp, nên bình phương hai vế là phép biến đổi tương đương.\n\n| \\(m\\) | \\(1\\) | \\(2\\) | \\(3\\) | \\(4\\) | \\(5\\) | \\(6\\) |\n| :--- | :---: | :---: | :---: | :---: | :---: | :---: |\n| \\(\\sqrt{x}\\) | \\(5\\) | \\(2\\) | \\(1\\) | \\(\\frac12\\) | \\(\\frac15\\) | \\(0\\) |\n| \\(x\\) | \\(25\\) | \\(4\\) | \\(1\\) | \\(\\frac14\\) | \\(\\frac1{25}\\) | \\(0\\) |\n| Kết luận | Nhận | Loại: không xác định | Nhận | Loại: không nguyên | Loại: không nguyên | Nhận |\n\nThử lại trong biểu thức đã rút gọn với các giá trị thỏa mãn ĐKXĐ: \\(K(0)=7\\), \\(K(1)=4\\), \\(K(25)=2\\). Các giá trị này đều nguyên.\n\nVậy tập hợp các số nguyên \\(x\\) cần tìm là \\(\\{0;1;25\\}\\). Không còn trường hợp khác vì đã xét hết mọi giá trị nguyên có thể của \\(m\\).",
+      "rubric": [
+        {
+          "part": "a",
+          "criterion": "Phân tích mẫu thức đúng và nêu ĐKXĐ \\(x\\ge0,\\ x\\ne4\\)",
+          "points": 0.4
+        },
+        {
+          "part": "a",
+          "criterion": "Rút gọn đúng \\(K=\\frac{\\sqrt{x}+7}{\\sqrt{x}+1}\\)",
+          "points": 0.4
+        },
+        {
+          "part": "b",
+          "criterion": "Tách \\(K=1+\\frac{6}{\\sqrt{x}+1}\\)",
+          "points": 0.25
+        },
+        {
+          "part": "b",
+          "criterion": "Giới hạn được đầy đủ các khả năng của \\(m\\)",
+          "points": 0.35
+        },
+        {
+          "part": "b",
+          "criterion": "Xét hết các khả năng và tính đúng giá trị \\(x\\) tương ứng",
+          "points": 0.4
+        },
+        {
+          "part": "b",
+          "criterion": "Loại đúng \\(x=4,\\frac14,\\frac1{25}\\); kiểm và kết luận đúng",
+          "points": 0.2
+        }
+      ],
+      "rubric_total": 2.0,
+      "rubric_notes_markdown": "Chấp nhận cách khác đúng, chẳng hạn chứng minh từ \\(K\\) nguyên suy ra \\(\\sqrt{x}\\) hữu tỉ, sau đó chứng minh căn bậc hai hữu tỉ của số nguyên không âm phải là số nguyên và xét các ước dương của \\(6\\).",
+      "common_mistakes": [
+        "Cho rằng \\(x\\) nguyên thì \\(\\sqrt{x}\\) nguyên (chẳng hạn \\(\\sqrt2\\) không nguyên); thử một vài số chính phương rồi kết luận thiếu căn cứ; quên loại \\(x=4\\)."
+      ],
+      "remediation_markdown": "",
+      "remediation_links": [
+        {
+          "label": "Ôn kiến thức",
+          "href": "../kien-thuc/11-can-thuc/"
+        },
+        {
+          "label": "Luyện tập",
+          "href": "../kien-thuc/11-can-thuc/bai-tap/"
+        }
+      ],
+      "source_refs": [
+        "review-packets/thcs-written-r2/SLM-THCS-Bien-soan-tu-luan-R2.md#B03"
+      ],
+      "academic_review": {
+        "status": "APPROVED",
+        "method": "NOTEBOOKLM_R2",
+        "packet_id": "SLM-THCS-WRITTEN-SUPPLEMENT-R2",
+        "receipt": "review-packets/thcs-written-r2/NotebookLM-R2-PHAN-BIEN.txt",
+        "candidate_sha256": "a3c0113ced59553e239dd350cdf0f3734c113426d1a6221ede8e7a5f30150b93",
+        "receipt_sha256": "76f9ce0ba68c6d1b6c066e838ce4bf54813f3eb1d44a261ad2e6abc805db0c0f",
+        "reviewer_candidate_sha256_verified": false,
+        "source_ref": "B03"
+      },
+      "gates_core": false,
+      "auto_readiness_credit": false,
+      "kntt_placements": [
+        {
+          "grade": 9,
+          "chapter": 3,
+          "lesson": "Bài 9"
+        }
+      ],
+      "related_topic_ids": [],
+      "rubric_general_note": "Chấp nhận mọi phương pháp khác đúng, đối chiếu điểm theo bước tương đương. Điểm tự đối chiếu không phải điểm hệ thống chấm tự động."
+    },
+    {
+      "exercise_id": "WX17-SIM-004",
+      "exercise_kind": "standard",
+      "topic_id": "CT17",
+      "topic_slug": "17-thales-dong-dang",
+      "topic_title": "Thales và tam giác đồng dạng",
+      "problem_type_id": "sim-chain",
+      "problem_type_title": "Chuỗi tam giác đồng dạng và hệ thức tích (cấu hình khác đường cao tam giác vuông)",
+      "title": "Chuỗi tam giác đồng dạng và hệ thức tích (cấu hình khác đường cao tam giác vuông)",
+      "learning_layer": "Core-Support",
+      "level": "CORE_APPLY",
+      "learner_label": "Vận dụng",
+      "grade_overlay": [
+        8
+      ],
+      "skills": [
+        "dong-dang-gg",
+        "dong-dang-cgc",
+        "thu-tu-tuong-ung",
+        "tinh-do-dai-dong-dang"
+      ],
+      "prerequisites": [],
+      "estimated_minutes": 15,
+      "problem_markdown": "Cho tam giác nhọn \\(ABC\\) không cân có \\(AB < AC\\). Trên cạnh \\(AC\\), lấy điểm \\(D\\) sao cho \\(\\widehat{ABD} = \\widehat{ACB}\\). Gọi \\(M\\) là trung điểm của đoạn thẳng \\(BD\\) và \\(N\\) là trung điểm của đoạn thẳng \\(BC\\).\n\na) Chứng minh \\(\\triangle ABD \\sim \\triangle ACB\\), từ đó suy ra \\(AB^2 = AD \\cdot AC\\).  \nb) Chứng minh \\(\\triangle ABM \\sim \\triangle ACN\\).  \nc) Chứng minh \\(AM \\cdot AC = AN \\cdot AB\\) và \\(\\widehat{BAM} = \\widehat{CAN}\\).",
+      "figure_uri": "../assets/geometry/written-library/r2-b04-de.svg",
+      "figure_alt": "Tam giác ABC, D trên AC, M và N là trung điểm BD và BC; góc ABD bằng góc ACB.",
+      "hint_steps": [
+        "Khi đã có \\(\\triangle ABD \\sim \\triangle ACB\\), hãy giữ nguyên thứ tự đỉnh tương ứng để đọc tỉ số \\(BD/CB\\) và dùng tính chất trung điểm thay thế bằng \\(BM/CN\\)."
+      ],
+      "answer_markdown": "- a) \\(\\triangle ABD \\sim \\triangle ACB\\) (g.g) \\(\\Rightarrow AB^2 = AD \\cdot AC\\).\n- b) \\(\\triangle ABM \\sim \\triangle ACN\\) (c.g.c).\n- c) Từ \\(\\triangle ABM \\sim \\triangle ACN\\) suy ra \\(AM \\cdot AC = AN \\cdot AB\\) và \\(\\widehat{BAM} = \\widehat{CAN}\\).",
+      "full_solution_markdown": "**a) Chứng minh \\(\\triangle ABD \\sim \\triangle ACB\\) và \\(AB^2 = AD \\cdot AC\\):**\nXét \\(\\triangle ABD\\) và \\(\\triangle ACB\\), ta có:\n- \\(\\widehat{A}\\) chung (tức \\(\\widehat{BAD} = \\widehat{CAB}\\));\n- \\(\\widehat{ABD} = \\widehat{ACB}\\) (giả thiết).\n\nSuy ra \\(\\triangle ABD \\sim \\triangle ACB\\) (g.g).  \nTừ các cặp cạnh tương ứng tỉ lệ, ta được:\n\\[\n\\frac{AB}{AC} = \\frac{AD}{AB} \\implies AB^2 = AD \\cdot AC.\n\\]\n\n**b) Chứng minh \\(\\triangle ABM \\sim \\triangle ACN\\):**\nVì \\(\\triangle ABD \\sim \\triangle ACB\\) (chứng minh trên), ta có:\n\\[\n\\frac{AB}{AC} = \\frac{BD}{CB}.\n\\]\nVì \\(M\\) là trung điểm của \\(BD\\) và \\(N\\) là trung điểm của \\(BC\\) nên \\(BD = 2BM\\) và \\(CB = 2CN\\). Do đó:\n\\[\n\\frac{AB}{AC} = \\frac{2BM}{2CN} = \\frac{BM}{CN}.\n\\]\nXét \\(\\triangle ABM\\) và \\(\\triangle ACN\\), ta có:\n- \\(\\dfrac{AB}{AC} = \\dfrac{BM}{CN}\\) (chứng minh trên);\n- \\(\\widehat{ABM} = \\widehat{ACN}\\) (chính là \\(\\widehat{ABD} = \\widehat{ACB}\\) theo giả thiết).\n\nSuy ra \\(\\triangle ABM \\sim \\triangle ACN\\) (c.g.c).\n\n**c) Chứng minh \\(AM \\cdot AC = AN \\cdot AB\\) và \\(\\widehat{BAM} = \\widehat{CAN}\\):**\nVì \\(\\triangle ABM \\sim \\triangle ACN\\) (chứng minh ở ý b), ta suy ra hai hệ quả trực tiếp:\n- Các cạnh tương ứng tỉ lệ: \\(\\dfrac{AM}{AN} = \\dfrac{AB}{AC} \\implies AM \\cdot AC = AN \\cdot AB\\).\n- Hai góc tương ứng bằng nhau: \\(\\widehat{BAM} = \\widehat{CAN}\\).",
+      "rubric": [
+        {
+          "part": "a",
+          "criterion": "Chỉ đúng 2 cặp góc tương ứng bằng nhau, kết luận \\(\\triangle ABD \\sim \\triangle ACB\\) (đúng thứ tự đỉnh)",
+          "points": 0.75
+        },
+        {
+          "part": "a",
+          "criterion": "Lập đúng tỉ số \\(\\frac{AB}{AC} = \\frac{AD}{AB}\\) và nhân chéo được \\(AB^2 = AD \\cdot AC\\)",
+          "points": 0.25
+        },
+        {
+          "part": "b",
+          "criterion": "Từ câu a suy ra \\(\\frac{AB}{AC} = \\frac{BD}{CB} = \\frac{BM}{CN}\\) có giải thích \\(M, N\\) là trung điểm",
+          "points": 0.5
+        },
+        {
+          "part": "b",
+          "criterion": "Nêu đúng góc xen giữa \\(\\widehat{ABM} = \\widehat{ACN}\\) và kết luận \\(\\triangle ABM \\sim \\triangle ACN\\) (c.g.c)",
+          "points": 0.5
+        },
+        {
+          "part": "c",
+          "criterion": "Suy ra đúng \\(AM \\cdot AC = AN \\cdot AB\\) và \\(\\widehat{BAM} = \\widehat{CAN}\\)",
+          "points": 0.5
+        }
+      ],
+      "rubric_total": 2.5,
+      "rubric_notes_markdown": "",
+      "common_mistakes": [
+        "Viết sai thứ tự đỉnh (ví dụ \\(\\triangle ABD \\sim \\triangle ABC\\)) dẫn đến tỉ số sai; chứng minh c.g.c nhưng chỉ kiểm tra tỉ lệ cạnh mà quên khẳng định góc xen giữa bằng nhau."
+      ],
+      "remediation_markdown": "",
+      "remediation_links": [
+        {
+          "label": "Ôn kiến thức",
+          "href": "../kien-thuc/17-thales-dong-dang/"
+        },
+        {
+          "label": "Luyện tập",
+          "href": "../kien-thuc/17-thales-dong-dang/bai-tap/"
+        }
+      ],
+      "source_refs": [
+        "review-packets/thcs-written-r2/SLM-THCS-Bien-soan-tu-luan-R2.md#B04"
+      ],
+      "academic_review": {
+        "status": "APPROVED",
+        "method": "NOTEBOOKLM_R2",
+        "packet_id": "SLM-THCS-WRITTEN-SUPPLEMENT-R2",
+        "receipt": "review-packets/thcs-written-r2/NotebookLM-R2-PHAN-BIEN.txt",
+        "candidate_sha256": "a3c0113ced59553e239dd350cdf0f3734c113426d1a6221ede8e7a5f30150b93",
+        "receipt_sha256": "76f9ce0ba68c6d1b6c066e838ce4bf54813f3eb1d44a261ad2e6abc805db0c0f",
+        "reviewer_candidate_sha256_verified": false,
+        "source_ref": "B04"
+      },
+      "gates_core": false,
+      "auto_readiness_credit": false,
+      "kntt_placements": [
+        {
+          "grade": 8,
+          "chapter": 9,
+          "lesson": "Bài 34"
+        }
+      ],
+      "related_topic_ids": [],
+      "rubric_general_note": "Chấp nhận mọi phương pháp khác đúng, đối chiếu điểm theo bước tương đương. Điểm tự đối chiếu không phải điểm hệ thống chấm tự động."
+    },
+    {
+      "exercise_id": "WX19-CIR-006",
+      "exercise_kind": "standard",
+      "topic_id": "CT19",
+      "topic_slug": "19-duong-tron",
+      "topic_title": "Đường tròn",
+      "problem_type_id": "cir-sim-geo-proof-cir-cyclic",
+      "problem_type_title": "Hình học tổng hợp đường tròn: tứ giác nội tiếp, đồng dạng và hệ thức tích",
+      "title": "Hình học tổng hợp đường tròn: tứ giác nội tiếp, đồng dạng và hệ thức tích",
+      "learning_layer": "Entrance10",
+      "level": "ENTRANCE10",
+      "learner_label": "Ôn thi vào 10",
+      "grade_overlay": [
+        9
+      ],
+      "skills": [
+        "goc-noi-tiep",
+        "tu-giac-noi-tiep",
+        "dau-hieu-noi-tiep",
+        "dong-dang-gg"
+      ],
+      "prerequisites": [],
+      "estimated_minutes": 15,
+      "problem_markdown": "Cho đường tròn \\((O)\\) đường kính \\(AB = 2R\\). Lấy điểm \\(C\\) trên đường tròn \\((O)\\) (\\(C\\) khác \\(A, B\\)) sao cho \\(CA < CB\\). Kẻ dây \\(CD\\) vuông góc với \\(AB\\) tại \\(H\\) (\\(H \\in AB\\)). Trên cung nhỏ \\(BC\\), lấy điểm \\(E\\) (khác \\(B\\) và \\(C\\)). Gọi \\(K\\) là giao điểm của đoạn thẳng \\(AE\\) và dây \\(CD\\).\n\na) Chứng minh tứ giác \\(BHKE\\) nội tiếp đường tròn và xác định tâm của đường tròn đó.  \nb) Chứng minh \\(\\triangle AHK \\sim \\triangle AEB\\), từ đó suy ra \\(AK \\cdot AE = AH \\cdot AB\\).  \nc) Chứng minh \\(\\triangle ACK \\sim \\triangle AEC\\).  \nd) Từ các kết quả trên, suy ra \\(AC^2 = AK \\cdot AE\\) và \\(AC^2 = AH \\cdot AB\\).",
+      "figure_uri": "../assets/geometry/written-library/r2-b05-de.svg",
+      "figure_alt": "Đường tròn tâm O, đường kính AB, dây CD vuông góc AB tại H; đoạn AE cắt CD tại K.",
+      "hint_steps": [
+        "Ở ý c), để so sánh \\(\\widehat{ACD}\\) và \\(\\widehat{AEC}\\), hãy tìm hai cung mà chúng lần lượt chắn trên đường tròn \\((O)\\) rồi liên hệ với tính chất đối xứng qua đường kính \\(AB\\)."
+      ],
+      "answer_markdown": "- a) Tứ giác \\(BHKE\\) nội tiếp đường tròn đường kính \\(KB\\), tâm là trung điểm của \\(KB\\).\n- b) \\(\\triangle AHK \\sim \\triangle AEB\\) (g.g) \\(\\Rightarrow AK \\cdot AE = AH \\cdot AB\\).\n- c) \\(\\triangle ACK \\sim \\triangle AEC\\) (g.g).\n- d) \\(AC^2 = AK \\cdot AE\\) và \\(AC^2 = AH \\cdot AB\\).",
+      "full_solution_markdown": "**a) Chứng minh tứ giác \\(BHKE\\) nội tiếp và xác định tâm:**\n- Vì \\(CD \\perp AB\\) tại \\(H\\) nên \\(\\widehat{KHB} = 90^\\circ\\).\n- Vì \\(E\\) nằm trên đường tròn \\((O)\\) đường kính \\(AB\\) nên \\(\\widehat{AEB} = 90^\\circ\\) (góc nội tiếp chắn nửa đường tròn), hay \\(\\widehat{KEB} = 90^\\circ\\).\n- Xét hai tam giác vuông \\(\\triangle KHB\\) (vuông tại \\(H\\)) và \\(\\triangle KEB\\) (vuông tại \\(E\\)): cả hai đều có chung cạnh huyền \\(KB\\). Gọi \\(I\\) là trung điểm của đoạn thẳng \\(KB\\), ta có:\n  \\[\nIH = IE = IK = IB = \\frac{KB}{2}.\n\\]\n- Do đó bốn điểm \\(B, H, K, E\\) cùng nằm trên đường tròn tâm \\(I\\) đường kính \\(KB\\). Vậy tứ giác \\(BHKE\\) nội tiếp đường tròn tâm \\(I\\) là trung điểm của \\(KB\\).\n\n**b) Chứng minh \\(\\triangle AHK \\sim \\triangle AEB\\) và \\(AK \\cdot AE = AH \\cdot AB\\):**\nXét \\(\\triangle AHK\\) và \\(\\triangle AEB\\), ta có:\n- \\(\\widehat{A}\\) chung (tức \\(\\widehat{HAK} = \\widehat{EAB}\\));\n- \\(\\widehat{AHK} = \\widehat{AEB} = 90^\\circ\\) (do \\(CD \\perp AB\\) và \\(\\widehat{AEB}\\) chắn nửa đường tròn \\((O)\\)).\n\nSuy ra \\(\\triangle AHK \\sim \\triangle AEB\\) (g.g).  \nTừ các cặp cạnh tương ứng tỉ lệ:\n\\[\n\\frac{AH}{AE} = \\frac{AK}{AB} \\implies AK \\cdot AE = AH \\cdot AB.\n\\]\n\n**c) Chứng minh \\(\\triangle ACK \\sim \\triangle AEC\\):**\n- Trong đường tròn \\((O)\\), đường kính \\(AB\\) vuông góc với dây \\(CD\\) tại \\(H\\) nên \\(H\\) là trung điểm của \\(CD\\) (tính chất đường kính vuông góc với dây). Do đó \\(AB\\) là đường trung trực của đoạn thẳng \\(CD\\), suy ra \\(AC = AD\\).\n- Vì hai dây \\(AC\\) và \\(AD\\) bằng nhau nên hai cung nhỏ \\(\\overset{\\frown}{AC}\\) và \\(\\overset{\\frown}{AD}\\) bằng nhau (\\(\\text{sđ}\\overset{\\frown}{AC} = \\text{sđ}\\overset{\\frown}{AD}\\)).\n- Trong đường tròn \\((O)\\):\n  - \\(\\widehat{ACK}\\) (hay \\(\\widehat{ACD}\\)) là góc nội tiếp chắn cung nhỏ \\(\\overset{\\frown}{AD}\\);\n  - \\(\\widehat{AEC}\\) là góc nội tiếp chắn cung nhỏ \\(\\overset{\\frown}{AC}\\).\n  Vì \\(\\text{sđ}\\overset{\\frown}{AC} = \\text{sđ}\\overset{\\frown}{AD}\\) nên \\(\\widehat{ACK} = \\widehat{AEC}\\).\n- Xét \\(\\triangle ACK\\) và \\(\\triangle AEC\\), ta có:\n  - \\(\\widehat{CAK} = \\widehat{EAC}\\) (góc chung, vì \\(K\\) thuộc đoạn \\(AE\\));\n  - \\(\\widehat{ACK} = \\widehat{AEC}\\) (chứng minh trên).\n\nSuy ra \\(\\triangle ACK \\sim \\triangle AEC\\) (g.g).\n\n**d) Suy ra \\(AC^2 = AK \\cdot AE\\) và \\(AC^2 = AH \\cdot AB\\):**\n- Từ \\(\\triangle ACK \\sim \\triangle AEC\\) (ý c), ta có:\n  \\[\n\\frac{AC}{AE} = \\frac{AK}{AC} \\implies AC^2 = AK \\cdot AE.\n\\]\n- Kết hợp kết quả này với \\(AK \\cdot AE = AH \\cdot AB\\) ở ý b), ta suy ra:\n  \\[\nAC^2 = AH \\cdot AB.\n\\]",
+      "rubric": [
+        {
+          "part": "a",
+          "criterion": "Chứng minh \\(\\widehat{KHB} = 90^\\circ\\) và \\(\\widehat{KEB} = 90^\\circ\\)",
+          "points": 0.4
+        },
+        {
+          "part": "a",
+          "criterion": "Kết luận tứ giác \\(BHKE\\) nội tiếp (qua tính chất 2 tam giác vuông chung cạnh huyền \\(KB\\) hoặc tổng 2 góc đối \\(180^\\circ\\)) và xác định đúng tâm là trung điểm \\(KB\\)",
+          "points": 0.35
+        },
+        {
+          "part": "b",
+          "criterion": "Chứng minh \\(\\triangle AHK \\sim \\triangle AEB\\) (g.g) đúng thứ tự đỉnh",
+          "points": 0.5
+        },
+        {
+          "part": "b",
+          "criterion": "Suy ra đúng \\(AK \\cdot AE = AH \\cdot AB\\)",
+          "points": 0.25
+        },
+        {
+          "part": "c",
+          "criterion": "Chứng minh \\(AC = AD\\) (hoặc \\(\\overset{\\frown}{AC} = \\overset{\\frown}{AD}\\)) từ \\(AB \\perp CD\\), suy ra \\(\\widehat{ACK} = \\widehat{AEC}\\)",
+          "points": 0.6
+        },
+        {
+          "part": "c",
+          "criterion": "Nêu góc chung \\(\\widehat{CAE}\\) và kết luận \\(\\triangle ACK \\sim \\triangle AEC\\) (g.g)",
+          "points": 0.4
+        },
+        {
+          "part": "d",
+          "criterion": "Suy ra đúng \\(AC^2 = AK \\cdot AE\\) và bắc cầu ra \\(AC^2 = AH \\cdot AB\\) (chấp nhận chứng minh thêm \\(\\triangle AHC \\sim \\triangle ACB\\))",
+          "points": 0.5
+        }
+      ],
+      "rubric_total": 3.0,
+      "rubric_notes_markdown": "",
+      "common_mistakes": [
+        "Khẳng định thẳng \\(\\widehat{ACD} = \\widehat{AEC}\\) mà không giải thích vì sao cung \\(\\overset{\\frown}{AC} = \\overset{\\frown}{AD}\\); ở ý a) xác định nhầm tâm đường tròn ngoại tiếp tứ giác \\(BHKE\\) là \\(O\\) hoặc giao điểm hai đường chéo."
+      ],
+      "remediation_markdown": "",
+      "remediation_links": [
+        {
+          "label": "Ôn kiến thức",
+          "href": "../kien-thuc/19-duong-tron/"
+        },
+        {
+          "label": "Luyện tập",
+          "href": "../kien-thuc/19-duong-tron/bai-tap/"
+        }
+      ],
+      "source_refs": [
+        "review-packets/thcs-written-r2/SLM-THCS-Bien-soan-tu-luan-R2.md#B05"
+      ],
+      "academic_review": {
+        "status": "APPROVED",
+        "method": "NOTEBOOKLM_R2",
+        "packet_id": "SLM-THCS-WRITTEN-SUPPLEMENT-R2",
+        "receipt": "review-packets/thcs-written-r2/NotebookLM-R2-PHAN-BIEN.txt",
+        "candidate_sha256": "a3c0113ced59553e239dd350cdf0f3734c113426d1a6221ede8e7a5f30150b93",
+        "receipt_sha256": "76f9ce0ba68c6d1b6c066e838ce4bf54813f3eb1d44a261ad2e6abc805db0c0f",
+        "reviewer_candidate_sha256_verified": false,
+        "source_ref": "B05"
+      },
+      "gates_core": false,
+      "auto_readiness_credit": false,
+      "kntt_placements": [
+        {
+          "grade": 9,
+          "chapter": 9,
+          "lesson": "Bài 29"
+        }
+      ],
+      "related_topic_ids": [
+        "CT20"
+      ],
+      "rubric_general_note": "Chấp nhận mọi phương pháp khác đúng, đối chiếu điểm theo bước tương đương. Điểm tự đối chiếu không phải điểm hệ thống chấm tự động."
+    },
+    {
+      "exercise_id": "WX09-SYS-010",
+      "exercise_kind": "standard",
+      "topic_id": "CT09",
+      "topic_slug": "09-he-phuong-trinh",
+      "topic_title": "Hệ phương trình bậc nhất hai ẩn",
+      "problem_type_id": "sys-sub",
+      "problem_type_title": "Giải hệ hai phương trình bậc nhất hai ẩn bằng phương pháp thế",
+      "title": "Giải hệ hai phương trình bậc nhất hai ẩn bằng phương pháp thế",
+      "learning_layer": "Core-Support",
+      "level": "CORE_BASE",
+      "learner_label": "Củng cố",
+      "grade_overlay": [
+        9
+      ],
+      "skills": [
+        "giai-he-the",
+        "chon-phuong-phap",
+        "kiem-tra-nghiem-he"
+      ],
+      "prerequisites": [],
+      "estimated_minutes": 15,
+      "problem_markdown": "Cho hệ phương trình:\n\\[\n\\begin{cases} y = 3x - 1 \\\\ 2x + y = 9. \\end{cases}\n\\]\n\na) Giải thích vì sao phương pháp thế thuận tiện nhất cho hệ phương trình này và giải hệ.  \nb) Kiểm tra lại cặp nghiệm tìm được bằng cách thay trực tiếp vào cả hai phương trình ban đầu.",
+      "figure_uri": null,
+      "figure_alt": null,
+      "hint_steps": [
+        "Đặt ngoặc quanh biểu thức thế \\((3x-1)\\) là thói quen an toàn, đặc biệt khi trước ẩn có dấu trừ."
+      ],
+      "answer_markdown": "Nghiệm duy nhất của hệ phương trình là \\((x;\\ y) = (2;\\ 5)\\).",
+      "full_solution_markdown": "**a) Lựa chọn phương pháp và giải hệ:**\n- Trong phương trình thứ nhất, ẩn \\(y\\) đã được biểu diễn trực tiếp theo ẩn \\(x\\) (\\(y = 3x - 1\\)). Do đó, dùng **phương pháp thế** là thuận tiện nhất vì không cần biến đổi hay chia hệ số để rút ẩn.\n- Thế \\(y = 3x - 1\\) vào phương trình thứ hai \\(2x + y = 9\\):\n  \\[\n2x + (3x - 1) = 9 \\iff 5x - 1 = 9 \\iff 5x = 10 \\iff x = 2.\n\\]\n- Thay \\(x = 2\\) vào phương trình \\(y = 3x - 1\\):\n  \\[\ny = 3 \\cdot 2 - 1 = 5.\n\\]\n- Vậy hệ phương trình có nghiệm duy nhất là \\((x;\\ y) = (2;\\ 5)\\).\n\n**b) Kiểm tra nghiệm:**\n- Thay \\(x = 2,\\ y = 5\\) vào phương trình thứ nhất: vế trái \\(= 5\\), vế phải \\(= 3 \\cdot 2 - 1 = 5\\) (hai vế bằng nhau).\n- Thay \\(x = 2,\\ y = 5\\) vào phương trình thứ hai: vế trái \\(= 2 \\cdot 2 + 5 = 9\\), vế phải \\(= 9\\) (hai vế bằng nhau).\n\nVậy cặp số \\((2;\\ 5)\\) đúng là nghiệm của hệ phương trình.",
+      "rubric": [
+        {
+          "part": "a",
+          "criterion": "Giải thích đúng \\(y\\) đã biểu diễn theo \\(x\\) nên thế trực tiếp",
+          "points": 0.25
+        },
+        {
+          "part": "a",
+          "criterion": "Thế đúng, tìm được \\(x = 2\\) và \\(y = 5\\), kết luận đúng dạng cặp nghiệm \\((2;5)\\)",
+          "points": 0.75
+        },
+        {
+          "part": "b",
+          "criterion": "Thay đúng \\((2;5)\\) vào **cả hai** phương trình và khẳng định thỏa mãn",
+          "points": 0.5
+        }
+      ],
+      "rubric_total": 1.5,
+      "rubric_notes_markdown": "",
+      "common_mistakes": [
+        "Tìm được \\(x = 2\\) nhưng quên tìm \\(y\\); ở ý b) chỉ kiểm tra lại ở một phương trình."
+      ],
+      "remediation_markdown": "",
+      "remediation_links": [
+        {
+          "label": "Ôn kiến thức",
+          "href": "../kien-thuc/09-he-phuong-trinh/"
+        },
+        {
+          "label": "Luyện tập",
+          "href": "../kien-thuc/09-he-phuong-trinh/bai-tap/"
+        }
+      ],
+      "source_refs": [
+        "review-packets/thcs-written-r2/SLM-THCS-Bien-soan-tu-luan-R2.md#B06",
+        "docs/kien-thuc/09-he-phuong-trinh/bai-tap.md#09-WR-06"
+      ],
+      "academic_review": {
+        "status": "APPROVED",
+        "method": "NOTEBOOKLM_R2",
+        "packet_id": "SLM-THCS-WRITTEN-SUPPLEMENT-R2",
+        "receipt": "review-packets/thcs-written-r2/NotebookLM-R2-PHAN-BIEN.txt",
+        "candidate_sha256": "a3c0113ced59553e239dd350cdf0f3734c113426d1a6221ede8e7a5f30150b93",
+        "receipt_sha256": "76f9ce0ba68c6d1b6c066e838ce4bf54813f3eb1d44a261ad2e6abc805db0c0f",
+        "reviewer_candidate_sha256_verified": false,
+        "source_ref": "B06"
+      },
+      "gates_core": false,
+      "auto_readiness_credit": false,
+      "kntt_placements": [
+        {
+          "grade": 9,
+          "chapter": 1,
+          "lesson": "Bài 2"
+        }
+      ],
+      "related_topic_ids": [],
+      "rubric_general_note": "Chấp nhận mọi phương pháp khác đúng, đối chiếu điểm theo bước tương đương. Điểm tự đối chiếu không phải điểm hệ thống chấm tự động."
+    },
+    {
+      "exercise_id": "WX09-SYS-011",
+      "exercise_kind": "standard",
+      "topic_id": "CT09",
+      "topic_slug": "09-he-phuong-trinh",
+      "topic_title": "Hệ phương trình bậc nhất hai ẩn",
+      "problem_type_id": "model-one",
+      "problem_type_title": "Bài toán thực tế về số có hai chữ số",
+      "title": "Bài toán thực tế về số có hai chữ số",
+      "learning_layer": "Core-Support",
+      "level": "CORE_APPLY",
+      "learner_label": "Vận dụng",
+      "grade_overlay": [
+        9
+      ],
+      "skills": [
+        "lap-he-bai-toan",
+        "bai-toan-so",
+        "kiem-tra-nghiem-he"
+      ],
+      "prerequisites": [],
+      "estimated_minutes": 15,
+      "problem_markdown": "Một số tự nhiên có hai chữ số, tổng hai chữ số của nó bằng \\(11\\). Nếu đổi chỗ hai chữ số cho nhau thì ta được số mới nhỏ hơn số ban đầu \\(27\\) đơn vị. Tìm số ban đầu.",
+      "figure_uri": null,
+      "figure_alt": null,
+      "hint_steps": [
+        "Đừng nhầm giá trị của số có hai chữ số \\(\\overline{xy}\\) là tích \\(x \\cdot y\\); trong hệ thập phân, \\(\\overline{xy} = 10x + y\\)."
+      ],
+      "answer_markdown": "Số ban đầu là \\(74\\).",
+      "full_solution_markdown": "Gọi chữ số hàng chục của số ban đầu là \\(x\\) và chữ số hàng đơn vị là \\(y\\).  \nĐiều kiện: \\(x,y\\in\\mathbb{Z}\\), \\(1\\le x\\le9\\), \\(0\\le y\\le9\\). Vì tổng hai chữ số bằng \\(11\\) nên \\(y\\ge 2\\); số sau khi đổi chỗ cũng có hai chữ số.\n\nKhi đó:\n- Số ban đầu có giá trị là \\(\\overline{xy} = 10x + y\\).\n- Số mới sau khi đổi chỗ hai chữ số có giá trị là \\(\\overline{yx} = 10y + x\\).\n\nTheo đề bài, ta có hệ phương trình:\n- Tổng hai chữ số bằng \\(11\\): \\(x + y = 11\\).\n- Số mới nhỏ hơn số cũ \\(27\\) đơn vị: \\((10x + y) - (10y + x) = 27 \\iff 9x - 9y = 27 \\iff x - y = 3\\).\n\nTa giải hệ:\n\\[\n\\begin{cases} x + y = 11 \\\\ x - y = 3. \\end{cases}\n\\]\nCộng từng vế hai phương trình: \\(2x = 14 \\implies x = 7\\).  \nThay \\(x = 7\\) vào \\(x + y = 11\\): \\(y = 11 - 7 = 4\\).\n\nĐối chiếu điều kiện: \\(x = 7,\\ y = 4\\) đều là số nguyên thỏa mãn \\(1 \\le x \\le 9\\) và \\(1 \\le y \\le 9\\).  \nKiểm tra lại trên số gốc \\(74\\):\n- Tổng hai chữ số: \\(7 + 4 = 11\\) (đúng).\n- Đổi chỗ được \\(47\\); hiệu số cũ trừ số mới: \\(74 - 47 = 27\\) (đúng).\n\nVậy số ban đầu là \\(74\\).",
+      "rubric": [
+        {
+          "part": null,
+          "criterion": "Gọi ẩn \\(x, y\\) rõ ràng, nêu đúng miền điều kiện số tự nhiên (\\(1 \\le x \\le 9,\\ 0 \\le y \\le 9\\), \\(x,y\\in\\mathbb Z\\))",
+          "points": 0.4
+        },
+        {
+          "part": null,
+          "criterion": "Biểu diễn đúng số cũ \\(10x+y\\), số mới \\(10y+x\\)",
+          "points": 0.3
+        },
+        {
+          "part": null,
+          "criterion": "Lập đúng hệ hai phương trình và rút gọn được \\(x - y = 3\\)",
+          "points": 0.5
+        },
+        {
+          "part": null,
+          "criterion": "Giải đúng \\(x = 7,\\ y = 4\\)",
+          "points": 0.4
+        },
+        {
+          "part": null,
+          "criterion": "Đối chiếu điều kiện, kiểm tra số gốc \\(74\\) và kết luận đúng",
+          "points": 0.4
+        }
+      ],
+      "rubric_total": 2.0,
+      "rubric_notes_markdown": "",
+      "common_mistakes": [
+        "Viết nhầm \\(\\overline{xy} = xy\\) hoặc đặt ngược phương trình \\((10y+x)-(10x+y)=27\\); quên điều kiện chữ số \\(x \\neq 0\\) và \\(x, y \\in \\mathbb{N}\\)."
+      ],
+      "remediation_markdown": "",
+      "remediation_links": [
+        {
+          "label": "Ôn kiến thức",
+          "href": "../kien-thuc/09-he-phuong-trinh/"
+        },
+        {
+          "label": "Luyện tập",
+          "href": "../kien-thuc/09-he-phuong-trinh/bai-tap/"
+        }
+      ],
+      "source_refs": [
+        "review-packets/thcs-written-r2/SLM-THCS-Bien-soan-tu-luan-R2.md#B08",
+        "docs/kien-thuc/09-he-phuong-trinh/bai-tap.md#09-ENT-02"
+      ],
+      "academic_review": {
+        "status": "APPROVED",
+        "method": "NOTEBOOKLM_R2",
+        "packet_id": "SLM-THCS-WRITTEN-SUPPLEMENT-R2",
+        "receipt": "review-packets/thcs-written-r2/NotebookLM-R2-PHAN-BIEN.txt",
+        "candidate_sha256": "a3c0113ced59553e239dd350cdf0f3734c113426d1a6221ede8e7a5f30150b93",
+        "receipt_sha256": "76f9ce0ba68c6d1b6c066e838ce4bf54813f3eb1d44a261ad2e6abc805db0c0f",
+        "reviewer_candidate_sha256_verified": false,
+        "source_ref": "B08"
+      },
+      "gates_core": false,
+      "auto_readiness_credit": false,
+      "kntt_placements": [
+        {
+          "grade": 9,
+          "chapter": 1,
+          "lesson": "Bài 3"
+        }
+      ],
+      "related_topic_ids": [],
+      "rubric_general_note": "Chấp nhận mọi phương pháp khác đúng, đối chiếu điểm theo bước tương đương. Điểm tự đối chiếu không phải điểm hệ thống chấm tự động."
+    },
+    {
+      "exercise_id": "WX10-FUN-004",
+      "exercise_kind": "standard",
+      "topic_id": "CT10",
+      "topic_slug": "10-ham-so-do-thi",
+      "topic_title": "Hàm số và đồ thị",
+      "problem_type_id": "fun-fit",
+      "problem_type_title": "Xác định hàm số bậc nhất qua hai điểm và ứng dụng mô hình tuyến tính",
+      "title": "Xác định hàm số bậc nhất qua hai điểm và ứng dụng mô hình tuyến tính",
+      "learning_layer": "Core-Support",
+      "level": "CORE_APPLY",
+      "learner_label": "Vận dụng",
+      "grade_overlay": [
+        8
+      ],
+      "skills": [
+        "he-so-goc",
+        "diem-thuoc-do-thi",
+        "nhan-biet-ham-bac-nhat",
+        "tinh-gia-tri-ham"
+      ],
+      "prerequisites": [],
+      "estimated_minutes": 15,
+      "problem_markdown": "a) Xác định hệ số \\(a\\) và \\(b\\) của đường thẳng \\((d): y = ax + b\\) đi qua hai điểm \\(A(-2;\\ 1)\\) và \\(B(4;\\ 13)\\). Kiểm tra lại rằng cả hai điểm \\(A\\) và \\(B\\) đều thuộc đường thẳng tìm được.  \nb) *Ứng dụng:* Một xưởng in nhỏ tính chi phí \\(y\\) (nghìn đồng) để in \\(x\\) quyển tài liệu (\\(x \\in \\mathbb{N}^*\\)) theo một hàm số bậc nhất \\(y = ax + b\\) (gồm phí chuẩn bị cố định \\(b\\) và chi phí theo từng quyển \\(a\\)). Biết rằng in \\(2\\) quyển hết \\(140\\) nghìn đồng và in \\(5\\) quyển hết \\(260\\) nghìn đồng. Hãy tìm công thức liên hệ giữa \\(y\\) và \\(x\\), sau đó tính chi phí khi in \\(8\\) quyển tài liệu.",
+      "figure_uri": null,
+      "figure_alt": null,
+      "hint_steps": [
+        "Khi trừ phương trình \\((2)\\) cho \\((1)\\), hai ẩn \\(b\\) tự triệt tiêu nên tìm được \\(a\\) ngay trong một bước (lưu ý \\(-(-2a) = +2a\\))."
+      ],
+      "answer_markdown": "- a) \\(a = 2,\\ b = 5\\); đường thẳng \\((d): y = 2x + 5\\).\n- b) \\(y = 40x + 60\\) (nghìn đồng); chi phí in \\(8\\) quyển là \\(380\\) nghìn đồng.",
+      "full_solution_markdown": "**a) Tìm đường thẳng \\((d): y = ax + b\\) đi qua \\(A(-2;\\ 1)\\) và \\(B(4;\\ 13)\\):**\nVì \\(A(-2;\\ 1)\\) thuộc \\((d)\\), thay \\(x = -2,\\ y = 1\\) vào phương trình ta được:\n\\[\n-2a + b = 1. \\quad (1)\n\\]\nVì \\(B(4;\\ 13)\\) thuộc \\((d)\\), thay \\(x = 4,\\ y = 13\\) vào phương trình ta được:\n\\[\n4a + b = 13. \\quad (2)\n\\]\nTừ \\((1)\\) có \\(b=1+2a\\). Thay vào \\((2)\\), ta được:\n\\[\n4a+1+2a=13\\iff 6a=12\\iff a=2.\n\\]\nThay \\(a = 2\\) vào \\((1)\\):\n\\[\n-2 \\cdot 2 + b = 1 \\iff -4 + b = 1 \\iff b = 5.\n\\]\nVậy phương trình đường thẳng là \\((d): y = 2x + 5\\).  \n*Kiểm tra:*\n- Với \\(A(-2;\\ 1)\\): \\(2(-2) + 5 = -4 + 5 = 1\\) (đúng).\n- Với \\(B(4;\\ 13)\\): \\(2(4) + 5 = 8 + 5 = 13\\) (đúng).\n\n**b) Ứng dụng chi phí in:**\nTheo đề bài, hàm số \\(y = ax + b\\) đi qua hai điểm \\((2;\\ 140)\\) và \\((5;\\ 260)\\):\nTa có \\(2a+b=140\\) và \\(5a+b=260\\).\nTừ 2 quyển lên 5 quyển là thêm 3 quyển, chi phí tăng \\(260-140=120\\) nghìn đồng, còn phí chuẩn bị vẫn cố định. Vì vậy \\(3a=120\\), suy ra \\(a=40\\).\nThay vào \\(2a+b=140\\), được \\(b=140-2\\cdot40=60\\).\nKiểm lại: \\(40\\cdot2+60=140\\), \\(40\\cdot5+60=260\\), đúng hai dữ kiện.\nVậy công thức chi phí là \\(y = 40x + 60\\) (nghìn đồng), nghĩa là phí chuẩn bị cố định \\(60\\) nghìn đồng và mỗi quyển thêm \\(40\\) nghìn đồng.  \nKhi in \\(8\\) quyển (\\(x = 8\\)):\n\\[\ny = 40 \\cdot 8 + 60 = 320 + 60 = 380 \\text{ (nghìn đồng)}.\n\\]",
+      "rubric": [
+        {
+          "part": "a",
+          "criterion": "Thay đúng tọa độ \\(A, B\\) vào \\(y = ax + b\\) lập hai điều kiện",
+          "points": 0.5
+        },
+        {
+          "part": "a",
+          "criterion": "Tìm đúng \\(a = 2,\\ b = 5\\) (chấp nhận rút \\(b\\) thế hoặc trừ vế với vế), viết đúng \\(y=2x+5\\)",
+          "points": 0.5
+        },
+        {
+          "part": "a",
+          "criterion": "Kiểm tra lại cả hai điểm \\(A, B\\) thuộc đường thẳng",
+          "points": 0.25
+        },
+        {
+          "part": "b",
+          "criterion": "Lập đúng hai phương trình từ dữ kiện thực tế",
+          "points": 0.4
+        },
+        {
+          "part": "b",
+          "criterion": "Tìm đúng \\(y = 40x + 60\\)",
+          "points": 0.5
+        },
+        {
+          "part": "b",
+          "criterion": "Tính đúng chi phí \\(380\\) nghìn đồng khi \\(x = 8\\)",
+          "points": 0.35
+        }
+      ],
+      "rubric_total": 2.5,
+      "rubric_notes_markdown": "",
+      "common_mistakes": [
+        "Sai dấu khi tính \\(4a - (-2a)\\); ở ý b) tính nhầm chi phí theo tỉ lệ thuận \\(\\frac{8}{2} \\cdot 140 = 560\\) mà bỏ qua phí cố định \\(b\\)."
+      ],
+      "remediation_markdown": "",
+      "remediation_links": [
+        {
+          "label": "Ôn kiến thức",
+          "href": "../kien-thuc/10-ham-so-do-thi/"
+        },
+        {
+          "label": "Luyện tập",
+          "href": "../kien-thuc/10-ham-so-do-thi/bai-tap/"
+        }
+      ],
+      "source_refs": [
+        "review-packets/thcs-written-r2/SLM-THCS-Bien-soan-tu-luan-R2.md#B09"
+      ],
+      "academic_review": {
+        "status": "APPROVED",
+        "method": "NOTEBOOKLM_R2",
+        "packet_id": "SLM-THCS-WRITTEN-SUPPLEMENT-R2",
+        "receipt": "review-packets/thcs-written-r2/NotebookLM-R2-PHAN-BIEN.txt",
+        "candidate_sha256": "a3c0113ced59553e239dd350cdf0f3734c113426d1a6221ede8e7a5f30150b93",
+        "receipt_sha256": "76f9ce0ba68c6d1b6c066e838ce4bf54813f3eb1d44a261ad2e6abc805db0c0f",
+        "reviewer_candidate_sha256_verified": false,
+        "source_ref": "B09"
+      },
+      "gates_core": false,
+      "auto_readiness_credit": false,
+      "kntt_placements": [
+        {
+          "grade": 8,
+          "chapter": 7,
+          "lesson": "Bài 28, 29"
+        }
+      ],
+      "related_topic_ids": [],
+      "rubric_general_note": "Chấp nhận mọi phương pháp khác đúng, đối chiếu điểm theo bước tương đương. Điểm tự đối chiếu không phải điểm hệ thống chấm tự động."
+    },
+    {
+      "exercise_id": "WX10-FUN-005",
+      "exercise_kind": "standard",
+      "topic_id": "CT10",
+      "topic_slug": "10-ham-so-do-thi",
+      "topic_title": "Hàm số và đồ thị",
+      "problem_type_id": "fun-para",
+      "problem_type_title": "Tương giao parabol và đường thẳng, độ dài đoạn thẳng và diện tích tam giác",
+      "title": "Tương giao parabol và đường thẳng, độ dài đoạn thẳng và diện tích tam giác",
+      "learning_layer": "Core-Support",
+      "level": "CORE_APPLY",
+      "learner_label": "Vận dụng",
+      "grade_overlay": [
+        9
+      ],
+      "skills": [
+        "lien-he-do-thi",
+        "diem-thuoc-parabol",
+        "giai-pt-bac-hai"
+      ],
+      "prerequisites": [],
+      "estimated_minutes": 15,
+      "problem_markdown": "Trên mặt phẳng tọa độ \\(Oxy\\), cho parabol \\((P): y = \\frac{1}{2}x^2\\) và đường thẳng \\((d): y = x + 4\\).\n\na) Tìm tọa độ các giao điểm \\(A, B\\) của \\((P)\\) và \\((d)\\) (trong đó \\(x_A < x_B\\)). Kiểm tra lại tọa độ trên cả hai đồ thị.  \nb) Gọi \\(C\\) là giao điểm của đường thẳng \\((d)\\) với trục tung \\(Oy\\). Tính độ dài đoạn thẳng \\(AB\\) và diện tích tam giác \\(OAB\\).",
+      "figure_uri": null,
+      "figure_alt": null,
+      "hint_steps": [
+        "Khi tính diện tích tam giác có hai đỉnh nằm khác phía đối với \\(Oy\\), tách qua giao điểm \\(C\\) của \\(AB\\) với \\(Oy\\) giúp dùng ngay độ dài \\(|x_A|, |x_B|\\) làm chiều cao."
+      ],
+      "answer_markdown": "- a) \\(A(-2;\\ 2)\\) và \\(B(4;\\ 8)\\).\n- b) \\(AB = 6\\sqrt{2}\\) (đơn vị độ dài); \\(S_{\\triangle OAB} = 12\\) (đơn vị diện tích).",
+      "full_solution_markdown": "**a) Tìm tọa độ giao điểm \\(A, B\\):**\nPhương trình hoành độ giao điểm của \\((P)\\) và \\((d)\\):\n\\[\n\\frac{1}{2}x^2 = x + 4 \\iff x^2 = 2x + 8 \\iff x^2 - 2x - 8 = 0.\n\\]\nPhân tích thành nhân tử (hoặc dùng công thức nghiệm \\(\\Delta' = (-1)^2 - 1(-8) = 9\\)):\n\\[\n(x - 4)(x + 2) = 0 \\iff x = 4 \\quad \\text{hoặc} \\quad x = -2.\n\\]\nVì \\(x_A < x_B\\) nên \\(x_A = -2\\) và \\(x_B = 4\\):\n- Với \\(x_A = -2\\): \\(y_A = (-2) + 4 = 2 \\Rightarrow A(-2;\\ 2)\\).\n- Với \\(x_B = 4\\): \\(y_B = 4 + 4 = 8 \\Rightarrow B(4;\\ 8)\\).\n\n*Kiểm tra trên \\((P): y = \\frac{1}{2}x^2\\):*\n- Tại \\(x = -2\\): \\(y = \\frac{1}{2}(-2)^2 = 2\\) (khớp với \\(A\\)).\n- Tại \\(x = 4\\): \\(y = \\frac{1}{2} \\cdot 4^2 = 8\\) (khớp với \\(B\\)).\n\n**b) Tính độ dài \\(AB\\) và diện tích tam giác \\(OAB\\):**\n- Xét tam giác vuông có hai cạnh góc vuông là đoạn ngang và đoạn dọc nối hai điểm \\(A\\), \\(B\\) (có độ dài lần lượt \\(4-(-2)=6\\) và \\(8-2=6\\)). Theo định lí Pythagore:\n  \\[\nAB = \\sqrt{(x_B - x_A)^2 + (y_B - y_A)^2} = \\sqrt{(4 - (-2))^2 + (8 - 2)^2} = \\sqrt{6^2 + 6^2} = \\sqrt{72} = 6\\sqrt{2} \\text{ (đơn vị độ dài)}.\n\\]\n- Giao điểm \\(C\\) của \\((d)\\) với trục tung \\(Oy\\) có \\(x_C = 0 \\Rightarrow y_C = 0 + 4 = 4\\), nên \\(C(0;\\ 4)\\) và \\(OC = 4\\) (đơn vị độ dài).\n- Vì \\(x_A = -2 < 0 < 4 = x_B\\) nên hai điểm \\(A, B\\) nằm ở hai phía khác nhau so với trục tung \\(Oy\\), điểm \\(C\\) nằm trên đoạn thẳng \\(AB\\). Do đó đường thẳng \\(Oy\\) chia \\(\\triangle OAB\\) thành hai tam giác \\(\\triangle OAC\\) và \\(\\triangle OBC\\) có chung đáy \\(OC\\):\n  - Chiều cao từ \\(A\\) xuống \\(Oy\\) bằng \\(|x_A| = |-2| = 2\\).\n  - Chiều cao từ \\(B\\) xuống \\(Oy\\) bằng \\(|x_B| = |4| = 4\\).\n  - Diện tích tam giác \\(OAB\\):\n    \\[\nS_{\\triangle OAB} = S_{\\triangle OAC} + S_{\\triangle OBC} = \\frac{1}{2} OC \\cdot |x_A| + \\frac{1}{2} OC \\cdot |x_B| = \\frac{1}{2} \\cdot 4 \\cdot (2 + 4) = 12 \\text{ (đơn vị diện tích)}.\n\\]",
+      "rubric": [
+        {
+          "part": "a",
+          "criterion": "Lập và quy đồng đúng phương trình hoành độ giao điểm \\(x^2 - 2x - 8 = 0\\)",
+          "points": 0.4
+        },
+        {
+          "part": "a",
+          "criterion": "Giải đúng hai nghiệm \\(x = -2,\\ x = 4\\) và tìm đúng \\(A(-2;2),\\ B(4;8)\\)",
+          "points": 0.5
+        },
+        {
+          "part": "a",
+          "criterion": "Kiểm tra lại tọa độ trên cả hai đồ thị",
+          "points": 0.2
+        },
+        {
+          "part": "b",
+          "criterion": "Tính đúng \\(AB = 6\\sqrt{2}\\) (đơn vị độ dài)",
+          "points": 0.6
+        },
+        {
+          "part": "b",
+          "criterion": "Tìm đúng \\(C(0;4)\\) và \\(OC = 4\\), lập luận tách \\(\\triangle OAB = \\triangle OAC + \\triangle OBC\\) và tính đúng \\(S = 12\\) (đơn vị diện tích)",
+          "points": 0.8
+        }
+      ],
+      "rubric_total": 2.5,
+      "rubric_notes_markdown": "",
+      "common_mistakes": [
+        "Quên nhân đôi vế phải khi khử mẫu \\(\\frac{1}{2}\\); lấy \\(x_A\\) âm trực tiếp vào công thức diện tích thay vì \\(|x_A|\\); nhầm \\(C(4;0)\\) thay vì \\(C(0;4)\\)."
+      ],
+      "remediation_markdown": "",
+      "remediation_links": [
+        {
+          "label": "Ôn kiến thức",
+          "href": "../kien-thuc/10-ham-so-do-thi/"
+        },
+        {
+          "label": "Luyện tập",
+          "href": "../kien-thuc/10-ham-so-do-thi/bai-tap/"
+        }
+      ],
+      "source_refs": [
+        "review-packets/thcs-written-r2/SLM-THCS-Bien-soan-tu-luan-R2.md#B10"
+      ],
+      "academic_review": {
+        "status": "APPROVED",
+        "method": "NOTEBOOKLM_R2",
+        "packet_id": "SLM-THCS-WRITTEN-SUPPLEMENT-R2",
+        "receipt": "review-packets/thcs-written-r2/NotebookLM-R2-PHAN-BIEN.txt",
+        "candidate_sha256": "a3c0113ced59553e239dd350cdf0f3734c113426d1a6221ede8e7a5f30150b93",
+        "receipt_sha256": "76f9ce0ba68c6d1b6c066e838ce4bf54813f3eb1d44a261ad2e6abc805db0c0f",
+        "reviewer_candidate_sha256_verified": false,
+        "source_ref": "B10"
+      },
+      "gates_core": false,
+      "auto_readiness_credit": false,
+      "kntt_placements": [
+        {
+          "grade": 9,
+          "chapter": 6,
+          "lesson": "Bài 18, 19"
+        }
+      ],
+      "related_topic_ids": [
+        "CT12"
+      ],
+      "solution_figure_uri": "../assets/geometry/written-library/r2-b10-loi-giai.svg",
+      "solution_figure_alt": "Hình lời giải tương giao parabol với đường thẳng, chia tam giác OAB thành hai tam giác có chung đáy OC.",
+      "rubric_general_note": "Chấp nhận mọi phương pháp khác đúng, đối chiếu điểm theo bước tương đương. Điểm tự đối chiếu không phải điểm hệ thống chấm tự động."
+    },
+    {
+      "exercise_id": "WX12-QUA-004",
+      "exercise_kind": "standard",
+      "topic_id": "CT12",
+      "topic_slug": "12-phuong-trinh-bac-hai-viete",
+      "topic_title": "Phương trình bậc hai & Viète",
+      "problem_type_id": "quad-disc",
+      "problem_type_title": "Nhận diện phương trình bậc hai (a ≠ 0) và phân loại số nghiệm qua biệt thức Δ",
+      "title": "Nhận diện phương trình bậc hai (a ≠ 0) và phân loại số nghiệm qua biệt thức Δ",
+      "learning_layer": "Core-Support",
+      "level": "CORE_BASE",
+      "learner_label": "Củng cố",
+      "grade_overlay": [
+        9
+      ],
+      "skills": [
+        "nhan-dang-pt-bac-hai",
+        "he-so-abc",
+        "tinh-delta",
+        "so-nghiem-delta",
+        "giai-pt-bac-hai"
+      ],
+      "prerequisites": [],
+      "estimated_minutes": 15,
+      "problem_markdown": "Với mỗi phương trình sau đây, hãy đưa về dạng chuẩn \\(ax^2 + bx + c = 0\\), xác định các hệ số \\(a, b, c\\) và kiểm tra xem đó có phải là phương trình bậc hai một ẩn hay không. Nếu phải, hãy tính biệt thức \\(\\Delta = b^2 - 4ac\\) và kết luận số nghiệm thực (tìm nghiệm nếu có); nếu không, hãy giải phương trình đó:\n\na) \\(2x^2 + 2 = 5x\\);  \nb) \\(9x^2 - 6x + 1 = 0\\);  \nc) \\(3x^2 - 2x + 4 = 0\\);  \nd) \\(0\\cdot x^2 + 5x - 10 = 0\\).",
+      "figure_uri": null,
+      "figure_alt": null,
+      "hint_steps": [
+        "Luôn chuyển mọi hạng tử về một vế trước khi đọc dấu của \\(b\\) và \\(c\\), và luôn kiểm tra \\(a \\neq 0\\) đầu tiên."
+      ],
+      "answer_markdown": "- a) Phương trình bậc hai, \\(\\Delta = 9 > 0\\): có \\(2\\) nghiệm phân biệt \\(x_1 = 2,\\ x_2 = \\frac{1}{2}\\).\n- b) Phương trình bậc hai, \\(\\Delta = 0\\): có nghiệm kép \\(x_1 = x_2 = \\frac{1}{3}\\).\n- c) Phương trình bậc hai, \\(\\Delta = -44 < 0\\): vô nghiệm thực.\n- d) **Không phải** phương trình bậc hai (\\(a = 0\\)); là phương trình bậc nhất, có nghiệm duy nhất \\(x = 2\\).",
+      "full_solution_markdown": "**a) \\(2x^2 + 2 = 5x\\):**\nChuyển vế đưa về dạng chuẩn: \\(2x^2 - 5x + 2 = 0\\).  \nCác hệ số: \\(a = 2,\\ b = -5,\\ c = 2\\). Vì \\(a = 2 \\neq 0\\) nên đây là phương trình bậc hai một ẩn.  \nTính biệt thức:\n\\[\n\\Delta = (-5)^2 - 4 \\cdot 2 \\cdot 2 = 25 - 16 = 9 > 0.\n\\]\nPhương trình có hai nghiệm phân biệt:\n\\[\nx_1 = \\frac{5 + \\sqrt{9}}{2 \\cdot 2} = \\frac{8}{4} = 2; \\qquad x_2 = \\frac{5 - \\sqrt{9}}{2 \\cdot 2} = \\frac{2}{4} = \\frac{1}{2}.\n\\]\n\n**b) \\(9x^2 - 6x + 1 = 0\\):**\nCác hệ số: \\(a = 9,\\ b = -6,\\ c = 1\\). Vì \\(a = 9 \\neq 0\\) nên đây là phương trình bậc hai một ẩn.  \nTính biệt thức:\n\\[\n\\Delta = (-6)^2 - 4 \\cdot 9 \\cdot 1 = 36 - 36 = 0.\n\\]\nPhương trình có nghiệm kép:\n\\[\nx_1 = x_2 = \\frac{-(-6)}{2 \\cdot 9} = \\frac{6}{18} = \\frac{1}{3}.\n\\]\n\n**c) \\(3x^2 - 2x + 4 = 0\\):**\nCác hệ số: \\(a = 3,\\ b = -2,\\ c = 4\\). Vì \\(a = 3 \\neq 0\\) nên đây là phương trình bậc hai một ẩn.  \nTính biệt thức:\n\\[\n\\Delta = (-2)^2 - 4 \\cdot 3 \\cdot 4 = 4 - 48 = -44 < 0.\n\\]\nVì \\(\\Delta < 0\\) nên phương trình vô nghiệm thực.\n\n**d) \\(0\\cdot x^2 + 5x - 10 = 0\\):**\nCác hệ số: \\(a = 0,\\ b = 5,\\ c = -10\\).  \nVì \\(a = 0\\) nên phương trình này **không phải** là phương trình bậc hai một ẩn (không được áp dụng công thức nghiệm có mẫu \\(2a\\)).  \nPhương trình thực chất là phương trình bậc nhất một ẩn:\n\\[\n5x - 10 = 0 \\iff 5x = 10 \\iff x = 2.\n\\]\nVậy phương trình có nghiệm duy nhất \\(x = 2\\).",
+      "rubric": [
+        {
+          "part": "a",
+          "criterion": "Chuyển dạng chuẩn đúng, xác định \\(a, b, c\\) (\\(a \\neq 0\\)), tính \\(\\Delta = 9 > 0\\) và giải \\(x_1=2,\\ x_2=\\frac{1}{2}\\)",
+          "points": 0.5
+        },
+        {
+          "part": "b",
+          "criterion": "Xác định \\(a, b, c\\) (\\(a \\neq 0\\)), tính \\(\\Delta = 0\\) và kết luận nghiệm kép \\(x = \\frac{1}{3}\\)",
+          "points": 0.5
+        },
+        {
+          "part": "c",
+          "criterion": "Xác định \\(a, b, c\\) (\\(a \\neq 0\\)), tính \\(\\Delta = -44 < 0\\) và kết luận vô nghiệm thực",
+          "points": 0.5
+        },
+        {
+          "part": "d",
+          "criterion": "Chỉ ra \\(a = 0\\) nên không phải phương trình bậc hai, giải phương trình bậc nhất ra \\(x = 2\\)",
+          "points": 0.5
+        }
+      ],
+      "rubric_total": 2.0,
+      "rubric_notes_markdown": "",
+      "common_mistakes": [
+        "Ở ý a) đọc nhầm \\(b = 5\\) thay vì \\(b = -5\\); quên dấu ngoặc khi bình phương số âm (ghi \\(-5^2 = -25\\)); ở ý d) áp dụng máy móc công thức \\(\\frac{-b \\pm \\sqrt{\\Delta}}{2a}\\) gặp phép chia cho \\(0\\)."
+      ],
+      "remediation_markdown": "",
+      "remediation_links": [
+        {
+          "label": "Ôn kiến thức",
+          "href": "../kien-thuc/12-phuong-trinh-bac-hai-viete/"
+        },
+        {
+          "label": "Luyện tập",
+          "href": "../kien-thuc/12-phuong-trinh-bac-hai-viete/bai-tap/"
+        }
+      ],
+      "source_refs": [
+        "review-packets/thcs-written-r2/SLM-THCS-Bien-soan-tu-luan-R2.md#B11"
+      ],
+      "academic_review": {
+        "status": "APPROVED",
+        "method": "NOTEBOOKLM_R2",
+        "packet_id": "SLM-THCS-WRITTEN-SUPPLEMENT-R2",
+        "receipt": "review-packets/thcs-written-r2/NotebookLM-R2-PHAN-BIEN.txt",
+        "candidate_sha256": "a3c0113ced59553e239dd350cdf0f3734c113426d1a6221ede8e7a5f30150b93",
+        "receipt_sha256": "76f9ce0ba68c6d1b6c066e838ce4bf54813f3eb1d44a261ad2e6abc805db0c0f",
+        "reviewer_candidate_sha256_verified": false,
+        "source_ref": "B11"
+      },
+      "gates_core": false,
+      "auto_readiness_credit": false,
+      "kntt_placements": [
+        {
+          "grade": 9,
+          "chapter": 6,
+          "lesson": "Bài 19"
+        }
+      ],
+      "related_topic_ids": [],
+      "rubric_general_note": "Chấp nhận mọi phương pháp khác đúng, đối chiếu điểm theo bước tương đương. Điểm tự đối chiếu không phải điểm hệ thống chấm tự động."
+    },
+    {
+      "exercise_id": "WX03-RAT-004",
+      "exercise_kind": "standard",
+      "topic_id": "CT03",
+      "topic_slug": "03-ti-le-ti-le-thuc",
+      "topic_title": "Tỉ lệ – Tỉ lệ thức – Đại lượng tỉ lệ",
+      "problem_type_id": "rat-map",
+      "problem_type_title": "Tỉ lệ bản đồ: đổi đơn vị và tính hai chiều",
+      "title": "Tỉ lệ bản đồ: đổi đơn vị và tính hai chiều",
+      "learning_layer": "Core-Support",
+      "level": "CORE_APPLY",
+      "learner_label": "Vận dụng",
+      "grade_overlay": [
+        6
+      ],
+      "skills": [
+        "ti-so"
+      ],
+      "prerequisites": [],
+      "estimated_minutes": 15,
+      "problem_markdown": "Trên một bản đồ có ghi tỉ lệ \\(1 : 250\\,000\\).\n\na) Khoảng cách theo đường thẳng giữa hai thị trấn \\(A\\) và \\(B\\) đo được trên bản đồ là \\(6{,}4\\text{ cm}\\). Tính khoảng cách thực tế giữa hai thị trấn đó theo đơn vị ki-lô-mét (km).  \nb) Khoảng cách theo đường thẳng ngoài thực tế giữa hai địa điểm \\(C\\) và \\(D\\) là \\(37{,}5\\text{ km}\\). Hỏi trên bản đồ tỉ lệ đó, hai địa điểm \\(C\\) và \\(D\\) cách nhau bao nhiêu xăng-ti-mét (cm)?",
+      "figure_uri": null,
+      "figure_alt": null,
+      "hint_steps": [
+        "Có thể nhớ mốc \\(1\\text{ km} = 100\\,000\\text{ cm}\\) (tức \\(5\\) chữ số \\(0\\)) để đổi đơn vị nhanh và ít nhầm."
+      ],
+      "answer_markdown": "- a) \\(16\\text{ km}\\).\n- b) \\(15\\text{ cm}\\).",
+      "full_solution_markdown": "Tỉ lệ bản đồ \\(1 : 250\\,000\\) có nghĩa là \\(1\\text{ cm}\\) trên bản đồ tương ứng với \\(250\\,000\\text{ cm}\\) (hay \\(2{,}5\\text{ km}\\)) ngoài thực tế.\n\n**a) Tính khoảng cách thực tế giữa \\(A\\) và \\(B\\):**\nKhoảng cách thực tế tính theo xăng-ti-mét là:\n\\[\n6{,}4 \\times 250\\,000 = 1\\,600\\,000 \\text{ (cm)}.\n\\]\nĐổi đơn vị: biết \\(1\\text{ km} = 1\\,000\\text{ m} = 100\\,000\\text{ cm}\\), nên:\n\\[\n1\\,600\\,000\\text{ cm} = \\frac{1\\,600\\,000}{100\\,000}\\text{ km} = 16\\text{ km}.\n\\]\nVậy khoảng cách thực tế giữa \\(A\\) và \\(B\\) là \\(16\\text{ km}\\).\n\n**b) Tính khoảng cách trên bản đồ giữa \\(C\\) và \\(D\\):**\nĐổi khoảng cách thực tế sang xăng-ti-mét:\n\\[\n37{,}5\\text{ km} = 37{,}5 \\times 100\\,000\\text{ cm} = 3\\,750\\,000\\text{ cm}.\n\\]\nKhoảng cách giữa \\(C\\) và \\(D\\) trên bản đồ là:\n\\[\n\\frac{3\\,750\\,000}{250\\,000} = 15\\text{ cm}.\n\\]\nVậy trên bản đồ, hai địa điểm \\(C\\) và \\(D\\) cách nhau \\(15\\text{ cm}\\).\n\n*(Cách kiểm nhanh: \\(15 \\times 2{,}5 = 37{,}5\\text{ km}\\), khớp với đề bài.)*",
+      "rubric": [
+        {
+          "part": "a",
+          "criterion": "Giải thích đúng ý nghĩa tỉ lệ \\(1 : 250\\,000\\)",
+          "points": 0.25
+        },
+        {
+          "part": "a",
+          "criterion": "Nhân đúng được \\(1\\,600\\,000\\text{ cm}\\) và đổi đúng sang \\(16\\text{ km}\\)",
+          "points": 0.75
+        },
+        {
+          "part": "b",
+          "criterion": "Đổi đúng \\(37{,}5\\text{ km} = 3\\,750\\,000\\text{ cm}\\) (hoặc dùng quy đổi \\(1\\text{ cm} \\leftrightarrow 2{,}5\\text{ km}\\))",
+          "points": 0.5
+        },
+        {
+          "part": "b",
+          "criterion": "Chia đúng được \\(15\\text{ cm}\\) và kết luận kèm đơn vị",
+          "points": 0.5
+        }
+      ],
+      "rubric_total": 2.0,
+      "rubric_notes_markdown": "",
+      "common_mistakes": [
+        "Đổi nhầm \\(1\\text{ km} = 10\\,000\\text{ cm}\\) hoặc \\(1\\,000\\text{ cm}\\); thực hiện phép chia ngược (lấy \\(250\\,000\\) chia \\(37{,}5\\))."
+      ],
+      "remediation_markdown": "",
+      "remediation_links": [
+        {
+          "label": "Ôn kiến thức",
+          "href": "../kien-thuc/03-ti-le-ti-le-thuc/"
+        },
+        {
+          "label": "Luyện tập",
+          "href": "../kien-thuc/03-ti-le-ti-le-thuc/bai-tap/"
+        }
+      ],
+      "source_refs": [
+        "review-packets/thcs-written-r2/SLM-THCS-Bien-soan-tu-luan-R2.md#B12"
+      ],
+      "academic_review": {
+        "status": "APPROVED",
+        "method": "NOTEBOOKLM_R2",
+        "packet_id": "SLM-THCS-WRITTEN-SUPPLEMENT-R2",
+        "receipt": "review-packets/thcs-written-r2/NotebookLM-R2-PHAN-BIEN.txt",
+        "candidate_sha256": "a3c0113ced59553e239dd350cdf0f3734c113426d1a6221ede8e7a5f30150b93",
+        "receipt_sha256": "76f9ce0ba68c6d1b6c066e838ce4bf54813f3eb1d44a261ad2e6abc805db0c0f",
+        "reviewer_candidate_sha256_verified": false,
+        "source_ref": "B12"
+      },
+      "gates_core": false,
+      "auto_readiness_credit": false,
+      "kntt_placements": [
+        {
+          "grade": 6,
+          "chapter": 7,
+          "lesson": "Bài 31"
+        }
+      ],
+      "related_topic_ids": [],
+      "rubric_general_note": "Chấp nhận mọi phương pháp khác đúng, đối chiếu điểm theo bước tương đương. Điểm tự đối chiếu không phải điểm hệ thống chấm tự động."
+    },
+    {
+      "exercise_id": "WX03-RAT-005",
+      "exercise_kind": "standard",
+      "topic_id": "CT03",
+      "topic_slug": "03-ti-le-ti-le-thuc",
+      "topic_title": "Tỉ lệ – Tỉ lệ thức – Đại lượng tỉ lệ",
+      "problem_type_id": "model-pct",
+      "problem_type_title": "Tăng rồi giảm phần trăm liên tiếp",
+      "title": "Tăng rồi giảm phần trăm liên tiếp",
+      "learning_layer": "Core-Support",
+      "level": "CORE_APPLY",
+      "learner_label": "Vận dụng",
+      "grade_overlay": [
+        6
+      ],
+      "skills": [
+        "ti-so-phan-tram"
+      ],
+      "prerequisites": [],
+      "estimated_minutes": 15,
+      "problem_markdown": "Một chiếc ba lô ban đầu có giá \\(500\\,000\\) đồng. Vào đầu tháng, cửa hàng **tăng giá \\(20\\%\\)** so với giá ban đầu. Sang cuối tháng, cửa hàng **giảm giá \\(20\\%\\)** so với giá sau khi đã tăng.\n\na) Tính giá chiếc ba lô sau lần tăng giá đầu tháng.  \nb) Tính giá chiếc ba lô sau lần giảm giá cuối tháng.  \nc) Giá cuối tháng tăng hay giảm bao nhiêu phần trăm so với giá ban đầu? Giải thích ngắn gọn vì sao không thể cộng trừ đơn giản \\(+20\\% - 20\\% = 0\\%\\) để kết luận giá không đổi.",
+      "figure_uri": null,
+      "figure_alt": null,
+      "hint_steps": [
+        "Luôn tự hỏi \"\\(20\\%\\) này là \\(20\\%\\) của số nào?\" trước khi thực hiện phép nhân."
+      ],
+      "answer_markdown": "- a) \\(600\\,000\\) đồng.\n- b) \\(480\\,000\\) đồng.\n- c) Giảm \\(4\\%\\) so với giá ban đầu (tức giảm \\(20\\,000\\) đồng).",
+      "full_solution_markdown": "**a) Giá sau lần tăng đầu tháng:**\nSố tiền tăng thêm là \\(20\\%\\) của \\(500\\,000\\) đồng:\n\\[\n500\\,000 \\times 20\\% = 500\\,000 \\times 0{,}2 = 100\\,000 \\text{ (đồng)}.\n\\]\nGiá ba lô sau khi tăng là:\n\\[\n500\\,000 + 100\\,000 = 600\\,000 \\text{ (đồng)}.\n\\]\n\n**b) Giá sau lần giảm cuối tháng:**\nLần này giảm \\(20\\%\\) tính trên **giá mới** (\\(600\\,000\\) đồng), nên số tiền giảm là:\n\\[\n600\\,000 \\times 20\\% = 600\\,000 \\times 0{,}2 = 120\\,000 \\text{ (đồng)}.\n\\]\nGiá ba lô sau khi giảm là:\n\\[\n600\\,000 - 120\\,000 = 480\\,000 \\text{ (đồng)}.\n\\]\n\n**c) So sánh với giá ban đầu và giải thích:**\nSố tiền chênh lệch so với giá ban đầu là:\n\\[\n480\\,000 - 500\\,000 = -20\\,000 \\text{ (đồng)} \\quad (\\text{tức là giảm } 20\\,000 \\text{ đồng}).\n\\]\nTỉ số phần trăm giảm so với giá ban đầu là:\n\\[\n\\frac{20\\,000}{500\\,000} \\times 100\\% = 4\\%.\n\\]\n*Giải thích:* Hai mức \\(20\\%\\) được tính trên **hai giá trị gốc khác nhau** (\\(20\\%\\) lần đầu tính trên \\(500\\,000\\) đồng được \\(+100\\,000\\) đồng; \\(20\\%\\) lần sau tính trên giá lớn hơn là \\(600\\,000\\) đồng nên bị trừ tới \\(-120\\,000\\) đồng). Vì cơ sở gốc khác nhau nên không được cộng/trừ trực tiếp \\(+20\\% - 20\\% = 0\\%\\).",
+      "rubric": [
+        {
+          "part": "a",
+          "criterion": "Tính đúng giá sau tăng \\(600\\,000\\) đồng (chấp nhận tính gộp \\(500\\,000 \\times 1{,}2\\))",
+          "points": 0.5
+        },
+        {
+          "part": "b",
+          "criterion": "Lấy đúng gốc \\(600\\,000\\) đồng và tính đúng giá sau giảm \\(480\\,000\\) đồng",
+          "points": 0.75
+        },
+        {
+          "part": "c",
+          "criterion": "Tính đúng mức giảm \\(20\\,000\\) đồng và tỉ lệ giảm \\(4\\%\\) so với giá ban đầu",
+          "points": 0.4
+        },
+        {
+          "part": "c",
+          "criterion": "Giải thích đúng bản chất do hai tỉ lệ \\(20\\%\\) tính trên hai đại lượng gốc khác nhau",
+          "points": 0.35
+        }
+      ],
+      "rubric_total": 2.0,
+      "rubric_notes_markdown": "",
+      "common_mistakes": [
+        "Vẫn lấy \\(20\\%\\) của \\(500\\,000\\) đồng cho lần giảm nên kết luận nhầm giá quay về \\(500\\,000\\) đồng; ở ý c) chia nhầm \\(20\\,000\\) cho \\(480\\,000\\) thay vì chia cho giá ban đầu \\(500\\,000\\)."
+      ],
+      "remediation_markdown": "",
+      "remediation_links": [
+        {
+          "label": "Ôn kiến thức",
+          "href": "../kien-thuc/03-ti-le-ti-le-thuc/"
+        },
+        {
+          "label": "Luyện tập",
+          "href": "../kien-thuc/03-ti-le-ti-le-thuc/bai-tap/"
+        }
+      ],
+      "source_refs": [
+        "review-packets/thcs-written-r2/SLM-THCS-Bien-soan-tu-luan-R2.md#B13"
+      ],
+      "academic_review": {
+        "status": "APPROVED",
+        "method": "NOTEBOOKLM_R2",
+        "packet_id": "SLM-THCS-WRITTEN-SUPPLEMENT-R2",
+        "receipt": "review-packets/thcs-written-r2/NotebookLM-R2-PHAN-BIEN.txt",
+        "candidate_sha256": "a3c0113ced59553e239dd350cdf0f3734c113426d1a6221ede8e7a5f30150b93",
+        "receipt_sha256": "76f9ce0ba68c6d1b6c066e838ce4bf54813f3eb1d44a261ad2e6abc805db0c0f",
+        "reviewer_candidate_sha256_verified": false,
+        "source_ref": "B13"
+      },
+      "gates_core": false,
+      "auto_readiness_credit": false,
+      "kntt_placements": [
+        {
+          "grade": 6,
+          "chapter": 7,
+          "lesson": "Bài 31"
+        }
+      ],
+      "related_topic_ids": [
+        "CT24"
+      ],
+      "rubric_general_note": "Chấp nhận mọi phương pháp khác đúng, đối chiếu điểm theo bước tương đương. Điểm tự đối chiếu không phải điểm hệ thống chấm tự động."
+    },
+    {
+      "exercise_id": "WX05-IDN-003",
+      "exercise_kind": "standard",
+      "topic_id": "CT05",
+      "topic_slug": "05-7-hang-dang-thuc",
+      "topic_title": "7 hằng đẳng thức đáng nhớ",
+      "problem_type_id": "idn-proof",
+      "problem_type_title": "Chứng minh đẳng thức đại số (đẳng thức Brahmagupta–Fibonacci)",
+      "title": "Chứng minh đẳng thức đại số (đẳng thức Brahmagupta–Fibonacci)",
+      "learning_layer": "Core-Support",
+      "level": "CORE_APPLY",
+      "learner_label": "Vận dụng",
+      "grade_overlay": [
+        8
+      ],
+      "skills": [
+        "binh-phuong-tong",
+        "binh-phuong-hieu",
+        "rut-gon-hdt"
+      ],
+      "prerequisites": [],
+      "estimated_minutes": 15,
+      "problem_markdown": "a) Chứng minh đẳng thức sau đúng với mọi số thực \\(a, b, c, d\\):\n\\[\n(a^2 + b^2)(c^2 + d^2) = (ac + bd)^2 + (ad - bc)^2.\n\\]\nb) Áp dụng đẳng thức trên, hãy viết số \\(650 = 50 \\cdot 13\\) thành tổng của hai bình phương của hai số nguyên dương theo **hai cách khác nhau** (gợi ý: \\(50 = 7^2 + 1^2\\) và \\(13 = 3^2 + 2^2\\)).",
+      "figure_uri": null,
+      "figure_alt": null,
+      "hint_steps": [
+        "Biến đổi từ vế phải về vế trái gọn hơn vì hai hạng tử \\(2abcd\\) và \\(-2abcd\\) tự triệt tiêu ngay khi cộng."
+      ],
+      "answer_markdown": "- a) Đẳng thức được chứng minh bằng biến đổi vế phải về vế trái.\n- b) \\(650 = 23^2 + 11^2 = 17^2 + 19^2\\).",
+      "full_solution_markdown": "**a) Chứng minh đẳng thức:**\nBiến đổi vế phải (VP) bằng cách áp dụng hằng đẳng thức bình phương của một tổng và bình phương của một hiệu:\n\\[\n\\begin{aligned}\n\\text{VP} &= (ac + bd)^2 + (ad - bc)^2 \\\\\n&= \\left(a^2c^2 + 2abcd + b^2d^2\\right) + \\left(a^2d^2 - 2abcd + b^2c^2\\right) \\\\\n&= a^2c^2 + a^2d^2 + b^2c^2 + b^2d^2 \\qquad (\\text{vì } 2abcd - 2abcd = 0).\n\\end{aligned}\n\\]\nNhóm hạng tử và đặt nhân tử chung:\n\\[\n\\begin{aligned}\n\\text{VP} &= a^2(c^2 + d^2) + b^2(c^2 + d^2) \\\\\n&= (a^2 + b^2)(c^2 + d^2) = \\text{VT}.\n\\end{aligned}\n\\]\nVậy đẳng thức đúng với mọi số thực \\(a, b, c, d\\).\n\n**b) Ứng dụng viết \\(650\\) thành tổng hai bình phương theo hai cách:**\nTa có \\(50 = 7^2 + 1^2\\) và \\(13 = 3^2 + 2^2\\).\n- **Cách 1:** Chọn \\(a = 7,\\ b = 1,\\ c = 3,\\ d = 2\\). Áp dụng đẳng thức ở ý a):\n  \\[\n650 = (7^2 + 1^2)(3^2 + 2^2) = (7\\cdot 3 + 1\\cdot 2)^2 + (7\\cdot 2 - 1\\cdot 3)^2 = 23^2 + 11^2.\n\\]\n  *Kiểm tra:* \\(23^2 + 11^2 = 529 + 121 = 650\\) (đúng).\n- **Cách 2:** Đổi vai trò \\(c, d\\), chọn \\(a = 7,\\ b = 1,\\ c = 2,\\ d = 3\\). Áp dụng đẳng thức ở ý a):\n  \\[\n650 = (7^2 + 1^2)(2^2 + 3^2) = (7\\cdot 2 + 1\\cdot 3)^2 + (7\\cdot 3 - 1\\cdot 2)^2 = 17^2 + 19^2.\n\\]\n  *Kiểm tra:* \\(17^2 + 19^2 = 289 + 361 = 650\\) (đúng).\n\nChấp nhận mọi hai cách biểu diễn khác nhau đúng yêu cầu bằng đẳng thức ở ý a). Ví dụ, từ \\(50=5^2+5^2\\) và \\(13=3^2+2^2\\) suy ra \\(650=25^2+5^2\\), có thể dùng cùng một trong hai cách trên. Đổi thứ tự hai số trong cùng một tổng không tạo cách biểu diễn mới.",
+      "rubric": [
+        {
+          "part": "a",
+          "criterion": "Khai triển đúng \\((ac+bd)^2\\) và \\((ad-bc)^2\\), chỉ ra cặp \\(\\pm 2abcd\\) triệt tiêu",
+          "points": 0.6
+        },
+        {
+          "part": "a",
+          "criterion": "Nhóm hạng tử đặt nhân tử chung đưa đúng về \\((a^2+b^2)(c^2+d^2)\\)",
+          "points": 0.4
+        },
+        {
+          "part": "b",
+          "criterion": "Áp dụng đẳng thức để tìm một biểu diễn đúng và kiểm tra",
+          "points": 0.5
+        },
+        {
+          "part": "b",
+          "criterion": "Áp dụng đẳng thức để tìm biểu diễn thứ hai đúng, khác biểu diễn thứ nhất (không tính hoán vị) và kiểm tra",
+          "points": 0.5
+        }
+      ],
+      "rubric_total": 2.0,
+      "rubric_notes_markdown": "",
+      "common_mistakes": [
+        "Ở ý a) quên hệ số \\(2\\) ở hạng tử giữa khi khai triển \\((ac+bd)^2\\); ở ý b) tưởng \\(23^2+11^2\\) và \\(11^2+23^2\\) là hai cách khác nhau thay vì hoán đổi vai trò \\(c, d\\)."
+      ],
+      "remediation_markdown": "",
+      "remediation_links": [
+        {
+          "label": "Ôn kiến thức",
+          "href": "../kien-thuc/05-7-hang-dang-thuc/"
+        },
+        {
+          "label": "Luyện tập",
+          "href": "../kien-thuc/05-7-hang-dang-thuc/bai-tap/"
+        }
+      ],
+      "source_refs": [
+        "review-packets/thcs-written-r2/SLM-THCS-Bien-soan-tu-luan-R2.md#B14"
+      ],
+      "academic_review": {
+        "status": "APPROVED",
+        "method": "NOTEBOOKLM_R2",
+        "packet_id": "SLM-THCS-WRITTEN-SUPPLEMENT-R2",
+        "receipt": "review-packets/thcs-written-r2/NotebookLM-R2-PHAN-BIEN.txt",
+        "candidate_sha256": "a3c0113ced59553e239dd350cdf0f3734c113426d1a6221ede8e7a5f30150b93",
+        "receipt_sha256": "76f9ce0ba68c6d1b6c066e838ce4bf54813f3eb1d44a261ad2e6abc805db0c0f",
+        "reviewer_candidate_sha256_verified": false,
+        "source_ref": "B14"
+      },
+      "gates_core": false,
+      "auto_readiness_credit": false,
+      "kntt_placements": [
+        {
+          "grade": 8,
+          "chapter": 2,
+          "lesson": "Bài 6"
+        }
+      ],
+      "related_topic_ids": [],
+      "rubric_general_note": "Chấp nhận mọi phương pháp khác đúng, đối chiếu điểm theo bước tương đương. Điểm tự đối chiếu không phải điểm hệ thống chấm tự động."
+    },
+    {
+      "exercise_id": "WX09-SYS-012",
+      "exercise_kind": "standard",
+      "topic_id": "CT09",
+      "topic_slug": "09-he-phuong-trinh",
+      "topic_title": "Hệ phương trình bậc nhất hai ẩn",
+      "problem_type_id": "sys-trans",
+      "problem_type_title": "Biến đổi tương đương trước khi giải hệ",
+      "title": "Khử mẫu và giải hệ phương trình",
+      "learning_layer": "Core-Support",
+      "level": "CORE_APPLY",
+      "learner_label": "Củng cố và vận dụng",
+      "grade_overlay": [
+        9
+      ],
+      "skills": [
+        "bien-doi-truoc-giai",
+        "giai-he-cong",
+        "giai-he-the",
+        "kiem-tra-nghiem-he"
+      ],
+      "prerequisites": [],
+      "estimated_minutes": 15,
+      "problem_markdown": "Cho hệ phương trình:\n\n\\[\n\\begin{cases}\n\\dfrac{x+1}{2}-\\dfrac{y-1}{3}=3\\qquad (1)\\\\\n\\dfrac{x+1}{4}+\\dfrac{y+5}{3}=2\\qquad (2)\n\\end{cases}\n\\]\n\na) Khử mẫu ở mỗi phương trình rồi đưa hệ về dạng hai phương trình bậc nhất hai ẩn không chứa phân số.\n\nb) Giải hệ phương trình thu được bằng phương pháp thích hợp.\n\nc) Kiểm tra nghiệm tìm được bằng cách thay vào cả hai phương trình ban đầu.",
+      "figure_uri": null,
+      "figure_alt": null,
+      "hint_steps": [
+        "Tìm riêng BCNN của các mẫu trong từng phương trình. Sau khi khử mẫu và thu gọn, hãy so sánh hệ số của \\(x\\) để chọn phép khử ẩn thuận tiện."
+      ],
+      "answer_markdown": "- a) Hệ tương đương: \\(\\begin{cases}3x-2y=13\\\\3x+4y=1.\\end{cases}\\)\n- b) Hệ có nghiệm duy nhất \\((x;y)=(3;-2)\\).\n- c) Khi thay nghiệm, vế trái hai phương trình lần lượt bằng \\(3\\) và \\(2\\), đúng với vế phải tương ứng.",
+      "full_solution_markdown": "**a) Khử mẫu và thu gọn**\n\nCác mẫu số đều là hằng số khác \\(0\\), nên không có điều kiện hạn chế thêm đối với \\(x,y\\).\n\nỞ phương trình (1), bội chung nhỏ nhất của \\(2\\) và \\(3\\) là \\(6\\). Nhân cả hai vế với \\(6\\):\n\n\\[\n3(x+1)-2(y-1)=18.\n\\]\n\nKhi phá ngoặc, chú ý \\(-2(y-1)=-2y+2\\). Ta được:\n\n\\[\n\\begin{aligned}\n3x+3-2y+2&=18\\\\\n3x-2y&=13.\\qquad (3)\n\\end{aligned}\n\\]\n\nỞ phương trình (2), bội chung nhỏ nhất của \\(4\\) và \\(3\\) là \\(12\\). Nhân cả hai vế với \\(12\\):\n\n\\[\n3(x+1)+4(y+5)=24.\n\\]\n\nThu gọn:\n\n\\[\n\\begin{aligned}\n3x+3+4y+20&=24\\\\\n3x+4y&=1.\\qquad (4)\n\\end{aligned}\n\\]\n\nVì các phép nhân trên đều nhân hai vế với một số khác \\(0\\), hệ thu được tương đương với hệ ban đầu:\n\n\\[\n\\begin{cases}\n3x-2y=13\\\\\n3x+4y=1.\n\\end{cases}\n\\]\n\n**b) Giải hệ**\n\nHai phương trình (3) và (4) có cùng hệ số của \\(x\\) là \\(3\\), nên có thể dùng phương pháp cộng đại số để khử \\(x\\).\n\nTrừ từng vế của phương trình (4) cho phương trình (3):\n\n\\[\n\\begin{aligned}\n(3x+4y)-(3x-2y)&=1-13\\\\\n6y&=-12\\\\\ny&=-2.\n\\end{aligned}\n\\]\n\nThay \\(y=-2\\) vào phương trình (3):\n\n\\[\n\\begin{aligned}\n3x-2(-2)&=13\\\\\n3x+4&=13\\\\\n3x&=9\\\\\nx&=3.\n\\end{aligned}\n\\]\n\nHệ thu được đúng một cặp giá trị \\((x;y)=(3;-2)\\).\n\n**c) Kiểm tra nghiệm trên hệ ban đầu**\n\nThay \\(x=3\\), \\(y=-2\\) vào vế trái phương trình (1):\n\n\\[\n\\dfrac{3+1}{2}-\\dfrac{-2-1}{3}\n=2-(-1)=3.\n\\]\n\nThay vào vế trái phương trình (2):\n\n\\[\n\\dfrac{3+1}{4}+\\dfrac{-2+5}{3}\n=1+1=2.\n\\]\n\nCả hai phương trình đều được thỏa mãn. Vậy hệ phương trình đã cho có nghiệm duy nhất \\((3;-2)\\).",
+      "rubric": [
+        {
+          "part": "a",
+          "criterion": "Khử mẫu, khai triển đúng phương trình (1) và thu gọn được \\(3x-2y=13\\).",
+          "points": 0.4
+        },
+        {
+          "part": "a",
+          "criterion": "Khử mẫu, khai triển đúng phương trình (2) và thu gọn được \\(3x+4y=1\\).",
+          "points": 0.4
+        },
+        {
+          "part": "b",
+          "criterion": "Biến đổi hợp lệ, khử được một ẩn và tính đúng giá trị của ẩn còn lại (ví dụ \\(y=-2\\)).",
+          "points": 0.3
+        },
+        {
+          "part": "b",
+          "criterion": "Tìm đúng ẩn thứ hai và kết luận nghiệm duy nhất \\((3;-2)\\).",
+          "points": 0.3
+        },
+        {
+          "part": "c",
+          "criterion": "Thay đúng cặp nghiệm vào phương trình (1) ban đầu, kiểm tra được vế trái bằng \\(3\\).",
+          "points": 0.3
+        },
+        {
+          "part": "c",
+          "criterion": "Thay đúng cặp nghiệm vào phương trình (2) ban đầu, kiểm tra được vế trái bằng \\(2\\).",
+          "points": 0.3
+        }
+      ],
+      "rubric_total": 2.0,
+      "rubric_notes_markdown": "Chấp nhận phép khử mẫu bằng bội chung khác \\(0\\), các hệ tương đương khác và mọi phương pháp giải đúng. Không bắt buộc trừ (4) cho (3) nếu học sinh giải hợp lệ bằng cách khác. Điểm chỉ dùng để tự đối chiếu bài làm, không phải điểm chấm tự động.",
+      "common_mistakes": [
+        "Nhân thiếu một hạng tử hoặc không nhân vế phải khi khử mẫu; khai triển sai \\(-2(y-1)\\) thành \\(-2y-2\\); trừ phương trình nhưng quên đổi dấu tất cả các hạng tử ở phương trình bị trừ; chỉ thử nghiệm vào hệ đã biến đổi mà bỏ qua hệ ban đầu."
+      ],
+      "remediation_markdown": "",
+      "remediation_links": [
+        {
+          "label": "Ôn kiến thức",
+          "href": "../kien-thuc/09-he-phuong-trinh/"
+        },
+        {
+          "label": "Luyện tập",
+          "href": "../kien-thuc/09-he-phuong-trinh/bai-tap/"
+        }
+      ],
+      "source_refs": [
+        "review-packets/thcs-written-r2/SLM-THCS-B07-R2.1-Delta.md#B07"
+      ],
+      "academic_review": {
+        "status": "APPROVED",
+        "method": "NOTEBOOKLM_R2.1",
+        "packet_id": "SLM-THCS-WRITTEN-SUPPLEMENT-R2-B07-DELTA-R2.1",
+        "receipt": "review-packets/thcs-written-r2/BAN-GIAO-B07-R2.1.md",
+        "candidate_sha256": "d23c24b9d646ff4622a446811482d5fd0a2ba3dc146ea6222a7f480ec9ec1a84",
+        "receipt_sha256": "96a9b2b8cd34d8acececd545a1b582be770561826d91073120a8e95fb2c90f12",
+        "reviewer_candidate_sha256_verified": false,
+        "source_ref": "B07"
+      },
+      "gates_core": false,
+      "auto_readiness_credit": false,
+      "kntt_placements": [
+        {
+          "grade": 9,
+          "chapter": 1,
+          "lesson": "Bài 2"
+        }
+      ],
+      "related_topic_ids": [],
+      "rubric_general_note": "Chấp nhận mọi phương pháp khác đúng, đối chiếu điểm theo bước tương đương. Điểm tự đối chiếu không phải điểm hệ thống chấm tự động."
     }
   ],
   "extension_policy": [
@@ -8666,7 +10050,7 @@
       "CT23",
       "CT24"
     ],
-    "exercise_count": 87,
+    "exercise_count": 101,
     "batches": [
       {
         "batch_id": "PILOT_R1",
@@ -8784,6 +10168,13 @@
         "count": 3,
         "status": "PUBLISHED",
         "owner_release_authorization": "OWNER_APPROVED_RELEASE_20261023"
+      },
+      {
+        "batch_id": "THCS_WRITTEN_SUPPLEMENT_R2",
+        "packet_id": "SLM-THCS-WRITTEN-SUPPLEMENT-R2",
+        "count": 14,
+        "status": "READY_FOR_RELEASE",
+        "owner_release_authorization": "PENDING_EXPLICIT_RELEASE"
       }
     ],
     "rule": "Append-only publication of academically reviewed written exercises; self-marking only."

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 492" role="img" aria-labelledby="title desc">
+<title id="title">Đường tròn tâm O có đường kính AB; dây CD và đoạn AE</title><desc id="desc">Dây CD vuông góc với AB ở H. E nằm trên cung nhỏ BC, K là giao điểm AE và CD, nằm giữa C và H. Không vẽ đường tròn cần chứng minh.</desc>
+<style>
+.s{fill:none;stroke:#263238;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.aux{fill:none;stroke:#546e7a;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.mark{fill:none;stroke:#23578c;stroke-width:1.7;stroke-linecap:round}
+.pt{fill:#263238}.lbl{font:16px system-ui,sans-serif;fill:#172033}
+.axis{stroke:#263238;stroke-width:1.6}.grid{stroke:#dce3e8;stroke-width:.8}
+.tick{font:12px system-ui,sans-serif;fill:#455a64}
+</style>
+<rect width="500" height="492" rx="8" fill="#fff"/>
+<circle class="s" cx="250.000" cy="246.000" r="210.000"/>
+<path class="s" d="M40.000,246.000 L460.000,246.000"/>
+<path class="s" d="M124.000,78.000 L124.000,414.000"/>
+<path class="s" d="M40.000,246.000 L418.000,120.000"/>
+<path class="s" d="M40.000,246.000 L124.000,78.000"/>
+<path class="s" d="M40.000,246.000 L124.000,414.000"/>
+<path class="s" d="M418.000,120.000 L460.000,246.000"/>
+<path class="aux" d="M460.000,246.000 L124.000,218.000"/>
+<path class="aux" d="M124.000,78.000 L418.000,120.000"/>
+<path class="mark" d="M136.000,246.000 L136.000,234.000 L124.000,234.000"/>
+<circle class="pt" cx="40.000" cy="246.000" r="3"/>
+<text class="lbl" text-anchor="start" x="20.000" y="253.000">A</text>
+<circle class="pt" cx="460.000" cy="246.000" r="3"/>
+<text class="lbl" text-anchor="start" x="470.000" y="253.000">B</text>
+<circle class="pt" cx="124.000" cy="78.000" r="3"/>
+<text class="lbl" text-anchor="start" x="107.000" y="67.000">C</text>
+<circle class="pt" cx="124.000" cy="414.000" r="3"/>
+<text class="lbl" text-anchor="start" x="109.000" y="434.000">D</text>
+<circle class="pt" cx="124.000" cy="246.000" r="3"/>
+<text class="lbl" text-anchor="start" x="102.000" y="267.000">H</text>
+<circle class="pt" cx="124.000" cy="218.000" r="3"/>
+<text class="lbl" text-anchor="start" x="105.000" y="214.000">K</text>
+<circle class="pt" cx="418.000" cy="120.000" r="3"/>
+<text class="lbl" text-anchor="start" x="429.000" y="112.000">E</text>
+<circle class="pt" cx="250.000" cy="246.000" r="3"/>
+<text class="lbl" text-anchor="start" x="245.000" y="266.000">O</text>
+</svg>
