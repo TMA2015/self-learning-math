@@ -59,15 +59,30 @@
   // Bad, missing or mismatched data fails closed to the unchanged catalog.
   const applyReviewedHints=(data,overlay)=>{
     const expectedIds=["WX16-QUAD-001","WX07-RAT-001","WX19-CIR-002"];
+    const sourceCount=87; // Immutable reviewed cohort; later batches only append.
     if(!data||data.catalog_id!=="MATH-WRITTEN-EXERCISE-LIBRARY-V1"||
-       data.snapshot_date!=="2026-10-23"||!Array.isArray(data.exercises)||data.exercises.length!==87||
+       data.snapshot_date!=="2026-10-23"||!Array.isArray(data.exercises)||data.exercises.length<sourceCount||
        !overlay||overlay.schema_version!=="1.0.0"||
        overlay.source_catalog_blob_sha!=="52da473e93101830ecbdb7ee6bb57c876586130f"||
        overlay.source_catalog_snapshot_date!==data.snapshot_date||
-       overlay.source_catalog_exercise_count!==data.exercises.length||
+       overlay.source_catalog_exercise_count!==sourceCount||
        overlay.source_packet_id!=="MATH-WRITTEN-QUALITY-8PILOT-20261022-R0"||
        !Array.isArray(overlay.changes)||overlay.changes.length!==expectedIds.length)return data;
-    const existing=new Map(data.exercises.map(x=>[x.exercise_id,x]));
+    // The historic receipt is scoped to the original 87 entries, not the
+    // growing catalog. Require a registered append-only batch boundary and
+    // unique IDs; source QA separately proves the historic prefix byte-exact.
+    const scope=data.published_scope;
+    if(!scope||scope.exercise_count!==data.exercises.length||!Array.isArray(scope.batches))return data;
+    let total=0,sourceBoundary=false;
+    for(const batch of scope.batches){
+      if(!Number.isSafeInteger(batch.count)||batch.count<=0||
+         !["PUBLISHED","READY_FOR_RELEASE"].includes(batch.status))return data;
+      total+=batch.count;
+      if(total===sourceCount)sourceBoundary=true;
+    }
+    if(!sourceBoundary||total!==data.exercises.length||
+       new Set(data.exercises.map(x=>x.exercise_id)).size!==data.exercises.length)return data;
+    const existing=new Map(data.exercises.slice(0,sourceCount).map(x=>[x.exercise_id,x]));
     const additions=new Map();
     for(const change of overlay.changes){
       if(!change||!expectedIds.includes(change.exercise_id)||additions.has(change.exercise_id)||

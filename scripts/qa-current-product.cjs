@@ -199,7 +199,7 @@ const WRITTEN_R2=require("./thcs-written-r2-approved.json");
 const WRITTEN_R2_FOOTPRINT=new Map([
  ...["docs/assets/data/written-exercises/written-exercise-library-v1.json",
  "docs/assets/javascripts/thpt-r3-catalog-v1.js","docs/assets/javascripts/written-exercise-library-v1.js",
- "scripts/assemble-thpt-site.cjs","scripts/test-sgk-ui-components.cjs","scripts/test-math-learner-nav-library-r2-browser.py",QA_DRIVER].map(f=>[f,"M"]),
+ "scripts/assemble-thpt-site.cjs","scripts/test-sgk-ui-components.cjs","scripts/test-math-learner-nav-library-r2-browser.py","scripts/test-written-3p2-hints-v1.js",QA_DRIVER].map(f=>[f,"M"]),
  ...["scripts/thcs-written-r2-approved.json","scripts/test-thcs-written-r2.py",WRITTEN_R2.source,WRITTEN_R2.review,WRITTEN_R2.handoff,WRITTEN_R2.b07_delta.source,WRITTEN_R2.b07_delta.review,...Object.keys(WRITTEN_R2.figures)].map(f=>[f,"A"])
 ]);
 function classify(rows){
@@ -667,7 +667,7 @@ print("PASS 13 signed THPT supplement units exact in learner Markdown; source an
 `;
 function source(base,head){
  const p=plan(base,head);checkWorkflowInventory();
- if(p.writtenR2){assert.equal(base,WRITTEN_R2.baseline);run("python3",["scripts/test-thcs-written-r2.py","source"]);}
+ if(p.writtenR2){assert.equal(base,WRITTEN_R2.baseline);run("python3",["scripts/test-thcs-written-r2.py","source"]);run("node",["scripts/test-written-3p2-hints-v1.js"]);}
  if(p.scope==="THCS_SGK_KNOWLEDGE")checkSgkKnowledgeSource(p);
  if(p.scope==="THPT_SGK_SUPPLEMENTS"){
   run("python3",["-c",supplementSourceCheck]);
