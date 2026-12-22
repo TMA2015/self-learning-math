@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 425 395" role="img" aria-labelledby="title desc">
+<title id="title">Parabol và đường thẳng: hình lời giải</title><desc id="desc">Hình lời giải: A(−2; 2), B(4; 8), C(0; 4). OC chia tam giác OAB thành hai tam giác có chung đáy OC. Các trục có cùng tỉ lệ.</desc>
+<style>
+.s{fill:none;stroke:#263238;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.aux{fill:none;stroke:#546e7a;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.mark{fill:none;stroke:#23578c;stroke-width:1.7;stroke-linecap:round}
+.pt{fill:#263238}.lbl{font:16px system-ui,sans-serif;fill:#172033}
+.axis{stroke:#263238;stroke-width:1.6}.grid{stroke:#dce3e8;stroke-width:.8}
+.tick{font:12px system-ui,sans-serif;fill:#455a64}
+</style>
+<rect width="425" height="395" rx="8" fill="#fff"/>
+<defs><clipPath id="plot"><rect x="61" y="40" width="330" height="330"/></clipPath></defs>
+<path class="grid" d="M61.000,370.000 L61.000,40.000"/>
+<path class="grid" d="M91.000,370.000 L91.000,40.000"/>
+<path class="grid" d="M121.000,370.000 L121.000,40.000"/>
+<path class="grid" d="M151.000,370.000 L151.000,40.000"/>
+<path class="grid" d="M181.000,370.000 L181.000,40.000"/>
+<path class="grid" d="M211.000,370.000 L211.000,40.000"/>
+<path class="grid" d="M241.000,370.000 L241.000,40.000"/>
+<path class="grid" d="M271.000,370.000 L271.000,40.000"/>
+<path class="grid" d="M301.000,370.000 L301.000,40.000"/>
+<path class="grid" d="M331.000,370.000 L331.000,40.000"/>
+<path class="grid" d="M361.000,370.000 L361.000,40.000"/>
+<path class="grid" d="M391.000,370.000 L391.000,40.000"/>
+<path class="grid" d="M61.000,370.000 L391.000,370.000"/>
+<path class="grid" d="M61.000,340.000 L391.000,340.000"/>
+<path class="grid" d="M61.000,310.000 L391.000,310.000"/>
+<path class="grid" d="M61.000,280.000 L391.000,280.000"/>
+<path class="grid" d="M61.000,250.000 L391.000,250.000"/>
+<path class="grid" d="M61.000,220.000 L391.000,220.000"/>
+<path class="grid" d="M61.000,190.000 L391.000,190.000"/>
+<path class="grid" d="M61.000,160.000 L391.000,160.000"/>
+<path class="grid" d="M61.000,130.000 L391.000,130.000"/>
+<path class="grid" d="M61.000,100.000 L391.000,100.000"/>
+<path class="grid" d="M61.000,70.000 L391.000,70.000"/>
+<path class="grid" d="M61.000,40.000 L391.000,40.000"/>
+<g clip-path="url(#plot)">
+<path d="M211.000,340.000 L151.000,280.000 L211.000,220.000 Z" fill="#d9eaf9" fill-opacity=".85"/>
+<path d="M211.000,340.000 L211.000,220.000 L331.000,100.000 Z" fill="#f5ebdb" fill-opacity=".85"/>
+<path class="aux" d="M211.000,340.000 L151.000,280.000"/>
+<path class="aux" d="M211.000,340.000 L331.000,100.000"/>
+<path fill="none" stroke="#23578c" stroke-width="2.6" d="M61.000,-35.000 Q211.000,715.000 361.000,-35.000"/>
+<path fill="none" stroke="#b56b23" stroke-width="2.5" d="M61.000,370.000 L391.000,40.000"/>
+</g>
+<path class="axis" d="M61.000,340.000 L397.000,340.000"/>
+<path class="axis" d="M211.000,370.000 L211.000,32.500"/>
+<path fill="#263238" d="M397.000,340.000 L389.000,336.000 L389.000,344.000 Z"/>
+<path fill="#263238" d="M211.000,32.500 L207.000,40.500 L215.000,40.500 Z"/>
+<text class="tick" text-anchor="middle" x="61.000" y="355.000">-5</text>
+<text class="tick" text-anchor="middle" x="91.000" y="355.000">-4</text>
+<text class="tick" text-anchor="middle" x="121.000" y="355.000">-3</text>
+<text class="tick" text-anchor="middle" x="151.000" y="355.000">-2</text>
+<text class="tick" text-anchor="middle" x="181.000" y="355.000">-1</text>
+<text class="tick" text-anchor="middle" x="241.000" y="355.000">1</text>
+<text class="tick" text-anchor="middle" x="271.000" y="355.000">2</text>
+<text class="tick" text-anchor="middle" x="301.000" y="355.000">3</text>
+<text class="tick" text-anchor="middle" x="331.000" y="355.000">4</text>
+<text class="tick" text-anchor="middle" x="361.000" y="355.000">5</text>
+<text class="tick" text-anchor="middle" x="391.000" y="355.000">6</text>
+<text class="tick" text-anchor="end" x="205.000" y="284.000">2</text>
+<text class="tick" text-anchor="end" x="205.000" y="224.000">4</text>
+<text class="tick" text-anchor="end" x="205.000" y="164.000">6</text>
+<text class="tick" text-anchor="end" x="205.000" y="104.000">8</text>
+<text class="tick" text-anchor="end" x="205.000" y="44.000">10</text>
+<circle class="pt" cx="151.000" cy="280.000" r="3"/>
+<text class="lbl" text-anchor="start" x="59.000" y="273.000">A(−2; 2)</text>
+<circle class="pt" cx="331.000" cy="100.000" r="3"/>
+<text class="lbl" text-anchor="start" x="254.000" y="88.000">B(4; 8)</text>
+<circle class="pt" cx="211.000" cy="220.000" r="3"/>
+<text class="lbl" text-anchor="start" x="219.000" y="235.000">C</text>
+<circle class="pt" cx="211.000" cy="340.000" r="3"/>
+<text class="lbl" text-anchor="start" x="195.000" y="357.000">O</text>
+<text class="lbl" text-anchor="start" x="399.000" y="333.000">x</text>
+<text class="lbl" text-anchor="start" x="220.000" y="33.000">y</text>
+<text class="lbl" text-anchor="start" x="25.000" y="19.000">(P): y = x²/2</text>
+<text class="lbl" text-anchor="start" x="278.000" y="19.000">(d): y = x + 4</text>
+</svg>

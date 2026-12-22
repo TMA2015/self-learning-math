@@ -458,15 +458,16 @@
  }
  function mountDedicatedTopic(data){
   const topic=route.match(/^kien-thuc\/(\d{2})-[a-z0-9-]+\/tu-luan$/)?.[1],section=article.querySelector("[data-slm-lower-topic-written]");
-  if(!section||topic!==data.topic||!Array.isArray(data.items)||!data.items.every(q=>q.primaryTopic===topic&&q.role==="written"&&["legacy","sgk"].includes(q.origin)))throw Error("THCS_WRITTEN_PILOT_ROUTE");
+  if(!section||topic!==data.topic||!Array.isArray(data.items)||!data.items.every(q=>(q.primaryTopic===topic||q.origin==="legacy"&&q.relatedTopics?.includes(topic))&&q.role==="written"&&["legacy","sgk"].includes(q.origin)))throw Error("THCS_WRITTEN_PILOT_ROUTE");
   mark();const grid=el("div","thpt-r4-grid");grid.dataset.slmWrittenUniform="1";section.querySelector("[data-slm-lower-topic-items]").append(grid);
   const base=location.origin+lower[1]+"luyen-tap/tu-luan/",local=new Map();
   data.items.forEach((q,i)=>{
-   if(q.origin==="legacy"){
+   if(q.origin==="legacy"&&q.primaryTopic===topic){
     const a=writtenCard(grid,q,i,"#"+q.id.toLowerCase(),trigger=>openLowerWritten(q,trigger,false,()=>closeWrittenReturn(q.id)));
     local.set(q.id,{q,a});
    }else{
-    const u=new URL(q.href,base);if(!writtenRoute(u)||u.searchParams.get("pilotItem")!==q.id)throw Error("THCS_WRITTEN_SGK_TARGET");
+    const u=new URL(q.href,base);if(q.origin==="legacy"&&q.relatedTopics?.includes(topic)){u.pathname=u.pathname.replace(/\/bai-tap\/$/,"/tu-luan/");u.searchParams.set("pilotItem",q.id);}
+    if(!writtenRoute(u)||u.searchParams.get("pilotItem")!==q.id)throw Error("THCS_WRITTEN_SGK_TARGET");
     bindWrittenCross(writtenCard(grid,q,i,u.href),q);
    }
   });
