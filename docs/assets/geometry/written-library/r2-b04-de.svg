@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 292" role="img" aria-labelledby="title desc">
+<title id="title">Tam giác ABC, điểm D và hai trung điểm M, N</title><desc id="desc">D thuộc AC; góc ABD bằng góc ACB; M là trung điểm BD và N là trung điểm BC. Nối AM, AN. Chỉ đánh dấu các giả thiết.</desc>
+<style>
+.s{fill:none;stroke:#263238;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.aux{fill:none;stroke:#546e7a;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.mark{fill:none;stroke:#23578c;stroke-width:1.7;stroke-linecap:round}
+.pt{fill:#263238}.lbl{font:16px system-ui,sans-serif;fill:#172033}
+.axis{stroke:#263238;stroke-width:1.6}.grid{stroke:#dce3e8;stroke-width:.8}
+.tick{font:12px system-ui,sans-serif;fill:#455a64}
+</style>
+<rect width="450" height="292" rx="8" fill="#fff"/>
+<path class="s" d="M44.000,250.000 L164.000,42.154 L404.000,250.000 Z"/>
+<path class="s" d="M164.000,42.154 L204.000,250.000"/>
+<path class="aux" d="M44.000,250.000 L184.000,146.077"/>
+<path class="aux" d="M44.000,250.000 L284.000,146.077"/>
+<path class="mark" d="M152.000,62.939 A24,24 0 0 0 168.536,65.721"/>
+<path class="mark" d="M376.000,250.000 A28,28 0 0 1 382.834,231.670"/>
+<path class="mark" d="M170.072,94.871 L177.928,93.359"/>
+<path class="mark" d="M190.072,198.794 L197.928,197.283"/>
+<path class="mark" d="M219.492,95.503 L224.729,89.455"/><path class="mark" d="M223.271,98.776 L228.508,92.728"/>
+<path class="mark" d="M339.492,199.426 L344.729,193.378"/><path class="mark" d="M343.271,202.699 L348.508,196.651"/>
+<circle class="pt" cx="44.000" cy="250.000" r="3"/>
+<text class="lbl" text-anchor="start" x="25.000" y="266.000">A</text>
+<circle class="pt" cx="164.000" cy="42.154" r="3"/>
+<text class="lbl" text-anchor="start" x="159.000" y="29.154">B</text>
+<circle class="pt" cx="404.000" cy="250.000" r="3"/>
+<text class="lbl" text-anchor="start" x="411.000" y="267.000">C</text>
+<circle class="pt" cx="204.000" cy="250.000" r="3"/>
+<text class="lbl" text-anchor="start" x="199.000" y="270.000">D</text>
+<circle class="pt" cx="184.000" cy="146.077" r="3"/>
+<text class="lbl" text-anchor="start" x="163.000" y="146.077">M</text>
+<circle class="pt" cx="284.000" cy="146.077" r="3"/>
+<text class="lbl" text-anchor="start" x="291.000" y="142.077">N</text>
+</svg>

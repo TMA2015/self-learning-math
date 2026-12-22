@@ -3,7 +3,9 @@
 // Candidate-only behavioral QA: staged standard-item hints must not replace solutions.
 const fs=require("fs"),vm=require("vm"),crypto=require("crypto");
 const assert=(ok,msg)=>{if(!ok)throw Error(msg);};
-const raw=fs.readFileSync("docs/assets/data/written-exercises/written-exercise-library-v1.json","utf8");
+// Keep the original source SHA check, and run it independently of approved appends.
+const raw=require("child_process").execFileSync("git",["cat-file","blob","52da473e93101830ecbdb7ee6bb57c876586130f"],{encoding:"utf8"});
+const current=JSON.parse(fs.readFileSync("docs/assets/data/written-exercises/written-exercise-library-v1.json","utf8"));
 const sha=crypto.createHash("sha1").update("blob "+Buffer.byteLength(raw)+"\0").update(raw).digest("hex");
 const canonical=JSON.parse(raw);
 const overlay=JSON.parse(fs.readFileSync("docs/assets/data/written-exercises/written-p2-hints-overlay-v1.json","utf8"));
@@ -39,6 +41,21 @@ const make=context.__testMakeHelpPanel,apply=context.__testApplyReviewedHints;
 assert(typeof make==="function"&&typeof apply==="function","failed to capture renderer and overlay functions");
 assert(js.includes("try{data=await loadLibraryData();}"),"library does not fetch optional overlay");
 const data=apply(canonical,overlay);
+assert(JSON.stringify(current.exercises.slice(0,87))===JSON.stringify(canonical.exercises),"reviewed historical cohort changed");
+const appended=apply(current,overlay);
+assert(appended!==current,"valid reviewed hints must survive approved append-only batches");
+assert(appended.exercises.length===current.exercises.length,"appended catalog count changed");
+assert(JSON.stringify(appended.exercises.slice(0,87))===JSON.stringify(data.exercises),"historic hints differ on expanded catalog");
+assert(JSON.stringify(appended.exercises.slice(87))===JSON.stringify(current.exercises.slice(87)),"overlay touched new records");
+const badCount={...current,published_scope:{...current.published_scope,exercise_count:current.exercises.length+1}};
+assert(apply(badCount,overlay)===badCount,"unregistered count must fail closed");
+const badBoundary=JSON.parse(JSON.stringify(current));
+badBoundary.published_scope.batches[0].count++;
+assert(apply(badBoundary,overlay)===badBoundary,"broken batch boundary must fail closed");
+const dup=JSON.parse(JSON.stringify(current));
+dup.exercises[dup.exercises.length-1]=dup.exercises[0];
+assert(apply(dup,overlay)===dup,"duplicate IDs must fail closed");
+
 assert(data!==canonical,"valid optional P2 overlay was not applied");
 assert(data.exercises.length===canonical.exercises.length,"overlay changed number of exercises");
 assert(!canonical.exercises.some(x=>candidates.includes(x.exercise_id)&&x.hint_steps?.length),"canonical historical records were mutated");

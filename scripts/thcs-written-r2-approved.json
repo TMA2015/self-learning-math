@@ -1,0 +1,245 @@
+{
+  "baseline": "730bc69f6b14f9eb182641765a60ee90d4bc2f0b",
+  "zip_sha256": "546e923b5b443481dce747fe26062871f72869b69095188c6d44e46daab242c1",
+  "source_sha256": "a3c0113ced59553e239dd350cdf0f3734c113426d1a6221ede8e7a5f30150b93",
+  "review_sha256": "76f9ce0ba68c6d1b6c066e838ce4bf54813f3eb1d44a261ad2e6abc805db0c0f",
+  "handoff_sha256": "6f5c384c5e11aef81acc6266a2d424e77f33f50a1aecf1f64511da4a326271df",
+  "payload_sha256": "1001df5845dad713c752db4372dd56ba859cac2cf23b7073d44a64209daaaa3c",
+  "source": "review-packets/thcs-written-r2/SLM-THCS-Bien-soan-tu-luan-R2.md",
+  "review": "review-packets/thcs-written-r2/NotebookLM-R2-PHAN-BIEN.txt",
+  "handoff": "review-packets/thcs-written-r2/BAN-GIAO.md",
+  "entries": [
+    {
+      "ref": "B01",
+      "id": "WX11-RAD-005",
+      "grade": 9,
+      "chapter": 3,
+      "lesson_refs": [
+        9
+      ],
+      "topics": [
+        "CT11"
+      ],
+      "operation": "NEW_CONTENT",
+      "historical_ref": null,
+      "record_sha256": "a4ca6da7314e88fe7c269505ab580fd41f2ef41a00de68251e3efd26a3fff67b"
+    },
+    {
+      "ref": "B02",
+      "id": "WX11-RAD-006",
+      "grade": 9,
+      "chapter": 3,
+      "lesson_refs": [
+        9
+      ],
+      "topics": [
+        "CT11"
+      ],
+      "operation": "NEW_CONTENT",
+      "historical_ref": null,
+      "record_sha256": "a6aa76f47c0254849bc5f005893a36041ac9cfacf3b0fb7988b7b5972445491a"
+    },
+    {
+      "ref": "B03",
+      "id": "WX11-RAD-007",
+      "grade": 9,
+      "chapter": 3,
+      "lesson_refs": [
+        9
+      ],
+      "topics": [
+        "CT11"
+      ],
+      "operation": "NEW_CONTENT",
+      "historical_ref": null,
+      "record_sha256": "e184e6bd5e4ea933b6d81c8150acbbef163f5426d95c9448b9bcf397cc91b868"
+    },
+    {
+      "ref": "B04",
+      "id": "WX17-SIM-004",
+      "grade": 8,
+      "chapter": 9,
+      "lesson_refs": [
+        34
+      ],
+      "topics": [
+        "CT17"
+      ],
+      "operation": "NEW_CONTENT",
+      "historical_ref": null,
+      "record_sha256": "ecb3a92f1004b98904cc33a5bf09922d449340aec8bb1ce216b921a18d88b2b5"
+    },
+    {
+      "ref": "B05",
+      "id": "WX19-CIR-006",
+      "grade": 9,
+      "chapter": 9,
+      "lesson_refs": [
+        29
+      ],
+      "topics": [
+        "CT19",
+        "CT20"
+      ],
+      "operation": "NEW_CONTENT",
+      "historical_ref": null,
+      "record_sha256": "40c4738255e54ae68a64b5b9857c9be5285efefb1b1ded8aca17a1472cfa9a8c"
+    },
+    {
+      "ref": "B06",
+      "id": "WX09-SYS-010",
+      "grade": 9,
+      "chapter": 1,
+      "lesson_refs": [
+        2
+      ],
+      "topics": [
+        "CT09"
+      ],
+      "operation": "REUSE_HISTORICAL",
+      "historical_ref": "09-WR-06",
+      "record_sha256": "a0176af2be31a25c1ceec11896ef5b9fbc543a6e226c7ae8265f2f83bddb8d29"
+    },
+    {
+      "ref": "B07",
+      "id": "WX09-SYS-012",
+      "grade": 9,
+      "chapter": 1,
+      "lesson_refs": [
+        2
+      ],
+      "topics": [
+        "CT09"
+      ],
+      "operation": "NEW_CONTENT",
+      "historical_ref": null,
+      "record_sha256": "6ac287b10678a3ce37432d612a409b8e77a7c6717e7bb59faeb82515e4406742"
+    },
+    {
+      "ref": "B08",
+      "id": "WX09-SYS-011",
+      "grade": 9,
+      "chapter": 1,
+      "lesson_refs": [
+        3
+      ],
+      "topics": [
+        "CT09"
+      ],
+      "operation": "REUSE_HISTORICAL",
+      "historical_ref": "09-ENT-02",
+      "record_sha256": "711786ff6d9fe5ef6da597547e2e5e175681932a8e7c41a06ea683c684dc72f4"
+    },
+    {
+      "ref": "B09",
+      "id": "WX10-FUN-004",
+      "grade": 8,
+      "chapter": 7,
+      "lesson_refs": [
+        28,
+        29
+      ],
+      "topics": [
+        "CT10"
+      ],
+      "operation": "NEW_CONTENT",
+      "historical_ref": null,
+      "record_sha256": "5b91fa87cc6276e44f46b6e5f286528b7b4e8dc746cec7ffc96020adb5252894"
+    },
+    {
+      "ref": "B10",
+      "id": "WX10-FUN-005",
+      "grade": 9,
+      "chapter": 6,
+      "lesson_refs": [
+        18,
+        19
+      ],
+      "topics": [
+        "CT10",
+        "CT12"
+      ],
+      "operation": "NEW_CONTENT",
+      "historical_ref": null,
+      "record_sha256": "8d27886d2c1309c20ef701d4e7805a650587439aedf5069352b5571753bd44a1"
+    },
+    {
+      "ref": "B11",
+      "id": "WX12-QUA-004",
+      "grade": 9,
+      "chapter": 6,
+      "lesson_refs": [
+        19
+      ],
+      "topics": [
+        "CT12"
+      ],
+      "operation": "NEW_CONTENT",
+      "historical_ref": null,
+      "record_sha256": "b016015e42ec2c1f6cd2341636d5835ddfb8a0e7263461c9972c68263f83b739"
+    },
+    {
+      "ref": "B12",
+      "id": "WX03-RAT-004",
+      "grade": 6,
+      "chapter": 7,
+      "lesson_refs": [
+        31
+      ],
+      "topics": [
+        "CT03"
+      ],
+      "operation": "NEW_CONTENT",
+      "historical_ref": null,
+      "record_sha256": "7f5705632b6dda433dd50a06c84fd20393cbb76b0d83ab8006dda0d8b2d4d089"
+    },
+    {
+      "ref": "B13",
+      "id": "WX03-RAT-005",
+      "grade": 6,
+      "chapter": 7,
+      "lesson_refs": [
+        31
+      ],
+      "topics": [
+        "CT03",
+        "CT24"
+      ],
+      "operation": "NEW_CONTENT",
+      "historical_ref": null,
+      "record_sha256": "d563c89fe7858000f2e012595be727af5310eceb6f149c5b9c61ba3b2bd70848"
+    },
+    {
+      "ref": "B14",
+      "id": "WX05-IDN-003",
+      "grade": 8,
+      "chapter": 2,
+      "lesson_refs": [
+        6
+      ],
+      "topics": [
+        "CT05"
+      ],
+      "operation": "NEW_CONTENT",
+      "historical_ref": null,
+      "record_sha256": "51c1e5b0100f2a1bbc53126d27d7c89c482d691eccd9de1664ad71f74c572aac"
+    }
+  ],
+  "figures": {
+    "docs/assets/geometry/written-library/r2-b04-de.svg": "9ef141e6b31355054c6fc42da1111a3e9373e751e604f82d1a2ce923b1093eab",
+    "docs/assets/geometry/written-library/r2-b05-de.svg": "d8617293915839226e44d0b4467a68b74dff3bdc0fd0c0c0d467b61554c6d656",
+    "docs/assets/geometry/written-library/r2-b10-loi-giai.svg": "ece295c50ba4ce913252812b7355531408695fe53d2496b9818c3ea30c1cc1ba"
+  },
+  "hold": {
+    "B15": "Academic HOLD",
+    "B16": "Academic HOLD"
+  },
+  "b07_delta": {
+    "source": "review-packets/thcs-written-r2/SLM-THCS-B07-R2.1-Delta.md",
+    "source_sha256": "d23c24b9d646ff4622a446811482d5fd0a2ba3dc146ea6222a7f480ec9ec1a84",
+    "review": "review-packets/thcs-written-r2/BAN-GIAO-B07-R2.1.md",
+    "review_sha256": "96a9b2b8cd34d8acececd545a1b582be770561826d91073120a8e95fb2c90f12",
+    "payload_sha256": "0bc38c5858074b48870d3cf02f00cd3298cdc45fe23cc7aa66fa9ccf3103c894",
+    "zip_sha256": "4f6b55df6f292ee441f850b4d8a1a8cebfab9ccc1fede0c14f5388d9971996b6"
+  }
+}

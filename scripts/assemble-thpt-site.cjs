@@ -440,6 +440,8 @@ function lowerTopicFor(grade,chapter,lesson){
 function projectLowerLibrary(chapters,legacy,anchors,digest,exists,topicRoutes){
  const check=(ok,msg)=>{if(!ok)throw Error("THCS_LIBRARY "+msg)};
  const records=new Map(),groups=[],topicGroups=new Map();
+ const r2=require("./thcs-written-r2-approved.json"),r2ById=new Map(r2.entries.map(e=>[e.id,e]));
+ const r2Count=r2.entries.length,r2Extra=r2.entries.reduce((n,e)=>n+e.topics.length-1,0);
  const topics=new Map(legacy.exercises.map(x=>[x.topic_id.slice(2),x.topic_title]));
  topics.set("25","Tổng hợp và ôn thi vào lớp 10");
  for(let n=1;n<=25;n++){const number=String(n).padStart(2,"0");topicGroups.set(number,{kind:"Chuyên đề",number,title:topics.get(number)||"Chuyên đề "+number,items:[]});}
@@ -476,15 +478,24 @@ function projectLowerLibrary(chapters,legacy,anchors,digest,exists,topicRoutes){
  let placementEntries=0,placedIds=0;
  for(const x of legacy.exercises){
   check(x.academic_review?.status==="APPROVED"&&(x.exercise_kind==="anchor"||x.exercise_kind==="standard"),"legacy role "+x.exercise_id);
-  check(x.problem_markdown&&x.rubric?.length&&x.problem_type_title&&x.rubric.reduce((n,p)=>n+Number(p.points),0)===x.rubric_total&&(x.full_solution_markdown||x.solution_steps?.length),"legacy source "+x.exercise_id);
+  const r2Item=r2ById.has(x.exercise_id),cent=v=>{const m=/^(\d+)(?:\.(\d{1,2}))?$/.exec(String(v));check(m,"invalid rubric decimal "+x.exercise_id);return Number(m[1])*100+Number((m[2]||"").padEnd(2,"0"));};
+  check(x.problem_markdown&&x.rubric?.length&&x.problem_type_title&&(r2Item?x.rubric.reduce((n,p)=>n+cent(p.points),0)===cent(x.rubric_total):x.rubric.reduce((n,p)=>n+Number(p.points),0)===x.rubric_total)&&(x.full_solution_markdown||x.solution_steps?.length),"legacy source "+x.exercise_id);
   asset(x.figure_uri);
+  const supplemental=r2ById.get(x.exercise_id);
+  if(supplemental){
+   check(x.exercise_kind==="standard"&&!x.gates_core&&!x.auto_readiness_credit&&x.topic_id===supplemental.topics[0]&&lowerStable(x.related_topic_ids)===lowerStable(supplemental.topics.slice(1)),"R2 role/topic "+x.exercise_id);
+   asset(x.solution_figure_uri);
+  }else check(!x.related_topic_ids?.length,"unregistered secondary Written placement "+x.exercise_id);
   const topicRoute=topicRoutes.get(x.topic_id.slice(2));check(topicRoute,"missing topic route "+x.topic_id);
   const row=register({id:x.exercise_id,version:legacy.schema_version,versionScope:"catalog",digest:digest(lowerStable(x)),origin:"legacy",role:x.exercise_kind==="anchor"?"anchor":"written",model:x.exercise_kind==="anchor",href:"../../"+topicRoute+"#"+x.exercise_id.toLowerCase(),title:x.title,groupKey:x.problem_type_id,groupTitle:x.problem_type_title,difficulty:x.level,primaryTopic:x.topic_id.slice(2),legacyPlacements:x.kntt_placements||[]});
+  if(supplemental)row.relatedTopics=supplemental.topics.slice(1).map(t=>t.slice(2));
   destination(row.href);addTopic(x.topic_id.slice(2),row);
+  for(const t of row.relatedTopics||[])addTopic(t,row);
   if(x.kntt_placements?.length)placedIds++;
   for(const p of x.kntt_placements||[]){
    const ch=chapters.find(c=>c.grade===p.grade&&lowerRomans[p.chapter-1]===c.roman);
-   check(ch&&["CORE_BASE","CORE_APPLY"].includes(x.level),"unverified grade placement "+x.exercise_id);
+   check(ch&&(["CORE_BASE","CORE_APPLY"].includes(x.level)||supplemental&&x.level==="ENTRANCE10"&&x.learning_layer==="Entrance10"),"unverified grade placement "+x.exercise_id);
+   if(supplemental)check(p.grade===supplemental.grade&&p.chapter===supplemental.chapter&&p.lesson==="Bài "+supplemental.lesson_refs.join(", "),"R2 SGK placement "+x.exercise_id);
    placementEntries++;
    const g=groups.find(g=>g.kind==="SGK · Toán "+ch.grade&&g.number===ch.roman);
    // One card/ID within chapter even if two reviewed lesson placements.
@@ -509,16 +520,16 @@ function projectLowerLibrary(chapters,legacy,anchors,digest,exists,topicRoutes){
  for(const g of groups){
   check(new Set(g.items.map(q=>q.id)).size===g.items.length,"duplicate group");
   check(g.items.every(q=>records.get(q.id)===q),"identity divergence");
-  if(g.kind==="Chuyên đề")check(g.items.every(q=>q.primaryTopic===g.number),"primary topic consumer mismatch "+g.number);
+  if(g.kind==="Chuyên đề")check(g.items.every(q=>q.primaryTopic===g.number||r2ById.has(q.id)&&q.relatedTopics.includes(g.number)),"primary topic consumer mismatch "+g.number);
  }
  const all=[...records.values()],native=all.filter(q=>q.origin==="sgk"),wx=all.filter(q=>q.origin==="legacy"),a25=all.filter(q=>q.origin==="anchor25");
  check(all.every(q=>["written","anchor"].includes(q.role)&&q.model===(q.role==="anchor")),"exclusive learner role");
  check(a25.every(q=>q.role==="anchor")&&native.every(q=>q.role==="written"),"source role boundary");
- check(chapters.length===39&&native.length===196&&wx.length===87&&a25.length===11&&all.length===294&&placedIds===38&&placementEntries===39,"released inventory");
+ check(chapters.length===39&&native.length===196&&wx.length===87+r2Count&&a25.length===11&&all.length===294+r2Count&&placedIds===38+r2Count&&placementEntries===39+r2Count&&r2.entries.every(e=>records.has(e.id)),"released inventory");
  check(wx.filter(q=>q.model).length===33&&a25.filter(q=>q.depth==="full_solution_with_variants").length===7&&a25.filter(q=>q.representative).length===10&&anchors.representative_ids.length===10&&anchors.representative_ids.every(id=>a25.some(q=>q.id===id&&q.representative)),"model roles");
  check(lowerStable(primaryCounts)===lowerStable({"02":19,"03":7,"04":12,"05":3,"06":2,"07":6,"08":9,"09":5,"10":6,"11":6,"12":6,"13":10,"14":10,"15":3,"16":7,"17":10,"18":5,"19":16,"20":21,"21":19,"23":14}),"C1 primary coverage");
- check(groups.filter(g=>g.kind.startsWith("SGK")).reduce((n,g)=>n+g.items.length,0)===234,"chapter placement coverage");
- check(groups.filter(g=>g.kind==="Chuyên đề").reduce((n,g)=>n+g.items.length,0)===294,"topic coverage");
+ check(groups.filter(g=>g.kind.startsWith("SGK")).reduce((n,g)=>n+g.items.length,0)===234+r2Count,"chapter placement coverage");
+ check(groups.filter(g=>g.kind==="Chuyên đề").reduce((n,g)=>n+g.items.length,0)===294+r2Count+r2Extra,"topic coverage");
  return {program:"THCS",groups,a25Consolidated:(process.env.SLM_THCS_CD_GOLDEN_PILOT??"1")==="1"};
 }
 
@@ -751,7 +762,7 @@ for(const g of lowerLibraryProjection.groups.filter(g=>g.kind==="Chuyên đề"&
   const dedicated=route.replace(/bai-tap\/$/,"tu-luan/"),wp=path.join(main,dedicated,"index.html"),wh=fs.readFileSync(wp,"utf8");
   assert(wh.includes('data-thcs-cd-golden-page="'+g.number+':tu-luan"')&&wh.includes('data-slm-lower-topic-written="1"')&&wh.includes("</body>"),"Written pilot page boundary "+dedicated);
   const payload={topic:g.number,dedicated:true,items:items.filter(q=>q.role==="written")};
-  const alias={topic:g.number,items:items.filter(q=>q.origin==="legacy").map(q=>({id:q.id,role:q.role}))};
+  const alias={topic:g.number,items:items.filter(q=>q.origin==="legacy"&&q.primaryTopic===g.number).map(q=>({id:q.id,role:q.role}))};
   const escaped=data=>JSON.stringify(data).replace(/</g,"\\u003c");
   const anchors=['bai-tu-luan','slm-bai-mo-neo',...alias.items.map(q=>q.id.toLowerCase())];
   assert(anchors.every(id=>!html.includes('id="'+id+'"')),"Duplicate historic Written fragment");
@@ -774,7 +785,7 @@ for(const g of lowerLibraryProjection.groups.filter(g=>g.kind==="Chuyên đề"&
  html=html.replace("</body>",()=>'<script type="application/json" id="slm-r3-lower-topic-projection">'+JSON.stringify({topic:g.number,items}).replace(/</g,"\\u003c")+'</script>'+catalog+'</body>');
  fs.writeFileSync(p,html,"utf8");
 }
-console.log("PASS THCS library metadata: 39 chapters, 25 topics, 294 unique source records, 528 navigation placements, 44 models; source/version/digest/rubric/asset/route verified");
+console.log("PASS THCS library metadata: 39 chapters, 25 topics, "+new Set(lowerLibraryProjection.groups.flatMap(g=>g.items.map(q=>q.id))).size+" unique source records, "+lowerLibraryProjection.groups.flatMap(g=>g.items).length+" navigation placements, 44 models; source/version/digest/rubric/asset/route verified");
 console.log("PASS THPT library metadata: "+libraryGroups.length+" groups, "+eligible.size+" canonical Written, "+libraryModels.size+" selected examples");
 assert(writtenIndex.length>=22&&writtenIndex.every(r=>r.count>0),"Written navigation inventory");
 // Existing canonical Written index also supplies exact G10/G11 chapter-level

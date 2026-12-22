@@ -1,0 +1,226 @@
+# BÁO CÁO PHẢN BIỆN HỌC THUẬT ĐỘC LẬP
+**Dự án:** Self-Learning Math / Toán THCS  
+**Mã gói rà soát:** `SLM-THCS-WRITTEN-SUPPLEMENT-R2`  
+**Ngày kiểm toán:** 22/12/2026  
+**Vai trò:** Phản biện học thuật độc lập & Kiểm toán cấu trúc bằng chứng tự luận  
+
+---
+
+## I. XÁC NHẬN CĂN CỨ VÀ QUY NĂNG KIỂM TOÁN
+
+1. **Căn cứ văn bản quản trị & Quy chuẩn hiệu lực:**
+   - **Snapshot kiểm kê:** `730bc69f6b14f9eb182641765a60ee90d4bc2f0b`.
+   - **Văn bản quy định nền (Permanent Baseline):** `01_TOAN_THCS_MASTER_PLAN.md` (Master Plan v2.0.0), `06_SLM_CONTENT_STANDARD.md` (Content Standard v1.0).
+   - **Văn bản quy trình review:** `02_NOTEBOOKLM_MATH_REVIEW_RULES_v1.2.md` (v1.2), `04_ACADEMIC_SOURCE_AND_DEPTH_AUDIT_RULES.md`, `05_WRITTEN_EXERCISE_LIBRARY_CONTRACT_v1.md`.
+   - **Nguồn quy chiếu học thuật (S1):** SGK và SBT Toán KNTT Lớp 6, 7, 8, 9 hiện hành.
+
+2. **Phạm vi hồ sơ R2 đối chiếu:**
+   - **Hồ sơ R2:** `SLM-THCS-Bien-soan-tu-luan-R2.md` (packet `SLM-THCS-WRITTEN-SUPPLEMENT-R2`, SHA-256 bản nền Gemini: `5054bcf39d0d3af9ffed9cdedb1a10269fdb8065fe0f5abe80bbd111ae037e43`).
+   - **Danh mục rà soát:** 14 bài tự luận ứng viên B01–B14 (11 bài biên soạn mới + 3 bài tái sử dụng có điều chỉnh) và 2 mục tạm giữ B15, B16.
+
+3. **Ranh giới vận hành (Protected Boundaries):**
+   - Phán quyết đánh giá thuần túy về mặt học thuật, sư phạm, tính chính xác toán học và cấu trúc bằng chứng tự luận.
+   - **Không** tự cấp quyền phát hành (`RELEASE_AUTHORIZATION: NO`), không kích hoạt hệ thống (`MASTERY_ACTIVATION: NO`), không thay đổi ID canonical, không sửa đổi dữ liệu học sinh hay tự ý quy đổi điểm Mastery.
+
+---
+
+## II. ĐÁNH GIÁ CHI TIẾT TỪNG BÀI B01 – B14
+
+### 1. Bài B01 — Rút gọn biểu thức chứa căn và giải phương trình theo miền (`RAD-MULTI + RAD-SOLVE`)
+- **Vị trí học thuật:** Lớp 9 · SGK KNTT Tập 1, Chương III, Bài 9 (*Biến đổi đơn giản và rút gọn biểu thức chứa căn thức bậc hai*).
+- **Tính chính xác toán học:** **PASS**. Biểu thức \\(P = \left( \frac{\sqrt{x}+2}{\sqrt{x}-2} - \frac{\sqrt{x}-2}{\sqrt{x}+2} - \frac{4\sqrt{x}}{x-4} \right) : \frac{4}{\sqrt{x}+2}\\) được quy đồng và rút gọn chuẩn xác về \\(P = \frac{\sqrt{x}}{\sqrt{x}-2}\\). Điều kiện xác định \\(x \ge 0, x \neq 4\\) được kiểm soát nghiêm ngặt.
+- **Độ sâu sư phạm & Phù hợp lớp học:** Ý d (\\(P = 1/2 \implies \sqrt{x} = -2\\)) đưa ra tình huống bẫy rất tốt, buộc học sinh phải giải thích mâu thuẫn với điều kiện \\(\sqrt{x} \ge 0\\), tránh lỗi bình phương hai vế ra \\(x = 4\\) sai lầm.
+- **Lời giải & Rubric:** Lời giải chi tiết, rubric 2,50 điểm phân bước rõ ràng, công nhận đúng các phương pháp khai triển tử số khác nhau.
+- **Kết luận tiêu chí:** Toán học: **PASS** | Sư phạm: **PASS** | Chương trình: **PASS** | **Verdict: PASS** (0 lỗi).
+
+---
+
+### 2. Bài B02 — Rút gọn biểu thức chứa căn, so sánh và giải bất đẳng thức (`RAD-MULTI + RAD-COMP`)
+- **Vị trí học thuật:** Lớp 9 · SGK KNTT Tập 1, Chương II (Bài 5, 6) & Chương III (Bài 9).
+- **Tính chính xác toán học:** **PASS**. Rút gọn \\(M = \frac{\sqrt{x}+2}{\sqrt{x}+1}\\) với ĐKXĐ \\(x > 0, x \neq 1\\). Phân thức chia \\(\frac{2\sqrt{x}}{\sqrt{x}+2}\\) được xử lý chính xác điều kiện \\(x \neq 0\\).
+- **Độ sâu sư phạm & Phù hợp lớp học:** Ý b chứng minh \\(1 < M < 2\\) bằng phương pháp xét hiệu \\(M-1 = \frac{1}{\sqrt{x}+1} > 0\\) và \\(M-2 = \frac{-\sqrt{x}}{\sqrt{x}+1} < 0\\) chặt chẽ. Ý c giải \\(M < 4/3 \iff x > 4\\) có đối chiếu ĐKXĐ chuẩn xác. Khắc phục hoàn toàn hạn chế của bài cũ `11-ENT-02` (chỉ so sánh hai căn số).
+- **Lời giải & Rubric:** Phân bước rubric 2,50 điểm minh bạch, có lưu ý trừ điểm nếu thiếu điều kiện \\(x \neq 0\\).
+- **Kết luận tiêu chí:** Toán học: **PASS** | Sư phạm: **PASS** | Chương trình: **PASS** | **Verdict: PASS** (0 lỗi).
+
+---
+
+### 3. Bài B03 — Tìm tất cả các giá trị nguyên của \\(x\\) để biểu thức chứa căn nhận giá trị nguyên (`RAD-INT`)
+- **Vị trí học thuật:** Lớp 9 · SGK KNTT Tập 1, Chương III, Bài 9 (Phần mở rộng vận dụng / Ôn thi; **không gọi là Core**).
+- **Kiểm tra đặc biệt theo Yêu cầu 3:**
+  - Lời giải tách phần nguyên \\(K = \frac{x+5\sqrt{x}-14}{x-\sqrt{x}-2} = 1 + \frac{6}{\sqrt{x}+1}\\) với ĐKXĐ \\(x \ge 0, x \neq 4\\).
+  - Đánh giá khoảng giá trị \\(0 < \frac{6}{\sqrt{x}+1} \le 6\\) để giới hạn \\(m \in \{1, 2, 3, 4, 5, 6\}\\) cực kỳ chặt chẽ.
+  - Loại bỏ hoàn toàn bẫy ngộ nhận \\(\sqrt{x} \in \mathbb{Z}\\); kiểm tra đúng điều kiện \\(x \in \mathbb{Z}\\) và \\(x \neq 4\\). Kết quả \\(x \in \{0, 1, 25\}\\) chính xác 100%.
+- **Lời giải & Rubric:** Rubric 2,00 điểm thưởng điểm cho lập luận chặn miền của \\(m\\) và đối chiếu điều kiện \\(x\\) nguyên.
+- **Kết luận tiêu chí:** Toán học: **PASS** | Sư phạm: **PASS** | Chương trình: **PASS** | **Verdict: PASS** (0 lỗi).
+
+---
+
+### 4. Bài B04 — Chuỗi tam giác đồng dạng và hệ thức tích (`SIM-CHAIN`)
+- **Vị trí học thuật:** Lớp 8 · SGK KNTT Tập 2, Chương IX, Bài 34 (*Ba trường hợp đồng dạng của hai tam giác*).
+- **Tính chính xác toán học & Hình học:** **PASS**. Cấu hình \\(\triangle ABD \sim \triangle ACB\\) (g.g) suy ra \\(AB^2 = AD \cdot AC\\); nối sang \\(\triangle ABM \sim \triangle ACN\\) (c.g.c) suy ra \\(AM \cdot AC = AN \cdot AB\\) và \\(\widehat{BAM} = \widehat{CAN}\\) hoàn toàn chính xác.
+- **Kiểm chứng đặc tả hình vẽ:** Tọa độ kiểm chứng \\(A(0,0), B(3, 3\sqrt{3}), C(9,0), D(4,0)\\) đảm bảo tam giác nhọn không cân, \\(AB = 6 < AC = 9\\), \\(D\\) nằm trong đoạn \\(AC\\), không xảy ra suy biến.
+- **Lời giải & Rubric:** Phân bước 2,50 điểm rõ ràng, bắt buộc ghi đúng thứ tự đỉnh tương ứng của tam giác đồng dạng.
+- **Kết luận tiêu chí:** Toán học: **PASS** | Sư phạm: **PASS** | Chương trình: **PASS** | **Verdict: PASS** (0 lỗi).
+
+---
+
+### 5. Bài B05 — Hình học tổng hợp đường tròn: Tứ giác nội tiếp, đồng dạng và hệ thức tích (`CIR-SIM + GEO-PROOF + CIR-CYCLIC`)
+- **Vị trí học thuật:** Lớp 9 · SGK KNTT Tập 2, Chương IX, Bài 27 (*Góc nội tiếp*) & Bài 29 (*Tứ giác nội tiếp*).
+- **Kiểm tra đặc biệt theo Yêu cầu 3:**
+  - Cấu trúc 4 ý liên hoàn (\\(BHKE\\) nội tiếp \\(\rightarrow \triangle AHK \sim \triangle AEB \rightarrow \triangle ACK \sim \triangle AEC \rightarrow AC^2 = AK \cdot AE = AH \cdot AB\\)) đúng chuẩn bài hình thi Tuyển sinh 10.
+  - Chứng minh các hệ thức tích hoàn toàn bằng tam giác đồng dạng và tính chất đối xứng qua đường kính (\\(AC = AD \implies \text{cung } AC = \text{cung } AD \implies \widehat{ACK} = \widehat{AEC}\\)), không viện dẫn các định lý ngoài Core (như hệ thức tiếp tuyến - cát tuyến hay tích hai dây).
+  - Tọa độ mẫu kiểm chứng \\(O(0,0), A(-5,0), B(5,0), C(-3,4), E(4,3), K(-3, 2/3)\\) đảm bảo các điểm nằm đúng thứ tự, \\(K\\) nằm trong dây \\(CH\\), không suy biến.
+- **Lời giải & Rubric:** Rubric 3,00 điểm chia cho 4 ý minh bạch; đặc tả hình vẽ hướng dẫn không vẽ sẵn đường tròn \\(BHKE\\) để tránh lộ đáp án ý a.
+- **Kết luận tiêu chí:** Toán học: **PASS** | Sư phạm: **PASS** | Chương trình: **PASS** | **Verdict: PASS** (0 lỗi).
+
+---
+
+### 6. Bài B06 — Giải hệ phương trình bằng phương pháp thế (`SYS-SUB`)
+- **Vị trí học thuật:** Lớp 9 · SGK KNTT Tập 1, Chương I, Bài 2 (*Giải hệ hai phương trình bậc nhất hai ẩn*).
+- **Tái sử dụng có điều chỉnh:** Tái sử dụng nguồn cũ `09-WR-06` (hệ \\(\begin{cases} y = 3x - 1 \\ 2x + y = 9 \end{cases}\\)).
+- **Đánh giá điều chỉnh:** Bổ sung ý a giải thích lý do chọn phương pháp thế (\\(y\\) đã rút sẵn) và ý b thay nghiệm \\((2; 5)\\) kiểm tra lại ở cả 2 phương trình. Lời giải chuẩn xác.
+- **Kết luận tiêu chí:** Toán học: **PASS** | Sư phạm: **PASS** | Chương trình: **PASS** | **Verdict: PASS** (0 lỗi).
+
+---
+
+### 7. Bài B07 — Khử mẫu hằng số đưa hệ phương trình về dạng chuẩn (`SYS-TRANS`)
+- **Vị trí học thuật:** Lớp 9 · SGK KNTT Tập 1, Chương I, Bài 2.
+- **Tái sử dụng có điều chỉnh:** Tái sử dụng nguồn cũ `09-WR-05` (hệ $\begin{cases} \frac{x}{2} + \frac{y}{3} = 2 \\ x - y = 1 \end{cases}$).
+- **Đánh giá điều chỉnh:** Khử mẫu nhân 6 ra $3x + 2y = 12$, giải ra nghiệm phân số $(14/5; 9/5)$ và thay trực tiếp kiểm tra lại trên hệ ban đầu. Phân biệt rõ với `G9-CHI-B02-W01` (khai triển ngoặc).
+- **Kết luận tiêu chí:** Toán học: **PASS** | Sư phạm: **PASS** | Chương trình: **PASS** | **Verdict: PASS** (0 lỗi).
+
+---
+
+### 8. Bài B08 — Bài toán thực tế về số có hai chữ số (`MODEL-ONE`)
+- **Vị trí học thuật:** Lớp 9 · SGK KNTT Tập 1, Chương I, Bài 3 (*Giải bài toán bằng cách lập hệ phương trình*).
+- **Tái sử dụng có điều chỉnh:** Tái sử dụng nguồn cũ `09-ENT-02`.
+- **Đánh giá điều chỉnh:** Lập hệ $x+y=11$ và $(10x+y)-(10y+x)=27 \iff x-y=3 \implies x=7, y=4 \implies 74$. Điều kiện chữ số $1 \le x \le 9, 0 \le y \le 9, x,y \in \mathbb{Z}$ và bước thử lại số gốc $74$ được thiết lập rất đầy đủ.
+- **Kết luận tiêu chí:** Toán học: **PASS** | Sư phạm: **PASS** | Chương trình: **PASS** | **Verdict: PASS** (0 lỗi).
+
+---
+
+### 9. Bài B09 — Xác định hàm số bậc nhất qua hai điểm và ứng dụng chi phí in (`FUN-FIT`)
+- **Vị trí học thuật:** Lớp 8 · SGK KNTT Tập 2, Chương VII, Bài 28 & Bài 29.
+- **Kiểm tra đặc biệt theo Yêu cầu 3:**
+  - Ý a xác định $y = 2x + 5$ qua $A(-2; 1)$ và $B(4; 13)$, có bước thử lại cả 2 điểm.
+  - Ý b đưa vào bài toán thực tế chi phí in $y = ax + b$: từ 2 quyển ($140$ nghìn) và 5 quyển ($260$ nghìn) lập hệ ra $y = 40x + 60$, tính chi phí 8 quyển là $380$ nghìn đồng.
+  - Sự kết hợp giữa bài toán đại số và mô hình tuyến tính ứng dụng thực tế tạo nên độ sâu vượt trội so với bài cũ `G8-CHVII-B29-W02` (vốn cho sẵn $a$).
+- **Lời giải & Rubric:** Lời giải và phân bổ 2,50 điểm chính xác.
+- **Kết luận tiêu chí:** Toán học: **PASS** | Sư phạm: **PASS** | Chương trình: **PASS** | **Verdict: PASS** (0 lỗi).
+
+---
+
+### 10. Bài B10 — Tương giao Parabol và đường thẳng, độ dài và diện tích (`FUN-PARA`)
+- **Vị trí học thuật:** Lớp 9 · SGK KNTT Tập 2, Chương VI, Bài 18 & Bài 19.
+- **Tính chính xác toán học:** **PASS**. Parabol $y = \frac{1}{2}x^2$ và $(d): y = x + 4$. Hoành độ giao điểm $x^2 - 2x - 8 = 0 \implies A(-2; 2), B(4; 8)$. Giao $Oy$ tại $C(0; 4)$. Độ dài $AB = 6\sqrt{2}$. Diện tích $S_{\triangle OAB} = S_{\triangle OAC} + S_{\triangle OBC} = \frac{1}{2} \cdot 4 \cdot |-2| + \frac{1}{2} \cdot 4 \cdot 4 = 12$.
+- **Độ sâu sư phạm:** Khác biệt hoàn toàn với cặp $y=x^2, y=2x+3$ ở SGK `W02` và `EXAM25-02`. Phương pháp tách diện tích qua giao điểm $C$ trên trục $Oy$ rất sáng rõ và chuẩn tọa độ.
+- **Lời giải & Rubric:** Rubric 2,50 điểm chia bước cụ thể, có bảng điểm vẽ đồ thị minh họa.
+- **Kết luận tiêu chí:** Toán học: **PASS** | Sư phạm: **PASS** | Chương trình: **PASS** | **Verdict: PASS** (0 lỗi).
+
+---
+
+### 11. Bài B11 — Nhận diện phương trình bậc hai (\\(a \neq 0\\)) và biệt thức $\Delta$ (`QUAD-DISC`)
+- **Vị trí học thuật:** Lớp 9 · SGK KNTT Tập 2, Chương VI, Bài 19 (*Phương trình bậc hai một ẩn*).
+- **Tính chính xác toán học:** **PASS**. Rà soát 4 phương trình bao quát toàn diện:
+  - a) $2x^2 - 5x + 2 = 0 \implies a=2 \neq 0, \Delta = 9 > 0 \implies x_1 = 2, x_2 = 1/2$.
+  - b) $9x^2 - 6x + 1 = 0 \implies a=9 \neq 0, \Delta = 0 \implies x_1 = x_2 = 1/3$.
+  - c) $3x^2 - 2x + 4 = 0 \implies a=3 \neq 0, \Delta = -44 < 0 \implies$ vô nghiệm thực.
+  - d) $0\cdot x^2 + 5x - 10 = 0 \implies a=0 \implies$ **Không phải** phương trình bậc hai; giải phương trình bậc nhất $5x - 10 = 0 \implies x = 2$.
+- **Độ sâu sư phạm:** Bẫy kiểm tra $a \neq 0$ ở câu d giúp học sinh tránh thói quen áp dụng máy móc công thức nghiệm khi hệ số $a=0$.
+- **Lời giải & Rubric:** Rubric 2,00 điểm (0,50 điểm/ý) công bằng và chính xác.
+- **Kết luận tiêu chí:** Toán học: **PASS** | Sư phạm: **PASS** | Chương trình: **PASS** | **Verdict: PASS** (0 lỗi).
+
+---
+
+### 12. Bài B12 — Tỉ lệ bản đồ: đổi đơn vị và tính hai chiều (`RAT-MAP`)
+- **Vị trí học thuật:** Lớp 6 · SGK KNTT Tập 2, Chương VII, Bài 31 (*Một số bài toán về tỉ số và tỉ số phần trăm*).
+- **Tính chính xác toán học:** **PASS**. Tỉ lệ $1 : 250\,000$.
+  - a) Bản đồ $6{,}4\text{ cm} \implies$ thực tế $6{,}4 \times 250\,000 = 1\,600\,000\text{ cm} = 16\text{ km}$.
+  - b) Thực tế $37{,}5\text{ km} = 3\,750\,000\text{ cm} \implies$ bản đồ $3\,750\,000 / 250\,000 = 15\text{ cm}$.
+- **Lời giải & Rubric:** Đổi đơn vị 2 chiều minh bạch, có mẹo kiểm nhanh $15 \times 2{,}5 = 37{,}5\text{ km}$.
+- **Kết luận tiêu chí:** Toán học: **PASS** | Sư phạm: **PASS** | Chương trình: **PASS** | **Verdict: PASS** (0 lỗi).
+
+---
+
+### 13. Bài B13 — Tăng rồi giảm phần trăm liên tiếp (`MODEL-PCT`)
+- **Vị trí học thuật:** Lớp 6 · SGK KNTT Tập 2, Chương VII, Bài 31.
+- **Kiểm tra đặc biệt theo Yêu cầu 3:**
+  - Đề bài: Ba lô $500\,000$ đồng, đầu tháng tăng $20\%$, cuối tháng giảm $20\%$ trên giá đã tăng.
+  - a) Giá sau tăng: $500\,000 + 100\,000 = 600\,000$ đồng.
+  - b) Giá sau giảm: $600\,000 - 120\,000 = 480\,000$ đồng.
+  - c) Giảm $20\,000$ đồng so với ban đầu, tỉ lệ giảm $\frac{20\,000}{500\,000} \times 100\% = 4\%$.
+  - Lời giải cặn kẽ bản chất hai đại lượng gốc khác nhau ($500\,000$ đồng vs $600\,000$ đồng), giải tỏa ngộ nhận lấy $+20\% - 20\% = 0\%$.
+- **Lời giải & Rubric:** Rubric 2,00 điểm chia ý rõ ràng, có điểm cho phần giải thích bản chất đại lượng gốc.
+- **Kết luận tiêu chí:** Toán học: **PASS** | Sư phạm: **PASS** | Chương trình: **PASS** | **Verdict: PASS** (0 lỗi).
+
+---
+
+### 14. Bài B14 — Chứng minh đẳng thức đại số Brahmagupta–Fibonacci (`IDN-PROOF`)
+- **Vị trí học thuật:** Lớp 8 · SGK KNTT Tập 1, Chương II, Bài 6 (*Bình phương của một tổng hay một hiệu*).
+- **Kiểm tra đặc biệt theo Yêu cầu 3:**
+  - a) Biến đổi $\text{VP} = (ac+bd)^2 + (ad-bc)^2 = a^2c^2 + 2abcd + b^2d^2 + a^2d^2 - 2abcd + b^2c^2 = (a^2+b^2)(c^2+d^2) = \text{VT}$ chuẩn xác.
+  - b) Viết $650 = 50 \cdot 13 = (7^2+1^2)(3^2+2^2)$ thành 2 cách:
+    - Cách 1: $(7\cdot 3 + 1\cdot 2)^2 + (7\cdot 2 - 1\cdot 3)^2 = 23^2 + 11^2 = 650$.
+    - Cách 2: hoán đổi vai trò $c, d$: $(7\cdot 2 + 1\cdot 3)^2 + (7\cdot 3 - 1\cdot 2)^2 = 17^2 + 19^2 = 650$.
+  - Bài không cần giả thiết phụ $a+b+c=0$ như bài cũ `05-CH-01`, mang tính ứng dụng thực tế của hằng đẳng thức rất cao.
+- **Lời giải & Rubric:** Rubric 2,00 điểm nhấn mạnh không tính hoán vị $23^2+11^2$ và $11^2+23^2$ là hai cách khác nhau.
+- **Kết luận tiêu chí:** Toán học: **PASS** | Sư phạm: **PASS** | Chương trình: **PASS** | **Verdict: PASS** (0 lỗi).
+
+---
+
+## III. ĐÁNH GIÁ VỀ 8 PDF BỔ SUNG & TRẠNG THÁI B15, B16
+
+### 1. Đối chiếu nguồn PDF bổ sung & Giới hạn minh chứng
+- Trong môi trường hiện tại, các tài liệu tệp PDF bổ sung (và các bản PDF SGK/SBT ngoài các tệp MD/Drive đã có) không có tệp nguyên văn trực tiếp để đọc chính xác số trang hay số câu cụ thể.
+- Theo quy định bảo thủ của Skill/System: **Không tự bịa trích dẫn trang/câu/số bài của nguồn chưa đọc trực tiếp.**
+
+### 2. Xác minh trạng thái HOLD cho B15 và B16 (Yêu cầu 4)
+- **Bài B15 (`FAC-DIV` - Chia hết đa thức):**
+  - SGK Toán 8 KNTT Tập 1 (Bài 5) chỉ quy định phép chia đa thức cho đơn thức. Phép chia đa thức cho đa thức và chứng minh đa thức chia hết cho đa thức khác đơn thức thuộc phần nội dung mở rộng/chuyên sâu.
+  - Khi chưa có minh chứng chính thức từ các PDF bổ sung của Owner khẳng định đây là dạng vận dụng bắt buộc thi 10, **kết luận giữ nguyên trạng thái HOLD cho B15**.
+- **Bài B16 (`OPT-ALG` - Cực trị đại số):**
+  - SGK KNTT chỉ quy định cực trị cơ bản qua bình phương hoàn chỉnh (\\(x^2-6x+10 \ge 1\\)). Bất đẳng thức Cauchy không phải là kiến thức Core bắt buộc của THCS KNTT.
+  - Trong kho hiện hành đã có bài `G8-CHII-B06-W01`, `G9-CHII-B05-W02` và đề `EXAM25-01/02`. Khi chưa có minh chứng tệp PDF bổ sung chỉ rõ một cấu trúc cực trị khác xuất hiện trong đề thi chính thức, **kết luận giữ nguyên trạng thái HOLD cho B16**.
+
+---
+
+## IV. BẢNG TỔNG HỢP KẾT QUẢ KIỂM TOÁN VÀ PHÁN QUYẾT HỌC THUẬT
+
+### 1. Bảng tổng hợp phán quyết từng mục B01 – B16
+
+| Mã | Nhóm skill chính | Quyết định R2 | Lỗi P0 | Lỗi P1 | Lỗi P2 | Phán quyết học thuật (Verdict) | Ghi chú điều chỉnh / Trạng thái |
+| :---: | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
+| **B01** | `RAD-MULTI + RAD-SOLVE` | SOẠN | 0 | 0 | 0 | **PASS** | ĐKXĐ, rút gọn, thay số, bẫy \\(\sqrt{x}=-2\\) ở ý d chuẩn xác. |
+| **B02** | `RAD-MULTI + RAD-COMP` | SOẠN | 0 | 0 | 0 | **PASS** | Xử lý ĐKXĐ \\(x \neq 0\\), xét hiệu \\(1 < M < 2\\) và bất phương trình \\(x > 4\\) chuẩn. |
+| **B03** | `RAD-INT` | SOẠN | 0 | 0 | 0 | **PASS** | Tách \\(K = 1 + \frac{6}{\sqrt{x}+1}\\), chặn miền \\(m\\), loại đúng \\(x=4\\) và \\(x \notin \mathbb{Z}\\). |
+| **B04** | `SIM-CHAIN` | SOẠN | 0 | 0 | 0 | **PASS** | Cấu hình tam giác đồng dạng \\(\triangle ABD \sim \triangle ACB \to \triangle ABM \sim \triangle ACN\\) chuẩn. |
+| **B05** | `CIR-SIM + GEO-PROOF + CIR-CYCLIC` | SOẠN | 0 | 0 | 0 | **PASS** | Tổng hợp 4 ý đúng chuẩn thi 10, đặc tả hình và tọa độ kiểm chứng chuẩn. |
+| **B06** | `SYS-SUB` | TÁI SỬ DỤNG | 0 | 0 | 0 | **PASS** | Tái sử dụng `09-WR-06`, bổ sung giải thích phương pháp và bước thử lại. |
+| **B07** | `SYS-TRANS` | TÁI SỬ DỤNG | 0 | 0 | 0 | **PASS** | Tái sử dụng `09-WR-05`, khử mẫu nhân 6, nghiệm phân số \\((14/5; 9/5)\\) chuẩn. |
+| **B08** | `MODEL-ONE` | TÁI SỬ DỤNG | 0 | 0 | 0 | **PASS** | Tái sử dụng `09-ENT-02`, bài toán số có 2 chữ số \\(74\\), miền chữ số chuẩn. |
+| **B09** | `FUN-FIT` | SOẠN | 0 | 0 | 0 | **PASS** | Lập \\(y=2x+5\\) qua 2 điểm + ứng dụng cước in \\(y=40x+60\\) thực tế sâu sắc. |
+| **B10** | `FUN-PARA` | SOẠN | 0 | 0 | 0 | **PASS** | Tương giao \\(y=\frac{1}{2}x^2\\) và \\(y=x+4\\), tính \\(AB=6\sqrt{2}\\) và \\(S_{\triangle OAB}=12\\) chuẩn. |
+| **B11** | `QUAD-DISC` | SOẠN | 0 | 0 | 0 | **PASS** | Rà soát 4 phương trình đủ 3 trường hợp \\(\Delta\\) và bẫy \\(a=0\\) ở câu d rất hay. |
+| **B12** | `RAT-MAP` | SOẠN | 0 | 0 | 0 | **PASS** | Tỉ lệ \\(1:250.000\\), tính 2 chiều (\\(16\text{ km}\\) và \\(15\text{ cm}\\)) đổi đơn vị chuẩn. |
+| **B13** | `MODEL-PCT` | SOẠN | 0 | 0 | 0 | **PASS** | Tăng \\(20\%\\) rồi giảm \\(20\%\\) liên tiếp, tính đúng \\(480.000\\)đ và giảm \\(4\%\\), giải thích gốc chuẩn. |
+| **B14** | `IDN-PROOF` | SOẠN | 0 | 0 | 0 | **PASS** | Chứng minh HĐT Brahmagupta–Fibonacci và viết \\(650 = 23^2+11^2 = 17^2+19^2\\) chuẩn. |
+| **B15** | `FAC-DIV` | HOLD | 0 | 0 | 0 | **HOLD** | Giữ HOLD do ngoài KNTT Core Bài 5 (chỉ học chia cho đơn thức); chờ PDF bổ sung. |
+| **B16** | `OPT-ALG` | HOLD | 0 | 0 | 0 | **HOLD** | Giữ HOLD do cực trị ngoài hoàn thành bình phương không phải Core; chờ PDF bổ sung. |
+
+---
+
+### 2. Thống kê lỗi tổng hợp
+
+- **Số lỗi P0 (Sai toán nghiêm trọng / Ngộ nhận toán học):** **0**
+- **Số lỗi P1 (Thiếu điều kiện / Thiếu trường hợp biên / Sai vị trí):** **0**
+- **Số lỗi P2 (Khiếm khuyết nhỏ về diễn đạt):** **0**
+- **Tổng số điều chỉnh bắt buộc (Revisions Required):** **0**
+
+---
+
+### 3. Kết luận phán quyết chung (Academic Verdict)
+
+$$\mathbf{PASS}$$
+
+- **Tóm tắt đánh giá:** Hồ sơ gói `SLM-THCS-WRITTEN-SUPPLEMENT-R2` đạt chất lượng học thuật cao. Tất cả 14 bài ứng viên B01–B14 đều chính xác tuyệt đối về toán học, lập luận chặt chẽ, ĐKXĐ và trường hợp biên được kiểm soát nghiêm ngặt, đặc tả hình học/đồ thị chuẩn xác không suy biến, phù hợp với chương trình KNTT và định hướng thi Tuyển sinh 10. Quyết định giữ HOLD cho B15 và B16 là hoàn toàn chính xác và bảo thủ theo đúng quy định ranh giới Core.
+- **Bước tiếp theo:** Gói bản thảo R2 đã sẵn sàng về mặt nội dung học thuật để chuyển sang các bước QA kỹ thuật và chuẩn hóa định dạng (nếu có) trước khi trình Owner duyệt nghiệm thu.

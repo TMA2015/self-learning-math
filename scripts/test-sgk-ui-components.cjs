@@ -1296,9 +1296,10 @@ async function submit(page,card,item){
   assert.equal(lowerData.program,"THCS");assert.equal(lowerData.groups.length,64);assert.equal(lowerData.pilot,undefined);
   const lowerRows=lowerData.groups.flatMap(g=>g.items),lowerIds=new Map();
   for(const q of lowerRows){if(lowerIds.has(q.id))assert.deepEqual(q,lowerIds.get(q.id),"Cross-path record drift");lowerIds.set(q.id,q);}
-  assert.equal(lowerRows.length,528);assert.equal(lowerIds.size,294);
+  const r2Written=require("./thcs-written-r2-approved.json").entries,r2Count=r2Written.length,r2Topics=r2Written.reduce((n,e)=>n+e.topics.length,0);
+  assert.equal(lowerRows.length,528+r2Count+r2Topics);assert.equal(lowerIds.size,294+r2Count);
   assert.equal([...lowerIds.values()].filter(q=>q.role==="anchor").length,44);
-  assert.equal([...lowerIds.values()].filter(q=>q.role==="written").length,250);
+  assert.equal([...lowerIds.values()].filter(q=>q.role==="written").length,250+r2Count);
   const wxSource=JSON.parse(fs.readFileSync("docs/assets/data/written-exercises/written-exercise-library-v1.json","utf8"));
   for(const x of wxSource.exercises)assert.equal(lowerIds.get(x.exercise_id).role,x.exercise_kind==="anchor"?"anchor":"written","Source role "+x.exercise_id);
   // Owner LIVE delta: exercise all 87 approved cards through the real shared
@@ -1334,8 +1335,8 @@ async function submit(page,card,item){
   assert(lowerRows.every(q=>q.model===(q.role==="anchor")&&(["written","anchor"].includes(q.role))));
   assert([...lowerIds.values()].filter(q=>q.origin==="anchor25").every(q=>q.role==="anchor"));
   assert([...lowerIds.values()].every(q=>/^[a-f0-9]{64}$/.test(q.digest)));
-  assert.equal(lowerData.groups.filter(g=>g.kind==="Chuyên đề").reduce((n,g)=>n+g.items.length,0),294);
-  assert.equal(lowerData.groups.filter(g=>g.kind.startsWith("SGK")).reduce((n,g)=>n+g.items.length,0),234);
+  assert.equal(lowerData.groups.filter(g=>g.kind==="Chuyên đề").reduce((n,g)=>n+g.items.length,0),294+r2Topics);
+  assert.equal(lowerData.groups.filter(g=>g.kind.startsWith("SGK")).reduce((n,g)=>n+g.items.length,0),234+r2Count);
   const lowerBefore=await p.evaluate(()=>localStorage.getItem("toan-thcs-practice-v1"));
   const lowerGrades=lowerCat.locator("[data-slm-written-grade-rail] button");
   assert.deepEqual(await lowerGrades.allTextContents(),["Lớp 6","Lớp 7","Lớp 8","Lớp 9"]);
