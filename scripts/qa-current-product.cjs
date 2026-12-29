@@ -27,7 +27,15 @@ const UI=new Set([
  "scripts/assemble-thpt-site.cjs","scripts/build-thpt-shared-exercise-projection.py",
  "docs/assets/javascripts/sticky-nav-v1.js","docs/assets/stylesheets/site-design-system.css"
 ]);
-const META=new Set(["AGENTS.md","governance/SLM_TECHNICAL_STANDARD.md","governance/SLM_TRANSITION.md","governance/SLM_PROJECT_INSTRUCTIONS.md","governance/SLM_CONTENT_STANDARD.md","governance/TOAN_THCS_MASTER_PLAN.md"]);
+const META=new Set(["README.md","AGENTS.md","governance/SLM_TECHNICAL_STANDARD.md","governance/SLM_TRANSITION.md","governance/SLM_PROJECT_INSTRUCTIONS.md","governance/SLM_CONTENT_STANDARD.md","governance/TOAN_THCS_MASTER_PLAN.md"]);
+// Retire only exact, verified non-site checkpoints. Never exempt an
+// arbitrary Markdown file, a source receipt, or adding/restoring these paths.
+const RETIRED_META=new Set([
+ "review-packets/project-housekeeping/END_OF_DAY_TRIAGE_20260930.md",
+ "prototypes/thpt/CHECKPOINT_2026-10-27_R4_REQUIREMENTS_AND_NEXT_STEPS.md",
+ "prototypes/thpt/CHECKPOINT_2026-10-28_G10_CHVII_CHVIII_EXERCISE_BANK_v0.1.md",
+ "prototypes/thpt/CHECKPOINT_2026-10-29_ROOT_SELECTOR_UI_DELTA_A_DRAFT_v0.1.md"
+]);
 const ACTIVE=new Set([".github/workflows/qa-pr.yml",".github/workflows/thpt-scoped-release-qa.yml",".github/workflows/deploy.yml"]);
 const QA=new Set(["scripts/qa-current-product.cjs","scripts/test-thpt-q18-release-test-router.cjs","scripts/test-math-actions-isolation-r1.js","scripts/test-math-learner-nav-library-r2-browser.py","scripts/test-thpt-r4-preview-browser.js","scripts/test-sgk-ui-components.cjs","scripts/test-floating-ai-tutor-v1.js","scripts/test-b1-save-failure-r2-browser.py",...ACTIVE]);
 // Separate protected progress scope. The writer and shared scoring runtime
@@ -253,6 +261,7 @@ function classify(rows){
   if(!p||seen.has(p)||!["A","M","D"].includes(status))return {scope:"HOLD",deploy:false,reason:"unknown status or duplicate"};
   seen.add(p);
   if(META.has(p)&&status==="M")continue;
+  if(RETIRED_META.has(p)&&status==="D")continue;
   if(topicInput(status,p)){topic=true;continue;}
   if((topicQA.has(p)||progressTests.has(p))&&status==="M"){controls=true;continue;}
   if(UI.has(p)&&status==="M"){ui=true;continue;}
@@ -344,6 +353,14 @@ function selfTest(){
 
  const ui=[["M","docs/assets/stylesheets/thpt-r3-catalog-v1.css"]];
  assert.deepEqual(classify([["M","AGENTS.md"]]),{scope:"METADATA",deploy:false});
+ const retired=[...RETIRED_META].map(f=>["D",f]);
+ const cleanup=[["M","README.md"],["M","governance/SLM_TRANSITION.md"],...retired];
+ assert.deepEqual(classify(cleanup),{scope:"METADATA",deploy:false});
+ assert.deepEqual(classify([...cleanup,["M",QA_DRIVER]]),{scope:"QA_CONTROL",deploy:false});
+ for(const f of RETIRED_META)for(const status of ["A","M"])assert(classify([[status,f]]).scope.startsWith("HOLD"),f);
+ for(const status of ["A","D"])assert(classify([[status,"README.md"]]).scope.startsWith("HOLD"));
+ for(const row of [["D","docs/index.md"],["M","docs/assets/javascripts/learner-evidence-v1.js"],["M","docs/assets/data/written-exercises/written-exercise-library-v1.json"],["D","prototypes/thpt/shared-items/exercise-bank/items/cd01.json"],["D","prototypes/thpt/unknown-checkpoint.md"],["D","review-packets/unknown.md"],retired[0]])assert(classify([...cleanup,row]).scope.startsWith("HOLD"),row.join(" "));
+
  assert.deepEqual(classify(ui),{scope:"SHARED_UI",deploy:true});
  assert.deepEqual(classify([["M","docs/assets/stylesheets/thpt-topic01-release-v1.css"]]),{scope:"SHARED_UI",deploy:true});
  for(const status of ["A","D"])assert.equal(classify([[status,"docs/assets/stylesheets/thpt-topic01-release-v1.css"]]).scope,"HOLD");
