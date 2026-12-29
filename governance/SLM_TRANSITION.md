@@ -17,7 +17,7 @@ Mốc 1.0 là tên quản trị của **bản THPT hiện tại đã phát hành
 
 ## Phân loại hồ sơ tại bước 1 — 06/12/2026
 
-**Điểm vào duy nhất:** README → AGENTS/main → Master Plan, Chuẩn học liệu, Chuẩn kỹ thuật, Project Instructions và hồ sơ này → [Issue #1166](https://github.com/TMA2015/self-learning-math/issues/1166). Không sử dụng các checkpoint/task board, nguồn Project Context hoặc quy trình phân vai cũ để giao việc hoặc khôi phục PAUSE/backlog.
+**Điểm vào hiện hành:** README → AGENTS/main → nguồn chuẩn đúng phạm vi → Issue/PR đang mở. [Issue #1166](https://github.com/TMA2015/self-learning-math/issues/1166) là hồ sơ chuẩn bị THCS đã đóng, chỉ dùng truy nguyên. Bản đồ điểm vào mã nguồn nằm trong README. Không sử dụng các checkpoint/task board, nguồn Project Context hoặc quy trình phân vai cũ để giao việc hoặc khôi phục PAUSE/backlog.
 
 | Nhóm | Quyết định |
 |---|---|
