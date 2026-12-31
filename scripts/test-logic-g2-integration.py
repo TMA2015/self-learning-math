@@ -1,4 +1,4 @@
-"""Development/release checks only for Logic G3 migration of G2's isolated SLM integration."""
+"""Development/release checks only for Logic G3 Models R1 migration of G2's isolated SLM integration."""
 from pathlib import Path
 import hashlib
 import importlib.util
@@ -23,15 +23,19 @@ G2_BASE = "00226ec75a1191d336bed6e8e3f9a1086c649aa0"
 G2_PATH = "prototypes/logic/SLM-Logic-G2-Pilot.html"
 G2_SOURCE = subprocess.check_output(["git","show",G2_BASE+":"+G2_PATH], cwd=ROOT).decode("utf-8")
 G2_DATA = json.loads(re.search(r'<script id="data" type="application/json">(.*?)</script>', G2_SOURCE, re.S)[1])
+G3_BASE = "de08e23462c95220f8e1060f40285be1373cfd3d"
+G3_SOURCE = subprocess.check_output(["git","show",G3_BASE+":prototypes/logic/SLM-Logic-G3-Candidate.html"], cwd=ROOT).decode("utf-8")
 COPY_OLD = "Pilot chạy trong tệp này, không AI, không máy chủ. Tiến độ lưu cục bộ nếu trình duyệt cho phép; có thể xuất bản sao JSON trước khi chuyển thiết bị."
 COPY_NEW = "Logic không sử dụng AI hay gửi bài làm lên máy chủ. Tiến độ lưu cục bộ nếu trình duyệt cho phép; có thể xuất bản sao JSON trước khi chuyển thiết bị. Nếu từng học bản Pilot ngoài website, hãy xuất bản sao JSON từ bản cũ rồi nhập tại đây."
 
 def source():
-    assert hashlib.sha256(hook.SOURCE.read_bytes()).hexdigest() == "b38cf21b9c55929b18c4bb2efb13ee0f6f36d9fcb449bcd56b5e6dc0abbd4a11"
+    assert hashlib.sha256(hook.SOURCE.read_bytes()).hexdigest() == "356444676a6c757bdb88857db7660a7f90b5d37f8496e31f0bc987490da1e147"
     built = hook.render_logic()
     scripts = lambda html: re.findall(r'<script[^>]*>(.*?)</script>', html, re.S)
     assert len(scripts(built)) == 3
     original = scripts(SOURCE)
+    assert hashlib.sha256(G3_SOURCE.encode()).hexdigest() == "b38cf21b9c55929b18c4bb2efb13ee0f6f36d9fcb449bcd56b5e6dc0abbd4a11"
+    assert original[:2] == scripts(G3_SOURCE)[:2], "G3 canonical data and grade/validation engine must remain byte-identical"
     assert scripts(built) == [original[0], original[1], original[2].replace(COPY_OLD, COPY_NEW)]
     assert hashlib.sha256(G2_SOURCE.encode()).hexdigest() == "84ccf959c745fdc9dc8fb4909c9f92b0874b7737f41f5363099c8e17a82248cf"
     assert len(DATA["lessons"]) == 67 and sum(len(l["stages"]) for l in DATA["lessons"]) == 267
@@ -116,7 +120,7 @@ def browser(engine):
                         assert page.evaluate("document.documentElement.scrollWidth <= document.documentElement.clientWidth + 2")
                     def lesson(id):
                         nav("home")
-                        act("lesson",id)
+                        press(main.locator(".lessoncard").locator(sel("lesson",id)))
                         press(main.get_by_role("button", name="Luyện tập", exact=True))
                     def correct(s):
                         if s["kind"] == "single": act("option",s["accepted"][0])
@@ -158,6 +162,46 @@ def browser(engine):
                     assert state() == g2 and len(g2["records"]) == 59
                     assert page.locator("#storagewarning").is_hidden()
                     assert snapshot()==preserved
+                    # R1: actual integrated workshops are exploratory and must not change any storage.
+                    unchanged = page.evaluate("() => Object.fromEntries(Object.entries(localStorage))")
+                    nav("games")
+                    assert main.locator(".model-card").count() == 4
+                    act("lab","tree"); act("labcheck")
+                    assert "Xếp đủ" in page.locator("#status").inner_text()
+                    names = ["dữ kiện giải thích mất điểm","dữ kiện giải thích mất điểm","vấn đề trung tâm","hệ quả quan sát","hệ quả quan sát","giả thuyết cần kiểm chứng"]
+                    for i,label in enumerate(names):
+                        act("labtile",i); act("labzone",label)
+                    act("labcheck"); assert main.locator(".feedback h3").inner_text()=="Đạt"
+                    layout(); act("labback"); act("lab","matrix")
+                    labels = ["trong ngân sách · trong thời gian","vượt ngân sách · trong thời gian","trong ngân sách · vượt thời gian","vượt ngân sách · vượt thời gian"]
+                    for variant, order in enumerate([[0,0,0,1],[2,0,2,3]]):
+                        if variant: act("labvariant",variant)
+                        for i,label in enumerate(order): act("labtile",i); act("labzone",labels[label])
+                        act("labcheck"); assert main.locator(".feedback h3").inner_text()=="Đạt"
+                    layout(); act("labback"); act("lab","decision")
+                    act("decisionchoose","B"); assert main.locator(".decision-path[role=status]").count()==1
+                    act("decisionundo"); act("decisionchoose","A")
+                    assert "Biến cố mới" in main.inner_text()
+                    act("decisionchoose","A"); assert main.locator(".decision-path[role=status]").count()==1
+                    act("decisionreset"); layout(); act("labback")
+                    assert page.evaluate("() => Object.fromEntries(Object.entries(localStorage))")==unchanged
+                    act("modeljump","L0-04.1"); assert main.locator(".detective-board").count()==1
+                    layout()
+                    # Verify each of the 19 upgraded canonical stages on the actual desktop route;
+                    # the six configurations exercise the model mechanisms above.
+                    if engine=="chromium" and width==1440:
+                        expected = {
+                            ".problem-board": ["L0-03.2"],
+                            ".decision-model": ["L0-09.1","L0-09.2","L0-09.3","B6-01.2","B7-02.1","B8-04.1"],
+                            ".detective-board": ["L0-01.2","L0-04.1","L0-10.1","B1-01.2","B1-04.2","B3-01.2","B3-02.1","B3-03.2","B3-04.3","B8-03.3","F09-01.2","F09-02.2"]
+                        }
+                        for selector, ids in expected.items():
+                            for sid in ids:
+                                l=next(l for l in DATA["lessons"] if any(s["id"]==sid for s in l["stages"]))
+                                lesson(l["id"]); act("step",next(i for i,s in enumerate(l["stages"]) if s["id"]==sid))
+                                assert main.locator(selector).count()==1, sid
+                                layout()
+                        print("PASS 19/19 exact upgraded canonical stages rendered in actual SLM route")
                     # Reset only the disposable QA profile for new practice.
                     page.evaluate("(x)=>localStorage.setItem('slm.logic.pilot.g2.progress',JSON.stringify(x))",migrated)
                     page.reload()
@@ -202,7 +246,7 @@ def browser(engine):
                     assert "hoàn thành" in page.locator("#status").inner_text().lower()
                     for i,q in enumerate(DATA["check"]):
                         act("checkstep",i); correct(q)
-                        assert main.locator(".feedback").count()==0
+                        assert main.locator(".feedback,.model-link,.problem-board,.detective-board,.decision-model,.model-card").count()==0
                     act("checksubmit"); assert len(state()["check"]["submissions"]) == 1
                     lesson("L0-01")
                     nav("progress"); saved=state()
@@ -229,7 +273,7 @@ def browser(engine):
                         page.locator("[data-home-portal]" if url=="thcs/" else "#thpt-home-heading").wait_for(state="visible")
                         page.goto(BASE,wait_until="domcontentloaded")
                     # No unrelated math state modified by the Logic module.
-                    print(f"PASS {engine} {width}: gateway, full-page layout/theme, native practice/open/SC, G2 59 records/SC/C01/C02 restoration, G3 practice, R2.1 import + export/reload, Math keys exact")
+                    print(f"PASS {engine} {width}: gateway, full-page layout/theme, native practice/open/SC, G2 59 records/SC/C01/C02 restoration, G3 practice, R1 models and workshop no-write, R2.1 import + export/reload, Math keys exact")
                 finally:
                     ctx.close()
         finally:
