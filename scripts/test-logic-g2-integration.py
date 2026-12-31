@@ -1,4 +1,4 @@
-"""Development/release checks only for Logic G2's SLM integration."""
+"""Development/release checks only for Logic G3 migration of G2's isolated SLM integration."""
 from pathlib import Path
 import hashlib
 import importlib.util
@@ -6,6 +6,8 @@ import json
 import os
 import re
 import sys
+import subprocess
+from collections import Counter
 
 ROOT = Path(__file__).resolve().parents[1]
 spec = importlib.util.spec_from_file_location("logic_hook", ROOT / "hooks/logic_full_page.py")
@@ -17,22 +19,36 @@ BASE = os.environ.get("SLM_LOGIC_QA_ORIGIN", "http://127.0.0.1:8765").rstrip("/"
 ORIGIN = re.match(r"https?://[^/]+", BASE)[0]
 SOURCE = hook.SOURCE.read_text(encoding="utf-8")
 DATA = json.loads(re.search(r'<script id="data" type="application/json">(.*?)</script>', SOURCE, re.S)[1])
+G2_BASE = "00226ec75a1191d336bed6e8e3f9a1086c649aa0"
+G2_PATH = "prototypes/logic/SLM-Logic-G2-Pilot.html"
+G2_SOURCE = subprocess.check_output(["git","show",G2_BASE+":"+G2_PATH], cwd=ROOT).decode("utf-8")
+G2_DATA = json.loads(re.search(r'<script id="data" type="application/json">(.*?)</script>', G2_SOURCE, re.S)[1])
 COPY_OLD = "Pilot chạy trong tệp này, không AI, không máy chủ. Tiến độ lưu cục bộ nếu trình duyệt cho phép; có thể xuất bản sao JSON trước khi chuyển thiết bị."
 COPY_NEW = "Logic không sử dụng AI hay gửi bài làm lên máy chủ. Tiến độ lưu cục bộ nếu trình duyệt cho phép; có thể xuất bản sao JSON trước khi chuyển thiết bị. Nếu từng học bản Pilot ngoài website, hãy xuất bản sao JSON từ bản cũ rồi nhập tại đây."
 
 def source():
-    assert hashlib.sha256(hook.SOURCE.read_bytes()).hexdigest() == "84ccf959c745fdc9dc8fb4909c9f92b0874b7737f41f5363099c8e17a82248cf"
+    assert hashlib.sha256(hook.SOURCE.read_bytes()).hexdigest() == "b38cf21b9c55929b18c4bb2efb13ee0f6f36d9fcb449bcd56b5e6dc0abbd4a11"
     built = hook.render_logic()
     scripts = lambda html: re.findall(r'<script[^>]*>(.*?)</script>', html, re.S)
     assert len(scripts(built)) == 3
     original = scripts(SOURCE)
     assert scripts(built) == [original[0], original[1], original[2].replace(COPY_OLD, COPY_NEW)]
-    assert len(DATA["lessons"]) == 15 and sum(len(l["stages"]) for l in DATA["lessons"]) == 59
-    assert len(DATA["check"]) == 3 and len(DATA["comparisonChecks"]) == 2 and len(DATA["media"]) == 6
+    assert hashlib.sha256(G2_SOURCE.encode()).hexdigest() == "84ccf959c745fdc9dc8fb4909c9f92b0874b7737f41f5363099c8e17a82248cf"
+    assert len(DATA["lessons"]) == 67 and sum(len(l["stages"]) for l in DATA["lessons"]) == 267
+    assert len({l["id"] for l in DATA["lessons"]}) == 67
+    assert len({s["id"] for l in DATA["lessons"] for s in l["stages"]}) == 267
+    assert Counter(l["group"] for l in DATA["lessons"]) == {"Nền tảng tư duy":10,"Tư duy thực tiễn":30,"Suy luận và Logic toán học":27}
+    assert len(G2_DATA["lessons"]) == 15 and sum(len(l["stages"]) for l in G2_DATA["lessons"]) == 59
+    assert all(l == next(x for x in DATA["lessons"] if x["id"] == l["id"]) for l in G2_DATA["lessons"])
+    assert all(DATA["media"][k] == v for k,v in G2_DATA["media"].items())
+    assert all(DATA[k] == G2_DATA[k] for k in ["check","comparisonChecks","oldLessonIds"])
+    assert original[1] == scripts(G2_SOURCE)[1], "Engine/validator must remain byte-identical"
+    assert not (ROOT/G2_PATH).exists(), "Only current G3 source, G2 retained in Git history"
+    assert len(DATA["check"]) == 3 and len(DATA["comparisonChecks"]) == 2 and len(DATA["media"]) == 11
     assert "connect-src 'none'" in built and "form-action 'none'" in built
     assert 'href="../"' in built and "chưa kết nối SLM LIVE" not in built
     assert not re.search(r'<script[^>]+src=|<iframe|<form\b', built)
-    print("PASS exact reviewed data/engine, 15 lessons/59 steps/SC3/C01-C02/6 images; isolated route, copy delta only")
+    print("PASS exact reviewed data/engine, 67 lessons/267 steps/SC3/C01-C02/11 images; exact G2 15/59/6 preserved; isolated route, copy delta only")
 
 def build():
     source()
@@ -82,7 +98,8 @@ def browser(engine):
                     main = page.locator("#main")
                     main.get_by_role("heading", name="Logic", exact=True).wait_for()
                     assert page.url == BASE + "logic/"
-                    assert main.locator(".lessoncard").count() == 18
+                    assert main.locator(".lessoncard").count() == 70
+                    assert main.locator(".lessoncard .context-photo").count() == 0
                     snapshot = lambda: page.evaluate("""() => Object.fromEntries(Object.entries(localStorage).filter(([k])=>!k.startsWith('slm.logic.')))""")
                     preserved = snapshot()
                     logic_request_start = len(requests)
@@ -124,9 +141,32 @@ def browser(engine):
                     assert state()["version"] == 3 and state()["records"] == json.loads(old)["records"]
                     assert page.evaluate("(k)=>localStorage.getItem(k)",OLD)==old
                     layout()
+                    # Construct a valid pre-existing G2 store from the signed G2 data and unchanged engine.
+                    # Retain all 59 records, representative completed attempt, SC & both comparisons.
+                    migrated = state()
+                    g2 = page.evaluate("""d => {
+                      const E=LogicEngine,G=LogicG2,x=G.store(d.comparisonChecks),all=d.lessons.flatMap(l=>l.stages);
+                      for(const s of all){const r=E.record(s);E.hint(r,s);x.records[s.id]=r;}
+                      const s=all.find(q=>q.kind==='single'),r=x.records[s.id];r.draft=s.accepted[0];E.submit(r,s);
+                      const answer=q=>q.kind==='single'?q.accepted[0]:q.kind==='grid'?q.accepted.flatMap(row=>q.labelOptions.map(v=>v===row?1:2)):q.accepted;
+                      x.check.submissions.push({answers:Object.fromEntries(d.check.map(q=>[q.id,answer(q)])),at:E.now()});
+                      for(const c of d.comparisonChecks){const r=x.comparison[c.id];for(const q of c.stages)r.drafts[q.id]=answer(q);if(!G.submit(r,c))throw Error('G2 fixture comparison');r.submission.reflection='Synthetic prior reflection';G.reflect(r);r.submission.review=[0];}
+                      if(!G.validate(x,all,d.check,d.comparisonChecks))throw Error('G2 fixture invalid');
+                      localStorage.setItem('slm.logic.pilot.g2.progress',JSON.stringify(x)); return x;
+                    }""", G2_DATA)
+                    page.reload(); press(page.locator("#theme")); press(page.locator("#theme"))
+                    assert state() == g2 and len(g2["records"]) == 59
+                    assert page.locator("#storagewarning").is_hidden()
+                    assert snapshot()==preserved
+                    # Reset only the disposable QA profile for new practice.
+                    page.evaluate("(x)=>localStorage.setItem('slm.logic.pilot.g2.progress',JSON.stringify(x))",migrated)
+                    page.reload()
                     if width<1050:
-                        press(page.locator("#quick-nav summary"))
-                        press(page.locator("#quick-nav").locator(sel("lesson","B6-01")))
+                        press(page.locator("#quick-nav > summary"))
+                        target=page.locator("#quick-nav").locator(sel("lesson","B6-01"))
+                        topic=target.locator("..")
+                        if topic.get_attribute("open") is None: press(topic.locator(":scope > summary"))
+                        press(target)
                         assert page.locator("#quick-nav").get_attribute("open") is None
                     else:
                         assert not page.locator("#quick-nav").is_visible()
@@ -136,6 +176,16 @@ def browser(engine):
                     page.wait_for_function("document.querySelector('#main .context-photo img')?.naturalWidth>0")
                     assert im.get_attribute("alt") == DATA["media"]["L0-05"]["alt"]
                     layout()
+                    # Verify one new G3 lesson and its photo through the served route.
+                    lesson("B1-01")
+                    image=main.locator(".context-photo img")
+                    image.scroll_into_view_if_needed()
+                    page.wait_for_function("document.querySelector('#main .context-photo img')?.naturalWidth>0")
+                    assert image.get_attribute("alt")==DATA["media"]["B1-01"]["alt"]
+                    new_l=next(l for l in DATA["lessons"] if l["id"]=="B1-01")
+                    index,new_s=next((i,q) for i,q in enumerate(new_l["stages"]) if q["kind"]=="single")
+                    act("step",index); correct(new_s); act("submit")
+                    assert main.locator(".feedback h3").inner_text()=="Đạt"
                     lesson("L0-01")
                     s=DATA["lessons"][0]["stages"][0]
                     assert s["kind"]=="single"
@@ -179,7 +229,7 @@ def browser(engine):
                         page.locator("[data-home-portal]" if url=="thcs/" else "#thpt-home-heading").wait_for(state="visible")
                         page.goto(BASE,wait_until="domcontentloaded")
                     # No unrelated math state modified by the Logic module.
-                    print(f"PASS {engine} {width}: gateway, full-page layout/theme, native practice/open/SC, R2.1 import + export/reload, Math keys exact")
+                    print(f"PASS {engine} {width}: gateway, full-page layout/theme, native practice/open/SC, G2 59 records/SC/C01/C02 restoration, G3 practice, R2.1 import + export/reload, Math keys exact")
                 finally:
                     ctx.close()
         finally:
