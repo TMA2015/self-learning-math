@@ -1,15 +1,15 @@
-"""Publish the signed Logic G2 as an isolated full-page SLM learning route."""
+"""Publish the signed Logic G3 as an isolated full-page SLM learning route."""
 from pathlib import Path
 import hashlib
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE = ROOT / "prototypes/logic/SLM-Logic-G2-Pilot.html"
-SHA256 = "84ccf959c745fdc9dc8fb4909c9f92b0874b7737f41f5363099c8e17a82248cf"
+SOURCE = ROOT / "prototypes/logic/SLM-Logic-G3-Candidate.html"
+SHA256 = "b38cf21b9c55929b18c4bb2efb13ee0f6f36d9fcb449bcd56b5e6dc0abbd4a11"
 ROUTE = "logic/index.md"
 
 def _replace_once(text, old, new):
     if text.count(old) != 1:
-        raise RuntimeError("Logic G2 signed document shape changed: " + old[:80])
+        raise RuntimeError("Logic G3 signed document shape changed: " + old[:80])
     return text.replace(old, new, 1)
 
 def render_logic():
@@ -17,7 +17,7 @@ def render_logic():
     # module, never Material's shared assessment, evidence or Tutor scripts.
     raw = SOURCE.read_bytes()
     if hashlib.sha256(raw).hexdigest() != SHA256:
-        raise RuntimeError("Logic G2 approved source SHA mismatch")
+        raise RuntimeError("Logic G3 approved source SHA mismatch")
     html = raw.decode("utf-8")
     head = (
         '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; '
@@ -37,8 +37,6 @@ def render_logic():
         'font-weight:650;line-height:1.35;text-decoration:none;color:var(--navy)}'
         '.topnav .logic-program-link:hover,.topnav .logic-program-link:focus-visible{'
         'border-color:var(--accent);background:var(--pale)}</style>')
-    html = _replace_once(html, 'Logic · Bản thử nghiệm G2 — lưu trên thiết bị, chưa kết nối SLM LIVE.',
-        'Self-Learning Math · Logic · Tiến độ lưu trên thiết bị này.')
     html = _replace_once(html, 'Pilot chạy trong tệp này, không AI, không máy chủ. Tiến độ lưu cục bộ nếu trình duyệt cho phép; có thể xuất bản sao JSON trước khi chuyển thiết bị.',
         'Logic không sử dụng AI hay gửi bài làm lên máy chủ. Tiến độ lưu cục bộ nếu trình duyệt cho phép; có thể xuất bản sao JSON trước khi chuyển thiết bị. Nếu từng học bản Pilot ngoài website, hãy xuất bản sao JSON từ bản cũ rồi nhập tại đây.')
     return html
