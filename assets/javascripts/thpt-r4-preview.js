@@ -7,7 +7,8 @@
  const programNavItems=[
   ["Chọn chương trình","./"],
   ["Toán THCS · Lớp 6–9","thcs/"],
-  ["Toán THPT · Lớp 10–12","thpt-preview/home/"]
+  ["Toán THPT · Lớp 10–12","thpt-preview/home/"],
+  ["Logic","logic/"]
  ];
  const programNavPending="SAT/ACT · Chưa phát hành";
  let originalProgramTabs=null;
