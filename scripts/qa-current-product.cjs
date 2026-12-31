@@ -202,6 +202,12 @@ const MATH_LAB_R11 = new Map([
     ...[..."ABC"].flatMap(g=>Array.from({length:12},(_,n)=>
       "docs/assets/math-lab/models/thcs/"+g+String(n+1).padStart(2,"0")+".html"))].map(p=>[p,"A"])
 ]);
+// Exact integrated Logic G2 footprint: shared gateway plus isolated signed
+// full-page learning route. All SHARED_UI gates remain mandatory.
+const LOGIC_G2=new Map([
+ ...["docs/index.md","docs/assets/javascripts/thpt-r4-preview.js","docs/assets/stylesheets/thpt-r4-preview.css","mkdocs.yml","scripts/test-thpt-r4-preview-browser.js",QA_DRIVER].map(f=>[f,"M"]),
+ ...["docs/logic/index.md","hooks/logic_full_page.py","prototypes/logic/SLM-Logic-G2-Pilot.html","scripts/test-logic-g2-integration.py"].map(f=>[f,"A"])
+]);
 // This is an academic-PASS Written append, not a change to scoring or Mastery.
 const WRITTEN_R2=require("./thcs-written-r2-approved.json");
 const WRITTEN_R2_FOOTPRINT=new Map([
@@ -211,6 +217,11 @@ const WRITTEN_R2_FOOTPRINT=new Map([
  ...["scripts/thcs-written-r2-approved.json","scripts/test-thcs-written-r2.py",WRITTEN_R2.source,WRITTEN_R2.review,WRITTEN_R2.handoff,WRITTEN_R2.b07_delta.source,WRITTEN_R2.b07_delta.review,...Object.keys(WRITTEN_R2.figures)].map(f=>[f,"A"])
 ]);
 function classify(rows){
+ if(rows.some(([,f])=>f.startsWith("docs/logic/")||f.startsWith("prototypes/logic/")||f==="hooks/logic_full_page.py"||f==="scripts/test-logic-g2-integration.py")){
+  const exact=rows.length===LOGIC_G2.size&&new Set(rows.map(([,f])=>f)).size===rows.length&&rows.every(([status,f])=>LOGIC_G2.get(f)===status);
+  return exact?{scope:"SHARED_UI",deploy:true,logicG2:true}:{scope:"HOLD_SOURCE",deploy:false,reason:"Logic G2 requires exact signed isolated integration footprint"};
+ }
+
  if(rows.some(([,f])=>f==="scripts/thcs-written-r2-approved.json"||f.startsWith("review-packets/thcs-written-r2/")||f.startsWith("docs/assets/geometry/written-library/r2-"))){
   const exact=rows.length===WRITTEN_R2_FOOTPRINT.size&&new Set(rows.map(([,f])=>f)).size===rows.length&&rows.every(([status,f])=>WRITTEN_R2_FOOTPRINT.get(f)===status);
   return exact?{scope:"SHARED_UI",deploy:true,writtenR2:true}:{scope:"HOLD_SOURCE",deploy:false,reason:"R2 needs exact reviewed Written/placement footprint"};
@@ -296,6 +307,15 @@ function checkWorkflowInventory(){
  assert.deepEqual(files,[...ACTIVE].sort(),"Only current product workflows may be active");
 }
 function selfTest(){
+ const logic=[...LOGIC_G2].map(([f,status])=>[status,f]);
+ assert.deepEqual(classify(logic),{scope:"SHARED_UI",deploy:true,logicG2:true});
+ for(const [i,[,f]] of logic.entries()){
+  // Removing the only identifying path can never happen; all four are required.
+  assert.equal(classify(logic.filter((_,j)=>i!==j)).scope,"HOLD_SOURCE",f);
+  assert.equal(classify(logic.map((row,j)=>i===j?["D",f]:row)).scope,"HOLD_SOURCE",f);
+ }
+ for(const extra of [["M","docs/assets/javascripts/learner-evidence-v1.js"],["M","docs/hoc-theo-lop/lop-6/chuong-i/bai-1.md"],logic[0]])assert.equal(classify([...logic,extra]).scope,"HOLD_SOURCE");
+
  const writtenR2=[...WRITTEN_R2_FOOTPRINT].map(([f,s])=>[s,f]);
  assert.deepEqual(classify(writtenR2),{scope:"SHARED_UI",deploy:true,writtenR2:true});
  assert.equal(classify(writtenR2.slice(1)).scope,"HOLD_SOURCE");
@@ -684,6 +704,7 @@ print("PASS 13 signed THPT supplement units exact in learner Markdown; source an
 `;
 function source(base,head){
  const p=plan(base,head);checkWorkflowInventory();
+ if(p.logicG2)run("python3",["scripts/test-logic-g2-integration.py","source"]);
  if(p.writtenR2){assert.equal(base,WRITTEN_R2.baseline);run("python3",["scripts/test-thcs-written-r2.py","source"]);run("node",["scripts/test-written-3p2-hints-v1.js"]);}
  if(p.scope==="THCS_SGK_KNOWLEDGE")checkSgkKnowledgeSource(p);
  if(p.scope==="THPT_SGK_SUPPLEMENTS"){
@@ -952,6 +973,7 @@ function build(base,head,dir){
   run("node",["scripts/test-math-lab-25-release-intake.cjs","--built"]);
   run("python3",["scripts/test-math-lab-thcs-r11.py","build"]);
  }
+ if(p.logicG2)run("python3",["scripts/test-logic-g2-integration.py","build"]);
  topicArtifact();
  if(p.writtenR2)run("python3",["scripts/test-thcs-written-r2.py","build"]);
  if(p.scope==="THCS_SGK_KNOWLEDGE")checkSgkKnowledgeArtifact(p);
@@ -1030,6 +1052,7 @@ async function browser(base,head,dir){
   run("node",["scripts/qa-thpt-exercise-release.cjs","canonical-boundary",engine]);
   if(p.r5)run("python3",["scripts/test-sgk-r5-browser.py",engine,dir]);
   if(p.mathLabR11)run("python3",["scripts/test-math-lab-thcs-r11.py",engine]);
+  if(p.logicG2)run("python3",["scripts/test-logic-g2-integration.py",engine]);
   if(p.writtenR2)run("python3",["scripts/test-thcs-written-r2.py",engine]);
  }
  // The current product contract is not a historic source-locked batch test.

@@ -180,14 +180,14 @@ async function thcsUi(browser,engine){
     assert(await desktop.locator(".md-tabs").isVisible(),"Desktop programme bar hidden at "+width);
     const labels=(await selectorTabs.locator(":scope > li.md-tabs__item").allTextContents()).map(s=>s.trim());
     const drawerLabels=(await desktop.locator(".md-sidebar--primary nav.md-nav--primary > ul.md-nav__list > li.md-nav__item").allTextContents()).map(s=>s.trim());
-    const expected=["Chọn chương trình","Toán THCS · Lớp 6–9","Toán THPT · Lớp 10–12","SAT/ACT · Chưa phát hành"];
-    assert.deepEqual(labels,expected,"Desktop bar must match the four programme options");
+    const expected=["Chọn chương trình","Toán THCS · Lớp 6–9","Toán THPT · Lớp 10–12","Logic","SAT/ACT · Chưa phát hành"];
+    assert.deepEqual(labels,expected,"Desktop bar must match the five programme options");
     assert.deepEqual(labels,drawerLabels,"Desktop and hamburger menus differ at "+width);
     for(const label of ["Học theo lớp","Học theo chuyên đề","Thư viện bài tập","Tiến độ học tập","Hướng dẫn"])
      assert(!labels.some(s=>s.includes(label)),"THCS learning menu leaked into programme tabs: "+label);
     const links=selectorTabs.locator("a.md-tabs__link");
-    assert.equal(await links.count(),3,"SAT/ACT must not be an active link");
-    const expectedRoutes=["./","thcs/","thpt-preview/home/"];
+    assert.equal(await links.count(),4,"SAT/ACT must not be an active link");
+    const expectedRoutes=["./","thcs/","thpt-preview/home/","logic/"];
     for(let i=0;i<expectedRoutes.length;i++)
      assert.equal(await links.nth(i).getAttribute("href"),expectedRoutes[i],"Wrong programme path");
     assert.equal(await links.first().getAttribute("aria-current"),"page","Programme home tab should be active");
