@@ -1,15 +1,15 @@
-"""Publish the signed Logic G3 as an isolated full-page SLM learning route."""
+"""Publish the signed Logic G3 Models R1.1 as an isolated full-page SLM learning route."""
 from pathlib import Path
 import hashlib
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "prototypes/logic/SLM-Logic-G3-Candidate.html"
-SHA256 = "b38cf21b9c55929b18c4bb2efb13ee0f6f36d9fcb449bcd56b5e6dc0abbd4a11"
+SHA256 = "c9020bdadb3f2439d5ab87357f7389aa0243c6ed00a02089984a775820908157"
 ROUTE = "logic/index.md"
 
 def _replace_once(text, old, new):
     if text.count(old) != 1:
-        raise RuntimeError("Logic G3 signed document shape changed: " + old[:80])
+        raise RuntimeError("Logic G3 Models R1.1 signed document shape changed: " + old[:80])
     return text.replace(old, new, 1)
 
 def render_logic():
@@ -17,7 +17,7 @@ def render_logic():
     # module, never Material's shared assessment, evidence or Tutor scripts.
     raw = SOURCE.read_bytes()
     if hashlib.sha256(raw).hexdigest() != SHA256:
-        raise RuntimeError("Logic G3 approved source SHA mismatch")
+        raise RuntimeError("Logic G3 Models R1.1 approved source SHA mismatch")
     html = raw.decode("utf-8")
     head = (
         '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; '
